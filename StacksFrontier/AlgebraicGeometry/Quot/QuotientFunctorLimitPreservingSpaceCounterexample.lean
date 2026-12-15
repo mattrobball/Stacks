@@ -74,16 +74,18 @@ kills `1`, the quotient is zero, and so is its pullback to `T`, which is then no
 * [Stacks Project, Tag 082M](https://stacks.math.columbia.edu/tag/082M)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Polynomial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Polynomial
 
 universe u
 
 namespace AlgebraicGeometry.QuotientFunctorCounterexample
+open scoped _root_.AlgebraicGeometry
 
 open Space
 
@@ -93,7 +95,7 @@ attribute [local instance] countable_polynomial countable_stageRing countable_fi
 variable (B : BigFppfSite.{u})
 
 /-- The base scheme `S = Y = Spec ℚ[t]`. -/
-abbrev baseScheme : Scheme.{u} := Spec (uR.{u} (StageRing 1))
+abbrev baseScheme : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (uR.{u} (StageRing 1))
 
 /-- The base scheme `Spec ℚ[t]` is in the site. -/
 theorem contains_baseScheme : B.Contains baseScheme.{u} :=
@@ -107,11 +109,11 @@ abbrev baseObj : BigFppfOver B baseScheme (contains_baseScheme B) :=
 abbrev sourceObj : BigFppfOver B baseScheme (contains_baseScheme B) :=
   siteObject B baseScheme (contains_baseScheme B)
     (AlgebraicGeometry.Space.contains_spec_of_countable B _)
-    (Spec.map (uHom.{u} (algebraMap (StageRing 1) (FibreRing 1))))
+    (AlgebraicGeometry.Spec.map (uHom.{u} (algebraMap (StageRing 1) (FibreRing 1))))
 
 /-- The morphism `f : X ⟶ Y`. -/
 abbrev sourceHom : sourceObj B ⟶ baseObj B :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (uHom.{u} (algebraMap (StageRing 1) (FibreRing 1)))))
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (uHom.{u} (algebraMap (StageRing 1) (FibreRing 1)))))
     (by apply ObjectProperty.hom_ext; exact Category.comp_id _)
 
 /-- **The situation of the counterexample**: `f : X = Spec B₀ ⟶ Y = Spec ℚ[t]` with `F = 𝒪_X`. -/
@@ -121,10 +123,10 @@ def situation : QuotientSituation B baseScheme (contains_baseScheme B) where
   f := (schemeSpaceFunctor B _ _).map (sourceHom B)
   F := SheafOfModules.unit _
   quasicoherent :=
-    haveI : (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
+    haveI : (SheafOfModules.IsFinitePresentationOnSite (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
         (Space.smallEtaleRingedSite B
         _ _ ((schemeSpaceFunctor B _ _).obj (sourceObj B)).obj
-          ((schemeSpaceFunctor B _ _).obj (sourceObj B)).property).O)).IsFinitePresentationOnSite :=
+          ((schemeSpaceFunctor B _ _).obj (sourceObj B)).property).O))) :=
       SheafOfModules.isFinitePresentationOnSite_unit
     inferInstance
 
@@ -134,11 +136,11 @@ def situation : QuotientSituation B baseScheme (contains_baseScheme B) where
 abbrev stageObj (i : Stage.{u}) : BigFppfOver B baseScheme (contains_baseScheme B) :=
   siteObject B baseScheme (contains_baseScheme B)
     (AlgebraicGeometry.Space.contains_spec_of_countable B _)
-    (Spec.map (uHom.{u} (stageMap (one_dvd i.poly))))
+    (AlgebraicGeometry.Spec.map (uHom.{u} (stageMap (one_dvd i.poly))))
 
 /-- The structure morphism `T_g ⟶ Y`. -/
 abbrev stageHom (i : Stage.{u}) : stageObj B i ⟶ baseObj B :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (uHom.{u} (stageMap (one_dvd i.poly)))))
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (uHom.{u} (stageMap (one_dvd i.poly)))))
     (by apply ObjectProperty.hom_ext; exact Category.comp_id _)
 
 /-- The stage `T_g`, as a test scheme over `Y`. -/
@@ -149,11 +151,11 @@ abbrev stageTest (i : Stage.{u}) : SchemesOver (situation B).Y :=
 abbrev genericObj : BigFppfOver B baseScheme (contains_baseScheme B) :=
   siteObject B baseScheme (contains_baseScheme B)
     (AlgebraicGeometry.Space.contains_spec_of_countable B _)
-    (Spec.map (uHom.{u} (toFraction (one_ne_zero (α := ℚ[X])))))
+    (AlgebraicGeometry.Spec.map (uHom.{u} (toFraction (one_ne_zero (α := ℚ[X])))))
 
 /-- The structure morphism `T ⟶ Y`. -/
 abbrev genericHom : genericObj B ⟶ baseObj B :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (uHom.{u} (toFraction (one_ne_zero (α := ℚ[X]))))))
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (uHom.{u} (toFraction (one_ne_zero (α := ℚ[X]))))))
     (by apply ObjectProperty.hom_ext; exact Category.comp_id _)
 
 /-- The limit `T`, as a test scheme over `Y`. -/
@@ -162,20 +164,20 @@ abbrev genericTest : SchemesOver (situation B).Y :=
 
 /-- The transition maps of the stages commute with their structure morphisms. -/
 theorem specMap_stageMap_comp {g h : ℚ[X]} (hgh : g ∣ h) :
-    Spec.map (uHom.{u} (stageMap hgh)) ≫ Spec.map (uHom.{u} (stageMap (one_dvd g))) =
-      Spec.map (uHom.{u} (stageMap (one_dvd h))) := by
-  rw [← Spec.map_comp, uHom_comp, stageMap_trans]
+    AlgebraicGeometry.Spec.map (uHom.{u} (stageMap hgh)) ≫ AlgebraicGeometry.Spec.map (uHom.{u} (stageMap (one_dvd g))) =
+      AlgebraicGeometry.Spec.map (uHom.{u} (stageMap (one_dvd h))) := by
+  rw [← AlgebraicGeometry.Spec.map_comp, uHom_comp, stageMap_trans]
 
 /-- The projections `T ⟶ T_g` commute with the structure morphisms. -/
 theorem specMap_toFraction_comp {g : ℚ[X]} (hg : g ≠ 0) :
-    Spec.map (uHom.{u} (toFraction hg)) ≫ Spec.map (uHom.{u} (stageMap (one_dvd g))) =
-      Spec.map (uHom.{u} (toFraction (one_ne_zero (α := ℚ[X])))) := by
-  rw [← Spec.map_comp, uHom_comp, toFraction_comp_stageMap]
+    AlgebraicGeometry.Spec.map (uHom.{u} (toFraction hg)) ≫ AlgebraicGeometry.Spec.map (uHom.{u} (stageMap (one_dvd g))) =
+      AlgebraicGeometry.Spec.map (uHom.{u} (toFraction (one_ne_zero (α := ℚ[X])))) := by
+  rw [← AlgebraicGeometry.Spec.map_comp, uHom_comp, toFraction_comp_stageMap]
 
 /-- The transition morphism `T_h ⟶ T_g` for `g ∣ h`. -/
 def stageTransition {i j : Stage.{u}} (hij : j.poly ∣ i.poly) : stageTest B i ⟶ stageTest B j :=
   CostructuredArrow.homMk
-    (Over.homMk (ObjectProperty.homMk (Spec.map (uHom.{u} (stageMap hij))))
+    (Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (uHom.{u} (stageMap hij))))
       (by apply ObjectProperty.hom_ext; exact specMap_stageMap_comp hij))
     (by
       refine ((schemeSpaceFunctor B _ _).map_comp _ _).symm.trans (congrArg _ ?_)
@@ -191,20 +193,20 @@ def stageDiagram : Stage.{u} ⥤ SchemesOver (situation B).Y where
     apply CostructuredArrow.hom_ext
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
-    change Spec.map (uHom.{u} (stageMap _)) = 𝟙 _
-    rw [uHom_congr (stageMap_refl i.poly), uHom_id, Spec.map_id]
+    change AlgebraicGeometry.Spec.map (uHom.{u} (stageMap _)) = 𝟙 _
+    rw [uHom_congr (stageMap_refl i.poly), uHom_id, AlgebraicGeometry.Spec.map_id]
   map_comp f g := by
     apply CostructuredArrow.hom_ext
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
-    change Spec.map (uHom.{u} (stageMap _)) =
-      Spec.map (uHom.{u} (stageMap _)) ≫ Spec.map (uHom.{u} (stageMap _))
-    rw [← Spec.map_comp, uHom_comp, stageMap_trans]
+    change AlgebraicGeometry.Spec.map (uHom.{u} (stageMap _)) =
+      AlgebraicGeometry.Spec.map (uHom.{u} (stageMap _)) ≫ AlgebraicGeometry.Spec.map (uHom.{u} (stageMap _))
+    rw [← AlgebraicGeometry.Spec.map_comp, uHom_comp, stageMap_trans]
 
 /-- The projection `T ⟶ T_g`. -/
 def stageConeπ (i : Stage.{u}) : genericTest B ⟶ stageTest B i :=
   CostructuredArrow.homMk
-    (Over.homMk (ObjectProperty.homMk (Spec.map (uHom.{u} (toFraction i.ne_zero))))
+    (Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (uHom.{u} (toFraction i.ne_zero))))
       (by apply ObjectProperty.hom_ext; exact specMap_toFraction_comp i.ne_zero))
     (by
       refine ((schemeSpaceFunctor B _ _).map_comp _ _).symm.trans (congrArg _ ?_)
@@ -221,14 +223,14 @@ def stageCone : Cone (stageDiagram B) where
         apply CostructuredArrow.hom_ext
         apply Over.OverMorphism.ext
         apply ObjectProperty.hom_ext
-        change 𝟙 _ ≫ Spec.map (uHom.{u} (toFraction j.ne_zero)) =
-          Spec.map (uHom.{u} (toFraction i.ne_zero)) ≫ Spec.map (uHom.{u} (stageMap _))
-        rw [Category.id_comp, ← Spec.map_comp, uHom_comp, toFraction_comp_stageMap] }
+        change 𝟙 _ ≫ AlgebraicGeometry.Spec.map (uHom.{u} (toFraction j.ne_zero)) =
+          AlgebraicGeometry.Spec.map (uHom.{u} (toFraction i.ne_zero)) ≫ AlgebraicGeometry.Spec.map (uHom.{u} (stageMap _))
+        rw [Category.id_comp, ← AlgebraicGeometry.Spec.map_comp, uHom_comp, toFraction_comp_stageMap] }
 
 /-- **`Spec ℚ(t)` is the limit of the `Spec ℚ[t]_g`**: `Spec` turns the filtered colimit
 `ℚ(t) = colim ℚ[t]_g` into a limit of schemes. -/
 def isLimitStageCone : IsLimit ((situation B).testScheme.mapCone (stageCone B)) :=
-  isLimitOfPreserves Scheme.Spec
+  isLimitOfPreserves AlgebraicGeometry.Scheme.Spec
     (isLimitConeOfCoconeLeftOp stageRingDiagram.{u}.rightOp isColimitFractionCocone)
 
 /-! ### The base change to a stage -/
@@ -241,25 +243,25 @@ variable (i : Stage.{u})
 abbrev fibreObj : BigFppfOver B baseScheme (contains_baseScheme B) :=
   siteObject B baseScheme (contains_baseScheme B)
     (AlgebraicGeometry.Space.contains_spec_of_countable B _)
-    (Spec.map (uHom.{u} (algebraMap (StageRing i.poly) (FibreRing i.poly))) ≫
-      Spec.map (uHom.{u} (stageMap (one_dvd i.poly))))
+    (AlgebraicGeometry.Spec.map (uHom.{u} (algebraMap (StageRing i.poly) (FibreRing i.poly))) ≫
+      AlgebraicGeometry.Spec.map (uHom.{u} (stageMap (one_dvd i.poly))))
 
 /-- The projection `Spec R_g ⟶ X`. -/
 abbrev fibreToSource : fibreObj B i ⟶ sourceObj B :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (uHom.{u} (fibreMap i.poly)))) (by
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (uHom.{u} (fibreMap i.poly)))) (by
     apply ObjectProperty.hom_ext
-    change Spec.map _ ≫ Spec.map _ = Spec.map _ ≫ Spec.map _
-    rw [← Spec.map_comp, ← Spec.map_comp, uHom_comp, uHom_comp, fibreMap_comp_algebraMap])
+    change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ = AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _
+    rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, uHom_comp, uHom_comp, fibreMap_comp_algebraMap])
 
 /-- The projection `Spec R_g ⟶ T_g`. -/
 abbrev fibreToStage : fibreObj B i ⟶ stageObj B i :=
   Over.homMk (ObjectProperty.homMk
-    (Spec.map (uHom.{u} (algebraMap (StageRing i.poly) (FibreRing i.poly))))) rfl
+    (AlgebraicGeometry.Spec.map (uHom.{u} (algebraMap (StageRing i.poly) (FibreRing i.poly))))) rfl
 
 /-- **`Spec R_g = X ×_Y T_g`** in the site. -/
 theorem isPullback_fibreObj :
     IsPullback (fibreToSource B i) (fibreToStage B i) (sourceHom B) (stageHom B i) := by
-  have h := isPullback_SpecMap_of_isPushout _ _ _ _ (isPushout_fibreRing.{u} i.poly)
+  have h := AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _ (isPushout_fibreRing.{u} i.poly)
   have _ : ReflectsLimit (cospan (sourceHom B) (stageHom B i))
       (BigFppfOver.toScheme B baseScheme (contains_baseScheme B)) :=
     reflectsLimit_of_reflectsIsomorphisms _ _
@@ -330,7 +332,7 @@ def quotientModuleBotIso (T : SchemesOver (situation B).Y) :
 
 /-- `F_T = (X_T ⟶ X)^*𝒪_X` is of finite presentation. -/
 theorem isFinitePresentationOnSite_baseChangeModule (T : SchemesOver (situation B).Y) :
-    ((situation B).baseChangeModule T).IsFinitePresentationOnSite :=
+    (SheafOfModules.IsFinitePresentationOnSite ((situation B).baseChangeModule T)) :=
   isFinitePresentationOnSite_modulePullback B _ _ ((situation B).sourceProjection T)
     (situation B).F SheafOfModules.isFinitePresentationOnSite_unit
 
@@ -340,7 +342,7 @@ theorem bot_mem_finitePresentationQuotients :
     zeroSubobject ((situation B).baseChangeModule (genericTest B)) ∈
       (situation B).finitePresentationQuotients (genericTest B) := by
   have hfp :
-      ((situation B).quotientModule (genericTest B) (zeroSubobject _)).IsFinitePresentationOnSite :=
+      (SheafOfModules.IsFinitePresentationOnSite ((situation B).quotientModule (genericTest B) (zeroSubobject _))) :=
     SheafOfModules.IsFinitePresentationOnSite.of_iso (quotientModuleBotIso B _).symm
       (isFinitePresentationOnSite_baseChangeModule B _)
   have := hfp
@@ -360,10 +362,10 @@ def genericChart : Space.SmallEtale B _ _ ((situation B).space (genericTest B)).
 
 /-- The generic point `T ⟶ X` of `X = Spec B₀`, `y_a ↦ 0`. -/
 abbrev genericToSource : genericObj B ⟶ sourceObj B :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (uHom.{u} genericFibre))) (by
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (uHom.{u} genericFibre))) (by
     apply ObjectProperty.hom_ext
-    change Spec.map _ ≫ Spec.map _ = Spec.map _
-    rw [← Spec.map_comp, uHom_comp, show genericFibre.comp (algebraMap (StageRing 1)
+    change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ = AlgebraicGeometry.Spec.map _
+    rw [← AlgebraicGeometry.Spec.map_comp, uHom_comp, show genericFibre.comp (algebraMap (StageRing 1)
       (FibreRing 1)) = toFraction (one_ne_zero (α := ℚ[X])) from
         RingHom.ext genericFibre_algebraMap])
 
@@ -378,7 +380,7 @@ theorem nontrivial_genericChart :
     Nontrivial (chartRing B baseScheme (contains_baseScheme B)
       ((situation B).space (genericTest B)).obj
       ((situation B).space (genericTest B)).property (genericChart B)) := by
-  let s : genericObj B ⟶ pullback (HomSituation.affineTestHom (genericTest B)) (sourceHom B) :=
+  let s : genericObj B ⟶ Limits.pullback (HomSituation.affineTestHom (genericTest B)) (sourceHom B) :=
     pullback.lift (𝟙 _) (genericToSource B) (by
       rw [Category.id_comp, affineTestHom_genericTest]
       apply Over.OverMorphism.ext
@@ -386,9 +388,9 @@ theorem nontrivial_genericChart :
       exact congrArg (·.hom) (Over.w (genericToSource B)).symm)
   have x : chartScheme (genericChart B) :=
     (BigFppfOver.toScheme B _ _).map s (Nonempty.some (inferInstance :
-      Nonempty (Spec (uR.{u} (FractionRing ℚ[X])))))
+      Nonempty (AlgebraicGeometry.Spec (uR.{u} (FractionRing ℚ[X])))))
   have : Nonempty (⊤ : (chartScheme (genericChart B)).Opens) := ⟨⟨x, trivial⟩⟩
-  exact Scheme.component_nontrivial (chartScheme (genericChart B)) ⊤
+  exact AlgebraicGeometry.Scheme.component_nontrivial (chartScheme (genericChart B)) ⊤
 
 /-- **`F_T` is not zero.** -/
 theorem not_isZero_baseChangeModule_generic :
@@ -420,13 +422,13 @@ def fibreChartRingEquiv (i : Stage.{u}) :
     chartRing B baseScheme (contains_baseScheme B) ((situation B).space (stageTest B i)).obj
       ((situation B).space (stageTest B i)).property (fibreChart B i) ≃+*
       FibreRing i.poly :=
-  (Scheme.ΓSpecIso (uR.{u} (FibreRing i.poly))).commRingCatIsoToRingEquiv.trans
+  (AlgebraicGeometry.Scheme.ΓSpecIso (uR.{u} (FibreRing i.poly))).commRingCatIsoToRingEquiv.trans
     ULift.ringEquiv
 
 /-- The ring isomorphism `𝒪(T_g) ≅ ℚ[t]_g`. -/
 def stageRingEquiv (i : Stage.{u}) :
     Γ(chartScheme (idChart B _ _ (stageObj B i)), ⊤) ≃+* StageRing i.poly :=
-  (Scheme.ΓSpecIso (uR.{u} (StageRing i.poly))).commRingCatIsoToRingEquiv.trans
+  (AlgebraicGeometry.Scheme.ΓSpecIso (uR.{u} (StageRing i.poly))).commRingCatIsoToRingEquiv.trans
     ULift.ringEquiv
 
 /-- The ring isomorphisms of the chart and of the stage are compatible with `ℚ[t]_g → R_g`. -/
@@ -436,7 +438,7 @@ theorem fibreChartRingEquiv_appTop (i : Stage.{u})
         (((BigFppfOver.toScheme B _ _).map (fibreToStage B i)).appTop.hom c) =
       algebraMap (StageRing i.poly) (FibreRing i.poly) (stageRingEquiv B i c) :=
   congrArg (fun k => (ULift.down (k.hom c) : FibreRing i.poly))
-    (Scheme.ΓSpecIso_naturality (uHom.{u} (algebraMap (StageRing i.poly) (FibreRing i.poly))))
+    (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (uHom.{u} (algebraMap (StageRing i.poly) (FibreRing i.poly))))
 
 /-- **No finitely presented quotient at a stage pulls back to the identity quotient over `T`.** -/
 theorem quotientPullback_ne_bot (i : Stage.{u})
@@ -446,22 +448,22 @@ theorem quotientPullback_ne_bot (i : Stage.{u})
   let D := situation B
   let T := stageTest B i
   let U := fibreChart B i
-  have hqc : (D.quotientModule T K).IsQuasicoherentOnSite := hK.1.1
-  have hU : IsAffine (chartScheme U) := inferInstanceAs (IsAffine (Spec _))
-  have hV : IsAffine (chartScheme (idChart B _ _ (stageObj B i))) :=
-    inferInstanceAs (IsAffine (Spec _))
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite (D.quotientModule T K)) := hK.1.1
+  have hU : AlgebraicGeometry.IsAffine (chartScheme U) := inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
+  have hV : AlgebraicGeometry.IsAffine (chartScheme (idChart B _ _ (stageObj B i))) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
   have hflat := flat_sections_of_isFlatOver_chartDiagram _ _ _ (D.projection T)
     (D.quotientModule T K) hqc hK.1.2 (fibreChartDiagram B i) hU hV
   have hfp := module_finitePresentation_sections_of_isFinitePresentationOnSite
     (D.quotientModule T K) hqc hK.2 U hU
   let e := modulePullbackUnitIso B _ _ (D.sourceProjection T)
   let q := e.inv ≫ D.quotientProjection T K
-  have hunit : (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
+  have hunit : (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
       (Space.smallEtaleRingedSite B _ _ (D.space T).obj
-          (D.space T).property).O)).IsQuasicoherentOnSite :=
-    have : (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
+          (D.space T).property).O))) :=
+    have : (SheafOfModules.IsFinitePresentationOnSite (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
         (Space.smallEtaleRingedSite B _ _ (D.space T).obj
-          (D.space T).property).O)).IsFinitePresentationOnSite :=
+          (D.space T).property).O))) :=
       SheafOfModules.isFinitePresentationOnSite_unit
     inferInstance
   have hsurj := surjective_val_app_of_epi_of_isQuasicoherentOnSite q
@@ -485,6 +487,7 @@ theorem quotientPullback_ne_bot (i : Stage.{u})
 end AlgebraicGeometry.QuotientFunctorCounterexample
 
 namespace AlgebraicGeometry.Space.QuotientSituation
+open scoped _root_.AlgebraicGeometry
 
 open QuotientFunctorCounterexample
 
@@ -501,26 +504,28 @@ along the limit `Spec ℚ(t) = lim Spec ℚ[t]_g`: the identity quotient over `S
 no stage.  The statement holds once `f` is also locally of finite presentation, which is
 `finitePresentationQuotientsFunctor_limitPreserving_of_isLocallyOfFinitePresentation`. -/
 theorem not_forall_finitePresentationQuotientsFunctor_limitPreserving :
-    ¬ ∀ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (D : QuotientSituation B S hS),
+    ¬ ∀ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (D : QuotientSituation B S hS),
         IsQuasiCompact B S hS D.f.hom → IsQuasiSeparated B S hS D.f.hom →
-        D.F.IsFinitePresentationOnSite →
+        (SheafOfModules.IsFinitePresentationOnSite D.F) →
         LimitPreserving.{u, u + 1, u, u} D.testScheme D.finitePresentationQuotientsFunctor := by
   intro h
-  obtain ⟨B, -⟩ := BigFppfSite.exists_contains (Spec (.of (ULift.{u} ℚ)))
+  obtain ⟨B, -⟩ := BigFppfSite.exists_contains (AlgebraicGeometry.Spec (.of (ULift.{u} ℚ)))
   have hqc : IsQuasiCompact B _ _ (situation B).f.hom :=
     isQuasiCompact_of_presheaf_quasiCompact B _ _
-      ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B _ _ @QuasiCompact (sourceHom B)).2
-        (inferInstanceAs (QuasiCompact (Spec.map _))))
+      ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B _ _ @AlgebraicGeometry.QuasiCompact (sourceHom B)).2
+        (inferInstanceAs (AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map _))))
   have hqs : IsQuasiSeparated B _ _ (situation B).f.hom :=
     isQuasiSeparated_of_isSeparated B _ _
       (isSeparated_yoneda_map_of_isAffine B _ _ (sourceHom B)
-        (inferInstanceAs (IsAffine (Spec _))) (inferInstanceAs (IsAffine (Spec _))))
+        (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))) (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))))
   obtain ⟨hcol⟩ := h B _ _ (situation B) hqc hqs SheafOfModules.isFinitePresentationOnSite_unit
     QuotientFunctorCounterexample.Stage.{u} (stageDiagram B) (stageCone B) (isLimitStageCone B)
-    (fun _ => inferInstanceAs (IsAffine (Spec _))) (inferInstanceAs (IsAffine (Spec _)))
+    (fun _ => inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))) (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _)))
   obtain ⟨j, K, hK⟩ := Types.jointly_surjective_of_isColimit hcol
     (⟨zeroSubobject _, bot_mem_finitePresentationQuotients B⟩ :
       (situation B).finitePresentationQuotientsFunctor.obj (op (genericTest B)))
   exact quotientPullback_ne_bot B j.unop K.val K.property (congrArg Subtype.val hK)
 
 end AlgebraicGeometry.Space.QuotientSituation
+end
+end Stacks

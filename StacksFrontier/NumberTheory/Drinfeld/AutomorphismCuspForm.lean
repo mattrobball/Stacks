@@ -483,7 +483,7 @@ public theorem exists_isIntUnit_isPrincUnit (α : K ≃+* K)
   set c := diagUnit k hκ
   have hc : IsPrincUnit c := by
     refine ⟨⟨κ, fun v => rfl⟩, ⟨κ⁻¹, fun v => ?_⟩⟩
-    have : ((c⁻¹ : (AdeleRing K)ˣ) : AdeleRing K) = diag k K κ⁻¹ :=
+    have : ((c⁻¹ : (AdeleRing K)ˣ) : AdeleRing K) = GlobalFunctionField.diag k K κ⁻¹ :=
       Units.inv_eq_of_mul_eq_one_right
         (by rw [coe_diagUnit, ← map_mul, mul_inv_cancel₀ hκ, map_one])
     rw [this]

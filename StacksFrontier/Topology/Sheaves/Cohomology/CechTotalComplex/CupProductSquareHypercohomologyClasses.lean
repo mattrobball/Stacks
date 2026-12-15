@@ -31,7 +31,7 @@ common covering, where
 @[expose] public noncomputable section
 
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory ComplexShape
+open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
 open TopologicalSpace AlgebraicGeometry
 open Stacks.Cohomology.GlobalKunneth (baseRing)
 open Stacks.SheafOfModules.Tensor (ringSheaf)

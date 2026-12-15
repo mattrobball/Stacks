@@ -26,13 +26,15 @@ smooth.
 * [Stacks Project, Tag 04QP](https://stacks.math.columbia.edu/tag/04QP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v₁ u₁
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A sheaf of modules isomorphic to a free sheaf of modules is locally free. -/
 private alias isLocallyFree_of_iso_toFree := isLocallyFree_of_iso_free
@@ -46,9 +48,9 @@ which is a group object over `Spec k`. Then `f` is smooth. -/
   sga "3 XII 1.0" "partial",
   sga "3 XV 4.6" "(2), special case"]
 theorem smooth_of_isReduced_groupScheme_of_perfectField (k : Type u) [Field k] [PerfectField k]
-    (G : Scheme.{u}) (f : G ⟶ Spec (CommRingCat.of k)) [GrpObj (Over.mk f)]
-    [LocallyOfFiniteType f] [IsReduced G] :
-    Smooth f := by
+    (G : AlgebraicGeometry.Scheme.{u}) (f : G ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) [GrpObj (Over.mk f)]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsReduced G] :
+    AlgebraicGeometry.Smooth f := by
   obtain ⟨I, ⟨e⟩⟩ :=
     GroupSchemeDifferentials.exists_free_iso_relativeDifferentials_of_field k G f
   exact smooth_of_isLocallyFree_relativeDifferentials_of_perfectField f
@@ -57,3 +59,4 @@ theorem smooth_of_isReduced_groupScheme_of_perfectField (k : Type u) [Field k] [
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -99,7 +99,7 @@ def pderivFiber (j : Fin (n + 1))
     (x : ProjectiveSpectrum.top (ProjPolyChart.polyGrading R n)) :
     Derivation R (Localization x.asHomogeneousIdeal.toIdeal.primeCompl)
       (Localization x.asHomogeneousIdeal.toIdeal.primeCompl) :=
-  (MvPolynomial.pderiv j).localization x.asHomogeneousIdeal.toIdeal.primeCompl _
+  (Derivation.localization (MvPolynomial.pderiv j) x.asHomogeneousIdeal.toIdeal.primeCompl _)
 
 /-- **The quotient rule** for `pderivFiber`: the extension of `∂/∂Tⱼ` sends the fraction `a / s`
 to `(s ∂ⱼa - a ∂ⱼs) / s²`. -/
@@ -132,7 +132,7 @@ the zero submodule, and the derivative indeed vanishes: a degree-zero polynomial
 -/
 theorem pderiv_mem_integerGrading (j : Fin (n + 1)) {k : ℕ}
     {f : MvPolynomial (Fin (n + 1)) R} (hf : f ∈ ProjPolyChart.polyGrading R n k) :
-    MvPolynomial.pderiv j f ∈ integerGrading (ProjPolyChart.polyGrading R n) ((k : ℤ) - 1) := by
+    MvPolynomial.pderiv j f ∈ ProjectiveSpectrum.Proj.integerGrading (ProjPolyChart.polyGrading R n) ((k : ℤ) - 1) := by
   have hf' : f.IsHomogeneous k := (MvPolynomial.mem_homogeneousSubmodule _ _).1 hf
   match k with
   | 0 =>
@@ -140,7 +140,7 @@ theorem pderiv_mem_integerGrading (j : Fin (n + 1)) {k : ℕ}
     exact zero_mem _
   | m + 1 =>
     have hcast : ((m + 1 : ℕ) : ℤ) - 1 = ((m : ℕ) : ℤ) := by push_cast; ring
-    rw [hcast, integerGrading_natCast, mem_homogeneousSubmodule]
+    rw [hcast, ProjectiveSpectrum.Proj.integerGrading_natCast, ProjectiveSpectrum.Proj.mem_homogeneousSubmodule]
     exact (MvPolynomial.mem_homogeneousSubmodule _ _).2 hf'.pderiv
 
 /-- The numerator produced by the quotient rule from a fraction of two polynomials homogeneous
@@ -149,7 +149,7 @@ degree `2k - 1` for the total-degree grading. -/
 theorem quotient_num_mem (j : Fin (n + 1)) {k : ℕ} {m s : MvPolynomial (Fin (n + 1)) R}
     (hm : m ∈ ProjPolyChart.polyGrading R n k) (hs : s ∈ ProjPolyChart.polyGrading R n k) :
     s * MvPolynomial.pderiv j m - m * MvPolynomial.pderiv j s ∈
-      twistGrading (ProjPolyChart.polyGrading R n) (-1) ((2 * k : ℕ) : ℤ) := by
+      ProjectiveSpectrum.Proj.twistGrading (ProjPolyChart.polyGrading R n) (-1) ((2 * k : ℕ) : ℤ) := by
   have hm' : m.IsHomogeneous k := (MvPolynomial.mem_homogeneousSubmodule _ _).1 hm
   have hs' : s.IsHomogeneous k := (MvPolynomial.mem_homogeneousSubmodule _ _).1 hs
   match k with
@@ -159,7 +159,7 @@ theorem quotient_num_mem (j : Fin (n + 1)) {k : ℕ} {m s : MvPolynomial (Fin (n
     simp
   | k + 1 =>
     have hcast : ((2 * (k + 1) : ℕ) : ℤ) + (-1) = ((2 * k + 1 : ℕ) : ℤ) := by push_cast; ring
-    rw [twistGrading_apply, hcast, integerGrading_natCast, mem_homogeneousSubmodule]
+    rw [ProjectiveSpectrum.Proj.twistGrading_apply, hcast, ProjectiveSpectrum.Proj.integerGrading_natCast, ProjectiveSpectrum.Proj.mem_homogeneousSubmodule]
     have hdeg : k + 1 + k = 2 * k + 1 := by omega
     refine Submodule.sub_mem _ ?_ ?_
     · exact (MvPolynomial.mem_homogeneousSubmodule _ _).2 (hdeg ▸ hs'.mul hm'.pderiv)
@@ -174,8 +174,8 @@ theorem pderivSection_mem (j : Fin (n + 1))
     (a : (ProjectiveSpectrum.Proj.structureSheaf
       (ProjPolyChart.polyGrading R n)).obj.obj (op U)) :
     (fun x : U => pderivFiber R n j x.val (HomogeneousLocalization.val (a.val x))) ∈
-      moduleSections (ProjPolyChart.polyGrading R n)
-        (twistGrading (ProjPolyChart.polyGrading R n) (-1)) U := by
+      ProjectiveSpectrum.Proj.moduleSections (ProjPolyChart.polyGrading R n)
+        (ProjectiveSpectrum.Proj.twistGrading (ProjPolyChart.polyGrading R n) (-1)) U := by
   intro x
   obtain ⟨V, hxV, i, k, m, s, hnin, hval⟩ := a.property x
   refine ⟨V, hxV, i, 2 * k,
@@ -198,8 +198,8 @@ def pderivApp (j : Fin (n + 1))
     (U : Opens (ProjectiveSpectrum.top (ProjPolyChart.polyGrading R n))) :
     (ProjectiveSpectrum.Proj.structureSheaf
         (ProjPolyChart.polyGrading R n)).obj.obj (op U) →+
-      moduleSections (ProjPolyChart.polyGrading R n)
-        (twistGrading (ProjPolyChart.polyGrading R n) (-1)) U where
+      ProjectiveSpectrum.Proj.moduleSections (ProjPolyChart.polyGrading R n)
+        (ProjectiveSpectrum.Proj.twistGrading (ProjPolyChart.polyGrading R n) (-1)) U where
   toFun a := ⟨fun x => pderivFiber R n j x.val (HomogeneousLocalization.val (a.val x)),
     pderivSection_mem R n j U a⟩
   map_zero' := by
@@ -225,8 +225,8 @@ theorem pderivApp_res (j : Fin (n + 1))
     {U V : Opens (ProjectiveSpectrum.top (ProjPolyChart.polyGrading R n))} (i : V ⟶ U)
     (a : (ProjectiveSpectrum.Proj.structureSheaf
       (ProjPolyChart.polyGrading R n)).obj.obj (op U)) :
-    (modulePresheaf (ProjPolyChart.polyGrading R n)
-        (twistGrading (ProjPolyChart.polyGrading R n) (-1))).map i.op (pderivApp R n j U a) =
+    (ProjectiveSpectrum.Proj.modulePresheaf (ProjPolyChart.polyGrading R n)
+        (ProjectiveSpectrum.Proj.twistGrading (ProjPolyChart.polyGrading R n) (-1))).map i.op (pderivApp R n j U a) =
       pderivApp R n j V ((ProjectiveSpectrum.Proj.structureSheaf
         (ProjPolyChart.polyGrading R n)).obj.map i.op a) := rfl
 
@@ -237,22 +237,22 @@ theorem pderivApp_map (j : Fin (n + 1))
       (ProjPolyChart.polyGrading R n)).obj.obj W) :
     pderivApp R n j W'.unop
         ((ProjectiveSpectrum.Proj.structureSheaf (ProjPolyChart.polyGrading R n)).obj.map f a) =
-      (modulePresheaf (ProjPolyChart.polyGrading R n)
-        (twistGrading (ProjPolyChart.polyGrading R n) (-1))).map f
+      (ProjectiveSpectrum.Proj.modulePresheaf (ProjPolyChart.polyGrading R n)
+        (ProjectiveSpectrum.Proj.twistGrading (ProjPolyChart.polyGrading R n) (-1))).map f
           (pderivApp R n j W.unop a) := rfl
 
 /-- Addition of sections of a twist is pointwise addition in the fibres. -/
 theorem add_sections_apply (d : ℤ)
     (U : Opens (ProjectiveSpectrum.top (ProjPolyChart.polyGrading R n)))
-    (σ τ : moduleSections (ProjPolyChart.polyGrading R n)
-      (twistGrading (ProjPolyChart.polyGrading R n) d) U) (x : U) :
+    (σ τ : ProjectiveSpectrum.Proj.moduleSections (ProjPolyChart.polyGrading R n)
+      (ProjectiveSpectrum.Proj.twistGrading (ProjPolyChart.polyGrading R n) d) U) (x : U) :
     (σ + τ).val x = σ.val x + τ.val x := rfl
 
 /-- The fibre of a twist at `x` is the localization of `R[T]` at `x`, and the action of that
 localization on the fibre is its own multiplication. -/
 theorem fiber_smul_eq_mul (x : ProjectiveSpectrum.top (ProjPolyChart.polyGrading R n))
     (u : Localization x.asHomogeneousIdeal.toIdeal.primeCompl)
-    (v : ModuleFiber (M := MvPolynomial (Fin (n + 1)) R)
+    (v : ProjectiveSpectrum.Proj.ModuleFiber (M := MvPolynomial (Fin (n + 1)) R)
       (ProjPolyChart.polyGrading R n) x) :
     u • v = u * v := rfl
 
@@ -262,8 +262,8 @@ theorem smul_sections_apply' (d : ℤ)
     (U : Opens (ProjectiveSpectrum.top (ProjPolyChart.polyGrading R n)))
     (r : (ProjectiveSpectrum.Proj.structureSheaf
       (ProjPolyChart.polyGrading R n)).obj.obj (op U))
-    (σ : moduleSections (ProjPolyChart.polyGrading R n)
-      (twistGrading (ProjPolyChart.polyGrading R n) d) U) (x : U) :
+    (σ : ProjectiveSpectrum.Proj.moduleSections (ProjPolyChart.polyGrading R n)
+      (ProjectiveSpectrum.Proj.twistGrading (ProjPolyChart.polyGrading R n) d) U) (x : U) :
     (r • σ).val x = HomogeneousLocalization.val (r.val x) • σ.val x := rfl
 
 /-- `smul_sections_apply'` with the action rewritten as multiplication in the localization at
@@ -272,8 +272,8 @@ theorem smul_sections_apply (d : ℤ)
     (U : Opens (ProjectiveSpectrum.top (ProjPolyChart.polyGrading R n)))
     (r : (ProjectiveSpectrum.Proj.structureSheaf
       (ProjPolyChart.polyGrading R n)).obj.obj (op U))
-    (σ : moduleSections (ProjPolyChart.polyGrading R n)
-      (twistGrading (ProjPolyChart.polyGrading R n) d) U) (x : U) :
+    (σ : ProjectiveSpectrum.Proj.moduleSections (ProjPolyChart.polyGrading R n)
+      (ProjectiveSpectrum.Proj.twistGrading (ProjPolyChart.polyGrading R n) d) U) (x : U) :
     (r • σ).val x = HomogeneousLocalization.val (r.val x) * σ.val x :=
   (smul_sections_apply' R n d U r σ x).trans (fiber_smul_eq_mul R n x.val _ _)
 
@@ -394,7 +394,7 @@ abbrev projSpace : Scheme.{u} := AlgebraicGeometry.Proj (ProjPolyChart.polyGradi
 
 /-- The twist `𝒪(-1)` on `P^n_R`, regarded as a sheaf of modules over the scheme. -/
 def twistMinusOne : (projSpace R n).Modules :=
-  twistingSheaf (ProjPolyChart.polyGrading R n) (-1)
+  ProjectiveSpectrum.Proj.twistingSheaf (ProjPolyChart.polyGrading R n) (-1)
 
 /-- **`∂/∂Tⱼ` as a derivation of `𝒪_X` with values in `𝒪_X(-1)`**, relative to the constant
 presheaf of rings `ℤ`. Its three constituents are the additive maps on sections, the Leibniz

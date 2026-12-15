@@ -25,8 +25,8 @@ comparison of the two models: `StacksDraft.DerivedModel.derivedPullbackModelIso`
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -45,8 +45,8 @@ comparison `Lf^*(K ⊗ᴸ L) ⟶ Lf^*K ⊗ᴸ Lf^*L` of the standard model trans
 comparisons `derivedPullbackModelIso` and `derivedTensorProductFunctorModelIso`. -/
 theorem derivedPullbackCanonicalMonoidal_δ_model
     (K L : @DerivedCategory Y.Modules _ _ (HasDerivedCategory.standard _)) :
-    @Functor.OplaxMonoidal.δ _ _ (Scheme.Modules.canonicalDerivedMonoidal Y) _ _
-        (Scheme.Modules.canonicalDerivedMonoidal X) (derivedPullback f)
+    @Functor.OplaxMonoidal.δ _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y) _ _
+        (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X) (derivedPullback f)
         (Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackCanonicalMonoidal
           f.toLRSHom.toShHom).toOplaxMonoidal
         ((StacksDraft.DerivedModel.schemeModulesComparison Y).functor.obj K)
@@ -88,8 +88,8 @@ theorem isIso_quasiCoherentDerivedAdjunction_projectionMap [QuasiCompact f] [Qua
       ((DerivedCategory.homologyFunctor Y.Modules i).obj
         ((derivedPushforward f).obj K.obj)).IsQuasicoherent)
     (K : quasiCoherentDerivedCategory Y) (M : quasiCoherentDerivedCategory X) :
-    IsIso ((quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
-      hpush).projectionMap K M) :=
+    IsIso ((CategoryTheory.Adjunction.projectionMap (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
+      hpush) K M)) :=
   ProjectionFormulaMonoidal.isIso_projectionMap_of_comparison f hpush
     (derivedPullbackCanonicalMonoidal_δ_model f) K M
 
@@ -105,8 +105,8 @@ instance isIso_projectionFormulaMap_of_qcqs [QuasiCompact f] [QuasiSeparated f] 
 hypothesis `isQuasicoherent_homology_derivedPushforward_of_qcqs`. -/
 instance isIso_projectionMap_of_qcqs [QuasiCompact f] [QuasiSeparated f] [CompactSpace Y]
     (K : quasiCoherentDerivedCategory Y) (M : quasiCoherentDerivedCategory X) :
-    IsIso ((quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).projectionMap K M) :=
+    IsIso ((CategoryTheory.Adjunction.projectionMap (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs f)) K M)) :=
   isIso_quasiCoherentDerivedAdjunction_projectionMap f _ K M
 
 end Stacks.Duality

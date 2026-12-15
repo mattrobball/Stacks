@@ -266,8 +266,8 @@ right acyclic for the exact `H`, so the canonical comparison of Stacks 05T2 is i
 public def exactDerivedCompIso :
     (G ⋙ H).rightDerivedFunctorPlus ≅
       G.rightDerivedFunctorPlus ⋙ H.rightDerivedFunctorPlus :=
-  Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic G H
-    (fun I _ ↦ Functor.rightAcyclic_of_exact H (G.obj I))
+  CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic G H
+    (fun I _ ↦ CategoryTheory.Functor.rightAcyclic_of_exact H (G.obj I))
 
 /-- **The derived-functor unit of `R(H ∘ G)` composed with the composition isomorphism** is the
 iterated derived-functor unit. -/
@@ -276,7 +276,7 @@ public theorem unit_comp_exactDerivedCompIso_hom (M : HomotopyCategory.Plus B) :
         (exactDerivedCompIso G H).hom.app (DerivedCategory.Plus.Qh.obj M) =
       iteratedUnit G H M := by
   rw [iteratedUnit]
-  have h := Functor.rightDerivedFunctorPlusComp_fac_app G H M
+  have h := CategoryTheory.Functor.rightDerivedFunctorPlusComp_fac_app G H M
   simp only [map_mapHomotopyCategoryPlusCompIso_inv_app] at h
   simp only [mapHomotopyCategoryPlus_comp_obj, Category.id_comp] at h
   rw [exactUnitIso_hom]

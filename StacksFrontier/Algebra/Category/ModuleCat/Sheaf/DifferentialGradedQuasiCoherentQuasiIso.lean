@@ -61,13 +61,15 @@ for the two derived categories, and for the coefficient ring of the section alge
 * [Stacks Project, Lemma 22.35.6 (Tag 09S6)](https://stacks.math.columbia.edu/tag/09S6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe s t a m v u t' a' m' d e d' e'
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 /-! ### Naturality of the comparison map, and invariance of quasi-coherence -/
 
@@ -189,3 +191,4 @@ end QuasiIso
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

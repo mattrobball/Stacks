@@ -46,13 +46,15 @@ In namespace `AlgebraicGeometry.LocallyTopologicallyRingedSpace`:
 * [Stacks Project, Tag 0AIW](https://stacks.math.columbia.edu/tag/0AIW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalRing
 
@@ -213,3 +215,4 @@ end LocallyTopologicallyRingedSpace
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -59,17 +59,19 @@ The inputs, all proved here:
 * [Stacks Project, Tag 0GHD](https://stacks.math.columbia.edu/tag/0GHD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The presheaf represented by a locally Noetherian scheme of the big fppf site is a locally
 Noetherian algebraic space: every scheme étale over it is locally Noetherian. -/
@@ -77,10 +79,10 @@ theorem isLocallyNoetherian_yoneda (V : BigFppfOver B S hS)
     (hV : _root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)) :
     IsLocallyNoetherian B S hS (yoneda.obj V) := fun W q hq ↦
   (exists_atlas_iff_forall_etale B S hS _
-    (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V)
+    (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V)
     (isAlgebraicSpace_yoneda B S hS V)).mp
     ((exists_atlas_iff_of_representable B S hS _
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) _ (Iso.refl _)).2 hV)
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) _ (Iso.refl _)).2 hV)
     W q ((isEtale_iff_presheaf_of_yoneda B S hS q).1 hq)
 
 attribute [local instance] pointTopology
@@ -122,12 +124,12 @@ end Space
 
 namespace FormalSpace
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of fppf sheaves which is representable by objects of the site, with represented
 base changes locally of finite type, is locally of finite type in the sense of Stacks 0AM4. -/
 theorem isLocallyOfFiniteType_of_relative {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
-    (hf : (MorphismProperty.inverseImage (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+    (hf : (MorphismProperty.inverseImage (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1} f.hom) :
     IsLocallyOfFiniteType B S hS f := by
   refine ⟨isRepresentableByAlgebraicSpacesULift_of_relativelyRepresentable B S hS hf.rep,
@@ -149,7 +151,7 @@ open FormalSpace
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {c : ContractionSituation B S hS} {V : BigFppfOver B S hS}
     (d : ContractionEqualizer c V)
 
@@ -263,7 +265,7 @@ theorem isPullback_restrict_toAmbient :
     (ObjectProperty.hom_ext _ hpre.w) hpre
 
 /-- The fibre product `V_{/Z₁} ×_W V_{/Z₂}` of the two given morphisms `x̂ᵢ : V_{/Zᵢ} ⟶ W`. -/
-abbrev xhatPullback : FppfSheaf B S hS := pullback d.t₁.xhat d.t₂.xhat
+abbrev xhatPullback : FppfSheaf B S hS := Limits.pullback d.t₁.xhat d.t₂.xhat
 
 /-- The morphism `E_W ⟶ V_{/Z₁} ×_W V_{/Z₂}`. -/
 def EWToXhatPullback : d.EW ⟶ d.xhatPullback :=
@@ -329,16 +331,16 @@ theorem isPullback_EWToXhatPullback :
 theorem isAdicMorphism_EW :
     IsAdicMorphism B S hS (equalizer.ι d.xhat₁ d.xhat₂ ≫ d.xhat₁) := by
   let J := BigFppfOver.topology B S hS
-  let L := MorphismProperty.inverseImage (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+  let L := MorphismProperty.inverseImage (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   have hd := relative_locallyOfFiniteType_diag_of_isFormalAlgebraicSpace B S hS
     (isFormalAlgebraicSpace_uliftYoneda B S hS V)
-  have h1 : L.relative (Sheaf.sheafifiedYoneda J) d.EWToXhatPullback :=
+  have h1 : L.relative (CategoryTheory.Sheaf.sheafifiedYoneda J) d.EWToXhatPullback :=
     (MorphismProperty.relative_isStableUnderBaseChange L).of_isPullback
       d.isPullback_EWToXhatPullback.flip hd
   have h2 : L.relative uliftYoneda.{u + 1} d.EWToXhatPullback.hom :=
     relative_of_natIso (sheafifiedYonedaPresheafIso B S hS) L _
-      ((Space.relative_comp_map_iff (Sheaf.sheafifiedYoneda J) (sheafToPresheaf J (Type (u + 1)))
+      ((Space.relative_comp_map_iff (CategoryTheory.Sheaf.sheafifiedYoneda J) (sheafToPresheaf J (Type (u + 1)))
         L _).mpr h1)
   have hφ := isRepresentableByAlgebraicSpacesULift_of_relativelyRepresentable B S hS h2.rep
   have hfst : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS
@@ -363,7 +365,7 @@ Noetherian (Stacks 0AQ1), so this is Stacks 0AQ8. -/
 @[stacks 0GHD "the sentence `E_W is a locally Noetherian formal algebraic space separated over \
 V', the locally Noetherian half in full, for V a locally Noetherian scheme over S; the \
 separatedness half is AlgebraicGeometry.Artin.ContractionEqualizer.isSeparatedMorphism_EW"]
-theorem isLocallyNoetherian_EW (hVN : IsLocallyNoetherian V.left.obj) :
+theorem isLocallyNoetherian_EW (hVN : AlgebraicGeometry.IsLocallyNoetherian V.left.obj) :
     FormalSpace.IsLocallyNoetherian B S hS d.EW :=
   isLocallyNoetherian_of_isPullback_of_isLocallyOfFiniteType B S hS
     (IsPullback.id_vert (equalizer.ι d.xhat₁ d.xhat₂))
@@ -377,7 +379,7 @@ assertion (3) it is the base change of the formal modification `g : X'_{/T'} ⟶
 adic morphism `E_W ⟶ W` from the locally Noetherian `E_W`, so this is Stacks 0GDN. -/
 @[stacks 0GHD "assertion (3), the closing sentence in full: E'_{/Z} → E_W is a formal \
 modification, as the base change of g along E_W → W, for V a locally Noetherian scheme over S"]
-theorem isFormalModification_completedToEW (hVN : IsLocallyNoetherian V.left.obj) :
+theorem isFormalModification_completedToEW (hVN : AlgebraicGeometry.IsLocallyNoetherian V.left.obj) :
     IsFormalModification B S hS d.completedToEW := by
   have hpb := d.isPullback_completedToSituation_completedToEW.2
   have hFM := isFormalModification_pullback_snd_of_isAdicMorphism B S hS c.g
@@ -410,28 +412,28 @@ locally Noetherian formal algebraic space (isLocallyNoetherian_EW, by 0AIP and 0
 E'_{/Z} → E_W is a formal modification (isFormalModification_completedToEW, by assertion (3) \
 and 0GDN along the adic morphism E_W → W), and the reduction of E_W over V is locally of \
 finite type over V (isLocallyOfFiniteTypeULift_of_isReduction)"]
-def situation (hVN : IsLocallyNoetherian V.left.obj) :
+def situation (hVN : AlgebraicGeometry.IsLocallyNoetherian V.left.obj) :
     ContractionSituation B V.left.obj V.left.property :=
   d.relocalizedSituation hVN (d.isFormalModification_completedToEW hVN)
 
 /-- The algebraic space of the situation of assertion (4) is `E'`, viewed over `V`. -/
-theorem situation_space (hVN : IsLocallyNoetherian V.left.obj) :
+theorem situation_space (hVN : AlgebraicGeometry.IsLocallyNoetherian V.left.obj) :
     (d.situation hVN).X' = Space.smallerBaseInverse B V.left.obj S V.left.property hS V.hom
       d.E'OverV := rfl
 
 /-- The closed subset of the situation of assertion (4) is `(E' ⟶ V)⁻¹ Z`, viewed over `V`. -/
-theorem situation_closedSubset (hVN : IsLocallyNoetherian V.left.obj) :
+theorem situation_closedSubset (hVN : AlgebraicGeometry.IsLocallyNoetherian V.left.obj) :
     (d.situation hVN).T' = Space.smallerBaseInverseSet B V.left.obj S V.left.property hS V.hom
       d.E'OverV d.centerEqz := rfl
 
 /-- The formal algebraic space of the situation of assertion (4) is `E_W`, viewed over `V`. -/
-theorem situation_W (hVN : IsLocallyNoetherian V.left.obj) :
+theorem situation_W (hVN : AlgebraicGeometry.IsLocallyNoetherian V.left.obj) :
     (d.situation hVN).W = smallerBaseSheafOf B V.left.obj S V.left.property hS V.hom d.EW
       d.EWToTarget := rfl
 
 /-- The formal modification of the situation of assertion (4) is `E'_{/Z} ⟶ E_W`, viewed over
 `V`. -/
-theorem smallerBaseSheafFunctor_map_situation_g (hVN : IsLocallyNoetherian V.left.obj) :
+theorem smallerBaseSheafFunctor_map_situation_g (hVN : AlgebraicGeometry.IsLocallyNoetherian V.left.obj) :
     (smallerBaseSheafFunctor B V.left.obj S V.left.property hS V.hom).map (d.situation hVN).g =
       (ContractionSituation.smallerBaseCompletionIso B V.left.obj S V.left.property hS V.hom
           d.E'OverV d.isAlgebraicSpace_eqz d.centerEqz).hom ≫ d.completedToEW ≫
@@ -446,3 +448,4 @@ end Artin.ContractionEqualizer
 end AlgebraicGeometry
 
 end
+end Stacks

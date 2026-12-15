@@ -42,9 +42,9 @@ comparison `AlgebraicGeometry.Space.modulePushforwardCompIso` of the direct imag
 * [Stacks Project, Tag 03D8](https://stacks.math.columbia.edu/tag/03D8)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.modulePullbackDataTopos_additive
-attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedToposHom_pullbackModules_additive
+attribute [local instance] Stacks.AlgebraicGeometry.Space.modulePullbackDataTopos_additive
+attribute [local instance 10000] Stacks.AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom_pullbackModules_additive
 
 @[expose] public noncomputable section
 
@@ -57,7 +57,7 @@ namespace CategoryTheory.Adjunction
 variable {C D : Type*} [Category* C] [Category* D]
 
 /-- Transporting an adjunction along the identity of its left adjoint does not change it. -/
-theorem ofNatIsoLeft_refl {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R) :
+theorem _root_.Stacks.CategoryTheory.Adjunction.ofNatIsoLeft_refl {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R) :
     adj.ofNatIsoLeft (Iso.refl L) = adj := by
   apply Adjunction.ext
   simp [Adjunction.ofNatIsoLeft]
@@ -71,20 +71,20 @@ variable {CX CY CZ : Type*} [Category* CX] [Category* CY] [Category* CZ]
 `cF : Fgf ≅ Ff ⋙ Fg` and `tF : Fgf ≅ Ffg`. The inverse of the comparison of `Pgf` with the
 composite (through `cF`), followed by the comparison of `Pgf` with `Pfg` (through `tF`), is the
 comparison of the composite with `Pfg` through `cF⁻¹ ≪≫ tF`. -/
-theorem leftAdjointUniq_comp_ofNatIsoRight_symm_trans :
+theorem _root_.Stacks.CategoryTheory.Adjunction.leftAdjointUniq_comp_ofNatIsoRight_symm_trans :
     leftAdjointUniq ((ag.comp af).ofNatIsoRight (cF.symm ≪≫ tF)) afg =
       (leftAdjointUniq (agf.ofNatIsoRight cF) (ag.comp af)).symm ≪≫
         leftAdjointUniq agf (afg.ofNatIsoRight tF.symm) := by
   have key : ∀ {L L' : CZ ⥤ CX} {R R' : CX ⥤ CZ} (a : L ⊣ R) (b : L' ⊣ R') (e : R ≅ R'),
       leftAdjointUniq (a.ofNatIsoRight e) b = leftAdjointUniq a (b.ofNatIsoRight e.symm) := by
     intro L L' R R' a b e
-    rw [← leftAdjointUniq_ofNatIsoRight_congr a (b.ofNatIsoRight e.symm) e,
-      ofNatIsoRight_trans, Iso.symm_self_id, ofNatIsoRight_refl]
+    rw [← Stacks.CategoryTheory.Adjunction.leftAdjointUniq_ofNatIsoRight_congr a (b.ofNatIsoRight e.symm) e,
+      Stacks.CategoryTheory.Adjunction.ofNatIsoRight_trans, Iso.symm_self_id, Stacks.CategoryTheory.Adjunction.ofNatIsoRight_refl]
   have e₁ : (leftAdjointUniq (agf.ofNatIsoRight cF) (ag.comp af)).symm = _ :=
     (Iso.ext (Stacks.CategoryTheory.leftAdjointUniq_inv _ _)).trans (key _ _ cF.symm).symm
   rw [e₁, ← key agf afg tF,
-    ← leftAdjointUniq_ofNatIsoRight_congr ((ag.comp af).ofNatIsoRight cF.symm) agf tF,
-    ofNatIsoRight_trans]
+    ← Stacks.CategoryTheory.Adjunction.leftAdjointUniq_ofNatIsoRight_congr ((ag.comp af).ofNatIsoRight cF.symm) agf tF,
+    Stacks.CategoryTheory.Adjunction.ofNatIsoRight_trans]
   exact Iso.ext (leftAdjointUniq_trans _ _ _).symm
 
 /-- **Two comparisons of left adjoints of a composite, compared across a change of spelling.**
@@ -95,7 +95,7 @@ adjoints with the third, compatibly (`hσ`) with `cF⁻¹ ≪≫ tF`. Then the c
 adjoints of the transported data through `mC`, read back along the equalities, is the inverse of
 the comparison of `Pgf` with the composite (through `cF`) followed by the comparison of `Pgf`
 with `Pfg` (through `tF`). -/
-theorem leftAdjointUniq_comp_transport_eq
+theorem _root_.Stacks.CategoryTheory.Adjunction.leftAdjointUniq_comp_transport_eq
     {P'f : CY ⥤ CX} {P'g : CZ ⥤ CY} {P'fg : CZ ⥤ CX} {F'f : CX ⥤ CY} {F'g : CY ⥤ CZ}
     {F'fg : CX ⥤ CZ} (a'f : P'f ⊣ F'f) (a'g : P'g ⊣ F'g) (a'fg : P'fg ⊣ F'fg)
     (mC : F'f ⋙ F'g ≅ F'fg) (hf : Pf = P'f) (hg : Pg = P'g) (hfg : Pfg = P'fg)
@@ -110,13 +110,13 @@ theorem leftAdjointUniq_comp_transport_eq
       (leftAdjointUniq (agf.ofNatIsoRight cF) (ag.comp af)).symm ≪≫
         leftAdjointUniq agf (afg.ofNatIsoRight tF.symm) := by
   subst hf hg hfg
-  simp only [eqToIso_refl, ofNatIsoLeft_refl] at haf hag hafg
+  simp only [eqToIso_refl, Stacks.CategoryTheory.Adjunction.ofNatIsoLeft_refl] at haf hag hafg
   subst haf hag hafg
   rw [Iso.trans_assoc] at hσ
   simp only [eqToIso_refl, Iso.refl_trans, Iso.trans_refl, Iso.symm_symm_eq]
-  rw [← leftAdjointUniq_comp_ofNatIsoRight_symm_trans, comp_ofNatIsoRight_left,
-    comp_ofNatIsoRight_right, ofNatIsoRight_trans, ofNatIsoRight_trans, hσ, ← Iso.trans_assoc,
-    ← ofNatIsoRight_trans _ (cF.symm ≪≫ tF) σfg, leftAdjointUniq_ofNatIsoRight_congr]
+  rw [← Stacks.CategoryTheory.Adjunction.leftAdjointUniq_comp_ofNatIsoRight_symm_trans, Stacks.CategoryTheory.Adjunction.comp_ofNatIsoRight_left,
+    Stacks.CategoryTheory.Adjunction.comp_ofNatIsoRight_right, Stacks.CategoryTheory.Adjunction.ofNatIsoRight_trans, Stacks.CategoryTheory.Adjunction.ofNatIsoRight_trans, hσ, ← Iso.trans_assoc,
+    ← Stacks.CategoryTheory.Adjunction.ofNatIsoRight_trans _ (cF.symm ≪≫ tF) σfg, Stacks.CategoryTheory.Adjunction.leftAdjointUniq_ofNatIsoRight_congr]
 
 end CategoryTheory.Adjunction
 
@@ -124,7 +124,7 @@ namespace CategoryTheory.Functor
 
 /-- Whiskering two transports along equalities of functors, followed by the transport back, is
 the identity, also in front of an isomorphism. -/
-theorem isoWhisker_eqToIso_trans_eqToIso_trans {A B C : Type*} [Category* A] [Category* B]
+theorem _root_.Stacks.CategoryTheory.Functor.isoWhisker_eqToIso_trans_eqToIso_trans {A B C : Type*} [Category* A] [Category* B]
     [Category* C] {F F' : A ⥤ B} {G G' : B ⥤ C} {H : A ⥤ C} (a : F = F') (b : G = G')
     (c : F' ⋙ G' = F ⋙ G) (e : F ⋙ G ≅ H) :
     (isoWhiskerRight (eqToIso a) G ≪≫ isoWhiskerLeft F' (eqToIso b)) ≪≫ eqToIso c ≪≫ e = e := by
@@ -160,13 +160,13 @@ namespace CategoryTheory.PullbackData.LeftDerived
 universe v₁ u₁ v₂ u₂ v₃ u₃
 
 variable {A : Type u₁} [Category.{v₁} A] {K : A → Type u₂} [∀ a, Category.{v₂} (K a)]
-  {D : A → Type u₃} [∀ a, Category.{v₃} (D a)] {P : PullbackData A K} (E : P.LeftDerived D)
+  {D : A → Type u₃} [∀ a, Category.{v₃} (D a)] {P : Stacks.CategoryTheory.PullbackData A K} (E : P.LeftDerived D)
 
 /-- **The composition comparison of a datum of left derived functors is determined on the images
 of the localization functors**: a transformation `τ : Lg^* ⋙ Lf^* ⟶ L(f ≫ g)^*` which, followed by
 the comparison along `f ≫ g`, is the comparison for `g`, then the one for `f`, then the inverse
 `κ` of the underived composition comparison, is the comparison `E.compHom f g`. -/
-theorem compHom_eq_of_app {a b c : A} (f : a ⟶ b) (g : b ⟶ c)
+theorem _root_.Stacks.CategoryTheory.PullbackData.LeftDerived.compHom_eq_of_app {a b c : A} (f : a ⟶ b) (g : b ⟶ c)
     (κ : P.pull g ⋙ P.pull f ≅ P.pull (f ≫ g)) (hκ : (P.compIso f g).symm = κ)
     (τ : E.L g ⋙ E.L f ⟶ E.L (f ≫ g))
     (h : ∀ M, τ.app ((E.Q c).obj M) ≫ (E.α (f ≫ g)).app M =
@@ -175,7 +175,7 @@ theorem compHom_eq_of_app {a b c : A} (f : a ⟶ b) (g : b ⟶ c)
     E.compHom f g = τ := by
   subst hκ
   refine ((E.L (f ≫ g)).leftDerived_ext (E.α (f ≫ g)) (E.W c) _ _ _ ?_).symm
-  unfold compHom
+  unfold Stacks.CategoryTheory.PullbackData.LeftDerived.compHom
   rw [Functor.leftDerived_fac]
   ext M
   exact (h M).trans (E.compCounit_app f g M).symm
@@ -186,86 +186,86 @@ namespace AlgebraicGeometry.Space
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The underived statement -/
 
 /-- The pullback of modules along the composite of the morphisms of small étale ringed topoi of
 two morphisms of algebraic spaces is additive. -/
-theorem smallEtaleRingedToposHom_comp_pullbackModules_additive {X Y Z : AlgebraicSpaces B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom_comp_pullbackModules_additive {X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (g : Y ⟶ Z) :
-    ((smallEtaleRingedToposHom B S hS g).comp
-      (smallEtaleRingedToposHom B S hS f)).toModulesHom.pullbackModules.Additive :=
-  RingedToposHom.pullbackModules_additive (smallEtaleRingedToposHomComp B S hS f g)
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).comp
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).toModulesHom.pullbackModules.Additive :=
+  Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_additive (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHomComp B S hS f g)
 
 attribute [local instance]
-  AlgebraicGeometry.Space.smallEtaleRingedToposHom_comp_pullbackModules_additive
+  Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom_comp_pullbackModules_additive
 
 /-- **The adjunction of Stacks 03LU is the adjunction of the morphism of small étale ringed
 topoi**, transported along the equalities of the two spellings of the inverse and the direct
 image. -/
-theorem modulePullbackAdjunction_eq_ofNatIsoLeft_eqToIso {X Y : AlgebraicSpaces B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction_eq_ofNatIsoLeft_eqToIso {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
     (f : X ⟶ Y) :
-    modulePullbackAdjunction B S hS f =
-      ((RingedToposHom.pullbackAdjPushforwardModules
-          (smallEtaleRingedToposHom B S hS f)).ofNatIsoLeft
-        (eqToIso (toModulesHom_pullbackModules_eq_modulePullback B S hS f))).ofNatIsoRight
-        (eqToIso (pushforwardModules_eq_modulePushforward B S hS f)) :=
-  (modulePullbackAdjunction_eq_transport f).trans
-    (congrArg (fun e => ((RingedToposHom.pullbackAdjPushforwardModules
-      (smallEtaleRingedToposHom B S hS f)).ofNatIsoLeft
-        (smallEtaleToposPullbackSpellingIso f)).ofNatIsoRight e)
-      (smallEtaleToposPushforwardSpellingIso_eq_eqToIso f))
+    Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f =
+      ((Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).ofNatIsoLeft
+        (eqToIso (Stacks.AlgebraicGeometry.Space.toModulesHom_pullbackModules_eq_modulePullback B S hS f))).ofNatIsoRight
+        (eqToIso (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS f)) :=
+  (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction_eq_transport f).trans
+    (congrArg (fun e => ((Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).ofNatIsoLeft
+        (Stacks.AlgebraicGeometry.Space.smallEtaleToposPullbackSpellingIso f)).ofNatIsoRight e)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleToposPushforwardSpellingIso_eq_eqToIso f))
 
 /-- The composition comparison of direct images of Stacks 03LU, preceded by the transports along
 the equalities of the two spellings of the direct images, is the inverse of the compositor of
 the morphisms of small étale ringed topoi followed by the transport
 `AlgebraicGeometry.Space.pushforwardModulesCompTransport`. -/
-theorem isoWhisker_eqToIso_trans_modulePushforwardCompIso {X Y Z : AlgebraicSpaces B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isoWhisker_eqToIso_trans_modulePushforwardCompIso {X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (g : Y ⟶ Z) :
-    (Functor.isoWhiskerRight (eqToIso (pushforwardModules_eq_modulePushforward B S hS f))
-        (smallEtaleRingedToposHom B S hS g).pushforwardModules ≪≫
-      Functor.isoWhiskerLeft (modulePushforward B S hS f)
-        (eqToIso (pushforwardModules_eq_modulePushforward B S hS g))) ≪≫
-        modulePushforwardCompIso B S hS f g =
-      (RingedToposHom.pushforwardModulesCompIso (smallEtaleRingedToposHom B S hS f)
-          (smallEtaleRingedToposHom B S hS g)).symm ≪≫ pushforwardModulesCompTransport B S hS f g ≪≫
-        eqToIso (pushforwardModules_eq_modulePushforward B S hS (f ≫ g)) := by
-  rw [modulePushforwardCompIso]
-  exact Functor.isoWhisker_eqToIso_trans_eqToIso_trans _ _ _ _
+    (Functor.isoWhiskerRight (eqToIso (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS f))
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).pushforwardModules ≪≫
+      Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f)
+        (eqToIso (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS g))) ≪≫
+        Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS f g =
+      (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesCompIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g)).symm ≪≫ Stacks.AlgebraicGeometry.Space.pushforwardModulesCompTransport B S hS f g ≪≫
+        eqToIso (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS (f ≫ g)) := by
+  rw [Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso]
+  exact Stacks.CategoryTheory.Functor.isoWhisker_eqToIso_trans_eqToIso_trans _ _ _ _
 
-private theorem modulePullbackDataTopos_compIso_symm_unfold {X Y Z : AlgebraicSpaces B S hS}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackDataTopos_compIso_symm_unfold {X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (g : Y ⟶ Z) :
-    ((modulePullbackDataTopos B S hS).compIso f g).symm =
-      (eqToIso (toModulesHom_pullbackModules_eq_modulePullback B S hS (f ≫ g)) ≪≫
-        (Adjunction.leftAdjointUniq (((modulePullbackAdjunction B S hS g).comp
-          (modulePullbackAdjunction B S hS f)).ofNatIsoRight (modulePushforwardCompIso B S hS f g))
-          (modulePullbackAdjunction B S hS (f ≫ g))).symm ≪≫
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackDataTopos B S hS).compIso f g).symm =
+      (eqToIso (Stacks.AlgebraicGeometry.Space.toModulesHom_pullbackModules_eq_modulePullback B S hS (f ≫ g)) ≪≫
+        (Adjunction.leftAdjointUniq (((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS g).comp
+          (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f)).ofNatIsoRight (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS f g))
+          (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS (f ≫ g))).symm ≪≫
         eqToIso (congrArg₂
             (fun
-            (a : Modules.{u, u} B S hS Z.obj Z.property ⥤ Modules.{u, u} B S hS Y.obj Y.property)
-          (b : Modules.{u, u} B S hS Y.obj Y.property ⥤ Modules.{u, u} B S hS X.obj
+            (a : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Z.obj Z.property ⥤ Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property)
+          (b : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property ⥤ Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj
               X.property) => a ⋙ b)
-          (toModulesHom_pullbackModules_eq_modulePullback B S hS g).symm
-          (toModulesHom_pullbackModules_eq_modulePullback B S hS f).symm)).symm :=
+          (Stacks.AlgebraicGeometry.Space.toModulesHom_pullbackModules_eq_modulePullback B S hS g).symm
+          (Stacks.AlgebraicGeometry.Space.toModulesHom_pullbackModules_eq_modulePullback B S hS f).symm)).symm :=
   rfl
 
-private theorem pullbackModulesCompIso_symm_trans_unfold {X Y Z : AlgebraicSpaces B S hS}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.pullbackModulesCompIso_symm_trans_unfold {X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (g : Y ⟶ Z) :
-    (RingedToposHom.pullbackModulesCompIso (smallEtaleRingedToposHom B S hS f)
-        (smallEtaleRingedToposHom B S hS g)).symm ≪≫ pullbackModulesCompTransport B S hS f g =
-      (Adjunction.leftAdjointUniq ((RingedToposHom.pullbackAdjPushforwardModules
-          (smallEtaleRingedToposHomComp B S hS f g)).ofNatIsoRight
-          (RingedToposHom.pushforwardModulesCompIso (smallEtaleRingedToposHom B S hS f)
-            (smallEtaleRingedToposHom B S hS g)))
-        ((RingedToposHom.pullbackAdjPushforwardModules (smallEtaleRingedToposHom B S hS g)).comp
-          (RingedToposHom.pullbackAdjPushforwardModules
-            (smallEtaleRingedToposHom B S hS f)))).symm ≪≫
-      Adjunction.leftAdjointUniq (RingedToposHom.pullbackAdjPushforwardModules
-          (smallEtaleRingedToposHomComp B S hS f g))
-        ((RingedToposHom.pullbackAdjPushforwardModules
-          (smallEtaleRingedToposHom B S hS (f ≫ g))).ofNatIsoRight
-            (pushforwardModulesCompTransport B S hS f g).symm) :=
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g)).symm ≪≫ Stacks.AlgebraicGeometry.Space.pullbackModulesCompTransport B S hS f g =
+      (Adjunction.leftAdjointUniq ((Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHomComp B S hS f g)).ofNatIsoRight
+          (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesCompIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g)))
+        ((Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g)).comp
+          (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)))).symm ≪≫
+      Adjunction.leftAdjointUniq (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHomComp B S hS f g))
+        ((Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (f ≫ g))).ofNatIsoRight
+            (Stacks.AlgebraicGeometry.Space.pushforwardModulesCompTransport B S hS f g).symm) :=
   rfl
 
 /-- **The underived composition comparison**: the composition comparison of
@@ -277,50 +277,50 @@ All the comparisons are comparisons of left adjoints, and the comparison of dire
 Stacks 03LU is by definition the compositor of direct images followed by
 `AlgebraicGeometry.Space.pushforwardModulesCompTransport`, read through the two spellings of the
 direct images (`CategoryTheory.Adjunction.leftAdjointUniq_comp_transport_eq`). -/
-theorem modulePullbackDataTopos_compIso_symm_eq {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackDataTopos_compIso_symm_eq {X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (g : Y ⟶ Z) :
-    ((modulePullbackDataTopos B S hS).compIso f g).symm =
-      (RingedToposHom.pullbackModulesCompIso (smallEtaleRingedToposHom B S hS f)
-        (smallEtaleRingedToposHom B S hS g)).symm ≪≫ pullbackModulesCompTransport B S hS f g :=
-  (modulePullbackDataTopos_compIso_symm_unfold B S hS f g).trans
-    ((Adjunction.leftAdjointUniq_comp_transport_eq
-      (RingedToposHom.pullbackAdjPushforwardModules (smallEtaleRingedToposHom B S hS f))
-      (RingedToposHom.pullbackAdjPushforwardModules (smallEtaleRingedToposHom B S hS g))
-      (RingedToposHom.pullbackAdjPushforwardModules (smallEtaleRingedToposHom B S hS (f ≫ g)))
-      (RingedToposHom.pullbackAdjPushforwardModules (smallEtaleRingedToposHomComp B S hS f g))
-      (RingedToposHom.pushforwardModulesCompIso (smallEtaleRingedToposHom B S hS f)
-        (smallEtaleRingedToposHom B S hS g))
-      (pushforwardModulesCompTransport B S hS f g)
-      (modulePullbackAdjunction B S hS f) (modulePullbackAdjunction B S hS g)
-      (modulePullbackAdjunction B S hS (f ≫ g)) (modulePushforwardCompIso B S hS f g)
-      (toModulesHom_pullbackModules_eq_modulePullback B S hS f)
-      (toModulesHom_pullbackModules_eq_modulePullback B S hS g)
-      (toModulesHom_pullbackModules_eq_modulePullback B S hS (f ≫ g))
-      _ (eqToIso (pushforwardModules_eq_modulePushforward B S hS f))
-      (eqToIso (pushforwardModules_eq_modulePushforward B S hS g))
-      (eqToIso (pushforwardModules_eq_modulePushforward B S hS (f ≫ g)))
-      (modulePullbackAdjunction_eq_ofNatIsoLeft_eqToIso B S hS f)
-      (modulePullbackAdjunction_eq_ofNatIsoLeft_eqToIso B S hS g)
-      (modulePullbackAdjunction_eq_ofNatIsoLeft_eqToIso B S hS (f ≫ g))
-      (isoWhisker_eqToIso_trans_modulePushforwardCompIso B S hS f g)).trans
-      (pullbackModulesCompIso_symm_trans_unfold B S hS f g).symm)
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackDataTopos B S hS).compIso f g).symm =
+      (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g)).symm ≪≫ Stacks.AlgebraicGeometry.Space.pullbackModulesCompTransport B S hS f g :=
+  (Stacks.AlgebraicGeometry.Space.modulePullbackDataTopos_compIso_symm_unfold B S hS f g).trans
+    ((Stacks.CategoryTheory.Adjunction.leftAdjointUniq_comp_transport_eq
+      (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f))
+      (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g))
+      (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (f ≫ g)))
+      (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHomComp B S hS f g))
+      (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesCompIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g))
+      (Stacks.AlgebraicGeometry.Space.pushforwardModulesCompTransport B S hS f g)
+      (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f) (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS g)
+      (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS (f ≫ g)) (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS f g)
+      (Stacks.AlgebraicGeometry.Space.toModulesHom_pullbackModules_eq_modulePullback B S hS f)
+      (Stacks.AlgebraicGeometry.Space.toModulesHom_pullbackModules_eq_modulePullback B S hS g)
+      (Stacks.AlgebraicGeometry.Space.toModulesHom_pullbackModules_eq_modulePullback B S hS (f ≫ g))
+      _ (eqToIso (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS f))
+      (eqToIso (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS g))
+      (eqToIso (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS (f ≫ g)))
+      (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction_eq_ofNatIsoLeft_eqToIso B S hS f)
+      (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction_eq_ofNatIsoLeft_eqToIso B S hS g)
+      (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction_eq_ofNatIsoLeft_eqToIso B S hS (f ≫ g))
+      (Stacks.AlgebraicGeometry.Space.isoWhisker_eqToIso_trans_modulePushforwardCompIso B S hS f g)).trans
+      (Stacks.AlgebraicGeometry.Space.pullbackModulesCompIso_symm_trans_unfold B S hS f g).symm)
 
 /-! ### On homotopy categories -/
 
-private theorem mapHomotopyCategory_compIso_symm_unfold {X Y Z : AlgebraicSpaces B S hS}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.mapHomotopyCategory_compIso_symm_unfold {X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (g : Y ⟶ Z) :
-    ((modulePullbackDataTopos B S hS).mapHomotopyCategory.compIso f g).symm =
-      (Stacks.Homology.mapHomotopyCategoryIso ((modulePullbackDataTopos B S hS).compIso f g)
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackDataTopos B S hS).mapHomotopyCategory.compIso f g).symm =
+      (Stacks.Homology.mapHomotopyCategoryIso ((Stacks.AlgebraicGeometry.Space.modulePullbackDataTopos B S hS).compIso f g)
           (ComplexShape.up ℤ) ≪≫
         (Functor.mapHomotopyCategoryCompIso (Iso.refl _) (ComplexShape.up ℤ)).symm).symm :=
   rfl
 
-private theorem pullbackMapHomotopyCompIso_unfold {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.pullbackMapHomotopyCompIso_unfold {X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (g : Y ⟶ Z) :
-    pullbackMapHomotopyCompIso (smallEtaleRingedToposHom B S hS f)
-          (smallEtaleRingedToposHom B S hS g) =
-      Functor.mapHomotopyCategoryCompIso (RingedToposHom.pullbackModulesCompIso
-        (smallEtaleRingedToposHom B S hS f) (smallEtaleRingedToposHom B S hS g)).symm
+    pullbackMapHomotopyCompIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g) =
+      Functor.mapHomotopyCategoryCompIso (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g)).symm
         (ComplexShape.up ℤ) :=
   rfl
 
@@ -328,48 +328,48 @@ private theorem pullbackMapHomotopyCompIso_unfold {X Y Z : AlgebraicSpaces B S h
 the datum of degreewise pullbacks is the composition isomorphism of degreewise pullbacks along
 morphisms of ringed topoi followed by the transport
 `AlgebraicGeometry.Space.pullbackModulesCompTransport`, applied degreewise. -/
-theorem modulePullbackDataTopos_mapHomotopyCategory_compIso_symm_eq
-    {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z) :
-    ((modulePullbackDataTopos B S hS).mapHomotopyCategory.compIso f g).symm =
-      pullbackMapHomotopyCompIso (smallEtaleRingedToposHom B S hS f)
-          (smallEtaleRingedToposHom B S hS g) ≪≫
-        Stacks.Homology.mapHomotopyCategoryIso (pullbackModulesCompTransport B S hS f g)
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackDataTopos_mapHomotopyCategory_compIso_symm_eq
+    {X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z) :
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackDataTopos B S hS).mapHomotopyCategory.compIso f g).symm =
+      pullbackMapHomotopyCompIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g) ≪≫
+        Stacks.Homology.mapHomotopyCategoryIso (Stacks.AlgebraicGeometry.Space.pullbackModulesCompTransport B S hS f g)
           (ComplexShape.up ℤ) :=
-  (mapHomotopyCategory_compIso_symm_unfold B S hS f g).trans
+  (Stacks.AlgebraicGeometry.Space.mapHomotopyCategory_compIso_symm_unfold B S hS f g).trans
     ((Stacks.Homology.mapHomotopyCategoryIso_trans_compIso_symm_symm_eq
-      (hF := modulePullbackDataTopos_additive B S hS f)
-      (hG := modulePullbackDataTopos_additive B S hS g)
-      (hH := modulePullbackDataTopos_additive B S hS (f ≫ g))
-      (hK := smallEtaleRingedToposHom_comp_pullbackModules_additive B S hS f g)
-      ((modulePullbackDataTopos B S hS).compIso f g)
-      (RingedToposHom.pullbackModulesCompIso (smallEtaleRingedToposHom B S hS f)
-        (smallEtaleRingedToposHom B S hS g)).symm (pullbackModulesCompTransport B S hS f g)
-      (modulePullbackDataTopos_compIso_symm_eq B S hS f g)).trans
+      (hF := Stacks.AlgebraicGeometry.Space.modulePullbackDataTopos_additive B S hS f)
+      (hG := Stacks.AlgebraicGeometry.Space.modulePullbackDataTopos_additive B S hS g)
+      (hH := Stacks.AlgebraicGeometry.Space.modulePullbackDataTopos_additive B S hS (f ≫ g))
+      (hK := Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom_comp_pullbackModules_additive B S hS f g)
+      ((Stacks.AlgebraicGeometry.Space.modulePullbackDataTopos B S hS).compIso f g)
+      (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g)).symm (Stacks.AlgebraicGeometry.Space.pullbackModulesCompTransport B S hS f g)
+      (Stacks.AlgebraicGeometry.Space.modulePullbackDataTopos_compIso_symm_eq B S hS f g)).trans
       (congrArg (· ≪≫ Stacks.Homology.mapHomotopyCategoryIso
-        (pullbackModulesCompTransport B S hS f g) (ComplexShape.up ℤ))
-        (pullbackMapHomotopyCompIso_unfold B S hS f g).symm))
+        (Stacks.AlgebraicGeometry.Space.pullbackModulesCompTransport B S hS f g) (ComplexShape.up ℤ))
+        (Stacks.AlgebraicGeometry.Space.pullbackMapHomotopyCompIso_unfold B S hS f g).symm))
 
 /-! ### The derived statement -/
 
 /-- The composition comparison
 `AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso_hom_app_comparison_compTransport`
 in the spelling of the datum `AlgebraicGeometry.Space.derivedModulePullbackLeftDerived`. -/
-theorem smallEtaleDerivedModulePullbackCompIso_hom_app_comp_comparison
-    {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z)
-    (M : HomotopyCategory (Modules.{u, u} B S hS Z.obj Z.property) (ComplexShape.up ℤ)) :
-    (smallEtaleDerivedModulePullbackCompIso B S hS f g).hom.app
-          (((derivedModulePullbackLeftDerived B S hS).Q Z).obj M) ≫
-        ((derivedModulePullbackLeftDerived B S hS).α (f ≫ g)).app M =
-      ((derivedModulePullbackLeftDerived B S hS).L f).map
-          (((derivedModulePullbackLeftDerived B S hS).α g).app M) ≫
-        ((derivedModulePullbackLeftDerived B S hS).α f).app
-          (((modulePullbackDataTopos B S hS).mapHomotopyCategory.pull g).obj M) ≫
-        ((derivedModulePullbackLeftDerived B S hS).Q X).map
-          ((pullbackMapHomotopyCompIso (smallEtaleRingedToposHom B S hS f)
-            (smallEtaleRingedToposHom B S hS g) ≪≫
-          Stacks.Homology.mapHomotopyCategoryIso (pullbackModulesCompTransport B S hS f g)
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso_hom_app_comp_comparison
+    {X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z)
+    (M : HomotopyCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Z.obj Z.property) (ComplexShape.up ℤ)) :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f g).hom.app
+          (((Stacks.AlgebraicGeometry.Space.derivedModulePullbackLeftDerived B S hS).Q Z).obj M) ≫
+        ((Stacks.AlgebraicGeometry.Space.derivedModulePullbackLeftDerived B S hS).α (f ≫ g)).app M =
+      ((Stacks.AlgebraicGeometry.Space.derivedModulePullbackLeftDerived B S hS).L f).map
+          (((Stacks.AlgebraicGeometry.Space.derivedModulePullbackLeftDerived B S hS).α g).app M) ≫
+        ((Stacks.AlgebraicGeometry.Space.derivedModulePullbackLeftDerived B S hS).α f).app
+          (((Stacks.AlgebraicGeometry.Space.modulePullbackDataTopos B S hS).mapHomotopyCategory.pull g).obj M) ≫
+        ((Stacks.AlgebraicGeometry.Space.derivedModulePullbackLeftDerived B S hS).Q X).map
+          ((pullbackMapHomotopyCompIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g) ≪≫
+          Stacks.Homology.mapHomotopyCategoryIso (Stacks.AlgebraicGeometry.Space.pullbackModulesCompTransport B S hS f g)
             (ComplexShape.up ℤ)).hom.app M) :=
-  smallEtaleDerivedModulePullbackCompIso_hom_app_comparison_compTransport B f g M
+  Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso_hom_app_comparison_compTransport B f g M
 
 /-- **The composition comparison of the derived pullback datum is the inverse of the composition
 isomorphism of Stacks 0D6D.** For morphisms `f : X ⟶ Y` and `g : Y ⟶ Z` of algebraic spaces, the
@@ -380,20 +380,20 @@ induced by the universal property of the left derived functor along `f ≫ g`, i
 Both are characterized at the images of complexes
 (`CategoryTheory.PullbackData.LeftDerived.compHom_eq_of_app`), where they agree because the
 underived comparisons do (`AlgebraicGeometry.Space.modulePullbackDataTopos_compIso_symm_eq`). -/
-theorem smallEtaleDerivedPullbackData_compIso_eq {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackData_compIso_eq {X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (g : Y ⟶ Z) :
-    (smallEtaleDerivedPullbackData B S hS).compIso f g =
-      (smallEtaleDerivedModulePullbackCompIso B S hS f g).symm :=
-  congrArg Iso.symm (Iso.ext ((derivedModulePullbackLeftDerived B S hS).compHom_eq_of_app f g _
-    (modulePullbackDataTopos_mapHomotopyCategory_compIso_symm_eq B S hS f g)
-    (smallEtaleDerivedModulePullbackCompIso B S hS f g).hom
-    (smallEtaleDerivedModulePullbackCompIso_hom_app_comp_comparison B S hS f g)))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackData B S hS).compIso f g =
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f g).symm :=
+  congrArg Iso.symm (Iso.ext ((Stacks.AlgebraicGeometry.Space.derivedModulePullbackLeftDerived B S hS).compHom_eq_of_app f g _
+    (Stacks.AlgebraicGeometry.Space.modulePullbackDataTopos_mapHomotopyCategory_compIso_symm_eq B S hS f g)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f g).hom
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso_hom_app_comp_comparison B S hS f g)))
 
 /-- **The composition comparison of the derived pullback datum is the inverse of the composition
 isomorphism of Stacks 0D6D**, as the proposition
 `AlgebraicGeometry.Space.SmallEtaleDerivedPullbackDataCompIsoEq`. -/
-theorem smallEtaleDerivedPullbackDataCompIsoEq : SmallEtaleDerivedPullbackDataCompIsoEq B S hS :=
-  fun f g => smallEtaleDerivedPullbackData_compIso_eq B S hS f g
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackDataCompIsoEq : Stacks.AlgebraicGeometry.Space.SmallEtaleDerivedPullbackDataCompIsoEq B S hS :=
+  fun f g => Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackData_compIso_eq B S hS f g
 
 end AlgebraicGeometry.Space
 

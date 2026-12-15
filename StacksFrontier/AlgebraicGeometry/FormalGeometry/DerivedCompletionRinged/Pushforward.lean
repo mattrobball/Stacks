@@ -104,12 +104,12 @@ namespace CategoryTheory.Linear
 
 /-- Multiplication by a scalar on an identity morphism is the component at that object of the
 central element the scalar defines. -/
-theorem smul_id_eq_toCatCenter_app {A : Type*} [Ring A] {C : Type*} [Category C] [Preadditive C]
+theorem _root_.Stacks.CategoryTheory.Linear.smul_id_eq_toCatCenter_app {A : Type*} [Ring A] {C : Type*} [Category C] [Preadditive C]
     [Linear A C] (a : A) (M : C) : a • 𝟙 M = (Linear.toCatCenter A C a).app M := rfl
 
 /-- For the linear structure attached to the identity of the centre, the central element a
 scalar defines is the scalar itself. -/
-theorem toCatCenter_ofRingMorphism_id {C : Type*} [Category C] [Preadditive C]
+theorem _root_.Stacks.CategoryTheory.Linear.toCatCenter_ofRingMorphism_id {C : Type*} [Category C] [Preadditive C]
     (a : CatCenter C) :
     letI : Linear (CatCenter C) C := Linear.ofRingMorphism (RingHom.id (CatCenter C))
     Linear.toCatCenter (CatCenter C) C a = a := by
@@ -209,25 +209,25 @@ end Stacks.SemilinearFunctor
 /-- Let `F` be an additive functor preserving the countable power of `K` and carrying
 multiplication by `a` to multiplication by `b`. If the Milnor difference `1 - a · shift` is
 invertible on `∏_{n ∈ ℕ} K`, then `1 - b · shift` is invertible on `∏_{n ∈ ℕ} F K`. -/
-theorem isDerivedCompleteAt_map_of_center
+theorem _root_.Stacks.isDerivedCompleteAt_map_of_center
     {A B : Type*} [CommRing A] [CommRing B]
     {C D : Type*} [Category C] [Category D] [Preadditive C] [Preadditive D]
     [Linear A C] [Linear B D] [HasProductsOfShape ℕ C] [HasProductsOfShape ℕ D]
     (F : C ⥤ D) [F.Additive] (K : C) (a : A) (b : B)
     [PreservesLimit (Discrete.functor fun _ : ℕ => K) F]
     (hid : ∀ L : C, F.map (a • 𝟙 L) = b • 𝟙 (F.obj L))
-    (hK : IsDerivedCompleteAt K a) : IsDerivedCompleteAt (F.obj K) b := by
+    (hK : Stacks.IsDerivedCompleteAt K a) : Stacks.IsDerivedCompleteAt (F.obj K) b := by
   have hsmul : ∀ {L M : C} (h : L ⟶ M), F.map (a • h) = b • F.map h := fun {L M} h ↦ by
     rw [show a • h = (a • 𝟙 L) ≫ h by rw [Linear.smul_comp, Category.id_comp],
       F.map_comp, hid L, Linear.smul_comp, Category.id_comp]
-  have key : F.map (oneSubSmulShift K a) ≫ piComparison F (fun _ : ℕ ↦ K) =
-      piComparison F (fun _ : ℕ ↦ K) ≫ oneSubSmulShift (F.obj K) b := by
+  have key : F.map (Stacks.oneSubSmulShift K a) ≫ piComparison F (fun _ : ℕ ↦ K) =
+      piComparison F (fun _ : ℕ ↦ K) ≫ Stacks.oneSubSmulShift (F.obj K) b := by
     refine Pi.hom_ext _ _ fun n ↦ ?_
-    rw [Category.assoc, Category.assoc, oneSubSmulShift_π, piComparison_comp_π,
-      ← F.map_comp, oneSubSmulShift_π, F.map_sub, hsmul, Preadditive.comp_sub,
+    rw [Category.assoc, Category.assoc, Stacks.oneSubSmulShift_π, piComparison_comp_π,
+      ← F.map_comp, Stacks.oneSubSmulShift_π, F.map_sub, hsmul, Preadditive.comp_sub,
       piComparison_comp_π, Linear.comp_smul, piComparison_comp_π]
-  rw [isDerivedCompleteAt_iff_isIso] at hK ⊢
-  have h2 : IsIso (piComparison F (fun _ : ℕ ↦ K) ≫ oneSubSmulShift (F.obj K) b) := by
+  rw [Stacks.isDerivedCompleteAt_iff_isIso] at hK ⊢
+  have h2 : IsIso (piComparison F (fun _ : ℕ ↦ K) ≫ Stacks.oneSubSmulShift (F.obj K) b) := by
     rw [← key]
     infer_instance
   exact IsIso.of_isIso_comp_left (piComparison F (fun _ : ℕ ↦ K)) _
@@ -239,7 +239,7 @@ attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget�
 
 /-- The functor that restriction to a slice site induces on derived categories is the derived
 restriction `derivedRestriction X U`. -/
-def derivedRestrictionIso (X : RingedSite.{u, u, u}) (U : X.C) :
+def derivedRestrictionIso (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C) :
     (SheafOfModules.overFunctor.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).mapDerivedCategory ≅
       derivedRestriction X U := by
@@ -258,19 +258,19 @@ end Stacks.Cohomology.Localization
 namespace AlgebraicGeometry.RingedSite
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y) (V : Y.C)
+variable {X Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}} (f : Stacks.AlgebraicGeometry.RingedSite.Hom X Y) (V : Y.C)
 
 /-- `f^♯` on sections over an object of the target site: the image in `𝒪'(u(V))` of a section of
 `𝒪` over `V`. -/
-abbrev fSharpSection (g : (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj.obj (op V)) :
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.fSharpSection (g : (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj.obj (op V)) :
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj (op (f.u.obj V)) :=
   f.toRingedToposSiteHom.fSharpRing.hom.app (op V) g
 
 /-- The structure sheaf of a ringed site is a sheaf of commutative rings, hence so is its
 restriction to a slice site. -/
-local instance isMulComm (Z : RingedSite.{u, u, u}) (U : Z.C) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.isMulComm (Z : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) (U : Z.C) :
     ∀ W, IsMulCommutative
       (((Stacks.SheafOfModules.Tensor.ringSheaf Z.O).over U).obj.obj W) := fun W ↦ by
   change IsMulCommutative (Z.O.obj.obj (op W.unop.left))
@@ -278,7 +278,7 @@ local instance isMulComm (Z : RingedSite.{u, u, u}) (U : Z.C) :
 
 /-- The same, in the spelling in which the structure sheaf of the localized ringed site is
 written. -/
-local instance isMulCommLocalized (Z : RingedSite.{u, u, u}) (U : Z.C) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.isMulCommLocalized (Z : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) (U : Z.C) :
     ∀ W, IsMulCommutative
       ((Stacks.SheafOfModules.Tensor.ringSheaf (Z.over U).ringedTopos.O).obj.obj W) := fun W ↦ by
   change IsMulCommutative (Z.O.obj.obj (op W.unop.left))
@@ -286,7 +286,7 @@ local instance isMulCommLocalized (Z : RingedSite.{u, u, u}) (U : Z.C) :
 
 /-- Continuity of the functor underlying the localized morphism of ringed sites, in the shape
 instance search keys on. -/
-local instance isContinuous_localized :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.isContinuous_localized :
     (f.localized V).toRingedToposSiteHom.u.IsContinuous
       (Y.over V).ringedTopos.J (X.over (f.u.obj V)).ringedTopos.J :=
   (f.localized V).isContinuous
@@ -294,13 +294,13 @@ local instance isContinuous_localized :
 attribute [local instance] Stacks.Cohomology.Localization.additive_localizedPushforward
 
 /-- Restriction of sheaves of modules to a slice site preserves finite limits. -/
-local instance overFunctorPreservesFiniteLimits (Z : RingedSite.{u, u, u}) (U : Z.C) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.overFunctorPreservesFiniteLimits (Z : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) (U : Z.C) :
     PreservesFiniteLimits
       (SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) U) :=
   Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits U
 
 /-- Restriction of sheaves of modules to a slice site preserves finite colimits. -/
-local instance overFunctorPreservesFiniteColimits (Z : RingedSite.{u, u, u}) (U : Z.C) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.overFunctorPreservesFiniteColimits (Z : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) (U : Z.C) :
     PreservesFiniteColimits
       (SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) U) :=
   Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits U
@@ -308,20 +308,20 @@ local instance overFunctorPreservesFiniteColimits (Z : RingedSite.{u, u, u}) (U 
 /-- The sheaves of modules on a slice site form a category linear over the centre of itself, by
 the tautological ring map. -/
 @[instance_reducible]
-local instance overLinear (Z : RingedSite.{u, u, u}) (U : Z.C) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.overLinear (Z : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) (U : Z.C) :
     Linear (CatCenter (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf Z.O).over U)))
       (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf Z.O).over U)) :=
   Linear.ofRingMorphism (RingHom.id _)
 
 /-- The derived category of the sheaves of modules on a slice site has countable products. -/
-local instance overHasProductsOfShapeNat (Z : RingedSite.{u, u, u}) (U : Z.C) :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.overHasProductsOfShapeNat (Z : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) (U : Z.C) :
     HasProductsOfShape ℕ (DerivedCategory
       (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf Z.O).over U))) :=
-  hasProductsOfShape_nat_derivedCategory_over.{u, u, u} Z U
+  Stacks.AlgebraicGeometry.RingedSite.hasProductsOfShape_nat_derivedCategory_over.{u, u, u} Z U
 
 /-- Multiplication by a local section of the structure sheaf, as a central endomorphism of the
 sheaves of modules on the slice site at the object over which the section lives. -/
-abbrev idealScalar (Z : RingedSite.{u, u, u}) (W : Z.C)
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.idealScalar (Z : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) (W : Z.C)
     (g : (Stacks.SheafOfModules.Tensor.ringSheaf Z.O).obj.obj (op W)) :
     CatCenter (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf Z.O).over W)) :=
   Stacks.SheafOfModules.terminalSectionToEnd ((Stacks.SheafOfModules.Tensor.ringSheaf Z.O).over W)
@@ -329,11 +329,11 @@ abbrev idealScalar (Z : RingedSite.{u, u, u}) (W : Z.C)
 
 /-- The direct image along the localized morphism carries multiplication by `f^♯ g` on the
 sheaves of modules over `u(V)` to multiplication by `g` on the sheaves of modules over `V`. -/
-theorem localizedPushforward_map_idealScalar
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.localizedPushforward_map_idealScalar
     (g : (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj.obj (op V))
     (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over (f.u.obj V))) :
-    (localizedPushforward f V).map ((idealScalar X (f.u.obj V) (fSharpSection f V g)).app M) =
-      (idealScalar Y V g).app ((localizedPushforward f V).obj M) := by
+    (localizedPushforward f V).map ((Stacks.AlgebraicGeometry.RingedSite.idealScalar X (f.u.obj V) (Stacks.AlgebraicGeometry.RingedSite.fSharpSection f V g)).app M) =
+      (Stacks.AlgebraicGeometry.RingedSite.idealScalar Y V g).app ((localizedPushforward f V).obj M) := by
   refine Stacks.SheafOfModules.map_globalSectionToEnd
     (f.localized V).toRingedToposSiteHom.fSharpRing _ _ (fun W ↦ ?_) M
   rw [Stacks.SheafOfModules.terminalSection_over_val,
@@ -346,18 +346,18 @@ theorem localizedPushforward_map_idealScalar
 /-- Let `f : (Sh(𝒟), 𝒪') ⟶ (Sh(𝒞), 𝒪)` be a morphism of ringed sites, let `V` be an object of `𝒞`
 and let `g` be a section of `𝒪` over `V`. If `T(K|_{u(V)}, f^♯g) = 0` then
 `T((Rf_*K)|_V, g) = 0`. -/
-theorem isDerivedCompleteAt_derivedPushforward_overFunctor
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isDerivedCompleteAt_derivedPushforward_overFunctor
     (K : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
     (g : (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj.obj (op V))
-    (hKU : IsDerivedCompleteAt
+    (hKU : Stacks.IsDerivedCompleteAt
       ((SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         (f.u.obj V)).mapDerivedCategory.obj K)
-      (idealScalar X (f.u.obj V) (fSharpSection f V g))) :
-    IsDerivedCompleteAt
+      (Stacks.AlgebraicGeometry.RingedSite.idealScalar X (f.u.obj V) (Stacks.AlgebraicGeometry.RingedSite.fSharpSection f V g))) :
+    Stacks.IsDerivedCompleteAt
       ((SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
         V).mapDerivedCategory.obj
         ((derivedPushforward.{u} f.toRingedToposSiteHom).obj K))
-      (idealScalar Y V g) := by
+      (Stacks.AlgebraicGeometry.RingedSite.idealScalar Y V g) := by
   let AV := SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O).over V)
   let AU := SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over (f.u.obj V))
   let AU' :=
@@ -366,7 +366,7 @@ theorem isDerivedCompleteAt_derivedPushforward_overFunctor
   let AV' := SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (Y.over V).ringedTopos.O))
   let : Linear (CatCenter AV) AV' := Linear.ofRingMorphism (RingHom.id (CatCenter AV))
   have hpf : Stacks.Sheaves.InverseImageExactness.PullbackPreservesIsFlatUniv.{u} :=
-    AlgebraicGeometry.RingedToposSiteHom.pullbackPreservesIsFlatUniv.{u}
+    Stacks.AlgebraicGeometry.RingedToposSiteHom.pullbackPreservesIsFlatUniv.{u}
   have hmos := (f.localized V).isMorphismOfSites
   have hlfd := pullbackOnHomotopy_hasLeftDerivedFunctor_of_flatPullback
     (f.localized V).toRingedToposSiteHom hmos hpf
@@ -379,19 +379,19 @@ theorem isDerivedCompleteAt_derivedPushforward_overFunctor
     CategoryTheory.Functor.additive_of_preserves_binary_products _
   have hnat : PreservesLimitsOfShape (Discrete ℕ) (derivedLocalizedPushforward f V) :=
     hpl0.preservesLimitsOfShape
-  refine (isDerivedCompleteAt_iff_of_iso
+  refine (Stacks.AlgebraicGeometry.RingedSite.isDerivedCompleteAt_iff_of_iso
     ((Stacks.Cohomology.Localization.derivedRestrictionIso Y V).app
         ((derivedPushforward.{u} f.toRingedToposSiteHom).obj K) ≪≫
       (derivedPushforwardOverFunctorIso f V).app K ≪≫
       (derivedLocalizedPushforward f V).mapIso
         ((Stacks.Cohomology.Localization.derivedRestrictionIso X (f.u.obj V)).app K).symm)
-    (idealScalar Y V g)).mpr ?_
-  refine isDerivedCompleteAt_map_of_center (derivedLocalizedPushforward f V)
+    (Stacks.AlgebraicGeometry.RingedSite.idealScalar Y V g)).mpr ?_
+  refine Stacks.isDerivedCompleteAt_map_of_center (derivedLocalizedPushforward f V)
     ((SheafOfModules.overFunctor.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))
       (f.u.obj V)).mapDerivedCategory.obj K)
-    (idealScalar X (f.u.obj V) (fSharpSection f V g)) (idealScalar Y V g) ?_ hKU
+    (Stacks.AlgebraicGeometry.RingedSite.idealScalar X (f.u.obj V) (Stacks.AlgebraicGeometry.RingedSite.fSharpSection f V g)) (Stacks.AlgebraicGeometry.RingedSite.idealScalar Y V g) ?_ hKU
   have hadd0 : (f.localized V).toRingedToposSiteHom.pushforwardTopos.Additive :=
-    RingedToposSiteHom.pushforwardTopos_additive.{u} _
+    Stacks.AlgebraicGeometry.RingedToposSiteHom.pushforwardTopos_additive.{u} _
   refine Stacks.SemilinearFunctor.map_smul_id_rightDerived
     (derivedPushforward.{u} (f.localized V).toRingedToposSiteHom)
     (derivedPushforwardUnit.{u} (f.localized V).toRingedToposSiteHom)
@@ -401,30 +401,30 @@ theorem isDerivedCompleteAt_derivedPushforward_overFunctor
         (ComplexShape.up ℤ)) M)
   exact Eq.trans
     (congrArg (fun h ↦ (f.localized V).toRingedToposSiteHom.pushforwardTopos.map h)
-      (Category.comp_id ((idealScalar X (f.u.obj V) (fSharpSection f V g)).app N)))
-    ((localizedPushforward_map_idealScalar f V g N).trans (Category.comp_id _).symm)
+      (Category.comp_id ((Stacks.AlgebraicGeometry.RingedSite.idealScalar X (f.u.obj V) (Stacks.AlgebraicGeometry.RingedSite.fSharpSection f V g)).app N)))
+    ((Stacks.AlgebraicGeometry.RingedSite.localizedPushforward_map_idealScalar f V g N).trans (Category.comp_id _).symm)
 
 /-- Let `f : (Sh(𝒟), 𝒪') ⟶ (Sh(𝒞), 𝒪)` be a morphism of ringed sites and let `ℐ ⊂ 𝒪` and
 `ℐ' ⊂ 𝒪'` be sheaves of ideals such that `f^♯` sends `f^{-1}ℐ` into `ℐ'`, that is, such that
 `f^♯(g) ∈ ℐ'(u(V))` for every object `V` of `𝒞` and every `g ∈ ℐ(V)`. Then `Rf_*` sends
 `D_comp(𝒪', ℐ')` into `D_comp(𝒪, ℐ)`. -/
-theorem derivedPushforward_isDerivedComplete
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedPushforward_isDerivedComplete
     (I : SheafOfModules.Submodule
       (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))))
     (I' : SheafOfModules.Submodule
       (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
     (hI : ∀ (W : Y.C) (s : ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj.obj (op W)),
       s ∈ I.toSubmodule.obj (op W) →
-        fSharpSection f W s ∈ I'.toSubmodule.obj (op (f.u.obj W)))
+        Stacks.AlgebraicGeometry.RingedSite.fSharpSection f W s ∈ I'.toSubmodule.obj (op (f.u.obj W)))
     (K : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
-    (hK : IsDerivedComplete.{u, u, u, u} X I' K) :
-    IsDerivedComplete.{u, u, u, u} Y I
+    (hK : Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X I' K) :
+    Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} Y I
       ((derivedPushforward.{u} f.toRingedToposSiteHom).obj K) := by
   intro W s hs
-  obtain ⟨_, _, _, _, hKU⟩ := hK (f.u.obj W) (fSharpSection f W s) (hI W s hs)
-  exact ⟨inferInstance, overFunctorPreservesFiniteLimits Y W,
-    overFunctorPreservesFiniteColimits Y W, overHasProductsOfShapeNat Y W,
-    isDerivedCompleteAt_derivedPushforward_overFunctor f W K s hKU⟩
+  obtain ⟨_, _, _, _, hKU⟩ := hK (f.u.obj W) (Stacks.AlgebraicGeometry.RingedSite.fSharpSection f W s) (hI W s hs)
+  exact ⟨inferInstance, Stacks.AlgebraicGeometry.RingedSite.overFunctorPreservesFiniteLimits Y W,
+    Stacks.AlgebraicGeometry.RingedSite.overFunctorPreservesFiniteColimits Y W, Stacks.AlgebraicGeometry.RingedSite.overHasProductsOfShapeNat Y W,
+    Stacks.AlgebraicGeometry.RingedSite.isDerivedCompleteAt_derivedPushforward_overFunctor f W K s hKU⟩
 
 end AlgebraicGeometry.RingedSite
 

@@ -19,10 +19,11 @@ in degrees `≥ 0` and a lift `t` of the trace `H²_c(X_k̄, μ_n) → ℚ/ℤ`,
 * [Stacks Project, Tag 03VM](https://stacks.math.columbia.edu/tag/03VM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
+open _root_.AlgebraicGeometry Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
 open Stacks.ContinuousCohomology Stacks.AbelianInternalHom
 
 universe u
@@ -116,3 +117,4 @@ theorem isIso_homologyMap_poincarePairing_two (hΛ : IsUnit ((Nat.card Λ : ℕ)
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -27,6 +27,7 @@ forced rather than a restriction: the group of functions on a `Type v` of indice
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe v w
@@ -34,6 +35,7 @@ universe v w
 noncomputable section
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 variable {β : Type v} (G : β → AddCommGrpCat.{max v w}) [HasProduct G]
 
@@ -91,3 +93,4 @@ theorem piIsoPi_hom_apply (s : (∏ᶜ G : AddCommGrpCat.{max v w})) (b : β) :
 end AddCommGrpCat
 
 end
+end Stacks

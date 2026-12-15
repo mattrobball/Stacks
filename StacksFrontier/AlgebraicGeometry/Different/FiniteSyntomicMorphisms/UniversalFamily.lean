@@ -3,6 +3,7 @@ module
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.Stacks.Sheaves.FiniteFreeAlgebra.Scheme
 
+namespace Stacks
 open AlgebraicGeometry.FiniteFreeAlgebra
 
 /-!
@@ -44,7 +45,7 @@ the base scheme, so that the family lives in any scheme universe.
 @[expose] public noncomputable section
 
 open scoped BigOperators
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry CategoryTheory
 
 universe u
 
@@ -166,3 +167,5 @@ def universalFamily (d : ℕ) [NeZero d] (s : UniversalAlgebraStructure d) :
     (RingHom.ulift (algebraMap (universalRing d) (UniversalFiniteFreeModule d)))).op
 
 end AlgebraicGeometry
+end
+end Stacks

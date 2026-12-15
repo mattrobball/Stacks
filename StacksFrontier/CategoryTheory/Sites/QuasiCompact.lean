@@ -29,9 +29,11 @@ quasi-compact objects of the topos of sheaves of sets on a site.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits Opposite
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 universe v u
 
@@ -54,15 +56,16 @@ theorem isQuasiCompactObject_bot (U : C) :
     IsQuasiCompactObject (⊥ : GrothendieckTopology C) U := by
   intro 𝒰 h𝒰
   obtain ⟨i, a, ha⟩ := (Sieve.mem_ofArrows_iff _ _ _).1
-    (show 𝒰.sieve₀ (𝟙 U) by rw [bot_covering.1 h𝒰]; trivial)
+    (show 𝒰.sieve₀ (𝟙 U) by rw [CategoryTheory.GrothendieckTopology.bot_covering.1 h𝒰]; trivial)
   exact ⟨{ I₀ := PUnit, X := fun _ => U, f := fun _ => 𝟙 U },
     { s₀ := fun _ => i, h₀ := fun _ => a, w₀ := fun _ => ha.symm },
-    bot_covering.2 (Sieve.id_mem_iff_eq_top.1 (Sieve.ofArrows_mk _ _ PUnit.unit)),
+    CategoryTheory.GrothendieckTopology.bot_covering.2 (Sieve.id_mem_iff_eq_top.1 (Sieve.ofArrows_mk _ _ PUnit.unit)),
     Set.finite_range _⟩
 
 end CategoryTheory.GrothendieckTopology
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe v u
 
@@ -81,6 +84,7 @@ def IsQuasiCompact (F : Sheaf J (Type max v u)) : Prop :=
 end CategoryTheory.Sheaf
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 universe v u
 
@@ -94,3 +98,4 @@ def IsQuasiCompactTopos (J : GrothendieckTopology C) : Prop :=
   Sheaf.IsQuasiCompact (⊤_ (Sheaf J (Type max v u)))
 
 end CategoryTheory.GrothendieckTopology
+end Stacks

@@ -113,7 +113,7 @@ functor is sheafification followed by the free abelian sheaf functor on sheaves 
 the latter is a left adjoint. -/
 lemma isPushout_map_freeAbelianSheaf (sq : Square (Cᵒᵖ ⥤ Type w))
     (h : (sq.map (presheafToSheaf J (Type w))).IsPushout) :
-    (sq.map (Presheaf.freeAbelianSheaf.{w} J)).IsPushout := by
+    (sq.map (CategoryTheory.Presheaf.freeAbelianSheaf.{w} J)).IsPushout := by
   have : PreservesColimitsOfSize.{0, 0} (Sheaf.composeAndSheafify J AddCommGrpCat.free.{w}) :=
     (Sheaf.adjunction J AddCommGrpCat.adj.{w}).leftAdjoint_preservesColimits
   have h₂ : (sq.map (presheafToSheaf J (Type w) ⋙
@@ -127,7 +127,7 @@ on sheaves of sets preserves monomorphisms, being the underlying presheaf of set
 the free abelian group functor and sheafification. -/
 lemma mono_freeAbelianSheaf_map {P Q : Cᵒᵖ ⥤ Type w} (f : P ⟶ Q)
     (hf : Mono ((presheafToSheaf J (Type w)).map f)) :
-    Mono ((Presheaf.freeAbelianSheaf.{w} J).map f) := by
+    Mono ((CategoryTheory.Presheaf.freeAbelianSheaf.{w} J).map f) := by
   have := hf
   have : Mono ((presheafToSheaf J (Type w) ⋙
       Sheaf.composeAndSheafify J AddCommGrpCat.free.{w}).map f) :=
@@ -154,10 +154,10 @@ attached to a square of presheaves of sets, with the minus sign on the map out o
 def freeAbelianSheafShortComplex (sq : Square (Cᵒᵖ ⥤ Type w)) :
     ShortComplex (Sheaf J AddCommGrpCat.{w}) :=
   ShortComplex.mk
-    (biprod.lift ((Presheaf.freeAbelianSheaf.{w} J).map sq.f₁₃)
-      (-((Presheaf.freeAbelianSheaf.{w} J).map sq.f₁₂)))
-    (biprod.desc ((Presheaf.freeAbelianSheaf.{w} J).map sq.f₃₄)
-      ((Presheaf.freeAbelianSheaf.{w} J).map sq.f₂₄))
+    (biprod.lift ((CategoryTheory.Presheaf.freeAbelianSheaf.{w} J).map sq.f₁₃)
+      (-((CategoryTheory.Presheaf.freeAbelianSheaf.{w} J).map sq.f₁₂)))
+    (biprod.desc ((CategoryTheory.Presheaf.freeAbelianSheaf.{w} J).map sq.f₃₄)
+      ((CategoryTheory.Presheaf.freeAbelianSheaf.{w} J).map sq.f₂₄))
     (by
       rw [biprod.lift_desc, Preadditive.neg_comp, ← Functor.map_comp, ← Functor.map_comp,
         ← sq.fac, add_neg_cancel])
@@ -170,16 +170,16 @@ theorem shortExact_freeAbelianSheafShortComplex (sq : Square (Cᵒᵖ ⥤ Type w
     (hpushout : (sq.map (presheafToSheaf J (Type w))).IsPushout)
     (hmono : Mono ((presheafToSheaf J (Type w)).map sq.f₁₂)) :
     (freeAbelianSheafShortComplex J sq).ShortExact := by
-  have hb : Mono ((Presheaf.freeAbelianSheaf.{w} J).map sq.f₁₂) :=
+  have hb : Mono ((CategoryTheory.Presheaf.freeAbelianSheaf.{w} J).map sq.f₁₂) :=
     mono_freeAbelianSheaf_map J sq.f₁₂ hmono
-  have hcok : IsColimit ((sq.map (Presheaf.freeAbelianSheaf.{w} J)).flip).cokernelCofork :=
+  have hcok : IsColimit ((sq.map (CategoryTheory.Presheaf.freeAbelianSheaf.{w} J)).flip).cokernelCofork :=
     ((isPushout_map_freeAbelianSheaf J sq hpushout).flip).isColimitCokernelCofork
   have hmf : Mono (freeAbelianSheafShortComplex J sq).f := by
     have h : Mono ((freeAbelianSheafShortComplex J sq).f ≫ biprod.snd) := by
       have he : (freeAbelianSheafShortComplex J sq).f ≫ biprod.snd =
-          -((Presheaf.freeAbelianSheaf.{w} J).map sq.f₁₂) := biprod.lift_snd _ _
+          -((CategoryTheory.Presheaf.freeAbelianSheaf.{w} J).map sq.f₁₂) := biprod.lift_snd _ _
       rw [he]
-      exact (inferInstance : Mono (-((Presheaf.freeAbelianSheaf.{w} J).map sq.f₁₂)))
+      exact (inferInstance : Mono (-((CategoryTheory.Presheaf.freeAbelianSheaf.{w} J).map sq.f₁₂)))
     exact mono_of_mono _ biprod.snd
   have hexact : (freeAbelianSheafShortComplex J sq).Exact :=
     ShortComplex.exact_of_g_is_cokernel _ hcok
@@ -195,7 +195,7 @@ presheaf to the underlying presheaf of the sheaf, which is the group `ℱ(K)` wh
 functors are the cohomology over `K` of [Stacks, Tag 079X]. -/
 def presheafSections :
     (Cᵒᵖ ⥤ Type w)ᵒᵖ ⥤ (Sheaf J AddCommGrpCat.{w} ⥤ AddCommGrpCat.{max u w}) :=
-  (Presheaf.freeAbelianSheaf.{w} J).op ⋙ preadditiveYoneda.flip
+  (CategoryTheory.Presheaf.freeAbelianSheaf.{w} J).op ⋙ preadditiveYoneda.flip
 
 /-- Sections over a fixed presheaf of sets are an additive functor of the abelian sheaf. -/
 instance additive_presheafSections_obj (P : (Cᵒᵖ ⥤ Type w)ᵒᵖ) :
@@ -209,8 +209,8 @@ sheafification adjunction of
 functor rather than merely a corepresentable functor. -/
 def presheafSectionsEquiv (P : Cᵒᵖ ⥤ Type w) (ℱ : Sheaf J AddCommGrpCat.{w}) :
     (((presheafSections J).obj (op P)).obj ℱ : Type max u w) ≃
-      (P ⟶ (sheafToPresheaf J AddCommGrpCat.{w} ⋙ Presheaf.forgetAbelian).obj ℱ) :=
-  (Presheaf.freeAbelianSheafAdj.{w} J).homEquiv P ℱ
+      (P ⟶ (sheafToPresheaf J AddCommGrpCat.{w} ⋙ CategoryTheory.Presheaf.forgetAbelian).obj ℱ) :=
+  (CategoryTheory.Presheaf.freeAbelianSheafAdj.{w} J).homEquiv P ℱ
 
 /-- The short complex `ℱ(G) ⟶ ℱ(E) ⊞ ℱ(F) ⟶ ℱ(D)` of sections over the four presheaves of a
 square, with the minus sign on the restriction from `F`. -/
@@ -244,9 +244,9 @@ theorem shortExact_sectionsShortComplex (ℱ : Sheaf J AddCommGrpCat.{w}) (hℱ 
     have h : preadditiveYoneda.obj ℱ = preadditiveYonedaObj ℱ ⋙ forget₂ _ AddCommGrpCat := rfl
     rw [h]
     exact comp_preservesFiniteColimits _ _
-  have hb : Mono ((Presheaf.freeAbelianSheaf.{w} J).map sq.f₁₂) :=
+  have hb : Mono ((CategoryTheory.Presheaf.freeAbelianSheaf.{w} J).map sq.f₁₂) :=
     mono_freeAbelianSheaf_map J sq.f₁₂ hmono
-  have hpull : (((sq.map (Presheaf.freeAbelianSheaf.{w} J)).op).map
+  have hpull : (((sq.map (CategoryTheory.Presheaf.freeAbelianSheaf.{w} J)).op).map
       (preadditiveYoneda.obj ℱ)).IsPullback :=
     ((isPushout_map_freeAbelianSheaf J sq hpushout).op).map (preadditiveYoneda.obj ℱ)
   have hker := hpull.flip.isLimitKernelFork
@@ -255,11 +255,11 @@ theorem shortExact_sectionsShortComplex (ℱ : Sheaf J AddCommGrpCat.{w}) (hℱ 
   · exact mono_of_isLimit_fork hker
   · have hg : biprod.inr ≫ (sectionsShortComplex J sq ℱ).g =
         -((preadditiveYoneda.obj ℱ).map
-          ((Presheaf.freeAbelianSheaf.{w} J).map sq.f₁₂).op) := biprod.inr_desc _ _
+          ((CategoryTheory.Presheaf.freeAbelianSheaf.{w} J).map sq.f₁₂).op) := biprod.inr_desc _ _
     have h2 : Epi (biprod.inr ≫ (sectionsShortComplex J sq ℱ).g) := by
       rw [hg]
       exact (inferInstance : Epi (-((preadditiveYoneda.obj ℱ).map
-        ((Presheaf.freeAbelianSheaf.{w} J).map sq.f₁₂).op)))
+        ((CategoryTheory.Presheaf.freeAbelianSheaf.{w} J).map sq.f₁₂).op)))
     exact epi_of_epi biprod.inr _
 
 end Sections

@@ -25,7 +25,8 @@ Stacks 0CJU: the 2-fibre product condition `U = 𝒳 ×_{𝒳'} U'` is checked o
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Bicategory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Bicategory
 
@@ -61,10 +62,11 @@ theorem paste_iso_hom_eq_of_coherence {𝔅 : Type*} [Bicategory 𝔅] [Bicatego
 end CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w v
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor.{u, w} B S hS).obj W ⟶ 𝒳}
@@ -154,17 +156,17 @@ variable {U : Space.SpacesEtale B S hS W}
 covering by `AlgebraicGeometry.Stack.isTwoFibreProduct_of_isEtaleCovering`, where the pasted
 square is the 2-fibre product square of `ξ k` reindexed along `γ k`. -/
 theorem GluingDatum.isTwoFibreProduct (G : GluingDatum.{u, w, v} (hι := hι) (hx := hx) U) :
-    Nonempty (IsTwoFibreProduct (⟨_, _, _, G.comm⟩ : TwoCommSq ι G.ambientMap)) := by
+    Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct (⟨_, _, _, G.comm⟩ : CategoryTheory.Bicategory.TwoCommSq ι G.ambientMap)) := by
   have : ∀ {𝒯 : AlgebraicStacks.{u, w} B S hS} {Z : AlgebraicSpaces B S hS}
       (φ ψ : 𝒯 ⟶ (algebraicSpaceStackFunctor.{u, w} B S hS).obj Z), Subsingleton (φ ⟶ ψ) :=
     fun φ ψ => subsingleton_hom₂_algebraicSpaceStackFunctor_obj φ ψ
   refine isTwoFibreProduct_of_isEtaleCovering hι G.comm (fun k => (G.base k).hom.left)
     (fun k => (G.ξ k).inclusion) G.e (fun k => (G.isPullback k).flip) G.isEtaleCovering
     fun k => ?_
-  have h2 := isTwoFibreProduct_reindexSnd (asIso (G.γ k)) (G.ξ k).isTwoFibreProduct
-  refine isTwoFibreProduct_of_eq _ h2 ?_ rfl _ ?_
+  have h2 := CategoryTheory.Bicategory.isTwoFibreProduct_reindexSnd (asIso (G.γ k)) (G.ξ k).isTwoFibreProduct
+  refine CategoryTheory.Bicategory.isTwoFibreProduct_of_eq _ h2 ?_ rfl _ ?_
   · exact ((congrArg (· ≫ x) (gluing_base_leg (G.base k))).trans (Strict.assoc _ _ _)).symm
-  · exact paste_iso_hom_eq_of_coherence G.comm.hom (G.ξ k).comm.hom (G.γ k)
+  · exact CategoryTheory.Bicategory.paste_iso_hom_eq_of_coherence G.comm.hom (G.ξ k).comm.hom (G.γ k)
       (hw := gluing_square_leg (G.inclusion_comp k)) _ (Subsingleton.elim _ _)
       (gluing_left_leg (G.base k)) (gluing_right_leg G.ambientMap (G.inclusion_comp k)) _
       (G.coherence k)
@@ -207,3 +209,4 @@ theorem GluingDatum.glueHom_ambient (G : GluingDatum.{u, w, v} (hι := hι) (hx 
 end EtaleSmoothLift
 
 end AlgebraicGeometry.Stack
+end Stacks

@@ -88,6 +88,7 @@ transparency, so `rw` refuses it — concretely, `rw [← Category.assoc]` on th
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v₁ u₁
@@ -95,6 +96,7 @@ universe u v₁ u₁
 open CategoryTheory Limits
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {O : Sheaf J RingCat.{u}}
   [HasWeakSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -110,31 +112,31 @@ Since `SheafOfModules.free I` is by definition the coproduct of copies of `unit 
 the two sides here are the two sides of `CategoryTheory.Limits.sigmaSigmaIso` for the constant
 family; the content of the declaration is the ascribed type, which folds those nested coproducts
 back into `free`. -/
-noncomputable def freeSigmaIso [HasCoproduct fun i => free (R := O) (K i)] :
-    (∐ fun i => free (R := O) (K i)) ≅ free (R := O) (Σ i, K i) :=
-  sigmaSigmaIso K fun _ (_ : K _) => unit O
+noncomputable def freeSigmaIso [HasCoproduct fun i => _root_.SheafOfModules.free (R := O) (K i)] :
+    (∐ fun i => _root_.SheafOfModules.free (R := O) (K i)) ≅ _root_.SheafOfModules.free (R := O) (Σ i, K i) :=
+  sigmaSigmaIso K fun _ (_ : K _) => _root_.SheafOfModules.unit O
 
 /-- The comparison `SheafOfModules.freeSigmaIso` restricted to the `i`-th summand is
 `SheafOfModules.freeMap` of the inclusion `K i → Σ i, K i`. The summands jointly generate the
 coproduct, so this determines the comparison. -/
 @[reassoc (attr := simp)]
-lemma ι_freeSigmaIso_hom [HasCoproduct fun i => free (R := O) (K i)] (i : ι) :
-    Sigma.ι (fun i => free (R := O) (K i)) i ≫ (freeSigmaIso (O := O) K).hom =
-      freeMap fun j => (⟨i, j⟩ : Σ i, K i) :=
+lemma ι_freeSigmaIso_hom [HasCoproduct fun i => _root_.SheafOfModules.free (R := O) (K i)] (i : ι) :
+    Sigma.ι (fun i => _root_.SheafOfModules.free (R := O) (K i)) i ≫ (freeSigmaIso (O := O) K).hom =
+      _root_.SheafOfModules.freeMap fun j => (⟨i, j⟩ : Σ i, K i) :=
   (Sigma.ι_comp_desc _ i).trans
-    (Cofan.IsColimit.hom_ext (isColimitFreeCofan (R := O) (K i)) _ _ fun j =>
-      (Sigma.ι_comp_desc _ j).trans (ιFree_freeMap (R := O) (fun j => (⟨i, j⟩ : Σ i, K i)) j).symm)
+    (Cofan.IsColimit.hom_ext (_root_.SheafOfModules.isColimitFreeCofan (R := O) (K i)) _ _ fun j =>
+      (Sigma.ι_comp_desc _ j).trans (_root_.SheafOfModules.ιFree_freeMap (R := O) (fun j => (⟨i, j⟩ : Σ i, K i)) j).symm)
 
 /-- `SheafOfModules.freeSigmaIso` read on the generating sections: the generator of the `i`-th
 summand indexed by `j : K i` goes to the generator indexed by `⟨i, j⟩`. -/
-lemma ιFree_freeSigmaIso_hom [HasCoproduct fun i => free (R := O) (K i)] (i : ι) (j : K i) :
-    ιFree (R := O) j ≫ Sigma.ι (fun i => free (R := O) (K i)) i ≫
+lemma ιFree_freeSigmaIso_hom [HasCoproduct fun i => _root_.SheafOfModules.free (R := O) (K i)] (i : ι) (j : K i) :
+    _root_.SheafOfModules.ιFree (R := O) j ≫ Sigma.ι (fun i => _root_.SheafOfModules.free (R := O) (K i)) i ≫
         (freeSigmaIso (O := O) K).hom =
-      ιFree (R := O) (⟨i, j⟩ : Σ i, K i) :=
+      _root_.SheafOfModules.ιFree (R := O) (⟨i, j⟩ : Σ i, K i) :=
   (congrArg
-      (fun f : free (R := O) (K i) ⟶ free (R := O) (Σ i, K i) => ιFree (R := O) j ≫ f)
+      (fun f : _root_.SheafOfModules.free (R := O) (K i) ⟶ _root_.SheafOfModules.free (R := O) (Σ i, K i) => _root_.SheafOfModules.ιFree (R := O) j ≫ f)
       (ι_freeSigmaIso_hom (O := O) K i)).trans
-    (ιFree_freeMap (R := O) (fun j => (⟨i, j⟩ : Σ i, K i)) j)
+    (_root_.SheafOfModules.ιFree_freeMap (R := O) (fun j => (⟨i, j⟩ : Σ i, K i)) j)
 
 end Sigma
 
@@ -143,11 +145,12 @@ Tag 01CL consumes: `P` is the family of homogeneous pieces of a graded algebra s
 hypothesis is the conclusion of Tag 01CK on a single open neighbourhood trivialising every piece
 at once. -/
 theorem nonempty_iso_free_coprod {ι : Type u} {P : ι → SheafOfModules.{u} O} (K : ι → Type u)
-    [HasCoproduct P] [HasCoproduct fun i => free (R := O) (K i)]
-    (he : ∀ i, Nonempty (P i ≅ free (R := O) (K i))) :
-    Nonempty ((∐ P) ≅ free (R := O) (Σ i, K i)) :=
+    [HasCoproduct P] [HasCoproduct fun i => _root_.SheafOfModules.free (R := O) (K i)]
+    (he : ∀ i, Nonempty (P i ≅ _root_.SheafOfModules.free (R := O) (K i))) :
+    Nonempty ((∐ P) ≅ _root_.SheafOfModules.free (R := O) (Σ i, K i)) :=
   ⟨(Sigma.whiskerEquiv (Equiv.refl ι) fun i => (he i).some.symm).trans (freeSigmaIso K)⟩
 
 end SheafOfModules
 
 end
+end Stacks

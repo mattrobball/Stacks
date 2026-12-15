@@ -26,15 +26,17 @@ set of a closed subspace is the support of the chart ideal sheaf.
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **The point set of a closed subspace, read on a scheme chart.**  The inverse image along a
 scheme chart `g : h_U ⟶ X` of the point set of a closed subspace `Z ⊆ X` corresponds, under the
@@ -59,7 +61,7 @@ theorem image_preimage_subspacePointSet_eq_supportSet_chartKer
     (_root_.AlgebraicGeometry.IsClosedImmersion.iff_isPreimmersion.mp hci).2
   have hrange : Set.range ⇑((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd g)) =
       (chartKer B S hS X Z g).supportSet := by
-    have h := Scheme.Hom.support_ker ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd g))
+    have h := AlgebraicGeometry.Scheme.Hom.support_ker ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd g))
     rw [hclosed.closure_eq] at h
     exact h.symm
   rw [← Set.image_univ, ← Set.image_comp, hfun, Set.image_comp, Set.image_univ,
@@ -69,3 +71,4 @@ theorem image_preimage_subspacePointSet_eq_supportSet_chartKer
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -31,7 +31,7 @@ universe w v v' u u'
 
 namespace Stacks.CechSite
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 attribute [local implicit_reducible] cechFormalCoproduct cechFormalCoproductMap
 
@@ -48,7 +48,7 @@ theorem over_pi_left_hom_ext {C : Type u} [Category.{v} C] {U : C} {ι : Type w}
 
 variable {C : Type u} [Category.{v} C] {U V : C}
   {E : PreZeroHypercover.{w} U} {G : PreZeroHypercover.{w} V} {f : U ⟶ V}
-  (φ : E.HomOver G f)
+  (φ : (CategoryTheory.PreZeroHypercover.HomOver E G f))
 
 section Products
 

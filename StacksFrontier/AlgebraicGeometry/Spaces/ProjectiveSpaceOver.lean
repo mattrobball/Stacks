@@ -39,9 +39,10 @@ morphism of the site whose underlying scheme morphism is the open immersion
 `AlgebraicGeometry.projectiveSpaceOver.affineChart`, followed by the product with `X`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Groupoids
 
 universe u
@@ -68,9 +69,9 @@ noncomputable abbrev standardChartEquiv (n : ℕ) :
 `S` from affine `n`-space. -/
 noncomputable abbrev standardChartOver (n : ℕ) :
     Over.mk (AffineSpace.over (ULift.{u} (Fin n)) S).hom ⟶
-      Over.mk (_root_.AlgebraicGeometry.projectiveSpaceOver n S ↘ S) :=
-  Over.homMk (_root_.AlgebraicGeometry.projectiveSpaceOver.affineChart n 0 (standardChartEquiv n) S)
-    (_root_.AlgebraicGeometry.projectiveSpaceOver.affineChart_over n 0 (standardChartEquiv n) S)
+      Over.mk (AlgebraicGeometry.projectiveSpaceOver n S ↘ S) :=
+  Over.homMk (projectiveSpaceOver.affineChart n 0 (standardChartEquiv n) S)
+    (projectiveSpaceOver.affineChart_over n 0 (standardChartEquiv n) S)
 
 /-- **The standard open chart `𝔸ⁿ_X ⟶ ℙⁿ_X`** over a presheaf `X` on the big fppf site of
 `S`: the product of `X` with the standard chart `D₊(T₀)` of projective `n`-space over `S`. -/
@@ -92,11 +93,11 @@ noncomputable abbrev standardChartSite (n : ℕ) :
     (Over.mk (ObjectProperty.homMk (X := B.obj (B.contains_affineSpace hS n)) (Y := B.obj hS)
         (AffineSpace.over (ULift.{u} (Fin n)) S).hom) : BigFppfOver B S hS) ⟶
       Over.mk (ObjectProperty.homMk (X := B.obj (contains_projectiveSpaceOver B S hS n))
-        (Y := B.obj hS) (_root_.AlgebraicGeometry.projectiveSpaceOver n S ↘ S)) :=
+        (Y := B.obj hS) (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)) :=
   Over.homMk (ObjectProperty.homMk
-      (_root_.AlgebraicGeometry.projectiveSpaceOver.affineChart n 0 (standardChartEquiv n) S))
+      (projectiveSpaceOver.affineChart n 0 (standardChartEquiv n) S))
     (ObjectProperty.hom_ext _
-      (_root_.AlgebraicGeometry.projectiveSpaceOver.affineChart_over n 0 (standardChartEquiv n) S))
+      (projectiveSpaceOver.affineChart_over n 0 (standardChartEquiv n) S))
 
 /-- The standard chart of projective `n`-space over `S`, on restricted functors of points, is an
 open immersion of presheaves on the big fppf site of `S`. -/
@@ -117,7 +118,7 @@ theorem isOpenImmersion_standardChartPoints (n : ℕ) :
   have hc : IsOpenImmersion B S hS (yoneda.map c) := by
     apply MorphismProperty.relative_map (P := Q)
     change _root_.AlgebraicGeometry.IsOpenImmersion
-      (_root_.AlgebraicGeometry.projectiveSpaceOver.affineChart n 0 (standardChartEquiv n) S)
+      (projectiveSpaceOver.affineChart n 0 (standardChartEquiv n) S)
     infer_instance
   have heq : F.op.whiskerLeft (yoneda.map (standardChartOver S n)) =
       (F ⋙ yoneda ⋙ (Functor.whiskeringLeft _ _ (Type u)).obj F.op).map c := rfl
@@ -148,3 +149,4 @@ theorem isOpenImmersion_affineSpaceOverToProjectiveSpaceOver
 end AlgebraicGeometry.Space
 
 end
+end Stacks

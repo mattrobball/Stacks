@@ -57,8 +57,8 @@ needed.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance] Stacks.EtaleCohomology.additive_etaleModulesEquivalence
 attribute [local instance] Stacks.EtaleCohomology.additive_etalePointModuleEquivalence
@@ -94,7 +94,7 @@ theorem ext_two_eq_zero_int (A B : ModuleCat.{u + 1} ℤ) (e : Abelian.Ext.{u + 
 theorem isGE_etaleDerivedEquivalence_inverse_obj {X : Scheme.{u}}
     (W : DerivedCategory (EtaleRingedModules.{u, 0} ℤ X)) (a : ℤ) (hW : W.IsGE a) :
     ((etaleDerivedEquivalence.{u, 0} ℤ X).inverse.obj W).IsGE a :=
-  Functor.isGE_obj_mapDerivedCategory (etaleModulesEquivalence.{u, 0} ℤ X).inverse W a hW
+  CategoryTheory.Functor.isGE_obj_mapDerivedCategory (etaleModulesEquivalence.{u, 0} ℤ X).inverse W a hW
 
 /-- **`Rπ_*` on the constant ringed topoi commutes with direct sums of families with a common lower
 bound**, for `π` quasi-compact and quasi-separated: [Stacks, Tag 0GIW] read through
@@ -139,8 +139,8 @@ theorem isIso_projectionFormulaMap_of_isGE_of_isSepClosed {X : Scheme.{u}}
   let := HasDerivedCategory.standard (EtaleRingedModules.{u, 0} ℤ (Spec (.of k)))
   let := HasDerivedCategory.standard (ModuleCat.{u + 1} ℤ)
   have := hasLeftDerivedFunctor_pullbackOnHomotopy.{u + 1, u + 1, u + 1, u + 1, u + 1, u + 1} f
-  let TX := RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (etaleRingedSite.{u, 0} ℤ X)
-  let TY := RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (etaleRingedSite.{u, 0} ℤ (Spec (.of k)))
+  let TX := AlgebraicGeometry.RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (etaleRingedSite.{u, 0} ℤ X)
+  let TY := AlgebraicGeometry.RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (etaleRingedSite.{u, 0} ℤ (Spec (.of k)))
   let adj := derivedAdjunction (X := TX) (Y := TY) f
   let Lπ := derivedPullback (X := TX) (Y := TY) f
   let Rπ := derivedPushforward (X := TX) (Y := TY) f
@@ -215,7 +215,7 @@ theorem isIso_projectionFormulaMap_of_isGE_of_isSepClosed {X : Scheme.{u}}
     infer_instance
   let e := etalePointDerivedEquivalence.{u, 0} ℤ k
   have hM : (e.inverse.obj K).IsGE b :=
-    Functor.isGE_obj_mapDerivedCategory (etalePointModuleEquivalence.{u, 0} ℤ k).inverse K b hK
+    CategoryTheory.Functor.isGE_obj_mapDerivedCategory (etalePointModuleEquivalence.{u, 0} ℤ k).inverse K b hK
   exact ((projectionFormulaNatTrans f E).isIso_app_iff_of_iso
     ((shiftFunctorZero _ ℤ).app _ ≪≫ e.counitIso.app K)).1
       (PointProjectionFormulaBoundedBelow.isIso_app_of_isGE (R := ℤ)
@@ -233,8 +233,8 @@ theorem isIso_etalePushforwardProjectionMap_of_isGE_of_isSepClosed {X : Scheme.{
     IsIso (etalePushforwardProjectionMap.{u, 0} ℤ π E K) :=
   (isIso_etalePushforwardProjectionMap_iff ℤ π E K).2
     (isIso_projectionFormulaMap_of_isGE_of_isSepClosed k π _ a
-      (Functor.isGE_obj_mapDerivedCategory (etaleModulesEquivalence.{u, 0} ℤ X).functor E a hE) _ b
-      (Functor.isGE_obj_mapDerivedCategory
+      (CategoryTheory.Functor.isGE_obj_mapDerivedCategory (etaleModulesEquivalence.{u, 0} ℤ X).functor E a hE) _ b
+      (CategoryTheory.Functor.isGE_obj_mapDerivedCategory
         (etaleModulesEquivalence.{u, 0} ℤ (Spec (.of k))).functor K b hK))
 
 end Stacks.EtaleCohomology

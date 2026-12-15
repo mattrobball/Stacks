@@ -35,15 +35,17 @@ All in the namespace `AlgebraicGeometry.Space`:
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 05EX for represented algebraic spaces.** Let `g : T' ⟶ T` be a morphism of the big
 fppf category over `S` whose underlying morphism of schemes is affine and let `F` be a
@@ -54,43 +56,43 @@ theorem weaklyAssociatedPoints_modulePushforward_representedSpaceMap_subset_imag
     {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
     (hg : _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map g))
     (F : Modules.{u, u} B S hS (yoneda.obj T')
-      (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T'))
-    (hF : F.IsQuasicoherentOnSite) :
+      (isAlgebraicSpace_yoneda B S hS T'))
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     weaklyAssociatedPoints B S hS
-        ⟨yoneda.obj T, _root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T⟩
+        ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩
         ((modulePushforward B S hS (representedSpaceMap B S hS g)).obj F) ⊆
       pointsMap B S hS (yoneda.obj T') (yoneda.map g) ''
         weaklyAssociatedPoints B S hS
-          ⟨yoneda.obj T', _root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T'⟩ F := by
+          ⟨yoneda.obj T', isAlgebraicSpace_yoneda B S hS T'⟩ F := by
   have hgaff : _root_.AlgebraicGeometry.IsAffineHom
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) := hg
+      (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) := hg
   have := hF
-  have hPqc : ((modulePushforward B S hS (representedSpaceMap B S hS g)).obj
-      F).IsQuasicoherentOnSite :=
+  have hPqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS (representedSpaceMap B S hS g)).obj
+      F)) :=
     isQuasicoherentOnSite_modulePushforward_representedSpaceMap B S hS g F hF
   have hGT' : (restrictToChartScheme B S hS (yoneda.obj T')
-      (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T') F
+      (isAlgebraicSpace_yoneda B S hS T') F
       (idEtaleChart B S hS T')).IsQuasicoherent :=
     (isQuasicoherent_restrictToChart_iff B S hS
-      (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T') F
+      (isAlgebraicSpace_yoneda B S hS T') F
       (idEtaleChart B S hS T')).1
       (isQuasicoherent_restrictToChart B S hS
-        ⟨yoneda.obj T', _root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T'⟩ F hF
+        ⟨yoneda.obj T', isAlgebraicSpace_yoneda B S hS T'⟩ F hF
         (idEtaleChart B S hS T'))
-  have h05 := @_root_.AlgebraicGeometry.weaklyAssociatedPoints_pushforward_subset_image
-    _ _ (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) hgaff
+  have h05 := @weaklyAssociatedPoints_pushforward_subset_image
+    _ _ (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) hgaff
     (restrictToChartScheme B S hS (yoneda.obj T')
-      (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T') F (idEtaleChart B S hS T'))
+      (isAlgebraicSpace_yoneda B S hS T') F (idEtaleChart B S hS T'))
     hGT'
-  have hiso := _root_.AlgebraicGeometry.isWeaklyAssociatedPoint_iff_of_moduleIso
+  have hiso := isWeaklyAssociatedPoint_iff_of_moduleIso
     (restrictToChartSchemePushforwardIdEtaleChartIso' B S hS g F)
   intro t ht
   have h2 : pointsEquivScheme B S hS T t ∈
       Stacks.Divisors.weaklyAssociatedPoints
-        ((Scheme.Modules.pushforward (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (SmallEtale.schemeHom
             (associatedBigEtaleSite B) g.left)).obj
           (restrictToChartScheme B S hS (yoneda.obj T')
-            (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T') F
+            (isAlgebraicSpace_yoneda B S hS T') F
             (idEtaleChart B S hS T'))) :=
     (hiso (pointsEquivScheme B S hS T t)).1
       ((isWeaklyAssociatedPoint_iff_restrictToChartScheme_idEtaleChart B S hS T _ hPqc t).1 ht)
@@ -114,36 +116,36 @@ theorem weaklyAssociatedPoints_modulePushforward_representedSpaceMap_eq_image_of
     (hT' : _root_.AlgebraicGeometry.IsLocallyNoetherian
       ((BigFppfOver.toScheme B S hS).obj T'))
     (F : Modules.{u, u} B S hS (yoneda.obj T')
-      (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T'))
-    (hF : F.IsQuasicoherentOnSite) :
+      (isAlgebraicSpace_yoneda B S hS T'))
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     weaklyAssociatedPoints B S hS
-        ⟨yoneda.obj T, _root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T⟩
+        ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩
         ((modulePushforward B S hS (representedSpaceMap B S hS g)).obj F) =
       pointsMap B S hS (yoneda.obj T') (yoneda.map g) ''
         weaklyAssociatedPoints B S hS
-          ⟨yoneda.obj T', _root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T'⟩ F := by
+          ⟨yoneda.obj T', isAlgebraicSpace_yoneda B S hS T'⟩ F := by
   have hgaff : _root_.AlgebraicGeometry.IsAffineHom
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) := hg
+      (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) := hg
   have := hF
-  have hPqc : ((modulePushforward B S hS (representedSpaceMap B S hS g)).obj
-      F).IsQuasicoherentOnSite :=
+  have hPqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS (representedSpaceMap B S hS g)).obj
+      F)) :=
     isQuasicoherentOnSite_modulePushforward_representedSpaceMap B S hS g F hF
   have hGT' : (restrictToChartScheme B S hS (yoneda.obj T')
-      (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T') F
+      (isAlgebraicSpace_yoneda B S hS T') F
       (idEtaleChart B S hS T')).IsQuasicoherent :=
     (isQuasicoherent_restrictToChart_iff B S hS
-      (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T') F
+      (isAlgebraicSpace_yoneda B S hS T') F
       (idEtaleChart B S hS T')).1
       (isQuasicoherent_restrictToChart B S hS
-        ⟨yoneda.obj T', _root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T'⟩ F hF
+        ⟨yoneda.obj T', isAlgebraicSpace_yoneda B S hS T'⟩ F hF
         (idEtaleChart B S hS T'))
-  have h05 := @_root_.AlgebraicGeometry.weaklyAssociatedPoints_pushforward_eq_image_of_isAffineHom
-    _ _ (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) hgaff
+  have h05 := @weaklyAssociatedPoints_pushforward_eq_image_of_isAffineHom
+    _ _ (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) hgaff
     hT'
     (restrictToChartScheme B S hS (yoneda.obj T')
-      (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T') F (idEtaleChart B S hS T'))
+      (isAlgebraicSpace_yoneda B S hS T') F (idEtaleChart B S hS T'))
     hGT'
-  have hiso := _root_.AlgebraicGeometry.isWeaklyAssociatedPoint_iff_of_moduleIso
+  have hiso := isWeaklyAssociatedPoint_iff_of_moduleIso
     (restrictToChartSchemePushforwardIdEtaleChartIso' B S hS g F)
   refine Set.Subset.antisymm
     (weaklyAssociatedPoints_modulePushforward_representedSpaceMap_subset_image_of_isAffineHom
@@ -155,10 +157,10 @@ theorem weaklyAssociatedPoints_modulePushforward_representedSpaceMap_eq_image_of
     (pointsMap B S hS (yoneda.obj T') (yoneda.map g) t'))).2 ?_
   change pointsEquivScheme B S hS T (pointsMap B S hS (yoneda.obj T') (yoneda.map g) t') ∈
     Stacks.Divisors.weaklyAssociatedPoints
-      ((Scheme.Modules.pushforward (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (SmallEtale.schemeHom
           (associatedBigEtaleSite B) g.left)).obj
         (restrictToChartScheme B S hS (yoneda.obj T')
-          (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T') F
+          (isAlgebraicSpace_yoneda B S hS T') F
           (idEtaleChart B S hS T')))
   have hmap : pointsEquivScheme B S hS T
       (pointsMap B S hS (yoneda.obj T') (yoneda.map g) t') =
@@ -174,3 +176,4 @@ theorem weaklyAssociatedPoints_modulePushforward_representedSpaceMap_eq_image_of
 end AlgebraicGeometry.Space
 
 end
+end Stacks

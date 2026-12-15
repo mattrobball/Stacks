@@ -27,11 +27,13 @@ declaration of that module whose statement was strengthened keeps its original s
 its strengthened form lives here under a primed name.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-! ### The torsion ideal and the flat quotient -/
 
@@ -42,10 +44,11 @@ variable (A : Type v) [CommRing A] [IsDomain A] (B : Type w) [CommRing B] [Algeb
 end Algebra
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   (D : QuotientSystem B S hS A)
 
@@ -74,7 +77,7 @@ private theorem hasAffineEtaleAtlasWithProperty_self {X : FppfSheaf B S hS}
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   refine ⟨PUnit.{u + 2}, fun _ ↦ X, fun _ ↦ 𝟙 X, fun _ ↦ hX,
     fun _ ↦ isRepresentableEtale_id B S hS X, ?_, fun _ ↦ hP⟩
-  have : IsSplitEpi (Sigma.desc fun _ : PUnit.{u + 2} ↦ 𝟙 X) :=
+  have : IsSplitEpi (Limits.Sigma.desc fun _ : PUnit.{u + 2} ↦ 𝟙 X) :=
     ⟨⟨Sigma.ι (fun _ : PUnit.{u + 2} ↦ X) PUnit.unit, by simp⟩⟩
   exact (Sheaf.isLocallySurjective_iff_epi _).2 inferInstance
 
@@ -173,3 +176,4 @@ theorem exists_flat_isClosedImmersion_of_isLocallyNoetherian'
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

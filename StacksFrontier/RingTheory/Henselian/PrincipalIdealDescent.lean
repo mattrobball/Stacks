@@ -51,9 +51,10 @@ mediates between it and the one-sided cancellation statements that are actually 
   henselization
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v
 
@@ -96,7 +97,7 @@ theorem exists_mem_nonZeroDivisors_span_singleton_eq_of_isHenselization
     (I : Ideal A) {g : Ash} (hg : g ∈ nonZeroDivisors Ash)
     (hmap : I.map (algebraMap A Ash) = Ideal.span {g}) :
     ∃ f : A, f ∈ nonZeroDivisors A ∧ I = Ideal.span {f} := by
-  have hff : Module.FaithfullyFlat A Ash := IsHenselization.faithfullyFlat (L := L)
+  have hff : Module.FaithfullyFlat A Ash := IsLocalRing.IsHenselization.faithfullyFlat (L := L)
   have hinj : Function.Injective (algebraMap A Ash) := FaithfulSMul.algebraMap_injective A Ash
   obtain ⟨f, -, d, hdu, hd⟩ :=
     exists_isUnit_mul_eq_algebraMap_of_map_eq_span_singleton I hg hmap
@@ -109,3 +110,4 @@ theorem exists_mem_nonZeroDivisors_span_singleton_eq_of_isHenselization
       Ideal.span_singleton_mul_left_unit hdu]
 
 end
+end Stacks

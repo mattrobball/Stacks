@@ -73,9 +73,10 @@ by the functor `ModuleCat.restrictScalars`, so no element of a restricted module
 * [Stacks Project, Tag 01EZ](https://stacks.math.columbia.edu/tag/01EZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Ample Stacks.RelativeVeryAmple
 open Stacks.Cohomology.FormalFunctions (cohomologyDeltaFunctor)
 open Stacks.Divisors (idealSheafOfModules)
@@ -85,6 +86,7 @@ attribute [local instance 2000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.BlowUpDualizing
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two algebraic lemmas -/
 
@@ -173,7 +175,7 @@ theorem mem_range_exceptionalIdealMulPowSections (n : ℕ) (a : Γ(blowUpScheme 
 /-- `ψ : A ⟶ Γ(X, 𝒪_X)`, the identification of [Stacks, Tag 0B4Y] at the blowup of the maximal
 ideal, as a ring homomorphism. -/
 def globalFunctionsRingHom : S.A →+* Γ(blowUpScheme S.A, ⊤) :=
-  ((Scheme.ΓSpecIso (.of S.A)).inv ≫ (blowUpToBase (centre S.A)).appTop).hom
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv ≫ (blowUpToBase (centre S.A)).appTop).hom
 
 /-- **`ψ` is bijective**, which is the conclusion `Γ(X, 𝒪_X) = A` of [Stacks, Tag 0B4Y]. -/
 theorem bijective_globalFunctionsRingHom : Function.Bijective (globalFunctionsRingHom S) :=
@@ -472,17 +474,17 @@ restriction of scalars along `A ≅ Γ(X, 𝒪_X) ⟶ Γ(E, 𝒪_E)`, which
 @[stacks 0B63 "clause (5): H^0(E, O_E(n)) = m^n/m^(n+1) for every n >= 0"]
 theorem nonempty_curveTwistSheafSections_iso_gradedPiece (n : ℕ) :
     Nonempty ((ModuleCat.restrictScalars
-          ((Scheme.ΓSpecIso (.of S.A)).inv ≫
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv ≫
             (exceptionalImmersion S.A ≫ blowUpToBase (centre S.A)).appTop).hom).obj
         ((Stacks.Cohomology.AffineBase.moduleGlobalSections (exceptionalCurve S.A)).obj
           (curveTwistSheaf S.A (n : ℤ))) ≅
       ModuleCat.of S.A ((IsLocalRing.maximalIdeal S.A ^ n : Ideal S.A) ⧸
         (IsLocalRing.maximalIdeal S.A • ⊤ :
           Submodule S.A (IsLocalRing.maximalIdeal S.A ^ n : Ideal S.A)))) := by
-  have hcomp : ((Scheme.ΓSpecIso (.of S.A)).inv ≫
+  have hcomp : ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv ≫
         (exceptionalImmersion S.A ≫ blowUpToBase (centre S.A)).appTop).hom =
       ((exceptionalImmersion S.A).appTop.hom).comp (globalFunctionsRingHom S) := by
-    rw [Scheme.Hom.comp_appTop, ← Category.assoc]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Category.assoc]
     rfl
   refine ⟨ModuleCat.restrictScalarsComp'App (globalFunctionsRingHom S)
       (exceptionalImmersion S.A).appTop.hom _ hcomp _ ≪≫
@@ -503,3 +505,4 @@ theorem nonempty_curveTwistSheafSections_iso_gradedPiece (n : ℕ) :
 end AlgebraicGeometry.BlowUpDualizing
 
 end
+end Stacks

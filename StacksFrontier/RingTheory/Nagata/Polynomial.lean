@@ -681,9 +681,9 @@ finite `R[x]`-module; and if `R` is Noetherian and N-2 (Japanese), then `R[x]` i
 The Noetherian hypothesis of Tag 032O is attached to the N-2 conjunct only, the N-1 conjunct not
 using it; see the module docstring. -/
 @[stacks 032O]
-public theorem Polynomial.isN1_and_isJapaneseRing (R : Type u) [CommRing R] [IsDomain R] :
-    (IsN1 R → IsN1 (Polynomial R)) ∧
-      (IsNoetherianRing R → IsJapaneseRing R → IsJapaneseRing (Polynomial R)) :=
+public theorem _root_.Stacks.Polynomial.isN1_and_isJapaneseRing (R : Type u) [CommRing R] [IsDomain R] :
+    (Stacks.IsN1 R → Stacks.IsN1 (Polynomial R)) ∧
+      (IsNoetherianRing R → Stacks.IsJapaneseRing R → Stacks.IsJapaneseRing (Polynomial R)) :=
   Stacks.Nagata.PolynomialAscent.solution R
 
 end

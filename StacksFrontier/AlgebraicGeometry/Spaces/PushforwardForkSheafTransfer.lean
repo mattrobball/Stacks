@@ -110,15 +110,17 @@ on `AlgebraicGeometry.Space.isLimitForkDirectImage`.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v₂ u₂ v u
 
 /-! ### A limiting fork of underlying presheaves is a limiting fork of sheaves -/
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 /-- **A fork of sheaves whose fork of underlying presheaves is a limit is a limit.**  The
 inclusion of sheaves into presheaves is fully faithful, so it reflects limits of every shape;
@@ -136,8 +138,9 @@ end CategoryTheory.Sheaf
 /-! ### The three terms in the chart spelling -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (G : Sheaf (SmallEtale.topology B S hS X.obj) (Type u))
 
@@ -274,7 +277,7 @@ noncomputable def isLimitForkChartDirectImageGeometric (hU : IsSurjective B S hS
       ((SpacesEtale.isTerminal_idObj B S hS X).from ((comparisonFunctor B S hS X).obj U))) :
     IsLimit (Fork.ofι (chartDirectImageGeometricUnit B S hS f G U)
       (fork_condition_chartDirectImageGeometric B S hS f G t s)) :=
-  isLimitForkOfMap (𝟭 _) _ (isLimitForkDirectImage B S hS f G hU hR)
+  CategoryTheory.Limits.isLimitForkOfMap (𝟭 _) _ (isLimitForkDirectImage B S hS f G hU hR)
     (chartDirectImageSectionsIso B S hS f G U).symm
     (chartDirectImageSectionsIso B S hS f G R).symm rfl
     (chartDirectImageSectionsIso_inv_parallel B S hS f G t)
@@ -351,9 +354,10 @@ noncomputable def isLimitForkSheafDirectImage (hU : IsSurjective B S hS U.obj.ho
       ((SpacesEtale.isTerminal_idObj B S hS X).from ((comparisonFunctor B S hS X).obj U))) :
     IsLimit (Fork.ofι (sheafChartDirectImageUnit B S hS f G U)
       (fork_condition_sheafChartDirectImage B S hS f G t s)) :=
-  Sheaf.isLimitForkOfIsLimitForkHom _
+  CategoryTheory.Sheaf.isLimitForkOfIsLimitForkHom _
     (isLimitForkChartDirectImageGeometric B S hS f G hU hR)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

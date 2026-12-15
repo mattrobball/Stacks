@@ -68,15 +68,17 @@ clause of `AlgebraicGeometry.Stack.IsAlgebraicStack` spells out surjectivity and
 * [Stacks Project, Tag 06DC](https://stacks.math.columbia.edu/tag/06DC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An fppf stack in groupoids over `S` whose diagonal is representable by algebraic spaces and
 which receives a 1-morphism from an algebraic stack that is representable by algebraic spaces,
@@ -86,10 +88,10 @@ The scheme atlas is the atlas of the covering algebraic stack followed by the co
 1-morphism; representability of the composite is **Stacks 0301** and its relative
 surjectivity-and-smoothness is **Stacks 045B**. -/
 theorem isAlgebraicStack_of_smoothSurjectiveAlgebraicCover
-    {𝒲 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒲 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (q : 𝒲 ⟶ 𝒴)
     (h𝒲 : IsAlgebraicStack.{u, w} B S hS 𝒲.val)
-    (hstack : 𝒴.val.p.IsStack (BigFppfOver.topology B S hS))
+    (hstack : (CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology B S hS)))
     (hdiagonal : IsRepresentableByAlgebraicSpaces B S hS (diagonalBasedFunctor B S hS 𝒴))
     (hq : IsRepresentableByAlgebraicSpaces B S hS q.hom)
     (hqP : HasRelativeProperty.{u, u, u + 1, u} B S hS
@@ -120,9 +122,9 @@ from Stacks 05XW, and a smooth surjective cover of `𝒴` by an algebraic stack,
 gets from the locally-complete-intersection locus of the relative Hilbert stack of `F`. Stacks
 06DC with both proved is `AlgebraicGeometry.Stack.isAlgebraicStack_of_flatCover`. -/
 theorem isAlgebraicStack_of_flatPresentation
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F : 𝒳 ⟶ 𝒴)
-    (hstack : 𝒴.val.p.IsStack (BigFppfOver.topology B S hS))
+    (hstack : (CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology B S hS)))
     (_h𝒳 : IsRepresentableByAlgebraicSpace B S hS 𝒳)
     (_hF : IsRepresentableByAlgebraicSpaces B S hS F.hom)
     (_hFprops : ∀ (V : BigFppfOver B S hS)
@@ -131,15 +133,15 @@ theorem isAlgebraicStack_of_flatPresentation
       (G : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
       (hG : IsAlgebraicSpace B V.left.obj V.left.property G),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor F))
-        (presheafOfCategories (G ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor F))
+        (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) →
       (let g := (algebraicSpaceMap B S hS V
         ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨G, hG⟩)).hom
        Space.IsSurjective B S hS g ∧ Space.IsFlat B S hS g ∧
          Space.IsLocallyOfFinitePresentation B S hS g))
     (hdiagonal : IsRepresentableByAlgebraicSpaces B S hS (diagonalBasedFunctor B S hS 𝒴))
-    (hcover : ∃ (𝒲 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (hcover : ∃ (𝒲 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
       (q : 𝒲 ⟶ 𝒴) (hq : IsRepresentableByAlgebraicSpaces B S hS q.hom),
       IsAlgebraicStack.{u, w} B S hS 𝒲.val ∧
         HasRelativeProperty.{u, u, u + 1, u} B S hS
@@ -153,3 +155,4 @@ theorem isAlgebraicStack_of_flatPresentation
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

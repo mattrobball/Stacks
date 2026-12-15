@@ -32,11 +32,13 @@ underlying-scheme functor preserve and reflect the relevant isomorphisms.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D : Type*} [Category C] [Category D] (F : C ⥤ D)
 
@@ -72,18 +74,19 @@ theorem isIso_pullbackLift_iff_of_preserves [F.ReflectsIsomorphisms] {X Y Z Z' :
       IsIso (pullback.lift (f := F.map b) (g := F.map h)
         (pullback.fst (F.map a) (F.map h) ≫ F.map k) (pullback.snd (F.map a) (F.map h))
         (by rw [Category.assoc, ← F.map_comp, hk, pullback.condition])) := by
-  have key := F.map_pullbackLift_comp_preservesPullbackIso_hom k a b hk h
+  have key := (Functor.map_pullbackLift_comp_preservesPullbackIso_hom F k a b hk h)
   rw [← Iso.eq_comp_inv] at key
   rw [← isIso_iff_of_reflects_iso _ F, key, isIso_comp_right_iff, isIso_comp_left_iff]
 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u})
 
 /-- The morphism `f : X ⟶ T` as a morphism over `T` in the site, to the object given by `𝟙 T`. -/
-private abbrev siteHomToBase {T X : Scheme.{u}} (hT : B.Contains T) (hX : B.Contains X)
+private abbrev siteHomToBase {T X : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hX : B.Contains X)
     (f : X ⟶ T) : siteObject B T hT hX f ⟶ siteObject B T hT hT (𝟙 T) :=
   Over.homMk (ObjectProperty.homMk f) (ObjectProperty.hom_ext _ (Category.comp_id f))
 
@@ -91,11 +94,11 @@ private abbrev siteHomToBase {T X : Scheme.{u}} (hT : B.Contains T) (hX : B.Cont
 proper, and `k : W ⟶ V` a morphism over `T`. Then there is an open `U ⊆ T` such that a morphism
 `g : T' ⟶ T` factors through `U` if and only if the base change `W ×_T T' ⟶ V ×_T T'` of `k` is an
 isomorphism. -/
-theorem exists_opens_range_subset_iff_isIso_pullbackLift {T W V : Scheme.{u}}
+theorem exists_opens_range_subset_iff_isIso_pullbackLift {T W V : AlgebraicGeometry.Scheme.{u}}
     (hT : B.Contains T) (hW : B.Contains W) (hV : B.Contains V) (a : W ⟶ T) (b : V ⟶ T)
-    (k : W ⟶ V) (hk : k ≫ b = a) [LocallyOfFinitePresentation a] [Flat a]
+    (k : W ⟶ V) (hk : k ≫ b = a) [AlgebraicGeometry.LocallyOfFinitePresentation a] [AlgebraicGeometry.Flat a]
     [_root_.AlgebraicGeometry.UniversallyClosed a] [_root_.AlgebraicGeometry.IsProper b] :
-    ∃ U : T.Opens, ∀ (T' : Scheme.{u}) (_ : B.Contains T') (g : T' ⟶ T),
+    ∃ U : T.Opens, ∀ (T' : AlgebraicGeometry.Scheme.{u}) (_ : B.Contains T') (g : T' ⟶ T),
       Set.range g ⊆ U ↔ IsIso (pullback.lift (f := b) (g := g) (pullback.fst a g ≫ k)
         (pullback.snd a g) (by rw [Category.assoc, hk, pullback.condition])) := by
   have := preservesLimitsOfShape_walkingCospan_toScheme B T hT
@@ -114,7 +117,7 @@ theorem exists_opens_range_subset_iff_isIso_pullbackLift {T W V : Scheme.{u}}
     (isLocallyOfFinitePresentation_yoneda_map B T hT aa ‹_›) (isFlat_yoneda_map B T hT aa ‹_›)
     (universallyClosed_yoneda_map B T hT aa ‹_›)
     ((isLocallyOfFiniteType_yoneda_map_iff B T hT bb).2
-      (by change LocallyOfFiniteType b; infer_instance))
+      (by change AlgebraicGeometry.LocallyOfFiniteType b; infer_instance))
     (isClosed_of_universallyClosed B T hT (isAlgebraicSpace_yoneda B T hT tT) _ hbb.2.2) hbb.1
   obtain ⟨V', s, hs, hfac⟩ := exists_isOpenImmersion_forall_factorsThrough_iff B T hT Wsub hWsub.2
   have hs' : _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B T hT).map s) := hs
@@ -129,11 +132,11 @@ theorem exists_opens_range_subset_iff_isIso_pullbackLift {T W V : Scheme.{u}}
       ∃ t : tT' ⟶ V', t ≫ s = hh := by
     constructor
     · intro hg
-      let l := IsOpenImmersion.lift ((BigFppfOver.toScheme B T hT).map s) g
+      let l := AlgebraicGeometry.IsOpenImmersion.lift ((BigFppfOver.toScheme B T hT).map s) g
         (fun x hx => by
           have hx' := hg hx
-          rwa [Scheme.Hom.coe_opensRange] at hx')
-      have hl : l ≫ (BigFppfOver.toScheme B T hT).map s = g := IsOpenImmersion.lift_fac _ _ _
+          rwa [AlgebraicGeometry.Scheme.Hom.coe_opensRange] at hx')
+      have hl : l ≫ (BigFppfOver.toScheme B T hT).map s = g := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
       refine ⟨Over.homMk (ObjectProperty.homMk l) (ObjectProperty.hom_ext _ ?_), ?_⟩
       · change l ≫ V'.hom.hom = g
         rw [hV'hom, hl]
@@ -142,10 +145,11 @@ theorem exists_opens_range_subset_iff_isIso_pullbackLift {T W V : Scheme.{u}}
       refine ⟨((BigFppfOver.toScheme B T hT).map t) y, ?_⟩
       change ((BigFppfOver.toScheme B T hT).map s) (((BigFppfOver.toScheme B T hT).map t) y) =
         ((BigFppfOver.toScheme B T hT).map hh) y
-      rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, ht]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, ht]
   rw [step1, hfac tT' hh,
     hWprop (yoneda.obj tT') (isAlgebraicSpace_yoneda B T hT tT') (yoneda.map hh)]
-  refine (Functor.isIso_pullbackLift_iff_of_preserves yoneda kk aa bb hkk hh).symm.trans ?_
-  exact Functor.isIso_pullbackLift_iff_of_preserves (BigFppfOver.toScheme B T hT) kk aa bb hkk hh
+  refine (CategoryTheory.Functor.isIso_pullbackLift_iff_of_preserves yoneda kk aa bb hkk hh).symm.trans ?_
+  exact CategoryTheory.Functor.isIso_pullbackLift_iff_of_preserves (BigFppfOver.toScheme B T hT) kk aa bb hkk hh
 
 end AlgebraicGeometry.Space
+end Stacks

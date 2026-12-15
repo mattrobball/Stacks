@@ -42,14 +42,16 @@ what is built here. On every term of the standard resolution the augmentation is
 `B ⊗_{P_n} J_n = J_n/J_n²`; that identification is proved where it is used.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open scoped TensorProduct
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 section Over
 
@@ -335,3 +337,4 @@ end Site
 end CommAlgCat
 
 end
+end Stacks

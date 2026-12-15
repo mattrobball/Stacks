@@ -67,9 +67,10 @@ the range of the induced map on points, which is closed by Stacks 04CD.
 * [Stacks Project, Tag 0EDX](https://stacks.math.columbia.edu/tag/0EDX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -82,6 +83,7 @@ private theorem isGenericPoint_val_of_isGenericPoint_univ {α : Type*} [Topologi
     hx.image continuous_subtypeVal
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -182,3 +184,4 @@ theorem deltaDimensionClosed_eq_deltaDimensionIrreducible (f : X ⟶ D.space) (h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

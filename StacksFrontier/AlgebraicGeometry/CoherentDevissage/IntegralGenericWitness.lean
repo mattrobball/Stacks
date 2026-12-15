@@ -44,7 +44,7 @@ namespace Stacks.AlgebraicGeometry.CoherentDevissage
 
 /-- The maximal ideal of the local ring of an integral scheme at its generic point is zero. -/
 @[ega "I 8.2.1" "partial"]
-private theorem maximalIdeal_stalk_eq_bot {X : Scheme.{u}} [IsIntegral X] (ξ : X)
+private theorem maximalIdeal_stalk_eq_bot {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (ξ : X)
     (hξ : IsGenericPoint ξ (Set.univ : Set X)) :
     IsLocalRing.maximalIdeal (X.presheaf.stalk ξ) = ⊥ := by
   have hfield : IsField (X.presheaf.stalk ξ) := by
@@ -67,7 +67,7 @@ private theorem isSimpleModule_self_of_maximalIdeal_eq_bot (R : Type u) [CommRin
 
 /-- **The stalk of `𝒪_X` at the generic point of an integral scheme is killed by the maximal
 ideal.** -/
-private theorem stalkKilledByMaximalIdeal_unit {X : Scheme.{u}} [IsIntegral X] (ξ : X)
+private theorem stalkKilledByMaximalIdeal_unit {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (ξ : X)
     (hξ : IsGenericPoint ξ (Set.univ : Set X)) :
     Stacks.ClosedImmersion.StalkKilledByMaximalIdeal (SheafOfModules.unit X.ringCatSheaf) ξ := by
   let : Module (X.presheaf.stalk ξ)
@@ -81,7 +81,7 @@ private theorem stalkKilledByMaximalIdeal_unit {X : Scheme.{u}} [IsIntegral X] (
 
 /-- **The stalk of `𝒪_X` at the generic point of an integral scheme has length one.** -/
 @[ega "IV 3.2.1" "a) ⇒ c)"]
-private theorem length_stalk_unit_eq_one {X : Scheme.{u}} [IsIntegral X] (ξ : X)
+private theorem length_stalk_unit_eq_one {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (ξ : X)
     (hξ : IsGenericPoint ξ (Set.univ : Set X)) :
     letI : Module (X.presheaf.stalk ξ)
         (TopCat.Presheaf.stalk (C := Ab.{u})
@@ -106,7 +106,7 @@ private theorem supp_unit_eq_univ (X : Scheme.{u}) :
 /-- The kernel of the map of local rings induced by a closed immersion of an integral scheme, at
 the generic point, is the maximal ideal. -/
 private theorem ker_stalkMap_eq_maximalIdeal {Z X : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] [IsIntegral Z] (z : Z)
+    [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] (z : Z)
     (hz : IsGenericPoint z (Set.univ : Set Z)) :
     RingHom.ker (i.stalkMap z).hom = IsLocalRing.maximalIdeal (X.presheaf.stalk (i z)) := by
   have hbot : (⊥ : Ideal (Z.presheaf.stalk z)).IsMaximal := by
@@ -120,7 +120,7 @@ private theorem ker_stalkMap_eq_maximalIdeal {Z X : Scheme.{u}} (i : Z ⟶ X)
 /-- **The stalk of `i_*𝒪_Z` at the generic point of an integral closed subscheme is killed by the
 maximal ideal.** -/
 private theorem stalkKilledByMaximalIdeal_pushforward_unit {Z X : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] [IsIntegral Z] (z : Z)
+    [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] (z : Z)
     (hz : IsGenericPoint z (Set.univ : Set Z)) :
     Stacks.ClosedImmersion.StalkKilledByMaximalIdeal
       ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)) (i z) := by
@@ -141,7 +141,7 @@ private theorem stalkKilledByMaximalIdeal_pushforward_unit {Z X : Scheme.{u}} (i
 /-- **The stalk of `i_*𝒪_Z` at the generic point of an integral closed subscheme has length
 one.** -/
 private theorem length_stalk_pushforward_unit_eq_one {Z X : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] [IsIntegral Z] (z : Z)
+    [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] (z : Z)
     (hz : IsGenericPoint z (Set.univ : Set Z)) :
     letI : Module (X.presheaf.stalk (i z))
         (TopCat.Presheaf.stalk (C := Ab.{u})
@@ -175,18 +175,18 @@ let `P` be a property of coherent `𝒪_X`-modules such that two out of three in
 sequence of coherent modules force the third, such that `P` holds on every module supported in a
 proper closed subset of `X`, and such that `P 𝒪_X` holds. Then `P` holds on every coherent
 `𝒪_X`-module. -/
-public theorem property_of_isCoherent_of_isIntegral (X : Scheme.{u}) [IsNoetherian X]
-    [IsIntegral X] (P : X.Modules → Prop)
+public theorem property_of_isCoherent_of_isIntegral (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsIntegral X] (P : X.Modules → Prop)
     (hexact : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      _root_.SheafOfModules.IsCoherent S.X₁ → _root_.SheafOfModules.IsCoherent S.X₂ →
-      _root_.SheafOfModules.IsCoherent S.X₃ →
+      Root.SheafOfModules.IsCoherent S.X₁ → Root.SheafOfModules.IsCoherent S.X₂ →
+      Root.SheafOfModules.IsCoherent S.X₃ →
       ((P S.X₁ ∧ P S.X₂ → P S.X₃) ∧
         (P S.X₁ ∧ P S.X₃ → P S.X₂) ∧
         (P S.X₂ ∧ P S.X₃ → P S.X₁)))
     (hproper : ∀ (G : X.Modules) (Z : Set X), IsClosed Z → Z ≠ Set.univ →
-      _root_.SheafOfModules.supp G ⊆ Z → P G)
+      SheafOfModules.supp G ⊆ Z → P G)
     (hunit : P (SheafOfModules.unit X.ringCatSheaf)) :
-    ∀ F : X.Modules, _root_.SheafOfModules.IsCoherent F → P F := by
+    ∀ F : X.Modules, Root.SheafOfModules.IsCoherent F → P F := by
   refine property_of_isCoherent_of_generic_stalk_of_nonempty X IsIntegral.nonempty P hexact ?_
   intro Z i hci hint ξ hξ
   have hclosed : IsClosed (Set.range i.base) := i.isClosedEmbedding.isClosed_range

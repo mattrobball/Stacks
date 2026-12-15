@@ -131,20 +131,22 @@ isomorphism, which is the statement that survives without choosing a subobject o
 * [Stacks Project, Tag 0H1U](https://stacks.math.columbia.edu/tag/0H1U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Shortcut instance: instance search for products of presheaves on the big fppf site times
 out in Lean v4.35.0. -/
 local instance (priority := high) hasLimitsOfShape_discrete_presheaf_reducedSingleton
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (J : Type) : HasLimitsOfShape (Discrete J) ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   functorCategoryHasLimitsOfShape
 
@@ -155,14 +157,14 @@ scheme is the spectrum of a field. -/
 abbrev HasFlatFieldCover (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Prop :=
   ∃ (T : BigFppfOver B S hS) (k : Type u) (hk : Field k),
     letI : Field k := hk
-    Nonempty (((BigFppfOver.toScheme B S hS).obj T) ≅ Spec (.of k)) ∧
+    Nonempty (((BigFppfOver.toScheme B S hS).obj T) ≅ AlgebraicGeometry.Spec (.of k)) ∧
       ∃ f : yoneda.obj T ⟶ F, IsSurjective B S hS f ∧ IsFlat B S hS f
 
 /-- A surjective flat field-spectrum cover which is locally of finite type. -/
 abbrev HasLocallyOfFiniteTypeFlatFieldCover (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Prop :=
   ∃ (T : BigFppfOver B S hS) (k : Type u) (hk : Field k),
     letI : Field k := hk
-    Nonempty (((BigFppfOver.toScheme B S hS).obj T) ≅ Spec (.of k)) ∧
+    Nonempty (((BigFppfOver.toScheme B S hS).obj T) ≅ AlgebraicGeometry.Spec (.of k)) ∧
       ∃ f : yoneda.obj T ⟶ F, IsLocallyOfFiniteType B S hS f ∧
         IsSurjective B S hS f ∧ IsFlat B S hS f
 
@@ -171,57 +173,57 @@ abbrev HasLocallyOfFinitePresentationFlatFieldCover
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Prop :=
   ∃ (T : BigFppfOver B S hS) (k : Type u) (hk : Field k),
     letI : Field k := hk
-    Nonempty (((BigFppfOver.toScheme B S hS).obj T) ≅ Spec (.of k)) ∧
+    Nonempty (((BigFppfOver.toScheme B S hS).obj T) ≅ AlgebraicGeometry.Spec (.of k)) ∧
       ∃ f : yoneda.obj T ⟶ F, IsLocallyOfFinitePresentation B S hS f ∧
         IsSurjective B S hS f ∧ IsFlat B S hS f
 
 /-! ### Auxiliary scheme-level facts -/
 
 private theorem flat_fromSpecResidueField_of_isField_stalk
-    {X : Scheme.{u}} (x : X) (hx : IsField (X.presheaf.stalk x)) :
-    Flat (X.fromSpecResidueField x) := by
-  rw [Flat.iff_flat_stalkMap]
+    {X : AlgebraicGeometry.Scheme.{u}} (x : X) (hx : IsField (X.presheaf.stalk x)) :
+    AlgebraicGeometry.Flat (X.fromSpecResidueField x) := by
+  rw [AlgebraicGeometry.Flat.iff_flat_stalkMap]
   intro y
   have hy : (X.fromSpecResidueField x) y = x :=
-    Scheme.fromSpecResidueField_apply x y
+    AlgebraicGeometry.Scheme.fromSpecResidueField_apply x y
   exact RingHom.Flat.of_isField (hy.symm ▸ hx) _
 
 private theorem residueFieldMap_locallyOfFiniteType_of_isClosed_singleton
-    {X Y : Scheme.{u}} (f : Y ⟶ X) [_root_.AlgebraicGeometry.IsOpenImmersion f] (y : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [_root_.AlgebraicGeometry.IsOpenImmersion f] (y : Y)
     (hy : IsClosed ({y} : Set Y)) :
-    LocallyOfFiniteType (X.fromSpecResidueField (f y)) := by
-  let ρ := Spec.map (f.residueFieldMap y)
+    AlgebraicGeometry.LocallyOfFiniteType (X.fromSpecResidueField (f y)) := by
+  let ρ := AlgebraicGeometry.Spec.map (f.residueFieldMap y)
   have : IsIso ρ := by dsimp [ρ]; infer_instance
   have : _root_.AlgebraicGeometry.IsClosedImmersion (Y.fromSpecResidueField y) :=
-    (isClosed_singleton_iff_isClosedImmersion).mp hy
-  have hcomp : LocallyOfFiniteType (ρ ≫ X.fromSpecResidueField (f y)) := by
+    (AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion).mp hy
+  have hcomp : AlgebraicGeometry.LocallyOfFiniteType (ρ ≫ X.fromSpecResidueField (f y)) := by
     rw [f.SpecMap_residueFieldMap_fromSpecResidueField y]
     infer_instance
-  simpa using (inferInstance : LocallyOfFiniteType (inv ρ ≫ ρ ≫ X.fromSpecResidueField (f y)))
+  simpa using (inferInstance : AlgebraicGeometry.LocallyOfFiniteType (inv ρ ≫ ρ ≫ X.fromSpecResidueField (f y)))
 
 private theorem isReduced_of_etale_over_field
-    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (hf : Etale f) :
-    IsReduced X := by
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (hf : AlgebraicGeometry.Etale f) :
+    AlgebraicGeometry.IsReduced X := by
   obtain ⟨I, K, hK, _hAlg, _hFinite, _hSeparable, e, _he⟩ :=
     (etale_iff_iso_coproduct_spectra_finite_separable k f).mp hf
   let : ∀ i, Field (K i) := hK
-  have hsum : IsReduced (∐ fun i : I => Spec (.of (K i))) := by
-    let 𝒰 := sigmaOpenCover (fun i : I => Spec (.of (K i)))
-    have hcomp : ∀ i : 𝒰.I₀, IsReduced (𝒰.X i) := by
+  have hsum : AlgebraicGeometry.IsReduced (∐ fun i : I => AlgebraicGeometry.Spec (.of (K i))) := by
+    let 𝒰 := AlgebraicGeometry.sigmaOpenCover (fun i : I => AlgebraicGeometry.Spec (.of (K i)))
+    have hcomp : ∀ i : 𝒰.I₀, AlgebraicGeometry.IsReduced (𝒰.X i) := by
       intro i
       let : Field (K i) := hK i
-      change IsReduced (Spec (.of (K i)))
+      change AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of (K i)))
       infer_instance
-    exact IsReduced.of_openCover _ 𝒰
-  have : IsReduced (∐ fun i : I => Spec (.of (K i))) := hsum
-  exact isReduced_of_isOpenImmersion e.hom
+    exact AlgebraicGeometry.IsReduced.of_openCover _ 𝒰
+  have : AlgebraicGeometry.IsReduced (∐ fun i : I => AlgebraicGeometry.Spec (.of (K i))) := hsum
+  exact AlgebraicGeometry.isReduced_of_isOpenImmersion e.hom
 
 /-! ### Transferring properties between the site and its presheaves -/
 
 /-- An identity morphism of a represented presheaf has every relative morphism property coming
 from a scheme property that holds for isomorphisms. -/
-private theorem presheaf_inverseImage_id (P : MorphismProperty Scheme.{u})
-    (hP : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsIso f → P f)
+private theorem presheaf_inverseImage_id (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (hP : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y), IsIso f → P f)
     (U : BigFppfOver B S hS) :
     (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf
       (𝟙 (yoneda.obj U)) := by
@@ -233,9 +235,9 @@ private theorem presheaf_inverseImage_id (P : MorphismProperty Scheme.{u})
 
 /-- A morphism of the site whose underlying morphism of schemes has an étale-local
 multiplicative property has that property on every étale chart. -/
-private theorem holdsOnEveryEtaleChart_yonedaMap (P : MorphismProperty Scheme.{u})
+private theorem holdsOnEveryEtaleChart_yonedaMap (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsMultiplicative] (hP : IsEtaleLocalOnSourceAndTarget P)
-    (hiso : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsIso f → P f)
+    (hiso : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y), IsIso f → P f)
     {U V : BigFppfOver B S hS} (f : U ⟶ V)
     (hf : P ((BigFppfOver.toScheme B S hS).map f)) :
     HoldsOnEveryEtaleChart B S hS P (yoneda.map f) := by
@@ -259,15 +261,15 @@ private theorem holdsOnEveryEtaleChart_yonedaMap (P : MorphismProperty Scheme.{u
     P.comp_mem _ _ (P.comp_mem _ _ (hiso _ inferInstance) hf) (hiso _ inferInstance)
 
 private theorem isFlat_yonedaMap {U V : BigFppfOver B S hS} (f : U ⟶ V)
-    (hf : Flat ((BigFppfOver.toScheme B S hS).map f)) :
+    (hf : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map f)) :
     IsFlat B S hS (yoneda.map f) :=
-  holdsOnEveryEtaleChart_yonedaMap B S hS @Flat Flat.isEtaleLocalOnSourceAndTarget
+  holdsOnEveryEtaleChart_yonedaMap B S hS @AlgebraicGeometry.Flat Flat.isEtaleLocalOnSourceAndTarget
     (fun _ hf => have := hf; inferInstance) f hf
 
 private theorem isLocallyOfFiniteType_yonedaMap {U V : BigFppfOver B S hS} (f : U ⟶ V)
-    (hf : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map f)) :
+    (hf : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map f)) :
     IsLocallyOfFiniteType B S hS (yoneda.map f) :=
-  holdsOnEveryEtaleChart_yonedaMap B S hS @LocallyOfFiniteType
+  holdsOnEveryEtaleChart_yonedaMap B S hS @AlgebraicGeometry.LocallyOfFiniteType
     LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget
     (fun _ hf => have := hf; inferInstance) f hf
 
@@ -276,15 +278,15 @@ private theorem isLocallyOfFiniteType_yonedaMap {U V : BigFppfOver B S hS} (f : 
 /-- A morphism of the site whose underlying morphism of schemes is étale is étale on every
 étale chart, as a morphism of presheaves. -/
 private theorem presheaf_etale_yonedaMap {U V : BigFppfOver B S hS} (s : U ⟶ V)
-    (hs : Etale ((BigFppfOver.toScheme B S hS).map s)) :
-    (MorphismProperty.inverseImage (@Etale.{u}) (BigFppfOver.toScheme B S hS)).presheaf
+    (hs : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map s)) :
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) (BigFppfOver.toScheme B S hS)).presheaf
       (yoneda.map s) := by
   have : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) := by
     apply comp_preservesLimitsOfShape
   have : MorphismProperty.IsStableUnderBaseChange
-      (MorphismProperty.inverseImage (@Etale.{u}) (BigFppfOver.toScheme B S hS)) :=
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) (BigFppfOver.toScheme B S hS)) :=
     ⟨fun hpb hf =>
-      MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Etale)
+      MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Etale)
         (hpb.map (BigFppfOver.toScheme B S hS)) hf⟩
   exact MorphismProperty.relative_map hs
 
@@ -293,7 +295,7 @@ charts is surjective on points. -/
 private theorem pointsMap_surjective_of_isSurjective
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     {U : BigFppfOver B S hS} {a : yoneda.obj U ⟶ F}
-    (ha : (MorphismProperty.inverseImage (@Surjective.{u}) (BigFppfOver.toScheme B S hS)).presheaf
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u}) (BigFppfOver.toScheme B S hS)).presheaf
       a) :
     Function.Surjective (pointsMap B S hS (yoneda.obj U) a) := by
   have : HasBinaryProducts (BigFppfOver B S hS) :=
@@ -314,15 +316,15 @@ one point if and only if it admits a surjective flat morphism from the spectrum 
 @[stacks 06QW "conditions (1) and (2)"]
 theorem isReduced_and_singleton_points_iff_hasFlatFieldCover
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F) :
-    (HasEtaleLocalProperty B S hS F (fun X : Scheme.{u} => IsReduced X) ∧
+    (HasEtaleLocalProperty B S hS F (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X) ∧
       Nonempty (points B S hS F) ∧ Subsingleton (points B S hS F)) ↔
         HasFlatFieldCover B S hS F := by
   constructor
   · rintro ⟨hred, hnonempty, hsub⟩
     obtain ⟨U, a, haSurj, haEtale⟩ := hF.exists_atlas
     let W := (BigFppfOver.toScheme B S hS).obj U
-    have hredW : IsReduced W :=
-      (exists_atlas_iff_forall_etale B S hS F (fun X : Scheme.{u} => IsReduced X) hF).mp
+    have hredW : AlgebraicGeometry.IsReduced W :=
+      (exists_atlas_iff_forall_etale B S hS F (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X) hF).mp
         hred U a haEtale
     obtain ⟨z⟩ := hnonempty
     obtain ⟨q, -⟩ := pointsMap_surjective_of_isSurjective B S hS hF haSurj z
@@ -335,18 +337,18 @@ theorem isReduced_and_singleton_points_iff_hasFlatFieldCover
     have hxcomp : closure ({x} : Set W) ∈ irreducibleComponents W := by
       rw [(genericPoints.isGenericPoint_ofComponent c).def]
       exact c.property
-    have : IsReduced W := hredW
+    have : AlgebraicGeometry.IsReduced W := hredW
     have hxfield : IsField (W.presheaf.stalk x) :=
-      isField_stalk_of_closure_mem_irreducibleComponents W x hxcomp
-    let hk : B.Contains (Spec (W.residueField x)) :=
+      AlgebraicGeometry.isField_stalk_of_closure_mem_irreducibleComponents W x hxcomp
+    let hk : B.Contains (AlgebraicGeometry.Spec (W.residueField x)) :=
       B.residueField_spec_contains U.left.property x
     let i : B.obj hk ⟶ U.left :=
       B.inclusion.preimage (X := B.obj hk) (Y := U.left) (W.fromSpecResidueField x)
     let T : BigFppfOver B S hS := Over.mk (i ≫ U.hom)
     let α : T ⟶ U := Over.homMk i
     let g : yoneda.obj T ⟶ F := yoneda.map α ≫ a
-    have hαflatScheme : Flat ((BigFppfOver.toScheme B S hS).map α) := by
-      change Flat (B.inclusion.map i)
+    have hαflatScheme : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map α) := by
+      change AlgebraicGeometry.Flat (B.inclusion.map i)
       rw [B.inclusion.map_preimage]
       exact flat_fromSpecResidueField_of_isField_stalk x hxfield
     have haflat : IsFlat B S hS a :=
@@ -369,27 +371,27 @@ theorem isReduced_and_singleton_points_iff_hasFlatFieldCover
     have : HasBinaryProducts (BigFppfOver B S hS) :=
       hasBinaryProducts_of_hasTerminal_and_pullbacks _
     let hrep : yoneda.relativelyRepresentable f := hF.diagonal_representable.of_diag f
-    have hsurjRel : (MorphismProperty.inverseImage (@Surjective.{u}) q).presheaf f :=
+    have hsurjRel : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u}) q).presheaf f :=
       (surjective_iff_pointsMap_surjective B S hS (isAlgebraicSpace_yoneda B S hS T) hF f
         hrep).mpr hsurj
-    have hred : HasEtaleLocalProperty B S hS F (fun X : Scheme.{u} => IsReduced X) := by
+    have hred : HasEtaleLocalProperty B S hS F (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X) := by
       refine (exists_atlas_iff_forall_etale B S hS F
-        (fun X : Scheme.{u} => IsReduced X) hF).mpr ?_
+        (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X) hF).mpr ?_
       intro V g hg
       let W := hrep.pullback g
       let i : W ⟶ T := hrep.fst' g
       let j : W ⟶ V := hrep.snd g
       have hpb : IsPullback (yoneda.map i) (yoneda.map j) f g := hrep.isPullback' g
-      have hiEtale : Etale (q.map i) := hg.property f (yoneda.map j) i hpb.flip
+      have hiEtale : AlgebraicGeometry.Etale (q.map i) := hg.property f (yoneda.map j) i hpb.flip
       have hiEtalePresheaf := presheaf_etale_yonedaMap B S hS i hiEtale
-      have : IsReduced (q.obj W) := by
+      have : AlgebraicGeometry.IsReduced (q.obj W) := by
         refine isReduced_of_etale_over_field (q.map i ≫ e.hom) ?_
-        have : Etale (q.map i) := hiEtale
+        have : AlgebraicGeometry.Etale (q.map i) := hiEtale
         infer_instance
-      have : Flat (q.map j) := hflat W V (yoneda.map i) g j hiEtalePresheaf hg hpb.w.symm
-      have : Surjective (q.map j) := hsurjRel.property g (yoneda.map i) j hpb
-      exact _root_.AlgebraicGeometry.isReduced_of_flat_of_surjective (q.map j)
-    have : Subsingleton (Spec (.of k)) := inferInstance
+      have : AlgebraicGeometry.Flat (q.map j) := hflat W V (yoneda.map i) g j hiEtalePresheaf hg hpb.w.symm
+      have : AlgebraicGeometry.Surjective (q.map j) := hsurjRel.property g (yoneda.map i) j hpb
+      exact isReduced_of_flat_of_surjective (q.map j)
+    have : Subsingleton (AlgebraicGeometry.Spec (.of k)) := inferInstance
     have hTsub : Subsingleton (q.obj T) := ⟨fun x y => by
       simpa using congrArg e.inv (Subsingleton.elim (e.hom x) (e.hom y))⟩
     refine ⟨hred, ⟨pointsMap B S hS (yoneda.obj T) f
@@ -411,8 +413,8 @@ theorem hasFlatFieldCover_iff_hasLocallyOfFiniteTypeFlatFieldCover
       ((isReduced_and_singleton_points_iff_hasFlatFieldCover B S hS F hF).2 hcover).2.2
     rcases hcover with ⟨T₀, k₀, hk₀, ⟨e₀⟩, f₀, hsurj₀, hflat₀⟩
     let : Field k₀ := hk₀
-    have hk₀' : B.Contains (Spec (.of k₀)) := by
-      change (Spec (.of k₀)).size < B.cutoff
+    have hk₀' : B.Contains (AlgebraicGeometry.Spec (.of k₀)) := by
+      change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of k₀))) < B.cutoff
       rw [← Scheme.size_congr e₀]
       exact T₀.left.property
     obtain ⟨U, a, haSurj, haEtale⟩ := hF.exists_atlas
@@ -425,28 +427,28 @@ theorem hasFlatFieldCover_iff_hasLocallyOfFiniteTypeFlatFieldCover
     obtain ⟨-, ⟨V, hVaff, rfl⟩, hxV, -⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open
       (Set.mem_univ (schemePoint B S hS U p)) isOpen_univ
     let W := X.restrict V.isOpenEmbedding
-    have : IsAffine W := by
-      change IsAffine (V : X.Opens)
+    have : AlgebraicGeometry.IsAffine W := by
+      change AlgebraicGeometry.IsAffine (V : X.Opens)
       exact hVaff
     let R := Γ(W, ⊤)
     have : Nontrivial R :=
       PrimeSpectrum.nontrivial (W.isoSpec.hom ⟨schemePoint B S hS U p, hxV⟩)
     obtain ⟨m, hm⟩ := Ideal.exists_maximal R
-    let y : Spec R := ⟨m, hm.isPrime⟩
-    have hy : IsClosed ({y} : Set (Spec R)) :=
+    let y : AlgebraicGeometry.Spec R := ⟨m, hm.isPrime⟩
+    have hy : IsClosed ({y} : Set (AlgebraicGeometry.Spec R)) :=
       (PrimeSpectrum.isClosed_singleton_iff_isMaximal y).2 hm
-    let fX : Spec R ⟶ X := W.isoSpec.inv ≫ X.ofRestrict V.isOpenEmbedding
+    let fX : AlgebraicGeometry.Spec R ⟶ X := W.isoSpec.inv ≫ X.ofRestrict V.isOpenEmbedding
     have : _root_.AlgebraicGeometry.IsOpenImmersion fX := inferInstance
     let k := X.residueField (fX y)
-    let hk : B.Contains (Spec (X.residueField (fX y))) :=
+    let hk : B.Contains (AlgebraicGeometry.Spec (X.residueField (fX y))) :=
       B.residueField_spec_contains U.left.property (fX y)
     let i : B.obj hk ⟶ U.left :=
       B.inclusion.preimage (X := B.obj hk) (Y := U.left) (X.fromSpecResidueField (fX y))
     let T : BigFppfOver B S hS := Over.mk (i ≫ U.hom)
     let α : T ⟶ U := Over.homMk i
     let g : yoneda.obj T ⟶ F := yoneda.map α ≫ a
-    have hαlftScheme : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map α) := by
-      change LocallyOfFiniteType (B.inclusion.map i)
+    have hαlftScheme : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map α) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map i)
       rw [B.inclusion.map_preimage]
       exact residueFieldMap_locallyOfFiniteType_of_isClosed_singleton fX y hy
     have haEtale' := isEtale_of_presheafEtale B S hS a haEtale
@@ -460,10 +462,10 @@ theorem hasFlatFieldCover_iff_hasLocallyOfFiniteTypeFlatFieldCover
     let T₀' : BigFppfOver B S hS := Over.mk (i₀ ≫ T₀.hom)
     let α₀ : T₀' ⟶ T₀ := Over.homMk i₀
     let f₀' : yoneda.obj T₀' ⟶ F := yoneda.map α₀ ≫ f₀
-    let b₀ : Spec (.of k₀) ⟶ S := B.inclusion.map (i₀ ≫ T₀.hom)
-    let b : Spec (.of k) ⟶ S := B.inclusion.map (i ≫ U.hom)
-    have hα₀flatScheme : Flat ((BigFppfOver.toScheme B S hS).map α₀) := by
-      change Flat (B.inclusion.map i₀)
+    let b₀ : AlgebraicGeometry.Spec (.of k₀) ⟶ S := B.inclusion.map (i₀ ≫ T₀.hom)
+    let b : AlgebraicGeometry.Spec (.of k) ⟶ S := B.inclusion.map (i ≫ U.hom)
+    have hα₀flatScheme : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map α₀) := by
+      change AlgebraicGeometry.Flat (B.inclusion.map i₀)
       rw [B.inclusion.map_preimage]
       infer_instance
     have hf₀'flat : IsFlat B S hS f₀' :=
@@ -487,14 +489,14 @@ locally finitely presented cover by a locally Noetherian object of the site. -/
 private theorem hasEtaleLocalProperty_isLocallyNoetherian_of_cover
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (T : BigFppfOver B S hS)
-    (hT : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))
     (f : yoneda.obj T ⟶ F) (hflat : IsFlat B S hS f) (hsurj : IsSurjective B S hS f)
     (hlfp : IsLocallyOfFinitePresentation B S hS f) :
-    HasEtaleLocalProperty B S hS F (fun X : Scheme.{u} => IsLocallyNoetherian X) := by
+    HasEtaleLocalProperty B S hS F (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) := by
   have : HasBinaryProducts (BigFppfOver B S hS) :=
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
   refine (exists_atlas_iff_forall_etale B S hS F
-    (fun X : Scheme.{u} => IsLocallyNoetherian X) hF).mpr ?_
+    (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) hF).mpr ?_
   intro V g hg
   have hgr : yoneda.relativelyRepresentable g := hF.diagonal_representable.of_diag g
   let W := hgr.pullback f
@@ -504,28 +506,28 @@ private theorem hasEtaleLocalProperty_isLocallyNoetherian_of_cover
   let r : W ⟶ V := yoneda.preimage p
   have hr : yoneda.map r = p := yoneda.map_preimage p
   have hsquare : yoneda.map r ≫ g = yoneda.map s ≫ f := by simpa [hr] using hpull.w
-  have hsEtale : Etale ((BigFppfOver.toScheme B S hS).map s) :=
+  have hsEtale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map s) :=
     hg.property f p s (by simpa [hr] using hpull)
-  have hW : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W) := by
-    have : Etale ((BigFppfOver.toScheme B S hS).map s) := hsEtale
-    have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T) := hT
-    exact LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map s)
+  have hW : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W) := by
+    have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map s) := hsEtale
+    have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T) := hT
+    exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map s)
   have hsEtaleChart := presheaf_etale_yonedaMap B S hS s hsEtale
-  have hrflat : Flat ((BigFppfOver.toScheme B S hS).map r) :=
+  have hrflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map r) :=
     hflat W V (yoneda.map s) g r hsEtaleChart hg hsquare
-  have hrlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map r) :=
+  have hrlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map r) :=
     hlfp W V (yoneda.map s) g r hsEtaleChart hg hsquare
-  have hrsurj : Surjective ((BigFppfOver.toScheme B S hS).map r) :=
+  have hrsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map r) :=
     ((surjective_iff_surjective_pointsMap B S hS F hF T f).mpr hsurj).property g
       (yoneda.map s) r (by simpa [hr] using hpull.flip)
   have hcover : Presieve.ofArrows (fun _ : Unit => (BigFppfOver.toScheme B S hS).obj W)
       (fun _ => (BigFppfOver.toScheme B S hS).map r) ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj V) := by
-    rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff]
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj V) := by
+    rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     refine ⟨fun x => ?_, fun _ => ⟨hrflat, hrlfp⟩⟩
-    have : Surjective ((BigFppfOver.toScheme B S hS).map r) := hrsurj
+    have : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map r) := hrsurj
     exact ⟨(), ((BigFppfOver.toScheme B S hS).map r).surjective x⟩
-  refine ObjectProperty.of_presieve (P := fun X : Scheme.{u} => IsLocallyNoetherian X)
+  refine ObjectProperty.of_presieve (P := fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X)
     hcover ?_
   rintro Y f ⟨i⟩
   cases i
@@ -537,8 +539,8 @@ spectrum of a field. -/
 @[stacks 06QX]
 theorem isReduced_locallyNoetherian_singleton_iff_hasFinitePresentationCover
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F) :
-    (HasEtaleLocalProperty B S hS F (fun X : Scheme.{u} => IsReduced X) ∧
-      HasEtaleLocalProperty B S hS F (fun X : Scheme.{u} => IsLocallyNoetherian X) ∧
+    (HasEtaleLocalProperty B S hS F (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X) ∧
+      HasEtaleLocalProperty B S hS F (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) ∧
       Nonempty (points B S hS F) ∧ Subsingleton (points B S hS F)) ↔
     HasLocallyOfFinitePresentationFlatFieldCover B S hS F := by
   constructor
@@ -554,9 +556,9 @@ theorem isReduced_locallyNoetherian_singleton_iff_hasFinitePresentationCover
     let : Field k := hk
     have hredsingle := (isReduced_and_singleton_points_iff_hasFlatFieldCover B S hS F hF).mpr
       ⟨T, k, hk, e, f, hsurj, hflat⟩
-    have hT : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T) := by
+    have hT : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T) := by
       obtain ⟨e⟩ := e
-      exact ObjectProperty.prop_of_iso (fun X : Scheme.{u} => IsLocallyNoetherian X) e.symm
+      exact ObjectProperty.prop_of_iso (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) e.symm
         (by infer_instance)
     exact ⟨hredsingle.1, hasEtaleLocalProperty_isLocallyNoetherian_of_cover B S hS F hF T hT f
       hflat hsurj hlfp, hredsingle.2.1, hredsingle.2.2⟩
@@ -566,22 +568,22 @@ point is regular. -/
 @[stacks 06R1]
 theorem hasEtaleLocalProperty_isRegular_of_isReduced_of_isLocallyNoetherian
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
-    (hred : HasEtaleLocalProperty B S hS F (fun X : Scheme.{u} => IsReduced X))
-    (hnoeth : HasEtaleLocalProperty B S hS F (fun X : Scheme.{u} => IsLocallyNoetherian X))
+    (hred : HasEtaleLocalProperty B S hS F (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X))
+    (hnoeth : HasEtaleLocalProperty B S hS F (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X))
     (hnonempty : Nonempty (points B S hS F)) (hsub : Subsingleton (points B S hS F)) :
-    HasEtaleLocalProperty B S hS F (fun X : Scheme.{u} => IsRegular X) := by
+    HasEtaleLocalProperty B S hS F (fun X : AlgebraicGeometry.Scheme.{u} => IsRegular X) := by
   obtain ⟨T, k, hk, ⟨e⟩, f, hlfp, hsurj, hflat⟩ :=
     (isReduced_locallyNoetherian_singleton_iff_hasFinitePresentationCover B S hS F hF).mp
       ⟨hred, hnoeth, hnonempty, hsub⟩
   let : Field k := hk
   refine hasEtaleLocalProperty_isRegular_of_isSurjective_of_isFlat_of_isLocallyOfFinitePresentation
     B S hS (isAlgebraicSpace_yoneda B S hS T) hF f hlfp hflat hsurj ?_
-  refine ⟨T, 𝟙 _, presheaf_inverseImage_id B S hS @Surjective
+  refine ⟨T, 𝟙 _, presheaf_inverseImage_id B S hS @AlgebraicGeometry.Surjective
     (fun _ hf => have := hf; inferInstance) T,
-    presheaf_inverseImage_id B S hS @Etale (fun _ hf => have := hf; inferInstance) T, ?_⟩
-  exact ObjectProperty.prop_of_iso (fun X : Scheme.{u} => IsRegular X) e.symm
-    (fun _ => ⟨⟨⊤, isAffineOpen_top _⟩, by trivial, IsRegularRing.of_ringEquiv
-      (Scheme.ΓSpecIso (.of k)).symm.commRingCatIsoToRingEquiv⟩)
+    presheaf_inverseImage_id B S hS @AlgebraicGeometry.Etale (fun _ hf => have := hf; inferInstance) T, ?_⟩
+  exact ObjectProperty.prop_of_iso (fun X : AlgebraicGeometry.Scheme.{u} => IsRegular X) e.symm
+    (fun _ => ⟨⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩, by trivial, IsRegularRing.of_ringEquiv
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).symm.commRingCatIsoToRingEquiv⟩)
 
 /-! ### Monomorphisms into a space covered by a field -/
 
@@ -589,7 +591,7 @@ theorem hasEtaleLocalProperty_isRegular_of_isReduced_of_isLocallyNoetherian
 of a field is either empty or an isomorphism. -/
 theorem isEmpty_points_or_isIso_of_mono_to_fieldSpectrum
     {k : Type u} [Field k] (T : BigFppfOver B S hS)
-    (e : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of k))
+    (e : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of k))
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (f : F ⟶ yoneda.obj T) [Mono f] :
     IsEmpty (points B S hS F) ∨ IsIso f := by
@@ -598,7 +600,7 @@ theorem isEmpty_points_or_isIso_of_mono_to_fieldSpectrum
     isRepresentable_of_mono_to_coproduct_spec_zeroDimensional B S hS hF f T (Iso.refl _)
       PUnit (fun _ => CommRingCat.of k) (fun _ => inferInstance)
       (fun _ => ringKrullDim_eq_zero_of_field k)
-      (e.trans (coproductUniqueIso (fun _ : PUnit => Spec (CommRingCat.of k))).symm)
+      (e.trans (coproductUniqueIso (fun _ : PUnit => AlgebraicGeometry.Spec (CommRingCat.of k))).symm)
   obtain ⟨V, hV⟩ := hrepF.has_representation
   let ε : yoneda.obj V ≅ F := Functor.representableByEquiv (Classical.choice hV)
   let g : V ⟶ T := yoneda.preimage (ε.hom ≫ f)
@@ -698,8 +700,8 @@ Noetherianity are the étale-local scheme properties of Stacks 03E6. -/
 def IsResidualSpaceAt (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (x : points B S hS X)
     {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : Z ⟶ X) : Prop :=
   IsAlgebraicSpace B S hS Z ∧ Mono f ∧
-    HasEtaleLocalProperty B S hS Z (fun T : Scheme.{u} => IsReduced T) ∧
-    HasEtaleLocalProperty B S hS Z (fun T : Scheme.{u} => IsLocallyNoetherian T) ∧
+    HasEtaleLocalProperty B S hS Z (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) ∧
+    HasEtaleLocalProperty B S hS Z (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) ∧
     Nonempty (points B S hS Z) ∧ Subsingleton (points B S hS Z) ∧
     ∀ z : points B S hS Z, pointsMap B S hS Z f z = x
 
@@ -726,7 +728,7 @@ theorem isClosed_singleton_of_isClosedImmersion_of_isResidualSpaceAt
 /-- **The residual space at a closed point of a locally Noetherian algebraic space exists**,
 and is the reduced closed subspace of Stacks 03IQ on that point. -/
 theorem isResidualSpaceAt_ι_reducedClosedSubspace (hX : IsAlgebraicSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hN : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (x : points B S hS X) (hx : _root_.IsClosed ({x} : Set (points B S hS X))) :
     IsResidualSpaceAt B S hS X x (reducedClosedSubspace B S hS X hX {x} hx).ι := by
   set W := reducedClosedSubspace B S hS X hX {x} hx
@@ -761,7 +763,7 @@ of `X` at `x` is isomorphic to `f` over `X`. -/
 @[stacks 0H1U]
 theorem isClosed_singleton_iff_isClosedImmersion_of_isResidualSpaceAt
     (hX : IsAlgebraicSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hN : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (x : points B S hS X) (f : Z ⟶ X) (hf : IsResidualSpaceAt B S hS X x f)
     (huniq : ∀ (W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (g : W ⟶ X),
       IsResidualSpaceAt B S hS X x g → ∃ e : W ≅ Z, e.hom ≫ f = g) :
@@ -774,12 +776,12 @@ theorem isClosed_singleton_iff_isClosedImmersion_of_isResidualSpaceAt
     rw [← he, Iso.inv_hom_id_assoc]
   rw [hfeq]
   have _ : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   exact MorphismProperty.RespectsIso.precomp
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) e.inv _
     (isClosedImmersion_ι_reducedClosedSubspace B S hS hX {x} hx)
 
@@ -789,7 +791,7 @@ closed exactly when some residual space of `X` at `x` is a closed subspace of `X
 @[stacks 0H1U "the equivalence through the existence of a residual space"]
 theorem isClosed_singleton_iff_exists_isResidualSpaceAt_isClosedImmersion
     (hX : IsAlgebraicSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hN : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (x : points B S hS X) :
     _root_.IsClosed ({x} : Set (points B S hS X)) ↔
       ∃ (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (f : Y ⟶ X),
@@ -803,3 +805,4 @@ theorem isClosed_singleton_iff_exists_isResidualSpaceAt_isClosedImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

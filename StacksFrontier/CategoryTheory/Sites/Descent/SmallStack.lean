@@ -43,9 +43,10 @@ conditions outright, no closure property of the subcategory has to be checked se
 * [Stacks Project, Tag 03ZZ](https://stacks.math.columbia.edu/tag/03ZZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v₁ u₁ v₂ u₂
 
@@ -57,10 +58,10 @@ variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.
 strictly full subcategory with `u`-small fibres whose inclusion is essentially surjective and
 whose restricted projection is still a stack. -/
 theorem Functor.IsStack.exists_small_fullSubcategory [LocallySmall.{u} 𝒮] [EssentiallySmall.{u} 𝒳]
-    (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮) (hp : p.IsStack J) :
+    (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮) (hp : (IsStack p J)) :
     ∃ P : ObjectProperty 𝒳,
       (∀ T : 𝒮, Small.{u} ((Functor.restrict p P).Fiber T)) ∧ P.ι.EssSurj ∧
-        (Functor.restrict p P).IsStack J := by
+        (IsStack (Functor.restrict p P) J) := by
   classical
   have := hp.isFibered
   obtain ⟨Q, hQ, _, hrep⟩ :=
@@ -106,3 +107,4 @@ theorem Functor.IsStack.exists_small_fullSubcategory [LocallySmall.{u} 𝒮] [Es
 end CategoryTheory
 
 end
+end Stacks

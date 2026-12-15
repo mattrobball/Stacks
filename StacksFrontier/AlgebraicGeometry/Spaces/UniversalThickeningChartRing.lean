@@ -37,15 +37,17 @@ of a universal first-order thickening of schemes is the ring-level one, Stacks 0
 * [Stacks Project, Tag 04EF](https://stacks.math.columbia.edu/tag/04EF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Z' : AlgebraicSpaces B S hS} {Z : Subfunctor Z'.obj} {h' : Z' ⟶ X}
 
 /-- The smaller space of a universal first-order thickening, as a closed subspace. -/
@@ -60,10 +62,10 @@ universal first-order thickening of `Γ(U)/I(U)` over `Γ(V)`, where `I(U)` is t
 `Z` on the chart `U`. -/
 theorem isUniversalFirstOrderThickening_chartDiagramFunctionMap
     (hZ : IsUniversalFirstOrderThickening B S hS Z h') (d : ChartDiagram B S hS Z'.obj X.obj h'.hom)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left)) :
-    (chartDiagramFunctionMap B S hS h' d).IsUniversalFirstOrderThickening
-      (definingIdealAt B S hS Z' (hZ.closedSub B S hS) (op d.U)) := by
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left)) :
+    (RingHom.IsUniversalFirstOrderThickening (chartDiagramFunctionMap B S hS h' d)
+      (definingIdealAt B S hS Z' (hZ.closedSub B S hS) (op d.U))) := by
   classical
   set F := BigFppfOver.toScheme B S hS
   -- The chart of the smaller space, with its scheme-level first-order thickening.
@@ -79,9 +81,9 @@ theorem isUniversalFirstOrderThickening_chartDiagramFunctionMap
     (ObjectProperty.homMk d.U.obj.hom : schemeSpace d.U.obj.left ⟶ Z')
     ((isEtale_iff_presheaf_of_yoneda B S hS _).2 d.U.property)
     (schemeSpaceMap d.g) hr (Z.preimage d.U.obj.hom) (Z.fromPreimage d.U.obj.hom)
-    (Subfunctor.isPullback_fromPreimage Z d.U.obj.hom)
+    (CategoryTheory.Subfunctor.isPullback_fromPreimage Z d.U.obj.hom)
   have hrange : Subfunctor.range (yoneda.map j) = Z.preimage d.U.obj.hom := by
-    simpa only [Subfunctor.range_ι] using Subfunctor.range_eq_preimage_of_isPullback hpb.flip
+    simpa only [Subfunctor.range_ι] using CategoryTheory.Subfunctor.range_eq_preimage_of_isPullback hpb.flip
   have hrange' : (Subfunctor.range (yoneda.map j) : Subfunctor (schemeSpace d.U.obj.left).obj) =
       Z.preimage (ObjectProperty.homMk d.U.obj.hom : schemeSpace d.U.obj.left ⟶ Z').hom := hrange
   have hV'' : IsUniversalFirstOrderThickening B S hS
@@ -156,10 +158,10 @@ theorem isUniversalFirstOrderThickening_chartDiagramFunctionMap
   have hschemeU : Stacks.Thickenings.IsUniversalFirstOrderThickening (F.map (j ≫ d.g)) (F.map j)
       (F.map d.g) :=
     hHuniv.of_iso (F.mapIso ⟨ψ, φ, hψφ, hφψ⟩) hiψ hψg hfirst
-  have : IsAffine (F.obj ((SmallEtale.toOver B S hS X.obj).obj d.V)) := hV
-  have : IsAffine (F.obj ((SmallEtale.toOver B S hS Z'.obj).obj d.U)) := hU
-  have : IsAffine (F.obj d.U.obj.left) := hU
-  have : IsAffine (F.obj T₀) := isAffine_of_isAffineHom (F.map j)
+  have : AlgebraicGeometry.IsAffine (F.obj ((SmallEtale.toOver B S hS X.obj).obj d.V)) := hV
+  have : AlgebraicGeometry.IsAffine (F.obj ((SmallEtale.toOver B S hS Z'.obj).obj d.U)) := hU
+  have : AlgebraicGeometry.IsAffine (F.obj d.U.obj.left) := hU
+  have : AlgebraicGeometry.IsAffine (F.obj T₀) := AlgebraicGeometry.isAffine_of_isAffineHom (F.map j)
   have hring := Stacks.Thickenings.isUniversalFirstOrderThickening_appTop hschemeU
   -- The kernel of the chart thickening is the defining ideal of the smaller space.
   let rep := (hZ.closedSub B S hS).property.2.rep
@@ -170,12 +172,12 @@ theorem isUniversalFirstOrderThickening_chartDiagramFunctionMap
   have hκj : κ.hom ≫ rep.snd d.U.obj.hom = j := yoneda.map_injective (by
     rw [Functor.map_comp]
     exact (congrArg (· ≫ yoneda.map (rep.snd d.U.obj.hom)) (yoneda.map_preimage κiso.hom)).trans hκ)
-  have hinj : Function.Injective (Scheme.Γ.map (F.map κ.hom).op).hom :=
+  have hinj : Function.Injective (AlgebraicGeometry.Scheme.Γ.map (F.map κ.hom).op).hom :=
     ((ConcreteCategory.isIso_iff_bijective _).1 (inferInstance : IsIso
-      (Scheme.Γ.map (F.map κ.hom).op))).1
+      (AlgebraicGeometry.Scheme.Γ.map (F.map κ.hom).op))).1
   have hker : definingIdealAt B S hS Z' (hZ.closedSub B S hS) (op d.U) =
-      RingHom.ker (Scheme.Hom.appTop (F.map j)).hom := by
-    rw [definingIdealAt_eq_ker B S hS Z' (hZ.closedSub B S hS) d.U, ← Scheme.Γ_map_op, ← hκj,
+      RingHom.ker (AlgebraicGeometry.Scheme.Hom.appTop (F.map j)).hom := by
+    rw [definingIdealAt_eq_ker B S hS Z' (hZ.closedSub B S hS) d.U, ← AlgebraicGeometry.Scheme.Γ_map_op, ← hκj,
       Functor.map_comp, op_comp, Functor.map_comp]
     exact (RingHom.ker_comp_of_injective _ hinj).symm
   rw [hker]
@@ -184,3 +186,4 @@ theorem isUniversalFirstOrderThickening_chartDiagramFunctionMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

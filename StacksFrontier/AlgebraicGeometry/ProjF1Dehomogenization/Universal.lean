@@ -145,7 +145,7 @@ Composed with `Stacks.AlgebraicGeometry.ProjF1Dehomogenization.toRelativeProjOfP
 a graded algebra on `T` with a degree-one map out of `ℒ` and a sectionwise multiplicative family
 into a morphism into relative `Proj`. -/
 public def datumOfGenerator (G : SheafOfModules.GradedAlgebra.{u, u}
-      (Sheaf.toRingCat (Opens.grothendieckTopology ↥T) T.sheaf))
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥T) T.sheaf))
     (κ : P.L ⟶ G.piece 1) (Θ : GradedSectionAlgebraHom G (op (f ⁻¹ᵁ U)) B) :
     GradedSectionAlgebraHom (TA T P.L).tensor (op (f ⁻¹ᵁ U)) B :=
   GradedSectionAlgebraHom.ofTensorAlgebra (TA T P.L).tensor_isTensorAlgebra G κ Θ

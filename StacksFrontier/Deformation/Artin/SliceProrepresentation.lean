@@ -28,9 +28,10 @@ to the category of elements of the functor `A ↦ {R ⟶ A lifting R ⟶ k}`.
 * `Deformation.Artin.SliceTangent.sliceChartPointsEquivalence`: the equivalence over `𝒞_Λ`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Artin.SliceTangent
 
@@ -40,7 +41,7 @@ attribute [local implicit_reducible]
   CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.mk
   CategoryTheory.Functor.Fiber.fiberInclusion
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {V : BigFppfOver B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {V : AlgebraicGeometry.BigFppfOver B S hS}
 variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S}
 variable {v₀ : Over V}
 variable {hv₀ : (Over.forget V ⋙ Over.post B.inclusion).obj v₀ =
@@ -219,15 +220,15 @@ noncomputable def chartPointDeformation
   haveI := hft.1
   haveI := hft.2
   have hA : B.Contains (Spec (.of A)) :=
-    Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
+    AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
       (Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ) hS
-  let g : Spec (.of A) ⟶ (BigFppfOver.toScheme B S hS).obj V := Spec.map ψ.val ≫ c.fromSpec
+  let g : Spec (.of A) ⟶ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V := Spec.map ψ.val ≫ c.fromSpec
   have hg : g ≫ B.inclusion.map V.hom = Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ := by
     change (Spec.map ψ.val ≫ c.fromSpec) ≫ B.inclusion.map V.hom = _
     rw [Category.assoc, ← c.spec_structureMap, ← Category.assoc, ← Spec.map_comp, ψ.property.1]
-  let W := BigFppfOver.siteObjectOver B S hS V hA g
+  let W := AlgebraicGeometry.BigFppfOver.siteObjectOver B S hS V hA g
   have hbase : (Over.forget V ⋙ Over.post B.inclusion).obj
-      (Over.mk (BigFppfOver.siteMapOver B S hS V hA g)) =
+      (Over.mk (AlgebraicGeometry.BigFppfOver.siteMapOver B S hS V hA g)) =
         Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ) := by
     change Over.mk (g ≫ B.inclusion.map V.hom) = _
     rw [hg]
@@ -244,7 +245,7 @@ noncomputable def chartPointDeformation
     rw [← Category.assoc, ← Spec.map_comp, ψ.property.2, c.spec_ringMap]
   have hpt : pointMap hv₀ = eqToHom (congrArg Over.left hv₀).symm ≫
       B.inclusion.map v₀.hom.left := rfl
-  have w₁ : u₀ ≫ (BigFppfOver.siteMapOver B S hS V hA g).left = v₀.hom.left := by
+  have w₁ : u₀ ≫ (AlgebraicGeometry.BigFppfOver.siteMapOver B S hS V hA g).left = v₀.hom.left := by
     apply B.inclusion.map_injective
     rw [Functor.map_comp, hu₀]
     change (eqToHom (congrArg Over.left hv₀) ≫ Spec.map (CommRingCat.ofHom (residueMap A))) ≫ g =
@@ -252,16 +253,16 @@ noncomputable def chartPointDeformation
     rw [Category.assoc, hres, hpt]
     simp
   have w₀ : u₀ ≫ W.hom = v₀.left.hom := by
-    have h1 : (BigFppfOver.siteMapOver B S hS V hA g).left ≫ V.hom = W.hom :=
-      Over.w (BigFppfOver.siteMapOver B S hS V hA g)
+    have h1 : (AlgebraicGeometry.BigFppfOver.siteMapOver B S hS V hA g).left ≫ V.hom = W.hom :=
+      Over.w (AlgebraicGeometry.BigFppfOver.siteMapOver B S hS V hA g)
     have h2 : v₀.hom.left ≫ V.hom = v₀.left.hom := Over.w v₀.hom
     rw [← h1, ← Category.assoc, w₁, h2]
   let uo : v₀.left ⟶ W := Over.homMk u₀ w₀
-  let arrow : v₀ ⟶ Over.mk (BigFppfOver.siteMapOver B S hS V hA g) :=
+  let arrow : v₀ ⟶ Over.mk (AlgebraicGeometry.BigFppfOver.siteMapOver B S hS V hA g) :=
     Over.homMk uo (Over.OverMorphism.ext w₁)
   exact
     { algebra := A
-      point := Over.mk (BigFppfOver.siteMapOver B S hS V hA g)
+      point := Over.mk (AlgebraicGeometry.BigFppfOver.siteMapOver B S hS V hA g)
       arrow := arrow
       base := hbase
       arrow_base := by
@@ -570,3 +571,4 @@ end Completion
 end Deformation.Artin.SliceTangent
 
 end
+end Stacks

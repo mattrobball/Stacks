@@ -50,15 +50,17 @@ the universe of the schemes.
 * [Stacks Project, Tag 0DD7](https://stacks.math.columbia.edu/tag/0DD7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Torsion
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Torsion
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Generic
 
@@ -205,3 +207,4 @@ end PrimeToCharacteristic
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

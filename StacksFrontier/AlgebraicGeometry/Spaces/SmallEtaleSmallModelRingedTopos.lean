@@ -54,15 +54,17 @@ No essential-smallness argument is handed over by hand here, unlike in
 * [Stacks Project, Tag 01D3](https://stacks.math.columbia.edu/tag/01D3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The equi-universe model of the small étale ringed topos of an algebraic space is the
 ringed topos of `AlgebraicGeometry.Space.smallEtaleModelRingedSite`.**
@@ -74,7 +76,7 @@ model of the small étale ringed topos rather than two. -/
 theorem ringedTopos_smallEtaleModelRingedSite
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F) :
     (smallEtaleModelRingedSite B S hS F hF).ringedTopos =
-      GrothendieckTopology.smallModel (SmallEtale.topology B S hS F) (structureSheaf B S hS F hF) :=
+      CategoryTheory.GrothendieckTopology.smallModel (SmallEtale.topology B S hS F) (structureSheaf B S hS F hF) :=
   rfl
 
 variable (X : AlgebraicSpaces B S hS)
@@ -90,7 +92,7 @@ Both source and target of the generic statements of the Stacks 06YY, 05VD and 07
 is not. -/
 noncomputable def toSmallEtaleModelHom :
     RingedToposSiteHom
-      (GrothendieckTopology.smallModel (SmallEtale.topology B S hS X.obj)
+      (CategoryTheory.GrothendieckTopology.smallModel (SmallEtale.topology B S hS X.obj)
         (structureSheaf B S hS X.obj X.property))
       (smallEtaleRingedTopos B S hS X) :=
   RingedSite.toSmallModelHom (smallEtaleRingedTopos B S hS X)
@@ -109,10 +111,11 @@ comparison, so the two sides of the structure map are the same sheaf.
 This is the morphism whose pushforward of sheaves of modules is restriction to the model. -/
 noncomputable def fromSmallEtaleModelHom :
     RingedToposSiteHom (smallEtaleRingedTopos B S hS X)
-      (GrothendieckTopology.smallModel (SmallEtale.topology B S hS X.obj)
+      (CategoryTheory.GrothendieckTopology.smallModel (SmallEtale.topology B S hS X.obj)
         (structureSheaf B S hS X.obj X.property)) :=
   RingedSite.fromSmallModelHom (smallEtaleRingedTopos B S hS X)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

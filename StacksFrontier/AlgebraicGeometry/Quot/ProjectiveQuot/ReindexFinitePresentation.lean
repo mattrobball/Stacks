@@ -34,9 +34,9 @@ omit [e.inverse.IsContinuous J J'] in
 /-- Reindexing carries a finite global presentation of the restriction to `e.functor.obj V` to a
 finite global presentation of the restriction of the reindexing to `V`. -/
 theorem hasFiniteGlobalPresentation_over_reindex (M : _root_.SheafOfModules.{w} R) (V : C')
-    (h : (M.over (e.functor.obj V)).HasFiniteGlobalPresentation) :
-    (((_root_.SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj M).over
-      V).HasFiniteGlobalPresentation := by
+    (h : (SheafOfModules.HasFiniteGlobalPresentation (M.over (e.functor.obj V)))) :
+    (SheafOfModules.HasFiniteGlobalPresentation (((_root_.SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj M).over
+      V)) := by
   rw [over_reindex_eq]
   exact hasFiniteGlobalPresentation_reindex (overSiteEquivalence e V) (R.over (e.functor.obj V))
     (M.over (e.functor.obj V)) h
@@ -45,9 +45,9 @@ omit [e.inverse.IsContinuous J J'] in
 /-- If a sheaf of modules on `(C, J, R)` is of finite presentation, then so is its reindexing
 along the equivalence of sites `e : C' ≌ C`. -/
 theorem isFinitePresentationOnSite_reindex (M : _root_.SheafOfModules.{w} R)
-    [hM : M.IsFinitePresentationOnSite] :
-    ((_root_.SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
-      M).IsFinitePresentationOnSite := by
+    [hM : (IsFinitePresentationOnSite M)] :
+    (IsFinitePresentationOnSite ((_root_.SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj
+      M)) := by
   refine ⟨fun V => ?_⟩
   obtain ⟨I, W, g, hcov, hpres⟩ := hM.locally_hasFiniteGlobalPresentation (e.functor.obj V)
   refine ⟨I, fun i => e.inverse.obj (W i),

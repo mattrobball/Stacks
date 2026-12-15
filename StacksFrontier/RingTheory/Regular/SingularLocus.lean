@@ -25,6 +25,7 @@ public import StacksFrontier.RingTheory.Smooth.SmoothAt
 public import StacksFrontier.Topology.Noetherian.OpenViaIrreducibleClosed
 public import StacksFrontier.AlgebraicGeometry.Properties.RegularCharacterization
 
+namespace Stacks
 open Stacks.Smooth.FlatFibreCriterion
 
 @[expose] public section
@@ -197,7 +198,7 @@ section
 
 universe u
 
-open Set
+open _root_.Set
 
 /-- **Stacks 07P8.** A Noetherian ring is J-1 if and only if, for every point `p` of
 its regular locus, `V(p)` intersected with the regular locus contains a nonempty open subset
@@ -793,7 +794,7 @@ section
 
 universe u
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- A finite extension of a fraction field has a finite algebra model with the same
 fraction field. -/
@@ -1144,3 +1145,4 @@ end
 end
 
 end
+end Stacks

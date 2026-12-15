@@ -85,11 +85,11 @@ open Stacks.SheafOfModules.TensorStalkRingedSpace in
 theorem tensorSheafCommIso_hom_tmul (Y : RingedSpace.{u, u})
     (F G : SheafOfModules.{u} (structureSheafRing Y)) (U : (TopologicalSpace.Opens Y.carrier)ᵒᵖ)
     (a : F.val.obj U) (b : G.val.obj U) :
-    (((RingedSpaceThickening.tensorSheafCommIso Y F G).hom.val.app U).hom
+    (((AlgebraicGeometry.RingedSpaceThickening.tensorSheafCommIso Y F G).hom.val.app U).hom
       (toTensorSheafSection Y F G U (a ⊗ₜ b))) = toTensorSheafSection Y G F U (b ⊗ₜ a) :=
   Stacks.SheafOfModules.Tensor.unit_naturality_apply
     (R := (⟨Y.presheaf, Y.IsSheaf⟩ : Sheaf (JX Y) CommRingCat.{u}))
-    (RingedSpaceThickening.presheafTensorCommHom F.val G.val) U (a ⊗ₜ b)
+    (AlgebraicGeometry.RingedSpaceThickening.presheafTensorCommHom F.val G.val) U (a ⊗ₜ b)
 
 end Comm
 

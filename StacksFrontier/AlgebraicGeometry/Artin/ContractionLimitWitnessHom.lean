@@ -45,29 +45,31 @@ preservation of `p₂` (Stacks 04AK) over the stages of `N` and `R`, and descend
 * [Stacks Project, Tag 07SK](https://stacks.math.columbia.edu/tag/07SK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local simp] pullback.lift_fst pullback.lift_snd pullback.lift_fst_assoc
   pullback.lift_snd_assoc
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section BaseChange
 
 variable {I : Type u} [Category.{u} I] [IsCofiltered I] {E : I ⥤ BigFppfOver B S hS}
   {c : Cone E} (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
-  (hE : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
-  (hpt : IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt)) (i : I)
+  (hE : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
+  (hpt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt)) (i : I)
 
 /-- The second projections of the base change `k ↦ E k ×_{E i} N`, as a cone over `N`. -/
 noncomputable def overBaseChangeSnd {N : BigFppfOver B S hS} (n₀ : N ⟶ E.obj i) :
-    overBaseChangeDiagram E i n₀ ⟶ (Functor.const (Over i)).obj N where
+    CategoryTheory.Limits.overBaseChangeDiagram E i n₀ ⟶ (Functor.const (Over i)).obj N where
   app k := pullback.snd (E.map k.hom) n₀
   naturality k l g := by
     change pullback.lift _ _ _ ≫ pullback.snd _ _ = pullback.snd _ _ ≫ 𝟙 _
@@ -78,35 +80,35 @@ omit [IsCofiltered I] in
 the second projection of `c.pt ×_{E i} N`. -/
 theorem overBaseChangeCone_π_app_comp_snd {N : BigFppfOver B S hS} (n₀ : N ⟶ E.obj i)
     (k : Over i) :
-    (overBaseChangeCone E c i n₀).π.app k ≫ (overBaseChangeSnd i n₀).app k =
+    (CategoryTheory.Limits.overBaseChangeCone E c i n₀).π.app k ≫ (overBaseChangeSnd i n₀).app k =
       pullback.snd (c.π.app i) n₀ :=
   pullback.lift_snd _ _ _
 
 /-- The stages `F k ×_{F j} N` of a base-changed system of affine objects are affine. -/
 private theorem isAffine_overBaseChangeDiagram_obj {J : Type u} [Category.{u} J]
-    {F : J ⥤ BigFppfOver B S hS} (hF : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (F.obj j)))
+    {F : J ⥤ BigFppfOver B S hS} (hF : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (F.obj j)))
     (j : J) {N : BigFppfOver B S hS} (n₀ : N ⟶ F.obj j)
-    (hN : IsAffine ((BigFppfOver.toScheme B S hS).obj N)) (k : Over j) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj ((overBaseChangeDiagram F j n₀).obj k)) := by
+    (hN : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj N)) (k : Over j) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((CategoryTheory.Limits.overBaseChangeDiagram F j n₀).obj k)) := by
   have := hF j
   have := hF k.left
-  exact IsAffine.of_isIso (PreservesPullback.iso (BigFppfOver.toScheme B S hS)
+  exact AlgebraicGeometry.IsAffine.of_isIso (PreservesPullback.iso (BigFppfOver.toScheme B S hS)
     (F.map k.hom) n₀).hom
 
 /-- The vertex `d.pt ×_{F j} N` of the base-changed cone is affine. -/
 private theorem isAffine_overBaseChangeCone_pt {J : Type u} [Category.{u} J]
     {F : J ⥤ BigFppfOver B S hS} {d : Cone F}
-    (hF : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (F.obj j)))
-    (hpt : IsAffine ((BigFppfOver.toScheme B S hS).obj d.pt)) (j : J)
+    (hF : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (F.obj j)))
+    (hpt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.pt)) (j : J)
     {N : BigFppfOver B S hS} (n₀ : N ⟶ F.obj j)
-    (hN : IsAffine ((BigFppfOver.toScheme B S hS).obj N)) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (overBaseChangeCone F d j n₀).pt) := by
+    (hN : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj N)) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (CategoryTheory.Limits.overBaseChangeCone F d j n₀).pt) := by
   have := hF j
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (((Functor.const J).obj d.pt).obj j)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (((Functor.const J).obj d.pt).obj j)) :=
     hpt
   have : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map (d.π.app j)) :=
-    isAffineHom_of_isAffine _
-  exact IsAffine.of_isIso (PreservesPullback.iso (BigFppfOver.toScheme B S hS)
+    AlgebraicGeometry.isAffineHom_of_isAffine _
+  exact AlgebraicGeometry.IsAffine.of_isIso (PreservesPullback.iso (BigFppfOver.toScheme B S hS)
     (d.π.app j) n₀).hom
 
 include hc hE hpt in
@@ -115,13 +117,13 @@ preserving and `n₀ : N ⟶ E i` with `N` affine, the lifts through `p` of `n�
 `E k ×_{E i} N` form a colimit presentation of the lifts over `c.pt ×_{E i} N`. -/
 theorem nonempty_isColimit_sectionFiber_baseChange {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (p : Y ⟶ yoneda.obj (E.obj i)) (hp : RelativelyLimitPreserving.{u, u, u, u} B S hS p)
-    {N : BigFppfOver B S hS} (hN : IsAffine ((BigFppfOver.toScheme B S hS).obj N))
+    {N : BigFppfOver B S hS} (hN : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj N))
     (n₀ : N ⟶ E.obj i) :
     Nonempty (IsColimit ((sectionFiber B S hS p N n₀).mapCocone
-      (Over.liftCone (overBaseChangeDiagram E i n₀) (overBaseChangeSnd i n₀)
-        (overBaseChangeCone E c i n₀) (pullback.snd (c.π.app i) n₀)
+      (Over.liftCone (CategoryTheory.Limits.overBaseChangeDiagram E i n₀) (overBaseChangeSnd i n₀)
+        (CategoryTheory.Limits.overBaseChangeCone E c i n₀) (pullback.snd (c.π.app i) n₀)
         (overBaseChangeCone_π_app_comp_snd i n₀)).op)) := by
-  have hlim := isLimitMapOverBaseChangeCone E c i n₀ (BigFppfOver.toScheme B S hS) hc
+  have hlim := CategoryTheory.Limits.isLimitMapOverBaseChangeCone E c i n₀ (BigFppfOver.toScheme B S hS) hc
   exact hp N n₀ (Over i) _ _ hlim (isAffine_overBaseChangeDiagram_obj hE i n₀ hN)
     (isAffine_overBaseChangeCone_pt hE hpt i n₀ hN)
 
@@ -139,27 +141,27 @@ include hc hE hpt in
 /-- **A lift over the limit comes from a stage.** -/
 theorem exists_stage_lift_of_isLimit_baseChange {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (p : Y ⟶ yoneda.obj (E.obj i)) (hp : RelativelyLimitPreserving.{u, u, u, u} B S hS p)
-    {N : BigFppfOver B S hS} (hN : IsAffine ((BigFppfOver.toScheme B S hS).obj N))
-    (n₀ : N ⟶ E.obj i) (b : yoneda.obj (pullback (c.π.app i) n₀) ⟶ Y)
+    {N : BigFppfOver B S hS} (hN : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj N))
+    (n₀ : N ⟶ E.obj i) (b : yoneda.obj (Limits.pullback (c.π.app i) n₀) ⟶ Y)
     (hb : b ≫ p = yoneda.map (pullback.snd (c.π.app i) n₀ ≫ n₀)) :
-    ∃ (k : Over i) (b' : yoneda.obj (pullback (E.map k.hom) n₀) ⟶ Y),
+    ∃ (k : Over i) (b' : yoneda.obj (Limits.pullback (E.map k.hom) n₀) ⟶ Y),
       b' ≫ p = yoneda.map (pullback.snd (E.map k.hom) n₀ ≫ n₀) ∧
-        yoneda.map ((overBaseChangeCone E c i n₀).π.app k) ≫ b' = b := by
+        yoneda.map ((CategoryTheory.Limits.overBaseChangeCone E c i n₀).π.app k) ≫ b' = b := by
   obtain ⟨hcol⟩ := nonempty_isColimit_sectionFiber_baseChange hc hE hpt i p hp hN n₀
   let x : (sectionFiber B S hS p N n₀).obj (op (Over.mk (pullback.snd (c.π.app i) n₀))) :=
     ⟨yonedaEquiv b, yonedaEquiv_mem_sectionFiber p n₀ (pullback.snd (c.π.app i) n₀) b hb⟩
   obtain ⟨k, y, hy⟩ := exists_eq_map_of_isColimit_mapCocone _ _ _ hcol x
-  let y₀ : Y.obj (op (pullback (E.map k.hom) n₀)) := y.val
+  let y₀ : Y.obj (op (Limits.pullback (E.map k.hom) n₀)) := y.val
   have hy₀ : p.app _ y₀ = pullback.snd (E.map k.hom) n₀ ≫ n₀ := y.property
-  have hy1 : Y.map ((overBaseChangeCone E c i n₀).π.app k).op y₀ = yonedaEquiv b := by
+  have hy1 : Y.map ((CategoryTheory.Limits.overBaseChangeCone E c i n₀).π.app k).op y₀ = yonedaEquiv b := by
     have := congrArg Subtype.val hy
     rw [sectionFiber_map_coe] at this
     exact this
   refine ⟨k, yonedaEquiv.symm y₀, ?_, ?_⟩
   · apply yonedaEquiv.injective
     rw [yonedaEquiv_comp, Equiv.apply_symm_apply, yonedaEquiv_yoneda_map, hy₀]
-  · calc yoneda.map ((overBaseChangeCone E c i n₀).π.app k) ≫ yonedaEquiv.symm y₀
-        = yonedaEquiv.symm (Y.map ((overBaseChangeCone E c i n₀).π.app k).op y₀) :=
+  · calc yoneda.map ((CategoryTheory.Limits.overBaseChangeCone E c i n₀).π.app k) ≫ yonedaEquiv.symm y₀
+        = yonedaEquiv.symm (Y.map ((CategoryTheory.Limits.overBaseChangeCone E c i n₀).π.app k).op y₀) :=
           (yonedaEquiv_symm_map _ _).symm
       _ = b := by rw [hy1, Equiv.symm_apply_apply]
 
@@ -167,32 +169,32 @@ include hc hE hpt in
 /-- **Two lifts at a stage agreeing over the limit agree at a later stage.** -/
 theorem exists_stage_eq_of_isLimit_baseChange {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (p : Y ⟶ yoneda.obj (E.obj i)) (hp : RelativelyLimitPreserving.{u, u, u, u} B S hS p)
-    {N : BigFppfOver B S hS} (hN : IsAffine ((BigFppfOver.toScheme B S hS).obj N))
-    (n₀ : N ⟶ E.obj i) (k : Over i) (b₁ b₂ : yoneda.obj (pullback (E.map k.hom) n₀) ⟶ Y)
+    {N : BigFppfOver B S hS} (hN : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj N))
+    (n₀ : N ⟶ E.obj i) (k : Over i) (b₁ b₂ : yoneda.obj (Limits.pullback (E.map k.hom) n₀) ⟶ Y)
     (hb₁ : b₁ ≫ p = yoneda.map (pullback.snd (E.map k.hom) n₀ ≫ n₀))
     (hb₂ : b₂ ≫ p = yoneda.map (pullback.snd (E.map k.hom) n₀ ≫ n₀))
-    (h : yoneda.map ((overBaseChangeCone E c i n₀).π.app k) ≫ b₁ =
-      yoneda.map ((overBaseChangeCone E c i n₀).π.app k) ≫ b₂) :
-    ∃ (k' : Over i) (g : k' ⟶ k), yoneda.map ((overBaseChangeDiagram E i n₀).map g) ≫ b₁ =
-      yoneda.map ((overBaseChangeDiagram E i n₀).map g) ≫ b₂ := by
+    (h : yoneda.map ((CategoryTheory.Limits.overBaseChangeCone E c i n₀).π.app k) ≫ b₁ =
+      yoneda.map ((CategoryTheory.Limits.overBaseChangeCone E c i n₀).π.app k) ≫ b₂) :
+    ∃ (k' : Over i) (g : k' ⟶ k), yoneda.map ((CategoryTheory.Limits.overBaseChangeDiagram E i n₀).map g) ≫ b₁ =
+      yoneda.map ((CategoryTheory.Limits.overBaseChangeDiagram E i n₀).map g) ≫ b₂ := by
   obtain ⟨hcol⟩ := nonempty_isColimit_sectionFiber_baseChange hc hE hpt i p hp hN n₀
   let x₁ : (sectionFiber B S hS p N n₀).obj
-      (op ((Over.lift (overBaseChangeDiagram E i n₀) (overBaseChangeSnd i n₀)).obj k)) :=
-    ⟨(yonedaEquiv b₁ : Y.obj (op (pullback (E.map k.hom) n₀))),
+      (op ((Over.lift (CategoryTheory.Limits.overBaseChangeDiagram E i n₀) (overBaseChangeSnd i n₀)).obj k)) :=
+    ⟨(yonedaEquiv b₁ : Y.obj (op (Limits.pullback (E.map k.hom) n₀))),
       yonedaEquiv_mem_sectionFiber p n₀ (pullback.snd (E.map k.hom) n₀) b₁ hb₁⟩
   let x₂ : (sectionFiber B S hS p N n₀).obj
-      (op ((Over.lift (overBaseChangeDiagram E i n₀) (overBaseChangeSnd i n₀)).obj k)) :=
-    ⟨(yonedaEquiv b₂ : Y.obj (op (pullback (E.map k.hom) n₀))),
+      (op ((Over.lift (CategoryTheory.Limits.overBaseChangeDiagram E i n₀) (overBaseChangeSnd i n₀)).obj k)) :=
+    ⟨(yonedaEquiv b₂ : Y.obj (op (Limits.pullback (E.map k.hom) n₀))),
       yonedaEquiv_mem_sectionFiber p n₀ (pullback.snd (E.map k.hom) n₀) b₂ hb₂⟩
   obtain ⟨k', g, hg⟩ := eventually_eq_of_isColimit_mapCocone _ _ _ hcol k x₁ x₂ (by
       apply Subtype.ext
       rw [sectionFiber_map_coe, sectionFiber_map_coe]
-      have e₁ := yonedaEquiv_naturality b₁ ((overBaseChangeCone E c i n₀).π.app k)
-      have e₂ := yonedaEquiv_naturality b₂ ((overBaseChangeCone E c i n₀).π.app k)
+      have e₁ := yonedaEquiv_naturality b₁ ((CategoryTheory.Limits.overBaseChangeCone E c i n₀).π.app k)
+      have e₂ := yonedaEquiv_naturality b₂ ((CategoryTheory.Limits.overBaseChangeCone E c i n₀).π.app k)
       exact e₁.trans ((congrArg yonedaEquiv h).trans e₂.symm))
   refine ⟨k', g, ?_⟩
-  have hg1 : Y.map ((overBaseChangeDiagram E i n₀).map g).op (yonedaEquiv b₁) =
-      Y.map ((overBaseChangeDiagram E i n₀).map g).op (yonedaEquiv b₂) := by
+  have hg1 : Y.map ((CategoryTheory.Limits.overBaseChangeDiagram E i n₀).map g).op (yonedaEquiv b₁) =
+      Y.map ((CategoryTheory.Limits.overBaseChangeDiagram E i n₀).map g).op (yonedaEquiv b₂) := by
     have := congrArg Subtype.val hg
     rw [sectionFiber_map_coe, sectionFiber_map_coe] at this
     exact this
@@ -204,14 +206,14 @@ include hc hE hpt in
 over the limit agree at a later stage.** -/
 theorem exists_stage_eq_of_limitPreserving (G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hG : LimitPreserving.{u, u, u, u, u + 1, u} (BigFppfOver.toScheme B S hS) G)
-    {N : BigFppfOver B S hS} (hN : IsAffine ((BigFppfOver.toScheme B S hS).obj N))
-    (n₀ : N ⟶ E.obj i) (k : Over i) (w₁ w₂ : yoneda.obj (pullback (E.map k.hom) n₀) ⟶ G)
-    (h : yoneda.map ((overBaseChangeCone E c i n₀).π.app k) ≫ w₁ =
-      yoneda.map ((overBaseChangeCone E c i n₀).π.app k) ≫ w₂) :
-    ∃ (k' : Over i) (g : k' ⟶ k), yoneda.map ((overBaseChangeDiagram E i n₀).map g) ≫ w₁ =
-      yoneda.map ((overBaseChangeDiagram E i n₀).map g) ≫ w₂ := by
-  have hlim := isLimitMapOverBaseChangeCone E c i n₀ (BigFppfOver.toScheme B S hS) hc
-  obtain ⟨hcol⟩ := hG (Over i) (overBaseChangeDiagram E i n₀) (overBaseChangeCone E c i n₀) hlim
+    {N : BigFppfOver B S hS} (hN : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj N))
+    (n₀ : N ⟶ E.obj i) (k : Over i) (w₁ w₂ : yoneda.obj (Limits.pullback (E.map k.hom) n₀) ⟶ G)
+    (h : yoneda.map ((CategoryTheory.Limits.overBaseChangeCone E c i n₀).π.app k) ≫ w₁ =
+      yoneda.map ((CategoryTheory.Limits.overBaseChangeCone E c i n₀).π.app k) ≫ w₂) :
+    ∃ (k' : Over i) (g : k' ⟶ k), yoneda.map ((CategoryTheory.Limits.overBaseChangeDiagram E i n₀).map g) ≫ w₁ =
+      yoneda.map ((CategoryTheory.Limits.overBaseChangeDiagram E i n₀).map g) ≫ w₂ := by
+  have hlim := CategoryTheory.Limits.isLimitMapOverBaseChangeCone E c i n₀ (BigFppfOver.toScheme B S hS) hc
+  obtain ⟨hcol⟩ := hG (Over i) (CategoryTheory.Limits.overBaseChangeDiagram E i n₀) (CategoryTheory.Limits.overBaseChangeCone E c i n₀) hlim
     (isAffine_overBaseChangeDiagram_obj hE i n₀ hN) (isAffine_overBaseChangeCone_pt hE hpt i n₀ hN)
   obtain ⟨k', g, hg⟩ := eventually_eq_of_isColimit_mapCocone G _ _ hcol k (yonedaEquiv w₁)
     (yonedaEquiv w₂) (by
@@ -232,7 +234,7 @@ variable {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V : BigFppfOver B S hS} (p
 
 /-- The chart `V' ×_V N ⟶ V' ×_V Y` induced by a chart `n : N ⟶ Y` over `V`. -/
 noncomputable def chartToPullbackYoneda {V' : BigFppfOver B S hS} (f : V' ⟶ V) :
-    yoneda.obj (pullback f n₀) ⟶ pullback (yoneda.map f) p :=
+    yoneda.obj (Limits.pullback f n₀) ⟶ Limits.pullback (yoneda.map f) p :=
   pullback.lift (yoneda.map (pullback.fst f n₀)) (yoneda.map (pullback.snd f n₀) ≫ n) (by
     rw [Category.assoc, ← hn₀, ← Functor.map_comp, ← Functor.map_comp, pullback.condition])
 
@@ -269,7 +271,7 @@ section Descent
 
 /-- The map `X ×_Y R ⟶ X ×_Y N` induced by `u : R ⟶ N` over `Y`. -/
 noncomputable def pullbackMapRight {X Y R N : BigFppfOver B S hS} (f : X ⟶ Y) {r₀ : R ⟶ Y}
-    {n₀ : N ⟶ Y} (u : R ⟶ N) (hu : u ≫ n₀ = r₀) : pullback f r₀ ⟶ pullback f n₀ :=
+    {n₀ : N ⟶ Y} (u : R ⟶ N) (hu : u ≫ n₀ = r₀) : Limits.pullback f r₀ ⟶ Limits.pullback f n₀ :=
   pullback.lift (pullback.fst f r₀) (pullback.snd f r₀ ≫ u) (by
     rw [Category.assoc, hu, pullback.condition])
 
@@ -290,8 +292,8 @@ theorem pullbackMapRight_snd {X Y R N : BigFppfOver B S hS} (f : X ⟶ Y) {r₀ 
 
 variable {I : Type u} [Category.{u} I] [IsCofiltered I] {E : I ⥤ BigFppfOver B S hS}
   {c : Cone E} (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
-  (hE : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
-  (hpt : IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt)) (i : I)
+  (hE : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
+  (hpt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt)) (i : I)
 
 include hc hE hpt in
 /-- **A morphism out of the base change to the limit of a proper algebraic space into an algebraic
@@ -307,10 +309,10 @@ theorem exists_stage_hom_of_isLimit
     (hG : LimitPreserving.{u, u, u, u, u + 1, u} (BigFppfOver.toScheme B S hS) G)
     (p₁ : Y₁ ⟶ yoneda.obj (E.obj i)) (hp₁ : IsProper B S hS p₁)
     (p₂ : Y₂ ⟶ yoneda.obj (E.obj i)) (hp₂ : IsLocallyOfFinitePresentation B S hS p₂)
-    (x₁ : Y₁ ⟶ G) (x₂ : Y₂ ⟶ G) (a : pullback (yoneda.map (c.π.app i)) p₁ ⟶ Y₂)
+    (x₁ : Y₁ ⟶ G) (x₂ : Y₂ ⟶ G) (a : Limits.pullback (yoneda.map (c.π.app i)) p₁ ⟶ Y₂)
     (hap : a ≫ p₂ = pullback.fst (yoneda.map (c.π.app i)) p₁ ≫ yoneda.map (c.π.app i))
     (hax : a ≫ x₂ = pullback.snd (yoneda.map (c.π.app i)) p₁ ≫ x₁) :
-    ∃ (k : Over i) (a' : pullback (yoneda.map (E.map k.hom)) p₁ ⟶ Y₂),
+    ∃ (k : Over i) (a' : Limits.pullback (yoneda.map (E.map k.hom)) p₁ ⟶ Y₂),
       a' ≫ p₂ = pullback.fst (yoneda.map (E.map k.hom)) p₁ ≫ yoneda.map (E.map k.hom) ∧
         a' ≫ x₂ = pullback.snd (yoneda.map (E.map k.hom)) p₁ ≫ x₁ := by
   have hVi := isAlgebraicSpace_yoneda B S hS (E.obj i)
@@ -321,7 +323,7 @@ theorem exists_stage_hom_of_isLimit
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS Y₁ hY₁).1 hqc
   have hnet' := (isEtale_iff_presheaf_of_yoneda B S hS n).1 hnet
   obtain ⟨R, s, t, hR⟩ := exists_kernelPair_of_etale_atlas B S hS n hnet'
-  have hRaff : IsAffine ((BigFppfOver.toScheme B S hS).obj R) :=
+  have hRaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R) :=
     isAffine_of_isAbsolutelySeparated B S hS B.contains_terminal
       (isAbsolutelySeparated_of_isSeparated_to_affine B S hS B.contains_terminal (E.obj i) (hE i)
         p₁ hp₁.1) hR hN hN
@@ -338,10 +340,10 @@ theorem exists_stage_hom_of_isLimit
     exists_stage_lift_of_isLimit_baseChange hc hE hpt i p₂ hrel hN n₀ (ν ≫ a) hb
   have hsr : s ≫ n₀ = r₀ := rfl
   have htr : t ≫ n₀ = r₀ := hst.symm
-  let D₁ := overBaseChangeDiagram E i n₀
-  let D₂ := overBaseChangeDiagram E i r₀
-  let C₁ := overBaseChangeCone E c i n₀
-  let C₂ := overBaseChangeCone E c i r₀
+  let D₁ := CategoryTheory.Limits.overBaseChangeDiagram E i n₀
+  let D₂ := CategoryTheory.Limits.overBaseChangeDiagram E i r₀
+  let C₁ := CategoryTheory.Limits.overBaseChangeCone E c i n₀
+  let C₂ := CategoryTheory.Limits.overBaseChangeCone E c i r₀
   have hDsnd : ∀ {k k' : Over i} (g : k' ⟶ k), D₁.map g ≫ pullback.snd (E.map k.hom) n₀ =
       pullback.snd (E.map k'.hom) n₀ := fun g => pullback.lift_snd _ _ _
   have hCsnd : ∀ k : Over i, C₁.π.app k ≫ pullback.snd (E.map k.hom) n₀ =
@@ -433,7 +435,7 @@ theorem exists_stage_hom_of_isLimit
         rw [Functor.map_comp, yoneda.map_preimage, hR.lift_fst])
       have hρt : ρ₀ ≫ t = t' ≫ pullback.snd (E.map k₃.hom) n₀ := yoneda.map_injective (by
         rw [Functor.map_comp, yoneda.map_preimage, hR.lift_snd])
-      let τ : R' ⟶ pullback (E.map k₃.hom) r₀ :=
+      let τ : R' ⟶ Limits.pullback (E.map k₃.hom) r₀ :=
         pullback.lift (s' ≫ pullback.fst _ _) ρ₀ (by
           rw [Category.assoc, pullback.condition, ← Category.assoc, ← hρs, Category.assoc])
       have hτs : τ ≫ pullbackMapRight (E.map k₃.hom) s hsr = s' := by
@@ -457,3 +459,4 @@ end Descent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

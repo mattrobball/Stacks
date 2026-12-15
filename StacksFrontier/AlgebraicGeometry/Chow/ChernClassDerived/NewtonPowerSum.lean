@@ -39,6 +39,7 @@ of the rank, it agrees with `AlgebraicGeometry.powerSumOfChernClasses` in every 
 * [Stacks Project, Tag 0FE0](https://stacks.math.columbia.edu/tag/0FE0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry
@@ -143,3 +144,4 @@ theorem newtonPowerSum_eq_powerSumOfChernClasses [CommRing A] (r : ℕ) (c : ℕ
 end AlgebraicGeometry
 
 end
+end Stacks

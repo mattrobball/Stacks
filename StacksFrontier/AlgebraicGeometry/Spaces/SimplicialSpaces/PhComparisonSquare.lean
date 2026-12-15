@@ -67,16 +67,18 @@ topology is such a topology.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (A : SimplicialObject.Augmented (AlgebraicSpaces B S hS))
 
-open EtaleComponent SimplicialSiteSituation.Augmentation
+open EtaleComponent _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation
 
 /-- The object of the total site of `U_{spaces, étale}` in degree `n` given by an object `W`
 étale over `X`: its base change `W ×_X U_n`. -/
@@ -91,16 +93,16 @@ degrees of `U_étale` act on sections over `W` as restriction along the cartesia
 theorem transition_app_eq (F : Sheaf (etaleSimplicialSite A).totalTopology (Type (u + 1)))
     {m n : SimplexCategory} (χ : m ⟶ n) (W : SpacesEtale B S hS A.right) :
     ((componentPushforwardTransition (etaleSituation A) _ _ (etaleAugmentation A) χ).app F).hom.app
-      (op W) = F.obj.map ((Pseudofunctor.CoGrothendieck.ιNatTrans
+      (op W) = F.obj.map ((CategoryTheory.Pseudofunctor.CoGrothendieck.ιNatTrans
         (etaleSimplicialSite A).totalPseudofunctor χ.op).app (Sum.inl W : Index A m)).op := by
-  refine (SimplicialSite.ContinuousAugmentation.componentPushforwardTransition_app_hom_app
+  refine (CategoryTheory.SimplicialSite.ContinuousAugmentation.componentPushforwardTransition_app_hom_app
     (etaleAugmentation A) χ F W).trans ?_
   let ι := Pseudofunctor.CoGrothendieck.ι (etaleSimplicialSite A).totalPseudofunctor (op n)
   have h₁ : eqToHom (Functor.congr_obj
       ((etaleAugmentation A).componentSiteFunctor_comp_eq χ) W).symm =
       𝟙 (((etaleAugmentation A).componentSiteFunctor n).obj W) := rfl
   exact (congrArg (fun k => F.obj.map (Quiver.Hom.op (k ≫
-      (SimplicialSiteSituation.continuousInclusionTransition _ χ).app
+      (CategoryTheory.SimplicialSiteSituation.continuousInclusionTransition _ χ).app
         (((etaleAugmentation A).componentSiteFunctor m).obj W))))
       ((ι.congr_map h₁).trans (ι.map_id _))).trans
     (congrArg (fun k => F.obj.map (Quiver.Hom.op k)) (Category.id_comp _))
@@ -113,7 +115,7 @@ theorem totalPseudofunctor_mapId_inv_app (b : SimplexCategoryᵒᵖ)
       eqToHom (show x = ((etaleSimplicialSite A).totalPseudofunctor.map
         (𝟙 (⟨op b⟩ : LocallyDiscrete SimplexCategoryᵒᵖᵒᵖ))).toFunctor.obj x from
           (Index.push_id (A := A) (n := b.unop) x).symm) := by
-  simp only [SimplicialSite.totalPseudofunctor, Functor.toPseudofunctor'_mapId, eqToIso.inv]
+  simp only [CategoryTheory.SimplicialSite.totalPseudofunctor, Functor.toPseudofunctor'_mapId, eqToIso.inv]
   exact Cat.eqToHom_app _ _ _ x
 
 /-- The comparison functor on a morphism of one simplicial degree is that morphism. -/
@@ -134,7 +136,7 @@ theorem phComparisonFunctor_map_ι_fiber_left (b : SimplexCategoryᵒᵖ)
 
 /-- The functor `V/U_n ↦ V/X` acts on underlying algebraic spaces as the identity. -/
 theorem augmentationFunctor_map_left {x y : SpacesTotal A} (f : x ⟶ y) :
-    ((SimplicialOver.augmentationFunctor A.left A.hom).map f).left =
+    ((CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).map f).left =
       (Grothendieck.Hom.fiber f).left := by
   change _ ≫ (Grothendieck.Hom.fiber f).left = _
   refine (congrArg (· ≫ (Grothendieck.Hom.fiber f).left) ?_).trans (Category.id_comp _)
@@ -145,10 +147,10 @@ theorem augmentationFunctor_map_left {x y : SpacesTotal A} (f : x ⟶ y) :
 spaces. -/
 private theorem augmentationFunctor_map_comp_eq {x y : SpacesTotal A}
     {Z : Over A.right} (f : x ⟶ y)
-    (p : (SimplicialOver.augmentationFunctor A.left A.hom).obj y ⟶ Z)
-    (q : (SimplicialOver.augmentationFunctor A.left A.hom).obj x ⟶ Z)
+    (p : (CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).obj y ⟶ Z)
+    (q : (CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).obj x ⟶ Z)
     (h : (Grothendieck.Hom.fiber f).left ≫ p.left = q.left) :
-    (SimplicialOver.augmentationFunctor A.left A.hom).map f ≫ p = q :=
+    (CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).map f ≫ p = q :=
   Over.OverMorphism.ext ((congrArg (· ≫ p.left) (augmentationFunctor_map_left f)).trans h)
 
 /-! ### The base changes `W ×_X U_n` -/
@@ -162,7 +164,7 @@ abbrev phBaseObj (n : SimplexCategory) (W : SpacesEtale B S hS A.right) : Spaces
 variable (A) in
 /-- The projection `W ×_X U_n → W`, a morphism over `X`. -/
 def phBaseProjection (n : SimplexCategory) (W : SpacesEtale B S hS A.right) :
-    (SimplicialOver.augmentationFunctor A.left A.hom).obj (phBaseObj A n W) ⟶
+    (CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).obj (phBaseObj A n W) ⟶
       (SpacesEtale.inclusion B S hS A.right).obj W :=
   Over.homMk ((spacesBaseChange B S hS (A.hom.app (op n))).projection.app W)
     ((spacesBaseChange B S hS (A.hom.app (op n))).isPullback W).w
@@ -178,7 +180,7 @@ theorem phBaseProjection_left (n : SimplexCategory) (W : SpacesEtale B S hS A.ri
 /-- A morphism `V → W` over `X` from an object `V/U_n` lifts uniquely to `V → W ×_X U_n` over
 `U_n`. -/
 def phBaseLift {t : SpacesTotal A} (W : SpacesEtale B S hS A.right)
-    (f : (SimplicialOver.augmentationFunctor A.left A.hom).obj t ⟶
+    (f : (CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).obj t ⟶
       (SpacesEtale.inclusion B S hS A.right).obj W) :
     t ⟶ phBaseObj A t.base.unop W :=
   ⟨𝟙 t.base, Over.homMk (((spacesBaseChange B S hS (A.hom.app t.base)).isPullback W).lift
@@ -189,14 +191,14 @@ def phBaseLift {t : SpacesTotal A} (W : SpacesEtale B S hS A.right)
 
 /-- The lift `phBaseLift W f` lies over the identity simplex map. -/
 theorem phBaseLift_base {t : SpacesTotal A} (W : SpacesEtale B S hS A.right)
-    (f : (SimplicialOver.augmentationFunctor A.left A.hom).obj t ⟶
+    (f : (CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).obj t ⟶
       (SpacesEtale.inclusion B S hS A.right).obj W) :
     Grothendieck.Hom.base (phBaseLift W f) = 𝟙 t.base :=
   rfl
 
 /-- The lift `phBaseLift W f` followed by the projection to `W` is `f`. -/
 theorem phBaseLift_fst {t : SpacesTotal A} (W : SpacesEtale B S hS A.right)
-    (f : (SimplicialOver.augmentationFunctor A.left A.hom).obj t ⟶
+    (f : (CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).obj t ⟶
       (SpacesEtale.inclusion B S hS A.right).obj W) :
     (Grothendieck.Hom.fiber (phBaseLift W f)).left ≫
         (spacesBaseChange B S hS (A.hom.app t.base)).projection.app W = f.left :=
@@ -223,7 +225,7 @@ theorem phBase_hom_ext {n : SimplexCategory} {W : SpacesEtale B S hS A.right} {t
 for `χ : [m] → [n]`: the image of the cartesian arrow of `U_{spaces, étale}`. -/
 abbrev phBaseTransition {m n : SimplexCategory} (χ : m ⟶ n) (W : SpacesEtale B S hS A.right) :
     phBaseObj A n W ⟶ phBaseObj A m W :=
-  (phComparisonFunctor A).map ((Pseudofunctor.CoGrothendieck.ιNatTrans
+  (phComparisonFunctor A).map ((CategoryTheory.Pseudofunctor.CoGrothendieck.ιNatTrans
     (etaleSimplicialSite A).totalPseudofunctor χ.op).app (Sum.inl W : Index A m))
 
 /-- The transition `phBaseTransition χ W` lies over `χ.op`. -/
@@ -239,14 +241,14 @@ theorem phBaseTransition_fst {m n : SimplexCategory} (χ : m ⟶ n)
         (spacesBaseChange B S hS (A.hom.app (op m))).projection.app W =
       (spacesBaseChange B S hS (A.hom.app (op n))).projection.app W :=
   (congrArg (· ≫ (spacesBaseChange B S hS (A.hom.app (op m))).projection.app W)
-    ((phComparisonFunctor_map_fiber_left ((Pseudofunctor.CoGrothendieck.ιNatTrans
+    ((phComparisonFunctor_map_fiber_left ((CategoryTheory.Pseudofunctor.CoGrothendieck.ιNatTrans
       (etaleSimplicialSite A).totalPseudofunctor χ.op).app (Sum.inl W : Index A m))).trans
         (Category.id_comp _))).trans (comparison_inl_fst χ W)
 
 /-- The transitions of the base changes are compatible with the projections to `W`. -/
 theorem augmentationFunctor_map_phBaseTransition {m n : SimplexCategory} (χ : m ⟶ n)
     (W : SpacesEtale B S hS A.right) :
-    (SimplicialOver.augmentationFunctor A.left A.hom).map (phBaseTransition χ W) ≫
+    (CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).map (phBaseTransition χ W) ≫
       phBaseProjection A m W = phBaseProjection A n W :=
   augmentationFunctor_map_comp_eq _ _ _ (phBaseTransition_fst χ W)
 
@@ -282,7 +284,7 @@ theorem phBaseFunctor_map_fst (n : SimplexCategory) {W W' : SpacesEtale B S hS A
 variable (A) in
 /-- The projections `W ×_X U_n → W`, natural in `W`. -/
 def phBaseProjectionNatTrans (n : SimplexCategory) :
-    phBaseFunctor A n ⋙ SimplicialOver.augmentationFunctor A.left A.hom ⟶
+    phBaseFunctor A n ⋙ CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom ⟶
       SpacesEtale.inclusion B S hS A.right where
   app W := phBaseProjection A n W
   naturality _ W' g := Over.OverMorphism.ext ((congrArg (· ≫ (phBaseProjection A n W').left)
@@ -297,19 +299,19 @@ theorem phBaseLift_projection (n : SimplexCategory) (W : SpacesEtale B S hS A.ri
 
 /-- The lift of `f` followed by the projection to `W` is `f`. -/
 theorem augmentationFunctor_map_phBaseLift {t : SpacesTotal A} (W : SpacesEtale B S hS A.right)
-    (f : (SimplicialOver.augmentationFunctor A.left A.hom).obj t ⟶
+    (f : (CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).obj t ⟶
       (SpacesEtale.inclusion B S hS A.right).obj W) :
-    (SimplicialOver.augmentationFunctor A.left A.hom).map (phBaseLift W f) ≫
+    (CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).map (phBaseLift W f) ≫
       phBaseProjection A t.base.unop W = f :=
   augmentationFunctor_map_comp_eq _ _ _ (phBaseLift_fst W f)
 
 /-- The lifts to the base changes are compatible with the morphisms of `(Spaces/U)_total`. -/
 theorem phBaseLift_naturality {t t' : SpacesTotal A} (g : t' ⟶ t)
     (W : SpacesEtale B S hS A.right)
-    (f : (SimplicialOver.augmentationFunctor A.left A.hom).obj t ⟶
+    (f : (CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).obj t ⟶
       (SpacesEtale.inclusion B S hS A.right).obj W) :
     g ≫ phBaseLift W f =
-      phBaseLift W ((SimplicialOver.augmentationFunctor A.left A.hom).map g ≫ f) ≫
+      phBaseLift W ((CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).map g ≫ f) ≫
         phBaseTransition (Grothendieck.Hom.base g).unop W := by
   refine phBase_hom_ext ?_ ?_
   · exact (Category.comp_id _).trans ((Category.id_comp _).symm.trans
@@ -317,7 +319,7 @@ theorem phBaseLift_naturality {t t' : SpacesTotal A} (g : t' ⟶ t)
   · refine ((congrArg (· ≫ _) (spacesTotal_comp_fiber_left g (phBaseLift W f))).trans
       ((Category.assoc _ _ _).trans (congrArg ((Grothendieck.Hom.fiber g).left ≫ ·)
         (phBaseLift_fst W f)))).trans ?_
-    let l := phBaseLift W ((SimplicialOver.augmentationFunctor A.left A.hom).map g ≫ f)
+    let l := phBaseLift W ((CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).map g ≫ f)
     let τ := phBaseTransition (A := A) (Grothendieck.Hom.base g).unop W
     refine Eq.trans ?_ ((congrArg (· ≫ (spacesBaseChange B S hS
       (A.hom.app t.base)).projection.app W) (spacesTotal_comp_fiber_left l τ)).trans
@@ -325,7 +327,7 @@ theorem phBaseLift_naturality {t t' : SpacesTotal A} (g : t' ⟶ t)
     refine Eq.trans ?_ (congrArg ((Grothendieck.Hom.fiber l).left ≫ ·)
       (phBaseTransition_fst (Grothendieck.Hom.base g).unop W)).symm
     refine Eq.trans ?_ (phBaseLift_fst W
-      ((SimplicialOver.augmentationFunctor A.left A.hom).map g ≫ f)).symm
+      ((CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).map g ≫ f)).symm
     exact (congrArg (· ≫ f.left) (augmentationFunctor_map_left g)).symm
 
 variable (A) in
@@ -334,21 +336,21 @@ variable (A) in
 over `W ×_X U_n`. -/
 def phSectionLeg (n : SimplexCategory) (G : (SpacesTotal A)ᵒᵖ ⥤ Type (u + 1)) :
     (SpacesEtale.inclusion B S hS A.right).op ⋙
-        (SimplicialOver.augmentationFunctor A.left A.hom).op.ran.obj G ⟶
+        (CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).op.ran.obj G ⟶
       (phBaseFunctor A n).op ⋙ G :=
   Functor.whiskerRight (NatTrans.op (phBaseProjectionNatTrans A n)) _ ≫
     Functor.whiskerLeft (phBaseFunctor A n).op
-      ((SimplicialOver.augmentationFunctor A.left A.hom).op.ranCounit.app G)
+      ((CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).op.ranCounit.app G)
 
 /-- The sections over `W` of the right Kan extension of `G` along `V/U_n ↦ V/X` are the
 compatible families of sections of `G` over the base changes `W ×_X U_n`. -/
 theorem phSections_existsUnique (G : (SpacesTotal A)ᵒᵖ ⥤ Type (u + 1))
     (W : SpacesEtale B S hS A.right) (x : ∀ n, G.obj (op (phBaseObj A n W)))
     (hx : ∀ {m n : SimplexCategory} (χ : m ⟶ n), G.map (phBaseTransition χ W).op (x m) = x n) :
-    ∃! s : ((SimplicialOver.augmentationFunctor A.left A.hom).op.ran.obj G).obj
+    ∃! s : ((CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).op.ran.obj G).obj
         (op ((SpacesEtale.inclusion B S hS A.right).obj W)),
       ∀ n, (phSectionLeg A n G).app (op W) s = x n := by
-  let L := (SimplicialOver.augmentationFunctor A.left A.hom).op
+  let L := (CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).op
   let P := L.isPointwiseRightKanExtensionRanCounit G
     (op ((SpacesEtale.inclusion B S hS A.right).obj W))
   have hP := (Types.isLimit_iff _).mp ⟨P⟩
@@ -357,7 +359,7 @@ theorem phSections_existsUnique (G : (SpacesTotal A)ᵒᵖ ⥤ Type (u + 1))
   have hσ : σ ∈ (StructuredArrow.proj _ L ⋙ G).sections := by
     intro f₁ f₂ φ
     have key := phBaseLift_naturality φ.right.unop W f₁.hom.unop
-    rw [show (SimplicialOver.augmentationFunctor A.left A.hom).map φ.right.unop ≫ f₁.hom.unop =
+    rw [show (CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).map φ.right.unop ≫ f₁.hom.unop =
       f₂.hom.unop from congrArg Quiver.Hom.unop (StructuredArrow.w φ)] at key
     change G.map φ.right (G.map (phBaseLift W f₁.hom.unop).op (x _)) =
       G.map (phBaseLift W f₂.hom.unop).op (x _)
@@ -381,23 +383,23 @@ theorem phSections_existsUnique (G : (SpacesTotal A)ᵒᵖ ⥤ Type (u + 1))
 along the projection `W ×_X U_n → W`. -/
 theorem phSectionLeg_app_apply (n : SimplexCategory) (G : (SpacesTotal A)ᵒᵖ ⥤ Type (u + 1))
     (W : SpacesEtale B S hS A.right)
-    (s : ((SimplicialOver.augmentationFunctor A.left A.hom).op.ran.obj G).obj
+    (s : ((CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).op.ran.obj G).obj
       (op ((SpacesEtale.inclusion B S hS A.right).obj W))) :
     (phSectionLeg A n G).app (op W) s =
-      ((SimplicialOver.augmentationFunctor A.left A.hom).op.ranCounit.app G).app
+      ((CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).op.ranCounit.app G).app
         (op (phBaseObj A n W))
-        (((SimplicialOver.augmentationFunctor A.left A.hom).op.ran.obj G).map
+        (((CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).op.ran.obj G).map
           (phBaseProjection A n W).op s) :=
   rfl
 
 /-- The legs are compatible with the transitions of the base changes. -/
 theorem phSectionLeg_transition (G : (SpacesTotal A)ᵒᵖ ⥤ Type (u + 1)) {m n : SimplexCategory}
     (χ : m ⟶ n) (W : SpacesEtale B S hS A.right)
-    (s : ((SimplicialOver.augmentationFunctor A.left A.hom).op.ran.obj G).obj
+    (s : ((CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).op.ran.obj G).obj
       (op ((SpacesEtale.inclusion B S hS A.right).obj W))) :
     G.map (phBaseTransition χ W).op ((phSectionLeg A m G).app (op W) s) =
       (phSectionLeg A n G).app (op W) s := by
-  let L := (SimplicialOver.augmentationFunctor A.left A.hom).op
+  let L := (CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).op
   refine (NatTrans.naturality_apply (L.ranCounit.app G) (phBaseTransition χ W).op
     ((L.ran.obj G).map (phBaseProjection A m W).op s)).symm.trans ?_
   refine congrArg ((L.ranCounit.app G).app (op (phBaseObj A n W))) ?_
@@ -409,10 +411,10 @@ theorem phSectionLeg_transition (G : (SpacesTotal A)ᵒᵖ ⥤ Type (u + 1)) {m 
 theorem phSectionLeg_naturality (n : SimplexCategory) {G G' : (SpacesTotal A)ᵒᵖ ⥤ Type (u + 1)}
     (α : G ⟶ G') :
     Functor.whiskerLeft (SpacesEtale.inclusion B S hS A.right).op
-        ((SimplicialOver.augmentationFunctor A.left A.hom).op.ran.map α) ≫
+        ((CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).op.ran.map α) ≫
       phSectionLeg A n G' =
     phSectionLeg A n G ≫ Functor.whiskerLeft (phBaseFunctor A n).op α := by
-  let L := (SimplicialOver.augmentationFunctor A.left A.hom).op
+  let L := (CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).op
   ext W s
   change ((L.ranCounit.app G').app (op (phBaseObj A n W.unop)))
       ((L.ran.obj G').map (phBaseProjection A n W.unop).op ((L.ran.map α).app _ s)) =
@@ -435,18 +437,18 @@ variable (A) in
 /-- The composite `h_{-1, *} ∘ a_*` of the direct images along `V/U_n ↦ V/X` and along
 `W ↦ W/X`. -/
 abbrev phLowerPushforward :
-    Sheaf (SimplicialOver.totalTopology J A.left) (Type (u + 1)) ⥤
+    Sheaf (CategoryTheory.SimplicialOver.totalTopology J A.left) (Type (u + 1)) ⥤
       Sheaf (SpacesEtale.topology B S hS A.right) (Type (u + 1)) :=
-  (SimplicialOver.augmentationFunctor A.left A.hom).sheafPushforwardCocontinuous (Type (u + 1))
-      (SimplicialOver.totalTopology J A.left) (J.over A.right) ⋙
+  (CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).sheafPushforwardCocontinuous (Type (u + 1))
+      (CategoryTheory.SimplicialOver.totalTopology J A.left) (J.over A.right) ⋙
     (spacesEtaleComparisonMorphism J A.right).pushforward
 
 /-- The legs `phSectionLeg` are compatible with the transitions
 `componentPushforwardTransition` of the component direct images. -/
 theorem phSectionLeg_componentPushforwardTransition
-    (F : Sheaf (SimplicialOver.totalTopology J A.left) (Type (u + 1))) {m n : SimplexCategory}
+    (F : Sheaf (CategoryTheory.SimplicialOver.totalTopology J A.left) (Type (u + 1))) {m n : SimplexCategory}
     (χ : m ⟶ n) (W : SpacesEtale B S hS A.right)
-    (s : ((SimplicialOver.augmentationFunctor A.left A.hom).op.ran.obj F.obj).obj
+    (s : ((CategoryTheory.SimplicialOver.augmentationFunctor A.left A.hom).op.ran.obj F.obj).obj
       (op ((SpacesEtale.inclusion B S hS A.right).obj W))) :
     ((componentPushforwardTransition (etaleSituation A) _ _ (etaleAugmentation A) χ).app
       ((phComparisonMorphism A J).pushforward.obj F)).hom.app (op W)
@@ -457,7 +459,7 @@ theorem phSectionLeg_componentPushforwardTransition
 
 variable (A) in
 /-- The leg in degree `n` of the comparison, as a morphism of sheaves. -/
-def phConeLeg (F : Sheaf (SimplicialOver.totalTopology J A.left) (Type (u + 1)))
+def phConeLeg (F : Sheaf (CategoryTheory.SimplicialOver.totalTopology J A.left) (Type (u + 1)))
     (n : SimplexCategory) :
     (phLowerPushforward A J).obj F ⟶
       (componentPushforward (etaleSituation A) _ _ (etaleAugmentation A) n).obj
@@ -466,7 +468,7 @@ def phConeLeg (F : Sheaf (SimplicialOver.totalTopology J A.left) (Type (u + 1)))
 
 /-- The leg `phConeLeg A J F n` acts on sections as `phSectionLeg A n F.obj`. -/
 theorem phConeLeg_hom_app_apply
-    (F : Sheaf (SimplicialOver.totalTopology J A.left) (Type (u + 1))) (n : SimplexCategory)
+    (F : Sheaf (CategoryTheory.SimplicialOver.totalTopology J A.left) (Type (u + 1))) (n : SimplexCategory)
     (W : (SpacesEtale B S hS A.right)ᵒᵖ) (s : ((phLowerPushforward A J).obj F).obj.obj W) :
     (phConeLeg A J F n).hom.app W s = (phSectionLeg A n F.obj).app (op W.unop) s :=
   rfl
@@ -474,7 +476,7 @@ theorem phConeLeg_hom_app_apply
 /-- The legs `phConeLeg` are compatible, on sections, with the transitions
 `componentPushforwardTransition`. -/
 theorem phConeLeg_transition_apply
-    (F : Sheaf (SimplicialOver.totalTopology J A.left) (Type (u + 1))) {m n : SimplexCategory}
+    (F : Sheaf (CategoryTheory.SimplicialOver.totalTopology J A.left) (Type (u + 1))) {m n : SimplexCategory}
     (χ : m ⟶ n) (W : SpacesEtale B S hS A.right)
     (s : ((phLowerPushforward A J).obj F).obj.obj (op W)) :
     ((componentPushforwardTransition (etaleSituation A) _ _ (etaleAugmentation A) χ).app
@@ -485,7 +487,7 @@ theorem phConeLeg_transition_apply
 /-- A section of the composite `phConeLeg A J F m ≫ T` is `T` applied to the section of
 `phConeLeg A J F m`. -/
 theorem phConeLeg_comp_apply
-    (F : Sheaf (SimplicialOver.totalTopology J A.left) (Type (u + 1))) {m : SimplexCategory}
+    (F : Sheaf (CategoryTheory.SimplicialOver.totalTopology J A.left) (Type (u + 1))) {m : SimplexCategory}
     {Y : Sheaf (SpacesEtale.topology B S hS A.right) (Type (u + 1))}
     (T : (componentPushforward (etaleSituation A) _ _ (etaleAugmentation A) m).obj
       ((phComparisonMorphism A J).pushforward.obj F) ⟶ Y) (W : SpacesEtale B S hS A.right)
@@ -496,7 +498,7 @@ theorem phConeLeg_comp_apply
 
 /-- The legs `phConeLeg` are compatible with the transitions `componentPushforwardTransition`. -/
 theorem phConeLeg_comp_transition
-    (F : Sheaf (SimplicialOver.totalTopology J A.left) (Type (u + 1))) {m n : SimplexCategory}
+    (F : Sheaf (CategoryTheory.SimplicialOver.totalTopology J A.left) (Type (u + 1))) {m n : SimplexCategory}
     (χ : m ⟶ n) :
     phConeLeg A J F m ≫
         (componentPushforwardTransition (etaleSituation A) _ _ (etaleAugmentation A) χ).app
@@ -513,8 +515,8 @@ theorem phConeLeg_comp_transition
 variable (A) in
 /-- The cone over the cosimplicial sheaf of the étale augmentation of `h_* F` with vertex
 `h_{-1, *} a_* F`: in degree `n`, restriction along the projections `W ×_X U_n → W`. -/
-def phCone (F : Sheaf (SimplicialOver.totalTopology J A.left) (Type (u + 1))) :
-    Cone (SimplicialSiteSituation.Augmentation.pushforwardDiagram (etaleSituation A) _ _
+def phCone (F : Sheaf (CategoryTheory.SimplicialOver.totalTopology J A.left) (Type (u + 1))) :
+    Cone (pushforwardDiagram (etaleSituation A) _ _
       (etaleAugmentation A) ((phComparisonMorphism A J).pushforward.obj F)) where
   pt := (phLowerPushforward A J).obj F
   π :=
@@ -524,7 +526,7 @@ def phCone (F : Sheaf (SimplicialOver.totalTopology J A.left) (Type (u + 1))) :
 /-- The sections of `h_{-1, *} a_* F` over `W` are the compatible families of sections over the
 `W ×_X U_n`. -/
 theorem phConeLeg_existsUnique
-    (F : Sheaf (SimplicialOver.totalTopology J A.left) (Type (u + 1)))
+    (F : Sheaf (CategoryTheory.SimplicialOver.totalTopology J A.left) (Type (u + 1)))
     (W : SpacesEtale B S hS A.right)
     (x : ∀ n, ((componentPushforward (etaleSituation A) _ _ (etaleAugmentation A) n).obj
       ((phComparisonMorphism A J).pushforward.obj F)).obj.obj (op W))
@@ -539,14 +541,14 @@ theorem phConeLeg_existsUnique
 
 /-- The cone is a limit cone: a section of `h_{-1, *} a_* F` over `W` is the same as a compatible
 family of sections of `F` over the `W ×_X U_n`. -/
-def phConeIsLimit (F : Sheaf (SimplicialOver.totalTopology J A.left) (Type (u + 1))) :
+def phConeIsLimit (F : Sheaf (CategoryTheory.SimplicialOver.totalTopology J A.left) (Type (u + 1))) :
     IsLimit (phCone A J F) :=
   isLimitOfReflects (sheafToPresheaf _ _) (evaluationJointlyReflectsLimits _ fun
     | op W => Classical.choice ((Types.isLimit_iff _).mpr fun x hx =>
       phConeLeg_existsUnique J F W x fun χ => hx χ))
 
 /-- The legs are natural in the sheaf. -/
-theorem phConeLeg_naturality {F F' : Sheaf (SimplicialOver.totalTopology J A.left) (Type (u + 1))}
+theorem phConeLeg_naturality {F F' : Sheaf (CategoryTheory.SimplicialOver.totalTopology J A.left) (Type (u + 1))}
     (k : F ⟶ F') (n : SimplexCategory) :
     (phLowerPushforward A J).map k ≫ phConeLeg A J F' n =
       phConeLeg A J F n ≫ (componentPushforward (etaleSituation A) _ _ (etaleAugmentation A) n).map
@@ -570,7 +572,7 @@ def phComparisonSquareRestrictionIso :
       refine Eq.trans ?_ (Category.assoc _ _ _).symm
       refine Eq.trans ?_ (congrArg (((phConeIsLimit J F).conePointUniqueUpToIso
         (limit.isLimit _)).hom ≫ ·)
-          (limMap_π ((SimplicialSiteSituation.Augmentation.cosimplicialPushforward
+          (limMap_π ((cosimplicialPushforward
             (etaleSituation A) _ _ (etaleAugmentation A)).flip.map
               ((phComparisonMorphism A J).pushforward.map k)) n)).symm
       refine Eq.trans ?_ (Category.assoc _ _ _)
@@ -581,11 +583,11 @@ variable (A) in
 /-- **The square of Tag 0DHJ on direct images**, for a topology on algebraic spaces whose
 localizations receive the spaces-étale sites continuously: `h_{-1, *} ∘ a_{*} ≅ a_* ∘ h_*`. -/
 def phComparisonSquarePushforwardIso :
-    (SimplicialOver.augmentationMorphismOfTopoi J A.left A.hom).pushforward ⋙
+    (CategoryTheory.SimplicialOver.augmentationMorphismOfTopoi J A.left A.hom).pushforward ⋙
         (spacesEtaleComparisonMorphism J A.right).pushforward ≅
       (phComparisonMorphism A J).pushforward ⋙ (etaleAugmentationMorphism A).pushforward :=
   Functor.isoWhiskerRight
-      (eqToIso (SimplicialOver.augmentationMorphismOfTopoi_pushforward J A.left A.hom)) _ ≪≫
+      (eqToIso (CategoryTheory.SimplicialOver.augmentationMorphismOfTopoi_pushforward J A.left A.hom)) _ ≪≫
     phComparisonSquareRestrictionIso A J
 
 variable (A) in
@@ -594,10 +596,10 @@ variable (A) in
 def phComparisonSquareInverseImageIso :
     (etaleAugmentationMorphism A).inverseImage ⋙ (phComparisonMorphism A J).inverseImage ≅
       (spacesEtaleComparisonMorphism J A.right).inverseImage ⋙
-        (SimplicialOver.augmentationMorphismOfTopoi J A.left A.hom).inverseImage :=
+        (CategoryTheory.SimplicialOver.augmentationMorphismOfTopoi J A.left A.hom).inverseImage :=
   (conjugateIsoEquiv
     ((spacesEtaleComparisonMorphism J A.right).adj.comp
-      (SimplicialOver.augmentationMorphismOfTopoi J A.left A.hom).adj)
+      (CategoryTheory.SimplicialOver.augmentationMorphismOfTopoi J A.left A.hom).adj)
     ((etaleAugmentationMorphism A).adj.comp (phComparisonMorphism A J).adj)).symm
       (phComparisonSquarePushforwardIso A J)
 
@@ -606,10 +608,11 @@ end Square
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.BigPHSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 open Space
 
-variable {S : Scheme.{u}} (P : BigPHSpaceSite S) (A : SimplicialObject.Augmented P.Spaces)
+variable {S : AlgebraicGeometry.Scheme.{u}} (P : BigPHSpaceSite S) (A : SimplicialObject.Augmented P.Spaces)
 
 /-- **Tag 0DHJ, on direct images.** Let `a : U → X` be an augmented simplicial algebraic space
 over `S`. The diagram of topoi
@@ -621,7 +624,7 @@ Sh((Spaces/X)_ph)        --h₋₁--> Sh(X_étale)
 commutes: the direct image of `h₋₁ ∘ a_ph` is that of `a ∘ h`. -/
 @[stacks 0DHJ "the commutative diagram of topoi, on direct images"]
 def phEtaleComparisonSquarePushforwardIso :
-    (SimplicialOver.augmentationMorphismOfTopoi P.topology A.left A.hom).pushforward ⋙
+    (CategoryTheory.SimplicialOver.augmentationMorphismOfTopoi P.topology A.left A.hom).pushforward ⋙
         (spacesEtaleComparisonMorphism P.topology A.right).pushforward ≅
       (phComparisonMorphism A P.topology).pushforward ⋙ (etaleAugmentationMorphism A).pushforward :=
   phComparisonSquarePushforwardIso A P.topology
@@ -631,7 +634,8 @@ def phEtaleComparisonSquarePushforwardIso :
 def phEtaleComparisonSquareInverseImageIso :
     (etaleAugmentationMorphism A).inverseImage ⋙ (phComparisonMorphism A P.topology).inverseImage ≅
       (spacesEtaleComparisonMorphism P.topology A.right).inverseImage ⋙
-        (SimplicialOver.augmentationMorphismOfTopoi P.topology A.left A.hom).inverseImage :=
+        (CategoryTheory.SimplicialOver.augmentationMorphismOfTopoi P.topology A.left A.hom).inverseImage :=
   phComparisonSquareInverseImageIso A P.topology
 
 end AlgebraicGeometry.BigPHSpaceSite
+end Stacks

@@ -33,6 +33,7 @@ horizontal, which is the horizontality of the stratification of the crystal
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -44,12 +45,12 @@ attribute [local instance high]
 
 universe u v w
 
-open CategoryTheory Simplicial
-open scoped TensorProduct Pointwise
+open _root_.CategoryTheory Simplicial
+open scoped _root_.TensorProduct Pointwise
 
 namespace Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 /-- **A semilinear map out of a completed base change is determined by the image of the
 module.**  Let `g` be an additive map from `(D' ⊗_D M)^∧` into a `p`-adic completion over `R`
@@ -57,29 +58,29 @@ which is semilinear over a ring map `f : D' → R` and kills every `1 ⊗ m`.  T
 theorem eq_zero_of_baseChangeInclusion (p : ℕ) {D : Type*} [CommRing D] {D' : Type*}
     [CommRing D'] [Algebra D D'] {M : Type*} [AddCommGroup M] [Module D M] {R : Type*}
     [CommRing R] (f : D' →+* R) {N : Type*} [AddCommGroup N] [Module R N]
-    (g : CompletedConnection.baseChangeCarrier p D D' M →+ AdicCompletion (pAdicIdeal (A := R) p) N)
+    (g : CompletedConnection.baseChangeCarrier p D D' M →+ AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) N)
     (hg : ∀ (c : D') (x : CompletedConnection.baseChangeCarrier p D D' M), g (c • x) = f c • g x)
     (h0 : ∀ m : M, g (CompletedConnection.baseChangeInclusion p D D' M m) = 0)
     (x : CompletedConnection.baseChangeCarrier p D D' M) : g x = 0 := by
-  have hof : ∀ t : D' ⊗[D] M, g (AdicCompletion.of (pAdicIdeal (A := D') p) (D' ⊗[D] M) t) = 0 := by
+  have hof : ∀ t : D' ⊗[D] M, g (AdicCompletion.of (DividedPowers.pAdicIdeal (A := D') p) (D' ⊗[D] M) t) = 0 := by
     intro t
     induction t using TensorProduct.inductionOn with
     | tmul c m => rw [CompletedConnection.of_tmul_eq_smul_inclusion, hg, h0, smul_zero]
     | add a b ha hb => rw [map_add, map_add, ha, hb, add_zero]
   refine AdicCompletion.ext fun k => ?_
   obtain ⟨t, ht⟩ := Submodule.mkQ_surjective
-    ((pAdicIdeal (A := D') p) ^ k • (⊤ : Submodule D' (D' ⊗[D] M))) (x.val k)
-  have hmem : x - AdicCompletion.of (pAdicIdeal (A := D') p) (D' ⊗[D] M) t ∈
-      (pAdicIdeal (A := D') p) ^ k •
+    ((DividedPowers.pAdicIdeal (A := D') p) ^ k • (⊤ : Submodule D' (D' ⊗[D] M))) (x.val k)
+  have hmem : x - AdicCompletion.of (DividedPowers.pAdicIdeal (A := D') p) (D' ⊗[D] M) t ∈
+      (DividedPowers.pAdicIdeal (A := D') p) ^ k •
         (⊤ : Submodule D' (CompletedConnection.baseChangeCarrier p D D' M)) := by
     rw [AdicCompletion.pow_smul_top_eq_ker_eval (CompletedConnection.pAdicIdeal_fg p D'),
       LinearMap.mem_ker, map_sub, sub_eq_zero]
     exact ht.symm
-  have hmem' : x - AdicCompletion.of (pAdicIdeal (A := D') p) (D' ⊗[D] M) t ∈
+  have hmem' : x - AdicCompletion.of (DividedPowers.pAdicIdeal (A := D') p) (D' ⊗[D] M) t ∈
       ((p : D') ^ k) • (⊤ : Submodule D' (CompletedConnection.baseChangeCarrier p D D' M)) := by
     rwa [← Submodule.ideal_span_singleton_smul, ← Ideal.span_singleton_pow]
   obtain ⟨z, -, hz⟩ := (Submodule.mem_smul_pointwise_iff_exists _ _ _).mp hmem'
-  have hx : x = AdicCompletion.of (pAdicIdeal (A := D') p) (D' ⊗[D] M) t +
+  have hx : x = AdicCompletion.of (DividedPowers.pAdicIdeal (A := D') p) (D' ⊗[D] M) t +
       ((p : D') ^ k) • z := by
     rw [hz]
     abel
@@ -127,7 +128,7 @@ variable {A : Type u} [CommRing A] {E : CosimplicialDPAlgebra.{u, v} A} {p : ℕ
       (V.carrier 0) ≃ₗ[E.completedRing p b] V.carrier b)
   (hbeta : ∀ (b : ℕ) (x : E.completedRing p b) (m : V.carrier 0),
     letI := E.coprojectionAlgebra p b
-    beta b (AdicCompletion.of (pAdicIdeal (A := E.completedRing p b) p)
+    beta b (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.completedRing p b) p)
         (E.completedRing p b ⊗[E.completedRing p 0] V.carrier 0) (x ⊗ₜ[E.completedRing p 0] m)) =
       x • V.map (CosimplicialDPAlgebra.coprojection b) m)
 
@@ -248,3 +249,4 @@ end CosimplicialCompletedModule
 end Crystalline
 
 end
+end Stacks

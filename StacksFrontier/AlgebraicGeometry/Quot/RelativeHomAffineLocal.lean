@@ -33,15 +33,17 @@ representability étale locally on the base … hence we may assume that `B` is 
 * [Stacks Project, Tag 08JW](https://stacks.math.columbia.edu/tag/08JW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.HomSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (s : HomSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (s : HomSituation B S hS)
 
 /-- **The relative Hom functor does not depend on the coherence datum.**  Only the two functor
 laws of `AlgebraicGeometry.Space.HomSituation.homFunctor` use the datum, and they are
@@ -67,11 +69,11 @@ The restriction of `Hom(F, G)` to the test schemes over `Z` is the Hom functor o
 `AlgebraicGeometry.Space.isAffineFinitePresentationAlgebraicSpaceOver_of_affineLocal` applies. -/
 theorem isAffineFinitePresentationAlgebraicSpaceOverBase_of_baseChange
     (hc : ModulePushforwardCoherence B S hS)
-    (h : ∀ (Z : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+    (h : ∀ (Z : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
       ∀ p : (schemeSpaceFunctor B S hS).obj Z ⟶ s.base,
         ∃ (W : BigFppfOver B S hS) (w : W ⟶ Z),
           _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map w) ∧
-            LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map w) ∧
+            AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map w) ∧
               Nonempty (spacePointsOver ((schemeSpaceFunctor B S hS).map w) ⋙
                   uliftFunctor.{u + 1, u} ≅
                 (s.baseChangedSituation p).homFunctor (modulePushforwardCoherence B S hS))) :
@@ -84,3 +86,4 @@ theorem isAffineFinitePresentationAlgebraicSpaceOverBase_of_baseChange
 end AlgebraicGeometry.Space.HomSituation
 
 end
+end Stacks

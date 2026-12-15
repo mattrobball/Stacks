@@ -32,6 +32,7 @@ With `S` made an `R`-algebra through `φ`, the map `s ⊗ₜ m ↦ s • ψ m` i
 * [Stacks Project, Section 0FJ9](https://stacks.math.columbia.edu/tag/0FJ9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped TensorProduct
@@ -117,3 +118,4 @@ theorem rankIdempotent_eq_of_semilinearEquiv [Module.Finite S N] [Module.Project
 end ProjectiveDeterminant
 
 end
+end Stacks

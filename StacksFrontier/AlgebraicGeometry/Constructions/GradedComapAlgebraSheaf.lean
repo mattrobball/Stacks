@@ -464,7 +464,7 @@ theorem isLocallySurjective_pullbackHom
     CategoryTheory.Sheaf.IsLocallySurjective (pullbackHom g 𝓐 𝓒 D hA hC).right := by
   refine ⟨fun {W} s => ?_⟩
   refine (Opens.grothendieckTopology (Z : TopCat)).superset_covering
-      ((Sieve.generate_le_iff _ _).2 ?_) (generate_affineOpensPresieve_mem Z W)
+      ((Sieve.generate_le_iff _ _).2 ?_) (AlgebraicGeometry.generate_affineOpensPresieve_mem Z W)
   intro V i hV
   exact surjective_pullbackHom_right_app_of_isAffineOpen g 𝓐 𝓒 D hA hC hhom hV
     (ConcreteCategory.hom ((gradedAlgebraSheaf Z 𝓒 hC).right.obj.map i.op) s)

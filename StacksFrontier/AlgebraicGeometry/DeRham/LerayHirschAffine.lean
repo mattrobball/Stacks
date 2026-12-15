@@ -55,23 +55,23 @@ universe u
 namespace AlgebraicGeometry.Scheme.Hom
 
 /-- The pullback of de Rham cohomology only depends on the top map of the square. -/
-theorem deRhamCohomologyPullback_congr {X X' S S' : Scheme.{u}} {f₁ f₂ : X' ⟶ X} (e : f₁ = f₂)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback_congr {X X' S S' : Scheme.{u}} {f₁ f₂ : X' ⟶ X} (e : f₁ = f₂)
     (p : X ⟶ S) (p' : X' ⟶ S') (g : S' ⟶ S) (h₁ : f₁ ≫ p = p' ≫ g) (h₂ : f₂ ≫ p = p' ≫ g)
     (i : ℤ) :
-    deRhamCohomologyPullback f₁ p p' g h₁ i = deRhamCohomologyPullback f₂ p p' g h₂ i := by
+    Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback f₁ p p' g h₁ i = Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback f₂ p p' g h₂ i := by
   subst e
   rfl
 
 /-- The cup product computed by Čech cocycles is the cup product of Section 0FKU, moved to the
 degree `k = i + j`. -/
-theorem deRhamCup_eq_eqToHom {X S : Scheme.{u}} (p : X ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCup_eq_eqToHom {X S : Scheme.{u}} (p : X ⟶ S)
     [IsAffineHom (pullback.diagonal (terminal.from X))] (i j k : ℤ) (h : i + j = k)
-    (x : deRhamCohomologyBaseModule p i) (y : deRhamCohomologyBaseModule p j) :
-    deRhamCup p i j k h x y = (eqToHom (congrArg (SheafOfModules.deRhamCohomology
-      (deRhamAlgebras p) (SheafOfModules.deRhamDifferential (deRhamAlgebras p))) h)).hom
-        (SheafOfModules.deRhamCohomologyCup _ _ i j x y) := by
+    (x : Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCohomologyBaseModule p i) (y : Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCohomologyBaseModule p j) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCup p i j k h x y = (eqToHom (congrArg (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology
+      (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p) (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p))) h)).hom
+        (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup _ _ i j x y) := by
   subst h
-  exact deRhamCup_eq_deRhamCohomologyCup p i j x y
+  exact Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCup_eq_deRhamCohomologyCup p i j x y
 
 end AlgebraicGeometry.Scheme.Hom
 
@@ -80,7 +80,7 @@ namespace AlgebraicGeometry.DeRhamLerayHirsch
 variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
 
 /-- The fibre square over `y`, composed with `g`. -/
-theorem fiberι_comp_comp (y : Y) :
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch.fiberι_comp_comp (y : Y) :
     f.fiberι y ≫ (f ≫ g) = f.fiberToSpecResidueField y ≫ (Y.fromSpecResidueField y ≫ g) :=
   pullback.condition_assoc g
 
@@ -88,39 +88,39 @@ theorem fiberι_comp_comp (y : Y) :
 the fibre over `y`**: the pullback of de Rham cohomology ([Stacks, Tag 0FL6]) along the square
 `(X_y ⟶ X, Spec κ(y) ⟶ S)`, in the module realization of de Rham cohomology through the
 comparison of the two realizations ([Stacks, Tag 01F1]). -/
-def fibreClassOverS (y : Y) (m : ℤ) (ξ : SheafOfModules.deRhamCohomology
-    (Scheme.Hom.deRhamAlgebras (f ≫ g))
-    (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g))) m) :
-    ↥(fibreDeRhamModule f y m) :=
-  (SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology _ _ m).hom.hom
-    ((Scheme.Hom.deRhamCohomologyPullback (f.fiberι y) (f ≫ g) (f.fiberToSpecResidueField y)
-      (Y.fromSpecResidueField y ≫ g) (fiberι_comp_comp f g y) m).hom
-      ((SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-        (Scheme.Hom.deRhamAlgebras (f ≫ g))
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g))) m).inv.hom ξ))
+def _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch.fibreClassOverS (y : Y) (m : ℤ) (ξ : Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology
+    (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+    (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) m) :
+    ↥(Stacks.AlgebraicGeometry.DeRhamLerayHirsch.fibreDeRhamModule f y m) :=
+  (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology _ _ m).hom.hom
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback (f.fiberι y) (f ≫ g) (f.fiberToSpecResidueField y)
+      (Y.fromSpecResidueField y ≫ g) (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.fiberι_comp_comp f g y) m).hom
+      ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+        (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) m).inv.hom ξ))
 
 /-- The image of a class of `H^m_{dR}(X/S)` in `H^m_{dR}(X/Y)`, in the abelian realization: the
 pullback along the square `(𝟙 X, g)`. -/
-def relativeClass (m : ℤ) (ξ : Scheme.Hom.deRhamCohomologyBaseModule (f ≫ g) m) :
-    ToType (Scheme.Hom.deRhamCohomology f m) :=
-  (Scheme.Hom.deRhamCohomologyPullback (𝟙 X) (f ≫ g) f g (Category.id_comp _) m).hom
-    ((SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-      (Scheme.Hom.deRhamAlgebras (f ≫ g))
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g))) m).inv.hom ξ)
+def _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch.relativeClass (m : ℤ) (ξ : Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCohomologyBaseModule (f ≫ g) m) :
+    ToType (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCohomology f m) :=
+  (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback (𝟙 X) (f ≫ g) f g (Category.id_comp _) m).hom
+    ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
+      (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) m).inv.hom ξ)
 
 /-- The image in the fibre of the image in `H_{dR}(X/Y)` is the image in the fibre. -/
-theorem fibreDeRhamClass_relativeClass (y : Y) (m : ℤ)
-    (ξ : Scheme.Hom.deRhamCohomologyBaseModule (f ≫ g) m) :
-    fibreDeRhamClass f y m (relativeClass f g m ξ) = fibreClassOverS f g y m ξ := by
-  have h := (Scheme.Hom.deRhamCohomologyPullback_comp (f.fiberι y) (𝟙 X) (f ≫ g) f
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch.fibreDeRhamClass_relativeClass (y : Y) (m : ℤ)
+    (ξ : Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCohomologyBaseModule (f ≫ g) m) :
+    Stacks.AlgebraicGeometry.DeRhamLerayHirsch.fibreDeRhamClass f y m (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.relativeClass f g m ξ) = Stacks.AlgebraicGeometry.DeRhamLerayHirsch.fibreClassOverS f g y m ξ := by
+  have h := (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback_comp (f.fiberι y) (𝟙 X) (f ≫ g) f
     (f.fiberToSpecResidueField y) g (Y.fromSpecResidueField y) (Category.id_comp _)
-    pullback.condition (by simpa only [Category.comp_id] using fiberι_comp_comp f g y) m).trans
-    (Scheme.Hom.deRhamCohomologyPullback_congr (Category.comp_id _) _ _ _ _
-      (fiberι_comp_comp f g y) m)
-  exact congrArg (SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology _ _ m).hom.hom
-    (congrArg (fun φ => φ.hom ((SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-      (Scheme.Hom.deRhamAlgebras (f ≫ g))
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g))) m).inv.hom ξ)) h)
+    pullback.condition (by simpa only [Category.comp_id] using Stacks.AlgebraicGeometry.DeRhamLerayHirsch.fiberι_comp_comp f g y) m).trans
+    (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback_congr (Category.comp_id _) _ _ _ _
+      (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.fiberι_comp_comp f g y) m)
+  exact congrArg (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology _ _ m).hom.hom
+    (congrArg (fun φ => φ.hom ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
+      (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) m).inv.hom ξ)) h)
 
 end AlgebraicGeometry.DeRhamLerayHirsch
 
@@ -138,7 +138,7 @@ end Stacks.KatzOda.Cech
 namespace CategoryTheory
 
 /-- A morphism of modules on a linear combination. -/
-theorem ModuleCat.hom_sum_smul {R : Type*} [Ring R] {M N : ModuleCat.{u} R} (φ : M ⟶ N)
+theorem _root_.Stacks.CategoryTheory.ModuleCat.hom_sum_smul {R : Type*} [Ring R] {M N : ModuleCat.{u} R} (φ : M ⟶ N)
     {J : Type*} [Fintype J] (v : J → R) (z : J → M) :
     φ.hom (∑ j, v j • z j) = ∑ j, v j • φ.hom (z j) := by
   simp only [map_sum, map_smul]
@@ -154,77 +154,77 @@ variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) [IsAffine Y] [IsAffine
   {ι : Type u} [Fintype ι] [DecidableEq ι] (U : ι → X.Opens)
   (haff : ∀ {m : ℕ} (t : Fin (m + 1) → ι), IsAffineOpen (inter U t)) (hU : ⊤ = ⨆ i, U i)
   {r : ℕ} (n : Fin r → ℕ)
-  (x : ∀ i : ULift.{u} (Fin r), TotX U (f ≫ g).sectionsDeRhamComplex (n i.down))
-  (hx : ∀ i, totDTo U (f ≫ g).sectionsDeRhamComplex (n i.down) (n i.down + 1) rfl (x i) = 0)
+  (x : ∀ i : ULift.{u} (Fin r), TotX U (Stacks.AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g)) (n i.down))
+  (hx : ∀ i, totDTo U (Stacks.AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g)) (n i.down) (n i.down + 1) rfl (x i) = 0)
 
 /-- The images in `H_{dR}(X/Y)` of the classes `ξ_i` of the cocycles `x_i`. -/
-abbrev relativeClasses (j : Fin r) : ToType (Scheme.Hom.deRhamCohomology f (n j : ℤ)) :=
-  DeRhamLerayHirsch.relativeClass f g (n j)
-    (cechDeRhamClass f g U hU (fun i : ULift.{u} (Fin r) => n i.down) x hx ⟨j⟩)
+abbrev _root_.Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.relativeClasses (j : Fin r) : ToType (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCohomology f (n j : ℤ)) :=
+  Stacks.AlgebraicGeometry.DeRhamLerayHirsch.relativeClass f g (n j)
+    (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.cechDeRhamClass f g U hU (fun i : ULift.{u} (Fin r) => n i.down) x hx ⟨j⟩)
 
 include hx in
 /-- **The class of `x̄_i` in `H^{n_i}_{dR}(X/Y)` is the image of `ξ_i`.** -/
-theorem classMap_unitClass (q : ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.classMap_unitClass (q : ℤ)
     (i : {i : ULift.{u} (Fin r) // ((fun i : ULift.{u} (Fin r) => n i.down) i : ℤ) = q}) :
-    (classMap f U hU q).hom (Stacks.KatzOda.Cech.unitClass (chartData f g U haff)
-        (formsDataTotal f g U haff) (fun i : ULift.{u} (Fin r) => n i.down) x hx
-        (formsDataRel f g U haff) q i) =
-      (SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology _ _ q).hom.hom
-        (DeRhamLerayHirsch.castClass f n (relativeClasses f g U hU n x hx) q
+    (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.classMap f U hU q).hom (Stacks.KatzOda.Cech.unitClass (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.chartData f g U haff)
+        (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsDataTotal f g U haff) (fun i : ULift.{u} (Fin r) => n i.down) x hx
+        (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsDataRel f g U haff) q i) =
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology _ _ q).hom.hom
+        (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.castClass f n (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.relativeClasses f g U hU n x hx) q
             ⟨i.val.down, i.property⟩) := by
   obtain ⟨⟨i⟩, rfl⟩ := i
-  have hpx : ((cechTot U f.sectionsDeRhamComplex).d (n i) (n i + 1)).hom
-      ((Stacks.KatzOda.Cech.projHom (chartData f g U haff) (formsDataTotal f g U haff)
-        (formsDataRel f g U haff)).totAddHom (n i) (x ⟨i⟩)) = 0 := by
+  have hpx : ((cechTot U (Stacks.AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex f)).d (n i) (n i + 1)).hom
+      ((Stacks.KatzOda.Cech.projHom (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.chartData f g U haff) (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsDataTotal f g U haff)
+        (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsDataRel f g U haff)).totAddHom (n i) (x ⟨i⟩)) = 0 := by
     rw [cechTot_d_apply' U _ rfl]
-    have h0 := Stacks.KatzOda.Cech.totDTo_xbar (chartData f g U haff) (formsDataTotal f g U haff)
-      (fun i : ULift.{u} (Fin r) => n i.down) x hx (formsDataRel f g U haff) ⟨i⟩
+    have h0 := Stacks.KatzOda.Cech.totDTo_xbar (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.chartData f g U haff) (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsDataTotal f g U haff)
+      (fun i : ULift.{u} (Fin r) => n i.down) x hx (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsDataRel f g U haff) ⟨i⟩
     simp only [Stacks.KatzOda.Cech.xbar] at h0
     convert h0 using 3
-  refine Eq.trans ?_ (classMap_projHom f g U hU haff (n i) (x ⟨i⟩)
-    (d_x f g U (fun i : ULift.{u} (Fin r) => n i.down) x hx ⟨i⟩) hpx)
-  refine congrArg (classMap f U hU (n i)).hom (ConcreteCategory.congr_hom
+  refine Eq.trans ?_ (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.classMap_projHom f g U hU haff (n i) (x ⟨i⟩)
+    (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.d_x f g U (fun i : ULift.{u} (Fin r) => n i.down) x hx ⟨i⟩) hpx)
+  refine congrArg (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.classMap f U hU (n i)).hom (ConcreteCategory.congr_hom
     (Stacks.Cech.Hypercohomology.cocycleClass_congr _ (congrArg toMor ?_) _ _) 1)
-  have h1 := Stacks.KatzOda.Cech.unitMap_single (chartData f g U haff) (formsDataTotal f g U haff)
-    (fun i : ULift.{u} (Fin r) => n i.down) x (formsDataRel f g U haff) _ ⟨⟨i⟩, rfl⟩
+  have h1 := Stacks.KatzOda.Cech.unitMap_single (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.chartData f g U haff) (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsDataTotal f g U haff)
+    (fun i : ULift.{u} (Fin r) => n i.down) x (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsDataRel f g U haff) _ ⟨⟨i⟩, rfl⟩
   simp only [Stacks.KatzOda.Cech.xbar, Stacks.KatzOda.Cech.reTot_self] at h1
   convert h1 using 3
 
 include hx in
 /-- **The classes of the `x̄_i` form a basis of `H^*(Tot(Č(U, Ω^•_{X/Y})))` over `A`**, when the
 images of the `ξ_i` in the fibres form bases ([Stacks, Tag 0FMP] over the affine `Y`). -/
-theorem bijective_sum_smul_unitClass [IsProper f]
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.bijective_sum_smul_unitClass [IsProper f]
     [IsAffineHom (pullback.diagonal (terminal.from X))] (hUaff : ∀ i, IsAffineOpen (U i))
-    (hb : DeRhamLerayHirsch.HasFibrewiseDeRhamBasis f n (relativeClasses f g U hU n x hx))
+    (hb : Stacks.AlgebraicGeometry.DeRhamLerayHirsch.HasFibrewiseDeRhamBasis f n (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.relativeClasses f g U hU n x hx))
     (q : ℤ) :
     Function.Bijective (fun v : {i : ULift.{u} (Fin r) // ((n i.down : ℕ) : ℤ) = q} → Γ(Y, ⊤) =>
-      ∑ i, v i • Stacks.KatzOda.Cech.unitClass (chartData f g U haff)
-        (formsDataTotal f g U haff) (fun i : ULift.{u} (Fin r) => n i.down) x hx
-        (formsDataRel f g U haff) q i) := by
-  have := DeRhamLerayHirsch.isIso_deRhamClassSumMorphism f n _ hb
-  refine (Function.Bijective.of_comp_iff' (bijective_classMap f U hU hUaff q) _).1 ?_
+      ∑ i, v i • Stacks.KatzOda.Cech.unitClass (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.chartData f g U haff)
+        (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsDataTotal f g U haff) (fun i : ULift.{u} (Fin r) => n i.down) x hx
+        (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.formsDataRel f g U haff) q i) := by
+  have := Stacks.AlgebraicGeometry.DeRhamLerayHirsch.isIso_deRhamClassSumMorphism f n _ hb
+  refine (Function.Bijective.of_comp_iff' (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.bijective_classMap f U hU hUaff q) _).1 ?_
   let e : {i : ULift.{u} (Fin r) // ((n i.down : ℕ) : ℤ) = q} ≃
       {j : Fin r // ((n j : ℕ) : ℤ) = q} :=
     ⟨fun i => ⟨i.val.down, i.property⟩, fun j => ⟨⟨j.val⟩, j.property⟩, fun _ => rfl, fun _ => rfl⟩
   refine Eq.subst (motive := Function.Bijective) ?_
-    ((DeRhamLerayHirsch.bijective_sum_smul_deRhamClass f n (relativeClasses f g U hU n x hx)
+    ((Stacks.AlgebraicGeometry.DeRhamLerayHirsch.bijective_sum_smul_deRhamClass f n (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.relativeClasses f g U hU n x hx)
       q).comp (e.arrowCongr (Equiv.refl Γ(Y, ⊤))).bijective)
   funext v
-  refine Eq.symm ((CategoryTheory.ModuleCat.hom_sum_smul (classMap f U hU q) v _).trans ?_)
+  refine Eq.symm ((Stacks.CategoryTheory.ModuleCat.hom_sum_smul (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.classMap f U hU q) v _).trans ?_)
   refine Fintype.sum_equiv e _ _ fun i => ?_
-  exact congrArg (fun z : Scheme.Hom.deRhamCohomologyBaseModule f q =>
+  exact congrArg (fun z : Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCohomologyBaseModule f q =>
     @id (Y.sheaf.obj.obj (Opposite.op ⊤)) (v i) • z)
-    (classMap_unitClass f g U haff hU n x hx q i)
+    (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.classMap_unitClass f g U haff hU n x hx q i)
 
 include hx in
 /-- **The graded piece of `x̃` is a quasi-isomorphism** under the hypotheses of
 [Stacks, Tag 0FUM]. -/
-theorem quasiIso_unitHomScheme_of_hasFibrewiseDeRhamBasis [IsProper f]
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.quasiIso_unitHomScheme_of_hasFibrewiseDeRhamBasis [IsProper f]
     [IsAffineHom (pullback.diagonal (terminal.from X))] (hUaff : ∀ i, IsAffineOpen (U i))
-    (hb : DeRhamLerayHirsch.HasFibrewiseDeRhamBasis f n (relativeClasses f g U hU n x hx)) :
-    QuasiIso (unitHomScheme f g U haff (fun i : ULift.{u} (Fin r) => n i.down) x hx) :=
+    (hb : Stacks.AlgebraicGeometry.DeRhamLerayHirsch.HasFibrewiseDeRhamBasis f n (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.relativeClasses f g U hU n x hx)) :
+    QuasiIso (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.unitHomScheme f g U haff (fun i : ULift.{u} (Fin r) => n i.down) x hx) :=
   Stacks.KatzOda.Cech.quasiIso_unitHom_of_bijective _ _ _ x hx _
-    (bijective_sum_smul_unitClass f g U haff hU n x hx hUaff hb)
+    (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.bijective_sum_smul_unitClass f g U haff hU n x hx hUaff hb)
 
 end AlgebraicGeometry.DeRhamKatzOdaCech
 
@@ -237,23 +237,23 @@ variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
 
 /-- Every de Rham class of degree `k` is the image under `classMap` of the class of a Čech
 cocycle, for a cover by affine opens. -/
-theorem exists_cocycle_classMap_eq (p : X ⟶ S) {ι : Type u} (U : ι → X.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch.exists_cocycle_classMap_eq (p : X ⟶ S) {ι : Type u} (U : ι → X.Opens)
     (hU : ⊤ = ⨆ i, U i) [IsAffineHom (pullback.diagonal (terminal.from X))]
     (hUaff : ∀ i, IsAffineOpen (U i)) (k : ℕ)
-    (ξ : SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras p)
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p)) (k : ℤ)) :
-    ∃ (z : TotX U p.sectionsDeRhamComplex k)
-      (hz : ((cechTot U p.sectionsDeRhamComplex).d k (k + 1)).hom z = 0),
-      (classMap p U hU k).hom ((cocycleClass k (toMor z) (toMor_comp_d_eq_zero _ hz)).hom 1) =
+    (ξ : Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) (k : ℤ)) :
+    ∃ (z : TotX U (Stacks.AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p) k)
+      (hz : ((cechTot U (Stacks.AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p)).d k (k + 1)).hom z = 0),
+      (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.classMap p U hU k).hom ((cocycleClass k (toMor z) (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.toMor_comp_d_eq_zero _ hz)).hom 1) =
         ξ := by
-  obtain ⟨c, hc⟩ := (bijective_classMap p U hU hUaff _).2 ξ
-  obtain ⟨z, hz, rfl⟩ := exists_cocycleClass_eq _ c
+  obtain ⟨c, hc⟩ := (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.bijective_classMap p U hU hUaff _).2 ξ
+  obtain ⟨z, hz, rfl⟩ := Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.exists_cocycleClass_eq _ c
   exact ⟨z, hz, hc⟩
 
 /-- A quasi-compact scheme is covered by finitely many affine opens, indexed by `ULift (Fin m)`. -/
-theorem exists_ulift_affineOpens_cover (X : Scheme.{u}) [CompactSpace X] :
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch.exists_ulift_affineOpens_cover (X : Scheme.{u}) [CompactSpace X] :
     ∃ (m : ℕ) (U : ULift.{u} (Fin m) → X.Opens), (⊤ = ⨆ i, U i) ∧ ∀ i, IsAffineOpen (U i) := by
-  obtain ⟨m, A, -, hA⟩ := exists_finite_affineOpens_cover_of_isCompact (Set.univ : Set X)
+  obtain ⟨m, A, -, hA⟩ := Stacks.AlgebraicGeometry.exists_finite_affineOpens_cover_of_isCompact (Set.univ : Set X)
     isCompact_univ ⊤ (by simp)
   refine ⟨m, fun i => (A i.down).val, le_antisymm (fun p _ => ?_) le_top,
       fun i => (A i.down).property⟩
@@ -273,61 +273,61 @@ bijective. -/
 S affine, and classes xi_i in H^{n_i}_dR(X/S) (n_i >= 0) whose images in H^*_dR(X_y/kappa(y)) \
 form a kappa(y)-basis at every point y of Y, the map (+)_i H^*_dR(Y/S) -> H^*_dR(X/S), \
 (a_i) |-> sum xi_i cup f^*a_i, is an isomorphism, i.e. bijective in every degree N"]
-theorem bijective_sum_deRhamCup_pullback [Smooth f] [IsProper f] [IsAffine Y] [IsAffine S]
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch.bijective_sum_deRhamCup_pullback [Smooth f] [IsProper f] [IsAffine Y] [IsAffine S]
     {r : ℕ} (n : Fin r → ℕ)
-    (ξ : ∀ i, SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras (f ≫ g))
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ))
+    (ξ : ∀ i, Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ))
     (hb : ∀ y : Y, ∃ b : Module.Basis (Fin r) (Y.residueField y)
-        (DirectSum ℤ fun m : ℤ => ↥(fibreDeRhamModule f y m)),
-      ∀ i, b i = DirectSum.lof (Y.residueField y) ℤ (fun m : ℤ => ↥(fibreDeRhamModule f y m))
-        (n i : ℤ) (fibreClassOverS f g y (n i : ℤ) (ξ i)))
+        (DirectSum ℤ fun m : ℤ => ↥(Stacks.AlgebraicGeometry.DeRhamLerayHirsch.fibreDeRhamModule f y m)),
+      ∀ i, b i = DirectSum.lof (Y.residueField y) ℤ (fun m : ℤ => ↥(Stacks.AlgebraicGeometry.DeRhamLerayHirsch.fibreDeRhamModule f y m))
+        (n i : ℤ) (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.fibreClassOverS f g y (n i : ℤ) (ξ i)))
     (N : ℤ) :
-    Function.Bijective (fun a : ∀ i, SheafOfModules.deRhamCohomology
-        (Scheme.Hom.deRhamAlgebras g)
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras g)) (N - n i) =>
-      ∑ i, (eqToHom (congrArg (SheafOfModules.deRhamCohomology
-          (Scheme.Hom.deRhamAlgebras (f ≫ g))
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g))))
+    Function.Bijective (fun a : ∀ i, Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)
+        (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) (N - n i) =>
+      ∑ i, (eqToHom (congrArg (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology
+          (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+          (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))))
           (add_sub_cancel (n i : ℤ) N))).hom
-        (SheafOfModules.deRhamCohomologyCup _ _ (n i) (N - n i) (ξ i)
-          (deRhamPullbackModule f g (N - n i) (a i)))) := by
+        (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup _ _ (n i) (N - n i) (ξ i)
+          (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.deRhamPullbackModule f g (N - n i) (a i)))) := by
   have : CompactSpace X := (quasiCompact_iff_compactSpace f).mp inferInstance
   have : IsSeparated (terminal.from X) := by
     simpa using (inferInstance : IsSeparated (f ≫ terminal.from Y))
   have : IsAffineHom (pullback.diagonal (terminal.from X)) := inferInstance
-  obtain ⟨m, U, hU, hUaff⟩ := exists_ulift_affineOpens_cover X
+  obtain ⟨m, U, hU, hUaff⟩ := Stacks.AlgebraicGeometry.DeRhamLerayHirsch.exists_ulift_affineOpens_cover X
   have haff : ∀ {k : ℕ} (t : Fin (k + 1) → ULift.{u} (Fin m)), IsAffineOpen (inter U t) :=
     fun t => by
       rw [inter_eq_iInf]
       exact IsAffineOpen.iInf fun a => hUaff (t a)
   choose x hxd hxξ using fun i : ULift.{u} (Fin r) =>
-    exists_cocycle_classMap_eq (f ≫ g) U hU hUaff (n i.down) (ξ i.down)
-  have hx : ∀ i, totDTo U (f ≫ g).sectionsDeRhamComplex (n i.down) (n i.down + 1) rfl (x i) = 0 :=
+    Stacks.AlgebraicGeometry.DeRhamLerayHirsch.exists_cocycle_classMap_eq (f ≫ g) U hU hUaff (n i.down) (ξ i.down)
+  have hx : ∀ i, totDTo U (Stacks.AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g)) (n i.down) (n i.down + 1) rfl (x i) = 0 :=
     fun i => (cechTot_d_apply' U _ rfl (x i)).symm.trans (hxd i)
-  have hcl : ∀ i, cechDeRhamClass f g U hU (fun i : ULift.{u} (Fin r) => n i.down) x hx i =
+  have hcl : ∀ i, Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.cechDeRhamClass f g U hU (fun i : ULift.{u} (Fin r) => n i.down) x hx i =
       ξ i.down := hxξ
-  have hfb : HasFibrewiseDeRhamBasis f n (relativeClasses f g U hU n x hx) := by
+  have hfb : Stacks.AlgebraicGeometry.DeRhamLerayHirsch.HasFibrewiseDeRhamBasis f n (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.relativeClasses f g U hU n x hx) := by
     intro y
     obtain ⟨b, hb⟩ := hb y
     refine ⟨b, fun i => (hb i).trans ?_⟩
-    rw [relativeClasses, fibreDeRhamClass_relativeClass, hcl]
-  have := quasiIso_unitHomScheme_of_hasFibrewiseDeRhamBasis f g U haff hU n x hx hUaff hfb
-  let E : (∀ i : Fin r, SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras g)
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras g)) (N - n i)) ≃
-      (∀ i : ULift.{u} (Fin r), Scheme.Hom.deRhamCohomologyBaseModule g (N - n i.down)) :=
+    rw [Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.relativeClasses, Stacks.AlgebraicGeometry.DeRhamLerayHirsch.fibreDeRhamClass_relativeClass, hcl]
+  have := Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.quasiIso_unitHomScheme_of_hasFibrewiseDeRhamBasis f g U haff hU n x hx hUaff hfb
+  let E : (∀ i : Fin r, Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)
+        (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) (N - n i)) ≃
+      (∀ i : ULift.{u} (Fin r), Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCohomologyBaseModule g (N - n i.down)) :=
     ⟨fun a i => a i.down, fun a i => a ⟨i⟩, fun _ => rfl, fun _ => rfl⟩
-  convert (bijective_sum_deRhamCup_of_quasiIso f g U haff hU
+  convert (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.bijective_sum_deRhamCup_of_quasiIso f g U haff hU
     (fun i : ULift.{u} (Fin r) => n i.down) x hx N).comp E.bijective using 1
   · rfl
   · refine heq_of_eq (funext fun a => ?_)
     refine Fintype.sum_equiv Equiv.ulift.symm _ _ fun i => ?_
-    refine Eq.trans ?_ (Scheme.Hom.deRhamCup_eq_eqToHom (f ≫ g) _ _ _ _ _ _).symm
-    exact congrArg (fun z => (eqToHom (congrArg (SheafOfModules.deRhamCohomology
-          (Scheme.Hom.deRhamAlgebras (f ≫ g))
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g))))
+    refine Eq.trans ?_ (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCup_eq_eqToHom (f ≫ g) _ _ _ _ _ _).symm
+    exact congrArg (fun z => (eqToHom (congrArg (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology
+          (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+          (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))))
           (add_sub_cancel (n i : ℤ) N))).hom
-        (SheafOfModules.deRhamCohomologyCup _ _ (n i) (N - n i) z
-          (deRhamPullbackModule f g (N - n i) (a i)))) (hcl ⟨i⟩).symm
+        (Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup _ _ (n i) (N - n i) z
+          (Stacks.AlgebraicGeometry.DeRhamKatzOdaCech.deRhamPullbackModule f g (N - n i) (a i)))) (hcl ⟨i⟩).symm
 
 end AlgebraicGeometry.DeRhamLerayHirsch
 

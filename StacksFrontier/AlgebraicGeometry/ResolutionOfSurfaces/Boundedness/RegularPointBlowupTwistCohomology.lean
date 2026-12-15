@@ -69,14 +69,16 @@ the base-change morphism of the explicit models conjugated by that identificatio
 * [Stacks Project, Tag 02OS](https://stacks.math.columbia.edu/tag/02OS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.RelativeProj
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -84,7 +86,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 section FlatBaseChange
 
-variable {Z X : Scheme.{u}} (b : Z ⟶ X) [Flat b] (I : X.IdealSheafData)
+variable {Z X : AlgebraicGeometry.Scheme.{u}} (b : Z ⟶ X) [AlgebraicGeometry.Flat b] (I : X.IdealSheafData)
 
 /-- **The base-change morphism of the relative `Proj`s of the explicitly built Rees algebras** of
 a quasi-coherent sheaf of ideals and of its inverse image along a flat morphism: the morphism
@@ -110,7 +112,7 @@ theorem isPullback_reesSituationBaseChangeHom :
 /-- **The twist assertion of [Stacks, Tag 01O3] at the explicit Rees algebras**: the base-change
 morphism carries the `n`-th twisting sheaf onto the `n`-th twisting sheaf. -/
 def reesSituationBaseChangeTwistIso (n : ℤ) :
-    (Scheme.Modules.pullback (reesSituationBaseChangeHom b I)).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback (reesSituationBaseChangeHom b I)).obj
         (Situation.twistSheaf (Stacks.Blowup.reesSituation I) n) ≅
       Situation.twistSheaf (Stacks.Blowup.reesSituation (I.comap b)) n :=
   Situation.twistSheafPullbackIso (s := Stacks.Blowup.reesSituation I)
@@ -152,15 +154,15 @@ inverse-image centre by a flat base change**, in every degree: the twist asserti
 [Stacks, Tag 01O3] at the explicitly built Rees algebras, conjugated by the identification of
 that model with the blowup (`Stacks.Blowup.reesSituationBlowUpTwistIso`). -/
 def reesBaseChangeTwistIso (n : ℤ) :
-    (Scheme.Modules.pullback (reesBaseChangeHom b I)).obj (blowUpTwist I n) ≅
+    (AlgebraicGeometry.Scheme.Modules.pullback (reesBaseChangeHom b I)).obj (blowUpTwist I n) ≅
       blowUpTwist (I.comap b) n :=
-  ((Scheme.Modules.pullbackComp (Stacks.Blowup.reesSituationBlowUpIso (I.comap b)).inv
+  ((AlgebraicGeometry.Scheme.Modules.pullbackComp (Stacks.Blowup.reesSituationBlowUpIso (I.comap b)).inv
         (reesSituationBaseChangeHom b I ≫
           (Stacks.Blowup.reesSituationBlowUpIso I).hom)).app (blowUpTwist I n)).symm ≪≫
-    (Scheme.Modules.pullback (Stacks.Blowup.reesSituationBlowUpIso (I.comap b)).inv).mapIso
-      (((Scheme.Modules.pullbackComp (reesSituationBaseChangeHom b I)
+    (AlgebraicGeometry.Scheme.Modules.pullback (Stacks.Blowup.reesSituationBlowUpIso (I.comap b)).inv).mapIso
+      (((AlgebraicGeometry.Scheme.Modules.pullbackComp (reesSituationBaseChangeHom b I)
               (Stacks.Blowup.reesSituationBlowUpIso I).hom).app (blowUpTwist I n)).symm ≪≫
-        (Scheme.Modules.pullback (reesSituationBaseChangeHom b I)).mapIso
+        (AlgebraicGeometry.Scheme.Modules.pullback (reesSituationBaseChangeHom b I)).mapIso
           (Stacks.Blowup.reesSituationBlowUpTwistIso I n) ≪≫
         reesSituationBaseChangeTwistIso b I n ≪≫
         (Stacks.Blowup.reesSituationBlowUpTwistIso (I.comap b) n).symm) ≪≫
@@ -193,51 +195,51 @@ theorem isZero_Hgroup_one_blowUpTwist_maximalIdeal (B : Type u) [CommRing B]
 /-- **`R¹b_*𝒪_{X'}(n) = 0` for `n ≥ -1`, for the blowup `b` of a locally Noetherian scheme at a
 closed point whose local ring is regular of dimension two.** -/
 @[sga "6 VII 3.5" "Clause (i), special case", sga "7 X 2.11" "partial"]
-theorem isZero_rightDerivedPlus_one_pushforward_blowUpTwist_pointIdeal {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (w : X) (hw : IsClosed ({w} : Set X))
+theorem isZero_rightDerivedPlus_one_pushforward_blowUpTwist_pointIdeal {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (w : X) (hw : IsClosed ({w} : Set X))
     [IsRegularLocalRing (X.presheaf.stalk w)] (hdim : ringKrullDim (X.presheaf.stalk w) = 2)
     {n : ℤ} (hn : -1 ≤ n) :
-    IsZero (((Scheme.Modules.pushforward
-        (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
-          (⟨{w}, hw⟩ : Closeds X)))).rightDerivedPlus 1).obj
-      (blowUpTwist (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X)) n)) := by
-  set M := Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X) with hM
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward
+        (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+          (⟨{w}, hw⟩ : Closeds X)))) 1)).obj
+      (blowUpTwist (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X)) n)) := by
+  set M := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X) with hM
   set g := blowUpToBase M
-  have hF : (((Scheme.Modules.pushforward g).rightDerivedPlus 1).obj
+  have hF : (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward g) 1)).obj
       (blowUpTwist M n)).IsQuasicoherent :=
     AlgebraicGeometry.ProperCoherentFiniteType.isQuasicoherent_rightDerivedPlus g _ inferInstance 1
   refine AlgebraicGeometry.isZero_of_forall_isZero_stalk _ (fun y => ?_)
   by_cases hy : y = w
   · subst hy
     let b := X.fromSpecStalk y
-    have : Flat b := flat_fromSpecStalk X y
+    have : AlgebraicGeometry.Flat b := flat_fromSpecStalk X y
     set p := blowUpToBase (M.comap b)
     have hsq : IsPullback (reesBaseChangeHom b M) p g b := isPullback_reesBaseChangeHom b M
     have hloc : IsZero (Hgroup (blowUp (M.comap b)).ringCatSheaf ⊤ 1
         (blowUpTwist (M.comap b) n)) := by
       rw [hM, vanishingIdeal_singleton_comap_fromSpecStalk_eq y hw]
       exact isZero_Hgroup_one_blowUpTwist_maximalIdeal _ hdim hn
-    have hp : IsZero (((Scheme.Modules.pushforward p).rightDerivedPlus 1).obj
+    have hp : IsZero (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward p) 1)).obj
         (blowUpTwist (M.comap b) n)) :=
       open Stacks.AlgebraicGeometry.TopDegreeBaseChange Stacks.Cohomology.AffineBase in
       isZero_rightDerivedPlus_pushforward_of_isZero_cohomology p 1 _
         ((isZero_rightDerivedPlus_moduleGlobalSections_iff_isZero_Hgroup _ _ 1).2 hloc)
-    have hpull : IsZero ((Scheme.Modules.pullback b).obj
-        (((Scheme.Modules.pushforward g).rightDerivedPlus 1).obj (blowUpTwist M n))) := by
-      have h₁ : IsZero (((Scheme.Modules.pushforward p).rightDerivedPlus 1).obj
-          ((Scheme.Modules.pullback (reesBaseChangeHom b M)).obj (blowUpTwist M n))) :=
-        hp.of_iso (((Scheme.Modules.pushforward p).rightDerivedPlus 1).mapIso
+    have hpull : IsZero ((AlgebraicGeometry.Scheme.Modules.pullback b).obj
+        (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward g) 1)).obj (blowUpTwist M n))) := by
+      have h₁ : IsZero (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward p) 1)).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback (reesBaseChangeHom b M)).obj (blowUpTwist M n))) :=
+        hp.of_iso (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward p) 1)).mapIso
           (reesBaseChangeTwistIso b M n))
       exact h₁.of_iso (Stacks.AlgebraicGeometry.FlatBaseChangeDerived.higherBaseChangeIso hsq
         (blowUpTwist M n) 1)
     obtain ⟨_, ⟨U, hU, rfl⟩, hyU, -⟩ :=
       X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ y) isOpen_univ
     obtain ⟨e, -⟩ := exists_fromSpecStalkSectionsStalkLinearEquiv
-      (((Scheme.Modules.pushforward g).rightDerivedPlus 1).obj (blowUpTwist M n)) y hU hyU
-    have hsub : Subsingleton (Γ((Scheme.Modules.pullback b).obj
-        (((Scheme.Modules.pushforward g).rightDerivedPlus 1).obj (blowUpTwist M n)), ⊤)) := by
+      (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward g) 1)).obj (blowUpTwist M n)) y hU hyU
+    have hsub : Subsingleton (Γ((AlgebraicGeometry.Scheme.Modules.pullback b).obj
+        (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward g) 1)).obj (blowUpTwist M n)), ⊤)) := by
       exact ModuleCat.isZero_iff_subsingleton.mp
-        ((SheafOfModules.evaluation _ (op ⊤)).map_isZero hpull)
+        ((_root_.SheafOfModules.evaluation _ (op ⊤)).map_isZero hpull)
     rw [AddCommGrpCat.isZero_iff_subsingleton]
     exact e.symm.toEquiv.subsingleton
   · let V : X.Opens := ⟨M.supportᶜ, M.support.isClosed.isOpen_compl⟩
@@ -246,10 +248,10 @@ theorem isZero_rightDerivedPlus_one_pushforward_blowUpTwist_pointIdeal {X : Sche
       rw [hM, Stacks.GenericFlatness.support_vanishingIdeal]
       exact hy
     have hiso : IsIso (g ∣_ V) := isIso_blowUp_restrict_compl_support M
-    have : IsAffineHom (g ∣_ V) := inferInstance
-    have : ((Scheme.Modules.restrictFunctor (g ⁻¹ᵁ V).ι).obj
+    have : AlgebraicGeometry.IsAffineHom (g ∣_ V) := inferInstance
+    have : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (g ⁻¹ᵁ V).ι).obj
         (blowUpTwist M n)).IsQuasicoherent :=
-      Scheme.Modules.isQuasicoherent_restrictFunctor _ _
+      AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor _ _
     open Stacks.AlgebraicGeometry.SchemeHigherDirectImage in
     exact isZero_stalk_of_isZero_rightDerivedPlus_restrict g V y hyV _ (by norm_num)
       (Stacks.Cohomology.Affine.isZero_rightDerived_pushforward_of_isAffineHom (g ∣_ V) _ 1
@@ -258,15 +260,16 @@ theorem isZero_rightDerivedPlus_one_pushforward_blowUpTwist_pointIdeal {X : Sche
 /-- **`R¹b_*𝒪_{X'}(E) = 0`** for the blowup `b : X' ⟶ X` of a locally Noetherian scheme at a
 closed point `w` whose local ring is regular of dimension two, with `E` the exceptional divisor
 (`𝒪_{X'}(E)` is the twist by `-1`). -/
-theorem isZero_rightDerivedPlus_one_pushforward_exceptionalTwist_pointIdeal {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (w : X) (hw : IsClosed ({w} : Set X))
+theorem isZero_rightDerivedPlus_one_pushforward_exceptionalTwist_pointIdeal {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (w : X) (hw : IsClosed ({w} : Set X))
     [IsRegularLocalRing (X.presheaf.stalk w)] (hdim : ringKrullDim (X.presheaf.stalk w) = 2) :
-    IsZero (((Scheme.Modules.pushforward
-        (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
-          (⟨{w}, hw⟩ : Closeds X)))).rightDerivedPlus 1).obj
-      (blowUpTwist (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X)) (-1))) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward
+        (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+          (⟨{w}, hw⟩ : Closeds X)))) 1)).obj
+      (blowUpTwist (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X)) (-1))) :=
   isZero_rightDerivedPlus_one_pushforward_blowUpTwist_pointIdeal w hw hdim le_rfl
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -70,12 +70,14 @@ union are transported from the big site, where the first is
 * [Stacks Project, Tag 0F4P](https://stacks.math.columbia.edu/tag/0F4P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 open Stacks.CategoryTheory.Hypercovering
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -85,10 +87,10 @@ variable (B : BigProetaleSite.{u})
 pro-étale covering family.** A finite disjoint union of schemes is covered by its summands in the
 Zariski topology, hence in the pro-étale one. -/
 theorem ofArrows_map_sigmaι_mem_proetalePrecoverage {C : Type*} [Category C] {I : Type*}
-    [Finite I] (G : C ⥤ Scheme.{u}) (A : I → C) [HasCoproduct A] [Small.{u} I]
+    [Finite I] (G : C ⥤ AlgebraicGeometry.Scheme.{u}) (A : I → C) [HasCoproduct A] [Small.{u} I]
     [PreservesColimitsOfShape (Discrete I) G] :
     Presieve.ofArrows (fun i ↦ G.obj (A i)) (fun i ↦ G.map (Sigma.ι A i)) ∈
-      Scheme.proetalePrecoverage.coverings (G.obj (∐ A)) := by
+      AlgebraicGeometry.Scheme.proetalePrecoverage.coverings (G.obj (∐ A)) := by
   have hmap : ∀ i, G.map (Sigma.ι A i) =
       Sigma.ι (fun i ↦ G.obj (A i)) i ≫ (PreservesCoproduct.iso G A).inv := by
     intro i
@@ -124,20 +126,20 @@ theorem ofArrows_sigmaι_mem_topology :
 
 /-- **A finite disjoint union of affine objects in a slice of the qcqs pro-étale site is
 affine.** -/
-theorem isAffine_sigma (hA : ∀ i, IsAffine (A i).left.obj.obj) :
-    IsAffine ((∐ A : Over U)).left.obj.obj := by
-  have _ (i : I) : IsAffine ((Over.forget U ⋙ toScheme B).obj (A i)) := hA i
-  have _ : IsAffine (∐ fun i ↦ (Over.forget U ⋙ toScheme B).obj (A i)) := inferInstance
-  exact IsAffine.of_isIso (PreservesCoproduct.iso (Over.forget U ⋙ toScheme B) A).hom
+theorem isAffine_sigma (hA : ∀ i, AlgebraicGeometry.IsAffine (A i).left.obj.obj) :
+    AlgebraicGeometry.IsAffine ((∐ A : Over U)).left.obj.obj := by
+  have _ (i : I) : AlgebraicGeometry.IsAffine ((Over.forget U ⋙ toScheme B).obj (A i)) := hA i
+  have _ : AlgebraicGeometry.IsAffine (∐ fun i ↦ (Over.forget U ⋙ toScheme B).obj (A i)) := inferInstance
+  exact AlgebraicGeometry.IsAffine.of_isIso (PreservesCoproduct.iso (Over.forget U ⋙ toScheme B) A).hom
 
 /-- **A finite disjoint union in a slice of the qcqs pro-étale site of objects weakly
 contractible in the big site is weakly contractible in the big site.** The disjoint union is
 computed in the big site too, the inclusion preserving finite coproducts, so this is
 `AlgebraicGeometry.ProEtale.isWeaklyContractible_sigma` transported along that identification. -/
 theorem isWeaklyContractible_sigma
-    (hA : ∀ i, B.topology.IsWeaklyContractible (A i).left.obj) :
-    B.topology.IsWeaklyContractible ((∐ A : Over U)).left.obj := by
-  refine GrothendieckTopology.IsWeaklyContractible.of_iso B.topology
+    (hA : ∀ i, (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology (A i).left.obj)) :
+    (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology ((∐ A : Over U)).left.obj) := by
+  refine CategoryTheory.GrothendieckTopology.IsWeaklyContractible.of_iso B.topology
     ((PreservesCoproduct.iso (Over.forget U.obj) fun i ↦ (Over.post (inclusion B)).obj (A i)) ≪≫
       (PreservesCoproduct.iso (Over.forget U ⋙ inclusion B) A).symm) ?_
   exact ProEtale.isWeaklyContractible_sigma B
@@ -154,11 +156,11 @@ affine, hence an object of the qcqs site, and a one-element family is finite, he
 family of the qcqs site. -/
 theorem exists_affine_weaklyContractible_singleton_cover (Y : QcqsProetale B) :
     ∃ (V : QcqsProetale B) (f : V ⟶ Y),
-      IsAffine V.obj.obj ∧ B.topology.IsWeaklyContractible V.obj ∧
+      AlgebraicGeometry.IsAffine V.obj.obj ∧ (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology V.obj) ∧
         Presieve.singleton f ∈ (topology B).toPretopology Y := by
   obtain ⟨V₀, p, hcov, haff, hwc⟩ :=
     exists_affine_weaklyContractible_singleton_covering B Y.obj
-  have _ : IsAffine V₀.obj := haff
+  have _ : AlgebraicGeometry.IsAffine V₀.obj := haff
   refine ⟨⟨V₀, ⟨inferInstance, inferInstance⟩⟩, ObjectProperty.homMk p, haff, hwc, ?_⟩
   rw [GrothendieckTopology.mem_toPretopology, ← PreZeroHypercover.presieve₀_singleton]
   exact Precoverage.generate_mem_toGrothendieck ⟨_, rfl, hcov.1, inferInstance⟩
@@ -171,13 +173,13 @@ theorem exists_singleton_hypercovering (U : QcqsProetale B) :
       IsHypercovering (topology B).toPretopology K ∧
         ∀ n : ℕ, ∃ i : (K.obj (op ⦋n⦌)).I,
           (∀ j : (K.obj (op ⦋n⦌)).I, j = i) ∧
-            IsAffine ((K.obj (op ⦋n⦌)).obj i).left.obj.obj ∧
-            B.topology.IsWeaklyContractible ((K.obj (op ⦋n⦌)).obj i).left.obj ∧
+            AlgebraicGeometry.IsAffine ((K.obj (op ⦋n⦌)).obj i).left.obj.obj ∧
+            (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology ((K.obj (op ⦋n⦌)).obj i).left.obj) ∧
             Presieve.singleton ((K.obj (op ⦋n⦌)).obj i).hom ∈
               (topology B).toPretopology U := by
   obtain ⟨K, hK, hterm⟩ :=
     exists_singleton_hypercovering_objects_in_finiteDisjointUnions (topology B)
-      {V : QcqsProetale B | IsAffine V.obj.obj ∧ B.topology.IsWeaklyContractible V.obj} U
+      {V : QcqsProetale B | AlgebraicGeometry.IsAffine V.obj.obj ∧ (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology V.obj)} U
       (takeUnionsFinPreservesCoverings_of_ofArrows_sigmaι (topology B) U
         (fun A ↦ ofArrows_sigmaι_mem_topology A))
       (fun A _ hA ↦ ⟨isAffine_sigma A.obj fun k ↦ (hA k).1,
@@ -207,8 +209,8 @@ theorem exists_singleton_affine_weaklyContractible_hypercovering (U : B.Scheme)
       IsHypercovering B.topology.toPretopology K ∧
         ∀ n : ℕ, ∃ i : (K.obj (op ⦋n⦌)).I,
           (∀ j : (K.obj (op ⦋n⦌)).I, j = i) ∧
-            IsAffine ((K.obj (op ⦋n⦌)).obj i).left.obj ∧
-            B.topology.IsWeaklyContractible ((K.obj (op ⦋n⦌)).obj i).left ∧
+            AlgebraicGeometry.IsAffine ((K.obj (op ⦋n⦌)).obj i).left.obj ∧
+            (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology ((K.obj (op ⦋n⦌)).obj i).left) ∧
             Presieve.singleton ((K.obj (op ⦋n⦌)).obj i).hom ∈
               B.topology.toPretopology U := by
   obtain ⟨K, hK, hterm⟩ :=
@@ -227,3 +229,4 @@ theorem exists_singleton_affine_weaklyContractible_hypercovering (U : B.Scheme)
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -49,6 +49,7 @@ shifted homomorphism, which is the naturality of
 * [Stacks Project, Tag 09KA](https://stacks.math.columbia.edu/tag/09KA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits Pretriangulated
@@ -249,3 +250,4 @@ theorem complete_distinguishedConeTriangles_morphism
 end DifferentialGradedModule
 
 end
+end Stacks

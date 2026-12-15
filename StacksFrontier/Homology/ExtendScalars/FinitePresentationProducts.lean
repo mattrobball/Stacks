@@ -54,14 +54,16 @@ the components of `CategoryTheory.Limits.piComparison` can be rewritten.
 * [Stacks Project, Tag 0CKW](https://stacks.math.columbia.edu/tag/0CKW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
 
@@ -70,9 +72,9 @@ comparison of the explicit product cones of `ModuleCat`. This is
 `TensorProduct.piRightOfFinitePresentation`, [Stacks, Tag 059K], read in `ModuleCat`. -/
 def extendScalarsProductIso (hfp : letI := f.toAlgebra; Module.FinitePresentation R S)
     {J : Type u} (M : J → ModuleCat.{u} R) :
-    (extendScalars.{u, u, u} f).obj (ModuleCat.HasLimit.productLimitCone M).cone.pt ≅
+    (_root_.ModuleCat.extendScalars.{u, u, u} f).obj (ModuleCat.HasLimit.productLimitCone M).cone.pt ≅
       (ModuleCat.HasLimit.productLimitCone
-        (fun j => (extendScalars.{u, u, u} f).obj (M j))).cone.pt :=
+        (fun j => (_root_.ModuleCat.extendScalars.{u, u, u} f).obj (M j))).cone.pt :=
   letI := f.toAlgebra
   letI : Module.FinitePresentation R S := hfp
   (TensorProduct.piRightOfFinitePresentation R S S (fun j => (M j : Type u))).toModuleIso
@@ -83,8 +85,8 @@ theorem extendScalarsProductIso_comp_π
     (hfp : letI := f.toAlgebra; Module.FinitePresentation R S)
     {J : Type u} (M : J → ModuleCat.{u} R) (j : J) :
     (extendScalarsProductIso f hfp M).hom ≫ (ModuleCat.HasLimit.productLimitCone
-        (fun j => (extendScalars.{u, u, u} f).obj (M j))).cone.π.app (Discrete.mk j) =
-      (extendScalars.{u, u, u} f).map
+        (fun j => (_root_.ModuleCat.extendScalars.{u, u, u} f).obj (M j))).cone.π.app (Discrete.mk j) =
+      (_root_.ModuleCat.extendScalars.{u, u, u} f).map
         ((ModuleCat.HasLimit.productLimitCone M).cone.π.app (Discrete.mk j)) := by
   let := f.toAlgebra
   let : Module.FinitePresentation R S := hfp
@@ -96,19 +98,19 @@ of a discrete diagram**, with no finiteness hypothesis on the index type. -/
 theorem preservesLimit_discrete_extendScalars
     (hfp : letI := f.toAlgebra; Module.FinitePresentation R S)
     {J : Type u} (M : J → ModuleCat.{u} R) :
-    PreservesLimit (Discrete.functor M) (extendScalars.{u, u, u} f) := by
+    PreservesLimit (Discrete.functor M) (_root_.ModuleCat.extendScalars.{u, u, u} f) := by
   have hd' : ∀ j : J,
       (IsLimit.conePointUniqueUpToIso
-          (limit.isLimit (Discrete.functor fun b => (extendScalars.{u, u, u} f).obj (M b)))
+          (limit.isLimit (Discrete.functor fun b => (_root_.ModuleCat.extendScalars.{u, u, u} f).obj (M b)))
           (ModuleCat.HasLimit.productLimitCone
-            (fun j => (extendScalars.{u, u, u} f).obj (M j))).isLimit).inv ≫
-        Pi.π (fun b => (extendScalars.{u, u, u} f).obj (M b)) j =
+            (fun j => (_root_.ModuleCat.extendScalars.{u, u, u} f).obj (M j))).isLimit).inv ≫
+        Pi.π (fun b => (_root_.ModuleCat.extendScalars.{u, u, u} f).obj (M b)) j =
       (ModuleCat.HasLimit.productLimitCone
-        (fun j => (extendScalars.{u, u, u} f).obj (M j))).cone.π.app (Discrete.mk j) :=
+        (fun j => (_root_.ModuleCat.extendScalars.{u, u, u} f).obj (M j))).cone.π.app (Discrete.mk j) :=
     fun j => IsLimit.conePointUniqueUpToIso_inv_comp
-      (limit.isLimit (Discrete.functor fun b => (extendScalars.{u, u, u} f).obj (M b)))
+      (limit.isLimit (Discrete.functor fun b => (_root_.ModuleCat.extendScalars.{u, u, u} f).obj (M b)))
       (ModuleCat.HasLimit.productLimitCone
-        (fun j => (extendScalars.{u, u, u} f).obj (M j))).isLimit (Discrete.mk j)
+        (fun j => (_root_.ModuleCat.extendScalars.{u, u, u} f).obj (M j))).isLimit (Discrete.mk j)
   have hd : ∀ j : J,
       (IsLimit.conePointUniqueUpToIso (limit.isLimit (Discrete.functor M))
           (ModuleCat.HasLimit.productLimitCone M).isLimit).hom ≫
@@ -116,20 +118,20 @@ theorem preservesLimit_discrete_extendScalars
     fun j => IsLimit.conePointUniqueUpToIso_hom_comp
       (limit.isLimit (Discrete.functor M))
       (ModuleCat.HasLimit.productLimitCone M).isLimit (Discrete.mk j)
-  have key : piComparison (extendScalars.{u, u, u} f) M =
-      (extendScalars.{u, u, u} f).map (IsLimit.conePointUniqueUpToIso
+  have key : piComparison (_root_.ModuleCat.extendScalars.{u, u, u} f) M =
+      (_root_.ModuleCat.extendScalars.{u, u, u} f).map (IsLimit.conePointUniqueUpToIso
           (limit.isLimit (Discrete.functor M))
           (ModuleCat.HasLimit.productLimitCone M).isLimit).hom ≫
         (extendScalarsProductIso f hfp M).hom ≫
           (IsLimit.conePointUniqueUpToIso
-            (limit.isLimit (Discrete.functor fun b => (extendScalars.{u, u, u} f).obj (M b)))
+            (limit.isLimit (Discrete.functor fun b => (_root_.ModuleCat.extendScalars.{u, u, u} f).obj (M b)))
             (ModuleCat.HasLimit.productLimitCone
-              (fun j => (extendScalars.{u, u, u} f).obj (M j))).isLimit).inv := by
+              (fun j => (_root_.ModuleCat.extendScalars.{u, u, u} f).obj (M j))).isLimit).inv := by
     refine limit.hom_ext fun j => ?_
     obtain ⟨j⟩ := j
     rw [piComparison_comp_π, Category.assoc, Category.assoc,
       show _ = _ from hd' j, extendScalarsProductIso_comp_π f hfp M j, ← Functor.map_comp, hd j]
-  have : IsIso (piComparison (extendScalars.{u, u, u} f) M) := by
+  have : IsIso (piComparison (_root_.ModuleCat.extendScalars.{u, u, u} f) M) := by
     rw [key]; infer_instance
   exact PreservesProduct.of_iso_comparison _ M
 
@@ -139,7 +141,7 @@ every shape.** Every diagram out of a discrete category is isomorphic to one of 
 transported along `CategoryTheory.Discrete.natIsoFunctor`. -/
 theorem preservesLimitsOfShape_discrete_extendScalars
     (hfp : letI := f.toAlgebra; Module.FinitePresentation R S) (J : Type u) :
-    PreservesLimitsOfShape (Discrete J) (extendScalars.{u, u, u} f) :=
+    PreservesLimitsOfShape (Discrete J) (_root_.ModuleCat.extendScalars.{u, u, u} f) :=
   ⟨fun {K} =>
     have := preservesLimit_discrete_extendScalars f hfp (K.obj ∘ Discrete.mk)
     preservesLimit_of_iso_diagram _ (Discrete.natIsoFunctor (F := K)).symm⟩
@@ -147,3 +149,4 @@ theorem preservesLimitsOfShape_discrete_extendScalars
 end ModuleCat
 
 end
+end Stacks

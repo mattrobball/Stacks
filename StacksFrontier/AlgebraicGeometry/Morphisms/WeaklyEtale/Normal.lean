@@ -40,27 +40,29 @@ residue field of `Ysh`, which is what both Tag 06DI and Tag 094Z consume.
 * [Stacks Project, Tag 06DI](https://stacks.math.columbia.edu/tag/06DI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A local ring is a normal domain iff its strict henselization is. -/
 private theorem isNormalDomain_iff_of_isHenselization_separableClosure (R Rsh : Type u)
     [CommRing R] [CommRing Rsh] [IsLocalRing R] [IsLocalRing Rsh] [Algebra R Rsh]
-    [IsHenselization R (SeparableClosure (ResidueField R)) Rsh] :
+    [IsLocalRing.IsHenselization R (SeparableClosure (ResidueField R)) Rsh] :
     (IsDomain R ∧ IsIntegrallyClosed R) ↔ (IsDomain Rsh ∧ IsIntegrallyClosed Rsh) := by
-  obtain ⟨Rh, _, _, _, _⟩ := exists_isHenselization_residueField R
+  obtain ⟨Rh, _, _, _, _⟩ := IsLocalRing.exists_isHenselization_residueField R
   exact (isNormalDomain_tfae_henselization_strictHenselization R Rh Rsh
     (SeparableClosure (ResidueField R))).out 1 3
 
 /-- **Stacks Project, Tag 0950.** A weakly étale morphism with normal target has normal
 source. -/
 @[stacks 0950]
-theorem isNormal_of_weaklyEtale {X Y : Scheme.{u}} (f : X ⟶ Y) [IsNormal Y] [WeaklyEtale f] :
+theorem isNormal_of_weaklyEtale {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IsNormal Y] [AlgebraicGeometry.WeaklyEtale f] :
     IsNormal X := by
   rw [isNormal_iff_stalk_normal]
   intro x
@@ -69,12 +71,12 @@ theorem isNormal_of_weaklyEtale {X Y : Scheme.{u}} (f : X ⟶ Y) [IsNormal Y] [W
   let : Algebra R S := (f.stalkMap x).hom.toAlgebra
   obtain ⟨hR, hnR⟩ := (isNormal_iff_stalk_normal Y).mp inferInstance (f x)
   let : IsDomain R := hR
-  obtain ⟨Ysh, _, _, _, hYsh⟩ := exists_isHenselization_separableClosure R
-  obtain ⟨Xsh, _, _, _, hXsh⟩ := exists_isHenselization_separableClosure S
+  obtain ⟨Ysh, _, _, _, hYsh⟩ := IsLocalRing.exists_isHenselization_separableClosure R
+  obtain ⟨Xsh, _, _, _, hXsh⟩ := IsLocalRing.exists_isHenselization_separableClosure S
   let := hYsh
   let := hXsh
   obtain ⟨algResY, hYsh', hsepY, hresY⟩ :=
-    IsHenselization.exists_residueFieldAlgebra
+    IsLocalRing.IsHenselization.exists_residueFieldAlgebra
       (R := R) (L := SeparableClosure (ResidueField R)) (Rh := Ysh)
   let := algResY
   let := hYsh'
@@ -82,13 +84,13 @@ theorem isNormal_of_weaklyEtale {X Y : Scheme.{u}} (f : X ⟶ Y) [IsNormal Y] [W
   obtain ⟨_, _⟩ : IsDomain Ysh ∧ IsIntegrallyClosed Ysh :=
     (isNormalDomain_iff_of_isHenselization_separableClosure R Ysh).mp ⟨hR, hnR⟩
   have : IsLocalHom (algebraMap S Xsh) :=
-    IsHenselization.isLocalHom (R := S) (L := SeparableClosure (ResidueField S))
+    IsLocalRing.IsHenselization.isLocalHom (R := S) (L := SeparableClosure (ResidueField S))
   let : Algebra R Xsh := ((algebraMap S Xsh).comp (f.stalkMap x).hom).toAlgebra
   let : IsScalarTower R S Xsh := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   have : IsLocalHom (algebraMap R Xsh) :=
     RingHom.isLocalHom_comp (algebraMap S Xsh) (f.stalkMap x).hom
   obtain ⟨algResX, hXsh', hsepX, -⟩ :=
-    IsHenselization.exists_residueFieldAlgebra
+    IsLocalRing.IsHenselization.exists_residueFieldAlgebra
       (R := S) (L := SeparableClosure (ResidueField S)) (Rh := Xsh)
   let := algResX
   let := hXsh'
@@ -104,10 +106,10 @@ theorem isNormal_of_weaklyEtale {X Y : Scheme.{u}} (f : X ⟶ Y) [IsNormal Y] [W
     rw [← hresY a, φ.commutes]
     exact ResidueField.map_residue (algebraMap R Xsh) a
   have : HenselianLocalRing Xsh :=
-    IsHenselization.henselian (R := S) (L := ResidueField Xsh)
+    IsLocalRing.IsHenselization.henselian (R := S) (L := ResidueField Xsh)
   obtain ⟨g, hg, hgres⟩ :=
     (StacksDraft.existsUnique_isLocalHom_comp_residue_of_indEtale
-      (IsHenselization.ind_etale (R := R) (L := ResidueField Ysh) (Rh := Ysh))
+      (IsLocalRing.IsHenselization.ind_etale (R := R) (L := ResidueField Ysh) (Rh := Ysh))
       φ.toRingHom hφ).exists
   have hbij : Function.Bijective g.toRingHom :=
     (weaklyEtale_iff_strictHenselizationMap_bijective f).mp inferInstance
@@ -122,3 +124,4 @@ theorem isNormal_of_weaklyEtale {X Y : Scheme.{u}} (f : X ⟶ Y) [IsNormal Y] [W
 end AlgebraicGeometry
 
 end
+end Stacks

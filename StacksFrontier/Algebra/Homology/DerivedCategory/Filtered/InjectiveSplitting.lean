@@ -32,11 +32,12 @@ The zero morphism and the sum of two morphisms are those of the preadditive cate
 objects ([Stacks, Tag 0122]); only their level `q` components enter the proof.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
-open CategoryTheory Limits Opposite HomologicalComplex
+open _root_.CategoryTheory Limits Opposite _root_.HomologicalComplex
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
@@ -44,8 +45,9 @@ variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 section FilteredInjectiveSplitting
 
 namespace CategoryTheory.FilteredObject.Splitting
+open scoped _root_.CategoryTheory.FilteredObject
 
-open CategoryTheory Limits Opposite FilteredObject
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite FilteredObject
 
 section
 
@@ -63,7 +65,7 @@ exhausts `I` is a retraction of `u`: the compatibilities of `u` and `r` with the
 private lemma isSplitMono_of_hasRetractionAt (u : I ⟶ A) {n : ℤ}
     (hn : IsIso (I.filtration.ι.app (op n))) (h : HasRetractionAt u n) : IsSplitMono u := by
   obtain ⟨r, hr⟩ := h
-  refine IsSplitMono.mk ⟨⟨r, hom_ext ?_⟩⟩
+  refine IsSplitMono.mk ⟨⟨r, CategoryTheory.FilteredObject.hom_ext ?_⟩⟩
   rw [comp_hom, id_hom, ← cancel_epi (I.filtration.ι.app (op n)), ← Category.assoc, ← u.comm,
     Category.assoc, ← r.comm, ← Category.assoc, hr, Category.id_comp]
   simp
@@ -91,7 +93,7 @@ private noncomputable abbrev toQuotient (u : I ⟶ A) (q : ℤ) :
 /-- The map `F^q I ⟶ A / F^{q + 1} A` induced by `u` vanishes on `F^{q + 1} I`, since `u` carries
 `F^{q + 1} I` into `F^{q + 1} A`. -/
 private lemma ιSucc_comp_toQuotient (u : I ⟶ A) (q : ℤ) : ιSucc I q ≫ toQuotient u q = 0 := by
-  rw [← Category.assoc, I.filtration.diagram_map_comp_ι_app _, ← Category.assoc, ← u.comm,
+  rw [← Category.assoc, (Filtration.diagram_map_comp_ι_app I.filtration _), ← Category.assoc, ← u.comm,
     Category.assoc, cokernel.condition, comp_zero]
 
 /-- **Homology, Lemma 0127.** For a strict morphism `u : I ⟶ A` of filtered objects the sequence
@@ -108,7 +110,7 @@ private lemma exact_toQuotient (u : I ⟶ A) [IsStrictHom u] (q : ℤ) :
   · rw [Category.assoc]
     exact Abelian.monoLift_comp _ _ hk'
   · rw [← cancel_mono (I.filtration.ι.app (op q)), Category.assoc,
-      I.filtration.diagram_map_comp_ι_app _, hp.lift_snd]
+      (Filtration.diagram_map_comp_ι_app I.filtration _), hp.lift_snd]
 
 /-- **The extension lemma.** Let `u : I ⟶ A` be a strict morphism of filtered objects whose graded
 piece `gr^q I` is injective. Then every morphism `e : F^q I ⟶ T` vanishing on `F^{q + 1} I`
@@ -146,7 +148,7 @@ private noncomputable def truncHom (q : ℤ)
       by_cases h : p ≤ q
       · simp only [h, dite_true, Category.assoc, Filtration.diagram_map_comp_ι_app]
       · simp only [h, dite_false, zero_comp]
-        rw [← A.filtration.diagram_map_comp_ι_app (homOfLE (show q + 1 ≤ p by omega)).op,
+        rw [← (Filtration.diagram_map_comp_ι_app A.filtration (homOfLE (show q + 1 ≤ p by omega)).op),
           Category.assoc, cokernel.condition_assoc, zero_comp, comp_zero])
 
 /-- The level `q` component of `truncHom q σ`, precomposed with `u`, is `toQuotient u q ≫ σ`. -/
@@ -193,13 +195,14 @@ private lemma hasRetractionAt_of_isZero (u : I ⟶ A) [IsStrictHom u]
   | zero => exact ⟨0, IsZero.eq_of_src (by simpa using hk) _ _⟩
   | succ k ih =>
     exact hasRetractionAt_of_succ u (hgr q)
-      (ih (q + 1) (I.filtration.isZero_obj_of_le (by omega) hk))
+      (ih (q + 1) ((Filtration.isZero_obj_of_le I.filtration (by omega) hk)))
 
 end
 
 end CategoryTheory.FilteredObject.Splitting
 
 namespace CategoryTheory.FilteredObject
+open scoped _root_.CategoryTheory.FilteredObject
 
 open Splitting in
 /-- **Stacks 05TQ.** Let `𝒜` be an abelian category. A strict monomorphism `u : I ⟶ A` of
@@ -208,15 +211,16 @@ filtration is finite and every graded piece `gr^p(I) = F^p I / F^{p + 1} I` is a
 of `𝒜` — is a split monomorphism: it admits a retraction in the category of filtered objects. -/
 @[stacks 05TQ]
 public theorem isSplitMono_of_isFilteredInjective {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
-    {I A : FilteredObject 𝒜 ℤᵒᵖ} (u : I ⟶ A) [IsStrictHom u] (hI : I.IsFilteredInjective) :
+    {I A : FilteredObject 𝒜 ℤᵒᵖ} (u : I ⟶ A) [CategoryTheory.FilteredObject.IsStrictHom u] (hI : (IsFilteredInjective I)) :
     IsSplitMono u := by
   obtain ⟨n, hn⟩ := hI.isFinite.exists_isIso_ι
   obtain ⟨m, hm⟩ := hI.isFinite.exists_isZero_obj
   exact isSplitMono_of_hasRetractionAt u hn (hasRetractionAt_of_isZero u hI.injective_gr
-    (m - n).toNat n (I.filtration.isZero_obj_of_le (by omega) hm))
+    (m - n).toNat n ((Filtration.isZero_obj_of_le I.filtration (by omega) hm)))
 
 end CategoryTheory.FilteredObject
 
 end FilteredInjectiveSplitting
 
 end
+end Stacks

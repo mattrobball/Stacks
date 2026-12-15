@@ -55,9 +55,10 @@ opt-in as in `MapLift.lean`, letting instance search identify the two spellings.
 * [Stacks Project, Tag 08LI](https://stacks.math.columbia.edu/tag/08LI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -181,3 +182,4 @@ theorem exists_addTorsor_mapLift (hi : IsFirstOrderThickening i)
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

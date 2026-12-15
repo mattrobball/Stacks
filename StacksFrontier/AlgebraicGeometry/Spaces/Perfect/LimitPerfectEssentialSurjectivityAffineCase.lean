@@ -136,6 +136,7 @@ for what that step needs.
 * [Stacks Project, Lemma 70.5.6 (Tag 07SI)](https://stacks.math.columbia.edu/tag/07SI)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -145,13 +146,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullback of global regular functions along a composite is the composite of the pullbacks,
 in the form in which it applies to an element. -/
@@ -198,9 +200,9 @@ private theorem comp_hom_eq_of_yoneda_map {Z' Z : AlgebraicSpaces B S hS}
 
 namespace DescentSituation
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   {D : DescentSituation B S hS hZ I} {U : BigFppfOver B S hS}
-  (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+  (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
   (u : yoneda.obj U ⟶ (stagesSystem D).obj (op (baseStage D)))
   (hI : #I < B.cutoff.ord.cof)
 
@@ -369,9 +371,9 @@ theorem exists_isPerfect_affineModelStage
           (isAlgebraicSpace_yoneda B S hS (affineModel hU u j))).IsPerfect Ej ∧
         Nonempty ((smallEtaleDerivedModulePullback B S hS
           (representedSpaceMap B S hS (affineModelProj hU u hI j))).obj Ej ≅ E) := by
-  have : ∀ j : D.Stages, IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : ∀ j : D.Stages, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (unop ((affineModelDiagram hU u).obj j))) := fun j => isAffine_affineModel hU u j
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (unop (affineModelCocone hU u hI).pt)) := isAffine_affineModelLimit hU u hI
   exact exists_isPerfect_representedAffineStage B S hS (affineModelDiagram hU u)
     (affineModelCocone hU u hI) (isColimit_mapCocone_affineModelCocone hU u hI) E hE
@@ -383,3 +385,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

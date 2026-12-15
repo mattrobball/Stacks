@@ -30,9 +30,10 @@ is `Polynomial.card_le_finrank_of_coordLattice_inf_le`.
 * `Polynomial.finrank_le_of_forall_isUnramifiedAt`: the degree bound.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Module Polynomial
+open Module _root_.Polynomial
 
 namespace Polynomial
 
@@ -265,3 +266,4 @@ theorem finrank_le_of_forall_isUnramifiedAt {s : F} (hs : Transcendental k s)
 end Polynomial
 
 end
+end Stacks

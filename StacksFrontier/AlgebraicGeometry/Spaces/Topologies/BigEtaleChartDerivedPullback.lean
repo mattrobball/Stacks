@@ -29,13 +29,14 @@ derived pullbacks along these identifications, which are equivalences, are compu
 * `AlgebraicGeometry.BigEtaleSpaceSite.exists_slice_homology_derivedPullback_iso`.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
@@ -379,3 +380,4 @@ instance isEquivalence_sliceRingedSiteHom_pullbackTopos (W : Over X) :
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

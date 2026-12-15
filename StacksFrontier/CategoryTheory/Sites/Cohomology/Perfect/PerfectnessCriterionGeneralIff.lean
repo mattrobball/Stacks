@@ -40,7 +40,7 @@ namespace Stacks.SheafOfModules.DerivedTensorProduct
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {Z : RingedSite.{u, u, u}}
+variable {Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   [HasSheafify Z.J AddCommGrpCat.{u}]
   [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ U : Z.C, HasSheafify (Z.J.over U) AddCommGrpCat.{u}]
@@ -51,22 +51,22 @@ variable {Z : RingedSite.{u, u, u}}
 
 /-! ### The sheafification data of the slices -/
 
-attribute [local instance] RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
-  RingedSite.sliceRestrictionPreservesFiniteLimits
-  RingedSite.sliceRestrictionPreservesFiniteColimits
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasSheafify AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteLimits
+  AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteColimits
 
 attribute [local instance] critGenIterHasSheafify critGenIterWEq critGenTripleHasSheafify
   critGenTripleWEq
 
 /-! ### The derived categories and the tensor data -/
 
-variable [HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} Z)]
+variable [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} Z)]
   [hCritGenSliceDerived : ∀ U : Z.C,
-    HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} (Z.over U))]
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} (Z.over U))]
   [hCritGenIterDerived : ∀ (U : Z.C) (W : (Z.over U).C),
-    HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} ((Z.over U).over W))]
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} ((Z.over U).over W))]
 
-attribute [local instance] RingedSite.sliceHasDerivedCategory sliceDerived
+attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasDerivedCategory sliceDerived
 
 attribute [local instance] critGenIterDerived critGenIterRingSheafDerived
 
@@ -74,7 +74,7 @@ variable
   [∀ U : Z.C, (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (Z.over U).O).Additive]
   [∀ (U : Z.C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (Z.over U).O).obj M).Additive]
-  [∀ (U : Z.C) (K L : CochainComplex (RingedSite.Modules.{u, u, u} (Z.over U)) ℤ),
+  [∀ (U : Z.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} (Z.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor (Z.over U).O) (ComplexShape.up ℤ)]
   [hCritGenIterTensor : ∀ (U : Z.C) (W : (Z.over U).C),
@@ -83,7 +83,7 @@ variable
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ((Z.over U).over W).O).obj M).Additive]
   [hCritGenIterBifunctor : ∀ (U : Z.C) (W : (Z.over U).C)
-    (K L : CochainComplex (RingedSite.Modules.{u, u, u} ((Z.over U).over W)) ℤ),
+    (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} ((Z.over U).over W)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor ((Z.over U).over W).O) (ComplexShape.up ℤ)]
 
@@ -95,13 +95,13 @@ attribute [local instance] critGenIterTensorAdditive critGenIterTensorObjAdditiv
 /-! ### Stacks 08G8 -/
 
 omit [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} Z)] in
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} Z)] in
 /-- **Stacks 08G7 read on a slice.** The perfectness criterion applied on the localized ringed
 site `(C/V, O|_V)`: an object of `D(O|_V)` with Tor amplitude in `[a, b]` for the datum `T V`,
 with `a ≤ b`, which is `(a - 1)`-pseudo-coherent, is perfect on `C/V`. -/
 theorem isPerfect_slice_of_hasTorAmplitude_general (V : Z.C)
     (T : DerivedTensorProduct.{u, u, u, d} (Z.over V))
-    (F : RingedSite.DerivedModules.{u, u, u, d} (Z.over V)) (a b : ℤ) (hab : a ≤ b)
+    (F : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} (Z.over V)) (a b : ℤ) (hab : a ≤ b)
     (hamp : HasTorAmplitude T F a b)
     (hpc : (Z.over V).IsPseudoCoherentFrom F (a - 1)) :
     (Z.over V).IsPerfect F :=
@@ -116,9 +116,9 @@ Specialized to the derived tensor product of Stacks 06YU, this is
 `isPerfect_iff_isPseudoCoherent_and_locallyHasFiniteTorDimension_general`. -/
 theorem isPerfect_iff_isPseudoCoherent_and_locallyHasFiniteTorDimension_general'
     (T : ∀ U : Z.C, DerivedTensorProduct.{u, u, u, d} (Z.over U))
-    (E : RingedSite.DerivedModules.{u, u, u, d} Z) :
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} Z) :
     Z.IsPerfect E ↔ Z.IsPseudoCoherent E ∧ LocallyHasFiniteTorDimension T E :=
-  ⟨fun hE => ⟨RingedSite.isPseudoCoherent_of_isPerfect_general Z hE,
+  ⟨fun hE => ⟨AlgebraicGeometry.RingedSite.isPseudoCoherent_of_isPerfect_general Z hE,
       locallyHasFiniteTorDimension_of_isPerfect_anyUniverse T E hE⟩,
     fun ⟨hpc, htor⟩ =>
       isPerfect_of_isPseudoCoherent_of_locallyHasFiniteTorDimension_general T E hpc htor⟩
@@ -130,7 +130,7 @@ Locally finite Tor dimension is measured, on each slice `(C/U, O|_U)`, against *
 tensor product of that slice — `Stacks.SheafOfModules.canonicalDerivedTensorProduct`, the one
 Stacks 06YU constructs — so the statement carries no derived-tensor-product parameter. -/
 theorem isPerfect_iff_isPseudoCoherent_and_locallyHasFiniteTorDimension_general
-    (E : RingedSite.DerivedModules.{u, u, u, d} Z) :
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} Z) :
     Z.IsPerfect E ↔ Z.IsPseudoCoherent E ∧
       LocallyHasFiniteTorDimension
         (fun U : Z.C => canonicalDerivedTensorProduct.{u, u, d} (Z.over U)) E :=

@@ -79,7 +79,7 @@ theorem isNonemptyEquidimensional_compAt {d : ℕ} (hX : IsNonemptyEquidimension
   nonempty := by
     obtain ⟨x, hx⟩ := _root_.ConnectedComponents.surjective_coe (idxEquiv X i)
     exact ⟨⟨x, hx⟩⟩
-  relativeDimension := RelativeDimension.comp_isOpenImmersion _ _ hX.relativeDimension
+  relativeDimension := AlgebraicGeometry.RelativeDimension.comp_isOpenImmersion _ _ hX.relativeDimension
 
 end Components
 
@@ -91,8 +91,8 @@ theorem _root_.Stacks.WeilCohomology.IsNonemptyEquidimensional.dim_eq
     {d d' : ℕ} (hX : IsNonemptyEquidimensional X d) (hX' : IsNonemptyEquidimensional X d') :
     d = d' := by
   have := hX.nonempty
-  have h := (topologicalKrullDim_eq_of_relativeDimension X.obj.hom hX.relativeDimension).symm.trans
-    (topologicalKrullDim_eq_of_relativeDimension X.obj.hom hX'.relativeDimension)
+  have h := (AlgebraicGeometry.topologicalKrullDim_eq_of_relativeDimension X.obj.hom hX.relativeDimension).symm.trans
+    (AlgebraicGeometry.topologicalKrullDim_eq_of_relativeDimension X.obj.hom hX'.relativeDimension)
   exact_mod_cast h
 
 omit [CharZero F] in

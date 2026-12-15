@@ -25,11 +25,13 @@ residue fields of the minimal primes of `A`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section ResidueField
 
@@ -59,7 +61,7 @@ end ResidueField
 
 section GenericPoints
 
-variable {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
+variable {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
 
 /-- The minimal prime of the ring of sections attached to a generic point of `X` lying in an
 affine open. -/
@@ -150,7 +152,7 @@ end GenericPoints
 
 section Main
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
   (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
 
 /-- The normalization of a scheme whose quasi-compact opens have finitely many irreducible
@@ -159,9 +161,9 @@ integral closure of that local ring in the product of the residue fields of its 
 as a scheme over that spectrum. -/
 theorem exists_iso_pullback_normalization_fromSpecStalk (x : X) :
     ∃ e : pullback (Scheme.normalization X hX) (X.fromSpecStalk x) ≅
-        Spec (.of (integralClosure (X.presheaf.stalk x)
+        AlgebraicGeometry.Spec (.of (integralClosure (X.presheaf.stalk x)
           (minimalPrimes.residueFieldProduct (X.presheaf.stalk x)))),
-      e.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x)
+      e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x)
           (integralClosure (X.presheaf.stalk x)
             (minimalPrimes.residueFieldProduct (X.presheaf.stalk x))))) =
         pullback.snd (Scheme.normalization X hX) (X.fromSpecStalk x) := by
@@ -169,8 +171,8 @@ theorem exists_iso_pullback_normalization_fromSpecStalk (x : X) :
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   let f := Scheme.fromGenericPointResidueFields X
-  let : QuasiCompact f := Scheme.quasiCompactFromGenericPointResidueFields X hX
-  let : QuasiSeparated f := Scheme.quasiSeparatedFromGenericPointResidueFields X
+  let : AlgebraicGeometry.QuasiCompact f := Scheme.quasiCompactFromGenericPointResidueFields X hX
+  let : AlgebraicGeometry.QuasiSeparated f := Scheme.quasiSeparatedFromGenericPointResidueFields X
   have : Finite (genericPoints (U : Set X)) :=
     (genericPoints.finite (hX U hU.isCompact)).to_subtype
   have : Finite {η : genericPoints X // η.val ∈ U} :=
@@ -241,9 +243,9 @@ theorem exists_iso_pullback_normalization_fromSpecStalk (x : X) :
       (genericPreimageSectionsRingEquivResidueFieldProduct_app hU)
   let eIC := eSA.mapIntegralClosure
   let iso1 : (f.fromNormalization ⁻¹ᵁ U).toScheme ≅
-      Spec (.of (integralClosure Γ(X, U) (minimalPrimes.enumResidueFieldProduct σ))) :=
+      AlgebraicGeometry.Spec (.of (integralClosure Γ(X, U) (minimalPrimes.enumResidueFieldProduct σ))) :=
     relativeNormalizationPreimageIso f U hU ≪≫
-      Scheme.Spec.mapIso eIC.toRingEquiv.toCommRingCatIso.symm.op
+      AlgebraicGeometry.Scheme.Spec.mapIso eIC.toRingEquiv.toCommRingCatIso.symm.op
   have he : CommRingCat.ofHom
         (algebraMap Γ(X, U) (integralClosure Γ(X, U) (minimalPrimes.enumResidueFieldProduct σ))) ≫
       eIC.toRingEquiv.toCommRingCatIso.symm.hom =
@@ -251,22 +253,22 @@ theorem exists_iso_pullback_normalization_fromSpecStalk (x : X) :
         (integralClosure Γ(X, U) Γ(Scheme.genericPointResidueSpectrum X, f ⁻¹ᵁ U))) := by
     ext a
     exact congrArg Subtype.val (eIC.symm.commutes a)
-  have hiso1 : iso1.hom ≫ Spec.map (CommRingCat.ofHom
+  have hiso1 : iso1.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap Γ(X, U) (integralClosure Γ(X, U) (minimalPrimes.enumResidueFieldProduct σ)))) =
       (f.fromNormalization ∣_ U) ≫ hU.isoSpec.hom := by
     change ((relativeNormalizationPreimageIso f U hU).hom ≫
-        Spec.map eIC.toRingEquiv.toCommRingCatIso.symm.hom) ≫ Spec.map (CommRingCat.ofHom
+        AlgebraicGeometry.Spec.map eIC.toRingEquiv.toCommRingCatIso.symm.hom) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap Γ(X, U)
             (integralClosure Γ(X, U) (minimalPrimes.enumResidueFieldProduct σ)))) = _
-    rw [Category.assoc, ← Spec.map_comp, he]
+    rw [Category.assoc, ← AlgebraicGeometry.Spec.map_comp, he]
     exact relativeNormalizationPreimageIso_comp f U hU
   have htop : IsPullback (iso1.inv ≫ (f.fromNormalization ⁻¹ᵁ U).ι)
-      (Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U)
         (integralClosure Γ(X, U) (minimalPrimes.enumResidueFieldProduct σ)))))
       f.fromNormalization hU.fromSpec :=
-    ((isPullback_morphismRestrict f.fromNormalization U).flip).of_iso
+    ((AlgebraicGeometry.isPullback_morphismRestrict f.fromNormalization U).flip).of_iso
       iso1 (Iso.refl _) hU.isoSpec (Iso.refl _)
-      (by simp) hiso1.symm (by simp) (by simp [IsAffineOpen.fromSpec])
+      (by simp) hiso1.symm (by simp) (by simp [AlgebraicGeometry.IsAffineOpen.fromSpec])
   have hH : (algebraMap (X.presheaf.stalk x)
         (integralClosure (X.presheaf.stalk x)
           (minimalPrimes.residueFieldProduct (X.presheaf.stalk x)))).comp
@@ -287,7 +289,7 @@ theorem exists_iso_pullback_normalization_fromSpecStalk (x : X) :
       (algebraMap (X.presheaf.stalk x)
         (integralClosure (X.presheaf.stalk x)
           (minimalPrimes.residueFieldProduct (X.presheaf.stalk x)))) hH P.primeCompl)
-  have hbase : Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U) (X.presheaf.stalk x))) ≫
+  have hbase : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U) (X.presheaf.stalk x))) ≫
       hU.fromSpec = X.fromSpecStalk x := hU.fromSpecStalk_eq_fromSpecStalk hxU
   have hfinal := hbot.paste_horiz htop
   rw [hbase] at hfinal
@@ -297,3 +299,4 @@ theorem exists_iso_pullback_normalization_fromSpecStalk (x : X) :
 end Main
 
 end AlgebraicGeometry
+end Stacks

@@ -23,6 +23,7 @@ complement of the image of `j` is the image of a closed immersion `Spec (K[X] �
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory Polynomial
 
 universe u
@@ -35,15 +36,16 @@ theorem Polynomial.module_finite_quotient_of_ne_bot (K : Type*) [Field K] (I : I
   exact (AdjoinRoot.powerBasis hg).finite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The complement of a nonempty open of `𝔸¹_K` is a reduced closed subscheme finite over
 `K`**: for an open immersion `j : V ⟶ Spec K[X]` with `V` nonempty there is a closed immersion
 `i : Z ⟶ Spec K[X]` with `Z` reduced, `Z` finite over `K`, and image the complement of the image
 of `j`. -/
-theorem exists_closedImmersion_compl_range_affineLine (K : Type u) [Field K] {V : Scheme.{u}}
-    [Nonempty V] (jV : V ⟶ Spec (.of K[X])) [IsOpenImmersion jV] :
-    ∃ (Z : Scheme.{u}) (iZ : Z ⟶ Spec (.of K[X])), IsClosedImmersion iZ ∧ IsReduced Z ∧
-      IsFinite (iZ ≫ Spec.map (CommRingCat.ofHom (algebraMap K K[X]))) ∧
+theorem exists_closedImmersion_compl_range_affineLine (K : Type u) [Field K] {V : AlgebraicGeometry.Scheme.{u}}
+    [Nonempty V] (jV : V ⟶ AlgebraicGeometry.Spec (.of K[X])) [AlgebraicGeometry.IsOpenImmersion jV] :
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (iZ : Z ⟶ AlgebraicGeometry.Spec (.of K[X])), AlgebraicGeometry.IsClosedImmersion iZ ∧ AlgebraicGeometry.IsReduced Z ∧
+      AlgebraicGeometry.IsFinite (iZ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K K[X]))) ∧
       Set.range jV.base = (Set.range iZ.base)ᶜ := by
   let C : Set (PrimeSpectrum K[X]) := (Set.range jV.base)ᶜ
   have hC : IsClosed C := jV.isOpenEmbedding.isOpen_range.isClosed_compl
@@ -62,9 +64,9 @@ theorem exists_closedImmersion_compl_range_affineLine (K : Type u) [Field K] {V 
     (Ideal.isRadical_iff_quotient_reduced I).1 (PrimeSpectrum.isRadical_vanishingIdeal C)
   have : _root_.IsReduced (CommRingCat.of (K[X] ⧸ I)) := ‹_root_.IsReduced (K[X] ⧸ I)›
   have : Module.Finite K (K[X] ⧸ I) := Polynomial.module_finite_quotient_of_ne_bot K I hI
-  refine ⟨Spec (.of (K[X] ⧸ I)), Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)),
-    IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective, inferInstance, ?_, ?_⟩
-  · rw [← Spec.map_comp, IsFinite.SpecMap_iff]
+  refine ⟨AlgebraicGeometry.Spec (.of (K[X] ⧸ I)), AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)),
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective, inferInstance, ?_, ?_⟩
+  · rw [← AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.IsFinite.SpecMap_iff]
     change (algebraMap K (K[X] ⧸ I)).Finite
     exact RingHom.finite_algebraMap.2 inferInstance
   · change Set.range jV.base = (Set.range (PrimeSpectrum.comap (Ideal.Quotient.mk I)))ᶜ
@@ -73,3 +75,4 @@ theorem exists_closedImmersion_compl_range_affineLine (K : Type u) [Field K] {V 
     rfl
 
 end AlgebraicGeometry
+end Stacks

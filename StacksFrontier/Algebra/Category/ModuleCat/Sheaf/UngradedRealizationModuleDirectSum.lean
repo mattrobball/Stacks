@@ -170,11 +170,11 @@ section Ungraded
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
   [HasSheafify J RingCat.{w}] [J.WEqualsLocallyBijective RingCat.{w}]
   [HasWeakSheafify J AddCommGrpCat.{w}] [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  {A : GradedAlgebra.{w, w} R} [A.IsCommutative] (M : GradedModule.{w, w, w} A)
+  {A : SheafOfModules.GradedAlgebra.{w, w} R} [A.IsCommutative] (M : SheafOfModules.GradedModule.{w, w, w} A)
 
 /-- The sheafification unit of the total module is locally injective: on presheaves of abelian
 groups it *is* the sheafification unit. -/
-lemma GradedModule.isLocallyInjective_toUngradedSheaf :
+lemma _root_.Stacks.SheafOfModules.GradedModule.isLocallyInjective_toUngradedSheaf :
     Presheaf.IsLocallyInjective J
       ((PresheafOfModules.toPresheaf A.toPresheafGradedAlgebra.totalPresheaf).map
         M.toUngradedSheaf) :=
@@ -182,7 +182,7 @@ lemma GradedModule.isLocallyInjective_toUngradedSheaf :
     M.toPresheafGradedModule.totalPresheafMod.presheaf))
 
 /-- The sheafification unit of the total module is locally surjective. -/
-lemma GradedModule.isLocallySurjective_toUngradedSheaf :
+lemma _root_.Stacks.SheafOfModules.GradedModule.isLocallySurjective_toUngradedSheaf :
     Presheaf.IsLocallySurjective J
       ((PresheafOfModules.toPresheaf A.toPresheafGradedAlgebra.totalPresheaf).map
         M.toUngradedSheaf) :=
@@ -193,34 +193,34 @@ omit [J.WEqualsLocallyBijective RingCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [A.IsCommutative] in
 /-- The structure map of the ungraded realization factors the structure map of the ungraded
 realization of the algebra through the sheafification unit. -/
-theorem GradedModule.structureHom_comp_toTotalSheaf :
+theorem _root_.Stacks.SheafOfModules.GradedModule.structureHom_comp_toTotalSheaf :
     A.toPresheafGradedAlgebra.structureHom ≫ A.toPresheafGradedAlgebra.toTotalSheaf J =
       A.ungradedStructureMap.hom :=
   rfl
 
 /-- **The `R`-module underlying the total module `⨁ₙ Mₙ` of a graded module is the
 sheafification of the objectwise direct sum of the homogeneous pieces.** -/
-noncomputable def GradedModule.directSumIsoUngradedSheaf :
+noncomputable def _root_.Stacks.SheafOfModules.GradedModule.directSumIsoUngradedSheaf :
     (PresheafOfModules.sheafification (𝟙 R.obj)).obj
         (Stacks.directSum fun n : ℤ => (M.piece n).val) ≅
       (SheafOfModules.restrictScalars.{w} A.ungradedStructureMap).obj M.ungradedSheaf :=
   M.toPresheafGradedModule.directSumIsoRestrictScalars A.ungradedStructureMap
     (A.toPresheafGradedAlgebra.toTotalSheaf J) M.ungradedSheaf M.toUngradedSheaf
-    (GradedModule.structureHom_comp_toTotalSheaf (A := A) (J := J))
+    (SheafOfModules.GradedModule.structureHom_comp_toTotalSheaf (A := A) (J := J))
     (M.isLocallyInjective_toUngradedSheaf) (M.isLocallySurjective_toUngradedSheaf)
 
 /-- The comparison morphism from the direct sum over the **nonnegative** degrees. -/
-noncomputable def GradedModule.coprodDirectSumHom :
+noncomputable def _root_.Stacks.SheafOfModules.GradedModule.coprodDirectSumHom :
     (Stacks.directSum fun n : ℕ => (M.piece (n : ℤ)).val) ⟶
       ((SheafOfModules.restrictScalars.{w} A.ungradedStructureMap).obj M.ungradedSheaf).val :=
   Stacks.directSumNatToInt (fun n : ℤ => (M.piece n).val) ≫
     M.toPresheafGradedModule.directSumHom A.ungradedStructureMap
       (A.toPresheafGradedAlgebra.toTotalSheaf J) M.ungradedSheaf M.toUngradedSheaf
-      (GradedModule.structureHom_comp_toTotalSheaf (A := A) (J := J))
+      (SheafOfModules.GradedModule.structureHom_comp_toTotalSheaf (A := A) (J := J))
 
 /-- **The `R`-module underlying the total module of a graded module concentrated in nonnegative
 degrees is the coproduct of its homogeneous pieces.** -/
-noncomputable def GradedModule.coprodIsoUngradedSheaf
+noncomputable def _root_.Stacks.SheafOfModules.GradedModule.coprodIsoUngradedSheaf
     (hzero : ∀ n : ℤ, n < 0 → Limits.IsZero (M.piece n)) :
     (∐ fun n : ℕ => M.piece (n : ℤ)) ≅
       (SheafOfModules.restrictScalars.{w} A.ungradedStructureMap).obj M.ungradedSheaf :=

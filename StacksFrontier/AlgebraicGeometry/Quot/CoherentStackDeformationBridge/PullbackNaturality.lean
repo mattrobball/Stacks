@@ -115,10 +115,10 @@ end Stacks.Homology
 
 namespace AlgebraicGeometry.Space.CoherentSituation
 
-attribute [local instance] pointTopology
+attribute [local instance] Stacks.AlgebraicGeometry.Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
-  {ξ : CoherentObject D} {T' T'₂ : SchemesOver D.Y} {h : ξ.T ⟶ T'} {h₂ : ξ.T ⟶ T'₂}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : Stacks.AlgebraicGeometry.Space.CoherentSituation B S hS}
+  {ξ : Stacks.AlgebraicGeometry.Space.CoherentObject D} {T' T'₂ : Stacks.AlgebraicGeometry.Space.SchemesOver D.Y} {h : ξ.T ⟶ T'} {h₂ : ξ.T ⟶ T'₂}
 
 end AlgebraicGeometry.Space.CoherentSituation
 

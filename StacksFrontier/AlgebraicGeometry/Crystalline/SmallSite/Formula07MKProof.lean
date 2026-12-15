@@ -54,6 +54,7 @@ functors have isomorphic derived functors.
 * [Stacks Project, Tag 015M](https://stacks.math.columbia.edu/tag/015M)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -66,7 +67,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace Opposite
 
 universe w w' u
 
@@ -323,7 +324,7 @@ def leftSide07MKUnderivedPresheafIso :
     (Functor.isoWhiskerRight (crisToBigRanIso S S' fS fX hf).symm
         ((Functor.whiskeringLeft _ _ AddCommGrpCat.{u + 1}).obj
           (CrystallineThickening.restrictOpenFunctor A' ⋙ CrystallineThickening.ι S').op) ≪≫
-      TwoSquare.ranCommaIso _ _)
+      CategoryTheory.TwoSquare.ranCommaIso _ _)
 
 /-- The presheaf underlying the right-hand side of the base case of (07MK), as a right Kan
 extension along the projection of the right index category. -/
@@ -347,7 +348,7 @@ def rightSide07MKUnderivedPresheafIso :
     Functor.isoWhiskerLeft (sheafToPresheaf (smallTopology S) AddCommGrpCat.{u + 1} ⋙
         (Functor.whiskeringLeft _ _ AddCommGrpCat.{u + 1}).obj
           (pullbackSmallChangeBase S S' fS fX hf A').op)
-      (TwoSquare.ranCommaIso (pullbackOpensMap S S' fS fX hf A').op
+      (CategoryTheory.TwoSquare.ranCommaIso (pullbackOpensMap S S' fS fX hf A').op
         (forgetToOpens (pullbackSituation S S' fS fX hf A')).op)
 
 /-- The two right Kan extensions agree across the equivalence of index categories. -/
@@ -450,7 +451,7 @@ def leftSide07MKIso :
           CrystallineThickening.abelianAmbientRestriction A').rightDerivedFunctorPlus :=
   Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _
-      (Functor.rightDerivedFunctorPlusCompIsoOfExact _ _ _ (Iso.refl _))
+      (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact _ _ _ (Iso.refl _))
 
 /-- `R((T ⟶ T')_* ∘ τ_{U/T, *}) ≅ Rτ_{U/T, *} ⋙ R(T ⟶ T')_*`, `τ_{U/T, *}` preserving injectives
 ([Stacks, Tag 015M]). -/
@@ -459,7 +460,7 @@ def derivedPullbackTauZariskiCompIso :
       spaceZariskiPushforward (pullback.snd fS A'.obj.toBase).hom.base).rightDerivedFunctorPlus ≅
     (pullbackBaseTauDirectImage S S' fS fX hf A').rightDerivedFunctorPlus ⋙
       (spaceZariskiPushforward (pullback.snd fS A'.obj.toBase).hom.base).rightDerivedFunctorPlus :=
-  Functor.rightDerivedFunctorPlusCompIso _ _
+  CategoryTheory.Functor.rightDerivedFunctorPlusCompIso _ _
 
 /-- `R((T ⟶ T')_* ∘ τ_{U/T, *} ∘ (-)_U) ≅ R(-)_U ⋙ R((T ⟶ T')_* ∘ τ_{U/T, *})`, the pullback
 `F ↦ F_U` preserving injectives ([Stacks, Tag 015M]). -/
@@ -477,7 +478,7 @@ def pullbackAbelianSheafSingleIso :
     DerivedCategory.Plus.singleFunctor _ 0 ⋙
       (pullbackAbelianSheaf S S' fS fX hf A').rightDerivedFunctorPlus :=
   haveI := Stacks.Cohomology.LerayDegreewise.isIso_rightDerivedPlusUnitSingle
-    (pullbackAbelianSheaf S S' fS fX hf A') (Functor.rightAcyclic_of_exact _)
+    (pullbackAbelianSheaf S S' fS fX hf A') (CategoryTheory.Functor.rightAcyclic_of_exact _)
   asIso (Stacks.DerivedIndexing.rightDerivedPlusUnitSingle (pullbackAbelianSheaf S S' fS fX hf A'))
 
 /-- The right-hand side of (07MK), with `τ_{U/T, *}` read with target `T_Zar`. -/
@@ -512,7 +513,7 @@ def rightSide07MKIso :
 /-- **The displayed equation (07MK) of [Stacks, Tag 07MJ]** at one object `(U', T', δ')`. -/
 def formula07MK : Formula07MK.{w, w'} S S' fS fX hf A' :=
   leftSide07MKIso S S' fS fX hf A' ≪≫
-    Functor.isoWhiskerLeft _ (Functor.rightDerivedFunctorPlusNatIso
+    Functor.isoWhiskerLeft _ (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso
       (formulaBase07MK S S' fS fX hf A' ≪≫ rightSide07MKUnderivedIso S S' fS fX hf A')) ≪≫
     (rightSide07MKIso S S' fS fX hf A').symm
 
@@ -542,3 +543,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

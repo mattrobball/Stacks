@@ -28,11 +28,13 @@ spectrum `Spf B^∧ ⟶ Spf A` is an object of the category of Stacks 0DEE.
 * [Stacks Project, Tag 0ALI](https://stacks.math.columbia.edu/tag/0ALI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalRing
+open _root_.CategoryTheory TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -42,7 +44,7 @@ namespace EtaleCompletion
 
 section Geometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 end Geometry
 
@@ -64,10 +66,10 @@ which is topologically nilpotent, so a power of it already lies in the smaller `
 theorem ker_transitionMap_le_nilradical (Z : EtaleCompletion A)
     {J K : WeakIdealOfDefinitionIndex A} (hKJ : K.val ≤ J.val) :
     RingHom.ker (transitionMap Z.str hKJ) ≤ nilradical (Z.stage K) := by
-  have hstep : extendedIdeal Z.str J ≤
-      Ideal.comap (Ideal.Quotient.mk (extendedIdeal Z.str K)) (nilradical (Z.stage K)) := by
+  have hstep : TopologicalRing.extendedIdeal Z.str J ≤
+      Ideal.comap (Ideal.Quotient.mk (TopologicalRing.extendedIdeal Z.str K)) (nilradical (Z.stage K)) := by
     refine Ideal.map_le_iff_le_comap.mpr fun j hj ↦ ?_
-    change Ideal.Quotient.mk (extendedIdeal Z.str K) (Z.str j) ∈ nilradical (Z.stage K)
+    change Ideal.Quotient.mk (TopologicalRing.extendedIdeal Z.str K) (Z.str j) ∈ nilradical (Z.stage K)
     obtain ⟨n, hn⟩ := (J.property.2 j hj).exists_pow_mem_of_mem_nhds (K.property.1.mem_nhds
         K.val.zero_mem)
     refine mem_nilradical.mpr ⟨n, ?_⟩
@@ -110,7 +112,7 @@ theorem existsUnique_stageHom_of_le {J K : WeakIdealOfDefinitionIndex A} (hKJ : 
   let : Algebra (A ⧸ K.val) (Y.stage K) := (Y.stageStr K).toAlgebra
   let : Algebra (A ⧸ K.val) (Z.stage K) := (Z.stageStr K).toAlgebra
   have : Algebra.Etale (A ⧸ K.val) (Y.stage K) := Y.etale_stageStr K
-  have hN : (RingHom.ker (transitionMap Z.str hKJ)).IsLocallyNilpotent := fun x hx ↦
+  have hN : (Ideal.IsLocallyNilpotent (RingHom.ker (transitionMap Z.str hKJ))) := fun x hx ↦
     mem_nilradical.mp (ker_transitionMap_le_nilradical Z hKJ hx)
   set e := kerTransitionEquiv Z hKJ with hedef
   have hmk : ∀ x : Z.stage K,
@@ -159,7 +161,7 @@ end Rigidity
 section Chart
 
 variable [IsTopologicalRing A] [IsLinearTopology A A]
-  (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The formal spectrum of an object of the category of Stacks 0DEF is an object of the
 category of Stacks 0DEE over `Spf A`.** For an object `B^∧` of the category of Stacks 0DEF over
@@ -198,8 +200,9 @@ end Chart
 
 end EtaleCompletion
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -121,7 +121,7 @@ modules as `Stacks.AlgebraicGeometry.ProjectionFormula.isIso_projectionFormulaMa
 
 open AlgebraicGeometry CategoryTheory
 open scoped CategoryTheory.Prod
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

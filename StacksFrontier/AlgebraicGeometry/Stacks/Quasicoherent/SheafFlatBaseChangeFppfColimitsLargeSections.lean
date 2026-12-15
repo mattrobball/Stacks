@@ -105,61 +105,61 @@ namespace AlgebraicGeometry.Stack
 
 open Stacks.PresheafOfModules
 
-variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (E : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
 
 section Cartesian
 
-variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **An étale sheaf of modules cartesian on flat arrows between objects over affine schemes is
 locally quasi-coherent** (Stacks 06WJ), at module universe `max (u + 1) v w m`: the index functor
 sends a morphism of affine objects of a small étale site to an arrow of `𝒳` over an étale, hence
 flat, morphism of affine schemes, so each restriction to a small étale site is cartesian between
 affine objects, hence quasi-coherent (Descent, Proposition 03DX (2)). -/
-theorem isLocallyQuasicoherent_of_isCartesianOnFlatAffineArrows_freeModuleUniverse
+theorem _root_.Stacks.AlgebraicGeometry.Stack.isLocallyQuasicoherent_of_isCartesianOnFlatAffineArrows_freeModuleUniverse
     (G : PresheafOfModules.{max (u + 1) v w m}
-      (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj)
-    (hG : Presheaf.IsSheaf (associatedTopology B S hS p (etaleTopology B)) G.presheaf)
-    (hc : IsCartesianOnFlatAffineArrows.{u, v, w, m} B S hS p hp (etaleTopology B)
-      (etaleTopology_le_topology B) G) :
-    IsLocallyQuasicoherent B E h S hS p hp G := by
-  refine ⟨hG, fun x => ⟨restrictModuleToSmallEtale_isSheaf B E h S hS p hp x G hG, ?_⟩⟩
-  refine SmallEtale.isQuasicoherentOnSite_of_bijective_restrictionBaseChange_freeModuleUniverse.{
+      (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).obj)
+    (hG : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p (Stacks.AlgebraicGeometry.etaleTopology B)) G.presheaf)
+    (hc : Stacks.AlgebraicGeometry.Stack.IsCartesianOnFlatAffineArrows.{u, v, w, m} B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) G) :
+    Stacks.AlgebraicGeometry.Stack.IsLocallyQuasicoherent B E h S hS p hp G := by
+  refine ⟨hG, fun x => ⟨Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtale_isSheaf B E h S hS p hp x G hG, ?_⟩⟩
+  refine Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_of_bijective_restrictionBaseChange_freeModuleUniverse.{
     max v w m} B E h _ _ _ fun {T T'} g hT hT' => ?_
-  refine (bijective_restrictionBaseChange_restrictModuleToSmallEtale_iff_freeModuleUniverse.{u, v,
+  refine (Stacks.AlgebraicGeometry.Stack.bijective_restrictionBaseChange_restrictModuleToSmallEtale_iff_freeModuleUniverse.{u, v,
     w, m} B E h S hS p hp G x g).2 ?_
-  have := etale_etaleIndex_map B E h S hS p hp x g
-  have hf : Flat ((BigFppfOver.toScheme B S hS).map
-      (p.map ((etaleIndex B E h S hS p hp x).map g))) := inferInstance
-  exact hc _ hf (isAffine_etaleIndex_obj B E h S hS p hp x T hT)
-    (isAffine_etaleIndex_obj B E h S hS p hp x T' hT')
+  have := Stacks.AlgebraicGeometry.Stack.etale_etaleIndex_map B E h S hS p hp x g
+  have hf : Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+      (p.map ((Stacks.AlgebraicGeometry.Stack.etaleIndex B E h S hS p hp x).map g))) := inferInstance
+  exact hc _ hf (Stacks.AlgebraicGeometry.Stack.isAffine_etaleIndex_obj B E h S hS p hp x T hT)
+    (Stacks.AlgebraicGeometry.Stack.isAffine_etaleIndex_obj B E h S hS p hp x T' hT')
 
 /-- **An étale sheaf of modules cartesian on flat arrows between objects over affine schemes lies
 in `LQCoh^fbc(𝒪_𝒳)`**, at module universe `max (u + 1) v w m`. -/
-theorem isLocallyQuasicoherentWithSheafFlatBaseChange_of_isCartesianOnFlatAffineArrows
+theorem _root_.Stacks.AlgebraicGeometry.Stack.isLocallyQuasicoherentWithSheafFlatBaseChange_of_isCartesianOnFlatAffineArrows
     (G : PresheafOfModules.{max (u + 1) v w m}
-      (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj)
-    (hG : Presheaf.IsSheaf (associatedTopology B S hS p (etaleTopology B)) G.presheaf)
-    (hc : IsCartesianOnFlatAffineArrows.{u, v, w, m} B S hS p hp (etaleTopology B)
-      (etaleTopology_le_topology B) G) :
-    IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, v, w, max (u + 1) v w m}
+      (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).obj)
+    (hG : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p (Stacks.AlgebraicGeometry.etaleTopology B)) G.presheaf)
+    (hc : Stacks.AlgebraicGeometry.Stack.IsCartesianOnFlatAffineArrows.{u, v, w, m} B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) G) :
+    Stacks.AlgebraicGeometry.Stack.IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, v, w, max (u + 1) v w m}
       B E h S hS p hp G :=
-  have hL := isLocallyQuasicoherent_of_isCartesianOnFlatAffineArrows_freeModuleUniverse
+  have hL := Stacks.AlgebraicGeometry.Stack.isLocallyQuasicoherent_of_isCartesianOnFlatAffineArrows_freeModuleUniverse
     B E h S hS p hp G hG hc
-  ⟨hL, (hasSheafFlatBaseChangePropertyUnivLE_iff_isCartesianOnFlatAffineArrows.{u, v, w, m}
+  ⟨hL, (Stacks.AlgebraicGeometry.Stack.hasSheafFlatBaseChangePropertyUnivLE_iff_isCartesianOnFlatAffineArrows.{u, v, w, m}
     B E h S hS p hp G hL).2 hc⟩
 
 end Cartesian
 
-attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
-  wEqualsLocallyBijective_fppfAssociatedTopology_succ
+attribute [local instance] Stacks.AlgebraicGeometry.Stack.hasSheafify_fppfAssociatedTopology_succ
+  Stacks.AlgebraicGeometry.Stack.wEqualsLocallyBijective_fppfAssociatedTopology_succ
 
 section Succ
 
-variable {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+variable {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **Stacks 0771 (5), direct sums, for the fppf modules at module universe `u + 1`**: a direct
 sum of sheaves of modules on the fppf site of `𝒳` in `LQCoh^fbc(𝒪_𝒳)` lies in `LQCoh^fbc(𝒪_𝒳)`.
@@ -167,71 +167,71 @@ Over an object lying over an affine scheme, which is quasi-compact, sections com
 direct sum (Stacks 0935), so the base change maps of the direct sum along flat arrows between such
 objects are invertible. -/
 theorem
-    isClosedUnderColimitsOfShape_discrete_isLocallyQuasicoherentWithSheafFlatBaseChange_fppf_succ
+    _root_.Stacks.AlgebraicGeometry.Stack.isClosedUnderColimitsOfShape_discrete_isLocallyQuasicoherentWithSheafFlatBaseChange_fppf_succ
     (ι : Type w') [HasColimitsOfShape (Discrete ι) AddCommGrpCat.{u + 1}] :
     ObjectProperty.IsClosedUnderColimitsOfShape
-      (C := SheafOfModules.{u + 1} (ringStructureSheafCore B S hS p hp B.topology le_rfl))
-      (fun F => IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, u + 1, u, u + 1}
+      (C := SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp B.topology le_rfl))
+      (fun F => Stacks.AlgebraicGeometry.Stack.IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, u + 1, u, u + 1}
         B E h S hS p hp F.val) (Discrete ι) where
   colimitsOfShape_le := by
     rintro X ⟨c⟩
-    let R := ringStructureSheafCore B S hS p hp B.topology le_rfl
-    let J := associatedTopology B S hS p B.topology
-    have hev : ∀ x : 𝒳, IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) →
+    let R := Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp B.topology le_rfl
+    let J := Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p B.topology
+    have hev : ∀ x : 𝒳, IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x)) →
         IsColimit ((PresheafOfModules.evaluation _ (op x)).mapCocone
           ((SheafOfModules.forget R).mapCocone c.cocone)) := by
       intro x hx
-      have hqc : J.IsQuasiCompactObject x :=
-        GrothendieckTopology.isQuasiCompactObject_of_finite_refinements J x fun Sv hSv => by
+      have hqc : (Stacks.CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J x) :=
+        Stacks.CategoryTheory.GrothendieckTopology.isQuasiCompactObject_of_finite_refinements J x fun Sv hSv => by
           obtain ⟨n, W, g, hg, hcov⟩ :=
-            BigFppfOver.hasFiniteSubcovering_associatedTopology B S hS p hp x hx Sv hSv
+            Stacks.AlgebraicGeometry.BigFppfOver.hasFiniteSubcovering_associatedTopology B S hS p hp x hx Sv hSv
           exact ⟨n, W, g, hcov, hg⟩
       have := Stacks.Sites.sheafOfModules_sections_preserves_coproducts J R x hqc ι
       exact isColimitOfReflects (forget₂ (ModuleCat _) AddCommGrpCat.{u + 1})
         (isColimitOfPreserves (SheafOfModules.toSheaf.{u + 1} R ⋙
           (sheafSections J AddCommGrpCat.{u + 1}).obj (op x)) c.isColimit)
-    have hsh : Presheaf.IsSheaf (associatedTopology B S hS p (etaleTopology B))
+    have hsh : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p (Stacks.AlgebraicGeometry.etaleTopology B))
         X.val.presheaf :=
-      X.isSheaf.of_le (associatedTopology_mono B S hS p (etaleTopology_le_topology B))
-    refine isLocallyQuasicoherentWithSheafFlatBaseChange_of_isCartesianOnFlatAffineArrows.{u, u + 1,
+      X.isSheaf.of_le (Stacks.AlgebraicGeometry.Stack.associatedTopology_mono B S hS p (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B))
+    refine Stacks.AlgebraicGeometry.Stack.isLocallyQuasicoherentWithSheafFlatBaseChange_of_isCartesianOnFlatAffineArrows.{u, u + 1,
       u, u} B E h S hS p hp X.val hsh fun x y φ hφ hx hy => ?_
     rw [← ConcreteCategory.isIso_iff_bijective]
     refine isIso_restrictionBaseChange_of_isColimit_evaluation
-      (R := (structureSheaf B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj)
+      (R := (Stacks.AlgebraicGeometry.Stack.structureSheaf B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).obj)
       ((SheafOfModules.forget R).mapCocone c.cocone) φ.op (hev y hy) (hev x hx) fun i => ?_
     have hi := c.prop_diag_obj i
     rw [ConcreteCategory.isIso_iff_bijective]
-    exact (hasSheafFlatBaseChangePropertyUnivLE_iff_isCartesianOnFlatAffineArrows.{u, u + 1, u, u}
+    exact (Stacks.AlgebraicGeometry.Stack.hasSheafFlatBaseChangePropertyUnivLE_iff_isCartesianOnFlatAffineArrows.{u, u + 1, u, u}
       B E h S hS p hp (c.diag.obj i).val hi.1).1 hi.2 φ hφ hx hy
 
 /-- **Stacks 0771 (5), colimits of sequences, for the fppf modules at module universe `u + 1`**:
 the colimit of a sequence of sheaves of modules on the fppf site of `𝒳` in `LQCoh^fbc(𝒪_𝒳)` lies
 in `LQCoh^fbc(𝒪_𝒳)`. It is the cokernel of `1 - shift` on the direct sum, and the class is a weak
 Serre subcategory closed under direct sums. -/
-theorem isClosedUnderColimitsOfShape_nat_isLocallyQuasicoherentWithSheafFlatBaseChange_fppf_succ :
+theorem _root_.Stacks.AlgebraicGeometry.Stack.isClosedUnderColimitsOfShape_nat_isLocallyQuasicoherentWithSheafFlatBaseChange_fppf_succ :
     ObjectProperty.IsClosedUnderColimitsOfShape
-      (C := SheafOfModules.{u + 1} (ringStructureSheafCore B S hS p hp B.topology le_rfl))
-      (fun F => IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, u + 1, u, u + 1}
+      (C := SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp B.topology le_rfl))
+      (fun F => Stacks.AlgebraicGeometry.Stack.IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, u + 1, u, u + 1}
         B E h S hS p hp F.val) ℕ :=
-  have := isWeakSerreClass_isLocallyQuasicoherentWithSheafFlatBaseChange_fppf_succ
+  have := Stacks.AlgebraicGeometry.Stack.isWeakSerreClass_isLocallyQuasicoherentWithSheafFlatBaseChange_fppf_succ
     B E h S hS p hp
   have :=
-    isClosedUnderColimitsOfShape_discrete_isLocallyQuasicoherentWithSheafFlatBaseChange_fppf_succ
+    Stacks.AlgebraicGeometry.Stack.isClosedUnderColimitsOfShape_discrete_isLocallyQuasicoherentWithSheafFlatBaseChange_fppf_succ
       B E h S hS p hp ℕ
-  ObjectProperty.isClosedUnderColimitsOfShape_nat_of_isClosedUnderCokernels _
+  Stacks.CategoryTheory.ObjectProperty.isClosedUnderColimitsOfShape_nat_of_isClosedUnderCokernels _
 
 end Succ
 
 /-- **Stacks 0771 (5), colimits of sequences, for `Mod(𝒪_𝒳)` at module universe `u + 1`, for an
 algebraic stack**: `LQCoh^fbc(𝒪_𝒳)` is closed under colimits over `ℕ` in the sheaves of modules
 on the fppf site with sections in `Type (u + 1)`. -/
-instance isClosedUnderColimitsOfShape_nat_locallyQuasicoherentSheafFlatBaseChangeFppfModulesSucc
-    (𝒳 : AlgebraicStacks.{u, w} B S hS) :
+instance _root_.Stacks.AlgebraicGeometry.Stack.isClosedUnderColimitsOfShape_nat_locallyQuasicoherentSheafFlatBaseChangeFppfModulesSucc
+    (𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS) :
     ObjectProperty.IsClosedUnderColimitsOfShape
-      (C := SheafOfModules.{u + 1} (ringStructureSheafCore B S hS 𝒳.val.val.p
+      (C := SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids B.topology le_rfl))
-      (lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS 𝒳) ℕ :=
-  isClosedUnderColimitsOfShape_nat_isLocallyQuasicoherentWithSheafFlatBaseChange_fppf_succ
+      (Stacks.AlgebraicGeometry.Stack.lqcohSheafFbcFppfModules.{u, w, u + 1} B E h S hS 𝒳) ℕ :=
+  Stacks.AlgebraicGeometry.Stack.isClosedUnderColimitsOfShape_nat_isLocallyQuasicoherentWithSheafFlatBaseChange_fppf_succ
     B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
 
 end AlgebraicGeometry.Stack

@@ -130,7 +130,7 @@ theorem isZero_rightDerived_smallEtalePushforwardAb_colimit {Y : Scheme.{u}} (h 
     let E := pushforwardCohomologyPresheafEvaluationIso (K := Y.smallEtaleTopology)
       Ab.{u + 1} u p V
     let H := (pushforwardCohomologyPresheaf (K := Y.smallEtaleTopology) Ab.{u + 1} u ⋙
-      (evaluation X.Etaleᵒᵖ Ab.{u + 1}).obj (op V)).rightDerived p
+      (CategoryTheory.evaluation X.Etaleᵒᵖ Ab.{u + 1}).obj (op V)).rightDerived p
     have hpost : IsIso (colimit.post G H) :=
       isIso_colimit_post_rightDerived_sheafSections_of_qcqs.{0} p (u.obj V) hW G
     obtain ⟨z, hz⟩ : ∃ z, (colimit.post G H) z = E.inv.app (colimit G) ξ :=

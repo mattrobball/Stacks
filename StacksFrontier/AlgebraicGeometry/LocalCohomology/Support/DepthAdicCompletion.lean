@@ -39,10 +39,12 @@ the two local rings, and the fibre is the quotient by the extension of `p`.
 
 noncomputable section
 
-open IsLocalRing
-open scoped TensorProduct
+namespace Stacks
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -106,3 +108,4 @@ theorem depth_localized_adicCompletion
   rwa [hid, Ideal.smul_eq_mul, Ideal.mul_top] at h'
 
 end AlgebraicGeometry
+end Stacks

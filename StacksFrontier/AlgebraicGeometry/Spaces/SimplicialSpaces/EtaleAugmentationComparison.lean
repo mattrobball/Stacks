@@ -40,18 +40,20 @@ projections `W ×_X U_n → W`.
 * [Stacks Project, Tag 0D70](https://stacks.math.columbia.edu/tag/0D70)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.Pseudofunctor
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : SimplicialObject.Augmented (AlgebraicSpaces B S hS)}
 
-open EtaleComponent SimplicialSpacesEtaleSite SimplicialSiteSituation.Augmentation
+open EtaleComponent SimplicialSpacesEtaleSite _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation
 
 /-- Two morphisms of sheaves of types on `Cat.of X_{spaces, étale}` agree as soon as they agree
 on the sections over every object of `X_{spaces, étale}`. -/
@@ -96,7 +98,7 @@ abbrev augmentationToConst : A.left ⟶ (Functor.const _).obj A.right :=
 `(Spaces/U)_total`. -/
 theorem etaleSiteComparison_map_hom_eq {x y : EtaleTotal A} (f : x ⟶ y) :
     ((etaleSiteComparison A).map f).hom =
-      (Grothendieck.Hom.fiber ((phComparisonFunctor A).map f)).left :=
+      (CategoryTheory.Grothendieck.Hom.fiber ((phComparisonFunctor A).map f)).left :=
   (phComparisonFunctor_map_fiber_left f).symm
 
 /-- Base change along `a` of a morphism of `X_{spaces, étale}` in degree `n` is the comparison of
@@ -129,7 +131,7 @@ arrow of `U_étale` from `W ×_X U_n` to `W ×_X U_m`. -/
 theorem pullbackFunctor_map_constTransition {m n : SimplexCategory} (χ : m ⟶ n)
     (W : SpacesEtale B S hS A.right) :
     (pullbackFunctor (augmentationToConst A)).map (constTransition A χ W) =
-      (etaleSiteComparison A).map ((CoGrothendieck.ιNatTrans
+      (etaleSiteComparison A).map ((CategoryTheory.Pseudofunctor.CoGrothendieck.ιNatTrans
         (etaleSimplicialSite A).totalPseudofunctor χ.op).app (Sum.inl W : Index A m)) := by
   refine Hom.ext rfl (pullback.hom_ext ?_ ?_)
   · refine (pullback.lift_fst _ _ _).trans ?_
@@ -137,7 +139,7 @@ theorem pullbackFunctor_map_constTransition {m n : SimplexCategory} (χ : m ⟶ 
     exact ((congrArg (· ≫ (spacesBaseChange B S hS (A.hom.app (op m))).projection.app W)
       (etaleSiteComparison_map_hom_eq _)).trans (phBaseTransition_fst χ W)).symm
   · refine (pullback.lift_snd _ _ _).trans ?_
-    exact ((etaleSiteComparison A).map ((CoGrothendieck.ιNatTrans
+    exact ((etaleSiteComparison A).map ((CategoryTheory.Pseudofunctor.CoGrothendieck.ιNatTrans
       (etaleSimplicialSite A).totalPseudofunctor χ.op).app (Sum.inl W : Index A m))).w.symm
 
 /-! ### The comparison of the direct images -/
@@ -202,7 +204,7 @@ theorem pushforwardDiagram_etaleSiteComparison_map_app_aux
         ((etaleSiteComparisonRingedToposHom A).toToposHom.pushforward.obj F)).hom.app
         (op W) =
       ((etaleSiteComparisonRingedToposHom A).toToposHom.pushforward.obj F).obj.map
-        ((CoGrothendieck.ιNatTrans (etaleSimplicialSite A).totalPseudofunctor χ.op).app
+        ((CategoryTheory.Pseudofunctor.CoGrothendieck.ιNatTrans (etaleSimplicialSite A).totalPseudofunctor χ.op).app
           (Sum.inl W : Index A m)).op :=
   transition_app_eq _ χ W
 
@@ -324,7 +326,7 @@ the limit of the cosimplicial system of sections over the base changes `W ×_X U
 abbrev etaleStrictPushforward (F : Sheaf (topology A.left) (Type (u + 1))) :
     Sheaf (C := Cat.of (SpacesEtale B S hS A.right)) (SpacesEtale.topology B S hS A.right)
       (Type (u + 1)) :=
-  (pushforward (etaleSituation A) (Cat.of (SpacesEtale B S hS A.right))
+  (CategoryTheory.SimplicialSiteSituation.Augmentation.pushforward (etaleSituation A) (Cat.of (SpacesEtale B S hS A.right))
     (SpacesEtale.topology B S hS A.right) (etaleAugmentation A)).obj
     ((etaleSiteComparisonRingedToposHom A).toToposHom.pushforward.obj F)
 
@@ -629,7 +631,7 @@ abbrev etaleStrictPushforwardFunctor :
       Sheaf (C := Cat.of (SpacesEtale B S hS A.right)) (SpacesEtale.topology B S hS A.right)
         (Type (u + 1)) :=
   (etaleSiteComparisonRingedToposHom A).toToposHom.pushforward ⋙
-    pushforward (etaleSituation A) (Cat.of (SpacesEtale B S hS A.right))
+    CategoryTheory.SimplicialSiteSituation.Augmentation.pushforward (etaleSituation A) (Cat.of (SpacesEtale B S hS A.right))
       (SpacesEtale.topology B S hS A.right) (etaleAugmentation A)
 
 /-- The counit of the Kan extension along the functor forgetting the degree, at `(n, W)`, is
@@ -877,3 +879,4 @@ def etaleAugmentationTwoIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -29,11 +29,13 @@ reflects pseudo-coherence.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex.DerivedExtensionScalars StacksDraft.DerivedModel
+namespace Stacks
+open _root_.CategoryTheory CochainComplex.DerivedExtensionScalars StacksDraft.DerivedModel
 
 universe u v w wR wA wR' wA'
 
 namespace CochainComplex.DerivedExtensionScalars.TotalDerivedExtensionScalars
+open scoped _root_.CochainComplex
 
 /-- **Derived extension of scalars does not depend on the models.** For derived extensions of
 scalars `D` and `D'` along `f : R →+* A`, built in the models `hR, hA` and `hR', hA'` of the
@@ -97,3 +99,4 @@ theorem IsPseudoCoherentIn.of_totalDerivedExtensionScalars_quotient {J : Ideal R
     (by rwa [Ideal.mk_ker]) Dq K).1 hK
 
 end StacksDraft.PseudoCoherence
+end Stacks

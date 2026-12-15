@@ -50,8 +50,8 @@ spelled through the monoidal product of Tag 01CA, which is that spelling. -/
 @[stacks 01CD "the pullback of a tensor product of sheaves of modules on a scheme, read at the \
   spelling of the tensor product that the Grothendieck ring of Tag 0FDK multiplies with"]
 def pullbackTensorObjRingedSpaceIso {X Y : Scheme.{u}} (f : X ⟶ Y) (A B : Y.Modules) :
-    (Scheme.Modules.pullback f).obj (Scheme.Modules.tensorObjRingedSpace Y A B) ≅
-      Scheme.Modules.tensorObjRingedSpace X ((Scheme.Modules.pullback f).obj A)
+    (Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace Y A B) ≅
+      AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace X ((Scheme.Modules.pullback f).obj A)
         ((Scheme.Modules.pullback f).obj B) :=
   @asIso _ _ _ _
     (Stacks.PullbackTensorCoherence.pullbackTensorComparison f.toLRSHom.toShHom A B)

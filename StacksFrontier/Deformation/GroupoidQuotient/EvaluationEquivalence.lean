@@ -30,10 +30,11 @@ morphism of groupoids in functors is the same data as a morphism of the associat
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -564,3 +565,4 @@ end GroupoidInFunctors
 end
 
 end Deformation
+end Stacks

@@ -87,7 +87,7 @@ namespace Stacks.StrictHenselization.QuotientDescent
 
 
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- A local ring is its own localization at any prime equal to its maximal ideal. -/
 private theorem isLocalization_atPrime_of_eq_maximalIdeal {R : Type*} [CommRing R] [IsLocalRing R]
@@ -317,21 +317,21 @@ Lemma 04GP, which by Lemma 08HT determine a strict henselization up to isomorphi
 henselization; the conclusion asserts the same properties for `R/I → Rsh/I Rsh`.
 `IsSepClosure κ κ_sh` is items (2) and (5) together. `I R^{sh}` is `I.map (algebraMap R Rsh)`, and
 the `R/I`-algebra structure on `Rsh/I Rsh` is Mathlib's induced one. See the module docstring."]
-public theorem IsLocalRing.strictHenselization_quotient {R Rsh : Type u} [CommRing R]
+public theorem _root_.Stacks.IsLocalRing.strictHenselization_quotient {R Rsh : Type u} [CommRing R]
     [CommRing Rsh] [IsLocalRing R] [Algebra R Rsh] [HenselianLocalRing Rsh]
-    [IsLocalHom (algebraMap R Rsh)] [IsSepClosure (ResidueField R) (ResidueField Rsh)]
+    [IsLocalHom (algebraMap R Rsh)] [IsSepClosure (_root_.IsLocalRing.ResidueField R) (_root_.IsLocalRing.ResidueField Rsh)]
     (hind : (CommAlgCat.etale.{u} R).ind.{u} (CommAlgCat.of R Rsh))
-    (hmax : (maximalIdeal R).map (algebraMap R Rsh) = maximalIdeal Rsh)
-    (I : Ideal R) (hI : I ≤ maximalIdeal R) :
+    (hmax : (_root_.IsLocalRing.maximalIdeal R).map (algebraMap R Rsh) = _root_.IsLocalRing.maximalIdeal Rsh)
+    (I : Ideal R) (hI : I ≤ _root_.IsLocalRing.maximalIdeal R) :
     ∃ (_ : IsLocalRing (R ⧸ I)) (_ : IsLocalRing (Rsh ⧸ I.map (algebraMap R Rsh)))
         (_ : IsLocalHom (algebraMap (R ⧸ I) (Rsh ⧸ I.map (algebraMap R Rsh)))),
       HenselianLocalRing (Rsh ⧸ I.map (algebraMap R Rsh)) ∧
       (CommAlgCat.etale.{u} (R ⧸ I)).ind.{u}
         (CommAlgCat.of (R ⧸ I) (Rsh ⧸ I.map (algebraMap R Rsh))) ∧
-      (maximalIdeal (R ⧸ I)).map (algebraMap (R ⧸ I) (Rsh ⧸ I.map (algebraMap R Rsh))) =
-        maximalIdeal (Rsh ⧸ I.map (algebraMap R Rsh)) ∧
-      IsSepClosure (ResidueField (R ⧸ I))
-        (ResidueField (Rsh ⧸ I.map (algebraMap R Rsh))) :=
+      (_root_.IsLocalRing.maximalIdeal (R ⧸ I)).map (algebraMap (R ⧸ I) (Rsh ⧸ I.map (algebraMap R Rsh))) =
+        _root_.IsLocalRing.maximalIdeal (Rsh ⧸ I.map (algebraMap R Rsh)) ∧
+      IsSepClosure (_root_.IsLocalRing.ResidueField (R ⧸ I))
+        (_root_.IsLocalRing.ResidueField (Rsh ⧸ I.map (algebraMap R Rsh))) :=
   Stacks.StrictHenselization.QuotientDescent.solution hind hmax I hI
 
 end

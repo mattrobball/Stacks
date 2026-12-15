@@ -96,11 +96,11 @@ public theorem CoherentTriple.notMem_supp_cokernelTriple_mulSectionTwistZ {A : T
     (σ : Stacks.Ample.unitModule (Stacks.Divisors.puncturedSpectrum A).toScheme ⟶ L.F)
     (σ₀ : Stacks.Ample.unitModule (closedFibre A f) ⟶ L.F₀)
     (hcompat :
-      ((Scheme.Modules.pullbackUnitIso (morphismRestrict (closedImmersion A f)
+      ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (morphismRestrict (closedImmersion A f)
             (Stacks.Divisors.puncturedSpectrum A))).inv ≫
           (Scheme.Modules.pullback (morphismRestrict (closedImmersion A f)
             (Stacks.Divisors.puncturedSpectrum A))).map σ) ≫ L.alpha.hom =
-        (Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι).inv ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι).inv ≫
           (Scheme.Modules.pullback (puncturedClosedFibre A f).ι).map σ₀)
     (m : ℤ)
     (htf : IsFTorsionFree A f
@@ -136,11 +136,11 @@ public theorem CoherentTriple.dimension_drop_cokernelTriple_mulSectionTwistZ {A 
     (σ : Stacks.Ample.unitModule (Stacks.Divisors.puncturedSpectrum A).toScheme ⟶ L.F)
     (σ₀ : Stacks.Ample.unitModule (closedFibre A f) ⟶ L.F₀)
     (hcompat :
-      ((Scheme.Modules.pullbackUnitIso (morphismRestrict (closedImmersion A f)
+      ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (morphismRestrict (closedImmersion A f)
             (Stacks.Divisors.puncturedSpectrum A))).inv ≫
           (Scheme.Modules.pullback (morphismRestrict (closedImmersion A f)
             (Stacks.Divisors.puncturedSpectrum A))).map σ) ≫ L.alpha.hom =
-        (Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι).inv ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι).inv ≫
           (Scheme.Modules.pullback (puncturedClosedFibre A f).ι).map σ₀)
     (m : ℤ)
     (htf : IsFTorsionFree A f
@@ -180,11 +180,11 @@ public theorem
     (σ : Stacks.Ample.unitModule (Stacks.Divisors.puncturedSpectrum A).toScheme ⟶ L.F)
     (σ₀ : Stacks.Ample.unitModule (closedFibre A f) ⟶ L.F₀)
     (hcompat :
-      ((Scheme.Modules.pullbackUnitIso (morphismRestrict (closedImmersion A f)
+      ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (morphismRestrict (closedImmersion A f)
             (Stacks.Divisors.puncturedSpectrum A))).inv ≫
           (Scheme.Modules.pullback (morphismRestrict (closedImmersion A f)
             (Stacks.Divisors.puncturedSpectrum A))).map σ) ≫ L.alpha.hom =
-        (Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι).inv ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι).inv ≫
           (Scheme.Modules.pullback (puncturedClosedFibre A f).ι).map σ₀)
     (m : ℤ)
     (htf : IsFTorsionFree A f

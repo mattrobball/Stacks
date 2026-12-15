@@ -86,9 +86,10 @@ of step 2 imports that file, so the carrier for this assertion cannot live there
 * [Stacks Project, Tag 064M](https://stacks.math.columbia.edu/tag/064M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
 
 universe u
 
@@ -153,7 +154,7 @@ theorem flat_baseAlternatingCechComplexBaseChange_X
     {p : W' ⟶ W} (hsq : IsPullback p g' g (Spec.map (CommRingCat.ofHom φ)))
     (F : W.Modules) [F.IsQuasicoherent] {I : Type u} [Finite I]
     (U : I → W.Opens) (hU : (⊤ : W.Opens) = ⨆ i, U i) (hUaff : ∀ i, IsAffineOpen (U i))
-    (hflat : IsFlatOver g.toLRSHom.toShHom F) (n : ℤ) :
+    (hflat : AlgebraicGeometry.IsFlatOver g.toLRSHom.toShHom F) (n : ℤ) :
     Module.Flat A ((baseAlternatingCechComplex g' (fun i ↦ p ⁻¹ᵁ U i)
       (top_eq_iSup_preimage p U hU) ((Scheme.Modules.pullback p).obj F)).X n) := by
   let : Algebra Λ A := φ.toAlgebra
@@ -186,8 +187,8 @@ def obstructionFunctorHomologyIso {A : Type u} [CommRing A] {X : Scheme.{u}}
 
 /-! ### Assertion (b) of Stacks 07YW -/
 
-open Deformation.Artin.SectionsPerfectComplex (tensorComplex)
-open Deformation.Artin.SectionsCechBaseChange (baseAlternatingCechTensorIso)
+open _root_.Stacks.Deformation.Artin.SectionsPerfectComplex (tensorComplex)
+open _root_.Stacks.Deformation.Artin.SectionsCechBaseChange (baseAlternatingCechTensorIso)
 
 /-- **[Stacks, Tag 07YW], the obstruction spaces.** Let `Λ` be Noetherian, let
 `g : W ⟶ Spec Λ` be proper and let `𝓕` be a coherent `𝒪_W`-module flat over `Λ`. Then there is a
@@ -207,8 +208,8 @@ is the source's reformulation `𝒪_x(M) = H²(K ⊗^𝐋_A M)` with `K = (N ⊗
 @[stacks 07YW "the obstruction spaces of the example of Tag 07YH are 𝒪_x(M) = H¹(N ⊗_Λ M)"]
 theorem exists_finiteProjectiveModel_obstructionSpace {Λ : Type u} [CommRing Λ]
     {W : Scheme.{u}} (g : W ⟶ Spec (CommRingCat.of Λ)) (F : W.Modules)
-    [IsNoetherianRing Λ] [IsProper g] [F.IsCoherent]
-    (hflat : IsFlatOver g.toLRSHom.toShHom F) :
+    [IsNoetherianRing Λ] [IsProper g] [(Root.SheafOfModules.IsCoherent F)]
+    (hflat : AlgebraicGeometry.IsFlatOver g.toLRSHom.toShHom F) :
     ∃ (N : CochainComplex (ModuleCat.{u} Λ) ℤ) (a b : ℤ),
       N.IsStrictlyGE a ∧ N.IsStrictlyLE b ∧
         (∀ i : ℤ, Module.Finite Λ (N.X i)) ∧ (∀ i : ℤ, Module.Projective Λ (N.X i)) ∧
@@ -283,8 +284,8 @@ is unconditional. -/
   universally computes the cohomology of 𝓕"]
 theorem exists_finiteProjectiveModel_homology_iso_obstruction {Λ : Type u} [CommRing Λ]
     {W : Scheme.{u}} (g : W ⟶ Spec (CommRingCat.of Λ)) (F : W.Modules)
-    [IsNoetherianRing Λ] [IsProper g] [F.IsCoherent]
-    (hflat : IsFlatOver g.toLRSHom.toShHom F) :
+    [IsNoetherianRing Λ] [IsProper g] [(Root.SheafOfModules.IsCoherent F)]
+    (hflat : AlgebraicGeometry.IsFlatOver g.toLRSHom.toShHom F) :
     ∃ (N : CochainComplex (ModuleCat.{u} Λ) ℤ) (a b : ℤ),
       N.IsStrictlyGE a ∧ N.IsStrictlyLE b ∧
         (∀ i : ℤ, Module.Finite Λ (N.X i)) ∧ (∀ i : ℤ, Module.Projective Λ (N.X i)) ∧
@@ -311,3 +312,4 @@ theorem exists_finiteProjectiveModel_homology_iso_obstruction {Λ : Type u} [Com
 end Deformation.Artin.SectionsObstructionModel
 
 end
+end Stacks

@@ -37,6 +37,7 @@ K-groups.
 * [Stacks Project, Tag 0EAY](https://stacks.math.columbia.edu/tag/0EAY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -285,3 +286,4 @@ theorem milnorKTransport_comp_apply (φ : k₁ →+* k₂) (ψ : k₂ →+* k₃
   DFunLike.congr_fun (milnorKTransport_comp φ ψ n) y
 
 end
+end Stacks

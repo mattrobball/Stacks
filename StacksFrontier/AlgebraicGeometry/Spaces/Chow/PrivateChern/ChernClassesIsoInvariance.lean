@@ -32,13 +32,15 @@ Then `c_n(ℰ) ∩ - = c_n(ℰ') ∩ -` for every `n`, for the Chern classes of 
 * [Stacks Project, Tag 01OB](https://stacks.math.columbia.edu/tag/01OB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 section Scheme
 
@@ -47,19 +49,19 @@ open Stacks.AlgebraicGeometry Stacks.AlgebraicGeometry.ProjShared
   Stacks.AlgebraicGeometry.RelativeProjTwistGlue
   Stacks.AlgebraicGeometry.RelativeProjMapDomain Stacks.AlgebraicGeometry.ProjBundleSurjection
 
-variable {S : Scheme.{u}} {A B : SheafGradedAlgebra S} {ψ : SheafGradedAlgebraHom A B}
+variable {S : AlgebraicGeometry.Scheme.{u}} {A B : SheafGradedAlgebra S} {ψ : SheafGradedAlgebraHom A B}
 
 /-- The morphism of relative projective spectra induced by a homomorphism of graded algebras
 which is surjective on affine sections and an isomorphism in every large degree is an
 isomorphism. -/
 theorem isIso_projBundleSurjectionMap (hψ : SurjectiveOnAffineSections ψ)
-    (hiso : ∀ᶠ d : ℕ in Filter.atTop, IsIso (ψ.app (d : ℤ))) : IsIso (map hψ) := by
-  change MorphismProperty.isomorphisms Scheme (map hψ)
-  refine IsZariskiLocalAtTarget.of_iSup_eq_top
+    (hiso : ∀ᶠ d : ℕ in Filter.atTop, IsIso (ψ.app (d : ℤ))) : IsIso (ProjBundleSurjection.map hψ) := by
+  change MorphismProperty.isomorphisms AlgebraicGeometry.Scheme (ProjBundleSurjection.map hψ)
+  refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top
     (fun U : AffineOpen S => ((relativeProj A).chart U.val U.property).opensRange)
     (iSup_opensRange_chart_eq_top (relativeProj A)) fun U => ?_
   have e₁ : Arrow.mk (ProjBundleSurjection.chartMap hψ U.val U.property) ≅
-      Arrow.mk (pullback.snd (map hψ) ((relativeProj A).chart U.val U.property)) :=
+      Arrow.mk (pullback.snd (ProjBundleSurjection.map hψ) ((relativeProj A).chart U.val U.property)) :=
     Arrow.isoMk ((isPullback_chart hψ U.val U.property).isoIsPullback _ _
       (IsPullback.of_hasPullback _ _)) (Iso.refl _)
   have hc : IsIso (ProjBundleSurjection.chartMap hψ U.val U.property) := by
@@ -68,11 +70,11 @@ theorem isIso_projBundleSurjectionMap (hψ : SurjectiveOnAffineSections ψ)
       (eventually_bijective_gradedAddHom ψ hiso U.val)
     rw [ProjBundleSurjection.chartMap, mapHomOfTop]
     infer_instance
-  exact (MorphismProperty.arrow_mk_iso_iff (P := MorphismProperty.isomorphisms Scheme)
+  exact (MorphismProperty.arrow_mk_iso_iff (P := MorphismProperty.isomorphisms AlgebraicGeometry.Scheme)
     (e₁.trans
-        (morphismRestrictOpensRange (map hψ) ((relativeProj A).chart U.val U.property)).symm)).mp hc
+        (AlgebraicGeometry.morphismRestrictOpensRange (ProjBundleSurjection.map hψ) ((relativeProj A).chart U.val U.property)).symm)).mp hc
 
-variable {X : Scheme.{u}} {E₁ E₂ : X.Modules}
+variable {X : AlgebraicGeometry.Scheme.{u}} {E₁ E₂ : X.Modules}
 
 /-- The homomorphism of symmetric algebras of `Stacks.SymGraded.schemeSymAlgebraHom` is the one
 given by the universal property of the symmetric algebra. -/
@@ -107,9 +109,9 @@ end Scheme
 
 section Chart
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
-  {E F : Modules.{u, u} B S hS X.obj X.property} [hE : E.IsQuasicoherentOnSite]
-  [hF : F.IsQuasicoherentOnSite] (hfreeE : SheafOfModules.IsFiniteLocallyFreeOnSite E)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+  {E F : Modules.{u, u} B S hS X.obj X.property} [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
+  [hF : (SheafOfModules.IsQuasicoherentOnSite F)] (hfreeE : SheafOfModules.IsFiniteLocallyFreeOnSite E)
   (hfreeF : SheafOfModules.IsFiniteLocallyFreeOnSite F) (q : E ⟶ F)
   (hq : ∀ V : SmallEtale B S hS X.obj, Epi (chartModuleMap q V))
 
@@ -215,3 +217,4 @@ end ChernClasses
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

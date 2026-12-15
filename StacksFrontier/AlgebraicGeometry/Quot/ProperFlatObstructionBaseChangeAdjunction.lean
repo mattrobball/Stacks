@@ -46,7 +46,7 @@ compatibility of `f_*.mapDerivedCategory` with the single functors applies direc
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.RingedToposHom
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.RingedToposHom
 
 universe u
 
@@ -56,7 +56,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] pushforwardModules_additive pushforwardModules_preservesFiniteLimits
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -64,7 +64,7 @@ variable {X Y : RingedSite.{u, u, u}}
   [Y.J.HasSheafCompose (forget AddCommGrpCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 section Exact
 

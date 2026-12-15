@@ -52,17 +52,19 @@ for is `AlgebraicGeometry.Scheme.isMulCommutative_ringCatSheaf`.
 * [Stacks Project, Tag 0BEF](https://stacks.math.columbia.edu/tag/0BEF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The restriction of a global function to an open. -/
 def restrictTop (a : Γ(X, ⊤)) (U : X.Opens) : Γ(X, U) :=
@@ -174,7 +176,7 @@ theorem globalSmul_eq_smul_id (a : Γ(X, ⊤)) (M : X.Modules) : globalSmul a M 
   rw [smul_hom_def, Category.comp_id]
 
 /-- **Global sections is a `Γ(X, ⊤)`-linear functor.** -/
-instance moduleGlobalSections_linear (X : Scheme.{u}) :
+instance moduleGlobalSections_linear (X : AlgebraicGeometry.Scheme.{u}) :
     Functor.Linear ↥Γ(X, ⊤) (moduleGlobalSections X) where
   map_smul {M N} φ a := by
     change (moduleGlobalSections X).map (globalSmul a M ≫ φ) = _
@@ -185,23 +187,23 @@ instance moduleGlobalSections_linear (X : Scheme.{u}) :
     rw [h, Linear.smul_comp, Category.id_comp]
 
 /-- **The right derived functors of global sections are `Γ(X, ⊤)`-linear.** -/
-instance rightDerived_moduleGlobalSections_linear (X : Scheme.{u}) (p : ℕ) :
+instance rightDerived_moduleGlobalSections_linear (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) :
     Functor.Linear ↥Γ(X, ⊤) ((moduleGlobalSections X).rightDerived p) :=
   Stacks.DerivedLinear.rightDerived_linear _ p
 
 /-! ### The terminal open -/
 
 /-- **The terminal object of the category of opens of a scheme is the whole space.** -/
-theorem terminal_opens_eq_top (X : Scheme.{u}) : (⊤_ (Opens X)) = (⊤ : X.Opens) :=
+theorem terminal_opens_eq_top (X : AlgebraicGeometry.Scheme.{u}) : (⊤_ (Opens X)) = (⊤ : X.Opens) :=
   le_antisymm le_top (leOfHom (terminal.from (⊤ : X.Opens)))
 
-variable (k : Type u) [Field k] (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The image in `Γ(X, ⊤)` of a scalar `c ∈ k` under the ring map induced by the structure
 morphism `f : X ⟶ Spec k`: the ring map through which `AlgebraicGeometry.cohomologyOverField`
 restricts scalars. -/
 def baseScalarSection (c : k) : Γ(X, ⊤) :=
-  ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom c
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom c
 
 /-- **Multiplication by the image of `c ∈ k` induces multiplication by `c` on cohomology.** -/
 theorem cohomologyOverFieldMap_globalSmul (c : k) (M : X.Modules) (p : ℕ)
@@ -212,7 +214,7 @@ theorem cohomologyOverFieldMap_globalSmul (c : k) (M : X.Modules) (p : ℕ)
     rw [globalSmul_eq_smul_id, Functor.map_smul, CategoryTheory.Functor.map_id]
   with_unfolding_all
     change (ModuleCat.restrictScalars
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom).map
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom).map
       (((moduleGlobalSections X).rightDerived p).map (globalSmul (baseScalarSection k f c) M)) z = _
     rw [hlin]
     rfl
@@ -220,3 +222,4 @@ theorem cohomologyOverFieldMap_globalSmul (c : k) (M : X.Modules) (p : ℕ)
 end AlgebraicGeometry
 
 end
+end Stacks

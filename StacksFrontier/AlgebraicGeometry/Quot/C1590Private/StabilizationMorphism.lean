@@ -40,13 +40,15 @@ groupoids over the big fppf site of `Spec(ℤ)` sending a family to a model of i
   it, and a morphism of families to the morphism of models compatible with the contractions.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -299,3 +301,4 @@ end Functor
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

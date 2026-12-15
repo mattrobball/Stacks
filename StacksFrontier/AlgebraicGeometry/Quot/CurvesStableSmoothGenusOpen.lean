@@ -66,16 +66,18 @@ in place of its two cohomological inputs, which is all of them that proof uses.
 * [Stacks Project, Tag 0E0E](https://stacks.math.columbia.edu/tag/0E0E)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -156,3 +158,4 @@ theorem isOpenCurvesLocus_isSmoothH0Family_and_hasGenus_of_isH01 (g : ℕ)
 end AlgebraicGeometry
 
 end
+end Stacks

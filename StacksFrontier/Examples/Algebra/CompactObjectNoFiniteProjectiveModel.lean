@@ -221,7 +221,7 @@ makes `cohomologyFunctor` ill-typed at `implicit` transparency.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits DifferentialGradedModule
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.DifferentialGradedModule
 open scoped DirectSum TensorProduct
 
 namespace Stacks.Examples
@@ -1081,7 +1081,7 @@ compactness of `E` enters only to discharge the first conjunct. -/
 @[stacks 09R5]
 theorem exists_isCompactObject_not_representable_by_finite_gradedProjective :
     ∃ (A : DifferentialGradedAlgebra.{0, 0} (ZMod 2)) (E : derivedCategory' A),
-      IsCompactObject.{0} E ∧
+      CategoryTheory.IsCompactObject.{0} E ∧
         ¬ ∃ P : DifferentialGradedModule.{0, 0, 0} A, IsFinite P ∧
             Stacks.DifferentialGraded.DGModule.IsProjectiveAsGradedModule.{0, 0, 0, 0}
               (Unbundled.module P) ∧
@@ -1222,7 +1222,7 @@ statement. Neither carries a Stacks tag; see the implementation notes of this fi
 theorem not_forall_exists_finite_gradedProjective_of_isCompactObject :
     ¬ ∀ (A : DifferentialGradedAlgebra.{0, 0} (ZMod 2)) (c : ℤ),
         (∀ n : ℤ, c ≤ |n| → A.grading n = ⊥) →
-        ∀ E : derivedCategory' A, IsCompactObject.{w} E →
+        ∀ E : derivedCategory' A, CategoryTheory.IsCompactObject.{w} E →
           ∃ P : DifferentialGradedModule.{0, 0, 0} A, IsFinite P ∧
             Stacks.DifferentialGraded.DGModule.IsProjectiveAsGradedModule.{0, 0, 0, 0}
               (Unbundled.module P) ∧

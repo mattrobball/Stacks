@@ -25,9 +25,10 @@ This file also compares the derived Hom models over `A` and over `ULift A`, and 
 * [Stacks Project, Tag 0A82](https://stacks.math.columbia.edu/tag/0A82)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -706,3 +707,4 @@ public theorem nonempty_localCohomology_iso_single_homology_zero
 end Dualizing.LocalDuality
 
 end
+end Stacks

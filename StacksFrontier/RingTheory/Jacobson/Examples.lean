@@ -82,6 +82,7 @@ spectrum to the generic point of `Spec ℤ`, which is not closed.
 * [Stacks Project, Tag 02CC](https://stacks.math.columbia.edu/tag/02CC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 
@@ -576,3 +577,4 @@ theorem prod_field_isJacobsonRing
   ext J
   exact and_congr_right fun _ => ⟨Ideal.IsMaximal.isPrime, hmax J⟩
 end
+end Stacks

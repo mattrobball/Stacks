@@ -48,20 +48,22 @@ properties used here are taken as inputs
   where the geometric fibre is connected.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.ProperFlatStein
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Compare
 
@@ -69,7 +71,7 @@ variable {P Y Y' : AlgebraicSpaces B S hS} (g : P ⟶ Y) (h : Y' ⟶ Y)
 
 /-- The fibre product of algebraic spaces, read as a presheaf, is the fibre product of
 presheaves. -/
-def pullbackObjIso : (pullback g h).obj ≅ pullback g.hom h.hom :=
+def pullbackObjIso : (Limits.pullback g h).obj ≅ Limits.pullback g.hom h.hom :=
   PreservesPullback.iso (ObjectProperty.ι _) g h
 
 /-- The comparison `pullbackObjIso` followed by the second projection of the fibre product of
@@ -87,11 +89,11 @@ theorem pullbackObjIso_hom_fst :
 /-- The fibre product of presheaves of two morphisms of algebraic spaces, as an algebraic
 space. -/
 abbrev presheafPullback : AlgebraicSpaces B S hS :=
-  ⟨pullback g.hom h.hom,
+  ⟨Limits.pullback g.hom h.hom,
       isAlgebraicSpace_pullback B S hS g.hom h.hom P.property Y'.property Y.property⟩
 
 /-- The comparison isomorphism of algebraic spaces between the two fibre products. -/
-def pullbackPresheafIso : pullback g h ≅ presheafPullback g h :=
+def pullbackPresheafIso : Limits.pullback g h ≅ presheafPullback g h :=
   (ObjectProperty.fullyFaithfulι _).preimageIso (pullbackObjIso g h)
 
 /-- The comparison `pullbackPresheafIso` followed by the second projection of
@@ -133,7 +135,7 @@ theorem pointsMap_residueFieldSiteHom (z : points B S hS (yoneda.obj U))
       z := by
   apply injective_pointsToScheme B S hS U
   rw [pointsToScheme_pointsMap_yoneda]
-  exact Scheme.fromSpecResidueField_apply _ _
+  exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
 
 /-- The second projection of a fibre product of algebraic spaces is proper if `g` is. -/
 private theorem isProper_pullback_snd {P Y Y' : AlgebraicSpaces B S hS} {g : P ⟶ Y} (h : Y' ⟶ Y)
@@ -169,9 +171,9 @@ theorem fibreBettiFunction_structureModule_eq_one
   have hq'fp : IsFinitePresentation B S hS q'.hom :=
     (isFinitePresentation_isStableUnderBaseChange B S hS).of_isPullback sq hfp
   have hred' : ∀ w : GeometricPoint B S hS (yoneda.obj T),
-      HasEtaleLocalProperty B (Spec (.of w.val.carrier)) w.val.contained
+      HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of w.val.carrier)) w.val.contained
         (fibreOverFieldValuedPoint B S hS q'.hom w.val)
-        (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced V) := fun w => by
+        (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced V) := fun w => by
     have hw : IsGeometricallyReducedFibreAt B S hS (pullback.snd g.hom (yoneda.map t)) hQ' hT
         w.image := by
       change w.image ∈ geometricallyReducedFibreLocus B S hS _ _ _
@@ -180,7 +182,7 @@ theorem fibreBettiFunction_structureModule_eq_one
     exact (isGeometricallyReducedFibreAt_iff_forall_isReduced B S hS _ hQ' hT w.image).1 hw w.val
       rfl
   have hconn' : ∀ w : GeometricPoint B S hS (yoneda.obj T),
-      ConnectedPoints B (Spec (.of w.val.carrier)) w.val.contained
+      ConnectedPoints B (AlgebraicGeometry.Spec (.of w.val.carrier)) w.val.contained
         (fibreOverFieldValuedPoint B S hS q'.hom w.val) := fun w => by
     refine (connectedPoints_fibreOverFieldValuedPoint_iff B S hS hQ' hT q'.hom w.val).2 ?_
     refine connectedPullback_of_numberGeometricConnectedComponents_eq_one B S hS hQ' hT q'.hom w ?_
@@ -206,17 +208,17 @@ variable {U : BigFppfOver B S hS} {P : AlgebraicSpaces B S hS}
   (g : P ⟶ ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
 
 /-- No point lies in the basic open of the zero function. -/
-theorem notMem_basicOpen_of_eq_zero (X : Scheme.{u}) (f : Γ(X, ⊤)) (hf : f = 0) (x : X) :
+theorem notMem_basicOpen_of_eq_zero (X : AlgebraicGeometry.Scheme.{u}) (f : Γ(X, ⊤)) (hf : f = 0) (x : X) :
     x ∉ X.basicOpen f := by
   subst hf
-  rw [Scheme.basicOpen_zero]
+  rw [AlgebraicGeometry.Scheme.basicOpen_zero]
   exact fun h => h
 
 /-- Every point lies in the basic open of the unit function. -/
-theorem mem_basicOpen_of_eq_one (X : Scheme.{u}) (f : Γ(X, ⊤)) (hf : f = 1) (x : X) :
+theorem mem_basicOpen_of_eq_one (X : AlgebraicGeometry.Scheme.{u}) (f : Γ(X, ⊤)) (hf : f = 1) (x : X) :
     x ∈ X.basicOpen f := by
   subst hf
-  rw [Scheme.basicOpen_one]
+  rw [AlgebraicGeometry.Scheme.basicOpen_one]
   trivial
 
 /-- The support of a global function vanishing on every chart is empty. -/
@@ -273,9 +275,9 @@ private theorem pointsMap_yonedaEquiv_symm_value_aux (p : GeometricPoint B S hS 
 `t' : T' ⟶ U'` gives, as a presheaf, the fibre product of presheaves of `g` and `h_t`. -/
 private def pullbackPullbackSndObjIso {U' T' : BigFppfOver B S hS} (t : U' ⟶ U) (t' : T' ⟶ U')
     [IsIso t'] :
-    (pullback (pullback.snd g (representedSpaceMap B S hS t))
-        (representedSpaceMap B S hS t')).obj ≅ pullback g.hom (yoneda.map t) :=
-  let E : (pullback g (representedSpaceMap B S hS t)).obj ≅ pullback g.hom (yoneda.map t) :=
+    (Limits.pullback (pullback.snd g (representedSpaceMap B S hS t))
+        (representedSpaceMap B S hS t')).obj ≅ Limits.pullback g.hom (yoneda.map t) :=
+  let E : (Limits.pullback g (representedSpaceMap B S hS t)).obj ≅ Limits.pullback g.hom (yoneda.map t) :=
     pullbackObjIso g (representedSpaceMap B S hS t)
   have hE : E.hom ≫ pullback.snd g.hom (yoneda.map t) =
       (pullback.snd g (representedSpaceMap B S hS t)).hom :=
@@ -319,7 +321,7 @@ theorem numberGeometricConnectedComponents_eq_one_of_fibreBettiFunction_le_one
   -- the fibre over the residue field of `Spec k`
   let T' := residueFieldSiteObj B S hS U' pt
   let t' := residueFieldSiteHom B S hS U' pt
-  let Q := pullback g' (representedSpaceMap B S hS t')
+  let Q := Limits.pullback g' (representedSpaceMap B S hS t')
   let q := pullback.snd g' (representedSpaceMap B S hS t')
   have hK : IsField Γ((BigFppfOver.toScheme B S hS).obj T', ⊤) := isField_residueFieldSiteObj U' pt
   let : Field Γ((BigFppfOver.toScheme B S hS).obj T', ⊤) := hK.toField
@@ -336,7 +338,7 @@ theorem numberGeometricConnectedComponents_eq_one_of_fibreBettiFunction_le_one
     have : IsIso ((BigFppfOver.toScheme B S hS).map t') :=
       isIso_fromSpecResidueField_of_field p.val.carrier pt
     exact isIso_of_reflects_iso t' (BigFppfOver.toScheme B S hS)
-  let eQ : Q.obj ≅ pullback g.hom (yonedaEquiv.symm p.val.value) :=
+  let eQ : Q.obj ≅ Limits.pullback g.hom (yonedaEquiv.symm p.val.value) :=
     pullbackPullbackSndObjIso g t t' ≪≫ eqToIso (by rw [yonedaEquiv_symm_value_eq_yoneda_map])
   -- the fibre over `p` is nonempty
   obtain ⟨x, hx⟩ := hz
@@ -355,8 +357,8 @@ theorem numberGeometricConnectedComponents_eq_one_of_fibreBettiFunction_le_one
     (pointsHomeomorphOfIso B S hS eQ).connectedSpace_iff.mp hQconn
   rw [numberGeometricConnectedComponents_eq B S hS P.property (isAlgebraicSpace_yoneda B S hS U)
     g.hom p]
-  change Cardinal.toENat (Cardinal.mk (ConnectedComponents
-    (points B S hS (pullback g.hom (yonedaEquiv.symm p.val.value))))) = 1
+  change Cardinal.toENat (Cardinal.mk (_root_.ConnectedComponents
+    (points B S hS (Limits.pullback g.hom (yonedaEquiv.symm p.val.value))))) = 1
   have := hfib
   rw [Cardinal.mk_eq_one, map_one]
 
@@ -406,7 +408,7 @@ theorem isOpen_setOf_numberGeometricConnectedComponents_eq_one
     SheafOfModules.isFinitePresentation_of_isFinitePresentationOnSite' _
       SheafOfModules.isFinitePresentationOnSite_unit
   have hFflat : IsFlatOver B S hS P.property g.hom (structureModule P) := by
-    have : (structureModule P).IsQuasicoherentOnSite := SheafOfModules.isQuasicoherentOnSite_unit _
+    have : (SheafOfModules.IsQuasicoherentOnSite (structureModule P)) := Root.SheafOfModules.isQuasicoherentOnSite_unit _
     exact (isFlatOver_iff_forall_isFlatOverAtGeometricPoint B S hS g (structureModule P)).2
       ((isFlat_iff_forall_isFlatOverAtGeometricPoint_structureSheafModule B S hS g).1 hfl)
   have husc := hUSC g hg hfp (structureModule P) hFfp hFflat 0
@@ -431,3 +433,5 @@ theorem isOpen_setOf_numberGeometricConnectedComponents_eq_one
 end Open
 
 end AlgebraicGeometry.Space.ProperFlatStein
+end
+end Stacks

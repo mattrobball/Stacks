@@ -34,6 +34,7 @@ Both assertions of Stacks 0ASX together are
 * [Stacks Project, Tag 05U7](https://stacks.math.columbia.edu/tag/05U7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -56,3 +57,4 @@ theorem IsContentIdeal.isPrincipal_of_valuationRing
   IsBezout.isPrincipal_of_FG I hI.fg
 
 end
+end Stacks

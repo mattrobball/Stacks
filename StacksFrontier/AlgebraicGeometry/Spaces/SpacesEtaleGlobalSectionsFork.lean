@@ -102,13 +102,15 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v v' w w' t u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **The sections of a functor to types whose index category has an initial object are its
 value at that object.**  A section is determined by its value at the initial index, every other
@@ -165,8 +167,9 @@ def Fork.IsLimit.ptEquivSubtype {X Y : Type v} {f g : X ⟶ Y} {c : Fork f g}
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : AlgebraicSpaces B S hS} {A : Type w} [Category.{w'} A]
 
 /-! ### The fork of Stacks 03M8 at the terminal object -/
@@ -197,7 +200,7 @@ noncomputable def isLimitForkIdObj (P : (SpacesEtale B S hS X)ᵒᵖ ⥤ A)
       ((SpacesEtale.isTerminal_idObj B S hS X).from ((comparisonFunctor B S hS X).obj U))) :
     IsLimit (Fork.ofι (P.map ((SpacesEtale.isTerminal_idObj B S hS X).from
       ((comparisonFunctor B S hS X).obj U)).op)
-      (Presheaf.fork_condition_of_isPullback P hR)) := by
+      (CategoryTheory.Presheaf.fork_condition_of_isPullback P hR)) := by
   refine isLimitForkOfSurjectiveSingleton B S hS P hP ?_ hR _
   rw [SpacesEtale.toSpaces_map_from_idObj]
   exact hU
@@ -227,9 +230,9 @@ noncomputable def sectionsEquivEqualizerOfEtalePresentation
     P.sections ≃ {x : P.obj (op ((comparisonFunctor B S hS X).obj U)) //
       P.map ((comparisonFunctor B S hS X).map t).op x =
         P.map ((comparisonFunctor B S hS X).map s).op x} :=
-  (P.sectionsEquivObjOfIsInitial
-      (initialOpOfTerminal (SpacesEtale.isTerminal_idObj B S hS X))).trans
-    (Fork.IsLimit.ptEquivSubtype (isLimitForkIdObj B S hS P hP hU hR))
+  ((CategoryTheory.Functor.sectionsEquivObjOfIsInitial P
+      (initialOpOfTerminal (SpacesEtale.isTerminal_idObj B S hS X)))).trans
+    (CategoryTheory.Limits.Fork.IsLimit.ptEquivSubtype (isLimitForkIdObj B S hS P hP hU hR))
 
 /-! ### Restriction to the étale scheme charts -/
 
@@ -251,8 +254,8 @@ theorem injective_map_op_of_isSurjective (P : (SpacesEtale B S hS X)ᵒᵖ ⥤ T
   intro a b hab
   have hpb : IsPullback (pullback.fst g g) (pullback.snd g g) g g := IsPullback.of_hasPullback g g
   have hfork := isLimitForkOfSurjectiveSingleton B S hS P hP hg hpb
-    (Presheaf.fork_condition_of_isPullback P hpb)
-  exact (Fork.IsLimit.ptEquivSubtype hfork).injective (Subtype.ext hab)
+    (CategoryTheory.Presheaf.fork_condition_of_isPullback P hpb)
+  exact (CategoryTheory.Limits.Fork.IsLimit.ptEquivSubtype hfork).injective (Subtype.ext hab)
 
 /-- **Restriction of a global section to the étale scheme charts.**  A section of a presheaf `P`
 on the spaces-étale site of `X` over the terminal object `X` restricts, along the unique
@@ -328,11 +331,11 @@ theorem bijective_restrictSectionsToCharts (P : (SpacesEtale B S hS X)ᵒᵖ ⥤
     have hw : P.map ((comparisonFunctor B S hS X).map τ).op (t.val (op U)) =
         P.map ((comparisonFunctor B S hS X).map σ).op (t.val (op U)) :=
       (t.property τ.op).trans (t.property σ.op).symm
-    set x := (Fork.IsLimit.ptEquivSubtype (isLimitForkIdObj B S hS P hP hU hR)).symm
+    set x := (CategoryTheory.Limits.Fork.IsLimit.ptEquivSubtype (isLimitForkIdObj B S hS P hP hU hR)).symm
       ⟨t.val (op U), hw⟩
     have hx : P.map ((SpacesEtale.isTerminal_idObj B S hS X).from
         ((comparisonFunctor B S hS X).obj U)).op x = t.val (op U) :=
-      congrArg Subtype.val ((Fork.IsLimit.ptEquivSubtype
+      congrArg Subtype.val ((CategoryTheory.Limits.Fork.IsLimit.ptEquivSubtype
         (isLimitForkIdObj B S hS P hP hU hR)).apply_symm_apply ⟨t.val (op U), hw⟩)
     refine ⟨x, Subtype.ext (funext fun V => ?_)⟩
     obtain ⟨V⟩ := V
@@ -412,8 +415,9 @@ noncomputable def sectionsComparisonEquivEqualizer (P : (SpacesEtale B S hS X)�
         P.map ((comparisonFunctor B S hS X).map t).op x =
           P.map ((comparisonFunctor B S hS X).map s).op x} :=
   (equivSectionsComparison B S hS P hP hU).symm.trans
-    (Fork.IsLimit.ptEquivSubtype (isLimitForkIdObj B S hS P hP hU hR))
+    (CategoryTheory.Limits.Fork.IsLimit.ptEquivSubtype (isLimitForkIdObj B S hS P hP hU hR))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

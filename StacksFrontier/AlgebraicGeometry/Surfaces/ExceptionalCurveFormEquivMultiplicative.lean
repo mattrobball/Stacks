@@ -49,11 +49,12 @@ below is the general one read at those spellings.
 * [Stacks Project, Tag 0C2K](https://stacks.math.columbia.edu/tag/0C2K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
-open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
+open _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.TwistTensor
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading)
 
@@ -62,6 +63,7 @@ universe u
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 variable (k : Type u) [Field k]
 
@@ -70,7 +72,7 @@ section map**: the section attached to a form `u` is the one whose value at ever
 fraction `u / 1`. -/
 public theorem gradedPieceFormEquiv_apply (d : ℕ)
     (u : MvPolynomial.homogeneousSubmodule (Fin 2) k d) :
-    gradedPieceFormEquiv k d u = degreeSection (polyGrading k 1) d u := rfl
+    gradedPieceFormEquiv k d u = ProjectiveSpectrum.Proj.degreeSection (polyGrading k 1) d u := rfl
 
 /-- **The identification of the binary forms with the sections of the twists on `𝐏¹_k` is
 multiplicative across degrees.** Equation 01MO carries the sections attached to a form of degree
@@ -97,3 +99,4 @@ public theorem mulSection_gradedPieceFormEquiv (d e : ℕ)
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

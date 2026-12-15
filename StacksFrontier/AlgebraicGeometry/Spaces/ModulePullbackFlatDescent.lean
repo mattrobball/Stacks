@@ -54,15 +54,17 @@ underlying ring sheaf of `SheafOfModules.toSheaf` is otherwise left to unificati
 * [Stacks Project, Tag 04K5](https://stacks.math.columbia.edu/tag/04K5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
 /-! ### A set inside the range of a map with empty inverse image -/
 
 namespace Set
+open scoped _root_.Set
 
 /-- A set contained in the range of a map and having empty inverse image under that map is
 empty. -/
@@ -73,8 +75,9 @@ theorem eq_empty_of_subset_range_of_preimage_eq_empty {α β : Type*} {f : α �
 end Set
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
 
 /-! ### The support of a submodule and of a quotient module -/
@@ -154,3 +157,4 @@ theorem isIso_iff_mono_and_epi_modules {F G : Modules.{u, u} B S hS X.obj X.prop
 end AlgebraicGeometry.Space
 
 end
+end Stacks

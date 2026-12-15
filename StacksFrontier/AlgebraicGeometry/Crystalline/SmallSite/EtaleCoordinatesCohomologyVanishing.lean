@@ -43,6 +43,7 @@ and hence the terms of the complex, vanish above `d`.
 * [Stacks Project, Tag 07N5](https://stacks.math.columbia.edu/tag/07N5)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -55,12 +56,13 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
 /-- The `p`-adic completion of a subsingleton module is a subsingleton. -/
 theorem subsingleton_adicCompletion_of_subsingleton {R M : Type*} [CommRing R] [AddCommGroup M]
@@ -110,7 +112,7 @@ theorem isZero_cohomology_of_etaleCoordinates {P' : Type u} [CommRing P']
     subsingleton_adicCompletion_of_subsingleton (M := dividedPowerDifferentialForms
       (A := ((affineSituation S hp).A : Type u))
       (presentationEnvelope (affineSituation S hp) f').object.dividedPowers j)
-      (pAdicIdeal (A := (presentationEnvelope (affineSituation S hp) f').object)
+      (DividedPowers.pAdicIdeal (A := (presentationEnvelope (affineSituation S hp) f').object)
         (affineSituation S hp).p)
   have : Subsingleton (M.carrier ⊗[R.ring] R.Om j) :=
     subsingleton_tensorProduct_of_subsingleton_right
@@ -134,7 +136,7 @@ theorem isZero_homology_derivedBigModuleGlobalSections_of_etaleCoordinates
     (f' : P' →ₐ[(affineSituation S hp).A] (affineSituation S hp).C) (hf' : Function.Surjective f')
     {d : ℕ} (t : Fin d → P')
     (ht : (MvPolynomial.aeval (R := ((affineSituation S hp).A : Type u)) t).toRingHom.Etale)
-    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : N.IsQuasicoherentOnSite)
+    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
     (i : ℤ) (hi : (d : ℤ) < i) :
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤)) i).obj
       (DerivedCategory.Plus.ι.obj
@@ -275,3 +277,5 @@ theorem exists_restrict_subsingleton_cohomology_of_smoothLift (Fc : QuasiCoheren
 end Restrict
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end Stacks

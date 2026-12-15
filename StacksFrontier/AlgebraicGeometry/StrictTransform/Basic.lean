@@ -124,49 +124,49 @@ variable {X : Scheme.{u}}
 /-- The quotient of `F` by the sections supported in a subset which is the complement of an open
 `V` has monomorphic unit for the restriction adjunction along `V`. Complement form of
 `AlgebraicGeometry.Scheme.Modules.mono_unit_app_cokernel_supportedSectionsι_compl`. -/
-public lemma mono_unit_app_cokernel_supportedSectionsι_of_compl_eq (V : X.Opens) {Z : Set X}
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.mono_unit_app_cokernel_supportedSectionsι_of_compl_eq (V : X.Opens) {Z : Set X}
     (hZ : Z = (V : Set X)ᶜ) (F : X.Modules) :
-    Mono ((restrictAdjunction V.ι).unit.app (cokernel (supportedSectionsι Z F))) := by
+    Mono ((restrictAdjunction V.ι).unit.app (cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι Z F))) := by
   subst hZ
-  exact mono_unit_app_cokernel_supportedSectionsι_compl V F
+  exact Stacks.AlgebraicGeometry.Scheme.Modules.mono_unit_app_cokernel_supportedSectionsι_compl V F
 
 /-- The quotient map by the sections supported in a subset which is the complement of an open `V`
 becomes an isomorphism after restriction to `V`. Complement form of
 `AlgebraicGeometry.Scheme.Modules.isIso_restrictFunctor_map_cokernel_π`. -/
-public lemma isIso_restrictFunctor_map_cokernel_π_of_compl_eq (V : X.Opens) {Z : Set X}
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isIso_restrictFunctor_map_cokernel_π_of_compl_eq (V : X.Opens) {Z : Set X}
     (hZ : Z = (V : Set X)ᶜ) (F : X.Modules) :
-    IsIso ((restrictFunctor V.ι).map (cokernel.π (supportedSectionsι Z F))) := by
+    IsIso ((restrictFunctor V.ι).map (cokernel.π (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι Z F))) := by
   subst hZ
-  exact isIso_restrictFunctor_map_cokernel_π V F
+  exact Stacks.AlgebraicGeometry.Scheme.Modules.isIso_restrictFunctor_map_cokernel_π V F
 
 /-- The quotient of `F` by the sections supported in a subset which is the complement of an open
 `V` has no nonzero local sections supported in that subset. Complement form of
 `AlgebraicGeometry.Scheme.Modules.supportedSections_compl_cokernel_eq_zero`. -/
-public lemma supportedSections_cokernel_eq_zero_of_compl_eq (V : X.Opens) {Z : Set X}
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.supportedSections_cokernel_eq_zero_of_compl_eq (V : X.Opens) {Z : Set X}
     (hZ : Z = (V : Set X)ᶜ) (F : X.Modules) (U : X.Opens)
-    (s : Γ(cokernel (supportedSectionsι Z F), U))
-    (hs : s ∈ (supportedSectionsSubmodule Z
-      (cokernel (supportedSectionsι Z F))).toSubmodule.obj (op U)) :
+    (s : Γ(cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι Z F), U))
+    (hs : s ∈ (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule Z
+      (cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι Z F))).toSubmodule.obj (op U)) :
     s = 0 := by
   subst hZ
-  exact supportedSections_compl_cokernel_eq_zero V F U s hs
+  exact Stacks.AlgebraicGeometry.Scheme.Modules.supportedSections_compl_cokernel_eq_zero V F U s hs
 
 /-- **The universal property of the quotient by the sections supported in a subset** which is the
 complement of an open `V`. Complement form of
 `AlgebraicGeometry.Scheme.Modules.exists_cokernelSupportedSectionsIso`. -/
-public lemma exists_cokernelSupportedSectionsIso_of_compl_eq (V : X.Opens) {Z : Set X}
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exists_cokernelSupportedSectionsIso_of_compl_eq (V : X.Opens) {Z : Set X}
     (hZ : Z = (V : Set X)ᶜ) {F Q : X.Modules} (q : F ⟶ Q) [Epi q]
     [Mono ((restrictAdjunction V.ι).unit.app Q)] [Mono ((restrictFunctor V.ι).map q)] :
-    ∃ e : cokernel (supportedSectionsι Z F) ≅ Q,
-      cokernel.π (supportedSectionsι Z F) ≫ e.hom = q := by
+    ∃ e : cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι Z F) ≅ Q,
+      cokernel.π (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι Z F) ≫ e.hom = q := by
   subst hZ
-  exact exists_cokernelSupportedSectionsIso V q
+  exact Stacks.AlgebraicGeometry.Scheme.Modules.exists_cokernelSupportedSectionsIso V q
 
 /-- A section of the structure sheaf over `U` is supported in the complement of an open `V`
 exactly when it lies in the kernel of the restriction map along the open immersion `V.ι`. -/
-public lemma mem_supportedSectionsSubmodule_unit_compl_iff_mem_ker (V : X.Opens) (U : X.Opens)
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_unit_compl_iff_mem_ker (V : X.Opens) (U : X.Opens)
     (s : Γ(X, U)) :
-    s ∈ (supportedSectionsSubmodule (V : Set X)ᶜ
+    s ∈ (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule (V : Set X)ᶜ
         (SheafOfModules.unit X.ringCatSheaf)).toSubmodule.obj (op U) ↔
       s ∈ RingHom.ker (V.ι.app U).hom := by
   have hQ : V.ι ''ᵁ (V.ι ⁻¹ᵁ U) = U ⊓ V := by
@@ -188,26 +188,27 @@ public lemma mem_supportedSectionsSubmodule_unit_compl_iff_mem_ker (V : X.Opens)
     · rw [← hcomp, h, map_zero]
     · exact (ConcreteCategory.bijective_of_isIso (V.ι.appIso (V.ι ⁻¹ᵁ U)).inv).1
         (by rw [hcomp, h, map_zero])
-  exact (mem_supportedSectionsSubmodule_compl_iff_restrict_eq_zero V
+  exact (Stacks.AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_compl_iff_restrict_eq_zero V
     (SheafOfModules.unit X.ringCatSheaf) U s).trans hker.symm
 
 /-- A section of the structure sheaf over `U` is supported in a subset which is the complement of
 an open `V` exactly when it lies in the kernel of the restriction map along `V.ι`. Complement
 form of
 `AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_unit_compl_iff_mem_ker`. -/
-public lemma mem_supportedSectionsSubmodule_unit_iff_mem_ker_of_compl_eq (V : X.Opens)
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_unit_iff_mem_ker_of_compl_eq (V : X.Opens)
     {Z : Set X} (hZ : Z = (V : Set X)ᶜ) (U : X.Opens) (s : Γ(X, U)) :
-    s ∈ (supportedSectionsSubmodule Z
+    s ∈ (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule Z
         (SheafOfModules.unit X.ringCatSheaf)).toSubmodule.obj (op U) ↔
       s ∈ RingHom.ker (V.ι.app U).hom := by
   subst hZ
-  exact mem_supportedSectionsSubmodule_unit_compl_iff_mem_ker V U s
+  exact Stacks.AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_unit_compl_iff_mem_ker V U s
 
 end AlgebraicGeometry.Scheme.Modules
 
 namespace Stacks.StrictTransform
 
-open AlgebraicGeometry.Scheme.Modules hiding pullback
+open _root_.AlgebraicGeometry.Scheme.Modules hiding pullback
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules
 
 variable {X S S' : Scheme.{u}} (f : X ⟶ S) (b : S' ⟶ S) (E : S'.IdealSheafData)
 

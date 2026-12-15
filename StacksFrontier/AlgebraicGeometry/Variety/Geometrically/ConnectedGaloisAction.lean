@@ -53,9 +53,11 @@ arrow as a bijection.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -93,24 +95,24 @@ after base change. A component is sent to its image under the corresponding auto
 base-changed scheme. -/
 @[stacks 038D "galois_action_on_geometric_connected_components", implicit_reducible]
 public noncomputable def galoisActionOnGeometricConnectedComponents
-    (X : Over (Spec (.of R))) :
+    (X : Over (AlgebraicGeometry.Spec (.of R))) :
     Action (Type u) (MulOpposite (S ≃ₐ[R] S)) :=
   connectedComponentsAction
-    ((Scheme.forgetToTop.mapAction (MulOpposite (S ≃ₐ[R] S))).obj
+    ((AlgebraicGeometry.Scheme.forgetToTop.mapAction (MulOpposite (S ≃ₐ[R] S))).obj
       (galoisActionOnBaseChange R S X))
 
 /-- The Galois action sends the connected component of a point to the component of its image
 under the corresponding automorphism of the base-changed scheme. -/
 @[simp]
 public theorem galoisActionOnGeometricConnectedComponents_ρ_apply_mk
-    (X : Over (Spec (.of R))) (σ : MulOpposite (S ≃ₐ[R] S))
+    (X : Over (AlgebraicGeometry.Spec (.of R))) (σ : MulOpposite (S ≃ₐ[R] S))
     (x : (galoisActionOnBaseChange R S X).V) :
     ConcreteCategory.hom
         ((galoisActionOnGeometricConnectedComponents R S X).ρ σ).asHom
         (ConnectedComponents.mk x) =
       ConnectedComponents.mk
         (ConcreteCategory.hom
-          (((Scheme.forgetToTop.mapAction (MulOpposite (S ≃ₐ[R] S))).obj
+          (((AlgebraicGeometry.Scheme.forgetToTop.mapAction (MulOpposite (S ≃ₐ[R] S))).obj
             (galoisActionOnBaseChange R S X)).ρ σ).asHom x) :=
   rfl
 
@@ -120,7 +122,7 @@ variable (k kbar kbar' : Type u)
   [Field k] [Field kbar] [Field kbar']
   [Algebra k kbar] [Algebra k kbar'] [Algebra kbar kbar']
   [IsScalarTower k kbar kbar']
-  (X : Over (Spec (.of k)))
+  (X : Over (AlgebraicGeometry.Spec (.of k)))
 
 /-- Taking connected components is functorial. -/
 private lemma connectedComponentsMap_comp {A B C : Type u} [TopologicalSpace A]
@@ -134,7 +136,7 @@ private lemma connectedComponentsMap_comp {A B C : Type u} [TopologicalSpace A]
 
 /-- Functoriality of connected components, for a factorization of morphisms of schemes. -/
 private lemma connectedComponentsMap_comp_of_scheme_hom_eq
-    {A B C : Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C) (h : A ⟶ C)
+    {A B C : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C) (h : A ⟶ C)
     (hfg : f ≫ g = h) :
     g.continuous.connectedComponentsMap ∘ f.continuous.connectedComponentsMap =
       h.continuous.connectedComponentsMap := by
@@ -143,7 +145,7 @@ private lemma connectedComponentsMap_comp_of_scheme_hom_eq
   rwa [connectedComponentsMap_comp] at hh
 
 /-- An isomorphism of schemes is bijective on connected components. -/
-private lemma connectedComponentsMap_bijective_of_iso {A B : Scheme.{u}}
+private lemma connectedComponentsMap_bijective_of_iso {A B : AlgebraicGeometry.Scheme.{u}}
     (e : A ≅ B) : Function.Bijective e.hom.continuous.connectedComponentsMap := by
   constructor
   · intro a b hab
@@ -179,7 +181,7 @@ public theorem galoisActionOnGeometricConnectedComponents_baseChange
       pullback.fst X.hom (spectrumMap k kbar'))
     (hp₂ : p ≫ pullback.snd X.hom (spectrumMap k kbar) =
       pullback.snd X.hom (spectrumMap k kbar') ≫
-        Spec.map (CommRingCat.ofHom (algebraMap kbar kbar')))
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap kbar kbar')))
     (σ : kbar' ≃ₐ[k'] kbar')
     (C : ConnectedComponents (galoisActionOnBaseChange k kbar' X).V) :
     p.continuous.connectedComponentsMap
@@ -192,12 +194,12 @@ public theorem galoisActionOnGeometricConnectedComponents_baseChange
         (p.continuous.connectedComponentsMap C) := by
   have hspec :
       specMapAlgAut k kbar' (σ.restrictScalars k) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap kbar kbar')) =
-        Spec.map (CommRingCat.ofHom (algebraMap kbar kbar')) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap kbar kbar')) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap kbar kbar')) ≫
           specMapAlgAut k kbar ((σ.restrictScalars k).restrictNormal kbar) := by
     unfold specMapAlgAut
-    rw [← Spec.map_comp, ← Spec.map_comp]
-    refine congrArg Spec.map ?_
+    rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
+    refine congrArg AlgebraicGeometry.Spec.map ?_
     ext x
     exact (AlgEquiv.restrictNormal_commutes (σ.restrictScalars k) kbar x).symm
   obtain ⟨hfstq, hsndq⟩ := galoisActionOnBaseChange_comp_projections k X kbar' (σ.restrictScalars k)
@@ -214,7 +216,7 @@ public theorem galoisActionOnGeometricConnectedComponents_baseChange
   obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe C
   simp only [Continuous.connectedComponentsMap_mk]
   exact congrArg ConnectedComponents.mk
-    (congrArg (fun f => (Scheme.forgetToTop.map f).hom x) hqp)
+    (congrArg (fun f => (AlgebraicGeometry.Scheme.forgetToTop.map f).hom x) hqp)
 
 /-- The canonical base-extension map is bijective on geometric connected components. -/
 @[stacks 038D "base_extension_compatibility"]
@@ -225,17 +227,17 @@ public theorem baseChangeComparison_connectedComponents_bijective
       pullback.fst X.hom (spectrumMap k kbar'))
     (hp₂ : p ≫ pullback.snd X.hom (spectrumMap k kbar) =
       pullback.snd X.hom (spectrumMap k kbar') ≫
-        Spec.map (CommRingCat.ofHom (algebraMap kbar kbar'))) :
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap kbar kbar'))) :
     Function.Bijective p.continuous.connectedComponentsMap := by
   let f := X.hom
   let g := spectrumMap k kbar
-  let c := Spec.map (CommRingCat.ofHom (algebraMap kbar kbar'))
+  let c := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap kbar kbar'))
   let g' := spectrumMap k kbar'
   let r := pullback.snd f g
   let t := pullback.fst r c
   have hcomp : g' = c ≫ g := by
     dsimp [g', c, g, spectrumMap]
-    rw [← Spec.map_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp]
     congr 1
     exact CommRingCat.hom_ext (IsScalarTower.algebraMap_eq k kbar kbar')
   let e : pullback r c ≅ pullback f g' := baseChangeTowerIsoTo f g c g' hcomp
@@ -253,3 +255,4 @@ public theorem baseChangeComparison_connectedComponents_bijective
 end BaseExtension
 
 end AlgebraicGeometry
+end Stacks

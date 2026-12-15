@@ -81,13 +81,15 @@ a field.
 * [Stacks Project, Tag 02UZ](https://stacks.math.columbia.edu/tag/02UZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite TopologicalSpace
+open _root_.CategoryTheory Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The Euler characteristic of the structure sheaf is `dim_k Γ(Z, 𝒪_Z) - g_Z`.** On a scheme
 proper over `k` of dimension at most one the cohomology of the structure sheaf vanishes above
@@ -99,16 +101,16 @@ The familiar `1 - g = χ(𝒪)` is the case `dim_k Γ(Z, ⊤) = 1`, which is
 curve whose global functions form a field `κ` strictly larger than `k` the first term is
 `[κ : k]`. -/
 public theorem eulerCharacteristic_unit_eq_finrank_globalSections_sub_genus (k : Type u)
-    [Field k] {Z : Scheme.{u}} (f : Z ⟶ Spec (.of k)) [IsProper f]
+    [Field k] {Z : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim Z ≤ 1) :
-    letI : (SheafOfModules.unit Z.ringCatSheaf).IsCoherent :=
+    letI : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf)) :=
       Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k f
-    letI : Algebra k Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    letI : Algebra k Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
     eulerCharacteristic k f (SheafOfModules.unit Z.ringCatSheaf) =
       (Module.finrank k Γ(Z, ⊤) : ℤ) - (genus f : ℤ) := by
-  let : (SheafOfModules.unit Z.ringCatSheaf).IsCoherent :=
+  let : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k f
-  let : Algebra k Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+  let : Algebra k Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   have hvan : ∀ m, 2 ≤ m →
       IsZero (cohomologyOverField k f (SheafOfModules.unit Z.ringCatSheaf) m) := fun m hm =>
     isZero_cohomologyOverField_of_topologicalKrullDim_le k f _ (d := 1)
@@ -124,11 +126,11 @@ The hypothesis is stated as an implication inside the statement rather than as a
 it mentions the `k`-algebra structure on `Γ(Z, ⊤)` that the structure morphism induces, which the
 statement itself has to introduce. -/
 public theorem one_sub_genus_eq_eulerCharacteristic_unit (k : Type u) [Field k]
-    {Z : Scheme.{u}} (f : Z ⟶ Spec (.of k)) [IsProper f]
+    {Z : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim Z ≤ 1) :
-    letI : (SheafOfModules.unit Z.ringCatSheaf).IsCoherent :=
+    letI : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf)) :=
       Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k f
-    letI : Algebra k Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    letI : Algebra k Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
     Module.finrank k Γ(Z, ⊤) = 1 →
       1 - (genus f : ℤ) = eulerCharacteristic k f (SheafOfModules.unit Z.ringCatSheaf) := by
   intro h1
@@ -167,9 +169,9 @@ The two structure morphisms are arbitrary, not only the canonical
 `AlgebraicGeometry.genus_eq_finrank_globalSections_mul_genus_toSpecΓ` below: the compatibility
 hypothesis is the whole input. -/
 public theorem finrank_cohomologyOverField_eq_finrank_mul (k κ : Type u) [Field k] [Field κ]
-    [Algebra k κ] {Z : Scheme.{u}} (f : Z ⟶ Spec (.of k)) (g : Z ⟶ Spec (.of κ))
-    (hcompat : ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom =
-      ((Scheme.ΓSpecIso (.of κ)).inv ≫ g.appTop).hom.comp (algebraMap k κ))
+    [Algebra k κ] {Z : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ AlgebraicGeometry.Spec (.of k)) (g : Z ⟶ AlgebraicGeometry.Spec (.of κ))
+    (hcompat : ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of κ)).inv ≫ g.appTop).hom.comp (algebraMap k κ))
     (F : Z.Modules) (n : ℕ) :
     Module.finrank k (cohomologyOverField k f F n) =
       Module.finrank k κ * Module.finrank κ (cohomologyOverField κ g F n) := by
@@ -188,18 +190,18 @@ of `κ` of which the action of `k` is the restriction.
 No properness and no dimension hypothesis: both genera are formed for any scheme over a field,
 and the identity is the tower law, which needs neither. -/
 public theorem genus_eq_finrank_globalSections_mul_genus_toSpecΓ (k : Type u) [Field k]
-    {Z : Scheme.{u}} (f : Z ⟶ Spec (.of k)) (hκ : IsField Γ(Z, ⊤)) :
+    {Z : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ AlgebraicGeometry.Spec (.of k)) (hκ : IsField Γ(Z, ⊤)) :
     letI : Field Γ(Z, ⊤) := hκ.toField
-    letI : Algebra k Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    letI : Algebra k Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
     genus f = Module.finrank k Γ(Z, ⊤) * genus Z.toSpecΓ := by
   let : Field Γ(Z, ⊤) := hκ.toField
-  let : Algebra k Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
-  have hcompat : ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom =
-      ((Scheme.ΓSpecIso (.of Γ(Z, ⊤))).inv ≫ Z.toSpecΓ.appTop).hom.comp
+  let : Algebra k Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+  have hcompat : ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of Γ(Z, ⊤))).inv ≫ Z.toSpecΓ.appTop).hom.comp
         (algebraMap k Γ(Z, ⊤)) := by
-    have hid : (Scheme.ΓSpecIso (.of Γ(Z, ⊤))).inv ≫ Z.toSpecΓ.appTop = 𝟙 Γ(Z, ⊤) := by
-      rw [Scheme.toSpecΓ_appTop]
-      exact (Scheme.ΓSpecIso Γ(Z, ⊤)).inv_hom_id
+    have hid : (AlgebraicGeometry.Scheme.ΓSpecIso (.of Γ(Z, ⊤))).inv ≫ Z.toSpecΓ.appTop = 𝟙 Γ(Z, ⊤) := by
+      rw [AlgebraicGeometry.Scheme.toSpecΓ_appTop]
+      exact (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Z, ⊤)).inv_hom_id
     rw [hid, RingHom.algebraMap_toAlgebra]
     ext x
     rfl
@@ -213,3 +215,4 @@ public theorem genus_eq_finrank_globalSections_mul_genus_toSpecΓ (k : Type u) [
 end AlgebraicGeometry
 
 end
+end Stacks

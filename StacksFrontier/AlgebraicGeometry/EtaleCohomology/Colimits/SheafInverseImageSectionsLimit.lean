@@ -306,7 +306,7 @@ theorem exists_smallEtaleSheafPullbackUnitApp_eq_of_isLimit {i : I}
         (smallEtaleBaseChange_map_left_fst (c.π.app i) q).symm).trans
           ((Category.assoc _ _ _).symm.trans e))
     exact congrArg (fun φ => φ u) e2
-  obtain ⟨j, f, hj⟩ := exists_range_pullback_snd_subset_of_isLimit D c hc
+  obtain ⟨j, f, hj⟩ := AlgebraicGeometry.exists_range_pullback_snd_subset_of_isLimit D c hc
     (Z := V₀.left) V₀.hom O hlim
   refine ⟨j, f, ?_⟩
   rw [Scheme.Pullback.range_snd, ← Scheme.Pullback.range_fst] at hj

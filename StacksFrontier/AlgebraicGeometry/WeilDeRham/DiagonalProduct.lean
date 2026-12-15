@@ -55,7 +55,7 @@ schemes over `k`, `X` and `Y` equidimensional of dimensions `a` and `b = a + c`,
 `CH_*(Y) ⊗ 𝐐` of the codimension `c` part of `f_*[X]` is the pushforward of `[X]`. -/
 theorem codimensionToRationalChow_chowCodimPushforward_chowCodimFundamental
     {X Y : (SmoothProjectiveScheme k).FullSubcategory} (f : X ⟶ Y) {a b c : ℕ}
-    (hX : RelativeDimension X.obj.hom a) (hY : RelativeDimension Y.obj.hom b) (hc : a + c = b) :
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom a) (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom b) (hc : a + c = b) :
     codimensionToRationalChow k Y.obj.hom c
         (chowCodimPushforward k X.obj.hom Y.obj.hom ((toScheme k).map f) (w f) 0 c
           (chowCodimFundamental k X.obj.hom)) =

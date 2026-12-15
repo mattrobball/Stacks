@@ -34,9 +34,10 @@ is raised to their maximum so that the three assertions speak of one notion.
 * [Stacks Project, Tag 097G](https://stacks.math.columbia.edu/tag/097G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry CategoryTheory
 
 universe u v
 
@@ -90,3 +91,4 @@ theorem exists_faithfullyFlat_indZariski_extension
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

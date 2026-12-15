@@ -41,13 +41,15 @@ whose generators contain an inverse of `ℓ` has `ℓ` invertible.
 * [Stacks Project, Tag 0C0C](https://stacks.math.columbia.edu/tag/0C0C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open LimitStages
 
@@ -55,15 +57,15 @@ open LimitStages
 `IsPullback g' f' f g`, if `f` is proper and smooth with geometrically connected fibres of
 dimension at most one, so is `f'`. -/
 @[sga "6 X 7.13.3" "special case"]
-theorem isProper_smooth_geometricallyConnected_fiber_le_of_isPullback {X X' S S' : Scheme.{u}}
+theorem isProper_smooth_geometricallyConnected_fiber_le_of_isPullback {X X' S S' : AlgebraicGeometry.Scheme.{u}}
     {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'} (sq : IsPullback g' f' f g)
-    [IsProper f] [Smooth f] [GeometricallyConnected f] {d : WithBot ℕ∞}
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] {d : WithBot ℕ∞}
     (hd : ∀ s : S, topologicalKrullDim (f.fiber s) ≤ d) :
-    IsProper f' ∧ Smooth f' ∧ GeometricallyConnected f' ∧
+    AlgebraicGeometry.IsProper f' ∧ AlgebraicGeometry.Smooth f' ∧ AlgebraicGeometry.GeometricallyConnected f' ∧
       ∀ s : S', topologicalKrullDim (f'.fiber s) ≤ d :=
-  ⟨MorphismProperty.of_isPullback sq ‹IsProper f›,
-    MorphismProperty.of_isPullback sq ‹Smooth f›,
-    MorphismProperty.of_isPullback sq ‹GeometricallyConnected f›,
+  ⟨MorphismProperty.of_isPullback sq ‹AlgebraicGeometry.IsProper f›,
+    MorphismProperty.of_isPullback sq ‹AlgebraicGeometry.Smooth f›,
+    MorphismProperty.of_isPullback sq ‹AlgebraicGeometry.GeometricallyConnected f›,
     forall_topologicalKrullDim_fiber_le_of_isPullback sq hd⟩
 
 /-- An integer invertible in a commutative ring `R` is invertible in the subring generated over
@@ -76,13 +78,13 @@ theorem isUnit_natCast_specAdjoinFinsetDiagram_obj {R : Type u} [CommRing R] (�
   have hA : IsUnit (ℓ : A) := by
     refine isUnit_iff_exists.2 ⟨⟨v, Algebra.subset_adjoin hi⟩, ?_, ?_⟩ <;>
       apply Subtype.ext <;> simp [hv, mul_comm]
-  have := hA.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
+  have := hA.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
   rwa [map_natCast] at this
 
 /-- An identification of the base change of `G : A ⟶ B` along `π : S ⟶ T` with
 `Over.homMk f : Over.mk f ⟶ Over.mk (𝟙 S)` exhibits `f` as the base change of `G.left`, along a
 morphism `S ⟶ B.left` lifting `π`. -/
-theorem isPullback_of_overPullback_iso {S T X : Scheme.{u}} (π : S ⟶ T) {A B : Over T}
+theorem isPullback_of_overPullback_iso {S T X : AlgebraicGeometry.Scheme.{u}} (π : S ⟶ T) {A B : Over T}
     (G : A ⟶ B) (f : X ⟶ S) (Φ : (Over.pullback π).obj A ≅ Over.mk f)
     (Ψ : (Over.pullback π).obj B ≅ Over.mk (𝟙 S))
     (h : Φ.hom ≫ (Over.homMk f (by simp) : Over.mk f ⟶ Over.mk (𝟙 S)) =
@@ -115,21 +117,21 @@ all sufficiently late stages for every model at a stage of a smooth morphism wit
 connectedness together with a bound on the dimension of the fibres, and `hP` is
 `AlgebraicGeometry.exists_stage_geometricallyConnected_fiber_le`. -/
 theorem exists_isPullback_stage_of_isProper_of_smooth {I : Type u} [Category.{u} I]
-    [IsCofiltered I] (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] [∀ i, IsAffine (D.obj i)]
-    (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
+    [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] [∀ i, AlgebraicGeometry.IsAffine (D.obj i)]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
     (hP : ∀ (k : I) (A B : Over (D.obj k)) (_ : FinitePresentation A.hom)
-      (_ : FinitePresentation B.hom) [IsAffineHom B.hom]
+      (_ : FinitePresentation B.hom) [AlgebraicGeometry.IsAffineHom B.hom]
       (m : (Over.pullback (c.π.app k)).obj A ⟶ (Over.pullback (c.π.app k)).obj B),
-      Smooth m.left → P m.left → ∀ (j : I) (e : j ⟶ k)
+      AlgebraicGeometry.Smooth m.left → P m.left → ∀ (j : I) (e : j ⟶ k)
       (G : (Over.pullback (D.map e)).obj A ⟶ (Over.pullback (D.map e)).obj B),
       (limitIso D c e A).hom ≫ m = (Over.pullback (c.π.app j)).map G ≫ (limitIso D c e B).hom →
       ∃ (j' : I) (g' : j' ⟶ j), ∀ (k' : I) (g'' : k' ⟶ j'),
         P ((Over.pullback (D.map (g'' ≫ g'))).map G).left)
     (Q : I → Prop) (hQ : ∀ i, ∃ (i' : I) (_ : i' ⟶ i), Q i')
-    {X : Scheme.{u}} (f : X ⟶ c.pt) [IsProper f] [Smooth f] (hf : P f) :
-    ∃ (i : I), Q i ∧ ∃ (Y T : Scheme.{u}) (F : Y ⟶ T) (g : c.pt ⟶ T) (g' : X ⟶ Y)
-      (t : T ⟶ D.obj i), IsIso t ∧ IsProper F ∧ Smooth F ∧ P F ∧
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ c.pt) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] (hf : P f) :
+    ∃ (i : I), Q i ∧ ∃ (Y T : AlgebraicGeometry.Scheme.{u}) (F : Y ⟶ T) (g : c.pt ⟶ T) (g' : X ⟶ Y)
+      (t : T ⟶ D.obj i), IsIso t ∧ AlgebraicGeometry.IsProper F ∧ AlgebraicGeometry.Smooth F ∧ P F ∧
       IsPullback g' f F g ∧ g ≫ t = c.π.app i := by
   have : EssentiallySmall.{u} I := essentiallySmallSelf.{u} I
   have : ∀ i, CompactSpace (D.obj i) := fun _ ↦ inferInstance
@@ -137,9 +139,9 @@ theorem exists_isPullback_stage_of_isProper_of_smooth {I : Type u} [Category.{u}
   obtain ⟨k, A, hA, ⟨eX⟩⟩ := LimitDescent.exists_model_of_finitePresentation_of_essentiallySmall
     D c hc (Over.mk f) (⟨inferInstance, inferInstance, inferInstance⟩ : FinitePresentation f)
   let B : Over (D.obj k) := Over.mk (𝟙 (D.obj k))
-  have hB : FinitePresentation B.hom := ⟨inferInstanceAs (LocallyOfFinitePresentation (𝟙 _)),
-    inferInstanceAs (QuasiCompact (𝟙 _)), inferInstanceAs (QuasiSeparated (𝟙 _))⟩
-  have : IsAffineHom B.hom := inferInstanceAs (IsAffineHom (𝟙 _))
+  have hB : FinitePresentation B.hom := ⟨inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (𝟙 _)),
+    inferInstanceAs (AlgebraicGeometry.QuasiCompact (𝟙 _)), inferInstanceAs (AlgebraicGeometry.QuasiSeparated (𝟙 _))⟩
+  have : AlgebraicGeometry.IsAffineHom B.hom := inferInstanceAs (AlgebraicGeometry.IsAffineHom (𝟙 _))
   have : IsIso ((Over.pullback (c.π.app k)).obj B).hom :=
     inferInstanceAs (IsIso (pullback.snd (𝟙 (D.obj k)) (c.π.app k)))
   let eS : Over.mk (𝟙 c.pt) ≅ (Over.pullback (c.π.app k)).obj B :=
@@ -148,12 +150,12 @@ theorem exists_isPullback_stage_of_isProper_of_smooth {I : Type u} [Category.{u}
   let fo : Over.mk f ⟶ Over.mk (𝟙 c.pt) := Over.homMk f (by simp)
   let m : (Over.pullback (c.π.app k)).obj A ⟶ (Over.pullback (c.π.app k)).obj B :=
     eX.inv ≫ fo ≫ eS.hom
-  have hsmRI : MorphismProperty.RespectsIso (@Smooth.{u}) :=
+  have hsmRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.Smooth.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hprRI : MorphismProperty.RespectsIso (@IsProper.{u}) :=
+  have hprRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsProper.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hms : Smooth m.left := (prop_left_conj_iff _ eX.symm fo eS).2 ‹Smooth f›
-  have hmp : IsProper m.left := (prop_left_conj_iff _ eX.symm fo eS).2 ‹IsProper f›
+  have hms : AlgebraicGeometry.Smooth m.left := (prop_left_conj_iff _ eX.symm fo eS).2 ‹AlgebraicGeometry.Smooth f›
+  have hmp : AlgebraicGeometry.IsProper m.left := (prop_left_conj_iff _ eX.symm fo eS).2 ‹AlgebraicGeometry.IsProper f›
   have hmP : P m.left := (prop_left_conj_iff P eX.symm fo eS).2 hf
   obtain ⟨j, e, G, hG, j', g', hall⟩ :=
     exists_stage_smooth_proper D c hc k A B hA hB m hms hmp P (hP k A B hA hB m hms hmP)
@@ -191,12 +193,12 @@ theorem exists_isPullback_stage_of_isProper_of_smooth {I : Type u} [Category.{u}
 with `ℓ` invertible on `T`, and a cartesian square `IsPullback g' f F g` exhibiting `f` as the base
 change of `F` along `g : S ⟶ T`: write `Γ(S, ⊤)` as the union of its subrings of finite type over
 `ℤ` and take one containing an inverse of `ℓ`. -/
-theorem exists_isPullback_noetherian_of_isProper_of_smooth_of_isUnit {X S : Scheme.{u}}
-    [IsAffine S] (f : X ⟶ S) [IsProper f] [Smooth f] [GeometricallyConnected f]
+theorem exists_isPullback_noetherian_of_isProper_of_smooth_of_isUnit {X S : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f]
     (hd : ∀ s : S, topologicalKrullDim (f.fiber s) ≤ ((1 : ℕ) : WithBot ℕ∞)) (ℓ : ℕ)
     (hℓ : IsUnit (ℓ : Γ(S, ⊤))) :
-    ∃ (Y T : Scheme.{u}) (F : Y ⟶ T) (g : S ⟶ T) (g' : X ⟶ Y),
-      IsLocallyNoetherian T ∧ IsProper F ∧ Smooth F ∧ GeometricallyConnected F ∧
+    ∃ (Y T : AlgebraicGeometry.Scheme.{u}) (F : Y ⟶ T) (g : S ⟶ T) (g' : X ⟶ Y),
+      AlgebraicGeometry.IsLocallyNoetherian T ∧ AlgebraicGeometry.IsProper F ∧ AlgebraicGeometry.Smooth F ∧ AlgebraicGeometry.GeometricallyConnected F ∧
       (∀ t : T, topologicalKrullDim (F.fiber t) ≤ ((1 : ℕ) : WithBot ℕ∞)) ∧
       IsUnit (ℓ : Γ(T, ⊤)) ∧ IsPullback g' f F g := by
   let R := Γ(S, ⊤)
@@ -207,14 +209,14 @@ theorem exists_isPullback_noetherian_of_isProper_of_smooth_of_isUnit {X S : Sche
     exact ⟨i', a, isUnit_natCast_specAdjoinFinsetDiagram_obj ℓ v hv i'
       ((leOfHom b.unop) (Finset.mem_singleton_self v))⟩
   let f₀ : X ⟶ (affineStageCone S).pt := f
-  have : IsProper f₀ := ‹IsProper f›
-  have : Smooth f₀ := ‹Smooth f›
-  have : GeometricallyConnected f₀ := ‹GeometricallyConnected f›
-  let P : MorphismProperty Scheme.{u} := fun _ _ q => LocallyOfFiniteType q ∧
-    GeometricallyConnected q ∧ ∀ s, topologicalKrullDim (q.fiber s) ≤ 1
-  have hgcRI : MorphismProperty.RespectsIso (@GeometricallyConnected.{u}) :=
+  have : AlgebraicGeometry.IsProper f₀ := ‹AlgebraicGeometry.IsProper f›
+  have : AlgebraicGeometry.Smooth f₀ := ‹AlgebraicGeometry.Smooth f›
+  have : AlgebraicGeometry.GeometricallyConnected f₀ := ‹AlgebraicGeometry.GeometricallyConnected f›
+  let P : MorphismProperty AlgebraicGeometry.Scheme.{u} := fun _ _ q => AlgebraicGeometry.LocallyOfFiniteType q ∧
+    AlgebraicGeometry.GeometricallyConnected q ∧ ∀ s, topologicalKrullDim (q.fiber s) ≤ 1
+  have hgcRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.GeometricallyConnected.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hlftRI : MorphismProperty.RespectsIso (@LocallyOfFiniteType.{u}) :=
+  have hlftRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have : P.RespectsIso := by
     refine MorphismProperty.RespectsIso.mk _ (fun e q ⟨h₁, h₂, h₃⟩ ↦ ?_)
@@ -236,11 +238,12 @@ theorem exists_isPullback_noetherian_of_isProper_of_smooth_of_isUnit {X S : Sche
       (affineStageCone S) (isLimit_affineStageCone S) P
       (fun k A B hA hB _ m hs hm ↦ exists_stage_geometricallyConnected_fiber_le _
         (affineStageCone S) (isLimit_affineStageCone S) k A B hA hB m hs hm.2.1 hm.2.2) _ hQ f₀
-      ⟨inferInstance, ‹GeometricallyConnected f›, fun s ↦ by
+      ⟨inferInstance, ‹AlgebraicGeometry.GeometricallyConnected f›, fun s ↦ by
         have := hd s; rw [Nat.cast_one] at this; exact this⟩
-  exact ⟨Y, T, F, g, g', isLocallyNoetherian_of_isOpenImmersion t, hFp, hFs,
+  exact ⟨Y, T, F, g, g', AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion t, hFp, hFs,
     hFg, fun s ↦ by simpa using hFd s, by simpa using hi.map t.appTop.hom, hsq⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

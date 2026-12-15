@@ -46,13 +46,15 @@ for every such module.
 * [Stacks Project, Tag 0E6V](https://stacks.math.columbia.edu/tag/0E6V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -68,10 +70,10 @@ theorem prestableFibreReading : PrestableFibreReading B hZ := by
   intro X hX s V v q h
   obtain ⟨-, hdim, hiso, hnod⟩ := C1590Private.fibre_properties_of_isPrestableCurveFamily hX
     (X.residueFieldPoint s) v q (by rw [C1590Private.yonedaEquiv_symm_value]; exact h)
-  have : IsIso ((Scheme.ΓSpecIso (.of (((BigFppfOver.toScheme B integerBase hZ).obj
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (((BigFppfOver.toScheme B integerBase hZ).obj
       X.base).residueField s))).inv ≫ (CurveFamily.fibreMap B hZ X s v).appTop) := hiso
   have : IsIso (CurveFamily.fibreMap B hZ X s v).appTop :=
-    IsIso.of_isIso_comp_left (Scheme.ΓSpecIso _).inv _
+    IsIso.of_isIso_comp_left (AlgebraicGeometry.Scheme.ΓSpecIso _).inv _
   exact ⟨hnod, hdim, ConcreteCategory.bijective_of_isIso _⟩
 
 variable {B hZ}
@@ -129,3 +131,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

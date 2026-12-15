@@ -30,9 +30,10 @@ first is inverted.
 * [Stacks Project, Tag 08UC](https://stacks.math.columbia.edu/tag/08UC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -339,3 +340,4 @@ end
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

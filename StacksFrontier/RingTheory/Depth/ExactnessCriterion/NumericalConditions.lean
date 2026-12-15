@@ -411,7 +411,7 @@ private lemma le_depth_map_algebraMap_atPrime (I : Ideal R) (p : Ideal R) [p.IsP
   · have hIne : I ≠ ⊤ := fun h => (‹p.IsPrime›).ne_top (top_le_iff.mp (h ▸ hIp))
     have hsm : I • (⊤ : Submodule R R) ≠ ⊤ := by rw [Ideal.smul_top_eq_self]; exact hIne
     obtain ⟨rs, hrsI, hrs, hlen⟩ := exists_length_ge_of_le_depth hsm hc
-    have hreg : IsRegular (Localization.AtPrime p)
+    have hreg : RingTheory.Sequence.IsRegular (Localization.AtPrime p)
         (rs.map (algebraMap R (Localization.AtPrime p))) :=
       hrs.toIsWeaklyRegular.isRegular_of_isLocalization_of_mem _ p fun r hr => hIp (hrsI r hr)
     refine le_trans (Nat.cast_le.mpr ?_)

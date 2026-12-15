@@ -51,6 +51,7 @@ kept because the definitions here say "subsheaf of the terminal sheaf" as
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u v w
@@ -189,3 +190,4 @@ theorem isSubobjectOfTerminal_iff_isSubtoposOver
     OpenSubtopos.IsSubobjectOfTerminal J F ↔
       OpenSubtopos.IsSubtoposOver J F :=
   (over_forget_fullyFaithful_iff_mono_terminalFrom F).symm
+end Stacks

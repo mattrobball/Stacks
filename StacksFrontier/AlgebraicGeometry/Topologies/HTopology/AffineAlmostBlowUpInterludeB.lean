@@ -38,23 +38,25 @@ comparison isomorphisms.
 * [Stacks Project, Tag 0EVF](https://stacks.math.columbia.edu/tag/0EVF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigHOver
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (F : (BigHOver B S hS)ᵒᵖ ⥤ Type v)
 
 /-- The restriction of a square of the site to a morphism into its base, as the fibre product of
 the exceptional corner, mapping to the restricted modification. -/
 public def restrictExcToMod {X X' E W : BigHOver B S hS} (b : X' ⟶ X) (d : E ⟶ X')
-    (h : W ⟶ X) : pullback h (d ≫ b) ⟶ pullback h b :=
+    (h : W ⟶ X) : Limits.pullback h (d ≫ b) ⟶ Limits.pullback h b :=
   pullback.lift (pullback.fst h (d ≫ b)) (pullback.snd h (d ≫ b) ≫ d)
     (by rw [Category.assoc]; exact pullback.condition)
 
@@ -62,7 +64,7 @@ public def restrictExcToMod {X X' E W : BigHOver B S hS} (b : X' ⟶ X) (d : E �
 the exceptional corner, mapping to the restricted centre. -/
 public def restrictExcToCen {X X' Z E W : BigHOver B S hS} (b : X' ⟶ X) (z : Z ⟶ X) (d : E ⟶ X')
     (e : E ⟶ Z) (hw : e ≫ z = d ≫ b) (h : W ⟶ X) :
-    pullback h (d ≫ b) ⟶ pullback h z :=
+    Limits.pullback h (d ≫ b) ⟶ Limits.pullback h z :=
   pullback.lift (pullback.fst h (d ≫ b)) (pullback.snd h (d ≫ b) ≫ e)
     (by rw [Category.assoc, hw]; exact pullback.condition)
 
@@ -98,3 +100,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

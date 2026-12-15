@@ -110,16 +110,16 @@ omit [J.HasSheafCompose (forget RingCat.{w})]
 underlying sheaves of sets. -/
 private lemma moduleSheafFunctor_map_compIso_hom_app (h : β ≫ α = 𝟙 T)
     (M : SheafOfModules.{w} T) :
-    (Sheaf.moduleSheafFunctor T).map ((RestrictScalars.compIso.{w} α β h).hom.app M) =
-      𝟙 (Sheaf.moduleSheaf T M) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+    (CategoryTheory.Sheaf.moduleSheafFunctor T).map ((RestrictScalars.compIso.{w} α β h).hom.app M) =
+      𝟙 (CategoryTheory.Sheaf.moduleSheaf T M) :=
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-- The same identification read in the other direction. -/
 private lemma moduleSheafFunctor_map_compIso_inv_app (h : β ≫ α = 𝟙 T)
     (M : SheafOfModules.{w} T) :
-    (Sheaf.moduleSheafFunctor T).map ((RestrictScalars.compIso.{w} α β h).inv.app M) =
-      𝟙 (Sheaf.moduleSheaf T M) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+    (CategoryTheory.Sheaf.moduleSheafFunctor T).map ((RestrictScalars.compIso.{w} α β h).inv.app M) =
+      𝟙 (CategoryTheory.Sheaf.moduleSheaf T M) :=
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-- A pairing of the restrictions along `α` of two sheaves of `T`-modules, precomposed with the
 identification of each of them with its restriction along `α` and back, and followed by a morphism
@@ -131,12 +131,12 @@ variable: the morphisms are used at a tensor product sheaf, where neither the el
 can be asked to see through the two spellings of a restricted sheaf of modules. -/
 private lemma prod_map_compIso_inv_app_comp (hα : β ≫ α = 𝟙 T) (A B : SheafOfModules.{w} T)
     {Z W : Sheaf J (Type w)}
-    (q : Sheaf.moduleSheaf S ((SheafOfModules.restrictScalars α).obj A) ⨯
-        Sheaf.moduleSheaf S ((SheafOfModules.restrictScalars α).obj B) ⟶ Z)
-    (k : Z ⟶ W) (r : Sheaf.moduleSheaf S ((SheafOfModules.restrictScalars α).obj A) ⨯
-        Sheaf.moduleSheaf S ((SheafOfModules.restrictScalars α).obj B) ⟶ W) (h : q ≫ k = r) :
-    (prod.map ((Sheaf.moduleSheafFunctor T).map ((RestrictScalars.compIso.{w} α β hα).inv.app A))
-      ((Sheaf.moduleSheafFunctor T).map ((RestrictScalars.compIso.{w} α β hα).inv.app B)) ≫
+    (q : CategoryTheory.Sheaf.moduleSheaf S ((SheafOfModules.restrictScalars α).obj A) ⨯
+        CategoryTheory.Sheaf.moduleSheaf S ((SheafOfModules.restrictScalars α).obj B) ⟶ Z)
+    (k : Z ⟶ W) (r : CategoryTheory.Sheaf.moduleSheaf S ((SheafOfModules.restrictScalars α).obj A) ⨯
+        CategoryTheory.Sheaf.moduleSheaf S ((SheafOfModules.restrictScalars α).obj B) ⟶ W) (h : q ≫ k = r) :
+    (prod.map ((CategoryTheory.Sheaf.moduleSheafFunctor T).map ((RestrictScalars.compIso.{w} α β hα).inv.app A))
+      ((CategoryTheory.Sheaf.moduleSheafFunctor T).map ((RestrictScalars.compIso.{w} α β hα).inv.app B)) ≫
         q) ≫ k = r :=
   (Category.assoc _ _ _).trans (prod_map_comp_of_eq_id _ _ _ _
     (moduleSheafFunctor_map_compIso_inv_app α β hα A)
@@ -146,10 +146,10 @@ private lemma prod_map_compIso_inv_app_comp (hα : β ≫ α = 𝟙 T) (A B : Sh
 identity on underlying sheaves of sets, so it drops out of a composite. Stated for an abstract
 morphism and a variable sheaf of modules, for the same reason as `prod_map_compIso_inv_app_comp`. -/
 private lemma compIso_hom_app_comp (M : SheafOfModules.{w} S) {X Y : Sheaf J (Type w)}
-    (e : Sheaf.moduleSheaf S ((SheafOfModules.restrictScalars β ⋙
-        SheafOfModules.restrictScalars α).obj M) ⟶ Sheaf.moduleSheaf S M)
-    (he : e = 𝟙 (Sheaf.moduleSheaf S M))
-    (q : X ⟶ Sheaf.moduleSheaf S M) (m : Sheaf.moduleSheaf S M ⟶ Y) :
+    (e : CategoryTheory.Sheaf.moduleSheaf S ((SheafOfModules.restrictScalars β ⋙
+        SheafOfModules.restrictScalars α).obj M) ⟶ CategoryTheory.Sheaf.moduleSheaf S M)
+    (he : e = 𝟙 (CategoryTheory.Sheaf.moduleSheaf S M))
+    (q : X ⟶ CategoryTheory.Sheaf.moduleSheaf S M) (m : CategoryTheory.Sheaf.moduleSheaf S M ⟶ Y) :
     q ≫ (e ≫ m) = q ≫ m :=
   (Category.assoc _ _ _).symm.trans
     (congrArg (fun z ↦ z ≫ m) (comp_of_eq_id q e he))
@@ -188,9 +188,9 @@ private abbrev restrictForthIso :
 is `A₂`-bilinear after restriction of scalars along `a⁻¹`, with its two arguments identified with
 `F` and `G`. -/
 private def tensorRestrictInvPairing :
-    { q : Sheaf.moduleSheaf (commRingSheaf J A₂ h₂) F ⨯
-          Sheaf.moduleSheaf (commRingSheaf J A₂ h₂) G ⟶
-        Sheaf.moduleSheaf (commRingSheaf J A₂ h₂)
+    { q : CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₂ h₂) F ⨯
+          CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₂ h₂) G ⟶
+        CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₂ h₂)
           ((SheafOfModules.restrictScalars (inv a)).obj
             ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨A₁, Presheaf.isSheaf_of_isSheaf_comp _ A₁
                 (forget₂ CommRingCat RingCat) h₁⟩).obj
@@ -259,7 +259,7 @@ property is natural in the sheaf of values. -/
 private lemma universalPairing_comp_tensorSheafRestrictScalarsHom :
     (tensorSheafUniversalPairing ((SheafOfModules.restrictScalars a).obj F)
           ((SheafOfModules.restrictScalars a).obj G)).val ≫
-        (Sheaf.moduleSheafFunctor (commRingSheaf J A₁ h₁)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf J A₁ h₁)).map
           (tensorSheafRestrictScalarsHom a F G) =
       (tensorSheafUniversalPairing F G).val :=
   (congrArg Subtype.val
@@ -296,14 +296,14 @@ private lemma universalPairing_comp_moduleSheafFunctor_map
         tensorSheafRestrictScalarsHom a F G) :
     (tensorSheafUniversalPairing ((SheafOfModules.restrictScalars a).obj F)
           ((SheafOfModules.restrictScalars a).obj G)).val ≫
-        (Sheaf.moduleSheafFunctor (commRingSheaf J A₂ h₂)).map k =
+        (CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf J A₂ h₂)).map k =
       (tensorSheafUniversalPairing F G).val := by
   refine Eq.trans (congrArg (fun m ↦ (tensorSheafUniversalPairing
       ((SheafOfModules.restrictScalars a).obj F)
       ((SheafOfModules.restrictScalars a).obj G)).val ≫ m)
     ((moduleSheafFunctor_map_restrictScalars_map a k).symm.trans
-      ((congrArg (Sheaf.moduleSheafFunctor (commRingSheaf J A₁ h₁)).map hk).trans
-        ((Sheaf.moduleSheafFunctor (commRingSheaf J A₁ h₁)).map_comp _ _)))) ?_
+      ((congrArg (CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf J A₁ h₁)).map hk).trans
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf J A₁ h₁)).map_comp _ _)))) ?_
   refine Eq.trans (compIso_hom_app_comp a (inv a)
     ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨A₁, Presheaf.isSheaf_of_isSheaf_comp _ A₁
         (forget₂ CommRingCat RingCat) h₁⟩).obj ((SheafOfModules.restrictScalars a).obj F)).obj
@@ -336,7 +336,7 @@ private lemma tensorSheafRestrictScalarsInv_comp_hom :
     refine Eq.trans (bilinearEquivTensorSheafHom_symm_naturality (hA := h₂) _ _) ?_
     refine Subtype.ext ?_
     exact Eq.trans (congrArg (fun z ↦ z ≫
-        (Sheaf.moduleSheafFunctor (commRingSheaf J A₂ h₂)).map k)
+        (CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf J A₂ h₂)).map k)
       (congrArg Subtype.val (Equiv.symm_apply_apply
         (bilinearEquivTensorSheafHom (hA := h₂) (F := F) (G := G)
           (N := (SheafOfModules.restrictScalars (inv a)).obj

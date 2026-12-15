@@ -95,30 +95,32 @@ group law, which `infinitesimalSectionsGroup` records with the unit `e` as ident
 * [Stacks Project, Tag 0CKB](https://stacks.math.columbia.edu/tag/0CKB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.Space
 
 /-- Pullbacks of presheaves on the big fppf site over `S`, given directly: instance search for
 them times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_sectionsInfinitesimalGroup
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S} :
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S} :
     HasPullbacks ((BigFppfOver C S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_sectionsInfinitesimalGroup
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {X Y Z : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   hasPullbacks_presheaf_sectionsInfinitesimalGroup.has_limit _
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {Bas : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS Bas)
 
 /-! ### Left translation by a section -/
@@ -468,3 +470,4 @@ theorem infinitesimalSectionsGroup_one
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

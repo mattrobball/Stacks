@@ -75,9 +75,10 @@ development, and the `IsLeftDerivedFunctor` certificate that [stacks 0E1X] asks 
 * [Stacks Project, Tag 0A6A](https://stacks.math.columbia.edu/tag/0A6A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -388,7 +389,7 @@ theorem isZero_homology_derivedInternalHom_localizationAway_single
   -- a bounded-below injective representative of the localization of `Y`
   obtain ⟨I, hIGE, hILE, hIinj, ⟨eI⟩⟩ := hamp
   -- `Ext` out of a single complex vanishes outside the injective amplitude
-  have hExt : Subsingleton (DerivedCategory.Ext
+  have hExt : Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} B) 0).obj (Fm.obj N))
       ((localizationAwayFunctorAux.{u, u} g).obj Y) i) :=
     (hasInjectiveAmplitude_iff_ext_vanishing_iff_quotient_vanishing
@@ -654,3 +655,4 @@ end Homothety
 end Dualizing
 
 end
+end Stacks

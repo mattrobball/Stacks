@@ -93,7 +93,7 @@ canonical morphism `r : P ⟶ Proj A` of [Stacks, Tag 01PZ] with the structure m
 `Proj A` is integral. -/
 theorem isIntegral_appTop_projHomOfIsAmple_toSpecZero (hL : IsAmple X L) :
     (projHomOfIsAmple L hL ≫
-      AlgebraicGeometry.Proj.toSpecZero (grading L)).appTop.hom.IsIntegral := by
+      AlgebraicGeometry.Proj.toSpecZero (AmpleFiniteAvoidance.grading L)).appTop.hom.IsIntegral := by
   have : IsIso (CommRingCat.ofHom
       (Stacks.SectionRingProjMorphism.ToSpecZero.degZeroRingHom L)) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr
@@ -113,7 +113,7 @@ theorem isIso_projHomOfIsAmple_of_isProper (hL : IsAmple X L) {R : CommRingCat.{
     (f : X ⟶ Spec R) [IsProper f] :
     IsIso (projHomOfIsAmple L hL) :=
   have : UniversallyClosed
-      (projHomOfIsAmple L hL ≫ AlgebraicGeometry.Proj.toSpecZero (grading L)) :=
+      (projHomOfIsAmple L hL ≫ AlgebraicGeometry.Proj.toSpecZero (AmpleFiniteAvoidance.grading L)) :=
     universallyClosed_of_isIntegral_appTop _ (universallyClosed_toSpecΓ f)
       (isIntegral_appTop_projHomOfIsAmple_toSpecZero L hL)
   isIso_projHomOfIsAmple L hL this
@@ -124,7 +124,7 @@ theorem isIso_projHomOfIsAmple_of_isProper (hL : IsAmple X L) {R : CommRingCat.{
 over R"]
 noncomputable def projIsoOfIsProper (hL : IsAmple X L) {R : CommRingCat.{u}}
     (f : X ⟶ Spec R) [IsProper f] :
-    X ≅ AlgebraicGeometry.Proj (grading L) :=
+    X ≅ AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L) :=
   haveI := isIso_projHomOfIsAmple_of_isProper L hL f
   asIso (projHomOfIsAmple L hL)
 

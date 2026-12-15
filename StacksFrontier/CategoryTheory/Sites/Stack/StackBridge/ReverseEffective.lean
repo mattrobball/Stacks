@@ -78,20 +78,23 @@ here carries two extra hypotheses — fibre products in the base, and the index 
 * [Stacks 02ZJ](https://stacks.math.columbia.edu/tag/02ZJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe v₁ v₂ u₁ u₂
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-attribute [local implicit_reducible] Fiber Fiber.fiberInclusion pullbackRestriction
+attribute [local implicit_reducible] CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.fiberInclusion pullbackRestriction
   Restriction.ofCartesian
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
 variable {p : 𝒳 ⥤ 𝒞} [p.IsFibered]
 
 /-! ### Two readings of the chosen pullback -/
@@ -104,29 +107,29 @@ compare a restriction of the descended object with `CategoryTheory.Functor.Restr
 object of the datum. -/
 lemma compTo_id_pullbackRestriction {V W : 𝒞} (y : p.Fiber V) (g : W ⟶ V) (hg : g = g ≫ 𝟙 V) :
     Restriction.compTo p g (𝟙 V) hg (Restriction.id p y.val y.property) (pullbackRestriction y g) =
-      IsPreFibered.pullbackMap y.property g := by
-  have hc := IsPreFibered.pullbackMap.IsCartesian y.property g
-  have hh : p.IsHomLift g (IsPreFibered.pullbackMap y.property g) := inferInstance
+      CategoryTheory.Functor.IsPreFibered.pullbackMap y.property g := by
+  have hc := CategoryTheory.Functor.IsPreFibered.pullbackMap.IsCartesian y.property g
+  have hh : p.IsHomLift g (CategoryTheory.Functor.IsPreFibered.pullbackMap y.property g) := inferInstance
   refine (Restriction.eq_compTo g (𝟙 V) hg (Restriction.id p y.val y.property)
       (pullbackRestriction y g)
-    (IsPreFibered.pullbackMap y.property g) ?_ ?_).symm
+    (CategoryTheory.Functor.IsPreFibered.pullbackMap y.property g) ?_ ?_).symm
   · exact hh
-  · exact Category.comp_id _
+  · exact CategoryTheory.Category.comp_id _
 
 omit [p.IsFibered] in
 /-- The inverse of an invertible morphism of a fibre lies over the identity. Writing it as
 `(CategoryTheory.asIso φ).symm.hom` rather than as `CategoryTheory.inv φ` is what lets
 `CategoryTheory.IsCartesian.of_iso_comp` fire on a composite beginning with it. -/
 lemma isHomLift_asIso_symm_hom {V : 𝒞} {b c : 𝒳} {hb : p.obj b = V} {hc : p.obj c = V}
-    {φ : b ⟶ c} (hφ : FibreHom p b c hb hc φ) (hι : IsIso φ) :
-    p.IsHomLift (𝟙 V) (asIso φ).symm.hom :=
+    {φ : b ⟶ c} (hφ : FibreHom p b c hb hc φ) (hι : CategoryTheory.IsIso φ) :
+    p.IsHomLift (𝟙 V) (CategoryTheory.asIso φ).symm.hom :=
   (fibreIsoMk hφ hι).inv.property
 
 /-! ### The compatibility condition over an arbitrary pair, from the chosen fibre products -/
 
 namespace SieveDescentDatum
 
-variable {U : 𝒞} {R : Sieve U} (D : SieveDescentDatum p R)
+variable {U : 𝒞} {R : CategoryTheory.Sieve U} (D : SieveDescentDatum p R)
 
 /-- **The compatibility condition of effectivity base-changes.** If a family of morphisms from the
 objects of a sieve-indexed descent datum to an object `a` of the fibre over `U` is compatible with
@@ -138,15 +141,15 @@ lemma descent_compat_baseChange {a : p.Fiber U}
     (ζ : ∀ ⦃V : 𝒞⦄ (f : V ⟶ U) (hf : R.arrows f), (D.obj f hf).val ⟶ a.val) ⦃V W Z Z' : 𝒞⦄
     ⦃f : V ⟶ U⦄ (hf : R.arrows f) ⦃g : W ⟶ U⦄ (hg : R.arrows g) (ε : Z ⟶ V) (ε' : Z ⟶ W)
     (heq : ε ≫ f = ε' ≫ g) (γ : Z' ⟶ Z)
-    (hcond : Fiber.fiberInclusion.map (D.iso hf hg ε ε' heq).hom ≫
-        IsPreFibered.pullbackMap (D.obj g hg).property ε' ≫ ζ g hg =
-      IsPreFibered.pullbackMap (D.obj f hf).property ε ≫ ζ f hf) :
-    Fiber.fiberInclusion.map (D.iso hf hg (γ ≫ ε) (γ ≫ ε')
-          (by rw [Category.assoc, Category.assoc, heq])).hom ≫
-        IsPreFibered.pullbackMap (D.obj g hg).property (γ ≫ ε') ≫ ζ g hg =
-      IsPreFibered.pullbackMap (D.obj f hf).property (γ ≫ ε) ≫ ζ f hf := by
+    (hcond : CategoryTheory.Functor.Fiber.fiberInclusion.map (D.iso hf hg ε ε' heq).hom ≫
+        CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj g hg).property ε' ≫ ζ g hg =
+      CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj f hf).property ε ≫ ζ f hf) :
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (D.iso hf hg (γ ≫ ε) (γ ≫ ε')
+          (by rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, heq])).hom ≫
+        CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj g hg).property (γ ≫ ε') ≫ ζ g hg =
+      CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj f hf).property (γ ≫ ε) ≫ ζ f hf := by
   rw [← D.iso_pullback hf hg ε ε' heq γ]
-  simp only [Functor.map_comp, Category.assoc, pullbackFiberIso_hom]
+  simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc, pullbackFiberIso_hom]
   rw [pullbackFiberCompIso_hom_fac_assoc, pullbackFiberHom_fac_assoc, hcond,
     pullbackFiberCompIso_inv_fac_assoc]
 
@@ -161,21 +164,21 @@ theorem isEffective_of_chosenOverlaps [HasPullbacks 𝒞] (a : p.Fiber U)
     (ζ : ∀ ⦃V : 𝒞⦄ (f : V ⟶ U) (hf : R.arrows f), (D.obj f hf).val ⟶ a.val)
     (hcart : ∀ ⦃V : 𝒞⦄ (f : V ⟶ U) (hf : R.arrows f), p.IsCartesian f (ζ f hf))
     (hglue : ∀ ⦃V W : 𝒞⦄ ⦃f : V ⟶ U⦄ (hf : R.arrows f) ⦃g : W ⟶ U⦄ (hg : R.arrows g),
-      Fiber.fiberInclusion.map (D.iso hf hg (Limits.pullback.fst f g)
-            (Limits.pullback.snd f g) Limits.pullback.condition).hom ≫
-          IsPreFibered.pullbackMap (D.obj g hg).property (Limits.pullback.snd f g) ≫ ζ g hg =
-        IsPreFibered.pullbackMap (D.obj f hf).property (Limits.pullback.fst f g) ≫ ζ f hf) :
+      CategoryTheory.Functor.Fiber.fiberInclusion.map (D.iso hf hg (pullback.fst f g)
+            (pullback.snd f g) pullback.condition).hom ≫
+          CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj g hg).property (pullback.snd f g) ≫ ζ g hg =
+        CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj f hf).property (pullback.fst f g) ≫ ζ f hf) :
     D.IsEffective := by
   refine ⟨a, ζ, hcart, ?_⟩
   intro V W Z f hf g hg ε ε' heq
-  obtain ⟨l, hl₁, hl₂⟩ : ∃ l : Z ⟶ Limits.pullback f g,
-      l ≫ Limits.pullback.fst f g = ε ∧ l ≫ Limits.pullback.snd f g = ε' :=
-    ⟨Limits.pullback.lift ε ε' heq, Limits.pullback.lift_fst _ _ _,
-      Limits.pullback.lift_snd _ _ _⟩
+  obtain ⟨l, hl₁, hl₂⟩ : ∃ l : Z ⟶ pullback f g,
+      l ≫ pullback.fst f g = ε ∧ l ≫ pullback.snd f g = ε' :=
+    ⟨pullback.lift ε ε' heq, pullback.lift_fst _ _ _,
+      pullback.lift_snd _ _ _⟩
   subst hl₁
   subst hl₂
-  exact D.descent_compat_baseChange ζ hf hg (Limits.pullback.fst f g)
-    (Limits.pullback.snd f g) Limits.pullback.condition l (hglue hf hg)
+  exact D.descent_compat_baseChange ζ hf hg (pullback.fst f g)
+    (pullback.snd f g) pullback.condition l (hglue hf hg)
 
 /-- `CategoryTheory.Functor.SieveDescentDatum.isEffective_of_chosenOverlaps` with the data indexed
 by the arrows of the sieve read as the members of its tautological covering family, which is the
@@ -184,14 +187,14 @@ theorem isEffective_of_arrowIndex [HasPullbacks 𝒞] (a : p.Fiber U)
     (ζ : ∀ i : ArrowIndex R, (D.obj (arrowHom R i) (arrowHom_mem R i)).val ⟶ a.val)
     (hcart : ∀ i : ArrowIndex R, p.IsCartesian (arrowHom R i) (ζ i))
     (hglue : ∀ i j : ArrowIndex R,
-      Fiber.fiberInclusion.map (D.iso (arrowHom_mem R i) (arrowHom_mem R j)
-            (Limits.pullback.fst (arrowHom R i) (arrowHom R j))
-            (Limits.pullback.snd (arrowHom R i) (arrowHom R j))
-            Limits.pullback.condition).hom ≫
-          IsPreFibered.pullbackMap (D.obj (arrowHom R j) (arrowHom_mem R j)).property
-            (Limits.pullback.snd (arrowHom R i) (arrowHom R j)) ≫ ζ j =
-        IsPreFibered.pullbackMap (D.obj (arrowHom R i) (arrowHom_mem R i)).property
-          (Limits.pullback.fst (arrowHom R i) (arrowHom R j)) ≫ ζ i) :
+      CategoryTheory.Functor.Fiber.fiberInclusion.map (D.iso (arrowHom_mem R i) (arrowHom_mem R j)
+            (pullback.fst (arrowHom R i) (arrowHom R j))
+            (pullback.snd (arrowHom R i) (arrowHom R j))
+            pullback.condition).hom ≫
+          CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj (arrowHom R j) (arrowHom_mem R j)).property
+            (pullback.snd (arrowHom R i) (arrowHom R j)) ≫ ζ j =
+        CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj (arrowHom R i) (arrowHom_mem R i)).property
+          (pullback.fst (arrowHom R i) (arrowHom R j)) ≫ ζ i) :
     D.IsEffective := by
   refine D.isEffective_of_chosenOverlaps a (fun {_V} f hf => ζ (R.arrows.categoryMk f hf))
     (fun {_V} f hf => hcart (R.arrows.categoryMk f hf)) ?_
@@ -223,7 +226,7 @@ theorem isEffective_of_toFamilyDatum [HasPullbacks 𝒞] (h : D.toFamilyDatum.Is
   obtain ⟨ψ', hψ'⟩ :
       ∃ ψ' : ∀ i : ArrowIndex R, (xr i).pt ⟶ (D.obj (arrowHom R i) (arrowHom_mem R i)).val,
         ∀ i, ψ' i = ψ i := ⟨ψ, fun _ => rfl⟩
-  have hiso' : ∀ i : ArrowIndex R, IsIso (ψ' i) := by
+  have hiso' : ∀ i : ArrowIndex R, CategoryTheory.IsIso (ψ' i) := by
     intro i; rw [hψ' i]; exact hiso i
   have hfib' : ∀ i : ArrowIndex R, FibreHom p (xr i).pt
       (D.obj (arrowHom R i) (arrowHom_mem R i)).val (xr i).hpt
@@ -234,58 +237,58 @@ theorem isEffective_of_toFamilyDatum [HasPullbacks 𝒞] (h : D.toFamilyDatum.Is
   obtain ⟨ζ, hζcart, hζfac⟩ :
       ∃ ζ : ∀ i : ArrowIndex R, (D.obj (arrowHom R i) (arrowHom_mem R i)).val ⟶ x,
         (∀ i, p.IsCartesian (arrowHom R i) (ζ i)) ∧ ∀ i, ψ' i ≫ ζ i = (xr i).hom := by
-    refine ⟨fun i => (asIso (ψ' i)).symm.hom ≫ (xr i).hom, fun i => ?_, fun i => ?_⟩
+    refine ⟨fun i => (CategoryTheory.asIso (ψ' i)).symm.hom ≫ (xr i).hom, fun i => ?_, fun i => ?_⟩
     · dsimp only
-      have h₁ : p.IsHomLift (𝟙 (arrowSrc R i)) (asIso (ψ' i)).symm.hom :=
+      have h₁ : p.IsHomLift (𝟙 (arrowSrc R i)) (CategoryTheory.asIso (ψ' i)).symm.hom :=
         isHomLift_asIso_symm_hom (hfib' i) (hiso' i)
       have h₂ : p.IsCartesian (arrowHom R i) (xr i).hom := (xr i).isCartesian_hom
       have := h₁
       have := h₂
-      have h₃ : p.IsCartesian (arrowHom R i) ((asIso (ψ' i)).symm.hom ≫ (xr i).hom) :=
+      have h₃ : p.IsCartesian (arrowHom R i) ((CategoryTheory.asIso (ψ' i)).symm.hom ≫ (xr i).hom) :=
         inferInstance
       exact h₃
     · dsimp only
-      have hid : ψ' i ≫ (asIso (ψ' i)).symm.hom = 𝟙 (xr i).pt := (asIso (ψ' i)).hom_inv_id
-      rw [← Category.assoc, hid, Category.id_comp]
-  refine D.isEffective_of_arrowIndex (Fiber.mk hx) ζ hζcart ?_
+      have hid : ψ' i ≫ (CategoryTheory.asIso (ψ' i)).symm.hom = 𝟙 (xr i).pt := (CategoryTheory.asIso (ψ' i)).hom_inv_id
+      rw [← CategoryTheory.Category.assoc, hid, CategoryTheory.Category.id_comp]
+  refine D.isEffective_of_arrowIndex (CategoryTheory.Functor.Fiber.mk hx) ζ hζcart ?_
   intro i j
   obtain ⟨xrij, ψir, ψjr, -, -, hir, -, hres₁, hres₂, hcomm⟩ := hcompat i j
   -- the two components of the overlap compatibility, retyped and read through the chosen
   -- cartesian lifts of the two projections
   obtain ⟨q, hq⟩ : ∃ q : xrij.pt ⟶ (pullbackFiber p (D.obj (arrowHom R i) (arrowHom_mem R i))
-      (Limits.pullback.fst (arrowHom R i) (arrowHom R j))).val, q = ψir := ⟨ψir, rfl⟩
+      (pullback.fst (arrowHom R i) (arrowHom R j))).val, q = ψir := ⟨ψir, rfl⟩
   obtain ⟨q', hq'⟩ : ∃ q' : xrij.pt ⟶ (pullbackFiber p (D.obj (arrowHom R j) (arrowHom_mem R j))
-      (Limits.pullback.snd (arrowHom R i) (arrowHom R j))).val, q' = ψjr := ⟨ψjr, rfl⟩
-  have hqiso : IsIso q := by rw [hq]; exact hir
-  have hcomm' : q ≫ Fiber.fiberInclusion.map (D.iso (arrowHom_mem R i) (arrowHom_mem R j)
-      (Limits.pullback.fst (arrowHom R i) (arrowHom R j))
-      (Limits.pullback.snd (arrowHom R i) (arrowHom R j)) Limits.pullback.condition).hom =
+      (pullback.snd (arrowHom R i) (arrowHom R j))).val, q' = ψjr := ⟨ψjr, rfl⟩
+  have hqiso : CategoryTheory.IsIso q := by rw [hq]; exact hir
+  have hcomm' : q ≫ CategoryTheory.Functor.Fiber.fiberInclusion.map (D.iso (arrowHom_mem R i) (arrowHom_mem R j)
+      (pullback.fst (arrowHom R i) (arrowHom R j))
+      (pullback.snd (arrowHom R i) (arrowHom R j)) pullback.condition).hom =
       q' := by rw [hq, hq']; exact hcomm
   -- reading the canonical restriction clause after `ζ k` gives the cartesian morphism of the
   -- restriction of the descended object to the overlap
-  have key : ∀ (k : ArrowIndex R) (g : Limits.pullback (arrowHom R i) (arrowHom R j) ⟶ arrowSrc R k)
-      (hg : Limits.pullback.fst (arrowHom R i) (arrowHom R j) ≫ arrowHom R i =
+  have key : ∀ (k : ArrowIndex R) (g : pullback (arrowHom R i) (arrowHom R j) ⟶ arrowSrc R k)
+      (hg : pullback.fst (arrowHom R i) (arrowHom R j) ≫ arrowHom R i =
         g ≫ arrowHom R k)
       (r : xrij.pt ⟶ (pullbackFiber p (D.obj (arrowHom R k) (arrowHom_mem R k)) g).val),
       r ≫ Restriction.compTo p g (𝟙 _) (by simp) (Restriction.id p _ (D.obj _ _).property)
           (pullbackRestriction (D.obj (arrowHom R k) (arrowHom_mem R k)) g) =
         Restriction.compTo p g (arrowHom R k) hg (xr k) xrij ≫ ψ' k →
-      r ≫ IsPreFibered.pullbackMap (D.obj (arrowHom R k) (arrowHom_mem R k)).property g ≫ ζ k =
+      r ≫ CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj (arrowHom R k) (arrowHom_mem R k)).property g ≫ ζ k =
         xrij.hom := by
     intro k g hg r hr
     rw [compTo_id_pullbackRestriction] at hr
-    rw [← Category.assoc, hr, Category.assoc, hζfac]
+    rw [← CategoryTheory.Category.assoc, hr, CategoryTheory.Category.assoc, hζfac]
     exact Restriction.compTo_hom p g (arrowHom R k) hg (xr k) xrij
-  have hL := key j _ Limits.pullback.condition q' (by rw [hq', hψ' j]; exact hres₂)
+  have hL := key j _ pullback.condition q' (by rw [hq', hψ' j]; exact hres₂)
   have hR := key i _ rfl q (by rw [hq, hψ' i]; exact hres₁)
-  rw [← hcomm', Category.assoc] at hL
-  exact (cancel_epi q).1 (hL.trans hR.symm)
+  rw [← hcomm', CategoryTheory.Category.assoc] at hL
+  exact (CategoryTheory.cancel_epi q).1 (hL.trans hR.symm)
 
 end SieveDescentDatum
 
 /-! ### The reverse bridge -/
 
-variable {J : GrothendieckTopology 𝒞}
+variable {J : CategoryTheory.GrothendieckTopology 𝒞}
 
 /-- **Condition (3) of Stacks 026F from condition (3) of Stacks 02ZI.** Over a base with fibre
 products, and at index universe `max u₁ v₁`, effectivity of every descent datum relative to a
@@ -297,11 +300,11 @@ A covering sieve `R` *is* the sieve generated by the family of all of its arrows
 `CategoryTheory.Functor.SieveDescentDatum.toFamilyDatum`, and
 `CategoryTheory.Functor.SieveDescentDatum.isEffective_of_toFamilyDatum` transports it back. -/
 theorem hasEffectiveDescent_of_isStackInGroupoids [HasPullbacks 𝒞]
-    (h : p.IsStackInGroupoids.{max u₁ v₁} J) : HasEffectiveDescent p J := by
+    (h : (IsStackInGroupoids.{max u₁ v₁} p J)) : HasEffectiveDescent p J := by
   intro U R hR D
   refine D.isEffective_of_toFamilyDatum ?_
   exact h.effective_descent (SieveDescentDatum.arrowSrc R) (SieveDescentDatum.arrowHom R)
-    (by rw [Sieve.ofArrows_category]; exact hR) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+    (by rw [CategoryTheory.Sieve.ofArrows_category]; exact hR) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 /-- **The reverse stack bridge: all three conditions of Stacks 026F from those of Stacks 02ZI.**
 Over a base with fibre products, and at index universe `max u₁ v₁`, a category fibred in groupoids
@@ -313,7 +316,7 @@ conditions of 02ZI say nothing about a covering sieve, and at a smaller index un
 constrain only the covering families indexed by a type in that universe, which is a strictly
 weaker hypothesis. -/
 theorem isStack_of_isStackInGroupoids [HasPullbacks 𝒞]
-    (h : p.IsStackInGroupoids.{max u₁ v₁} J) : p.IsStack J where
+    (h : (IsStackInGroupoids.{max u₁ v₁} p J)) : (IsStack p J) where
   isFibered := inferInstance
   isMorSheaf := isMorSheaf_of_isStackInGroupoids h
   hasEffectiveDescent := hasEffectiveDescent_of_isStackInGroupoids h
@@ -323,3 +326,4 @@ end Functor
 end CategoryTheory
 
 end
+end Stacks

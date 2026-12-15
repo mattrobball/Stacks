@@ -97,7 +97,7 @@ theorem pullback_map_pullbackFreeEnd (a : W ⟶ Y) (h : Y ⟶ Z)
   have hc : (Scheme.Modules.pullbackComp a h).hom.app (freeModule Z I) ≫
       (pullbackFreeIso (a ≫ h) I).hom =
         (Scheme.Modules.pullback a).map (pullbackFreeIso h I).hom ≫ (pullbackFreeIso a I).hom :=
-    Scheme.Modules.pullbackComp_hom_app_free_comp_pullbackFreeIso_hom a h I
+    AlgebraicGeometry.Scheme.Modules.pullbackComp_hom_app_free_comp_pullbackFreeIso_hom a h I
   have hnat := (Scheme.Modules.pullbackComp a h).hom.naturality g
   dsimp only [Functor.comp_obj, Functor.comp_map] at hnat
   have hc' : (Scheme.Modules.pullback a).map (pullbackFreeIso h I).inv ≫

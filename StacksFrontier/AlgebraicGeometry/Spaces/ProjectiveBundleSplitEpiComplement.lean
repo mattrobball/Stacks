@@ -45,18 +45,20 @@ infinity of the projective completion, which is where the vector bundle of `ℰ'
 * [Stacks Project, Tag 0ERW](https://stacks.math.columbia.edu/tag/0ERW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
-variable (E E' : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
-  [hE' : E'.IsQuasicoherentOnSite] (u : E ⟶ E') (σ : E' ⟶ E) (hσ : σ ≫ u = 𝟙 E')
+variable (E E' : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
+  [hE' : (SheafOfModules.IsQuasicoherentOnSite E')] (u : E ⟶ E') (σ : E' ⟶ E) (hσ : σ ≫ u = 𝟙 E')
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
   (hfree' : SheafOfModules.IsFiniteLocallyFreeOnSite E')
 
@@ -87,7 +89,7 @@ theorem range_pointsMap_projectiveBundleSplitEpiImage :
   have : Mono (projectiveBundleMapOfSplitEpi E E' u σ hσ hfree hfree').hom :=
     mono_of_isClosedImmersion B S hS _
       (isClosedImmersion_projectiveBundleMapOfSplitEpi E E' u σ hσ hfree hfree')
-  have := Subfunctor.isIso_toRange_of_mono
+  have := CategoryTheory.Subfunctor.isIso_toRange_of_mono
     (projectiveBundleMapOfSplitEpi E E' u σ hσ hfree hfree').hom
   have hι := Subfunctor.toRange_ι (projectiveBundleMapOfSplitEpi E E' u σ hσ hfree hfree').hom
   ext p
@@ -317,3 +319,4 @@ theorem range_splitEpiComplementChartHom :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

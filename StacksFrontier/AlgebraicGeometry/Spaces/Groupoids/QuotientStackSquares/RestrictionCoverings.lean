@@ -98,18 +98,20 @@ coproduct which Stacks 0469 shows to be surjective is the single member of the f
 * [Stacks Project, Tag 046T](https://stacks.math.columbia.edu/tag/046T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A one-member fppf covering is surjective as a map of fppf sheaves: the coproduct of a
 one-member family is the member itself, so **Stacks 0469** applies to the member. -/
 private theorem isLocallySurjective_of_isFppfCovering_punit
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {X Y : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (g : X ⟶ Y)
     (hf : IsFppfCovering C S hS (fun _ : PUnit => X) (fun _ => g)) :
     Presheaf.IsLocallySurjective (BigFppfOver.topology C S hS) g := by
@@ -130,7 +132,7 @@ surjective after passing to the arrows of the target groupoid whose target lifts
 taking their sources. -/
 @[stacks 046T "surjective_object_map"]
 theorem isLocallySurjective_source_pullback_snd
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS} {G H : GroupoidInAlgebraicSpaces C S hS B}
     (f : GroupoidInAlgebraicSpaces.Hom G H)
     (hf : Presheaf.IsLocallySurjective (BigFppfOver.topology C S hS)
@@ -160,7 +162,7 @@ fppf covering, then every object of the target groupoid is fppf-locally the sour
 whose target lifts to the source groupoid. -/
 @[stacks 046T "fppf_object_map"]
 theorem isLocallySurjective_source_pullback_of_isFppfCovering_mapObjects
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G H : GroupoidInAlgebraicSpaces C S hS B)
     (f : GroupoidInAlgebraicSpaces.Hom G H)
@@ -176,7 +178,7 @@ groupoid form an fppf covering of the object space of the target through their s
 saturation map is surjective as a map of fppf sheaves. -/
 @[stacks 046T "fppf_saturation"]
 theorem isLocallySurjective_source_pullback_of_isFppfCovering_self
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS} {G H : GroupoidInAlgebraicSpaces C S hS B}
     (f : GroupoidInAlgebraicSpaces.Hom G H)
     (hf : IsFppfCovering C S hS
@@ -190,8 +192,9 @@ end AlgebraicGeometry.Space
 
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
   {hS : C.Contains S} {B : AlgebraicSpaces C S hS}
 
 /-- The presentation functor on fibres sends `prestackPoint` to the image of the point under the
@@ -199,7 +202,7 @@ pointwise presentation. -/
 private lemma presented_eq_image
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (U : BigFppfOver C S hS) (a : G.objects.obj.obj (Opposite.op U)) :
-    (Functor.fiberFunctorOfCompEq
+    (CategoryTheory.Functor.fiberFunctorOfCompEq
       (isFibredOneMorphism_toQuotientStack G).comp_eq U).obj (prestackPoint G U a) =
       (pointwiseToQuotientStackFiber G U).obj a :=
   Subtype.ext rfl
@@ -210,7 +213,7 @@ private lemma quotientMapUnderlying_point
     {G H : GroupoidInAlgebraicSpaces C S hS B}
     (f : GroupoidInAlgebraicSpaces.Hom G H)
     (U : BigFppfOver C S hS) (a : G.objects.obj.obj (Opposite.op U)) :
-    (Functor.fiberFunctorOfCompEq (quotientMapUnderlying_comp f) U).obj (prestackPoint G U a) =
+    (CategoryTheory.Functor.fiberFunctorOfCompEq (quotientMapUnderlying_comp f) U).obj (prestackPoint G U a) =
       (pointwiseToQuotientStackFiber H U).obj
         (f.toGroupoidHom.mapObjects.app (Opposite.op U) a) := by
   apply Subtype.ext
@@ -231,15 +234,15 @@ private lemma exists_arrow_of_presented_iso
   let x := prestackPoint G U a
   let y := prestackPoint G U b
   let hF := isFibredOneMorphism_toQuotientStack G
-  let F := Functor.fiberFunctorOfCompEq hF.comp_eq U
+  let F := CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U
   have := isomPresheaf_equiv_arrowFiber C S hS G U x y
   let e' : F.obj x ≅ F.obj y :=
     eqToIso (presented_eq_image G U a) ≪≫ e ≪≫ (eqToIso (presented_eq_image G U b)).symm
-  let m := (Functor.pullbackFiberIdIso (F.obj x)).hom ≫ e'.hom ≫
-    (Functor.pullbackFiberIdIso (F.obj y)).inv
+  let m := (CategoryTheory.Functor.pullbackFiberIdIso (F.obj x)).hom ≫ e'.hom ≫
+    (CategoryTheory.Functor.pullbackFiberIdIso (F.obj y)).inv
   let n := (inv (hF.morPresheafMap x y)).app (Opposite.op (Over.mk (𝟙 U))) m
   let k : x ⟶ y :=
-    (Functor.pullbackFiberIdIso x).inv ≫ n ≫ (Functor.pullbackFiberIdIso y).hom
+    (CategoryTheory.Functor.pullbackFiberIdIso x).inv ≫ n ≫ (CategoryTheory.Functor.pullbackFiberIdIso y).hom
   let g := k.val.down
   have hg : g.base = 𝟙 U := by
     change (quotientPrestack G).p.map k.val = 𝟙 U
@@ -276,24 +279,24 @@ private lemma exists_pullback_section
 /-- The induced morphism of quotient stacks is a 1-morphism of fibred categories. -/
 private lemma isFibredOneMorphism_quotientStackMap
     {G H : GroupoidInAlgebraicSpaces C S hS B} (f : GroupoidInAlgebraicSpaces.Hom G H) :
-    (quotientStack G).p.IsFibredOneMorphism (quotientStack H).p
-      (quotientStackMap f).toFunctor where
+    (CategoryTheory.Functor.IsFibredOneMorphism (quotientStack G).p (quotientStack H).p
+      (quotientStackMap f).toFunctor) where
   comp_eq := (quotientStackMap f).w
   map_isStronglyCartesian := by
     intro R T g a b φ _
-    have hlift := Functor.isHomLift_map_of_comp_eq (quotientStackMap f).w g φ
+    have hlift := CategoryTheory.Functor.isHomLift_map_of_comp_eq (quotientStackMap f).w g φ
     exact (isFiberedInGroupoids_quotientStack H).isStronglyCartesian_homLift g
       ((quotientStackMap f).toFunctor.map φ)
 
 /-- The inverse of `quotientPrestackEquivalence` as a functor over the site. -/
 private noncomputable def quotientPrestackInverseBased (G : GroupoidInAlgebraicSpaces C S hS B) :
     BasedFunctor (quotientPrestack G)
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)) :=
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)) :=
   ⟨(quotientPrestackEquivalence G).inverse, rfl⟩
 
 /-- The functor of `quotientPrestackEquivalence` as a functor over the site. -/
 private noncomputable def quotientPrestackFunctorBased (G : GroupoidInAlgebraicSpaces C S hS B) :
-    BasedFunctor (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors))
+    BasedFunctor (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors))
       (quotientPrestack G) :=
   ⟨(quotientPrestackEquivalence G).functor, quotientPrestackEquivalence_comp G⟩
 
@@ -314,10 +317,10 @@ private noncomputable def quotientPrestackCounitBased (G : GroupoidInAlgebraicSp
 that of `quotientMapUnderlying`, to which it is 2-isomorphic over the site. -/
 private lemma locallyEssSurjOnFibers_toQuotientStack_comp_iff
     {G H : GroupoidInAlgebraicSpaces C S hS B} (f : GroupoidInAlgebraicSpaces.Hom G H) :
-    Functor.LocallyEssSurjOnFibers (isFiberedInGroupoids_quotientStack H).isFibered
+    CategoryTheory.Functor.LocallyEssSurjOnFibers (isFiberedInGroupoids_quotientStack H).isFibered
         ((isFibredOneMorphism_toQuotientStack G).comp
           (isFibredOneMorphism_quotientStackMap f)).comp_eq (BigFppfOver.topology C S hS) ↔
-      Functor.LocallyEssSurjOnFibers (isFiberedInGroupoids_quotientStack H).isFibered
+      CategoryTheory.Functor.LocallyEssSurjOnFibers (isFiberedInGroupoids_quotientStack H).isFibered
         (quotientMapUnderlying_comp f) (BigFppfOver.topology C S hS) := by
   let P := quotientPrestack G
   let bF := quotientStackMap f
@@ -351,7 +354,7 @@ private lemma locallyEssSurjOnFibers_toQuotientStack_comp_iff
       intro x
       have hc := eCounit.hom.isHomLift (a := x) rfl
       have : P.p.IsHomLift (𝟙 (P.p.obj x)) (eCounit.hom.app x) := hc
-      have hm := Functor.isHomLift_map_of_comp_eq (bToQG.comp bF).w
+      have hm := CategoryTheory.Functor.isHomLift_map_of_comp_eq (bToQG.comp bF).w
         (𝟙 (P.p.obj x)) (eCounit.hom.app x)
       change (quotientStack H).p.IsHomLift (𝟙 (P.p.obj x))
         (bF.map (bToQG.map (eCounit.hom.app x)))
@@ -363,7 +366,7 @@ private lemma locallyEssSurjOnFibers_toQuotientStack_comp_iff
       rw [Functor.leftUnitor_hom_app]
       exact IsHomLift.id ((bToQG.comp bF).w_obj x))
   let e : bU ≅ bToQG.comp bF := e₁.trans (e₂.trans (e₃.trans (e₄.trans e₅)))
-  exact (Functor.locallyEssSurjOnFibers_congr (X := P) (Y := quotientStack H) (F := bU)
+  exact (CategoryTheory.Functor.locallyEssSurjOnFibers_congr (X := P) (Y := quotientStack H) (F := bU)
     (G := bToQG.comp bF) (isFiberedInGroupoids_quotientStack H).isFibered
     (e₁Ord.trans (e₂Ord.trans (e₃Ord.trans (e₄Ord.trans e₅Ord))))
     (fun x {T} hx => e.hom.isHomLift (a := x) hx) _).symm
@@ -379,8 +382,8 @@ private lemma exists_sieve_essImage_of_isLocallySurjective
           H.target ≫ H.source).hom))
     (U : BigFppfOver C S hS) (b : H.objects.obj.obj (Opposite.op U)) :
     ∃ R ∈ BigFppfOver.topology C S hS U, ∀ ⦃V⦄ (k : V ⟶ U), R.arrows k →
-      (Functor.fiberFunctorOfCompEq (quotientMapUnderlying_comp f) V).essImage
-        (Functor.pullbackFiber (quotientStack H).p
+      (CategoryTheory.Functor.fiberFunctorOfCompEq (quotientMapUnderlying_comp f) V).essImage
+        (CategoryTheory.Functor.pullbackFiber (quotientStack H).p
           ((pointwiseToQuotientStackFiber H U).obj b) k) := by
   let J := BigFppfOver.topology C S hS
   let g : G.objects ⟶ H.objects := ObjectProperty.homMk f.toGroupoidHom.mapObjects
@@ -411,7 +414,7 @@ private lemma locallyEssSurjOnFibers_of_isLocallySurjective
       ((GroupoidInAlgebraicSpaces.fiberProductSnd
           (ObjectProperty.homMk f.toGroupoidHom.mapObjects : G.objects ⟶ H.objects)
           H.target ≫ H.source).hom)) :
-    Functor.LocallyEssSurjOnFibers (isFiberedInGroupoids_quotientStack H).isFibered
+    CategoryTheory.Functor.LocallyEssSurjOnFibers (isFiberedInGroupoids_quotientStack H).isFibered
       (quotientMapUnderlying_comp f) (BigFppfOver.topology C S hS) := by
   let J := BigFppfOver.topology C S hS
   let QH := quotientStack H
@@ -419,15 +422,15 @@ private lemma locallyEssSurjOnFibers_of_isLocallySurjective
   obtain ⟨R, hR, hRrep⟩ := essImage_toQuotientStack H U y
   have hLocal : ∀ ⦃V⦄ (k : V ⟶ U), R.arrows k →
       ∃ T ∈ J V, ∀ ⦃W⦄ (l : W ⟶ V), T.arrows l →
-        (Functor.fiberFunctorOfCompEq (quotientMapUnderlying_comp f) W).essImage
-          (Functor.pullbackFiber QH.p (Functor.pullbackFiber QH.p y k) l) := by
+        (CategoryTheory.Functor.fiberFunctorOfCompEq (quotientMapUnderlying_comp f) W).essImage
+          (CategoryTheory.Functor.pullbackFiber QH.p (CategoryTheory.Functor.pullbackFiber QH.p y k) l) := by
     intro V k hk
     obtain ⟨z, ⟨ez⟩⟩ := hRrep hk
     obtain ⟨b, rfl⟩ := exists_prestackPoint H V z
     obtain ⟨T, hT, hTrep⟩ := exists_sieve_essImage_of_isLocallySurjective f hsurj V b
     refine ⟨T, hT, fun W l hl => ?_⟩
     obtain ⟨a, ⟨ea⟩⟩ := hTrep l hl
-    exact ⟨a, ⟨ea ≪≫ Functor.pullbackFiberIso
+    exact ⟨a, ⟨ea ≪≫ CategoryTheory.Functor.pullbackFiberIso
       ((eqToIso (presented_eq_image H V b)).symm ≪≫ ez) l⟩⟩
   let T : ∀ ⦃V⦄ (k : V ⟶ U), R.arrows k → Sieve V := fun {V} k hk => (hLocal k hk).choose
   refine ⟨Sieve.bind R T, J.transitive hR _ ?_, ?_⟩
@@ -436,13 +439,13 @@ private lemma locallyEssSurjOnFibers_of_isLocallySurjective
   · intro W m hm
     obtain ⟨V, l, k, hk, hl, rfl⟩ := hm
     obtain ⟨a, ⟨ea⟩⟩ := (hLocal k hk).choose_spec.2 l hl
-    exact ⟨a, ⟨ea ≪≫ Functor.pullbackFiberCompIso y k l⟩⟩
+    exact ⟨a, ⟨ea ≪≫ CategoryTheory.Functor.pullbackFiberCompIso y k l⟩⟩
 
 /-- Local essential surjectivity on fibres of `quotientMapUnderlying` gives surjectivity of the
 saturation map as a map of fppf sheaves. -/
 private lemma isLocallySurjective_of_locallyEssSurjOnFibers
     {G H : GroupoidInAlgebraicSpaces C S hS B} (f : GroupoidInAlgebraicSpaces.Hom G H)
-    (hess : Functor.LocallyEssSurjOnFibers (isFiberedInGroupoids_quotientStack H).isFibered
+    (hess : CategoryTheory.Functor.LocallyEssSurjOnFibers (isFiberedInGroupoids_quotientStack H).isFibered
       (quotientMapUnderlying_comp f) (BigFppfOver.topology C S hS)) :
     Presheaf.IsLocallySurjective (BigFppfOver.topology C S hS)
       ((GroupoidInAlgebraicSpaces.fiberProductSnd
@@ -475,12 +478,12 @@ private theorem locallySurjective_iff_locallyEssSurjOnFibers
         ((GroupoidInAlgebraicSpaces.fiberProductSnd
             (ObjectProperty.homMk f.toGroupoidHom.mapObjects : G.objects ⟶ H.objects)
             H.target ≫ H.source).hom) ↔
-      Functor.LocallyEssSurjOnFibers (isFibered_quotientStack H) (quotientStackMap f).w
+      CategoryTheory.Functor.LocallyEssSurjOnFibers (isFibered_quotientStack H) (quotientStackMap f).w
         (BigFppfOver.topology C S hS) := by
-  have hEssα : Functor.LocallyEssSurjOnFibers (isFiberedInGroupoids_quotientStack G).isFibered
+  have hEssα : CategoryTheory.Functor.LocallyEssSurjOnFibers (isFiberedInGroupoids_quotientStack G).isFibered
       (isFibredOneMorphism_toQuotientStack G).comp_eq (BigFppfOver.topology C S hS) :=
     fun U x => essImage_toQuotientStack G U x
-  have hCompIff := Functor.locallyEssSurjOnFibers_comp_iff
+  have hCompIff := CategoryTheory.Functor.locallyEssSurjOnFibers_comp_iff
     (isFiberedInGroupoids_quotientStack G).isFibered
     (isFiberedInGroupoids_quotientStack H).isFibered (isFibredOneMorphism_toQuotientStack G)
     (isFibredOneMorphism_quotientStackMap f) _ hEssα
@@ -497,7 +500,7 @@ two source–target maps is cartesian, and (2) the saturation map
 public theorem quotientStackMap_isEquivalenceOver_iff
     {G H : GroupoidInAlgebraicSpaces C S hS B}
     (f : GroupoidInAlgebraicSpaces.Hom G H) :
-    Nonempty (Functor.IsEquivalenceOver (quotientStack G).p (quotientStack H).p
+    Nonempty (CategoryTheory.Functor.IsEquivalenceOver (quotientStack G).p (quotientStack H).p
       (quotientStackMap f).toFunctor) ↔
       (IsPullback f.toGroupoidHom.mapArrows
           (prod.lift G.toGroupoidInFunctors.source G.toGroupoidInFunctors.target)
@@ -520,14 +523,15 @@ public theorem quotientStackMap_isEquivalenceOver_iff
     have : F.Full := hff.full
     have : F.Faithful := hff.faithful
     exact ⟨hFF.mp ⟨hff⟩, (locallySurjective_iff_locallyEssSurjOnFibers f).2
-      ((Functor.isEquivalenceOver_iff_locallyEssSurjOnFibers hstackG hstackH hFf).mp ⟨heData⟩)⟩
+      ((CategoryTheory.Functor.isEquivalenceOver_iff_locallyEssSurjOnFibers hstackG hstackH hFf).mp ⟨heData⟩)⟩
   · rintro ⟨hpull, hsurj⟩
     let hff := (hFF.mpr hpull).some
     have : F.Full := hff.full
     have : F.Faithful := hff.faithful
-    exact (Functor.isEquivalenceOver_iff_locallyEssSurjOnFibers hstackG hstackH hFf).mpr
+    exact (CategoryTheory.Functor.isEquivalenceOver_iff_locallyEssSurjOnFibers hstackG hstackH hFf).mpr
       ((locallySurjective_iff_locallyEssSurjOnFibers f).1 hsurj)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

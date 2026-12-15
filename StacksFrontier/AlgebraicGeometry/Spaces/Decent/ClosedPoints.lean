@@ -65,13 +65,15 @@ affine scheme has finite fibres. Every decent algebraic space satisfies it, by
 * [Stacks Project, Tag 0AHB](https://stacks.math.columbia.edu/tag/0AHB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -126,7 +128,7 @@ private theorem isAlgebraic_comp {K L M : Type u} [Field K] [Field L] [Field M]
 /-- Algebraicity of a residue field extension passes to an intermediate scheme: if
 `g ≫ h = f` and the residue field at `z` is algebraic over the residue field of `f z`, then
 the residue field at `g z` is algebraic over the residue field of `h (g z)`. -/
-private theorem isAlgebraic_residueField_of_comp_eq {Z V W : Scheme.{u}}
+private theorem isAlgebraic_residueField_of_comp_eq {Z V W : AlgebraicGeometry.Scheme.{u}}
     (f : Z ⟶ W) (g : Z ⟶ V) (h : V ⟶ W) (z : Z) (hgh : g ≫ h = f)
     (halg : letI := (f.residueFieldMap z).hom.toAlgebra
       Algebra.IsAlgebraic (W.residueField (f z)) (Z.residueField z)) :
@@ -135,10 +137,10 @@ private theorem isAlgebraic_residueField_of_comp_eq {Z V W : Scheme.{u}}
   subst hgh
   exact isAlgebraic_of_comp (h.residueFieldMap (g z)).hom (g.residueFieldMap z).hom
     ((g ≫ h).residueFieldMap z).hom
-    (congrArg CommRingCat.Hom.hom (Scheme.residueFieldMap_comp g h z)) halg
+    (congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.residueFieldMap_comp g h z)) halg
 
 /-- Algebraicity of residue field extensions composes along a factorization `g ≫ h = f`. -/
-private theorem isAlgebraic_residueField_comp_of_comp_eq {Z V W : Scheme.{u}}
+private theorem isAlgebraic_residueField_comp_of_comp_eq {Z V W : AlgebraicGeometry.Scheme.{u}}
     (f : Z ⟶ W) (g : Z ⟶ V) (h : V ⟶ W) (z : Z) (hgh : g ≫ h = f)
     (hh : letI := (h.residueFieldMap (g z)).hom.toAlgebra
       Algebra.IsAlgebraic (W.residueField (h (g z))) (V.residueField (g z)))
@@ -149,26 +151,26 @@ private theorem isAlgebraic_residueField_comp_of_comp_eq {Z V W : Scheme.{u}}
   subst hgh
   exact isAlgebraic_comp (h.residueFieldMap (g z)).hom (g.residueFieldMap z).hom
     ((g ≫ h).residueFieldMap z).hom
-    (congrArg CommRingCat.Hom.hom (Scheme.residueFieldMap_comp g h z)) hh hg
+    (congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.residueFieldMap_comp g h z)) hh hg
 
 /-- A morphism `b : Spec K ⟶ W` out of the spectrum of a field is a point `s` of `W` together
 with an embedding `κ(s) ⟶ K`. If that embedding is algebraic, then so is the residue field
 extension `κ(s) ⟶ κ(c)` induced by `b` at the unique point `c` of `Spec K`. -/
-private theorem isAlgebraic_residueField_specToEquivOfField {W : Scheme.{u}} (K : Type u)
-    [Field K] (b : Spec (CommRingCat.of K) ⟶ W) (c : Spec (CommRingCat.of K))
+private theorem isAlgebraic_residueField_specToEquivOfField {W : AlgebraicGeometry.Scheme.{u}} (K : Type u)
+    [Field K] (b : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ W) (c : AlgebraicGeometry.Spec (CommRingCat.of K))
     (halg : letI := (W.SpecToEquivOfField K b).2.hom.toAlgebra
       Algebra.IsAlgebraic (W.residueField (W.SpecToEquivOfField K b).1) K) :
     letI := (b.residueFieldMap c).hom.toAlgebra
     Algebra.IsAlgebraic (W.residueField (b c))
-      ((Spec (CommRingCat.of K)).residueField c) := by
+      ((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField c) := by
   obtain rfl : c = IsLocalRing.closedPoint K := Subsingleton.elim _ _
   refine isAlgebraic_of_comp (b.residueFieldMap (IsLocalRing.closedPoint K)).hom
-    (Scheme.descResidueField
-      (Scheme.stalkClosedPointTo (𝟙 (Spec (CommRingCat.of K))))).hom
+    (AlgebraicGeometry.Scheme.descResidueField
+      (AlgebraicGeometry.Scheme.stalkClosedPointTo (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of K))))).hom
     (W.SpecToEquivOfField K b).2.hom ?_ halg
   have hmap := congrArg CommRingCat.Hom.hom
-    (Scheme.descResidueField_stalkClosedPointTo_comp (f := b)
-      (g := 𝟙 (Spec (CommRingCat.of K))))
+    (AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_comp (f := b)
+      (g := 𝟙 (AlgebraicGeometry.Spec (CommRingCat.of K))))
   convert hmap using 1
   rfl
 
@@ -178,9 +180,9 @@ private theorem isAlgebraic_residueField_specToEquivOfField {W : Scheme.{u}} (K 
 `b : Spec K ⟶ W` make the resulting square commute. If the point `s` of `W` underlying `b` is
 closed and the embedding `κ(s) ⟶ K` is algebraic, then the image in `V` of every point of `Z`
 is a closed point. -/
-private theorem isClosed_singleton_image_of_etale_over_field {W : Scheme.{u}} {K : Type u}
-    [Field K] {Z V : Scheme.{u}} (b : Spec (CommRingCat.of K) ⟶ W)
-    (q : Z ⟶ Spec (CommRingCat.of K)) (j : Z ⟶ V) (v : V ⟶ W) (hq : Etale q)
+private theorem isClosed_singleton_image_of_etale_over_field {W : AlgebraicGeometry.Scheme.{u}} {K : Type u}
+    [Field K] {Z V : AlgebraicGeometry.Scheme.{u}} (b : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ W)
+    (q : Z ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)) (j : Z ⟶ V) (v : V ⟶ W) (hq : AlgebraicGeometry.Etale q)
     (hcomm : j ≫ v = q ≫ b) (z : Z)
     (hclosed : IsClosed ({(W.SpecToEquivOfField K b).1} : Set W))
     (halg : letI := (W.SpecToEquivOfField K b).2.hom.toAlgebra
@@ -191,8 +193,8 @@ private theorem isClosed_singleton_image_of_etale_over_field {W : Scheme.{u}} {K
     have hpt := congrArg (fun k : Z ⟶ W ↦ k z) hcomm
     change v (j z) = b (q z) at hpt
     rw [hpt, show q z = IsLocalRing.closedPoint K from
-      Subsingleton.elim (α := Spec (CommRingCat.of K)) _ _]
-    exact (Scheme.SpecToEquivOfField_apply_fst K W b).symm
+      Subsingleton.elim (α := AlgebraicGeometry.Spec (CommRingCat.of K)) _ _]
+    exact (AlgebraicGeometry.Scheme.SpecToEquivOfField_apply_fst K W b).symm
   have halgZ : let := ((q ≫ b).residueFieldMap z).hom.toAlgebra
       Algebra.IsAlgebraic (W.residueField ((q ≫ b) z)) (Z.residueField z) :=
     isAlgebraic_residueField_comp_of_comp_eq (q ≫ b) q b z rfl
@@ -204,7 +206,7 @@ private theorem isClosed_singleton_image_of_etale_over_field {W : Scheme.{u}} {K
 
 /-! ### Closed points of an algebraic space -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A point of a presheaf represented by an object `U` of the big fppf site over `S` is a
 closed point exactly when the corresponding point of the scheme underlying `U` is a closed
@@ -229,7 +231,7 @@ private theorem isClosed_singleton_pointsToScheme_of_isAlgebraic_residueField
         (S.residueField (S.SpecToEquivOfField p.carrier p.toBase).1) p.carrier)
     (U : BigFppfOver B S hS) (φ : yoneda.obj U ⟶ X)
     (hφ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
     (a : points B S hS (yoneda.obj U))
     (ha : pointsMap B S hS (yoneda.obj U) φ a = p.class B S hS X) :
@@ -237,7 +239,7 @@ private theorem isClosed_singleton_pointsToScheme_of_isAlgebraic_residueField
       Set ((BigFppfOver.toScheme B S hS).obj U)) := by
   obtain ⟨T, m, j, hmEtale, hpb⟩ :
       ∃ (T : BigFppfOver B S hS) (m : T ⟶ p.siteObject) (j : T ⟶ U),
-        Etale ((BigFppfOver.toScheme B S hS).map m) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map m) ∧
         IsPullback (yoneda.map j) (yoneda.map m) φ (fieldMorphism B S hS X p) := by
     have hrep : yoneda.relativelyRepresentable φ :=
       (Functor.relativelyRepresentable.diag_iff (F := yoneda) (X := X)).1
@@ -311,18 +313,18 @@ private theorem isClosed_of_finite_of_isClosed_singletons {Z : Type*} [Topologic
 /-- A monomorphism from the spectrum of a field whose image point is closed is a closed
 immersion. -/
 private theorem isClosedImmersion_of_mono_of_isClosed_singleton {K : Type u} [Field K]
-    {Y : Scheme.{u}} (f : Spec (CommRingCat.of K) ⟶ Y) [Mono f]
+    {Y : AlgebraicGeometry.Scheme.{u}} (f : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ Y) [Mono f]
     (hclosed : IsClosed ({f (IsLocalRing.closedPoint K)} : Set Y)) :
     _root_.AlgebraicGeometry.IsClosedImmersion f := by
-  let g := Spec.map (Scheme.descResidueField (Scheme.stalkClosedPointTo f))
+  let g := AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo f))
   have hfactor : f = g ≫ Y.fromSpecResidueField (f (IsLocalRing.closedPoint K)) :=
-    (Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K Y f).symm
+    (AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K Y f).symm
   have : _root_.AlgebraicGeometry.IsClosedImmersion
       (Y.fromSpecResidueField (f (IsLocalRing.closedPoint K))) :=
-    isClosed_singleton_iff_isClosedImmersion.mp hclosed
+    AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hclosed
   have : Mono g := mono_of_mono_fac hfactor.symm
-  have : Surjective g := ⟨fun _ ↦ ⟨IsLocalRing.closedPoint K, Subsingleton.elim _ _⟩⟩
-  have : IsIso g := Flat.isIso_of_surjective_of_mono g
+  have : AlgebraicGeometry.Surjective g := ⟨fun _ ↦ ⟨IsLocalRing.closedPoint K, Subsingleton.elim _ _⟩⟩
+  have : IsIso g := AlgebraicGeometry.Flat.isIso_of_surjective_of_mono g
   rw [hfactor]
   infer_instance
 
@@ -330,7 +332,7 @@ private theorem isClosedImmersion_of_mono_of_isClosed_singleton {K : Type u} [Fi
 
 /-- The local rings of an affine scheme étale over the spectrum of a field are fields. -/
 private theorem isField_stalk_of_isAffine_of_etale_over_field (K : Type u) [Field K]
-    {W : Scheme.{u}} [IsAffine W] (t : W ⟶ Spec (CommRingCat.of K)) (ht : Etale t) (z : W) :
+    {W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine W] (t : W ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)) (ht : AlgebraicGeometry.Etale t) (z : W) :
     IsField (W.presheaf.stalk z) := by
   have := ht
   let A := Γ(W, ⊤)
@@ -344,16 +346,16 @@ private theorem isField_stalk_of_isAffine_of_etale_over_field (K : Type u) [Fiel
   have : IsArtinianRing R := IsArtinianRing.localization_artinian q.asIdeal.primeCompl R
   have hR : IsField R := IsArtinianRing.isField_of_isReduced_of_isLocalRing R
   let e : CommRingCat.of R ≅ CommRingCat.of (W.presheaf.stalk z) :=
-    (Spec.stalkIso A q).symm ≪≫ asIso (W.isoSpec.hom.stalkMap z)
+    (AlgebraicGeometry.Spec.stalkIso A q).symm ≪≫ asIso (W.isoSpec.hom.stalkMap z)
   exact e.symm.commRingCatIsoToRingEquiv.toMulEquiv.isField hR
 
 /-- The local rings of a scheme étale over the spectrum of a field are fields. -/
-private theorem isField_stalk_of_etale_over_field (K : Type u) [Field K] {W : Scheme.{u}}
-    (t : W ⟶ Spec (CommRingCat.of K)) (ht : Etale t) (z : W) :
+private theorem isField_stalk_of_etale_over_field (K : Type u) [Field K] {W : AlgebraicGeometry.Scheme.{u}}
+    (t : W ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)) (ht : AlgebraicGeometry.Etale t) (z : W) :
     IsField (W.presheaf.stalk z) := by
   have := ht
   obtain ⟨i, z', rfl⟩ := W.affineCover.exists_eq z
-  have hcomp : Etale (W.affineCover.f i ≫ t) := Etale.etale_comp _ _
+  have hcomp : AlgebraicGeometry.Etale (W.affineCover.f i ≫ t) := AlgebraicGeometry.Etale.etale_comp _ _
   exact (asIso ((W.affineCover.f i).stalkMap z')).commRingCatIsoToRingEquiv.toMulEquiv.isField
     (isField_stalk_of_isAffine_of_etale_over_field K (W.affineCover.f i ≫ t) hcomp z')
 
@@ -367,7 +369,7 @@ private theorem isClosed_singleton_pointsToScheme_of_isClosed_singleton
     (hx : IsClosed ({x} : Set (points B S hS X))) (U : BigFppfOver B S hS)
     (φ : yoneda.obj U ⟶ X)
     (hφ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
     (a : points B S hS (yoneda.obj U)) (ha : pointsMap B S hS (yoneda.obj U) φ a = x) :
     IsClosed ({pointsToScheme B S hS U a} :
@@ -397,16 +399,16 @@ private theorem isClosedImmersion_map_of_isPullback_of_compactSpace
     {U W : BigFppfOver B S hS}
     (hU : CompactSpace ((BigFppfOver.toScheme B S hS).obj U)) (φ : yoneda.obj U ⟶ X)
     (hφ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
     (t : W ⟶ p.siteObject) (n : W ⟶ U)
     (sq : IsPullback (yoneda.map t) (yoneda.map n) (fieldMorphism B S hS X p) φ) :
     _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map n) := by
   have hetT : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map t) :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback sq.flip hφ
-  have hEtaleT : Etale ((BigFppfOver.toScheme B S hS).map t) :=
+  have hEtaleT : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map t) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ t).1 hetT
   have hqcs : IsQuasiCompactSpace B S hS (pullback φ (fieldMorphism B S hS X p)) :=
     hqc (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)
@@ -416,7 +418,7 @@ private theorem isClosedImmersion_map_of_isPullback_of_compactSpace
       (hqcs.of_iso B S hS
         ((IsPullback.of_hasPullback φ (fieldMorphism B S hS X p)).isoIsPullback _ _ sq.flip))
   have hsub : Subsingleton ((BigFppfOver.toScheme B S hS).obj p.siteObject) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of p.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
   have hWfin : Finite ((BigFppfOver.toScheme B S hS).obj W) :=
     finite_of_etale_of_subsingleton ((BigFppfOver.toScheme B S hS).map t)
   have hptsSub : Subsingleton (points B S hS (yoneda.obj p.siteObject)) :=
@@ -455,15 +457,15 @@ private theorem isClosedImmersion_map_of_isPullback_of_compactSpace
   have hemb : Topology.IsClosedEmbedding ((BigFppfOver.toScheme B S hS).map n).base :=
     Topology.IsClosedEmbedding.of_continuous_injective_isClosedMap
       ((BigFppfOver.toScheme B S hS).map n).continuous
-      (Scheme.Hom.injective ((BigFppfOver.toScheme B S hS).map n)) hclosedMap
+      (AlgebraicGeometry.Scheme.Hom.injective ((BigFppfOver.toScheme B S hS).map n)) hclosedMap
   have hstalks : ∀ z : (BigFppfOver.toScheme B S hS).obj W,
       Function.Surjective (ConcreteCategory.hom
         (((BigFppfOver.toScheme B S hS).map n).stalkMap z)) := by
     intro z
     let j := ((BigFppfOver.toScheme B S hS).obj W).fromSpecResidueField z
-    let z' : Spec (((BigFppfOver.toScheme B S hS).obj W).residueField z) :=
+    let z' : AlgebraicGeometry.Spec (((BigFppfOver.toScheme B S hS).obj W).residueField z) :=
       IsLocalRing.closedPoint _
-    have hz : j z' = z := Scheme.fromSpecResidueField_apply z _
+    have hz : j z' = z := AlgebraicGeometry.Scheme.fromSpecResidueField_apply z _
     have hmonoj : Mono (j ≫ (BigFppfOver.toScheme B S hS).map n) := mono_comp j _
     have hclosedComp : IsClosed ({(j ≫ (BigFppfOver.toScheme B S hS).map n) z'} :
         Set ((BigFppfOver.toScheme B S hS).obj U)) := by
@@ -474,7 +476,7 @@ private theorem isClosedImmersion_map_of_isPullback_of_compactSpace
         (j ≫ (BigFppfOver.toScheme B S hS).map n) :=
       @isClosedImmersion_of_mono_of_isClosed_singleton _ inferInstance _ _ hmonoj hclosedComp
     have hsurjComp := hcomp.stalkMap_surjective z'
-    rw [Scheme.Hom.stalkMap_comp j ((BigFppfOver.toScheme B S hS).map n) z'] at hsurjComp
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp j ((BigFppfOver.toScheme B S hS).map n) z'] at hsurjComp
     have hjinj : Function.Injective (ConcreteCategory.hom (j.stalkMap z')) := by
       have hfield : IsField (((BigFppfOver.toScheme B S hS).obj W).presheaf.stalk (j z')) := by
         rw [hz]
@@ -491,7 +493,7 @@ private theorem isClosedImmersion_map_of_isPullback_of_compactSpace
           from hsurjComp) hjinj
     rw [← hz]
     exact hsurjN
-  have : IsPreimmersion ((BigFppfOver.toScheme B S hS).map n) :=
+  have : AlgebraicGeometry.IsPreimmersion ((BigFppfOver.toScheme B S hS).map n) :=
     { isEmbedding := hemb.isEmbedding
       stalkMap_surjective := hstalks }
   exact _root_.AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ hemb.isClosed_range
@@ -519,11 +521,11 @@ theorem exists_fieldValuedPoint_isClosedImmersion
   have := isMultiplicative_presheaf_etale B S hS
   have hq : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (hrep.snd a)) := by
-    rw [IsZariskiLocalAtTarget.iff_of_iSup_eq_top
+    rw [AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_iSup_eq_top
       (P := @_root_.AlgebraicGeometry.IsClosedImmersion.{u})
       (fun V : ((BigFppfOver.toScheme B S hS).obj U).affineOpens ↦
         (V : ((BigFppfOver.toScheme B S hS).obj U).Opens))
-      (iSup_affineOpens_eq_top _)]
+      (AlgebraicGeometry.iSup_affineOpens_eq_top _)]
     intro V
     have hVsize : B.Contains (V : ((BigFppfOver.toScheme B S hS).obj U).Opens).toScheme :=
       (Scheme.size_coe_opens_le ((BigFppfOver.toScheme B S hS).obj U) V.val).trans_lt
@@ -533,11 +535,11 @@ theorem exists_fieldValuedPoint_isClosedImmersion
           B.obj hVsize ⟶ U.left) ≫ U.hom) : BigFppfOver B S hS) ⟶ U :=
       Over.homMk (ObjectProperty.homMk
         (V : ((BigFppfOver.toScheme B S hS).obj U).Opens).ι) rfl
-    have hvEt : Etale ((BigFppfOver.toScheme B S hS).map v) := by
-      change Etale (V : ((BigFppfOver.toScheme B S hS).obj U).Opens).ι
+    have hvEt : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map v) := by
+      change AlgebraicGeometry.Etale (V : ((BigFppfOver.toScheme B S hS).obj U).Opens).ι
       infer_instance
     have haV : (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map v ≫ a) :=
       MorphismProperty.comp_mem _ _ _
         ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ v).2 hvEt) haet
@@ -547,7 +549,7 @@ theorem exists_fieldValuedPoint_isClosedImmersion
       simpa only [Functor.map_comp] using
         ((IsPullback.of_hasPullback (hrep.snd a) v).map yoneda).paste_horiz
           (hrep.isPullback' a)
-    have hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         (Over.mk ((ObjectProperty.homMk
           (V : ((BigFppfOver.toScheme B S hS).obj U).Opens).ι :
             B.obj hVsize ⟶ U.left) ≫ U.hom) : BigFppfOver B S hS)) := V.property
@@ -566,7 +568,7 @@ theorem exists_fieldValuedPoint_isClosedImmersion
         (V : ((BigFppfOver.toScheme B S hS).obj U).Opens).ι :=
       (IsPullback.of_hasPullback (hrep.snd a) v).map (BigFppfOver.toScheme B S hS)
     let j := sp.isoIsPullback _ _
-      (isPullback_morphismRestrict
+      (AlgebraicGeometry.isPullback_morphismRestrict
         ((BigFppfOver.toScheme B S hS).map (hrep.snd a)) V.val).flip
     have hj : j.inv ≫ (BigFppfOver.toScheme B S hS).map (pullback.snd (hrep.snd a) v) =
         (BigFppfOver.toScheme B S hS).map (hrep.snd a) ∣_ V.val := by simp [j]
@@ -574,7 +576,7 @@ theorem exists_fieldValuedPoint_isClosedImmersion
       (@_root_.AlgebraicGeometry.IsClosedImmersion.{u}) j.inv _ hci
     rwa [hj] at hh
   have hcl : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (hrep.snd a)) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ (hrep.snd a)).2 hq
   have := Stacks.Descent.isClosedImmersion_descendsAlong_fppf.{u}
@@ -584,3 +586,4 @@ theorem exists_fieldValuedPoint_isClosedImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

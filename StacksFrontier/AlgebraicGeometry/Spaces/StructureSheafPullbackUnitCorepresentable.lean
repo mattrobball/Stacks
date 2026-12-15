@@ -70,13 +70,15 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **The inverse image of the structure sheaf, identified by its universal property.**  For a
 morphism `h : X' ⟶ X` of algebraic spaces, the morphism `𝒪_{X'} ⟶ h^*𝒪_X` inverse to the
@@ -89,7 +91,7 @@ transpose of `q` along the Stacks 03D7 adjunction read as a global section of `N
 This is `CategoryTheory.Functor.CorepresentableBy.uniqueUpToIso_hom_comp` at the two
 corepresentations `pullbackModulesObjUnitIso` compares; the bijection of the first of them is the
 identity, so only the second appears. -/
-theorem modulePullbackUnitIso_inv_comp (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem modulePullbackUnitIso_inv_comp (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X X' : AlgebraicSpaces B S hS} (h : X' ⟶ X)
     (N : Modules.{u, u} B S hS X'.obj X'.property)
     (q : (modulePullback B S hS h).obj
@@ -100,8 +102,9 @@ theorem modulePullbackUnitIso_inv_comp (B : BigFppfSite.{u}) (S : Scheme.{u})
     (modulePullbackUnitIso B S hS h).inv ≫ q
       = (Stacks.Sheaves.RingedToposModules.pullbackModulesObjUnitCorepresentableBy
           (smallEtaleRingedToposModulesHom B S hS h)).homEquiv q :=
-  Functor.CorepresentableBy.uniqueUpToIso_hom_comp _ _ q
+  CategoryTheory.Functor.CorepresentableBy.uniqueUpToIso_hom_comp _ _ q
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

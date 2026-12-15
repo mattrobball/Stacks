@@ -26,6 +26,7 @@ comparison maps `(i_* F)_{i z} ⟶ F_z` given by `TopCat.Presheaf.stalkPushforwa
 * [Stacks Project, Lemma 17.6.1 (Tag 01AX)](https://stacks.math.columbia.edu/tag/01AX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Topology
@@ -35,6 +36,7 @@ attribute [local implicit_reducible] TopCat.Presheaf.stalk TopCat.Presheaf.stalk
 universe u
 
 namespace TopCat.Presheaf
+open scoped _root_.TopCat _root_.TopCat.Presheaf
 
 /-- The comparison maps `(i_* F)_{i z} ⟶ F_z` are natural in the presheaf `F`. -/
 @[ega "0 3.4.4" "special case"]
@@ -59,3 +61,4 @@ lemma stalkPushforward_naturality
 end TopCat.Presheaf
 
 end
+end Stacks

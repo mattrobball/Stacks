@@ -36,25 +36,27 @@ on distinguished points, and flatness at a point by
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The standing situation for a pointed base change which is flat at the distinguished point,
 together with a finite type morphism and a finite type quasi-coherent module on its source. -/
 public structure FlatPointedBaseChangeSituation where
   /-- The source scheme `X`. -/
-  X : Scheme.{u}
+  X : AlgebraicGeometry.Scheme.{u}
   /-- The base scheme `S`. -/
-  S : Scheme.{u}
+  S : AlgebraicGeometry.Scheme.{u}
   /-- The finite type morphism `f : X ⟶ S`. -/
   f : X ⟶ S
   /-- The morphism `f` is locally of finite type. -/
-  [fLocallyOfFiniteType : LocallyOfFiniteType f]
+  [fLocallyOfFiniteType : AlgebraicGeometry.LocallyOfFiniteType f]
   /-- The morphism `f` is quasi-compact. -/
-  [fQuasiCompact : QuasiCompact f]
+  [fQuasiCompact : AlgebraicGeometry.QuasiCompact f]
   /-- The finite type quasi-coherent module on `X`. -/
   F : X.Modules
   /-- The module `F` is of finite type. -/
@@ -64,7 +66,7 @@ public structure FlatPointedBaseChangeSituation where
   /-- The distinguished point `s` of `S`. -/
   s : S
   /-- The source scheme `S'` of the pointed base change. -/
-  S' : Scheme.{u}
+  S' : AlgebraicGeometry.Scheme.{u}
   /-- The distinguished point `s'` of `S'`. -/
   s' : S'
   /-- The base-change morphism `S' ⟶ S`. -/
@@ -81,3 +83,4 @@ attribute [instance]
   FlatPointedBaseChangeSituation.FIsQuasicoherent
 
 end AlgebraicGeometry
+end Stacks

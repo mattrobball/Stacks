@@ -39,36 +39,38 @@ A rational function `f` on `X` has two images in the total ring of fractions `Q(
 * [Stacks Project, Tag 0ENK](https://stacks.math.columbia.edu/tag/0ENK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The global functions on an affine scheme map to the global functions on the spectrum of
 their total ring of fractions by the structure map of that total ring of fractions. -/
-theorem ΓSpecIso_hom_fromSpecTotalFractionRing_appTop (T : Scheme.{u}) [IsAffine T]
+theorem ΓSpecIso_hom_fromSpecTotalFractionRing_appTop (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T]
     (a : Γ(T, ⊤)) :
-    (Scheme.ΓSpecIso (CommRingCat.of (FractionRing Γ(T, ⊤)))).hom
-        (T.fromSpecTotalFractionRing.appTop a) =
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (FractionRing Γ(T, ⊤)))).hom
+        ((AlgebraicGeometry.Scheme.fromSpecTotalFractionRing T).appTop a) =
       algebraMap Γ(T, ⊤) (FractionRing Γ(T, ⊤)) a := by
-  have hinv : (T.isoSpec.inv).appTop = (Scheme.ΓSpecIso Γ(T, ⊤)).inv := by
-    rw [← cancel_epi (Scheme.ΓSpecIso Γ(T, ⊤)).hom, Iso.hom_inv_id,
-      ← Scheme.toSpecΓ_appTop, ← Scheme.Hom.comp_appTop, Scheme.isoSpec_inv_toSpecΓ,
-      Scheme.Hom.id_appTop]
-  rw [Scheme.fromSpecTotalFractionRing, Scheme.Hom.comp_appTop, CommRingCat.comp_apply, hinv,
-    ← CommRingCat.comp_apply, Scheme.ΓSpecIso_naturality, CommRingCat.comp_apply]
+  have hinv : (T.isoSpec.inv).appTop = (AlgebraicGeometry.Scheme.ΓSpecIso Γ(T, ⊤)).inv := by
+    rw [← cancel_epi (AlgebraicGeometry.Scheme.ΓSpecIso Γ(T, ⊤)).hom, Iso.hom_inv_id,
+      ← AlgebraicGeometry.Scheme.toSpecΓ_appTop, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.isoSpec_inv_toSpecΓ,
+      AlgebraicGeometry.Scheme.Hom.id_appTop]
+  rw [Scheme.fromSpecTotalFractionRing, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, hinv,
+    ← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.ΓSpecIso_naturality, CommRingCat.comp_apply]
   exact congrArg (fun y : Γ(T, ⊤) ↦ algebraMap Γ(T, ⊤) (FractionRing Γ(T, ⊤)) y)
-    ((Scheme.ΓSpecIso Γ(T, ⊤)).inv_hom_id_apply a)
+    ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(T, ⊤)).inv_hom_id_apply a)
 
 namespace Space
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- **The coordinate of a representative, pulled back along an arbitrary morphism of the site
 into the chart**, is the coordinate at the composite factorization; the source of the morphism
@@ -95,8 +97,8 @@ rational function factors, and let `p` and `q` be regular functions on `U` whose
 the coordinate of `g` over `U ×_X C` is the asserted one. Then the pullback of the rational
 function along `Spec Q(A) → U → X` satisfies the same relation with the images of `p` and `q`. -/
 private theorem mul_algebraMap_eq_of_chartCoord_mul_eq
-    (U : SmallEtale B S hS X.obj) [IsAffine U.obj.left.left.obj] [IsReduced U.obj.left.left.obj]
-    [IsLocallyNoetherian U.obj.left.left.obj]
+    (U : SmallEtale B S hS X.obj) [AlgebraicGeometry.IsAffine U.obj.left.left.obj] [AlgebraicGeometry.IsReduced U.obj.left.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian U.obj.left.left.obj]
     (g : PartialMap B S hS X.property (affineLineFunctor B S hS))
     (C : SmallEtale B S hS X.obj) (hCopen : IsOpenImmersion B S hS C.obj.hom)
     (hCdense : DenseRange (pointsMap B S hS (yoneda.obj C.obj.left) C.obj.hom))
@@ -156,7 +158,7 @@ private theorem mul_algebraMap_eq_of_chartCoord_mul_eq
           ((BigFppfOver.toScheme B S hS).map k).appTop =
         ((BigFppfOver.toScheme B S hS).map
           (totalFractionObjectMap B S hS U.obj.left)).appTop := by
-      rw [← Scheme.Hom.comp_appTop, ← Functor.map_comp, hkfst]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Functor.map_comp, hkfst]
     exact ConcreteCategory.congr_hom hcomp x
   have hfacj : (yoneda.map k ≫
         (yoneda.map (SmallEtale.prodSnd B S hS X.obj U C).hom.left ≫ τ₀)) ≫ g.domain.ι =
@@ -179,37 +181,37 @@ private theorem mul_algebraMap_eq_of_chartCoord_mul_eq
         (PartialMap.toRationalMap B S hS g) :=
     hcoord1.trans (evalSiteRingHom_eq B S hS X.property _ g _ hfacj).symm
   have hA : ∀ x : Γ(U.obj.left.left.obj, ⊤),
-      (Scheme.ΓSpecIso (CommRingCat.of (FractionRing Γ(U.obj.left.left.obj, ⊤)))).hom
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (FractionRing Γ(U.obj.left.left.obj, ⊤)))).hom
           (((BigFppfOver.toScheme B S hS).map k).appTop
             (((structurePresheaf B S hS X.obj).map
               (SmallEtale.prodFst B S hS X.obj U C).op).hom x)) =
         algebraMap Γ(U.obj.left.left.obj, ⊤) (FractionRing Γ(U.obj.left.left.obj, ⊤)) x :=
-    fun x => (congrArg (Scheme.ΓSpecIso
+    fun x => (congrArg (AlgebraicGeometry.Scheme.ΓSpecIso
         (CommRingCat.of (FractionRing Γ(U.obj.left.left.obj, ⊤)))).hom (hpull x)).trans
       (ΓSpecIso_hom_fromSpecTotalFractionRing_appTop U.obj.left.left.obj x)
   have hlhs : rationalFunctionsToTotalFractionRing B S hS X.property U.obj.left U.obj.hom
         ((isEtale_iff_presheaf_of_yoneda B S hS U.obj.hom).2 U.property)
         (PartialMap.toRationalMap B S hS g) =
-      (Scheme.ΓSpecIso (CommRingCat.of (FractionRing Γ(U.obj.left.left.obj, ⊤)))).hom
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (FractionRing Γ(U.obj.left.left.obj, ⊤)))).hom
         (((BigFppfOver.toScheme B S hS).map k).appTop
           (chartCoord g.hom (SmallEtale.prodObj B S hS X.obj U C)
             (yoneda.map (SmallEtale.prodSnd B S hS X.obj U C).hom.left ≫ τ₀))) :=
-    congrArg (Scheme.ΓSpecIso
+    congrArg (AlgebraicGeometry.Scheme.ΓSpecIso
       (CommRingCat.of (FractionRing Γ(U.obj.left.left.obj, ⊤)))).hom hcoord.symm
   refine (congrArg (fun z ↦ z *
     algebraMap Γ(U.obj.left.left.obj, ⊤) (FractionRing Γ(U.obj.left.left.obj, ⊤)) q) hlhs).trans ?_
-  exact (((congrArg (fun z ↦ (Scheme.ΓSpecIso
+  exact (((congrArg (fun z ↦ (AlgebraicGeometry.Scheme.ΓSpecIso
               (CommRingCat.of (FractionRing Γ(U.obj.left.left.obj, ⊤)))).hom
               (((BigFppfOver.toScheme B S hS).map k).appTop
                 (chartCoord g.hom (SmallEtale.prodObj B S hS X.obj U C)
                   (yoneda.map (SmallEtale.prodSnd B S hS X.obj U C).hom.left ≫ τ₀))) * z)
             (hA q).symm).trans
-          (map_mul (Scheme.ΓSpecIso
+          (map_mul (AlgebraicGeometry.Scheme.ΓSpecIso
             (CommRingCat.of (FractionRing Γ(U.obj.left.left.obj, ⊤)))).hom.hom _ _).symm).trans
-        ((congrArg (fun y ↦ (Scheme.ΓSpecIso
+        ((congrArg (fun y ↦ (AlgebraicGeometry.Scheme.ΓSpecIso
             (CommRingCat.of (FractionRing Γ(U.obj.left.left.obj, ⊤)))).hom y)
           (map_mul ((BigFppfOver.toScheme B S hS).map k).appTop.hom _ _).symm).trans
-          ((congrArg (fun y ↦ (Scheme.ΓSpecIso
+          ((congrArg (fun y ↦ (AlgebraicGeometry.Scheme.ΓSpecIso
               (CommRingCat.of (FractionRing Γ(U.obj.left.left.obj, ⊤)))).hom
               (((BigFppfOver.toScheme B S hS).map k).appTop y)) hrest).trans (hA p))))
 
@@ -226,8 +228,8 @@ regular function `p` on `U` and a nonzerodivisor `q` of `A` with
 * `m · q = p` in `𝒦_X(U)`, for `m` the value at `U` of the meromorphic function of `f`, and
 * `f = p / q` in `Q(A)`, for the pullback of `f` along `Spec Q(A) → U → X`. -/
 theorem exists_eq_mk'_rationalFunctionsToTotalFractionRing
-    (U : SmallEtale B S hS X.obj) [IsAffine U.obj.left.left.obj] [IsReduced U.obj.left.left.obj]
-    [IsLocallyNoetherian U.obj.left.left.obj]
+    (U : SmallEtale B S hS X.obj) [AlgebraicGeometry.IsAffine U.obj.left.left.obj] [AlgebraicGeometry.IsReduced U.obj.left.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian U.obj.left.left.obj]
     (f : rationalFunctions B S hS X.property) :
     ∃ (p : Γ(U.obj.left.left.obj, ⊤)) (q : (Γ(U.obj.left.left.obj, ⊤))⁰),
       (rationalToMeromorphic P hwa hfin f).val (op U) *
@@ -240,7 +242,7 @@ theorem exists_eq_mk'_rationalFunctionsToTotalFractionRing
       ((meromorphicFunctionSheaf B S hS X.obj X.property).obj.obj (op U)) :=
     ((toMeromorphicFunctionSheaf B S hS X.obj X.property).hom.app (op U)).hom.toAlgebra
   have := isFractionRing_meromorphicFunctionSheaf_obj B S hS X hwa hfin U
-    (inferInstanceAs (IsAffine U.obj.left.left.obj))
+    (inferInstanceAs (AlgebraicGeometry.IsAffine U.obj.left.left.obj))
   obtain ⟨g, hg⟩ := RationalMap.exists_rep B S hS f
   obtain ⟨C, hCgen, hCopen, hCdense, τ₀, hτ₀⟩ :=
     exists_isGenericChart_factoring P hfin g.dense_open_domain
@@ -290,3 +292,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

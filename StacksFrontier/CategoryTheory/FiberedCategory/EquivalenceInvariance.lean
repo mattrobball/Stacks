@@ -39,11 +39,13 @@ over `𝒮` able to compare a category over `𝒮` with a universe lift of it, w
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {𝒮 : Type u₁} [Category.{v₁} 𝒮]
+variable {𝒮 : Type u₁} [CategoryTheory.Category.{v₁} 𝒮]
 
 /-- Two categories `𝒳` and `𝒴` over `𝒮` are *equivalent as categories over `𝒮`* if there
 exist functors over `𝒮` `functor : 𝒳 ⥤ᵇ 𝒴` and `inverse : 𝒴 ⥤ᵇ 𝒳`, together with
@@ -54,22 +56,22 @@ taken in the category of based functors, so the components of the two isomorphis
 automatically lie over identity morphisms of `𝒮`.
 
 This is precisely being equivalent as objects of the 2-category of categories over `𝒮`. -/
-structure BasedCategory.Equivalence (𝒳 : BasedCategory.{v₂, u₂} 𝒮)
-    (𝒴 : BasedCategory.{v₃, u₃} 𝒮) where
+structure BasedCategory.Equivalence (𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒮)
+    (𝒴 : CategoryTheory.BasedCategory.{v₃, u₃} 𝒮) where
   /-- The functor over `𝒮` in the forward direction. -/
   functor : 𝒳 ⥤ᵇ 𝒴
   /-- The functor over `𝒮` in the backward direction. -/
   inverse : 𝒴 ⥤ᵇ 𝒳
   /-- Isomorphism of functors over `𝒮` identifying the composite `𝒳 ⥤ 𝒴 ⥤ 𝒳` with the
   identity of `𝒳`. -/
-  unitIso : functor.comp inverse ≅ BasedFunctor.id 𝒳
+  unitIso : functor.comp inverse ≅ CategoryTheory.BasedFunctor.id 𝒳
   /-- Isomorphism of functors over `𝒮` identifying the composite `𝒴 ⥤ 𝒳 ⥤ 𝒴` with the
   identity of `𝒴`. -/
-  counitIso : inverse.comp functor ≅ BasedFunctor.id 𝒴
+  counitIso : inverse.comp functor ≅ CategoryTheory.BasedFunctor.id 𝒴
 
 /-- An equivalence over `𝒮` read in the other direction: swap `functor` with `inverse` and
 `unitIso` with `counitIso`. -/
-def BasedCategory.Equivalence.symm {𝒳 : BasedCategory.{v₂, u₂} 𝒮} {𝒴 : BasedCategory.{v₃, u₃} 𝒮}
+def BasedCategory.Equivalence.symm {𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒮} {𝒴 : CategoryTheory.BasedCategory.{v₃, u₃} 𝒮}
     (e : BasedCategory.Equivalence 𝒳 𝒴) : BasedCategory.Equivalence 𝒴 𝒳 where
   functor := e.inverse
   inverse := e.functor
@@ -80,10 +82,10 @@ def BasedCategory.Equivalence.symm {𝒳 : BasedCategory.{v₂, u₂} 𝒮} {�
 ordinary functors: an isomorphism `F.toFunctor ⋙ G.toFunctor ≅ 𝟭` obtained by taking
 `.toNatTrans` componentwise.  Since `.toNatTrans` preserves composition and identities
 definitionally, the result is again an isomorphism. -/
-noncomputable def BasedFunctor.toFunctorIso {𝒳 : BasedCategory.{v₂, u₂} 𝒮}
-    {𝒴 : BasedCategory.{v₃, u₃} 𝒮}
+noncomputable def BasedFunctor.toFunctorIso {𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒮}
+    {𝒴 : CategoryTheory.BasedCategory.{v₃, u₃} 𝒮}
     (F : 𝒳 ⥤ᵇ 𝒴) (G : 𝒴 ⥤ᵇ 𝒳)
-    (unitIso : F.comp G ≅ BasedFunctor.id 𝒳) :
+    (unitIso : F.comp G ≅ CategoryTheory.BasedFunctor.id 𝒳) :
     (F.toFunctor ⋙ G.toFunctor) ≅ 𝟭 𝒳.obj where
   hom := unitIso.hom.toNatTrans
   inv := unitIso.inv.toNatTrans
@@ -97,8 +99,8 @@ noncomputable def BasedFunctor.toFunctorIso {𝒳 : BasedCategory.{v₂, u₂} �
 /-- The underlying equivalence of categories `𝒳.obj ≌ 𝒴.obj` of an equivalence over `𝒮`.
 It is built with `Equivalence.mk`, which adjointifies the data; in particular the forward
 functor of the result is fully faithful. -/
-noncomputable def BasedCategory.Equivalence.equiv {𝒳 : BasedCategory.{v₂, u₂} 𝒮}
-    {𝒴 : BasedCategory.{v₃, u₃} 𝒮}
+noncomputable def BasedCategory.Equivalence.equiv {𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒮}
+    {𝒴 : CategoryTheory.BasedCategory.{v₃, u₃} 𝒮}
     (e : BasedCategory.Equivalence 𝒳 𝒴) : 𝒳.obj ≌ 𝒴.obj :=
   CategoryTheory.Equivalence.mk e.functor.toFunctor e.inverse.toFunctor
     (BasedFunctor.toFunctorIso e.functor e.inverse e.unitIso).symm
@@ -113,11 +115,11 @@ restricts to `𝒳.p` by `BasedFunctor.w`: a test morphism into `F(x)` is carrie
 by the counit isomorphism and the full faithfulness of `F`, factored uniquely there through
 the strongly cartesian `φ`, and the factorisation carried forward again. -/
 theorem BasedCategory.Equivalence.isStronglyCartesian_map
-    {𝒳 : BasedCategory.{v₂, u₂} 𝒮} {𝒴 : BasedCategory.{v₃, u₃} 𝒮}
+    {𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒮} {𝒴 : CategoryTheory.BasedCategory.{v₃, u₃} 𝒮}
     (e : BasedCategory.Equivalence 𝒳 𝒴)
     {U V : 𝒮} {x y : 𝒳.obj} (f : V ⟶ U) (φ : y ⟶ x) [𝒳.p.IsStronglyCartesian f φ] :
     𝒴.p.IsStronglyCartesian f (e.functor.map φ) :=
-  e.equiv.isStronglyCartesian_map_functor 𝒴.p e.functor.w f φ inferInstance
+  (Equivalence.isStronglyCartesian_map_functor e.equiv 𝒴.p e.functor.w f φ inferInstance)
 
 -- Needed for the reducibility of `BasedFunctor.comp` in the strongly-cartesian transport below.
 set_option backward.isDefEq.respectTransparency false in
@@ -131,35 +133,35 @@ Given `x₂` in `𝒴` over `U := p₂(x₂)` and `f : V ⟶ U`, put `G := e.inv
 over `f` in `𝒴`.  The counit component `i : F (G x₂) ⟶ x₂` is an isomorphism lying over an
 identity, hence strongly cartesian, so the composite `F(φ) ≫ i` is a strongly cartesian
 morphism into `x₂` over `f`. -/
-theorem BasedCategory.Equivalence.isFibered {𝒳 : BasedCategory.{v₂, u₂} 𝒮}
-    {𝒴 : BasedCategory.{v₃, u₃} 𝒮}
+theorem BasedCategory.Equivalence.isFibered {𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒮}
+    {𝒴 : CategoryTheory.BasedCategory.{v₃, u₃} 𝒮}
     (e : BasedCategory.Equivalence 𝒳 𝒴) (h : 𝒳.p.IsFibered) : 𝒴.p.IsFibered := by
   have := h
-  refine Functor.IsFibered.of_exists_isStronglyCartesian ?_
+  refine CategoryTheory.Functor.IsFibered.of_exists_isStronglyCartesian ?_
   intro x₂ V f
   have hw : 𝒳.p.obj (e.inverse.obj x₂) = 𝒴.p.obj x₂ := e.inverse.w_obj x₂
-  set f' : V ⟶ 𝒳.p.obj (e.inverse.obj x₂) := f ≫ eqToHom hw.symm with hf'_def
-  obtain ⟨y, φ, hφ⟩ := Functor.IsPreFibered.exists_isCartesian' (p := 𝒳.p) f'
+  set f' : V ⟶ 𝒳.p.obj (e.inverse.obj x₂) := f ≫ CategoryTheory.eqToHom hw.symm with hf'_def
+  obtain ⟨y, φ, hφ⟩ := CategoryTheory.Functor.IsPreFibered.exists_isCartesian' (p := 𝒳.p) f'
   have hφI : 𝒳.p.IsCartesian f' φ := hφ
   have hφS : 𝒳.p.IsStronglyCartesian f' φ := inferInstance
   have hFφ : 𝒴.p.IsStronglyCartesian f' (e.functor.map φ) := e.isStronglyCartesian_map f' φ
   -- The counit component `i : F (G x₂) ⟶ x₂`; it is an isomorphism because it is a component
   -- of the natural isomorphism `BasedFunctor.toFunctorIso _ _ e.counitIso`.
   set i := e.counitIso.hom.toNatTrans.app x₂ with hi_def
-  have hi_iso : IsIso i := inferInstanceAs
-    (IsIso ((BasedFunctor.toFunctorIso e.inverse e.functor e.counitIso).hom.app x₂))
+  have hi_iso : CategoryTheory.IsIso i := inferInstanceAs
+    (CategoryTheory.IsIso ((BasedFunctor.toFunctorIso e.inverse e.functor e.counitIso).hom.app x₂))
   have hi_lift : 𝒴.p.IsHomLift (𝟙 (𝒴.p.obj x₂)) i := e.counitIso.hom.app_isHomLift x₂
   -- `i` also lies over `eqToHom hw : 𝒳.p.obj (G x₂) ⟶ 𝒴.p.obj x₂` (= `eqToHom hw ≫ 𝟙`), hence
   -- is strongly cartesian over it.
-  have hi_lift' : 𝒴.p.IsHomLift (eqToHom hw) i := by
-    rw [← Category.comp_id (eqToHom hw)]
-    exact IsHomLift.lift_eqToHom_comp 𝒴.p (𝟙 (𝒴.p.obj x₂)) i hw
-  have hi_sc : 𝒴.p.IsStronglyCartesian (eqToHom hw) i :=
-    Functor.IsStronglyCartesian.of_isIso 𝒴.p (eqToHom hw) i
+  have hi_lift' : 𝒴.p.IsHomLift (CategoryTheory.eqToHom hw) i := by
+    rw [← CategoryTheory.Category.comp_id (CategoryTheory.eqToHom hw)]
+    exact CategoryTheory.IsHomLift.lift_eqToHom_comp 𝒴.p (𝟙 (𝒴.p.obj x₂)) i hw
+  have hi_sc : 𝒴.p.IsStronglyCartesian (CategoryTheory.eqToHom hw) i :=
+    CategoryTheory.Functor.IsStronglyCartesian.of_isIso 𝒴.p (CategoryTheory.eqToHom hw) i
   -- Compose: `F.map φ ≫ i` is strongly cartesian over `f' ≫ eqToHom hw = f`.
-  have hcomp : 𝒴.p.IsStronglyCartesian (f' ≫ eqToHom hw) (e.functor.map φ ≫ i) :=
-    Functor.IsStronglyCartesian.comp 𝒴.p
-  rw [hf'_def, Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id] at hcomp
+  have hcomp : 𝒴.p.IsStronglyCartesian (f' ≫ CategoryTheory.eqToHom hw) (e.functor.map φ ≫ i) :=
+    CategoryTheory.Functor.IsStronglyCartesian.comp 𝒴.p
+  rw [hf'_def, CategoryTheory.Category.assoc, CategoryTheory.eqToHom_trans, CategoryTheory.eqToHom_refl, CategoryTheory.Category.comp_id] at hcomp
   exact ⟨e.functor.obj y, e.functor.map φ ≫ i, hcomp⟩
 
 /-- **Stacks 042G (Lemma 4.33.8).** Let `𝒮` be a category and let `𝒳` and `𝒴` be categories
@@ -167,9 +169,10 @@ over `𝒮`.  If `𝒳` and `𝒴` are equivalent as categories over `𝒮`, the
 category over `𝒮` if and only if `𝒴` is. -/
 @[stacks 042G]
 theorem BasedCategory.isFibered_iff_of_equivalence
-    {𝒳 : BasedCategory.{v₂, u₂} 𝒮} {𝒴 : BasedCategory.{v₃, u₃} 𝒮}
+    {𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒮} {𝒴 : CategoryTheory.BasedCategory.{v₃, u₃} 𝒮}
     (e : BasedCategory.Equivalence 𝒳 𝒴) :
     𝒳.p.IsFibered ↔ 𝒴.p.IsFibered :=
   ⟨e.isFibered, e.symm.isFibered⟩
 
 end CategoryTheory
+end Stacks

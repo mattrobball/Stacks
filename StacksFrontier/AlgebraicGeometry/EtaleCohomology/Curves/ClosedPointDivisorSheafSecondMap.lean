@@ -237,7 +237,7 @@ end closedPointDivisorSheaf
 
 section Section
 
-variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsNormal X]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X]
 
 /-- **The second map of the fundamental exact sequence of Stacks 03RI over an arbitrary étale
 `X`-scheme with Noetherian space, valued in the sheaf `⨁_x (i_x)_* 𝐙` itself.** This is
@@ -249,7 +249,7 @@ No irreducibility hypothesis is carried on `U`, which is the generality of the s
 in the sheaf ⨁_x i_{x,*} Z, for X integral and normal; no irreducibility is assumed"]
 def closedPointDivisorSheafSection (U : X.Etale) [IsLocallyNoetherian U.left]
     [NoetherianSpace U.left] :
-    Additive ((Γ(pullback U.hom (genericPointInclusion X), ⊤))ˣ) →+
+    Additive ((Γ(Limits.pullback U.hom (genericPointInclusion X), ⊤))ˣ) →+
       (closedPointDivisorSheaf.{u, v} X).obj.obj (op U) :=
   (closedPointDivisorSheaf.sheafSectionOfDirectSum.{u, v} X U).comp
     (closedPointDivisorSections.{u, v} U)
@@ -262,7 +262,7 @@ Stacks 03RI consumes it together with
 `Stacks.EtaleCohomology.closedPointDivisorSheaf.sheafSectionOfDirectSum_eq_ι`. -/
 theorem closedPointDivisorSheafSection_apply (U : X.Etale) [IsLocallyNoetherian U.left]
     [NoetherianSpace U.left]
-    (a : Additive ((Γ(pullback U.hom (genericPointInclusion X), ⊤))ˣ)) :
+    (a : Additive ((Γ(Limits.pullback U.hom (genericPointInclusion X), ⊤))ˣ)) :
     closedPointDivisorSheafSection.{u, v} U a =
       closedPointDivisorSheaf.sheafSectionOfDirectSum.{u, v} X U
         (closedPointDivisorSections.{u, v} U a) :=
@@ -282,7 +282,7 @@ is assumed irreducible, so this is the square at the generality of the source. -
 normal; no irreducibility is assumed"]
 theorem closedPointDivisorSheafSection_map {U V : X.Etale} [IsLocallyNoetherian U.left]
     [NoetherianSpace U.left] [IsLocallyNoetherian V.left] [NoetherianSpace V.left]
-    (φ : U ⟶ V) (a : (Γ(pullback V.hom (genericPointInclusion X), ⊤))ˣ) :
+    (φ : U ⟶ V) (a : (Γ(Limits.pullback V.hom (genericPointInclusion X), ⊤))ˣ) :
     ((closedPointDivisorSheaf.{u, v} X).obj.map φ.op).hom
         (closedPointDivisorSheafSection.{u, v} V (Additive.ofMul a)) =
       closedPointDivisorSheafSection.{u, v} U (Additive.ofMul (Units.map
@@ -329,7 +329,7 @@ a shrinking that `Stacks.EtaleCohomology.exists_isIntegral_open_of_etale` suppli
 theorem exists_etaleGenericFibreOrdOfPoint_eq_and_forall_eq_zero (U : X.Etale)
     [AlgebraicGeometry.IsIntegral U.left] [IsLocallyNoetherian U.left] [NoetherianSpace U.left]
     {y : U.left} (hco : Order.coheight y = 1) (n : ℤ) :
-    ∃ (V : U.left.Opens) (a : (Γ(pullback U.hom (genericPointInclusion X), ⊤))ˣ),
+    ∃ (V : U.left.Opens) (a : (Γ(Limits.pullback U.hom (genericPointInclusion X), ⊤))ˣ),
       y ∈ V ∧ etaleGenericFibreOrdOfPoint U y (Additive.ofMul a) = n ∧
         ∀ z ∈ V, z ≠ y → etaleGenericFibreOrdOfPoint U z (Additive.ofMul a) = 0 := by
   have : Etale U.hom := U.prop
@@ -339,7 +339,7 @@ theorem exists_etaleGenericFibreOrdOfPoint_eq_and_forall_eq_zero (U : X.Etale)
     inferInstanceAs (IsLocallyNoetherian U.left)
   have : NoetherianSpace ((𝟭 Scheme).obj U.left) := inferInstanceAs (NoetherianSpace U.left)
   have hbridge : ∀ (z : U.left)
-      (b : Additive ((Γ(pullback U.hom (genericPointInclusion X), ⊤))ˣ)),
+      (b : Additive ((Γ(Limits.pullback U.hom (genericPointInclusion X), ⊤))ˣ)),
       etaleGenericFibreOrdOfPoint U z b = genericFibreOrd (X := X) U.hom z b := fun z b =>
     (etaleGenericFibreOrdOfPoint_eq_etaleGenericFibreOrd U z b).trans rfl
   obtain ⟨V, a, hyV, hy, hz⟩ :=
@@ -359,10 +359,10 @@ Stacks 03RI, at every point of every étale `X`-scheme over a closed point of th
 smoothness is used: smoothness enters only through the normality that makes the stalk a discrete
 valuation ring. -/
 theorem coheight_eq_one_of_etale_of_isCurve {k : Type u} [Field k] {X U : Scheme.{u}}
-    (g : X ⟶ Spec (.of k)) [IsCurve k g] (q : U ⟶ X) [Etale q] {y : U}
+    (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] (q : U ⟶ X) [Etale q] {y : U}
     (hy : q.base y ≠ genericPoint X) :
     Order.coheight y = 1 :=
-  (coheight_eq_of_etale q y).symm.trans (IsCurve.coheight_eq_one g hy)
+  (AlgebraicGeometry.coheight_eq_of_etale q y).symm.trans (AlgebraicGeometry.IsCurve.coheight_eq_one g hy)
 
 /-- **A section of `j_* 𝐆_{m,η}` over an integral scheme étale over a smooth curve, with a
 prescribed divisor on a neighbourhood of a point over a closed point of the curve.** This is
@@ -374,13 +374,13 @@ its hypotheses discharged in the setting of Stacks 03RI: the codimension by
 This is the local input to the right-hand exactness of Stacks 03RI in the source's own setting,
 with no hypothesis left but the integrality of the étale `X`-scheme. -/
 theorem exists_genericFibreOrd_eq_and_forall_ord_eq_zero_of_isCurve {k : Type u} [Field k]
-    {X U : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g] [Smooth g]
+    {X U : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [Smooth g]
     [AlgebraicGeometry.IsIntegral U] [IsLocallyNoetherian U] [NoetherianSpace U] (q : U ⟶ X)
     [Etale q] {y : U} (hy : q.base y ≠ genericPoint X) (n : ℤ) :
-    ∃ (V : U.Opens) (a : (Γ(pullback q (genericPointInclusion X), ⊤))ˣ),
+    ∃ (V : U.Opens) (a : (Γ(Limits.pullback q (genericPointInclusion X), ⊤))ˣ),
       y ∈ V ∧ genericFibreOrd q y (Additive.ofMul a) = n ∧
         ∀ z ∈ V, z ≠ y → genericFibreOrd q z (Additive.ofMul a) = 0 :=
-  have : IsNormal X := isNormal_of_isCurve_of_smooth g
+  have : AlgebraicGeometry.IsNormal X := isNormal_of_isCurve_of_smooth g
   exists_genericFibreOrd_eq_and_forall_ord_eq_zero_of_isNormal q
     (coheight_eq_one_of_etale_of_isCurve g q hy) n
 
@@ -390,7 +390,7 @@ attribute [irreducible] closedPointDivisorSheafSection
 
 section Affine
 
-variable (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsNormal X] [IsLocallyNoetherian X]
+variable (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] [IsLocallyNoetherian X]
 
 /-- An affine étale `X`-scheme over a locally Noetherian `X` is locally Noetherian; see
 `Stacks.EtaleCohomology.isLocallyNoetherian_etale_left`. -/
@@ -419,7 +419,7 @@ def affineEtaleDivisorApp (W : X.AffineEtale) :
       (closedPointDivisorSheaf.{u, v} X).obj.obj (op ((Scheme.AffineEtale.Spec X).obj W)) :=
   ConcreteCategory.ofHom
     ((closedPointDivisorSheafSection.{u, v} ((Scheme.AffineEtale.Spec X).obj W)).comp
-      (AddEquiv.ulift (α := Additive ((Γ(pullback ((Scheme.AffineEtale.Spec X).obj W).hom
+      (AddEquiv.ulift (α := Additive ((Γ(Limits.pullback ((Scheme.AffineEtale.Spec X).obj W).hom
           (genericPointInclusion X), ⊤))ˣ))).toAddMonoidHom)
 
 /-- The component of the second map at an affine étale `X`-scheme, as a homomorphism of abelian
@@ -427,7 +427,7 @@ groups. -/
 theorem affineEtaleDivisorApp_hom (W : X.AffineEtale) :
     (affineEtaleDivisorApp.{u, v} X W).hom =
       (closedPointDivisorSheafSection.{u, v} ((Scheme.AffineEtale.Spec X).obj W)).comp
-        (AddEquiv.ulift (α := Additive ((Γ(pullback ((Scheme.AffineEtale.Spec X).obj W).hom
+        (AddEquiv.ulift (α := Additive ((Γ(Limits.pullback ((Scheme.AffineEtale.Spec X).obj W).hom
           (genericPointInclusion X), ⊤))ˣ))).toAddMonoidHom :=
   ConcreteCategory.hom_ofHom _
 
@@ -436,20 +436,20 @@ theorem affineEtaleDivisorApp_hom (W : X.AffineEtale) :
 built below down to the second map of the source rather than to some other morphism of the same
 type. -/
 theorem affineEtaleDivisorApp_apply (W : X.AffineEtale)
-    (z : ULift.{max (u + 1) v} (Additive ((Γ(pullback ((Scheme.AffineEtale.Spec X).obj W).hom
+    (z : ULift.{max (u + 1) v} (Additive ((Γ(Limits.pullback ((Scheme.AffineEtale.Spec X).obj W).hom
       (genericPointInclusion X), ⊤))ˣ))) :
     (affineEtaleDivisorApp.{u, v} X W).hom z =
       closedPointDivisorSheafSection.{u, v} ((Scheme.AffineEtale.Spec X).obj W) z.down :=
   (DFunLike.congr_fun (affineEtaleDivisorApp_hom.{u, v} X W) z).trans
     (AddMonoidHom.comp_apply _ _ z)
 
-omit [IsNormal X] [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsNormal X] [IsLocallyNoetherian X] in
 /-- **The restriction maps of `j_* 𝐆_{m,η}` pull an invertible function on the generic fibre back
 along the base change of the morphism of the site.** This is a definitional identity: the sheaf
 `j_* 𝐆_{m,η}` is `Stacks.EtaleCohomology.globalUnitsAdditive` precomposed with base change along
 the generic point, so its restriction maps are `Units.map` of the pullback on global sections. -/
 theorem genericPointDirectImage_multiplicativeSheaf_map_down {U V : X.Etale} (φ : U ⟶ V)
-    (z : ULift.{max (u + 1) v} (Additive ((Γ(pullback V.hom (genericPointInclusion X), ⊤))ˣ))) :
+    (z : ULift.{max (u + 1) v} (Additive ((Γ(Limits.pullback V.hom (genericPointInclusion X), ⊤))ˣ))) :
     ((((genericPointDirectImage.{u, v} X).obj
           (Stacks.Kummer.multiplicativeSheaf.{u, v} (Spec X.functionField))).obj.map φ.op).hom
         z).down =
@@ -633,7 +633,7 @@ theorem epi_divisorSequenceSecondMap_of_forall_imageSieve_ι_mem
           ((closedPointDivisorSheaf.ι.{u, v} X x).hom.app (op U) t) ∈
         X.smallEtaleTopology U) :
     Epi (divisorSequenceSecondMap.{u, v} X) :=
-  Sheaf.epi_of_forall_imageSieve_ι_mem (closedPointSkyscraper.{u, v} X)
+  CategoryTheory.Sheaf.epi_of_forall_imageSieve_ι_mem (closedPointSkyscraper.{u, v} X)
     (divisorSequenceSecondMap.{u, v} X) h
 
 /-- **The second map of Stacks 03RI is an epimorphism as soon as every section of every summand
@@ -667,7 +667,7 @@ theorem epi_divisorSequenceSecondMap_of_forall_imageSieve_ι_mem_affineEtale
             (op ((Scheme.AffineEtale.Spec X).obj W)) t) ∈
         X.smallEtaleTopology ((Scheme.AffineEtale.Spec X).obj W)) :
     Epi (divisorSequenceSecondMap.{u, v} X) :=
-  Sheaf.epi_of_forall_imageSieve_ι_mem_of_isCoverDense (closedPointSkyscraper.{u, v} X)
+  CategoryTheory.Sheaf.epi_of_forall_imageSieve_ι_mem_of_isCoverDense (closedPointSkyscraper.{u, v} X)
     (Scheme.AffineEtale.Spec X) (divisorSequenceSecondMap.{u, v} X) h
 
 end Affine
@@ -684,11 +684,11 @@ field**, which is the setting of the source. The three hypotheses of
 étale sheaves; the short exactness of the sequence is proved in the MiddleExactness file of this
 directory"]
 def divisorSequenceSecondMapOfCurve {k : Type u} [Field k] {X : Scheme.{u}}
-    (g : X ⟶ Spec (.of k)) [IsCurve k g] [Smooth g] :
+    (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [Smooth g] :
     (genericPointDirectImage.{u, v} X).obj
         (Stacks.Kummer.multiplicativeSheaf.{u, v} (Spec X.functionField)) ⟶
       closedPointDivisorSheaf.{u, v} X :=
-  haveI : IsNormal X := isNormal_of_isCurve_of_smooth g
+  haveI : AlgebraicGeometry.IsNormal X := isNormal_of_isCurve_of_smooth g
   haveI : IsLocallyNoetherian X := isLocallyNoetherian_of_isCurve g
   divisorSequenceSecondMap.{u, v} X
 
@@ -701,10 +701,10 @@ the hypotheses of that statement discharged as in
 compose to zero; the short exactness of the sequence is proved in the MiddleExactness file of
 this directory"]
 theorem multiplicativeDirectImageComparison_comp_divisorSequenceSecondMapOfCurve {k : Type u}
-    [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g] [Smooth g] :
+    [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [Smooth g] :
     multiplicativeDirectImageComparison.{u, v} (genericPointInclusion X) ≫
         divisorSequenceSecondMapOfCurve.{u, v} g = 0 :=
-  have : IsNormal X := isNormal_of_isCurve_of_smooth g
+  have : AlgebraicGeometry.IsNormal X := isNormal_of_isCurve_of_smooth g
   have : IsLocallyNoetherian X := isLocallyNoetherian_of_isCurve g
   multiplicativeDirectImageComparison_comp_divisorSequenceSecondMap.{u, v} X
 
@@ -723,14 +723,14 @@ through `CategoryTheory.ShortComplex.ShortExact.mk'`, in
 `Stacks.EtaleCohomology.shortExact_divisorSequenceOfCurve`. Its own hypothesis is the right-hand
 exactness, so it is not registered on Tag 03RI. -/
 theorem epi_divisorSequenceSecondMapOfCurve_of_forall_imageSieve_ι_mem {k : Type u} [Field k]
-    {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g] [Smooth g]
+    {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [Smooth g]
     (h : ∀ (x : closedPoints X) (U : X.Etale)
       (t : ToType ((closedPointSkyscraper.{u, v} X x).obj.obj (op U))),
       Presheaf.imageSieve (divisorSequenceSecondMapOfCurve.{u, v} g).hom
           ((closedPointDivisorSheaf.ι.{u, v} X x).hom.app (op U) t) ∈
         X.smallEtaleTopology U) :
     Epi (divisorSequenceSecondMapOfCurve.{u, v} g) :=
-  have : IsNormal X := isNormal_of_isCurve_of_smooth g
+  have : AlgebraicGeometry.IsNormal X := isNormal_of_isCurve_of_smooth g
   have : IsLocallyNoetherian X := isLocallyNoetherian_of_isCurve g
   epi_divisorSequenceSecondMap_of_forall_imageSieve_ι_mem.{u, v} X h
 
@@ -747,7 +747,7 @@ objects left to inspect are affine étale `X`-schemes, which is where
 `Stacks.EtaleCohomology.affineEtaleDivisorApp_apply` compute the second map as the family of
 orders of vanishing. Its own hypothesis is that exactness, so it is not registered on Tag 03RI. -/
 theorem epi_divisorSequenceSecondMapOfCurve_of_forall_imageSieve_ι_mem_affineEtale {k : Type u}
-    [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g] [Smooth g]
+    [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [Smooth g]
     (h : ∀ (x : closedPoints X) (W : X.AffineEtale)
       (t : ToType ((closedPointSkyscraper.{u, v} X x).obj.obj
         (op ((Scheme.AffineEtale.Spec X).obj W)))),
@@ -756,7 +756,7 @@ theorem epi_divisorSequenceSecondMapOfCurve_of_forall_imageSieve_ι_mem_affineEt
             (op ((Scheme.AffineEtale.Spec X).obj W)) t) ∈
         X.smallEtaleTopology ((Scheme.AffineEtale.Spec X).obj W)) :
     Epi (divisorSequenceSecondMapOfCurve.{u, v} g) :=
-  have : IsNormal X := isNormal_of_isCurve_of_smooth g
+  have : AlgebraicGeometry.IsNormal X := isNormal_of_isCurve_of_smooth g
   have : IsLocallyNoetherian X := isLocallyNoetherian_of_isCurve g
   epi_divisorSequenceSecondMap_of_forall_imageSieve_ι_mem_affineEtale.{u, v} X h
 

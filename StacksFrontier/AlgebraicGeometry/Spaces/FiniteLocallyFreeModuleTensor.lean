@@ -57,20 +57,22 @@ is a statement about a K-group.
 * [Stacks Project, Tag 0FDK](https://stacks.math.columbia.edu/tag/0FDK)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **Stacks 03DL (2) for a tensor product, on an algebraic space.**  The tensor product
@@ -118,3 +120,4 @@ theorem isFiniteLocallyFreeOnSite_tensorObj (M N : Modules.{u, u} B S hS F hF)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -43,7 +43,7 @@ equalities are closed by `rfl`, and underlying correspondences are compared up t
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory MonoidalCategory CategoryTheory.GradedCategory Stacks.Chow
+open AlgebraicGeometry CategoryTheory MonoidalCategory _root_.Stacks.CategoryTheory.GradedCategory Stacks.Chow
 
 universe u w
 
@@ -52,15 +52,15 @@ namespace CategoryTheory.GradedObject.Monoidal
 variable {R : Type w} [CommRing R]
 
 /-- Two morphisms out of the unit `𝟙 = R[0]` of graded `R`-modules agree once they agree on `1`. -/
-theorem tensorUnit_hom_ext {V : GradedObject ℤ (ModuleCat.{w} R)}
+theorem _root_.Stacks.CategoryTheory.GradedObject.Monoidal.tensorUnit_hom_ext {V : GradedObject ℤ (ModuleCat.{w} R)}
     {f g : 𝟙_ (GradedObject ℤ (ModuleCat.{w} R)) ⟶ V}
-    (h : (f 0).hom (unitOne (R := R)) = (g 0).hom (unitOne (R := R))) : f = g := by
+    (h : (f 0).hom (Stacks.CategoryTheory.GradedObject.Monoidal.unitOne (R := R)) = (g 0).hom (Stacks.CategoryTheory.GradedObject.Monoidal.unitOne (R := R))) : f = g := by
   funext n
   by_cases hn : n = 0
   · subst hn
     refine ModuleCat.hom_ext (LinearMap.ext fun u ↦ ?_)
-    have hu : u = ((tensorUnit₀ (I := ℤ) (C := ModuleCat.{w} R)).hom.hom u : R) • unitOne := by
-      rw [unitOne, ← map_smul, smul_eq_mul, mul_one]
+    have hu : u = ((tensorUnit₀ (I := ℤ) (C := ModuleCat.{w} R)).hom.hom u : R) • Stacks.CategoryTheory.GradedObject.Monoidal.unitOne := by
+      rw [Stacks.CategoryTheory.GradedObject.Monoidal.unitOne, ← map_smul, smul_eq_mul, mul_one]
       exact (congrArg (fun φ ↦ φ.hom u)
         (tensorUnit₀ (I := ℤ) (C := ModuleCat.{w} R)).hom_inv_id).symm
     rw [hu, map_smul, map_smul, h]
@@ -70,55 +70,55 @@ end CategoryTheory.GradedObject.Monoidal
 
 namespace CategoryTheory.GradedCategory.TwistedKaroubi
 
-variable {C : Type*} [Category C] [Preadditive C] [GradedCategory ℚ C]
+variable {C : Type*} [Category C] [Preadditive C] [Stacks.CategoryTheory.GradedCategory ℚ C]
   [MonoidalCategory C] [IsGradedMonoidal ℚ C] [SymmetricCategory C] [IsGradedBraided ℚ C]
 
 omit [MonoidalCategory C] [IsGradedMonoidal ℚ C] [SymmetricCategory C] [IsGradedBraided ℚ C] in
 /-- `J : X ↦ (X, 1, 0)` sends a morphism `f` of degree zero to `f : (X, 1, 0) ⟶ (Y, 1, 0)`. -/
-theorem untwistedOfObj_map {X Y : DegreeZero ℚ C} (f : X ⟶ Y) :
-    (untwistedOfObj C).map f = ofObjHom (DegreeZero.val f) (DegreeZero.val_mem f) :=
-  hom_ext rfl
+theorem _root_.Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwistedOfObj_map {X Y : DegreeZero ℚ C} (f : X ⟶ Y) :
+    (Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwistedOfObj C).map f = Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.ofObjHom (DegreeZero.val f) (DegreeZero.val_mem f) :=
+  Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.hom_ext rfl
 
 /-- The tensorator of `J : X ↦ (X, 1, 0)` is the identity of `X ⊗ Y`. -/
-theorem untwistedOfObj_μ_val (X Y : DegreeZero ℚ C) :
-    (Functor.LaxMonoidal.μ (untwistedOfObj C) X Y).val = 𝟙 (X.toC ⊗ Y.toC) := by
-  rw [Functor.LaxMonoidal.comp_μ, comp_val, untwisted_μ_val, untwisted_map_val,
-    Idempotents.toKaroubi_μ_f]
+theorem _root_.Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwistedOfObj_μ_val (X Y : DegreeZero ℚ C) :
+    (Functor.LaxMonoidal.μ (Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwistedOfObj C) X Y).val = 𝟙 (X.toC ⊗ Y.toC) := by
+  rw [Functor.LaxMonoidal.comp_μ, Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.comp_val, Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwisted_μ_val, Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwisted_map_val,
+    Stacks.CategoryTheory.Idempotents.toKaroubi_μ_f]
   exact (Category.comp_id _).trans (MonoidalCategory.id_tensorHom_id _ _)
 
 /-- The unit of `J : X ↦ (X, 1, 0)` is the identity of `𝟙`. -/
-theorem untwistedOfObj_ε_val : (Functor.LaxMonoidal.ε (untwistedOfObj C)).val = 𝟙 (𝟙_ C) := by
-  rw [Functor.LaxMonoidal.comp_ε, comp_val, untwisted_ε_val, untwisted_map_val,
-    Idempotents.toKaroubi_ε_f]
+theorem _root_.Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwistedOfObj_ε_val : (Functor.LaxMonoidal.ε (Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwistedOfObj C)).val = 𝟙 (𝟙_ C) := by
+  rw [Functor.LaxMonoidal.comp_ε, Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.comp_val, Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwisted_ε_val, Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwisted_map_val,
+    Stacks.CategoryTheory.Idempotents.toKaroubi_ε_f]
   exact Category.comp_id _
 
 variable {D : Type*} [Category D] (G : TwistedKaroubi ℚ C ⥤ D)
 
 /-- A functor on the tensorator of `J`, transported to any morphism with the same underlying
 morphism `𝟙` between other spellings of the same objects. -/
-theorem map_untwistedOfObj_μ {X Y : DegreeZero ℚ C} {M N : TwistedKaroubi ℚ C} (g : M ⟶ N)
-    (hM : (untwistedOfObj C).obj X ⊗ (untwistedOfObj C).obj Y = M)
-    (hN : (untwistedOfObj C).obj (X ⊗ Y) = N)
+theorem _root_.Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.map_untwistedOfObj_μ {X Y : DegreeZero ℚ C} {M N : TwistedKaroubi ℚ C} (g : M ⟶ N)
+    (hM : (Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwistedOfObj C).obj X ⊗ (Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwistedOfObj C).obj Y = M)
+    (hN : (Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwistedOfObj C).obj (X ⊗ Y) = N)
     (hg : HEq g.val (𝟙 (X.toC ⊗ Y.toC))) :
-    G.map (Functor.LaxMonoidal.μ (untwistedOfObj C) X Y) =
+    G.map (Functor.LaxMonoidal.μ (Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwistedOfObj C) X Y) =
       eqToHom (congrArg G.obj hM) ≫ G.map g ≫ eqToHom (congrArg G.obj hN).symm := by
   subst hM hN
   simp only [eqToHom_refl, Category.id_comp, Category.comp_id]
   congr 1
-  exact hom_ext ((untwistedOfObj_μ_val X Y).trans (eq_of_heq hg).symm)
+  exact Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.hom_ext ((Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwistedOfObj_μ_val X Y).trans (eq_of_heq hg).symm)
 
 /-- A functor on the unit of `J`, transported to any morphism with underlying morphism `𝟙`
 between other spellings of the same objects. -/
-theorem map_untwistedOfObj_ε {M N : TwistedKaroubi ℚ C} (g : M ⟶ N)
+theorem _root_.Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.map_untwistedOfObj_ε {M N : TwistedKaroubi ℚ C} (g : M ⟶ N)
     (hM : 𝟙_ (TwistedKaroubi ℚ C) = M)
-    (hN : (untwistedOfObj C).obj (𝟙_ (DegreeZero ℚ C)) = N)
+    (hN : (Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwistedOfObj C).obj (𝟙_ (DegreeZero ℚ C)) = N)
     (hg : HEq g.val (𝟙 (𝟙_ C))) :
-    G.map (Functor.LaxMonoidal.ε (untwistedOfObj C)) =
+    G.map (Functor.LaxMonoidal.ε (Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwistedOfObj C)) =
       eqToHom (congrArg G.obj hM) ≫ G.map g ≫ eqToHom (congrArg G.obj hN).symm := by
   subst hM hN
   simp only [eqToHom_refl, Category.id_comp, Category.comp_id]
   congr 1
-  exact hom_ext (untwistedOfObj_ε_val.trans (eq_of_heq hg).symm)
+  exact Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.hom_ext (Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.untwistedOfObj_ε_val.trans (eq_of_heq hg).symm)
 
 end CategoryTheory.GradedCategory.TwistedKaroubi
 
@@ -223,10 +223,10 @@ theorem untwistedIso_tensor (X Y : DegreeZero ℚ (CorrespondenceCategory k)) :
       ((G.untwistedIso hA hB hC hnat).hom.app X ⊗ₘ (G.untwistedIso hA hB hC hnat).hom.app Y) ≫
         Functor.LaxMonoidal.μ (WeilData.corrFunctor hA hB hC) X Y := by
   funext n
-  refine tensorObj_hom_ext fun p q hpq x y ↦ ?_
+  refine CategoryTheory.GradedObject.Monoidal.tensorObj_hom_ext fun p q hpq x y ↦ ?_
   subst hpq
   simp only [GradedObject.categoryOfGradedObjects_comp, ModuleCat.hom_comp, LinearMap.comp_apply]
-  rw [tensorHom_apply_ιTensorObj]
+  rw [CategoryTheory.GradedObject.Monoidal.tensorHom_apply_ιTensorObj]
   apply Subtype.ext
   refine Eq.trans ?_ (congrArg Subtype.val (WeilData.corrFunctorμIso_hom_apply hA hB hC X Y p q
     (p + q) rfl ((G.untwistedIso hA hB hC hnat).hom.app X p x)
@@ -245,7 +245,7 @@ theorem untwistedIso_unit :
     Functor.LaxMonoidal.ε (TwistedKaroubi.untwistedOfObj (CorrespondenceCategory k) ⋙ G.functor) ≫
         (G.untwistedIso hA hB hC hnat).hom.app (𝟙_ _) =
       Functor.LaxMonoidal.ε (WeilData.corrFunctor hA hB hC) := by
-  refine GradedObject.Monoidal.tensorUnit_hom_ext ?_
+  refine CategoryTheory.GradedObject.Monoidal.tensorUnit_hom_ext ?_
   simp only [GradedObject.categoryOfGradedObjects_comp, ModuleCat.hom_comp, LinearMap.comp_apply]
   apply Subtype.ext
   refine Eq.trans ?_ (WeilData.corrFunctorεIso_hom_unitOne hA hB hC).symm

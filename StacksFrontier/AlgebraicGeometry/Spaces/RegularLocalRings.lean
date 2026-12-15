@@ -30,13 +30,15 @@ when its class maps to that point under `AlgebraicGeometry.Space.pointsMap`.
 * [Stacks Project, Tag 0AH9](https://stacks.math.columbia.edu/tag/0AH9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Regularity of local rings is invariant under étale localization: along an étale ring map a
 prime of the source and a prime above it have simultaneously regular localizations. -/
@@ -64,7 +66,7 @@ theorem isEtaleLocal_isRegularLocalRing_stalk :
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An algebraic space is *regular at a point* when every étale scheme chart has a regular local
 ring at every point of it above that point. -/
@@ -72,7 +74,7 @@ ring at every point of it above that point. -/
 abbrev IsRegularAt (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (x : points B S hS F) : Prop :=
   ∀ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F),
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a →
     ∀ p : FieldValuedPoint B S hS (yoneda.obj U),
       pointsMap B S hS (yoneda.obj U) a (p.class B S hS (yoneda.obj U)) = x →
@@ -87,7 +89,7 @@ theorem isRegularAt_iff_exists_etale_chart (F : (BigFppfOver B S hS)ᵒᵖ ⥤ T
     IsRegularAt B S hS F x ↔
       ∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F),
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) a ∧
         ∃ p : FieldValuedPoint B S hS (yoneda.obj U),
           pointsMap B S hS (yoneda.obj U) a (p.class B S hS (yoneda.obj U)) = x ∧
@@ -101,3 +103,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

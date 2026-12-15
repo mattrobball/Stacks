@@ -37,9 +37,10 @@ neighbourhoods represented by objects of the site, and the reduction of the desc
 Stacks 0CG2 to morphisms of represented algebraic spaces.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -514,3 +515,4 @@ private theorem etale_of_yoneda_map
 end AlgebraicGeometry
 
 end
+end Stacks

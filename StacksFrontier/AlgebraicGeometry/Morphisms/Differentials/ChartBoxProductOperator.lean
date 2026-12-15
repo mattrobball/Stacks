@@ -107,8 +107,8 @@ theorem conj_apply (e : M ≃ₗ[S] N) (e' : M' ≃ₗ[S] N') (D : M →ₗ[R] M
 /-- **Conjugating by linear equivalences over the ring of scalars preserves the order of a
 differential operator.** -/
 theorem order_conj (e : M ≃ₗ[S] N) (e' : M' ≃ₗ[S] N') :
-    ∀ (k : ℕ) (D : M →ₗ[R] M'), D.IsDifferentialOperatorOfOrderLE S k →
-      (conj e e' D).IsDifferentialOperatorOfOrderLE S k := by
+    ∀ (k : ℕ) (D : M →ₗ[R] M'), Stacks.LinearMap.IsDifferentialOperatorOfOrderLE S k D →
+      Stacks.LinearMap.IsDifferentialOperatorOfOrderLE S k (conj e e' D) := by
   intro k
   induction k with
   | zero =>
@@ -137,8 +137,8 @@ def conjEquiv (e : M ≃ₗ[S] N) (e' : M' ≃ₗ[S] N') : (M →ₗ[R] M') ≃ 
 /-- The differential operators of order at most `k` between two modules are those between any two
 pairs of modules linearly equivalent to them over the ring of scalars. -/
 def orderEquivConj (e : M ≃ₗ[S] N) (e' : M' ≃ₗ[S] N') (k : ℕ) :
-    {D : M →ₗ[R] M' // D.IsDifferentialOperatorOfOrderLE S k} ≃
-      {D : N →ₗ[R] N' // D.IsDifferentialOperatorOfOrderLE S k} :=
+    {D : M →ₗ[R] M' // Stacks.LinearMap.IsDifferentialOperatorOfOrderLE S k D} ≃
+      {D : N →ₗ[R] N' // Stacks.LinearMap.IsDifferentialOperatorOfOrderLE S k D} :=
   Equiv.subtypeEquiv (conjEquiv e e') fun D =>
     ⟨order_conj e e' k D,
       fun h => (conjEquiv e e').left_inv D ▸ order_conj e.symm e'.symm k _ h⟩
@@ -158,9 +158,9 @@ immersion as relative to the first factor of the factorisation. -/
 private theorem isGlobalDiffOpOfOrder_iff_of_eq_comp {W Z Y : Scheme.{u}} {f : W ⟶ Y}
     {M M' : W.Modules} (g : W ⟶ Z) (h : Z ⟶ Y) [IsOpenImmersion h] (e : f = g ≫ h) (k : ℕ)
     (E : DiffOp.GlobalOp M M') :
-    DiffOp.IsGlobalDiffOpOfOrder f.relativeStructureSheafMap k E ↔
-      DiffOp.IsGlobalDiffOpOfOrder g.relativeStructureSheafMap k E :=
-  e ▸ isGlobalDiffOpOfOrder_comp_isOpenImmersion_iff g h k E
+    DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap f) k E ↔
+      DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap g) k E :=
+  e ▸ AlgebraicGeometry.isGlobalDiffOpOfOrder_comp_isOpenImmersion_iff g h k E
 
 namespace Chart
 
@@ -218,9 +218,9 @@ relative to `Γ(S, W) ⟶ Γ(X, U)` instead of relative to `S`. -/
 theorem leftOrder_iff
     (E : DiffOp.GlobalOp ((Scheme.Modules.pullback c.fromSpecLeft).obj F)
       ((Scheme.Modules.pullback c.fromSpecLeft).obj F')) :
-    DiffOp.IsGlobalDiffOpOfOrder (c.fromSpecLeft ≫ a).relativeStructureSheafMap k E ↔
+    DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (c.fromSpecLeft ≫ a)) k E ↔
       DiffOp.IsGlobalDiffOpOfOrder
-        (Spec.map (ofHom (algebraMap Γ(S, c.base) Γ(X, c.left)))).relativeStructureSheafMap k E :=
+        (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (Spec.map (ofHom (algebraMap Γ(S, c.base) Γ(X, c.left))))) k E :=
   have : IsOpenImmersion c.fromSpecBase := c.isAffineOpen_base.isOpenImmersion_fromSpec
   isGlobalDiffOpOfOrder_iff_of_eq_comp _ c.fromSpecBase (c.fromSpecLeft_comp_eq hl) k E
 
@@ -231,13 +231,13 @@ first factor of a chart, are the differential operators of order at most `k` rel
 `Γ(S, W) ⟶ Γ(X, U)` between the two modules of sections on `Spec Γ(X, U)`. -/
 noncomputable def leftDiffOpEquiv :
     {D : DiffOp.RawOp F F' c.fromSpecLeft.opensRange //
-        DiffOp.IsDiffOpOfOrder a.relativeStructureSheafMap k D} ≃
+        DiffOp.IsDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap a) k D} ≃
       {D : Γ((Scheme.Modules.pullback c.fromSpecLeft).obj F, ⊤) →ₗ[Γ(S, c.base)]
           Γ((Scheme.Modules.pullback c.fromSpecLeft).obj F', ⊤) //
-        D.IsDifferentialOperatorOfOrderLE Γ(X, c.left) k} :=
-  (diffOpEquivGlobalDiffOpPullback c.fromSpecLeft a F F' k).trans
+        Stacks.LinearMap.IsDifferentialOperatorOfOrderLE Γ(X, c.left) k D} :=
+  (AlgebraicGeometry.diffOpEquivGlobalDiffOpPullback c.fromSpecLeft a F F' k).trans
     ((Equiv.subtypeEquivRight (c.leftOrder_iff hl F F' k)).trans
-      (AffineDiffOp.globalDiffOpEquiv (R := Γ(S, c.base))
+      (AlgebraicGeometry.AffineDiffOp.globalDiffOpEquiv (R := Γ(S, c.base))
         ((Scheme.Modules.pullback c.fromSpecLeft).obj F)
         ((Scheme.Modules.pullback c.fromSpecLeft).obj F') k).val)
 
@@ -247,7 +247,7 @@ operator on `X/S` is the operator's action on those sections, read through the c
 restriction with the inverse image. -/
 theorem leftDiffOpEquiv_apply
     (D : {D : DiffOp.RawOp F F' c.fromSpecLeft.opensRange //
-        DiffOp.IsDiffOpOfOrder a.relativeStructureSheafMap k D})
+        DiffOp.IsDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap a) k D})
     (x : Γ((Scheme.Modules.pullback c.fromSpecLeft).obj F, ⊤)) :
     (leftDiffOpEquiv c hl F F' k D).val x =
       Scheme.Modules.Hom.app
@@ -255,12 +255,12 @@ theorem leftDiffOpEquiv_apply
         (D.val (AlgebraicGeometry.imageOver c.fromSpecLeft ⊤)
           (Scheme.Modules.Hom.app
             ((Scheme.Modules.restrictFunctorIsoPullback c.fromSpecLeft).app F).inv ⊤ x)) :=
-  ((AffineDiffOp.globalDiffOpEquiv (R := Γ(S, c.base))
+  ((AlgebraicGeometry.AffineDiffOp.globalDiffOpEquiv (R := Γ(S, c.base))
       ((Scheme.Modules.pullback c.fromSpecLeft).obj F)
       ((Scheme.Modules.pullback c.fromSpecLeft).obj F') k).property
     (Equiv.subtypeEquivRight (c.leftOrder_iff hl F F' k)
-      (diffOpEquivGlobalDiffOpPullback c.fromSpecLeft a F F' k D)) x).trans
-    (diffOpEquivGlobalDiffOpPullback_coe_apply c.fromSpecLeft a F F' k D ⊤ x)
+      (AlgebraicGeometry.diffOpEquivGlobalDiffOpPullback c.fromSpecLeft a F F' k D)) x).trans
+    (AlgebraicGeometry.diffOpEquivGlobalDiffOpPullback_coe_apply c.fromSpecLeft a F F' k D ⊤ x)
 
 end Left
 
@@ -375,10 +375,10 @@ theorem boxOrder_iff (M M' : (pullback a b).Modules) (k : ℕ)
     (E : DiffOp.GlobalOp ((Scheme.Modules.pullback ((c.specIso hl hr).inv ≫ c.ι)).obj M)
       ((Scheme.Modules.pullback ((c.specIso hl hr).inv ≫ c.ι)).obj M')) :
     DiffOp.IsGlobalDiffOpOfOrder
-        (((c.specIso hl hr).inv ≫ c.ι) ≫ pullback.snd a b).relativeStructureSheafMap k E ↔
+        (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (((c.specIso hl hr).inv ≫ c.ι) ≫ pullback.snd a b)) k E ↔
       DiffOp.IsGlobalDiffOpOfOrder
-        (Spec.map (ofHom (algebraMap Γ(Y, c.right)
-          (Γ(X, c.left) ⊗[Γ(S, c.base)] Γ(Y, c.right))))).relativeStructureSheafMap k E :=
+        (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (Spec.map (ofHom (algebraMap Γ(Y, c.right)
+          (Γ(X, c.left) ⊗[Γ(S, c.base)] Γ(Y, c.right)))))) k E :=
   have : IsOpenImmersion c.fromSpecRight := c.isAffineOpen_right.isOpenImmersion_fromSpec
   isGlobalDiffOpOfOrder_iff_of_eq_comp _ c.fromSpecRight (specIso_inv_ι_comp_snd c hl hr) k E
 
@@ -389,19 +389,19 @@ at most `k` relative to `Γ(Y, V) ⟶ Γ(X, U) ⊗_{Γ(S, W)} Γ(Y, V)` between 
 sections of the inverse images on the chart. -/
 noncomputable def boxDiffOpEquiv (M M' : (pullback a b).Modules) [M.IsQuasicoherent] (k : ℕ) :
     {D : DiffOp.RawOp M M' c.ι.opensRange //
-        DiffOp.IsDiffOpOfOrder (pullback.snd a b).relativeStructureSheafMap k D} ≃
+        DiffOp.IsDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.snd a b)) k D} ≃
       {D : Γ((Scheme.Modules.pullback ((c.specIso hl hr).inv ≫ c.ι)).obj M, ⊤) →ₗ[Γ(Y, c.right)]
           Γ((Scheme.Modules.pullback ((c.specIso hl hr).inv ≫ c.ι)).obj M', ⊤) //
-        D.IsDifferentialOperatorOfOrderLE
-          (Γ(X, c.left) ⊗[Γ(S, c.base)] Γ(Y, c.right)) k} :=
+        Stacks.LinearMap.IsDifferentialOperatorOfOrderLE
+          (Γ(X, c.left) ⊗[Γ(S, c.base)] Γ(Y, c.right)) k D} :=
   ((Equiv.subtypeEquiv
         (DiffOp.RawOp.congrBase
           (Scheme.Hom.opensRange_comp_of_isIso (c.specIso hl hr).inv c.ι).symm)
         fun D ↦ (DiffOp.RawOp.isDiffOpOfOrder_congrBase _ k _ D).symm).trans
-      (diffOpEquivGlobalDiffOpPullback ((c.specIso hl hr).inv ≫ c.ι)
+      (AlgebraicGeometry.diffOpEquivGlobalDiffOpPullback ((c.specIso hl hr).inv ≫ c.ι)
         (pullback.snd a b) M M' k)).trans
     ((Equiv.subtypeEquivRight (c.boxOrder_iff hl hr M M' k)).trans
-      (AffineDiffOp.globalDiffOpEquiv (R := Γ(Y, c.right))
+      (AlgebraicGeometry.AffineDiffOp.globalDiffOpEquiv (R := Γ(Y, c.right))
         ((Scheme.Modules.pullback ((c.specIso hl hr).inv ≫ c.ι)).obj M)
         ((Scheme.Modules.pullback ((c.specIso hl hr).inv ≫ c.ι)).obj M') k).val)
 
@@ -415,7 +415,7 @@ variable (F : X.Modules) (G : Y.Modules) [F.IsQuasicoherent] [G.IsQuasicoherent]
 `Stacks.FibreProductAffineChart.Chart.specIso` form. -/
 noncomputable def boxSectionsIso :
     moduleSpecΓFunctor.obj ((Scheme.Modules.pullback ((c.specIso hl hr).inv ≫ c.ι)).obj
-        (externalTensorProduct a b F G)) ≅
+        (AlgebraicGeometry.externalTensorProduct a b F G)) ≅
       MonoidalCategory.tensorObj
         ((ModuleCat.extendScalars
           (chartInclLeft Γ(S, c.base) Γ(X, c.left) Γ(Y, c.right)).hom).obj
@@ -425,7 +425,7 @@ noncomputable def boxSectionsIso :
           (moduleSpecΓFunctor.obj ((Scheme.Modules.pullback c.fromSpecRight).obj G))) :=
   moduleSpecΓFunctor.mapIso
       ((Scheme.Modules.pullbackCongr (c.specIso_inv_ι_eq hl hr)).app
-        (externalTensorProduct a b F G)) ≪≫
+        (AlgebraicGeometry.externalTensorProduct a b F G)) ≪≫
     chartExternalTensorSectionsIso a b Γ(S, c.base) Γ(X, c.left) Γ(Y, c.right)
       c.fromSpecLeft c.fromSpecRight c.fromSpecBase
       (c.fromSpecLeft_comp_eq hl).symm (c.fromSpecRight_comp_eq hr).symm F G
@@ -441,7 +441,7 @@ ring `A ⊗_R B` of the chart. NOT the morphism half `(D, D') ↦ D ⊗ D'`, whi
 `Chart.boxHom_boxSectionOfTensor`"]
 noncomputable def boxSectionsEquiv :
     Γ((Scheme.Modules.pullback ((c.specIso hl hr).inv ≫ c.ι)).obj
-        (externalTensorProduct a b F G), ⊤)
+        (AlgebraicGeometry.externalTensorProduct a b F G), ⊤)
       ≃ₗ[Γ(X, c.left) ⊗[Γ(S, c.base)] Γ(Y, c.right)]
       (Γ((Scheme.Modules.pullback c.fromSpecLeft).obj F, ⊤) ⊗[Γ(S, c.base)]
         Γ((Scheme.Modules.pullback c.fromSpecRight).obj G, ⊤)) :=
@@ -464,16 +464,17 @@ noncomputable def boxSectionsEquiv :
 identified with the differential operators of order at most `k` relative to
 `Γ(Y, V) ⟶ Γ(X, U) ⊗_{Γ(S, W)} Γ(Y, V)` on `Γ(Spec Γ(X, U), F) ⊗_{Γ(S, W)} Γ(Spec Γ(Y, V), G)`. -/
 noncomputable def boxDiffOpTensorEquiv (F' : X.Modules) [F'.IsQuasicoherent] (k : ℕ) :
-    {E : DiffOp.RawOp (externalTensorProduct a b F G) (externalTensorProduct a b F' G)
+    {E : DiffOp.RawOp (AlgebraicGeometry.externalTensorProduct a b F G) (AlgebraicGeometry.externalTensorProduct a b F' G)
         c.ι.opensRange //
-      DiffOp.IsDiffOpOfOrder (pullback.snd a b).relativeStructureSheafMap k E} ≃
+      DiffOp.IsDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.snd a b)) k E} ≃
       {D : (Γ((Scheme.Modules.pullback c.fromSpecLeft).obj F, ⊤) ⊗[Γ(S, c.base)]
             Γ((Scheme.Modules.pullback c.fromSpecRight).obj G, ⊤)) →ₗ[Γ(Y, c.right)]
           (Γ((Scheme.Modules.pullback c.fromSpecLeft).obj F', ⊤) ⊗[Γ(S, c.base)]
             Γ((Scheme.Modules.pullback c.fromSpecRight).obj G, ⊤)) //
-        D.IsDifferentialOperatorOfOrderLE (Γ(X, c.left) ⊗[Γ(S, c.base)] Γ(Y, c.right)) k} :=
-  (c.boxDiffOpEquiv hl hr (externalTensorProduct a b F G)
-      (externalTensorProduct a b F' G) k).trans
+        Stacks.LinearMap.IsDifferentialOperatorOfOrderLE
+          (Γ(X, c.left) ⊗[Γ(S, c.base)] Γ(Y, c.right)) k D} :=
+  (c.boxDiffOpEquiv hl hr (AlgebraicGeometry.externalTensorProduct a b F G)
+      (AlgebraicGeometry.externalTensorProduct a b F' G) k).trans
     (Stacks.DifferentialOperator.orderEquivConj (c.boxSectionsEquiv hl hr F G)
       (c.boxSectionsEquiv hl hr F' G) k)
 
@@ -491,10 +492,10 @@ constructed: the chart-wise operators are not glued, and the characterisation is
 on the sections of `F ⊠ G` attached to a pair of local sections of `F` and of `G`"]
 theorem existsUnique_boxDiffOp (F' : X.Modules) [F'.IsQuasicoherent] (k : ℕ)
     (D : DiffOp.GlobalOp F F')
-    (hD : DiffOp.IsGlobalDiffOpOfOrder a.relativeStructureSheafMap k D) :
-    ∃! E : {E : DiffOp.RawOp (externalTensorProduct a b F G) (externalTensorProduct a b F' G)
+    (hD : DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap a) k D) :
+    ∃! E : {E : DiffOp.RawOp (AlgebraicGeometry.externalTensorProduct a b F G) (AlgebraicGeometry.externalTensorProduct a b F' G)
           c.ι.opensRange //
-        DiffOp.IsDiffOpOfOrder (pullback.snd a b).relativeStructureSheafMap k E},
+        DiffOp.IsDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.snd a b)) k E},
       ∀ (s : Γ((Scheme.Modules.pullback c.fromSpecLeft).obj F, ⊤))
         (t : Γ((Scheme.Modules.pullback c.fromSpecRight).obj G, ⊤)),
         (c.boxDiffOpTensorEquiv hl hr F G F' k E).val (s ⊗ₜ[Γ(S, c.base)] t) =

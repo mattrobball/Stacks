@@ -89,15 +89,17 @@ compatibility of a morphism of algebras with the two structure-algebra maps is
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-! ### Restriction of sheaves of commutative rings to the Zariski site of a chart -/
@@ -126,7 +128,7 @@ with the forgetful functor to sheaves of rings. -/
 def chartSchemeStructureSheafHom (V : SmallEtale B S hS X.obj) :
     (chartScheme V).sheaf ⟶
       (chartSchemeCommRingRestriction B S hS X V).obj (structureSheaf B S hS X.obj X.property) :=
-  ⟨(Scheme.restrictFunctorΓ (X := chartScheme V)).inv⟩
+  ⟨(AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme V)).inv⟩
 
 /-! ### The chart restriction of an algebra sheaf -/
 
@@ -167,7 +169,7 @@ regular function on that open to the étale chart it cuts out, then push it into
 theorem chartSchemeAlgebra_hom_app (A : AlgebraSheaf.{u, u} B S hS X.obj X.property)
     (V : SmallEtale B S hS X.obj) (O : (chartScheme V).Opens) :
     (chartSchemeAlgebra B S hS X A V).hom.hom.app (op O) =
-      (Scheme.restrictFunctorΓ (X := chartScheme V)).inv.app (op O) ≫
+      (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme V)).inv.app (op O) ≫
         A.hom.hom.app (op ((openChartFunctor B S hS X.obj V).obj O)) :=
   rfl
 
@@ -280,3 +282,4 @@ theorem chartSchemeQuasicoherentAlgebraFunctor_comp_inclusion (V : SmallEtale B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -29,9 +29,10 @@ of the base-change list for being quasi-finite.
 * [Stacks Project, Tag 02WF](https://stacks.math.columbia.edu/tag/02WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -47,3 +48,4 @@ public instance quasiFinite_isStableUnderBaseChange :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

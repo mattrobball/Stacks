@@ -25,13 +25,15 @@ free quotient, which is flat.
 * [Stacks Project, Tag 05P2](https://stacks.math.columbia.edu/tag/05P2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- A short exact sequence of `ùí™_Y`-modules whose final term is finite locally free pulls back
 along an *arbitrary* morphism of schemes to a short exact sequence. -/
@@ -45,3 +47,4 @@ theorem shortExact_map_pullback_of_finiteLocallyFree {X Y : Scheme.{u}} (f : X ‚
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

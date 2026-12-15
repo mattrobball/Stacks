@@ -26,15 +26,17 @@ Artin's functor `F` is effective (Stacks 0GI8).
 * [Stacks Project, Tag 08BG](https://stacks.math.columbia.edu/tag/08BG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (c : ContractionSituation B S hS)
 
 attribute [local instance] Space.isAffine_toScheme_baseObject
@@ -44,9 +46,9 @@ towers of closed subspaces of the thickenings of algebraic spaces algebraize
 (`AlgebraicGeometry.Space.ClosedSubspaceTowerAlgebraizes`), then every formal object of Artin's
 functor `F` is effective. -/
 theorem hasEffectiveFormalObjects_of_closedSubspaceTowerAlgebraizes
-    (hclosed : ∀ (R : Type u) [CommRing R] [IsNoetherianRing R] (hR : B.Contains (Spec (.of R)))
-      (J : Ideal Γ((BigFppfOver.toScheme B (Spec (.of R)) hR).obj (Space.baseObject R B hR), ⊤))
-      (W' : AlgebraicSpaces B (Spec (.of R)) hR) (f' : W' ⟶ schemeSpace (Space.baseObject R B hR)),
+    (hclosed : ∀ (R : Type u) [CommRing R] [IsNoetherianRing R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+      (J : Ideal Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).obj (Space.baseObject R B hR), ⊤))
+      (W' : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of R)) hR) (f' : W' ⟶ schemeSpace (Space.baseObject R B hR)),
         Space.ClosedSubspaceTowerAlgebraizes (Space.baseObject R B hR) J f')
     (hX' : Space.IsSeparated B S hS (terminal.from c.X')) :
     LocallyNoetherianOver.HasEffectiveFormalObjects B S hS (contractionFunctor c) :=
@@ -57,3 +59,4 @@ theorem hasEffectiveFormalObjects_of_closedSubspaceTowerAlgebraizes
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

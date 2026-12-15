@@ -55,6 +55,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -67,8 +68,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct
 
 universe u
 
@@ -149,7 +150,7 @@ end AffineOverAffineCrystallineThickening
 
 open AffineOverAffineCrystallineThickening
 
-variable {F} (hF : F.IsQuasicoherentOnSite)
+variable {F} (hF : (SheafOfModules.IsQuasicoherentOnSite F))
 include hF
 
 /-- The base change of sections along `p₀` over an affine-over-affine object, for a crystal in
@@ -340,3 +341,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

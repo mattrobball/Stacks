@@ -60,7 +60,7 @@ private theorem traceProj_pull_snd_mul_pull_fst_mul_pull_snd (hK : W.KunnethTrac
     {X Y : (SmoothProjectiveScheme k).FullSubcategory} {d e : ℕ}
     (hX : IsNonemptyEquidimensional X d) (hY : IsNonemptyEquidimensional Y e)
     {p i : ℤ} {a : W.H X} {b c : W.H Y} (ha : a ∈ W.grade X p) (hc : c ∈ W.grade Y i) :
-    W.traceProj (prod X Y) (d + e) (isNonemptyEquidimensional_prod hX hY)
+    W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e) (isNonemptyEquidimensional_prod hX hY)
         (W.pull (snd X Y) c * (W.pull (fst X Y) a * W.pull (snd X Y) b)) =
       ((i * p).negOnePow : ℤ) * (W.traceProj X d hX a * W.traceProj Y e hY (c * b)) := by
   rw [← mul_assoc, W.graded_comm _ i p _ _ (W.pull_grade _ i _ hc) (W.pull_grade _ p _ ha),
@@ -77,7 +77,7 @@ theorem pushforward_snd_cupTw_pullTw (hA : W.PerfectPairing) (hK : W.KunnethTrac
     (a : W.Tw X (2 * d) d) (b : W.Tw Y q t) :
     W.pushforward hA (snd X Y) (isNonemptyEquidimensional_prod hX hY) hY (2 * d + q) (d + t) q t
         (by push_cast; ring) (by push_cast; ring)
-        (W.cupTw (prod X Y) (2 * d) q _ rfl d t _ rfl (W.pullTw (fst X Y) _ _ a)
+        (W.cupTw (WeilCohomology.SmoothProjectiveScheme.prod X Y) (2 * d) q _ rfl d t _ rfl (W.pullTw (fst X Y) _ _ a)
           (W.pullTw (snd X Y) _ _ b)) =
       W.trace X d hX a • b := by
   refine eq_of_pairingTw_eq hA hY (2 * e - q) q (by omega) (e - t) t (by omega) fun c ↦ ?_
@@ -101,7 +101,7 @@ theorem pushforward_snd_cupTw_pullTw_eq_zero (hA : W.PerfectPairing) (hK : W.Kun
     (hp : p ≠ 2 * d) (a : W.Tw X p s) (b : W.Tw Y q t) :
     W.pushforward hA (snd X Y) (isNonemptyEquidimensional_prod hX hY) hY (p + q) (s + t)
         (p + q - 2 * d) (s + t - d) (by push_cast; ring) (by push_cast; ring)
-        (W.cupTw (prod X Y) p q _ rfl s t _ rfl (W.pullTw (fst X Y) _ _ a)
+        (W.cupTw (WeilCohomology.SmoothProjectiveScheme.prod X Y) p q _ rfl s t _ rfl (W.pullTw (fst X Y) _ _ a)
           (W.pullTw (snd X Y) _ _ b)) = 0 := by
   refine eq_of_pairingTw_eq hA hY (2 * e - (p + q - 2 * d)) (p + q - 2 * d) (by omega)
     (e - (s + t - d)) (s + t - d) (by omega) fun c ↦ ?_
@@ -136,13 +136,13 @@ theorem pushforward_snd_externalProduct (hA : W.PerfectPairing) (hK : W.KunnethT
     (∀ (q t : ℤ) (a : W.Tw X (2 * d) d) (b : W.Tw Y q t),
       W.pushforward hA (snd X Y) (isNonemptyEquidimensional_prod hX hY) hY (2 * d + q) (d + t)
           q t (by push_cast; ring) (by push_cast; ring)
-          (W.cupTw (prod X Y) (2 * d) q _ rfl d t _ rfl (W.pullTw (fst X Y) _ _ a)
+          (W.cupTw (WeilCohomology.SmoothProjectiveScheme.prod X Y) (2 * d) q _ rfl d t _ rfl (W.pullTw (fst X Y) _ _ a)
             (W.pullTw (snd X Y) _ _ b)) =
         W.trace X d hX a • b) ∧
     ∀ (p q s t : ℤ), p ≠ 2 * d → ∀ (a : W.Tw X p s) (b : W.Tw Y q t),
       W.pushforward hA (snd X Y) (isNonemptyEquidimensional_prod hX hY) hY (p + q) (s + t)
           (p + q - 2 * d) (s + t - d) (by push_cast; ring) (by push_cast; ring)
-          (W.cupTw (prod X Y) p q _ rfl s t _ rfl (W.pullTw (fst X Y) _ _ a)
+          (W.cupTw (WeilCohomology.SmoothProjectiveScheme.prod X Y) p q _ rfl s t _ rfl (W.pullTw (fst X Y) _ _ a)
             (W.pullTw (snd X Y) _ _ b)) = 0 :=
   ⟨pushforward_snd_cupTw_pullTw hA hK hX hY,
     fun p q s t hp ↦ pushforward_snd_cupTw_pullTw_eq_zero hA hK hX hY p q s t hp⟩

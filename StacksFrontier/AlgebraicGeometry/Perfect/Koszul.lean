@@ -27,6 +27,7 @@ complexes on the coordinatewise powers of `f` form an inverse system.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace Koszul
@@ -124,3 +125,4 @@ noncomputable def koszulIdealComplexSystem {r : ℕ} (f : Fin r → A) :
       transition_f _ _ := rfl }
 
 end Koszul
+end Stacks

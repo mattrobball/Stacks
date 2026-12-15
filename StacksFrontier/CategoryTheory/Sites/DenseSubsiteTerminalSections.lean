@@ -23,6 +23,7 @@ global sections of a sheaf can be computed on a dense subsite.
   `ℱ(T)` to the sections of `G.op ⋙ ℱ` is bijective.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite Limits
@@ -30,6 +31,7 @@ open CategoryTheory Opposite Limits
 universe w v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Functor.IsCoverDense
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.IsCoverDense
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] (G : C ⥤ D)
   (K : GrothendieckTopology D) [G.IsCoverDense K] [G.IsLocallyFull K]
@@ -55,7 +57,7 @@ Restriction along the unique maps `G(Y) ⟶ T` is a bijection from the sections 
 to the sections of `G.op ⋙ ℱ`. -/
 theorem bijective_terminalSectionsRestrict :
     Function.Bijective (terminalSectionsRestrict G K ℱ hT) := by
-  refine ⟨fun x y h => IsCoverDense.ext G ℱ T fun Y f => ?_, fun s => ?_⟩
+  refine ⟨fun x y h => Functor.IsCoverDense.ext G ℱ T fun Y f => ?_, fun s => ?_⟩
   · rw [hT.hom_ext f (hT.from (G.obj Y))]
     exact congrFun (congrArg Subtype.val h) (op Y)
   · let α : G.op ⋙ (Functor.const Dᵒᵖ).obj PUnit.{w + 1} ⟶ G.op ⋙ ℱ.obj :=
@@ -63,8 +65,8 @@ theorem bijective_terminalSectionsRestrict :
         naturality := fun {Y Y'} g => by
           ext
           exact (s.property g).symm }
-    refine ⟨Types.appHom α T PUnit.unit, Subtype.ext (funext fun Y => ?_)⟩
-    exact Types.appHom_restrict α (hT.from (G.obj Y.unop)).op PUnit.unit
+    refine ⟨Functor.IsCoverDense.Types.appHom α T PUnit.unit, Subtype.ext (funext fun Y => ?_)⟩
+    exact Functor.IsCoverDense.Types.appHom_restrict α (hT.from (G.obj Y.unop)).op PUnit.unit
 
 /-- `CategoryTheory.Functor.IsCoverDense.terminalSectionsRestrict` as an equivalence. -/
 def terminalSectionsEquiv : ℱ.obj.obj (op T) ≃ (G.op ⋙ ℱ.obj).sections :=
@@ -73,3 +75,4 @@ def terminalSectionsEquiv : ℱ.obj.obj (op T) ≃ (G.op ⋙ ℱ.obj).sections :
 end CategoryTheory.Functor.IsCoverDense
 
 end
+end Stacks

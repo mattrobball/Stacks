@@ -29,17 +29,19 @@ combination of the monomials `fⁱ g²ᵏ⁻ⁱ / (fg)ᵏ`, each of which lies i
 * [Stacks Project, Tag 0AGS](https://stacks.math.columbia.edu/tag/0AGS)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace HomogeneousLocalization
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace _root_.HomogeneousLocalization
 
 universe u
 
 namespace AlgebraicGeometry.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Proj
 
 variable {σ : Type*} {A : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
   (𝒜 : ℕ → σ) [GradedRing 𝒜] {f g : A} (hf : f ∈ 𝒜 1) (hg : g ∈ 𝒜 1)
@@ -118,21 +120,21 @@ include hf hg in
 /-- **The sections of `𝒪_{Proj A}` over `D₊(f) ∩ D₊(g)` are sums of sections over `D₊(f)` and
 over `D₊(g)`**, when every homogeneous element of positive degree lies in `(f, g)`. -/
 theorem exists_sections_eq_add (hspan : ∀ n, 0 < n → ∀ a ∈ 𝒜 n, a ∈ Ideal.span {f, g})
-    (W : (Proj 𝒜).Opens) (hW : basicOpen 𝒜 (f * g) = W) (h₁ : W ≤ basicOpen 𝒜 f)
-    (h₂ : W ≤ basicOpen 𝒜 g) (s : Γ(Proj 𝒜, W)) :
-    ∃ (t₁ : Γ(Proj 𝒜, basicOpen 𝒜 f)) (t₂ : Γ(Proj 𝒜, basicOpen 𝒜 g)),
-      s = (Proj 𝒜).presheaf.map (homOfLE h₁).op t₁ + (Proj 𝒜).presheaf.map (homOfLE h₂).op t₂ := by
+    (W : (AlgebraicGeometry.Proj 𝒜).Opens) (hW : AlgebraicGeometry.Proj.basicOpen 𝒜 (f * g) = W) (h₁ : W ≤ AlgebraicGeometry.Proj.basicOpen 𝒜 f)
+    (h₂ : W ≤ AlgebraicGeometry.Proj.basicOpen 𝒜 g) (s : Γ(AlgebraicGeometry.Proj 𝒜, W)) :
+    ∃ (t₁ : Γ(AlgebraicGeometry.Proj 𝒜, AlgebraicGeometry.Proj.basicOpen 𝒜 f)) (t₂ : Γ(AlgebraicGeometry.Proj 𝒜, AlgebraicGeometry.Proj.basicOpen 𝒜 g)),
+      s = (AlgebraicGeometry.Proj 𝒜).presheaf.map (homOfLE h₁).op t₁ + (AlgebraicGeometry.Proj 𝒜).presheaf.map (homOfLE h₂).op t₂ := by
   subst hW
-  have hiso : IsIso (awayToSection 𝒜 (f * g)) :=
-    (basicOpenIsoAway 𝒜 (f * g) (SetLike.mul_mem_graded hf hg) (by norm_num)).isIso_hom
-  obtain ⟨w, rfl⟩ : ∃ w, (awayToSection 𝒜 (f * g)).hom w = s :=
-    (ConcreteCategory.bijective_of_isIso (awayToSection 𝒜 (f * g))).2 s
+  have hiso : IsIso (AlgebraicGeometry.Proj.awayToSection 𝒜 (f * g)) :=
+    (AlgebraicGeometry.Proj.basicOpenIsoAway 𝒜 (f * g) (SetLike.mul_mem_graded hf hg) (by norm_num)).isIso_hom
+  obtain ⟨w, rfl⟩ : ∃ w, (AlgebraicGeometry.Proj.awayToSection 𝒜 (f * g)).hom w = s :=
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Proj.awayToSection 𝒜 (f * g))).2 s
   obtain ⟨⟨z₁, z₂⟩, rfl⟩ := surjective_awayMapAdd 𝒜 hf hg hspan w
-  refine ⟨(awayToSection 𝒜 f).hom z₁, (awayToSection 𝒜 g).hom z₂, ?_⟩
+  refine ⟨(AlgebraicGeometry.Proj.awayToSection 𝒜 f).hom z₁, (AlgebraicGeometry.Proj.awayToSection 𝒜 g).hom z₂, ?_⟩
   have e₁ := congrArg (fun φ : CommRingCat.of (Away 𝒜 f) ⟶ _ => φ.hom z₁)
-    (awayMap_awayToSection 𝒜 hg (rfl : f * g = f * g))
+    (AlgebraicGeometry.Proj.awayMap_awayToSection 𝒜 hg (rfl : f * g = f * g))
   have e₂ := congrArg (fun φ : CommRingCat.of (Away 𝒜 g) ⟶ _ => φ.hom z₂)
-    (awayMap_awayToSection 𝒜 hf (mul_comm f g : f * g = g * f))
+    (AlgebraicGeometry.Proj.awayMap_awayToSection 𝒜 hf (mul_comm f g : f * g = g * f))
   simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply,
     CommRingCat.hom_ofHom] at e₁ e₂
   simp only [awayMapAdd, AddMonoidHom.coprod_apply, RingHom.toAddMonoidHom_eq_coe,
@@ -142,10 +144,11 @@ theorem exists_sections_eq_add (hspan : ∀ n, 0 < n → ∀ a ∈ 𝒜 n, a ∈
 end AlgebraicGeometry.Proj
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section MayerVietoris
 
-variable {X : Scheme.{u}} [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) Ab.{u})]
+variable {X : AlgebraicGeometry.Scheme.{u}} [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) Ab.{u})]
 
 /-- If every section of `𝒪_X` over `U ∩ V` is a sum of a section over `U` and one over `V`, the
 difference map `H⁰(U) ⊕ H⁰(V) → H⁰(U ∩ V)` of the Mayer–Vietoris sequence is surjective. -/
@@ -266,11 +269,11 @@ theorem subsingleton_cohomologyPresheaf_one_sup_of_injective {U V : X.Opens}
 every section of `𝒪_X` over `U ∩ V` is a sum of a section over `U` and a section over `V`, then
 `H¹(U ∪ V, 𝒪_X) = 0`. -/
 theorem subsingleton_cohomologyPresheaf_one_sup_of_isAffineOpen
-    {U V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
+    {U V : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
     (hsurj : ∀ s : Γ(X, U ⊓ V), ∃ (a : Γ(X, U)) (b : Γ(X, V)),
       s = X.presheaf.map (homOfLE inf_le_left).op a + X.presheaf.map (homOfLE inf_le_right).op b) :
     Subsingleton (((structureAbelianSheaf X).cohomologyPresheaf.{u} 1).obj (op (U ⊔ V))) := by
-  have hvan : ∀ W : X.Opens, IsAffineOpen W →
+  have hvan : ∀ W : X.Opens, AlgebraicGeometry.IsAffineOpen W →
       Subsingleton (((structureAbelianSheaf X).cohomologyPresheaf.{u} 1).obj (op W)) :=
     fun W hW => AddCommGrpCat.subsingleton_of_isZero
       ((Stacks.Cohomology.AffineCover.isZero_hgroup_iff_isZero_cohomologyPresheaf W _ 1).1
@@ -282,6 +285,7 @@ theorem subsingleton_cohomologyPresheaf_one_sup_of_isAffineOpen
 end MayerVietoris
 
 namespace Proj
+open scoped _root_.AlgebraicGeometry.Proj
 
 variable {σ : Type*} {A : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
   (𝒜 : ℕ → σ) [GradedRing 𝒜] {f g : A} (hf : f ∈ 𝒜 1) (hg : g ∈ 𝒜 1)
@@ -290,16 +294,16 @@ variable {σ : Type*} {A : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass
 `(f, g)`. -/
 theorem basicOpen_sup_basicOpen_eq_top
     (hspan : ∀ n, 0 < n → ∀ a ∈ 𝒜 n, a ∈ Ideal.span {f, g}) :
-    basicOpen 𝒜 f ⊔ basicOpen 𝒜 g = ⊤ := by
-  rw [← iSup_basicOpen_eq_top 𝒜 ![f, g] (by
+    AlgebraicGeometry.Proj.basicOpen 𝒜 f ⊔ AlgebraicGeometry.Proj.basicOpen 𝒜 g = ⊤ := by
+  rw [← AlgebraicGeometry.Proj.iSup_basicOpen_eq_top 𝒜 ![f, g] (by
     rw [HomogeneousIdeal.irrelevant_eq_span, Ideal.span_le]
     intro z hz
     obtain ⟨n, hn, hzn⟩ := Set.mem_iUnion₂.mp hz
     rw [Matrix.range_cons_cons_empty]
     exact hspan n hn z hzn)]
   apply le_antisymm
-  · exact sup_le (le_iSup (fun i => basicOpen 𝒜 (![f, g] i)) 0)
-      (le_iSup (fun i => basicOpen 𝒜 (![f, g] i)) 1)
+  · exact sup_le (le_iSup (fun i => AlgebraicGeometry.Proj.basicOpen 𝒜 (![f, g] i)) 0)
+      (le_iSup (fun i => AlgebraicGeometry.Proj.basicOpen 𝒜 (![f, g] i)) 1)
   · refine iSup_le fun i => ?_
     fin_cases i
     exacts [le_sup_left, le_sup_right]
@@ -308,19 +312,19 @@ include hf hg in
 /-- **`H¹(Proj A, 𝒪) = 0`** for an `ℕ`-graded ring `A` all of whose homogeneous elements of
 positive degree lie in the ideal generated by two elements `f, g` of degree one. -/
 theorem subsingleton_cohomologyPresheaf_one_top
-    [HasExt.{u} (Sheaf (Opens.grothendieckTopology (Proj 𝒜)) Ab.{u})]
+    [HasExt.{u} (Sheaf (Opens.grothendieckTopology (AlgebraicGeometry.Proj 𝒜)) Ab.{u})]
     (hspan : ∀ n, 0 < n → ∀ a ∈ 𝒜 n, a ∈ Ideal.span {f, g}) :
-    Subsingleton (((structureAbelianSheaf (Proj 𝒜)).cohomologyPresheaf.{u} 1).obj
-      (op (⊤ : (Proj 𝒜).Opens))) := by
+    Subsingleton (((structureAbelianSheaf (AlgebraicGeometry.Proj 𝒜)).cohomologyPresheaf.{u} 1).obj
+      (op (⊤ : (AlgebraicGeometry.Proj 𝒜).Opens))) := by
   rw [← basicOpen_sup_basicOpen_eq_top 𝒜 hspan]
   exact subsingleton_cohomologyPresheaf_one_sup_of_isAffineOpen
-    (isAffineOpen_basicOpen 𝒜 f hf one_pos) (isAffineOpen_basicOpen 𝒜 g hg one_pos)
-    (exists_sections_eq_add 𝒜 hf hg hspan _ (basicOpen_mul 𝒜 f g) inf_le_left inf_le_right)
+    (AlgebraicGeometry.Proj.isAffineOpen_basicOpen 𝒜 f hf one_pos) (AlgebraicGeometry.Proj.isAffineOpen_basicOpen 𝒜 g hg one_pos)
+    (exists_sections_eq_add 𝒜 hf hg hspan _ (AlgebraicGeometry.Proj.basicOpen_mul 𝒜 f g) inf_le_left inf_le_right)
 
 end Proj
 
 /-- Abelian sheaves on the opens of a scheme have `Ext` groups, as there are enough injectives. -/
-private theorem hasExt_sheaf_opens_ab (X : Scheme.{u}) :
+private theorem hasExt_sheaf_opens_ab (X : AlgebraicGeometry.Scheme.{u}) :
     HasExt.{u} (Sheaf (Opens.grothendieckTopology X) Ab.{u}) :=
   haveI : EnoughInjectives (Sheaf (Opens.grothendieckTopology X) Ab.{u}) :=
     IsGrothendieckAbelian.enoughInjectives
@@ -331,7 +335,7 @@ quasi-coherent ideal sheaf on a scheme `X` and `V` an affine open of `X` on whic
 by two sections `x, y`. Then the part `b⁻¹(V)` of the blowup lying over `V` has
 `H¹(b⁻¹(V), 𝒪) = 0`: it is the `Proj` of the Rees algebra of `I(V)`, which is generated in degree
 one by `x` and `y`. -/
-theorem subsingleton_cohomologyPresheaf_one_preimage_blowUp {X : Scheme.{u}}
+theorem subsingleton_cohomologyPresheaf_one_preimage_blowUp {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (V : X.affineOpens) (x y : Γ(X, V.val))
     (hxy : I.ideal V = Ideal.span {x, y})
     [HasExt.{u} (Sheaf (Opens.grothendieckTopology (blowUp I)) Ab.{u})] :
@@ -341,14 +345,14 @@ theorem subsingleton_cohomologyPresheaf_one_preimage_blowUp {X : Scheme.{u}}
   have hpb := (reesSituation I).relativeProjChart_isPullback V
   have hrange : c ''ᵁ ⊤ = blowUpToBase I ⁻¹ᵁ V.val := by
     have : HasPullback (blowUpToBase I) V.val.ι := hpb.hasPullback
-    calc c ''ᵁ ⊤ = c.opensRange := Scheme.Hom.image_top_eq_opensRange c
+    calc c ''ᵁ ⊤ = c.opensRange := AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange c
       _ = (hpb.isoPullback.hom ≫ pullback.fst (blowUpToBase I) V.val.ι).opensRange := by
           simp only [hpb.isoPullback_hom_fst]
           rfl
       _ = (pullback.fst (blowUpToBase I) V.val.ι).opensRange :=
-          Scheme.Hom.opensRange_comp_of_isIso _ _
-      _ = blowUpToBase I ⁻¹ᵁ V.val.ι.opensRange := Scheme.Hom.opensRange_pullbackFst _ _
-      _ = blowUpToBase I ⁻¹ᵁ V.val := by rw [Scheme.Opens.opensRange_ι]
+          AlgebraicGeometry.Scheme.Hom.opensRange_comp_of_isIso _ _
+      _ = blowUpToBase I ⁻¹ᵁ V.val.ι.opensRange := AlgebraicGeometry.Scheme.Hom.opensRange_pullbackFst _ _
+      _ = blowUpToBase I ⁻¹ᵁ V.val := by rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι]
   have hx : x ∈ I.ideal V := hxy ▸ Ideal.subset_span (by simp)
   have hy : y ∈ I.ideal V := hxy ▸ Ideal.subset_span (by simp)
   let P := (reesSituation I).sectionRingGrading V.val
@@ -362,11 +366,11 @@ theorem subsingleton_cohomologyPresheaf_one_preimage_blowUp {X : Scheme.{u}}
         rintro z (rfl | rfl)
         exacts [Ideal.subset_span ⟨0, rfl⟩, Ideal.subset_span ⟨1, rfl⟩]) _ (fun j => ?_) b
     fin_cases j <;> exact Ideal.subset_span (by simp)
-  have := hasExt_sheaf_opens_ab (Proj P)
+  have := hasExt_sheaf_opens_ab (AlgebraicGeometry.Proj P)
   have h := Proj.subsingleton_cohomologyPresheaf_one_top P (reesDegreeOne I V ⟨x, hx⟩).property
     (reesDegreeOne I V ⟨y, hy⟩).property hspan
   rw [← hrange]
-  exact ((c.structureSheafCohomologyPresheafIso.{u} 1).app (op ⊤)).addCommGroupIsoToAddEquiv
+  exact (((AlgebraicGeometry.Scheme.Hom.structureSheafCohomologyPresheafIso.{u} c 1)).app (op ⊤)).addCommGroupIsoToAddEquiv
     |>.toEquiv.subsingleton
 
 /-- Restriction maps of a presheaf on a preorder between equal pairs of objects are injective
@@ -381,7 +385,7 @@ theorem injective_map_homOfLE_congr {T : Type*} [Preorder T] (F : Tᵒᵖ ⥤ Ad
 over `U`.** If `g : X' ⟶ X` is an isomorphism over `U`, the injectivity of the restriction
 `H¹(U, 𝒪_X) → H¹(V ∩ U, 𝒪_X)` gives that of `H¹(g⁻¹ U, 𝒪_{X'}) → H¹(g⁻¹ V ∩ g⁻¹ U, 𝒪_{X'})`. -/
 theorem injective_cohomologyPresheaf_one_map_preimage_of_isIso_morphismRestrict
-    {X X' : Scheme.{u}} [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) Ab.{u})]
+    {X X' : AlgebraicGeometry.Scheme.{u}} [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) Ab.{u})]
     [HasExt.{u} (Sheaf (Opens.grothendieckTopology X') Ab.{u})]
     (g : X' ⟶ X) (U V : X.Opens) [IsIso (g ∣_ U)]
     (hinjX : Function.Injective (((structureAbelianSheaf X).cohomologyPresheaf.{u} 1).map
@@ -392,13 +396,13 @@ theorem injective_cohomologyPresheaf_one_map_preimage_of_isIso_morphismRestrict
   let P' := (structureAbelianSheaf X').cohomologyPresheaf.{u} 1
   let h : U.toScheme ⟶ X' := inv (g ∣_ U) ≫ (g ⁻¹ᵁ U).ι
   have := hasExt_sheaf_opens_ab U.toScheme
-  let α := (U.ι.structureSheafCohomologyPresheafIso.{u} 1) ≪≫
-    (h.structureSheafCohomologyPresheafIso.{u} 1).symm
+  let α := ((AlgebraicGeometry.Scheme.Hom.structureSheafCohomologyPresheafIso.{u} U.ι 1)) ≪≫
+    ((AlgebraicGeometry.Scheme.Hom.structureSheafCohomologyPresheafIso.{u} h 1)).symm
   have hle : U.ι ⁻¹ᵁ V ≤ ⊤ := le_top
   have e₁ : U.ι ''ᵁ (U.ι ⁻¹ᵁ V) = V ⊓ U := by
-    rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι, inf_comm]
+    rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι, inf_comm]
   have e₂ : U.ι ''ᵁ ⊤ = U := by
-    rw [Scheme.Hom.image_top_eq_opensRange, Scheme.Opens.opensRange_ι]
+    rw [AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
   have hinjU : Function.Injective (P.map (U.ι.opensFunctor.map (homOfLE hle)).op) :=
     (injective_map_homOfLE_congr P e₁ e₂ (U.ι.image_mono hle) inf_le_right).2 hinjX
   have hinjU' : Function.Injective (P'.map (h.opensFunctor.map (homOfLE hle)).op) := by
@@ -411,17 +415,17 @@ theorem injective_cohomologyPresheaf_one_map_preimage_of_isIso_morphismRestrict
     exact ((ConcreteCategory.bijective_of_isIso (α.hom.app (op (U.ι ⁻¹ᵁ V)))).1.comp
       hinjU).comp (ConcreteCategory.bijective_of_isIso (α.inv.app (op ⊤))).1
   have f₁ : h ''ᵁ (U.ι ⁻¹ᵁ V) = g ⁻¹ᵁ V ⊓ g ⁻¹ᵁ U := by
-    rw [image_inv_morphismRestrict_ι, Scheme.Hom.image_preimage_eq_opensRange_inf,
-      Scheme.Opens.opensRange_ι, Scheme.Hom.preimage_inf, inf_comm]
+    rw [image_inv_morphismRestrict_ι, AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf,
+      AlgebraicGeometry.Scheme.Opens.opensRange_ι, AlgebraicGeometry.Scheme.Hom.preimage_inf, inf_comm]
   have f₂ : h ''ᵁ ⊤ = g ⁻¹ᵁ U := by
-    rw [image_inv_morphismRestrict_ι, Scheme.Hom.image_top_eq_opensRange,
-      Scheme.Opens.opensRange_ι]
+    rw [image_inv_morphismRestrict_ι, AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange,
+      AlgebraicGeometry.Scheme.Opens.opensRange_ι]
   exact (injective_map_homOfLE_congr P' f₁ f₂ (h.image_mono hle) inf_le_right).1 hinjU'
 
 /-- **Splitting of sections passes up along a morphism which is an isomorphism over `U`.** If
 `g : X' ⟶ X` is an isomorphism over `U` and every section of `𝒪_X` over `V ∩ U` is a sum of a
 section over `V` and one over `U`, the same holds on `X'` for `g⁻¹ V` and `g⁻¹ U`. -/
-theorem exists_sections_preimage_eq_add_of_isIso_morphismRestrict {X X' : Scheme.{u}}
+theorem exists_sections_preimage_eq_add_of_isIso_morphismRestrict {X X' : AlgebraicGeometry.Scheme.{u}}
     (g : X' ⟶ X) (U V : X.Opens) [IsIso (g ∣_ U)]
     (hsec : ∀ s : Γ(X, V ⊓ U), ∃ (a : Γ(X, V)) (b : Γ(X, U)),
       s = X.presheaf.map (homOfLE inf_le_left).op a + X.presheaf.map (homOfLE inf_le_right).op b)
@@ -437,7 +441,7 @@ theorem exists_sections_preimage_eq_add_of_isIso_morphismRestrict {X X' : Scheme
   have nat : ∀ {T : X.Opens} (i : V ⊓ U ⟶ T) (c : Γ(X, T)),
       g.app (V ⊓ U) (X.presheaf.map i.op c) =
         X'.presheaf.map ((Opens.map g.base).map i).op (g.app T c) := fun i c => by
-    rw [← ConcreteCategory.comp_apply, Scheme.Hom.naturality]
+    rw [← ConcreteCategory.comp_apply, AlgebraicGeometry.Scheme.Hom.naturality]
     rfl
   have key : X'.presheaf.map (eqToHom hpre).op s =
       X'.presheaf.map (eqToHom hpre).op (X'.presheaf.map (homOfLE inf_le_left).op (g.app V a) +
@@ -455,7 +459,7 @@ Let `g : X' ⟶ X` be an isomorphism over an open `U`, and `V` an open with `V �
 On `X` the Mayer–Vietoris sequence for `X = V ∪ U` makes `Γ(V) ⊕ Γ(U) → Γ(V ∩ U)` surjective and
 `H¹(U) → H¹(V ∩ U)` injective; `g` carries both statements to `g⁻¹ V` and `g⁻¹ U`, and the
 Mayer–Vietoris sequence for `X' = g⁻¹ V ∪ g⁻¹ U` then forces `H¹(X') = 0`. -/
-theorem subsingleton_cohomologyPresheaf_one_top_of_isIso_morphismRestrict {X X' : Scheme.{u}}
+theorem subsingleton_cohomologyPresheaf_one_top_of_isIso_morphismRestrict {X X' : AlgebraicGeometry.Scheme.{u}}
     [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) Ab.{u})]
     [HasExt.{u} (Sheaf (Opens.grothendieckTopology X') Ab.{u})]
     (g : X' ⟶ X) (U V : X.Opens) (hUV : V ⊔ U = ⊤) [IsIso (g ∣_ U)]
@@ -469,7 +473,7 @@ theorem subsingleton_cohomologyPresheaf_one_top_of_isIso_morphismRestrict {X X' 
       (op (V ⊔ U))) := by
     rwa [hUV]
   have htop : g ⁻¹ᵁ V ⊔ g ⁻¹ᵁ U = ⊤ := by
-    rw [← Scheme.Hom.preimage_sup, hUV, Scheme.Hom.preimage_top]
+    rw [← AlgebraicGeometry.Scheme.Hom.preimage_sup, hUV, AlgebraicGeometry.Scheme.Hom.preimage_top]
   rw [← htop]
   exact subsingleton_cohomologyPresheaf_one_sup_of_injective
     (exists_sections_preimage_eq_add_of_isIso_morphismRestrict g U V
@@ -509,14 +513,14 @@ out to two generators of the ideal of `w` over an affine neighbourhood `V`; the 
 `V` then has `H¹ = 0` (`subsingleton_cohomologyPresheaf_one_preimage_blowUp`), and the blowup is
 an isomorphism over `W ∖ {w}`, so
 `subsingleton_cohomologyPresheaf_one_top_of_isIso_morphismRestrict` applies. -/
-theorem isZeroFirstStructureSheafCohomology_blowUp_of_isRegularLocalRing {W : Scheme.{u}}
-    [IsLocallyNoetherian W] (w : W) (hw : IsClosed ({w} : Set W))
+theorem isZeroFirstStructureSheafCohomology_blowUp_of_isRegularLocalRing {W : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian W] (w : W) (hw : IsClosed ({w} : Set W))
     (hreg : IsRegularLocalRing (W.presheaf.stalk w))
     (hdim : ringKrullDim (W.presheaf.stalk w) = 2)
     (hW : IsZeroFirstStructureSheafCohomology W) :
     IsZeroFirstStructureSheafCohomology
-      (blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩)) := by
-  set M := Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W) with hM
+      (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩)) := by
+  set M := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W) with hM
   set R := W.presheaf.stalk w
   classical
   obtain ⟨x, y, hspan, hregxy⟩ := exists_span_pair_eq_maximalIdeal_isRegular R hdim
@@ -560,3 +564,4 @@ theorem isZeroFirstStructureSheafCohomology_blowUp_of_isRegularLocalRing {W : Sc
 end AlgebraicGeometry
 
 end
+end Stacks

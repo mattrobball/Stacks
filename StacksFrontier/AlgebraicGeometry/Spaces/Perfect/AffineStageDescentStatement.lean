@@ -19,13 +19,15 @@ They live in their own module.
 * [Stacks Project, Tag 07SQ](https://stacks.math.columbia.edu/tag/07SQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 07SQ.** In the situation of Stacks 084R, if the limit of the inverse system is an
 affine algebraic space then some stage beyond the distinguished one is an affine algebraic
@@ -53,8 +55,8 @@ cutoff — is implied by the bound on the index set and also covers an index of 
 singular cutoff whose transition morphisms are closed immersions or finite. The tag is carried by
 `DescentSituation.exists_isAffineSpace_system_obj_of_siteContainsBaseChangeLimits`, the statement
 under the convention of Section 70.2 (tag 07SD). -/
-def HasAffineStageDescentOfSmallIndex (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) : Prop :=
+def HasAffineStageDescentOfSmallIndex (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) : Prop :=
   ∀ {J : Type u} [Preorder J] [IsDirected J (· ≤ ·)] (E : DescentSituation B S hS hZ J),
     Cardinal.mk J < B.cutoff.ord.cof → IsAffineSpace B S hS E.limitCone.pt →
       ∃ j, E.base ≤ j ∧ IsAffineSpace B S hS (E.system.obj (Opposite.op j))
@@ -62,3 +64,4 @@ def HasAffineStageDescentOfSmallIndex (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -49,7 +49,7 @@ on which `C` is cut out by a nonzerodivisor (`C` is an effective Cartier divisor
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing TopologicalSpace
-open AlgebraicGeometry.Scheme.IdealSheafData AlgebraicGeometry.GenusOne
+open AlgebraicGeometry.Scheme.IdealSheafData _root_.Stacks.AlgebraicGeometry.GenusOne
 open Stacks.Divisors (IsEffectiveCartierDivisor negativeTwist)
 
 universe u
@@ -63,7 +63,7 @@ variable (k : Type u) [Field k] [IsAlgClosed k] [Uncountable k] (h3 : ringChar k
 /-- The ring `A = lim Γ(Cₙ, 𝒪)` of formal functions along the strict transform `C` of the
 central fibre. -/
 abbrev cubicFormalRing : Type u :=
-  (strictTransformCentralFibre k h3).formalNeighborhoodRing
+  (AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing (strictTransformCentralFibre k h3))
 
 /-- `A` is local. -/
 instance isLocalRing_cubicFormalRing : IsLocalRing (cubicFormalRing k h3) :=
@@ -92,49 +92,49 @@ theorem exists_point_conormal_iso :
     ∃ (p : Spec (.of k) ⟶ (strictTransformCentralFibre k h3).subscheme)
       (hp : p ≫ ((strictTransformCentralFibre k h3).subscheme ↘ Spec (.of k)) = 𝟙 _),
       IsEffectiveCartierDivisor (Scheme.IdealSheafData.vanishingIdeal
-        (⟨{GenusOne.point p}, GenusOne.isClosed_point _ p hp⟩ :
+        (⟨{point p}, isClosed_point _ p hp⟩ :
           Closeds (strictTransformCentralFibre k h3).subscheme) ^ 1) ∧
       Nonempty ((Scheme.Modules.pullback (strictTransformCentralFibre k h3).subschemeι).obj
           (negativeTwist (strictTransformCentralFibre k h3)) ≅
-        GenusOne.pointDivisorSheaf p hp 1) := by
+        pointDivisorSheaf p hp 1) := by
   obtain ⟨p, hp, -, ⟨ψ⟩⟩ := exists_section_conormal_iso k h3
   have := isCurve_fermatCurveToSpec k h3
-  have : IsCurve k ((strictTransformCentralFibre k h3).subscheme ↘ Spec (.of k)) :=
-    GenusOne.isCurve _ (finrank_structureSheafCohomology_zero_strictTransformCentralFibre k h3)
+  have : AlgebraicGeometry.IsCurve k ((strictTransformCentralFibre k h3).subscheme ↘ Spec (.of k)) :=
+    isCurve _ (finrank_structureSheafCohomology_zero_strictTransformCentralFibre k h3)
   have : Smooth ((strictTransformCentralFibre k h3).subscheme ↘ Spec (.of k)) :=
     SmoothOfRelativeDimension.smooth 1 ((strictTransformCentralFibre k h3).subscheme ↘ Spec (.of k))
   refine ⟨p, hp, ?_, ⟨ψ⟩⟩
   rw [pow_one]
-  have hcl : (⟨{GenusOne.point p}, GenusOne.isClosed_point _ p hp⟩ :
+  have hcl : (⟨{point p}, isClosed_point _ p hp⟩ :
       Closeds (strictTransformCentralFibre k h3).subscheme) =
-      Closeds.closure {GenusOne.point p} :=
-    Closeds.ext (GenusOne.isClosed_point _ p hp).closure_eq.symm
+      Closeds.closure {point p} :=
+    Closeds.ext (isClosed_point _ p hp).closure_eq.symm
   rw [hcl]
-  exact IsCurve.isEffectiveCartierDivisor_vanishingIdeal_closure_singleton k
-    ((strictTransformCentralFibre k h3).subscheme ↘ Spec (.of k)) (GenusOne.isClosed_point _ p hp)
+  exact AlgebraicGeometry.IsCurve.isEffectiveCartierDivisor_vanishingIdeal_closure_singleton k
+    ((strictTransformCentralFibre k h3).subscheme ↘ Spec (.of k)) (isClosed_point _ p hp)
 
 /-- **The maximal ideal of `A` is the first step of the filtration**: the compatible functions
 vanishing on `C`. -/
 theorem maximalIdeal_cubicFormalRing_eq :
     maximalIdeal (cubicFormalRing k h3) =
-      formalNeighborhoodFiltration (strictTransformCentralFibre k h3) 1 := by
+      AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration (strictTransformCentralFibre k h3) 1 := by
   obtain ⟨p, hp, _, ⟨ψ⟩⟩ := exists_point_conormal_iso k h3
   have h0 := finrank_structureSheafCohomology_zero_strictTransformCentralFibre k h3
   have hg := genus_strictTransformCentralFibre k h3
-  have hsurj := surjective_thickeningRestriction_of_isZero (strictTransformCentralFibre k h3)
-    (isZero_H1_conormalPow_of_genusOne h0 hg p hp
-      (fun n => (nonempty_pullback_negativeTwist_pow_iso _ _ ψ n).some))
-  have hA := isField_quotient_formalNeighborhoodFiltration_one_of_isField
+  have hsurj := AlgebraicGeometry.Scheme.IdealSheafData.surjective_thickeningRestriction_of_isZero (strictTransformCentralFibre k h3)
+    (AlgebraicGeometry.Scheme.IdealSheafData.isZero_H1_conormalPow_of_genusOne h0 hg p hp
+      (fun n => (AlgebraicGeometry.Scheme.IdealSheafData.nonempty_pullback_negativeTwist_pow_iso _ _ ψ n).some))
+  have hA := AlgebraicGeometry.Scheme.IdealSheafData.isField_quotient_formalNeighborhoodFiltration_one_of_isField
     (strictTransformCentralFibre k h3)
-    (surjective_formalNeighborhoodProjection _ hsurj 0)
-    (isField_sections_of_genusOne (D := strictTransformCentralFibre k h3) h0)
+    (AlgebraicGeometry.Scheme.IdealSheafData.surjective_formalNeighborhoodProjection _ hsurj 0)
+    (AlgebraicGeometry.Scheme.IdealSheafData.isField_sections_of_genusOne (D := strictTransformCentralFibre k h3) h0)
   exact (IsLocalRing.eq_maximalIdeal (Ideal.Quotient.maximal_of_isField _ hA)).symm
 
 /-- `𝔪ⁿ⁺¹` vanishes on the `n`-th thickening `Cₙ`. -/
 theorem maximalIdeal_pow_le_ker_cubicFormalRing (n : ℕ) :
     maximalIdeal (cubicFormalRing k h3) ^ (n + 1) ≤
-      RingHom.ker (formalNeighborhoodProjection (strictTransformCentralFibre k h3) n) :=
-  (isCompleteFiltration_formalNeighborhoodFiltration _).pow_le _
+      RingHom.ker (AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodProjection (strictTransformCentralFibre k h3) n) :=
+  (AlgebraicGeometry.Scheme.IdealSheafData.isCompleteFiltration_formalNeighborhoodFiltration _).pow_le _
     (maximalIdeal_cubicFormalRing_eq k h3).le (n + 1)
 
 /-! ### A cover of `Z` by principal charts of `C` -/
@@ -188,12 +188,12 @@ theorem pow_le_comap_map_principalChart (n : ℕ) (z : cubicBlowup k h3) :
     (strictTransformCentralFibre k h3).ideal (principalChart k h3 z) ^ (cubicTowerIndex n + 1) ≤
       Ideal.comap (Ideal.Quotient.mk ((strictTransformCentralFibre k h3).ideal
           (principalChart k h3 z) ^ (cubicTowerIndex (n + 1) + 1)))
-        (Ideal.map (formalNeighborhoodChart (strictTransformCentralFibre k h3)
+        (Ideal.map (AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodChart (strictTransformCentralFibre k h3)
             (principalChart k h3 z) (cubicTowerIndex (n + 1)))
           (maximalIdeal (cubicFormalRing k h3) ^ (n + 1))) := by
   obtain ⟨p, hp, _, ⟨ψ⟩⟩ := exists_point_conormal_iso k h3
   obtain ⟨t, ht, hVt⟩ := exists_ideal_principalChart_eq_span k h3 z
-  have h := pow_le_comap_map_maximalIdeal_pow_of_genusOne_of_iso
+  have h := AlgebraicGeometry.Scheme.IdealSheafData.pow_le_comap_map_maximalIdeal_pow_of_genusOne_of_iso
     (finrank_structureSheafCohomology_zero_strictTransformCentralFibre k h3)
     (genus_strictTransformCentralFibre k h3) p hp ψ ht hVt (cubicTowerIndex (n + 1)) (n + 1)
   have he : cubicTowerIndex n + 1 = 2 * (n + 1) := by
@@ -214,9 +214,9 @@ instance isProper_cubicToLine : IsProper (cubicToLine k h3) := by
 /-- **The conormal sheaf of `C` is ample.** -/
 theorem isAmple_conormalModule_strictTransformCentralFibre :
     Stacks.Ample.IsAmple (strictTransformCentralFibre k h3).subscheme
-      (conormalModule (strictTransformCentralFibre k h3)) := by
+      (AlgebraicGeometry.Scheme.IdealSheafData.conormalModule (strictTransformCentralFibre k h3)) := by
   obtain ⟨p, hp, _, ⟨ψ⟩⟩ := exists_point_conormal_iso k h3
-  exact isAmple_conormalModule_of_iso_pointDivisorSheaf _
+  exact AlgebraicGeometry.Scheme.IdealSheafData.isAmple_conormalModule_of_iso_pointDivisorSheaf _
     (finrank_structureSheafCohomology_zero_strictTransformCentralFibre k h3) p hp ψ
 
 /-- **Algebraization of the formal neighbourhood of `C`** (Stacks 089A): a proper
@@ -224,16 +224,16 @@ theorem isAmple_conormalModule_strictTransformCentralFibre :
 `Z~ ×_{Spec A} Spec (A ⧸ 𝔪ⁿ⁺¹)`. -/
 theorem exists_cubicAlgebraization :
     ∃ (Y : Scheme.{u}) (fY : Y ⟶ Spec (.of (cubicFormalRing k h3))), IsProper fY ∧
-      ∃ kk : ∀ n, adicTower (strictTransformCentralFibre k h3) (maximalIdeal _) cubicTowerIndex n ⟶
+      ∃ kk : ∀ n, AlgebraicGeometry.Scheme.IdealSheafData.adicTower (strictTransformCentralFibre k h3) (maximalIdeal _) cubicTowerIndex n ⟶
           Y,
-        (∀ n, adicTowerSucc (strictTransformCentralFibre k h3) (maximalIdeal _)
+        (∀ n, AlgebraicGeometry.Scheme.IdealSheafData.adicTowerSucc (strictTransformCentralFibre k h3) (maximalIdeal _)
           monotone_cubicTowerIndex n ≫ kk (n + 1) = kk n) ∧
         ∀ n, IsPullback (kk n)
-          (adicTowerToThickening (strictTransformCentralFibre k h3) (maximalIdeal _)
+          (AlgebraicGeometry.Scheme.IdealSheafData.adicTowerToThickening (strictTransformCentralFibre k h3) (maximalIdeal _)
             cubicTowerIndex n)
-          fY (adicThickeningι (cubicFormalRing k h3) (maximalIdeal _) n) := by
+          fY (AlgebraicGeometry.adicThickeningι (cubicFormalRing k h3) (maximalIdeal _) n) := by
   obtain ⟨Y, fY, hfY, -, -, -, kk, hk, hpb, -⟩ :=
-    exists_isProper_algebraization (strictTransformCentralFibre k h3) (maximalIdeal _)
+    AlgebraicGeometry.Scheme.IdealSheafData.exists_isProper_algebraization (strictTransformCentralFibre k h3) (maximalIdeal _)
       cubicTowerIndex (cubicToLine k h3) (maximalIdeal_cubicFormalRing_eq k h3).le
       monotone_cubicTowerIndex (principalChart k h3) (iSup_principalChart k h3)
       (fun n z => pow_le_comap_map_principalChart k h3 n z)
@@ -253,21 +253,21 @@ instance isProper_cubicAlgebraizationHom : IsProper (cubicAlgebraizationHom k h3
 
 /-- The morphisms `kₙ : Zₙ ⟶ Z~` from the adic tower. -/
 def cubicAlgebraizationTower (n : ℕ) :
-    adicTower (strictTransformCentralFibre k h3) (maximalIdeal _) cubicTowerIndex n ⟶
+    AlgebraicGeometry.Scheme.IdealSheafData.adicTower (strictTransformCentralFibre k h3) (maximalIdeal _) cubicTowerIndex n ⟶
       cubicAlgebraization k h3 :=
   (exists_cubicAlgebraization k h3).choose_spec.choose_spec.2.choose n
 
 /-- The morphisms `kₙ` are compatible with the transition maps of the tower. -/
 theorem adicTowerSucc_comp_cubicAlgebraizationTower (n : ℕ) :
-    adicTowerSucc (strictTransformCentralFibre k h3) (maximalIdeal _) monotone_cubicTowerIndex n ≫
+    AlgebraicGeometry.Scheme.IdealSheafData.adicTowerSucc (strictTransformCentralFibre k h3) (maximalIdeal _) monotone_cubicTowerIndex n ≫
       cubicAlgebraizationTower k h3 (n + 1) = cubicAlgebraizationTower k h3 n :=
   (exists_cubicAlgebraization k h3).choose_spec.choose_spec.2.choose_spec.1 n
 
 /-- The morphisms `kₙ` exhibit `Zₙ` as `Z~ ×_{Spec A} Spec (A ⧸ 𝔪ⁿ⁺¹)`. -/
 theorem isPullback_cubicAlgebraizationTower (n : ℕ) :
     IsPullback (cubicAlgebraizationTower k h3 n)
-      (adicTowerToThickening (strictTransformCentralFibre k h3) (maximalIdeal _) cubicTowerIndex n)
-      (cubicAlgebraizationHom k h3) (adicThickeningι (cubicFormalRing k h3) (maximalIdeal _) n) :=
+      (AlgebraicGeometry.Scheme.IdealSheafData.adicTowerToThickening (strictTransformCentralFibre k h3) (maximalIdeal _) cubicTowerIndex n)
+      (cubicAlgebraizationHom k h3) (AlgebraicGeometry.adicThickeningι (cubicFormalRing k h3) (maximalIdeal _) n) :=
   (exists_cubicAlgebraization k h3).choose_spec.choose_spec.2.choose_spec.2 n
 
 /-- **`A ⟶ Γ(Z~, 𝒪)` is bijective.** -/
@@ -275,7 +275,7 @@ theorem bijective_appTop_cubicAlgebraizationHom :
     Function.Bijective
       ((Scheme.ΓSpecIso (.of (cubicFormalRing k h3))).inv ≫
         (cubicAlgebraizationHom k h3).appTop).hom :=
-  bijective_appTop_of_isPullback (strictTransformCentralFibre k h3) (maximalIdeal _)
+  AlgebraicGeometry.Scheme.IdealSheafData.bijective_appTop_of_isPullback (strictTransformCentralFibre k h3) (maximalIdeal _)
     monotone_cubicTowerIndex le_rfl (maximalIdeal_pow_le_ker_cubicFormalRing k h3)
     le_cubicTowerIndex (cubicAlgebraizationHom k h3) (cubicAlgebraizationTower k h3)
     (adicTowerSucc_comp_cubicAlgebraizationTower k h3) (isPullback_cubicAlgebraizationTower k h3)

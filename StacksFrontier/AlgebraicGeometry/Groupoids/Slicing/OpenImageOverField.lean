@@ -43,37 +43,39 @@ of arrows inside the image then exhibits the point itself in the image.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism in the over category has an invertible underlying morphism of schemes if it is
 invertible. -/
-private lemma isIso_left_of_isIso {S : Scheme.{u}} {X Y : Over S} (f : X ⟶ Y) [IsIso f] :
+private lemma isIso_left_of_isIso {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (f : X ⟶ Y) [IsIso f] :
     IsIso f.left :=
   inferInstanceAs (IsIso ((Over.forget S).map f))
 
 /-- An equation between composites of morphisms over `S` holds pointwise on underlying spaces. -/
-private lemma left_base_apply_eq {S : Scheme.{u}} {W X Y Z : Over S} {f : W ⟶ X} {g : X ⟶ Z}
+private lemma left_base_apply_eq {S : AlgebraicGeometry.Scheme.{u}} {W X Y Z : Over S} {f : W ⟶ X} {g : X ⟶ Z}
     {f' : W ⟶ Y} {g' : Y ⟶ Z} (h : f ≫ g = f' ≫ g') (w : W.left) :
     g.left.base (f.left.base w) = g'.left.base (f'.left.base w) := by
-  simpa [Scheme.Hom.comp_apply] using congrArg (fun q => q.left.base w) h
+  simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun q => q.left.base w) h
 
 /-- If a morphism of schemes factors through isomorphisms on both sides, and the middle factor is
 an isomorphism on residue fields at the image point, then so is the composite. -/
-private lemma isIso_residueFieldMap_of_eq_comp {X Y Z W : Scheme.{u}} (eA : X ⟶ Y) [IsIso eA]
+private lemma isIso_residueFieldMap_of_eq_comp {X Y Z W : AlgebraicGeometry.Scheme.{u}} (eA : X ⟶ Y) [IsIso eA]
     (φ : Y ⟶ Z) (eO : Z ⟶ W) [IsIso eO] (ψ : X ⟶ W) (h : ψ = eA ≫ φ ≫ eO) (x : X)
     (hφ : IsIso (φ.residueFieldMap (eA.base x))) : IsIso (ψ.residueFieldMap x) := by
   have hO : IsIso (eO.residueFieldMap (φ.base (eA.base x))) := inferInstance
   have hA : IsIso (eA.residueFieldMap x) := inferInstance
-  rw [h, Scheme.residueFieldMap_comp, Scheme.residueFieldMap_comp]
+  rw [h, AlgebraicGeometry.Scheme.residueFieldMap_comp, AlgebraicGeometry.Scheme.residueFieldMap_comp]
   exact IsIso.comp_isIso' (IsIso.comp_isIso' hO hφ) hA
 
 /-- A morphism of groupoid schemes commutes with composition of arrows, read on points of the
 scheme of composable arrows. -/
-private lemma map_comp_point {S : Scheme.{u}} {G₁ G₂ : GroupoidScheme S}
+private lemma map_comp_point {S : AlgebraicGeometry.Scheme.{u}} {G₁ G₂ : GroupoidScheme S}
     (F : GroupoidScheme.Hom G₁ G₂)
     (hs : G₁.source ≫ F.mapObjects = F.mapArrows ≫ G₂.source)
     (ht : G₁.target ≫ F.mapObjects = F.mapArrows ≫ G₂.target)
@@ -93,7 +95,7 @@ private lemma map_comp_point {S : Scheme.{u}} {G₁ G₂ : GroupoidScheme S}
 /-- If both arrows of a composable pair lie in the image of a morphism of groupoid schemes which
 is an isomorphism on objects, then so does their composite. -/
 private lemma range_comp_of_isIso_mapObjects
-    {S : Scheme.{u}} {G₁ G₂ : GroupoidScheme S}
+    {S : AlgebraicGeometry.Scheme.{u}} {G₁ G₂ : GroupoidScheme S}
     (F : GroupoidScheme.Hom G₁ G₂) [IsIso F.mapObjects]
     {t : ↑(pullback G₂.source.left G₂.target.left)}
     (ht₁ : pullback.fst G₂.source.left G₂.target.left t ∈
@@ -110,7 +112,7 @@ private lemma range_comp_of_isIso_mapObjects
     (by simpa using congrArg (fun f => f.left) hs)
     (by simpa using congrArg (fun f => f.left) ht)
   obtain ⟨z₁, hz₁⟩ : t ∈ Set.range m₁.base := by
-    rw [Scheme.Pullback.range_map]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_map]
     exact ⟨ht₁, ht₂⟩
   let e₁ := overPullbackLeftIso G₁.source G₁.target
   let e₂ := overPullbackLeftIso G₂.source G₂.target
@@ -139,14 +141,14 @@ private lemma range_comp_of_isIso_mapObjects
         ← Category.assoc, overPullbackLeftIso_hom_snd]
   have hz : e₁.hom.base z = z₁ := by simp [z]
   have hmap : e₂.hom.base (m₂.left.base z) = t := by
-    simpa [Scheme.Hom.comp_apply, hz, hz₁] using congrArg (fun x => x.base z) hcompare
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_apply, hz, hz₁] using congrArg (fun x => x.base z) hcompare
   have hmap' : m₂.left.base z = e₂.inv.base t := by
     simpa [e₂] using congrArg e₂.inv.base hmap
   exact ⟨G₁.comp.left.base z,
     (map_comp_point F hs ht z).trans (congrArg (G₂.comp.left.base ·) hmap')⟩
 
 /-- The image on arrows of a morphism of groupoid schemes is stable under the inverse morphism. -/
-private lemma range_inverse {S : Scheme.{u}} {G₁ G₂ : GroupoidScheme S}
+private lemma range_inverse {S : AlgebraicGeometry.Scheme.{u}} {G₁ G₂ : GroupoidScheme S}
     (F : GroupoidScheme.Hom G₁ G₂) {x : G₂.arrows.left}
     (hx : x ∈ Set.range F.mapArrows.left.base) :
     G₂.inverse.left.base x ∈ Set.range F.mapArrows.left.base := by
@@ -155,7 +157,7 @@ private lemma range_inverse {S : Scheme.{u}} {G₁ G₂ : GroupoidScheme S}
 
 /-- Left translation acts on a generalized arrow by composing with the chosen section at its
 target. -/
-private lemma leftTranslation_apply {S : Scheme.{u}} (G : GroupoidScheme S)
+private lemma leftTranslation_apply {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     (a : G.objects ⟶ G.arrows) (ha : a ≫ G.source = 𝟙 G.objects)
     {T : Over S} (f : T ⟶ G.arrows) :
     f ≫ GroupoidScheme.leftTranslation G a ha =
@@ -172,7 +174,7 @@ private lemma leftTranslation_apply {S : Scheme.{u}} (G : GroupoidScheme S)
   rw [← Category.assoc, hpull]
 
 /-- Left translation does not change the source of an arrow. -/
-private lemma leftTranslation_source {S : Scheme.{u}} (G : GroupoidScheme S)
+private lemma leftTranslation_source {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     (a : G.objects ⟶ G.arrows) (ha : a ≫ G.source = 𝟙 G.objects) :
     GroupoidScheme.leftTranslation G a ha ≫ G.source = G.source := by
   simp [GroupoidScheme.leftTranslation, Category.assoc,
@@ -180,7 +182,7 @@ private lemma leftTranslation_source {S : Scheme.{u}} (G : GroupoidScheme S)
 
 /-- Composing a left translate of an arrow with the inverse of that arrow recovers the value of
 the chosen section at its target. -/
-private lemma leftTranslation_comp_inverse {S : Scheme.{u}} (G : GroupoidScheme S)
+private lemma leftTranslation_comp_inverse {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     (a : G.objects ⟶ G.arrows) (ha : a ≫ G.source = 𝟙 G.objects)
     {T : Over S} (f : T ⟶ G.arrows) :
     G.compose (f ≫ GroupoidScheme.leftTranslation G a ha)
@@ -225,10 +227,10 @@ private lemma leftTranslation_comp_inverse {S : Scheme.{u}} (G : GroupoidScheme 
 /-- **Stacks Project, Tag 04Q6.** If a morphism of groupoid schemes whose common object
 scheme is the spectrum of a field has open image on arrows, then that image is closed. -/
 @[stacks 04Q6] public lemma isClosed_range_mapArrows_of_isOpen
-    {S : Scheme.{u}} {k : Type u} [Field k]
+    {S : AlgebraicGeometry.Scheme.{u}} {k : Type u} [Field k]
     {G₁ G₂ : GroupoidScheme S} (F : GroupoidScheme.Hom G₁ G₂)
     (hobjects : G₁.objects = G₂.objects)
-    (hfield : G₁.objects.left = Spec (.of k))
+    (hfield : G₁.objects.left = AlgebraicGeometry.Spec (.of k))
     (hmapObjects : F.mapObjects = eqToHom hobjects)
     (hopen : IsOpen (Set.range F.mapArrows.left.base)) :
     IsClosed (Set.range F.mapArrows.left.base) := by
@@ -240,7 +242,7 @@ scheme is the spectrum of a field has open image on arrows, then that image is c
     infer_instance
   let A : Set G₂.arrows.left := Set.range F.mapArrows.left.base
   have hAopen : IsOpen A := hopen
-  have hfield₂ : G₂.objects.left = Spec (.of k) := by
+  have hfield₂ : G₂.objects.left = AlgebraicGeometry.Spec (.of k) := by
     rw [← congrArg Over.left hobjects]
     exact hfield
   have objects_eq : G₂.objects =
@@ -249,38 +251,38 @@ scheme is the spectrum of a field has open image on arrows, then that image is c
     cases G₂.objects with
     | mk X p =>
       intro hX
-      change X = Spec (.of k) at hX
+      change X = AlgebraicGeometry.Spec (.of k) at hX
       cases hX
       rfl
-  let structureMap : Spec (.of k) ⟶ S := eqToHom hfield₂.symm ≫ G₂.objects.hom
+  let structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S := eqToHom hfield₂.symm ≫ G₂.objects.hom
   obtain ⟨k', hk', halg', i, rPoint, hrLift, hsourceLift, htargetLift⟩ :=
     GroupoidScheme.exists_isIso_source_target_over_isAlgClosed
       structureMap G₂ objects_eq r
-  let g : Over.mk (Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap) ⟶ G₂.objects :=
+  let g : Over.mk (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap) ⟶ G₂.objects :=
     GroupoidScheme.extensionMap structureMap i ≫ eqToHom objects_eq.symm
-  have hfield' : (Over.mk (Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap)).left =
-      Spec (.of k') := rfl
-  have hGfield : G₂.objects.left ≅ Spec (.of k) := asIso (eqToHom hfield₂)
-  have hUfield : (Over.mk (Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap)).left ≅
-      Spec (.of k') := Iso.refl _
+  have hfield' : (Over.mk (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap)).left =
+      AlgebraicGeometry.Spec (.of k') := rfl
+  have hGfield : G₂.objects.left ≅ AlgebraicGeometry.Spec (.of k) := asIso (eqToHom hfield₂)
+  have hUfield : (Over.mk (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap)).left ≅
+      AlgebraicGeometry.Spec (.of k') := Iso.refl _
   let q := restrictionArrowsToArrows G₂ g
-  have hqSurj' : Surjective q.left :=
+  have hqSurj' : AlgebraicGeometry.Surjective q.left :=
     surjective_restrictionDiagramMorphisms G₂ g k k'
       hGfield hUfield 11
-  have hqOpen' : UniversallyOpen q.left :=
+  have hqOpen' : AlgebraicGeometry.UniversallyOpen q.left :=
     universallyOpen_restrictionDiagramMorphisms G₂ g k k'
       hGfield hUfield 11
-  let : UniversallyOpen q.left := hqOpen'
+  let : AlgebraicGeometry.UniversallyOpen q.left := hqOpen'
   have hqOpen : IsOpenMap q.left.base := by
-    exact Scheme.Hom.isOpenMap q.left
+    exact AlgebraicGeometry.Scheme.Hom.isOpenMap q.left
   have hqCont : Continuous q.left.base := q.left.continuous
   let R := GroupoidScheme.restrict G₂ g
-  have hRfield : R.groupoid.objects.left = Spec (.of k') := by
+  have hRfield : R.groupoid.objects.left = AlgebraicGeometry.Spec (.of k') := by
     simpa [R] using congrArg Over.left R.objects_eq
   let rR : R.groupoid.arrows.left :=
     (eqToHom R.arrows_eq.symm).left (rPoint (IsLocalRing.closedPoint k'))
   have := isIso_left_of_isIso (eqToHom R.arrows_eq)
-  let qR : Scheme.Hom R.groupoid.arrows.left G₂.arrows.left := R.hom.mapArrows.left
+  let qR : AlgebraicGeometry.Scheme.Hom R.groupoid.arrows.left G₂.arrows.left := R.hom.mapArrows.left
   have hqReq : qR = (eqToHom R.arrows_eq).left ≫ q.left := by
     simpa [qR, R] using congrArg (fun f => f.left) R.mapArrows_eq
   have hqRopen : IsOpenMap qR.base := by
@@ -289,7 +291,7 @@ scheme is the spectrum of a field has open image on arrows, then that image is c
     have hEopen : IsOpen ((eqToHom R.arrows_eq).left.base '' U) :=
       (eqToHom R.arrows_eq).left.homeomorph.isOpenMap U hU
     have h := hqOpen ((eqToHom R.arrows_eq).left.base '' U) hEopen
-    simpa [Scheme.Hom.comp_apply, Set.image_image, Function.comp_def] using h
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_apply, Set.image_image, Function.comp_def] using h
   have hqRcont : Continuous qR.base := qR.continuous
   let A' : Set R.groupoid.arrows.left := qR.base ⁻¹' A
   have hA'open : IsOpen A' := hAopen.preimage hqRcont
@@ -349,7 +351,7 @@ scheme is the spectrum of a field has open image on arrows, then that image is c
   have := isIso_left_of_isIso τ
   let eR := R.groupoid.identity.left.base (R.groupoid.source.left.base rR)
   have hτe : τ.left.base eR = rR := by
-    simpa [τ, eR, Scheme.Hom.comp_apply] using
+    simpa [τ, eR, AlgebraicGeometry.Scheme.Hom.comp_apply] using
       GroupoidScheme.identity_image_translationByPoint R.groupoid k' hRfield rR
   have hτAopen : IsOpen (τ.left.base '' A') := τ.left.homeomorph.isOpenMap A' hA'open
   have hrW : rR ∈ τ.left.base '' A' := ⟨eR, hIdA' _, hτe⟩
@@ -377,7 +379,7 @@ scheme is the spectrum of a field has open image on arrows, then that image is c
   let Tspec : Over S := Over.mk (pt ≫ R.groupoid.arrows.hom)
   let f : Tspec ⟶ R.groupoid.arrows := Over.homMk pt (by rfl)
   have hfpoint : f.left pL = y := by
-    exact Scheme.fromSpecResidueField_apply y pL
+    exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply y pL
   have w : (f ≫ τ) ≫ R.groupoid.source =
       (f ≫ R.groupoid.inverse) ≫ R.groupoid.target := by
     rw [Category.assoc, hτsource, Category.assoc, R.groupoid.target_inverse]
@@ -393,17 +395,17 @@ scheme is the spectrum of a field has open image on arrows, then that image is c
   have hPfstPoint : (pullback.fst R.groupoid.source R.groupoid.target).left.base
       ((P.left.base) pL) = (f ≫ τ).left.base pL := by
     have h := congrArg
-      (fun q : Scheme.Hom Tspec.left R.groupoid.arrows.left => q.base pL)
+      (fun q : AlgebraicGeometry.Scheme.Hom Tspec.left R.groupoid.arrows.left => q.base pL)
       (congrArg (fun q => q.left) hPfst)
     change ((pullback.fst R.groupoid.source R.groupoid.target).left.base ∘ P.left.base) pL = _
-    simpa [Scheme.Hom.comp_apply] using h
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using h
   have hPsndPoint : (pullback.snd R.groupoid.source R.groupoid.target).left.base
       ((P.left.base) pL) = (f ≫ R.groupoid.inverse).left.base pL := by
     have h := congrArg
-      (fun q : Scheme.Hom Tspec.left R.groupoid.arrows.left => q.base pL)
+      (fun q : AlgebraicGeometry.Scheme.Hom Tspec.left R.groupoid.arrows.left => q.base pL)
       (congrArg (fun q => q.left) hPsnd)
     change ((pullback.snd R.groupoid.source R.groupoid.target).left.base ∘ P.left.base) pL = _
-    simpa [Scheme.Hom.comp_apply] using h
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using h
   let z : (pullback R.groupoid.source R.groupoid.target).left := P.left.base pL
   let m := pullback.map R.groupoid.source R.groupoid.target G₂.source G₂.target
     R.hom.mapArrows R.hom.mapArrows R.hom.mapObjects
@@ -425,10 +427,10 @@ scheme is the spectrum of a field has open image on arrows, then that image is c
             (pullback.fst G₂.source G₂.target).left.base (m.left.base z) :=
               overPullbackLeftIso_hom_fst_apply G₂.source G₂.target (m.left.base z)
         _ = qR.base ((pullback.fst R.groupoid.source R.groupoid.target).left.base z) := by
-              have h := congrArg (fun f : Scheme.Hom
+              have h := congrArg (fun f : AlgebraicGeometry.Scheme.Hom
                   (pullback R.groupoid.source R.groupoid.target).left G₂.arrows.left => f.base z)
                 (congrArg (fun f => f.left) hmFst)
-              simpa [Scheme.Hom.comp_apply, qR] using h
+              simpa [AlgebraicGeometry.Scheme.Hom.comp_apply, qR] using h
         _ = qR.base (τ.left.base y) := by
               rw [show z = P.left.base pL from rfl, hPfstPoint]
               have hpoint : (f ≫ τ).left.base pL = τ.left.base y := by
@@ -445,10 +447,10 @@ scheme is the spectrum of a field has open image on arrows, then that image is c
             (pullback.snd G₂.source G₂.target).left.base (m.left.base z) :=
               overPullbackLeftIso_hom_snd_apply G₂.source G₂.target (m.left.base z)
         _ = qR.base ((pullback.snd R.groupoid.source R.groupoid.target).left.base z) := by
-              have h := congrArg (fun f : Scheme.Hom
+              have h := congrArg (fun f : AlgebraicGeometry.Scheme.Hom
                   (pullback R.groupoid.source R.groupoid.target).left G₂.arrows.left => f.base z)
                 (congrArg (fun f => f.left) hmSnd)
-              simpa [Scheme.Hom.comp_apply, qR] using h
+              simpa [AlgebraicGeometry.Scheme.Hom.comp_apply, qR] using h
         _ = qR.base (R.groupoid.inverse.left.base y) := by
               rw [show z = P.left.base pL from rfl, hPsndPoint]
               have hpoint : (f ≫ R.groupoid.inverse).left.base pL =
@@ -466,7 +468,7 @@ scheme is the spectrum of a field has open image on arrows, then that image is c
     simpa [tG] using map_comp_point R.hom R.hom.map_source.symm R.hom.map_target.symm z
   have hcompPoint : R.groupoid.comp.left.base z = rR := by
     have hEq := congrArg
-      (fun f : Scheme.Hom Tspec.left R.groupoid.arrows.left => f.base pL)
+      (fun f : AlgebraicGeometry.Scheme.Hom Tspec.left R.groupoid.arrows.left => f.base pL)
       (congrArg (fun f => f.left)
         (leftTranslation_comp_inverse R.groupoid a ha f))
     have : Subsingleton R.groupoid.objects.left := by
@@ -497,3 +499,4 @@ scheme is the spectrum of a field has open image on arrows, then that image is c
   exact hrA
 
 end AlgebraicGeometry
+end Stacks

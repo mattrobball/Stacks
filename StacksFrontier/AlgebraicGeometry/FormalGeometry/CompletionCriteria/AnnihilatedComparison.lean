@@ -152,7 +152,7 @@ coherent module `F` and an isomorphism `(F_n) ≅ F^∧`.
 The converse implication comes from Stacks 0889 part (2); both together are
 `Stacks.Algebraization.essImage_iff_essImage_of_isKernelCokernelAnnihilatedByPower`. -/
 public theorem essImage_of_essImage_of_isKernelCokernelAnnihilatedByPower (Y : Scheme.{u})
-    [IsNoetherian Y] (J : Y.IdealSheafData)
+    [AlgebraicGeometry.IsNoetherian Y] (J : Y.IdealSheafData)
     {F G : Stacks.Coherent.CoherentAdicSystems J} (α : F ⟶ G)
     (hα : IsKernelCokernelAnnihilatedByPower J α.hom)
     (hG : (completionFunctor Y J).essImage G) :
@@ -251,7 +251,7 @@ the hypothesis of Stacks 0888 (1) by
 essential-image consequence of Stacks 0889 part (2),
 `Stacks.Algebraization.essImage_of_map_from_completion`. -/
 public theorem essImage_iff_essImage_of_isKernelCokernelAnnihilatedByPower (Y : Scheme.{u})
-    [IsNoetherian Y] (J : Y.IdealSheafData)
+    [AlgebraicGeometry.IsNoetherian Y] (J : Y.IdealSheafData)
     {F G : Stacks.Coherent.CoherentAdicSystems J} (α : F ⟶ G)
     (hα : IsKernelCokernelAnnihilatedByPower J α.hom) :
     (completionFunctor Y J).essImage F ↔ (completionFunctor Y J).essImage G := by

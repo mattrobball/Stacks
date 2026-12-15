@@ -28,53 +28,55 @@ algebraic.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u w wX wY
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Deformation.Artin
 
 namespace AlgebraicGeometry.PolarizedVersality.OpennessTransfer
+open scoped _root_.AlgebraicGeometry
 
 variable {k : Type u} [Field k] (B : BigFppfSite.{u})
-  (hS : B.Contains (Spec (.of (MvPolynomial (Fin 2) k))))
+  (hS : B.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k))))
 
 /-- The affine line over `ℤ`. -/
-abbrev affineLine : Scheme.{u} := Spec (CommRingCat.of (MvPolynomial PUnit.{u + 1} (ULift.{u} ℤ)))
+abbrev affineLine : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial PUnit.{u + 1} (ULift.{u} ℤ)))
 
 /-- The morphism to the affine line given by a global function. -/
-abbrev toLine {X : Scheme.{u}} (g : Γ(X, ⊤)) : X ⟶ affineLine.{u} :=
-  (AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1}).symm fun _ => g
+abbrev toLine {X : AlgebraicGeometry.Scheme.{u}} (g : Γ(X, ⊤)) : X ⟶ affineLine.{u} :=
+  (AlgebraicGeometry.AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1}).symm fun _ => g
 
 /-- The zero section `Spec ℤ ⟶ 𝔸¹`. -/
-abbrev zeroPoint : Spec (CommRingCat.of (ULift.{u} ℤ)) ⟶ affineLine.{u} := toLine 0
+abbrev zeroPoint : AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)) ⟶ affineLine.{u} := toLine 0
 
 /-- The morphism `toLine g` pulls the coordinate of the affine line back to `g`. -/
-theorem toSpecMvPolyIntEquiv_toLine {X : Scheme.{u}} (g : Γ(X, ⊤)) :
-    AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1} (toLine g) = fun _ => g :=
+theorem toSpecMvPolyIntEquiv_toLine {X : AlgebraicGeometry.Scheme.{u}} (g : Γ(X, ⊤)) :
+    AlgebraicGeometry.AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1} (toLine g) = fun _ => g :=
   Equiv.apply_symm_apply _ _
 
 /-- Two morphisms to the affine line agree when they pull back the coordinate to the same
 function. -/
-theorem toLine_ext {X : Scheme.{u}} {a b : X ⟶ affineLine.{u}}
-    (h : AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1} a PUnit.unit =
-      AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1} b PUnit.unit) : a = b :=
-  (AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1}).injective (funext fun _ => h)
+theorem toLine_ext {X : AlgebraicGeometry.Scheme.{u}} {a b : X ⟶ affineLine.{u}}
+    (h : AlgebraicGeometry.AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1} a PUnit.unit =
+      AlgebraicGeometry.AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1} b PUnit.unit) : a = b :=
+  (AlgebraicGeometry.AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1}).injective (funext fun _ => h)
 
 /-- A morphism `T ⟶ X` composed with the morphism `X ⟶ 𝔸¹` given by `g` is the morphism given
 by the pullback of `g`. -/
-theorem comp_toLine {T X : Scheme.{u}} (f : T ⟶ X) (g : Γ(X, ⊤)) :
+theorem comp_toLine {T X : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ X) (g : Γ(X, ⊤)) :
     f ≫ toLine g = toLine (f.appTop g) := by
   apply toLine_ext
-  rw [AffineSpace.toSpecMvPolyIntEquiv_comp, toSpecMvPolyIntEquiv_toLine,
+  rw [AlgebraicGeometry.AffineSpace.toSpecMvPolyIntEquiv_comp, toSpecMvPolyIntEquiv_toLine,
     toSpecMvPolyIntEquiv_toLine]
 
 /-- Every morphism to `Spec ℤ` composed with the zero section is the morphism to the affine
 line given by the zero function. -/
-theorem comp_zeroPoint {T : Scheme.{u}} (f : T ⟶ Spec (CommRingCat.of (ULift.{u} ℤ))) :
+theorem comp_zeroPoint {T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))) :
     f ≫ zeroPoint = toLine 0 := by
   rw [comp_toLine, map_zero]
 
 /-- The zero section is a monomorphism. -/
-instance : Mono (zeroPoint.{u}) := specULiftZIsTerminal.mono_from _
+instance : Mono (zeroPoint.{u}) := AlgebraicGeometry.specULiftZIsTerminal.mono_from _
 
 variable {B hS} (Y₀ : (targetBased B hS).obj)
 
@@ -83,17 +85,17 @@ abbrev objFunction : functions B hS Y₀.base := Y₀.fiber.as.val
 
 /-- The closed subscheme `V(g)` of `T₀`, as a scheme: the fibre product with the zero
 section. -/
-abbrev zeroLocusScheme : Scheme.{u} :=
+abbrev zeroLocusScheme : AlgebraicGeometry.Scheme.{u} :=
   pullback (toLine (objFunction Y₀)) zeroPoint
 
 /-- The zero section is a closed immersion. -/
-instance : IsClosedImmersion (zeroPoint.{u}) := by
-  have h : zeroPoint.{u} ≫ specULiftZIsTerminal.from affineLine.{u} = 𝟙 _ :=
-    specULiftZIsTerminal.hom_ext _ _
-  have : IsClosedImmersion (zeroPoint.{u} ≫ specULiftZIsTerminal.from affineLine.{u}) := by
+instance : AlgebraicGeometry.IsClosedImmersion (zeroPoint.{u}) := by
+  have h : zeroPoint.{u} ≫ AlgebraicGeometry.specULiftZIsTerminal.from affineLine.{u} = 𝟙 _ :=
+    AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _
+  have : AlgebraicGeometry.IsClosedImmersion (zeroPoint.{u} ≫ AlgebraicGeometry.specULiftZIsTerminal.from affineLine.{u}) := by
     rw [h]
     infer_instance
-  exact IsClosedImmersion.of_comp _ (specULiftZIsTerminal.from affineLine.{u})
+  exact AlgebraicGeometry.IsClosedImmersion.of_comp _ (AlgebraicGeometry.specULiftZIsTerminal.from affineLine.{u})
 
 /-- The scheme `V(g)` lies in the big fppf site. -/
 theorem contains_zeroLocusScheme : B.Contains (zeroLocusScheme Y₀) :=
@@ -102,7 +104,7 @@ theorem contains_zeroLocusScheme : B.Contains (zeroLocusScheme Y₀) :=
 
 /-- **The closed subscheme `V(g)`** of the base `T₀` of an object `(T₀, g)` of `𝒴`, as an object
 of the big fppf site of `Spec k[s,t]`. -/
-def zeroLocus : BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS :=
+def zeroLocus : BigFppfOver B (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k))) hS :=
   siteObject B _ hS (contains_zeroLocusScheme Y₀)
     (pullback.fst (toLine (objFunction Y₀)) zeroPoint ≫ B.inclusion.map Y₀.base.hom)
 
@@ -112,20 +114,20 @@ def zeroLocusι : zeroLocus Y₀ ⟶ Y₀.base :=
 
 /-- **`V(g) ⟶ T₀` is a closed immersion.** -/
 theorem isClosedImmersion_zeroLocusι :
-    IsClosedImmersion (B.inclusion.map (zeroLocusι Y₀).left) :=
-  inferInstanceAs (IsClosedImmersion (pullback.fst (toLine (objFunction Y₀)) zeroPoint))
+    AlgebraicGeometry.IsClosedImmersion (B.inclusion.map (zeroLocusι Y₀).left) :=
+  inferInstanceAs (AlgebraicGeometry.IsClosedImmersion (pullback.fst (toLine (objFunction Y₀)) zeroPoint))
 
 /-- The function `g` vanishes on `V(g)`. -/
 theorem pullbackFunction_zeroLocusι :
     pullbackFunction B hS (zeroLocusι Y₀) (objFunction Y₀) = 0 := by
   change (pullback.fst (toLine (objFunction Y₀)) zeroPoint).appTop (objFunction Y₀) = 0
-  have h := congrArg (fun a => AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1} a PUnit.unit)
+  have h := congrArg (fun a => AlgebraicGeometry.AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1} a PUnit.unit)
     (pullback.condition (f := toLine (objFunction Y₀)) (g := zeroPoint))
-  simp only [AffineSpace.toSpecMvPolyIntEquiv_comp, toSpecMvPolyIntEquiv_toLine] at h
+  simp only [AlgebraicGeometry.AffineSpace.toSpecMvPolyIntEquiv_comp, toSpecMvPolyIntEquiv_toLine] at h
   rw [h, map_zero]
 
 /-- Morphisms to `V(g)` are determined by their composites with `V(g) ⟶ T₀`. -/
-theorem zeroLocus_hom_ext {T : BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS}
+theorem zeroLocus_hom_ext {T : BigFppfOver B (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k))) hS}
     {a b : T ⟶ zeroLocus Y₀} (h : a ≫ zeroLocusι Y₀ = b ≫ zeroLocusι Y₀) : a = b := by
   apply Over.OverMorphism.ext
   apply ObjectProperty.hom_ext
@@ -135,11 +137,11 @@ theorem zeroLocus_hom_ext {T : BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k)
 
 /-- **The universal property of `V(g)`**: a morphism `f : T ⟶ T₀` with `f^* g = 0` factors
 through `V(g)`. -/
-def zeroLocusLift {T : BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS}
+def zeroLocusLift {T : BigFppfOver B (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k))) hS}
     (f : T ⟶ Y₀.base) (hf : pullbackFunction B hS f (objFunction Y₀) = 0) :
     T ⟶ zeroLocus Y₀ :=
   Over.homMk (ObjectProperty.homMk (pullback.lift (B.inclusion.map f.left)
-    (specULiftZIsTerminal.from _) (by
+    (AlgebraicGeometry.specULiftZIsTerminal.from _) (by
       rw [comp_toLine, comp_zeroPoint]
       exact congrArg toLine hf))) (by
     apply ObjectProperty.hom_ext
@@ -149,7 +151,7 @@ def zeroLocusLift {T : BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS}
 
 /-- The lift of `f` through `V(g)` composed with `V(g) ⟶ T₀` is `f`. -/
 @[reassoc (attr := simp)]
-theorem zeroLocusLift_ι {T : BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS}
+theorem zeroLocusLift_ι {T : BigFppfOver B (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k))) hS}
     (f : T ⟶ Y₀.base) (hf : pullbackFunction B hS f (objFunction Y₀) = 0) :
     zeroLocusLift Y₀ f hf ≫ zeroLocusι Y₀ = f :=
   Over.OverMorphism.ext (ObjectProperty.hom_ext _ (pullback.lift_fst _ _ _))
@@ -224,3 +226,4 @@ theorem isAlgebraicMorphism_zeroSection :
     (Stack.isAlgebraicStack_schemeFibredCategory B _ hS _)
 
 end AlgebraicGeometry.PolarizedVersality.OpennessTransfer
+end Stacks

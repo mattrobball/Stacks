@@ -79,7 +79,7 @@ proof needs both.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistSheafOfModules)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistSheafOfModules)
 open Stacks.AlgebraicGeometry.ProjTwistFunctor (projRingSheaf)
 open Stacks.AlgebraicGeometry.ProjTwistedSections (TwistedGlobalSectionsModule
   twistedGlobalSectionsModule)
@@ -109,7 +109,7 @@ scheme, and for every coherent `𝒪_X`-module `ℱ`:
 @[stacks 0AG6, ega "III 2.2.2"]
 theorem proj_isNoetherian_and_forall_isCoherent :
     AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.Proj 𝒜) ∧
-      ∀ F : SheafOfModules.{u} (projRingSheaf 𝒜), _root_.SheafOfModules.IsCoherent F →
+      ∀ F : SheafOfModules.{u} (projRingSheaf 𝒜), Root.SheafOfModules.IsCoherent F →
         (∃ (r : ℕ) (d : Fin r → ℤ),
             ∃ φ : (∐ fun j : Fin r => twistingSheaf 𝒜 (d j)) ⟶ F, Epi φ) ∧
           (∀ p : ℕ, Module.Finite (𝒜 0)

@@ -24,13 +24,15 @@ This is Stacks 0EP2, which holds already for cycles
 * [Stacks Project, Tag 0EP2](https://stacks.math.columbia.edu/tag/0EP2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u}) {X Y Z : D.Ambient} (sX : X ⟶ D.space)
   (hX : D.IsGood sX) (sY : Y ⟶ D.space) (hY : D.IsGood sY) (sZ : Z ⟶ D.space) (hZ : D.IsGood sZ)
@@ -55,3 +57,4 @@ theorem properPushforwardChow_comp {f : X ⟶ Y} {g : Y ⟶ Z} (hfB : f ≫ sY =
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

@@ -57,15 +57,17 @@ isomorphisms registered where they are built.
 * [Stacks Project, Tag 04CU](https://stacks.math.columbia.edu/tag/04CU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] BigFppfSite.hasPullbacks_schemes
 
@@ -133,7 +135,7 @@ theorem chartDifferentialsAssociatedCotangentIso_eq (q : Y ⟶ Bb) (a : Z ⟶ Y)
           (chartToSpace B S hS Z A ≫ a) hc ≪≫
         (representedAssociatedModule B S hS ((SmallEtale.toOver B S hS Z.obj).obj A)
           (schemeSpace ((SmallEtale.toOver B S hS Z.obj).obj A)).property).mapIso
-            ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).mapIso
+            ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).mapIso
               (Scheme.Hom.cotangentSheafIso ((BigFppfOver.toScheme B S hS).map k))) :=
   rfl
 
@@ -245,7 +247,7 @@ theorem chartDifferentialsAssociatedCotangentIso_hom (q : Y ⟶ Bb) (a : Z ⟶ Y
             (chartToSpace B S hS Z A ≫ a) hc).hom ≫
           (representedAssociatedModule B S hS ((SmallEtale.toOver B S hS Z.obj).obj A)
             (schemeSpace ((SmallEtale.toOver B S hS Z.obj).obj A)).property).map
-              ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).map
+              ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).map
                 (Scheme.Hom.cotangentSheafIso ((BigFppfOver.toScheme B S hS).map k)).hom) :=
   congrArg Iso.hom
     (chartDifferentialsAssociatedCotangentIso_eq B S hS q a w v k hw hv hsq A r hc)
@@ -260,7 +262,7 @@ theorem chartDifferentialsAssociatedCotangentIso_inv (q : Y ⟶ Bb) (a : Z ⟶ Y
     (chartDifferentialsAssociatedCotangentIso B S hS q a w v k hw hv hsq A r hc).inv =
       ((representedAssociatedModule B S hS ((SmallEtale.toOver B S hS Z.obj).obj A)
             (schemeSpace ((SmallEtale.toOver B S hS Z.obj).obj A)).property).map
-            ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).map
+            ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).map
               (Scheme.Hom.cotangentSheafIso ((BigFppfOver.toScheme B S hS).map k)).inv) ≫
           (chartCompositeDifferentialsAssociatedIso B S hS q w v k hw hv hsq r
             (chartToSpace B S hS Z A ≫ a) hc).inv) ≫
@@ -274,3 +276,4 @@ theorem chartDifferentialsAssociatedCotangentIso_inv (q : Y ⟶ Bb) (a : Z ⟶ Y
 end AlgebraicGeometry.Space
 
 end
+end Stacks

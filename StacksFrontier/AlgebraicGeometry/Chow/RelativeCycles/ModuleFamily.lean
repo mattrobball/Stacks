@@ -92,10 +92,10 @@ theorem relativeDimension_le_of_mem_of_topologicalKrullDim_le (C : ChowSituation
   have hJsupp : (J.support : Set Y) = closure ({x} : Set Y) :=
     Scheme.IdealSheafData.coe_support_vanishingIdeal _
   have : IrreducibleSpace J.subscheme :=
-    Scheme.IdealSheafData.irreducibleSpace_subscheme Y J (by
+    AlgebraicGeometry.Scheme.IdealSheafData.irreducibleSpace_subscheme Y J (by
       rw [J.range_subschemeι, hJsupp]
       exact isIrreducible_singleton.closure)
-  have : IsIntegral J.subscheme := isIntegral_of_irreducibleSpace_of_isReduced J.subscheme
+  have : AlgebraicGeometry.IsIntegral J.subscheme := isIntegral_of_irreducibleSpace_of_isReduced J.subscheme
   have hJη : IsGenericPoint (J.subschemeι (genericPoint J.subscheme))
       (closure ({x} : Set Y)) := by
     rw [isGenericPoint_def, ← Set.image_singleton,
@@ -127,7 +127,7 @@ residue field of the point it lies over, hence locally Noetherian, and quasi-coh
 (Stacks 01BG) and finite type (Stacks 01B6) are both stable under pullback. -/
 instance fiberModule_isCoherent (f : X ⟶ S) [LocallyOfFiniteType f] (F : X.Modules)
     [F.IsFiniteType] [F.IsQuasicoherent] (s : S) :
-    ((Scheme.Modules.pullback (f.fiberι s)).obj F).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (f.fiberι s)).obj F)) :=
   have : IsLocallyNoetherian (f.fiber s) :=
     LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField s)
   Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isQuasicoherent_of_isFiniteType _

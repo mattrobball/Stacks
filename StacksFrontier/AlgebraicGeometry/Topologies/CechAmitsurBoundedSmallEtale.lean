@@ -40,16 +40,18 @@ image family in `Over S` under `AlgebraicGeometry.SmallEtale.toOver`, with the s
 * [Stacks Project, Tag 00WV](https://stacks.math.columbia.edu/tag/00WV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.CechSite
 
 universe v u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Standard coverings of the bounded small étale site -/
 
@@ -136,3 +138,4 @@ public theorem isZero_cechCohomology_succ_associatedPresheaf (F : S.Modules)
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

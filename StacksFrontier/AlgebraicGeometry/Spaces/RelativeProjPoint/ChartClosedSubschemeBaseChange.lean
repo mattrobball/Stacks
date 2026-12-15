@@ -40,10 +40,11 @@ restriction along `k` as in
 * [Stacks Project, Tag 0801](https://stacks.math.columbia.edu/tag/0801)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.RelativeProj (relativeProj)
 open Stacks.AlgebraicGeometry.RelativeProjGradedIdeal
 
@@ -262,3 +263,4 @@ theorem etale_toScheme_map_of_isEtale
 end AlgebraicGeometry.Space.RelativeProjSituation
 
 end
+end Stacks

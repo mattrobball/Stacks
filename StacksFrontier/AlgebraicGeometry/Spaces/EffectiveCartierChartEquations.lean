@@ -48,9 +48,9 @@ namespace AlgebraicGeometry.Space
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-local notation "𝒯" => BigFppfOver.toScheme B S hS
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
 
 open Stacks.Divisors in
 /-- **Local regular equations of an effective Cartier divisor on a scheme of the site.** Let
@@ -59,11 +59,11 @@ identified with the closed immersion of `J` by an isomorphism `ε`. For every po
 every open `O` of `W` containing `j(v)` there are an open subobject `ι : A ⟶ W` of the site with
 `A` affine, contained in `O` and through `j(v)`, and a nonzerodivisor `f` on `A` such that the
 fibre product `P ×_W A` of the site is the closed subscheme of `A` cut out by `f`. -/
-theorem exists_regular_equation_of_isEffectiveCartierDivisor {W P : BigFppfOver B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_regular_equation_of_isEffectiveCartierDivisor {W P : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     (j : P ⟶ W) (J : ((𝒯).obj W).IdealSheafData) (hJ : Stacks.Divisors.IsEffectiveCartierDivisor J)
     (ε : (𝒯).obj P ≅ J.subscheme) (hε : (𝒯).map j = ε.hom ≫ J.subschemeι)
     (v : (𝒯).obj P) (O : ((𝒯).obj W).Opens) (hvO : (𝒯).map j v ∈ O) :
-    ∃ (U R : BigFppfOver B S hS) (ι : U ⟶ W) (r : R ⟶ P) (k : R ⟶ U) (w : (𝒯).obj U),
+    ∃ (U R : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (ι : U ⟶ W) (r : R ⟶ P) (k : R ⟶ U) (w : (𝒯).obj U),
       _root_.AlgebraicGeometry.IsOpenImmersion ((𝒯).map ι) ∧ IsAffine ((𝒯).obj U) ∧
       Set.range ((𝒯).map ι) ⊆ O ∧ (𝒯).map ι w = (𝒯).map j v ∧ IsPullback r k j ι ∧
       ∃ (f : Γ((𝒯).obj U, ⊤))
@@ -78,9 +78,9 @@ theorem exists_regular_equation_of_isEffectiveCartierDivisor {W P : BigFppfOver 
     exists_affineOpen_ideal_eq_span_of_isEffectiveCartierDivisor_comap J hJO x hvO
   have : IsAffine A.toScheme := hA
   have hcA : B.Contains A.toScheme :=
-    BigFppfSite.contains_of_locallyOfFinitePresentation B A.ι W.left.property
-  let U : BigFppfOver B S hS := BigFppfOver.siteObjectOver B S hS W hcA A.ι
-  let ι : U ⟶ W := BigFppfOver.siteMapOver B S hS W hcA A.ι
+    Stacks.AlgebraicGeometry.BigFppfSite.contains_of_locallyOfFinitePresentation B A.ι W.left.property
+  let U : Stacks.AlgebraicGeometry.BigFppfOver B S hS := Stacks.AlgebraicGeometry.BigFppfOver.siteObjectOver B S hS W hcA A.ι
+  let ι : U ⟶ W := Stacks.AlgebraicGeometry.BigFppfOver.siteMapOver B S hS W hcA A.ι
   have hι : (𝒯).map ι = A.ι := rfl
   -- the equation on `A`
   have hT : IsAffineOpen (⊤ : A.toScheme.Opens) := isAffineOpen_top A.toScheme
@@ -122,17 +122,17 @@ on the chart.** Let `e : W ⟶ X` be an étale morphism from a scheme of the sit
 space and `j : P ⟶ W` a morphism of the site identified with the closed immersion of an effective
 Cartier divisor `J` on `W`. If `P ⟶ W ⟶ X` is a closed immersion, its range is an effective
 Cartier divisor on `X` (Stacks 083B). -/
-theorem isEffectiveCartierDivisor_range_of_etaleChart_of_ideal
-    {X : AlgebraicSpaces B S hS} {W P : BigFppfOver B S hS} (e : yoneda.obj W ⟶ X.obj)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isEffectiveCartierDivisor_range_of_etaleChart_of_ideal
+    {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {W P : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (e : yoneda.obj W ⟶ X.obj)
     (he : (MorphismProperty.inverseImage @Etale (𝒯)).presheaf e) (j : P ⟶ W)
-    (hπ : IsClosedImmersion B S hS (yoneda.map j ≫ e))
+    (hπ : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS (yoneda.map j ≫ e))
     (J : ((𝒯).obj W).IdealSheafData) (hJ : Stacks.Divisors.IsEffectiveCartierDivisor J)
     (ε : (𝒯).obj P ≅ J.subscheme) (hε : (𝒯).map j = ε.hom ≫ J.subschemeι) :
-    Space.IsEffectiveCartierDivisor B S hS X
-      ⟨Subfunctor.range (yoneda.map j ≫ e), isClosedSubspace_range_of_isClosedImmersion B S hS _
-        (isAlgebraicSpace_yoneda B S hS P) hπ⟩ :=
-  isEffectiveCartierDivisor_range_of_etaleChart e he j hπ fun v O hvO =>
-    exists_regular_equation_of_isEffectiveCartierDivisor j J hJ ε hε v O hvO
+    Stacks.AlgebraicGeometry.Space.IsEffectiveCartierDivisor B S hS X
+      ⟨Subfunctor.range (yoneda.map j ≫ e), Stacks.AlgebraicGeometry.Space.isClosedSubspace_range_of_isClosedImmersion B S hS _
+        (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P) hπ⟩ :=
+  Stacks.AlgebraicGeometry.Space.isEffectiveCartierDivisor_range_of_etaleChart e he j hπ fun v O hvO =>
+    Stacks.AlgebraicGeometry.Space.exists_regular_equation_of_isEffectiveCartierDivisor j J hJ ε hε v O hvO
 
 end AlgebraicGeometry.Space
 

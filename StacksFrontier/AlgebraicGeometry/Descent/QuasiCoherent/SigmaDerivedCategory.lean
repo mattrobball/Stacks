@@ -79,18 +79,20 @@ the pullback–pushforward adjunction.
 * [Stacks Project, Tag 079W](https://stacks.math.columbia.edu/tag/079W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {I : Type u} (Z : I → Scheme.{u})
+variable {I : Type u} (Z : I → AlgebraicGeometry.Scheme.{u})
 
 /-- **The derived pullback along a summand chart of a coproduct of schemes is degreewise
 restriction.** As an isomorphism of functors `CochainComplex (∐ Z).Modules ℤ ⥤ D(𝒪_{Z i})`,
@@ -108,7 +110,7 @@ through `Q` by `CategoryTheory.Functor.mapDerivedCategoryFactors`. -/
 def derivedPullbackSigmaιFactors (i : I) :
     DerivedCategory.Q ⋙ Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         (Sigma.ι Z i).toLRSHom.toShHom ≅
-      (Scheme.Modules.pullback (Sigma.ι Z i)).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+      (AlgebraicGeometry.Scheme.Modules.pullback (Sigma.ι Z i)).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         DerivedCategory.Q :=
   letI : PreservesFiniteLimits (modulePullback (Sigma.ι Z i).toLRSHom.toShHom) :=
     preservesFiniteLimits_pullback_of_flat (Sigma.ι Z i)
@@ -122,7 +124,7 @@ def derivedPullbackSigmaιFactors (i : I) :
 /-- A family of quasi-isomorphisms between the restrictions to the summands of two complexes on
 `∐ Z` is the restriction of a quasi-isomorphism of complexes on `∐ Z`. -/
 private theorem exists_quasiIso_of_forall_quasiIso
-    {K L : CochainComplex (∐ Z : Scheme.{u}).Modules ℤ}
+    {K L : CochainComplex (∐ Z : AlgebraicGeometry.Scheme.{u}).Modules ℤ}
     (f : ∀ i, (sigmaComplexFunctor Z).obj K i ⟶ (sigmaComplexFunctor Z).obj L i)
     (hf : ∀ i, QuasiIso (f i)) : ∃ g : K ⟶ L, (∀ i, (sigmaComplexFunctor Z).map g i = f i) ∧
       QuasiIso g :=
@@ -143,7 +145,7 @@ equivalence, so the `Yᵢ` assemble into a complex on `∐ Z` and the two legs i
 complexes there; those are quasi-isomorphisms because they are so summand by summand
 (`AlgebraicGeometry.quasiIso_of_quasiIso_pullback_sigmaι`). -/
 theorem nonempty_iso_Q_of_forall_iso_Q_sigmaι
-    (K P : CochainComplex (∐ Z : Scheme.{u}).Modules ℤ)
+    (K P : CochainComplex (∐ Z : AlgebraicGeometry.Scheme.{u}).Modules ℤ)
     (h : ∀ i, DerivedCategory.Q.obj ((sigmaComplexFunctor Z).obj K i) ≅
       DerivedCategory.Q.obj ((sigmaComplexFunctor Z).obj P i)) :
     Nonempty (DerivedCategory.Q.obj K ≅ DerivedCategory.Q.obj P) := by
@@ -183,11 +185,11 @@ restriction to the summand `i` through `Q`. Two morphisms between classes of com
 
 See the implementation notes of this file for the argument. -/
 theorem eq_of_forall_map_eq_of_factors_Q
-    (G : ∀ i, DerivedCategory (∐ Z : Scheme.{u}).Modules ⥤ DerivedCategory (Z i).Modules)
+    (G : ∀ i, DerivedCategory (∐ Z : AlgebraicGeometry.Scheme.{u}).Modules ⥤ DerivedCategory (Z i).Modules)
     (κ : ∀ i, DerivedCategory.Q ⋙ G i ≅
-      (Scheme.Modules.pullback (Sigma.ι Z i)).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+      (AlgebraicGeometry.Scheme.Modules.pullback (Sigma.ι Z i)).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         DerivedCategory.Q)
-    {A B : CochainComplex (∐ Z : Scheme.{u}).Modules ℤ}
+    {A B : CochainComplex (∐ Z : AlgebraicGeometry.Scheme.{u}).Modules ℤ}
     (f g : DerivedCategory.Q.obj A ⟶ DerivedCategory.Q.obj B)
     (h : ∀ i, (G i).map f = (G i).map g) : f = g := by
   classical
@@ -206,10 +208,10 @@ theorem eq_of_forall_map_eq_of_factors_Q
     intro i
     rw [← hfac, ← hgac, (G i).map_comp, (G i).map_comp, h i]
   have hQ : ∀ i, DerivedCategory.Q.map
-        (((Scheme.Modules.pullback (Sigma.ι Z i)).mapHomologicalComplex
+        (((AlgebraicGeometry.Scheme.Modules.pullback (Sigma.ι Z i)).mapHomologicalComplex
           (ComplexShape.up ℤ)).map (s' ≫ u)) =
       DerivedCategory.Q.map
-        (((Scheme.Modules.pullback (Sigma.ι Z i)).mapHomologicalComplex
+        (((AlgebraicGeometry.Scheme.Modules.pullback (Sigma.ι Z i)).mapHomologicalComplex
           (ComplexShape.up ℤ)).map v) := by
     intro i
     have n1 := (κ i).hom.naturality (s' ≫ u)
@@ -217,21 +219,21 @@ theorem eq_of_forall_map_eq_of_factors_Q
     simp only [Functor.comp_map] at n1 n2
     rw [← cancel_epi ((κ i).hom.app Y'), ← n1, ← n2, hG i]
   have hQh : ∀ i, DerivedCategory.Qh.map ((HomotopyCategory.quotient _ _).map
-        (((Scheme.Modules.pullback (Sigma.ι Z i)).mapHomologicalComplex
+        (((AlgebraicGeometry.Scheme.Modules.pullback (Sigma.ι Z i)).mapHomologicalComplex
           (ComplexShape.up ℤ)).map (s' ≫ u))) =
       DerivedCategory.Qh.map ((HomotopyCategory.quotient _ _).map
-        (((Scheme.Modules.pullback (Sigma.ι Z i)).mapHomologicalComplex
+        (((AlgebraicGeometry.Scheme.Modules.pullback (Sigma.ι Z i)).mapHomologicalComplex
           (ComplexShape.up ℤ)).map v)) := by
     intro i
     rw [← cancel_mono ((DerivedCategory.quotientCompQhIso (Z i).Modules).hom.app _),
       DerivedCategory.quotientCompQhIso_hom_naturality,
       DerivedCategory.quotientCompQhIso_hom_naturality, hQ i]
   have key : ∀ i, ∃ (Yc : CochainComplex (Z i).Modules ℤ)
-      (τ : ((Scheme.Modules.pullback (Sigma.ι Z i)).mapHomologicalComplex
+      (τ : ((AlgebraicGeometry.Scheme.Modules.pullback (Sigma.ι Z i)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj B ⟶ Yc), QuasiIso τ ∧
-      Nonempty (Homotopy ((((Scheme.Modules.pullback (Sigma.ι Z i)).mapHomologicalComplex
+      Nonempty (Homotopy ((((AlgebraicGeometry.Scheme.Modules.pullback (Sigma.ι Z i)).mapHomologicalComplex
           (ComplexShape.up ℤ)).map (s' ≫ u)) ≫ τ)
-        ((((Scheme.Modules.pullback (Sigma.ι Z i)).mapHomologicalComplex
+        ((((AlgebraicGeometry.Scheme.Modules.pullback (Sigma.ι Z i)).mapHomologicalComplex
           (ComplexShape.up ℤ)).map v) ≫ τ)) := by
     intro i
     obtain ⟨Yh, σ, hσ, hcomm⟩ := (MorphismProperty.map_eq_iff_postcomp DerivedCategory.Qh
@@ -271,11 +273,11 @@ through `Q`. Two morphisms of `D(𝒪_{∐ Z})` with the same image under every 
 Every object of the derived category is isomorphic to the class of a complex, so this is
 `AlgebraicGeometry.eq_of_forall_map_eq_of_factors_Q` conjugated by two such isomorphisms. -/
 theorem eq_of_forall_map_eq_of_factors
-    (G : ∀ i, DerivedCategory (∐ Z : Scheme.{u}).Modules ⥤ DerivedCategory (Z i).Modules)
+    (G : ∀ i, DerivedCategory (∐ Z : AlgebraicGeometry.Scheme.{u}).Modules ⥤ DerivedCategory (Z i).Modules)
     (κ : ∀ i, DerivedCategory.Q ⋙ G i ≅
-      (Scheme.Modules.pullback (Sigma.ι Z i)).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+      (AlgebraicGeometry.Scheme.Modules.pullback (Sigma.ι Z i)).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         DerivedCategory.Q)
-    {A B : DerivedCategory (∐ Z : Scheme.{u}).Modules} {f g : A ⟶ B}
+    {A B : DerivedCategory (∐ Z : AlgebraicGeometry.Scheme.{u}).Modules} {f g : A ⟶ B}
     (h : ∀ i, (G i).map f = (G i).map g) : f = g := by
   obtain ⟨A', ⟨a⟩⟩ : ∃ A', Nonempty (DerivedCategory.Q.obj A' ≅ A) :=
     ⟨_, ⟨DerivedCategory.Q.objObjPreimageIso A⟩⟩
@@ -293,7 +295,7 @@ equal. The index type is arbitrary, and there is no hypothesis on the family of 
 This is `AlgebraicGeometry.eq_of_forall_map_eq_of_factors` at the factorization
 `AlgebraicGeometry.derivedPullbackSigmaιFactors`. -/
 theorem eq_of_forall_derivedPullback_sigmaι_map_eq
-    {A B : DerivedCategory (∐ Z : Scheme.{u}).Modules} {f g : A ⟶ B}
+    {A B : DerivedCategory (∐ Z : AlgebraicGeometry.Scheme.{u}).Modules} {f g : A ⟶ B}
     (h : ∀ i, (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         (Sigma.ι Z i).toLRSHom.toShHom).map f =
       (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
@@ -327,7 +329,7 @@ hypothesis `h` is a statement about maps of complexes on the summands, and the c
 equation in `D(𝒪_{∐ Z})`. It is
 `AlgebraicGeometry.eq_of_forall_derivedPullback_sigmaι_map_eq` with the factorization applied at
 each summand. -/
-theorem Q_map_eq_comp_of_forall_sigmaι {A B C : CochainComplex (∐ Z : Scheme.{u}).Modules ℤ}
+theorem Q_map_eq_comp_of_forall_sigmaι {A B C : CochainComplex (∐ Z : AlgebraicGeometry.Scheme.{u}).Modules ℤ}
     (p : A ⟶ B) (a : A ⟶ C) (β : DerivedCategory.Q.obj B ⟶ DerivedCategory.Q.obj C)
     (bi : ∀ i, DerivedCategory.Q.obj ((sigmaComplexFunctor Z).obj B i) ⟶
       DerivedCategory.Q.obj ((sigmaComplexFunctor Z).obj C i))
@@ -335,9 +337,9 @@ theorem Q_map_eq_comp_of_forall_sigmaι {A B C : CochainComplex (∐ Z : Scheme.
       (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         (Sigma.ι Z i).toLRSHom.toShHom).map β ≫ (derivedPullbackSigmaιFactors Z i).hom.app C)
     (h : ∀ i, DerivedCategory.Q.map
-        (((Scheme.Modules.pullback (Sigma.ι Z i)).mapHomologicalComplex
+        (((AlgebraicGeometry.Scheme.Modules.pullback (Sigma.ι Z i)).mapHomologicalComplex
           (ComplexShape.up ℤ)).map a) =
-      DerivedCategory.Q.map (((Scheme.Modules.pullback (Sigma.ι Z i)).mapHomologicalComplex
+      DerivedCategory.Q.map (((AlgebraicGeometry.Scheme.Modules.pullback (Sigma.ι Z i)).mapHomologicalComplex
           (ComplexShape.up ℤ)).map p) ≫ bi i) :
     DerivedCategory.Q.map a = DerivedCategory.Q.map p ≫ β :=
   eq_of_forall_derivedPullback_sigmaι_map_eq Z fun i =>
@@ -347,7 +349,7 @@ theorem Q_map_eq_comp_of_forall_sigmaι {A B C : CochainComplex (∐ Z : Scheme.
 factorization `AlgebraicGeometry.derivedPullbackSigmaιFactors` turns the derived pullback of
 `β` to the summand `i` into a morphism between the classes of the degreewise restrictions,
 which is the datum `AlgebraicGeometry.Q_map_eq_comp_of_forall_sigmaι` asks for. -/
-theorem exists_restrict_sigmaι {B C : CochainComplex (∐ Z : Scheme.{u}).Modules ℤ}
+theorem exists_restrict_sigmaι {B C : CochainComplex (∐ Z : AlgebraicGeometry.Scheme.{u}).Modules ℤ}
     (β : DerivedCategory.Q.obj B ⟶ DerivedCategory.Q.obj C) :
     ∃ bi : ∀ i, DerivedCategory.Q.obj ((sigmaComplexFunctor Z).obj B i) ⟶
       DerivedCategory.Q.obj ((sigmaComplexFunctor Z).obj C i),
@@ -362,3 +364,4 @@ theorem exists_restrict_sigmaι {B C : CochainComplex (∐ Z : Scheme.{u}).Modul
 end AlgebraicGeometry
 
 end
+end Stacks

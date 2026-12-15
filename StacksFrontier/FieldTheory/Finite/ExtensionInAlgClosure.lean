@@ -19,7 +19,9 @@ powers of Frobenius in [Stacks, Tag 03UZ].
 
 @[expose] public section
 
+namespace Stacks
 namespace FiniteField
+open scoped _root_.FiniteField
 
 /-- **A finite extension of degree `n` of a finite field inside an algebraic closure.** -/
 theorem exists_intermediateField_card_eq_pow (k : Type*) [Field k] [Fintype k] (kbar : Type*)
@@ -55,3 +57,4 @@ theorem exists_intermediateField_card_eq_pow (k : Type*) [Field k] [Fintype k] (
     exact (Nat.mul_left_cancel hq (Nat.pow_right_injective hp.out.two_le h)).symm
 
 end FiniteField
+end Stacks

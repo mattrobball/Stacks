@@ -33,16 +33,18 @@ index set one universe up the scheme-level statement is false
 * [Stacks Project, Tag 07SF](https://stacks.math.columbia.edu/tag/07SF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.LimitSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (A : LimitSituation B S hS hZ X)
 
 /-- The limit of a limit situation is an algebraic space, for an index set below the cofinality
@@ -64,10 +66,11 @@ cofinality of the site's size cutoff. -/
 @[stacks 07SI]
 theorem isSectionsColimit (hI : #A.I < B.cutoff.ord.cof)
     (F₀ : Modules.{u, u} B S hS (A.stage A.base).obj (A.stage A.base).property)
-    (hF₀ : F₀.IsQuasicoherentOnSite) :
+    (hF₀ : (SheafOfModules.IsQuasicoherentOnSite F₀)) :
     A.IsSectionsColimit F₀ (A.isAlgebraicSpace_of_mk_lt hI) :=
   A.isSectionsColimit_of_isQuasicoherent F₀ (A.isAlgebraicSpace_of_mk_lt hI) hI hF₀
 
 end AlgebraicGeometry.Space.LimitSituation
 
 end
+end Stacks

@@ -35,15 +35,17 @@ In the namespace `AlgebraicGeometry.Space`:
 * [Stacks Project, Tag 086X](https://stacks.math.columbia.edu/tag/086X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `j : X ⟶ Z` be a closed immersion and `g : Z ⟶ Y` a morphism of finite presentation of
 algebraic spaces over `S`, with `Y` quasi-compact and quasi-separated and `j ≫ g` separated. Then
@@ -202,3 +204,4 @@ theorem exists_isLimit_isProper_isFinitePresentation_of_embedding_of_closedSubsp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

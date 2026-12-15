@@ -32,15 +32,17 @@ Finite presentation of the descended module is
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 open QuasiCoherentDescent in
@@ -49,7 +51,7 @@ theorem transitionOn_hom {I : Type*} (Yi : I → AlgebraicSpaces B S hS) (f : �
     (F : ∀ i, Modules.{u, u} B S hS (Yi i).obj (Yi i).property)
     (φ : ∀ i j, (modulePullback B S hS (pairFst B S hS Yi f i j)).obj (F i) ≅
       (modulePullback B S hS (pairSnd B S hS Yi f i j)).obj (F j))
-    {T : AlgebraicSpaces B S hS} (i j : I) (v : T ⟶ pair B S hS Yi f i j)
+    {T : AlgebraicSpaces B S hS} (i j : I) (v : T ⟶ QuasiCoherentDescent.pair B S hS Yi f i j)
     (vi : T ⟶ Yi i) (vj : T ⟶ Yi j) (hi : v ≫ pairFst B S hS Yi f i j = vi)
     (hj : v ≫ pairSnd B S hS Yi f i j = vj) :
     (transitionOn B S hS Yi f F φ i j v vi vj hi hj).hom =
@@ -63,7 +65,7 @@ theorem transitionOn_unit_trans (g : Y ⟶ X) {F : Modules.{u, u} B S hS Y.obj Y
     (φ : (modulePullback B S hS (pairFst B S hS (fun _ : Unit => Y) (fun _ => g) () ())).obj F ≅
       (modulePullback B S hS (pairSnd B S hS (fun _ : Unit => Y) (fun _ => g) () ())).obj F)
     (T : AlgebraicSpaces B S hS) (vi vj vk : T ⟶ Y)
-    (vij vjk vik : T ⟶ pair B S hS (fun _ : Unit => Y) (fun _ => g) () ())
+    (vij vjk vik : T ⟶ QuasiCoherentDescent.pair B S hS (fun _ : Unit => Y) (fun _ => g) () ())
     (hij₀ : vij ≫ pairFst B S hS (fun _ : Unit => Y) (fun _ => g) () () = vi)
     (hij₁ : vij ≫ pairSnd B S hS (fun _ : Unit => Y) (fun _ => g) () () = vj)
     (hjk₀ : vjk ≫ pairFst B S hS (fun _ : Unit => Y) (fun _ => g) () () = vj)
@@ -85,11 +87,11 @@ open QuasiCoherentDescent in
 /-- The descent datum relative to a single morphism given by a quasi-coherent module and an
 isomorphism satisfying the cocycle condition read through two-sided restriction. -/
 noncomputable def descentDatumOfIso (g : Y ⟶ X) {F : Modules.{u, u} B S hS Y.obj Y.property}
-    (hF : F.IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (φ : (modulePullback B S hS (pairFst B S hS (fun _ : Unit => Y) (fun _ => g) () ())).obj F ≅
       (modulePullback B S hS (pairSnd B S hS (fun _ : Unit => Y) (fun _ => g) () ())).obj F)
     (hφ : ∀ (T : AlgebraicSpaces B S hS) (vi vj vk : T ⟶ Y)
-      (vij vjk vik : T ⟶ pair B S hS (fun _ : Unit => Y) (fun _ => g) () ())
+      (vij vjk vik : T ⟶ QuasiCoherentDescent.pair B S hS (fun _ : Unit => Y) (fun _ => g) () ())
       (hij₀ : vij ≫ pairFst B S hS (fun _ : Unit => Y) (fun _ => g) () () = vi)
       (hij₁ : vij ≫ pairSnd B S hS (fun _ : Unit => Y) (fun _ => g) () () = vj)
       (hjk₀ : vjk ≫ pairFst B S hS (fun _ : Unit => Y) (fun _ => g) () () = vj)
@@ -133,11 +135,11 @@ open QuasiCoherentDescent in
 module `M` on `X` carries `φ` to the canonical comparison of the two inverse images of `M`. -/
 theorem descentDatumOfIso_naturality (g : Y ⟶ X) (hg : ∀ _ : Unit, IsEtale B S hS g.hom)
     {F : Modules.{u, u} B S hS Y.obj Y.property}
-    (hF : F.IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (φ : (modulePullback B S hS (pairFst B S hS (fun _ : Unit => Y) (fun _ => g) () ())).obj F ≅
       (modulePullback B S hS (pairSnd B S hS (fun _ : Unit => Y) (fun _ => g) () ())).obj F)
     (hφ : ∀ (T : AlgebraicSpaces B S hS) (vi vj vk : T ⟶ Y)
-      (vij vjk vik : T ⟶ pair B S hS (fun _ : Unit => Y) (fun _ => g) () ())
+      (vij vjk vik : T ⟶ QuasiCoherentDescent.pair B S hS (fun _ : Unit => Y) (fun _ => g) () ())
       (hij₀ : vij ≫ pairFst B S hS (fun _ : Unit => Y) (fun _ => g) () () = vi)
       (hij₁ : vij ≫ pairSnd B S hS (fun _ : Unit => Y) (fun _ => g) () () = vj)
       (hjk₀ : vjk ≫ pairFst B S hS (fun _ : Unit => Y) (fun _ => g) () () = vj)
@@ -147,7 +149,7 @@ theorem descentDatumOfIso_naturality (g : Y ⟶ X) (hg : ∀ _ : Unit, IsEtale B
       moduleHomRestrict₂ F F vij _ _ vi vj hij₀ hij₁ φ.hom ≫
           moduleHomRestrict₂ F F vjk _ _ vj vk hjk₀ hjk₁ φ.hom =
         moduleHomRestrict₂ F F vik _ _ vi vk hik₀ hik₁ φ.hom)
-    {M : Modules.{u, u} B S hS X.obj X.property} (hM : M.IsQuasicoherentOnSite)
+    {M : Modules.{u, u} B S hS X.obj X.property} (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (e : descentDatumOfIso B S hS g hF φ hφ ⟶
       etaleCanonicalDescentDatum B S hS (fun _ : Unit => Y) (fun _ => g) hg M hM) :
     (modulePullback B S hS (pairFst B S hS (fun _ : Unit => Y) (fun _ => g) () ())).map (e.app ()) ≫
@@ -173,14 +175,14 @@ inverse image of a finitely presented `𝒪_X`-module `M`, through an isomorphis
 theorem exists_descent_of_isEtale (g : Y ⟶ X) (hg : IsEtale B S hS g.hom)
     (hcov : IsEtaleCovering B S hS (fun _ : Unit => Y.obj) (fun _ => g.hom))
     (hsurj : IsSurjective B S hS g.hom) {F : Modules.{u, u} B S hS Y.obj Y.property}
-    (hF : F.IsFinitePresentationOnSite)
+    (hF : (SheafOfModules.IsFinitePresentationOnSite F))
     (φ : (modulePullback B S hS (pairFst B S hS (fun _ : Unit => Y) (fun _ => g) () ())).obj F ⟶
       (modulePullback B S hS (pairSnd B S hS (fun _ : Unit => Y) (fun _ => g) () ())).obj F)
     (φ' : (modulePullback B S hS (pairSnd B S hS (fun _ : Unit => Y) (fun _ => g) () ())).obj F ⟶
       (modulePullback B S hS (pairFst B S hS (fun _ : Unit => Y) (fun _ => g) () ())).obj F)
     (h₁ : φ ≫ φ' = 𝟙 _) (h₂ : φ' ≫ φ = 𝟙 _)
     (hφ : ∀ (T : AlgebraicSpaces B S hS) (vi vj vk : T ⟶ Y)
-      (vij vjk vik : T ⟶ pair B S hS (fun _ : Unit => Y) (fun _ => g) () ())
+      (vij vjk vik : T ⟶ QuasiCoherentDescent.pair B S hS (fun _ : Unit => Y) (fun _ => g) () ())
       (hij₀ : vij ≫ pairFst B S hS (fun _ : Unit => Y) (fun _ => g) () () = vi)
       (hij₁ : vij ≫ pairSnd B S hS (fun _ : Unit => Y) (fun _ => g) () () = vj)
       (hjk₀ : vjk ≫ pairFst B S hS (fun _ : Unit => Y) (fun _ => g) () () = vj)
@@ -190,7 +192,7 @@ theorem exists_descent_of_isEtale (g : Y ⟶ X) (hg : IsEtale B S hS g.hom)
       moduleHomRestrict₂ F F vij _ _ vi vj hij₀ hij₁ φ ≫
           moduleHomRestrict₂ F F vjk _ _ vj vk hjk₀ hjk₁ φ =
         moduleHomRestrict₂ F F vik _ _ vi vk hik₀ hik₁ φ) :
-    ∃ (M : Modules.{u, u} B S hS X.obj X.property) (_ : M.IsFinitePresentationOnSite)
+    ∃ (M : Modules.{u, u} B S hS X.obj X.property) (_ : (SheafOfModules.IsFinitePresentationOnSite M))
       (α : F ≅ (modulePullback B S hS g).obj M),
       (modulePullback B S hS (pairFst B S hS (fun _ : Unit => Y) (fun _ => g) () ())).map α.hom ≫
           (canonicalComparison (pairFst B S hS (fun _ : Unit => Y) (fun _ => g) () ())
@@ -200,10 +202,10 @@ theorem exists_descent_of_isEtale (g : Y ⟶ X) (hg : IsEtale B S hS g.hom)
           (pairSnd B S hS (fun _ : Unit => Y) (fun _ => g) () ())).map α.hom := by
   have hf : ∀ _ : Unit, IsEtale B S hS g.hom := fun _ => hg
   obtain ⟨M', hM', ⟨e⟩⟩ := isEtaleEffective_of_isEtaleCovering B S hS (fun _ : Unit => Y)
-    (fun _ => g) hf hcov (descentDatumOfIso B S hS g (inferInstance : F.IsQuasicoherentOnSite)
+    (fun _ => g) hf hcov (descentDatumOfIso B S hS g (inferInstance : (SheafOfModules.IsQuasicoherentOnSite F))
       ⟨φ, φ', h₁, h₂⟩ hφ)
   let α : F ≅ (modulePullback B S hS g).obj M' := DescentDatum.isoApp B S hS e ()
-  have hfp : ((etaleModulePullback B S hS g hg).obj M').IsFinitePresentationOnSite :=
+  have hfp : (SheafOfModules.IsFinitePresentationOnSite ((etaleModulePullback B S hS g hg).obj M')) :=
     SheafOfModules.IsFinitePresentationOnSite.of_iso
       ((modulePullbackIsoEtaleModulePullback B S hS g hg).app M')
       (SheafOfModules.IsFinitePresentationOnSite.of_iso α hF)
@@ -213,3 +215,4 @@ theorem exists_descent_of_isEtale (g : Y ⟶ X) (hg : IsEtale B S hS g.hom)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

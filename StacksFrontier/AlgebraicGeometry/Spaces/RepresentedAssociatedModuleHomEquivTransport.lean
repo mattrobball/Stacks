@@ -110,15 +110,17 @@ Stacks 03LU, 03DU or 05ZB.
   [Tag 05ZB](https://stacks.math.columbia.edu/tag/05ZB), the tag that comparison serves.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Reading a Zariski module on a scheme of the site as an `𝒪`-module on the small étale site
 of the represented algebraic space is a left adjoint.**  It is the associated-module functor of
@@ -131,13 +133,13 @@ The left adjoint is `AlgebraicGeometry.Space.representedAssociatedModule`, by
 composite because that is the spelling `CategoryTheory.Adjunction.comp` produces, and the
 statements below are read at it. -/
 noncomputable def representedSmallEtaleAssociatedModuleAdjunction (W : BigFppfOver B S hS) :
-    _root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj W) W.left.property ⋙
         (representedSmallEtaleModuleEquivalence B S hS W).functor ⊣
       (representedSmallEtaleModuleEquivalence B S hS W).inverse ⋙
-        _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+        SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj W) W.left.property :=
-  (_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
+  (SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj W) W.left.property).comp
     (representedSmallEtaleModuleEquivalence B S hS W).toAdjunction
 
@@ -147,7 +149,7 @@ the same, the equivalence's functor being transport of modules along the identif
 two small étale sites on the nose. -/
 theorem representedAssociatedModule_eq_comp (W : BigFppfOver B S hS) :
     representedAssociatedModule B S hS W (schemeSpace W).property =
-      _root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj W) W.left.property ⋙
           (representedSmallEtaleModuleEquivalence B S hS W).functor :=
   rfl
@@ -166,17 +168,17 @@ module, with no naturality.  It is assembled from the two squares' own compariso
 Stacks 03LC (1), and `AlgebraicGeometry.Space.representedModulePullbackFunctorIso` for the lower
 one. -/
 noncomputable def schemePullbackRepresentedAssociatedModuleSquareIso :
-    Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g) ⋙
-        (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g) ⋙
+        (SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T') T'.left.property ⋙
           (representedSmallEtaleModuleEquivalence B S hS T').functor) ≅
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      (SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T) T.left.property ⋙
           (representedSmallEtaleModuleEquivalence B S hS T).functor) ⋙
         modulePullback B S hS (representedSpaceMap B S hS g) :=
   (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
-        (_root_.AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso
+        (SmallEtale.associatedModuleBaseChangeIso
           (associatedBigEtaleSite B) g.left) _ ≪≫
       Functor.associator _ _ _ ≪≫
         Functor.isoWhiskerLeft _ (representedModulePullbackFunctorIso B S hS g hg) ≪≫
@@ -192,16 +194,16 @@ It is `Stacks.CategoryTheory.transportMate` of
 hence determined by it;
 it is the unique correction under which the two transpositions correspond. -/
 noncomputable def representedAssociatedModulePullbackMate :
-    Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map g) ⋙
-        (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map g) ⋙
+        (SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T) T.left.property ⋙
             (representedSmallEtaleModuleEquivalence B S hS T).functor) ⟶
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      (SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T') T'.left.property ⋙
           (representedSmallEtaleModuleEquivalence B S hS T').functor) ⋙
         modulePushforward B S hS (representedSpaceMap B S hS g) :=
   Stacks.CategoryTheory.transportMate
-    (Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map g))
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map g))
     (representedSmallEtaleAssociatedModuleAdjunction B S hS T')
     (representedSmallEtaleAssociatedModuleAdjunction B S hS T)
     (modulePullbackAdjunction B S hS (representedSpaceMap B S hS g))
@@ -220,7 +222,7 @@ is this `rfl`. -/
 theorem representedAssociatedModulePullbackMate_eq :
     representedAssociatedModulePullbackMate B S hS g hg =
       Stacks.CategoryTheory.transportMate
-        (Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map g))
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map g))
         (representedSmallEtaleAssociatedModuleAdjunction B S hS T')
         (representedSmallEtaleAssociatedModuleAdjunction B S hS T)
         (modulePullbackAdjunction B S hS (representedSpaceMap B S hS g))
@@ -240,31 +242,31 @@ of `StacksFrontier/AlgebraicGeometry/Spaces/RepresentedModuleHomEquivTransport.l
 theorem homEquiv_representedAssociatedModulePullback
     (𝓕 : ((BigFppfOver.toScheme B S hS).obj T).Modules)
     (𝓖 : ((BigFppfOver.toScheme B S hS).obj T').Modules)
-    (u : (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj 𝓕 ⟶ 𝓖) :
+    (u : (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj 𝓕 ⟶ 𝓖) :
     (modulePullbackAdjunction B S hS (representedSpaceMap B S hS g)).homEquiv
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T) T.left.property ⋙
             (representedSmallEtaleModuleEquivalence B S hS T).functor).obj 𝓕)
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T') T'.left.property ⋙
             (representedSmallEtaleModuleEquivalence B S hS T').functor).obj 𝓖)
         ((schemePullbackRepresentedAssociatedModuleSquareIso B S hS g hg).inv.app 𝓕 ≫
-          (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          (SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj T') T'.left.property ⋙
               (representedSmallEtaleModuleEquivalence B S hS T').functor).map u) =
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      (SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T) T.left.property ⋙
             (representedSmallEtaleModuleEquivalence B S hS T).functor).map
-          ((Scheme.Modules.pullbackPushforwardAdjunction
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
             ((BigFppfOver.toScheme B S hS).map g)).homEquiv 𝓕 𝓖 u) ≫
         (Stacks.CategoryTheory.transportMate
-          (Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map g))
+          (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map g))
           (representedSmallEtaleAssociatedModuleAdjunction B S hS T')
           (representedSmallEtaleAssociatedModuleAdjunction B S hS T)
           (modulePullbackAdjunction B S hS (representedSpaceMap B S hS g))
           (schemePullbackRepresentedAssociatedModuleSquareIso B S hS g hg)).app 𝓖 :=
   Stacks.CategoryTheory.homEquiv_transport
-    (Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map g))
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map g))
     (representedSmallEtaleAssociatedModuleAdjunction B S hS T')
     (representedSmallEtaleAssociatedModuleAdjunction B S hS T)
     (modulePullbackAdjunction B S hS (representedSpaceMap B S hS g))
@@ -278,32 +280,32 @@ associated module of the Zariski transpose of `v`. -/
 theorem homEquiv_symm_representedAssociatedModulePullback
     (𝓕 : ((BigFppfOver.toScheme B S hS).obj T).Modules)
     (𝓖 : ((BigFppfOver.toScheme B S hS).obj T').Modules)
-    (v : 𝓕 ⟶ (Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map g)).obj 𝓖) :
+    (v : 𝓕 ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map g)).obj 𝓖) :
     ((modulePullbackAdjunction B S hS (representedSpaceMap B S hS g)).homEquiv
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj T) T.left.property ⋙
               (representedSmallEtaleModuleEquivalence B S hS T).functor).obj 𝓕)
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj T') T'.left.property ⋙
               (representedSmallEtaleModuleEquivalence B S hS T').functor).obj 𝓖)).symm
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj T) T.left.property ⋙
               (representedSmallEtaleModuleEquivalence B S hS T).functor).map v ≫
           (Stacks.CategoryTheory.transportMate
-            (Scheme.Modules.pullbackPushforwardAdjunction
+            (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
               ((BigFppfOver.toScheme B S hS).map g))
             (representedSmallEtaleAssociatedModuleAdjunction B S hS T')
             (representedSmallEtaleAssociatedModuleAdjunction B S hS T)
             (modulePullbackAdjunction B S hS (representedSpaceMap B S hS g))
             (schemePullbackRepresentedAssociatedModuleSquareIso B S hS g hg)).app 𝓖) =
       (schemePullbackRepresentedAssociatedModuleSquareIso B S hS g hg).inv.app 𝓕 ≫
-        (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        (SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T') T'.left.property ⋙
             (representedSmallEtaleModuleEquivalence B S hS T').functor).map
-          (((Scheme.Modules.pullbackPushforwardAdjunction
+          (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
             ((BigFppfOver.toScheme B S hS).map g)).homEquiv 𝓕 𝓖).symm v) :=
   Stacks.CategoryTheory.homEquiv_symm_transport
-    (Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map g))
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map g))
     (representedSmallEtaleAssociatedModuleAdjunction B S hS T')
     (representedSmallEtaleAssociatedModuleAdjunction B S hS T)
     (modulePullbackAdjunction B S hS (representedSpaceMap B S hS g))
@@ -320,25 +322,25 @@ by the universal property of the module of differentials; this compares what fol
 theorem unit_representedAssociatedModulePullback
     (𝓕 : ((BigFppfOver.toScheme B S hS).obj T).Modules) :
     (modulePullbackAdjunction B S hS (representedSpaceMap B S hS g)).unit.app
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj T) T.left.property ⋙
               (representedSmallEtaleModuleEquivalence B S hS T).functor).obj 𝓕) ≫
         (modulePushforward B S hS (representedSpaceMap B S hS g)).map
           ((schemePullbackRepresentedAssociatedModuleSquareIso B S hS g hg).inv.app 𝓕) =
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      (SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T) T.left.property ⋙
             (representedSmallEtaleModuleEquivalence B S hS T).functor).map
-          ((Scheme.Modules.pullbackPushforwardAdjunction
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
             ((BigFppfOver.toScheme B S hS).map g)).unit.app 𝓕) ≫
         (Stacks.CategoryTheory.transportMate
-          (Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map g))
+          (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map g))
           (representedSmallEtaleAssociatedModuleAdjunction B S hS T')
           (representedSmallEtaleAssociatedModuleAdjunction B S hS T)
           (modulePullbackAdjunction B S hS (representedSpaceMap B S hS g))
           (schemePullbackRepresentedAssociatedModuleSquareIso B S hS g hg)).app
-        ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj 𝓕) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj 𝓕) :=
   Stacks.CategoryTheory.unit_transport
-    (Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map g))
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map g))
     (representedSmallEtaleAssociatedModuleAdjunction B S hS T')
     (representedSmallEtaleAssociatedModuleAdjunction B S hS T)
     (modulePullbackAdjunction B S hS (representedSpaceMap B S hS g))
@@ -347,3 +349,4 @@ theorem unit_representedAssociatedModulePullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

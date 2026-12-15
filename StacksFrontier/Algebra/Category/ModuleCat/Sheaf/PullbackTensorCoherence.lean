@@ -117,7 +117,7 @@ twice.
 @[expose] public section
 
 open CategoryTheory MonoidalCategory TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.RingedSpace PresheafOfModules
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace PresheafOfModules
 
 open scoped TensorProduct
 
@@ -139,7 +139,7 @@ bifunctor spelling of `PresheafOfModules.tensorSheafUnit`. The two are definitio
 ascription is what lets `rw` be used in a goal mentioning it. -/
 noncomputable def tmul (A B : SheafOfModules.{u} (structureRingSheaf Z))
     (U : (Opens Z.carrier)ᵒᵖ) (a : A.val.obj U) (b : B.val.obj U) : (A ⊗ B).val.obj U :=
-  (tensorSheafUnit A B).app U (a ⊗ₜ b)
+  (PresheafOfModules.tensorSheafUnit A B).app U (a ⊗ₜ b)
 
 variable {Z}
 variable {A B D Q : SheafOfModules.{u} (structureRingSheaf Z)}

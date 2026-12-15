@@ -124,7 +124,7 @@ def GysinAtInfinityCapPresentation.ofGysinCapOfLift (C : ChowSituation.{u}) (G :
     (s : ∀ {T : Scheme.{u}} (g : T ⟶ X), [LocallyOfFiniteType g] → Γ(L g, ⊤))
     (e : ∀ {T : Scheme.{u}} (g : T ⟶ X), [LocallyOfFiniteType g] →
       (Stacks.Divisors.zeroScheme (modificationBaseChange f b g) (L g) (s g)).subscheme ≅
-        pullback (modificationProjectionAtInfinity f b) g)
+        Limits.pullback (modificationProjectionAtInfinity f b) g)
     (he : ∀ {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteType g],
       (e g).hom ≫ modificationInfinityBaseChangeOver f b g =
         modificationZeroSchemeOver C f b g (L g) (s g))

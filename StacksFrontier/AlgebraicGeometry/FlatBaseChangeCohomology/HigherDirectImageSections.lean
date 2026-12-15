@@ -92,7 +92,7 @@ resolutions, so that it is compatible with the pullback maps.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
   Stacks.Cohomology.RelativePullback
 
 universe u

@@ -48,41 +48,43 @@ and with the invariance of the genus under extension of the ground field gives t
 * [Stacks Project, Tag 04L2](https://stacks.math.columbia.edu/tag/04L2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Normalization and isomorphisms over a field -/
 
 /-- An isomorphism of proper schemes over a field identifies their normalizations, so the genera
 of the normalizations agree. -/
 public theorem genus_normalizationOverField_eq_of_isIso {k : Type u} [Field k]
-    {A B : Scheme.{u}} (a : A ⟶ Spec (.of k)) (b : B ⟶ Spec (.of k))
-    [IsProper a] [IsProper b] (f : A ⟶ B) [IsIso f] (hf : f ≫ b = a) :
+    {A B : AlgebraicGeometry.Scheme.{u}} (a : A ⟶ AlgebraicGeometry.Spec (.of k)) (b : B ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper a] [AlgebraicGeometry.IsProper b] (f : A ⟶ B) [IsIso f] (hf : f ≫ b = a) :
     genus (normalizationOverField k a ≫ a) = genus (normalizationOverField k b ≫ b) := by
   have hBfin : ∀ U : B.Opens, IsCompact (U : Set B) → (irreducibleComponents U).Finite :=
     finite_irreducibleComponents_of_locallyOfFiniteType k b
   have hAfin := finite_irreducibleComponents_of_smooth f hBfin
   have hsq := isPullback_normalizationSchemeMap_of_etale f hBfin
-  have hcomm : normalizationSchemeMap f hAfin hBfin ≫ (B.normalization hBfin ≫ b) =
-      A.normalization hAfin ≫ a := by
+  have hcomm : normalizationSchemeMap f hAfin hBfin ≫ ((AlgebraicGeometry.Scheme.normalization B hBfin) ≫ b) =
+      (AlgebraicGeometry.Scheme.normalization A hAfin) ≫ a := by
     rw [← Category.assoc, hsq.w, Category.assoc, hf]
   have hiso : IsIso (normalizationSchemeMap f hAfin hBfin) := by
-    refine ⟨hsq.lift (𝟙 _) (B.normalization hBfin ≫ inv f) (by simp), ?_, hsq.lift_fst _ _ _⟩
+    refine ⟨hsq.lift (𝟙 _) ((AlgebraicGeometry.Scheme.normalization B hBfin) ≫ inv f) (by simp), ?_, hsq.lift_fst _ _ _⟩
     refine hsq.hom_ext ?_ ?_
     · rw [Category.assoc, hsq.lift_fst, Category.comp_id, Category.id_comp]
     · rw [Category.assoc, hsq.lift_snd, Category.id_comp, ← Category.assoc, hsq.w,
         Category.assoc, IsIso.hom_inv_id, Category.comp_id]
-  have hbproper : IsProper (B.normalization hBfin ≫ b) :=
+  have hbproper : AlgebraicGeometry.IsProper ((AlgebraicGeometry.Scheme.normalization B hBfin) ≫ b) :=
     isProper_normalizationOverField_comp k b
   have hpull : IsPullback (normalizationSchemeMap f hAfin hBfin)
-      (A.normalization hAfin ≫ a) (B.normalization hBfin ≫ b)
-      (Spec.map (CommRingCat.ofHom (algebraMap k k))) := by
-    have hs : Spec.map (CommRingCat.ofHom (algebraMap k k)) = 𝟙 (Spec (.of k)) := by simp
+      ((AlgebraicGeometry.Scheme.normalization A hAfin) ≫ a) ((AlgebraicGeometry.Scheme.normalization B hBfin) ≫ b)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k))) := by
+    have hs : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k)) = 𝟙 (AlgebraicGeometry.Spec (.of k)) := by simp
     rw [hs]
     exact IsPullback.of_horiz_isIso ⟨by simpa using hcomm⟩
   exact genus_baseChange k k _ _ _ hpull
@@ -93,45 +95,45 @@ public theorem genus_normalizationOverField_eq_of_isIso {k : Type u} [Field k]
 algebraic closure of `k` is irreducible, reduced and of dimension one.  Then the geometric genus
 of `X` over `k` is the genus of the normalization of `X_{k̄}` over `k̄`. -/
 public theorem geometricGenus_eq_genus_normalizationOverField
-    (k : Type u) [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
-    (hirr : IrreducibleSpace (pullback (C := Scheme.{u}) g
-      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
-    (hred : IsReduced (pullback (C := Scheme.{u}) g
-      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
-    (hdim : topologicalKrullDim (pullback (C := Scheme.{u}) g
-      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) = 1) :
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g]
+    (hirr : IrreducibleSpace (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
+    (hred : AlgebraicGeometry.IsReduced (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
+    (hdim : topologicalKrullDim (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) = 1) :
     geometricGenus k g =
       genus (normalizationOverField (AlgebraicClosure k)
-        (pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) ≫
-        pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) := by
+        (pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) ≫
+        pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) := by
   classical
-  set a := Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))
-  have : IsNoetherian (pullback (C := Scheme.{u}) g a) := {}
-  let : Finite (irreducibleComponents (pullback (C := Scheme.{u}) g a)) :=
-    (finite_irreducibleComponents_of_isNoetherian
-      (X := pullback (C := Scheme.{u}) g a)).to_subtype
-  let : Fintype (irreducibleComponents (pullback (C := Scheme.{u}) g a)) := Fintype.ofFinite _
-  have hZ0 : (Set.univ : Set (pullback (C := Scheme.{u}) g a)) ∈
-      irreducibleComponents (pullback (C := Scheme.{u}) g a) := by
+  set a := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))
+  have : AlgebraicGeometry.IsNoetherian (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g a) := {}
+  let : Finite (irreducibleComponents (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g a)) :=
+    (AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian
+      (X := Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g a)).to_subtype
+  let : Fintype (irreducibleComponents (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g a)) := Fintype.ofFinite _
+  have hZ0 : (Set.univ : Set (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g a)) ∈
+      irreducibleComponents (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g a) := by
     rw [irreducibleComponents_eq_singleton]; rfl
-  have key : ∀ W : irreducibleComponents (pullback (C := Scheme.{u}) g a),
-      (W : Set (pullback (C := Scheme.{u}) g a)) = Set.univ := fun W ↦
+  have key : ∀ W : irreducibleComponents (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g a),
+      (W : Set (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g a)) = Set.univ := fun W ↦
     Set.eq_of_mem_singleton ((Set.ext_iff.mp irreducibleComponents_eq_singleton _).mp W.property)
-  have : Subsingleton (irreducibleComponents (pullback (C := Scheme.{u}) g a)) :=
+  have : Subsingleton (irreducibleComponents (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g a)) :=
     ⟨fun W W' ↦ Subtype.ext ((key W).trans (key W').symm)⟩
-  set Z0 : irreducibleComponents (pullback (C := Scheme.{u}) g a) := ⟨Set.univ, hZ0⟩
+  set Z0 : irreducibleComponents (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g a) := ⟨Set.univ, hZ0⟩
   have hbot : irreducibleComponentIdeal Z0 = ⊥ := by
     have htop : (⟨Z0.val, isClosed_of_mem_irreducibleComponents Z0.val Z0.property⟩ : Closeds
-        (pullback (C := Scheme.{u}) g a)) = ⊤ := rfl
-    rw [irreducibleComponentIdeal, htop, Scheme.IdealSheafData.vanishingIdeal_top,
-      Scheme.nilradical_eq_bot]
+        (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g a)) = ⊤ := rfl
+    rw [irreducibleComponentIdeal, htop, AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_top,
+      AlgebraicGeometry.Scheme.nilradical_eq_bot]
   have hiso : IsIso (irreducibleComponentIdeal Z0).subschemeι :=
-    (Scheme.isIso_subschemeι_iff_eq_bot _).2 hbot
+    (AlgebraicGeometry.Scheme.isIso_subschemeι_iff_eq_bot _).2 hbot
   have hdim' : topologicalKrullDim (irreducibleComponentIdeal Z0).subscheme = 1 := by
     rw [IsHomeomorph.topologicalKrullDim_eq _
-      (Scheme.homeoOfIso (asIso (irreducibleComponentIdeal Z0).subschemeι)).isHomeomorph]
+      (AlgebraicGeometry.Scheme.homeoOfIso (asIso (irreducibleComponentIdeal Z0).subschemeι)).isHomeomorph]
     exact hdim
-  change ∑ Z : irreducibleComponents (pullback (C := Scheme.{u}) g a),
+  change ∑ Z : irreducibleComponents (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g a),
       (if topologicalKrullDim (irreducibleComponentIdeal Z).subscheme = 1 then
         genus (normalizationOverField (AlgebraicClosure k)
             ((irreducibleComponentIdeal Z).subschemeι ≫ pullback.snd g a) ≫
@@ -146,30 +148,30 @@ algebraic closure of `k` is irreducible, reduced and of dimension one.  Then the
 of `X` over `k` is at most the genus of `X`.  The three cohomological hypotheses are those of
 [Stacks, Tag 0CE3] at the normalization morphism of `X_{k̄}`. -/
 public theorem geometricGenus_le_genus
-    (k : Type u) [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
-    (hirr : IrreducibleSpace (pullback (C := Scheme.{u}) g
-      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
-    (hred : IsReduced (pullback (C := Scheme.{u}) g
-      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
-    (hdim : topologicalKrullDim (pullback (C := Scheme.{u}) g
-      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) = 1)
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g]
+    (hirr : IrreducibleSpace (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
+    (hred : AlgebraicGeometry.IsReduced (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
+    (hdim : topologicalKrullDim (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) = 1)
     (hcoker : IsZero (cohomologyOverField (AlgebraicClosure k)
-      (pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))
+      (pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))
       (cokernel (structureSheafToPushforward (normalizationOverField (AlgebraicClosure k)
         (pullback.snd g
-          (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))))) 1))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))))) 1))
     (hker : IsZero (cohomologyOverField (AlgebraicClosure k)
-      (pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))
+      (pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))
       (kernel (structureSheafToPushforward (normalizationOverField (AlgebraicClosure k)
         (pullback.snd g
-          (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))))) 2))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))))) 2))
     (hfin : FiniteDimensional (AlgebraicClosure k) (cohomologyOverField (AlgebraicClosure k)
-      (pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))
-      (structureSheafModule (pullback (C := Scheme.{u}) g
-        (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))) 1)) :
+      (pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))
+      (structureSheafModule (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))) 1)) :
     geometricGenus k g ≤ genus g := by
   classical
-  set a := Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))
+  set a := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))
   have hfinite := isFinite_normalizationOverField (AlgebraicClosure k) (pullback.snd g a)
   have hbc : genus (pullback.snd g a) = genus g :=
     genus_baseChange k (AlgebraicClosure k) (pullback.fst g a) (pullback.snd g a) g
@@ -184,22 +186,22 @@ public theorem geometricGenus_le_genus
 integral scheme `Z` over `k` is an isomorphism, then the genus of `Z` over its field of global
 functions is its genus over `k`. -/
 public theorem genus_toSpecΓ_eq_genus
-    (k : Type u) [Field k] {Z : Scheme.{u}} [IsIntegral Z]
-    (f : Z ⟶ Spec (.of k)) [IsProper f]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] :
-    letI : Field Γ(Z, ⊤) := (isField_of_universallyClosed k f).toField
+    (k : Type u) [Field k] {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Z]
+    (f : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] :
+    letI : Field Γ(Z, ⊤) := (AlgebraicGeometry.isField_of_universallyClosed k f).toField
     genus Z.toSpecΓ = genus f := by
   let A := Γ(Z, ⊤)
-  let : Field A := (isField_of_universallyClosed k f).toField
-  let α := (Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop
+  let : Field A := (AlgebraicGeometry.isField_of_universallyClosed k f).toField
+  let α := (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop
   let : Algebra k A := α.hom.toAlgebra
-  let b : Spec (.of A) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k A))
+  let b : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))
   have : IsIso b := by
-    change IsIso (Spec.map α)
+    change IsIso (AlgebraicGeometry.Spec.map α)
     infer_instance
   have hfb : Z.toSpecΓ ≫ b = f := by
-    change Z.toSpecΓ ≫ Spec.map ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) = f
-    rw [Spec.map_comp, ← Category.assoc, ← Scheme.toSpecΓ_naturality]
+    change Z.toSpecΓ ≫ AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) = f
+    rw [AlgebraicGeometry.Spec.map_comp, ← Category.assoc, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality]
     simp
   have hsq : IsPullback (𝟙 Z) Z.toSpecΓ f b :=
     IsPullback.of_horiz_isIso ⟨by simpa using hfb.symm⟩
@@ -209,15 +211,15 @@ public theorem genus_toSpecΓ_eq_genus
 integral scheme `Z` over `k` is an isomorphism, then that field of global functions has separable
 degree one over `k`. -/
 public theorem finSepDegree_globalSections_eq_one
-    (k : Type u) [Field k] {Z : Scheme.{u}} [IsIntegral Z]
-    (f : Z ⟶ Spec (.of k)) [IsProper f]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] :
-    letI : Field Γ(Z, ⊤) := (isField_of_universallyClosed k f).toField
-    letI : Algebra k Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    (k : Type u) [Field k] {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Z]
+    (f : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] :
+    letI : Field Γ(Z, ⊤) := (AlgebraicGeometry.isField_of_universallyClosed k f).toField
+    letI : Algebra k Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
     Field.finSepDegree k Γ(Z, ⊤) = 1 := by
   let A := Γ(Z, ⊤)
-  let : Field A := (isField_of_universallyClosed k f).toField
-  let α := (Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop
+  let : Field A := (AlgebraicGeometry.isField_of_universallyClosed k f).toField
+  let α := (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop
   let : Algebra k A := α.hom.toAlgebra
   have hbij : Function.Bijective (algebraMap k A) := by
     simpa [RingHom.algebraMap_toAlgebra] using
@@ -231,33 +233,33 @@ reduced and of dimension one.  Writing `κ = Γ(X, ⊤)`, the geometric genus of
 most `[κ : k]_s · dim_κ H¹(X, 𝒪_X)`. -/
 @[stacks 0CE5 "κ = k, geometrically integral of dim 1, 0CE3's vanishings and H¹ finite"]
 public theorem geometricGenus_le_finSepDegree_mul_genus_toSpecΓ
-    (k : Type u) [Field k] {X : Scheme.{u}} [IsIntegral X] (g : X ⟶ Spec (.of k)) [IsProper g]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop)]
-    (hirr : IrreducibleSpace (pullback (C := Scheme.{u}) g
-      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
-    (hred : IsReduced (pullback (C := Scheme.{u}) g
-      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
-    (hdim : topologicalKrullDim (pullback (C := Scheme.{u}) g
-      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) = 1)
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop)]
+    (hirr : IrreducibleSpace (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
+    (hred : AlgebraicGeometry.IsReduced (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))))
+    (hdim : topologicalKrullDim (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) = 1)
     (hcoker : IsZero (cohomologyOverField (AlgebraicClosure k)
-      (pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))
+      (pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))
       (cokernel (structureSheafToPushforward (normalizationOverField (AlgebraicClosure k)
         (pullback.snd g
-          (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))))) 1))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))))) 1))
     (hker : IsZero (cohomologyOverField (AlgebraicClosure k)
-      (pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))
+      (pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))
       (kernel (structureSheafToPushforward (normalizationOverField (AlgebraicClosure k)
         (pullback.snd g
-          (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))))) 2))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))))) 2))
     (hfin : FiniteDimensional (AlgebraicClosure k) (cohomologyOverField (AlgebraicClosure k)
-      (pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))
-      (structureSheafModule (pullback (C := Scheme.{u}) g
-        (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))) 1)) :
-    letI : Field Γ(X, ⊤) := (isField_of_universallyClosed k g).toField
-    letI : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
+      (pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))
+      (structureSheafModule (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))) 1)) :
+    letI : Field Γ(X, ⊤) := (AlgebraicGeometry.isField_of_universallyClosed k g).toField
+    letI : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
     geometricGenus k g ≤ Field.finSepDegree k Γ(X, ⊤) * genus X.toSpecΓ := by
-  let : Field Γ(X, ⊤) := (isField_of_universallyClosed k g).toField
-  let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
+  let : Field Γ(X, ⊤) := (AlgebraicGeometry.isField_of_universallyClosed k g).toField
+  let : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
   have h1 : Field.finSepDegree k Γ(X, ⊤) = 1 := finSepDegree_globalSections_eq_one k g
   have h2 : genus X.toSpecΓ = genus g := genus_toSpecΓ_eq_genus k g
   change geometricGenus k g ≤ Field.finSepDegree k Γ(X, ⊤) * genus X.toSpecΓ
@@ -267,3 +269,4 @@ public theorem geometricGenus_le_finSepDegree_mul_genus_toSpecΓ
 end AlgebraicGeometry
 
 end
+end Stacks

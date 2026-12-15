@@ -32,15 +32,17 @@ equations along a section
 * [Stacks Project, Tag 08K9](https://stacks.math.columbia.edu/tag/08K9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space.HomSituation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (s : HomSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (s : HomSituation B S hS)
   (hc : ModulePushforwardCoherence B S hS)
 
 /-- The relative Hom functor acts on a section by pullback of homomorphisms. -/
@@ -77,14 +79,14 @@ def endoTargetOfModuleHom {T : s.SchemesOver}
 /-- Pullback of a section of `H' = Hom(G, F)` is conjugation by the comparison of base changes. -/
 theorem swap_homMap {U T : s.SchemesOver} (g : U ⟶ T) (α : s.swap.homAt T) :
     s.swap.homMap g α =
-      s.swapOfModuleHom (Functor.conjHom (s.baseChangeComparison g) (s.swapToModuleHom α)) :=
+      s.swapOfModuleHom (CategoryTheory.Functor.conjHom (s.baseChangeComparison g) (s.swapToModuleHom α)) :=
   rfl
 
 /-- Pullback of a section of `I = Hom(F, F)` is conjugation by the comparison of base changes. -/
 theorem endoSource_homMap {U T : s.SchemesOver} (g : U ⟶ T)
     (α : s.baseChangedModule T s.F ⟶ s.baseChangedModule T s.F) :
     s.endoSource.homMap g (s.endoSourceOfModuleHom α) =
-      s.endoSourceOfModuleHom (Functor.conjHom (s.baseChangeComparison g) α) :=
+      s.endoSourceOfModuleHom (CategoryTheory.Functor.conjHom (s.baseChangeComparison g) α) :=
   rfl
 
 /-- Pullback of a section of `I' = Hom(G, G)` is conjugation by the comparison of base
@@ -92,7 +94,7 @@ changes. -/
 theorem endoTarget_homMap {U T : s.SchemesOver} (g : U ⟶ T)
     (α : s.baseChangedModule T s.G ⟶ s.baseChangedModule T s.G) :
     s.endoTarget.homMap g (s.endoTargetOfModuleHom α) =
-      s.endoTargetOfModuleHom (Functor.conjHom (s.baseChangeComparison g) α) :=
+      s.endoTargetOfModuleHom (CategoryTheory.Functor.conjHom (s.baseChangeComparison g) α) :=
   rfl
 
 /-! ### The composition and the identity section -/
@@ -114,12 +116,12 @@ theorem compositionAt_homMap {U T : s.SchemesOver} (g : U ⟶ T)
         s.swapToModuleHom (s.swap.homMap g q.1)) =
       s.endoSource.homMap g (s.endoSourceOfModuleHom (s.toModuleHom q.2 ≫ s.swapToModuleHom q.1))
     rw [s.endoSource_homMap, s.swap_homMap, s.toModuleHom_homMap]
-    exact congrArg s.endoSourceOfModuleHom (Functor.conjHom_comp_morphism _ _ _).symm
+    exact congrArg s.endoSourceOfModuleHom (CategoryTheory.Functor.conjHom_comp_morphism _ _ _).symm
   · change s.endoTargetOfModuleHom (s.swapToModuleHom (s.swap.homMap g q.1) ≫
         s.toModuleHom (s.homMap g q.2)) =
       s.endoTarget.homMap g (s.endoTargetOfModuleHom (s.swapToModuleHom q.1 ≫ s.toModuleHom q.2))
     rw [s.endoTarget_homMap, s.swap_homMap, s.toModuleHom_homMap]
-    exact congrArg s.endoTargetOfModuleHom (Functor.conjHom_comp_morphism _ _ _).symm
+    exact congrArg s.endoTargetOfModuleHom (CategoryTheory.Functor.conjHom_comp_morphism _ _ _).symm
 
 /-- **The composition `c : H' ×_B H ⟶ I ×_B I'`, `(u', u) ↦ (u' ∘ u, u ∘ u')`** of the proof of
 Stacks 08K9: a pair of homomorphisms `u' : G_T ⟶ F_T` and `u : F_T ⟶ G_T` goes to its two
@@ -149,22 +151,22 @@ theorem identitySection_naturality {V W : (s.SchemesOver)ᵒᵖ} (i : V ⟶ W) :
   congrArg₂ Prod.mk
     ((s.endoSource.homFunctor_map_apply hc i _).trans
       ((s.endoSource_homMap i.unop _).trans
-        (congrArg s.endoSourceOfModuleHom (Functor.conjHom_id_morphism _ _))))
+        (congrArg s.endoSourceOfModuleHom (CategoryTheory.Functor.conjHom_id_morphism _ _))))
     ((s.endoTarget.homFunctor_map_apply hc i _).trans
       ((s.endoTarget_homMap i.unop _).trans
-        (congrArg s.endoTargetOfModuleHom (Functor.conjHom_id_morphism _ _))))
+        (congrArg s.endoTargetOfModuleHom (CategoryTheory.Functor.conjHom_id_morphism _ _))))
 
 /-- Pullback of the first coordinate of a mutually inverse pair, read in `H' = Hom(G, F)`. -/
 theorem swapOfModuleHom_conjHom {V W : (s.SchemesOver)ᵒᵖ} (i : V ⟶ W)
     (α : s.baseChangedModule V.unop s.G ⟶ s.baseChangedModule V.unop s.F) :
-    s.swapOfModuleHom (Functor.conjHom (s.baseChangeComparison i.unop) α) =
+    s.swapOfModuleHom (CategoryTheory.Functor.conjHom (s.baseChangeComparison i.unop) α) =
       (s.swap.homFunctor hc).map i (s.swapOfModuleHom α) :=
   (s.swap.homFunctor_map_apply hc i _).symm
 
 /-- Pullback of the second coordinate of a mutually inverse pair, read in `H = Hom(F, G)`. -/
 theorem conjHom_eq_homFunctor_map {V W : (s.SchemesOver)ᵒᵖ} (i : V ⟶ W)
     (α : s.baseChangedModule V.unop s.F ⟶ s.baseChangedModule V.unop s.G) :
-    Functor.conjHom (s.baseChangeComparison i.unop) α = (s.homFunctor hc).map i α :=
+    CategoryTheory.Functor.conjHom (s.baseChangeComparison i.unop) α = (s.homFunctor hc).map i α :=
   (s.homFunctor_map_apply hc i _).symm
 
 /-- **The functor of mutually inverse pairs is the fibre product of the composition `c` and the
@@ -184,8 +186,8 @@ def mutualInverseFunctorIsoSectionEqualizer :
     (fun {V W} i => by
       refine ConcreteCategory.hom_ext _ _ fun (q : s.MutualInverseAt V.unop) => ?_
       apply Subtype.ext
-      change (s.swapOfModuleHom (Functor.conjHom (s.baseChangeComparison i.unop) q.val.1),
-          Functor.conjHom (s.baseChangeComparison i.unop) q.val.2) =
+      change (s.swapOfModuleHom (CategoryTheory.Functor.conjHom (s.baseChangeComparison i.unop) q.val.1),
+          CategoryTheory.Functor.conjHom (s.baseChangeComparison i.unop) q.val.2) =
         ((s.swap.homFunctor hc).map i (s.swapOfModuleHom q.val.1), (s.homFunctor hc).map i q.val.2)
       exact congrArg₂ Prod.mk (s.swapOfModuleHom_conjHom hc i q.val.1)
         (s.conjHom_eq_homFunctor_map hc i q.val.2))
@@ -208,3 +210,4 @@ theorem isAffineFinitePresentationAlgebraicSpaceOver_isomFunctor_of_homFunctors
 end AlgebraicGeometry.Space.HomSituation
 
 end
+end Stacks

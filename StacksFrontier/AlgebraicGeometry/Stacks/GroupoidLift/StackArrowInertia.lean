@@ -37,19 +37,21 @@ finiteness assumption on `𝒳 ⟶ S`.
   inertia.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Aut
 
-variable {B S hS} {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B S hS} {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- The projection of `𝒳` to `BigFppfOver B S hS` is a fibered category. -/
 local instance : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
@@ -59,7 +61,7 @@ private theorem isAlgebraicSpace_isomPresheaf_of_isAlgebraicStack
     (h𝒳 : IsAlgebraicStack.{u, t} B S hS 𝒳.val)
     (V : BigFppfOver B S hS) (x₀ x₁ : 𝒳.val.p.Fiber V) :
     IsAlgebraicSpace B V.left.obj V.left.property
-      ((Over.iteratedSliceBackward V).op ⋙ 𝒳.val.p.isomPresheaf x₀ x₁) := by
+      ((Over.iteratedSliceBackward V).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p x₀ x₁)) := by
   obtain ⟨F, hF, ⟨e⟩⟩ := (hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS 𝒳).mp
     (SelfIntersection.hasRepresentableDiagonal_of_isAlgebraicStack B S hS 𝒳 h𝒳) V x₀ x₁
   exact isAlgebraicSpace_of_iso B V.left.obj V.left.property
@@ -101,7 +103,7 @@ theorem isLocallyOfFinitePresentation_autPresheaf_of_inertia
       (relativeInertiaProjection B S hS (structureMorphism B S hS ⟨𝒳, h𝒳⟩)))
     (V : BigFppfOver B S hS) (x : 𝒳.val.p.Fiber V) :
     Space.IsLocallyOfFinitePresentation B V.left.obj V.left.property
-      (terminal.from ((Over.iteratedSliceBackward V).op ⋙ 𝒳.val.p.isomPresheaf x x)) := by
+      (terminal.from ((Over.iteratedSliceBackward V).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p x x))) := by
   let g := structureMorphism B S hS ⟨𝒳, h𝒳⟩
   let Plfp : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
     fun _ _ g => Space.IsLocallyOfFinitePresentation B S hS g
@@ -116,17 +118,17 @@ theorem isLocallyOfFinitePresentation_autPresheaf_of_inertia
   have hrel := (hasPropertyOnSomeSmoothDiagram_iff_relative.{u, t, u + 1} B S hS Plfp hP
     (relativeInertiaStack B S hS g).property h𝒳 _ hrep).1 hsome
   have hp := 𝒳.isFiberedInGroupoids
-  let Y := Over.iteratedSliceBackward V ⋙ Functor.pullbackSliceFunctor 𝒳.val.p x
-  have hY : Y ⋙ 𝒳.val.p = Over.map V.hom := Functor.backward_pullbackSliceFunctor_comp 𝒳.val.p V x
-  let G := (Over.iteratedSliceBackward V).op ⋙ 𝒳.val.p.isomPresheaf x x
+  let Y := Over.iteratedSliceBackward V ⋙ CategoryTheory.Functor.pullbackSliceFunctor 𝒳.val.p x
+  have hY : Y ⋙ 𝒳.val.p = Over.map V.hom := CategoryTheory.Functor.backward_pullbackSliceFunctor_comp 𝒳.val.p V x
+  let G := (Over.iteratedSliceBackward V).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p x x)
   have hG : IsAlgebraicSpace B V.left.obj V.left.property G :=
     isAlgebraicSpace_isomPresheaf_of_isAlgebraicStack h𝒳 V x x
   have : (schemeFibredCategory B S hS (Over.mk (𝟙 (B.obj hS)))).val.p.Faithful :=
     inferInstanceAs (Over.forget _).Faithful
-  let e₁ := TwoFibreProductOver.InertiaFibre.equivalenceOver hp g.hom.hom.w hY
-  obtain ⟨e₂⟩ := (PresheafOfCategories.nonempty_equivalenceOver_iff
-    (TwoFibreProductOver.InertiaFibre.autPresheaf hp hY) G).2
-    ⟨Functor.isoWhiskerRight (Functor.vertHomPresheafIsoIsomPresheaf 𝒳.val.p V x x hp) _⟩
+  let e₁ := CategoryTheory.TwoFibreProductOver.InertiaFibre.equivalenceOver hp g.hom.hom.w hY
+  obtain ⟨e₂⟩ := (CategoryTheory.PresheafOfCategories.nonempty_equivalenceOver_iff
+    (CategoryTheory.TwoFibreProductOver.InertiaFibre.autPresheaf hp hY) G).2
+    ⟨Functor.isoWhiskerRight (CategoryTheory.Functor.vertHomPresheafIsoIsomPresheaf 𝒳.val.p V x x hp) _⟩
   have h := hrel V Y hY G hG ⟨e₁.trans e₂⟩
   exact (spaceProperty_algebraicSpaceMap_iff_terminal V G hG).mp h
 
@@ -138,11 +140,11 @@ theorem isLocallyOfFinitePresentation_isomPresheaf_of_inertia
       (relativeInertiaProjection B S hS (structureMorphism B S hS ⟨𝒳, h𝒳⟩)))
     (V : BigFppfOver B S hS) {x₀ x₁ : 𝒳.val.p.Fiber V} (θ : x₁ ≅ x₀) :
     Space.IsLocallyOfFinitePresentation B V.left.obj V.left.property
-      (terminal.from ((Over.iteratedSliceBackward V).op ⋙ 𝒳.val.p.isomPresheaf x₀ x₁)) := by
+      (terminal.from ((Over.iteratedSliceBackward V).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p x₀ x₁))) := by
   have hp := 𝒳.isFiberedInGroupoids
-  let c : 𝒳.val.p.isomPresheaf x₀ x₀ ≅ 𝒳.val.p.isomPresheaf x₀ x₁ :=
+  let c : (CategoryTheory.Functor.isomPresheaf 𝒳.val.p x₀ x₀) ≅ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p x₀ x₁) :=
     isomPresheafIsoMorPresheaf 𝒳.val.p hp x₀ x₀ ≪≫
-      (Functor.morPresheafFiberIso 𝒳.val.p (Iso.refl x₀) θ).symm ≪≫
+      (CategoryTheory.Functor.morPresheafFiberIso 𝒳.val.p (Iso.refl x₀) θ).symm ≪≫
       (isomPresheafIsoMorPresheaf 𝒳.val.p hp x₀ x₁).symm
   exact isLocallyOfFinitePresentation_terminal_of_iso B V.left.obj V.left.property
     (Functor.isoWhiskerLeft (Over.iteratedSliceBackward V).op c)
@@ -154,8 +156,8 @@ namespace GroupoidLift
 
 open AlgebraicGeometry.Space.ChartDescent
 
-variable {B S hS} {T' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B S hS} {T' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {U₀ : BigFppfOver B S hS} (a : schemeFibredCategory B S hS U₀ ⟶ 𝒳)
   {P : SmallAlg (ringOf B S hS T') B.cutoff} (ι : specOver P ⟶ U₀)
 
@@ -173,7 +175,7 @@ theorem isLocallyOfFinitePresentation_arrSpace_of_inertia
     (hI : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS
       (relativeInertiaProjection B S hS (structureMorphism B S hS ⟨𝒳, h𝒳⟩)))
     (θ : pairObj₁ a ι ≅ pairObj₀ a ι) :
-    Space.IsLocallyOfFinitePresentation B S hS (OverShriek.presheafToYoneda (pairIsom a ι)) := by
+    Space.IsLocallyOfFinitePresentation B S hS (CategoryTheory.OverShriek.presheafToYoneda (pairIsom a ι)) := by
   set V := specOver (pairAlg P)
   let G' := (Over.iteratedSliceBackward V).op ⋙ pairIsom a ι
   have hG' : Space.IsLocallyOfFinitePresentation B V.left.obj V.left.property (terminal.from G') :=
@@ -183,8 +185,8 @@ theorem isLocallyOfFinitePresentation_arrSpace_of_inertia
   have h3 := (spaceProperty_algebraicSpaceMap_iff_terminal V G' hG'alg).mpr hG'
   let E := (Over.iteratedSliceEquiv V).op.congrLeft (E := Type u)
   let e'' : E.inverse.obj G' ≅ pairIsom a ι := (E.unitIso.app _).symm
-  have hcomp : OverShriek.presheafToYoneda (E.inverse.obj G') =
-      (OverShriek.presheafFunctor.map e''.hom) ≫ OverShriek.presheafToYoneda (pairIsom a ι) := by
+  have hcomp : CategoryTheory.OverShriek.presheafToYoneda (E.inverse.obj G') =
+      (CategoryTheory.OverShriek.presheafFunctor.map e''.hom) ≫ CategoryTheory.OverShriek.presheafToYoneda (pairIsom a ι) := by
     ext W x
     rfl
   have hri₀ : MorphismProperty.RespectsIso
@@ -192,10 +194,10 @@ theorem isLocallyOfFinitePresentation_arrSpace_of_inertia
         Space.IsLocallyOfFinitePresentation B S hS g) :=
     Space.holdsOnEveryEtaleChart_respectsIso_presheaf B S hS _
   have h4 : Space.IsLocallyOfFinitePresentation B S hS
-      (OverShriek.presheafToYoneda (E.inverse.obj G')) := h3
+      (CategoryTheory.OverShriek.presheafToYoneda (E.inverse.obj G')) := h3
   rw [hcomp] at h4
   exact (MorphismProperty.cancel_left_of_respectsIso _
-    (OverShriek.presheafFunctor.mapIso e'').hom _).mp h4
+    (CategoryTheory.OverShriek.presheafFunctor.mapIso e'').hom _).mp h4
 
 end StackChart
 
@@ -215,3 +217,4 @@ end GroupoidLift
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

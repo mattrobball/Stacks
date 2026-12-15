@@ -89,9 +89,10 @@ because `AlgebraicGeometry.OneStepDevissage.toDevissageStage` is not reducible.
 * [Stacks Project, Tag 05I0](https://stacks.math.columbia.edu/tag/05I0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -276,6 +277,7 @@ public theorem subsingleton_of_isZero_tilde {R : CommRingCat.{u}} (M : ModuleCat
 end AlgebraicGeometry
 
 namespace Module
+open scoped _root_.Module
 
 /-- **Stacks Project, Tag 05I0, item (2)** for a nonempty dévissage.
 
@@ -352,3 +354,4 @@ public theorem nonempty_completeDevissageAt_of_completeDevissageAt {X S : Scheme
 end Module
 
 end
+end Stacks

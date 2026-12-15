@@ -94,19 +94,19 @@ This is the statement of the source's third paragraph, and the one thing
 [Stacks, Tag 01YE] is absent because it is automatic here: `𝒪_{W, ξ}` is the function field of
 `W`, so its maximal ideal is zero and annihilates everything. -/
 def HasIntegralGenericIdealCoproductSub : Prop :=
-  ∀ (W : Scheme.{u}), IsNoetherian W → IsIntegral W →
+  ∀ (W : Scheme.{u}), AlgebraicGeometry.IsNoetherian W → AlgebraicGeometry.IsIntegral W →
     ∀ ξ : W, IsGenericPoint ξ (Set.univ : Set W) →
-      ∀ G : W.Modules, G.IsCoherent →
+      ∀ G : W.Modules, (Root.SheafOfModules.IsCoherent G) →
         ∃ (r : ℕ) (I : (SheafOfModules.unit W.ringCatSheaf).Submodule),
-          I.toSheafOfModules.IsCoherent ∧
+          (Root.SheafOfModules.IsCoherent I.toSheafOfModules) ∧
           ∃ ψ : (∐ fun _ : Fin r => I.toSheafOfModules) ⟶ G, Mono ψ ∧
             ∃ V : W.Opens, ξ ∈ V ∧ IsIso ((Scheme.Modules.restrictFunctor V.ι).map ψ)
 
 variable {X W : Scheme.{u}} (i : W ⟶ X)
 
 /-- The source of a closed immersion into a Noetherian scheme is Noetherian. -/
-theorem isNoetherian_of_isClosedImmersion [IsNoetherian X] [IsClosedImmersion i] :
-    IsNoetherian W := by
+theorem isNoetherian_of_isClosedImmersion [AlgebraicGeometry.IsNoetherian X] [IsClosedImmersion i] :
+    AlgebraicGeometry.IsNoetherian W := by
   have _h₁ : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian i
   have _h₂ : CompactSpace W :=
     (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding i).compactSpace
@@ -124,17 +124,17 @@ This is the source's second paragraph: after the annihilation hypothesis, `F` *i
 image, so the construction may be carried out on `W` and pushed forward. -/
 theorem exists_ideal_coproduct_of_annihilatedByKer
     (h : HasIntegralGenericIdealCoproductSub.{u})
-    [IsNoetherian X] [IsClosedImmersion i] [IsIntegral W]
+    [AlgebraicGeometry.IsNoetherian X] [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral W]
     (ξ : W) (hξ : IsGenericPoint ξ (Set.univ : Set W))
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hann : Tag087TCoherentImage.AnnihilatedByKer i F) :
     ∃ (r : ℕ) (I : (SheafOfModules.unit W.ringCatSheaf).Submodule),
-      I.toSheafOfModules.IsCoherent ∧
-      ((Scheme.Modules.pushforward i).obj (∐ fun _ : Fin r => I.toSheafOfModules)).IsCoherent ∧
+      (Root.SheafOfModules.IsCoherent I.toSheafOfModules) ∧
+      (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj (∐ fun _ : Fin r => I.toSheafOfModules))) ∧
       ∃ φ : (Scheme.Modules.pushforward i).obj (∐ fun _ : Fin r => I.toSheafOfModules) ⟶ F,
         Mono φ ∧ ∃ U : X.Opens, i ξ ∈ U ∧
           IsIso ((Scheme.Modules.restrictFunctor U.ι).map φ) := by
-  have hWN : IsNoetherian W := isNoetherian_of_isClosedImmersion i
+  have hWN : AlgebraicGeometry.IsNoetherian W := isNoetherian_of_isClosedImmersion i
   -- `F` is the direct image of a coherent module on `W`.
   obtain ⟨G, hGc, ⟨e⟩⟩ := Tag087TCoherentImage.exists_isCoherent_pushforward_iso i F hann
   -- The integral case, applied on `W`.

@@ -43,13 +43,15 @@ isomorphism.
 * [Stacks Project, Tag 0EV7](https://stacks.math.columbia.edu/tag/0EV7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The inverse image of a principal ideal along an isomorphism of rings is principal. -/
 public theorem Ideal.isPrincipal_comap_of_commRingCatIso {R S : CommRingCat.{u}} (e : R ≅ S)
@@ -62,19 +64,19 @@ public theorem Ideal.isPrincipal_comap_of_commRingCatIso {R S : CommRingCat.{u}}
 The ideal of global sections of the inverse image ideal sheaf on the open subscheme is the ideal
 of the given ideal sheaf there, read through the isomorphism of global sections of the open
 immersion. -/
-public theorem isPrincipal_comap_ideal_top_of_isPrincipal {X : Scheme.{u}}
+public theorem isPrincipal_comap_ideal_top_of_isPrincipal {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (U : X.affineOpens) (hprin : (I.ideal U).IsPrincipal) :
-    letI : IsAffine (U.val : Scheme.{u}) := U.property
-    ((I.comap U.val.ι).ideal ⟨⊤, isAffineOpen_top _⟩).IsPrincipal := by
-  let : IsAffine (U.val : Scheme.{u}) := U.property
-  have himg : (U.val.ι ''ᵁ (⊤ : (U.val : Scheme.{u}).Opens)) = U.val := U.val.ι_image_top
-  have hU : (⟨U.val.ι ''ᵁ (⊤ : (U.val : Scheme.{u}).Opens),
-      (isAffineOpen_top _).image_of_isOpenImmersion U.val.ι⟩ : X.affineOpens) = U :=
+    letI : AlgebraicGeometry.IsAffine (U.val : AlgebraicGeometry.Scheme.{u}) := U.property
+    ((I.comap U.val.ι).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩).IsPrincipal := by
+  let : AlgebraicGeometry.IsAffine (U.val : AlgebraicGeometry.Scheme.{u}) := U.property
+  have himg : (U.val.ι ''ᵁ (⊤ : (U.val : AlgebraicGeometry.Scheme.{u}).Opens)) = U.val := U.val.ι_image_top
+  have hU : (⟨U.val.ι ''ᵁ (⊤ : (U.val : AlgebraicGeometry.Scheme.{u}).Opens),
+      (AlgebraicGeometry.isAffineOpen_top _).image_of_isOpenImmersion U.val.ι⟩ : X.affineOpens) = U :=
     Subtype.ext himg
-  have hprin' : (I.ideal ⟨U.val.ι ''ᵁ (⊤ : (U.val : Scheme.{u}).Opens),
-      (isAffineOpen_top _).image_of_isOpenImmersion U.val.ι⟩).IsPrincipal :=
+  have hprin' : (I.ideal ⟨U.val.ι ''ᵁ (⊤ : (U.val : AlgebraicGeometry.Scheme.{u}).Opens),
+      (AlgebraicGeometry.isAffineOpen_top _).image_of_isOpenImmersion U.val.ι⟩).IsPrincipal :=
     Eq.mpr (congrArg (fun V : X.affineOpens => (I.ideal V).IsPrincipal) hU) hprin
-  rw [Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion I U.val.ι ⟨⊤, isAffineOpen_top _⟩]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion I U.val.ι ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩]
   exact Ideal.isPrincipal_comap_of_commRingCatIso (U.val.ι.appIso _).symm hprin'
 
 /-- **An almost blowup square with a closed-immersion modification and a locally principal centre
@@ -84,14 +86,14 @@ that open — has the shape of Example 0EVG.
 
 This is the affine-local reduction the second step of the proof of Stacks 0EVI performs before
 appealing to condition (3). -/
-public theorem exists_affineOpen_isOneGeneratorAlmostBlowUpModel {X X' : Scheme.{u}}
-    (I : X.IdealSheafData) (b : X' ⟶ X) [IsClosedImmersion b]
+public theorem exists_affineOpen_isOneGeneratorAlmostBlowUpModel {X X' : AlgebraicGeometry.Scheme.{u}}
+    (I : X.IdealSheafData) (b : X' ⟶ X) [AlgebraicGeometry.IsClosedImmersion b]
     (h : IsAlmostBlowUpSquare I b) (hI : Stacks.Divisors.IsLocallyPrincipal I) (x : X) :
     ∃ U : X.affineOpens, x ∈ (U.val : Set X) ∧
       IsOneGeneratorAlmostBlowUpModel (pullback.fst U.val.ι b) (I.comap U.val.ι).subschemeι := by
   obtain ⟨U, hxU, hprin⟩ := hI x
-  let : IsAffine (U.val : Scheme.{u}) := U.property
-  let : IsClosedImmersion (pullback.fst U.val.ι b) := inferInstance
+  let : AlgebraicGeometry.IsAffine (U.val : AlgebraicGeometry.Scheme.{u}) := U.property
+  let : AlgebraicGeometry.IsClosedImmersion (pullback.fst U.val.ι b) := inferInstance
   obtain ⟨t, ht⟩ := isPrincipal_comap_ideal_top_of_isPrincipal I U hprin
   exact ⟨U, hxU, isOneGeneratorAlmostBlowUpModel_of_isAlmostBlowUpSquare (I.comap U.val.ι)
     (pullback.fst U.val.ι b) (isAlmostBlowUpSquare_baseChange I b U.val.ι h) t ht⟩
@@ -99,3 +101,4 @@ public theorem exists_affineOpen_isOneGeneratorAlmostBlowUpModel {X X' : Scheme.
 end AlgebraicGeometry
 
 end
+end Stacks

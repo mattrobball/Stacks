@@ -7,6 +7,7 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 09FI "third part" AdjoinRoot.instField
 add_to_stacks 09FI "fourth part" AdjoinRoot.of
 add_to_stacks 09G7 finrank_quotient_span_eq_natDegree
@@ -22,3 +23,4 @@ instance (R : Type*) [CommRing R] [Subsingleton R] (f : R[X]) : Subsingleton (Ad
 theorem Polynomial.Monic.finrank_adjoinRoot {R : Type*} [CommRing R] [Nontrivial R]
     {f : R[X]} (hf : f.Monic) : Module.finrank R (AdjoinRoot f) = f.natDegree :=
   (AdjoinRoot.powerBasis' hf).finrank
+end Stacks

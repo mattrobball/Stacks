@@ -57,8 +57,8 @@ equation is checked in `𝐆_a`, whose sections are global functions.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -336,7 +336,7 @@ theorem artinSchreierKernelLift_comp_ι :
 /-- On sections, the comparison into the kernel followed by the kernel inclusion is
 `zmodSheafHom`. -/
 private theorem kernel_ι_lift_app (U : X.Etaleᵒᵖ)
-    (a : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (a : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       ToType (((constantSheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj
         (AddCommGrpCat.of (ULift.{max (u + 1) v} (ZMod p)))).obj.obj U)) :
     (kernel.ι (artinSchreierMap.{u, v} X hp hX)).hom.app U

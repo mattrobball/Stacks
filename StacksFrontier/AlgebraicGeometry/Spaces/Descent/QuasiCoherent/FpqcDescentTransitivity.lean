@@ -78,15 +78,17 @@ The module universe is the universe of the structure rings, because
 * [Stacks Project, Tag 041F](https://stacks.math.columbia.edu/tag/041F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Components
 
@@ -237,7 +239,7 @@ theorem transitionOn_trans_member {T : AlgebraicSpaces B S hS} (vi vj vk : T ⟶
   obtain ⟨vik', hvik₁, hvik₂, e₃⟩ := key i k an dn vik vi vk hik₀ hik₁ han hdn
   rw [Functor.mapIso_trans, e₁, e₂, e₃]
   simp only [Iso.trans_assoc, Iso.self_symm_id_assoc]
-  rw [Iso.subst_trans₂ (readN_trans B S hS W w ρ D N ε i j k an bn dn (an ≫ w i) (bn ≫ w j)
+  rw [CategoryTheory.Iso.subst_trans₂ (readN_trans B S hS W w ρ D N ε i j k an bn dn (an ≫ w i) (bn ≫ w j)
     (dn ≫ w k) rfl rfl rfl vij' hvij₁ hvij₂ vjk' hvjk₁ hvjk₂ vik' hvik₁ hvik₂)]
 
 include hψ in
@@ -277,7 +279,7 @@ theorem transitionOn_trans (hw : IsFpqcCovering B S hS fun i => (w i).hom)
 include hψ in
 /-- **The descent datum `(N, ψ)` relative to the one-member family `{ρ}`.** -/
 def oneMemberDatum (hw : IsFpqcCovering B S hS fun i => (w i).hom)
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     DescentDatum B S hS (fun _ : PUnit.{v + 1} => R) (fun _ => ρ) where
   F _ := N
   quasicoherent _ := hN
@@ -287,14 +289,14 @@ def oneMemberDatum (hw : IsFpqcCovering B S hS fun i => (w i).hom)
 /-- Every component module of `oneMemberDatum` is `N`. -/
 @[simp]
 theorem oneMemberDatum_F (hw : IsFpqcCovering B S hS fun i => (w i).hom)
-    (hN : N.IsQuasicoherentOnSite) (i : PUnit.{v + 1}) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (i : PUnit.{v + 1}) :
     (oneMemberDatum B S hS W w ρ D N ε ψ hψ hw hN).F i = N :=
   rfl
 
 /-- Every pairwise isomorphism of `oneMemberDatum` is `ψ`. -/
 @[simp]
 theorem oneMemberDatum_transition (hw : IsFpqcCovering B S hS fun i => (w i).hom)
-    (hN : N.IsQuasicoherentOnSite) (i j : PUnit.{v + 1}) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (i j : PUnit.{v + 1}) :
     (oneMemberDatum B S hS W w ρ D N ε ψ hψ hw hN).transition i j = ψ :=
   rfl
 
@@ -304,9 +306,9 @@ The descent datum `(N, ψ)` relative to the one-member étale covering `{ρ}` is
 `…isEffective_of_isEtaleCovering`; its component isomorphism is `ν` and the compatibility of
 that isomorphism with the pairwise isomorphisms is the equation carried here. -/
 theorem exists_module_and_nu (hw : IsFpqcCovering B S hS fun i => (w i).hom)
-    (hN : N.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (hρ : IsEtaleCovering B S hS (fun _ : PUnit.{v + 1} => R.obj) (fun _ => ρ.hom)) :
-    ∃ M : Modules.{u, u} B S hS X.obj X.property, M.IsQuasicoherentOnSite ∧
+    ∃ M : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite M) ∧
       ∃ (ν : N ≅ (modulePullback B S hS ρ).obj M),
       (modulePullback B S hS
             (pairFst B S hS (fun _ : PUnit.{v + 1} => R) (fun _ => ρ) ⟨⟩ ⟨⟩)).mapIso ν ≪≫
@@ -323,7 +325,7 @@ theorem exists_module_and_nu (hw : IsFpqcCovering B S hS fun i => (w i).hom)
   rw [canonicalDescentDatum_transition, oneMemberDatum_transition] at hnat
   exact ⟨M, hM, DescentDatum.appIso B S hS e ⟨⟩, hnat⟩
 
-variable (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
+variable (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
   (ν : N ≅ (modulePullback B S hS ρ).obj M)
   (hν : (modulePullback B S hS
           (pairFst B S hS (fun _ : PUnit.{v + 1} => R) (fun _ => ρ) ⟨⟩ ⟨⟩)).mapIso ν ≪≫
@@ -362,7 +364,7 @@ theorem readN_trans_mapIso_nu {T : AlgebraicSpaces B S hS} (i j : I) (α : T ⟶
       (pairSnd B S hS (fun _ : PUnit.{v + 1} => R) (fun _ => ρ) ⟨⟩ ⟨⟩) yy hu₂ ν,
     hψ T u i j α β xx yy hu₁ hu₂ hax hby v hv₁ hv₂, unreadIso] at key
   simp only [Iso.trans_assoc, Iso.self_symm_id_assoc] at key
-  exact Iso.eq_of_trans_eq_trans _ _ key
+  exact CategoryTheory.Iso.eq_of_trans_eq_trans _ _ key
 
 /-- **The identification of the component modules of `D` with the inverse images of `M`**: the
 isomorphism `ε i` with `N` replaced by `ρ^*M` through `ν`, and the iterated inverse image along
@@ -427,9 +429,9 @@ theorem mapIso_compModuleIso_canonicalComparison {T : AlgebraicSpaces B S hS} (i
       (by rw [← Category.assoc]; exact hxy.symm) M]
   simp only [Iso.trans_symm, Iso.symm_symm_eq, Iso.trans_assoc,
     Iso.self_symm_id_assoc]
-  rw [Iso.subst_trans₃ hreadN]
+  rw [CategoryTheory.Iso.subst_trans₃ hreadN]
   simp only [Iso.trans_assoc]
-  rw [Iso.subst_trans₂ (readN_trans_mapIso_nu B S hS W w ρ D N ε ψ hψ
+  rw [CategoryTheory.Iso.subst_trans₂ (readN_trans_mapIso_nu B S hS W w ρ D N ε ψ hψ
     M ν hν i j α β (α ≫ w i) (β ≫ w j) rfl rfl hxy v hv₁ hv₂).symm]
   simp only [Iso.trans_assoc]
   rw [canonicalComparison_eq_pullbackComparison B S hS (α ≫ w i) (β ≫ w j) ρ ρ hxy
@@ -475,7 +477,7 @@ theorem mapIso_compModuleIso_pair_member (i j : I) {P : AlgebraicSpaces B S hS}
       (r ≫ pairSnd B S hS W (fun t => w t ≫ ρ) i j) rfl
       (compModuleIso B S hS W w ρ D N ε M ν j)]
   simp only [Iso.trans_assoc, Iso.self_symm_id_assoc]
-  rw [Iso.subst_trans₂ (mapIso_compModuleIso_canonicalComparison B S hS W w ρ D N ε ψ hψ M
+  rw [CategoryTheory.Iso.subst_trans₂ (mapIso_compModuleIso_canonicalComparison B S hS W w ρ D N ε ψ hψ M
     ν hν i j (r ≫ pairFst B S hS W (fun t => w t ≫ ρ) i j)
     (r ≫ pairSnd B S hS W (fun t => w t ≫ ρ) i j) h' r rfl rfl)]
   simp only [Iso.trans_assoc]
@@ -515,7 +517,7 @@ assembled by `…DescentDatum.isoMkOfTransitionEq`, which takes the compatibilit
 pairwise isomorphisms and as an equality of isomorphisms, so that the component modules of the
 canonical descent datum are never identified with the inverse images underneath a composite. -/
 theorem isEffective_of_isEffective_baseChangeDatum
-    (hw : IsFpqcCovering B S hS fun i => (w i).hom) (hN : N.IsQuasicoherentOnSite)
+    (hw : IsFpqcCovering B S hS fun i => (w i).hom) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (hρ : IsEtaleCovering B S hS (fun _ : PUnit.{v + 1} => R.obj) (fun _ => ρ.hom)) :
     IsEffective B S hS W (fun t => w t ≫ ρ) D := by
   obtain ⟨ψ, hψ⟩ := exists_mapIso_eq_unreadIso_readN B S hS W w ρ D N ε hcan
@@ -622,3 +624,4 @@ end Clause
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

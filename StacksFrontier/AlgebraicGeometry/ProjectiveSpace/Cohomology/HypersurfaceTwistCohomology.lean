@@ -67,13 +67,13 @@ variable {S : Type u} {σ : Type u} [CommRing S] [SetLike σ S] [AddSubgroupClas
 /-- **`𝒪(a) ⊗ 𝒪(b) ≅ 𝒪(c)` on `Proj 𝒮` whenever `a + b = c`**, for `𝒮` generated in degree
 one: Equation 01MO of [Stacks, Tag 01MT], followed by the identification of `𝒪(a + b)` with
 `𝒪(c)`. -/
-def twistTensorIsoTwist (hgen : Algebra.adjoin (𝒮 0) ((𝒮 1 : Set S)) = ⊤) (a b c : ℤ)
+def _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTensorIsoTwist (hgen : Algebra.adjoin (𝒮 0) ((𝒮 1 : Set S)) = ⊤) (a b c : ℤ)
     (h : a + b = c) :
-    (twistingSheafModule 𝒮 a ⊗ twistingSheafModule 𝒮 b :
-        (AlgebraicGeometry.Proj 𝒮).Modules) ≅ twistingSheafModule 𝒮 c :=
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule 𝒮 a ⊗ Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule 𝒮 b :
+        (AlgebraicGeometry.Proj 𝒮).Modules) ≅ Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule 𝒮 c :=
   Stacks.AlgebraicGeometry.ProjTwistDegreeOneCover.twistMultiplicationIso 𝒮
       (Stacks.AlgebraicGeometry.ProjDegreeOne.iSup_basicOpen_degreeOne_eq_top 𝒮 hgen) a b ≪≫
-    eqToIso (congrArg (twistingSheaf 𝒮) h)
+    eqToIso (congrArg (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮) h)
 
 end Twist
 
@@ -89,27 +89,27 @@ inclusion `i`, the long exact sequence of `0 ⟶ 𝒪(e - d) ⟶ 𝒪(e) ⟶ i_*
 `H^q(𝐏ⁿ_k, i_* i^* 𝒪(e)) = 0` whenever `H^q(𝐏ⁿ_k, 𝒪(e))` and `H^{q+1}(𝐏ⁿ_k, 𝒪(e - d))`
 vanish. -/
 theorem isZero_rightDerived_pushforward_pullback_twistingSheaf (q : ℕ) (d e : ℤ)
-    (s : (twistingSheafModule (polyGrading k n) d).sections) (hs : s.eval (op ⊤) ≠ 0)
+    (s : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (polyGrading k n) d).sections) (hs : s.eval (op ⊤) ≠ 0)
     (h₁ : IsZero (twistCohomology k n e q))
     (h₂ : IsZero (twistCohomology k n (e - d) (q + 1))) :
-    IsZero (((Stacks.Cohomology.sectionsFunctor (Proj (polyGrading k n)) ⊤).rightDerived q).obj
-      ((Scheme.Modules.pushforward (zeroScheme (Proj (polyGrading k n))
-          (twistingSheafModule (polyGrading k n) d) (s.eval (op ⊤))).subschemeι).obj
-        ((Scheme.Modules.pullback (zeroScheme (Proj (polyGrading k n))
-          (twistingSheafModule (polyGrading k n) d) (s.eval (op ⊤))).subschemeι).obj
-            (twistingSheafModule (polyGrading k n) e)))) := by
+    IsZero (((Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.Proj (polyGrading k n)) ⊤).rightDerived q).obj
+      ((Scheme.Modules.pushforward (AlgebraicGeometry.zeroScheme (AlgebraicGeometry.Proj (polyGrading k n))
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (polyGrading k n) d) (s.eval (op ⊤))).subschemeι).obj
+        ((Scheme.Modules.pullback (AlgebraicGeometry.zeroScheme (AlgebraicGeometry.Proj (polyGrading k n))
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (polyGrading k n) d) (s.eval (op ⊤))).subschemeι).obj
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (polyGrading k n) e)))) := by
   have hgen := MvPolynomial.adjoin_homogeneousSubmodule_one_eq_top (Fin (n + 1)) k
-  obtain ⟨w, hse⟩ := shortExact_zeroScheme_twist_of_isRegularSection
-    (Proj (polyGrading k n)) (twistingSheafModule (polyGrading k n) d) s
-    (isRegularSection_of_eval_top_ne_zero (twistingSheafModule (polyGrading k n) d) s hs)
-    (twistingSheafModule (polyGrading k n) (e - d))
-  let β := twistTensorIsoTwist (polyGrading k n) hgen (e - d) d e (sub_add_cancel e d)
+  obtain ⟨w, hse⟩ := AlgebraicGeometry.shortExact_zeroScheme_twist_of_isRegularSection
+    (AlgebraicGeometry.Proj (polyGrading k n)) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (polyGrading k n) d) s
+    (AlgebraicGeometry.isRegularSection_of_eval_top_ne_zero (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (polyGrading k n) d) s hs)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (polyGrading k n) (e - d))
+  let β := AlgebraicGeometry.ProjectiveSpectrum.Proj.twistTensorIsoTwist (polyGrading k n) hgen (e - d) d e (sub_add_cancel e d)
   have hX₂ := (isZero_rightDerived_sections_twistingSheaf k n q e h₁).of_iso
-    (((Stacks.Cohomology.sectionsFunctor (Proj (polyGrading k n)) ⊤).rightDerived q).mapIso β)
+    (((Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.Proj (polyGrading k n)) ⊤).rightDerived q).mapIso β)
   have hX₁ := isZero_rightDerived_sections_twistingSheaf k n (q + 1) (e - d) h₂
   have h3 := Stacks.Cohomology.RightDerivedDelta.isZero_rightDerived_X₃ hse
-    (Stacks.Cohomology.sectionsFunctor (Proj (polyGrading k n)) ⊤) q hX₂ hX₁
-  exact h3.of_iso (((Stacks.Cohomology.sectionsFunctor (Proj (polyGrading k n)) ⊤).rightDerived
+    (Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.Proj (polyGrading k n)) ⊤) q hX₂ hX₁
+  exact h3.of_iso (((Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.Proj (polyGrading k n)) ⊤).rightDerived
     q).mapIso ((Scheme.Modules.pushforward _).mapIso ((Scheme.Modules.pullback _).mapIso β.symm)))
 
 /-- **The restriction of a twist to a hypersurface has vanishing cohomology.** For a global
@@ -118,22 +118,22 @@ section `s` of `𝒪(d)` with nonzero value on the whole space, zero scheme `Z =
 vanishing on `𝐏ⁿ_k` is `isZero_rightDerived_pushforward_pullback_twistingSheaf`, and the
 comparison of [Stacks, Tag 01EX] along the closed immersion `i` carries it to `Z`. -/
 theorem isZero_rightDerived_pullback_twistingSheaf (q : ℕ) (d e : ℤ)
-    (s : (twistingSheafModule (polyGrading k n) d).sections) (hs : s.eval (op ⊤) ≠ 0)
+    (s : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (polyGrading k n) d).sections) (hs : s.eval (op ⊤) ≠ 0)
     (h₁ : IsZero (twistCohomology k n e q))
     (h₂ : IsZero (twistCohomology k n (e - d) (q + 1))) :
-    IsZero (((Stacks.Cohomology.sectionsFunctor (zeroScheme (Proj (polyGrading k n))
-          (twistingSheafModule (polyGrading k n) d) (s.eval (op ⊤))).subscheme ⊤).rightDerived
+    IsZero (((Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.zeroScheme (AlgebraicGeometry.Proj (polyGrading k n))
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (polyGrading k n) d) (s.eval (op ⊤))).subscheme ⊤).rightDerived
             q).obj
-        ((Scheme.Modules.pullback (zeroScheme (Proj (polyGrading k n))
-          (twistingSheafModule (polyGrading k n) d) (s.eval (op ⊤))).subschemeι).obj
-            (twistingSheafModule (polyGrading k n) e))) := by
+        ((Scheme.Modules.pullback (AlgebraicGeometry.zeroScheme (AlgebraicGeometry.Proj (polyGrading k n))
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (polyGrading k n) d) (s.eval (op ⊤))).subschemeι).obj
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (polyGrading k n) e))) := by
   have h := isZero_rightDerived_pushforward_pullback_twistingSheaf k n q d e s hs h₁ h₂
   have h' := h.of_iso (Stacks.Cohomology.ClosedImmersion.cohomologyObjIsoPushforward
-    (zeroScheme (Proj (polyGrading k n)) (twistingSheafModule (polyGrading k n) d)
+    (AlgebraicGeometry.zeroScheme (AlgebraicGeometry.Proj (polyGrading k n)) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (polyGrading k n) d)
       (s.eval (op ⊤))).subschemeι
-    ((Scheme.Modules.pullback (zeroScheme (Proj (polyGrading k n))
-          (twistingSheafModule (polyGrading k n) d) (s.eval (op ⊤))).subschemeι).obj
-            (twistingSheafModule (polyGrading k n) e)) q).symm
+    ((Scheme.Modules.pullback (AlgebraicGeometry.zeroScheme (AlgebraicGeometry.Proj (polyGrading k n))
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (polyGrading k n) d) (s.eval (op ⊤))).subschemeι).obj
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (polyGrading k n) e)) q).symm
   -- restriction of scalars does not change the carrier
   have hs := ModuleCat.subsingleton_of_isZero h'
   exact @ModuleCat.isZero_of_subsingleton _ _ _ hs

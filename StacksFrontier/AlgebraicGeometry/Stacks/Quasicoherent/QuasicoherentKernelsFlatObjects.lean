@@ -39,9 +39,10 @@ quasi-coherent modules
 * [Stacks Project, Tag 0779](https://stacks.math.columbia.edu/tag/0779)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
@@ -89,3 +90,4 @@ theorem exactFunctor_quasicoherentPullback (hf : AlgebraicStacks.IsFlat B S hS f
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

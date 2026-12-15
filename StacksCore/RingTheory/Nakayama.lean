@@ -56,6 +56,7 @@ mirrors (6), (12) mirrors (8). The naming follows suit wherever Mathlib names th
 
 @[expose] public section
 
+namespace Stacks
 variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N]
 
@@ -172,7 +173,7 @@ theorem Submodule.eq_bot_of_le_smul_of_isNilpotent (I : Ideal R) (N : Submodule 
   obtain ⟨n, hn⟩ := hI
   simpa using (hn ▸ le_pow_smul hN n : _ ≤ (0 : Ideal R) • N)
 
-open Submodule in
+open _root_.Submodule in
 /-- **Stacks 00DV (10)**: if `N' ≤ N ⊔ I • N'` and `I` is nilpotent, then `N' ≤ N`.
 
 The nilpotent counterpart of `Submodule.le_of_le_smul_of_le_jacobson_bot` (part (4)), which
@@ -192,7 +193,7 @@ theorem Submodule.le_of_le_smul_of_isNilpotent {I : Ideal R} {N N' : Submodule R
   refine Submodule.eq_bot_of_le_smul_of_isNilpotent I _ hI ?_
   grw [map_mono hNN, Submodule.map_sup, mkQ_map_self, bot_sup_eq, map_smul'']
 
-open Submodule in
+open _root_.Submodule in
 /-- **Stacks 00DV (11)**: if `φ : N →ₗ[R] M` has `N/IN → M/IM` surjective and `I` is nilpotent,
 then `φ` is surjective. -/
 @[stacks 00DV "(11)"]
@@ -200,10 +201,10 @@ theorem LinearMap.surjective_of_surjective_comp_mkQ_of_isNilpotent
     (I : Ideal R) (φ : N →ₗ[R] M) (hI : IsNilpotent I)
     (hsurj : Function.Surjective ((I • (⊤ : Submodule R M)).mkQ ∘ₗ φ)) :
     Function.Surjective φ :=
-  φ.range_eq_top.1 <| eq_top_iff.2 <| le_of_le_smul_of_isNilpotent hI <|
+  φ.range_eq_top.1 <| eq_top_iff.2 <| Stacks.Submodule.le_of_le_smul_of_isNilpotent hI <|
     top_le_range_sup_smul_top_of_surjective_comp_mkQ I φ hsurj
 
-open Submodule in
+open _root_.Submodule in
 /-- **Stacks 00DV (12)**: if `s` generates `M/IM` and `I` is nilpotent, then `s` generates `M`.
 
 The nilpotent counterpart of part (8), and (10) at `N := span R s`, `N' := ⊤`. As in part (7) the
@@ -218,3 +219,4 @@ theorem Submodule.span_eq_top_of_span_image_mkQ_eq_top_of_isNilpotent
     Submodule.span R s = ⊤ :=
   eq_top_iff.2 <| le_of_le_smul_of_isNilpotent hI
     (span_sup_smul_top_eq_top_of_span_image_mk_eq_top I s hs).ge
+end Stacks

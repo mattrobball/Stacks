@@ -128,7 +128,7 @@ variable {A : Type u} {σ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClas
 `a⁽ᵏᵈ⁾ / (ψ f)ᵏ` it is `a_{kd} / fᵏ`, and if `a / fᵏ` is homogeneous of degree `m > 0` then the
 degree `kd` component of `a` is killed by a power of `f`. -/
 theorem awayMap_tau_eq_zero {d : ℕ} {f : A} (hf : f ∈ 𝒜 d) {m : ℕ} (hm : 0 < m)
-    {y : HomogeneousLocalization.Away (grading 𝒜) (psi 𝒜 f)} (hy : y ∈ awayGrading 𝒜 d hf m) :
+    {y : HomogeneousLocalization.Away (Truncation.grading 𝒜) (psi 𝒜 f)} (hy : y ∈ awayGrading 𝒜 d hf m) :
     HomogeneousLocalization.Away.map (tau 𝒜) (psi 𝒜 f) y = 0 := by
   classical
   obtain ⟨k, a, ha, rfl⟩ := awayElt_surjective 𝒜 d hf y
@@ -176,10 +176,10 @@ to the direct sum of the pieces of `nonnegTwistAlgebra 𝒜`, equals the compone
 `coneTwistDirectSumHom 𝒜` at `U`. -/
 theorem pushforwardHomogeneousSum_coneIota (U : Opens (ProjectiveSpectrum.top 𝒜))
     (z : Π₀ n : ℤ, ((nonnegTwistAlgebra 𝒜).piece n).val.obj (op U)) :
-    pushforwardHomogeneousSum (pi 𝒜) (nonnegTwistAlgebra 𝒜) (coneIota 𝒜) U z =
+    pushforwardHomogeneousSum (ProjAndSpecTruncation.pi 𝒜) (nonnegTwistAlgebra 𝒜) (coneIota 𝒜) U z =
       (coneTwistDirectSumHom 𝒜).app (op U) z := by
   refine DFunLike.congr_fun (DFinsupp.addHom_ext
-    (f := pushforwardHomogeneousSum (pi 𝒜) (nonnegTwistAlgebra 𝒜) (coneIota 𝒜) U)
+    (f := pushforwardHomogeneousSum (ProjAndSpecTruncation.pi 𝒜) (nonnegTwistAlgebra 𝒜) (coneIota 𝒜) U)
     (g := Stacks.homToAddMonoidHom (fun m : ℤ => (nonnegTwistingSheaf 𝒜 m).val)
       (coneTwistDirectSumHom 𝒜) (op U)) fun m x => ?_) z
   simp only [pushforwardHomogeneousSum, DFinsupp.sumAddHom_single]
@@ -225,15 +225,15 @@ theorem injective_coneTwistDirectSumHom_app (U : Opens (ProjectiveSpectrum.top �
 ones**: over a standard open of a positive-degree homogeneous element inside the open, the
 comparison out of the direct sum is surjective. -/
 theorem exists_coneTwistDirectSumHom_app_eq (U : Opens (ProjectiveSpectrum.top 𝒜))
-    (a : (Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)).val.obj (op U)) (x : U) :
+    (a : (Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜)).val.obj (op U)) (x : U) :
     ∃ (V : Opens (ProjectiveSpectrum.top 𝒜)) (hVU : V ≤ U), x.val ∈ V ∧
       ∃ z : Stacks.DirectSumType (fun m : ℤ => (nonnegTwistingSheaf 𝒜 m).val) (op V),
         (coneTwistDirectSumHom 𝒜).app (op V) z =
-          (Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)).val.map (homOfLE hVU).op a := by
+          (Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜)).val.map (homOfLE hVU).op a := by
   obtain ⟨V, ⟨p, rfl⟩, hxV, hVU⟩ :=
     Opens.isBasis_iff_nbhd.mp (isBasis_positiveBasicOpen 𝒜) x.property
   obtain ⟨z, hz⟩ := (bijective_coneTwistDirectSumHom_app 𝒜 p).2
-    ((Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)).val.map (homOfLE hVU).op a)
+    ((Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜)).val.map (homOfLE hVU).op a)
   exact ⟨positiveBasicOpen 𝒜 p, hVU, hxV, z, hz⟩
 
 /-- The degree-zero piece of the algebra of nonnegative twists is the structure sheaf of `P`:
@@ -249,7 +249,7 @@ theorem val_nonnegTwistDegreeZeroIso_hom_apply (U : Opens (ProjectiveSpectrum.to
     (a : ((nonnegTwistAlgebra 𝒜).piece 0).val.obj (op U)) (x : U) :
     HomogeneousLocalization.val
         (((nonnegTwistDegreeZeroIso 𝒜).hom.val.app (op U) a).val x) =
-      (show (twistingSheaf 𝒜 0).val.obj (op U) from a).val x :=
+      (show (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 0).val.obj (op U) from a).val x :=
   Stacks.AlgebraicGeometry.ProjEulerSequence.val_twistingSheafZeroIsoUnit_hom_apply 𝒜 U a x
 
 /-- The degree-zero identification is multiplicative. -/
@@ -294,7 +294,7 @@ read through the identification of the degree-zero piece with `𝒪_P`. -/
 theorem coneIota_zero_apply (U : Opens (ProjectiveSpectrum.top 𝒜))
     (a : ((nonnegTwistAlgebra 𝒜).piece 0).val.obj (op U)) :
     (coneIota 𝒜 0).val.app (op U) a =
-      (pi 𝒜).c.app (op U) ((nonnegTwistDegreeZeroIso 𝒜).hom.val.app (op U) a) := by
+      (ProjAndSpecTruncation.pi 𝒜).c.app (op U) ((nonnegTwistDegreeZeroIso 𝒜).hom.val.app (op U) a) := by
   have key := map_smul (ConcreteCategory.hom ((coneIota 𝒜 0).val.app (op U)))
     (show (AlgebraicGeometry.Proj 𝒜).ringCatSheaf.obj.obj (op U) from
         (nonnegTwistDegreeZeroIso 𝒜).hom.val.app (op U) a)
@@ -303,7 +303,7 @@ theorem coneIota_zero_apply (U : Opens (ProjectiveSpectrum.top 𝒜))
       (coneIota 𝒜 0).val.app (op U) ((twistOne 𝒜).eval (op U))) = 1 := coneIota_one 𝒜 U
   refine (congrArg (fun z => (coneIota 𝒜 0).val.app (op U) z)
     (nonnegTwist_degreeZero_eq_smul_one 𝒜 U a)).trans (key.trans ?_)
-  change (pi 𝒜).app U _ * (show coneSections 𝒜 U from
+  change (ProjAndSpecTruncation.pi 𝒜).app U _ * (show coneSections 𝒜 U from
       (coneIota 𝒜 0).val.app (op U) ((twistOne 𝒜).eval (op U))) = _
   rw [hone, mul_one]
 
@@ -315,8 +315,8 @@ vanish and the degree-zero piece is `𝒪_P`, included by the structure map. -/
 @[stacks 0EKG "π : L → P is a cone over P, whose direct-image algebra is graded by the twists \
 O_P(m), m ≥ 0"]
 def truncationCone : AbstractCone (AlgebraicGeometry.Proj 𝒜) where
-  C := AlgebraicGeometry.Proj (grading 𝒜)
-  π := pi 𝒜
+  C := AlgebraicGeometry.Proj (Truncation.grading 𝒜)
+  π := ProjAndSpecTruncation.pi 𝒜
   isAffine := isAffineHom_pi 𝒜
   grading := nonnegTwistAlgebra 𝒜
   ι := coneIota 𝒜
@@ -348,12 +348,12 @@ attribute [local instance] isAffineHom_pi isAffineHom_pi_restrict
 `L ⊇ π⁻¹… ⊇ (part of L over U) ≅ U` induced by `σ : L ⟶ X`, followed by `π`. -/
 def openUToProj : (ProjAndSpec.openU 𝒜).toScheme ⟶ AlgebraicGeometry.Proj 𝒜 :=
   @inv _ _ _ _ (toSpecA 𝒜 ∣_ ProjAndSpec.openU 𝒜) (isIso_toSpecA_restrict 𝒜) ≫
-    (openUInL 𝒜).ι ≫ pi 𝒜
+    (openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜
 
 /-- The top-left arrow of the diagram lies over `P`. -/
 theorem puncturedToConeProj_comp_pi :
-    puncturedToConeProj 𝒜 ≫ pi 𝒜 = relativeSpecToBase (integerTwistAlgebraSheaf 𝒜) := by
-  have hc : (coneProjIsoRelativeSpecTwistAlgebra 𝒜).inv ≫ pi 𝒜 =
+    puncturedToConeProj 𝒜 ≫ ProjAndSpecTruncation.pi 𝒜 = relativeSpecToBase (integerTwistAlgebraSheaf 𝒜) := by
+  have hc : (coneProjIsoRelativeSpecTwistAlgebra 𝒜).inv ≫ ProjAndSpecTruncation.pi 𝒜 =
       relativeSpecToBase (nonnegTwistAlgebraSheaf 𝒜) := by
     rw [Iso.inv_comp_eq, coneProjIsoRelativeSpecTwistAlgebra_hom_comp]
   rw [puncturedToConeProj, Category.assoc, hc]
@@ -373,13 +373,13 @@ theorem puncturedConeRelativeSpecTwistAlgebraIsoOpenU_hom_comp_openUToProj :
       (@IsIso.hom_inv_id _ _ _ _ _ (isIso_toSpecA_restrict 𝒜))).trans (Category.comp_id _)
   refine Eq.trans ?_ (puncturedToConeProj_comp_pi 𝒜)
   rw [openUToProj, ← Category.assoc, he]
-  exact (Category.assoc _ _ _).symm.trans (congrArg (fun φ => φ ≫ pi 𝒜)
+  exact (Category.assoc _ _ _).symm.trans (congrArg (fun φ => φ ≫ ProjAndSpecTruncation.pi 𝒜)
     (puncturedToConeRelativeSpecTwistAlgebra_left_comp_inv 𝒜).symm)
 
 /-- The zero section followed by the cone projection is the identity, so every open of `P` lies
 in the inverse image of its inverse image. -/
 theorem le_zeroSection_preimage_pi_preimage (U : (AlgebraicGeometry.Proj 𝒜).Opens) :
-    U ≤ zeroSection 𝒜 ⁻¹ᵁ (pi 𝒜 ⁻¹ᵁ U) := by
+    U ≤ zeroSection 𝒜 ⁻¹ᵁ (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ U) := by
   rw [← Scheme.Hom.comp_preimage, zeroSection_comp_pi]
   exact le_rfl
 
@@ -388,35 +388,35 @@ theorem le_zeroSection_preimage_pi_preimage (U : (AlgebraicGeometry.Proj 𝒜).O
 vanishes. On the chart this is `awayMap_tau_eq_zero`. -/
 theorem zeroSection_appLE_coneTwistApp_eq_zero (m : ℕ) (hm : 0 < m) {f : A} {d : ℕ}
     (hf : f ∈ 𝒜 d) (hd : 0 < d)
-    (s : (twistingSheaf 𝒜 (m : ℤ)).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
-    (zeroSection 𝒜).appLE (pi 𝒜 ⁻¹ᵁ Proj.basicOpen 𝒜 f) (Proj.basicOpen 𝒜 f)
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (m : ℤ)).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    (zeroSection 𝒜).appLE (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ Proj.basicOpen 𝒜 f) (Proj.basicOpen 𝒜 f)
         (le_zeroSection_preimage_pi_preimage 𝒜 _) ((coneTwistApp 𝒜 m d hf hd).hom s) = 0 := by
   have hopen : Proj.basicOpen 𝒜 (tau 𝒜 (psi 𝒜 f)) = Proj.basicOpen 𝒜 f := by
     rw [tau_psi_apply]
   have h0 : Proj.basicOpen 𝒜 (tau 𝒜 (psi 𝒜 f)) ≤
-      zeroSection 𝒜 ⁻¹ᵁ Proj.basicOpen (grading 𝒜) (psi 𝒜 f) := by
+      zeroSection 𝒜 ⁻¹ᵁ Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 f) := by
     change _ ≤ ProjAndSpec.zeroSection (truncationConeData 𝒜) ⁻¹ᵁ _
     rw [ProjAndSpec.zeroSection_eq_projMap]
     exact le_rfl
   rw [coneTwistApp_apply]
   have h5 := Scheme.Hom.map_appLE' (zeroSection 𝒜)
-    (show Proj.basicOpen 𝒜 f ≤ zeroSection 𝒜 ⁻¹ᵁ Proj.basicOpen (grading 𝒜) (psi 𝒜 f) from
+    (show Proj.basicOpen 𝒜 f ≤ zeroSection 𝒜 ⁻¹ᵁ Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 f) from
       (pi_preimage_basicOpen 𝒜 f d hf hd) ▸ le_zeroSection_preimage_pi_preimage 𝒜 _)
     (pi_preimage_basicOpen 𝒜 f d hf hd)
   refine (ConcreteCategory.congr_hom h5 _).trans ?_
   have h6 := Scheme.Hom.appLE_map (zeroSection 𝒜)
-    (U := Proj.basicOpen (grading 𝒜) (psi 𝒜 f)) (V := Proj.basicOpen 𝒜 (tau 𝒜 (psi 𝒜 f)))
+    (U := Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 f)) (V := Proj.basicOpen 𝒜 (tau 𝒜 (psi 𝒜 f)))
     h0 (eqToHom hopen.symm).op
   refine (ConcreteCategory.congr_hom h6.symm _).trans ?_
   have hmap := Proj.awayToSection_comp_appLE (tau 𝒜) (ProjAndSpec.irrelevant_le_map_tau
     (truncationConeData 𝒜)) ((psi 𝒜).map_mem hf)
   have hcongr := ProjChartSections.appLE_congr_hom
     (ProjAndSpec.zeroSection_eq_projMap (truncationConeData 𝒜))
-    (Proj.basicOpen (grading 𝒜) (psi 𝒜 f)) (Proj.basicOpen 𝒜 (tau 𝒜 (psi 𝒜 f)))
+    (Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 f)) (Proj.basicOpen 𝒜 (tau 𝒜 (psi 𝒜 f)))
     h0 (le_of_eq rfl)
-  have hval : (zeroSection 𝒜).appLE (Proj.basicOpen (grading 𝒜) (psi 𝒜 f))
+  have hval : (zeroSection 𝒜).appLE (Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 f))
       (Proj.basicOpen 𝒜 (tau 𝒜 (psi 𝒜 f))) h0
-        ((Proj.awayToSection (grading 𝒜) (psi 𝒜 f)).hom (coneTwistAwayHom 𝒜 m d hf hd s)) =
+        ((Proj.awayToSection (Truncation.grading 𝒜) (psi 𝒜 f)).hom (coneTwistAwayHom 𝒜 m d hf hd s)) =
       0 := by
     rw [hcongr]
     refine (congrArg (fun φ => φ.hom (coneTwistAwayHom 𝒜 m d hf hd s)) hmap).trans ?_
@@ -426,9 +426,9 @@ theorem zeroSection_appLE_coneTwistApp_eq_zero (m : ℕ) (hm : 0 < m) {f : A} {d
       awayMap_tau_eq_zero 𝒜 hf hm ((awayGradingEquivSectionsTwist 𝒜 d hf hd m).symm s).property,
       map_zero]
   change ((AlgebraicGeometry.Proj 𝒜).presheaf.map (eqToHom hopen.symm).op).hom
-    ((zeroSection 𝒜).appLE (Proj.basicOpen (grading 𝒜) (psi 𝒜 f))
+    ((zeroSection 𝒜).appLE (Proj.basicOpen (Truncation.grading 𝒜) (psi 𝒜 f))
       (Proj.basicOpen 𝒜 (tau 𝒜 (psi 𝒜 f))) h0
-        ((Proj.awayToSection (grading 𝒜) (psi 𝒜 f)).hom (coneTwistAwayHom 𝒜 m d hf hd s))) = 0
+        ((Proj.awayToSection (Truncation.grading 𝒜) (psi 𝒜 f)).hom (coneTwistAwayHom 𝒜 m d hf hd s))) = 0
   rw [hval, map_zero]
 
 /-- **The zero section `0 : P ⟶ L` is the vertex of the cone `π : L ⟶ P`**: it is a section of
@@ -438,7 +438,7 @@ positive part of the grading, `Spec_P(𝒪_P) ⟶ Spec_P(⨁_{m ≥ 0} 𝒪_P(m)
 @[stacks 0EKG "the zero section 0 : P → L is the vertex of the cone π"]
 theorem zeroSection_appLE_coneIota_eq_zero (m : ℤ) (hm : 0 < m)
     (U : Opens (ProjectiveSpectrum.top 𝒜)) (s : (nonnegTwistingSheaf 𝒜 m).val.obj (op U)) :
-    (zeroSection 𝒜).appLE (pi 𝒜 ⁻¹ᵁ U) U (le_zeroSection_preimage_pi_preimage 𝒜 U)
+    (zeroSection 𝒜).appLE (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ U) U (le_zeroSection_preimage_pi_preimage 𝒜 U)
       ((coneIota 𝒜 m).val.app (op U) s) = 0 := by
   obtain ⟨n, rfl⟩ : ∃ n : ℕ, m = (n : ℤ) := ⟨m.toNat, by omega⟩
   have hcover : U ≤ iSup (fun p : {p : PositiveElem 𝒜 // positiveBasicOpen 𝒜 p ≤ U} =>
@@ -462,10 +462,10 @@ theorem zeroSection_appLE_coneIota_eq_zero (m : ℤ) (hm : 0 < m)
     (homOfLE hle).op
   have h2 := Scheme.Hom.map_appLE (zeroSection 𝒜)
     (le_zeroSection_preimage_pi_preimage 𝒜 (Proj.basicOpen 𝒜 p.val.val))
-    ((Opens.map (pi 𝒜).base).map (homOfLE hle)).op
+    ((Opens.map (ProjAndSpecTruncation.pi 𝒜).base).map (homOfLE hle)).op
   refine (ConcreteCategory.congr_hom h1 _).trans ?_
   refine (ConcreteCategory.congr_hom h2.symm _).trans ?_
-  refine (congrArg (fun z => ((zeroSection 𝒜).appLE (pi 𝒜 ⁻¹ᵁ Proj.basicOpen 𝒜 p.val.val)
+  refine (congrArg (fun z => ((zeroSection 𝒜).appLE (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ Proj.basicOpen 𝒜 p.val.val)
       (Proj.basicOpen 𝒜 p.val.val) (le_zeroSection_preimage_pi_preimage 𝒜 _)).hom z)
           hres.symm).trans ?_
   exact zeroSection_appLE_coneTwistApp_eq_zero 𝒜 n (by omega) hf hd _
@@ -494,16 +494,16 @@ over P is the part of L over U ⊆ X, the squares over U → X → Z commute, an
 theoretically onto the inverse image of Z in L"]
 theorem projAndSpec_diagram :
     -- `π` is a cone over `P`, graded by the nonnegative twists
-    (truncationCone 𝒜).π = pi 𝒜 ∧
+    (truncationCone 𝒜).π = ProjAndSpecTruncation.pi 𝒜 ∧
     (truncationCone 𝒜).grading = nonnegTwistAlgebra 𝒜 ∧
     (truncationCone 𝒜).ι = coneIota 𝒜 ∧
-    (∀ m : ℕ, (truncationCone 𝒜).grading.piece m = twistingSheaf 𝒜 m) ∧
-    (∀ m : ℤ, (integerTwistAlgebra 𝒜).piece m = twistingSheaf 𝒜 m) ∧
+    (∀ m : ℕ, (truncationCone 𝒜).grading.piece m = ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m) ∧
+    (∀ m : ℤ, (integerTwistAlgebra 𝒜).piece m = ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m) ∧
     -- `L = Spec_P(⨁_{m ≥ 0} 𝒪_P(m))` over `P`
     (coneProjIsoRelativeSpecTwistAlgebra 𝒜).hom ≫
-        relativeSpecToBase (nonnegTwistAlgebraSheaf 𝒜) = pi 𝒜 ∧
+        relativeSpecToBase (nonnegTwistAlgebraSheaf 𝒜) = ProjAndSpecTruncation.pi 𝒜 ∧
     -- the top-left arrow lies over `P`, is an open immersion, with image the part of `L` over `U`
-    puncturedToConeProj 𝒜 ≫ pi 𝒜 = relativeSpecToBase (integerTwistAlgebraSheaf 𝒜) ∧
+    puncturedToConeProj 𝒜 ≫ ProjAndSpecTruncation.pi 𝒜 = relativeSpecToBase (integerTwistAlgebraSheaf 𝒜) ∧
     IsOpenImmersion (puncturedToConeProj 𝒜) ∧
     (puncturedToConeProj 𝒜).opensRange = openUInL 𝒜 ∧
     -- the left identification `Spec_P(⨁_{m ∈ ℤ} 𝒪_P(m)) = U` lies over `P`
@@ -513,12 +513,12 @@ theorem projAndSpec_diagram :
     puncturedToConeProj 𝒜 ≫ toSpecA 𝒜 =
       (puncturedConeRelativeSpecTwistAlgebraIsoOpenU 𝒜).hom ≫ (ProjAndSpec.openU 𝒜).ι ∧
     -- the right square
-    pi 𝒜 ≫ Proj.toSpecZero 𝒜 = toSpecA 𝒜 ≫ ProjAndSpec.xToZ 𝒜 ∧
+    ProjAndSpecTruncation.pi 𝒜 ≫ Proj.toSpecZero 𝒜 = toSpecA 𝒜 ≫ ProjAndSpec.xToZ 𝒜 ∧
     -- the zero section
-    zeroSection 𝒜 ≫ pi 𝒜 = 𝟙 (AlgebraicGeometry.Proj 𝒜) ∧
+    zeroSection 𝒜 ≫ ProjAndSpecTruncation.pi 𝒜 = 𝟙 (AlgebraicGeometry.Proj 𝒜) ∧
     (∀ (m : ℤ), 0 < m → ∀ (U : Opens (ProjectiveSpectrum.top 𝒜))
         (s : (nonnegTwistingSheaf 𝒜 m).val.obj (op U)),
-      (zeroSection 𝒜).appLE (pi 𝒜 ⁻¹ᵁ U) U (le_zeroSection_preimage_pi_preimage 𝒜 U)
+      (zeroSection 𝒜).appLE (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ U) U (le_zeroSection_preimage_pi_preimage 𝒜 U)
         ((coneIota 𝒜 m).val.app (op U) s) = 0) ∧
     Set.range (zeroSection 𝒜) = toSpecA 𝒜 ⁻¹' Set.range (ProjAndSpec.zToX 𝒜) :=
   ⟨rfl, rfl, rfl, fun _ => rfl, fun _ => rfl, coneProjIsoRelativeSpecTwistAlgebra_hom_comp 𝒜,

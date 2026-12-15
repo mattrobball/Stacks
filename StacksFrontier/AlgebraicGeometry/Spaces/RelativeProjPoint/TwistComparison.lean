@@ -317,29 +317,29 @@ namespace AlgebraicGeometry.Space
 
 namespace RelativeProjSituation
 
-variable (s : RelativeProjSituation.{u, m})
+variable (s : Stacks.AlgebraicGeometry.Space.RelativeProjSituation.{u, m})
 
 /-- The comparison morphism of Stacks 084B (3) lies over `h`: it commutes with the structure
 morphisms of the two relative homogeneous spectra. -/
-theorem projComparison_comp_toBase {Z Z' : BigFppfOver s.site s.base s.containsBase}
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.projComparison_comp_toBase {Z Z' : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase}
     (g : yoneda.obj Z ⟶ s.space.obj) (h : Z' ⟶ Z) :
-    (BigFppfOver.toScheme s.site s.base s.containsBase).map
+    (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map
         (s.quadrupleRestriction.projComparison s.shrink.contains_relativeProj_pointAlgebra g h) ≫
         (relativeProj (s.shrink.pointAlgebra Z g)).toBase =
       (relativeProj (s.shrink.pointAlgebra Z' (yoneda.map h ≫ g))).toBase ≫
-        (BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map h := by
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map h := by
   refine (congrArg (· ≫ (relativeProj (s.shrink.pointAlgebra Z g)).toBase)
     (s.isPullback_projComparison g h).2.2).trans ?_
   refine (Category.assoc _ _ _).trans ?_
   refine (congrArg ((s.quadrupleRestriction.restrictProjIso g h).hom ≫ ·)
     (baseChangeHom_comp_toBase (s.shrink.pointAlgebra Z g)
-      ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map h))).trans ?_
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map h))).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
   exact congrArg (· ≫
-    (BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map h)
+    (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map h)
     (relativeProjCongr_hom_comp_toBase (A₁ := s.shrink.pointAlgebra Z' (yoneda.map h ≫ g))
       (A₂ := (s.shrink.pointAlgebra Z g).pullback
-        ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map h))
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map h))
       (s.quadrupleRestriction.restrict h g (yoneda.map h ≫ g) rfl)
       (s.quadrupleRestriction.isIso_restrict_app h g _ rfl))
 
@@ -347,17 +347,17 @@ theorem projComparison_comp_toBase {Z Z' : BigFppfOver s.site s.base s.containsB
 
 section PointComparison
 
-variable {U V : BigFppfOver s.site s.base s.containsBase} (k : V ⟶ U)
+variable {U V : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase} (k : V ⟶ U)
   (u : yoneda.obj U ⟶ s.space.obj) (v : yoneda.obj V ⟶ s.space.obj) (hv : yoneda.map k ≫ u = v)
   (pc : (relativeProj (s.shrink.pointAlgebra V v)).scheme ⟶
     (relativeProj (s.shrink.pointAlgebra U u)).scheme)
   (hpc : pc = (relativeProjCongr (A₁ := s.shrink.pointAlgebra V v)
       (A₂ := (s.shrink.pointAlgebra U u).pullback
-        ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k))
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k))
       (s.quadrupleRestriction.restrict k u v hv)
     (s.quadrupleRestriction.isIso_restrict_app k u v hv)).hom ≫
       baseChangeHom (s.shrink.pointAlgebra U u)
-        ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k))
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k))
 
 /-- **The comparison of twists along a morphism lying over `k`.**  For a morphism `k : V ⟶ U` of
 test objects, points `u` of `X` at `U` and `v = u ∘ k` at `V`, and a morphism
@@ -365,50 +365,50 @@ test objects, points `u` of `X` at `U` and `v = u ∘ k` at `V`, and a morphism
 the base-change morphism of Tag 01O3 (`hpc`), the isomorphism
 `pc^*(⨁_n 𝒪_{Proj_U(u^*𝒜)}(n)) ≅ ⨁_n 𝒪_{Proj_V(v^*𝒜)}(n)` of sheaves of graded algebras.
 The comparison morphism of Stacks 084B (3) is the case `pc = projComparison g h`, `v = g ∘ h`. -/
-def pointTwistComparison :
+def _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointTwistComparison :
     pbAlgS pc (Tag07ZGTwist.twistAlgebra (s.shrink.pointAlgebra U u)) ≅
       Tag07ZGTwist.twistAlgebra (s.shrink.pointAlgebra V v) :=
   congrBaseChangeTwistIso (s.shrink.pointAlgebra U u)
-    ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k)
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k)
     (A₁ := s.shrink.pointAlgebra V v) (s.quadrupleRestriction.restrict k u v hv)
     (s.quadrupleRestriction.isIso_restrict_app k u v hv) pc hpc
 
 /-- The homogeneous-section maps of the pulled-back twists `pc^*𝒪(*)` along a morphism lying
 over `k`. -/
-def pointTwistComparisonPsi
+def _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointTwistComparisonPsi
     (hpcT : pc ≫ (relativeProj (s.shrink.pointAlgebra U u)).toBase =
       (relativeProj (s.shrink.pointAlgebra V v)).toBase ≫
-        (BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k) (n : ℕ) :
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k) (n : ℕ) :
     (s.shrink.pointAlgebra V v).piece (n : ℤ) ⟶
       (Scheme.Modules.pushforward (relativeProj (s.shrink.pointAlgebra V v)).toBase).obj
         ((pbAlgS pc (Tag07ZGTwist.twistAlgebra (s.shrink.pointAlgebra U u))).piece (n : ℤ)) :=
   congrBaseChangePsi (s.shrink.pointAlgebra U u)
-    ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k)
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k)
     (A₁ := s.shrink.pointAlgebra V v) (s.quadrupleRestriction.restrict k u v hv) pc hpcT n
 
 /-- **`pointTwistComparison` carries `ψ` to `ψ`.** -/
-theorem pointTwistComparisonPsi_comp_pointTwistComparison
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointTwistComparisonPsi_comp_pointTwistComparison
     (hpcT : pc ≫ (relativeProj (s.shrink.pointAlgebra U u)).toBase =
       (relativeProj (s.shrink.pointAlgebra V v)).toBase ≫
-        (BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k) (n : ℕ) :
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k) (n : ℕ) :
     s.pointTwistComparisonPsi k u v hv pc hpcT n ≫
         (Scheme.Modules.pushforward (relativeProj (s.shrink.pointAlgebra V v)).toBase).map
           ((s.pointTwistComparison k u v hv pc hpc).hom.app (n : ℤ)) =
       (GluedTwistAlgebra.twistDataOfGradedAlgebra (s.shrink.pointAlgebra V v)).ψ n := by
   have e1 : s.pointTwistComparison k u v hv pc hpc = congrBaseChangeTwistIso
       (s.shrink.pointAlgebra U u)
-        ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k)
           (A₁ := s.shrink.pointAlgebra V v)
       (s.quadrupleRestriction.restrict k u v hv)
       (s.quadrupleRestriction.isIso_restrict_app k u v hv) pc hpc := rfl
   have e2 : s.pointTwistComparisonPsi k u v hv pc hpcT n = congrBaseChangePsi
       (s.shrink.pointAlgebra U u)
-        ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k)
           (A₁ := s.shrink.pointAlgebra V v)
       (s.quadrupleRestriction.restrict k u v hv) pc hpcT n := rfl
   rw [e1, e2]
   exact congrBaseChangePsi_comp_congrBaseChangeTwistIso (s.shrink.pointAlgebra U u)
-    ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k)
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k)
       (A₁ := s.shrink.pointAlgebra V v) (s.quadrupleRestriction.restrict k u v hv)
     (s.quadrupleRestriction.isIso_restrict_app k u v hv) pc hpc hpcT n
 
@@ -416,34 +416,34 @@ theorem pointTwistComparisonPsi_comp_pointTwistComparison
 points `u`, `v = u ∘ k`, `w = v ∘ k'` and morphisms `pc`, `pc'`, `pc''` lying over `k`, `k'` and
 `k' ≫ k` with `pc'' = pc' ≫ pc`, the comparison of twists along `pc''` is the comparison along
 `pc` pulled back along `pc'`, followed by the comparison along `pc'`. -/
-theorem pointTwistComparison_comp {W : BigFppfOver s.site s.base s.containsBase} (k' : W ⟶ V)
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointTwistComparison_comp {W : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase} (k' : W ⟶ V)
     (w : yoneda.obj W ⟶ s.space.obj) (hw : yoneda.map k' ≫ v = w)
     (hw'' : yoneda.map (k' ≫ k) ≫ u = w)
     (pc' : (relativeProj (s.shrink.pointAlgebra W w)).scheme ⟶
       (relativeProj (s.shrink.pointAlgebra V v)).scheme)
     (hpc' : pc' = (relativeProjCongr (A₁ := s.shrink.pointAlgebra W w)
       (A₂ := (s.shrink.pointAlgebra V v).pullback
-        ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k'))
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k'))
       (s.quadrupleRestriction.restrict k' v w hw)
       (s.quadrupleRestriction.isIso_restrict_app k' v w hw)).hom ≫
         baseChangeHom (s.shrink.pointAlgebra V v)
-          ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k'))
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k'))
     (pc'' : (relativeProj (s.shrink.pointAlgebra W w)).scheme ⟶
       (relativeProj (s.shrink.pointAlgebra U u)).scheme)
     (hpc'' : pc'' = (relativeProjCongr (A₁ := s.shrink.pointAlgebra W w)
       (A₂ := (s.shrink.pointAlgebra U u).pullback
-        ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map (k' ≫ k)))
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map (k' ≫ k)))
       (s.quadrupleRestriction.restrict (k' ≫ k) u w hw'')
       (s.quadrupleRestriction.isIso_restrict_app (k' ≫ k) u w hw'')).hom ≫
         baseChangeHom (s.shrink.pointAlgebra U u)
-          ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map (k' ≫ k)))
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map (k' ≫ k)))
     (hcomp : pc'' = pc' ≫ pc)
     (hpcT : pc ≫ (relativeProj (s.shrink.pointAlgebra U u)).toBase =
       (relativeProj (s.shrink.pointAlgebra V v)).toBase ≫
-        (BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k)
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k)
     (hpcT' : pc' ≫ (relativeProj (s.shrink.pointAlgebra V v)).toBase =
       (relativeProj (s.shrink.pointAlgebra W w)).toBase ≫
-        (BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k') :
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k') :
     s.pointTwistComparison (k' ≫ k) u w hw'' pc'' hpc'' =
       pullbackGradedAlgebraCongrIso _ hcomp ≪≫
         (pullbackGradedAlgebraCompIso _ pc' pc).symm ≪≫
@@ -451,55 +451,55 @@ theorem pointTwistComparison_comp {W : BigFppfOver s.site s.base s.containsBase}
           (s.pointTwistComparison k u v hv pc hpc) ≪≫
         s.pointTwistComparison k' v w hw pc' hpc' :=
   congrBaseChangeTwistIso_comp (s.shrink.pointAlgebra U u)
-    ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k)
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k)
     (A₁ := s.shrink.pointAlgebra V v) (s.quadrupleRestriction.restrict k u v hv)
     (s.quadrupleRestriction.isIso_restrict_app k u v hv) pc hpc
-      ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k')
-    ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map (k' ≫ k))
-      ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map_comp k' k).symm
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map k')
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map (k' ≫ k))
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map_comp k' k).symm
         (A'' := s.shrink.pointAlgebra W w)
     (s.quadrupleRestriction.restrict k' v w hw)
     (s.quadrupleRestriction.isIso_restrict_app k' v w hw)
     (s.quadrupleRestriction.restrict (k' ≫ k) u w hw'')
     (s.quadrupleRestriction.isIso_restrict_app (k' ≫ k) u w hw'')
-    (fun n => congrArg (fun Ψ => SheafOfModules.GradedAlgebra.UnitalHom.app Ψ (n : ℤ))
+    (fun n => congrArg (fun Ψ => Stacks.SheafOfModules.GradedAlgebra.UnitalHom.app Ψ (n : ℤ))
       (s.quadrupleRestriction.restrict_comp k k' u v w hv hw hw''))
     pc' hpc' pc'' hpc'' hcomp hpcT hpcT'
 
 /-- For `h : Z' ⟶ Z`, a point `g` at `Z` and `f' = g ∘ h`, the comparison morphism of
 Stacks 084B (3) precomposed with the identification of the two fibres is the identification of
 the restrictions followed by the base-change morphism of Tag 01O3. -/
-theorem toScheme_map_eqToHom_projComparison {Z Z' : BigFppfOver s.site s.base s.containsBase}
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.toScheme_map_eqToHom_projComparison {Z Z' : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase}
     (g : yoneda.obj Z ⟶ s.space.obj) (h : Z' ⟶ Z) (f' : yoneda.obj Z' ⟶ s.space.obj)
     (hf : yoneda.map h ≫ g = f') :
-    (BigFppfOver.toScheme s.site s.base s.containsBase).map
+    (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map
         (eqToHom (congrArg (s.relativeProjPoints.fibre Z') hf).symm ≫
           s.quadrupleRestriction.projComparison s.shrink.contains_relativeProj_pointAlgebra g h) =
       (relativeProjCongr (A₁ := s.shrink.pointAlgebra Z' f')
         (A₂ := (s.shrink.pointAlgebra Z g).pullback
-          ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map h))
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map h))
         (s.quadrupleRestriction.restrict h g f' hf)
         (s.quadrupleRestriction.isIso_restrict_app h g f' hf)).hom ≫
         baseChangeHom (s.shrink.pointAlgebra Z g)
-          ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map h) := by
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map h) := by
   subst hf
-  exact (congrArg (BigFppfOver.toScheme s.site s.base s.containsBase).map
+  exact (congrArg (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map
     (Category.id_comp _)).trans (s.isPullback_projComparison g h).2.2
 
 /-- The comparison morphism read at an equal point commutes with the structure morphisms. -/
-theorem toScheme_map_eqToHom_projComparison_comp_toBase
-    {Z Z' : BigFppfOver s.site s.base s.containsBase}
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.toScheme_map_eqToHom_projComparison_comp_toBase
+    {Z Z' : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase}
     (g : yoneda.obj Z ⟶ s.space.obj) (h : Z' ⟶ Z) (f' : yoneda.obj Z' ⟶ s.space.obj)
     (hf : yoneda.map h ≫ g = f') :
-    (BigFppfOver.toScheme s.site s.base s.containsBase).map
+    (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map
         (eqToHom (congrArg (s.relativeProjPoints.fibre Z') hf).symm ≫
           s.quadrupleRestriction.projComparison s.shrink.contains_relativeProj_pointAlgebra g h) ≫
         (relativeProj (s.shrink.pointAlgebra Z g)).toBase =
       (relativeProj (s.shrink.pointAlgebra Z' f')).toBase ≫
-        (BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map h := by
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map h := by
   subst hf
   exact (congrArg (· ≫ (relativeProj (s.shrink.pointAlgebra Z g)).toBase)
-    (congrArg (BigFppfOver.toScheme s.site s.base s.containsBase).map
+    (congrArg (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map
       (Category.id_comp _))).trans (s.projComparison_comp_toBase g h)
 
 end PointComparison

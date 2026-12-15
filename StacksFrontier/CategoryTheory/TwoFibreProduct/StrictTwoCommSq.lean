@@ -43,9 +43,10 @@ as terms.
 * [Stacks Project, Tag 003Q](https://stacks.math.columbia.edu/tag/003Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory CategoryTheory.Limits
 
 namespace CategoryTheory.CatFiberedInGroupoids
 
@@ -116,3 +117,4 @@ theorem twoIso_canonicalPreHom (p : 𝒰 ⟶ 𝒳) (q : 𝒱 ⟶ 𝒳)
 end CategoryTheory.CatFiberedInGroupoids
 
 end
+end Stacks

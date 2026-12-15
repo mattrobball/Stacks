@@ -70,12 +70,12 @@ alone.**  If `F|_U` is coherent for `U` an affine open, then `F|_U` is the `tild
 The library's `isFiniteTildeOn_of_isCoherent` assumes `F` itself coherent, which a locality
 argument cannot use. -/
 public theorem isFiniteTildeOn_of_isCoherent_restrict {X : Scheme.{u}} (F : X.Modules)
-    (U : X.Opens) (hU : IsAffineOpen U) (h : (F.restrict U.ι).IsCoherent) :
+    (U : X.Opens) (hU : IsAffineOpen U) (h : (Root.SheafOfModules.IsCoherent (F.restrict U.ι))) :
     IsFiniteTildeOn F U hU := by
   have := h
-  have hq : (F.restrict U.ι).IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent _
+  have hq : (F.restrict U.ι).IsQuasicoherent := isQuasicoherent_of_isCoherent _
   have hft : _root_.SheafOfModules.IsFiniteType.{u, u, u} (F.restrict U.ι) :=
-    _root_.SheafOfModules.IsCoherent.isFiniteType
+    Root.SheafOfModules.IsCoherent.isFiniteType
   have hsq : (specRestrict F hU).IsQuasicoherent := inferInstance
   have hsft : _root_.SheafOfModules.IsFiniteType.{u, u, u} (specRestrict F hU) :=
     isFiniteType_restrict hU.isoSpec.inv _
@@ -104,8 +104,8 @@ This is condition (5) ⇒ (1) of [Stacks, Tag 01XZ] applied to the covering of `
 affine open neighbourhood of each of its points. -/
 public theorem isCoherent_of_forall_isAffineOpen_restrict {X : Scheme.{u}}
     [IsLocallyNoetherian X] (F : X.Modules)
-    (h : ∀ V : X.Opens, IsAffineOpen V → Nonempty V → (F.restrict V.ι).IsCoherent) :
-    F.IsCoherent := by
+    (h : ∀ V : X.Opens, IsAffineOpen V → Nonempty V → (Root.SheafOfModules.IsCoherent (F.restrict V.ι))) :
+    (Root.SheafOfModules.IsCoherent F) := by
   classical
   obtain ⟨V, hV, hxV⟩ := exists_forall_isAffineOpen_mem X
   exact CoherenceCriteria.isCoherent_of_exists_affineOpenCover_isFiniteTildeOn
@@ -120,7 +120,7 @@ Reflexivity of a coherent module is detected on stalks ([Stacks, Tag 0AY3]), and
 `F` at a point of an open `V` is the stalk of `F|_V` there — the comparison
 `module_isReflexive_modStalk_of_restrict`. -/
 public theorem isReflexive_of_forall_isAffineOpen_restrict {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (F : X.Modules) (hFcoh : F.IsCoherent)
+    [IsLocallyNoetherian X] (F : X.Modules) (hFcoh : (Root.SheafOfModules.IsCoherent F))
     (h : ∀ V : X.Opens, IsAffineOpen V → Nonempty V → IsReflexive (F.restrict V.ι)) :
     IsReflexive F := by
   classical
@@ -129,7 +129,7 @@ public theorem isReflexive_of_forall_isAffineOpen_restrict {X : Scheme.{u}}
   refine ((isReflexive_tfae X F).out 1 2).mpr fun x => ?_
   have hVN : IsLocallyNoetherian (V x).toScheme :=
     isLocallyNoetherian_of_isOpenImmersion (V x).ι
-  have hVcoh : (F.restrict (V x).ι).IsCoherent :=
+  have hVcoh : (Root.SheafOfModules.IsCoherent (F.restrict (V x).ι)) :=
     isCoherent_restrict_of_isCoherent X (V x) F hFcoh
   have hstalk := ((isReflexive_tfae (V x).toScheme (F.restrict (V x).ι)).out 1 2).mp
     (h (V x) (hV x) ⟨⟨x, hxV x⟩⟩)
@@ -141,9 +141,9 @@ when it says "to prove this we may assume `X` is affine". -/
 public theorem isCoherent_and_isReflexive_of_forall_isAffineOpen_restrict {X : Scheme.{u}}
     [IsLocallyNoetherian X] (F : X.Modules)
     (h : ∀ V : X.Opens, IsAffineOpen V → Nonempty V →
-      (F.restrict V.ι).IsCoherent ∧ IsReflexive (F.restrict V.ι)) :
-    F.IsCoherent ∧ IsReflexive F :=
-  have hcoh : F.IsCoherent :=
+      (Root.SheafOfModules.IsCoherent (F.restrict V.ι)) ∧ IsReflexive (F.restrict V.ι)) :
+    (Root.SheafOfModules.IsCoherent F) ∧ IsReflexive F :=
+  have hcoh : (Root.SheafOfModules.IsCoherent F) :=
     isCoherent_of_forall_isAffineOpen_restrict F fun V hVa hVn => (h V hVa hVn).1
   ⟨hcoh, isReflexive_of_forall_isAffineOpen_restrict F hcoh fun V hVa hVn => (h V hVa hVn).2⟩
 

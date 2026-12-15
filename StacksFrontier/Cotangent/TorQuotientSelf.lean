@@ -39,14 +39,16 @@ elaboration of the nested quotient and tensor identifications small.
 * [Stacks Project, Tag 08RG](https://stacks.math.columbia.edu/tag/08RG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Limits
+open _root_.CategoryTheory MonoidalCategory Limits
 open scoped TensorProduct
 
 universe u
 
 namespace RingHom
+open scoped _root_.RingHom
 
 private lemma isZero_leftDerived_succ_obj_of_exact
     {C : Type*} [Category* C] [Abelian C] [HasProjectiveResolutions C]
@@ -129,7 +131,7 @@ noncomputable def torOneSelfIsoCotangent
     ext
     rfl
   have hS : S.ShortExact := ModuleCat.shortComplex_shortExact S hexlin I.injective_subtype hf
-  let hseq := (hS.exists_Tor'_one_composableArrows_exact_and_epi M).1
+  let hseq := ((CategoryTheory.ShortComplex.ShortExact.exists_Tor'_one_composableArrows_exact_and_epi hS M)).1
   let δ := Classical.choose hseq
   have hex := Classical.choose_spec hseq
   have hprev : (((Tor' (ModuleCat A) 1).obj M).map S.g) = 0 :=
@@ -155,3 +157,4 @@ noncomputable def torOneSelfIsoCotangent
 end RingHom
 
 end
+end Stacks

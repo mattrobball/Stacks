@@ -30,7 +30,7 @@ open AlgebraicGeometry
 
 universe u
 
-attribute [local implicit_reducible] structureSheafRing
+attribute [local implicit_reducible] Stacks.structureSheafRing
 
 namespace Stacks.AlgebraicGeometry.RelativeExtCharacterization
 

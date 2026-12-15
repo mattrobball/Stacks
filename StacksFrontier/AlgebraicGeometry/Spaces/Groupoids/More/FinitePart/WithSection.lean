@@ -62,9 +62,10 @@ inclusion is a monomorphism, so this carries no extra information and is directl
 * [Stacks Project, Tag 04PH](https://stacks.math.columbia.edu/tag/04PH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -287,7 +288,7 @@ private theorem presheaf_ι_of_preimage
   let j := (h U g).1.snd idU
   have hpb : IsPullback i (yoneda.map j) (H.preimage g).ι idU := (h U g).1.isPullback idU
   exact ⟨(h U g).1.pullback idU, i ≫ H.fromPreimage g, j,
-    hpb.paste_horiz (Subfunctor.isPullback_preimage g H), (h U g).2 idU i j hpb⟩
+    hpb.paste_horiz (CategoryTheory.Subfunctor.isPullback_preimage g H), (h U g).2 idU i j hpb⟩
 
 private theorem finitePartWithSection_property
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
@@ -307,7 +308,7 @@ private theorem finitePartWithSection_property
     (𝟙 (schemeSpace U).obj) (p.toBase.hom ≫ σ.hom)
     (by simp only [Category.id_comp, Category.assoc, hσ, Category.comp_id])
   rw [preimage_finitePartWithSection B S hS f σ hσ U g]
-  exact Q.presheaf.of_isPullback (Subfunctor.isPullback_preimage s p.subspace) (hp U p)
+  exact Q.presheaf.of_isPullback (CategoryTheory.Subfunctor.isPullback_preimage s p.subspace) (hp U p)
 
 /-- The transformation is representable by open immersions. -/
 @[stacks 04RR "part (1)"]
@@ -386,3 +387,4 @@ public theorem openSubscheme_finitePartWithSection
 end AlgebraicGeometry.Space
 
 end
+end Stacks

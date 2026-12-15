@@ -46,9 +46,10 @@ component and total topologies are already available from the imports and are no
 * [Stacks Project, Tag 08BJ](https://stacks.math.columbia.edu/tag/08BJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 
 namespace CategoryTheory.SimplicialSiteSituation
 
@@ -107,3 +108,4 @@ theorem isKInjective_componentRestriction (C : CocontinuousSimplicialSite.{u})
 end CategoryTheory.CocontinuousSimplicialSite
 
 end
+end Stacks

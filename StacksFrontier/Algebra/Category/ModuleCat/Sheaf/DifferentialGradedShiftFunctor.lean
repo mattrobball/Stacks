@@ -83,12 +83,14 @@ underlying complexes.
 * [Stacks Project, Tag 0FS4](https://stacks.math.columbia.edu/tag/0FS4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open CochainComplex.HomComplex
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 universe u v w
 
@@ -252,3 +254,4 @@ end HomotopyCategory
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

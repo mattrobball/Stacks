@@ -49,11 +49,13 @@ closure of `T`, which is strictly larger than `T` whenever `T` fails to be close
 here, `T` being a nonempty open part of the irreducible closed set it is dense in.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Set TopologicalSpace
 
 namespace Topology
+open scoped _root_.Topology
 
 variable {α : Type*} [TopologicalSpace α]
 
@@ -145,3 +147,4 @@ theorem exists_isOpen_isIrreducible_genericPoint [NoetherianSpace α] [QuasiSobe
 end Topology
 
 end
+end Stacks

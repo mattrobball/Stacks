@@ -44,6 +44,7 @@ coordinate of `z^0 ξ^[0] = 1` in the free `D`-module `⨁_{i < p, n ≥ 0} z^i 
 * [Stacks Project, Lemma 60.26.1, Tag 07QA](https://stacks.math.columbia.edu/tag/07QA)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -58,20 +59,20 @@ attribute [local instance high]
 
 noncomputable section
 
-open DividedPowers CategoryTheory
+open _root_.DividedPowers _root_.CategoryTheory
 
 universe u v w
 
 namespace Crystalline
 
-open PthRootExtension MvPolynomial
+open PthRootExtension _root_.MvPolynomial
 
 /-! ### The retraction of one stage -/
 
 section StepRetraction
 
 variable (B : DividedPowerRing.{u}) (p : ℕ) (lam : (B : Type u)) (hp : p ≠ 0)
-  [IsAdicComplete (pAdicIdeal (A := (B : Type u)) p) (B : Type u)]
+  [IsAdicComplete (DividedPowers.pAdicIdeal (A := (B : Type u)) p) (B : Type u)]
 
 open Classical in
 /-- **The retraction `(B[z]⟨ξ⟩/(ξ - (z^p - λ)))^∧ → B` of one stage**, for a `p`-adically complete
@@ -79,11 +80,11 @@ open Classical in
 vector `z^0 ξ^[0] = 1` of the free `B`-module `⨁_{i < p, n ≥ 0} z^i ξ^[n] B`, read back in `B`
 through its completeness.  (Over the zero ring it is zero.) -/
 def completedPrimeRetraction07Q9 :
-    AdicCompletion (pAdicIdeal (A := primeRing B p lam) p) (primeRing B p lam) →+ (B : Type u) :=
+    AdicCompletion (DividedPowers.pAdicIdeal (A := primeRing B p lam) p) (primeRing B p lam) →+ (B : Type u) :=
   if h : Nontrivial (B : Type u) then
     haveI := h
     haveI := nontrivial_xiAlg B
-    ((AdicCompletion.ofLinearEquiv (pAdicIdeal (A := (B : Type u)) p)
+    ((AdicCompletion.ofLinearEquiv (DividedPowers.pAdicIdeal (A := (B : Type u)) p)
         (B : Type u)).symm.toLinearMap.toAddMonoidHom).comp
       (PAdicCompletion.mapAddHom p (primeRing B p lam) (B : Type u)
         (primeRetraction B p lam hp).toAddMonoidHom)
@@ -91,7 +92,7 @@ def completedPrimeRetraction07Q9 :
 
 /-- The retraction of one stage is linear over `B`. -/
 theorem completedPrimeRetraction07Q9_mul_left (b : (B : Type u))
-    (y : AdicCompletion (pAdicIdeal (A := primeRing B p lam) p) (primeRing B p lam)) :
+    (y : AdicCompletion (DividedPowers.pAdicIdeal (A := primeRing B p lam) p) (primeRing B p lam)) :
     completedPrimeRetraction07Q9 B p lam hp
         (AdicCompletion.of _ _ (algebraMap (B : Type u) (primeRing B p lam) b) * y) =
       b * completedPrimeRetraction07Q9 B p lam hp y := by
@@ -105,7 +106,7 @@ theorem completedPrimeRetraction07Q9_mul_left (b : (B : Type u))
         b • PAdicCompletion.mapAddHom p (primeRing B p lam) (B : Type u) f y := by
       refine AdicCompletion.ext fun n => ?_
       obtain ⟨y', hy'⟩ := Submodule.Quotient.mk_surjective
-        (pAdicIdeal (A := primeRing B p lam) p ^ n • ⊤ : Submodule _ (primeRing B p lam))
+        (DividedPowers.pAdicIdeal (A := primeRing B p lam) p ^ n • ⊤ : Submodule _ (primeRing B p lam))
         (y.val n)
       have h1 : (AdicCompletion.of _ _ (algebraMap (B : Type u) (primeRing B p lam) b) * y).val n =
           Submodule.Quotient.mk (algebraMap (B : Type u) (primeRing B p lam) b * y') := by
@@ -119,7 +120,7 @@ theorem completedPrimeRetraction07Q9_mul_left (b : (B : Type u))
         b • primeRetraction B p lam hp y'
       rw [← Algebra.smul_def, LinearMap.map_smul]
     simp only [AddMonoidHom.coe_comp, Function.comp_apply, key]
-    exact (AdicCompletion.ofLinearEquiv (pAdicIdeal (A := (B : Type u)) p)
+    exact (AdicCompletion.ofLinearEquiv (DividedPowers.pAdicIdeal (A := (B : Type u)) p)
       (B : Type u)).symm.map_smul b _
   · have : Subsingleton (B : Type u) := not_nontrivial_iff_subsingleton.mp h
     exact Subsingleton.elim _ _
@@ -130,7 +131,7 @@ theorem completedPrimeRetraction07Q9_one : completedPrimeRetraction07Q9 B p lam 
   split_ifs with h
   · have := h
     have := nontrivial_xiAlg B
-    have h1 : (1 : AdicCompletion (pAdicIdeal (A := primeRing B p lam) p) (primeRing B p lam)) =
+    have h1 : (1 : AdicCompletion (DividedPowers.pAdicIdeal (A := primeRing B p lam) p) (primeRing B p lam)) =
         AdicCompletion.of _ _ (algebraMap (B : Type u) (primeRing B p lam) 1) := by
       rw [map_one]
       rfl
@@ -138,7 +139,7 @@ theorem completedPrimeRetraction07Q9_one : completedPrimeRetraction07Q9 B p lam 
       LinearMap.congr_fun (primeRetraction_comp B p lam hp) 1
     simp only [AddMonoidHom.coe_comp, Function.comp_apply]
     rw [h1, PAdicCompletion.mapAddHom_of]
-    change (AdicCompletion.ofLinearEquiv (pAdicIdeal (A := (B : Type u)) p) (B : Type u)).symm
+    change (AdicCompletion.ofLinearEquiv (DividedPowers.pAdicIdeal (A := (B : Type u)) p) (B : Type u)).symm
       (AdicCompletion.of _ _ (primeRetraction B p lam hp _)) = 1
     rw [h2, AdicCompletion.ofLinearEquiv_symm_of]
   · have : Subsingleton (B : Type u) := not_nontrivial_iff_subsingleton.mp h
@@ -157,7 +158,7 @@ variable {s t : AffineCrystallineSituation.{u, v}} (σ : AffineCrystallineSituat
 /-- The ring map `P → P'` of polynomial algebras sending the variable `x_k` to `x_{j(k)}`, over the
 morphism of the bases of `σ`. -/
 def variableMapRingHom07Q9 : MvPolynomial κ s.A →+* MvPolynomial κ' t.A :=
-  eval₂Hom (C.comp σ.base.toRingHom) fun k => X (j k)
+  eval₂Hom (C.comp σ.base.toRingHom) fun k => _root_.MvPolynomial.X (j k)
 
 /-- The ring map of polynomial algebras is over the morphism of the bases. -/
 theorem variableMapRingHom07Q9_C (b : s.A) :
@@ -165,10 +166,10 @@ theorem variableMapRingHom07Q9_C (b : s.A) :
   eval₂Hom_C _ _ _
 
 /-- The ring map of polynomial algebras on the variables. -/
-theorem variableMapRingHom07Q9_X (k : κ) : variableMapRingHom07Q9 σ j (X k) = X (j k) :=
+theorem variableMapRingHom07Q9_X (k : κ) : variableMapRingHom07Q9 σ j (_root_.MvPolynomial.X k) = _root_.MvPolynomial.X (j k) :=
   eval₂Hom_X' _ _ _
 
-variable {g g' j} (hj : ∀ k, g' (X (j k)) = σ.target (g (X k)))
+variable {g g' j} (hj : ∀ k, g' (_root_.MvPolynomial.X (j k)) = σ.target (g (_root_.MvPolynomial.X k)))
 
 include hj in
 /-- The ring map of polynomial algebras commutes with the two presentations and `σ`. -/
@@ -205,9 +206,9 @@ theorem variableEnvelopeMap07Q9_algebraMap (x : MvPolynomial κ s.A) :
 /-- The ring map `D → D'` of the `q`-adic completions of the envelopes, induced by a map of the
 variables. -/
 abbrev completedVariableEnvelopeMap07Q9 (q : ℕ) :
-    AdicCompletion (pAdicIdeal (A := (polynomialDividedPowerEnvelope s g).object) q)
+    AdicCompletion (DividedPowers.pAdicIdeal (A := (polynomialDividedPowerEnvelope s g).object) q)
         (polynomialDividedPowerEnvelope s g).object →+*
-      AdicCompletion (pAdicIdeal (A := (polynomialDividedPowerEnvelope t g').object) q)
+      AdicCompletion (DividedPowers.pAdicIdeal (A := (polynomialDividedPowerEnvelope t g').object) q)
         (polynomialDividedPowerEnvelope t g').object :=
   adicCompletionRingMap (variableEnvelopeMap07Q9 σ g g' hj).toRingHom (map_pAdicIdeal_le _ _)
 
@@ -276,16 +277,16 @@ def alphaPStepHom07Q9 : AffineCrystallineSituation.Hom (alphaPSituation s c) t w
 
 variable {κ κ' : Type w} {g : MvPolynomial κ s.A →ₐ[s.A] s.C}
   {g' : MvPolynomial κ' t.A →ₐ[t.A] t.C} {j : κ → κ'}
-  (hj : ∀ k, g' (X (j k)) = σ.target (g (X k))) {j₁ : Option κ → κ'}
-  (hj₁ : ∀ o, g' (X (j₁ o)) =
-    (alphaPStepHom07Q9 σ c T₁ hT).target (alphaPPresentation s c g (X o)))
+  (hj : ∀ k, g' (_root_.MvPolynomial.X (j k)) = σ.target (g (_root_.MvPolynomial.X k))) {j₁ : Option κ → κ'}
+  (hj₁ : ∀ o, g' (_root_.MvPolynomial.X (j₁ o)) =
+    (alphaPStepHom07Q9 σ c T₁ hT).target (alphaPPresentation s c g (_root_.MvPolynomial.X o)))
   (hjj : ∀ k, j₁ (some k) = j k)
 
 /-- The `α_p`-extension condition on the old variables, in the form of
 `Crystalline.alphaPEnvelopeMap`. -/
 theorem alphaPStep_hsome07Q9 (k : κ) :
-    alphaPPresentation s c g (X ((Equiv.refl (Option κ)) (some k))) =
-      algebraMap s.C (alphaPSituation s c).C (g (X k)) :=
+    alphaPPresentation s c g (_root_.MvPolynomial.X ((Equiv.refl (Option κ)) (some k))) =
+      algebraMap s.C (alphaPSituation s c).C (g (_root_.MvPolynomial.X k)) :=
   alphaPPresentation_X_some s c g k
 
 include hjj in
@@ -312,9 +313,9 @@ theorem variableEnvelopeMap07Q9_eq_comp_alphaPEnvelopeMap :
       rfl
     · intro k
       rw [RingHom.comp_apply, variableMapRingHom07Q9_X]
-      change _ = variableMapRingHom07Q9 (alphaPStepHom07Q9 σ c T₁ hT) j₁ (rename _ (X k))
+      change _ = variableMapRingHom07Q9 (alphaPStepHom07Q9 σ c T₁ hT) j₁ (rename _ (_root_.MvPolynomial.X k))
       rw [rename_X, variableMapRingHom07Q9_X]
-      exact congrArg X (hjj k).symm
+      exact congrArg _root_.MvPolynomial.X (hjj k).symm
   exact RingHom.congr_fun hr x
 
 include hjj in
@@ -341,7 +342,7 @@ private theorem exists_alphaPCompletedEnvelopeEquiv07Q9 (hg : Function.Surjectiv
       Φ (alphaPCompletedEnvelopeMap (alphaPStep_hsome07Q9 c) d) =
         AdicCompletion.of _ _ (algebraMap (envelopeCompletedDPRing s g)
           (primeRing (envelopeCompletedDPRing s g) s.p lam) d) := by
-  have hnone : alphaPPresentation s c g (X ((Equiv.refl (Option κ)) none)) = alphaPRoot s c :=
+  have hnone : alphaPPresentation s c g (_root_.MvPolynomial.X ((Equiv.refl (Option κ)) none)) = alphaPRoot s c :=
     alphaPPresentation_X_none s c g
   exact ⟨_, alphaPCompletedEnvelopeEquiv_envelopeMap hg hnone (alphaPStep_hsome07Q9 c) hct hlam⟩
 
@@ -365,12 +366,12 @@ of completed envelopes out of the envelope of the first stage gives one out of `
 with the identification of the first stage (`Crystalline.alphaPCompletedEnvelopeEquiv`) and the
 retraction of one stage (`Crystalline.completedPrimeRetraction07Q9`). -/
 theorem exists_chainRetraction07Q9_step (hg : Function.Surjective g)
-    (h : ∃ ρ₁ : AdicCompletion (pAdicIdeal (A := (polynomialDividedPowerEnvelope t g').object) s.p)
+    (h : ∃ ρ₁ : AdicCompletion (DividedPowers.pAdicIdeal (A := (polynomialDividedPowerEnvelope t g').object) s.p)
         (polynomialDividedPowerEnvelope t g').object →+
       envelopeCompletedDPRing (alphaPSituation s c) (alphaPPresentation s c g),
       (∀ a x, ρ₁ (completedVariableEnvelopeMap07Q9 (alphaPStepHom07Q9 σ c T₁ hT) hj₁ s.p a * x) =
         a * ρ₁ x) ∧ ρ₁ 1 = 1) :
-    ∃ ρ : AdicCompletion (pAdicIdeal (A := (polynomialDividedPowerEnvelope t g').object) s.p)
+    ∃ ρ : AdicCompletion (DividedPowers.pAdicIdeal (A := (polynomialDividedPowerEnvelope t g').object) s.p)
         (polynomialDividedPowerEnvelope t g').object →+ envelopeCompletedDPRing s g,
       (∀ a x, ρ (completedVariableEnvelopeMap07Q9 σ hj s.p a * x) = a * ρ x) ∧ ρ 1 = 1 := by
   obtain ⟨ρ₁, hρ₁, hρ₁1⟩ := h
@@ -422,23 +423,23 @@ def inverseHom07Q9 : AffineCrystallineSituation.Hom t s where
 
 variable {κ κ' : Type w} {g : MvPolynomial κ s.A →ₐ[s.A] s.C}
   {g' : MvPolynomial κ' t.A →ₐ[t.A] t.C} (e : κ ≃ κ')
-  (hvar : ∀ k, g' (X (e k)) = σ.target (g (X k)))
+  (hvar : ∀ k, g' (_root_.MvPolynomial.X (e k)) = σ.target (g (_root_.MvPolynomial.X k)))
 
 include hvar in
 /-- The variable condition for the inverse morphism. -/
 theorem inverseHom07Q9_var (v : κ') :
-    g (X (e.symm v)) = (inverseHom07Q9 σ τb h₂ ψ ε hε).target (g' (X v)) := by
+    g (_root_.MvPolynomial.X (e.symm v)) = (inverseHom07Q9 σ τb h₂ ψ ε hε).target (g' (_root_.MvPolynomial.X v)) := by
   obtain ⟨k, rfl⟩ := e.surjective v
-  change _ = ψ.symm (ε (g' (X (e k))))
+  change _ = ψ.symm (ε (g' (_root_.MvPolynomial.X (e k))))
   rw [Equiv.symm_apply_apply, hvar, hε, RingEquiv.symm_apply_apply]
 
 include h₁ h₂ hε in
 /-- **The base case of `Crystalline.exists_chainRetraction07Q9`**: when `σ` is an isomorphism, the
 inverse map of completed envelopes is a ring retraction. -/
 theorem exists_chainRetraction07Q9_nil :
-    ∃ ρ : AdicCompletion (pAdicIdeal (A := (polynomialDividedPowerEnvelope t g').object) s.p)
+    ∃ ρ : AdicCompletion (DividedPowers.pAdicIdeal (A := (polynomialDividedPowerEnvelope t g').object) s.p)
         (polynomialDividedPowerEnvelope t g').object →+
-      AdicCompletion (pAdicIdeal (A := (polynomialDividedPowerEnvelope s g).object) s.p)
+      AdicCompletion (DividedPowers.pAdicIdeal (A := (polynomialDividedPowerEnvelope s g).object) s.p)
         (polynomialDividedPowerEnvelope s g).object,
       (∀ a x, ρ (completedVariableEnvelopeMap07Q9 σ (j := e) hvar s.p a * x) = a * ρ x) ∧
         ρ 1 = 1 := by
@@ -479,7 +480,7 @@ end Nil
 
 section Chain
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- **The retraction along a chain of `α_p`-extensions.**  Let `ch` be a chain
 `R = R_0 ⟶ R_1 ⟶ ⋯ ⟶ R_n` of `α_p`-extensions, `g : P → C` a surjective presentation of a ring
@@ -497,7 +498,7 @@ chain whose first stage adjoins a `p`-th root of `c`, the envelope `D_1` of the 
 `Crystalline.completedPrimeRetraction07Q9`; it is composed with the retraction of `D_1 → D'` for
 the rest of the chain (`Crystalline.exists_chainRetraction07Q9_step`). -/
 theorem exists_chainRetraction07Q9 {p : ℕ} : ∀ {R : CommRingCat.{v}} {n : ℕ}
-    (ch : AlphaPChain p R n)
+    (ch : AlgebraicGeometry.AlphaPChain p R n)
     (s : AffineCrystallineSituation.{u, v}) (_hp : s.p = p) (ψ : s.C ≃+* R) {κ : Type w}
     (g : MvPolynomial κ s.A →ₐ[s.A] s.C) (_hg : Function.Surjective g)
     (t : AffineCrystallineSituation.{u, v}) (σ : AffineCrystallineSituation.Hom s t)
@@ -505,11 +506,11 @@ theorem exists_chainRetraction07Q9 {p : ℕ} : ∀ {R : CommRingCat.{v}} {n : �
     (_h₂ : ∀ a, σ.base (τb a) = a) (ε : t.C ≃+* ch.top)
     (_hε : ∀ x, ε (σ.target x) = ch.toTop.hom (ψ x)) {κ' : Type w}
     (g' : MvPolynomial κ' t.A →ₐ[t.A] t.C) (e : κ ⊕ Fin n ≃ κ')
-    (hvar : ∀ k, g' (X (e (Sum.inl k))) = σ.target (g (X k)))
-    (_hroot : ∀ i, g' (X (e (Sum.inr i))) = ε.symm (ch.roots i)),
-    ∃ ρ : AdicCompletion (pAdicIdeal (A := (polynomialDividedPowerEnvelope t g').object) s.p)
+    (hvar : ∀ k, g' (_root_.MvPolynomial.X (e (Sum.inl k))) = σ.target (g (_root_.MvPolynomial.X k)))
+    (_hroot : ∀ i, g' (_root_.MvPolynomial.X (e (Sum.inr i))) = ε.symm (ch.roots i)),
+    ∃ ρ : AdicCompletion (DividedPowers.pAdicIdeal (A := (polynomialDividedPowerEnvelope t g').object) s.p)
         (polynomialDividedPowerEnvelope t g').object →+
-      AdicCompletion (pAdicIdeal (A := (polynomialDividedPowerEnvelope s g).object) s.p)
+      AdicCompletion (DividedPowers.pAdicIdeal (A := (polynomialDividedPowerEnvelope s g).object) s.p)
         (polynomialDividedPowerEnvelope s g).object,
       (∀ a x, ρ (completedVariableEnvelopeMap07Q9 σ (j := e ∘ Sum.inl) hvar s.p a * x) =
         a * ρ x) ∧ ρ 1 = 1 := by
@@ -527,16 +528,16 @@ theorem exists_chainRetraction07Q9 {p : ℕ} : ∀ {R : CommRingCat.{v}} {n : �
       intro y
       change ε.symm (rest.toTop.hom (alphaPAlgebraEquiv07Q9 hp ψ c (algebraMap s.C _ y))) = _
       rw [alphaPAlgebraEquiv07Q9_algebraMap]
-      change ε.symm ((AlphaPChain.cons c rest).toTop.hom (ψ y)) = _
+      change ε.symm ((AlgebraicGeometry.AlphaPChain.cons c rest).toTop.hom (ψ y)) = _
       rw [← hε, RingEquiv.symm_apply_apply]
-    have hj₁ : ∀ o, g' (X (((optionSumFinEquiv07Q9 κ n).trans e) (Sum.inl o))) =
+    have hj₁ : ∀ o, g' (_root_.MvPolynomial.X (((optionSumFinEquiv07Q9 κ n).trans e) (Sum.inl o))) =
         (alphaPStepHom07Q9 σ (ψ.symm c) T₁ hT).target
-          (alphaPPresentation s (ψ.symm c) g (X o)) := by
+          (alphaPPresentation s (ψ.symm c) g (_root_.MvPolynomial.X o)) := by
       intro o
       cases o with
       | none =>
         rw [alphaPPresentation_X_none]
-        change g' (X (e (Sum.inr 0))) = ε.symm (rest.toTop.hom (alphaPAlgebraEquiv07Q9 hp ψ c
+        change g' (_root_.MvPolynomial.X (e (Sum.inr 0))) = ε.symm (rest.toTop.hom (alphaPAlgebraEquiv07Q9 hp ψ c
           (Ideal.Quotient.mk _ Polynomial.X)))
         rw [hroot, alphaPAlgebraEquiv07Q9_root]
         rfl
@@ -558,7 +559,7 @@ section DegreeZero
 
 variable {s t : AffineCrystallineSituation.{u, u}} (σ : AffineCrystallineSituation.Hom s t)
   {ι κ : Type u} (g : MvPolynomial ι s.A →ₐ[s.A] s.C) (g₂ : MvPolynomial κ t.A →ₐ[t.A] t.C)
-  (j : ι → κ) (hj : ∀ i, g₂ (X (j i)) = σ.target (g (X i)))
+  (j : ι → κ) (hj : ∀ i, g₂ (_root_.MvPolynomial.X (j i)) = σ.target (g (_root_.MvPolynomial.X i)))
 
 /-- The variables of degree zero: `x_i(0) ↦ x_{j(i)}(0)`. -/
 def degreeZeroVariableMap07Q9 : Fin 1 × ι → Fin 1 × κ := fun v => (v.1, j v.2)
@@ -566,9 +567,9 @@ def degreeZeroVariableMap07Q9 : Fin 1 × ι → Fin 1 × κ := fun v => (v.1, j 
 include hj in
 /-- The variable condition of degree zero. -/
 theorem degreeZeroVariableMap07Q9_spec (v : Fin 1 × ι) :
-    tensorPowerPresentation t g₂ 0 (X (degreeZeroVariableMap07Q9 j v)) =
-      σ.target (tensorPowerPresentation s g 0 (X v)) := by
-  change g₂ (rename Prod.snd (X (v.1, j v.2))) = σ.target (g (rename Prod.snd (X v)))
+    tensorPowerPresentation t g₂ 0 (_root_.MvPolynomial.X (degreeZeroVariableMap07Q9 j v)) =
+      σ.target (tensorPowerPresentation s g 0 (_root_.MvPolynomial.X v)) := by
+  change g₂ (rename Prod.snd (_root_.MvPolynomial.X (v.1, j v.2))) = σ.target (g (rename Prod.snd (_root_.MvPolynomial.X v)))
   rw [rename_X, rename_X]
   exact hj v.2
 
@@ -601,11 +602,11 @@ end Crystalline
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
 
-open Crystalline AlgebraicGeometry MvPolynomial
+open Crystalline _root_.AlgebraicGeometry _root_.MvPolynomial
 
 variable (S : GlobalCrystallineSituation.{u}) {V : S.S.scheme.Opens} {W : S.X.Opens}
   (hW : IsAffineOpen W) (hVW : W ≤ sourceToBase S ⁻¹ᵁ V) {X' : Scheme.{u}} (f : X' ⟶ S.X)
-  (hW₂ : IsAffineOpen (f ⁻¹ᵁ W)) {p n : ℕ} (ch : AlphaPChain p Γ(S.X, W) n)
+  (hW₂ : IsAffineOpen (f ⁻¹ᵁ W)) {p n : ℕ} (ch : AlgebraicGeometry.AlphaPChain p Γ(S.X, W) n)
   (e : Γ(X', f ⁻¹ᵁ W) ≅ ch.top)
 
 /-- The chain presentation is `Crystalline.variableMapRingHom07Q9` of the inclusion of the old
@@ -642,7 +643,7 @@ theorem chainSectionsIso07Q9_restrictMap :
     (restrictMap07Q9 S hVW f).appTop ≫ (chainSectionsIso07Q9 S f ch e).hom =
       W.topIso.hom ≫ ch.toTop := by
   have h1 : (f ∣_ W).appTop = W.topIso.hom ≫ f.app W ≫ (f ⁻¹ᵁ W).topIso.inv := by
-    rw [app_comp_topIso_inv, ← Category.assoc, Iso.hom_inv_id, Category.id_comp]
+    rw [AlgebraicGeometry.app_comp_topIso_inv, ← Category.assoc, Iso.hom_inv_id, Category.id_comp]
   change (f ∣_ W).appTop ≫ (f ⁻¹ᵁ W).topIso.hom ≫ e.hom = _
   rw [h1, Category.assoc, Category.assoc, Iso.inv_hom_id_assoc, he]
 
@@ -698,7 +699,7 @@ theorem envelopeMap07Q9_chain_eq :
 /-- The completion of `envelopeMap07Q9` of degree zero for the chain presentation is the
 completed map of envelopes of the renaming of the variables. -/
 theorem adicCompletionRingMap_envelopeMap07Q9_chain
-    (a : AdicCompletion (pAdicIdeal (A := (polynomialDividedPowerEnvelope
+    (a : AdicCompletion (DividedPowers.pAdicIdeal (A := (polynomialDividedPowerEnvelope
       (openAffineSituation07Q9 S hW hVW) (tensorPowerPresentation _
         (canonicalPresentation (openAffineSituation07Q9 S hW hVW)) 0)).object) S.p)
       (polynomialDividedPowerEnvelope (openAffineSituation07Q9 S hW hVW)
@@ -716,12 +717,12 @@ theorem adicCompletionRingMap_envelopeMap07Q9_chain
 include he in
 /-- **The retraction of `D(0) → D'(0)` exists**, on the completed envelopes. -/
 theorem exists_chainEnvelopeRetraction07Q9 (hp : S.p = p) :
-    ∃ ρ : AdicCompletion (pAdicIdeal (A := (polynomialDividedPowerEnvelope
+    ∃ ρ : AdicCompletion (DividedPowers.pAdicIdeal (A := (polynomialDividedPowerEnvelope
           (openAffineSituation₂07Q9 S hVW f hW₂) (tensorPowerPresentation _
             (chainPresentation07Q9 S hW hVW f hW₂ ch e) 0)).object) S.p)
         (polynomialDividedPowerEnvelope (openAffineSituation₂07Q9 S hVW f hW₂)
           (tensorPowerPresentation _ (chainPresentation07Q9 S hW hVW f hW₂ ch e) 0)).object →+
-      AdicCompletion (pAdicIdeal (A := (polynomialDividedPowerEnvelope
+      AdicCompletion (DividedPowers.pAdicIdeal (A := (polynomialDividedPowerEnvelope
           (openAffineSituation07Q9 S hW hVW) (tensorPowerPresentation _
             (canonicalPresentation (openAffineSituation07Q9 S hW hVW)) 0)).object) S.p)
         (polynomialDividedPowerEnvelope (openAffineSituation07Q9 S hW hVW)
@@ -905,3 +906,6 @@ theorem ringEquiv_envelopeRingMap07Q9_chain (b : ℕ)
 end CosimplicialHom
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end
+end Stacks

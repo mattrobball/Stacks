@@ -59,7 +59,8 @@ into such structures. A graded
 
 @[expose] public section
 
-open scoped TensorProduct DirectSum
+namespace Stacks
+open scoped TensorProduct _root_.DirectSum
 
 universe u v
 
@@ -453,3 +454,4 @@ noncomputable def gradedTensorHomEquiv (Q : ℤ → Type u) [∀ n, AddCommGroup
     gradedTensorDegDesc_mk M' M b p q n h x y
 
 end DifferentialGraded
+end Stacks

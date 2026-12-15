@@ -80,13 +80,15 @@ of cycles is the identity of coefficients at every integral closed subspace of `
 * [Stacks Project, Tag 02QG](https://stacks.math.columbia.edu/tag/02QG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -95,7 +97,7 @@ attribute [local instance] pointTopology
 /-- The *irreducible components* of an algebraic space `X` over `S`, as a type: the integral
 closed subspaces of `X` whose set of points is an irreducible component of `|X|`, as in
 description (3) of Remark 0EE8. -/
-abbrev IrreducibleComponentSubspace (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IrreducibleComponentSubspace (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X) :=
   {W : IntegralClosedSubspace B S hS X // IsIrreducibleComponent B S hS hX W.subspace}
 
@@ -234,7 +236,7 @@ structure EtaleComponentDivisorData (D : BaseSpaceDimensionSituation.{u})
         else P.support D.site D.base D.base_mem W.val.subspace.toFunctor
   /-- A dimension function on `|X'|`. -/
   dimFun : ∀ W : IrreducibleComponentSubspace D.site D.base D.base_mem hX.1,
-    DimensionFunction (points D.site D.base D.base_mem W.val.subspace.toFunctor)
+    TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem W.val.subspace.toFunctor)
   /-- That dimension function is `δ_{X'/B}`. -/
   dimFun_eq : ∀ (W : IrreducibleComponentSubspace D.site D.base D.base_mem hX.1)
     (x : points D.site D.base D.base_mem W.val.subspace.toFunctor),
@@ -323,7 +325,7 @@ variable (embY : ∀ P : PrimeDivisor D.site D.base D.base_mem Y,
   (hfinY : LocallyFinite fun P : PrimeDivisor D.site D.base D.base_mem Y =>
     if principalDivisorCoefficients D.site D.base D.base_mem hY.1 hintY.2.1 embY g hg P = 0 then ∅
     else P.support D.site D.base D.base_mem Y)
-  (dY : DimensionFunction (points D.site D.base D.base_mem Y))
+  (dY : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem Y))
   (hdY : ∀ y, dY y = D.deltaValue sY y) {n : ℤ}
   (hnY : deltaDimensionClosed D sY hY Set.univ isClosed_univ = (n : EInt))
 
@@ -380,3 +382,4 @@ end Identity
 end AlgebraicGeometry.Space
 
 end
+end Stacks

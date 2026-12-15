@@ -69,8 +69,9 @@ the square.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian Opposite
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -446,7 +447,7 @@ the canonical geometric points, the stalk at `x` of
 `κ = AlgebraicGeometry.strictHenselizationBaseChangeSquareMap`. -/
 theorem higherBaseChangeStalkHom_comp_squareRestriction :
     (higherBaseChangeStalkHom f g h e w x.hom ≫
-        DeltaFunctor.precompHom (smallEtalePullbackAb e)
+        CategoryTheory.DeltaFunctor.precompHom (smallEtalePullbackAb e)
           (higherDirectImageStalkComparison B₁ hX h x) :
       higherDirectImageStalkDeltaFunctor g (x.map f) ⟶ _) =
       higherDirectImageStalkComparison B₂ hS g (x.map f) ≫
@@ -455,7 +456,7 @@ theorem higherBaseChangeStalkHom_comp_squareRestriction :
           (strictHenselizationBaseChangeSquareMap B₁ B₂ hX hS w x m hm) (smallEtalePullbackAb e)
           (strictHenselizationBaseChangeToSource B₁ hX h x)
           (strictHenselizationBaseChangeSquarePullbackHom B₁ B₂ hX hS w x m hm) := by
-  apply DeltaFunctor.IsUniversal.hom_ext_zero
+  apply CategoryTheory.DeltaFunctor.IsUniversal.hom_ext_zero
   refine NatTrans.ext (funext fun F => ?_)
   refine (cancel_epi ((smallEtaleStalkAb (x.map f).hom).map
     ((pushforwardIsoRightDerivedZero g).hom.app F))).1 ?_
@@ -478,7 +479,7 @@ theorem higherBaseChangeStalkHom_comp_squareRestriction_app (q : ℕ)
         AddCommGrpCat.ofHom (etaleCohomologyPullback
           (strictHenselizationBaseChangeSquareMap B₁ B₂ hX hS w x m hm)
           ((strictHenselizationBaseChangeSquarePullbackHom B₁ B₂ hX hS w x m hm).app F) q) :=
-  congrArg (fun η => (DeltaFunctor.Hom.app η q).app F)
+  congrArg (fun η => (CategoryTheory.DeltaFunctor.Hom.app η q).app F)
     (higherBaseChangeStalkHom_comp_squareRestriction B₁ B₂ hX hS w x m hm hmpt)
 
 end Main
@@ -493,7 +494,7 @@ special case of `AlgebraicGeometry.higherBaseChangeStalkHom_comp_squareRestricti
 canonical morphism of strict henselizations `AlgebraicGeometry.strictHenselizationSquareMap`. -/
 theorem higherBaseChangeStalkHom_comp_squareRestriction_squareMap :
     (higherBaseChangeStalkHom f g h e w x.hom ≫
-        DeltaFunctor.precompHom (smallEtalePullbackAb e)
+        CategoryTheory.DeltaFunctor.precompHom (smallEtalePullbackAb e)
           (higherDirectImageStalkComparison B hXB h x) :
       higherDirectImageStalkDeltaFunctor g (x.map f) ⟶ _) =
       higherDirectImageStalkComparison B hSB g (x.map f) ≫
@@ -523,7 +524,7 @@ through any big étale site `B` containing both `X` and `S`. The strict henseliz
 taken in `B₁` and the one at `f(x)` in `B₂`. -/
 theorem higherBaseChangeStalkHom_comp_squareRestriction_squareMapVia :
     (higherBaseChangeStalkHom f g h e w x.hom ≫
-        DeltaFunctor.precompHom (smallEtalePullbackAb e)
+        CategoryTheory.DeltaFunctor.precompHom (smallEtalePullbackAb e)
           (higherDirectImageStalkComparison B₁ hX h x) :
       higherDirectImageStalkDeltaFunctor g (x.map f) ⟶ _) =
       higherDirectImageStalkComparison B₂ hS g (x.map f) ≫
@@ -575,3 +576,4 @@ theorem higherBaseChangeStalkHom_comp_higherDirectImageStalkIso_hom (q : ℕ)
 end Isomorphism
 
 end AlgebraicGeometry
+end Stacks

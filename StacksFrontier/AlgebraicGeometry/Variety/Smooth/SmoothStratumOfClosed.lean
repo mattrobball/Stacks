@@ -29,11 +29,13 @@ closed subset with empty interior of a noetherian space has smaller dimension.
 
 @[expose] public section
 
-open CategoryTheory Topology TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.Topology _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A closed subset with empty interior of a noetherian space has smaller dimension**, and so
 does every space inducing into it: if `X` is noetherian of dimension at most `n`, `Z ⊆ X` is
@@ -80,29 +82,29 @@ theorem topologicalKrullDim_lt_of_isClosed_of_interior_eq_empty {X Y : Type*}
 closed immersion `i : T → Y` with image `Z ∩ Y`, `T` nonempty, irreducible and smooth of some
 relative dimension over `k`. -/
 theorem exists_smoothOfRelativeDimension_closedImmersion_of_isClosed {k : Type u} [Field k]
-    [PerfectField k] {W : Scheme.{u}} (f : W ⟶ Spec (.of k)) [LocallyOfFiniteType f]
+    [PerfectField k] {W : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f]
     [NoetherianSpace W] (Z : Set W) (hZ : IsClosed Z) (hne : Z.Nonempty) :
-    ∃ (Y : W.Opens) (T : Scheme.{u}) (i : T ⟶ Y.toScheme) (_ : IsClosedImmersion i) (e' : ℕ),
-      SmoothOfRelativeDimension e' (i ≫ Y.ι ≫ f) ∧ Nonempty T ∧ IrreducibleSpace T ∧
+    ∃ (Y : W.Opens) (T : AlgebraicGeometry.Scheme.{u}) (i : T ⟶ Y.toScheme) (_ : AlgebraicGeometry.IsClosedImmersion i) (e' : ℕ),
+      AlgebraicGeometry.SmoothOfRelativeDimension e' (i ≫ Y.ι ≫ f) ∧ Nonempty T ∧ IrreducibleSpace T ∧
         Set.range (i ≫ Y.ι).base = Z ∩ (Y : Set W) := by
-  let I := Scheme.IdealSheafData.vanishingIdeal (⟨Z, hZ⟩ : Closeds W)
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨Z, hZ⟩ : Closeds W)
   let ιZ := I.subschemeι
   have hrange : Set.range ιZ.base = Z := by
-    rw [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl
-  let g : I.subscheme ⟶ Spec (.of k) := ιZ ≫ f
+  let g : I.subscheme ⟶ AlgebraicGeometry.Spec (.of k) := ιZ ≫ f
   obtain ⟨z₀, hz₀⟩ : ∃ z, ιZ.base z ∈ Z := by
     obtain ⟨x, hx⟩ := hne
     rw [← hrange] at hx
     obtain ⟨z, rfl⟩ := hx
     exact ⟨z, by rw [← hrange]; exact ⟨z, rfl⟩⟩
-  have hdense := Scheme.Hom.dense_smoothLocus_of_perfectField g
+  have hdense := AlgebraicGeometry.Scheme.Hom.dense_smoothLocus_of_perfectField g
   obtain ⟨z, hz⟩ := hdense.nonempty_iff.2 ⟨z₀⟩
   let S := g.smoothLocus
-  have : Smooth (S.ι ≫ g) := by
-    rw [← Scheme.Hom.smoothLocus_eq_top_iff, ← Scheme.Hom.preimage_smoothLocus_eq S.ι g]
+  have : AlgebraicGeometry.Smooth (S.ι ≫ g) := by
+    rw [← AlgebraicGeometry.Scheme.Hom.smoothLocus_eq_top_iff, ← AlgebraicGeometry.Scheme.Hom.preimage_smoothLocus_eq S.ι g]
     ext x
-    simp only [Scheme.Hom.coe_preimage, Set.mem_preimage, SetLike.mem_coe, Opens.coe_top,
+    simp only [AlgebraicGeometry.Scheme.Hom.coe_preimage, Set.mem_preimage, SetLike.mem_coe, Opens.coe_top,
       Set.mem_univ, iff_true]
     exact x.property
   obtain ⟨V₀, hzV, e', he'⟩ := Smooth.exists_smoothOfRelativeDimension_nbhd (S.ι ≫ g) ⟨z, hz⟩
@@ -116,7 +118,7 @@ theorem exists_smoothOfRelativeDimension_closedImmersion_of_isClosed {k : Type u
   let V : V₀.toScheme.Opens := ⟨O, hO⟩
   have hVirr : IrreducibleSpace V.toScheme :=
     Subtype.irreducibleSpace ⟨hOne, (hC.1.2.open_subset hO hOC)⟩
-  have : SmoothOfRelativeDimension e' (V.ι ≫ V₀.ι ≫ S.ι ≫ g) := by
+  have : AlgebraicGeometry.SmoothOfRelativeDimension e' (V.ι ≫ V₀.ι ≫ S.ι ≫ g) := by
     rw [← zero_add e']; infer_instance
   let a : V.toScheme ⟶ W := V.ι ≫ V₀.ι ≫ S.ι ≫ ιZ
   have ha : IsOpen (Set.range (V.ι ≫ V₀.ι ≫ S.ι).base) :=
@@ -125,16 +127,16 @@ theorem exists_smoothOfRelativeDimension_closedImmersion_of_isClosed {k : Type u
   let Y : W.Opens := ⟨O, hO⟩
   have hra : Set.range a.base = Z ∩ (Y : Set W) := by
     change Set.range ((V.ι ≫ V₀.ι ≫ S.ι) ≫ ιZ).base = _
-    rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, ← hOpre,
+    rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, ← hOpre,
       Set.image_preimage_eq_inter_range, hrange, Set.inter_comm]
     rfl
   have haY : Set.range a.base ⊆ Set.range Y.ι.base := by
-    rw [Scheme.Opens.range_ι, hra]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι, hra]
     exact Set.inter_subset_right
-  let i : V.toScheme ⟶ Y.toScheme := IsOpenImmersion.lift Y.ι a haY
-  have hi : i ≫ Y.ι = a := IsOpenImmersion.lift_fac _ _ _
-  have : IsPreimmersion (i ≫ Y.ι) := by rw [hi]; infer_instance
-  have : IsPreimmersion i := IsPreimmersion.of_comp i Y.ι
+  let i : V.toScheme ⟶ Y.toScheme := AlgebraicGeometry.IsOpenImmersion.lift Y.ι a haY
+  have hi : i ≫ Y.ι = a := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+  have : AlgebraicGeometry.IsPreimmersion (i ≫ Y.ι) := by rw [hi]; infer_instance
+  have : AlgebraicGeometry.IsPreimmersion i := AlgebraicGeometry.IsPreimmersion.of_comp i Y.ι
   have hri : Set.range i.base = Y.ι.base ⁻¹' Z := by
     ext y
     constructor
@@ -148,17 +150,17 @@ theorem exists_smoothOfRelativeDimension_closedImmersion_of_isClosed {k : Type u
         exact ⟨hy, y.property⟩
       obtain ⟨x, hx⟩ := hy'
       refine ⟨x, Y.ι.isOpenEmbedding.injective ?_⟩
-      rw [← Scheme.Hom.comp_apply, hi, hx]
-  have : IsClosedImmersion i := .of_isPreimmersion _ (by rw [hri]; exact hZ.preimage Y.ι.continuous)
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hi, hx]
+  have : AlgebraicGeometry.IsClosedImmersion i := .of_isPreimmersion _ (by rw [hri]; exact hZ.preimage Y.ι.continuous)
   refine ⟨Y, V.toScheme, i, this, e', ?_, ⟨⟨hOne.some, hOne.some_mem⟩⟩, hVirr, by rw [hi, hra]⟩
   rw [← Category.assoc, hi]
-  exact ‹SmoothOfRelativeDimension e' (V.ι ≫ V₀.ι ≫ S.ι ≫ g)›
+  exact ‹AlgebraicGeometry.SmoothOfRelativeDimension e' (V.ι ≫ V₀.ι ≫ S.ι ≫ g)›
 
 /-- **An irreducible scheme locally of finite type over a field has dimension at most that of any
 nonempty open.** -/
 @[sga "3 VIB 1.5" "partial"]
 theorem topologicalKrullDim_le_of_isOpen_of_irreducibleSpace {k : Type u} [Field k]
-    {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] [IrreducibleSpace X]
+    {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p] [IrreducibleSpace X]
     {U : Set X} (hU : IsOpen U) (hne : U.Nonempty) :
     topologicalKrullDim X ≤ topologicalKrullDim U := by
   obtain ⟨x, hx⟩ := hne
@@ -169,7 +171,8 @@ theorem topologicalKrullDim_le_of_isOpen_of_irreducibleSpace {k : Type u} [Field
     refine le_trans (le_of_eq ?_) (le_iSup₂_of_le Set.univ ⟨huniv, Set.mem_univ x⟩ le_rfl)
     exact ((Homeomorph.Set.univ X).isHomeomorph.topologicalKrullDim_eq).symm
   have h2 : topologicalKrullDimAt X x = topologicalKrullDimAt U ⟨x, hx⟩ :=
-    hU.isOpenEmbedding_subtypeVal.topologicalKrullDimAt_eq ⟨x, hx⟩
+    (Topology.IsOpenEmbedding.topologicalKrullDimAt_eq hU.isOpenEmbedding_subtypeVal ⟨x, hx⟩)
   exact h1.trans (h2 ▸ topologicalKrullDimAt_le_topologicalKrullDim _)
 
 end AlgebraicGeometry
+end Stacks

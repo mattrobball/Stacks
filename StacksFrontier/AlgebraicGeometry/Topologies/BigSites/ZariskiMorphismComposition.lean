@@ -56,11 +56,13 @@ direct-image comparison is the one it induces.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigZariskiSite.{u}) (X Y Z : B.Schemes) (f : X ⟶ Y) (g : Y ⟶ Z)
 
@@ -74,19 +76,19 @@ public noncomputable def bigZariskiMorphism_comp_pushforwardIso :
     ((bigZariskiMorphism B Y Z g).comp (bigZariskiMorphism B X Y f)).pushforward ≅
       (bigZariskiMorphism B X Z (f ≫ g)).pushforward :=
   Functor.isoWhiskerRight
-      ((Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso (Type (u + 1)))
+      ((CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f)) (Type (u + 1))))
       (bigZariskiMorphism B Y Z g).pushforward ≪≫
     Functor.isoWhiskerLeft
       ((Over.pullback f).sheafPushforwardContinuous (Type (u + 1))
         (BigZariskiOver.topology B Y.obj Y.property)
         (BigZariskiOver.topology B X.obj X.property))
-      ((Over.mapPullbackAdj g).sheafPushforwardCocontinuousIso (Type (u + 1))) ≪≫
+      ((CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj g)) (Type (u + 1)))) ≪≫
     Functor.sheafPushforwardContinuousComp'
       (Over.pullbackComp f g).symm (Type (u + 1))
       (BigZariskiOver.topology B Z.obj Z.property)
       (BigZariskiOver.topology B Y.obj Y.property)
       (BigZariskiOver.topology B X.obj X.property) ≪≫
-    ((Over.mapPullbackAdj (f ≫ g)).sheafPushforwardCocontinuousIso (Type (u + 1))).symm
+    ((CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj (f ≫ g))) (Type (u + 1)))).symm
 
 /-- **Stacks 0212.** The inverse image of `g_big ∘ f_big` agrees naturally with that of
 `(g ∘ f)_big`; the isomorphism is the mate of the direct-image comparison under the three
@@ -128,3 +130,4 @@ public noncomputable def smallZariskiMorphism_comp_inverseImageIso :
     (smallZariskiMorphism_comp_pushforwardIso B X Y Z f g)
 
 end AlgebraicGeometry
+end Stacks

@@ -78,17 +78,17 @@ direct-sum clause of Stacks 0GNB(3). -/
 theorem hasGlobalPresentation_over_of_isColimit_cofan (W : C)
     {Jdx : Type (max u v r m)} {Mj : Jdx → _root_.SheafOfModules.{max u v r m} R}
     {c : Cofan Mj} (hc : IsColimit c)
-    (hP : ∀ j, ((Mj j).over W).HasGlobalPresentation) :
-    (c.pt.over W).HasGlobalPresentation := by
+    (hP : ∀ j, (SheafOfModules.HasGlobalPresentation ((Mj j).over W))) :
+    (SheafOfModules.HasGlobalPresentation (c.pt.over W)) := by
   have hs : HasSheafify (J.over W) AddCommGrpCat.{max u v r m} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r m, v, max u v} (J.over W)
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r m, v, max u v} (J.over W)
   have hw : (J.over W).WEqualsLocallyBijective AddCommGrpCat.{max u v r m} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v r m,
       max u v, v} (J.over W)
   have hpc : PreservesColimitsOfSize.{max u v r m, max u v r m}
       (_root_.SheafOfModules.overFunctor.{max u v r m} R W) :=
     overFunctor_preservesColimits.{u, v, r, m} R W
-  exact _root_.SheafOfModules.HasGlobalPresentation.of_isColimit_cofan.{max u v, v, r,
+  exact SheafOfModules.HasGlobalPresentation.of_isColimit_cofan.{max u v, v, r,
     max u v r m} ((Cofan.isColimitMapCoconeEquiv _ Mj c) (isColimitOfPreserves _ hc)) hP
 
 /-- **A direct sum of sheaves of modules which are globally presented on each member of a family
@@ -102,8 +102,8 @@ theorem isQuasicoherentOnSite_of_coversTop_isColimit_cofan
     {I : Type u} {W : I → C} (hW : J.CoversTop W)
     {Jdx : Type (max u v r m)} {Mj : Jdx → _root_.SheafOfModules.{max u v r m} R}
     {c : Cofan Mj} (hc : IsColimit c)
-    (hP : ∀ (i : I) (j : Jdx), ((Mj j).over (W i)).HasGlobalPresentation) :
-    c.pt.IsQuasicoherentOnSite :=
+    (hP : ∀ (i : I) (j : Jdx), (SheafOfModules.HasGlobalPresentation ((Mj j).over (W i)))) :
+    (IsQuasicoherentOnSite c.pt) :=
   isQuasicoherentOnSite_of_coversTop_hasGlobalPresentation c.pt hW
     fun i ↦ hasGlobalPresentation_over_of_isColimit_cofan.{u, v, r, m} (W i) hc (hP i)
 

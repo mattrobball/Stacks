@@ -51,15 +51,17 @@ composed here.
 * [Stacks Project, Tag 04CU](https://stacks.math.columbia.edu/tag/04CU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 variable {Bb X' Y : AlgebraicSpaces C S hS}
 
 namespace ChartLiftPresentation
@@ -80,10 +82,10 @@ isomorphisms, which is the one level at which the two readings of the chart spac
 affordably. -/
 theorem chartSourceIso_eq_represented
     (hw : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.bseChart) :
     (modulePullbackCompIso C S hS
             (X := schemeSpace ((SmallEtale.toOver C S hS Z.val.toFunctor).obj
@@ -102,7 +104,7 @@ theorem chartSourceIso_eq_represented
           ((SmallEtale.toOver C S hS Z.val.toFunctor).obj (P.subEtaleChart (Z := Z) (a := a)))
           (schemeSpace ((SmallEtale.toOver C S hS Z.val.toFunctor).obj
             (P.subEtaleChart (Z := Z) (a := a)))).property).mapIso
-            ((Scheme.Modules.pullback
+            ((AlgebraicGeometry.Scheme.Modules.pullback
                 ((BigFppfOver.toScheme C S hS).map (P.incl ≫ P.liftHom))).mapIso
               (Scheme.Hom.cotangentSheafIso
                 ((BigFppfOver.toScheme C S hS).map P.chartHom))) =
@@ -125,10 +127,10 @@ term the corresponding square of
 `StacksFrontier.AlgebraicGeometry.Spaces.ChartSquareDifferentialsChartSourceSquare` writes. -/
 theorem chartSourceIso_hom_represented
     (hw : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.bseChart) :
     ((modulePullbackCompIso C S hS
               (X := schemeSpace ((SmallEtale.toOver C S hS Z.val.toFunctor).obj
@@ -147,7 +149,7 @@ theorem chartSourceIso_hom_represented
               ((SmallEtale.toOver C S hS Z.val.toFunctor).obj (P.subEtaleChart (Z := Z) (a := a)))
               (schemeSpace ((SmallEtale.toOver C S hS Z.val.toFunctor).obj
                 (P.subEtaleChart (Z := Z) (a := a)))).property).map
-            ((Scheme.Modules.pullback
+            ((AlgebraicGeometry.Scheme.Modules.pullback
                 ((BigFppfOver.toScheme C S hS).map (P.incl ≫ P.liftHom))).map
               (Scheme.Hom.cotangentSheafIso
                 ((BigFppfOver.toScheme C S hS).map P.chartHom)).hom) =
@@ -159,3 +161,4 @@ end ChartLiftPresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

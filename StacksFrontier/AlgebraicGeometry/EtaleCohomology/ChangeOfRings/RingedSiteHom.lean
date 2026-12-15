@@ -69,7 +69,7 @@ theorem toSheafify_ringMap :
 /-- The change of coefficient rings `(X_étale, Λ̲₂) ⟶ (X_étale, Λ̲₁)` along `φ`, a morphism of
 ringed topoi over the identity of the small étale site. -/
 abbrev coefficientChangeHom :=
-  RingedToposSiteHom.coefficientChange.{max (u + 1) r, max (u + 1) r, max (u + 1) r}
+  AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{max (u + 1) r, max (u + 1) r, max (u + 1) r}
     (etaleSmallModelTopology.{u, r} X) (ringMap.{u, r} φ X)
 
 /-- **`ringMap` sends the constant `a` to the constant `φ a`**, read through the maps out of the

@@ -31,12 +31,13 @@ to the shifts of `E`. Since `E[k] ⊗_E K ≅ K[k]` is K-injective, `RHom(K, -)`
 * [Stacks Project, Tag 09LY](https://stacks.math.columbia.edu/tag/09LY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGradedModule CochainComplex.HomComplex
+open _root_.CategoryTheory DifferentialGradedModule CochainComplex.HomComplex
 
 universe u v w t s
 
@@ -388,7 +389,7 @@ theorem tensorWithComplexDerived_adj_unit_app_fac
         tensorWithComplexDerivedCounit.{u, v, w, t, s, max u v w t s} X R K)
       (quasiIsomorphisms (Rep.{u, v, w, t, s, max u v w t s} X R K).algebra) :=
     tensorWithComplexDerived_isLeftDerivedFunctor.{u, v, w, t, s, max u v w t s} X R K
-  have hleft := Functor.isLeftDerivedFunctor_comp_of_resolutions
+  have hleft := CategoryTheory.Functor.isLeftDerivedFunctor_comp_of_resolutions
     (L := (quasiIsomorphisms (Rep.{u, v, w, t, s, max u v w t s} X R K).algebra).Q)
     (W := quasiIsomorphisms (Rep.{u, v, w, t, s, max u v w t s} X R K).algebra)
     (show (quasiIsomorphisms (Rep.{u, v, w, t, s, max u v w t s} X R K).algebra).Q ⋙
@@ -444,3 +445,5 @@ theorem isIso_tensorWithComplexDerived_adj_unit_app_shift
       ((tensorWithComplexDerivedCounit.{u, v, w, t, s, max u v w t s} X R K).app P)) h₅ h₄
 
 end AlgebraicGeometry.RingedSite
+end
+end Stacks

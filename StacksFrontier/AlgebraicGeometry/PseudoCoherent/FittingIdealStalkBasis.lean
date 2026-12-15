@@ -66,10 +66,11 @@ spelled as that module, which is the spelling in which instance search finds the
 * [Stacks Project, Tag 0ESP](https://stacks.math.columbia.edu/tag/0ESP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -77,7 +78,7 @@ namespace AlgebraicGeometry
 
 noncomputable section
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The germ at `x` of a section over `V` of an `𝒪_X`-module, as an additive map into the stalk
 module `Stacks.Duality.modulesStalkFunctor x`. This is
@@ -338,3 +339,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

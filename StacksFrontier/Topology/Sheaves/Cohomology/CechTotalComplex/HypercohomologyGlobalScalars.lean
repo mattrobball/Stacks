@@ -21,7 +21,7 @@ induces multiplication by `s`, when Čech cohomology computes the cohomology of 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
+open CategoryTheory CategoryTheory.Limits ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite TopologicalSpace
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.CechSheaf (SectionRing sectionsPresheafFunctor sectionsPresheaf coverObject
   abSections)
@@ -51,18 +51,18 @@ variable {X : AlgebraicGeometry.RingedSpace.{u, u}} (s : X.presheaf.obj (op ⊤)
 sections**, as morphisms out of the ring. -/
 theorem sliceMor_push_smulHom {p : ℕ} (c : CechCochains.Cochain U (abSections F) p) :
     sliceMor U hU F (Stacks.Cohomology.CechOne.push U
-        ((SheafOfModules.toSheaf _).map (smulHom s F)).hom p c) =
+        ((SheafOfModules.toSheaf _).map (Cohomology.InvertibleDerived.smulHom s F)).hom p c) =
       toMor (show SectionRing (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf) ⊤ from s) ≫
         sliceMor U hU F c := by
   let : CommRing (SectionRing (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf) ⊤) :=
     Stacks.Cech.Refinement.sectionCommRing (O := X.sheaf) ⊤
-  refine (sliceMor_map U hU (smulHom s F) c).symm.trans ?_
+  refine (sliceMor_map U hU (Cohomology.InvertibleDerived.smulHom s F) c).symm.trans ?_
   refine Limits.Pi.hom_ext _ _ fun t => ModuleCat.hom_ext (LinearMap.ext_ring ?_)
   have h1 := congrArg (fun g => (sliceMor U hU F c ≫ g).hom
       (1 : SectionRing (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf) ⊤))
     (Stacks.Cech.LinearCupProduct.cechCochainsMap_comp_π (coverObject U hU)
       (SectionRing (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf) ⊤)
-      ((sectionsPresheafFunctor ⊤).map (smulHom s F)) p t)
+      ((sectionsPresheafFunctor ⊤).map (Cohomology.InvertibleDerived.smulHom s F)) p t)
   refine h1.trans ?_
   let π := CategoryTheory.CechComplex.π (coverObject U hU) ((sectionsPresheafFunctor ⊤).obj F) p t
   refine Eq.trans (?_ : _ =
@@ -81,7 +81,7 @@ theorem cochainOfAt_push_smulHom {p : ℕ} (c : CechCochains.Cochain U (abSectio
     letI : CommRing (SectionRing (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf) ⊤) :=
       Stacks.Cech.Refinement.sectionCommRing (O := X.sheaf) ⊤
     cochainOfAt U hU F a (Stacks.Cohomology.CechOne.push U
-        ((SheafOfModules.toSheaf _).map (smulHom s F)).hom p c) =
+        ((SheafOfModules.toSheaf _).map (Cohomology.InvertibleDerived.smulHom s F)).hom p c) =
       (show SectionRing (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf) ⊤ from s) •
         cochainOfAt U hU F a c := by
   let : CommRing (SectionRing (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf) ⊤) :=
@@ -98,13 +98,13 @@ theorem cochainOfAt_push_smulHom {p : ℕ} (c : CechCochains.Cochain U (abSectio
 theorem hypercohomologyMap_smulHom_cechCocycleClassAt {p : ℕ}
     (c : CechCochains.Cochain U (abSections F) p)
     (hc : CechCochains.cechD U (abSections F) p c = 0) :
-    hypercohomologyMap X.sheaf (singlePlusMapAt X.sheaf (smulHom s F) a) ((p : ℤ) + a)
+    hypercohomologyMap X.sheaf (singlePlusMapAt X.sheaf (Cohomology.InvertibleDerived.smulHom s F) a) ((p : ℤ) + a)
         (cechCocycleClassAt U hU F a c hc) =
       (show SectionRing (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf) ⊤ from s) •
         cechCocycleClassAt U hU F a c hc := by
   let : CommRing (SectionRing (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf) ⊤) :=
     Stacks.Cech.Refinement.sectionCommRing (O := X.sheaf) ⊤
-  refine (hypercohomologyMap_cechCocycleClassAt U hU a (smulHom s F) c hc).trans ?_
+  refine (hypercohomologyMap_cechCocycleClassAt U hU a (Cohomology.InvertibleDerived.smulHom s F) c hc).trans ?_
   have hz := cochainOfAt_d_eq_zero U hU F a c hc
   have h := cocycleClass_congr ((p : ℤ) + a) (cochainOfAt_push_smulHom s U hU F a c)
     (cochainOfAt_d_eq_zero U hU F a _ (by rw [← Stacks.Cohomology.CechOne.push_cechD, hc,
@@ -121,7 +121,7 @@ on `H^n(X, ℱ[-a])`, when Čech cohomology computes the cohomology of `ℱ[-a]`
 by multiplication by `s` on `ℱ` is multiplication by `s`. -/
 theorem hypercohomologyMap_smulHom (hF : CechComputes X.sheaf (singlePlus X.sheaf F a)) (n : ℤ)
     (x : hypercohomology X.sheaf (singlePlus X.sheaf F a) n) :
-    hypercohomologyMap X.sheaf (singlePlusMapAt X.sheaf (smulHom s F) a) n x =
+    hypercohomologyMap X.sheaf (singlePlusMapAt X.sheaf (Cohomology.InvertibleDerived.smulHom s F) a) n x =
       (show SectionRing (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf) ⊤ from s) • x := by
   by_cases hn : n < a
   · exact (ModuleCat.subsingleton_of_isZero

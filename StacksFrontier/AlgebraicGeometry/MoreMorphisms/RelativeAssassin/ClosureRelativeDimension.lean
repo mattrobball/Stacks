@@ -112,7 +112,7 @@ public theorem exists_nat_eq_topologicalKrullDimAt
     (Z : Scheme.{u}) (k : Type u) [Field k]
     (g : Z ⟶ Spec (.of k)) [LocallyOfFiniteType g] (z : Z) :
     ∃ n : ℕ, topologicalKrullDimAt Z z = (n : WithBot ℕ∞) := by
-  obtain ⟨n, hn⟩ := exists_topologicalKrullDimAt_le Z k g z
+  obtain ⟨n, hn⟩ := AlgebraicGeometry.exists_topologicalKrullDimAt_le Z k g z
   have hne := topologicalKrullDimAt_ne_bot z
   generalize hd : topologicalKrullDimAt Z z = d at hne hn
   cases d with
@@ -191,11 +191,11 @@ private theorem relativeDimension_of_forall_mem_irreducibleComponents {Y T : Sch
     [LocallyOfFiniteType h] (d : ℕ)
     (H : ∀ (t : T) (Z : Set (h.fiber t)), Z ∈ irreducibleComponents (h.fiber t) →
       topologicalKrullDim Z = d) :
-    RelativeDimension h d := by
+    AlgebraicGeometry.RelativeDimension h d := by
   intro t ⟨x⟩
   have hloc : ∀ x : h.fiber t, topologicalKrullDimAt (h.fiber t) x = d := fun x => by
     obtain ⟨Z, hZ, -, hDim⟩ :=
-      exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt
+      AlgebraicGeometry.exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt
         (T.residueField t) (h.fiber t) (h.fiberToSpecResidueField t) x
     exact hDim.symm.trans (H t Z hZ)
   refine ⟨fun Z hZ W hW => by rw [H t Z hZ, H t W hW], ?_⟩
@@ -236,7 +236,7 @@ theorem relativeDimension_closureSubschemeMap
         infer_instance
       exact locallyOfFiniteType_of_comp h T.subschemeι
     letI : LocallyOfFiniteType h := hh
-    ∃ d : ℕ, RelativeDimension h d := by
+    ∃ d : ℕ, AlgebraicGeometry.RelativeDimension h d := by
   intro Y T h hflat _
   let g : Y.subscheme ⟶ S := Y.subschemeι ≫ f
   have hcomp : h ≫ T.subschemeι = g :=

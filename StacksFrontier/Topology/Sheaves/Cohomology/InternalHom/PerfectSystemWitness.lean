@@ -53,7 +53,7 @@ universe u d
 
 namespace AlgebraicGeometry.RingedSite
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [∀ V : X.C, HasSheafify (X.J.over V) AddCommGrpCat.{u}]
   [∀ V : X.C, (X.J.over V).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}]
@@ -61,16 +61,16 @@ variable (X : RingedSite.{u, u, u})
   [HasDerivedCategory.{d} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
 
 /-- **The constant system `n ↦ O[0]`** of objects of `D(O)`, with identity transition maps. -/
-abbrev constDerivedStructureSheafSystem :
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.constDerivedStructureSheafSystem :
     ℕ ⥤ DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
-  (Functor.const ℕ).obj (derivedStructureSheaf X)
+  (Functor.const ℕ).obj (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf X)
 
 /-- **Every term of the constant system is a perfect object**, so the hypothesis
 `∀ n, IsPerfect (F.obj n)` carried by the statements about systems of perfect objects — Stacks
 0DJI among them — is inhabited. -/
-theorem isPerfect_constDerivedStructureSheafSystem (n : ℕ) :
-    X.IsPerfect ((constDerivedStructureSheafSystem X).obj n) :=
-  isPerfect_derivedStructureSheaf X
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPerfect_constDerivedStructureSheafSystem (n : ℕ) :
+    X.IsPerfect ((Stacks.AlgebraicGeometry.RingedSite.constDerivedStructureSheafSystem X).obj n) :=
+  Stacks.AlgebraicGeometry.RingedSite.isPerfect_derivedStructureSheaf X
 
 omit [∀ V : X.C, HasSheafify (X.J.over V) AddCommGrpCat.{u}]
   [∀ V : X.C, (X.J.over V).WEqualsLocallyBijective AddCommGrpCat.{u}] in
@@ -78,10 +78,10 @@ omit [∀ V : X.C, HasSheafify (X.J.over V) AddCommGrpCat.{u}]
 with the previous theorem this is what makes the perfectness hypothesis of a statement about a
 system non-degenerately inhabited: the system all of whose terms vanish also satisfies it, and
 every conclusion drawn at that system is empty. -/
-theorem not_isZero_constDerivedStructureSheafSystem
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.not_isZero_constDerivedStructureSheafSystem
     (h : ¬ IsZero (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) (n : ℕ) :
-    ¬ IsZero ((constDerivedStructureSheafSystem X).obj n) :=
-  not_isZero_derivedStructureSheaf X h
+    ¬ IsZero ((Stacks.AlgebraicGeometry.RingedSite.constDerivedStructureSheafSystem X).obj n) :=
+  Stacks.AlgebraicGeometry.RingedSite.not_isZero_derivedStructureSheaf X h
 
 end AlgebraicGeometry.RingedSite
 

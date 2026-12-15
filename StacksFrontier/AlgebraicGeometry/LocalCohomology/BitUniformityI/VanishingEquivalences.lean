@@ -46,7 +46,8 @@ module of Tag 0G9T.
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe u
 
@@ -307,7 +308,7 @@ noncomputable def derivedSingleShiftIso (N : ModuleCat.{u} R) (i : ℤ) :
 the chain maps to shifted single complexes. -/
 private lemma ext_map_vanishes_iff_nullHomotopic
     (a : P ⟶ P') (ha : IsResolutionLift p p' alpha a) (i : ℕ) :
-    (∀ (N : ModuleCat.{u} R) (x : Abelian.zExt M' N (i : ℤ)),
+    (∀ (N : ModuleCat.{u} R) (x : CategoryTheory.Abelian.zExt M' N (i : ℤ)),
       (DerivedCategory.singleFunctor _ 0).map alpha ≫ x = 0) ↔
     (∀ (N : ModuleCat.{u} R) (b : P' ⟶ (CochainComplex.singleFunctor _ (-(i : ℤ))).obj N),
       Nonempty (Homotopy (a ≫ b) 0)) := by
@@ -635,7 +636,7 @@ private lemma kernel_pseudoCoherent (F X : ModuleCat.{u} R) (q : F ⟶ X)
     StacksDraft.PseudoCoherence.IsModulePseudoCoherentFrom
       (R := R) (kernel q : ModuleCat.{u} R) (m + 1) := by
   have hS := shortExact_kernel_ι q
-  exact _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_three m hS.singleTriangle
+  exact PseudoCoherence.isPseudoCoherent_of_distinguished_three m hS.singleTriangle
     hS.singleTriangle_distinguished (finiteFree_pseudoCoherent F (m + 1)) hX
 
 /-- Condition (7) implies condition (4) when the source is suitably pseudo-coherent. -/
@@ -725,3 +726,4 @@ lemma tfae_of_isNoetherianRing_of_finite [IsNoetherianRing R] [Module.Finite R M
     ((StacksDraft.PseudoCoherence.pseudoCoherent_iff_all K).mp hpc (-(e : ℤ) - 1))
 
 end
+end Stacks

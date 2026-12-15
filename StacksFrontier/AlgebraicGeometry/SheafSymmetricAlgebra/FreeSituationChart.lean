@@ -98,7 +98,7 @@ theorem freeSituation_base : (freeSituation X n).base = X := rfl
 on `n + 1` generators. -/
 theorem freeSituation_algebra :
     (freeSituation X n).algebra =
-      Scheme.Modules.symmetricAlgebra X (freeModule (X := X) (coordIndex n)) := rfl
+      AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X (freeModule (X := X) (coordIndex n)) := rfl
 
 /-- The graded-ring structure on the homogeneous sections over an open, indexed by `X.Opens`.
 This is `Stacks.RelativeProj.Situation.sectionRingGradedRing` verbatim; see the implementation

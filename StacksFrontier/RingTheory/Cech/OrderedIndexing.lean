@@ -50,6 +50,7 @@ the subset it enumerates are sections over opens that are equal but not syntacti
 * [Stacks Project, Tag 01FM](https://stacks.math.columbia.edu/tag/01FM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Finset
@@ -121,3 +122,4 @@ public noncomputable def orderedIndexEquiv {p : ℕ} :
 end Cech
 
 end
+end Stacks

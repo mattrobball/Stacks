@@ -33,17 +33,19 @@ on both sides of each equivalence.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w w'
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The composition of two relatively limit-preserving transformations is
 relatively limit preserving. -/
 @[stacks 049L]
 public theorem relativelyLimitPreserving_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
     (a : F ⟶ G) (b : G ⟶ H)
     (ha : RelativelyLimitPreserving.{u, v, max w w', w'} B S hS a)
@@ -72,7 +74,7 @@ public theorem relativelyLimitPreserving_comp
 /-- If `b` and `a ≫ b` preserve limits relatively, then so does `a`. -/
 @[stacks 0GDY]
 public theorem relativelyLimitPreserving_of_comp_of_right
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
     (a : F ⟶ G) (b : G ⟶ H)
     (hba : RelativelyLimitPreserving.{u, v, w, w'} B S hS (a ≫ b))
@@ -95,3 +97,4 @@ public theorem relativelyLimitPreserving_of_comp_of_right
         (NatTrans.naturality a (c.op.ι.app i))
 
 end AlgebraicGeometry
+end Stacks

@@ -98,13 +98,15 @@ sheaf on `Y` for `Λ ≠ 0`.
 * [Stacks Project, Tag 04D3](https://stacks.math.columbia.edu/tag/04D3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section BaseChange
 
@@ -136,11 +138,11 @@ public def moduleShriekConstantSheafPullbackIso {S T : B.Scheme} (g : T ⟶ S)
       (SmallEtale.topology B S.obj S.property)
       (SmallEtale.topology B T.obj T.property)).mapIso
         (moduleShriekConstantIsoCopower B S Λ U) ≪≫
-    (Sheaf.composeAndSheafifyModuleCopowerSheafPullbackIso
+    (CategoryTheory.Sheaf.composeAndSheafifyModuleCopowerSheafPullbackIso
       (SmallEtale.topology B S.obj S.property)
       (ModuleCat.of Λ (ULift.{max (u + 1) r} Λ))
       (SmallEtale.topology B T.obj T.property) (smallEtaleBaseChange B g)).app
-        ((Sheaf.sheafifiedUliftYoneda.{r} (SmallEtale.topology B S.obj S.property)).obj U) ≪≫
+        ((CategoryTheory.Sheaf.sheafifiedUliftYoneda.{r} (SmallEtale.topology B S.obj S.property)).obj U) ≪≫
     (Sheaf.composeAndSheafify (SmallEtale.topology B T.obj T.property)
       (ModuleCat.copower (ModuleCat.of Λ (ULift.{max (u + 1) r} Λ)))).mapIso
         (Stacks.Sites.sheafPullbackSheafifiedUliftYonedaIso.{r} (smallEtaleBaseChange B g)
@@ -179,10 +181,10 @@ public theorem compactSpace_smallEtaleBaseChange {S T : B.Scheme} (g : T ⟶ S)
   have hSq : QuasiSeparatedSpace (B.inclusion.obj S) := ‹QuasiSeparatedSpace S.obj›
   have hTc : CompactSpace (B.inclusion.obj T) := ‹CompactSpace T.obj›
   have hUc : CompactSpace (B.inclusion.obj U.obj.left) := ‹CompactSpace U.obj.left.obj›
-  have hqc : QuasiCompact (B.inclusion.map (Limits.pullback.snd U.obj.hom g)) :=
+  have hqc : AlgebraicGeometry.QuasiCompact (B.inclusion.map (Limits.pullback.snd U.obj.hom g)) :=
     MorphismProperty.of_isPullback (isPullback_smallEtaleBaseChange B g U)
-      (inferInstance : QuasiCompact (B.inclusion.map U.obj.hom))
-  exact @QuasiCompact.compactSpace_of_compactSpace _ _ _ hqc hTc
+      (inferInstance : AlgebraicGeometry.QuasiCompact (B.inclusion.map U.obj.hom))
+  exact @AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace _ _ _ hqc hTc
 
 /-- **The base change of a quasi-separated étale object along a morphism from a quasi-separated
 scheme is quasi-separated.** The structure morphism of `U` is a quasi-separated morphism, its
@@ -194,16 +196,16 @@ public theorem quasiSeparatedSpace_smallEtaleBaseChange {S T : B.Scheme} (g : T 
   have hTq : QuasiSeparatedSpace (B.inclusion.obj T) := ‹QuasiSeparatedSpace T.obj›
   have hUq : QuasiSeparatedSpace (B.inclusion.obj U.obj.left) :=
     ‹QuasiSeparatedSpace U.obj.left.obj›
-  have hqs : QuasiSeparated (B.inclusion.map (Limits.pullback.snd U.obj.hom g)) :=
+  have hqs : AlgebraicGeometry.QuasiSeparated (B.inclusion.map (Limits.pullback.snd U.obj.hom g)) :=
     MorphismProperty.of_isPullback (isPullback_smallEtaleBaseChange B g U)
-      (inferInstance : QuasiSeparated (B.inclusion.map U.obj.hom))
-  exact @quasiSeparatedSpace_of_quasiSeparated _ _ _ hTq hqs
+      (inferInstance : AlgebraicGeometry.QuasiSeparated (B.inclusion.map U.obj.hom))
+  exact @AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated _ _ _ hTq hqs
 
 /-- The base change of a quasi-compact quasi-separated étale object of a quasi-separated scheme
 along a morphism from an affine scheme is quasi-compact and quasi-separated. -/
 private theorem compact_quasiSeparated_smallEtaleBaseChange_of_isAffine {S T : B.Scheme}
     (g : T ⟶ S) (U : SmallEtale B S.obj S.property) [QuasiSeparatedSpace S.obj]
-    [IsAffine T.obj] [CompactSpace U.obj.left.obj] [QuasiSeparatedSpace U.obj.left.obj] :
+    [AlgebraicGeometry.IsAffine T.obj] [CompactSpace U.obj.left.obj] [QuasiSeparatedSpace U.obj.left.obj] :
     CompactSpace ((smallEtaleBaseChange B g).obj U).obj.left.obj ∧
       QuasiSeparatedSpace ((smallEtaleBaseChange B g).obj U).obj.left.obj :=
   ⟨compactSpace_smallEtaleBaseChange B g U, quasiSeparatedSpace_smallEtaleBaseChange B g U⟩
@@ -213,10 +215,10 @@ of the affine open cover of `X` is again an object of `B`, its size being bounde
 and the inclusions are open immersions whose images cover `X`. -/
 public theorem exists_affine_openCover_of_bigEtaleSite (X : B.Scheme) :
     ∃ (I : Type u) (W : I → B.Scheme) (j : ∀ k, W k ⟶ X),
-      (∀ k, IsOpenImmersion (B.inclusion.map (j k))) ∧
-      (∀ k, IsAffine (W k).obj) ∧
+      (∀ k, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (j k))) ∧
+      (∀ k, AlgebraicGeometry.IsAffine (W k).obj) ∧
       Set.univ = ⋃ k, Set.range (B.inclusion.map (j k)).base := by
-  have hopen : ∀ i, IsOpenImmersion ((B.inclusion.obj X).affineOpenCover.openCover.f i) :=
+  have hopen : ∀ i, AlgebraicGeometry.IsOpenImmersion ((B.inclusion.obj X).affineOpenCover.openCover.f i) :=
     fun i => (B.inclusion.obj X).affineOpenCover.openCover.map_prop i
   have hmem : ∀ i, B.Contains ((B.inclusion.obj X).affineOpenCover.openCover.X i) := by
     intro i
@@ -226,7 +228,7 @@ public theorem exists_affine_openCover_of_bigEtaleSite (X : B.Scheme) :
   exact ⟨(B.inclusion.obj X).affineOpenCover.openCover.I₀,
     fun i => B.obj ((B.inclusion.obj X).affineOpenCover.openCover.X i) (hmem i),
     fun i => ObjectProperty.homMk ((B.inclusion.obj X).affineOpenCover.openCover.f i),
-    fun i => hopen i, fun i => Scheme.isAffine_affineCover (B.inclusion.obj X) i,
+    fun i => hopen i, fun i => AlgebraicGeometry.Scheme.isAffine_affineCover (B.inclusion.obj X) i,
     ((B.inclusion.obj X).affineOpenCover.openCover.iUnion_range).symm⟩
 
 end Geometry
@@ -253,7 +255,7 @@ along an arbitrary morphism, so the hypothesis that the morphism is an immersion
 public theorem isConstructibleFlatModuleSheaf_of_openCover (X : B.Scheme)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))
     {I : Type*} (W : I → B.Scheme) (j : ∀ k, W k ⟶ X)
-    (hj : ∀ k, IsOpenImmersion (B.inclusion.map (j k)))
+    (hj : ∀ k, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (j k)))
     (hcover : Set.univ = ⋃ k, Set.range (B.inclusion.map (j k)).base)
     (hlocal : ∀ k, IsConstructibleFlatModuleSheaf B (W k) Λ
       (((smallEtaleBaseChange B (j k)).sheafPullback (ModuleCat.{w} Λ)
@@ -268,7 +270,7 @@ public theorem isConstructibleFlatModuleSheaf_of_openCover (X : B.Scheme)
         (SmallEtale.topology B T.obj T.property) G := by
     intro _ _ _ e h
     exact Stacks.ConstantSheaf.isFiniteProjectiveLocallyConstant_congr Λ _ e h
-  have hPImmersion : ∀ (T T' : B.Scheme) (g : T' ⟶ T), IsImmersion (B.inclusion.map g) →
+  have hPImmersion : ∀ (T T' : B.Scheme) (g : T' ⟶ T), AlgebraicGeometry.IsImmersion (B.inclusion.map g) →
       ∀ G : Sheaf (SmallEtale.topology B T.obj T.property) (ModuleCat.{w} Λ),
       Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
         (SmallEtale.topology B T.obj T.property) G →
@@ -311,7 +313,7 @@ public theorem isConstructibleFlatModuleSheaf_moduleShriekConstant_of_quasiSepar
     IsConstructibleFlatModuleSheaf B X Λ (moduleShriekConstant.{u, r, r} B X Λ U) := by
   obtain ⟨I, W, j, hj, hWaff, hcover⟩ := exists_affine_openCover_of_bigEtaleSite B X
   refine isConstructibleFlatModuleSheaf_of_openCover B Λ X _ W j hj hcover fun i => ?_
-  have hA : IsAffine (W i).obj := hWaff i
+  have hA : AlgebraicGeometry.IsAffine (W i).obj := hWaff i
   obtain ⟨hbc, hbq⟩ := compact_quasiSeparated_smallEtaleBaseChange_of_isAffine B (j i) U
   exact isConstructibleFlatModuleSheaf_congr B (W i) Λ
     (moduleShriekConstantSheafPullbackIso B Λ (j i) U).symm
@@ -328,14 +330,14 @@ quasi-compactness of `X` removed; the summands are handled by
 assembled by `AlgebraicGeometry.isConstructibleFlatModuleSheaf_sigma`. -/
 public theorem isConstructibleFlatModuleSheaf_sigma_moduleShriekConstant_of_quasiSeparated
     [QuasiSeparatedSpace X.obj] {n : ℕ} (U : Fin n → SmallEtale B X.obj X.property)
-    (hU : ∀ j, IsAffine ((SmallEtale.toScheme B X.obj X.property).obj (U j))) :
+    (hU : ∀ j, AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B X.obj X.property).obj (U j))) :
     IsConstructibleFlatModuleSheaf B X Λ
       (∐ fun j => moduleShriekConstant.{u, r, r} B X Λ (U j)) := by
   have : ∀ T : B.Scheme,
       HasSheafify (SmallEtale.topology B T.obj T.property) (ModuleCat.{max (u + 1) r} Λ) :=
     fun T => SmallEtale.hasSheafify_moduleCat.{u, r, r} B T Λ
   refine isConstructibleFlatModuleSheaf_sigma B X Λ _ fun j => ?_
-  have hA : IsAffine ((SmallEtale.toScheme B X.obj X.property).obj (U j)) := hU j
+  have hA : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B X.obj X.property).obj (U j)) := hU j
   have hc : CompactSpace (U j).obj.left.obj :=
     inferInstanceAs (CompactSpace ((SmallEtale.toScheme B X.obj X.property).obj (U j)))
   have hq : QuasiSeparatedSpace (U j).obj.left.obj :=
@@ -374,10 +376,10 @@ public theorem isConstructibleSetSheaf_sheafifiedYoneda_of_quasiSeparated
     [QuasiSeparatedSpace X.obj] (U : SmallEtale B X.obj X.property)
     [CompactSpace U.obj.left.obj] [QuasiSeparatedSpace U.obj.left.obj] :
     IsConstructibleSetSheaf B X
-      ((Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj U) := by
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj U) := by
   obtain ⟨I, W, j, hj, hWaff, hcover⟩ := exists_affine_openCover_of_bigEtaleSite B X
   refine isConstructibleFiniteSheaf_of_openCover B X _ W j hj hcover fun i => ?_
-  have hA : IsAffine (W i).obj := hWaff i
+  have hA : AlgebraicGeometry.IsAffine (W i).obj := hWaff i
   obtain ⟨hbc, hbq⟩ := compact_quasiSeparated_smallEtaleBaseChange_of_isAffine B (j i) U
   refine isStratifiedSheaf_congr B (W i)
     (fun T H => Stacks.ConstantSheaf.IsFiniteLocallyConstant
@@ -396,3 +398,4 @@ end Sets
 end AlgebraicGeometry
 
 end
+end Stacks

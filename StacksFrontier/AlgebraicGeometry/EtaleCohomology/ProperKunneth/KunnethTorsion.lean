@@ -46,7 +46,7 @@ coefficients, when the other factor has finite cohomological dimension.** -/
 theorem isIso_etaleKunnethCompositeMap_zmod_of_etaleCohomologicalDimension_lt_top (n : ℕ)
     (hn : 0 < n) (k : Type u) [Field k] [IsSepClosed k] {X Y : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] (g : Y ⟶ Spec (.of k)) [QuasiCompact g]
-    [QuasiSeparated g] (hcd : g.etaleCohomologicalDimension < ⊤)
+    [QuasiSeparated g] (hcd : (AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension g) < ⊤)
     (E : DerivedCategory (EtaleModules.{u, 0} (ZMod n) X))
     (K : DerivedCategory (EtaleModules.{u, 0} (ZMod n) Y)) :
     IsIso (etaleKunnethCompositeMap.{u, 0} (ZMod n) f g (pullback.fst f g) (pullback.snd f g)

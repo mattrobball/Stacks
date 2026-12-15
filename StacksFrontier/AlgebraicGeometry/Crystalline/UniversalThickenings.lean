@@ -88,10 +88,11 @@ kernel is quasi-coherent, the kernel here being `Ω_{T/Y,δ}` and its quasi-cohe
 * [Stacks Project, Tag 05YV](https://stacks.math.columbia.edu/tag/05YV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace PresheafOfModules
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite TopologicalSpace _root_.PresheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -108,7 +109,7 @@ public abbrev dpDifferentialsModules :
 /-- The structure sheaf `𝒪_{T'} = 𝒪_T ⊕ Ω_{T/Y,δ}` of the first-order universal thickening, as a
 presheaf of commutative rings in which the differentials form an ideal of square zero. -/
 public abbrev firstOrderThickeningPresheaf : (Opens ↑T.scheme)ᵒᵖ ⥤ CommRingCat.{u} :=
-  sqZeroExtPresheaf (dpDifferentialsModules T Y f)
+  PresheafOfModules.sqZeroExtPresheaf (dpDifferentialsModules T Y f)
 
 /-- **The structure sheaf of the first-order universal thickening** `T'` of a divided power
 scheme `T` over `Y`: the square-zero extension `𝒪_T ⊕ Ω_{T/Y,δ}` of the structure sheaf of `T`
@@ -116,7 +117,7 @@ by its sheaf of divided power differentials. -/
 @[stacks 07J2 "the structure sheaf of the first-order thickening"]
 public def firstOrderThickeningSheaf : TopCat.Sheaf CommRingCat.{u} ↑T.scheme :=
   ⟨firstOrderThickeningPresheaf T Y f,
-    isSheaf_sqZeroExtPresheaf (dpDifferentialsModules T Y f) T.scheme.sheaf.property
+    PresheafOfModules.isSheaf_sqZeroExtPresheaf (dpDifferentialsModules T Y f) T.scheme.sheaf.property
       (dpDifferentialsSheaf T Y f).isSheaf⟩
 
 /-- The underlying presheaf of `firstOrderThickeningSheaf` is `firstOrderThickeningPresheaf`. -/
@@ -129,8 +130,8 @@ section of `𝒪_T` and a divided power differential. -/
 public def firstOrderThickeningEquiv (W : (Opens ↑T.scheme)ᵒᵖ) :
     ↑((firstOrderThickeningPresheaf T Y f).obj W) ≃+
       ↑(T.scheme.sheaf.obj.obj W) × ↑((dpDifferentialsModules T Y f).obj W) where
-  toFun x := (sqZeroExtFst x, sqZeroExtSnd x)
-  invFun y := sqZeroExtMk y.1 y.2
+  toFun x := (PresheafOfModules.sqZeroExtFst x, PresheafOfModules.sqZeroExtSnd x)
+  invFun y := PresheafOfModules.sqZeroExtMk y.1 y.2
   left_inv _ := rfl
   right_inv _ := rfl
   map_add' _ _ := rfl
@@ -140,7 +141,7 @@ whose component in `𝒪_T` lies in the divided power ideal of `T`. -/
 @[stacks 07J2 "the extended ideal J' = J ⊕ Ω"]
 public def firstOrderThickeningIdeal (W : (Opens ↑T.scheme)ᵒᵖ) :
     Ideal ↑((firstOrderThickeningPresheaf T Y f).obj W) :=
-  Ideal.comap ((sqZeroExtProj (dpDifferentialsModules T Y f)).app W).hom
+  Ideal.comap ((PresheafOfModules.sqZeroExtProj (dpDifferentialsModules T Y f)).app W).hom
     (sectionIdeal T.scheme.sheaf T.ideal W)
 
 /-- Membership in the extended ideal is membership of the first coordinate in the divided power
@@ -148,7 +149,7 @@ ideal of `T`. -/
 public theorem mem_firstOrderThickeningIdeal_iff (W : (Opens ↑T.scheme)ᵒᵖ)
     (x : ↑((firstOrderThickeningPresheaf T Y f).obj W)) :
     x ∈ firstOrderThickeningIdeal T Y f W ↔
-      sqZeroExtFst x ∈ sectionIdeal T.scheme.sheaf T.ideal W := Iff.rfl
+      PresheafOfModules.sqZeroExtFst x ∈ sectionIdeal T.scheme.sheaf T.ideal W := Iff.rfl
 
 /-- Multiplication of sections of `𝒪_{T'}` in the coordinates of the square-zero extension. -/
 public theorem firstOrderThickeningEquiv_mul (W : (Opens ↑T.scheme)ᵒᵖ)
@@ -163,7 +164,7 @@ public theorem firstOrderThickeningEquiv_mul (W : (Opens ↑T.scheme)ᵒᵖ)
 public theorem firstOrderThickeningEquiv_inl (W : (Opens ↑T.scheme)ᵒᵖ)
     (a : ↑(T.scheme.sheaf.obj.obj W)) :
     firstOrderThickeningEquiv T Y f W
-        (((sqZeroExtInl (dpDifferentialsModules T Y f)).app W).hom a) = (a, 0) := rfl
+        (((PresheafOfModules.sqZeroExtInl (dpDifferentialsModules T Y f)).app W).hom a) = (a, 0) := rfl
 
 /-- **The divided power structure `δ'` on the ideal `J' = J ⊕ Ω_{T/Y,δ}`**, given in degree
 `k + 1` by `(g, ω) ↦ (δ_{k+1} g, δ_k g · ω)` and in degree zero by `1`. -/
@@ -172,7 +173,7 @@ public def firstOrderThickeningDividedPowers (W : (Opens ↑T.scheme)ᵒᵖ) :
     DividedPowers (firstOrderThickeningIdeal T Y f W) :=
   squareZeroDividedPowers (T.dividedPowers.dividedPowers W)
     (firstOrderThickeningEquiv T Y f W) (firstOrderThickeningIdeal T Y f W)
-    ((sqZeroExtInl (dpDifferentialsModules T Y f)).app W).hom
+    ((PresheafOfModules.sqZeroExtInl (dpDifferentialsModules T Y f)).app W).hom
     (firstOrderThickeningEquiv_inl T Y f W) (firstOrderThickeningEquiv_mul T Y f W)
     (fun _ => Iff.rfl)
 
@@ -190,8 +191,8 @@ public theorem firstOrderThickeningDividedPowers_dpow_succ (W : (Opens ↑T.sche
     {x : ↑((firstOrderThickeningPresheaf T Y f).obj W)}
     (hx : x ∈ firstOrderThickeningIdeal T Y f W) :
     (firstOrderThickeningDividedPowers T Y f W).dpow (k + 1) x =
-      sqZeroExtMk ((T.dividedPowers.dividedPowers W).dpow (k + 1) (sqZeroExtFst x))
-        ((T.dividedPowers.dividedPowers W).dpow k (sqZeroExtFst x) • sqZeroExtSnd x) :=
+      PresheafOfModules.sqZeroExtMk ((T.dividedPowers.dividedPowers W).dpow (k + 1) (PresheafOfModules.sqZeroExtFst x))
+        ((T.dividedPowers.dividedPowers W).dpow k (PresheafOfModules.sqZeroExtFst x) • PresheafOfModules.sqZeroExtSnd x) :=
   squareZeroDpow_succ (T.dividedPowers.dividedPowers W) (firstOrderThickeningEquiv T Y f W)
     (firstOrderThickeningIdeal T Y f W) k hx
 
@@ -199,7 +200,7 @@ public theorem firstOrderThickeningDividedPowers_dpow_succ (W : (Opens ↑T.sche
 @[stacks 07J2 "the differentials are an ideal of square zero"]
 public theorem firstOrderThickening_mul_eq_zero (W : (Opens ↑T.scheme)ᵒᵖ)
     {x y : ↑((firstOrderThickeningPresheaf T Y f).obj W)}
-    (hx : sqZeroExtFst x = 0) (hy : sqZeroExtFst y = 0) : x * y = 0 :=
+    (hx : PresheafOfModules.sqZeroExtFst x = 0) (hy : PresheafOfModules.sqZeroExtFst y = 0) : x * y = 0 :=
   squareZero_mul_eq_zero (firstOrderThickeningEquiv T Y f W)
     (firstOrderThickeningEquiv_mul T Y f W) hx hy
 
@@ -236,10 +237,10 @@ public theorem firstOrderThickening_restriction_isDPMorphism
       y ∈ firstOrderThickeningIdeal T Y f W →
       ((firstOrderThickeningPresheaf T Y f).map i).hom y ∈
         firstOrderThickeningIdeal T Y f W' :=
-    fun y hy => hres (sqZeroExtFst y) hy
+    fun y hy => hres (PresheafOfModules.sqZeroExtFst y) hy
   refine ⟨Ideal.map_le_iff_le_comap.mpr fun x hx => hmemres x hx, ?_⟩
   intro n x hx
-  have ha : sqZeroExtFst x ∈ sectionIdeal T.scheme.sheaf T.ideal W := hx
+  have ha : PresheafOfModules.sqZeroExtFst x ∈ sectionIdeal T.scheme.sheaf T.ideal W := hx
   match n with
   | 0 =>
       rw [firstOrderThickeningDividedPowers_dpow_zero T Y f W' (hmemres x hx),
@@ -247,8 +248,8 @@ public theorem firstOrderThickening_restriction_isDPMorphism
   | k + 1 =>
       rw [firstOrderThickeningDividedPowers_dpow_succ T Y f W' k (hmemres x hx),
         firstOrderThickeningDividedPowers_dpow_succ T Y f W k hx]
-      exact sqZeroExt_ext (hnat.dpow_comp (n := k + 1) _ ha)
-        ((congrArg (· • (dpDifferentialsModules T Y f).map i (sqZeroExtSnd x))
+      exact PresheafOfModules.sqZeroExt_ext (hnat.dpow_comp (n := k + 1) _ ha)
+        ((congrArg (· • (dpDifferentialsModules T Y f).map i (PresheafOfModules.sqZeroExtSnd x))
           (hnat.dpow_comp (n := k) _ ha)).trans
             ((dpDifferentialsModules T Y f).map_smul i _ _).symm)
 
@@ -283,52 +284,52 @@ public def firstOrderThickeningDPRing : (Opens ↑T.scheme)ᵒᵖ ⥤ DividedPow
 /-- **The first of the two maps `𝒪_T → 𝒪_{T'}`**, the inclusion `g ↦ (g, 0)`. -/
 @[stacks 07J2 "the map p₀"]
 public def firstOrderThickeningP₀ : T.scheme.sheaf.obj ⟶ firstOrderThickeningPresheaf T Y f :=
-  sqZeroExtInl (dpDifferentialsModules T Y f)
+  PresheafOfModules.sqZeroExtInl (dpDifferentialsModules T Y f)
 
 /-- **The second of the two maps `𝒪_T → 𝒪_{T'}`**, the inclusion shifted by the universal
 divided power derivation: `g ↦ (g, d_{T/Y,δ} g)`. -/
 @[stacks 07J2 "the map p₁"]
 public def firstOrderThickeningP₁ : T.scheme.sheaf.obj ⟶ firstOrderThickeningPresheaf T Y f where
-  app W := sqZeroExtLift (dpDifferentialsModules T Y f) (𝟙 (T.scheme.sheaf.obj.obj W))
+  app W := PresheafOfModules.sqZeroExtLift (dpDifferentialsModules T Y f) (𝟙 (T.scheme.sheaf.obj.obj W))
     (AddMonoidHom.mk' (sheafApp T Y f W.unop) (sheafApp_add T Y f W.unop))
     (sheafApp_mul T Y f W.unop)
   naturality _ _ i := CommRingCat.hom_ext (RingHom.ext fun a =>
-    sqZeroExt_ext rfl (sheafApp_naturality T Y f i.unop a).symm)
+    PresheafOfModules.sqZeroExt_ext rfl (sheafApp_naturality T Y f i.unop a).symm)
 
 /-- **The projection `𝒪_{T'} → 𝒪_T`**, forgetting the differential component. -/
 @[stacks 07J2 "the quotient map"]
 public def firstOrderThickeningProj : firstOrderThickeningPresheaf T Y f ⟶ T.scheme.sheaf.obj :=
-  sqZeroExtProj (dpDifferentialsModules T Y f)
+  PresheafOfModules.sqZeroExtProj (dpDifferentialsModules T Y f)
 
 /-- The `𝒪_T`-component of `p₀ a` is `a`. -/
 @[simp]
 public theorem firstOrderThickeningP₀_app_apply (W : (Opens ↑T.scheme)ᵒᵖ)
     (a : ↑(T.scheme.sheaf.obj.obj W)) :
-    sqZeroExtFst (((firstOrderThickeningP₀ T Y f).app W).hom a) = a := rfl
+    PresheafOfModules.sqZeroExtFst (((firstOrderThickeningP₀ T Y f).app W).hom a) = a := rfl
 
 /-- The differential component of `p₀ a` is zero. -/
 @[simp]
 public theorem firstOrderThickeningP₀_app_snd (W : (Opens ↑T.scheme)ᵒᵖ)
     (a : ↑(T.scheme.sheaf.obj.obj W)) :
-    sqZeroExtSnd (((firstOrderThickeningP₀ T Y f).app W).hom a) = 0 := rfl
+    PresheafOfModules.sqZeroExtSnd (((firstOrderThickeningP₀ T Y f).app W).hom a) = 0 := rfl
 
 /-- The `𝒪_T`-component of `p₁ a` is `a`. -/
 @[simp]
 public theorem firstOrderThickeningP₁_app_fst (W : (Opens ↑T.scheme)ᵒᵖ)
     (a : ↑(T.scheme.sheaf.obj.obj W)) :
-    sqZeroExtFst (((firstOrderThickeningP₁ T Y f).app W).hom a) = a := rfl
+    PresheafOfModules.sqZeroExtFst (((firstOrderThickeningP₁ T Y f).app W).hom a) = a := rfl
 
 /-- The differential component of `p₁ a` is the divided power differential `d_{T/Y,δ} a`. -/
 @[simp]
 public theorem firstOrderThickeningP₁_app_snd (W : (Opens ↑T.scheme)ᵒᵖ)
     (a : ↑(T.scheme.sheaf.obj.obj W)) :
-    sqZeroExtSnd (((firstOrderThickeningP₁ T Y f).app W).hom a) = sheafApp T Y f W.unop a := rfl
+    PresheafOfModules.sqZeroExtSnd (((firstOrderThickeningP₁ T Y f).app W).hom a) = sheafApp T Y f W.unop a := rfl
 
 /-- The projection `𝒪_{T'} → 𝒪_T` sends a section to its `𝒪_T`-component. -/
 @[simp]
 public theorem firstOrderThickeningProj_app_apply (W : (Opens ↑T.scheme)ᵒᵖ)
     (x : ↑((firstOrderThickeningPresheaf T Y f).obj W)) :
-    ((firstOrderThickeningProj T Y f).app W).hom x = sqZeroExtFst x := rfl
+    ((firstOrderThickeningProj T Y f).app W).hom x = PresheafOfModules.sqZeroExtFst x := rfl
 
 /-- **`p₀` is compatible with the divided power structures on `J` and `J'`.** -/
 @[stacks 07J2 "p₀ is compatible with the divided powers"]
@@ -338,7 +339,7 @@ public theorem firstOrderThickeningP₀_isDPMorphism (W : (Opens ↑T.scheme)ᵒ
       (((firstOrderThickeningP₀ T Y f).app W).hom) :=
   isDPMorphism_squareZero_of_graph (T.dividedPowers.dividedPowers W)
     (firstOrderThickeningEquiv T Y f W) (firstOrderThickeningIdeal T Y f W)
-    ((sqZeroExtInl (dpDifferentialsModules T Y f)).app W).hom
+    ((PresheafOfModules.sqZeroExtInl (dpDifferentialsModules T Y f)).app W).hom
     (firstOrderThickeningEquiv_inl T Y f W) (firstOrderThickeningEquiv_mul T Y f W)
     (fun _ => Iff.rfl) (((firstOrderThickeningP₀ T Y f).app W).hom) (fun _ => 0)
     (fun _ => rfl) (fun _ _ _ => (smul_zero _).symm)
@@ -352,7 +353,7 @@ public theorem firstOrderThickeningP₁_isDPMorphism (W : (Opens ↑T.scheme)ᵒ
       (((firstOrderThickeningP₁ T Y f).app W).hom) :=
   isDPMorphism_squareZero_of_graph (T.dividedPowers.dividedPowers W)
     (firstOrderThickeningEquiv T Y f W) (firstOrderThickeningIdeal T Y f W)
-    ((sqZeroExtInl (dpDifferentialsModules T Y f)).app W).hom
+    ((PresheafOfModules.sqZeroExtInl (dpDifferentialsModules T Y f)).app W).hom
     (firstOrderThickeningEquiv_inl T Y f W) (firstOrderThickeningEquiv_mul T Y f W)
     (fun _ => Iff.rfl) (((firstOrderThickeningP₁ T Y f).app W).hom)
     (sheafApp T Y f W.unop) (fun _ => rfl)
@@ -366,7 +367,7 @@ public theorem firstOrderThickeningProj_isDPMorphism (W : (Opens ↑T.scheme)ᵒ
       (T.dividedPowers.dividedPowers W) (((firstOrderThickeningProj T Y f).app W).hom) :=
   isDPMorphism_squareZero_fst (T.dividedPowers.dividedPowers W)
     (firstOrderThickeningEquiv T Y f W) (firstOrderThickeningIdeal T Y f W)
-    ((sqZeroExtInl (dpDifferentialsModules T Y f)).app W).hom
+    ((PresheafOfModules.sqZeroExtInl (dpDifferentialsModules T Y f)).app W).hom
     (firstOrderThickeningEquiv_inl T Y f W) (firstOrderThickeningEquiv_mul T Y f W)
     (fun _ => Iff.rfl) (((firstOrderThickeningProj T Y f).app W).hom) (fun _ => rfl)
 
@@ -386,13 +387,13 @@ followed by the inclusion of `Ω_{T/Y,δ}` as the square-zero summand. -/
 public theorem firstOrderThickeningP₁_sub_P₀ (W : (Opens ↑T.scheme)ᵒᵖ)
     (a : ↑(T.scheme.sheaf.obj.obj W)) :
     ((firstOrderThickeningP₁ T Y f).app W).hom a - ((firstOrderThickeningP₀ T Y f).app W).hom a =
-      sqZeroExtMk 0 (sheafApp T Y f W.unop a) :=
-  sqZeroExt_ext (sub_self a) (sub_zero (sheafApp T Y f W.unop a))
+      PresheafOfModules.sqZeroExtMk 0 (sheafApp T Y f W.unop a) :=
+  PresheafOfModules.sqZeroExt_ext (sub_self a) (sub_zero (sheafApp T Y f W.unop a))
 
 /-- A section of `𝒪_{T'}` is killed by the projection exactly when it is a differential. -/
 public theorem mem_ker_firstOrderThickeningProj_iff (W : (Opens ↑T.scheme)ᵒᵖ)
     (x : ↑((firstOrderThickeningPresheaf T Y f).obj W)) :
-    x ∈ RingHom.ker (((firstOrderThickeningProj T Y f).app W).hom) ↔ sqZeroExtFst x = 0 :=
+    x ∈ RingHom.ker (((firstOrderThickeningProj T Y f).app W).hom) ↔ PresheafOfModules.sqZeroExtFst x = 0 :=
   RingHom.mem_ker
 
 /-- **The ideal of the first-order thickening `T → T'` is the sheaf of divided power
@@ -401,11 +402,11 @@ differentials**: the kernel of `𝒪_{T'} → 𝒪_T` over an open is canonicall
 public def firstOrderThickeningKernelEquiv (W : (Opens ↑T.scheme)ᵒᵖ) :
     ↑((dpDifferentialsModules T Y f).obj W) ≃+
       RingHom.ker (((firstOrderThickeningProj T Y f).app W).hom) where
-  toFun ω := ⟨sqZeroExtMk 0 ω, RingHom.mem_ker.mpr rfl⟩
-  invFun x := sqZeroExtSnd x.val
+  toFun ω := ⟨PresheafOfModules.sqZeroExtMk 0 ω, RingHom.mem_ker.mpr rfl⟩
+  invFun x := PresheafOfModules.sqZeroExtSnd x.val
   left_inv _ := rfl
-  right_inv x := Subtype.ext (sqZeroExt_ext (RingHom.mem_ker.mp x.property).symm rfl)
-  map_add' _ _ := Subtype.ext (sqZeroExt_ext (add_zero (0 : ↑(T.scheme.sheaf.obj.obj W))).symm rfl)
+  right_inv x := Subtype.ext (PresheafOfModules.sqZeroExt_ext (RingHom.mem_ker.mp x.property).symm rfl)
+  map_add' _ _ := Subtype.ext (PresheafOfModules.sqZeroExt_ext (add_zero (0 : ↑(T.scheme.sheaf.obj.obj W))).symm rfl)
 
 /-- **The difference of the two maps `𝒪_T → 𝒪_{T'}` is the universal divided power derivation
 followed by the inclusion of the ideal of `T → T'`.** -/
@@ -429,3 +430,4 @@ public theorem firstOrderThickening_ker_sq (W : (Opens ↑T.scheme)ᵒᵖ) :
 end Crystalline
 
 end
+end Stacks

@@ -74,15 +74,17 @@ vanishes somewhere ([Stacks, Tag 0B40]).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **Tensoring on the left commutes with multiplication by a scalar of the base field.** -/
 theorem tensorLeftFunctor_map_baseScalar (A M : X.Modules) (c : k) :
@@ -137,7 +139,7 @@ theorem tensorLeft_map_smul (A : X.Modules) (c : k) {M N : X.Modules} (g : M ⟶
     tensorLeftFunctor_map_baseScalar k f A M c] at h
 
 /-- **`deg(N^{⊗ n}) = n · deg(N)`** for an invertible module `N` and every integer `n`. -/
-theorem invertibleCurveDegree_tensorPower [IsProper f] (hdim : topologicalKrullDim X ≤ 1)
+theorem invertibleCurveDegree_tensorPower [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1)
     (N : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N] (n : ℤ) :
     @invertibleCurveDegree k _ X f _ hdim
         (Stacks.SheafOfModules.Invertible.tensorPower X.presheaf X.ringCatSheaf.property N n)
@@ -151,23 +153,23 @@ theorem invertibleCurveDegree_tensorPower [IsProper f] (hdim : topologicalKrullD
 `Y` of dimension at most one over `k` and an invertible `𝒪_X`-module `𝒩`,
 `deg(i^*(𝒩^{⊗ m})) = m · deg(i^* 𝒩)` for every integer `m`: pullback commutes with the integral
 tensor powers (`Stacks.TensorPowerPullback.pullbackIntPowIso`). -/
-theorem invertibleCurveDegree_pullback_tensorPower {k : Type u} [Field k] {Y : Scheme.{u}}
-    (i : Y ⟶ X) (g : Y ⟶ Spec (.of k)) [IsProper g] (hdim : topologicalKrullDim Y ≤ 1)
+theorem invertibleCurveDegree_pullback_tensorPower {k : Type u} [Field k] {Y : AlgebraicGeometry.Scheme.{u}}
+    (i : Y ⟶ X) (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] (hdim : topologicalKrullDim Y ≤ 1)
     (N : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N] (m : ℤ)
     [hP : SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property
-      ((Scheme.Modules.pullback i).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback i).obj
         (Stacks.SheafOfModules.Invertible.tensorPower X.presheaf X.ringCatSheaf.property N m))]
     [hQ : SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property
-      ((Scheme.Modules.pullback i).obj N)] :
-    invertibleCurveDegree k g hdim ((Scheme.Modules.pullback i).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback i).obj N)] :
+    invertibleCurveDegree k g hdim ((AlgebraicGeometry.Scheme.Modules.pullback i).obj
         (Stacks.SheafOfModules.Invertible.tensorPower X.presheaf X.ringCatSheaf.property N m)) =
-      m * invertibleCurveDegree k g hdim ((Scheme.Modules.pullback i).obj N) := by
+      m * invertibleCurveDegree k g hdim ((AlgebraicGeometry.Scheme.Modules.pullback i).obj N) := by
   have hT := Stacks.SheafOfModules.Invertible.tensorPower_isInvertible Y.presheaf
-    Y.ringCatSheaf.property ((Scheme.Modules.pullback i).obj N) m
-  have e : (Scheme.Modules.pullback i).obj
+    Y.ringCatSheaf.property ((AlgebraicGeometry.Scheme.Modules.pullback i).obj N) m
+  have e : (AlgebraicGeometry.Scheme.Modules.pullback i).obj
       (Stacks.SheafOfModules.Invertible.tensorPower X.presheaf X.ringCatSheaf.property N m) ≅
       Stacks.SheafOfModules.Invertible.tensorPower Y.presheaf Y.ringCatSheaf.property
-        ((Scheme.Modules.pullback i).obj N) m :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback i).obj N) m :=
     Stacks.TensorPowerPullback.pullbackIntPowIso i.toLRSHom.toShHom N m
   exact (@invertibleCurveDegree_eq_of_iso k _ Y g _ hdim _ _ hP hT e).trans
     (invertibleCurveDegree_tensorPower k g hdim _ m)
@@ -192,21 +194,21 @@ namespace CohenMacaulayCurveSituation
 variable (S : CohenMacaulayCurveSituation.{u})
 
 /-- A proper integral one-dimensional scheme over `k` is a curve. -/
-theorem isCurve [IsIntegral S.X] : IsCurve S.k S.f :=
+theorem isCurve [AlgebraicGeometry.IsIntegral S.X] : IsCurve S.k S.f :=
   { topologicalKrullDim_eq_one := S.dimension_one }
 
 /-- A scheme proper over a field is locally Noetherian. -/
-instance isLocallyNoetherian_X : IsLocallyNoetherian S.X :=
-  LocallyOfFiniteType.isLocallyNoetherian S.f
+instance isLocallyNoetherian_X : AlgebraicGeometry.IsLocallyNoetherian S.X :=
+  AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.f
 
 /-- **An integral `X` has an invertible module of positive degree.** An ample invertible module
 exists ([Stacks, Tag 09NX]); some positive power of it has a global section with affine
 nonvanishing locus, which is not all of `X` since `X` is not affine, so the section vanishes at a
 point and the degree of that power is positive ([Stacks, Tag 0B40], part (2)). -/
-theorem exists_isInvertible_invertibleCurveDegree_pos [IsIntegral S.X] :
+theorem exists_isInvertible_invertibleCurveDegree_pos [AlgebraicGeometry.IsIntegral S.X] :
     ∃ (N : S.X.Modules) (_ : SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property N),
       0 < invertibleCurveDegree S.k S.f (le_of_eq S.dimension_one) N := by
-  have : IsNoetherian S.X := isNoetherian_of_locallyOfFiniteType S.f
+  have : AlgebraicGeometry.IsNoetherian S.X := isNoetherian_of_locallyOfFiniteType S.f
   have : S.X.IsSeparated := ⟨by
     rw [show terminal.from S.X = S.f ≫ terminal.from _ from terminal.hom_ext _ _]
     infer_instance⟩
@@ -227,12 +229,12 @@ theorem exists_isInvertible_invertibleCurveDegree_pos [IsIntegral S.X] :
       (X := S.X.toLocallyRingedSpace.toRingedSpace) _ s = ⊤ :=
     eq_top_iff.mpr fun y _ => hall y
   rw [htop] at haff
-  have : IsAffine (⊤ : S.X.Opens) := haff
-  exact S.not_isAffine (IsAffine.of_isIso S.X.topIso.inv)
+  have : AlgebraicGeometry.IsAffine (⊤ : S.X.Opens) := haff
+  exact S.not_isAffine (AlgebraicGeometry.IsAffine.of_isIso S.X.topIso.inv)
 
 /-- **An invertible module of negative degree has no global sections** ([Stacks, Tag 0B40],
 part (1)). -/
-theorem finrank_cohomologyOverField_zero_eq_zero_of_invertibleCurveDegree_neg [IsIntegral S.X]
+theorem finrank_cohomologyOverField_zero_eq_zero_of_invertibleCurveDegree_neg [AlgebraicGeometry.IsIntegral S.X]
     (Q : S.X.Modules) [hQ : SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property Q]
     (h : invertibleCurveDegree S.k S.f (le_of_eq S.dimension_one) Q < 0) :
     Module.finrank S.k (cohomologyOverField S.k S.f Q 0) = 0 := by
@@ -264,7 +266,7 @@ def tensorPowerNegIso (N : S.X.Modules)
 invertible `N` of degree `d` and `m ≥ 1`: `r m d + χ(G) ≤ m d + g - 1`. The right side is
 `h^1(N^{⊗ -m}) = dim Hom(N^{⊗ -m}, ω_X)`, the left side bounds
 `h^0(N^{⊗ m} ⊗ G) = dim Hom(N^{⊗ -m}, G)` from below. -/
-theorem fiberRank_mul_le_of_mono [IsIntegral S.X] (G : S.X.Modules) [hG : G.IsCoherent]
+theorem fiberRank_mul_le_of_mono [AlgebraicGeometry.IsIntegral S.X] (G : S.X.Modules) [hG : (Root.SheafOfModules.IsCoherent G)]
     (ι : G ⟶ Stacks.Duality.dualizingSheafOverField S.f) [Mono ι] (N : S.X.Modules)
     [hN : SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property N]
     (hd : 0 < invertibleCurveDegree S.k S.f (le_of_eq S.dimension_one) N) (m : ℕ) (hm : 1 ≤ m) :
@@ -296,7 +298,7 @@ theorem fiberRank_mul_le_of_mono [IsIntegral S.X] (G : S.X.Modules) [hG : G.IsCo
       (Linear.homCongr S.k (S.tensorPowerNegIso N m) (Iso.refl _)).trans
         (unitHomLinearEquivCohomologyZero S.k S.f _)
   -- `Hom(B, ω_X) ≃ₗ H^1(X, B)^∨`.
-  have hBc : B.IsCoherent :=
+  have hBc : (Root.SheafOfModules.IsCoherent B) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_of_isFiniteLocallyFreeOfRank S.k S.f B 1
   have hBq : B.IsQuasicoherent := isQuasicoherent_of_isCoherent B
   let Δ := Stacks.Duality.homDualizingSheafLinearEquiv S.f hdim B hBq
@@ -314,7 +316,7 @@ theorem fiberRank_mul_le_of_mono [IsIntegral S.X] (G : S.X.Modules) [hG : G.IsCo
     rw [hdegB]
     nlinarith), hdegB] at hRR
   -- Riemann-Roch for `A ⊗ G`.
-  have hcAG : ((Scheme.Modules.tensorLeft A).obj G).IsCoherent :=
+  have hcAG : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.tensorLeft A).obj G)) :=
     isCoherent_tensorSheaf_of_isCurve S.k S.f A 1 G
   have hχ := eulerCharacteristic_tensorSheaf_eq_fiberRank_mul_curveDegree_add S.k S.f A 1 G hcAG
   rw [← invertibleCurveDegree_eq_curveDegree, hdegA] at hχ
@@ -335,7 +337,7 @@ theorem fiberRank_mul_le_of_mono [IsIntegral S.X] (G : S.X.Modules) [hG : G.IsCo
 
 /-- **The dualizing sheaf has rank at most one**: a coherent `𝒪_X`-submodule of `ω_X` has fibre
 rank at most one at the generic point of the integral `X`. -/
-theorem fiberRank_genericPoint_le_one_of_mono [IsIntegral S.X] (G : S.X.Modules) [hG : G.IsCoherent]
+theorem fiberRank_genericPoint_le_one_of_mono [AlgebraicGeometry.IsIntegral S.X] (G : S.X.Modules) [hG : (Root.SheafOfModules.IsCoherent G)]
     (ι : G ⟶ Stacks.Duality.dualizingSheafOverField S.f) [Mono ι] :
     Scheme.Modules.fiberRank G (genericPoint S.X) ≤ 1 := by
   obtain ⟨N, hN, hd⟩ := S.exists_isInvertible_invertibleCurveDegree_pos
@@ -356,18 +358,18 @@ of rank one and `ω_X / ℱ` has no global sections. Its preimage in `ω_X` is c
 at most one, so the submodule has rank zero; it is then supported in dimension zero, and such a
 module is the direct sum of its stalks along its support ([Stacks, Tag 0AYT], part (2)), which
 vanishes with its global sections. -/
-theorem isZero_of_subobject_cokernel [IsIntegral S.X] (F : S.X.Modules) [hFc : F.IsCoherent]
+theorem isZero_of_subobject_cokernel [AlgebraicGeometry.IsIntegral S.X] (F : S.X.Modules) [hFc : (Root.SheafOfModules.IsCoherent F)]
     (hF1 : Scheme.Modules.fiberRank F (genericPoint S.X) = 1)
     (φ : F ⟶ Stacks.Duality.dualizingSheafOverField S.f) [Mono φ]
     (hQ : Subsingleton Γ(cokernel φ, ⊤)) (G : Subobject (cokernel φ))
     (hGq : (G : S.X.Modules).IsQuasicoherent) (hGf : (G : S.X.Modules).IsFiniteType) :
     IsZero (G : S.X.Modules) := by
-  have : IsNoetherian S.X := isNoetherian_of_locallyOfFiniteType S.f
+  have : AlgebraicGeometry.IsNoetherian S.X := isNoetherian_of_locallyOfFiniteType S.f
   have hdim : topologicalKrullDim S.X ≤ 1 := le_of_eq S.dimension_one
   set N : S.X.Modules := (G : S.X.Modules)
   set j : N ⟶ cokernel φ := G.arrow
   set π := cokernel.π φ
-  have hNc : N.IsCoherent :=
+  have hNc : (Root.SheafOfModules.IsCoherent N) :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isQuasicoherent_isFiniteType N
   -- The preimage `P` of `N` in `ω_X`, an extension of `N` by `ℱ`.
   have hS : (ShortComplex.mk φ π (cokernel.condition φ)).ShortExact :=
@@ -381,18 +383,20 @@ theorem isZero_of_subobject_cokernel [IsIntegral S.X] (F : S.X.Modules) [hFc : F
           (pullback.lift_snd _ _ _))
       mono_f := mono_of_mono_fac (pullback.lift_snd (0 : F ⟶ N) φ hw)
       epi_g := inferInstance }
-  have hPc : (pullback j π).IsCoherent :=
+  have hPc : (Root.SheafOfModules.IsCoherent (Limits.pullback j π)) :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_X₂_of_shortExact hT hFc hNc
-  have hP := S.fiberRank_genericPoint_le_one_of_mono (pullback j π) (pullback.snd j π)
+  have hP := @fiberRank_genericPoint_le_one_of_mono S _ (Limits.pullback j π) hPc
+    (pullback.snd j π) inferInstance
   -- Fibre ranks add at the generic point.
   have hfield : IsField (S.X.presheaf.stalk (genericPoint S.X)) :=
     (inferInstance : Field S.X.functionField).toIsField
-  have : F.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
-  have : N.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
-  have : (pullback j π).IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+  have : F.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
+  have : N.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
+  have : (Limits.pullback j π).IsFiniteType :=
+    @Root.SheafOfModules.IsCoherent.isFiniteType _ _ _ _ hPc
   have hlen := length_stalk_add_of_shortExact hT (genericPoint S.X)
   have hlF := length_stalk_eq_fiberRank_of_isField F _ hfield
-  have hlP := length_stalk_eq_fiberRank_of_isField (pullback j π) _ hfield
+  have hlP := length_stalk_eq_fiberRank_of_isField (Limits.pullback j π) _ hfield
   have hfin : ∀ M : S.X.Modules, M.IsFiniteType →
       Module.length (S.X.presheaf.stalk (genericPoint S.X))
       (M.presheaf.stalk (genericPoint S.X)) ≠ ⊤ := fun M _ => by
@@ -402,7 +406,7 @@ theorem isZero_of_subobject_cokernel [IsIntegral S.X] (F : S.X.Modules) [hFc : F
     exact Module.length_ne_top
   have hN0 : Module.length (S.X.presheaf.stalk (genericPoint S.X))
       (N.presheaf.stalk (genericPoint S.X)) = 0 := by
-    change Module.length _ ((pullback j π).presheaf.stalk _) =
+    change Module.length _ ((Limits.pullback j π).presheaf.stalk _) =
       Module.length _ (F.presheaf.stalk _) + Module.length _ (N.presheaf.stalk _) at hlen
     rw [hlen, ENat.toNat_add (hfin F ‹_›) (hfin N ‹_›), hlF, hF1] at hlP
     have h0 : (Module.length (S.X.presheaf.stalk (genericPoint S.X))
@@ -424,13 +428,13 @@ theorem isZero_of_subobject_cokernel [IsIntegral S.X] (F : S.X.Modules) [hFc : F
   refine Set.eq_empty_iff_forall_notMem.mpr fun x hx => ?_
   have hbij := bijective_suppGermHom_of_supp_le_zero S.k S.f N hsupp
   have hsub : Subsingleton (∀ y : ↥(SheafOfModules.supp N),
-      (Scheme.Modules.presheaf N).stalk y.val) := hbij.surjective.subsingleton
+      (AlgebraicGeometry.Scheme.Modules.presheaf N).stalk y.val) := hbij.surjective.subsingleton
   classical
   obtain ⟨a, ha⟩ := hx
   let i : ↥(SheafOfModules.supp N) := ⟨x, ⟨a, ha⟩⟩
-  let a' : (Scheme.Modules.presheaf N).stalk i.val := a
+  let a' : (AlgebraicGeometry.Scheme.Modules.presheaf N).stalk i.val := a
   have := congrFun (Subsingleton.elim (Pi.single (M := fun y : ↥(SheafOfModules.supp N) =>
-    (Scheme.Modules.presheaf N).stalk y.val) i a') 0) i
+    (AlgebraicGeometry.Scheme.Modules.presheaf N).stalk y.val) i a') 0) i
   rw [Pi.single_eq_same] at this
   exact ha this
 
@@ -438,15 +442,15 @@ theorem isZero_of_subobject_cokernel [IsIntegral S.X] (F : S.X.Modules) [hFc : F
 as its cokernel has no global sections.** Every finite type quasi-coherent submodule of the
 cokernel vanishes (`isZero_of_subobject_cokernel`), and a quasi-coherent module is the union of
 those ([Stacks, Tag 01PG]). -/
-theorem isIso_of_subsingleton_sections_cokernel [IsIntegral S.X] (F : S.X.Modules)
-    [hFc : F.IsCoherent] (hF1 : Scheme.Modules.fiberRank F (genericPoint S.X) = 1)
+theorem isIso_of_subsingleton_sections_cokernel [AlgebraicGeometry.IsIntegral S.X] (F : S.X.Modules)
+    [hFc : (Root.SheafOfModules.IsCoherent F)] (hF1 : Scheme.Modules.fiberRank F (genericPoint S.X) = 1)
     (φ : F ⟶ Stacks.Duality.dualizingSheafOverField S.f) [Mono φ]
     (hQ : Subsingleton Γ(cokernel φ, ⊤)) : IsIso φ := by
   have : (cokernel φ).IsQuasicoherent :=
     (SheafOfModules.isQuasicoherent S.X.ringCatSheaf).prop_cokernel φ
       (isQuasicoherent_of_isCoherent F) (Stacks.Duality.isQuasicoherent_dualizingSheafOverField S.f)
-  have : CompactSpace S.X := QuasiCompact.compactSpace_of_compactSpace S.f
-  have : QuasiSeparatedSpace S.X := quasiSeparatedSpace_of_quasiSeparated S.f
+  have : CompactSpace S.X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace S.f
+  have : QuasiSeparatedSpace S.X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated S.f
   have hz : IsZero (cokernel φ) := by
     rw [IsZero.iff_id_eq_zero]
     exact
@@ -459,3 +463,4 @@ theorem isIso_of_subsingleton_sections_cokernel [IsIntegral S.X] (F : S.X.Module
 end CohenMacaulayCurveSituation
 
 end AlgebraicGeometry
+end Stacks

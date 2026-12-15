@@ -34,11 +34,13 @@ surjective in degree `a`.
 * [Stacks Project, Tag 08C8](https://stacks.math.columbia.edu/tag/08C8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Category CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 universe v u
 
@@ -52,21 +54,21 @@ variable [Abelian C] {ι : Type*} {c : ComplexShape ι} {K L : HomologicalComple
 the morphism is an isomorphism in the degrees `c.prev i`, `i` and `c.next i`. -/
 theorem isIso_homologyMap_of_isIso_f (φ : K ⟶ L) (i : ι)
     (h₁ : IsIso (φ.f (c.prev i))) (h₂ : IsIso (φ.f i)) (h₃ : IsIso (φ.f (c.next i))) :
-    IsIso (homologyMap φ i) :=
+    IsIso (HomologicalComplex.homologyMap φ i) :=
   have := h₁; have := h₃
-  ShortComplex.isIso_homologyMap_of_epi_of_isIso_of_mono' ((shortComplexFunctor C c i).map φ)
+  ShortComplex.isIso_homologyMap_of_epi_of_isIso_of_mono' ((HomologicalComplex.shortComplexFunctor C c i).map φ)
     (inferInstanceAs (Epi (φ.f (c.prev i)))) h₂ (inferInstanceAs (Mono (φ.f (c.next i))))
 
 /-- The degree-`i` cohomology of a morphism of homological complexes is an epimorphism as soon as
 the morphism is an isomorphism in the degrees `i` and `c.next i`. -/
 theorem epi_homologyMap_of_isIso_f (φ : K ⟶ L) (i : ι)
     (h₂ : IsIso (φ.f i)) (h₃ : IsIso (φ.f (c.next i))) :
-    Epi (homologyMap φ i) := by
+    Epi (HomologicalComplex.homologyMap φ i) := by
   have := h₃
-  have : IsIso ((shortComplexFunctor C c i).map φ).τ₂ := h₂
-  have : Mono ((shortComplexFunctor C c i).map φ).τ₃ :=
+  have : IsIso ((HomologicalComplex.shortComplexFunctor C c i).map φ).τ₂ := h₂
+  have : Mono ((HomologicalComplex.shortComplexFunctor C c i).map φ).τ₃ :=
     inferInstanceAs (Mono (φ.f (c.next i)))
-  have : IsIso (ShortComplex.cyclesMap ((shortComplexFunctor C c i).map φ)) :=
+  have : IsIso (ShortComplex.cyclesMap ((HomologicalComplex.shortComplexFunctor C c i).map φ)) :=
     ShortComplex.isIso_cyclesMap_of_isIso_of_mono _
   exact ShortComplex.epi_homologyMap_of_epi_cyclesMap _
 
@@ -102,7 +104,7 @@ following any `n` with `a ≤ n + 1`. -/
 private theorem isIso_ιStupidTrunc_embeddingUpIntGE_f_next (n : ℤ) (hn : a ≤ n + 1) :
     IsIso ((K.ιStupidTrunc (ComplexShape.embeddingUpIntGE a)).f ((ComplexShape.up ℤ).next n)) := by
   rw [CochainComplex.next]
-  exact K.isIso_ιStupidTrunc_embeddingUpIntGE_f a _ hn
+  exact (HomologicalComplex.isIso_ιStupidTrunc_embeddingUpIntGE_f K a _ hn)
 
 /-- The inclusion of the stupid truncation in degrees `≥ a` is an isomorphism on cohomology above
 `a`: for `j > a` the complexes `σ^{≥a}K` and `K` agree in the three degrees `j - 1`, `j`, `j + 1`
@@ -112,23 +114,24 @@ This is what lets an approximation of a complex be replaced by its brutal trunca
 `≥ a` without losing the comparison of cohomology above `a`: the composite `σ^{≥a}P ⟶ P ⟶ G` is
 again an isomorphism on cohomology wherever `P ⟶ G` was, above `a`. -/
 theorem isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE (j : ℤ) (hj : a < j) :
-    IsIso (homologyMap (K.ιStupidTrunc (ComplexShape.embeddingUpIntGE a)) j) :=
+    IsIso (HomologicalComplex.homologyMap (K.ιStupidTrunc (ComplexShape.embeddingUpIntGE a)) j) :=
   isIso_homologyMap_of_isIso_f _ j
     (by
       rw [CochainComplex.prev]
-      exact K.isIso_ιStupidTrunc_embeddingUpIntGE_f a (j - 1) (by omega))
-    (K.isIso_ιStupidTrunc_embeddingUpIntGE_f a j hj.le)
-    (K.isIso_ιStupidTrunc_embeddingUpIntGE_f_next a j (by omega))
+      exact (HomologicalComplex.isIso_ιStupidTrunc_embeddingUpIntGE_f K a (j - 1) (by omega)))
+    ((HomologicalComplex.isIso_ιStupidTrunc_embeddingUpIntGE_f K a j hj.le))
+    ((HomologicalComplex.isIso_ιStupidTrunc_embeddingUpIntGE_f_next K a j (by omega)))
 
 /-- The inclusion of the stupid truncation in degrees `≥ a` is surjective on cohomology in degree
 `a`. -/
 theorem epi_homologyMap_ιStupidTrunc_embeddingUpIntGE :
-    Epi (homologyMap (K.ιStupidTrunc (ComplexShape.embeddingUpIntGE a)) a) :=
-  epi_homologyMap_of_isIso_f _ a (K.isIso_ιStupidTrunc_embeddingUpIntGE_f a a le_rfl) 
-    (K.isIso_ιStupidTrunc_embeddingUpIntGE_f_next a a (by omega))
+    Epi (HomologicalComplex.homologyMap (K.ιStupidTrunc (ComplexShape.embeddingUpIntGE a)) a) :=
+  epi_homologyMap_of_isIso_f _ a ((HomologicalComplex.isIso_ιStupidTrunc_embeddingUpIntGE_f K a a le_rfl))
+    ((HomologicalComplex.isIso_ιStupidTrunc_embeddingUpIntGE_f_next K a a (by omega)))
 
 end TruncationHomology
 
 end HomologicalComplex
 
 end
+end Stacks

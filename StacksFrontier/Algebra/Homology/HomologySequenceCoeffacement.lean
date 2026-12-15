@@ -23,6 +23,7 @@ coeffacements (the derived Poincaré duality of Tag 03VM).
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 variable {C ι : Type*} [Category* C] [Abelian C] {c : ComplexShape ι}
@@ -30,12 +31,13 @@ variable {C ι : Type*} [Category* C] [Abelian C] {c : ComplexShape ι}
   (hS₁ : S₁.ShortExact) (hS₂ : S₂.ShortExact)
 
 namespace HomologicalComplex.HomologySequence
+open scoped _root_.HomologicalComplex _root_.HomologicalComplex.HomologySequence
 
 include hS₁ in
 /-- If `X₂ → X₃` induces zero on `Hᵢ`, the connecting morphism `Hᵢ(X₃) ⟶ Hⱼ(X₁)` is a
 monomorphism. -/
 theorem mono_δ_of_homologyMap_g_eq_zero (i j : ι) (hij : c.Rel i j)
-    (h : homologyMap S₁.g i = 0) : Mono (hS₁.δ i j hij) :=
+    (h : _root_.HomologicalComplex.homologyMap S₁.g i = 0) : Mono (hS₁.δ i j hij) :=
   (hS₁.homology_exact₃ i j hij).mono_g h
 
 include hS₁ hS₂ in
@@ -43,28 +45,29 @@ include hS₁ hS₂ in
 `φ` induces an isomorphism on `Hⱼ(X₁)` and a monomorphism on `Hⱼ(X₂)`, then it induces an
 isomorphism on `Hᵢ(X₃)`. -/
 theorem isIso_homologyMap_τ₃_of_homologyMap_g_eq_zero (i j : ι) (hij : c.Rel i j)
-    (h₁ : homologyMap S₁.g i = 0) (h₂ : homologyMap S₂.g i = 0)
-    [IsIso (homologyMap φ.τ₁ j)] [Mono (homologyMap φ.τ₂ j)] :
-    IsIso (homologyMap φ.τ₃ i) := by
+    (h₁ : _root_.HomologicalComplex.homologyMap S₁.g i = 0) (h₂ : _root_.HomologicalComplex.homologyMap S₂.g i = 0)
+    [IsIso (_root_.HomologicalComplex.homologyMap φ.τ₁ j)] [Mono (_root_.HomologicalComplex.homologyMap φ.τ₂ j)] :
+    IsIso (_root_.HomologicalComplex.homologyMap φ.τ₃ i) := by
   have hm₁ := mono_δ_of_homologyMap_g_eq_zero hS₁ i j hij h₁
   have hm₂ := mono_δ_of_homologyMap_g_eq_zero hS₂ i j hij h₂
-  have hnat := δ_naturality φ hS₁ hS₂ i j hij
-  have : Mono (homologyMap φ.τ₃ i) := by
-    have : Mono (homologyMap φ.τ₃ i ≫ hS₂.δ i j hij) := by
+  have hnat := _root_.HomologicalComplex.HomologySequence.δ_naturality φ hS₁ hS₂ i j hij
+  have : Mono (_root_.HomologicalComplex.homologyMap φ.τ₃ i) := by
+    have : Mono (_root_.HomologicalComplex.homologyMap φ.τ₃ i ≫ hS₂.δ i j hij) := by
       rw [← hnat]
       exact mono_comp _ _
     exact mono_of_mono _ (hS₂.δ i j hij)
-  have hk : (hS₂.δ i j hij ≫ inv (homologyMap φ.τ₁ j)) ≫ homologyMap S₁.f j = 0 := by
-    rw [← cancel_mono (homologyMap φ.τ₂ j), Category.assoc, Category.assoc, zero_comp,
-      ← homologyMap_comp, ← φ.comm₁₂, homologyMap_comp, IsIso.inv_hom_id_assoc,
+  have hk : (hS₂.δ i j hij ≫ inv (_root_.HomologicalComplex.homologyMap φ.τ₁ j)) ≫ _root_.HomologicalComplex.homologyMap S₁.f j = 0 := by
+    rw [← cancel_mono (_root_.HomologicalComplex.homologyMap φ.τ₂ j), Category.assoc, Category.assoc, zero_comp,
+      ← _root_.HomologicalComplex.homologyMap_comp, ← φ.comm₁₂, _root_.HomologicalComplex.homologyMap_comp, IsIso.inv_hom_id_assoc,
       hS₂.δ_comp]
   let ψ := (hS₁.homology_exact₁ i j hij).lift _ hk
-  have hψ : ψ ≫ hS₁.δ i j hij = hS₂.δ i j hij ≫ inv (homologyMap φ.τ₁ j) :=
+  have hψ : ψ ≫ hS₁.δ i j hij = hS₂.δ i j hij ≫ inv (_root_.HomologicalComplex.homologyMap φ.τ₁ j) :=
     (hS₁.homology_exact₁ i j hij).lift_f _ hk
-  have hψ' : ψ ≫ homologyMap φ.τ₃ i = 𝟙 _ := by
+  have hψ' : ψ ≫ _root_.HomologicalComplex.homologyMap φ.τ₃ i = 𝟙 _ := by
     rw [← cancel_mono (hS₂.δ i j hij), Category.assoc, ← hnat, reassoc_of% hψ,
       IsIso.inv_hom_id, Category.comp_id, Category.id_comp]
-  have : IsSplitEpi (homologyMap φ.τ₃ i) := ⟨⟨ψ, hψ'⟩⟩
+  have : IsSplitEpi (_root_.HomologicalComplex.homologyMap φ.τ₃ i) := ⟨⟨ψ, hψ'⟩⟩
   exact isIso_of_mono_of_epi _
 
 end HomologicalComplex.HomologySequence
+end Stacks

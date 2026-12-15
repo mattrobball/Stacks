@@ -38,13 +38,14 @@ hold.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u v
 
 namespace Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 /-- A divided power envelope commutes with a flat extension modulo the divided
 power ideals, provided the target ideal is the extension of the source ideal
@@ -158,10 +159,10 @@ public theorem dividedPowerEnvelope_baseChange_of_flat_quotient
         apply hext
         exact hRing⟩).property
   let coeff :=
-    setIndexedDividedPowerPolynomialCoefficientDPMorphism
+    DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism
       B T
   let coeff' :=
-    setIndexedDividedPowerPolynomialCoefficientDPMorphism
+    DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism
       B' T
   let αDP := DividedPowers.DPMorphism.mk'
     (polynomialCoefficientChange_isDPMorphism (T := T) φ)
@@ -174,8 +175,8 @@ public theorem dividedPowerEnvelope_baseChange_of_flat_quotient
     rw [AlgHom.commutes, IsScalarTower.algebraMap_eq B B' P']
     rfl
   have hVarChange (t : T) :
-      αDP.toRingHom (dividedPowerPolynomialVariable B t) =
-        dividedPowerPolynomialVariable B' t := by
+      αDP.toRingHom (DividedPowers.dividedPowerPolynomialVariable B t) =
+        DividedPowers.dividedPowerPolynomialVariable B' t := by
     change DividedPowerAlgebra.map B'
       (Finsupp.mapRange.linearMap (α := T) (Algebra.linearMap B B'))
         (DividedPowerAlgebra.dp B 1 (Finsupp.single t 1)) = _
@@ -188,25 +189,25 @@ public theorem dividedPowerEnvelope_baseChange_of_flat_quotient
       D'.algebraMap.ideal_comp
         (Ideal.mem_map_of_mem _ (hmap (Ideal.mem_map_of_mem _ t.property)))⟩
   have hUnique :=
-    existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
+    DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
       B T D'.object (D'.structureMap.comp φ) k
   have hBaseMapProp :
       ((baseMap.comp ψ).comp coeff = D'.structureMap.comp φ) ∧
         (∀ t : T, (baseMap.comp ψ).toRingHom
-          (dividedPowerPolynomialVariable B t) = (k t : D'.object)) := by
+          (DividedPowers.dividedPowerPolynomialVariable B t) = (k t : D'.object)) := by
     constructor
     · change baseMap.comp (ψ.comp coeff) = _
       rw [ψData.property.1, hbaseMap]
     · intro t
       change baseMap.toRingHom (ψ.toRingHom
-        (dividedPowerPolynomialVariable B t)) = _
-      rw [show ψ.toRingHom (dividedPowerPolynomialVariable B t) = _ from ψData.property.2.1 t]
+        (DividedPowers.dividedPowerPolynomialVariable B t)) = _
+      rw [show ψ.toRingHom (DividedPowers.dividedPowerPolynomialVariable B t) = _ from ψData.property.2.1 t]
       have hb := congrArg (fun g => g.toRingHom (f t)) hbaseMap
       simpa [DividedPowers.DPMorphism.comp_toRingHom, halgMap D, halgMap D', k, a] using hb
   have hPolyProp :
       ((ψ'.comp αDP).comp coeff = D'.structureMap.comp φ) ∧
         (∀ t : T, (ψ'.comp αDP).toRingHom
-          (dividedPowerPolynomialVariable B t) = (k t : D'.object)) := by
+          (DividedPowers.dividedPowerPolynomialVariable B t) = (k t : D'.object)) := by
     constructor
     · change ψ'.comp (αDP.comp coeff) = _
       rw [hCoeffChange]
@@ -214,9 +215,9 @@ public theorem dividedPowerEnvelope_baseChange_of_flat_quotient
       rw [ψ'Data.property.1]
     · intro t
       change ψ'.toRingHom (αDP.toRingHom
-        (dividedPowerPolynomialVariable B t)) = _
+        (DividedPowers.dividedPowerPolynomialVariable B t)) = _
       rw [hVarChange]
-      rw [show ψ'.toRingHom (dividedPowerPolynomialVariable B' t) = _ from ψ'Data.property.2.1 t]
+      rw [show ψ'.toRingHom (DividedPowers.dividedPowerPolynomialVariable B' t) = _ from ψ'Data.property.2.1 t]
   have hcomp : baseMap.comp ψ = ψ'.comp αDP := by
     obtain ⟨g, hg, hUnique⟩ := hUnique
     have hbase := hUnique (baseMap.comp ψ) hBaseMapProp
@@ -235,3 +236,4 @@ public theorem dividedPowerEnvelope_baseChange_of_flat_quotient
   rw [hSourcePure, hTargetPure, map_mul, ← hcompApply, hψ'coeff]
   rfl
 end Crystalline
+end Stacks

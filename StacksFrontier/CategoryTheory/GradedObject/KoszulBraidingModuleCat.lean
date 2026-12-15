@@ -44,11 +44,14 @@ signed structure with `letI`.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open MonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory
 
 namespace GradedObject
+open scoped _root_.CategoryTheory.GradedObject
 
 variable (F : Type*) [Field F]
 
@@ -59,23 +62,23 @@ in degree `0`, and the commutativity constraint with signs, `v ⊗ w ↦ (-1)^{p
 @[stacks 0FFX "graded F-vector spaces are symmetric monoidal with the Koszul-signed commutativity \
 constraint, the one the tag says it will usually use", instance_reducible]
 noncomputable def koszulSymmetricCategoryModuleCat :
-    SymmetricCategory (GradedObject ℤ (ModuleCat F)) :=
+    CategoryTheory.SymmetricCategory (CategoryTheory.GradedObject ℤ (ModuleCat F)) :=
   koszulSymmetricCategory
 
 variable {F}
 
 /-- The commutativity constraint of `koszulSymmetricCategoryModuleCat` is `koszulBraiding`. -/
-theorem koszulSymmetricCategoryModuleCat_braiding (V W : GradedObject ℤ (ModuleCat F)) :
-    @BraidedCategory.braiding _ _ _ (koszulSymmetricCategoryModuleCat F).toBraidedCategory V W =
+theorem koszulSymmetricCategoryModuleCat_braiding (V W : CategoryTheory.GradedObject ℤ (ModuleCat F)) :
+    @CategoryTheory.BraidedCategory.braiding _ _ _ (koszulSymmetricCategoryModuleCat F).toBraidedCategory V W =
       Monoidal.koszulBraiding V W :=
   rfl
 
 /-- The elementwise formula for `Monoidal.koszulBraiding` on graded `F`-vector spaces. -/
-theorem koszulBraiding_hom_apply_tmul (V W : GradedObject ℤ (ModuleCat F)) (p q n : ℤ)
+theorem koszulBraiding_hom_apply_tmul (V W : CategoryTheory.GradedObject ℤ (ModuleCat F)) (p q n : ℤ)
     (h : p + q = n) (v : V p) (w : W q) :
     ((Monoidal.koszulBraiding V W).hom n).hom
-        ((Monoidal.ιTensorObj V W p q n h).hom (v ⊗ₜ[F] w)) =
-      ((p * q).negOnePow : ℤ) • (Monoidal.ιTensorObj W V q p n (by omega)).hom (w ⊗ₜ[F] v) := by
+        ((CategoryTheory.GradedObject.Monoidal.ιTensorObj V W p q n h).hom (v ⊗ₜ[F] w)) =
+      ((p * q).negOnePow : ℤ) • (CategoryTheory.GradedObject.Monoidal.ιTensorObj W V q p n (by omega)).hom (w ⊗ₜ[F] v) := by
   have := congrArg (fun φ => φ.hom (v ⊗ₜ[F] w)) (Monoidal.ι_koszulBraiding_hom V W p q n h)
   simp only [ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply, Units.smul_def,
     ModuleCat.hom_zsmul, LinearMap.smul_apply, ModuleCat.MonoidalCategory.braiding_hom_apply]
@@ -87,13 +90,14 @@ Koszul-signed symmetric monoidal category of graded `F`-vector spaces sends
 `v ⊗ w ∈ Vᵖ ⊗_F W^q` to `(-1)^{pq} w ⊗ v`. -/
 @[stacks 0FFX "the signed commutativity constraint is v ⊗ w ↦ (-1)^{pq} w ⊗ v on V^p ⊗ W^q"]
 theorem koszulSymmetricCategoryModuleCat_braiding_hom_apply_tmul
-    (V W : GradedObject ℤ (ModuleCat F)) (p q n : ℤ) (h : p + q = n) (v : V p) (w : W q) :
-    ((@BraidedCategory.braiding _ _ _ (koszulSymmetricCategoryModuleCat F).toBraidedCategory
-        V W).hom n).hom ((Monoidal.ιTensorObj V W p q n h).hom (v ⊗ₜ[F] w)) =
-      ((p * q).negOnePow : ℤ) • (Monoidal.ιTensorObj W V q p n (by omega)).hom (w ⊗ₜ[F] v) := by
+    (V W : CategoryTheory.GradedObject ℤ (ModuleCat F)) (p q n : ℤ) (h : p + q = n) (v : V p) (w : W q) :
+    ((@CategoryTheory.BraidedCategory.braiding _ _ _ (koszulSymmetricCategoryModuleCat F).toBraidedCategory
+        V W).hom n).hom ((CategoryTheory.GradedObject.Monoidal.ιTensorObj V W p q n h).hom (v ⊗ₜ[F] w)) =
+      ((p * q).negOnePow : ℤ) • (CategoryTheory.GradedObject.Monoidal.ιTensorObj W V q p n (by omega)).hom (w ⊗ₜ[F] v) := by
   rw [koszulSymmetricCategoryModuleCat_braiding]
   exact koszulBraiding_hom_apply_tmul V W p q n h v w
 
 end GradedObject
 
 end CategoryTheory
+end Stacks

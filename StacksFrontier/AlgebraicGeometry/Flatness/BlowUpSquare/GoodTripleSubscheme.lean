@@ -122,36 +122,38 @@ off from it rather than proved again.
 * [Stacks Project, Tag 0GSW](https://stacks.math.columbia.edu/tag/0GSW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory StrictlyPerfect Stacks.Decalage.DirectSumIdeal
+open _root_.CategoryTheory StrictlyPerfect Stacks.Decalage.DirectSumIdeal
 
 universe u d
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Affine opens and vanishing of an ideal sheaf -/
 
 /-- The inverse image of an affine open of `X` in the closed subscheme cut out by an ideal
 sheaf is affine: it is the range of the member of
 `AlgebraicGeometry.Scheme.IdealSheafData.subschemeCover` at that open. -/
-theorem Scheme.IdealSheafData.isAffineOpen_preimage_subschemeι {X : Scheme.{u}}
-    (I : X.IdealSheafData) (U : X.affineOpens) : IsAffineOpen (I.subschemeι ⁻¹ᵁ U.val) := by
+theorem Scheme.IdealSheafData.isAffineOpen_preimage_subschemeι {X : AlgebraicGeometry.Scheme.{u}}
+    (I : X.IdealSheafData) (U : X.affineOpens) : AlgebraicGeometry.IsAffineOpen (I.subschemeι ⁻¹ᵁ U.val) := by
   rw [← I.opensRange_subschemeCover_map U]
-  exact isAffineOpen_opensRange (H := I.subschemeCover.map_prop U) _
+  exact AlgebraicGeometry.isAffineOpen_opensRange (H := I.subschemeCover.map_prop U) _
 
 /-- A point of the closed subscheme cut out by an ideal sheaf maps into the support of that
 ideal sheaf. -/
-theorem Scheme.IdealSheafData.mem_supportSet_subschemeι {X : Scheme.{u}}
+theorem Scheme.IdealSheafData.mem_supportSet_subschemeι {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (z : I.subscheme) : I.subschemeι z ∈ I.supportSet := by
   have h1 : I.subschemeι z ∈ Set.range I.subschemeι := Set.mem_range_self z
   rw [I.range_subschemeι] at h1
-  exact Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mpr h1
+  exact AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mpr h1
 
 /-- **Vanishing of an ideal sheaf over an affine open may be checked on a basic-open cover of
 that open**: the ideal over a basic open is the localization of the ideal above it, so
 `Submodule.eq_bot_of_isLocalized₀_span` applies. -/
-theorem Scheme.IdealSheafData.ideal_eq_bot_of_forall_basicOpen_eq_bot {X : Scheme.{u}}
+theorem Scheme.IdealSheafData.ideal_eq_bot_of_forall_basicOpen_eq_bot {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (A : X.affineOpens) (s : Set Γ(X, A.val))
     (hs : Ideal.span s = ⊤)
     (h : ∀ g : s, I.ideal (X.affineBasicOpen (g : Γ(X, A.val))) = ⊥) : I.ideal A = ⊥ := by
@@ -170,7 +172,7 @@ theorem Scheme.IdealSheafData.ideal_eq_bot_of_forall_basicOpen_eq_bot {X : Schem
 
 /-- **Vanishing of an ideal sheaf is a local condition.** An ideal sheaf which vanishes over
 each member of a family of affine opens covering an affine open `A` vanishes over `A`. -/
-theorem Scheme.IdealSheafData.ideal_eq_bot_of_cover_eq_bot {X : Scheme.{u}}
+theorem Scheme.IdealSheafData.ideal_eq_bot_of_cover_eq_bot {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) {ι : Type*} (V : ι → X.affineOpens) (A : X.affineOpens)
     (hV : ∀ x : A.val, ∃ i : ι, x.val ∈ (V i).val) (h : ∀ i, I.ideal (V i) = ⊥) :
     I.ideal A = ⊥ := by
@@ -178,12 +180,12 @@ theorem Scheme.IdealSheafData.ideal_eq_bot_of_cover_eq_bot {X : Scheme.{u}}
       X.basicOpen r = X.basicOpen rV ∧ x.val ∈ X.basicOpen r := by
     intro x
     obtain ⟨i, hi⟩ := hV x
-    exact ⟨i, exists_basicOpen_le_affine_inter A.property (V i).property _ ⟨x.property, hi⟩⟩
+    exact ⟨i, AlgebraicGeometry.exists_basicOpen_le_affine_inter A.property (V i).property _ ⟨x.property, hi⟩⟩
   choose i r rV e hxr using hex
   have hspan : Ideal.span (Set.range r) = ⊤ := by
     rw [← A.property.self_le_iSup_basicOpen_iff]
     exact fun x hxA ↦ TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨_, _, rfl⟩, hxr ⟨x, hxA⟩⟩
-  refine I.ideal_eq_bot_of_forall_basicOpen_eq_bot A (Set.range r) hspan ?_
+  refine (ideal_eq_bot_of_forall_basicOpen_eq_bot I A (Set.range r) hspan) ?_
   rintro ⟨-, x, rfl⟩
   have heq : X.affineBasicOpen (U := A) (r x) = X.affineBasicOpen (U := V (i x)) (rV x) :=
     Subtype.ext (e x)
@@ -200,7 +202,7 @@ variable {S : ComplexAndDivisorSituation.{u, d}}
 
 /-- The affine open `D ∩ U` of the divisor cut out by an affine chart `(U, A, f, M^•)`. -/
 def divisorAffineOpen (C : AffineChart S) : S.D.subscheme.affineOpens :=
-  ⟨S.D.subschemeι ⁻¹ᵁ C.U.val, S.D.isAffineOpen_preimage_subschemeι C.U⟩
+  ⟨S.D.subschemeι ⁻¹ᵁ C.U.val, (Scheme.IdealSheafData.isAffineOpen_preimage_subschemeι S.D C.U)⟩
 
 /-- The coordinate ring of `D ∩ U` is `A ⧸ fA`: the sections of `𝒪_D` over the inverse image of
 `U` are `Γ(X, U)` modulo the ideal of `D` there, which the chart's equation generates. -/
@@ -301,7 +303,7 @@ theorem exists_good_chart_mem_preimage (S : ComplexAndDivisorSituation.{u, d})
     (hS : S.IsGoodTriple) (z : S.D.subscheme) :
     ∃ C : AffineChart S, (∀ i : ℤ, (C.determinantalIdeal i).IsPrincipal) ∧
       z ∈ S.D.subschemeι ⁻¹ᵁ C.U.val := by
-  obtain ⟨C, hmem, hI⟩ := hS _ (S.D.mem_supportSet_subschemeι z)
+  obtain ⟨C, hmem, hI⟩ := hS _ ((Scheme.IdealSheafData.mem_supportSet_subschemeι S.D z))
   exact ⟨C, hI, hmem⟩
 
 /-- Every point of `D ∩ W` lies in the affine open of a chart with principal determinantal
@@ -337,7 +339,7 @@ determinantal ideals, is of finite presentation over `D`: those obstruction idea
 generated, the good charts of a good triple cover `D`, and finite generation of an ideal sheaf
 is local. -/
 theorem locallyOfFinitePresentation_subschemeι_of_ideal_eq_obstructionIdeal :
-    LocallyOfFinitePresentation T.subschemeι := by
+    AlgebraicGeometry.LocallyOfFinitePresentation T.subschemeι := by
   refine (Stacks.Flatness.locallyOfFinitePresentation_subschemeι_iff T).mpr fun A ↦ ?_
   refine Stacks.IdealSheafFiniteType.fg_ideal_of_fg_cover T
     (fun C : {C : AffineChart S // ∀ i : ℤ, (C.determinantalIdeal i).IsPrincipal} ↦
@@ -356,14 +358,14 @@ sheaf is local. -/
 theorem ideal_eq_bot_of_le_preimage_locallyFreeLocus (V : S.D.subscheme.affineOpens)
     (hV : (V.val : S.D.subscheme.Opens) ≤ S.D.subschemeι ⁻¹ᵁ S.locallyFreeLocus) :
     T.ideal V = ⊥ := by
-  refine T.ideal_eq_bot_of_cover_eq_bot
+  refine (Scheme.IdealSheafData.ideal_eq_bot_of_cover_eq_bot T
     (fun C : {C : AffineChart S //
         (∀ i : ℤ, (C.determinantalIdeal i).IsPrincipal) ∧
           (C.U.val : S.X.Opens) ≤ S.locallyFreeLocus} ↦ C.val.divisorAffineOpen) V
-    (fun z ↦ ?_) fun C ↦ ?_
+    (fun z ↦ ?_)) fun C ↦ ?_
   · obtain ⟨C, hI, hxC, hCW⟩ :=
       S.exists_good_chart_le_locallyFreeLocus hS (S.D.subschemeι z.val)
-        (S.D.mem_supportSet_subschemeι z.val) (hV z.property)
+        ((Scheme.IdealSheafData.mem_supportSet_subschemeι S.D z.val)) (hV z.property)
     exact ⟨⟨C, hI, hCW⟩, hxC⟩
   · rw [hT C.val C.property.1]
     exact C.val.obstructionIdeal_eq_bot_of_le_locallyFreeLocus C.property.1 C.property.2
@@ -389,13 +391,13 @@ identifying it over a good chart with the chart-local décalage, for which the a
 of Tag 08DW is proved and the remaining ingredient is the chart-level form of Tag 0GTV's second \
 assertion recorded as AlgebraicGeometry.ComplexAndDivisorSituation.ChartDecalage"]
 theorem locallyOfFinitePresentation_and_comap_eq_bot_of_ideal_eq_obstructionIdeal :
-    LocallyOfFinitePresentation T.subschemeι ∧
+    AlgebraicGeometry.LocallyOfFinitePresentation T.subschemeι ∧
       T.comap (S.D.subschemeι ⁻¹ᵁ S.locallyFreeLocus).ι = ⊥ := by
   refine ⟨S.locallyOfFinitePresentation_subschemeι_of_ideal_eq_obstructionIdeal hS T hT,
-    Scheme.IdealSheafData.ext (funext fun V ↦ ?_)⟩
-  rw [Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion,
+    AlgebraicGeometry.Scheme.IdealSheafData.ext (funext fun V ↦ ?_)⟩
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion,
     S.ideal_eq_bot_of_le_preimage_locallyFreeLocus hS T hT _
-      (Scheme.Opens.ι_image_le _ V.val),
+      (AlgebraicGeometry.Scheme.Opens.ι_image_le _ V.val),
     ← RingHom.ker_eq_comap_bot]
   exact RingHom.ker_coe_equiv
     (((S.D.subschemeι ⁻¹ᵁ S.locallyFreeLocus).ι.appIso V.val).symm).commRingCatIsoToRingEquiv
@@ -407,3 +409,4 @@ end ComplexAndDivisorSituation
 end AlgebraicGeometry
 
 end
+end Stacks

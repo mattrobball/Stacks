@@ -15,9 +15,11 @@ homogeneous variable of degree `n + 1` for each element of `ind n`.
 * `DividedPowers.TateResolution.exists_gradedDividedPowerPolynomial_mvPolynomial`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w
 
@@ -59,3 +61,4 @@ public theorem exists_gradedDividedPowerPolynomial_mvPolynomial
 end DividedPowers.TateResolution
 
 end
+end Stacks

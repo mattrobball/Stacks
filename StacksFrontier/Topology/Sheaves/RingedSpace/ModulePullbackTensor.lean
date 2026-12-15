@@ -71,6 +71,7 @@ default to `0` and silently pin the whole file there.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Stacks.Sheafify.ModuleStalkTensor
 
 universe u
@@ -155,3 +156,4 @@ noncomputable def ringedSpacePullbackTensor (G : SheafOfModules.{u} (ringSheaf Y
 end RingedSpace
 
 end PullbackStalkTensor
+end Stacks

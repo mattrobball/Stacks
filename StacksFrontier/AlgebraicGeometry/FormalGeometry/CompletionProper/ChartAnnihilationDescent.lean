@@ -133,7 +133,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 /-! The zero morphism out of a sheaf of modules presented without
 `AlgebraicGeometry.Scheme.Modules` is supplied by this `local instance`, reactivated here rather
@@ -187,11 +187,11 @@ public theorem idealPowerMultiple_eq_bot_of_pullback {X Y : Scheme.{u}} [IsLocal
     (h : idealPowerMultiple (K.comap f) t ((Scheme.Modules.pullback f).obj M) = ⊥) :
     idealPowerMultiple K t M = ⊥ := by
   obtain ⟨m, hMcoh, hMann⟩ := hM
-  have : M.IsCoherent := hMcoh
+  have : (Root.SheafOfModules.IsCoherent M) := hMcoh
   have : M.IsQuasicoherent := isQuasicoherent_of_isCoherent M
   have hPqc : ((idealPowerMultiple K t M).toSheafOfModules : Y.Modules).IsQuasicoherent :=
     idealPowerMultiple_isQuasicoherent K t M
-  have hPcoh : ((idealPowerMultiple K t M).toSheafOfModules : Y.Modules).IsCoherent :=
+  have hPcoh : (Root.SheafOfModules.IsCoherent ((idealPowerMultiple K t M).toSheafOfModules : Y.Modules)) :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_of_mono_of_isQuasicoherent
       (idealPowerMultiple K t M).ι
   have hPann : idealPowerMultiple 𝒥 (m + 1)
@@ -268,8 +268,8 @@ public theorem isKernelCokernelAnnihilatedByPower_of_pullback_app {X Y : Scheme.
   have : PreservesColimits (Scheme.Modules.pullback f) :=
     (Scheme.Modules.pullbackPushforwardAdjunction f).leftAdjoint_preservesColimits
   refine ⟨t, ht, fun k => ?_⟩
-  have : (F.obj.obj (op k)).IsCoherent := F.property.1 k
-  have : (G.obj.obj (op k)).IsCoherent := G.property.1 k
+  have : (Root.SheafOfModules.IsCoherent (F.obj.obj (op k))) := F.property.1 k
+  have : (Root.SheafOfModules.IsCoherent (G.obj.obj (op k))) := G.property.1 k
   have : (F.obj.obj (op k)).IsQuasicoherent := isQuasicoherent_of_isCoherent _
   have : (G.obj.obj (op k)).IsQuasicoherent := isQuasicoherent_of_isCoherent _
   refine ⟨?_, ?_⟩
@@ -312,7 +312,7 @@ public theorem isKernelCokernelAnnihilatedByPower_of_pullback {X Y : Scheme.{u}}
 
 section Chart
 
-variable {Y : Scheme.{u}} [IsNoetherian Y] (B : Type u) [CommRing B] [IsNoetherianRing B]
+variable {Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] (B : Type u) [CommRing B] [IsNoetherianRing B]
   (I : Ideal B) (e : Y ≅ Spec (.of B)) {𝒥 : Y.IdealSheafData}
   (h : (adicIdealSheaf B I).comap e.hom = 𝒥)
 
@@ -364,7 +364,7 @@ end Chart
 
 section AffineOpen
 
-variable {X' X : Scheme.{u}} [IsNoetherian X'] [IsNoetherian X] (π : X' ⟶ X) [IsProper π]
+variable {X' X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsNoetherian X] (π : X' ⟶ X) [IsProper π]
   (J K : X.IdealSheafData) (G : CoherentAdicSystems J)
   (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
   (V : X.affineOpens) [IsNoetherianRing ↥Γ(X, V.val)]
@@ -453,7 +453,7 @@ comparison `ι`; that is not assembled here.
 No `stacks` attribute is attached: this is a reduction of a hypothesis, not a statement of the
 source. -/
 public theorem hasAffineLocalDirectImageSolution_of_adicCompletionChartAnnihilation
-    (h : ∀ {X' X : Scheme.{u}} [IsNoetherian X'] [IsNoetherian X] (π : X' ⟶ X) [IsProper π]
+    (h : ∀ {X' X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsNoetherian X] (π : X' ⟶ X) [IsProper π]
       (J K : X.IdealSheafData) (G : CoherentAdicSystems J)
       (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
       (β : (coherentAdicPullback π J).obj G ≅ (completionFunctor X' (J.comap π)).obj 𝓕),

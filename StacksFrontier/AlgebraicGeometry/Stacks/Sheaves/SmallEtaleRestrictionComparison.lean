@@ -40,13 +40,15 @@ at `G y`, and the comparison maps of Stacks 06W2 and 06W3 match under that ident
 * [Stacks Project, Tag 075D](https://stacks.math.columbia.edu/tag/075D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w v' w' t
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- Given an equivalence `P : D ⥤ E`, a functor `H : C ⥤ D` with `H ⋙ P = Q`, and an
 isomorphism `P.obj d ≅ Q.obj c`, the arrow `d ≅ H.obj c` it is the image of under `P`. -/
@@ -158,9 +160,9 @@ of categories fibred in groupoids: the restriction at `y` of the inverse image o
 restriction of `F` at `G y`. -/
 @[stacks 075D "part (3), the identification"]
 noncomputable def restrictToSmallEtaleInverseImageIso {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
-    {𝒴 : Type v'} [Category.{w'} 𝒴] (G : 𝒴 ⥤ 𝒳) (hGp : (G ⋙ p).IsFiberedInGroupoids)
-    (hG : (G ⋙ p).IsFibredOneMorphism p G) (y : 𝒴)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    {𝒴 : Type v'} [Category.{w'} 𝒴] (G : 𝒴 ⥤ 𝒳) (hGp : (CategoryTheory.Functor.IsFiberedInGroupoids (G ⋙ p)))
+    (hG : (CategoryTheory.Functor.IsFibredOneMorphism (G ⋙ p) p G)) (y : 𝒴)
     (F : Sheaf (associatedTopology B S hS p (etaleTopology B)) (Type t)) :
     letI : (G ⋙ p).IsFibered := hGp.isFibered
     letI : p.IsFibered := hp.isFibered
@@ -181,7 +183,7 @@ noncomputable def restrictToSmallEtaleInverseImageIso {𝒳 : Type v} [Category.
   let Q := Over.post (X := y) ((G ⋙ p) ⋙ Over.forget (B.obj hS))
   letI : P.IsEquivalence := isEquivalence_overPost B S hS p hp (G.obj y)
   letI : Q.IsEquivalence := isEquivalence_overPost B S hS (G ⋙ p) hGp y
-  let α : P.inv ≅ Q.inv ⋙ H := Functor.invIsoInvCompOfEq P H Q rfl
+  let α : P.inv ≅ Q.inv ⋙ H := CategoryTheory.Functor.invIsoInvCompOfEq P H Q rfl
   let β := (hG.inverseImageCompSheafToPresheafIso J (Type t)).app F
   let ι := smallEtaleInclusion B E h (p.obj (G.obj y)).left.obj
     (contains_base B E h S hS p (G.obj y))
@@ -275,8 +277,8 @@ the image of the cartesian lift at `y` compatible with the structure morphisms a
 canonical comparison of their bases. -/
 @[stacks 075D "part (3), the unique comparison arrow"]
 theorem existsUnique_inverseImageComparisonLift {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
-    {𝒴 : Type v'} [Category.{w'} 𝒴] (G : 𝒴 ⥤ 𝒳) (hGp : (G ⋙ p).IsFiberedInGroupoids) (y : 𝒴)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    {𝒴 : Type v'} [Category.{w'} 𝒴] (G : 𝒴 ⥤ 𝒳) (hGp : (CategoryTheory.Functor.IsFiberedInGroupoids (G ⋙ p))) (y : 𝒴)
     (W : SmallEtale E (p.obj (G.obj y)).left.obj (contains_base B E h S hS p (G.obj y))) :
     let P := Over.post (X := G.obj y) (p ⋙ Over.forget (B.obj hS))
     let Q := Over.post (X := y) ((G ⋙ p) ⋙ Over.forget (B.obj hS))
@@ -336,9 +338,9 @@ theorem existsUnique_inverseImageComparisonLift {𝒳 : Type v} [Category.{w} �
 unique comparison arrow of `AlgebraicGeometry.Stack.existsUnique_inverseImageComparisonLift`. -/
 @[stacks 075D "part (3), the component formula"]
 theorem restrictToSmallEtaleInverseImageIso_app {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
-    {𝒴 : Type v'} [Category.{w'} 𝒴] (G : 𝒴 ⥤ 𝒳) (hGp : (G ⋙ p).IsFiberedInGroupoids)
-    (hG : (G ⋙ p).IsFibredOneMorphism p G) (y : 𝒴)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    {𝒴 : Type v'} [Category.{w'} 𝒴] (G : 𝒴 ⥤ 𝒳) (hGp : (CategoryTheory.Functor.IsFiberedInGroupoids (G ⋙ p)))
+    (hG : (CategoryTheory.Functor.IsFibredOneMorphism (G ⋙ p) p G)) (y : 𝒴)
     (F : Sheaf (associatedTopology B S hS p (etaleTopology B)) (Type t))
     (W : SmallEtale E (p.obj (G.obj y)).left.obj (contains_base B E h S hS p (G.obj y))) :
     letI : (G ⋙ p).IsFibered := hGp.isFibered
@@ -371,15 +373,15 @@ theorem restrictToSmallEtaleInverseImageIso_app {𝒳 : Type v} [Category.{w} �
     (contains_base B E h S hS p (G.obj y))).obj W
   let a := P.inv.obj V
   let b := Q.inv.obj V
-  let α := Functor.invIsoInvCompOfEq P H Q hHPQ
+  let α := CategoryTheory.Functor.invIsoInvCompOfEq P H Q hHPQ
   let e := α.app V
   let : (H ⋙ P).IsEquivalence := by
     rw [hHPQ]
     infer_instance
   have hmap : P.map e.hom = (P.objObjPreimageIso V ≪≫ (Q.objObjPreimageIso V).symm).hom := by
-    dsimp [e, α, Functor.invIsoInvCompOfEq]
+    dsimp [e, α, CategoryTheory.Functor.invIsoInvCompOfEq]
     cases hHPQ
-    exact Functor.map_liftIsoAlongEquivalence_hom P H (H ⋙ P) rfl
+    exact CategoryTheory.Functor.map_liftIsoAlongEquivalence_hom P H (H ⋙ P) rfl
       (P.inv.obj V) ((H ⋙ P).inv.obj V)
       (P.objObjPreimageIso V ≪≫ ((H ⋙ P).objObjPreimageIso V).symm)
   have hEbase : (p.map e.hom.left).left ≫ (Q.objObjPreimageIso V).hom.left =
@@ -397,7 +399,7 @@ theorem restrictToSmallEtaleInverseImageIso_app {𝒳 : Type v} [Category.{w} �
   rw [hφ]
   simp only [restrictToSmallEtaleInverseImageIso, P, Q, H, α, e, V,
     restrictToSmallEtale, presheafPullback,
-    Functor.IsFibredOneMorphism.inverseImageCompSheafToPresheafIso,
+    CategoryTheory.Functor.IsFibredOneMorphism.inverseImageCompSheafToPresheafIso,
     Functor.sheafPushforwardContinuousCompSheafToPresheafIso]
   change F.obj.map ((Over.forget (G.obj y)).mapIso e).hom.op =
     F.obj.map (Over.Hom.left e.hom).op
@@ -407,9 +409,9 @@ theorem restrictToSmallEtaleInverseImageIso_app {𝒳 : Type v} [Category.{w} �
 isomorphism of sheaves. -/
 @[stacks 075D "part (3), on sheaves"]
 noncomputable def restrictToSmallEtaleSheafInverseImageIso {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
-    {𝒴 : Type v'} [Category.{w'} 𝒴] (G : 𝒴 ⥤ 𝒳) (hGp : (G ⋙ p).IsFiberedInGroupoids)
-    (hG : (G ⋙ p).IsFibredOneMorphism p G) (y : 𝒴)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    {𝒴 : Type v'} [Category.{w'} 𝒴] (G : 𝒴 ⥤ 𝒳) (hGp : (CategoryTheory.Functor.IsFiberedInGroupoids (G ⋙ p)))
+    (hG : (CategoryTheory.Functor.IsFibredOneMorphism (G ⋙ p) p G)) (y : 𝒴)
     (F : Sheaf (associatedTopology B S hS p (etaleTopology B)) (Type (max (u + 1) t))) :
     letI : (G ⋙ p).IsFibered := hGp.isFibered
     letI : p.IsFibered := hp.isFibered
@@ -464,7 +466,7 @@ private theorem comp_rewrite_of_squares {C : Type*} [Category C] {A B C₁ D E :
 /-- An arrow of a category fibred in groupoids is invertible once its base map, composed with an
 isomorphism, is an isomorphism. -/
 private theorem isIso_of_map_left_comp_eq {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) {X Y : 𝒳} (α : X ⟶ Y)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {X Y : 𝒳} (α : X ⟶ Y)
     {Z} (g : (p.obj Y).left ⟶ Z) (k : (p.obj X).left ⟶ Z) (hg : IsIso g) (hk : IsIso k)
     (h : (p.map α).left ≫ g = k) : IsIso α := by
   have : IsIso (p.map α) := by
@@ -479,9 +481,9 @@ private theorem isIso_of_map_left_comp_eq {𝒳 : Type v} [Category.{w} 𝒳]
 agree under the identifications `AlgebraicGeometry.Stack.restrictToSmallEtaleInverseImageIso`. -/
 @[stacks 075D "part (4), for the direct-image comparison of a presheaf of sets"]
 theorem restrictionPushforwardComparison_comp_inverseImageIso {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
-    {𝒴 : Type v'} [Category.{w'} 𝒴] (G : 𝒴 ⥤ 𝒳) (hGp : (G ⋙ p).IsFiberedInGroupoids)
-    (hG : (G ⋙ p).IsFibredOneMorphism p G) {y' y : 𝒴} (ψ : y' ⟶ y)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    {𝒴 : Type v'} [Category.{w'} 𝒴] (G : 𝒴 ⥤ 𝒳) (hGp : (CategoryTheory.Functor.IsFiberedInGroupoids (G ⋙ p)))
+    (hG : (CategoryTheory.Functor.IsFibredOneMorphism (G ⋙ p) p G)) {y' y : 𝒴} (ψ : y' ⟶ y)
     (F : Sheaf (associatedTopology B S hS p (etaleTopology B)) (Type t)) :
     letI : (G ⋙ p).IsFibered := hGp.isFibered
     letI : p.IsFibered := hp.isFibered
@@ -757,9 +759,9 @@ agree under the identifications
 `AlgebraicGeometry.Stack.restrictToSmallEtaleSheafInverseImageIso`. -/
 @[stacks 075D "part (4)"]
 theorem restrictionInverseImageComparison_comp_inverseImageIso {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
-    {𝒴 : Type v'} [Category.{w'} 𝒴] (G : 𝒴 ⥤ 𝒳) (hGp : (G ⋙ p).IsFiberedInGroupoids)
-    (hG : (G ⋙ p).IsFibredOneMorphism p G) {y' y : 𝒴} (ψ : y' ⟶ y)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    {𝒴 : Type v'} [Category.{w'} 𝒴] (G : 𝒴 ⥤ 𝒳) (hGp : (CategoryTheory.Functor.IsFiberedInGroupoids (G ⋙ p)))
+    (hG : (CategoryTheory.Functor.IsFibredOneMorphism (G ⋙ p) p G)) {y' y : 𝒴} (ψ : y' ⟶ y)
     (F : Sheaf (associatedTopology B S hS p (etaleTopology B)) (Type (max (u + 1) t))) :
     letI : (G ⋙ p).IsFibered := hGp.isFibered
     letI : p.IsFibered := hp.isFibered
@@ -849,3 +851,4 @@ theorem restrictionInverseImageComparison_comp_inverseImageIso {𝒳 : Type v} [
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -44,9 +44,10 @@ morphism of sheaves of rings lying over `φ`.
 * [Stacks Project, Tag 0EMC](https://stacks.math.columbia.edu/tag/0EMC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ w
 
@@ -213,3 +214,4 @@ end Sheafified
 end AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf
 
 end
+end Stacks

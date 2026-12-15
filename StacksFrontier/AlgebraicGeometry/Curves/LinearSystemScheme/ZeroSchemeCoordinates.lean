@@ -33,7 +33,7 @@ variable {X Y Y' T T' : Scheme.{u}}
 theorem zeroScheme_unit_smul (L : X.Modules)
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] (s : Γ(L, ⊤))
     {r : Γ(X, ⊤)} (hr : IsUnit r) :
-    zeroScheme X L (r • s) = zeroScheme X L s := by
+    AlgebraicGeometry.zeroScheme X L (r • s) = AlgebraicGeometry.zeroScheme X L s := by
   refine congrArg Scheme.IdealSheafData.ofIdeals (funext fun U => congrArg Ideal.span ?_)
   have hrU : IsUnit (X.presheaf.map (homOfLE (le_top (a := U.val))).op r) :=
     hr.map (X.presheaf.map (homOfLE (le_top (a := U.val))).op).hom
@@ -55,11 +55,11 @@ variable (L : X.Modules) [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf
 coordinate section.** -/
 theorem comap_zeroScheme_coordSection (h : Y' ⟶ Y) (p : Y ⟶ X) (q : Y ⟶ T)
     (c : Fin n → Γ(T, ⊤)) :
-    (zeroScheme Y ((Scheme.Modules.pullback p).obj L) (coordSection p q L w c)).comap h =
-      zeroScheme Y' ((Scheme.Modules.pullback (h ≫ p)).obj L)
+    (AlgebraicGeometry.zeroScheme Y ((Scheme.Modules.pullback p).obj L) (coordSection p q L w c)).comap h =
+      AlgebraicGeometry.zeroScheme Y' ((Scheme.Modules.pullback (h ≫ p)).obj L)
         (coordSection (h ≫ p) (h ≫ q) L w c) := by
   rw [← Stacks.Divisors.zeroScheme_pullback]
-  exact zeroScheme_eq_of_iso ((Scheme.Modules.pullbackComp h p).app L)
+  exact AlgebraicGeometry.zeroScheme_eq_of_iso ((Scheme.Modules.pullbackComp h p).app L)
     (coordSection_pullback h p q L w c)
 
 omit [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] in

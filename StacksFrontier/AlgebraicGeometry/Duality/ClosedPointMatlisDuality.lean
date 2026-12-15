@@ -98,9 +98,10 @@ the one the local duality is stated at, so it is avoided here.
 * [Stacks Project, Tag 08Y2](https://stacks.math.columbia.edu/tag/08Y2)
 * [Stacks Project, Tag 0E1W](https://stacks.math.columbia.edu/tag/0E1W)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules (ringedSite)
 open Stacks.Cohomology.DerivedInternalHomStalk (stalkRing derivedStalk stalkDerivedHom)
 open Stacks.DerivedTensor.RingedSite (unitObject)
@@ -166,12 +167,13 @@ theorem exists_ringKrullDim_eq_and_nonempty_derivedHom_single_self_iso_matlisDua
 end Dualizing
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The local ring at a point, in the spelling the stalk functor produces -/
 
 /-- The stalk of the structure sheaf of a scheme, in the `RingCat` spelling, is a local ring:
 it is isomorphic to `𝒪_{X,x}` by `AlgebraicGeometry.ringCatStalkRingEquiv`. -/
-local instance isLocalRing_stalkRing (X : Scheme.{u}) (x : X) :
+local instance isLocalRing_stalkRing (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     IsLocalRing (stalkRing X.toRingedSpace x) :=
   (ringCatStalkRingEquiv (X := X) x).symm.isLocalRing
 
@@ -187,11 +189,11 @@ representatives: `qE` for the first variable, and
 `CategoryTheory.DerivedCategory.singleFunctorIsoCompQ` for the structure sheaf in degree
 zero. -/
 theorem nonempty_derivedStalk_derivedSheafHom_unit_iso_of_nearModel
-    (X : Scheme.{u}) (x : X) (V : Opens X) (hxV : x ∈ V) (F : X.Modules)
+    (X : AlgebraicGeometry.Scheme.{u}) (x : X) (V : Opens X) (hxV : x ∈ V) (F : X.Modules)
     (E : CochainComplex (Stacks.SheafOfModules.StructureSheafModules X.sheaf) ℤ)
     (hE : {i : ℤ | ¬ IsZero (E.X i)}.Finite)
     (hterm : ∀ i : ℤ, ∃ r : ℕ, Nonempty (Retract ((E.X i).over V)
-      (_root_.SheafOfModules.free (R := (_root_.structureSheaf X.sheaf).over V)
+      (_root_.SheafOfModules.free (R := (structureSheaf X.sheaf).over V)
         (ULift.{u} (Fin r)))))
     (qE : DerivedCategory.Q.obj E ≅ (DerivedCategory.singleFunctor X.Modules 0).obj F) :
     Nonempty
@@ -237,8 +239,8 @@ which `Stacks.Cohomology.ExtensionByZeroStrictModel.exists_boundedStrictModel_ne
 produces, bounded and strictly perfect on one neighbourhood of `x` — composed with the local
 Matlis duality over the regular local ring `𝒪_{X,x}`. -/
 theorem exists_ringKrullDim_eq_and_nonempty_derivedSheafHom_unit_iso
-    (X : Scheme.{u}) (hX : IsRegular X) (x : X) (hx : IsClosed ({x} : Set X))
-    (F F' : X.Modules) [F.IsCoherent]
+    (X : AlgebraicGeometry.Scheme.{u}) (hX : IsRegular X) (x : X) (hx : IsClosed ({x} : Set X))
+    (F F' : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hFsupp : SheafOfModules.supp (R := X.ringCatSheaf) F ⊆ {x})
     (hF'supp : SheafOfModules.supp (R := X.ringCatSheaf) F' ⊆ {x})
     (hN : IsFiniteLength (stalkRing X.toRingedSpace x) (SheafOfModules.stalkObjStalkRing x F))
@@ -297,7 +299,7 @@ theorem exists_ringKrullDim_eq_and_nonempty_derivedSheafHom_unit_iso
           X.sheaf x hx F (hz F hFsupp) _
     · exact cohomologySupportedOn_shift _ _ (-(d : ℤ)) _
         (Stacks.Cohomology.RestrictionSupport.cohomologySupportedOn_singleFunctor_obj
-          (_root_.structureSheaf X.sheaf) ({x} : Set X) 0 F' (hz F' hF'supp))
+          (structureSheaf X.sheaf) ({x} : Set X) 0 F' (hz F' hF'supp))
 
 /-! ### Stacks 0G02 -/
 
@@ -322,10 +324,10 @@ proof reduces this -- for A a regular local ring of dimension d, Hom_{D(A)}(N, K
 N'[-d]) functorially in K -- is registered separately, on \
 Dualizing.exists_addEquiv_hom_homology_derivedTensor_matlisDual"]
 theorem exists_ringKrullDim_eq_and_homAddEquiv_homologyDerivedTensor
-    (k : Type u) [Field k] (X : Scheme.{u}) (sX : X ⟶ Spec (CommRingCat.of k))
-    [LocallyOfFiniteType sX] [QuasiCompact sX] (hX : IsRegular X)
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (sX : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType sX] [AlgebraicGeometry.QuasiCompact sX] (hX : IsRegular X)
     (x : X) (hx : IsClosed ({x} : Set X))
-    (F F' : X.Modules) [F.IsCoherent] [F'.IsCoherent]
+    (F F' : X.Modules) [(Root.SheafOfModules.IsCoherent F)] [(Root.SheafOfModules.IsCoherent F')]
     (hFsupp : SheafOfModules.supp (R := X.ringCatSheaf) F ⊆ {x})
     (hF'supp : SheafOfModules.supp (R := X.ringCatSheaf) F' ⊆ {x})
     (hdual : Dualizing.IsMatlisDualPair (stalkRing X.toRingedSpace x)
@@ -349,7 +351,7 @@ theorem exists_ringKrullDim_eq_and_homAddEquiv_homologyDerivedTensor
                     (ringedSite X.sheaf)).map g).app
                   (((DerivedCategory.singleFunctor X.Modules 0).obj F')⟦-(d : ℤ)⟧)))
               (e M a) := by
-  let : IsLocallyNoetherian X := (((isRegular_tfae X).out 1 2 rfl rfl).mp hX).1
+  let : AlgebraicGeometry.IsLocallyNoetherian X := (((isRegular_tfae X).out 1 2 rfl rfl).mp hX).1
   have hN : IsFiniteLength (stalkRing X.toRingedSpace x)
       (SheafOfModules.stalkObjStalkRing x F) :=
     Stacks.Chow.isFiniteLength_stalkRing_of_supp_subset_singleton x F hFsupp
@@ -372,3 +374,4 @@ theorem exists_ringKrullDim_eq_and_homAddEquiv_homologyDerivedTensor
 end AlgebraicGeometry
 
 end
+end Stacks

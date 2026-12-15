@@ -19,7 +19,7 @@ universe u
 
 section TowerFamily
 
-open IsDiscreteValuationRing
+open _root_.IsDiscreteValuationRing
 
 /-- **The family analogue of Tag 09F8's factor induction: a solved bottom family, re-entered.**
 
@@ -53,7 +53,7 @@ theorem familyTowerSolvable_of_forall_factorFamily (p : ℕ) [Fact p.Prime]
     [∀ i, IsScalarTower (S i) (C i) (M i)] [∀ i, IsScalarTower (S i) (N i) (M i)]
     [∀ i, IsScalarTower A (C i) (M i)] [∀ i, IsScalarTower A K (M i)]
     [∀ i, IsScalarTower K (N i) (M i)]
-    [∀ i, IsExtension A (S i)] [∀ i, IsExtension (S i) (C i)] [∀ i, IsExtension A (C i)]
+    [∀ i, IsDiscreteValuationRing.IsExtension A (S i)] [∀ i, IsDiscreteValuationRing.IsExtension (S i) (C i)] [∀ i, IsDiscreteValuationRing.IsExtension A (C i)]
     [∀ i, IsFractionRing (S i) (N i)] [∀ i, IsFractionRing (C i) (M i)]
     [CharP (IsLocalRing.ResidueField A) p] [∀ i, ExpChar (IsLocalRing.ResidueField (S i)) p]
     [PerfectField (IsLocalRing.ResidueField A)]
@@ -65,16 +65,16 @@ theorem familyTowerSolvable_of_forall_factorFamily (p : ℕ) [Fact p.Prime]
     (hb₂ : ∀ i, Module.finrank (N i) (M i) ≤ n₂)
     (K₁ : Type u) [Field K₁] [Algebra K K₁] [Algebra A K₁] [IsScalarTower A K K₁]
     [Module.Finite K K₁]
-    (D₁ : ∀ i, IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A (S i) K (N i) K₁)
+    (D₁ : ∀ i, IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A (S i) K (N i) K₁)
     (hD₁ : ∀ i, (D₁ i).IsWeakSolution) :
     ∃ (K₂ : Type u) (_ : Field K₂) (_ : Algebra K K₂) (_ : Algebra A K₂)
       (_ : IsScalarTower A K K₂) (_ : Module.Finite K K₂),
-      ∀ i, ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A (C i) K (M i) K₂,
+      ∀ i, ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A (C i) K (M i) K₂,
         D.IsWeakSolution := by
   classical
   -- (4) the top-layer packages over the same `K₁`, and the two factor families per member
-  let D' : ∀ i, IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A (C i) K (M i) K₁ :=
-    fun i => canonicalBaseChange A (C i) K (M i) K₁
+  let D' : ∀ i, IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A (C i) K (M i) K₁ :=
+    fun i => IsDiscreteValuationRing.canonicalBaseChange A (C i) K (M i) K₁
   have hfacH := fun i =>
     exists_finiteFieldFactors_of_package A (S i) K (N i) K₁ (D₁ i)
   choose nH H hH hNH hKH hSH hAH hSNH hASH hAKH hfinH hnH eH heH using hfacH
@@ -120,15 +120,15 @@ theorem familyTowerSolvable_of_forall_factorFamily (p : ℕ) [Fact p.Prime]
   let : ∀ i, Algebra K (D' i).L₁ := fun i => (D' i).algebraKL₁
   let : ∀ i, Algebra (M i) (D' i).L₁ := fun i => (D' i).algebraLL₁
   let : ∀ i, Algebra K₁ (D' i).L₁ := fun i => (D' i).algebraK₁L₁
-  let eH' := fun i => reducedTensorFactorsEquiv K (N i) K₁ (D₁ i).L₁ (H i)
+  let eH' := fun i => IsDiscreteValuationRing.reducedTensorFactorsEquiv K (N i) K₁ (D₁ i).L₁ (H i)
     (D₁ i).eL₁ (eH i) (D₁ i).eL₁_right (heH i)
-  let eF' := fun i => reducedTensorFactorsEquiv K (M i) K₁ (D' i).L₁ (F i)
+  let eF' := fun i => IsDiscreteValuationRing.reducedTensorFactorsEquiv K (M i) K₁ (D' i).L₁ (F i)
     (D' i).eL₁ (eF i) (D' i).eL₁_right (heF i)
   -- (6) the upper layer `M i / N i`, and the projections onto its factors
   let φ : ∀ i k, (M i ⊗[K] K₁) →ₐ[K₁] F i k := fun i k =>
     ((Pi.evalAlgHom K₁ (F i) k).comp (eF' i).toAlgHom).comp (Ideal.Quotient.mkₐ K₁ _)
   have hφleft : ∀ i k (x : M i), φ i k (x ⊗ₜ[K] (1 : K₁)) = algebraMap (M i) (F i k) x :=
-    fun i k x => reducedTensorFactorsEquiv_left K (M i) K₁ (D' i).L₁ (F i) (D' i).eL₁ (eF i)
+    fun i k x => IsDiscreteValuationRing.reducedTensorFactorsEquiv_left K (M i) K₁ (D' i).L₁ (F i) (D' i).eL₁ (eF i)
       (D' i).eL₁_right (heF i) (D' i).eL₁_left x k
   have hφright : ∀ i k (x : K₁), φ i k ((1 : M i) ⊗ₜ[K] x) = algebraMap K₁ (F i k) x :=
     fun i k x => (φ i k).commutes x
@@ -187,8 +187,8 @@ theorem familyTowerSolvable_of_forall_factorFamily (p : ℕ) [Fact p.Prime]
             ← IsScalarTower.algebraMap_apply (S i) (C i) (F i k)]
   -- (7) each top factor sits over one bottom factor, normally and with the degree bound
   have hfac := fun i k =>
-    exists_fieldFactor_normal_and_finrank_le K (N i) (M i) K₁ (F i k) (H i) (eH' i)
-      (fun l x => reducedTensorFactorsEquiv_left K (N i) K₁ (D₁ i).L₁ (H i) (D₁ i).eL₁ (eH i)
+    IsDiscreteValuationRing.exists_fieldFactor_normal_and_finrank_le K (N i) (M i) K₁ (F i k) (H i) (eH' i)
+      (fun l x => IsDiscreteValuationRing.reducedTensorFactorsEquiv_left K (N i) K₁ (D₁ i).L₁ (H i) (D₁ i).eL₁ (eH i)
         (D₁ i).eL₁_right (heH i) (D₁ i).eL₁_left x l) (φ i k) (hφ i k) (hφsurj i k)
   choose jj gg hNHF hfinHF hnormHF hboundHF using hfac
   let : ∀ i k, Algebra (H i (jj i k)) (F i k) := fun i k => (gg i k).toRingHom.toAlgebra
@@ -199,7 +199,7 @@ theorem familyTowerSolvable_of_forall_factorFamily (p : ℕ) [Fact p.Prime]
     IsScalarTower.of_algHom (gg i k)
   -- (8) the re-entry: the base `R = integralClosure A K₁` and the two rings at each factor
   let R := integralClosure A K₁
-  obtain ⟨hRdvr, hRext, hRfin, hRc, hRf⟩ := integralClosure_isCompleteDVR A K K₁
+  obtain ⟨hRdvr, hRext, hRfin, hRc, hRf⟩ := IsDiscreteValuationRing.integralClosure_isCompleteDVR A K K₁
   let := hRdvr
   let := hRext
   let := hRfin
@@ -208,19 +208,19 @@ theorem familyTowerSolvable_of_forall_factorFamily (p : ℕ) [Fact p.Prime]
   have hAintR : Algebra.IsIntegral A R :=
     (Subalgebra.isIntegral_iff _).mpr fun _ hx => hx
   have : PerfectField (IsLocalRing.ResidueField R) :=
-    perfectField_residueField_of_finite A R
+    IsDiscreteValuationRing.perfectField_residueField_of_finite A R
   have hcharR : CharP (IsLocalRing.ResidueField R) p :=
     charP_of_injective_algebraMap
       (algebraMap (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField R)).injective p
   have hSSdata := fun i k =>
-    integralClosure_isCompleteDVR (S i) (N i) (H i (jj i k))
+    IsDiscreteValuationRing.integralClosure_isCompleteDVR (S i) (N i) (H i (jj i k))
   choose hSSdvr hSSext hSSfin hSSc hSSf using hSSdata
   let := hSSdvr
   let := hSSext
   let := hSSfin
   let := hSSc
   let := hSSf
-  have hTTdata := fun i k => integralClosure_isCompleteDVR (C i) (M i) (F i k)
+  have hTTdata := fun i k => IsDiscreteValuationRing.integralClosure_isCompleteDVR (C i) (M i) (F i k)
   choose hTTdvr hTText hTTfin hTTc hTTf using hTTdata
   let := hTTdvr
   let := hTText
@@ -238,15 +238,15 @@ theorem familyTowerSolvable_of_forall_factorFamily (p : ℕ) [Fact p.Prime]
   -- the three integral-closure maps of the re-entered square
   let : ∀ i k, Algebra R
       (integralClosure (S i) (H i (jj i k))) := fun i k =>
-    (mapIntegralClosureOfTower A (S i) K₁
+    (IsDiscreteValuationRing.mapIntegralClosureOfTower A (S i) K₁
       (H i (jj i k))).toRingHom.toAlgebra
   let : ∀ i k, Algebra R (integralClosure (C i) (F i k)) := fun i k =>
-    (mapIntegralClosureOfTower A (C i) K₁ (F i k)).toRingHom.toAlgebra
+    (IsDiscreteValuationRing.mapIntegralClosureOfTower A (C i) K₁ (F i k)).toRingHom.toAlgebra
   let : ∀ i k, Algebra (integralClosure (S i) (H i (jj i k)))
       (integralClosure (C i) (F i k)) := fun i k => by
     have := htSHF i k
     have := htSCF i k
-    exact (@mapIntegralClosureOfTower (S i) (C i) (H i (jj i k))
+    exact (@IsDiscreteValuationRing.mapIntegralClosureOfTower (S i) (C i) (H i (jj i k))
       (F i k) _ _ _ _ _ _ _ _ _ (htSCF i k) (htSHF i k)).toRingHom.toAlgebra
   let : ∀ i k, Algebra R (H i (jj i k)) := fun i k =>
     ((algebraMap K₁ (H i (jj i k))).comp (algebraMap R K₁)).toAlgebra
@@ -296,16 +296,16 @@ theorem familyTowerSolvable_of_forall_factorFamily (p : ℕ) [Fact p.Prime]
   have : ∀ i k, IsScalarTower A R
       (integralClosure (S i) (H i (jj i k))) := fun i k =>
     IsScalarTower.of_algebraMap_eq fun a =>
-      ((mapIntegralClosureOfTower A (S i) K₁ (H i (jj i k))).commutes a).symm
-  have : ∀ i k, IsExtension R (integralClosure (S i) (H i (jj i k))) :=
-    fun i k => (integralClosure_factor_isExtension A (S i) K (N i) K₁
+      ((IsDiscreteValuationRing.mapIntegralClosureOfTower A (S i) K₁ (H i (jj i k))).commutes a).symm
+  have : ∀ i k, IsDiscreteValuationRing.IsExtension R (integralClosure (S i) (H i (jj i k))) :=
+    fun i k => (IsDiscreteValuationRing.integralClosure_factor_isExtension A (S i) K (N i) K₁
       (H i (jj i k))).choose_spec.choose_spec.1
-  have : ∀ i k, IsExtension R (integralClosure (C i) (F i k)) :=
-    fun i k => (integralClosure_factor_isExtension A (C i) K (M i) K₁
+  have : ∀ i k, IsDiscreteValuationRing.IsExtension R (integralClosure (C i) (F i k)) :=
+    fun i k => (IsDiscreteValuationRing.integralClosure_factor_isExtension A (C i) K (M i) K₁
       (F i k)).choose_spec.choose_spec.1
-  have : ∀ i k, IsExtension (integralClosure (S i) (H i (jj i k)))
+  have : ∀ i k, IsDiscreteValuationRing.IsExtension (integralClosure (S i) (H i (jj i k)))
       (integralClosure (C i) (F i k)) := fun i k =>
-    (integralClosure_factor_isExtension (S i) (C i) (N i) (M i) (H i (jj i k))
+    (IsDiscreteValuationRing.integralClosure_factor_isExtension (S i) (C i) (N i) (M i) (H i (jj i k))
       (F i k)).choose_spec.choose_spec.1
   have hexpR : ExpChar (IsLocalRing.ResidueField R) p := ExpChar.prime Fact.out
   have : ∀ i k, ExpChar (IsLocalRing.ResidueField (integralClosure (S i) (H i (jj i k)))) p := fun
@@ -317,10 +317,10 @@ theorem familyTowerSolvable_of_forall_factorFamily (p : ℕ) [Fact p.Prime]
     fun i k => by
       rw [IsScalarTower.algebraMap_eq A (S i) (integralClosure (S i) (H i (jj i k)))]
       infer_instance
-  have hweakRe : ∀ i k, IsWeaklyUnramified R
+  have hweakRe : ∀ i k, IsDiscreteValuationRing.IsWeaklyUnramified R
       (integralClosure (S i) (H i (jj i k))) := fun i k =>
-    (isWeaklyUnramified_iff_ramificationIdx_eq_one _ _).mpr
-      (isWeakSolution_factor A (S i) K (N i) K₁ (D₁ i) (H i) (eH i) (heH i) (hD₁ i) (jj i k)
+    (IsDiscreteValuationRing.isWeaklyUnramified_iff_ramificationIdx_eq_one _ _).mpr
+      (IsDiscreteValuationRing.isWeakSolution_factor A (S i) K (N i) K₁ (D₁ i) (H i) (eH i) (heH i) (hD₁ i) (jj i k)
         (IsLocalRing.maximalIdeal (integralClosure (S i) (H i (jj i k))))
         (IsLocalRing.maximalIdeal.isMaximal _))
   have heppRe : ∀ i k, EppCondition R
@@ -355,7 +355,7 @@ theorem familyTowerSolvable_of_forall_factorFamily (p : ℕ) [Fact p.Prime]
       ← IsScalarTower.algebraMap_apply A K₁ K₂]
   refine ⟨K₂, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, ?_⟩
   intro i
-  refine ⟨canonicalBaseChange A (C i) K (M i) K₂, ?_⟩
+  refine ⟨IsDiscreteValuationRing.canonicalBaseChange A (C i) K (M i) K₂, ?_⟩
   have hB : ∀ (k : Fin (mF i)) (b : C i),
       algebraMap (M i) (F i k) (algebraMap (C i) (M i) b) =
         algebraMap (integralClosure (C i) (F i k)) (F i k)
@@ -370,10 +370,10 @@ theorem familyTowerSolvable_of_forall_factorFamily (p : ℕ) [Fact p.Prime]
       algebraMap K₁ (F i k) (algebraMap A K₁ a)
     rw [← IsScalarTower.algebraMap_apply A (C i) (F i k),
       ← IsScalarTower.algebraMap_apply A K₁ (F i k)]
-  exact isWeakSolution_of_iterated_packages A (C i) K (M i) K₁ K₂ R
-    (canonicalBaseChange A (C i) K (M i) K₂) (F i) (fun k => integralClosure (C i) (F i k))
+  exact IsDiscreteValuationRing.isWeakSolution_of_iterated_packages A (C i) K (M i) K₁ K₂ R
+    (IsDiscreteValuationRing.canonicalBaseChange A (C i) K (M i) K₂) (F i) (fun k => integralClosure (C i) (F i k))
     hA hB hsq (fun k => D₂ ⟨i, k⟩) (fun k => hD₂ ⟨i, k⟩) (eF' i)
-    (fun k x => reducedTensorFactorsEquiv_left K (M i) K₁ (D' i).L₁ (F i) (D' i).eL₁ (eF i)
+    (fun k x => IsDiscreteValuationRing.reducedTensorFactorsEquiv_left K (M i) K₁ (D' i).L₁ (F i) (D' i).eL₁ (eF i)
       (D' i).eL₁_right (heF i) (D' i).eL₁_left x k)
 
 /-- **`FamilyTowerSolvable` with the degree bound weakened to a three-way alternative.**
@@ -410,22 +410,22 @@ abbrev FamilyTowerSolvableAux (p : ℕ) [Fact p.Prime] (n : ℕ) : Prop :=
     [∀ i, IsScalarTower (B i) (C i) (M i)] [∀ i, IsScalarTower (B i) (L i) (M i)]
     [∀ i, IsScalarTower A (C i) (M i)] [∀ i, IsScalarTower A K (M i)]
     [∀ i, IsScalarTower K (L i) (M i)]
-    [∀ i, IsExtension A (B i)] [∀ i, IsExtension (B i) (C i)] [∀ i, IsExtension A (C i)]
+    [∀ i, IsDiscreteValuationRing.IsExtension A (B i)] [∀ i, IsDiscreteValuationRing.IsExtension (B i) (C i)] [∀ i, IsDiscreteValuationRing.IsExtension A (C i)]
     [∀ i, IsFractionRing (B i) (L i)] [∀ i, IsFractionRing (C i) (M i)]
     [CharP (IsLocalRing.ResidueField A) p] [∀ i, ExpChar (IsLocalRing.ResidueField (B i)) p]
     [PerfectField (IsLocalRing.ResidueField A)]
     [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
     [∀ i, IsAdicComplete (IsLocalRing.maximalIdeal (B i)) (B i)]
-    (_hweak : ∀ i, IsWeaklyUnramified A (B i))
+    (_hweak : ∀ i, IsDiscreteValuationRing.IsWeaklyUnramified A (B i))
     [∀ i, Module.Finite (L i) (M i)] [∀ i, Normal (L i) (M i)]
     (_hepp : ∀ i, EppCondition A (B i) p)
-    (_halt : ∀ i, IsWeaklyUnramified A (C i) ∨
+    (_halt : ∀ i, IsDiscreteValuationRing.IsWeaklyUnramified A (C i) ∨
       (IsPurelyInseparable (L i) (M i) ∧ Module.finrank (L i) (M i) = p ∨
         IsGalois (L i) (M i) ∧ (Module.finrank (L i) (M i)).Prime) ∨
       Module.finrank (L i) (M i) ≤ n),
     ∃ (K₂ : Type u) (_ : Field K₂) (_ : Algebra K K₂) (_ : Algebra A K₂)
       (_ : IsScalarTower A K K₂) (_ : Module.Finite K K₂),
-      ∀ i, ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A (C i) K (M i) K₂,
+      ∀ i, ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A (C i) K (M i) K₂,
         D.IsWeakSolution
 
 /-- **The splittable level of the family recursion: a proper normal intermediate family.**
@@ -455,13 +455,13 @@ theorem familyTowerSolvable_of_forall_properNormal (p : ℕ) [Fact p.Prime]
     [∀ i, IsScalarTower (B i) (C i) (M i)] [∀ i, IsScalarTower (B i) (L i) (M i)]
     [∀ i, IsScalarTower A (C i) (M i)] [∀ i, IsScalarTower A K (M i)]
     [∀ i, IsScalarTower K (L i) (M i)]
-    [∀ i, IsExtension A (B i)] [∀ i, IsExtension (B i) (C i)] [∀ i, IsExtension A (C i)]
+    [∀ i, IsDiscreteValuationRing.IsExtension A (B i)] [∀ i, IsDiscreteValuationRing.IsExtension (B i) (C i)] [∀ i, IsDiscreteValuationRing.IsExtension A (C i)]
     [∀ i, IsFractionRing (B i) (L i)] [∀ i, IsFractionRing (C i) (M i)]
     [CharP (IsLocalRing.ResidueField A) p] [∀ i, ExpChar (IsLocalRing.ResidueField (B i)) p]
     [PerfectField (IsLocalRing.ResidueField A)]
     [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
     [∀ i, IsAdicComplete (IsLocalRing.maximalIdeal (B i)) (B i)]
-    (hweak : ∀ i, IsWeaklyUnramified A (B i))
+    (hweak : ∀ i, IsDiscreteValuationRing.IsWeaklyUnramified A (B i))
     [∀ i, Module.Finite (L i) (M i)] [∀ i, Normal (L i) (M i)]
     (hepp : ∀ i, EppCondition A (B i) p)
     -- the proper normal intermediate family, presented abstractly
@@ -474,21 +474,21 @@ theorem familyTowerSolvable_of_forall_properNormal (p : ℕ) [Fact p.Prime]
     [∀ i, IsScalarTower (L i) (N i) (M i)] [∀ i, IsScalarTower K (N i) (M i)]
     [∀ i, IsScalarTower (B i) (N i) (M i)] [∀ i, IsScalarTower A (N i) (M i)]
     [∀ i, Module.Finite (L i) (N i)] [∀ i, Normal (L i) (N i)]
-    (hb₁ : ∀ i, IsWeaklyUnramified A (C i) ∨
+    (hb₁ : ∀ i, IsDiscreteValuationRing.IsWeaklyUnramified A (C i) ∨
       (IsPurelyInseparable (L i) (N i) ∧ Module.finrank (L i) (N i) = p ∨
         IsGalois (L i) (N i) ∧ (Module.finrank (L i) (N i)).Prime) ∨
       Module.finrank (L i) (N i) ≤ n₁)
     (hb₂ : ∀ i, Module.finrank (N i) (M i) ≤ n₂) :
     ∃ (K₂ : Type u) (_ : Field K₂) (_ : Algebra K K₂) (_ : Algebra A K₂)
       (_ : IsScalarTower A K K₂) (_ : Module.Finite K K₂),
-      ∀ i, ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A (C i) K (M i) K₂,
+      ∀ i, ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A (C i) K (M i) K₂,
         D.IsWeakSolution := by
   classical
   -- (1) the bottom-layer ring and its five facts
   have hdvr : ∀ i, IsDiscreteValuationRing (integralClosure (B i) (N i)) := fun i =>
-    (isDiscreteValuationRing_and_finite_integralClosure_of_isAdicComplete (B i) (L i) (N i)).1
+    (IsDiscreteValuationRing.isDiscreteValuationRing_and_finite_integralClosure_of_isAdicComplete (B i) (L i) (N i)).1
   have hfinBR : ∀ i, Module.Finite (B i) (integralClosure (B i) (N i)) := fun i =>
-    (isDiscreteValuationRing_and_finite_integralClosure_of_isAdicComplete (B i) (L i) (N i)).2
+    (IsDiscreteValuationRing.isDiscreteValuationRing_and_finite_integralClosure_of_isAdicComplete (B i) (L i) (N i)).2
   have hffBR : ∀ i, FaithfulSMul (B i) (integralClosure (B i) (N i)) := fun i =>
     (faithfulSMul_iff_algebraMap_injective (B i) _).mpr (fun x y h => by
       apply IsFractionRing.injective (B i) (L i)
@@ -497,9 +497,9 @@ theorem familyTowerSolvable_of_forall_properNormal (p : ℕ) [Fact p.Prime]
         Subalgebra.coe_algebraMap] using congrArg Subtype.val h)
   have hlocBR : ∀ i, IsLocalHom (algebraMap (B i) (integralClosure (B i) (N i))) := fun i =>
     Algebra.IsIntegral.isLocalHom (B i) _
-  have hextBR : ∀ i, IsExtension (B i) (integralClosure (B i) (N i)) := fun i => ⟨⟩
+  have hextBR : ∀ i, IsDiscreteValuationRing.IsExtension (B i) (integralClosure (B i) (N i)) := fun i => ⟨⟩
   have hcompR : ∀ i, IsAdicComplete (IsLocalRing.maximalIdeal (integralClosure (B i) (N i)))
-      (integralClosure (B i) (N i)) := fun i => isAdicComplete_of_finite (B i) _
+      (integralClosure (B i) (N i)) := fun i => IsDiscreteValuationRing.isAdicComplete_of_finite (B i) _
   have hfracR : ∀ i, IsFractionRing (integralClosure (B i) (N i)) (N i) := fun i =>
     IsIntegralClosure.isFractionRing_of_finite_extension (B i) (L i) (N i) _
   -- (2) the `A`-side of the bottom ring
@@ -514,7 +514,7 @@ theorem familyTowerSolvable_of_forall_properNormal (p : ℕ) [Fact p.Prime]
     (faithfulSMul_iff_algebraMap_injective A _).mpr
       ((FaithfulSMul.algebraMap_injective (B i) (integralClosure (B i) (N i))).comp
         (FaithfulSMul.algebraMap_injective A (B i)))
-  have : ∀ i, IsExtension A (integralClosure (B i) (N i)) := fun i => ⟨⟩
+  have : ∀ i, IsDiscreteValuationRing.IsExtension A (integralClosure (B i) (N i)) := fun i => ⟨⟩
   have : ∀ i, IsScalarTower A (integralClosure (B i) (N i)) (N i) := fun i =>
     IsScalarTower.of_algebraMap_eq fun a => by
       rw [IsScalarTower.algebraMap_apply A (B i) (integralClosure (B i) (N i)),
@@ -527,13 +527,13 @@ theorem familyTowerSolvable_of_forall_properNormal (p : ℕ) [Fact p.Prime]
         IsScalarTower.algebraMap_apply A (B i) (C i),
         ← IsScalarTower.algebraMap_apply (B i) (C i) (M i)]
   have : ∀ i, IsIntegralClosure (C i) (B i) (M i) := fun i =>
-    isIntegralClosure_of_isAdicComplete (B i) (C i) (L i) (M i)
+    IsDiscreteValuationRing.isIntegralClosure_of_isAdicComplete (B i) (C i) (L i) (M i)
   have : ∀ i, Module.Finite (B i) (integralClosure (B i) (M i)) := fun i =>
-    (isDiscreteValuationRing_and_finite_integralClosure_of_isAdicComplete (B i) (L i) (M i)).2
+    (IsDiscreteValuationRing.isDiscreteValuationRing_and_finite_integralClosure_of_isAdicComplete (B i) (L i) (M i)).2
   have : ∀ i, Module.Finite (B i) (C i) := fun i => Module.Finite.equiv
     (IsIntegralClosure.equiv (B i) (integralClosure (B i) (M i)) (M i) (C i)).toLinearEquiv
   have : ∀ i, IsAdicComplete (IsLocalRing.maximalIdeal (C i)) (C i) := fun i =>
-    isAdicComplete_of_finite (B i) (C i)
+    IsDiscreteValuationRing.isAdicComplete_of_finite (B i) (C i)
   have : ∀ i, IsScalarTower (integralClosure (B i) (N i)) (N i) (M i) := fun _ => inferInstance
   have : ∀ i, IsScalarTower (B i) (integralClosure (B i) (N i)) (M i) := fun _ => inferInstance
   let fSC : ∀ i, integralClosure (B i) (N i) →ₐ[B i] C i := fun i =>
@@ -562,7 +562,7 @@ theorem familyTowerSolvable_of_forall_properNormal (p : ℕ) [Fact p.Prime]
     Algebra.IsIntegral.tower_top (R := B i)
   have : ∀ i, IsLocalHom (algebraMap (integralClosure (B i) (N i)) (C i)) := fun i =>
     Algebra.IsIntegral.isLocalHom (integralClosure (B i) (N i)) (C i)
-  have : ∀ i, IsExtension (integralClosure (B i) (N i)) (C i) := fun i => ⟨⟩
+  have : ∀ i, IsDiscreteValuationRing.IsExtension (integralClosure (B i) (N i)) (C i) := fun i => ⟨⟩
   -- (3) the induction hypothesis at the bottom family: ONE `K₁` for the whole family
   obtain ⟨K₁, hK₁, hKK₁, hAK₁, htowK₁, hfinK₁, hsol₁⟩ :=
     hfirst ι A K B (fun i => integralClosure (B i) (N i)) L N hweak hepp
@@ -618,7 +618,7 @@ theorem familyTowerSolvableAux_all (p : ℕ) [Fact p.Prime]
     · have hn2 : 2 ≤ n := by omega
       have hsplit : ∀ i, ∃ E : IntermediateField (L i) (M i),
           Normal (L i) E ∧
-          (IsWeaklyUnramified A (C i) ∨
+          (IsDiscreteValuationRing.IsWeaklyUnramified A (C i) ∨
             (IsPurelyInseparable (L i) E ∧ Module.finrank (L i) E = p ∨
               IsGalois (L i) E ∧ (Module.finrank (L i) E).Prime) ∨
             Module.finrank (L i) E ≤ n - 1) ∧
@@ -631,12 +631,12 @@ theorem familyTowerSolvableAux_all (p : ℕ) [Fact p.Prime]
           have htop : Module.finrank (↥(⊤ : IntermediateField (L i) (M i))) (M i) = 1 :=
             IntermediateField.finrank_eq_one_iff_eq_top.mpr rfl
           omega
-        have hcT : (IsWeaklyUnramified A (C i) ∨
+        have hcT : (IsDiscreteValuationRing.IsWeaklyUnramified A (C i) ∨
             (IsPurelyInseparable (L i) (M i) ∧ Module.finrank (L i) (M i) = p ∨
               IsGalois (L i) (M i) ∧ (Module.finrank (L i) (M i)).Prime)) →
             ∃ E : IntermediateField (L i) (M i),
               Normal (L i) E ∧
-              (IsWeaklyUnramified A (C i) ∨
+              (IsDiscreteValuationRing.IsWeaklyUnramified A (C i) ∨
                 (IsPurelyInseparable (L i) E ∧ Module.finrank (L i) E = p ∨
                   IsGalois (L i) E ∧ (Module.finrank (L i) E).Prime) ∨
                 Module.finrank (L i) E ≤ n - 1) ∧

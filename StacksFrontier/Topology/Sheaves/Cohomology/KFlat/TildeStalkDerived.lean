@@ -86,7 +86,7 @@ descent of that statement to the derived categories, not a further clause of it.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.StrictlyPerfect AlgebraicGeometry
 
 universe u
 

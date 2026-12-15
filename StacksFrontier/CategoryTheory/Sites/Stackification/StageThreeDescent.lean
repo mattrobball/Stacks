@@ -96,11 +96,13 @@ Stacks 02ZN, or any of the statements 02ZP, 0435, 0436, 04WJ that go with it.
 
 @[expose] public section
 
+namespace Stacks
 universe v₁ u₁ v₂ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open CategoryTheory Category
+open CategoryTheory _root_.CategoryTheory Category
 
 variable {𝒮 : Type u₁} {𝒳 : Type u₂} [Category.{v₁} 𝒮] [Category.{v₂} 𝒳]
 
@@ -118,18 +120,18 @@ which is a pair together with a *propositional* identification of its object of 
 pulling back along the transport turns that into an identification on the nose, because
 `CategoryTheory.Functor.DescentPair.pullback` records the object of the base literally. -/
 @[reducible]
-def pairAt (D : SieveDescentDatum (p.descentPairProj J) R) {V : 𝒮} (f : V ⟶ U)
+def pairAt (D : SieveDescentDatum ((descentPairProj p J)) R) {V : 𝒮} (f : V ⟶ U)
     (hf : R.arrows f) : DescentPair p J :=
   (D.obj f hf).val.pullback (eqToHom (show V = (D.obj f hf).val.pt from (D.obj f hf).property.symm))
 
 /-- The object of the base of the normalised pair attached to `f : V ⟶ U` is `V`. -/
 @[simp]
-theorem pairAt_pt (D : SieveDescentDatum (p.descentPairProj J) R) {V : 𝒮} (f : V ⟶ U)
+theorem pairAt_pt (D : SieveDescentDatum ((descentPairProj p J)) R) {V : 𝒮} (f : V ⟶ U)
     (hf : R.arrows f) : (D.pairAt f hf).pt = V := rfl
 
 /-- The normalised pair is a pullback of the pair the datum attaches to the arrow, along an
 isomorphism of the base; so nothing is lost by normalising. -/
-theorem pairAt_eq_pullback (D : SieveDescentDatum (p.descentPairProj J) R) {V : 𝒮} (f : V ⟶ U)
+theorem pairAt_eq_pullback (D : SieveDescentDatum ((descentPairProj p J)) R) {V : 𝒮} (f : V ⟶ U)
     (hf : R.arrows f) :
     D.pairAt f hf =
       (D.obj f hf).val.pullback (eqToHom
@@ -137,7 +139,7 @@ theorem pairAt_eq_pullback (D : SieveDescentDatum (p.descentPairProj J) R) {V : 
   rfl
 
 /-- The sieve of the normalised pair is a covering sieve of the source of the arrow. -/
-theorem pairAt_sieve_mem (D : SieveDescentDatum (p.descentPairProj J) R) {V : 𝒮} (f : V ⟶ U)
+theorem pairAt_sieve_mem (D : SieveDescentDatum ((descentPairProj p J)) R) {V : 𝒮} (f : V ⟶ U)
     (hf : R.arrows f) : (D.pairAt f hf).sieve ∈ J V :=
   (D.pairAt f hf).sieve_mem
 
@@ -150,7 +152,7 @@ pair attached to `f`.
 This is the smallest sieve that can carry the amalgamated datum: the objects the amalgamated datum
 must restrict to are the objects of the pairs `D.pairAt f`, and those are indexed by the arrows of
 the sieves of those pairs. -/
-def glueSieve (D : SieveDescentDatum (p.descentPairProj J) R) : Sieve U where
+def glueSieve (D : SieveDescentDatum ((descentPairProj p J)) R) : Sieve U where
   arrows W h := ∃ (V : 𝒮) (f : V ⟶ U) (hf : R.arrows f) (g : W ⟶ V),
     (D.pairAt f hf).sieve.arrows g ∧ g ≫ f = h
   downward_closed := by
@@ -159,14 +161,14 @@ def glueSieve (D : SieveDescentDatum (p.descentPairProj J) R) : Sieve U where
 
 /-- A composite of an arrow of the sieve with an arrow of the sieve of the pair attached to it is
 an arrow of the glued sieve. -/
-theorem mem_glueSieve (D : SieveDescentDatum (p.descentPairProj J) R) {V : 𝒮} (f : V ⟶ U)
+theorem mem_glueSieve (D : SieveDescentDatum ((descentPairProj p J)) R) {V : 𝒮} (f : V ⟶ U)
     (hf : R.arrows f) {W : 𝒮} (g : W ⟶ V) (hg : (D.pairAt f hf).sieve.arrows g) :
     D.glueSieve.arrows (g ≫ f) :=
   ⟨V, f, hf, g, hg, rfl⟩
 
 /-- The sieve of the pair attached to an arrow of the sieve refines the pullback of the glued sieve
 along that arrow. -/
-theorem pairAt_sieve_le_glueSieve_pullback (D : SieveDescentDatum (p.descentPairProj J) R)
+theorem pairAt_sieve_le_glueSieve_pullback (D : SieveDescentDatum ((descentPairProj p J)) R)
     {V : 𝒮} (f : V ⟶ U) (hf : R.arrows f) :
     (D.pairAt f hf).sieve ≤ D.glueSieve.pullback f :=
   fun _ g hg ↦ D.mem_glueSieve f hf g hg
@@ -174,7 +176,7 @@ theorem pairAt_sieve_le_glueSieve_pullback (D : SieveDescentDatum (p.descentPair
 /-- **The glued sieve is a covering sieve.** The sieve the datum is relative to is covering, and
 along each of its arrows the glued sieve is refined by the sieve of the pair attached to that
 arrow, which is covering; so the transitivity axiom applies. -/
-theorem glueSieve_mem (D : SieveDescentDatum (p.descentPairProj J) R) (hR : R ∈ J U) :
+theorem glueSieve_mem (D : SieveDescentDatum ((descentPairProj p J)) R) (hR : R ∈ J U) :
     D.glueSieve ∈ J U :=
   J.transitive hR _ fun _ f hf ↦
     J.superset_covering (D.pairAt_sieve_le_glueSieve_pullback f hf) (D.pairAt_sieve_mem f hf)
@@ -187,7 +189,7 @@ datum is relative to.
 
 An arrow of the glued sieve may factor in many ways, and the object the amalgamated datum attaches
 to it is read off one chosen factorisation (`CategoryTheory.Functor.SieveDescentDatum.glueObj`). -/
-structure GlueFactorization (D : SieveDescentDatum (p.descentPairProj J) R) {W : 𝒮} (h : W ⟶ U)
+structure GlueFactorization (D : SieveDescentDatum ((descentPairProj p J)) R) {W : 𝒮} (h : W ⟶ U)
     where
   /-- The source of the arrow of the sieve the datum is relative to. -/
   src : 𝒮
@@ -204,37 +206,37 @@ structure GlueFactorization (D : SieveDescentDatum (p.descentPairProj J) R) {W :
 
 /-- Every arrow of the glued sieve admits a factorisation; this is the content of its definition,
 restated so that a factorisation can be chosen from it. -/
-theorem nonempty_glueFactorization (D : SieveDescentDatum (p.descentPairProj J) R) {W : 𝒮}
+theorem nonempty_glueFactorization (D : SieveDescentDatum ((descentPairProj p J)) R) {W : 𝒮}
     {h : W ⟶ U} (hh : D.glueSieve.arrows h) : Nonempty (D.GlueFactorization h) := by
   obtain ⟨V, f, hf, g, hg, hfac⟩ := hh
   exact ⟨⟨V, f, hf, g, hg, hfac⟩⟩
 
 /-- The chosen factorisation of an arrow of the glued sieve. -/
-noncomputable def factor (D : SieveDescentDatum (p.descentPairProj J) R) {W : 𝒮} {h : W ⟶ U}
+noncomputable def factor (D : SieveDescentDatum ((descentPairProj p J)) R) {W : 𝒮} {h : W ⟶ U}
     (hh : D.glueSieve.arrows h) : D.GlueFactorization h :=
   (D.nonempty_glueFactorization hh).some
 
 /-- The two arrows of the chosen factorisation of `h` compose to `h`. -/
 @[simp]
-theorem factor_fac (D : SieveDescentDatum (p.descentPairProj J) R) {W : 𝒮} {h : W ⟶ U}
+theorem factor_fac (D : SieveDescentDatum ((descentPairProj p J)) R) {W : 𝒮} {h : W ⟶ U}
     (hh : D.glueSieve.arrows h) : (D.factor hh).loc ≫ (D.factor hh).arr = h :=
   (D.factor hh).fac
 
 /-- The object of the fibre of `p` that a factorisation of an arrow of the glued sieve names: the
 object that the pair attached to the arrow of `R` attaches to the arrow of its own sieve. -/
-def objOfFactorization (D : SieveDescentDatum (p.descentPairProj J) R) {W : 𝒮} {h : W ⟶ U}
+def objOfFactorization (D : SieveDescentDatum ((descentPairProj p J)) R) {W : 𝒮} {h : W ⟶ U}
     (F : D.GlueFactorization h) : p.Fiber W :=
   (D.pairAt F.arr F.mem).datum.obj F.loc F.loc_mem
 
 /-- **The object the amalgamated descent datum attaches to an arrow of the glued sieve**: the
 object named by the chosen factorisation of that arrow. -/
-noncomputable def glueObj (D : SieveDescentDatum (p.descentPairProj J) R) {W : 𝒮} {h : W ⟶ U}
+noncomputable def glueObj (D : SieveDescentDatum ((descentPairProj p J)) R) {W : 𝒮} {h : W ⟶ U}
     (hh : D.glueSieve.arrows h) : p.Fiber W :=
   D.objOfFactorization (D.factor hh)
 
 /-- The object attached to an arrow of the glued sieve is the object named by its chosen
 factorisation. -/
-theorem glueObj_eq_objOfFactorization (D : SieveDescentDatum (p.descentPairProj J) R) {W : 𝒮}
+theorem glueObj_eq_objOfFactorization (D : SieveDescentDatum ((descentPairProj p J)) R) {W : 𝒮}
     {h : W ⟶ U} (hh : D.glueSieve.arrows h) :
     D.glueObj hh = D.objOfFactorization (D.factor hh) :=
   rfl
@@ -242,3 +244,4 @@ theorem glueObj_eq_objOfFactorization (D : SieveDescentDatum (p.descentPairProj 
 end SieveDescentDatum
 
 end CategoryTheory.Functor
+end Stacks

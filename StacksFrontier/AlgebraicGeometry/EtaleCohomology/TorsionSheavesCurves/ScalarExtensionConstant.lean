@@ -59,28 +59,28 @@ theorem ringExpChar_eq_of_algebra (k' : Type u) [Field k'] [Algebra k k'] :
 /-- **Tag 0A58 for `Z/ℓ` on a smooth curve, `ℓ` invertible in `k`.** See the module docstring
 for the hypotheses. -/
 theorem bijective_scalarExtension_constantZModAb {ℓ : ℕ}
-    (hAP : ∀ (D : Scheme.{u}) (pD : D ⟶ Spec (.of k)) [IsCurve k pD],
-      IsAffine D ∨ IsProjectiveMorphism pD)
+    (hAP : ∀ (D : Scheme.{u}) (pD : D ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k pD],
+      IsAffine D ∨ AlgebraicGeometry.IsProjectiveMorphism pD)
     (hvanA : ∀ (K : Type u) [Field K] [IsAlgClosed K] (D : Scheme.{u}) (pD : D ⟶ Spec (.of K))
-      [IsCurve K pD] [Smooth pD] [IsAffine D], ℓ ≠ ringExpChar K → ∀ q : ℕ, 2 ≤ q →
+      [AlgebraicGeometry.IsCurve K pD] [Smooth pD] [IsAffine D], ℓ ≠ ringExpChar K → ∀ q : ℕ, 2 ≤ q →
         Subsingleton (Sheaf.H.{u + 1} (StrongTorsionCurveAssertions.constantZModAb D ℓ) q))
     (hvanP : ∀ (K : Type u) [Field K] [IsAlgClosed K] (D : Scheme.{u}) (pD : D ⟶ Spec (.of K))
-      [IsCurve K pD] [Smooth pD] [IsProjectiveVariety K pD], ℓ ≠ ringExpChar K → ∀ q : ℕ,
+      [AlgebraicGeometry.IsCurve K pD] [Smooth pD] [AlgebraicGeometry.IsProjectiveVariety K pD], ℓ ≠ ringExpChar K → ∀ q : ℕ,
         3 ≤ q →
         Subsingleton (Sheaf.H.{u + 1} (StrongTorsionCurveAssertions.constantZModAb D ℓ) q))
     (hcardP : ∀ (K : Type u) [Field K] [IsAlgClosed K] (D : Scheme.{u}) (pD : D ⟶ Spec (.of K))
-      [IsCurve K pD] [Smooth pD] [IsProjectiveVariety K pD], ℓ ≠ ringExpChar K →
+      [AlgebraicGeometry.IsCurve K pD] [Smooth pD] [AlgebraicGeometry.IsProjectiveVariety K pD], ℓ ≠ ringExpChar K →
         Nat.card (Sheaf.H.{u + 1} (StrongTorsionCurveAssertions.constantZModAb D ℓ) 1) =
-          ℓ ^ (2 * genus pD) ∧
+          ℓ ^ (2 * AlgebraicGeometry.genus pD) ∧
         Nat.card (Sheaf.H.{u + 1} (StrongTorsionCurveAssertions.constantZModAb D ℓ) 2) = ℓ)
     (hcardA : ∀ (K : Type u) [Field K] [IsAlgClosed K] (D : Scheme.{u}) (pD : D ⟶ Spec (.of K))
-      [IsCurve K pD] [Smooth pD] [IsAffine D] (Dbar : Scheme.{u}) (pbar : Dbar ⟶ Spec (.of K))
-      [IsCurve K pbar] [Smooth pbar] [IsProjectiveVariety K pbar] (j : D ⟶ Dbar)
+      [AlgebraicGeometry.IsCurve K pD] [Smooth pD] [IsAffine D] (Dbar : Scheme.{u}) (pbar : Dbar ⟶ Spec (.of K))
+      [AlgebraicGeometry.IsCurve K pbar] [Smooth pbar] [AlgebraicGeometry.IsProjectiveVariety K pbar] (j : D ⟶ Dbar)
       [IsOpenImmersion j], j ≫ pbar = pD → ℓ ≠ ringExpChar K →
         Nat.card (Sheaf.H.{u + 1} (StrongTorsionCurveAssertions.constantZModAb D ℓ) 1) =
-          ℓ ^ (2 * genus pbar + Nat.card ↥(Set.range j.base)ᶜ - 1))
+          ℓ ^ (2 * AlgebraicGeometry.genus pbar + Nat.card ↥(Set.range j.base)ᶜ - 1))
     (hℓ : ℓ.Prime) (hℓp : ℓ ≠ ringExpChar k)
-    (C : Scheme.{u}) (pC : C ⟶ Spec (.of k)) [IsCurve k pC] [Smooth pC]
+    (C : Scheme.{u}) (pC : C ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k pC] [Smooth pC]
     (k' : Type u) [Field k'] [Algebra k k'] [IsAlgClosed k']
     [HasExt.{u + 1} (Sheaf (scalarExtension k k' pC).smallEtaleTopology AddCommGrpCat.{u + 1})]
     (h03Q6 : ∀ (q : ℕ) (x : Sheaf.H.{u + 1} (StrongTorsionCurveAssertions.constantZModAb C ℓ) q),
@@ -126,19 +126,19 @@ theorem bijective_scalarExtension_constantZModAb {ℓ : ℕ}
   rcases hAP C pC with hA | hP
   · -- the affine case
     obtain ⟨-, Y, qY, j, hj, hjq, hcY, hprojY, -, hsmY, -, hbdry⟩ :=
-      exists_smooth_isProjectiveMorphism_compactification_of_perfectField k pC
-        (isRegular_of_smooth_over_field pC)
+      AlgebraicGeometry.exists_smooth_isProjectiveMorphism_compactification_of_perfectField k pC
+        (AlgebraicGeometry.isRegular_of_smooth_over_field pC)
     have := hj
     have := hcY
     have := hsmY
-    have : IsProjectiveVariety k qY := ⟨hprojY⟩
-    have : IsProper qY := isProper_of_isProjectiveMorphism qY hprojY
+    have : AlgebraicGeometry.IsProjectiveVariety k qY := ⟨hprojY⟩
+    have : IsProper qY := AlgebraicGeometry.isProper_of_isProjectiveMorphism qY hprojY
     subst hjq
-    have : IsCurve k' (Stacks.ArtinSchreier.scalarExtensionStructure (k' := k') (j ≫ qY)) :=
+    have : AlgebraicGeometry.IsCurve k' (Stacks.ArtinSchreier.scalarExtensionStructure (k' := k') (j ≫ qY)) :=
       isCurve_scalarExtensionToSpec k' _
-    have : IsCurve k' (Stacks.ArtinSchreier.scalarExtensionStructure (k' := k') qY) :=
+    have : AlgebraicGeometry.IsCurve k' (Stacks.ArtinSchreier.scalarExtensionStructure (k' := k') qY) :=
       isCurve_scalarExtensionToSpec k' _
-    have : IsProjectiveVariety k' (Stacks.ArtinSchreier.scalarExtensionStructure (k' := k') qY) :=
+    have : AlgebraicGeometry.IsProjectiveVariety k' (Stacks.ArtinSchreier.scalarExtensionStructure (k' := k') qY) :=
       isProjectiveVariety_scalarExtension k' qY
     rcases Nat.lt_or_ge q 2 with hq2 | hq2
     · obtain rfl : q = 1 := by omega
@@ -150,11 +150,11 @@ theorem bijective_scalarExtension_constantZModAb {ℓ : ℕ}
     · exact hvan (hvanA k C (j ≫ qY) hℓp q hq2)
         (hvanA k' C' (Stacks.ArtinSchreier.scalarExtensionStructure (k' := k') (j ≫ qY)) hp' q hq2)
   · -- the projective case
-    have : IsProjectiveVariety k pC := ⟨hP⟩
-    have : IsProper pC := isProper_of_isProjectiveMorphism pC hP
-    have : IsCurve k' (Stacks.ArtinSchreier.scalarExtensionStructure (k' := k') pC) :=
+    have : AlgebraicGeometry.IsProjectiveVariety k pC := ⟨hP⟩
+    have : IsProper pC := AlgebraicGeometry.isProper_of_isProjectiveMorphism pC hP
+    have : AlgebraicGeometry.IsCurve k' (Stacks.ArtinSchreier.scalarExtensionStructure (k' := k') pC) :=
       isCurve_scalarExtensionToSpec k' _
-    have : IsProjectiveVariety k' (Stacks.ArtinSchreier.scalarExtensionStructure (k' := k') pC) :=
+    have : AlgebraicGeometry.IsProjectiveVariety k' (Stacks.ArtinSchreier.scalarExtensionStructure (k' := k') pC) :=
       isProjectiveVariety_scalarExtension k' pC
     have hC := hcardP k C pC hℓp
     have hC' := hcardP k' C' (Stacks.ArtinSchreier.scalarExtensionStructure (k' := k') pC) hp'

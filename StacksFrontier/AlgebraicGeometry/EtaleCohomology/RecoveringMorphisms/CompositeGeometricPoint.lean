@@ -68,15 +68,17 @@ available is `CategoryTheory.CategoryOfElements.initiallySmall_elements_of_essen
 * [Stacks Project, Tag 00YA](https://stacks.math.columbia.edu/tag/00YA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) {X Y : Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y)
+variable (B : BigEtaleSite.{u}) {X Y : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y)
   (g : MorphismOfTopoi (Sheaf (SmallEtale.topology B X hX) (Type u))
     (Sheaf (SmallEtale.topology B Y hY) (Type u)))
   (x : GeometricPoint X)
@@ -152,3 +154,4 @@ theorem isLocalHom_geometricSheafFiber_fSharpInverseImage {X Y : B.Scheme}
 end AlgebraicGeometry
 
 end
+end Stacks

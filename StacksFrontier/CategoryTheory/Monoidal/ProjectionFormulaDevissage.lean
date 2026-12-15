@@ -20,38 +20,41 @@ no compatibility of the comparison map with the shift, applied to
 map is invertible by `CategoryTheory.Adjunction.isIso_comparisonMap_of_exactPairing`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
-open Category MonoidalCategory Limits Pretriangulated ObjectProperty
+open _root_.CategoryTheory.Category _root_.CategoryTheory.MonoidalCategory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory.Limits _root_.CategoryTheory.Pretriangulated _root_.CategoryTheory.ObjectProperty
 
 universe v v' u u'
 
-variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C] [HasZeroObject C]
-  [HasShift C ℤ] [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C] [HasCoproducts.{v} C]
-  {D : Type u'} [Category.{v'} D] [MonoidalCategory D] [Preadditive D] [HasZeroObject D]
-  [HasShift D ℤ] [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.Preadditive C] [HasZeroObject C]
+  [CategoryTheory.HasShift C ℤ] [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [CategoryTheory.Pretriangulated C] [HasCoproducts.{v} C]
+  {D : Type u'} [CategoryTheory.Category.{v'} D] [CategoryTheory.MonoidalCategory D] [CategoryTheory.Preadditive D] [HasZeroObject D]
+  [CategoryTheory.HasShift D ℤ] [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D]
   {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) [F.Monoidal]
-  [∀ (K : C) (M : D), IsIso (adj.projectionMap K M)] {a : C ⥤ D} (adj₂ : G ⊣ a) (L : C)
+  [∀ (K : C) (M : D), CategoryTheory.IsIso ((projectionMap adj K M))] {a : C ⥤ D} (adj₂ : G ⊣ a) (L : C)
   [(F ⋙ tensorRight (a.obj L)).CommShift ℤ] [(F ⋙ tensorRight (a.obj L)).IsTriangulated]
   [(tensorRight L ⋙ a).CommShift ℤ] [(tensorRight L ⋙ a).IsTriangulated]
-  [∀ J : Type v, PreservesColimitsOfShape (Discrete J) (F ⋙ tensorRight (a.obj L))]
-  [∀ J : Type v, PreservesColimitsOfShape (Discrete J) (tensorRight L ⋙ a)]
+  [∀ J : Type v, PreservesColimitsOfShape (CategoryTheory.Discrete J) (F ⋙ tensorRight (a.obj L))]
+  [∀ J : Type v, PreservesColimitsOfShape (CategoryTheory.Discrete J) (tensorRight L ⋙ a)]
 
 /-- **The comparison map is invertible on a compactly generated category whose generators are
 dualizable.** -/
 theorem isIso_comparisonMap_of_isCompactlyGenerated {ι : Type v} (E : ι → C)
     (hEc : ∀ i, IsCompactObject.{v} (E i))
     (hE : ∀ Y : C, ((ofObj E).shiftClosure ℤ).rightOrthogonal Y → IsZero Y)
-    (hdual : ∀ (i : ι) (n : ℤ), Nonempty (HasRightDual ((E i)⟦n⟧))) (K : C) :
-    IsIso (adj.comparisonMap adj₂ K L) :=
+    (hdual : ∀ (i : ι) (n : ℤ), Nonempty (CategoryTheory.HasRightDual ((E i)⟦n⟧))) (K : C) :
+    CategoryTheory.IsIso ((comparisonMap adj adj₂ K L)) :=
   StacksDraft.CompactDevissage.isIso_app_of_isCompactlyGenerated_of_forall_shift
-    (adj.comparisonNatTrans adj₂ L) E hEc hE
+    ((comparisonNatTrans adj adj₂ L)) E hEc hE
     (fun i n => by
       obtain ⟨h⟩ := hdual i n
-      exact adj.isIso_comparisonMap_of_exactPairing adj₂ _ ((E i)⟦n⟧)ᘁ L) K
+      exact (isIso_comparisonMap_of_exactPairing adj adj₂ _ ((E i)⟦n⟧)ᘁ L)) K
 
 end CategoryTheory.Adjunction
 
 end
+end Stacks

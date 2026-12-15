@@ -41,6 +41,7 @@ are theorems of `SmallSite/AlphaPCoverTriangle.lean`.
 * [Stacks Project, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -53,7 +54,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace Opposite
 
 universe w w' u
 
@@ -100,9 +101,9 @@ def derivedZariskiGlobalSectionsIsoPushforward :
       derivedZariskiPushforwardFunctor S S' fX ⋙ derivedZariskiGlobalSectionsFunctor S' :=
   haveI := instHasSheafifyOpensAddCommGrpCat S'
   haveI := instHasSheafifyOpensAddCommGrpCat S
-  (Functor.rightDerivedFunctorPlusNatIso
+  (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso
       (zariskiPushforwardGlobalSectionsIso S S' fX)).symm ≪≫
-    Functor.rightDerivedFunctorPlusCompIso (zariskiPushforward S S' fX)
+    CategoryTheory.Functor.rightDerivedFunctorPlusCompIso (zariskiPushforward S S' fX)
       (zariskiGlobalSections S')
 
 end Derived
@@ -112,3 +113,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

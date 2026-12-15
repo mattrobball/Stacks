@@ -48,13 +48,13 @@ variable {C D : Type u₁} {E : Type*} [Category.{v₁} C] [Category.{v₁} D] [
   [F₁.PreservesInjectiveObjects] (θ : P ⋙ F₁ ≅ F₁) (θ' : P' ⋙ F₁ ≅ F₁) (ρ : P' ≅ P)
 
 /-- The componentwise `ρ : P'(K) ≅ P(K)`, as a morphism of bounded below complexes. -/
-abbrev isoTwistMap (K : CochainComplex.Plus C) :
+abbrev _root_.Stacks.CategoryTheory.Functor.isoTwistMap (K : CochainComplex.Plus C) :
     P'.mapCochainComplexPlus.obj K ⟶ P.mapCochainComplexPlus.obj K :=
   ObjectProperty.homMk ((NatTrans.mapHomologicalComplex ρ.hom _).app K.obj)
 
 omit [Abelian C] [Abelian D] [EnoughInjectives C] [EnoughInjectives D] in
 /-- Pasting a triangle behind a functor; stated on variables. -/
-private lemma map_comp_comp_eq {X Y Z : C} {V : D} (G : C ⥤ D) (g : X ⟶ Y) (r : Y ⟶ Z)
+private lemma _root_.Stacks.CategoryTheory.Functor.map_comp_comp_eq {X Y Z : C} {V : D} (G : C ⥤ D) (g : X ⟶ Y) (r : Y ⟶ Z)
     (t : G.obj Z ⟶ V) (t' : G.obj Y ⟶ V) (h : G.map r ≫ t = t') :
     G.map (g ≫ r) ≫ t = G.map g ≫ t' := by
   rw [G.map_comp, Category.assoc, h]
@@ -62,46 +62,46 @@ private lemma map_comp_comp_eq {X Y Z : C} {V : D} (G : C ⥤ D) (g : X ⟶ Y) (
 omit [EnoughInjectives C] [EnoughInjectives D] [P.PreservesInjectiveObjects]
   [P'.PreservesInjectiveObjects] [F₁.PreservesInjectiveObjects] in
 /-- The chain models of the twisted endomorphisms attached to `g'` and to `g' ≫ ρ` agree. -/
-lemma twistChainEndo_comp_isoTwistMap
+lemma _root_.Stacks.CategoryTheory.Functor.twistChainEndo_comp_isoTwistMap
     (hρ : ∀ X, F₁.map (ρ.hom.app X) ≫ θ.hom.app X = θ'.hom.app X)
     (T : CochainComplex.Plus C) (g' : T ⟶ P'.mapCochainComplexPlus.obj T) :
-    twistChainEndo P F₁ F₂ θ T (g' ≫ isoTwistMap P P' ρ T) = twistChainEndo P' F₁ F₂ θ' T g' := by
-  unfold twistChainEndo
+    Stacks.CategoryTheory.Functor.twistChainEndo P F₁ F₂ θ T (g' ≫ Stacks.CategoryTheory.Functor.isoTwistMap P P' ρ T) = Stacks.CategoryTheory.Functor.twistChainEndo P' F₁ F₂ θ' T g' := by
+  unfold Stacks.CategoryTheory.Functor.twistChainEndo
   congr 1
   ext n : 2
-  exact map_comp_comp_eq F₁ (g'.hom.f n) (ρ.hom.app (T.obj.X n)) _ _ (hρ _)
+  exact Stacks.CategoryTheory.Functor.map_comp_comp_eq F₁ (g'.hom.f n) (ρ.hom.app (T.obj.X n)) _ _ (hρ _)
 
 /-- **The twisted endomorphism only depends on `P` up to isomorphism.**  For an isomorphism
 `ρ : P' ≅ P` carrying the comparison `θ` to `θ'`, the endomorphism attached to a twist `τ'` of `P'`
 is the one attached to the twist `τ' ≫ ρ` of `P`. -/
-theorem derivedTwistEndo_eq_of_iso
+theorem _root_.Stacks.CategoryTheory.Functor.derivedTwistEndo_eq_of_iso
     (hρ : ∀ X, F₁.map (ρ.hom.app X) ≫ θ.hom.app X = θ'.hom.app X)
     (K : CochainComplex.Plus C) (τ' : K ⟶ P'.mapCochainComplexPlus.obj K) :
-    derivedTwistEndo P' F₁ F₂ θ' K τ' =
-      derivedTwistEndo P F₁ F₂ θ K (τ' ≫ isoTwistMap P P' ρ K) := by
+    Stacks.CategoryTheory.Functor.derivedTwistEndo P' F₁ F₂ θ' K τ' =
+      Stacks.CategoryTheory.Functor.derivedTwistEndo P F₁ F₂ θ K (τ' ≫ Stacks.CategoryTheory.Functor.isoTwistMap P P' ρ K) := by
   obtain ⟨a, ha⟩ := K.property
   have : K.obj.IsStrictlyGE a := ha
   have : K.obj.IsGE a := inferInstance
-  obtain ⟨R, -, -⟩ := CochainComplex.exists_injectiveResolution_isStrictlyGE a K.obj
+  obtain ⟨R, -, -⟩ := Stacks.CochainComplex.exists_injectiveResolution_isStrictlyGE a K.obj
   let T : CochainComplex.Plus C := ⟨R.cocomplex, R.boundedBelow⟩
   let ψ : K ⟶ T := ObjectProperty.homMk R.ι
   have : QuasiIso ψ.hom := R.quasiIso
   have hT : ∀ n, Injective (T.obj.X n) := R.injective
-  obtain ⟨g', hg'⟩ := exists_twist_lift P' ψ hT τ'
-  have hnat : isoTwistMap P P' ρ K ≫ P.mapCochainComplexPlus.map ψ =
-      P'.mapCochainComplexPlus.map ψ ≫ isoTwistMap P P' ρ T := by
+  obtain ⟨g', hg'⟩ := Stacks.CategoryTheory.Functor.exists_twist_lift P' ψ hT τ'
+  have hnat : Stacks.CategoryTheory.Functor.isoTwistMap P P' ρ K ≫ P.mapCochainComplexPlus.map ψ =
+      P'.mapCochainComplexPlus.map ψ ≫ Stacks.CategoryTheory.Functor.isoTwistMap P P' ρ T := by
     ext n : 2
     exact (ρ.hom.naturality (ψ.hom.f n)).symm
-  have hg : DerivedCategory.Plus.Q.map ((τ' ≫ isoTwistMap P P' ρ K) ≫
+  have hg : DerivedCategory.Plus.Q.map ((τ' ≫ Stacks.CategoryTheory.Functor.isoTwistMap P P' ρ K) ≫
         P.mapCochainComplexPlus.map ψ) =
-      DerivedCategory.Plus.Q.map (ψ ≫ g' ≫ isoTwistMap P P' ρ T) := by
+      DerivedCategory.Plus.Q.map (ψ ≫ g' ≫ Stacks.CategoryTheory.Functor.isoTwistMap P P' ρ T) := by
     rw [Category.assoc, hnat, ← Category.assoc, Functor.map_comp, hg', ← Functor.map_comp,
       Category.assoc]
-  have e₁ := twistResolutionIso_hom_comp P F₁ F₂ θ ψ hT _ _ hg
-  have e₂ := twistResolutionIso_hom_comp P' F₁ F₂ θ' ψ hT τ' g' hg'
-  rw [twistChainEndo_comp_isoTwistMap P P' F₁ F₂ θ θ' ρ hρ] at e₁
+  have e₁ := Stacks.CategoryTheory.Functor.twistResolutionIso_hom_comp P F₁ F₂ θ ψ hT _ _ hg
+  have e₂ := Stacks.CategoryTheory.Functor.twistResolutionIso_hom_comp P' F₁ F₂ θ' ψ hT τ' g' hg'
+  rw [Stacks.CategoryTheory.Functor.twistChainEndo_comp_isoTwistMap P P' F₁ F₂ θ θ' ρ hρ] at e₁
   refine DerivedCategory.Plus.ι.map_injective ?_
-  rw [← cancel_mono (twistResolutionIso F₁ F₂ ψ hT).hom, e₁, e₂]
+  rw [← cancel_mono (Stacks.CategoryTheory.Functor.twistResolutionIso F₁ F₂ ψ hT).hom, e₁, e₂]
 
 end CategoryTheory.Functor
 
@@ -149,12 +149,12 @@ lemma map_etaleModuleDirectImageComp_comp_overDirectImageComp (hA : A = a₁ ≫
     (etaleModuleDirectImage.{u, r} Λ s).map
         ((etaleModuleDirectImageComp.{u, r} Λ a₁ a₂ A hA).hom.app X) ≫
       (overDirectImageComp Λ s A hs).hom.app X =
-    (Functor.twistCompIso (etaleModuleDirectImage.{u, r} Λ a₁) (etaleModuleDirectImage.{u, r} Λ s)
+    (CategoryTheory.Functor.twistCompIso (etaleModuleDirectImage.{u, r} Λ a₁) (etaleModuleDirectImage.{u, r} Λ s)
       (etaleModuleDirectImage.{u, r} Λ a₂) (overDirectImageComp Λ s a₁ hs₁)
       (overDirectImageComp Λ s a₂ hs₂)).hom.app X := by
   have h := congrArg (fun z => z.hom.app X) (smallEtalePushforwardComp'_assoc a₁ a₂ s A hA s hs₂
     s hs hs₁ (ModuleCat.{max (u + 1) r} Λ))
-  simpa [Functor.twistCompIso, overDirectImageComp, etaleModuleDirectImageComp] using h
+  simpa [CategoryTheory.Functor.twistCompIso, overDirectImageComp, etaleModuleDirectImageComp] using h
 
 /-- **The base change twist of a composite induces the composite endomorphism.**  If `A = a₁ ≫ a₂`
 over `B = b₁ ≫ b₂` and `ψ` is `ψ₂` followed by `(b₂)_*` of `ψ₁`, then the endomorphism of
@@ -164,19 +164,19 @@ theorem derivedTwistEndo_baseChangeTwist_comp (hA : A = a₁ ≫ a₂) (hB : B =
     (hψ : ∀ L, ψ₂.app L ≫ (etaleModuleDirectImage.{u, r} Λ b₂).map (ψ₁.app L) ≫
       (etaleModuleDirectImageComp.{u, r} Λ b₁ b₂ B hB).hom.app L = ψ.app L)
     (C : CochainComplex.Plus (EtaleModules.{u, r} Λ Y)) :
-    Functor.derivedTwistEndo (etaleModuleDirectImage.{u, r} Λ A)
+    CategoryTheory.Functor.derivedTwistEndo (etaleModuleDirectImage.{u, r} Λ A)
         (etaleModuleDirectImage.{u, r} Λ s) F₂ (overDirectImageComp Λ s A hs)
         ((etaleModuleInverseImage.{u, r} Λ g).mapCochainComplexPlus.obj C)
         (baseChangeTwistComplex Λ g A B w ψ C) =
-      Functor.derivedTwistEndo (etaleModuleDirectImage.{u, r} Λ a₂)
+      CategoryTheory.Functor.derivedTwistEndo (etaleModuleDirectImage.{u, r} Λ a₂)
           (etaleModuleDirectImage.{u, r} Λ s) F₂ (overDirectImageComp Λ s a₂ hs₂)
           ((etaleModuleInverseImage.{u, r} Λ g).mapCochainComplexPlus.obj C)
           (baseChangeTwistComplex Λ g a₂ b₂ w₂ ψ₂ C) ≫
-        Functor.derivedTwistEndo (etaleModuleDirectImage.{u, r} Λ a₁)
+        CategoryTheory.Functor.derivedTwistEndo (etaleModuleDirectImage.{u, r} Λ a₁)
           (etaleModuleDirectImage.{u, r} Λ s) F₂ (overDirectImageComp Λ s a₁ hs₁)
           ((etaleModuleInverseImage.{u, r} Λ g).mapCochainComplexPlus.obj C)
           (baseChangeTwistComplex Λ g a₁ b₁ w₁ ψ₁ C) := by
-  rw [← Functor.derivedTwistEndo_comp, Functor.derivedTwistEndo_eq_of_iso
+  rw [← CategoryTheory.Functor.derivedTwistEndo_comp, CategoryTheory.Functor.derivedTwistEndo_eq_of_iso
     (etaleModuleDirectImage.{u, r} Λ A)
     (etaleModuleDirectImage.{u, r} Λ a₁ ⋙ etaleModuleDirectImage.{u, r} Λ a₂)
     (etaleModuleDirectImage.{u, r} Λ s) F₂ (overDirectImageComp Λ s A hs) _
@@ -191,11 +191,11 @@ theorem derivedTwistEndo_baseChangeTwist_comp (hA : A = a₁ ≫ a₂) (hB : B =
 its value: stated with two names for it, so that an equation `A = A'` can be substituted. -/
 lemma derivedTwistEndo_baseChangeTwist_congr (A' : Y' ⟶ Y') (hA : A = A') (w' : A' ≫ g = g ≫ B)
     (hs' : s = A' ≫ s) (C : CochainComplex.Plus (EtaleModules.{u, r} Λ Y)) :
-    Functor.derivedTwistEndo (etaleModuleDirectImage.{u, r} Λ A)
+    CategoryTheory.Functor.derivedTwistEndo (etaleModuleDirectImage.{u, r} Λ A)
         (etaleModuleDirectImage.{u, r} Λ s) F₂ (overDirectImageComp Λ s A hs)
         ((etaleModuleInverseImage.{u, r} Λ g).mapCochainComplexPlus.obj C)
         (baseChangeTwistComplex Λ g A B w ψ C) =
-      Functor.derivedTwistEndo (etaleModuleDirectImage.{u, r} Λ A')
+      CategoryTheory.Functor.derivedTwistEndo (etaleModuleDirectImage.{u, r} Λ A')
         (etaleModuleDirectImage.{u, r} Λ s) F₂ (overDirectImageComp Λ s A' hs')
         ((etaleModuleInverseImage.{u, r} Λ g).mapCochainComplexPlus.obj C)
         (baseChangeTwistComplex Λ g A' B w' ψ C) := by
@@ -219,9 +219,9 @@ absolute Frobenius, `n ≠ 0`. -/
 abbrev frobeniusPowDescent (n : ℕ) (hn : n ≠ 0) :
     𝟭 (EtaleModules.{u, r} Λ Y.left) ⟶
       etaleModuleDirectImage.{u, r} Λ
-        (absoluteFrobeniusPow Y.left p (isInCharacteristic_of_over Y) n) :=
+        (AlgebraicGeometry.absoluteFrobeniusPow Y.left p (isInCharacteristic_of_over Y) n) :=
   (etaleSheafPushforwardComparison Y.left
-    (absoluteFrobeniusPow Y.left p (isInCharacteristic_of_over Y) n)
+    (AlgebraicGeometry.absoluteFrobeniusPow Y.left p (isInCharacteristic_of_over Y) n)
     (absoluteFrobeniusPowEtaleSiteIso Y.left p (isInCharacteristic_of_over Y) hn)
     (ModuleCat.{max (u + 1) r} Λ)).hom
 
@@ -229,12 +229,12 @@ abbrev frobeniusPowDescent (n : ℕ) (hn : n ≠ 0) :
 the `n`-fold absolute Frobenius, `n = q m`. -/
 abbrev frobeniusPowCohomologyEndo (m n : ℕ) (hn : n ≠ 0)
     (w : geometricFrobeniusBaseChangePow Y kbar p q hcard m ≫ fieldBaseChangeProj Y kbar =
-      fieldBaseChangeProj Y kbar ≫ absoluteFrobeniusPow Y.left p (isInCharacteristic_of_over Y) n)
+      fieldBaseChangeProj Y kbar ≫ AlgebraicGeometry.absoluteFrobeniusPow Y.left p (isInCharacteristic_of_over Y) n)
     (hs : pullback.snd Y.hom (specAlgebraMap k kbar) =
       geometricFrobeniusBaseChangePow Y kbar p q hcard m ≫
         pullback.snd Y.hom (specAlgebraMap k kbar))
     (C : CochainComplex.Plus (EtaleModules.{u, r} Λ Y.left)) :=
-  Functor.derivedTwistEndo (etaleModuleDirectImage.{u, r} Λ
+  CategoryTheory.Functor.derivedTwistEndo (etaleModuleDirectImage.{u, r} Λ
       (geometricFrobeniusBaseChangePow Y kbar p q hcard m))
     (etaleModuleDirectImage.{u, r} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
     (etaleModuleGlobalSections.{u, r} Λ (Spec (.of kbar)))
@@ -262,7 +262,7 @@ theorem frobeniusRestrictionCohomologyEndo_pow
     (C : CochainComplex.Plus (EtaleModules.{u, r} Λ Y.left)) (m n : ℕ) (hn : n ≠ 0)
     (hnm : n = q * (m + 1))
     (w : geometricFrobeniusBaseChangePow Y kbar p q hcard (m + 1) ≫ fieldBaseChangeProj Y kbar =
-      fieldBaseChangeProj Y kbar ≫ absoluteFrobeniusPow Y.left p (isInCharacteristic_of_over Y) n)
+      fieldBaseChangeProj Y kbar ≫ AlgebraicGeometry.absoluteFrobeniusPow Y.left p (isInCharacteristic_of_over Y) n)
     (hs : pullback.snd Y.hom (specAlgebraMap k kbar) =
       geometricFrobeniusBaseChangePow Y kbar p q hcard (m + 1) ≫
         pullback.snd Y.hom (specAlgebraMap k kbar)) :

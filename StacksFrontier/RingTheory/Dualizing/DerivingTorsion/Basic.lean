@@ -51,7 +51,8 @@ values in `ModuleCat.{u + 1} R`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 open HomologicalComplex
 
 attribute [local instance] HasDerivedCategory.standard
@@ -163,7 +164,7 @@ noncomputable def derivedHomPowersOf (I : Ideal R)
 noncomputable def extPowers (I : Ideal R) (K : DerivedCategory (ModuleCat.{u} R)) (q : ℤ) :
     ℕ ⥤ ModuleCat.{u + 1} R :=
   Functor.ofSequence
-    (X := fun n ↦ ModuleCat.of R (DerivedCategory.Ext
+    (X := fun n ↦ ModuleCat.of R (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
         (ModuleCat.of R (R ⧸ I ^ n))) K q))
     (fun n ↦ ModuleCat.ofHom
@@ -177,7 +178,7 @@ noncomputable def extPowers (I : Ideal R) (K : DerivedCategory (ModuleCat.{u} R)
 `R/I^{n+1} → R/I^n`. -/
 lemma extPowers_map_succ_apply (I : Ideal R) (K : DerivedCategory (ModuleCat.{u} R)) (q : ℤ)
     (n : ℕ)
-    (x : DerivedCategory.Ext ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
+    (x : CategoryTheory.DerivedCategory.Ext ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
       (ModuleCat.of R (R ⧸ I ^ n))) K q) :
     (extPowers R I K q).map (homOfLE (Nat.le_succ n)) x =
       (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).map (quotientPowerSucc R I n) ≫ x := by
@@ -186,3 +187,4 @@ lemma extPowers_map_succ_apply (I : Ideal R) (K : DerivedCategory (ModuleCat.{u}
   rfl
 
 end Dualizing
+end Stacks

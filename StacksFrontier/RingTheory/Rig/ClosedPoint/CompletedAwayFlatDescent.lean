@@ -46,6 +46,7 @@ localizations of Noetherian rings.
 * [Stacks Project, Tag 039V](https://stacks.math.columbia.edu/tag/039V)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -193,7 +194,7 @@ public theorem exists_flat_atPrime_reduction_completedAway {A B : Type u} [CommR
     [TopologicalSpace B] [IsTopologicalRing B] [IsLinearTopology B B]
     [IsNoetherianRing A] [IsNoetherianRing B]
     (hA : TopologicalRing.IsWeaklyAdmissible A) (hB : TopologicalRing.IsWeaklyAdmissible B)
-    (φ : A →+* B) (hφ : Continuous φ) (hadic : _root_.RingHom.IsAdic φ)
+    (φ : A →+* B) (hφ : Continuous φ) (hadic : RingHom.IsAdic φ)
     (hft : TopologicalRing.IsTopologicallyOfFiniteType φ)
     (q : Ideal B) [q.IsPrime]
     (hq : Ideal.IsClosedPointAwayFrom (topologicalNilradical B) q) :
@@ -247,3 +248,4 @@ public theorem flat_restrictedPowerSeriesMap_completedAway {A : Type u} [CommRin
 end Rig
 
 end
+end Stacks

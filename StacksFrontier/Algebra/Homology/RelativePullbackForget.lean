@@ -228,7 +228,7 @@ attribute [local instance 2000]
   HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso in
 /-- `forgetMap U Q X n` is invertible when `U` carries injective objects to `Q`-acyclic objects. -/
 theorem isIso_forgetMap [EnoughInjectives 𝒴] [PreservesFiniteLimits Q]
-    (hU : ∀ I : 𝒳, Injective I → Q.rightAcyclic (U.obj I)) (X : 𝒳) (n : ℕ) :
+    (hU : ∀ I : 𝒳, Injective I → (CategoryTheory.Functor.rightAcyclic Q (U.obj I))) (X : 𝒳) (n : ℕ) :
     IsIso (forgetMap U Q X n) := by
   have : QuasiIso (forgetComparison U X) :=
     Stacks.ResolutionDesc.quasiIso_desc (forgetAug U X) (injectiveResolution (U.obj X))

@@ -185,8 +185,8 @@ theorem exists_cover_isColimitCofan_of_shortExact
     fun i j ↦ J.superset_covering (fun Z h hh ↦
       Sieve.ofArrows_mk (fun x : K i j ↦ x.1) (fun x ↦ x.2.val) ⟨Z, h, hh⟩) (hT i j)
   refine ⟨Σ i, Σ j : I' i, K i j, fun x ↦ x.2.2.1, fun x ↦ (x.2.2.2.val ≫ g x.1 x.2.1) ≫ f x.1,
-    Sieve.ofArrows_sigma_comp_mem J hf
-      (fun i ↦ Sieve.ofArrows_sigma_comp_mem J (hg i) (hK i)), ?_⟩
+    CategoryTheory.Sieve.ofArrows_sigma_comp_mem J hf
+      (fun i ↦ CategoryTheory.Sieve.ofArrows_sigma_comp_mem J (hg i) (hK i)), ?_⟩
   rintro ⟨i, j, Z, h, hh⟩
   choose l hl' using hl i j h hh
   exact exists_isColimitCofan_of_shortExact hS Z _
@@ -199,13 +199,13 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.RingedSite
 
-variable (X : RingedSite.{u, v, w})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w})
 
 /-- **A zero module has rank `0`**: over the identity of every object it is the empty
 coproduct. -/
-theorem isFiniteLocallyFreeOfRank_zero_of_isZero
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isFiniteLocallyFreeOfRank_zero_of_isZero
     {M : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} (hM : IsZero M) :
-    IsFiniteLocallyFreeOfRank X M 0 := by
+    Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank X M 0 := by
   intro U
   have htop : Sieve.ofArrows (fun _ : PUnit.{max u v + 1} ↦ U) (fun _ ↦ 𝟙 U) = ⊤ :=
     Sieve.id_mem_iff_eq_top.mp (Sieve.ofArrows_mk _ _ PUnit.unit)
@@ -223,10 +223,10 @@ variable [HasSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCom
 sequence `0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` of sheaves of modules on a ringed site with `M₁` finite
 locally free of rank `a` and `M₃` finite locally free of rank `c`, the middle term `M₂` is
 finite locally free of rank `a + c`. -/
-theorem IsFiniteLocallyFreeOfRank.of_shortExact
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank.of_shortExact
     {S : ShortComplex (_root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
-    (hS : S.ShortExact) {a c : ℕ} (h₁ : IsFiniteLocallyFreeOfRank X S.X₁ a)
-    (h₃ : IsFiniteLocallyFreeOfRank X S.X₃ c) : IsFiniteLocallyFreeOfRank X S.X₂ (a + c) :=
+    (hS : S.ShortExact) {a c : ℕ} (h₁ : Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank X S.X₁ a)
+    (h₃ : Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank X S.X₃ c) : Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank X S.X₂ (a + c) :=
   Stacks.SheafOfModules.exists_cover_isColimitCofan_of_shortExact hS h₁ h₃
 
 end AlgebraicGeometry.RingedSite

@@ -42,6 +42,7 @@ quasi-coherent by the perfect case. Quasi-coherence is local (Stacks 03DN).
 * [Stacks Project, Tag 03DN](https://stacks.math.columbia.edu/tag/03DN)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_qcohDerived
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
@@ -54,20 +55,21 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A retract of a finite free `𝒪_Y`-module is a direct summand of a finite free module. -/
 theorem isDirectSummandOfFiniteFree_of_isRetractOfFiniteFree {Y : AlgebraicSpaces B S hS}
     (M : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))
-    (hM : IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS Y)) M) :
+    (hM : CategoryTheory.IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS Y)) M) :
     IsDirectSummandOfFiniteFree (ringedToposStructureRingSheaf B S hS Y) M := by
   obtain ⟨n, i, r, hir⟩ := hM
   let O₁ := SheafOfModules.unit (ringedToposStructureRingSheaf B S hS Y)
@@ -118,7 +120,7 @@ theorem isIso_homologyFunctor_map_mapDerivedCategory_map_iff_of_equivalence
     {K L : DerivedCategory C₁} (φ : K ⟶ L) (n : ℤ) :
     IsIso ((DerivedCategory.homologyFunctor C₂ n).map (E.functor.mapDerivedCategory.map φ)) ↔
       IsIso ((DerivedCategory.homologyFunctor C₁ n).map φ) := by
-  rw [Functor.isIso_homologyFunctor_map_mapDerivedCategory_map_iff]
+  rw [CategoryTheory.Functor.isIso_homologyFunctor_map_mapDerivedCategory_map_iff]
   exact ⟨fun _ => isIso_of_reflects_iso _ E.functor, fun _ => inferInstance⟩
 
 /-- An exact equivalence carries a morphism surjective on cohomology in degree `n` to one. -/
@@ -129,8 +131,8 @@ theorem epi_homologyFunctor_map_mapDerivedCategory_map_of_equivalence
     (h : Epi ((DerivedCategory.homologyFunctor C₁ n).map φ)) :
     Epi ((DerivedCategory.homologyFunctor C₂ n).map (E.functor.mapDerivedCategory.map φ)) := by
   refine (epi_comp_iff_of_isIso _
-    ((E.functor.mapDerivedCategoryHomologyIso n).hom.app L)).1 ?_
-  rw [← Functor.comp_map, (E.functor.mapDerivedCategoryHomologyIso n).hom.naturality φ]
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso E.functor n)).hom.app L)).1 ?_
+  rw [← Functor.comp_map, ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso E.functor n)).hom.naturality φ]
   exact epi_comp' inferInstance (E.functor.map_epi _)
 
 /-- An object whose cohomology is the image of that of an object with no cohomology below `b`
@@ -151,7 +153,7 @@ theorem isGE_mapDerivedCategory_obj_of_equivalence
     (L : DerivedCategory C₁) (b : ℤ) (hL : L.IsGE b) :
     (E.functor.mapDerivedCategory.obj L).IsGE b :=
   isGE_of_iso_map_homology E.functor ((DerivedCategory.isGE_iff _ b).1 hL) fun i =>
-    (E.functor.mapDerivedCategoryHomologyIso i).app L
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso E.functor i)).app L
 
 /-- **The derived internal Hom of an algebraic space out of an approximation.** If `α : P ⟶ M`
 is an isomorphism on cohomology in degrees `> m` and surjective in degree `m`, and `L` has no
@@ -215,7 +217,7 @@ theorem qcohDerived_smallEtaleDerivedSheafHom_of_isPseudoCoherent (X : Algebraic
     fun j Z => (DerivedCategory.homologyFunctor _ j).mapIso
         ((smallEtaleDerivedModulePullbackIsoEtale B S hS (chartToSpace B S hS X k.2.1)
           (isEtale_chartToSpace B S hS X k.2.1)).app Z) ≪≫
-      ((chartModules B S hS X k.2.1).mapDerivedCategoryHomologyIso j).app Z
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (chartModules B S hS X k.2.1) j)).app Z
   have hL' : ((smallEtaleDerivedModulePullback B S hS
       (chartToSpace B S hS X k.2.1)).obj L).IsGE b :=
     isGE_of_iso_map_homology (chartModules B S hS X k.2.1) hb fun i => hom i L
@@ -256,3 +258,5 @@ theorem qcohDerived_smallEtaleDerivedSheafHom (X : AlgebraicSpaces B S hS)
   · exact qcohDerived_smallEtaleDerivedSheafHom_of_isPerfect X K L hK hL
 
 end AlgebraicGeometry.Space
+end
+end Stacks

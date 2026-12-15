@@ -25,6 +25,7 @@ generalization.
 * [Stacks Project, Tag 07PW](https://stacks.math.columbia.edu/tag/07PW)
 -/
 
+namespace Stacks
 section
 
 @[expose] public section
@@ -45,3 +46,4 @@ public def IsGRing (R : Type u) [CommRing R] : Prop :=
 end
 
 end
+end Stacks

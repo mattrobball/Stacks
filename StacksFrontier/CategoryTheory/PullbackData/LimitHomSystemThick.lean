@@ -34,9 +34,10 @@ against itself with arbitrary shifts.
   on the triangulated envelope of `G` as soon as it holds for `G` against itself.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated ZeroObject
 
 universe w v₁ u₁ v₂ u₂
 
@@ -63,7 +64,7 @@ theorem IsColim.of_retract_fst {X X' Y : D b} (r : Retract X X') (h : S.IsColim 
   exists_stage ψ := by
     obtain ⟨i, φ, hφ⟩ := h.exists_stage ((P.pull S.limitToBase).map r.r ≫ ψ)
     refine ⟨i, (P.pull (S.toBase i)).map r.i ≫ φ, ?_⟩
-    rw [projHom_map_comp, hφ, ← Functor.map_comp_assoc, r.retract, Functor.map_id,
+    rw [projHom_map_comp, hφ, ← Functor.map_comp_assoc, r.retract, CategoryTheory.Functor.map_id,
       Category.id_comp]
   exists_trans_eq i φ φ' hφ := by
     obtain ⟨j, hij, hj⟩ := h.exists_trans_eq i ((P.pull (S.toBase i)).map r.r ≫ φ)
@@ -71,7 +72,7 @@ theorem IsColim.of_retract_fst {X X' Y : D b} (r : Retract X X') (h : S.IsColim 
     refine ⟨j, hij, ?_⟩
     rw [trans_map_comp, trans_map_comp] at hj
     have := congrArg (fun t => (P.pull (S.toBase j)).map r.i ≫ t) hj
-    simpa only [← Functor.map_comp_assoc, r.retract, Functor.map_id, Category.id_comp]
+    simpa only [← Functor.map_comp_assoc, r.retract, CategoryTheory.Functor.map_id, Category.id_comp]
       using this
 
 /-- **The statement passes to a retract of its second argument.** -/
@@ -81,7 +82,7 @@ theorem IsColim.of_retract_snd (X : D b) {Y Y' : D b} (r : Retract Y Y')
   exists_stage ψ := by
     obtain ⟨i, φ, hφ⟩ := h.exists_stage (ψ ≫ (P.pull S.limitToBase).map r.i)
     refine ⟨i, φ ≫ (P.pull (S.toBase i)).map r.r, ?_⟩
-    rw [projHom_comp_map, hφ, Category.assoc, ← Functor.map_comp, r.retract, Functor.map_id,
+    rw [projHom_comp_map, hφ, Category.assoc, ← Functor.map_comp, r.retract, CategoryTheory.Functor.map_id,
       Category.comp_id]
   exists_trans_eq i φ φ' hφ := by
     obtain ⟨j, hij, hj⟩ := h.exists_trans_eq i (φ ≫ (P.pull (S.toBase i)).map r.i)
@@ -89,7 +90,7 @@ theorem IsColim.of_retract_snd (X : D b) {Y Y' : D b} (r : Retract Y Y')
     refine ⟨j, hij, ?_⟩
     rw [trans_comp_map, trans_comp_map] at hj
     have := congrArg (fun t => t ≫ (P.pull (S.toBase j)).map r.r) hj
-    simpa only [Category.assoc, ← Functor.map_comp, r.retract, Functor.map_id,
+    simpa only [Category.assoc, ← Functor.map_comp, r.retract, CategoryTheory.Functor.map_id,
       Category.comp_id] using this
 
 end Retract
@@ -377,3 +378,4 @@ end LimitSystem
 end CategoryTheory.PullbackData
 
 end
+end Stacks

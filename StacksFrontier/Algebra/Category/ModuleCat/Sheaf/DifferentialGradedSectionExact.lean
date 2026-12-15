@@ -290,22 +290,22 @@ namespace SheafOfModules
 
 namespace DifferentialGradedModule
 
-attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
-  GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
+attribute [local instance] Stacks.SheafOfModules.GradedAlgebra.sectionsGOne Stacks.SheafOfModules.GradedAlgebra.sectionsGMul
+  Stacks.SheafOfModules.GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
 
 variable {C : Type u} [Category.{v} C] {R : Sheaf (⊥ : GrothendieckTopology C) RingCat.{t}}
-  {A : DifferentialGradedAlgebra.{t, a} R}
+  {A : Stacks.SheafOfModules.DifferentialGradedAlgebra.{t, a} R}
 
 /-- On the bottom topology, sheafification of abelian sheaves inverts exactly the locally
 bijective maps. This is `Stacks.SheafOfModules.botWEqualsLocallyBijective` in instance form; it
 is what puts the abelian structure, and hence homology, on sheaves of modules here. -/
-local instance botWEqualsLocallyBijective' :
+local instance _root_.Stacks.SheafOfModules.DifferentialGradedModule.botWEqualsLocallyBijective' :
     (⊥ : GrothendieckTopology C).WEqualsLocallyBijective AddCommGrpCat.{a} :=
   Stacks.SheafOfModules.botWEqualsLocallyBijective
 
 /-- Scaling a section by an integer cast and including it into the total sections is scaling by
 that integer: this is the linearity over the lifted integers of the inclusion of a summand. -/
-theorem intSummandEquiv_intCast_smul (M : DifferentialGradedModule.{t, a, a} A) (U : Cᵒᵖ)
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedModule.intSummandEquiv_intCast_smul (M : Stacks.SheafOfModules.DifferentialGradedModule.{t, a, a} A) (U : Cᵒᵖ)
     (n : ℤ) (c : ULift.{a, 0} ℤ) (x : M.sectionsPiece U n) :
     Stacks.ExternalGrading.intSummandEquiv (M.sectionsPiece U) n
         (((c.down : ℤ) : R.obj.obj U) • x) =
@@ -318,7 +318,7 @@ theorem intSummandEquiv_intCast_smul (M : DifferentialGradedModule.{t, a, a} A) 
 /-- **The sections of the degree-`n` piece are the degree-`n` piece of the section module**, as
 a linear equivalence over the lifted integers. The underlying additive equivalence is the
 inclusion of a summand of an external direct sum. -/
-def sectionsPieceLinearEquiv (M : DifferentialGradedModule.{t, a, a} A) (U : Cᵒᵖ) (n : ℤ) :
+def _root_.Stacks.SheafOfModules.DifferentialGradedModule.sectionsPieceLinearEquiv (M : Stacks.SheafOfModules.DifferentialGradedModule.{t, a, a} A) (U : Cᵒᵖ) (n : ℤ) :
     ((Stacks.SheafOfModules.sectionsFunctor R U).obj (M.complex.X n) : Type a) ≃ₗ[ULift.{a, 0} ℤ]
       ((M.sectionModule U).toCochainComplex.X n : Type a) where
   __ := Stacks.ExternalGrading.intSummandEquiv (M.sectionsPiece U) n
@@ -326,7 +326,7 @@ def sectionsPieceLinearEquiv (M : DifferentialGradedModule.{t, a, a} A) (U : C�
 
 /-- **The sections of the degree-`n` piece are the degree-`n` piece of the section module**, as
 an isomorphism of modules over the lifted integers. -/
-def sectionsPieceIso (M : DifferentialGradedModule.{t, a, a} A) (U : Cᵒᵖ) (n : ℤ) :
+def _root_.Stacks.SheafOfModules.DifferentialGradedModule.sectionsPieceIso (M : Stacks.SheafOfModules.DifferentialGradedModule.{t, a, a} A) (U : Cᵒᵖ) (n : ℤ) :
     (Stacks.SheafOfModules.sectionsFunctor R U).obj (M.complex.X n) ≅
       (M.sectionModule U).toCochainComplex.X n :=
   (M.sectionsPieceLinearEquiv U n).toModuleIso
@@ -335,58 +335,58 @@ def sectionsPieceIso (M : DifferentialGradedModule.{t, a, a} A) (U : Cᵒᵖ) (n
 `M(U)`.** Degreewise this is the identification of the sections of the degree-`n` piece with the
 degree-`n` summand of the total sections; the differentials agree because the differential of
 `M(U)` is the differential of `M` read on sections. -/
-def sectionsCochainIso (M : DifferentialGradedModule.{t, a, a} A) (U : Cᵒᵖ) :
+def _root_.Stacks.SheafOfModules.DifferentialGradedModule.sectionsCochainIso (M : Stacks.SheafOfModules.DifferentialGradedModule.{t, a, a} A) (U : Cᵒᵖ) :
     ((Stacks.SheafOfModules.sectionsFunctor R U).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj M.complex ≅
       (M.sectionModule U).toCochainComplex :=
   HomologicalComplex.Hom.isoOfComponents (fun n ↦ M.sectionsPieceIso U n) (by
     rintro i j (rfl : i + 1 = j)
-    rw [_root_.DifferentialGradedModule.toCochainComplex_d]
+    rw [Stacks.DifferentialGradedModule.toCochainComplex_d]
     ext x
     exact Subtype.ext (M.sectionD_of U i x))
 
-variable {M N : DifferentialGradedModule.{t, a, a} A}
+variable {M N : Stacks.SheafOfModules.DifferentialGradedModule.{t, a, a} A}
 
 /-- **The map on sections induced by a homomorphism of differential graded modules is the map
 on the cochain complexes underlying the section modules**, read through
 `SheafOfModules.DifferentialGradedModule.sectionsCochainIso`. -/
-theorem sectionsCochainIso_naturality (f : M ⟶ N) (U : Cᵒᵖ) :
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedModule.sectionsCochainIso_naturality (f : M ⟶ N) (U : Cᵒᵖ) :
     (M.sectionsCochainIso U).hom ≫
-        (_root_.DifferentialGradedModule.forgetToCochainComplex
-          (A.sectionAlgebra U)).map (sectionMap f U) =
+        (Stacks.DifferentialGradedModule.forgetToCochainComplex
+          (A.sectionAlgebra U)).map (Stacks.SheafOfModules.DifferentialGradedModule.sectionMap f U) =
       ((Stacks.SheafOfModules.sectionsFunctor R U).mapHomologicalComplex
         (ComplexShape.up ℤ)).map f.toHomologicalComplex ≫ (N.sectionsCochainIso U).hom := by
   ext n x
-  exact Subtype.ext (sectionMapAdd_of f U n x)
+  exact Subtype.ext (Stacks.SheafOfModules.DifferentialGradedModule.sectionMapAdd_of f U n x)
 
 /-- The square identifying the two maps of cochain complexes, as an isomorphism of arrows. -/
-def sectionsArrowIso (f : M ⟶ N) (U : Cᵒᵖ) :
+def _root_.Stacks.SheafOfModules.DifferentialGradedModule.sectionsArrowIso (f : M ⟶ N) (U : Cᵒᵖ) :
     Arrow.mk (((Stacks.SheafOfModules.sectionsFunctor R U).mapHomologicalComplex
         (ComplexShape.up ℤ)).map f.toHomologicalComplex) ≅
-      Arrow.mk ((_root_.DifferentialGradedModule.forgetToCochainComplex
-        (A.sectionAlgebra U)).map (sectionMap f U)) :=
+      Arrow.mk ((Stacks.DifferentialGradedModule.forgetToCochainComplex
+        (A.sectionAlgebra U)).map (Stacks.SheafOfModules.DifferentialGradedModule.sectionMap f U)) :=
   Arrow.isoMk (M.sectionsCochainIso U) (N.sectionsCochainIso U)
-    (sectionsCochainIso_naturality f U)
+    (Stacks.SheafOfModules.DifferentialGradedModule.sectionsCochainIso_naturality f U)
 
 /-- **A quasi-isomorphism of right differential graded `A`-modules induces a quasi-isomorphism
 on sections over `U`.** On a chaotic site evaluation at an object is exact, hence preserves
 homology, and the complex of sections of `M` is the cochain complex underlying the section
 module `M(U)`. -/
-theorem quasiIso_sectionMap (f : M ⟶ N) (U : Cᵒᵖ) (hf : QuasiIso f.toHomologicalComplex) :
-    QuasiIso ((_root_.DifferentialGradedModule.forgetToCochainComplex
-      (A.sectionAlgebra U)).map (sectionMap f U)) :=
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedModule.quasiIso_sectionMap (f : M ⟶ N) (U : Cᵒᵖ) (hf : QuasiIso f.toHomologicalComplex) :
+    QuasiIso ((Stacks.DifferentialGradedModule.forgetToCochainComplex
+      (A.sectionAlgebra U)).map (Stacks.SheafOfModules.DifferentialGradedModule.sectionMap f U)) :=
   have := hf
-  quasiIso_of_arrow_mk_iso _ _ (sectionsArrowIso f U)
+  quasiIso_of_arrow_mk_iso _ _ (Stacks.SheafOfModules.DifferentialGradedModule.sectionsArrowIso f U)
 
 /-- **A quasi-isomorphism of right differential graded `A`-modules is a quasi-isomorphism of the
 section modules in the homotopy category of differential graded `A(U)`-modules.** -/
-theorem quasiIsomorphisms_sectionMap (f : M ⟶ N) (U : Cᵒᵖ)
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedModule.quasiIsomorphisms_sectionMap (f : M ⟶ N) (U : Cᵒᵖ)
     (hf : QuasiIso f.toHomologicalComplex) :
-    _root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)
-      ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).map
-        (sectionMap f U)) :=
-  (_root_.DifferentialGradedModule.quasiIsomorphisms_map_iff' (A.sectionAlgebra U)
-    (sectionMap f U)).2 (quasiIso_sectionMap f U hf)
+    Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)
+      ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).map
+        (Stacks.SheafOfModules.DifferentialGradedModule.sectionMap f U)) :=
+  (Stacks.DifferentialGradedModule.quasiIsomorphisms_map_iff' (A.sectionAlgebra U)
+    (Stacks.SheafOfModules.DifferentialGradedModule.sectionMap f U)).2 (Stacks.SheafOfModules.DifferentialGradedModule.quasiIso_sectionMap f U hf)
 
 end DifferentialGradedModule
 

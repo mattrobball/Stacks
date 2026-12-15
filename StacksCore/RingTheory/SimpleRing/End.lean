@@ -15,6 +15,7 @@ simple.
 
 @[expose] public section
 
+namespace Stacks
 /-- The endomorphism ring of a nontrivial finite free module over a simple ring satisfying
 the strong rank condition is simple. -/
 instance Module.End.instIsSimpleRing (R M : Type*) [Ring R] [StrongRankCondition R]
@@ -23,4 +24,5 @@ instance Module.End.instIsSimpleRing (R M : Type*) [Ring R] [StrongRankCondition
     IsSimpleRing (Module.End R M) :=
   have : NeZero (Module.finrank R M) := ⟨fun h ↦ not_subsingleton M
     ((Module.finrank_eq_zero_iff_of_free R M).1 h)⟩
-  .of_ringEquiv (Module.finBasis R M).endRingEquivMatrixOpposite.symm inferInstance
+  .of_ringEquiv (Basis.endRingEquivMatrixOpposite (Module.finBasis R M)).symm inferInstance
+end Stacks

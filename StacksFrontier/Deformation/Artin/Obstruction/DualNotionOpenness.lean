@@ -57,9 +57,10 @@ descriptions of the category of lifts.
 * [Stacks Project, Tag 07YX](https://stacks.math.columbia.edu/tag/07YX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin.DualNotion
 
@@ -68,9 +69,9 @@ universe u v w
 attribute [local instance 10000] HasDerivedCategory.standard
 
 variable (Λ A : Type u) [CommRing Λ] [CommRing A] [Algebra Λ A]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
 variable (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable (X : Type v) [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
+variable (X : Type v) [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
 variable (sit : DualDeformationSituation A Λ B S hS toS hA X p)
 
 /-- The affine chart `Spec Λ ⊆ S` of a dual deformation situation. -/
@@ -188,7 +189,7 @@ public theorem exists_isOpen_isVersalAt_of_opennessInput
     (hversal : IsVersalAt (Over.mk toS) (p ⋙ Over.post B.inclusion) u₀ sit.x
       (versalityBase Λ A B S hS toS hA X p sit)) :
     ∃ V : Set (Spec (.of A)), IsOpen V ∧ u₀ ∈ V ∧
-      ∀ u ∈ V, IsFiniteTypePoint u →
+      ∀ u ∈ V, AlgebraicGeometry.IsFiniteTypePoint u →
         IsVersalAt (Over.mk toS) (p ⋙ Over.post B.inclusion) u sit.x
           (versalityBase Λ A B S hS toS hA X p sit) := by
   have : Algebra.FiniteType (chart Λ A B S hS toS hA X p sit).ring
@@ -200,3 +201,4 @@ public theorem exists_isOpen_isVersalAt_of_opennessInput
 end Deformation.Artin.DualNotion
 
 end
+end Stacks

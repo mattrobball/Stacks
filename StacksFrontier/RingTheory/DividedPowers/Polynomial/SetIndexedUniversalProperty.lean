@@ -40,9 +40,11 @@ element of the set-indexed algebra lies in some stage.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 namespace DividedPowers
+open scoped _root_.DividedPowers
 
 universe u v w
 
@@ -255,3 +257,4 @@ public theorem existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
 end DividedPowers
 
 end
+end Stacks

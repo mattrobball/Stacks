@@ -134,8 +134,8 @@ variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) Comm
 
 section LocalAnnihilated
 
-variable {E : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {E : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E)
 
 /-- **The product of a degree-one section with a section of `⋀ᵈ E` over an open on which
@@ -166,7 +166,7 @@ theorem isExteriorAnnihilated_of_forall_subsingleton_stalk (d : ℕ) {W : Opens 
     (V : Opens ↥X) (hVW : V ≤ W) (s : ToType ((A.exteriorPower d).val.obj (op V))) :
     A.IsExteriorAnnihilated d s := by
   intro T h a
-  refine (_root_.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen_eq_zero_iff
+  refine (TensorExteriorSymmetricAlgebras.wedgeGen_eq_zero_iff
     d T a _).mp ?_
   exact wedgeGen_eq_zero_of_forall_subsingleton_stalk A d hW T.unop
     (le_trans (leOfHom h.unop) hVW) a _
@@ -224,24 +224,24 @@ coproduct is the direct sum of the stalks ([Stacks, Tag 01AH],
 `SheafOfModules.natStalkCoprodEquiv`), and that comparison carries the inclusion of the `n`-th
 summand of the direct sum to the stalk map of the `n`-th coproduct injection. -/
 theorem bijective_stalkMapL_sigmaι_of_subsingleton
-    (Q : ℕ → _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+    (Q : ℕ → _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
     [Limits.HasCoproduct Q] (x : ↥X) (r : ℕ)
     (h : ∀ n, n ≠ r →
       Subsingleton (ToType (TopCat.Presheaf.stalk (Q n).val.presheaf x))) :
     Function.Bijective (PresheafOfModules.stalkMapL x (Limits.Sigma.ι Q r).val) := by
   refine ⟨fun a b hab => ?_, fun z => ?_⟩
   · refine (bijective_directSum_of r h).1
-      ((_root_.SheafOfModules.natStalkCoprodEquiv Q x).injective ?_)
-    exact (_root_.SheafOfModules.natStalkCoprodEquiv_of Q x r a).trans
-      (hab.trans (_root_.SheafOfModules.natStalkCoprodEquiv_of Q x r b).symm)
+      ((natStalkCoprodEquiv Q x).injective ?_)
+    exact (natStalkCoprodEquiv_of Q x r a).trans
+      (hab.trans (natStalkCoprodEquiv_of Q x r b).symm)
   · obtain ⟨t, ht⟩ := (bijective_directSum_of r h).2
-      ((_root_.SheafOfModules.natStalkCoprodEquiv Q x).symm z)
+      ((natStalkCoprodEquiv Q x).symm z)
     refine ⟨t, ?_⟩
-    rw [← _root_.SheafOfModules.natStalkCoprodEquiv_of Q x r t, ht,
+    rw [← natStalkCoprodEquiv_of Q x r t, ht,
       LinearEquiv.apply_symm_apply]
 
-variable {E : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {E : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E)
 
 /-- **The inclusion of the degree-`r` summand of `det(E)` is bijective on the stalk at a point
@@ -261,8 +261,8 @@ end Summand
 
 section Bases
 
-variable {E : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {E : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E)
 
 /-- **The stalk of `det(E)` at a point where the stalk of `E` is free of rank `r` is free of
@@ -288,7 +288,7 @@ theorem bijective_stalkMapL_exteriorAnnihilator_ι (d : ℕ) (x : ↥X) {W : Ope
     (hW : ∀ y ∈ W, Subsingleton ↥(⋀[↑(TopCat.Presheaf.stalk Osharp.obj y)]^(d + 1)
       ↑(TopCat.Presheaf.stalk E.val.presheaf y))) :
     Function.Bijective (PresheafOfModules.stalkMapL x (A.exteriorAnnihilator d).ι.val) :=
-  ⟨_root_.SheafOfModules.TensorExteriorSymmetricAlgebras.injective_submoduleStalkι x,
+  ⟨TensorExteriorSymmetricAlgebras.injective_submoduleStalkι x,
     surjective_stalkMapL_exteriorAnnihilator_ι A d x hxW hW⟩
 
 /-- **The stalk of `det(E)` is free of rank one** at a point whose stalk is free of rank `r` and
@@ -304,8 +304,8 @@ noncomputable def stalkDeterminantTopBasisOfNbhd (x : ↥X) (r : ℕ)
     (bijective_stalkMapL_exteriorAnnihilator_ι A r x hxW hW)
 
 
-variable {E'' : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (A'' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {E'' : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (A'' : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E'')
 
 /-- **The stalk of `det(E) ⊗ det(E'')` is free of rank one** as soon as both factors' stalks
@@ -328,7 +328,7 @@ end Bases
 
 section Through
 
-variable {M N P : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {M N P : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- The stalk map of a composite is the composite of the stalk maps, pointwise. -/
 private theorem stalkMapL_comp_apply (x : ↥X) (φ : M ⟶ N) (ψ : N ⟶ P)
@@ -336,7 +336,7 @@ private theorem stalkMapL_comp_apply (x : ↥X) (φ : M ⟶ N) (ψ : N ⟶ P)
     PresheafOfModules.stalkMapL x ψ.val (PresheafOfModules.stalkMapL x φ.val s) =
       PresheafOfModules.stalkMapL x (φ ≫ ψ).val s :=
   congrFun (congrArg DFunLike.coe
-    (_root_.SheafOfModules.stalkMapL_comp_of_comp_eq_comp x φ ψ (φ ≫ ψ) rfl)) s
+    (stalkMapL_comp_of_comp_eq_comp x φ ψ (φ ≫ ψ) rfl)) s
 
 /-- A morphism is surjective on the stalk at `x` as soon as its composite with a morphism that
 is injective there is. -/
@@ -379,10 +379,10 @@ end Through
 
 section Hit
 
-variable {E : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {E : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E)
-  {S : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {S : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- A section whose image under `ψ` is a wedge of sections puts the wedge of their germs in the
 image of the stalk map. -/
@@ -428,20 +428,20 @@ end Hit
 
 section WedgeLift
 
-variable {E' E E'' : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {E' E E'' : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
-variable (A' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable (A' : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E')
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E)
-  (A'' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A'' : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E'')
   (f : E' ⟶ E) (g : E ⟶ E'') (hfg : f ≫ g = 0)
 
 /-- Multiplying the image of a section of `⋀ⁿ E'` that is a wedge of sections by a wedge of
 sections of `E` gives the wedge of the images with the sections of `E`. -/
 private theorem mul_extHom_wedgeSec_append {n : ℕ}
-    {P : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    {P : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     (u : P ⟶ A'.exteriorPower n) (m : ℕ) (V : (Opens ↥X)ᵒᵖ) (w : P.val.obj V)
     (s : Fin n → E'.val.obj V) (hw : u.val.app V w = wedgeSec A' V n s)
     (l : Fin m → E.val.obj V) :
@@ -457,7 +457,7 @@ private theorem mul_extHom_wedgeSec_append {n : ℕ}
 
 /-- The tensor product with a fixed first factor, computed on a local pure tensor. -/
 private theorem sheafTensor_obj_map_val_app_tensorSheafUnit
-    (F G G' : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+    (F G G' : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
     (φ : G ⟶ G') (V : (Opens ↥X)ᵒᵖ) (x : F.val.obj V) (y : G.val.obj V) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, u, u} Osharp).obj F).map φ).val.app V
         ((PresheafOfModules.tensorSheafUnit F G).app V (x ⊗ₜ y)) =
@@ -477,7 +477,7 @@ image of the section of `P` in `⋀ⁿ E'` is itself a wedge of sections.** This
 which the formula exhibits an element of the image: the value is the wedge of the images of the
 sections of `E'` with arbitrary local lifts of the sections of `E''`. -/
 theorem detComparisonFrom_wedge_append {n : ℕ}
-    {P : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    {P : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     (u : P ⟶ A'.exteriorPower n)
     (hu : ∀ (V : (Opens ↥X)ᵒᵖ) (w : P.val.obj V) (a : E'.val.obj V),
       (A.exterior.mul (n : ℤ) 1).app V
@@ -497,7 +497,7 @@ theorem detComparisonFrom_wedge_append {n : ℕ}
 section of `P` in `⋀ⁿ E'` is the wedge of `s`, the value on `w ⊗ (l₁ ∧ ⋯ ∧ l_m)` is the wedge of
 the images of the `sᵢ` with the `lⱼ`. -/
 theorem wedgeHomFrom_unit_wedge_append {n : ℕ}
-    {P : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    {P : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     (u : P ⟶ A'.exteriorPower n) (m : ℕ) (V : (Opens ↥X)ᵒᵖ) (w : P.val.obj V)
     (s : Fin n → E'.val.obj V) (hw : u.val.app V w = wedgeSec A' V n s)
     (l : Fin m → E.val.obj V) :
@@ -516,7 +516,7 @@ theorem exteriorPowerZeroIso_hom_one (V : (Opens ↥X)ᵒᵖ) :
   have hcomp : (exteriorPowerZeroIso A A'').hom =
       A''.exteriorPieceIso_zero.hom ≫ A.exteriorPieceIso_zero.inv := rfl
   rw [hcomp]
-  refine Eq.trans (_root_.SheafOfModules.comp_val_app_apply _ _ V _) ?_
+  refine Eq.trans (Root.SheafOfModules.comp_val_app_apply _ _ V _) ?_
   rw [A''.exteriorPieceIso_zero_one V, ← A.exteriorPieceIso_zero_one V]
   exact Stacks.SheafOfModules.inv_val_app_hom_val_app A.exteriorPieceIso_zero V _
 
@@ -538,10 +538,10 @@ theorem annTensorExteriorHomZero_unit_wedge (n : ℕ) (V : (Opens ↥X)ᵒᵖ)
       wedgeSec A V (n + 0) (Fin.append (fun i => f.val.app V (s i)) l) := by
   have hone : ((A''.exteriorAnnihilator 0).ι ≫ (exteriorPowerZeroIso A A'').hom).val.app V z =
       wedgeSec A V 0 l := by
-    refine Eq.trans (_root_.SheafOfModules.comp_val_app_apply _ _ V _) ?_
+    refine Eq.trans (Root.SheafOfModules.comp_val_app_apply _ _ V _) ?_
     rw [hz]
     exact exteriorPowerZeroIso_hom_one A A'' V
-  refine Eq.trans (_root_.SheafOfModules.comp_val_app_apply _ _ V _) ?_
+  refine Eq.trans (Root.SheafOfModules.comp_val_app_apply _ _ V _) ?_
   refine Eq.trans (congrArg ((wedgeHomFrom A' A f (A'.exteriorAnnihilator n).ι 0).val.app V)
     (sheafTensor_obj_map_val_app_tensorSheafUnit _ _ _
       ((A''.exteriorAnnihilator 0).ι ≫ (exteriorPowerZeroIso A A'').hom) V w z)) ?_
@@ -566,7 +566,7 @@ theorem annTensorExteriorHom_unit_wedge
         ((PresheafOfModules.tensorSheafUnit (A'.exteriorAnnihilator n).toSheafOfModules
           (A''.exteriorAnnihilator (k + 1)).toSheafOfModules).app V (w ⊗ₜ z)) =
       wedgeSec A V (n + (k + 1)) (Fin.append (fun i => f.val.app V (s i)) l) := by
-  refine Eq.trans (_root_.SheafOfModules.comp_val_app_apply _ _ V _) ?_
+  refine Eq.trans (Root.SheafOfModules.comp_val_app_apply _ _ V _) ?_
   refine Eq.trans (congrArg
     ((detAnnihilatorComparison A' A A'' f g hfg hS n k).val.app V)
     (sheafTensor_obj_map_val_app_tensorSheafUnit _ _ _
@@ -623,12 +623,12 @@ end WedgeLift
 
 section Chart
 
-variable {E' E E'' : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {E' E E'' : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- `Stacks.SheafOfModules.TopWedge.exists_common_germ` with the neighbourhood required to lie
 inside a prescribed one. -/
 theorem exists_common_germ_le
-    (M N : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+    (M N : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
     (x : ↥X) (U : Opens ↥X) (hxU : x ∈ U) {r m : ℕ}
     (v : Fin r → ↑(TopCat.Presheaf.stalk M.val.presheaf x))
     (w : Fin m → ↑(TopCat.Presheaf.stalk N.val.presheaf x)) :
@@ -760,13 +760,13 @@ end Chart
 
 section Vanishing
 
-variable {E' E E'' : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {E' E E'' : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- The exterior powers of a stalk above its rank vanish, over the whole of a neighbourhood on
 which the rank is constant. -/
 @[sga "6 VII 4.1" "special case"]
 theorem subsingleton_exteriorPower_stalk_of_free
-    {F : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    {F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     {r : ℕ} {W : Opens ↥X}
     (hfree : ∀ y ∈ W, Nonempty (↑(TopCat.Presheaf.stalk F.val.presheaf y)
       ≃ₗ[↑(TopCat.Presheaf.stalk Osharp.obj y)]
@@ -801,13 +801,13 @@ end Vanishing
 
 section Iso
 
-variable {E' E E'' : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {E' E E'' : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
-variable (A' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable (A' : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E')
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E)
-  (A'' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A'' : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E'')
   (f : E' ⟶ E) (g : E ⟶ E'') (hfg : f ≫ g = 0)
 
@@ -883,7 +883,7 @@ theorem surjective_stalkMapL_detSummandComparison
     Function.Surjective (PresheafOfModules.stalkMapL x
       (detSummandComparison A' A A'' f g hfg hS n m).val) := by
   refine surjective_stalkMapL_of_injective_comp x _ (A.exteriorAnnihilator (n + m)).ι
-    (_root_.SheafOfModules.TensorExteriorSymmetricAlgebras.injective_submoduleStalkι x) ?_
+    (TensorExteriorSymmetricAlgebras.injective_submoduleStalkι x) ?_
   refine surjective_stalkMapL_of_app_eq_wedgeSec A _ x W hxW
     ((PresheafOfModules.tensorSheafUnit (A'.exteriorAnnihilator n).toSheafOfModules
       (A''.exteriorAnnihilator m).toSheafOfModules).app (op W) (w₀ ⊗ₜ z₀))
@@ -993,7 +993,7 @@ theorem isIso_determinantTensorDeterminantHom
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E''] :
     IsIso (determinantTensorDeterminantHom A' A A'' f g hfg hS) := by
   refine (AlgebraicGeometry.SheafOfModules.isIso_iff_bijective_stalkMap
-    (O := toRingCat (Opens.grothendieckTopology ↥X) Osharp)
+    (O := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)
     (determinantTensorDeterminantHom A' A A'' f g hfg hS)).2 fun x => ?_
   obtain ⟨hinj, hsurj⟩ :=
     bijective_stalkMapL_determinantTensorDeterminantHom A' A A'' f g hfg hS x

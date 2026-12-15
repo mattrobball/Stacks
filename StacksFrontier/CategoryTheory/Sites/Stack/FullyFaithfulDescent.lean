@@ -47,15 +47,18 @@ projection lifts `𝟙 z` to a morphism between them, whose `𝒯₁`-component 
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v u₁ u₂ u₃ u₄
 
-variable {𝒞 : Type u₁} [Category.{v} 𝒞]
-  {𝒮₁ : Type u₂} [Category.{v} 𝒮₁] {𝒮₂ : Type u₃} [Category.{v} 𝒮₂]
-  {𝒯₁ : Type u₄} [Category.{v} 𝒯₁]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v} 𝒞]
+  {𝒮₁ : Type u₂} [CategoryTheory.Category.{v} 𝒮₁] {𝒮₂ : Type u₃} [CategoryTheory.Category.{v} 𝒮₂]
+  {𝒯₁ : Type u₄} [CategoryTheory.Category.{v} 𝒯₁]
   {p𝒮₁ : 𝒮₁ ⥤ 𝒞} {p𝒮₂ : 𝒮₂ ⥤ 𝒞} {p𝒯₁ : 𝒯₁ ⥤ 𝒞} {F : 𝒮₂ ⥤ 𝒮₁} {G : 𝒯₁ ⥤ 𝒮₁}
 
 /-- **Full faithfulness descends along a locally essentially surjective base change.** In a
@@ -69,9 +72,9 @@ covering sieve along which the base change of `G x` comes from `𝒮₂`, a morp
 `G (f^* x)` makes two objects of the 2-fibre product with one first component, and the lift of
 the identity of that component along the first projection carries the preimage sought. -/
 theorem full_and_faithful_of_full_and_faithful_fst (hFeq : F ⋙ p𝒮₁ = p𝒮₂)
-    (hGeq : G ⋙ p𝒮₁ = p𝒯₁) (hgpd₁ : p𝒮₁.IsFiberedInGroupoids)
-    (hgpdT : p𝒯₁.IsFiberedInGroupoids) {J : GrothendieckTopology 𝒞}
-    (hstack₁ : p𝒮₁.IsStack J) (hstack : p𝒯₁.IsStack J)
+    (hGeq : G ⋙ p𝒮₁ = p𝒯₁) (hgpd₁ : (IsFiberedInGroupoids p𝒮₁))
+    (hgpdT : (IsFiberedInGroupoids p𝒯₁)) {J : CategoryTheory.GrothendieckTopology 𝒞}
+    (hstack₁ : (IsStack p𝒮₁ J)) (hstack : (IsStack p𝒯₁ J))
     (hloc : LocallyEssSurjOnFibers hgpd₁.isFibered hFeq J)
     (hfull : (TwoFibreProductOver.fst p𝒮₂ p𝒯₁ p𝒮₁ F G).Full)
     (hfaith : (TwoFibreProductOver.fst p𝒮₂ p𝒯₁ p𝒮₁ F G).Faithful) :
@@ -90,13 +93,13 @@ theorem full_and_faithful_of_full_and_faithful_fst (hFeq : F ⋙ p𝒮₁ = p�
   intro U x y
   obtain ⟨R, hR, hRess⟩ := hloc U ((Fiber.mapOfComp p𝒯₁ p𝒮₁ G hGeq U).obj x)
   refine ⟨R, hR, fun {V} f hf => ⟨fun α β h => ?_, fun ψ => ?_⟩⟩
-  · exact Fiber.hom_ext (G.map_injective (congrArg Fiber.fiberInclusion.map h))
+  · exact CategoryTheory.Functor.Fiber.hom_ext (G.map_injective (congrArg CategoryTheory.Functor.Fiber.fiberInclusion.map h))
   obtain ⟨z, ⟨e⟩⟩ := hRess f hf
   let E := e ≪≫ mapPullbackFiberIso' hG x f
-  have : IsGroupoid (p𝒮₁.Fiber V) := hgpd₁.fiber_isGroupoid V
+  have : CategoryTheory.IsGroupoid (p𝒮₁.Fiber V) := hgpd₁.fiber_isGroupoid V
   let ψ' : (Fiber.mapOfComp p𝒯₁ p𝒮₁ G hGeq V).obj (pullbackFiber p𝒯₁ x f) ⟶
       (Fiber.mapOfComp p𝒯₁ p𝒮₁ G hGeq V).obj (pullbackFiber p𝒯₁ y f) := ψ
-  let E' := E ≪≫ asIso ψ'
+  let E' := E ≪≫ CategoryTheory.asIso ψ'
   let P (w : p𝒯₁.Fiber V)
       (E : (Fiber.mapOfComp p𝒮₂ p𝒮₁ F hFeq V).obj z ≅
         (Fiber.mapOfComp p𝒯₁ p𝒮₁ G hGeq V).obj w) : TwoFibreProductOver p𝒮₂ p𝒯₁ p𝒮₁ F G :=
@@ -105,19 +108,20 @@ theorem full_and_faithful_of_full_and_faithful_fst (hFeq : F ⋙ p𝒮₁ = p�
       y := w.val
       hx := z.property
       hy := w.property
-      iso := Fiber.fiberInclusion.mapIso E
+      iso := CategoryTheory.Functor.Fiber.fiberInclusion.mapIso E
       vertical := E.hom.property }
   let Φ : P _ E ⟶ P _ E' := (TwoFibreProductOver.fst p𝒮₂ p𝒯₁ p𝒮₁ F G).preimage (𝟙 z.val)
   have hΦa : Φ.a = 𝟙 z.val := (TwoFibreProductOver.fst p𝒮₂ p𝒯₁ p𝒮₁ F G).map_preimage _
   have hbase : Φ.hbase = 𝟙 V := by
     rw [TwoFibreProductOver.Hom.hbase_eq, hΦa]
     simp [P]
-  refine ⟨⟨Φ.b, hbase ▸ Φ.hb⟩, Fiber.hom_ext ?_⟩
+  refine ⟨⟨Φ.b, hbase ▸ Φ.hb⟩, CategoryTheory.Functor.Fiber.hom_ext ?_⟩
   have hw := Φ.w
-  rw [hΦa, F.map_id, Category.id_comp] at hw
+  rw [hΦa, F.map_id, CategoryTheory.Category.id_comp] at hw
   change G.map Φ.b = ψ.val
-  exact (cancel_epi (Fiber.fiberInclusion.mapIso E).hom).1 hw.symm
+  exact (CategoryTheory.cancel_epi (CategoryTheory.Functor.Fiber.fiberInclusion.mapIso E).hom).1 hw.symm
 
 end Functor
 
 end CategoryTheory
+end Stacks

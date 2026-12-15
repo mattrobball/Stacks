@@ -113,12 +113,12 @@ def SubsheafLevelDichotomy {X : Scheme.{u}} (F : EtaleModules.{u, 0} Λ X) (ℓ 
 /-- **The subsheaf level dichotomy from the monodromy**: on an integral normal scheme, a locally
 constant sheaf of finite type whose monodromy modules satisfy the level dichotomy at every
 geometric point satisfies the subsheaf level dichotomy. -/
-theorem subsheafLevelDichotomy_of_monodromy [Finite Λ] (B : BigEtaleSite.{u}) {X : Scheme.{u}}
-    (hXB : B.Contains X) [IsIntegral X] [IsNormal X] {F : EtaleModules.{u, 0} Λ X}
+theorem subsheafLevelDichotomy_of_monodromy [Finite Λ] (B : AlgebraicGeometry.BigEtaleSite.{u}) {X : Scheme.{u}}
+    (hXB : B.Contains X) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] {F : EtaleModules.{u, 0} Λ X}
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ X.smallEtaleTopology F)
     (ℓ N c₀ : ℕ)
-    (hdich : ∀ x : GeometricPoint X, ContinuousModuleLevelDichotomy
-      ((finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B (B.obj X hXB) x Λ).functor.obj
+    (hdich : ∀ x : AlgebraicGeometry.GeometricPoint X, ContinuousModuleLevelDichotomy
+      ((AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B (B.obj X hXB) x Λ).functor.obj
         ⟨F, hF⟩) ℓ N c₀) :
     SubsheafLevelDichotomy F ℓ N c₀ := fun _ κ _ U _ hK hκ =>
   exists_inverseImage_comp_eq_nsmul_of_monodromy B hXB κ hF U hK ℓ N c₀ hdich hκ

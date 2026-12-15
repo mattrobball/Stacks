@@ -43,6 +43,7 @@ Every map in the composite is named, so the comparison is a `def` and not a mere
 * [Stacks Project, Lemma 60.21.2, Tag 07LD](https://stacks.math.columbia.edu/tag/07LD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -54,7 +55,7 @@ attribute [local instance high]
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicTopology Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.AlgebraicTopology Opposite Simplicial
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
 
@@ -160,3 +161,4 @@ def wholeSpaceRowZeroCohomologyIsoOfQuasiIso
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

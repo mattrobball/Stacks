@@ -63,15 +63,17 @@ of `CategoryTheory.uliftYoneda`.
 * [Stacks Project, Tag 0AJ9](https://stacks.math.columbia.edu/tag/0AJ9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism out of a coproduct of pointwise `u`-small fppf sheaves is étale as soon as its
 restriction to every summand is**, for a value universe independent of the universe of the
@@ -113,7 +115,7 @@ theorem isEtaleULift_of_isColimit_cofan {I : Type v} [Small.{u} I]
     infer_instance
   have _ : Mono (ι i).hom := Sheaf.mono_hom_cofan_inj_bigFppfOver_ulift B S hS hQ ι hP i
   have hψ : (etaleOnSite B S hS).relative (uliftYoneda.{w}) (uliftYonedaEquiv.{w}.symm z) :=
-    MorphismProperty.relative_of_comp_mono (uliftYoneda.{w}) _ _ (ι i).hom
+    CategoryTheory.MorphismProperty.relative_of_comp_mono (uliftYoneda.{w}) _ _ (ι i).hom
       (hfac ▸ relative_comp B S hS hpi hφ)
   have hres := hetale i (W' i) (uliftYonedaEquiv.{w}.symm z) hψ
   rwa [← Category.assoc, hfac, Category.assoc] at hres
@@ -178,25 +180,25 @@ theorem isRepresentableEtale_of_isColimit_cofan {I : Type v} [Small.{u} I]
       (GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable _)
   choose hrepi hetalei using hg
   have key : ∀ (U : BigFppfOver B S hS) (ξ : (uliftYoneda.{w}).obj U ⟶ W.obj),
-      IsAlgebraicSpaceULift.{w} B S hS (pullback ξ a.hom) ∧
+      IsAlgebraicSpaceULift.{w} B S hS (Limits.pullback ξ a.hom) ∧
         IsEtaleULift.{w} B S hS (pullback.fst ξ a.hom) := by
     intro U ξ
     let Ush : Sheaf J (Type (max w u)) := ⟨(uliftYoneda.{w}).obj U, hsheaf U⟩
     let t : Ush ⟶ W := ObjectProperty.homMk ξ
     obtain ⟨l, hlfst, -, ⟨hcofan⟩⟩ :=
-      Sheaf.exists_isColimit_cofan_pullback_of_comp J ι hP a t
+      CategoryTheory.Sheaf.exists_isColimit_cofan_pullback_of_comp J ι hP a t
     -- each summand of the base change is an algebraic space, and étale over the point
-    have halg : ∀ i, IsAlgebraicSpaceULift.{w} B S hS (pullback t (ι i ≫ a)).obj := fun i =>
-      isAlgebraicSpaceULift_of_iso B S hS (Sheaf.pullbackObjIso t (ι i ≫ a)).symm
+    have halg : ∀ i, IsAlgebraicSpaceULift.{w} B S hS (Limits.pullback t (ι i ≫ a)).obj := fun i =>
+      isAlgebraicSpaceULift_of_iso B S hS (CategoryTheory.Sheaf.pullbackObjIso t (ι i ≫ a)).symm
         (hrepi i U ξ)
     have hpiece : ∀ i, IsEtaleULift.{w} B S hS (pullback.fst t (ι i ≫ a)).hom := by
       intro i
-      rw [← Sheaf.pullbackObjIso_hom_fst t (ι i ≫ a)]
+      rw [← CategoryTheory.Sheaf.pullbackObjIso_hom_fst t (ι i ≫ a)]
       exact (isEtaleULift_iso_hom_comp_iff B S hS _ _).mpr (hetalei i U ξ)
     -- the base change is an algebraic space, by Stacks 02WQ in this value universe
     choose Uat fat hfsurj hfetale using fun i => (halg i).exists_atlas
     obtain ⟨V, j, ⟨hVcol⟩⟩ := hV Uat
-    have halgtot : IsAlgebraicSpaceULift.{w} B S hS (pullback t a).obj :=
+    have halgtot : IsAlgebraicSpaceULift.{w} B S hS (Limits.pullback t a).obj :=
       isAlgebraicSpaceULift_coproduct B S hS halg l hcofan Uat fat hfsurj hfetale hVcol
     -- and it is étale over the point, by the étale half
     have hetaletot : IsEtaleULift.{w} B S hS (pullback.fst t a).hom := by
@@ -207,13 +209,14 @@ theorem isRepresentableEtale_of_isColimit_cofan {I : Type v} [Small.{u} I]
           ((uliftYoneda.{w}).preimage (φ ≫ (pullback.fst t a).hom))
       · intro i
         rw [show (l i).hom ≫ (pullback.fst t a).hom = (pullback.fst t (ι i ≫ a)).hom from
-          congrArg (fun k : pullback t (ι i ≫ a) ⟶ Ush => k.hom) (hlfst i)]
+          congrArg (fun k : Limits.pullback t (ι i ≫ a) ⟶ Ush => k.hom) (hlfst i)]
         exact hpiece i
-    refine ⟨isAlgebraicSpaceULift_of_iso B S hS (Sheaf.pullbackObjIso t a) halgtot, ?_⟩
-    rw [← Sheaf.pullbackObjIso_hom_fst t a] at hetaletot
+    refine ⟨isAlgebraicSpaceULift_of_iso B S hS (CategoryTheory.Sheaf.pullbackObjIso t a) halgtot, ?_⟩
+    rw [← CategoryTheory.Sheaf.pullbackObjIso_hom_fst t a] at hetaletot
     exact (isEtaleULift_iso_hom_comp_iff B S hS _ _).mp hetaletot
   exact ⟨fun U ξ => (key U ξ).1, fun U ξ => (key U ξ).2⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

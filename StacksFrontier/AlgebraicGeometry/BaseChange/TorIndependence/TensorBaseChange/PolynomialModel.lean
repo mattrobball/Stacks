@@ -31,12 +31,14 @@ the derived base change.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open scoped TensorProduct ChangeOfRings
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -168,7 +170,7 @@ theorem quasiIso_baseChangeFunctor_map [Module.Flat R R₀]
 
 variable (R R₀) in
 /-- Base change preserves K-flatness of complexes. -/
-theorem kFlat_baseChangeFunctor_obj {X : CochainComplex (ModuleCat.{u} R) ℤ} (hX : X.KFlat) :
+theorem kFlat_baseChangeFunctor_obj {X : CochainComplex (ModuleCat.{u} R) ℤ} (hX : (Stacks.CochainComplex.KFlat X)) :
     CochainComplex.KFlat (((baseChangeFunctor R R₀).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj X) :=
   CochainComplex.KFlat.of_iso
@@ -198,7 +200,7 @@ variable [Module.Flat R R₀]
 variable {F} in
 /-- Base change to `R₀` followed by the tensor product with a K-flat `F` inverts
 quasi-isomorphisms. -/
-theorem baseModelFunctor_inverts (hF : F.KFlat) :
+theorem baseModelFunctor_inverts (hF : (Stacks.CochainComplex.KFlat F)) :
     (HomologicalComplex.quasiIso (ModuleCat.{u} R) (ComplexShape.up ℤ)).IsInvertedBy
       (baseModelFunctor R F ⋙ DerivedCategory.Q) := by
   intro X Y f hf
@@ -208,7 +210,7 @@ theorem baseModelFunctor_inverts (hF : F.KFlat) :
     (((baseChangeFunctor R R₀).mapHomologicalComplex (ComplexShape.up ℤ)).map f)
   exact (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).2 this
 
-variable {F} (hF : F.KFlat)
+variable {F} (hF : (Stacks.CochainComplex.KFlat F))
 
 /-- The functor `D(R) ⥤ D(R₀)`, `X ↦ (R₀ ⊗_R X) ⊗_{R₀} F`, for a K-flat `F`. -/
 def baseModelDerived : DerivedCategory (ModuleCat.{u} R) ⥤ DerivedCategory (ModuleCat.{u} R₀) :=
@@ -239,7 +241,7 @@ def baseModelDerivedComparison :
 
 /-- At a K-flat complex the comparison of `baseModelDerived` is invertible. -/
 theorem isIso_baseModelDerivedComparison_app [QuasiIso ε] (K : CochainComplex (ModuleCat.{u} R) ℤ)
-    (hK : K.KFlat) : IsIso ((baseModelDerivedComparison (R := R) ε hF).app K) := by
+    (hK : (Stacks.CochainComplex.KFlat K)) : IsIso ((baseModelDerivedComparison (R := R) ε hF).app K) := by
   have hbc := kFlat_baseChangeFunctor_obj R R₀ hK
   have : QuasiIso
       ((((baseChangeFunctor R R₀).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ◁ ε) :=
@@ -311,7 +313,7 @@ theorem baseModelLift_fac [QuasiIso ε] (X : CochainComplex (ModuleCat.{u} R) �
 /-- The comparison `baseModelLift` from derived base change to `R'`, read in `D(R₀)`, to
 `baseModelDerived` is an isomorphism. -/
 instance isIso_baseModelLift [QuasiIso ε] : IsIso (baseModelLift (R := R) ε hF) := by
-  have hQ : ∀ P : CochainComplex (ModuleCat.{u} R) ℤ, P.KFlat →
+  have hQ : ∀ P : CochainComplex (ModuleCat.{u} R) ℤ, (Stacks.CochainComplex.KFlat P) →
       IsIso ((baseModelLift (R := R) ε hF).app (DerivedCategory.Q.obj P)) := by
     intro P hP
     have := (totalDerivedExtensionScalars.{u, u, u} (algebraMap R R')).comparison_isIso_of_kFlat
@@ -329,3 +331,4 @@ instance isIso_baseModelLift [QuasiIso ε] : IsIso (baseModelLift (R := R) ε hF
 end Model
 
 end RingTheory.TorIndependence
+end Stacks

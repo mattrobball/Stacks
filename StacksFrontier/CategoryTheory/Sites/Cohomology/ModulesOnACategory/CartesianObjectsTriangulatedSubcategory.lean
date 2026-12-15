@@ -107,7 +107,7 @@ instance isCartesian_isClosedUnderIsomorphisms :
 `QC(O)` is a saturated (thick) subcategory of `D(O)`. -/
 @[stacks 0GYW "saturated"]
 instance isCartesian_isSaturated :
-    ObjectProperty.IsSaturated (Stacks.ModulesOnACategory.CartesianObjects.IsCartesian O hO) :=
+    CategoryTheory.ObjectProperty.IsSaturated (Stacks.ModulesOnACategory.CartesianObjects.IsCartesian O hO) :=
   Stacks.ModulesOnACategory.QuasiCoherentEquivalence.isQC_isSaturated
     (Stacks.ModulesOnACategory.CartesianObjects.canonicalBaseChangeData O hO)
 

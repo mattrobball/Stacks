@@ -47,12 +47,14 @@ formal-smoothness criterion of Tag 09E7.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
-open Polynomial IntermediateField
-open scoped TensorProduct
+open _root_.Polynomial _root_.IntermediateField
+open scoped _root_.TensorProduct
 
 theorem minpoly_eq_X_pow_sub_C_of_adjoin_eq_top
     (F E : Type*) [Field F] [Field E] [Algebra F E] [Module.Finite F E]
@@ -746,3 +748,4 @@ theorem integralClosureBaseChange_isPrincipalIdealRing_of_finite
       (finite_setOf_isMaximal_of_finite B D.B₁) hDB⟩
 
 end IsDiscreteValuationRing
+end Stacks

@@ -78,43 +78,45 @@ structured arrows of `C`, whose objects involve the morphisms of `C`.
 * [Stacks Project, Tag 00ZS](https://stacks.math.columbia.edu/tag/00ZS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe t z u₁ v₁
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 /-- Essential smallness is preserved by enlarging the witnessing universe: a category
 equivalent to a small category with objects and morphisms in `Type z` is equivalent to one with
 objects and morphisms in `Type (max z t)`. -/
-public theorem essentiallySmall_lift (C : Type u₁) [Category.{v₁} C] [EssentiallySmall.{z} C] :
-    EssentiallySmall.{max z t} C :=
-  EssentiallySmall.mk' ((equivSmallModel C).trans
-    (AsSmall.equiv : SmallModel.{z} C ≌ AsSmall.{t} (SmallModel.{z} C)))
+public theorem essentiallySmall_lift (C : Type u₁) [CategoryTheory.Category.{v₁} C] [CategoryTheory.EssentiallySmall.{z} C] :
+    CategoryTheory.EssentiallySmall.{max z t} C :=
+  CategoryTheory.EssentiallySmall.mk' ((CategoryTheory.equivSmallModel C).trans
+    (CategoryTheory.AsSmall.equiv : CategoryTheory.SmallModel.{z} C ≌ CategoryTheory.AsSmall.{t} (CategoryTheory.SmallModel.{z} C)))
 
-variable {C : Type u₁} [Category.{v₁} C] (J : GrothendieckTopology C) [EssentiallySmall.{z} C]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] (J : CategoryTheory.GrothendieckTopology C) [CategoryTheory.EssentiallySmall.{z} C]
 
 /-- Presheaves of abelian groups with sections in `max v z` on a site which is essentially
 small at `z` admit a sheafification which preserves finite limits.  The universe of the
 sections need not contain the universe of the objects of the site. -/
 @[sga "3 IV 4.3.16" "partial"]
 public theorem hasSheafify_addCommGrpCat_of_essentiallySmall :
-    HasSheafify J AddCommGrpCat.{max v₁ z} :=
-  have : EssentiallySmall.{max v₁ z} C := essentiallySmall_lift C
+    CategoryTheory.HasSheafify J AddCommGrpCat.{max v₁ z} :=
+  have : CategoryTheory.EssentiallySmall.{max v₁ z} C := essentiallySmall_lift C
   GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{max v₁ z, v₁, u₁} J
 
 /-- The sheafification of presheaves of abelian groups with sections in `max v z` on a site
 which is essentially small at `z`, as a left adjoint of the inclusion of sheaves. -/
 public theorem hasWeakSheafify_addCommGrpCat_of_essentiallySmall :
-    HasWeakSheafify J AddCommGrpCat.{max v₁ z} :=
+    CategoryTheory.HasWeakSheafify J AddCommGrpCat.{max v₁ z} :=
   (hasSheafify_addCommGrpCat_of_essentiallySmall J).isRightAdjoint
 
 /-- On a site which is essentially small at `z`, the presheaf of sections of a sheaf of abelian
 groups with sections in `max v z` is a sheaf of sets.  The universe of the sections need not
 contain the universe of the objects of the site. -/
 public theorem hasSheafCompose_forget_addCommGrpCat_of_essentiallySmall :
-    J.HasSheafCompose (forget AddCommGrpCat.{max v₁ z}) :=
-  have : EssentiallySmall.{max v₁ z} C := essentiallySmall_lift C
+    J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{max v₁ z}) :=
+  have : CategoryTheory.EssentiallySmall.{max v₁ z} C := essentiallySmall_lift C
   inferInstance
 
 /-- On a site which is essentially small at `z`, a morphism of presheaves of abelian groups
@@ -123,21 +125,23 @@ locally injective and locally surjective.  The universe of the sections need not
 universe of the objects of the site. -/
 public theorem wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall :
     J.WEqualsLocallyBijective AddCommGrpCat.{max v₁ z} :=
-  have : EssentiallySmall.{max v₁ z} C := essentiallySmall_lift C
-  GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall J
+  have : CategoryTheory.EssentiallySmall.{max v₁ z} C := essentiallySmall_lift C
+  CategoryTheory.GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall J
 
 namespace GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 /-- On a site which is essentially small at `z`, a morphism of presheaves of sets in `z` becomes
 an isomorphism after sheafification exactly when it is locally injective and locally surjective. -/
 public theorem wEqualsLocallyBijective_type : J.WEqualsLocallyBijective (Type z) :=
-  have (X : Cᵒᵖ) : Limits.HasLimitsOfShape
-      (StructuredArrow X (equivSmallModel C).inverse.op) (Type z) :=
-    Limits.hasLimitsOfShape_of_essentiallySmall.{z} _ _
-  WEqualsLocallyBijective.ofEssentiallySmall (A := Type z) J
+  have (X : Cᵒᵖ) : CategoryTheory.Limits.HasLimitsOfShape
+      (CategoryTheory.StructuredArrow X (CategoryTheory.equivSmallModel C).inverse.op) (Type z) :=
+    CategoryTheory.Limits.hasLimitsOfShape_of_essentiallySmall.{z} _ _
+  CategoryTheory.GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall (A := Type z) J
 
 end GrothendieckTopology
 
 end CategoryTheory
 
 end
+end Stacks

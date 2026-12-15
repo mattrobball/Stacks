@@ -153,7 +153,7 @@ public theorem ratio_mul {j j' : ℕ} (g : powSections L j) (g' : powSections L 
         = (mulMap g' j ≫ powCongr L (Nat.add_comm j' j)).app ⊤
           (globalSection X _ u) := by
     intro u
-    rw [← mul_comm' g' u, globalSection_comp, Scheme.Modules.Hom.comp_app]
+    rw [← GradedSections.mul_comm' g' u, globalSection_comp, Scheme.Modules.Hom.comp_app]
     rfl
   have houter : resTop (natTensorPow L (j + j')) (globalSection X _ (mul s g')) V
       = ratio L g hg s • resTop (natTensorPow L (j + j')) (globalSection X _ (mul g g')) V := by

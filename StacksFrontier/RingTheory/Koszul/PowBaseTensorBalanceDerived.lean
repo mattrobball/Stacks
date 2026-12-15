@@ -105,9 +105,10 @@ that `D(B, d)` is `D(R)`; leaving it arbitrary is a generalization.
   pro-isomorphic inverse systems.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -182,9 +183,9 @@ theorem nonempty_iso_of_isDerivedLimit_powBaseTensorBalance
     [HasProduct fun k : ℕ =>
       (powBaseDegreeZeroDerivedTensorTower f t hb bimod bimodTrans).tower.obj (op k)]
     (K K' : DifferentialGradedModule.derivedCategory' B)
-    (hK : Pretriangulated.IsDerivedLimit
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit
       (powBaseTensorDerivedTensorTower f t hb bimod bimodTrans).tower K)
-    (hK' : Pretriangulated.IsDerivedLimit
+    (hK' : CategoryTheory.Pretriangulated.IsDerivedLimit
       (powBaseDegreeZeroDerivedTensorTower f t hb bimod bimodTrans).tower K') :
     Nonempty (K ≅ K') :=
   DerivedTensorTower.nonempty_iso_of_isDerivedLimit _ _
@@ -194,3 +195,4 @@ theorem nonempty_iso_of_isDerivedLimit_powBaseTensorBalance
 end Koszul
 
 end
+end Stacks

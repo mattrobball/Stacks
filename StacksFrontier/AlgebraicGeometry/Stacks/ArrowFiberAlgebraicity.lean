@@ -56,15 +56,17 @@ properties of the object it identifies, not the identification. Stacks 0AMM is c
 restated.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 02X2** at the categorical product: the product of two algebraic spaces over `S`,
 taken in presheaves on the big fppf site, is an algebraic space.
@@ -139,7 +141,7 @@ theorem isLocallyOfFiniteType_arrowFiber_fst
     fun _ _ f => IsLocallyOfFiniteType B S hS f.hom
   have : P.IsStableUnderBaseChange :=
     holdsOnEveryEtaleChart_isStableUnderBaseChange B S hS
-      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := P)
     (AlgebraicSpaces.isPullback_fiberProduct B S hS points endpoints).flip he
@@ -147,3 +149,4 @@ theorem isLocallyOfFiniteType_arrowFiber_fst
 end AlgebraicGeometry.Space
 
 end
+end Stacks

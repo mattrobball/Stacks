@@ -166,10 +166,10 @@ section Pigeonhole
 
 open Stacks.Sites Stacks.SheafOfModules.ImageSubsheaf
 
-attribute [local instance] hasSheafCompose_forget₂_ringCat
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable {X : RingedSite.{u, u, u}} {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}} {r : ℕ}
+  (f : Fin r → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **A section of `ℐ^m` lies locally in the `m`-th power of the objectwise ideal spanned by the
 generators.**
@@ -178,10 +178,10 @@ The sections of `ℐ = (f_1, …, f_r)` over an object are only *locally* `𝒪`
 the `f_i`, so a product of `m` of them is only locally a product of `m` combinations; two
 covering sieves have a covering intersection, which is what makes the statement survive both the
 product and the sum in `Submodule.mul_induction_on`. -/
-theorem exists_sieve_pow_sectionSpan : ∀ (m : ℕ) {U : X.Cᵒᵖ} {x : X.O.obj.obj U},
-    x ∈ sectionIdeal (generatedIdealSheaf f) U ^ m →
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.exists_sieve_pow_sectionSpan : ∀ (m : ℕ) {U : X.Cᵒᵖ} {x : X.O.obj.obj U},
+    x ∈ sectionIdeal (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) U ^ m →
       ∃ S : Sieve U.unop, S ∈ X.J U.unop ∧ ∀ ⦃W : X.C⦄ (g : W ⟶ U.unop), S g →
-        (X.O.obj.map g.op).hom x ∈ sectionSpan f (op W) ^ m := by
+        (X.O.obj.map g.op).hom x ∈ Stacks.AlgebraicGeometry.RingedSite.sectionSpan f (op W) ^ m := by
   intro m
   induction m with
   | zero =>
@@ -196,7 +196,7 @@ theorem exists_sieve_pow_sectionSpan : ∀ (m : ℕ) {U : X.Cᵒᵖ} {x : X.O.ob
       · intro a ha b hb
         obtain ⟨Sa, hSa, hahyp⟩ :=
           Stacks.SheafOfModules.exists_sieve_of_mem_sheafifySubmodule
-            (N := presheafGeneratedIdeal f) (x := a) ha
+            (N := Stacks.AlgebraicGeometry.RingedSite.presheafGeneratedIdeal f) (x := a) ha
         obtain ⟨Sb, hSb, hbhyp⟩ := ih hb
         refine ⟨Sa ⊓ Sb, X.J.intersection_covering hSa hSb, fun W g hg => ?_⟩
         rw [map_mul, pow_succ']
@@ -211,35 +211,35 @@ theorem exists_sieve_pow_sectionSpan : ∀ (m : ℕ) {U : X.Cᵒᵖ} {x : X.O.ob
 variable (n : ℕ) (ℱ : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
 
 /-- The value of the generator scalar `f_i^{n+1}` on a section `z` of `ℱ` is `f_i^{n+1} • z`. -/
-private theorem koszulScalarOn_koszulGenExp_app (U : X.Cᵒᵖ) (i : Fin r) (z : ℱ.val.obj U) :
-    (koszulScalarOn X f (koszulGenExp n i) ℱ).val.app U z =
-      globalSectionVal (f i) U ^ (n + 1) • z := by
-  rw [koszulScalarOn_app]
+private theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulScalarOn_koszulGenExp_app (U : X.Cᵒᵖ) (i : Fin r) (z : ℱ.val.obj U) :
+    (Stacks.AlgebraicGeometry.RingedSite.koszulScalarOn X f (Stacks.AlgebraicGeometry.RingedSite.koszulGenExp n i) ℱ).val.app U z =
+      Stacks.AlgebraicGeometry.RingedSite.globalSectionVal (f i) U ^ (n + 1) • z := by
+  rw [Stacks.AlgebraicGeometry.RingedSite.koszulScalarOn_app]
   exact congrArg (· • z) (Stacks.Algebraization.koszulValue_koszulGenExp X f n U i)
 
 /-- **`f_i^{n+1} · z` is a value of the Koszul generator map on `ℱ`**: it is the image of the
 section of the `r`-fold product of copies of `ℱ` supported in the `i`-th factor at `z`. -/
-theorem pow_globalSectionVal_smul_mem_rangeSubmodule_koszulGeneratorsMap (U : X.Cᵒᵖ) (i : Fin r)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.pow_globalSectionVal_smul_mem_rangeSubmodule_koszulGeneratorsMap (U : X.Cᵒᵖ) (i : Fin r)
     (z : ℱ.val.obj U) :
-    globalSectionVal (f i) U ^ (n + 1) • z ∈
-      (rangeSubmodule (koszulGeneratorsMap X f n ℱ)).obj U := by
+    Stacks.AlgebraicGeometry.RingedSite.globalSectionVal (f i) U ^ (n + 1) • z ∈
+      (rangeSubmodule (Stacks.AlgebraicGeometry.RingedSite.koszulGeneratorsMap X f n ℱ)).obj U := by
   refine ⟨(Stacks.Algebraization.koszulSingle X ℱ i).val.app U z, ?_⟩
   exact (congrArg (fun φ : ℱ ⟶ ℱ => φ.val.app U z)
     (Stacks.Algebraization.koszulSingle_comp_koszulGeneratorsMap X f n ℱ i)).trans
-      (koszulScalarOn_koszulGenExp_app f n ℱ U i z)
+      (Stacks.AlgebraicGeometry.RingedSite.koszulScalarOn_koszulGenExp_app f n ℱ U i z)
 
 /-- **An `𝒪`-linear combination of the `f_i^{n+1}`, acting on a section of `ℱ`, is a value of
 the Koszul generator map.** The generators themselves are handled by
 `AlgebraicGeometry.RingedSite.pow_globalSectionVal_smul_mem_rangeSubmodule_koszulGeneratorsMap`,
 and the objectwise range is a submodule, which closes the induction over the span. -/
-theorem smul_mem_rangeSubmodule_koszulGeneratorsMap (U : X.Cᵒᵖ) {a : X.O.obj.obj U}
-    (ha : a ∈ Ideal.span (Set.range fun i => globalSectionVal (f i) U ^ (n + 1)))
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.smul_mem_rangeSubmodule_koszulGeneratorsMap (U : X.Cᵒᵖ) {a : X.O.obj.obj U}
+    (ha : a ∈ Ideal.span (Set.range fun i => Stacks.AlgebraicGeometry.RingedSite.globalSectionVal (f i) U ^ (n + 1)))
     (z : ℱ.val.obj U) :
-    a • z ∈ (rangeSubmodule (koszulGeneratorsMap X f n ℱ)).obj U := by
+    a • z ∈ (rangeSubmodule (Stacks.AlgebraicGeometry.RingedSite.koszulGeneratorsMap X f n ℱ)).obj U := by
   induction ha using Submodule.span_induction with
   | mem x hx =>
       obtain ⟨i, rfl⟩ := hx
-      exact pow_globalSectionVal_smul_mem_rangeSubmodule_koszulGeneratorsMap f n ℱ U i z
+      exact Stacks.AlgebraicGeometry.RingedSite.pow_globalSectionVal_smul_mem_rangeSubmodule_koszulGeneratorsMap f n ℱ U i z
   | zero =>
       rw [zero_smul]
       exact zero_mem _
@@ -256,11 +256,11 @@ spanned by `f_1, …, f_r` over an object lies in the ideal spanned by the `f_i^
 This is `Stacks.AlgebraicGeometry.IdealPowerSections.span_range_pow_le_span_range_pow` at
 `ι = Fin r`: a product of `r(n+1)+1` of the generators must repeat one of them at least `n+1`
 times. -/
-theorem sectionSpan_pow_le_span_pow_globalSectionVal (U : X.Cᵒᵖ) :
-    sectionSpan f U ^ (r * (n + 1) + 1) ≤
-      Ideal.span (Set.range fun i => globalSectionVal (f i) U ^ (n + 1)) := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.sectionSpan_pow_le_span_pow_globalSectionVal (U : X.Cᵒᵖ) :
+    Stacks.AlgebraicGeometry.RingedSite.sectionSpan f U ^ (r * (n + 1) + 1) ≤
+      Ideal.span (Set.range fun i => Stacks.AlgebraicGeometry.RingedSite.globalSectionVal (f i) U ^ (n + 1)) := by
   have h := Stacks.AlgebraicGeometry.IdealPowerSections.span_range_pow_le_span_range_pow
-    (fun i : Fin r => globalSectionVal (f i) U) (n + 1)
+    (fun i : Fin r => Stacks.AlgebraicGeometry.RingedSite.globalSectionVal (f i) U) (n + 1)
   rwa [Fintype.card_fin] at h
 
 /-- **The pigeonhole containment** `ℐ^{r(n+1)+1}ℱ ⊆ (f_1^{n+1}, …, f_r^{n+1})ℱ`, at an arbitrary
@@ -281,17 +281,17 @@ subsheaf is the closure of the objectwise range under local membership
 
 Nothing Noetherian, coherent or quasi-compact is used, and the exponent does not depend on
 `ℱ`. -/
-theorem idealPowSmul_le_imageSubmodule_koszulGeneratorsMap :
-    idealPowSmul (M := ℱ) (generatedIdealSheaf f) (r * (n + 1) + 1) ⊤ ≤
-      imageSubmodule (koszulGeneratorsMap X f n ℱ) := by
-  refine (idealPowSmul_le_iff (generatedIdealSheaf f) (r * (n + 1) + 1) ⊤ _).2 fun U =>
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.idealPowSmul_le_imageSubmodule_koszulGeneratorsMap :
+    idealPowSmul (M := ℱ) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) (r * (n + 1) + 1) ⊤ ≤
+      imageSubmodule (Stacks.AlgebraicGeometry.RingedSite.koszulGeneratorsMap X f n ℱ) := by
+  refine (idealPowSmul_le_iff (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) (r * (n + 1) + 1) ⊤ _).2 fun U =>
     Submodule.smul_le.2 fun a ha z _ => ?_
-  obtain ⟨S, hS, haS⟩ := exists_sieve_pow_sectionSpan f (r * (n + 1) + 1) ha
+  obtain ⟨S, hS, haS⟩ := Stacks.AlgebraicGeometry.RingedSite.exists_sieve_pow_sectionSpan f (r * (n + 1) + 1) ha
   rw [imageSubmodule_eq_sheafifySubmodule]
   refine Stacks.SheafOfModules.mem_sheafifySubmodule_of_mem hS fun W g hg => ?_
   rw [ℱ.val.map_smul]
-  exact smul_mem_rangeSubmodule_koszulGeneratorsMap f n ℱ (op W)
-    (sectionSpan_pow_le_span_pow_globalSectionVal f n (op W) (haS g hg)) _
+  exact Stacks.AlgebraicGeometry.RingedSite.smul_mem_rangeSubmodule_koszulGeneratorsMap f n ℱ (op W)
+    (Stacks.AlgebraicGeometry.RingedSite.sectionSpan_pow_le_span_pow_globalSectionVal f n (op W) (haS g hg)) _
 
 /-- **The easy half of the pigeonhole, one generator at a time**: multiplication by `f_i^{n+1}`
 on `ℱ` has image inside `ℐ^{n+1}ℱ`.
@@ -299,14 +299,14 @@ on `ℱ` has image inside `ℐ^{n+1}ℱ`.
 The value over an object is `f_i^{n+1}` times a section of `ℱ`, and `f_i^{n+1}` is a product of
 `n+1` sections of `ℐ`, so the value is a product of a section of `ℐ^{n+1}` with a section of
 `ℱ`. -/
-theorem imageSubmodule_koszulScalarOn_le_idealPowSmul (i : Fin r) :
-    imageSubmodule (koszulScalarOn X f (koszulGenExp n i) ℱ) ≤
-      idealPowSmul (M := ℱ) (generatedIdealSheaf f) (n + 1) ⊤ := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.imageSubmodule_koszulScalarOn_le_idealPowSmul (i : Fin r) :
+    imageSubmodule (Stacks.AlgebraicGeometry.RingedSite.koszulScalarOn X f (Stacks.AlgebraicGeometry.RingedSite.koszulGenExp n i) ℱ) ≤
+      idealPowSmul (M := ℱ) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) (n + 1) ⊤ := by
   refine (imageSubmodule_le_iff _).2 fun U x => ?_
-  rw [koszulScalarOn_koszulGenExp_app]
-  exact smul_mem_idealPowSmul (generatedIdealSheaf f)
-    (mem_idealPow_of_mem_pow (generatedIdealSheaf f) (n + 1)
-      (Ideal.pow_mem_pow (globalSectionVal_mem_generatedIdealSheaf f i U) (n + 1)))
+  rw [Stacks.AlgebraicGeometry.RingedSite.koszulScalarOn_koszulGenExp_app]
+  exact smul_mem_idealPowSmul (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f)
+    (mem_idealPow_of_mem_pow (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) (n + 1)
+      (Ideal.pow_mem_pow (Stacks.AlgebraicGeometry.RingedSite.globalSectionVal_mem_generatedIdealSheaf f i U) (n + 1)))
     (Stacks.SheafOfModules.mem_top_obj x)
 
 /-! ### The two vanishing composites -/
@@ -314,30 +314,30 @@ theorem imageSubmodule_koszulScalarOn_le_idealPowSmul (i : Fin r) :
 /-- **The Koszul generator map dies in every quotient of `ℱ` by a subsheaf containing
 `ℐ^{n+1}ℱ`**: each generator `f_i^{n+1}` is a section of `ℐ^{n+1}`, so each summand of the
 generator map factors through `ℐ^{n+1}ℱ`. -/
-theorem koszulGeneratorsMap_comp_cokernelπ_of_le {P : ℱ.Submodule} [HasCokernel P.ι]
-    (hP : idealPowSmul (M := ℱ) (generatedIdealSheaf f) (n + 1) ⊤ ≤ P) :
-    koszulGeneratorsMap X f n ℱ ≫ cokernel.π P.ι = 0 := by
-  rw [koszulGeneratorsMap, Preadditive.sum_comp]
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulGeneratorsMap_comp_cokernelπ_of_le {P : ℱ.Submodule} [HasCokernel P.ι]
+    (hP : idealPowSmul (M := ℱ) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) (n + 1) ⊤ ≤ P) :
+    Stacks.AlgebraicGeometry.RingedSite.koszulGeneratorsMap X f n ℱ ≫ cokernel.π P.ι = 0 := by
+  rw [Stacks.AlgebraicGeometry.RingedSite.koszulGeneratorsMap, Preadditive.sum_comp]
   refine Finset.sum_eq_zero fun i _ => ?_
   rw [Category.assoc,
-    show koszulScalarOn X f (koszulGenExp n i) ℱ ≫ cokernel.π P.ι = 0 from
+    show Stacks.AlgebraicGeometry.RingedSite.koszulScalarOn X f (Stacks.AlgebraicGeometry.RingedSite.koszulGenExp n i) ℱ ≫ cokernel.π P.ι = 0 from
       comp_cokernelπ_submoduleι_eq_zero _
-        ((imageSubmodule_koszulScalarOn_le_idealPowSmul f n ℱ i).trans hP),
+        ((Stacks.AlgebraicGeometry.RingedSite.imageSubmodule_koszulScalarOn_le_idealPowSmul f n ℱ i).trans hP),
     comp_zero]
 
 /-- **A subsheaf of `ℱ` contained in `ℐ^{m}ℱ` dies against every morphism killing the Koszul
 generator map** as soon as `m ≥ r(n+1)+1`, which is the pigeonhole containment
 `AlgebraicGeometry.RingedSite.idealPowSmul_le_imageSubmodule_koszulGeneratorsMap` together with
 the decrease of the products `ℐ^mℱ`. -/
-theorem ι_comp_eq_zero_of_le_idealPowSmul
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.ι_comp_eq_zero_of_le_idealPowSmul
     {Z : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))} (w : ℱ ⟶ Z)
-    (hw : koszulGeneratorsMap X f n ℱ ≫ w = 0) {P : ℱ.Submodule} {m : ℕ}
+    (hw : Stacks.AlgebraicGeometry.RingedSite.koszulGeneratorsMap X f n ℱ ≫ w = 0) {P : ℱ.Submodule} {m : ℕ}
     (hm : r * (n + 1) + 1 ≤ m)
-    (hP : P ≤ idealPowSmul (M := ℱ) (generatedIdealSheaf f) m ⊤) :
+    (hP : P ≤ idealPowSmul (M := ℱ) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) m ⊤) :
     P.ι ≫ w = 0 :=
   ι_comp_eq_zero_of_le_imageSubmodule _ w hw
-    (hP.trans ((idealPowSmul_antitone (M := ℱ) (generatedIdealSheaf f) ⊤ hm).trans
-      (idealPowSmul_le_imageSubmodule_koszulGeneratorsMap f n ℱ)))
+    (hP.trans ((idealPowSmul_antitone (M := ℱ) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) ⊤ hm).trans
+      (Stacks.AlgebraicGeometry.RingedSite.idealPowSmul_le_imageSubmodule_koszulGeneratorsMap f n ℱ)))
 
 end Pigeonhole
 
@@ -345,27 +345,27 @@ end Pigeonhole
 
 section Comparison
 
-open Stacks.Sites Stacks.SheafOfModules.ImageSubsheaf CategoryTheory.AlternatingCech
+open Stacks.Sites Stacks.SheafOfModules.ImageSubsheaf _root_.Stacks.CategoryTheory.AlternatingCech
 open scoped IsMulCommutative
 
 attribute [local instance]
-  hasSheafCompose_forget₂_ringCat
+  Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable (X : RingedSite.{u, u, u}) {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) {r : ℕ}
+  (f : Fin r → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- The top degree of the Koszul complex, in the spelling `r - 1 + 1` which the index type of its
 top-degree term carries. -/
-abbrev koszulTopDeg (r : ℕ) : ℤ := (r : ℤ) - 1 + 1
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg (r : ℕ) : ℤ := (r : ℤ) - 1 + 1
 
 /-- For the cohomological complex shape on `ℤ`, the degree following the top degree is
 `koszulTopDeg r + 1`. -/
-theorem next_koszulTopDeg : (ComplexShape.up ℤ).next (koszulTopDeg r) = koszulTopDeg r + 1 :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.next_koszulTopDeg : (ComplexShape.up ℤ).next (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) = Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r + 1 :=
   ComplexShape.next_eq' _ rfl
 
 /-- For the cohomological complex shape on `ℤ`, the degree preceding the top degree is
 `r - 1`. -/
-theorem prev_koszulTopDeg : (ComplexShape.up ℤ).prev (koszulTopDeg r) = (r : ℤ) - 1 :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.prev_koszulTopDeg : (ComplexShape.up ℤ).prev (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) = (r : ℤ) - 1 :=
   (ComplexShape.up ℤ).prev_eq' rfl
 
 variable (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) (n : ℕ)
@@ -374,182 +374,182 @@ variable (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
 the spelling of that term which the complex itself produces. The index type of the top degree
 has one element, `CategoryTheory.AlternatingCech.eq_topIdx`, so this is an isomorphism with
 inverse `AlgebraicGeometry.RingedSite.koszulTopTermInj`. -/
-def koszulTopTermProj : (koszulPowerComplexOn X f M n).X (koszulTopDeg r) ⟶ M :=
-  Pi.π (fun S : AlternatingCech.Idx r (koszulTopDeg r) =>
-    (koszulPowerFunctorOn X f M n).obj S.val) (AlternatingCech.topIdx r)
+def _root_.Stacks.AlgebraicGeometry.RingedSite.koszulTopTermProj : (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f M n).X (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) ⟶ M :=
+  Pi.π (fun S : Idx r (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) =>
+    (Stacks.AlgebraicGeometry.RingedSite.koszulPowerFunctorOn X f M n).obj S.val) (topIdx r)
 
 /-- The inverse of `AlgebraicGeometry.RingedSite.koszulTopTermProj`: the lift all of whose
 components are the identity. -/
-def koszulTopTermInj : M ⟶ (koszulPowerComplexOn X f M n).X (koszulTopDeg r) :=
-  Pi.lift fun _ : AlternatingCech.Idx r (koszulTopDeg r) => 𝟙 M
+def _root_.Stacks.AlgebraicGeometry.RingedSite.koszulTopTermInj : M ⟶ (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f M n).X (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) :=
+  Pi.lift fun _ : Idx r (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) => 𝟙 M
 
 /-- `koszulTopTermInj` followed by `koszulTopTermProj` is the identity of `ℱ`. -/
 @[reassoc (attr := simp)]
-theorem koszulTopTermInj_comp_koszulTopTermProj :
-    koszulTopTermInj X f M n ≫ koszulTopTermProj X f M n = 𝟙 M :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulTopTermInj_comp_koszulTopTermProj :
+    Stacks.AlgebraicGeometry.RingedSite.koszulTopTermInj X f M n ≫ Stacks.AlgebraicGeometry.RingedSite.koszulTopTermProj X f M n = 𝟙 M :=
   Pi.lift_comp_π _ _
 
 /-- `koszulTopTermProj` at level `n` followed by `koszulTopTermInj` at any level `k` is the
 identity of the top-degree term of the Koszul complex at level `n`. -/
-theorem koszulTopTermProj_comp_koszulTopTermInj (k : ℕ) :
-    koszulTopTermProj X f M n ≫ koszulTopTermInj X f M k =
-      𝟙 ((koszulPowerComplexOn X f M n).X (koszulTopDeg r)) := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulTopTermProj_comp_koszulTopTermInj (k : ℕ) :
+    Stacks.AlgebraicGeometry.RingedSite.koszulTopTermProj X f M n ≫ Stacks.AlgebraicGeometry.RingedSite.koszulTopTermInj X f M k =
+      𝟙 ((Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f M n).X (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r)) := by
   refine Pi.hom_ext _ _ fun S => ?_
-  obtain rfl : S = AlternatingCech.topIdx r := AlternatingCech.eq_topIdx S
-  change koszulTopTermProj X f M n ≫ koszulTopTermInj X f M k ≫ koszulTopTermProj X f M k =
-    𝟙 ((koszulPowerComplexOn X f M n).X (koszulTopDeg r)) ≫ koszulTopTermProj X f M k
-  rw [koszulTopTermInj_comp_koszulTopTermProj, Category.comp_id]
+  obtain rfl : S = topIdx r := eq_topIdx S
+  change Stacks.AlgebraicGeometry.RingedSite.koszulTopTermProj X f M n ≫ Stacks.AlgebraicGeometry.RingedSite.koszulTopTermInj X f M k ≫ Stacks.AlgebraicGeometry.RingedSite.koszulTopTermProj X f M k =
+    𝟙 ((Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f M n).X (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r)) ≫ Stacks.AlgebraicGeometry.RingedSite.koszulTopTermProj X f M k
+  rw [Stacks.AlgebraicGeometry.RingedSite.koszulTopTermInj_comp_koszulTopTermProj, Category.comp_id]
   exact (Category.id_comp _).symm
 
 /-- **The last differential of the Koszul complex, read into `ℱ` through the unique top-degree
 factor, factors through the generator map.** This is
 `AlgebraicGeometry.RingedSite.koszulTopDifferential_comp_eq` with the differential of the complex
 in place of `CategoryTheory.AlternatingCech.d`. -/
-theorem d_comp_koszulTopTermProj :
-    (koszulPowerComplexOn X f M n).d ((r : ℤ) - 1) (koszulTopDeg r) ≫
-        koszulTopTermProj X f M n =
-      fromCoIdxProduct X r M ≫ koszulGeneratorsMap X f n M :=
-  (congrArg (fun φ => φ ≫ koszulTopProj X r M)
-      (AlternatingCech.complex_d (koszulPowerFunctorOn X f M n) ((r : ℤ) - 1))).trans
-    (koszulTopDifferential_comp_eq X f n M).symm
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.d_comp_koszulTopTermProj :
+    (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f M n).d ((r : ℤ) - 1) (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) ≫
+        Stacks.AlgebraicGeometry.RingedSite.koszulTopTermProj X f M n =
+      Stacks.AlgebraicGeometry.RingedSite.fromCoIdxProduct X r M ≫ Stacks.AlgebraicGeometry.RingedSite.koszulGeneratorsMap X f n M :=
+  (congrArg (fun φ => φ ≫ Stacks.AlgebraicGeometry.RingedSite.koszulTopProj X r M)
+      (complex_d (Stacks.AlgebraicGeometry.RingedSite.koszulPowerFunctorOn X f M n) ((r : ℤ) - 1))).trans
+    (Stacks.AlgebraicGeometry.RingedSite.koszulTopDifferential_comp_eq X f n M).symm
 
 /-- **The generator map factors through the last differential.** This is
 `AlgebraicGeometry.RingedSite.koszulGeneratorsMap_eq_comp` with the differential of the complex
 in place of `CategoryTheory.AlternatingCech.d`. -/
-theorem toCoIdxProduct_comp_d_comp_koszulTopTermProj :
-    toCoIdxProduct X r M ≫ ((koszulPowerComplexOn X f M n).d ((r : ℤ) - 1) (koszulTopDeg r) ≫
-        koszulTopTermProj X f M n) =
-      koszulGeneratorsMap X f n M :=
-  (congrArg (fun φ => toCoIdxProduct X r M ≫ φ ≫ koszulTopProj X r M)
-      (AlternatingCech.complex_d (koszulPowerFunctorOn X f M n) ((r : ℤ) - 1))).trans
-    (koszulGeneratorsMap_eq_comp X f n M)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.toCoIdxProduct_comp_d_comp_koszulTopTermProj :
+    Stacks.AlgebraicGeometry.RingedSite.toCoIdxProduct X r M ≫ ((Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f M n).d ((r : ℤ) - 1) (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) ≫
+        Stacks.AlgebraicGeometry.RingedSite.koszulTopTermProj X f M n) =
+      Stacks.AlgebraicGeometry.RingedSite.koszulGeneratorsMap X f n M :=
+  (congrArg (fun φ => Stacks.AlgebraicGeometry.RingedSite.toCoIdxProduct X r M ≫ φ ≫ Stacks.AlgebraicGeometry.RingedSite.koszulTopProj X r M)
+      (complex_d (Stacks.AlgebraicGeometry.RingedSite.koszulPowerFunctorOn X f M n) ((r : ℤ) - 1))).trans
+    (Stacks.AlgebraicGeometry.RingedSite.koszulGeneratorsMap_eq_comp X f n M)
 
 /-- **The canonical map `ℱ ⟶ H^r(K^n ⊗ ℱ)` onto the top cohomology sheaf of the Koszul
 complex**: the inverse of the projection onto the unique top-degree factor, followed by the
 canonical map out of the top-degree term. -/
-def koszulToTopHomologyOn :
-    M ⟶ (koszulPowerComplexOn X f M n).homology (koszulTopDeg r) :=
-  koszulTopTermInj X f M n ≫
-    HomologicalComplex.topToHomology (koszulPowerComplexOn X f M n)
-      (next_koszulTopDeg (r := r)) (koszulPowerComplexOn_d_top_eq_zero' X f n M)
+def _root_.Stacks.AlgebraicGeometry.RingedSite.koszulToTopHomologyOn :
+    M ⟶ (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f M n).homology (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) :=
+  Stacks.AlgebraicGeometry.RingedSite.koszulTopTermInj X f M n ≫
+    Stacks.HomologicalComplex.topToHomology (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f M n)
+      (Stacks.AlgebraicGeometry.RingedSite.next_koszulTopDeg (r := r)) (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn_d_top_eq_zero' X f n M)
 
 /-- `koszulToTopHomologyOn` is `koszulTopTermInj` followed by the canonical map from the
 top-degree term to the top cohomology sheaf. -/
-theorem koszulToTopHomologyOn_eq :
-    koszulToTopHomologyOn X f M n =
-      koszulTopTermInj X f M n ≫
-        HomologicalComplex.topToHomology (koszulPowerComplexOn X f M n)
-          (next_koszulTopDeg (r := r)) (koszulPowerComplexOn_d_top_eq_zero' X f n M) :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulToTopHomologyOn_eq :
+    Stacks.AlgebraicGeometry.RingedSite.koszulToTopHomologyOn X f M n =
+      Stacks.AlgebraicGeometry.RingedSite.koszulTopTermInj X f M n ≫
+        Stacks.HomologicalComplex.topToHomology (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f M n)
+          (Stacks.AlgebraicGeometry.RingedSite.next_koszulTopDeg (r := r)) (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn_d_top_eq_zero' X f n M) :=
   rfl
 
 /-- The generator map dies in the top cohomology sheaf: it factors through the last differential
 of the complex, which the canonical map out of the top-degree term kills. -/
-theorem koszulGeneratorsMap_comp_koszulToTopHomologyOn :
-    koszulGeneratorsMap X f n M ≫ koszulToTopHomologyOn X f M n = 0 := by
-  have h1 : koszulGeneratorsMap X f n M ≫ koszulTopTermInj X f M n =
-      toCoIdxProduct X r M ≫
-        (koszulPowerComplexOn X f M n).d ((r : ℤ) - 1) (koszulTopDeg r) := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulGeneratorsMap_comp_koszulToTopHomologyOn :
+    Stacks.AlgebraicGeometry.RingedSite.koszulGeneratorsMap X f n M ≫ Stacks.AlgebraicGeometry.RingedSite.koszulToTopHomologyOn X f M n = 0 := by
+  have h1 : Stacks.AlgebraicGeometry.RingedSite.koszulGeneratorsMap X f n M ≫ Stacks.AlgebraicGeometry.RingedSite.koszulTopTermInj X f M n =
+      Stacks.AlgebraicGeometry.RingedSite.toCoIdxProduct X r M ≫
+        (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f M n).d ((r : ℤ) - 1) (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) := by
     refine Pi.hom_ext _ _ fun S => ?_
-    obtain rfl : S = AlternatingCech.topIdx r := AlternatingCech.eq_topIdx S
-    change koszulGeneratorsMap X f n M ≫ koszulTopTermInj X f M n ≫ koszulTopTermProj X f M n =
-      toCoIdxProduct X r M ≫ (koszulPowerComplexOn X f M n).d ((r : ℤ) - 1) (koszulTopDeg r) ≫
-        koszulTopTermProj X f M n
-    rw [koszulTopTermInj_comp_koszulTopTermProj, Category.comp_id]
-    exact (toCoIdxProduct_comp_d_comp_koszulTopTermProj X f M n).symm
-  change koszulGeneratorsMap X f n M ≫ koszulTopTermInj X f M n ≫
-      HomologicalComplex.topToHomology (koszulPowerComplexOn X f M n)
-        (next_koszulTopDeg (r := r)) (koszulPowerComplexOn_d_top_eq_zero' X f n M) = 0
+    obtain rfl : S = topIdx r := eq_topIdx S
+    change Stacks.AlgebraicGeometry.RingedSite.koszulGeneratorsMap X f n M ≫ Stacks.AlgebraicGeometry.RingedSite.koszulTopTermInj X f M n ≫ Stacks.AlgebraicGeometry.RingedSite.koszulTopTermProj X f M n =
+      Stacks.AlgebraicGeometry.RingedSite.toCoIdxProduct X r M ≫ (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f M n).d ((r : ℤ) - 1) (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) ≫
+        Stacks.AlgebraicGeometry.RingedSite.koszulTopTermProj X f M n
+    rw [Stacks.AlgebraicGeometry.RingedSite.koszulTopTermInj_comp_koszulTopTermProj, Category.comp_id]
+    exact (Stacks.AlgebraicGeometry.RingedSite.toCoIdxProduct_comp_d_comp_koszulTopTermProj X f M n).symm
+  change Stacks.AlgebraicGeometry.RingedSite.koszulGeneratorsMap X f n M ≫ Stacks.AlgebraicGeometry.RingedSite.koszulTopTermInj X f M n ≫
+      Stacks.HomologicalComplex.topToHomology (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f M n)
+        (Stacks.AlgebraicGeometry.RingedSite.next_koszulTopDeg (r := r)) (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn_d_top_eq_zero' X f n M) = 0
   rw [← Category.assoc, h1]
   exact (Category.assoc _ _ _).trans
-    ((congrArg (fun φ => toCoIdxProduct X r M ≫ φ)
-        (HomologicalComplex.d_comp_topToHomology (koszulPowerComplexOn X f M n)
-          (next_koszulTopDeg (r := r)) (koszulPowerComplexOn_d_top_eq_zero' X f n M)
+    ((congrArg (fun φ => Stacks.AlgebraicGeometry.RingedSite.toCoIdxProduct X r M ≫ φ)
+        (Stacks.HomologicalComplex.d_comp_topToHomology (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f M n)
+          (Stacks.AlgebraicGeometry.RingedSite.next_koszulTopDeg (r := r)) (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn_d_top_eq_zero' X f n M)
           ((r : ℤ) - 1))).trans comp_zero)
 
 /-- **The transition of the dual Koszul tower is the identity on the top-degree factor.** The
 factor is indexed by the full subset, whose complement is empty, so the monomial by which the
 transition multiplies it is the empty one. -/
-theorem map_f_koszulTopDeg_comp_koszulTopTermProj {m k : ℕ} (hkm : k ≤ m) :
-    ((koszulDualSystemOn X f M).map (homOfLE hkm).op).f (koszulTopDeg r) ≫
-        koszulTopTermProj X f M k =
-      koszulTopTermProj X f M m := by
-  rw [koszulDualSystemOn_map_down]
-  change AlternatingCech.mapX (koszulPowerTransDownOn X f M hkm) (koszulTopDeg r) ≫
-    koszulTopTermProj X f M k = koszulTopTermProj X f M m
-  refine (AlternatingCech.mapX_comp_pi (koszulPowerTransDownOn X f M hkm)
-    (AlternatingCech.topIdx r)).trans ?_
-  rw [koszulPowerTransDownOn_app,
-    show koszulScalarOn X f (AlternatingCech.downExp m k (AlternatingCech.topIdx r).val) M =
-        koszulScalarOn X f 0 M from
-      koszulScalarOn_congr X f (fun i => by simp [AlternatingCech.downExp]) M,
-    koszulScalarOn_zero]
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.map_f_koszulTopDeg_comp_koszulTopTermProj {m k : ℕ} (hkm : k ≤ m) :
+    ((Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn X f M).map (homOfLE hkm).op).f (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) ≫
+        Stacks.AlgebraicGeometry.RingedSite.koszulTopTermProj X f M k =
+      Stacks.AlgebraicGeometry.RingedSite.koszulTopTermProj X f M m := by
+  rw [Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn_map_down]
+  change mapX (Stacks.AlgebraicGeometry.RingedSite.koszulPowerTransDownOn X f M hkm) (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) ≫
+    Stacks.AlgebraicGeometry.RingedSite.koszulTopTermProj X f M k = Stacks.AlgebraicGeometry.RingedSite.koszulTopTermProj X f M m
+  refine (mapX_comp_pi (Stacks.AlgebraicGeometry.RingedSite.koszulPowerTransDownOn X f M hkm)
+    (topIdx r)).trans ?_
+  rw [Stacks.AlgebraicGeometry.RingedSite.koszulPowerTransDownOn_app,
+    show Stacks.AlgebraicGeometry.RingedSite.koszulScalarOn X f (downExp m k (topIdx r).val) M =
+        Stacks.AlgebraicGeometry.RingedSite.koszulScalarOn X f 0 M from
+      Stacks.AlgebraicGeometry.RingedSite.koszulScalarOn_congr X f (fun i => by simp [downExp]) M,
+    Stacks.AlgebraicGeometry.RingedSite.koszulScalarOn_zero]
   exact Category.comp_id _
 
 /-- The transition of the dual Koszul tower is the identity in the top degree. -/
-theorem map_f_koszulTopDeg_eq_id {m k : ℕ} (hkm : k ≤ m) :
-    ((koszulDualSystemOn X f M).map (homOfLE hkm).op).f (koszulTopDeg r) =
-      𝟙 ((koszulPowerComplexOn X f M m).X (koszulTopDeg r)) := by
-  have h1 : ((koszulDualSystemOn X f M).map (homOfLE hkm).op).f (koszulTopDeg r) ≫
-      (koszulTopTermProj X f M k ≫ koszulTopTermInj X f M k) =
-      𝟙 ((koszulPowerComplexOn X f M m).X (koszulTopDeg r)) :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.map_f_koszulTopDeg_eq_id {m k : ℕ} (hkm : k ≤ m) :
+    ((Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn X f M).map (homOfLE hkm).op).f (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) =
+      𝟙 ((Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f M m).X (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r)) := by
+  have h1 : ((Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn X f M).map (homOfLE hkm).op).f (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) ≫
+      (Stacks.AlgebraicGeometry.RingedSite.koszulTopTermProj X f M k ≫ Stacks.AlgebraicGeometry.RingedSite.koszulTopTermInj X f M k) =
+      𝟙 ((Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f M m).X (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r)) :=
     (Category.assoc _ _ _).symm.trans
-      ((congrArg (fun φ => φ ≫ koszulTopTermInj X f M k)
-          (map_f_koszulTopDeg_comp_koszulTopTermProj X f M hkm)).trans
-        (koszulTopTermProj_comp_koszulTopTermInj X f M m k))
+      ((congrArg (fun φ => φ ≫ Stacks.AlgebraicGeometry.RingedSite.koszulTopTermInj X f M k)
+          (Stacks.AlgebraicGeometry.RingedSite.map_f_koszulTopDeg_comp_koszulTopTermProj X f M hkm)).trans
+        (Stacks.AlgebraicGeometry.RingedSite.koszulTopTermProj_comp_koszulTopTermInj X f M m k))
   refine Eq.trans ?_ h1
   exact ((congrArg (fun φ =>
-      ((koszulDualSystemOn X f M).map (homOfLE hkm).op).f (koszulTopDeg r) ≫ φ)
-      (koszulTopTermProj_comp_koszulTopTermInj X f M k k)).trans (Category.comp_id _)).symm
+      ((Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn X f M).map (homOfLE hkm).op).f (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) ≫ φ)
+      (Stacks.AlgebraicGeometry.RingedSite.koszulTopTermProj_comp_koszulTopTermInj X f M k k)).trans (Category.comp_id _)).symm
 
 /-! ### The transition maps of the adic quotient tower -/
 
 /-- The transition map `𝒪/ℐᵏ ⟶ 𝒪/ℐᵏ` induced by `k ≤ k` is the identity. -/
-theorem adicQuotientModuleMap_le_rfl (k : ℕ) :
-    Stacks.Sites.adicQuotientModuleMap (X := X) (generatedIdealSheaf f) (le_refl k) = 𝟙 _ := by
-  refine (cancel_epi (Stacks.Sites.adicQuotientModuleπ (X := X) (generatedIdealSheaf f) k)).1 ?_
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.adicQuotientModuleMap_le_rfl (k : ℕ) :
+    Stacks.Sites.adicQuotientModuleMap (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) (le_refl k) = 𝟙 _ := by
+  refine (cancel_epi (Stacks.Sites.adicQuotientModuleπ (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) k)).1 ?_
   exact (Stacks.Sites.adicQuotientModuleπ_comp_adicQuotientModuleMap (X := X)
-    (generatedIdealSheaf f) (le_refl k)).trans (Category.comp_id _).symm
+    (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) (le_refl k)).trans (Category.comp_id _).symm
 
 /-- For `a ≤ b ≤ c`, the transition maps `𝒪/ℐᶜ ⟶ 𝒪/ℐᵇ ⟶ 𝒪/ℐᵃ` compose to the transition map
 `𝒪/ℐᶜ ⟶ 𝒪/ℐᵃ`. -/
-theorem adicQuotientModuleMap_comp {a b c : ℕ} (hab : a ≤ b) (hbc : b ≤ c) :
-    Stacks.Sites.adicQuotientModuleMap (X := X) (generatedIdealSheaf f) hbc ≫
-        Stacks.Sites.adicQuotientModuleMap (X := X) (generatedIdealSheaf f) hab =
-      Stacks.Sites.adicQuotientModuleMap (X := X) (generatedIdealSheaf f) (hab.trans hbc) := by
-  refine (cancel_epi (Stacks.Sites.adicQuotientModuleπ (X := X) (generatedIdealSheaf f) c)).1 ?_
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.adicQuotientModuleMap_comp {a b c : ℕ} (hab : a ≤ b) (hbc : b ≤ c) :
+    Stacks.Sites.adicQuotientModuleMap (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) hbc ≫
+        Stacks.Sites.adicQuotientModuleMap (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) hab =
+      Stacks.Sites.adicQuotientModuleMap (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) (hab.trans hbc) := by
+  refine (cancel_epi (Stacks.Sites.adicQuotientModuleπ (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) c)).1 ?_
   exact ((Category.assoc _ _ _).symm.trans
       ((congrArg (fun φ => φ ≫ Stacks.Sites.adicQuotientModuleMap (X := X)
-            (generatedIdealSheaf f) hab)
+            (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) hab)
           (Stacks.Sites.adicQuotientModuleπ_comp_adicQuotientModuleMap (X := X)
-            (generatedIdealSheaf f) hbc)).trans
+            (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) hbc)).trans
         (Stacks.Sites.adicQuotientModuleπ_comp_adicQuotientModuleMap (X := X)
-          (generatedIdealSheaf f) hab))).trans
+          (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) hab))).trans
     (Stacks.Sites.adicQuotientModuleπ_comp_adicQuotientModuleMap (X := X)
-      (generatedIdealSheaf f) (hab.trans hbc)).symm
+      (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) (hab.trans hbc)).symm
 
 /-- **The transition maps of the tower `n ↦ 𝒪/ℐⁿ⁺¹` are the transition maps of the quotients**,
 at an arbitrary pair of levels and not only at successive ones. -/
-theorem adicQuotientTower_map_eq {m k : ℕ} (h : k ≤ m) :
-    (adicQuotientTower X (generatedIdealSheaf f)).map (homOfLE h).op =
-      Stacks.Sites.adicQuotientModuleMap (X := X) (generatedIdealSheaf f)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.adicQuotientTower_map_eq {m k : ℕ} (h : k ≤ m) :
+    (Stacks.AlgebraicGeometry.RingedSite.adicQuotientTower X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f)).map (homOfLE h).op =
+      Stacks.Sites.adicQuotientModuleMap (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f)
         (Nat.succ_le_succ h) :=
-  NoetherianAdicCompletion.ofOpSequence_map_eq _
-    (fun _ _ h => Stacks.Sites.adicQuotientModuleMap (X := X) (generatedIdealSheaf f)
+  Stacks.NoetherianAdicCompletion.ofOpSequence_map_eq _
+    (fun _ _ h => Stacks.Sites.adicQuotientModuleMap (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f)
       (Nat.succ_le_succ h))
-    (fun k => adicQuotientModuleMap_le_rfl X f (k + 1))
-    (fun m _k h => (adicQuotientModuleMap_comp X f (Nat.succ_le_succ h)
+    (fun k => Stacks.AlgebraicGeometry.RingedSite.adicQuotientModuleMap_le_rfl X f (k + 1))
+    (fun m _k h => (Stacks.AlgebraicGeometry.RingedSite.adicQuotientModuleMap_comp X f (Nat.succ_le_succ h)
       (Nat.le_succ (m + 1))).symm) m k h
 
 /-- For `k ≤ m`, the projection `𝒪 ⟶ 𝒪/ℐᵐ⁺¹` followed by the transition map of the tower
 `n ↦ 𝒪/ℐⁿ⁺¹` is the projection `𝒪 ⟶ 𝒪/ℐᵏ⁺¹`. -/
-theorem adicQuotientModuleπ_comp_adicQuotientTower_map {m k : ℕ} (h : k ≤ m) :
-    Stacks.Sites.adicQuotientModuleπ (X := X) (generatedIdealSheaf f) (m + 1) ≫
-        (adicQuotientTower X (generatedIdealSheaf f)).map (homOfLE h).op =
-      Stacks.Sites.adicQuotientModuleπ (X := X) (generatedIdealSheaf f) (k + 1) :=
-  (congrArg (fun φ => Stacks.Sites.adicQuotientModuleπ (X := X) (generatedIdealSheaf f) (m + 1) ≫ φ)
-      (adicQuotientTower_map_eq X f h)).trans
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.adicQuotientModuleπ_comp_adicQuotientTower_map {m k : ℕ} (h : k ≤ m) :
+    Stacks.Sites.adicQuotientModuleπ (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) (m + 1) ≫
+        (Stacks.AlgebraicGeometry.RingedSite.adicQuotientTower X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f)).map (homOfLE h).op =
+      Stacks.Sites.adicQuotientModuleπ (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) (k + 1) :=
+  (congrArg (fun φ => Stacks.Sites.adicQuotientModuleπ (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) (m + 1) ≫ φ)
+      (Stacks.AlgebraicGeometry.RingedSite.adicQuotientTower_map_eq X f h)).trans
     (Stacks.Sites.adicQuotientModuleπ_comp_adicQuotientModuleMap (X := X)
-      (generatedIdealSheaf f) (Nat.succ_le_succ h))
+      (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) (Nat.succ_le_succ h))
 
 /-- **The projection of `𝒪` onto the level `n` of the tower `n ↦ 𝒪/ℐⁿ⁺¹`**, ascribed into the
 spelling of the category of sheaves of modules which the tower itself carries.
@@ -559,108 +559,108 @@ category instance is not the one
 `SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)` carries, so a composite mixing
 the two is not type-correct at the transparency `rw` builds its motive at. Everything below is
 stated at this one spelling. -/
-def adicQuotientTowerπ (n : ℕ) :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerπ (n : ℕ) :
     SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⟶
-      (adicQuotientTower X (generatedIdealSheaf f)).obj (op n) :=
-  Stacks.Sites.adicQuotientModuleπ (X := X) (generatedIdealSheaf f) (n + 1)
+      (Stacks.AlgebraicGeometry.RingedSite.adicQuotientTower X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f)).obj (op n) :=
+  Stacks.Sites.adicQuotientModuleπ (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) (n + 1)
 
 /-- The projection `𝒪 ⟶ 𝒪/ℐⁿ⁺¹` is an epimorphism. -/
-instance epi_adicQuotientTowerπ (n : ℕ) : Epi (adicQuotientTowerπ X f n) :=
+instance _root_.Stacks.AlgebraicGeometry.RingedSite.epi_adicQuotientTowerπ (n : ℕ) : Epi (Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerπ X f n) :=
   inferInstanceAs
-    (Epi (cokernel.π (Stacks.Sites.idealPow (generatedIdealSheaf f) (n + 1)).ι))
+    (Epi (cokernel.π (Stacks.Sites.idealPow (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) (n + 1)).ι))
 
 /-- For `k ≤ m`, `adicQuotientTowerπ` at level `m` followed by the transition map of the tower
 `n ↦ 𝒪/ℐⁿ⁺¹` is `adicQuotientTowerπ` at level `k`. -/
 @[reassoc]
-theorem adicQuotientTowerπ_comp_map {m k : ℕ} (h : k ≤ m) :
-    adicQuotientTowerπ X f m ≫
-        (adicQuotientTower X (generatedIdealSheaf f)).map (homOfLE h).op =
-      adicQuotientTowerπ X f k :=
-  adicQuotientModuleπ_comp_adicQuotientTower_map X f h
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerπ_comp_map {m k : ℕ} (h : k ≤ m) :
+    Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerπ X f m ≫
+        (Stacks.AlgebraicGeometry.RingedSite.adicQuotientTower X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f)).map (homOfLE h).op =
+      Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerπ X f k :=
+  Stacks.AlgebraicGeometry.RingedSite.adicQuotientModuleπ_comp_adicQuotientTower_map X f h
 
 /-! ### The transformation of towers, at an arbitrary coefficient -/
 
 /-- The downward Koszul transition is the identity in the top degree, in the spelling
 `AlgebraicGeometry.RingedSite.koszulPowerComplexOnDown`. -/
-theorem koszulPowerComplexOnDown_f_koszulTopDeg_eq_id {m k : ℕ} (hkm : k ≤ m) :
-    (koszulPowerComplexOnDown X f M hkm).f (koszulTopDeg r) =
-      𝟙 ((koszulPowerComplexOn X f M m).X (koszulTopDeg r)) := by
-  rw [← koszulDualSystemOn_map_down]
-  exact map_f_koszulTopDeg_eq_id X f M hkm
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOnDown_f_koszulTopDeg_eq_id {m k : ℕ} (hkm : k ≤ m) :
+    (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOnDown X f M hkm).f (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) =
+      𝟙 ((Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f M m).X (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r)) := by
+  rw [← Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn_map_down]
+  exact Stacks.AlgebraicGeometry.RingedSite.map_f_koszulTopDeg_eq_id X f M hkm
 
 /-- The transition of the dual Koszul tower is the identity on the top-degree factor, in the
 spelling `AlgebraicGeometry.RingedSite.koszulDualComplexOnMap` of the one-step transition. -/
-theorem koszulDualComplexOnMap_f_comp_koszulTopTermProj (m : ℕ) :
-    (koszulDualComplexOnMap X f M m).f (koszulTopDeg r) ≫ koszulTopTermProj X f M m =
-      koszulTopTermProj X f M (m + 1) := by
-  rw [← koszulDualSystemOn_map_succ X f M m]
-  exact map_f_koszulTopDeg_comp_koszulTopTermProj X f M (Nat.le_add_right m 1)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulDualComplexOnMap_f_comp_koszulTopTermProj (m : ℕ) :
+    (Stacks.AlgebraicGeometry.RingedSite.koszulDualComplexOnMap X f M m).f (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) ≫ Stacks.AlgebraicGeometry.RingedSite.koszulTopTermProj X f M m =
+      Stacks.AlgebraicGeometry.RingedSite.koszulTopTermProj X f M (m + 1) := by
+  rw [← Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn_map_succ X f M m]
+  exact Stacks.AlgebraicGeometry.RingedSite.map_f_koszulTopDeg_comp_koszulTopTermProj X f M (Nat.le_add_right m 1)
 
 /-- **The Koszul generator map on `ℱ` dies in `ℱ/ℐ^{n+1}ℱ`**: its image is `ℐ^{n+1}ℱ` itself,
 by the easy half of the pigeonhole. -/
-theorem koszulGeneratorsMap_comp_adicQuotientTowerOnπ :
-    koszulGeneratorsMap X f n M ≫
-      Stacks.Sites.adicQuotientTowerOnπ (generatedIdealSheaf f) M n = 0 :=
-  koszulGeneratorsMap_comp_cokernelπ_of_le f n M le_rfl
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulGeneratorsMap_comp_adicQuotientTowerOnπ :
+    Stacks.AlgebraicGeometry.RingedSite.koszulGeneratorsMap X f n M ≫
+      Stacks.Sites.adicQuotientTowerOnπ (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) M n = 0 :=
+  Stacks.AlgebraicGeometry.RingedSite.koszulGeneratorsMap_comp_cokernelπ_of_le f n M le_rfl
 
 /-- The composite `K^n ⊗ ℱ ⟶ ℱ ⟶ ℱ/ℐ^{n+1}ℱ` out of the top-degree term of the Koszul complex
 kills the incoming differential, so it descends to the top cohomology sheaf. -/
-theorem d_comp_koszulTopTermProj_comp_adicQuotientTowerOnπ :
-    (koszulPowerComplexOn X f M n).d ((r : ℤ) - 1) (koszulTopDeg r) ≫
-        (koszulTopTermProj X f M n ≫
-          Stacks.Sites.adicQuotientTowerOnπ (generatedIdealSheaf f) M n) = 0 := by
-  rw [← Category.assoc, d_comp_koszulTopTermProj]
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.d_comp_koszulTopTermProj_comp_adicQuotientTowerOnπ :
+    (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f M n).d ((r : ℤ) - 1) (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) ≫
+        (Stacks.AlgebraicGeometry.RingedSite.koszulTopTermProj X f M n ≫
+          Stacks.Sites.adicQuotientTowerOnπ (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) M n) = 0 := by
+  rw [← Category.assoc, Stacks.AlgebraicGeometry.RingedSite.d_comp_koszulTopTermProj]
   exact (Category.assoc _ _ _).trans
-    ((congrArg (fun φ => fromCoIdxProduct X r M ≫ φ)
-        (koszulGeneratorsMap_comp_adicQuotientTowerOnπ X f M n)).trans comp_zero)
+    ((congrArg (fun φ => Stacks.AlgebraicGeometry.RingedSite.fromCoIdxProduct X r M ≫ φ)
+        (Stacks.AlgebraicGeometry.RingedSite.koszulGeneratorsMap_comp_adicQuotientTowerOnπ X f M n)).trans comp_zero)
 
 /-- **The comparison `H^r(K^n ⊗ ℱ) ⟶ ℱ/ℐ^{n+1}ℱ` at one level**: the quotient map
 `ℱ ⟶ ℱ/ℐ^{n+1}ℱ`, read through the unique top-degree factor, descends to the top cohomology
 sheaf because the generators `f_i^{n+1}` are sections of `ℐ^{n+1}`. -/
-def koszulTopHomologyToAdicQuotientAppOn :
-    (koszulPowerComplexOn X f M n).homology (koszulTopDeg r) ⟶
-      (Stacks.Sites.adicQuotientTowerOn (X := X) (generatedIdealSheaf f) M).obj (op n) :=
-  HomologicalComplex.descTopHomology (koszulPowerComplexOn X f M n)
-    (next_koszulTopDeg (r := r))
-    (koszulPowerComplexOn_d_top_eq_zero' X f n M)
-    ((r : ℤ) - 1) (prev_koszulTopDeg (r := r))
-    (koszulTopTermProj X f M n ≫
-      Stacks.Sites.adicQuotientTowerOnπ (generatedIdealSheaf f) M n)
-    (d_comp_koszulTopTermProj_comp_adicQuotientTowerOnπ X f M n)
+def _root_.Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientAppOn :
+    (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f M n).homology (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) ⟶
+      (Stacks.Sites.adicQuotientTowerOn (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) M).obj (op n) :=
+  Stacks.HomologicalComplex.descTopHomology (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f M n)
+    (Stacks.AlgebraicGeometry.RingedSite.next_koszulTopDeg (r := r))
+    (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn_d_top_eq_zero' X f n M)
+    ((r : ℤ) - 1) (Stacks.AlgebraicGeometry.RingedSite.prev_koszulTopDeg (r := r))
+    (Stacks.AlgebraicGeometry.RingedSite.koszulTopTermProj X f M n ≫
+      Stacks.Sites.adicQuotientTowerOnπ (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) M n)
+    (Stacks.AlgebraicGeometry.RingedSite.d_comp_koszulTopTermProj_comp_adicQuotientTowerOnπ X f M n)
 
 /-- The canonical map from the top-degree term to `H^r(K^n ⊗ ℱ)`, followed by the comparison
 `H^r(K^n ⊗ ℱ) ⟶ ℱ/ℐ^{n+1}ℱ`, is `koszulTopTermProj` followed by the quotient map
 `ℱ ⟶ ℱ/ℐ^{n+1}ℱ`. -/
 @[reassoc]
-theorem topToHomology_comp_koszulTopHomologyToAdicQuotientAppOn :
-    HomologicalComplex.topToHomology (koszulPowerComplexOn X f M n)
-          (next_koszulTopDeg (r := r))
-          (koszulPowerComplexOn_d_top_eq_zero' X f n M) ≫
-        koszulTopHomologyToAdicQuotientAppOn X f M n =
-      koszulTopTermProj X f M n ≫
-        Stacks.Sites.adicQuotientTowerOnπ (generatedIdealSheaf f) M n :=
-  HomologicalComplex.topToHomology_comp_descTopHomology _ _ _ _ _ _ _
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.topToHomology_comp_koszulTopHomologyToAdicQuotientAppOn :
+    Stacks.HomologicalComplex.topToHomology (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f M n)
+          (Stacks.AlgebraicGeometry.RingedSite.next_koszulTopDeg (r := r))
+          (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn_d_top_eq_zero' X f n M) ≫
+        Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientAppOn X f M n =
+      Stacks.AlgebraicGeometry.RingedSite.koszulTopTermProj X f M n ≫
+        Stacks.Sites.adicQuotientTowerOnπ (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) M n :=
+  Stacks.HomologicalComplex.topToHomology_comp_descTopHomology _ _ _ _ _ _ _
 
 /-- The naturality square of the comparison `H^r(K^n ⊗ ℱ) ⟶ ℱ/ℐ^{n+1}ℱ` at one step of the two
 towers: the transition of the Koszul tower is the identity on the top-degree factor, and the
 transition of the adic quotient tower is a quotient map out of the same `ℱ`. -/
-theorem homologyMap_koszulDualComplexOnMap_comp_koszulTopHomologyToAdicQuotientAppOn (n : ℕ) :
-    HomologicalComplex.homologyMap (koszulDualComplexOnMap X f M n) (koszulTopDeg r) ≫
-        koszulTopHomologyToAdicQuotientAppOn X f M n =
-      koszulTopHomologyToAdicQuotientAppOn X f M (n + 1) ≫
-        (Stacks.Sites.adicQuotientTowerOn (X := X) (generatedIdealSheaf f) M).map
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.homologyMap_koszulDualComplexOnMap_comp_koszulTopHomologyToAdicQuotientAppOn (n : ℕ) :
+    HomologicalComplex.homologyMap (Stacks.AlgebraicGeometry.RingedSite.koszulDualComplexOnMap X f M n) (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) ≫
+        Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientAppOn X f M n =
+      Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientAppOn X f M (n + 1) ≫
+        (Stacks.Sites.adicQuotientTowerOn (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) M).map
           (homOfLE (Nat.le_add_right n 1)).op := by
-  refine HomologicalComplex.hom_ext_topToHomology _ (next_koszulTopDeg (r := r))
-    (koszulPowerComplexOn_d_top_eq_zero' X f (n + 1) M) ?_
-  rw [← reassoc_of% (HomologicalComplex.topToHomology_naturality
-      (koszulDualComplexOnMap X f M n) (next_koszulTopDeg (r := r))
-      (koszulPowerComplexOn_d_top_eq_zero' X f (n + 1) M)
-      (koszulPowerComplexOn_d_top_eq_zero' X f n M)),
-    topToHomology_comp_koszulTopHomologyToAdicQuotientAppOn,
-    reassoc_of% (koszulDualComplexOnMap_f_comp_koszulTopTermProj X f M n),
-    topToHomology_comp_koszulTopHomologyToAdicQuotientAppOn_assoc]
-  exact congrArg (fun g => koszulTopTermProj X f M (n + 1) ≫ g)
-    (Stacks.Sites.adicQuotientTowerOnπ_comp_map (generatedIdealSheaf f) M
+  refine Stacks.HomologicalComplex.hom_ext_topToHomology _ (Stacks.AlgebraicGeometry.RingedSite.next_koszulTopDeg (r := r))
+    (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn_d_top_eq_zero' X f (n + 1) M) ?_
+  rw [← reassoc_of% (Stacks.HomologicalComplex.topToHomology_naturality
+      (Stacks.AlgebraicGeometry.RingedSite.koszulDualComplexOnMap X f M n) (Stacks.AlgebraicGeometry.RingedSite.next_koszulTopDeg (r := r))
+      (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn_d_top_eq_zero' X f (n + 1) M)
+      (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn_d_top_eq_zero' X f n M)),
+    Stacks.AlgebraicGeometry.RingedSite.topToHomology_comp_koszulTopHomologyToAdicQuotientAppOn,
+    reassoc_of% (Stacks.AlgebraicGeometry.RingedSite.koszulDualComplexOnMap_f_comp_koszulTopTermProj X f M n),
+    Stacks.AlgebraicGeometry.RingedSite.topToHomology_comp_koszulTopHomologyToAdicQuotientAppOn_assoc]
+  exact congrArg (fun g => Stacks.AlgebraicGeometry.RingedSite.koszulTopTermProj X f M (n + 1) ≫ g)
+    (Stacks.Sites.adicQuotientTowerOnπ_comp_map (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) M
       (Nat.le_add_right n 1)).symm
 
 /-- **The comparison of the tower of Koszul top cohomology sheaves of `ℱ` with the tower
@@ -669,50 +669,50 @@ theorem homologyMap_koszulDualComplexOnMap_comp_koszulTopHomologyToAdicQuotientA
 At level `n` it is the quotient map `ℱ ⟶ ℱ/ℐ^{n+1}ℱ` descended to
 `H^r(K(𝒪, f_1^{n+1}, …, f_r^{n+1}) ⊗ ℱ)`, which is possible because the generators `f_i^{n+1}`
 are sections of `ℐ^{n+1}`. -/
-def koszulTopHomologyToAdicQuotientOn :
-    koszulDualSystemOn X f M ⋙
+def _root_.Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientOn :
+    Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn X f M ⋙
         HomologicalComplex.homologyFunctor
           (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-          (ComplexShape.up ℤ) (koszulTopDeg r) ⟶
-      Stacks.Sites.adicQuotientTowerOn (X := X) (generatedIdealSheaf f) M :=
-  NatTrans.ofOpSequence (koszulTopHomologyToAdicQuotientAppOn X f M) (fun n => by
-    rw [show (koszulDualSystemOn X f M ⋙
+          (ComplexShape.up ℤ) (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) ⟶
+      Stacks.Sites.adicQuotientTowerOn (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) M :=
+  NatTrans.ofOpSequence (Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientAppOn X f M) (fun n => by
+    rw [show (Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn X f M ⋙
           HomologicalComplex.homologyFunctor
             (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-            (ComplexShape.up ℤ) (koszulTopDeg r)).map
+            (ComplexShape.up ℤ) (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r)).map
           (homOfLE (Nat.le_add_right n 1)).op =
         HomologicalComplex.homologyMap
-          ((koszulDualSystemOn X f M).map (homOfLE (Nat.le_add_right n 1)).op)
-          (koszulTopDeg r) from rfl,
-      koszulDualSystemOn_map_succ]
-    exact homologyMap_koszulDualComplexOnMap_comp_koszulTopHomologyToAdicQuotientAppOn X f M n)
+          ((Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn X f M).map (homOfLE (Nat.le_add_right n 1)).op)
+          (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) from rfl,
+      Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn_map_succ]
+    exact Stacks.AlgebraicGeometry.RingedSite.homologyMap_koszulDualComplexOnMap_comp_koszulTopHomologyToAdicQuotientAppOn X f M n)
 
 /-- The component of `koszulTopHomologyToAdicQuotientOn` at level `n` is
 `koszulTopHomologyToAdicQuotientAppOn`. -/
-theorem koszulTopHomologyToAdicQuotientOn_app (n : ℕ) :
-    (koszulTopHomologyToAdicQuotientOn X f M).app (op n) =
-      koszulTopHomologyToAdicQuotientAppOn X f M n :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientOn_app (n : ℕ) :
+    (Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientOn X f M).app (op n) =
+      Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientAppOn X f M n :=
   rfl
 
 /-- **The backward comparison `ℱ/ℐ^{m+1}ℱ ⟶ H^r(K^n ⊗ ℱ)`** supplied by the pigeonhole
 containment `ℐ^{m+1}ℱ ⊆ (f_1^{n+1}, …, f_r^{n+1})ℱ`, available as soon as
 `m + 1 ≥ r(n+1)+1`. -/
-def adicQuotientToKoszulTopHomologyOn (m : ℕ) (hm : r * (n + 1) + 1 ≤ m + 1) :
-    (Stacks.Sites.adicQuotientTowerOn (X := X) (generatedIdealSheaf f) M).obj (op m) ⟶
-      (koszulPowerComplexOn X f M n).homology (koszulTopDeg r) :=
-  cokernel.desc (Stacks.Sites.idealPowSmul (M := M) (generatedIdealSheaf f) (m + 1) ⊤).ι
-    (koszulToTopHomologyOn X f M n)
-    (ι_comp_eq_zero_of_le_idealPowSmul f n M _
-      (koszulGeneratorsMap_comp_koszulToTopHomologyOn X f M n) hm le_rfl)
+def _root_.Stacks.AlgebraicGeometry.RingedSite.adicQuotientToKoszulTopHomologyOn (m : ℕ) (hm : r * (n + 1) + 1 ≤ m + 1) :
+    (Stacks.Sites.adicQuotientTowerOn (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) M).obj (op m) ⟶
+      (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f M n).homology (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) :=
+  cokernel.desc (Stacks.Sites.idealPowSmul (M := M) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) (m + 1) ⊤).ι
+    (Stacks.AlgebraicGeometry.RingedSite.koszulToTopHomologyOn X f M n)
+    (Stacks.AlgebraicGeometry.RingedSite.ι_comp_eq_zero_of_le_idealPowSmul f n M _
+      (Stacks.AlgebraicGeometry.RingedSite.koszulGeneratorsMap_comp_koszulToTopHomologyOn X f M n) hm le_rfl)
 
 /-- The quotient map `ℱ ⟶ ℱ/ℐ^{m+1}ℱ` followed by the backward comparison
 `ℱ/ℐ^{m+1}ℱ ⟶ H^r(K^n ⊗ ℱ)` is the canonical map `ℱ ⟶ H^r(K^n ⊗ ℱ)`. -/
 @[reassoc]
-theorem adicQuotientTowerOnπ_comp_adicQuotientToKoszulTopHomologyOn (m : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerOnπ_comp_adicQuotientToKoszulTopHomologyOn (m : ℕ)
     (hm : r * (n + 1) + 1 ≤ m + 1) :
-    Stacks.Sites.adicQuotientTowerOnπ (generatedIdealSheaf f) M m ≫
-        adicQuotientToKoszulTopHomologyOn X f M n m hm =
-      koszulToTopHomologyOn X f M n :=
+    Stacks.Sites.adicQuotientTowerOnπ (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) M m ≫
+        Stacks.AlgebraicGeometry.RingedSite.adicQuotientToKoszulTopHomologyOn X f M n m hm =
+      Stacks.AlgebraicGeometry.RingedSite.koszulToTopHomologyOn X f M n :=
   cokernel.π_desc _ _ _
 
 /-- **The two composition identities of the pro-isomorphism, forward half**: the comparison at
@@ -720,37 +720,37 @@ level `m` followed by the backward map at level `n` is the transition of the Kos
 sides are determined by their restriction along the epimorphism
 `HomologicalComplex.topToHomology`, where they become the identity on the unique top-degree
 factor. -/
-theorem koszulTopHomologyToAdicQuotientAppOn_comp_adicQuotientToKoszulTopHomologyOn
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientAppOn_comp_adicQuotientToKoszulTopHomologyOn
     (m : ℕ) (hnm : n ≤ m) (hm : r * (n + 1) + 1 ≤ m + 1) :
-    koszulTopHomologyToAdicQuotientAppOn X f M m ≫
-        adicQuotientToKoszulTopHomologyOn X f M n m hm =
-      HomologicalComplex.homologyMap (koszulPowerComplexOnDown X f M hnm) (koszulTopDeg r) := by
-  refine HomologicalComplex.hom_ext_topToHomology _ (next_koszulTopDeg (r := r))
-    (koszulPowerComplexOn_d_top_eq_zero' X f m M) ?_
-  rw [← HomologicalComplex.topToHomology_naturality
-      (koszulPowerComplexOnDown X f M hnm) (next_koszulTopDeg (r := r))
-      (koszulPowerComplexOn_d_top_eq_zero' X f m M)
-      (koszulPowerComplexOn_d_top_eq_zero' X f n M),
-    koszulPowerComplexOnDown_f_koszulTopDeg_eq_id,
-    topToHomology_comp_koszulTopHomologyToAdicQuotientAppOn_assoc,
-    adicQuotientTowerOnπ_comp_adicQuotientToKoszulTopHomologyOn, koszulToTopHomologyOn_eq,
-    reassoc_of% (koszulTopTermProj_comp_koszulTopTermInj X f M m n)]
+    Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientAppOn X f M m ≫
+        Stacks.AlgebraicGeometry.RingedSite.adicQuotientToKoszulTopHomologyOn X f M n m hm =
+      HomologicalComplex.homologyMap (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOnDown X f M hnm) (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) := by
+  refine Stacks.HomologicalComplex.hom_ext_topToHomology _ (Stacks.AlgebraicGeometry.RingedSite.next_koszulTopDeg (r := r))
+    (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn_d_top_eq_zero' X f m M) ?_
+  rw [← Stacks.HomologicalComplex.topToHomology_naturality
+      (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOnDown X f M hnm) (Stacks.AlgebraicGeometry.RingedSite.next_koszulTopDeg (r := r))
+      (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn_d_top_eq_zero' X f m M)
+      (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn_d_top_eq_zero' X f n M),
+    Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOnDown_f_koszulTopDeg_eq_id,
+    Stacks.AlgebraicGeometry.RingedSite.topToHomology_comp_koszulTopHomologyToAdicQuotientAppOn_assoc,
+    Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerOnπ_comp_adicQuotientToKoszulTopHomologyOn, Stacks.AlgebraicGeometry.RingedSite.koszulToTopHomologyOn_eq,
+    reassoc_of% (Stacks.AlgebraicGeometry.RingedSite.koszulTopTermProj_comp_koszulTopTermInj X f M m n)]
 
 /-- **The two composition identities of the pro-isomorphism, backward half**: the backward map at
 level `n` followed by the comparison at level `n` is the transition of the adic quotient
 tower. -/
-theorem adicQuotientToKoszulTopHomologyOn_comp_koszulTopHomologyToAdicQuotientAppOn
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.adicQuotientToKoszulTopHomologyOn_comp_koszulTopHomologyToAdicQuotientAppOn
     (m : ℕ) (hnm : n ≤ m) (hm : r * (n + 1) + 1 ≤ m + 1) :
-    adicQuotientToKoszulTopHomologyOn X f M n m hm ≫
-        koszulTopHomologyToAdicQuotientAppOn X f M n =
-      (Stacks.Sites.adicQuotientTowerOn (X := X) (generatedIdealSheaf f) M).map
+    Stacks.AlgebraicGeometry.RingedSite.adicQuotientToKoszulTopHomologyOn X f M n m hm ≫
+        Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientAppOn X f M n =
+      (Stacks.Sites.adicQuotientTowerOn (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) M).map
         (homOfLE hnm).op := by
-  refine (cancel_epi (Stacks.Sites.adicQuotientTowerOnπ (generatedIdealSheaf f) M m)).1 ?_
-  rw [reassoc_of% (adicQuotientTowerOnπ_comp_adicQuotientToKoszulTopHomologyOn X f M n m hm),
-    koszulToTopHomologyOn_eq, Category.assoc,
-    topToHomology_comp_koszulTopHomologyToAdicQuotientAppOn,
-    reassoc_of% (koszulTopTermInj_comp_koszulTopTermProj X f M n)]
-  exact (Stacks.Sites.adicQuotientTowerOnπ_comp_map (generatedIdealSheaf f) M hnm).symm
+  refine (cancel_epi (Stacks.Sites.adicQuotientTowerOnπ (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) M m)).1 ?_
+  rw [reassoc_of% (Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerOnπ_comp_adicQuotientToKoszulTopHomologyOn X f M n m hm),
+    Stacks.AlgebraicGeometry.RingedSite.koszulToTopHomologyOn_eq, Category.assoc,
+    Stacks.AlgebraicGeometry.RingedSite.topToHomology_comp_koszulTopHomologyToAdicQuotientAppOn,
+    reassoc_of% (Stacks.AlgebraicGeometry.RingedSite.koszulTopTermInj_comp_koszulTopTermProj X f M n)]
+  exact (Stacks.Sites.adicQuotientTowerOnπ_comp_map (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) M hnm).symm
 
 /-- **The comparison of the Koszul top cohomology tower of `ℱ` with the tower `n ↦ ℱ/ℐⁿ⁺¹ℱ` has
 eventual inverses.** At level `n` the level `max n (r(n+1))` serves: the pigeonhole containment
@@ -758,19 +758,19 @@ eventual inverses.** At level `n` the level `max n (r(n+1))` serves: the pigeonh
 composition identities are
 `koszulTopHomologyToAdicQuotientAppOn_comp_adicQuotientToKoszulTopHomologyOn` and
 `adicQuotientToKoszulTopHomologyOn_comp_koszulTopHomologyToAdicQuotientAppOn`. -/
-theorem hasEventualInverses_koszulTopHomologyToAdicQuotientOn :
-    NoetherianAdicCompletion.HasEventualInverses
-      (koszulTopHomologyToAdicQuotientOn X f M) := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.hasEventualInverses_koszulTopHomologyToAdicQuotientOn :
+    Stacks.NoetherianAdicCompletion.HasEventualInverses
+      (Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientOn X f M) := by
   intro n
   have hm : r * (n + 1) + 1 ≤ max n (r * (n + 1)) + 1 :=
     Nat.succ_le_succ (le_max_right _ _)
   refine ⟨max n (r * (n + 1)), le_max_left _ _,
-    adicQuotientToKoszulTopHomologyOn X f M n (max n (r * (n + 1))) hm, ?_, ?_⟩
-  · exact (koszulTopHomologyToAdicQuotientAppOn_comp_adicQuotientToKoszulTopHomologyOn X f M n
+    Stacks.AlgebraicGeometry.RingedSite.adicQuotientToKoszulTopHomologyOn X f M n (max n (r * (n + 1))) hm, ?_, ?_⟩
+  · exact (Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientAppOn_comp_adicQuotientToKoszulTopHomologyOn X f M n
         (max n (r * (n + 1))) (le_max_left _ _) hm).trans
-      (congrArg (fun ψ => HomologicalComplex.homologyMap ψ (koszulTopDeg r))
-        (koszulDualSystemOn_map_down X f M (le_max_left n (r * (n + 1)))).symm)
-  · exact adicQuotientToKoszulTopHomologyOn_comp_koszulTopHomologyToAdicQuotientAppOn X f M n
+      (congrArg (fun ψ => HomologicalComplex.homologyMap ψ (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r))
+        (Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn_map_down X f M (le_max_left n (r * (n + 1)))).symm)
+  · exact Stacks.AlgebraicGeometry.RingedSite.adicQuotientToKoszulTopHomologyOn_comp_koszulTopHomologyToAdicQuotientAppOn X f M n
       (max n (r * (n + 1))) (le_max_left _ _) hm
 
 /-- **The comparison at the degree `r` spelling of the top cohomology**, at an arbitrary
@@ -778,17 +778,17 @@ coefficient. The tower of `AlgebraicGeometry.RingedSite.koszulTopHomologySystem`
 degree `r`, while the index type of the top-degree term of the Koszul complex carries the degree
 in the spelling `r - 1 + 1`; the two integers are equal, so the existence statement transports
 along that equality. -/
-theorem exists_hasEventualInverses_homologyFunctor_adicQuotientTowerOn (p : ℤ)
-    (hp : koszulTopDeg r = p) :
-    ∃ χ : koszulDualSystemOn X f M ⋙
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.exists_hasEventualInverses_homologyFunctor_adicQuotientTowerOn (p : ℤ)
+    (hp : Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r = p) :
+    ∃ χ : Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn X f M ⋙
           HomologicalComplex.homologyFunctor
             (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
             (ComplexShape.up ℤ) p ⟶
-        Stacks.Sites.adicQuotientTowerOn (X := X) (generatedIdealSheaf f) M,
-      NoetherianAdicCompletion.HasEventualInverses χ := by
+        Stacks.Sites.adicQuotientTowerOn (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) M,
+      Stacks.NoetherianAdicCompletion.HasEventualInverses χ := by
   subst hp
-  exact ⟨koszulTopHomologyToAdicQuotientOn X f M,
-    hasEventualInverses_koszulTopHomologyToAdicQuotientOn X f M⟩
+  exact ⟨Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientOn X f M,
+    Stacks.AlgebraicGeometry.RingedSite.hasEventualInverses_koszulTopHomologyToAdicQuotientOn X f M⟩
 
 /-- **The tower of Koszul top cohomology sheaves of an arbitrary sheaf of modules `ℱ` is
 pro-isomorphic to the tower `n ↦ ℱ/ℐⁿ⁺¹ℱ`, through a natural transformation with eventual
@@ -807,11 +807,11 @@ second spelling.
 The scheme-level form of the same statement is
 `Stacks.Algebraization.koszulTopQuotientToAdicQuotient` together with
 `Stacks.Algebraization.hasEventualInverses_koszulTopQuotientToAdicQuotient`. -/
-theorem exists_hasEventualInverses_koszulTopHomologySystem_adicQuotientTowerOn :
-    ∃ χ : koszulTopHomologySystem X f M ⟶
-        Stacks.Sites.adicQuotientTowerOn (X := X) (generatedIdealSheaf f) M,
-      NoetherianAdicCompletion.HasEventualInverses χ :=
-  exists_hasEventualInverses_homologyFunctor_adicQuotientTowerOn X f M (r : ℤ) (by ring)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.exists_hasEventualInverses_koszulTopHomologySystem_adicQuotientTowerOn :
+    ∃ χ : Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologySystem X f M ⟶
+        Stacks.Sites.adicQuotientTowerOn (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) M,
+      Stacks.NoetherianAdicCompletion.HasEventualInverses χ :=
+  Stacks.AlgebraicGeometry.RingedSite.exists_hasEventualInverses_homologyFunctor_adicQuotientTowerOn X f M (r : ℤ) (by ring)
 
 /-! ### The coefficient `𝒪`: the tower `n ↦ 𝒪/ℐⁿ⁺¹` -/
 
@@ -825,130 +825,130 @@ is an isomorphism; the two towers are not the same term, which is why the identi
 here. Its type is written through the two towers rather than through the cokernels they are
 built from, so that the composites below are formed at one spelling, as
 `AlgebraicGeometry.RingedSite.adicQuotientTowerπ` is. -/
-def adicQuotientTowerOnUnitHomApp (n : ℕ) :
-    (Stacks.Sites.adicQuotientTowerOn (X := X) (generatedIdealSheaf f)
+def _root_.Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerOnUnitHomApp (n : ℕ) :
+    (Stacks.Sites.adicQuotientTowerOn (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f)
         (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))).obj (op n) ⟶
-      (adicQuotientTower X (generatedIdealSheaf f)).obj (op n) :=
+      (Stacks.AlgebraicGeometry.RingedSite.adicQuotientTower X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f)).obj (op n) :=
   Stacks.SheafOfModules.Submodule.quotientMapOfLE
-    (Stacks.Sites.idealPowSmul_top (generatedIdealSheaf f) (n + 1)).le
+    (Stacks.Sites.idealPowSmul_top (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) (n + 1)).le
 
 /-- The inverse of `AlgebraicGeometry.RingedSite.adicQuotientTowerOnUnitHomApp`: the map on
 quotients induced by the opposite containment `ℐⁿ⁺¹ ⊆ ℐⁿ⁺¹𝒪`. -/
-def adicQuotientTowerOnUnitInvApp (n : ℕ) :
-    (adicQuotientTower X (generatedIdealSheaf f)).obj (op n) ⟶
-      (Stacks.Sites.adicQuotientTowerOn (X := X) (generatedIdealSheaf f)
+def _root_.Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerOnUnitInvApp (n : ℕ) :
+    (Stacks.AlgebraicGeometry.RingedSite.adicQuotientTower X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f)).obj (op n) ⟶
+      (Stacks.Sites.adicQuotientTowerOn (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f)
         (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))).obj (op n) :=
   Stacks.SheafOfModules.Submodule.quotientMapOfLE
-    (Stacks.Sites.idealPowSmul_top (generatedIdealSheaf f) (n + 1)).ge
+    (Stacks.Sites.idealPowSmul_top (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) (n + 1)).ge
 
 /-- The identification of the two towers carries the projection of `𝒪` onto `𝒪/ℐⁿ⁺¹𝒪` to its
 projection onto `𝒪/ℐⁿ⁺¹`. -/
 @[reassoc (attr := simp)]
-theorem adicQuotientTowerOnπ_comp_adicQuotientTowerOnUnitHomApp (n : ℕ) :
-    Stacks.Sites.adicQuotientTowerOnπ (generatedIdealSheaf f)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerOnπ_comp_adicQuotientTowerOnUnitHomApp (n : ℕ) :
+    Stacks.Sites.adicQuotientTowerOnπ (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f)
           (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) n ≫
-        adicQuotientTowerOnUnitHomApp X f n =
-      adicQuotientTowerπ X f n :=
+        Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerOnUnitHomApp X f n =
+      Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerπ X f n :=
   Stacks.SheafOfModules.Submodule.π_comp_quotientMapOfLE
-    (Stacks.Sites.idealPowSmul_top (generatedIdealSheaf f) (n + 1)).le
+    (Stacks.Sites.idealPowSmul_top (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) (n + 1)).le
 
 /-- **The comparison of the adic quotient tower at the coefficient `𝒪` with the tower
 `n ↦ 𝒪/ℐⁿ⁺¹`.** Both squares are composites of quotient maps of the same `𝒪`, so they agree
 after the epimorphism `Stacks.Sites.adicQuotientTowerOnπ`. -/
-def adicQuotientTowerOnUnitHom :
-    Stacks.Sites.adicQuotientTowerOn (X := X) (generatedIdealSheaf f)
+def _root_.Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerOnUnitHom :
+    Stacks.Sites.adicQuotientTowerOn (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f)
         (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) ⟶
-      adicQuotientTower X (generatedIdealSheaf f) where
-  app a := adicQuotientTowerOnUnitHomApp X f a.unop
+      Stacks.AlgebraicGeometry.RingedSite.adicQuotientTower X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) where
+  app a := Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerOnUnitHomApp X f a.unop
   naturality a b φ := by
-    have h1 : Stacks.Sites.adicQuotientTowerOnπ (generatedIdealSheaf f)
+    have h1 : Stacks.Sites.adicQuotientTowerOnπ (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f)
           (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) a.unop ≫
-        (Stacks.Sites.adicQuotientTowerOn (X := X) (generatedIdealSheaf f)
+        (Stacks.Sites.adicQuotientTowerOn (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f)
             (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))).map φ ≫
-          adicQuotientTowerOnUnitHomApp X f b.unop =
-        adicQuotientTowerπ X f b.unop := by
+          Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerOnUnitHomApp X f b.unop =
+        Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerπ X f b.unop := by
       rw [← Category.assoc]
-      exact (congrArg (fun g => g ≫ adicQuotientTowerOnUnitHomApp X f b.unop)
-          (Stacks.Sites.adicQuotientTowerOnπ_comp_map (generatedIdealSheaf f)
+      exact (congrArg (fun g => g ≫ Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerOnUnitHomApp X f b.unop)
+          (Stacks.Sites.adicQuotientTowerOnπ_comp_map (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f)
             (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
             (leOfHom φ.unop))).trans
-        (adicQuotientTowerOnπ_comp_adicQuotientTowerOnUnitHomApp X f b.unop)
-    have h2 : Stacks.Sites.adicQuotientTowerOnπ (generatedIdealSheaf f)
+        (Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerOnπ_comp_adicQuotientTowerOnUnitHomApp X f b.unop)
+    have h2 : Stacks.Sites.adicQuotientTowerOnπ (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f)
           (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) a.unop ≫
-        adicQuotientTowerOnUnitHomApp X f a.unop ≫
-          (adicQuotientTower X (generatedIdealSheaf f)).map φ =
-        adicQuotientTowerπ X f b.unop := by
+        Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerOnUnitHomApp X f a.unop ≫
+          (Stacks.AlgebraicGeometry.RingedSite.adicQuotientTower X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f)).map φ =
+        Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerπ X f b.unop := by
       rw [← Category.assoc]
-      exact (congrArg (fun g => g ≫ (adicQuotientTower X (generatedIdealSheaf f)).map φ)
-          (adicQuotientTowerOnπ_comp_adicQuotientTowerOnUnitHomApp X f a.unop)).trans
-        (adicQuotientModuleπ_comp_adicQuotientTower_map X f (leOfHom φ.unop))
-    exact (cancel_epi (Stacks.Sites.adicQuotientTowerOnπ (generatedIdealSheaf f)
+      exact (congrArg (fun g => g ≫ (Stacks.AlgebraicGeometry.RingedSite.adicQuotientTower X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f)).map φ)
+          (Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerOnπ_comp_adicQuotientTowerOnUnitHomApp X f a.unop)).trans
+        (Stacks.AlgebraicGeometry.RingedSite.adicQuotientModuleπ_comp_adicQuotientTower_map X f (leOfHom φ.unop))
+    exact (cancel_epi (Stacks.Sites.adicQuotientTowerOnπ (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f)
       (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) a.unop)).1
       (h1.trans h2.symm)
 
 /-- The component of `adicQuotientTowerOnUnitHom` at level `n` is
 `adicQuotientTowerOnUnitHomApp`. -/
-theorem adicQuotientTowerOnUnitHom_app (n : ℕ) :
-    (adicQuotientTowerOnUnitHom X f).app (op n) = adicQuotientTowerOnUnitHomApp X f n :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerOnUnitHom_app (n : ℕ) :
+    (Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerOnUnitHom X f).app (op n) = Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerOnUnitHomApp X f n :=
   rfl
 
 /-- **The identification of the two towers has eventual inverses**, at the same level: it is an
 isomorphism, the inverse at level `n` being
 `AlgebraicGeometry.RingedSite.adicQuotientTowerOnUnitInvApp`. Both composites are maps on
 quotients induced by `N ⊆ N`, hence identities. -/
-theorem hasEventualInverses_adicQuotientTowerOnUnitHom :
-    NoetherianAdicCompletion.HasEventualInverses (adicQuotientTowerOnUnitHom X f) := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.hasEventualInverses_adicQuotientTowerOnUnitHom :
+    Stacks.NoetherianAdicCompletion.HasEventualInverses (Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerOnUnitHom X f) := by
   intro n
-  refine ⟨n, le_rfl, adicQuotientTowerOnUnitInvApp X f n, ?_, ?_⟩
-  · refine Eq.trans ?_ ((Stacks.Sites.adicQuotientTowerOn (X := X) (generatedIdealSheaf f)
+  refine ⟨n, le_rfl, Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerOnUnitInvApp X f n, ?_, ?_⟩
+  · refine Eq.trans ?_ ((Stacks.Sites.adicQuotientTowerOn (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f)
       (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))).map_id (op n)).symm
     exact (Stacks.SheafOfModules.Submodule.quotientMapOfLE_comp
-        (Stacks.Sites.idealPowSmul_top (generatedIdealSheaf f) (n + 1)).le
-        (Stacks.Sites.idealPowSmul_top (generatedIdealSheaf f) (n + 1)).ge le_rfl).trans
+        (Stacks.Sites.idealPowSmul_top (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) (n + 1)).le
+        (Stacks.Sites.idealPowSmul_top (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) (n + 1)).ge le_rfl).trans
       (Stacks.SheafOfModules.Submodule.quotientMapOfLE_self le_rfl)
-  · refine Eq.trans ?_ ((adicQuotientTower X (generatedIdealSheaf f)).map_id (op n)).symm
+  · refine Eq.trans ?_ ((Stacks.AlgebraicGeometry.RingedSite.adicQuotientTower X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f)).map_id (op n)).symm
     exact (Stacks.SheafOfModules.Submodule.quotientMapOfLE_comp
-        (Stacks.Sites.idealPowSmul_top (generatedIdealSheaf f) (n + 1)).ge
-        (Stacks.Sites.idealPowSmul_top (generatedIdealSheaf f) (n + 1)).le le_rfl).trans
+        (Stacks.Sites.idealPowSmul_top (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) (n + 1)).ge
+        (Stacks.Sites.idealPowSmul_top (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) (n + 1)).le le_rfl).trans
       (Stacks.SheafOfModules.Submodule.quotientMapOfLE_self le_rfl)
 
 /-- **The comparison `H^r(K^n) ⟶ 𝒪/ℐ^{n+1}` at one level**: the coefficient-`𝒪` case of
 `AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientAppOn`, read into the tower
 `n ↦ 𝒪/ℐⁿ⁺¹`. -/
-def koszulTopHomologyToAdicQuotientApp :
-    (koszulPowerComplexOn X f
+def _root_.Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientApp :
+    (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f
         (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) n).homology
-        (koszulTopDeg r) ⟶
-      (adicQuotientTower X (generatedIdealSheaf f)).obj (op n) :=
-  koszulTopHomologyToAdicQuotientAppOn X f
+        (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) ⟶
+      (Stacks.AlgebraicGeometry.RingedSite.adicQuotientTower X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f)).obj (op n) :=
+  Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientAppOn X f
       (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) n ≫
-    adicQuotientTowerOnUnitHomApp X f n
+    Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerOnUnitHomApp X f n
 
 /-- `koszulTopHomologyToAdicQuotientApp` is `koszulTopHomologyToAdicQuotientAppOn` at the
 coefficient `𝒪`, followed by `adicQuotientTowerOnUnitHomApp`. -/
-theorem koszulTopHomologyToAdicQuotientApp_eq :
-    koszulTopHomologyToAdicQuotientApp X f n =
-      koszulTopHomologyToAdicQuotientAppOn X f
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientApp_eq :
+    Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientApp X f n =
+      Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientAppOn X f
           (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) n ≫
-        adicQuotientTowerOnUnitHomApp X f n :=
+        Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerOnUnitHomApp X f n :=
   rfl
 
 /-- The canonical map from the top-degree term to `H^r(K^n)`, followed by the comparison
 `H^r(K^n) ⟶ 𝒪/ℐ^{n+1}`, is `koszulTopTermProj` followed by the projection `adicQuotientTowerπ`. -/
 @[reassoc]
-theorem topToHomology_comp_koszulTopHomologyToAdicQuotientApp :
-    HomologicalComplex.topToHomology
-          (koszulPowerComplexOn X f
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.topToHomology_comp_koszulTopHomologyToAdicQuotientApp :
+    Stacks.HomologicalComplex.topToHomology
+          (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f
             (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) n)
-          (next_koszulTopDeg (r := r))
-          (koszulPowerComplexOn_d_top_eq_zero' X f n
+          (Stacks.AlgebraicGeometry.RingedSite.next_koszulTopDeg (r := r))
+          (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn_d_top_eq_zero' X f n
             (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))) ≫
-        koszulTopHomologyToAdicQuotientApp X f n =
-      koszulTopTermProj X f (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) n ≫
-        adicQuotientTowerπ X f n := by
-  rw [koszulTopHomologyToAdicQuotientApp_eq, ← Category.assoc,
-    topToHomology_comp_koszulTopHomologyToAdicQuotientAppOn, Category.assoc,
-    adicQuotientTowerOnπ_comp_adicQuotientTowerOnUnitHomApp]
+        Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientApp X f n =
+      Stacks.AlgebraicGeometry.RingedSite.koszulTopTermProj X f (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) n ≫
+        Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerπ X f n := by
+  rw [Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientApp_eq, ← Category.assoc,
+    Stacks.AlgebraicGeometry.RingedSite.topToHomology_comp_koszulTopHomologyToAdicQuotientAppOn, Category.assoc,
+    Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerOnπ_comp_adicQuotientTowerOnUnitHomApp]
 
 /-- **The comparison of the tower of Koszul top cohomology sheaves of `𝒪` with the tower
 `n ↦ 𝒪/ℐⁿ⁺¹`**, as a genuine natural transformation: the coefficient-`𝒪` case of
@@ -958,49 +958,49 @@ theorem topToHomology_comp_koszulTopHomologyToAdicQuotientApp :
 At level `n` it is the quotient map `𝒪 ⟶ 𝒪/ℐ^{n+1}` descended to
 `H^r(K(𝒪, f_1^{n+1}, …, f_r^{n+1}))`, which is possible because the generators `f_i^{n+1}` are
 sections of `ℐ^{n+1}`. -/
-def koszulTopHomologyToAdicQuotient :
-    koszulDualSystemOn X f (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) ⋙
+def _root_.Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotient :
+    Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn X f (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) ⋙
         HomologicalComplex.homologyFunctor
           (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-          (ComplexShape.up ℤ) (koszulTopDeg r) ⟶
-      adicQuotientTower X (generatedIdealSheaf f) :=
-  koszulTopHomologyToAdicQuotientOn X f
+          (ComplexShape.up ℤ) (Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r) ⟶
+      Stacks.AlgebraicGeometry.RingedSite.adicQuotientTower X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) :=
+  Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientOn X f
       (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) ≫
-    adicQuotientTowerOnUnitHom X f
+    Stacks.AlgebraicGeometry.RingedSite.adicQuotientTowerOnUnitHom X f
 
 /-- The component of `koszulTopHomologyToAdicQuotient` at level `n` is
 `koszulTopHomologyToAdicQuotientApp`. -/
-theorem koszulTopHomologyToAdicQuotient_app (n : ℕ) :
-    (koszulTopHomologyToAdicQuotient X f).app (op n) =
-      koszulTopHomologyToAdicQuotientApp X f n :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotient_app (n : ℕ) :
+    (Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotient X f).app (op n) =
+      Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientApp X f n :=
   rfl
 
 /-- **The comparison of the Koszul top cohomology tower of `𝒪` with the tower `n ↦ 𝒪/ℐⁿ⁺¹` has
 eventual inverses**: the coefficient-`𝒪` case of
 `AlgebraicGeometry.RingedSite.hasEventualInverses_koszulTopHomologyToAdicQuotientOn`, composed
 with the identification of the two towers. -/
-theorem hasEventualInverses_koszulTopHomologyToAdicQuotient :
-    NoetherianAdicCompletion.HasEventualInverses (koszulTopHomologyToAdicQuotient X f) :=
-  (hasEventualInverses_koszulTopHomologyToAdicQuotientOn X f
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.hasEventualInverses_koszulTopHomologyToAdicQuotient :
+    Stacks.NoetherianAdicCompletion.HasEventualInverses (Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotient X f) :=
+  (Stacks.AlgebraicGeometry.RingedSite.hasEventualInverses_koszulTopHomologyToAdicQuotientOn X f
       (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))).comp
-    (hasEventualInverses_adicQuotientTowerOnUnitHom X f)
+    (Stacks.AlgebraicGeometry.RingedSite.hasEventualInverses_adicQuotientTowerOnUnitHom X f)
 
 /-- **The comparison at the degree `r` spelling of the top cohomology.** The tower of
 `AlgebraicGeometry.RingedSite.koszulTopHomologySystem` is taken in degree `r`, while the index
 type of the top-degree term of the Koszul complex carries the degree in the spelling `r - 1 + 1`;
 the two integers are equal, so the existence statement transports along that equality. -/
-theorem exists_hasEventualInverses_homologyFunctor_adicQuotientTower (p : ℤ)
-    (hp : koszulTopDeg r = p) :
-    ∃ χ : koszulDualSystemOn X f
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.exists_hasEventualInverses_homologyFunctor_adicQuotientTower (p : ℤ)
+    (hp : Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r = p) :
+    ∃ χ : Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn X f
             (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) ⋙
           HomologicalComplex.homologyFunctor
             (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
             (ComplexShape.up ℤ) p ⟶
-        adicQuotientTower X (generatedIdealSheaf f),
-      NoetherianAdicCompletion.HasEventualInverses χ := by
+        Stacks.AlgebraicGeometry.RingedSite.adicQuotientTower X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f),
+      Stacks.NoetherianAdicCompletion.HasEventualInverses χ := by
   subst hp
-  exact ⟨koszulTopHomologyToAdicQuotient X f,
-    hasEventualInverses_koszulTopHomologyToAdicQuotient X f⟩
+  exact ⟨Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotient X f,
+    Stacks.AlgebraicGeometry.RingedSite.hasEventualInverses_koszulTopHomologyToAdicQuotient X f⟩
 
 /-- **The tower of Koszul top cohomology sheaves of `𝒪` is pro-isomorphic to the tower
 `n ↦ 𝒪/ℐⁿ⁺¹`, through a natural transformation with eventual inverses** — on an arbitrary ringed
@@ -1012,12 +1012,12 @@ existentially bound only because the tower is spelled with the top degree as `r`
 type of the top-degree term of the Koszul complex carries it as `r - 1 + 1`;
 `AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotient` is the transformation at the second
 spelling. -/
-theorem exists_hasEventualInverses_koszulTopHomologySystem_adicQuotientTower :
-    ∃ χ : koszulTopHomologySystem X f
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.exists_hasEventualInverses_koszulTopHomologySystem_adicQuotientTower :
+    ∃ χ : Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologySystem X f
             (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) ⟶
-        adicQuotientTower X (generatedIdealSheaf f),
-      NoetherianAdicCompletion.HasEventualInverses χ :=
-  exists_hasEventualInverses_homologyFunctor_adicQuotientTower X f (r : ℤ) (by ring)
+        Stacks.AlgebraicGeometry.RingedSite.adicQuotientTower X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f),
+      Stacks.NoetherianAdicCompletion.HasEventualInverses χ :=
+  Stacks.AlgebraicGeometry.RingedSite.exists_hasEventualInverses_homologyFunctor_adicQuotientTower X f (r : ℤ) (by ring)
 
 end Comparison
 
@@ -1028,10 +1028,10 @@ section Presentation
 open Stacks.Sites Stacks.SheafOfModules.ImageSubsheaf
 open scoped IsMulCommutative
 
-attribute [local instance] HasDerivedCategory.standard hasFiniteBiproducts_sheafOfModules
-  hasSheafCompose_forget₂_ringCat
+attribute [local instance] HasDerivedCategory.standard Stacks.AlgebraicGeometry.RingedSite.hasFiniteBiproducts_sheafOfModules
+  Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [HasWeakSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -1043,11 +1043,11 @@ variable (X : RingedSite.{u, u, u})
     HomologicalComplex.HasMapBifunctor K₁ K₂ (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
   [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- A natural isomorphism of towers has eventual inverses, at the same level. -/
-private theorem hasEventualInverses_of_isIso {C : Type u₁} [Category.{v₁} C] {F G : ℕᵒᵖ ⥤ C}
-    (φ : F ⟶ G) [IsIso φ] : NoetherianAdicCompletion.HasEventualInverses φ := fun n => by
+private theorem _root_.Stacks.AlgebraicGeometry.RingedSite.hasEventualInverses_of_isIso {C : Type u₁} [Category.{v₁} C] {F G : ℕᵒᵖ ⥤ C}
+    (φ : F ⟶ G) [IsIso φ] : Stacks.NoetherianAdicCompletion.HasEventualInverses φ := fun n => by
   refine ⟨n, le_rfl, inv (φ.app (op n)), ?_, ?_⟩ <;> simp
 
 /-- **The comparison of the coefficient-free dual Koszul tower with the tower `n ↦ 𝒪/ℐⁿ⁺¹` in
@@ -1062,24 +1062,24 @@ so they have eventual inverses at the same level; [Stacks, Tag 0G3D] across the 
 pro-vanishing hypothesis is used; and the last step is the pigeonhole comparison
 `exists_hasEventualInverses_koszulTopHomologySystem_adicQuotientTower`, whiskered into degree
 zero of the derived category. -/
-theorem exists_hasEventualInverses_derivedSheafHomSystem_adicQuotientTower
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.exists_hasEventualInverses_derivedSheafHomSystem_adicQuotientTower
     (hpz : ∀ (n : ℕ) (p : ℤ), p < r → ∃ (m : ℕ) (_ : n ≤ m),
       HomologicalComplex.homologyMap
-        ((koszulDualSystemOn X f
+        ((Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn X f
             (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))).map
           (homOfLE ‹n ≤ m›).op) p = 0) :
-    ∃ ψ : derivedSheafHomSystem X (koszulPowerSystem X f ⋙ DerivedCategory.Q)
-          (derivedStructureSheaf X) ⟶
-        adicQuotientTower X (generatedIdealSheaf f) ⋙
+    ∃ ψ : Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomSystem X (Stacks.AlgebraicGeometry.RingedSite.koszulPowerSystem X f ⋙ DerivedCategory.Q)
+          (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf X) ⟶
+        Stacks.AlgebraicGeometry.RingedSite.adicQuotientTower X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) ⋙
           DerivedCategory.singleFunctor
             (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0,
-      NoetherianAdicCompletion.HasEventualInverses ψ := by
-  obtain ⟨χ, hχ⟩ := exists_hasEventualInverses_koszulTopHomologySystem_adicQuotientTower X f
-  exact ⟨_, (hasEventualInverses_of_isIso (koszulTensorDualSystemIso X f
-    (derivedStructureSheaf X)).inv).comp ((hasEventualInverses_of_isIso
-      (koszulTensorDualSystemCoefficientIso X f
+      Stacks.NoetherianAdicCompletion.HasEventualInverses ψ := by
+  obtain ⟨χ, hχ⟩ := Stacks.AlgebraicGeometry.RingedSite.exists_hasEventualInverses_koszulTopHomologySystem_adicQuotientTower X f
+  exact ⟨_, (Stacks.AlgebraicGeometry.RingedSite.hasEventualInverses_of_isIso (Stacks.AlgebraicGeometry.RingedSite.koszulTensorDualSystemIso X f
+    (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf X)).inv).comp ((Stacks.AlgebraicGeometry.RingedSite.hasEventualInverses_of_isIso
+      (Stacks.AlgebraicGeometry.RingedSite.koszulTensorDualSystemCoefficientIso X f
         (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))).hom).comp
-      ((hasEventualInverses_koszulShiftedDualToTopSingle X f
+      ((Stacks.AlgebraicGeometry.RingedSite.hasEventualInverses_koszulShiftedDualToTopSingle X f
         (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) hpz).comp
           (hχ.whiskerRight _)))⟩
 
@@ -1104,54 +1104,54 @@ content quasi-compactness is spent on in the scheme-level chain, and
 `Stacks.KoszulProZero.exists_koszulDualSystemOn_over_homologyMap_eq_zero` discharge it — at a
 flat Noetherian model, and on the slice over an affine open of a merely locally Noetherian
 scheme. -/
-theorem exists_isDerivedLimitWithProjections_adicReductionTower_completion
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.exists_isDerivedLimitWithProjections_adicReductionTower_completion
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    [HasCoproduct ((koszulPowerSystem X f ⋙ DerivedCategory.Q).obj)]
-    [HasProduct fun n : ℕ ↦ (derivedSheafHomSystem X
-      (koszulPowerSystem X f ⋙ DerivedCategory.Q) K).obj (op n)]
-    [HasProduct fun n : ℕ ↦ (tensorDerivedDualSystem X
+    [HasCoproduct ((Stacks.AlgebraicGeometry.RingedSite.koszulPowerSystem X f ⋙ DerivedCategory.Q).obj)]
+    [HasProduct fun n : ℕ ↦ (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomSystem X
+      (Stacks.AlgebraicGeometry.RingedSite.koszulPowerSystem X f ⋙ DerivedCategory.Q) K).obj (op n)]
+    [HasProduct fun n : ℕ ↦ (Stacks.AlgebraicGeometry.RingedSite.tensorDerivedDualSystem X
       (Stacks.SheafOfModules.canonicalDerivedTensorProduct X)
-      (koszulPowerSystem X f ⋙ DerivedCategory.Q) K).obj (op n)]
-    [HasProduct fun n : ℕ ↦ (adicReductionTower X (generatedIdealSheaf f) K).obj (op n)]
+      (Stacks.AlgebraicGeometry.RingedSite.koszulPowerSystem X f ⋙ DerivedCategory.Q) K).obj (op n)]
+    [HasProduct fun n : ℕ ↦ (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) K).obj (op n)]
     (hpz : ∀ (n : ℕ) (p : ℤ), p < r → ∃ (m : ℕ) (_ : n ≤ m),
       HomologicalComplex.homologyMap
-        ((koszulDualSystemOn X f
+        ((Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn X f
             (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))).map
           (homOfLE ‹n ≤ m›).op) p = 0) :
-    ∃ p : ∀ n : ℕ, (completionFunctor X f).obj K ⟶
-        (adicReductionTower X (generatedIdealSheaf f) K).obj ⟨n⟩,
-      NoetherianAdicCompletion.IsDerivedLimitWithProjections
-        (adicReductionTower X (generatedIdealSheaf f) K)
-        ((completionFunctor X f).obj K) p := by
-  obtain ⟨ψ, hψ⟩ := exists_hasEventualInverses_derivedSheafHomSystem_adicQuotientTower X f hpz
-  exact ⟨_, NoetherianAdicCompletion.IsDerivedLimitWithProjections.comp_of_hasEventualInverses
+    ∃ p : ∀ n : ℕ, (Stacks.AlgebraicGeometry.RingedSite.completionFunctor X f).obj K ⟶
+        (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) K).obj ⟨n⟩,
+      Stacks.NoetherianAdicCompletion.IsDerivedLimitWithProjections
+        (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) K)
+        ((Stacks.AlgebraicGeometry.RingedSite.completionFunctor X f).obj K) p := by
+  obtain ⟨ψ, hψ⟩ := Stacks.AlgebraicGeometry.RingedSite.exists_hasEventualInverses_derivedSheafHomSystem_adicQuotientTower X f hpz
+  exact ⟨_, Stacks.NoetherianAdicCompletion.IsDerivedLimitWithProjections.comp_of_hasEventualInverses
     (Functor.whiskerRight ψ
       ((Stacks.SheafOfModules.canonicalDerivedTensorProduct X).tensor.obj K))
     (hψ.whiskerRight _)
-    (isDerivedLimitWithProjections_tensorDerivedDualSystem_koszulPowerSystem_completion X f K)⟩
+    (Stacks.AlgebraicGeometry.RingedSite.isDerivedLimitWithProjections_tensorDerivedDualSystem_koszulPowerSystem_completion X f K)⟩
 
 /-- **Part (1) of [Stacks, Tag 0A0K] over the adic quotient tower, as the derived-limit
 predicate.** The projections of
 `AlgebraicGeometry.RingedSite.exists_isDerivedLimitWithProjections_adicReductionTower_completion`
 forgotten. -/
-theorem isDerivedLimit_adicReductionTower_completion
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isDerivedLimit_adicReductionTower_completion
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    [HasCoproduct ((koszulPowerSystem X f ⋙ DerivedCategory.Q).obj)]
-    [HasProduct fun n : ℕ ↦ (derivedSheafHomSystem X
-      (koszulPowerSystem X f ⋙ DerivedCategory.Q) K).obj (op n)]
-    [HasProduct fun n : ℕ ↦ (tensorDerivedDualSystem X
+    [HasCoproduct ((Stacks.AlgebraicGeometry.RingedSite.koszulPowerSystem X f ⋙ DerivedCategory.Q).obj)]
+    [HasProduct fun n : ℕ ↦ (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomSystem X
+      (Stacks.AlgebraicGeometry.RingedSite.koszulPowerSystem X f ⋙ DerivedCategory.Q) K).obj (op n)]
+    [HasProduct fun n : ℕ ↦ (Stacks.AlgebraicGeometry.RingedSite.tensorDerivedDualSystem X
       (Stacks.SheafOfModules.canonicalDerivedTensorProduct X)
-      (koszulPowerSystem X f ⋙ DerivedCategory.Q) K).obj (op n)]
-    [HasProduct fun n : ℕ ↦ (adicReductionTower X (generatedIdealSheaf f) K).obj (op n)]
+      (Stacks.AlgebraicGeometry.RingedSite.koszulPowerSystem X f ⋙ DerivedCategory.Q) K).obj (op n)]
+    [HasProduct fun n : ℕ ↦ (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) K).obj (op n)]
     (hpz : ∀ (n : ℕ) (p : ℤ), p < r → ∃ (m : ℕ) (_ : n ≤ m),
       HomologicalComplex.homologyMap
-        ((koszulDualSystemOn X f
+        ((Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn X f
             (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))).map
           (homOfLE ‹n ≤ m›).op) p = 0) :
-    CategoryTheory.Pretriangulated.IsDerivedLimit
-      (adicReductionTower X (generatedIdealSheaf f) K) ((completionFunctor X f).obj K) := by
+    Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit
+      (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) K) ((Stacks.AlgebraicGeometry.RingedSite.completionFunctor X f).obj K) := by
   obtain ⟨p, hp⟩ :=
-    exists_isDerivedLimitWithProjections_adicReductionTower_completion X f K hpz
+    Stacks.AlgebraicGeometry.RingedSite.exists_isDerivedLimitWithProjections_adicReductionTower_completion X f K hpz
   exact hp.isDerivedLimit
 
 /-- **Part (1) of [Stacks, Tag 0A0K] over the adic quotient tower at a flat Noetherian model,
@@ -1163,27 +1163,27 @@ basis: a Noetherian ring `A`, elements `a_1, …, a_r ∈ A` and a finite `A`-mo
 every object is covered by objects `V` over which `𝒪(V)` is an `A`-algebra carrying `a_i` to
 `f_i|_V` and `𝒪(V)` is the base change of `M` along a flat `A`-module. The Artin–Rees level is
 computed once over the model, so no cover is maximised over and no quasi-compactness enters. -/
-theorem isDerivedLimit_adicReductionTower_completion_of_model
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isDerivedLimit_adicReductionTower_completion_of_model
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    [HasCoproduct ((koszulPowerSystem X f ⋙ DerivedCategory.Q).obj)]
-    [HasProduct fun n : ℕ ↦ (derivedSheafHomSystem X
-      (koszulPowerSystem X f ⋙ DerivedCategory.Q) K).obj (op n)]
-    [HasProduct fun n : ℕ ↦ (tensorDerivedDualSystem X
+    [HasCoproduct ((Stacks.AlgebraicGeometry.RingedSite.koszulPowerSystem X f ⋙ DerivedCategory.Q).obj)]
+    [HasProduct fun n : ℕ ↦ (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomSystem X
+      (Stacks.AlgebraicGeometry.RingedSite.koszulPowerSystem X f ⋙ DerivedCategory.Q) K).obj (op n)]
+    [HasProduct fun n : ℕ ↦ (Stacks.AlgebraicGeometry.RingedSite.tensorDerivedDualSystem X
       (Stacks.SheafOfModules.canonicalDerivedTensorProduct X)
-      (koszulPowerSystem X f ⋙ DerivedCategory.Q) K).obj (op n)]
-    [HasProduct fun n : ℕ ↦ (adicReductionTower X (generatedIdealSheaf f) K).obj (op n)]
+      (Stacks.AlgebraicGeometry.RingedSite.koszulPowerSystem X f ⋙ DerivedCategory.Q) K).obj (op n)]
+    [HasProduct fun n : ℕ ↦ (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) K).obj (op n)]
     (A : Type u) [CommRing A] [IsNoetherianRing A] (a : Fin r → A)
     (M : ModuleCat.{u} A) [Module.Finite A M]
     (hmodel : ∀ U : X.Cᵒᵖ, ∃ P : Presieve U.unop, Sieve.generate P ∈ X.J U.unop ∧
       ∀ ⦃V : X.C⦄ (g : V ⟶ U.unop), P g →
         ∃ (ρ : A →+* (X.O.obj.obj (op V))) (S : ModuleCat.{u} A),
-          (∀ i, ρ (a i) = globalSectionVal (f i) (op V)) ∧ Module.Flat A S ∧
+          (∀ i, ρ (a i) = Stacks.AlgebraicGeometry.RingedSite.globalSectionVal (f i) (op V)) ∧ Module.Flat A S ∧
             Nonempty ((Stacks.KoszulProZero.modelSectionsFunctor X (op V) ρ).obj
                 (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) ≅
               (Stacks.KoszulCoefficientProIso.rTensorFunctor S).obj M)) :
-    CategoryTheory.Pretriangulated.IsDerivedLimit
-      (adicReductionTower X (generatedIdealSheaf f) K) ((completionFunctor X f).obj K) :=
-  isDerivedLimit_adicReductionTower_completion X f K
+    Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit
+      (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) K) ((Stacks.AlgebraicGeometry.RingedSite.completionFunctor X f).obj K) :=
+  Stacks.AlgebraicGeometry.RingedSite.isDerivedLimit_adicReductionTower_completion X f K
     (fun n p hp => Stacks.KoszulProZero.exists_koszulDualSystemOn_homologyMap_eq_zero_of_model
       X f (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) A a M hmodel n p hp)
 

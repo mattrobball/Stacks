@@ -50,13 +50,15 @@ affine square-zero closed immersions, and is proved here in that generality.
 * [Stacks Project, Tag 049U](https://stacks.math.columbia.edu/tag/049U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The data of a diagram of set-valued functors on the big fppf site of a scheme,
 with two arrows to a common target. -/
@@ -64,7 +66,7 @@ public structure FppfFunctorPullbackSituation where
   /-- The chosen big fppf site. -/
   B : BigFppfSite.{u}
   /-- The base scheme. -/
-  S : Scheme.{u}
+  S : AlgebraicGeometry.Scheme.{u}
   /-- The base scheme belongs to the chosen big fppf site. -/
   hS : B.Contains S
   /-- The functor to be base changed. -/
@@ -105,6 +107,7 @@ end AlgebraicGeometry.Space
 /-! ### Lifts into a pullback of types -/
 
 namespace CategoryTheory.Limits.Types
+open scoped _root_.CategoryTheory.Limits.Types
 
 variable {P P' H H' F F' G G' : Type v}
 
@@ -112,7 +115,7 @@ variable {P P' H H' F F' G G' : Type v}
 public noncomputable def pullbackLiftPoint
     (pH : P ⟶ H) (pF : P ⟶ F) (b : H ⟶ G) (a : F ⟶ G)
     (hP : IsPullback pH pF b a) (y : H) (f : F) (hf : a f = b y) : P :=
-  (exists_of_isPullback hP y f hf.symm).choose
+  (Types.exists_of_isPullback hP y f hf.symm).choose
 
 /-- The first projection of the point of a pullback determined by a compatible pair is the
 first member of the pair. -/
@@ -120,7 +123,7 @@ public theorem pullbackLiftPoint_fst
     (pH : P ⟶ H) (pF : P ⟶ F) (b : H ⟶ G) (a : F ⟶ G)
     (hP : IsPullback pH pF b a) (y : H) (f : F) (hf : a f = b y) :
     pH (pullbackLiftPoint pH pF b a hP y f hf) = y :=
-  (exists_of_isPullback hP y f hf.symm).choose_spec.1
+  (Types.exists_of_isPullback hP y f hf.symm).choose_spec.1
 
 /-- The second projection of the point of a pullback determined by a compatible pair is the
 second member of the pair. -/
@@ -128,7 +131,7 @@ public theorem pullbackLiftPoint_snd
     (pH : P ⟶ H) (pF : P ⟶ F) (b : H ⟶ G) (a : F ⟶ G)
     (hP : IsPullback pH pF b a) (y : H) (f : F) (hf : a f = b y) :
     pF (pullbackLiftPoint pH pF b a hP y f hf) = f :=
-  (exists_of_isPullback hP y f hf.symm).choose_spec.2
+  (Types.exists_of_isPullback hP y f hf.symm).choose_spec.2
 
 /-- The two projections of a point of a pullback of types have the same image in the
 common target. -/
@@ -154,14 +157,14 @@ public noncomputable def pullbackLiftEquiv
       by rw [pullback_comm_apply pH' pF' b' a' hP' z.val, z.property.2]⟩
   invFun f :=
     ⟨pullbackLiftPoint pH' pF' b' a' hP' y f.val f.property.2,
-      ext_of_isPullback hP
+      Types.ext_of_isPullback hP
         (by rw [hrPH, pullbackLiftPoint_fst, hxy])
         (by rw [hrPF, pullbackLiftPoint_snd]; exact f.property.1),
       pullbackLiftPoint_fst pH' pF' b' a' hP' y f.val f.property.2⟩
   left_inv z :=
     have hc : a' (pF' z.val) = b' y :=
       (pullback_comm_apply pH' pF' b' a' hP' z.val).trans (congrArg b' z.property.2)
-    Subtype.ext (ext_of_isPullback hP'
+    Subtype.ext (Types.ext_of_isPullback hP'
       ((pullbackLiftPoint_fst pH' pF' b' a' hP' y (pF' z.val) hc).trans z.property.2.symm)
       (pullbackLiftPoint_snd pH' pF' b' a' hP' y (pF' z.val) hc))
   right_inv f := Subtype.ext (pullbackLiftPoint_snd pH' pF' b' a' hP' y f.val f.property.2)
@@ -171,6 +174,7 @@ end CategoryTheory.Limits.Types
 /-! ### Lifts into a fibre product of fppf functors -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Lifts of a fibre-product point over a prescribed point of `H` correspond
 to compatible lifts of its `F` component. -/
@@ -189,7 +193,7 @@ public noncomputable def fibreProductLiftEquiv
     ((BigFppfOver D.B D.S D.hS)ᵒᵖ) (Type v)).obj (op T)
   let evT' := (CategoryTheory.evaluation
     ((BigFppfOver D.B D.S D.hS)ᵒᵖ) (Type v)).obj (op T')
-  exact Types.pullbackLiftEquiv
+  exact CategoryTheory.Limits.Types.pullbackLiftEquiv
     (evT.map D.toH) (evT.map D.toF) (evT.map D.b) (evT.map D.a)
     (evT'.map D.toH) (evT'.map D.toF) (evT'.map D.b) (evT'.map D.a)
     (D.isPullback.map evT) (D.isPullback.map evT')
@@ -264,3 +268,4 @@ public theorem formallyUnramified_baseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

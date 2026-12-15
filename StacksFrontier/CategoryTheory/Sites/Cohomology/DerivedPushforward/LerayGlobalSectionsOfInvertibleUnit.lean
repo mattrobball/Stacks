@@ -56,7 +56,7 @@ at the free universes of this file).
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.RingedToposHom
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.RingedToposHom
 open Stacks.Cohomology.DerivedPushforward
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.SiteModules
@@ -71,7 +71,7 @@ variable {C D : Type*} [Category C] [Category D] {L : C ⥤ D} {R : D ⥤ C} (ad
 /-- **The unit of an adjunction is invertible on a class `P` of objects as soon as the left
 adjoint, corestricted to `P ⟶ Q`, is fully faithful, and the right adjoint carries `Q` into
 `P`.** -/
-theorem isIso_unit_app_of_fullyFaithful_lift (hR : ∀ K, Q K → P (R.obj K))
+theorem _root_.Stacks.CategoryTheory.Adjunction.isIso_unit_app_of_fullyFaithful_lift (hR : ∀ K, Q K → P (R.obj K))
     (hff : (Q.lift (P.ι ⋙ L) (fun K ↦ hL K.obj K.property)).FullyFaithful)
     (K : C) (hK : P K) : IsIso (adj.unit.app K) := by
   let adj' := adj.restrictFullyFaithful (L := Q.lift (P.ι ⋙ L) (fun K ↦ hL K.obj K.property))
@@ -92,7 +92,7 @@ universe v v' u w t s r r'
 attribute [local instance] HasDerivedCategory.standard
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X : RingedSite.{max u t, v, max w t s}} {Y : RingedSite.{max u s, v', max w t s}}
+variable {X : AlgebraicGeometry.RingedSite.{max u t, v, max w t s}} {Y : AlgebraicGeometry.RingedSite.{max u s, v', max w t s}}
   [X.J.HasSheafCompose (forget RingCat.{max w t s})]
   [Y.J.HasSheafCompose (forget RingCat.{max w t s})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{max w t s} RingCat.{max w t s})]
@@ -108,7 +108,7 @@ variable {X : RingedSite.{max u t, v, max w t s}} {Y : RingedSite.{max u s, v', 
     ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))]
   [IsGrothendieckAbelian.{max w t s} (SheafOfModules.{max w t s}
     ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
   {R : Type r} [Ring R] [HasDerivedCategory (ModuleCat.{max u w t s} R)]
   {R' : Type r'} [Ring R'] [HasDerivedCategory (ModuleCat.{max u w t s} R')]
   (ψ : R →+* RingCat.sectionsSubring
@@ -223,7 +223,7 @@ def derivedGlobalSectionsIsoOfFullyFaithful
             ModuleCat.restrictScalars ψ) ⋙
         (ModuleCat.restrictScalars ρ).mapDerivedCategory :=
   derivedGlobalSectionsIsoOfIsIsoUnit.{v, v', u, w, t, s, r, r'} f ψ ψ' ρ h P
-    (fun K hK ↦ (derivedAdjunction f).isIso_unit_app_of_fullyFaithful_lift P Q hL hR hff K hK)
+    (fun K hK ↦ (CategoryTheory.Adjunction.isIso_unit_app_of_fullyFaithful_lift (derivedAdjunction f) P Q hL hR hff K hK))
 
 /-- The component of `derivedGlobalSectionsIsoOfFullyFaithful` at `K` is
 `derivedGlobalSectionsSemilinearMap` at `K`. -/

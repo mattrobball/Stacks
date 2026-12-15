@@ -83,9 +83,10 @@ throughout, and is identified with `Stacks.LocalCohomology.puncturedSpectrum`, t
 * [Stacks Project, Tag 01Z6](https://stacks.math.columbia.edu/tag/01Z6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.LocalCohomology
 
 universe u
@@ -313,7 +314,7 @@ private theorem isZero_cohomologyOverBase_of_isZero_Hgroup
     X.ringCatSheaf ⊤ n F).2 h
   unfold Stacks.LocalCohomology.cohomologyOverBase
   have hs : Subsingleton
-      (((SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived n).obj F) :=
+      (((_root_.SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived n).obj F) :=
     ModuleCat.isZero_iff_subsingleton.mp h'
   exact ModuleCat.isZero_iff_subsingleton.mpr hs
 
@@ -425,22 +426,22 @@ private theorem isAffineHom_restriction_of_stalk_preimages
 
 private theorem isNormal_pullback_fromSpecStalk
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsNormal X] (y : Y) :
-    IsNormal (pullback f (Y.fromSpecStalk y)) := by
+    IsNormal (Limits.pullback f (Y.fromSpecStalk y)) := by
   have : Flat (Y.fromSpecStalk y) := inferInstance
   exact isNormal_of_flat_preimmersion (pullback.fst f (Y.fromSpecStalk y))
 
 /-- The two projections of a pullback of schemes agree on points. -/
 private theorem apply_pullback_fst_eq_apply_pullback_snd
     {X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z)
-    (t : (pullback f g : Scheme.{u})) :
+    (t : (Limits.pullback f g : Scheme.{u})) :
     f (pullback.fst f g t) = g (pullback.snd f g t) := by
   simpa only [Scheme.Hom.comp_apply] using
-    congrArg (fun r : pullback f g ⟶ Z => r t) pullback.condition
+    congrArg (fun r : Limits.pullback f g ⟶ Z => r t) pullback.condition
 
 private theorem isAffineHom_pullback_open_over_punctured_target_of_stalk_affine
     {X Y : Scheme.{u}} [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
     (f : X ⟶ Y) [LocallyOfFiniteType f] (V : X.Opens) (y : Y)
-    (h : ∀ t : (pullback f (Y.fromSpecStalk y) : Scheme.{u}),
+    (h : ∀ t : (Limits.pullback f (Y.fromSpecStalk y) : Scheme.{u}),
       t ∈ (pullback.snd f (Y.fromSpecStalk y)) ⁻¹ᵁ
         complementZeroLocus (Y.presheaf.stalk y)
           (IsLocalRing.maximalIdeal (Y.presheaf.stalk y)) →
@@ -453,7 +454,7 @@ private theorem isAffineHom_pullback_open_over_punctured_target_of_stalk_affine
         ((pullback.fst f (Y.fromSpecStalk y)) ⁻¹ᵁ V)).ι := by
   let A := Y.presheaf.stalk y
   let b := Y.fromSpecStalk y
-  let T := pullback f b
+  let T := Limits.pullback f b
   let p : T ⟶ X := pullback.fst f b
   let q : T ⟶ Spec (.of A) := pullback.snd f b
   let P := complementZeroLocus A (IsLocalRing.maximalIdeal A)
@@ -647,7 +648,7 @@ private theorem exists_affine_open_avoiding_etale_fiber
   exact hznot hzT
 
 private theorem functionFieldMap_formallyUnramified_of_etaleAt_genericPoint
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y] [IsDominant f]
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsDominant f]
     (h : EtaleAt f (genericPoint X)) :
     (dominantFunctionFieldMap f).FormallyUnramified := by
   have hcast (y : Y) (hy : f (genericPoint X) = y) :
@@ -658,7 +659,7 @@ private theorem functionFieldMap_formallyUnramified_of_etaleAt_genericPoint
   exact hcast _ _
 
 private theorem functionFieldMap_essFiniteType
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y] [IsDominant f]
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsDominant f]
     [LocallyOfFiniteType f] : (dominantFunctionFieldMap f).EssFiniteType := by
   have hcast (y : Y) (hy : f (genericPoint X) = y) :
       ((hy ▸ f.stalkMap (genericPoint X)) :
@@ -668,7 +669,7 @@ private theorem functionFieldMap_essFiniteType
   exact hcast _ _
 
 private theorem localDimension_le_of_etaleAt_genericPoint
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y] [IsDominant f]
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsDominant f]
     [LocallyOfFiniteType f] [IsLocallyNoetherian Y]
     (h : EtaleAt f (genericPoint X)) (x : X) :
     ringKrullDim (X.presheaf.stalk x) ≤ ringKrullDim (Y.presheaf.stalk (f x)) := by
@@ -697,7 +698,7 @@ private theorem isDominant_of_exists_etaleAt
   exact IsDominant.of_comp U.ι f
 
 private theorem localDimension_le_of_nonempty_etale_open
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y]
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
     [LocallyOfFiniteType f] [IsLocallyNoetherian Y]
     (V : X.Opens) (hV : Etale (V.ι ≫ f))
     (hne : (V : Set X).Nonempty) (x : X) :
@@ -712,11 +713,11 @@ private theorem localDimension_le_of_nonempty_etale_open
 
 private theorem exists_isAffineOpen_isIntegral_mem
     (X : Scheme.{u}) [IsLocallyNoetherian X] [IsNormal X] (x : X) :
-    ∃ U : X.Opens, x ∈ U ∧ IsAffineOpen U ∧ IsIntegral U.toScheme := by
+    ∃ U : X.Opens, x ∈ U ∧ IsAffineOpen U ∧ AlgebraicGeometry.IsIntegral U.toScheme := by
   have hfinite (U : X.Opens) (hU : IsCompact (U : Set X)) :
       (irreducibleComponents U).Finite := by
     have : CompactSpace U.toScheme := isCompact_iff_compactSpace.mp hU
-    have : IsNoetherian U.toScheme := ⟨⟩
+    have : AlgebraicGeometry.IsNoetherian U.toScheme := ⟨⟩
     exact finite_irreducibleComponents_of_isNoetherian
   obtain ⟨ι, Z, hN, hI, ⟨e⟩⟩ :=
     (AlgebraicGeometry.isNormal_iff_exists_iso_coproduct hfinite).mp inferInstance
@@ -733,19 +734,19 @@ private theorem exists_isAffineOpen_isIntegral_mem
     rw [e.hom_inv_id]
     rfl
   have : IsOpenImmersion j := by dsimp [j]; infer_instance
-  have : IsIntegral (Z z.1) := hI z.1
+  have : AlgebraicGeometry.IsIntegral (Z z.1) := hI z.1
   obtain ⟨U, hU, hzU, -⟩ := exists_isAffineOpen_mem_and_subset
     (X := Z z.1) (U := ⊤) (x := z.2) (by trivial)
   have : Nonempty U.toScheme := ⟨⟨z.2, hzU⟩⟩
-  have : IsIntegral U.toScheme := isIntegral_of_isOpenImmersion U.ι
+  have : AlgebraicGeometry.IsIntegral U.toScheme := isIntegral_of_isOpenImmersion U.ι
   refine ⟨j ''ᵁ U, ⟨z.2, hzU, hj⟩, hU.image_of_isOpenImmersion j, ?_⟩
   exact IsIntegral.of_isIso (j.isoImage U).hom
 
 private theorem isAffine_pullback_of_comp_mono
     {W B Y S : Scheme.{u}} [IsAffine W] [IsAffine B] [IsAffine S]
     (f : W ⟶ B) (g : S ⟶ B) (i : B ⟶ Y) [Mono i] :
-    IsAffine (pullback (f ≫ i) (g ≫ i)) := by
-  have : IsAffine (pullback f g) := inferInstance
+    IsAffine (Limits.pullback (f ≫ i) (g ≫ i)) := by
+  have : IsAffine (Limits.pullback f g) := inferInstance
   have hp : IsPullback (pullback.fst f g) (pullback.snd f g)
       (f ≫ i) (g ≫ i) :=
     IsPullback.of_isLimit (pullbackIsPullbackOfCompMono f g i)
@@ -756,7 +757,7 @@ private theorem isAffine_pullback_of_affine_source_over_target_stalk
     (W : X.Opens) (hW : IsAffineOpen W)
     (B : Y.Opens) (hB : IsAffineOpen B)
     (hWB : W ≤ f ⁻¹ᵁ B) (hyB : y ∈ B) :
-    IsAffine (pullback (W.ι ≫ f) (Y.fromSpecStalk y)) := by
+    IsAffine (Limits.pullback (W.ι ≫ f) (Y.fromSpecStalk y)) := by
   have : IsAffine W.toScheme := hW
   have : IsAffine B.toScheme := hB
   have hf : Set.range (W.ι ≫ f) ⊆ Set.range B.ι := by
@@ -971,7 +972,7 @@ private theorem local_dimension_bound_of_local_ring
 
 private theorem localDimension_le_of_etale_generization
     {X Y : Scheme.{u}} [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    [IsNormal X] [IsIntegral Y]
+    [IsNormal X] [AlgebraicGeometry.IsIntegral Y]
     (f : X ⟶ Y) [LocallyOfFiniteType f]
     (V : X.Opens) (hV : Etale (V.ι ≫ f))
     (x w : X) (hw : w ∈ V) (hsp : Specializes w x) :
@@ -1006,7 +1007,7 @@ private theorem isGreatest_etaleOpen_affineNeighborhood_baseChange
     (V : X.Opens) (hV : IsGreatest {U : X.Opens | Etale (U.ι ≫ f)} V)
     (W : X.Opens) (y : Y) :
     IsGreatest
-      {U : (pullback (W.ι ≫ f) (Y.fromSpecStalk y)).Opens |
+      {U : (Limits.pullback (W.ι ≫ f) (Y.fromSpecStalk y)).Opens |
         Etale (U.ι ≫ pullback.snd (W.ι ≫ f) (Y.fromSpecStalk y))}
       (pullback.fst (W.ι ≫ f) (Y.fromSpecStalk y) ⁻¹ᵁ
         (W.ι ⁻¹ᵁ V)) := by
@@ -1034,7 +1035,7 @@ private theorem etale_and_quasiCompact_baseChanged_maximalOpen
     Etale (U.ι ≫ q) ∧ QuasiCompact (U.ι ≫ q) := by
   dsimp only
   let f₀ : W.toScheme ⟶ Y := W.ι ≫ f
-  let T := pullback f₀ (Y.fromSpecStalk y)
+  let T := Limits.pullback f₀ (Y.fromSpecStalk y)
   let q : T ⟶ Spec (CommRingCat.of (Y.presheaf.stalk y)) :=
     pullback.snd f₀ (Y.fromSpecStalk y)
   let U : T.Opens :=
@@ -1057,9 +1058,9 @@ private theorem isExcellent_stalk_affineNeighborhood_baseChange
     {X Y : Scheme.{u}}
     (f : X ⟶ Y) (W : X.Opens) (y : Y)
     (hExcellent : ∀ x : X, IsExcellent (X.presheaf.stalk x))
-    (t : (pullback (W.ι ≫ f) (Y.fromSpecStalk y) : Scheme.{u})) :
+    (t : (Limits.pullback (W.ι ≫ f) (Y.fromSpecStalk y) : Scheme.{u})) :
     IsExcellent
-      ((pullback (W.ι ≫ f) (Y.fromSpecStalk y)).presheaf.stalk t) := by
+      ((Limits.pullback (W.ι ≫ f) (Y.fromSpecStalk y)).presheaf.stalk t) := by
   have : Flat (Y.fromSpecStalk y) := inferInstance
   have hExcellentW : ∀ z : W.toScheme,
       IsExcellent (W.toScheme.presheaf.stalk z) :=
@@ -1125,7 +1126,7 @@ private theorem exists_affineHom_map_etaleOpen_to_punctured_target
       IsAffineHom g := by
   dsimp only
   let f₀ : W.toScheme ⟶ Y := W.ι ≫ f
-  let T := pullback f₀ (Y.fromSpecStalk y)
+  let T := Limits.pullback f₀ (Y.fromSpecStalk y)
   let q : T ⟶ Spec (CommRingCat.of (Y.presheaf.stalk y)) :=
     pullback.snd f₀ (Y.fromSpecStalk y)
   let U : T.Opens :=
@@ -1344,7 +1345,7 @@ private theorem isAffineOpen_fromSpecStalk_preimage_of_isAffineHom_baseChange
     (hU : IsAffineHom (pullback.fst (W.ι ≫ f) (Y.fromSpecStalk (f x)) ⁻¹ᵁ (W.ι ⁻¹ᵁ V)).ι) :
     IsAffineOpen (X.fromSpecStalk x ⁻¹ᵁ V) := by
   let f₀ := W.ι ≫ f
-  let T := pullback f₀ (Y.fromSpecStalk (f x))
+  let T := Limits.pullback f₀ (Y.fromSpecStalk (f x))
   let p : T ⟶ W.toScheme := pullback.fst f₀ (Y.fromSpecStalk (f x))
   let U : T.Opens := p ⁻¹ᵁ (W.ι ⁻¹ᵁ V)
   have : IsAffineHom U.ι := hU
@@ -1399,7 +1400,7 @@ private theorem isAffineOpen_stalk_maximalEtaleOpen
         have : IsRegularLocalRing A := hY (f x)
         let : Algebra k A := algebraStalkOfOverField k g (f x)
         let f₀ := W.ι ≫ f
-        let T := pullback f₀ (Y.fromSpecStalk (f x))
+        let T := Limits.pullback f₀ (Y.fromSpecStalk (f x))
         let q : T ⟶ Spec (.of A) := pullback.snd f₀ (Y.fromSpecStalk (f x))
         let p : T ⟶ W.toScheme := pullback.fst f₀ (Y.fromSpecStalk (f x))
         let U : T.Opens := p ⁻¹ᵁ (W.ι ⁻¹ᵁ V)
@@ -1465,3 +1466,4 @@ theorem isAffineHom_maximalEtaleOpen
 end AlgebraicGeometry.MaximalEtaleOpen
 
 end
+end Stacks

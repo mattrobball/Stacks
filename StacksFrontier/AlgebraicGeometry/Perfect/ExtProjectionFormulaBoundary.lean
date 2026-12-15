@@ -47,7 +47,7 @@ shift structures of the functors whose connecting morphisms the statement uses.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open Pretriangulated StrictlyPerfect
+open Pretriangulated _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.ExtProjectionDegreeIso
 open Stacks.Cohomology.ExtProjectionAssembly (ModS qcModules Ψ)
 
@@ -178,8 +178,8 @@ the connecting morphisms of H^0 at the image under RΓ(S, -) of K ⊗^L (triangl
 and at the image under RΓ(X, E ⊗^L -) of the triangle of 0 → G ⊗ f^*F₁ → G ⊗ f^*F₂ → G ⊗ f^*F₃ \
 → 0; \
 no hypothesis beyond those of Tag 0DJQ"]
-theorem extCohomologyIso_qcoh_boundary [IsNoetherian S] [LocallyOfFiniteType f]
-    (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
+theorem extCohomologyIso_qcoh_boundary [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f]
+    (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E)
     (hG : PerfectPushforward.FlatProperSupportComplex f G) :
     ∃ Φ : ∀ i : ℤ, (qcModules S).ι ⋙ DerivedCategory.singleFunctor (ModS S) 0 ⋙
           (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor S.toRingedSpace.sheaf).obj

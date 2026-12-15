@@ -84,15 +84,17 @@ back to the diagonal is Stacks 02L6 and Stacks 02WZ.
 * [Stacks Project, Tag 0208](https://stacks.math.columbia.edu/tag/0208)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The generic arrow of a valuative square, read as a field-valued point of the source: its
@@ -102,7 +104,7 @@ noncomputable def ValuativeSquare.genericFieldPoint {f : X ⟶ Y} (q : Valuative
     FieldValuedPoint B S hS X where
   carrier := q.K
   contained := q.field_mem
-  toBase := Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base
+  toBase := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base
   value := yonedaEquiv q.generic
 
 /-- The point of the source of a valuative square picked out by its generic arrow. -/
@@ -172,26 +174,28 @@ end AlgebraicGeometry.Space
 /-! ### The missing scheme-level input -/
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 /-- Condition (4) of **Stacks 0208** for a morphism of schemes `p : V ⟶ U`: in every valuative
 diagram whose valuation ring is a discrete valuation subring `A` of the residue field at a
 generic point `η` of `V` having that residue field as its fraction field, and whose generic
 arrow is the canonical morphism `Spec κ(η) ⟶ V`, there is exactly one dotted arrow. -/
-def GenericDiscreteValuativeCriterion {V U : Scheme.{u}} (p : V ⟶ U) : Prop :=
+def GenericDiscreteValuativeCriterion {V U : AlgebraicGeometry.Scheme.{u}} (p : V ⟶ U) : Prop :=
   ∀ η : V, η ∈ genericPoints V → ∀ A : Subring (V.residueField η),
     IsDiscreteValuationRing A → IsFractionRing A (V.residueField η) →
-      ∀ (i₂ : Spec (.of A) ⟶ U)
+      ∀ (i₂ : AlgebraicGeometry.Spec (.of A) ⟶ U)
         (sq : CommSq (V.fromSpecResidueField η)
-          (Spec.map (CommRingCat.ofHom A.subtype)) p i₂),
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom A.subtype)) p i₂),
         Nonempty sq.LiftStruct ∧ Subsingleton sq.LiftStruct
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -205,7 +209,7 @@ local instance (priority := high) hasPullback_presheaf_NoetherianValuativeSepara
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-open TopologicalSpace in
+open _root_.TopologicalSpace in
 /-- The codimension-zero criterion for `f` produces the dotted arrows asked for by condition
 (4) of Stacks 0208 in the base change of the relative diagonal of `f` along an étale chart of
 `X ×_Y X`: a discrete valuation ring over that chart is a pair of morphisms to `X` which agree
@@ -214,7 +218,7 @@ has codimension zero in `X` because the chart is étale over `X`. -/
 private theorem nonempty_liftStruct_of_codimensionZeroUniqueness
     (hX : IsAlgebraicSpace B S hS X) {f : X ⟶ Y}
     (h : ValuativeCriterion.CodimensionZeroUniqueness f)
-    {U W : BigFppfOver B S hS} (atlas : yoneda.obj U ⟶ pullback f f)
+    {U W : BigFppfOver B S hS} (atlas : yoneda.obj U ⟶ Limits.pullback f f)
     (c : yoneda.obj W ⟶ X) (s : W ⟶ U)
     (hdiagPB : IsPullback c (yoneda.map s) (pullback.diagonal f) atlas)
     (hcEtale : IsEtale B S hS c)
@@ -224,19 +228,19 @@ private theorem nonempty_liftStruct_of_codimensionZeroUniqueness
     (A : Subring (((BigFppfOver.toScheme B S hS).obj W).residueField η))
     [IsDiscreteValuationRing A]
     [IsFractionRing A (((BigFppfOver.toScheme B S hS).obj W).residueField η)]
-    (i₂ : Spec (.of A) ⟶ (BigFppfOver.toScheme B S hS).obj U)
+    (i₂ : AlgebraicGeometry.Spec (.of A) ⟶ (BigFppfOver.toScheme B S hS).obj U)
     (sq : CommSq (((BigFppfOver.toScheme B S hS).obj W).fromSpecResidueField η)
-      (Spec.map (CommRingCat.ofHom A.subtype)) ((BigFppfOver.toScheme B S hS).map s) i₂) :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom A.subtype)) ((BigFppfOver.toScheme B S hS).map s) i₂) :
     Nonempty sq.LiftStruct ∧ Subsingleton sq.LiftStruct := by
   classical
   have hKmem : B.Contains
-      (Spec (.of (((BigFppfOver.toScheme B S hS).obj W).residueField η : Type u))) :=
+      (AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B S hS).obj W).residueField η : Type u))) :=
     B.residueField_spec_contains W.left.property η
-  have hAmem : B.Contains (Spec (.of (A : Type u))) :=
+  have hAmem : B.Contains (AlgebraicGeometry.Spec (.of (A : Type u))) :=
     Scheme.size_Spec_lt_of_subring B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit A hKmem
   have hsubtype : A.subtype =
       algebraMap A (((BigFppfOver.toScheme B S hS).obj W).residueField η) := rfl
-  set baseA : Spec (.of (A : Type u)) ⟶ S := i₂ ≫ B.inclusion.map U.hom with hbaseA
+  set baseA : AlgebraicGeometry.Spec (.of (A : Type u)) ⟶ S := i₂ ≫ B.inclusion.map U.hom with hbaseA
   set iK := ((BigFppfOver.toScheme B S hS).obj W).fromSpecResidueField η with hiKdef
   -- the two site objects of the valuative square and the morphisms out of them
   set uA : siteObject B S hS hAmem baseA ⟶ U :=
@@ -250,22 +254,22 @@ private theorem nonempty_liftStruct_of_codimensionZeroUniqueness
     change B.inclusion.map s.left ≫ B.inclusion.map U.hom = _
     rw [← B.inclusion.map_comp, s.w]
   set uK : siteObject B S hS hKmem
-      (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap A (((BigFppfOver.toScheme B S hS).obj W).residueField η))) ≫ baseA) ⟶ W :=
     Over.homMk (B.inclusion.preimage (X := B.obj hKmem) (Y := W.left) iK) (by
       apply B.inclusion.map_injective
       rw [B.inclusion.map_comp, B.inclusion.map_preimage]
       change iK ≫ B.inclusion.map W.hom =
-        Spec.map (CommRingCat.ofHom
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap A (((BigFppfOver.toScheme B S hS).obj W).residueField η))) ≫ baseA
       rw [← hWbase, ← Category.assoc, hiKdef, sq.w, hbaseA, ← hsubtype, Category.assoc]
       rfl)
       with huKdef
   set uFrac : siteObject B S hS hKmem
-      (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap A (((BigFppfOver.toScheme B S hS).obj W).residueField η))) ≫ baseA) ⟶
       siteObject B S hS hAmem baseA :=
-    Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom
+    Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap A (((BigFppfOver.toScheme B S hS).obj W).residueField η)))) :
       B.obj hKmem ⟶ B.obj hAmem) with huFracdef
   have huKs : uK ≫ s = uFrac ≫ uA := by
@@ -275,20 +279,20 @@ private theorem nonempty_liftStruct_of_codimensionZeroUniqueness
       huAdef, huFracdef]
     change B.inclusion.map (B.inclusion.preimage (X := B.obj hKmem) (Y := W.left) iK) ≫
         B.inclusion.map s.left =
-      Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap A (((BigFppfOver.toScheme B S hS).obj W).residueField η))) ≫
         B.inclusion.map (B.inclusion.preimage (X := B.obj hAmem) (Y := U.left) i₂)
     rw [B.inclusion.map_preimage, B.inclusion.map_preimage, ← hsubtype]
     exact sq.w
   have hmap : yoneda.map uK ≫ yoneda.map s = yoneda.map uFrac ≫ yoneda.map uA := by
     rw [← yoneda.map_comp, ← yoneda.map_comp, huKs]
-  have hcproj : ∀ g : pullback f f ⟶ X, pullback.diagonal f ≫ g = 𝟙 X →
+  have hcproj : ∀ g : Limits.pullback f f ⟶ X, pullback.diagonal f ≫ g = 𝟙 X →
       c = yoneda.map s ≫ atlas ≫ g := fun g hg => by
     calc c = c ≫ pullback.diagonal f ≫ g := by rw [hg, Category.comp_id]
       _ = yoneda.map s ≫ atlas ≫ g := by rw [← Category.assoc, hdiagPB.w, Category.assoc]
   have hcf := hcproj _ (pullback.diagonal_fst f)
   have hcf₂ := hcproj _ (pullback.diagonal_snd f)
-  have hgenproj : ∀ g : pullback f f ⟶ X, c = yoneda.map s ≫ atlas ≫ g →
+  have hgenproj : ∀ g : Limits.pullback f f ⟶ X, c = yoneda.map s ≫ atlas ≫ g →
       yoneda.map uFrac ≫ yoneda.map uA ≫ atlas ≫ g = yoneda.map uK ≫ c := fun g hg => by
     calc _ = (yoneda.map uFrac ≫ yoneda.map uA) ≫ atlas ≫ g := (Category.assoc _ _ _).symm
       _ = (yoneda.map uK ≫ yoneda.map s) ≫ atlas ≫ g := by rw [hmap]
@@ -310,7 +314,7 @@ private theorem nonempty_liftStruct_of_codimensionZeroUniqueness
   set pW : FieldValuedPoint B S hS (yoneda.obj W) :=
     { carrier := (((BigFppfOver.toScheme B S hS).obj W).residueField η : Type u)
       contained := hKmem
-      toBase := Spec.map (CommRingCat.ofHom
+      toBase := AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap A (((BigFppfOver.toScheme B S hS).obj W).residueField η))) ≫ baseA
       value := yonedaEquiv (yoneda.map uK) } with hpWdef
   have hschemePoint : schemePoint B S hS W pW = η := by
@@ -320,7 +324,7 @@ private theorem nonempty_liftStruct_of_codimensionZeroUniqueness
     change B.inclusion.map (B.inclusion.preimage (X := B.obj hKmem) (Y := W.left) iK)
       (IsLocalRing.closedPoint _) = η
     rw [B.inclusion.map_preimage, hiKdef]
-    exact Scheme.fromSpecResidueField_apply _ _
+    exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
   have hchart : ChartPoint B S hS W c η q.genericPoint := ⟨pW, hschemePoint, rfl⟩
   have hcodim : localRingDimension B S hS q.genericPoint = 0 :=
     (localRingDimension_eq_zero_iff_exists_etale_genericPoint B S hS hX q.genericPoint).2
@@ -382,10 +386,10 @@ private theorem nonempty_liftStruct_of_codimensionZeroUniqueness
     rw [huKdef]
     change B.inclusion.map (B.inclusion.preimage (X := B.obj hKmem) (Y := W.left) iK) = iK
     rw [B.inclusion.map_preimage]
-  have hschemeLeft : Spec.map (CommRingCat.ofHom A.subtype) ≫
+  have hschemeLeft : AlgebraicGeometry.Spec.map (CommRingCat.ofHom A.subtype) ≫
       (BigFppfOver.toScheme B S hS).map lA = iK := by
     have huFracScheme : (BigFppfOver.toScheme B S hS).map uFrac =
-        Spec.map (CommRingCat.ofHom (algebraMap A
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A
           (((BigFppfOver.toScheme B S hS).obj W).residueField η))) := by
       rw [huFracdef]
       rfl
@@ -413,17 +417,17 @@ dotted arrows asked for by condition (4) of Stacks 0208 for `V ⟶ U`, hence `V 
 hence a closed immersion; being a closed immersion is fpqc local on the base (Stacks 02L6,
 02WZ), so the diagonal of `f` is a closed immersion. -/
 theorem isSeparated_of_codimensionZeroUniqueness
-    (h0208 : ∀ {V U : Scheme.{u}} (p : V ⟶ U), IsLocallyNoetherian U →
+    (h0208 : ∀ {V U : AlgebraicGeometry.Scheme.{u}} (p : V ⟶ U), AlgebraicGeometry.IsLocallyNoetherian U →
       AlgebraicGeometry.LocallyOfFiniteType p → AlgebraicGeometry.QuasiCompact p →
       Mono p → AlgebraicGeometry.GenericDiscreteValuativeCriterion p →
       AlgebraicGeometry.IsProper p)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hqs : IsQuasiSeparated B S hS f) (hlft : IsLocallyOfFiniteType B S hS f)
-    (hnoeth : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hnoeth : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (h : ValuativeCriterion.CodimensionZeroUniqueness f) :
     IsSeparated B S hS f := by
   classical
-  have hZ : IsAlgebraicSpace B S hS (pullback f f) :=
+  have hZ : IsAlgebraicSpace B S hS (Limits.pullback f f) :=
     isAlgebraicSpace_pullback B S hS f f hX hX hY
   have hRep : yoneda.relativelyRepresentable (pullback.diagonal f) :=
     relativelyRepresentable_pullbackDiagonal B S hS f hX
@@ -448,7 +452,7 @@ theorem isSeparated_of_codimensionZeroUniqueness
     (presheaf_monomorphisms_pullbackDiagonal B S hS f hX).property atlas c s hdiagPB
   have hsQC : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map s) :=
     (presheaf_quasiCompact_of_isQuasiCompact B S hS hRep hqs).property atlas c s hdiagPB
-  have hUnoeth : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have hUnoeth : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) := hU
   have hcEtale : IsEtale B S hS c :=
     isEtale_of_isPullback_yoneda B S hS hdiagPB.flip
       ((isEtale_iff_presheaf_of_yoneda B S hS atlas).2 hatlasEtale)
@@ -460,9 +464,9 @@ theorem isSeparated_of_codimensionZeroUniqueness
   have hsCI : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map s) :=
     (AlgebraicGeometry.IsClosedImmersion.iff_isProper_and_mono _).2
       ⟨h0208 _ hUnoeth hsLFT hsQC hsMono hsCrit, hsMono⟩
-  have _ : (show MorphismProperty Scheme.{u} from
-      @AlgebraicGeometry.IsClosedImmersion).IsLocalAtTarget Scheme.fppfPrecoverage :=
-    MorphismProperty.IsLocalAtTarget.of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
+  have _ : (show MorphismProperty AlgebraicGeometry.Scheme.{u} from
+      @AlgebraicGeometry.IsClosedImmersion).IsLocalAtTarget AlgebraicGeometry.Scheme.fppfPrecoverage :=
+    MorphismProperty.IsLocalAtTarget.of_le AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
   exact (presheaf_inverseImage_iff_atlas_snd B S hS
     (@AlgebraicGeometry.IsClosedImmersion.{u}) (pullback.diagonal f) hRep U atlas
     hatlasSurj hatlasEtale).2 hsCI
@@ -470,3 +474,4 @@ theorem isSeparated_of_codimensionZeroUniqueness
 end AlgebraicGeometry.Space
 
 end
+end Stacks

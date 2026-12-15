@@ -87,50 +87,50 @@ theorem bijective_app_topDirectImageBaseChangeMapPlus_of_one_tmul
     {V : S.Y'.Opens} (hV : IsAffineOpen V) {W : Y''.Opens} (hW : IsAffineOpen W)
     (hWV : W ≤ h ⁻¹ᵁ V)
     (ψ : (ModuleCat.extendScalars (h.appLE V W hWV).hom).obj
-          (ModuleCat.of Γ(S.Y', V) Γ(((Scheme.Modules.pushforward S.f').rightDerivedPlus
-            (S.d : ℤ)).obj F', V)) ⟶
-        ModuleCat.of Γ(Y'', W) Γ(((Scheme.Modules.pushforward f'').rightDerivedPlus
-            (S.d : ℤ)).obj ((Scheme.Modules.pullback h').obj F'), W))
+          (ModuleCat.of Γ(S.Y', V) Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f')
+            (S.d : ℤ))).obj F', V)) ⟶
+        ModuleCat.of Γ(Y'', W) Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'')
+            (S.d : ℤ))).obj ((Scheme.Modules.pullback h').obj F'), W))
     (hψ : Function.Bijective ψ)
-    (hone : ∀ a : Γ(((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F', V),
+    (hone : ∀ a : Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F', V),
       ψ ((1 : Γ(Y'', W)) ⊗ₜ[Γ(S.Y', V), (h.appLE V W hWV).hom] a) =
         (topDirectImageBaseChangeMapPlus S F' h' f'' h sq).val.app (op W)
           (Scheme.Modules.pullbackSection h
-            (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F')
+            (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F')
             V W hWV a)) :
     Function.Bijective
       ((topDirectImageBaseChangeMapPlus S F' h' f'' h sq).val.app (op W)) := by
   have := S.quasiCompact_f'
   have := S.quasiSeparated_f'
-  have hA : (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj
+  have hA : (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj
       F').IsQuasicoherent :=
     AlgebraicGeometry.ProperCoherentFiniteType.isQuasicoherent_rightDerivedPlus S.f' F'
       inferInstance (S.d : ℤ)
   have hmor : ψ = (affinePullbackSectionsBaseChangeIso h
-        (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F')
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F')
         hV hW hWV).hom ≫
       ModuleCat.ofHom (Scheme.Modules.sectionsLinearMap
         (topDirectImageBaseChangeMapPlus S F' h' f'' h sq) W) := by
     refine ModuleCat.ExtendScalars.hom_ext_one_tmul _ fun a => ?_
     refine (hone a).trans (Eq.trans ?_ (CategoryTheory.comp_apply
       (affinePullbackSectionsBaseChangeIso h
-        (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F')
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F')
         hV hW hWV).hom
       (ModuleCat.ofHom (Scheme.Modules.sectionsLinearMap
         (topDirectImageBaseChangeMapPlus S F' h' f'' h sq) W)) _).symm)
     exact congrArg (fun z => ModuleCat.ofHom (Scheme.Modules.sectionsLinearMap
         (topDirectImageBaseChangeMapPlus S F' h' f'' h sq) W) z)
       (affinePullbackSectionsBaseChangeIso_one_tmul h
-        (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F')
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F')
         hV hW hWV a).symm
   have hbij : Function.Bijective (affinePullbackSectionsBaseChangeIso h
-      (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F')
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F')
       hV hW hWV).hom :=
     ConcreteCategory.bijective_of_isIso _
   have happ : ∀ x, ψ x =
       (topDirectImageBaseChangeMapPlus S F' h' f'' h sq).val.app (op W)
         ((affinePullbackSectionsBaseChangeIso h
-          (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F')
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F')
           hV hW hWV).hom x) := by
     intro x
     rw [hmor, CategoryTheory.comp_apply]

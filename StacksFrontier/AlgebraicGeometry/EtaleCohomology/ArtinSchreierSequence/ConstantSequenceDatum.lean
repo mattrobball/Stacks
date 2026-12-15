@@ -149,17 +149,17 @@ public theorem subsingleton_sheafH_additiveSheaf_of_isZero_hgroup (S : Scheme.{u
     Stacks.EtaleCohomology.isGrothendieckAbelian_sheaf_smallEtale_objectUniverse S
   let hE : HasExt.{u + 1} (Sheaf S.smallEtaleTopology AddCommGrpCat.{u + 1}) :=
     CategoryTheory.IsGrothendieckAbelian.hasExt _
-  have h0 : Subsingleton (Sheaf.H.{u, u} (smallEtaleAssociatedSheaf S (Scheme.unitModule S)) i) :=
-    subsingleton_sheafH_smallEtaleAssociatedSheaf_of_isZero_hgroup S (Scheme.unitModule S) i hi h
-  have h1 : Subsingleton (Sheaf.H.{u, u} (additiveSheafBase S) i) :=
+  have h0 : Subsingleton (Sheaf.H.{u, u} (AlgebraicGeometry.smallEtaleAssociatedSheaf S (AlgebraicGeometry.Scheme.unitModule S)) i) :=
+    AlgebraicGeometry.subsingleton_sheafH_smallEtaleAssociatedSheaf_of_isZero_hgroup S (AlgebraicGeometry.Scheme.unitModule S) i hi h
+  have h1 : Subsingleton (Sheaf.H.{u, u} (AlgebraicGeometry.additiveSheafBase S) i) :=
     (Stacks.Cohomology.CoefficientLift.sheafHIsoCongr
-      (additiveSheafBaseIsoSmallEtaleAssociatedSheaf S) i).injective.subsingleton
+      (AlgebraicGeometry.additiveSheafBaseIsoSmallEtaleAssociatedSheaf S) i).injective.subsingleton
   have h2 : Subsingleton (Sheaf.H.{u + 1, u + 1} ((sheafCompose S.smallEtaleTopology
-      AddCommGrpCat.uliftFunctor.{u + 1, u}).obj (additiveSheafBase S)) i) :=
-    (smallEtaleSheafHUliftAddEquiv S (additiveSheafBase S) i).symm.injective.subsingleton
+      AddCommGrpCat.uliftFunctor.{u + 1, u}).obj (AlgebraicGeometry.additiveSheafBase S)) i) :=
+    (AlgebraicGeometry.smallEtaleSheafHUliftAddEquiv S (AlgebraicGeometry.additiveSheafBase S) i).symm.injective.subsingleton
   have h3 : Subsingleton (Sheaf.H.{u + 1, u + 1} (additiveSheaf.{u, u + 1} S) i) :=
     (Stacks.Cohomology.CoefficientLift.sheafHIsoCongr
-      (additiveSheafBaseUliftIso S).symm i).injective.subsingleton
+      (AlgebraicGeometry.additiveSheafBaseUliftIso S).symm i).injective.subsingleton
   let e : Sheaf.H.{w, u + 1} (additiveSheaf.{u, u + 1} S) i ≃
       Sheaf.H.{u + 1, u + 1} (additiveSheaf.{u, u + 1} S) i := Abelian.Ext.chgUniv
   exact e.injective.subsingleton

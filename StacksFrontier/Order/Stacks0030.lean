@@ -20,6 +20,7 @@ functor `Iᵒᵖ ⥤ 𝒞`. -/
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CategoryTheory
@@ -36,3 +37,4 @@ preordered set `I` in a category `𝒞` is a functor `Iᵒᵖ ⥤ 𝒞`. -/
 def InverseSystem : Type _ := Iᵒᵖ ⥤ 𝒞
 
 end CategoryTheory
+end Stacks

@@ -66,7 +66,7 @@ above. This file provides the pieces of that restriction:
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.GradedCategory Opposite
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.GradedCategory Opposite
 
 universe u w
 
@@ -87,16 +87,16 @@ theorem quotient_mk_comap_val_eq_iff {δ : Type*} (r : Setoid δ) (R : δ → Pr
 predicates such that `P a ↔ Q b` whenever `e` sends the class of `a` to the class of `b`. Then
 `e` restricts to a bijection between the quotients of `{a // P a}` and `{b // Q b}`. -/
 theorem exists_quotientEquiv_restrict {α β : Type*} {s : Setoid α} {t : Setoid β}
-    (e : Quotient s ≃ Quotient t) (P : α → Prop) (Q : β → Prop)
+    (e : _root_.Quotient s ≃ _root_.Quotient t) (P : α → Prop) (Q : β → Prop)
     (hPQ : ∀ a b, e (Quotient.mk s a) = Quotient.mk t b → (P a ↔ Q b)) :
-    ∃ e' : Quotient (s.comap (Subtype.val : Subtype P → α)) ≃
-        Quotient (t.comap (Subtype.val : Subtype Q → β)),
+    ∃ e' : _root_.Quotient (s.comap (Subtype.val : Subtype P → α)) ≃
+        _root_.Quotient (t.comap (Subtype.val : Subtype Q → β)),
       ∀ (a : Subtype P) (b : Subtype Q),
         e' (Quotient.mk _ a) = Quotient.mk _ b ↔ e (Quotient.mk s a.val) = Quotient.mk t b.val := by
-  let φ : Subtype P → Quotient (t.comap (Subtype.val : Subtype Q → β)) := fun a ↦
+  let φ : Subtype P → _root_.Quotient (t.comap (Subtype.val : Subtype Q → β)) := fun a ↦
     Quotient.mk _ ⟨(e (Quotient.mk s a.val)).out,
       (hPQ a.val _ (Quotient.out_eq _).symm).1 a.property⟩
-  let ψ : Subtype Q → Quotient (s.comap (Subtype.val : Subtype P → α)) := fun b ↦
+  let ψ : Subtype Q → _root_.Quotient (s.comap (Subtype.val : Subtype P → α)) := fun b ↦
     Quotient.mk _ ⟨(e.symm (Quotient.mk t b.val)).out,
       (hPQ _ b.val (by rw [Quotient.out_eq, Equiv.apply_symm_apply])).2 b.property⟩
   have hφ : ∀ a a', a ≈ a' → φ a = φ a' := fun a a' h ↦ by
@@ -125,8 +125,8 @@ theorem exists_quotientEquiv_restrict {α β : Type*} {s : Setoid α} {t : Setoi
 
 /-- Two morphisms of a twisted Karoubi envelope between equal objects are equal (heterogeneously)
 when their underlying morphisms are. -/
-theorem _root_.CategoryTheory.GradedCategory.TwistedKaroubi.heq_of_heq_val {R C : Type*} [Ring R]
-    [Category C] [Preadditive C] [GradedCategory R C] {M N M' N' : TwistedKaroubi R C}
+theorem _root_.Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.heq_of_heq_val {R C : Type*} [Ring R]
+    [Category C] [Preadditive C] [CategoryTheory.GradedCategory R C] {M N M' N' : TwistedKaroubi R C}
     (f : M ⟶ N) (g : M' ⟶ N') (hM : M = M') (hN : N = N') (h : f.val ≍ g.val) : f ≍ g := by
   subst hM hN
   exact heq_of_eq (TwistedKaroubi.hom_ext (eq_of_heq h))
@@ -206,9 +206,9 @@ variable (k F) in
 /-- Isomorphism classes of Weil cohomology theories are isomorphism classes of data satisfying
 (A), (B), (C) and condition (2) of Lemma 0FI0. -/
 def isoClassEquivWeilDataAxiomsSubtype :
-    Quotient ((WeilDataAxioms.isoSetoid k F).comap
+    _root_.Quotient ((WeilDataAxioms.isoSetoid k F).comap
         (Subtype.val : {W : WeilDataAxioms k F // W.toWeilData.GlobalSectionsCondition} → _)) ≃
-      Quotient (isoSetoid k F) :=
+      _root_.Quotient (isoSetoid k F) :=
   Quotient.congr (equivWeilDataAxiomsSubtype k F).symm fun _ _ ↦ Iff.rfl
 
 /-- `isoClassEquivWeilDataAxiomsSubtype` sends the class of `W` to the class of the Weil cohomology
@@ -257,13 +257,13 @@ isomorphism classes of realizations satisfying condition (2) and isomorphism cla
 cohomology theories, sending the class of `G` to the class of `T` exactly when `c G` and the data
 of `T` are isomorphic. -/
 theorem exists_globalSections_isoClassEquiv_of
-    (e : Quotient (isoSetoid k F) ≃ Quotient (WeilDataAxioms.isoSetoid k F))
+    (e : _root_.Quotient (isoSetoid k F) ≃ _root_.Quotient (WeilDataAxioms.isoSetoid k F))
     (c : WeilRealization k F → WeilDataAxioms k F)
     (hc : ∀ G, e (Quotient.mk _ G) = Quotient.mk _ (c G))
     (hcG : ∀ G, (c G).toWeilData.GlobalSectionsCondition ↔ G.GlobalSections) :
-    ∃ e' : Quotient ((isoSetoid k F).comap
+    ∃ e' : _root_.Quotient ((isoSetoid k F).comap
           (Subtype.val : {G : WeilRealization k F // G.GlobalSections} → _)) ≃
-        Quotient (WeilCohomologyTheory.isoSetoid k F),
+        _root_.Quotient (WeilCohomologyTheory.isoSetoid k F),
       ∀ (G : {G : WeilRealization k F // G.GlobalSections}) (T : WeilCohomologyTheory k F),
         e' (Quotient.mk _ G) = Quotient.mk _ T ↔
           (Quotient.mk (WeilDataAxioms.isoSetoid k F) (c G.val) =
@@ -329,9 +329,9 @@ G : M_k -> graded F-vector spaces with G(1(1)) nonzero only in degree -2 and
 G(h(Spec k')) -> G(h(X)) an isomorphism in degree 0 for k' = Gamma(X, O_X): a bijection of
 isomorphism classes, G corresponding to H^*(X) = G(h(X))"]
 theorem exists_globalSections_isoClassEquiv :
-    ∃ e : Quotient ((isoSetoid k F).comap
+    ∃ e : _root_.Quotient ((isoSetoid k F).comap
           (Subtype.val : {G : WeilRealization k F // G.GlobalSections} → _)) ≃
-        Quotient (WeilCohomologyTheory.isoSetoid k F),
+        _root_.Quotient (WeilCohomologyTheory.isoSetoid k F),
       ∀ (G : {G : WeilRealization k F // G.GlobalSections}) (T : WeilCohomologyTheory k F),
         e (Quotient.mk _ G) = Quotient.mk _ T ↔
           (Quotient.mk (WeilDataAxioms.isoSetoid k F) G.val.toWeilDataAxioms =

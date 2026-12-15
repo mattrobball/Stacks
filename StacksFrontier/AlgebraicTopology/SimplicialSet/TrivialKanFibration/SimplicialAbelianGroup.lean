@@ -45,8 +45,9 @@ lifting property with respect to every boundary inclusion `∂Δ[n].ι : ∂Δ[n
 * [Stacks, Tag 019Y](https://stacks.math.columbia.edu/tag/019Y)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.SimplicialObject AlgebraicTopology
-  HomotopicalAlgebra SSet SSet.modelCategoryQuillen Simplicial
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.SimplicialObject _root_.AlgebraicTopology
+  HomotopicalAlgebra _root_.SSet _root_.SSet.modelCategoryQuillen Simplicial
 
 universe u
 
@@ -470,10 +471,10 @@ private lemma δ_yonedaEquivObj_boundary_ι {n : ℕ}
     (t : (∂Δ[n + 2] : SSet.{u}) ⟶ X ⋙ forget AddCommGrpCat.{u}) {j k : Fin (n + 3)}
     (hjk : j < k) :
     (X.δ (k.pred (Fin.ne_zero_of_lt hjk))).hom
-        (yonedaEquivObj X (n + 1) (boundary.ι j ≫ t))
+        (CategoryTheory.SimplicialObject.yonedaEquivObj X (n + 1) (boundary.ι j ≫ t))
       = (X.δ (j.castPred (Fin.ne_last_of_lt hjk))).hom
-        (yonedaEquivObj X (n + 1) (boundary.ι k ≫ t)) := by
-  rw [δ_yonedaEquivObj, δ_yonedaEquivObj, ← Category.assoc, ← Category.assoc,
+        (CategoryTheory.SimplicialObject.yonedaEquivObj X (n + 1) (boundary.ι k ≫ t)) := by
+  rw [CategoryTheory.SimplicialObject.δ_yonedaEquivObj, CategoryTheory.SimplicialObject.δ_yonedaEquivObj, ← Category.assoc, ← Category.assoc,
     δ_comp_boundary_ι hjk]
 
 /-- The faces of a morphism out of `∂Δ[l + 2]`, translated by the faces of an element `w`, are
@@ -482,23 +483,23 @@ private lemma δ_apply_sub_compat {l : ℕ}
     (t : (∂Δ[l + 2] : SSet.{u}) ⟶ X ⋙ forget AddCommGrpCat.{u}) (w : X _⦋l + 2⦌)
     {j k : Fin (l + 3)} (hjk : j < k) :
     (X.δ (k.pred (Fin.ne_zero_of_lt hjk))).hom
-        (yonedaEquivObj X (l + 1) (boundary.ι j ≫ t) - (X.δ j).hom w)
+        (CategoryTheory.SimplicialObject.yonedaEquivObj X (l + 1) (boundary.ι j ≫ t) - (X.δ j).hom w)
       = (X.δ (j.castPred (Fin.ne_last_of_lt hjk))).hom
-        (yonedaEquivObj X (l + 1) (boundary.ι k ≫ t) - (X.δ k).hom w) := by
+        (CategoryTheory.SimplicialObject.yonedaEquivObj X (l + 1) (boundary.ι k ≫ t) - (X.δ k).hom w) := by
   rw [map_sub, map_sub, δ_yonedaEquivObj_boundary_ι t hjk, δ_δ_apply w hjk]
 
 /-- The faces of a morphism out of `∂Δ[m + 1]`, translated by the faces of an element `w`, are the
 faces of a morphism out of the horn `Λ[m + 1, 0]`. -/
 private lemma isCompatible_sub {m : ℕ}
     (t : (∂Δ[m + 1] : SSet.{u}) ⟶ X ⋙ forget AddCommGrpCat.{u}) (w : X _⦋m + 1⦌) :
-    horn.IsCompatible (i := (0 : Fin (m + 2))) (fun j _ => (yonedaEquivObj X m).symm
-      (yonedaEquivObj X m (boundary.ι j ≫ t) - (X.δ j).hom w)) := by
+    horn.IsCompatible (i := (0 : Fin (m + 2))) (fun j _ => (CategoryTheory.SimplicialObject.yonedaEquivObj X m).symm
+      (CategoryTheory.SimplicialObject.yonedaEquivObj X m (boundary.ι j ≫ t) - (X.δ j).hom w)) := by
   obtain _ | l := m
   · simp
   · rw [horn.isCompatible_iff]
     intro j k _ _ hjk
-    exact (yonedaEquivObj X l).injective (by
-      simpa only [← δ_yonedaEquivObj, Equiv.apply_symm_apply] using δ_apply_sub_compat t w hjk)
+    exact (CategoryTheory.SimplicialObject.yonedaEquivObj X l).injective (by
+      simpa only [← CategoryTheory.SimplicialObject.δ_yonedaEquivObj, Equiv.apply_symm_apply] using δ_apply_sub_compat t w hjk)
 
 end Boundary
 
@@ -518,9 +519,9 @@ private lemma exists_δ_apply_eq (f : X ⟶ Y)
     [QuasiIso ((alternatingFaceMapComplex AddCommGrpCat.{u}).map f)] {m : ℕ}
     (t : (∂Δ[m + 1] : SSet.{u}) ⟶ X ⋙ forget AddCommGrpCat.{u}) (y : Y _⦋m + 1⦌)
     (ht : ∀ j : Fin (m + 2),
-      (f.app _).hom (yonedaEquivObj X m (boundary.ι j ≫ t)) = (Y.δ j).hom y) :
+      (f.app _).hom (CategoryTheory.SimplicialObject.yonedaEquivObj X m (boundary.ι j ≫ t)) = (Y.δ j).hom y) :
     ∃ a : X _⦋m + 1⦌,
-      (∀ j : Fin (m + 2), (X.δ j).hom a = yonedaEquivObj X m (boundary.ι j ≫ t)) ∧
+      (∀ j : Fin (m + 2), (X.δ j).hom a = CategoryTheory.SimplicialObject.yonedaEquivObj X m (boundary.ι j ≫ t)) ∧
         (f.app _).hom a = y := by
   have hδ : ∀ (i : Fin (m + 2)) (a : X _⦋m + 1⦌),
       (f.app _).hom ((X.δ i).hom a) = (Y.δ i).hom ((f.app _).hom a) :=
@@ -530,23 +531,23 @@ private lemma exists_δ_apply_eq (f : X ⟶ Y)
       (Functor.whiskerRight f (forget₂ AddCommGrpCat.{u} AddGrpCat.{u})) hf
   obtain ⟨w, hw⟩ := hf (Opposite.op ⦋m + 1⦌) y
   obtain ⟨x, hx⟩ : ∃ x : Fin (m + 2) → X _⦋m⦌,
-      ∀ j, x j = yonedaEquivObj X m (boundary.ι j ≫ t) - (X.δ j).hom w := ⟨_, fun _ => rfl⟩
+      ∀ j, x j = CategoryTheory.SimplicialObject.yonedaEquivObj X m (boundary.ι j ≫ t) - (X.δ j).hom w := ⟨_, fun _ => rfl⟩
   have hker : ∀ j, (f.app _).hom (x j) = 0 := fun j => by
     rw [hx, map_sub, ht j, hδ j w, hw, sub_self]
   have hcompat : horn.IsCompatible (i := (0 : Fin (m + 2)))
-      (fun j _ => (yonedaEquivObj X m).symm (x j)) := by
+      (fun j _ => (CategoryTheory.SimplicialObject.yonedaEquivObj X m).symm (x j)) := by
     simpa only [hx] using isCompatible_sub t w
   obtain ⟨φ, hφδ, hφ0⟩ := hcompat.exists_lift
-    (Functor.whiskerRight f (forget AddCommGrpCat.{u})) ((yonedaEquivObj Y (m + 1)).symm 0)
-    (fun j _ => (yonedaEquivObj Y m).injective (by
-      rw [← app_yonedaEquivObj, Equiv.apply_symm_apply, ← δ_yonedaEquivObj,
+    (Functor.whiskerRight f (forget AddCommGrpCat.{u})) ((CategoryTheory.SimplicialObject.yonedaEquivObj Y (m + 1)).symm 0)
+    (fun j _ => (CategoryTheory.SimplicialObject.yonedaEquivObj Y m).injective (by
+      rw [← CategoryTheory.SimplicialObject.app_yonedaEquivObj, Equiv.apply_symm_apply, ← CategoryTheory.SimplicialObject.δ_yonedaEquivObj,
         Equiv.apply_symm_apply, map_zero]
       exact hker j))
-  obtain ⟨v, hvdef⟩ : ∃ v : X _⦋m + 1⦌, v = yonedaEquivObj X (m + 1) φ := ⟨_, rfl⟩
+  obtain ⟨v, hvdef⟩ : ∃ v : X _⦋m + 1⦌, v = CategoryTheory.SimplicialObject.yonedaEquivObj X (m + 1) φ := ⟨_, rfl⟩
   have hv0 : (f.app _).hom v = 0 := by
-    rw [hvdef, app_yonedaEquivObj, hφ0, Equiv.apply_symm_apply]
+    rw [hvdef, CategoryTheory.SimplicialObject.app_yonedaEquivObj, hφ0, Equiv.apply_symm_apply]
   have hv : ∀ (j : Fin (m + 2)), j ≠ 0 → (X.δ j).hom v = x j := fun j hj => by
-    rw [hvdef, δ_yonedaEquivObj, hφδ j hj, Equiv.apply_symm_apply]
+    rw [hvdef, CategoryTheory.SimplicialObject.δ_yonedaEquivObj, hφδ j hj, Equiv.apply_symm_apply]
   have hzker : (f.app _).hom (x 0 - (X.δ 0).hom v) = 0 := by
     rw [map_sub, hker 0, hδ 0 v, hv0, map_zero, sub_zero]
   obtain ⟨hzP, hzd⟩ : ((DoldKan.PInfty.f m : X _⦋m⦌ ⟶ X _⦋m⦌)).hom (x 0 - (X.δ 0).hom v)
@@ -575,8 +576,8 @@ end Lifting
 /-- A functor carries homotopic morphisms of simplicial objects to homotopic morphisms. -/
 private lemma homotopic_whiskering {A : Type*} [Category A] {B : Type*} [Category B] (F : A ⥤ B)
     {U V : SimplicialObject A} {p q : U ⟶ V}
-    (h : Relation.EqvGen (fun p q : U ⟶ V => Nonempty (Homotopy p q)) p q) :
-    Relation.EqvGen (fun p q : U ⋙ F ⟶ V ⋙ F => Nonempty (Homotopy p q))
+    (h : Relation.EqvGen (fun p q : U ⟶ V => Nonempty (CategoryTheory.SimplicialObject.Homotopy p q)) p q) :
+    Relation.EqvGen (fun p q : U ⋙ F ⟶ V ⋙ F => Nonempty (CategoryTheory.SimplicialObject.Homotopy p q))
       (((SimplicialObject.whiskering A B).obj F).map p)
       (((SimplicialObject.whiskering A B).obj F).map q) :=
   Relation.EqvGen.map _ (fun _ _ hpq => ⟨hpq.some.whiskerRight F⟩) h
@@ -585,8 +586,8 @@ private lemma homotopic_whiskering {A : Type*} [Category A] {B : Type*} [Categor
 equivalence.** -/
 private lemma homotopyEquivalences_whiskering {A : Type*} [Category A] {B : Type*} [Category B]
     (F : A ⥤ B) {U V : SimplicialObject A} {a : U ⟶ V}
-    (ha : SimplicialObject.homotopyEquivalences A a) :
-    SimplicialObject.homotopyEquivalences B
+    (ha : CategoryTheory.SimplicialObject.homotopyEquivalences A a) :
+    CategoryTheory.SimplicialObject.homotopyEquivalences B
       (((SimplicialObject.whiskering A B).obj F).map a) := by
   obtain ⟨b, hab, hba⟩ := ha
   refine ⟨((SimplicialObject.whiskering A B).obj F).map b, ?_, ?_⟩
@@ -791,11 +792,11 @@ private lemma clsHom_sec_comp_homologyMap_freeMap_eq_zero (f : X ⟶ Y) {n : ℕ
 /-- **`s(ℤ[f])` is a quasi-isomorphism** when the underlying morphism of simplicial sets of `f` is
 a homotopy equivalence. -/
 private lemma isIso_homologyMap_freeMap (f : X ⟶ Y)
-    (hf : SimplicialObject.homotopyEquivalences (Type u)
+    (hf : CategoryTheory.SimplicialObject.homotopyEquivalences (Type u)
       (Functor.whiskerRight f (forget AddCommGrpCat.{u}))) (n : ℕ) :
     IsIso (HomologicalComplex.homologyMap
       (AlternatingFaceMapComplex.map (freeMap f)) n) := by
-  have hfe : SimplicialObject.homotopyEquivalences AddCommGrpCat.{u} (freeMap f) :=
+  have hfe : CategoryTheory.SimplicialObject.homotopyEquivalences AddCommGrpCat.{u} (freeMap f) :=
     homotopyEquivalences_whiskering AddCommGrpCat.free hf
   have hfree : QuasiIso (AlternatingFaceMapComplex.map (freeMap f)) := by
     obtain ⟨e, he⟩ := AlgebraicTopology.homotopyEquivalences_alternatingFaceMapComplex_map hfe
@@ -872,7 +873,7 @@ public theorem trivialKanFibrations_whiskerRight_forget_of_surjective_of_quasiIs
                 rw [← app_yonedaEquivObj, Equiv.apply_symm_apply]; exact ha) }⟩⟩
   -- the square says that the faces of `t` and the element of `Y _⦋m + 1⦌` given by `u` satisfy the
   -- hypothesis of `exists_δ_apply_eq`, whose conclusion is the filler
-  obtain ⟨a, haδ, haf⟩ := exists_δ_apply_eq f hf t (yonedaEquivObj Y (m + 1) u) (fun j => by
+  obtain ⟨a, haδ, haf⟩ := SimplicialAbelianGroup.exists_δ_apply_eq f hf t (yonedaEquivObj Y (m + 1) u) (fun j => by
     rw [app_yonedaEquivObj, δ_yonedaEquivObj]
     congr 1
     rw [Category.assoc, sq.w, ← Category.assoc, boundary.ι_ι])
@@ -902,18 +903,19 @@ it are homotopic to the identities ([Stacks, Tag 019N]). Then the induced morphi
   08P1, the version for the normalized complex `N` being equivalent to it by Tag 019C"]
 public theorem quasiIso_alternatingFaceMapComplex_map_of_homotopyEquivalences_forget
     {X Y : SimplicialObject AddCommGrpCat.{u}} (f : X ⟶ Y)
-    (hf : SimplicialObject.homotopyEquivalences (Type u)
+    (hf : CategoryTheory.SimplicialObject.homotopyEquivalences (Type u)
       (Functor.whiskerRight f (forget AddCommGrpCat.{u}))) :
     QuasiIso ((alternatingFaceMapComplex AddCommGrpCat.{u}).map f) := by
   suffices h : ∀ n : ℕ, IsIso (HomologicalComplex.homologyMap
       (AlternatingFaceMapComplex.map f) n) from ⟨fun n =>
         (quasiIsoAt_iff_isIso_homologyMap _ n).mpr (h n)⟩
   intro n
-  have := isIso_homologyMap_freeMap f hf n
+  have := SimplicialAbelianGroup.isIso_homologyMap_freeMap f hf n
   have _hm : Mono (HomologicalComplex.homologyMap (AlternatingFaceMapComplex.map f) n) :=
-    (AddCommGrpCat.mono_iff_injective _).mpr (injective_homologyMap f n)
+    (AddCommGrpCat.mono_iff_injective _).mpr (SimplicialAbelianGroup.injective_homologyMap f n)
   have _he : Epi (HomologicalComplex.homologyMap (AlternatingFaceMapComplex.map f) n) :=
-    (AddCommGrpCat.epi_iff_surjective _).mpr (surjective_homologyMap f n)
+    (AddCommGrpCat.epi_iff_surjective _).mpr (SimplicialAbelianGroup.surjective_homologyMap f n)
   exact isIso_of_mono_of_epi _
 
 end AlgebraicTopology
+end Stacks

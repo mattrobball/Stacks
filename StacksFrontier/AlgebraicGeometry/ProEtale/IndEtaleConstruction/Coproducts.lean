@@ -28,6 +28,7 @@ a filtered colimit of étale algebras an ind-object of the étale ones.
 * `AlgebraicGeometry.ProEtale.etale_isFinitelyPresentable`
 -/
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 
@@ -167,3 +168,4 @@ lemma etale_isFinitelyPresentable (A : Type u) [CommRing A]
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

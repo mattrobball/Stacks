@@ -39,6 +39,7 @@ any of the three possible pairs of finiteness hypotheses.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u v
@@ -204,3 +205,4 @@ public lemma periodicLength_additive_of_shortExact {R : Type u} [Ring R]
     (hA 0) (hB 0) (hC 0) (hA 1) (hB 1) (hC 1)
 
 end AlgebraicGeometry
+end Stacks

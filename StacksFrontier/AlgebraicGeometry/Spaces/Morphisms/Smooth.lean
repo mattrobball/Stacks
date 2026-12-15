@@ -122,13 +122,15 @@ along an open immersion.
 * [Stacks Project, Tag 0DZI](https://stacks.math.columbia.edu/tag/0DZI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Smoothness at a point of a scheme -/
 
@@ -139,10 +141,10 @@ representative, which is the property of Stacks 04R6 associated with smoothness.
 Both directions restrict along an open neighbourhood: a neighbourhood witnessing smoothness is
 the source of a representative, and conversely a smooth representative agrees with the morphism
 on a common open neighbourhood of the point, on which the morphism is then smooth. -/
-theorem smoothAt_iff_hasRepresentativeWithProperty {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
+theorem smoothAt_iff_hasRepresentativeWithProperty {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) :
     InfinitesimalLifting.SmoothAt f x ↔
       MorphismOfGerms.HasRepresentativeWithProperty
-        (@Smooth.{u} : MorphismProperty Scheme.{u}) (MorphismOfGerms.ofSchemeHom f x) := by
+        (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (MorphismOfGerms.ofSchemeHom f x) := by
   rw [InfinitesimalLifting.smoothAt_iff_exists_open_smooth_comp]
   constructor
   · rintro ⟨U, hxU, hU⟩
@@ -158,7 +160,7 @@ theorem smoothAt_iff_hasRepresentativeWithProperty {X Y : Scheme.{u}} (f : X ⟶
       rw [heq, ← Category.assoc]
       exact (congrArg (fun k => k ≫ f) (by simp : X.homOfLE hWtop ≫ X.topIso.hom = W.ι)).symm
     rw [hrestrict]
-    exact MorphismProperty.comp_mem (W := @Smooth) _ _ inferInstance hP
+    exact MorphismProperty.comp_mem (W := @AlgebraicGeometry.Smooth) _ _ inferInstance hP
 
 /-- **Stacks 02V4 at a point.** For a cartesian square of schemes whose right-hand morphism `f`
 is locally of finite presentation, and with `f` or the base morphism `g` flat, the base change
@@ -174,11 +176,11 @@ Smoothness at a point of a morphism locally of finite presentation is membership
   sga "1 II 4.13" "special case",
   sga "3 VIB 3.10" "(ii) ⇒ (i), special case",
   sga "3 XIX 2.1" "more general"]
-theorem smoothAt_iff_smoothAt_of_isPullback {X Y Y' X' : Scheme.{u}} {f : X ⟶ Y} {g : Y' ⟶ Y}
-    {f' : X' ⟶ Y'} {g' : X' ⟶ X} [LocallyOfFinitePresentation f] (sq : IsPullback g' f' f g)
-    (hflat : Flat f ∨ Flat g) (x' : X') :
+theorem smoothAt_iff_smoothAt_of_isPullback {X Y Y' X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : Y' ⟶ Y}
+    {f' : X' ⟶ Y'} {g' : X' ⟶ X} [AlgebraicGeometry.LocallyOfFinitePresentation f] (sq : IsPullback g' f' f g)
+    (hflat : AlgebraicGeometry.Flat f ∨ AlgebraicGeometry.Flat g) (x' : X') :
     InfinitesimalLifting.SmoothAt f' x' ↔ InfinitesimalLifting.SmoothAt f (g' x') := by
-  have : LocallyOfFinitePresentation f' :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f' :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback sq inferInstance
   change Stacks.SmoothAtJacobian.Condition1 f' x' ↔
     Stacks.SmoothAtJacobian.Condition1 f (g' x')
@@ -189,13 +191,13 @@ theorem smoothAt_iff_smoothAt_of_isPullback {X Y Y' X' : Scheme.{u}} {f : X ⟶ 
 
 /-- Smoothness of a morphism at a point of the image of an open immersion, from smoothness of
 the composite at the corresponding point of the source of that immersion. -/
-private theorem smoothAt_of_smoothAt_comp {X' X Y : Scheme.{u}} (i : X' ⟶ X)
-    [IsOpenImmersion i] (f : X ⟶ Y) (x' : X')
+private theorem smoothAt_of_smoothAt_comp {X' X Y : AlgebraicGeometry.Scheme.{u}} (i : X' ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion i] (f : X ⟶ Y) (x' : X')
     (h : InfinitesimalLifting.SmoothAt (i ≫ f) x') :
     InfinitesimalLifting.SmoothAt f (i x') := by
   obtain ⟨U, hxU, hU⟩ :=
     (InfinitesimalLifting.smoothAt_iff_exists_open_smooth_comp (i ≫ f) x').mp h
-  have hs : Smooth ((U.ι ≫ i) ≫ f) := by rwa [Category.assoc]
+  have hs : AlgebraicGeometry.Smooth ((U.ι ≫ i) ≫ f) := by rwa [Category.assoc]
   exact InfinitesimalLifting.smoothAt_of_smooth_comp (U.ι ≫ i) f hs ⟨x', hxU⟩
 
 /-- **A point of smoothness of a flat, locally finitely presented base change lies over an open
@@ -205,48 +207,48 @@ change `f'` is smooth has an open neighbourhood `W` of its own on which `f'` is 
 image of `W` in `X` is open, because `W ⟶ X` is flat and locally of finite presentation, and
 `f` is locally of finite presentation on it by descent along that morphism, Stacks 02KL. -/
 private theorem exists_opens_locallyOfFinitePresentation_of_smoothAt
-    {X Y Y' X' : Scheme.{u}} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'} {g' : X' ⟶ X}
-    (sq : IsPullback g' f' f g) [Flat g] [LocallyOfFinitePresentation g]
+    {X Y Y' X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'} {g' : X' ⟶ X}
+    (sq : IsPullback g' f' f g) [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFinitePresentation g]
     (x' : X') (hx' : InfinitesimalLifting.SmoothAt f' x') :
-    ∃ I : X.Opens, g' x' ∈ I ∧ LocallyOfFinitePresentation (I.ι ≫ f) := by
+    ∃ I : X.Opens, g' x' ∈ I ∧ AlgebraicGeometry.LocallyOfFinitePresentation (I.ι ≫ f) := by
   obtain ⟨W, hxW, hW⟩ :=
     (InfinitesimalLifting.smoothAt_iff_exists_open_smooth_comp f' x').mp hx'
-  have : Flat g' :=
+  have : AlgebraicGeometry.Flat g' :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback sq.flip inferInstance
-  have : LocallyOfFinitePresentation g' :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation g' :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback sq.flip inferInstance
   set h : W.toScheme ⟶ X := W.ι ≫ g' with hhdef
-  have : Flat h := by rw [hhdef]; infer_instance
-  have : LocallyOfFinitePresentation h := by rw [hhdef]; infer_instance
+  have : AlgebraicGeometry.Flat h := by rw [hhdef]; infer_instance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation h := by rw [hhdef]; infer_instance
   have hopen : IsOpen (Set.range h.base) := by
     simpa using h.isOpenMap Set.univ isOpen_univ
   set I : X.Opens := ⟨Set.range h.base, hopen⟩
   refine ⟨I, ⟨⟨x', hxW⟩, rfl⟩, ?_⟩
-  have hIsurj : Surjective (h ∣_ I) := by
-    refine (surjective_iff (h ∣_ I)).2 fun y ↦ ?_
+  have hIsurj : AlgebraicGeometry.Surjective (h ∣_ I) := by
+    refine (AlgebraicGeometry.surjective_iff (h ∣_ I)).2 fun y ↦ ?_
     obtain ⟨w, hw⟩ := y.property
     have hwI : h w ∈ I := by rw [hw]; exact y.property
-    exact ⟨⟨w, hwI⟩, Subtype.ext ((morphismRestrict_base_coe h I ⟨w, hwI⟩).trans hw)⟩
-  have : Flat (h ∣_ I) :=
+    exact ⟨⟨w, hwI⟩, Subtype.ext ((AlgebraicGeometry.morphismRestrict_base_coe h I ⟨w, hwI⟩).trans hw)⟩
+  have : AlgebraicGeometry.Flat (h ∣_ I) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (isPullback_morphismRestrict h I).flip inferInstance
-  have : LocallyOfFinitePresentation (h ∣_ I) :=
+      (AlgebraicGeometry.isPullback_morphismRestrict h I).flip inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (h ∣_ I) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (isPullback_morphismRestrict h I).flip inferInstance
+      (AlgebraicGeometry.isPullback_morphismRestrict h I).flip inferInstance
   have htriangle : h ≫ f = (W.ι ≫ f') ≫ g := by
     rw [hhdef, Category.assoc, Category.assoc, sq.w]
-  have : LocallyOfFinitePresentation (h ≫ f) := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (h ≫ f) := by
     rw [htriangle]
-    have : Smooth (W.ι ≫ f') := hW
+    have : AlgebraicGeometry.Smooth (W.ι ≫ f') := hW
     infer_instance
-  have : LocallyOfFinitePresentation ((h ∣_ I) ≫ I.ι ≫ f) := by
-    rw [← Category.assoc, morphismRestrict_ι, Category.assoc]
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((h ∣_ I) ≫ I.ι ≫ f) := by
+    rw [← Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
     infer_instance
   exact locallyOfFinitePresentation_of_comp_of_fppf (h ∣_ I) (I.ι ≫ f)
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 
@@ -336,7 +338,7 @@ private theorem isPullback_homMk_preimage {X' : (BigFppfOver B S hS)ᵒᵖ ⥤ T
   IsPullback.of_map_of_faithful
     (F := ObjectProperty.ι (fun G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
       IsAlgebraicSpace B S hS G))
-    (Subfunctor.isPullback_preimage f V)
+    (CategoryTheory.Subfunctor.isPullback_preimage f V)
 
 /-- The set of points of the source at which a morphism of algebraic spaces over `S` is
 smooth is open: by definition of
@@ -442,9 +444,9 @@ theorem isSmoothAt_iff_holdsOnEveryEtaleChartAtPoint
     IsSmoothAt B S hS f x ↔
       HoldsOnEveryEtaleChartAtPoint B S hS
         (MorphismOfGerms.HasRepresentativeWithProperty
-          (@AlgebraicGeometry.Smooth.{u} : MorphismProperty Scheme.{u})) f x := by
+          (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) f x := by
   rw [holdsOnEveryEtaleChartAtPoint_iff_exists_open B S hS
-    (@AlgebraicGeometry.Smooth.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     Smooth.isEtaleLocalOnSourceAndTarget hX hY f x]
   constructor
   · rintro ⟨U, hU, y, hy, hsm⟩
@@ -481,17 +483,17 @@ private theorem isSmoothAt_of_isSmoothAt_of_isPullback_of_flat_lfp (sq : IsPullb
     IsSmoothAt B S hS f.hom (pointsMap B S hS X₁.obj g'.hom x') := by
   let T := BigFppfOver.toScheme B S hS
   have _ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T).IsStableUnderComposition :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).IsStableUnderComposition :=
     inverseImage_isStableUnderComposition B S hS etale_isStableUnderComposition
   have hQbc := MorphismProperty.relative_isStableUnderBaseChange
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T) (F := yoneda)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T) (F := yoneda)
   have hQcomp := MorphismProperty.relative_isStableUnderComposition
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T) (F := yoneda)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T) (F := yoneda)
   have hQ : MorphismOfGerms.IsEtaleLocalOnSourceAndTarget
       (MorphismOfGerms.HasRepresentativeWithProperty
-        (@AlgebraicGeometry.Smooth.{u} : MorphismProperty Scheme.{u})) :=
+        (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     MorphismOfGerms.hasRepresentativeWithProperty_isEtaleLocalOnSourceAndTarget _
       Smooth.isEtaleLocalOnSourceAndTarget
   obtain ⟨U, V, U', V', p, q, pU, pV', v, a, b, c, hcharts, hap, hbq, hcX, hcY,
@@ -519,7 +521,7 @@ private theorem isSmoothAt_of_isSmoothAt_of_isPullback_of_flat_lfp (sq : IsPullb
   have hAEtale := MorphismProperty.comp_mem _ a (pullback.snd v f.hom) haEtale hSndFEtale
   have hBEtale := MorphismProperty.comp_mem _ b (pullback.snd v g.hom) hbEtale hSndGEtale
   have hcXEtale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf (c ≫ e.inv) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf (c ≫ e.inv) :=
     have _ : IsIso e.inv := ⟨e.hom, e.inv_hom_id, e.hom_inv_id⟩
     MorphismProperty.RespectsIso.postcomp _ e.inv c hcEtale
   have hcommF := comp_eq_snd_comp_of_comp_fst_eq v f.hom a _ hap
@@ -591,7 +593,7 @@ private theorem isSmoothAt_of_isSmoothAt_of_isPullback_of_flat_lfp (sq : IsPullb
     change (T.map (r.value ≫ pU)) (IsLocalRing.closedPoint r.carrier) =
       T.map pU ((T.map r.value) (IsLocalRing.closedPoint r.carrier))
     rw [Functor.map_comp]
-    exact Scheme.Hom.comp_apply _ _ _
+    exact AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _
   have hsmooth' : InfinitesimalLifting.SmoothAt (T.map pV') (chartF'.sourcePoint B S hS) :=
     (smoothAt_iff_hasRepresentativeWithProperty (T.map pV') _).mpr
       ((isSmoothAt_iff_holdsOnEveryEtaleChartAtPoint B S hS X₁.property Y₁.property f'.hom x').mp
@@ -600,23 +602,23 @@ private theorem isSmoothAt_of_isSmoothAt_of_isPullback_of_flat_lfp (sq : IsPullb
     rw [hsource]
     cases hyp with
     | inl hfl =>
-        have _ : LocallyOfFinitePresentation (T.map p) :=
+        have _ : AlgebraicGeometry.LocallyOfFinitePresentation (T.map p) :=
           hfl.1 U V (a ≫ pullback.snd v f.hom) v p hAEtale hvEtale hcommF
         refine (smoothAt_iff_smoothAt_of_isPullback hcharts ?_
           (chartF'.sourcePoint B S hS)).mp hsmooth'
         exact hfl.2.imp (fun h => h U V (a ≫ pullback.snd v f.hom) v p hAEtale hvEtale hcommF)
           (fun h => h V' V (b ≫ pullback.snd v g.hom) v q hBEtale hvEtale hcommG)
     | inr hgl =>
-        have hqFlat : Flat (T.map q) :=
+        have hqFlat : AlgebraicGeometry.Flat (T.map q) :=
           hgl.1 V' V (b ≫ pullback.snd v g.hom) v q hBEtale hvEtale hcommG
-        have _ : LocallyOfFinitePresentation (T.map q) :=
+        have _ : AlgebraicGeometry.LocallyOfFinitePresentation (T.map q) :=
           hgl.2 V' V (b ≫ pullback.snd v g.hom) v q hBEtale hvEtale hcommG
         obtain ⟨I, hxI, hpI⟩ := exists_opens_locallyOfFinitePresentation_of_smoothAt
           hcharts (chartF'.sourcePoint B S hS) hsmooth'
-        have _ : LocallyOfFinitePresentation (I.ι ≫ T.map p) := hpI
+        have _ : AlgebraicGeometry.LocallyOfFinitePresentation (I.ι ≫ T.map p) := hpI
         have hsqI : IsPullback (T.map pU ∣_ I) ((T.map pU ⁻¹ᵁ I).ι ≫ T.map pV')
             (I.ι ≫ T.map p) (T.map q) :=
-          (isPullback_morphismRestrict (T.map pU) I).paste_vert hcharts
+          (AlgebraicGeometry.isPullback_morphismRestrict (T.map pU) I).paste_vert hcharts
         have hxJ : chartF'.sourcePoint B S hS ∈ T.map pU ⁻¹ᵁ I := hxI
         have hsmoothJ : InfinitesimalLifting.SmoothAt
             ((T.map pU ⁻¹ᵁ I).ι ≫ T.map pV') ⟨chartF'.sourcePoint B S hS, hxJ⟩ :=
@@ -628,10 +630,10 @@ private theorem isSmoothAt_of_isSmoothAt_of_isPullback_of_flat_lfp (sq : IsPullb
             T.map pU (chartF'.sourcePoint B S hS) := by
           calc I.ι ((T.map pU ∣_ I) ⟨chartF'.sourcePoint B S hS, hxJ⟩)
               = ((T.map pU ∣_ I) ≫ I.ι) ⟨chartF'.sourcePoint B S hS, hxJ⟩ :=
-                (Scheme.Hom.comp_apply _ _ _).symm
+                (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).symm
             _ = ((T.map pU ⁻¹ᵁ I).ι ≫ T.map pU) ⟨chartF'.sourcePoint B S hS, hxJ⟩ := by
-                rw [morphismRestrict_ι]
-            _ = T.map pU (chartF'.sourcePoint B S hS) := Scheme.Hom.comp_apply _ _ _
+                rw [AlgebraicGeometry.morphismRestrict_ι]
+            _ = T.map pU (chartF'.sourcePoint B S hS) := AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _
         exact hpt ▸ smoothAt_of_smoothAt_comp I.ι (T.map p) _ hsmoothI
   refine (isSmoothAt_iff_holdsOnEveryEtaleChartAtPoint B S hS X₀.property Y₀.property f.hom
     _).mpr ((holdsOnEveryEtaleChartAtPoint_iff_some B S hS _ hQ X₀.property Y₀.property f.hom
@@ -775,7 +777,7 @@ theorem isSmoothAt_iff_isSmoothAt_of_isPullback (sq : IsPullback g' f' f g)
   rintro ⟨V, hV, v, hv, hVsm⟩
   have hVW : V ≤ maximalSmoothOpen B S hS f.hom := le_maximalSmoothOpen B S hS f.hom hV hVsm
   obtain ⟨w, -, hw⟩ := exists_points_of_isPullback B S hS
-    (Subfunctor.isPullback_preimage g'.hom (maximalSmoothOpen B S hS f.hom))
+    (CategoryTheory.Subfunctor.isPullback_preimage g'.hom (maximalSmoothOpen B S hS f.hom))
     (pointsMap B S hS V.toFunctor (Subfunctor.homOfLe hVW) v) x'
     (by rw [← pointsMap_comp_apply, Subfunctor.homOfLe_ι]; exact hv)
   refine ⟨maximalSmoothOpen B S hS f'.hom,
@@ -792,3 +794,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -81,7 +81,7 @@ theorem isZero_rightDerived_of_subsingleton_sheafH {Z : Scheme.{u}} (G : EtaleMo
 
 /-- **Tag 0A53 with coefficients in a finite ring**: on the base change `X_{k̄}` of a curve the
 étale cohomology of a sheaf of `Λ`-modules vanishes above degree two. -/
-theorem isZero_rightDerived_fieldBaseChange_of_two_lt (hcurve : IsCurve k f)
+theorem isZero_rightDerived_fieldBaseChange_of_two_lt (hcurve : AlgebraicGeometry.IsCurve k f)
     (G : EtaleModules.{u, 0} Λ (Stacks.Frobenius.fieldBaseChange (Over.mk f) K)) {q : ℕ}
     (hq : 2 < q) :
     IsZero (((etaleModuleGlobalSections.{u, 0} Λ
@@ -92,7 +92,7 @@ theorem isZero_rightDerived_fieldBaseChange_of_two_lt (hcurve : IsCurve k f)
 
 /-- **Tag 0A54 with coefficients in a finite ring**: if `X_{k̄}` is affine, the étale cohomology of
 a sheaf of `Λ`-modules on it vanishes above degree one. -/
-theorem isZero_rightDerived_fieldBaseChange_of_isAffine (hcurve : IsCurve k f)
+theorem isZero_rightDerived_fieldBaseChange_of_isAffine (hcurve : AlgebraicGeometry.IsCurve k f)
     [IsAffine (Stacks.Frobenius.fieldBaseChange (Over.mk f) K)]
     (G : EtaleModules.{u, 0} Λ (Stacks.Frobenius.fieldBaseChange (Over.mk f) K)) {q : ℕ}
     (hq : 1 < q) :
@@ -112,17 +112,17 @@ open Stacks.EtaleCohomology Stacks.GroupCohomology
 
 /-- Sheafification of presheaves of `Λ`-modules on Mathlib's small étale site, pinned at
 `u + 1`. -/
-local instance (priority := 3000) etaleModules_hasSheafify_objectUniverse_geometric (Λ : Type)
+local instance (priority := 3000) _root_.Stacks.AlgebraicGeometry.etaleModules_hasSheafify_objectUniverse_geometric (Λ : Type)
     [Ring Λ] (Y : Scheme.{u}) : HasSheafify Y.smallEtaleTopology (ModuleCat.{u + 1} Λ) :=
   etaleModules_hasSheafify.{u, 0} Λ Y
 
 /-- Enough injectives for sheaves of `Λ`-modules on Mathlib's small étale site, pinned at
 `u + 1`. -/
-local instance (priority := 3000) etaleModules_enoughInjectives_objectUniverse_geometric
+local instance (priority := 3000) _root_.Stacks.AlgebraicGeometry.etaleModules_enoughInjectives_objectUniverse_geometric
     (Λ : Type) [Ring Λ] (Y : Scheme.{u}) : EnoughInjectives (EtaleModules.{u, 0} Λ Y) :=
   etaleModules_enoughInjectives.{u, 0} Λ Y
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : Stacks.AlgebraicGeometry.GeometricPoint X.obj)
   (Λ : Type) [Ring Λ] [Finite Λ] {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k)) (K : Type u)
   [Field K] [Algebra k K] [IsAlgClosed K]
 
@@ -131,20 +131,20 @@ algebraically closed, `H^{n+1}(X_K, ℱ_ρ) = 0` for `n + 1 > 2`, so every class
 the unit of the identity cover. This is the hypothesis of
 `AlgebraicGeometry.elementwiseEffaceable_geometricRepresentationCohomology_of_forall_exists_unit`
 in those degrees. -/
-theorem exists_unit_map_eq_zero_of_two_lt (hcurve : IsCurve k f)
-    (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x)) {n : ℕ}
+theorem _root_.Stacks.AlgebraicGeometry.exists_unit_map_eq_zero_of_two_lt (hcurve : Stacks.AlgebraicGeometry.IsCurve k f)
+    (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x)) {n : ℕ}
     (hn : 2 < n + 1) (ξ : ((etaleModuleGlobalSections.{u, 0} Λ
         (Stacks.Frobenius.fieldBaseChange (Over.mk f) K)).rightDerived (n + 1)).obj
-          ((geometricRepresentationSheaf B X x Λ f K).obj M)) :
+          ((Stacks.AlgebraicGeometry.geometricRepresentationSheaf B X x Λ f K).obj M)) :
     ∃ (Y : Scheme.{u}) (π : Y ⟶ X.obj) (_ : IsFinite π) (_ : Etale π) (_ : Surjective π),
       ((etaleModuleGlobalSections.{u, 0} Λ
         (Stacks.Frobenius.fieldBaseChange (Over.mk f) K)).rightDerived (n + 1)).map
         ((etaleModuleInverseImage.{u, 0} Λ
           (pullback.fst (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))).map
           ((etaleModuleInverseImageAdj.{u, 0} Λ π).unit.app
-            ((representationSheaf B X x Λ).obj M))) ξ = 0 := by
+            ((Stacks.AlgebraicGeometry.representationSheaf B X x Λ).obj M))) ξ = 0 := by
   have hz := isZero_rightDerived_fieldBaseChange_of_two_lt Λ f K hcurve
-    ((geometricRepresentationSheaf B X x Λ f K).obj M) hn
+    ((Stacks.AlgebraicGeometry.geometricRepresentationSheaf B X x Λ f K).obj M) hn
   rw [ModuleCat.isZero_iff_subsingleton] at hz
   refine ⟨X.obj, 𝟙 _, inferInstance, inferInstance, inferInstance, ?_⟩
   rw [Subsingleton.elim ξ 0]

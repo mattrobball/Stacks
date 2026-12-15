@@ -39,8 +39,9 @@ trivialization.
 
 @[expose] public section
 
-open CategoryTheory
-open AlgebraicGeometry (RingedSite RingedToposHom)
+namespace Stacks
+open _root_.CategoryTheory
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor pushforwardCommRingFunctor)
 
 universe v u w v' u' w'
@@ -106,3 +107,4 @@ noncomputable def trivializationOfSplitting (i : RingedToposHom X Y)
   · exact ⟨Iso.refl _, rfl⟩
 
 end Deformation.ToposThickening
+end Stacks

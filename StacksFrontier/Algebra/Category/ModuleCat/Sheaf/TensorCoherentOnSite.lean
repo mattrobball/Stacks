@@ -72,12 +72,12 @@ theorem tensorSheaf_isCoherentOnSite (X : AlgebraicGeometry.RingedSite.{u, v, w}
     [HasWeakSheafify X.J AddCommGrpCat.{w}]
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     (F G : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    [hF : _root_.SheafOfModules.IsCoherentOnSite F]
-    [hG : _root_.SheafOfModules.IsCoherentOnSite G] :
-    _root_.SheafOfModules.IsCoherentOnSite
+    [hF : IsCoherentOnSite F]
+    [hG : IsCoherentOnSite G] :
+    IsCoherentOnSite
       (((Stacks.SheafOfModules.Tensor.sheafTensor X.O).obj F).obj G) := by
   let i1 : HasSheafify (liftRingedSite.{u, v, w} X).J AddCommGrpCat.{max u v w} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, u}
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, u}
       (liftRingedSite.{u, v, w} X).J
   let i2 : (liftRingedSite.{u, v, w} X).J.WEqualsLocallyBijective
       AddCommGrpCat.{max u v w} :=
@@ -85,7 +85,7 @@ theorem tensorSheaf_isCoherentOnSite (X : AlgebraicGeometry.RingedSite.{u, v, w}
       (liftRingedSite.{u, v, w} X).J
   let i3 : ∀ U : (liftRingedSite.{u, v, w} X).C,
       HasSheafify ((liftRingedSite.{u, v, w} X).J.over U) AddCommGrpCat.{max u v w} := fun U ↦
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, max u v}
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, max u v}
       ((liftRingedSite.{u, v, w} X).J.over U)
   let i4 : ∀ U : (liftRingedSite.{u, v, w} X).C,
       ((liftRingedSite.{u, v, w} X).J.over U).WEqualsLocallyBijective
@@ -95,16 +95,16 @@ theorem tensorSheaf_isCoherentOnSite (X : AlgebraicGeometry.RingedSite.{u, v, w}
   let i5 : ∀ (U : (liftRingedSite.{u, v, w} X).C) (V : Over U),
       HasSheafify (((liftRingedSite.{u, v, w} X).J.over U).over V)
         AddCommGrpCat.{max u v w} := fun U V ↦
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, max u v}
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, max u v}
       (((liftRingedSite.{u, v, w} X).J.over U).over V)
   let i6 : ∀ (U : (liftRingedSite.{u, v, w} X).C) (V : Over U),
       (((liftRingedSite.{u, v, w} X).J.over U).over V).WEqualsLocallyBijective
         AddCommGrpCat.{max u v w} := fun U V ↦
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v w,
       max u v, v} (((liftRingedSite.{u, v, w} X).J.over U).over V)
-  have hFl : _root_.SheafOfModules.IsCoherentOnSite (liftModule.{u, v, w} X F) :=
+  have hFl : IsCoherentOnSite (liftModule.{u, v, w} X F) :=
     (isCoherentOnSite_liftModule_iff X F).2 hF
-  have hGl : _root_.SheafOfModules.IsCoherentOnSite (liftModule.{u, v, w} X G) :=
+  have hGl : IsCoherentOnSite (liftModule.{u, v, w} X G) :=
     (isCoherentOnSite_liftModule_iff X G).2 hG
   have hfp : (liftModule.{u, v, w} X F).IsFinitePresentation :=
     isFinitePresentation_of_isCoherentOnSite (liftModule.{u, v, w} X F) hFl

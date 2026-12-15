@@ -24,7 +24,8 @@ section by which `r` multiplies.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -37,7 +38,7 @@ variable (X : AlgebraicGeometry.RingedSite.{u, v, w}) {R : Type o} [CommRing R]
 /-- The `R`-linear structure induced by a ring map `ψ : R ⟶ Γ(C, O)`: a scalar `r` acts on
 morphisms of sheaves of `O`-modules as its image `ψ r` does. -/
 abbrev linearOfGlobalSections : Linear R (TensorModO.{u, v, w, t, s} X) :=
-  Linear.ofRingHom ψ
+  CategoryTheory.Linear.ofRingHom ψ
 
 /-- For the linear structure induced by `ψ : R ⟶ Γ(C, O)`, a scalar `r` multiplies by the
 sections `ψ r`, making `(C, O)` a ringed site over `R`. -/
@@ -51,3 +52,4 @@ def scalarSectionsOfGlobalSections :
       (scalarSectionsGlobalSectionRing.{u, v, w, t, s} X).smul_app (ψ r) f U y }
 
 end AlgebraicGeometry.RingedSite
+end Stacks

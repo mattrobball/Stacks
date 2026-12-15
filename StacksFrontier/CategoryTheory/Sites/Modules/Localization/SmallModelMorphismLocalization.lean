@@ -62,12 +62,13 @@ equi-universe shape.
 * [Stacks Project, Tag 00XU](https://stacks.math.columbia.edu/tag/00XU)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.RingedSite.isEquivalence_smallModelToposMorphism_pushforward
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe w v u v' u'
@@ -92,8 +93,8 @@ comparison of the target with its model.  Both of its ringed topoi are
 `AlgebraicGeometry.RingedSite.{w, w, w}`, the universe shape in which the localization of
 Stacks 04IF is available. -/
 def smallModelTransport :
-    RingedToposHom (GrothendieckTopology.smallModel.{w} X.J X.O)
-      (GrothendieckTopology.smallModel.{w} Y.J Y.O) :=
+    RingedToposHom (CategoryTheory.GrothendieckTopology.smallModel.{w} X.J X.O)
+      (CategoryTheory.GrothendieckTopology.smallModel.{w} Y.J Y.O) :=
   (RingedSite.fromSmallModelAbstractHom.{w} Y).comp
     (ψ.comp (RingedSite.toSmallModelAbstractHom.{w} X))
 
@@ -113,18 +114,18 @@ the model of the target and at its inverse image on the model of the source.
 
 The transport is an equivalence of ringed topoi on each side, so this is the localization of `ψ`
 itself, read on the models. -/
-def localizedSmallModelTransport (G : (GrothendieckTopology.smallModel.{w} Y.J Y.O).Topos) :
+def localizedSmallModelTransport (G : (CategoryTheory.GrothendieckTopology.smallModel.{w} Y.J Y.O).Topos) :
     RingedToposHom
-      ((GrothendieckTopology.smallModel.{w} X.J X.O).localizedRingedTopos
+      ((CategoryTheory.GrothendieckTopology.smallModel.{w} X.J X.O).localizedRingedTopos
         ((smallModelTransport.{w} ψ).toToposHom.inverseImage.obj G))
-      ((GrothendieckTopology.smallModel.{w} Y.J Y.O).localizedRingedTopos G) :=
+      ((CategoryTheory.GrothendieckTopology.smallModel.{w} Y.J Y.O).localizedRingedTopos G) :=
   (smallModelTransport.{w} ψ).localized G
 
 /-- The morphism of topoi underlying the localization through the model is the localized morphism
 of topoi of the transport. -/
 @[simp]
 theorem localizedSmallModelTransport_toToposHom
-    (G : (GrothendieckTopology.smallModel.{w} Y.J Y.O).Topos) :
+    (G : (CategoryTheory.GrothendieckTopology.smallModel.{w} Y.J Y.O).Topos) :
     (localizedSmallModelTransport.{w} ψ G).toToposHom =
       localizedToposMorphism (smallModelTransport.{w} ψ) G :=
   rfl
@@ -132,3 +133,4 @@ theorem localizedSmallModelTransport_toToposHom
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

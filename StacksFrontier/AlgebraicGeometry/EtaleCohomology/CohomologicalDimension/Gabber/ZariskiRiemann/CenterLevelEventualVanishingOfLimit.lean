@@ -42,12 +42,13 @@ latter form a cofiltered system with affine transition maps and limit
 * [Stacks Project, Tag 09YQ](https://stacks.math.columbia.edu/tag/09YQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 open Stacks.StrictHenselization.DirectLimit
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -389,3 +390,4 @@ theorem centerLevelEventualVanishing : CenterLevelEventualVanishing.{u} := by
 end AlgebraicGeometry.Scheme.ZariskiRiemann
 
 end
+end Stacks

@@ -164,13 +164,15 @@ without first proving that a value exists at every point.
 * [Stacks Project, Tag 06LS](https://stacks.math.columbia.edu/tag/06LS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The dimension of the local ring of a fibre, read on a morphism of schemes -/
 
@@ -178,12 +180,12 @@ namespace AlgebraicGeometry
 
 /-- Restricting a morphism of schemes to an open subscheme does not change the local dimension
 of the fibre through a point of that open. -/
-private theorem fiberDimension_comp_openImmersion {U X Y : Scheme.{u}} (j : U ⟶ X)
-    [IsOpenImmersion j] (f : X ⟶ Y) (x : U) :
+private theorem fiberDimension_comp_openImmersion {U X Y : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion j] (f : X ⟶ Y) (x : U) :
     topologicalKrullDimAt ((j ≫ f).fiber ((j ≫ f) x)) ((j ≫ f).asFiber x) =
       topologicalKrullDimAt (f.fiber (f (j x))) (f.asFiber (j x)) := by
-  have : Etale j := HasRingHomProperty.of_isOpenImmersion RingHom.Etale.containsIdentities
-  have : Etale (𝟙 Y) := inferInstance
+  have : AlgebraicGeometry.Etale j := AlgebraicGeometry.HasRingHomProperty.of_isOpenImmersion RingHom.Etale.containsIdentities
+  have : AlgebraicGeometry.Etale (𝟙 Y) := inferInstance
   exact topologicalKrullDimAt_fiber_eq_of_etale_square (j ≫ f) j (𝟙 Y) f (by simp) x
 
 /-! ### The residue-field transcendence degree, read on a morphism of schemes -/
@@ -194,7 +196,7 @@ namespace MorphismOfGerms
 is the sum of the degrees of the germs of its two factors: the three residue fields form a
 tower, and the transcendence degree of a tower is additive (Stacks 030H). -/
 @[sga "6 X 1.5" "partial"]
-private theorem hasResidueFieldTranscendenceDegree_comp_ofSchemeHom {X Y Z : Scheme.{u}}
+private theorem hasResidueFieldTranscendenceDegree_comp_ofSchemeHom {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z) (x : X) (r s : ℕ∞)
     (hr : HasResidueFieldTranscendenceDegree r (ofSchemeHom f x))
     (hs : HasResidueFieldTranscendenceDegree s (ofSchemeHom g (f x))) :
@@ -209,7 +211,7 @@ private theorem hasResidueFieldTranscendenceDegree_comp_ofSchemeHom {X Y Z : Sch
       (X.residueField x) := IsScalarTower.of_algebraMap_eq fun z => by
     change ((f ≫ g).residueFieldMap x).hom z =
       (f.residueFieldMap x).hom ((g.residueFieldMap (f x)).hom z)
-    rw [Scheme.residueFieldMap_comp]
+    rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
     rfl
   have hadd := trdeg_add_eq (Z.residueField (g (f x))) (Y.residueField (f x))
     (A := X.residueField x)
@@ -223,7 +225,7 @@ end MorphismOfGerms
 
 /-- Reading the transcendence degree of the residue-field extension of a morphism of schemes at
 a point is compatible with replacing that point by an equal one. -/
-private theorem trdeg_residueField_congr_point {X Y : Scheme.{u}} (f : X ⟶ Y) {x x' : X}
+private theorem trdeg_residueField_congr_point {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {x x' : X}
     (h : x = x') :
     letI := (f.residueFieldMap x).hom.toAlgebra
     letI := (f.residueFieldMap x').hom.toAlgebra
@@ -236,7 +238,7 @@ private theorem trdeg_residueField_congr_point {X Y : Scheme.{u}} (f : X ⟶ Y) 
 
 /-- When the target is a subsingleton the scheme-theoretic fibre of a morphism of schemes is
 the whole source, so the local dimension of the fibre is the local dimension of the source. -/
-private theorem topologicalKrullDimAt_fiber_eq_of_subsingleton {U V : Scheme.{u}}
+private theorem topologicalKrullDimAt_fiber_eq_of_subsingleton {U V : AlgebraicGeometry.Scheme.{u}}
     [Subsingleton V] (q : U ⟶ V) (x : U) :
     topologicalKrullDimAt (q.fiber (q x)) (q.asFiber x) = topologicalKrullDimAt U x := by
   let s : Set U := q ⁻¹' {q x}
@@ -248,7 +250,7 @@ private theorem topologicalKrullDimAt_fiber_eq_of_subsingleton {U V : Scheme.{u}
   let e₁ := q.fiberHomeo (q x)
   let e₂ : ↥s ≃ₜ U := (Homeomorph.setCongr hs).trans (Homeomorph.Set.univ U)
   let e : q.fiber (q x) ≃ₜ U := e₁.trans e₂
-  have hfi : e₁ (q.asFiber x) = ⟨x, hxs⟩ := Subtype.ext (Scheme.Hom.fiberι_asFiber q x)
+  have hfi : e₁ (q.asFiber x) = ⟨x, hxs⟩ := Subtype.ext (AlgebraicGeometry.Scheme.Hom.fiberι_asFiber q x)
   have hp : e (q.asFiber x) = x := by
     dsimp only [e, e₂, Homeomorph.trans_apply]
     rw [hfi]
@@ -258,7 +260,7 @@ private theorem topologicalKrullDimAt_fiber_eq_of_subsingleton {U V : Scheme.{u}
 
 /-- The germ of a morphism of schemes with a subsingleton target has fibre dimension `0` at a
 point at which the source has local dimension `0`. -/
-private theorem hasFiberDimensionAt_zero_of_subsingleton {U V : Scheme.{u}} [Subsingleton V]
+private theorem hasFiberDimensionAt_zero_of_subsingleton {U V : AlgebraicGeometry.Scheme.{u}} [Subsingleton V]
     (q : U ⟶ V) (x : U) (hdim : topologicalKrullDimAt U x = 0) :
     HasFiberDimensionAt 0 (MorphismOfGerms.ofSchemeHom q x) := by
   refine (hasFiberDimensionAt_ofSchemeHom_iff q x 0).2 ?_
@@ -267,7 +269,7 @@ private theorem hasFiberDimensionAt_zero_of_subsingleton {U V : Scheme.{u}} [Sub
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
@@ -318,7 +320,7 @@ theorem relativeDimensionAt_eq_fiberLocalRingDimension_add_transcendenceDegreeAt
   obtain ⟨c⟩ := exists_etaleChartAtPoint B S hS hF hG f x
   let f₀ := (BigFppfOver.toScheme B S hS).map c.h
   let u := c.sourcePoint B S hS
-  have : LocallyOfFiniteType f₀ :=
+  have : AlgebraicGeometry.LocallyOfFiniteType f₀ :=
     hf c.U c.V c.a c.b c.h c.a_etale c.b_etale c.comm
   let _ : Algebra (((BigFppfOver.toScheme B S hS).obj c.V).residueField (f₀ u))
       (((BigFppfOver.toScheme B S hS).obj c.U).residueField u) :=
@@ -361,7 +363,7 @@ theorem hasTranscendenceDegreeAt_comp {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
     exists_compatible_etale_charts_comp B S hS hX hY hZ f g x
   obtain ⟨p, rfl⟩ := Quot.exists_rep u
   let T := BigFppfOver.toScheme B S hS
-  let t : Spec (.of p.carrier) := IsLocalRing.closedPoint p.carrier
+  let t : AlgebraicGeometry.Spec (.of p.carrier) := IsLocalRing.closedPoint p.carrier
   let pV := FieldValuedPoint.map B S hS (yoneda.obj U) (yoneda.map α) p
   have hpV : pV.class B S hS (yoneda.obj V) = v := hαu
   subst hpV
@@ -413,8 +415,8 @@ private theorem exists_chartMorphisms_reading_comp {X Y Z : (BigFppfOver B S hS)
     (hf : IsLocallyOfFiniteType B S hS f) (hg : IsLocallyOfFiniteType B S hS g) :
     ∃ (U V W : BigFppfOver B S hS) (α : U ⟶ V) (β : V ⟶ W)
         (u₀ : (BigFppfOver.toScheme B S hS).obj U),
-      LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map α) ∧
-      LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map β) ∧
+      AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map α) ∧
+      AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map β) ∧
       (∀ d : ℕ∞, HasRelativeDimensionAt d B S hS f x ↔
         HasFiberDimensionAt d
           (MorphismOfGerms.ofSchemeHom ((BigFppfOver.toScheme B S hS).map α) u₀)) ∧
@@ -433,7 +435,7 @@ private theorem exists_chartMorphisms_reading_comp {X Y Z : (BigFppfOver B S hS)
     exists_compatible_etale_charts_comp B S hS hX hY hZ f g x
   obtain ⟨p, rfl⟩ := Quot.exists_rep u
   let T := BigFppfOver.toScheme B S hS
-  let t : Spec (.of p.carrier) := IsLocalRing.closedPoint p.carrier
+  let t : AlgebraicGeometry.Spec (.of p.carrier) := IsLocalRing.closedPoint p.carrier
   let pV := FieldValuedPoint.map B S hS (yoneda.obj U) (yoneda.map α) p
   have hpV : pV.class B S hS (yoneda.obj V) = v := hαu
   subst hpV
@@ -447,8 +449,8 @@ private theorem exists_chartMorphisms_reading_comp {X Y Z : (BigFppfOver B S hS)
   let u₀ : T.obj U := cα.sourcePoint B S hS
   have hβsource : cβ.sourcePoint B S hS = T.map α u₀ :=
     schemePoint_map_yoneda B S hS α p
-  have hftα : LocallyOfFiniteType (T.map α) := hf U V a b α haEtale hbEtale hcommF
-  have hftβ : LocallyOfFiniteType (T.map β) := hg V W b c β hbEtale hcEtale hcommG
+  have hftα : AlgebraicGeometry.LocallyOfFiniteType (T.map α) := hf U V a b α haEtale hbEtale hcommF
+  have hftβ : AlgebraicGeometry.LocallyOfFiniteType (T.map β) := hg V W b c β hbEtale hcEtale hcommG
   refine ⟨U, V, W, α, β, u₀, hftα, hftβ, fun d => ?_, fun d => ?_, fun d => ?_, fun hflat => ?_⟩
   · exact (hdimF d).trans (holdsOnEveryEtaleChartAtPoint_iff_of_chart B S hS
       (@HasFiberDimensionAt.{u} d) (fiberDimensionAt_isEtaleLocalOnSourceAndTarget d)
@@ -483,8 +485,8 @@ theorem hasRelativeDimensionAt_comp_le_add {X Y Z : (BigFppfOver B S hS)ᵒᵖ �
   obtain ⟨U, V, W, α, β, u₀, hftα, hftβ, hbF, hbG, hbComp, -⟩ :=
     exists_chartMorphisms_reading_comp B S hS hX hY hZ f g x hf hg
   let T := BigFppfOver.toScheme B S hS
-  have : LocallyOfFiniteType (T.map α) := hftα
-  have : LocallyOfFiniteType (T.map β) := hftβ
+  have : AlgebraicGeometry.LocallyOfFiniteType (T.map α) := hftα
+  have : AlgebraicGeometry.LocallyOfFiniteType (T.map β) := hftβ
   have hsum := topologicalKrullDimAt_fiber_comp_le_add (T.map α) (T.map β) u₀
   rw [(hasFiberDimensionAt_ofSchemeHom_iff (T.map α) u₀ d).mp ((hbF d).mp hd),
     (hasFiberDimensionAt_ofSchemeHom_iff (T.map β) (T.map α u₀) e).mp ((hbG e).mp he),
@@ -524,8 +526,8 @@ theorem hasRelativeDimensionAt_comp_of_isFlatAt {X Y Z : (BigFppfOver B S hS)ᵒ
   obtain ⟨U, V, W, α, β, u₀, hftα, hftβ, hbF, hbG, hbComp, hbFlat⟩ :=
     exists_chartMorphisms_reading_comp B S hS hX hY hZ f g x hf hg
   let T := BigFppfOver.toScheme B S hS
-  have : LocallyOfFiniteType (T.map α) := hftα
-  have : LocallyOfFiniteType (T.map β) := hftβ
+  have : AlgebraicGeometry.LocallyOfFiniteType (T.map α) := hftα
+  have : AlgebraicGeometry.LocallyOfFiniteType (T.map β) := hftβ
   refine (hbComp (d + e)).mpr
     ((hasFiberDimensionAt_ofSchemeHom_iff (T.map α ≫ T.map β) u₀ (d + e)).mpr ?_)
   have hsum := topologicalKrullDimAt_fiber_comp_eq_add_of_isFlatAt (T.map α) (T.map β) u₀
@@ -565,14 +567,14 @@ theorem exists_etaleChartAtPoint_pair_of_isPullback
           ((BigFppfOver.toScheme B S hS).map c'.h)
           ((BigFppfOver.toScheme B S hS).map c.h)
           ((BigFppfOver.toScheme B S hS).map q) ∧
-        LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h) ∧
+        AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h) ∧
         c.sourcePoint B S hS =
           (BigFppfOver.toScheme B S hS).map pU (c'.sourcePoint B S hS) ∧
         c'.a ≫ g' = yoneda.map pU ≫ c.a := by
   let T := BigFppfOver.toScheme B S hS
-  let Q := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T
+  let Q := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   have _ : Q.IsStableUnderBaseChange :=
-    inverseImage_isStableUnderBaseChange B S hS Etale.etale_isStableUnderBaseChange
+    inverseImage_isStableUnderBaseChange B S hS AlgebraicGeometry.Etale.etale_isStableUnderBaseChange
   have _ : Q.IsStableUnderComposition :=
     inverseImage_isStableUnderComposition B S hS etale_isStableUnderComposition.{u}
   have _ : Q.presheaf.IsStableUnderBaseChange :=
@@ -585,9 +587,9 @@ theorem exists_etaleChartAtPoint_pair_of_isPullback
       (ObjectProperty.homMk f : (⟨X, hX⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Y, hY⟩)
       (ObjectProperty.homMk g : (⟨Y', hY'⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Y, hY⟩)
   simp only [ObjectProperty.homMk_hom] at hap hcX hcY
-  let e : X' ≅ pullback f g := sq.isoPullback
+  let e : X' ≅ Limits.pullback f g := sq.isoPullback
   obtain ⟨z, hz⟩ :=
-    (surjective_iff_surjective_pointsMap B S hS (pullback f g)
+    (surjective_iff_surjective_pointsMap B S hS (Limits.pullback f g)
       (isAlgebraicSpace_pullback B S hS f g hX hY' hY) U' c).mp hcSurj
       (pointsMap B S hS X' e.hom x')
   obtain ⟨r, rfl⟩ := Quot.exists_rep z
@@ -637,7 +639,7 @@ theorem exists_etaleChartAtPoint_pair_of_isPullback
               (a ≫ pullback.snd v f)).symm _
           _ = pointsMap B S hS X' (e.hom ≫ pullback.fst f g) x' := by
             rw [pointsMap_comp, pointsMap_comp]
-            exact congrArg (pointsMap B S hS (pullback f g) (pullback.fst f g)) hz
+            exact congrArg (pointsMap B S hS (Limits.pullback f g) (pullback.fst f g)) hz
           _ = pointsMap B S hS X' g' x' := by rw [IsPullback.isoPullback_hom_fst] }
   let chartF' : EtaleChartAtPoint B S hS f' x' :=
     { U := U'
@@ -652,13 +654,13 @@ theorem exists_etaleChartAtPoint_pair_of_isPullback
       point := IsLocalRing.closedPoint r.carrier
       maps_to := by
         calc
-          _ = pointsMap B S hS (pullback f g) e.inv
+          _ = pointsMap B S hS (Limits.pullback f g) e.inv
               (pointsMap B S hS (yoneda.obj U') c (r.class B S hS (yoneda.obj U'))) :=
             congrFun (pointsMap_comp B S hS (yoneda.obj U') c e.inv) _
-          _ = pointsMap B S hS (pullback f g) e.inv
+          _ = pointsMap B S hS (Limits.pullback f g) e.inv
               (pointsMap B S hS X' e.hom x') := by rw [hz]
           _ = x' := by
-            rw [← Function.comp_apply (f := pointsMap B S hS (pullback f g) e.inv),
+            rw [← Function.comp_apply (f := pointsMap B S hS (Limits.pullback f g) e.inv),
               ← pointsMap_comp, e.hom_inv_id, pointsMap_id, id_eq] }
   refine ⟨chartF, chartF', pU, q, hcharts,
     hf U V (a ≫ pullback.snd v f) v p hAEtale hvEtale hcommF,
@@ -691,7 +693,7 @@ theorem hasRelativeDimensionAt_iff_of_isPullback {X' X Y' Y : (BigFppfOver B S h
       HasRelativeDimensionAt d B S hS f' x' := by
   obtain ⟨c, c', pU, q, hsq, hft, hpoint, -⟩ :=
     exists_etaleChartAtPoint_pair_of_isPullback B S hS sq hX hY' hY hf x'
-  have _ : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h) := hft
+  have _ : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h) := hft
   have hfiber := topologicalKrullDimAt_fiber_eq_of_isPullback hsq (c'.sourcePoint B S hS)
   change HoldsOnEveryEtaleChartAtPoint B S hS (@HasFiberDimensionAt.{u} d) f
       (pointsMap B S hS X' g' x') ↔
@@ -759,7 +761,7 @@ private theorem transcendenceDegreeAt_ne_top (hF : IsAlgebraicSpace B S hS F)
     (hG : IsAlgebraicSpace B S hS G) (f : F ⟶ G) (hf : IsLocallyOfFiniteType B S hS f)
     (x : points B S hS F) (r : ℕ∞) (hr : HasTranscendenceDegreeAt B S hS f x r) : r ≠ ⊤ := by
   obtain ⟨c⟩ := exists_etaleChartAtPoint B S hS hF hG f x
-  have _ : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h) :=
+  have _ : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h) :=
     hf c.U c.V c.a c.b c.h c.a_etale c.b_etale c.comm
   obtain ⟨m, hm⟩ := MorphismOfGerms.exists_natCast_hasResidueFieldTranscendenceDegree
     ((BigFppfOver.toScheme B S hS).map c.h) (c.sourcePoint B S hS)
@@ -797,7 +799,7 @@ theorem exists_fiberLocalRingDimension_add_eq_of_isPullback
     obtain ⟨c, c', pU, q, hsq, hft, hpoint, -⟩ :=
       exists_etaleChartAtPoint_pair_of_isPullback B S hS sq hX hY' hY hf x'
     let T := BigFppfOver.toScheme B S hS
-    have _ : LocallyOfFiniteType (T.map c.h) := hft
+    have _ : AlgebraicGeometry.LocallyOfFiniteType (T.map c.h) := hft
     have hrc : MorphismOfGerms.HasResidueFieldTranscendenceDegree r
         (MorphismOfGerms.ofSchemeHom (T.map c.h)
           (T.map pU (c'.sourcePoint B S hS))) := by
@@ -868,7 +870,7 @@ private theorem schemePoint_representative_eq_sourcePoint
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {x : points B S hS X}
     (c : EtaleChartAtPoint B S hS f x) :
     schemePoint B S hS c.U c.representative = c.sourcePoint B S hS :=
-  have _ : Subsingleton (Spec (.of c.representative.carrier)) := inferInstance
+  have _ : Subsingleton (AlgebraicGeometry.Spec (.of c.representative.carrier)) := inferInstance
   congrArg ((BigFppfOver.toScheme B S hS).map c.representative.value)
     (Subsingleton.elim _ c.point)
 
@@ -906,11 +908,11 @@ theorem exists_point_preserving_fiberLocalRingDimension_and_trdeg
   obtain ⟨c, c', pU, q, hsq, hft, hpoint, hcomm⟩ :=
     exists_etaleChartAtPoint_pair_of_isPullback B S hS sq hX hY' hY hf x₀
   set T := BigFppfOver.toScheme B S hS with hT
-  have _ : LocallyOfFiniteType (T.map c.h) := hft
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (T.map c.h) := hft
   set u' := c'.sourcePoint B S hS with hu'
   have hw : T.map c.h (T.map pU u') = T.map q (T.map c'.h u') := by
     have hh := congrArg (fun m : T.obj c'.U ⟶ T.obj c.V => m u') hsq.w
-    simpa only [Scheme.Hom.comp_apply] using hh
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using hh
   obtain ⟨w, hwU, hwV, hwdim, hwtr⟩ :=
     exists_pullback_point_preserving_fibre_dimension_and_trdeg hsq (T.map c'.h u')
       (T.map pU u') hw
@@ -993,15 +995,15 @@ theorem exists_point_preserving_fiberLocalRingDimension_and_trdeg
         ← ringKrullDim_stalk_fiberHomeo_symm (T.map c'.h) w (T.map c'.h u') hwV]
       exact hwdim.symm
     change HoldsOnEveryEtaleChartAtPoint B S hS
-        (@_root_.AlgebraicGeometry.HasFiberLocalRingDimension.{u} d) f
+        (@AlgebraicGeometry.HasFiberLocalRingDimension.{u} d) f
         (pointsMap B S hS X' g' x₀) ↔
       HoldsOnEveryEtaleChartAtPoint B S hS
-        (@_root_.AlgebraicGeometry.HasFiberLocalRingDimension.{u} d) f' _
+        (@AlgebraicGeometry.HasFiberLocalRingDimension.{u} d) f' _
     rw [holdsOnEveryEtaleChartAtPoint_iff_of_chart B S hS
-        (@_root_.AlgebraicGeometry.HasFiberLocalRingDimension.{u} d)
+        (@AlgebraicGeometry.HasFiberLocalRingDimension.{u} d)
         (fiberLocalRingDimension_isEtaleLocalOnSourceAndTarget d) f _ c,
       holdsOnEveryEtaleChartAtPoint_iff_of_chart B S hS
-        (@_root_.AlgebraicGeometry.HasFiberLocalRingDimension.{u} d)
+        (@AlgebraicGeometry.HasFiberLocalRingDimension.{u} d)
         (fiberLocalRingDimension_isEtaleLocalOnSourceAndTarget d) f' _ c'',
       hasFiberLocalRingDimension_ofSchemeHom_iff (T.map c.h) (c.sourcePoint B S hS) d,
       hasFiberLocalRingDimension_ofSchemeHom_iff (T.map c''.h) (c''.sourcePoint B S hS) d,
@@ -1106,9 +1108,9 @@ square of étale charts over a field-valued representative of that point: it is 
 local dimension of the fibre of the morphism of charts at the selected scheme point. -/
 private theorem exists_hasRelativeDimensionAt_le_iff_topologicalKrullDimAt_le (f : F ⟶ G)
     {U V : BigFppfOver B S hS} (a : yoneda.obj U ⟶ F) (b : yoneda.obj V ⟶ G) (α : U ⟶ V)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hcomm : yoneda.map α ≫ b = a ≫ f)
     (p : FieldValuedPoint B S hS (yoneda.obj U)) (n : ℕ) :
@@ -1176,7 +1178,7 @@ theorem isRetrocompact_setOf_exists_hasRelativeDimensionAt_le (hF : IsAlgebraicS
   obtain ⟨U, a, α, hcomm, haSurj, haEtale⟩ :=
     exists_surjective_etale_presentation_lift B S hS hF hG f V b hbSurj hbEtale
   let T := BigFppfOver.toScheme B S hS
-  have _ : LocallyOfFinitePresentation (T.map α) :=
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation (T.map α) :=
     hf U V a b α haEtale hbEtale hcomm.symm
   let h := schemePointsHomeomorph B S hS U
   let φ := pointsMap B S hS (yoneda.obj U) a
@@ -1436,10 +1438,10 @@ theorem isQuasiFiniteAt_of_dimensionAtPoint_eq_zero_of_subsingleton
     (hX : IsAlgebraicSpace B S hS F) (hY : IsAlgebraicSpace B S hS G) (f : F ⟶ G)
     (hf : IsLocallyOfFiniteType B S hS f) (T : BigFppfOver B S hS)
     [Subsingleton ((BigFppfOver.toScheme B S hS).obj T)] (g : yoneda.obj T ⟶ G)
-    (z : points B S hS (pullback f g))
-    (hz : dimensionAtPoint B S hS (pullback f g)
+    (z : points B S hS (Limits.pullback f g))
+    (hz : dimensionAtPoint B S hS (Limits.pullback f g)
       (isAlgebraicSpace_pullback B S hS f g hX (isAlgebraicSpace_yoneda B S hS T) hY) z = 0) :
-    IsQuasiFiniteAt B S hS f (pointsMap B S hS (pullback f g) (pullback.fst f g) z) := by
+    IsQuasiFiniteAt B S hS f (pointsMap B S hS (Limits.pullback f g) (pullback.fst f g) z) := by
   have hTalg := isAlgebraicSpace_yoneda B S hS T
   have hFib := isAlgebraicSpace_pullback B S hS f g hX hTalg hY
   have hrel : HasRelativeDimensionAt 0 B S hS (pullback.snd f g) z :=
@@ -1468,15 +1470,15 @@ quasi-finite. -/
 theorem isQuasiFiniteAt_of_dimensionAtPoint_fiber_eq_zero (hX : IsAlgebraicSpace B S hS F)
     (hY : IsAlgebraicSpace B S hS G) (f : F ⟶ G) (hf : IsLocallyOfFiniteType B S hS f)
     (p : FieldValuedPoint B S hS G)
-    (z : points B S hS (pullback f (yonedaEquiv.symm p.value)))
-    (hz : dimensionAtPoint B S hS (pullback f (yonedaEquiv.symm p.value))
+    (z : points B S hS (Limits.pullback f (yonedaEquiv.symm p.value)))
+    (hz : dimensionAtPoint B S hS (Limits.pullback f (yonedaEquiv.symm p.value))
       (isAlgebraicSpace_pullback B S hS f (yonedaEquiv.symm p.value) hX
         (isAlgebraicSpace_yoneda B S hS (p.siteObject B S hS G)) hY) z = 0) :
     IsQuasiFiniteAt B S hS f
-      (pointsMap B S hS (pullback f (yonedaEquiv.symm p.value))
+      (pointsMap B S hS (Limits.pullback f (yonedaEquiv.symm p.value))
         (pullback.fst f (yonedaEquiv.symm p.value)) z) :=
   have _ : Subsingleton ((BigFppfOver.toScheme B S hS).obj (p.siteObject B S hS G)) :=
-    inferInstanceAs (Subsingleton (Spec (.of p.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (.of p.carrier)))
   isQuasiFiniteAt_of_dimensionAtPoint_eq_zero_of_subsingleton B S hS hX hY f hf
     (p.siteObject B S hS G) (yonedaEquiv.symm p.value) z hz
 
@@ -1488,3 +1490,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

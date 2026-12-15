@@ -92,7 +92,7 @@ bare morphism and specialised by application, the same step is immediate.
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry Stacks.RingedSpace
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.MorphismsIntoProj
 open Stacks.AlgebraicGeometry.RelativeProj

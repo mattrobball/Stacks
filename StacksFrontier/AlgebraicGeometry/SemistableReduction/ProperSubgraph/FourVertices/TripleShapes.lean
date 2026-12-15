@@ -20,9 +20,11 @@ of a numerical type with more than four components.
 
 @[expose] public section
 
-open Matrix
+namespace Stacks
+open _root_.Matrix
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Four-vertex chains -/
 
@@ -323,7 +325,7 @@ theorem no_affine_four_chain (T : NumericalType)
     change (T.intersection i j : ℚ) = 0 at hh
     exact_mod_cast hh
   have hscalar :=
-    (dotProduct_mulVec_eq_zero_iff_of_positive_kernel hsymm hAoff hmpos hAm
+    (Stacks.Matrix.dotProduct_mulVec_eq_zero_iff_of_positive_kernel hsymm hAoff hmpos hAm
       hconnected).mp hq
   rcases hscalar with ⟨q, hx⟩
   have hnotSurj : ¬ Function.Surjective v := by
@@ -360,3 +362,4 @@ theorem no_affine_four_chain (T : NumericalType)
   exact hc0 hc0zero
 
 end AlgebraicGeometry.NumericalType
+end Stacks

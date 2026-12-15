@@ -23,15 +23,17 @@ of sheaves of modules `f_! : Mod(𝒪_X) ⥤ Mod(𝒪_Y)`, the functor
 * [Stacks Project, Tag 0798](https://stacks.math.columbia.edu/tag/0798)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsEtale B S hS f.hom)
 
 /-- Forgetting the module structure on the small étale site of an algebraic space reflects
@@ -73,3 +75,4 @@ theorem etaleModuleLowerShriek_exact :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

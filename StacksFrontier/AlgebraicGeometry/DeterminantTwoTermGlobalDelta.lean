@@ -70,16 +70,18 @@ by `AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback`, which is
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TwoTermDeterminant Opposite
+open _root_.CategoryTheory TwoTermDeterminant Opposite
 open Stacks.SheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Reading a glued morphism on a chart -/
 
@@ -92,9 +94,9 @@ the reading on that chart followed by the pushforward of the member of the famil
 theorem chartSec_glueHom (D D' : ChartComparison X)
     (α : ∀ V : X.affineOpens, D.mod V ⟶ D'.mod V) (hα : IsCompatible α) (V : X.affineOpens)
     {O : X.Opens} (hO : O ≤ (V.val : X.Opens)) (x : ToType (D.glued.val.obj (op O))) :
-    D'.chartSec V O (Scheme.Modules.Hom.app (D.glueHom D' α hα) O x) =
+    D'.chartSec V O (AlgebraicGeometry.Scheme.Modules.Hom.app (D.glueHom D' α hα) O x) =
       pushSec V (α V) O (D.chartSec V O x) := by
-  have e1 : Scheme.Modules.Hom.app (D.glueHom D' α hα) O x =
+  have e1 : AlgebraicGeometry.Scheme.Modules.Hom.app (D.glueHom D' α hα) O x =
       localAppFun (D.localHom D' α V) O hO x :=
     (localAppFun_restrictFunctor_map (W := (V.val : X.Opens)) (D.glueHom D' α hα) hO x).symm.trans
       (congrArg (fun φ => localAppFun φ O hO x) (D.restrictFunctor_map_glueHom D' α hα V))
@@ -107,7 +109,7 @@ theorem chartSec_glueIso (D D' : ChartComparison X)
     (α : ∀ V : X.affineOpens, D.mod V ≅ D'.mod V) (hα : IsCompatible (fun V => (α V).hom))
     (V : X.affineOpens) {O : X.Opens} (hO : O ≤ (V.val : X.Opens))
     (x : ToType (D.glued.val.obj (op O))) :
-    D'.chartSec V O (Scheme.Modules.Hom.app (D.glueIso D' α hα).hom O x) =
+    D'.chartSec V O (AlgebraicGeometry.Scheme.Modules.Hom.app (D.glueIso D' α hα).hom O x) =
       pushSec V (α V).hom O (D.chartSec V O x) :=
   D.chartSec_glueHom D' (fun V => (α V).hom) hα V hO x
 
@@ -125,11 +127,11 @@ The calculus that does not mention a chart is in
 /-- The sections map of the pushforward along the chart of an affine open of a morphism there is
 the component of that morphism at the preimage open. -/
 private theorem pushSec_eq_app (V : X.affineOpens)
-    {M N : ((V.val : X.Opens) : Scheme.{u}).Modules} (φ : M ⟶ N) (O : X.Opens)
-    (s : ToType (((Scheme.Modules.pushforward (AffineOpensGlue.chart X V)).obj M).val.obj
+    {M N : ((V.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Modules} (φ : M ⟶ N) (O : X.Opens)
+    (s : ToType (((AlgebraicGeometry.Scheme.Modules.pushforward (AffineOpensGlue.chart X V)).obj M).val.obj
       (op O))) :
     AffineOpensGlue.pushSec V φ O s =
-      Scheme.Modules.Hom.app φ ((V.val : X.Opens).ι ⁻¹ᵁ O) s := rfl
+      AlgebraicGeometry.Scheme.Modules.Hom.app φ ((V.val : X.Opens).ι ⁻¹ᵁ O) s := rfl
 
 /-! ### The insides of the chart-level data, named -/
 
@@ -139,7 +141,7 @@ This is the definition of `AlgebraicGeometry.DeterminantTwoTerm.chartDetIso`, re
 equality of *isomorphisms*. -/
 private theorem chartDetIso_eq {L K : PerfectTwoTermAmplitude X} (a : L.obj ≅ K.obj)
     (V : X.affineOpens) :
-    chartDetIso a V = (Scheme.Modules.pullback V.property.isoSpec.hom).mapIso
+    chartDetIso a V = (AlgebraicGeometry.Scheme.Modules.pullback V.property.isoSpec.hom).mapIso
       (chartDetSpecOfEquiv V (detLinearEquivOfIso (chartComplexIso a V))) :=
   rfl
 
@@ -150,9 +152,9 @@ the spectrum, restricted to the image of the top open and read through
 private theorem chartDeltaTop_eq_app {L : PerfectTwoTermAmplitude X} (hL : IsRankZeroOn L)
     (V : X.affineOpens) :
     chartDeltaTop hL V =
-      Scheme.Modules.Hom.app (chartDetSpecRestrictIso L V).hom ⊤
+      AlgebraicGeometry.Scheme.Modules.Hom.app (chartDetSpecRestrictIso L V).hom ⊤
         (globalRes (chartDetSpec L V)
-          (V.property.isoSpec.hom ''ᵁ (⊤ : ((V.val : X.Opens) : Scheme.{u}).Opens))
+          (V.property.isoSpec.hom ''ᵁ (⊤ : ((V.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Opens))
           (chartDelta hL V)) :=
   rfl
 
@@ -162,10 +164,10 @@ private theorem chartDeltaTop_eq_app {L : PerfectTwoTermAmplitude X} (hL : IsRan
 private theorem chartDeltaTop_eq_isoPullback_app {L : PerfectTwoTermAmplitude X}
     (hL : IsRankZeroOn L) (V : X.affineOpens) :
     chartDeltaTop hL V =
-      Scheme.Modules.Hom.app ((Scheme.Modules.restrictFunctorIsoPullback V.property.isoSpec.hom).app
+      AlgebraicGeometry.Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.property.isoSpec.hom).app
           (chartDetSpec L V)).hom ⊤
         (globalRes (chartDetSpec L V)
-          (V.property.isoSpec.hom ''ᵁ (⊤ : ((V.val : X.Opens) : Scheme.{u}).Opens))
+          (V.property.isoSpec.hom ''ᵁ (⊤ : ((V.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Opens))
           (chartDelta hL V)) :=
   rfl
 
@@ -182,11 +184,11 @@ private theorem chartDeltaSection_eq_globalRes {L : PerfectTwoTermAmplitude X}
 
 /-- The image of an isomorphism under a restriction functor commutes with the restriction of a
 global section to the image of the top open. -/
-private theorem restrictFunctor_mapIso_app_globalRes {Y Z : Scheme.{u}} (f : Y ⟶ Z)
-    [IsOpenImmersion f] {M N : Z.Modules} (i : M ≅ N) (s : ToType (M.val.obj (op ⊤))) :
-    Scheme.Modules.Hom.app ((Scheme.Modules.restrictFunctor f).mapIso i).hom ⊤
+private theorem restrictFunctor_mapIso_app_globalRes {Y Z : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ Z)
+    [AlgebraicGeometry.IsOpenImmersion f] {M N : Z.Modules} (i : M ≅ N) (s : ToType (M.val.obj (op ⊤))) :
+    AlgebraicGeometry.Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).mapIso i).hom ⊤
         (globalRes M (f ''ᵁ ⊤) s) =
-      globalRes N (f ''ᵁ ⊤) (Scheme.Modules.Hom.app i.hom ⊤ s) :=
+      globalRes N (f ''ᵁ ⊤) (AlgebraicGeometry.Scheme.Modules.Hom.app i.hom ⊤ s) :=
   (restrictFunctor_mapIso_apply f i ⊤ _).trans (app_globalRes _ _ s)
 
 /-- **The determinant of an isomorphism carries the canonical global section of the determinant on
@@ -196,26 +198,26 @@ isomorphism `AlgebraicGeometry.DeterminantTwoTerm.chartDetIso` of the determinan
 `AlgebraicGeometry.DeterminantTwoTerm.chartDeltaTop` to `chartDeltaTop`. -/
 theorem chartDetIso_chartDeltaTop {L K : PerfectTwoTermAmplitude X} (a : L.obj ≅ K.obj)
     (hL : IsRankZeroOn L) (hK : IsRankZeroOn K) (V : X.affineOpens) :
-    Scheme.Modules.Hom.app (chartDetIso a V).hom ⊤ (chartDeltaTop hL V) = chartDeltaTop hK V := by
-  have hspec : Scheme.Modules.Hom.app
-      ((Scheme.Modules.restrictFunctor V.property.isoSpec.hom).mapIso
+    AlgebraicGeometry.Scheme.Modules.Hom.app (chartDetIso a V).hom ⊤ (chartDeltaTop hL V) = chartDeltaTop hK V := by
+  have hspec : AlgebraicGeometry.Scheme.Modules.Hom.app
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.property.isoSpec.hom).mapIso
         (chartDetSpecOfEquiv V (detLinearEquivOfIso (chartComplexIso a V)))).hom ⊤
       (globalRes (chartDetSpec L V)
-        (V.property.isoSpec.hom ''ᵁ (⊤ : ((V.val : X.Opens) : Scheme.{u}).Opens))
+        (V.property.isoSpec.hom ''ᵁ (⊤ : ((V.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Opens))
             (chartDelta hL V)) =
       globalRes (chartDetSpec K V)
         (V.property.isoSpec.hom ''ᵁ
-            (⊤ : ((V.val : X.Opens) : Scheme.{u}).Opens)) (chartDelta hK V) :=
+            (⊤ : ((V.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Opens)) (chartDelta hK V) :=
     (restrictFunctor_mapIso_app_globalRes V.property.isoSpec.hom _ _).trans
       (congrArg (globalRes (chartDetSpec K V)
-          (V.property.isoSpec.hom ''ᵁ (⊤ : ((V.val : X.Opens) : Scheme.{u}).Opens)))
+          (V.property.isoSpec.hom ''ᵁ (⊤ : ((V.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Opens)))
         (chartDetSpecIso_chartDelta a hL hK V))
   rw [chartDetIso_eq a V, chartDeltaTop_eq_isoPullback_app hL V,
     chartDeltaTop_eq_isoPullback_app hK V]
-  exact (app_mapIso_naturality (Scheme.Modules.restrictFunctorIsoPullback V.property.isoSpec.hom)
+  exact (app_mapIso_naturality (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.property.isoSpec.hom)
     (chartDetSpecOfEquiv V (detLinearEquivOfIso (chartComplexIso a V))) ⊤ _).trans
-    (congrArg (fun z => Scheme.Modules.Hom.app
-      ((Scheme.Modules.restrictFunctorIsoPullback V.property.isoSpec.hom).app
+    (congrArg (fun z => AlgebraicGeometry.Scheme.Modules.Hom.app
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.property.isoSpec.hom).app
         (chartDetSpec K V)).hom ⊤ z) hspec)
 
 /-- **The determinant of an isomorphism carries the canonical chart section to the canonical chart
@@ -227,7 +229,7 @@ private theorem pushSec_chartDetIso_chartDeltaSection {L K : PerfectTwoTermAmpli
       chartDeltaSection hK V := by
   refine Eq.trans (pushSec_eq_app V (chartDetIso a V).hom (V.val : X.Opens)
     (chartDeltaSection hL V)) ?_
-  refine Eq.trans (congrArg (fun z => Scheme.Modules.Hom.app (chartDetIso a V).hom
+  refine Eq.trans (congrArg (fun z => AlgebraicGeometry.Scheme.Modules.Hom.app (chartDetIso a V).hom
       ((V.val : X.Opens).ι ⁻¹ᵁ (V.val : X.Opens)) z) (chartDeltaSection_eq_globalRes hL V)) ?_
   refine Eq.trans (app_globalRes (chartDetIso a V).hom
     ((V.val : X.Opens).ι ⁻¹ᵁ (V.val : X.Opens)) (chartDeltaTop hL V)) ?_
@@ -245,7 +247,7 @@ private theorem chartSec_glueHom_globalRes (D D' : AffineOpensGlue.ChartComparis
     (t : ToType (D.glued.val.obj (op (⊤ : X.Opens)))) :
     D'.chartSec V (V.val : X.Opens)
         (globalRes D'.glued (V.val : X.Opens)
-          (Scheme.Modules.Hom.app (D.glueHom D' α hα) ⊤ t)) =
+          (AlgebraicGeometry.Scheme.Modules.Hom.app (D.glueHom D' α hα) ⊤ t)) =
       AffineOpensGlue.pushSec V (α V) (V.val : X.Opens)
         (D.chartSec V (V.val : X.Opens) (globalRes D.glued (V.val : X.Opens) t)) := by
   refine Eq.trans (congrArg (fun z => D'.chartSec V (V.val : X.Opens) z)
@@ -260,7 +262,7 @@ private theorem chartSec_glueIso_globalRes (D D' : AffineOpensGlue.ChartComparis
     (V : X.affineOpens) (t : ToType (D.glued.val.obj (op (⊤ : X.Opens)))) :
     D'.chartSec V (V.val : X.Opens)
         (globalRes D'.glued (V.val : X.Opens)
-          (Scheme.Modules.Hom.app (D.glueIso D' α hα).hom ⊤ t)) =
+          (AlgebraicGeometry.Scheme.Modules.Hom.app (D.glueIso D' α hα).hom ⊤ t)) =
       AffineOpensGlue.pushSec V (α V).hom (V.val : X.Opens)
         (D.chartSec V (V.val : X.Opens) (globalRes D.glued (V.val : X.Opens) t)) :=
   chartSec_glueHom_globalRes D D' (fun V => (α V).hom) hα V t
@@ -282,7 +284,7 @@ theorem chartSec_globalDetIso {L K : PerfectTwoTermAmplitude X} (b : L.obj ≅ K
     (V : X.affineOpens) (t : ToType ((chartComparison L).glued.val.obj (op (⊤ : X.Opens)))) :
     (chartComparison K).chartSec V (V.val : X.Opens)
         ((chartComparison K).glued.val.map (homOfLE le_top).op
-          (Scheme.Modules.Hom.app (globalDetIso b).hom ⊤ t)) =
+          (AlgebraicGeometry.Scheme.Modules.Hom.app (globalDetIso b).hom ⊤ t)) =
       AffineOpensGlue.pushSec V (chartDetIso b V).hom (V.val : X.Opens)
         ((chartComparison L).chartSec V (V.val : X.Opens)
           ((chartComparison L).glued.val.map (homOfLE le_top).op t)) := by
@@ -306,7 +308,7 @@ private theorem chartSec_determinantFunctor_map {L K : PerfectTwoTermAmplitude X
     (hK : IsRankZeroOn K) (V : X.affineOpens) :
     (chartComparison K).chartSec V (V.val : X.Opens)
         ((chartComparison K).glued.val.map (homOfLE le_top).op
-          (Scheme.Modules.Hom.app
+          (AlgebraicGeometry.Scheme.Modules.Hom.app
             ((IsInvertibleProperty X).ι.map ((determinantFunctor X).map a).iso.hom) ⊤
             (determinantSection hL))) =
       chartDeltaSection hK V := by
@@ -327,7 +329,7 @@ isomorphisms, on an arbitrary scheme"]
 theorem determinantFunctor_map_determinantSection {L K : PerfectTwoTermAmplitude X}
     (a : (⟨L⟩ : Core (PerfectTwoTermAmplitude X)) ⟶ ⟨K⟩)
     (hL : IsRankZeroOn L) (hK : IsRankZeroOn K) :
-    Scheme.Modules.Hom.app
+    AlgebraicGeometry.Scheme.Modules.Hom.app
         ((IsInvertibleProperty X).ι.map ((determinantFunctor X).map a).iso.hom) ⊤
         (determinantSection hL) = determinantSection hK :=
   (chartComparison K).section_ext fun V =>
@@ -352,19 +354,19 @@ def chartDetRestrictPresentationIso (L : PerfectTwoTermAmplitude X) (V : X.affin
     letI := P.finite 0
     letI := P.projective 0
     chartDet L V ≅
-      Scheme.Modules.restrict (tilde (ModuleCat.of Γ(X, (V.val : X.Opens))
+      AlgebraicGeometry.Scheme.Modules.restrict (AlgebraicGeometry.tilde (ModuleCat.of Γ(X, (V.val : X.Opens))
         (TwoTermComplex.determinantLine (P.complex.d (-1) 0).hom))) V.property.isoSpec.hom :=
   let := P.finite (-1)
   let := P.projective (-1)
   let := P.finite 0
   let := P.projective 0
   (chartDetSpecRestrictIso L V).symm ≪≫
-    (Scheme.Modules.restrictFunctor
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor
         V.property.isoSpec.hom).mapIso (chartDetSpecPresentationIso L V P)
 
 /-- The image of an isomorphism under a functor, conjugated by a natural isomorphism to another
 functor, is its image under that other functor. -/
-private theorem mapIso_eq_conj {Y Z : Scheme.{u}} {F G : Z.Modules ⥤ Y.Modules} (ν : F ≅ G)
+private theorem mapIso_eq_conj {Y Z : AlgebraicGeometry.Scheme.{u}} {F G : Z.Modules ⥤ Y.Modules} (ν : F ≅ G)
     {M N : Z.Modules} (χ : M ≅ N) :
     G.mapIso χ = ((ν.app M).symm ≪≫ F.mapIso χ) ≪≫ ν.app N :=
   Iso.ext (by
@@ -385,14 +387,14 @@ theorem chartDetPresentationIso_eq (L : PerfectTwoTermAmplitude X) (V : X.affine
     letI := P.projective 0
     chartDetPresentationIso L V P =
       chartDetRestrictPresentationIso L V P ≪≫
-        (Scheme.Modules.restrictFunctorIsoPullback V.property.isoSpec.hom).app
-          (tilde (ModuleCat.of Γ(X, (V.val : X.Opens))
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.property.isoSpec.hom).app
+          (AlgebraicGeometry.tilde (ModuleCat.of Γ(X, (V.val : X.Opens))
             (TwoTermComplex.determinantLine (P.complex.d (-1) 0).hom))) := by
   let := P.finite (-1)
   let := P.projective (-1)
   let := P.finite 0
   let := P.projective 0
-  exact mapIso_eq_conj (Scheme.Modules.restrictFunctorIsoPullback V.property.isoSpec.hom)
+  exact mapIso_eq_conj (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.property.isoSpec.hom)
     (chartDetSpecPresentationIso L V P)
 
 /-- **The canonical global section of the determinant on an affine open is the canonical element of
@@ -407,47 +409,47 @@ private theorem chartDetRestrictPresentationIso_chartDeltaTop {L : PerfectTwoTer
     letI := P.projective (-1)
     letI := P.finite 0
     letI := P.projective 0
-    Scheme.Modules.Hom.app (chartDetRestrictPresentationIso L V P).hom ⊤
+    AlgebraicGeometry.Scheme.Modules.Hom.app (chartDetRestrictPresentationIso L V P).hom ⊤
         (chartDeltaTop hL V) =
-      globalRes (tilde (ModuleCat.of Γ(X, (V.val : X.Opens))
+      globalRes (AlgebraicGeometry.tilde (ModuleCat.of Γ(X, (V.val : X.Opens))
           (TwoTermComplex.determinantLine (P.complex.d (-1) 0).hom)))
-        (V.property.isoSpec.hom ''ᵁ (⊤ : ((V.val : X.Opens) : Scheme.{u}).Opens))
-        ((tilde.toOpen (ModuleCat.of Γ(X, (V.val : X.Opens))
+        (V.property.isoSpec.hom ''ᵁ (⊤ : ((V.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Opens))
+        ((AlgebraicGeometry.tilde.toOpen (ModuleCat.of Γ(X, (V.val : X.Opens))
           (TwoTermComplex.determinantLine (P.complex.d (-1) 0).hom)) ⊤).hom
           (TwoTermComplex.delta (P.complex.d (-1) 0).hom hP)) := by
   let := P.finite (-1)
   let := P.projective (-1)
   let := P.finite 0
   let := P.projective 0
-  have hsymm : Scheme.Modules.Hom.app (chartDetSpecRestrictIso L V).symm.hom ⊤
+  have hsymm : AlgebraicGeometry.Scheme.Modules.Hom.app (chartDetSpecRestrictIso L V).symm.hom ⊤
       (chartDeltaTop hL V) =
       globalRes (chartDetSpec L V)
         (V.property.isoSpec.hom ''ᵁ
-            (⊤ : ((V.val : X.Opens) : Scheme.{u}).Opens)) (chartDelta hL V) :=
+            (⊤ : ((V.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Opens)) (chartDelta hL V) :=
     symm_hom_app_apply_eq (chartDetSpecRestrictIso L V) ⊤ _ _
       (chartDeltaTop_eq_app hL V).symm
-  have hpres : Scheme.Modules.Hom.app
-      ((Scheme.Modules.restrictFunctor V.property.isoSpec.hom).mapIso
+  have hpres : AlgebraicGeometry.Scheme.Modules.Hom.app
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.property.isoSpec.hom).mapIso
         (chartDetSpecPresentationIso L V P)).hom ⊤
       (globalRes (chartDetSpec L V)
-        (V.property.isoSpec.hom ''ᵁ (⊤ : ((V.val : X.Opens) : Scheme.{u}).Opens))
+        (V.property.isoSpec.hom ''ᵁ (⊤ : ((V.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Opens))
             (chartDelta hL V)) =
-      globalRes (tilde (ModuleCat.of Γ(X, (V.val : X.Opens))
+      globalRes (AlgebraicGeometry.tilde (ModuleCat.of Γ(X, (V.val : X.Opens))
           (TwoTermComplex.determinantLine (P.complex.d (-1) 0).hom)))
-        (V.property.isoSpec.hom ''ᵁ (⊤ : ((V.val : X.Opens) : Scheme.{u}).Opens))
-        ((tilde.toOpen (ModuleCat.of Γ(X, (V.val : X.Opens))
+        (V.property.isoSpec.hom ''ᵁ (⊤ : ((V.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Opens))
+        ((AlgebraicGeometry.tilde.toOpen (ModuleCat.of Γ(X, (V.val : X.Opens))
           (TwoTermComplex.determinantLine (P.complex.d (-1) 0).hom)) ⊤).hom
           (TwoTermComplex.delta (P.complex.d (-1) 0).hom hP)) :=
     (restrictFunctor_mapIso_app_globalRes V.property.isoSpec.hom _ _).trans
-      (congrArg (globalRes (tilde (ModuleCat.of Γ(X, (V.val : X.Opens))
+      (congrArg (globalRes (AlgebraicGeometry.tilde (ModuleCat.of Γ(X, (V.val : X.Opens))
             (TwoTermComplex.determinantLine (P.complex.d (-1) 0).hom)))
-          (V.property.isoSpec.hom ''ᵁ (⊤ : ((V.val : X.Opens) : Scheme.{u}).Opens)))
+          (V.property.isoSpec.hom ''ᵁ (⊤ : ((V.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Opens)))
         (chartDetSpecPresentationIso_chartDelta hL V P hP))
   refine Eq.trans (twoIsoHom_app (chartDetSpecRestrictIso L V).symm
-    ((Scheme.Modules.restrictFunctor V.property.isoSpec.hom).mapIso
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.property.isoSpec.hom).mapIso
       (chartDetSpecPresentationIso L V P)) ⊤ (chartDeltaTop hL V)) ?_
-  exact (congrArg (fun z => Scheme.Modules.Hom.app
-    ((Scheme.Modules.restrictFunctor V.property.isoSpec.hom).mapIso
+  exact (congrArg (fun z => AlgebraicGeometry.Scheme.Modules.Hom.app
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.property.isoSpec.hom).mapIso
       (chartDetSpecPresentationIso L V P)).hom ⊤ z) hsymm).trans hpres
 
 /-- Let `X` be a scheme, `L` a rank-zero perfect object of `D(𝒪_X)` of Tor-amplitude in `[-1, 0]`,
@@ -471,15 +473,15 @@ theorem determinantChartPresentationIso_determinantSection {L : PerfectTwoTermAm
     letI := P.projective (-1)
     letI := P.finite 0
     letI := P.projective 0
-    Scheme.Modules.Hom.app (chartDetRestrictPresentationIso L V P).hom
+    AlgebraicGeometry.Scheme.Modules.Hom.app (chartDetRestrictPresentationIso L V P).hom
         ((V.val : X.Opens).ι ⁻¹ᵁ (V.val : X.Opens))
         ((chartComparison L).chartSec V (V.val : X.Opens)
           ((chartComparison L).glued.val.map (homOfLE le_top).op (determinantSection hL))) =
-      (tilde (ModuleCat.of Γ(X, (V.val : X.Opens))
+      (AlgebraicGeometry.tilde (ModuleCat.of Γ(X, (V.val : X.Opens))
           (TwoTermComplex.determinantLine (P.complex.d (-1) 0).hom))).val.map
         (homOfLE (le_top :
           V.property.isoSpec.hom ''ᵁ ((V.val : X.Opens).ι ⁻¹ᵁ (V.val : X.Opens)) ≤ ⊤)).op
-        ((tilde.toOpen (ModuleCat.of Γ(X, (V.val : X.Opens))
+        ((AlgebraicGeometry.tilde.toOpen (ModuleCat.of Γ(X, (V.val : X.Opens))
           (TwoTermComplex.determinantLine (P.complex.d (-1) 0).hom)) ⊤).hom
           (TwoTermComplex.delta (P.complex.d (-1) 0).hom hP)) := by
   let := P.finite (-1)
@@ -487,18 +489,18 @@ theorem determinantChartPresentationIso_determinantSection {L : PerfectTwoTermAm
   let := P.finite 0
   let := P.projective 0
   have hI : V.property.isoSpec.hom ''ᵁ ((V.val : X.Opens).ι ⁻¹ᵁ (V.val : X.Opens)) ≤
-      V.property.isoSpec.hom ''ᵁ (⊤ : ((V.val : X.Opens) : Scheme.{u}).Opens) :=
+      V.property.isoSpec.hom ''ᵁ (⊤ : ((V.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Opens) :=
     V.property.isoSpec.hom.image_mono le_top
-  refine Eq.trans (congrArg (fun z => Scheme.Modules.Hom.app
+  refine Eq.trans (congrArg (fun z => AlgebraicGeometry.Scheme.Modules.Hom.app
       (chartDetRestrictPresentationIso L V P).hom ((V.val : X.Opens).ι ⁻¹ᵁ (V.val : X.Opens)) z)
     (determinantSection_chartSec hL V)) ?_
-  refine Eq.trans (congrArg (fun z => Scheme.Modules.Hom.app
+  refine Eq.trans (congrArg (fun z => AlgebraicGeometry.Scheme.Modules.Hom.app
       (chartDetRestrictPresentationIso L V P).hom ((V.val : X.Opens).ι ⁻¹ᵁ (V.val : X.Opens)) z)
     (chartDeltaSection_eq_globalRes hL V)) ?_
   refine Eq.trans (app_globalRes (chartDetRestrictPresentationIso L V P).hom
     ((V.val : X.Opens).ι ⁻¹ᵁ (V.val : X.Opens)) (chartDeltaTop hL V)) ?_
   refine Eq.trans (congrArg (fun z => globalRes
-      (Scheme.Modules.restrict (tilde (ModuleCat.of Γ(X, (V.val : X.Opens))
+      (AlgebraicGeometry.Scheme.Modules.restrict (AlgebraicGeometry.tilde (ModuleCat.of Γ(X, (V.val : X.Opens))
         (TwoTermComplex.determinantLine (P.complex.d (-1) 0).hom))) V.property.isoSpec.hom)
       ((V.val : X.Opens).ι ⁻¹ᵁ (V.val : X.Opens)) z)
     (chartDetRestrictPresentationIso_chartDeltaTop hL V P hP)) ?_
@@ -511,3 +513,4 @@ end DeterminantTwoTerm
 end AlgebraicGeometry
 
 end
+end Stacks

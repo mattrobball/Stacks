@@ -53,15 +53,17 @@ local ring is ind-étale over it.
 * [Stacks Project, Tag 02LK](https://stacks.math.columbia.edu/tag/02LK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
   (ybar : GeometricPoint B S hS Y)
 
@@ -73,17 +75,17 @@ attribute [local instance] pointTopology
 ind-étale, hence flat, map from the local ring of `V` to its strict henselization, followed by
 the flat morphism from the spectrum of that local ring. -/
 theorem flat_strictHenselizationSchemeToChart :
-    Flat (strictHenselizationSchemeToChart hY ybar) := by
-  have hflat : Flat (Spec.map (CommRingCat.ofHom (structureSheafStalkFromLocalRing
+    AlgebraicGeometry.Flat (strictHenselizationSchemeToChart hY ybar) := by
+  have hflat : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (structureSheafStalkFromLocalRing
       (strictHenselizationSite hY ybar) (strictHenselizationChart hY ybar)
       (contains_strictHenselizationSite hY ybar) (strictHenselizationChartPoint hY ybar)))) := by
-    rw [Flat.SpecMap_iff, CommRingCat.hom_ofHom, ← algebraMap_etaleLocalRing,
+    rw [AlgebraicGeometry.Flat.SpecMap_iff, CommRingCat.hom_ofHom, ← algebraMap_etaleLocalRing,
       RingHom.flat_algebraMap_iff]
     exact StacksDraft.flat_of_indEtale (indEtale_etaleLocalRing _ _ _ _)
   have := flat_fromSpecStalk (strictHenselizationChart hY ybar)
     ((strictHenselizationChartPoint hY ybar).hom
       (IsLocalRing.closedPoint (strictHenselizationChartPoint hY ybar).residueField))
-  change Flat (Spec.map _ ≫ _)
+  change AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map _ ≫ _)
   infer_instance
 
 /-- **`Y^{sh} ⟶ Y` is flat at the closed point.** The pointed chart `(Y^{sh} ⟶ V)` over the
@@ -109,7 +111,7 @@ theorem isFlatAt_strictHenselizationToSpace :
       maps_to := by rwa [pointsMap_id] }
   refine (holdsOnEveryEtaleChartAtPoint_iff_of_chart B S hS (@MorphismOfGerms.IsFlat.{u})
     MorphismOfGerms.isEtaleLocalOnSourceAndTarget_isFlat _ _ c).mpr ?_
-  have : Flat ((BigFppfOver.toScheme B S hS).map c.h) :=
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map c.h) :=
     flat_strictHenselizationSchemeToChart hY ybar
   exact MorphismOfGerms.isFlat_ofSchemeHom _ _
 
@@ -177,8 +179,8 @@ private theorem exists_isImpurity_universallyClosed_of_isLocallyQuasiFinite
   have hsch := (isLocallyQuasiFinite_yoneda_map_iff B S hS k).mp (hk ▸ hlqf)
   let a : (BigFppfOver.toScheme B S hS).obj E.T ⟶ strictHenselizationScheme P.hY ybar :=
     (BigFppfOver.toScheme B S hS).map k
-  have : LocallyOfFiniteType a := hsch.1
-  have : LocallyQuasiFinite a := hsch.2
+  have : AlgebraicGeometry.LocallyOfFiniteType a := hsch.1
+  have : AlgebraicGeometry.LocallyQuasiFinite a := hsch.2
   have hy₀pt : pointsToScheme B S hS T₀ y₀ =
       (IsLocalRing.closedPoint _ : strictHenselizationScheme P.hY ybar) :=
     pointsToScheme_presheafPoint B S hS _ _ _
@@ -190,7 +192,7 @@ private theorem exists_isImpurity_universallyClosed_of_isLocallyQuasiFinite
   have hx : a x = IsLocalRing.closedPoint _ :=
     (hapt _).symm.trans ((congrArg (pointsToScheme B S hS T₀) E.mapsToChosenPoint).trans hy₀pt)
   obtain ⟨U, hxU, hfin, huniqU⟩ := exists_isFinite_forall_eq_of_locallyQuasiFinite a x hx
-  have hU : B.Contains (U : Scheme.{u}) :=
+  have hU : B.Contains (U : AlgebraicGeometry.Scheme.{u}) :=
     Scheme.size_lt_of_isOpenImmersion U.ι E.T.left.property
   set T₃ : BigFppfOver B S hS := BigFppfOver.mk B S hS hU (U.ι ≫ B.inclusion.map E.T.hom)
   set j : T₃ ⟶ E.T := siteHomMk B S hS U.ι rfl
@@ -257,3 +259,4 @@ theorem hasImpurityOverStrictHenselization_of_hasImpurityQuasiFiniteAtPoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

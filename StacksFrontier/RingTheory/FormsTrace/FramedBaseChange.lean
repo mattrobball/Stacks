@@ -40,7 +40,7 @@ families on the two chart rings with property (1) of Stacks, Lemma 0FLB.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry AlgebraicGeometry.FiniteFreeAlgebra
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.FiniteFreeAlgebra
 open scoped TensorProduct nonZeroDivisors
 
 universe u
@@ -70,7 +70,7 @@ theorem baseChangeBasis_zero : f.baseChangeBasis A' B' 0 = 1 := by
 /-- The table of the induced basis is the base change of the table of the basis. -/
 theorem ofBasis_baseChangeBasis :
     ofBasis (f.baseChangeBasis A' B') (f.baseChangeBasis_zero A' B') =
-      FiniteFreeAlgebra.map (algebraMap A A') (ofBasis f.basis f.basis_zero) := by
+      map (algebraMap A A') (ofBasis f.basis f.basis_zero) := by
   refine (ofBasis_map (algebraMap A A') (algebraMap B B') (fun r => ?_) f.basis f.basis_zero
     (f.baseChangeBasis A' B') (f.baseChangeBasis_zero A' B') fun i => ?_).symm
   · rw [← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply]
@@ -141,7 +141,7 @@ theorem eval_chartRename (x : f.Chart) :
 /-- The base change along the renaming of the table of the chart is the table of the induced
 chart. -/
 theorem map_table_chartRename :
-    FiniteFreeAlgebra.map (f.chartRename A' B') (tableOfHom (universalChartClassify A f.g)) =
+    map (f.chartRename A' B') (tableOfHom (universalChartClassify A f.g)) =
       tableOfHom (universalChartClassify A' (f.baseChange A' B').g) := by
   rw [map_tableOfHom, chartRename_comp_classify]
 
@@ -203,7 +203,7 @@ theorem framedTrace_baseChange
       rw [carrierRename_apply, Carrier.algebraMap_coord, Carrier.algebraMap_coord]
       split_ifs <;> simp
   have : Algebra.IsPushout f.Chart f.ChartAlgebra f'.Chart f'.ChartAlgebra := by
-    refine isPushout_of_bases_one (Carrier.basis _) (Carrier.basis _) fun x => ?_
+    refine AlgebraicGeometry.isPushout_of_bases_one (Carrier.basis _) (Carrier.basis _) fun x => ?_
     refine Carrier.ext fun k => ?_
     change f.carrierRename A' B' x k = _
     rw [carrierRename_apply, Carrier.sum_apply]

@@ -70,10 +70,11 @@ transported back along the resulting ring equivalences.
 * [Stacks Project, Tag 06S9](https://stacks.math.columbia.edu/tag/06S9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -452,3 +453,4 @@ public theorem conormalToH1Cotangent_comp
 end Deformation
 
 end
+end Stacks

@@ -25,9 +25,10 @@ local dimension `n` everywhere is smooth of relative dimension `n` in the sense 
 * [Stacks Project, Tag 02NJ](https://stacks.math.columbia.edu/tag/02NJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -47,3 +48,4 @@ instance smoothOfRelativeDimension (D : RelativeDualitySituation.{u}) :
 end AlgebraicGeometry.RelativeDualitySituation
 
 end
+end Stacks

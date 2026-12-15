@@ -108,9 +108,10 @@ registering a global instance for it.
 * [Stacks Project, Tag 050L](https://stacks.math.columbia.edu/tag/050L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -151,12 +152,13 @@ lemma unrelocalizeBase_comp_structureFunctor (hF : F ⋙ p𝒮 = p𝒳) (hG : G 
 end CategoryTheory.TwoFibreProductOver
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
-  {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+  {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-! ### The comparison of the two self-products -/
 
@@ -171,8 +173,8 @@ def changeBaseSelfProductHom (f : 𝒳 ⟶ 𝒴) :
         (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳)
         (changeBaseHom B S S' hS hS' g f).hom
         (changeBaseHom B S S' hS hS' g f).hom).val where
-  toFunctor := TwoFibreProductOver.relocalizeBase g
-  w := TwoFibreProductOver.relocalizeBase_comp_structureFunctor g
+  toFunctor := CategoryTheory.TwoFibreProductOver.relocalizeBase g
+  w := CategoryTheory.TwoFibreProductOver.relocalizeBase_comp_structureFunctor g
 
 /-- The backward comparison, `CategoryTheory.TwoFibreProductOver.unrelocalizeBase`. Its
 commutation with the two structure functors is
@@ -186,18 +188,18 @@ def changeBaseSelfProductInv (f : 𝒳 ⟶ 𝒴) :
         (changeBaseHom B S S' hS hS' g f).hom).val ⥤ᵇ
       (changeBaseFiberedInGroupoids B S S' hS hS' g
         (twoFibreProduct B S hS 𝒴 𝒳 𝒳 f.hom f.hom)).val where
-  toFunctor := TwoFibreProductOver.unrelocalizeBase g f.hom.w f.hom.w
-  w := TwoFibreProductOver.unrelocalizeBase_comp_structureFunctor g f.hom.w f.hom.w
+  toFunctor := CategoryTheory.TwoFibreProductOver.unrelocalizeBase g f.hom.w f.hom.w
+  w := CategoryTheory.TwoFibreProductOver.unrelocalizeBase_comp_structureFunctor g f.hom.w f.hom.w
 
 /-- The forward comparison `changeBaseSelfProductHom` is an equivalence of categories. -/
 instance isEquivalence_changeBaseSelfProductHom (f : 𝒳 ⟶ 𝒴) :
     Functor.IsEquivalence (changeBaseSelfProductHom B S S' hS hS' g f).toFunctor :=
-  (TwoFibreProductOver.relocalizeBaseEquivalence g f.hom.w f.hom.w).isEquivalence_functor
+  (CategoryTheory.TwoFibreProductOver.relocalizeBaseEquivalence g f.hom.w f.hom.w).isEquivalence_functor
 
 /-- The backward comparison `changeBaseSelfProductInv` is an equivalence of categories. -/
 instance isEquivalence_changeBaseSelfProductInv (f : 𝒳 ⟶ 𝒴) :
     Functor.IsEquivalence (changeBaseSelfProductInv B S S' hS hS' g f).toFunctor :=
-  (TwoFibreProductOver.relocalizeBaseEquivalence g f.hom.w f.hom.w).isEquivalence_inverse
+  (CategoryTheory.TwoFibreProductOver.relocalizeBaseEquivalence g f.hom.w f.hom.w).isEquivalence_inverse
 
 /-- **Construction A carries the relative diagonal to the relative diagonal**, strictly. -/
 lemma changeBaseHom_relativeDiagonal_comp (f : 𝒳 ⟶ 𝒴) :
@@ -208,8 +210,8 @@ lemma changeBaseHom_relativeDiagonal_comp (f : 𝒳 ⟶ 𝒴) :
         (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳)
         (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒴)
         (changeBaseHom B S S' hS hS' g f)).hom :=
-  BasedCategory.BasedFunctor.ext'
-    (TwoFibreProductOver.diagonal_comp_relocalizeBase g f.hom.w
+  CategoryTheory.BasedCategory.BasedFunctor.ext'
+    (CategoryTheory.TwoFibreProductOver.diagonal_comp_relocalizeBase g f.hom.w
       (changeBaseHom B S S' hS hS' g f).hom.w)
 
 /-- The same identity read through the backward comparison. -/
@@ -221,15 +223,15 @@ lemma relativeDiagonal_changeBaseHom_comp (f : 𝒳 ⟶ 𝒴) :
         (changeBaseSelfProductInv B S S' hS hS' g f) =
       (changeBaseHom B S S' hS hS' g
         (relativeDiagonal.{u, u, u + 1} B S hS 𝒳 𝒴 f)).hom := by
-  refine BasedCategory.BasedFunctor.ext' ?_
-  change TwoFibreProductOver.diagonal f.hom.w ⋙ TwoFibreProductOver.relocalizeBase g ⋙
-      TwoFibreProductOver.unrelocalizeBase g f.hom.w f.hom.w =
-    TwoFibreProductOver.diagonal f.hom.w
-  rw [TwoFibreProductOver.relocalizeBase_comp_unrelocalizeBase, Functor.comp_id]
+  refine CategoryTheory.BasedCategory.BasedFunctor.ext' ?_
+  change CategoryTheory.TwoFibreProductOver.diagonal f.hom.w ⋙ CategoryTheory.TwoFibreProductOver.relocalizeBase g ⋙
+      CategoryTheory.TwoFibreProductOver.unrelocalizeBase g f.hom.w f.hom.w =
+    CategoryTheory.TwoFibreProductOver.diagonal f.hom.w
+  rw [CategoryTheory.TwoFibreProductOver.relocalizeBase_comp_unrelocalizeBase, Functor.comp_id]
 
 /-- The identity based functor of the base change of `𝒳` has an equivalence as underlying
 functor. -/
-private theorem isEquivalence_basedFunctor_id_changeBase (𝒳 : CatFiberedInGroupoids.{u, u, u + 1}
+private theorem isEquivalence_basedFunctor_id_changeBase (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1}
     (BigFppfOver B S hS)) :
     Functor.IsEquivalence
       (BasedFunctor.id (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳).val).toFunctor := by
@@ -259,18 +261,18 @@ theorem relativeProperty_relativeDiagonal_changeBaseHom_iff
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
             (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳).val.p
             (twoFibreProduct B S' hS' (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒴)
               (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳)
               (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳)
               (changeBaseHom B S S' hS hS' g f).hom
               (changeBaseHom B S S' hS hS' g f).hom).val.p y
-            (CatFiberedInGroupoids.homFunctor (relativeDiagonal.{u, u, u + 1} B S' hS'
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor (relativeDiagonal.{u, u, u + 1} B S' hS'
               (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳)
               (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒴)
               (changeBaseHom B S S' hS hS' g f))))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S' hS' U
           ((spacesOverSmallerBaseFunctor B U.left.obj S' U.left.property hS' U.hom).obj ⟨F, hF⟩))) ↔
       (∀ (U : BigFppfOver B S' hS')
@@ -282,13 +284,13 @@ theorem relativeProperty_relativeDiagonal_changeBaseHom_iff
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
             (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳).val.p
             (changeBaseFiberedInGroupoids B S S' hS hS' g
               (twoFibreProduct B S hS 𝒴 𝒳 𝒳 f.hom f.hom)).val.p y
-            (CatFiberedInGroupoids.homFunctor (changeBaseHom B S S' hS hS' g
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor (changeBaseHom B S S' hS hS' g
               (relativeDiagonal.{u, u, u + 1} B S hS 𝒳 𝒴 f))))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S' hS' U
           ((spacesOverSmallerBaseFunctor B U.left.obj S' U.left.property hS' U.hom).obj
               ⟨F, hF⟩))) := by
@@ -339,7 +341,7 @@ theorem isRepresentableByAlgebraicSpaces_relativeDiagonal_changeBaseHom_iff (f :
 over `S'`.** The comparison at the fixed base `S'`, composed with the arbitrary-property form of
 Stacks 04X5 between the two bases. -/
 theorem holdsOnEveryEtaleChart_relativeDiagonal_changeBaseHom_iff
-    (Q : MorphismProperty Scheme.{u}) (f : 𝒳 ⟶ 𝒴)
+    (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) (f : 𝒳 ⟶ 𝒴)
     (hΔ : IsRepresentableByAlgebraicSpaces B S hS
       (relativeDiagonal.{u, u, u + 1} B S hS 𝒳 𝒴 f).hom) :
     (∀ (U : BigFppfOver B S' hS')
@@ -357,18 +359,18 @@ theorem holdsOnEveryEtaleChart_relativeDiagonal_changeBaseHom_iff
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
             (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳).val.p
             (twoFibreProduct B S' hS' (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒴)
               (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳)
               (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳)
               (changeBaseHom B S S' hS hS' g f).hom
               (changeBaseHom B S S' hS hS' g f).hom).val.p y
-            (CatFiberedInGroupoids.homFunctor (relativeDiagonal.{u, u, u + 1} B S' hS'
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor (relativeDiagonal.{u, u, u + 1} B S' hS'
               (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳)
               (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒴)
               (changeBaseHom B S S' hS hS' g f))))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         Space.HoldsOnEveryEtaleChart B S' hS' Q
           (algebraicSpaceMap B S' hS' U
             ((spacesOverSmallerBaseFunctor B U.left.obj S' U.left.property hS' U.hom).obj
@@ -380,10 +382,10 @@ theorem holdsOnEveryEtaleChart_relativeDiagonal_changeBaseHom_iff
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p
             (twoFibreProduct B S hS 𝒴 𝒳 𝒳 f.hom f.hom).val.p y
-            (CatFiberedInGroupoids.homFunctor (relativeDiagonal.{u, u, u + 1} B S hS 𝒳 𝒴 f)))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor (relativeDiagonal.{u, u, u + 1} B S hS 𝒳 𝒴 f)))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         Space.HoldsOnEveryEtaleChart B S hS Q
           (algebraicSpaceMap B S hS U
             ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
@@ -430,9 +432,10 @@ theorem AlgebraicStacks.isQuasiDM_changeBase_iff
   exact exists_iff_of_iff_of_imp
     (isRepresentableByAlgebraicSpaces_relativeDiagonal_changeBaseHom_iff B S S' hS hS' g f.hom)
     (holdsOnEveryEtaleChart_relativeDiagonal_changeBaseHom_iff B S S' hS hS' g
-      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u})) f.hom)
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) f.hom)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

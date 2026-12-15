@@ -55,13 +55,15 @@ free morphism `f : X ⟶ Y` of degree `d` (Stacks 03ZV), and to its pullbacks, t
 * [Stacks Project, Tag 0EE1](https://stacks.math.columbia.edu/tag/0EE1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -81,7 +83,7 @@ theorem length_localizedModule_eq_rankAtStalk_mul {R M : Type u} [CommRing R]
 
 /-! ### A chart trivialising a module of rank `r` at a geometric point -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **A geometric point has an affine chart over which the sections of a module of rank `r` are
 finite locally free of rank `r`.** -/
@@ -89,13 +91,13 @@ theorem exists_affine_smallEtaleNeighborhood_isFiniteLocallyFreeOfRank_sections
     (F : Modules.{u, u} B S hS X.obj X.property) (r : ℕ)
     (hr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property) F r)
     (xbar : GeometricPoint B S hS X.obj) :
-    ∃ N : SmallEtaleNeighborhood xbar, IsAffine (chartScheme N.chart) ∧
+    ∃ N : SmallEtaleNeighborhood xbar, AlgebraicGeometry.IsAffine (chartScheme N.chart) ∧
       Module.IsFiniteLocallyFreeOfRank (chartRing B S hS X.obj X.property N.chart)
         (F.val.obj (op N.chart)) r := by
   obtain ⟨N₀⟩ := (isCofiltered_smallEtaleNeighborhood B S hS X.obj X.property xbar).nonempty
   obtain ⟨V, f, hf, q, -⟩ := (etaleSitePoint B S hS X.obj xbar X.property).jointly_surjective
     (Sieve.generate (fun (W : SmallEtale B S hS X.obj) (_ : W ⟶ N₀.chart) =>
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) ∧
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) ∧
         Module.IsFiniteLocallyFreeOfRank (chartRing B S hS X.obj X.property W)
           (F.val.obj (op W)) r))
     (freeRankPresieve_mem_topology_of_isFiniteLocallyFreeOfRank B S hS X.obj X.property F r hr
@@ -114,9 +116,9 @@ locally free of rank `r`,
 
 `length_{x̄}(F) = r · length_{x̄}(𝒪_X)`. -/
 theorem geometricLength_eq_mul_geometricLength_unit_of_sections
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (r : ℕ)
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] (r : ℕ)
     (xbar : GeometricPoint B S hS X.obj) (N : SmallEtaleNeighborhood xbar)
-    (haff : IsAffine (chartScheme N.chart))
+    (haff : AlgebraicGeometry.IsAffine (chartScheme N.chart))
     (hfree : Module.IsFiniteLocallyFreeOfRank (chartRing B S hS X.obj X.property N.chart)
       (F.val.obj (op N.chart)) r) :
     geometricLength B S hS X xbar F =
@@ -161,7 +163,7 @@ rank `r` in the sense of the rank clause of Stacks 0409 and a geometric point `x
 
 `length_{x̄}(F) = r · length_{x̄}(𝒪_X)`. -/
 theorem geometricLength_eq_mul_geometricLength_unit_of_isFiniteLocallyFreeOfRank
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (r : ℕ)
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] (r : ℕ)
     (hr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property) F r)
     (xbar : GeometricPoint B S hS X.obj) :
     geometricLength B S hS X xbar F =
@@ -173,9 +175,9 @@ theorem geometricLength_eq_mul_geometricLength_unit_of_isFiniteLocallyFreeOfRank
 /-- **One affine chart with sections finite locally free of rank `r` gives length `r` at a
 geometric point whose étale local ring is a field.** -/
 theorem geometricLength_eq_of_sections_of_isField
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (r : ℕ)
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] (r : ℕ)
     (xbar : GeometricPoint B S hS X.obj) (N : SmallEtaleNeighborhood xbar)
-    (haff : IsAffine (chartScheme N.chart))
+    (haff : AlgebraicGeometry.IsAffine (chartScheme N.chart))
     (hfree : Module.IsFiniteLocallyFreeOfRank (chartRing B S hS X.obj X.property N.chart)
       (F.val.obj (op N.chart)) r)
     (hfield : IsField (etaleLocalRing B S hS X.obj xbar)) :
@@ -186,7 +188,7 @@ theorem geometricLength_eq_of_sections_of_isField
 /-- **A module of rank `r` has length `r` at a geometric point whose étale local ring is a
 field.** -/
 theorem geometricLength_eq_of_isFiniteLocallyFreeOfRank_of_isField
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (r : ℕ)
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] (r : ℕ)
     (hr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property) F r)
     (xbar : GeometricPoint B S hS X.obj)
     (hfield : IsField (etaleLocalRing B S hS X.obj xbar)) :
@@ -198,7 +200,7 @@ theorem geometricLength_eq_of_isFiniteLocallyFreeOfRank_of_isField
 /-- **On an integral algebraic space a module of rank `r` has length `r` at every geometric point
 over a generic point.** -/
 theorem geometricLength_eq_of_isFiniteLocallyFreeOfRank_of_mem_genericPoints
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (r : ℕ)
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] (r : ℕ)
     (hr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property) F r)
     (hint : IsIntegralSpace B S hS X.obj) (xbar : GeometricPoint B S hS X.obj)
     (hgen : xbar.image ∈ genericPoints (points B S hS X.obj)) :
@@ -216,7 +218,7 @@ theorem geometricLength_pushforwardStructureModule_eq_of_isFiniteLocallyFreeOfRa
     (hf : IsFiniteLocallyFreeOfRank B S hS f d) (ybar : GeometricPoint B S hS Y.obj)
     (hfield : IsField (etaleLocalRing B S hS Y.obj ybar)) :
     geometricLength B S hS Y ybar (pushforwardStructureModule B S hS f) = d :=
-  have : (pushforwardStructureModule B S hS f).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite (pushforwardStructureModule B S hS f)) :=
     isQuasicoherentOnSite_modulePushforward_of_isAffineHom_unconditional B S hS f hf.1.1 _
       inferInstance
   geometricLength_eq_of_isFiniteLocallyFreeOfRank_of_isField B S hS Y
@@ -250,8 +252,8 @@ theorem geometricLength_modulePullback_pushforwardStructureModule_eq_of_isFinite
     (hfield : IsField (etaleLocalRing B S hS W.obj wbar)) :
     geometricLength B S hS W wbar
         ((modulePullback B S hS g).obj (pushforwardStructureModule B S hS f)) = d :=
-  have : ((modulePullback B S hS g).obj
-      (pushforwardStructureModule B S hS f)).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj
+      (pushforwardStructureModule B S hS f))) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS g _
       (isQuasicoherentOnSite_modulePushforward_of_isAffineHom_unconditional B S hS f hf.1.1 _
         inferInstance)
@@ -277,3 +279,4 @@ end BaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

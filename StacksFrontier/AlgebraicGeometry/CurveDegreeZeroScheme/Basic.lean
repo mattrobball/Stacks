@@ -45,25 +45,27 @@ The elided prefix throughout is `AlgebraicGeometry`.
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The degree of an invertible sheaf is the Euler characteristic of any quotient of it by
 `𝒪_X`.** If `0 ⟶ 𝒪_X ⟶ L ⟶ 𝒬 ⟶ 0` is short exact with `L` invertible on a proper
 scheme of dimension at most one over a field, then `deg(L) = χ(X, 𝒬)`. The hypotheses `hfinO`,
 `hfinQ`, `hvanO` and `hvanQ` are finite dimensionality of the cohomology of the outer two terms
 below the bound `N` and its vanishing from `N` on. -/
-theorem invertibleCurveDegree_eq_eulerCharacteristic_of_shortExact_unit [IsProper f]
+theorem invertibleCurveDegree_eq_eulerCharacteristic_of_shortExact_unit [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (Q : X.Modules)
-    [L.IsCoherent] [(SheafOfModules.unit X.ringCatSheaf).IsCoherent] [Q.IsCoherent] (N : ℕ)
+    [(Root.SheafOfModules.IsCoherent L)] [(Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf))] [(Root.SheafOfModules.IsCoherent Q)] (N : ℕ)
     (hfinO : ∀ n < N, FiniteDimensional k
       (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) n))
     (hfinQ : ∀ n < N, FiniteDimensional k (cohomologyOverField k f Q n))
@@ -81,10 +83,10 @@ theorem invertibleCurveDegree_eq_eulerCharacteristic_of_shortExact_unit [IsPrope
 /-- **Positivity of the degree from positivity of the Euler characteristic of the quotient.**
 If `0 ⟶ 𝒪_X ⟶ L ⟶ 𝒬 ⟶ 0` is short exact with `L` invertible on a proper scheme of dimension at
 most one over a field and `0 < χ(X, 𝒬)`, then `0 < deg(L)`. -/
-theorem invertibleCurveDegree_pos_of_eulerCharacteristic_pos_of_shortExact_unit [IsProper f]
+theorem invertibleCurveDegree_pos_of_eulerCharacteristic_pos_of_shortExact_unit [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (Q : X.Modules)
-    [L.IsCoherent] [(SheafOfModules.unit X.ringCatSheaf).IsCoherent] [Q.IsCoherent] (N : ℕ)
+    [(Root.SheafOfModules.IsCoherent L)] [(Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf))] [(Root.SheafOfModules.IsCoherent Q)] (N : ℕ)
     (hfinO : ∀ n < N, FiniteDimensional k
       (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) n))
     (hfinQ : ∀ n < N, FiniteDimensional k (cohomologyOverField k f Q n))
@@ -101,28 +103,28 @@ theorem invertibleCurveDegree_pos_of_eulerCharacteristic_pos_of_shortExact_unit 
 /-- **The degree of an invertible sheaf is the Euler characteristic of the restriction of the
 sheaf to the zero scheme of a regular section**, pushed forward:
 `deg(L) = χ(X, i_* i^* L)` for `i : Z(s) ⟶ X`. -/
-theorem invertibleCurveDegree_eq_eulerCharacteristic_zeroScheme_of_isRegularSection [IsProper f]
+theorem invertibleCurveDegree_eq_eulerCharacteristic_zeroScheme_of_isRegularSection [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [hL : SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] (s : L.sections)
     (hs : IsRegularSection X.sheaf.obj X.ringCatSheaf.property s)
-    [L.IsCoherent] [(SheafOfModules.unit X.ringCatSheaf).IsCoherent]
-    [((Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
-      ((Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L)).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent L)] [(Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf))]
+    [(Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L)))]
     (N : ℕ)
     (hfinO : ∀ n < N, FiniteDimensional k
       (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) n))
     (hfinQ : ∀ n < N, FiniteDimensional k (cohomologyOverField k f
-      ((Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
-        ((Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L)) n))
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L)) n))
     (hvanO : ∀ n, N ≤ n →
       IsZero (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) n))
     (hvanQ : ∀ n, N ≤ n → IsZero (cohomologyOverField k f
-      ((Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
-        ((Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L)) n)) :
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L)) n)) :
     @invertibleCurveDegree k _ X f _ hdim L hL =
       eulerCharacteristic k f
-        ((Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
-          ((Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L)) := by
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L)) := by
   have hL' : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L := hL
   obtain ⟨hz, hex⟩ := shortExact_zeroScheme_of_isRegularSection X L s hs
   exact invertibleCurveDegree_eq_eulerCharacteristic_of_shortExact_unit k f hdim L _ N hfinO
@@ -130,56 +132,56 @@ theorem invertibleCurveDegree_eq_eulerCharacteristic_zeroScheme_of_isRegularSect
 
 /-- The degree of an invertible sheaf with a regular global section is positive as soon as the
 Euler characteristic of the restriction of the sheaf to the zero scheme of that section is. -/
-theorem invertibleCurveDegree_pos_of_eulerCharacteristic_pos_zeroScheme [IsProper f]
+theorem invertibleCurveDegree_pos_of_eulerCharacteristic_pos_zeroScheme [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [hL : SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] (s : L.sections)
     (hs : IsRegularSection X.sheaf.obj X.ringCatSheaf.property s)
-    [L.IsCoherent] [(SheafOfModules.unit X.ringCatSheaf).IsCoherent]
-    [((Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
-      ((Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L)).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent L)] [(Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf))]
+    [(Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L)))]
     (N : ℕ)
     (hfinO : ∀ n < N, FiniteDimensional k
       (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) n))
     (hfinQ : ∀ n < N, FiniteDimensional k (cohomologyOverField k f
-      ((Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
-        ((Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L)) n))
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L)) n))
     (hvanO : ∀ n, N ≤ n →
       IsZero (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) n))
     (hvanQ : ∀ n, N ≤ n → IsZero (cohomologyOverField k f
-      ((Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
-        ((Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L)) n))
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L)) n))
     (hQ : 0 < eulerCharacteristic k f
-      ((Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
-        ((Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L))) :
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L))) :
     0 < @invertibleCurveDegree k _ X f _ hdim L hL :=
   (invertibleCurveDegree_eq_eulerCharacteristic_zeroScheme_of_isRegularSection k f hdim L s hs N
     hfinO hfinQ hvanO hvanQ).symm ▸ hQ
 
 /-- `deg(L) = χ(X, i_* i^* L)` for a regular section whose zero scheme is finite over `k`,
 assuming finite dimensionality of the cohomology of the structure sheaf (`hunit`). -/
-theorem invertibleCurveDegree_eq_eulerCharacteristic_zeroScheme_of_isFinite [IsProper f]
+theorem invertibleCurveDegree_eq_eulerCharacteristic_zeroScheme_of_isFinite [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [hL : SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] (s : L.sections)
     (hs : IsRegularSection X.sheaf.obj X.ringCatSheaf.property s)
-    [L.IsCoherent] [(SheafOfModules.unit X.ringCatSheaf).IsCoherent]
-    [IsFinite ((zeroScheme X L (s.eval (op ⊤))).subschemeι ≫ f)]
-    [((Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L).IsCoherent]
-    [((Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
-      ((Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L)).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent L)] [(Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf))]
+    [AlgebraicGeometry.IsFinite ((zeroScheme X L (s.eval (op ⊤))).subschemeι ≫ f)]
+    [(Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L))]
+    [(Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L)))]
     (hunit : ∀ n, FiniteDimensional k
       (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) n)) :
     @invertibleCurveDegree k _ X f _ hdim L hL =
       eulerCharacteristic k f
-        ((Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
-          ((Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L)) := by
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L)) := by
   obtain ⟨N, hN⟩ := exists_isZero_cohomologyOverField_of_isProper k f
   obtain ⟨qcO, -⟩ :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
       (SheafOfModules.unit X.ringCatSheaf)
   obtain ⟨qcQ, -⟩ :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
-      ((Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
-        ((Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L))
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L))
   exact invertibleCurveDegree_eq_eulerCharacteristic_zeroScheme_of_isRegularSection k f hdim L s
     hs N (fun n _ => hunit n)
     (fun n _ => finiteDimensional_cohomologyOverField_pushforward_of_isFinite k _ f _ n)
@@ -189,20 +191,20 @@ theorem invertibleCurveDegree_eq_eulerCharacteristic_zeroScheme_of_isFinite [IsP
 one over a field, whose zero scheme is finite over that field, the degree is positive as soon as
 the Euler characteristic of the restriction of the sheaf to that zero scheme is, assuming finite
 dimensionality of the cohomology of the structure sheaf (`hunit`). -/
-theorem invertibleCurveDegree_pos_of_eulerCharacteristic_pos_zeroScheme_of_isFinite [IsProper f]
+theorem invertibleCurveDegree_pos_of_eulerCharacteristic_pos_zeroScheme_of_isFinite [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [hL : SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] (s : L.sections)
     (hs : IsRegularSection X.sheaf.obj X.ringCatSheaf.property s)
-    [L.IsCoherent] [(SheafOfModules.unit X.ringCatSheaf).IsCoherent]
-    [IsFinite ((zeroScheme X L (s.eval (op ⊤))).subschemeι ≫ f)]
-    [((Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L).IsCoherent]
-    [((Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
-      ((Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L)).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent L)] [(Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf))]
+    [AlgebraicGeometry.IsFinite ((zeroScheme X L (s.eval (op ⊤))).subschemeι ≫ f)]
+    [(Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L))]
+    [(Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L)))]
     (hunit : ∀ n, FiniteDimensional k
       (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) n))
     (hQ : 0 < eulerCharacteristic k f
-      ((Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
-        ((Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L))) :
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L))) :
     0 < @invertibleCurveDegree k _ X f _ hdim L hL :=
   (invertibleCurveDegree_eq_eulerCharacteristic_zeroScheme_of_isFinite k f hdim L s hs
     hunit).symm ▸ hQ
@@ -210,3 +212,4 @@ theorem invertibleCurveDegree_pos_of_eulerCharacteristic_pos_zeroScheme_of_isFin
 end AlgebraicGeometry
 
 end
+end Stacks

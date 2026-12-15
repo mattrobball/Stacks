@@ -30,6 +30,7 @@ the image of the `B`-presentation of `A`, hence is everything.
 * [Stacks Project, Tag 0GBZ](https://stacks.math.columbia.edu/tag/0GBZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -147,3 +148,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

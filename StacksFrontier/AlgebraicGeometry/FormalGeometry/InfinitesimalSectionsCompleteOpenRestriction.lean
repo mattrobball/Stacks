@@ -74,22 +74,22 @@ every compatible family of sections on the terms is the family of restrictions o
 section. -/
 public def IsGlobalSectionsComplete (T : InfinitesimalTower Z) (E : Z.Modules) : Prop :=
   ∀ s : ∀ n : ℕ, Γ((Scheme.Modules.pullback (T.obj n).hom).obj E, ⊤),
-    (∀ (n m : ℕ) (h : n ≤ m), pullbackSectionsMap E (T.trans n m h) (s m) = s n) →
-    ∃! t : Γ(E, ⊤), ∀ n : ℕ, pullbackGlobalSections (T.obj n).hom E t = s n
+    (∀ (n m : ℕ) (h : n ≤ m), AlgebraicGeometry.pullbackSectionsMap E (T.trans n m h) (s m) = s n) →
+    ∃! t : Γ(E, ⊤), ∀ n : ℕ, AlgebraicGeometry.pullbackGlobalSections (T.obj n).hom E t = s n
 
 /-- The transition map on sections along a morphism of schemes over the base carries the
 restriction of a global section to the restriction of that global section. -/
 public theorem pullbackSectionsMap_pullbackGlobalSections (E : Z.Modules) {A B : Over Z}
     (g : A ⟶ B) (t : Γ(E, ⊤)) :
-    pullbackSectionsMap E g (pullbackGlobalSections B.hom E t) =
-      pullbackGlobalSections A.hom E t :=
-  pullbackSectionsAt_trans E g (Opens.map_top B.hom.base) (Opens.map_top A.hom.base) t
+    AlgebraicGeometry.pullbackSectionsMap E g (AlgebraicGeometry.pullbackGlobalSections B.hom E t) =
+      AlgebraicGeometry.pullbackGlobalSections A.hom E t :=
+  AlgebraicGeometry.pullbackSectionsAt_trans E g (Opens.map_top B.hom.base) (Opens.map_top A.hom.base) t
 
 /-- The transition map on sections along an identity is the identity, for a quasi-coherent
 module. -/
 public theorem pullbackSectionsMap_id_apply (E : Z.Modules) [E.IsQuasicoherent] (A : Over Z)
     (x : Γ((Scheme.Modules.pullback A.hom).obj E, ⊤)) :
-    pullbackSectionsMap E (𝟙 A) x = x := by
+    AlgebraicGeometry.pullbackSectionsMap E (𝟙 A) x = x := by
   rw [Stacks.LimitSectionsIdentification.pullbackSectionsMap_eq_functor, op_id,
     CategoryTheory.Functor.map_id, Category.id_comp, Iso.inv_hom_id]
   rfl
@@ -98,7 +98,7 @@ public theorem pullbackSectionsMap_id_apply (E : Z.Modules) [E.IsQuasicoherent] 
 public theorem pullbackSectionsMap_comp_apply (E : Z.Modules) [E.IsQuasicoherent]
     {A B C : Over Z} (f : A ⟶ B) (g : B ⟶ C)
     (x : Γ((Scheme.Modules.pullback C.hom).obj E, ⊤)) :
-    pullbackSectionsMap E (f ≫ g) x = pullbackSectionsMap E f (pullbackSectionsMap E g x) := by
+    AlgebraicGeometry.pullbackSectionsMap E (f ≫ g) x = AlgebraicGeometry.pullbackSectionsMap E f (AlgebraicGeometry.pullbackSectionsMap E g x) := by
   rw [Stacks.LimitSectionsIdentification.pullbackSectionsMap_comp]
   rfl
 
@@ -115,22 +115,22 @@ public theorem IsGlobalSectionsComplete.of_iso {T T' : InfinitesimalTower Z} (E 
       Category.comp_id]
   intro s hs
   let s' : ∀ n : ℕ, Γ((Scheme.Modules.pullback (T'.obj n).hom).obj E, ⊤) :=
-    fun n => pullbackSectionsMap E (φ n).inv (s n)
+    fun n => AlgebraicGeometry.pullbackSectionsMap E (φ n).inv (s n)
   have hs' : ∀ (n m : ℕ) (h : n ≤ m),
-      pullbackSectionsMap E (T'.trans n m h) (s' m) = s' n := by
+      AlgebraicGeometry.pullbackSectionsMap E (T'.trans n m h) (s' m) = s' n := by
     intro n m hnm
     refine ((pullbackSectionsMap_comp_apply E _ _ (s m)).symm.trans ?_)
     rw [hφ' n m hnm, pullbackSectionsMap_comp_apply, hs n m hnm]
-  have hback : ∀ n : ℕ, pullbackSectionsMap E (φ n).hom (s' n) = s n := fun n =>
+  have hback : ∀ n : ℕ, AlgebraicGeometry.pullbackSectionsMap E (φ n).hom (s' n) = s n := fun n =>
     (pullbackSectionsMap_comp_apply E (φ n).hom (φ n).inv (s n)).symm.trans
-      ((congrArg (fun g => pullbackSectionsMap E g (s n)) (φ n).hom_inv_id).trans
+      ((congrArg (fun g => AlgebraicGeometry.pullbackSectionsMap E g (s n)) (φ n).hom_inv_id).trans
         (pullbackSectionsMap_id_apply E _ (s n)))
   obtain ⟨t, ht, huniq⟩ := h s' hs'
   refine ⟨t, fun n => ?_, fun t' ht' => huniq t' fun n => ?_⟩
   · exact (pullbackSectionsMap_pullbackGlobalSections E (φ n).hom t).symm.trans
-      ((congrArg (pullbackSectionsMap E (φ n).hom) (ht n)).trans (hback n))
+      ((congrArg (AlgebraicGeometry.pullbackSectionsMap E (φ n).hom) (ht n)).trans (hback n))
   · exact (pullbackSectionsMap_pullbackGlobalSections E (φ n).inv t').symm.trans
-      (congrArg (pullbackSectionsMap E (φ n).inv) (ht' n))
+      (congrArg (AlgebraicGeometry.pullbackSectionsMap E (φ n).inv) (ht' n))
 
 end InfinitesimalTower
 
@@ -150,11 +150,11 @@ variable {Y X : Scheme.{u}} (i : Y ⟶ X) [IsClosedImmersion i] (W : X.Opens)
 pullback of global sections along `W ⟶ X`. -/
 public theorem bijective_pullbackGlobalSections_ι_of_bijective_restrict (F : X.Modules)
     (hres : Function.Bijective (F.presheaf.map (homOfLE (le_top : W ≤ ⊤)).op)) :
-    Function.Bijective (pullbackGlobalSections W.ι F) := by
+    Function.Bijective (AlgebraicGeometry.pullbackGlobalSections W.ι F) := by
   have hWW : W.ι ⁻¹ᵁ W = ⊤ := Scheme.Opens.ι_preimage_self W
   have hU : W.ι ''ᵁ (W.ι ⁻¹ᵁ W) = W := by rw [hWW, Scheme.Opens.ι_image_top]
   have hb := bijective_pullbackSectionsOn_ι W F hWW hU
-  have hfac : ∀ t : Γ(F, ⊤), pullbackGlobalSections W.ι F t =
+  have hfac : ∀ t : Γ(F, ⊤), AlgebraicGeometry.pullbackGlobalSections W.ι F t =
       pullbackSectionsOn W.ι F hWW (F.presheaf.map (homOfLE (le_top : W ≤ ⊤)).op t) := by
     intro t
     have h1 := pullbackSectionsOn_restrict W.ι F (Opens.map_top W.ι.base) hWW
@@ -165,10 +165,10 @@ public theorem bijective_pullbackGlobalSections_ι_of_bijective_restrict (F : X.
       rw [show (homOfLE (le_refl (⊤ : W.toScheme.Opens))).op = 𝟙 (op ⊤) from rfl,
         CategoryTheory.Functor.map_id]
     exact (ConcreteCategory.congr_hom hid _).symm
-  have heq : (fun t => pullbackGlobalSections W.ι F t) =
+  have heq : (fun t => AlgebraicGeometry.pullbackGlobalSections W.ι F t) =
       (pullbackSectionsOn W.ι F hWW) ∘ (F.presheaf.map (homOfLE (le_top : W ≤ ⊤)).op) :=
     funext hfac
-  change Function.Bijective (fun t => pullbackGlobalSections W.ι F t)
+  change Function.Bijective (fun t => AlgebraicGeometry.pullbackGlobalSections W.ι F t)
   rw [heq]
   exact hb.comp hres
 
@@ -188,14 +188,14 @@ public theorem isGlobalSectionsComplete_nbhdTower (F : X.Modules)
   have he : ∀ n : ℕ, Function.Bijective (e n) := fun n => bijective_app_of_isIso _ ⊤
   -- restricting a global section through `W` is restricting it directly
   have hcone : ∀ (n : ℕ) (t : Γ(F, ⊤)),
-      e n (pullbackGlobalSections ((nbhdTower i W hW).obj n).hom
-          ((Scheme.Modules.pullback W.ι).obj F) (pullbackGlobalSections W.ι F t)) =
-        pullbackGlobalSections ((infTower i).obj n).hom F t := fun n t =>
-    pullbackSectionsAt_factor F ((nbhdTower i W hW).obj n).hom (nbhdTower_obj_hom_ι i W hW n)
+      e n (AlgebraicGeometry.pullbackGlobalSections ((nbhdTower i W hW).obj n).hom
+          ((Scheme.Modules.pullback W.ι).obj F) (AlgebraicGeometry.pullbackGlobalSections W.ι F t)) =
+        AlgebraicGeometry.pullbackGlobalSections ((infTower i).obj n).hom F t := fun n t =>
+    AlgebraicGeometry.pullbackSectionsAt_factor F ((nbhdTower i W hW).obj n).hom (nbhdTower_obj_hom_ι i W hW n)
       (Opens.map_top W.ι.base) (Opens.map_top ((infTower i).obj n).hom.base) t
   intro s hs
   have hs' : ∀ (n m : ℕ) (hnm : n ≤ m),
-      pullbackSectionsMap F ((infTower i).trans n m hnm) (e m (s m)) = e n (s n) := by
+      AlgebraicGeometry.pullbackSectionsMap F ((infTower i).trans n m hnm) (e m (s m)) = e n (s n) := by
     intro n m hnm
     refine Eq.trans ?_ (congrArg (e n) (hs n m hnm))
     exact ((pullbackSectionsMap_apply_eq F ((infTower i).trans n m hnm) (e m (s m))).trans
@@ -205,10 +205,10 @@ public theorem isGlobalSectionsComplete_nbhdTower (F : X.Modules)
       (congrArg (e n) (pullbackSectionsMap_apply_eq ((Scheme.Modules.pullback W.ι).obj F)
         ((nbhdTower i W hW).trans n m hnm) (s m))).symm
   obtain ⟨t, ht, huniq⟩ := h (fun n => e n (s n)) hs'
-  refine ⟨pullbackGlobalSections W.ι F t, fun n => (he n).1 ((hcone n t).trans (ht n)),
+  refine ⟨AlgebraicGeometry.pullbackGlobalSections W.ι F t, fun n => (he n).1 ((hcone n t).trans (ht n)),
     fun u hu => ?_⟩
   obtain ⟨t', rfl⟩ := hpb.2 u
-  refine congrArg (pullbackGlobalSections W.ι F) (huniq t' fun n => ?_)
+  refine congrArg (AlgebraicGeometry.pullbackGlobalSections W.ι F) (huniq t' fun n => ?_)
   exact (hcone n t').symm.trans (congrArg (e n) (hu n))
 
 variable (j : Y ⟶ W.toScheme) [IsClosedImmersion j] (hj : j ≫ W.ι = i)
@@ -251,7 +251,7 @@ include hj in
 public theorem ker_nthInfinitesimalNeighbourhoodι_eq_ker_nbhdOver_hom (n : ℕ) :
     (nthInfinitesimalNeighbourhoodι j n).ker = (nbhdOver i W hW n).hom.ker := by
   rw [ker_nthInfinitesimalNeighbourhoodι, ker_nbhdOver_hom,
-    Scheme.IdealSheafData.comap_pow_of_isOpenImmersion,
+    AlgebraicGeometry.Scheme.IdealSheafData.comap_pow_of_isOpenImmersion,
     ker_eq_comap_of_isOpenImmersion_factor i W j hj]
 
 include hj in

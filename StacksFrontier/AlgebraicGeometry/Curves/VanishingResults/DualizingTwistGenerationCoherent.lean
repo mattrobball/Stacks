@@ -58,15 +58,17 @@ as in the other files of this directory.
 * [Stacks Project, Tag 0BS2](https://stacks.math.columbia.edu/tag/0BS2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.ModuleSkyscraper (modulesStalkFunctor)
 open Stacks.Ample (nonvanishingLocus)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CohenMacaulayCurveSituation
 
@@ -84,16 +86,16 @@ the only submodule of `ℱ` the hypothesis is applied to is `coker(ω ⟶ ℱ')`
 a quotient of the coherent `ℱ'`. -/
 public theorem isZero_firstCohomology_of_mono_of_supp_dim_le_zero_of_coherent
     {ω F F' Q : S.X.Modules}
-    (hωq : ω.IsQuasicoherent) (hF'c : F'.IsCoherent)
+    (hωq : ω.IsQuasicoherent) (hF'c : (Root.SheafOfModules.IsCoherent F'))
     (hdual : S.FirstCohomologyDuality ω)
     (hone : Module.finrank S.k (cohomologyOverField S.k S.f ω 1) = 1)
     (α : ω ⟶ F) (β : F ⟶ Q) (hαβ : α ≫ β = 0) (hex : (ShortComplex.mk α β hαβ).Exact)
     (ι : F' ⟶ F) [Mono ι] (α' : ω ⟶ F') (hα'ι : α' ≫ ι = α) (hne : ι ≫ β ≠ 0)
     (hQdim : topologicalKrullDim (SheafOfModules.supp Q) ≤ 0)
-    (hnosub : ∀ (M : S.X.Modules) (u : M ⟶ F), Mono u → M.IsCoherent → Mono (u ≫ β) →
+    (hnosub : ∀ (M : S.X.Modules) (u : M ⟶ F), Mono u → (Root.SheafOfModules.IsCoherent M) → Mono (u ≫ β) →
       IsZero M) :
     IsZero (cohomologyOverField S.k S.f F' 1) := by
-  have : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
+  have : AlgebraicGeometry.IsLocallyNoetherian S.X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.f
   have := hωq
   have := hF'c
   have hF'q : F'.IsQuasicoherent :=
@@ -103,7 +105,7 @@ public theorem isZero_firstCohomology_of_mono_of_supp_dim_le_zero_of_coherent
   have hjmono : Mono (cokernel.desc α' (ι ≫ β) hα'β) :=
     mono_cokernel_desc_of_exact α β hαβ hex ι α' hα'ι hα'β
   have hπj : cokernel.π α' ≫ cokernel.desc α' (ι ≫ β) hα'β = ι ≫ β := cokernel.π_desc _ _ _
-  have hCc : (cokernel α').IsCoherent :=
+  have hCc : (Root.SheafOfModules.IsCoherent (cokernel α' : S.X.Modules)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_epi_of_isQuasicoherent hF'c
       (cokernel.π α')
   have hCdim : topologicalKrullDim (SheafOfModules.supp (cokernel α')) ≤ 0 :=
@@ -145,16 +147,16 @@ public theorem epi_globalSectionsHom_comp_of_coherent {ω F Q : S.X.Modules}
     (hex : (ShortComplex.mk α β hαβ).Exact) [Epi β]
     (hQdim : topologicalKrullDim (SheafOfModules.supp Q) ≤ 0)
     (htwo : 2 ≤ Module.finrank S.k (cohomologyOverField S.k S.f Q 0))
-    (hnosub : ∀ (M : S.X.Modules) (u : M ⟶ F), Mono u → M.IsCoherent → Mono (u ≫ β) →
+    (hnosub : ∀ (M : S.X.Modules) (u : M ⟶ F), Mono u → (Root.SheafOfModules.IsCoherent M) → Mono (u ≫ β) →
       IsZero M) :
     Epi (globalSectionsHom F ≫ β) := by
-  have : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
+  have : AlgebraicGeometry.IsLocallyNoetherian S.X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.f
   have := hFq
   have := hFft
   have := hQq
-  have hFc : F.IsCoherent :=
+  have hFc : (Root.SheafOfModules.IsCoherent F) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_isQuasicoherent_of_isFiniteType F
-  have hQc : Q.IsCoherent :=
+  have hQc : (Root.SheafOfModules.IsCoherent Q) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_epi_of_isQuasicoherent hFc β
   have : HasCokernel (globalSectionsHom F ≫ β) := by
     exact HasCokernels.has_colimit _
@@ -172,10 +174,11 @@ public theorem epi_globalSectionsHom_comp_of_coherent {ω F Q : S.X.Modules}
     intro h
     refine globalSectionsHom_comp_ne_zero S.secondCohomologyVanishing hone α β hαβ hex htwo ?_
     rw [← hev, Category.assoc, h, comp_zero]
-  have hCc : (cokernel (globalSectionsHom F ≫ β)).IsCoherent :=
+  have hCc : (Root.SheafOfModules.IsCoherent (cokernel (globalSectionsHom F ≫ β) : S.X.Modules)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_epi_of_isQuasicoherent hQc
       (cokernel.π (globalSectionsHom F ≫ β))
-  have hF'c : (kernel (β ≫ cokernel.π (globalSectionsHom F ≫ β))).IsCoherent :=
+  have hF'c : (Root.SheafOfModules.IsCoherent
+      (kernel (β ≫ cokernel.π (globalSectionsHom F ≫ β)) : S.X.Modules)) :=
     have := hCc
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_mono_of_isQuasicoherent hFc
       (kernel.ι (β ≫ cokernel.π (globalSectionsHom F ≫ β)))
@@ -188,7 +191,7 @@ public theorem epi_globalSectionsHom_comp_of_coherent {ω F Q : S.X.Modules}
     surjective_cohomologyOverFieldMap_g_of_isZero
       (T := ShortComplex.mk (kernel.ι (β ≫ cokernel.π (globalSectionsHom F ≫ β)))
         (β ≫ cokernel.π (globalSectionsHom F ≫ β)) (kernel.condition _))
-      (ShortComplex.shortExact_mk_kernel_ι _) 0 hF'1
+      (CategoryTheory.ShortComplex.shortExact_mk_kernel_ι _) 0 hF'1
   have hzero0 : ∀ a, cohomologyOverFieldMap S.k S.f
       (β ≫ cokernel.π (globalSectionsHom F ≫ β)) 0 a = 0 := fun a =>
     cohomologyOverFieldMap_zero_eq_zero_of_globalSectionsHom_comp S.f _ hγ0 a
@@ -210,7 +213,7 @@ variable (S) in
 /-- **A module with no nonzero coherent submodule supported in dimension zero.** This is the
 form in which [Stacks, Tag 0B5F] uses such a hypothesis. -/
 public def NoCoherentSubmoduleOfZeroDimensionalSupport (F : S.X.Modules) : Prop :=
-  ∀ (M : S.X.Modules) (u : M ⟶ F), Mono u → M.IsCoherent →
+  ∀ (M : S.X.Modules) (u : M ⟶ F), Mono u → (Root.SheafOfModules.IsCoherent M) →
     topologicalKrullDim (SheafOfModules.supp M) ≤ 0 → IsZero M
 
 variable (S) in
@@ -247,7 +250,7 @@ public structure CoherentVanishingSectionData (ω F : S.X.Modules) (d : ℤ) (x 
 
 /-- The cokernel of the map from the free module on all global sections of a module of finite
 type is of finite type, being a quotient of it. -/
-private theorem isFiniteType_cokernel_globalSectionsHom {X : Scheme.{u}} (F : X.Modules)
+private theorem isFiniteType_cokernel_globalSectionsHom {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     (hF : F.IsFiniteType) : (cokernel (globalSectionsHom F)).IsFiniteType :=
   have := hF
   @Stacks.SheafOfModules.isFiniteType_of_epi'.{u} _ _ _ _ _ _ _ _ _
@@ -256,7 +259,7 @@ private theorem isFiniteType_cokernel_globalSectionsHom {X : Scheme.{u}} (F : X.
       g₁ g₂ hg⟩
 
 /-- The support of that cokernel is closed. -/
-private theorem isClosed_supp_cokernel_globalSectionsHom {X : Scheme.{u}} (F : X.Modules)
+private theorem isClosed_supp_cokernel_globalSectionsHom {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     (hF : F.IsFiniteType) : IsClosed (SheafOfModules.supp (cokernel (globalSectionsHom F))) := by
   have key : ∀ {Y : TopCat.{u}} {O : Sheaf (Opens.grothendieckTopology Y) RingCat.{u}}
       (M : SheafOfModules.{u} O), M.IsFiniteType → IsClosed (SheafOfModules.supp M) :=
@@ -270,7 +273,7 @@ inside that of `𝒬`, hence of dimension zero. -/
 public theorem CoherentVanishingSectionData.isZero_of_mono {ω F : S.X.Modules} {d : ℤ}
     {x : S.X} (D : S.CoherentVanishingSectionData ω F d x)
     (hnosub : S.NoCoherentSubmoduleOfZeroDimensionalSupport F)
-    (M : S.X.Modules) (u : M ⟶ F) (hu : Mono u) (hMc : M.IsCoherent)
+    (M : S.X.Modules) (u : M ⟶ F) (hu : Mono u) (hMc : (Root.SheafOfModules.IsCoherent M))
     (huβ : Mono (u ≫ D.β)) : IsZero M :=
   have := huβ
   hnosub M u hu hMc ((topologicalKrullDim_supp_le_of_supp_subset
@@ -306,7 +309,7 @@ public theorem epi_globalSectionsHom_of_forall_isClosed_of_coherent {ω F : S.X.
     (hnosub : S.NoCoherentSubmoduleOfZeroDimensionalSupport F) {d : ℤ} (hd : 2 ≤ d)
     (hsec : ∀ x : S.X, IsClosed ({x} : Set S.X) → S.CoherentVanishingSectionData ω F d x) :
     Epi (globalSectionsHom F) := by
-  have : CompactSpace S.X := QuasiCompact.compactSpace_of_compactSpace S.f
+  have : CompactSpace S.X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace S.f
   refine epi_of_isZero_cokernel _ ?_
   refine Stacks.AlgebraicGeometry.DevissageNoetherian.isZero_of_supp_eq_empty _ ?_
   by_contra hne
@@ -332,7 +335,7 @@ public theorem noCoherentSubmoduleOfZeroDimensionalSupport_tensorSheaf (ω L : S
         Presheaf.isSheaf_of_isSheaf_comp _ (S.X.presheaf) (forget₂ CommRingCat RingCat)
           (S.X.ringCatSheaf.property)⟩).obj (ω)).obj (L))) := by
   intro M u hu hMc hdim
-  have : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
+  have : AlgebraicGeometry.IsLocallyNoetherian S.X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.f
   have := hMc
   let N : S.X.Modules := Stacks.SheafOfModules.Invertible.tensorPowerModule L (-1)
   have : SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property N :=
@@ -365,10 +368,10 @@ hypothesis on `ω` asked of coherent submodules: this is
 `AlgebraicGeometry.CohenMacaulayCurveSituation.exists_shortExact_sectionMul`, whose only use of
 that hypothesis is at the kernel of multiplication by `s`, which is coherent. -/
 public theorem exists_shortExact_sectionMul_of_coherent (ω L : S.X.Modules)
-    [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L] [ω.IsCoherent]
-    [((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨S.X.presheaf,
+    [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L] [(Root.SheafOfModules.IsCoherent ω)]
+    [(Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨S.X.presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ (S.X.presheaf) (forget₂ CommRingCat RingCat)
-          (S.X.ringCatSheaf.property)⟩).obj (ω)).obj (L))).IsCoherent]
+          (S.X.ringCatSheaf.property)⟩).obj (ω)).obj (L))))]
     (hnosub : S.NoCoherentSubmoduleOfZeroDimensionalSupport ω)
     (x : S.X) (hx : IsClosed ({x} : Set S.X)) (s : Γ(L, ⊤))
     (hsx : x ∉ nonvanishingLocus L s)
@@ -380,7 +383,7 @@ public theorem exists_shortExact_sectionMul_of_coherent (ω L : S.X.Modules)
       (β : (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨S.X.presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ (S.X.presheaf) (forget₂ CommRingCat RingCat)
           (S.X.ringCatSheaf.property)⟩).obj (ω)).obj (L)) ⟶ Q) (hc : α ≫ β = 0),
-      (ShortComplex.mk α β hc).ShortExact ∧ Q.IsCoherent ∧ Q.IsQuasicoherent ∧
+      (ShortComplex.mk α β hc).ShortExact ∧ (Root.SheafOfModules.IsCoherent Q) ∧ Q.IsQuasicoherent ∧
       topologicalKrullDim (SheafOfModules.supp Q) ≤ 0 ∧
       LinearMap.range ((modulesStalkFunctor S.X x).map α).hom ≤
         IsLocalRing.maximalIdeal (S.X.presheaf.stalk x) •
@@ -396,8 +399,8 @@ public theorem exists_shortExact_sectionMul_of_coherent (ω L : S.X.Modules)
   have hbij : ∀ y ∈ nonvanishingLocus L s,
       Function.Bijective (Stacks.ModuleStalk.mapFun (sectionMulHom ω L s) y) :=
     fun y hy => bijective_mapFun_sectionMulHom ω L s hy
-  have hkercoh : (kernel (sectionMulHom ω L s)).IsCoherent :=
-    isCoherent_kernel_of_isCoherent ‹ω.IsCoherent› ‹_› (sectionMulHom ω L s)
+  have hkercoh : (Root.SheafOfModules.IsCoherent (kernel (sectionMulHom ω L s))) :=
+    isCoherent_kernel_of_isCoherent ‹(Root.SheafOfModules.IsCoherent ω)› ‹_› (sectionMulHom ω L s)
   have hkerdim : topologicalKrullDim
       (SheafOfModules.supp (kernel (sectionMulHom ω L s))) ≤ 0 :=
     topologicalKrullDim_supp_le_zero_of_forall_notMem_genericPointsOne hdim1 _ hkercoh
@@ -410,8 +413,8 @@ public theorem exists_shortExact_sectionMul_of_coherent (ω L : S.X.Modules)
     (Preadditive.mono_iff_isZero_kernel _).mpr hkerzero
   have hepi : Epi (cokernel.π (sectionMulHom ω L s)) :=
     ⟨fun _ _ h => Cofork.IsColimit.hom_ext (cokernelIsCokernel (sectionMulHom ω L s)) h⟩
-  have hcokcoh : (cokernel (sectionMulHom ω L s)).IsCoherent :=
-    isCoherent_cokernel_of_isCoherent ‹ω.IsCoherent› ‹_› (sectionMulHom ω L s)
+  have hcokcoh : (Root.SheafOfModules.IsCoherent (cokernel (sectionMulHom ω L s))) :=
+    isCoherent_cokernel_of_isCoherent ‹(Root.SheafOfModules.IsCoherent ω)› ‹_› (sectionMulHom ω L s)
   have hcokqc : (cokernel (sectionMulHom ω L s)).IsQuasicoherent :=
     (@Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
       _ _ hcokcoh).1
@@ -435,9 +438,9 @@ public theorem noCoherentSubmoduleOfZeroDimensionalSupport_dualizingSheafOverFie
       (S.dimension_one.le) M u hu hM hsupp
 
 /-- **The curve of Situation [Stacks, Tag 0B5D] is a Noetherian scheme.** -/
-public theorem isNoetherian' : IsNoetherian S.X :=
-  have : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
-  have : CompactSpace S.X := QuasiCompact.compactSpace_of_compactSpace S.f
+public theorem isNoetherian' : AlgebraicGeometry.IsNoetherian S.X :=
+  have : AlgebraicGeometry.IsLocallyNoetherian S.X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.f
+  have : CompactSpace S.X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace S.f
   ⟨⟩
 
 /-- **What Section [Stacks, Tag 0B5B] attaches to the section of [Stacks, Tag 0B58] at a closed
@@ -458,12 +461,12 @@ public def coherentVanishingSectionData_dualizing_tensorSheaf [IsAlgClosed S.k]
           (S.X.ringCatSheaf.property)⟩).obj
           (Stacks.Duality.dualizingSheafOverField S.f)).obj (L)))
       (invertibleCurveDegree S.k S.f (le_of_eq S.dimension_one) L) x :=
-  have hωc : (Stacks.Duality.dualizingSheafOverField S.f).IsCoherent :=
+  have hωc : (Root.SheafOfModules.IsCoherent (Stacks.Duality.dualizingSheafOverField S.f)) :=
     S.isCoherent_dualizingSheafOverField_of_isFiniteType_tensorSheaf L hFft
-  have hFc : ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨S.X.presheaf,
+  have hFc : (Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨S.X.presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ (S.X.presheaf) (forget₂ CommRingCat RingCat)
           (S.X.ringCatSheaf.property)⟩).obj
-          (Stacks.Duality.dualizingSheafOverField S.f)).obj (L))).IsCoherent :=
+          (Stacks.Duality.dualizingSheafOverField S.f)).obj (L)))) :=
     S.isCoherent_tensorSheaf_dualizingSheafOverField_of_isFiniteType L hFft
   have := S.isNoetherian'
   have hs := exists_globalSection_vanishing_at_isClosed_nonvanishing_genericPoint S.f L hL x hx
@@ -532,3 +535,4 @@ end CohenMacaulayCurveSituation
 end AlgebraicGeometry
 
 end
+end Stacks

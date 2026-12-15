@@ -57,12 +57,12 @@ variable (k : Type u) [Field k]
 
 /-- `H⁰(E, 𝒪_E)` of the Fermat cubic is one-dimensional. -/
 theorem finrank_structureSheafCohomology_zero_fermatCurveToSpec :
-    Module.finrank k (structureSheafCohomology (fermatCurveToSpec k) 0) = 1 := by
+    Module.finrank k (AlgebraicGeometry.structureSheafCohomology (fermatCurveToSpec k) 0) = 1 := by
   have : IsProper (fermatModelToSpec k) := by
     rw [← fermatModelIso_inv_toSpec]
     infer_instance
   rw [← fermatModelIso_hom_toSpec,
-    ModuliEllipticCurves.Weierstrass.finrank_structureSheafCohomology_iso_comp k
+    AlgebraicGeometry.ModuliEllipticCurves.Weierstrass.finrank_structureSheafCohomology_iso_comp k
       (fermatModelToSpec k) (fermatModelIso k) 0]
   exact finrank_structureSheafCohomology_zero_fermatModelToSpec k
 
@@ -137,17 +137,17 @@ instance smoothOfRelativeDimension_strictTransformCentralFibre :
 /-- **`H⁰(C, 𝒪_C) = k`.** -/
 theorem finrank_structureSheafCohomology_zero_strictTransformCentralFibre :
     Module.finrank k
-      (structureSheafCohomology ((strictTransformCentralFibre k h3).subscheme ↘ Spec (.of k)) 0) =
+      (AlgebraicGeometry.structureSheafCohomology ((strictTransformCentralFibre k h3).subscheme ↘ Spec (.of k)) 0) =
       1 := by
   rw [strictTransformCentralFibre_over,
-    ModuliEllipticCurves.Weierstrass.finrank_structureSheafCohomology_iso_comp k
+    AlgebraicGeometry.ModuliEllipticCurves.Weierstrass.finrank_structureSheafCohomology_iso_comp k
       (fermatCurveToSpec k) (strictTransformIsoFermat k h3) 0]
   exact finrank_structureSheafCohomology_zero_fermatCurveToSpec k
 
 /-- **`C` has genus one.** -/
 theorem genus_strictTransformCentralFibre :
-    genus ((strictTransformCentralFibre k h3).subscheme ↘ Spec (.of k)) = 1 := by
-  rw [strictTransformCentralFibre_over, genus_comp_iso_eq k (fermatCurveToSpec k)]
+    AlgebraicGeometry.genus ((strictTransformCentralFibre k h3).subscheme ↘ Spec (.of k)) = 1 := by
+  rw [strictTransformCentralFibre_over, AlgebraicGeometry.genus_comp_iso_eq k (fermatCurveToSpec k)]
   exact genus_fermatCurveToSpec k h3
 
 /-- **`C` meets the exceptional divisor in a `k`-point `p`, and the conormal sheaf of `C` is
@@ -156,10 +156,10 @@ theorem exists_section_conormal_iso :
     ∃ (p : Spec (.of k) ⟶ (strictTransformCentralFibre k h3).subscheme)
       (hp : p ≫ ((strictTransformCentralFibre k h3).subscheme ↘ Spec (.of k)) = 𝟙 _),
       pointBlowupToBase (chosenPoint k h3) (isClosed_chosenPoint k h3)
-          ((strictTransformCentralFibre k h3).subschemeι (GenusOne.point p)) = chosenPoint k h3 ∧
+          ((strictTransformCentralFibre k h3).subschemeι (AlgebraicGeometry.GenusOne.point p)) = chosenPoint k h3 ∧
         Nonempty ((Scheme.Modules.pullback (strictTransformCentralFibre k h3).subschemeι).obj
           (Stacks.Divisors.negativeTwist (strictTransformCentralFibre k h3)) ≅
-            GenusOne.pointDivisorSheaf p hp 1) := by
+            AlgebraicGeometry.GenusOne.pointDivisorSheaf p hp 1) := by
   have := isIntegral_subscheme_centralFibreIdeal k h3
   obtain ⟨p₀, hp₀, hover, -, -, -, hψ⟩ := exists_strictTransform_inter_exceptional _ _
     (isRegular_cubicSurface k h3) (topologicalKrullDim_cubicSurface k h3)
@@ -169,7 +169,7 @@ theorem exists_section_conormal_iso :
     (Γgerm_cubicSurfaceCoordinate_chosenPoint_notMem_sq k h3)
   obtain ⟨p, hp, hpt⟩ : ∃ p : Spec (.of k) ⟶ (strictTransformCentralFibre k h3).subscheme,
       p ≫ ((strictTransformCentralFibre k h3).subscheme ↘ Spec (.of k)) = 𝟙 _ ∧
-        GenusOne.point p = p₀ :=
+        AlgebraicGeometry.GenusOne.point p = p₀ :=
     ⟨pointOfClosedPoint _ p₀ hp₀, pointOfClosedPoint_comp _ p₀ hp₀,
       pointOfClosedPoint_apply _ p₀ hp₀ _⟩
   subst hpt
@@ -183,27 +183,27 @@ theorem exists_section_conormal_iso :
 ring of the formal algebraic space `W` that the construction of [Stacks, Tag 0D5E] contracts
 `C` to. -/
 theorem formalNeighborhoodRing_strictTransformCentralFibre :
-    IsNoetherianCompleteLocalRing (strictTransformCentralFibre k h3).formalNeighborhoodRing ∧
-      ringKrullDim (strictTransformCentralFibre k h3).formalNeighborhoodRing = 2 ∧
-      IsDomain (strictTransformCentralFibre k h3).formalNeighborhoodRing := by
+    IsNoetherianCompleteLocalRing (AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing (strictTransformCentralFibre k h3)) ∧
+      ringKrullDim (AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing (strictTransformCentralFibre k h3)) = 2 ∧
+      IsDomain (AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing (strictTransformCentralFibre k h3)) := by
   obtain ⟨p, hp, -, ⟨ψ⟩⟩ := exists_section_conormal_iso k h3
   have := isCurve_fermatCurveToSpec k h3
-  have : IsCurve k ((strictTransformCentralFibre k h3).subscheme ↘ Spec (.of k)) :=
-    GenusOne.isCurve _ (finrank_structureSheafCohomology_zero_strictTransformCentralFibre k h3)
+  have : AlgebraicGeometry.IsCurve k ((strictTransformCentralFibre k h3).subscheme ↘ Spec (.of k)) :=
+    AlgebraicGeometry.GenusOne.isCurve _ (finrank_structureSheafCohomology_zero_strictTransformCentralFibre k h3)
   have : Smooth ((strictTransformCentralFibre k h3).subscheme ↘ Spec (.of k)) :=
     SmoothOfRelativeDimension.smooth 1 ((strictTransformCentralFibre k h3).subscheme ↘ Spec (.of k))
   have : IsEffectiveCartierDivisor (Scheme.IdealSheafData.vanishingIdeal
-      (⟨{GenusOne.point p}, GenusOne.isClosed_point _ p hp⟩ :
+      (⟨{AlgebraicGeometry.GenusOne.point p}, AlgebraicGeometry.GenusOne.isClosed_point _ p hp⟩ :
         Closeds (strictTransformCentralFibre k h3).subscheme) ^ 1) := by
     rw [pow_one]
-    have hcl : (⟨{GenusOne.point p}, GenusOne.isClosed_point _ p hp⟩ :
+    have hcl : (⟨{AlgebraicGeometry.GenusOne.point p}, AlgebraicGeometry.GenusOne.isClosed_point _ p hp⟩ :
         Closeds (strictTransformCentralFibre k h3).subscheme) =
-        Closeds.closure {GenusOne.point p} :=
-      Closeds.ext (GenusOne.isClosed_point _ p hp).closure_eq.symm
+        Closeds.closure {AlgebraicGeometry.GenusOne.point p} :=
+      Closeds.ext (AlgebraicGeometry.GenusOne.isClosed_point _ p hp).closure_eq.symm
     rw [hcl]
-    exact IsCurve.isEffectiveCartierDivisor_vanishingIdeal_closure_singleton k
-      ((strictTransformCentralFibre k h3).subscheme ↘ Spec (.of k)) (GenusOne.isClosed_point _ p hp)
-  exact Scheme.IdealSheafData.formalNeighborhoodRing_of_genusOne_of_iso
+    exact AlgebraicGeometry.IsCurve.isEffectiveCartierDivisor_vanishingIdeal_closure_singleton k
+      ((strictTransformCentralFibre k h3).subscheme ↘ Spec (.of k)) (AlgebraicGeometry.GenusOne.isClosed_point _ p hp)
+  exact AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing_of_genusOne_of_iso
     (finrank_structureSheafCohomology_zero_strictTransformCentralFibre k h3)
     (genus_strictTransformCentralFibre k h3) p hp ψ
 

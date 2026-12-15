@@ -46,21 +46,23 @@ flatness of the middle term rather than of the kernel.
 * [Stacks Project, Tag 062T](https://stacks.math.columbia.edu/tag/062T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A principal chart for an effective Cartier divisor around an arbitrary point.**  Given an
 effective Cartier divisor `I` on `X`, a point `x` of `X` and an affine open `V` of `S` whose
 preimage contains `x`, there is an affine open `U ∋ x` inside `f⁻¹(V)` on which `I` is generated
 by a single nonzerodivisor.  On the support of `I` this is Tag 01WS; off it the ideal is already
 the unit ideal on a small enough basic open, and `1` is the generator. -/
-theorem exists_affineOpen_chart_of_isEffectiveCartierDivisor {X S : Scheme.{u}} (f : X ⟶ S)
+theorem exists_affineOpen_chart_of_isEffectiveCartierDivisor {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (I : X.IdealSheafData) (hI : IsEffectiveCartierDivisor I) (x : X) (V : S.affineOpens)
     (hxV : x ∈ f ⁻¹ᵁ (V : S.Opens)) :
     ∃ (U : X.affineOpens) (a : Γ(X, U)),
@@ -158,25 +160,25 @@ theorem flat_quotient_mul_of_isRegular {A B : Type u} [CommRing A] [CommRing B]
 
 /-- **The sum of two closed subschemes flat over the base is flat over the base**, provided the
 first summand is an effective Cartier divisor. -/
-theorem flat_mul_of_isEffectiveCartierDivisor {X S : Scheme.{u}} (f : X ⟶ S)
+theorem flat_mul_of_isEffectiveCartierDivisor {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (I J : X.IdealSheafData) (hI : IsEffectiveCartierDivisor I)
-    (hflatI : Flat (I.subschemeι ≫ f)) (hflatJ : Flat (J.subschemeι ≫ f)) :
-    Flat ((I * J).subschemeι ≫ f) := by
+    (hflatI : AlgebraicGeometry.Flat (I.subschemeι ≫ f)) (hflatJ : AlgebraicGeometry.Flat (J.subschemeι ≫ f)) :
+    AlgebraicGeometry.Flat ((I * J).subschemeι ≫ f) := by
   let K : X.IdealSheafData := I * J
   let g : K.subscheme ⟶ S := K.subschemeι ≫ f
-  have : IsZariskiLocalAtSource (@Flat : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @Flat) (Q := RingHom.Flat)
-  have : IsZariskiLocalAtTarget (@Flat : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Flat) (Q := RingHom.Flat)
-  have : MorphismProperty.RespectsRight (@Flat : MorphismProperty Scheme.{u})
-      (@IsOpenImmersion : MorphismProperty Scheme.{u}) :=
-    (inferInstance : MorphismProperty.Respects (@Flat : MorphismProperty Scheme.{u})
-      (@IsOpenImmersion : MorphismProperty Scheme.{u})).toRespectsRight
-  refine (IsZariskiLocalAtSource.iff_exists_resLE (P := @Flat)).2 fun z => ?_
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Flat) (Q := RingHom.Flat)
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @AlgebraicGeometry.Flat) (Q := RingHom.Flat)
+  have : MorphismProperty.RespectsRight (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    (inferInstance : MorphismProperty.Respects (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u})).toRespectsRight
+  refine (AlgebraicGeometry.IsZariskiLocalAtSource.iff_exists_resLE (P := @AlgebraicGeometry.Flat)).2 fun z => ?_
   let x : X := K.subschemeι z
   let V : S.affineOpens :=
     ⟨(S.affineCover.f (S.affineCover.idx (f x))).opensRange,
-      isAffineOpen_opensRange (S.affineCover.f (S.affineCover.idx (f x)))⟩
+      AlgebraicGeometry.isAffineOpen_opensRange (S.affineCover.f (S.affineCover.idx (f x)))⟩
   obtain ⟨U, a, hxU, hUV, ha, hIspan⟩ :=
     exists_affineOpen_chart_of_isEffectiveCartierDivisor f I hI x V (S.affineCover.covers (f x))
   have hIflat : (Ideal.Quotient.mk (Ideal.span {a})).comp (f.appLE V U hUV).hom |>.Flat := by
@@ -184,7 +186,7 @@ theorem flat_mul_of_isEffectiveCartierDivisor {X S : Scheme.{u}} (f : X ⟶ S)
     exact flat_quotient_map_of_flat_subscheme f I hflatI U V hUV
   have hKflat : (Ideal.Quotient.mk (K.ideal U)).comp (f.appLE V U hUV).hom |>.Flat := by
     rw [show K.ideal U = Ideal.span {a} * J.ideal U by
-      simp [K, Scheme.IdealSheafData.ideal_mul, hIspan]]
+      simp [K, AlgebraicGeometry.Scheme.IdealSheafData.ideal_mul, hIspan]]
     exact flat_quotient_mul_of_isRegular (f.appLE V U hUV).hom a (J.ideal U) ha
       (flat_quotient_map_of_flat_subscheme f J hflatJ U V hUV) hIflat
   let T : K.subscheme.Opens := K.subschemeι ⁻¹ᵁ (U : X.Opens)
@@ -192,16 +194,16 @@ theorem flat_mul_of_isEffectiveCartierDivisor {X S : Scheme.{u}} (f : X ⟶ S)
     change K.subschemeι.base ⁻¹' (U : Set X) ⊆ K.subschemeι.base ⁻¹' (f.base ⁻¹' (V : Set S))
     exact Set.preimage_mono hUV
   refine ⟨V.val, T, hxU, hTV, ?_⟩
-  let _ : IsAffine T.toScheme := U.property.preimage K.subschemeι
-  let _ : IsAffine V.val.toScheme := V.property
-  rw [HasRingHomProperty.iff_of_isAffine (P := @Flat)]
+  let _ : AlgebraicGeometry.IsAffine T.toScheme := U.property.preimage K.subschemeι
+  let _ : AlgebraicGeometry.IsAffine V.val.toScheme := V.property
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Flat)]
   exact (RingHom.Flat.propertyIsLocal.respectsIso.arrow_mk_iso_iff
-    (arrowResLEAppIso g V.val T hTV)).mpr (flat_appLE_of_flat_quotient_map f K U V hUV hKflat)
+    (AlgebraicGeometry.arrowResLEAppIso g V.val T hTV)).mpr (flat_appLE_of_flat_quotient_map f K U V hUV hKflat)
 
 /-- **Stacks Project, Tag 0B8U.**  The sum of two relative effective Cartier divisors on `X`
 over `S` is a relative effective Cartier divisor over `S`. -/
 @[stacks 0B8U]
-theorem isRelativeEffectiveCartierDivisor_mul {X S : Scheme.{u}} (f : X ⟶ S)
+theorem isRelativeEffectiveCartierDivisor_mul {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (I J : X.IdealSheafData)
     (hI : IsRelativeEffectiveCartierDivisor f I)
     (hJ : IsRelativeEffectiveCartierDivisor f J) :
@@ -212,3 +214,4 @@ theorem isRelativeEffectiveCartierDivisor_mul {X S : Scheme.{u}} (f : X ⟶ S)
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -67,17 +67,19 @@ the isomorphism; this is the same device as
 * [Stacks Project, Tag 0GXW](https://stacks.math.columbia.edu/tag/0GXW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 variable (Z : Subfunctor X)
 variable (hXsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (X ⋙ uliftFunctor.{u + 1}))
@@ -151,7 +153,7 @@ end Space
 
 namespace FormalSpace
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 variable (Z : Subfunctor X) (hZ : Space.IsClosedSubspace B S hS Z)
 variable (hXsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (X ⋙ uliftFunctor.{u + 1}))
@@ -201,7 +203,7 @@ theorem isRepresentableThickeningULift_toCompletionSubspace :
   have _ : Mono (Space.completionSubspaceToAmbientLift B S hS hX Z hXsheaf) :=
     Space.mono_completionSubspaceToAmbientLift B S hS hX Z hXsheaf
   have _ : (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   apply MorphismProperty.relative.of_exists
@@ -220,7 +222,7 @@ theorem isRepresentableThickeningULift_toCompletionSubspace :
       (Type (u + 1))).obj uliftFunctor.{u + 1})
   rw [hgs, ← closedSubspaceToCompletionSubspace_comp_ambientLift B S hS hX Z hZ hXsheaf] at hsq
   exact ⟨b, Functor.whiskerRight fst uliftFunctor.{u + 1}, snd,
-    isPullback_of_comp_mono _ hsq,
+    CategoryTheory.isPullback_of_comp_mono _ hsq,
     Space.isThickening_of_isPullback_of_range_subset_of_isClosedSubspace B S hS hZ
       (range_pointsMap_subset_subspacePoints B S hS hX Z hXsheaf g hgs) sq⟩
 
@@ -250,3 +252,4 @@ end FormalSpace
 end AlgebraicGeometry
 
 end
+end Stacks

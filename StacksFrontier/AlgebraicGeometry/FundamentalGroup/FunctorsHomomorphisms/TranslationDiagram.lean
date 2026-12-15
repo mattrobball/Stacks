@@ -35,7 +35,8 @@ as displayed in the source, rather than the restriction along the composite homo
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped FintypeCatDiscrete CategoryTheory.PreGaloisCategory
 
 universe u v u' v' u'' v'' w
@@ -95,3 +96,4 @@ public theorem nonempty_translationDiagram
   exact ⟨⟨t, t', d, d'⟩⟩
 
 end CategoryTheory
+end Stacks

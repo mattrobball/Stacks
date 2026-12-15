@@ -181,7 +181,7 @@ given chain. -/
 theorem finite_setOf_fibreRestrict_ne_zero [QuasiCompact g] {j : ℤ} {n : ℕ}
     (a : MilnorChainGroup C sE j n) (W : V.Opens) (hW : IsCompact (W : Set V)) :
     {z : V | z ∈ W ∧ fibreRestrict C sE g z j n a ≠ 0}.Finite := by
-  obtain ⟨U, hU, hWU⟩ := exists_isCompact_opens_superset
+  obtain ⟨U, hU, hWU⟩ := AlgebraicGeometry.exists_isCompact_opens_superset
     (QuasiCompact.isCompact_preimage (f := g) _ W.is_open' hW)
   refine ((a.property U hU).image fun ξ : pointsOfDimension C sE j ↦ g.base ξ.val).subset ?_
   rintro z ⟨hzW, hz⟩

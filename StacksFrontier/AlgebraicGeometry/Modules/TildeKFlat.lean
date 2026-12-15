@@ -76,9 +76,10 @@ put a second copy in the path of every file that builds its own.
 * [Stacks Project, Tag 08DV](https://stacks.math.columbia.edu/tag/08DV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory TopologicalSpace Opposite
 open scoped TensorProduct ChangeOfRings
 
 universe u
@@ -86,19 +87,20 @@ universe u
 noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The structure sheaf of `Spec A`, read as a sheaf of commutative rings on the site of open
 subsets of `Spec A`. This is the shape in which the tensor product of sheaves of modules, and
 hence K-flatness, is stated. -/
 def specCommRingSheaf (A : CommRingCat.{u}) :
     CategoryTheory.Sheaf.{u, u, u, u + 1}
-      (Opens.grothendieckTopology (Spec.topObj A)) CommRingCat.{u} :=
-  (Spec A).sheaf
+      (Opens.grothendieckTopology (AlgebraicGeometry.Spec.topObj A)) CommRingCat.{u} :=
+  (AlgebraicGeometry.Spec A).sheaf
 
 /-- `specCommRingSheaf A` is the structure sheaf of `Spec A`: the passage between the site
 spelling and `TopCat.Sheaf` changes no data. -/
 theorem specCommRingSheaf_eq (A : CommRingCat.{u}) :
-    specCommRingSheaf A = (Spec A).sheaf :=
+    specCommRingSheaf A = (AlgebraicGeometry.Spec A).sheaf :=
   rfl
 
 /-- The category of sheaves of `𝒪_{Spec A}`-modules, in the spelling K-flatness is stated
@@ -128,8 +130,8 @@ abbrev tildeMod (M : ModuleCat.{u} A) : SpecModules A := AlgebraicGeometry.tilde
 `RingCat`-valued and `CommRingCat`-valued stalks. -/
 def toSpecStructureStalk : (A : Type u) →+* (↑(specStructureStalk x) : Type u) :=
   (SemilinearStalk.commStalkRingEquiv
-      (Spec.structureSheaf (A : Type u)).obj x).symm.toRingHom.comp
-    (StructureSheaf.toStalk (A : Type u) x).hom
+      (AlgebraicGeometry.Spec.structureSheaf (A : Type u)).obj x).symm.toRingHom.comp
+    (AlgebraicGeometry.StructureSheaf.toStalk (A : Type u) x).hom
 
 /-- The `RingCat`-valued stalk of the structure sheaf of `Spec A` is a commutative ring. -/
 @[instance_reducible]
@@ -171,8 +173,8 @@ attribute [local instance] module_specStructureStalk_stalkObj
 @[instance_reducible]
 def algebra_commStructureStalk : Algebra (A : Type u)
     (ToType (TopCat.Presheaf.stalk (C := CommRingCat.{u})
-      (Spec.structureSheaf (A : Type u)).obj x)) :=
-  StructureSheaf.stalkAlgebra (A : Type u) x
+      (AlgebraicGeometry.Spec.structureSheaf (A : Type u)).obj x)) :=
+  AlgebraicGeometry.StructureSheaf.stalkAlgebra (A : Type u) x
 
 attribute [local instance] algebra_commStructureStalk
 
@@ -181,11 +183,11 @@ sheaf. -/
 @[instance_reducible]
 def module_commStructureStalk_tildeStalk (M : ModuleCat.{u} A) :
     Module (ToType (TopCat.Presheaf.stalk (C := CommRingCat.{u})
-        (Spec.structureSheaf (A : Type u)).obj x))
+        (AlgebraicGeometry.Spec.structureSheaf (A : Type u)).obj x))
       ((AlgebraicGeometry.tilde M).presheaf.stalk x : Type u) :=
   PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
     (id (AlgebraicGeometry.tilde M).val : PresheafOfModules.{u}
-      ((Spec.structureSheaf (A : Type u)).obj ⋙ forget₂ CommRingCat.{u} RingCat.{u})) x
+      ((AlgebraicGeometry.Spec.structureSheaf (A : Type u)).obj ⋙ forget₂ CommRingCat.{u} RingCat.{u})) x
 
 attribute [local instance] module_commStructureStalk_tildeStalk
 
@@ -196,13 +198,13 @@ The two actions of the two stalk rings agree through
 theorem toSpecStructureStalk_smul (M : ModuleCat.{u} A) (r : (A : Type u))
     (m : ((AlgebraicGeometry.tilde M).presheaf.stalk x : Type u)) :
     toSpecStructureStalk x r • m = r • m :=
-  have h1 : (SemilinearStalk.commStalkRingEquiv (Spec.structureSheaf (A : Type u)).obj x)
+  have h1 : (SemilinearStalk.commStalkRingEquiv (AlgebraicGeometry.Spec.structureSheaf (A : Type u)).obj x)
       (toSpecStructureStalk x r) • m = toSpecStructureStalk x r • m :=
     AlgebraicGeometry.SheafOfModules.commStalk_smul_eq
-      (Spec.structureSheaf (A : Type u)).obj x (AlgebraicGeometry.tilde M).val
+      (AlgebraicGeometry.Spec.structureSheaf (A : Type u)).obj x (AlgebraicGeometry.tilde M).val
       (toSpecStructureStalk x r) m
-  have h2 : (SemilinearStalk.commStalkRingEquiv (Spec.structureSheaf (A : Type u)).obj x)
-      (toSpecStructureStalk x r) = (StructureSheaf.toStalk (A : Type u) x).hom r :=
+  have h2 : (SemilinearStalk.commStalkRingEquiv (AlgebraicGeometry.Spec.structureSheaf (A : Type u)).obj x)
+      (toSpecStructureStalk x r) = (AlgebraicGeometry.StructureSheaf.toStalk (A : Type u) x).hom r :=
     RingEquiv.apply_symm_apply _ _
   h1.symm.trans ((congrArg (fun s => s • m) h2).trans rfl)
 
@@ -225,8 +227,8 @@ instance isScalarTower_specStructureStalk (M : ModuleCat.{u} A) :
 sheaf of `Spec A`, as an equivalence of `A`-algebras. -/
 def specStalkAlgEquiv : (↑(specStructureStalk x) : Type u) ≃ₐ[(A : Type u)]
     ToType (TopCat.Presheaf.stalk (C := CommRingCat.{u})
-      (Spec.structureSheaf (A : Type u)).obj x) :=
-  AlgEquiv.ofCommutes (SemilinearStalk.commStalkRingEquiv (Spec.structureSheaf (A : Type u)).obj x)
+      (AlgebraicGeometry.Spec.structureSheaf (A : Type u)).obj x) :=
+  AlgEquiv.ofCommutes (SemilinearStalk.commStalkRingEquiv (AlgebraicGeometry.Spec.structureSheaf (A : Type u)).obj x)
     fun _ => RingEquiv.apply_symm_apply _ _
 
 /-- The `RingCat`-valued stalk of the structure sheaf of `Spec A` at `x` is the localization of
@@ -236,8 +238,8 @@ product of sheaves of modules uses; it is
 instance isLocalization_specStructureStalk :
     IsLocalization.AtPrime (↑(specStructureStalk x) : Type u) x.asIdeal :=
   haveI : IsLocalization.AtPrime (ToType (TopCat.Presheaf.stalk (C := CommRingCat.{u})
-      (Spec.structureSheaf (A : Type u)).obj x)) x.asIdeal :=
-    StructureSheaf.IsLocalization.to_stalk (A : Type u) x
+      (AlgebraicGeometry.Spec.structureSheaf (A : Type u)).obj x)) x.asIdeal :=
+    AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk (A : Type u) x
   IsLocalization.isLocalization_of_algEquiv _ (specStalkAlgEquiv x).symm
 
 /-- The stalk of `M̃` at `x` is the base change of `M` along the structural map
@@ -342,3 +344,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

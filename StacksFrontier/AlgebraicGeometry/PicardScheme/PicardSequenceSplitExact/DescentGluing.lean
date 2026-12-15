@@ -179,14 +179,14 @@ theorem nonempty_iso_of_pullHom_hom_eq
 /-- An invertible module on a scheme is finite locally free of rank one. -/
 private theorem isFiniteLocallyFreeOfRank_one_of_stacksIsInvertible {Z : Scheme.{u}}
     (L : Z.Modules) (hL : Stacks.SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property L) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1 :=
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1 :=
   Stacks.ModuleDescent.isFiniteLocallyFreeOfRank_one_of_isInvertible Z L
     ((Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible
       Z.presheaf _ _).mp hL)
 
 /-- A module on a scheme that is finite locally free of rank one is invertible. -/
 private theorem stacksIsInvertible_of_isFiniteLocallyFreeOfRank_one {Z : Scheme.{u}}
-    (L : Z.Modules) (hL : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1) :
+    (L : Z.Modules) (hL : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1) :
     Stacks.SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property L :=
   (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible
     Z.presheaf _ _).mpr (Stacks.ModuleDescent.isInvertible_of_isFiniteLocallyFreeOfRank_one Z L hL)
@@ -195,10 +195,10 @@ private theorem stacksIsInvertible_of_isFiniteLocallyFreeOfRank_one {Z : Scheme.
 theorem isQuasicoherent_of_isInvertible {Z : Scheme.{u}} (L : Z.Modules)
     (hL : Stacks.SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property L) :
     L.IsQuasicoherent := by
-  have h1 : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1 :=
+  have h1 : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1 :=
     isFiniteLocallyFreeOfRank_one_of_stacksIsInvertible L hL
-  have h2 : SheafOfModules.IsFiniteLocallyFree.{u, u, u} L :=
-    SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree L 1
+  have h2 : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} L :=
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree L 1
   obtain ⟨c, hc, _⟩ := h2.exists_isFiniteLocallyFreeData
   have : c.IsLocallyFreeData := hc
   exact c.quasiCoherentData.isQuasicoherent
@@ -208,18 +208,18 @@ onto the morphisms of the associated descent data. -/
 theorem bijective_toDescentData_map_of_fpqc {Z : Scheme.{u}} {ι : Type*} {Y : ι → Scheme.{u}}
     (u : ∀ i, Y i ⟶ Z) (hu : Presieve.ofArrows Y u ∈ Scheme.fpqcPrecoverage.{u} Z)
     (M N : Z.Modules) (hM : M.IsQuasicoherent) (hN : N.IsQuasicoherent) :
-    Function.Bijective ((modulePullbackPseudofunctor.toDescentData u).map : (M ⟶ N) → _) :=
-  (Pseudofunctor.bijective_toDescentData_map_iff (F := modulePullbackPseudofunctor) u M N).mpr
-    (@isSheafFor_presheafHom_fpqc Z M N hM hN ι Y u hu)
+    Function.Bijective ((AlgebraicGeometry.modulePullbackPseudofunctor.toDescentData u).map : (M ⟶ N) → _) :=
+  (Pseudofunctor.bijective_toDescentData_map_iff (F := AlgebraicGeometry.modulePullbackPseudofunctor) u M N).mpr
+    (@AlgebraicGeometry.isSheafFor_presheafHom_fpqc Z M N hM hN ι Y u hu)
 
 /-- A Picard class whose pullback along `g` vanishes has a representative whose pullback along
 `g` is isomorphic to the pullback of the structure sheaf, in the spelling of the pullback
 pseudofunctor. -/
 theorem nonempty_pullHomIso_of_schemePullbackClass_eq_zero {Y Z : Scheme.{u}} (g : Y ⟶ Z)
     (x : ofScheme Z) (hx : schemePullbackClass g x = 0) :
-    Nonempty ((modulePullbackPseudofunctor.map g.op.toLoc).toFunctor.obj
+    Nonempty ((AlgebraicGeometry.modulePullbackPseudofunctor.map g.op.toLoc).toFunctor.obj
         (picardRepresentative Z.toRingedSpace x).obj ≅
-      (modulePullbackPseudofunctor.map g.op.toLoc).toFunctor.obj
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map g.op.toLoc).toFunctor.obj
         (SheafOfModules.unit Z.ringCatSheaf)) :=
   ((schemePullbackClass_eq_zero_iff_nonempty_iso_unit g x).1 hx).map
     (fun e => e ≪≫ (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).symm)
@@ -233,12 +233,12 @@ theorem bijective_pullHom_section' {Y Z₁ Z₂ V : Scheme.{u}} (p : Y ⟶ Z₁)
     (L₁ : Z₁.Modules) (L₂ : Z₂.Modules)
     (h₁ : Stacks.SheafOfModules.IsInvertible Z₁.presheaf Z₁.ringCatSheaf.property L₁)
     (h₂ : Stacks.SheafOfModules.IsInvertible Z₂.presheaf Z₂.ringCatSheaf.property L₂)
-    (e : (modulePullbackPseudofunctor.map p.op.toLoc).toFunctor.obj L₁ ≅
-      (modulePullbackPseudofunctor.map q.op.toLoc).toFunctor.obj L₂)
+    (e : (AlgebraicGeometry.modulePullbackPseudofunctor.map p.op.toLoc).toFunctor.obj L₁ ≅
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map q.op.toLoc).toFunctor.obj L₂)
     (k₁ : V ⟶ Z₁) (k₂ : V ⟶ Z₂) (hk₁ : s ≫ p = k₁) (hk₂ : s ≫ q = k₂) :
     Function.Bijective
-      (fun a : (modulePullbackPseudofunctor.map p.op.toLoc).toFunctor.obj L₁ ⟶
-        (modulePullbackPseudofunctor.map q.op.toLoc).toFunctor.obj L₂ =>
+      (fun a : (AlgebraicGeometry.modulePullbackPseudofunctor.map p.op.toLoc).toFunctor.obj L₁ ⟶
+        (AlgebraicGeometry.modulePullbackPseudofunctor.map q.op.toLoc).toFunctor.obj L₂ =>
           pullHom a s k₁ k₂ hk₁ hk₂) := by
   subst hk₁
   subst hk₂
@@ -527,14 +527,14 @@ theorem isInvertible_of_iso {Z : Scheme.{u}} {M N : Z.Modules} (e : M ≅ N)
     (hM : Stacks.SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property M) :
     Stacks.SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property N := by
   refine stacksIsInvertible_of_isFiniteLocallyFreeOfRank_one N ?_
-  exact (Scheme.Modules.isFiniteLocallyFreeOfRank_iff N 1).mp
-    (Scheme.Modules.IsFiniteLocallyFreeOfRank.of_iso e
-      ((Scheme.Modules.isFiniteLocallyFreeOfRank_iff M 1).mpr
+  exact (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff N 1).mp
+    (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank.of_iso e
+      ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff M 1).mpr
         (isFiniteLocallyFreeOfRank_one_of_stacksIsInvertible M hM)))
 
 /-- Reading off one component of a quasi-coherent descent datum, as a functor. -/
 private def descentComponentFunctor {Z : Scheme.{u}} {ι : Type*} {Y : ι → Scheme.{u}}
-    (u : ∀ i, Y i ⟶ Z) (i : ι) : QuasicoherentDescentData u ⥤ (Y i).Modules where
+    (u : ∀ i, Y i ⟶ Z) (i : ι) : AlgebraicGeometry.QuasicoherentDescentData u ⥤ (Y i).Modules where
   obj D := D.component i
   map φ := φ.hom.hom i
 
@@ -542,10 +542,10 @@ private def descentComponentFunctor {Z : Scheme.{u}} {ι : Type*} {Y : ι → Sc
 the base**, whose pullbacks are isomorphic to the components of the datum. -/
 theorem exists_isQuasicoherent_nonempty_iso_component {Z : Scheme.{u}}
     (𝒰 : PreZeroHypercover.{u + 1} Z)
-    (h𝒰 : 𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} Z) (D : QuasicoherentDescentData 𝒰.f) :
+    (h𝒰 : 𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} Z) (D : AlgebraicGeometry.QuasicoherentDescentData 𝒰.f) :
     ∃ M : Z.Modules, M.IsQuasicoherent ∧
       ∀ i, Nonempty ((Scheme.Modules.pullback (𝒰.f i)).obj M ≅ D.component i) := by
-  obtain ⟨M, ⟨e⟩⟩ := QuasicoherentDescentData.isEffective_fpqcPrecoverage 𝒰 h𝒰 D
+  obtain ⟨M, ⟨e⟩⟩ := AlgebraicGeometry.QuasicoherentDescentData.isEffective_fpqcPrecoverage 𝒰 h𝒰 D
   exact ⟨M.obj, M.property, fun i => ⟨(descentComponentFunctor 𝒰.f i).mapIso e⟩⟩
 
 /-! ### Descent of invertibility along an fpqc covering -/
@@ -647,9 +647,9 @@ theorem isInvertible_of_pullback_fpqcCover {Y : Scheme.{u}} (M : Y.Modules)
   have hflf : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} M :=
     AlgebraicGeometry.isFiniteLocallyFree_of_pullback_fpqcCover M 𝒰 hflfi
   refine stacksIsInvertible_of_isFiniteLocallyFreeOfRank_one M
-    ((Scheme.Modules.isFiniteLocallyFreeOfRank_iff M 1).1 ?_)
+    ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff M 1).1 ?_)
   intro y
-  obtain ⟨U, hyU, I, hIfin, ⟨e⟩⟩ := (Scheme.Modules.isFiniteLocallyFree_iff M).2 hflf y
+  obtain ⟨U, hyU, I, hIfin, ⟨e⟩⟩ := (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff M).2 hflf y
   have := Scheme.instJointlySurjectivePrecoverage (P := @Flat)
   obtain ⟨i, z, hz⟩ := 𝒰.forgetQc.exists_eq y
   have := hrank i
@@ -665,7 +665,7 @@ theorem isInvertible_of_pullback_fpqcCover {Y : Scheme.{u}} (M : Y.Modules)
   have h₁ := finiteLocallyFreeRank_eq_card' ((Scheme.Modules.pullback (𝒰.f i)).obj M)
     ((𝒰.f i) ⁻¹ᵁ U) I (restrictPullbackFreeIso (𝒰.f i) M U I e) z hzU
   obtain ⟨U', hzU', ⟨e'⟩⟩ :=
-    (Scheme.Modules.isFiniteLocallyFreeOfRank_iff
+    (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff
       ((Scheme.Modules.pullback (𝒰.f i)).obj M) 1).2 (hrank i) z
   have h₂ := finiteLocallyFreeRank_eq_card' ((Scheme.Modules.pullback (𝒰.f i)).obj M)
     U' (ULift.{u, 0} (Fin 1)) e' z hzU'

@@ -56,17 +56,19 @@ import closure of Stacks 03MB, which part (1) does not.
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory Opposite
+open _root_.CategoryTheory MonoidalCategory Opposite
 open Stacks.SheafOfModules.Invertible
 open Stacks.SheafOfModules.TensorSheafification
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **Stacks 0847, part (2), existence.**  Let `X` be an algebraic space over a scheme `S` and
 let `L` be an invertible `𝒪_X`-module with a regular global section `s`.  Then there is an
@@ -101,11 +103,11 @@ theorem exists_isEffectiveCartierDivisor_associatedInvertibleSheaf_iso
         (structureRingSheaf B S hS X).property L s).toSheafOfModules :=
     inverseSheafIsoSectionIdeal (structureCommRings B S hS X)
       (structureRingSheaf B S hS X).property L s hmono
-  have hqcinv : (inverseSheaf (structureCommRings B S hS X)
-      (structureRingSheaf B S hS X).property L).IsQuasicoherentOnSite :=
+  have hqcinv : (SheafOfModules.IsQuasicoherentOnSite (inverseSheaf (structureCommRings B S hS X)
+      (structureRingSheaf B S hS X).property L)) :=
     isQuasicoherentOnSite_of_isInvertible B S hS X _ hinvinv
-  have hqc : (sectionIdealSubmodule (structureCommRings B S hS X)
-      (structureRingSheaf B S hS X).property L s).toSheafOfModules.IsQuasicoherentOnSite :=
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite (sectionIdealSubmodule (structureCommRings B S hS X)
+      (structureRingSheaf B S hS X).property L s).toSheafOfModules) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso hiso hqcinv
   obtain ⟨D, hDN⟩ := exists_definingIdealSheaf_eq_of_isQuasicoherentOnSite B S hS X
     (sectionIdealSubmodule (structureCommRings B S hS X)
@@ -133,3 +135,4 @@ theorem exists_isEffectiveCartierDivisor_associatedInvertibleSheaf_iso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

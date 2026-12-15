@@ -214,7 +214,7 @@ theorem exists_hom_projectiveSpaceAtUniverse
     (hA : Stacks.SectionsToProjectiveSpace.HasPullbackNaturality.{u})
     (hB : Stacks.SectionsToProjectiveSpace.HasUnitInvariance.{u})
     (s : Fin (n + 1) → Γ(L, ⊤)) (hs : IsOpenCover (nvCover s)) :
-    ∃ g : X ⟶ projectiveSpaceAtUniverse.{u} n, ∀ i,
+    ∃ g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n, ∀ i,
       (nvCover s i).ι ≫ g =
         Stacks.SectionsToProjectiveSpace.toProjectiveSpaceAtUniverse (chartRatio s i)
           (span_range_chartRatio s i) :=
@@ -228,7 +228,7 @@ theorem exists_hom_projectiveSpaceAtUniverse_of_generatesStalks
     (hA : Stacks.SectionsToProjectiveSpace.HasPullbackNaturality.{u})
     (hB : Stacks.SectionsToProjectiveSpace.HasUnitInvariance.{u})
     (s : Fin (n + 1) → Γ(L, ⊤)) (hs : GeneratesStalks s) :
-    ∃ g : X ⟶ projectiveSpaceAtUniverse.{u} n, ∀ i,
+    ∃ g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n, ∀ i,
       (nvCover s i).ι ≫ g =
         Stacks.SectionsToProjectiveSpace.toProjectiveSpaceAtUniverse (chartRatio s i)
           (span_range_chartRatio s i) :=
@@ -242,10 +242,10 @@ theorem exists_hom_projectiveSpaceOver_of_generatesStalks
     (hA : Stacks.SectionsToProjectiveSpace.HasPullbackNaturality.{u})
     (hB : Stacks.SectionsToProjectiveSpace.HasUnitInvariance.{u})
     (s : Fin (n + 1) → Γ(L, ⊤)) (hs : GeneratesStalks s) {S : Scheme.{u}} (f : X ⟶ S) :
-    ∃ p : X ⟶ projectiveSpaceOver n S,
+    ∃ p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S,
       p ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f ∧
-      ∀ i, (nvCover s i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f ∧
+      ∀ i, (nvCover s i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
         Stacks.SectionsToProjectiveSpace.toProjectiveSpaceAtUniverse (chartRatio s i)
           (span_range_chartRatio s i) := by
   obtain ⟨g, hg⟩ := exists_hom_projectiveSpaceAtUniverse_of_generatesStalks hA hB s hs

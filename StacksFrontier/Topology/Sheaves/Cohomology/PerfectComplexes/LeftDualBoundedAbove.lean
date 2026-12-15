@@ -35,7 +35,7 @@ variable {C : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
 
 /-- A retract of an object of `D(C)` concentrated in degrees `≤ n` is concentrated in degrees
 `≤ n`. -/
-theorem isLE_of_retract {A B : DerivedCategory C} (r : Retract A B) (n : ℤ) (hB : B.IsLE n) :
+theorem _root_.Stacks.DerivedCategory.isLE_of_retract {A B : DerivedCategory C} (r : Retract A B) (n : ℤ) (hB : B.IsLE n) :
     A.IsLE n := by
   rw [isLE_iff] at hB ⊢
   intro i hi
@@ -52,7 +52,7 @@ variable {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
 
 /-- An exact functor carries a complex concentrated in degrees `≤ n` to an object of the derived
 category concentrated in degrees `≤ n`. -/
-theorem isLE_mapDerivedCategory_obj_Q_obj (K : CochainComplex A ℤ) (n : ℤ)
+theorem _root_.Stacks.CategoryTheory.Functor.isLE_mapDerivedCategory_obj_Q_obj (K : CochainComplex A ℤ) (n : ℤ)
     [K.IsStrictlyLE n] : (F.mapDerivedCategory.obj (DerivedCategory.Q.obj K)).IsLE n := by
   have : CochainComplex.IsStrictlyLE ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) n :=
     inferInstance
@@ -80,8 +80,8 @@ theorem exists_bound_of_finset (S : Finset {ij : ℤ × ℤ // ij.1 + ij.2 = 0})
 then every point has an open neighbourhood over which `M` is concentrated in degrees `≤ b` for
 some `b`: `M|_U` is a retract of the canonical truncation `τ_{≤ b} M^•|_U` of a K-flat
 representative. -/
-theorem exists_isLE_restrict [HasDerivedCategory.{d} (Mod X.sheaf)]
-    [∀ W : Opens X, HasDerivedCategory.{d'} (Mod (X.restrict W.isOpenEmbedding).sheaf)]
+theorem exists_isLE_restrict [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)]
+    [∀ W : Opens X, HasDerivedCategory.{d'} (SheafOfModules.DerivedMonoidal.Mod (X.restrict W.isOpenEmbedding).sheaf)]
     (M N : DerivedModules X.sheaf)
     (pair : letI := derivedCategoryMonoidalCategory X; ExactPairing M N) (x : X) :
     ∃ V : Opens X, x ∈ V ∧ ∃ b : ℤ, ((restrictMod X V).mapDerivedCategory.obj M).IsLE b := by
@@ -92,9 +92,9 @@ theorem exists_isLE_restrict [HasDerivedCategory.{d} (Mod X.sheaf)]
     AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.exists_kFlatResolution X
       (DerivedCategory.Q.objPreimage N)
   have : IsIso (DerivedCategory.Q.map pM) :=
-    (DerivedCategory.isIso_Q_map_iff_quasiIso (C := Mod X.sheaf) pM).2 hpM
+    (DerivedCategory.isIso_Q_map_iff_quasiIso (C := SheafOfModules.DerivedMonoidal.Mod X.sheaf) pM).2 hpM
   have : IsIso (DerivedCategory.Q.map pN) :=
-    (DerivedCategory.isIso_Q_map_iff_quasiIso (C := Mod X.sheaf) pN).2 hpN
+    (DerivedCategory.isIso_Q_map_iff_quasiIso (C := SheafOfModules.DerivedMonoidal.Mod X.sheaf) pN).2 hpN
   obtain ⟨U, hxU, S, n, a, hR⟩ := exists_local_retract X M N pair Mc Nc
     (asIso (DerivedCategory.Q.map pM) ≪≫ DerivedCategory.Q.objObjPreimageIso M)
     (asIso (DerivedCategory.Q.map pN) ≪≫ DerivedCategory.Q.objObjPreimageIso N) hMk hNk x
@@ -110,6 +110,6 @@ theorem exists_isLE_restrict [HasDerivedCategory.{d} (Mod X.sheaf)]
       congrArg (fun ψ => ψ.val.app _ (res _ (le_topOpen_of_le X le_rfl) (a ij k)))
         (@IsIso.inv_hom_id _ _ _ _ _ (hiso ij))⟩
   exact DerivedCategory.isLE_of_retract r _
-    ((restrictMod X U).isLE_mapDerivedCategory_obj_Q_obj (Mc.truncLE (c + 1)) (c + 1))
+    ((CategoryTheory.Functor.isLE_mapDerivedCategory_obj_Q_obj (restrictMod X U) (Mc.truncLE (c + 1)) (c + 1)))
 
 end Stacks.Cohomology.LeftDualPerfect

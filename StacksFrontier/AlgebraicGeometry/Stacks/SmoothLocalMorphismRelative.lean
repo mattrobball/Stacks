@@ -142,15 +142,17 @@ its two category arguments **by name**; leaving them to unification reproduces t
 * [Stacks Project, Tag 06FM](https://stacks.math.columbia.edu/tag/06FM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Exchanging the two factors of a 2-fibre product of categories fibred in groupoids**, as a
 1-morphism of the 2-category: the apex of the canonical square over the cospan `(g, f)` maps to
@@ -161,23 +163,23 @@ Composed with the first projection of the target square it is the second project
 square, on the nose, which is what lets a statement about first projections — Stacks 045C, say —
 be read as a statement about second projections. -/
 def twoFibreProductSwapMap
-    {𝒳 𝒴 𝒲 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 𝒲 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒲 ⟶ 𝒴) :
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).pt ⟶
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt :=
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).pt ⟶
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt :=
   Bicategory.InducedBicategory.mkHom
-    ⟨TwoFibreProductOver.swap 𝒲.val.p 𝒳.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor g) (CatFiberedInGroupoids.homFunctor f),
-     TwoFibreProductOver.swap_comp_structureFunctor _ _ _ _ _⟩
+    ⟨CategoryTheory.TwoFibreProductOver.swap 𝒲.val.p 𝒳.val.p 𝒴.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g) (CategoryTheory.CatFiberedInGroupoids.homFunctor f),
+     CategoryTheory.TwoFibreProductOver.swap_comp_structureFunctor _ _ _ _ _⟩
 
 /-- Base change along `g` of a representable morphism `f` with the relative property `Q`: the
 projection to the source of `g` is representable and has `Q` too (Stacks 045C). -/
 private theorem exists_hasRelativeProperty_fst_of_baseChange
     (Q : MorphismProperty (AlgebraicSpaces B S hS))
     [Q.IsStableUnderBaseChange] [Q.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, v} B S hS)]
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    {f : 𝒳 ⟶ 𝒴} {g : 𝒵 ⟶ 𝒴} (R : Bicategory.TwoCommSq g f)
-    (hR : Bicategory.IsTwoFibreProduct R) (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {f : 𝒳 ⟶ 𝒴} {g : 𝒵 ⟶ 𝒴} (R : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R) (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (hrel : HasRelativeProperty.{u, u, u + 1, v} B S hS Q f hf) :
     ∃ h : IsRepresentableByAlgebraicSpaces B S hS R.fst.hom,
       HasRelativeProperty.{u, u, u + 1, v} B S hS Q R.fst h :=
@@ -186,7 +188,7 @@ private theorem exists_hasRelativeProperty_fst_of_baseChange
 /-- Precomposing a representable morphism that is smooth and surjective on objects with an
 equivalence keeps it so. -/
 private theorem exists_smooth_surjective_of_comp_isEquivalence
-    {𝒳' 𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳' 𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (a : 𝒳' ⟶ 𝒳) [Functor.IsEquivalence a.hom.toFunctor] (f : 𝒳 ⟶ 𝒴) (f' : 𝒳' ⟶ 𝒴)
     (h : a ≫ f = f') (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (hsm : HasRelativeProperty.{u, u, u + 1, u} B S hS (Space.smoothMorphismProperty B S hS) f hf)
@@ -200,10 +202,10 @@ private theorem exists_smooth_surjective_of_comp_isEquivalence
   have e : ∀ (V : BigFppfOver B S hS)
       (y : BigFppfOver B V.left.obj V.left.property ⥤ 𝒴.val.obj), y ⋙ 𝒴.val.p = Over.map V.hom →
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map V.hom) 𝒳'.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor (a ≫ f)))
-        (TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor f))) :=
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒳'.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor (a ≫ f)))
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f))) :=
     fun V y hy => nonempty_equivalenceOver_fst_of_equivalence_source B S hS a.hom f.hom V y hy
   exact ⟨isRepresentableByAlgebraicSpaces_of_forall_nonempty_equivalenceOver_fst e hf,
     relativeProperty_of_forall_nonempty_equivalenceOver_fst B S hS _ f (a ≫ f) e hsm,
@@ -212,12 +214,12 @@ private theorem exists_smooth_surjective_of_comp_isEquivalence
 /-- Two 1-morphisms inducing the same morphism of representing presheaves are 2-isomorphic
 (the uniqueness half of Stacks 04SW). -/
 private theorem nonempty_iso_of_representingMap_eq
-    {𝒜 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒜 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒜.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒜.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒞.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+      𝒞.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     {a a' : 𝒜 ⟶ 𝒞}
     (h : representingMap B S hS 𝒜 𝒞 F G eF eG a = representingMap B S hS 𝒜 𝒞 F G eF eG a') :
     Nonempty (a ≅ a') := by
@@ -227,12 +229,12 @@ private theorem nonempty_iso_of_representingMap_eq
 /-- Precomposing with the backward 1-morphism of a representing equivalence does not change the
 induced morphism of representing presheaves. -/
 private theorem representingMap_equivalenceOverInvMap_comp
-    {𝒳 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒞.val.p (presheafOfCategories (G ⋙ typeToCat)).p) (g : 𝒳 ⟶ 𝒞) :
+      𝒞.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) (g : 𝒳 ⟶ 𝒞) :
     representingMap B S hS (fibredCategory B S hS F) 𝒞 F G
         (StacksRepresentableCFG.EquivalenceOver.refl _) eG
         (equivalenceOverInvMap B S hS F eF ≫ g) = representingMap B S hS 𝒳 𝒞 F G eF eG g := by
@@ -255,7 +257,7 @@ theorem hasPropertyOnSomeSmoothDiagram_of_hasRelativeProperty
     [(spaceProperty B S hS P).IsStableUnderBaseChange]
     [(spaceProperty B S hS P).IsLocalAtTarget
       (Space.Topology.fppf.precoverage.{u, v} B S hS)]
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (h𝒴 : IsAlgebraicStack.{u, w} B S hS 𝒴.val)
     (f : 𝒳 ⟶ 𝒴)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
@@ -273,14 +275,14 @@ theorem hasPropertyOnSomeSmoothDiagram_of_hasRelativeProperty
       (Space.surjectiveMorphismProperty B S hS) pMor hp :=
     fun V y hy G hG he => (hkprop V y hy G hG he).1
   -- the canonical 2-fibre product square, in both orders of its two factors
-  set R : Bicategory.TwoCommSq pMor f :=
-    CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} pMor f
-  set R' : Bicategory.TwoCommSq f pMor :=
-    CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f pMor
-  have hR : Bicategory.IsTwoFibreProduct R :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} pMor f
-  have hR' : Bicategory.IsTwoFibreProduct R' :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f pMor
+  set R : CategoryTheory.Bicategory.TwoCommSq pMor f :=
+    CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} pMor f
+  set R' : CategoryTheory.Bicategory.TwoCommSq f pMor :=
+    CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f pMor
+  have hR : CategoryTheory.Bicategory.IsTwoFibreProduct R :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} pMor f
+  have hR' : CategoryTheory.Bicategory.IsTwoFibreProduct R' :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f pMor
   -- the projection to the slice is the base change of `f`, so it has the relative property
   obtain ⟨hreprfst, hrelfst⟩ := exists_hasRelativeProperty_fst_of_baseChange B S hS
     (spaceProperty B S hS P) R hR hf hrel
@@ -291,7 +293,7 @@ theorem hasPropertyOnSomeSmoothDiagram_of_hasRelativeProperty
     (Space.surjectiveMorphismProperty B S hS) R' hR' hp hpsu
   -- and then across the exchange of the two factors
   have hswEquiv : Functor.IsEquivalence (twoFibreProductSwapMap B S hS f pMor).hom.toFunctor := by
-    change Functor.IsEquivalence (TwoFibreProductOver.swap _ _ _ _ _)
+    change Functor.IsEquivalence (CategoryTheory.TwoFibreProductOver.swap _ _ _ _ _)
     infer_instance
   obtain ⟨hreprsnd, hsmsnd, hsusnd⟩ := exists_smooth_surjective_of_comp_isEquivalence B S hS
     (twoFibreProductSwapMap B S hS f pMor) R'.fst R.snd rfl hreprfst' hsmfst' hsufst'
@@ -301,63 +303,63 @@ theorem hasPropertyOnSomeSmoothDiagram_of_hasRelativeProperty
     (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS W)
   -- read the comparison against the apex of the canonical square, not against `twoFibreProduct`
   let eU : StacksRepresentableCFG.EquivalenceOver R.pt.val.p
-    (presheafOfCategories (U ⋙ typeToCat)).p := eU₀
+    (CategoryTheory.presheafOfCategories (U ⋙ typeToCat)).p := eU₀
   -- the top horizontal morphism of the diagram, and its property
   set hTop := representingMap B S hS R.pt (schemeFibredCategory B S hS W) U (yoneda.obj W)
-    eU (PresheafOfCategories.sliceElementsEquivalenceOver W) R.fst
+    eU (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) R.fst
   have hPh : P hTop :=
     (hasRelativeProperty_iff_prop_representingMap.{u, v} B S hS (spaceProperty B S hS P)
       R.fst hreprfst U (yoneda.obj W) hU (isAlgebraicSpace_yoneda B S hS W) eU
-      (PresheafOfCategories.sliceElementsEquivalenceOver W)).1 hrelfst
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W)).1 hrelfst
   refine ⟨U, yoneda.obj W, hU, isAlgebraicSpace_yoneda B S hS W,
     equivalenceOverInvMap B S hS U eU ≫ R.snd,
     equivalenceOverInvMap B S hS (yoneda.obj W)
-      (PresheafOfCategories.sliceElementsEquivalenceOver W) ≫ pMor,
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) ≫ pMor,
     hTop, ?_, ?_, ?_, ?_, hPh⟩
   · -- the invertible 2-cell, from the uniqueness half of Stacks 04SW
     have hleft : representingMap B S hS (fibredCategory B S hS U)
         (schemeFibredCategory B S hS W) U (yoneda.obj W)
         (StacksRepresentableCFG.EquivalenceOver.refl _)
-        (PresheafOfCategories.sliceElementsEquivalenceOver W)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W)
         ((associatedMap B S hS hTop).val ≫ equivalenceOverInvMap B S hS (yoneda.obj W)
-          (PresheafOfCategories.sliceElementsEquivalenceOver W)) = hTop := by
+          (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W)) = hTop := by
       rw [representingMap_comp (𝒜 := fibredCategory B S hS U)
         (ℬ := fibredCategory B S hS (yoneda.obj W))
         (𝒞 := schemeFibredCategory B S hS W) B S hS U (yoneda.obj W) (yoneda.obj W)
         (StacksRepresentableCFG.EquivalenceOver.refl _)
         (StacksRepresentableCFG.EquivalenceOver.refl _)
-        (PresheafOfCategories.sliceElementsEquivalenceOver W),
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W),
         representingMap_associatedMap]
       rw [representingMap_equivalenceOverInvMap (𝒳 := schemeFibredCategory B S hS W) B S hS
-        (yoneda.obj W) (PresheafOfCategories.sliceElementsEquivalenceOver W), Category.comp_id]
+        (yoneda.obj W) (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W), Category.comp_id]
     have hright : representingMap B S hS (fibredCategory B S hS U)
         (schemeFibredCategory B S hS W) U (yoneda.obj W)
         (StacksRepresentableCFG.EquivalenceOver.refl _)
-        (PresheafOfCategories.sliceElementsEquivalenceOver W)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W)
         (equivalenceOverInvMap B S hS U eU ≫ R.fst) = hTop :=
       representingMap_equivalenceOverInvMap_comp B S hS U _ eU _ R.fst
     obtain ⟨e⟩ := nonempty_iso_of_representingMap_eq (𝒜 := fibredCategory B S hS U)
       (𝒞 := schemeFibredCategory B S hS W) B S hS U (yoneda.obj W)
       (StacksRepresentableCFG.EquivalenceOver.refl _)
-      (PresheafOfCategories.sliceElementsEquivalenceOver W) (hleft.trans hright.symm)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) (hleft.trans hright.symm)
     exact ⟨Bicategory.whiskerRightIso e pMor ≪≫
       Bicategory.whiskerLeftIso (equivalenceOverInvMap B S hS U eU) R.iso⟩
   · exact isRelativelySmooth_comp B S hS (equivalenceOverInvMap B S hS U eU) R.snd
       (isRelativelySmooth_equivalenceOverInvMap B S hS U hU eU) ⟨hreprsnd, hsmsnd⟩
   · exact isSurjectiveOnObjects_comp B S hS (fibredCategory B S hS U).val.p R.pt.val.p 𝒳.val.p
-      (CatFiberedInGroupoids.homFunctor (equivalenceOverInvMap B S hS U eU))
-      (CatFiberedInGroupoids.homFunctor R.snd)
-      (CatFiberedInGroupoids.homFunctor_comp_p R.snd)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (equivalenceOverInvMap B S hS U eU))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor R.snd)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p R.snd)
       (isSurjectiveOnObjects_equivalenceOverInvMap B S hS U eU)
       ((isSurjectiveOnObjects_iff_isRelativelySurjective.{u, u, u + 1, u} B S hS R.snd
         hreprsnd).2 hsusnd)
   · exact isRelativelySmooth_comp B S hS
       (equivalenceOverInvMap B S hS (yoneda.obj W)
-        (PresheafOfCategories.sliceElementsEquivalenceOver W)) pMor
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W)) pMor
       (isRelativelySmooth_equivalenceOverInvMap
         (𝒳 := schemeFibredCategory B S hS W) B S hS (yoneda.obj W)
         (isAlgebraicSpace_yoneda B S hS W)
-        (PresheafOfCategories.sliceElementsEquivalenceOver W)) ⟨hp, hpsm⟩
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W)) ⟨hp, hpsm⟩
 
 /-- **Condition (2) of Stacks 06FM base-changes along a scheme-valued point.** Given a smooth
 diagram over `f : 𝒳 ⟶ 𝒴` whose left vertical 1-morphism is surjective on objects and whose top
@@ -376,14 +378,14 @@ theorem hasPropertyOnSomeSmoothDiagram_schemePointBaseChange
     [(spaceProperty B S hS P).IsStableUnderBaseChange]
     [(spaceProperty B S hS P).IsLocalAtTarget
       (Space.Topology.fppf.precoverage.{u, v} B S hS)]
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴)
     (Z : BigFppfOver B S hS)
     (z : BigFppfOver B Z.left.obj Z.left.property ⥤ 𝒴.val.obj)
     (hz : z ⋙ 𝒴.val.p = Over.map Z.hom)
     (hsome : HasPropertyOnSomeSmoothDiagram B S hS P f) :
     HasPropertyOnSomeSmoothDiagram B S hS P
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (schemeSliceMap B S hS Z z hz) f).fst := by
   obtain ⟨U, V, hU, hV, a, b, h, ⟨η⟩, ha, hsurj, hb, hPh⟩ := hsome
   -- the 1-morphism attached to `h`, and its relative property
@@ -400,11 +402,11 @@ theorem hasPropertyOnSomeSmoothDiagram_schemePointBaseChange
       (StacksRepresentableCFG.EquivalenceOver.refl _)).2 ?_
     rwa [representingMap_associatedMap]
   -- the base change of the right-hand leg along the point
-  set E : Bicategory.TwoCommSq (schemeSliceMap B S hS Z z hz) b :=
-    CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  set E : CategoryTheory.Bicategory.TwoCommSq (schemeSliceMap B S hS Z z hz) b :=
+    CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       (schemeSliceMap B S hS Z z hz) b
-  have hE : Bicategory.IsTwoFibreProduct E :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have hE : CategoryTheory.Bicategory.IsTwoFibreProduct E :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (schemeSliceMap B S hS Z z hz) b
   obtain ⟨hEfstRep, hEfstSm⟩ := exists_hasRelativeProperty_fst_of_baseChange B S hS
     (Space.smoothMorphismProperty B S hS) E hE hb.1 hb.2
@@ -413,13 +415,13 @@ theorem hasPropertyOnSomeSmoothDiagram_schemePointBaseChange
     (schemeSliceMap B S hS Z z hz).hom b.hom hb.1
     (isRepresentableByAlgebraicSpace_schemeSlice B S hS Z)
   let eE : StacksRepresentableCFG.EquivalenceOver E.pt.val.p
-    (presheafOfCategories (V₁ ⋙ typeToCat)).p := eE₀
+    (CategoryTheory.presheafOfCategories (V₁ ⋙ typeToCat)).p := eE₀
   -- the base change of `h` along the right-hand leg
-  set F' : Bicategory.TwoCommSq E.snd (associatedMap B S hS h).val :=
-    CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} E.snd
+  set F' : CategoryTheory.Bicategory.TwoCommSq E.snd (associatedMap B S hS h).val :=
+    CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} E.snd
       (associatedMap B S hS h).val
-  have hF' : Bicategory.IsTwoFibreProduct F' :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} E.snd
+  have hF' : CategoryTheory.Bicategory.IsTwoFibreProduct F' :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} E.snd
       (associatedMap B S hS h).val
   obtain ⟨hF'fstRep, hF'fstRel⟩ := exists_hasRelativeProperty_fst_of_baseChange B S hS
     (spaceProperty B S hS P) F' hF' hMorRep hMorRel
@@ -427,19 +429,19 @@ theorem hasPropertyOnSomeSmoothDiagram_schemePointBaseChange
     (fibredCategory B S hS V) E.pt (fibredCategory B S hS U) E.snd.hom
     (associatedMap B S hS h).val.hom hMorRep ⟨V₁, hV₁, ⟨eE⟩⟩
   let eA : StacksRepresentableCFG.EquivalenceOver F'.pt.val.p
-    (presheafOfCategories (A ⋙ typeToCat)).p := eA₀
+    (CategoryTheory.presheafOfCategories (A ⋙ typeToCat)).p := eA₀
   set hTop := representingMap B S hS F'.pt E.pt A V₁ eA eE F'.fst with hTopDef
   have hPTop : P hTop :=
     (hasRelativeProperty_iff_prop_representingMap.{u, v} B S hS (spaceProperty B S hS P)
       F'.fst hF'fstRep A V₁ hA hV₁ eA eE).1 hF'fstRel
   -- the base change of the left-hand leg along the point
-  set K : Bicategory.TwoCommSq (schemeSliceMap B S hS Z z hz) f :=
-    CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  set K : CategoryTheory.Bicategory.TwoCommSq (schemeSliceMap B S hS Z z hz) f :=
+    CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       (schemeSliceMap B S hS Z z hz) f
-  set D : Bicategory.TwoCommSq K.snd a :=
-    CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} K.snd a
-  have hD : Bicategory.IsTwoFibreProduct D :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} K.snd a
+  set D : CategoryTheory.Bicategory.TwoCommSq K.snd a :=
+    CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} K.snd a
+  have hD : CategoryTheory.Bicategory.IsTwoFibreProduct D :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} K.snd a
   have haSu : HasRelativeProperty.{u, u, u + 1, u} B S hS
       (Space.surjectiveMorphismProperty B S hS) a ha.1 :=
     (isSurjectiveOnObjects_iff_isRelativelySurjective.{u, u, u + 1, u} B S hS a ha.1).1 hsurj
@@ -448,70 +450,70 @@ theorem hasPropertyOnSomeSmoothDiagram_schemePointBaseChange
   obtain ⟨_, hDfstSu⟩ := exists_hasRelativeProperty_fst_of_baseChange B S hS
     (Space.surjectiveMorphismProperty B S hS) D hD ha.1 haSu
   -- the cancellation, into the common target `(Sch/Z) ×_𝒴 S_U`
-  have hcf : (CatFiberedInGroupoids.homFunctor a ⋙ CatFiberedInGroupoids.homFunctor f) ⋙
+  have hcf : (CategoryTheory.CatFiberedInGroupoids.homFunctor a ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor f) ⋙
       𝒴.val.p = (fibredCategory B S hS U).val.p := by
-    rw [Functor.assoc, CatFiberedInGroupoids.homFunctor_comp_p f,
-      CatFiberedInGroupoids.homFunctor_comp_p a]
-  have htarget : (TwoFibreProductOver.structureFunctor (Over.map Z.hom)
+    rw [Functor.assoc, CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f,
+      CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a]
+  have htarget : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map Z.hom)
       (fibredCategory B S hS U).val.p 𝒴.val.p z
-      (CatFiberedInGroupoids.homFunctor a ⋙
-        CatFiberedInGroupoids.homFunctor f)).IsFiberedInGroupoids :=
-    TwoFibreProductOver.isFiberedInGroupoids (Over.map Z.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor a ⋙
+        CategoryTheory.CatFiberedInGroupoids.homFunctor f))) :=
+    CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids (Over.map Z.hom)
       (fibredCategory B S hS U).val.p 𝒴.val.p z
-      (CatFiberedInGroupoids.homFunctor a ⋙ CatFiberedInGroupoids.homFunctor f)
-      (Functor.IsFiberedInGroupoids.over_map Z.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor a ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_map Z.hom)
       (fibredCategory B S hS U).isFiberedInGroupoids 𝒴.isFiberedInGroupoids hz hcf
   have hθrefl : ∀ uu : (fibredCategory B S hS U).val.obj,
       𝒴.val.p.IsHomLift (𝟙 ((fibredCategory B S hS U).val.p.obj uu))
-        ((Iso.refl (CatFiberedInGroupoids.homFunctor a ⋙
-          CatFiberedInGroupoids.homFunctor f)).hom.app uu) := by
+        ((Iso.refl (CategoryTheory.CatFiberedInGroupoids.homFunctor a ⋙
+          CategoryTheory.CatFiberedInGroupoids.homFunctor f)).hom.app uu) := by
     intro uu
     have hbb : (fibredCategory B S hS U).val.p.obj uu =
-        𝒴.val.p.obj ((CatFiberedInGroupoids.homFunctor a ⋙
-          CatFiberedInGroupoids.homFunctor f).obj uu) :=
+        𝒴.val.p.obj ((CategoryTheory.CatFiberedInGroupoids.homFunctor a ⋙
+          CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj uu) :=
       (Functor.congr_obj hcf uu).symm
     rw [hbb]
-    change 𝒴.val.p.IsHomLift _ (𝟙 ((CatFiberedInGroupoids.homFunctor a ⋙
-      CatFiberedInGroupoids.homFunctor f).obj uu))
+    change 𝒴.val.p.IsHomLift _ (𝟙 ((CategoryTheory.CatFiberedInGroupoids.homFunctor a ⋙
+      CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj uu))
     infer_instance
-  set targetP := TwoFibreProductOver.structureFunctor (Over.map Z.hom)
+  set targetP := CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map Z.hom)
     (fibredCategory B S hS U).val.p 𝒴.val.p z
-    (CatFiberedInGroupoids.homFunctor a ⋙ CatFiberedInGroupoids.homFunctor f)
-  set cancD := TwoFibreProductOver.cancelSnd (Over.map Z.hom) 𝒳.val.p 𝒴.val.p
-    (fibredCategory B S hS U).val.p z (CatFiberedInGroupoids.homFunctor f)
-    (CatFiberedInGroupoids.homFunctor a)
-    (CatFiberedInGroupoids.homFunctor a ⋙ CatFiberedInGroupoids.homFunctor f)
-    (CatFiberedInGroupoids.homFunctor_comp_p f) (Iso.refl _) hθrefl
-  set cancF := TwoFibreProductOver.cancelSnd (Over.map Z.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor a ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+  set cancD := CategoryTheory.TwoFibreProductOver.cancelSnd (Over.map Z.hom) 𝒳.val.p 𝒴.val.p
+    (fibredCategory B S hS U).val.p z (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor a)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor a ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) (Iso.refl _) hθrefl
+  set cancF := CategoryTheory.TwoFibreProductOver.cancelSnd (Over.map Z.hom)
     (fibredCategory B S hS V).val.p 𝒴.val.p (fibredCategory B S hS U).val.p z
-    (CatFiberedInGroupoids.homFunctor b)
-    (CatFiberedInGroupoids.homFunctor (associatedMap B S hS h).val)
-    (CatFiberedInGroupoids.homFunctor a ⋙ CatFiberedInGroupoids.homFunctor f)
-    (CatFiberedInGroupoids.homFunctor_comp_p b)
-    (CatFiberedInGroupoids.underlyingIso η) (fun x => η.hom.hom.isHomLift' x)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor b)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (associatedMap B S hS h).val)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor a ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p b)
+    (CategoryTheory.CatFiberedInGroupoids.underlyingIso η) (fun x => η.hom.hom.isHomLift' x)
   have hcancDstr : cancD ⋙ targetP = D.pt.val.p :=
-    TwoFibreProductOver.cancelSnd_comp_structureFunctor (Over.map Z.hom) 𝒳.val.p 𝒴.val.p
-      (fibredCategory B S hS U).val.p z (CatFiberedInGroupoids.homFunctor f)
-      (CatFiberedInGroupoids.homFunctor a)
-      (CatFiberedInGroupoids.homFunctor a ⋙ CatFiberedInGroupoids.homFunctor f)
-      (CatFiberedInGroupoids.homFunctor_comp_p f) (Iso.refl _) hθrefl
+    CategoryTheory.TwoFibreProductOver.cancelSnd_comp_structureFunctor (Over.map Z.hom) 𝒳.val.p 𝒴.val.p
+      (fibredCategory B S hS U).val.p z (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor a)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor a ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) (Iso.refl _) hθrefl
   have hcancFstr : cancF ⋙ targetP = F'.pt.val.p :=
-    TwoFibreProductOver.cancelSnd_comp_structureFunctor (Over.map Z.hom)
+    CategoryTheory.TwoFibreProductOver.cancelSnd_comp_structureFunctor (Over.map Z.hom)
       (fibredCategory B S hS V).val.p 𝒴.val.p (fibredCategory B S hS U).val.p z
-      (CatFiberedInGroupoids.homFunctor b)
-      (CatFiberedInGroupoids.homFunctor (associatedMap B S hS h).val)
-      (CatFiberedInGroupoids.homFunctor a ⋙ CatFiberedInGroupoids.homFunctor f)
-      (CatFiberedInGroupoids.homFunctor_comp_p b)
-      (CatFiberedInGroupoids.underlyingIso η) (fun x => η.hom.hom.isHomLift' x)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor b)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (associatedMap B S hS h).val)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor a ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p b)
+      (CategoryTheory.CatFiberedInGroupoids.underlyingIso η) (fun x => η.hom.hom.isHomLift' x)
   obtain ⟨FD, hFD, ηD, εD, hηD, hεD⟩ :=
-    Functor.IsFiberedInGroupoids.isEquivalence_over D.pt.val.p targetP
+    CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over D.pt.val.p targetP
       D.pt.isFiberedInGroupoids htarget cancD hcancDstr
-      (TwoFibreProductOver.isEquivalence_cancelSnd (Over.map Z.hom) 𝒳.val.p 𝒴.val.p
-        (fibredCategory B S hS U).val.p z (CatFiberedInGroupoids.homFunctor f)
-        (CatFiberedInGroupoids.homFunctor a)
-        (CatFiberedInGroupoids.homFunctor a ⋙ CatFiberedInGroupoids.homFunctor f)
-        (CatFiberedInGroupoids.homFunctor_comp_p f)
-        (CatFiberedInGroupoids.homFunctor_comp_p a) (Iso.refl _) hθrefl)
+      (CategoryTheory.TwoFibreProductOver.isEquivalence_cancelSnd (Over.map Z.hom) 𝒳.val.p 𝒴.val.p
+        (fibredCategory B S hS U).val.p z (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor a)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor a ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a) (Iso.refl _) hθrefl)
   have hwc : (cancF ⋙ FD) ⋙ D.pt.val.p = F'.pt.val.p :=
     (congrArg (fun k : _ ⥤ BigFppfOver B S hS => cancF ⋙ k) hFD).trans hcancFstr
   set cMor : F'.pt ⟶ D.pt := Bicategory.InducedBicategory.mkHom ⟨cancF ⋙ FD, hwc⟩
@@ -519,14 +521,14 @@ theorem hasPropertyOnSomeSmoothDiagram_schemePointBaseChange
     (CategoryTheory.Equivalence.mk cancD FD ηD.symm εD).symm.isEquivalence_functor
   have hcEquiv : Functor.IsEquivalence cMor.hom.toFunctor := by
     change Functor.IsEquivalence (cancF ⋙ FD)
-    have h1 := TwoFibreProductOver.isEquivalence_cancelSnd (Over.map Z.hom)
+    have h1 := CategoryTheory.TwoFibreProductOver.isEquivalence_cancelSnd (Over.map Z.hom)
       (fibredCategory B S hS V).val.p 𝒴.val.p (fibredCategory B S hS U).val.p z
-      (CatFiberedInGroupoids.homFunctor b)
-      (CatFiberedInGroupoids.homFunctor (associatedMap B S hS h).val)
-      (CatFiberedInGroupoids.homFunctor a ⋙ CatFiberedInGroupoids.homFunctor f)
-      (CatFiberedInGroupoids.homFunctor_comp_p b)
-      (CatFiberedInGroupoids.homFunctor_comp_p (associatedMap B S hS h).val)
-      (CatFiberedInGroupoids.underlyingIso η) (fun x => η.hom.hom.isHomLift' x)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor b)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (associatedMap B S hS h).val)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor a ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p b)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (associatedMap B S hS h).val)
+      (CategoryTheory.CatFiberedInGroupoids.underlyingIso η) (fun x => η.hom.hom.isHomLift' x)
     infer_instance
   obtain ⟨hαRep, hαSm, hαSu⟩ := exists_smooth_surjective_of_comp_isEquivalence B S hS cMor D.fst
     (cMor ≫ D.fst) rfl hDfstRep hDfstSm hDfstSu
@@ -535,10 +537,10 @@ theorem hasPropertyOnSomeSmoothDiagram_schemePointBaseChange
     equivalenceOverInvMap B S hS V₁ eE ≫ E.fst,
     hTop, ?_, ?_, ?_, ?_, hPTop⟩
   · -- the comparison 2-cell between the two iterated products, over the slice
-    set fstT := TwoFibreProductOver.fst (Over.map Z.hom) (fibredCategory B S hS U).val.p
-      𝒴.val.p z (CatFiberedInGroupoids.homFunctor a ⋙ CatFiberedInGroupoids.homFunctor f)
-    let ι : CatFiberedInGroupoids.homFunctor (F'.fst ≫ E.fst) ≅
-        CatFiberedInGroupoids.homFunctor (cMor ≫ (D.fst ≫ K.fst)) :=
+    set fstT := CategoryTheory.TwoFibreProductOver.fst (Over.map Z.hom) (fibredCategory B S hS U).val.p
+      𝒴.val.p z (CategoryTheory.CatFiberedInGroupoids.homFunctor a ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+    let ι : CategoryTheory.CatFiberedInGroupoids.homFunctor (F'.fst ≫ E.fst) ≅
+        CategoryTheory.CatFiberedInGroupoids.homFunctor (cMor ≫ (D.fst ≫ K.fst)) :=
       { hom := Functor.whiskerLeft cancF (Functor.whiskerRight εD.inv fstT)
         inv := Functor.whiskerLeft cancF (Functor.whiskerRight εD.hom fstT)
         hom_inv_id := by
@@ -562,7 +564,7 @@ theorem hasPropertyOnSomeSmoothDiagram_schemePointBaseChange
           (εD.app (cancF.obj x)) (hεD (cancF.obj x))
       have h2 : (Over.map Z.hom).IsHomLift (𝟙 (targetP.obj (cancF.obj x)))
           (fstT.map (εD.inv.app (cancF.obj x))) :=
-        Functor.isHomLift_map_of_comp_eq TwoFibreProductOver.fst_comp_eq
+        CategoryTheory.Functor.isHomLift_map_of_comp_eq CategoryTheory.TwoFibreProductOver.fst_comp_eq
           (𝟙 (targetP.obj (cancF.obj x))) (εD.inv.app (cancF.obj x))
       have hb2 : targetP.obj (cancF.obj x) = F'.pt.val.p.obj x :=
         Functor.congr_obj hcancFstr x
@@ -603,9 +605,9 @@ theorem hasPropertyOnSomeSmoothDiagram_schemePointBaseChange
       (isRelativelySmooth_equivalenceOverInvMap (𝒳 := F'.pt) B S hS A hA eA) ⟨hαRep, hαSm⟩
   · exact isSurjectiveOnObjects_comp B S hS
       (fibredCategory B S hS A).val.p F'.pt.val.p K.pt.val.p
-      (CatFiberedInGroupoids.homFunctor (equivalenceOverInvMap B S hS A eA))
-      (CatFiberedInGroupoids.homFunctor (cMor ≫ D.fst))
-      (CatFiberedInGroupoids.homFunctor_comp_p (cMor ≫ D.fst))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (equivalenceOverInvMap B S hS A eA))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (cMor ≫ D.fst))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (cMor ≫ D.fst))
       (isSurjectiveOnObjects_equivalenceOverInvMap (𝒳 := F'.pt) B S hS A eA)
       ((isSurjectiveOnObjects_iff_isRelativelySurjective.{u, u, u + 1, u} B S hS
         (cMor ≫ D.fst) hαRep).2 hαSu)
@@ -630,7 +632,7 @@ theorem hasRelativeProperty_of_hasPropertyOnSomeSmoothDiagram
     [(spaceProperty B S hS P).IsStableUnderBaseChange]
     [(spaceProperty B S hS P).IsLocalAtTarget
       (Space.Topology.fppf.precoverage.{u, v} B S hS)]
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (hsome : HasPropertyOnSomeSmoothDiagram B S hS P f) :
@@ -638,18 +640,18 @@ theorem hasRelativeProperty_of_hasPropertyOnSomeSmoothDiagram
   intro Z z hz T hT he
   refine (prop_algebraicSpaceMap_iff B S hS (spaceProperty B S hS P) Z T hT).2 ?_
   obtain ⟨eT⟩ := he
-  have hΛ : IsAlgebraicSpace B S hS ((OverShriek.relocalizePresheafFunctor Z.hom).obj T) :=
+  have hΛ : IsAlgebraicSpace B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor Z.hom).obj T) :=
     isAlgebraicSpace_viewOver B Z.left.obj S Z.left.property hS Z.hom T hT
   have hreloc := representingMap_relocalizeFibre B S hS Z f z T eT hz
   have hgoal := prop_representingMap_of_hasPropertyOnSomeSmoothDiagram B S hS P hP
-      (𝒳 := (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (𝒳 := (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (schemeSliceMap B S hS Z z hz) f).pt)
       (𝒴 := schemeSlice B S hS Z)
-      ((OverShriek.relocalizePresheafFunctor Z.hom).obj T) (yoneda.obj Z) hΛ
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor Z.hom).obj T) (yoneda.obj Z) hΛ
       (isAlgebraicSpace_yoneda B S hS Z)
       (relocalizeFibreEquivalence B S hS Z f z T eT)
       (schemeSliceEquivalenceOver B S hS Z)
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (schemeSliceMap B S hS Z z hz) f).fst
       (hasPropertyOnSomeSmoothDiagram_schemePointBaseChange B S hS P f Z z hz hsome)
   rwa [hreloc] at hgoal
@@ -670,7 +672,7 @@ theorem hasPropertyOnSomeSmoothDiagram_iff_relative
     [(spaceProperty B S hS P).IsStableUnderBaseChange]
     [(spaceProperty B S hS P).IsLocalAtTarget
       (Space.Topology.fppf.precoverage.{u, v} B S hS)]
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (_h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (h𝒴 : IsAlgebraicStack.{u, w} B S hS 𝒴.val)
     (f : 𝒳 ⟶ 𝒴)
@@ -683,3 +685,4 @@ theorem hasPropertyOnSomeSmoothDiagram_iff_relative
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

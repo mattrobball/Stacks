@@ -62,36 +62,38 @@ this is what turns the two finiteness statements into Stacks 0AHC.
 * [Stacks Project, Tag 0469](https://stacks.math.columbia.edu/tag/0469)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- For a morphism `f` of algebraic spaces which is surjective as a morphism of fppf sheaves, a
 morphism `a` from a scheme `U` to its target, and an étale surjective atlas `atlasT` of the fibre
 product of `a` and `f`, the induced scheme morphism to `U` is refined by an fppf covering of
 `U`. -/
 theorem exists_fppf_refinement_of_isLocallySurjective
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
     (hf : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) f)
     {U Q : BigFppfOver B S hS} (a : yoneda.obj U ⟶ Y) (atlasT : yoneda.obj Q ⟶ pullback a f)
     (hatlasTSurj : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) atlasT)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) atlasT)
     (hqX : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) atlasT) :
-    ∃ 𝒰 : Scheme.Cover.{u + 1, u} Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj U),
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) atlasT) :
+    ∃ 𝒰 : AlgebraicGeometry.Scheme.Cover.{u + 1, u} AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj U),
       Nonempty (𝒰.toPreZeroHypercover.Hom (PreZeroHypercover.singleton.{u + 1, u, u + 1}
         ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (atlasT ≫ pullback.fst a f))))) := by
-  let Tsch : BigFppfOver B S hS ⥤ Scheme.{u} := BigFppfOver.toScheme B S hS
+  let Tsch : BigFppfOver B S hS ⥤ AlgebraicGeometry.Scheme.{u} := BigFppfOver.toScheme B S hS
   let qUsite : Q ⟶ U := yoneda.preimage (atlasT ≫ pullback.fst a f)
   let aElem : Y.obj (Opposite.op U) := yonedaEquiv a
   obtain ⟨E, hE, hEimage⟩ :=
     BigFppfOver.exists_isCovering_of_mem_topology B S hS (hf.imageSieve_mem aElem)
-  let coverU : Scheme.Cover.{u + 1, u} Scheme.fppfPrecoverage (Tsch.obj U) := by
+  let coverU : AlgebraicGeometry.Scheme.Cover.{u + 1, u} AlgebraicGeometry.Scheme.fppfPrecoverage (Tsch.obj U) := by
     have hFppf : AlgebraicGeometry.IsFppfCovering
         ⟨(BigFppfOver.forget B S hS).obj U, E.map (BigFppfOver.forget B S hS)⟩ :=
       B.isFppfCovering_of_isCovering hE
@@ -114,12 +116,12 @@ theorem exists_fppf_refinement_of_isLocallySurjective
       IsPullback (li i) (yoneda.map (ri i)) atlasT (mi i) := by
     simpa [li, ri] using hqX.rep.isPullback (mi i)
   let localCover (i : E.I₀) :
-      Scheme.Cover.{u + 1, u} Scheme.fppfPrecoverage (Tsch.obj (E.X i)) := by
-    have : Etale (Tsch.map (ri i)) := hqX.property (mi i) (li i) (ri i) (hAtlasPB i)
-    have : Surjective (Tsch.map (ri i)) := hatlasTSurj.property (mi i) (li i) (ri i) (hAtlasPB i)
+      AlgebraicGeometry.Scheme.Cover.{u + 1, u} AlgebraicGeometry.Scheme.fppfPrecoverage (Tsch.obj (E.X i)) := by
+    have : AlgebraicGeometry.Etale (Tsch.map (ri i)) := hqX.property (mi i) (li i) (ri i) (hAtlasPB i)
+    have : AlgebraicGeometry.Surjective (Tsch.map (ri i)) := hatlasTSurj.property (mi i) (li i) (ri i) (hAtlasPB i)
     refine ⟨PreZeroHypercover.singleton (Tsch.map (ri i)), ?_⟩
     simpa only [PreZeroHypercover.presieve₀_singleton] using
-      Scheme.Hom.singleton_mem_fppfPrecoverage (Tsch.map (ri i))
+      AlgebraicGeometry.Scheme.Hom.singleton_mem_fppfPrecoverage (Tsch.map (ri i))
   have hfactor' (i : E.I₀) : yoneda.preimage (li i) ≫ qUsite = ri i ≫ E.f i := by
     apply yoneda.map_injective
     simpa [mi, qUsite, Category.assoc, pullback.lift_fst] using
@@ -137,11 +139,11 @@ whenever the first factor is refined by an fppf covering descends, in the chart 
 Stacks 03MJ, from a composite of morphisms of algebraic spaces to its second factor whenever
 the first factor is surjective as a morphism of fppf sheaves. -/
 theorem holdsOnEveryEtaleChart_of_comp_of_locallySurjective
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (P : MorphismProperty Scheme.{u})
-    (hdesc : ∀ {A B' C : Scheme.{u}} (f : A ⟶ B') (g : B' ⟶ C),
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (hdesc : ∀ {A B' C : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ B') (g : B' ⟶ C),
       P (f ≫ g) →
-      (∃ 𝒰 : Scheme.Cover.{u + 1, u} Scheme.fppfPrecoverage B',
+      (∃ 𝒰 : AlgebraicGeometry.Scheme.Cover.{u + 1, u} AlgebraicGeometry.Scheme.fppfPrecoverage B',
         Nonempty (𝒰.toPreZeroHypercover.Hom
           (PreZeroHypercover.singleton.{u + 1, u, u + 1} f))) → P g)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -151,13 +153,13 @@ theorem holdsOnEveryEtaleChart_of_comp_of_locallySurjective
     (hfg : HoldsOnEveryEtaleChart B S hS P (f ≫ g))
     (hf : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) f) :
     HoldsOnEveryEtaleChart B S hS P g := by
-  let Tsch : BigFppfOver B S hS ⥤ Scheme.{u} := BigFppfOver.toScheme B S hS
+  let Tsch : BigFppfOver B S hS ⥤ AlgebraicGeometry.Scheme.{u} := BigFppfOver.toScheme B S hS
   let Et : MorphismProperty (BigFppfOver B S hS) :=
-    MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) Tsch
+    MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tsch
   have : Et.IsStableUnderComposition :=
     inverseImage_isStableUnderComposition B S hS etale_isStableUnderComposition.{u}
   have : Et.IsStableUnderBaseChange :=
-    inverseImage_isStableUnderBaseChange B S hS Etale.etale_isStableUnderBaseChange
+    inverseImage_isStableUnderBaseChange B S hS AlgebraicGeometry.Etale.etale_isStableUnderBaseChange
   have : Et.presheaf.IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition Et
   have : Et.presheaf.IsStableUnderBaseChange :=
@@ -182,7 +184,7 @@ theorem holdsOnEveryEtaleChart_of_comp_of_locallySurjective
 second factor when the first factor is surjective as a morphism of fppf sheaves. -/
 @[stacks 06NR "flatness"]
 theorem isFlat_of_comp_of_locallySurjective
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y)
@@ -192,9 +194,9 @@ theorem isFlat_of_comp_of_locallySurjective
     (hf : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) f) :
     IsFlat B S hS g :=
   holdsOnEveryEtaleChart_of_comp_of_locallySurjective B S hS
-    (@Flat.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (fun f' g' hcomp hcover ↦
-      have : Flat (f' ≫ g') := hcomp
+      have : AlgebraicGeometry.Flat (f' ≫ g') := hcomp
       flat_of_comp_of_fppf_refinement f' g' hcover) hX hY f g hfg hf
 
 /-- **Stacks 06NR.** Local finite type of a composite of morphisms of algebraic spaces
@@ -202,7 +204,7 @@ descends to the second factor when the first factor is surjective as a morphism 
 sheaves. -/
 @[stacks 06NR "locally finite type"]
 theorem isLocallyOfFiniteType_of_comp_of_locallySurjective
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y)
@@ -212,9 +214,9 @@ theorem isLocallyOfFiniteType_of_comp_of_locallySurjective
     (hf : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) f) :
     IsLocallyOfFiniteType B S hS g :=
   holdsOnEveryEtaleChart_of_comp_of_locallySurjective B S hS
-    (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (fun f' g' hcomp hcover ↦
-      have : LocallyOfFiniteType (f' ≫ g') := hcomp
+      have : AlgebraicGeometry.LocallyOfFiniteType (f' ≫ g') := hcomp
       locallyOfFiniteType_of_comp_of_fppf_refinement f' g' hcover) hX hY f g hfg hf
 
 /-- **Stacks 06NR.** Local finite presentation of a composite of morphisms of algebraic spaces
@@ -222,7 +224,7 @@ descends to the second factor when the first factor is surjective as a morphism 
 sheaves. -/
 @[stacks 06NR "locally finite presentation"]
 theorem isLocallyOfFinitePresentation_of_comp_of_locallySurjective
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y)
@@ -232,9 +234,9 @@ theorem isLocallyOfFinitePresentation_of_comp_of_locallySurjective
     (hf : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) f) :
     IsLocallyOfFinitePresentation B S hS g :=
   holdsOnEveryEtaleChart_of_comp_of_locallySurjective B S hS
-    (@LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (fun f' g' hcomp hcover ↦
-      have : LocallyOfFinitePresentation (f' ≫ g') := hcomp
+      have : AlgebraicGeometry.LocallyOfFinitePresentation (f' ≫ g') := hcomp
       locallyOfFinitePresentation_of_comp_of_fppf_refinement f' g' hcover) hX hY f g hfg hf
 
 /-- **Stacks 0AHC**, the case of local finite type. In a commutative triangle `X ⟶ Y ⟶ B` of
@@ -271,3 +273,4 @@ theorem isLocallyOfFinitePresentation_of_commonFppfDescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

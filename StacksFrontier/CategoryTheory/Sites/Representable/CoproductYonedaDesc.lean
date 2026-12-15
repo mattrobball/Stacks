@@ -17,6 +17,7 @@ Tags covered: 00WT.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
@@ -45,3 +46,4 @@ theorem isLocallySurjective_coprodYonedaDesc
   refine ⟨(Sigma.ι (fun i => yoneda.obj (U i)) i).app (op W) h, ?_⟩
   rw [← ConcreteCategory.comp_apply, ← NatTrans.comp_app, coprodYonedaDesc, Sigma.ι_comp_desc]
   exact hcomp
+end Stacks

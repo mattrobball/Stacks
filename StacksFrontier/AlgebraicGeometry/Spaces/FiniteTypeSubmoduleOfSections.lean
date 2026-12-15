@@ -39,6 +39,7 @@ finite type).
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -48,13 +49,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.SheafOfModules.ImageSubsheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.SheafOfModules.ImageSubsheaf
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Sup
 
@@ -64,7 +66,7 @@ variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B S 
 quasi-coherent subobject. -/
 theorem finiteTypeQuasicoherentSubobjectProperty_mk {H : Modules.{u, u} B S hS X hX}
     (K : H.Submodule)
-    (hK : K.toSheafOfModules.IsQuasicoherentOnSite ∧ K.toSheafOfModules.IsFiniteType) :
+    (hK : (SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) ∧ K.toSheafOfModules.IsFiniteType) :
     finiteTypeQuasicoherentSubobjectProperty B S hS X hX H (Subobject.mk K.ι) :=
   ⟨SheafOfModules.IsQuasicoherentOnSite.of_iso (Subobject.underlyingIso K.ι).symm hK.1,
     Stacks.SheafOfModules.isFiniteType_of_epi (Subobject.underlyingIso K.ι).inv hK.2⟩
@@ -73,7 +75,7 @@ theorem finiteTypeQuasicoherentSubobjectProperty_mk {H : Modules.{u, u} B S hS X
 quasi-coherent submodule. -/
 theorem isQuasicoherentOnSite_isFiniteType_monoRangeSubmodule {H : Modules.{u, u} B S hS X hX}
     (G : Subobject H) (hG : finiteTypeQuasicoherentSubobjectProperty B S hS X hX H G) :
-    (monoRangeSubmodule G.arrow).toSheafOfModules.IsQuasicoherentOnSite ∧
+    (SheafOfModules.IsQuasicoherentOnSite (monoRangeSubmodule G.arrow).toSheafOfModules) ∧
       (monoRangeSubmodule G.arrow).toSheafOfModules.IsFiniteType :=
   ⟨SheafOfModules.IsQuasicoherentOnSite.of_iso (monoRangeSubmoduleIso G.arrow) hG.1,
     Stacks.SheafOfModules.isFiniteType_of_epi (monoRangeSubmoduleIso G.arrow).hom hG.2⟩
@@ -96,26 +98,26 @@ quasi-coherent submodules `K₁, K₂` of a quasi-coherent `𝒪_X`-module `ℋ`
 `K₁ ⊕ K₂ ⟶ ℋ` is a finite type quasi-coherent submodule containing both, and it is contained in
 every submodule containing both. -/
 theorem exists_submodule_sup_isQuasicoherentOnSite_isFiniteType
-    {H : Modules.{u, u} B S hS X hX} (hH : H.IsQuasicoherentOnSite) (K₁ K₂ : H.Submodule)
-    (h₁ : K₁.toSheafOfModules.IsQuasicoherentOnSite ∧ K₁.toSheafOfModules.IsFiniteType)
-    (h₂ : K₂.toSheafOfModules.IsQuasicoherentOnSite ∧ K₂.toSheafOfModules.IsFiniteType) :
+    {H : Modules.{u, u} B S hS X hX} (hH : (SheafOfModules.IsQuasicoherentOnSite H)) (K₁ K₂ : H.Submodule)
+    (h₁ : (SheafOfModules.IsQuasicoherentOnSite K₁.toSheafOfModules) ∧ K₁.toSheafOfModules.IsFiniteType)
+    (h₂ : (SheafOfModules.IsQuasicoherentOnSite K₂.toSheafOfModules) ∧ K₂.toSheafOfModules.IsFiniteType) :
     ∃ K : H.Submodule,
-      (K.toSheafOfModules.IsQuasicoherentOnSite ∧ K.toSheafOfModules.IsFiniteType) ∧
+      ((SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) ∧ K.toSheafOfModules.IsFiniteType) ∧
         K₁ ≤ K ∧ K₂ ≤ K ∧ ∀ N : H.Submodule, K₁ ≤ N → K₂ ≤ N → K ≤ N := by
   classical
   have hres : ∀ (M : Modules.{u, u} B S hS X hX)
       {Y Z : (smallEtaleRingedSite B S hS X hX).C}, (Y ⟶ Z) →
-      (M.over Z).HasGlobalPresentation → (M.over Y).HasGlobalPresentation :=
+      (SheafOfModules.HasGlobalPresentation (M.over Z)) → (SheafOfModules.HasGlobalPresentation (M.over Y)) :=
     fun M _ _ f h => Stacks.SheafOfModules.hasGlobalPresentation_overMap M f h
   let f : K₁.toSheafOfModules ⊞ K₂.toSheafOfModules ⟶ H := biprod.desc K₁.ι K₂.ι
   let I : Subobject H := imageSubobject f
-  have hsumq : (K₁.toSheafOfModules ⊞ K₂.toSheafOfModules).IsQuasicoherentOnSite :=
+  have hsumq : (SheafOfModules.IsQuasicoherentOnSite (K₁.toSheafOfModules ⊞ K₂.toSheafOfModules)) :=
     SheafOfModules.IsQuasicoherentOnSite.biprod hres h₁.1 h₂.1
   have : K₁.toSheafOfModules.IsFiniteType := h₁.2
   have : K₂.toSheafOfModules.IsFiniteType := h₂.2
   have hsumf : (K₁.toSheafOfModules ⊞ K₂.toSheafOfModules).IsFiniteType :=
     Stacks.SheafOfModules.isFiniteType_biprod
-  have hIq : (I : Modules.{u, u} B S hS X hX).IsQuasicoherentOnSite :=
+  have hIq : (SheafOfModules.IsQuasicoherentOnSite (I : Modules.{u, u} B S hS X hX)) :=
     isQuasicoherentOnSite_image B S hS X hX
       (isClosedUnderKernels_quasicoherentSheaves B S hS X hX
         (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS X hX))
@@ -146,9 +148,9 @@ theorem exists_submodule_sup_isQuasicoherentOnSite_isFiniteType
 
 /-- Some submodule is a finite type quasi-coherent submodule. -/
 theorem exists_submodule_bot_isQuasicoherentOnSite_isFiniteType
-    {H : Modules.{u, u} B S hS X hX} (hH : H.IsQuasicoherentOnSite) :
+    {H : Modules.{u, u} B S hS X hX} (hH : (SheafOfModules.IsQuasicoherentOnSite H)) :
     ∃ K : H.Submodule,
-      K.toSheafOfModules.IsQuasicoherentOnSite ∧ K.toSheafOfModules.IsFiniteType := by
+      (SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) ∧ K.toSheafOfModules.IsFiniteType := by
   have := hH
   obtain ⟨G⟩ := (isFiltered_finiteTypeQuasicoherentSubobject B S hS X hX H).nonempty
   exact ⟨monoRangeSubmodule G.obj.arrow,
@@ -157,16 +159,16 @@ theorem exists_submodule_bot_isQuasicoherentOnSite_isFiniteType
 /-- **Finitely many finite type quasi-coherent submodules have a finite type quasi-coherent upper
 bound.** -/
 theorem exists_submodule_isFiniteType_forall_le {H : Modules.{u, u} B S hS X hX}
-    (hH : H.IsQuasicoherentOnSite) {ι : Type*} [Finite ι] (K : ι → H.Submodule)
-    (hK : ∀ i, (K i).toSheafOfModules.IsQuasicoherentOnSite ∧
+    (hH : (SheafOfModules.IsQuasicoherentOnSite H)) {ι : Type*} [Finite ι] (K : ι → H.Submodule)
+    (hK : ∀ i, (SheafOfModules.IsQuasicoherentOnSite (K i).toSheafOfModules) ∧
       (K i).toSheafOfModules.IsFiniteType) :
     ∃ K' : H.Submodule,
-      (K'.toSheafOfModules.IsQuasicoherentOnSite ∧ K'.toSheafOfModules.IsFiniteType) ∧
+      ((SheafOfModules.IsQuasicoherentOnSite K'.toSheafOfModules) ∧ K'.toSheafOfModules.IsFiniteType) ∧
         ∀ i, K i ≤ K' := by
   classical
   have := Fintype.ofFinite ι
   suffices h : ∀ s : Finset ι, ∃ K' : H.Submodule,
-      (K'.toSheafOfModules.IsQuasicoherentOnSite ∧ K'.toSheafOfModules.IsFiniteType) ∧
+      ((SheafOfModules.IsQuasicoherentOnSite K'.toSheafOfModules) ∧ K'.toSheafOfModules.IsFiniteType) ∧
         ∀ i ∈ s, K i ≤ K' by
     obtain ⟨K', hK', h⟩ := h Finset.univ
     exact ⟨K', hK', fun i => h i (Finset.mem_univ i)⟩
@@ -200,18 +202,18 @@ finite type quasi-coherent submodule of `ℋ`. -/
 theorem exists_submodule_isFiniteType_mem_of_isAffineSpace
     {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hV : IsAlgebraicSpace B S hS V)
     (hVa : IsAffineSpace B S hS V) (H : Modules.{u, u} B S hS V hV)
-    (hH : H.IsQuasicoherentOnSite) (T : SmallEtale B S hS V)
-    (hT : IsAffine ((SmallEtale.toOver B S hS V ⋙ BigFppfOver.toScheme B S hS).obj T))
+    (hH : (SheafOfModules.IsQuasicoherentOnSite H)) (T : SmallEtale B S hS V)
+    (hT : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS V ⋙ BigFppfOver.toScheme B S hS).obj T))
     (s : H.val.obj (op T)) :
     ∃ K : H.Submodule,
-      (K.toSheafOfModules.IsQuasicoherentOnSite ∧ K.toSheafOfModules.IsFiniteType) ∧
+      ((SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) ∧ K.toSheafOfModules.IsFiniteType) ∧
         s ∈ K.obj (op T) := by
   classical
   obtain ⟨T₀, hT₀, ⟨e⟩⟩ := hVa
   have hcart := isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS V hV H hH
   obtain ⟨x, hx⟩ := (hcart _ _ (isAffine_isoChart B S hS e hT₀) hT (toIsoChart B S hS e T)).2 s
   suffices h : ∀ y, ∃ K : H.Submodule,
-      (K.toSheafOfModules.IsQuasicoherentOnSite ∧ K.toSheafOfModules.IsFiniteType) ∧
+      ((SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) ∧ K.toSheafOfModules.IsFiniteType) ∧
         sectionsBaseChange H (toIsoChart B S hS e T) y ∈ K.obj (op T) by
     obtain ⟨K, hK, hmem⟩ := h x
     exact ⟨K, hK, hx ▸ hmem⟩
@@ -254,7 +256,7 @@ theorem exists_finite_affine_sections_of_isFiniteType {Z : AlgebraicSpaces B S h
     (G : M.Submodule) (hG : G.toSheafOfModules.IsFiniteType) :
     ∃ (ι : Type u) (_ : Finite ι) (T : ι → SmallEtale B S hS Z.obj)
       (s : ∀ i, M.val.obj (op (T i))),
-      (∀ i, IsAffine ((SmallEtale.toOver B S hS Z.obj ⋙ BigFppfOver.toScheme B S hS).obj (T i))) ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Z.obj ⋙ BigFppfOver.toScheme B S hS).obj (T i))) ∧
         (∀ i, s i ∈ G.obj (op (T i))) ∧
           ∀ N : M.Submodule, (∀ i, s i ∈ N.obj (op (T i))) → G ≤ N := by
   classical
@@ -267,7 +269,7 @@ theorem exists_finite_affine_sections_of_isFiniteType {Z : AlgebraicSpaces B S h
   obtain ⟨U₀, φ, haff, hsurj, het⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS Z.obj Z.property).1 hZqc
   have hid : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj U₀)) := by
     have het₀ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (𝟙 U₀)) := by
       rw [CategoryTheory.Functor.map_id]
@@ -277,7 +279,7 @@ theorem exists_finite_affine_sections_of_isFiniteType {Z : AlgebraicSpaces B S h
     have h₀ := het U₀ (𝟙 (yoneda.obj U₀)) hid
     rwa [Category.id_comp] at h₀
   set A : SmallEtale B S hS Z.obj := ⟨CostructuredArrow.mk φ, hchart⟩
-  have hAaff : IsAffine
+  have hAaff : AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS Z.obj ⋙ BigFppfOver.toScheme B S hS).obj A) := haff
   have hAcov : J.CoversTop (fun _ : PUnit.{u + 2} => A) :=
     SmallEtale.coversTop_of_isSurjective B S hS Z.obj Z.property A
@@ -326,3 +328,4 @@ end Generation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

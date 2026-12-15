@@ -55,9 +55,10 @@ the module docstring of
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -95,7 +96,7 @@ theorem Hom.toRingedToposSiteHom_fSharp (f : RingedSite.Hom X Y) :
 sites is a morphism of sites. The derived development asks for this as a hypothesis separate
 from the morphism, so it is recorded here in the spelling that hypothesis uses. -/
 theorem Hom.isMorphismOfSites_toRingedToposSiteHom (f : RingedSite.Hom X Y) :
-    f.toRingedToposSiteHom.u.IsMorphismOfSites (ringedTopos Y).J (ringedTopos X).J :=
+    (CategoryTheory.Functor.IsMorphismOfSites f.toRingedToposSiteHom.u (ringedTopos Y).J (ringedTopos X).J) :=
   f.isMorphismOfSites
 
 /-- **Stacks 01D3 part (3) and Stacks 03AD part (3).** The passage from a morphism of ringed
@@ -126,3 +127,4 @@ theorem Hom.pushforwardTopos_additive (f : RingedSite.Hom X Y) :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

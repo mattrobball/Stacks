@@ -44,31 +44,33 @@ completion functor on finite-type modifications.
 * [Stacks Project, Tag 0GDR](https://stacks.math.columbia.edu/tag/0GDR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Étaleness over the open complement of `T` -/
 
 /-- An étale morphism of schemes `ψ : W ⟶ X'` followed by a morphism `f : X' ⟶ X` which is
 étale at every point of the image of `ψ` is étale. -/
-theorem etale_comp_of_forall_etaleAt {W X' X : Scheme.{u}} (ψ : W ⟶ X') [Etale ψ]
-    (f : X' ⟶ X) (hf : ∀ w, EtaleAt f (ψ w)) : Etale (ψ ≫ f) := by
-  have key : ∀ w : W, ∃ V : W.Opens, w ∈ V ∧ Etale (V.ι ≫ ψ ≫ f) := by
+theorem etale_comp_of_forall_etaleAt {W X' X : AlgebraicGeometry.Scheme.{u}} (ψ : W ⟶ X') [AlgebraicGeometry.Etale ψ]
+    (f : X' ⟶ X) (hf : ∀ w, EtaleAt f (ψ w)) : AlgebraicGeometry.Etale (ψ ≫ f) := by
+  have key : ∀ w : W, ∃ V : W.Opens, w ∈ V ∧ AlgebraicGeometry.Etale (V.ι ≫ ψ ≫ f) := by
     intro w
     obtain ⟨V, -, hwV, hV⟩ := exists_isAffineOpen_etale_comp_ι_of_etaleAt f (ψ w) (hf w)
     refine ⟨ψ ⁻¹ᵁ V, hwV, ?_⟩
-    rw [← Category.assoc, ← morphismRestrict_ι, Category.assoc]
+    rw [← Category.assoc, ← AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
     infer_instance
   choose V hwV hV using key
-  exact IsZariskiLocalAtSource.of_iSup_eq_top V
+  exact AlgebraicGeometry.IsZariskiLocalAtSource.of_iSup_eq_top V
     (eq_top_iff.mpr fun w _ ↦ TopologicalSpace.Opens.mem_iSup.mpr ⟨w, hwV w⟩) hV
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Space.pointTopology
 
@@ -126,8 +128,8 @@ rig-étale. Then there is a morphism `p : X'' ⟶ X` of algebraic spaces, locall
 and an isomorphism over the open subspace `U` cut out by `|X| ∖ T`, whose completion `p_{/T}` is
 isomorphic to `g` over `X_{/T}`. -/
 theorem exists_finiteTypeModification_completion_iso_of_isNoetherian
-    {R : Type u} [CommRing R] [IsNoetherianRing R] (hR : B.Contains (Spec (.of R)))
-    (s : Spec (.of R) ⟶ S)
+    {R : Type u} [CommRing R] [IsNoetherianRing R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (s : AlgebraicGeometry.Spec (.of R) ⟶ S)
     (T : Set (Space.points B S hS (yoneda.obj (affineOver B S hS hR s)))) (hT : IsClosed T)
     {W : FppfSheaf B S hS} (hWaff : IsAffineFormalAlgebraicSpace B S hS W)
     (hWnoeth : IsNoetherian B S hS W)
@@ -173,3 +175,4 @@ noncomputable abbrev finiteTypeModificationCompletion {X : (BigFppfOver B S hS)�
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

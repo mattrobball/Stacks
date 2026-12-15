@@ -109,11 +109,12 @@ need not be the ideal of any thickening.
 * [Stacks Project, Tag 07I6](https://stacks.math.columbia.edu/tag/07I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace PresheafOfModules
-open CategoryTheory.Limits
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace _root_.PresheafOfModules
+open _root_.CategoryTheory.Limits
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -127,9 +128,9 @@ variable (T : DividedPowerScheme.{u}) (Y : Scheme.{u}) (f : T.scheme ⟶ Y)
 public def firstOrderThickeningInr (W : (Opens ↑T.scheme)ᵒᵖ) :
     ↑((dpDifferentialsModules T Y f).obj W) →+
       ↑((firstOrderThickeningPresheaf T Y f).obj W) where
-  toFun ω := sqZeroExtMk 0 ω
+  toFun ω := PresheafOfModules.sqZeroExtMk 0 ω
   map_zero' := rfl
-  map_add' _ _ := sqZeroExt_ext (add_zero (0 : ↑(T.scheme.sheaf.obj.obj W))).symm rfl
+  map_add' _ _ := PresheafOfModules.sqZeroExt_ext (add_zero (0 : ↑(T.scheme.sheaf.obj.obj W))).symm rfl
 
 /-- Multiplying a square-zero section of `𝒪_{T'}` by an arbitrary one scales the differential by
 the first coordinate: `a * (0, ω) = (0, a₀ · ω)`. -/
@@ -137,11 +138,11 @@ public theorem mul_firstOrderThickeningInr (W : (Opens ↑T.scheme)ᵒᵖ)
     (a : ↑((firstOrderThickeningPresheaf T Y f).obj W))
     (ω : ↑((dpDifferentialsModules T Y f).obj W)) :
     a * firstOrderThickeningInr T Y f W ω =
-      firstOrderThickeningInr T Y f W (sqZeroExtFst a • ω) :=
-  sqZeroExt_ext (mul_zero (sqZeroExtFst a))
+      firstOrderThickeningInr T Y f W (PresheafOfModules.sqZeroExtFst a • ω) :=
+  PresheafOfModules.sqZeroExt_ext (mul_zero (PresheafOfModules.sqZeroExtFst a))
     (by
-      change sqZeroExtFst a • ω + (0 : ↑(T.scheme.sheaf.obj.obj W)) • sqZeroExtSnd a =
-        sqZeroExtFst a • ω
+      change PresheafOfModules.sqZeroExtFst a • ω + (0 : ↑(T.scheme.sheaf.obj.obj W)) • PresheafOfModules.sqZeroExtSnd a =
+        PresheafOfModules.sqZeroExtFst a • ω
       rw [zero_smul, add_zero])
 
 /-- **The square-zero extension of `𝒪_T` by `Ω_{T/Y,δ}`.**  The structure sheaf `𝒪_{T'}` of the
@@ -154,7 +155,7 @@ public def firstOrderThickeningExtension :
   π := ⟨firstOrderThickeningProj T Y f⟩
   locallySurjective_π :=
     CategoryTheory.Presheaf.isLocallySurjective_of_surjective _ _
-      (fun _ x => ⟨sqZeroExtMk x 0, rfl⟩)
+      (fun _ x => ⟨PresheafOfModules.sqZeroExtMk x 0, rfl⟩)
   inclusion := ⟨{ base := 𝟙 _, c := firstOrderThickeningProj T Y f }⟩
   inclusion_base := rfl
   inclusion_sheaf := HEq.rfl
@@ -169,10 +170,10 @@ public def firstOrderThickeningExtension :
   I := dpDifferentialsSheaf T Y f
   quasicoherent := dpDifferentialsSheaf_isQuasicoherent T Y f
   ι := firstOrderThickeningInr T Y f
-  naturality _ _ := sqZeroExt_ext (map_zero _).symm rfl
+  naturality _ _ := PresheafOfModules.sqZeroExt_ext (map_zero _).symm rfl
   mem_kernel _ _ := rfl
   exact_kernel _ a ha :=
-    ⟨sqZeroExtSnd a, sqZeroExt_ext ha.symm rfl, fun _ hy => congrArg sqZeroExtSnd hy⟩
+    ⟨PresheafOfModules.sqZeroExtSnd a, PresheafOfModules.sqZeroExt_ext ha.symm rfl, fun _ hy => congrArg PresheafOfModules.sqZeroExtSnd hy⟩
   smul_lift W a x := (mul_firstOrderThickeningInr T Y f W a x).symm
   square_zero W _ _ := firstOrderThickening_mul_eq_zero T Y f W rfl rfl
 
@@ -365,9 +366,9 @@ public instance firstOrderThickeningι_isClosedImmersion :
     refine ⟨fun x y => ?_⟩
     obtain ⟨W, hxW, s, rfl⟩ := T.scheme.presheaf.exists_germ_eq y
     exact ⟨(firstOrderThickeningScheme T Y f).presheaf.germ
-      (firstOrderThickeningOpen' T Y f W) x hxW (sqZeroExtMk s 0),
+      (firstOrderThickeningOpen' T Y f W) x hxW (PresheafOfModules.sqZeroExtMk s 0),
       Scheme.Hom.germ_stalkMap_apply (firstOrderThickeningι T Y f)
-        (firstOrderThickeningOpen' T Y f W) x hxW (sqZeroExtMk s 0)⟩
+        (firstOrderThickeningOpen' T Y f W) x hxW (PresheafOfModules.sqZeroExtMk s 0)⟩
   exact ⟨(Homeomorph.refl _).isClosedEmbedding⟩
 
 /-- **The immersion `T ⟶ T'` is a first-order thickening of schemes**: its ideal sheaf has
@@ -420,7 +421,7 @@ public theorem sheafApp_app (V : Y.Opens) (a : Γ(Y, V)) :
 public theorem firstOrderThickeningP₁_app_of_base (V : Y.Opens) (a : Γ(Y, V)) :
     ((firstOrderThickeningP₁ T Y f).app (op (f ⁻¹ᵁ V))).hom (f.app V a) =
       ((firstOrderThickeningP₀ T Y f).app (op (f ⁻¹ᵁ V))).hom (f.app V a) :=
-  sqZeroExt_ext rfl (sheafApp_app T Y f V a)
+  PresheafOfModules.sqZeroExt_ext rfl (sheafApp_app T Y f V a)
 
 /-- **`p₀` and `p₁` are morphisms over the base `Y`, and they agree there**: their difference is
 the universal divided power derivation, which kills every section pulled back from `Y`. -/
@@ -514,7 +515,7 @@ public def firstOrderThickeningIdealSheaf :
   obj W := firstOrderThickeningIdeal A.thickening.target S.S.scheme A.toBase.hom
     (firstOrderThickeningOpen A.thickening.target S.S.scheme A.toBase.hom W)
   map {_ _} i := fun _ hx => A.thickening.target.ideal.map i hx
-  isSheaf {_} x hx := A.thickening.target.ideal.isSheaf (sqZeroExtFst x) hx
+  isSheaf {_} x hx := A.thickening.target.ideal.isSheaf (PresheafOfModules.sqZeroExtFst x) hx
 
 /-- The immersion `U ⟶ T'`: the immersion `U ⟶ T` followed by `i : T ⟶ T'`. -/
 public def firstOrderThickeningSourceι :
@@ -555,14 +556,14 @@ public theorem firstOrderThickeningIdealSheaf_eq_moduleKernel :
   intro W
   apply Submodule.ext
   intro x
-  change sqZeroExtFst x ∈ A.thickening.target.ideal.obj
+  change PresheafOfModules.sqZeroExtFst x ∈ A.thickening.target.ideal.obj
       (firstOrderThickeningOpen A.thickening.target S.S.scheme A.toBase.hom W) ↔
     A.thickening.immersion.c.app
       (firstOrderThickeningOpen A.thickening.target S.S.scheme A.toBase.hom W)
-      (sqZeroExtFst x) = 0
+      (PresheafOfModules.sqZeroExtFst x) = 0
   exact Iff.of_eq (congrArg
     (fun I : (SheafOfModules.unit A.thickening.target.scheme.ringCatSheaf).Submodule =>
-      sqZeroExtFst x ∈ I.obj
+      PresheafOfModules.sqZeroExtFst x ∈ I.obj
         (firstOrderThickeningOpen A.thickening.target S.S.scheme A.toBase.hom W))
     (thickening_ideal_eq_moduleKernel S A))
 
@@ -756,7 +757,7 @@ public def firstOrderThickeningSiteKernelEquiv
         (firstOrderThickeningOpen A.thickening.target S.S.scheme A.toBase.hom W)) ≃+
       RingHom.ker (((firstOrderThickeningι A.thickening.target S.S.scheme
         A.toBase.hom).c.app W).hom) :=
-  (((SheafOfModules.evaluation A.thickening.target.scheme.ringCatSheaf
+  (((_root_.SheafOfModules.evaluation A.thickening.target.scheme.ringCatSheaf
         (firstOrderThickeningOpen A.thickening.target S.S.scheme A.toBase.hom W)).mapIso
       (restrictedCrysDifferentialsSheafIso S A)).toLinearEquiv.symm.toAddEquiv).trans
     (firstOrderThickeningιKernelEquiv A.thickening.target S.S.scheme A.toBase.hom W)
@@ -809,3 +810,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

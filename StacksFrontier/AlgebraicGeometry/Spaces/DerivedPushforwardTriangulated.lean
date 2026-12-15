@@ -41,6 +41,7 @@ part of what the source means by a derived functor between derived categories.
 * [Stacks Project, Tag 08GZ](https://stacks.math.columbia.edu/tag/08GZ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.abelian_quasicoherentSheaves_algebraicSpace
 attribute [local instance] AlgebraicGeometry.Space.derivedCoherator_isRightDerivedFunctor
 attribute [local instance]
@@ -53,13 +54,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Pushforward
 
@@ -119,3 +121,4 @@ end Coherator
 end AlgebraicGeometry.Space
 
 end
+end Stacks

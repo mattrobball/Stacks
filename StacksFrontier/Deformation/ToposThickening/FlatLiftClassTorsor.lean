@@ -55,10 +55,11 @@ the existence of some principal homogeneous structure.
 * [Stacks Project, Tag 08M7](https://stacks.math.columbia.edu/tag/08M7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v' u' vS uS wS vS' uS' wS' e
@@ -146,7 +147,7 @@ theorem exists_addTorsor_flatLiftClass (i : RingedToposHom X X') (t : RingedTopo
   -- the torsor of Stacks 08ME on those extensions, with `a` acting by adding its image
   let b := eqv (Quotient.mk (flatLiftSetoid i f' hi F) hne.some)
   let T₀ := AddTorsor.ofAddMonoidHomTranslate (R.mapExtAddHom F _ 1)
-    (Functor.mapExtAddHom_injective_of_fullyFaithful R F _) b.val _
+    (CategoryTheory.Functor.mapExtAddHom_injective_of_fullyFaithful R F _) b.val _
     (exists_extensionActionMap_eq_iff_exists_add_mapExtAddHom hi b)
   refine ⟨addTorsorCongr (AddEquiv.refl _) eqv, fun a A B => ?_⟩
   change eqv.symm (a +ᵥ eqv (Quotient.mk _ A)) = Quotient.mk _ B ↔ _
@@ -156,3 +157,4 @@ theorem exists_addTorsor_flatLiftClass (i : RingedToposHom X X') (t : RingedTopo
 end Deformation.ToposThickening
 
 end
+end Stacks

@@ -69,18 +69,20 @@ of the dévissage, not for the induction itself.
 * [Stacks Project, Tag 02X2](https://stacks.math.columbia.edu/tag/02X2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace DescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   {D : DescentSituation B S hS hZ I} {W₀ : AlgebraicSpaces B S hS}
 
 /-! ### The base-changed stages -/
@@ -181,7 +183,7 @@ with their projections to `W₀`, the base changes of the transition morphisms, 
 Its colimit statement `CategoryTheory.PullbackData.LimitSystem.IsColim` at the restrictions of
 `E₀` and `K₀` to `W₀` is the property of `W₀` that the source's proof of Stacks 09RI runs the
 induction principle of Stacks 08GP on. -/
-def baseChangeSystem : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) W₀ D.Stages where
+def baseChangeSystem : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) W₀ D.Stages where
   stage i := baseChangeStage g i
   toBase i := baseChangeToBase g i
   transition h := baseChangeTransition g h
@@ -239,3 +241,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

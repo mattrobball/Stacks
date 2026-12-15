@@ -29,11 +29,13 @@ complexes concentrated in degree zero is the morphism of their degree-zero terms
 * [Stacks Project, Tag 0662](https://stacks.math.columbia.edu/tag/0662)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 universe v₁ v₂ v u₁ u₂ u'
 
@@ -41,14 +43,14 @@ variable {C₁ : Type u₁} {C₂ : Type u₂} {D : Type u'} [Category.{v₁} C�
   [Category.{v} D] [Preadditive C₁] [Preadditive C₂] [Preadditive D] [HasZeroObject C₂]
   (F : C₁ ⥤ C₂ ⥤ D) [F.PreservesZeroMorphisms] [∀ M : C₁, (F.obj M).PreservesZeroMorphisms]
   [∀ (K₁ : CochainComplex C₁ ℤ) (K₂ : CochainComplex C₂ ℤ),
-    HasMapBifunctor K₁ K₂ F (ComplexShape.up ℤ)]
+    HomologicalComplex.HasMapBifunctor K₁ K₂ F (ComplexShape.up ℤ)]
 
 /-- The bidegree-`(i, 0)` inclusion into `Tot(F(K, N[0]))` is natural in `N`: a morphism of the
 second variable acts on that summand by its degree-zero component. -/
 theorem singleRightι_mapBifunctorMap_snd (K : CochainComplex C₁ ℤ) {N N' : C₂} (g : N ⟶ N')
     (i : ℤ) :
     singleRightι F K N i ≫
-        (mapBifunctorMap (𝟙 K) ((CochainComplex.singleFunctor C₂ 0).map g) F
+        (HomologicalComplex.mapBifunctorMap (𝟙 K) ((CochainComplex.singleFunctor C₂ 0).map g) F
           (ComplexShape.up ℤ)).f i =
       (F.obj (K.X i)).map (((CochainComplex.singleFunctor C₂ 0).map g).f 0) ≫
         singleRightι F K N' i := by
@@ -63,17 +65,17 @@ theorem singleRightIsoMapBifunctor_naturality_snd (K : CochainComplex C₁ ℤ) 
     (NatTrans.mapHomologicalComplex (F.flip.map g) (ComplexShape.up ℤ)).app K ≫
         (singleRightIsoMapBifunctor F K N').hom =
       (singleRightIsoMapBifunctor F K N).hom ≫
-        mapBifunctorMap (𝟙 K) ((CochainComplex.singleFunctor C₂ 0).map g) F
+        HomologicalComplex.mapBifunctorMap (𝟙 K) ((CochainComplex.singleFunctor C₂ 0).map g) F
           (ComplexShape.up ℤ) := by
   ext i
   change (F.obj (K.X i)).map g ≫ (mapBifunctorSingleRightXIso F K N' i).inv =
     (mapBifunctorSingleRightXIso F K N i).inv ≫
-      (mapBifunctorMap (𝟙 K) ((CochainComplex.singleFunctor C₂ 0).map g) F
+      (HomologicalComplex.mapBifunctorMap (𝟙 K) ((CochainComplex.singleFunctor C₂ 0).map g) F
         (ComplexShape.up ℤ)).f i
   have hg : ((CochainComplex.singleFunctor C₂ 0).map g).f 0 =
-      (singleObjXSelf (ComplexShape.up ℤ) 0 N).hom ≫ g ≫
-        (singleObjXSelf (ComplexShape.up ℤ) 0 N').inv :=
-    single_map_f_self (ComplexShape.up ℤ) 0 g
+      (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 N).hom ≫ g ≫
+        (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 N').inv :=
+    HomologicalComplex.single_map_f_self (ComplexShape.up ℤ) 0 g
   rw [mapBifunctorSingleRightXIso_inv, mapBifunctorSingleRightXIso_inv, Category.assoc,
     singleRightι_mapBifunctorMap_snd F K g i, ← Category.assoc, ← Category.assoc,
     ← (F.obj (K.X i)).map_comp, ← (F.obj (K.X i)).map_comp, hg, Iso.inv_hom_id_assoc]
@@ -89,3 +91,4 @@ theorem map₂SingleRightNatIso_naturality_snd {N N' : C₂} (g : N ⟶ N') :
 end HomologicalComplex
 
 end
+end Stacks

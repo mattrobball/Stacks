@@ -183,10 +183,10 @@ public theorem CoherentTriple.eulerCharacteristic_eq_length_cokernel (A : Type u
           LinearMap.range (globalSectionsMap A f T))).toNat : ℤ) := by
   obtain ⟨P, hP, hlen, -⟩ :=
     exists_preparedExtension_length_cokernel_eq A f hf hreg T hdepth
-  have hcP : _root_.SheafOfModules.IsCoherent P.F' := P.coherent
+  have hcP : Root.SheafOfModules.IsCoherent P.F' := P.coherent
   have hfin : Module.Finite A ((moduleSpecΓFunctor (R := CommRingCat.of A)).obj P.F') :=
     finite_globalSections_of_isCoherent P.F' P.coherent
-  have hftP : P.F'.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType
+  have hftP : P.F'.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   have hunit : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction
       (Stacks.Divisors.puncturedSpectrum A).ι).unit.app P.F') :=
     ((Scheme.Modules.pullbackPushforwardAdjunction

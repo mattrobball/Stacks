@@ -63,13 +63,15 @@ morphisms. That is `CommAlgCat.fundamentalTriangle_of_productDescent`.
 * [Stacks Project, Tag 031K](https://stacks.math.columbia.edu/tag/031K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace CategoryTheory.Pretriangulated.Triangle
+open scoped _root_.CategoryTheory.Pretriangulated.Triangle
 
 /-- A triangle `T` is isomorphic to the triangle on the targets of three isomorphisms
 `dᵢ : T.objᵢ ≅ Xᵢ` whose first two morphisms are the conjugates of those of `T` and whose third is
@@ -83,6 +85,7 @@ def isoMkOfConj {D : Type*} [Category* D] [HasShift D ℤ] (T : Triangle D) {X Y
 end CategoryTheory.Pretriangulated.Triangle
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -104,7 +107,7 @@ def cotangentTriangleIsoFundamentalTriangle (hf : Function.Injective (algebraMap
         (show Function.Injective (towerHom A B C).hom from hf) ≅
       Triangle.mk (fundamentalMor₁.{u} A B C) (fundamentalMor₂.{u} A B C)
         (fundamentalMor₃ A B C hf) :=
-  Triangle.isoMkOfConj _
+  CategoryTheory.Pretriangulated.Triangle.isoMkOfConj _
     (cotangentTriangle_obj₁DerivedBaseChangeIso A (towerHom A B C)
       (show Function.Injective (towerHom A B C).hom from hf))
     (Iso.refl _) (fundamentalDisplayVertex₃Iso A B C hf)
@@ -174,7 +177,7 @@ def productDescentTriangleIsoFundamentalTriangle :
     productDescentTriangle A B C ≅
       Triangle.mk (fundamentalMor₁.{u} A B C) (fundamentalMor₂.{u} A B C)
         (productFundamentalMor₃ A B C) :=
-  let e := Triangle.isoMkOfConj (productDescentTriangle A B C) (descentIso₁ A B C)
+  let e := CategoryTheory.Pretriangulated.Triangle.isoMkOfConj (productDescentTriangle A B C) (descentIso₁ A B C)
     (descentIso₂ A B C) (descentIso₃ B C)
     (productDisplayMor₁_eq_fundamentalMor₁ A B C) (productDisplayMor₂_eq_fundamentalMor₂ A B C)
   e
@@ -208,3 +211,4 @@ end Tower
 end CommAlgCat
 
 end
+end Stacks

@@ -77,13 +77,15 @@ category and need no transport: only the chosen covering families have to be com
 * [Stacks Project, Tag 03FF](https://stacks.math.columbia.edu/tag/03FF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfSite
 
@@ -147,7 +149,7 @@ theorem toBigSyntomicSite_topology : B.toBigSyntomicSite.topology = B.syntomicTo
   rw [BigSyntomicSite.topology, hpre]
   rfl
 
-variable (S : Scheme.{u}) (hS : B.Contains S)
+variable (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The topology of the big Zariski category over `S` carried by a big fppf site is the
 localization at `S` of the big Zariski topology of Stacks 03FF. -/
@@ -182,7 +184,7 @@ theorem bigSyntomicOver_topology_toBigSyntomicSite :
 five topologies `τ`, the localization of the big site `(Sch)_τ` carried by `B` at any of its
 objects has a conservative family of points. -/
 theorem baseTopology_over_hasConservativeFamily (τ : SiteKind) (T : B.Schemes) :
-    ((B.baseTopology τ).over T).HasConservativeFamily.{u + 1} := by
+    (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u + 1} ((B.baseTopology τ).over T)) := by
   cases τ with
   | zariski =>
       exact (B.bigZariskiOver_topology_toBigZariskiSite T.obj T.property) ▸
@@ -202,7 +204,7 @@ end BigFppfSite
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] [LocallySmall.{u + 1} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 /-- The argument of Stacks 06W4, for an arbitrary topology on the underlying category of
@@ -214,19 +216,19 @@ Having a conservative family of points is local on the site (Stacks 06UL) and th
 `𝒳` cover its final object, so it suffices to produce one on each localization `𝒳_τ/x`; Stacks
 06W0 identifies that site with the localization of `τ` at the scheme `x` lies over, through the
 canonical localization functor, along which the family transports. -/
-theorem hasConservativeFamily_associatedTopology (hp : p.IsFiberedInGroupoids)
+theorem hasConservativeFamily_associatedTopology (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (τ : GrothendieckTopology B.Schemes)
-    (hτ : ∀ T : B.Schemes, (τ.over T).HasConservativeFamily.{u + 1}) :
-    (associatedTopology B S hS p τ).HasConservativeFamily.{u + 1} := by
+    (hτ : ∀ T : B.Schemes, (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u + 1} (τ.over T))) :
+    (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u + 1} (associatedTopology B S hS p τ)) := by
   have hlocal : ∀ x : 𝒳,
-      ((associatedTopology B S hS p τ).over x).HasConservativeFamily.{u + 1} := by
+      (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u + 1} ((associatedTopology B S hS p τ).over x)) := by
     intro x
     have : (Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).IsEquivalence :=
       isEquivalence_overPost B S hS p hp x
     rw [← inducedTopology_overPost B S hS p hp τ x]
-    exact GrothendieckTopology.HasConservativeFamily.of_inducedTopology
+    exact CategoryTheory.GrothendieckTopology.HasConservativeFamily.of_inducedTopology
       (Over.post (X := x) (p ⋙ Over.forget (B.obj hS))) _ (hτ _)
-  refine GrothendieckTopology.HasConservativeFamily.of_coversTop (fun x : 𝒳 ↦ x)
+  refine CategoryTheory.GrothendieckTopology.HasConservativeFamily.of_coversTop (fun x : 𝒳 ↦ x)
     (fun x ↦ ?_) hlocal
   exact (associatedTopology B S hS p τ).superset_covering (S := ⊤)
     (fun y _ _ ↦ ⟨y, ⟨𝟙 y⟩⟩) ((associatedTopology B S hS p τ).top_mem x)
@@ -240,8 +242,8 @@ inherits along `p` from the localization at `S` of the big `τ` topology (Stacks
 proof is the one of the source: `hasConservativeFamily_associatedTopology` reduces to the
 localizations of the big site, which have enough points by Stacks 06VX. -/
 @[stacks 06W4]
-theorem hasConservativeFamily_siteKind (hp : p.IsFiberedInGroupoids) (τ : SiteKind) :
-    (BigFppfOver.associatedTopology B S hS p τ).HasConservativeFamily.{u + 1} :=
+theorem hasConservativeFamily_siteKind (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind) :
+    (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u + 1} (BigFppfOver.associatedTopology B S hS p τ)) :=
   hasConservativeFamily_associatedTopology B S hS p hp (B.baseTopology τ)
     (B.baseTopology_over_hasConservativeFamily τ)
 
@@ -250,3 +252,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

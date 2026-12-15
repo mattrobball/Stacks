@@ -53,13 +53,15 @@ This file states the cap product and the two assertions of Stacks 0EQK with the 
 * [Stacks Project, Tag 0EQK](https://stacks.math.columbia.edu/tag/0EQK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory TopologicalSpace
+open _root_.CategoryTheory MonoidalCategory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -207,3 +209,4 @@ end Additive
 end AlgebraicGeometry.Space
 
 end
+end Stacks

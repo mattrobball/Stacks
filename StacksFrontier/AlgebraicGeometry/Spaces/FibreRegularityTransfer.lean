@@ -90,13 +90,15 @@ has.
 * [Stacks Project, Lemma 06LW](https://stacks.math.columbia.edu/tag/06LW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace RingTheory.Sequence
+open scoped _root_.RingTheory _root_.RingTheory.Sequence
 
 /-- **Algebra Stacks 00LM for a faithfully flat ring homomorphism.**  A sequence in `R` is
 regular exactly when its image under a faithfully flat homomorphism `ψ : R ⟶ T` is regular in
@@ -110,7 +112,7 @@ the module taken to be the ring itself. -/
   ega "IV 19.7.5" "more general", sga "3 VIIB 5.5.2" "special case"]
 theorem isRegular_map_iff_of_faithfullyFlat {R T : Type*} [CommRing R] [CommRing T]
     {ψ : R →+* T} (hψ : ψ.FaithfullyFlat) (rs : List R) :
-    IsRegular T (rs.map ψ) ↔ IsRegular R rs := by
+    RingTheory.Sequence.IsRegular T (rs.map ψ) ↔ RingTheory.Sequence.IsRegular R rs := by
   let _ : Algebra R T := ψ.toAlgebra
   have : Module.FaithfullyFlat R T := hψ
   exact isRegular_map_algebraMap_iff_of_faithfullyFlat_of_isBaseChange
@@ -119,11 +121,12 @@ theorem isRegular_map_iff_of_faithfullyFlat {R T : Type*} [CommRing R] [CommRing
 end RingTheory.Sequence
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Regularity of a sequence is unchanged by the local rings of a flat morphism of schemes.**
 A sequence in the local ring of the target at the image of a point is regular exactly when its
 image in the local ring of the source at that point is regular. -/
-theorem isRegular_map_stalkMap_iff {W T : Scheme.{u}} (p : W ⟶ T) [Flat p] (w : W)
+theorem isRegular_map_stalkMap_iff {W T : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ T) [AlgebraicGeometry.Flat p] (w : W)
     (rs : List (T.presheaf.stalk (p w))) :
     RingTheory.Sequence.IsRegular (W.presheaf.stalk w) (rs.map (p.stalkMap w).hom) ↔
       RingTheory.Sequence.IsRegular (T.presheaf.stalk (p w)) rs :=
@@ -131,7 +134,7 @@ theorem isRegular_map_stalkMap_iff {W T : Scheme.{u}} (p : W ⟶ T) [Flat p] (w 
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **Regularity in the local ring of a scheme chart is regularity in the étale local ring.**
@@ -162,7 +165,7 @@ identified a chart of the fibre with the base change `U_v ×_{κ(v)} Spec k`, wh
 `U_v` is flat, it reads the regular sequence in `𝒪_{F, z̄}` as a regular sequence in
 `𝒪_{U_v, u}`, which is what the scheme-level slicing lemma Stacks 06LI consumes. -/
 theorem isRegular_map_etaleLocalRing_iff_of_flat {z : GeometricPoint B S hS F}
-    (N : SmallEtaleNeighborhood z) {Uv : Scheme.{u}} (q : chartScheme N.chart ⟶ Uv) [Flat q]
+    (N : SmallEtaleNeighborhood z) {Uv : AlgebraicGeometry.Scheme.{u}} (q : chartScheme N.chart ⟶ Uv) [AlgebraicGeometry.Flat q]
     (rs : List (Uv.presheaf.stalk (q (chartPoint B S hS F N)))) :
     RingTheory.Sequence.IsRegular ↥(etaleLocalRing B S hS F z)
         (rs.map ((chartLocalRingToEtaleLocalRing B S hS F hF N).comp
@@ -192,25 +195,26 @@ is free.  The rest is
 `AlgebraicGeometry.Space.isRegular_map_etaleLocalRing_iff_of_flat` applied to the composite of
 `j` with that projection. -/
 theorem isRegular_map_etaleLocalRing_iff_fiber_extendResidueField {z : GeometricPoint B S hS F}
-    (N : SmallEtaleNeighborhood z) {U V : Scheme.{u}} (g : U ⟶ V) (v : V) {K : Type u} [Field K]
+    (N : SmallEtaleNeighborhood z) {U V : AlgebraicGeometry.Scheme.{u}} (g : U ⟶ V) (v : V) {K : Type u} [Field K]
     (φ : V.residueField v ⟶ CommRingCat.of K)
-    (j : chartScheme N.chart ⟶ pullback (g.fiberToSpecResidueField v) (Spec.map φ)) [Flat j]
+    (j : chartScheme N.chart ⟶ pullback (g.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ)) [AlgebraicGeometry.Flat j]
     (rs : List ((g.fiber v).presheaf.stalk
-      ((j ≫ pullback.fst (g.fiberToSpecResidueField v) (Spec.map φ))
+      ((j ≫ pullback.fst (g.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ))
         (chartPoint B S hS F N)))) :
     RingTheory.Sequence.IsRegular ↥(etaleLocalRing B S hS F z)
         (rs.map ((chartLocalRingToEtaleLocalRing B S hS F hF N).comp
-          ((j ≫ pullback.fst (g.fiberToSpecResidueField v) (Spec.map φ)).stalkMap
+          ((j ≫ pullback.fst (g.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ)).stalkMap
             (chartPoint B S hS F N)).hom)) ↔
       RingTheory.Sequence.IsRegular ((g.fiber v).presheaf.stalk
-        ((j ≫ pullback.fst (g.fiberToSpecResidueField v) (Spec.map φ))
+        ((j ≫ pullback.fst (g.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ))
           (chartPoint B S hS F N))) rs :=
-  have : Flat (Spec.map φ) := flat_SpecMap_of_residueField φ
+  have : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map φ) := flat_SpecMap_of_residueField φ
   isRegular_map_etaleLocalRing_iff_of_flat B S hS F hF N
-    (j ≫ pullback.fst (g.fiberToSpecResidueField v) (Spec.map φ)) rs
+    (j ≫ pullback.fst (g.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ)) rs
 
 end Space
 
 end AlgebraicGeometry
 
 end
+end Stacks

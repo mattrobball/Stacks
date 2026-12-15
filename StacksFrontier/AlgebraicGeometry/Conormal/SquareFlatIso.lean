@@ -57,7 +57,7 @@ elaborator's recursion budget inside the affine identification.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction 
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry.RingedSpace
 open Stacks.ClosedImmersion Stacks.Conormal
 open Stacks.ClosedImmersion.AffineConormal Stacks.ClosedImmersion.IdealSheafAffine
@@ -107,7 +107,7 @@ affine open and in the vocabulary of `Stacks.Conormal.affineConormalIsoCotangent
 carries the class in `I/I²` of `c ∈ I` to the degree-one local associated-graded class of `c`. -/
 private def IsDegreeOneAffineFormulaAt (i : Z ⟶ X) [IsImmersion i] (U : X.Opens)
     (hU : IsAffineOpen U) : Prop :=
-  ∀ (hcl : IsClosedImmersion (i.resLE U (i ⁻¹ᵁ U) le_rfl))
+  ∀ (hcl : AlgebraicGeometry.IsClosedImmersion (i.resLE U (i ⁻¹ᵁ U) le_rfl))
     (I : Ideal Γ(X, U)) (e : pullback i U.ι ≅ Spec (quotRing I))
     (he : pullback.snd i U.ι ≫ hU.isoSpec.hom = e.hom ≫ quotImmersion Γ(X, U) I)
     (c : I) (hc : (c : Γ(X, U)) ∈ chartIdeal i ⟨U, hU⟩ ^ 1),
@@ -133,7 +133,7 @@ immersion. -/
 private theorem isClosedImmersion_resLE_of_affineModel (i : Z ⟶ X) [IsImmersion i]
     (U : X.Opens) (hU : IsAffineOpen U) (I : Ideal Γ(X, U)) (e : pullback i U.ι ≅ Spec (quotRing I))
     (he : pullback.snd i U.ι ≫ hU.isoSpec.hom = e.hom ≫ quotImmersion Γ(X, U) I) :
-    IsClosedImmersion (i.resLE U (i ⁻¹ᵁ U) le_rfl) := by
+    AlgebraicGeometry.IsClosedImmersion (i.resLE U (i ⁻¹ᵁ U) le_rfl) := by
   rw [Scheme.Hom.resLE_eq_morphismRestrict]
   exact isClosedImmersion_morphismRestrict_of_affineModel i U hU I e he
 
@@ -222,8 +222,8 @@ private theorem isInducedConormalSheafMap_squareMapOfConormalAlgebra (i : Z ⟶ 
         ⟨(b : Γ(X, U)), hb1⟩ := by
     rw [e1]
     exact eD.trans eE
-  refine Eq.trans (val_map_congr _ eA) ?_
-  refine Eq.trans (val_app_naturality (degreeOneIso i).inv
+  refine Eq.trans (AlgebraicGeometry.RingedSpace.val_map_congr _ eA) ?_
+  refine Eq.trans (AlgebraicGeometry.RingedSpace.val_app_naturality (degreeOneIso i).inv
     (homOfLE hST) _).symm ?_
   refine Eq.trans (congrArg
     (fun z => ((degreeOneIso i).inv.val.app (op (i ⁻¹ᵁ U))) z)

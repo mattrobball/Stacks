@@ -35,6 +35,7 @@ over `f⁻¹(U)` for some open `U ∋ s`.
 * [Stacks Project, Tag 0E5X](https://stacks.math.columbia.edu/tag/0E5X)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isInvertible_invertibleTensorPower
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_preservesEpimorphisms
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -44,11 +45,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -142,8 +144,8 @@ theorem isCounitSurjectiveAbove_of_genus_eq_one {X : CurveFamily B hZ}
     (hq : CurveFamily.IsFibrePresentation B hZ X s v q)
     (hg : genus (CurveFamily.fibreMap B hZ X s v) = 1)
     (htail :
-      letI : Scheme.Over ((BigFppfOver.toScheme B integerBase hZ).obj V)
-          (Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s))) :=
+      letI : AlgebraicGeometry.Scheme.Over ((BigFppfOver.toScheme B integerBase hZ).obj V)
+          (AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s))) :=
         ⟨CurveFamily.fibreMap B hZ X s v⟩
       ∀ C : ((BigFppfOver.toScheme B integerBase hZ).obj V).IdealSheafData,
         ¬ IsRationalTail (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s)
@@ -201,8 +203,8 @@ theorem isCounitSurjectiveAbove_of_genus_eq_one {X : CurveFamily B hZ}
     (X.baseChange c).baseChangeHom (Space.openSubHom (X.baseChange c).base O) ≫ X.baseChangeHom c
   have hmc := (BigFppfOver.toScheme B integerBase hZ).map_comp
     (Space.openSubHom (X.baseChange c).base O) c
-  have hφ : Etale ((BigFppfOver.toScheme B integerBase hZ).map φ.baseMap) :=
-    hmc ▸ MorphismProperty.comp_mem @Etale _ ((BigFppfOver.toScheme B integerBase hZ).map c)
+  have hφ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map φ.baseMap) :=
+    hmc ▸ MorphismProperty.comp_mem @AlgebraicGeometry.Etale _ ((BigFppfOver.toScheme B integerBase hZ).map c)
       (Space.etale_toScheme_map_openSubHom B integerBase hZ (X.baseChange c).base O) hc
   let t' : (BigFppfOver.toScheme B integerBase hZ).obj (Space.openSub (X.baseChange c).base O) :=
     ⟨t, htO⟩
@@ -212,7 +214,7 @@ theorem isCounitSurjectiveAbove_of_genus_eq_one {X : CurveFamily B hZ}
         (Space.openSubHom (X.baseChange c).base O) t' = t := by
       rw [Space.toScheme_map_openSubHom]
       rfl
-    exact h1.trans ((Scheme.Hom.comp_apply _ _ _).trans
+    exact h1.trans ((AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).trans
       ((congrArg ((BigFppfOver.toScheme B integerBase hZ).map c) h2).trans ht))
   let L := Space.invertibleTensorPower B integerBase hZ X.total.obj X.total.property
     (X.dualizingSheafOfComplex D) m
@@ -222,10 +224,10 @@ theorem isCounitSurjectiveAbove_of_genus_eq_one {X : CurveFamily B hZ}
         (Space.smallEtaleRingedSite B integerBase hZ X.total.obj X.total.property).O)).property L :=
     Space.isInvertible_invertibleTensorPower B integerBase hZ _ _ _ m
   have hLa := Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ L hLinv
-  have hLq : L.IsQuasicoherentOnSite :=
+  have hLq : (SheafOfModules.IsQuasicoherentOnSite L) :=
     Space.isQuasicoherentOnSite_of_isInvertible B integerBase hZ X.total L hLa
   have hLft : SheafOfModules.IsFiniteTypeOnSite L := by
-    have : L.IsFinitePresentationOnSite :=
+    have : (SheafOfModules.IsFinitePresentationOnSite L) :=
       SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite
         (Space.isFiniteLocallyFreeOfRank_one_of_isInvertible B integerBase hZ X.total L
           hLa).isFiniteLocallyFreeOnSite
@@ -264,3 +266,5 @@ theorem isCounitSurjectiveAbove_of_genus_eq_one {X : CurveFamily B hZ}
 end C1764Prereq
 
 end AlgebraicGeometry
+end
+end Stacks

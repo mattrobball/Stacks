@@ -7,6 +7,7 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open Polynomial AdjoinRoot
@@ -56,3 +57,4 @@ theorem IsAlgClosed.tfae (K : Type u) [Field K] :
     obtain ⟨x, hfx⟩ := exists_root_of_degree_eq_one (h _ hfi)
     exact ⟨x, hfx.dvd hfp⟩
   tfae_finish
+end Stacks

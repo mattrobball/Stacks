@@ -60,13 +60,15 @@ functors in the sheaf, so it includes its naturality.
 * [Stacks Project, Tag 098H](https://stacks.math.columbia.edu/tag/098H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Inverse image commutes with restriction to a localization -/
 
@@ -75,8 +77,8 @@ section Square
 universe w w'
 
 variable (B : BigProetaleSite.{u}) {T' T S' S : B.Scheme} (g' : T' ⟶ T) (f' : T' ⟶ S')
-  (f : T ⟶ S) (g : S' ⟶ S) (hg : WeaklyEtale (B.inclusion.map g))
-  (hg' : WeaklyEtale (B.inclusion.map g')) (h : IsPullback g' f' f g)
+  (f : T ⟶ S) (g : S' ⟶ S) (hg : AlgebraicGeometry.WeaklyEtale (B.inclusion.map g))
+  (hg' : AlgebraicGeometry.WeaklyEtale (B.inclusion.map g')) (h : IsPullback g' f' f g)
 
 /-- **Inverse image commutes with restriction to a localization.** For a cartesian square of a
 chosen big pro-étale site whose horizontal arrows `g` and `g'` are weakly étale, restricting to
@@ -143,20 +145,20 @@ end Square
 section
 
 variable (B : BigProetaleSite.{u}) {Z X : B.Scheme} (i : Z ⟶ X)
-  [IsClosedImmersion (B.inclusion.map i)] (U : SmallProetale B X.obj X.property)
+  [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)] (U : SmallProetale B X.obj X.property)
 
 /-- The closed fibre `U ×_X Z` of an object `U` of the small pro-étale site of `X` is a closed
 subobject of `U`: the first projection is the base change of `i`. -/
 instance isClosedImmersion_closedFibreFst :
-    IsClosedImmersion (B.inclusion.map (pullback.fst U.obj.hom i)) :=
+    AlgebraicGeometry.IsClosedImmersion (B.inclusion.map (pullback.fst U.obj.hom i)) :=
   MorphismProperty.of_isPullback
     (((IsPullback.of_hasPullback U.obj.hom i).map B.inclusion).flip) ‹_›
 
 /-- The closed fibre of an affine object of the small pro-étale site of `X` is affine. -/
-instance isAffine_closedFibre [IsAffine U.obj.left.obj] :
-    IsAffine (pullback U.obj.hom i).obj :=
-  letI : IsAffine (B.inclusion.obj U.obj.left) := ‹IsAffine U.obj.left.obj›
-  (IsClosedImmersion.isAffine_surjective_of_isAffine
+instance isAffine_closedFibre [AlgebraicGeometry.IsAffine U.obj.left.obj] :
+    AlgebraicGeometry.IsAffine (pullback U.obj.hom i).obj :=
+  letI : AlgebraicGeometry.IsAffine (B.inclusion.obj U.obj.left) := ‹AlgebraicGeometry.IsAffine U.obj.left.obj›
+  (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
     (B.inclusion.map (pullback.fst U.obj.hom i))).1
 
 /-- Composition with the structure morphism of `U` carries the final object of the small
@@ -190,8 +192,8 @@ weak contractibility of `U` as an object of the small pro-étale site of `X`. -/
 @[stacks 09AC "i^{-1}F(U x_X Z) = F(U) for every abelian sheaf F on X_proetale, naturally in \
 F, for an ARBITRARY closed immersion i : Z -> X and U affine and weakly contractible (in the \
 chosen big pro-etale site, Tag 098H) all of whose points specialize into U x_X Z"]
-def abelianProetaleInverseImage_sections_iso_closedFibre [IsAffine U.obj.left.obj]
-    (hU : B.topology.IsWeaklyContractible U.obj.left)
+def abelianProetaleInverseImage_sections_iso_closedFibre [AlgebraicGeometry.IsAffine U.obj.left.obj]
+    (hU : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology U.obj.left))
     (hspec : ∀ x : U.obj.left.obj, ∃ w : (pullback U.obj.hom i).obj,
       x ⤳ (B.inclusion.map (pullback.fst U.obj.hom i)).base w) :
     Functor.sheafPullbackConstruction.sheafPullback (smallProetaleBaseChange B Z X i)
@@ -215,9 +217,9 @@ def abelianProetaleInverseImage_sections_iso_closedFibre [IsAffine U.obj.left.ob
   let JT' := SmallProetale.topology B T'.obj T'.property
   let topS' := smallIdentity B S'.obj S'.property
   let topT' := smallIdentity B T'.obj T'.property
-  haveI : IsAffine S'.obj := ‹IsAffine U.obj.left.obj›
-  haveI : IsAffine T'.obj := isAffine_closedFibre B i U
-  haveI : IsClosedImmersion (B.inclusion.map f') := isClosedImmersion_closedFibreFst B i U
+  haveI : AlgebraicGeometry.IsAffine S'.obj := ‹AlgebraicGeometry.IsAffine U.obj.left.obj›
+  haveI : AlgebraicGeometry.IsAffine T'.obj := isAffine_closedFibre B i U
+  haveI : AlgebraicGeometry.IsClosedImmersion (B.inclusion.map f') := isClosedImmersion_closedFibreFst B i U
   -- the ring-theoretic hypotheses of the affine case
   have hA : ProetaleWContractible.IsWContractible.{u, u} Γ(S'.obj, ⊤) :=
     BigProetaleSite.isWContractible_of_isWeaklyContractible B S' hU
@@ -225,8 +227,8 @@ def abelianProetaleInverseImage_sections_iso_closedFibre [IsAffine U.obj.left.ob
     le_ringJacobson_appTopKer_of_specializes B f' hspec
   have hWc : ProetaleWContractible.IsWContractible.{u, u} Γ(T'.obj, ⊤) :=
     isWContractible_appTop_of_isWContractible_of_specializes B f' hA hspec
-  have hV : (AffineIndEtaleProetale.topology B T').IsWeaklyContractible
-      (AffineIndEtaleProetale.terminalObj B T') :=
+  have hV : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (AffineIndEtaleProetale.topology B T')
+      (AffineIndEtaleProetale.terminalObj B T')) :=
     AffineIndEtaleProetale.isWeaklyContractible_of_isWContractible B T'
       (AffineIndEtaleProetale.terminalObj B T') hWc
   -- the identification `v(U ×_X Z) = U` of the final objects
@@ -290,3 +292,4 @@ end
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

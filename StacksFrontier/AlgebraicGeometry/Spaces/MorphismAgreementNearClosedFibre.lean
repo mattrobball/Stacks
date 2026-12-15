@@ -41,37 +41,39 @@ monomorphism is an open immersion, and its image is the open subspace sought.
 * [Stacks Project, Tag 05W5](https://stacks.math.columbia.edu/tag/05W5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 attribute [local instance] AlgebraicGeometry.Space.pointTopology
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_MorphismAgreementNearClosedFibre
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_MorphismAgreementNearClosedFibre
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) : HasLimit (cospan f g) :=
   hasPullbacks_presheaf_MorphismAgreementNearClosedFibre.has_limit _
 
 variable {A : Type u} [CommRing A] {I : Ideal A} {B : BigFppfSite.{u}}
-  {hS : B.Contains (Spec (.of A))} {hSn : ∀ n, B.Contains (adicThickening A I n)}
+  {hS : B.Contains (AlgebraicGeometry.Spec (.of A))} {hSn : ∀ n, B.Contains (adicThickening A I n)}
 
 /-- **Morphisms with the same adic fibres agree near the closed fibre.** Let `A` be Noetherian
 and `φ, φ' : U ⟶ Y` morphisms of algebraic spaces over `Spec A`, with `U` locally of finite type
 over `Spec A`. If `φ` and `φ'` have the same adic fibres, they agree on an open subspace of `U`
 containing every adic fibre `U_n`. -/
 theorem exists_isOpenSubspace_comp_eq_of_forall_adicFibreMap_eq [IsNoetherianRing A]
-    {U Y : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+    {U Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
     (hU : IsAlgebraicSpace B _ hS U) (hY : IsAlgebraicSpace B _ hS Y)
     {fU : U ⟶ yoneda.obj (baseObject A B hS)} {fY : Y ⟶ yoneda.obj (baseObject A B hS)}
     (hlU : IsLocallyOfFiniteType B _ hS fU) (_hqY : IsQuasiSeparated B _ hS fY)
@@ -83,18 +85,18 @@ theorem exists_isOpenSubspace_comp_eq_of_forall_adicFibreMap_eq [IsNoetherianRin
         W) ∧
       W.ι ≫ φ = W.ι ≫ φ' := by
   -- the equalizer `K ⟶ U`
-  let ψ : U ⟶ pullback fY fY := pullback.lift φ φ' (by rw [hφ, hφ'])
+  let ψ : U ⟶ Limits.pullback fY fY := pullback.lift φ φ' (by rw [hφ, hφ'])
   let Δ := pullback.diagonal fY
-  let k : pullback ψ Δ ⟶ U := pullback.fst ψ Δ
+  let k : Limits.pullback ψ Δ ⟶ U := pullback.fst ψ Δ
   have hΔ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B _ hS))) Δ :=
     presheaf_of_isPullback B _ hS (isPullback_pullbackDiagonal_diag B _ hS fY)
       (presheaf_locallyOfFiniteType_diag B _ hS Y hY)
   have hlk : IsLocallyOfFiniteType B _ hS k :=
     presheafImpliesHoldsOnEveryEtaleChart_locallyOfFiniteType B _ hS k
       (presheaf_of_isPullback B _ hS (IsPullback.of_hasPullback ψ Δ).flip hΔ)
-  have hK : IsAlgebraicSpace B _ hS (pullback ψ Δ) :=
+  have hK : IsAlgebraicSpace B _ hS (Limits.pullback ψ Δ) :=
     isAlgebraicSpace_pullback B _ hS ψ Δ hU hY
       (isAlgebraicSpace_pullback B _ hS fY fY hY hY
         (isAlgebraicSpace_yoneda B _ hS (baseObject A B hS)))
@@ -120,7 +122,7 @@ theorem exists_isOpenSubspace_comp_eq_of_forall_adicFibreMap_eq [IsNoetherianRin
       simpa only [adicFibreMap_fst] using this
     have hψ1 : ψ ≫ pullback.fst fY fY = φ := pullback.lift_fst _ _ _
     have hψ2 : ψ ≫ pullback.snd fY fY = φ' := pullback.lift_snd _ _ _
-    let t : adicFibre A I B hS hSn fU n ⟶ pullback ψ Δ :=
+    let t : adicFibre A I B hS hSn fU n ⟶ Limits.pullback ψ Δ :=
       pullback.lift (pullback.fst fU (yoneda.map (adicThickeningMap A I B hS hSn n)))
         (pullback.fst fU (yoneda.map (adicThickeningMap A I B hS hSn n)) ≫ φ) (by
         apply pullback.hom_ext
@@ -175,7 +177,7 @@ an adic fibre `X_n` is all of `X`: the image in `Spec A` of the closed complemen
 closed, so if it were nonempty it would contain a closed point, which lies in `V(I)` because `I`
 is contained in the Jacobson radical; a point of `X` over it lies in `X_n`, hence in `W`. -/
 theorem eq_top_of_isOpenSubspace_of_forall_range_adicFibre_le [IsAdicComplete I A]
-    {X : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B _ hS X)
+    {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B _ hS X)
     {fX : X ⟶ yoneda.obj (baseObject A B hS)} (hpX : IsProper B _ hS fX) (W : Subfunctor X)
     (hW : IsOpenSubspace B _ hS W) (n : ℕ)
     (hle : Subfunctor.range (pullback.fst fX (yoneda.map (adicThickeningMap A I B hS hSn n))) ≤
@@ -230,7 +232,7 @@ theorem eq_top_of_isOpenSubspace_of_forall_range_adicFibre_le [IsAdicComplete I 
 quasi-separated and locally of finite type over `Spec A`. Two morphisms `X ⟶ Y` over `Spec A`
 with the same adic fibres are equal. -/
 theorem eq_of_forall_adicFibreMap_eq_of_isQuasiSeparated [IsNoetherianRing A] [IsAdicComplete I A]
-    {X Y : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+    {X Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B _ hS X) (hY : IsAlgebraicSpace B _ hS Y)
     {fX : X ⟶ yoneda.obj (baseObject A B hS)} {fY : Y ⟶ yoneda.obj (baseObject A B hS)}
     (hpX : IsProper B _ hS fX) (hqY : IsQuasiSeparated B _ hS fY)
@@ -250,3 +252,4 @@ theorem eq_of_forall_adicFibreMap_eq_of_isQuasiSeparated [IsNoetherianRing A] [I
 end AlgebraicGeometry.Space
 
 end
+end Stacks

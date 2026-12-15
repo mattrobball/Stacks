@@ -667,7 +667,7 @@ theorem isStableEqualizer [Module.Finite R B] [Algebra.Etale R B] [Module.Finite
 finite étale ring homomorphisms has stable equalizers: for `B` and `C` finite étale over `R`,
 the canonical map `S ⊗[R] Eq(α, β) ⟶ Eq(α_S, β_S)` is bijective for *every* `R`-algebra `S`,
 not only for the flat ones. -/
-theorem _root_.RingHom.FiniteEtale.hasStableEqualizers :
+theorem _root_.Stacks.RingHom.FiniteEtale.hasStableEqualizers :
     RingHom.HasStableEqualizers @RingHom.FiniteEtale := by
   intro R S B C _ _ _ _ _ _ _ α β hB hC
   have : Module.Finite R B := RingHom.finite_algebraMap.mp hB.1
@@ -685,13 +685,13 @@ section Category
 open CategoryTheory CategoryTheory.Limits
 
 /-- Being finite étale is stable under base change. -/
-theorem _root_.RingHom.FiniteEtale.isStableUnderBaseChange :
+theorem _root_.Stacks.RingHom.FiniteEtale.isStableUnderBaseChange :
     RingHom.IsStableUnderBaseChange @RingHom.FiniteEtale :=
   RingHom.finite_isStableUnderBaseChange.and RingHom.Etale.isStableUnderBaseChange
 
 /-- The class of finite étale ring homomorphisms, as morphisms of `CommRingCat`, is stable under
 cobase change. -/
-instance _root_.RingHom.FiniteEtale.isStableUnderCobaseChange :
+instance _root_.Stacks.RingHom.FiniteEtale.isStableUnderCobaseChange :
     (RingHom.toMorphismProperty @RingHom.FiniteEtale).IsStableUnderCobaseChange :=
   RingHom.isStableUnderCobaseChange_toMorphismProperty_iff.mpr
     RingHom.FiniteEtale.isStableUnderBaseChange

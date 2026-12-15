@@ -104,24 +104,24 @@ omit [GradedRing 𝒮] in
 /-- **The twist grading is the shift of the integer grading.** Both are
 `fun i => integerGrading 𝒮 (i + n)`. -/
 public theorem twistGrading_eq_shiftedGrading_integerGrading (n : ℤ) :
-    twistGrading (S := S) 𝒮 n =
-      Stacks.GradedModule.shiftedGrading (integerGrading (S := S) 𝒮) n := rfl
+    ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 n =
+      Stacks.GradedModule.shiftedGrading (ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮) n := rfl
 
 /-- **The `n`-th twisting sheaf is the sheaf associated to the shift of the regular module.**
 An immediate consequence of the previous identity, the twisting sheaf being by definition the
 associated sheaf of the twist grading. -/
 @[ega "II 2.5.10"]
 public theorem twistingSheaf_eq_associatedModuleSheaf_shiftedGrading (n : ℤ) :
-    twistingSheaf 𝒮 n =
-      associatedModuleSheaf 𝒮
-        (Stacks.GradedModule.shiftedGrading (integerGrading (S := S) 𝒮) n) := rfl
+    ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n =
+      ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮
+        (Stacks.GradedModule.shiftedGrading (ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮) n) := rfl
 
 /-- **The two spellings of `Γ(Proj 𝒮, 𝒪(n))` are the same type**: the degree-`n` component of
 the shifted global sections of the regular module, and the global sections of the `n`-th
 twisting sheaf. -/
 public theorem shiftedSectionsComponent_eq_twistSections (n : ℤ) :
-    shiftedSectionsComponent 𝒮 (integerGrading (S := S) 𝒮) n =
-      (twistingSheaf 𝒮 n).val.obj (op ⊤) := rfl
+    shiftedSectionsComponent 𝒮 (ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮) n =
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n).val.obj (op ⊤) := rfl
 
 /-! ### The two scalar actions -/
 
@@ -131,8 +131,8 @@ The left side is `a • ·` on the module fibres; the right side is the associat
 The two agree because scaling by `a` *is* multiplication by `a / 1`
 (`smul_eq_mkOne_mul`). -/
 public theorem homogeneousScalarGlobalSections_eq_twistScalarSheafMap (i : ℕ) (n : ℤ) (a : 𝒮 i)
-    (s : (twistingSheaf 𝒮 n).val.obj (op ⊤)) :
-    homogeneousScalarGlobalSections 𝒮 (integerGrading (S := S) 𝒮) i n a s =
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n).val.obj (op ⊤)) :
+    homogeneousScalarGlobalSections 𝒮 (ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮) i n a s =
       ((twistScalarSheafMap 𝒮 i n ((i : ℤ) + n) rfl a).val.app (op ⊤)).hom s := by
   refine Subtype.ext (funext fun x => ?_)
   change (a : S) • s.val x =
@@ -144,7 +144,7 @@ public theorem homogeneousScalarGlobalSections_eq_twistScalarSheafMap (i : ℕ) 
 /-- **The homogeneous section of `𝒪(i)` restricted to `⊤` is the homogeneous section itself.**
 The restriction map of a sheaf along `⊤ ≤ ⊤` changes no value. -/
 public theorem degreeSectionOn_top (i : ℕ) (a : 𝒮 i) :
-    degreeSectionOn 𝒮 i a.property ⊤ = degreeSection 𝒮 i a :=
+    degreeSectionOn 𝒮 i a.property ⊤ = ProjectiveSpectrum.Proj.degreeSection 𝒮 i a :=
   Subtype.ext (funext fun x => (degreeSectionOn_apply 𝒮 i a.property ⊤ x).trans
     (ProjTwistSections.degreeSection_apply 𝒮 i a x).symm)
 
@@ -153,9 +153,9 @@ against the homogeneous section of the scalar.** This is the spelling the produc
 adjoint form of [Stacks, Tag 01MY]'s comparison is stated at, so with this identity that formula
 applies to the action [Stacks, Tag 0AG7] is stated with. -/
 public theorem homogeneousScalarGlobalSections_eq_absoluteTwistProduct (i : ℕ) (n : ℤ) (a : 𝒮 i)
-    (s : (twistingSheaf 𝒮 n).val.obj (op ⊤)) :
-    homogeneousScalarGlobalSections 𝒮 (integerGrading (S := S) 𝒮) i n a s =
-      absoluteTwistProduct 𝒮 (i : ℤ) n ⊤ (degreeSection 𝒮 i a) s :=
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n).val.obj (op ⊤)) :
+    homogeneousScalarGlobalSections 𝒮 (ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮) i n a s =
+      absoluteTwistProduct 𝒮 (i : ℤ) n ⊤ (ProjectiveSpectrum.Proj.degreeSection 𝒮 i a) s :=
   (homogeneousScalarGlobalSections_eq_twistScalarSheafMap 𝒮 i n a s).trans
     ((twistScalarSheafMap_app_eq_absoluteTwistProduct 𝒮 i n a ⊤ s).trans
       (congrArg (fun t => absoluteTwistProduct 𝒮 (i : ℤ) n ⊤ t s)

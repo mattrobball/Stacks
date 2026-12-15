@@ -99,15 +99,17 @@ at which `AlgebraicGeometry.Space.smallEtaleDirectImage`, and hence
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U V : AlgebraicSpaces B S hS}
 
 /-- **Stacks 03LQ at the universe of the structure rings.**  For an étale morphism
@@ -159,3 +161,4 @@ theorem etaleInverseImageStructureSheafIso_hom (h : U ⟶ V) (hh : IsEtale B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

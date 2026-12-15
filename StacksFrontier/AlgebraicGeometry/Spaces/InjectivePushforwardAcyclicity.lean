@@ -57,19 +57,21 @@ here.
 * [Stacks Project, Tag 0731](https://stacks.math.columbia.edu/tag/0731)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Topos.AbelianPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] AlgebraicGeometry.Space.enoughInjectives_sheaf_smallEtale
   AlgebraicGeometry.Space.hasExt_sheaf_smallEtale
@@ -94,9 +96,9 @@ def modulePushforwardToSheafIso (f : X ⟶ Y) :
     hasZeroObject_of_hasTerminal_object
   have : HasZeroObject (Sheaf (SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u}) :=
     hasZeroObject_of_hasTerminal_object
-  have : (Sites.abelianInverseImage (smallToposMorphismTypeU B S hS f)).PreservesZeroMorphisms :=
+  have : (CategoryTheory.Sites.abelianInverseImage (smallToposMorphismTypeU B S hS f)).PreservesZeroMorphisms :=
     Functor.preservesZeroMorphisms_of_preserves_terminal_object
-  have : (Sites.abelianInverseImage (smallToposMorphismTypeU B S hS f)).Additive :=
+  have : (CategoryTheory.Sites.abelianInverseImage (smallToposMorphismTypeU B S hS f)).Additive :=
     Functor.additive_of_preserves_binary_products _
   have h : (abelianPushforward (SmallEtale.topology B S hS X.obj)
       (smallToposMorphismTypeU B S hS f)).Additive :=
@@ -148,3 +150,4 @@ theorem acyclic_globalSectionsFunctor_modulePushforward_of_injective (f : X ⟶ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

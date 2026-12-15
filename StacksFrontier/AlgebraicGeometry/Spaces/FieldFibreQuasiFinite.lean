@@ -83,17 +83,19 @@ Lemma 0ACA from `dim(|X_k|) = 0` to discreteness of `|X_k|`, which is false with
 * [Stacks Project, Tag 0ACK](https://stacks.math.columbia.edu/tag/0ACK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
@@ -289,3 +291,4 @@ theorem isDiscreteFieldFibrePoints_of_isQuasiFiniteAboveFieldValuedPoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

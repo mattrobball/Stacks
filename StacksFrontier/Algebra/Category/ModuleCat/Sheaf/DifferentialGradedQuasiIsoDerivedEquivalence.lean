@@ -66,11 +66,13 @@ site, which is where the relative tensor product of differential graded modules 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
@@ -83,8 +85,8 @@ with the bimodule `{}_A B_B`. -/
 @[ega "II 2.1.2" "more general"]
 abbrev extensionData : TensorFunctorData.{u, u, u, u, u} A B (φ.toBimodule hφ) :=
   RelativeTensor.tensorFunctorDataDgTensorRight
-    (A := (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)))
-    (B := (B : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))) (φ.toBimodule hφ)
+    (A := (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)))
+    (B := (B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))) (φ.toBimodule hφ)
 
 /-- **Extension of scalars is exact on flat K-flat modules**: it commutes with cones (Tag 0FTE),
 and it carries a flat, K-flat and acyclic module to an acyclic one (Tag 0FSI (1)). -/
@@ -184,7 +186,7 @@ instance isLeftDerivedFunctor_derivedExtension_comp_derivedRestriction :
       ((Functor.associator _ _ _).inv ≫
         Functor.whiskerRight (derivedExtensionCounit φ hφ) (derivedRestriction.{u, u, u} φ hφ))
       (quasiIsomorphisms.{u, u, u} A) :=
-  LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
+  CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
     (quasiIsomorphisms.{u, u, u} A) (tensorGood (A := A)).objectProperty
     (tensorGood (A := A)).exists_objectProperty _
     (fun s hs hX hY => by
@@ -250,7 +252,7 @@ theorem isIso_derivedExtensionAdjunction_unit_app_of_isGood (hqis : φ.IsQuasiIs
     rw [homotopyExtensionAdjunction_unit_app]
     exact isIso_toDerivedCategory_map_quotient_map _
       (quasiIso_extensionUnit_of_isKFlat (A := (A : DifferentialGradedAlgebra.{u, u}
-        (toRingCat X.J X.O))) hP.2 φ hφ hqis)
+        (CategoryTheory.Sheaf.toRingCat X.J X.O))) hP.2 φ hφ hqis)
   have h₂ := isIso_derivedExtensionCounit_app φ hφ hP
   have h₃ : IsIso ((derivedExtensionAdjunction φ hφ).unit.app
         ((toDerivedCategory.{u, u, u} A).obj ((HomotopyCategory.quotient A).obj P)) ≫
@@ -341,3 +343,4 @@ theorem isEquivalence_derivedRestriction (hqis : φ.IsQuasiIso) :
   (derivedExtensionEquivalence φ hφ hqis).isEquivalence_inverse
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

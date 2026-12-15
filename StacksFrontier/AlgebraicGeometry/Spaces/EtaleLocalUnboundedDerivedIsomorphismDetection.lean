@@ -37,17 +37,19 @@ through the cohomology sheaves, as in
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w w' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {T Y' : AlgebraicSpaces B S hS} (p : T ⟶ Y')
 
@@ -76,7 +78,7 @@ theorem isIso_of_forall_isIso_modulePullback_pullbackFst
   refine isIso_of_forall_isIso_etaleModulePullback_chartToSpace_of_hasEnoughObjects B S hS T
     (hasEnoughObjects_isAffineChartFactorsThroughAffineChart B S hS p) φ ?_
   rintro V ⟨-, W, m, hW, hm⟩
-  let q : chartSpace B S hS T V ⟶ pullback p (chartToSpace B S hS Y' W) :=
+  let q : chartSpace B S hS T V ⟶ Limits.pullback p (chartToSpace B S hS Y' W) :=
     pullback.lift (chartToSpace B S hS T V) (chartSpaceMapOver B S hS m)
       (chartSpaceMapOver_comp_chartToSpace B S hS p m hm).symm
   have hq : q ≫ pullback.fst p (chartToSpace B S hS Y' W) = chartToSpace B S hS T V :=
@@ -91,8 +93,8 @@ theorem isIso_of_forall_isIso_modulePullback_pullbackFst
 
 variable [HasDerivedCategory.{w} (Modules.{u, u} B S hS T.obj T.property)]
   [∀ W : SmallEtale B S hS Y'.obj, HasDerivedCategory.{w'}
-    (Modules.{u, u} B S hS (pullback p (chartToSpace B S hS Y' W)).obj
-      (pullback p (chartToSpace B S hS Y' W)).property)]
+    (Modules.{u, u} B S hS (Limits.pullback p (chartToSpace B S hS Y' W)).obj
+      (Limits.pullback p (chartToSpace B S hS Y' W)).property)]
 
 /-- **Isomorphisms in `D(𝒪_T)` are étale local on `Y'`.** For a morphism `p : T ⟶ Y'` of algebraic
 spaces, a morphism of the unbounded derived category of `𝒪_T`-modules whose restriction to
@@ -112,3 +114,4 @@ theorem isIso_of_forall_isIso_flatModuleDerivedPullback_pullbackFst
 end AlgebraicGeometry.Space
 
 end
+end Stacks

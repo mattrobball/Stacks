@@ -12,7 +12,7 @@ Placeholder docstring, to be written.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open Stacks.Chow AlgebraicGeometry.TorFormula
+open Stacks.Chow _root_.Stacks.AlgebraicGeometry.TorFormula
 
 universe u
 
@@ -26,7 +26,7 @@ namespace Stacks.Intersection.CycleFlatPullback
 `e` between varieties over `K`, if the support of `ℱ` has dimension at most `n` then the support
 of `f^*ℱ` has dimension at most `n + e`: it is the inverse image of the support of `ℱ`. -/
 theorem topologicalKrullDim_supp_pullback_le (K : Type u) [Field K] {X Y : Scheme.{u}}
-    (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [IsVariety K sX] [IsVariety K sY]
+    (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sX] [AlgebraicGeometry.IsVariety K sY]
     (f : X ⟶ Y) [Flat f] (hbase : f ≫ sY = sX) (e : ℕ)
     (he : topologicalKrullDim X = topologicalKrullDim Y + (e : WithBot ℕ∞))
     (F : Y.Modules) [F.IsFiniteType] (n : ℕ)
@@ -41,7 +41,7 @@ theorem topologicalKrullDim_supp_pullback_le (K : Type u) [Field K] {X Y : Schem
 image of the intersection of the two supports downstairs, so its dimension grows by at most the
 relative dimension. -/
 theorem topologicalKrullDim_supp_inter_pullback_le (K : Type u) [Field K] {X Y : Scheme.{u}}
-    (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [IsVariety K sX] [IsVariety K sY]
+    (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sX] [AlgebraicGeometry.IsVariety K sY]
     (f : X ⟶ Y) [Flat f] (hbase : f ≫ sY = sX) (e : ℕ)
     (he : topologicalKrullDim X = topologicalKrullDim Y + (e : WithBot ℕ∞))
     (F G : Y.Modules) [F.IsFiniteType] [G.IsFiniteType] (n : ℕ)
@@ -65,7 +65,7 @@ This is the form in which the canonical presentation of a cycle survives flat pu
 pulled-back summands are cycles of coherent sheaves, which is all the bilinearity of the Section
 43.17 product needs. They are not prime cycles, and need not be. -/
 theorem flatPullback_primeCycle (K : Type u) [Field K] {X Y : Scheme.{u}}
-    (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [IsVariety K sX] [IsVariety K sY]
+    (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sX] [AlgebraicGeometry.IsVariety K sY]
     (f : X ⟶ Y) [Flat f] (hbase : f ≫ sY = sX) (e : ℕ)
     (he : topologicalKrullDim X = topologicalKrullDim Y + (e : WithBot ℕ∞)) (v : Y) (r : ℤ)
     (hv : schemeDeltaDimension (fieldChowSituation K)
@@ -73,20 +73,20 @@ theorem flatPullback_primeCycle (K : Type u) [Field K] {X Y : Scheme.{u}}
     (hb : letI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
       schemeDeltaDimension (fieldChowSituation K)
         ((reducedSupport (structureSheafAt v)).subschemeι ≫ sY) ≤ (r : EInt)) :
-    letI : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+    letI : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
     letI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     letI := AlgebraicGeometry.isCoherent_pullback f (structureSheafAt v)
     flatPullback (fieldChowSituation K) sX sY f hbase e
-        (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) r
+        (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) r
         (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sY
           (integralComponentAt v).subschemeι r) =
       cycleAssociatedToCoherentSheaf (fieldChowSituation K) sX
         ((Scheme.Modules.pullback f).obj (structureSheafAt v)) (r + (e : ℤ))
         (schemeDeltaDimension_support_pullback_le (fieldChowSituation K) sX sY f hbase e
-          (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he)
+          (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he)
           (structureSheafAt v) r hb) := by
-  let : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+  let : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
   let : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   let := AlgebraicGeometry.isCoherent_pullback f (structureSheafAt v)
@@ -110,10 +110,10 @@ the natural number `n` covers the case `r + s ≥ dim Y`. Every case, `r + s < d
 `Stacks.Intersection.CycleFlatPullback.flatPullback_coherentSheafCycleProduct_integerDimension`. -/
 theorem flatPullback_coherentSheafCycleProduct (K : Type u) [Field K] [IsAlgClosed K]
     {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K))
-    [IsVariety K sX] [IsVariety K sY] (hX : AlgebraicGeometry.IsRegular X)
+    [AlgebraicGeometry.IsVariety K sX] [AlgebraicGeometry.IsVariety K sY] (hX : AlgebraicGeometry.IsRegular X)
     (hY : AlgebraicGeometry.IsRegular Y) (f : X ⟶ Y) [Flat f] (hbase : f ≫ sY = sX)
-    (F G : Y.Modules) (hFc : _root_.SheafOfModules.IsCoherent F)
-    (hGc : _root_.SheafOfModules.IsCoherent G) (r s n dY e : ℕ)
+    (F G : Y.Modules) (hFc : Root.SheafOfModules.IsCoherent F)
+    (hGc : Root.SheafOfModules.IsCoherent G) (r s n dY e : ℕ)
     (hdY : topologicalKrullDim Y = (dY : WithBot ℕ∞))
     (he : topologicalKrullDim X = topologicalKrullDim Y + (e : WithBot ℕ∞))
     (hrs : r + s = dY + n)
@@ -121,9 +121,9 @@ theorem flatPullback_coherentSheafCycleProduct (K : Type u) [Field K] [IsAlgClos
     (hGs : topologicalKrullDim (SheafOfModules.supp G : Set Y) ≤ (s : WithBot ℕ∞))
     (hFG : topologicalKrullDim (SheafOfModules.supp F ∩ SheafOfModules.supp G : Set Y) ≤
       (n : WithBot ℕ∞)) :
-    letI : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
-    letI : IsLocallyNoetherian Y := isLocallyNoetherian_of_isRegular hY
-    letI : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+    letI : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+    letI : IsLocallyNoetherian Y := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hY
+    letI : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
     letI := hFc
     letI := hGc
     letI := isFiniteType_of_isCoherent F
@@ -138,13 +138,13 @@ theorem flatPullback_coherentSheafCycleProduct (K : Type u) [Field K] [IsAlgClos
     have hGsX := schemeDeltaDimension_reducedSupport_le_of_topologicalKrullDim_le K sX
       ((Scheme.Modules.pullback f).obj G) (s + e)
       (topologicalKrullDim_supp_pullback_le K sX sY f hbase e he G s hGs)
-    AlgebraicCycle.IntersectProperly
+    AlgebraicGeometry.AlgebraicCycle.IntersectProperly
         (coherentSheafCycle (fieldChowSituation K) sX ((Scheme.Modules.pullback f).obj F)
           ((r + e : ℕ) : ℤ) hFrX)
         (coherentSheafCycle (fieldChowSituation K) sX ((Scheme.Modules.pullback f).obj G)
           ((s + e : ℕ) : ℤ) hGsX) ∧
       (flatPullback (fieldChowSituation K) sX sY f hbase e
-          (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (n : ℤ)
+          (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (n : ℤ)
           ⟨torFormulaCycleIntersectionProduct (fieldChowSituation K) sY hY (n : ℤ)
               (coherentSheafCycle (fieldChowSituation K) sY F (r : ℤ) hFrY)
               (coherentSheafCycle (fieldChowSituation K) sY G (s : ℤ) hGsY),
@@ -155,9 +155,9 @@ theorem flatPullback_coherentSheafCycleProduct (K : Type u) [Field K] [IsAlgClos
             ((r + e : ℕ) : ℤ) hFrX)
           (coherentSheafCycle (fieldChowSituation K) sX ((Scheme.Modules.pullback f).obj G)
             ((s + e : ℕ) : ℤ) hGsX) := by
-  let : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
-  let : IsLocallyNoetherian Y := isLocallyNoetherian_of_isRegular hY
-  let : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+  let : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+  let : IsLocallyNoetherian Y := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hY
+  let : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
   have := hFc
   have := hGc
   have := isFiniteType_of_isCoherent F
@@ -201,7 +201,7 @@ is the alternating sum of the `Tor` cycles of the two pulled-back structure shea
 exactly the summand that `flatPullback_torFormulaCycleIntersectionProduct` produces. -/
 theorem torFormulaCycleIntersectionProduct_flatPullback_primeCycle (K : Type u) [Field K]
     [IsAlgClosed K] {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K))
-    [IsVariety K sX] [IsVariety K sY] (hX : AlgebraicGeometry.IsRegular X)
+    [AlgebraicGeometry.IsVariety K sX] [AlgebraicGeometry.IsVariety K sY] (hX : AlgebraicGeometry.IsRegular X)
     (hY : AlgebraicGeometry.IsRegular Y) (f : X ⟶ Y) [Flat f] (hbase : f ≫ sY = sX)
     (e dY r s n : ℕ) (hdY : topologicalKrullDim Y = (dY : WithBot ℕ∞))
     (he : topologicalKrullDim X = topologicalKrullDim Y + (e : WithBot ℕ∞))
@@ -211,20 +211,20 @@ theorem torFormulaCycleIntersectionProduct_flatPullback_primeCycle (K : Type u) 
     (hprop : AlgebraicGeometry.IntersectProperly
       (⟨closure {v}, isIrreducible_singleton.closure, isClosed_closure⟩ : IrreducibleCloseds Y)
       ⟨closure {w}, isIrreducible_singleton.closure, isClosed_closure⟩) :
-    letI : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+    letI : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
     letI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     torFormulaCycleIntersectionProduct (fieldChowSituation K) sX hX ((n : ℤ) + (e : ℤ))
         (flatPullback (fieldChowSituation K) sX sY f hbase e
-          (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (r : ℤ)
+          (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (r : ℤ)
           (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sY
             (integralComponentAt v).subschemeι (r : ℤ))).val
         (flatPullback (fieldChowSituation K) sX sY f hbase e
-          (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (s : ℤ)
+          (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (s : ℤ)
           (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sY
             (integralComponentAt w).subschemeι (s : ℤ))).val =
       flatPullbackSubvarietyProductTotal K sX sY hX hY f hbase e he (n : ℤ) v w := by
-  let : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+  let : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
   let : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have := isCoherent_structureSheafAt v
@@ -307,40 +307,40 @@ sheaves; bilinearity of the product then reduces the identity to one pair of com
 it is Tag 0B0W upstairs."]
 theorem flatPullback_torFormulaCycleIntersectionProduct_eq (K : Type u) [Field K] [IsAlgClosed K]
     {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K))
-    [IsVariety K sX] [IsVariety K sY] (hX : AlgebraicGeometry.IsRegular X)
+    [AlgebraicGeometry.IsVariety K sX] [AlgebraicGeometry.IsVariety K sY] (hX : AlgebraicGeometry.IsRegular X)
     (hY : AlgebraicGeometry.IsRegular Y) (f : X ⟶ Y) [Flat f] (hbase : f ≫ sY = sX)
     (e dY r s n : ℕ) (hdY : topologicalKrullDim Y = (dY : WithBot ℕ∞))
     (he : topologicalKrullDim X = topologicalKrullDim Y + (e : WithBot ℕ∞))
     (hrs : r + s = dY + n)
     (α : CycleGroup (fieldChowSituation K) sY (r : ℤ))
     (β : CycleGroup (fieldChowSituation K) sY (s : ℤ))
-    (hαβ : AlgebraicCycle.IntersectProperly α.val β.val) :
-    letI : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+    (hαβ : AlgebraicGeometry.AlgebraicCycle.IntersectProperly α.val β.val) :
+    letI : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
     letI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
-    AlgebraicCycle.IntersectProperly
+    AlgebraicGeometry.AlgebraicCycle.IntersectProperly
         (flatPullback (fieldChowSituation K) sX sY f hbase e
-          (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (r : ℤ) α).val
+          (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (r : ℤ) α).val
         (flatPullback (fieldChowSituation K) sX sY f hbase e
-          (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (s : ℤ) β).val ∧
+          (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (s : ℤ) β).val ∧
       (flatPullback (fieldChowSituation K) sX sY f hbase e
-          (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (n : ℤ)
+          (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (n : ℤ)
           ⟨torFormulaCycleIntersectionProduct (fieldChowSituation K) sY hY (n : ℤ) α.val β.val,
             torFormulaCycleIntersectionProduct_mem_cyclesOfDimension (fieldChowSituation K) sY hY
               (n : ℤ) α.val β.val⟩).val =
         torFormulaCycleIntersectionProduct (fieldChowSituation K) sX hX ((n : ℤ) + (e : ℤ))
           (flatPullback (fieldChowSituation K) sX sY f hbase e
-            (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (r : ℤ) α).val
+            (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (r : ℤ) α).val
           (flatPullback (fieldChowSituation K) sX sY f hbase e
-            (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (s : ℤ) β).val := by
+            (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (s : ℤ) β).val := by
   classical
-  let : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+  let : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
   let : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace sY
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace sX
   refine ⟨intersectProperly_flatPullback K sX sY f hbase e he r s α β hαβ, ?_⟩
-  set hrel := relativeDimension_of_flat_of_isVariety K sX sY f hbase e he with hrelDef
+  set hrel := AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he with hrelDef
   set P : Y → CycleGroup (fieldChowSituation K) sY (r : ℤ) := fun v =>
     cycleAssociatedToClosedSubscheme (fieldChowSituation K) sY
       (integralComponentAt v).subschemeι (r : ℤ) with hPdef

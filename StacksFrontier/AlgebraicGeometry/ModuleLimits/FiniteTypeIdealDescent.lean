@@ -363,7 +363,7 @@ theorem exists_ideal_pullback_epi_of_isLimit (hc : IsLimit c) (I : c.pt.Modules)
     dsimp only [φ]
     infer_instance
   obtain ⟨k, Hₖ, _, θₖ, _, β, hβ⟩ := exists_epi_unit_pullback_of_isLimit D c hc Fᵢ φ
-  have : Hₖ.IsQuasicoherent := _root_.isQuasicoherent_of_isFinitePresentation Hₖ
+  have : Hₖ.IsQuasicoherent := isQuasicoherent_of_isFinitePresentation Hₖ
   have : (Scheme.unitModule (D.obj k)).IsFinitePresentation :=
     isFinitePresentation_unit (D.obj k)
   have : (Scheme.unitModule (D.obj k)).IsFiniteType :=

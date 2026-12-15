@@ -56,7 +56,7 @@ locally small model is a global instance at the default priority.
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
 open TopologicalSpace Stacks.Cohomology.HigherDirectImage
-open RingedSpaceModuleAdjunction StrictlyPerfect
+open _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u v
@@ -70,75 +70,75 @@ variable {X Y : RingedSpace.{u, u}}
 /-! ### Restriction and pullback across a square of open immersions -/
 
 /-- Degreewise pullback along a morphism between two open subspaces is additive. -/
-public instance pullbackBetweenOpenSubspaces_additive {U : Opens X.carrier}
+public instance _root_.Stacks.AlgebraicGeometry.RingedSpace.pullbackBetweenOpenSubspaces_additive {U : Opens X.carrier}
     {V : Opens Y.carrier} (g : restrictToOpen Y V ⟶ restrictToOpen X U) :
     (modulePullback g).Additive :=
   modulePullback_additive g
 
 /-- Degreewise pullback along a morphism between two open subspaces, passed to homotopy
 categories, has a left derived functor. -/
-public instance hasLeftDerivedFunctor_pullbackOnHomotopy_openSubspaces {U : Opens X.carrier}
+public instance _root_.Stacks.AlgebraicGeometry.RingedSpace.hasLeftDerivedFunctor_pullbackOnHomotopy_openSubspaces {U : Opens X.carrier}
     {V : Opens Y.carrier} (g : restrictToOpen Y V ⟶ restrictToOpen X U) :
     (pullbackOnHomotopy g).HasLeftDerivedFunctor
-      (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing (restrictToOpen X U)))
+      (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.structureSheafRing (restrictToOpen X U)))
         (ComplexShape.up ℤ)) :=
   hasLeftDerivedFunctor_pullbackOnHomotopy g
 
 /-- Restriction to an open subspace followed by pullback along a morphism of open subspaces is
 additive. -/
-public theorem restrictCompPullback_additive (U : Opens X.carrier) (V : Opens Y.carrier)
+public theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.restrictCompPullback_additive (U : Opens X.carrier) (V : Opens Y.carrier)
     (g : restrictToOpen Y V ⟶ restrictToOpen X U) :
-    (restrictModules.{u, u} X U ⋙ modulePullback g).Additive :=
-  @Functor.instAdditiveComp _ _ _ _ _ _ (restrictModules.{u, u} X U)
-    (restrictModules_additive X U) _ _ _ (modulePullback g) (modulePullback_additive g)
+    (Stacks.AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U ⋙ modulePullback g).Additive :=
+  @Functor.instAdditiveComp _ _ _ _ _ _ (Stacks.AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U)
+    (Stacks.AlgebraicGeometry.RingedSpace.restrictModules_additive X U) _ _ _ (modulePullback g) (modulePullback_additive g)
 
 /-- Pullback along a morphism of ringed spaces followed by restriction to an open subspace is
 additive. -/
-public theorem pullbackCompRestrict_additive (f : Y ⟶ X) (V : Opens Y.carrier) :
-    (modulePullback f ⋙ restrictModules.{u, u} Y V).Additive :=
+public theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.pullbackCompRestrict_additive (f : Y ⟶ X) (V : Opens Y.carrier) :
+    (modulePullback f ⋙ Stacks.AlgebraicGeometry.RingedSpace.restrictModules.{u, u} Y V).Additive :=
   @Functor.instAdditiveComp _ _ _ _ _ _ (modulePullback f) (modulePullback_additive f) _ _ _
-    (restrictModules.{u, u} Y V) (restrictModules_additive Y V)
+    (Stacks.AlgebraicGeometry.RingedSpace.restrictModules.{u, u} Y V) (Stacks.AlgebraicGeometry.RingedSpace.restrictModules_additive Y V)
 
 /-- **Restriction commutes with pullback across a commuting square of open immersions.** Let
 `f : Y ⟶ X` be a morphism of ringed spaces, let `U` be an open of `X`, let `V` be an open of `Y`
 and let `g : Y|_V ⟶ X|_U` be a morphism with `g ≫ j_U = j_V ≫ f`. Then restricting an
 `𝒪_X`-module to `U` and pulling it back along `g` agrees with pulling it back along `f` and
 restricting to `V`, naturally in the module. -/
-public def restrictPullbackSquareIso (f : Y ⟶ X) (U : Opens X.carrier) (V : Opens Y.carrier)
+public def _root_.Stacks.AlgebraicGeometry.RingedSpace.restrictPullbackSquareIso (f : Y ⟶ X) (U : Opens X.carrier) (V : Opens Y.carrier)
     (g : restrictToOpen Y V ⟶ restrictToOpen X U)
     (hsq : g ≫ openSubspaceInclusion X U = openSubspaceInclusion Y V ≫ f) :
-    restrictModules.{u, u} X U ⋙ modulePullback g ≅
-      modulePullback f ⋙ restrictModules.{u, u} Y V :=
-  Functor.isoWhiskerRight (KFlatDerivedPullback.restrictModulesIsoPullback X U)
+    Stacks.AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U ⋙ modulePullback g ≅
+      modulePullback f ⋙ Stacks.AlgebraicGeometry.RingedSpace.restrictModules.{u, u} Y V :=
+  Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.restrictModulesIsoPullback X U)
       (modulePullback g) ≪≫
     Stacks.DerivedPullback.Composition.modulePullbackComp g (openSubspaceInclusion X U) ≪≫
     eqToIso (congrArg (fun m : restrictToOpen Y V ⟶ X => modulePullback m) hsq) ≪≫
     (Stacks.DerivedPullback.Composition.modulePullbackComp
       (openSubspaceInclusion Y V) f).symm ≪≫
     Functor.isoWhiskerLeft (modulePullback f)
-      (KFlatDerivedPullback.restrictModulesIsoPullback Y V).symm
+      (Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.restrictModulesIsoPullback Y V).symm
 
 /-- **Restriction commutes with pullback across a square of open immersions, degreewise on
 complexes.** This is `AlgebraicGeometry.RingedSpace.restrictPullbackSquareIso` carried through
 `CategoryTheory.NatIso.mapHomologicalComplex` and evaluated at the complex. -/
-public def restrictComplexPullbackSquareIso (f : Y ⟶ X) (U : Opens X.carrier)
+public def _root_.Stacks.AlgebraicGeometry.RingedSpace.restrictComplexPullbackSquareIso (f : Y ⟶ X) (U : Opens X.carrier)
     (V : Opens Y.carrier) (g : restrictToOpen Y V ⟶ restrictToOpen X U)
     (hsq : g ≫ openSubspaceInclusion X U = openSubspaceInclusion Y V ≫ f)
     (K : CochainComplex (OXMod.{u, u} X) ℤ) :
-    ((modulePullback g).mapHomologicalComplex (ComplexShape.up ℤ)).obj (restrictComplex K U) ≅
-      restrictComplex
+    ((modulePullback g).mapHomologicalComplex (ComplexShape.up ℤ)).obj (Stacks.AlgebraicGeometry.RingedSpace.restrictComplex K U) ≅
+      Stacks.AlgebraicGeometry.RingedSpace.restrictComplex
         (((modulePullback f).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) V :=
   (@NatIso.mapHomologicalComplex ℤ _ _ _ _ _ _ _ _
     (@Functor.preservesZeroMorphisms_of_additive _ _ _ _ _ _ _
-      (restrictCompPullback_additive U V g))
+      (Stacks.AlgebraicGeometry.RingedSpace.restrictCompPullback_additive U V g))
     (@Functor.preservesZeroMorphisms_of_additive _ _ _ _ _ _ _
-      (pullbackCompRestrict_additive f V))
-    (restrictPullbackSquareIso f U V g hsq) (ComplexShape.up ℤ)).app K
+      (Stacks.AlgebraicGeometry.RingedSpace.pullbackCompRestrict_additive f V))
+    (Stacks.AlgebraicGeometry.RingedSpace.restrictPullbackSquareIso f U V g hsq) (ComplexShape.up ℤ)).app K
 
 /-! ### The derived pullback along a flat morphism -/
 
 /-- **Along a flat morphism the derived pullback of a complex is its degreewise pullback.** -/
-public def derivedPullbackQIso (f : Y ⟶ X) (hf : AlgebraicGeometry.IsFlat f)
+public def _root_.Stacks.AlgebraicGeometry.RingedSpace.derivedPullbackQIso (f : Y ⟶ X) (hf : Stacks.AlgebraicGeometry.IsFlat f)
     (K : CochainComplex (OXMod.{u, u} X) ℤ) :
     (derivedPullback f).obj (DerivedCategory.Q.obj K) ≅
       DerivedCategory.Q.obj
@@ -146,12 +146,12 @@ public def derivedPullbackQIso (f : Y ⟶ X) (hf : AlgebraicGeometry.IsFlat f)
   letI : PreservesFiniteLimits (modulePullback f) :=
     preservesFiniteLimits_modulePullback_of_isFlat f hf
   letI : PreservesFiniteColimits (modulePullback f) := preservesFiniteColimits_modulePullback f
-  (AlgebraicGeometry.SpecField.derivedPullbackMapDerivedIso f).app (DerivedCategory.Q.obj K) ≪≫
+  (Stacks.AlgebraicGeometry.SpecField.derivedPullbackMapDerivedIso f).app (DerivedCategory.Q.obj K) ≪≫
     ((modulePullback f).mapDerivedCategoryFactors).app K
 
 /-- **Along a flat morphism the derived pullback commutes with the cohomology functors**:
 `H^i(Lf^*E) ≅ f^*H^i(E)`. -/
-public def derivedPullbackHomologyIso (f : Y ⟶ X) (hf : AlgebraicGeometry.IsFlat f) (i : ℤ)
+public def _root_.Stacks.AlgebraicGeometry.RingedSpace.derivedPullbackHomologyIso (f : Y ⟶ X) (hf : Stacks.AlgebraicGeometry.IsFlat f) (i : ℤ)
     (E : DerivedCategory (OXMod.{u, u} X)) :
     (DerivedCategory.homologyFunctor (OXMod.{u, u} Y) i).obj ((derivedPullback f).obj E) ≅
       (modulePullback f).obj ((DerivedCategory.homologyFunctor (OXMod.{u, u} X) i).obj E) :=
@@ -159,37 +159,37 @@ public def derivedPullbackHomologyIso (f : Y ⟶ X) (hf : AlgebraicGeometry.IsFl
     preservesFiniteLimits_modulePullback_of_isFlat f hf
   letI : PreservesFiniteColimits (modulePullback f) := preservesFiniteColimits_modulePullback f
   (DerivedCategory.homologyFunctor (OXMod.{u, u} Y) i).mapIso
-      ((AlgebraicGeometry.SpecField.derivedPullbackMapDerivedIso f).app E) ≪≫
-    (StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
+      ((Stacks.AlgebraicGeometry.SpecField.derivedPullbackMapDerivedIso f).app E) ≪≫
+    (Stacks.StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
       (modulePullback f) i).app E
 
 /-- **The derived pullback of a derived restriction is the derived restriction of the derived
 pullback**, across a commuting square of a flat morphism `f : Y ⟶ X` with the open immersions of
 an open `U` of `X` and an open `V` of `Y`, the morphism `g : Y|_V ⟶ X|_U` being flat as well:
 `Lg^*(E|_U) ≅ (Lf^*E)|_V`. -/
-public def derivedPullbackRestrictIso (f : Y ⟶ X) (hf : AlgebraicGeometry.IsFlat f)
+public def _root_.Stacks.AlgebraicGeometry.RingedSpace.derivedPullbackRestrictIso (f : Y ⟶ X) (hf : Stacks.AlgebraicGeometry.IsFlat f)
     (U : Opens X.carrier) (V : Opens Y.carrier)
-    (g : restrictToOpen Y V ⟶ restrictToOpen X U) (hg : AlgebraicGeometry.IsFlat g)
+    (g : restrictToOpen Y V ⟶ restrictToOpen X U) (hg : Stacks.AlgebraicGeometry.IsFlat g)
     (hsq : g ≫ openSubspaceInclusion X U = openSubspaceInclusion Y V ≫ f)
     (E : DerivedCategory (OXMod.{u, u} X)) :
-    (derivedPullback g).obj ((derivedRestrictModules X U).obj E) ≅
-      (derivedRestrictModules Y V).obj ((derivedPullback f).obj E) :=
+    (derivedPullback g).obj ((Stacks.AlgebraicGeometry.RingedSpace.derivedRestrictModules X U).obj E) ≅
+      (Stacks.AlgebraicGeometry.RingedSpace.derivedRestrictModules Y V).obj ((derivedPullback f).obj E) :=
   let K := DerivedCategory.Q.objPreimage E
   let e : DerivedCategory.Q.obj K ≅ E := Functor.objObjPreimageIso DerivedCategory.Q E
-  (derivedPullback g).mapIso ((derivedRestrictModules X U).mapIso e.symm) ≪≫
-    (derivedPullback g).mapIso (derivedRestrictModulesObjQIso X U K) ≪≫
-    derivedPullbackQIso g hg (restrictComplex K U) ≪≫
-    DerivedCategory.Q.mapIso (restrictComplexPullbackSquareIso f U V g hsq K) ≪≫
-    (derivedRestrictModulesObjQIso Y V
+  (derivedPullback g).mapIso ((Stacks.AlgebraicGeometry.RingedSpace.derivedRestrictModules X U).mapIso e.symm) ≪≫
+    (derivedPullback g).mapIso (Stacks.AlgebraicGeometry.RingedSpace.derivedRestrictModulesObjQIso X U K) ≪≫
+    Stacks.AlgebraicGeometry.RingedSpace.derivedPullbackQIso g hg (Stacks.AlgebraicGeometry.RingedSpace.restrictComplex K U) ≪≫
+    DerivedCategory.Q.mapIso (Stacks.AlgebraicGeometry.RingedSpace.restrictComplexPullbackSquareIso f U V g hsq K) ≪≫
+    (Stacks.AlgebraicGeometry.RingedSpace.derivedRestrictModulesObjQIso Y V
       (((modulePullback f).mapHomologicalComplex (ComplexShape.up ℤ)).obj K)).symm ≪≫
-    (derivedRestrictModules Y V).mapIso (derivedPullbackQIso f hf K).symm ≪≫
-    (derivedRestrictModules Y V).mapIso ((derivedPullback f).mapIso e)
+    (Stacks.AlgebraicGeometry.RingedSpace.derivedRestrictModules Y V).mapIso (Stacks.AlgebraicGeometry.RingedSpace.derivedPullbackQIso f hf K).symm ≪≫
+    (Stacks.AlgebraicGeometry.RingedSpace.derivedRestrictModules Y V).mapIso ((derivedPullback f).mapIso e)
 
 end AlgebraicGeometry.RingedSpace
 
 namespace Stacks.Cohomology.PseudoCoherence.FlatDescent
 
-open AlgebraicGeometry.RingedSpace
+open _root_.AlgebraicGeometry.RingedSpace
 
 variable {X Y : Scheme.{u}}
 
@@ -252,7 +252,7 @@ finite type.** Let `f : Y ⟶ X` be flat, surjective and locally of finite prese
 public theorem isFiniteType_homology (f : Y ⟶ X) [Flat f] [LocallyOfFinitePresentation f]
     [Surjective f] (m b : ℤ) (hmb : m ≤ b)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
-    (hE : IsPseudoCoherentFrom (X := Y.toRingedSpace)
+    (hE : AlgebraicGeometry.RingedSpace.IsPseudoCoherentFrom (X := Y.toRingedSpace)
       ((derivedPullback f.toLRSHom.toShHom).obj E) m)
     (hvanish : ∀ j : ℤ, b < j →
       IsZero ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) j).obj E)) :
@@ -263,17 +263,17 @@ public theorem isFiniteType_homology (f : Y ⟶ X) [Flat f] [LocallyOfFinitePres
       (R := StrictlyPerfect.structureSheafOfRings Y.toRingedSpace)
       ((DerivedCategory.homologyFunctor (OXMod.{u, u} Y.toRingedSpace) b).obj
         ((derivedPullback f.toLRSHom.toShHom).obj E)) :=
-    isFiniteType_homology_of_isPseudoCoherentFrom
+    AlgebraicGeometry.RingedSpace.isFiniteType_homology_of_isPseudoCoherentFrom
       ((derivedPullback f.toLRSHom.toShHom).obj E) b (hE.mono hmb) fun i hi =>
         IsZero.of_iso ((modulePullback f.toLRSHom.toShHom).map_isZero (hvanish i hi))
-          (derivedPullbackHomologyIso f.toLRSHom.toShHom (isFlat_toShHom f) i E)
+          (AlgebraicGeometry.RingedSpace.derivedPullbackHomologyIso f.toLRSHom.toShHom (isFlat_toShHom f) i E)
   have htgt : SheafOfModules.IsFiniteType
       (R := StrictlyPerfect.structureSheafOfRings Y.toRingedSpace)
       ((modulePullback f.toLRSHom.toShHom).obj
         ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) b).obj E)) :=
     SheafOfModules.IsFiniteType.of_iso
       (R := StrictlyPerfect.structureSheafOfRings Y.toRingedSpace) hpull
-      (derivedPullbackHomologyIso f.toLRSHom.toShHom (isFlat_toShHom f) b E)
+      (AlgebraicGeometry.RingedSpace.derivedPullbackHomologyIso f.toLRSHom.toShHom (isFlat_toShHom f) b E)
   exact isFiniteType_of_isFiniteType_modulePullback f _ htgt
 
 /-- An object of `D(𝒪_X)` with no cohomology above `p` and `H^p` of finite type is represented
@@ -286,14 +286,14 @@ private theorem exists_isPseudoCoherentComplexFrom_of_isFiniteType_homology
       (R := StrictlyPerfect.structureSheafOfRings X.toRingedSpace)
       ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) p).obj E)) :
     ∃ (K : CochainComplex (OXMod.{u, u} X.toRingedSpace) ℤ) (_ : DerivedCategory.Q.obj K ≅ E),
-      IsPseudoCoherentComplexFrom K p := by
+      AlgebraicGeometry.RingedSpace.IsPseudoCoherentComplexFrom K p := by
   set K := DerivedCategory.Q.objPreimage E
   have e : DerivedCategory.Q.obj K ≅ E := Functor.objObjPreimageIso DerivedCategory.Q E
   have eH : ∀ j : ℤ, K.homology j ≅
       (DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) j).obj E := fun j =>
-    (derivedHomologyIso K j).symm ≪≫
+    (AlgebraicGeometry.RingedSpace.derivedHomologyIso K j).symm ≪≫
       (DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) j).mapIso e
-  exact ⟨K, e, isPseudoCoherentComplexFrom_of_isFiniteType_homology K p
+  exact ⟨K, e, AlgebraicGeometry.RingedSpace.isPseudoCoherentComplexFrom_of_isFiniteType_homology K p
     (fun j hj => IsZero.of_iso (hv j hj) (eH j))
     (SheafOfModules.IsFiniteType.of_iso
       (R := StrictlyPerfect.structureSheafOfRings X.toRingedSpace) hft (eH p).symm)⟩
@@ -306,10 +306,10 @@ private theorem exists_isPseudoCoherentComplexFrom_of_isFiniteType_homology
 public theorem isPseudoCoherentFrom_of_pullback_ind (k : ℕ) :
     ∀ (X Y : Scheme.{u}) (f : Y ⟶ X), Flat f → LocallyOfFinitePresentation f → Surjective f →
       ∀ (m : ℤ) (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)),
-        IsPseudoCoherentFrom (X := Y.toRingedSpace) ((derivedPullback f.toLRSHom.toShHom).obj E) m →
+        AlgebraicGeometry.RingedSpace.IsPseudoCoherentFrom (X := Y.toRingedSpace) ((derivedPullback f.toLRSHom.toShHom).obj E) m →
         (∀ j : ℤ, m + (k : ℤ) < j →
           IsZero ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) j).obj E)) →
-        IsPseudoCoherentFrom (X := X.toRingedSpace) E m := by
+        AlgebraicGeometry.RingedSpace.IsPseudoCoherentFrom (X := X.toRingedSpace) E m := by
   induction k with
   | zero =>
     intro X Y f hflat hlfp hsurj m E hE hvanish
@@ -329,31 +329,31 @@ public theorem isPseudoCoherentFrom_of_pullback_ind (k : ℕ) :
     have hft := isFiniteType_homology f m (m + (k : ℤ) + 1) (by omega) E hE hvp
     obtain ⟨K, e, hK⟩ :=
       exists_isPseudoCoherentComplexFrom_of_isFiniteType_homology E (m + (k : ℤ) + 1) hvp hft
-    refine isPseudoCoherentFrom_of_local_restrict E m fun x => ?_
+    refine AlgebraicGeometry.RingedSpace.isPseudoCoherentFrom_of_local_restrict E m fun x => ?_
     obtain ⟨U, hxU, P, hP, α, hα, hαepi⟩ := hK x
     refine ⟨U, hxU, ?_⟩
-    have hPpc : ∀ j : ℤ, IsPseudoCoherentFrom
+    have hPpc : ∀ j : ℤ, AlgebraicGeometry.RingedSpace.IsPseudoCoherentFrom
         (X := X.toRingedSpace.restrict U.isOpenEmbedding) (DerivedCategory.Q.obj P) j :=
-      fun j => (isPseudoCoherentComplexFrom_of_isStrictlyPerfect hP j).isPseudoCoherentFrom_Q
-    have eE : DerivedCategory.Q.obj (restrictComplex K U) ≅
-        (derivedRestrictModules X.toRingedSpace U).obj E :=
-      (derivedRestrictModulesObjQIso X.toRingedSpace U K).symm ≪≫
-        (derivedRestrictModules X.toRingedSpace U).mapIso e
-    refine IsPseudoCoherentFrom.ofIso (X := X.toRingedSpace.restrict U.isOpenEmbedding) ?_ eE
-    have h1 : IsPseudoCoherentFrom
+      fun j => (AlgebraicGeometry.RingedSpace.isPseudoCoherentComplexFrom_of_isStrictlyPerfect hP j).isPseudoCoherentFrom_Q
+    have eE : DerivedCategory.Q.obj (AlgebraicGeometry.RingedSpace.restrictComplex K U) ≅
+        (AlgebraicGeometry.RingedSpace.derivedRestrictModules X.toRingedSpace U).obj E :=
+      (AlgebraicGeometry.RingedSpace.derivedRestrictModulesObjQIso X.toRingedSpace U K).symm ≪≫
+        (AlgebraicGeometry.RingedSpace.derivedRestrictModules X.toRingedSpace U).mapIso e
+    refine AlgebraicGeometry.RingedSpace.IsPseudoCoherentFrom.ofIso (X := X.toRingedSpace.restrict U.isOpenEmbedding) ?_ eE
+    have h1 : AlgebraicGeometry.RingedSpace.IsPseudoCoherentFrom
         (X := Y.toRingedSpace.restrict (f ⁻¹ᵁ (U : X.Opens)).isOpenEmbedding)
-        ((derivedRestrictModules Y.toRingedSpace (f ⁻¹ᵁ (U : X.Opens))).obj
+        ((AlgebraicGeometry.RingedSpace.derivedRestrictModules Y.toRingedSpace (f ⁻¹ᵁ (U : X.Opens))).obj
           ((derivedPullback f.toLRSHom.toShHom).obj E)) m := by
-      exact isPseudoCoherentFrom_derivedRestrictModules _ m hE _
-    have h2 : IsPseudoCoherentFrom (X := (f ⁻¹ᵁ (U : X.Opens)).toScheme.toRingedSpace)
+      exact AlgebraicGeometry.RingedSpace.isPseudoCoherentFrom_derivedRestrictModules _ m hE _
+    have h2 : AlgebraicGeometry.RingedSpace.IsPseudoCoherentFrom (X := (f ⁻¹ᵁ (U : X.Opens)).toScheme.toRingedSpace)
         ((derivedPullback (f ∣_ (U : X.Opens)).toLRSHom.toShHom).obj
-          ((derivedRestrictModules X.toRingedSpace U).obj E)) m := by
-      exact h1.ofIso (derivedPullbackRestrictIso f.toLRSHom.toShHom (isFlat_toShHom f) U
+          ((AlgebraicGeometry.RingedSpace.derivedRestrictModules X.toRingedSpace U).obj E)) m := by
+      exact h1.ofIso (AlgebraicGeometry.RingedSpace.derivedPullbackRestrictIso f.toLRSHom.toShHom (isFlat_toShHom f) U
         (f ⁻¹ᵁ (U : X.Opens)) (f ∣_ (U : X.Opens)).toLRSHom.toShHom
         (isFlat_toShHom (f ∣_ (U : X.Opens))) (morphismRestrict_square f U) E).symm
-    have hLpc : IsPseudoCoherentFrom (X := (f ⁻¹ᵁ (U : X.Opens)).toScheme.toRingedSpace)
+    have hLpc : AlgebraicGeometry.RingedSpace.IsPseudoCoherentFrom (X := (f ⁻¹ᵁ (U : X.Opens)).toScheme.toRingedSpace)
         ((derivedPullback (f ∣_ (U : X.Opens)).toLRSHom.toShHom).obj
-          (DerivedCategory.Q.obj (restrictComplex K U))) m := by
+          (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSpace.restrictComplex K U))) m := by
       exact h2.ofIso ((derivedPullback (f ∣_ (U : X.Opens)).toLRSHom.toShHom).mapIso eE.symm)
     obtain ⟨Cn, β, γ, hT⟩ := distinguished_cocone_triangle (DerivedCategory.Q.map α)
     have hiso : ∀ j : ℤ, m + (k : ℤ) + 1 < j →
@@ -368,21 +368,21 @@ public theorem isPseudoCoherentFrom_of_pullback_ind (k : ℕ) :
     have hCvanish : ∀ j : ℤ, m + (k : ℤ) + 1 ≤ j →
         IsZero ((DerivedCategory.homologyFunctor
           (OXMod.{u, u} (X.toRingedSpace.restrict U.isOpenEmbedding)) j).obj Cn) := by
-      exact isZero_homology_obj₃_of_distinguished (m + (k : ℤ) + 1) _ hT hiso hepi
-    have hCpc : IsPseudoCoherentFrom (X := (f ⁻¹ᵁ (U : X.Opens)).toScheme.toRingedSpace)
+      exact CategoryTheory.isZero_homology_obj₃_of_distinguished (m + (k : ℤ) + 1) _ hT hiso hepi
+    have hCpc : AlgebraicGeometry.RingedSpace.IsPseudoCoherentFrom (X := (f ⁻¹ᵁ (U : X.Opens)).toScheme.toRingedSpace)
         ((derivedPullback (f ∣_ (U : X.Opens)).toLRSHom.toShHom).obj Cn) m := by
-      exact isPseudoCoherentFrom_obj₃_of_distinguished m
+      exact AlgebraicGeometry.RingedSpace.isPseudoCoherentFrom_obj₃_of_distinguished m
         ((derivedPullback (f ∣_ (U : X.Opens)).toLRSHom.toShHom).mapTriangle.obj
           (Triangle.mk (DerivedCategory.Q.map α) β γ))
         ((derivedPullback (f ∣_ (U : X.Opens)).toLRSHom.toShHom).map_distinguished _ hT)
         (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPseudoCoherentFrom_derivedPullback
           (f ∣_ (U : X.Opens)).toLRSHom.toShHom (DerivedCategory.Q.obj P) (m + 1) (hPpc (m + 1)))
         hLpc
-    have hCm : IsPseudoCoherentFrom (X := X.toRingedSpace.restrict U.isOpenEmbedding) Cn m := by
+    have hCm : AlgebraicGeometry.RingedSpace.IsPseudoCoherentFrom (X := X.toRingedSpace.restrict U.isOpenEmbedding) Cn m := by
       exact ih (show X.Opens from U).toScheme (f ⁻¹ᵁ (U : X.Opens)).toScheme
         (f ∣_ (U : X.Opens)) inferInstance inferInstance inferInstance m Cn hCpc
         fun j hj => hCvanish j (by omega)
-    exact isPseudoCoherentFrom_obj₂_of_distinguished m
+    exact AlgebraicGeometry.RingedSpace.isPseudoCoherentFrom_obj₂_of_distinguished m
       (Triangle.mk (DerivedCategory.Q.map α) β γ) hT (hPpc m) hCm
 
 /-- **Descent of `m`-pseudo-coherence along a single flat surjection locally of finite
@@ -390,16 +390,16 @@ presentation, for an object with bounded above derived pullback.** -/
 public theorem isPseudoCoherentFrom_of_pullback_of_bounded (f : Y ⟶ X)
     [Flat f] [LocallyOfFinitePresentation f] [Surjective f] (m b : ℤ)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
-    (hE : IsPseudoCoherentFrom (X := Y.toRingedSpace)
+    (hE : AlgebraicGeometry.RingedSpace.IsPseudoCoherentFrom (X := Y.toRingedSpace)
       ((derivedPullback f.toLRSHom.toShHom).obj E) m)
     (hb : ∀ j : ℤ, b < j →
       IsZero ((DerivedCategory.homologyFunctor (OXMod.{u, u} Y.toRingedSpace) j).obj
         ((derivedPullback f.toLRSHom.toShHom).obj E))) :
-    IsPseudoCoherentFrom (X := X.toRingedSpace) E m := by
+    AlgebraicGeometry.RingedSpace.IsPseudoCoherentFrom (X := X.toRingedSpace) E m := by
   refine isPseudoCoherentFrom_of_pullback_ind (b - m).toNat X Y f ‹_› ‹_› ‹_› m E hE fun j hj => ?_
   refine isZero_of_isZero_modulePullback f _ ?_
   exact IsZero.of_iso (hb j (by have := Int.self_le_toNat (b - m); omega))
-    (derivedPullbackHomologyIso f.toLRSHom.toShHom (isFlat_toShHom f) j E).symm
+    (AlgebraicGeometry.RingedSpace.derivedPullbackHomologyIso f.toLRSHom.toShHom (isFlat_toShHom f) j E).symm
 
 /-! ### fppf coverings -/
 
@@ -445,32 +445,32 @@ public theorem isPseudoCoherentFrom_iff_forall_fppf {X : Scheme.{u}} {I : Type v
     (Y : I → Scheme.{u}) (f : ∀ i, Y i ⟶ X)
     (hf : Presieve.ofArrows Y f ∈ Scheme.fppfPrecoverage X)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) (m : ℤ) :
-    IsPseudoCoherentFrom E m ↔
-      ∀ i : I, IsPseudoCoherentFrom (X := (Y i).toRingedSpace)
+    AlgebraicGeometry.RingedSpace.IsPseudoCoherentFrom E m ↔
+      ∀ i : I, AlgebraicGeometry.RingedSpace.IsPseudoCoherentFrom (X := (Y i).toRingedSpace)
         ((derivedPullback (f i).toLRSHom.toShHom).obj E) m := by
-  refine ⟨fun hE i => KFlatDerivedPullback.isPseudoCoherentFrom_derivedPullback _ E m hE,
-    fun hEi => isPseudoCoherentFrom_of_local_restrict E m fun x => ?_⟩
+  refine ⟨fun hE i => AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPseudoCoherentFrom_derivedPullback _ E m hE,
+    fun hEi => AlgebraicGeometry.RingedSpace.isPseudoCoherentFrom_of_local_restrict E m fun x => ?_⟩
   obtain ⟨i, y, hy⟩ := exists_preimage_of_mem_fppfPrecoverage Y f hf x
   have hflat := flat_of_mem_fppfPrecoverage Y f hf i
   have hlfp := locallyOfFinitePresentation_of_mem_fppfPrecoverage Y f hf i
-  obtain ⟨V, hyV, b, hb⟩ := exists_isZero_homology_gt_derivedRestrict
+  obtain ⟨V, hyV, b, hb⟩ := AlgebraicGeometry.RingedSpace.exists_isZero_homology_gt_derivedRestrict
     ((derivedPullback (f i).toLRSHom.toShHom).obj E) m (hEi i) y
   refine ⟨⟨f i '' (V : Set (Y i)), (f i).isOpenMap _ V.isOpen⟩, ⟨y, hyV, hy⟩, ?_⟩
   set U : X.Opens := ⟨f i '' (V : Set (Y i)), (f i).isOpenMap _ V.isOpen⟩
   have hVU : (show (Y i).Opens from V) ≤ (f i) ⁻¹ᵁ U := fun z hz => ⟨z, hz, rfl⟩
   have hsurj : Surjective ((f i).resLE U (show (Y i).Opens from V) hVU) :=
     ⟨fun ⟨_, w, hw, hwz⟩ => ⟨⟨w, hw⟩, Subtype.ext (((f i).coe_resLE_apply hVU ⟨w, hw⟩).trans hwz)⟩⟩
-  let e := derivedPullbackRestrictIso (f i).toLRSHom.toShHom (isFlat_toShHom (f i)) U V
+  let e := AlgebraicGeometry.RingedSpace.derivedPullbackRestrictIso (f i).toLRSHom.toShHom (isFlat_toShHom (f i)) U V
     ((f i).resLE U (show (Y i).Opens from V) hVU).toLRSHom.toShHom
     (isFlat_toShHom _) (resLE_square (f i) U (show (Y i).Opens from V) hVU) E
-  have hpc := (isPseudoCoherentFrom_derivedRestrictModules
+  have hpc := (AlgebraicGeometry.RingedSpace.isPseudoCoherentFrom_derivedRestrictModules
     ((derivedPullback (f i).toLRSHom.toShHom).obj E) m (hEi i) V).ofIso e.symm
   have hbd := fun j (hj : b < j) => IsZero.of_iso (hb j hj)
     ((DerivedCategory.homologyFunctor
       (OXMod.{u, u} ((Y i).toRingedSpace.restrict V.isOpenEmbedding)) j).mapIso e)
   exact isPseudoCoherentFrom_of_pullback_of_bounded
     ((f i).resLE U (show (Y i).Opens from V) hVU) m b
-    ((derivedRestrictModules X.toRingedSpace U).obj E) hpc hbd
+    ((AlgebraicGeometry.RingedSpace.derivedRestrictModules X.toRingedSpace U).obj E) hpc hbd
 
 end Stacks.Cohomology.PseudoCoherence.FlatDescent
 

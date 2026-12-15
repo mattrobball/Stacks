@@ -54,11 +54,13 @@ statements are about one presentation at a time, so each of them takes one model
 * [Stacks Project, Tag 064T](https://stacks.math.columbia.edu/tag/064T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Algebra
+open scoped _root_.Algebra
 
 universe u w
 
@@ -108,3 +110,4 @@ public theorem PseudoCoherent.isModulePseudoCoherentFrom
 end Algebra
 
 end
+end Stacks

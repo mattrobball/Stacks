@@ -21,17 +21,19 @@ along `𝒪_{Y, f(x̄)} ⟶ 𝒪_{X, x̄}` of the stalk of `K` at `f(x̄)`, degr
 * [Stacks Project, Tag 05V5](https://stacks.math.columbia.edu/tag/05V5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **Stacks 05V5 for complexes.**  The stalk at `x̄` of the degreewise pullback of a complex of
@@ -53,3 +55,4 @@ def modulePullbackStalkComplexIso (f : X ⟶ Y) (x : GeometricPoint B S hS X.obj
 end AlgebraicGeometry.Space
 
 end
+end Stacks

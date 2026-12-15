@@ -20,9 +20,11 @@ in the same universe as `R`; here `M` may live in any universe.
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 /-- For a finite module `M` over a Noetherian ring `R`, the canonical map
 `AdicCompletion I R ⊗[R] M → AdicCompletion I M` is bijective. Unlike
@@ -45,3 +47,4 @@ theorem bijective_ofTensorProduct {R : Type*} [CommRing R] [IsNoetherianRing R]
     (AdicCompletion.ofTensorProduct_bijective_of_finite_of_isNoetherian I M')
 
 end AdicCompletion
+end Stacks

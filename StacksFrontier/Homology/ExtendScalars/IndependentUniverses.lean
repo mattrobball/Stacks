@@ -43,6 +43,7 @@ the module universe is tied to the common ring universe.
 * `ModuleCat.isZero_of_isZero_extendScalars` — a faithfully flat extension reflects vanishing.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -51,13 +52,14 @@ open scoped ChangeOfRings
 universe u v w
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 
 /-- Extension of scalars preserves zero morphisms, whatever the universes of the two rings and
 of the module. -/
 instance extendScalars_preservesZeroMorphisms (f : R →+* S) :
-    (extendScalars.{u, v, w} f).PreservesZeroMorphisms :=
+    (_root_.ModuleCat.extendScalars.{u, v, w} f).PreservesZeroMorphisms :=
   ⟨fun X Y => by
     ext m
     change (1 : S) ⊗ₜ[R,f] ((0 : X →ₗ[R] Y) m) = 0
@@ -66,28 +68,28 @@ instance extendScalars_preservesZeroMorphisms (f : R →+* S) :
 /-- Extension of scalars along a flat ring map preserves the kernel of every morphism. -/
 theorem extendScalars_preservesKernel_of_flat (f : R →+* S) (hf : f.Flat)
     {X Y : ModuleCat.{w} R} (g : X ⟶ Y) :
-    PreservesLimit (parallelPair g 0) (extendScalars.{u, v, w} f) := by
+    PreservesLimit (parallelPair g 0) (_root_.ModuleCat.extendScalars.{u, v, w} f) := by
   let _ := f.toAlgebra
   have : Module.Flat R S := hf
-  let F : ModuleCat.{w} R ⥤ ModuleCat.{max v w} S := extendScalars.{u, v, w} f
-  let ι : (kernelCone g).pt ⟶ X := Fork.ι (kernelCone g)
-  have hcomp0 : ι ≫ g = 0 := KernelFork.condition (kernelCone g)
-  have hFι : ⇑(Hom.hom (F.map ι)) = ⇑(LinearMap.lTensor S (Hom.hom ι)) := rfl
-  have hFg : ⇑(Hom.hom (F.map g)) = ⇑(LinearMap.lTensor S (Hom.hom g)) := rfl
-  have hinjF : Function.Injective ⇑(Hom.hom (F.map ι)) := by
+  let F : ModuleCat.{w} R ⥤ ModuleCat.{max v w} S := _root_.ModuleCat.extendScalars.{u, v, w} f
+  let ι : (_root_.ModuleCat.kernelCone g).pt ⟶ X := Fork.ι (_root_.ModuleCat.kernelCone g)
+  have hcomp0 : ι ≫ g = 0 := KernelFork.condition (_root_.ModuleCat.kernelCone g)
+  have hFι : ⇑(_root_.ModuleCat.Hom.hom (F.map ι)) = ⇑(LinearMap.lTensor S (_root_.ModuleCat.Hom.hom ι)) := rfl
+  have hFg : ⇑(_root_.ModuleCat.Hom.hom (F.map g)) = ⇑(LinearMap.lTensor S (_root_.ModuleCat.Hom.hom g)) := rfl
+  have hinjF : Function.Injective ⇑(_root_.ModuleCat.Hom.hom (F.map ι)) := by
     rw [hFι]
-    exact Module.Flat.lTensor_preserves_injective_linearMap (Hom.hom ι) Subtype.coe_injective
-  have hexF : Function.Exact ⇑(Hom.hom (F.map ι)) ⇑(Hom.hom (F.map g)) := by
+    exact Module.Flat.lTensor_preserves_injective_linearMap (_root_.ModuleCat.Hom.hom ι) Subtype.coe_injective
+  have hexF : Function.Exact ⇑(_root_.ModuleCat.Hom.hom (F.map ι)) ⇑(_root_.ModuleCat.Hom.hom (F.map g)) := by
     rw [hFι, hFg]
-    exact Module.Flat.lTensor_exact S (LinearMap.exact_subtype_ker_map (Hom.hom g))
+    exact Module.Flat.lTensor_exact S (LinearMap.exact_subtype_ker_map (_root_.ModuleCat.Hom.hom g))
   have hFcomp : F.map ι ≫ F.map g = 0 := by rw [← F.map_comp, hcomp0, F.map_zero]
   have wF : F.map ι ≫ F.map g = F.map ι ≫ 0 := hFcomp.trans comp_zero.symm
-  have hker : (Hom.hom (F.map g)).ker = (Hom.hom (F.map ι)).range := hexF.linearMap_ker_eq
-  have hmem : ∀ c, (Hom.hom (F.map ι)) c ∈ (Hom.hom (F.map g)).ker := by
+  have hker : (_root_.ModuleCat.Hom.hom (F.map g)).ker = (_root_.ModuleCat.Hom.hom (F.map ι)).range := hexF.linearMap_ker_eq
+  have hmem : ∀ c, (_root_.ModuleCat.Hom.hom (F.map ι)) c ∈ (_root_.ModuleCat.Hom.hom (F.map g)).ker := by
     intro c
     rw [hker]
     exact LinearMap.mem_range_self _ c
-  let φ := LinearMap.codRestrict (Hom.hom (F.map g)).ker (Hom.hom (F.map ι)) hmem
+  let φ := LinearMap.codRestrict (_root_.ModuleCat.Hom.hom (F.map g)).ker (_root_.ModuleCat.Hom.hom (F.map ι)) hmem
   have hφinj : Function.Injective φ := fun a b hab => hinjF (congrArg Subtype.val hab)
   have hφsurj : Function.Surjective φ := by
     rintro ⟨y, hy⟩
@@ -96,74 +98,74 @@ theorem extendScalars_preservesKernel_of_flat (f : R →+* S) (hf : f.Flat)
     exact ⟨c, Subtype.ext hc⟩
   let e := LinearEquiv.ofBijective φ ⟨hφinj, hφsurj⟩
   have keyFork : IsLimit (Fork.ofι (F.map ι) wF) := by
-    refine IsLimit.ofIsoLimit (kernelIsLimit (F.map g)) ?_
+    refine IsLimit.ofIsoLimit (_root_.ModuleCat.kernelIsLimit (F.map g)) ?_
     refine Fork.ext e.toModuleIso.symm ?_
-    refine hom_ext (LinearMap.ext fun y => ?_)
-    change (Hom.hom (F.map ι)) (e.symm y) = y.val
+    refine _root_.ModuleCat.hom_ext (LinearMap.ext fun y => ?_)
+    change (_root_.ModuleCat.Hom.hom (F.map ι)) (e.symm y) = y.val
     exact congrArg Subtype.val (e.apply_symm_apply y)
   have w0 : ι ≫ g = ι ≫ 0 := hcomp0.trans comp_zero.symm
   have key2 : IsLimit (F.mapCone (Fork.ofι ι w0)) := by
     refine (isLimitMapConeForkEquiv F w0).symm ?_
     convert keyFork using 2 <;> exact F.map_zero _ _
-  have hforkiso : kernelCone g ≅ Fork.ofι ι w0 := Fork.ext (Iso.refl _) (by simp [ι])
-  exact preservesLimit_of_preserves_limit_cone (kernelIsLimit g) <|
+  have hforkiso : _root_.ModuleCat.kernelCone g ≅ Fork.ofι ι w0 := Fork.ext (Iso.refl _) (by simp [ι])
+  exact preservesLimit_of_preserves_limit_cone (_root_.ModuleCat.kernelIsLimit g) <|
     IsLimit.ofIsoLimit key2 ((Cone.functoriality _ F).mapIso hforkiso.symm)
 
 /-- Extension of scalars along a flat ring map preserves finite limits. -/
 theorem extendScalars_preservesFiniteLimits_of_flat (f : R →+* S) (hf : f.Flat) :
-    PreservesFiniteLimits (extendScalars.{u, v, w} f) := by
+    PreservesFiniteLimits (_root_.ModuleCat.extendScalars.{u, v, w} f) := by
   have : ∀ {X Y : ModuleCat.{w} R}, (g : X ⟶ Y) →
-      PreservesLimit (parallelPair g 0) (extendScalars.{u, v, w} f) :=
+      PreservesLimit (parallelPair g 0) (_root_.ModuleCat.extendScalars.{u, v, w} f) :=
     fun {_ _} g => extendScalars_preservesKernel_of_flat f hf g
-  exact Functor.preservesFiniteLimits_of_preservesKernels (extendScalars.{u, v, w} f)
+  exact Functor.preservesFiniteLimits_of_preservesKernels (_root_.ModuleCat.extendScalars.{u, v, w} f)
 
 /-- Extension of scalars preserves the cokernel of every morphism: the tensor product is right
 exact, with no flatness hypothesis. -/
 theorem extendScalars_preservesCokernel (f : R →+* S) {X Y : ModuleCat.{w} R} (g : X ⟶ Y) :
-    PreservesColimit (parallelPair g 0) (extendScalars.{u, v, w} f) := by
+    PreservesColimit (parallelPair g 0) (_root_.ModuleCat.extendScalars.{u, v, w} f) := by
   let _ := f.toAlgebra
-  let F : ModuleCat.{w} R ⥤ ModuleCat.{max v w} S := extendScalars.{u, v, w} f
-  let π : Y ⟶ (cokernelCocone g).pt := Cofork.π (cokernelCocone g)
-  have hcomp0 : g ≫ π = 0 := CokernelCofork.condition (cokernelCocone g)
-  have hex : Function.Exact ⇑(Hom.hom g) ⇑(Hom.hom π) := by
+  let F : ModuleCat.{w} R ⥤ ModuleCat.{max v w} S := _root_.ModuleCat.extendScalars.{u, v, w} f
+  let π : Y ⟶ (_root_.ModuleCat.cokernelCocone g).pt := Cofork.π (_root_.ModuleCat.cokernelCocone g)
+  have hcomp0 : g ≫ π = 0 := CokernelCofork.condition (_root_.ModuleCat.cokernelCocone g)
+  have hex : Function.Exact ⇑(_root_.ModuleCat.Hom.hom g) ⇑(_root_.ModuleCat.Hom.hom π) := by
     apply LinearMap.exact_iff.mpr
-    change ((Hom.hom g).range).mkQ.ker = (Hom.hom g).range
+    change ((_root_.ModuleCat.Hom.hom g).range).mkQ.ker = (_root_.ModuleCat.Hom.hom g).range
     exact Submodule.ker_mkQ _
-  have hsurj : Function.Surjective ⇑(Hom.hom π) := Submodule.mkQ_surjective _
-  have hFg : ⇑(Hom.hom (F.map g)) = ⇑(LinearMap.lTensor S (Hom.hom g)) := rfl
-  have hFπ : ⇑(Hom.hom (F.map π)) = ⇑(LinearMap.lTensor S (Hom.hom π)) := rfl
-  have hexF : Function.Exact ⇑(Hom.hom (F.map g)) ⇑(Hom.hom (F.map π)) := by
+  have hsurj : Function.Surjective ⇑(_root_.ModuleCat.Hom.hom π) := Submodule.mkQ_surjective _
+  have hFg : ⇑(_root_.ModuleCat.Hom.hom (F.map g)) = ⇑(LinearMap.lTensor S (_root_.ModuleCat.Hom.hom g)) := rfl
+  have hFπ : ⇑(_root_.ModuleCat.Hom.hom (F.map π)) = ⇑(LinearMap.lTensor S (_root_.ModuleCat.Hom.hom π)) := rfl
+  have hexF : Function.Exact ⇑(_root_.ModuleCat.Hom.hom (F.map g)) ⇑(_root_.ModuleCat.Hom.hom (F.map π)) := by
     rw [hFg, hFπ]
     exact lTensor_exact S hex hsurj
-  have hsurjF : Function.Surjective ⇑(Hom.hom (F.map π)) := by
+  have hsurjF : Function.Surjective ⇑(_root_.ModuleCat.Hom.hom (F.map π)) := by
     rw [hFπ]
     exact LinearMap.lTensor_surjective S hsurj
   have hFcomp : F.map g ≫ F.map π = 0 := by rw [← F.map_comp, hcomp0, F.map_zero]
   have wF : F.map g ≫ F.map π = 0 ≫ F.map π := hFcomp.trans zero_comp.symm
   have keyCofork : IsColimit (Cofork.ofπ (F.map π) wF) :=
-    isColimitCokernelCofork (F.map g) (F.map π) hexF hsurjF
+    _root_.ModuleCat.isColimitCokernelCofork (F.map g) (F.map π) hexF hsurjF
   have w0 : g ≫ π = 0 ≫ π := hcomp0.trans zero_comp.symm
   have key2 : IsColimit (F.mapCocone (Cofork.ofπ π w0)) := by
     refine (isColimitMapCoconeCoforkEquiv F w0).symm ?_
     convert keyCofork using 2 <;> exact F.map_zero _ _
-  have hcoforkiso : cokernelCocone g ≅ Cofork.ofπ π w0 := Cofork.ext (Iso.refl _) (by simp [π])
-  exact preservesColimit_of_preserves_colimit_cocone (cokernelIsColimit g) <|
+  have hcoforkiso : _root_.ModuleCat.cokernelCocone g ≅ Cofork.ofπ π w0 := Cofork.ext (Iso.refl _) (by simp [π])
+  exact preservesColimit_of_preserves_colimit_cocone (_root_.ModuleCat.cokernelIsColimit g) <|
     IsColimit.ofIsoColimit key2 ((Cocone.functoriality _ F).mapIso hcoforkiso.symm)
 
 /-- Extension of scalars preserves finite colimits. -/
 theorem extendScalars_preservesFiniteColimits (f : R →+* S) :
-    PreservesFiniteColimits (extendScalars.{u, v, w} f) := by
+    PreservesFiniteColimits (_root_.ModuleCat.extendScalars.{u, v, w} f) := by
   have : ∀ {X Y : ModuleCat.{w} R}, (g : X ⟶ Y) →
-      PreservesColimit (parallelPair g 0) (extendScalars.{u, v, w} f) :=
+      PreservesColimit (parallelPair g 0) (_root_.ModuleCat.extendScalars.{u, v, w} f) :=
     fun {_ _} g => extendScalars_preservesCokernel f g
-  exact Functor.preservesFiniteColimits_of_preservesCokernels (extendScalars.{u, v, w} f)
+  exact Functor.preservesFiniteColimits_of_preservesCokernels (_root_.ModuleCat.extendScalars.{u, v, w} f)
 
 /-- Flat extension of scalars commutes with the cohomology of a cochain complex. -/
 def extendScalarsHomologyIso (f : R →+* S) (hf : f.Flat)
     (K : CochainComplex (ModuleCat.{w} R) ℤ) (i : ℤ) :
-    (((extendScalars.{u, v, w} f).mapHomologicalComplex (ComplexShape.up ℤ)).obj K).homology i ≅
-      (extendScalars.{u, v, w} f).obj (K.homology i) := by
-  let F : ModuleCat.{w} R ⥤ ModuleCat.{max v w} S := extendScalars.{u, v, w} f
+    (((_root_.ModuleCat.extendScalars.{u, v, w} f).mapHomologicalComplex (ComplexShape.up ℤ)).obj K).homology i ≅
+      (_root_.ModuleCat.extendScalars.{u, v, w} f).obj (K.homology i) := by
+  let F : ModuleCat.{w} R ⥤ ModuleCat.{max v w} S := _root_.ModuleCat.extendScalars.{u, v, w} f
   letI : PreservesFiniteLimits F := extendScalars_preservesFiniteLimits_of_flat.{u, v, w} f hf
   letI : PreservesFiniteColimits F := extendScalars_preservesFiniteColimits.{u, v, w} f
   letI : F.PreservesHomology := Functor.preservesHomologyOfExact F
@@ -171,8 +173,8 @@ def extendScalarsHomologyIso (f : R →+* S) (hf : f.Flat)
 
 /-- A faithfully flat extension of scalars reflects vanishing of a module. -/
 theorem isZero_of_isZero_extendScalars (f : R →+* S) (hf : f.FaithfullyFlat)
-    (M : ModuleCat.{w} R) (h : IsZero ((extendScalars.{u, v, w} f).obj M)) : IsZero M := by
-  rw [isZero_iff_subsingleton] at h ⊢
+    (M : ModuleCat.{w} R) (h : IsZero ((_root_.ModuleCat.extendScalars.{u, v, w} f).obj M)) : IsZero M := by
+  rw [_root_.ModuleCat.isZero_iff_subsingleton] at h ⊢
   algebraize [f]
   change Subsingleton (TensorProduct R S M) at h
   exact Module.FaithfullyFlat.lTensor_reflects_triviality R S M
@@ -181,11 +183,11 @@ theorem isZero_of_isZero_extendScalars (f : R →+* S) (hf : f.FaithfullyFlat)
 regular `S`-module. -/
 def extendScalarsULiftIso {R : Type u} {S : Type (max u v)} [CommRing R] [CommRing S]
     (f : R →+* S) :
-    (extendScalars.{u, max u v, max u v} f).obj (of R (ULift.{max u v} R)) ≅ of S S := by
+    (_root_.ModuleCat.extendScalars.{u, max u v, max u v} f).obj (_root_.ModuleCat.of R (ULift.{max u v} R)) ≅ _root_.ModuleCat.of S S := by
   letI : Algebra R S := f.toAlgebra
-  let X := (restrictScalars f).obj (of S S)
+  let X := (_root_.ModuleCat.restrictScalars f).obj (_root_.ModuleCat.of S S)
   letI : Module S X := inferInstance
-  letI : SMulCommClass R S X := sMulCommClass_mk f X
+  letI : SMulCommClass R S X := _root_.ModuleCat.sMulCommClass_mk f X
   letI : IsScalarTower R S X := ⟨fun r s x => by
     change (f r * s) • x = f r • (s • x)
     exact mul_smul (f r) s x⟩
@@ -198,8 +200,8 @@ def extendScalarsULiftIso {R : Type u} {S : Type (max u v)} [CommRing R] [CommRi
 /-- Along a ring isomorphism `e : R ≃+* S`, extension of scalars undoes restriction of
 scalars. -/
 def extendScalarsRestrictScalarsIso (e : R ≃+* S) (M : ModuleCat.{max u v w} S) :
-    (extendScalars.{u, v, max u v w} e.toRingHom).obj
-      ((restrictScalars.{max u v w, u, v} e.toRingHom).obj M) ≅ M := by
+    (_root_.ModuleCat.extendScalars.{u, v, max u v w} e.toRingHom).obj
+      ((_root_.ModuleCat.restrictScalars.{max u v w, u, v} e.toRingHom).obj M) ≅ M := by
   letI : Algebra R S := e.toRingHom.toAlgebra
   letI : Module S R := Module.compHom R e.symm.toRingHom
   letI : IsScalarTower S R S := ⟨fun a r s => by
@@ -251,3 +253,4 @@ def extendScalarsRestrictScalarsIso (e : R ≃+* S) (M : ModuleCat.{max u v w} S
 end ModuleCat
 
 end
+end Stacks

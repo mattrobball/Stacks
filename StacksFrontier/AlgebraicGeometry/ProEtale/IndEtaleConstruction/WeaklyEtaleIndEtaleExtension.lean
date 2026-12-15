@@ -35,11 +35,13 @@ A weakly étale ring map `A → B` becomes ind-étale after a faithfully flat in
 * [Stacks Project, Tag 097Z](https://stacks.math.columbia.edu/tag/097Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -51,7 +53,7 @@ theorem isAlgebraic_residueField_specMap (A B : Type u) [CommRing A] [CommRing B
       letI := (Ideal.ResidueField.map (q.comap (algebraMap A B)) q (algebraMap A B) rfl).toAlgebra
       Algebra.IsAlgebraic (q.comap (algebraMap A B)).ResidueField q.ResidueField) :
     let f : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of A) :=
-        Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
+        AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
       ∀ x,
         letI := (f.residueFieldMap x).hom.toAlgebra
         Algebra.IsAlgebraic
@@ -68,12 +70,12 @@ theorem isAlgebraic_residueField_specMap (A B : Type u) [CommRing A] [CommRing B
   let : Algebra ((AlgebraicGeometry.Spec (.of A)).residueField (f x))
       ((AlgebraicGeometry.Spec (.of B)).residueField x) := (f.residueFieldMap x).hom.toAlgebra
   exact Algebra.IsAlgebraic.of_ringHom_of_comp_eq
-    (Scheme.Spec.residueFieldIso (.of A) (PrimeSpectrum.comap φ.hom x)).hom.hom
-    (Scheme.Spec.residueFieldIso (.of B) x).hom.hom
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of A) (PrimeSpectrum.comap φ.hom x)).hom.hom
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of B) x).hom.hom
     (ConcreteCategory.bijective_of_isIso
-      (Scheme.Spec.residueFieldIso (.of A) (PrimeSpectrum.comap φ.hom x)).hom).surjective
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of A) (PrimeSpectrum.comap φ.hom x)).hom).surjective
     (ConcreteCategory.bijective_of_isIso
-      (Scheme.Spec.residueFieldIso (.of B) x).hom).injective
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of B) x).hom).injective
     (RingHom.ext fun z => (residueFieldMap_specMap_apply φ x z).symm)
 
 /-- Ind-étaleness of an algebra is the property of its structure morphism of being a filtered
@@ -252,3 +254,4 @@ theorem exists_faithfullyFlat_indEtale_extension
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

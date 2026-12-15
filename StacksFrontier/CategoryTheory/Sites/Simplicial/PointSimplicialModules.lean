@@ -36,9 +36,10 @@ All names are in the namespace `CategoryTheory.PointSimplicialSite`.
   transports.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
@@ -430,3 +431,4 @@ end
 end CategoryTheory.PointSimplicialSite
 
 end
+end Stacks

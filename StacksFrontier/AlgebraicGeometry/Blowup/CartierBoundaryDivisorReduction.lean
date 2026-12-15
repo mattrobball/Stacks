@@ -31,15 +31,17 @@ Cartier divisor is scheme theoretically dense ([Stacks, Tag 07ZU],
 * [Stacks Project, Tag 07ZU](https://stacks.math.columbia.edu/tag/07ZU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The full conclusion of the "reduction to a divisor" paragraph of [Stacks, Tag 080Y]: a
 `U`-admissible blowup of `S` on which the boundary is cut out by an *effective Cartier divisor*
@@ -55,7 +57,7 @@ be replaced by an alias of it: this predicate asserts strictly more, namely the 
 effective Cartier divisor `D` with that support together with the scheme theoretic density of the
 inverse image of `U`. Aliasing would weaken every consumer. A statement-text duplicate scan pairs
 the two because their conclusions begin alike; the bodies differ from the third conjunct on. -/
-public def CartierBoundaryDivisorReduction (S : Scheme.{u}) (U : S.Opens) : Prop :=
+public def CartierBoundaryDivisorReduction (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) : Prop :=
   ∃ I : S.IdealSheafData, FinitePresentation I.subschemeι ∧
     Disjoint (U : Set S) (I.support : Set S) ∧
       ∃ D : (blowUp I).IdealSheafData,
@@ -93,3 +95,4 @@ public theorem cartierBoundaryDivisorReduction [CompactSpace S] [QuasiSeparatedS
 end AlgebraicGeometry
 
 end
+end Stacks

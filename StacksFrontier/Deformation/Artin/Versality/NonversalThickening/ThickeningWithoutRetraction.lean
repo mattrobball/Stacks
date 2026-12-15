@@ -28,9 +28,10 @@ local algebras along which an arrow to `x` fails to extend when `x` is not versa
 `Deformation.Artin.exists_firstOrderThickening_without_localRetraction` (**Stacks 0G2J**).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Cardinal TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal _root_.TopologicalSpace
 open Stacks.Thickenings
 
 namespace Deformation.Artin
@@ -89,7 +90,7 @@ second leg of the pushout factors through `W`. -/
 private theorem no_localRetraction_of_failed_lift
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F]
-    (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {U T Z : AlgebraicGeometry.BigFppfOver B S hS} (iT : U ⟶ T) (jT : Z ⟶ T)
     {x smallY smallZ yT : F} (hx : p.obj x = U) (hZ : p.obj smallZ = Z)
     (hyT : p.obj yT = T)
@@ -161,7 +162,7 @@ residue point of `Spec A` with the point itself. -/
 private theorem exists_smallExtension_failed_lift
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F]
-    (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (U : AlgebraicGeometry.BigFppfOver B S hS) (x : F) (hx : p.obj x = U)
     (u₀ : ((Over.post B.inclusion).obj U).left)
     (hnot : ¬ Deformation.Artin.IsVersalAt
@@ -201,7 +202,7 @@ private theorem exists_smallExtension_failed_lift
   let : Field k := inferInstance
   let : Algebra Λ k := Deformation.Artin.residueFieldAlgebra U' u₀
   have hUcontains : B.Contains (V.obj U) := U.left.property
-  have hk : Cardinal.mk k ≤ (V.obj U).size :=
+  have hk : Cardinal.mk k ≤ (AlgebraicGeometry.Scheme.size (V.obj U)) :=
     AlgebraicGeometry.Space.residueField_size_le (V.obj U) u₀
   let q : F ⥤ Over S := p ⋙ Over.post B.inclusion
   have hbad := exists_failed_artinian_lift
@@ -351,7 +352,7 @@ private theorem exists_smallExtension_failed_lift
     (stagesDesc 0 (Nat.zero_le n) ≫ m0) gn hnbase
   have : IsIso (p.map mN) := by rw [hmNmap]; dsimp only [gn]; infer_instance
   have : p.IsStronglyCartesian (p.map mN) mN :=
-    Functor.IsFiberedInGroupoids.everyStronglyCartesian_of_fiberGroupoid hp.fiber_isGroupoid mN
+    CategoryTheory.Functor.IsFiberedInGroupoids.everyStronglyCartesian_of_fiberGroupoid hp.fiber_isGroupoid mN
   have : IsIso mN := Functor.IsStronglyCartesian.isIso_of_base_isIso p (p.map mN) mN
   have : IsIso m0 := hIso0
   let aN := mN ≫ a
@@ -619,7 +620,7 @@ public theorem exists_firstOrderThickening_without_localRetraction
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F]
     (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : Deformation.Artin.SatisfiesRSStar B S hS p hp)
     (U : AlgebraicGeometry.BigFppfOver B S hS) (x : F)
     (hx : p.obj x = U)
@@ -739,7 +740,7 @@ public theorem exists_firstOrderThickening_without_localRetraction
     (IsClosedImmersion.isAffine_surjective_of_isAffine (V.map fArrow)).2
   have hkΓ : RingHom.ker (V.map fArrow).appTop.hom ^ 2 = ⊥ :=
     specMap_appTop_ker_sq fRing (smallExtension_kernel_sq_zero smallF hsmallF)
-  have hcomp : (Deformation.Artin.fiberSquareComparison p (Functor.chosenPullbacks p)
+  have hcomp : (Deformation.Artin.fiberSquareComparison p (CategoryTheory.Functor.chosenPullbacks p)
       aSite fArrow iT jT hsq).IsEquivalence :=
     hRS AA UU BB TT (ObjectProperty.homMk aSite) (ObjectProperty.homMk fArrow)
       (ObjectProperty.homMk iT) (ObjectProperty.homMk jT)
@@ -750,7 +751,7 @@ public theorem exists_firstOrderThickening_without_localRetraction
     simp [aSite]
   have : p.IsHomLift fArrow smallI := hsmallI
   obtain ⟨yT, rT, sT, hrT, hsT, hglue⟩ :=
-    exists_glued_object_of_fiberSquareComparison p hp (Functor.chosenPullbacks p)
+    exists_glued_object_of_fiberSquareComparison p hp (CategoryTheory.Functor.chosenPullbacks p)
       aSite fArrow iT jT hsq hcomp
       ⟨smallY, hY⟩ ⟨x, hx⟩
       ⟨smallZ, hZ⟩ aSmall smallI
@@ -791,3 +792,4 @@ public theorem exists_firstOrderThickening_without_localRetraction
 end Deformation.Artin
 
 end
+end Stacks

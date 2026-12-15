@@ -86,7 +86,7 @@ variable {A : Type u} {B : Type u'} {D : Type u''}
 /-- An isomorphism of bifunctors induces an isomorphism of the bicomplexes they build from a
 pair of complexes: degreewise it is the isomorphism itself, and the two commutation squares
 are its naturality in the first and in the second variable. -/
-def mapBifunctorBicomplexIsoOfNatIso (e : F ≅ F')
+def _root_.Stacks.CochainComplex.KFlatBifunctor.mapBifunctorBicomplexIsoOfNatIso (e : F ≅ F')
     (K₁ : CochainComplex A ℤ) (K₂ : CochainComplex B ℤ) :
     ((F.mapBifunctorHomologicalComplex (ComplexShape.up ℤ) (ComplexShape.up ℤ)).obj K₁).obj K₂ ≅
       ((F'.mapBifunctorHomologicalComplex
@@ -100,14 +100,14 @@ def mapBifunctorBicomplexIsoOfNatIso (e : F ≅ F')
       exact (NatTrans.congr_app (e.hom.naturality (K₁.d i₁ i₁')) (K₂.X i₂)).symm)
 
 /-- **The total complex only depends on the bifunctor up to isomorphism.** -/
-def mapBifunctorIsoOfNatIso (e : F ≅ F')
+def _root_.Stacks.CochainComplex.KFlatBifunctor.mapBifunctorIsoOfNatIso (e : F ≅ F')
     (K₁ : CochainComplex A ℤ) (K₂ : CochainComplex B ℤ)
     [HomologicalComplex.HasMapBifunctor K₁ K₂ F (ComplexShape.up ℤ)]
     [HomologicalComplex.HasMapBifunctor K₁ K₂ F' (ComplexShape.up ℤ)] :
     HomologicalComplex.mapBifunctor K₁ K₂ F (ComplexShape.up ℤ) ≅
       HomologicalComplex.mapBifunctor K₁ K₂ F' (ComplexShape.up ℤ) :=
   HomologicalComplex₂.total.mapIso
-    (mapBifunctorBicomplexIsoOfNatIso F F' e K₁ K₂) (ComplexShape.up ℤ)
+    (Stacks.CochainComplex.KFlatBifunctor.mapBifunctorBicomplexIsoOfNatIso F F' e K₁ K₂) (ComplexShape.up ℤ)
 
 end Congr
 
@@ -126,9 +126,9 @@ variable {A : Type u} {B : Type u'} {D : Type u''}
     HomologicalComplex.HasMapBifunctor K₁ K₂ F' (ComplexShape.up ℤ)]
 
 /-- **K-flatness only depends on the bifunctor up to isomorphism.** -/
-theorem kFlat_of_natIso (e : F ≅ F') {K : CochainComplex B ℤ} (hK : KFlat F K) :
-    KFlat F' K :=
-  fun G hG n ↦ (hK G hG n).of_iso (mapBifunctorIsoOfNatIso F F' e G K)
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.kFlat_of_natIso (e : F ≅ F') {K : CochainComplex B ℤ} (hK : Stacks.CochainComplex.KFlatBifunctor.KFlat F K) :
+    Stacks.CochainComplex.KFlatBifunctor.KFlat F' K :=
+  fun G hG n ↦ (hK G hG n).of_iso (Stacks.CochainComplex.KFlatBifunctor.mapBifunctorIsoOfNatIso F F' e G K)
 
 end KFlatCongr
 
@@ -143,8 +143,8 @@ variable {C : Type u} [SmallCategory.{u} C] {J : GrothendieckTopology C}
   (R : Sheaf J CommRingCat.{u})
 
 attribute [local instance] Stacks.SheafOfModules.Tensor.ringSheafPresheafMonoidalCategory
-  SheafOfModules.monoidalCategory _root_.SheafOfModules.monoidalCategory
-  _root_.SheafOfModules.symmetricCategory
+  SheafOfModules.monoidalCategory Root.SheafOfModules.monoidalCategory
+  Root.SheafOfModules.symmetricCategory
 
 /-- **The tensor product of `O`-modules is symmetric**, as an isomorphism of bifunctors
 `⊗_O ≅ (⊗_O)ᶠˡᶦᵖ`. It is Mathlib's braiding on `Mod(O)` conjugated by the comparison

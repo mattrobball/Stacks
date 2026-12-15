@@ -44,7 +44,7 @@ situation restricted to `A`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
-open RingedSpaceModuleAdjunction ExtensionByZeroModules
+open _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.Cohomology.PerfectComplexTriangles (mapDerivedCategoryCompIso
   mapDerivedCategoryIsoOfNatIso)
@@ -66,20 +66,20 @@ variable {X Y Z : Scheme.{u}}
 
 /-- Derived pullback along the inclusion of an open subscheme `V` is bijective on morphisms out
 of an object isomorphic to an extension by zero of a restriction to `V`. -/
-theorem bijective_derivedPullback_opensι_map {V : Y.Opens}
-    {E E' : DerivedCategory (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))}
-    (e : E ≅ (derivedExtensionRestriction (structureSheafRing Y.toRingedSpace) V).obj E')
-    (F : DerivedCategory (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))) :
+theorem _root_.Stacks.AlgebraicGeometry.bijective_derivedPullback_opensι_map {V : Y.Opens}
+    {E E' : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing Y.toRingedSpace))}
+    (e : E ≅ (derivedExtensionRestriction (Stacks.structureSheafRing Y.toRingedSpace) V).obj E')
+    (F : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing Y.toRingedSpace))) :
     Function.Bijective (fun φ : E ⟶ F => (derivedPullback V.ι.toLRSHom.toShHom).map φ) :=
   Stacks.LimitHomDescent.bijective_map_of_natIso (Stacks.LimitHomDescent.pbOpensιIso V)
     (Stacks.LimitHomDescent.bijective_restriction_map_of_iso _ V e F)
 
 /-- **Derived pullback along an open immersion `ι` is bijective on morphisms out of an object
 isomorphic to an extension by zero of a restriction to the range of `ι`.** -/
-theorem bijective_derivedPullback_map_of_isOpenImmersion (ι : Z ⟶ Y) [IsOpenImmersion ι]
-    {E E' : DerivedCategory (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))}
-    (e : E ≅ (derivedExtensionRestriction (structureSheafRing Y.toRingedSpace) ι.opensRange).obj E')
-    (F : DerivedCategory (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))) :
+theorem _root_.Stacks.AlgebraicGeometry.bijective_derivedPullback_map_of_isOpenImmersion (ι : Z ⟶ Y) [IsOpenImmersion ι]
+    {E E' : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing Y.toRingedSpace))}
+    (e : E ≅ (derivedExtensionRestriction (Stacks.structureSheafRing Y.toRingedSpace) ι.opensRange).obj E')
+    (F : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing Y.toRingedSpace))) :
     Function.Bijective (fun φ : E ⟶ F => (derivedPullback ι.toLRSHom.toShHom).map φ) :=
   Stacks.LimitHomDescent.bijective_map_of_natIso
     (Stacks.DerivedPullback.schemeFactorIso ι.isoOpensRange.hom ι.opensRange.ι ι
@@ -90,7 +90,7 @@ theorem bijective_derivedPullback_map_of_isOpenImmersion (ι : Z ⟶ Y) [IsOpenI
       (congrArg (fun m => m.toLRSHom.toShHom) ι.isoOpensRange.inv_hom_id)
       ((derivedPullback ι.opensRange.ι.toLRSHom.toShHom).obj E)
       ((derivedPullback ι.opensRange.ι.toLRSHom.toShHom).obj F)).comp
-      (bijective_derivedPullback_opensι_map e F))
+      (Stacks.AlgebraicGeometry.bijective_derivedPullback_opensι_map e F))
 
 end OpenImmersion
 
@@ -98,14 +98,14 @@ end OpenImmersion
 
 /-- **Extension by zero of a restriction commutes with derived pullback**, objectwise:
 `Lf^*(j_{U!}j_U^*M) ≅ j_{U'!}j_{U'}^*(Lf^*M)` with `U' = f⁻¹U`. -/
-def derivedPullbackExtensionRestrictionObjIso {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
-    (U : Opens Y.carrier) (M : DerivedCategory (SheafOfModules.{u} (structureSheafRing Y))) :
-    (derivedPullback f).obj ((derivedExtensionRestriction (structureSheafRing Y) U).obj M) ≅
-      (derivedExtensionRestriction (structureSheafRing X) ((Opens.map f.hom.base).obj U)).obj
+def _root_.Stacks.AlgebraicGeometry.derivedPullbackExtensionRestrictionObjIso {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+    (U : Opens Y.carrier) (M : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing Y))) :
+    (derivedPullback f).obj ((derivedExtensionRestriction (Stacks.structureSheafRing Y) U).obj M) ≅
+      (derivedExtensionRestriction (Stacks.structureSheafRing X) ((Opens.map f.hom.base).obj U)).obj
         ((derivedPullback f).obj M) :=
   (derivedPullback f).mapIso
-      ((mapDerivedCategoryCompIso (jStar U (structureSheafRing Y))
-        (jShriek U (structureSheafRing Y))).symm.app M) ≪≫
+      ((mapDerivedCategoryCompIso (jStar U (Stacks.structureSheafRing Y))
+        (jShriek U (Stacks.structureSheafRing Y))).symm.app M) ≪≫
     (Stacks.Cohomology.ExtensionByZeroBaseChangeDerived.derivedPullbackExtensionRestrictionIso
       f U).app M ≪≫
     (mapDerivedCategoryCompIso _ _).app ((derivedPullback f).obj M)
@@ -113,15 +113,15 @@ def derivedPullbackExtensionRestrictionObjIso {X Y : RingedSpace.{u, u}} (f : X 
 /-- **Derived pullback along an open immersion is bijective on morphisms out of the derived
 pullback of an extension by zero**, when the range of the immersion is the preimage of the
 open. -/
-theorem bijective_derivedPullback_map_of_extensionRestriction {X Y Z : Scheme.{u}} (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.bijective_derivedPullback_map_of_extensionRestriction {X Y Z : Scheme.{u}} (f : X ⟶ Y)
     (ι : Z ⟶ X) [IsOpenImmersion ι] (U : Y.Opens) (hU : ι.opensRange = f ⁻¹ᵁ U)
-    (M : DerivedCategory (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)))
-    (F : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))) :
+    (M : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing Y.toRingedSpace)))
+    (F : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing X.toRingedSpace))) :
     Function.Bijective (fun φ : (derivedPullback f.toLRSHom.toShHom).obj
-        ((derivedExtensionRestriction (structureSheafRing Y.toRingedSpace) U).obj M) ⟶ F =>
+        ((derivedExtensionRestriction (Stacks.structureSheafRing Y.toRingedSpace) U).obj M) ⟶ F =>
       (derivedPullback ι.toLRSHom.toShHom).map φ) :=
-  bijective_derivedPullback_map_of_isOpenImmersion ι
-    (derivedPullbackExtensionRestrictionObjIso f.toLRSHom.toShHom U M ≪≫
+  Stacks.AlgebraicGeometry.bijective_derivedPullback_map_of_isOpenImmersion ι
+    (Stacks.AlgebraicGeometry.derivedPullbackExtensionRestrictionObjIso f.toLRSHom.toShHom U M ≪≫
       eqToIso (by rw [hU]; rfl)) F
 
 end AlgebraicGeometry
@@ -149,23 +149,23 @@ namespace AlgebraicGeometry.RelativeDescentSituation
 
 open Stacks.ExtensionByZero (derivedExtensionRestriction derivedRestriction)
 
-variable {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : RelativeDescentSituation.{u, u} I)
+variable {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : Stacks.AlgebraicGeometry.RelativeDescentSituation.{u, u} I)
 
-attribute [local implicit_reducible] restrict
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.RelativeDescentSituation.restrict
 
 section IsoFst
 
 variable {K K' L :
-  DerivedCategory (SheafOfModules.{u} (structureSheafRing D.X₀.left.toRingedSpace))}
+  DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing D.X₀.left.toRingedSpace))}
 
-private theorem homTransition_precomp {i j : D.LaterIndex} (h : i.val ≤ j.val) (a : K' ⟶ K)
+private theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homTransition_precomp {i j : D.LaterIndex} (h : i.val ≤ j.val) (a : K' ⟶ K)
     (φ : (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).obj K ⟶
       (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).obj L) :
     D.homTransition K' L h ((derivedPullback (D.toFixedStage i).toLRSHom.toShHom).map a ≫ φ) =
       (derivedPullback (D.toFixedStage j).toLRSHom.toShHom).map a ≫ D.homTransition K L h φ :=
   Stacks.DerivedPullback.factorHom_precomp _ _ _ _ a φ
 
-private theorem homComparison_precomp (i : D.LaterIndex) (a : K' ⟶ K)
+private theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homComparison_precomp (i : D.LaterIndex) (a : K' ⟶ K)
     (φ : (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).obj K ⟶
       (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).obj L) :
     D.homComparison K' L i ((derivedPullback (D.toFixedStage i).toLRSHom.toShHom).map a ≫ φ) =
@@ -174,20 +174,20 @@ private theorem homComparison_precomp (i : D.LaterIndex) (a : K' ⟶ K)
 
 /-- The colimit statement of Stacks 0DI7 depends on its first argument only up to
 isomorphism. -/
-private theorem homDescent_of_iso_fst' (e : K ≅ K') (hK : D.HomDescent K L) :
+private theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homDescent_of_iso_fst' (e : K ≅ K') (hK : D.HomDescent K L) :
     D.HomDescent K' L := by
   obtain ⟨hs, hi⟩ := hK
   refine ⟨fun ψ => ?_, fun i φ φ' hφ => ?_⟩
   · obtain ⟨i, φ, hφ⟩ := hs ((derivedPullback D.limitToFixedStage.toLRSHom.toShHom).map e.hom ≫ ψ)
     refine ⟨i, (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).map e.inv ≫ φ, ?_⟩
-    rw [homComparison_precomp, hφ, ← Functor.map_comp_assoc, e.inv_hom_id,
+    rw [Stacks.AlgebraicGeometry.RelativeDescentSituation.homComparison_precomp, hφ, ← Functor.map_comp_assoc, e.inv_hom_id,
       CategoryTheory.Functor.map_id, Category.id_comp]
   · obtain ⟨j, hij, hj⟩ := hi i
       ((derivedPullback (D.toFixedStage i).toLRSHom.toShHom).map e.hom ≫ φ)
       ((derivedPullback (D.toFixedStage i).toLRSHom.toShHom).map e.hom ≫ φ')
-      (by rw [homComparison_precomp, homComparison_precomp, hφ])
+      (by rw [Stacks.AlgebraicGeometry.RelativeDescentSituation.homComparison_precomp, Stacks.AlgebraicGeometry.RelativeDescentSituation.homComparison_precomp, hφ])
     refine ⟨j, hij, ?_⟩
-    rw [homTransition_precomp, homTransition_precomp] at hj
+    rw [Stacks.AlgebraicGeometry.RelativeDescentSituation.homTransition_precomp, Stacks.AlgebraicGeometry.RelativeDescentSituation.homTransition_precomp] at hj
     simpa only [← Functor.map_comp_assoc, e.inv_hom_id, CategoryTheory.Functor.map_id,
       Category.id_comp] using
       congrArg (fun t => (derivedPullback (D.toFixedStage j).toLRSHom.toShHom).map e.inv ≫ t) hj
@@ -197,18 +197,18 @@ end IsoFst
 section Extension
 
 variable (A : D.X₀.left.Opens) (hA : IsCompact (A : Set D.X₀.left))
-  (M L₀ : DerivedCategory (SheafOfModules.{u} (structureSheafRing D.X₀.left.toRingedSpace)))
+  (M L₀ : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing D.X₀.left.toRingedSpace)))
 
 /-- The square comparison of derived morphism sets is bijective at the derived pullback of
 `j_{U!}j_U^*M`, when the range of `r` is the preimage of `U`. -/
-private theorem bijective_schemeFactorSquareHom_derivedExtensionRestriction
+private theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.bijective_schemeFactorSquareHom_derivedExtensionRestriction
     {V W Z : Scheme.{u}} (r : V ⟶ W) [IsOpenImmersion r] (g : W ⟶ Z) (U : Z.Opens)
     (e : V ⟶ (U : Scheme.{u})) (h : r ≫ g = e ≫ U.ι) (hU : r.opensRange = g ⁻¹ᵁ U)
-    (M L : DerivedCategory (SheafOfModules.{u} (structureSheafRing Z.toRingedSpace))) :
+    (M L : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing Z.toRingedSpace))) :
     Function.Bijective (Stacks.DerivedPullback.schemeFactorSquareHom r g e U.ι h
-      ((derivedExtensionRestriction (structureSheafRing Z.toRingedSpace) U).obj M) L) := by
+      ((derivedExtensionRestriction (Stacks.structureSheafRing Z.toRingedSpace) U).obj M) L) := by
   have key : Stacks.DerivedPullback.schemeFactorSquareHom r g e U.ι h
-      ((derivedExtensionRestriction (structureSheafRing Z.toRingedSpace) U).obj M) L =
+      ((derivedExtensionRestriction (Stacks.structureSheafRing Z.toRingedSpace) U).obj M) L =
       (Iso.homCongr ((Stacks.DerivedPullback.schemeFactorSquareIso r g e U.ι h).app _).symm
         ((Stacks.DerivedPullback.schemeFactorSquareIso r g e U.ι h).app L).symm) ∘
         (derivedPullback r.toLRSHom.toShHom).map := by
@@ -216,43 +216,43 @@ private theorem bijective_schemeFactorSquareHom_derivedExtensionRestriction
     exact Stacks.DerivedPullback.schemeFactorSquareHom_eq _ _ _ _ _ _ _ φ
   rw [key]
   exact (Equiv.bijective _).comp
-    (bijective_derivedPullback_map_of_extensionRestriction g r U hU M _)
+    (Stacks.AlgebraicGeometry.bijective_derivedPullback_map_of_extensionRestriction g r U hU M _)
 
 /-- **Restriction to `Aᵢ` is bijective at a stage on morphisms out of the derived pullback of
 `j_{A!}j_A^*M`.** -/
-theorem bijective_homRestrictToOpen_derivedExtensionRestriction (i : D.LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.bijective_homRestrictToOpen_derivedExtensionRestriction (i : D.LaterIndex) :
     Function.Bijective (D.homRestrictToOpen
-      ((derivedExtensionRestriction (structureSheafRing D.X₀.left.toRingedSpace) A).obj M)
+      ((derivedExtensionRestriction (Stacks.structureSheafRing D.X₀.left.toRingedSpace) A).obj M)
       L₀ A hA i) :=
-  bijective_schemeFactorSquareHom_derivedExtensionRestriction (D.restrictToAmbient A hA i)
+  Stacks.AlgebraicGeometry.RelativeDescentSituation.bijective_schemeFactorSquareHom_derivedExtensionRestriction (D.restrictToAmbient A hA i)
     (D.toFixedStage i) A _ (D.restrictToAmbient_comp_toFixedStage A hA i)
     (D.opensRange_restrictToAmbient A hA i) M L₀
 
 /-- **Restriction to `A` is bijective at the limit on morphisms out of the derived pullback of
 `j_{A!}j_A^*M`.** -/
-theorem bijective_homRestrictToOpenLimit_derivedExtensionRestriction :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.bijective_homRestrictToOpenLimit_derivedExtensionRestriction :
     Function.Bijective (D.homRestrictToOpenLimit
-      ((derivedExtensionRestriction (structureSheafRing D.X₀.left.toRingedSpace) A).obj M)
+      ((derivedExtensionRestriction (Stacks.structureSheafRing D.X₀.left.toRingedSpace) A).obj M)
       L₀ A hA) :=
-  bijective_schemeFactorSquareHom_derivedExtensionRestriction (D.restrictToAmbientLimit A hA)
+  Stacks.AlgebraicGeometry.RelativeDescentSituation.bijective_schemeFactorSquareHom_derivedExtensionRestriction (D.restrictToAmbientLimit A hA)
     D.limitToFixedStage A _ (D.restrictToAmbientLimit_comp_limitToFixedStage A hA)
     (D.opensRange_restrictToAmbientLimit A hA) M L₀
 
 /-- **The restriction of `j_{A!}j_A^*M` to `A` is the restriction of `M`.** -/
-def derivedPullbackOpensιExtensionRestrictionIso :
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.derivedPullbackOpensιExtensionRestrictionIso :
     (derivedPullback A.ι.toLRSHom.toShHom).obj
-        ((derivedExtensionRestriction (structureSheafRing D.X₀.left.toRingedSpace) A).obj M) ≅
+        ((derivedExtensionRestriction (Stacks.structureSheafRing D.X₀.left.toRingedSpace) A).obj M) ≅
       (derivedPullback A.ι.toLRSHom.toShHom).obj M :=
   (Stacks.LimitHomDescent.pbOpensιIso A).app _ ≪≫
     (Stacks.LimitHomDescent.restrictionExtensionIso
-      (structureSheafRing D.X₀.left.toRingedSpace) A).app
-      ((derivedRestriction (structureSheafRing D.X₀.left.toRingedSpace) A).obj M) ≪≫
+      (Stacks.structureSheafRing D.X₀.left.toRingedSpace) A).app
+      ((derivedRestriction (Stacks.structureSheafRing D.X₀.left.toRingedSpace) A).obj M) ≪≫
     (Stacks.LimitHomDescent.pbOpensιIso A).symm.app M
 
 /-- **Restriction to `A` transfers the colimit statement of Stacks 0DI7**, in both directions,
 once it is bijective at every stage and at the limit. -/
-theorem homDescent_iff_restrictHomDescent_of_bijective (K : DerivedCategory (SheafOfModules.{u}
-      (structureSheafRing D.X₀.left.toRingedSpace)))
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homDescent_iff_restrictHomDescent_of_bijective (K : DerivedCategory (SheafOfModules.{u}
+      (Stacks.structureSheafRing D.X₀.left.toRingedSpace)))
     (bij : ∀ i, Function.Bijective (D.homRestrictToOpen K L₀ A hA i))
     (bijl : Function.Bijective (D.homRestrictToOpenLimit K L₀ A hA)) :
     D.HomDescent K L₀ ↔ D.RestrictHomDescent K L₀ A hA := by
@@ -293,15 +293,15 @@ theorem homDescent_iff_restrictHomDescent_of_bijective (K : DerivedCategory (She
 `A ⊆ X₀`, the comparison `colim_i Hom(Lf_{i0}^*(j_{A!}j_A^*M), Lf_{i0}^*L₀) ⟶
 Hom(Lf₀^*(j_{A!}j_A^*M), Lf₀^*L₀)` is bijective exactly when the comparison for `M|_A` and
 `L₀|_A` along the situation restricted to `A` is. -/
-theorem homDescent_derivedExtensionRestriction_iff :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homDescent_derivedExtensionRestriction_iff :
     D.HomDescent
-        ((derivedExtensionRestriction (structureSheafRing D.X₀.left.toRingedSpace) A).obj M) L₀ ↔
+        ((derivedExtensionRestriction (Stacks.structureSheafRing D.X₀.left.toRingedSpace) A).obj M) L₀ ↔
       D.RestrictHomDescent M L₀ A hA :=
   (D.homDescent_iff_restrictHomDescent_of_bijective A hA L₀ _
     (D.bijective_homRestrictToOpen_derivedExtensionRestriction A hA M L₀)
     (D.bijective_homRestrictToOpenLimit_derivedExtensionRestriction A hA M L₀)).trans
-    ⟨homDescent_of_iso_fst' (D.restrict A hA) (D.derivedPullbackOpensιExtensionRestrictionIso A M),
-      homDescent_of_iso_fst' (D.restrict A hA)
+    ⟨Stacks.AlgebraicGeometry.RelativeDescentSituation.homDescent_of_iso_fst' (D.restrict A hA) (D.derivedPullbackOpensιExtensionRestrictionIso A M),
+      Stacks.AlgebraicGeometry.RelativeDescentSituation.homDescent_of_iso_fst' (D.restrict A hA)
         (D.derivedPullbackOpensιExtensionRestrictionIso A M).symm⟩
 
 end Extension

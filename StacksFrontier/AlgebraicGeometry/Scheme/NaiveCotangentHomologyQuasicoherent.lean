@@ -66,14 +66,16 @@ since instance search does not find it on its own.
 * [Stacks Project, Tag 01BE](https://stacks.math.columbia.edu/tag/01BE), quasi-coherence.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.NaiveCotangentAffineIso
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- The degree `-1` cohomology sheaf of `(NL_{A/R})~` is quasi-coherent: the complex has two
 terms, both quasi-coherent, so that sheaf is the kernel of a morphism of quasi-coherent
@@ -169,3 +171,4 @@ theorem isQuasicoherent_homology_naiveCotangentComplex {X Y : Scheme.{u}} (f : X
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

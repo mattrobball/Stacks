@@ -37,16 +37,18 @@ localization, which is what the spreading-out step produces.
 * [Stacks Project, Tag 0DLQ](https://stacks.math.columbia.edu/tag/0DLQ)
 -/
 
+namespace Stacks
 namespace ValuationRing
+open scoped _root_.ValuationRing
 
 section
 
 universe u v w
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
-open scoped TensorProduct
-open CategoryTheory
+open scoped _root_.TensorProduct
+open _root_.CategoryTheory
 
 private theorem flat_of_injective_of_valuationRing {R : Type*} {M N : Type*} [CommRing R]
     [IsDomain R] [ValuationRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
@@ -359,8 +361,9 @@ public theorem subsingleton_pic_genericFibre_of_isRegular_specialFibre
   have : Module.IsStablyFree T L := Module.IsStablyFree.equiv e
   exact Module.free_of_isStablyFree_of_invertible T L
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 end
 
 end ValuationRing
+end Stacks

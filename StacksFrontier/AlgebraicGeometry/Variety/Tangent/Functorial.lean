@@ -53,6 +53,7 @@ goals are the ones appearing in that type.
 * [Stacks Project, Tag 0B2B](https://stacks.math.columbia.edu/tag/0B2B)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -60,10 +61,11 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Transport
 
-variable {X S : Scheme.{u}} (p : X ⟶ S) (x : X)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S) (x : X)
 
 /-- The derivation attached to a sum of dotted tangent arrows is the sum of their derivations. -/
 lemma dottedToDerivation_add (θ η : DottedTangentArrow p x) :
@@ -100,7 +102,7 @@ lemma derivationToDotted_smul (r : X.residueField x) (D : tangentDerivations p x
 
 end Transport
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (p : X ⟶ S) (q : Y ⟶ S) (x : X)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (p : X ⟶ S) (q : Y ⟶ S) (x : X)
 
 /-- When the residue-field extension at `x` is an isomorphism, its inverse undoes the residue of
 the stalk map. -/
@@ -109,7 +111,7 @@ lemma inv_residueFieldMap_residue [IsIso (f.residueFieldMap x)]
     (inv (f.residueFieldMap x)).hom (X.residue x (f.stalkMap x a)) = Y.residue (f x) a := by
   have h1 : X.residue x (f.stalkMap x a) = f.residueFieldMap x (Y.residue (f x) a) :=
     (congrArg (fun g : Y.presheaf.stalk (f x) ⟶ X.residueField x ↦ g a)
-      (Scheme.residue_residueFieldMap f x)).symm
+      (AlgebraicGeometry.Scheme.residue_residueFieldMap f x)).symm
   rw [h1]
   exact congrArg (fun g : Y.residueField (f x) ⟶ Y.residueField (f x) ↦ g (Y.residue (f x) a))
     (IsIso.hom_inv_id (f.residueFieldMap x))
@@ -150,7 +152,7 @@ noncomputable def tangentDerivationMap (h : f ≫ q = p) [IsIso (f.residueFieldM
     change (inv (f.residueFieldMap x)).hom
       (D.val (f.stalkMap x (q.stalkMap (f x) s))) = 0
     have hc : (f ≫ q).stalkMap x s = f.stalkMap x (q.stalkMap (f x) s) := by
-      rw [Scheme.Hom.stalkMap_comp]; rfl
+      rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]; rfl
     have he : D.val (f.stalkMap x (q.stalkMap (f x) s)) = 0 := hc ▸ D.property s
     rw [he, map_zero]
 
@@ -221,7 +223,7 @@ theorem tangentMap_apply (h : f ≫ q = p) (x : X) [IsIso (f.residueFieldMap x)]
     (hα₁ : ∀ z, TrivSqZeroExt.snd (α z) =
       (inv (f.residueFieldMap x)).hom (TrivSqZeroExt.snd z)) :
     (tangentMap f p q h x θ).val =
-      Spec.map (CommRingCat.ofHom α) ≫ θ.val ≫ f := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom α) ≫ θ.val ≫ f := by
   have hstalk : derivationStalkHom q (f x)
       (tangentDerivationMap f p q x h (dottedToDerivation p x θ)) =
       f.stalkMap x ≫ dottedStalkHom p x θ ≫ CommRingCat.ofHom α := by
@@ -237,13 +239,14 @@ theorem tangentMap_apply (h : f ≫ q = p) (x : X) [IsIso (f.residueFieldMap x)]
         TrivSqZeroExt.snd (α (dottedStalkHom p x θ (f.stalkMap x a)))
       rw [hα₁]
       rfl
-  change Spec.map (derivationStalkHom q (f x)
+  change AlgebraicGeometry.Spec.map (derivationStalkHom q (f x)
     (tangentDerivationMap f p q x h (dottedToDerivation p x θ))) ≫
-      Y.fromSpecStalk (f x) = Spec.map (CommRingCat.ofHom α) ≫ θ.val ≫ f
+      Y.fromSpecStalk (f x) = AlgebraicGeometry.Spec.map (CommRingCat.ofHom α) ≫ θ.val ≫ f
   rw [hstalk, ← dottedStalkHom_spec p x θ, Category.assoc,
-    ← Scheme.SpecMap_stalkMap_fromSpecStalk f]
-  simp only [Spec.map_comp, Category.assoc]
+    ← AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk f]
+  simp only [AlgebraicGeometry.Spec.map_comp, Category.assoc]
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -31,9 +31,10 @@ Jacobi–Zariski sequence of `R → R' → A'` has `H₁(L_{R'/R}) = 0` and `Ω_
 ends.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Algebra CategoryTheory
+open _root_.Algebra _root_.CategoryTheory
 
 universe u v
 
@@ -137,3 +138,4 @@ theorem bijective_h1Cotangent_map_liftBaseChange_of_ind_etale
 end Algebra
 
 end
+end Stacks

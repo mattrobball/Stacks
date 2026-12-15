@@ -100,12 +100,12 @@ is finitely generated; those hypotheses are dropped.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
-attribute [local instance] AlgebraicGeometry.RingedSite.additive_constantModuleFunctor
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.additive_constantModuleFunctor
 attribute [local instance]
-  AlgebraicGeometry.RingedSite.preservesFiniteColimits_constantModuleFunctor
+  Stacks.AlgebraicGeometry.RingedSite.preservesFiniteColimits_constantModuleFunctor
 
 @[expose] public noncomputable section
 
@@ -113,7 +113,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposit
 open Stacks.SheafOfModules.DerivedTensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 -- `adicQuotientRingedSite` and `quotientRingedSite` are ordinary definitions; instance search
 -- has to see through them to find the sheafification instances of the underlying site.
 attribute [local instance_reducible] Stacks.Sites.quotientRingedSite
@@ -151,140 +151,140 @@ variable {C : Type u} [Category.{u} C] (J : GrothendieckTopology C) (Λ : Type u
 they form a finitely generated ideal of `Γ(U, Λ̲)` when `I` is finitely generated. With generators
 `g_1, …, g_r` of `I`, the sequence `⊕ Λ̲ ⟶ Λ̲ ⟶ (Λ/I)̲` is exact, `IΛ̲` dies in `(Λ/I)̲`, and
 evaluation at a weakly contractible object is exact. -/
-theorem fg_constantIdealSheaf_obj_of_isWeaklyContractible
-    (hJ : J.HasEnoughWeaklyContractibleObjects) {I : Ideal Λ} (hI : I.FG) (U : C)
-    (hU : J.IsWeaklyContractible U) :
-    ((constantIdealSheaf J Λ I).obj (op U)).FG := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.fg_constantIdealSheaf_obj_of_isWeaklyContractible
+    (hJ : (Stacks.CategoryTheory.GrothendieckTopology.HasEnoughWeaklyContractibleObjects J)) {I : Ideal Λ} (hI : I.FG) (U : C)
+    (hU : (Stacks.CategoryTheory.GrothendieckTopology.IsWeaklyContractible J U)) :
+    ((Stacks.AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I).obj (op U)).FG := by
   obtain ⟨r, g, hg⟩ := Submodule.fg_iff_exists_fin_generating_family.1 hI
-  let F := constantModuleFunctor J Λ
-  let S := ShortComplex.mk (F.map (idealGeneratorsMap Λ g))
+  let F := Stacks.AlgebraicGeometry.RingedSite.constantModuleFunctor J Λ
+  let S := ShortComplex.mk (F.map (Stacks.AlgebraicGeometry.RingedSite.idealGeneratorsMap Λ g))
     (F.map (ModuleCat.ofHom (Submodule.mkQ I)))
-    (by rw [← Functor.map_comp, idealGeneratorsMap_comp_mkQ Λ g I hg, Functor.map_zero])
+    (by rw [← Functor.map_comp, Stacks.AlgebraicGeometry.RingedSite.idealGeneratorsMap_comp_mkQ Λ g I hg, Functor.map_zero])
   let B : Stacks.WeaklyContractible.WeaklyContractibleTestingFamily C J :=
-    ⟨fun U => J.IsWeaklyContractible U, fun h => h, hJ⟩
-  have hSU := (ShortComplex.moduleCat_exact_iff _).1 (evaluation_map_exact (constant J Λ) B U hU S
-    (S.exact_of_g_is_cokernel (isColimitConstantModuleFunctorMapMkQ J Λ g hg)))
-  let ε := constantModuleFunctorUnitIso J Λ
-  suffices h : (constantIdealSheaf J Λ I).obj (op U) =
-      Submodule.span ((Stacks.SheafOfModules.Tensor.ringSheaf (constant J Λ).O).obj.obj (op U))
+    ⟨fun U => (Stacks.CategoryTheory.GrothendieckTopology.IsWeaklyContractible J U), fun h => h, hJ⟩
+  have hSU := (ShortComplex.moduleCat_exact_iff _).1 (Stacks.AlgebraicGeometry.RingedSite.evaluation_map_exact (Stacks.AlgebraicGeometry.RingedSite.constant J Λ) B U hU S
+    (S.exact_of_g_is_cokernel (Stacks.AlgebraicGeometry.RingedSite.isColimitConstantModuleFunctorMapMkQ J Λ g hg)))
+  let ε := Stacks.AlgebraicGeometry.RingedSite.constantModuleFunctorUnitIso J Λ
+  suffices h : (Stacks.AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I).obj (op U) =
+      Submodule.span ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.constant J Λ).O).obj.obj (op U))
         (Set.range fun k => (show (SheafOfModules.unit
-          (Stacks.SheafOfModules.Tensor.ringSheaf (constant J Λ).O)).val.obj (op U) from
-            constantSectionRingHom J Λ (op U) (g k))) by
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.constant J Λ).O)).val.obj (op U) from
+            Stacks.AlgebraicGeometry.RingedSite.constantSectionRingHom J Λ (op U) (g k))) by
     rw [h]
     exact Submodule.fg_span (Set.finite_range _)
   refine le_antisymm (fun x hx => ?_) ((Submodule.span_le).2 ?_)
   · obtain ⟨z, hz⟩ := hSU (ε.inv.val.app (op U) x) (by
-      change (constantReduction J Λ I).val.app (op U) x = 0
+      change (Stacks.AlgebraicGeometry.RingedSite.constantReduction J Λ I).val.app (op U) x = 0
       exact Stacks.SheafOfModules.val_app_apply_eq_zero _ _
-        (constantIdealSheaf_ι_comp_constantReduction J Λ I) (op U) ⟨x, hx⟩)
-    have hx' : (F.map (idealGeneratorsMap Λ g) ≫ ε.hom).val.app (op U) z = x := by
-      change ε.hom.val.app (op U) ((F.map (idealGeneratorsMap Λ g)).val.app (op U) z) = x
-      change (F.map (idealGeneratorsMap Λ g)).val.app (op U) z = _ at hz
+        (Stacks.AlgebraicGeometry.RingedSite.constantIdealSheaf_ι_comp_constantReduction J Λ I) (op U) ⟨x, hx⟩)
+    have hx' : (F.map (Stacks.AlgebraicGeometry.RingedSite.idealGeneratorsMap Λ g) ≫ ε.hom).val.app (op U) z = x := by
+      change ε.hom.val.app (op U) ((F.map (Stacks.AlgebraicGeometry.RingedSite.idealGeneratorsMap Λ g)).val.app (op U) z) = x
+      change (F.map (Stacks.AlgebraicGeometry.RingedSite.idealGeneratorsMap Λ g)).val.app (op U) z = _ at hz
       rw [hz]
       change (ε.inv ≫ ε.hom).val.app (op U) x = x
       rw [ε.inv_hom_id]
       rfl
-    exact hx' ▸ idealGeneratorsMap_val_app_mem J Λ g (op U) z
+    exact hx' ▸ Stacks.AlgebraicGeometry.RingedSite.idealGeneratorsMap_val_app_mem J Λ g (op U) z
   · rintro _ ⟨k, rfl⟩
-    exact SheafOfModules.Submodule.mem_generatedBy
-      (F := SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (constant J Λ).O))
-      (fun p : I × Cᵒᵖ => p.2) (fun p => constantSectionRingHom J Λ p.2 p.1)
+    exact Stacks.SheafOfModules.Submodule.mem_generatedBy
+      (F := SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.constant J Λ).O))
+      (fun p : I × Cᵒᵖ => p.2) (fun p => Stacks.AlgebraicGeometry.RingedSite.constantSectionRingHom J Λ p.2 p.1)
       (⟨g k, hg ▸ Ideal.subset_span ⟨k, rfl⟩⟩, op U)
 
 /-- **[Stacks, Tag 099Q] (1).** On a site with enough weakly contractible objects, the derived
 complete sheaves of `Λ`-modules form a weak Serre subcategory of `Mod(𝒞, Λ)`. -/
 @[stacks 099Q "(1)"]
-theorem isWeakSerreClass_isDerivedComplete_constant (hJ : J.HasEnoughWeaklyContractibleObjects)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isWeakSerreClass_isDerivedComplete_constant (hJ : (Stacks.CategoryTheory.GrothendieckTopology.HasEnoughWeaklyContractibleObjects J))
     (I : Ideal Λ) :
-    ObjectProperty.IsWeakSerreClass
-      (fun F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (constant J Λ).O) =>
-        IsDerivedComplete (constant J Λ) (constantIdealSheaf J Λ I)
+    Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass
+      (fun F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.constant J Λ).O) =>
+        Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete (Stacks.AlgebraicGeometry.RingedSite.constant J Λ) (Stacks.AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I)
           ((DerivedCategory.singleFunctor _ 0).obj F)) :=
-  derivedCompleteSheaves_isWeakSerreClass (constant J Λ) hJ (constantIdealSheaf J Λ I)
+  Stacks.AlgebraicGeometry.RingedSite.derivedCompleteSheaves_isWeakSerreClass (Stacks.AlgebraicGeometry.RingedSite.constant J Λ) hJ (Stacks.AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I)
 
 /-- **[Stacks, Tag 099Q] (4).** On a site with enough weakly contractible objects, the limit of an
 inverse system `… → ℱ₃ → ℱ₂ → ℱ₁` of derived complete sheaves of `Λ`-modules is derived
 complete. -/
 @[stacks 099Q "(4)"]
-theorem isDerivedComplete_limit_constant (hJ : J.HasEnoughWeaklyContractibleObjects)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_limit_constant (hJ : (Stacks.CategoryTheory.GrothendieckTopology.HasEnoughWeaklyContractibleObjects J))
     (I : Ideal Λ)
-    (F : ℕᵒᵖ ⥤ SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (constant J Λ).O))
-    (hF : ∀ n : ℕ, IsDerivedComplete (constant J Λ) (constantIdealSheaf J Λ I)
+    (F : ℕᵒᵖ ⥤ SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.constant J Λ).O))
+    (hF : ∀ n : ℕ, Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete (Stacks.AlgebraicGeometry.RingedSite.constant J Λ) (Stacks.AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I)
       ((DerivedCategory.singleFunctor _ 0).obj (F.obj (op n)))) :
-    IsDerivedComplete (constant J Λ) (constantIdealSheaf J Λ I)
+    Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete (Stacks.AlgebraicGeometry.RingedSite.constant J Λ) (Stacks.AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I)
       ((DerivedCategory.singleFunctor _ 0).obj (limit F)) :=
-  isDerivedComplete_limit (constant J Λ) hJ (constantIdealSheaf J Λ I) F hF
+  Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_limit (Stacks.AlgebraicGeometry.RingedSite.constant J Λ) hJ (Stacks.AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I) F hF
 
 /-- **[Stacks, Tag 099Q] (5).** On a site with enough weakly contractible objects, an object `K`
 of `D(𝒞, Λ)` is derived complete if and only if each cohomology sheaf `Hᵖ(K)` is derived
 complete. -/
 @[stacks 099Q "(5)"]
-theorem isDerivedComplete_iff_homology_constant (hJ : J.HasEnoughWeaklyContractibleObjects)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_iff_homology_constant (hJ : (Stacks.CategoryTheory.GrothendieckTopology.HasEnoughWeaklyContractibleObjects J))
     (I : Ideal Λ)
     (K : DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (constant J Λ).O))) :
-    IsDerivedComplete (constant J Λ) (constantIdealSheaf J Λ I) K ↔
-      ∀ p : ℤ, IsDerivedComplete (constant J Λ) (constantIdealSheaf J Λ I)
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.constant J Λ).O))) :
+    Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete (Stacks.AlgebraicGeometry.RingedSite.constant J Λ) (Stacks.AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I) K ↔
+      ∀ p : ℤ, Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete (Stacks.AlgebraicGeometry.RingedSite.constant J Λ) (Stacks.AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I)
         ((DerivedCategory.singleFunctor _ 0).obj ((DerivedCategory.homologyFunctor _ p).obj K)) :=
-  isDerivedComplete_iff_homology (constant J Λ) (constantIdealSheaf J Λ I) hJ K
+  Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_iff_homology (Stacks.AlgebraicGeometry.RingedSite.constant J Λ) (Stacks.AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I) hJ K
 
 /-- **[Stacks, Tag 099Q] (2).** On a site with enough weakly contractible objects, a sheaf `ℱ` of
 `Λ`-modules satisfies `ℱ = lim ℱ/Iⁿℱ` — the maps `ℱ ⟶ ℱ/Iⁿℱ` form a limit cone — if and only if
 `ℱ` is derived complete and `⋂ Iⁿℱ = 0`. Only the finite generation of `I` is used of the
 Noetherian hypothesis. -/
 @[stacks 099Q "(2)"]
-theorem isLimit_adicQuotientSystem_iff_constant (hJ : J.HasEnoughWeaklyContractibleObjects)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isLimit_adicQuotientSystem_iff_constant (hJ : (Stacks.CategoryTheory.GrothendieckTopology.HasEnoughWeaklyContractibleObjects J))
     {I : Ideal Λ} (hI : I.FG)
-    (F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (constant J Λ).O)) :
+    (F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.constant J Λ).O)) :
     Nonempty (IsLimit (Cone.mk F
-      (adicQuotientSystem (constant J Λ) (constantIdealSheaf J Λ I) F).quotientMap)) ↔
-      IsDerivedComplete (constant J Λ) (constantIdealSheaf J Λ I)
+      (Stacks.AlgebraicGeometry.RingedSite.adicQuotientSystem (Stacks.AlgebraicGeometry.RingedSite.constant J Λ) (Stacks.AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I) F).quotientMap)) ↔
+      Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete (Stacks.AlgebraicGeometry.RingedSite.constant J Λ) (Stacks.AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I)
         ((DerivedCategory.singleFunctor _ 0).obj F) ∧
-        (⨅ n : ℕ, idealPowerProduct (constant J Λ) (constantIdealSheaf J Λ I) F n) = ⊥ :=
-  isLimit_adicQuotientSystem_iff (constant J Λ) hJ (constantIdealSheaf J Λ I)
-    (fun U hU => fg_constantIdealSheaf_obj_of_isWeaklyContractible J Λ hJ hI U hU) F
+        (⨅ n : ℕ, Stacks.AlgebraicGeometry.RingedSite.idealPowerProduct (Stacks.AlgebraicGeometry.RingedSite.constant J Λ) (Stacks.AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I) F n) = ⊥ :=
+  Stacks.AlgebraicGeometry.RingedSite.isLimit_adicQuotientSystem_iff (Stacks.AlgebraicGeometry.RingedSite.constant J Λ) hJ (Stacks.AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I)
+    (fun U hU => Stacks.AlgebraicGeometry.RingedSite.fg_constantIdealSheaf_obj_of_isWeaklyContractible J Λ hJ hI U hU) F
 
 /-- **[Stacks, Tag 099Q] (3).** On a site with enough weakly contractible objects, the sheaf
 `Λ̲^∧ = lim (Λ/Iⁿ)̲` is derived complete. Only the finite generation of `I` is used of the
 Noetherian hypothesis. -/
 @[stacks 099Q "(3)"]
-theorem isDerivedComplete_constantCompletion (hJ : J.HasEnoughWeaklyContractibleObjects)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_constantCompletion (hJ : (Stacks.CategoryTheory.GrothendieckTopology.HasEnoughWeaklyContractibleObjects J))
     {I : Ideal Λ} (hI : I.FG) :
-    IsDerivedComplete (constant J Λ) (constantIdealSheaf J Λ I)
+    Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete (Stacks.AlgebraicGeometry.RingedSite.constant J Λ) (Stacks.AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I)
       ((DerivedCategory.singleFunctor _ 0).obj
-        (limit (Stacks.ConstantSheaf.adicQuotientSystem I ⋙ constantModuleFunctor J Λ))) :=
-  isDerivedComplete_limit_constant J Λ hJ I _ fun n =>
-    isDerivedComplete_single_of_sectionKills (constant J Λ) (constantIdealSheaf J Λ I) _
-      fun _ _ hf => ⟨n, pow_mem_annihilator_of_mem_constantIdealSheaf J Λ hI _ n
+        (limit (Stacks.ConstantSheaf.adicQuotientSystem I ⋙ Stacks.AlgebraicGeometry.RingedSite.constantModuleFunctor J Λ))) :=
+  Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_limit_constant J Λ hJ I _ fun n =>
+    Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_single_of_sectionKills (Stacks.AlgebraicGeometry.RingedSite.constant J Λ) (Stacks.AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I) _
+      fun _ _ hf => ⟨n, Stacks.AlgebraicGeometry.RingedSite.pow_mem_annihilator_of_mem_constantIdealSheaf J Λ hI _ n
         (fun _ ha x => Stacks.ConstantSheaf.smul_adicQuotientSystem_obj I n ha x) hf⟩
 
 section Bounds
 
 /-- The short exact sequence `0 ⟶ (Iⁿ/Iⁿ⁺¹)̲ ⟶ (Λ/Iⁿ⁺¹)̲ ⟶ (Λ/Iⁿ)̲ ⟶ 0` of constant sheaves of
 modules: the constant sheaf of `Stacks.ConstantSheaf.adicQuotientSystemShortComplex`. -/
-abbrev constantAdicShortComplex (I : Ideal Λ) (n : ℕ) :
-    ShortComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (constant J Λ).O)) :=
-  (Stacks.ConstantSheaf.adicQuotientSystemShortComplex I n).map (constantModuleFunctor J Λ)
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.constantAdicShortComplex (I : Ideal Λ) (n : ℕ) :
+    ShortComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.constant J Λ).O)) :=
+  (Stacks.ConstantSheaf.adicQuotientSystemShortComplex I n).map (Stacks.AlgebraicGeometry.RingedSite.constantModuleFunctor J Λ)
 
 /-- The sequence `constantAdicShortComplex` of constant sheaves is short exact, since the
 constant sheaf functor is exact. -/
-theorem constantAdicShortComplex_shortExact (I : Ideal Λ) (n : ℕ) :
-    (constantAdicShortComplex J Λ I n).ShortExact :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.constantAdicShortComplex_shortExact (I : Ideal Λ) (n : ℕ) :
+    (Stacks.AlgebraicGeometry.RingedSite.constantAdicShortComplex J Λ I n).ShortExact :=
   (Stacks.ConstantSheaf.adicQuotientSystemShortComplex_shortExact I n).map_of_exact _
 
 /-- The sections of `IΛ̲` kill the graded piece `(Iⁿ/Iⁿ⁺¹)̲`. -/
-theorem smul_constantAdicShortComplex_X₁ (I : Ideal Λ) (n : ℕ) (U : Cᵒᵖ)
-    (c : (Stacks.SheafOfModules.Tensor.ringSheaf (constant J Λ).O).obj.obj U)
-    (hc : c ∈ (constantIdealSheaf J Λ I).obj U)
-    (y : (constantAdicShortComplex J Λ I n).X₁.val.obj U) : c • y = 0 :=
-  smul_eq_zero_of_mem_constantIdealSheaf J Λ _
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.smul_constantAdicShortComplex_X₁ (I : Ideal Λ) (n : ℕ) (U : Cᵒᵖ)
+    (c : (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.constant J Λ).O).obj.obj U)
+    (hc : c ∈ (Stacks.AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I).obj U)
+    (y : (Stacks.AlgebraicGeometry.RingedSite.constantAdicShortComplex J Λ I n).X₁.val.obj U) : c • y = 0 :=
+  Stacks.AlgebraicGeometry.RingedSite.smul_eq_zero_of_mem_constantIdealSheaf J Λ _
     (fun _ ha m => Stacks.ConstantSheaf.smul_adicQuotientSystemShortComplex_X₁ I n ha m) hc y
 
 /-- The first term `(Λ/I⁰)̲` of the tower of constant sheaves is zero. -/
-theorem isZero_constantModuleFunctor_adicQuotientSystem_obj_zero (I : Ideal Λ) :
-    IsZero ((constantModuleFunctor J Λ).obj
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isZero_constantModuleFunctor_adicQuotientSystem_obj_zero (I : Ideal Λ) :
+    IsZero ((Stacks.AlgebraicGeometry.RingedSite.constantModuleFunctor J Λ).obj
       ((Stacks.ConstantSheaf.adicQuotientSystem I).obj (op 0))) :=
-  (constantModuleFunctor J Λ).map_isZero
+  (Stacks.AlgebraicGeometry.RingedSite.constantModuleFunctor J Λ).map_isZero
     (Stacks.ConstantSheaf.isZero_adicQuotientSystem_obj_zero I)
 
 /-- **The derived limit of the tower `K ⊗^𝐋 (Λ/Iⁿ)̲` of a derived complete `K`, bounded.** If all
@@ -292,27 +292,27 @@ the `K ⊗^𝐋 (Λ/Iⁿ)̲` have cohomology in degrees `≥ a`, so has `K`; if 
 degrees `≤ b`, then `K` has cohomology in degrees `≤ b + 1`. This is [Stacks, Tag 099M] together
 with the exactness of countable products of sheaves of modules on a site with enough weakly
 contractible objects, [Stacks, Tag 0947]. -/
-theorem isGE_isLE_of_isDerivedComplete [IsNoetherianRing Λ]
-    (hJ : J.HasEnoughWeaklyContractibleObjects) (I : Ideal Λ)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isGE_isLE_of_isDerivedComplete [IsNoetherianRing Λ]
+    (hJ : (Stacks.CategoryTheory.GrothendieckTopology.HasEnoughWeaklyContractibleObjects J)) (I : Ideal Λ)
     (K : DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (constant J Λ).O)))
-    (hK : IsDerivedComplete (constant J Λ) (constantIdealSheaf J Λ I) K) :
-    (∀ a : ℤ, (∀ n : ℕ, ((constantAdicTower J Λ I K).obj (op n)).IsGE a) → K.IsGE a) ∧
-      (∀ b : ℤ, (∀ n : ℕ, ((constantAdicTower J Λ I K).obj (op n)).IsLE b) →
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.constant J Λ).O)))
+    (hK : Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete (Stacks.AlgebraicGeometry.RingedSite.constant J Λ) (Stacks.AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I) K) :
+    (∀ a : ℤ, (∀ n : ℕ, ((Stacks.AlgebraicGeometry.RingedSite.constantAdicTower J Λ I K).obj (op n)).IsGE a) → K.IsGE a) ∧
+      (∀ b : ℤ, (∀ n : ℕ, ((Stacks.AlgebraicGeometry.RingedSite.constantAdicTower J Λ I K).obj (op n)).IsLE b) →
         K.IsLE (b + 1)) := by
   let S : Stacks.WeaklyContractible.WeaklyContractibleObjectsSituation.{u, u, u, u} C J :=
-    { B := fun U => J.IsWeaklyContractible U
+    { B := fun U => (Stacks.CategoryTheory.GrothendieckTopology.IsWeaklyContractible J U)
       isWeaklyContractible := fun _ hU F G φ hφ => hU F G φ hφ
       hasEnoughObjects := hJ
-      O := Stacks.SheafOfModules.Tensor.ringSheaf (constant J Λ).O }
+      O := Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.constant J Λ).O }
   have : HasExactLimitsOfShape (Discrete ℕ)
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (constant J Λ).O)) :=
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.constant J Λ).O)) :=
     Stacks.SheafOfModules.WeaklyContractible.hasExactLimitsOfShape_discrete_nat
       S.B S.hasEnoughObjects S.isWeaklyContractible
   have : HasProductsOfShape ℕ (DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (constant J Λ).O))) :=
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.constant J Λ).O))) :=
     Stacks.WeaklyContractible.hasProductsOfShape_nat_derivedCategory S
-  have hlim := (isDerivedComplete_iff_isDerivedLimit_constantAdicTower J Λ I K).1 hK
+  have hlim := (Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_iff_isDerivedLimit_constantAdicTower J Λ I K).1 hK
   exact ⟨fun a ha => Stacks.SmallDerivedCategory.isGE_of_isDerivedLimit _ K hlim a ha,
     fun b hb => Stacks.SmallDerivedCategory.isLE_of_isDerivedLimit _ K hlim b hb⟩
 
@@ -320,47 +320,47 @@ theorem isGE_isLE_of_isDerivedComplete [IsNoetherianRing Λ]
 complete object `K` of `D(𝒞, Λ)` is bounded above if and only if `K ⊗^𝐋_Λ (Λ/I)̲` is bounded
 above. -/
 @[stacks 099Q "(6)"]
-theorem isBoundedAbove_iff_constant [IsNoetherianRing Λ]
-    (hJ : J.HasEnoughWeaklyContractibleObjects) (I : Ideal Λ)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isBoundedAbove_iff_constant [IsNoetherianRing Λ]
+    (hJ : (Stacks.CategoryTheory.GrothendieckTopology.HasEnoughWeaklyContractibleObjects J)) (I : Ideal Λ)
     (K : DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (constant J Λ).O)))
-    (hK : IsDerivedComplete (constant J Λ) (constantIdealSheaf J Λ I) K) :
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.constant J Λ).O)))
+    (hK : Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete (Stacks.AlgebraicGeometry.RingedSite.constant J Λ) (Stacks.AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I) K) :
     Stacks.DerivedCategory.IsBoundedAbove K ↔
       Stacks.DerivedCategory.IsBoundedAbove
-        (((Stacks.SheafOfModules.derivedTensorProductFunctor (constant J Λ)).obj K).obj
+        (((Stacks.SheafOfModules.derivedTensorProductFunctor (Stacks.AlgebraicGeometry.RingedSite.constant J Λ)).obj K).obj
           ((DerivedCategory.singleFunctor _ 0).obj
-            ((constantModuleFunctor J Λ).obj (ModuleCat.of Λ (Λ ⧸ I))))) := by
-  let T := Stacks.SheafOfModules.canonicalDerivedTensorProduct (constant J Λ)
-  let ℐ := constantIdealSheaf J Λ I
-  let M : ℕ → SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (constant J Λ).O) :=
-    fun n => (constantModuleFunctor J Λ).obj
+            ((Stacks.AlgebraicGeometry.RingedSite.constantModuleFunctor J Λ).obj (ModuleCat.of Λ (Λ ⧸ I))))) := by
+  let T := Stacks.SheafOfModules.canonicalDerivedTensorProduct (Stacks.AlgebraicGeometry.RingedSite.constant J Λ)
+  let ℐ := Stacks.AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I
+  let M : ℕ → SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.constant J Λ).O) :=
+    fun n => (Stacks.AlgebraicGeometry.RingedSite.constantModuleFunctor J Λ).obj
       ((Stacks.ConstantSheaf.adicQuotientSystem I).obj (op n))
   constructor
   · rintro ⟨b, hb⟩
     have h := isBoundedAboveBy_tensor T hb
       ((Stacks.DerivedCategory.isBoundedAboveBy_iff_isLE
         ((DerivedCategory.singleFunctor _ 0).obj
-          ((constantModuleFunctor J Λ).obj (ModuleCat.of Λ (Λ ⧸ I)))) 0).2 inferInstance)
+          ((Stacks.AlgebraicGeometry.RingedSite.constantModuleFunctor J Λ).obj (ModuleCat.of Λ (Λ ⧸ I)))) 0).2 inferInstance)
     exact ⟨b, add_zero b ▸ h⟩
   · rintro ⟨b, hb⟩
     have hQ : Stacks.DerivedCategory.IsBoundedAboveBy ((T.tensor.obj K).obj
         ((DerivedCategory.singleFunctor _ 0).obj (cokernel ℐ.ι))) b :=
       hb.of_iso ((T.tensor.obj K).mapIso ((DerivedCategory.singleFunctor _ 0).mapIso
-        (constantQuotientIso J Λ (IsNoetherian.noetherian I)).symm))
+        (Stacks.AlgebraicGeometry.RingedSite.constantQuotientIso J Λ (IsNoetherian.noetherian I)).symm))
     have h₁ (n : ℕ) : Stacks.DerivedCategory.IsBoundedAboveBy ((T.tensor.obj K).obj
-        ((DerivedCategory.singleFunctor _ 0).obj (constantAdicShortComplex J Λ I n).X₁)) b :=
+        ((DerivedCategory.singleFunctor _ 0).obj (Stacks.AlgebraicGeometry.RingedSite.constantAdicShortComplex J Λ I n).X₁)) b :=
       Stacks.Sites.isBoundedAboveBy_tensor_single_of_idealι_app_eq_zero ℐ T K _ b hQ
         (Stacks.Sites.sheafTensor_map_idealι_app_eq_zero ℐ _
-          (smul_constantAdicShortComplex_X₁ J Λ I n))
+          (Stacks.AlgebraicGeometry.RingedSite.smul_constantAdicShortComplex_X₁ J Λ I n))
     have h0 : Stacks.DerivedCategory.IsBoundedAboveBy ((T.tensor.obj K).obj
         ((DerivedCategory.singleFunctor _ 0).obj (M 0))) b := fun i _ =>
       Functor.map_isZero _ (isZero_tensor_single_of_isZero T K
-        (isZero_constantModuleFunctor_adicQuotientSystem_obj_zero J Λ I))
+        (Stacks.AlgebraicGeometry.RingedSite.isZero_constantModuleFunctor_adicQuotientSystem_obj_zero J Λ I))
     obtain ⟨c, hc⟩ := isUniformlyBoundedAbove_tensor_of_tower T K M b
-      (constantAdicShortComplex J Λ I) (constantAdicShortComplex_shortExact J Λ I)
+      (Stacks.AlgebraicGeometry.RingedSite.constantAdicShortComplex J Λ I) (Stacks.AlgebraicGeometry.RingedSite.constantAdicShortComplex_shortExact J Λ I)
       (fun _ => Iso.refl _) (fun _ => Iso.refl _) h0 h₁
     exact ⟨c + 1, (Stacks.DerivedCategory.isBoundedAboveBy_iff_isLE K _).2 <|
-      (isGE_isLE_of_isDerivedComplete J Λ hJ I K hK).2 c fun n =>
+      (Stacks.AlgebraicGeometry.RingedSite.isGE_isLE_of_isDerivedComplete J Λ hJ I K hK).2 c fun n =>
         (Stacks.DerivedCategory.isBoundedAboveBy_iff_isLE _ c).1 (hc n)⟩
 
 /-- **[Stacks, Tag 099Q] (7).** On a site with enough weakly contractible objects, a derived
@@ -368,21 +368,21 @@ complete object `K` of `D(𝒞, Λ)` is bounded if `K ⊗^𝐋_Λ Λ/I`, as an o
 finite Tor dimension, for any derived tensor product `T₁` on `D(𝒞, Λ/I)` against which Tor
 dimension is measured. -/
 @[stacks 099Q "(7)"]
-theorem isBounded_of_hasFiniteTorDimension_constant [IsNoetherianRing Λ]
-    (hJ : J.HasEnoughWeaklyContractibleObjects) (I : Ideal Λ)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isBounded_of_hasFiniteTorDimension_constant [IsNoetherianRing Λ]
+    (hJ : (Stacks.CategoryTheory.GrothendieckTopology.HasEnoughWeaklyContractibleObjects J)) (I : Ideal Λ)
     (K : DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (constant J Λ).O)))
-    (hK : IsDerivedComplete (constant J Λ) (constantIdealSheaf J Λ I) K)
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.constant J Λ).O)))
+    (hK : Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete (Stacks.AlgebraicGeometry.RingedSite.constant J Λ) (Stacks.AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I) K)
     (T₁ : Stacks.SheafOfModules.DerivedTensorProduct.{u, u, u, u + 1}
-      (Stacks.Sites.adicQuotientRingedSite (constant J Λ) (constantIdealSheaf J Λ I) 1))
+      (Stacks.Sites.adicQuotientRingedSite (Stacks.AlgebraicGeometry.RingedSite.constant J Λ) (Stacks.AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I) 1))
     (h : HasFiniteTorDimension.{u, u, u, u + 1} T₁
       ((Stacks.Cohomology.derivedCoefficientChange
-        (Stacks.Sites.toAdicQuotient (constantIdealSheaf J Λ I) 1)).obj K)) :
+        (Stacks.Sites.toAdicQuotient (Stacks.AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I) 1)).obj K)) :
     ∃ a b : ℤ, K.IsGE a ∧ K.IsLE b := by
-  let T := Stacks.SheafOfModules.canonicalDerivedTensorProduct (constant J Λ)
-  let ℐ := constantIdealSheaf J Λ I
-  let M : ℕ → SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (constant J Λ).O) :=
-    fun n => (constantModuleFunctor J Λ).obj
+  let T := Stacks.SheafOfModules.canonicalDerivedTensorProduct (Stacks.AlgebraicGeometry.RingedSite.constant J Λ)
+  let ℐ := Stacks.AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I
+  let M : ℕ → SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.constant J Λ).O) :=
+    fun n => (Stacks.AlgebraicGeometry.RingedSite.constantModuleFunctor J Λ).obj
       ((Stacks.ConstantSheaf.adicQuotientSystem I).obj (op n))
   obtain ⟨a, b, hab⟩ := h
   have hvan (i : ℤ) (hi : i ∉ Set.Icc a b) (n : ℕ) :
@@ -390,12 +390,12 @@ theorem isBounded_of_hasFiniteTorDimension_constant [IsNoetherianRing Λ]
     induction n with
     | zero =>
       exact Functor.map_isZero _ (isZero_tensor_single_of_isZero T K
-        (isZero_constantModuleFunctor_adicQuotientSystem_obj_zero J Λ I))
+        (Stacks.AlgebraicGeometry.RingedSite.isZero_constantModuleFunctor_adicQuotientSystem_obj_zero J Λ I))
     | succ n ih =>
-      exact isZero_homology_tensor_single_X₂ T K i (constantAdicShortComplex_shortExact J Λ I n)
+      exact isZero_homology_tensor_single_X₂ T K i (Stacks.AlgebraicGeometry.RingedSite.constantAdicShortComplex_shortExact J Λ I n)
         (Stacks.Sites.isZero_homologyTensorSingle_of_hasTorAmplitude_adicQuotientOne ℐ T T₁ K
-          a b i hi hab _ (smul_constantAdicShortComplex_X₁ J Λ I n)) ih
-  have hbd := isGE_isLE_of_isDerivedComplete J Λ hJ I K hK
+          a b i hi hab _ (Stacks.AlgebraicGeometry.RingedSite.smul_constantAdicShortComplex_X₁ J Λ I n)) ih
+  have hbd := Stacks.AlgebraicGeometry.RingedSite.isGE_isLE_of_isDerivedComplete J Λ hJ I K hK
   refine ⟨a, b + 1, hbd.1 a fun n => ?_, hbd.2 b fun n => ?_⟩
   · rw [DerivedCategory.isGE_iff]
     intro i hi

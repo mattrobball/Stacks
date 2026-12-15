@@ -54,7 +54,7 @@ universe u
 
 namespace Stacks.AlgebraicGeometry.ProjectiveDeformation
 
-open PolarizedFamily PolarizedFamily.AdmissibleDeformation
+open PolarizedFamily _root_.Stacks.AlgebraicGeometry.PolarizedFamily PolarizedFamily.AdmissibleDeformation
 
 -- The derived category of `UniformDegreeBound.lean`, whose results the proofs below use.
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -80,10 +80,10 @@ canonical `r'` and `θ'` and their functoriality, is `exists_uniform_degreeBound
 public theorem exists_uniform_degreeBound_of_deformations (P : PolarizedFamily.{u}) :
     ∃ d₀ : ℕ, 0 < d₀ ∧ ∀ D : P.AdmissibleDeformation,
       (∀ d : ℕ, d₀ ≤ d → ∀ p : ℤ, 0 < p →
-          IsZero (((Scheme.Modules.pushforward D.f').rightDerivedPlus p).obj
+          IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward D.f') p)).obj
             (tensorPowModule D.X' D.L' (d : ℤ)))) ∧
         (∀ d : ℕ, d₀ ≤ d →
-          _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+          SheafOfModules.IsFiniteLocallyFree.{u, u, u}
             (R := D.S'.ringCatSheaf) (D.sectionPiece d)) ∧
         (∃ A : SheafGradedAlgebra D.S', D.IsTruncatedSectionAlgebraWithComparison d₀ A ∧
           (∀ U : D.S'.Opens, IsAffineOpen U → RingHom.FinitePresentation (A.strHom U)) ∧
@@ -98,7 +98,7 @@ public theorem exists_uniform_degreeBound_of_deformations (P : PolarizedFamily.{
   obtain ⟨d₀, hd₀, hvan⟩ := exists_uniform_isZero_higherDirectImage P
   refine ⟨d₀, hd₀, fun D => ?_⟩
   have hflf : ∀ d : ℕ, d₀ ≤ d →
-      _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+      SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (R := D.S'.ringCatSheaf) (D.sectionPiece d) := fun d hd =>
     isFiniteLocallyFree_sectionPiece_of_isZero D d (hvan D d hd)
   have hA := D.isTruncatedSectionAlgebraWithComparison_truncatedSectionAlgebra d₀ hd₀
@@ -141,10 +141,10 @@ The registered form, which adds the functoriality of `r'` and `θ'`, is
 public theorem exists_uniform_degreeBound_canonical (P : PolarizedFamily.{u}) :
     ∃ (d₀ : ℕ) (hd₀ : 0 < d₀), (∀ D : P.AdmissibleDeformation,
       (∀ d : ℕ, d₀ ≤ d → ∀ p : ℤ, 0 < p →
-          IsZero (((Scheme.Modules.pushforward D.f').rightDerivedPlus p).obj
+          IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward D.f') p)).obj
             (tensorPowModule D.X' D.L' (d : ℤ)))) ∧
         (∀ d : ℕ, d₀ ≤ d →
-          _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+          SheafOfModules.IsFiniteLocallyFree.{u, u, u}
             (R := D.S'.ringCatSheaf) (D.sectionPiece d)) ∧
         (D.IsTruncatedSectionAlgebraWithComparison d₀ (D.truncatedSectionAlgebra d₀ hd₀) ∧
           (∀ d : ℕ, d₀ ≤ d → IsIso ((D.sectionAlgebraComparison d₀ hd₀).app (d : ℤ))) ∧
@@ -158,7 +158,7 @@ public theorem exists_uniform_degreeBound_canonical (P : PolarizedFamily.{u}) :
           (hsq : IsPullback h' fT D.f' h),
           IsIso ((Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans hsq.w).app
             (tensorPowModule D.X' D.L' (d : ℤ)))) ∧
-      ∀ (D₁ D₂ : P.AdmissibleDeformation) (φ : Hom D₁ D₂) (n : ℤ),
+      ∀ (D₁ D₂ : P.AdmissibleDeformation) (φ : AdmissibleDeformation.Hom D₁ D₂) (n : ℤ),
         IsIso ((algebraPullbackHom φ d₀ hd₀).app n) := by
   obtain ⟨d₀, hd₀, hD⟩ := exists_uniform_degreeBound_of_deformations P
   refine ⟨d₀, hd₀, fun D => ?_, fun D₁ D₂ φ n =>

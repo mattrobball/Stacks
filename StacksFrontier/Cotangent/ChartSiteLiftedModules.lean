@@ -31,14 +31,16 @@ sheaves of `𝒪_X`-modules of the scheme's own universe into that universe: the
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u w
 
 namespace AlgebraicGeometry.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- The sectionwise `ULift` of a presheaf of `𝒪_X`-modules, over the lifted structure sheaf. -/
 def liftStructurePresheafModulesObj
@@ -276,3 +278,4 @@ def sheafificationLiftComplexIso
     (fun i j _ => (sheafificationLiftIso_hom_naturality.{u, w} X (K.d i j)).symm)
 
 end AlgebraicGeometry.PolynomialChart
+end Stacks

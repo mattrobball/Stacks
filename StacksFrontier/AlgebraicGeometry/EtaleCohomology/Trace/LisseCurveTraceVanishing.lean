@@ -38,23 +38,23 @@ covering `G : V ⟶ U`. Then `Tr(π_U^* | RΓ_c(U_k̄, ℱ)) = 0` in `Λ^♮`, g
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 open Stacks.GroupAlgebraDual
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [-instance] AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
+attribute [-instance] Stacks.AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
 
 namespace Stacks.EtaleCohomology
 
 variable {k : Type u} [Field k] [Fintype k] {U : Scheme.{u}} {pU : U ⟶ Spec (.of k)}
-  [IsCurve k pU] [Smooth pU] (J : CompactificationOf (Over.mk pU))
+  [AlgebraicGeometry.IsCurve k pU] [Smooth pU] (J : AlgebraicGeometry.CompactificationOf (Over.mk pU))
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] [Algebra.IsAlgebraic k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] [CharP kbar p] (hcard : Fintype.card k = p ^ q)
   {Λ : Type} [Ring Λ] [Finite Λ] (ℓ m : ℕ) [Fact ℓ.Prime] (hℓ : (ℓ : k) ≠ 0)
   (e : Λ) (hc : ∀ a : Λ, a * e = e * a) (hℓe : ((ℓ ^ m : ℕ) : Λ) * e = 0)
-  {H : Type} [Group H] [Fintype H] (G : EtaleGaloisCovering U H)
+  {H : Type} [Group H] [Fintype H] (G : AlgebraicGeometry.EtaleGaloisCovering U H)
   [ConnectedSpace G.cover.left] [IsFinite (G.cover.hom : G.cover.left ⟶ U)]
   {M : Type (u + 1)} [AddCommGroup M] [Module Λ M] [Module.Finite Λ M] [Module.Projective Λ M]
   (ρ : H →* Module.End Λ M)
@@ -115,7 +115,7 @@ theorem canonicalCompactSupportLefschetzNumber_eq_zero_of_descentSheaf
     (Dual (ℓ ^ n) ρ) Y kbar p q hcard hR hΦ L hL hperf
   have : IsProper (Over.mk J.toBase).hom := inferInstanceAs (IsProper J.toBase)
   have hjU : J.immersion ≫ (Over.mk J.toBase).hom = pU := Over.w J.obj.hom
-  obtain ⟨C⟩ := nonempty_coverCompactification k pU (Over.mk J.toBase).hom J.immersion hjU
+  obtain ⟨C⟩ := AlgebraicGeometry.nonempty_coverCompactification k pU (Over.mk J.toBase).hom J.immersion hjU
     (G.cover.hom : G.cover.left ⟶ U)
   have hzero := map_perfectDerivedTrace_canonicalCompactSupportFrobenius_regularDescent_eq_zero J G
     C kbar p q hcard ℓ n hℓ hn hperf

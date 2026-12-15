@@ -108,7 +108,7 @@ def overPushforwardGlobalSectionsIso {X Y : C} (f : X ⟶ Y) [HasPullbacksAlong 
     overPushforward J f ⋙
         (sheafSections (J.over Y) Ab.{max u v}).obj (op (Over.mk (𝟙 Y))) ≅
       (sheafSections (J.over X) Ab.{max u v}).obj (op (Over.mk (𝟙 X))) :=
-  Functor.isoWhiskerRight ((Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso Ab.{max u v})
+  Functor.isoWhiskerRight ((CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f)) Ab.{max u v}))
       ((sheafSections (J.over Y) Ab.{max u v}).obj (op (Over.mk (𝟙 Y)))) ≪≫
     Stacks.ConstantSheaf.pushforwardSectionsIsoOfTerminal (Over.pullback f) Ab.{max u v}
       (J.over Y) (J.over X)

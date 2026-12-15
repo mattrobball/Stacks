@@ -111,11 +111,13 @@ that, with the apex and both projections untouched.
 * [Stacks Project, Tag 06UF](https://stacks.math.columbia.edu/tag/06UF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -130,7 +132,7 @@ private theorem discreteTopology_of_surjective_isOpenMap {X Y : Type*} [Topologi
   obtain ⟨x, rfl⟩ := hsurj y
   simpa only [Set.image_singleton] using hopen ({x} : Set X) (isOpen_discrete _)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
 
@@ -138,8 +140,8 @@ variable {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
 2-fibre product of the same cospan. -/
 private theorem discreteTopology_points_congr_of_isTwoFibreProduct
     {𝒵 : Stack.AlgebraicStacks.{u, w} B S hS} {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴}
-    (P Q : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
-    (hQ : Bicategory.IsTwoFibreProduct Q)
+    (P Q : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (h : @DiscreteTopology (Stack.points B S hS P.pt.val.val P.pt.val.property)
       (Stack.pointTopology B S hS P.pt.val)) :
     @DiscreteTopology (Stack.points B S hS Q.pt.val.val Q.pt.val.property)
@@ -184,7 +186,7 @@ field-valued point `y` of `𝒴` is
 theorem discreteTopology_points_twoFibreProduct_of_hasLocallyQuasiFiniteFlatSpaceCoverOver
     (f : 𝒳 ⟶ 𝒴) {𝒱 : Stack.AlgebraicStacks.{u, w} B S hS} (g : 𝒱 ⟶ 𝒴)
     (hcover : HasLocallyQuasiFiniteFlatSpaceCoverOver B S hS f g)
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (v : Stack.schemeStack.{u, w} B S hS (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS)) ⟶ 𝒱)
     (y : Stack.schemeStack.{u, w} B S hS (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS)) ⟶ 𝒴)
     (hy : v ≫ g = y) :
@@ -199,33 +201,33 @@ theorem discreteTopology_points_twoFibreProduct_of_hasLocallyQuasiFiniteFlatSpac
   set N := Stack.twoFibreProductSquareAlgebraicStacks B S hS M.snd v with hNdef
   set R := Stack.twoFibreProductSquareAlgebraicStacks B S hS N.fst cov with hRdef
   set Q := Stack.twoFibreProductSquareAlgebraicStacks B S hS v (cov ≫ M.snd) with hQdef
-  have hMfp : Bicategory.IsTwoFibreProduct M :=
+  have hMfp : CategoryTheory.Bicategory.IsTwoFibreProduct M :=
     Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f g
-  have hNfp : Bicategory.IsTwoFibreProduct N :=
+  have hNfp : CategoryTheory.Bicategory.IsTwoFibreProduct N :=
     Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS M.snd v
-  have hRfp : Bicategory.IsTwoFibreProduct R :=
+  have hRfp : CategoryTheory.Bicategory.IsTwoFibreProduct R :=
     Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS N.fst cov
-  have hQfp : Bicategory.IsTwoFibreProduct Q :=
+  have hQfp : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
     Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS v (cov ≫ M.snd)
   -- `𝒰 ×_𝒱 Spec(k)` is locally quasi-finite over `Spec(k)`, hence has discrete space of points
   have hQdisc := discreteTopology_points_of_isLocallyQuasiFinite B S hS k hk
     toBase Q.fst (isLocallyQuasiFinite_baseChange B S hS (cov ≫ M.snd) v Q hQfp hcomp)
   -- pasting identifies it with `𝒰 ×_{𝒳 ×_𝒴 𝒱} ((𝒳 ×_𝒴 𝒱) ×_𝒱 Spec(k))`
   have hRdisc := discreteTopology_points_congr_of_isTwoFibreProduct B S hS Q (N.swap.paste R)
-    hQfp (Bicategory.isTwoFibreProduct_paste (Bicategory.isTwoFibreProduct_swap hNfp) hRfp)
+    hQfp (CategoryTheory.Bicategory.isTwoFibreProduct_paste (CategoryTheory.Bicategory.isTwoFibreProduct_swap hNfp) hRfp)
     hQdisc
   -- that is a base change of the cover, so it is open and surjective on points
   have hNdisc := @discreteTopology_of_surjective_isOpenMap _ _
     (Stack.pointTopology B S hS R.pt.val) (Stack.pointTopology B S hS N.pt.val) hRdisc _
     (Stack.isSurjective_of_isTwoFibreProduct B S hS R.swap
-      (Bicategory.isTwoFibreProduct_swap hRfp) hpS)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hRfp) hpS)
     (isOpenMap_pointsMap B S hS R.fst
       (isFlat_baseChange B S hS cov N.fst R hRfp hpF)
       (isLocallyOfFinitePresentation_baseChange B S hS cov N.fst R hRfp hpL))
   -- and pasting identifies `(𝒳 ×_𝒴 𝒱) ×_𝒱 Spec(k)` with the fibre of `f`
   exact discreteTopology_points_congr_of_isTwoFibreProduct B S hS (M.paste N)
     (Stack.twoFibreProductSquareAlgebraicStacks B S hS f (v ≫ g))
-    (Bicategory.isTwoFibreProduct_paste hMfp hNfp)
+    (CategoryTheory.Bicategory.isTwoFibreProduct_paste hMfp hNfp)
     (Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f (v ≫ g)) hNdisc
 
 /-- **Stacks 06UF, the local finite type conjunct of (4) ⟹ (1).** A locally quasi-finite flat
@@ -263,8 +265,8 @@ shape. -/
 theorem exists_fieldSpectrumStack_hom_of_nonempty_points
     (𝒵 : Stack.AlgebraicStacks.{u, w} B S hS)
     (hne : Nonempty (Stack.points B S hS 𝒵.val.val 𝒵.val.property)) :
-    ∃ (k : Type u) (_ : Field k) (hk : B.Contains (Spec (.of k)))
-      (toBase : Spec (.of k) ⟶ S),
+    ∃ (k : Type u) (_ : Field k) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+      (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S),
       Nonempty (Stack.schemeStack.{u, w} B S hS
         (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS)) ⟶ 𝒵) := by
   classical
@@ -320,8 +322,8 @@ theorem universallyOpen_to_fieldSpectrumStack (F : Stack.FieldSpectrum B S hS)
     (Space.universallyOpenMorphismProperty B S hS) e.hom hrep
     (yoneda.obj V) (yoneda.obj F.base)
     (isAlgebraicSpace_yoneda B S hS V) (isAlgebraicSpace_yoneda B S hS F.base)
-    (PresheafOfCategories.sliceElementsEquivalenceOver V)
-    (PresheafOfCategories.sliceElementsEquivalenceOver F.base)).2
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver F.base)).2
     (Space.universallyOpen_to_field B S hS (isAlgebraicSpace_yoneda B S hS V) F.isSpec _)
 
 /-- **Stacks 06UF, the field-valued-fibre conjunct of (4) ⟹ (1).** A locally quasi-finite flat
@@ -348,7 +350,7 @@ presentation of a *finite* extension, and universal openness over a field spectr
 an arbitrary one. -/
 theorem discreteTopology_points_of_locallyQuasiFiniteCoverOnSomeFlatSpaceBaseChange (f : 𝒳 ⟶ 𝒴)
     (hf : LocallyQuasiFiniteCoverOnSomeFlatSpaceBaseChange B S hS f)
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (y : Stack.schemeStack.{u, w} B S hS (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS)) ⟶ 𝒴) :
     @DiscreteTopology
       (Stack.points B S hS (Stack.twoFibreProductSquareAlgebraicStacks B S hS f y).pt.val.val
@@ -361,7 +363,7 @@ theorem discreteTopology_points_of_locallyQuasiFiniteCoverOnSomeFlatSpaceBaseCha
   let Fk : Stack.FieldSpectrum B S hS := ⟨k, K, Iso.refl _⟩
   -- the chart is surjective, so the fibre `𝒱 ×_𝒴 Spec(k)` has a point
   let L := Stack.twoFibreProductSquareAlgebraicStacks B S hS g y
-  have hLfp : Bicategory.IsTwoFibreProduct L :=
+  have hLfp : CategoryTheory.Bicategory.IsTwoFibreProduct L :=
     Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS g y
   obtain ⟨x⟩ := Stack.nonempty_points_fieldSpectrumStack.{u, w} B S hS Fk
   obtain ⟨q, -⟩ := Stack.isSurjective_of_isTwoFibreProduct B S hS L hLfp hgS x
@@ -381,17 +383,17 @@ theorem discreteTopology_points_of_locallyQuasiFiniteCoverOnSomeFlatSpaceBaseCha
     B S hS f g hcover k' hk' toBase' v (v ≫ g) rfl
   -- reindexing and pasting identify it with `(𝒳 ×_𝒴 Spec k) ×_{Spec k} Spec k'`
   let P := Stack.twoFibreProductSquareAlgebraicStacks B S hS f (v ≫ g)
-  have hPfp : Bicategory.IsTwoFibreProduct P :=
+  have hPfp : CategoryTheory.Bicategory.IsTwoFibreProduct P :=
     Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f (v ≫ g)
   let M := Stack.twoFibreProductSquareAlgebraicStacks B S hS f y
-  have hMfp : Bicategory.IsTwoFibreProduct M :=
+  have hMfp : CategoryTheory.Bicategory.IsTwoFibreProduct M :=
     Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f y
   let Q := Stack.twoFibreProductSquareAlgebraicStacks B S hS M.snd e
-  have hQfp : Bicategory.IsTwoFibreProduct Q :=
+  have hQfp : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
     Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS M.snd e
   have h2 := discreteTopology_points_congr_of_isTwoFibreProduct B S hS (P.reindexSnd δ)
-    (M.paste Q) (Bicategory.isTwoFibreProduct_reindexSnd δ hPfp)
-    (Bicategory.isTwoFibreProduct_paste hMfp hQfp) h1
+    (M.paste Q) (CategoryTheory.Bicategory.isTwoFibreProduct_reindexSnd δ hPfp)
+    (CategoryTheory.Bicategory.isTwoFibreProduct_paste hMfp hQfp) h1
   -- and `Q.fst` is a base change of `e`, hence surjective and open on points
   have herep : Stack.IsRepresentableByAlgebraicSpaces B S hS e.hom.hom :=
     Stack.isRepresentableByAlgebraicSpaces_of_isAlgebraicStack B S hS
@@ -400,7 +402,7 @@ theorem discreteTopology_points_of_locallyQuasiFiniteCoverOnSomeFlatSpaceBaseCha
   exact @discreteTopology_of_surjective_isOpenMap _ _
     (Stack.pointTopology B S hS Q.pt.val) (Stack.pointTopology B S hS M.pt.val) h2 _
     (Stack.isSurjective_of_isTwoFibreProduct B S hS Q.swap
-      (Bicategory.isTwoFibreProduct_swap hQfp)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQfp)
       (Stack.isSurjective_of_fieldSpectrum.{u, w} B S hS Fk' Fk e))
     (Stack.isOpenMap_pointsMap_fst_of_universallyOpen B S hS e herep
       (universallyOpen_to_fieldSpectrumStack.{u, w} B S hS Fk K' e) M.pt M.snd)
@@ -456,3 +458,4 @@ theorem isLocallyQuasiFinite_tfae (f : 𝒳 ⟶ 𝒴) :
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

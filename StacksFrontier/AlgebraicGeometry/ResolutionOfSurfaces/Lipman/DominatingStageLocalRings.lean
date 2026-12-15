@@ -48,26 +48,28 @@ The tags consumed are arguments, stated exactly as they are stated elsewhere (se
 * [Stacks Project, Tag 02JU](https://stacks.math.columbia.edu/tag/02JU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A morphism between two modifications of the same integral scheme, compatible with the
 maps to it, is birational**, when the modifications have the same dimension as the base: the
 only point of the source of a modification above the generic point of the base is its own
 generic point. -/
-theorem isBirational_of_comp_isModification {X Y Z : Scheme.{u}} [IsIntegral Y]
+theorem isBirational_of_comp_isModification {X Y Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y]
     {f : X ⟶ Y} {g : Z ⟶ Y} (h : Z ⟶ X) (hf : IsModification f) (hg : IsModification g)
     (hhg : h ≫ f = g) {d : ℕ} (hX : topologicalKrullDim X = (d : WithBot ℕ∞))
     (hY : topologicalKrullDim Y = (d : WithBot ℕ∞)) : IsBirational h := by
-  have : IsIntegral X := hf.source_isIntegral
-  have : IsProper f := hf.isProper
+  have : AlgebraicGeometry.IsIntegral X := hf.source_isIntegral
+  have : AlgebraicGeometry.IsProper f := hf.isProper
   refine isBirational_of_comp_of_isBirational h f (hhg ▸ hg.isBirational) hf.isBirational ?_
   rw [genericPoints_eq_singleton, genericPoints_eq_singleton]
   ext x
@@ -79,12 +81,12 @@ theorem isBirational_of_comp_isModification {X Y Z : Scheme.{u}} [IsIntegral Y]
 Noetherian base, the local rings do not grow in dimension**, by the dimension formula of
 [Stacks, Tag 02JU]: the extension of function fields is trivial. -/
 @[ega "IV 18.9.7.6" "special case"]
-theorem ringKrullDim_stalk_le_of_isBirational {X Z : Scheme.{u}} [IsIntegral X] [IsIntegral Z]
-    [IsLocallyNoetherian X] (h : Z ⟶ X) [LocallyOfFiniteType h] (hh : IsBirational h) (z : Z) :
+theorem ringKrullDim_stalk_le_of_isBirational {X Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Z]
+    [AlgebraicGeometry.IsLocallyNoetherian X] (h : Z ⟶ X) [AlgebraicGeometry.LocallyOfFiniteType h] (hh : IsBirational h) (z : Z) :
     ringKrullDim (Z.presheaf.stalk z) ≤ ringKrullDim (X.presheaf.stalk (h.base z)) := by
-  have : IsDominant h := hh.isDominant
+  have : AlgebraicGeometry.IsDominant h := hh.isDominant
   have H := ringKrullDim_stalk_add_trdeg_residueField_le h z
-  let : Algebra X.functionField Z.functionField := h.functionFieldMap.hom.toAlgebra
+  let : Algebra X.functionField Z.functionField := (AlgebraicGeometry.Scheme.Hom.functionFieldMap h).hom.toAlgebra
   have hfeq : (Scheme.Hom.functionFieldMap h).hom = functionFieldMap h := by
     simp [Scheme.Hom.functionFieldMap, functionFieldMap, TopCat.Presheaf.stalkCongr_hom]
   have halg : Algebra.IsAlgebraic X.functionField Z.functionField := ⟨fun a => by
@@ -105,8 +107,8 @@ theorem hasResolutionByNormalizedBlowUps_stalk_of_dominates_isResolution
       (hN : IsNagataRing A), ringKrullDim A = 2 → DefinesRationalSingularity A →
       (letI := hN.isNoetherianRing;
         ∃ K : DerivedCategory (ModuleCat.{u} A), Dualizing.IsDualizingComplex K) →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (Spec (.of A))
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (AlgebraicGeometry.Spec (.of A))
           {IsLocalRing.closedPoint A} Y f ∧
         ∀ y : Y, ∃ _ : IsNoetherianRing (Y.presheaf.stalk y),
           Dualizing.IsGorensteinLocalRing (Y.presheaf.stalk y))
@@ -114,8 +116,8 @@ theorem hasResolutionByNormalizedBlowUps_stalk_of_dominates_isResolution
       (hN : IsNagataRing A), ringKrullDim A = 2 → DefinesRationalSingularity A →
       IsNormalRing (AdicCompletion (maximalIdeal A) A) →
       (letI := hN.isNoetherianRing; Dualizing.IsGorensteinLocalRing A) →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (Spec (.of A))
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (AlgebraicGeometry.Spec (.of A))
           {IsLocalRing.closedPoint A} Y f ∧ IsRegular Y)
     (hrationalExt : ∀ (A B : Type u) [CommRing A] [IsLocalRing A] [IsNormalDomain A]
       [CommRing B] [IsLocalRing B] [IsNormalDomain B] [Algebra A B]
@@ -125,22 +127,22 @@ theorem hasResolutionByNormalizedBlowUps_stalk_of_dominates_isResolution
       DefinesRationalSingularity A → DefinesRationalSingularity B)
     (B : Type u) [CommRing B] [IsNoetherianRing B] [IsLocalRing B] [IsNormalDomain B]
     [IsAdicComplete (maximalIdeal B) B] (hdim : ringKrullDim B = 2)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of B)) (hf : IsResolution f)
-    (Z : Scheme.{u}) [IsNormal Z] (g : Z ⟶ Spec (.of B)) (h : Z ⟶ X)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of B)) (hf : IsResolution f)
+    (Z : AlgebraicGeometry.Scheme.{u}) [IsNormal Z] (g : Z ⟶ AlgebraicGeometry.Spec (.of B)) (h : Z ⟶ X)
     (hg : IsModification g) (hhg : h ≫ f = g) (z : Z) (hz : z ∈ singularLocus Z) :
-    HasResolutionByNormalizedBlowUps (Spec (Z.presheaf.stalk z)) := by
+    HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (Z.presheaf.stalk z)) := by
   have hBexc : IsExcellent B := (isExcellent_of_standard_classes_and_finiteType.{u, u}).2.1 B
-  have : IsLocallyNoetherian (Spec (.of B)) := isLocallyNoetherian_Spec.mpr inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of B)) := AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
   have hfmod : IsModification f := hf.isModification
-  have : IsIntegral X := hfmod.source_isIntegral
-  have : IsIntegral Z := hg.source_isIntegral
-  have : IsProper f := hfmod.isProper
-  have : IsProper g := hg.isProper
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian g
-  have : LocallyOfFiniteType (h ≫ f) := hhg ▸ (inferInstance : LocallyOfFiniteType g)
-  have : LocallyOfFiniteType h := locallyOfFiniteType_of_comp h f
-  have hdimB : topologicalKrullDim (Spec (.of B)) = ((2 : ℕ) : WithBot ℕ∞) := by
+  have : AlgebraicGeometry.IsIntegral X := hfmod.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral Z := hg.source_isIntegral
+  have : AlgebraicGeometry.IsProper f := hfmod.isProper
+  have : AlgebraicGeometry.IsProper g := hg.isProper
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian Z := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
+  have : AlgebraicGeometry.LocallyOfFiniteType (h ≫ f) := hhg ▸ (inferInstance : AlgebraicGeometry.LocallyOfFiniteType g)
+  have : AlgebraicGeometry.LocallyOfFiniteType h := AlgebraicGeometry.locallyOfFiniteType_of_comp h f
+  have hdimB : topologicalKrullDim (AlgebraicGeometry.Spec (.of B)) = ((2 : ℕ) : WithBot ℕ∞) := by
     change topologicalKrullDim (PrimeSpectrum B) = _
     rw [PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim, hdim]
     rfl
@@ -149,7 +151,7 @@ theorem hasResolutionByNormalizedBlowUps_stalk_of_dominates_isResolution
   have hdimZ : topologicalKrullDim Z = ((2 : ℕ) : WithBot ℕ∞) :=
     (topologicalKrullDim_eq_of_isModification g hg).trans hdimB
   have hh : IsBirational h := isBirational_of_comp_isModification h hfmod hg hhg hdimX hdimB
-  have : IsDominant h := hh.isDominant
+  have : AlgebraicGeometry.IsDominant h := hh.isDominant
   let O := Z.presheaf.stalk z
   have : IsNormalDomain O := ⟨IsNormal.stalk_isDomain _, IsNormal.stalk_normal _⟩
   have hOdim : ringKrullDim O = 2 := ringKrullDim_stalk_eq_two_of_mem_singularLocus Z hdimZ.le z hz
@@ -172,7 +174,7 @@ theorem hasResolutionByNormalizedBlowUps_stalk_of_dominates_isResolution
   have : IsLocalHom (algebraMap A O) := inferInstanceAs (IsLocalHom (h.stalkMap z).hom)
   exact hasResolutionByNormalizedBlowUps_of_definesRationalSingularity hgorenstein hdoublePoint
     hrationalExt O (isExcellent_stalk_of_locallyOfFiniteType hBexc g z) ⟨L, hOdual⟩ hOdim
-    (hrationalExt A O Z.functionField hAN hAdim hOdim (LocallyOfFiniteType.stalkMap h z)
+    (hrationalExt A O Z.functionField hAN hAdim hOdim (AlgebraicGeometry.LocallyOfFiniteType.stalkMap h z)
       (hregular A hAdim))
 
 /-- **[Stacks, Tag 0BGM], from Tags 0B4Q, 0BG0, 0BBV and 0BGE.** A two-dimensional Noetherian
@@ -190,8 +192,8 @@ theorem hasResolutionByNormalizedBlowUps_of_isResolution_of_lipmanInputs
       (hN : IsNagataRing A), ringKrullDim A = 2 → DefinesRationalSingularity A →
       (letI := hN.isNoetherianRing;
         ∃ K : DerivedCategory (ModuleCat.{u} A), Dualizing.IsDualizingComplex K) →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (Spec (.of A))
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (AlgebraicGeometry.Spec (.of A))
           {IsLocalRing.closedPoint A} Y f ∧
         ∀ y : Y, ∃ _ : IsNoetherianRing (Y.presheaf.stalk y),
           Dualizing.IsGorensteinLocalRing (Y.presheaf.stalk y))
@@ -199,8 +201,8 @@ theorem hasResolutionByNormalizedBlowUps_of_isResolution_of_lipmanInputs
       (hN : IsNagataRing A), ringKrullDim A = 2 → DefinesRationalSingularity A →
       IsNormalRing (AdicCompletion (maximalIdeal A) A) →
       (letI := hN.isNoetherianRing; Dualizing.IsGorensteinLocalRing A) →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (Spec (.of A))
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (AlgebraicGeometry.Spec (.of A))
           {IsLocalRing.closedPoint A} Y f ∧ IsRegular Y)
     (hrationalExt : ∀ (A B : Type u) [CommRing A] [IsLocalRing A] [IsNormalDomain A]
       [CommRing B] [IsLocalRing B] [IsNormalDomain B] [Algebra A B]
@@ -210,8 +212,8 @@ theorem hasResolutionByNormalizedBlowUps_of_isResolution_of_lipmanInputs
       DefinesRationalSingularity A → DefinesRationalSingularity B)
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A]
     (hdim : ringKrullDim A = 2)
-    (hres : ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), IsResolution f) :
-    HasResolutionByNormalizedBlowUps (Spec (.of A)) :=
+    (hres : ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsResolution f) :
+    HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (.of A)) :=
   hasResolutionByNormalizedBlowUps_of_isResolution_of_local A hdim hres
     fun B _ _ _ _ _ hdimB _ f hf Z _ g h hg hhg z hz =>
       hasResolutionByNormalizedBlowUps_stalk_of_dominates_isResolution hregular hgorenstein
@@ -220,3 +222,4 @@ theorem hasResolutionByNormalizedBlowUps_of_isResolution_of_lipmanInputs
 end AlgebraicGeometry
 
 end
+end Stacks

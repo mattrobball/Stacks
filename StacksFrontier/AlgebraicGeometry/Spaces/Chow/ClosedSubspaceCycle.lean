@@ -44,13 +44,15 @@ in `Y` when `Z` has δ-dimension `k`, and `0` otherwise, read at the canonical g
 * [Stacks Project, Tag 0EE6](https://stacks.math.columbia.edu/tag/0EE6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -246,3 +248,4 @@ theorem subspacePointSet_subset_of_closedSubspaceCycle_ne_zero (sX : X ⟶ D.spa
 end AlgebraicGeometry.Space
 
 end
+end Stacks

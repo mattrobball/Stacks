@@ -29,17 +29,19 @@ part (1) assigns to the lift downstairs.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.GrothendieckTopology Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.GrothendieckTopology Opposite
 
 noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (x : GeometricPoint B S hS X.obj)
 
 /-- **The base-change skyscraper comparison of sheaves of sets, on sections.**  Over an
@@ -56,7 +58,7 @@ theorem spacesBaseChangeSkyscraperIso_hom_app_π (M : Type u) (V : SpacesEtale B
         ((spacesBaseChangeFiberIso B S hS f x).inv.app V v) := by
   have := (spacesBaseChange_isMorphismOfSites B S hS f).isContinuous
   have : PreservesLimitsOfShape (Discrete PEmpty.{1}) (spacesBaseChange B S hS f).functor :=
-    Functor.preservesLimitsOfShape_pempty_of_isTerminal _
+    CategoryTheory.Functor.preservesLimitsOfShape_pempty_of_isTerminal _
       (SpacesEtale.isTerminal_idObj B S hS Y)
       (isTerminal_spacesBaseChange_idObj B S hS f)
   have : HasFiniteLimits (SpacesEtale B S hS Y) := hasFiniteLimits_of_hasTerminal_and_pullbacks
@@ -70,8 +72,8 @@ theorem spacesBaseChangeSkyscraperIso_hom_app_π (M : Type u) (V : SpacesEtale B
   have : InitiallySmall.{u}
       ((spacesBaseChange B S hS f).functor ⋙ (spacesEtaleSitePoint x).fiber).Elements :=
     initiallySmall_of_initial_of_initiallySmall
-      (CategoryOfElements.equivalenceOfNatIso efib).inverse
-  exact Point.comapSkyscraperPushforward_hom_app_π (spacesEtaleSitePoint x)
+      (CategoryTheory.CategoryOfElements.equivalenceOfNatIso efib).inverse
+  exact CategoryTheory.GrothendieckTopology.Point.comapSkyscraperPushforward_hom_app_π (spacesEtaleSitePoint x)
     (spacesEtaleSitePoint (geometricPointMap f.hom x)) (spacesBaseChange B S hS f).functor
     (CoverPreserving.of_isContinuous _ _ _) (spacesBaseChangeFiberIso B S hS f x) M V v
 
@@ -124,3 +126,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

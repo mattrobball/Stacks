@@ -47,6 +47,7 @@ the representable `yoneda.obj U`. The fibre `X_y` is the fibre product of `X` wi
 `RΓ(Spec κ(y), Rf_{y,*}𝓕_y)`, a module over `Γ(Spec κ(y), 𝒪) = κ(y)`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -57,12 +58,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Set.Notation
 
 universe u
 
 namespace AlgebraicGeometry.Space.ProperFlatStein
+open scoped _root_.AlgebraicGeometry
 
 -- global `HasDerivedCategory` instances in scope here compete with the standard model in which
 -- the derived functors used here are stated (as in `CohomologyBaseChangeProper`)
@@ -71,7 +73,7 @@ attribute [-instance] AlgebraicGeometry.RingedSpace.hasDerivedCategoryOXMod
   Stacks.DerivedQCoh.hasDerivedCategoryQuasicoherent
 attribute [local instance] HasDerivedCategory.standard
 
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars) in
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars) in
 /-- **Extension of fields does not change the dimension of cohomology.** For a homomorphism
 `ψ : A ⟶ L` of fields and `N ∈ D(A)`, `dim_L Hⁱ(N ⊗^L_A L) = dim_A Hⁱ(N)`. -/
 theorem finrank_homology_totalDerivedExtensionScalars_of_isField {A L : Type u} [CommRing A]
@@ -92,12 +94,12 @@ theorem finrank_homology_totalDerivedExtensionScalars_of_isField {A L : Type u} 
       G.obj ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj N) :=
     (DerivedCategory.homologyFunctor _ i).mapIso
         ((Dualizing.totalDerivedExtensionScalarsIsoExtendScalars ψ).app N) ≪≫
-      (G.mapDerivedCategoryHomologyIso i).app N
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G i)).app N
   exact e.toLinearEquiv.finrank_eq.trans
     (SpecField.finrank_extendScalars (R := CommRingCat.of A) (S := CommRingCat.of L) hA hL
       (CommRingCat.ofHom ψ) _)
 
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars) in
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars) in
 /-- **A further extension of fields does not change the dimension of the cohomology of a
 derived base change.** For `φ : A ⟶ A'` and `ψ : A' ⟶ L` with `A'`, `L` fields,
 `dim_L Hⁱ(M ⊗^L_A L) = dim_{A'} Hⁱ(M ⊗^L_A A')`. -/
@@ -113,15 +115,15 @@ theorem finrank_homology_totalDerivedExtensionScalars_comp {A A' L : Type u} [Co
       M).symm).toLinearEquiv.finrank_eq).trans
     (finrank_homology_totalDerivedExtensionScalars_of_isField hA' hL ψ _ i)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars) in
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars) in
 /-- **The derived sections of a derived pullback between affine objects.** For `t : T ⟶ V` of
 objects of the site with affine underlying schemes and `E ∈ D_QCoh(𝒪_V)`,
 `RΓ(V, E) ⊗^L_{Γ(V)} Γ(T) ≅ RΓ(T, Lt^*E)`. -/
 theorem nonempty_totalDerivedExtensionScalars_derivedSections_iso {T V : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (t : T ⟶ V)
     (E : DerivedCategory (Modules.{u, u} B S hS (yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V)))
     (hE : QcohDerived B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ E) :
@@ -143,7 +145,7 @@ variable {U : BigFppfOver B S hS} {X : AlgebraicSpaces B S hS}
 /-- The cohomology `RΓ(T, R(f_T)_*𝓕_T)` of the base change of `𝓕` to `X ×_Y T`, for an affine
 object `T` over `Y`. -/
 abbrev baseChangeDerivedSections {T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (t : T ⟶ U)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (t : T ⟶ U)
     (F : Modules.{u, u} B S hS X.obj X.property) :
     DerivedCategory (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) :=
   (representedAffineDerivedSections B S hS T).obj
@@ -198,13 +200,13 @@ private theorem isProper_and_isFinitePresentation_and_isFlatOver_pullback
       IsFlatOver B S hS _ (pullback.snd f (representedSpaceMap B S hS g)).hom
         ((modulePullback B S hS (pullback.fst f (representedSpaceMap B S hS g))).obj F) := by
   have hpb := IsPullback.of_hasPullback f (representedSpaceMap B S hS g)
-  have : F.IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite F) :=
     @SheafOfModules.isQuasicoherentOnSite_of_isFinitePresentationOnSite _ _ _ _ F
       (isFinitePresentationOnSite_of_isFinitePresentation' F hFfp)
   have hF'fp := isFinitePresentation_modulePullback
     (pullback.fst f (representedSpaceMap B S hS g)) F hFfp
-  have : ((modulePullback B S hS (pullback.fst f (representedSpaceMap B S hS g))).obj
-      F).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (pullback.fst f (representedSpaceMap B S hS g))).obj
+      F)) :=
     @SheafOfModules.isQuasicoherentOnSite_of_isFinitePresentationOnSite _ _ _ _ _
       (isFinitePresentationOnSite_of_isFinitePresentation' _ hF'fp)
   exact ⟨(isProper_isStableUnderBaseChange B S hS).of_isPullback hpb hf,
@@ -216,7 +218,7 @@ private theorem isProper_and_isFinitePresentation_and_isFlatOver_pullback
 theorem isField_residueFieldSiteObj (U : BigFppfOver B S hS)
     (y : (BigFppfOver.toScheme B S hS).obj U) :
     IsField Γ((BigFppfOver.toScheme B S hS).obj (residueFieldSiteObj B S hS U y), ⊤) :=
-  (Scheme.ΓSpecIso _).commRingCatIsoToRingEquiv.toMulEquiv.isField (Field.toIsField _)
+  (AlgebraicGeometry.Scheme.ΓSpecIso _).commRingCatIsoToRingEquiv.toMulEquiv.isField (Field.toIsField _)
 
 /-- The morphism `Spec κ(y') ⟶ Spec κ(g y')` of the site induced by `g : U' ⟶ U` at a point `y'`
 of `U'`. -/
@@ -224,9 +226,9 @@ def residueFieldSiteMap {U' U : BigFppfOver B S hS} (g : U' ⟶ U)
     (y' : (BigFppfOver.toScheme B S hS).obj U') :
     residueFieldSiteObj B S hS U' y' ⟶
       residueFieldSiteObj B S hS U (((BigFppfOver.toScheme B S hS).map g).base y') :=
-  Over.homMk ⟨Spec.map (((BigFppfOver.toScheme B S hS).map g).residueFieldMap y')⟩ (by
+  Over.homMk ⟨AlgebraicGeometry.Spec.map (((BigFppfOver.toScheme B S hS).map g).residueFieldMap y')⟩ (by
     ext1
-    exact (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField_assoc _ _ _).trans
+    exact (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField_assoc _ _ _).trans
       (congrArg (((BigFppfOver.toScheme B S hS).obj U').fromSpecResidueField y' ≫ ·)
         (congrArg InducedCategory.Hom.hom (Over.w g))))
 
@@ -238,7 +240,7 @@ theorem residueFieldSiteHom_comp {U' U : BigFppfOver B S hS} (g : U' ⟶ U)
       residueFieldSiteMap g y' ≫ residueFieldSiteHom B S hS U _ := by
   ext1
   ext1
-  exact (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField _ _).symm
+  exact (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField _ _).symm
 
 /-- **Stacks 0E0R, part (1): the formation of `β_i` commutes with arbitrary base change.** For
 `f : X ⟶ Y` proper and of finite presentation, `𝓕` of finite presentation and flat over `Y`,
@@ -300,8 +302,8 @@ over `Y`.** For `t₁ = k ≫ t₂` with `Γ(T₁)`, `Γ(T₂)` fields,
 theorem finrank_homology_baseChangeDerivedSections_eq (hf : IsProper B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
     (hFfp : F.IsFinitePresentation) (hF : IsFlatOver B S hS X.property f.hom F)
-    {T₁ T₂ : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T₁)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T₂)] (t₁ : T₁ ⟶ U) (t₂ : T₂ ⟶ U)
+    {T₁ T₂ : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₁)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₂)] (t₁ : T₁ ⟶ U) (t₂ : T₂ ⟶ U)
     (k : T₁ ⟶ T₂) (hk : k ≫ t₂ = t₁)
     (h₁ : IsField Γ((BigFppfOver.toScheme B S hS).obj T₁, ⊤))
     (h₂ : IsField Γ((BigFppfOver.toScheme B S hS).obj T₂, ⊤)) (i : ℤ) :
@@ -336,7 +338,7 @@ theorem finrank_homology_baseChangeDerivedSections_eq (hf : IsProper B S hS f.ho
 
 section Affine
 
-variable [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 /-- **The fibre cohomology over `Spec κ(𝔭)` for affine `Y`.** For `Y` affine and `𝔭` a prime of
 `A = Γ(Y, 𝒪)`, `dim_{κ(𝔭)} Hⁱ(X_{κ(𝔭)}, 𝓕_{κ(𝔭)}) = dim_{κ(𝔭)} Hⁱ(K ⊗^L_A κ(𝔭))` with
@@ -390,20 +392,20 @@ theorem fibreBetti_eq_comp_isoSpec (hf : IsProper B S hS f.hom)
   let k : residueFieldSiteObj B S hS U y ⟶ residueFieldSiteObject B hS
       (specGlobalSectionsPoint B S hS U q.asIdeal)
       (contains_spec_residueField_specGlobalSectionsPoint B S hS U q.asIdeal) :=
-    Over.homMk ⟨Spec.map (Y.isoSpec.hom.residueFieldMap y)⟩ (by
+    Over.homMk ⟨AlgebraicGeometry.Spec.map (Y.isoSpec.hom.residueFieldMap y)⟩ (by
       ext1
-      change Spec.map (Y.isoSpec.hom.residueFieldMap y) ≫
-          ((Spec Γ(Y, ⊤)).fromSpecResidueField q ≫ Y.isoSpec.inv ≫ B.inclusion.map U.hom) =
+      change AlgebraicGeometry.Spec.map (Y.isoSpec.hom.residueFieldMap y) ≫
+          ((AlgebraicGeometry.Spec Γ(Y, ⊤)).fromSpecResidueField q ≫ Y.isoSpec.inv ≫ B.inclusion.map U.hom) =
         Y.fromSpecResidueField y ≫ U.hom.hom
-      rw [Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField_assoc, Iso.hom_inv_id_assoc]
+      rw [AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField_assoc, Iso.hom_inv_id_assoc]
       rfl)
   have hk : k ≫ residueFieldSiteMapOfIsAffine B S hS U q.asIdeal =
       residueFieldSiteHom B S hS U y := by
     ext1
     ext1
-    change Spec.map (Y.isoSpec.hom.residueFieldMap y) ≫
-        ((Spec Γ(Y, ⊤)).fromSpecResidueField q ≫ Y.isoSpec.inv) = Y.fromSpecResidueField y
-    rw [Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField_assoc, Iso.hom_inv_id,
+    change AlgebraicGeometry.Spec.map (Y.isoSpec.hom.residueFieldMap y) ≫
+        ((AlgebraicGeometry.Spec Γ(Y, ⊤)).fromSpecResidueField q ≫ Y.isoSpec.inv) = Y.fromSpecResidueField y
+    rw [AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField_assoc, Iso.hom_inv_id,
       Category.comp_id]
   exact (finrank_homology_baseChangeDerivedSections_eq f hf hfp F hFfp hF _ _ k hk
     (isField_residueFieldSiteObj U y)
@@ -432,12 +434,12 @@ theorem exists_isOpenEmbedding_fibreBetti_comp_eq (hf : IsProper B S hS f.hom)
   let T := siteOpenObject B S hS U W
   let g : T ⟶ U := Over.homMk (B.inclusion.preimage
     (X := B.obj ((Scheme.size_coe_opens_le _ W).trans_lt U.left.property))
-    (Y := U.left) (Scheme.Opens.ι W)) (by rfl)
-  have hg : (BigFppfOver.toScheme B S hS).map g = (Scheme.Opens.ι W) :=
+    (Y := U.left) (AlgebraicGeometry.Scheme.Opens.ι W)) (by rfl)
+  have hg : (BigFppfOver.toScheme B S hS).map g = (AlgebraicGeometry.Scheme.Opens.ι W) :=
     B.inclusion.map_preimage
       (X := B.obj ((Scheme.size_coe_opens_le _ W).trans_lt U.left.property)) (Y := U.left)
-      (Scheme.Opens.ι W)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hW
+      (AlgebraicGeometry.Scheme.Opens.ι W)
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hW
   let gS := representedSpaceMap B S hS g
   let f' := pullback.snd f gS
   let F' := (modulePullback B S hS (pullback.fst f gS)).obj F
@@ -450,13 +452,13 @@ theorem exists_isOpenEmbedding_fibreBetti_comp_eq (hf : IsProper B S hS f.hom)
       (isPerfect_representedAffineDerivedSections_obj B S hS T _
         (isPerfect_derivedModulePushforward_single_and_isIso_baseChange f' hf' hfp' F' hF'fp
           hF').1)
-  let h := Scheme.homeoOfIso ((BigFppfOver.toScheme B S hS).obj T).isoSpec
+  let h := AlgebraicGeometry.Scheme.homeoOfIso ((BigFppfOver.toScheme B S hS).obj T).isoSpec
   have h1 := fibreBetti_baseChange f hf hfp F hFfp hF g i
   have h2 := fibreBetti_eq_comp_isoSpec f' hf' hfp' F' hF'fp hF' i
   refine ⟨Γ((BigFppfOver.toScheme B S hS).obj T, ⊤), M,
     ((BigFppfOver.toScheme B S hS).map g).base ∘ h.symm, ?_, ?_, hM, ?_⟩
   · rw [hg]
-    exact (Scheme.Opens.ι W).isOpenEmbedding.comp h.symm.isOpenEmbedding
+    exact (AlgebraicGeometry.Scheme.Opens.ι W).isOpenEmbedding.comp h.symm.isOpenEmbedding
   · let w : (BigFppfOver.toScheme B S hS).obj T := ⟨x, hxW⟩
     refine ⟨h w, ?_⟩
     change ((BigFppfOver.toScheme B S hS).map g).base (h.symm (h w)) = x
@@ -484,3 +486,5 @@ theorem upperSemicontinuous_fibreBetti (hf : IsProper B S hS f.hom)
   rwa [← heq] at hz
 
 end AlgebraicGeometry.Space.ProperFlatStein
+end
+end Stacks

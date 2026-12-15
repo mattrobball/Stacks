@@ -11,6 +11,7 @@ public import StacksFrontier.Homology.TorAmplitude.Module
 public import StacksFrontier.RingTheory.WeaklyEtale.Defs
 public import StacksFrontier.RingTheory.WeaklyEtale.WeakDimension
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -51,7 +52,7 @@ as in the source.
 * [Olivier, *Anneaux absolument plats universels et épimorphismes à buts réduits*][Olivier-AF]
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open scoped TensorProduct
 
 universe u
@@ -416,3 +417,4 @@ theorem weakDimensionLE_one_tfae
   tfae_finish
 
 end
+end Stacks

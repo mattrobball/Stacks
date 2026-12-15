@@ -49,107 +49,107 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- **The morphism out of a tensor product induced by a bilinear map**, for the localized monoidal
 structure: the comparison with the tensor product sheaf followed by the descent of `β` along
 sheafification. -/
-def bilinearDesc {F D Q : _root_.SheafOfModules.{w} (toRingCat J Osharp)}
+def bilinearDesc {F D Q : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     (β : Stacks.BilinearMap F.val D.val Q.val) :
-    letI : MonoidalCategory (_root_.SheafOfModules.{w} (toRingCat J Osharp)) :=
+    letI : MonoidalCategory (_root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :=
       Stacks.SheafOfModules.monoidalCategory Osharp.obj hO
     F ⊗ D ⟶ Q :=
-  (tensorObjIso Osharp.obj hO F D).hom ≫ tensorSheafDesc (PresheafOfModules.ofBilinear β)
+  (tensorObjIso Osharp.obj hO F D).hom ≫ PresheafOfModules.tensorSheafDesc (PresheafOfModules.ofBilinear β)
 
 /-- **The left unitor, the whiskering by a global section and the descent of a bilinear map**:
 `D ≅ 𝟙 ⊗ D ⟶ F ⊗ D ⟶ Q` is `d ↦ β(s(1), d)` on sections. -/
 theorem leftUnitor_inv_whiskerRight_bilinearDesc_val_app
-    {F D Q : _root_.SheafOfModules.{w} (toRingCat J Osharp)}
+    {F D Q : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     (β : Stacks.BilinearMap F.val D.val Q.val)
-    (s : _root_.SheafOfModules.unit (toRingCat J Osharp) ⟶ F) (V : Cᵒᵖ) (d : D.val.obj V) :
-    letI : MonoidalCategory (_root_.SheafOfModules.{w} (toRingCat J Osharp)) :=
+    (s : _root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp) ⟶ F) (V : Cᵒᵖ) (d : D.val.obj V) :
+    letI : MonoidalCategory (_root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :=
       Stacks.SheafOfModules.monoidalCategory Osharp.obj hO
     ((λ_ D).inv ≫ s ▷ D ≫ bilinearDesc Osharp hO β).val.app V d =
-      β.app V (s.val.app V (1 : (toRingCat J Osharp).obj.obj V)) d := by
-  let : MonoidalCategory (_root_.SheafOfModules.{w} (toRingCat J Osharp)) :=
+      β.app V (s.val.app V (1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj V)) d := by
+  let : MonoidalCategory (_root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :=
     Stacks.SheafOfModules.monoidalCategory Osharp.obj hO
   let T := tensorObjIso Osharp.obj hO
-  let U := _root_.SheafOfModules.unit (toRingCat J Osharp)
+  let U := _root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp)
   -- the strict left unitor, on the sheafification unit of a pure tensor
   have h1 : (@MonoidalCategoryStruct.leftUnitor _ _
       (Stacks.TensorSheafWorld.monoidalCategory Osharp).toMonoidalCategoryStruct D).hom.val.app V
-        ((tensorSheafUnit U D).app V ((1 : (toRingCat J Osharp).obj.obj V) ⊗ₜ d)) = d := by
+        ((PresheafOfModules.tensorSheafUnit U D).app V ((1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj V) ⊗ₜ d)) = d := by
     have h := @Stacks.TensorSheafWorld.leftUnitor_hom_val_app_tensorSheafUnit _ _ _ _ Osharp _ _
       hO D V 1 d
     rwa [one_smul] at h
   -- the strict left unitor is the localized one followed by `T`
   have h2 : (T U D).hom.val.app V ((λ_ D).inv.val.app V d) =
-      (tensorSheafUnit U D).app V ((1 : (toRingCat J Osharp).obj.obj V) ⊗ₜ d) := by
+      (PresheafOfModules.tensorSheafUnit U D).app V ((1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj V) ⊗ₜ d) := by
     have h := Stacks.SheafOfModules.inv_val_app_hom_val_app (@MonoidalCategoryStruct.leftUnitor _ _
       (Stacks.TensorSheafWorld.monoidalCategory Osharp).toMonoidalCategoryStruct D) V
-      ((tensorSheafUnit U D).app V ((1 : (toRingCat J Osharp).obj.obj V) ⊗ₜ d))
+      ((PresheafOfModules.tensorSheafUnit U D).app V ((1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj V) ⊗ₜ d))
     rwa [h1] at h
   have h3 : (λ_ D).inv.val.app V d = (T U D).inv.val.app V
-      ((tensorSheafUnit U D).app V ((1 : (toRingCat J Osharp).obj.obj V) ⊗ₜ d)) :=
+      ((PresheafOfModules.tensorSheafUnit U D).app V ((1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj V) ⊗ₜ d)) :=
     (Stacks.SheafOfModules.inv_val_app_hom_val_app (T U D) V ((λ_ D).inv.val.app V d)).symm.trans
       (congrArg (fun x ↦ (T U D).inv.val.app V x) h2)
-  change (tensorSheafDesc (PresheafOfModules.ofBilinear β)).val.app V
+  change (PresheafOfModules.tensorSheafDesc (PresheafOfModules.ofBilinear β)).val.app V
     ((T F D).hom.val.app V ((s ▷ D).val.app V ((λ_ D).inv.val.app V d))) = _
   rw [h3]
   -- the strict whiskering is the localized one conjugated by `T`
-  change (tensorSheafDesc (PresheafOfModules.ofBilinear β)).val.app V
+  change (PresheafOfModules.tensorSheafDesc (PresheafOfModules.ofBilinear β)).val.app V
     ((@MonoidalCategoryStruct.whiskerRight _ _
         (Stacks.TensorSheafWorld.monoidalCategory Osharp).toMonoidalCategoryStruct
           _ _ s D).val.app V
-        ((tensorSheafUnit U D).app V ((1 : (toRingCat J Osharp).obj.obj V) ⊗ₜ d))) = _
-  exact (congrArg (fun x ↦ (tensorSheafDesc (PresheafOfModules.ofBilinear β)).val.app V x)
+        ((PresheafOfModules.tensorSheafUnit U D).app V ((1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj V) ⊗ₜ d))) = _
+  exact (congrArg (fun x ↦ (PresheafOfModules.tensorSheafDesc (PresheafOfModules.ofBilinear β)).val.app V x)
       (@Stacks.TensorSheafWorld.whiskerRight_val_app_tensorSheafUnit _ _ _ _ Osharp _ _ hO V
-        _ _ s D (1 : (toRingCat J Osharp).obj.obj V) d)).trans
-    ((tensorSheafDesc_unit _ _ _ _).trans (PresheafOfModules.ofBilinear_tmul _ _ _ _))
+        _ _ s D (1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj V) d)).trans
+    ((PresheafOfModules.tensorSheafDesc_unit _ _ _ _).trans (PresheafOfModules.ofBilinear_tmul _ _ _ _))
 
 /-- **The descent of a bilinear map, on a pure tensor**: `bilinearDesc β` sends the image of
 `x ⊗ y` in `F ⊗ D` (through the comparison with the tensor product sheaf) to `β(x, y)`. -/
 theorem bilinearDesc_val_app_tensorSheafUnit
-    {F D Q : _root_.SheafOfModules.{w} (toRingCat J Osharp)}
+    {F D Q : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     (β : Stacks.BilinearMap F.val D.val Q.val) (V : Cᵒᵖ) (x : F.val.obj V) (y : D.val.obj V) :
     (bilinearDesc Osharp hO β).val.app V ((tensorObjIso Osharp.obj hO F D).inv.val.app V
-      ((tensorSheafUnit F D).app V (x ⊗ₜ y))) = β.app V x y := by
-  change (tensorSheafDesc (PresheafOfModules.ofBilinear β)).val.app V
+      ((PresheafOfModules.tensorSheafUnit F D).app V (x ⊗ₜ y))) = β.app V x y := by
+  change (PresheafOfModules.tensorSheafDesc (PresheafOfModules.ofBilinear β)).val.app V
     ((tensorObjIso Osharp.obj hO F D).hom.val.app V ((tensorObjIso Osharp.obj hO F D).inv.val.app V
-      ((tensorSheafUnit F D).app V (x ⊗ₜ y)))) = _
-  exact (congrArg (fun z ↦ (tensorSheafDesc (PresheafOfModules.ofBilinear β)).val.app V z)
+      ((PresheafOfModules.tensorSheafUnit F D).app V (x ⊗ₜ y)))) = _
+  exact (congrArg (fun z ↦ (PresheafOfModules.tensorSheafDesc (PresheafOfModules.ofBilinear β)).val.app V z)
     (Stacks.SheafOfModules.hom_val_app_inv_val_app (tensorObjIso Osharp.obj hO F D) V _)).trans
-    ((tensorSheafDesc_unit _ _ _ _).trans (PresheafOfModules.ofBilinear_tmul _ _ _ _))
+    ((PresheafOfModules.tensorSheafDesc_unit _ _ _ _).trans (PresheafOfModules.ofBilinear_tmul _ _ _ _))
 
 /-- **Right whiskering followed by the descent of a bilinear map, on a pure tensor**:
 `φ ▷ F ≫ bilinearDesc β` sends the image of `m ⊗ y` to `β(φ(m), y)`. -/
 theorem whiskerRight_bilinearDesc_val_app_tensorSheafUnit
-    {M D F Q : _root_.SheafOfModules.{w} (toRingCat J Osharp)} (φ : M ⟶ D)
+    {M D F Q : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)} (φ : M ⟶ D)
     (β : Stacks.BilinearMap D.val F.val Q.val) (V : Cᵒᵖ) (m : M.val.obj V) (y : F.val.obj V) :
-    letI : MonoidalCategory (_root_.SheafOfModules.{w} (toRingCat J Osharp)) :=
+    letI : MonoidalCategory (_root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :=
       Stacks.SheafOfModules.monoidalCategory Osharp.obj hO
     (φ ▷ F ≫ bilinearDesc Osharp hO β).val.app V ((tensorObjIso Osharp.obj hO M F).inv.val.app V
-      ((tensorSheafUnit M F).app V (m ⊗ₜ y))) = β.app V (φ.val.app V m) y := by
-  let : MonoidalCategory (_root_.SheafOfModules.{w} (toRingCat J Osharp)) :=
+      ((PresheafOfModules.tensorSheafUnit M F).app V (m ⊗ₜ y))) = β.app V (φ.val.app V m) y := by
+  let : MonoidalCategory (_root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :=
     Stacks.SheafOfModules.monoidalCategory Osharp.obj hO
-  change (tensorSheafDesc (PresheafOfModules.ofBilinear β)).val.app V
+  change (PresheafOfModules.tensorSheafDesc (PresheafOfModules.ofBilinear β)).val.app V
     ((@MonoidalCategoryStruct.whiskerRight _ _
         (Stacks.TensorSheafWorld.monoidalCategory Osharp).toMonoidalCategoryStruct
           _ _ φ F).val.app V
-        ((tensorSheafUnit M F).app V (m ⊗ₜ y))) = _
-  exact (congrArg (fun z ↦ (tensorSheafDesc (PresheafOfModules.ofBilinear β)).val.app V z)
+        ((PresheafOfModules.tensorSheafUnit M F).app V (m ⊗ₜ y))) = _
+  exact (congrArg (fun z ↦ (PresheafOfModules.tensorSheafDesc (PresheafOfModules.ofBilinear β)).val.app V z)
       (@Stacks.TensorSheafWorld.whiskerRight_val_app_tensorSheafUnit _ _ _ _ Osharp _ _ hO V
         _ _ φ F m y)).trans
-    ((tensorSheafDesc_unit _ _ _ _).trans (PresheafOfModules.ofBilinear_tmul _ _ _ _))
+    ((PresheafOfModules.tensorSheafDesc_unit _ _ _ _).trans (PresheafOfModules.ofBilinear_tmul _ _ _ _))
 
 /-- **Maps out of `F ⊗ D` are determined on pure tensors**, for the localized monoidal structure:
 the comparison with the tensor product sheaf is an isomorphism, and maps out of the tensor
 product sheaf are determined on the sheafification unit of pure tensors. -/
-theorem hom_ext_of_tensorSheafUnit {F D Q : _root_.SheafOfModules.{w} (toRingCat J Osharp)}
+theorem hom_ext_of_tensorSheafUnit {F D Q : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     {ψ₁ ψ₂ : (Stacks.SheafOfModules.monoidalCategory Osharp.obj hO).tensorObj F D ⟶ Q}
     (h : ∀ (V : Cᵒᵖ) (x : F.val.obj V) (y : D.val.obj V),
       ψ₁.val.app V ((tensorObjIso Osharp.obj hO F D).inv.val.app V
-        ((tensorSheafUnit F D).app V (x ⊗ₜ y))) =
+        ((PresheafOfModules.tensorSheafUnit F D).app V (x ⊗ₜ y))) =
       ψ₂.val.app V ((tensorObjIso Osharp.obj hO F D).inv.val.app V
-        ((tensorSheafUnit F D).app V (x ⊗ₜ y)))) :
+        ((PresheafOfModules.tensorSheafUnit F D).app V (x ⊗ₜ y)))) :
     ψ₁ = ψ₂ :=
   (Iso.cancel_iso_inv_left (tensorObjIso Osharp.obj hO F D) ψ₁ ψ₂).1
-    (tensorSheaf_hom_ext fun U x y ↦ h U x y)
+    (PresheafOfModules.tensorSheaf_hom_ext fun U x y ↦ h U x y)
 
 end Stacks.SheafOfModules
 

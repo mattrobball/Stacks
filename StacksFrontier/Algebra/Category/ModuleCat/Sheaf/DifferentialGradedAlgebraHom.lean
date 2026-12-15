@@ -39,11 +39,13 @@ as for `SheafOfModules.DifferentialGradedAlgebra`; a ringed site `X` is the case
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe t a v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -122,3 +124,4 @@ theorem comp_f {A B D : DifferentialGradedAlgebra.{t, a} R} (f : A ⟶ B) (g : B
 end DifferentialGradedAlgebra
 
 end SheafOfModules
+end Stacks

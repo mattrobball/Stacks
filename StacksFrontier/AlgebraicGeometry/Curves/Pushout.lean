@@ -79,13 +79,15 @@ of (a) is needed.
 * [Stacks Project, Tag 09NN](https://stacks.math.columbia.edu/tag/09NN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Order TopologicalSpace
+open _root_.CategoryTheory _root_.Order _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0E35.** The four conditions of the section — `X` separated of finite
 type over the field `k` of dimension `≤ 1`, `i` a closed immersion, `Z` and `Y` finite over
@@ -99,27 +101,27 @@ affine open of `X`.  The latter is [Stacks Project, Tag 09NN]. -/
 @[stacks 0E35 "the verification that the assumptions of More on Morphisms, Proposition 0E25 \
 are satisfied; the conclusions (1)-(7) are `AlgebraicGeometry.exists_pushout_of_curve`"]
 def curvePushoutSituation
-    (k : Type u) [Field k] {X Y Z : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k)) (pZ : Z ⟶ Spec (.of k))
+    (k : Type u) [Field k] {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k)) (pZ : Z ⟶ AlgebraicGeometry.Spec (.of k))
     (i : Z ⟶ X) (j : Z ⟶ Y) (hi : i ≫ pX = pZ) (hj : j ≫ pY = pZ)
-    [IsSeparated pX] [LocallyOfFiniteType pX] (hdim : topologicalKrullDim X ≤ 1)
-    [IsClosedImmersion i] [IsFinite pY] [IsFinite pZ] [Surjective j] :
+    [AlgebraicGeometry.IsSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] (hdim : topologicalKrullDim X ≤ 1)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsFinite pY] [AlgebraicGeometry.IsFinite pZ] [AlgebraicGeometry.Surjective j] :
     PushoutAlongClosedImmersionAndIntegralSituation.{u} :=
-  have hjFinite : IsFinite j := by
-    have : IsFinite (j ≫ pY) := by rw [hj]; infer_instance
-    exact IsFinite.of_comp j pY
-  have hXsep : Scheme.IsSeparated X := Scheme.IsSeparated.of_isSeparated pX
-  have hXnoeth : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian pX
+  have hjFinite : AlgebraicGeometry.IsFinite j := by
+    have : AlgebraicGeometry.IsFinite (j ≫ pY) := by rw [hj]; infer_instance
+    exact AlgebraicGeometry.IsFinite.of_comp j pY
+  have hXsep : AlgebraicGeometry.Scheme.IsSeparated X := Scheme.IsSeparated.of_isSeparated pX
+  have hXnoeth : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian pX
   have hcomp : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite := by
     intro U hU
     have : CompactSpace U := isCompact_iff_compactSpace.mp hU
-    have : IsNoetherian U.toScheme := ⟨⟩
-    exact finite_irreducibleComponents_of_isNoetherian
+    have : AlgebraicGeometry.IsNoetherian U.toScheme := ⟨⟩
+    exact AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian
   have hdimPt : ∀ x : X, Ring.KrullDimLE 1 (X.presheaf.stalk x) := by
     intro x
-    refine krullDimLE_of_coheight_le (n := 1) ?_
+    refine AlgebraicGeometry.krullDimLE_of_coheight_le (n := 1) ?_
     exact_mod_cast (coheight_le_topologicalKrullDim x).trans hdim
-  { S := Spec (.of k)
+  { S := AlgebraicGeometry.Spec (.of k)
     X := X
     Y := Y
     Z := Z
@@ -144,93 +146,94 @@ def curvePushoutSituation
 /-- The base scheme of `curvePushoutSituation` is `Spec k`. -/
 @[simp]
 lemma curvePushoutSituation_S
-    (k : Type u) [Field k] {X Y Z : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k)) (pZ : Z ⟶ Spec (.of k))
+    (k : Type u) [Field k] {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k)) (pZ : Z ⟶ AlgebraicGeometry.Spec (.of k))
     (i : Z ⟶ X) (j : Z ⟶ Y) (hi : i ≫ pX = pZ) (hj : j ≫ pY = pZ)
-    [IsSeparated pX] [LocallyOfFiniteType pX] (hdim : topologicalKrullDim X ≤ 1)
-    [IsClosedImmersion i] [IsFinite pY] [IsFinite pZ] [Surjective j] :
-    (curvePushoutSituation k pX pY pZ i j hi hj hdim).S = Spec (.of k) := rfl
+    [AlgebraicGeometry.IsSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] (hdim : topologicalKrullDim X ≤ 1)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsFinite pY] [AlgebraicGeometry.IsFinite pZ] [AlgebraicGeometry.Surjective j] :
+    (curvePushoutSituation k pX pY pZ i j hi hj hdim).S = AlgebraicGeometry.Spec (.of k) := rfl
 
 /-- The scheme `X` of `curvePushoutSituation` is the given curve `X`. -/
 @[simp]
 lemma curvePushoutSituation_X
-    (k : Type u) [Field k] {X Y Z : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k)) (pZ : Z ⟶ Spec (.of k))
+    (k : Type u) [Field k] {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k)) (pZ : Z ⟶ AlgebraicGeometry.Spec (.of k))
     (i : Z ⟶ X) (j : Z ⟶ Y) (hi : i ≫ pX = pZ) (hj : j ≫ pY = pZ)
-    [IsSeparated pX] [LocallyOfFiniteType pX] (hdim : topologicalKrullDim X ≤ 1)
-    [IsClosedImmersion i] [IsFinite pY] [IsFinite pZ] [Surjective j] :
+    [AlgebraicGeometry.IsSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] (hdim : topologicalKrullDim X ≤ 1)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsFinite pY] [AlgebraicGeometry.IsFinite pZ] [AlgebraicGeometry.Surjective j] :
     (curvePushoutSituation k pX pY pZ i j hi hj hdim).X = X := rfl
 
 /-- The scheme `Y` of `curvePushoutSituation` is the given scheme `Y`. -/
 @[simp]
 lemma curvePushoutSituation_Y
-    (k : Type u) [Field k] {X Y Z : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k)) (pZ : Z ⟶ Spec (.of k))
+    (k : Type u) [Field k] {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k)) (pZ : Z ⟶ AlgebraicGeometry.Spec (.of k))
     (i : Z ⟶ X) (j : Z ⟶ Y) (hi : i ≫ pX = pZ) (hj : j ≫ pY = pZ)
-    [IsSeparated pX] [LocallyOfFiniteType pX] (hdim : topologicalKrullDim X ≤ 1)
-    [IsClosedImmersion i] [IsFinite pY] [IsFinite pZ] [Surjective j] :
+    [AlgebraicGeometry.IsSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] (hdim : topologicalKrullDim X ≤ 1)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsFinite pY] [AlgebraicGeometry.IsFinite pZ] [AlgebraicGeometry.Surjective j] :
     (curvePushoutSituation k pX pY pZ i j hi hj hdim).Y = Y := rfl
 
 /-- The scheme `Z` of `curvePushoutSituation` is the given scheme `Z`. -/
 @[simp]
 lemma curvePushoutSituation_Z
-    (k : Type u) [Field k] {X Y Z : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k)) (pZ : Z ⟶ Spec (.of k))
+    (k : Type u) [Field k] {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k)) (pZ : Z ⟶ AlgebraicGeometry.Spec (.of k))
     (i : Z ⟶ X) (j : Z ⟶ Y) (hi : i ≫ pX = pZ) (hj : j ≫ pY = pZ)
-    [IsSeparated pX] [LocallyOfFiniteType pX] (hdim : topologicalKrullDim X ≤ 1)
-    [IsClosedImmersion i] [IsFinite pY] [IsFinite pZ] [Surjective j] :
+    [AlgebraicGeometry.IsSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] (hdim : topologicalKrullDim X ≤ 1)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsFinite pY] [AlgebraicGeometry.IsFinite pZ] [AlgebraicGeometry.Surjective j] :
     (curvePushoutSituation k pX pY pZ i j hi hj hdim).Z = Z := rfl
 
 /-- The structure morphism `X ⟶ S` of `curvePushoutSituation` is `pX`. -/
 @[simp]
 lemma curvePushoutSituation_pX
-    (k : Type u) [Field k] {X Y Z : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k)) (pZ : Z ⟶ Spec (.of k))
+    (k : Type u) [Field k] {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k)) (pZ : Z ⟶ AlgebraicGeometry.Spec (.of k))
     (i : Z ⟶ X) (j : Z ⟶ Y) (hi : i ≫ pX = pZ) (hj : j ≫ pY = pZ)
-    [IsSeparated pX] [LocallyOfFiniteType pX] (hdim : topologicalKrullDim X ≤ 1)
-    [IsClosedImmersion i] [IsFinite pY] [IsFinite pZ] [Surjective j] :
+    [AlgebraicGeometry.IsSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] (hdim : topologicalKrullDim X ≤ 1)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsFinite pY] [AlgebraicGeometry.IsFinite pZ] [AlgebraicGeometry.Surjective j] :
     (curvePushoutSituation k pX pY pZ i j hi hj hdim).pX = pX := rfl
 
 /-- The structure morphism `Y ⟶ S` of `curvePushoutSituation` is `pY`. -/
 @[simp]
 lemma curvePushoutSituation_pY
-    (k : Type u) [Field k] {X Y Z : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k)) (pZ : Z ⟶ Spec (.of k))
+    (k : Type u) [Field k] {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k)) (pZ : Z ⟶ AlgebraicGeometry.Spec (.of k))
     (i : Z ⟶ X) (j : Z ⟶ Y) (hi : i ≫ pX = pZ) (hj : j ≫ pY = pZ)
-    [IsSeparated pX] [LocallyOfFiniteType pX] (hdim : topologicalKrullDim X ≤ 1)
-    [IsClosedImmersion i] [IsFinite pY] [IsFinite pZ] [Surjective j] :
+    [AlgebraicGeometry.IsSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] (hdim : topologicalKrullDim X ≤ 1)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsFinite pY] [AlgebraicGeometry.IsFinite pZ] [AlgebraicGeometry.Surjective j] :
     (curvePushoutSituation k pX pY pZ i j hi hj hdim).pY = pY := rfl
 
 /-- The structure morphism `Z ⟶ S` of `curvePushoutSituation` is `pZ`. -/
 @[simp]
 lemma curvePushoutSituation_pZ
-    (k : Type u) [Field k] {X Y Z : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k)) (pZ : Z ⟶ Spec (.of k))
+    (k : Type u) [Field k] {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k)) (pZ : Z ⟶ AlgebraicGeometry.Spec (.of k))
     (i : Z ⟶ X) (j : Z ⟶ Y) (hi : i ≫ pX = pZ) (hj : j ≫ pY = pZ)
-    [IsSeparated pX] [LocallyOfFiniteType pX] (hdim : topologicalKrullDim X ≤ 1)
-    [IsClosedImmersion i] [IsFinite pY] [IsFinite pZ] [Surjective j] :
+    [AlgebraicGeometry.IsSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] (hdim : topologicalKrullDim X ≤ 1)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsFinite pY] [AlgebraicGeometry.IsFinite pZ] [AlgebraicGeometry.Surjective j] :
     (curvePushoutSituation k pX pY pZ i j hi hj hdim).pZ = pZ := rfl
 
 /-- The closed immersion `Z ⟶ X` of `curvePushoutSituation` is `i`. -/
 @[simp]
 lemma curvePushoutSituation_i
-    (k : Type u) [Field k] {X Y Z : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k)) (pZ : Z ⟶ Spec (.of k))
+    (k : Type u) [Field k] {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k)) (pZ : Z ⟶ AlgebraicGeometry.Spec (.of k))
     (i : Z ⟶ X) (j : Z ⟶ Y) (hi : i ≫ pX = pZ) (hj : j ≫ pY = pZ)
-    [IsSeparated pX] [LocallyOfFiniteType pX] (hdim : topologicalKrullDim X ≤ 1)
-    [IsClosedImmersion i] [IsFinite pY] [IsFinite pZ] [Surjective j] :
+    [AlgebraicGeometry.IsSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] (hdim : topologicalKrullDim X ≤ 1)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsFinite pY] [AlgebraicGeometry.IsFinite pZ] [AlgebraicGeometry.Surjective j] :
     (curvePushoutSituation k pX pY pZ i j hi hj hdim).i = i := rfl
 
 /-- The integral morphism `Z ⟶ Y` of `curvePushoutSituation` is `j`. -/
 @[simp]
 lemma curvePushoutSituation_j
-    (k : Type u) [Field k] {X Y Z : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k)) (pZ : Z ⟶ Spec (.of k))
+    (k : Type u) [Field k] {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k)) (pZ : Z ⟶ AlgebraicGeometry.Spec (.of k))
     (i : Z ⟶ X) (j : Z ⟶ Y) (hi : i ≫ pX = pZ) (hj : j ≫ pY = pZ)
-    [IsSeparated pX] [LocallyOfFiniteType pX] (hdim : topologicalKrullDim X ≤ 1)
-    [IsClosedImmersion i] [IsFinite pY] [IsFinite pZ] [Surjective j] :
+    [AlgebraicGeometry.IsSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] (hdim : topologicalKrullDim X ≤ 1)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsFinite pY] [AlgebraicGeometry.IsFinite pZ] [AlgebraicGeometry.Surjective j] :
     (curvePushoutSituation k pX pY pZ i j hi hj hdim).j = j := rfl
 
 end AlgebraicGeometry
 
 end
+end Stacks

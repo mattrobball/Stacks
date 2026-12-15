@@ -38,25 +38,27 @@ it is a dense subsite inclusion, and restriction along it is an equivalence of s
 * [Stacks Project, Tag 03ED](https://stacks.math.columbia.edu/tag/03ED)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
 
 /-- The small étale site of the scheme underlying an object `T` of the big fppf site of `S`,
 taken in the big étale site carried by the same category of schemes. -/
 abbrev representedSchemeSmallEtale :=
-  _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+  AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj T) T.left.property
 
 /-- The small étale topology of the scheme underlying `T`. -/
 abbrev representedSchemeTopology : GrothendieckTopology (representedSchemeSmallEtale B S hS T) :=
-  _root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+  AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj T) T.left.property
 
 /-- **The chart functor of a representable algebraic space.** An étale scheme over the scheme
@@ -123,3 +125,4 @@ theorem representedSpacesEtaleSheafEquiv_functor_obj_val_obj
 end AlgebraicGeometry.Space
 
 end
+end Stacks

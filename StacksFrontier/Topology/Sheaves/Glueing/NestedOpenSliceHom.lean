@@ -74,7 +74,7 @@ a second name for the same composite at an arbitrary sheaf of rings would duplic
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 
 universe u
 

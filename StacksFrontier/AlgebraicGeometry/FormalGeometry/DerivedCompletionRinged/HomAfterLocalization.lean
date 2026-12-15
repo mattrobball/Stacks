@@ -52,7 +52,8 @@ linear over the target.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -610,3 +611,4 @@ theorem sheafHomComplex_localizedAction_agree
       (e x)))
 
 end AlgebraicGeometry.RingedSite
+end Stacks

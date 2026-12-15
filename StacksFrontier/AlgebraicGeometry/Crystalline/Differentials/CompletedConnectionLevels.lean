@@ -36,6 +36,7 @@ finitely generated
 * [Stacks Project, Lemma 60.25.3, Tag 07N1](https://stacks.math.columbia.edu/tag/07N1)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -45,9 +46,9 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers
+open _root_.DividedPowers
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u w
 
@@ -268,19 +269,19 @@ variable (p : ℕ) (A : Type u) [CommRing A] (R : Type u) [CommRing R] [Algebra 
 
 /-- The level `N / pⁿ N` of an `R`-module. -/
 abbrev levelModule (n : ℕ) : Type w :=
-  N ⧸ (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R N)
+  N ⧸ (Stacks.DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R N)
 
 /-- The ideal `(p)` is finitely generated. -/
-theorem pAdicIdeal_fg_ring : (pAdicIdeal (A := R) p).FG :=
+theorem pAdicIdeal_fg_ring : (Stacks.DividedPowers.pAdicIdeal (A := R) p).FG :=
   Submodule.fg_span_singleton _
 
 /-- **The level `pⁿ` of `N ⊗̂_R Ω^q_R` is `N_n ⊗_R Ω^q_{R/A,δ}`.** -/
 abbrev formsLevelEquiv (q n : ℕ) :
     ((N ⊗[R] completedDividedPowerForms p A δ q) ⧸
-        (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R
+        (Stacks.DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R
           (N ⊗[R] completedDividedPowerForms p A δ q))) ≃ₗ[R]
       levelModule p R N n ⊗[R] (⋀[R]^q (dividedPowerDifferentials (A := A) δ)) :=
-  levelTensorEquiv (pAdicIdeal (A := R) p) n N
+  levelTensorEquiv (Stacks.DividedPowers.pAdicIdeal (A := R) p) n N
     (dividedPowerDifferentialForms (A := A) δ q) (pAdicIdeal_fg_ring p R)
 
 variable (nabla : CompletedConnection p R
@@ -294,7 +295,7 @@ def levelOneForms (n : ℕ) :
   (LinearMap.lTensor (levelModule p R N n)
       (exteriorPower.oneEquiv R (dividedPowerDifferentials (A := A) δ)).toLinearMap).comp
     ((formsLevelEquiv p A R δ N 1 n).toLinearMap.comp
-      (AdicCompletion.eval (pAdicIdeal (A := R) p) _ n))
+      (AdicCompletion.eval (Stacks.DividedPowers.pAdicIdeal (A := R) p) _ n))
 
 /-- The level of the values of a completed connection, as a formula. -/
 theorem levelOneForms_apply (n : ℕ) (z : CompletedTensor p R
@@ -315,7 +316,7 @@ theorem levelOneForms_differential (n : ℕ) (m : N) (b : R) :
   change LinearMap.lTensor (levelModule p R N n)
       (exteriorPower.oneEquiv R (dividedPowerDifferentials (A := A) δ)).toLinearMap
       (formsLevelEquiv p A R δ N 1 n (Submodule.Quotient.mk (m ⊗ₜ[R]
-        AdicCompletion.of (pAdicIdeal (A := R) p) _
+        AdicCompletion.of (Stacks.DividedPowers.pAdicIdeal (A := R) p) _
           (dividedPowerOneForm A δ b)))) = _
   rw [levelTensorEquiv_mk_tmul_of, LinearMap.lTensor_tmul, LinearEquiv.coe_toLinearMap,
     dividedPowerOneForm_apply, LinearEquiv.apply_symm_apply]
@@ -423,7 +424,7 @@ theorem formsLevelEquiv_wedgeMap (q n : ℕ) (w : ⋀[R]^q (dividedPowerDifferen
           (completedDividedPowerWedgeOnRing p A δ) N q
           (AdicCompletion.of _ _ w) z).val n) =
       TensorProduct.map LinearMap.id ((leftWedge q).flip w) (levelOneForms p A R δ N n z) := by
-  have h := levelTensorEquiv_lTensor (pAdicIdeal (A := R) p) n N
+  have h := levelTensorEquiv_lTensor (Stacks.DividedPowers.pAdicIdeal (A := R) p) n N
     (dividedPowerDifferentialForms (A := A) δ 1) (pAdicIdeal_fg_ring p R)
     (completedDividedPowerWedgeOnRing p A δ q (AdicCompletion.of _ _ w))
     ((dividedPowerWedge δ q) w) (fun xh x hx ↦ by
@@ -433,7 +434,7 @@ theorem formsLevelEquiv_wedgeMap (q n : ℕ) (w : ⋀[R]^q (dividedPowerDifferen
       (completedDividedPowerForms p A δ)
       (completedDividedPowerWedgeOnRing p A δ) N q (AdicCompletion.of _ _ w) z).val n =
       (LinearMap.lTensor N (completedDividedPowerWedgeOnRing p A δ q
-        (AdicCompletion.of _ _ w))).reduceModIdeal (pAdicIdeal (A := R) p ^ n)
+        (AdicCompletion.of _ _ w))).reduceModIdeal (Stacks.DividedPowers.pAdicIdeal (A := R) p ^ n)
         (z.val n) :=
     AdicCompletion.map_val_apply _ _ _
   rw [hv, h]
@@ -455,7 +456,7 @@ theorem formsLevelEquiv_wedgeMap (q n : ℕ) (w : ⋀[R]^q (dividedPowerDifferen
 de Rham complex.** -/
 theorem formsLevelEquiv_levelDifferential (q n : ℕ)
     (x : (N ⊗[R] completedDividedPowerForms p A δ q) ⧸
-      (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R
+      (Stacks.DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R
         (N ⊗[R] completedDividedPowerForms p A δ q))) :
     formsLevelEquiv p A R δ N (q + 1) n
         (CompletedDeRham.levelDifferential p R
@@ -466,7 +467,7 @@ theorem formsLevelEquiv_levelDifferential (q n : ℕ)
       RestrictScalars.addEquiv A R _
         ((levelExtended p A R δ N nabla S n).toLinearMap q
           ((RestrictScalars.addEquiv A R _).symm (formsLevelEquiv p A R δ N q n x))) := by
-  have := levelTensor_addMonoidHom_ext (pAdicIdeal (A := R) p) n N
+  have := levelTensor_addMonoidHom_ext (Stacks.DividedPowers.pAdicIdeal (A := R) p) n N
     (dividedPowerDifferentialForms (A := A) δ q) (pAdicIdeal_fg_ring p R)
     (F := ((formsLevelEquiv p A R δ N (q + 1) n).toLinearMap.toAddMonoidHom.comp
       (CompletedDeRham.levelDifferential p R
@@ -557,7 +558,7 @@ theorem levelConnection_transitionMap {m k : ℕ} (hmk : m ≤ k) (x : levelModu
       transitionMap_mk_eq _ hmk y
     have e2 : (nabla y).val m = AdicCompletion.transitionMap _ _ hmk ((nabla y).val k) :=
       ((nabla y).property hmk).symm
-    have e3 := levelTensorEquiv_transitionMap (pAdicIdeal (A := R) p) N
+    have e3 := levelTensorEquiv_transitionMap (Stacks.DividedPowers.pAdicIdeal (A := R) p) N
       (dividedPowerDifferentialForms (A := A) δ 1) (pAdicIdeal_fg_ring p R) hmk
       ((nabla y).val k)
     refine (congrArg (levelConnection p A R δ N nabla m) e1).trans ?_
@@ -614,3 +615,5 @@ end Horizontal
 end CompletedLevels
 
 end Crystalline
+end
+end Stacks

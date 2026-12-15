@@ -49,7 +49,8 @@ special fibre needs.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Examples.FiniteProjectiveRepresentation
 
@@ -197,3 +198,4 @@ public theorem isDeformationCategory_continuousDeformationCategory {Λ : Type u}
     (continuousSpecialFiber (Λ := Λ) V ρ₀ hρ₀) residueFieldBaseIso
 
 end Deformation.Examples.FiniteProjectiveRepresentation
+end Stacks

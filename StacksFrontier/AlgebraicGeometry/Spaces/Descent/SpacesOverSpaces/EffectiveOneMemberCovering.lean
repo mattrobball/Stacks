@@ -52,15 +52,17 @@ algebraic space — is the hypothesis `hbootstrap`, of type
 * [Stacks Project, Tag 04S6](https://stacks.math.columbia.edu/tag/04S6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.Descent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable {ι : Type v} {X : ι → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -171,3 +173,4 @@ theorem isEffective_fibreDescentData_of_isEtale
 end AlgebraicGeometry.Space.Descent
 
 end
+end Stacks

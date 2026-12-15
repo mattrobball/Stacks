@@ -68,8 +68,8 @@ morphisms in an abstract category.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -207,7 +207,7 @@ attribute [local instance] isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
 
 /-! ### The derived base change map of the cartesian square defining the geometric fibre -/
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) (s : GeometricPoint S)
+variable {X S : Scheme.{u}} (f : X ⟶ S) (s : Stacks.AlgebraicGeometry.GeometricPoint S)
 
 /-- The derived base change map
 
@@ -219,18 +219,18 @@ vocabulary of `Stacks.EtaleCohomology.smallEtaleDerivedPullbackAb`: it is
 `Stacks.EtaleCohomology.etaleAbelianDerivedBaseChange` conjugated by
 `Stacks.EtaleCohomology.smallEtaleDerivedPullbackAbIsoEtaleAbelianDerivedInverseImage`. -/
 @[sga "4 XVII 4.2.12" "special case"]
-public def geometricFibreDerivedBaseChangeAb :
+public def _root_.Stacks.AlgebraicGeometry.geometricFibreDerivedBaseChangeAb :
     smallEtaleDerivedPushforwardAb f ⋙ smallEtaleDerivedPullbackAb s.hom ⟶
-      smallEtaleDerivedPullbackAb (geometricFibreToSource f s) ⋙
-        smallEtaleDerivedPushforwardAb (geometricFibreToPoint f s) :=
+      smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.geometricFibreToSource f s) ⋙
+        smallEtaleDerivedPushforwardAb (Stacks.AlgebraicGeometry.geometricFibreToPoint f s) :=
   Functor.whiskerLeft (smallEtaleDerivedPushforwardAb f)
       (smallEtaleDerivedPullbackAbIsoEtaleAbelianDerivedInverseImage s.hom).hom ≫
-    etaleAbelianDerivedBaseChange.{u, u + 1} f s.hom (geometricFibreToSource f s)
-      (geometricFibreToPoint f s) pullback.condition ≫
+    etaleAbelianDerivedBaseChange.{u, u + 1} f s.hom (Stacks.AlgebraicGeometry.geometricFibreToSource f s)
+      (Stacks.AlgebraicGeometry.geometricFibreToPoint f s) pullback.condition ≫
     Functor.whiskerRight
       (smallEtaleDerivedPullbackAbIsoEtaleAbelianDerivedInverseImage
-        (geometricFibreToSource f s)).inv
-      (smallEtaleDerivedPushforwardAb (geometricFibreToPoint f s))
+        (Stacks.AlgebraicGeometry.geometricFibreToSource f s)).inv
+      (smallEtaleDerivedPushforwardAb (Stacks.AlgebraicGeometry.geometricFibreToPoint f s))
 
 end AlgebraicGeometry
 

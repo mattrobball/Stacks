@@ -70,9 +70,10 @@ hence all finite limits.
 * [Stacks Project, Tag 01G5](https://stacks.math.columbia.edu/tag/01G5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.CategoryTheory.Hypercovering
 
 namespace CategoryTheory.Sites
@@ -249,3 +250,4 @@ end Over
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

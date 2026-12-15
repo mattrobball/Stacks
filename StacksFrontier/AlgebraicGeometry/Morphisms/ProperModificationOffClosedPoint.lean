@@ -54,13 +54,15 @@ isomorphism, and such basic opens cover every open avoiding `𝔪`.
 * [Stacks Project, Tag 02LS](https://stacks.math.columbia.edu/tag/02LS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Topology IsLocalRing
+open CategoryTheory _root_.TopologicalSpace _root_.Topology IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Three successive strict specializations `a ⤳ b ⤳ c ⤳ d` in a `T0` space give a chain of
 four irreducible closed subsets, so the space has Krull dimension at least three. -/
@@ -68,16 +70,16 @@ theorem three_le_topologicalKrullDim_of_specializes {X : Type*} [TopologicalSpac
     {a b c d : X} (hab : a ⤳ b) (hbc : b ⤳ c) (hcd : c ⤳ d) (hab' : a ≠ b) (hbc' : b ≠ c)
     (hcd' : c ≠ d) : (3 : WithBot ℕ∞) ≤ topologicalKrullDim X := by
   have hlt : ∀ {x y : X}, x ⤳ y → x ≠ y →
-      IrreducibleCloseds.closureSingleton y < IrreducibleCloseds.closureSingleton x := by
+      Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y < Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton x := by
     intro x y h hne
     refine lt_of_le_of_ne (specializes_iff_closure_subset.1 h) fun heq ↦ hne ?_
     have hcl : closure ({y} : Set X) = closure {x} := congrArg SetLike.coe heq
     exact (inseparable_iff_closure_eq.2 hcl.symm).eq
   have h := Order.LTSeries.length_le_krullDim
-    ((((RelSeries.singleton _ (IrreducibleCloseds.closureSingleton d)).snoc
-      (IrreducibleCloseds.closureSingleton c) (by simpa using hlt hcd hcd')).snoc
-      (IrreducibleCloseds.closureSingleton b) (by simpa using hlt hbc hbc')).snoc
-      (IrreducibleCloseds.closureSingleton a) (by simpa using hlt hab hab'))
+    ((((RelSeries.singleton _ (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton d)).snoc
+      (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton c) (by simpa using hlt hcd hcd')).snoc
+      (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton b) (by simpa using hlt hbc hbc')).snoc
+      (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton a) (by simpa using hlt hab hab'))
   simpa [topologicalKrullDim] using h
 
 /-- **The point-set heart of the argument.** Let `f : W → S` be a specializing map of `T0`
@@ -113,11 +115,11 @@ theorem eq_of_specializes_of_map_eq_of_topologicalKrullDim_le_two {W S : Type*}
 of `f` are finite. Over a basic open inside `V` the restriction of `f` is finite by
 [Stacks, Tag 02LS], hence affine, and it is an isomorphism on global sections because both sides
 are the localization of `Γ(Y, 𝒪_Y) ≅ Γ(X, 𝒪_X)` at the same element. -/
-theorem isIso_morphismRestrict_of_finite_preimage_singleton {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsAffine Y] [IsProper f] [IsIso f.appTop] (V : Y.Opens)
+theorem isIso_morphismRestrict_of_finite_preimage_singleton {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsProper f] [IsIso f.appTop] (V : Y.Opens)
     (hV : ∀ y ∈ V, (f ⁻¹' {y}).Finite) : IsIso (f ∣_ V) := by
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   have hD : ∀ r : Γ(Y, ⊤), Y.basicOpen r ≤ V → IsIso (f ∣_ Y.basicOpen r) := by
     intro r hr
     have hc : IsCompact (f ⁻¹ᵁ (⊤ : Y.Opens)).carrier := by simpa using isCompact_univ
@@ -125,55 +127,55 @@ theorem isIso_morphismRestrict_of_finite_preimage_singleton {X Y : Scheme.{u}} (
         (⊤ : Y.Opens)).carrier := by simpa using isQuasiSeparated_univ
     have : IsIso (f.app ⊤) := inferInstanceAs (IsIso f.appTop)
     have happ : IsIso (f.app (Y.basicOpen r)) :=
-      Stacks.AlgebraicGeometry.isIso_app_basicOpen f (isAffineOpen_top Y) hc hqs r
-    have : IsAffine (Y.basicOpen r) := (isAffineOpen_top Y).basicOpen r
-    have : IsProper (f ∣_ Y.basicOpen r) := IsZariskiLocalAtTarget.restrict ‹_› _
-    have hfin : IsFinite (f ∣_ Y.basicOpen r) := by
+      Stacks.AlgebraicGeometry.isIso_app_basicOpen f (AlgebraicGeometry.isAffineOpen_top Y) hc hqs r
+    have : AlgebraicGeometry.IsAffine (Y.basicOpen r) := (AlgebraicGeometry.isAffineOpen_top Y).basicOpen r
+    have : AlgebraicGeometry.IsProper (f ∣_ Y.basicOpen r) := AlgebraicGeometry.IsZariskiLocalAtTarget.restrict ‹_› _
+    have hfin : AlgebraicGeometry.IsFinite (f ∣_ Y.basicOpen r) := by
       refine (isFinite_iff_isProper_and_forall_finite_preimage_singleton _).2
         ⟨inferInstance, fun u ↦ ?_⟩
       refine ((hV u.val (hr u.property)).preimage Subtype.val_injective.injOn).subset fun x hx ↦ ?_
       simp only [Set.mem_preimage, Set.mem_singleton_iff] at hx ⊢
-      exact (morphismRestrict_base_coe f _ x).symm.trans (congrArg Subtype.val hx)
-    have : IsAffine (f ⁻¹ᵁ Y.basicOpen r) := isAffine_of_isAffineHom (f ∣_ Y.basicOpen r)
+      exact (AlgebraicGeometry.morphismRestrict_base_coe f _ x).symm.trans (congrArg Subtype.val hx)
+    have : AlgebraicGeometry.IsAffine (f ⁻¹ᵁ Y.basicOpen r) := AlgebraicGeometry.isAffine_of_isAffineHom (f ∣_ Y.basicOpen r)
     have key : ∀ W : Y.Opens, W = Y.basicOpen r → IsIso (f.app W) := by
       rintro _ rfl
       exact happ
     have hΓ : IsIso (f ∣_ Y.basicOpen r).appTop := by
-      rw [morphismRestrict_appTop]
-      exact @IsIso.comp_isIso _ _ _ _ _ _ _ (key _ (Scheme.Opens.ι_image_top _))
-        (X.presheaf.mapIso (eqToIso (image_morphismRestrict_preimage f _ ⊤)).op).isIso_hom
-    refine ((MorphismProperty.isomorphisms Scheme).arrow_mk_iso_iff
-      (arrowIsoSpecΓOfIsAffine (f ∣_ Y.basicOpen r))).2 ?_
-    exact (inferInstance : IsIso (Spec.map (f ∣_ Y.basicOpen r).appTop))
+      rw [AlgebraicGeometry.morphismRestrict_appTop]
+      exact @IsIso.comp_isIso _ _ _ _ _ _ _ (key _ (AlgebraicGeometry.Scheme.Opens.ι_image_top _))
+        (X.presheaf.mapIso (eqToIso (AlgebraicGeometry.image_morphismRestrict_preimage f _ ⊤)).op).isIso_hom
+    refine ((MorphismProperty.isomorphisms AlgebraicGeometry.Scheme).arrow_mk_iso_iff
+      (AlgebraicGeometry.arrowIsoSpecΓOfIsAffine (f ∣_ Y.basicOpen r))).2 ?_
+    exact (inferInstance : IsIso (AlgebraicGeometry.Spec.map (f ∣_ Y.basicOpen r).appTop))
   let I := {r : Γ(Y, ⊤) // Y.basicOpen r ≤ V}
   let U : I → V.toScheme.Opens := fun r ↦ V.ι ⁻¹ᵁ Y.basicOpen r.val
   have hU : iSup U = ⊤ := by
     refine eq_top_iff.2 fun x _ ↦ ?_
-    obtain ⟨r, hr, hxr⟩ := (isAffineOpen_top Y).exists_basicOpen_le (V := V) x trivial
+    obtain ⟨r, hr, hxr⟩ := (AlgebraicGeometry.isAffineOpen_top Y).exists_basicOpen_le (V := V) x trivial
     exact Opens.mem_iSup.2 ⟨⟨r, hr⟩, hxr⟩
-  refine IsZariskiLocalAtTarget.of_iSup_eq_top (P := MorphismProperty.isomorphisms Scheme) U hU
+  refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top (P := MorphismProperty.isomorphisms AlgebraicGeometry.Scheme) U hU
     fun i ↦ ?_
   have hi : V.ι ''ᵁ U i = Y.basicOpen i.val := by
-    rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
+    rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
     exact inf_eq_right.2 i.property
-  refine ((MorphismProperty.isomorphisms Scheme).arrow_mk_iso_iff
-    (morphismRestrictRestrict f V (U i) ≪≫ morphismRestrictEq f hi)).2 ?_
+  refine ((MorphismProperty.isomorphisms AlgebraicGeometry.Scheme).arrow_mk_iso_iff
+    (AlgebraicGeometry.morphismRestrictRestrict f V (U i) ≪≫ AlgebraicGeometry.morphismRestrictEq f hi)).2 ?_
   exact hD i.val i.property
 
-variable {A : Type u} [CommRing A] [IsLocalRing A] {W : Scheme.{u}} (f : W ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] [IsLocalRing A] {W : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- Let `A` be a local ring of Krull dimension at least two and `f : W ⟶ Spec A` a proper
 morphism from an irreducible scheme of Krull dimension at most two which is an isomorphism on
 global sections. Then the fibre of `f` over every point other than the closed point is finite. -/
 theorem finite_preimage_singleton_of_ne_closedPoint (hA : 2 ≤ ringKrullDim A)
-    [IrreducibleSpace W] [IsProper f] [IsIso f.appTop] (hW : topologicalKrullDim W ≤ 2)
-    (q : Spec (.of A)) (hq : q ≠ closedPoint A) : (f ⁻¹' {q}).Finite := by
-  have : CompactSpace W := QuasiCompact.compactSpace_of_compactSpace f
-  have hdom : IsDominant f :=
-    isDominant_of_of_appTop_injective (ConcreteCategory.bijective_of_isIso f.appTop).1
+    [IrreducibleSpace W] [AlgebraicGeometry.IsProper f] [IsIso f.appTop] (hW : topologicalKrullDim W ≤ 2)
+    (q : AlgebraicGeometry.Spec (.of A)) (hq : q ≠ closedPoint A) : (f ⁻¹' {q}).Finite := by
+  have : CompactSpace W := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have hdom : AlgebraicGeometry.IsDominant f :=
+    AlgebraicGeometry.isDominant_of_of_appTop_injective (ConcreteCategory.bijective_of_isIso f.appTop).1
   set η := genericPoint W
   have hη : ∀ w : W, η ⤳ w := fun w ↦ (genericPoint_spec W).specializes (Set.mem_univ w)
-  have hgen : ∀ s : Spec (.of A), f η ⤳ s := by
+  have hgen : ∀ s : AlgebraicGeometry.Spec (.of A), f η ⤳ s := by
     intro s
     rw [specializes_iff_mem_closure]
     have hsub : Set.range f ⊆ closure {f η} := by
@@ -188,11 +190,11 @@ theorem finite_preimage_singleton_of_ne_closedPoint (hA : 2 ≤ ringKrullDim A)
   let i₂ : Fin (l.length + 1) := ⟨2, by omega⟩
   have h01 : l i₀ < l i₁ := l.strictMono (show i₀ < i₁ from Fin.lt_def.2 (by simp [i₀, i₁]))
   have h12 : l i₁ < l i₂ := l.strictMono (show i₁ < i₂ from Fin.lt_def.2 (by simp [i₁, i₂]))
-  let p₁ : Spec (.of A) := l i₁
-  let p₂ : Spec (.of A) := l i₂
+  let p₁ : AlgebraicGeometry.Spec (.of A) := l i₁
+  let p₂ : AlgebraicGeometry.Spec (.of A) := l i₂
   have hηp₁ : f η ≠ p₁ := by
     intro h
-    have h10 : p₁ ⤳ (l i₀ : Spec (.of A)) := h ▸ hgen _
+    have h10 : p₁ ⤳ (l i₀ : AlgebraicGeometry.Spec (.of A)) := h ▸ hgen _
     exact (lt_irrefl _) (h01.trans_le ((PrimeSpectrum.le_iff_specializes _ _).2 h10))
   have h₁₂ : p₁ ⤳ p₂ := (PrimeSpectrum.le_iff_specializes _ _).1 h12.le
   have h₁₂' : p₁ ≠ p₂ := h12.ne
@@ -200,11 +202,11 @@ theorem finite_preimage_singleton_of_ne_closedPoint (hA : 2 ≤ ringKrullDim A)
     eq_of_specializes_of_map_eq_of_topologicalKrullDim_le_two f.isClosedMap.specializingMap hW
       hη hgen (s₀ := (closedPoint A : PrimeSpectrum A)) (fun s ↦ specializes_closedPoint s)
       hηp₁ h₁₂ h₁₂' hq hxy hx hy
-  have : IsLocallyNoetherian (f.fiber q) := isLocallyNoetherian_fiber_of_locallyOfFiniteType f q
-  have : IsNoetherian (f.fiber q) := {}
+  have : AlgebraicGeometry.IsLocallyNoetherian (f.fiber q) := isLocallyNoetherian_fiber_of_locallyOfFiniteType f q
+  have : AlgebraicGeometry.IsNoetherian (f.fiber q) := {}
   have hmap : ∀ a : f.fiber q, f (f.fiberι q a) = q := fun a ↦ by
     have : f.fiberι q a ∈ Set.range (f.fiberι q) := ⟨a, rfl⟩
-    rw [Scheme.Hom.range_fiberι] at this
+    rw [AlgebraicGeometry.Scheme.Hom.range_fiberι] at this
     exact this
   have : T1Space (f.fiber q) := by
     refine t1Space_iff_specializes_imp_eq.2 fun a b hab ↦ ?_
@@ -220,23 +222,24 @@ isomorphism off the closed point.** Let `A` be a local ring of Krull dimension a
 inducing an isomorphism `A ≅ Γ(W, 𝒪_W)`. Then `f` is an isomorphism over every open `U` of
 `Spec A` not containing the closed point. -/
 theorem isIso_morphismRestrict_of_closedPoint_not_mem (hA : 2 ≤ ringKrullDim A)
-    [IrreducibleSpace W] [IsProper f] [IsIso f.appTop] (hW : topologicalKrullDim W ≤ 2)
-    (U : (Spec (.of A)).Opens) (hU : (closedPoint A : Spec (.of A)) ∉ U) : IsIso (f ∣_ U) :=
+    [IrreducibleSpace W] [AlgebraicGeometry.IsProper f] [IsIso f.appTop] (hW : topologicalKrullDim W ≤ 2)
+    (U : (AlgebraicGeometry.Spec (.of A)).Opens) (hU : (closedPoint A : AlgebraicGeometry.Spec (.of A)) ∉ U) : IsIso (f ∣_ U) :=
   isIso_morphismRestrict_of_finite_preimage_singleton f U fun q hq ↦
     finite_preimage_singleton_of_ne_closedPoint f hA hW q fun h ↦ hU (h ▸ hq)
 
 /-- The punctured spectrum `Spec A ∖ {𝔪}` of a local ring, as an open of `Spec A`. -/
-def puncturedSpectrum (A : Type u) [CommRing A] [IsLocalRing A] : (Spec (.of A)).Opens :=
+def puncturedSpectrum (A : Type u) [CommRing A] [IsLocalRing A] : (AlgebraicGeometry.Spec (.of A)).Opens :=
   ⟨{(closedPoint A : PrimeSpectrum A)}ᶜ, (isClosed_singleton_closedPoint A).isOpen_compl⟩
 
 /-- **The main theorem over the punctured spectrum.** Under the hypotheses of
 `AlgebraicGeometry.isIso_morphismRestrict_of_closedPoint_not_mem`, `f` is an isomorphism over
 `Spec A ∖ {𝔪}`. -/
 theorem isIso_morphismRestrict_puncturedSpectrum (hA : 2 ≤ ringKrullDim A)
-    [IrreducibleSpace W] [IsProper f] [IsIso f.appTop] (hW : topologicalKrullDim W ≤ 2) :
+    [IrreducibleSpace W] [AlgebraicGeometry.IsProper f] [IsIso f.appTop] (hW : topologicalKrullDim W ≤ 2) :
     IsIso (f ∣_ puncturedSpectrum A) :=
   isIso_morphismRestrict_of_closedPoint_not_mem f hA hW _ fun h ↦ h rfl
 
 end AlgebraicGeometry
 
 end
+end Stacks

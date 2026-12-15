@@ -44,6 +44,7 @@ one supplied by `TopCat.Presheaf.algebra_section_stalk`.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 variable {A : Type u} [CommRing A] {ι : Type v}
@@ -67,3 +68,4 @@ theorem isLocalizedModule_pi_of_bijOn_minimalPrimes
     IsLocalizedModule (nonZeroDivisors A) (LinearMap.pi f) :=
   isLocalizedModule_pi_of_isLocalization_pi (B := B) _ (fun i ↦ (q i).primeCompl)
     (isLocalization_pi_of_bijOn_minimalPrimes hzd q hmem hinj hsurj B) f
+end Stacks

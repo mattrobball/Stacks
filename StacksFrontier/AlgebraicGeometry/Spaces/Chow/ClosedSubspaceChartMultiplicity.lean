@@ -40,15 +40,17 @@ on the chart). Nothing here needs `Y` integral, or the chart affine, or any Noet
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The multiplicity of a component of the chart base change of a closed subspace is the length
 of the structure sheaf of the subspace at a geometric point.** Let `Y ⊆ X` be a closed subspace of
@@ -122,3 +124,4 @@ theorem closedSubspaceMultiplicity_eq_componentMultiplicity
 end AlgebraicGeometry.Space
 
 end
+end Stacks

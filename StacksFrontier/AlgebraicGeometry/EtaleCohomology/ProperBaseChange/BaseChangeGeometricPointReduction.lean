@@ -37,7 +37,7 @@ namespace Stacks.EtaleCohomology
 /-- If the inverse image of a morphism of abelian étale sheaves along a geometric point is an
 isomorphism, so is its stalk at that point: the stalk at `x` is the stalk of the inverse image at
 the canonical point. -/
-theorem isIso_stalk_of_isIso_etaleAbelianInverseImage_map {X : Scheme.{u}} (x : GeometricPoint X)
+theorem isIso_stalk_of_isIso_etaleAbelianInverseImage_map {X : Scheme.{u}} (x : AlgebraicGeometry.GeometricPoint X)
     {F G : Sheaf (Scheme.smallEtaleTopology X) AddCommGrpCat.{u + 1}} (φ : F ⟶ G)
     (h : IsIso ((etaleAbelianInverseImage.{u, 0} x.hom).map φ)) :
     IsIso ((smallEtaleStalkAb x.hom).map φ) := by
@@ -56,7 +56,7 @@ change, `f : X ⟶ Y` in `P` and `g' ≫ f = f' ≫ g` a cartesian square. If fo
 `φ` over `t` is an isomorphism, then the base change map of the given square is an isomorphism. -/
 theorem isIso_etaleAbelianBaseChange_of_geometricPoints (P : MorphismProperty Scheme.{u})
     [P.IsStableUnderBaseChange]
-    (H : ∀ ⦃A B Z : Scheme.{u}⦄ (φ : A ⟶ B), P φ → ∀ (t : GeometricPoint B) (p : Z ⟶ A)
+    (H : ∀ ⦃A B Z : Scheme.{u}⦄ (φ : A ⟶ B), P φ → ∀ (t : AlgebraicGeometry.GeometricPoint B) (p : Z ⟶ A)
       (q : Z ⟶ t.source) (sq : IsPullback p q φ t.hom),
         IsIso (etaleAbelianBaseChange.{u, 0} φ t.hom p q sq.w))
     {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (hf : P f) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
@@ -72,7 +72,7 @@ theorem isIso_etaleAbelianBaseChange_of_geometricPoints (P : MorphismProperty Sc
   have sqO : IsPullback (k ≫ g') j f (t.hom ≫ g) := sqU.paste_horiz sq
   exact isIso_inverseImage_map_etaleAbelianBaseChange_app_of_paste.{u, 0} g f f' g' t.hom j k
     sq.w sqU.w (t.hom ≫ g) rfl (k ≫ g') rfl sqO.w
-    (H f hf (GeometricPoint.mk t.residueField (t.hom ≫ g)) (k ≫ g') j sqO) (H f' hf' t k j sqU) K
+    (H f hf (AlgebraicGeometry.GeometricPoint.mk t.residueField (t.hom ≫ g)) (k ≫ g') j sqO) (H f' hf' t k j sqU) K
 
 end Stacks.EtaleCohomology
 

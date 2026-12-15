@@ -102,9 +102,10 @@ hence nilpotent, quasi-coherent ideals (Stacks 07V9) and a stage-selection step.
 * [Stacks Project, Tag 0BPW](https://stacks.math.columbia.edu/tag/0BPW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.PresheafOfCategories
 
@@ -146,10 +147,11 @@ def elementsMapEquivalenceOver (e : F ≅ G) :
 end CategoryTheory.PresheafOfCategories
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A closed immersion of algebraic spaces over `S` which is surjective on points is a
 thickening**, in the morphism form `AlgebraicGeometry.Space.IsThickeningHom` of **Stacks 05ZK**,
@@ -175,7 +177,7 @@ theorem isThickeningHom_of_isClosedImmersion_of_surjective_pointsMap
       Subfunctor.toRange_ι i.hom
     have h := MorphismProperty.RespectsIso.precomp
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)))
       (asIso (Subfunctor.toRange i.hom)).inv i.hom hi
     have heq : (asIso (Subfunctor.toRange i.hom)).inv ≫ i.hom
@@ -199,10 +201,11 @@ theorem isThickeningHom_of_isClosedImmersion_of_surjective_pointsMap
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Being a scheme, in the slice form of Stacks 02Y3 and the elements form of Stacks 04SV -/
 
@@ -213,17 +216,17 @@ elements of the presheaf. This is
 sense of **Stacks 02Y3**; it is the translation the representability results of **Stacks 04SV**
 and **Stacks 04SW** are stated in. -/
 theorem exists_equivalenceOver_elements_yoneda_of_isRepresentableCFG
-    (𝒯 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒯 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h : Stacks.RepresentableMorphism.IsRepresentableCFG 𝒯.val.p) :
     ∃ X : BigFppfOver B S hS, Nonempty (StacksRepresentableCFG.EquivalenceOver
-      𝒯.val.p (presheafOfCategories (yoneda.obj X ⋙ typeToCat)).p) := by
+      𝒯.val.p (CategoryTheory.presheafOfCategories (yoneda.obj X ⋙ typeToCat)).p) := by
   obtain ⟨X, E, hE⟩ := h
   obtain ⟨G, hG, ⟨η, -⟩, ⟨ε, -⟩⟩ := hE.exists_inverse
   obtain ⟨k⟩ := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence
     𝒯.isFiberedInGroupoids (StacksRepresentableCFG.over_isFiberedInSetoids X).isFiberedInGroupoids
     E hE.isCartesianFunctor.comm
     (CategoryTheory.Equivalence.mk E G ε.symm η).isEquivalence_functor
-  exact ⟨X, ⟨k.trans (PresheafOfCategories.sliceElementsEquivalenceOver X)⟩⟩
+  exact ⟨X, ⟨k.trans (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver X)⟩⟩
 
 /-- **A category fibred in groupoids represented by a representable presheaf is representable by
 an object of the site**, that is, is a scheme in the sense of **Stacks 02Y3**. The converse of
@@ -233,15 +236,15 @@ representing presheaf is transported to the presheaf of points of its representi
 `CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver` identifies that with the
 slice. -/
 theorem isRepresentableCFG_of_equivalenceOver_elements
-    {𝒯 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒯 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (e : StacksRepresentableCFG.EquivalenceOver
-      𝒯.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒯.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (hF : F.IsRepresentable) : Stacks.RepresentableMorphism.IsRepresentableCFG 𝒯.val.p := by
   obtain ⟨T, ⟨hT⟩⟩ := hF.has_representation
   refine Stacks.RepresentableMorphism.isRepresentableCFG_of_isRepresentable _ ⟨T, ⟨?_⟩⟩
-  exact (e.trans (PresheafOfCategories.elementsMapEquivalenceOver hT.toIso.symm)).trans
-    (PresheafOfCategories.sliceElementsEquivalenceOver T).symm
+  exact (e.trans (CategoryTheory.PresheafOfCategories.elementsMapEquivalenceOver hT.toIso.symm)).trans
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver T).symm
 
 /-! ### The morphism of representing algebraic spaces induced by a thickening -/
 
@@ -264,15 +267,15 @@ theorem prop_representingMap_of_isThickening
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒳.val.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒳'.val.val.p (presheafOfCategories (G ⋙ typeToCat)).p) :
+      𝒳'.val.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) :
     P (ObjectProperty.homMk
         (representingMap B S hS 𝒳.val 𝒳'.val F G eF eG i.hom) :
       (⟨F, hF⟩ : AlgebraicSpaces B S hS) ⟶ (⟨G, hG⟩ : AlgebraicSpaces B S hS)) :=
   (hasRelativeProperty_iff_forall_space_baseChange B S hS P i.hom hi.1.1).mp hP
-    𝒳'.val ⟨G, hG, ⟨eG⟩⟩ (𝟙 𝒳'.val) (Bicategory.TwoCommSq.idCospan i.hom)
-    (Bicategory.isTwoFibreProduct_idCospan i.hom) F G hF hG eF eG
+    𝒳'.val ⟨G, hG, ⟨eG⟩⟩ (𝟙 𝒳'.val) (CategoryTheory.Bicategory.TwoCommSq.idCospan i.hom)
+    (CategoryTheory.Bicategory.isTwoFibreProduct_idCospan i.hom) F G hF hG eF eG
 
 /-- The closed-immersion clause of
 `AlgebraicGeometry.Stack.prop_representingMap_of_isThickening`. -/
@@ -281,9 +284,9 @@ private theorem closedImmersionProperty_representingMap_of_isThickening
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒳.val.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒳'.val.val.p (presheafOfCategories (G ⋙ typeToCat)).p) :
+      𝒳'.val.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) :
     Space.closedImmersionProperty B S hS (ObjectProperty.homMk
         (representingMap B S hS 𝒳.val 𝒳'.val F G eF eG i.hom) :
       (⟨F, hF⟩ : AlgebraicSpaces B S hS) ⟶ (⟨G, hG⟩ : AlgebraicSpaces B S hS)) :=
@@ -304,9 +307,9 @@ theorem isThickeningHom_representingMap_of_isThickening
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒳.val.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒳'.val.val.p (presheafOfCategories (G ⋙ typeToCat)).p) :
+      𝒳'.val.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) :
     Space.IsThickeningHom B S hS
       (ObjectProperty.homMk (representingMap B S hS 𝒳.val 𝒳'.val F G eF eG i.hom) :
         (⟨F, hF⟩ : AlgebraicSpaces B S hS) ⟶ (⟨G, hG⟩ : AlgebraicSpaces B S hS)) := by
@@ -372,7 +375,7 @@ theorem isRepresentableCFG_iff_isThickening (i : 𝒳 ⟶ 𝒳') (hi : IsThicken
       ⟨yoneda.obj U, hU, ⟨eY⟩⟩
     refine isRepresentableCFG_of_equivalenceOver_elements B S hS eX ?_
     have hc := closedImmersionProperty_representingMap_of_isThickening B S hS i hi hF hU eX eY
-    exact Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable
+    exact CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable
       (representingMap B S hS 𝒳.val 𝒳'.val F (yoneda.obj U) eX eY i.hom) hc.rep
 
 end Thickening
@@ -380,3 +383,4 @@ end Thickening
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

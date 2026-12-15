@@ -52,10 +52,10 @@ descended along the localization of the K-flat complexes at the quasi-isomorphis
 * [Stacks Project, Tag 01CU](https://stacks.math.columbia.edu/tag/01CU)
 -/
 
-attribute [local instance] AlgebraicGeometry.RingedSite.additive_smallModelModulesEquivalence
-attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafify_denseRestrict
-attribute [local instance] AlgebraicGeometry.RingedSite.hasWeakSheafify_denseRestrict
-attribute [local instance] AlgebraicGeometry.RingedSite.wEqualsLocallyBijective_denseRestrict
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.additive_smallModelModulesEquivalence
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafify_denseRestrict
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasWeakSheafify_denseRestrict
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.wEqualsLocallyBijective_denseRestrict
 
 @[expose] public noncomputable section
 
@@ -122,7 +122,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 section KFlatComparison
 
-variable (Y : RingedSite.{c, u, u})
+variable (Y : Stacks.AlgebraicGeometry.RingedSite.{c, u, u})
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} Y.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} Y.O).obj M).Additive]
@@ -133,7 +133,7 @@ variable (Y : RingedSite.{c, u, u})
 
 /-- On a K-flat first factor `A` and a fixed complex `L`, the derived tensor product
 `A ⊗^𝐋 L` is the total tensor complex `Tot(A ⊗ L)`, naturally in `A`. -/
-def kFlatComplexQTensorRightIso
+def _root_.Stacks.AlgebraicGeometry.RingedSite.kFlatComplexQTensorRightIso
     (L : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) :
     Stacks.SheafOfModules.kFlatComplexQ Y ⋙
         (Stacks.SheafOfModules.derivedTensorBifunctor Y).flip.obj (DerivedCategory.Q.obj L) ≅
@@ -145,7 +145,7 @@ def kFlatComplexQTensorRightIso
 
 end KFlatComparison
 
-variable (X : RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{c, u, u, u, u} X.O).obj M).Additive]
@@ -154,33 +154,33 @@ variable (X : RingedSite.{c, u, u}) [EssentiallySmall.{u} X.C]
     HomologicalComplex.HasMapBifunctor K₁ K₂ (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
 
-attribute [local instance] continuous_equivSmallModel_symm_functor
-  cocontinuous_equivSmallModel_symm_functor continuous_equivSmallModel_symm_inverse
-  smallModelSheafTensorAdditive smallModelSheafTensorObjAdditive smallModelHasMapBifunctor
-  smallModelRingedSiteSheafTensorAdditive smallModelRingedSiteSheafTensorObjAdditive
-  smallModelRingedSiteHasMapBifunctor
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.continuous_equivSmallModel_symm_functor
+  Stacks.AlgebraicGeometry.RingedSite.cocontinuous_equivSmallModel_symm_functor Stacks.AlgebraicGeometry.RingedSite.continuous_equivSmallModel_symm_inverse
+  Stacks.AlgebraicGeometry.RingedSite.smallModelSheafTensorAdditive Stacks.AlgebraicGeometry.RingedSite.smallModelSheafTensorObjAdditive Stacks.AlgebraicGeometry.RingedSite.smallModelHasMapBifunctor
+  Stacks.AlgebraicGeometry.RingedSite.smallModelRingedSiteSheafTensorAdditive Stacks.AlgebraicGeometry.RingedSite.smallModelRingedSiteSheafTensorObjAdditive
+  Stacks.AlgebraicGeometry.RingedSite.smallModelRingedSiteHasMapBifunctor
 
 /-- The restriction of the derived tensor product with a fixed complex `L`, on K-flat first
 factors: `Φ(A ⊗^𝐋 L) ≅ Φ A ⊗^𝐋 Φ L` for `A` K-flat, naturally in `A`. -/
-def smallModelKFlatTensorRightIso
+def _root_.Stacks.AlgebraicGeometry.RingedSite.smallModelKFlatTensorRightIso
     (L : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
     Stacks.SheafOfModules.kFlatComplexQ X ⋙
         (Stacks.SheafOfModules.derivedTensorBifunctor X).flip.obj (DerivedCategory.Q.obj L) ⋙
-          (smallModelDerivedEquivalence X).functor ≅
-      Stacks.SheafOfModules.kFlatComplexQ X ⋙ (smallModelDerivedEquivalence X).functor ⋙
+          (Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedEquivalence X).functor ≅
+      Stacks.SheafOfModules.kFlatComplexQ X ⋙ (Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedEquivalence X).functor ⋙
         (Stacks.SheafOfModules.derivedTensorBifunctor
           (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X)).flip.obj
-          ((smallModelDerivedEquivalence X).functor.obj (DerivedCategory.Q.obj L)) :=
-  let R := Stacks.SheafOfModules.SiteEquivalenceDerivedTensor.reindexMod (smallTopology X)
+          ((Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedEquivalence X).functor.obj (DerivedCategory.Q.obj L)) :=
+  let R := Stacks.SheafOfModules.SiteEquivalenceDerivedTensor.reindexMod (Stacks.AlgebraicGeometry.RingedSite.smallTopology X)
     (equivSmallModel.{u} X.C).symm X.O
   let Φc := R.functor.mapHomologicalComplex (ComplexShape.up ℤ)
-  let fac : Φc ⋙ DerivedCategory.Q ≅ DerivedCategory.Q ⋙ (smallModelDerivedEquivalence X).functor :=
+  let fac : Φc ⋙ DerivedCategory.Q ≅ DerivedCategory.Q ⋙ (Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedEquivalence X).functor :=
     R.functor.mapDerivedCategoryFactors.symm
   let Lift : (Stacks.SheafOfModules.kFlatComplexes X).FullSubcategory ⥤
       (Stacks.SheafOfModules.kFlatComplexes
         (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X)).FullSubcategory :=
     ObjectProperty.lift _ ((Stacks.SheafOfModules.kFlatComplexes X).ι ⋙ Φc) fun A =>
-      Stacks.SheafOfModules.SiteEquivalenceDerivedTensor.kFlat_reindexMod_map (smallTopology X)
+      Stacks.SheafOfModules.SiteEquivalenceDerivedTensor.kFlat_reindexMod_map (Stacks.AlgebraicGeometry.RingedSite.smallTopology X)
         (equivSmallModel.{u} X.C).symm X.O A.obj A.property
   let e3 : (Stacks.SheafOfModules.kFlatComplexes X).ι ⋙
         (Stacks.SheafOfModules.Tensor.tensorComplex X.O).flip.obj L ⋙ Φc ≅
@@ -189,26 +189,26 @@ def smallModelKFlatTensorRightIso
           (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X).O).flip.obj (Φc.obj L) :=
     NatIso.ofComponents (fun A =>
       Stacks.SheafOfModules.SiteEquivalenceDerivedTensor.reindexModTensorComplexIso
-        (smallTopology X) (equivSmallModel.{u} X.C).symm X.O A.obj L)
+        (Stacks.AlgebraicGeometry.RingedSite.smallTopology X) (equivSmallModel.{u} X.C).symm X.O A.obj L)
       (fun f => by
         open Stacks.SheafOfModules.SiteEquivalenceDerivedTensor in
         have h := reindexModTensorComplexIso_hom_naturality_left
-          (smallTopology X) (equivSmallModel.{u} X.C).symm X.O f.hom L
+          (Stacks.AlgebraicGeometry.RingedSite.smallTopology X) (equivSmallModel.{u} X.C).symm X.O f.hom L
         refine Eq.trans ?_ (h.trans ?_)
         · rfl
         · rfl)
-  Functor.isoWhiskerRight (kFlatComplexQTensorRightIso X L) _ ≪≫
+  Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.RingedSite.kFlatComplexQTensorRightIso X L) _ ≪≫
     Functor.isoWhiskerLeft ((Stacks.SheafOfModules.kFlatComplexes X).ι ⋙
       (Stacks.SheafOfModules.Tensor.tensorComplex X.O).flip.obj L) fac.symm ≪≫
     Functor.isoWhiskerRight e3 DerivedCategory.Q ≪≫
-    (Functor.isoWhiskerLeft Lift (kFlatComplexQTensorRightIso
+    (Functor.isoWhiskerLeft Lift (Stacks.AlgebraicGeometry.RingedSite.kFlatComplexQTensorRightIso
       (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X) (Φc.obj L))).symm ≪≫
     Functor.isoWhiskerRight (Functor.isoWhiskerLeft (Stacks.SheafOfModules.kFlatComplexes X).ι fac)
       ((Stacks.SheafOfModules.derivedTensorBifunctor
         (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X)).flip.obj
           (DerivedCategory.Q.obj (Φc.obj L))) ≪≫
     Functor.isoWhiskerLeft (Stacks.SheafOfModules.kFlatComplexQ X ⋙
-      (smallModelDerivedEquivalence X).functor)
+      (Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedEquivalence X).functor)
       ((Stacks.SheafOfModules.derivedTensorBifunctor
         (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X)).flip.mapIso (fac.app L))
 
@@ -217,95 +217,95 @@ object**, on the derived tensor bifunctor of Stacks 06YU: `Φ(M ⊗^𝐋 Q L) �
 naturally in `M`.  It is descended from the K-flat case
 `AlgebraicGeometry.RingedSite.smallModelKFlatTensorRightIso` along the localization of the K-flat
 complexes at the quasi-isomorphisms. -/
-def smallModelDerivedTensorBifunctorRightIso
+def _root_.Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedTensorBifunctorRightIso
     (L : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
     (Stacks.SheafOfModules.derivedTensorBifunctor X).flip.obj (DerivedCategory.Q.obj L) ⋙
-        (smallModelDerivedEquivalence X).functor ≅
-      (smallModelDerivedEquivalence X).functor ⋙
+        (Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedEquivalence X).functor ≅
+      (Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedEquivalence X).functor ⋙
         (Stacks.SheafOfModules.derivedTensorBifunctor
           (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X)).flip.obj
-          ((smallModelDerivedEquivalence X).functor.obj (DerivedCategory.Q.obj L)) :=
+          ((Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedEquivalence X).functor.obj (DerivedCategory.Q.obj L)) :=
   (Localization.whiskeringLeftFunctor' (Stacks.SheafOfModules.kFlatComplexQ X)
     (Stacks.SheafOfModules.kFlatComplexQuasiIso X) _).preimageIso
-      (smallModelKFlatTensorRightIso X L)
+      (Stacks.AlgebraicGeometry.RingedSite.smallModelKFlatTensorRightIso X L)
 
 /-- **Restriction to the small model commutes with the derived tensor product with a fixed
 object**: `Φ(M ⊗^𝐋 K) ≅ Φ M ⊗^𝐋 Φ K`, naturally in `M`, for the derived tensor products
 `Stacks.SheafOfModules.derivedTensorProductFunctor` of the site and of its small model. -/
-def smallModelDerivedTensorFlipIso
+def _root_.Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedTensorFlipIso
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     (Stacks.SheafOfModules.derivedTensorProductFunctor X).flip.obj K ⋙
-        (smallModelDerivedEquivalence X).functor ≅
-      (smallModelDerivedEquivalence X).functor ⋙
+        (Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedEquivalence X).functor ≅
+      (Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedEquivalence X).functor ⋙
         (Stacks.SheafOfModules.derivedTensorProductFunctor
           (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X)).flip.obj
-          ((smallModelDerivedEquivalence X).functor.obj K) :=
+          ((Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedEquivalence X).functor.obj K) :=
   let e := DerivedCategory.Q.objObjPreimageIso K
   Functor.isoWhiskerRight
       (eqToIso (congrArg (fun T => T.flip.obj K)
         (Stacks.SheafOfModules.canonicalDerivedTensorProduct_tensor X)) ≪≫
         (Stacks.SheafOfModules.derivedTensorBifunctor X).flip.mapIso e.symm) _ ≪≫
-    smallModelDerivedTensorBifunctorRightIso X (DerivedCategory.Q.objPreimage K) ≪≫
+    Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedTensorBifunctorRightIso X (DerivedCategory.Q.objPreimage K) ≪≫
     Functor.isoWhiskerLeft _
       ((Stacks.SheafOfModules.derivedTensorBifunctor
           (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X)).flip.mapIso
-          ((smallModelDerivedEquivalence X).functor.mapIso e) ≪≫
-        eqToIso (congrArg (fun T => T.flip.obj ((smallModelDerivedEquivalence X).functor.obj K))
+          ((Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedEquivalence X).functor.mapIso e) ≪≫
+        eqToIso (congrArg (fun T => T.flip.obj ((Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedEquivalence X).functor.obj K))
           (Stacks.SheafOfModules.canonicalDerivedTensorProduct_tensor
             (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X)).symm))
 
 /-- **The derived internal Hom out of `K` on an essentially small ringed site**:
 `N ↦ Φ⁻¹ R𝓗om(Φ K, Φ N)`, the derived internal Hom of the small model carried back along the
 equivalence `Φ` of derived categories. -/
-def essentiallySmallDerivedSheafHom
+def _root_.Stacks.AlgebraicGeometry.RingedSite.essentiallySmallDerivedSheafHom
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⥤
       DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
-  (smallModelDerivedEquivalence X).functor ⋙
-    (derivedSheafHomBifunctor (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X)).obj
-      (op ((smallModelDerivedEquivalence X).functor.obj K)) ⋙
-    (smallModelDerivedEquivalence X).inverse
+  (Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedEquivalence X).functor ⋙
+    (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X)).obj
+      (op ((Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedEquivalence X).functor.obj K)) ⋙
+    (Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedEquivalence X).inverse
 
 /-- **Stacks 08J8 on an essentially small ringed site**: `- ⊗^𝐋 K` is left adjoint to
 `N ↦ Φ⁻¹ R𝓗om(Φ K, Φ N)`, that is,
 `Hom(M ⊗^𝐋 K, N) = Hom(M, Φ⁻¹ R𝓗om(Φ K, Φ N))` naturally in `M` and `N`. -/
 @[sga "5 IIIB 5.2" "special case"]
-def essentiallySmallDerivedTensorSheafHomAdjunction
+def _root_.Stacks.AlgebraicGeometry.RingedSite.essentiallySmallDerivedTensorSheafHomAdjunction
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     (Stacks.SheafOfModules.derivedTensorProductFunctor X).flip.obj K ⊣
-      essentiallySmallDerivedSheafHom X K :=
-  (((smallModelDerivedEquivalence X).toAdjunction.comp
-    (derivedTensorSheafHomAdjunction (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X)
-      ((smallModelDerivedEquivalence X).functor.obj K))).comp
-        (smallModelDerivedEquivalence X).symm.toAdjunction).ofNatIsoLeft
+      Stacks.AlgebraicGeometry.RingedSite.essentiallySmallDerivedSheafHom X K :=
+  (((Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedEquivalence X).toAdjunction.comp
+    (Stacks.AlgebraicGeometry.RingedSite.derivedTensorSheafHomAdjunction (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X)
+      ((Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedEquivalence X).functor.obj K))).comp
+        (Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedEquivalence X).symm.toAdjunction).ofNatIsoLeft
     ((Functor.rightUnitor _).symm ≪≫
-      Functor.isoWhiskerLeft _ (smallModelDerivedEquivalence X).unitIso ≪≫
+      Functor.isoWhiskerLeft _ (Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedEquivalence X).unitIso ≪≫
       (Functor.associator _ _ _).symm ≪≫
-      Functor.isoWhiskerRight (smallModelDerivedTensorFlipIso X K) _ ≪≫
+      Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedTensorFlipIso X K) _ ≪≫
       Functor.associator _ _ _).symm
 
 /-- Restriction to the small model carries the structure sheaf `𝒪` in degree zero to the
 structure sheaf of the small model in degree zero. -/
-def smallModelDerivedEquivalenceStructureSheafIso :
-    (smallModelDerivedEquivalence X).functor.obj (derivedStructureSheaf X) ≅
-      derivedStructureSheaf (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X) :=
-  (smallModelModulesEquivalence X).functor.mapDerivedCategoryFactors.app _ ≪≫
+def _root_.Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedEquivalenceStructureSheafIso :
+    (Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedEquivalence X).functor.obj (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf X) ≅
+      Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X) :=
+  (Stacks.AlgebraicGeometry.RingedSite.smallModelModulesEquivalence X).functor.mapDerivedCategoryFactors.app _ ≪≫
     DerivedCategory.Q.mapIso
-      ((HomologicalComplex.singleMapHomologicalComplex (smallModelModulesEquivalence X).functor
+      ((HomologicalComplex.singleMapHomologicalComplex (Stacks.AlgebraicGeometry.RingedSite.smallModelModulesEquivalence X).functor
         (ComplexShape.up ℤ) 0).app
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
 
 /-- **The derived dual on an essentially small ringed site is the value at `𝒪` of the right
 adjoint of `- ⊗^𝐋 K`**: `essentiallySmallDerivedDual K ≅ Φ⁻¹ R𝓗om(Φ K, Φ 𝒪)`, the right adjoint
 being `AlgebraicGeometry.RingedSite.essentiallySmallDerivedSheafHom`. -/
-def essentiallySmallDerivedDualIso
+def _root_.Stacks.AlgebraicGeometry.RingedSite.essentiallySmallDerivedDualIso
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    essentiallySmallDerivedDual X K ≅
-      (essentiallySmallDerivedSheafHom X K).obj (derivedStructureSheaf X) :=
-  (smallModelDerivedEquivalence X).inverse.mapIso
-    (((derivedSheafHomBifunctor (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X)).obj
-      (op ((smallModelDerivedEquivalence X).functor.obj K))).mapIso
-        (smallModelDerivedEquivalenceStructureSheafIso X).symm)
+    Stacks.AlgebraicGeometry.RingedSite.essentiallySmallDerivedDual X K ≅
+      (Stacks.AlgebraicGeometry.RingedSite.essentiallySmallDerivedSheafHom X K).obj (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf X) :=
+  (Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedEquivalence X).inverse.mapIso
+    (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite X)).obj
+      (op ((Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedEquivalence X).functor.obj K))).mapIso
+        (Stacks.AlgebraicGeometry.RingedSite.smallModelDerivedEquivalenceStructureSheafIso X).symm)
 
 end AlgebraicGeometry.RingedSite
 

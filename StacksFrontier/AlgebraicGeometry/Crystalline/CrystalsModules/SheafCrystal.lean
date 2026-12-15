@@ -97,9 +97,10 @@ preserved on the nose.
 * [Stacks Project, Tag 07IQ](https://stacks.math.columbia.edu/tag/07IQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
@@ -307,3 +308,4 @@ theorem isSheafCrystal_of_isCrystal {S : GlobalCrystallineSituation.{u}}
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

@@ -42,9 +42,10 @@ metavariables, and `CategoryTheory.Functor.IsContinuous` is a proposition, so an
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u u₀ v₀
 
@@ -68,17 +69,18 @@ local macro "indWRi" : tactic =>
   `(tactic| apply (config := { newGoals := .nonDependentOnly }) Induced.isoWhiskerRightInv)
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules Stacks.SectionsComponents
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Two further leaves -/
 
 /-- **The transport of a pushforward of modules on schemes along an equality of morphisms is
 restriction along the induced equality of opens.** -/
-public theorem induced_eqToIso_pushforward_hom {X Y : Scheme.{u}} (N : X.Modules) {k₁ k₂ : X ⟶ Y}
-    (h : k₁ = k₂) (p : Scheme.Modules.pushforward k₁ = Scheme.Modules.pushforward k₂)
+public theorem induced_eqToIso_pushforward_hom {X Y : AlgebraicGeometry.Scheme.{u}} (N : X.Modules) {k₁ k₂ : X ⟶ Y}
+    (h : k₁ = k₂) (p : AlgebraicGeometry.Scheme.Modules.pushforward k₁ = AlgebraicGeometry.Scheme.Modules.pushforward k₂)
     (Z : Y.Opens) :
     Induced N ((eqToIso p).hom.app N) (op Z)
       ((TopologicalSpace.Opens.map k₁.base).obj Z)
@@ -89,8 +91,8 @@ public theorem induced_eqToIso_pushforward_hom {X Y : Scheme.{u}} (N : X.Modules
 
 /-- **The inverse transport of a pushforward of modules on schemes along an equality of
 morphisms.** -/
-public theorem induced_eqToIso_pushforward_inv {X Y : Scheme.{u}} (N : X.Modules) {k₁ k₂ : X ⟶ Y}
-    (h : k₁ = k₂) (p : Scheme.Modules.pushforward k₁ = Scheme.Modules.pushforward k₂)
+public theorem induced_eqToIso_pushforward_inv {X Y : AlgebraicGeometry.Scheme.{u}} (N : X.Modules) {k₁ k₂ : X ⟶ Y}
+    (h : k₁ = k₂) (p : AlgebraicGeometry.Scheme.Modules.pushforward k₁ = AlgebraicGeometry.Scheme.Modules.pushforward k₂)
     (Z : Y.Opens) :
     Induced N ((eqToIso p).inv.app N) (op Z)
       ((TopologicalSpace.Opens.map k₂.base).obj Z)
@@ -222,7 +224,7 @@ public theorem induced_objRestrictSectionsIso_inv (T : BigFppfOver B S hS)
 objects of a site agree on sections**, when there is at most one such arrow.  This is
 `Stacks.SectionsComponents.Induced.eq` read through `AlgebraicGeometry.Scheme.Modules.Hom.app`. -/
 public theorem induced_eq_app {C₀ : Type u₀} [Category.{v₀} C₀] {J₀ : GrothendieckTopology C₀}
-    {R₀ : Sheaf J₀ RingCat.{u}} (N : SheafOfModules.{u} R₀) {X : Scheme.{u}}
+    {R₀ : Sheaf J₀ RingCat.{u}} (N : SheafOfModules.{u} R₀) {X : AlgebraicGeometry.Scheme.{u}}
     {M₁ M₂ : X.Modules} {f h : M₁ ⟶ M₂} {Z : X.Opens} {A A' : C₀} [Subsingleton (A' ⟶ A)]
     (hf : Induced N f (op Z) A A') (hh : Induced N h (op Z) A A') :
     ∀ y, f.app Z y = h.app Z y :=
@@ -233,7 +235,7 @@ every sheaf of modules and every open, restriction along an arrow of a site with
 hom-set.**  This is the form in which the cocycle is discharged: it performs the two
 extensionality steps once and for all, in a context where they are cheap. -/
 public theorem iso_eq_of_induced {C₀ : Type u₀} [Category.{v₀} C₀] {J₀ : GrothendieckTopology C₀}
-    {R₀ : Sheaf J₀ RingCat.{u}} {X : Scheme.{u}}
+    {R₀ : Sheaf J₀ RingCat.{u}} {X : AlgebraicGeometry.Scheme.{u}}
     {F G : SheafOfModules.{u} R₀ ⥤ X.Modules} (α β : F ≅ G)
     (A A' : SheafOfModules.{u} R₀ → X.Opens → C₀)
     (hsub : ∀ N Z, Subsingleton (A' N Z ⟶ A N Z))
@@ -259,9 +261,9 @@ public theorem induced_sectionsCocycle_lhs (g : T' ⟶ T)
       ((Functor.isoWhiskerLeft
           (restrictModule B (objScheme B S hS T') (contains_objScheme B S hS T'))
           (eqToIso (congrArg
-                (fun k : objScheme B S hS T' ⟶ S => Scheme.Modules.pushforward k)
+                (fun k : objScheme B S hS T' ⟶ S => AlgebraicGeometry.Scheme.Modules.pushforward k)
                 (objHom_comp B S hS g)).symm ≪≫
-              (Scheme.Modules.pushforwardComp
+              (AlgebraicGeometry.Scheme.Modules.pushforwardComp
                 (objHom B (objScheme B S hS T) (contains_objScheme B S hS T) (Over.mk g.left))
                 (objHom B S hS T)).symm).symm ≪≫
         (objRestrictSectionsIso B S hS T').symm).hom.app M) (op Z)
@@ -290,13 +292,13 @@ public theorem induced_sectionsCocycle_rhs (g : T' ⟶ T)
     Induced M
       (((Functor.associator
               (restrictModule B (objScheme B S hS T') (contains_objScheme B S hS T'))
-              (Scheme.Modules.pushforward
+              (AlgebraicGeometry.Scheme.Modules.pushforward
                 (objHom B (objScheme B S hS T) (contains_objScheme B S hS T) (Over.mk g.left)))
-              (Scheme.Modules.pushforward (objHom B S hS T))).symm ≪≫
+              (AlgebraicGeometry.Scheme.Modules.pushforward (objHom B S hS T))).symm ≪≫
           Functor.isoWhiskerRight
               (objRestrictSectionsIso B (objScheme B S hS T) (contains_objScheme B S hS T)
                 (Over.mk g.left)).symm
-              (Scheme.Modules.pushforward (objHom B S hS T)) ≪≫
+              (AlgebraicGeometry.Scheme.Modules.pushforward (objHom B S hS T)) ≪≫
             (Functor.isoWhiskerRight
                   (Stacks.SheafOfModules.overPullbackCongr B.structureSheaf (Over.w g).symm ≪≫
                     Stacks.SheafOfModules.overPullbackComp B.structureSheaf T.hom g.left)
@@ -308,7 +310,7 @@ public theorem induced_sectionsCocycle_rhs (g : T' ⟶ T)
                       (objRestrictSectionsIso B S hS T) ≪≫
                     (Functor.associator (SheafOfModules.overPullback.{u} B.structureSheaf g.left)
                       (restrictModule B (objScheme B S hS T) (contains_objScheme B S hS T))
-                      (Scheme.Modules.pushforward (objHom B S hS T))).symm).symm).hom.app M)
+                      (AlgebraicGeometry.Scheme.Modules.pushforward (objHom B S hS T))).symm).symm).hom.app M)
       (op Z)
       (opensObj B (objScheme B S hS T') (contains_objScheme B S hS T')
         ((TopologicalSpace.Opens.map (objHom B (objScheme B S hS T)
@@ -364,21 +366,21 @@ public theorem sectionsCocycle_expanded (g : T' ⟶ T) :
     Functor.isoWhiskerLeft
           (restrictModule B (objScheme B S hS T') (contains_objScheme B S hS T'))
           (eqToIso (congrArg
-                (fun k : objScheme B S hS T' ⟶ S => Scheme.Modules.pushforward k)
+                (fun k : objScheme B S hS T' ⟶ S => AlgebraicGeometry.Scheme.Modules.pushforward k)
                 (objHom_comp B S hS g)).symm ≪≫
-              (Scheme.Modules.pushforwardComp
+              (AlgebraicGeometry.Scheme.Modules.pushforwardComp
                 (objHom B (objScheme B S hS T) (contains_objScheme B S hS T) (Over.mk g.left))
                 (objHom B S hS T)).symm).symm ≪≫
         (objRestrictSectionsIso B S hS T').symm =
       (Functor.associator
             (restrictModule B (objScheme B S hS T') (contains_objScheme B S hS T'))
-            (Scheme.Modules.pushforward
+            (AlgebraicGeometry.Scheme.Modules.pushforward
               (objHom B (objScheme B S hS T) (contains_objScheme B S hS T) (Over.mk g.left)))
-            (Scheme.Modules.pushforward (objHom B S hS T))).symm ≪≫
+            (AlgebraicGeometry.Scheme.Modules.pushforward (objHom B S hS T))).symm ≪≫
         Functor.isoWhiskerRight
             (objRestrictSectionsIso B (objScheme B S hS T) (contains_objScheme B S hS T)
               (Over.mk g.left)).symm
-            (Scheme.Modules.pushforward (objHom B S hS T)) ≪≫
+            (AlgebraicGeometry.Scheme.Modules.pushforward (objHom B S hS T)) ≪≫
           (Functor.isoWhiskerRight
                 (Stacks.SheafOfModules.overPullbackCongr B.structureSheaf (Over.w g).symm ≪≫
                   Stacks.SheafOfModules.overPullbackComp B.structureSheaf T.hom g.left)
@@ -390,7 +392,7 @@ public theorem sectionsCocycle_expanded (g : T' ⟶ T) :
                     (objRestrictSectionsIso B S hS T) ≪≫
                   (Functor.associator (SheafOfModules.overPullback.{u} B.structureSheaf g.left)
                     (restrictModule B (objScheme B S hS T) (contains_objScheme B S hS T))
-                    (Scheme.Modules.pushforward (objHom B S hS T))).symm).symm :=
+                    (AlgebraicGeometry.Scheme.Modules.pushforward (objHom B S hS T))).symm).symm :=
   iso_eq_of_induced _ _
     (fun _ Z => opensObj B (objScheme B S hS T') (contains_objScheme B S hS T')
       ((TopologicalSpace.Opens.map (objHom B (objScheme B S hS T)
@@ -421,9 +423,10 @@ public theorem localComparisonPseudonatural
     (G : SheafOfModules.{u} (structureSheaf B S hS)) :
     LocalComparisonPseudonatural B S hS G :=
   localComparisonPseudonatural_of_sectionsCocycle B S hS
-    (fun {X : Scheme.{u}} (hX : B.Contains X) {W W' : BigFppfOver B X hX} (g : W' ⟶ W) =>
+    (fun {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) {W W' : BigFppfOver B X hX} (g : W' ⟶ W) =>
       sectionsCocycle B X hX g) G
 
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

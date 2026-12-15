@@ -37,13 +37,15 @@ locally free ones by Stacks Tag 05B2.
 * [Stacks Project, Tag 05B2](https://stacks.math.columbia.edu/tag/05B2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Descent
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Descent
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Finite local freeness, as a property of the objects of the categories of modules through which
 `AlgebraicGeometry.modulePullbackPseudofunctor` takes its values. -/
@@ -55,10 +57,10 @@ instance : finiteLocallyFreeProperty.{u}.IsClosedUnderMapObj where
   map_obj {_ _ M} hM g := SheafOfModules.IsFiniteLocallyFree.pullback_scheme g.as.unop M hM
 
 /-- **The pseudofunctor `X ↦ Vect(X)`** of finite locally free modules and pullbacks. -/
-abbrev vectPseudofunctor : Pseudofunctor (LocallyDiscrete Scheme.{u}ᵒᵖ) Cat :=
+abbrev vectPseudofunctor : Pseudofunctor (LocallyDiscrete AlgebraicGeometry.Scheme.{u}ᵒᵖ) Cat :=
   finiteLocallyFreeProperty.{u}.fullsubcategory
 
-example (X : Scheme.{u}) : (vectPseudofunctor.obj (.mk (op X)) : Type _) = X.Vect := rfl
+example (X : AlgebraicGeometry.Scheme.{u}) : (vectPseudofunctor.obj (.mk (op X)) : Type _) = (AlgebraicGeometry.Scheme.Vect X) := rfl
 
 /-- Finite local freeness, as a property of the objects of the categories of quasi-coherent
 modules. -/
@@ -79,7 +81,7 @@ instance : qcohFiniteLocallyFreeProperty.{u}.IsClosedUnderIsomorphisms where
 
 /-- The comparison of `Vect(X)` with the finite locally free objects of the category of
 quasi-coherent modules: an isomorphism of categories. -/
-abbrev vectToQcohFiniteLocallyFree (X : Scheme.{u}) :
+abbrev vectToQcohFiniteLocallyFree (X : AlgebraicGeometry.Scheme.{u}) :
     (vectPseudofunctor.{u}.obj (.mk (op X)) : Type _) ⥤
       qcohFiniteLocallyFreeProperty.{u}.fullsubcategory.obj (.mk (op X)) :=
   ObjectProperty.lift _ (ObjectProperty.lift _ (ObjectProperty.ι _)
@@ -89,7 +91,7 @@ abbrev vectToQcohFiniteLocallyFree (X : Scheme.{u}) :
     (fun M ↦ M.property)
 
 /-- The comparison functor `AlgebraicGeometry.vectToQcohFiniteLocallyFree X` is an equivalence. -/
-instance (X : Scheme.{u}) : (vectToQcohFiniteLocallyFree X).IsEquivalence where
+instance (X : AlgebraicGeometry.Scheme.{u}) : (vectToQcohFiniteLocallyFree X).IsEquivalence where
   faithful := ⟨fun h ↦ InducedCategory.hom_ext (congrArg (fun φ ↦ φ.hom.hom) h)⟩
   full := ⟨fun φ ↦ ⟨ObjectProperty.homMk φ.hom.hom, rfl⟩⟩
   essSurj := ⟨fun M ↦ ⟨⟨M.obj.obj, M.property⟩, ⟨Iso.refl _⟩⟩⟩
@@ -98,7 +100,7 @@ instance (X : Scheme.{u}) : (vectToQcohFiniteLocallyFree X).IsEquivalence where
 with identity components. -/
 def vectToQcohFiniteLocallyFreeTrans :
     vectPseudofunctor.{u}.StrongTrans qcohFiniteLocallyFreeProperty.{u}.fullsubcategory :=
-  Pseudofunctor.catStrongTransOfIsLocallyDiscrete _ _
+  CategoryTheory.Pseudofunctor.catStrongTransOfIsLocallyDiscrete _ _
     (fun a ↦ vectToQcohFiniteLocallyFree a.as.unop)
     (fun {_ _} _ ↦ NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun _ ↦ rfl))
     (fun _ _ ↦ rfl) (fun {a b c} f g M ↦ by
@@ -113,12 +115,12 @@ morphism.**  Quasi-coherent modules have effective descent along it (Stacks Tag 
 freeness of a quasi-coherent module is detected after pullback along it (Stacks Tag 05B2,
 `AlgebraicGeometry.isFiniteLocallyFree_of_pullback_fpqcCover`). -/
 @[sga "1 VIII 1.12"]
-theorem isStackFor_vectPseudofunctor_singleton {X Y : Scheme.{u}} (g : X ⟶ Y) [Flat g]
-    [Surjective g] [QuasiCompact g] :
+theorem isStackFor_vectPseudofunctor_singleton {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) [AlgebraicGeometry.Flat g]
+    [AlgebraicGeometry.Surjective g] [AlgebraicGeometry.QuasiCompact g] :
     vectPseudofunctor.{u}.IsStackFor (Presieve.singleton g) := by
-  let 𝒰 : Y.Cover.{u + 1} Scheme.fpqcPrecoverage :=
-    Precoverage.ZeroHypercover.singleton g (Scheme.Hom.singleton_mem_fpqcPrecoverage g)
-  have h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ Scheme.fpqcPrecoverage.{u} Y := 𝒰.mem₀
+  let 𝒰 : Y.Cover.{u + 1} AlgebraicGeometry.Scheme.fpqcPrecoverage :=
+    Precoverage.ZeroHypercover.singleton g (AlgebraicGeometry.Scheme.Hom.singleton_mem_fpqcPrecoverage g)
+  have h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} Y := 𝒰.mem₀
   have hqc : qcohPseudofunctor.{u}.IsStackFor (Presieve.ofArrows 𝒰.X 𝒰.f) :=
     isStackFor_of_forall_isEffective h𝒰
       (fun D ↦ QuasicoherentDescentData.isEffective_fpqcPrecoverage 𝒰.toPreZeroHypercover 𝒰.mem₀ D)
@@ -126,14 +128,15 @@ theorem isStackFor_vectPseudofunctor_singleton {X Y : Scheme.{u}} (g : X ⟶ Y) 
       (Presieve.ofArrows 𝒰.X 𝒰.f) :=
     Stacks.Descent.isStackFor_fullsubcategory _ 𝒰.f
       (fun M hM ↦ isFiniteLocallyFree_of_pullback_fpqcCover (hqc := M.property) M.obj 𝒰 hM) hqc
-  have hτ : ∀ a : LocallyDiscrete Scheme.{u}ᵒᵖ,
+  have hτ : ∀ a : LocallyDiscrete AlgebraicGeometry.Scheme.{u}ᵒᵖ,
       (vectToQcohFiniteLocallyFreeTrans.app a).toFunctor.IsEquivalence :=
     fun a ↦ inferInstanceAs (vectToQcohFiniteLocallyFree a.as.unop).IsEquivalence
-  have := (vectToQcohFiniteLocallyFreeTrans.isStackFor_iff_of_app_isEquivalence hτ
-    (Presieve.ofArrows 𝒰.X 𝒰.f)).mpr hflf
+  have := ((CategoryTheory.Pseudofunctor.StrongTrans.isStackFor_iff_of_app_isEquivalence vectToQcohFiniteLocallyFreeTrans hτ
+    (Presieve.ofArrows 𝒰.X 𝒰.f))).mpr hflf
   rwa [show Presieve.ofArrows 𝒰.X 𝒰.f = Presieve.singleton g from
     PreZeroHypercover.presieve₀_singleton g] at this
 
 end AlgebraicGeometry
 
 end
+end Stacks

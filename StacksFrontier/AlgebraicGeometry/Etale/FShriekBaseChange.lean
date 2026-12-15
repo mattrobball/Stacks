@@ -60,9 +60,10 @@ bijection of fibres followed by that identification on each summand.
 * [Stacks Project, Tag 03Q1](https://stacks.math.columbia.edu/tag/03Q1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped DirectSum
 
 universe u v
@@ -73,12 +74,13 @@ namespace DirectSum
 componentwise. -/
 public theorem congrAddEquiv_apply {ι : Type*} {N P : ι → Type*}
     [∀ i, AddCommMonoid (N i)] [∀ i, AddCommMonoid (P i)] (u : ∀ i, N i ≃+ P i)
-    (z : ⨁ i, N i) (i : ι) : congrAddEquiv u z i = u i (z i) :=
-  map_apply (fun j => (u j).toAddMonoidHom) i z
+    (z : ⨁ i, N i) (i : ι) : DirectSum.congrAddEquiv u z i = u i (z i) :=
+  DirectSum.map_apply (fun j => (u j).toAddMonoidHom) i z
 
 end DirectSum
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y X' Y' : B.Scheme}
   (p : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
@@ -116,16 +118,16 @@ public theorem fiberPointBaseChange_bijective (sq : IsPullback p f' f g)
 finite-type hypothesis of the vertical morphism of a cartesian square is inherited by its base
 change. -/
 public theorem locallyOfFiniteType_of_isPullback (sq : IsPullback p f' f g)
-    [LocallyOfFiniteType (B.inclusion.map f)] :
-    LocallyOfFiniteType (B.inclusion.map f') :=
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] :
+    AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f') :=
   MorphismProperty.of_isPullback (sq.map B.inclusion) inferInstance
 
 /-- The base change of a locally quasi-finite morphism is locally quasi-finite, so the
 quasi-finiteness hypothesis of the vertical morphism of a cartesian square is inherited by its
 base change. -/
 public theorem locallyQuasiFinite_of_isPullback (sq : IsPullback p f' f g)
-    [LocallyQuasiFinite (B.inclusion.map f)] :
-    LocallyQuasiFinite (B.inclusion.map f') :=
+    [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] :
+    AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f') :=
   MorphismProperty.of_isPullback (sq.map B.inclusion) inferInstance
 
 /-- The inverse image of abelian sheaves on small étale sites along a morphism of the big étale
@@ -230,8 +232,8 @@ end FiberStalks
 
 section Stalks
 
-variable [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map f')] [LocallyQuasiFinite (B.inclusion.map f')]
+variable [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f')]
 
 /-- **Stacks 0F5J.** The base-change comparison on stalks: for a geometric point `t` of `Y'`
 the stalk of `g⁻¹f_!F` at `t` is the stalk of `f'_!p⁻¹F` at `t`. It is obtained from the stalk
@@ -301,3 +303,4 @@ end Stalks
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

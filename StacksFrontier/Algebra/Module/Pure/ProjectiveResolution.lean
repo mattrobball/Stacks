@@ -21,9 +21,11 @@ two such comparison maps over the same map are homotopic.
 * [Stacks Project, Tag 0703](https://stacks.math.columbia.edu/tag/0703)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Module.PureProjectiveResolution
+open scoped _root_.Module
 
 section
 
@@ -389,3 +391,4 @@ end
 end Module.PureProjectiveResolution
 
 end
+end Stacks

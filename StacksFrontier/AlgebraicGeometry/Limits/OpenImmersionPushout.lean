@@ -49,6 +49,7 @@ cancels.
 * [Stacks Project, Tag 07RN](https://stacks.math.columbia.edu/tag/07RN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -56,10 +57,11 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Two morphisms that agree on a pullback square `P` of `f` and `g` agree on the categorical
 pullback of `f` along `g`. -/
-private lemma pullback_comp_eq_of_isPullback {P A B S T : Scheme.{u}} {f : A ⟶ S} {g : B ⟶ S}
+private lemma pullback_comp_eq_of_isPullback {P A B S T : AlgebraicGeometry.Scheme.{u}} {f : A ⟶ S} {g : B ⟶ S}
     {p : P ⟶ A} {q : P ⟶ B} (hP : IsPullback p q f g) {a : A ⟶ T} {b : B ⟶ T}
     (w : p ≫ a = q ≫ b) : pullback.fst f g ≫ a = pullback.snd f g ≫ b := by
   rw [← cancel_epi hP.isoPullback.hom, ← Category.assoc, ← Category.assoc,
@@ -68,23 +70,23 @@ private lemma pullback_comp_eq_of_isPullback {P A B S T : Scheme.{u}} {f : A ⟶
 
 /-- Two morphisms out of opens `U` and `V` of a scheme `S` that agree on `U ⊓ V` agree on the
 categorical pullback of `U.ι` along `V.ι`. -/
-lemma pullback_ι_ι_comp_eq_of_homOfLE_comp_eq {S T : Scheme.{u}} {U V : S.Opens}
+lemma pullback_ι_ι_comp_eq_of_homOfLE_comp_eq {S T : AlgebraicGeometry.Scheme.{u}} {U V : S.Opens}
     {a : U.toScheme ⟶ T} {b : V.toScheme ⟶ T}
     (w : S.homOfLE inf_le_left ≫ a = S.homOfLE inf_le_right ≫ b) :
     pullback.fst U.ι V.ι ≫ a = pullback.snd U.ι V.ι ≫ b :=
-  pullback_comp_eq_of_isPullback (isPullback_opens_inf U V) w
+  pullback_comp_eq_of_isPullback (AlgebraicGeometry.isPullback_opens_inf U V) w
 
 /-- The version of `AlgebraicGeometry.pullback_ι_ι_comp_eq_of_homOfLE_comp_eq` for the pullback
 taken in the other order. -/
-lemma pullback_ι_ι_comp_eq_of_homOfLE_comp_eq_flip {S T : Scheme.{u}} {U V : S.Opens}
+lemma pullback_ι_ι_comp_eq_of_homOfLE_comp_eq_flip {S T : AlgebraicGeometry.Scheme.{u}} {U V : S.Opens}
     {a : U.toScheme ⟶ T} {b : V.toScheme ⟶ T}
     (w : S.homOfLE inf_le_left ≫ a = S.homOfLE inf_le_right ≫ b) :
     pullback.fst V.ι U.ι ≫ b = pullback.snd V.ι U.ι ≫ a :=
-  pullback_comp_eq_of_isPullback (isPullback_opens_inf U V).flip w.symm
+  pullback_comp_eq_of_isPullback (AlgebraicGeometry.isPullback_opens_inf U V).flip w.symm
 
 /-- A scheme covered by two opens is glued from them: the square formed by the two inclusions of
 the intersection and the two inclusions into the ambient scheme is a pushout square. -/
-theorem isPushout_opens_ι_of_sup_eq_top {S : Scheme.{u}} {U V : S.Opens} (h : U ⊔ V = ⊤) :
+theorem isPushout_opens_ι_of_sup_eq_top {S : AlgebraicGeometry.Scheme.{u}} {U V : S.Opens} (h : U ⊔ V = ⊤) :
     IsPushout (S.homOfLE inf_le_left) (S.homOfLE inf_le_right) U.ι V.ι := by
   have hsq : S.homOfLE (inf_le_left (a := U) (b := V)) ≫ U.ι
       = S.homOfLE (inf_le_right (a := U) (b := V)) ≫ V.ι := by
@@ -114,7 +116,7 @@ theorem isPushout_opens_ι_of_sup_eq_top {S : Scheme.{u}} {U V : S.Opens} (h : U
 /-- The mapping property for morphisms out of a glueing with two charts: if the opens `U, V` of a
 scheme `S` satisfy `U ⊔ V = ⊤`, then a morphism out of `S` is the same thing as a pair of
 morphisms out of `U` and out of `V` agreeing on `U ⊓ V`. -/
-theorem existsUnique_comp_ι_eq_of_sup_eq_top {S T : Scheme.{u}} {U V : S.Opens}
+theorem existsUnique_comp_ι_eq_of_sup_eq_top {S T : AlgebraicGeometry.Scheme.{u}} {U V : S.Opens}
     (h : U ⊔ V = ⊤) {a : U.toScheme ⟶ T} {b : V.toScheme ⟶ T}
     (w : S.homOfLE inf_le_left ≫ a = S.homOfLE inf_le_right ≫ b) :
     ∃! m : S ⟶ T, U.ι ≫ m = a ∧ V.ι ≫ m = b := by
@@ -125,8 +127,8 @@ theorem existsUnique_comp_ι_eq_of_sup_eq_top {S T : Scheme.{u}} {U V : S.Opens}
 
 section Span
 
-variable {W X Y : Scheme.{u}} (f : W ⟶ X) (g : W ⟶ Y)
-  [IsOpenImmersion f] [IsOpenImmersion g]
+variable {W X Y : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ X) (g : W ⟶ Y)
+  [AlgebraicGeometry.IsOpenImmersion f] [AlgebraicGeometry.IsOpenImmersion g]
 
 /-- The two charts of the scheme obtained by glueing `X` and `Y` along a span of open immersions
 cover it. -/
@@ -134,12 +136,12 @@ theorem opensRange_pushout_inl_sup_opensRange_pushout_inr :
     (pushout.inl f g).opensRange ⊔ (pushout.inr f g).opensRange = ⊤ := by
   rw [eq_top_iff]
   intro x _
-  obtain ⟨i, xi, hxi⟩ := Scheme.IsLocallyDirected.ι_jointly_surjective (span f g) x
+  obtain ⟨i, xi, hxi⟩ := AlgebraicGeometry.Scheme.IsLocallyDirected.ι_jointly_surjective (span f g) x
   obtain (_ | (_ | _)) := i
   · refine Or.inl ⟨f xi, ?_⟩
     have hw : f ≫ pushout.inl f g = colimit.ι (span f g) WalkingSpan.zero := by
       simpa using colimit.w (span f g) WalkingSpan.Hom.fst
-    rw [← hxi, ← Scheme.Hom.comp_apply, hw]
+    rw [← hxi, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hw]
   · exact Or.inl ⟨xi, hxi⟩
   · exact Or.inr ⟨xi, hxi⟩
 
@@ -151,19 +153,19 @@ theorem preimage_opensRange_pushout_inl :
   constructor
   · rintro ⟨x, hx⟩
     obtain ⟨k, fi, fj, z, hz₁, hz₂⟩ :=
-      (Scheme.IsLocallyDirected.ι_eq_ι_iff (span f g)).mp hx
+      (AlgebraicGeometry.Scheme.IsLocallyDirected.ι_eq_ι_iff (span f g)).mp hx
     cases fi with
     | id => cases fj
     | init j => cases fj with
       | init j' => exact ⟨z, by simpa using hz₂⟩
   · rintro ⟨z, rfl⟩
-    exact ⟨f z, by rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, pushout.condition]⟩
+    exact ⟨f z, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, pushout.condition]⟩
 
 /-- The pushout square of a span of open immersions of schemes is also cartesian: the span's
 vertex is the intersection of the two charts of the glued scheme. -/
 theorem isPullback_pushout_inl_inr :
     IsPullback f g (pushout.inl f g) (pushout.inr f g) :=
-  IsOpenImmersion.isPullback f g (pushout.inl f g) (pushout.inr f g)
+  AlgebraicGeometry.IsOpenImmersion.isPullback f g (pushout.inl f g) (pushout.inr f g)
     pushout.condition.symm (preimage_opensRange_pushout_inl f g)
 
 end Span
@@ -171,3 +173,4 @@ end Span
 end AlgebraicGeometry
 
 end
+end Stacks

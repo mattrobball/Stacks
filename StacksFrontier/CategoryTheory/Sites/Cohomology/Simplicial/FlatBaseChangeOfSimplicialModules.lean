@@ -194,64 +194,64 @@ variable {C : Type} [SmallCategory C] {R : Cᵒᵖ ⥤ RingCat.{u}}
 sections over the representing object.** This is `PresheafOfModules.freeYonedaEquiv` with
 `CategoryTheory.yoneda` replaced by `CategoryTheory.uliftYoneda`, which is what makes it
 available when the hom universe of `C` is smaller than the universe of the presheaf of rings. -/
-def freeUliftYonedaEquiv {M : PresheafOfModules.{u} R} {X : C} :
+def _root_.Stacks.PresheafOfModules.freeUliftYonedaEquiv {M : PresheafOfModules.{u} R} {X : C} :
     ((free R).obj (uliftYoneda.{u}.obj X) ⟶ M) ≃ M.obj (op X) :=
   freeHomEquiv.trans uliftYonedaEquiv
 
 /-- `PresheafOfModules.freeUliftYonedaEquiv` evaluates a map at the tautological generator. -/
-lemma freeUliftYonedaEquiv_apply {M : PresheafOfModules.{u} R} {X : C}
+lemma _root_.Stacks.PresheafOfModules.freeUliftYonedaEquiv_apply {M : PresheafOfModules.{u} R} {X : C}
     (ψ : (free R).obj (uliftYoneda.{u}.obj X) ⟶ M) :
-    freeUliftYonedaEquiv ψ = ψ.app (op X) (ModuleCat.freeMk (ULift.up (𝟙 X))) :=
+    Stacks.PresheafOfModules.freeUliftYonedaEquiv ψ = ψ.app (op X) (ModuleCat.freeMk (ULift.up (𝟙 X))) :=
   rfl
 
 /-- `PresheafOfModules.freeUliftYonedaEquiv` is natural in the target. -/
-lemma freeUliftYonedaEquiv_comp {M N : PresheafOfModules.{u} R} {X : C}
+lemma _root_.Stacks.PresheafOfModules.freeUliftYonedaEquiv_comp {M N : PresheafOfModules.{u} R} {X : C}
     (m : (free R).obj (uliftYoneda.{u}.obj X) ⟶ M) (φ : M ⟶ N) :
-    freeUliftYonedaEquiv (m ≫ φ) = φ.app _ (freeUliftYonedaEquiv m) :=
+    Stacks.PresheafOfModules.freeUliftYonedaEquiv (m ≫ φ) = φ.app _ (Stacks.PresheafOfModules.freeUliftYonedaEquiv m) :=
   rfl
 
 /-- The map attached to a section carries the tautological generator to that section. -/
-lemma freeUliftYonedaEquiv_symm_app (M : PresheafOfModules.{u} R) (X : C)
+lemma _root_.Stacks.PresheafOfModules.freeUliftYonedaEquiv_symm_app (M : PresheafOfModules.{u} R) (X : C)
     (x : M.obj (op X)) :
-    (freeUliftYonedaEquiv.symm x).app (op X) (ModuleCat.freeMk (ULift.up (𝟙 X))) = x := by
-  rw [← freeUliftYonedaEquiv_apply, Equiv.apply_symm_apply]
+    (Stacks.PresheafOfModules.freeUliftYonedaEquiv.symm x).app (op X) (ModuleCat.freeMk (ULift.up (𝟙 X))) = x := by
+  rw [← Stacks.PresheafOfModules.freeUliftYonedaEquiv_apply, Equiv.apply_symm_apply]
 
 /-- **The free presheaf of modules on a universe-lifted representable is projective.** Maps out
 of it are the sections over the representing object, and an epimorphism of presheaves of modules
 is surjective on sections. -/
 @[sga "4 V 2.3.1" "special case"]
-instance uliftFreeYonedaProjective (X : C) :
+instance _root_.Stacks.PresheafOfModules.uliftFreeYonedaProjective (X : C) :
     Projective ((free R).obj (uliftYoneda.{u}.obj X)) where
   factors {_ _} g e he := by
     have := he
-    obtain ⟨y, hy⟩ := surjective_of_epi e (op X) (freeUliftYonedaEquiv g)
-    exact ⟨freeUliftYonedaEquiv.symm y, freeUliftYonedaEquiv.injective <| by
-      rwa [freeUliftYonedaEquiv_comp, Equiv.apply_symm_apply]⟩
+    obtain ⟨y, hy⟩ := surjective_of_epi e (op X) (Stacks.PresheafOfModules.freeUliftYonedaEquiv g)
+    exact ⟨Stacks.PresheafOfModules.freeUliftYonedaEquiv.symm y, Stacks.PresheafOfModules.freeUliftYonedaEquiv.injective <| by
+      rwa [Stacks.PresheafOfModules.freeUliftYonedaEquiv_comp, Equiv.apply_symm_apply]⟩
 
 /-- The coproduct, indexed by the sections of `M`, of the free presheaves of modules on the
 universe-lifted representables. At `C = Δ` the summands are the free presheaves of modules on
 the standard simplices, `SSet.stdSimplex` being `CategoryTheory.uliftYoneda` by definition. -/
-abbrev stdCover (M : PresheafOfModules.{u} R) : PresheafOfModules.{u} R :=
+abbrev _root_.Stacks.PresheafOfModules.stdCover (M : PresheafOfModules.{u} R) : PresheafOfModules.{u} R :=
   ∐ (fun m : M.Elements => (free R).obj (uliftYoneda.{u}.obj m.obj.unop))
 
 /-- The canonical map `PresheafOfModules.stdCover M ⟶ M`, given on the summand indexed by a
 section by the map that section corresponds to under
 `PresheafOfModules.freeUliftYonedaEquiv`. -/
-def fromStdCover (M : PresheafOfModules.{u} R) : M.stdCover ⟶ M :=
-  Sigma.desc (fun m => freeUliftYonedaEquiv.symm m.val)
+def _root_.Stacks.PresheafOfModules.fromStdCover (M : PresheafOfModules.{u} R) : (Stacks.PresheafOfModules.stdCover M) ⟶ M :=
+  Sigma.desc (fun m => Stacks.PresheafOfModules.freeUliftYonedaEquiv.symm m.val)
 
 /-- **`PresheafOfModules.fromStdCover` is an epimorphism**: the summand indexed by a section
 already hits that section. -/
-instance epi_fromStdCover (M : PresheafOfModules.{u} R) : Epi M.fromStdCover := by
+instance _root_.Stacks.PresheafOfModules.epi_fromStdCover (M : PresheafOfModules.{u} R) : Epi (Stacks.PresheafOfModules.fromStdCover M) := by
   refine epi_of_surjective (fun X x => ⟨?_, ?_⟩)
   · exact (Sigma.ι (fun m : M.Elements =>
       (free R).obj (uliftYoneda.{u}.obj m.obj.unop)) (M.elementsMk X x)).app X
       (ModuleCat.freeMk (ULift.up (𝟙 X.unop)))
   · have h := ConcreteCategory.congr_hom
       ((evaluation R X ⋙ forget _).congr_map
-        (Sigma.ι_comp_desc (fun m : M.Elements => freeUliftYonedaEquiv.symm m.val)
+        (Sigma.ι_comp_desc (fun m : M.Elements => Stacks.PresheafOfModules.freeUliftYonedaEquiv.symm m.val)
           (M.elementsMk X x))) (ModuleCat.freeMk (ULift.up (𝟙 X.unop)))
-    exact h.trans (freeUliftYonedaEquiv_symm_app M X.unop x)
+    exact h.trans (Stacks.PresheafOfModules.freeUliftYonedaEquiv_symm_app M X.unop x)
 
 /-- **Presheaves of modules over a presheaf of rings on a category whose objects and morphisms
 form types in `Type 0` have enough projectives**, with no constraint relating the universe of
@@ -261,8 +261,8 @@ representables, and those are projective.
 
 `PresheafOfModules.enoughProjectives` is the same statement for a site whose universe equals
 that of the rings, which is the generality Mathlib's Yoneda presentation offers. -/
-instance enoughProjectives_of_smallType : EnoughProjectives (PresheafOfModules.{u} R) :=
-  ⟨fun M => ⟨{ p := M.stdCover, f := M.fromStdCover }⟩⟩
+instance _root_.Stacks.PresheafOfModules.enoughProjectives_of_smallType : EnoughProjectives (PresheafOfModules.{u} R) :=
+  ⟨fun M => ⟨{ p := (Stacks.PresheafOfModules.stdCover M), f := (Stacks.PresheafOfModules.fromStdCover M) }⟩⟩
 
 end PresheafOfModules
 
@@ -273,7 +273,7 @@ namespace AddCommGrpCat
 /-- **The group of finitely supported functions `S →₀ M` is the copower of `M` by `S`**: it is
 the coproduct of `S`-many copies of `M`, the coproduct of modules being computed on underlying
 abelian groups. -/
-def finsuppCopowerIso (M : Ab.{u}) (S : Type u) :
+def _root_.Stacks.AddCommGrpCat.finsuppCopowerIso (M : Ab.{u}) (S : Type u) :
     AddCommGrpCat.of (S →₀ M) ≅ ∐ (fun _ : S => M) :=
   (isColimitOfPreserves (forget₂ (ModuleCat ℤ) AddCommGrpCat)
     (ModuleCat.finsuppCoconeIsColimit ℤ M S)).coconePointUniqueUpToIso
@@ -281,8 +281,8 @@ def finsuppCopowerIso (M : Ab.{u}) (S : Type u) :
 
 /-- `AddCommGrpCat.finsuppCopowerIso` carries the summand indexed by `s` to the functions
 supported at `s`. -/
-lemma ι_finsuppCopowerIso_inv (M : Ab.{u}) (S : Type u) (s : S) :
-    Sigma.ι (fun _ : S => M) s ≫ (finsuppCopowerIso M S).inv =
+lemma _root_.Stacks.AddCommGrpCat.ι_finsuppCopowerIso_inv (M : Ab.{u}) (S : Type u) (s : S) :
+    Sigma.ι (fun _ : S => M) s ≫ (Stacks.AddCommGrpCat.finsuppCopowerIso M S).inv =
       AddCommGrpCat.ofHom (Finsupp.singleAddHom s) :=
   IsColimit.comp_coconePointUniqueUpToIso_inv
     (isColimitOfPreserves (forget₂ (ModuleCat ℤ) AddCommGrpCat)
@@ -296,13 +296,13 @@ end AddCommGrpCat
 namespace PresheafOfModules
 
 /-- A multiple of the generator `freeMk s` of a free module is the function supported at `s`. -/
-private lemma smul_freeMk_eq_single {R : Type u} [Ring R] {S : Type u} (r : R) (s : S) :
+private lemma _root_.Stacks.PresheafOfModules.smul_freeMk_eq_single {R : Type u} [Ring R] {S : Type u} (r : R) (s : S) :
     r • ModuleCat.freeMk (R := R) s = Finsupp.single s r := by
   change r • Finsupp.single s (1 : R) = _
   rw [Finsupp.smul_single, smul_eq_mul, mul_one]
 
 /-- The summand inclusions of a free presheaf of modules are compatible with restriction maps. -/
-private lemma single_comp_map_free {C : Type*} [SmallCategory C] (R : Cᵒᵖ ⥤ RingCat.{u})
+private lemma _root_.Stacks.PresheafOfModules.single_comp_map_free {C : Type*} [SmallCategory C] (R : Cᵒᵖ ⥤ RingCat.{u})
     (F : Cᵒᵖ ⥤ Type u) {X Y : Cᵒᵖ} (f : X ⟶ Y) (s : F.obj X) :
     ((toPresheaf R).obj (PresheafOfModules.unit R)).map f ≫
         AddCommGrpCat.ofHom (Finsupp.singleAddHom (F.map f s)) =
@@ -315,52 +315,52 @@ private lemma single_comp_map_free {C : Type*} [SmallCategory C] (R : Cᵒᵖ �
     (ModuleCat.freeMk (R := R.obj X) s)
   rw [show ((free R).obj F).map f (ModuleCat.freeMk (R := R.obj X) s) =
     ModuleCat.freeMk (R := R.obj Y) ((F.map f) s) from ModuleCat.freeDesc_apply _ _] at h3
-  exact ((congrArg (((free R).obj F).map f).hom (smul_freeMk_eq_single r s)).symm.trans
-    (h3.trans (smul_freeMk_eq_single _ _))).symm
+  exact ((congrArg (((free R).obj F).map f).hom (Stacks.PresheafOfModules.smul_freeMk_eq_single r s)).symm.trans
+    (h3.trans (Stacks.PresheafOfModules.smul_freeMk_eq_single _ _))).symm
 
 variable {C : Type} [SmallCategory C] (R : Cᵒᵖ ⥤ RingCat.{u}) (F : Cᵒᵖ ⥤ Type u)
 
 /-- The inclusion of the structure presheaf into the free presheaf of modules on `F` as the
 summand indexed by a section `s` of `F`, read on underlying presheaves of abelian groups. -/
-def freeSingleHom (X : Cᵒᵖ) (s : F.obj X) :
+def _root_.Stacks.PresheafOfModules.freeSingleHom (X : Cᵒᵖ) (s : F.obj X) :
     ((toPresheaf R).obj (PresheafOfModules.unit R)).obj X ⟶
       ((toPresheaf R).obj ((free R).obj F)).obj X :=
   AddCommGrpCat.ofHom (Finsupp.singleAddHom s)
 
 /-- The component of `PresheafOfModules.copowerFreeIso` at an object of the site. -/
-def copowerFreeIsoApp (X : Cᵒᵖ) :
-    (((toPresheaf R).obj (PresheafOfModules.unit R)).copower F).obj X ≅
+def _root_.Stacks.PresheafOfModules.copowerFreeIsoApp (X : Cᵒᵖ) :
+    ((Stacks.CategoryTheory.Functor.copower ((toPresheaf R).obj (PresheafOfModules.unit R)) F)).obj X ≅
       ((toPresheaf R).obj ((free R).obj F)).obj X :=
-  (AddCommGrpCat.finsuppCopowerIso
+  (Stacks.AddCommGrpCat.finsuppCopowerIso
     (((toPresheaf R).obj (PresheafOfModules.unit R)).obj X) (F.obj X)).symm
 
 /-- `PresheafOfModules.copowerFreeIsoApp` carries the summand indexed by a section `s` to its
 image under `PresheafOfModules.freeSingleHom`. -/
 @[reassoc]
-lemma ι_copowerFreeIsoApp_hom (X : Cᵒᵖ) (s : F.obj X) :
+lemma _root_.Stacks.PresheafOfModules.ι_copowerFreeIsoApp_hom (X : Cᵒᵖ) (s : F.obj X) :
     Sigma.ι (fun _ : F.obj X => ((toPresheaf R).obj (PresheafOfModules.unit R)).obj X) s ≫
-      (copowerFreeIsoApp R F X).hom = freeSingleHom R F X s :=
-  AddCommGrpCat.ι_finsuppCopowerIso_inv _ _ s
+      (Stacks.PresheafOfModules.copowerFreeIsoApp R F X).hom = Stacks.PresheafOfModules.freeSingleHom R F X s :=
+  Stacks.AddCommGrpCat.ι_finsuppCopowerIso_inv _ _ s
 
 /-- The summand inclusions of `PresheafOfModules.freeSingleHom` are compatible with the
 restriction maps: restricting and then including at the restricted index agrees with including
 and then restricting. -/
-lemma freeSingleHom_naturality {X Y : Cᵒᵖ} (f : X ⟶ Y) (s : F.obj X) :
-    ((toPresheaf R).obj (PresheafOfModules.unit R)).map f ≫ freeSingleHom R F Y (F.map f s) =
-      freeSingleHom R F X s ≫ ((toPresheaf R).obj ((free R).obj F)).map f :=
-  single_comp_map_free R F f s
+lemma _root_.Stacks.PresheafOfModules.freeSingleHom_naturality {X Y : Cᵒᵖ} (f : X ⟶ Y) (s : F.obj X) :
+    ((toPresheaf R).obj (PresheafOfModules.unit R)).map f ≫ Stacks.PresheafOfModules.freeSingleHom R F Y (F.map f s) =
+      Stacks.PresheafOfModules.freeSingleHom R F X s ≫ ((toPresheaf R).obj ((free R).obj F)).map f :=
+  Stacks.PresheafOfModules.single_comp_map_free R F f s
 
 /-- **The underlying presheaf of abelian groups of the free presheaf of modules on a presheaf of
 sets `F` is the copower of the structure presheaf by `F`.** Over each object the free module on
 `F(X)` is the direct sum of `F(X)`-many copies of `R(X)`, and the restriction maps of the free
 presheaf of modules permute the summands along those of `F`. -/
-def copowerFreeIso :
-    ((toPresheaf R).obj (PresheafOfModules.unit R)).copower F ≅
+def _root_.Stacks.PresheafOfModules.copowerFreeIso :
+    (Stacks.CategoryTheory.Functor.copower ((toPresheaf R).obj (PresheafOfModules.unit R)) F) ≅
       (toPresheaf R).obj ((free R).obj F) :=
-  NatIso.ofComponents (copowerFreeIsoApp R F) fun f => Sigma.hom_ext _ _ fun s => by
-    rw [Functor.copower_map, Sigma.ι_comp_map'_assoc, ι_copowerFreeIsoApp_hom,
-      ι_copowerFreeIsoApp_hom_assoc]
-    exact freeSingleHom_naturality R F f s
+  NatIso.ofComponents (Stacks.PresheafOfModules.copowerFreeIsoApp R F) fun f => Sigma.hom_ext _ _ fun s => by
+    rw [Stacks.CategoryTheory.Functor.copower_map, Sigma.ι_comp_map'_assoc, Stacks.PresheafOfModules.ι_copowerFreeIsoApp_hom,
+      Stacks.PresheafOfModules.ι_copowerFreeIsoApp_hom_assoc]
+    exact Stacks.PresheafOfModules.freeSingleHom_naturality R F f s
 
 end PresheafOfModules
 
@@ -431,7 +431,7 @@ lemma smul_freeGenerator {R : Cᵒᵖ ⥤ RingCat.{u}} (F : Cᵒᵖ ⥤ Type u) 
     (r : R.obj X) :
     r • freeGenerator F X s =
       (Finsupp.single s r : ((_root_.PresheafOfModules.free R).obj F).obj X) :=
-  _root_.PresheafOfModules.smul_freeMk_eq_single r s
+  Stacks.PresheafOfModules.smul_freeMk_eq_single r s
 
 /-- The inclusion of the structure presheaf of `O₂` into the base change of the free presheaf of
 modules on `F` as the summand indexed by a section `s` of `F`, namely `b ↦ b ⊗ s`. -/
@@ -456,7 +456,7 @@ open scoped Classical in
 object of the site: the base change `O₂(X) ⊗_{O₁(X)} (F(X) →₀ O₁(X))` is `F(X) →₀ O₂(X)`, which
 is the copower of `O₂(X)` by `F(X)`. -/
 noncomputable def changeOfRingsFreeCopowerIsoApp (X : Cᵒᵖ) :
-    ((unitPresheaf O₂).copower F).obj X ≅ (changeOfRingsFreePresheaf θ F).obj X :=
+    ((CategoryTheory.Functor.copower (unitPresheaf O₂) F)).obj X ≅ (changeOfRingsFreePresheaf θ F).obj X :=
   letI := (θ.app X).hom.toAlgebra
   (AddCommGrpCat.finsuppCopowerIso ((unitPresheaf O₂).obj X) (F.obj X)).symm ≪≫
     (TensorProduct.finsuppScalarRight (O₁.obj X) (O₂.obj X) (O₂.obj X)
@@ -491,12 +491,12 @@ restriction maps permute the summands along those of `F`.
 
 `PresheafOfModules.copowerFreeIso` is the source half, the same statement with no base change. -/
 noncomputable def changeOfRingsFreeCopowerIso :
-    (unitPresheaf O₂).copower F ≅ changeOfRingsFreePresheaf θ F :=
+    (CategoryTheory.Functor.copower (unitPresheaf O₂) F) ≅ changeOfRingsFreePresheaf θ F :=
   NatIso.ofComponents (changeOfRingsFreeCopowerIsoApp θ F) (by
     intro X Y f
     apply Sigma.hom_ext
     intro s
-    rw [Functor.copower_map, Sigma.ι_comp_map'_assoc, ι_changeOfRingsFreeCopowerIsoApp_hom,
+    rw [CategoryTheory.Functor.copower_map, Sigma.ι_comp_map'_assoc, ι_changeOfRingsFreeCopowerIsoApp_hom,
       ι_changeOfRingsFreeCopowerIsoApp_hom_assoc]
     let := (θ.app X).hom.toAlgebra
     let := (θ.app Y).hom.toAlgebra
@@ -564,23 +564,23 @@ of the augmentation.** Under `PresheafOfModules.copowerFreeIso` and
 copower by `F` of the map of structure presheaves underlying `θ`. On sections, on the summand
 indexed by a section `s` of `F`, both sides send `r` to `θ(r) ⊗ s`. -/
 lemma copowerFreeIso_unitMap_copowerMap :
-    Functor.copowerMap (unitMap θ) (𝟙 F) ≫ (changeOfRingsFreeCopowerIso θ F).hom =
-      (_root_.PresheafOfModules.copowerFreeIso (ringPresheaf O₁) F).hom ≫ freeUnit θ F := by
+    CategoryTheory.Functor.copowerMap (unitMap θ) (𝟙 F) ≫ (changeOfRingsFreeCopowerIso θ F).hom =
+      (Stacks.PresheafOfModules.copowerFreeIso (ringPresheaf O₁) F).hom ≫ freeUnit θ F := by
   apply NatTrans.ext
   funext X
   apply Sigma.hom_ext
   intro s
   let := (θ.app X).hom.toAlgebra
   ext r
-  have hL : (Functor.copowerMap (unitMap θ) (𝟙 F)).app X
+  have hL : (CategoryTheory.Functor.copowerMap (unitMap θ) (𝟙 F)).app X
         (Sigma.ι (fun _ : F.obj X => (unitPresheaf O₁).obj X) s r) =
       Sigma.ι (fun _ : F.obj X => (unitPresheaf O₂).obj X) s ((unitMap θ).app X r) :=
-    apply_comp_of_comp_eq (Functor.ι_copowerMap_app (unitMap θ) (𝟙 F) X s) r
-  have hR : (_root_.PresheafOfModules.copowerFreeIso (ringPresheaf O₁) F).hom.app X
+    apply_comp_of_comp_eq (CategoryTheory.Functor.ι_copowerMap_app (unitMap θ) (𝟙 F) X s) r
+  have hR : (Stacks.PresheafOfModules.copowerFreeIso (ringPresheaf O₁) F).hom.app X
         (Sigma.ι (fun _ : F.obj X => (unitPresheaf O₁).obj X) s r) =
       Finsupp.single s r :=
     apply_comp_of_comp_eq
-      (_root_.PresheafOfModules.ι_copowerFreeIsoApp_hom (ringPresheaf O₁) F X s) r
+      (Stacks.PresheafOfModules.ι_copowerFreeIsoApp_hom (ringPresheaf O₁) F X s) r
   have hι : (changeOfRingsFreeCopowerIso θ F).hom.app X
         (Sigma.ι (fun _ : F.obj X => (unitPresheaf O₂).obj X) s ((unitMap θ).app X r)) =
       ((θ.app X).hom r) ⊗ₜ[O₁.obj X] (freeGenerator F X s) :=
@@ -601,10 +601,10 @@ variable {A : Type u} [Category.{v} A] [Abelian A]
 exactly when the homology of the Moore complex inverts it in every degree.** The reindexing
 along `ComplexShape.embeddingUpIntLE 0` changes no homology group, and the cochain complex
 vanishes outside the image of that embedding. -/
-lemma quasiIso_alternatingFaceMapCochainComplex_map_iff {P P' : SimplicialObject A} (f : P ⟶ P') :
-    QuasiIso ((alternatingFaceMapCochainComplex A).map f) ↔
+lemma _root_.Stacks.AlgebraicTopology.quasiIso_alternatingFaceMapCochainComplex_map_iff {P P' : SimplicialObject A} (f : P ⟶ P') :
+    QuasiIso ((Stacks.AlgebraicTopology.alternatingFaceMapCochainComplex A).map f) ↔
       ∀ n : ℕ, IsIso ((Stacks.ChaoticSite.mooreHomologyFunctor A n).map f) := by
-  have h : QuasiIso ((alternatingFaceMapCochainComplex A).map f) ↔
+  have h : QuasiIso ((Stacks.AlgebraicTopology.alternatingFaceMapCochainComplex A).map f) ↔
       QuasiIso ((alternatingFaceMapComplex A).map f) :=
     HomologicalComplex.quasiIso_extendMap_iff ((alternatingFaceMapComplex A).map f)
       (ComplexShape.embeddingUpIntLE (0 : ℤ))
@@ -619,7 +619,7 @@ product `S × P` is the copower `CategoryTheory.Functor.copower`.
 This is `Stacks.ChaoticSite.isIso_mooreHomologyFunctor_map_copowerMap` read on the reindexed
 Moore complex, which is the form in which the base-change unit of a simplicial module is
 stated. -/
-theorem quasiIso_alternatingFaceMapCochainComplex_map_copowerMap
+theorem _root_.Stacks.AlgebraicTopology.quasiIso_alternatingFaceMapCochainComplex_map_copowerMap
     {P P' : SimplicialObject A} (ψ : P ⟶ P') {S : SimplicialObject (Type w)}
     {a : S ⟶ (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{w + 1}}
     [∀ j, HasCoproduct fun _ : S.obj j => P.obj j]
@@ -628,24 +628,24 @@ theorem quasiIso_alternatingFaceMapCochainComplex_map_copowerMap
       fun _ : ((Functor.const SimplexCategoryᵒᵖ).obj PUnit.{w + 1}).obj j => P.obj j]
     [∀ j, HasCoproduct
       fun _ : ((Functor.const SimplexCategoryᵒᵖ).obj PUnit.{w + 1}).obj j => P'.obj j]
-    (ha : SimplicialObject.homotopyEquivalences (Type w) a)
-    (hψ : QuasiIso ((alternatingFaceMapCochainComplex A).map ψ)) :
-    QuasiIso ((alternatingFaceMapCochainComplex A).map (Functor.copowerMap ψ (𝟙 S))) := by
-  rw [quasiIso_alternatingFaceMapCochainComplex_map_iff] at hψ ⊢
+    (ha : Stacks.CategoryTheory.SimplicialObject.homotopyEquivalences (Type w) a)
+    (hψ : QuasiIso ((Stacks.AlgebraicTopology.alternatingFaceMapCochainComplex A).map ψ)) :
+    QuasiIso ((Stacks.AlgebraicTopology.alternatingFaceMapCochainComplex A).map (Stacks.CategoryTheory.Functor.copowerMap ψ (𝟙 S))) := by
+  rw [Stacks.AlgebraicTopology.quasiIso_alternatingFaceMapCochainComplex_map_iff] at hψ ⊢
   exact fun n => Stacks.ChaoticSite.isIso_mooreHomologyFunctor_map_copowerMap ψ ha n (hψ n)
 
 /-- **The reindexed Moore complex preserves colimits.** Colimits of complexes are computed
 degreewise, and in each cohomological degree the reindexed Moore complex is either an evaluation
 of the simplicial object (`AlgebraicTopology.alternatingFaceMapCochainComplexCompEvalIso`) or
 zero. -/
-instance preservesColimitsOfShape_alternatingFaceMapCochainComplex
+instance _root_.Stacks.AlgebraicTopology.preservesColimitsOfShape_alternatingFaceMapCochainComplex
     {J : Type*} [Category* J] [HasColimitsOfShape J A] :
-    PreservesColimitsOfShape J (alternatingFaceMapCochainComplex A) :=
+    PreservesColimitsOfShape J (Stacks.AlgebraicTopology.alternatingFaceMapCochainComplex A) :=
   HomologicalComplex.preservesColimitsOfShape_of_eval _ (fun q => by
     by_cases hq : ∃ n : ℕ, (ComplexShape.embeddingUpIntLE (0 : ℤ)).f n = q
     · obtain ⟨n, rfl⟩ := hq
       exact preservesColimitsOfShape_of_natIso
-        (alternatingFaceMapCochainComplexCompEvalIso A n).symm
+        (Stacks.AlgebraicTopology.alternatingFaceMapCochainComplexCompEvalIso A n).symm
     · exact Functor.preservesColimitsOfShape_of_isZero _
         (Functor.isZero _ (fun _ => HomologicalComplex.isZero_extend_X _ _ q (by tauto))) _)
 
@@ -660,7 +660,7 @@ variable {A : Type u} [Category.{v} A] [Abelian A] {I : Type w}
 /-- **A family of cochain complexes read as a single cochain complex of diagrams** indexed by
 the discrete category on the index type. Its degreewise colimit is the coproduct of the family,
 which is `CochainComplex.sigmaIsoDiscreteFamily`. -/
-abbrev discreteFamily (K : I → CochainComplex A ℤ) : CochainComplex (Discrete I ⥤ A) ℤ where
+abbrev _root_.Stacks.CochainComplex.discreteFamily (K : I → CochainComplex A ℤ) : CochainComplex (Discrete I ⥤ A) ℤ where
   X n := Discrete.functor (fun i => (K i).X n)
   d n m := Discrete.natTrans (fun i => (K i.as).d n m)
   shape n m h := by
@@ -672,8 +672,8 @@ abbrev discreteFamily (K : I → CochainComplex A ℤ) : CochainComplex (Discret
 
 /-- A family of morphisms of cochain complexes read as a morphism between the cochain complexes
 of diagrams of `CochainComplex.discreteFamily`. -/
-abbrev discreteFamilyMap {K L : I → CochainComplex A ℤ} (f : ∀ i, K i ⟶ L i) :
-    discreteFamily K ⟶ discreteFamily L where
+abbrev _root_.Stacks.CochainComplex.discreteFamilyMap {K L : I → CochainComplex A ℤ} (f : ∀ i, K i ⟶ L i) :
+    Stacks.CochainComplex.discreteFamily K ⟶ Stacks.CochainComplex.discreteFamily L where
   f n := Discrete.natTrans (fun i => (f i.as).f n)
   comm' n m _ := by
     refine NatTrans.ext (funext fun i => ?_)
@@ -681,40 +681,40 @@ abbrev discreteFamilyMap {K L : I → CochainComplex A ℤ} (f : ∀ i, K i ⟶ 
 
 /-- Evaluating `CochainComplex.discreteFamilyMap` at an index gives back the member of the
 family. -/
-lemma mapHomologicalComplex_evaluation_discreteFamilyMap
+lemma _root_.Stacks.CochainComplex.mapHomologicalComplex_evaluation_discreteFamilyMap
     {K L : I → CochainComplex A ℤ} (f : ∀ i, K i ⟶ L i) (i : I) :
     (((evaluation (Discrete I) A).obj ⟨i⟩).mapHomologicalComplex
-      (ComplexShape.up ℤ)).map (discreteFamilyMap f) = f i :=
+      (ComplexShape.up ℤ)).map (Stacks.CochainComplex.discreteFamilyMap f) = f i :=
   rfl
 
 variable [HasColimitsOfShape (Discrete I) A]
 
 /-- The injection of a member of the family into the degreewise colimit of
 `CochainComplex.discreteFamily`. -/
-abbrev discreteFamilyι (K : I → CochainComplex A ℤ) (i : I) :
+abbrev _root_.Stacks.CochainComplex.discreteFamilyι (K : I → CochainComplex A ℤ) (i : I) :
     K i ⟶ ((colim : (Discrete I ⥤ A) ⥤ A).mapHomologicalComplex
-      (ComplexShape.up ℤ)).obj (discreteFamily K) where
-  f n := colimit.ι ((discreteFamily K).X n) ⟨i⟩
-  comm' n m _ := ι_colimMap ((discreteFamily K).d n m) ⟨i⟩
+      (ComplexShape.up ℤ)).obj (Stacks.CochainComplex.discreteFamily K) where
+  f n := colimit.ι ((Stacks.CochainComplex.discreteFamily K).X n) ⟨i⟩
+  comm' n m _ := ι_colimMap ((Stacks.CochainComplex.discreteFamily K).d n m) ⟨i⟩
 
 /-- The degreewise colimit of `CochainComplex.discreteFamily`, as a cocone on the family. -/
-abbrev discreteFamilyCocone (K : I → CochainComplex A ℤ) : Cocone (Discrete.functor K) where
+abbrev _root_.Stacks.CochainComplex.discreteFamilyCocone (K : I → CochainComplex A ℤ) : Cocone (Discrete.functor K) where
   pt := ((colim : (Discrete I ⥤ A) ⥤ A).mapHomologicalComplex
-    (ComplexShape.up ℤ)).obj (discreteFamily K)
-  ι := Discrete.natTrans (fun i => discreteFamilyι K i.as)
+    (ComplexShape.up ℤ)).obj (Stacks.CochainComplex.discreteFamily K)
+  ι := Discrete.natTrans (fun i => Stacks.CochainComplex.discreteFamilyι K i.as)
 
 /-- **`CochainComplex.discreteFamilyCocone` is a colimit cocone**: in each cohomological degree
 it is the colimit of the degrees, because colimits of complexes are computed degreewise. -/
-def isColimitDiscreteFamilyCocone (K : I → CochainComplex A ℤ) :
-    IsColimit (discreteFamilyCocone K) where
+def _root_.Stacks.CochainComplex.isColimitDiscreteFamilyCocone (K : I → CochainComplex A ℤ) :
+    IsColimit (Stacks.CochainComplex.discreteFamilyCocone K) where
   desc t :=
-    { f := fun n => colimit.desc ((discreteFamily K).X n)
+    { f := fun n => colimit.desc ((Stacks.CochainComplex.discreteFamily K).X n)
         { pt := t.pt.X n
           ι := Discrete.natTrans (fun i => (t.ι.app i).f n) }
       comm' := fun n m _ => by
         refine colimit.hom_ext (fun i => ?_)
-        have h1 : colimit.ι ((discreteFamily K).X n) i ≫ (discreteFamilyCocone K).pt.d n m =
-            ((discreteFamily K).d n m).app i ≫ colimit.ι ((discreteFamily K).X m) i := by
+        have h1 : colimit.ι ((Stacks.CochainComplex.discreteFamily K).X n) i ≫ (Stacks.CochainComplex.discreteFamilyCocone K).pt.d n m =
+            ((Stacks.CochainComplex.discreteFamily K).d n m).app i ≫ colimit.ι ((Stacks.CochainComplex.discreteFamily K).X m) i := by
           apply ι_colimMap
         rw [← Category.assoc, colimit.ι_desc, ← Category.assoc, h1, Category.assoc,
           colimit.ι_desc]
@@ -730,39 +730,39 @@ def isColimitDiscreteFamilyCocone (K : I → CochainComplex A ℤ) :
 
 /-- **The coproduct of a family of cochain complexes is the degreewise colimit of the
 corresponding complex of diagrams.** -/
-def sigmaIsoDiscreteFamily (K : I → CochainComplex A ℤ) :
+def _root_.Stacks.CochainComplex.sigmaIsoDiscreteFamily (K : I → CochainComplex A ℤ) :
     (∐ K) ≅ ((colim : (Discrete I ⥤ A) ⥤ A).mapHomologicalComplex
-      (ComplexShape.up ℤ)).obj (discreteFamily K) :=
+      (ComplexShape.up ℤ)).obj (Stacks.CochainComplex.discreteFamily K) :=
   (colimit.isColimit (Discrete.functor K)).coconePointUniqueUpToIso
-    (isColimitDiscreteFamilyCocone K)
+    (Stacks.CochainComplex.isColimitDiscreteFamilyCocone K)
 
 /-- `CochainComplex.sigmaIsoDiscreteFamily` matches the two families of injections. -/
 @[reassoc]
-lemma ι_sigmaIsoDiscreteFamily_hom (K : I → CochainComplex A ℤ) (i : I) :
-    Sigma.ι K i ≫ (sigmaIsoDiscreteFamily K).hom = discreteFamilyι K i :=
+lemma _root_.Stacks.CochainComplex.ι_sigmaIsoDiscreteFamily_hom (K : I → CochainComplex A ℤ) (i : I) :
+    Sigma.ι K i ≫ (Stacks.CochainComplex.sigmaIsoDiscreteFamily K).hom = Stacks.CochainComplex.discreteFamilyι K i :=
   IsColimit.comp_coconePointUniqueUpToIso_hom (colimit.isColimit (Discrete.functor K))
-    (isColimitDiscreteFamilyCocone K) ⟨i⟩
+    (Stacks.CochainComplex.isColimitDiscreteFamilyCocone K) ⟨i⟩
 
 /-- `CochainComplex.sigmaIsoDiscreteFamily` identifies the coproduct of a family of morphisms
 with the degreewise colimit of the corresponding morphism of complexes of diagrams. -/
-lemma sigmaMap_comp_sigmaIsoDiscreteFamily_hom {K L : I → CochainComplex A ℤ}
+lemma _root_.Stacks.CochainComplex.sigmaMap_comp_sigmaIsoDiscreteFamily_hom {K L : I → CochainComplex A ℤ}
     (f : ∀ i, K i ⟶ L i) :
-    Limits.Sigma.map f ≫ (sigmaIsoDiscreteFamily L).hom =
-      (sigmaIsoDiscreteFamily K).hom ≫
+    Limits.Sigma.map f ≫ (Stacks.CochainComplex.sigmaIsoDiscreteFamily L).hom =
+      (Stacks.CochainComplex.sigmaIsoDiscreteFamily K).hom ≫
         ((colim : (Discrete I ⥤ A) ⥤ A).mapHomologicalComplex
-          (ComplexShape.up ℤ)).map (discreteFamilyMap f) := by
+          (ComplexShape.up ℤ)).map (Stacks.CochainComplex.discreteFamilyMap f) := by
   refine Limits.Sigma.hom_ext _ _ (fun i => ?_)
-  rw [← Category.assoc, Limits.Sigma.ι_map, Category.assoc, ι_sigmaIsoDiscreteFamily_hom,
-    ι_sigmaIsoDiscreteFamily_hom_assoc]
+  rw [← Category.assoc, Limits.Sigma.ι_map, Category.assoc, Stacks.CochainComplex.ι_sigmaIsoDiscreteFamily_hom,
+    Stacks.CochainComplex.ι_sigmaIsoDiscreteFamily_hom_assoc]
   refine HomologicalComplex.hom_ext _ _ (fun n => ?_)
-  exact (ι_colimMap ((discreteFamilyMap f).f n) ⟨i⟩).symm
+  exact (ι_colimMap ((Stacks.CochainComplex.discreteFamilyMap f).f n) ⟨i⟩).symm
 
 /-- **Grothendieck's axiom AB4 for quasi-isomorphisms: a coproduct of quasi-isomorphisms of
 cochain complexes is a quasi-isomorphism**, as soon as coproducts of that shape are exact. The
 coproduct is the degreewise colimit of the corresponding complex of diagrams
 (`CochainComplex.sigmaIsoDiscreteFamily`), exactness of the colimit makes it preserve homology,
 and a quasi-isomorphism of complexes of diagrams is one after evaluation at every index. -/
-theorem quasiIso_sigmaMap [HasFiniteLimits A] [HasExactColimitsOfShape (Discrete I) A]
+theorem _root_.Stacks.CochainComplex.quasiIso_sigmaMap [HasFiniteLimits A] [HasExactColimitsOfShape (Discrete I) A]
     {K L : I → CochainComplex A ℤ} (f : ∀ i, K i ⟶ L i) (hf : ∀ i, QuasiIso (f i)) :
     QuasiIso (Limits.Sigma.map f) := by
   have _hpres : (colim (J := Discrete I) (C := A)).PreservesHomology := by
@@ -772,14 +772,14 @@ theorem quasiIso_sigmaMap [HasFiniteLimits A] [HasExactColimitsOfShape (Discrete
     have : PreservesFiniteColimits (colim (J := Discrete I) (C := A)) :=
       PreservesColimitsOfSize.preservesFiniteColimits _
     infer_instance
-  have _hq : QuasiIso (discreteFamilyMap f) := by
+  have _hq : QuasiIso (Stacks.CochainComplex.discreteFamilyMap f) := by
     rw [HomologicalComplex.quasiIso_iff_evaluation]
     intro i
     exact hf i.as
-  have key : Limits.Sigma.map f = (sigmaIsoDiscreteFamily K).hom ≫
+  have key : Limits.Sigma.map f = (Stacks.CochainComplex.sigmaIsoDiscreteFamily K).hom ≫
       ((colim : (Discrete I ⥤ A) ⥤ A).mapHomologicalComplex
-        (ComplexShape.up ℤ)).map (discreteFamilyMap f) ≫ (sigmaIsoDiscreteFamily L).inv := by
-    rw [← Category.assoc, ← sigmaMap_comp_sigmaIsoDiscreteFamily_hom, Category.assoc,
+        (ComplexShape.up ℤ)).map (Stacks.CochainComplex.discreteFamilyMap f) ≫ (Stacks.CochainComplex.sigmaIsoDiscreteFamily L).inv := by
+    rw [← Category.assoc, ← Stacks.CochainComplex.sigmaMap_comp_sigmaIsoDiscreteFamily_hom, Category.assoc,
       Iso.hom_inv_id, Category.comp_id]
   rw [key]
   infer_instance
@@ -788,7 +788,7 @@ theorem quasiIso_sigmaMap [HasFiniteLimits A] [HasExactColimitsOfShape (Discrete
 is a quasi-isomorphism at a coproduct as soon as it is one at every summand.** The comparison
 maps `∐ T(N i) ⟶ T(∐ N)` are invertible, and a coproduct of quasi-isomorphisms is a
 quasi-isomorphism (`CochainComplex.quasiIso_sigmaMap`). -/
-theorem quasiIso_app_sigma [HasFiniteLimits A]
+theorem _root_.Stacks.CochainComplex.quasiIso_app_sigma [HasFiniteLimits A]
     [HasExactColimitsOfShape (Discrete I) A] {D : Type*} [Category* D]
     {T₁ T₂ : D ⥤ CochainComplex A ℤ} (η : T₁ ⟶ T₂)
     [PreservesColimitsOfShape (Discrete I) T₁] [PreservesColimitsOfShape (Discrete I) T₂]
@@ -800,7 +800,7 @@ theorem quasiIso_app_sigma [HasFiniteLimits A]
     rw [← Category.assoc, ι_comp_sigmaComparison, ← Category.assoc, Limits.Sigma.ι_map,
       Category.assoc, ι_comp_sigmaComparison]
     exact η.naturality (Sigma.ι N i)
-  have _hs : QuasiIso (Limits.Sigma.map (fun i => η.app (N i))) := quasiIso_sigmaMap _ h
+  have _hs : QuasiIso (Limits.Sigma.map (fun i => η.app (N i))) := Stacks.CochainComplex.quasiIso_sigmaMap _ h
   have _hc : QuasiIso (sigmaComparison T₁ N ≫ η.app (∐ N)) := by
     rw [hsq]; infer_instance
   exact quasiIso_of_comp_left (sigmaComparison T₁ N) (η.app (∐ N))
@@ -826,7 +826,7 @@ degree `-n`. -/
 abbrev mooreCochain (O : SimplexCategoryᵒᵖ ⥤ CommRingCat.{u}) :
     SMod O ⥤ CochainComplex AddCommGrpCat.{u} ℤ :=
   PresheafOfModules.toPresheaf (ringPresheaf O) ⋙
-    alternatingFaceMapCochainComplex AddCommGrpCat.{u}
+    AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}
 
 variable {O : SimplexCategoryᵒᵖ ⥤ CommRingCat.{u}} {B : CommRingCat.{u}}
   (φ : O ⟶ (Functor.const SimplexCategoryᵒᵖ).obj B)
@@ -845,7 +845,7 @@ def mooreCochainBaseChange :
   Functor.whiskerRight
     (Functor.whiskerRight (changeOfRingsAdjunction φ).unit
       (PresheafOfModules.toPresheaf (ringPresheaf O)))
-    (alternatingFaceMapCochainComplex AddCommGrpCat.{u})
+    (AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u})
 
 /-- Degreewise, base change along `φ` is Mathlib's extension of scalars. This holds by
 definition, and is what lets the row direction of the intended proof consume flatness through
@@ -871,17 +871,17 @@ set on a singleton; at `F = Δ[m]` such an `a` is
 `SSet.stdSimplex.homotopyEquivalences_hom_obj₀`. -/
 theorem quasiIso_mooreCochainBaseChange_app_free {F : SimplexCategoryᵒᵖ ⥤ Type u}
     {a : F ⟶ (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{u + 1}}
-    (ha : SimplicialObject.homotopyEquivalences (Type u) a)
-    (hφ : QuasiIso ((alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map (unitMap φ))) :
+    (ha : CategoryTheory.SimplicialObject.homotopyEquivalences (Type u) a)
+    (hφ : QuasiIso ((AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map (unitMap φ))) :
     QuasiIso ((mooreCochainBaseChange φ).app
       ((PresheafOfModules.free (ringPresheaf O)).obj F)) := by
-  have hcop : QuasiIso ((alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map
-      (Functor.copowerMap (unitMap φ) (𝟙 F))) :=
-    quasiIso_alternatingFaceMapCochainComplex_map_copowerMap _ ha hφ
+  have hcop : QuasiIso ((AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map
+      (CategoryTheory.Functor.copowerMap (unitMap φ) (𝟙 F))) :=
+    AlgebraicTopology.quasiIso_alternatingFaceMapCochainComplex_map_copowerMap _ ha hφ
   have key : (mooreCochainBaseChange φ).app ((PresheafOfModules.free (ringPresheaf O)).obj F) =
-      (alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map
+      (AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map
         ((PresheafOfModules.copowerFreeIso (ringPresheaf O) F).inv ≫
-          Functor.copowerMap (unitMap φ) (𝟙 F) ≫ (changeOfRingsFreeCopowerIso φ F).hom) := by
+          CategoryTheory.Functor.copowerMap (unitMap φ) (𝟙 F) ≫ (changeOfRingsFreeCopowerIso φ F).hom) := by
     rw [copowerFreeIso_unitMap_copowerMap, ← Category.assoc, Iso.inv_hom_id, Category.id_comp]
     rfl
   rw [key, Functor.map_comp, Functor.map_comp]
@@ -899,11 +899,11 @@ def stdSimplexZeroIsoConst :
 /-- **The base-change unit is a quasi-isomorphism at the free simplicial module on a standard
 simplex**, the standard simplices being contractible ([Stacks, Tag 08QD]). -/
 theorem quasiIso_mooreCochainBaseChange_app_freeStdSimplex (m : SimplexCategory)
-    (hφ : QuasiIso ((alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map (unitMap φ))) :
+    (hφ : QuasiIso ((AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map (unitMap φ))) :
     QuasiIso ((mooreCochainBaseChange φ).app
       ((PresheafOfModules.free (ringPresheaf O)).obj ((SSet.stdSimplex.{u}).obj m))) :=
   quasiIso_mooreCochainBaseChange_app_free φ
-    (SimplicialObject.homotopyEquivalences_iso_comp_iso (Iso.refl _)
+    (CategoryTheory.SimplicialObject.homotopyEquivalences_iso_comp_iso (Iso.refl _)
       ((SSet.stdSimplex.{u}).map (default : m ⟶ SimplexCategory.mk 0)) stdSimplexZeroIsoConst
       ((SSet.stdSimplex.homotopyEquivalences_hom_obj₀ m.len).1 _)) hφ
 
@@ -916,8 +916,8 @@ a quasi-isomorphism at each summand by
 coproducts to coproducts, and a coproduct of quasi-isomorphisms of cochain complexes of abelian
 groups is a quasi-isomorphism (`CochainComplex.quasiIso_sigmaMap`, Grothendieck's AB4). -/
 theorem quasiIso_mooreCochainBaseChange_app_stdCover (M : SMod O)
-    (hφ : QuasiIso ((alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map (unitMap φ))) :
-    QuasiIso ((mooreCochainBaseChange φ).app M.stdCover) :=
+    (hφ : QuasiIso ((AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map (unitMap φ))) :
+    QuasiIso ((mooreCochainBaseChange φ).app (Stacks.PresheafOfModules.stdCover M)) :=
   CochainComplex.quasiIso_app_sigma (mooreCochainBaseChange φ) _
     (fun m => quasiIso_mooreCochainBaseChange_app_freeStdSimplex φ m.obj.unop hφ)
 
@@ -942,64 +942,64 @@ variable {C : Type u₀} [SmallCategory C] {R : Cᵒᵖ ⥤ RingCat.{max u₀ u}
 sections over the representing object.** This is `PresheafOfModules.freeYonedaEquiv` with
 `CategoryTheory.yoneda` replaced by `CategoryTheory.uliftYoneda`, which is what makes it
 available when the hom universe of `C` is smaller than the universe of the presheaf of rings. -/
-def freeUliftYonedaEquiv' {M : PresheafOfModules.{max u₀ u} R} {X : C} :
+def _root_.Stacks.PresheafOfModules.freeUliftYonedaEquiv' {M : PresheafOfModules.{max u₀ u} R} {X : C} :
     ((free R).obj (uliftYoneda.{u}.obj X) ⟶ M) ≃ M.obj (op X) :=
   freeHomEquiv.trans uliftYonedaEquiv
 
 /-- `PresheafOfModules.freeUliftYonedaEquiv'` evaluates a map at the tautological generator. -/
-lemma freeUliftYonedaEquiv_apply' {M : PresheafOfModules.{max u₀ u} R} {X : C}
+lemma _root_.Stacks.PresheafOfModules.freeUliftYonedaEquiv_apply' {M : PresheafOfModules.{max u₀ u} R} {X : C}
     (ψ : (free R).obj (uliftYoneda.{u}.obj X) ⟶ M) :
-    freeUliftYonedaEquiv' ψ = ψ.app (op X) (ModuleCat.freeMk (ULift.up (𝟙 X))) :=
+    Stacks.PresheafOfModules.freeUliftYonedaEquiv' ψ = ψ.app (op X) (ModuleCat.freeMk (ULift.up (𝟙 X))) :=
   rfl
 
 /-- `PresheafOfModules.freeUliftYonedaEquiv'` is natural in the target. -/
-lemma freeUliftYonedaEquiv_comp' {M N : PresheafOfModules.{max u₀ u} R} {X : C}
+lemma _root_.Stacks.PresheafOfModules.freeUliftYonedaEquiv_comp' {M N : PresheafOfModules.{max u₀ u} R} {X : C}
     (m : (free R).obj (uliftYoneda.{u}.obj X) ⟶ M) (φ : M ⟶ N) :
-    freeUliftYonedaEquiv' (m ≫ φ) = φ.app _ (freeUliftYonedaEquiv' m) :=
+    Stacks.PresheafOfModules.freeUliftYonedaEquiv' (m ≫ φ) = φ.app _ (Stacks.PresheafOfModules.freeUliftYonedaEquiv' m) :=
   rfl
 
 /-- The map attached to a section carries the tautological generator to that section. -/
-lemma freeUliftYonedaEquiv_symm_app' (M : PresheafOfModules.{max u₀ u} R) (X : C)
+lemma _root_.Stacks.PresheafOfModules.freeUliftYonedaEquiv_symm_app' (M : PresheafOfModules.{max u₀ u} R) (X : C)
     (x : M.obj (op X)) :
-    (freeUliftYonedaEquiv'.symm x).app (op X) (ModuleCat.freeMk (ULift.up (𝟙 X))) = x := by
-  rw [← freeUliftYonedaEquiv_apply', Equiv.apply_symm_apply]
+    (Stacks.PresheafOfModules.freeUliftYonedaEquiv'.symm x).app (op X) (ModuleCat.freeMk (ULift.up (𝟙 X))) = x := by
+  rw [← Stacks.PresheafOfModules.freeUliftYonedaEquiv_apply', Equiv.apply_symm_apply]
 
 /-- **The free presheaf of modules on a universe-lifted representable is projective.** Maps out
 of it are the sections over the representing object, and an epimorphism of presheaves of modules
 is surjective on sections. -/
 @[sga "4 V 2.3.1"]
-instance uliftFreeYonedaProjective' (X : C) :
+instance _root_.Stacks.PresheafOfModules.uliftFreeYonedaProjective' (X : C) :
     Projective ((free R).obj (uliftYoneda.{u}.obj X)) where
   factors {_ _} g e he := by
     have := he
-    obtain ⟨y, hy⟩ := surjective_of_epi e (op X) (freeUliftYonedaEquiv' g)
-    exact ⟨freeUliftYonedaEquiv'.symm y, freeUliftYonedaEquiv'.injective <| by
-      rwa [freeUliftYonedaEquiv_comp', Equiv.apply_symm_apply]⟩
+    obtain ⟨y, hy⟩ := surjective_of_epi e (op X) (Stacks.PresheafOfModules.freeUliftYonedaEquiv' g)
+    exact ⟨Stacks.PresheafOfModules.freeUliftYonedaEquiv'.symm y, Stacks.PresheafOfModules.freeUliftYonedaEquiv'.injective <| by
+      rwa [Stacks.PresheafOfModules.freeUliftYonedaEquiv_comp', Equiv.apply_symm_apply]⟩
 
 /-- The coproduct, indexed by the sections of `M`, of the free presheaves of modules on the
 universe-lifted representables. At `C = Δ` the summands are the free presheaves of modules on
 the standard simplices, `SSet.stdSimplex` being `CategoryTheory.uliftYoneda` by definition. -/
-abbrev stdCover' (M : PresheafOfModules.{max u₀ u} R) : PresheafOfModules.{max u₀ u} R :=
+abbrev _root_.Stacks.PresheafOfModules.stdCover' (M : PresheafOfModules.{max u₀ u} R) : PresheafOfModules.{max u₀ u} R :=
   ∐ (fun m : M.Elements => (free R).obj (uliftYoneda.{u}.obj m.obj.unop))
 
 /-- The canonical map `PresheafOfModules.stdCover' M ⟶ M`, given on the summand indexed by a
 section by the map that section corresponds to under
 `PresheafOfModules.freeUliftYonedaEquiv'`. -/
-def fromStdCover' (M : PresheafOfModules.{max u₀ u} R) : M.stdCover' ⟶ M :=
-  Sigma.desc (fun m => freeUliftYonedaEquiv'.symm m.val)
+def _root_.Stacks.PresheafOfModules.fromStdCover' (M : PresheafOfModules.{max u₀ u} R) : (Stacks.PresheafOfModules.stdCover' M) ⟶ M :=
+  Sigma.desc (fun m => Stacks.PresheafOfModules.freeUliftYonedaEquiv'.symm m.val)
 
 /-- **`PresheafOfModules.fromStdCover'` is an epimorphism**: the summand indexed by a section
 already hits that section. -/
-instance epi_fromStdCover' (M : PresheafOfModules.{max u₀ u} R) : Epi M.fromStdCover' := by
+instance _root_.Stacks.PresheafOfModules.epi_fromStdCover' (M : PresheafOfModules.{max u₀ u} R) : Epi (Stacks.PresheafOfModules.fromStdCover' M) := by
   refine epi_of_surjective (fun X x => ⟨?_, ?_⟩)
   · exact (Sigma.ι (fun m : M.Elements =>
       (free R).obj (uliftYoneda.{u}.obj m.obj.unop)) (M.elementsMk X x)).app X
       (ModuleCat.freeMk (ULift.up (𝟙 X.unop)))
   · have h := ConcreteCategory.congr_hom
       ((evaluation R X ⋙ forget _).congr_map
-        (Sigma.ι_comp_desc (fun m : M.Elements => freeUliftYonedaEquiv'.symm m.val)
+        (Sigma.ι_comp_desc (fun m : M.Elements => Stacks.PresheafOfModules.freeUliftYonedaEquiv'.symm m.val)
           (M.elementsMk X x))) (ModuleCat.freeMk (ULift.up (𝟙 X.unop)))
-    exact h.trans (freeUliftYonedaEquiv_symm_app' M X.unop x)
+    exact h.trans (Stacks.PresheafOfModules.freeUliftYonedaEquiv_symm_app' M X.unop x)
 
 /-- **Presheaves of modules over a presheaf of rings on a category whose objects and morphisms
 form types in `Type 0` have enough projectives**, with no constraint relating the universe of
@@ -1009,8 +1009,8 @@ representables, and those are projective.
 
 `PresheafOfModules.enoughProjectives` is the same statement for a site whose universe equals
 that of the rings, which is the generality Mathlib's Yoneda presentation offers. -/
-instance enoughProjectives_of_smallType' : EnoughProjectives (PresheafOfModules.{max u₀ u} R) :=
-  ⟨fun M => ⟨{ p := M.stdCover', f := M.fromStdCover' }⟩⟩
+instance _root_.Stacks.PresheafOfModules.enoughProjectives_of_smallType' : EnoughProjectives (PresheafOfModules.{max u₀ u} R) :=
+  ⟨fun M => ⟨{ p := (Stacks.PresheafOfModules.stdCover' M), f := (Stacks.PresheafOfModules.fromStdCover' M) }⟩⟩
 
 end PresheafOfModules
 
@@ -1020,45 +1020,45 @@ variable {C : Type u₀} [SmallCategory C] (R : Cᵒᵖ ⥤ RingCat.{max u₀ u}
 
 /-- The inclusion of the structure presheaf into the free presheaf of modules on `F` as the
 summand indexed by a section `s` of `F`, read on underlying presheaves of abelian groups. -/
-def freeSingleHom' (X : Cᵒᵖ) (s : F.obj X) :
+def _root_.Stacks.PresheafOfModules.freeSingleHom' (X : Cᵒᵖ) (s : F.obj X) :
     ((toPresheaf R).obj (PresheafOfModules.unit R)).obj X ⟶
       ((toPresheaf R).obj ((free R).obj F)).obj X :=
   AddCommGrpCat.ofHom (Finsupp.singleAddHom s)
 
 /-- The component of `PresheafOfModules.copowerFreeIso'` at an object of the site. -/
-def copowerFreeIsoApp' (X : Cᵒᵖ) :
-    (((toPresheaf R).obj (PresheafOfModules.unit R)).copower F).obj X ≅
+def _root_.Stacks.PresheafOfModules.copowerFreeIsoApp' (X : Cᵒᵖ) :
+    ((Stacks.CategoryTheory.Functor.copower ((toPresheaf R).obj (PresheafOfModules.unit R)) F)).obj X ≅
       ((toPresheaf R).obj ((free R).obj F)).obj X :=
-  (AddCommGrpCat.finsuppCopowerIso
+  (Stacks.AddCommGrpCat.finsuppCopowerIso
     (((toPresheaf R).obj (PresheafOfModules.unit R)).obj X) (F.obj X)).symm
 
 /-- `PresheafOfModules.copowerFreeIsoApp'` carries the summand indexed by a section `s` to its
 image under `PresheafOfModules.freeSingleHom'`. -/
 @[reassoc]
-lemma ι_copowerFreeIsoApp_hom' (X : Cᵒᵖ) (s : F.obj X) :
+lemma _root_.Stacks.PresheafOfModules.ι_copowerFreeIsoApp_hom' (X : Cᵒᵖ) (s : F.obj X) :
     Sigma.ι (fun _ : F.obj X => ((toPresheaf R).obj (PresheafOfModules.unit R)).obj X) s ≫
-      (copowerFreeIsoApp' R F X).hom = freeSingleHom' R F X s :=
-  AddCommGrpCat.ι_finsuppCopowerIso_inv _ _ s
+      (Stacks.PresheafOfModules.copowerFreeIsoApp' R F X).hom = Stacks.PresheafOfModules.freeSingleHom' R F X s :=
+  Stacks.AddCommGrpCat.ι_finsuppCopowerIso_inv _ _ s
 
 /-- The summand inclusions of `PresheafOfModules.freeSingleHom'` are compatible with the
 restriction maps: restricting and then including at the restricted index agrees with including
 and then restricting. -/
-lemma freeSingleHom_naturality' {X Y : Cᵒᵖ} (f : X ⟶ Y) (s : F.obj X) :
-    ((toPresheaf R).obj (PresheafOfModules.unit R)).map f ≫ freeSingleHom' R F Y (F.map f s) =
-      freeSingleHom' R F X s ≫ ((toPresheaf R).obj ((free R).obj F)).map f :=
-  single_comp_map_free R F f s
+lemma _root_.Stacks.PresheafOfModules.freeSingleHom_naturality' {X Y : Cᵒᵖ} (f : X ⟶ Y) (s : F.obj X) :
+    ((toPresheaf R).obj (PresheafOfModules.unit R)).map f ≫ Stacks.PresheafOfModules.freeSingleHom' R F Y (F.map f s) =
+      Stacks.PresheafOfModules.freeSingleHom' R F X s ≫ ((toPresheaf R).obj ((free R).obj F)).map f :=
+  Stacks.PresheafOfModules.single_comp_map_free R F f s
 
 /-- **The underlying presheaf of abelian groups of the free presheaf of modules on a presheaf of
 sets `F` is the copower of the structure presheaf by `F`.** Over each object the free module on
 `F(X)` is the direct sum of `F(X)`-many copies of `R(X)`, and the restriction maps of the free
 presheaf of modules permute the summands along those of `F`. -/
-def copowerFreeIso' :
-    ((toPresheaf R).obj (PresheafOfModules.unit R)).copower F ≅
+def _root_.Stacks.PresheafOfModules.copowerFreeIso' :
+    (Stacks.CategoryTheory.Functor.copower ((toPresheaf R).obj (PresheafOfModules.unit R)) F) ≅
       (toPresheaf R).obj ((free R).obj F) :=
-  NatIso.ofComponents (copowerFreeIsoApp' R F) fun f => Sigma.hom_ext _ _ fun s => by
-    rw [Functor.copower_map, Sigma.ι_comp_map'_assoc, ι_copowerFreeIsoApp_hom',
-      ι_copowerFreeIsoApp_hom'_assoc]
-    exact freeSingleHom_naturality' R F f s
+  NatIso.ofComponents (Stacks.PresheafOfModules.copowerFreeIsoApp' R F) fun f => Sigma.hom_ext _ _ fun s => by
+    rw [Stacks.CategoryTheory.Functor.copower_map, Sigma.ι_comp_map'_assoc, Stacks.PresheafOfModules.ι_copowerFreeIsoApp_hom',
+      Stacks.PresheafOfModules.ι_copowerFreeIsoApp_hom'_assoc]
+    exact Stacks.PresheafOfModules.freeSingleHom_naturality' R F f s
 
 end PresheafOfModules
 
@@ -1127,7 +1127,7 @@ lemma smul_freeGenerator' {R : Cᵒᵖ ⥤ RingCat.{max u₀ u}} (F : Cᵒᵖ �
     (s : F.obj X) (r : R.obj X) :
     r • freeGenerator' F X s =
       (Finsupp.single s r : ((_root_.PresheafOfModules.free R).obj F).obj X) :=
-  _root_.PresheafOfModules.smul_freeMk_eq_single r s
+  Stacks.PresheafOfModules.smul_freeMk_eq_single r s
 
 /-- The inclusion of the structure presheaf of `O₂` into the base change of the free presheaf of
 modules on `F` as the summand indexed by a section `s` of `F`, namely `b ↦ b ⊗ s`. -/
@@ -1152,7 +1152,7 @@ open scoped Classical in
 object of the site: the base change `O₂(X) ⊗_{O₁(X)} (F(X) →₀ O₁(X))` is `F(X) →₀ O₂(X)`, which
 is the copower of `O₂(X)` by `F(X)`. -/
 noncomputable def changeOfRingsFreeCopowerIsoApp' (X : Cᵒᵖ) :
-    ((unitPresheaf' O₂).copower F).obj X ≅ (changeOfRingsFreePresheaf' θ F).obj X :=
+    ((CategoryTheory.Functor.copower (unitPresheaf' O₂) F)).obj X ≅ (changeOfRingsFreePresheaf' θ F).obj X :=
   letI := (θ.app X).hom.toAlgebra
   (AddCommGrpCat.finsuppCopowerIso ((unitPresheaf' O₂).obj X) (F.obj X)).symm ≪≫
     (TensorProduct.finsuppScalarRight (O₁.obj X) (O₂.obj X) (O₂.obj X)
@@ -1187,12 +1187,12 @@ restriction maps permute the summands along those of `F`.
 
 `PresheafOfModules.copowerFreeIso'` is the source half, the same statement with no base change. -/
 noncomputable def changeOfRingsFreeCopowerIso' :
-    (unitPresheaf' O₂).copower F ≅ changeOfRingsFreePresheaf' θ F :=
+    (CategoryTheory.Functor.copower (unitPresheaf' O₂) F) ≅ changeOfRingsFreePresheaf' θ F :=
   NatIso.ofComponents (changeOfRingsFreeCopowerIsoApp' θ F) (by
     intro X Y f
     apply Sigma.hom_ext
     intro s
-    rw [Functor.copower_map, Sigma.ι_comp_map'_assoc, ι_changeOfRingsFreeCopowerIsoApp_hom',
+    rw [CategoryTheory.Functor.copower_map, Sigma.ι_comp_map'_assoc, ι_changeOfRingsFreeCopowerIsoApp_hom',
       ι_changeOfRingsFreeCopowerIsoApp_hom'_assoc]
     let := (θ.app X).hom.toAlgebra
     let := (θ.app Y).hom.toAlgebra
@@ -1254,23 +1254,23 @@ of the augmentation.** Under `PresheafOfModules.copowerFreeIso'` and
 copower by `F` of the map of structure presheaves underlying `θ`. On sections, on the summand
 indexed by a section `s` of `F`, both sides send `r` to `θ(r) ⊗ s`. -/
 lemma copowerFreeIso_unitMap_copowerMap' :
-    Functor.copowerMap (unitMap' θ) (𝟙 F) ≫ (changeOfRingsFreeCopowerIso' θ F).hom =
-      (_root_.PresheafOfModules.copowerFreeIso' (ringPresheaf O₁) F).hom ≫ freeUnit' θ F := by
+    CategoryTheory.Functor.copowerMap (unitMap' θ) (𝟙 F) ≫ (changeOfRingsFreeCopowerIso' θ F).hom =
+      (Stacks.PresheafOfModules.copowerFreeIso' (ringPresheaf O₁) F).hom ≫ freeUnit' θ F := by
   apply NatTrans.ext
   funext X
   apply Sigma.hom_ext
   intro s
   let := (θ.app X).hom.toAlgebra
   ext r
-  have hL : (Functor.copowerMap (unitMap' θ) (𝟙 F)).app X
+  have hL : (CategoryTheory.Functor.copowerMap (unitMap' θ) (𝟙 F)).app X
         (Sigma.ι (fun _ : F.obj X => (unitPresheaf' O₁).obj X) s r) =
       Sigma.ι (fun _ : F.obj X => (unitPresheaf' O₂).obj X) s ((unitMap' θ).app X r) :=
-    apply_comp_of_comp_eq (Functor.ι_copowerMap_app (unitMap' θ) (𝟙 F) X s) r
-  have hR : (_root_.PresheafOfModules.copowerFreeIso' (ringPresheaf O₁) F).hom.app X
+    apply_comp_of_comp_eq (CategoryTheory.Functor.ι_copowerMap_app (unitMap' θ) (𝟙 F) X s) r
+  have hR : (Stacks.PresheafOfModules.copowerFreeIso' (ringPresheaf O₁) F).hom.app X
         (Sigma.ι (fun _ : F.obj X => (unitPresheaf' O₁).obj X) s r) =
       Finsupp.single s r :=
     apply_comp_of_comp_eq
-      (_root_.PresheafOfModules.ι_copowerFreeIsoApp_hom' (ringPresheaf O₁) F X s) r
+      (Stacks.PresheafOfModules.ι_copowerFreeIsoApp_hom' (ringPresheaf O₁) F X s) r
   have hι : (changeOfRingsFreeCopowerIso' θ F).hom.app X
         (Sigma.ι (fun _ : F.obj X => (unitPresheaf' O₂).obj X) s ((unitMap' θ).app X r)) =
       ((θ.app X).hom r) ⊗ₜ[O₁.obj X] (freeGenerator' F X s) :=
@@ -1308,7 +1308,7 @@ def mooreCochainBaseChange' :
   Functor.whiskerRight
     (Functor.whiskerRight (changeOfRingsAdjunction φ).unit
       (PresheafOfModules.toPresheaf (ringPresheaf O)))
-    (alternatingFaceMapCochainComplex AddCommGrpCat.{u})
+    (AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u})
 
 /-- Degreewise, base change along `φ` is Mathlib's extension of scalars. This holds by
 definition, and is what lets the row direction of the intended proof consume flatness through
@@ -1335,17 +1335,17 @@ set on a singleton; at `F = Δ[m]` such an `a` is
 `SSet.stdSimplex.homotopyEquivalences_hom_obj₀`. -/
 theorem quasiIso_mooreCochainBaseChange_app_free' {F : SimplexCategoryᵒᵖ ⥤ Type u}
     {a : F ⟶ (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{u + 1}}
-    (ha : SimplicialObject.homotopyEquivalences (Type u) a)
-    (hφ : QuasiIso ((alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map (unitMap' φ))) :
+    (ha : CategoryTheory.SimplicialObject.homotopyEquivalences (Type u) a)
+    (hφ : QuasiIso ((AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map (unitMap' φ))) :
     QuasiIso ((mooreCochainBaseChange' φ).app
       ((PresheafOfModules.free (ringPresheaf O)).obj F)) := by
-  have hcop : QuasiIso ((alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map
-      (Functor.copowerMap (unitMap' φ) (𝟙 F))) :=
-    quasiIso_alternatingFaceMapCochainComplex_map_copowerMap _ ha hφ
+  have hcop : QuasiIso ((AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map
+      (CategoryTheory.Functor.copowerMap (unitMap' φ) (𝟙 F))) :=
+    AlgebraicTopology.quasiIso_alternatingFaceMapCochainComplex_map_copowerMap _ ha hφ
   have key : (mooreCochainBaseChange' φ).app ((PresheafOfModules.free (ringPresheaf O)).obj F) =
-      (alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map
+      (AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map
         ((PresheafOfModules.copowerFreeIso' (ringPresheaf O) F).inv ≫
-          Functor.copowerMap (unitMap' φ) (𝟙 F) ≫ (changeOfRingsFreeCopowerIso' φ F).hom) := by
+          CategoryTheory.Functor.copowerMap (unitMap' φ) (𝟙 F) ≫ (changeOfRingsFreeCopowerIso' φ F).hom) := by
     rw [copowerFreeIso_unitMap_copowerMap', ← Category.assoc, Iso.inv_hom_id, Category.id_comp]
     rfl
   rw [key, Functor.map_comp, Functor.map_comp]
@@ -1355,11 +1355,11 @@ theorem quasiIso_mooreCochainBaseChange_app_free' {F : SimplexCategoryᵒᵖ ⥤
 /-- **The base-change unit is a quasi-isomorphism at the free simplicial module on a standard
 simplex**, the standard simplices being contractible ([Stacks, Tag 08QD]). -/
 theorem quasiIso_mooreCochainBaseChange_app_freeStdSimplex' (m : SimplexCategory)
-    (hφ : QuasiIso ((alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map (unitMap' φ))) :
+    (hφ : QuasiIso ((AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map (unitMap' φ))) :
     QuasiIso ((mooreCochainBaseChange' φ).app
       ((PresheafOfModules.free (ringPresheaf O)).obj ((SSet.stdSimplex.{u}).obj m))) :=
   quasiIso_mooreCochainBaseChange_app_free' φ
-    (SimplicialObject.homotopyEquivalences_iso_comp_iso (Iso.refl _)
+    (CategoryTheory.SimplicialObject.homotopyEquivalences_iso_comp_iso (Iso.refl _)
       ((SSet.stdSimplex.{u}).map (default : m ⟶ SimplexCategory.mk 0)) stdSimplexZeroIsoConst
       ((SSet.stdSimplex.homotopyEquivalences_hom_obj₀ m.len).1 _)) hφ
 
@@ -1372,8 +1372,8 @@ a quasi-isomorphism at each summand by
 coproducts to coproducts, and a coproduct of quasi-isomorphisms of cochain complexes of abelian
 groups is a quasi-isomorphism (`CochainComplex.quasiIso_sigmaMap`, Grothendieck's AB4). -/
 theorem quasiIso_mooreCochainBaseChange_app_stdCover' (M : SMod O)
-    (hφ : QuasiIso ((alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map (unitMap' φ))) :
-    QuasiIso ((mooreCochainBaseChange' φ).app M.stdCover') :=
+    (hφ : QuasiIso ((AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map (unitMap' φ))) :
+    QuasiIso ((mooreCochainBaseChange' φ).app (Stacks.PresheafOfModules.stdCover' M)) :=
   CochainComplex.quasiIso_app_sigma (mooreCochainBaseChange' φ) _
     (fun m => quasiIso_mooreCochainBaseChange_app_freeStdSimplex' φ m.obj.unop hφ)
 

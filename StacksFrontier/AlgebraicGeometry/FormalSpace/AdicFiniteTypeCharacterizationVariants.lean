@@ -23,7 +23,7 @@ end TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 variable {B S hS}
 

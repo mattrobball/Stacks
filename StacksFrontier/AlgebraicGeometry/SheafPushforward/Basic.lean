@@ -270,14 +270,14 @@ affine of finite type over a locally Noetherian base — and a finite direct ima
 module is coherent by [Stacks, Tag 01Y6]. -/
 theorem isCoherent_idealPowSmul_pushforward (f : Y ⟶ X) [IsFinite f] [IsAffine Y]
     [IsLocallyNoetherian X] (J : X.IdealSheafData) (ℱ : Y.Modules) [ℱ.IsQuasicoherent]
-    [ℱ.IsCoherent] :
-    (IdealPowerSmul.idealPowSmul J 1
-      ((Scheme.Modules.pushforward f).obj ℱ)).toSheafOfModules.IsCoherent := by
+    [(Root.SheafOfModules.IsCoherent ℱ)] :
+    (Root.SheafOfModules.IsCoherent (IdealPowerSmul.idealPowSmul J 1
+      ((Scheme.Modules.pushforward f).obj ℱ)).toSheafOfModules) := by
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsNoetherian Y := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian Y := ⟨⟩
   have : (IdealPowerSmul.idealPowSmul (J.comap f) 1 ℱ).toSheafOfModules.IsQuasicoherent :=
     IdealPowerSmul.isQuasicoherent_idealPowSmul (J.comap f) 1 ℱ
-  have : (IdealPowerSmul.idealPowSmul (J.comap f) 1 ℱ).toSheafOfModules.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (IdealPowerSmul.idealPowSmul (J.comap f) 1 ℱ).toSheafOfModules) :=
     IdealPowerSmul.isCoherent_idealPowSmul (J.comap f) 1 ℱ
   rw [idealPowSmul_pushforward_eq f J ℱ, toSheafOfModules_pushforwardSubmodule]
   exact FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite f _

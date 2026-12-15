@@ -25,15 +25,17 @@ scheme over `S`; every such open subspace is contained in it (Stacks 03JH).
 * [Stacks Project, Tag 03JH](https://stacks.math.columbia.edu/tag/03JH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The schematic locus of `F`: the union of all open subspaces of `F` which are represented
 by a scheme over `S`. -/
@@ -52,3 +54,4 @@ theorem le_schematicLocus (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (G : Subfu
 end AlgebraicGeometry.Space
 
 end
+end Stacks

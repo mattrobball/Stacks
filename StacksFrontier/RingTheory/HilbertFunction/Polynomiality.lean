@@ -19,6 +19,7 @@ The four-term class identity for multiplication by `xʳ`, the `x`-power inductio
 the main theorem `hilbertFun_isNumericalPolynomial` (Stacks Proposition 10.58.7, Tag 00K1).
 -/
 
+namespace Stacks
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
 universe u
@@ -744,3 +745,5 @@ theorem hilbertFun_isNumericalPolynomial (hneg : ∀ d : ℤ, d < 0 → 𝒮 d =
   exact numpoly_of_diff (hilbertFun 𝒮 ℳ hneg) (hilbertFun_diff_isNumericalPolynomial 𝒮 ℳ hneg hgen)
 
 end Main
+end
+end Stacks

@@ -89,16 +89,18 @@ instances of this library (**Stacks 06F0** and **Stacks 0428**), so
 * [Stacks Project, Tag 0DUD](https://stacks.math.columbia.edu/tag/0DUD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.CatFiberedInGroupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.CatFiberedInGroupoids
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Open immersions and isomorphisms as smooth monomorphisms -/
 
@@ -144,7 +146,7 @@ composed with it being a smooth chart of the target. Conversely a smooth
 monomorphism is an open immersion (Stacks 025G), hence étale (Stacks 0CIP), and a monomorphism is
 universally injective, so Stacks 05W5 for 1-morphisms representable by algebraic spaces applies. -/
 theorem isEquivalence_iff_isSmooth_and_isMonomorphism_and_isSurjective (f : 𝒳 ⟶ 𝒴) :
-    (CatFiberedInGroupoids.homFunctor f.hom).IsEquivalence ↔
+    (homFunctor f.hom).IsEquivalence ↔
       IsSmooth B S hS f ∧ IsMonomorphism B S hS f ∧ IsSurjective B S hS f :=
   ⟨fun hf => ⟨isSmooth_of_isEquivalence B S hS f hf,
       isMonomorphism_of_full_and_faithful B S hS f inferInstance inferInstance,
@@ -169,10 +171,10 @@ ambient 1-morphism `f'` is. -/
 @[stacks 0CJC "isomorphism"]
 theorem isEquivalence_iff_isEquivalence_ambient
     {iB : ℬ ⟶ ℬ'} {pX' : 𝒳' ⟶ ℬ'} {pY' : 𝒴' ⟶ ℬ'}
-    {PX : Bicategory.TwoCommSq pX' iB} {PY : Bicategory.TwoCommSq pY' iB}
+    {PX : CategoryTheory.Bicategory.TwoCommSq pX' iB} {PY : CategoryTheory.Bicategory.TwoCommSq pY' iB}
     {f : PX.pt ⟶ PY.pt} {f' : 𝒳' ⟶ 𝒴'}
     (hiB : IsThickening iB)
-    (hcartX : Bicategory.IsTwoFibreProduct PX) (hcartY : Bicategory.IsTwoFibreProduct PY)
+    (hcartX : CategoryTheory.Bicategory.IsTwoFibreProduct PX) (hcartY : CategoryTheory.Bicategory.IsTwoFibreProduct PY)
     (houter : f' ≫ pY' ≅ pX')
     (hrestrict : f ≫ PY.fst ≅ PX.fst ≫ f')
     (hinner : f ≫ PY.snd ≅ PX.snd)
@@ -182,14 +184,14 @@ theorem isEquivalence_iff_isEquivalence_ambient
     (hYft : IsLocallyOfFiniteType B S hS pY')
     (hXflat : IsFlat B S hS pX')
     (hXfp : IsLocallyOfFinitePresentation B S hS pX') :
-    (CatFiberedInGroupoids.homFunctor f.hom).IsEquivalence ↔
-      (CatFiberedInGroupoids.homFunctor f'.hom).IsEquivalence := by
+    (homFunctor f.hom).IsEquivalence ↔
+      (homFunctor f'.hom).IsEquivalence := by
   have hiX : Stack.IsThickening PX.fst :=
     Stack.isThickening_baseChange B S hS iB pX' PX.swap
-      (Bicategory.isTwoFibreProduct_swap hcartX) hiB
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hcartX) hiB
   have hiY : Stack.IsThickening PY.fst :=
     Stack.isThickening_baseChange B S hS iB pY' PY.swap
-      (Bicategory.isTwoFibreProduct_swap hcartY) hiB
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hcartY) hiB
   rw [isEquivalence_iff_isSmooth_and_isMonomorphism_and_isSurjective,
     isEquivalence_iff_isSmooth_and_isMonomorphism_and_isSurjective,
     isSmooth_iff_isSmooth_ambient B S hS hiB hcartX hcartY houter hrestrict hinner hcoh hYft
@@ -206,10 +208,10 @@ theorem isEquivalence_iff_isEquivalence_ambient
 @[stacks 0CJC "open immersion"]
 theorem isOpenImmersion_iff_isOpenImmersion_ambient
     {iB : ℬ ⟶ ℬ'} {pX' : 𝒳' ⟶ ℬ'} {pY' : 𝒴' ⟶ ℬ'}
-    {PX : Bicategory.TwoCommSq pX' iB} {PY : Bicategory.TwoCommSq pY' iB}
+    {PX : CategoryTheory.Bicategory.TwoCommSq pX' iB} {PY : CategoryTheory.Bicategory.TwoCommSq pY' iB}
     {f : PX.pt ⟶ PY.pt} {f' : 𝒳' ⟶ 𝒴'}
     (hiB : IsThickening iB)
-    (hcartX : Bicategory.IsTwoFibreProduct PX) (hcartY : Bicategory.IsTwoFibreProduct PY)
+    (hcartX : CategoryTheory.Bicategory.IsTwoFibreProduct PX) (hcartY : CategoryTheory.Bicategory.IsTwoFibreProduct PY)
     (houter : f' ≫ pY' ≅ pX')
     (hrestrict : f ≫ PY.fst ≅ PX.fst ≫ f')
     (hinner : f ≫ PY.snd ≅ PX.snd)
@@ -235,10 +237,10 @@ syntomicity of morphisms of algebraic spaces, which is how the source defines a 
 @[stacks 0CJC "syntomic"]
 theorem hasPropertyOnSomeSmoothDiagram_isSyntomic_iff_ambient
     {iB : ℬ ⟶ ℬ'} {pX' : 𝒳' ⟶ ℬ'} {pY' : 𝒴' ⟶ ℬ'}
-    {PX : Bicategory.TwoCommSq pX' iB} {PY : Bicategory.TwoCommSq pY' iB}
+    {PX : CategoryTheory.Bicategory.TwoCommSq pX' iB} {PY : CategoryTheory.Bicategory.TwoCommSq pY' iB}
     {f : PX.pt ⟶ PY.pt} {f' : 𝒳' ⟶ 𝒴'}
     (hiB : IsThickening iB)
-    (hcartX : Bicategory.IsTwoFibreProduct PX) (hcartY : Bicategory.IsTwoFibreProduct PY)
+    (hcartX : CategoryTheory.Bicategory.IsTwoFibreProduct PX) (hcartY : CategoryTheory.Bicategory.IsTwoFibreProduct PY)
     (houter : f' ≫ pY' ≅ pX')
     (hrestrict : f ≫ PY.fst ≅ PX.fst ≫ f')
     (hinner : f ≫ PY.snd ≅ PX.snd)
@@ -258,3 +260,4 @@ theorem hasPropertyOnSomeSmoothDiagram_isSyntomic_iff_ambient
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

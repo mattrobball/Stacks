@@ -47,7 +47,7 @@ an equality of morphisms of sheaves of sets which holds on every stalk holds out
 @[expose] public noncomputable section
 
 open CategoryTheory Limits CategoryTheory.Sheaf TopologicalSpace
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 
 universe w v u t
 
@@ -62,15 +62,15 @@ variable {D : Type u} [Category.{v} D] [HasFiniteProducts D]
 
 /-- Every element of `P` of a binary product is a pair of elements. -/
 private theorem exists_prodObjMk {X Y : D} (s : P.obj (X ⨯ Y)) :
-    ∃ (x : P.obj X) (y : P.obj Y), s = Functor.prodObjMk x y :=
-  ⟨_, _, (Functor.prodObjMk_map_fst_map_snd s).symm⟩
+    ∃ (x : P.obj X) (y : P.obj Y), s = CategoryTheory.Functor.prodObjMk x y :=
+  ⟨_, _, (CategoryTheory.Functor.prodObjMk_map_fst_map_snd s).symm⟩
 
 /-- Two morphisms out of `(X ⨯ Y) ⨯ Z` have the same image under a finite-product-preserving
 functor to types as soon as those images agree on the elements coming from a triple. -/
 lemma map_ext_prodProd {X Y Z E : D} {m m' : (X ⨯ Y) ⨯ Z ⟶ E}
     (h : ∀ (x : P.obj X) (y : P.obj Y) (z : P.obj Z),
-      P.map m (Functor.prodObjMk (Functor.prodObjMk x y) z) =
-        P.map m' (Functor.prodObjMk (Functor.prodObjMk x y) z)) :
+      P.map m (CategoryTheory.Functor.prodObjMk (CategoryTheory.Functor.prodObjMk x y) z) =
+        P.map m' (CategoryTheory.Functor.prodObjMk (CategoryTheory.Functor.prodObjMk x y) z)) :
     P.map m = P.map m' := by
   refine ConcreteCategory.hom_ext _ _ fun s ↦ ?_
   obtain ⟨p, z, rfl⟩ := exists_prodObjMk P s
@@ -81,8 +81,8 @@ lemma map_ext_prodProd {X Y Z E : D} {m m' : (X ⨯ Y) ⨯ Z ⟶ E}
 functor to types as soon as those images agree on the elements coming from a triple. -/
 lemma map_ext_prodProd' {X Y Z E : D} {m m' : X ⨯ (Y ⨯ Z) ⟶ E}
     (h : ∀ (x : P.obj X) (y : P.obj Y) (z : P.obj Z),
-      P.map m (Functor.prodObjMk x (Functor.prodObjMk y z)) =
-        P.map m' (Functor.prodObjMk x (Functor.prodObjMk y z))) :
+      P.map m (CategoryTheory.Functor.prodObjMk x (CategoryTheory.Functor.prodObjMk y z)) =
+        P.map m' (CategoryTheory.Functor.prodObjMk x (CategoryTheory.Functor.prodObjMk y z))) :
     P.map m = P.map m' := by
   refine ConcreteCategory.hom_ext _ _ fun s ↦ ?_
   obtain ⟨x, p, rfl⟩ := exists_prodObjMk P s
@@ -98,57 +98,57 @@ section Obj
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget RingCat.{w})] [J.HasSheafCompose (forget AddCommGrpCat.{w})]
   (R : Sheaf J RingCat.{w}) {A B N : SheafOfModules.{w} R}
-  (q : moduleSheaf R A ⨯ moduleSheaf R B ⟶ moduleSheaf R N)
+  (q : CategoryTheory.Sheaf.moduleSheaf R A ⨯ CategoryTheory.Sheaf.moduleSheaf R B ⟶ CategoryTheory.Sheaf.moduleSheaf R N)
   (P : Sheaf J (Type w) ⥤ Type t) [PreservesFiniteProducts P]
 
 /-- The value of a pairing of the underlying sheaves of sets on a pair of elements of the images
 of those sheaves under a finite-product-preserving functor `P` to types. For `P` the sections
 over an object this is `pairingApp`, and for `P` a stalk functor it is the induced map on
 stalks. -/
-def pairingObj (x : P.obj (moduleSheaf R A)) (y : P.obj (moduleSheaf R B)) :
-    P.obj (moduleSheaf R N) :=
-  P.map q (Functor.prodObjMk x y)
+def pairingObj (x : P.obj (CategoryTheory.Sheaf.moduleSheaf R A)) (y : P.obj (CategoryTheory.Sheaf.moduleSheaf R B)) :
+    P.obj (CategoryTheory.Sheaf.moduleSheaf R N) :=
+  P.map q (CategoryTheory.Functor.prodObjMk x y)
 
 /-- A pairing of the underlying sheaves of sets is **bilinear on `P`-elements** when the map
 `pairingObj` it induces is additive and compatible with scalars in each argument, for the module
 structures that `P` transports from the sheaves of modules. -/
 def IsBilinearPairingObj : Prop :=
-  letI := Sheaf.ringObjRing R P
-  letI := Sheaf.moduleObjAddCommGroup R A P
-  letI := Sheaf.moduleObjAddCommGroup R B P
-  letI := Sheaf.moduleObjAddCommGroup R N P
-  letI := Sheaf.moduleObjModule R A P
-  letI := Sheaf.moduleObjModule R B P
-  letI := Sheaf.moduleObjModule R N P
-  (∀ (x x' : P.obj (moduleSheaf R A)) (y : P.obj (moduleSheaf R B)),
+  letI := CategoryTheory.Sheaf.ringObjRing R P
+  letI := CategoryTheory.Sheaf.moduleObjAddCommGroup R A P
+  letI := CategoryTheory.Sheaf.moduleObjAddCommGroup R B P
+  letI := CategoryTheory.Sheaf.moduleObjAddCommGroup R N P
+  letI := CategoryTheory.Sheaf.moduleObjModule R A P
+  letI := CategoryTheory.Sheaf.moduleObjModule R B P
+  letI := CategoryTheory.Sheaf.moduleObjModule R N P
+  (∀ (x x' : P.obj (CategoryTheory.Sheaf.moduleSheaf R A)) (y : P.obj (CategoryTheory.Sheaf.moduleSheaf R B)),
       pairingObj R q P (x + x') y = pairingObj R q P x y + pairingObj R q P x' y) ∧
-    (∀ (x : P.obj (moduleSheaf R A)) (y y' : P.obj (moduleSheaf R B)),
+    (∀ (x : P.obj (CategoryTheory.Sheaf.moduleSheaf R A)) (y y' : P.obj (CategoryTheory.Sheaf.moduleSheaf R B)),
       pairingObj R q P x (y + y') = pairingObj R q P x y + pairingObj R q P x y') ∧
-    (∀ (r : P.obj (Sheaf.ringSheaf R)) (x : P.obj (moduleSheaf R A))
-        (y : P.obj (moduleSheaf R B)),
+    (∀ (r : P.obj (CategoryTheory.Sheaf.ringSheaf R)) (x : P.obj (CategoryTheory.Sheaf.moduleSheaf R A))
+        (y : P.obj (CategoryTheory.Sheaf.moduleSheaf R B)),
       pairingObj R q P (r • x) y = r • pairingObj R q P x y) ∧
-    (∀ (r : P.obj (Sheaf.ringSheaf R)) (x : P.obj (moduleSheaf R A))
-        (y : P.obj (moduleSheaf R B)),
+    (∀ (r : P.obj (CategoryTheory.Sheaf.ringSheaf R)) (x : P.obj (CategoryTheory.Sheaf.moduleSheaf R A))
+        (y : P.obj (CategoryTheory.Sheaf.moduleSheaf R B)),
       pairingObj R q P x (r • y) = r • pairingObj R q P x y)
 
 /-- `IsBilinearPairingObj` spelled through the transported operations themselves, which is the
 form the proofs below use. -/
 lemma isBilinearPairingObj_iff :
     IsBilinearPairingObj R q P ↔
-      (∀ (x x' : P.obj (moduleSheaf R A)) (y : P.obj (moduleSheaf R B)),
-          pairingObj R q P (Sheaf.moduleAddObj R A P x x') y =
-            Sheaf.moduleAddObj R N P (pairingObj R q P x y) (pairingObj R q P x' y)) ∧
-        (∀ (x : P.obj (moduleSheaf R A)) (y y' : P.obj (moduleSheaf R B)),
-            pairingObj R q P x (Sheaf.moduleAddObj R B P y y') =
-              Sheaf.moduleAddObj R N P (pairingObj R q P x y) (pairingObj R q P x y')) ∧
-          (∀ (r : P.obj (Sheaf.ringSheaf R)) (x : P.obj (moduleSheaf R A))
-              (y : P.obj (moduleSheaf R B)),
-              pairingObj R q P (Sheaf.moduleSMulObj R A P r x) y =
-                Sheaf.moduleSMulObj R N P r (pairingObj R q P x y)) ∧
-            (∀ (r : P.obj (Sheaf.ringSheaf R)) (x : P.obj (moduleSheaf R A))
-                (y : P.obj (moduleSheaf R B)),
-                pairingObj R q P x (Sheaf.moduleSMulObj R B P r y) =
-                  Sheaf.moduleSMulObj R N P r (pairingObj R q P x y)) :=
+      (∀ (x x' : P.obj (CategoryTheory.Sheaf.moduleSheaf R A)) (y : P.obj (CategoryTheory.Sheaf.moduleSheaf R B)),
+          pairingObj R q P (CategoryTheory.Sheaf.moduleAddObj R A P x x') y =
+            CategoryTheory.Sheaf.moduleAddObj R N P (pairingObj R q P x y) (pairingObj R q P x' y)) ∧
+        (∀ (x : P.obj (CategoryTheory.Sheaf.moduleSheaf R A)) (y y' : P.obj (CategoryTheory.Sheaf.moduleSheaf R B)),
+            pairingObj R q P x (CategoryTheory.Sheaf.moduleAddObj R B P y y') =
+              CategoryTheory.Sheaf.moduleAddObj R N P (pairingObj R q P x y) (pairingObj R q P x y')) ∧
+          (∀ (r : P.obj (CategoryTheory.Sheaf.ringSheaf R)) (x : P.obj (CategoryTheory.Sheaf.moduleSheaf R A))
+              (y : P.obj (CategoryTheory.Sheaf.moduleSheaf R B)),
+              pairingObj R q P (CategoryTheory.Sheaf.moduleSMulObj R A P r x) y =
+                CategoryTheory.Sheaf.moduleSMulObj R N P r (pairingObj R q P x y)) ∧
+            (∀ (r : P.obj (CategoryTheory.Sheaf.ringSheaf R)) (x : P.obj (CategoryTheory.Sheaf.moduleSheaf R A))
+                (y : P.obj (CategoryTheory.Sheaf.moduleSheaf R B)),
+                pairingObj R q P x (CategoryTheory.Sheaf.moduleSMulObj R B P r y) =
+                  CategoryTheory.Sheaf.moduleSMulObj R N P r (pairingObj R q P x y)) :=
   Iff.rfl
 
 end Obj
@@ -160,7 +160,7 @@ section Forward
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget RingCat.{w})] [J.HasSheafCompose (forget AddCommGrpCat.{w})]
   (R : Sheaf J RingCat.{w}) {A B N : SheafOfModules.{w} R}
-  (q : moduleSheaf R A ⨯ moduleSheaf R B ⟶ moduleSheaf R N)
+  (q : CategoryTheory.Sheaf.moduleSheaf R A ⨯ CategoryTheory.Sheaf.moduleSheaf R B ⟶ CategoryTheory.Sheaf.moduleSheaf R N)
   (P : Sheaf J (Type w) ⥤ Type t) [PreservesFiniteProducts P]
 
 /-- A bilinear pairing is bilinear on the elements of the image of any finite-product-preserving
@@ -176,20 +176,20 @@ lemma IsBilinearPairing.isBilinearPairingObj (h : IsBilinearPairing R q) :
   refine ⟨fun x x' y ↦ ?_, fun x y y' ↦ ?_, fun r x y ↦ ?_, fun r x y ↦ ?_⟩
   on_goal 1 =>
     have := ConcreteCategory.congr_hom (congrArg P.map hal)
-      (Functor.prodObjMk (Functor.prodObjMk x x') y)
+      (CategoryTheory.Functor.prodObjMk (CategoryTheory.Functor.prodObjMk x x') y)
   on_goal 2 =>
     have := ConcreteCategory.congr_hom (congrArg P.map har)
-      (Functor.prodObjMk x (Functor.prodObjMk y y'))
+      (CategoryTheory.Functor.prodObjMk x (CategoryTheory.Functor.prodObjMk y y'))
   on_goal 3 =>
     have := ConcreteCategory.congr_hom (congrArg P.map hsl)
-      (Functor.prodObjMk (Functor.prodObjMk r x) y)
+      (CategoryTheory.Functor.prodObjMk (CategoryTheory.Functor.prodObjMk r x) y)
   on_goal 4 =>
     have := ConcreteCategory.congr_hom (congrArg P.map hsr)
-      (Functor.prodObjMk x (Functor.prodObjMk r y))
+      (CategoryTheory.Functor.prodObjMk x (CategoryTheory.Functor.prodObjMk r y))
   all_goals
-    simpa only [pairingObj, Sheaf.moduleAddObj, Sheaf.moduleSMulObj, Functor.map_comp_apply,
-      Functor.map_prodMap_apply, Functor.map_lift_apply, Functor.map_fst_prodObjMk,
-      Functor.map_snd_prodObjMk, CategoryTheory.Functor.map_id, types_id_apply] using this
+    simpa only [pairingObj, CategoryTheory.Sheaf.moduleAddObj, CategoryTheory.Sheaf.moduleSMulObj, Functor.map_comp_apply,
+      CategoryTheory.Functor.map_prodMap_apply, CategoryTheory.Functor.map_lift_apply, CategoryTheory.Functor.map_fst_prodObjMk,
+      CategoryTheory.Functor.map_snd_prodObjMk, CategoryTheory.Functor.map_id, types_id_apply] using this
 
 end Forward
 
@@ -200,7 +200,7 @@ section Criterion
 variable {C : Type u} [Category.{v} C] [LocallySmall.{w} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget RingCat.{w})] [J.HasSheafCompose (forget AddCommGrpCat.{w})]
   (R : Sheaf J RingCat.{w}) {A B N : SheafOfModules.{w} R}
-  (q : moduleSheaf R A ⨯ moduleSheaf R B ⟶ moduleSheaf R N)
+  (q : CategoryTheory.Sheaf.moduleSheaf R A ⨯ CategoryTheory.Sheaf.moduleSheaf R B ⟶ CategoryTheory.Sheaf.moduleSheaf R N)
 
 /-- **The stalk criterion over a site with enough points.** A pairing of the underlying sheaves
 of sets which is bilinear on the stalk at every point of a conservative family is bilinear. -/
@@ -227,9 +227,9 @@ theorem isBilinearPairing_of_forall_sheafFiber
     refine map_ext_prodProd' _ fun x r y ↦ ?_
     have := H.2.2.2 r x y
   all_goals
-    simpa only [Functor.map_comp_apply, Functor.map_prodMap_apply, Functor.map_lift_apply,
-      Functor.map_fst_prodObjMk, Functor.map_snd_prodObjMk, CategoryTheory.Functor.map_id,
-      types_id_apply, pairingObj, Sheaf.moduleAddObj, Sheaf.moduleSMulObj] using this
+    simpa only [Functor.map_comp_apply, CategoryTheory.Functor.map_prodMap_apply, CategoryTheory.Functor.map_lift_apply,
+      CategoryTheory.Functor.map_fst_prodObjMk, CategoryTheory.Functor.map_snd_prodObjMk, CategoryTheory.Functor.map_id,
+      types_id_apply, pairingObj, CategoryTheory.Sheaf.moduleAddObj, CategoryTheory.Sheaf.moduleSMulObj] using this
 
 /-- Over a site with a conservative family of points, bilinearity is exactly bilinearity on
 every stalk. -/
@@ -251,7 +251,7 @@ variable {X : TopCat.{u}}
   [(Opens.grothendieckTopology X).HasSheafCompose (forget RingCat.{u})]
   [(Opens.grothendieckTopology X).HasSheafCompose (forget AddCommGrpCat.{u})]
   (R : Sheaf (Opens.grothendieckTopology X) RingCat.{u}) {A B N : SheafOfModules.{u} R}
-  (q : moduleSheaf R A ⨯ moduleSheaf R B ⟶ moduleSheaf R N)
+  (q : CategoryTheory.Sheaf.moduleSheaf R A ⨯ CategoryTheory.Sheaf.moduleSheaf R B ⟶ CategoryTheory.Sheaf.moduleSheaf R N)
 
 /-- The stalk at a point of a topological space, as a functor on sheaves of sets, in the shape
 of the fibre functor at the point of the site of opens that `x` determines. -/

@@ -74,9 +74,10 @@ it carries no hypothesis the comparison does not already have.
 * [Stacks Project, Tag 03FD](https://stacks.math.columbia.edu/tag/03FD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.SectionsBaseChange (baseRestrictScalars baseExtendScalars)
 open Stacks.Cohomology.ModuleComparison (rightDerivedEvaluationForgetIso
   isZero_rightDerivedSections_iff_isZero_cohomologyPresheaf)
@@ -85,6 +86,7 @@ open Stacks.Cohomology.TerminalCohomology (subsingleton_H_iff_subsingleton_H'_to
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -99,9 +101,9 @@ This is [Stacks, Tag 03FD] together with the identification of the global `Sheaf
 value of the cohomology presheaf at the terminal open; both are available as equivalences, so
 this is their composition. -/
 public theorem firstStructureSheafCohomologyVanishes_iff_isZero_rightDerivedEvaluation
-    (X : Scheme.{u}) :
+    (X : AlgebraicGeometry.Scheme.{u}) :
     FirstStructureSheafCohomologyVanishes X ↔
-      IsZero (((SheafOfModules.evaluation.{u} X.ringCatSheaf
+      IsZero (((_root_.SheafOfModules.evaluation.{u} X.ringCatSheaf
         (op (⊤ : Opens X))).rightDerived 1).obj (SheafOfModules.unit X.ringCatSheaf)) := by
   let _ : EnoughInjectives (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :=
     IsGrothendieckAbelian.enoughInjectives
@@ -129,24 +131,25 @@ The comparison `Γ(T, ⊤) ⊗_{Γ(S, ⊤)} H¹(X, 𝒪_X) ≅ H¹(Y, p^*𝒪_X)
 `AlgebraicGeometry.nonempty_cohomologyBaseChangeIso`; its left-hand side is zero because the two
 change-of-rings functors are additive, and its right-hand side is `H¹(Y, 𝒪_Y)` because
 `p^*𝒪_X ≅ 𝒪_Y`. See the module docstring for why no `@[stacks 02KH]` attribute is attached. -/
-public theorem firstStructureSheafCohomologyVanishes_of_isPullback {S T X Y : Scheme.{u}}
-    [IsAffine S] [IsAffine T] {q : T ⟶ S} [Flat q] {iX : X ⟶ S} [IsSeparated iX]
-    [QuasiCompact iX] {p : Y ⟶ X} {kY : Y ⟶ T} (H : IsPullback p kY iX q)
+public theorem firstStructureSheafCohomologyVanishes_of_isPullback {S T X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine T] {q : T ⟶ S} [AlgebraicGeometry.Flat q] {iX : X ⟶ S} [AlgebraicGeometry.IsSeparated iX]
+    [AlgebraicGeometry.QuasiCompact iX] {p : Y ⟶ X} {kY : Y ⟶ T} (H : IsPullback p kY iX q)
     (h : FirstStructureSheafCohomologyVanishes X) :
     FirstStructureSheafCohomologyVanishes Y := by
   have hX := (firstStructureSheafCohomologyVanishes_iff_isZero_rightDerivedEvaluation X).1 h
   obtain ⟨e⟩ := nonempty_cohomologyBaseChangeIso H (SheafOfModules.unit X.ringCatSheaf) 1
   have hR := ModuleCat.isZero_iff_subsingleton.1
     (((baseRestrictScalars iX ⋙ baseExtendScalars q).map_isZero hX).of_iso e.symm)
-  have hY' : IsZero (((SheafOfModules.evaluation.{u} Y.ringCatSheaf
+  have hY' : IsZero (((_root_.SheafOfModules.evaluation.{u} Y.ringCatSheaf
       (op (⊤ : Opens Y))).rightDerived 1).obj
-      ((Scheme.Modules.pullback p).obj (SheafOfModules.unit X.ringCatSheaf))) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback p).obj (SheafOfModules.unit X.ringCatSheaf))) :=
     ModuleCat.isZero_iff_subsingleton.2 hR
   exact (firstStructureSheafCohomologyVanishes_iff_isZero_rightDerivedEvaluation Y).2
-    (hY'.of_iso (((SheafOfModules.evaluation.{u} Y.ringCatSheaf
+    (hY'.of_iso (((_root_.SheafOfModules.evaluation.{u} Y.ringCatSheaf
       (op (⊤ : Opens Y))).rightDerived 1).mapIso
         (Stacks.PullbackAlgebra.pullbackUnitIso p.toLRSHom.toShHom)).symm)
 
 end AlgebraicGeometry
 
 end
+end Stacks

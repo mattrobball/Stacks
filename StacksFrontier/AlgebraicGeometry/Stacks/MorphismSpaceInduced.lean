@@ -70,15 +70,17 @@ the fibre; the second is surjectivity of naming,
 * [Stacks Project, Tag 0GQA](https://stacks.math.columbia.edu/tag/0GQA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
@@ -93,44 +95,44 @@ attached to a section, and the canonical object naming `sectionOfObj eF z h` is 
 `z` in the fibre of `p` over `W`, an isomorphism which `f` carries to the fibre of `q`. -/
 theorem inducedSpaceMap_app_sectionOfObj
     (eF : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver q
-      (presheafOfCategories (G ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
     (z : 𝒳) {W : BigFppfOver B S hS} (h : p.obj z = W) :
     (inducedSpaceMap B S hS F G p q eF eG f hf).app (op W)
-        (PresheafOfCategories.sectionOfObj eF z h) =
-      PresheafOfCategories.sectionOfObj eG (f.obj z)
+        (CategoryTheory.PresheafOfCategories.sectionOfObj eF z h) =
+      CategoryTheory.PresheafOfCategories.sectionOfObj eG (f.obj z)
         ((Functor.congr_obj hf z).trans h) := by
-  set x := PresheafOfCategories.sectionOfObj eF z h
+  set x := CategoryTheory.PresheafOfCategories.sectionOfObj eF z h
   -- the canonical object of `𝒳` over `W` attached to the section `x`
   set xa : 𝒳 := eF.inv.functor.obj ⟨W, Discrete.mk x⟩
   have hxaW : p.obj xa = W :=
     Functor.congr_obj eF.inv.w (⟨W, Discrete.mk x⟩ :
-      (presheafOfCategories (F ⋙ typeToCat)).obj)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj)
   -- for the canonical object the statement is `inducedSpaceMap_app`, transported along
   -- `sectionOfObj_eq_of_obj_eq` for the identity equivalence on the category of elements of `G`
   have key : (inducedSpaceMap B S hS F G p q eF eG f hf).app (op W) x =
-      PresheafOfCategories.sectionOfObj eG (f.obj xa)
+      CategoryTheory.PresheafOfCategories.sectionOfObj eG (f.obj xa)
         ((Functor.congr_obj hf xa).trans hxaW) :=
-    PresheafOfCategories.sectionOfObj_eq_of_obj_eq
+    CategoryTheory.PresheafOfCategories.sectionOfObj_eq_of_obj_eq
       (StacksRepresentableCFG.EquivalenceOver.refl _) eG
       (⟨W, Discrete.mk ((inducedSpaceMap B S hS F G p q eF eG f hf).app (op W) x)⟩ :
-        (presheafOfCategories (G ⋙ typeToCat)).obj)
+        (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).obj)
       (f.obj xa) rfl ((Functor.congr_obj hf xa).trans hxaW)
       (inducedSpaceMap_app B S hS F G p q eF eG f hf W x)
   refine key.trans ?_
   -- `z` and the canonical object name the same section, hence are isomorphic in the fibre
-  have hinv : PresheafOfCategories.sectionOfObj eF xa hxaW = x :=
-    PresheafOfCategories.sectionOfObj_inv_obj eF (⟨W, Discrete.mk x⟩ :
-      (presheafOfCategories (F ⋙ typeToCat)).obj)
+  have hinv : CategoryTheory.PresheafOfCategories.sectionOfObj eF xa hxaW = x :=
+    CategoryTheory.PresheafOfCategories.sectionOfObj_inv_obj eF (⟨W, Discrete.mk x⟩ :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj)
   have izx : (Functor.Fiber.mk h : p.Fiber W) ≅ Functor.Fiber.mk hxaW :=
-    PresheafOfCategories.fiberIsoOfSectionOfObj_eq eF h hxaW hinv.symm
+    CategoryTheory.PresheafOfCategories.fiberIsoOfSectionOfObj_eq eF h hxaW hinv.symm
   -- push that isomorphism through `f` and name the section at both ends
   have iyz : (Functor.Fiber.mk ((Functor.congr_obj hf z).trans h) : q.Fiber W) ≅
       Functor.Fiber.mk ((Functor.congr_obj hf xa).trans hxaW) :=
-    (Functor.fiberFunctorOfCompEq hf W).mapIso izx
-  exact (PresheafOfCategories.sectionOfObj_eq_of_fiberIso eG _ _ iyz).symm
+    (CategoryTheory.Functor.fiberFunctorOfCompEq hf W).mapIso izx
+  exact (CategoryTheory.PresheafOfCategories.sectionOfObj_eq_of_fiberIso eG _ _ iyz).symm
 
 /-- **The induced morphism of representing presheaves is the only one computed by naming
 sections.** A morphism `m : F ⟶ G` which carries the section named by every object `z` of `𝒳` to
@@ -142,18 +144,18 @@ every section, and `AlgebraicGeometry.Space.inducedSpaceMap_app_sectionOfObj` sa
 morphism takes those prescribed values. -/
 theorem eq_inducedSpaceMap_of_app_sectionOfObj
     (eF : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver q
-      (presheafOfCategories (G ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p) (m : F ⟶ G)
     (hm : ∀ (z : 𝒳) (W : BigFppfOver B S hS) (h : p.obj z = W),
-      m.app (op W) (PresheafOfCategories.sectionOfObj eF z h) =
-        PresheafOfCategories.sectionOfObj eG (f.obj z)
+      m.app (op W) (CategoryTheory.PresheafOfCategories.sectionOfObj eF z h) =
+        CategoryTheory.PresheafOfCategories.sectionOfObj eG (f.obj z)
           ((Functor.congr_obj hf z).trans h)) :
     m = inducedSpaceMap B S hS F G p q eF eG f hf := by
   ext W s
   obtain ⟨W⟩ := W
-  obtain ⟨z, h, rfl⟩ := PresheafOfCategories.exists_sectionOfObj eF (W := W) s
+  obtain ⟨z, h, rfl⟩ := CategoryTheory.PresheafOfCategories.exists_sectionOfObj eF (W := W) s
   exact (hm z W h).trans
     (inducedSpaceMap_app_sectionOfObj B S hS F G p q eF eG f hf z h).symm
 
@@ -166,14 +168,14 @@ algebraic spaces determined by a 1-morphism `f : 𝒳 ⥤ 𝒴` over the site ca
 named by an object `z` of `𝒳` to the section of `Y` named by `f z`. -/
 theorem inducedSpacesHom_hom_app_sectionOfObj
     (eF : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (X.obj ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (X.obj ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver q
-      (presheafOfCategories (Y.obj ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Y.obj ⋙ typeToCat)).p)
     (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
     (z : 𝒳) {W : BigFppfOver B S hS} (h : p.obj z = W) :
     (inducedSpacesHom B S hS p q eF eG f hf).hom.app (op W)
-        (PresheafOfCategories.sectionOfObj eF z h) =
-      PresheafOfCategories.sectionOfObj eG (f.obj z)
+        (CategoryTheory.PresheafOfCategories.sectionOfObj eF z h) =
+      CategoryTheory.PresheafOfCategories.sectionOfObj eG (f.obj z)
         ((Functor.congr_obj hf z).trans h) :=
   inducedSpaceMap_app_sectionOfObj B S hS X.obj Y.obj p q eF eG f hf z h
 
@@ -198,14 +200,14 @@ such hypothesis is carried. -/
   named sections"]
 theorem eq_inducedSpacesHom_iff_forall_sectionOfObj
     (eF : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (X.obj ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (X.obj ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver q
-      (presheafOfCategories (Y.obj ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Y.obj ⋙ typeToCat)).p)
     (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p) (g : X ⟶ Y) :
     g = inducedSpacesHom B S hS p q eF eG f hf ↔
       ∀ (z : 𝒳) (W : BigFppfOver B S hS) (h : p.obj z = W),
-        g.hom.app (op W) (PresheafOfCategories.sectionOfObj eF z h) =
-          PresheafOfCategories.sectionOfObj eG (f.obj z)
+        g.hom.app (op W) (CategoryTheory.PresheafOfCategories.sectionOfObj eF z h) =
+          CategoryTheory.PresheafOfCategories.sectionOfObj eG (f.obj z)
             ((Functor.congr_obj hf z).trans h) := by
   constructor
   · rintro rfl z W h
@@ -218,6 +220,7 @@ end Spaces
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -239,13 +242,13 @@ presheaves is determined by those values. -/
 @[stacks 04SW "the bijection is the morphism of representing presheaves induced by the
   1-morphism"]
 theorem morphismSpaceEquiv_eq_inducedSpaceMap
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, w} (BigFppfOver B S hS))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, w} (BigFppfOver B S hS))
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eX : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eY : StacksRepresentableCFG.EquivalenceOver
-      𝒴.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+      𝒴.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (Φ : {H : 𝒳.val.obj ⥤ 𝒴.val.obj // H ⋙ 𝒴.val.p = 𝒳.val.p}) :
     morphismSpaceEquiv B S hS 𝒳 𝒴 F G eX eY (Quotient.mk _ Φ) =
       Space.inducedSpaceMap B S hS F G 𝒳.val.p 𝒴.val.p eX eY Φ.val Φ.property :=
@@ -255,3 +258,4 @@ theorem morphismSpaceEquiv_eq_inducedSpaceMap
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

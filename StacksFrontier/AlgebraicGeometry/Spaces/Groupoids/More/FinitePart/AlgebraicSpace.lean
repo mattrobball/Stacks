@@ -62,9 +62,10 @@ projection étale; étaleness of the projection is then Stacks 03FS, condition (
 * [Stacks Project, Tag 04QG](https://stacks.math.columbia.edu/tag/04QG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -282,3 +283,4 @@ theorem isEtale_baseMap_finiteOpenSubspacePresheaf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

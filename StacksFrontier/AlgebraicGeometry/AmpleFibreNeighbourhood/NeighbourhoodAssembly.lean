@@ -165,9 +165,9 @@ Both spellings occur among the inputs of this file — the lifting hypothesis de
 the bridge between them is used repeatedly below. -/
 theorem pullbackSection_top_eq_pullbackGlobalSections {X Y : Scheme.{u}} (g : Y ⟶ X)
     (M : X.Modules) (h : (⊤ : Y.Opens) ≤ g ⁻¹ᵁ (⊤ : X.Opens)) (s : Γ(M, ⊤)) :
-    Scheme.Modules.pullbackSection g M ⊤ ⊤ h s = pullbackGlobalSections g M s :=
-  (Scheme.Modules.pullbackSection_top g M h s).trans
-    (SectionsEqualizer.pullbackGlobalSections_unit g M s).symm
+    AlgebraicGeometry.Scheme.Modules.pullbackSection g M ⊤ ⊤ h s = AlgebraicGeometry.pullbackGlobalSections g M s :=
+  (AlgebraicGeometry.Scheme.Modules.pullbackSection_top g M h s).trans
+    (AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_unit g M s).symm
 
 /-- **An identity between global sections across an isomorphism of modules, read backwards.**  If
 `e` carries `x` to `z` then `e⁻¹` carries `z` back to `x`.  This is
@@ -176,7 +176,7 @@ the other direction is `private` where it is proved. -/
 theorem app_inv_of_app_hom {Z : Scheme.{u}} {A B : Z.Modules} (e : A ≅ B) {x : Γ(A, ⊤)}
     {z : Γ(B, ⊤)} (h : e.hom.app ⊤ x = z) : e.inv.app ⊤ z = x :=
   (congrArg (fun w => e.inv.app ⊤ w) h.symm).trans
-    (SectionsEqualizer.moduleIso_hom_inv_app e.symm x)
+    (AlgebraicGeometry.SectionsEqualizer.moduleIso_hom_inv_app e.symm x)
 
 /-- **The [Stacks, Tag 01ND] morphism depends on the generating family and not on the proof that
 it generates.**  Two generating families that are equal as families define the same morphism to
@@ -244,9 +244,9 @@ theorem app_pullbackCompIsoOfEq_pullbackSection {A B C : Scheme.{u}} (p : A ⟶ 
     {v : A ⟶ C} (hv : p ≫ q = v) (M : C.Modules) (V : C.Opens)
     (hq : (⊤ : B.Opens) ≤ q ⁻¹ᵁ V) (hvV : (⊤ : A.Opens) ≤ v ⁻¹ᵁ V) (s : Γ(M, V)) :
     (pullbackCompIsoOfEq p q hv M).hom.app ⊤
-        (pullbackGlobalSections p ((Scheme.Modules.pullback q).obj M)
-          (Scheme.Modules.pullbackSection q M V ⊤ hq s)) =
-      Scheme.Modules.pullbackSection v M V ⊤ hvV s := by
+        (AlgebraicGeometry.pullbackGlobalSections p ((Scheme.Modules.pullback q).obj M)
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection q M V ⊤ hq s)) =
+      AlgebraicGeometry.Scheme.Modules.pullbackSection v M V ⊤ hvV s := by
   have hpq : (⊤ : A.Opens) ≤ (p ≫ q) ⁻¹ᵁ V := by rwa [hv]
   have hptop : (⊤ : A.Opens) ≤ p ⁻¹ᵁ (⊤ : B.Opens) := by simp
   exact Eq.trans
@@ -255,11 +255,11 @@ theorem app_pullbackCompIsoOfEq_pullbackSection {A B C : Scheme.{u}} (p : A ⟶ 
         (((Scheme.Modules.pullbackComp p q).app M).hom.app ⊤ z))
       (pullbackSection_top_eq_pullbackGlobalSections p
         ((Scheme.Modules.pullback q).obj M) hptop
-        (Scheme.Modules.pullbackSection q M V ⊤ hq s)).symm)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection q M V ⊤ hq s)).symm)
     (Eq.trans
       (congrArg (fun z => ((Scheme.Modules.pullbackCongr hv).app M).hom.app ⊤ z)
-        (Scheme.Modules.pullbackSection_comp p q M V ⊤ ⊤ hq hptop hpq s))
-      (Scheme.Modules.pullbackSection_congr hv M V ⊤ hpq hvV s))
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection_comp p q M V ⊤ ⊤ hq hptop hpq s))
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection_congr hv M V ⊤ hpq hvV s))
 
 /-- **The global-sections case of
 `Stacks.AmpleFibreNeighbourhood.app_pullbackCompIsoOfEq_pullbackSection`.**  Restricting a global
@@ -270,20 +270,20 @@ section along `q` and then along `p` is restricting it along `v = p ≫ q`, once
 theorem app_pullbackCompIsoOfEq {A B C : Scheme.{u}} (p : A ⟶ B) (q : B ⟶ C) {v : A ⟶ C}
     (hv : p ≫ q = v) (M : C.Modules) (s : Γ(M, ⊤)) :
     (pullbackCompIsoOfEq p q hv M).hom.app ⊤
-        (pullbackGlobalSections p ((Scheme.Modules.pullback q).obj M)
-          (pullbackGlobalSections q M s)) =
-      pullbackGlobalSections v M s :=
+        (AlgebraicGeometry.pullbackGlobalSections p ((Scheme.Modules.pullback q).obj M)
+          (AlgebraicGeometry.pullbackGlobalSections q M s)) =
+      AlgebraicGeometry.pullbackGlobalSections v M s :=
   (congrArg (fun z => ((Scheme.Modules.pullbackCongr hv).app M).hom.app ⊤ z)
-      (SectionsEqualizer.pullbackGlobalSections_comp p q M s)).trans
-    (SectionsEqualizer.pullbackGlobalSections_congr hv M s)
+      (AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_comp p q M s)).trans
+    (AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_congr hv M s)
 
 /-- The inverse comparison carries the restriction along `v = p ≫ q` to the twofold restriction. -/
 private theorem inv_app_pullbackCompIsoOfEq_pullbackSection {A B C : Scheme.{u}} (p : A ⟶ B)
     (q : B ⟶ C) {v : A ⟶ C} (hv : p ≫ q = v) (M : C.Modules) (V : C.Opens)
     (hq : (⊤ : B.Opens) ≤ q ⁻¹ᵁ V) (hvV : (⊤ : A.Opens) ≤ v ⁻¹ᵁ V) (s : Γ(M, V)) :
-    (pullbackCompIsoOfEq p q hv M).inv.app ⊤ (Scheme.Modules.pullbackSection v M V ⊤ hvV s) =
-      pullbackGlobalSections p ((Scheme.Modules.pullback q).obj M)
-        (Scheme.Modules.pullbackSection q M V ⊤ hq s) :=
+    (pullbackCompIsoOfEq p q hv M).inv.app ⊤ (AlgebraicGeometry.Scheme.Modules.pullbackSection v M V ⊤ hvV s) =
+      AlgebraicGeometry.pullbackGlobalSections p ((Scheme.Modules.pullback q).obj M)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection q M V ⊤ hq s) :=
   app_inv_of_app_hom _ (app_pullbackCompIsoOfEq_pullbackSection p q hv M V hq hvV s)
 
 /-! ### The fibre as a scheme over the restrictions of `f` -/
@@ -459,15 +459,15 @@ theorem app_liftedFamilyIso (f : X ⟶ S) (L : X.Modules) [IsInvertibleModule X 
     (d : ℤ) (hU : (⊤ : (f ⁻¹ᵁ U).toScheme.Opens) ≤ (f ⁻¹ᵁ U).ι ⁻¹ᵁ (f ⁻¹ᵁ U))
     (a : Γ(tensorPowModule X L d, f ⁻¹ᵁ U)) :
     (liftedFamilyIso f L y hyU hyW d).hom.app ⊤
-        (Scheme.Modules.pullbackSection (f.fiberι y) (tensorPowModule X L d) (f ⁻¹ᵁ U) ⊤
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (f.fiberι y) (tensorPowModule X L d) (f ⁻¹ᵁ U) ⊤
           (Stacks.FormalFunctions.top_le_preimage_fiberι f y U hyU) a) =
-      pullbackGlobalSections (fibreToRestrictRestrict f y hyU hyW)
+      AlgebraicGeometry.pullbackGlobalSections (fibreToRestrictRestrict f y hyU hyW)
         (tensorPowModule ((f ∣_ U) ⁻¹ᵁ W).toScheme
           (pullbackModule ((f ∣_ U) ⁻¹ᵁ W).ι (pullbackModule (f ⁻¹ᵁ U).ι L)) d)
         ((restrictRestrictTwistIso f L W d).hom.app ⊤
-          (pullbackGlobalSections ((f ∣_ U) ⁻¹ᵁ W).ι
+          (AlgebraicGeometry.pullbackGlobalSections ((f ∣_ U) ⁻¹ᵁ W).ι
             ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj (tensorPowModule X L d))
-            (Scheme.Modules.pullbackSection (f ⁻¹ᵁ U).ι (tensorPowModule X L d)
+            (AlgebraicGeometry.Scheme.Modules.pullbackSection (f ⁻¹ᵁ U).ι (tensorPowModule X L d)
               (f ⁻¹ᵁ U) ⊤ hU a))) := by
   have h1 := inv_app_pullbackCompIsoOfEq_pullbackSection (fibreToRestrict f y hyU) (f ⁻¹ᵁ U).ι
     (fibreToRestrict_comp_ι f y hyU) (tensorPowModule X L d) (f ⁻¹ᵁ U) hU
@@ -479,9 +479,9 @@ theorem app_liftedFamilyIso (f : X ⟶ S) (L : X.Modules) [IsInvertibleModule X 
     (app_pullbackCompIsoOfEq (fibreToRestrictRestrict f y hyU hyW) ((f ∣_ U) ⁻¹ᵁ W).ι
       (fibreToRestrictRestrict_comp_ι f y hyU hyW)
       ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj (tensorPowModule X L d))
-      (Scheme.Modules.pullbackSection (f ⁻¹ᵁ U).ι (tensorPowModule X L d) (f ⁻¹ᵁ U) ⊤ hU a))
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection (f ⁻¹ᵁ U).ι (tensorPowModule X L d) (f ⁻¹ᵁ U) ⊤ hU a))
   calc (liftedFamilyIso f L y hyU hyW d).hom.app ⊤
-          (Scheme.Modules.pullbackSection (f.fiberι y) (tensorPowModule X L d) (f ⁻¹ᵁ U) ⊤
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection (f.fiberι y) (tensorPowModule X L d) (f ⁻¹ᵁ U) ⊤
             (Stacks.FormalFunctions.top_le_preimage_fiberι f y U hyU) a)
       = ((Scheme.Modules.pullback (fibreToRestrictRestrict f y hyU hyW)).mapIso
             (restrictRestrictTwistIso f L W d)).hom.app ⊤
@@ -491,20 +491,20 @@ theorem app_liftedFamilyIso (f : X ⟶ S) (L : X.Modules) [IsInvertibleModule X 
                 (tensorPowModule X L d))).inv.app ⊤
             ((pullbackCompIsoOfEq (fibreToRestrict f y hyU) (f ⁻¹ᵁ U).ι
                 (fibreToRestrict_comp_ι f y hyU) (tensorPowModule X L d)).inv.app ⊤
-              (Scheme.Modules.pullbackSection (f.fiberι y) (tensorPowModule X L d)
+              (AlgebraicGeometry.Scheme.Modules.pullbackSection (f.fiberι y) (tensorPowModule X L d)
                 (f ⁻¹ᵁ U) ⊤
                 (Stacks.FormalFunctions.top_le_preimage_fiberι f y U hyU) a))) := rfl
     _ = ((Scheme.Modules.pullback (fibreToRestrictRestrict f y hyU hyW)).mapIso
             (restrictRestrictTwistIso f L W d)).hom.app ⊤
-          (pullbackGlobalSections (fibreToRestrictRestrict f y hyU hyW)
+          (AlgebraicGeometry.pullbackGlobalSections (fibreToRestrictRestrict f y hyU hyW)
             ((Scheme.Modules.pullback ((f ∣_ U) ⁻¹ᵁ W).ι).obj
               ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj (tensorPowModule X L d)))
-            (pullbackGlobalSections ((f ∣_ U) ⁻¹ᵁ W).ι
+            (AlgebraicGeometry.pullbackGlobalSections ((f ∣_ U) ⁻¹ᵁ W).ι
               ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj (tensorPowModule X L d))
-              (Scheme.Modules.pullbackSection (f ⁻¹ᵁ U).ι (tensorPowModule X L d)
+              (AlgebraicGeometry.Scheme.Modules.pullbackSection (f ⁻¹ᵁ U).ι (tensorPowModule X L d)
                 (f ⁻¹ᵁ U) ⊤ hU a))) := by
         rw [h1, h2]
-    _ = _ := (pullbackGlobalSections_natural (fibreToRestrictRestrict f y hyU hyW)
+    _ = _ := (AlgebraicGeometry.pullbackGlobalSections_natural (fibreToRestrictRestrict f y hyU hyW)
         (restrictRestrictTwistIso f L W d).hom _).symm
 
 /-! ### Shrinking the base for sections given over the preimage of a neighbourhood -/
@@ -534,19 +534,19 @@ theorem exists_mem_generatesStalks_restrict (f : X ⟶ S) [UniversallyClosed f] 
     [IsInvertibleModule X M] (y : S) {U : S.Opens} (hyU : y ∈ U)
     (hU : (⊤ : (f ⁻¹ᵁ U).toScheme.Opens) ≤ (f ⁻¹ᵁ U).ι ⁻¹ᵁ (f ⁻¹ᵁ U)) {κ : Type*}
     (a : κ → Γ(M, f ⁻¹ᵁ U))
-    (hgen : GeneratesStalks fun i => Scheme.Modules.pullbackSection (f.fiberι y) M (f ⁻¹ᵁ U) ⊤
+    (hgen : GeneratesStalks fun i => AlgebraicGeometry.Scheme.Modules.pullbackSection (f.fiberι y) M (f ⁻¹ᵁ U) ⊤
       (Stacks.FormalFunctions.top_le_preimage_fiberι f y U hyU) (a i)) :
     ∃ W : U.toScheme.Opens, (⟨y, hyU⟩ : U.toScheme) ∈ W ∧
-      GeneratesStalks fun i => pullbackGlobalSections ((f ∣_ U) ⁻¹ᵁ W).ι
+      GeneratesStalks fun i => AlgebraicGeometry.pullbackGlobalSections ((f ∣_ U) ⁻¹ᵁ W).ι
         ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj M)
-        (Scheme.Modules.pullbackSection (f ⁻¹ᵁ U).ι M (f ⁻¹ᵁ U) ⊤ hU (a i)) := by
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (f ⁻¹ᵁ U).ι M (f ⁻¹ᵁ U) ⊤ hU (a i)) := by
   classical
   have hres := fun i => (inv_app_pullbackCompIsoOfEq_pullbackSection (fibreToRestrict f y hyU)
     (f ⁻¹ᵁ U).ι (fibreToRestrict_comp_ι f y hyU) M (f ⁻¹ᵁ U) hU
     (Stacks.FormalFunctions.top_le_preimage_fiberι f y U hyU) (a i)).symm
-  have hgen' : GeneratesStalks fun i => pullbackGlobalSections (fibreToRestrict f y hyU)
+  have hgen' : GeneratesStalks fun i => AlgebraicGeometry.pullbackGlobalSections (fibreToRestrict f y hyU)
       ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj M)
-      (Scheme.Modules.pullbackSection (f ⁻¹ᵁ U).ι M (f ⁻¹ᵁ U) ⊤ hU (a i)) := by
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection (f ⁻¹ᵁ U).ι M (f ⁻¹ᵁ U) ⊤ hU (a i)) := by
     rw [funext hres]
     exact Stacks.ProductFamilyTwist.generatesStalks_congr
       (pullbackCompIsoOfEq (fibreToRestrict f y hyU) (f ⁻¹ᵁ U).ι
@@ -556,7 +556,7 @@ theorem exists_mem_generatesStalks_restrict (f : X ⟶ S) [UniversallyClosed f] 
       simpa using congrArg (fun q => q.base p) (fiberMorphismRestrictIso f U y hyU).hom_inv_id⟩
   refine exists_mem_generatesStalks_pullbackGlobalSections (f ∣_ U)
     ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj M)
-    (fun i => Scheme.Modules.pullbackSection (f ⁻¹ᵁ U).ι M (f ⁻¹ᵁ U) ⊤ hU (a i))
+    (fun i => AlgebraicGeometry.Scheme.Modules.pullbackSection (f ⁻¹ᵁ U).ι M (f ⁻¹ᵁ U) ⊤ hU (a i))
     (⟨y, hyU⟩ : U.toScheme) fun x hx => ?_
   obtain ⟨z₀, hz₀⟩ := (Scheme.Hom.range_fiberι (f ∣_ U) (⟨y, hyU⟩ : U.toScheme)).ge hx
   obtain ⟨z, hz⟩ := hsurj z₀
@@ -564,10 +564,10 @@ theorem exists_mem_generatesStalks_restrict (f : X ⟶ S) [UniversallyClosed f] 
   refine ⟨i, ?_⟩
   have heq := Stacks.RatioPullback.nvOpen_pullbackGlobalSections (fibreToRestrict f y hyU)
     ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj M)
-    (Scheme.Modules.pullbackSection (f ⁻¹ᵁ U).ι M (f ⁻¹ᵁ U) ⊤ hU (a i))
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection (f ⁻¹ᵁ U).ι M (f ⁻¹ᵁ U) ⊤ hU (a i))
   have hi' : (fibreToRestrict f y hyU).base z ∈
       nvOpen ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj M)
-        (Scheme.Modules.pullbackSection (f ⁻¹ᵁ U).ι M (f ⁻¹ᵁ U) ⊤ hU (a i)) :=
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (f ⁻¹ᵁ U).ι M (f ⁻¹ᵁ U) ⊤ hU (a i)) :=
     cast (congrArg (fun O : (f.fiber y).Opens => z ∈ O) heq) hi
   have hbase : (fibreToRestrict f y hyU).base z = x := by
     have hcomp : (fibreToRestrict f y hyU).base z =
@@ -602,7 +602,7 @@ theorem exists_mem_isRelativelyAmple_of_exists_lift (f : X ⟶ S) [IsProper f]
       (t : Fin k → Γ((Scheme.Modules.pullback (f.fiberι y)).obj (tensorPowModule X L d), ⊤)),
       ∃ (U : S.Opens) (hy : y ∈ U)
         (a : Fin k → Γ(tensorPowModule X L d, f ⁻¹ᵁ U)),
-        ∀ i, Scheme.Modules.pullbackSection (f.fiberι y) (tensorPowModule X L d) (f ⁻¹ᵁ U) ⊤
+        ∀ i, AlgebraicGeometry.Scheme.Modules.pullbackSection (f.fiberι y) (tensorPowModule X L d) (f ⁻¹ᵁ U) ⊤
             (Stacks.FormalFunctions.top_le_preimage_fiberι f y U hy) (a i) = t i) :
     ∃ V : S.Opens, y ∈ V ∧
       Stacks.RelativeAmple.IsRelativelyAmple (f ∣_ V)
@@ -632,13 +632,13 @@ theorem exists_mem_isRelativelyAmple_of_exists_lift (f : X ⟶ S) [IsProper f]
         (pullbackTensorPowModuleIntIso (f.fiberι y) L (d : ℤ)).symm ht)
   -- Step 5: the endgame, over the twice-restricted morphism.
   have hgen₂ : GeneratesStalks fun i => (restrictRestrictTwistIso f L W (d : ℤ)).hom.app ⊤
-      (pullbackGlobalSections ((f ∣_ U) ⁻¹ᵁ W).ι
+      (AlgebraicGeometry.pullbackGlobalSections ((f ∣_ U) ⁻¹ᵁ W).ι
         ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj (tensorPowModule X L (d : ℤ)))
-        (Scheme.Modules.pullbackSection (f ⁻¹ᵁ U).ι (tensorPowModule X L (d : ℤ))
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (f ⁻¹ᵁ U).ι (tensorPowModule X L (d : ℤ))
           (f ⁻¹ᵁ U) ⊤ hU (a i))) :=
     Stacks.ProductFamilyTwist.generatesStalks_congr (restrictRestrictTwistIso f L W (d : ℤ))
       hgenW
-  have hgenpb := generatesStalks_pullbackGlobalSections'
+  have hgenpb := AlgebraicGeometry.generatesStalks_pullbackGlobalSections'
     (fibreToRestrictRestrict f y hyU hyW) _ _ hgen₂
   have hgenβ : GeneratesStalks fun i =>
       ((pullbackTensorPowModuleIntIso (f.fiberι y) L (d : ℤ)).symm ≪≫
@@ -646,13 +646,13 @@ theorem exists_mem_isRelativelyAmple_of_exists_lift (f : X ⟶ S) [IsProper f]
     Stacks.ProductFamilyTwist.generatesStalks_congr
       ((pullbackTensorPowModuleIntIso (f.fiberι y) L (d : ℤ)).symm ≪≫
         liftedFamilyIso f L y hyU hyW (d : ℤ)) ht
-  have hQ : (fun i => pullbackGlobalSections (fibreToRestrictRestrict f y hyU hyW)
+  have hQ : (fun i => AlgebraicGeometry.pullbackGlobalSections (fibreToRestrictRestrict f y hyU hyW)
         (tensorPowModule ((f ∣_ U) ⁻¹ᵁ W).toScheme
           (pullbackModule ((f ∣_ U) ⁻¹ᵁ W).ι (pullbackModule (f ⁻¹ᵁ U).ι L)) (d : ℤ))
         ((restrictRestrictTwistIso f L W (d : ℤ)).hom.app ⊤
-          (pullbackGlobalSections ((f ∣_ U) ⁻¹ᵁ W).ι
+          (AlgebraicGeometry.pullbackGlobalSections ((f ∣_ U) ⁻¹ᵁ W).ι
             ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj (tensorPowModule X L (d : ℤ)))
-            (Scheme.Modules.pullbackSection (f ⁻¹ᵁ U).ι (tensorPowModule X L (d : ℤ))
+            (AlgebraicGeometry.Scheme.Modules.pullbackSection (f ⁻¹ᵁ U).ι (tensorPowModule X L (d : ℤ))
               (f ⁻¹ᵁ U) ⊤ hU (a i))))) =
       fun i => ((pullbackTensorPowModuleIntIso (f.fiberι y) L (d : ℤ)).symm ≪≫
         liftedFamilyIso f L y hyU hyW (d : ℤ)).hom.app ⊤ (t i) := by
@@ -671,14 +671,14 @@ theorem exists_mem_isRelativelyAmple_of_exists_lift (f : X ⟶ S) [IsProper f]
     exact himm
   obtain ⟨u, hu, hsq⟩ := exists_isPreimmersion_fibreToRestrictRestrict_comp f y hyU hyW
   have := hu
-  have : IsPreimmersion (projectiveSpaceOverMap r u) :=
+  have : IsPreimmersion (AlgebraicGeometry.projectiveSpaceOverMap r u) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (isPullback_projectiveSpaceOverMap r u).flip inferInstance
+      (AlgebraicGeometry.isPullback_projectiveSpaceOverMap r u).flip inferInstance
   have hcomp := comp_toProjectiveSpaceOver _ hgen₂ ((f ∣_ U) ∣_ W) hsq hgenpb
   have hcomm : ((fiberMorphismRestrictIso (f ∣_ U) W (⟨y, hyU⟩ : U.toScheme) hyW).hom ≫
         (fiberMorphismRestrictIso f U y hyU).hom ≫
           toProjectiveSpaceOver _ hgenpb (f.fiberToSpecResidueField y)) ≫
-        projectiveSpaceOverMap r u =
+        AlgebraicGeometry.projectiveSpaceOverMap r u =
       ((f ∣_ U) ∣_ W).fiberι (⟨⟨y, hyU⟩, hyW⟩ : W.toScheme) ≫
         toProjectiveSpaceOver _ hgen₂ ((f ∣_ U) ∣_ W) := by
     rw [Category.assoc, Category.assoc, hcomp, reassoc_of% comp_fibreToRestrictRestrict]
@@ -704,8 +704,8 @@ theorem exists_mem_isRelativelyAmple_of_exists_lift (f : X ⟶ S) [IsProper f]
         ((fiberMorphismRestrictIso (f ∣_ U) W (⟨y, hyU⟩ : U.toScheme) hyW).hom ≫
           (fiberMorphismRestrictIso f U y hyU).hom ≫
             toProjectiveSpaceOver _ hgenpb (f.fiberToSpecResidueField y))
-        (projectiveSpaceOverMap r u) hcomm
-        (projectiveSpaceOverMap r u).isEmbedding.injective hinjψ hz)
+        (AlgebraicGeometry.projectiveSpaceOverMap r u) hcomm
+        (AlgebraicGeometry.projectiveSpaceOverMap r u).isEmbedding.injective hinjψ hz)
   -- Step 6: carry the conclusion back to an open of `S`.
   refine ⟨U.ι ''ᵁ (W.ι ''ᵁ V₃), ⟨⟨y, hyU⟩, ⟨⟨⟨y, hyU⟩, hyW⟩, hy₃, rfl⟩, rfl⟩, ?_⟩
   exact isRelativelyAmple_morphismRestrict_image f L (W.ι ''ᵁ V₃)

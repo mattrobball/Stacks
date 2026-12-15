@@ -54,9 +54,10 @@ applied there; stating the goal with that factor present, through `Functor.map_i
 * [Stacks Project, Tag 04JC](https://stacks.math.columbia.edu/tag/04JC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sites
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Sites
 
 universe u
 
@@ -186,3 +187,4 @@ end SimplicialSiteSituation
 end CategoryTheory
 
 end
+end Stacks

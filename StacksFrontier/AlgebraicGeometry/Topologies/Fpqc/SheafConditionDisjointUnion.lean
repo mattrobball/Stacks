@@ -67,15 +67,17 @@ is needed.
 * [Stacks Project, Tag 0APL](https://stacks.math.columbia.edu/tag/0APL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace BigFppfOver
 
@@ -101,17 +103,17 @@ theorem ofArrows_cofan_inj_mem_fppfPrecoverage {ι : Type v} [Finite ι]
     (W : ι → BigFppfOver B S hS) {c : Cofan W} (hc : IsColimit c) :
     Presieve.ofArrows (fun i ↦ (toScheme B S hS).obj (W i))
         (fun i ↦ (toScheme B S hS).map (c.inj i)) ∈
-      Scheme.fppfPrecoverage ((toScheme B S hS).obj c.pt) := by
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((toScheme B S hS).obj c.pt) := by
   obtain ⟨e, he⟩ := exists_iso_sigma_of_isColimit_cofan W hc
-  have hsurj : ∀ y : (∐ fun i ↦ (toScheme B S hS).obj (W i) : Scheme.{u}),
+  have hsurj : ∀ y : (∐ fun i ↦ (toScheme B S hS).obj (W i) : AlgebraicGeometry.Scheme.{u}),
       ∃ i : ι, y ∈ Set.range (Sigma.ι (fun i ↦ (toScheme B S hS).obj (W i)) i) :=
-    fun y ↦ (sigmaOpenCover _).exists_eq y
-  refine Scheme.zariskiPrecoverage_le_fppfPrecoverage _ ?_
-  rw [Scheme.ofArrows_mem_precoverage_iff]
+    fun y ↦ (AlgebraicGeometry.sigmaOpenCover _).exists_eq y
+  refine AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage _ ?_
+  rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
   refine ⟨fun x ↦ ?_, fun i ↦ ?_⟩
   · obtain ⟨i, z, hz⟩ := hsurj (e.inv x)
     refine ⟨i, z, ?_⟩
-    rw [← he i, Scheme.Hom.comp_apply, hz, ← Scheme.Hom.comp_apply, e.inv_hom_id]
+    rw [← he i, AlgebraicGeometry.Scheme.Hom.comp_apply, hz, ← AlgebraicGeometry.Scheme.Hom.comp_apply, e.inv_hom_id]
     rfl
   · rw [← he i]
     infer_instance
@@ -130,7 +132,7 @@ private theorem isSheafFor_ofArrows_of_mem_fppfPrecoverage (hF : IsAlgebraicSpac
     {X : BigFppfOver B S hS} {ι : Type*} (Z : ι → BigFppfOver B S hS) (u : ∀ j, Z j ⟶ X)
     (h : Presieve.ofArrows (fun j ↦ (BigFppfOver.toScheme B S hS).obj (Z j))
         (fun j ↦ (BigFppfOver.toScheme B S hS).map (u j)) ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj X)) :
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj X)) :
     Presieve.IsSheafFor F (Presieve.ofArrows Z u) :=
   (Presieve.isSheafFor_iff_generate _).mpr
     (((isSheaf_iff_isSheaf_of_type _ _).mp hF.isSheaf) _
@@ -143,7 +145,7 @@ theorem isSheafFor_empty_of_isInitial (hF : IsAlgebraicSpace B S hS F)
     (Z : ι → BigFppfOver B S hS) (u : ∀ j, Z j ⟶ I) :
     Presieve.IsSheafFor F (Presieve.ofArrows Z u) := by
   have hIe : IsEmpty ((BigFppfOver.toScheme B S hS).obj I) :=
-    isInitial_iff_isEmpty.mp ⟨hI.isInitialObj (BigFppfOver.toScheme B S hS) I⟩
+    AlgebraicGeometry.isInitial_iff_isEmpty.mp ⟨hI.isInitialObj (BigFppfOver.toScheme B S hS) I⟩
   refine hF.isSheafFor_ofArrows_of_mem_fppfPrecoverage Z u ?_
   have hbot : Presieve.ofArrows (fun j ↦ (BigFppfOver.toScheme B S hS).obj (Z j))
       (fun j ↦ (BigFppfOver.toScheme B S hS).map (u j)) = ⊥ := by
@@ -152,7 +154,7 @@ theorem isSheafFor_empty_of_isInitial (hF : IsAlgebraicSpace B S hS F)
     intro j
     exact (IsEmpty.false j).elim
   rw [hbot]
-  exact Scheme.bot_mem_precoverage _ _
+  exact AlgebraicGeometry.Scheme.bot_mem_precoverage _ _
 
 /-- An algebraic space satisfies the sheaf condition for the injections of a finite coproduct
 cofan of the site. -/
@@ -199,14 +201,14 @@ morphism of schemes is surjective, flat and quasi-compact. -/
 @[sga "3 IV 6.3.1" "(ii), special case"]
 theorem isSheaf_fpqc_of_isSheafFor_singleton_affine (hF : IsAlgebraicSpace B S hS F)
     (h : ∀ ⦃Y T : BigFppfOver B S hS⦄ (f : T ⟶ Y),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Y) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-      Surjective ((BigFppfOver.toScheme B S hS).map f) →
-      Flat ((BigFppfOver.toScheme B S hS).map f) →
-      QuasiCompact ((BigFppfOver.toScheme B S hS).map f) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map f) →
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map f) →
+      AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map f) →
       Presieve.IsSheafFor F (Presieve.singleton f)) :
     Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F := by
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F := by
   refine hF.isSheaf_fpqc_of_isSheafFor_affine_flat_finite fun {Y} m W w hYaff hWaff hwflat
     hmem ↦ ?_
   set G := BigFppfOver.toScheme B S hS
@@ -219,28 +221,28 @@ theorem isSheaf_fpqc_of_isSheafFor_singleton_affine (hF : IsAlgebraicSpace B S h
     refine Sigma.hom_ext _ _ fun i ↦ ?_
     rw [← Category.assoc, he i, Sigma.ι_comp_desc, ← Functor.map_comp]
     exact congrArg G.map (Cofan.IsColimit.fac hc w i)
-  have hWaff' (i : Fin m) : IsAffine (G.obj (W i)) := hWaff i
-  have hTaff : IsAffine (G.obj (Cofan.mk (∐ W) (Sigma.ι W)).pt) :=
-    IsAffine.of_isIso e.inv
-  have hflat : Flat (G.map g) := by
-    have : Flat (Sigma.desc fun i ↦ G.map (w i)) := by
-      have hw (i : Fin m) : Flat (G.map (w i)) := hwflat i
+  have hWaff' (i : Fin m) : AlgebraicGeometry.IsAffine (G.obj (W i)) := hWaff i
+  have hTaff : AlgebraicGeometry.IsAffine (G.obj (Cofan.mk (∐ W) (Sigma.ι W)).pt) :=
+    AlgebraicGeometry.IsAffine.of_isIso e.inv
+  have hflat : AlgebraicGeometry.Flat (G.map g) := by
+    have : AlgebraicGeometry.Flat (Sigma.desc fun i ↦ G.map (w i)) := by
+      have hw (i : Fin m) : AlgebraicGeometry.Flat (G.map (w i)) := hwflat i
       infer_instance
     rw [hgdesc]
     infer_instance
   rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows] at hmem
   obtain ⟨-, hfl⟩ := hmem
-  obtain ⟨hjs, -⟩ := (Scheme.ofArrows_mem_precoverage_iff _).mp hfl
-  have hsurj : Surjective (G.map g) := by
-    have : Surjective (Sigma.desc fun i ↦ G.map (w i)) := by
+  obtain ⟨hjs, -⟩ := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).mp hfl
+  have hsurj : AlgebraicGeometry.Surjective (G.map g) := by
+    have : AlgebraicGeometry.Surjective (Sigma.desc fun i ↦ G.map (w i)) := by
       refine ⟨fun y ↦ ?_⟩
       obtain ⟨i, z, hzy⟩ := hjs y
       refine ⟨Sigma.ι (fun i ↦ G.obj (W i)) i z, ?_⟩
-      rw [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
       exact hzy
     rw [hgdesc]
     infer_instance
-  have hY' : IsAffine (G.obj Y) := hYaff
+  have hY' : AlgebraicGeometry.IsAffine (G.obj Y) := hYaff
   exact hF.isSheafFor_ofArrows_of_isSheafFor_singleton_cofanDesc W w hc
     (h g hYaff hTaff hsurj hflat inferInstance)
 
@@ -260,22 +262,22 @@ over `S`, given the following two hypotheses.
 theorem isSheaf_fpqc_of_isIndQuasiAffineHom_of_isEffectiveFpqcDescent
     (hF : IsAlgebraicSpace B S hS F)
     {U : BigFppfOver B S hS}
-    (hUsep : Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj U))
+    (hUsep : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj U))
     {u : yoneda.obj U ⟶ F}
-    (hus : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hus : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf u)
-    (hue : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hue : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf u)
     (hAPK : ∀ (T T' : BigFppfOver B S hS) (f : T' ⟶ T),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T') →
-      Surjective ((BigFppfOver.toScheme B S hS).map f) →
-      Flat ((BigFppfOver.toScheme B S hS).map f) →
-      QuasiCompact ((BigFppfOver.toScheme B S hS).map f) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') →
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map f) →
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map f) →
+      AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map f) →
       ∀ (U V : BigFppfOver B S hS) (u : yoneda.obj U ⟶ F) (q : V ⟶ U) (p : V ⟶ T')
       (c : yoneda.obj T' ⟶ F), IsPullback (yoneda.map q) (yoneda.map p) u c →
-      Surjective ((BigFppfOver.toScheme B S hS).map p) →
-      Etale ((BigFppfOver.toScheme B S hS).map p) →
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p) →
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) →
       _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map p) →
       IsIndQuasiAffineHom ((BigFppfOver.toScheme B S hS).map p) →
       yoneda.map (pullback.fst f f) ≫ c = yoneda.map (pullback.snd f f) ≫ c →
@@ -284,7 +286,7 @@ theorem isSheaf_fpqc_of_isIndQuasiAffineHom_of_isEffectiveFpqcDescent
         pullback.fst (pullback.snd f w) (pullback.snd f w) ≫ α.hom ≫ q =
           pullback.snd (pullback.snd f w) (pullback.snd f w) ≫ α.hom ≫ q) :
     Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F := by
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F := by
   refine hF.isSheaf_fpqc_of_isSheafFor_singleton_affine
     fun {Y T} f hYaff hTaff hsurj hflat hqc ↦ ?_
   exact hF.isSheafFor_singleton_of_isEffectiveFpqcDescent_of_atlas f hsurj hflat hqc
@@ -295,3 +297,4 @@ end IsAlgebraicSpace
 end AlgebraicGeometry
 
 end
+end Stacks

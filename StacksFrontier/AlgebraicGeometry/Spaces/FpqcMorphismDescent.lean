@@ -58,24 +58,26 @@ site's cutoff is again below it.
 * [Stacks Project, Tag 03MQ](https://stacks.math.columbia.edu/tag/03MQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
 private theorem contains_affineOpen
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (T : BigFppfOver B S hS)
     (V : ((BigFppfOver.toScheme B S hS).obj T).affineOpens) :
     B.Contains V.val.toScheme := by
-  change V.val.toScheme.size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size V.val.toScheme) < B.cutoff
   exact (Scheme.size_coe_opens_le _ V.val).trans_lt T.left.property
 
 private noncomputable def object_open
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (T : BigFppfOver B S hS)
     (V : ((BigFppfOver.toScheme B S hS).obj T).affineOpens) :
     BigFppfOver B S hS := by
@@ -83,7 +85,7 @@ private noncomputable def object_open
   exact Over.mk (m ≫ T.hom)
 
 private noncomputable def object_open_inclusion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (T : BigFppfOver B S hS)
     (V : ((BigFppfOver.toScheme B S hS).obj T).affineOpens) :
     object_open B S hS T V ⟶ T := by
@@ -92,7 +94,7 @@ private noncomputable def object_open_inclusion
   exact Over.homMk (B.inclusion.preimage m) (by simp [object_open, m])
 
 private theorem object_open_map_eq
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (T : BigFppfOver B S hS)
     (V : ((BigFppfOver.toScheme B S hS).obj T).affineOpens) :
     (BigFppfOver.toScheme B S hS).map
@@ -103,16 +105,16 @@ private theorem object_open_map_eq
   exact B.inclusion.map_preimage vhom
 
 private theorem ofArrows_object_open_mem_zariskiPrecoverage
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS) :
     Presieve.ofArrows
         (fun V : ((BigFppfOver.toScheme B S hS).obj T).affineOpens =>
           (BigFppfOver.toScheme B S hS).obj (object_open B S hS T V))
         (fun V => (BigFppfOver.toScheme B S hS).map (object_open_inclusion B S hS T V)) ∈
-      Scheme.zariskiPrecoverage ((BigFppfOver.toScheme B S hS).obj T) := by
+      AlgebraicGeometry.Scheme.zariskiPrecoverage ((BigFppfOver.toScheme B S hS).obj T) := by
   let Q := BigFppfOver.toScheme B S hS
-  rw [Scheme.zariskiPrecoverage,
-    Scheme.ofArrows_mem_precoverage_iff
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})]
+  rw [AlgebraicGeometry.Scheme.zariskiPrecoverage,
+    AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})]
   refine ⟨fun x => ?_, fun V => ?_⟩
   · obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
       (Q.obj T).isBasis_affineOpens.mem_nhds_iff.mp
@@ -132,7 +134,7 @@ private theorem yoneda_map_comp_lift_comp {C : Type*} [Category C] {F G : Cᵒ�
   rw [Category.assoc, hl, Functor.map_comp, Category.assoc]
 
 private theorem compatible_sections
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {X : I → AlgebraicSpaces B S hS}
     {Y Z : AlgebraicSpaces B S hS}
     (f : ∀ i, X i ⟶ Y) (g : ∀ i, X i ⟶ Z)
@@ -168,12 +170,12 @@ private theorem compatible_sections
     (by simpa [aa, bb] using congrArg (fun q : Tsp ⟶ Z => q.hom) hcomp)
 
 private theorem exists_cover_lift
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {X : I → AlgebraicSpaces B S hS} {Y : AlgebraicSpaces B S hS}
     (f : ∀ i, X i ⟶ Y) (hf : IsFpqcCovering B S hS (fun i => (f i).hom))
     (T : BigFppfOver B S hS) (y : Y.obj.obj (Opposite.op T)) :
     ∃ W : PreZeroHypercover.{u + 1} T,
-      W.presieve₀ ∈ (Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)) T ∧
+      W.presieve₀ ∈ (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)) T ∧
       ∀ p, ∃ (i : I) (l : yoneda.obj (W.X p) ⟶ (X i).obj),
         l ≫ (f i).hom = yoneda.map (W.f p) ≫ yonedaEquiv.symm y := by
   classical
@@ -198,23 +200,23 @@ private theorem exists_cover_lift
     f p := A.map ((E p.1).f p.2) ≫ O.f p.1
   }
   refine ⟨W, ?_, fun p => ?_⟩
-  · rw [Scheme.fpqcPrecoverage.mem_comap_iff]
+  · rw [AlgebraicGeometry.Scheme.fpqcPrecoverage.mem_comap_iff]
     let F := BigAffineFppf.toScheme B S hS
     have hEcover' (V : J) :
         Presieve.ofArrows (fun j => F.obj ((E V).X j))
           (fun j => F.map ((E V).f j)) ∈
-            Scheme.fpqcPrecoverage (Q.obj (O.X V)) := by
+            AlgebraicGeometry.Scheme.fpqcPrecoverage (Q.obj (O.X V)) := by
       have hEV : Presieve.map F (E V).presieve₀ ∈
-          Scheme.fpqcPrecoverage (Q.obj (O.X V)) := by
+          AlgebraicGeometry.Scheme.fpqcPrecoverage (Q.obj (O.X V)) := by
         convert hEcover V using 1 <;> rfl
       simpa [F, PreZeroHypercover.presieve₀_map] using hEV
     have hcomp :
         Presieve.ofArrows (fun p : Σ V : J, (E V).I₀ => F.obj ((E p.1).X p.2))
           (fun p => F.map ((E p.1).f p.2) ≫ Q.map (O.f p.1)) ∈
-            Scheme.fpqcPrecoverage Tsch :=
-      Precoverage.comp_mem_coverings (J := Scheme.fpqcPrecoverage)
+            AlgebraicGeometry.Scheme.fpqcPrecoverage Tsch :=
+      Precoverage.comp_mem_coverings (J := AlgebraicGeometry.Scheme.fpqcPrecoverage)
         (f := fun V : J => Q.map (O.f V))
-        (Scheme.zariskiPrecoverage_le_fpqcPrecoverage Tsch
+        (AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fpqcPrecoverage Tsch
           (ofArrows_object_open_mem_zariskiPrecoverage B S hS T))
         (g := fun V j => F.map ((E V).f j)) hEcover'
     simpa [W, F, A, Q, Tsch, BigAffineFppf.toScheme,
@@ -227,11 +229,11 @@ private theorem exists_cover_lift
     simpa [A, Functor.map_comp, Category.assoc] using hl
 
 private theorem map_eq_of_mem_cover
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {X : I → AlgebraicSpaces B S hS}
     {Y Z : AlgebraicSpaces B S hS}
     (hZ : Presieve.IsSheaf
-      (Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck Z.obj)
+      (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck Z.obj)
     (f : ∀ i, X i ⟶ Y) (g : ∀ i, X i ⟶ Z)
     (hg : ∀ i j,
       (ObjectProperty.homMk (pullback.fst (f i).hom (f j).hom) :
@@ -239,7 +241,7 @@ private theorem map_eq_of_mem_cover
       (ObjectProperty.homMk (pullback.snd (f i).hom (f j).hom) :
         AlgebraicSpaces.fiberProduct B S hS (f i) (f j) ⟶ X j) ≫ g j)
     {T : BigFppfOver B S hS} (y : Y.obj.obj (Opposite.op T)) (W : PreZeroHypercover.{u + 1} T)
-    (hW : W.presieve₀ ∈ (Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)) T)
+    (hW : W.presieve₀ ∈ (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)) T)
     (ix : W.I₀ → I) (lift : ∀ p, yoneda.obj (W.X p) ⟶ (X (ix p)).obj)
     (hlift : ∀ p, lift p ≫ (f (ix p)).hom = yoneda.map (W.f p) ≫ yonedaEquiv.symm y)
     (z : Z.obj.obj (Opposite.op T))
@@ -254,7 +256,7 @@ private theorem map_eq_of_mem_cover
     (IsPullback.of_hasPullback (W.f p) q).flip
   have hpullsheaf : (Presieve.ofArrows P rT).IsSheafFor Z.obj :=
     Presieve.IsSheaf.isSheafFor_of_mem_precoverage hZ
-      ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).mem_coverings_of_isPullback
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).mem_coverings_of_isPullback
         W.f hW q rT rW hPB)
   apply hpullsheaf.isSeparatedFor.ext
   intro R r hr
@@ -283,11 +285,11 @@ private theorem map_eq_of_mem_cover
   exact congrArg (Z.obj.map (eqToHom (Presieve.ofArrows.obj_idx hr).symm).op) hcanon
 
 private theorem existsUnique_localSection
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {X : I → AlgebraicSpaces B S hS}
     {Y Z : AlgebraicSpaces B S hS}
     (hZfpqc : Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) Z.obj)
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) Z.obj)
     (f : ∀ i, X i ⟶ Y)
     (hf : IsFpqcCovering B S hS (fun i => (f i).hom))
     (g : ∀ i, X i ⟶ Z)
@@ -305,7 +307,7 @@ private theorem existsUnique_localSection
   obtain ⟨W, hW, hWlift⟩ := exists_cover_lift B S hS f hf T y
   choose ix lift hlift using hWlift
   have hZ : Presieve.IsSheaf
-      (Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck Z.obj :=
+      (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck Z.obj :=
     (isSheaf_iff_isSheaf_of_type _ Z.obj).mp hZfpqc
   have hWsheaf : W.presieve₀.IsSheafFor Z.obj :=
     Presieve.IsSheaf.isSheafFor_of_mem_precoverage hZ hW
@@ -335,7 +337,7 @@ private theorem existsUnique_localSection
     fun z' hz' => hzu z' fun p => hz' (W.X p) (W.f p) (ix p) (lift p) (hlift p)⟩
 
 private theorem localSection_map
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {X : I → AlgebraicSpaces B S hS} {Y Z : AlgebraicSpaces B S hS}
     (f : ∀ i, X i ⟶ Y) (g : ∀ i, X i ⟶ Z)
     {T₀ T₁ : BigFppfOver B S hS} (q : T₀ ⟶ T₁) (y : Y.obj.obj (Opposite.op T₁))
@@ -357,7 +359,7 @@ private theorem localSection_map
   simpa only [op_comp, Functor.map_comp_apply] using hloc
 
 private theorem localSection_of_comp_eq
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {X : I → AlgebraicSpaces B S hS} {Y Z : AlgebraicSpaces B S hS}
     (f : ∀ i, X i ⟶ Y) (g : ∀ i, X i ⟶ Z) (h : Y ⟶ Z) (hh : ∀ i, f i ≫ h = g i)
     (T : BigFppfOver B S hS) (y : Y.obj.obj (Opposite.op T))
@@ -387,14 +389,14 @@ Only the target is asked for anything beyond being an algebraic space, which is 
 uses; Stacks 0APL is what supplies `hZfpqc` for an arbitrary algebraic space, and the fpqc
 topology of the site being subcanonical is what supplies it for a representable one. -/
 public theorem existsUnique_desc_of_fpqcCovering_of_target_isSheaf_fpqc
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {X : I → AlgebraicSpaces B S hS}
     {Y : AlgebraicSpaces B S hS}
     (f : ∀ i, X i ⟶ Y)
     (hf : IsFpqcCovering B S hS (fun i => (f i).hom))
     (Z : AlgebraicSpaces B S hS)
     (hZfpqc : Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) Z.obj)
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) Z.obj)
     (g : ∀ i, X i ⟶ Z)
     (hg : ∀ i j,
       (ObjectProperty.homMk (pullback.fst (f i).hom (f j).hom) :
@@ -456,10 +458,10 @@ The hypothesis `hfpqc` is exactly Stacks 0APL (Gabber), proved in
 `AlgebraicGeometry.IsAlgebraicSpace.isSheaf_fpqc`; discharging it there gives
 `AlgebraicGeometry.Space.existsUnique_desc_of_fpqcCovering`. -/
 public theorem existsUnique_desc_of_fpqcCovering_of_isSheaf_fpqc
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (hfpqc : ∀ F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u, IsAlgebraicSpace B S hS F →
       Presheaf.IsSheaf
-        ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F)
+        ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F)
     {I : Type v} {X : I → AlgebraicSpaces B S hS}
     {Y : AlgebraicSpaces B S hS}
     (f : ∀ i, X i ⟶ Y)
@@ -484,7 +486,7 @@ The input is Stacks 0APL, that an algebraic space is a sheaf for the fpqc topolo
 formal. -/
 @[stacks 04P2]
 public theorem existsUnique_desc_of_fpqcCovering
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {X : I → AlgebraicSpaces B S hS}
     {Y : AlgebraicSpaces B S hS}
     (f : ∀ i, X i ⟶ Y)
@@ -503,3 +505,4 @@ public theorem existsUnique_desc_of_fpqcCovering
 end AlgebraicGeometry.Space
 
 end
+end Stacks

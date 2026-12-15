@@ -34,15 +34,17 @@ In the namespace `AlgebraicGeometry.RingedSite`:
 * [Stacks Project, Tag 09J1](https://stacks.math.columbia.edu/tag/09J1)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open DifferentialGradedModule
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t s o
 
@@ -88,7 +90,7 @@ abbrev derivedHomWithComplexRestrictTwistOver : P.FullSubcategory ⥤
 def tensorWithComplexDerivedLiftTwistAdjunctionOver :
     tensorWithComplexDerivedLiftTwistOver.{u, v, w, t, s, o} X R K P hP ⊣
       derivedHomWithComplexRestrictTwistOver.{u, v, w, t, s, o} X R K P :=
-  (tensorWithComplexDerived_adj_derivedHomWithComplexOver.{u, v, w, t, s, o} X R K).compSignTwist
+  (CategoryTheory.Adjunction.compSignTwist (tensorWithComplexDerived_adj_derivedHomWithComplexOver.{u, v, w, t, s, o} X R K))
     |>.restrictFullyFaithful (iC := 𝟭 _) (iD := P.ι) (Functor.FullyFaithful.id _)
       P.fullyFaithfulι (Functor.leftUnitor _ ≪≫ (P.liftCompιIso _
         (tensorWithComplexDerived_signTwist_obj_propOver.{u, v, w, t, s, o} X R K P hP)).symm)
@@ -126,7 +128,7 @@ theorem tensorWithComplexDerived_lift_isEquivalence_of_isCompactGeneratorOver
     (hsum : ∀ {ι : Type (max u v w t s)} (Z : ι → DerivedCategory (TensorModO.{u, v, w, t, s} X))
       (c : Cofan Z), IsColimit c → (∀ i, P (Z i)) → P c.pt)
     (hKP : P (DerivedCategory.Q.obj (liftComplex.{u, v, w, t, s} X K)))
-    (hcompact : IsCompactObject.{max u v w t s}
+    (hcompact : CategoryTheory.IsCompactObject.{max u v w t s}
       (⟨DerivedCategory.Q.obj (liftComplex.{u, v, w, t, s} X K), hKP⟩ : P.FullSubcategory))
     (hgen : ∀ L : DerivedCategory (TensorModO.{u, v, w, t, s} X), P L →
       (∀ (n : ℤ) (f : (DerivedCategory.Q.obj (liftComplex.{u, v, w, t, s} X K))⟦n⟧ ⟶ L),
@@ -161,9 +163,9 @@ theorem tensorWithComplexDerived_lift_isEquivalence_of_isCompactGeneratorOver
   let eP : L.obj (repRegularDerivedOver.{u, v, w, t, s, o} X R K) ≅
       (⟨DerivedCategory.Q.obj (liftComplex.{u, v, w, t, s} X K), hKP⟩ : P.FullSubcategory) :=
     P.fullyFaithfulι.preimageIso eT
-  have hmap : IsCompactObject.{max u v w t s}
+  have hmap : CategoryTheory.IsCompactObject.{max u v w t s}
       (L.obj (repRegularDerivedOver.{u, v, w, t, s, o} X R K)) :=
-    isCompactObject_of_retract hcompact eP.hom eP.inv eP.hom_inv_id
+    CategoryTheory.isCompactObject_of_retract hcompact eP.hom eP.inv eP.hom_inv_id
   have : ∀ ι : Type (max u v w t s), PreservesColimitsOfShape (Discrete ι) G :=
     CategoryTheory.Pretriangulated.preservesCoproducts_of_isCompactObject_map adjP
       (repRegularDerivedOver.{u, v, w, t, s, o} X R K) hgenE hcompE hmap
@@ -172,9 +174,9 @@ theorem tensorWithComplexDerived_lift_isEquivalence_of_isCompactGeneratorOver
           (repRegularDerivedOver.{u, v, w, t, s, o} X R K)⟦n⟧ => L.map f) := fun n =>
     (Function.Bijective.of_comp_iff' P.fullyFaithfulι.homEquiv.bijective _).1
       (tensorWithComplexDerived_map_bijective_of_isKInjectiveOver.{u, v, w, t, s, o} X R K n)
-  let hff := adjP.fullyFaithfulL_of_devissage hgenE hbij
+  let hff := (CategoryTheory.Adjunction.fullyFaithfulL_of_devissage adjP hgenE hbij
     (fun T => General.property_of_coproducts_of_two_out_of_three_of_shifts
-      (Rep.{u, v, w, t, s, o} X R K).algebra T)
+      (Rep.{u, v, w, t, s, o} X R K).algebra T))
   have := hff.full
   have := hff.faithful
   have hker : ∀ Y : P.FullSubcategory, IsZero (G.obj Y) → IsZero Y := by
@@ -198,7 +200,7 @@ def tensorWithComplexDerivedLiftEquivalenceOver
     (hsum : ∀ {ι : Type (max u v w t s)} (Z : ι → DerivedCategory (TensorModO.{u, v, w, t, s} X))
       (c : Cofan Z), IsColimit c → (∀ i, P (Z i)) → P c.pt)
     (hKP : P (DerivedCategory.Q.obj (liftComplex.{u, v, w, t, s} X K)))
-    (hcompact : IsCompactObject.{max u v w t s}
+    (hcompact : CategoryTheory.IsCompactObject.{max u v w t s}
       (⟨DerivedCategory.Q.obj (liftComplex.{u, v, w, t, s} X K), hKP⟩ : P.FullSubcategory))
     (hgen : ∀ L : DerivedCategory (TensorModO.{u, v, w, t, s} X), P L →
       (∀ (n : ℤ) (f : (DerivedCategory.Q.obj (liftComplex.{u, v, w, t, s} X K))⟦n⟧ ⟶ L),
@@ -214,3 +216,4 @@ def tensorWithComplexDerivedLiftEquivalenceOver
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

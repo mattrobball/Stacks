@@ -84,9 +84,10 @@ for parts (3) and (7) by `add_to_stacks`.
 * [Stacks Project, Tag 0A4X](https://stacks.math.columbia.edu/tag/0A4X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -141,7 +142,7 @@ transfers the closed immersion property to the first projection. -/
 theorem mono_pullback_fst_of_mono (T : CartesianLocallyFiniteTypeMorphismOfThickenings B S hS)
     (hf : Mono T.f) : Mono (pullback.fst T.f' T.f') := by
   let P : AlgebraicSpaces B S hS :=
-    ⟨pullback T.f' T.f',
+    ⟨Limits.pullback T.f' T.f',
         isAlgebraicSpace_pullback B S hS T.f' T.f' T.X'.property T.X'.property T.Y'.property⟩
   let p₁ : P ⟶ T.X' := ObjectProperty.homMk (pullback.fst T.f' T.f')
   let Z : Subfunctor P.obj := T.X.preimage (pullback.fst T.f' T.f')
@@ -159,10 +160,10 @@ theorem mono_pullback_fst_of_mono (T : CartesianLocallyFiniteTypeMorphismOfThick
         (pullback.fst T.f' T.f') (Subfunctor.fromPreimage_ι T.X _)
       locallyOfFiniteType_left :=
         IsLocallyOfFiniteType.of_isPullback B S hS
-          (Subfunctor.isPullback_preimage (pullback.fst T.f' T.f')
+          (CategoryTheory.Subfunctor.isPullback_preimage (pullback.fst T.f' T.f')
               T.X) P.property T.X'.property hfstft
       locallyOfFiniteType_right := hfstft
-      cartesian := Subfunctor.isPullback_preimage (pullback.fst T.f' T.f') T.X }
+      cartesian := CategoryTheory.Subfunctor.isPullback_preimage (pullback.fst T.f' T.f') T.X }
   -- The diagonal of `f'` on `X` lands in `Z`.
   have hrange : Subfunctor.range (T.X.ι ≫ pullback.diagonal T.f') ≤ Z := by
     rw [← Subfunctor.image_le_iff, ← Subfunctor.range_comp,
@@ -229,3 +230,4 @@ add_to_stacks 0BPJ "part (7): f is an immersion iff f' is"
   AlgebraicGeometry.Space.isImmersion_iff_of_cartesianMorphismOfThickenings
 
 end
+end Stacks

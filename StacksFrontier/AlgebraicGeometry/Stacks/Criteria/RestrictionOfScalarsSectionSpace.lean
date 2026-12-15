@@ -145,13 +145,15 @@ Stacks 05YF.
 * [Stacks Project, Tag 05YF](https://stacks.math.columbia.edu/tag/05YF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u₁ u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 
 /-! ### A fibre product over a final object is the product -/
@@ -166,7 +168,7 @@ two legs are `CategoryTheory.Limits.terminal.from` out of a chosen final object.
 @[simps]
 noncomputable def prodIsoPullbackOfIsTerminal {C : Type u₁} [Category.{v} C] {A Y Q : C}
     (hQ : IsTerminal Q) (base : A ⟶ Q) (g : Y ⟶ Q) [HasBinaryProduct A Y]
-    [HasPullback base g] : A ⨯ Y ≅ pullback base g where
+    [HasPullback base g] : A ⨯ Y ≅ Limits.pullback base g where
   hom := pullback.lift prod.fst prod.snd (hQ.hom_ext _ _)
   inv := prod.lift (pullback.fst base g) (pullback.snd base g)
   hom_inv_id := by
@@ -194,7 +196,7 @@ theorem prodIsoPullbackOfIsTerminal_hom_comp_map {C : Type u₁} [Category.{v} C
 
 namespace SectionSpaceRestriction
 
-variable (B : BigFppfSite.{u}) (U : Scheme.{u}) (hU : B.Contains U)
+variable (B : BigFppfSite.{u}) (U : AlgebraicGeometry.Scheme.{u}) (hU : B.Contains U)
 
 /-- The presheaf underlying the final algebraic space over `U` is a final presheaf. This is
 `AlgebraicGeometry.Space.baseTerminal_yonedaIsTerminal` with the object spelled as the one the
@@ -228,7 +230,7 @@ end SectionSpaceRestriction
 
 open SectionSpaceRestriction
 
-variable (B : BigFppfSite.{u}) (U : Scheme.{u}) (hU : B.Contains U)
+variable (B : BigFppfSite.{u}) (U : AlgebraicGeometry.Scheme.{u}) (hU : B.Contains U)
   (Z : BigFppfOver B U hU) (W : (BigFppfOver B U hU)ᵒᵖ ⥤ Type u)
   (hW : IsAlgebraicSpace B U hU W) (w : W ⟶ yoneda.obj Z)
 
@@ -440,3 +442,4 @@ theorem isAlgebraicSpace_sectionSpace_of_isFiniteLocallyFree_of_fibreSections
 end AlgebraicGeometry.Space
 
 end
+end Stacks

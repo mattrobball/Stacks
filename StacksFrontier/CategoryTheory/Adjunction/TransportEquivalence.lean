@@ -61,11 +61,13 @@ this one must not import, so the instance of it needed here is proved in place, 
 `ext`-and-`simp` on the units and counits.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory CategoryTheory.Functor
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v₀ v₁ v₂ v₃ u₀ u₁ u₂ u₃
 
@@ -96,7 +98,7 @@ theorem comp_ofNatIsoLeft_left {F F' : C₀ ⥤ C₁} {G : C₁ ⥤ C₀} {H : C
     (a : F ⊣ G) (b : H ⊣ I) (j : F ≅ F') :
     (a.ofNatIsoLeft j).comp b = (a.comp b).ofNatIsoLeft (Functor.isoWhiskerRight j H) := by
   refine ext_of_unit_app fun X => ?_
-  simp only [comp_unit_app, ofNatIsoLeft_unit, NatTrans.comp_app, Functor.whiskerRight_app,
+  simp only [Adjunction.comp_unit_app, Adjunction.ofNatIsoLeft_unit, NatTrans.comp_app, Functor.whiskerRight_app,
     Functor.comp_map, Category.assoc, ← Functor.map_comp]
   exact congrArg (fun t => a.unit.app X ≫ G.map t) (b.unit.naturality (j.hom.app X))
 
@@ -105,30 +107,30 @@ theorem comp_ofNatIsoLeft_right {F : C₀ ⥤ C₁} {G : C₁ ⥤ C₀} {H H' : 
     (a : F ⊣ G) (b : H ⊣ I) (i : H ≅ H') :
     a.comp (b.ofNatIsoLeft i) = (a.comp b).ofNatIsoLeft (Functor.isoWhiskerLeft F i) := by
   refine ext_of_unit_app fun X => ?_
-  simp [comp_unit_app, Adjunction.ofNatIsoLeft]
+  simp [Adjunction.comp_unit_app, Adjunction.ofNatIsoLeft]
 
 /-- Retyping the right adjoint of the first factor of a composite of adjunctions. -/
 theorem comp_ofNatIsoRight_left {F : C₀ ⥤ C₁} {G G' : C₁ ⥤ C₀} {H : C₁ ⥤ C₂} {I : C₂ ⥤ C₁}
     (a : F ⊣ G) (b : H ⊣ I) (j : G ≅ G') :
     (a.ofNatIsoRight j).comp b = (a.comp b).ofNatIsoRight (Functor.isoWhiskerLeft I j) := by
   refine ext_of_unit_app fun X => ?_
-  simp [comp_unit_app, Adjunction.ofNatIsoRight]
+  simp [Adjunction.comp_unit_app, Adjunction.ofNatIsoRight]
 
 /-- Retyping the right adjoint of the second factor of a composite of adjunctions. -/
 theorem comp_ofNatIsoRight_right {F : C₀ ⥤ C₁} {G : C₁ ⥤ C₀} {H : C₁ ⥤ C₂} {I I' : C₂ ⥤ C₁}
     (a : F ⊣ G) (b : H ⊣ I) (i : I ≅ I') :
     a.comp (b.ofNatIsoRight i) = (a.comp b).ofNatIsoRight (Functor.isoWhiskerRight i G) := by
   refine ext_of_unit_app fun X => ?_
-  simp [comp_unit_app, Adjunction.ofNatIsoRight]
+  simp [Adjunction.comp_unit_app, Adjunction.ofNatIsoRight]
 
 /-- **An adjunction is determined by its comparison with another left adjoint of its right
 adjoint.**  The unit of the second adjunction is the unit of the first followed by the
 comparison, so two adjunctions with the same adjoints and the same comparison with a third one
 have the same unit. -/
 theorem eq_of_leftAdjointUniq_eq {N L : C₀ ⥤ C₁} {R : C₁ ⥤ C₀} (a : N ⊣ R)
-    {b b' : L ⊣ R} (h : leftAdjointUniq a b = leftAdjointUniq a b') : b = b' := by
+    {b b' : L ⊣ R} (h : Adjunction.leftAdjointUniq a b = Adjunction.leftAdjointUniq a b') : b = b' := by
   refine ext_of_unit_app fun X => ?_
-  rw [← unit_leftAdjointUniq_hom_app a b, ← unit_leftAdjointUniq_hom_app a b', h]
+  rw [← Adjunction.unit_leftAdjointUniq_hom_app a b, ← Adjunction.unit_leftAdjointUniq_hom_app a b', h]
 
 end CategoryTheory.Adjunction
 
@@ -280,3 +282,4 @@ end TransportComp
 end CategoryTheory
 
 end
+end Stacks

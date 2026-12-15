@@ -36,7 +36,7 @@ sections is a unique factorization domain.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MvPolynomial
-open AlgebraicGeometry.TwoStepTower Stacks.Examples.HironakaNotProjective
+open _root_.Stacks.AlgebraicGeometry.TwoStepTower Stacks.Examples.HironakaNotProjective
 
 universe u
 
@@ -59,18 +59,18 @@ theorem exists_affineOpen_uniqueFactorizationMonoid_of_isOpenImmersion {X : Sche
 
 /-- **A proper blow-up of an integral scheme in a nonzero centre is surjective**: the blow-up is
 an isomorphism off its centre, which misses the generic point, and its image is closed. -/
-theorem surjective_blowUpToBase_of_ne_bot {X : Scheme.{u}} [IsIntegral X]
-    {I : X.IdealSheafData} (hI : I ≠ ⊥) [IsProper (blowUpToBase I)] :
-    Surjective (blowUpToBase I) := by
+theorem surjective_blowUpToBase_of_ne_bot {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    {I : X.IdealSheafData} (hI : I ≠ ⊥) [IsProper (AlgebraicGeometry.blowUpToBase I)] :
+    Surjective (AlgebraicGeometry.blowUpToBase I) := by
   obtain ⟨y, hy⟩ :=
-    exists_blowUpToBase_eq_of_notMem_support I (genericPoint_notMem_supportSet I hI)
-  have hclosed : IsClosed (Set.range (blowUpToBase I).base) :=
-    (blowUpToBase I).isClosedMap.isClosed_range
+    AlgebraicGeometry.exists_blowUpToBase_eq_of_notMem_support I (AlgebraicGeometry.genericPoint_notMem_supportSet I hI)
+  have hclosed : IsClosed (Set.range (AlgebraicGeometry.blowUpToBase I).base) :=
+    (AlgebraicGeometry.blowUpToBase I).isClosedMap.isClosed_range
   refine (surjective_iff _).mpr fun x => ?_
   have hx : x ∈ closure ({genericPoint X} : Set X) := by
     rw [genericPoint_closure]
     trivial
-  have hη : genericPoint X ∈ Set.range (blowUpToBase I).base := ⟨y, hy⟩
+  have hη : genericPoint X ∈ Set.range (AlgebraicGeometry.blowUpToBase I).base := ⟨y, hy⟩
   exact closure_minimal (Set.singleton_subset_iff.mpr hη) hclosed hx
 
 /-! ### The two centres are nonzero -/
@@ -98,24 +98,24 @@ theorem strictCurve_ne_bot : strictCurve k ≠ ⊥ := by
   change strictCentre (centreIdeal k) (curveIdeal k) = ⊥ at h
   have h₀ := comap_chartι_zero_strictCentre k
   rw [h, Scheme.IdealSheafData.comap_bot] at h₀
-  refine idealSheafOf_ne_bot k (K := Ideal.span {1 - X 0 * X 1 ^ 2, X 2})
+  refine idealSheafOf_ne_bot k (K := Ideal.span {1 - MvPolynomial.X 0 * MvPolynomial.X 1 ^ 2, MvPolynomial.X 2})
     (fun hs => X_ne_zero (R := k) (2 : Fin 3) ?_) h₀.symm
   exact Ideal.span_eq_bot.mp hs _ (Set.mem_insert_of_mem _ rfl)
 
 /-! ### Integrality and surjectivity -/
 
 /-- The affine space `Spec k[x, y, z]` is integral. -/
-instance isIntegral_ambient : IsIntegral (ambient k) := by
+instance isIntegral_ambient : AlgebraicGeometry.IsIntegral (ambient k) := by
   have : IsDomain (CommRingCat.of (Ring3 k)) := inferInstanceAs (IsDomain (Ring3 k))
   infer_instance
 
 /-- The first blow-up `Bl_I Spec k[x, y, z]` is integral. -/
-instance isIntegral_firstBlowup : IsIntegral (blowUp (centreIdeal k)) :=
-  isIntegral_blowUp (centreIdeal k) (centreIdeal_ne_bot k)
+instance isIntegral_firstBlowup : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.blowUp (centreIdeal k)) :=
+  AlgebraicGeometry.isIntegral_blowUp (centreIdeal k) (centreIdeal_ne_bot k)
 
 /-- **The source of the model tower is integral** ([Stacks, Tag 02ND], twice). -/
-instance isIntegral_modelSpace : IsIntegral (modelSpace k) :=
-  isIntegral_blowUp (strictCurve k) (strictCurve_ne_bot k)
+instance isIntegral_modelSpace : AlgebraicGeometry.IsIntegral (modelSpace k) :=
+  AlgebraicGeometry.isIntegral_blowUp (strictCurve k) (strictCurve_ne_bot k)
 
 /-- **The model tower is surjective**: both blow-ups are proper with nonzero centre on an
 integral scheme. -/
@@ -125,7 +125,7 @@ theorem surjective_modelTower : Surjective (modelTower k) := by
   have := isProper_blowUpToBase (isFiniteType_strictCentre hI (curveIdeal k))
   have := surjective_blowUpToBase_of_ne_bot (centreIdeal_ne_bot k)
   have := surjective_blowUpToBase_of_ne_bot (strictCurve_ne_bot k)
-  change Surjective (blowUpToBase (strictCurve k) ≫ blowUpToBase (centreIdeal k))
+  change Surjective (AlgebraicGeometry.blowUpToBase (strictCurve k) ≫ AlgebraicGeometry.blowUpToBase (centreIdeal k))
   infer_instance
 
 /-! ### Local factoriality -/
@@ -141,15 +141,15 @@ theorem exists_affineOpen_uniqueFactorizationMonoid (x : modelSpace k) :
     inferInstanceAs (UniqueFactorizationMonoid (Ring3 k))
   have hL₁ : UniqueFactorizationMonoid (CommRingCat.of (Localization.Away (unitEq k))) :=
     inferInstanceAs (UniqueFactorizationMonoid (Localization.Away (unitEq k)))
-  have hL₂ : UniqueFactorizationMonoid (CommRingCat.of (Localization.Away (X 2 : Ring3 k))) :=
-    inferInstanceAs (UniqueFactorizationMonoid (Localization.Away (X 2 : Ring3 k)))
+  have hL₂ : UniqueFactorizationMonoid (CommRingCat.of (Localization.Away (MvPolynomial.X 2 : Ring3 k))) :=
+    inferInstanceAs (UniqueFactorizationMonoid (Localization.Away (MvPolynomial.X 2 : Ring3 k)))
   rcases towerChart_cover k x with h | h | h | h
   · exact exists_affineOpen_uniqueFactorizationMonoid_of_isOpenImmersion (towerChartOne k) h
   · exact exists_affineOpen_uniqueFactorizationMonoid_of_isOpenImmersion (towerChartTwo k) h
   · exact exists_affineOpen_uniqueFactorizationMonoid_of_isOpenImmersion
       (towerBasicChart k (unitEq k) (unitEq_mem_strictSpan k)) h
   · exact exists_affineOpen_uniqueFactorizationMonoid_of_isOpenImmersion
-      (towerBasicChart k (X 2) (X_two_mem_strictSpan k)) h
+      (towerBasicChart k (MvPolynomial.X 2) (X_two_mem_strictSpan k)) h
 
 end Stacks.Examples.HironakaLocalModel
 

@@ -133,18 +133,20 @@ zero. No construction of the invertible module `𝒪_X(Y)` is needed, and none i
 * [Stacks Project, Tag 01WR](https://stacks.math.columbia.edu/tag/01WR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SheafOfModules
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
@@ -304,18 +306,19 @@ end AlgebraicGeometry.SheafOfModules
 /-! ### Tag 0FMX for a morphism of schemes -/
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] HasDerivedCategory.standard
 
 /-- The abelian group structure on the Picard group of a scheme, for the same reason as
 `AlgebraicGeometry.SheafOfModules.logPolesPicardGroupAddCommGroup`. -/
-local instance logPolesSchemePicardGroupAddCommGroup {Z : Scheme.{u}} :
+local instance logPolesSchemePicardGroupAddCommGroup {Z : AlgebraicGeometry.Scheme.{u}} :
     AddCommGroup (Stacks.SheafOfModules.Picard.PicardGroup Z.sheaf.obj
       (structureSheaf Z.sheaf).property) :=
   Stacks.SheafOfModules.Picard.instAddCommGroupPicardGroup Z.sheaf.obj
     (structureSheaf Z.sheaf).property
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The hypotheses of Stacks Project, Tag 0FMX on the divisor**, for a morphism of schemes
 `p : X ⟶ S` and a closed subscheme `Y ⊆ X` recorded by its ideal sheaf `I`: that `Y` is an
@@ -397,3 +400,4 @@ theorem cup_deRhamFirstChernClass_eq_zero {p : X ⟶ S} {I : X.IdealSheafData}
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

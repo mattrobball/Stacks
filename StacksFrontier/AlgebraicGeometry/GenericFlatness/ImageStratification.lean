@@ -90,7 +90,7 @@ The stratum `S_i ∖ S_{i+1}` is the open subscheme of `S_i` obtained by removin
 def HasStratification (S : Scheme.{u}) (P : (T : Scheme.{u}) → (T ⟶ S) → Prop) : Prop :=
   ∃ (t : ℕ) (I : Fin (t + 1) → S.IdealSheafData),
     Stacks.Thickenings.IsThickening (I 0).subschemeι ∧
-    (∀ i, (I i).IsFiniteType) ∧
+    (∀ i, (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (I i))) ∧
     (∀ i : Fin t, I i.castSucc ≤ I i.succ) ∧
     I (Fin.last t) = ⊤ ∧
     ∀ i : Fin t,
@@ -175,7 +175,7 @@ the base has a `P`-stratification.
 Over a Noetherian scheme every quasi-coherent ideal sheaf is of finite type, so the finite type
 condition is automatic; the chain starts at the reduction of `S`, which is a thickening, and the
 induction terminates because the space is Noetherian. -/
-theorem exists_stratification_of_isNoetherian {S : Scheme.{u}} [IsNoetherian S]
+theorem exists_stratification_of_isNoetherian {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
     (P : (T : Scheme.{u}) → (T ⟶ S) → Prop)
     (hP : ∀ C : Closeds S, C ≠ ⊥ →
       ∃ U : (Scheme.IdealSheafData.vanishingIdeal C).subscheme.Opens,
@@ -195,11 +195,11 @@ theorem exists_stratification_of_isNoetherian {S : Scheme.{u}} [IsNoetherian S]
       rw [hDU]
       exact hUP) ⊤
   refine ⟨t, fun i ↦ Scheme.IdealSheafData.vanishingIdeal (C i), ?_,
-    fun i ↦ Scheme.IdealSheafData.isFiniteType_vanishingIdeal _,
+    fun i ↦ AlgebraicGeometry.Scheme.IdealSheafData.isFiniteType_vanishingIdeal _,
     fun i ↦ Scheme.IdealSheafData.vanishingIdeal_antimono (hC i).1.le, ?_, ?_⟩
   · change Stacks.Thickenings.IsThickening
       (Scheme.IdealSheafData.vanishingIdeal (C 0)).subschemeι
-    rw [Scheme.IdealSheafData.isThickening_subschemeι_iff, support_vanishingIdeal, hC0]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.isThickening_subschemeι_iff, support_vanishingIdeal, hC0]
   · change Scheme.IdealSheafData.vanishingIdeal (C (Fin.last t)) = ⊤
     rw [hCt, Scheme.IdealSheafData.vanishingIdeal_bot]
   · intro i
@@ -219,12 +219,12 @@ theorem HasStratification.comap {S T : Scheme.{u}}
     (hS : HasStratification S P) (g : T ⟶ S) :
     HasStratification T (fun U a ↦ P U (a ≫ g)) := by
   obtain ⟨t, I, hthick, hfin, hmono, hlast, hstrat⟩ := hS
-  rw [Scheme.IdealSheafData.isThickening_subschemeι_iff] at hthick
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.isThickening_subschemeι_iff] at hthick
   refine ⟨t, fun i ↦ (I i).comap g, ?_,
     fun i ↦ (hfin i).comap g,
     fun i ↦ Scheme.IdealSheafData.comap_mono g (hmono i), ?_, ?_⟩
   · change Stacks.Thickenings.IsThickening ((I 0).comap g).subschemeι
-    rw [Scheme.IdealSheafData.isThickening_subschemeι_iff,
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.isThickening_subschemeι_iff,
       Scheme.IdealSheafData.support_comap, hthick]
     exact TopologicalSpace.Closeds.ext (by simp)
   · change (I (Fin.last t)).comap g = ⊤
@@ -268,7 +268,7 @@ theorem HasStratification.comap {S T : Scheme.{u}}
 from Stacks 07RN applied to its empty open subscheme. -/
 noncomputable def finiteTypeApproximation {S : Scheme.{u}}
     [CompactSpace S] [QuasiSeparatedSpace S] :
-    Scheme.FiniteTypeApproximation
+    AlgebraicGeometry.Scheme.FiniteTypeApproximation
       ((Functor.const (PUnit.{u + 1})ᵒᵈ).obj (⊥ : S.Opens).toScheme)
       S ⊥ (𝟙 _) := by
   let E : Scheme.{u} := (⊥ : S.Opens).toScheme
@@ -288,7 +288,7 @@ noncomputable def finiteTypeApproximation {S : Scheme.{u}}
     intro i
     change QuasiCompact (terminal.from E)
     infer_instance
-  exact finiteTypeApproximationOfIsLimit D S ⊥ (𝟙 _)
+  exact AlgebraicGeometry.finiteTypeApproximationOfIsLimit D S ⊥ (𝟙 _)
     { lift := fun c ↦ c.π.app PUnit.unit
       fac := by
         intro c j
@@ -304,16 +304,16 @@ theorem exists_morphism_model {I : Type*} [Category I] [IsCofiltered I]
     [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
     (X Y : Over c.pt) (f : X ⟶ Y)
-    (hX : FinitePresentation X.hom) (hY : FinitePresentation Y.hom) :
+    (hX : AlgebraicGeometry.FinitePresentation X.hom) (hY : AlgebraicGeometry.FinitePresentation Y.hom) :
     ∃ (i : I) (Xi Yi : Over (D.obj i)) (fi : Xi ⟶ Yi)
       (eX : X ≅ (Over.pullback (c.π.app i)).obj Xi)
       (eY : Y ≅ (Over.pullback (c.π.app i)).obj Yi),
-      FinitePresentation Xi.hom ∧ FinitePresentation Yi.hom ∧
+      AlgebraicGeometry.FinitePresentation Xi.hom ∧ AlgebraicGeometry.FinitePresentation Yi.hom ∧
       f ≫ eY.hom = eX.hom ≫ (Over.pullback (c.π.app i)).map fi := by
   obtain ⟨i, Xi, hXi, ⟨ei⟩⟩ :=
-    LimitDescent.exists_model_of_finitePresentation_of_essentiallySmall D c hc X hX
+    AlgebraicGeometry.LimitDescent.exists_model_of_finitePresentation_of_essentiallySmall D c hc X hX
   obtain ⟨j, Yj, hYj, ⟨ej⟩⟩ :=
-    LimitDescent.exists_model_of_finitePresentation_of_essentiallySmall D c hc Y hY
+    AlgebraicGeometry.LimitDescent.exists_model_of_finitePresentation_of_essentiallySmall D c hc Y hY
   obtain ⟨k, ki, kj, -⟩ := IsCofilteredOrEmpty.cone_objs i j
   let Xk := (Over.pullback (D.map ki)).obj Xi
   let Yk := (Over.pullback (D.map kj)).obj Yj
@@ -326,7 +326,7 @@ theorem exists_morphism_model {I : Type*} [Category I] [IsCofiltered I]
     ej ≪≫ eqToIso (congrArg (fun g ↦ (Over.pullback g).obj Yj) (c.w kj).symm) ≪≫
       (Over.pullbackComp (c.π.app k) (D.map kj)).app Yj
   obtain ⟨l, lk, fl, a, b, -, -, hab⟩ :=
-    exists_morphism_after_baseChange D c hc k Xk Yk hXk hYk (eX.inv ≫ f ≫ eY.hom)
+    AlgebraicGeometry.exists_morphism_after_baseChange D c hc k Xk Yk hXk hYk (eX.inv ≫ f ≫ eY.hom)
   refine ⟨l, _, _, fl, eX ≪≫ a.symm, eY ≪≫ b.symm,
     finitePresentation_pullback (D.map lk) Xk hXk,
     finitePresentation_pullback (D.map lk) Yk hYk, ?_⟩
@@ -341,11 +341,11 @@ quasi-compact quasi-separated base is, up to isomorphism, the base change of suc
 a Noetherian base. -/
 theorem exists_noetherian_morphism_model {S : Scheme.{u}}
     [CompactSpace S] [QuasiSeparatedSpace S] (X Y : Over S) (f : X ⟶ Y)
-    (hX : FinitePresentation X.hom) (hY : FinitePresentation Y.hom) :
-    ∃ T : Scheme.{u}, IsNoetherian T ∧
+    (hX : AlgebraicGeometry.FinitePresentation X.hom) (hY : AlgebraicGeometry.FinitePresentation Y.hom) :
+    ∃ T : Scheme.{u}, AlgebraicGeometry.IsNoetherian T ∧
       ∃ (g : S ⟶ T) (XT YT : Over T) (fT : XT ⟶ YT)
         (eX : X ≅ (Over.pullback g).obj XT) (eY : Y ≅ (Over.pullback g).obj YT),
-        FinitePresentation XT.hom ∧ FinitePresentation YT.hom ∧
+        AlgebraicGeometry.FinitePresentation XT.hom ∧ AlgebraicGeometry.FinitePresentation YT.hom ∧
         f ≫ eY.hom = eX.hom ≫ (Over.pullback g).map fT := by
   let a := finiteTypeApproximation (S := S)
   let _ := a.indexPreorder
@@ -356,7 +356,7 @@ theorem exists_noetherian_morphism_model {S : Scheme.{u}}
   have : ∀ {i j : a.indexTypeᵒᵈ} (e : i ⟶ j), IsAffineHom (D.map e) := a.transition_affine
   have : ∀ i, LocallyOfFiniteType (terminal.from (D.obj i)) := a.locallyOfFiniteType
   have : ∀ i, QuasiCompact (terminal.from (D.obj i)) := a.quasiCompact
-  have : ∀ i, IsNoetherian (D.obj i) := fun i ↦
+  have : ∀ i, AlgebraicGeometry.IsNoetherian (D.obj i) := fun i ↦
     AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType_terminal_from (D.obj i)
   obtain ⟨i, Xi, Yi, fi, eX, eY, hXi, hYi, hf⟩ :=
     exists_morphism_model D c a.ambientCone_isLimit X Y f hX hY
@@ -379,8 +379,8 @@ ascending chain `I` of their ideal sheaves, such that
 
 where `S_i ∖ S_{i+1}` is the open subscheme of `S_i` on the complement of the support of
 `I (i + 1)`. -/
-def HasImageBaseChangeStratification {S : Scheme.{u}} {X Y : Over S} (f : X ⟶ Y) : Prop :=
-  HasStratification S fun _ g ↦ ImageCommutesWithBaseChange ((Over.pullback g).map f)
+def _root_.Stacks.AlgebraicGeometry.HasImageBaseChangeStratification {S : Scheme.{u}} {X Y : Over S} (f : X ⟶ Y) : Prop :=
+  HasStratification S fun _ g ↦ Stacks.AlgebraicGeometry.ImageCommutesWithBaseChange ((Over.pullback g).map f)
 
 /-- **Stacks Project, Tag 0H41.** Let `S` be a quasi-compact and quasi-separated scheme and
 `f : X ⟶ Y` a morphism of schemes over `S` with both `X` and `Y` of finite presentation over `S`.
@@ -389,21 +389,21 @@ Then there are a `t ≥ 0` and closed subschemes `S ⊇ S₀ ⊇ S₁ ⊇ ⋯ �
 scheme-theoretic image of the base change of `f` to each stratum `S_i ∖ S_{i+1}` commutes with
 arbitrary base change. -/
 @[stacks 0H41]
-theorem hasImageBaseChangeStratification {S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.hasImageBaseChangeStratification {S : Scheme.{u}}
     [CompactSpace S] [QuasiSeparatedSpace S] (X Y : Over S) (f : X ⟶ Y)
-    (hX : FinitePresentation X.hom) (hY : FinitePresentation Y.hom) :
-    HasImageBaseChangeStratification f := by
+    (hX : Stacks.AlgebraicGeometry.FinitePresentation X.hom) (hY : Stacks.AlgebraicGeometry.FinitePresentation Y.hom) :
+    Stacks.AlgebraicGeometry.HasImageBaseChangeStratification f := by
   have main : HasStratification S fun _ g ↦
-      ImageCommutesWithBaseChange ((Over.pullback g).map f) := ?main
+      Stacks.AlgebraicGeometry.ImageCommutesWithBaseChange ((Over.pullback g).map f) := ?main
   · exact main
   have hnoeth : ∀ (T : Scheme.{u}) [IsNoetherian T] (X Y : Over T) (f : X ⟶ Y),
-      FinitePresentation X.hom → FinitePresentation Y.hom →
+      Stacks.AlgebraicGeometry.FinitePresentation X.hom → Stacks.AlgebraicGeometry.FinitePresentation Y.hom →
       HasStratification T fun _ g ↦
-        ImageCommutesWithBaseChange ((Over.pullback g).map f) := by
+        Stacks.AlgebraicGeometry.ImageCommutesWithBaseChange ((Over.pullback g).map f) := by
     intro T _ X Y f hX hY
     refine exists_stratification_of_isNoetherian _ fun C hC ↦ ?_
     set J := Scheme.IdealSheafData.vanishingIdeal C with hJ
-    have : IsReduced J.subscheme := Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal C
+    have : IsReduced J.subscheme := Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal C
     have : IsLocallyNoetherian J.subscheme :=
       LocallyOfFiniteType.isLocallyNoetherian J.subschemeι
     have : CompactSpace J.subscheme := QuasiCompact.compactSpace_of_compactSpace J.subschemeι
@@ -427,13 +427,13 @@ theorem hasImageBaseChangeStratification {S : Scheme.{u}}
     exists_noetherian_morphism_model X Y f hX hY
   have := hT
   have hstrat := HasStratification.comap
-    (P := fun _ a ↦ ImageCommutesWithBaseChange ((Over.pullback a).map fT))
+    (P := fun _ a ↦ Stacks.AlgebraicGeometry.ImageCommutesWithBaseChange ((Over.pullback a).map fT))
     (fun a b h ↦ imageCommutesWithBaseChange_comp a b h)
     (hnoeth T XT YT fT hXT hYT) g
   refine HasStratification.mono (P := fun _ a ↦
-    ImageCommutesWithBaseChange ((Over.pullback (a ≫ g)).map fT)) ?_ hstrat
+    Stacks.AlgebraicGeometry.ImageCommutesWithBaseChange ((Over.pullback (a ≫ g)).map fT)) ?_ hstrat
   intro U a ha
-  have hiter : ImageCommutesWithBaseChange ((Over.pullback a).map
+  have hiter : Stacks.AlgebraicGeometry.ImageCommutesWithBaseChange ((Over.pullback a).map
       ((Over.pullback g).map fT)) := imageCommutesWithBaseChange_of_isIso
     ((Over.pullbackComp a g).symm.app XT) ((Over.pullbackComp a g).symm.app YT)
     ((Over.pullbackComp a g).inv.naturality fT) ha

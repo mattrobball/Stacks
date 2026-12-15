@@ -42,14 +42,16 @@ index has to be negated.
 * [Stacks Project, Tag 0118](https://stacks.math.columbia.edu/tag/0118)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe w v u
 
-open CategoryTheory CategoryTheory.Limits Opposite ComplexShape
-open HomologicalComplex StacksDraft.StupidTruncation
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite ComplexShape
+open _root_.HomologicalComplex StacksDraft.StupidTruncation
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-- A complex filtered by its brutal truncations, `F^pK^• = σ_{≥ p}K^•`. -/
 @[ega "0 11.5.1", sga "4½ Fonctions_L 1.12"]
@@ -83,7 +85,7 @@ inclusion of `σ_{≥ p + 1}K^•`. -/
 @[ega "III 7.9.6" "partial", sga "4½ Fonctions_L 1.12" "partial"]
 def stupidGradedPieceIso {C : Type*} [Category* C] [Abelian C]
     (K : CochainComplex C ℤ) (p : ℤ) :
-    (FilteredObject.gr p).obj (stupidTruncationFiltration K) ≅
+    (CategoryTheory.FilteredObject.gr p).obj (stupidTruncationFiltration K) ≅
       (HomologicalComplex.single C (ComplexShape.up ℤ) p).obj (K.X p) :=
   ((stupidTruncGEShortComplex_shortExact K p).gIsCokernel.coconePointUniqueUpToIso
     (cokernelIsCokernel _)).symm
@@ -94,10 +96,10 @@ the derived category. -/
 def stupidGradedPieceDerivedIso {A : Type u} [Category.{v} A] [Abelian A]
     [HasDerivedCategory.{w} A] (K : CochainComplex A ℤ) (p : ℤ) :
     DerivedCategory.Q.obj
-        ((FilteredObject.gr (C := CochainComplex A ℤ) p).obj (stupidTruncationFiltration K)) ≅
+        ((CategoryTheory.FilteredObject.gr (C := CochainComplex A ℤ) p).obj (stupidTruncationFiltration K)) ≅
       ((DerivedCategory.singleFunctor A 0).obj (K.X p))⟦-p⟧ := by
   let eQ : DerivedCategory.Q.obj
-      ((FilteredObject.gr (C := CochainComplex A ℤ) p).obj (stupidTruncationFiltration K)) ≅
+      ((CategoryTheory.FilteredObject.gr (C := CochainComplex A ℤ) p).obj (stupidTruncationFiltration K)) ≅
       DerivedCategory.Q.obj ((CochainComplex.singleFunctor A p).obj (K.X p)) := by
     simpa only [CochainComplex.singleFunctor, CochainComplex.singleFunctors] using
       DerivedCategory.Q.mapIso (stupidGradedPieceIso K p)
@@ -107,3 +109,4 @@ def stupidGradedPieceDerivedIso {A : Type u} [Category.{v} A] [Abelian A]
 end CochainComplex
 
 end
+end Stacks

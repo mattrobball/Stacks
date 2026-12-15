@@ -65,12 +65,14 @@ by `ModuleCat.extendRestrictScalarsAdj`.
 * [The Stacks Project, Tag 0661](https://stacks.math.columbia.edu/tag/0661)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Functor
 open scoped TensorProduct ChangeOfRings
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 universe uR uA uRp uAp v
 
@@ -275,7 +277,7 @@ theorem derivedBaseChangeComparison_snd_app_eq
         DerivedCategory.Q.map ((NatTrans.mapHomologicalComplex
           (derivedBaseChangeComparison.{uR, uA, uRp, uAp, v} f g h i sq
             L_g L_h alpha_g alpha_h).1 (ComplexShape.up ℤ)).app K)) ≫
-      inv ((ModuleCat.restrictScalars.{max v uR uA uRp uAp} i).mapDerivedCategory.map
+      CategoryTheory.inv ((ModuleCat.restrictScalars.{max v uR uA uRp uAp} i).mapDerivedCategory.map
           (alpha_h.app K) ≫
         (ModuleCat.restrictScalars.{max v uR uA uRp uAp} i).mapDerivedCategoryFactors.hom.app
           (((ModuleCat.extendScalars.{uA, uAp, max v uR uA uRp uAp} h).mapHomologicalComplex
@@ -429,3 +431,4 @@ end CanonicalMerge
 end RingTheory.TorIndependence
 
 end
+end Stacks

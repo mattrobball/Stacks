@@ -28,13 +28,15 @@ a fibre of `A` by field extensions.
 
 @[expose] public section
 
-open TensorProduct
+namespace Stacks
+open _root_.TensorProduct
 
 universe u
 
 /-! ### Associated primes under flat base change, for arbitrary modules -/
 
 namespace Module
+open scoped _root_.Module
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [IsNoetherianRing R]
   [IsNoetherianRing S] [Module.Flat R S] {N : Type*} [AddCommGroup N] [Module R N]
@@ -104,6 +106,7 @@ theorem Ideal.exists_comap_eq_of_mem_associatedPrimes {R A : Type*} [CommRing R]
     exact Ideal.comap_mono hIP
 
 namespace AlgHom
+open scoped _root_.AlgHom
 
 /-! ### Transport along a base change of the algebras -/
 
@@ -245,3 +248,4 @@ theorem EqualizerTensorExact.of_residueField {A C D : Type u} [CommRing A] [Comm
 end Fibres
 
 end AlgHom
+end Stacks

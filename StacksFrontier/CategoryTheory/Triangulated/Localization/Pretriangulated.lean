@@ -145,6 +145,7 @@ equivalent to them over `C`, so nothing has to be transported afterwards.
   triangulated structure is [Stacks, Tag 05R2].
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v₁ v₂ v₃ v u₁ u₂ u₃ u
@@ -164,7 +165,7 @@ add_to_stacks 05R2 "MS6"
 
 section Shared
 
-open CategoryTheory Limits Pretriangulated MorphismProperty
+open _root_.CategoryTheory Limits Pretriangulated MorphismProperty
 
 /-- A morphism which becomes an isomorphism after composing with a morphism on either side is
 an isomorphism: it is a split epimorphism because `f ≫ g` is invertible, and a split
@@ -239,7 +240,7 @@ end Shared
 
 section InverseImage
 
-open CategoryTheory Limits Pretriangulated MorphismProperty
+open _root_.CategoryTheory Limits Pretriangulated MorphismProperty
 
 section
 
@@ -344,7 +345,7 @@ triangulated structure on `C` (MS5, MS6). -/
 @[stacks 05R4, sga "4½ Etat_0 2.2" "partial"]
 theorem Functor.isSaturated_and_isCompatibleWithTriangulation_inverseImage_isomorphisms
     (F : C ⥤ D) [F.CommShift ℤ] [F.IsTriangulated] :
-    ((isomorphisms D).inverseImage F).IsSaturated ∧
+    (MorphismProperty.IsSaturated ((isomorphisms D).inverseImage F)) ∧
       ((isomorphisms D).inverseImage F).IsCompatibleWithTriangulation := by
   have h := trW_kernel F
   have : (ObjectProperty.trW F.kernel).IsMultiplicative := h ▸ inferInstance
@@ -361,7 +362,7 @@ end InverseImage
 
 section Homological
 
-open CategoryTheory Limits Pretriangulated ComposableArrows
+open CategoryTheory _root_.CategoryTheory Limits Pretriangulated ComposableArrows
 
 variable {D : Type u₁} [Category.{v₁} D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
   [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
@@ -431,7 +432,7 @@ end Homological
 
 section HomologicalMain
 
-open CategoryTheory Limits Pretriangulated
+open CategoryTheory _root_.CategoryTheory Limits Pretriangulated
 
 /-- Let `H : 𝒟 ⥤ 𝒜` be a homological functor from a pre-triangulated category to an abelian
 category. Then
@@ -445,7 +446,7 @@ theorem CategoryTheory.Functor.isSaturated_and_isCompatibleWithTriangulation
     {A : Type u₂} [Category.{v₂} A] [Abelian A] (H : D ⥤ A) [H.IsHomological]
     (S : MorphismProperty D)
     (hS : ∀ ⦃X Y : D⦄ (f : X ⟶ Y), S f ↔ ∀ i : ℤ, IsIso (H.map (f⟦i⟧'))) :
-    S.IsSaturated ∧ S.IsCompatibleWithTriangulation := by
+    (MorphismProperty.IsSaturated S) ∧ S.IsCompatibleWithTriangulation := by
   let _ : H.ShiftSequence ℤ := Functor.ShiftSequence.tautological H ℤ
   have hSW : S = H.homologicalKernel.trW := by
     ext X Y f
@@ -463,7 +464,7 @@ end HomologicalMain
 
 section Structure
 
-open CategoryTheory Limits Pretriangulated
+open CategoryTheory _root_.CategoryTheory Limits Pretriangulated
 
 /-- Two pre-triangulated structures on the same category are equal as soon as they have the
 same distinguished triangles: the class of distinguished triangles is the only datum of
@@ -478,6 +479,7 @@ private theorem pretriangulated_ext {D : Type u₂} [Category.{v₂} D] [HasZero
   congr 1
 
 namespace CategoryTheory.Triangulated.Localization
+open scoped _root_.CategoryTheory.Triangulated _root_.CategoryTheory.Triangulated.Localization
 
 variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D] (L : C ⥤ D)
   [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
@@ -495,16 +497,16 @@ unique pre-triangulated structure on `D` making `L` exact, namely
 is. -/
 @[stacks 05R6, sga "4½ Etat_0 Problem2" "A_S exists, Q exact", sga "4½ Etat_0 2.3.2" "partial"]
 theorem existsUnique_pretriangulated_and_isTriangulated :
-    (letI := pretriangulated L W; L.IsTriangulated) ∧
-      (∀ h : Pretriangulated D, (letI := h; L.IsTriangulated) → h = pretriangulated L W) ∧
-        (letI := pretriangulated L W; IsTriangulated C → IsTriangulated D) := by
+    (letI := Triangulated.Localization.pretriangulated L W; L.IsTriangulated) ∧
+      (∀ h : Pretriangulated D, (letI := h; L.IsTriangulated) → h = Triangulated.Localization.pretriangulated L W) ∧
+        (letI := Triangulated.Localization.pretriangulated L W; IsTriangulated C → IsTriangulated D) := by
   have := Localization.essSurj_mapArrow L W
   refine ⟨inferInstance, fun h hL => ?_, ?_⟩
   · exact pretriangulated_ext (Set.ext fun T => (let := h; L.distTriang_iff T).trans
-      (let := pretriangulated L W; L.distTriang_iff T).symm)
-  · let _ := pretriangulated L W
+      (let := Triangulated.Localization.pretriangulated L W; L.distTriang_iff T).symm)
+  · let _ := Triangulated.Localization.pretriangulated L W
     intro _
-    exact isTriangulated L W
+    exact Triangulated.Localization.isTriangulated L W
 
 end CategoryTheory.Triangulated.Localization
 
@@ -514,9 +516,10 @@ end Structure
 
 section Factorization
 
-open CategoryTheory Limits Pretriangulated Localization
+open CategoryTheory _root_.CategoryTheory Limits Pretriangulated Localization
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D] (L : C ⥤ D)
   [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
@@ -536,10 +539,10 @@ theorem isTriangulated_of_localization
     {E : Type u₃} [Category.{v₃} E] [HasZeroObject E] [HasShift E ℤ] [Preadditive E]
     [∀ n : ℤ, (shiftFunctor E n).Additive] [Pretriangulated E]
     (F : C ⥤ E) [F.CommShift ℤ] [F.IsTriangulated] (F' : D ⥤ E) [Lifting L W F F'] :
-    letI := commShiftOfLocalization L W ℤ F F'
+    letI := Functor.commShiftOfLocalization L W ℤ F F'
     F'.IsTriangulated :=
-  let := commShiftOfLocalization L W ℤ F F'
-  isTriangulated_of_precomp_iso (Lifting.iso L W F F')
+  let := Functor.commShiftOfLocalization L W ℤ F F'
+  Functor.isTriangulated_of_precomp_iso (Lifting.iso L W F F')
 
 end CategoryTheory.Functor
 
@@ -548,3 +551,4 @@ add_to_stacks 05R7 "(1)" CategoryTheory.Functor.isHomological_of_localization
 end Factorization
 
 end
+end Stacks

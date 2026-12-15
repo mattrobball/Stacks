@@ -62,9 +62,10 @@ are equal only after transport, so neither derivation reduces to the other.
 * [Stacks Project, Tag 06IH](https://stacks.math.columbia.edu/tag/06IH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation
 
@@ -577,3 +578,4 @@ add_to_stacks 06IH "scalar structure" associatedTangentSpaceModuleUnlifted
 end Deformation
 
 end
+end Stacks

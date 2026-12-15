@@ -47,7 +47,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
 
 /-- **Sheaves of `𝒪`-modules on a chosen big site form a Grothendieck abelian category** at the
 universe of the schemes of the site. -/

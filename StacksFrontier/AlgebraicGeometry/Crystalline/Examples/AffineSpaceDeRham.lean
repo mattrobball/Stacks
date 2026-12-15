@@ -91,6 +91,7 @@ degree-zero exterior power, following the convention of Tag 07HZ, rather than `D
 * [Stacks Project, Tag 07KD](https://stacks.math.columbia.edu/tag/07KD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open AlgebraicGeometry
@@ -177,7 +178,7 @@ This is [Stacks, Tag 07H1] for the principal ideal `(p)`. -/
 public theorem dividedPowers_extend :
     DividedPowers.Extends T.baseDividedPowers (MvPolynomial.C : T.A →+* T.P) :=
   DividedPowers.DividedPowerRing.dividedPowers_extends_of_map_eq_bot_or_isPrincipal_or_flat
-    (_root_.DividedPowerRing.of T.A T.baseIdeal T.baseDividedPowers) (MvPolynomial.C : T.A →+* T.P)
+    (DividedPowerRing.of T.A T.baseIdeal T.baseDividedPowers) (MvPolynomial.C : T.A →+* T.P)
     (Or.inr (Or.inl (inferInstanceAs T.baseIdeal.IsPrincipal)))
 
 /-- Divided powers on `J = pP` extending those of the crystalline base. -/
@@ -311,3 +312,4 @@ end AffineSpaceCrystallineSetup
 end Crystalline
 
 end
+end Stacks

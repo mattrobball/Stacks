@@ -79,10 +79,11 @@ vanishing needed, so one application of [Stacks, Tag 02O1] suffices.
 * [Stacks Project, Tag 0C4L](https://stacks.math.columbia.edu/tag/0C4L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 open Stacks.Ample Stacks.RelativeVeryAmple Stacks.AmpleProjectiveImmersion
 open Stacks.AlgebraicGeometry.ClosedImmersionRelativeLeray (
   forall_isCoherent_rightDerived_pushforward_iff)
@@ -148,16 +149,16 @@ theorem exists_chowTwist_forall_isCoherent
     {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] :
     ∃ (Y : Scheme.{u}) (π : Y ⟶ Z) (U : Z.Opens) (M : Y.Modules),
       Surjective π ∧ Dense (U : Set Z) ∧ IsIso (π ∣_ U) ∧
-        IsInvertibleModule Y M ∧ M.IsCoherent ∧
-        ((Scheme.Modules.pushforward π).obj M).IsCoherent ∧
-        ∀ q : ℕ, (((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj
-          ((Scheme.Modules.pushforward (π ≫ i)).obj M)).IsCoherent := by
+        IsInvertibleModule Y M ∧ (Root.SheafOfModules.IsCoherent M) ∧
+        (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward π).obj M)) ∧
+        ∀ q : ℕ, (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (q : ℤ))).obj
+          ((Scheme.Modules.pushforward (π ≫ i)).obj M))) := by
   obtain ⟨Y, π, U, hπ, hπsurj, hprojπ, hprojcomp, hdense, hiso⟩ :=
     ProperCoherentImage.exists_isProjectiveMorphism_chowModification_subscheme f i
   have hπp : IsProper π := hπ
-  have hNZ : IsNoetherian Z := ProperCoherentImage.isNoetherian_of_isProper_of_isAffine (i ≫ f)
+  have hNZ : AlgebraicGeometry.IsNoetherian Z := ProperCoherentImage.isNoetherian_of_isProper_of_isAffine (i ≫ f)
   have hpropercomp : IsProper (π ≫ i ≫ f) := isProper_of_isProjectiveMorphism _ hprojcomp
-  have hNY : IsNoetherian Y :=
+  have hNY : AlgebraicGeometry.IsNoetherian Y :=
     ProperCoherentImage.isNoetherian_of_isProper_of_isAffine (π ≫ i ≫ f)
   -- Step B: the relatively ample sheaf, for the composite and hence for `π`.
   obtain ⟨L, hLinv, hLample⟩ :=
@@ -166,14 +167,14 @@ theorem exists_chowTwist_forall_isCoherent
     Stacks.RelativeAmpleCompositionPermanence.isRelativelyAmple_of_comp π (i ≫ f) L hLample
       inferInstance
   -- Step C: the power of `ℒ` killing the positive higher direct images along `π`.
-  have hO : (unitModule Y).IsCoherent :=
+  have hO : (Root.SheafOfModules.IsCoherent (unitModule Y)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent Y
   obtain ⟨n₀, hn₀⟩ :=
     exists_isZero_rightDerivedPlus_pushforward_tensorPowModule haffine π (unitModule Y) L hLπ
   have hpow : AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property
       (tensorPowModule Y L (n₀ : ℤ)) := isInvertibleModule_tensorPowModule Y L (n₀ : ℤ)
-  have hMcoh : (Stacks.RelativeVeryAmple.tensorModules Y (unitModule Y)
-      (tensorPowModule Y L (n₀ : ℤ))).IsCoherent :=
+  have hMcoh : (Root.SheafOfModules.IsCoherent (Stacks.RelativeVeryAmple.tensorModules Y (unitModule Y)
+      (tensorPowModule Y L (n₀ : ℤ)))) :=
     AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible Y
       (unitModule Y) (tensorPowModule Y L (n₀ : ℤ))
   have hMinv : IsInvertibleModule Y (Stacks.RelativeVeryAmple.tensorModules Y (unitModule Y)
@@ -201,3 +202,4 @@ theorem exists_chowTwist_forall_isCoherent
 end AlgebraicGeometry.ProperCoherenceWitness
 
 end
+end Stacks

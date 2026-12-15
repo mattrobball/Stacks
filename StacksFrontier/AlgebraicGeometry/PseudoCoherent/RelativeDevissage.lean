@@ -104,14 +104,16 @@ same declaration.
 * [The Stacks Project, Definition 20.46.4 (08CB)](https://stacks.math.columbia.edu/tag/08CB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.TopologicalSpace
 open StrictlyPerfect
 
 universe w u
 
 namespace CategoryTheory.DerivedCategory
+open scoped _root_.CategoryTheory.DerivedCategory
 
 /-! ### Boundedness above through an exact functor -/
 
@@ -154,10 +156,10 @@ public theorem exists_distinguished_single_stupidTrunc [HasDerivedCategory.{w} C
       (h : DerivedCategory.Q.obj (L.stupidTrunc (ComplexShape.embeddingUpIntLE (b - 1))) ⟶
         ((DerivedCategory.singleFunctor C b).obj (L.X b))⟦(1 : ℤ)⟧),
       Triangle.mk f g h ∈ distinguishedTriangles := by
-  obtain ⟨ι, hιb⟩ := _root_.DerivedCategory.exists_hom_from_single_isIso_f L b
-  obtain ⟨π, hπ⟩ := _root_.DerivedCategory.exists_hom_to_stupidTrunc_isIso_f L b
+  obtain ⟨ι, hιb⟩ := Stacks.DerivedCategory.exists_hom_from_single_isIso_f L b
+  obtain ⟨π, hπ⟩ := Stacks.DerivedCategory.exists_hom_to_stupidTrunc_isIso_f L b
   have hMb : IsZero ((L.stupidTrunc (ComplexShape.embeddingUpIntLE (b - 1))).X b) :=
-    _root_.DerivedCategory.isZero_stupidTrunc_X_of_lt L (by omega)
+    Stacks.DerivedCategory.isZero_stupidTrunc_X_of_lt L (by omega)
   have hcomp : ι ≫ π = 0 := HomologicalComplex.hom_ext _ _ fun i => by
     by_cases hi : i = b
     · subst hi
@@ -231,14 +233,14 @@ public theorem property_map_of_boundedAbove {D : Type*} [Category D] [Abelian D]
         obtain ⟨f₀, g₀, h₀, hT⟩ := exists_distinguished_single_stupidTrunc L c
         have hL' : L'.IsStrictlyLE (m - 1 - a + n) :=
           (CochainComplex.isStrictlyLE_iff _ _).2 fun i hi =>
-            _root_.DerivedCategory.isZero_stupidTrunc_X_of_lt L (by rw [hc]; push_cast; omega)
+            Stacks.DerivedCategory.isZero_stupidTrunc_X_of_lt L (by rw [hc]; push_cast; omega)
         have hQL' : ∀ i : ℤ, Q (L'.X i) := by
           intro i
           by_cases hi : i ≤ c - 1
           · exact hQiso (hQL i)
               (L.stupidTruncXIso _
-                (_root_.DerivedCategory.embeddingUpIntLE_f_toNat (c - 1) i hi)).symm
-          · exact hQzero _ (_root_.DerivedCategory.isZero_stupidTrunc_X_of_lt L (by omega))
+                (Stacks.DerivedCategory.embeddingUpIntLE_f_toNat (c - 1) i hi)).symm
+          · exact hQzero _ (Stacks.DerivedCategory.isZero_stupidTrunc_X_of_lt L (by omega))
         have hterms' : ∀ i : ℤ,
             P (F.obj ((DerivedCategory.singleFunctor C i).obj (L'.X i))) := by
           intro i
@@ -246,8 +248,8 @@ public theorem property_map_of_boundedAbove {D : Type*} [Category D] [Abelian D]
           · exact hiso (hterms i)
               (F.mapIso ((DerivedCategory.singleFunctor C i).mapIso
                 (L.stupidTruncXIso _
-                  (_root_.DerivedCategory.embeddingUpIntLE_f_toNat (c - 1) i hi)).symm))
-          · exact hz (L'.X i) i (_root_.DerivedCategory.isZero_stupidTrunc_X_of_lt L (by omega))
+                  (Stacks.DerivedCategory.embeddingUpIntLE_f_toNat (c - 1) i hi)).symm))
+          · exact hz (L'.X i) i (Stacks.DerivedCategory.isZero_stupidTrunc_X_of_lt L (by omega))
         exact hext (F.mapTriangle.obj (Triangle.mk f₀ g₀ h₀)) (F.map_distinguished _ hT)
           (hterms c) (ih L' hL' hQL' hterms')
   exact aux (b - (m - 1 - a)).toNat K
@@ -259,19 +261,21 @@ end
 end CategoryTheory.DerivedCategory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-! ### Elementary stability of relative pseudo-coherence -/
 
 /-- **Relative `m`-pseudo-coherence is monotone in `m`.** The witnessing covers and closed
 immersions are unchanged; only the sheaf-level condition at each of them is weakened, by
 `AlgebraicGeometry.RingedSpace.IsPseudoCoherentFrom.mono`. -/
-public theorem IsPseudoCoherentFrom.mono [LocallyOfFiniteType f] {E : DerivedCategory X.Modules}
+public theorem IsPseudoCoherentFrom.mono [AlgebraicGeometry.LocallyOfFiniteType f] {E : DerivedCategory X.Modules}
     {m m' : ℤ} (h : IsPseudoCoherentFrom f E m) (hmm : m ≤ m') :
     IsPseudoCoherentFrom f E m' := by
   obtain ⟨ι, V, hV, hU⟩ := h
@@ -286,24 +290,24 @@ public theorem IsPseudoCoherentFrom.mono [LocallyOfFiniteType f] {E : DerivedCat
 affine open and pushforward along a closed immersion into affine space are exact, so they preserve
 the cohomological bound, and the sheaf-level condition then holds by
 `AlgebraicGeometry.RingedSpace.isPseudoCoherentFrom_of_isLE`. -/
-public theorem isPseudoCoherentFrom_of_isLE [LocallyOfFiniteType f]
+public theorem isPseudoCoherentFrom_of_isLE [AlgebraicGeometry.LocallyOfFiniteType f]
     (E : DerivedCategory X.Modules) (m : ℤ) [E.IsLE (m - 1)] :
     IsPseudoCoherentFrom f E m := by
   refine isPseudoCoherentFrom_of_forall_affinePair f E m fun U V hUV => ?_
   obtain ⟨n, i, hi, hio⟩ := exists_isClosedImmersion_affineSpace_resLE f V U hUV
   have := hi
   refine ⟨n, i, hi, hio, (Scheme.Modules.isPseudoCoherentFromAfterPushforward_iff i _ _).2 ?_⟩
-  have h1 : ((Scheme.Modules.restrictFunctor U.val.ι).mapDerivedCategory.obj E).IsLE (m - 1) :=
-    DerivedCategory.isLE_mapDerivedCategory _ E (m - 1) ‹_›
-  have h2 := DerivedCategory.isLE_mapDerivedCategory (Scheme.Modules.pushforward i)
-    ((Scheme.Modules.restrictFunctor U.val.ι).mapDerivedCategory.obj E) (m - 1) h1
+  have h1 : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.val.ι).mapDerivedCategory.obj E).IsLE (m - 1) :=
+    CategoryTheory.DerivedCategory.isLE_mapDerivedCategory _ E (m - 1) ‹_›
+  have h2 := CategoryTheory.DerivedCategory.isLE_mapDerivedCategory (AlgebraicGeometry.Scheme.Modules.pushforward i)
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.val.ι).mapDerivedCategory.obj E) (m - 1) h1
   exact @RingedSpace.isPseudoCoherentFrom_of_isLE
-    (AffineSpace (ULift.{u} (Fin n)) (V.val : Scheme.{u})).toRingedSpace _ _ m h2
+    (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) (V.val : AlgebraicGeometry.Scheme.{u})).toRingedSpace _ _ m h2
 
 /-- **Shifting once raises by one the degree an object is relatively pseudo-coherent from.** Both
 directions are Stacks 09UL at the contractible triangle `(E, 0, E⟦1⟧)`, whose middle term is
 relatively pseudo-coherent in every degree. -/
-public theorem isPseudoCoherentFrom_shift_one_iff [LocallyOfFiniteType f]
+public theorem isPseudoCoherentFrom_shift_one_iff [AlgebraicGeometry.LocallyOfFiniteType f]
     (E : DerivedCategory X.Modules) (m : ℤ) :
     IsPseudoCoherentFrom f (E⟦(1 : ℤ)⟧) m ↔ IsPseudoCoherentFrom f E (m + 1) :=
   ⟨fun h => isPseudoCoherentFrom_obj₁_of_distinguished f m _
@@ -314,7 +318,7 @@ public theorem isPseudoCoherentFrom_shift_one_iff [LocallyOfFiniteType f]
       (isPseudoCoherentFrom_of_isZero f (isZero_zero _) m)⟩
 
 /-- **Shifting by `n` raises by `n` the degree an object is relatively pseudo-coherent from.** -/
-public theorem isPseudoCoherentFrom_shift_iff [LocallyOfFiniteType f] (n : ℤ) :
+public theorem isPseudoCoherentFrom_shift_iff [AlgebraicGeometry.LocallyOfFiniteType f] (n : ℤ) :
     ∀ (E : DerivedCategory X.Modules) (m : ℤ),
       IsPseudoCoherentFrom f (E⟦n⟧) m ↔ IsPseudoCoherentFrom f E (m + n) := by
   induction n using Int.induction_on with
@@ -350,7 +354,7 @@ public theorem isPseudoCoherentFrom_shift_iff [LocallyOfFiniteType f] (n : ℤ) 
 /-- A biproduct of two objects `m`-pseudo-coherent relative to `S` is `m`-pseudo-coherent relative
 to `S`: it is the middle term of the split distinguished triangle on the two summands, so
 Stacks 09UL part (2) applies. The converse is Stacks 09UN. -/
-public theorem isPseudoCoherentFrom_biprod [LocallyOfFiniteType f]
+public theorem isPseudoCoherentFrom_biprod [AlgebraicGeometry.LocallyOfFiniteType f]
     (E K : DerivedCategory X.Modules) (m : ℤ) (hE : IsPseudoCoherentFrom f E m)
     (hK : IsPseudoCoherentFrom f K m) : IsPseudoCoherentFrom f (E ⊞ K) m :=
   isPseudoCoherentFrom_obj₂_of_distinguished f m _
@@ -365,7 +369,7 @@ whose terms satisfy a property `Q` closed under isomorphism and containing the z
 each term of `K`, placed in its own degree, to an object `m`-pseudo-coherent relative to `S`, then
 `F(K)` is `m`-pseudo-coherent relative to `S`. -/
 public theorem isPseudoCoherentFrom_map_of_boundedAbove {C : Type*} [Category C] [Abelian C]
-    [HasDerivedCategory.{u + 1} C] [LocallyOfFiniteType f]
+    [HasDerivedCategory.{u + 1} C] [AlgebraicGeometry.LocallyOfFiniteType f]
     (F : DerivedCategory C ⥤ DerivedCategory X.Modules)
     [F.Additive] [F.CommShift ℤ] [F.IsTriangulated] (a m : ℤ)
     (Q : ObjectProperty C)
@@ -378,7 +382,7 @@ public theorem isPseudoCoherentFrom_map_of_boundedAbove {C : Type*} [Category C]
     (hterms : ∀ i : ℤ,
       IsPseudoCoherentFrom f (F.obj ((DerivedCategory.singleFunctor C i).obj (K.X i))) m) :
     IsPseudoCoherentFrom f (F.obj (DerivedCategory.Q.obj K)) m :=
-  DerivedCategory.property_map_of_boundedAbove
+  CategoryTheory.DerivedCategory.property_map_of_boundedAbove
     (fun E => IsPseudoCoherentFrom f E m)
     (fun h e => h.of_iso f e)
     (isPseudoCoherentFrom_obj₂_of_distinguished f m)
@@ -389,7 +393,7 @@ public theorem isPseudoCoherentFrom_map_of_boundedAbove {C : Type*} [Category C]
 `D(𝒪_X)` which carries `R` to an object `m`-pseudo-coherent relative to `S` carries every finite
 free `R`-module there, by induction on a basis through
 `AlgebraicGeometry.Scheme.Hom.isPseudoCoherentFrom_biprod`. -/
-public theorem isPseudoCoherentFrom_map_finiteFree {R : Type u} [Ring R] [LocallyOfFiniteType f]
+public theorem isPseudoCoherentFrom_map_finiteFree {R : Type u} [Ring R] [AlgebraicGeometry.LocallyOfFiniteType f]
     (F : ModuleCat.{u} R ⥤ DerivedCategory X.Modules) [F.Additive] (m : ℤ)
     (hF : IsPseudoCoherentFrom f (F.obj (ModuleCat.of R (ULift.{u} R))) m)
     (M : ModuleCat.{u} R) [Module.Finite R M] [Module.Free R M] :
@@ -424,7 +428,7 @@ free module `R` placed in degree zero. The terms of the resolution placed in the
 reached from degree zero by a shift, which is where
 `AlgebraicGeometry.Scheme.Hom.isPseudoCoherentFrom_shift_iff` and monotonicity in `m` are used. -/
 public theorem isPseudoCoherentFrom_map_of_modulePseudoCoherent {R : Type u} [Ring R]
-    [LocallyOfFiniteType f]
+    [AlgebraicGeometry.LocallyOfFiniteType f]
     (F : DerivedCategory (ModuleCat.{u} R) ⥤ DerivedCategory X.Modules)
     [F.Additive] [F.CommShift ℤ] [F.IsTriangulated] (a m : ℤ)
     (Q : ObjectProperty (ModuleCat.{u} R))
@@ -474,13 +478,13 @@ end Scheme.Hom
 /-! ### Global boundedness above on a quasi-compact open -/
 
 /-- The two spellings of restriction of sheaves of modules to an open subscheme agree. -/
-private def restrictFunctorIsoRestrictModules (X : Scheme.{u}) (U : X.Opens) :
-    Scheme.Modules.restrictFunctor U.ι ≅ RingedSpace.restrictModules X.toRingedSpace U := by
-  simp only [Scheme.Modules.restrictFunctor, Scheme.Opens.ι_appIso, Iso.refl_inv]
+private def restrictFunctorIsoRestrictModules (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) :
+    AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι ≅ RingedSpace.restrictModules X.toRingedSpace U := by
+  simp only [AlgebraicGeometry.Scheme.Modules.restrictFunctor, AlgebraicGeometry.Scheme.Opens.ι_appIso, Iso.refl_inv]
   exact Iso.refl _
 
 /-- Restriction to an open subspace is exact, hence commutes with the cohomology of a complex. -/
-private def restrictComplexHomologyIso (X : Scheme.{u}) (U : X.Opens)
+private def restrictComplexHomologyIso (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens)
     (E : CochainComplex (StrictlyPerfect.OXMod.{u, u, u} X.toRingedSpace) ℤ) (j : ℤ) :
     (RingedSpace.restrictComplex E U).homology j ≅
       (RingedSpace.restrictModules X.toRingedSpace U).obj (E.homology j) :=
@@ -490,22 +494,22 @@ private def restrictComplexHomologyIso (X : Scheme.{u}) (U : X.Opens)
 
 /-- Vanishing of the cohomology of a restricted complex, read in the other spelling of
 restriction. -/
-private lemma isZero_restrict_homology_of_isZero_restrictComplex (Y : Scheme.{u})
+private lemma isZero_restrict_homology_of_isZero_restrictComplex (Y : AlgebraicGeometry.Scheme.{u})
     (O : Y.Opens) (K : CochainComplex (StrictlyPerfect.OXMod.{u, u, u} Y.toRingedSpace) ℤ)
     (i : ℤ) (hz : IsZero ((RingedSpace.restrictComplex K O).homology i)) :
-    IsZero ((Scheme.Modules.restrictFunctor O.ι).obj (K.homology i)) :=
+    IsZero ((AlgebraicGeometry.Scheme.Modules.restrictFunctor O.ι).obj (K.homology i)) :=
   (hz.of_iso (restrictComplexHomologyIso Y O K i).symm).of_iso
     ((restrictFunctorIsoRestrictModules Y O).app (K.homology i))
 
 /-- The same, transported along a representative of an object of the derived category. -/
-private lemma isZero_restrict_homology_of_isZero_restrictComplex_of_iso (Y : Scheme.{u})
+private lemma isZero_restrict_homology_of_isZero_restrictComplex_of_iso (Y : AlgebraicGeometry.Scheme.{u})
     (O : Y.Opens) (K : CochainComplex (StrictlyPerfect.OXMod.{u, u, u} Y.toRingedSpace) ℤ)
     (E : DerivedCategory Y.Modules) (eK : DerivedCategory.Q.obj K ≅ E) (i : ℤ)
     (hz : IsZero ((RingedSpace.restrictComplex K O).homology i)) :
-    IsZero ((Scheme.Modules.restrictFunctor O.ι).obj
+    IsZero ((AlgebraicGeometry.Scheme.Modules.restrictFunctor O.ι).obj
       ((DerivedCategory.homologyFunctor Y.Modules i).obj E)) := by
   refine (isZero_restrict_homology_of_isZero_restrictComplex Y O K i hz).of_iso ?_
-  exact (Scheme.Modules.restrictFunctor O.ι).mapIso
+  exact (AlgebraicGeometry.Scheme.Modules.restrictFunctor O.ι).mapIso
     (((DerivedCategory.homologyFunctor Y.Modules i).mapIso eK).symm ≪≫
       (DerivedCategory.homologyFunctorFactors Y.Modules i).app K)
 
@@ -515,12 +519,12 @@ complex and the comparison is an isomorphism on cohomology above `m`, which boun
 of the object there; `AlgebraicGeometry.exists_isZero_restrict_of_isCompact` makes those bounds
 uniform on a quasi-compact open. -/
 @[sga "6 III 1.2.1" "special case"]
-public theorem exists_isZero_homology_restrict_of_isCompact {Y : Scheme.{u}}
+public theorem exists_isZero_homology_restrict_of_isCompact {Y : AlgebraicGeometry.Scheme.{u}}
     (E : DerivedCategory Y.Modules) (m : ℤ)
     (hE : RingedSpace.IsPseudoCoherentFrom (X := Y.toRingedSpace) E m)
     (U : Y.Opens) (hU : IsCompact (U : Set Y)) :
     ∃ b : ℤ, ∀ i : ℤ, b < i →
-      IsZero ((Scheme.Modules.restrictFunctor U.ι).obj
+      IsZero ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj
         ((DerivedCategory.homologyFunctor Y.Modules i).obj E)) := by
   obtain ⟨K, hK, ⟨eK⟩⟩ := hE
   refine exists_isZero_restrict_of_isCompact
@@ -544,7 +548,7 @@ public theorem exists_isZero_homology_restrict_of_isCompact {Y : Scheme.{u}}
 bound on the whole space is the one of
 `AlgebraicGeometry.exists_isZero_homology_restrict_of_isCompact` at the open `⊤`, and a sheaf of
 modules whose restriction to `⊤` vanishes has vanishing stalks, hence vanishes. -/
-public theorem exists_isLE_of_isPseudoCoherentFrom {Y : Scheme.{u}} [CompactSpace Y]
+public theorem exists_isLE_of_isPseudoCoherentFrom {Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace Y]
     (E : DerivedCategory Y.Modules) (m : ℤ)
     (hE : RingedSpace.IsPseudoCoherentFrom (X := Y.toRingedSpace) E m) :
     ∃ b : ℤ, E.IsLE b := by
@@ -557,3 +561,4 @@ public theorem exists_isLE_of_isPseudoCoherentFrom {Y : Scheme.{u}} [CompactSpac
 end AlgebraicGeometry
 
 end
+end Stacks

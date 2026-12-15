@@ -53,15 +53,17 @@ affine.
 * [Stacks Project, Tag 0EU3](https://stacks.math.columbia.edu/tag/0EU3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : AlgebraicGeometry.BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 private noncomputable instance createsPullbacks_bigHSite :
     CreatesLimitsOfShape WalkingCospan B.inclusion where
@@ -142,3 +144,4 @@ public theorem bigHSites_hasPullbacks_preservesPullbacks_final :
 end AlgebraicGeometry
 
 end
+end Stacks

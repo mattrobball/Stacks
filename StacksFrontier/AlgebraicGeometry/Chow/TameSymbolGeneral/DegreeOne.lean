@@ -107,7 +107,7 @@ theorem sum_finrank_mul_dvrFracOrd_algebraMap (hdim : ringKrullDim A = 1)
   have hinj : Function.Injective (algebraMap A ↥(integralClosure A F)) := fun x y h =>
     IsFractionRing.injective A F (congrArg Subtype.val h)
   have hass := not_isAssociatedPrime_maximalIdeal (B := ↥(integralClosure A F)) hinj hfield
-  have hquot : ∃ n : ℕ, maximalIdeal A ^ n • (⊤ : Submodule A ↥(integralClosure A F)) ≤
+  have hquot : ∃ n : ℕ, IsLocalRing.maximalIdeal A ^ n • (⊤ : Submodule A ↥(integralClosure A F)) ≤
       LinearMap.range (Algebra.linearMap A ↥(integralClosure A F)) := by
     obtain ⟨d, hd, hdB⟩ := exists_nonZeroDivisor_smul_mem_range A (integralClosure A F)
       (K := F) Subtype.val_injective

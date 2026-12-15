@@ -35,13 +35,15 @@ separatedness, quasi-compactness and being a universal homeomorphism descend fro
 * [Stacks Project, Tag 0DUT](https://stacks.math.columbia.edu/tag/0DUT)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The Keel–Mori theorem, with the pieces of the moduli space** (Stacks 0DUT, and the
 construction in its proof): for an algebraic stack with finite inertia there is a uniform
@@ -76,3 +78,4 @@ theorem exists_isUniformCategoricalModuliSpace_of_isFinite_inertia
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

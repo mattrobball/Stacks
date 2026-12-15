@@ -51,31 +51,31 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
 /-- **The augmentation of the Hom complex of free abelian sheaves is a quasi-isomorphism in
 degree zero at every coefficient sheaf.** -/
-theorem quasiIsoAt_freeAbelianSheafEpsNat_zero
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Augmented.quasiIsoAt_freeAbelianSheafEpsNat_zero
     (h₀ : Presheaf.IsLocallySurjective J (A.hom.app (op (SimplexCategory.mk 0))))
-    (h₁ : Presheaf.IsLocallySurjective J (edgesToFiberProduct A))
+    (h₁ : Presheaf.IsLocallySurjective J (Stacks.CategoryTheory.SimplicialObject.Augmented.edgesToFiberProduct A))
     (F : Sheaf J AddCommGrpCat.{t}) :
-    QuasiIsoAt (freeAbelianSheafEpsNat J A F) 0 :=
-  CochainComplex.quasiIsoAt_zero_mkHomFromSingle ((freeAbelianSheafHomCx J A).obj F)
-    (freeAbelianSheafEpsZero J A F) (freeAbelianSheafEpsZero_comp_d J A F)
-    (isIso_kernelLift_freeAbelianSheafAugZero J A h₀ h₁ F)
+    QuasiIsoAt (Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafEpsNat J A F) 0 :=
+  Stacks.CochainComplex.quasiIsoAt_zero_mkHomFromSingle ((Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafHomCx J A).obj F)
+    (Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafEpsZero J A F) (Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafEpsZero_comp_d J A F)
+    (Stacks.CategoryTheory.SimplicialObject.Augmented.isIso_kernelLift_freeAbelianSheafAugZero J A h₀ h₁ F)
 
 /-- **The canonical map `Γ_A(F) ⟶ H⁰(Hom(s(**Z**_A^♯), F))`**, natural in `F`: the degree-zero
 homology of the augmentation `freeAbelianSheafEpsNatTransNat`, read through the computation of the
 homology of a complex concentrated in degree zero. -/
-noncomputable def freeAbelianSheafSectionsToHomologyZero :
-    freeAbelianSheafSections J A ⟶
-      freeAbelianSheafHomCx J A ⋙
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafSectionsToHomologyZero :
+    Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafSections J A ⟶
+      Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafHomCx J A ⋙
         HomologicalComplex.homologyFunctor AddCommGrpCat.{max u t} (ComplexShape.up ℕ) 0 :=
-  (Functor.rightUnitor (freeAbelianSheafSections J A)).inv ≫
-    Functor.whiskerLeft (freeAbelianSheafSections J A)
+  (Functor.rightUnitor (Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafSections J A)).inv ≫
+    Functor.whiskerLeft (Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafSections J A)
       (HomologicalComplex.homologyFunctorSingleIso AddCommGrpCat.{max u t}
         (c := ComplexShape.up ℕ) (j := 0)).inv ≫
-    (Functor.associator (freeAbelianSheafSections J A)
+    (Functor.associator (Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafSections J A)
       (HomologicalComplex.single AddCommGrpCat.{max u t} (ComplexShape.up ℕ) 0)
       (HomologicalComplex.homologyFunctor AddCommGrpCat.{max u t}
         (ComplexShape.up ℕ) 0)).inv ≫
-    Functor.whiskerRight (freeAbelianSheafEpsNatTransNat J A)
+    Functor.whiskerRight (Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafEpsNatTransNat J A)
       (HomologicalComplex.homologyFunctor AddCommGrpCat.{max u t} (ComplexShape.up ℕ) 0)
 
 /-- **[Stacks, Tag 01GV] in canonical-map form, for a locally covering augmented simplicial
@@ -83,32 +83,32 @@ presheaf, and natural in the coefficient sheaf.**  The sections of a sheaf of ab
 the presheaf of augmentation points of `A` are the degree-zero cohomology of the Hom complex out
 of the complex of free abelian sheaves of `A`, the isomorphism being induced by the degree-zero
 augmentation. -/
-noncomputable def freeAbelianSheafSectionsIsoHomologyZero
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafSectionsIsoHomologyZero
     (h₀ : Presheaf.IsLocallySurjective J (A.hom.app (op (SimplexCategory.mk 0))))
-    (h₁ : Presheaf.IsLocallySurjective J (edgesToFiberProduct A)) :
-    freeAbelianSheafSections J A ≅
-      freeAbelianSheafHomCx J A ⋙
+    (h₁ : Presheaf.IsLocallySurjective J (Stacks.CategoryTheory.SimplicialObject.Augmented.edgesToFiberProduct A)) :
+    Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafSections J A ≅
+      Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafHomCx J A ⋙
         HomologicalComplex.homologyFunctor AddCommGrpCat.{max u t} (ComplexShape.up ℕ) 0 := by
   have happ : ∀ F : Sheaf J AddCommGrpCat.{t},
-      IsIso ((freeAbelianSheafSectionsToHomologyZero J A).app F) := by
+      IsIso ((Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafSectionsToHomologyZero J A).app F) := by
     intro F
-    have h : QuasiIsoAt (freeAbelianSheafEpsNat J A F) 0 :=
-      quasiIsoAt_freeAbelianSheafEpsNat_zero J A h₀ h₁ F
+    have h : QuasiIsoAt (Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafEpsNat J A F) 0 :=
+      Stacks.CategoryTheory.SimplicialObject.Augmented.quasiIsoAt_freeAbelianSheafEpsNat_zero J A h₀ h₁ F
     rw [quasiIsoAt_iff_isIso_homologyMap] at h
-    have h4 : IsIso ((Functor.whiskerRight (freeAbelianSheafEpsNatTransNat J A)
+    have h4 : IsIso ((Functor.whiskerRight (Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafEpsNatTransNat J A)
         (HomologicalComplex.homologyFunctor AddCommGrpCat.{max u t}
           (ComplexShape.up ℕ) 0)).app F) := h
-    dsimp only [freeAbelianSheafSectionsToHomologyZero, NatTrans.comp_app]
+    dsimp only [Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafSectionsToHomologyZero, NatTrans.comp_app]
     infer_instance
-  have : IsIso (freeAbelianSheafSectionsToHomologyZero J A) :=
+  have : IsIso (Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafSectionsToHomologyZero J A) :=
     NatIso.isIso_of_isIso_app _
-  exact asIso (freeAbelianSheafSectionsToHomologyZero J A)
+  exact asIso (Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafSectionsToHomologyZero J A)
 
 end CategoryTheory.SimplicialObject.Augmented
 
 namespace Stacks.CategoryTheory.Hypercovering
 
-open CategoryTheory.SimplicialObject.Augmented
+open _root_.CategoryTheory.SimplicialObject.Augmented
 
 variable {C : Type u} [Category.{v} C] [HasPullbacks C] (J : Pretopology C) {X : C}
   (K : SimplicialObject (FormalCoproduct.{w} (Over X)))
@@ -132,7 +132,7 @@ noncomputable def zerothCechCohomologyFunctorIsoSections (hK : IsHypercovering J
       (SectionsOver.sectionsComplexFunctorIsoHomFreeAbelianSheafComplexFunctor
         J.toGrothendieck K)
       (HomologicalComplex.homologyFunctor AddCommGrpCat.{max u v w} (ComplexShape.up ℕ) 0) ≪≫
-    (freeAbelianSheafSectionsIsoHomologyZero J.toGrothendieck
+    (SimplicialObject.Augmented.freeAbelianSheafSectionsIsoHomologyZero J.toGrothendieck
       (associatedAugmentedSimplicialPresheafOver.{w} K)
       (isLocallySurjective_of_isHypercovering.{w} J K hK).1
       (isLocallySurjective_of_isHypercovering.{w} J K hK).2.1).symm ≪≫

@@ -48,9 +48,10 @@ preservation of finite limits and finite colimits.
 * [Bhatt--Scholze, *Projectivity of the Witt vector affine Grassmannian*][BS]
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated ZeroObject
   MonoidalCategory
 
 attribute [local instance] HasDerivedCategory.standard
@@ -317,7 +318,7 @@ private lemma koszulPowerTransition_f_zero
   apply AlternatingMap.ext
   intro v
   have ht := (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
-    (Classical.choose_spec (_root_.koszulPowerComplexes_form_inverseSystem f))))).2.2.2.2.1
+    (Classical.choose_spec (koszulPowerComplexes_form_inverseSystem f))))).2.2.2.2.1
       m n h 0 v
   change (AdicKoszul.koszulPowerTransition f m n h).f 0
     ⟨ExteriorAlgebra.ιMulti A 0 v, _⟩ = ⟨ExteriorAlgebra.ιMulti A 0 v, _⟩
@@ -389,7 +390,7 @@ are epimorphisms, so that the `R¹lim` contribution disappears. -/
 private lemma isZero_homology_derivedLimit
     {A : Type u} [Ring A] (F : ℕᵒᵖ ⥤ DerivedCategory (ModuleCat.{u} A))
     [HasProduct fun n : ℕ ↦ F.obj ⟨n⟩]
-    (L : DerivedCategory (ModuleCat.{u} A)) (hL : IsDerivedLimit F L) (i : ℤ)
+    (L : DerivedCategory (ModuleCat.{u} A)) (hL : CategoryTheory.Pretriangulated.IsDerivedLimit F L) (i : ℤ)
     (hzero : ∀ n : ℕ, IsZero
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj (F.obj ⟨n⟩)))
     (hepi : ∀ n : ℕ, Epi
@@ -415,7 +416,7 @@ private theorem koszulTensorTower_amplitude_and_derivedLimit_bounds
     (T : CochainComplex.DerivedTensor.DerivedTensorProduct A)
     (K L : DerivedCategory (ModuleCat.{u} A))
     [HasProduct fun n : ℕ ↦ (koszulTensorTower f T K).obj ⟨n⟩]
-    (hL : IsDerivedLimit (koszulTensorTower f T K) L) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit (koszulTensorTower f T K) L) :
     (∀ b : ℤ, K.IsLE b →
       (∀ n : ℕ, ((koszulTensorTower f T K).obj ⟨n⟩).IsLE b) ∧
       (∀ n : ℕ, Epi ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) b).map
@@ -770,7 +771,7 @@ private theorem derivedCompleteModule_ι_isRightAdjoint_span (A : Type u) [CommR
   let D : ObjectProperty (DerivedCategory (ModuleCat.{u} A)) := fun K ↦ IsDerivedComplete I K
   let s := DerivedCategory.singleFunctor (ModuleCat.{u} A) 0
   have hS := AdicWeakSerre.derivedCompleteModules_isWeakSerreClass_and_homology_iff A I
-  have : P.IsWeakSerreClass := hS.1
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) := hS.1
   have : D.ι.IsRightAdjoint := derivedComplete_ι_isRightAdjoint A f
   let C := D.ι.leftAdjoint
   let adj : C ⊣ D.ι := Adjunction.ofIsRightAdjoint D.ι
@@ -830,14 +831,14 @@ private theorem derivedCompleteModule_isClosedUnderLimitsOfShape (A : Type u) [C
     (show ObjectProperty (ModuleCat.{u} A) from
       fun M ↦ IsDerivedCompleteModule I M).IsClosedUnderLimitsOfShape J := by
   let P : ObjectProperty (ModuleCat.{u} A) := fun M ↦ IsDerivedCompleteModule I M
-  have : P.IsWeakSerreClass :=
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) :=
     (AdicWeakSerre.derivedCompleteModules_isWeakSerreClass_and_homology_iff A I).1
   apply ObjectProperty.IsClosedUnderLimitsOfShape.mk'
   rintro _ ⟨F, hF⟩
   intro f hf
   let Q : ObjectProperty (ModuleCat.{u} A) :=
     fun M ↦ IsDerivedCompleteModule (Ideal.span {f}) M
-  have : Q.IsWeakSerreClass :=
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass Q) :=
     (AdicWeakSerre.derivedCompleteModules_isWeakSerreClass_and_homology_iff A
       (Ideal.span {f})).1
   have : Q.ι.IsRightAdjoint :=
@@ -865,15 +866,15 @@ public theorem derivedCompleteModules_abelian_hasLimits_exact_hasColimits
       exactFunctor C (ModuleCat.{u} A) F ∧
       (I.FG → HasColimitsOfSize.{u, u} C ∧ F.IsRightAdjoint) := by
   let P : ObjectProperty (ModuleCat.{u} A) := fun M => IsDerivedCompleteModule I M
-  have : P.IsWeakSerreClass :=
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) :=
     (AdicWeakSerre.derivedCompleteModules_isWeakSerreClass_and_homology_iff A I).1
   have (J : Type u) [Category.{u} J] : P.IsClosedUnderLimitsOfShape J :=
     derivedCompleteModule_isClosedUnderLimitsOfShape A I J
   have hlim : HasLimitsOfSize.{u, u} P.FullSubcategory := ⟨fun _ _ ↦ inferInstance⟩
   have hpres : PreservesLimitsOfSize.{u, u} P.ι := ⟨inferInstance⟩
   refine ⟨⟨inferInstance⟩, hlim, hpres,
-    ⟨P.preservesFiniteLimits_ι_of_isWeakSerreClass,
-      P.preservesFiniteColimits_ι_of_isWeakSerreClass⟩, fun hI ↦ ?_⟩
+    ⟨(CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P),
+      (CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P)⟩, fun hI ↦ ?_⟩
   have hright : P.ι.IsRightAdjoint := derivedCompleteModule_ι_isRightAdjoint A I hI
   let : Reflective P.ι :=
     { L := P.ι.leftAdjoint
@@ -885,3 +886,4 @@ end CategoryOfCompleteModules
 end CompletionAdjunction
 
 end
+end Stacks

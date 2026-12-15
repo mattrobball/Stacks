@@ -70,7 +70,7 @@ noncomputable section
 namespace BoundedComplex
 
 /-- Realize a bounded complex given in finite free bases as a cochain complex of modules. -/
-public def toCochainComplex {A : Type*} [CommRing A] (C : BoundedComplex A) :
+public def _root_.Stacks.BoundedComplex.toCochainComplex {A : Type*} [CommRing A] (C : Stacks.BoundedComplex A) :
     CochainComplex (ModuleCat A) ℤ :=
   CochainComplex.of
     (fun i ↦ ModuleCat.of A (Fin (C.rank i) → A))
@@ -81,20 +81,20 @@ public def toCochainComplex {A : Type*} [CommRing A] (C : BoundedComplex A) :
 
 /-- The degree `i` term of `C.toCochainComplex` is the free module `Fin (C.rank i) → A`. -/
 @[simp]
-public theorem toCochainComplex_X {A : Type*} [CommRing A] (C : BoundedComplex A) (i : ℤ) :
+public theorem _root_.Stacks.BoundedComplex.toCochainComplex_X {A : Type*} [CommRing A] (C : Stacks.BoundedComplex A) (i : ℤ) :
     C.toCochainComplex.X i = ModuleCat.of A (Fin (C.rank i) → A) := rfl
 
 /-- The differential of `C.toCochainComplex` from degree `i` to degree `i + 1` is
 multiplication by the matrix `C.d i`. -/
 @[simp]
-public theorem toCochainComplex_d {A : Type*} [CommRing A] (C : BoundedComplex A) (i : ℤ) :
+public theorem _root_.Stacks.BoundedComplex.toCochainComplex_d {A : Type*} [CommRing A] (C : Stacks.BoundedComplex A) (i : ℤ) :
     C.toCochainComplex.d i (i + 1) = ModuleCat.ofHom (C.d i).mulVecLin := by
-  simp [toCochainComplex]
+  simp [Stacks.BoundedComplex.toCochainComplex]
 
 /-- The alternating sum `∑_{j ≥ i} (-1)^(j-i) rank(Cʲ)`. Boundedness makes the sum
 finite. -/
-public def tailEulerCharacteristic {A : Type*} [CommRing A]
-    (C : BoundedComplex A) (i : ℤ) : ℤ :=
+public def _root_.Stacks.BoundedComplex.tailEulerCharacteristic {A : Type*} [CommRing A]
+    (C : Stacks.BoundedComplex A) (i : ℤ) : ℤ :=
   ∑ j ∈ C.bounded.toFinset.filter (i ≤ ·), (-1 : ℤ) ^ (j - i).toNat * C.rank j
 
 end BoundedComplex
@@ -684,13 +684,13 @@ private theorem minorIdeal_mapMatrix_eq_of_linearEquiv
   rw [← hE, ← mapMatrixGeneral_fin, ← mapMatrixGeneral_fin]
   exact (minorIdeal_mapMatrixGeneral_conjugate f D U U' V V' hU hV r).symm
 
-open CategoryTheory in
+open _root_.CategoryTheory in
 private theorem rank_eq_of_iso {A : Type*} [CommRing A] [Nontrivial A]
     (M N : BoundedComplex A) (e : M.toCochainComplex ≅ N.toCochainComplex) (i : ℤ) :
     M.rank i = N.rank i :=
   eq_of_fin_equiv A (HomologicalComplex.Hom.isoApp e i).toLinearEquiv
 
-open CategoryTheory in
+open _root_.CategoryTheory in
 set_option backward.isDefEq.respectTransparency false in
 private theorem idealI_eq_of_iso {A : Type*} [CommRing A]
     (M N : BoundedComplex A) (e : M.toCochainComplex ≅ N.toCochainComplex)
@@ -705,7 +705,7 @@ private theorem idealI_eq_of_iso {A : Type*} [CommRing A]
     ModuleCat.hom_ofHom, CategoryTheory.Iso.toLinearMap_toLinearEquiv,
     HomologicalComplex.Hom.isoApp_hom] using congrArg ModuleCat.Hom.hom h.symm
 
-open CategoryTheory in
+open _root_.CategoryTheory in
 /-- Bounded complexes of finite free modules over a nontrivial ring whose cochain complexes are
 isomorphic have the same tail Euler characteristics: the ranks agree degreewise. -/
 theorem tailEulerCharacteristic_eq_of_iso
@@ -715,8 +715,8 @@ theorem tailEulerCharacteristic_eq_of_iso
   have h : M.rank = N.rank := funext (rank_eq_of_iso M N e)
   simp only [BoundedComplex.tailEulerCharacteristic, h]
 
-open CategoryTheory CategoryTheory.Limits
-open scoped Matrix TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.Matrix TensorProduct
 
 private noncomputable def directSumTermEquiv {A : Type*} [CommRing A]
     (M N : BoundedComplex A) (i : ℤ) :

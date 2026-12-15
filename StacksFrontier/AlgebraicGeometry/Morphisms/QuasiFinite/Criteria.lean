@@ -41,17 +41,19 @@ identifies `x` with the corresponding prime ideal. The specialization relation i
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- In a locally Noetherian Jacobson scheme, a closed point admitting no proper generalization
 is open. The statement is reduced to an affine chart, where it is the corresponding fact about
 a Noetherian Jacobson ring. -/
 private lemma isOpen_singleton_of_isClosed_of_no_specialization
-    {Y : Scheme} [JacobsonSpace Y] (y : Y)
+    {Y : AlgebraicGeometry.Scheme} [JacobsonSpace Y] (y : Y)
     (h : IsClosed ({y} : Set Y) ∧
       ¬ ∃ y' : Y, y' ≠ y ∧ y' ⤳ y)
     (hnoeth : ∀ i, IsNoetherianRing Γ(Y.affineCover.X i, ⊤)) : IsOpen ({y} : Set Y) := by
@@ -91,7 +93,7 @@ point is equivalent to isolation of that point in the fibre, to the correspondin
 and specialization condition, and to quasi-finiteness at the corresponding prime for every
 compatible pair of affine open neighbourhoods. -/
 @[stacks 01TH, ega "II 6.2.2" "a) <=> c)", ega "II 6.2.1"]
-public theorem quasiFiniteAt_tfae {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+public theorem quasiFiniteAt_tfae {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (x : X) :
     List.TFAE [
       quasiFiniteAt f x,
@@ -111,8 +113,8 @@ public theorem quasiFiniteAt_tfae {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFin
       X.isBasis_affineOpens.exists_subset_of_mem_open hfx (f ⁻¹ᵁ U).is_open'
     exact ⟨⟨U, hU⟩, ⟨V, hV⟩, hxV, hVU, f.finiteType_appLE hU hV hVU⟩
   tfae_have 1 ↔ 2 :=
-    ⟨fun h ↦ Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mp h.2,
-      fun h ↦ ⟨hfinite, Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mpr h⟩⟩
+    ⟨fun h ↦ AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mp h.2,
+      fun h ↦ ⟨hfinite, AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mpr h⟩⟩
   tfae_have 2 → 3 := by
     intro h
     refine ⟨isClosed_singleton_of_isLocallyClosed_singleton h.isLocallyClosed, ?_⟩
@@ -121,11 +123,11 @@ public theorem quasiFiniteAt_tfae {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFin
   tfae_have 3 → 2 := by
     intro h
     apply isOpen_singleton_of_isClosed_of_no_specialization _ h
-    have : LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) := by
-      change LocallyOfFiniteType (Limits.pullback.snd f (S.fromSpecResidueField (f x)))
+    have : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback.snd f (S.fromSpecResidueField (f x)))
       infer_instance
-    exact (isLocallyNoetherian_iff_of_affine_openCover (f.fiber (f x)).affineCover).mp
-      (LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField (f x)))
+    exact (AlgebraicGeometry.isLocallyNoetherian_iff_of_affine_openCover (f.fiber (f x)).affineCover).mp
+      (AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField (f x)))
   tfae_have 1 ↔ 4 := by
     constructor
     · rintro ⟨_, hx⟩ U V hxV hVU
@@ -136,3 +138,4 @@ public theorem quasiFiniteAt_tfae {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFin
   tfae_finish
 
 end AlgebraicGeometry
+end Stacks

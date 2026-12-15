@@ -51,10 +51,11 @@ and of its cohomology in degree `k - 1`.
 * [Stacks Project, Tag 0F8J](https://stacks.math.columbia.edu/tag/0F8J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.TopologicalSpace
 open Stacks.Cohomology.PerfectComplexes Stacks.Cohomology.TorAmplitude
 
 universe u
@@ -86,7 +87,7 @@ private theorem PT.of_iso {M N : X.Modules} (e : M ≅ N) (h : PT M) : PT N :=
 a strictly perfect complex is an isomorphism on cohomology in every degree. -/
 private theorem isPseudoCoherentFrom_of_isPerfect (E : DerivedCategory X.Modules)
     (hE : IsPerfect.{u, u, u + 1} (X := X.toRingedSpace) E) (m : ℤ) :
-    RingedSpace.IsPseudoCoherentFrom (X := X.toRingedSpace) E m := by
+    AlgebraicGeometry.RingedSpace.IsPseudoCoherentFrom (X := X.toRingedSpace) E m := by
   obtain ⟨K, hK, he⟩ := hE
   refine ⟨K, fun x => ?_, he⟩
   obtain ⟨I, U, hcover, hlocal⟩ := hK
@@ -98,9 +99,9 @@ private theorem isPseudoCoherentFrom_of_isPerfect (E : DerivedCategory X.Modules
 
 /-- A finite locally free module is perfect of Tor dimension at most one. -/
 private theorem pt_of_flf (M : X.Modules) (hM : FLF M) : PT M :=
-  ⟨isPerfect_singleFunctor_of_isFiniteLocallyFree X M hM,
+  ⟨AlgebraicGeometry.isPerfect_singleFunctor_of_isFiniteLocallyFree X M hM,
     Stacks.Cohomology.TorAmplitude.FlatOpcycles.hasTorAmplitude_mono.{u, u + 1}
-      (hasTorAmplitude_singleFunctor_of_isFiniteLocallyFree X M hM)
+      (AlgebraicGeometry.hasTorAmplitude_singleFunctor_of_isFiniteLocallyFree X M hM)
       (show (-1 : ℤ) ≤ 0 by omega) le_rfl⟩
 
 /-- Finite local freeness is invariant under isomorphism. -/
@@ -125,13 +126,13 @@ module of Tor dimension at most one is finite locally free. -/
 private theorem flf_X₁_of_shortExact (S : ShortComplex X.Modules) (hS : S.ShortExact)
     (h₂ : FLF S.X₂) (h₃ : PT S.X₃) : FLF S.X₁ := by
   have hL := isPseudoCoherentFrom_of_isPerfect _
-    (isPerfect_singleFunctor_of_isFiniteLocallyFree X S.X₂ h₂) (-2 + 1)
+    (AlgebraicGeometry.isPerfect_singleFunctor_of_isFiniteLocallyFree X S.X₂ h₂) (-2 + 1)
   have hM := isPseudoCoherentFrom_of_isPerfect _ h₃.1 (-2)
-  have h := RingedSpace.isPseudoCoherentFrom_obj₁_of_distinguished (X := X.toRingedSpace) (-2)
+  have h := AlgebraicGeometry.RingedSpace.isPseudoCoherentFrom_obj₁_of_distinguished (X := X.toRingedSpace) (-2)
     hS.singleTriangle hS.singleTriangle_distinguished hL hM
   rw [show (-2 : ℤ) + 1 = -1 by norm_num] at h
-  exact isFiniteLocallyFree_of_shortExact_hasTorAmplitude S hS h₂ h₃.2
-    (RingedSpace.isFinitePresentation_of_isPseudoCoherentFrom_singleFunctor_zero_neg_one
+  exact AlgebraicGeometry.isFiniteLocallyFree_of_shortExact_hasTorAmplitude S hS h₂ h₃.2
+    (AlgebraicGeometry.RingedSpace.isFinitePresentation_of_isPseudoCoherentFrom_singleFunctor_zero_neg_one
       (X := X.toRingedSpace) S.X₁ h)
 
 variable (K : CochainComplex X.Modules ℤ)
@@ -246,7 +247,7 @@ private theorem flf_shortComplexTruncLE_X₃_X (hterm : ∀ i, FLF (K.X i)) (n :
   have hSi (j : ℤ) : (S.map (HomologicalComplex.eval _ _ j)).ShortExact :=
     (HomologicalComplex.shortExact_iff_degreewise_shortExact S).1 hS j
   have hlow (j : ℤ) (hj : j < n) : IsZero (S.X₃.X j) := by
-    have : IsIso ((K.ιTruncLE n).f j) := K.isIso_ιTruncLE_f_of_lt n j hj
+    have : IsIso ((K.ιTruncLE n).f j) := (CochainComplex.isIso_ιTruncLE_f_of_lt K n j hj)
     have hepi : Epi (S.map (HomologicalComplex.eval _ _ j)).f :=
       inferInstanceAs (Epi ((K.ιTruncLE n).f j))
     have := (hSi j).epi_g
@@ -343,3 +344,4 @@ public theorem isFiniteLocallyFree_truncLE_X_of_torDimensionLE_one
 end StacksDraft.Perfect
 
 end
+end Stacks

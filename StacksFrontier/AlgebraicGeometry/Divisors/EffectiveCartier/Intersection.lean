@@ -48,9 +48,10 @@ claim on `U`.
 * [Stacks Project, Tag 0C4R](https://stacks.math.columbia.edu/tag/0C4R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Divisors
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Divisors
 
 universe u
 
@@ -76,6 +77,7 @@ theorem Ideal.span_singleton_inf_span_singleton_of_isSMulRegular_quotient {A : T
     exact le_inf Ideal.mul_le_left Ideal.mul_le_right
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Two generators of the same principal ideal differ by a factor, so if one is a nonzerodivisor
 so is the other. -/
@@ -85,11 +87,11 @@ theorem isRegular_of_span_singleton_eq {A : Type u} [CommRing A] {f g : A} (hg :
     Ideal.mem_span_singleton'.mp (hfg.symm ▸ Ideal.subset_span (Set.mem_singleton g))
   exact (hc ▸ hg).of_mul_right
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Restricting a principal generator of `I.ideal W` to a smaller affine open `V` gives a
 generator of `I.ideal V`. -/
-private theorem ideal_eq_span_map_of_le {Y : Scheme.{u}} (I : Y.IdealSheafData)
+private theorem ideal_eq_span_map_of_le {Y : AlgebraicGeometry.Scheme.{u}} (I : Y.IdealSheafData)
     {V W : Y.affineOpens} (h : V ≤ W) {f : Γ(Y, (W : Y.Opens))}
     (hf : I.ideal W = Ideal.span {f}) :
     I.ideal V = Ideal.span {(Y.presheaf.map (homOfLE h).op).hom f} := by
@@ -121,7 +123,7 @@ private theorem exists_affineOpen_ideal_mul_eq_inf (D D' : X.IdealSheafData)
       obtain ⟨UD', hUD', hxUD', g, hg, hD'g⟩ :=
         exists_affineOpen_ideal_eq_span_of_isEffectiveCartierDivisor D' hD' x
       -- shrink to one affine open `U₀` carrying both generators
-      obtain ⟨a, b, hab, hxa⟩ := exists_basicOpen_le_affine_inter hUD hUD' x ⟨hxUD, hxUD'⟩
+      obtain ⟨a, b, hab, hxa⟩ := AlgebraicGeometry.exists_basicOpen_le_affine_inter hUD hUD' x ⟨hxUD, hxUD'⟩
       set U₀ : X.affineOpens := X.affineBasicOpen (U := ⟨UD, hUD⟩) a with hU₀
       have hU₀D : U₀ ≤ (⟨UD, hUD⟩ : X.affineOpens) := X.affineBasicOpen_le (V := ⟨UD, hUD⟩) a
       have hU₀D' : U₀ ≤ (⟨UD', hUD'⟩ : X.affineOpens) :=
@@ -129,13 +131,13 @@ private theorem exists_affineOpen_ideal_mul_eq_inf (D D' : X.IdealSheafData)
       -- the chart of the intersection, on the closed subscheme `D'`
       obtain ⟨y, hy⟩ : x ∈ Set.range D'.subschemeι := by
         rw [D'.range_subschemeι]
-        exact Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mp hxD'
+        exact AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mp hxD'
       have hyE : y ∈ (D.comap D'.subschemeι).supportSet := by
-        refine Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mpr ?_
-        rw [Scheme.IdealSheafData.support_comap]
+        refine AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mpr ?_
+        rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
         change D'.subschemeι y ∈ D.support
         rw [hy]
-        exact Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mp hxD
+        exact AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mp hxD
       obtain ⟨V, hV, hyV, t, ht, hEt⟩ :=
         exists_affineOpen_ideal_eq_span_of_isEffectiveCartierDivisor
           (D.comap D'.subschemeι) hinter y
@@ -143,14 +145,14 @@ private theorem exists_affineOpen_ideal_mul_eq_inf (D D' : X.IdealSheafData)
       have hyV₀ : y ∈ D'.subschemeι ⁻¹ᵁ (U₀ : X.Opens) := by
         change D'.subschemeι y ∈ (U₀ : X.Opens)
         exact hy ▸ hxa
-      obtain ⟨r, s, hrs, hyr⟩ := exists_basicOpen_le_affine_inter hV
+      obtain ⟨r, s, hrs, hyr⟩ := AlgebraicGeometry.exists_basicOpen_le_affine_inter hV
         (U₀.property.preimage D'.subschemeι) y ⟨hyV, hyV₀⟩
       obtain ⟨q, hq⟩ := D'.subschemeι_app_surjective U₀ s
       set U : X.affineOpens := X.affineBasicOpen (U := U₀) q with hU
       have hUU₀ : U ≤ U₀ := X.affineBasicOpen_le (V := U₀) q
       have hpre : D'.subschemeι ⁻¹ᵁ (U : X.Opens) = D'.subscheme.basicOpen s := by
         change D'.subschemeι ⁻¹ᵁ X.basicOpen q = D'.subscheme.basicOpen s
-        rw [Scheme.preimage_basicOpen, hq]
+        rw [AlgebraicGeometry.Scheme.preimage_basicOpen, hq]
       set VY : D'.subscheme.affineOpens :=
         ⟨D'.subschemeι ⁻¹ᵁ (U : X.Opens), U.property.preimage D'.subschemeι⟩ with hVY
       have hVYV : VY ≤ (⟨V, hV⟩ : D'.subscheme.affineOpens) :=
@@ -158,7 +160,7 @@ private theorem exists_affineOpen_ideal_mul_eq_inf (D D' : X.IdealSheafData)
           le_of_eq_of_le (hpre.trans hrs.symm) (D'.subscheme.basicOpen_le r)
       have hxU : x ∈ (U : Set X) := by
         have hys : y ∈ D'.subschemeι ⁻¹ᵁ X.basicOpen q := by
-          rw [Scheme.preimage_basicOpen, hq]
+          rw [AlgebraicGeometry.Scheme.preimage_basicOpen, hq]
           exact hrs ▸ hyr
         exact hy ▸ hys
       -- the three generators, restricted to `U`
@@ -179,7 +181,7 @@ private theorem exists_affineOpen_ideal_mul_eq_inf (D D' : X.IdealSheafData)
       have hker : RingHom.ker
           (D'.subschemeι.appLE (U : X.Opens) (VY : D'.subscheme.Opens) le_rfl).hom =
           Ideal.span {(X.presheaf.map (homOfLE (hUU₀.trans hU₀D')).op).hom g} := by
-        rw [Scheme.Hom.appLE_eq_app]
+        rw [AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
         exact (D'.ker_subschemeι_app U).trans hD'U
       refine ⟨U, hxU, ?_⟩
       rw [hmul, hinf, hDU, hD'U]
@@ -201,9 +203,10 @@ theorem mul_eq_inf_of_comap_isEffectiveCartierDivisor (D D' : X.IdealSheafData)
     D * D' = D ⊓ D' := by
   classical
   choose U hxU heq using exists_affineOpen_ideal_mul_eq_inf D D' hD hD' hinter
-  refine Scheme.IdealSheafData.ext_of_iSup_eq_top U (le_antisymm le_top fun x _ => ?_) heq
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext_of_iSup_eq_top U (le_antisymm le_top fun x _ => ?_) heq
   exact TopologicalSpace.Opens.mem_iSup.mpr ⟨x, hxU x⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

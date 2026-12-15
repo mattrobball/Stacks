@@ -50,16 +50,18 @@ the same reason: left implicit they produce a stuck universe constraint.
 * [Stacks Project, Tag 0F6R](https://stacks.math.columbia.edu/tag/0F6R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u v w r
 
 variable (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ] {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   [HasDerivedCategory.{w} (ModuleSheaf.{u, v, r} B X Λ)]
   [HasDerivedCategory.{w} (ModuleSheaf.{u, v, r} B Y Λ)]
 
@@ -124,3 +126,4 @@ public def moduleFShriekRUpperShriekAdjunction :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

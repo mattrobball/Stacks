@@ -117,8 +117,8 @@ theorem exists_familyOfPoints_eq (X : Over (Spec (.of k))) [SmoothOfRelativeDime
         exact pointOfClosedPoint_apply _ _ _ _
       rw [hpt, ← Scheme.IdealSheafData.range_subschemeι]
       exact ⟨w, rfl⟩
-    have : IsReduced (fieldPoint k).left := inferInstanceAs (IsReduced (Spec (.of k)))
-    obtain ⟨g', hg'⟩ := (Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support
+    have : AlgebraicGeometry.IsReduced (fieldPoint k).left := inferInstanceAs (AlgebraicGeometry.IsReduced (Spec (.of k)))
+    obtain ⟨g', hg'⟩ := (AlgebraicGeometry.Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support
       Z.ideal (pointGraph X (fieldPoint k) x₀')).2 hgraph
     have hle : Z.ideal ≤ pointIdeal X (fieldPoint k) x₀' := by
       rw [pointIdeal, ← hg']

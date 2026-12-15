@@ -75,15 +75,17 @@ tag of its own, and whose registration sits on
 * [Stacks Project, Tag 06N3](https://stacks.math.columbia.edu/tag/06N3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The slicing datum of the chart construction of Stacks 06N3 at a prescribed point of the
 fibre, with the morphism of the site under the structure morphism retained.** Let
@@ -109,28 +111,28 @@ a chart of the fibre carrying a morphism of the site to the site object on `Spec
 @[sga "3 XXIV 8.1.2" "more general"]
 theorem exists_affine_chartGeometricPoint_hom_isClosed_isRegularLocalRing_finiteSeparable
     (X : AlgebraicSpaces B S hS) {T : BigFppfOver B S hS} {k : Type u} [Field k]
-    (hT : (BigFppfOver.toScheme B S hS).obj T = Spec (.of k))
+    (hT : (BigFppfOver.toScheme B S hS).obj T = AlgebraicGeometry.Spec (.of k))
     (ξ : X.obj ⟶ yoneda.obj T) (hξ : IsSmooth B S hS ξ) (x : points B S hS X.obj) :
     ∃ (Vch : SmallEtale B S hS X.obj) (h : Vch.obj.left ⟶ T)
-      (π : chartScheme Vch ⟶ Spec (.of k)) (v : chartScheme Vch)
+      (π : chartScheme Vch ⟶ AlgebraicGeometry.Spec (.of k)) (v : chartScheme Vch)
       (y : GeometricPoint B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj Vch))),
-      IsAffine (chartScheme Vch) ∧
+      AlgebraicGeometry.IsAffine (chartScheme Vch) ∧
       Vch.obj.hom ≫ ξ = yoneda.map h ∧
       π = (BigFppfOver.toScheme B S hS).map h ≫ eqToHom hT ∧
-      Smooth ((BigFppfOver.toScheme B S hS).map h) ∧
-      Smooth π ∧
+      AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map h) ∧
+      AlgebraicGeometry.Smooth π ∧
       (∃ v₀ : chartScheme Vch, chartSchemeToPoints B S hS X.obj Vch v₀ = x) ∧
       chartPoint B S hS X.obj (SmallEtaleNeighborhood.ofChartGeometricPoint B S hS X Vch y) = v ∧
         IsClosed ({v} : Set (chartScheme Vch)) ∧
           IsRegularLocalRing ((chartScheme Vch).presheaf.stalk v) ∧
             (letI := (π.residueFieldMap v).hom.toAlgebra;
-              Module.Finite ((Spec (.of k)).residueField (π v))
+              Module.Finite ((AlgebraicGeometry.Spec (.of k)).residueField (π v))
                   ((chartScheme Vch).residueField v) ∧
-                Algebra.IsSeparable ((Spec (.of k)).residueField (π v))
+                Algebra.IsSeparable ((AlgebraicGeometry.Spec (.of k)).residueField (π v))
                   ((chartScheme Vch).residueField v)) := by
   obtain ⟨Vch, h, hVaff, hsq, hsm, v₀, hv₀⟩ :=
     exists_affine_smallEtale_smooth_chartScheme_at_point B S hS X.property ξ hξ x
-  have : Smooth ((BigFppfOver.toScheme B S hS).map h) := hsm
+  have : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map h) := hsm
   have : Nonempty (chartScheme Vch) := ⟨v₀⟩
   obtain ⟨v, y, hy, hvclosed, hvreg, hvsep⟩ :=
     exists_chartGeometricPoint_isClosed_isRegularLocalRing_finiteSeparable B S hS X Vch
@@ -141,3 +143,4 @@ theorem exists_affine_chartGeometricPoint_hom_isClosed_isRegularLocalRing_finite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -186,7 +186,7 @@ identification of `Rj_*` with extension by zero, [Stacks, Tag 08DF]. -/
 theorem isZero_of_rightOrthogonal_of_openImmersion
     {Q K : A.FullSubcategory} {P : B.FullSubcategory}
     (hret : Retract P ((liftDerivedRestrict j A B hres).obj Q))
-    (hP : (ObjectProperty.singleton P).IsWeakTriangulatedGenerator)
+    (hP : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton P)))
     (hunit : ∀ E : A.FullSubcategory,
       ((ObjectProperty.singleton K).shiftClosure ℤ).rightOrthogonal E →
         IsIso ((liftDerivedRestrictPushforwardAdjunction j A B hres hpush).unit.app E))
@@ -194,7 +194,7 @@ theorem isZero_of_rightOrthogonal_of_openImmersion
     (hQ : ((ObjectProperty.singleton Q).shiftClosure ℤ).rightOrthogonal E)
     (hK : ((ObjectProperty.singleton K).shiftClosure ℤ).rightOrthogonal E) :
     IsZero E :=
-  ObjectProperty.isZero_of_rightOrthogonal_of_adjunction
+  CategoryTheory.ObjectProperty.isZero_of_rightOrthogonal_of_adjunction
     (liftDerivedRestrictPushforwardAdjunction j A B hres hpush) hret hP hunit E hQ hK
 
 /-- **`Q ⊞ K` is a weak generator of `A`**: the inductive step of [Stacks, Tag 09IS] and
@@ -212,13 +212,13 @@ complementary affine of a Koszul complex ([Stacks, Tag 08DP]). -/
 theorem isWeakTriangulatedGenerator_biprod_of_openImmersion
     {Q K : A.FullSubcategory} {P : B.FullSubcategory}
     (hret : Retract P ((liftDerivedRestrict j A B hres).obj Q))
-    (hP : (ObjectProperty.singleton P).IsWeakTriangulatedGenerator)
+    (hP : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton P)))
     (hunit : ∀ E : A.FullSubcategory,
       ((ObjectProperty.singleton K).shiftClosure ℤ).rightOrthogonal E →
         IsIso ((liftDerivedRestrictPushforwardAdjunction j A B hres hpush).unit.app E)) :
-    (ObjectProperty.singleton (Q ⊞ K)).IsWeakTriangulatedGenerator :=
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton (Q ⊞ K))) :=
   have : ∀ n : ℤ, (shiftFunctor A.FullSubcategory n).Additive := fun _ => inferInstance
-  ObjectProperty.isWeakTriangulatedGenerator_singleton_biprod_of_adjunction
+  CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_biprod_of_adjunction
     (liftDerivedRestrictPushforwardAdjunction j A B hres hpush) hret hP hunit
 
 end GenerationStep

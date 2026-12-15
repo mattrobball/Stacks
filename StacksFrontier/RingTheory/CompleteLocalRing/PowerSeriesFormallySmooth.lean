@@ -27,6 +27,7 @@ public import StacksFrontier.Topology.Algebra.AdicTopology.Continuous
 import StacksFrontier.RingTheory.LocalRing.AdicCompleteRingEquiv
 import StacksFrontier.Topology.Algebra.AdicTopology.QuotientAdic
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -126,8 +127,8 @@ section
 
 @[expose] public section
 
-open scoped Topology
-open Filter IsLocalRing Set
+open scoped _root_.Topology
+open Filter _root_.IsLocalRing Set
 open Stacks.CompleteLocalRing.RegularSubring
 
 open Stacks.FormallySmooth.TopologicalRings
@@ -729,7 +730,7 @@ section
 
 section
 
-open IsLocalRing
+open _root_.IsLocalRing
 open Stacks.CompleteLocalRing.CohenStructure
 open Stacks.CompleteLocalRing.RegularSubring
 
@@ -1207,7 +1208,7 @@ section
 
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 private theorem isNoetherianRing_pullback_of_surjective {R S T : Type*}
     [CommRing R] [CommRing S] [CommRing T]
@@ -1440,3 +1441,4 @@ end
 end
 
 end
+end Stacks

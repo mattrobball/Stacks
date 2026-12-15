@@ -15,11 +15,13 @@ functor to types, over the transported ring `ringObjRing`.
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe t t' w v u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 open _root_.CategoryTheory.Functor
 
@@ -79,7 +81,7 @@ omit [J.HasSheafCompose (forget RingCat.{w})] in
 lemma sectionsFunctor_map_moduleAddHom (X : Cᵒᵖ)
     (a b : (sectionsFunctor J X).obj (moduleSheaf R G)) :
     (sectionsFunctor J X).map (moduleAddHom R G)
-        (prodObjMk (A := moduleSheaf R G) (B := moduleSheaf R G) a b) = a + b :=
+        (Functor.prodObjMk (A := moduleSheaf R G) (B := moduleSheaf R G) a b) = a + b :=
   sectionsFunctor_map_binaryOpHom (A := moduleSheaf R G) (B := moduleSheaf R G)
     (E := moduleSheaf R G) _ _ X a b
 
@@ -104,7 +106,7 @@ lemma sectionsFunctor_map_moduleSMulHom (X : Cᵒᵖ)
     (r : (sectionsFunctor J X).obj (ringSheaf R))
     (m : (sectionsFunctor J X).obj (moduleSheaf R G)) :
     (sectionsFunctor J X).map (moduleSMulHom R G)
-        (prodObjMk (A := ringSheaf R) (B := moduleSheaf R G) r m) = r • m :=
+        (Functor.prodObjMk (A := ringSheaf R) (B := moduleSheaf R G) r m) = r • m :=
   sectionsFunctor_map_binaryOpHom (A := ringSheaf R) (B := moduleSheaf R G)
     (E := moduleSheaf R G) _ _ X r m
 
@@ -255,7 +257,7 @@ variable [J.HasSheafCompose (forget RingCat.{w})] [J.HasSheafCompose (forget Add
 
 /-- Addition transported to the image of the underlying sheaf of sets of a sheaf of modules. -/
 noncomputable def moduleAddObj (x y : P.obj (moduleSheaf R G)) : P.obj (moduleSheaf R G) :=
-  P.map (moduleAddHom R G) (prodObjMk x y)
+  P.map (moduleAddHom R G) (Functor.prodObjMk x y)
 
 /-- Negation transported to the image of the underlying sheaf of sets of a sheaf of modules. -/
 noncomputable def moduleNegObj (x : P.obj (moduleSheaf R G)) : P.obj (moduleSheaf R G) :=
@@ -267,7 +269,7 @@ noncomputable def moduleZeroObj : P.obj (moduleSheaf R G) := P.map (moduleZeroHo
 /-- Scalar multiplication transported to the images of the underlying sheaves of sets. -/
 noncomputable def moduleSMulObj (r : P.obj (ringSheaf R)) (x : P.obj (moduleSheaf R G)) :
     P.obj (moduleSheaf R G) :=
-  P.map (moduleSMulHom R G) (prodObjMk r x)
+  P.map (moduleSMulHom R G) (Functor.prodObjMk r x)
 
 /-- Equal morphisms have equal images under a functor to types. -/
 private lemma map_apply_congr {D : Type*} [Category D] {P : D ⥤ Type t} {X Y : D}
@@ -282,7 +284,7 @@ lemma moduleAddObj_assoc (x y z : P.obj (moduleSheaf R G)) :
   simpa [moduleAddObj] using map_apply_congr
     (moduleAddHom_assoc R (G := G) (Z := moduleSheaf R G ⨯ (moduleSheaf R G ⨯ moduleSheaf R G))
       Limits.prod.fst (Limits.prod.snd ≫ Limits.prod.fst) (Limits.prod.snd ≫ Limits.prod.snd))
-    (prodObjMk (A := moduleSheaf R G) x (prodObjMk y z))
+    (Functor.prodObjMk (A := moduleSheaf R G) x (Functor.prodObjMk y z))
 
 omit [J.HasSheafCompose (forget RingCat.{w})] in
 /-- `moduleZeroObj R G P` is a left identity for `moduleAddObj R G P`. -/
@@ -307,7 +309,7 @@ lemma moduleAddObj_comm (x y : P.obj (moduleSheaf R G)) :
   simpa [moduleAddObj] using map_apply_congr
     (moduleAddHom_comm R (G := G) (Z := moduleSheaf R G ⨯ moduleSheaf R G)
       Limits.prod.fst Limits.prod.snd)
-    (prodObjMk (A := moduleSheaf R G) (B := moduleSheaf R G) x y)
+    (Functor.prodObjMk (A := moduleSheaf R G) (B := moduleSheaf R G) x y)
 
 /-- The transported unit `ringOneObj R P` acts trivially under `moduleSMulObj R G P`. -/
 lemma moduleSMulObj_one_smul (x : P.obj (moduleSheaf R G)) :
@@ -323,7 +325,7 @@ lemma moduleSMulObj_mul_smul (r s : P.obj (ringSheaf R)) (x : P.obj (moduleSheaf
   simpa [moduleSMulObj, ringMulObj] using map_apply_congr
     (moduleSMulHom_mul_smul R (G := G) (Z := ringSheaf R ⨯ (ringSheaf R ⨯ moduleSheaf R G))
       Limits.prod.fst (Limits.prod.snd ≫ Limits.prod.fst) (Limits.prod.snd ≫ Limits.prod.snd))
-    (prodObjMk (A := ringSheaf R) r (prodObjMk s x))
+    (Functor.prodObjMk (A := ringSheaf R) r (Functor.prodObjMk s x))
 
 /-- The transported scalar multiplication satisfies `r • (x + y) = r • x + r • y`. -/
 lemma moduleSMulObj_smul_add (r : P.obj (ringSheaf R)) (x y : P.obj (moduleSheaf R G)) :
@@ -333,7 +335,7 @@ lemma moduleSMulObj_smul_add (r : P.obj (ringSheaf R)) (x y : P.obj (moduleSheaf
     (moduleSMulHom_smul_add R (G := G)
       (Z := ringSheaf R ⨯ (moduleSheaf R G ⨯ moduleSheaf R G))
       Limits.prod.fst (Limits.prod.snd ≫ Limits.prod.fst) (Limits.prod.snd ≫ Limits.prod.snd))
-    (prodObjMk (A := ringSheaf R) r (prodObjMk x y))
+    (Functor.prodObjMk (A := ringSheaf R) r (Functor.prodObjMk x y))
 
 /-- The transported scalar multiplication satisfies `(r + s) • x = r • x + s • x`. -/
 lemma moduleSMulObj_add_smul (r s : P.obj (ringSheaf R)) (x : P.obj (moduleSheaf R G)) :
@@ -342,7 +344,7 @@ lemma moduleSMulObj_add_smul (r s : P.obj (ringSheaf R)) (x : P.obj (moduleSheaf
   simpa [moduleSMulObj, ringAddObj, moduleAddObj] using map_apply_congr
     (moduleSMulHom_add_smul R (G := G) (Z := ringSheaf R ⨯ (ringSheaf R ⨯ moduleSheaf R G))
       Limits.prod.fst (Limits.prod.snd ≫ Limits.prod.fst) (Limits.prod.snd ≫ Limits.prod.snd))
-    (prodObjMk (A := ringSheaf R) r (prodObjMk s x))
+    (Functor.prodObjMk (A := ringSheaf R) r (Functor.prodObjMk s x))
 
 /-- The image of the underlying sheaf of sets of a sheaf of modules under a functor to types
 preserving finite products is an additive commutative group. -/
@@ -379,14 +381,14 @@ omit [J.HasSheafCompose (forget RingCat.{w})] in
 lemma moduleAddObj_naturality (x y : P.obj (moduleSheaf R G)) :
     θ.app (moduleSheaf R G) (moduleAddObj R G P x y) =
       moduleAddObj R G Q (θ.app _ x) (θ.app _ y) := by
-  rw [moduleAddObj, moduleAddObj, natTrans_app_map_apply, prodObjMk_naturality]
+  rw [moduleAddObj, moduleAddObj, Functor.natTrans_app_map_apply, Functor.prodObjMk_naturality]
 
 omit [J.HasSheafCompose (forget RingCat.{w})] in
 /-- A natural transformation `θ : P ⟶ Q` sends the transported module zero to the transported
 module zero. -/
 lemma moduleZeroObj_naturality :
     θ.app (moduleSheaf R G) (moduleZeroObj R G P) = moduleZeroObj R G Q := by
-  rw [moduleZeroObj, moduleZeroObj, natTrans_app_map_apply]
+  rw [moduleZeroObj, moduleZeroObj, Functor.natTrans_app_map_apply]
   congr 1
   exact Subsingleton.elim _ _
 
@@ -394,7 +396,7 @@ lemma moduleZeroObj_naturality :
 lemma moduleSMulObj_naturality (r : P.obj (ringSheaf R)) (x : P.obj (moduleSheaf R G)) :
     θ.app (moduleSheaf R G) (moduleSMulObj R G P r x) =
       moduleSMulObj R G Q (θ.app _ r) (θ.app _ x) := by
-  rw [moduleSMulObj, moduleSMulObj, natTrans_app_map_apply, prodObjMk_naturality]
+  rw [moduleSMulObj, moduleSMulObj, Functor.natTrans_app_map_apply, Functor.prodObjMk_naturality]
 
 section Map
 
@@ -410,7 +412,7 @@ lemma map_moduleSheafFunctor_map_addObj (x y : P.obj (moduleSheaf R G)) :
   simpa [moduleAddObj] using map_apply_congr
     (moduleSheafFunctor_map_add R φ (Z := moduleSheaf R G ⨯ moduleSheaf R G)
       Limits.prod.fst Limits.prod.snd)
-    (prodObjMk (A := moduleSheaf R G) (B := moduleSheaf R G) x y)
+    (Functor.prodObjMk (A := moduleSheaf R G) (B := moduleSheaf R G) x y)
 
 omit [J.HasSheafCompose (forget RingCat.{w})] in
 /-- The image under `P` of the morphism of underlying sheaves of types of `φ` sends the transported
@@ -430,7 +432,7 @@ lemma map_moduleSheafFunctor_map_smulObj (r : P.obj (ringSheaf R))
   simpa [moduleSMulObj] using map_apply_congr
     (moduleSheafFunctor_map_smul R φ (Z := ringSheaf R ⨯ moduleSheaf R G)
       Limits.prod.fst Limits.prod.snd)
-    (prodObjMk (A := ringSheaf R) (B := moduleSheaf R G) r x)
+    (Functor.prodObjMk (A := ringSheaf R) (B := moduleSheaf R G) r x)
 
 end Map
 
@@ -449,3 +451,4 @@ noncomputable def moduleObjHom :
 end ModuleTransport
 
 end CategoryTheory.Sheaf
+end Stacks

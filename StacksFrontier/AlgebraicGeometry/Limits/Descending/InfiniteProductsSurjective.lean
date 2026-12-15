@@ -30,33 +30,35 @@ subproducts; those are affine, quasi-compact and nonempty, so the limit is nonem
 * [Stacks Project, Tag 0CNJ](https://stacks.math.columbia.edu/tag/0CNJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open CategoryTheory.Limits.ProductsFromFiniteCofiltered
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.CategoryTheory.Limits.ProductsFromFiniteCofiltered
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The structure morphism of an object of `Over K` isomorphic to one with surjective structure
 morphism is surjective. -/
-private theorem surjective_hom_of_iso {K : Scheme.{u}} {X Y : Over K} (e : X ≅ Y)
-    [Surjective Y.hom] : Surjective X.hom := by
+private theorem surjective_hom_of_iso {K : AlgebraicGeometry.Scheme.{u}} {X Y : Over K} (e : X ≅ Y)
+    [AlgebraicGeometry.Surjective Y.hom] : AlgebraicGeometry.Surjective X.hom := by
   have : IsIso e.hom.left := (Over.forget K).map_isIso e.hom
   rw [← e.hom.w]
   infer_instance
 
 /-- The structure morphism of the product in `Over K` of a finite family of surjective
 morphisms is surjective. -/
-private theorem finite_over_product_surjective {K : Scheme.{u}} {α : Type v} [Finite α]
+private theorem finite_over_product_surjective {K : AlgebraicGeometry.Scheme.{u}} {α : Type v} [Finite α]
     (Y : α → Over K) [HasFiniteProducts (Over K)]
-    (hY : ∀ a, Surjective (Y a).hom) : Surjective (∏ᶜ Y).hom := by
+    (hY : ∀ a, AlgebraicGeometry.Surjective (Y a).hom) : AlgebraicGeometry.Surjective (∏ᶜ Y).hom := by
   classical
   have := Fintype.ofFinite α
   refine Fintype.induction_empty_option
-    (P := fun α _ => ∀ (Y : α → Over K), (∀ a, Surjective (Y a).hom) →
-      Surjective (∏ᶜ Y).hom) ?_ ?_ ?_ α Y hY
+    (P := fun α _ => ∀ (Y : α → Over K), (∀ a, AlgebraicGeometry.Surjective (Y a).hom) →
+      AlgebraicGeometry.Surjective (∏ᶜ Y).hom) ?_ ?_ ?_ α Y hY
   · intro α β _ e ih Z hZ
     have : HasProduct (fun a : α => Z (e a)) :=
       hasProduct_of_equiv_of_iso Z (fun a => Z (e a)) e (fun _ => Iso.refl _)
@@ -78,12 +80,12 @@ private theorem finite_over_product_surjective {K : Scheme.{u}} {α : Type v} [F
     have : HasProduct (fun a : α => Y (some a)) := inferInstance
     let R : Over K := ∏ᶜ (fun a : α => Y (some a))
     let e := overOptionProductIso (K := K) (α := α) Y
-    have hR : Surjective R.hom := ih (fun a => Y (some a)) (fun a => hY (some a))
-    have : Surjective (Y none).hom := hY none
-    have hproj : Surjective (prod.fst (X := Y none) (Y := R)).left := by
+    have hR : AlgebraicGeometry.Surjective R.hom := ih (fun a => Y (some a)) (fun a => hY (some a))
+    have : AlgebraicGeometry.Surjective (Y none).hom := hY none
+    have hproj : AlgebraicGeometry.Surjective (prod.fst (X := Y none) (Y := R)).left := by
       rw [← Over.prodLeftIsoPullback_hom_fst]
       infer_instance
-    have hB : Surjective (Y none ⨯ R).hom := by
+    have hB : AlgebraicGeometry.Surjective (Y none ⨯ R).hom := by
       rw [← (prod.fst (X := Y none) (Y := R)).w]
       infer_instance
     exact surjective_hom_of_iso e
@@ -91,63 +93,63 @@ private theorem finite_over_product_surjective {K : Scheme.{u}} {α : Type v} [F
 /-- **Stacks Project, Tag 0CNJ.** The structure morphism of the product over `S` of surjective
 affine morphisms is surjective. -/
 @[stacks 0CNJ]
-theorem surjective_product_hom {I : Type u} (S : Scheme.{u})
-    (T : I → Scheme.{u}) (f : ∀ i, T i ⟶ S) [∀ i, IsAffineHom (f i)]
-    [∀ i, Surjective (f i)] :
+theorem surjective_product_hom {I : Type u} (S : AlgebraicGeometry.Scheme.{u})
+    (T : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, T i ⟶ S) [∀ i, AlgebraicGeometry.IsAffineHom (f i)]
+    [∀ i, AlgebraicGeometry.Surjective (f i)] :
     letI := hasProduct_of_isAffineHom S T f
-    Surjective (∏ᶜ (fun i ↦ Over.mk (f i))).hom := by
+    AlgebraicGeometry.Surjective (∏ᶜ (fun i ↦ Over.mk (f i))).hom := by
   classical
   have := hasProduct_of_isAffineHom S T f
-  rw [surjective_iff]
+  rw [AlgebraicGeometry.surjective_iff]
   intro s
-  let K := Spec (S.residueField s)
+  let K := AlgebraicGeometry.Spec (S.residueField s)
   let q : K ⟶ S := S.fromSpecResidueField s
-  let X : I → Scheme := fun i => pullback (f i) q
+  let X : I → AlgebraicGeometry.Scheme := fun i => pullback (f i) q
   let g : ∀ i, X i ⟶ K := fun i => pullback.snd (f i) q
   let h : ∀ i, X i ⟶ T i := fun i => pullback.fst (f i) q
-  have : MorphismProperty.IsStableUnderBaseChangeAlong (@IsAffineHom) q :=
-    ⟨fun pb hf => isAffineHom_isStableUnderBaseChange.of_isPullback pb hf⟩
-  have hsurj (i : I) : Surjective (g i) := by
+  have : MorphismProperty.IsStableUnderBaseChangeAlong (@AlgebraicGeometry.IsAffineHom) q :=
+    ⟨fun pb hf => AlgebraicGeometry.isAffineHom_isStableUnderBaseChange.of_isPullback pb hf⟩
+  have hsurj (i : I) : AlgebraicGeometry.Surjective (g i) := by
     dsimp only [g, X]
     infer_instance
-  have haff (i : I) : IsAffineHom (g i) := by
+  have haff (i : I) : AlgebraicGeometry.IsAffineHom (g i) := by
     dsimp only [g, X]
-    exact MorphismProperty.pullback_snd _ _ (inferInstance : IsAffineHom (f i))
-  have : ∀ i, IsAffineHom (g i) := haff
-  have : ∀ i, Surjective (g i) := hsurj
+    exact MorphismProperty.pullback_snd _ _ (inferInstance : AlgebraicGeometry.IsAffineHom (f i))
+  have : ∀ i, AlgebraicGeometry.IsAffineHom (g i) := haff
+  have : ∀ i, AlgebraicGeometry.Surjective (g i) := hsurj
   have := hasProduct_of_isAffineHom K X g
   let D := liftToFinsetObj (Discrete.functor (fun i => Over.mk (g i)))
   let D' := D ⋙ Over.forget K
   let c' : Cone D' := (Over.forget K).mapCone
     (finiteSubproductsCone (fun i => Over.mk (g i)))
   have hc' : IsLimit c' :=
-    isLimitOfPreserves (Over.forget K) (finiteSubproductsConeIsLimit (fun i => Over.mk (g i)))
-  have stage_surjective (J : (Finset (Discrete I))ᵒᵖ) : Surjective (D.obj J).hom := by
+    isLimitOfPreserves (Over.forget K) (CategoryTheory.Limits.ProductsFromFiniteCofiltered.finiteSubproductsConeIsLimit (fun i => Over.mk (g i)))
+  have stage_surjective (J : (Finset (Discrete I))ᵒᵖ) : AlgebraicGeometry.Surjective (D.obj J).hom := by
     simpa [D, liftToFinsetObj] using
       finite_over_product_surjective (fun x : J.unop => Over.mk (g x.val.as))
         (fun x => hsurj x.val.as)
-  have stage_affine (J : (Finset (Discrete I))ᵒᵖ) : IsAffine (D'.obj J) := by
-    have : IsAffineHom (D.obj J).hom := by
+  have stage_affine (J : (Finset (Discrete I))ᵒᵖ) : AlgebraicGeometry.IsAffine (D'.obj J) := by
+    have : AlgebraicGeometry.IsAffineHom (D.obj J).hom := by
       simpa [D, liftToFinsetObj] using
         isAffineHom_over_finiteProduct (fun x : J.unop => Over.mk (g x.val.as))
           (fun x => haff x.val.as)
-    exact isAffine_of_isAffineHom (D.obj J).hom
+    exact AlgebraicGeometry.isAffine_of_isAffineHom (D.obj J).hom
   have hne (J : (Finset (Discrete I))ᵒᵖ) : Nonempty (D'.obj J) := by
-    have : Surjective (D.obj J).hom := stage_surjective J
+    have : AlgebraicGeometry.Surjective (D.obj J).hom := stage_surjective J
     obtain ⟨x, _⟩ := ((D.obj J).hom).surjective
       (IsLocalRing.closedPoint (S.residueField s))
     exact ⟨x⟩
   have hcpt (J : (Finset (Discrete I))ᵒᵖ) : CompactSpace (D'.obj J) := by
-    have : IsAffine (D'.obj J) := stage_affine J
+    have : AlgebraicGeometry.IsAffine (D'.obj J) := stage_affine J
     infer_instance
-  have hmap {J J' : (Finset (Discrete I))ᵒᵖ} (a : J ⟶ J') : IsAffineHom (D'.map a) := by
-    have : IsAffine (D'.obj J) := stage_affine J
-    have : IsAffine (D'.obj J') := stage_affine J'
+  have hmap {J J' : (Finset (Discrete I))ᵒᵖ} (a : J ⟶ J') : AlgebraicGeometry.IsAffineHom (D'.map a) := by
+    have : AlgebraicGeometry.IsAffine (D'.obj J) := stage_affine J
+    have : AlgebraicGeometry.IsAffine (D'.obj J') := stage_affine J'
     infer_instance
   have : ∀ J, Nonempty (D'.obj J) := hne
   have : ∀ J, CompactSpace (D'.obj J) := hcpt
-  have : ∀ {J J'} (a : J ⟶ J'), IsAffineHom (D'.map a) := hmap
-  obtain ⟨p⟩ := Scheme.nonempty_of_isLimit D' c' hc'
+  have : ∀ {J J'} (a : J ⟶ J'), AlgebraicGeometry.IsAffineHom (D'.map a) := hmap
+  obtain ⟨p⟩ := AlgebraicGeometry.Scheme.nonempty_of_isLimit D' c' hc'
   let Q := ∏ᶜ (fun i ↦ Over.mk (f i))
   let P := ∏ᶜ (fun i ↦ Over.mk (g i))
   let r : Over.mk (P.hom ≫ q) ⟶ Q := Pi.lift fun i =>
@@ -166,10 +168,10 @@ theorem surjective_product_hom {I : Type u} (S : Scheme.{u})
   let pP : P.left := by simpa [c', P] using p
   refine ⟨r.left pP, ?_⟩
   calc
-    Q.hom (r.left pP) = (r.left ≫ Q.hom) pP := (Scheme.Hom.comp_apply _ _ _).symm
+    Q.hom (r.left pP) = (r.left ≫ Q.hom) pP := (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).symm
     _ = (P.hom ≫ q) pP := by
       simp
-    _ = q (P.hom pP) := Scheme.Hom.comp_apply _ _ _
+    _ = q (P.hom pP) := AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _
     _ = s := by
       simpa [Subsingleton.elim (P.hom pP) (IsLocalRing.closedPoint (S.residueField s)), q, K] using
         (S.fromSpecResidueField_apply s (IsLocalRing.closedPoint (S.residueField s)))
@@ -177,3 +179,4 @@ theorem surjective_product_hom {I : Type u} (S : Scheme.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

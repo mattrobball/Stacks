@@ -80,15 +80,17 @@ situation asks `f` to be of finite type and decent, which finite presentation gi
 * [Stacks Project, Tag 05UG](https://stacks.math.columbia.edu/tag/05UG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Flatness
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Flatness
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace FlatDimensionSituation
 
@@ -134,7 +136,7 @@ theorem isFlatInDimensionsGEAfterBaseChange_zero_iff (T : SchemesOver D.Y) :
   have := locallyOfFiniteType_chartDiagram B S hS (D.isLocallyOfFiniteType_baseChangeInclusion T) d
   have := hqcC d.U
   have := hftC d.U
-  exact (_root_.AlgebraicGeometry.isFlatOver_iff_isFlatOverInDimensionsGE_zero _ _).symm
+  exact (isFlatOver_iff_isFlatOverInDimensionsGE_zero _ _).symm
 
 /-- **For `n = 0`, `F_n` is the flatness locus `F_flat` of Stacks 0CWX.** -/
 theorem flatDimensionSubfunctor_zero :
@@ -162,10 +164,10 @@ theorem isSheaf_flatDimensionSubfunctor (n : ℕ) :
     fun x => pointSchemeOver D.Y (D.Y.obj.map (q x).op s) with hT'
   set g : ∀ x, T' x ⟶ T := fun x => pointSchemeOverMap D.Y (q x).op s with hg
   have hpre : Presieve.ofArrows T' g ∈
-      (Scheme.fpqcPrecoverage.comap (testSchemeFunctor D.Y)).coverings T := by
+      (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (testSchemeFunctor D.Y)).coverings T := by
     rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows]
-    refine Scheme.fppfPrecoverage_le_fpqcPrecoverage _ ?_
-    rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff]
+    refine AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage _ ?_
+    rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     exact ⟨fun x => ⟨x, hx x⟩, fun x => ⟨hflat x, hlfp x⟩⟩
   have hsieve : Sieve.generate (Presieve.ofArrows T' g) ∈ fpqcTopology D.Y T :=
     Precoverage.generate_mem_toGrothendieck hpre
@@ -251,7 +253,7 @@ theorem exists_isPullback_flatDimensionSubfunctor (hf : IsFinitePresentation B S
       (he _ _ hpre.symm)).trans (Subfunctor.toRange_ι _))
   refine ⟨Zs, z, eP.hom ≫ (D.flatDimensionSubfunctor n).fromPreimage T.hom.hom,
     ⟨h1, h2, h3⟩, hZm, ?_⟩
-  have hsq := Subfunctor.isPullback_preimage T.hom.hom (D.flatDimensionSubfunctor n)
+  have hsq := CategoryTheory.Subfunctor.isPullback_preimage T.hom.hom (D.flatDimensionSubfunctor n)
   exact hsq.of_iso eP.symm (Iso.refl (D.flatDimensionSubfunctor n).toFunctor)
     (Iso.refl (yoneda.obj T.left)) (Iso.refl D.Y.obj)
     ((Category.comp_id _).trans (eP.inv_hom_id_assoc _).symm)
@@ -288,10 +290,10 @@ theorem isAlgebraicSpace_flatDimensionSubfunctor (n : ℕ)
   have haet : IsEtale B S hS a := (isEtale_iff_presheaf_of_yoneda B S hS a).2 hae
   obtain ⟨Zs, z, j, hzfp, -, hsq⟩ := hex a haet
   -- `F_n` is an algebraic space: `Z ⟶ F_n` is a surjective étale chart
-  have hjs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have hjs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf j :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback hsq.flip has
-  have hje : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hje : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf j :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback hsq.flip hae
   have halg : IsAlgebraicSpace B S hS (D.flatDimensionSubfunctor n).toFunctor :=
@@ -317,7 +319,7 @@ theorem isAlgebraicSpace_flatDimensionSubfunctor (n : ℕ)
   -- local finite presentation, on étale charts of the target
   intro U V u v α hu hv hcomm
   obtain ⟨ZV, zV, jV, hzVfp, -, hsqV⟩ := hex v ((isEtale_iff_presheaf_of_yoneda B S hS v).2 hv)
-  have hjVe : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hjVe : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf jV :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback hsqV.flip hv
   let k : yoneda.obj U ⟶ yoneda.obj ZV := hsqV.lift u (yoneda.map α) hcomm.symm
@@ -326,7 +328,7 @@ theorem isAlgebraicSpace_flatDimensionSubfunctor (n : ℕ)
   have hk'j : yoneda.map k' ≫ jV = u := by rw [hk']; exact hsqV.lift_fst _ _ _
   have hk'z : k' ≫ zV = α :=
     yoneda.map_injective (by rw [yoneda.map_comp, hk']; exact hsqV.lift_snd _ _ _)
-  have hk'et : Etale ((BigFppfOver.toScheme B S hS).map k') :=
+  have hk'et : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map k') :=
     etale_of_etale_charts B S hS u jV hu hjVe k' hk'j
   rw [← hk'z, Functor.map_comp]
   have := hzVfp.locallyOfFinitePresentation
@@ -337,3 +339,4 @@ end FlatDimensionSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

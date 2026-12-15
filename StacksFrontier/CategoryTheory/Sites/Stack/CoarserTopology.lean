@@ -33,25 +33,28 @@ bare quantification over the covering families of the topology, so its monotonic
 statement and is not needed by the consumers of this file.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe w v₁ u₁ v₂ u₂
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞]
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-variable {𝒮 : Type u₂} [Category.{v₂} 𝒮]
+variable {𝒮 : Type u₂} [CategoryTheory.Category.{v₂} 𝒮]
 
 /-- **Stacks 02ZI for a coarser topology.** A category fibred in groupoids which is a stack in
 groupoids for `J` is a stack in groupoids for every topology `J' ≤ J`: both descent conditions
 range over the covering families of the topology, and every covering family of `J'` is one of
 `J`. -/
-theorem IsStackInGroupoids.of_le {p : 𝒮 ⥤ 𝒞} {J J' : GrothendieckTopology 𝒞}
-    (hp : p.IsStackInGroupoids.{w} J) (h : J' ≤ J) :
-    p.IsStackInGroupoids.{w} J' where
+theorem IsStackInGroupoids.of_le {p : 𝒮 ⥤ 𝒞} {J J' : CategoryTheory.GrothendieckTopology 𝒞}
+    (hp : (IsStackInGroupoids.{w} p J)) (h : J' ≤ J) :
+    (IsStackInGroupoids.{w} p J') where
   isFiberedInGroupoids := hp.isFiberedInGroupoids
   isom_isSheaf := by
     intro U x y hx hy I V f hf
@@ -65,3 +68,4 @@ end Functor
 end CategoryTheory
 
 end
+end Stacks

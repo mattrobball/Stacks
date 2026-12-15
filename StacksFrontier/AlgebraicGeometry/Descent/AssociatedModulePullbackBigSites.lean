@@ -77,15 +77,17 @@ read at a variable topology.
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {X Y : Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y)
+variable (B : BigFppfSite.{u}) {X Y : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y)
   (f : X ⟶ Y) (τ : SiteKind)
 
 /-! ### Continuity of base change for the five localized topologies -/
@@ -131,14 +133,14 @@ public noncomputable def baseStructureComparison :
         (baseOverTopology B Y hY τ) (baseOverTopology B X hX τ)).obj
         (FibredSite.baseRingStructureSheaf B X hX τ) :=
   ⟨Functor.whiskerRight (NatTrans.op (baseChangeProjection B hX hY f))
-    (Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u})⟩
+    (AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u})⟩
 
 /-- The component of `f_big^♯` at an object `T/Y` is the map on global functions induced by the
 projection `X ×_Y T ⟶ T`. -/
 @[simp]
 public theorem baseStructureComparison_hom_app (T : (BigFppfOver B Y hY)ᵒᵖ) :
     (baseStructureComparison B hX hY f τ).hom.app T
-      = (Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u}).map
+      = (AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u}).map
           (B.inclusion.map (pullback.fst T.unop.hom (siteHom B hX hY f))).op := rfl
 
 /-! ### The comparison of structure sheaves round the square -/
@@ -161,32 +163,32 @@ public theorem comparisonComp_baseOpensBaseChangeIso :
   ext : 2
   funext V
   change (structureMap B Y hY).hom.app V ≫
-      (Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u}).map
+      (AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u}).map
           (B.inclusion.map
             (pullback.fst (opensObj B Y hY V.unop).hom (siteHom B hX hY f))).op ≫
         (structureSheaf B X hX).obj.map
           ((opensBaseChangeHom B hX hY f V.unop)).op =
     (f.toRingCatSheafHom).hom.app V ≫
       (structureMap B X hX).hom.app (op ((Opens.map f.base).obj V.unop))
-  have hcomb : (Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u}).map
+  have hcomb : (AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u}).map
           (B.inclusion.map
             (pullback.fst (opensObj B Y hY V.unop).hom (siteHom B hX hY f))).op ≫
         (structureSheaf B X hX).obj.map ((opensBaseChangeHom B hX hY f V.unop)).op
-      = (Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u}).map
+      = (AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u}).map
           (B.inclusion.map (restrictHom B hX hY f V.unop)).op :=
-    ((Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u}).map_comp _ _).symm.trans
+    ((AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u}).map_comp _ _).symm.trans
       (congrArg
         (fun k : B.obj (contains_opens B hX (f ⁻¹ᵁ V.unop)) ⟶ B.obj (contains_opens B hY V.unop)
-          => (Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u}).map (B.inclusion.map k).op)
+          => (AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u}).map (B.inclusion.map k).op)
         (opensBaseChangeHom_left_comp_fst B hX hY f V.unop))
   refine Eq.trans (congrArg (fun k => (structureMap B Y hY).hom.app V ≫ k) hcomb) ?_
   have key := Scheme.Opens.topIso_inv_appTop_of_comp f V.unop (f ∣_ V.unop)
-    (morphismRestrict_ι f V.unop)
-  change (forget₂ CommRingCat RingCat.{u}).map (Scheme.Opens.topIso (X := Y) V.unop).inv ≫
+    (AlgebraicGeometry.morphismRestrict_ι f V.unop)
+  change (forget₂ CommRingCat RingCat.{u}).map (AlgebraicGeometry.Scheme.Opens.topIso (X := Y) V.unop).inv ≫
       (forget₂ CommRingCat RingCat.{u}).map (f ∣_ V.unop).appTop =
     (forget₂ CommRingCat RingCat.{u}).map (f.app V.unop) ≫
       (forget₂ CommRingCat RingCat.{u}).map
-        (Scheme.Opens.topIso (X := X) ((Opens.map f.base).obj V.unop)).inv
+        (AlgebraicGeometry.Scheme.Opens.topIso (X := X) ((Opens.map f.base).obj V.unop)).inv
   rw [← Functor.map_comp, key, Functor.map_comp]
 
 /-! ### Stacks 03FH (2) for `f_big`, in each of the five topologies -/
@@ -218,11 +220,11 @@ here made this enumeration a false completeness claim.) -/
   stacks 03LC "part (1) at every τ ∈ {Zariski, étale, smooth, syntomic, fppf}, for the big \
 sites: (f^*𝓖)^a ≅ f_big^*(𝓖^a), for an arbitrary morphism of schemes and arbitrary modules"]
 public noncomputable def associatedModuleBasePullbackIso :
-    Scheme.Modules.pullback f ⋙ baseAssociatedModule B X hX τ ≅
+    AlgebraicGeometry.Scheme.Modules.pullback f ⋙ baseAssociatedModule B X hX τ ≅
       baseAssociatedModule B Y hY τ ⋙
         SheafOfModules.pullback.{u} (baseStructureComparison B hX hY f τ) :=
   haveI : (SheafOfModules.pushforward.{u} f.toRingCatSheafHom).IsRightAdjoint :=
-    inferInstanceAs (Scheme.Modules.pushforward f).IsRightAdjoint
+    inferInstanceAs (AlgebraicGeometry.Scheme.Modules.pushforward f).IsRightAdjoint
   SheafOfModules.pullbackSquareIso.{u} f.toRingCatSheafHom (baseStructureMap B X hX τ)
     (baseStructureMap B Y hY τ) (baseStructureComparison B hX hY f τ)
     (opensBaseChangeIso B hX hY f) (comparisonComp_baseOpensBaseChangeIso B hX hY f τ)
@@ -235,7 +237,7 @@ sites `f_big` at each of the five topologies, read off from
   stacks 03LC "part (1) at every τ ∈ {Zariski, étale, smooth, syntomic, fppf}, for the big \
 sites, at one module: f_big^*(𝓖^a) ≅ (f^*𝓖)^a"]
 public noncomputable def associatedModuleBaseObjPullbackIso (𝓕 : Y.Modules) :
-    (baseAssociatedModule B X hX τ).obj ((Scheme.Modules.pullback f).obj 𝓕) ≅
+    (baseAssociatedModule B X hX τ).obj ((AlgebraicGeometry.Scheme.Modules.pullback f).obj 𝓕) ≅
       (SheafOfModules.pullback.{u} (baseStructureComparison B hX hY f τ)).obj
         ((baseAssociatedModule B Y hY τ).obj 𝓕) :=
   (associatedModuleBasePullbackIso B hX hY f τ).app 𝓕
@@ -243,3 +245,4 @@ public noncomputable def associatedModuleBaseObjPullbackIso (𝓕 : Y.Modules) :
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

@@ -69,10 +69,11 @@ transition maps is `CategoryTheory.AlternatingCech.mapComplexIso_trans_mapIso_ma
 * [Stacks Project, Tag 0A0G](https://stacks.math.columbia.edu/tag/0A0G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -109,8 +110,8 @@ variable {X Y : RingedSite.{u, u, u}}
   [HasWeakSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasWeakSheafify Y.J CommRingCat.{u}] [HasWeakSheafify X.J CommRingCat.{u}]
   (f : RingedSite.Hom X Y) {r : ℕ}
-  (t : Fin r → Presheaf.globalSections (Y.O.obj ⋙ forget CommRingCat.{u}))
-  (g : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (t : Fin r → CategoryTheory.Presheaf.globalSections (Y.O.obj ⋙ forget CommRingCat.{u}))
+  (g : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- The hypothesis relating the two generating families: `g_i` is `f^♯(t_i)`, read on sections
 over every object of the target site. -/
@@ -172,9 +173,9 @@ def pullbackKoszulPowerComplexIso (n : ℕ) :
     (f.toRingedToposSiteHom.pullbackTopos.mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (koszulPowerComplex Y t n) ≅
       koszulPowerComplex X g n :=
-  AlternatingCech.mapComplexIso f.toRingedToposSiteHom.pullbackTopos
+  CategoryTheory.AlternatingCech.mapComplexIso f.toRingedToposSiteHom.pullbackTopos
       (koszulPowerFunctor Y t n) ≪≫
-    AlternatingCech.mapIso (pullbackKoszulPowerFunctorIso f t g hg n)
+    CategoryTheory.AlternatingCech.mapIso (pullbackKoszulPowerFunctorIso f t g hg n)
 
 omit [HasWeakSheafify Y.J CommRingCat.{u}] [HasWeakSheafify X.J CommRingCat.{u}] in
 include hg in
@@ -196,7 +197,7 @@ theorem pullbackKoszulPowerComplexIso_naturality (n : ℕ) :
           (koszulPowerComplexMap Y t n) ≫
         (pullbackKoszulPowerComplexIso f t g hg (n + 1)).hom =
       (pullbackKoszulPowerComplexIso f t g hg n).hom ≫ koszulPowerComplexMap X g n :=
-  AlternatingCech.mapComplexIso_trans_mapIso_map f.toRingedToposSiteHom.pullbackTopos
+  CategoryTheory.AlternatingCech.mapComplexIso_trans_mapIso_map f.toRingedToposSiteHom.pullbackTopos
     (koszulPowerTrans Y t n) (pullbackKoszulPowerFunctorIso f t g hg n)
     (pullbackKoszulPowerFunctorIso f t g hg (n + 1)) (koszulPowerTrans X g n)
     (pullbackKoszulPowerFunctorIso_trans f t g hg n)
@@ -246,3 +247,4 @@ end Koszul
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

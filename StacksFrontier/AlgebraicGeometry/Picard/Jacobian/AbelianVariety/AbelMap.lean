@@ -77,49 +77,49 @@ end Stacks.Divisors
 
 namespace Stacks.PicardFunctor
 
-variable (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X) {k : Type u} [Field k]
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X) {k : Type u} [Field k]
   {hk : B.Contains (Spec (.of k))} (g : B.obj hX ⟶ B.obj hk)
 
-variable [IsCurve k (B.inclusion.map g)] [Smooth (B.inclusion.map g)]
+variable [AlgebraicGeometry.IsCurve k (B.inclusion.map g)] [Smooth (B.inclusion.map g)]
 
 /-- **The pullback of the universal class along `m : T ⟶ H` is the class of the family classified
 by `m`** ([Stacks, Tag 0C4U] and the naturality of the universal family). -/
-theorem picardMap_familyClass {H : BigFppfOver B (Spec (.of k)) hk} {d : ℕ}
+theorem picardMap_familyClass {H : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} {d : ℕ}
     (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk (B.inclusion.map g))
-      ((BigFppfOver.toOver B (Spec (.of k)) hk).obj H) d)
-    {T : BigFppfOver B (Spec (.of k)) hk} (m : T ⟶ H) :
-    picardMap B hX hk g m (RigidifiedPicard.familyClass (B.inclusion.map g) (hH.family (𝟙 _))) =
-      RigidifiedPicard.familyClass (B.inclusion.map g)
-        (hH.family ((BigFppfOver.toOver B (Spec (.of k)) hk).map m)) := by
-  have h := hH.naturality ((BigFppfOver.toOver B (Spec (.of k)) hk).map m) (𝟙 _)
+      ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj H) d)
+    {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (m : T ⟶ H) :
+    picardMap B hX hk g m (AlgebraicGeometry.RigidifiedPicard.familyClass (B.inclusion.map g) (hH.family (𝟙 _))) =
+      AlgebraicGeometry.RigidifiedPicard.familyClass (B.inclusion.map g)
+        (hH.family ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).map m)) := by
+  have h := hH.naturality ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).map m) (𝟙 _)
   rw [Category.comp_id] at h
   exact @Stacks.Divisors.schemePullbackClass_picardClass_of_eq_comap _ _
     (baseChangeMap B hX hk g m) _ _
-    (RigidifiedPicard.isRelativeEffectiveCartierDivisor_hilbertFamily (B.inclusion.map g) _).1
-    (RigidifiedPicard.isRelativeEffectiveCartierDivisor_hilbertFamily (B.inclusion.map g) _).1 h
+    (AlgebraicGeometry.RigidifiedPicard.isRelativeEffectiveCartierDivisor_hilbertFamily (B.inclusion.map g) _).1
+    (AlgebraicGeometry.RigidifiedPicard.isRelativeEffectiveCartierDivisor_hilbertFamily (B.inclusion.map g) _).1 h
 
 variable {B hX g}
 
 /-- **The Abel map** `γ_d : H ⟶ P` ([Stacks, Tag 0BA0] (4)): for `P` representing the Picard
 functor and `H` representing `Hilb^d_{X/k}`, the morphism classifying the class of
 `𝒪(D_univ)`. -/
-def abelMap {P H : BigFppfOver B (Spec (.of k)) hk}
+def abelMap {P H : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (R : (picardFunctor B hX hk g).RepresentableBy P)
     {d : ℕ} (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk (B.inclusion.map g))
-      ((BigFppfOver.toOver B (Spec (.of k)) hk).obj H) d) : H ⟶ P :=
+      ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj H) d) : H ⟶ P :=
   R.homEquiv.symm (toPicardFunctorHom B hX hk g H
-    (RigidifiedPicard.familyClass (B.inclusion.map g) (hH.family (𝟙 _))))
+    (AlgebraicGeometry.RigidifiedPicard.familyClass (B.inclusion.map g) (hH.family (𝟙 _))))
 
 /-- **The composite of `m : T ⟶ H` with the Abel map is the class of `𝒪(Z_m)`**, `Z_m` the
 family classified by `m`. -/
-theorem homEquiv_comp_abelMap {P H : BigFppfOver B (Spec (.of k)) hk}
+theorem homEquiv_comp_abelMap {P H : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (R : (picardFunctor B hX hk g).RepresentableBy P) {d : ℕ}
     (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk (B.inclusion.map g))
-      ((BigFppfOver.toOver B (Spec (.of k)) hk).obj H) d)
-    {T : BigFppfOver B (Spec (.of k)) hk} (m : T ⟶ H) :
+      ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj H) d)
+    {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (m : T ⟶ H) :
     R.homEquiv (m ≫ abelMap R hH) = toPicardFunctorHom B hX hk g T
-      (RigidifiedPicard.familyClass (B.inclusion.map g)
-        (hH.family ((BigFppfOver.toOver B (Spec (.of k)) hk).map m))) := by
+      (AlgebraicGeometry.RigidifiedPicard.familyClass (B.inclusion.map g)
+        (hH.family ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).map m))) := by
   refine (R.homEquiv_comp m _).trans ?_
   rw [abelMap, Equiv.apply_symm_apply]
   exact (toPicardFunctor_app_naturality B hX hk g m _).symm.trans
@@ -127,7 +127,7 @@ theorem homEquiv_comp_abelMap {P H : BigFppfOver B (Spec (.of k)) hk}
 
 section Points
 
-variable [IsAlgClosed k] [IsProjectiveVariety k (B.inclusion.map g)]
+variable [IsAlgClosed k] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map g)]
 
 /-- The inverse of `Pic(X) ≃+ Pic_{X/k}(Spec k)` on the image of `Pic(X_k)`: pullback along
 `X ≅ X_k`. -/
@@ -143,8 +143,8 @@ theorem ofSchemeAddEquivPicardFunctorOfCurve_symm_toPicardFunctorHom
         (Stacks.Picard.schemePullbackClass (baseChangeTerminalIso B hX hk g).inv c))
   rw [Stacks.Picard.schemePullbackClass_comp, Iso.hom_inv_id, Stacks.Picard.schemePullbackClass_id]
 
-omit [IsCurve k (B.inclusion.map g)] [Smooth (B.inclusion.map g)] [IsAlgClosed k]
-  [IsProjectiveVariety k (B.inclusion.map g)] in
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map g)] [Smooth (B.inclusion.map g)] [IsAlgClosed k]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map g)] in
 /-- The structure morphism of the base change `X_k` along the terminal test scheme, compared
 with `X ⟶ Spec k` through `X ≅ X_k`. -/
 theorem baseChangeTerminal_hom_comp :
@@ -153,20 +153,20 @@ theorem baseChangeTerminal_hom_comp :
       (baseChangeTerminalIso B hX hk g).hom ≫ B.inclusion.map g :=
   pullback.condition.symm
 
-omit [IsAlgClosed k] [IsProjectiveVariety k (B.inclusion.map g)] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map g)] in
 /-- **The class of a `k`-point of the Hilbert scheme, read on `X`.** Let `Z` be a degree-`d` family
 over the terminal test scheme. Its inverse image on `X` (along `X ≅ X_k`) is an effective Cartier
 divisor, finite locally free of rank `d` over `k`, whose class is the pullback of `[𝒪(Z)]`. -/
 theorem exists_schemePullbackClass_familyClass {d : ℕ}
     (Z : Stacks.Hilbert.HilbertFamily (Over.mk (B.inclusion.map g))
-      ((BigFppfOver.toOver B (Spec (.of k)) hk).obj (terminalTest B hk)) d) :
+      ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj (terminalTest B hk)) d) :
     ∃ (_ : Stacks.Divisors.IsEffectiveCartierDivisor
         (Z.ideal.comap (baseChangeTerminalIso B hX hk g).inv)),
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank
           ((Z.ideal.comap (baseChangeTerminalIso B hX hk g).inv).subschemeι ≫
             B.inclusion.map g) d ∧
         Stacks.Picard.schemePullbackClass (baseChangeTerminalIso B hX hk g).inv
-            (RigidifiedPicard.familyClass (B.inclusion.map g) Z) =
+            (AlgebraicGeometry.RigidifiedPicard.familyClass (B.inclusion.map g) Z) =
           Stacks.Divisors.picardClass (Z.ideal.comap (baseChangeTerminalIso B hX hk g).inv) := by
   have : IsIso (B.inclusion.map (terminalTest B hk).hom) :=
     CategoryTheory.Functor.map_isIso B.inclusion (𝟙 (B.obj hk))
@@ -189,49 +189,49 @@ theorem exists_schemePullbackClass_familyClass {d : ℕ}
     rw [key]
     exact Stacks.Morphisms.IsFiniteLocallyFreeOfRank.comp_isIso _ _ d
   let : SmoothOfRelativeDimension 1 (B.inclusion.map g) :=
-    smoothOfRelativeDimension_one_of_isCurve _ (B.inclusion.map g)
+    AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCurve _ (B.inclusion.map g)
   have : Stacks.Morphisms.IsFiniteLocallyFree
       ((Z.ideal.comap (baseChangeTerminalIso B hX hk g).inv).subschemeι ≫ B.inclusion.map g) :=
     @Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ _ _ d hrank
   have hD : Stacks.Divisors.IsEffectiveCartierDivisor
       (Z.ideal.comap (baseChangeTerminalIso B hX hk g).inv) :=
-    (isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree (B.inclusion.map g)
+    (AlgebraicGeometry.isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree (B.inclusion.map g)
       (Z.ideal.comap (baseChangeTerminalIso B hX hk g).inv)).1
   exact ⟨hD, hrank, @Stacks.Divisors.schemePullbackClass_picardClass_of_eq_comap _ _ _ _ _
-    (RigidifiedPicard.isRelativeEffectiveCartierDivisor_hilbertFamily (B.inclusion.map g) Z).1 hD
+    (AlgebraicGeometry.RigidifiedPicard.isRelativeEffectiveCartierDivisor_hilbertFamily (B.inclusion.map g) Z).1 hD
     rfl⟩
 
 /-- The class on `X` of `D ≫ γ_d`, for a `k`-point `D` of the Hilbert scheme, is the pullback of
 the class of the family classified by `D`. -/
-private theorem symm_homEquiv_comp_abelMap {P H : BigFppfOver B (Spec (.of k)) hk}
+private theorem symm_homEquiv_comp_abelMap {P H : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (R : (picardFunctor B hX hk g).RepresentableBy P) {d : ℕ}
     (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk (B.inclusion.map g))
-      ((BigFppfOver.toOver B (Spec (.of k)) hk).obj H) d) (D : terminalTest B hk ⟶ H) :
+      ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj H) d) (D : terminalTest B hk ⟶ H) :
     (ofSchemeAddEquivPicardFunctorOfCurve B hX k g).symm (R.homEquiv (D ≫ abelMap R hH)) =
       Stacks.Picard.schemePullbackClass (baseChangeTerminalIso B hX hk g).inv
-        (RigidifiedPicard.familyClass (B.inclusion.map g)
-          (hH.family ((BigFppfOver.toOver B (Spec (.of k)) hk).map D))) := by
+        (AlgebraicGeometry.RigidifiedPicard.familyClass (B.inclusion.map g)
+          (hH.family ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).map D))) := by
   rw [homEquiv_comp_abelMap]
   exact ofSchemeAddEquivPicardFunctorOfCurve_symm_toPicardFunctorHom _
 
 /-- **The Abel map has degree `d` on `k`-points**: the class of `D ≫ γ_d`, for a `k`-point `D` of
 `Hilb^d_{X/k}`, is the class of an effective divisor finite locally free of rank `d` over `k`, so
 has degree `d`. -/
-theorem ofSchemeDegree_comp_abelMap {P H : BigFppfOver B (Spec (.of k)) hk}
+theorem ofSchemeDegree_comp_abelMap {P H : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (R : (picardFunctor B hX hk g).RepresentableBy P) {d : ℕ}
     (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk (B.inclusion.map g))
-      ((BigFppfOver.toOver B (Spec (.of k)) hk).obj H) d)
+      ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj H) d)
     (hdim : topologicalKrullDim X ≤ 1) (D : terminalTest B hk ⟶ H) :
     Stacks.Picard.ofSchemeDegree k (B.inclusion.map g) hdim
       ((ofSchemeAddEquivPicardFunctorOfCurve B hX k g).symm (R.homEquiv (D ≫ abelMap R hH))) =
         d := by
   rw [symm_homEquiv_comp_abelMap]
   obtain ⟨hD, hrank, hcl⟩ := exists_schemePullbackClass_familyClass (B := B) (hX := hX)
-    (g := g) (hH.family ((BigFppfOver.toOver B (Spec (.of k)) hk).map D))
+    (g := g) (hH.family ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).map D))
   rw [hcl, Stacks.Picard.ofSchemeDegree_divisorPicardClass]
-  let : Algebra k Γ(((hH.family ((BigFppfOver.toOver B (Spec (.of k)) hk).map D)).ideal.comap
+  let : Algebra k Γ(((hH.family ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).map D)).ideal.comap
       (baseChangeTerminalIso B hX hk g).inv).subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (((hH.family ((BigFppfOver.toOver B (Spec (.of k)) hk).map
+    ((Scheme.ΓSpecIso (.of k)).inv ≫ (((hH.family ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).map
       D)).ideal.comap (baseChangeTerminalIso B hX hk g).inv).subschemeι ≫
         B.inclusion.map g).appTop).hom.toAlgebra
   obtain ⟨-, -, h⟩ :=
@@ -240,11 +240,11 @@ theorem ofSchemeDegree_comp_abelMap {P H : BigFppfOver B (Spec (.of k)) hk}
 
 /-- **Every class of degree `d ≥ g` is the Abel map of a `k`-point of `Hilb^d_{X/k}`**: the
 surjectivity of `γ_d` on `k`-points of [Stacks, Tag 0BA0] (5), read on `Pic(X)`. -/
-theorem exists_comp_abelMap_eq {P H : BigFppfOver B (Spec (.of k)) hk}
+theorem exists_comp_abelMap_eq {P H : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (R : (picardFunctor B hX hk g).RepresentableBy P) {d : ℕ}
     (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk (B.inclusion.map g))
-      ((BigFppfOver.toOver B (Spec (.of k)) hk).obj H) d)
-    (hdim : topologicalKrullDim X ≤ 1) (hg : genus (B.inclusion.map g) ≤ d)
+      ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj H) d)
+    (hdim : topologicalKrullDim X ≤ 1) (hg : AlgebraicGeometry.genus (B.inclusion.map g) ≤ d)
     (x : Stacks.Picard.ofScheme X)
     (hx : Stacks.Picard.ofSchemeDegree k (B.inclusion.map g) hdim x = d) :
     ∃ D : terminalTest B hk ⟶ H,
@@ -273,7 +273,7 @@ theorem exists_comp_abelMap_eq {P H : BigFppfOver B (Spec (.of k)) hk}
     rw [hq]
     exact Stacks.Divisors.isFiniteLocallyFreeOfRank_comap_of_isIso _ _ D d'
   let Z : Stacks.Hilbert.HilbertFamily (Over.mk (B.inclusion.map g))
-      ((BigFppfOver.toOver B (Spec (.of k)) hk).obj (terminalTest B hk)) d' :=
+      ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj (terminalTest B hk)) d' :=
     ⟨D.comap (baseChangeTerminalIso B hX hk g).hom, hZ⟩
   refine ⟨(fullyFaithfulToOver B hk).preimage (hH.family.symm Z), ?_⟩
   rw [symm_homEquiv_comp_abelMap, Functor.FullyFaithful.map_preimage, Equiv.apply_symm_apply]

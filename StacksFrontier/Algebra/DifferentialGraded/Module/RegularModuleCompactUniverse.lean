@@ -84,9 +84,10 @@ adjunction, which this file would otherwise have no use for.
   morphisms out of the regular module are identified with cohomology.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w w' v u
 
@@ -171,7 +172,7 @@ lemma exists_hom_q_regularModule_ne_zero_of_not_isZero {X : derivedCategory' A}
     ∃ (n : ℤ) (f : (toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj (regularModule A) ⟶
       X⟦n⟧), f ≠ 0 := by
   by_contra! hcon
-  exact hX ((ObjectProperty.isWeakTriangulatedGenerator_singleton_iff_forall_hom_eq_zero
+  exact hX ((CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_iff_forall_hom_eq_zero
     ((toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj (regularModule A))).1
     (isWeakTriangulatedGenerator_q_regularModule A) X hcon)
 
@@ -201,8 +202,8 @@ lemma small_nonzero_index_of_isColimitCofan {I : Type w} (E : I → derivedCateg
     by_contra hne
     have hof : DirectSum.of (fun i => (K ⟶ (E i)⟦n⟧)) a.val a.property.choose
         = DirectSum.of (fun i => (K ⟶ (E i)⟦n⟧)) b.val b.property.choose := by
-      refine injective_cofanMap K (fun i => (j i)⟦n⟧') hcs ?_
-      rwa [cofanMap_of, cofanMap_of]
+      refine CategoryTheory.injective_cofanMap K (fun i => (j i)⟦n⟧') hcs ?_
+      rwa [CategoryTheory.cofanMap_of, CategoryTheory.cofanMap_of]
     have hsame := DFunLike.congr_fun hof a.val
     rw [DirectSum.of_eq_same, DirectSum.of_eq_of_ne _ _ _ hne] at hsame
     exact a.property.choose_spec hsame
@@ -225,9 +226,9 @@ by `Type u`, combined with the observation that a family admitting a direct sum 
 `Type u`-many nonzero members
 (`DifferentialGradedModule.small_nonzero_index_of_isColimitCofan`). -/
 theorem isCompactObject_q_regularModule_arbitraryUniverse :
-    IsCompactObject.{w}
+    CategoryTheory.IsCompactObject.{w}
       ((toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj (regularModule A)) :=
-  isCompactObject_of_small_nonzero_index (isCompactObject_q_regularModule A)
+  CategoryTheory.isCompactObject_of_small_nonzero_index (isCompactObject_q_regularModule A)
     fun E => small_nonzero_index_of_isColimitCofan A E (∐ E) (Limits.Sigma.ι E)
       (coproductIsCoproduct E)
 
@@ -239,9 +240,10 @@ taken. -/
 theorem isCompactObject_of_retract_q_regularModule {E : derivedCategory' A}
     (i : E ⟶ (toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj (regularModule A))
     (r : (toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj (regularModule A) ⟶ E)
-    (hir : i ≫ r = 𝟙 E) : IsCompactObject.{w} E :=
-  isCompactObject_of_retract (isCompactObject_q_regularModule_arbitraryUniverse A) i r hir
+    (hir : i ≫ r = 𝟙 E) : CategoryTheory.IsCompactObject.{w} E :=
+  CategoryTheory.isCompactObject_of_retract (isCompactObject_q_regularModule_arbitraryUniverse A) i r hir
 
 end DifferentialGradedModule
 
 end
+end Stacks

@@ -104,10 +104,11 @@ two clauses of [Stacks, Tag 0A6H] speak about one derived Hom of modules.
 * [Stacks Project, Tag 01I8](https://stacks.math.columbia.edu/tag/01I8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CochainComplex.HomComplex
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.AffineTilde.preservesFiniteColimits_tildeFunctor
@@ -115,20 +116,21 @@ attribute [local instance] Stacks.AffineTilde.preservesFiniteColimits_tildeFunct
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Retyping sheafification -/
 
 /-- The category of `𝒪_{Spec R}`-modules in the spelling the internal Hom complex is stated
 for. -/
 private abbrev SpecHomModules (R : CommRingCat.{u}) :=
-  Stacks.SheafOfModules.StructureSheafModules.{u} (Spec R).sheaf
+  Stacks.SheafOfModules.StructureSheafModules.{u} (AlgebraicGeometry.Spec R).sheaf
 
 /-- Sheafification, read as a functor into `SpecHomModules R`. -/
 private abbrev tildeH (R : CommRingCat.{u}) : ModuleCat.{u} R ⥤ SpecHomModules R :=
-  tilde.functor R
+  AlgebraicGeometry.tilde.functor R
 
 private instance tildeH_additive (R : CommRingCat.{u}) : (tildeH R).Additive :=
-  inferInstanceAs (tilde.functor R).Additive
+  inferInstanceAs (AlgebraicGeometry.tilde.functor R).Additive
 
 private instance tildeH_preservesFiniteLimits (R : CommRingCat.{u}) :
     PreservesFiniteLimits (tildeH R) :=
@@ -177,7 +179,7 @@ private lemma tildeObj_isFiniteFreeSummand (R : CommRingCat.{u}) (M : ModuleCat.
   let b : Module.Basis (ULift.{u} (Fin n)) R M :=
     (Module.Free.chooseBasis R M).reindex ((Fintype.equivFin I).trans Equiv.ulift.symm)
   let e : (tildeH R).obj M ≅ SheafOfModules.free.{u} (ULift.{u} (Fin n)) :=
-    (tilde.functor R).mapIso b.repr.toModuleIso ≪≫ tildeFinsupp (R := R) (ULift.{u} (Fin n))
+    (AlgebraicGeometry.tilde.functor R).mapIso b.repr.toModuleIso ≪≫ AlgebraicGeometry.tildeFinsupp (R := R) (ULift.{u} (Fin n))
   exact RingedSite.isFiniteFreeSummand_of_retract_free (specSite R)
     (ULift.{u} (Fin n)) (Retract.ofIso e)
 
@@ -247,8 +249,8 @@ with finite free terms and the target is bounded below.
 Only the existence of this isomorphism is used; the comparison singled out by its action on
 global sections is `affineHomCanonicalDegreeIso`. -/
 private noncomputable def affineHomDegreeTildeIso (R : CommRingCat.{u})
-    [HasSheafify (Opens.grothendieckTopology (Spec R)) AddCommGrpCat.{u}]
-    [(Opens.grothendieckTopology (Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [HasSheafify (Opens.grothendieckTopology (AlgebraicGeometry.Spec R)) AddCommGrpCat.{u}]
+    [(Opens.grothendieckTopology (AlgebraicGeometry.Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
     (E J : CochainComplex (ModuleCat.{u} R) ℤ) (a b : ℤ)
     (hE : E.IsStrictlyLE b) (hJ : J.IsStrictlyGE a)
     (hfree : ∀ i : ℤ, StacksDraft.PseudoCoherence.IsFiniteFree (E.X i)) (n : ℤ) :
@@ -291,12 +293,12 @@ private noncomputable def affineHomDegreeTildeIso (R : CommRingCat.{u})
 /-- Every term of the internal Hom complex of two associated complexes is the sheaf associated
 to its module of global sections. -/
 private lemma isIso_fromTildeΓ_sheafHomComplex (R : CommRingCat.{u})
-    [HasSheafify (Opens.grothendieckTopology (Spec R)) AddCommGrpCat.{u}]
-    [(Opens.grothendieckTopology (Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [HasSheafify (Opens.grothendieckTopology (AlgebraicGeometry.Spec R)) AddCommGrpCat.{u}]
+    [(Opens.grothendieckTopology (AlgebraicGeometry.Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
     (E J : CochainComplex (ModuleCat.{u} R) ℤ) (a b : ℤ)
     (hE : E.IsStrictlyLE b) (hJ : J.IsStrictlyGE a)
     (hfree : ∀ i : ℤ, StacksDraft.PseudoCoherence.IsFiniteFree (E.X i)) (n : ℤ) :
-    IsIso (Scheme.Modules.fromTildeΓ
+    IsIso (AlgebraicGeometry.Scheme.Modules.fromTildeΓ
       ((RingedSite.sheafHomComplex (specSite R) ((tildeHC R).obj E)
         ((tildeHC R).obj J)).obj.X n)) :=
   AlgebraicGeometry.isIso_fromTildeΓ_iff.mpr
@@ -309,8 +311,8 @@ private lemma isIso_fromTildeΓ_sheafHomComplex (R : CommRingCat.{u})
 sheaf associated to its module of global sections, which is the degree-`n` term of the module
 Hom complex. -/
 private noncomputable def affineHomCanonicalDegreeIso (R : CommRingCat.{u})
-    [HasSheafify (Opens.grothendieckTopology (Spec R)) AddCommGrpCat.{u}]
-    [(Opens.grothendieckTopology (Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [HasSheafify (Opens.grothendieckTopology (AlgebraicGeometry.Spec R)) AddCommGrpCat.{u}]
+    [(Opens.grothendieckTopology (AlgebraicGeometry.Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
     (E J : CochainComplex (ModuleCat.{u} R) ℤ) (a b : ℤ)
     (hE : E.IsStrictlyLE b) (hJ : J.IsStrictlyGE a)
     (hfree : ∀ i : ℤ, StacksDraft.PseudoCoherence.IsFiniteFree (E.X i)) (n : ℤ) :
@@ -318,7 +320,7 @@ private noncomputable def affineHomCanonicalDegreeIso (R : CommRingCat.{u})
         ((tildeHC R).obj J)).obj.X n ≅
       (tildeH R).obj ((CochainComplex.HomComplexR R E J).X n) :=
   haveI := isIso_fromTildeΓ_sheafHomComplex R E J a b hE hJ hfree n
-  (asIso (Scheme.Modules.fromTildeΓ
+  (asIso (AlgebraicGeometry.Scheme.Modules.fromTildeΓ
       ((RingedSite.sheafHomComplex (specSite R) ((tildeHC R).obj E)
         ((tildeHC R).obj J)).obj.X n))).symm ≪≫
     (tildeH R).mapIso (affineHomSectionsLinearEquiv R E J n).toModuleIso
@@ -327,19 +329,19 @@ private noncomputable def affineHomCanonicalDegreeIso (R : CommRingCat.{u})
 cochain to the sheaf Hom cochain whose components are the sheafifications of its components.
 This is what singles the comparison out. -/
 private lemma affineHomCanonicalDegreeIso_inv_sections (R : CommRingCat.{u})
-    [HasSheafify (Opens.grothendieckTopology (Spec R)) AddCommGrpCat.{u}]
-    [(Opens.grothendieckTopology (Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [HasSheafify (Opens.grothendieckTopology (AlgebraicGeometry.Spec R)) AddCommGrpCat.{u}]
+    [(Opens.grothendieckTopology (AlgebraicGeometry.Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
     (E J : CochainComplex (ModuleCat.{u} R) ℤ) (a b : ℤ)
     (hE : E.IsStrictlyLE b) (hJ : J.IsStrictlyGE a)
     (hfree : ∀ i : ℤ, StacksDraft.PseudoCoherence.IsFiniteFree (E.X i))
     (n p q : ℤ) (hpq : p + n = q) (α : Cochain E J n) :
     ((RingedSite.sheafHomComplex (specSite R) ((tildeHC R).obj E)
-        ((tildeHC R).obj J)).sectionsEquiv (⊤ : Opens (PrimeSpectrum.Top R)) n
+        ((tildeHC R).obj J)).sectionsEquiv (⊤ : Opens (AlgebraicGeometry.PrimeSpectrum.Top R)) n
       (((affineHomCanonicalDegreeIso R E J a b hE hJ hfree n).inv).val.app (op ⊤)
-        (tilde.toOpen ((CochainComplex.HomComplexR R E J).X n) ⊤ α))).v p q hpq =
+        (AlgebraicGeometry.tilde.toOpen ((CochainComplex.HomComplexR R E J).X n) ⊤ α))).v p q hpq =
       (tildeOverTop R).map (α.v p q hpq) := by
   have hc := congrArg (fun k : (CochainComplex.HomComplexR R E J).X n ⟶
-      moduleSpecΓFunctor.obj
+      AlgebraicGeometry.moduleSpecΓFunctor.obj
         ((RingedSite.sheafHomComplex (specSite R) ((tildeHC R).obj E)
           ((tildeHC R).obj J)).obj.X n) => k α)
     (tilde_adjunction_unit_map_counit (R := R)
@@ -348,15 +350,15 @@ private lemma affineHomCanonicalDegreeIso_inv_sections (R : CommRingCat.{u})
       (affineHomSectionsLinearEquiv R E J n).toModuleIso.inv)
   have he : affineHomSectionsLinearMap R E J n
       (((affineHomCanonicalDegreeIso R E J a b hE hJ hfree n).inv).val.app (op ⊤)
-        (tilde.toOpen ((CochainComplex.HomComplexR R E J).X n) ⊤ α)) = α := by
+        (AlgebraicGeometry.tilde.toOpen ((CochainComplex.HomComplexR R E J).X n) ⊤ α)) = α := by
     change affineHomSectionsLinearEquiv R E J n _ = α
     convert (affineHomSectionsLinearEquiv R E J n).apply_symm_apply α using 1
     exact congrArg (affineHomSectionsLinearEquiv R E J n) hc
   have hv : (fullyFaithfulTildeOverTopSite R).preimage
       (((RingedSite.sheafHomComplex (specSite R) ((tildeHC R).obj E)
-        ((tildeHC R).obj J)).sectionsEquiv (⊤ : Opens (PrimeSpectrum.Top R)) n
+        ((tildeHC R).obj J)).sectionsEquiv (⊤ : Opens (AlgebraicGeometry.PrimeSpectrum.Top R)) n
         (((affineHomCanonicalDegreeIso R E J a b hE hJ hfree n).inv).val.app (op ⊤)
-          (tilde.toOpen ((CochainComplex.HomComplexR R E J).X n) ⊤ α))).v p q hpq) =
+          (AlgebraicGeometry.tilde.toOpen ((CochainComplex.HomComplexR R E J).X n) ⊤ α))).v p q hpq) =
       α.v p q hpq :=
     (affineHomSectionsLinearMap_v R E J n p q hpq _).symm.trans
       (congrArg (fun z : Cochain E J n => z.v p q hpq) he)
@@ -371,12 +373,12 @@ private lemma tildeHomComplex_hom_ext (R : CommRingCat.{u})
       (RingedSite.sheafHomComplex (specSite R) ((tildeHC R).obj E) ((tildeHC R).obj J)).obj)
     (h : ∀ (n : ℤ) (α : (CochainComplex.HomComplexR R P Q).X n) (p q : ℤ) (hpq : p + n = q),
       ((RingedSite.sheafHomComplex (specSite R) ((tildeHC R).obj E)
-          ((tildeHC R).obj J)).sectionsEquiv (⊤ : Opens (PrimeSpectrum.Top R)) n
-        ((φ.f n).val.app (op ⊤) (tilde.toOpen ((CochainComplex.HomComplexR R P Q).X n) ⊤ α))).v
+          ((tildeHC R).obj J)).sectionsEquiv (⊤ : Opens (AlgebraicGeometry.PrimeSpectrum.Top R)) n
+        ((φ.f n).val.app (op ⊤) (AlgebraicGeometry.tilde.toOpen ((CochainComplex.HomComplexR R P Q).X n) ⊤ α))).v
           p q hpq =
       ((RingedSite.sheafHomComplex (specSite R) ((tildeHC R).obj E)
-          ((tildeHC R).obj J)).sectionsEquiv (⊤ : Opens (PrimeSpectrum.Top R)) n
-        ((ψ.f n).val.app (op ⊤) (tilde.toOpen ((CochainComplex.HomComplexR R P Q).X n) ⊤ α))).v
+          ((tildeHC R).obj J)).sectionsEquiv (⊤ : Opens (AlgebraicGeometry.PrimeSpectrum.Top R)) n
+        ((ψ.f n).val.app (op ⊤) (AlgebraicGeometry.tilde.toOpen ((CochainComplex.HomComplexR R P Q).X n) ⊤ α))).v
           p q hpq) :
     φ = ψ := by
   ext n : 1
@@ -384,7 +386,7 @@ private lemma tildeHomComplex_hom_ext (R : CommRingCat.{u})
   intro α
   apply (RingedSite.SheafHomComplex.sectionsEquiv
     (RingedSite.sheafHomComplex (specSite R) ((tildeHC R).obj E) ((tildeHC R).obj J))
-    (⊤ : Opens (PrimeSpectrum.Top R)) n).injective
+    (⊤ : Opens (AlgebraicGeometry.PrimeSpectrum.Top R)) n).injective
   apply Cochain.ext
   intro p q hpq
   exact h n α p q hpq
@@ -393,8 +395,8 @@ private lemma tildeHomComplex_hom_ext (R : CommRingCat.{u})
 complexes is the sheaf associated to the module Hom complex, when the source is bounded above
 with finite free terms and the target is bounded below. -/
 private noncomputable def affineHomComplexIso (R : CommRingCat.{u})
-    [HasSheafify (Opens.grothendieckTopology (Spec R)) AddCommGrpCat.{u}]
-    [(Opens.grothendieckTopology (Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [HasSheafify (Opens.grothendieckTopology (AlgebraicGeometry.Spec R)) AddCommGrpCat.{u}]
+    [(Opens.grothendieckTopology (AlgebraicGeometry.Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
     (E J : CochainComplex (ModuleCat.{u} R) ℤ) (a b : ℤ)
     (hE : E.IsStrictlyLE b) (hJ : J.IsStrictlyGE a)
     (hfree : ∀ i : ℤ, StacksDraft.PseudoCoherence.IsFiniteFree (E.X i)) :
@@ -409,16 +411,16 @@ private noncomputable def affineHomComplexIso (R : CommRingCat.{u})
 Hom cochain whose components are the sheafifications of its components. This is what pins the
 comparison down, excluding in particular a global sign. -/
 private lemma affineHomComplexIso_inv_toOpen (R : CommRingCat.{u})
-    [HasSheafify (Opens.grothendieckTopology (Spec R)) AddCommGrpCat.{u}]
-    [(Opens.grothendieckTopology (Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [HasSheafify (Opens.grothendieckTopology (AlgebraicGeometry.Spec R)) AddCommGrpCat.{u}]
+    [(Opens.grothendieckTopology (AlgebraicGeometry.Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
     (E J : CochainComplex (ModuleCat.{u} R) ℤ) (a b : ℤ)
     (hE : E.IsStrictlyLE b) (hJ : J.IsStrictlyGE a)
     (hfree : ∀ i : ℤ, StacksDraft.PseudoCoherence.IsFiniteFree (E.X i))
     (n p q : ℤ) (hpq : p + n = q) (α : Cochain E J n) :
     ((RingedSite.sheafHomComplex (specSite R) ((tildeHC R).obj E)
-        ((tildeHC R).obj J)).sectionsEquiv (⊤ : Opens (PrimeSpectrum.Top R)) n
+        ((tildeHC R).obj J)).sectionsEquiv (⊤ : Opens (AlgebraicGeometry.PrimeSpectrum.Top R)) n
       (((affineHomComplexIso R E J a b hE hJ hfree).inv.f n).val.app (op ⊤)
-        (tilde.toOpen ((CochainComplex.HomComplexR R E J).X n) ⊤ α))).v p q hpq =
+        (AlgebraicGeometry.tilde.toOpen ((CochainComplex.HomComplexR R E J).X n) ⊤ α))).v p q hpq =
       (tildeOverTop R).map (α.v p q hpq) :=
   affineHomCanonicalDegreeIso_inv_sections R E J a b hE hJ hfree n p q hpq α
 
@@ -427,8 +429,8 @@ private lemma affineHomComplexIso_inv_toOpen (R : CommRingCat.{u})
 /-- The complex-level affine comparison is natural in both variables: it carries the induced
 map of module Hom complexes to the induced map of internal Hom complexes. -/
 private lemma affineHomComplexIso_inv_naturality (R : CommRingCat.{u})
-    [HasSheafify (Opens.grothendieckTopology (Spec R)) AddCommGrpCat.{u}]
-    [(Opens.grothendieckTopology (Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [HasSheafify (Opens.grothendieckTopology (AlgebraicGeometry.Spec R)) AddCommGrpCat.{u}]
+    [(Opens.grothendieckTopology (AlgebraicGeometry.Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
     (E E' J J' : CochainComplex (ModuleCat.{u} R) ℤ) (a b a' b' : ℤ)
     (hE : E.IsStrictlyLE b) (hJ : J.IsStrictlyGE a)
     (hfree : ∀ i : ℤ, StacksDraft.PseudoCoherence.IsFiniteFree (E.X i))
@@ -444,24 +446,24 @@ private lemma affineHomComplexIso_inv_naturality (R : CommRingCat.{u})
   have ht :
       (((tildeH R).map
           ((Stacks.HomComplex.TensorHomComparison.HomCxMap E E' J J' f g).f n)).val.app
-            (op ⊤)) (tilde.toOpen ((CochainComplex.HomComplexR R E J).X n) ⊤ α) =
-        tilde.toOpen ((CochainComplex.HomComplexR R E' J').X n) ⊤
+            (op ⊤)) (AlgebraicGeometry.tilde.toOpen ((CochainComplex.HomComplexR R E J).X n) ⊤ α) =
+        AlgebraicGeometry.tilde.toOpen ((CochainComplex.HomComplexR R E' J').X n) ⊤
           (((Stacks.HomComplex.TensorHomComparison.HomCxMap E E' J J' f g).f n).hom α) :=
     ConcreteCategory.congr_hom
-      (tilde.toOpen_map_app
+      (AlgebraicGeometry.tilde.toOpen_map_app
         ((Stacks.HomComplex.TensorHomComparison.HomCxMap E E' J J' f g).f n) ⊤) α
   change ((RingedSite.sheafHomComplex (specSite R) ((tildeHC R).obj E')
-        ((tildeHC R).obj J')).sectionsEquiv (⊤ : Opens (PrimeSpectrum.Top R)) n
+        ((tildeHC R).obj J')).sectionsEquiv (⊤ : Opens (AlgebraicGeometry.PrimeSpectrum.Top R)) n
       (((affineHomComplexIso R E' J' a' b' hE' hJ' hfree').inv.f n).val.app (op ⊤)
         (((tildeH R).map
           ((Stacks.HomComplex.TensorHomComparison.HomCxMap E E' J J' f g).f n)).val.app
-            (op ⊤) (tilde.toOpen _ ⊤ α)))).v p q hpq =
+            (op ⊤) (AlgebraicGeometry.tilde.toOpen _ ⊤ α)))).v p q hpq =
     ((RingedSite.sheafHomComplex (specSite R) ((tildeHC R).obj E')
-        ((tildeHC R).obj J')).sectionsEquiv (⊤ : Opens (PrimeSpectrum.Top R)) n
+        ((tildeHC R).obj J')).sectionsEquiv (⊤ : Opens (AlgebraicGeometry.PrimeSpectrum.Top R)) n
       (((RingedSite.homMap (specSite R) ((tildeHC R).map f) ((tildeHC R).map g)).f n).val.app
         (op ⊤)
         (((affineHomComplexIso R E J a b hE hJ hfree).inv.f n).val.app (op ⊤)
-          (tilde.toOpen _ ⊤ α)))).v p q hpq
+          (AlgebraicGeometry.tilde.toOpen _ ⊤ α)))).v p q hpq
   rw [ht]
   trans (tildeOverTop R).map (f.f p) ≫ (tildeOverTop R).map (α.v p q hpq) ≫
     (tildeOverTop R).map (g.f q)
@@ -474,7 +476,7 @@ private lemma affineHomComplexIso_inv_naturality (R : CommRingCat.{u})
       (tildeOverTop R).map (g.f q))
         (affineHomComplexIso_inv_toOpen R E J a b hE hJ hfree n p q hpq α).symm) ?_
     exact (RingedSite.sectionsIso_homMap_v (specSite R) ((tildeHC R).map f)
-      ((tildeHC R).map g) (⊤ : Opens (PrimeSpectrum.Top R)) n p q hpq _).symm
+      ((tildeHC R).map g) (⊤ : Opens (AlgebraicGeometry.PrimeSpectrum.Top R)) n p q hpq _).symm
 
 /-! ### Abstract rearrangements -/
 
@@ -603,8 +605,8 @@ private noncomputable def repIso (R : CommRingCat.{u}) (M : DerivedCategory (Mod
 /-- The 08I5 comparison for a bounded-above sheafified complex of finite free modules against
 a bounded-below target. -/
 private lemma isIso_affineStrictlyPerfectHomComparison (R : CommRingCat.{u})
-    [HasSheafify (Opens.grothendieckTopology (Spec R)) AddCommGrpCat.{u}]
-    [(Opens.grothendieckTopology (Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [HasSheafify (Opens.grothendieckTopology (AlgebraicGeometry.Spec R)) AddCommGrpCat.{u}]
+    [(Opens.grothendieckTopology (AlgebraicGeometry.Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
     [HasDerivedCategory.{u + 1}
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (specSite R).O))]
     (D : RingedSite.DerivedInternalHom.{u, u + 1} (specSite R))
@@ -622,12 +624,12 @@ private lemma isIso_affineStrictlyPerfectHomComparison (R : CommRingCat.{u})
 /-- The affine comparison on a bounded-above representative with finite free terms of the
 source and a bounded-below representative of the target. -/
 private noncomputable def modelIso (R : CommRingCat.{u})
-    [HasSheafify (Opens.grothendieckTopology (Spec R)) AddCommGrpCat.{u}]
-    [(Opens.grothendieckTopology (Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [HasSheafify (Opens.grothendieckTopology (AlgebraicGeometry.Spec R)) AddCommGrpCat.{u}]
+    [(Opens.grothendieckTopology (AlgebraicGeometry.Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
     (E J : CochainComplex (ModuleCat.{u} R) ℤ) (a b : ℤ)
     (hE : E.IsStrictlyLE b) (hJ : J.IsStrictlyGE a)
     (hfree : ∀ i : ℤ, StacksDraft.PseudoCoherence.IsFiniteFree (E.X i)) :
-    ((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj
+    ((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj
         (op (DerivedCategory.Q.obj ((tildeHC R).obj E)))).obj
           (DerivedCategory.Q.obj ((tildeHC R).obj J)) ≅
       (tildeD R).obj
@@ -636,9 +638,9 @@ private noncomputable def modelIso (R : CommRingCat.{u})
   haveI := hE
   haveI : ∀ i : ℤ, Projective (E.X i) := fun i => projective_of_isFiniteFree (hfree i)
   haveI := isIso_affineStrictlyPerfectHomComparison R
-    (Stacks.SheafOfModules.derivedInternalHom (Spec R).sheaf) E J a b hE hJ hfree
+    (Stacks.SheafOfModules.derivedInternalHom (AlgebraicGeometry.Spec R).sheaf) E J a b hE hJ hfree
   (asIso (RingedSite.strictlyPerfectHomComparison (specSite R)
-      (Stacks.SheafOfModules.derivedInternalHom (Spec R).sheaf)
+      (Stacks.SheafOfModules.derivedInternalHom (AlgebraicGeometry.Spec R).sheaf)
       ((tildeHC R).obj E) ((tildeHC R).obj J))).symm ≪≫
     DerivedCategory.Q.mapIso (affineHomComplexIso R E J a b hE hJ hfree) ≪≫
     ((tildeH R).mapDerivedCategoryFactors.app (CochainComplex.HomComplexR R E J)).symm ≪≫
@@ -648,18 +650,18 @@ private noncomputable def modelIso (R : CommRingCat.{u})
 /-- The model comparison is natural for chain maps between the representatives: its four
 factors paste into one square. -/
 private lemma modelIso_naturality (R : CommRingCat.{u})
-    [HasSheafify (Opens.grothendieckTopology (Spec R)) AddCommGrpCat.{u}]
-    [(Opens.grothendieckTopology (Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [HasSheafify (Opens.grothendieckTopology (AlgebraicGeometry.Spec R)) AddCommGrpCat.{u}]
+    [(Opens.grothendieckTopology (AlgebraicGeometry.Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
     (E E' J J' : CochainComplex (ModuleCat.{u} R) ℤ) (a b a' b' : ℤ)
     (hE : E.IsStrictlyLE b) (hJ : J.IsStrictlyGE a)
     (hfree : ∀ i : ℤ, StacksDraft.PseudoCoherence.IsFiniteFree (E.X i))
     (hE' : E'.IsStrictlyLE b') (hJ' : J'.IsStrictlyGE a')
     (hfree' : ∀ i : ℤ, StacksDraft.PseudoCoherence.IsFiniteFree (E'.X i))
     (k : E' ⟶ E) (h : J ⟶ J') :
-    (((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).map
+    (((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).map
           (DerivedCategory.Q.map ((tildeHC R).map k)).op).app
           (DerivedCategory.Q.obj ((tildeHC R).obj J)) ≫
-        ((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj
+        ((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj
           (op (DerivedCategory.Q.obj ((tildeHC R).obj E')))).map
             (DerivedCategory.Q.map ((tildeHC R).map h))) ≫
       (modelIso R E' J' a' b' hE' hJ' hfree').hom =
@@ -674,18 +676,18 @@ private lemma modelIso_naturality (R : CommRingCat.{u})
   have : ∀ i : ℤ, Projective (E.X i) := fun i => projective_of_isFiniteFree (hfree i)
   have : ∀ i : ℤ, Projective (E'.X i) := fun i => projective_of_isFiniteFree (hfree' i)
   have := isIso_affineStrictlyPerfectHomComparison R
-    (Stacks.SheafOfModules.derivedInternalHom (Spec R).sheaf) E J a b hE hJ hfree
+    (Stacks.SheafOfModules.derivedInternalHom (AlgebraicGeometry.Spec R).sheaf) E J a b hE hJ hfree
   have := isIso_affineStrictlyPerfectHomComparison R
-    (Stacks.SheafOfModules.derivedInternalHom (Spec R).sheaf) E' J' a' b' hE' hJ' hfree'
+    (Stacks.SheafOfModules.derivedInternalHom (AlgebraicGeometry.Spec R).sheaf) E' J' a' b' hE' hJ' hfree'
   have h₁ := (CommSq.vert_inv
     (g := asIso (RingedSite.strictlyPerfectHomComparison (specSite R)
-      (Stacks.SheafOfModules.derivedInternalHom (Spec R).sheaf)
+      (Stacks.SheafOfModules.derivedInternalHom (AlgebraicGeometry.Spec R).sheaf)
       ((tildeHC R).obj E) ((tildeHC R).obj J)))
     (h := asIso (RingedSite.strictlyPerfectHomComparison (specSite R)
-      (Stacks.SheafOfModules.derivedInternalHom (Spec R).sheaf)
+      (Stacks.SheafOfModules.derivedInternalHom (AlgebraicGeometry.Spec R).sheaf)
       ((tildeHC R).obj E') ((tildeHC R).obj J')))
     ⟨RingedSite.strictlyPerfectHomComparison_naturality (specSite R)
-      (Stacks.SheafOfModules.derivedInternalHom (Spec R).sheaf)
+      (Stacks.SheafOfModules.derivedInternalHom (AlgebraicGeometry.Spec R).sheaf)
       ((tildeHC R).obj E) ((tildeHC R).obj E') ((tildeHC R).obj J) ((tildeHC R).obj J')
       ((tildeHC R).map k) ((tildeHC R).map h)⟩).w
   have h₂ := map_comp_naturality DerivedCategory.Q
@@ -732,11 +734,11 @@ private lemma rep_naturality {C D E : Type*} [Category C] [Category D] [Category
 
 /-- The uncurried derived internal Hom bifunctor of `Spec R`. -/
 private noncomputable abbrev sheafDerivedHomPair (R : CommRingCat.{u})
-    [HasSheafify (Opens.grothendieckTopology (Spec R)) AddCommGrpCat.{u}]
-    [(Opens.grothendieckTopology (Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}] :
+    [HasSheafify (Opens.grothendieckTopology (AlgebraicGeometry.Spec R)) AddCommGrpCat.{u}]
+    [(Opens.grothendieckTopology (AlgebraicGeometry.Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}] :
     (DerivedCategory (SpecHomModules R))ᵒᵖ × DerivedCategory (SpecHomModules R) ⥤
       DerivedCategory (SpecHomModules R) :=
-  CategoryTheory.Functor.uncurry.obj (Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf)
+  CategoryTheory.Functor.uncurry.obj (Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf)
 
 /-! ### The affine comparison of [Stacks, Tag 0A6H] (3)(a) -/
 
@@ -762,15 +764,15 @@ noncomputable def affinePseudoCoherentDerivedSheafHomIso (R : CommRingCat.{u})
     (K L : DerivedCategory (ModuleCat.{u} R))
     (hK : StacksDraft.PseudoCoherence.IsPseudoCoherent K)
     (hL : (DerivedCategory.TStructure.t).plus L) :
-    ((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj
-        (op ((tilde.functor R).mapDerivedCategory.obj K))).obj
-          ((tilde.functor R).mapDerivedCategory.obj L) ≅
-      (tilde.functor R).mapDerivedCategory.obj
+    ((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj
+        (op ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj K))).obj
+          ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj L) ≅
+      (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj
         ((StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).hom.obj (op K, L)) :=
-  ((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).mapIso
+  ((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).mapIso
       (repIso R K (pseudoRep R K hK).cx (pseudoRep R K hK).iso).op.symm).app
         ((tildeD R).obj L) ≪≫
-    ((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj
+    ((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj
       (op (DerivedCategory.Q.obj ((tildeHC R).obj (pseudoRep R K hK).cx)))).mapIso
         (repIso R L (plusRep R L hL).cx (plusRep R L hL).iso) ≪≫
     modelIso R (pseudoRep R K hK).cx (plusRep R L hL).cx (plusRep R L hL).bound
@@ -786,17 +788,17 @@ between them — possible because the source representative is K-projective and 
 representative K-injective — and the resulting square is `modelIso_naturality` pasted with the
 two representative comparisons. -/
 private lemma affinePseudoCoherentDerivedSheafHomIso_naturality (R : CommRingCat.{u})
-    [HasSheafify (Opens.grothendieckTopology (Spec R)) AddCommGrpCat.{u}]
-    [(Opens.grothendieckTopology (Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [HasSheafify (Opens.grothendieckTopology (AlgebraicGeometry.Spec R)) AddCommGrpCat.{u}]
+    [(Opens.grothendieckTopology (AlgebraicGeometry.Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
     {K K' L L' : DerivedCategory (ModuleCat.{u} R)}
     (hK : StacksDraft.PseudoCoherence.IsPseudoCoherent K)
     (hK' : StacksDraft.PseudoCoherence.IsPseudoCoherent K')
     (hL : (DerivedCategory.TStructure.t).plus L)
     (hL' : (DerivedCategory.TStructure.t).plus L')
     (f : K' ⟶ K) (g : L ⟶ L') :
-    (((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).map
+    (((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).map
           ((tildeD R).map f).op).app ((tildeD R).obj L) ≫
-        ((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj
+        ((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj
           (op ((tildeD R).obj K'))).map ((tildeD R).map g)) ≫
       (affinePseudoCoherentDerivedSheafHomIso R K' L' hK' hL').hom =
     (affinePseudoCoherentDerivedSheafHomIso R K L hK hL).hom ≫
@@ -891,20 +893,20 @@ theorem affinePseudoCoherentDerivedSheafHomIso_natural_left (R : CommRingCat.{u}
     (hK : StacksDraft.PseudoCoherence.IsPseudoCoherent K)
     (hK' : StacksDraft.PseudoCoherence.IsPseudoCoherent K')
     (hL : (DerivedCategory.TStructure.t).plus L) (f : K' ⟶ K) :
-    ((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).map
-        ((tilde.functor R).mapDerivedCategory.map f).op).app
-          ((tilde.functor R).mapDerivedCategory.obj L) ≫
+    ((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).map
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.map f).op).app
+          ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj L) ≫
       (affinePseudoCoherentDerivedSheafHomIso R K' L hK' hL).hom =
     (affinePseudoCoherentDerivedSheafHomIso R K L hK hL).hom ≫
-      (tilde.functor R).mapDerivedCategory.map
+      (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.map
         ((StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).hom.map
           (f.op, 𝟙 L)) :=
   comp_eq_of_snd_eq_id
-    ((congrArg (fun z => ((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj
+    ((congrArg (fun z => ((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj
           (op ((tildeD R).obj K'))).map z)
         (CategoryTheory.Functor.map_id (tildeD R) L)).trans
       (CategoryTheory.Functor.map_id
-        ((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj
+        ((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj
           (op ((tildeD R).obj K'))) ((tildeD R).obj L)))
     (affinePseudoCoherentDerivedSheafHomIso_naturality R hK hK' hL hL f (𝟙 L))
 
@@ -916,22 +918,22 @@ theorem affinePseudoCoherentDerivedSheafHomIso_natural_right (R : CommRingCat.{u
     (hK : StacksDraft.PseudoCoherence.IsPseudoCoherent K)
     (hL : (DerivedCategory.TStructure.t).plus L)
     (hL' : (DerivedCategory.TStructure.t).plus L') (g : L ⟶ L') :
-    ((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj
-        (op ((tilde.functor R).mapDerivedCategory.obj K))).map
-          ((tilde.functor R).mapDerivedCategory.map g) ≫
+    ((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj
+        (op ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj K))).map
+          ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.map g) ≫
       (affinePseudoCoherentDerivedSheafHomIso R K L' hK hL').hom =
     (affinePseudoCoherentDerivedSheafHomIso R K L hK hL).hom ≫
-      (tilde.functor R).mapDerivedCategory.map
+      (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.map
         ((StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).hom.map
           (𝟙 (op K), g)) :=
   comp_eq_of_fst_eq_id
     ((congrArg (fun z => NatTrans.app
-          ((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).map z)
+          ((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).map z)
           ((tildeD R).obj L))
         (congrArg Quiver.Hom.op (CategoryTheory.Functor.map_id (tildeD R) K))).trans
       (congrArg (fun z => NatTrans.app z ((tildeD R).obj L))
         (CategoryTheory.Functor.map_id
-          (Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf)
+          (Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf)
           (op ((tildeD R).obj K)))))
     (affinePseudoCoherentDerivedSheafHomIso_naturality R hK hK hL hL' (𝟙 K) g)
 
@@ -958,17 +960,17 @@ private lemma affineDerivedTildeHomComparison_model_pseudo (R : CommRingCat.{u})
     affineDerivedTildeHomComparison R (DerivedCategory.Q.obj E) (DerivedCategory.Q.obj J) =
       (modelIso R E J a b hE hJ hfree).inv ≫
         ((specRHom R).hom.map
-            ((tilde.functor R).mapDerivedCategoryFactors.hom.app E).op).app
+            ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.hom.app E).op).app
           (DerivedCategory.Q.obj ((tildeCx R).obj J)) ≫
         ((specRHom R).hom.obj
             (op ((tildeDer R).obj (DerivedCategory.Q.obj E)))).map
-          ((tilde.functor R).mapDerivedCategoryFactors.inv.app J) := by
+          ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.inv.app J) := by
   have := hE
   have : ∀ i : ℤ, Projective (E.X i) := fun i => projective_of_isFiniteFree (hfree i)
   have key : (modelIso R E J a b hE hJ hfree).inv =
       (((tildeDer R).map
           ((StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).homIso E J).hom ≫
-        ((tilde.functor R).mapDerivedCategoryFactors.app
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app
           (CochainComplex.HomComplexR R E J)).hom) ≫
         DerivedCategory.Q.map (affineHomComplexTildeMap R E J)) ≫
         RingedSite.strictlyPerfectHomComparison (specSite R) (specRHom R)
@@ -1005,15 +1007,15 @@ theorem isIso_affineDerivedTildeHomComparison_of_isPseudoCoherent (R : CommRingC
   have hm := affineDerivedTildeHomComparison_model_pseudo R E J (plusRep R L hL).bound
     (pseudoRep R K hK).bound (pseudoRep R K hK).le (plusRep R L hL).ge (pseudoRep R K hK).free
   have i₁ : IsIso (((specRHom R).hom.map
-      ((tilde.functor R).mapDerivedCategoryFactors.hom.app E).op).app
+      ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.hom.app E).op).app
         (DerivedCategory.Q.obj ((tildeCx R).obj J))) :=
-    (((specRHom R).hom.mapIso ((tilde.functor R).mapDerivedCategoryFactors.app E).op).app
+    (((specRHom R).hom.mapIso ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app E).op).app
       _).isIso_hom
   have i₂ : IsIso (((specRHom R).hom.obj
       (op ((tildeDer R).obj (DerivedCategory.Q.obj E)))).map
-        ((tilde.functor R).mapDerivedCategoryFactors.inv.app J)) :=
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.inv.app J)) :=
     (((specRHom R).hom.obj _).mapIso
-      ((tilde.functor R).mapDerivedCategoryFactors.app J).symm).isIso_hom
+      ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app J).symm).isIso_hom
   have h₀ : IsIso (affineDerivedTildeHomComparison R (DerivedCategory.Q.obj E)
       (DerivedCategory.Q.obj J)) := by
     rw [hm]
@@ -1023,12 +1025,12 @@ theorem isIso_affineDerivedTildeHomComparison_of_isPseudoCoherent (R : CommRingC
       ((tildeDer R).mapIso ((StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).hom.mapIso
         (Iso.prod (Iso.refl _) eL))).isIso_hom
       (@IsIso.comp_isIso _ _ _ _ _ _ _ h₀
-        (((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj
+        (((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj
           (op ((tildeDer R).obj (DerivedCategory.Q.obj E)))).mapIso
             ((tildeDer R).mapIso eL)).isIso_hom)
       (affineDerivedTildeHomComparison_natural_right R (DerivedCategory.Q.obj E) eL.hom)
   exact @IsIso.of_isIso_fac_right _ _ _ _ _ _ _ _
-    (((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).mapIso
+    (((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).mapIso
       ((tildeDer R).mapIso eK).op).app _).isIso_hom
     (@IsIso.comp_isIso _ _ _ _ _ _ _
       ((tildeDer R).mapIso ((StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).hom.mapIso
@@ -1038,3 +1040,4 @@ theorem isIso_affineDerivedTildeHomComparison_of_isPseudoCoherent (R : CommRingC
 end AlgebraicGeometry
 
 end
+end Stacks

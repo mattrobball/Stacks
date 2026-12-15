@@ -31,15 +31,17 @@ This is the counting step in the proof of [Stacks, Tag 0A27], applied there to t
 * [Stacks Project, Tag 010Q](https://stacks.math.columbia.edu/tag/010Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite TopologicalSpace
+open _root_.CategoryTheory Limits Opposite TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-! ### The counting step -/
 
@@ -106,3 +108,4 @@ theorem exists_forall_app_ne_of_le_finrank
 end AlgebraicGeometry
 
 end
+end Stacks

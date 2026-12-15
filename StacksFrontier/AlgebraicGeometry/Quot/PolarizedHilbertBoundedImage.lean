@@ -53,15 +53,17 @@ whole statement to the universal family of `H`.
 * [Stacks Project, Tag 0E94](https://stacks.math.columbia.edu/tag/0E94)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
 
 /-- **Conditions (1) and (2) of Stacks 0E96 put `T` in the image of `|H|`.** Let `Φ` be a
 1-morphism from the category of elements of a presheaf `H` to `𝒫olarized` with the moduli
@@ -77,9 +79,9 @@ theorem subset_range_spacePointMap_of_isHilbertPolarizedPoint
     (hT : IsTerminal (B.obj hS)) (n : ℕ) (P : Polynomial ℚ)
     (H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (Φ : (Stack.fibredCategory B S hS H).val ⥤ᵇ (polarizedStackUnconditional B hS hT).val)
-    (hΦ : ∀ (U : B.Schemes) (k : Type u) [Field k] (e : B.inclusion.obj U ≅ Spec (.of k))
-      {Z : Scheme.{u}} (i : Z ⟶ projectiveSpaceOver n (B.inclusion.obj U)) [IsClosedImmersion i]
-      (hfl : Flat (i ≫ (projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U)))
+    (hΦ : ∀ (U : B.Schemes) (k : Type u) [Field k] (e : B.inclusion.obj U ≅ AlgebraicGeometry.Spec (.of k))
+      {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ projectiveSpaceOver n (B.inclusion.obj U)) [AlgebraicGeometry.IsClosedImmersion i]
+      (hfl : AlgebraicGeometry.Flat (i ≫ (projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U)))
       (hfp : FinitePresentation
         (i ≫ (projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U))),
       (∀ d : ℤ, (polarizedHilbertFunction (hilbertPolarizedFamily n U i hfl hfp) k e d : ℚ) =
@@ -132,9 +134,9 @@ theorem noetherianSpace_of_isHilbertPolarizedPoint_of_noetherianSpace_points
     (hnoeth : letI := Space.pointTopology B S hS H
       NoetherianSpace (Space.points B S hS H))
     (Φ : (Stack.fibredCategory B S hS H).val ⥤ᵇ (polarizedStackUnconditional B hS hT).val)
-    (hΦ : ∀ (U : B.Schemes) (k : Type u) [Field k] (e : B.inclusion.obj U ≅ Spec (.of k))
-      {Z : Scheme.{u}} (i : Z ⟶ projectiveSpaceOver n (B.inclusion.obj U)) [IsClosedImmersion i]
-      (hfl : Flat (i ≫ (projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U)))
+    (hΦ : ∀ (U : B.Schemes) (k : Type u) [Field k] (e : B.inclusion.obj U ≅ AlgebraicGeometry.Spec (.of k))
+      {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ projectiveSpaceOver n (B.inclusion.obj U)) [AlgebraicGeometry.IsClosedImmersion i]
+      (hfl : AlgebraicGeometry.Flat (i ≫ (projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U)))
       (hfp : FinitePresentation
         (i ≫ (projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U))),
       (∀ d : ℤ, (polarizedHilbertFunction (hilbertPolarizedFamily n U i hfl hfp) k e d : ℚ) =
@@ -161,3 +163,4 @@ theorem noetherianSpace_of_isHilbertPolarizedPoint_of_noetherianSpace_points
 end AlgebraicGeometry
 
 end
+end Stacks

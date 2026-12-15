@@ -71,15 +71,17 @@ are part of the source statement, and are marked as unused.
 * [Stacks Project, Tag 0GB8](https://stacks.math.columbia.edu/tag/0GB8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism `i : Xred ⟶ X` of fppf sheaves on the big fppf site of `S` *exhibits `Xred` as a
 reduction of `X`* when `Xred` is a reduced algebraic space, `i` is representable and a
@@ -90,7 +92,7 @@ structure IsReduction (X Xred : FppfSheaf B S hS) (i : Xred ⟶ X) : Prop where
   algebraic : Space.IsAlgebraicSpaceULift.{u + 1} B S hS Xred.obj
   /-- The source is reduced, in the étale-local sense of Stacks 03E6. -/
   reduced : Space.HasEtaleLocalPropertyULift.{u + 1} B S hS Xred.obj
-    (fun T : Scheme.{u} ↦ IsReduced T)
+    (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced T)
   /-- The morphism is representable, relative to the universe-lifted Yoneda embedding. -/
   representable :
     (uliftYoneda.{u + 1} (C := BigFppfOver B S hS)).relativelyRepresentable i.hom
@@ -101,7 +103,7 @@ structure IsReduction (X Xred : FppfSheaf B S hS) (i : Xred ⟶ X) : Prop where
     Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map snd)
   /-- Every morphism to `X` from a reduced algebraic space factors uniquely through `i`. -/
   universal : ∀ U : FppfSheaf B S hS, Space.IsAlgebraicSpaceULift.{u + 1} B S hS U.obj →
-    Space.HasEtaleLocalPropertyULift.{u + 1} B S hS U.obj (fun T : Scheme.{u} ↦ IsReduced T) →
+    Space.HasEtaleLocalPropertyULift.{u + 1} B S hS U.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced T) →
     ∀ f : U ⟶ X, ∃! g : U ⟶ Xred, g ≫ i = f
 
 namespace IsReduction
@@ -118,17 +120,17 @@ theorem isRepresentableThickening (h : IsReduction B S hS X Xred i) :
 along the inclusion of a reduction: the base change of the thickening to that object is a
 surjective closed immersion into a reduced scheme, hence an isomorphism. -/
 theorem existsUnique_comp_eq (h : IsReduction B S hS X Xred i) (T : BigFppfOver B S hS)
-    (hT : IsReduced ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T))
     (v : X.obj.obj (Opposite.op T)) :
     ∃! l : (uliftYoneda.{u + 1}).obj T ⟶ Xred.obj,
       l ≫ i.hom = uliftYonedaEquiv.{u + 1}.symm v := by
   obtain ⟨b, snd, fst, sq⟩ := h.representable (uliftYonedaEquiv.{u + 1}.symm v)
   obtain ⟨hclosed, hsurj⟩ := h.thickening _ fst snd sq
-  have _ : IsReduced ((BigFppfOver.toScheme B S hS).obj T) := hT
-  have _ : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map snd) := hclosed
-  have _ : Surjective ((BigFppfOver.toScheme B S hS).map snd) := ⟨hsurj⟩
+  have _ : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T) := hT
+  have _ : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map snd) := hclosed
+  have _ : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map snd) := ⟨hsurj⟩
   have _ : IsIso ((BigFppfOver.toScheme B S hS).map snd) :=
-    isIso_of_isClosedImmersion_of_surjective _
+    AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective _
   have _ : IsIso snd := isIso_of_reflects_iso snd (BigFppfOver.toScheme B S hS)
   have _ : IsIso ((uliftYoneda.{u + 1}).map snd) := inferInstance
   refine ⟨inv ((uliftYoneda.{u + 1}).map snd) ≫ fst, ?_, ?_⟩
@@ -146,7 +148,7 @@ theorem existsUnique_comp_eq (h : IsReduction B S hS X Xred i) (T : BigFppfOver 
 /-- The inclusion of a reduction is bijective on the sections over an object of the site whose
 underlying scheme is reduced. -/
 theorem bijective_app (h : IsReduction B S hS X Xred i) (T : BigFppfOver B S hS)
-    (hT : IsReduced ((BigFppfOver.toScheme B S hS).obj T)) :
+    (hT : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T)) :
     Function.Bijective (i.hom.app (Opposite.op T)) := by
   constructor
   · intro a₁ a₂ he
@@ -167,8 +169,8 @@ spectrum of a field, hence reduced. -/
 private theorem isReduced_toScheme_obj_siteObject
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1))
     (p : Space.FieldValuedPointULift.{u + 1} B S hS F) :
-    IsReduced ((BigFppfOver.toScheme B S hS).obj (p.siteObject B S hS F)) :=
-  inferInstanceAs (IsReduced (Spec (.of p.carrier)))
+    AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj (p.siteObject B S hS F)) :=
+  inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of p.carrier)))
 
 /-- A field-valued point of `G` over a section `v` of `F` that `φ` sends to its value is the image
 under `φ` of the point of `F` with value `v`. -/
@@ -292,3 +294,4 @@ theorem hasPropertyULift_isSurjectiveULift_iff_isSurjectiveULift_red
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

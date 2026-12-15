@@ -40,15 +40,17 @@ geometric points".  This file collects the three general facts that check rests 
 * [Stacks Project, Tag 05VN](https://stacks.math.columbia.edu/tag/05VN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The fibre at a geometric point of an `𝒪_X`-module, as a module over the stalk of the
 structure sheaf: the functor Stacks 05V5 is stated for. -/
@@ -102,11 +104,11 @@ theorem isIso_fiber_of_isIso_fiber_modulePullback (φ : X' ⟶ X) (x : Geometric
   have e := modulePullbackFiberIso B S hS φ x
   have hm : Mono ((moduleFiber B S hS X (geometricPointMap φ.hom x)).map v) :=
     (ModuleCat.mono_extendScalars_map_iff_of_faithfullyFlat hff _).1
-      ((mono_iff_mono_of_comm_sq (e.app M) (e.app N) (e.hom.naturality v)).1
+      ((CategoryTheory.mono_iff_mono_of_comm_sq (e.app M) (e.app N) (e.hom.naturality v)).1
         (@IsIso.mono_of_iso _ _ _ _ _ h))
   have he : Epi ((moduleFiber B S hS X (geometricPointMap φ.hom x)).map v) :=
     (ModuleCat.epi_extendScalars_map_iff_of_faithfullyFlat hff _).1
-      ((epi_iff_epi_of_comm_sq (e.app M) (e.app N) (e.hom.naturality v)).1
+      ((CategoryTheory.epi_iff_epi_of_comm_sq (e.app M) (e.app N) (e.hom.naturality v)).1
         (@IsIso.epi_of_iso _ _ _ _ _ h))
   exact isIso_of_mono_of_epi _
 
@@ -140,3 +142,4 @@ theorem exists_geometricPoint_openComplement_or_closed {F : (BigFppfOver B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

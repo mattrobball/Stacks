@@ -84,18 +84,20 @@ coefficient module universe `max v w u t` for a free parameter `t`. All four sta
 * [Stacks Project, Tag 0H09](https://stacks.math.columbia.edu/tag/0H09)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.ModulesOnACategory.QuasiCoherentEquivalence
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u v w t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 /-- **The sheaf of rings `O` on the associated affine site.** The structure presheaf of Stacks
@@ -116,7 +118,7 @@ Stacks 0H0E is about, read with the chaotic topology: for every topology `τ` an
 that `p` is fibred in groupoids, since by `affineStructurePresheaf_eq_restriction` the
 underlying presheaf depends on neither. So the quasi-coherence concluded below is the one of
 Stacks 0H0E. -/
-theorem affineChaoticRingSheaf_eq_ringedSite_chaotic_ringSheaf (hp : p.IsFiberedInGroupoids)
+theorem affineChaoticRingSheaf_eq_ringedSite_chaotic_ringSheaf (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (τ : SiteKind) (J : GrothendieckTopology (BigAffineFppf B S hS))
     [(AffineCategory.inclusion B S hS p).IsContinuous (associatedAffineTopology B S hS p J)
       (BigFppfOver.associatedTopology B S hS p τ)] :
@@ -151,7 +153,7 @@ theorem isQuasicoherentOnSite_affineHomologySheaf_of_isQC
     (hM : IsQuasiCoherentObject.{u, v, w, t} B S hS p M) (b : ℤ)
     (hvan : ∀ i : ℤ, b < i → IsZero ((DerivedCategory.homologyFunctor
       (PresheafOfModules.{max v w u t} (affineStructurePresheaf B S hS p)) i).obj M)) :
-    (affineHomologySheaf.{u, v, w, t} B S hS p M b).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite (affineHomologySheaf.{u, v, w, t} B S hS p M b)) := by
   obtain ⟨_, h⟩ :=
     Stacks.ModulesOnACategory.TopCohomology.isQuasicoherentOnSite_topHomology.{t, v, w, u}
       (R := affineChaoticRingSheaf B S hS p) rfl
@@ -167,7 +169,7 @@ theorem isQuasicoherentOnSite_affineHomologySheaf
     (M : quasiCoherentDerived.{u, v, w, t} B S hS p) (b : ℤ)
     (hvan : ∀ i : ℤ, b < i → IsZero ((DerivedCategory.homologyFunctor
       (PresheafOfModules.{max v w u t} (affineStructurePresheaf B S hS p)) i).obj M.obj)) :
-    (affineHomologySheaf.{u, v, w, t} B S hS p M.obj b).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (affineHomologySheaf.{u, v, w, t} B S hS p M.obj b)) :=
   isQuasicoherentOnSite_affineHomologySheaf_of_isQC.{u, v, w, t} B S hS p M.obj M.property b hvan
 
 /-- The quasi-coherence concluded by Stacks 0H0I, in the base-change form of condition (1) of
@@ -176,10 +178,10 @@ maps out of `H^b(M)(V)` into an `O(U)`-module, which is to say that
 `H^b(M)(V) ⊗_{O(V)} O(U) ⟶ H^b(M)(U)` is an isomorphism. -/
 theorem isQuasicoherentOnSite_affineHomologySheaf_iff
     (M : DMod.{t} (affineStructurePresheaf B S hS p)) (b : ℤ) :
-    (affineHomologySheaf.{u, v, w, t} B S hS p M b).IsQuasicoherentOnSite ↔
+    (SheafOfModules.IsQuasicoherentOnSite (affineHomologySheaf.{u, v, w, t} B S hS p M b)) ↔
       ∀ {U V : (AffineCategory B S hS p)ᵒᵖ} (a : V ⟶ U),
-        (ModuleCat.restrictScalars ((affineStructurePresheaf B S hS p).map a).hom).IsUniversalArrow
-          ((affineHomologySheaf.{u, v, w, t} B S hS p M b).val.map a) :=
+        (CategoryTheory.Functor.IsUniversalArrow (ModuleCat.restrictScalars ((affineStructurePresheaf B S hS p).map a).hom)
+          ((affineHomologySheaf.{u, v, w, t} B S hS p M b).val.map a)) :=
   Stacks.ModulesOnACategory.isQuasicoherentOnSite_iff_isUniversalArrow.{v, w, u, t} rfl _
 
 /-- **Stacks 0H0I in base-change form.** For `M` in `QC(𝒳)` with no cohomology above `b`, every
@@ -190,11 +192,12 @@ theorem isUniversalArrow_affineHomologySheaf_map
     (hvan : ∀ i : ℤ, b < i → IsZero ((DerivedCategory.homologyFunctor
       (PresheafOfModules.{max v w u t} (affineStructurePresheaf B S hS p)) i).obj M.obj))
     {U V : (AffineCategory B S hS p)ᵒᵖ} (a : V ⟶ U) :
-    (ModuleCat.restrictScalars ((affineStructurePresheaf B S hS p).map a).hom).IsUniversalArrow
-      ((affineHomologySheaf.{u, v, w, t} B S hS p M.obj b).val.map a) :=
+    (CategoryTheory.Functor.IsUniversalArrow (ModuleCat.restrictScalars ((affineStructurePresheaf B S hS p).map a).hom)
+      ((affineHomologySheaf.{u, v, w, t} B S hS p M.obj b).val.map a)) :=
   (isQuasicoherentOnSite_affineHomologySheaf_iff.{u, v, w, t} B S hS p M.obj b).mp
     (isQuasicoherentOnSite_affineHomologySheaf.{u, v, w, t} B S hS p M b hvan) a
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

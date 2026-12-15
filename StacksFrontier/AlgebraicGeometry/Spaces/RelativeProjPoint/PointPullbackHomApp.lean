@@ -48,14 +48,16 @@ spellings meet once, in `…gradedAdj_homEquiv_symm_gradedPullRestriction_comp_r
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull gradedPush gradedAdj)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {P P' X : AlgebraicSpaces B S hS}
 
 /-- **The restriction map of pulled-back graded algebras in degree `n` is the transpose of the
@@ -153,3 +155,4 @@ theorem pointPullbackHom_app_eq {X' : AlgebraicSpaces B S hS} (g : X' ⟶ X)
       A n)
 
 end AlgebraicGeometry.Space
+end Stacks

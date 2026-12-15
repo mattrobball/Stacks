@@ -43,15 +43,17 @@ equivalences and of the spaces-étale inverse-image adjunction.
 * [Stacks Project, Tag 04K2](https://stacks.math.columbia.edu/tag/04K2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The fibre comparison of Stacks 04JZ on germs: the germ at a lift into an étale chart of a
 section of a spaces-étale sheaf is the germ at the same lift of the same section of its
@@ -132,7 +134,7 @@ def spacesBaseChangeSheafFiberIso {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
   let efib : g ⋙ Psrc.fiber ≅ Ptgt.fiber := spacesBaseChangeFiberIso B S hS f y
   haveI : InitiallySmall.{u} (g ⋙ Psrc.fiber).Elements :=
     initiallySmall_of_initial_of_initiallySmall
-      (CategoryOfElements.equivalenceOfNatIso efib).inverse
+      (CategoryTheory.CategoryOfElements.equivalenceOfNatIso efib).inverse
   let Pg := Psrc.comap g hcover
   haveI : HasColimitsOfShape (g ⋙ Psrc.fiber).Elementsᵒᵖ A :=
     inferInstanceAs (HasColimitsOfShape Pg.fiber.Elementsᵒᵖ A)
@@ -141,7 +143,7 @@ def spacesBaseChangeSheafFiberIso {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     Psrc.sheafFiberComapIso g hcover A
   let eBase : Pg.sheafFiber (A := A) ≅ Ptgt.sheafFiber :=
     Functor.isoWhiskerLeft (sheafToPresheaf Ktgt A)
-      (CategoryOfElements.presheafColimIsoOfNatIsoOfCoefficients efib)
+      (CategoryTheory.CategoryOfElements.presheafColimIsoOfNatIsoOfCoefficients efib)
   exact eComap.symm ≪≫ eBase
 
 /-- `AlgebraicGeometry.Space.smallEtaleAbelianSheafFiberSpacesIso` on germs: a germ at a lift
@@ -164,7 +166,7 @@ theorem smallEtaleAbelianSheafFiberSpacesIso_hom_germ (Y : AlgebraicSpaces B S h
     simp [smallEtaleAbelianSheafFiberSpacesIso]
     rfl
   rw [e]
-  exact (GrothendieckTopology.Point.toSheafFiber_naturality_assoc
+  exact (CategoryTheory.GrothendieckTopology.Point.toSheafFiber_naturality_assoc
       (etaleSitePoint B S hS Y.obj y Y.property)
       ((smallEtaleAbelianSheafComparisonEquiv B S hS Y).counitInv.app L) W w _).trans
     (whisker_eq _ (spacesComparisonSheafFiberIso_inv_germ B S hS y Y.property
@@ -190,7 +192,7 @@ theorem smallEtaleAbelianSheafFiberSpacesIso_inv_germ (Y : AlgebraicSpaces B S h
   rw [e]
   exact (spacesComparisonSheafFiberIso_hom_germ_assoc B S hS y Y.property
       ((smallEtaleAbelianSheafComparisonEquiv B S hS Y).inverse.obj L) W w _).trans
-    (GrothendieckTopology.Point.toSheafFiber_naturality (etaleSitePoint B S hS Y.obj y Y.property)
+    (CategoryTheory.GrothendieckTopology.Point.toSheafFiber_naturality (etaleSitePoint B S hS Y.obj y Y.property)
       ((smallEtaleAbelianSheafComparisonEquiv B S hS Y).counit.app L) W w)
 
 /-- `AlgebraicGeometry.Space.spacesBaseChangeSheafFiberIso`, inverted, on germs: the germ at a
@@ -222,7 +224,7 @@ theorem spacesBaseChangeSheafFiberIso_inv_germ {X Y : AlgebraicSpaces B S hS} (f
   let efib : g ⋙ Psrc.fiber ≅ Ptgt.fiber := spacesBaseChangeFiberIso B S hS f y
   have : InitiallySmall.{u} (g ⋙ Psrc.fiber).Elements :=
     initiallySmall_of_initial_of_initiallySmall
-      (CategoryOfElements.equivalenceOfNatIso efib).inverse
+      (CategoryTheory.CategoryOfElements.equivalenceOfNatIso efib).inverse
   let Pg := Psrc.comap g hcover
   have : HasColimitsOfShape (g ⋙ Psrc.fiber).Elementsᵒᵖ A :=
     inferInstanceAs (HasColimitsOfShape Pg.fiber.Elementsᵒᵖ A)
@@ -231,17 +233,17 @@ theorem spacesBaseChangeSheafFiberIso_inv_germ {X Y : AlgebraicSpaces B S hS} (f
     Psrc.sheafFiberComapIso g hcover A
   have h1 : Ptgt.toPresheafFiber V (efib.hom.app V e) M.obj =
       Pg.toPresheafFiber V e M.obj ≫
-        (CategoryOfElements.presheafColimIsoOfNatIsoOfCoefficients (A := A) efib).hom.app M.obj :=
-    (CategoryOfElements.ι_presheafColimIsoOfNatIsoOfCoefficients_hom efib M.obj
+        (CategoryTheory.CategoryOfElements.presheafColimIsoOfNatIsoOfCoefficients (A := A) efib).hom.app M.obj :=
+    (CategoryTheory.CategoryOfElements.ι_presheafColimIsoOfNatIsoOfCoefficients_hom efib M.obj
       (op (Functor.elementsMk _ V e))).symm
-  have h2 := GrothendieckTopology.Point.toSheafFiber_sheafFiberComapIso_hom Psrc g hcover M V e
+  have h2 := CategoryTheory.GrothendieckTopology.Point.toSheafFiber_sheafFiberComapIso_hom Psrc g hcover M V e
   change Ptgt.toPresheafFiber V (efib.hom.app V e) M.obj ≫
-      ((CategoryOfElements.presheafColimIsoOfNatIsoOfCoefficients (A := A) efib).inv.app M.obj ≫
+      ((CategoryTheory.CategoryOfElements.presheafColimIsoOfNatIsoOfCoefficients (A := A) efib).inv.app M.obj ≫
         eComap.hom.app M) = _
   rw [h1]
   exact (Category.assoc _ _ _).trans ((whisker_eq _
     (Iso.hom_inv_id_app_assoc
-      (CategoryOfElements.presheafColimIsoOfNatIsoOfCoefficients (A := A) efib) M.obj
+      (CategoryTheory.CategoryOfElements.presheafColimIsoOfNatIsoOfCoefficients (A := A) efib) M.obj
       (eComap.hom.app M))).trans h2)
 
 /-- The inverse of a composite of isomorphisms of the shape of the fibre part of Stacks 04K2
@@ -533,7 +535,7 @@ theorem smallEtaleAbelianGeneralInverseImageFiberIso_inv_counit_germ (f : Y ⟶ 
         (Category.assoc _ _ _).symm)
   have hE := smallEtaleAbelianSheafFiberSpacesIso_inv_germ B S hS Y y
     ((smallEtaleAbelianGeneralInverseImage B S hS f).obj G) W w
-  have hF := GrothendieckTopology.Point.toSheafFiber_naturality (etaleSitePoint B S hS Y.obj y
+  have hF := CategoryTheory.GrothendieckTopology.Point.toSheafFiber_naturality (etaleSitePoint B S hS Y.obj y
       Y.property)
     ((smallEtaleAbelianGeneralAdjunction B S hS f).counit.app F) W w
   exact germ_chase_five hA hB hCD hE hF
@@ -584,3 +586,4 @@ theorem smallEtaleAbelianDirectImageStalkMap_germ (f : Y ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

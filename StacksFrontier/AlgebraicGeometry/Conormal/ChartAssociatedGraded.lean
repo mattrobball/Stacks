@@ -405,8 +405,8 @@ equality of the two preimages. -/
 def chartSectionsAddEquiv (n : ℕ) :
     ((conormalAlgebra i).algebra.piece (n : ℤ)).val.obj (op (i ⁻¹ᵁ V.val)) ≃+
       ((conormalAlgebra i').algebra.piece (n : ℤ)).val.obj (op (i ⁻¹ᵁ V.val)) :=
-  ((((affineSectionsEquiv i V hV).equiv n).symm.trans (c.equiv n)).trans
-      ((affineSectionsEquiv i' V' hV').equiv n)).trans
+  ((((AlgebraicGeometry.affineSectionsEquiv i V hV).equiv n).symm.trans (c.equiv n)).trans
+      ((AlgebraicGeometry.affineSectionsEquiv i' V' hV').equiv n)).trans
     (AddEquiv.cast (M := fun T : Z.Opens =>
       ((conormalAlgebra i').algebra.piece (n : ℤ)).val.obj (op T)) hpre)
 
@@ -416,8 +416,8 @@ theorem chartSectionsAddEquiv_apply (n : ℕ)
     chartSectionsAddEquiv i i' V V' hV hV' c n z =
       (AddEquiv.cast (M := fun T : Z.Opens =>
           ((conormalAlgebra i').algebra.piece (n : ℤ)).val.obj (op T)) hpre)
-        ((affineSectionsEquiv i' V' hV').equiv n
-          (c.equiv n (((affineSectionsEquiv i V hV).equiv n).symm z))) :=
+        ((AlgebraicGeometry.affineSectionsEquiv i' V' hV').equiv n
+          (c.equiv n (((AlgebraicGeometry.affineSectionsEquiv i V hV).equiv n).symm z))) :=
   rfl
 
 /-- **The comparison of sections is linear over the functions on the chart.** Both chart-local
@@ -430,19 +430,19 @@ theorem chartSectionsAddEquiv_smul (n : ℕ)
     (x : ((conormalAlgebra i).algebra.piece (n : ℤ)).val.obj (op (i ⁻¹ᵁ V.val))) :
     chartSectionsAddEquiv i i' V V' hV hV' c n (s • x) =
       s • chartSectionsAddEquiv i i' V V' hV hV' c n x := by
-  obtain ⟨r, hr⟩ := app_surjective_of_closedRestriction i V hV
+  obtain ⟨r, hr⟩ := AlgebraicGeometry.app_surjective_of_closedRestriction i V hV
     (show Γ(Z, i ⁻¹ᵁ V.val) from s)
-  obtain ⟨r', hr'⟩ := app_surjective_of_closedRestriction i' V' hV'
+  obtain ⟨r', hr'⟩ := AlgebraicGeometry.app_surjective_of_closedRestriction i' V' hV'
     ((AddEquiv.cast (M := fun T : Z.Opens => Γ(Z, T)) hpre).symm (show Γ(Z, i ⁻¹ᵁ V.val) from s))
   have hrr' : (AddEquiv.cast (M := fun T : Z.Opens => Γ(Z, T)) hpre) ((i'.app V').hom r') =
       (i.app V).hom r := by
     rw [hr', AddEquiv.apply_symm_apply, hr]
-  have h1 : ((affineSectionsEquiv i V hV).equiv n).symm (s • x) =
-      r • ((affineSectionsEquiv i V hV).equiv n).symm x := by
-    refine ((affineSectionsEquiv i V hV).equiv n).symm_apply_eq.2 ?_
-    rw [(affineSectionsEquiv i V hV).map_smul n r, AddEquiv.apply_symm_apply, hr]
+  have h1 : ((AlgebraicGeometry.affineSectionsEquiv i V hV).equiv n).symm (s • x) =
+      r • ((AlgebraicGeometry.affineSectionsEquiv i V hV).equiv n).symm x := by
+    refine ((AlgebraicGeometry.affineSectionsEquiv i V hV).equiv n).symm_apply_eq.2 ?_
+    rw [(AlgebraicGeometry.affineSectionsEquiv i V hV).map_smul n r, AddEquiv.apply_symm_apply, hr]
   rw [chartSectionsAddEquiv_apply, chartSectionsAddEquiv_apply, h1,
-    c.map_smul n r r' hrr', (affineSectionsEquiv i' V' hV').map_smul n r',
+    c.map_smul n r r' hrr', (AlgebraicGeometry.affineSectionsEquiv i' V' hV').map_smul n r',
     sectionSmul_cast ((conormalAlgebra i').algebra.piece (n : ℤ)) hpre, hrr', hr]
 
 /-- **The comparison of sections is multiplicative.** -/
@@ -454,14 +454,14 @@ theorem chartSectionsAddEquiv_mul (n m : ℕ)
       ((conormalAlgebra i').algebra.mul (n : ℤ) (m : ℤ)).app (op (i ⁻¹ᵁ V.val))
         (chartSectionsAddEquiv i i' V V' hV hV' c n x)
         (chartSectionsAddEquiv i i' V V' hV hV' c m y) := by
-  obtain ⟨a, rfl⟩ := ((affineSectionsEquiv i V hV).equiv n).surjective x
-  obtain ⟨b, rfl⟩ := ((affineSectionsEquiv i V hV).equiv m).surjective y
-  rw [← (affineSectionsEquiv i V hV).map_mul n m a b]
+  obtain ⟨a, rfl⟩ := ((AlgebraicGeometry.affineSectionsEquiv i V hV).equiv n).surjective x
+  obtain ⟨b, rfl⟩ := ((AlgebraicGeometry.affineSectionsEquiv i V hV).equiv m).surjective y
+  rw [← (AlgebraicGeometry.affineSectionsEquiv i V hV).map_mul n m a b]
   rw [chartSectionsAddEquiv_apply, chartSectionsAddEquiv_apply, chartSectionsAddEquiv_apply,
     AddEquiv.symm_apply_apply, AddEquiv.symm_apply_apply, AddEquiv.symm_apply_apply,
     ← AssociatedGraded.homogeneousMul_eq_homogeneousSMul, c.map_homogeneousMul,
     AssociatedGraded.homogeneousMul_eq_homogeneousSMul,
-    (affineSectionsEquiv i' V' hV').map_mul n m,
+    (AlgebraicGeometry.affineSectionsEquiv i' V' hV').map_mul n m,
     gradedMul_cast (conormalAlgebra i').algebra (n : ℤ) (m : ℤ) hpre]
 
 /-- **The comparison of sections carries the unit to the unit.** -/
@@ -469,7 +469,7 @@ theorem chartSectionsAddEquiv_one :
     chartSectionsAddEquiv i i' V V' hV hV' c 0
         ((conormalAlgebra i).algebra.one.eval (op (i ⁻¹ᵁ V.val))) =
       (conormalAlgebra i').algebra.one.eval (op (i ⁻¹ᵁ V.val)) := by
-  rw [← (affineSectionsEquiv i V hV).map_one, chartSectionsAddEquiv_apply,
+  rw [← (AlgebraicGeometry.affineSectionsEquiv i V hV).map_one, chartSectionsAddEquiv_apply,
     AddEquiv.symm_apply_apply]
   rw [show (AssociatedGraded.mk (chartIdeal i V) 0
       (⟨1, by simp [AssociatedGraded.power]⟩ :
@@ -480,7 +480,7 @@ theorem chartSectionsAddEquiv_one :
       AssociatedGraded.mk (chartIdeal i' V') 0
         (⟨1, by simp [AssociatedGraded.power]⟩ :
           AssociatedGraded.power (M := Γ(X', V')) (chartIdeal i' V') 0) from rfl,
-    (affineSectionsEquiv i' V' hV').map_one,
+    (AlgebraicGeometry.affineSectionsEquiv i' V' hV').map_one,
     gradedOne_cast (conormalAlgebra i').algebra hpre]
 
 /-- **The comparison of the sections of the degree `n` pieces, as an isomorphism of modules over
@@ -659,33 +659,33 @@ theorem chartSectionsAddEquiv_restrict
       ((conormalAlgebra i').algebra.piece (n : ℤ)).val.map (homOfLE hZ).op
         (chartSectionsAddEquiv i i' V V' hV hV' c n z) := by
   obtain ⟨a, ha⟩ := Submodule.Quotient.mk_surjective _
-    (((affineSectionsEquiv i V hV).equiv n).symm z)
-  have hz : z = (affineSectionsEquiv i V hV).equiv n
+    (((AlgebraicGeometry.affineSectionsEquiv i V hV).equiv n).symm z)
+  have hz : z = (AlgebraicGeometry.affineSectionsEquiv i V hV).equiv n
       (AssociatedGraded.mk (chartIdeal i V) n a) := by
     rw [show AssociatedGraded.mk (chartIdeal i V) n a =
-      ((affineSectionsEquiv i V hV).equiv n).symm z from ha, AddEquiv.apply_symm_apply]
+      ((AlgebraicGeometry.affineSectionsEquiv i V hV).equiv n).symm z from ha, AddEquiv.apply_symm_apply]
   subst hz
   obtain ⟨a', ha'⟩ := Submodule.Quotient.mk_surjective _
     (c.equiv n (AssociatedGraded.mk (chartIdeal i V) n a))
   have hc : c.equiv n (AssociatedGraded.mk (chartIdeal i V) n a) =
       AssociatedGraded.mk (chartIdeal i' V') n a' := ha'.symm
   have hleft : ((conormalAlgebra i).algebra.piece (n : ℤ)).val.map (homOfLE hZ).op
-        ((affineSectionsEquiv i V hV).equiv n (AssociatedGraded.mk (chartIdeal i V) n a)) =
-      (affineSectionsEquiv i W hW).equiv n
+        ((AlgebraicGeometry.affineSectionsEquiv i V hV).equiv n (AssociatedGraded.mk (chartIdeal i V) n a)) =
+      (AlgebraicGeometry.affineSectionsEquiv i W hW).equiv n
         (AssociatedGraded.mk (chartIdeal i W) n (chartPowerRestrict i hWV n a)) := by
-    rw [(affineSectionsEquiv i V hV).map_mk, (affineSectionsEquiv i W hW).map_mk]
+    rw [(AlgebraicGeometry.affineSectionsEquiv i V hV).map_mk, (AlgebraicGeometry.affineSectionsEquiv i W hW).map_mk]
     exact (conormalAlgebra i).localMap_naturality V W hWV hZ hV hW n _ _ rfl
   have hright : ((conormalAlgebra i').algebra.piece (n : ℤ)).val.map
         (homOfLE (i'.preimage_mono hWV')).op
-        ((affineSectionsEquiv i' V' hV').equiv n (AssociatedGraded.mk (chartIdeal i' V') n a')) =
-      (affineSectionsEquiv i' W' hW').equiv n
+        ((AlgebraicGeometry.affineSectionsEquiv i' V' hV').equiv n (AssociatedGraded.mk (chartIdeal i' V') n a')) =
+      (AlgebraicGeometry.affineSectionsEquiv i' W' hW').equiv n
         (AssociatedGraded.mk (chartIdeal i' W') n (chartPowerRestrict i' hWV' n a')) := by
-    rw [(affineSectionsEquiv i' V' hV').map_mk, (affineSectionsEquiv i' W' hW').map_mk]
+    rw [(AlgebraicGeometry.affineSectionsEquiv i' V' hV').map_mk, (AlgebraicGeometry.affineSectionsEquiv i' W' hW').map_mk]
     exact (conormalAlgebra i').localMap_naturality V' W' hWV' (i'.preimage_mono hWV') hV' hW'
       n _ _ rfl
   have hcast := moduleSectionMap_cast ((conormalAlgebra i').algebra.piece (n : ℤ)) hpreV hpreW
     (i'.preimage_mono hWV') hZ
-    ((affineSectionsEquiv i' V' hV').equiv n (AssociatedGraded.mk (chartIdeal i' V') n a'))
+    ((AlgebraicGeometry.affineSectionsEquiv i' V' hV').equiv n (AssociatedGraded.mk (chartIdeal i' V') n a'))
   refine Eq.trans (chartSectionsAddEquiv_apply i i' W W' hW hW' d n _) ?_
   rw [hleft, AddEquiv.symm_apply_apply, hres n a a' hc, ← hright, hcast,
     chartSectionsAddEquiv_apply, AddEquiv.symm_apply_apply, hc]

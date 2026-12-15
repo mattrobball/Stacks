@@ -54,16 +54,18 @@ compared only as sheaves, with the sheaf of `W` a variable
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-! ### Base change from a pushout square of rings -/
@@ -71,7 +73,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 /-- **The `S`-linear extension of an `R`-linear map is bijective over a pushout square.**  If
 `R ⟶ S`, `R ⟶ M`, `S ⟶ N`, `M ⟶ N` is a pushout square of commutative rings, then the
 `S`-linear extension `S ⊗_R M ⟶ N` of `M ⟶ N` is bijective. -/
-theorem _root_.LinearMap.bijective_liftBaseChange_of_isPushout {R S M N : Type u} [CommRing R]
+theorem _root_.Stacks.LinearMap.bijective_liftBaseChange_of_isPushout {R S M N : Type u} [CommRing R]
     [CommRing S] [CommRing M] [CommRing N] [Algebra R S] [Algebra R M] [Algebra S N]
     [Algebra M N] [Algebra R N] [IsScalarTower R S N] [IsScalarTower R M N]
     (h : IsPushout (CommRingCat.ofHom (algebraMap R S)) (CommRingCat.ofHom (algebraMap R M))
@@ -94,7 +96,7 @@ theorem _root_.LinearMap.bijective_liftBaseChange_of_isPushout {R S M N : Type u
 /-- `LinearMap.bijective_liftBaseChange_of_isPushout` with the module structures given as
 arbitrary instances agreeing with the ring maps of the square, so that it applies to module
 structures not syntactically the algebra ones. -/
-theorem _root_.LinearMap.bijective_liftBaseChange_of_isPushout' {R S M N : Type u} [CommRing R]
+theorem _root_.Stacks.LinearMap.bijective_liftBaseChange_of_isPushout' {R S M N : Type u} [CommRing R]
     [CommRing S] [CommRing M] [CommRing N] [Algebra R S] [instM : Module R M]
     [instN : Module S N] [instRN : Module R N] [IsScalarTower R S N]
     (a : R →+* M) (b : S →+* N) (t : M →+* N)
@@ -121,7 +123,7 @@ theorem _root_.LinearMap.bijective_liftBaseChange_of_isPushout' {R S M N : Type 
 
 /-- `LinearMap.bijective_liftBaseChange_of_isPushout'` for a pushout square of commutative rings
 given up to ring isomorphisms at its four corners. -/
-theorem _root_.LinearMap.bijective_liftBaseChange_of_isPushout_of_ringEquiv {R S M N : Type u}
+theorem _root_.Stacks.LinearMap.bijective_liftBaseChange_of_isPushout_of_ringEquiv {R S M N : Type u}
     [CommRing R] [CommRing S] [CommRing M] [CommRing N] [instRS : Algebra R S]
     [instM : Module R M] [instN : Module S N] [instRN : Module R N] [instT : IsScalarTower R S N]
     {P₀ P₁ P₂ P₃ : CommRingCat.{u}} {f : P₀ ⟶ P₁} {g : P₀ ⟶ P₂} {inl : P₁ ⟶ P₃} {inr : P₂ ⟶ P₃}
@@ -195,7 +197,7 @@ theorem directImageChartProjection_chartBaseChangeArrow_apply (Yo : Over X)
   exact (directImageChartProjection_smallEtaleRingedToposHom_representable B S hS Yo.hom hY
     ((sheafCompose _ (forget CommRingCat.{u})).obj (smallEtaleRingedTopos B S hS Yo.left).O) V
       t).symm.trans
-    (Sheaf.hom_congr_app_apply (smallEtaleRingedToposHom_representableRing_forget B S hS Yo.hom hY
+    (CategoryTheory.Sheaf.hom_congr_app_apply (smallEtaleRingedToposHom_representableRing_forget B S hS Yo.hom hY
       (smallEtaleRingedTopos B S hS Yo.left).O) (op V) t).symm
 
 end Representable
@@ -301,11 +303,11 @@ theorem directImageChartProjection_squareChartMap
     exact squareChartSchemeMap_snd B S hS g Zo Wo p hw hZ hW d
   have hpull : chartPullback B S hS p ((smallBaseChange B S hS Zo.hom hZ).obj d.V)
       (indexOfChartDiagram B S hS p (squareChartDiagram B S hS g Zo Wo p hw hZ hW d)) =
-      (forget CommRingCat.{u}).map (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+      (forget CommRingCat.{u}).map (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (squareChartSchemeMap B S hS g Zo Wo p hw hZ hW d)).op) := by
     unfold chartPullback
     exact congrArg (fun m ↦ (forget CommRingCat.{u}).map
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op))
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op))
       (chartBaseChangeMap_indexOfChartDiagram B S hS p
         (squareChartDiagram B S hS g Zo Wo p hw hZ hW d))
   rw [squareChartMap_eq]
@@ -327,15 +329,16 @@ theorem isPullback_squareChartSchemeMap (hsq : IsPullback p Wo.hom Zo.hom g) :
   have outer' : IsPullback (yoneda.map (squareChartSchemeMap B S hS g Zo Wo p hw hZ hW d) ≫
       hZ.fst d.V.obj.hom) (yoneda.map (hW.snd d.U.obj.hom)) Zo.hom.hom
       (yoneda.map d.g ≫ d.V.obj.hom) :=
-    outer.of_eq (squareChartSchemeMap_fst B S hS g Zo Wo p hw hZ hW d).symm rfl rfl d.comm
+    (CategoryTheory.IsPullback.of_eq outer (squareChartSchemeMap_fst B S hS g Zo Wo p hw hZ hW d).symm rfl rfl d.comm)
   have hy := outer'.of_right (by
       rw [← Functor.map_comp, ← Functor.map_comp, squareChartSchemeMap_snd])
     (hZ.isPullback d.V.obj.hom)
   exact IsPullback.of_map_of_faithful yoneda
-    (hy.of_eq rfl rfl rfl rfl)
+    ((CategoryTheory.IsPullback.of_eq hy rfl rfl rfl rfl))
 
 end Chart
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

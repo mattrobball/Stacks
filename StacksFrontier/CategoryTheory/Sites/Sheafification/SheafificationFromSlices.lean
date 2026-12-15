@@ -54,9 +54,10 @@ first is as well, and its value at the terminal object of `C/X` is the value of 
 `X`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe w v u
 
@@ -83,6 +84,7 @@ noncomputable def ObjectProperty.isoOfLocalMaps {D : Type*} [Category* D]
     rw [← Category.assoc, hd, he, Category.comp_id]
 
 namespace GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
@@ -215,3 +217,4 @@ end GrothendieckTopology
 end CategoryTheory
 
 end
+end Stacks

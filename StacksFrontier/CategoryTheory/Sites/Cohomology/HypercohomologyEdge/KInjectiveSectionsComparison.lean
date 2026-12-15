@@ -73,7 +73,7 @@ theorem isIso_evaluation_map_homologyComparison_forget_kInjectiveSectionsCompari
     IsIso ((PresheafOfModules.evaluation O.obj (op U)).map
       (HomologyComparison.homologyComparison (SheafOfModules.forget.{wModule} O) I q)) := by
   rw [isIso_hypercohomologyEdge_app_iff, cohomologyPresheafUnit_app] at h
-  have hα := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  have hα := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     (homotopySectionsPresheaf O)
     (HomologyComparison.exists_quasiIso_isKInjective_sheafOfModules O)).2 DerivedCategory.Qh
     (derivedSectionsPresheaf O) ((homotopySectionsPresheaf O).totalRightDerivedUnit
@@ -101,10 +101,10 @@ theorem isIso_evaluation_map_homologyComparison_forget_kInjectiveSectionsCompari
             ((derivedSectionsPresheaf O).obj (DerivedCategory.Qh.obj
               ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)))))) := h
     exact IsIso.comp_isIso' inferInstance (IsIso.comp_isIso' h' inferInstance)
-  rw [Adjunction.homologyComparison_eq_unit_comp_adjunctionCounitHomology
+  rw [CategoryTheory.Adjunction.homologyComparison_eq_unit_comp_adjunctionCounitHomology
     (forgetAdjunctionKInjectiveSectionsComparison O) q
     (forgetCounitIsoKInjectiveSectionsComparison O I).hom (fun _ => rfl), Functor.map_comp]
-  have := Functor.isIso_homologyComparison_of_preservesFiniteLimits_rightExactHomologyComparison
+  have := CategoryTheory.Functor.isIso_homologyComparison_of_preservesFiniteLimits_rightExactHomologyComparison
     (PresheafOfModules.sheafification (𝟙 O.obj))
     (((SheafOfModules.forget.{wModule} O).mapHomologicalComplex (ComplexShape.up ℤ)).obj I) q
   infer_instance
@@ -169,7 +169,7 @@ theorem isIso_homologyComparison_of_isIso_evaluation_kInjectiveSectionsCompariso
     (G : SheafOfModules.{wModule} O₀ ⥤ SheafOfModules.{wModule} O') [G.Additive]
     [PreservesFiniteLimits G]
     (I : CochainComplex (SheafOfModules.{wModule} O₀) ℤ) (q : ℤ) {B : ObjectProperty C'}
-    (hB : J'.HasEnoughObjects B) (u : ∀ ⦃W : C'⦄, B W → C)
+    (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J' B)) (u : ∀ ⦃W : C'⦄, B W → C)
     (e : ∀ ⦃W : C'⦄ (hW : B W), G ⋙ SheafOfModules.evaluation O' (op W) ⋙
         forget₂ _ AddCommGrpCat.{wModule} ≅
       SheafOfModules.evaluation O₀ (op (u hW)) ⋙ forget₂ _ AddCommGrpCat.{wModule})
@@ -199,10 +199,10 @@ theorem isIso_homologyComparison_of_isIso_evaluation_kInjectiveSectionsCompariso
     have h₅ : IsIso (ev'.map f) := by
       rw [Functor.map_comp]
       have : IsIso ((HomologicalComplex.homologyMap
-          (Functor.mapHomologicalComplexCompIsoOfIsoRightExactHomologyComparison G F (G ⋙ F)
+          (CategoryTheory.Functor.mapHomologicalComplexCompIsoOfIsoRightExactHomologyComparison G F (G ⋙ F)
             (Iso.refl _) I).hom q ≫
           (HomologicalComplex.homologyMap
-            (Functor.mapHomologicalComplexCompIsoOfIsoRightExactHomologyComparison
+            (CategoryTheory.Functor.mapHomologicalComplexCompIsoOfIsoRightExactHomologyComparison
               (SheafOfModules.forget.{wModule} O') ev' F (Iso.refl _) GI).hom q ≫
           HomologyComparison.homologyComparison ev'
             (((SheafOfModules.forget.{wModule} O').mapHomologicalComplex
@@ -214,10 +214,10 @@ theorem isIso_homologyComparison_of_isIso_evaluation_kInjectiveSectionsCompariso
         rw [h₃]
         exact h₂
       exact @IsIso.of_isIso_comp_left _ _ _ _ _ (HomologicalComplex.homologyMap
-          (Functor.mapHomologicalComplexCompIsoOfIsoRightExactHomologyComparison G F (G ⋙ F)
+          (CategoryTheory.Functor.mapHomologicalComplexCompIsoOfIsoRightExactHomologyComparison G F (G ⋙ F)
             (Iso.refl _) I).hom q ≫
           (HomologicalComplex.homologyMap
-            (Functor.mapHomologicalComplexCompIsoOfIsoRightExactHomologyComparison
+            (CategoryTheory.Functor.mapHomologicalComplexCompIsoOfIsoRightExactHomologyComparison
               (SheafOfModules.forget.{wModule} O') ev' F (Iso.refl _) GI).hom q ≫
           HomologyComparison.homologyComparison ev'
             (((SheafOfModules.forget.{wModule} O').mapHomologicalComplex

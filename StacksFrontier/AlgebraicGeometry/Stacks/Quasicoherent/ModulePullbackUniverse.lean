@@ -31,11 +31,13 @@ carriers of the sections unchanged.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v w m
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 06WH at an arbitrary section universe.**  The inverse image of a quasi-coherent
 module along a 1-morphism of categories fibred in groupoids over the big fppf category of `S` is
@@ -43,18 +45,19 @@ quasi-coherent, whatever the universe of its sections.  The universe lift of the
 preserves and reflects quasi-coherence and commutes with the inverse image on the nose, so this
 is `AlgebraicGeometry.Stack.isQuasicoherentOnSite_modulePullback` read through the lift. -/
 theorem isQuasicoherentOnSite_modulePullback_univ
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : Type v} [Category.{w} 𝒳] [Category.{w} 𝒴]
     (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
     (M : SheafOfModules.{m} (ringStructureSheafCore B S hS q hq B.topology le_rfl))
-    (hM : M.IsQuasicoherentOnSite) :
-    ((modulePullback.{u, v, w, m} B S hS p q hp hq f hf B.topology le_rfl).obj
-      M).IsQuasicoherentOnSite := by
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback.{u, v, w, m} B S hS p q hp hq f hf B.topology le_rfl).obj
+      M)) := by
   have := SheafOfModules.isQuasicoherentOnSite_uliftForPresentation'.{v, w, u, m, max u v w} hM
   have h := isQuasicoherentOnSite_modulePullback.{u, v, w, m} B S hS p q hp hq f hf
     (SheafOfModules.uliftForPresentation.{v, w, u, m, max u v w} M)
   exact SheafOfModules.IsQuasicoherentOnSite.of_uliftForPresentation'.{v, w, u, m, max u v w} h
 
 end AlgebraicGeometry.Stack
+end Stacks

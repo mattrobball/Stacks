@@ -52,17 +52,19 @@ the conormal algebra over affine étale charts.
 * [Stacks Project, Tag 06BN](https://stacks.math.columbia.edu/tag/06BN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Z₀ X₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks Project, Tag 09RY.**  An immersion `i : Z ⟶ X` of algebraic spaces is a
@@ -118,3 +120,4 @@ theorem isQuasiRegularImmersion_iff_conormal (hX : IsAlgebraicSpace B S hS X₀)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

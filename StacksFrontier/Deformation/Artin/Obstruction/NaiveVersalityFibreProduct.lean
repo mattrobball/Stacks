@@ -57,6 +57,7 @@ it has to be compared with factors through `rC ∘ φ`.
 * [Stacks Project, Tag 06H0](https://stacks.math.columbia.edu/tag/06H0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
@@ -226,3 +227,4 @@ end Section
 end Deformation.Artin
 
 end
+end Stacks

@@ -34,6 +34,7 @@ and `X 1`.
 
 @[expose] public section
 
+namespace Stacks
 open MvPolynomial
 
 namespace MvPolynomial
@@ -311,3 +312,4 @@ private noncomputable def translateRingEquiv {k : Type*} [Field k] [CharP k 2]
   map_add' := (translateRingHom r s).map_add
 
 end MvPolynomial
+end Stacks

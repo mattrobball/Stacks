@@ -88,15 +88,17 @@ same 1-morphism in both conjuncts.
 * [Stacks Project, Tag 06MX](https://stacks.math.columbia.edu/tag/06MX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Condition (2) of Stacks 06G3.** There is an algebraic stack `𝒵` over `S` whose point space
 is a singleton, together with a 1-morphism `f : 𝒵 ⟶ 𝒳` which is locally of finite type and whose
@@ -187,3 +189,4 @@ theorem isFiniteTypePoint_tfae (𝒳 : AlgebraicStacks.{u, w} B S hS)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

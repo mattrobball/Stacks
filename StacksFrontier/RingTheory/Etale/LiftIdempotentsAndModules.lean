@@ -47,6 +47,7 @@ semilinear transport, so each is kept in its own section.
 * [Stacks Project, Tag 07M5](https://stacks.math.columbia.edu/tag/07M5)
 -/
 
+namespace Stacks
 universe u v
 
 @[expose] public section
@@ -167,7 +168,7 @@ end Idempotents
 
 section FiniteProjective
 
-open Matrix Polynomial
+open _root_.Matrix Polynomial
 
 attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEquiv_symm
 
@@ -251,8 +252,8 @@ private theorem quotient_range_toLin'_equiv_of_map
   -- entrywise reduction map
   let red : (Fin n → R) →ₗ[R] (Fin n → R ⧸ I) :=
     { toFun := fun v i => Ideal.Quotient.mk I (v i)
-      map_add' a b := funext fun i => map_add (Ideal.Quotient.mk I) (a i) (b i)
-      map_smul' c a := funext fun i => (hmk_smul c (a i)).symm }
+      map_add' a b := _root_.funext fun i => map_add (Ideal.Quotient.mk I) (a i) (b i)
+      map_smul' c a := _root_.funext fun i => (hmk_smul c (a i)).symm }
   have hred_apply : ∀ (v : Fin n → R) (i : Fin n), red v i = Ideal.Quotient.mk I (v i) := by
     intro v i; rfl
   -- commutation
@@ -528,8 +529,8 @@ private noncomputable abbrev range_equiv_map
     have := map_mem_range_toLin' (f.symm : S →+* R) (p.map f) x x.property
     rwa [hc] at this
   refine { toFun := F, invFun := G,
-           left_inv := fun x => Subtype.ext (funext fun _ => f.symm_apply_apply _),
-           right_inv := fun x => Subtype.ext (funext fun _ => f.apply_symm_apply _),
+           left_inv := fun x => Subtype.ext (_root_.funext fun _ => f.symm_apply_apply _),
+           right_inv := fun x => Subtype.ext (_root_.funext fun _ => f.apply_symm_apply _),
            map_add' := ?_, map_smul' := ?_ }
   · intro x y
     apply Subtype.ext
@@ -595,3 +596,5 @@ theorem exists_etale_baseChange_finite_projective_lift
   exact ⟨A', cA', aA', hetale, hq, P', inferInstance, inferInstance, hfin, hproj, ⟨eFinal⟩⟩
 
 end FiniteProjective
+end
+end Stacks

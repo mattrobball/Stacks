@@ -36,7 +36,8 @@ ring-level core of [Stacks, Tag 0C0V]). So `𝒪_{X', x'}` has finite Tor dimens
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open StacksDraft.TorAmplitude
 
 attribute [local instance] HasDerivedCategory.standard
@@ -44,6 +45,7 @@ attribute [local instance] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The restriction of scalars of a ring, viewed as a module over itself, along a ring map
 `φ : R ⟶ A` is `A` with the module structure of the algebra `φ.toAlgebra`. -/
@@ -81,7 +83,7 @@ pseudo-coherent.** In a cartesian square `X' = X ×_S S'` with `f : X ⟶ S` per
 Tor independent, the base change `f' : X' ⟶ S'` is perfect provided it is pseudo-coherent (for
 instance when `S'` is locally Noetherian, `f'` being locally of finite type). -/
 @[sga "6 X 7.10" "more general"]
-theorem perfect_of_isPullback_of_torIndependent {X' X S' S : Scheme.{u}} {g' : X' ⟶ X}
+theorem perfect_of_isPullback_of_torIndependent {X' X S' S : AlgebraicGeometry.Scheme.{u}} {g' : X' ⟶ X}
     {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S} (sq : IsPullback g' f' f g) [Perfect f]
     [PseudoCoherent f'] (htor : TorIndependent f g) : Perfect f' := by
   refine perfect_of_forall_hasFiniteTorDimensionCanonical_stalk f' fun x' => ?_
@@ -89,7 +91,7 @@ theorem perfect_of_isPullback_of_torIndependent {X' X S' S : Scheme.{u}} {g' : X
     (Perfect.hasFiniteTorDimensionCanonical_stalk f (g'.base x'))
   let A := X.presheaf.stalk (g'.base x')
   let K := (CochainComplex.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A A)
-  have hK : K.KFlat := CochainComplex.DerivedTensor.kFlat_single_of_flat (ModuleCat.of A A)
+  have hK : (CochainComplex.KFlat K) := CochainComplex.DerivedTensor.kFlat_single_of_flat (ModuleCat.of A A)
   have hup := BaseChangeTorAmplitude.hasTorAmplitudeCanonical_stalk_of_cartesian g' f' f g sq
     htor x' K hK a b (BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso
       (restrictScalarsSingleSelfIso (f.stalkMap (g'.base x'))).symm a b hab)
@@ -104,3 +106,4 @@ theorem perfect_of_isPullback_of_torIndependent {X' X S' S : Scheme.{u}} {g' : X
     ((DerivedCategory.singleFunctorIsoCompQ _ 0).app _).symm
 
 end AlgebraicGeometry
+end Stacks

@@ -46,15 +46,17 @@ is quasi-compact and quasi-separated is a directed colimit `X = colim X_λ` of a
 * [Stacks Project, Tag 0BGR](https://stacks.math.columbia.edu/tag/0BGR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A thickening of schemes of the site is a thickening of algebraic spaces -/
 
@@ -72,7 +74,7 @@ theorem isThickeningHom_yonedaSpace_map {U V : BigFppfOver B S hS} (i : U ⟶ V)
   have hsub : Space.IsClosedSubspace B S hS (Subfunctor.range (yoneda.map i)) :=
     Space.isClosedSubspace_range_yoneda_map B S hS i hi.1
   have hPmono : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) ≤
       MorphismProperty.monomorphisms (BigFppfOver B S hS) := by
     intro A A' g hg
@@ -88,16 +90,16 @@ theorem isThickeningHom_yonedaSpace_map {U V : BigFppfOver B S hS} (i : U ⟶ V)
       (Subfunctor.range (yoneda.map i)).ι :=
     (Iso.inv_comp_eq _).2 (Subfunctor.toRange_ι (yoneda.map i)).symm
   have hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map i) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
       (@AlgebraicGeometry.Surjective.{u}) i).2 ⟨hi.2⟩
   have hrange : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (Subfunctor.range (yoneda.map i)).ι := by
     have h := MorphismProperty.RespectsIso.precomp
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)))
       (asIso (Subfunctor.toRange (yoneda.map i))).inv (yoneda.map i) hsurj
     rwa [heq] at h
@@ -146,12 +148,12 @@ theorem isThickeningHom_of_isRepresentableThickeningULift
   have _ := MorphismProperty.relative_isStableUnderBaseChange
     (F := uliftYoneda.{u + 1} (C := BigFppfOver B S hS))
     (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   have _ := MorphismProperty.relative_isStableUnderBaseChange
     (F := uliftYoneda.{u + 1} (C := BigFppfOver B S hS))
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   have hf : (liftSheafFunctor B S hS).map f = ei.hom ≫ τ ≫ ej.inv := by
     rw [← Category.assoc, ← hcomm, Category.assoc, Iso.hom_inv_id, Category.comp_id]
@@ -171,7 +173,7 @@ theorem isThickeningHom_of_isRepresentableThickeningULift
     exact MorphismProperty.RespectsIso.precomp _ ei.hom.hom _
       (MorphismProperty.RespectsIso.postcomp _ ej.inv.hom τ.hom hth)
   have hclf : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1})
       (Functor.whiskerRight f.hom uliftFunctor.{u + 1}) := by
     exact MorphismProperty.relative_monotone (fun _ _ k hk ↦ hk.1) _ hthf
@@ -269,3 +271,4 @@ theorem exists_colimit_presentation_of_quasiCompact_quasiSeparated
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

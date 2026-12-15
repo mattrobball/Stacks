@@ -33,15 +33,17 @@ the induced morphism of completions `f_{/T} : X'_{/|f|⁻¹ T} ⟶ X_{/T}`.
 * [Stacks Project, Tag 04WP](https://stacks.math.columbia.edu/tag/04WP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -73,7 +75,7 @@ private theorem isSeparatedULift_whiskerRight_of_isSeparated
   let C := BigFppfOver B S hS
   let H := (Functor.whiskeringRight Cᵒᵖ (Type u) (Type (u + 1))).obj uliftFunctor.{u + 1}
   let R := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   have hdiag : pullback.diagonal (H.map q) =
       H.map (pullback.diagonal q) ≫ (PreservesPullback.iso H q q).hom := by
@@ -93,7 +95,7 @@ private theorem isSeparatedULift_precomp
     Space.IsSeparatedULift.{u + 1} B S hS (e ≫ f) :=
   MorphismProperty.RespectsIso.precomp
     ((MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1})).diagonal e f hf
 
 /-- A base change of a proper morphism `f` along a morphism from a representable presheaf lifts
@@ -104,8 +106,8 @@ private theorem exists_isProper_pullback_fst_and_iso_whiskerRight
     (f : X' ⟶ X) (hf : Space.IsProper B S hS f) (U : BigFppfOver B S hS)
     (ξ : yoneda.obj U ⋙ uliftFunctor.{u + 1} ⟶ X ⋙ uliftFunctor.{u + 1}) :
     ∃ (ξ₀ : yoneda.obj U ⟶ X) (_ : Space.IsProper B S hS (pullback.fst ξ₀ f))
-      (e : pullback ξ (Functor.whiskerRight f uliftFunctor.{u + 1}) ≅
-        pullback ξ₀ f ⋙ uliftFunctor.{u + 1}),
+      (e : Limits.pullback ξ (Functor.whiskerRight f uliftFunctor.{u + 1}) ≅
+        Limits.pullback ξ₀ f ⋙ uliftFunctor.{u + 1}),
       e.hom ≫ Functor.whiskerRight (pullback.fst ξ₀ f) uliftFunctor.{u + 1} =
         pullback.fst ξ (Functor.whiskerRight f uliftFunctor.{u + 1}) := by
   let H := (Functor.whiskeringRight (BigFppfOver B S hS)ᵒᵖ (Type u) (Type (u + 1))).obj
@@ -290,3 +292,4 @@ theorem isProper_completionSheafMap
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -128,14 +128,14 @@ the same proposition. -/
 theorem moduleFinite_cohomology_of_moduleFinite_cohomology_ringBase
     (h : ∀ (A : Type u) [CommRing A], IsNoetherianRing A → ∀ (X₀ : Scheme.{u})
       (g : X₀ ⟶ Spec (.of A)), IsProper g →
-      ∀ G : X₀.Modules, _root_.SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
+      ∀ G : X₀.Modules, Root.SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
         ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ g.appTop).hom).obj
-          (((moduleGlobalSections X₀).rightDerived n).obj G)))
+          (((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived n).obj G)))
     (X₀ S₀ : Scheme.{u}) (g : X₀ ⟶ S₀) (hg : IsProper g) (hS : IsAffine S₀)
     (hSN : IsLocallyNoetherian S₀) (G : X₀.Modules)
-    (hG : _root_.SheafOfModules.IsCoherent G) (n : ℕ) :
+    (hG : Root.SheafOfModules.IsCoherent G) (n : ℕ) :
     Module.Finite Γ(S₀, ⊤) ((ModuleCat.restrictScalars g.appTop.hom).obj
-      (((moduleGlobalSections X₀).rightDerived n).obj G)) := by
+      (((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived n).obj G)) := by
   have := hg
   have := hS
   have := hSN
@@ -154,15 +154,15 @@ base.** The converse of `moduleFinite_cohomology_of_moduleFinite_cohomology_ring
 structure along the surjection `(Scheme.ΓSpecIso (.of A)).inv`. -/
 theorem moduleFinite_cohomology_ringBase_of_moduleFinite_cohomology
     (h : ∀ (X₀ S₀ : Scheme.{u}) (g : X₀ ⟶ S₀), IsProper g → IsAffine S₀ →
-      IsLocallyNoetherian S₀ → ∀ G : X₀.Modules, _root_.SheafOfModules.IsCoherent G → ∀ n : ℕ,
+      IsLocallyNoetherian S₀ → ∀ G : X₀.Modules, Root.SheafOfModules.IsCoherent G → ∀ n : ℕ,
         Module.Finite Γ(S₀, ⊤) ((ModuleCat.restrictScalars g.appTop.hom).obj
-          (((moduleGlobalSections X₀).rightDerived n).obj G)))
+          (((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived n).obj G)))
     (A : Type u) [CommRing A] (hN : IsNoetherianRing A) (X₀ : Scheme.{u})
     (g : X₀ ⟶ Spec (.of A)) (hg : IsProper g) (G : X₀.Modules)
-    (hG : _root_.SheafOfModules.IsCoherent G) (n : ℕ) :
+    (hG : Root.SheafOfModules.IsCoherent G) (n : ℕ) :
     Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ g.appTop).hom).obj
-        (((moduleGlobalSections X₀).rightDerived n).obj G)) := by
+        (((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived n).obj G)) := by
   have := hg
   have hΓ := h X₀ (Spec (.of A)) g hg inferInstance (isLocallyNoetherian_Spec.2 hN) G hG n
   have hsurj : Function.Surjective (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom :=
@@ -170,7 +170,7 @@ theorem moduleFinite_cohomology_ringBase_of_moduleFinite_cohomology
   exact moduleFinite_compHom_of_surjective
     (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom hsurj
     ((ModuleCat.restrictScalars g.appTop.hom).obj
-      (((moduleGlobalSections X₀).rightDerived n).obj G))
+      (((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived n).obj G))
 
 /-- **The ring-base and abstract-affine-base shapes of [Stacks, Tag 02O6] are equivalent**, each
 quantified over all of its own data.
@@ -181,13 +181,13 @@ turn [Stacks, Tag 02O6] into [Stacks, Tag 0EX4] ask for the right-hand one. -/
 theorem moduleFinite_cohomology_ringBase_iff_moduleFinite_cohomology :
     (∀ (A : Type u) [CommRing A], IsNoetherianRing A → ∀ (X₀ : Scheme.{u})
         (g : X₀ ⟶ Spec (.of A)), IsProper g →
-        ∀ G : X₀.Modules, _root_.SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
+        ∀ G : X₀.Modules, Root.SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
           ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ g.appTop).hom).obj
-            (((moduleGlobalSections X₀).rightDerived n).obj G))) ↔
+            (((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived n).obj G))) ↔
       (∀ (X₀ S₀ : Scheme.{u}) (g : X₀ ⟶ S₀), IsProper g → IsAffine S₀ →
-        IsLocallyNoetherian S₀ → ∀ G : X₀.Modules, _root_.SheafOfModules.IsCoherent G → ∀ n : ℕ,
+        IsLocallyNoetherian S₀ → ∀ G : X₀.Modules, Root.SheafOfModules.IsCoherent G → ∀ n : ℕ,
           Module.Finite Γ(S₀, ⊤) ((ModuleCat.restrictScalars g.appTop.hom).obj
-            (((moduleGlobalSections X₀).rightDerived n).obj G))) :=
+            (((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived n).obj G))) :=
   ⟨moduleFinite_cohomology_of_moduleFinite_cohomology_ringBase,
     moduleFinite_cohomology_ringBase_of_moduleFinite_cohomology⟩
 
@@ -207,9 +207,9 @@ theorem isFiniteType_rightDerived_of_forall_moduleFinite_cohomology_ringBase {X 
     [F.IsFiniteType] (d : ℕ)
     (h : ∀ (A : Type u) [CommRing A], IsNoetherianRing A → ∀ (X₀ : Scheme.{u})
       (g : X₀ ⟶ Spec (.of A)), IsProper g →
-      ∀ G : X₀.Modules, _root_.SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
+      ∀ G : X₀.Modules, Root.SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
         ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ g.appTop).hom).obj
-          (((moduleGlobalSections X₀).rightDerived n).obj G))) :
+          (((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived n).obj G))) :
     (((Scheme.Modules.pushforward f).rightDerived d).obj F).IsFiniteType :=
   isFiniteType_rightDerived_of_moduleFinite_cohomology f F d
     (moduleFinite_cohomology_of_moduleFinite_cohomology_ringBase h)
@@ -228,9 +228,9 @@ theorem isFiniteType_rightDerived_of_forall_topologicalKrullDim_fiber_le_of_ring
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (h : ∀ (A : Type u) [CommRing A], IsNoetherianRing A → ∀ (X₀ : Scheme.{u})
       (g : X₀ ⟶ Spec (.of A)), IsProper g →
-      ∀ G : X₀.Modules, _root_.SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
+      ∀ G : X₀.Modules, Root.SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
         ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ g.appTop).hom).obj
-          (((moduleGlobalSections X₀).rightDerived n).obj G))) :
+          (((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived n).obj G))) :
     (((Scheme.Modules.pushforward f).rightDerived d).obj F).IsFiniteType :=
   isFiniteType_rightDerived_of_forall_moduleFinite_cohomology_ringBase f F d h
 
@@ -247,9 +247,9 @@ theorem forall_isFiniteType_rightDerived_iff_forall_moduleFinite_cohomology_ring
           ∀ d : ℕ, (((Scheme.Modules.pushforward f).rightDerived d).obj F).IsFiniteType) ↔
       (∀ (A : Type u) [CommRing A], IsNoetherianRing A → ∀ (X₀ : Scheme.{u})
         (g : X₀ ⟶ Spec (.of A)), IsProper g →
-        ∀ G : X₀.Modules, _root_.SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
+        ∀ G : X₀.Modules, Root.SheafOfModules.IsCoherent G → ∀ n : ℕ, Module.Finite A
           ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ g.appTop).hom).obj
-            (((moduleGlobalSections X₀).rightDerived n).obj G))) :=
+            (((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived n).obj G))) :=
   forall_isFiniteType_rightDerived_iff_forall_moduleFinite_cohomology.trans
     moduleFinite_cohomology_ringBase_iff_moduleFinite_cohomology.symm
 
@@ -268,11 +268,11 @@ theorem isFiniteType_rightDerived_of_forall_exists_epi_ringBase {X Y : Scheme.{u
     [F.IsFiniteType] (d : ℕ)
     (hgen : ∀ (A : Type u) [CommRing A], IsNoetherianRing A → ∀ (X₀ : Scheme.{u})
       (g : X₀ ⟶ Spec (.of A)), IsProper g →
-      ∀ G : X₀.Modules, _root_.SheafOfModules.IsCoherent G →
-        ∃ E : X₀.Modules, _root_.SheafOfModules.IsCoherent E ∧
+      ∀ G : X₀.Modules, Root.SheafOfModules.IsCoherent G →
+        ∃ E : X₀.Modules, Root.SheafOfModules.IsCoherent E ∧
           (∀ n : ℕ, Module.Finite A
             ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ g.appTop).hom).obj
-              (((moduleGlobalSections X₀).rightDerived n).obj E))) ∧ ∃ φ : E ⟶ G, Epi φ) :
+              (((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived n).obj E))) ∧ ∃ φ : E ⟶ G, Epi φ) :
     (((Scheme.Modules.pushforward f).rightDerived d).obj F).IsFiniteType :=
   isFiniteType_rightDerived_of_forall_moduleFinite_cohomology_ringBase f F d (by
     intro A inst hN X₀ g hg

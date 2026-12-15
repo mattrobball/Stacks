@@ -56,7 +56,8 @@ global sections with morphisms out of it.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v₁ v₂ v₃ u₁ u₂ u₃ w
 
@@ -246,3 +247,4 @@ public lemma sheafPullback_map_eq_of_sheafPullbackSectionsRestriction_eq (e : a 
 end Adjunct
 
 end CategoryTheory
+end Stacks

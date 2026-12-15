@@ -120,15 +120,17 @@ on affine opens.
   modules on a scheme.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The restriction to the identity chart of the small-étale module attached to a quasi-coherent
 module on the representing scheme is that module again. -/
@@ -141,12 +143,12 @@ def restrictToChartSchemeRepresentedAssociatedModuleIso (U : BigFppfOver B S hS)
           (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)).obj N)
         (idEtaleChart B S hS U) ≅ N := by
   refine restrictToChartSchemeIdEtaleChartIso B S hS U _ ≪≫ ?_
-  refine (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+  refine (AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj U) U.left.property).mapIso
       ((representedSmallEtaleModuleEquivalence B S hS U).unitIso.app
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj N)).symm ≪≫ ?_
-  exact (@asIso _ _ _ _ _ (_root_.AlgebraicGeometry.SmallEtale.unitIsoOnQuasicoherent
+  exact (@asIso _ _ _ _ _ (AlgebraicGeometry.SmallEtale.unitIsoOnQuasicoherent
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property
     ⟨N, hN⟩)).symm
 
@@ -169,7 +171,7 @@ def restrictToChartSchemeSheafOfDifferentialsIso {X Y : AlgebraicSpaces B S hS} 
     (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X.obj) (b : yoneda.obj V ⟶ Y.obj) (α : U ⟶ V)
     (ha : IsEtaleChart B S hS X.obj (CostructuredArrow.mk a))
     (hb : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hsq : yoneda.map α ≫ b = a ≫ f.hom) :
     restrictToChartScheme B S hS X.obj X.property (sheafOfDifferentials B S hS f)
@@ -225,3 +227,4 @@ theorem isLocallyProjective_sheafOfDifferentials {X Y : AlgebraicSpaces B S hS} 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

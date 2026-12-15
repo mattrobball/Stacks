@@ -18,19 +18,21 @@ basis.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.TateMap
+open scoped _root_.AlgebraicGeometry
 
 /-- **Morphisms out of a pullback are determined by their values on pulled-back sections.** Let
 `b : Y' ⟶ Y`, and let `P V V'` single out pairs of opens with `V' ≤ b⁻¹ V`. If the opens `V` for
 which the `V'` with `P V V'` cover `b⁻¹ V` form a basis of `Y`, then two morphisms
 `b^*M ⟶ N` agreeing on the pullbacks of the sections over `V` restricted to every such `V'` are
 equal. -/
-theorem hom_ext_of_pullbackSection {Y Y' : Scheme.{u}} (b : Y' ⟶ Y) {M : Y.Modules}
-    {N : Y'.Modules} (φ ψ : (Scheme.Modules.pullback b).obj M ⟶ N)
+theorem hom_ext_of_pullbackSection {Y Y' : AlgebraicGeometry.Scheme.{u}} (b : Y' ⟶ Y) {M : Y.Modules}
+    {N : Y'.Modules} (φ ψ : (AlgebraicGeometry.Scheme.Modules.pullback b).obj M ⟶ N)
     (P : Y.Opens → Y'.Opens → Prop) (hP : ∀ V V', P V V' → V' ≤ b ⁻¹ᵁ V)
     (hbasis : ∀ W : Y.Opens, ∀ y ∈ W, ∃ V : Y.Opens, y ∈ V ∧ V ≤ W ∧
       ∀ y' ∈ b ⁻¹ᵁ V, ∃ V', P V V' ∧ y' ∈ V')
@@ -38,7 +40,7 @@ theorem hom_ext_of_pullbackSection {Y Y' : Scheme.{u}} (b : Y' ⟶ Y) {M : Y.Mod
       φ.app V' (Scheme.Modules.pullbackSection b M V V' (hP V V' hVV') s) =
         ψ.app V' (Scheme.Modules.pullbackSection b M V V' (hP V V' hVV') s)) :
     φ = ψ := by
-  let adj := Scheme.Modules.pullbackPushforwardAdjunction b
+  let adj := AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction b
   apply (adj.homEquiv M N).injective
   let κ := {V : Y.Opens // ∀ y' ∈ b ⁻¹ᵁ V, ∃ V', P V V' ∧ y' ∈ V'}
   refine hom_ext_of_basis (fun k : κ ↦ k.val) (fun W y hy ↦ ?_) _ _ fun k s ↦ ?_
@@ -52,11 +54,11 @@ theorem hom_ext_of_pullbackSection {Y Y' : Scheme.{u}} (b : Y' ⟶ Y) {M : Y.Mod
       (fun i ↦ homOfLE (hP V i.val i.property)) (fun y' hy' ↦ ?_) _ _ fun i ↦ ?_
     · obtain ⟨V', hVV', hy'V'⟩ := hV y' hy'
       exact TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨V', hVV'⟩, hy'V'⟩
-    · let u : Γ((Scheme.Modules.pullback b).obj M, b ⁻¹ᵁ V) :=
+    · let u : Γ((AlgebraicGeometry.Scheme.Modules.pullback b).obj M, b ⁻¹ᵁ V) :=
         ((adj.unit.app M).val.app (op V)) s
-      have nat : ∀ χ : (Scheme.Modules.pullback b).obj M ⟶ N,
+      have nat : ∀ χ : (AlgebraicGeometry.Scheme.Modules.pullback b).obj M ⟶ N,
           F.obj.map (homOfLE (hP V i.val i.property)).op (χ.app (b ⁻¹ᵁ V) u) =
-            χ.app i.val (((Scheme.Modules.pullback b).obj M).presheaf.map
+            χ.app i.val (((AlgebraicGeometry.Scheme.Modules.pullback b).obj M).presheaf.map
               (homOfLE (hP V i.val i.property)).op u) := fun χ ↦
         (congr($(χ.mapPresheaf.naturality (homOfLE (hP V i.val i.property)).op) u)).symm
       change F.obj.map (homOfLE (hP V i.val i.property)).op (φ.app (b ⁻¹ᵁ V) u) =
@@ -64,3 +66,4 @@ theorem hom_ext_of_pullbackSection {Y Y' : Scheme.{u}} (b : Y' ⟶ Y) {M : Y.Mod
       exact (nat φ).trans ((heq V i.val i.property s).trans (nat ψ).symm)
 
 end AlgebraicGeometry.TateMap
+end Stacks

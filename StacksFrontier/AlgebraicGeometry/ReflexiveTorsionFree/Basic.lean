@@ -71,7 +71,7 @@ public theorem injective_app_of_mono {M N : X.Modules} (φ : M ⟶ N) [Mono φ] 
 
 /-- **Stacks, Tag 0AY2 (2), forward implication.**  On an integral scheme, a module whose
 canonical map to its double dual is a monomorphism is torsion free. -/
-public theorem isTorsionFree_of_mono_toDoubleDual [IsIntegral X] (F : X.Modules)
+public theorem isTorsionFree_of_mono_toDoubleDual [AlgebraicGeometry.IsIntegral X] (F : X.Modules)
     [Mono (toDoubleDual F)] : IsTorsionFree F :=
   isTorsionFree_of_injective_toDual (toDoubleDual F) (injective_app_of_mono (toDoubleDual F))
 
@@ -79,8 +79,8 @@ public theorem isTorsionFree_of_mono_toDoubleDual [IsIntegral X] (F : X.Modules)
 states it: on an integral locally Noetherian scheme, a coherent module whose canonical map to
 its double dual is a monomorphism is torsion free.  Neither local Noetherianity nor coherence
 is used. -/
-public theorem isTorsionFree_of_mono_toDoubleDual_of_isLocallyNoetherian [IsIntegral X]
-    [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent] [Mono (toDoubleDual F)] :
+public theorem isTorsionFree_of_mono_toDoubleDual_of_isLocallyNoetherian [AlgebraicGeometry.IsIntegral X]
+    [IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] [Mono (toDoubleDual F)] :
     IsTorsionFree F :=
   isTorsionFree_of_mono_toDoubleDual F
 

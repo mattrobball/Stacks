@@ -80,10 +80,11 @@ global sections of the sheaf.
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -122,7 +123,7 @@ instance restrictedCrysDifferentialsSheaf_isQuasicoherent (A : Thickening S) :
 every open of `T` has a cover on whose members the module is a cokernel of a map between free
 modules. -/
 theorem restrictedCrysDifferentialsSheaf_isQuasicoherentOnSite (A : Thickening S) :
-    (restrictedCrysDifferentialsSheaf S A).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (restrictedCrysDifferentialsSheaf S A)) :=
   SheafOfModules.isQuasicoherentOnSite_of_isQuasicoherent (restrictedCrysDifferentialsSheaf S A)
 
 /-- The module `(Ω_{X/S})_T` with its scalars read in the restriction of `𝒪_{X/S}`: the module
@@ -139,10 +140,11 @@ restriction `(Ω_{X/S})_T`, taken as the sheaf associated with the restriction o
 `Ω_{X/S}`, is a quasi-coherent module over the restriction of `𝒪_{X/S}` to the opens of `T`. -/
 @[stacks 07KM "clause (1): Ω_{X/S} is locally quasi-coherent"]
 theorem crysDifferentials_isLocallyQuasiCoherent (A : Thickening S) :
-    (crysDifferentialsRestrictionSheaf S A).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (crysDifferentialsRestrictionSheaf S A)) :=
   Thickening.isQuasicoherentOnSite_ofAmbient A _
     (restrictedCrysDifferentialsSheaf_isQuasicoherentOnSite S A)
 
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

@@ -34,7 +34,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-- Let `U = Spec A` be affine and `𝓕`, `𝓖` adequate `𝒪`-modules. For every `i ≥ 0` the natural map
 `Ext^i_{Adeq(𝒪)}(𝓕, 𝓖) ⟶ Ext^i_{Mod(𝒪)}(𝓕, 𝓖)`, induced by the exact inclusion of the adequate

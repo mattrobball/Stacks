@@ -46,7 +46,7 @@ standard derived categories of the open subspaces explicitly, as
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open StrictlyPerfect AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
+open _root_.Stacks.StrictlyPerfect _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
 
 namespace Stacks.Cohomology.TorAmplitude
 

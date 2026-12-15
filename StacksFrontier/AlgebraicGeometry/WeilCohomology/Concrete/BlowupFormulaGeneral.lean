@@ -137,11 +137,11 @@ up, capped at the test scheme `i : Z ⟶ X` with `β ∈ A_e(Z)`, is `c_s(𝓕^�
 theorem cap_lciGysinClass_blowUpToBase_flatPullback (hi : IsRegularImmersion i)
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [IsLocallyNoetherian X] [IsLocallyNoetherian Z]
     [IsLocallyNoetherian (Stacks.Blowup.blowUp i.ker)]
-    [IsLocallyNoetherian (pullback (Stacks.Blowup.blowUpToBase i.ker) i)]
+    [IsLocallyNoetherian (Limits.pullback (Stacks.Blowup.blowUpToBase i.ker) i)]
     (hG : GysinMapExists (Stacks.Blowup.blowUpToBase i.ker)) (s : ℕ)
     (hF : haveI := isFiniteLocallyFree_blowupExcessConormal i hi hG
           haveI := isFiniteLocallyFree_dualSheaf (blowupExcessConormal i) this
-          ∀ a, Scheme.Modules.rankOnConnectedComponent (dualSheaf (blowupExcessConormal i)) a = s)
+          ∀ a, AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent (dualSheaf (blowupExcessConormal i)) a = s)
     (hπ : haveI := Stacks.Blowup.smooth_pullbackSnd_blowUpToBase i hi
       AlgebraicGeometry.RelativeDimension
         (pullback.snd (Stacks.Blowup.blowUpToBase i.ker) i) s)
@@ -173,11 +173,11 @@ pushforward (Stacks 0B76 (1)) and the blow up formula computes the cap at the te
 theorem capTarget_lciGysinClass_blowUpToBase_pushforward_flatPullback (hi : IsRegularImmersion i)
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [IsLocallyNoetherian X] [IsLocallyNoetherian Z]
     [IsLocallyNoetherian (Stacks.Blowup.blowUp i.ker)]
-    [IsLocallyNoetherian (pullback (Stacks.Blowup.blowUpToBase i.ker) i)]
+    [IsLocallyNoetherian (Limits.pullback (Stacks.Blowup.blowUpToBase i.ker) i)]
     (hG : GysinMapExists (Stacks.Blowup.blowUpToBase i.ker)) (s : ℕ)
     (hF : haveI := isFiniteLocallyFree_blowupExcessConormal i hi hG
           haveI := isFiniteLocallyFree_dualSheaf (blowupExcessConormal i) this
-          ∀ a, Scheme.Modules.rankOnConnectedComponent (dualSheaf (blowupExcessConormal i)) a = s)
+          ∀ a, AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent (dualSheaf (blowupExcessConormal i)) a = s)
     (hπ : haveI := Stacks.Blowup.smooth_pullbackSnd_blowUpToBase i hi
       AlgebraicGeometry.RelativeDimension
         (pullback.snd (Stacks.Blowup.blowUpToBase i.ker) i) s)
@@ -277,10 +277,10 @@ theorem capTarget_smoothGysinClass_blowupHom_of_codimension (hr0 : 0 < r) (e : �
       (excessConormal i) (r - 1) := isFiniteLocallyFreeOfRank_excessConormal_of_codimension i hr hr0
   have := Stacks.AlgebraicGeometry.ReflexiveModules.isFiniteLocallyFreeOfRank_dualSheaf
     (excessConormal i) (r - 1) hFr
-  have hF : ∀ a, Scheme.Modules.rankOnConnectedComponent
+  have hF : ∀ a, AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent
       (dualSheaf (excessConormal i)) a = r - 1 :=
-    fun a ↦ Scheme.Modules.rankOnConnectedComponent_eq_of_isFiniteLocallyFreeOfRank _ _ a
-  have hπ : RelativeDimension
+    fun a ↦ AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent_eq_of_isFiniteLocallyFreeOfRank _ _ a
+  have hπ : AlgebraicGeometry.RelativeDimension
       (pullback.snd (Stacks.Blowup.blowUpToBase i.hom.left.ker) i.hom.left) (r - 1) :=
     relativeDimension_exceptionalProj_of_codimension i hr hr0
   have hβ : chowGroupCongr (fieldChowSituation k) (Over.w i.hom).symm e β ≍ β :=

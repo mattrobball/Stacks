@@ -194,9 +194,10 @@ is the latter file, which has them both, that carries `@[stacks 03FM]`.
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -204,7 +205,7 @@ namespace AlgebraicGeometry.Space
 
 variable {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
   (C : BigFppfSite.{u}) (hS : C.Contains S) (hU : C.Contains G.objects.left)
-  (hR : C.Contains G.arrows.left) (hP : C.Contains (pullback G.source G.target).left)
+  (hR : C.Contains G.arrows.left) (hP : C.Contains (Limits.pullback G.source G.target).left)
 
 /-- The source morphism of the realization of a groupoid scheme is separated as a morphism of
 algebraic spaces as soon as the source of the groupoid scheme is separated as a morphism of
@@ -310,7 +311,7 @@ def finiteOpenSubspaceOfRange'
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (U W : BigFppfOver B S hS)
     (a : schemeSpace U ⟶ Y)
-    (j : yoneda.obj W ⟶ pullback a.hom f.hom) (hmono : Mono j)
+    (j : yoneda.obj W ⟶ Limits.pullback a.hom f.hom) (hmono : Mono j)
     (hj : IsOpenImmersion B S hS j)
     (hfin : (MorphismProperty.inverseImage
       (@AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
@@ -404,7 +405,7 @@ abbrev sourceSiteMap :
 /-- The fibre `Spec κ(u) ×_{u, U, s} R` of the source over the residue field point, formed in
 the site over `S`. -/
 abbrev fibreSiteObject : BigFppfOver C S hS :=
-  pullback (residueSiteMap G C hS hU u hK) (sourceSiteMap G C hS hU hR)
+  Limits.pullback (residueSiteMap G C hS hU u hK) (sourceSiteMap G C hS hU hR)
 
 /-- The underlying scheme of the fibre formed in the site is the scheme-theoretic fibre
 `F_u = R ×_{s, U} Spec κ(u)` of the source over `u`: the comparison functor to schemes preserves
@@ -446,7 +447,7 @@ abbrev targetSiteMap :
 
 /-! ### The unit section of the fibre -/
 
-variable (hP : C.Contains (pullback G.source G.target).left)
+variable (hP : C.Contains (Limits.pullback G.source G.target).left)
   (F : FinitePartUniversalOpen (G.realization C hS hU hR hP))
 
 /-- The unit arrow `e(u) : Spec κ(u) ⟶ R` of the finite part at the residue field point: the
@@ -617,7 +618,7 @@ abbrev fibreOpenSiteMap : fibreOpenSite G C hS hU hR u hK W ⟶ fibreSiteObject 
 /-- Yoneda carries the fibre formed in the site to the fibre product of the presheaves. -/
 abbrev fibreYonedaIso :
     yoneda.obj (fibreSiteObject G C hS hU hR u hK) ≅
-      pullback (yoneda.map (residueSiteMap G C hS hU u hK))
+      Limits.pullback (yoneda.map (residueSiteMap G C hS hU u hK))
         (yoneda.map (sourceSiteMap G C hS hU hR)) :=
   ((IsPullback.of_hasPullback (residueSiteMap G C hS hU u hK)
     (sourceSiteMap G C hS hU hR)).map yoneda).isoPullback
@@ -626,7 +627,7 @@ abbrev fibreYonedaIso :
 `Spec κ(u) ×_{u, U, s} R`. -/
 abbrev fibreOpenPresheafMap :
     yoneda.obj (fibreOpenSite G C hS hU hR u hK W) ⟶
-      pullback (yoneda.map (residueSiteMap G C hS hU u hK))
+      Limits.pullback (yoneda.map (residueSiteMap G C hS hU u hK))
         (yoneda.map (sourceSiteMap G C hS hU hR)) :=
   yoneda.map (fibreOpenSiteMap G C hS hU hR u hK W) ≫ (fibreYonedaIso G C hS hU hR u hK).hom
 
@@ -957,7 +958,7 @@ theorem exists_etale_point_of_strongSplittingSituation
     (C : BigFppfSite.{u}) (hS : C.Contains D.S)
     (hU : C.Contains D.groupoid.objects.left)
     (hR : C.Contains D.groupoid.arrows.left)
-    (hP : C.Contains (pullback D.groupoid.source D.groupoid.target).left)
+    (hP : C.Contains (Limits.pullback D.groupoid.source D.groupoid.target).left)
     (hK : C.Contains (Spec (D.groupoid.objects.left.residueField D.u))) :
     ∃ (U' : AlgebraicSpaces C D.S hS)
       (g : U' ⟶ (D.groupoid.realization C hS hU hR hP).objects),
@@ -980,3 +981,4 @@ theorem exists_etale_point_of_strongSplittingSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

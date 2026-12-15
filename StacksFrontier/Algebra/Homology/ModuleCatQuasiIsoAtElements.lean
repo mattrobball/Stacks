@@ -20,6 +20,7 @@ degree `n` as soon as, on elements, every cycle of `L` is cohomologous to the im
 * `HomologicalComplex.exists_of_mono_homologyMap`: the converse on elements for a monomorphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -27,6 +28,7 @@ open CategoryTheory
 universe v u
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {R : Type u} [Ring R] {ι : Type*} {c : ComplexShape ι}
   {K L : HomologicalComplex (ModuleCat.{max u v} R) c}
@@ -120,3 +122,4 @@ theorem exists_of_mono_homologyMap (φ : K ⟶ L) (i n k : ι) (hi : c.prev n = 
 end HomologicalComplex
 
 end
+end Stacks

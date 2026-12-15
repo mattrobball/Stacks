@@ -104,13 +104,13 @@ theorem full_qcohToDescentData_of_isAffine (hstd : StandardAffineFullness.{u})
     (hf : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage.{u} T) :
     (qcohPseudofunctor.toDescentData f).Full := by
   obtain ⟨K, hK, A, g, hmem, hle⟩ :=
-    exists_affineCover_flat_sieve_le_of_mem_fpqcPrecoverage f hf
+    AlgebraicGeometry.exists_affineCover_flat_sieve_le_of_mem_fpqcPrecoverage f hf
   have H : ∀ k, ∃ (i : I) (b : Spec (A k) ⟶ X i), b ≫ f i = g k := fun k ↦ by
     obtain ⟨_, b, _, ⟨i⟩, fac⟩ := hle _ (Sieve.ofArrows_mk _ g k)
     exact ⟨i, b, fac⟩
   choose α p' hp using H
   have := hstd T ‹_› K hK A g hmem
-  refine Pseudofunctor.DescentData.full_toDescentData_of_refinement
+  refine CategoryTheory.Pseudofunctor.DescentData.full_toDescentData_of_refinement
     (f := f) (f' := g) (α := α) (p' := p')
     (fun k ↦ by rw [Category.comp_id]; exact hp k) ?_
   intro i M N θ θ' h
@@ -155,7 +155,7 @@ Stacks 023D on quasi-coherent modules is fully faithful. -/
 theorem nonempty_fullyFaithful_canonicalDescentFunctor_fpqc (hstd : StandardAffineFullness.{u})
     {S : Scheme.{u}} {I : Type v} {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S)
     (hfpqc : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage.{u} S) :
-    Nonempty (canonicalDescentFunctor f).FullyFaithful := by
+    Nonempty (AlgebraicGeometry.canonicalDescentFunctor f).FullyFaithful := by
   have := isPrestack_qcohPseudofunctor_fpqc_of_standard hstd
   exact nonempty_fullyFaithful_canonicalDescentFunctor_of_isPrestack hfpqc
 

@@ -77,13 +77,15 @@ the file of the local identification.
 * [Stacks Project, Tag 0FRN](https://stacks.math.columbia.edu/tag/0FRN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a w z s v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-! ### The differential of a degree-zero local homomorphism -/
 
@@ -97,8 +99,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 differential graded modules, a degree-one local homomorphism. -/
 def LocalHom.diff {U : C} (f : LocalHom K L 0 U) : LocalHom K L 1 U where
   app i j hij V :=
-    (homSections (L.complex.d i j) (Opposite.op V.left)).comp (f.app i i (add_zero i) V) -
-      (f.app j j (add_zero j) V).comp (homSections (K.complex.d i j) (Opposite.op V.left))
+    (Root.SheafOfModules.homSections (L.complex.d i j) (Opposite.op V.left)).comp (f.app i i (add_zero i) V) -
+      (f.app j j (add_zero j) V).comp (Root.SheafOfModules.homSections (K.complex.d i j) (Opposite.op V.left))
   map_smul i j hij V r x := by
     simp only [AddMonoidHom.sub_apply, AddMonoidHom.coe_comp, Function.comp_apply,
       f.map_smul, homSections_smul, smul_sub]
@@ -162,7 +164,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 over an object of the site. -/
 def LocalHom.ofHom (ψ : K ⟶ L) (U : C) : LocalHom K L 0 U where
   app i j hij V := (castHom L.complex.X ((add_zero i).symm.trans hij) (Opposite.op V.left)).comp
-    (homSections (ψ.toHomologicalComplex.f i) (Opposite.op V.left))
+    (Root.SheafOfModules.homSections (ψ.toHomologicalComplex.f i) (Opposite.op V.left))
   map_smul i j hij V r x := by
     simp only [AddMonoidHom.coe_comp, Function.comp_apply, homSections_smul, castHom_smul]
   naturality i j hij {V W} g x := by
@@ -458,7 +460,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 /-- A degreewise morphism of graded sheaves of modules absorbs a transport of degrees. -/
 theorem homSections_degreewise_castHom {X Y : ℤ → SheafOfModules.{s} R}
     (ψ : ∀ k : ℤ, X k ⟶ Y k) {i j : ℤ} (h : i = j) (U : Cᵒᵖ) (x : (X i).val.obj U) :
-    homSections (ψ j) U (castHom X h U x) = castHom Y h U (homSections (ψ i) U x) := by
+    Root.SheafOfModules.homSections (ψ j) U (castHom X h U x) = castHom Y h U (Root.SheafOfModules.homSections (ψ i) U x) := by
   subst h
   rfl
 
@@ -616,3 +618,4 @@ end Adjunction
 end SheafOfModules
 
 end
+end Stacks

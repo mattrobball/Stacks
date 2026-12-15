@@ -19,20 +19,22 @@ lying over another is seen to be cartesian over the interior.
 * `AlgebraicGeometry.isPullback_id_of_preimage_range_subset`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A square of open immersions over an open immersion is cartesian when the preimage of the
 image is the image.**  For open immersions `t : X ⟶ X̄`, `j : X ⟶ X̄'` and a morphism
 `g : X̄ ⟶ X̄'` with `t ≫ g = j` and `g⁻¹(j(X)) ⊆ t(X)`, the square `𝟙 ≫ j = t ≫ g` is a
 pullback. -/
-theorem isPullback_id_of_preimage_range_subset {X Xb Xb' : Scheme.{u}} (t : X ⟶ Xb)
-    [IsOpenImmersion t] (j : X ⟶ Xb') [IsOpenImmersion j] (g : Xb ⟶ Xb') (htg : t ≫ g = j)
+theorem isPullback_id_of_preimage_range_subset {X Xb Xb' : AlgebraicGeometry.Scheme.{u}} (t : X ⟶ Xb)
+    [AlgebraicGeometry.IsOpenImmersion t] (j : X ⟶ Xb') [AlgebraicGeometry.IsOpenImmersion j] (g : Xb ⟶ Xb') (htg : t ≫ g = j)
     (hsub : g.base ⁻¹' Set.range j.base ⊆ Set.range t.base) :
     IsPullback (𝟙 X) t j g := by
   refine IsPullback.of_isLimit (PullbackCone.IsLimit.mk (by simp [htg]) (fun s ↦ s.fst)
@@ -40,14 +42,15 @@ theorem isPullback_id_of_preimage_range_subset {X Xb Xb' : Scheme.{u}} (t : X �
   have hr : Set.range s.snd.base ⊆ Set.range t.base := by
     rintro _ ⟨a, rfl⟩
     refine hsub ⟨s.fst.base a, ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, s.condition]
-  have hl : IsOpenImmersion.lift t s.snd hr = s.fst := by
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, s.condition]
+  have hl : AlgebraicGeometry.IsOpenImmersion.lift t s.snd hr = s.fst := by
     rw [← cancel_mono j]
-    calc IsOpenImmersion.lift t s.snd hr ≫ j = (IsOpenImmersion.lift t s.snd hr ≫ t) ≫ g := by
+    calc AlgebraicGeometry.IsOpenImmersion.lift t s.snd hr ≫ j = (AlgebraicGeometry.IsOpenImmersion.lift t s.snd hr ≫ t) ≫ g := by
           rw [Category.assoc, htg]
-      _ = s.fst ≫ j := by rw [IsOpenImmersion.lift_fac, s.condition]
-  rw [← hl, IsOpenImmersion.lift_fac]
+      _ = s.fst ≫ j := by rw [AlgebraicGeometry.IsOpenImmersion.lift_fac, s.condition]
+  rw [← hl, AlgebraicGeometry.IsOpenImmersion.lift_fac]
 
 end AlgebraicGeometry
 
 end
+end Stacks

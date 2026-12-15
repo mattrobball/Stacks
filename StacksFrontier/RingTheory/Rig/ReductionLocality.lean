@@ -68,11 +68,12 @@ along `A → A / N(A)`, and finite type of the reduced diagonal descends through
 * [Stacks Project, Tag 0GC2](https://stacks.math.columbia.edu/tag/0GC2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
 
-open TopologicalRing (FiniteTypeOnReductionsProperty)
+open _root_.Stacks.TopologicalRing (FiniteTypeOnReductionsProperty)
 
 section
 
@@ -342,7 +343,7 @@ private theorem isReduced_quotient_map_topologicalNilradical {A A' : Type u} [Co
     (Ideal.isRadical_iff_quotient_reduced _).mp TopologicalRing.topologicalNilradical_isRadical
   have hq : (Ideal.quotientMap ((topologicalNilradical A).map g) g
       (Ideal.map_le_iff_le_comap.mp le_rfl)).Etale :=
-    RingHom.Etale.isStableUnderBaseChange.quotientMap RingHom.Etale.respectsIso g hg _
+    (RingHom.IsStableUnderBaseChange.quotientMap RingHom.Etale.isStableUnderBaseChange RingHom.Etale.respectsIso g hg _)
   let : Algebra (A ⧸ topologicalNilradical A) (A' ⧸ (topologicalNilradical A).map g) :=
     (Ideal.quotientMap ((topologicalNilradical A).map g) g
       (Ideal.map_le_iff_le_comap.mp le_rfl)).toAlgebra
@@ -463,3 +464,4 @@ end
 end Rig
 
 end
+end Stacks

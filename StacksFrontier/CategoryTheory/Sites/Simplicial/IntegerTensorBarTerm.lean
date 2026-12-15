@@ -71,16 +71,17 @@ matches neither term built from the other.
 * [Stacks Project, Tag 09WI](https://stacks.math.columbia.edu/tag/09WI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Simplicial TensorProduct
 
 universe v₀ u₀ w₀ z₀ z₁ u
 
 namespace CategoryTheory.SimplicialSiteSituation
 
-open Stacks.DerivedTensor.AbelianSheaves Stacks.SheafOfModules.Tensor PresheafOfModules
+open Stacks.DerivedTensor.AbelianSheaves Stacks.SheafOfModules.Tensor _root_.PresheafOfModules
 
 /-! ### Tensoring the associated sheaf of a presheaf of modules with a sheaf of modules -/
 
@@ -103,15 +104,15 @@ variable {C : Type u₀} [Category.{v₀} C] (J : GrothendieckTopology C)
 def tensorSheafifySecondIso (G : SheafOfModules.{z₁} (Sheaf.toRingCat J Osharp)) :
     ((Functor.uncurry.obj
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u₀, v₀, w₀, z₀, z₁} Osharp))).obj
-        ((moduleSheafification.{v₀, u₀, w₀, z₀} J a).obj F, G) ≅
-      (moduleSheafification.{v₀, u₀, w₀, max z₀ z₁} J a).obj
-        (tensorObj F ((restrictSheafFunctor.{v₀, u₀, w₀, z₁} J a).obj G)) :=
+        ((Stacks.PresheafOfModules.moduleSheafification.{v₀, u₀, w₀, z₀} J a).obj F, G) ≅
+      (Stacks.PresheafOfModules.moduleSheafification.{v₀, u₀, w₀, max z₀ z₁} J a).obj
+        (Stacks.PresheafOfModules.tensorObj F ((Stacks.PresheafOfModules.restrictSheafFunctor.{v₀, u₀, w₀, z₁} J a).obj G)) :=
   ((Functor.uncurry.obj
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u₀, v₀, w₀, z₀, z₁} Osharp))).mapIso
-      (Iso.prod (Iso.refl ((moduleSheafification.{v₀, u₀, w₀, z₀} J a).obj F))
-        (sheafifyRestrictSheafIso.{v₀, u₀, w₀, z₁} J a G).symm) ≪≫
-    (sheafificationTensorIso.{v₀, u₀, w₀, z₀, z₁} J a).app
-      (F, (restrictSheafFunctor.{v₀, u₀, w₀, z₁} J a).obj G)
+      (Iso.prod (Iso.refl ((Stacks.PresheafOfModules.moduleSheafification.{v₀, u₀, w₀, z₀} J a).obj F))
+        (Stacks.PresheafOfModules.sheafifyRestrictSheafIso.{v₀, u₀, w₀, z₁} J a G).symm) ≪≫
+    (Stacks.PresheafOfModules.sheafificationTensorIso.{v₀, u₀, w₀, z₀, z₁} J a).app
+      (F, (Stacks.PresheafOfModules.restrictSheafFunctor.{v₀, u₀, w₀, z₁} J a).obj G)
 
 /-- The mirror comparison, written out. -/
 lemma tensorSheafifySecondIso_hom (G : SheafOfModules.{z₁} (Sheaf.toRingCat J Osharp)) :
@@ -119,52 +120,52 @@ lemma tensorSheafifySecondIso_hom (G : SheafOfModules.{z₁} (Sheaf.toRingCat J 
       ((Functor.uncurry.obj
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u₀, v₀, w₀, z₀, z₁} Osharp))).map
           (CategoryTheory.Prod.mkHom
-            (𝟙 ((moduleSheafification.{v₀, u₀, w₀, z₀} J a).obj F))
-            (sheafifyRestrictSheafIso.{v₀, u₀, w₀, z₁} J a G).inv) ≫
-        tensorSheafifyDesc.{v₀, u₀, w₀, z₀, z₁} J a F
-          ((restrictSheafFunctor.{v₀, u₀, w₀, z₁} J a).obj G) :=
+            (𝟙 ((Stacks.PresheafOfModules.moduleSheafification.{v₀, u₀, w₀, z₀} J a).obj F))
+            (Stacks.PresheafOfModules.sheafifyRestrictSheafIso.{v₀, u₀, w₀, z₁} J a G).inv) ≫
+        Stacks.PresheafOfModules.tensorSheafifyDesc.{v₀, u₀, w₀, z₀, z₁} J a F
+          ((Stacks.PresheafOfModules.restrictSheafFunctor.{v₀, u₀, w₀, z₁} J a).obj G) :=
   rfl
 
 /-- The inverse of the mirror comparison, written out. -/
 lemma tensorSheafifySecondIso_inv (G : SheafOfModules.{z₁} (Sheaf.toRingCat J Osharp)) :
     (tensorSheafifySecondIso.{v₀, u₀, w₀, z₀, z₁} J a F G).inv =
-      tensorSheafifyComparison.{v₀, u₀, w₀, z₀, z₁} J a F
-            ((restrictSheafFunctor.{v₀, u₀, w₀, z₁} J a).obj G) ≫
+      Stacks.PresheafOfModules.tensorSheafifyComparison.{v₀, u₀, w₀, z₀, z₁} J a F
+            ((Stacks.PresheafOfModules.restrictSheafFunctor.{v₀, u₀, w₀, z₁} J a).obj G) ≫
         ((Functor.uncurry.obj
           (Stacks.SheafOfModules.Tensor.sheafTensor.{u₀, v₀, w₀, z₀, z₁} Osharp))).map
           (CategoryTheory.Prod.mkHom
-            (𝟙 ((moduleSheafification.{v₀, u₀, w₀, z₀} J a).obj F))
-            (sheafifyRestrictSheafIso.{v₀, u₀, w₀, z₁} J a G).hom) :=
+            (𝟙 ((Stacks.PresheafOfModules.moduleSheafification.{v₀, u₀, w₀, z₀} J a).obj F))
+            (Stacks.PresheafOfModules.sheafifyRestrictSheafIso.{v₀, u₀, w₀, z₁} J a G).hom) :=
   rfl
 
 /-- The mirror comparison is natural in the sheaf factor. -/
 lemma tensorSheafifySecondIso_inv_naturality
     {G G' : SheafOfModules.{z₁} (Sheaf.toRingCat J Osharp)} (g : G ⟶ G') :
-    (moduleSheafification.{v₀, u₀, w₀, max z₀ z₁} J a).map
-          (tensorHom (𝟙 F) ((restrictSheafFunctor.{v₀, u₀, w₀, z₁} J a).map g)) ≫
+    (Stacks.PresheafOfModules.moduleSheafification.{v₀, u₀, w₀, max z₀ z₁} J a).map
+          (Stacks.PresheafOfModules.tensorHom (𝟙 F) ((Stacks.PresheafOfModules.restrictSheafFunctor.{v₀, u₀, w₀, z₁} J a).map g)) ≫
         (tensorSheafifySecondIso.{v₀, u₀, w₀, z₀, z₁} J a F G').inv =
       (tensorSheafifySecondIso.{v₀, u₀, w₀, z₀, z₁} J a F G).inv ≫
         ((Functor.uncurry.obj
           (Stacks.SheafOfModules.Tensor.sheafTensor.{u₀, v₀, w₀, z₀, z₁} Osharp))).map
           (CategoryTheory.Prod.mkHom
-            (𝟙 ((moduleSheafification.{v₀, u₀, w₀, z₀} J a).obj F)) g) := by
+            (𝟙 ((Stacks.PresheafOfModules.moduleSheafification.{v₀, u₀, w₀, z₀} J a).obj F)) g) := by
   have hp : CategoryTheory.Prod.mkHom
-        ((moduleSheafification.{v₀, u₀, w₀, z₀} J a).map (𝟙 F))
-        ((moduleSheafification.{v₀, u₀, w₀, z₁} J a).map
-          ((restrictSheafFunctor.{v₀, u₀, w₀, z₁} J a).map g)) ≫
-      CategoryTheory.Prod.mkHom (𝟙 ((moduleSheafification.{v₀, u₀, w₀, z₀} J a).obj F))
-        (sheafifyRestrictSheafIso.{v₀, u₀, w₀, z₁} J a G').hom =
-    CategoryTheory.Prod.mkHom (𝟙 ((moduleSheafification.{v₀, u₀, w₀, z₀} J a).obj F))
-        (sheafifyRestrictSheafIso.{v₀, u₀, w₀, z₁} J a G).hom ≫
-      CategoryTheory.Prod.mkHom (𝟙 ((moduleSheafification.{v₀, u₀, w₀, z₀} J a).obj F)) g :=
-    CategoryTheory.Prod.hom_ext (by simp) (sheafifyRestrictSheafIso_naturality J a g)
-  have hn := tensorSheafifyComparison_naturality J a F
-      ((restrictSheafFunctor.{v₀, u₀, w₀, z₁} J a).obj G) (𝟙 F)
-      ((restrictSheafFunctor.{v₀, u₀, w₀, z₁} J a).map g)
+        ((Stacks.PresheafOfModules.moduleSheafification.{v₀, u₀, w₀, z₀} J a).map (𝟙 F))
+        ((Stacks.PresheafOfModules.moduleSheafification.{v₀, u₀, w₀, z₁} J a).map
+          ((Stacks.PresheafOfModules.restrictSheafFunctor.{v₀, u₀, w₀, z₁} J a).map g)) ≫
+      CategoryTheory.Prod.mkHom (𝟙 ((Stacks.PresheafOfModules.moduleSheafification.{v₀, u₀, w₀, z₀} J a).obj F))
+        (Stacks.PresheafOfModules.sheafifyRestrictSheafIso.{v₀, u₀, w₀, z₁} J a G').hom =
+    CategoryTheory.Prod.mkHom (𝟙 ((Stacks.PresheafOfModules.moduleSheafification.{v₀, u₀, w₀, z₀} J a).obj F))
+        (Stacks.PresheafOfModules.sheafifyRestrictSheafIso.{v₀, u₀, w₀, z₁} J a G).hom ≫
+      CategoryTheory.Prod.mkHom (𝟙 ((Stacks.PresheafOfModules.moduleSheafification.{v₀, u₀, w₀, z₀} J a).obj F)) g :=
+    CategoryTheory.Prod.hom_ext (by simp) (Stacks.PresheafOfModules.sheafifyRestrictSheafIso_naturality J a g)
+  have hn := Stacks.PresheafOfModules.tensorSheafifyComparison_naturality J a F
+      ((Stacks.PresheafOfModules.restrictSheafFunctor.{v₀, u₀, w₀, z₁} J a).obj G) (𝟙 F)
+      ((Stacks.PresheafOfModules.restrictSheafFunctor.{v₀, u₀, w₀, z₁} J a).map g)
   rw [tensorSheafifySecondIso_inv, tensorSheafifySecondIso_inv]
   exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) hn).trans
     ((Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) ((Functor.map_comp _ _ _).symm.trans
-      ((congrArg (Functor.map _) hp).trans (Functor.map_comp _ _ _)))).trans
+      ((congrArg (CategoryTheory.Functor.map _) hp).trans (Functor.map_comp _ _ _)))).trans
         (Category.assoc _ _ _).symm)))
 
 /-- The mirror comparison is natural in the sheaf factor. -/
@@ -173,11 +174,11 @@ lemma tensorSheafifySecondIso_hom_naturality
     ((Functor.uncurry.obj
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u₀, v₀, w₀, z₀, z₁} Osharp))).map
           (CategoryTheory.Prod.mkHom
-            (𝟙 ((moduleSheafification.{v₀, u₀, w₀, z₀} J a).obj F)) g) ≫
+            (𝟙 ((Stacks.PresheafOfModules.moduleSheafification.{v₀, u₀, w₀, z₀} J a).obj F)) g) ≫
         (tensorSheafifySecondIso.{v₀, u₀, w₀, z₀, z₁} J a F G').hom =
       (tensorSheafifySecondIso.{v₀, u₀, w₀, z₀, z₁} J a F G).hom ≫
-        (moduleSheafification.{v₀, u₀, w₀, max z₀ z₁} J a).map
-          (tensorHom (𝟙 F) ((restrictSheafFunctor.{v₀, u₀, w₀, z₁} J a).map g)) := by
+        (Stacks.PresheafOfModules.moduleSheafification.{v₀, u₀, w₀, max z₀ z₁} J a).map
+          (Stacks.PresheafOfModules.tensorHom (𝟙 F) ((Stacks.PresheafOfModules.restrictSheafFunctor.{v₀, u₀, w₀, z₁} J a).map g)) := by
   exact square_of_inv _ _ _ _ (tensorSheafifySecondIso_inv_naturality J a F g).symm
 
 end Mirror
@@ -191,7 +192,7 @@ variable {C : Type u₀} [Category.{v₀} C] (E : Cᵒᵖ ⥤ Type u₀) (R : C�
 /-- The identification of `R[E] ⊗_R N` with the copower of `N` by `E` is natural in `N`. -/
 lemma freeTensorCopowerIso_naturality
     {N N' : PresheafOfModules.{u₀} (R ⋙ forget₂ CommRingCat RingCat)} (h : N ⟶ N') :
-    (toPresheaf (R ⋙ forget₂ CommRingCat RingCat)).map (tensorHom (𝟙 (freeObj E)) h) ≫
+    (toPresheaf (R ⋙ forget₂ CommRingCat RingCat)).map (Stacks.PresheafOfModules.tensorHom (𝟙 (freeObj E)) h) ≫
         (freeTensorCopowerIso E R N').hom =
       (freeTensorCopowerIso E R N).hom ≫
         (copowerPresheaf E).map
@@ -205,9 +206,9 @@ lemma freeTensorCopowerIso_naturality
   have h1 : AddCommGrpCat.Hom.hom (freeTensorCopowerIsoApp E R N X).inv
       (Finsupp.single e m) = _ :=
     freeTensorCopowerIsoApp_inv_single E R N X e m
-  have h2 : Hom.app (tensorHom (𝟙 (freeObj E)) h) X
+  have h2 : Hom.app (Stacks.PresheafOfModules.tensorHom (𝟙 (freeObj E)) h) X
       (ModuleCat.freeMk (R := (R.obj X : Type u₀)) e ⊗ₜ[(R.obj X : Type u₀)] m) = _ :=
-    tensorHom_tmul (𝟙 (freeObj E)) h X _ m
+    Stacks.PresheafOfModules.tensorHom_tmul (𝟙 (freeObj E)) h X _ m
   have h3 : AddCommGrpCat.Hom.hom
       ((copowerPresheafMap E
         ((toPresheaf (R ⋙ forget₂ CommRingCat RingCat)).map h)).app X)
@@ -218,7 +219,7 @@ lemma freeTensorCopowerIso_naturality
     freeTensorCopowerIsoApp_inv_single E R N' X e (Hom.app h X m)
   change AddCommGrpCat.Hom.hom
       (((toPresheaf (R ⋙ forget₂ CommRingCat RingCat)).map
-        (tensorHom (𝟙 (freeObj E)) h)).app X)
+        (Stacks.PresheafOfModules.tensorHom (𝟙 (freeObj E)) h)).app X)
       (AddCommGrpCat.Hom.hom (freeTensorCopowerIsoApp E R N X).inv (Finsupp.single e m)) =
     AddCommGrpCat.Hom.hom (freeTensorCopowerIsoApp E R N' X).inv
       (AddCommGrpCat.Hom.hom
@@ -227,7 +228,7 @@ lemma freeTensorCopowerIso_naturality
         (Finsupp.single e m))
   exact ((congrArg (AddCommGrpCat.Hom.hom
       (((toPresheaf (R ⋙ forget₂ CommRingCat RingCat)).map
-        (tensorHom (𝟙 (freeObj E)) h)).app X)) h1).trans h2).trans
+        (Stacks.PresheafOfModules.tensorHom (𝟙 (freeObj E)) h)).app X)) h1).trans h2).trans
     ((congrArg (AddCommGrpCat.Hom.hom (freeTensorCopowerIsoApp E R N' X).inv) h3).trans h4).symm
 
 variable (S : SimplicialSiteSituation.{u}) (n : SimplexCategory)
@@ -288,7 +289,7 @@ abbrev intPresheaf : S.totalCategoryᵒᵖ ⥤ CommRingCat.{u} :=
 site. This is the comparison of scalars that the tensor product comparisons of Stacks 0GMW
 take. -/
 abbrev intUnit : intPresheaf S ⟶ (intRingSheaf S.totalTopology).obj :=
-  toSheafify S.totalTopology (intPresheaf S)
+  CategoryTheory.toSheafify S.totalTopology (intPresheaf S)
 
 /-- The comparison of scalars `intUnit` is locally injective. -/
 instance isLocallyInjective_intUnit :
@@ -330,13 +331,13 @@ abbrev barModuleMap {F G : Sheaf S.totalTopology Ab.{u}} (α : F ⟶ G) :
 of commutative rings `ℤ`. -/
 abbrev barRestrict (F : Sheaf S.totalTopology Ab.{u}) :
     PresheafOfModules.{u} (intPresheaf S ⋙ forget₂ CommRingCat RingCat) :=
-  (restrictSheafFunctor.{u, u, u, u} S.totalTopology (intUnit S)).obj (barModule S F)
+  (Stacks.PresheafOfModules.restrictSheafFunctor.{u, u, u, u} S.totalTopology (intUnit S)).obj (barModule S F)
 
 /-- `g_{n!}ℤ`, read as the sheafification of the free presheaf of modules on the presheaf of
 `n`-simplices, in the spelling of the comparisons of Stacks 0GMW. -/
 def componentIntegerModuleIso :
     barComponent S n ≅
-      (moduleSheafification.{u, u, u, u} S.totalTopology (intUnit S)).obj (barFree S n) :=
+      (Stacks.PresheafOfModules.moduleSheafification.{u, u, u, u} S.totalTopology (intUnit S)).obj (barFree S n) :=
   moduleEquivalenceInverseComponentIntegerSheafIso S n
 
 /-- The underlying presheaf of modules of an abelian sheaf is its underlying abelian presheaf. -/
@@ -348,7 +349,7 @@ def barCounitIso (F : Sheaf S.totalTopology Ab.{u}) :
 /-- `barCounitIso` is natural. -/
 lemma barCounitIso_naturality {F G : Sheaf S.totalTopology Ab.{u}} (α : F ⟶ G) :
     (toPresheaf (intPresheaf S ⋙ forget₂ CommRingCat RingCat)).map
-          ((restrictSheafFunctor.{u, u, u, u} S.totalTopology (intUnit S)).map
+          ((Stacks.PresheafOfModules.restrictSheafFunctor.{u, u, u, u} S.totalTopology (intUnit S)).map
             (barModuleMap S α)) ≫ (barCounitIso S G).hom =
       (barCounitIso S F).hom ≫ (sheafToPresheaf S.totalTopology Ab.{u}).map α :=
   congrArg (fun k => (sheafToPresheaf S.totalTopology Ab.{u}).map k)
@@ -362,8 +363,8 @@ def barTensorIso (F : Sheaf S.totalTopology Ab.{u}) :
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         (intRingSheaf S.totalTopology)))).obj
         (barComponent S n, barModule S F) ≅
-      (moduleSheafification.{u, u, u, u} S.totalTopology (intUnit S)).obj
-        (tensorObj (barFree S n) (barRestrict S F)) :=
+      (Stacks.PresheafOfModules.moduleSheafification.{u, u, u, u} S.totalTopology (intUnit S)).obj
+        (Stacks.PresheafOfModules.tensorObj (barFree S n) (barRestrict S F)) :=
   ((Functor.uncurry.obj
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       (intRingSheaf S.totalTopology)))).mapIso
@@ -391,15 +392,15 @@ lemma barTensorIso_naturality {F G : Sheaf S.totalTopology Ab.{u}} (α : F ⟶ G
           (CategoryTheory.Prod.mkHom (𝟙 (barComponent S n)) (barModuleMap S α)) ≫
         (barTensorIso S n G).hom =
       (barTensorIso S n F).hom ≫
-        (moduleSheafification.{u, u, u, u} S.totalTopology (intUnit S)).map
-          (tensorHom (𝟙 (barFree S n))
-            ((restrictSheafFunctor.{u, u, u, u} S.totalTopology (intUnit S)).map
+        (Stacks.PresheafOfModules.moduleSheafification.{u, u, u, u} S.totalTopology (intUnit S)).map
+          (Stacks.PresheafOfModules.tensorHom (𝟙 (barFree S n))
+            ((Stacks.PresheafOfModules.restrictSheafFunctor.{u, u, u, u} S.totalTopology (intUnit S)).map
               (barModuleMap S α))) := by
   have hp : CategoryTheory.Prod.mkHom (𝟙 (barComponent S n)) (barModuleMap S α) ≫
       CategoryTheory.Prod.mkHom (componentIntegerModuleIso S n).hom (𝟙 (barModule S G)) =
     CategoryTheory.Prod.mkHom (componentIntegerModuleIso S n).hom (𝟙 (barModule S F)) ≫
       CategoryTheory.Prod.mkHom
-        (𝟙 ((moduleSheafification.{u, u, u, u} S.totalTopology (intUnit S)).obj (barFree S n)))
+        (𝟙 ((Stacks.PresheafOfModules.moduleSheafification.{u, u, u, u} S.totalTopology (intUnit S)).obj (barFree S n)))
         (barModuleMap S α) :=
     CategoryTheory.Prod.hom_ext (by simp) (by simp)
   rw [barTensorIso_hom, barTensorIso_hom]
@@ -429,8 +430,8 @@ lemma integerTensorAb_map_eq {F G : Sheaf S.totalTopology Ab.{u}} (α : F ⟶ G)
 def barTermIsoAux (F : Sheaf S.totalTopology Ab.{u}) :
     (integerTensorAb S n).obj F ≅ (barTerm S n).obj F :=
   (moduleEquivalence S.totalTopology).functor.mapIso (barTensorIso S n F) ≪≫
-    (sheafificationCompToSheaf (Sheaf.toRingCatMap S.totalTopology (intUnit S))).app
-        (tensorObj (barFree S n) (barRestrict S F)) ≪≫
+    (_root_.PresheafOfModules.sheafificationCompToSheaf (Sheaf.toRingCatMap S.totalTopology (intUnit S))).app
+        (Stacks.PresheafOfModules.tensorObj (barFree S n) (barRestrict S F)) ≪≫
       (presheafToSheaf S.totalTopology Ab.{u}).mapIso
           (freeTensorCopowerIso (stdSimplexPresheaf' S n) (intPresheaf S) (barRestrict S F)) ≪≫
         (presheafToSheaf S.totalTopology Ab.{u}).mapIso
@@ -441,8 +442,8 @@ def barTermIsoAux (F : Sheaf S.totalTopology Ab.{u}) :
 lemma barTermIsoAux_hom (F : Sheaf S.totalTopology Ab.{u}) :
     (barTermIsoAux S n F).hom =
       ((moduleEquivalence S.totalTopology).functor.mapIso (barTensorIso S n F)).hom ≫
-        ((sheafificationCompToSheaf (Sheaf.toRingCatMap S.totalTopology (intUnit S))).app
-            (tensorObj (barFree S n) (barRestrict S F))).hom ≫
+        ((_root_.PresheafOfModules.sheafificationCompToSheaf (Sheaf.toRingCatMap S.totalTopology (intUnit S))).app
+            (Stacks.PresheafOfModules.tensorObj (barFree S n) (barRestrict S F))).hom ≫
           ((presheafToSheaf S.totalTopology Ab.{u}).mapIso
               (freeTensorCopowerIso (stdSimplexPresheaf' S n) (intPresheaf S)
                 (barRestrict S F))).hom ≫
@@ -461,15 +462,15 @@ lemma barTermIsoAux_naturality {F G : Sheaf S.totalTopology Ab.{u}} (α : F ⟶ 
     (square_map (moduleEquivalence S.totalTopology).functor _ _ _ _
       (barTensorIso_naturality S n α))
     (square_comp
-      ((sheafificationCompToSheaf
+      ((_root_.PresheafOfModules.sheafificationCompToSheaf
         (Sheaf.toRingCatMap S.totalTopology (intUnit S))).hom.naturality
-          (tensorHom (𝟙 (barFree S n))
-            ((restrictSheafFunctor.{u, u, u, u} S.totalTopology (intUnit S)).map
+          (Stacks.PresheafOfModules.tensorHom (𝟙 (barFree S n))
+            ((Stacks.PresheafOfModules.restrictSheafFunctor.{u, u, u, u} S.totalTopology (intUnit S)).map
               (barModuleMap S α))))
       (square_comp
         (square_map (presheafToSheaf S.totalTopology Ab.{u}) _ _ _ _
           (freeTensorCopowerIso_naturality (stdSimplexPresheaf' S n) (intPresheaf S)
-            ((restrictSheafFunctor.{u, u, u, u} S.totalTopology (intUnit S)).map
+            ((Stacks.PresheafOfModules.restrictSheafFunctor.{u, u, u, u} S.totalTopology (intUnit S)).map
               (barModuleMap S α))))
         (square_comp
           (square_map (presheafToSheaf S.totalTopology Ab.{u}) _ _ _ _
@@ -508,3 +509,4 @@ end Formula
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

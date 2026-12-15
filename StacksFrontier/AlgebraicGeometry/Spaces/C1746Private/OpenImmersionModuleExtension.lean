@@ -27,39 +27,42 @@ is a scheme open in the scheme-theoretic closure of an immersion.
 * [Stacks Project, Tag 0DPD](https://stacks.math.columbia.edu/tag/0DPD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0G41 (1) along a quasi-compact open immersion.** Let `j : U ⟶ X` be a quasi-compact
 open immersion into a quasi-compact and quasi-separated scheme. Every quasi-coherent
 `𝒪_U`-module `G` of finite type is `j^*G'` for a quasi-coherent `𝒪_X`-module `G'` of finite
 type. -/
-theorem exists_finiteType_pullback_iso_of_isOpenImmersion {U X : Scheme.{u}} (j : U ⟶ X)
-    [IsOpenImmersion j] [QuasiCompact j] [CompactSpace X] [QuasiSeparatedSpace X]
+theorem exists_finiteType_pullback_iso_of_isOpenImmersion {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.QuasiCompact j] [CompactSpace X] [QuasiSeparatedSpace X]
     (G : U.Modules) [G.IsQuasicoherent] [G.IsFiniteType] :
     ∃ (G' : X.Modules) (_ : G'.IsQuasicoherent) (_ : G'.IsFiniteType),
-      Nonempty ((Scheme.Modules.pullback j).obj G' ≅ G) := by
-  have : CompactSpace U := QuasiCompact.compactSpace_of_compactSpace j
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback j).obj G' ≅ G) := by
+  have : CompactSpace U := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace j
   let O := j.opensRange
   have hO : IsCompact O.carrier := isCompact_range j.continuous
   let e := j.isoOpensRange
-  let G₀ : O.toScheme.Modules := (Scheme.Modules.restrictFunctor e.inv).obj G
+  let G₀ : O.toScheme.Modules := (AlgebraicGeometry.Scheme.Modules.restrictFunctor e.inv).obj G
   have : G₀.IsFiniteType := Stacks.AlgebraicGeometry.CoherentTFAE.isFiniteType_restrict e.inv G
   obtain ⟨G', hG'qc, hG'ft, ⟨e'⟩⟩ := exists_finiteTypeQuasicoherent_extension O hO G₀
-  exact ⟨G', hG'qc, hG'ft, ⟨(Scheme.Modules.pullbackCongr (j.isoOpensRange_hom_ι).symm).app G' ≪≫
-    ((Scheme.Modules.pullbackComp e.hom O.ι).app G').symm ≪≫
-    (Scheme.Modules.pullback e.hom).mapIso
-      (((Scheme.Modules.restrictFunctorIsoPullback O.ι).app G').symm ≪≫ e' ≪≫
-        (Scheme.Modules.restrictFunctorIsoPullback e.inv).app G) ≪≫
-    (Scheme.Modules.pullbackComp e.hom e.inv).app G ≪≫
-    (Scheme.Modules.pullbackCongr e.hom_inv_id).app G ≪≫
-    (Scheme.Modules.pullbackId (X := U)).app G⟩⟩
+  exact ⟨G', hG'qc, hG'ft, ⟨(AlgebraicGeometry.Scheme.Modules.pullbackCongr (j.isoOpensRange_hom_ι).symm).app G' ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp e.hom O.ι).app G').symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback e.hom).mapIso
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback O.ι).app G').symm ≪≫ e' ≪≫
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback e.inv).app G) ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp e.hom e.inv).app G ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr e.hom_inv_id).app G ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackId (X := U)).app G⟩⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

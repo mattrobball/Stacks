@@ -63,7 +63,7 @@ section Reformulations
 
 /-- `Hom(P⟦-i⟧, E)` vanishes exactly when `Ext^i(P, E)` does. -/
 theorem subsingleton_shiftedHom_iff_ext (P E : DerivedCategory (StructureSheafModules X.sheaf))
-    (i : ℤ) : Subsingleton (P⟦-i⟧ ⟶ E) ↔ Subsingleton (DerivedCategory.Ext P E i) :=
+    (i : ℤ) : Subsingleton (P⟦-i⟧ ⟶ E) ↔ Subsingleton (CategoryTheory.DerivedCategory.Ext P E i) :=
   ((shiftEquiv' (DerivedCategory (StructureSheafModules X.sheaf)) (-i) i
     (by omega)).toAdjunction.homEquiv P E).subsingleton_congr
 
@@ -173,15 +173,15 @@ variable
 /-- `Ext^i_X(P, E)` vanishes exactly when `H^i(RHom_X(P, E))` does. -/
 theorem subsingleton_ext_iff_isZero_homology_globalDerivedHom
     (P E : DerivedCategory (StructureSheafModules X.sheaf)) (i : ℤ) :
-    Subsingleton (DerivedCategory.Ext P E i) ↔
+    Subsingleton (CategoryTheory.DerivedCategory.Ext P E i) ↔
       IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} i).obj
-        ((RingedSite.underlyingDerivedGroup (ringedSite X.sheaf)).obj
+        ((AlgebraicGeometry.RingedSite.underlyingDerivedGroup (ringedSite X.sheaf)).obj
           (((globalDerivedHom X.sheaf).obj (op P)).obj E))) := by
   rw [AddCommGrpCat.isZero_iff_subsingleton]
   have e : ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} i).obj
-      ((RingedSite.underlyingDerivedGroup (ringedSite X.sheaf)).obj
+      ((AlgebraicGeometry.RingedSite.underlyingDerivedGroup (ringedSite X.sheaf)).obj
         (((globalDerivedHom X.sheaf).obj (op P)).obj E)) : Type u) ≃+ (P ⟶ E⟦i⟧) :=
-    RingedSite.globalDerivedHomModulesDegreeEquiv (ringedSite X.sheaf) P E i
+    AlgebraicGeometry.RingedSite.globalDerivedHomModulesDegreeEquiv (ringedSite X.sheaf) P E i
   exact e.toEquiv.subsingleton_congr.symm
 
 variable [∀ V : Opens X.toPresheafedSpace.carrier,
@@ -198,7 +198,7 @@ variable [∀ V : Opens X.toPresheafedSpace.carrier,
 theorem subsingleton_ext_iff_isZero_homology_dual_tensor
     (Q E : DerivedCategory (StructureSheafModules X.sheaf))
     (hQ : (ringedSite X.sheaf).IsPerfect Q) (i : ℤ) :
-    Subsingleton (DerivedCategory.Ext Q E i) ↔
+    Subsingleton (CategoryTheory.DerivedCategory.Ext Q E i) ↔
       IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} i).obj
         ((derivedModuleGlobalSections (ringedSite X.sheaf)).obj
           (((derivedTensor X.sheaf).obj (derivedDual X.sheaf Q)).obj E))) := by
@@ -219,7 +219,7 @@ theorem isZero_homology_tensor_iff_subsingleton_ext_dual
     IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} i).obj
         ((derivedModuleGlobalSections (ringedSite X.sheaf)).obj
           (((derivedTensor X.sheaf).obj P).obj E))) ↔
-      Subsingleton (DerivedCategory.Ext (derivedDual X.sheaf P) E i) := by
+      Subsingleton (CategoryTheory.DerivedCategory.Ext (derivedDual X.sheaf P) E i) := by
   refine Iff.trans ?_ (subsingleton_ext_iff_isZero_homology_dual_tensor _ E
     (isPerfect_derivedDual X.sheaf P hP) i).symm
   exact Iso.isZero_iff ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} i).mapIso
@@ -253,12 +253,12 @@ variable
 equivalent. -/
 private theorem eventually_clauses_iff (Q E : DerivedCategory (StructureSheafModules X.sheaf))
     (hQ : (ringedSite X.sheaf).IsPerfect Q) (l : Filter ℤ) :
-    ((∀ᶠ i in l, Subsingleton (Q⟦-i⟧ ⟶ E)) ↔ ∀ᶠ i in l, Subsingleton (DerivedCategory.Ext Q E i)) ∧
-    ((∀ᶠ i in l, Subsingleton (DerivedCategory.Ext Q E i)) ↔
+    ((∀ᶠ i in l, Subsingleton (Q⟦-i⟧ ⟶ E)) ↔ ∀ᶠ i in l, Subsingleton (CategoryTheory.DerivedCategory.Ext Q E i)) ∧
+    ((∀ᶠ i in l, Subsingleton (CategoryTheory.DerivedCategory.Ext Q E i)) ↔
       ∀ᶠ i in l, IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} i).obj
-        ((RingedSite.underlyingDerivedGroup (ringedSite X.sheaf)).obj
+        ((AlgebraicGeometry.RingedSite.underlyingDerivedGroup (ringedSite X.sheaf)).obj
           (((globalDerivedHom X.sheaf).obj (op Q)).obj E)))) ∧
-    ((∀ᶠ i in l, Subsingleton (DerivedCategory.Ext Q E i)) ↔
+    ((∀ᶠ i in l, Subsingleton (CategoryTheory.DerivedCategory.Ext Q E i)) ↔
       ∀ᶠ i in l, IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} i).obj
         ((derivedModuleGlobalSections (ringedSite X.sheaf)).obj
           (((derivedTensor X.sheaf).obj (derivedDual X.sheaf Q)).obj E)))) :=
@@ -279,9 +279,9 @@ private theorem eventually_clauses_of_perfect
     (h1 : ∀ᶠ i in l, IsZero ((DerivedCategory.homologyFunctor
       (StructureSheafModules X.sheaf) i).obj E)) :
     ((∀ᶠ i in l, Subsingleton (P⟦-i⟧ ⟶ E)) ∧
-      (∀ᶠ i in l, Subsingleton (DerivedCategory.Ext P E i)) ∧
+      (∀ᶠ i in l, Subsingleton (CategoryTheory.DerivedCategory.Ext P E i)) ∧
       ∀ᶠ i in l, IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} i).obj
-        ((RingedSite.underlyingDerivedGroup (ringedSite X.sheaf)).obj
+        ((AlgebraicGeometry.RingedSite.underlyingDerivedGroup (ringedSite X.sheaf)).obj
           (((globalDerivedHom X.sheaf).obj (op P)).obj E)))) ∧
     (∀ᶠ i in l, IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} i).obj
         ((derivedModuleGlobalSections (ringedSite X.sheaf)).obj
@@ -332,9 +332,9 @@ theorem tfae_minus_of_isPerfect_generator
     List.TFAE
       [(DerivedCategory.TStructure.t (C := StructureSheafModules X.sheaf)).minus E,
         ∃ N : ℤ, ∀ i, N ≤ i → Subsingleton (G⟦-i⟧ ⟶ E),
-        ∃ N : ℤ, ∀ i, N ≤ i → Subsingleton (DerivedCategory.Ext G E i),
+        ∃ N : ℤ, ∀ i, N ≤ i → Subsingleton (CategoryTheory.DerivedCategory.Ext G E i),
         (DerivedCategory.TStructure.t (C := AddCommGrpCat.{u})).minus
-          ((RingedSite.underlyingDerivedGroup (ringedSite X.sheaf)).obj
+          ((AlgebraicGeometry.RingedSite.underlyingDerivedGroup (ringedSite X.sheaf)).obj
             (((globalDerivedHom X.sheaf).obj (op G)).obj E)),
         ∃ N : ℤ, ∀ i, N ≤ i → IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} i).obj
           ((derivedModuleGlobalSections (ringedSite X.sheaf)).obj
@@ -344,9 +344,9 @@ theorem tfae_minus_of_isPerfect_generator
             (((derivedTensor X.sheaf).obj (derivedDual X.sheaf G)).obj E)),
         ∀ P : DerivedCategory (StructureSheafModules X.sheaf), (ringedSite X.sheaf).IsPerfect P →
           ((∃ N : ℤ, ∀ i, N ≤ i → Subsingleton (P⟦-i⟧ ⟶ E)) ∧
-            (∃ N : ℤ, ∀ i, N ≤ i → Subsingleton (DerivedCategory.Ext P E i)) ∧
+            (∃ N : ℤ, ∀ i, N ≤ i → Subsingleton (CategoryTheory.DerivedCategory.Ext P E i)) ∧
             (DerivedCategory.TStructure.t (C := AddCommGrpCat.{u})).minus
-              ((RingedSite.underlyingDerivedGroup (ringedSite X.sheaf)).obj
+              ((AlgebraicGeometry.RingedSite.underlyingDerivedGroup (ringedSite X.sheaf)).obj
                 (((globalDerivedHom X.sheaf).obj (op P)).obj E))) ∧
           (∃ N : ℤ, ∀ i, N ≤ i → IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} i).obj
             ((derivedModuleGlobalSections (ringedSite X.sheaf)).obj
@@ -410,9 +410,9 @@ theorem tfae_plus_of_isPerfect_generator
     List.TFAE
       [(DerivedCategory.TStructure.t (C := StructureSheafModules X.sheaf)).plus E,
         ∃ N : ℤ, ∀ i ≤ N, Subsingleton (G⟦-i⟧ ⟶ E),
-        ∃ N : ℤ, ∀ i ≤ N, Subsingleton (DerivedCategory.Ext G E i),
+        ∃ N : ℤ, ∀ i ≤ N, Subsingleton (CategoryTheory.DerivedCategory.Ext G E i),
         (DerivedCategory.TStructure.t (C := AddCommGrpCat.{u})).plus
-          ((RingedSite.underlyingDerivedGroup (ringedSite X.sheaf)).obj
+          ((AlgebraicGeometry.RingedSite.underlyingDerivedGroup (ringedSite X.sheaf)).obj
             (((globalDerivedHom X.sheaf).obj (op G)).obj E)),
         ∃ N : ℤ, ∀ i ≤ N, IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} i).obj
           ((derivedModuleGlobalSections (ringedSite X.sheaf)).obj
@@ -422,9 +422,9 @@ theorem tfae_plus_of_isPerfect_generator
             (((derivedTensor X.sheaf).obj (derivedDual X.sheaf G)).obj E)),
         ∀ P : DerivedCategory (StructureSheafModules X.sheaf), (ringedSite X.sheaf).IsPerfect P →
           ((∃ N : ℤ, ∀ i ≤ N, Subsingleton (P⟦-i⟧ ⟶ E)) ∧
-            (∃ N : ℤ, ∀ i ≤ N, Subsingleton (DerivedCategory.Ext P E i)) ∧
+            (∃ N : ℤ, ∀ i ≤ N, Subsingleton (CategoryTheory.DerivedCategory.Ext P E i)) ∧
             (DerivedCategory.TStructure.t (C := AddCommGrpCat.{u})).plus
-              ((RingedSite.underlyingDerivedGroup (ringedSite X.sheaf)).obj
+              ((AlgebraicGeometry.RingedSite.underlyingDerivedGroup (ringedSite X.sheaf)).obj
                 (((globalDerivedHom X.sheaf).obj (op P)).obj E))) ∧
           (∃ N : ℤ, ∀ i ≤ N, IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} i).obj
             ((derivedModuleGlobalSections (ringedSite X.sheaf)).obj

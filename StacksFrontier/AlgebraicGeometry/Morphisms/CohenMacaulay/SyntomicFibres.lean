@@ -54,46 +54,48 @@ argument, so the last result is stated for an arbitrary such witness; one always
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme syntomic over a field is Cohen–Macaulay. -/
-public theorem isCohenMacaulay_of_syntomic_over_field {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (hf : Syntomic f) : IsCohenMacaulay X := by
-  have _ : LocallyOfFinitePresentation f := locallyOfFinitePresentation hf
-  have _ : LocallyOfFiniteType f := inferInstance
-  have _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+public theorem isCohenMacaulay_of_syntomic_over_field {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (hf : Syntomic f) : IsCohenMacaulay X := by
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation f := locallyOfFinitePresentation hf
+  have _ : AlgebraicGeometry.LocallyOfFiniteType f := inferInstance
+  have _ : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   refine ((isCohenMacaulay_tfae_stalk X).out 2 1 rfl rfl).mp ⟨inferInstance, fun x => ?_⟩
   have hci := ((localCompleteIntersection_tfae k X f).out 1 3 rfl rfl).mp hf x
   refine ⟨inferInstance, ?_⟩
   let _ : Algebra k (X.presheaf.stalk x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
       X.presheaf.germ ⊤ x (by simp)).hom.toAlgebra
   exact (isCohenMacaulayLocalRing_iff_isMaximalCohenMacaulay (X.presheaf.stalk x)).mpr
     (IsCompleteIntersection.isMaximalCohenMacaulay hci)
 
 /-- The fibres of a syntomic morphism of schemes are Cohen–Macaulay. -/
-public theorem isCohenMacaulay_fiber_of_syntomic {X Y : Scheme.{u}} {f : X ⟶ Y}
+public theorem isCohenMacaulay_fiber_of_syntomic {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y}
     (hf : Syntomic f) (y : Y) : IsCohenMacaulay (f.fiber y) := by
   have hsyn : Syntomic (f.fiberToSpecResidueField y) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := (@Syntomic : MorphismProperty Scheme.{u}))
+      (P := (@Syntomic : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (IsPullback.of_hasPullback f (Y.fromSpecResidueField y)) hf
   exact isCohenMacaulay_of_syntomic_over_field (k := ↥(Y.residueField y))
     (f.fiberToSpecResidueField y) hsyn
 
 /-- **Stacks Project, Tag 045R.** A syntomic morphism of schemes is a Cohen–Macaulay morphism. -/
-public theorem isCohenMacaulay_of_syntomic {X Y : Scheme.{u}} {f : X ⟶ Y} (hf : Syntomic f)
-    (hfib : ∀ y : Y, IsLocallyNoetherian (f.fiber y)) : f.IsCohenMacaulay hfib := by
+public theorem isCohenMacaulay_of_syntomic {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} (hf : Syntomic f)
+    (hfib : ∀ y : Y, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y)) : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f hfib) := by
   intro x
-  have _ : IsLocallyNoetherian (f.fiber (f x)) := hfib (f x)
-  have _ : Flat f := flat hf
+  have _ : AlgebraicGeometry.IsLocallyNoetherian (f.fiber (f x)) := hfib (f x)
+  have _ : AlgebraicGeometry.Flat f := flat hf
   refine ⟨?_, ?_⟩
   · change (f.stalkMap x).hom.Flat
-    exact Flat.stalkMap f x
+    exact AlgebraicGeometry.Flat.stalkMap f x
   · obtain ⟨-, hstalk⟩ :=
       ((isCohenMacaulay_tfae_stalk (f.fiber (f x))).out 1 2 rfl rfl).mp
         (isCohenMacaulay_fiber_of_syntomic hf (f x))
@@ -101,3 +103,4 @@ public theorem isCohenMacaulay_of_syntomic {X Y : Scheme.{u}} {f : X ⟶ Y} (hf 
     exact hCM
 
 end AlgebraicGeometry
+end Stacks

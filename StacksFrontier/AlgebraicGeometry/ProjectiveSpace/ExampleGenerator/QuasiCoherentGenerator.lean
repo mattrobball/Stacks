@@ -77,7 +77,7 @@ finds its `HasBiproduct` instance.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -126,7 +126,7 @@ variable (A : Type u) [CommRing A] (n : ℕ)
 
 /-- `𝒪_X(d)` on `X = P^n_A`, named at the spelling `X.Modules`. -/
 def twistModule (d : ℤ) : (AlgebraicGeometry.Proj (polyGrading A n)).Modules :=
-  twistingSheaf (polyGrading A n) d
+  ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) d
 
 /-- The family `𝒪_X, 𝒪_X(-1), …, 𝒪_X(-n)`. -/
 def twistFamily : Fin (n + 1) → (AlgebraicGeometry.Proj (polyGrading A n)).Modules :=
@@ -159,7 +159,7 @@ theorem isFlat_twistSumModule :
 /-- Each twist is quasi-coherent. -/
 instance isQuasicoherent_twistModule (d : ℤ) : (twistModule A n d).IsQuasicoherent :=
   inferInstanceAs (SheafOfModules.IsQuasicoherent (R := projRingSheaf (polyGrading A n))
-    (twistingSheaf (polyGrading A n) d))
+    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) d))
 
 /-- Each member of the displayed family is quasi-coherent. -/
 instance isQuasicoherent_twistFamily (j : Fin (n + 1)) :
@@ -243,11 +243,11 @@ theorem exists_epi_coproduct_twist_nonpos
   subst hX₃
   have hbc : b.pt ≅ ∐ fun j : Fin r =>
       tensorPowModule (AlgebraicGeometry.Proj (polyGrading A n))
-        (twistingSheaf (polyGrading A n) 1) (-(d j)) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) 1) (-(d j)) :=
     hb.isColimit.coconePointUniqueUpToIso (colimit.isColimit _)
   have hre : (∐ fun j : Fin r =>
         tensorPowModule (AlgebraicGeometry.Proj (polyGrading A n))
-          (twistingSheaf (polyGrading A n) 1) (-(d j))) ≅
+          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) 1) (-(d j))) ≅
       ∐ fun j : Fin r => twistModule A n (-(d j)) :=
     HasColimit.isoOfNatIso (Discrete.natIso fun j =>
       Stacks.AlgebraicGeometry.ProjTwistPowers.tensorPowModuleIsoTwistingSheaf
@@ -274,9 +274,9 @@ hypothesis is `exists_epi_coproduct_twist_nonpos`. -/
   hypothesis beyond the tag's. The generation step on the whole of D(O_X) is \
   Stacks.AlgebraicGeometry.ExampleGenerator.twist_neg_mem_gen"]
 theorem isWeakTriangulatedGenerator_twistSumQCoh :
-    (ObjectProperty.singleton (twistSumQCoh A n)).IsWeakTriangulatedGenerator := by
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton (twistSumQCoh A n))) := by
   classical
-  refine (ObjectProperty.singleton (twistSumQCoh A n)).isWeakTriangulatedGenerator_iff.mpr ?_
+  refine (CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_iff (ObjectProperty.singleton (twistSumQCoh A n))).mpr ?_
   intro K hK
   by_contra! hf
   have hvanish := Stacks.AmpleNonvanishing.hom_obj_eq_zero_of_hom_eq_zero

@@ -109,7 +109,7 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f]
 
 /-- Restriction of sheaves of modules along an open immersion is additive, being isomorphic to
 the inverse image. -/
-instance instAdditiveRestrictFunctor : (restrictFunctor f).Additive :=
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Modules.instAdditiveRestrictFunctor : (restrictFunctor f).Additive :=
   Functor.additive_of_iso (restrictFunctorIsoPullback f).symm
 
 end AlgebraicGeometry.Scheme.Modules

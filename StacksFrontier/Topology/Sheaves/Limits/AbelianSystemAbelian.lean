@@ -34,13 +34,14 @@ abelian, and the evaluation functors `SpectralDiagram.ev j` are exact.
   exact at every stage.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace TopCat Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace _root_.TopCat Opposite
 open AlgebraicGeometry
 
 universe v u v₂ u₂
@@ -379,3 +380,4 @@ end SpectralDiagram
 end
 
 end
+end Stacks

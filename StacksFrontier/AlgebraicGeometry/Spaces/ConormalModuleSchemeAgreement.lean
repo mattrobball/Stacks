@@ -331,19 +331,21 @@ is `Stacks.ClosedImmersion.conormalSheafMap_comp_pullback_ι`.
 * [Stacks Project, Tag 01R8](https://stacks.math.columbia.edu/tag/01R8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- See the implementation notes: these keep the elaborator from unfolding the inverse image and
 -- the composition comparison to their constructions, which does not terminate.
 attribute [local irreducible] modulePullback modulePullbackCompIso
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {R V : BigFppfOver B S hS} (j : R ⟶ V)
     [hj : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j)]
 
@@ -394,7 +396,7 @@ noncomputable def representedDefiningIdealPullbackConormalSheafIso :
         (definingIdealSheaf B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
           (closedSubspaceRange B S hS j hj)).toSheafOfModules ≅
       (representedSmallEtaleModuleEquivalence B S hS R).functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj R) R.left.property).obj
           (Stacks.Conormal.conormalSheaf ((BigFppfOver.toScheme B S hS).map j))) :=
   (modulePullback B S hS (representedSpaceMap B S hS j)).mapIso
@@ -407,9 +409,9 @@ noncomputable def representedDefiningIdealPullbackConormalSheafIso :
     representedAssociatedModulePullbackIso B S hS j
         (relativelyRepresentable_yoneda_map B S hS j) (selfChartZariskiDefiningIdeal B S hS j) ≪≫
       (representedSmallEtaleModuleEquivalence B S hS R).functor.mapIso
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj R) R.left.property).mapIso
-          ((Scheme.Modules.pullback (B.inclusion.map j.left)).mapIso
+          ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map j.left)).mapIso
               (chartZariskiIdealSheafSelfChartIsoIdealSheaf B S hS V j hj) ≪≫
             (Stacks.CartierConormal.conormalSheafIsoPullbackSelf
               ((BigFppfOver.toScheme B S hS).map j)).symm))
@@ -431,7 +433,7 @@ noncomputable def conormalModuleClosedSubspaceRangeIso :
         (conormalModule B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
           (closedSubspaceRange B S hS j hj)) ≅
       (representedSmallEtaleModuleEquivalence B S hS R).functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj R) R.left.property).obj
           (Stacks.Conormal.conormalSheaf ((BigFppfOver.toScheme B S hS).map j))) :=
   modulePullbackRepresentedSpaceMapIso B S hS j ≪≫
@@ -440,3 +442,4 @@ noncomputable def conormalModuleClosedSubspaceRangeIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -90,7 +90,7 @@ attribute [local implicit_reducible] TensorSheafification.structureSheaf
 attribute [local implicit_reducible] MonoidalCategoryStruct.tensorObj
   ConcreteCategory.hom ConcreteCategory.ofHom HasForget₂.forget₂
   monoidalCategoryPresheafOfModules Tensor.sheafTensor
-  TensorSheafification.sheafify _root_.PresheafOfModules.tensorObj
+  TensorSheafification.sheafify Stacks.PresheafOfModules.tensorObj
   _root_.PresheafOfModulesOfCommRing.Monoidal.tensorObj
   _root_.PresheafOfModulesOfCommRing.Monoidal.tensorObjMap
   _root_.PresheafOfModules.restrictₛₗ ModuleCat.tensorRestrictMap

@@ -62,9 +62,9 @@ def rightDerivedIsoSheafificationForget (q : ℕ) :
   haveI : ((π ⋙ SheafOfModules.forget.{t} R) ⋙
       PresheafOfModules.sheafification.{t} (𝟙 R.obj)).Additive := Functor.additive_of_iso
     ((Functor.rightUnitor π).symm ≪≫ Functor.isoWhiskerLeft π cI.symm ≪≫ Iso.refl _)
-  Functor.rightDerivedIsoOfNatIso
+  CategoryTheory.Functor.rightDerivedIsoOfNatIso
       ((Functor.rightUnitor π).symm ≪≫ Functor.isoWhiskerLeft π cI.symm ≪≫ Iso.refl _) q ≪≫
-    Functor.rightDerivedCompIso (π ⋙ SheafOfModules.forget.{t} R)
+    CategoryTheory.Functor.rightDerivedCompIso (π ⋙ SheafOfModules.forget.{t} R)
       (PresheafOfModules.sheafification.{t} (𝟙 R.obj)) q
 
 /-- **The value at an object of the right derived functor of the underlying presheaves is the
@@ -74,7 +74,7 @@ def rightDerivedForgetObjObjIso (q : ℕ) (M : A) (V : C) :
     (((π ⋙ SheafOfModules.forget.{t} R).rightDerived q).obj M).obj (op V) ≅
       ((π ⋙ SheafOfModules.forget.{t} R ⋙
         PresheafOfModules.evaluation.{t} R.obj (op V)).rightDerived q).obj M :=
-  ((Functor.rightDerivedCompIso (π ⋙ SheafOfModules.forget.{t} R)
+  ((CategoryTheory.Functor.rightDerivedCompIso (π ⋙ SheafOfModules.forget.{t} R)
     (PresheafOfModules.evaluation.{t} R.obj (op V)) q).app M).symm
 
 end Stacks.SheafOfModules

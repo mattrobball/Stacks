@@ -56,7 +56,7 @@ universe v u
 
 namespace Stacks.Sites.AbelianSumFormula
 
-variable {Cs : SimplicialSite.{u}} {m n : SimplexCategory} {W : Cs.underlying.obj m}
+variable {Cs : CategoryTheory.SimplicialSite.{u}} {m n : SimplexCategory} {W : Cs.underlying.obj m}
 
 /-- A morphism between objects in the images of two summand inclusions forces the simplex maps to
 agree. -/

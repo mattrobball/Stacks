@@ -56,11 +56,11 @@ Everything is proved; there are no hypotheses beyond those of the statements.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance high]
-  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
 
 @[expose] public section
 
@@ -112,13 +112,13 @@ universe u
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
 
-variable {S : GlobalCrystallineSituation.{u}}
+variable {S : Stacks.Crystalline.GlobalCrystallineSituation.{u}}
 
 /-- **The tower of sections `F ↦ (e ↦ F(T_e))`** along a tower `T` of objects of `Cris(X/S)`, as
 a functor of the abelian sheaf `F`; on objects it is `levelTower T F`. -/
-abbrev levelTowerFunctor (T : ℕ ⥤ CrystallineThickening S) :
-    Sheaf (smallTopology S) AddCommGrpCat.{u + 1} ⥤ (ℕᵒᵖ ⥤ AddCommGrpCat.{u + 1}) :=
-  sheafToPresheaf (smallTopology S) AddCommGrpCat.{u + 1} ⋙
+abbrev _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.levelTowerFunctor (T : ℕ ⥤ Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening S) :
+    Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1} ⥤ (ℕᵒᵖ ⥤ AddCommGrpCat.{u + 1}) :=
+  sheafToPresheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1} ⋙
     (Functor.whiskeringLeft _ _ _).obj T.op
 
 /-- **Over an object at which the `K^a` have vanishing higher cohomology, the sections carry the
@@ -127,29 +127,29 @@ quasi-isomorphism and `J^•` termwise injective.  The right derived functors of
 `A` are the cohomology of `Cris(X/S)/A` (`overCohomologyIsoRightDerivedSections`), so the terms
 of `K^•` and of `J^•` are acyclic for the sections, and
 `Stacks.RightDerivedComp.acyclic_map_mappingCone_extendMap` applies. -/
-theorem acyclic_sectionsFunctorOver_mappingCone (A : CrystallineThickening S)
-    {K J : CochainComplex (Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) ℕ} (φ : K ⟶ J)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.acyclic_sectionsFunctorOver_mappingCone (A : Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening S)
+    {K J : CochainComplex (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1}) ℕ} (φ : K ⟶ J)
     [QuasiIso φ] [∀ a, Injective (J.X a)]
     (hK : ∀ a n, 0 < n →
-      IsZero ((overCohomologyFunctor S A n).obj ((restrictToOver S A).obj (K.X a)))) :
-    (((sectionsFunctorOver S A).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+      IsZero ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.overCohomologyFunctor S A n).obj ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.restrictToOver S A).obj (K.X a)))) :
+    (((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.sectionsFunctorOver S A).mapHomologicalComplex (ComplexShape.up ℤ)).obj
       (CochainComplex.mappingCone
         (HomologicalComplex.extendMap φ ComplexShape.embeddingUpNat))).Acyclic :=
   Stacks.RightDerivedComp.acyclic_map_mappingCone_extendMap _ φ
-    (fun a n hn => (hK a n hn).of_iso (overCohomologyIsoRightDerivedSections S A (K.X a) n).symm)
+    (fun a n hn => (hK a n hn).of_iso (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.overCohomologyIsoRightDerivedSections S A (K.X a) n).symm)
     (fun _ => Stacks.RightDerivedComp.acyclic_of_injective _ _)
 
 /-- **The sections over an object carry a quasi-isomorphism `φ : K^• ⟶ J^•` to a
 quasi-isomorphism** `K^•(A) ⟶ J^•(A)`, when `J^•` is termwise injective and the higher cohomology
 `H^n(Cris(X/S)/A, K^a|_A)` vanishes for all `a` and all `n > 0`. -/
-theorem quasiIso_sectionsFunctorOver_map (A : CrystallineThickening S)
-    {K J : CochainComplex (Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) ℕ} (φ : K ⟶ J)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.quasiIso_sectionsFunctorOver_map (A : Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening S)
+    {K J : CochainComplex (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1}) ℕ} (φ : K ⟶ J)
     [QuasiIso φ] [∀ a, Injective (J.X a)]
     (hK : ∀ a n, 0 < n →
-      IsZero ((overCohomologyFunctor S A n).obj ((restrictToOver S A).obj (K.X a)))) :
-    QuasiIso (((sectionsFunctorOver S A).mapHomologicalComplex _).map φ) :=
-  HomologicalComplex.quasiIso_mapHomologicalComplex_map_of_acyclic_mappingCone _ φ
-    (acyclic_sectionsFunctorOver_mappingCone A φ hK)
+      IsZero ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.overCohomologyFunctor S A n).obj ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.restrictToOver S A).obj (K.X a)))) :
+    QuasiIso (((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.sectionsFunctorOver S A).mapHomologicalComplex _).map φ) :=
+  Stacks.HomologicalComplex.quasiIso_mapHomologicalComplex_map_of_acyclic_mappingCone _ φ
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.acyclic_sectionsFunctorOver_mappingCone A φ hK)
 
 /-- **The Čech rows of a quasi-isomorphism are quasi-isomorphisms**: for `φ : K^• ⟶ J^•` a
 quasi-isomorphism of complexes of abelian sheaves with `J^•` termwise injective and `K^•`
@@ -163,39 +163,39 @@ mapping cone are acyclic (`acyclic_sectionsFunctorOver_mappingCone`); its terms
 `K^{n+1} ⊕ J^n` give Mittag-Leffler towers, so by [Stacks, Tag 070E]
 (`Stacks.TowerAcyclicity.acyclic_mapHomologicalComplex_lim`) the limit over the levels of the
 cone, which is the mapping cone of the row map, is acyclic. -/
-theorem quasiIso_cosimplicialRowMap_cechCosimplicialComplex_map
-    {T : SimplicialObject (ℕ ⥤ CrystallineThickening S)} (hT : HasAffineMonoLevels T)
-    {K J : CochainComplex (Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) ℕ} (φ : K ⟶ J)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.quasiIso_cosimplicialRowMap_cechCosimplicialComplex_map
+    {T : SimplicialObject (ℕ ⥤ Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening S)} (hT : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.HasAffineMonoLevels T)
+    {K J : CochainComplex (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1}) ℕ} (φ : K ⟶ J)
     [QuasiIso φ] [∀ a, Injective (J.X a)]
-    (hK : ∀ a, VanishingOnLevels07Q9 T (K.X a))
-    (hKs : ∀ a, HasSurjectiveLevelTransitions T (K.X a)) (b : ℕ) :
-    QuasiIso (Crystalline.cosimplicialRowMap ((cechCosimplicialComplex T).map φ) b) := by
-  let G := levelTowerFunctor (T.obj (op ⦋b⦌))
+    (hK : ∀ a, Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.VanishingOnLevels07Q9 T (K.X a))
+    (hKs : ∀ a, Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.HasSurjectiveLevelTransitions T (K.X a)) (b : ℕ) :
+    QuasiIso (Stacks.Crystalline.cosimplicialRowMap ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.cechCosimplicialComplex T).map φ) b) := by
+  let G := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.levelTowerFunctor (T.obj (op ⦋b⦌))
   let C := CochainComplex.mappingCone
     (HomologicalComplex.extendMap φ ComplexShape.embeddingUpNat)
-  have hP : ∀ {X Y : Sheaf (smallTopology S) AddCommGrpCat.{u + 1}}, (X ≅ Y) →
+  have hP : ∀ {X Y : Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1}}, (X ≅ Y) →
       (G.obj X ⋙ CategoryTheory.forget AddCommGrpCat.{u + 1}).IsMittagLeffler →
         (G.obj Y ⋙ CategoryTheory.forget AddCommGrpCat.{u + 1}).IsMittagLeffler :=
-    fun e h => isMittagLeffler_of_epi (G.map e.hom) h
-  have hP0 : ∀ X : Sheaf (smallTopology S) AddCommGrpCat.{u + 1}, IsZero X →
+    fun e h => Stacks.isMittagLeffler_of_epi (G.map e.hom) h
+  have hP0 : ∀ X : Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1}, IsZero X →
       (G.obj X ⋙ CategoryTheory.forget AddCommGrpCat.{u + 1}).IsMittagLeffler :=
     fun X h => Stacks.TowerAcyclicity.isMittagLeffler_of_isZero _ (G.map_isZero h)
   have hML : ∀ n, (((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj C).X n ⋙
       CategoryTheory.forget AddCommGrpCat.{u + 1}).IsMittagLeffler :=
-    CochainComplex.mappingCone.prop_X
+    Stacks.CochainComplex.mappingCone.prop_X
       (fun X => (G.obj X ⋙ CategoryTheory.forget _).IsMittagLeffler) hP
-      (fun X Y hX hY => isMittagLeffler_of_shortExact _
+      (fun X Y hX hY => Stacks.isMittagLeffler_of_shortExact _
         ((ShortComplex.Splitting.ofHasBinaryBiproduct X Y).map G).shortExact hX hY) _
-      (HomologicalComplex.prop_extend_X _ hP hP0 K (fun a =>
+      (Stacks.HomologicalComplex.prop_extend_X _ hP hP0 K (fun a =>
         Stacks.TowerAcyclicity.isMittagLeffler_of_surjective_succ _ (hKs a b)) _)
-      (HomologicalComplex.prop_extend_X _ hP hP0 J (fun a =>
+      (Stacks.HomologicalComplex.prop_extend_X _ hP hP0 J (fun a =>
         Stacks.TowerAcyclicity.isMittagLeffler_of_surjective_succ _
-          (hasSurjectiveLevelTransitions_of_injective hT (J.X a) b)) _)
+          (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.hasSurjectiveLevelTransitions_of_injective hT (J.X a) b)) _)
   have hz : ∀ e : ℕᵒᵖ, ((((evaluation ℕᵒᵖ AddCommGrpCat.{u + 1}).obj e).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj C)).Acyclic :=
-    fun e => acyclic_sectionsFunctorOver_mappingCone ((T.obj (op ⦋b⦌)).obj e.unop) φ
+    fun e => Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.acyclic_sectionsFunctorOver_mappingCone ((T.obj (op ⦋b⦌)).obj e.unop) φ
       (fun a n hn => hK a b e.unop n hn)
-  exact HomologicalComplex.quasiIso_mapHomologicalComplex_map_of_acyclic_mappingCone (G ⋙ lim) φ
+  exact Stacks.HomologicalComplex.quasiIso_mapHomologicalComplex_map_of_acyclic_mappingCone (G ⋙ lim) φ
     (Stacks.TowerAcyclicity.acyclic_mapHomologicalComplex_lim _ hML hz)
 
 end Crystalline.GlobalCrystallineSituation.SmallSite

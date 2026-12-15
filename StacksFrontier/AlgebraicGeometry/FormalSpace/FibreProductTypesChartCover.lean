@@ -33,15 +33,17 @@ discharged as well.
 * [Stacks Project, Tag 0GBB](https://stacks.math.columbia.edu/tag/0GBB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The common content of the five clauses of **Stacks 0GBB**: the chart fibre products
 `Uⱼᵢ ×_{Vⱼ} Wⱼₖ` form an atlas of `X ×_Y Z` as in Definition 0AIM all of whose members satisfy
@@ -55,14 +57,14 @@ theorem hasAffineEtaleAtlasWithProperty_pullback_of_formalChartPullbacks
     (h0AKX : HasAffineEtaleChartPropertyOfAtlas B S hS P)
     (h0AJ3f : HasFormalChartPullbacks B S hS f) (h0AJ3g : HasFormalChartPullbacks B S hS g)
     (hPaff : AffineChartFibreProductStable B S hS P) :
-    HasAffineEtaleAtlasWithProperty B S hS (pullback f g) P := by
+    HasAffineEtaleAtlasWithProperty B S hS (Limits.pullback f g) P := by
   classical
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   obtain ⟨-, J, V, v, hVaff, hVet, hVsurj⟩ := hY
   choose I U a hUaff hUet hUsurj using fun j ↦ (h0AJ3f (V j) (v j) (hVaff j) (hVet j)).2
   choose K W b hWaff hWet hWsurj using fun j ↦ (h0AJ3g (V j) (v j) (hVaff j) (hVet j)).2
   refine ⟨Σ j, I j × K j,
-    fun p ↦ pullback (a p.1 p.2.1 ≫ pullback.fst (v p.1) f)
+    fun p ↦ Limits.pullback (a p.1 p.2.1 ≫ pullback.fst (v p.1) f)
       (b p.1 p.2.2 ≫ pullback.fst (v p.1) g),
     fun p ↦ chartPullbackMap B S hS f g (v p.1) (a p.1 p.2.1) (b p.1 p.2.2),
     fun p ↦ ?_, fun p ↦ ?_, ?_, fun p ↦ ?_⟩
@@ -93,8 +95,8 @@ theorem isLocallyCountablyIndexed_pullback_of_formalChartPullbacks
     (h0AKX : HasAffineEtaleChartPropertyOfAtlas B S hS (IsCountablyIndexed B S hS))
     (h0AJ3f : HasFormalChartPullbacks B S hS f) (h0AJ3g : HasFormalChartPullbacks B S hS g)
     (hPaff : AffineChartFibreProductStable B S hS (IsCountablyIndexed B S hS))
-    (hset : SatisfiesSetTheoreticCondition B S hS (pullback f g)) :
-    IsLocallyCountablyIndexed B S hS (pullback f g) :=
+    (hset : SatisfiesSetTheoreticCondition B S hS (Limits.pullback f g)) :
+    IsLocallyCountablyIndexed B S hS (Limits.pullback f g) :=
   have h := hasAffineEtaleAtlasWithProperty_pullback_of_formalChartPullbacks
     B S hS (IsCountablyIndexed B S hS) f g hY
     hX.2 hZ.2 h0AKX h0AJ3f h0AJ3g hPaff
@@ -113,8 +115,8 @@ theorem isLocallyCountablyIndexedAndClassical_pullback_of_formalChartPullbacks
     (h0AJ3f : HasFormalChartPullbacks B S hS f) (h0AJ3g : HasFormalChartPullbacks B S hS g)
     (hPaff : AffineChartFibreProductStable B S hS
       fun T ↦ IsCountablyIndexed B S hS T ∧ IsClassical B S hS T)
-    (hset : SatisfiesSetTheoreticCondition B S hS (pullback f g)) :
-    IsLocallyCountablyIndexedAndClassical B S hS (pullback f g) :=
+    (hset : SatisfiesSetTheoreticCondition B S hS (Limits.pullback f g)) :
+    IsLocallyCountablyIndexedAndClassical B S hS (Limits.pullback f g) :=
   have h := hasAffineEtaleAtlasWithProperty_pullback_of_formalChartPullbacks B S hS
     (fun T ↦ IsCountablyIndexed B S hS T ∧ IsClassical B S hS T) f g hY hX.2 hZ.2 h0AKX
     h0AJ3f h0AJ3g hPaff
@@ -131,8 +133,8 @@ theorem isLocallyWeaklyAdic_pullback_of_formalChartPullbacks
     (h0AKX : HasAffineEtaleChartPropertyOfAtlas B S hS (IsWeaklyAdic B S hS))
     (h0AJ3f : HasFormalChartPullbacks B S hS f) (h0AJ3g : HasFormalChartPullbacks B S hS g)
     (hPaff : AffineChartFibreProductStable B S hS (IsWeaklyAdic B S hS))
-    (hset : SatisfiesSetTheoreticCondition B S hS (pullback f g)) :
-    IsLocallyWeaklyAdic B S hS (pullback f g) :=
+    (hset : SatisfiesSetTheoreticCondition B S hS (Limits.pullback f g)) :
+    IsLocallyWeaklyAdic B S hS (Limits.pullback f g) :=
   have h := hasAffineEtaleAtlasWithProperty_pullback_of_formalChartPullbacks
     B S hS (IsWeaklyAdic B S hS) f g hY
     hX.2 hZ.2 h0AKX h0AJ3f h0AJ3g hPaff
@@ -148,8 +150,8 @@ theorem isLocallyAdicStar_pullback_of_formalChartPullbacks
     (h0AKX : HasAffineEtaleChartPropertyOfAtlas B S hS (IsAdicStar B S hS))
     (h0AJ3f : HasFormalChartPullbacks B S hS f) (h0AJ3g : HasFormalChartPullbacks B S hS g)
     (hPaff : AffineChartFibreProductStable B S hS (IsAdicStar B S hS))
-    (hset : SatisfiesSetTheoreticCondition B S hS (pullback f g)) :
-    IsLocallyAdicStar B S hS (pullback f g) :=
+    (hset : SatisfiesSetTheoreticCondition B S hS (Limits.pullback f g)) :
+    IsLocallyAdicStar B S hS (Limits.pullback f g) :=
   have h := hasAffineEtaleAtlasWithProperty_pullback_of_formalChartPullbacks
     B S hS (IsAdicStar B S hS) f g hY
     hX.2 hZ.2 h0AKX h0AJ3f h0AJ3g hPaff
@@ -168,8 +170,8 @@ theorem isLocallyNoetherian_pullback_of_formalChartPullbacks
     (h0AJ3f : HasFormalChartPullbacks B S hS f) (h0AJ3g : HasFormalChartPullbacks B S hS g)
     (hPaff : HasLocallyOfFiniteTypeReduction B S hS f →
       AffineChartFibreProductStable B S hS (IsNoetherian B S hS))
-    (hset : SatisfiesSetTheoreticCondition B S hS (pullback f g)) :
-    IsLocallyNoetherian B S hS (pullback f g) :=
+    (hset : SatisfiesSetTheoreticCondition B S hS (Limits.pullback f g)) :
+    IsLocallyNoetherian B S hS (Limits.pullback f g) :=
   have h := hasAffineEtaleAtlasWithProperty_pullback_of_formalChartPullbacks
     B S hS (IsNoetherian B S hS) f g hY
     hX.2 hZ.2 h0AKX h0AJ3f h0AJ3g (hPaff hfin)
@@ -202,8 +204,8 @@ theorem isLocallyCountablyIndexed_pullback_of_atlasChartLocality {X Y Z : FppfSh
     (hCoproductEtale : CoproductsRepresentableEtale B S hS)
     (h0AJ3f : HasFormalChartPullbacks B S hS f) (h0AJ3g : HasFormalChartPullbacks B S hS g)
     (hPaff : AffineChartFibreProductStable B S hS (IsCountablyIndexed B S hS))
-    (hset : SatisfiesSetTheoreticCondition B S hS (pullback f g)) :
-    IsLocallyCountablyIndexed B S hS (pullback f g) :=
+    (hset : SatisfiesSetTheoreticCondition B S hS (Limits.pullback f g)) :
+    IsLocallyCountablyIndexed B S hS (Limits.pullback f g) :=
   isLocallyCountablyIndexed_pullback_of_formalChartPullbacks B S hS f g hX hY hZ
     (isCountablyIndexed_of_isRepresentableEtale_of_hasAffineEtaleAtlas B S hS h0AJ2
       hCoproductEtale) h0AJ3f h0AJ3g hPaff hset
@@ -211,3 +213,4 @@ theorem isLocallyCountablyIndexed_pullback_of_atlasChartLocality {X Y Z : FppfSh
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

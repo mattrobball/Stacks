@@ -94,8 +94,8 @@ theorem residueFieldAlgebraMap_comp {X Y : Scheme.{u}} {A : CommRingCat.{u}}
   let _ : Algebra A (X.residueField x) :=
     ((Scheme.ΓSpecIso A).inv ≫ (m ≫ hY).appTop ≫ X.Γevaluation x).hom.toAlgebra
   apply Spec.map_injective
-  rw [Spec.map_comp, SpecMap_algebraMap_residueField hY (m x),
-    SpecMap_algebraMap_residueField (m ≫ hY) x, ← Category.assoc, ← Category.assoc,
+  rw [Spec.map_comp, AlgebraicGeometry.SpecMap_algebraMap_residueField hY (m x),
+    AlgebraicGeometry.SpecMap_algebraMap_residueField (m ≫ hY) x, ← Category.assoc, ← Category.assoc,
     Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField m x]
 
 /-- Restricting the base of a residue field along `φ : A ⟶ B` composes the algebra map with
@@ -115,8 +115,8 @@ theorem residueFieldAlgebraMap_specMap {V : Scheme.{u}} {A B : CommRingCat.{u}} 
   let _ : Algebra A (V.residueField v) :=
     ((Scheme.ΓSpecIso A).inv ≫ (hV ≫ Spec.map φ).appTop ≫ V.Γevaluation v).hom.toAlgebra
   apply Spec.map_injective
-  rw [Spec.map_comp, SpecMap_algebraMap_residueField hV v,
-    SpecMap_algebraMap_residueField (hV ≫ Spec.map φ) v, Category.assoc]
+  rw [Spec.map_comp, AlgebraicGeometry.SpecMap_algebraMap_residueField hV v,
+    AlgebraicGeometry.SpecMap_algebraMap_residueField (hV ≫ Spec.map φ) v, Category.assoc]
 
 /-- The comparison map from the residue field at a point `x` to the residue field of the fibre
 of `m` through `x` is a map of `A`-algebras, for the structures cut out on the two residue
@@ -130,7 +130,7 @@ theorem residueFieldAlgebraMap_fiberResidueFieldHom {X Y : Scheme.{u}} {A : Comm
       ((Scheme.ΓSpecIso A).inv ≫ hW.appTop ≫
         (m.fiber (m x)).Γevaluation (m.asFiber x)).hom.toAlgebra
     CommRingCat.ofHom (algebraMap A ((m.fiber (m x)).residueField (m.asFiber x))) =
-      CommRingCat.ofHom (algebraMap A (X.residueField x)) ≫ m.fiberResidueFieldHom x := by
+      CommRingCat.ofHom (algebraMap A (X.residueField x)) ≫ (AlgebraicGeometry.Scheme.Hom.fiberResidueFieldHom m x) := by
   subst hmW
   let _ : Algebra A (X.residueField x) :=
     ((Scheme.ΓSpecIso A).inv ≫ hX.appTop ≫ X.Γevaluation x).hom.toAlgebra
@@ -138,9 +138,9 @@ theorem residueFieldAlgebraMap_fiberResidueFieldHom {X Y : Scheme.{u}} {A : Comm
     ((Scheme.ΓSpecIso A).inv ≫ (m.fiberι (m x) ≫ hX).appTop ≫
       (m.fiber (m x)).Γevaluation (m.asFiber x)).hom.toAlgebra
   apply Spec.map_injective
-  rw [Spec.map_comp, SpecMap_algebraMap_residueField hX x,
-    SpecMap_algebraMap_residueField (m.fiberι (m x) ≫ hX) (m.asFiber x), ← Category.assoc,
-    ← Category.assoc, Scheme.Hom.SpecMap_fiberResidueFieldHom m x]
+  rw [Spec.map_comp, AlgebraicGeometry.SpecMap_algebraMap_residueField hX x,
+    AlgebraicGeometry.SpecMap_algebraMap_residueField (m.fiberι (m x) ≫ hX) (m.asFiber x), ← Category.assoc,
+    ← Category.assoc, AlgebraicGeometry.Scheme.Hom.SpecMap_fiberResidueFieldHom m x]
 
 /-! ### The residue field of an affine scheme at a closed point -/
 
@@ -226,7 +226,7 @@ theorem exists_surjective_residueField_of_isoSpec (R A : Type u) [CommRing R] [C
   have hiso := residueFieldAlgebraMap_comp (Spec.map (CommRingCat.ofHom (algebraMap A R))) hW
     e.hom hfst w
   have hrbij : Function.Bijective (e.hom.residueFieldMap w).hom :=
-    Scheme.Hom.bijective_residueFieldMap e.hom w
+    AlgebraicGeometry.Scheme.Hom.bijective_residueFieldMap e.hom w
   refine ⟨(e.hom.residueFieldMap w).hom.comp
     (algebraMap R ((Spec (.of R)).residueField (e.hom w))), hrbij.surjective.comp hsurj0,
     ?_, ?_⟩
@@ -274,7 +274,7 @@ theorem length_fiberStalk_mul_finInsepDegree_eq {Y Z : Scheme.{u}} (k k' : Type 
       (Y.fromSpecResidueField (N z) ≫ F)
       (Spec.map (CommRingCat.ofHom (algebraMap k k'))) :=
     (IsPullback.of_hasPullback N (Y.fromSpecResidueField (N z))).flip.paste_vert hsq
-  rw [← SpecMap_algebraMap_residueField F (N z)] at hpaste
+  rw [← AlgebraicGeometry.SpecMap_algebraMap_residueField F (N z)] at hpaste
   let e : N.fiber (N z) ≅ Spec (.of (k' ⊗[k] (Y.residueField (N z)))) :=
     hpaste.flip.isoPullback ≪≫ pullbackSpecIso k k' (Y.residueField (N z))
   have hfst : e.hom ≫ Spec.map (CommRingCat.ofHom
@@ -297,7 +297,7 @@ theorem length_fiberStalk_mul_finInsepDegree_eq {Y Z : Scheme.{u}} (k k' : Type 
   have hfib := residueFieldAlgebraMap_fiberResidueFieldHom p' N z (N.fiberι (N z) ≫ p') rfl
   let ρ : (Z.residueField z : Type u) ≃+*
       ((N.fiber (N z)).residueField (N.asFiber z) : Type u) :=
-    RingEquiv.ofBijective (N.fiberResidueFieldHom z).hom (N.bijective_fiberResidueFieldHom z)
+    RingEquiv.ofBijective ((AlgebraicGeometry.Scheme.Hom.fiberResidueFieldHom N z)).hom ((AlgebraicGeometry.Scheme.Hom.bijective_fiberResidueFieldHom N z))
   have hker : RingHom.ker (ρ.symm.toRingHom.comp φ₀) = q.asIdeal :=
     (RingHom.ker_comp_of_injective φ₀ (by exact ρ.symm.injective)).trans hker0
   have hcomm : ∀ a : k', (ρ.symm.toRingHom.comp φ₀)

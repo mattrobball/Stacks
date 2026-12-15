@@ -73,7 +73,7 @@ universe `max u v`, where the monoidal structure the right unit law reads off is
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry
 
 universe u v w d
 

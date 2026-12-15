@@ -91,8 +91,8 @@ theorem chowPush_copy_cap_heq {A B Y : Scheme.{u}} {sA : A ⟶ C.S} [LocallyOfFi
     {G : GysinSystem C} {F F' : A ⟶ Y} [LocallyOfFiniteType F] [LocallyOfFiniteType F']
     (hFF' : F = F') (hF : F ≫ sY = sA) (hF' : F' ≫ sY = sA) {p p' : ℤ} (hpp' : p = p')
     (c : BivariantClass C G sA sY F hF p) {V : Scheme.{u}} (g : V ⟶ Y) [LocallyOfFiniteType g]
-    (φ : pullback F' g ⟶ B) [IsProper φ] (hφ : φ ≫ sB = pullback.fst F' g ≫ sA)
-    (ψ : pullback F g ⟶ B) [IsProper ψ] (hψ : ψ ≫ sB = pullback.fst F g ≫ sA)
+    (φ : Limits.pullback F' g ⟶ B) [IsProper φ] (hφ : φ ≫ sB = pullback.fst F' g ≫ sA)
+    (ψ : Limits.pullback F g ⟶ B) [IsProper ψ] (hψ : ψ ≫ sB = pullback.fst F g ≫ sA)
     (hφψ : (pullback.congrHom hFF' rfl).hom ≫ φ = ψ) (k : ℤ) (α : chowGroup C (g ≫ sY) k) :
     chowPush C _ sB φ hφ (k - p') ((BivariantClass.copy C G sA sY hFF' hF hF' hpp' c).cap g k α) ≍
       chowPush C _ sB ψ hψ (k - p) (c.cap g k α) := by
@@ -106,7 +106,7 @@ theorem chowPush_copy_cap_heq {A B Y : Scheme.{u}} {sA : A ⟶ C.S} [LocallyOfFi
 /-- For `π : I ⟶ X`, `z : Z ⟶ X` and `g : V ⟶ X`, the morphism
 `(I ×_X Z) ×_I (I ×_X V) ⟶ Z ×_X V` induced by the two projections. -/
 def exceptionalBaseChangeMap {I X Z V : Scheme.{u}} (π : I ⟶ X) (z : Z ⟶ X) (g : V ⟶ X) :
-    pullback (pullback.fst π z) (pullback.fst π g) ⟶ pullback z g :=
+    Limits.pullback (pullback.fst π z) (pullback.fst π g) ⟶ Limits.pullback z g :=
   pullback.lift (pullback.fst _ _ ≫ pullback.snd π z) (pullback.snd _ _ ≫ pullback.snd π g) (by
     rw [Category.assoc, ← pullback.condition, ← Category.assoc, pullback.condition,
       Category.assoc, pullback.condition, Category.assoc])
@@ -195,7 +195,7 @@ theorem TotalChowClass.idRule_res_apply_heq {Y Y' : Scheme.{u}} {sY : Y ⟶ C.S}
 morphism to the base, lies over the base. -/
 theorem pullbackFst_comp_structure_of_comp_snd {S X₁ X₂ Z₁ Z₂ V : Scheme.{u}} {f₁ : X₁ ⟶ S}
     {f₂ : X₂ ⟶ S} (z₁ : Z₁ ⟶ X₁) (z₂ : Z₂ ⟶ X₂) {g₁ : V ⟶ X₁} {g₂ : V ⟶ X₂}
-    (hT : g₁ ≫ f₁ = g₂ ≫ f₂) (ψ : pullback z₁ g₁ ⟶ pullback z₂ g₂)
+    (hT : g₁ ≫ f₁ = g₂ ≫ f₂) (ψ : Limits.pullback z₁ g₁ ⟶ Limits.pullback z₂ g₂)
     (hψ : ψ ≫ pullback.snd z₂ g₂ = pullback.snd z₁ g₁) :
     ψ ≫ (pullback.fst z₂ g₂ ≫ (z₂ ≫ f₂)) = pullback.fst z₁ g₁ ≫ (z₁ ≫ f₁) := by
   rw [pullback.condition_assoc, reassoc_of% hψ, ← hT, ← pullback.condition_assoc]
@@ -305,7 +305,7 @@ theorem modificationExtension_cap_first
 `n : Y ⟶ E` is the operation of `q` on `Y ⟶ E ⟶ W_∞ ⟶ W`. -/
 theorem modificationRestriction_idRule_heq
     (q : chowCohomologyComponent C (gysinSystemOfInvertible C) (modificationProjection f b ≫ f) p)
-    {Y : Scheme.{u}} (n : Y ⟶ pullback (modificationProjectionAtInfinity f b) z)
+    {Y : Scheme.{u}} (n : Y ⟶ Limits.pullback (modificationProjectionAtInfinity f b) z)
     [LocallyOfFiniteType n] (k : ℤ)
     (α : chowGroup C (n ≫ (pullback.fst (modificationProjectionAtInfinity f b) z ≫
       modificationProjectionAtInfinity f b ≫ f)) k)
@@ -391,8 +391,8 @@ variable {X₁ X₂ W₁ W₂ Z₁ Z₂ T₁ T₂ : Scheme.{u}}
     (modificationProjection f₂ b₂ ≫ f₂) p}
   {κW : W₁ ⟶ W₂} [LocallyOfFiniteType κW]
   {κ : modificationFibreAtInfinity f₁ b₁ ⟶ modificationFibreAtInfinity f₂ b₂}
-  {eκ : pullback (modificationProjectionAtInfinity f₁ b₁) z₁ ⟶
-    pullback (modificationProjectionAtInfinity f₂ b₂) z₂} [LocallyOfFiniteType eκ]
+  {eκ : Limits.pullback (modificationProjectionAtInfinity f₁ b₁) z₁ ⟶
+    Limits.pullback (modificationProjectionAtInfinity f₂ b₂) z₂} [LocallyOfFiniteType eκ]
   {lT : T₁ ⟶ T₂} [LocallyOfFiniteType lT]
 
 omit [LocallyOfFiniteType f₁] [LocallyOfFiniteType f₂] [IsProper b₁] [IsProper b₂]
@@ -580,13 +580,13 @@ theorem localizedModificationClass_cap_comparison
       pullback.snd (modificationProjection f₁ b₁) g₁)
     (hφ : φ ≫ modificationBaseChangeToRelativeLine f₂ b₂ g₂ =
       modificationBaseChangeToRelativeLine f₁ b₁ g₁)
-    (φInf : pullback (modificationProjectionAtInfinity f₁ b₁) g₁ ⟶
-      pullback (modificationProjectionAtInfinity f₂ b₂) g₂) [IsProper φInf]
+    (φInf : Limits.pullback (modificationProjectionAtInfinity f₁ b₁) g₁ ⟶
+      Limits.pullback (modificationProjectionAtInfinity f₂ b₂) g₂) [IsProper φInf]
     (hφInf : φInf ≫ modificationInfinityBaseChange f₂ b₂ g₂ =
       modificationInfinityBaseChange f₁ b₁ g₁ ≫ φ)
     (hφκ : φInf ≫ pullback.fst (modificationProjectionAtInfinity f₂ b₂) g₂ =
       pullback.fst (modificationProjectionAtInfinity f₁ b₁) g₁ ≫ κ)
-    (ψ : pullback z₁ g₁ ⟶ pullback z₂ g₂) [IsProper ψ]
+    (ψ : Limits.pullback z₁ g₁ ⟶ Limits.pullback z₂ g₂) [IsProper ψ]
     (hψ : ψ ≫ pullback.snd z₂ g₂ = pullback.snd z₁ g₁) (k : ℤ) (α : chowGroup C (g₁ ≫ f₁) k) :
     chowPush C _ _ ψ (pullbackFst_comp_structure_of_comp_snd z₁ z₂ hT ψ hψ) (k - p)
         ((localizedModificationClass (gysinAtInfinityData C f₁ b₁ hA₁) z₁ t₁ hT₁ hq₁).cap
@@ -787,8 +787,8 @@ theorem localizedModificationClass_eq_of_modification
     exact hq.idRule_eq_zero _ _ hm k _
   rw [localizedModificationClass_eq _ z t' (pullback.snd t κ) hT' hT'' hq' hq'']
   refine BivariantClass.ext _ _ _ _ _ _ _ fun {V} v _ k α ↦ ?_
-  let eκ : pullback (modificationProjectionAtInfinity f (g ≫ b)) z ⟶
-      pullback (modificationProjectionAtInfinity f b) z :=
+  let eκ : Limits.pullback (modificationProjectionAtInfinity f (g ≫ b)) z ⟶
+      Limits.pullback (modificationProjectionAtInfinity f b) z :=
     pullback.map _ z _ z κ (𝟙 Z) (𝟙 X) (by rw [Category.comp_id, hκπ]) (by simp)
   have : LocallyOfFiniteType eκ := by
     have : LocallyOfFiniteType (eκ ≫ pullback.snd (modificationProjectionAtInfinity f b) z) := by

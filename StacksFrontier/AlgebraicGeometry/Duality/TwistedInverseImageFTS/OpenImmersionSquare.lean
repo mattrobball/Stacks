@@ -25,7 +25,7 @@ and `(j')^! ≅ (j')^*` by [Stacks, Tag 0AU0].
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -35,10 +35,10 @@ universe u
 
 namespace Stacks.Duality
 
-variable {S : Scheme.{u}} [IsNoetherian S] {U X V Y : FTS S} (j : U ⟶ X) (f : X ⟶ Y)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {U X V Y : AlgebraicGeometry.FTS S} (j : U ⟶ X) (f : X ⟶ Y)
   (g : U ⟶ V) (j' : V ⟶ Y) [IsOpenImmersion j.left] [IsOpenImmersion j'.left]
-  (w : j ≫ f = g ≫ j') (cf : CompactificationOf (Over.mk f.left))
-  (cg : CompactificationOf (Over.mk g.left))
+  (w : j ≫ f = g ≫ j') (cf : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
+  (cg : AlgebraicGeometry.CompactificationOf (Over.mk g.left))
 
 /-- **Stacks Project, Tag 0G4J (Lemma 48.17.2).** In Situation 48.16.1 let
 `j : U ⟶ X`, `j' : V ⟶ Y` be open immersions and `f : X ⟶ Y`, `g : U ⟶ V` morphisms of

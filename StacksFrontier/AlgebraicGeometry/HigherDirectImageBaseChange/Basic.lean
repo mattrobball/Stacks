@@ -70,7 +70,7 @@ attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDeriv
 ([Stacks, Tag 09T0]). -/
 public theorem rightAcyclic_pushforward_obj_injective {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (I : X.Modules) [hI : Injective I] :
-    (Scheme.Modules.pushforward g).rightAcyclic ((Scheme.Modules.pushforward f).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward g) ((Scheme.Modules.pushforward f).obj I)) :=
   @Stacks.RelativeLeray.rightAcyclic_modulePushforward_obj_injective _ _ _ f.toLRSHom.toShHom
     g.toLRSHom.toShHom I hI
 
@@ -79,7 +79,7 @@ composable morphisms of schemes ([Stacks, Tag 015M]). -/
 public instance isIso_rightDerivedPlusCompTrans {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
     IsIso (Stacks.DerivedIndexing.rightDerivedPlusCompTrans (Scheme.Modules.pushforward f)
       (Scheme.Modules.pushforward g)) :=
-  (Functor.isIso_iff_rightAcyclic_obj_injective _ _ _
+  (CategoryTheory.Functor.isIso_iff_rightAcyclic_obj_injective _ _ _
     (Stacks.DerivedIndexing.rightDerivedPlusCompTrans_fac _ _)).2 fun I hI =>
     haveI : Injective I := hI
     rightAcyclic_pushforward_obj_injective f g I
@@ -119,8 +119,8 @@ public def squareDerivedTrans :
 
 section CommShift
 
-attribute [local instance] Functor.commShiftRightDerivedFunctorPlus
-  Functor.natTransCommShiftRightDerivedFunctorPlusUnit
+attribute [local instance] DerivedIndexing.commShiftRightDerivedFunctorPlus
+  DerivedIndexing.natTransCommShiftRightDerivedFunctorPlusUnit
 
 /-- The comparison of right derived functors of the square commutes with the shift. -/
 public instance natTransCommShift_squareDerivedTrans :
@@ -224,9 +224,9 @@ public theorem rightDerivedPlusUnitSingle_comp_derivedBaseChange (F : X.Modules)
 followed by the co-edge morphism `R^q(g ∘ f')_* ⟶ g_* ∘ R^q f'_*`. -/
 public def pairBaseChange {M : X.Modules} {M' : X'.Modules}
     (φ : M ⟶ (Scheme.Modules.pushforward g').obj M') (q : ℕ) :
-    ((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj M ⟶
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (q : ℤ))).obj M ⟶
       (Scheme.Modules.pushforward g).obj
-        (((Scheme.Modules.pushforward f').rightDerivedPlus (q : ℤ)).obj M') :=
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f') (q : ℤ))).obj M') :=
   (DerivedCategory.Plus.homologyFunctor S.Modules (q : ℤ)).map
       (Stacks.DerivedIndexing.derivedPairMap (Scheme.Modules.pushforward g')
         (Scheme.Modules.pushforward f)
@@ -241,7 +241,7 @@ public theorem pairBaseChange_comp_map {M : X.Modules} {M₁ M₂ : X'.Modules}
     pairBaseChange f g f' g' w (φ ≫ (Scheme.Modules.pushforward g').map ψ) q =
       pairBaseChange f g f' g' w φ q ≫
         (Scheme.Modules.pushforward g).map
-          (((Scheme.Modules.pushforward f').rightDerivedPlus (q : ℤ)).map ψ) := by
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f') (q : ℤ))).map ψ) := by
   have h := Stacks.DerivedIndexing.derivedPairMap_naturality (Scheme.Modules.pushforward g')
     (Scheme.Modules.pushforward f) (Scheme.Modules.pushforward f' ⋙ Scheme.Modules.pushforward g)
     (squareDerivedTrans f g f' g' w) φ (φ ≫ (Scheme.Modules.pushforward g').map ψ) (𝟙 M) ψ
@@ -358,8 +358,8 @@ public theorem rightDerivedPlusZeroIso_inv_comp_pairBaseChange {M : X.Modules} {
 `R^q f_* F ⟶ g_* R^q f'_*(g'^* F)`, the degree-`q` cohomology of `derivedBaseChange`, followed by
 the co-edge morphism `R^q(g ∘ f')_* ⟶ g_* ∘ R^q f'_*`. -/
 public def higherBaseChangeAdj (q : ℕ) :
-    (Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ) ⟶
-      Scheme.Modules.pullback g' ⋙ (Scheme.Modules.pushforward f').rightDerivedPlus (q : ℤ) ⋙
+    (CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (q : ℤ)) ⟶
+      Scheme.Modules.pullback g' ⋙ (CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f') (q : ℤ)) ⋙
         Scheme.Modules.pushforward g where
   app F := pairBaseChange f g f' g' w
     ((Scheme.Modules.pullbackPushforwardAdjunction g').unit.app F) q
@@ -380,8 +380,8 @@ public def higherBaseChangeAdj (q : ℕ) :
 commutative square of schemes, adjoint to `higherBaseChangeAdj`. -/
 public def higherBaseChange (q : ℕ) (F : X.Modules) :
     (Scheme.Modules.pullback g).obj
-        (((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj F) ⟶
-      ((Scheme.Modules.pushforward f').rightDerivedPlus (q : ℤ)).obj
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (q : ℤ))).obj F) ⟶
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f') (q : ℤ))).obj
         ((Scheme.Modules.pullback g').obj F) :=
   ((Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv _ _).symm
     ((higherBaseChangeAdj f g f' g' w q).app F)
@@ -389,10 +389,10 @@ public def higherBaseChange (q : ℕ) (F : X.Modules) :
 /-- **The base change map on higher direct images is natural in the module.** -/
 public theorem higherBaseChange_naturality (q : ℕ) {F₁ F₂ : X.Modules} (φ : F₁ ⟶ F₂) :
     (Scheme.Modules.pullback g).map
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).map φ) ≫
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (q : ℤ))).map φ) ≫
         higherBaseChange f g f' g' w q F₂ =
       higherBaseChange f g f' g' w q F₁ ≫
-        ((Scheme.Modules.pushforward f').rightDerivedPlus (q : ℤ)).map
+        ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f') (q : ℤ))).map
           ((Scheme.Modules.pullback g').map φ) := by
   exact (Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv_naturality_right_square _ _ _ _
     ((higherBaseChangeAdj f g f' g' w q).naturality φ)

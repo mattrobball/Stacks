@@ -44,9 +44,10 @@ pushout: the class of `𝒪'` already is the class of its pushout along its idea
 * [Stacks Project, Tag 0GPZ](https://stacks.math.columbia.edu/tag/0GPZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory TopologicalSpace
 open Stacks.Sites.Conormal (IdealRestriction kernelIdeal kernelIdeal_le_comap hom_of_comp_eq
   presentationScalar)
 open Stacks.Sites.SqZeroPullback
@@ -255,3 +256,4 @@ end FibreExtensionData
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

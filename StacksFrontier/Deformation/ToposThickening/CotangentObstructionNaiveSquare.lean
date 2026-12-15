@@ -24,13 +24,15 @@ simplicial.
 * [Stacks Project, Tag 08US](https://stacks.math.columbia.edu/tag/08US)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe u v w
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {A A' B B' : Sheaf J CommRingCat.{max u v w}} {f : A ⟶ B} {f' : A' ⟶ B'} {a : A ⟶ A'}
@@ -81,3 +83,4 @@ theorem squareCotangentTermMap_comp_naiveComparisonNegOne
 end CategoryTheory.Sheaf
 
 end
+end Stacks

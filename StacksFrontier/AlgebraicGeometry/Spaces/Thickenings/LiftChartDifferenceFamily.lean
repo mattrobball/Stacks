@@ -163,15 +163,17 @@ hypothesis it carries stays where it is.
 * [Stacks Project, Tag 061D](https://stacks.math.columbia.edu/tag/061D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
   {Bb X' Y : AlgebraicSpaces C S hS}
 
 /-- **The chart-free difference of two lifts, as a candidate difference family.**  At an étale
@@ -205,3 +207,4 @@ def chartLiftDifferenceFamily (p : X' ⟶ Bb) (q : Y ⟶ Bb) (Z : ClosedSubspace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

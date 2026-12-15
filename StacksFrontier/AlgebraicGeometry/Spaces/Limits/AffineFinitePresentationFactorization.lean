@@ -50,17 +50,19 @@ presentation over `Y` because both it and `Y` are locally of finite presentation
 * [Stacks Project, Tag 0262](https://stacks.math.columbia.edu/tag/0262)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Descent of a morphism to an algebraic space along a surjective étale morphism of
 schemes.** Let `π : P ⟶ Q` be a morphism of the big fppf site of `S` whose underlying morphism
@@ -74,7 +76,7 @@ presentation descends to `ψ` by Stacks 06NR, since `π` is surjective as a map 
 theorem exists_desc_of_surjective_etale
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     {P Q R : BigFppfOver B S hS} (π : P ⟶ Q)
-    (hπs : Surjective ((BigFppfOver.toScheme B S hS).map π))
+    (hπs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map π))
     (hπe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map π))
     (s t : R ⟶ P) (hR : IsPullback (yoneda.map s) (yoneda.map t) (yoneda.map π) (yoneda.map π))
     (φ : yoneda.obj P ⟶ Y) (hφ : yoneda.map s ≫ φ = yoneda.map t ≫ φ) :
@@ -82,11 +84,11 @@ theorem exists_desc_of_surjective_etale
       (IsLocallyOfFinitePresentation B S hS φ → IsLocallyOfFinitePresentation B S hS ψ) := by
   have hQ := isAlgebraicSpace_yoneda B S hS Q
   have hπs' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (yoneda.map π) :=
     (presheaf_yoneda_map_iff B S hS inferInstance π).2 hπs
   have hπe' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (yoneda.map π) :=
     (presheaf_yoneda_map_etale_iff B S hS π).2 hπe
   obtain ⟨hRsh, hUsh, ⟨hc⟩⟩ :=
@@ -110,9 +112,9 @@ theorem exists_desc_of_surjective_etale
 to `S` is locally of finite presentation is locally of finite presentation as a morphism of
 algebraic spaces to the terminal presheaf. -/
 theorem isLocallyOfFinitePresentation_terminal_from_yoneda (U : BigFppfOver B S hS)
-    (hU : LocallyOfFinitePresentation (B.inclusion.map U.hom)) :
+    (hU : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map U.hom)) :
     IsLocallyOfFinitePresentation B S hS (terminal.from (yoneda.obj U)) := by
-  have hmap : LocallyOfFinitePresentation
+  have hmap : AlgebraicGeometry.LocallyOfFinitePresentation
       ((BigFppfOver.toScheme B S hS).map (terminal.from U)) := by
     rw [← Category.comp_id ((BigFppfOver.toScheme B S hS).map (terminal.from U)),
       ← Iso.hom_inv_id (toSchemeTerminalIso B S hS), ← Category.assoc,
@@ -145,7 +147,7 @@ presentation. -/
 private theorem isLocallyOfFinitePresentation_of_yoneda_of_terminal
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     (hYlfp : IsLocallyOfFinitePresentation B S hS (terminal.from Y))
-    (U : BigFppfOver B S hS) (hU : LocallyOfFinitePresentation (B.inclusion.map U.hom))
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map U.hom))
     (ι : yoneda.obj U ⟶ Y) : IsLocallyOfFinitePresentation B S hS ι := by
   have hT : IsAlgebraicSpace B S hS (⊤_ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)) :=
     isAlgebraicSpace_of_iso B S hS (yonedaTerminalIso B S hS)
@@ -159,8 +161,8 @@ private theorem isLocallyOfFinitePresentation_of_yoneda_of_terminal
 /-- Given a morphism of schemes `f : X ⟶ T` and a point `x` of `X`, there are an affine open
 `T₀` of `T` containing `f x` and an affine open `X₀` of `X` containing `x` with
 `X₀ ≤ f ⁻¹ᵁ T₀`. -/
-private theorem exists_isAffine_opens_le_preimage {X T : Scheme.{u}} (f : X ⟶ T) (x : X) :
-    ∃ (T₀ : T.Opens) (X₀ : X.Opens), IsAffine T₀.toScheme ∧ IsAffine X₀.toScheme ∧
+private theorem exists_isAffine_opens_le_preimage {X T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ T) (x : X) :
+    ∃ (T₀ : T.Opens) (X₀ : X.Opens), AlgebraicGeometry.IsAffine T₀.toScheme ∧ AlgebraicGeometry.IsAffine X₀.toScheme ∧
       f x ∈ T₀ ∧ x ∈ X₀ ∧ X₀ ≤ f ⁻¹ᵁ T₀ := by
   obtain ⟨-, ⟨T₀, hT₀, rfl⟩, hxT₀, -⟩ :=
     T.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f x)) isOpen_univ
@@ -191,9 +193,9 @@ theorem exists_affine_isLocallyOfFinitePresentation_factorization_of_terminal
     (g : yoneda.obj Z₀ ⟶ Y) (z : points B S hS (yoneda.obj Z₀)) :
     ∃ (U V : BigFppfOver B S hS) (ι : yoneda.obj U ⟶ Y) (pV : V ⟶ Z₀)
       (v : points B S hS (yoneda.obj V)) (α₀ : V ⟶ U),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
       IsLocallyOfFinitePresentation B S hS ι ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
       AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map pV) ∧
       pointsMap B S hS (yoneda.obj V) (yoneda.map pV) v = z ∧
       yoneda.map pV ≫ g = yoneda.map α₀ ≫ ι := by
@@ -208,22 +210,22 @@ theorem exists_affine_isLocallyOfFinitePresentation_factorization_of_terminal
   obtain ⟨v, hv⟩ := exists_pointsMap_yonedaMap_eq_of_mem_range B S hS pV z (by
     rw [hpV]
     exact ⟨⟨x, hxV⟩, rfl⟩)
-  have hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hVO
+  have hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hVO
   -- the affine open of `S` as a spectrum
   let R : CommRingCat.{u} := Γ(S₀.toScheme, ⊤)
-  have hR : B.Contains (Spec R) := by
-    change (Spec R).size < B.cutoff
+  have hR : B.Contains (AlgebraicGeometry.Spec R) := by
+    change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec R)) < B.cutoff
     rw [← Scheme.size_congr S₀.toScheme.isoSpec]
     exact Scheme.size_lt_of_isOpenImmersion S₀.ι hS
-  let r : Spec R ⟶ S := S₀.toScheme.isoSpec.inv ≫ S₀.ι
-  have : LocallyOfFinitePresentation r := by
+  let r : AlgebraicGeometry.Spec R ⟶ S := S₀.toScheme.isoSpec.inv ≫ S₀.ι
+  have : AlgebraicGeometry.LocallyOfFinitePresentation r := by
     dsimp only [r]
     infer_instance
-  let q : VO.toScheme ⟶ Spec R := πZ.resLE S₀ VO hle ≫ S₀.toScheme.isoSpec.hom
+  let q : VO.toScheme ⟶ AlgebraicGeometry.Spec R := πZ.resLE S₀ VO hle ≫ S₀.toScheme.isoSpec.hom
   have hq : q ≫ r = B.inclusion.map V.hom := show q ≫ r = VO.ι ≫ πZ by
-    simp only [q, r, Category.assoc, Iso.hom_inv_id_assoc, Scheme.Hom.resLE_comp_ι]
+    simp only [q, r, Category.assoc, Iso.hom_inv_id_assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
   -- `V` as a cofiltered limit of affine objects locally of finite presentation over `S`
-  have : IsAffine V.left.obj := hVaff
+  have : AlgebraicGeometry.IsAffine V.left.obj := hVaff
   obtain ⟨I, hI, hco, D, c', e, ⟨hc'⟩, hfp⟩ :=
     Stack.exists_isLimit_affine_locallyOfFinitePresentation B S hS V R hR r q hq
   let D' : I ⥤ BigFppfOver B S hS := D ⋙ BigAffineFppf.inclusion B S hS
@@ -248,3 +250,4 @@ theorem exists_affine_isLocallyOfFinitePresentation_factorization_of_terminal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

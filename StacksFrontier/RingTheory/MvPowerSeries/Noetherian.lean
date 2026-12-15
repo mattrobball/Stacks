@@ -19,6 +19,7 @@ The variables are indexed by `Fin n`; this is equivalent to the version for an a
 index type, since every finite type is in bijection with some `Fin n`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open MvPowerSeries
@@ -173,3 +174,4 @@ theorem mvPowerSeries_fin_isNoetherianRing
       ((reindexRingEquiv R (finSuccEquiv n)).trans (optionVarSplitEquiv R)).symm
 
 end
+end Stacks

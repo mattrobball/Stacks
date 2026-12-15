@@ -41,15 +41,17 @@ statement with nothing carried.
 * [Stacks Project, Tag 06PK](https://stacks.math.columbia.edu/tag/06PK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 06PK.** Let a group algebraic space `G` over an algebraic space `B` act on an
 algebraic space `X` over `B`. The quotient stack `[X/G]` of the action groupoid of
@@ -65,7 +67,7 @@ biconditional of **Stacks 06PJ** it takes supplied by
 `AlgebraicGeometry.Stack.isAlgebraicStack_quotientStack_iff_restrictionAlong`. -/
 @[stacks 06PK "the full criterion, for any action groupoid construction of Stacks 0444"]
 theorem isAlgebraicStack_quotientStack_action_iff_exists_cover
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X : Over B.obj) [GrpObj G] [ModObj G X]
     (hG : IsAlgebraicSpace C S hS G.left) (hX : IsAlgebraicSpace C S hS X.left)
@@ -93,7 +95,7 @@ biconditional of Stacks 06PJ it takes supplied as in
 `AlgebraicGeometry.Stack.isAlgebraicStack_quotientStack_action_iff_exists_cover`. -/
 @[stacks 06PK "the full criterion, for the action groupoid of Stacks 0444 that the library builds"]
 theorem isAlgebraicStack_quotientStack_groupoidOfAction_iff_exists_cover
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G X : Over B.obj) [GrpObj G] [ModObj G X]
     (hG : IsAlgebraicSpace C S hS G.left) (hX : IsAlgebraicSpace C S hS X.left) :
@@ -113,3 +115,4 @@ theorem isAlgebraicStack_quotientStack_groupoidOfAction_iff_exists_cover
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

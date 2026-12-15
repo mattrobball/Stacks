@@ -193,7 +193,7 @@ for each `l`, pick `k`, `σ : k ⟶ j`, `τ : k ⟶ l` from cofinality with
 `F τ = F σ ≫ s ≫ p_l`, and compute
 `d_l = d_k ≫ F τ = d_k ≫ F σ ≫ s ≫ p_l = d_j ≫ s ≫ p_l`. It is the only one: if
 `u ≫ p_l = d_l` for all `l`, then `u = u ≫ (p_j ≫ s) = d_j ≫ s` by the retraction clause. -/
-def IsEssentiallyConstantWith.isLimit (h : IsEssentiallyConstantWith F c j s) : IsLimit c where
+def _root_.Stacks.CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith.isLimit (h : Stacks.CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith F c j s) : IsLimit c where
   lift t := t.π.app j ≫ s
   fac t l := by
     obtain ⟨k, σ, τ, hkστ⟩ := h.cofinal l
@@ -217,9 +217,9 @@ by the inverse of `c.π.app (op n)`.
 index `l` take `k = max n l.unop`, where the projection is invertible too; cancelling the
 epimorphism `c.π.app (op k)` and using the cone's naturality twice turns both sides of the
 required equation into `c.π.app l`. -/
-theorem exists_isEssentiallyConstantWith_of_isIso_π (c : Cone F) (n : ℕ)
+theorem _root_.Stacks.CategoryTheory.EssentiallyConstantPro.exists_isEssentiallyConstantWith_of_isIso_π (c : Cone F) (n : ℕ)
     (h : ∀ m : ℕ, n ≤ m → IsIso (c.π.app (op m))) :
-    ∃ (j : ℕᵒᵖ) (s : F.obj j ⟶ c.pt), IsEssentiallyConstantWith F c j s := by
+    ∃ (j : ℕᵒᵖ) (s : F.obj j ⟶ c.pt), Stacks.CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith F c j s := by
   have hn := h n le_rfl
   refine ⟨op n, inv (c.π.app (op n)), IsIso.hom_inv_id _, fun l => ?_⟩
   have hk := h (max n l.unop) (le_max_left n l.unop)
@@ -235,8 +235,8 @@ section MittagLeffler
 variable {C : Type*} [Category C] [Abelian C] {F : ℕᵒᵖ ⥤ C} {c : Cone F} {j : ℕᵒᵖ}
   {s : F.obj j ⟶ c.pt}
 
-private theorem transitionImage_eq_imageSubobject (i k : ℕ) (h : i ≤ k) :
-    transitionImage F i k h = imageSubobject (F.map (homOfLE h).op) := rfl
+private theorem _root_.Stacks.CategoryTheory.EssentiallyConstantPro.transitionImage_eq_imageSubobject (i k : ℕ) (h : i ≤ k) :
+    Stacks.transitionImage F i k h = imageSubobject (F.map (homOfLE h).op) := rfl
 
 /-- **An essentially constant inverse system over an abelian category is Mittag-Leffler.**
 
@@ -245,8 +245,8 @@ map `A_c → A_i` factors as `A_c → A_j → c.pt → A_i`, so its image is con
 the projection `p_i : c.pt → A_i`. Conversely `p_i = p_k ≫ (A_k → A_i)` for every `k ≥ i`, so the
 image of `p_i` is contained in the image of every transition map into `A_i`. Since the images of
 the transition maps into `A_i` decrease, they are all equal to the image of `p_i` from `c` on. -/
-theorem IsEssentiallyConstantWith.isMittagLefflerCategorical
-    (h : IsEssentiallyConstantWith F c j s) : IsMittagLefflerCategorical F := by
+theorem _root_.Stacks.CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith.isMittagLefflerCategorical
+    (h : Stacks.CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith F c j s) : Stacks.IsMittagLefflerCategorical F := by
   intro i
   obtain ⟨k, σ, τ, hkστ⟩ := h.cofinal (op i)
   have hik : i ≤ k.unop := leOfHom τ.unop
@@ -261,7 +261,7 @@ theorem IsEssentiallyConstantWith.isMittagLefflerCategorical
     (key s (c.π.app (op i)) rfl)
   have hle₃ := key (c.π.app (op m)) (F.map (homOfLE (hik.trans hkm)).op)
     (e := c.π.app (op i)) (c.w _).symm
-  rw [transitionImage_eq_imageSubobject, transitionImage_eq_imageSubobject]
+  rw [Stacks.CategoryTheory.EssentiallyConstantPro.transitionImage_eq_imageSubobject, Stacks.CategoryTheory.EssentiallyConstantPro.transitionImage_eq_imageSubobject]
   exact le_antisymm hle₁ (hle₂.trans hle₃)
 
 end MittagLeffler
@@ -384,7 +384,7 @@ private theorem smul_eq_zero_of_isEssentiallyConstantWith
     (H : ModuleCat.{max u v} A ⥤ ModuleCat.{max u v} A) [Functor.Linear A H]
     {G : ℕᵒᵖ ⥤ ModuleCat.{max u v} A} (c : Cone G) (n : ℕᵒᵖ) {a : A}
     (hq : a • c.π.app n = 0) {σ : (G ⋙ H).obj n ⟶ (H.mapCone c).pt}
-    (h : EssentiallyConstantPro.IsEssentiallyConstantWith (G ⋙ H) (H.mapCone c) n σ)
+    (h : CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith (G ⋙ H) (H.mapCone c) n σ)
     (z : (H.mapCone c).pt) : a • z = 0 := by
   have hret : H.map (c.π.app n) ≫ σ = 𝟙 (H.obj c.pt) := h.retraction
   have hmapzero : H.map (0 : ((Functor.const ℕᵒᵖ).obj c.pt).obj n ⟶ G.obj n) = 0 := by
@@ -405,7 +405,7 @@ theorem exists_pow_smul_eq_zero_of_isEssentiallyConstantWith (I : Ideal A) (i : 
     (M : ModuleCat.{max u v} A) {j : ℕᵒᵖ}
     {σ : (localCohomologyAdicTower.{u, v} A T I i M).obj j ⟶
       (localCohomologyWithSupportInModuleFunctor.{u, v} A T i).obj M}
-    (h : EssentiallyConstantPro.IsEssentiallyConstantWith
+    (h : CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith
       (localCohomologyAdicTower.{u, v} A T I i M) (localCohomologyAdicCone.{u, v} A T I i M)
       j σ) :
     ∃ n : ℕ, ∀ a ∈ I ^ n,
@@ -421,7 +421,7 @@ def isLimit_localCohomologyAdicCone_of_isEssentiallyConstantWith (I : Ideal A) (
     (M : ModuleCat.{max u v} A) {j : ℕᵒᵖ}
     {σ : (localCohomologyAdicTower.{u, v} A T I i M).obj j ⟶
       (localCohomologyWithSupportInModuleFunctor.{u, v} A T i).obj M}
-    (h : EssentiallyConstantPro.IsEssentiallyConstantWith
+    (h : CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith
       (localCohomologyAdicTower.{u, v} A T I i M) (localCohomologyAdicCone.{u, v} A T I i M)
       j σ) :
     IsLimit (localCohomologyAdicCone.{u, v} A T I i M) :=
@@ -439,7 +439,7 @@ this range follow by composing with the implications above. -/
 constant with value H^i_T(M) = 0"]
 theorem isEssentiallyConstantWith_localCohomologyAdicCone_of_neg (I : Ideal A) (i : ℤ)
     (hi : i < 0) (M : ModuleCat.{max u v} A) :
-    EssentiallyConstantPro.IsEssentiallyConstantWith
+    CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith
       (localCohomologyAdicTower.{u, v} A T I i M) (localCohomologyAdicCone.{u, v} A T I i M)
       (op 0) 0 where
   retraction :=
@@ -468,10 +468,10 @@ theorem exists_isEssentiallyConstantWith_localCohomologyAdicCone_of_pow_smul_top
     (hN : I ^ N • (⊤ : Submodule A M) = ⊥) :
     ∃ (j : ℕᵒᵖ) (σ : (localCohomologyAdicTower.{u, v} A T I i M).obj j ⟶
         (localCohomologyAdicCone.{u, v} A T I i M).pt),
-      EssentiallyConstantPro.IsEssentiallyConstantWith
+      CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith
         (localCohomologyAdicTower.{u, v} A T I i M) (localCohomologyAdicCone.{u, v} A T I i M)
         j σ :=
-  EssentiallyConstantPro.exists_isEssentiallyConstantWith_of_isIso_π
+  CategoryTheory.EssentiallyConstantPro.exists_isEssentiallyConstantWith_of_isIso_π
     (localCohomologyAdicCone.{u, v} A T I i M) N fun m hm => by
       have h := isIso_idealPowerQuotientCone_π I M hN hm
       change IsIso ((localCohomologyWithSupportInModuleFunctor.{u, v} A T i).map
@@ -502,7 +502,7 @@ theorem isEssentiallyConstantWith_localCohomologyAdicCone_of_isLimit (I : Ideal 
     (hArt : IsArtinian A ((localCohomologyWithSupportInModuleFunctor.{u, v} A T i).obj M)) :
     ∃ (j : ℕᵒᵖ) (σ : (localCohomologyAdicTower.{u, v} A T I i M).obj j ⟶
         (localCohomologyAdicCone.{u, v} A T I i M).pt),
-      EssentiallyConstantPro.IsEssentiallyConstantWith
+      CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith
         (localCohomologyAdicTower.{u, v} A T I i M) (localCohomologyAdicCone.{u, v} A T I i M)
         j σ :=
   isEssentiallyConstantWith_of_isMittagLeffler_of_isArtinian hlim hML hArt
@@ -581,7 +581,7 @@ the tag; the registrations of Tag 0EIE in this file sit on the ranges where the 
 proved. -/
 theorem isMittagLeffler (_hi : i ≤ S.s) {j : ℕᵒᵖ}
     {σ : (tower.{u, v} S i).obj j ⟶ (cone.{u, v} S i).pt}
-    (h : EssentiallyConstantPro.IsEssentiallyConstantWith
+    (h : CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith
       (tower.{u, v} S i) (cone.{u, v} S i) j σ) :
     IsMittagLefflerCategorical (tower.{u, v} S i) :=
   h.isMittagLefflerCategorical
@@ -594,7 +594,7 @@ The input is the content of Tag 0EIE itself, so this implication carries no regi
 tag. -/
 theorem exists_pow_smul_eq_zero (_hi : i ≤ S.s) {j : ℕᵒᵖ}
     {σ : (tower.{u, v} S i).obj j ⟶ (cone.{u, v} S i).pt}
-    (h : EssentiallyConstantPro.IsEssentiallyConstantWith
+    (h : CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith
       (tower.{u, v} S i) (cone.{u, v} S i) j σ) :
     ∃ n : ℕ, ∀ a ∈ S.I ^ n,
       ∀ x : (localCohomologyWithSupportInModuleFunctor.{u, v} S.A S.T i).obj
@@ -610,7 +610,7 @@ The input is the content of Tag 0EIE itself, so this implication carries no regi
 tag. -/
 def isLimit (_hi : i ≤ S.s) {j : ℕᵒᵖ}
     {σ : (tower.{u, v} S i).obj j ⟶ (cone.{u, v} S i).pt}
-    (h : EssentiallyConstantPro.IsEssentiallyConstantWith
+    (h : CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith
       (tower.{u, v} S i) (cone.{u, v} S i) j σ) :
     IsLimit (cone.{u, v} S i) :=
   h.isLimit
@@ -624,7 +624,7 @@ The input is the content of Tag 0EIE itself, so this implication carries no regi
 tag. -/
 theorem isIso_limitLift (_hi : i ≤ S.s) {j : ℕᵒᵖ}
     {σ : (tower.{u, v} S i).obj j ⟶ (cone.{u, v} S i).pt}
-    (h : EssentiallyConstantPro.IsEssentiallyConstantWith
+    (h : CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith
       (tower.{u, v} S i) (cone.{u, v} S i) j σ) :
     letI : HasLimit (tower.{u, v} S i) := HasLimit.mk ⟨cone.{u, v} S i, h.isLimit⟩
     IsIso (limit.lift (tower.{u, v} S i) (cone.{u, v} S i)) := by
@@ -647,7 +647,7 @@ consequences above apply to this witness, and so hold with no hypothesis in this
 @[stacks 0EIE "the essential-constancy assertion, and with it the four consequences, for a
 bootstrap situation whose depth bound s is negative"]
 theorem isEssentiallyConstantWith_of_depthBound_neg (hs : S.s < 0) (hi : i ≤ S.s) :
-    EssentiallyConstantPro.IsEssentiallyConstantWith
+    CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith
       (tower.{u, v} S i) (cone.{u, v} S i) (op 0) 0 :=
   isEssentiallyConstantWith_localCohomologyAdicCone_of_neg.{u, v} S.A S.T S.I i (hi.trans_lt hs)
     (ModuleCat.of S.A S.M)
@@ -661,7 +661,7 @@ nilpotently on M, with no hypothesis and in every degree"]
 theorem exists_isEssentiallyConstantWith_of_pow_smul_top_eq_bot {N : ℕ}
     (hN : S.I ^ N • (⊤ : Submodule S.A S.M) = ⊥) :
     ∃ (j : ℕᵒᵖ) (σ : (tower.{u, v} S i).obj j ⟶ (cone.{u, v} S i).pt),
-      EssentiallyConstantPro.IsEssentiallyConstantWith
+      CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith
         (tower.{u, v} S i) (cone.{u, v} S i) j σ :=
   exists_isEssentiallyConstantWith_localCohomologyAdicCone_of_pow_smul_top_eq_bot.{u, v}
     S.A S.T S.I i (ModuleCat.of S.A S.M) hN
@@ -743,7 +743,7 @@ registration of the tag. -/
 theorem isEssentiallyConstantWith_of_eq_closedPoint_of_isLimit [IsLocalRing S.A]
     (hT : S.T = {IsLocalRing.closedPoint S.A}) (hlim : IsLimit (cone.{u, u} S i)) :
     ∃ (j : ℕᵒᵖ) (σ : (tower.{u, u} S i).obj j ⟶ (cone.{u, u} S i).pt),
-      EssentiallyConstantPro.IsEssentiallyConstantWith
+      CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith
         (tower.{u, u} S i) (cone.{u, u} S i) j σ := by
   refine isEssentiallyConstantWith_localCohomologyAdicCone_of_isLimit.{u, u} S.A S.T S.I i
     (ModuleCat.of S.A S.M) hlim (isMittagLeffler_of_eq_closedPoint S i hT) ?_

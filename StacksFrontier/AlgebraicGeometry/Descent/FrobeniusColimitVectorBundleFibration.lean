@@ -92,12 +92,14 @@ the pseudofunctor lands in `Cat.{u, u + 1}` and no transport of morphism univers
 * [Stacks Project, Tag 003S](https://stacks.math.columbia.edu/tag/003S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Frobenius
 
 namespace CategoryTheory.Cat
+open scoped _root_.CategoryTheory.Cat
 
 universe v₁ u₁
 
@@ -176,10 +178,11 @@ lemma map₂_right_unitor_of_unit (mF mFE : A₀ ⥤ A₁) (mE : A₁ ⥤ A₁)
 end CategoryTheory.Cat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
   (hpS : IsInCharacteristic S p)
 
 include hpS
@@ -203,7 +206,7 @@ abbrev bigHFrobeniusColimitRingSheaf (U : BigHOver B S hS) :
 `f : V ⟶ U` of the *opposite* of the big h category over `S`. -/
 abbrev bigHFrobeniusColimitHom {V U : (BigHOver B S hS)ᵒᵖ} (f : V ⟶ U) :
     bigHFrobeniusColimitRingSheaf B S hS p hpS V.unop ⟶
-      (((BigHOver.toScheme B S hS).map f.unop).ringSheafPushforward).obj
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward ((BigHOver.toScheme B S hS).map f.unop))).obj
         (bigHFrobeniusColimitRingSheaf B S hS p hpS U.unop) :=
   frobeniusColimitStructureSheafHom p ((BigHOver.toScheme B S hS).map f.unop)
     (isInCharacteristic_bigHOver B S hS p hpS U.unop)
@@ -336,10 +339,10 @@ def frobeniusColimitModulePseudofunctor :
     (fun U => Cat.Hom.isoMk (bigHFrobeniusColimitPullbackId B S hS p hpS U))
     (fun {_ _ _} f g => Cat.Hom.isoMk (bigHFrobeniusColimitPullbackComp B S hS p hpS f g).symm)
     (fun {_ _ _ _} f g h =>
-      Cat.map₂_associator_of_pentagon _ _ _ _ _ _ _ _ _ _
+      CategoryTheory.Cat.map₂_associator_of_pentagon _ _ _ _ _ _ _ _ _ _
         (bigHFrobeniusColimitPullbackComp_assoc B S hS p hpS f g h))
     (fun {b₀ b₁} f =>
-      Cat.map₂_left_unitor_of_unit
+      CategoryTheory.Cat.map₂_left_unitor_of_unit
         (bigHFrobeniusColimitPullback B S hS p hpS (𝟙 b₀))
         (bigHFrobeniusColimitPullback B S hS p hpS f)
         (bigHFrobeniusColimitPullback B S hS p hpS (𝟙 b₀ ≫ f))
@@ -349,7 +352,7 @@ def frobeniusColimitModulePseudofunctor :
           (Category.id_comp f))
         (bigHFrobeniusColimitPullbackId_comp B S hS p hpS f))
     (fun {b₀ b₁} f =>
-      Cat.map₂_right_unitor_of_unit
+      CategoryTheory.Cat.map₂_right_unitor_of_unit
         (bigHFrobeniusColimitPullback B S hS p hpS f)
         (bigHFrobeniusColimitPullback B S hS p hpS (f ≫ 𝟙 b₁))
         (bigHFrobeniusColimitPullback B S hS p hpS (𝟙 b₁))
@@ -420,3 +423,4 @@ def frobeniusVectorBundleFiberEquivColimitVect (U : BigHOver B S hS)
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -27,13 +27,15 @@ comparisons of pushforwards, read on sections, and restates the cocycle conditio
 * [Stacks Project, Tag 03D8](https://stacks.math.columbia.edu/tag/03D8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {W X Y Z : B.Scheme}
   (a : W ⟶ X) (b : X ⟶ Y) (c : Y ⟶ Z)
@@ -73,3 +75,4 @@ public theorem smallEtaleBaseChange_factoredCompIso_assoc_iso :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

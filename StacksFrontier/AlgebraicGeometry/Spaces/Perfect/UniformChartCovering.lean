@@ -46,17 +46,19 @@ the fibre product with a `V k` containing that point in its image, by Stacks 03H
 * [Stacks Project, Tag 0DKJ](https://stacks.math.columbia.edu/tag/0DKJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- The point of `X` determined by a point of an étale chart is the image of the corresponding
 point of the represented presheaf. -/
@@ -117,7 +119,7 @@ theorem chartSchemeToPoints_openChart_chartComplOpens_notMem (A : SmallEtale B S
     toScheme_map_toOver_map_openChartInclusion]
   have hz : (chartComplOpens B S hS X A T hT).ι z ∈
       ((chartComplOpens B S hS X A T hT : (chartScheme A).Opens) : Set (chartScheme A)) := by
-    rw [← Scheme.Opens.range_ι]
+    rw [← AlgebraicGeometry.Scheme.Opens.range_ι]
     exact ⟨z, rfl⟩
   exact hz
 
@@ -217,7 +219,7 @@ theorem exists_openChart_chartComplOpens (A : SmallEtale B S hS X.obj) (T : Set
           (chartComplOpens B S hS X A T hT)) y =
         chartSchemeToPoints B S hS X.obj A x := by
   have hmem : x ∈ Set.range (chartComplOpens B S hS X A T hT).ι := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact hx
   obtain ⟨y, hy⟩ := hmem
   have h := chartSchemeToPoints_map B S hS X.obj
@@ -297,3 +299,4 @@ theorem exists_coversTop_finite_near_over {K : Type w} {V : K → SmallEtale B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -19,7 +19,8 @@ does.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace StacksDraft.DerivedCategoryHomology
 
@@ -38,3 +39,4 @@ theorem isZero_of_isZero_mapDerivedCategory_obj
     (F.map_injective (by rw [F.map_id, F.map_zero]; exact hF.eq_of_src _ _))
 
 end StacksDraft.DerivedCategoryHomology
+end Stacks

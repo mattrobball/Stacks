@@ -27,7 +27,8 @@ along which the universal property of Stacks 0FGH extends.
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Category Idempotents
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory Category Idempotents
 
 namespace CategoryTheory.GradedCategory.TwistedKaroubi
 
@@ -252,3 +253,4 @@ instance untwistedBraided : (untwisted R C).Braided where
 end Braided
 
 end CategoryTheory.GradedCategory.TwistedKaroubi
+end Stacks

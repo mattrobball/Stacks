@@ -92,9 +92,10 @@ these statements are needed along all of them at once.
 * [Stacks Project, Tag 076T](https://stacks.math.columbia.edu/tag/076T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w t s m
 
@@ -102,7 +103,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The object of `𝒳` at which the restriction of Stacks 06W1 at `x` reads the sections over a
 small étale object `W` of the scheme below `x`: `W`, included into the big fppf slice over that
@@ -310,3 +311,4 @@ theorem restrictModulePushforwardComparison_app_eval_comp
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

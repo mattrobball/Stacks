@@ -54,7 +54,8 @@ step, not a formality, and the two must not be conflated.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace TopCat Opposite
+namespace Stacks
+open CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.TopCat Opposite
 open AlgebraicGeometry
 
 universe v u w
@@ -1020,3 +1021,4 @@ end StageSections
 end SpectralSheafSystem
 
 end
+end Stacks

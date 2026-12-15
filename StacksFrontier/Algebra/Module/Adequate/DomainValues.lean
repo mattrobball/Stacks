@@ -42,6 +42,7 @@ definitionally equal, which is `AdequateFunctor.LaurentDomain.algObj_congr`.
 * [Stacks Project, Tag 06V7](https://stacks.math.columbia.edu/tag/06V7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -277,3 +278,4 @@ public lemma flatBaseChange_tmul (Q : ObjectProperty (CommAlgCat.{max u v} A))
 end AdequateFunctor.LaurentDomain
 
 end
+end Stacks

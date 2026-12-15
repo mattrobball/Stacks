@@ -25,7 +25,9 @@ completion on the open where the last coordinate does not vanish.
 
 @[expose] public section
 
+namespace Stacks
 namespace Module.Basis
+open scoped _root_.Module _root_.Module.Basis
 
 variable {R P L K : Type*} [CommRing R] [AddCommGroup P] [Module R P] [AddCommGroup L]
   [Module R L] [AddCommGroup K] [Module R K] {ι : Type*} [Finite ι]
@@ -47,7 +49,7 @@ theorem exists_basis_of_ker (f : Module.Basis (ι ⊕ Unit) R P) (u : P →ₗ[R
     rw [Fintype.linearIndependent_iff]
     intro g hg i
     have h := congrArg (fun p => f.repr p (.inl i)) hg
-    simp only [Function.comp_apply, hk, map_sum, map_smul, map_sub, Basis.repr_self,
+    simp only [Function.comp_apply, hk, map_sum, map_smul, map_sub, _root_.Module.Basis.repr_self,
       Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.smul_apply, Finsupp.coe_sub,
       Pi.sub_apply, Finsupp.single_apply, reduceCtorEq, ite_false, smul_eq_mul, mul_zero,
       zero_sub, Sum.inl.injEq, map_zero, Finsupp.coe_zero, Pi.zero_apply] at h
@@ -75,7 +77,7 @@ theorem exists_basis_of_ker (f : Module.Basis (ι ⊕ Unit) R P) (u : P →ₗ[R
       exact add_comm _ _
     rw [hκ hx]
     exact Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨j, rfl⟩)
-  exact ⟨Basis.mk hli hsp, fun j => by rw [Basis.mk_apply, hk]⟩
+  exact ⟨_root_.Module.Basis.mk hli hsp, fun j => by rw [_root_.Module.Basis.mk_apply, hk]⟩
 
 end Module.Basis
 
@@ -88,3 +90,4 @@ theorem injective_smul_of_surjective_smul {R L : Type*} [CommRing R] [AddCommGro
   have hu : IsUnit (e g) := .of_mul_eq_one_right c (by simpa using congrArg e hc)
   intro a b hab
   exact hu.mul_left_inj.1 (by simpa using congrArg e hab)
+end Stacks

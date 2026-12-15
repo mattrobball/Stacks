@@ -81,8 +81,8 @@ family covering the final object of one site may be transported to another site 
 live in a different universe. -/
 theorem isQuasicoherentOnSite_of_coversTop_hasGlobalPresentation'
     (M : SheafOfModules.{m} R) {I : Type*} {W : I → C} (hW : J.CoversTop W)
-    (hP : ∀ i, (M.over (W i)).HasGlobalPresentation) :
-    M.IsQuasicoherentOnSite := by
+    (hP : ∀ i, (Stacks.SheafOfModules.HasGlobalPresentation (M.over (W i)))) :
+    (IsQuasicoherentOnSite M) := by
   classical
   refine ⟨fun U ↦ ⟨{f : Over U // Sieve.ofObjects W U f.hom}, fun a ↦ a.val.left,
     fun a ↦ a.val.hom, ?_, ?_⟩⟩
@@ -105,8 +105,8 @@ quasi-coherence, with the universe of the module sections independent of the uni
 coefficient rings. -/
 theorem isQuasicoherentOnSite_of_coversTop_hasGlobalPresentation
     (M : SheafOfModules.{m} R) {I : Type u} {W : I → C} (hW : J.CoversTop W)
-    (hP : ∀ i, (M.over (W i)).HasGlobalPresentation) :
-    M.IsQuasicoherentOnSite :=
+    (hP : ∀ i, (Stacks.SheafOfModules.HasGlobalPresentation (M.over (W i)))) :
+    (IsQuasicoherentOnSite M) :=
   isQuasicoherentOnSite_of_coversTop_hasGlobalPresentation' M hW hP
 
 /-- **Stacks 03DN, quasi-coherence.**  A sheaf of modules is quasi-coherent if and only if it has
@@ -116,10 +116,10 @@ This is `Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_hasGlobalP
 the universe of the module sections independent of the universe of the coefficient rings. -/
 @[stacks 03DN "quasi_coherent"]
 theorem isQuasicoherentOnSite_iff_coversTop_hasGlobalPresentation (M : SheafOfModules.{m} R) :
-    M.IsQuasicoherentOnSite ↔
+    (IsQuasicoherentOnSite M) ↔
       ∃ (I : Type u) (W : I → C), J.CoversTop W ∧
-        ∀ i : I, (M.over (W i)).HasGlobalPresentation := by
-  refine ⟨fun hM ↦ ⟨{V : C | (M.over V).HasGlobalPresentation}, fun i ↦ i.val, fun U ↦ ?_,
+        ∀ i : I, (Stacks.SheafOfModules.HasGlobalPresentation (M.over (W i))) := by
+  refine ⟨fun hM ↦ ⟨{V : C | (Stacks.SheafOfModules.HasGlobalPresentation (M.over V))}, fun i ↦ i.val, fun U ↦ ?_,
     fun i ↦ i.property⟩,
         fun ⟨_, _, hW, hP⟩ ↦ isQuasicoherentOnSite_of_coversTop_hasGlobalPresentation
       M hW hP⟩

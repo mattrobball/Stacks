@@ -46,13 +46,15 @@ comparison to an equation of endomorphisms (`congrArg`) before applying the eval
 * [Stacks Project, Tag 08JX](https://stacks.math.columbia.edu/tag/08JX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D₁ D₂ : Type*} [Category C] [Category D₁] [Category D₂]
 
@@ -101,9 +103,10 @@ theorem conjHom_triangle_comp_map_conj {a b c : A} {f : a ⟶ b} {g : b ⟶ c} {
 end CategoryTheory.PullbackData
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- The morphism of schemes of the site underlying a test scheme over the space of a scheme. -/
 abbrev testMap {c : BigFppfOver B S hS} (T : SchemesOver ((schemeSpaceFunctor B S hS).obj c)) :
@@ -136,7 +139,7 @@ theorem modulePullbackUnitIso_inv_comp_triangle {P X' X : AlgebraicSpaces B S hS
       @CategoryStruct.comp (toposModules B S hS P) _ _ _ _ (modulePullbackUnitIso B S hS p).inv
         (((toposModulePullbackData B S hS).pull p).map (modulePullbackUnitIso B S hS f).inv) := by
   subst hk
-  rw [PullbackData.triangle_rfl]
+  rw [CategoryTheory.PullbackData.triangle_rfl]
   exact modulePullbackUnitIso_inv_comp_compIso_inv p f
 
 /-- **The endomorphism of `𝒪` read off a morphism into an inverse image**: for `e : f^*𝒪 ⟶ f^*M`
@@ -158,7 +161,7 @@ theorem unitCoord_conjHom_triangle {P X' X : AlgebraicSpaces B S hS}
         (SheafOfModules.unit (structureRingSheaf B S hS X)) ⟶
       ((toposModulePullbackData B S hS).pull f).obj M)
     (w : M ⟶ SheafOfModules.unit (structureRingSheaf B S hS X)) :
-    unitCoord k (Functor.conjHom ((toposModulePullbackData B S hS).triangle hk) e) w =
+    unitCoord k (CategoryTheory.Functor.conjHom ((toposModulePullbackData B S hS).triangle hk) e) w =
       pullEnd p (unitCoord f e w) :=
   (toposModulePullbackData B S hS).conjHom_triangle_comp_map_conj hk (modulePullbackUnitIsoS k)
     (modulePullbackUnitIsoS p) (modulePullbackUnitIsoS f)
@@ -166,7 +169,7 @@ theorem unitCoord_conjHom_triangle {P X' X : AlgebraicSpaces B S hS}
 
 section Coordinates
 
-attribute [local irreducible] modulePullback modulePullbackUnitIso PullbackData.triangle
+attribute [local irreducible] modulePullback modulePullbackUnitIso CategoryTheory.PullbackData.triangle
 
 variable (c : BigFppfOver B S hS) {r m : ℕ} (N : Matrix (Fin r) (Fin m) (Gam c))
 
@@ -193,7 +196,7 @@ def kerCoord (T : SchemesOver ((schemeSpaceFunctor B S hS).obj c))
 theorem freePointEquiv_zero (T : BigFppfOver B S hS) (n : ℕ) :
     freePointEquiv T n 0 = 0 := by
   funext j
-  change unitEndValueHom T ((0 : unitT T ⟶ freeObj (unitT T) n) ≫ biproduct.π _ j) = 0
+  change unitEndValueHom T ((0 : unitT T ⟶ CategoryTheory.freeObj (unitT T) n) ≫ biproduct.π _ j) = 0
   rw [zero_comp, map_zero]
 
 /-- The matrix of a matrix of functions pulled back to a test scheme. -/
@@ -240,7 +243,7 @@ theorem kerCoord_apply (T : SchemesOver ((schemeSpaceFunctor B S hS).obj c))
         _ _ _ T α).val (biproduct.π (fun _ : Fin r => unitT c) j)) := by
   unfold unitCoord
   change unitEndValueHom T.left (_ ≫ biproduct.π (fun _ : Fin r => unitT T.left) j) = _
-  have hπ := Functor.freeObjIso_hom_π ((toposModulePullbackData B S hS).pull
+  have hπ := CategoryTheory.Functor.freeObjIso_hom_π ((toposModulePullbackData B S hS).pull
     ((schemesOverCone ((schemeSpaceFunctor B S hS).obj c)).leg T))
     (modulePullbackUnitIsoS ((schemesOverCone ((schemeSpaceFunctor B S hS).obj c)).leg T)) r j
   rw [Category.assoc, Category.assoc]
@@ -322,7 +325,7 @@ theorem kerCoord_map {T T' : SchemesOver ((schemeSpaceFunctor B S hS).obj c)} (f
     ((toposModulePullbackData B S hS).relKerFunctorObjEquiv
       (toposModulePullbackData_isCoherent B S hS) _ _ _ T α).val
     (biproduct.π (fun _ : Fin r => unitT c) j)
-  have e1 := PullbackData.relKerFunctorObjEquiv_map_coe (toposModulePullbackData B S hS)
+  have e1 := CategoryTheory.PullbackData.relKerFunctorObjEquiv_map_coe (toposModulePullbackData B S hS)
     (toposModulePullbackData_isCoherent B S hS) _ _ _ f α
   rw [kerCoord_apply, kerCoord_apply]
   refine (congrArg (unitEndValueHom T'.left) ?_).trans ((unitEndValueHom_pullEnd_cone f ?s).trans
@@ -337,3 +340,4 @@ end Coordinates
 end AlgebraicGeometry.Space
 
 end
+end Stacks

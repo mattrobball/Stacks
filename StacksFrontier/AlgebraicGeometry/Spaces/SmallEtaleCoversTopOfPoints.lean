@@ -17,13 +17,15 @@ points `|X|` is a covering of the final object of the small étale site of `X`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A family of étale charts whose images cover `|X|` covers the small étale site of `X`.**
 The charts form an étale covering of `X` by the represented algebraic spaces, the charts of whose
@@ -44,3 +46,4 @@ theorem SmallEtale.coversTop_of_iUnion_range_eq_univ (X : AlgebraicSpaces B S hS
     (congrArg (· ≫ (c p.1).obj.hom) (yoneda.map_preimage p.2.obj.hom)))
 
 end AlgebraicGeometry.Space
+end Stacks

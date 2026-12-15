@@ -37,15 +37,17 @@ under isomorphisms of subfunctors over the base.
 * [Stacks Project, Tag 0DPD](https://stacks.math.columbia.edu/tag/0DPD)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.ProjectiveQuotOverSpace.isInvertible_twistingModuleBase
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuotSituation
+open scoped _root_.AlgebraicGeometry
 
 open ProjectiveQuot ProjectiveQuotOverSpace
 
@@ -60,7 +62,7 @@ morphism of algebraic spaces, for a quasi-coherent module `F` on `h_U`. -/
 abbrev schemeQuotSituation {U W : BigFppfOver B integerBase ℤS} (q : U ⟶ W)
     (hq : IsFinitePresentation B integerBase ℤS (schemeSpaceMap q).hom)
     (F : Modules.{u, u} B integerBase ℤS (schemeSpace U).obj (schemeSpace U).property)
-    (hF : F.IsQuasicoherentOnSite) : QuotSituation B integerBase ℤS where
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) : QuotSituation B integerBase ℤS where
   X := schemeSpace U
   Y := schemeSpace W
   f := schemeSpaceMap q
@@ -103,7 +105,7 @@ def IsRepresentedSeparatedFinitePresentation (W : BigFppfOver B integerBase ℤS
     e.hom ≫ Q.ι ≫ D.quotSitePresheafToBase =
         Functor.whiskerRight (yoneda.map r ≫ ν) uliftFunctor.{u + 1, u} ∧
       _root_.AlgebraicGeometry.IsSeparated ((𝒯).map r) ∧
-        LocallyOfFinitePresentation ((𝒯).map r) ∧ QuasiCompact ((𝒯).map r)
+        AlgebraicGeometry.LocallyOfFinitePresentation ((𝒯).map r) ∧ AlgebraicGeometry.QuasiCompact ((𝒯).map r)
 
 variable {D}
 
@@ -136,3 +138,4 @@ theorem IsRepresentedSeparatedFinitePresentation.of_iso {D' : QuotSituation B in
 end AlgebraicGeometry.Space.QuotSituation
 
 end
+end Stacks

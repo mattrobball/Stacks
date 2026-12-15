@@ -51,9 +51,10 @@ For `M = A[0]` the second hypothesis holds when `B[0]` is perfect over `A`.
 * [Stacks Project, Tag 07VI](https://stacks.math.columbia.edu/tag/07VI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open StacksDraft.DerivedHom
 
 attribute [local instance] HasDerivedCategory.standard
@@ -521,3 +522,4 @@ end Perfect07VI
 end Dualizing
 
 end
+end Stacks

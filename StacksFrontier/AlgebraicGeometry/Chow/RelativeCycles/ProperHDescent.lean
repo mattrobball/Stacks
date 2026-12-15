@@ -78,22 +78,22 @@ namespace AlgebraicGeometry
 
 /-- A subset of `X` is contained in a closed subset of `X` proper over `S` exactly when its
 closure is proper over `S`. -/
-theorem isProperOver_closure_iff_exists_isProperOver {X S : Scheme.{u}} (f : X ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.isProperOver_closure_iff_exists_isProperOver {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] (A : Set X) :
-    IsProperOver f (Closeds.closure A) ↔
-      ∃ W : Closeds X, A ⊆ (W : Set X) ∧ IsProperOver f W := by
+    Stacks.AlgebraicGeometry.IsProperOver f (Closeds.closure A) ↔
+      ∃ W : Closeds X, A ⊆ (W : Set X) ∧ Stacks.AlgebraicGeometry.IsProperOver f W := by
   refine ⟨fun h ↦ ⟨Closeds.closure A, subset_closure, h⟩, ?_⟩
   rintro ⟨W, hAW, hW⟩
-  exact isProperOver_of_le f (closure_minimal hAW W.isClosed) hW
+  exact Stacks.AlgebraicGeometry.isProperOver_of_le f (closure_minimal hAW W.isClosed) hW
 
 /-- Properness of a closed subset over the base is local on the base: if the inverse image of
 `Z ⊆ X` in `X ×_S U` is proper over `U` for every member `U` of an open cover of `S`, then `Z` is
 proper over `S`. -/
-theorem isProperOver_of_openCover {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+theorem _root_.Stacks.AlgebraicGeometry.isProperOver_of_openCover {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
     (𝒰 : S.OpenCover) (Z : Closeds X)
-    (hZ : ∀ i, IsProperOver (pullback.snd f (𝒰.f i))
+    (hZ : ∀ i, Stacks.AlgebraicGeometry.IsProperOver (pullback.snd f (𝒰.f i))
       (Z.preimage (pullback.fst f (𝒰.f i)).continuous)) :
-    IsProperOver f Z := by
+    Stacks.AlgebraicGeometry.IsProperOver f Z := by
   let I := Scheme.IdealSheafData.vanishingIdeal Z
   change IsProper (I.subschemeι ≫ f)
   refine (IsZariskiLocalAtTarget.iff_of_openCover (P := @IsProper) 𝒰).2 fun i ↦ ?_
@@ -104,8 +104,8 @@ theorem isProperOver_of_openCover {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFin
     exact congrArg (fun W : Closeds X ↦ W.preimage q.continuous)
       (Closeds.ext (Scheme.IdealSheafData.coe_support_vanishingIdeal Z))
   have hproper : IsProper ((I.comap q).subschemeι ≫ f') :=
-    (exists_isProper_iff_forall_isProper f' (Z.preimage q.continuous)).1
-      ((isProperOver_iff_exists_isProper f' (Z.preimage q.continuous)).1 (hZ i))
+    (Stacks.AlgebraicGeometry.exists_isProper_iff_forall_isProper f' (Z.preimage q.continuous)).1
+      ((Stacks.AlgebraicGeometry.isProperOver_iff_exists_isProper f' (Z.preimage q.continuous)).1 (hZ i))
       (I.comap q) hsupport
   have hcomap : IsPullback (I.comap q).subschemeι
       ((I.comapIso q).hom ≫ pullback.snd q I.subschemeι) q I.subschemeι := by
@@ -125,40 +125,40 @@ through it: if `X' ⟶ V` is the base change of `f : X ⟶ S` along a morphism `
 as `V ⟶ T ⟶ S`, and the inverse image of `A ⊆ X` in `X ×_S T` is contained in a closed subset
 proper over `T`, then the inverse image of `A` in `X'` is contained in a closed subset proper
 over `V`. -/
-theorem exists_isProperOver_of_isPullback {X X' S T V : Scheme.{u}} (f : X ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.exists_isProperOver_of_isPullback {X X' S T V : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] (g : T ⟶ S) (π : X' ⟶ X) (f' : X' ⟶ V) [LocallyOfFiniteType f']
     (h : V ⟶ T) (hsq : IsPullback π f' f (h ≫ g)) (A : Set X)
     (hA : ∃ W : Closeds (pullback f g : Scheme.{u}),
       pullback.fst f g ⁻¹' A ⊆ (W : Set (pullback f g : Scheme.{u})) ∧
-      IsProperOver (pullback.snd f g) W) :
-    ∃ W : Closeds X', π ⁻¹' A ⊆ (W : Set X') ∧ IsProperOver f' W := by
+      Stacks.AlgebraicGeometry.IsProperOver (pullback.snd f g) W) :
+    ∃ W : Closeds X', π ⁻¹' A ⊆ (W : Set X') ∧ Stacks.AlgebraicGeometry.IsProperOver f' W := by
   obtain ⟨W, hAW, hW⟩ := hA
   obtain ⟨θ, hθsq, hθfst⟩ : ∃ θ : X' ⟶ pullback f g,
       IsPullback θ f' (pullback.snd f g) h ∧ θ ≫ pullback.fst f g = π :=
     ⟨_, IsPullback.of_right' hsq (IsPullback.of_hasPullback f g),
       (IsPullback.of_hasPullback f g).lift_fst _ _ _⟩
   refine ⟨W.preimage θ.continuous, fun x hx ↦ ?_,
-    isProperOver_preimage_baseChange θ f' (pullback.snd f g) h hθsq W hW⟩
+    Stacks.AlgebraicGeometry.isProperOver_preimage_baseChange θ f' (pullback.snd f g) h hθsq W hW⟩
   have hpt : pullback.fst f g (θ x) = π x := by
     simpa using congrArg (fun m : X' ⟶ X ↦ m x) hθfst
   exact hAW (Set.mem_preimage.2 (hpt ▸ hx))
 
 /-- Transfer of properness along a morphism `j : V ⟶ Y` over `S` which factors through `g`. -/
-private theorem exists_isProperOver_pullback_snd {X S T Y V : Scheme.{u}} (f : X ⟶ S)
+private theorem _root_.Stacks.AlgebraicGeometry.exists_isProperOver_pullback_snd {X S T Y V : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] (g : T ⟶ S) (p : Y ⟶ S) (h : V ⟶ T) (j : V ⟶ Y) (hj : h ≫ g = j ≫ p)
     (A : Set X)
     (hA : ∃ W : Closeds (pullback f g : Scheme.{u}),
       pullback.fst f g ⁻¹' A ⊆ (W : Set (pullback f g : Scheme.{u})) ∧
-      IsProperOver (pullback.snd f g) W) :
+      Stacks.AlgebraicGeometry.IsProperOver (pullback.snd f g) W) :
     ∃ W : Closeds (pullback (pullback.snd f p) j : Scheme.{u}),
       (pullback.fst (pullback.snd f p) j ≫ pullback.fst f p) ⁻¹' A ⊆ (W : Set _) ∧
-      IsProperOver (pullback.snd (pullback.snd f p) j) W := by
-  refine exists_isProperOver_of_isPullback f g _ _ h ?_ A hA
+      Stacks.AlgebraicGeometry.IsProperOver (pullback.snd (pullback.snd f p) j) W := by
+  refine Stacks.AlgebraicGeometry.exists_isProperOver_of_isPullback f g _ _ h ?_ A hA
   rw [hj]
   exact (IsPullback.of_hasPullback _ j).paste_horiz (IsPullback.of_hasPullback f p)
 
 /-- If `a` is an open embedding and `W` is closed with `a ⁻¹' A ⊆ W`, then `a ⁻¹' closure A ⊆ W`. -/
-private theorem preimage_closure_subset_of_preimage_subset {U X : Type*} [TopologicalSpace U]
+private theorem _root_.Stacks.AlgebraicGeometry.preimage_closure_subset_of_preimage_subset {U X : Type*} [TopologicalSpace U]
     [TopologicalSpace X] {a : U → X} (ha : Topology.IsOpenEmbedding a) {A : Set X} {W : Set U}
     (hW : IsClosed W) (h : a ⁻¹' A ⊆ W) : a ⁻¹' closure A ⊆ W :=
   fun _ hx ↦ closure_minimal h hW (ha.isOpenMap.preimage_closure_subset_closure_preimage hx)
@@ -168,16 +168,16 @@ private theorem preimage_closure_subset_of_preimage_subset {U X : Type*} [Topolo
 An h covering of an affine scheme `S` is refined by the affine opens of a single proper surjective
 morphism `p : Y ⟶ S` of finite presentation, and properness over `Y` of the closure of the
 inverse image of `A` in `X ×_S Y` can be checked on those opens. -/
-private theorem exists_isProperOver_of_isHCovering_of_isAffine {X S : Scheme.{u}} (f : X ⟶ S)
+private theorem _root_.Stacks.AlgebraicGeometry.exists_isProperOver_of_isHCovering_of_isAffine {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] [IsAffine S] (A : Set X) {I : Type v} (S' : I → Scheme.{u})
-    (g : ∀ i, S' i ⟶ S) (hg : IsHCovering S' g)
+    (g : ∀ i, S' i ⟶ S) (hg : Stacks.AlgebraicGeometry.IsHCovering S' g)
     (hA : ∀ i, ∃ W : Closeds (pullback f (g i) : Scheme.{u}),
       pullback.fst f (g i) ⁻¹' A ⊆ (W : Set (pullback f (g i) : Scheme.{u})) ∧
-        IsProperOver (pullback.snd f (g i)) W) :
-    ∃ W : Closeds X, A ⊆ (W : Set X) ∧ IsProperOver f W := by
+        Stacks.AlgebraicGeometry.IsProperOver (pullback.snd f (g i)) W) :
+    ∃ W : Closeds X, A ⊆ (W : Set X) ∧ Stacks.AlgebraicGeometry.IsProperOver f W := by
   classical
   obtain ⟨J, Y, p, V, j, hJ, hp, hpsurj, hpfp, hVaff, hjopen, hjcover, hfactor⟩ :=
-    exists_finitePresentation_proper_refinement_of_isHCovering S' g hg
+    Stacks.AlgebraicGeometry.exists_finitePresentation_proper_refinement_of_isHCovering S' g hg
   have : IsProper p := hp
   have : Surjective p := hpsurj
   let fY := pullback.snd f p
@@ -188,18 +188,18 @@ private theorem exists_isProperOver_of_isHCovering_of_isAffine {X S : Scheme.{u}
   let WY : Closeds (pullback f p : Scheme.{u}) := Closeds.closure (qY ⁻¹' A)
   have hcovers : ∀ y : Y, ∃ (k : J) (z : V k), (j k) z = y := fun y ↦ by
     simpa only [Set.mem_iUnion, Set.mem_range] using Set.eq_univ_iff_forall.1 hjcover y
-  have hWY : IsProperOver fY WY := by
-    refine isProperOver_of_openCover fY (Scheme.Cover.mkOfCovers J V j hcovers hjopen) WY
+  have hWY : Stacks.AlgebraicGeometry.IsProperOver fY WY := by
+    refine Stacks.AlgebraicGeometry.isProperOver_of_openCover fY (Scheme.Cover.mkOfCovers J V j hcovers hjopen) WY
       fun k ↦ ?_
     obtain ⟨i₀, hk, hhk⟩ := hfactor k
     have : IsOpenImmersion (j k) := hjopen k
     have hqk : IsOpenImmersion (pullback.fst fY (j k)) :=
       MorphismProperty.of_isPullback (IsPullback.of_hasPullback fY (j k)).flip inferInstance
-    obtain ⟨Z, hZsub, hZ⟩ := exists_isProperOver_pullback_snd f (g i₀) p hk (j k) hhk A (hA i₀)
-    exact isProperOver_of_le (pullback.snd fY (j k))
-      (preimage_closure_subset_of_preimage_subset (pullback.fst fY (j k)).isOpenEmbedding
+    obtain ⟨Z, hZsub, hZ⟩ := Stacks.AlgebraicGeometry.exists_isProperOver_pullback_snd f (g i₀) p hk (j k) hhk A (hA i₀)
+    exact Stacks.AlgebraicGeometry.isProperOver_of_le (pullback.snd fY (j k))
+      (Stacks.AlgebraicGeometry.preimage_closure_subset_of_preimage_subset (pullback.fst fY (j k)).isOpenEmbedding
         Z.isClosed hZsub) hZ
-  have hcomp : IsProperOver (qY ≫ f) WY := by
+  have hcomp : Stacks.AlgebraicGeometry.IsProperOver (qY ≫ f) WY := by
     have h₂ : IsProper ((Scheme.IdealSheafData.vanishingIdeal WY).subschemeι ≫ fY ≫ p) := by
       rw [← Category.assoc]
       exact MorphismProperty.IsStableUnderComposition.comp_mem _ _ hWY hp
@@ -207,7 +207,7 @@ private theorem exists_isProperOver_of_isHCovering_of_isAffine {X S : Scheme.{u}
   have : LocallyOfFiniteType (qY ≫ f) := by
     rw [hsq.w]
     infer_instance
-  refine ⟨qY.closedImage WY, fun x hx ↦ ?_, isProperOver_closedImage qY f WY hcomp⟩
+  refine ⟨(Stacks.AlgebraicGeometry.Scheme.Hom.closedImage qY WY), fun x hx ↦ ?_, Stacks.AlgebraicGeometry.isProperOver_closedImage qY f WY hcomp⟩
   obtain ⟨z, hz⟩ := qY.surjective x
   exact ⟨z, subset_closure (Set.mem_preimage.2 (hz ▸ hx)), hz⟩
 
@@ -216,35 +216,35 @@ proper over the base is a condition local for the h topology on the base: if `{g
 an h covering and the inverse image of `A ⊆ X` in `X ×_S S i` is contained in a closed subset
 proper over `S i` for every `i`, then `A` is contained in a closed subset of `X` proper over
 `S`. -/
-theorem exists_isProperOver_of_isHCovering {X S : Scheme.{u}} (f : X ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.exists_isProperOver_of_isHCovering {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] (A : Set X) {I : Type v} (S' : I → Scheme.{u}) (g : ∀ i, S' i ⟶ S)
-    (hg : IsHCovering S' g)
+    (hg : Stacks.AlgebraicGeometry.IsHCovering S' g)
     (hA : ∀ i, ∃ W : Closeds (pullback f (g i) : Scheme.{u}),
       pullback.fst f (g i) ⁻¹' A ⊆ (W : Set (pullback f (g i) : Scheme.{u})) ∧
-        IsProperOver (pullback.snd f (g i)) W) :
-    ∃ W : Closeds X, A ⊆ (W : Set X) ∧ IsProperOver f W := by
-  rw [← isProperOver_closure_iff_exists_isProperOver]
-  refine isProperOver_of_openCover f S.affineCover (Closeds.closure A) fun i ↦ ?_
+        Stacks.AlgebraicGeometry.IsProperOver (pullback.snd f (g i)) W) :
+    ∃ W : Closeds X, A ⊆ (W : Set X) ∧ Stacks.AlgebraicGeometry.IsProperOver f W := by
+  rw [← Stacks.AlgebraicGeometry.isProperOver_closure_iff_exists_isProperOver]
+  refine Stacks.AlgebraicGeometry.isProperOver_of_openCover f S.affineCover (Closeds.closure A) fun i ↦ ?_
   let u := S.affineCover.f i
   let a := pullback.fst f u
   let fU := pullback.snd f u
   have hsq : IsPullback a fU f u := IsPullback.of_hasPullback f u
   have : IsOpenImmersion a := MorphismProperty.of_isPullback hsq.flip inferInstance
-  have hgU : IsHCovering (fun k ↦ pullback (g k) u) (fun k ↦ pullback.snd (g k) u) :=
-    isHCovering_pullback_of_forall_exists_isAffineOpen hg u fun U' _ ↦
+  have hgU : Stacks.AlgebraicGeometry.IsHCovering (fun k ↦ pullback (g k) u) (fun k ↦ pullback.snd (g k) u) :=
+    Stacks.AlgebraicGeometry.isHCovering_pullback_of_forall_exists_isAffineOpen hg u fun U' _ ↦
       ⟨u.opensRange, isAffineOpen_opensRange u, by
         rintro x ⟨y, rfl⟩
         exact ⟨U'.ι y, rfl⟩⟩
   have hAU : ∀ k, ∃ W : Closeds (pullback fU (pullback.snd (g k) u) : Scheme.{u}),
       pullback.fst fU (pullback.snd (g k) u) ⁻¹' (a ⁻¹' A) ⊆
           (W : Set (pullback fU (pullback.snd (g k) u) : Scheme.{u})) ∧
-        IsProperOver (pullback.snd fU (pullback.snd (g k) u)) W := fun k ↦
-    exists_isProperOver_pullback_snd f (g k) u (pullback.fst (g k) u) (pullback.snd (g k) u)
+        Stacks.AlgebraicGeometry.IsProperOver (pullback.snd fU (pullback.snd (g k) u)) W := fun k ↦
+    Stacks.AlgebraicGeometry.exists_isProperOver_pullback_snd f (g k) u (pullback.fst (g k) u) (pullback.snd (g k) u)
       pullback.condition A (hA k)
-  obtain ⟨WU, hWUsub, hWU⟩ := exists_isProperOver_of_isHCovering_of_isAffine fU (a ⁻¹' A)
+  obtain ⟨WU, hWUsub, hWU⟩ := Stacks.AlgebraicGeometry.exists_isProperOver_of_isHCovering_of_isAffine fU (a ⁻¹' A)
     (fun k ↦ pullback (g k) u) (fun k ↦ pullback.snd (g k) u) hgU hAU
-  exact isProperOver_of_le fU
-    (preimage_closure_subset_of_preimage_subset a.isOpenEmbedding WU.isClosed hWUsub) hWU
+  exact Stacks.AlgebraicGeometry.isProperOver_of_le fU
+    (Stacks.AlgebraicGeometry.preimage_closure_subset_of_preimage_subset a.isOpenEmbedding WU.isClosed hWUsub) hWU
 
 end AlgebraicGeometry
 
@@ -263,12 +263,12 @@ the h-covering condition enters. -/
 @[stacks 0H63]
 theorem isProperRelativeCycle_iff_forall_baseChangeFamily {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] [IsLocallyNoetherian S] (r : ℕ) (α : FamilyOfCycles f r)
-    {I : Type v} (S' : I → Scheme.{u}) (g : ∀ i, S' i ⟶ S) (hg : IsHCovering S' g) :
+    {I : Type v} (S' : I → Scheme.{u}) (g : ∀ i, S' i ⟶ S) (hg : AlgebraicGeometry.IsHCovering S' g) :
     IsProperRelativeCycle f r α ↔
       ∀ i, IsProperRelativeCycle (pullback.snd f (g i)) r (baseChangeFamily f (g i) r α) := by
   refine ⟨fun hα i ↦
     isProperRelativeCycle_baseChangeFamily_of_isProperRelativeCycle f r hα (g i), fun hα ↦ ?_⟩
-  refine exists_isProperOver_of_isHCovering f (supportOfFamily f α) S' g hg fun i ↦ ?_
+  refine AlgebraicGeometry.exists_isProperOver_of_isHCovering f (supportOfFamily f α) S' g hg fun i ↦ ?_
   obtain ⟨W, hW, hWproper⟩ := hα i
   exact ⟨W, by rwa [← supportOfFamily_baseChangeFamily f (g i) r α], hWproper⟩
 

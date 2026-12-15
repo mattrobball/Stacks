@@ -36,8 +36,8 @@ universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-attribute [local implicit_reducible] StacksDraft.KFlat.modulePullback
-  StacksDraft.KFlat.modulePushforward Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.StacksDraft.KFlat.modulePullback
+  Stacks.StacksDraft.KFlat.modulePushforward Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.Cohomology.BoxKunnethFlat
 

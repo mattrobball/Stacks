@@ -147,7 +147,7 @@ namespace Module.CompleteDevissage.PrimeData
 
 variable {R S N : Type u} [CommRing R] [CommRing S] [Algebra R S] [Algebra.FiniteType R S]
   [AddCommGroup N] [Module S N] [Module.Finite S N] {r : Ideal R} [r.IsPrime]
-  {D : CompleteDevissage R S N r} {q : Ideal S} (pd : D.PrimeData q)
+  {D : Stacks.Module.CompleteDevissage R S N r} {q : Ideal S} (pd : D.PrimeData q)
 
 /-! ### Consequences of the prime data in the original dévissage -/
 
@@ -155,7 +155,7 @@ variable {R S N : Type u} [CommRing R] [CommRing S] [Algebra R S] [Algebra.Finit
 `Module.CompleteDevissage.PrimeData` records this for the lower primes only; for the upper ones it
 follows by contracting through the lower prime along `toLeft i`, which is a map of
 `R`-algebras. -/
-theorem upperPrime_comap_algebraMap (i : Fin (D.stepCount + 1)) :
+theorem _root_.Stacks.Module.CompleteDevissage.PrimeData.upperPrime_comap_algebraMap (i : Fin (D.stepCount + 1)) :
     (pd.upperPrime i).comap (algebraMap R (D.A i)) = r := by
   rw [← show (D.toLeft i).toRingHom.comp (algebraMap R (D.B i)) = algebraMap R (D.A i) from
       (D.toLeft i).comp_algebraMap, ← Ideal.comap_comap, pd.upperPrime_under i,
@@ -165,7 +165,7 @@ include pd in
 /-- **The prime of `S` carried by prime data is prime.** It is the contraction of the first upper
 prime, which is prime, so this is not an extra hypothesis — unlike in
 `Module.CompleteDevissage.finitePresentation_of_flat`, where `q.IsPrime` is assumed. -/
-theorem isPrime : q.IsPrime := by
+theorem _root_.Stacks.Module.CompleteDevissage.PrimeData.isPrime : q.IsPrime := by
   have := pd.upperPrime_isPrime 0
   rw [← pd.initial_under]
   exact Ideal.IsPrime.comap D.toA₀.toRingHom
@@ -174,25 +174,25 @@ theorem isPrime : q.IsPrime := by
 
 /-- The localized lower stage prime: the ideal generated in the localized lower algebra by the
 lower stage prime of the original prime data. -/
-noncomputable def locLowerPrime (i : Fin (D.stepCount + 1)) : Ideal (D.locB i) :=
+noncomputable def _root_.Stacks.Module.CompleteDevissage.PrimeData.locLowerPrime (i : Fin (D.stepCount + 1)) : Ideal (D.locB i) :=
   Ideal.map (algebraMap (D.B i) (D.locB i)) (pd.lowerPrime i)
 
 /-- The localized upper stage prime: the ideal generated in the localized upper algebra by the
 upper stage prime of the original prime data. -/
-noncomputable def locUpperPrime (i : Fin (D.stepCount + 1)) : Ideal (D.locA i) :=
+noncomputable def _root_.Stacks.Module.CompleteDevissage.PrimeData.locUpperPrime (i : Fin (D.stepCount + 1)) : Ideal (D.locA i) :=
   Ideal.map (algebraMap (D.A i) (D.locA i)) (pd.upperPrime i)
 
 /-- The localized lower stage prime is the image of the original one. -/
-theorem locLowerPrime_def (i : Fin (D.stepCount + 1)) :
+theorem _root_.Stacks.Module.CompleteDevissage.PrimeData.locLowerPrime_def (i : Fin (D.stepCount + 1)) :
     pd.locLowerPrime i = Ideal.map (algebraMap (D.B i) (D.locB i)) (pd.lowerPrime i) := rfl
 
 /-- The localized upper stage prime is the image of the original one. -/
-theorem locUpperPrime_def (i : Fin (D.stepCount + 1)) :
+theorem _root_.Stacks.Module.CompleteDevissage.PrimeData.locUpperPrime_def (i : Fin (D.stepCount + 1)) :
     pd.locUpperPrime i = Ideal.map (algebraMap (D.A i) (D.locA i)) (pd.upperPrime i) := rfl
 
 /-- The original lower stage prime is the contraction of the localized one, since the inverted
 set misses it. -/
-theorem comap_locLowerPrime (i : Fin (D.stepCount + 1)) :
+theorem _root_.Stacks.Module.CompleteDevissage.PrimeData.comap_locLowerPrime (i : Fin (D.stepCount + 1)) :
     (pd.locLowerPrime i).comap (algebraMap (D.B i) (D.locB i)) = pd.lowerPrime i :=
   IsLocalization.under_map_of_isPrime_disjoint
     (Algebra.algebraMapSubmonoid (D.B i) r.primeCompl) (D.locB i) (pd.lowerPrime_isPrime i)
@@ -200,7 +200,7 @@ theorem comap_locLowerPrime (i : Fin (D.stepCount + 1)) :
 
 /-- **The localized lower stage prime is prime.** The inverted set misses the original lower
 prime, because that prime contracts to `r`. -/
-theorem locLowerPrime_isPrime (i : Fin (D.stepCount + 1)) : (pd.locLowerPrime i).IsPrime :=
+theorem _root_.Stacks.Module.CompleteDevissage.PrimeData.locLowerPrime_isPrime (i : Fin (D.stepCount + 1)) : (pd.locLowerPrime i).IsPrime :=
   IsLocalization.isPrime_of_isPrime_disjoint
     (Algebra.algebraMapSubmonoid (D.B i) r.primeCompl) (D.locB i) _ (pd.lowerPrime_isPrime i)
     (Stacks.Flatness.disjoint_algebraMapSubmonoid_of_comap_eq (pd.lowerPrime_under i))
@@ -208,7 +208,7 @@ theorem locLowerPrime_isPrime (i : Fin (D.stepCount + 1)) : (pd.locLowerPrime i)
 /-- **The localized upper stage prime is prime.** The inverted set misses the original upper
 prime, because that prime contracts to `r` by
 `Module.CompleteDevissage.PrimeData.upperPrime_comap_algebraMap`. -/
-theorem locUpperPrime_isPrime (i : Fin (D.stepCount + 1)) : (pd.locUpperPrime i).IsPrime :=
+theorem _root_.Stacks.Module.CompleteDevissage.PrimeData.locUpperPrime_isPrime (i : Fin (D.stepCount + 1)) : (pd.locUpperPrime i).IsPrime :=
   IsLocalization.isPrime_of_isPrime_disjoint
     (Algebra.algebraMapSubmonoid (D.A i) r.primeCompl) (D.locA i) _ (pd.upperPrime_isPrime i)
     (Stacks.Flatness.disjoint_algebraMapSubmonoid_of_comap_eq
@@ -220,7 +220,7 @@ Both sides are ideals of the localized base `R_r`, so by
 `Stacks.Flatness.eq_of_comap_algebraMap_eq` it is enough to contract them to `R`. The left side
 contracts through `Bᵢ`, where the original lower prime reappears and contracts to `r`; the right
 side is `rR_r`, whose contraction is `r` because `r` misses its own complement. -/
-theorem locLowerPrime_under (i : Fin (D.stepCount + 1)) :
+theorem _root_.Stacks.Module.CompleteDevissage.PrimeData.locLowerPrime_under (i : Fin (D.stepCount + 1)) :
     (pd.locLowerPrime i).comap (algebraMap (Localization r.primeCompl) (D.locB i))
       = Ideal.map (algebraMap R (Localization r.primeCompl)) r := by
   refine Stacks.Flatness.eq_of_comap_algebraMap_eq r.primeCompl ?_
@@ -238,7 +238,7 @@ theorem locLowerPrime_under (i : Fin (D.stepCount + 1)) :
 `Stacks.Flatness.comap_map_eq_map_of_comap_eq` for the localization of `toLeft i`, whose
 compatibility with the localization maps is
 `Module.CompleteDevissage.locToLeft_algebraMap`. -/
-theorem locUpperPrime_under (i : Fin (D.stepCount + 1)) :
+theorem _root_.Stacks.Module.CompleteDevissage.PrimeData.locUpperPrime_under (i : Fin (D.stepCount + 1)) :
     (pd.locUpperPrime i).comap (D.locToLeft i).toRingHom = pd.locLowerPrime i :=
   Stacks.Flatness.comap_map_eq_map_of_comap_eq
     (Algebra.algebraMapSubmonoid (D.B i) r.primeCompl)
@@ -254,7 +254,7 @@ A prime `p` of the localized upper algebra contracting to the localized lower pr
 through `Aᵢ`, to a prime of `Aᵢ` above the original lower prime; by
 `Module.CompleteDevissage.PrimeData.upperPrime_unique` that contraction is the original upper
 prime, and `p` is generated by its own contraction (`IsLocalization.map_under`). -/
-theorem locUpperPrime_unique (i : Fin (D.stepCount + 1)) (p : Ideal (D.locA i)) (hp : p.IsPrime)
+theorem _root_.Stacks.Module.CompleteDevissage.PrimeData.locUpperPrime_unique (i : Fin (D.stepCount + 1)) (p : Ideal (D.locA i)) (hp : p.IsPrime)
     (h : p.comap (D.locToLeft i).toRingHom = pd.locLowerPrime i) : p = pd.locUpperPrime i := by
   have := hp
   have key : (p.comap (algebraMap (D.A i) (D.locA i))).comap (D.toLeft i).toRingHom
@@ -275,7 +275,7 @@ This is `Stacks.Flatness.comap_map_eq_map_of_comap_eq` for the localization of `
 compatibility with the localization maps is `Module.CompleteDevissage.locToA₀_algebraMap`. The
 inverted set misses `q` because `q` contracts to `r`, which is
 `Module.CompleteDevissage.PrimeData.under_eq`. -/
-theorem locInitial_under :
+theorem _root_.Stacks.Module.CompleteDevissage.PrimeData.locInitial_under :
     (pd.locUpperPrime 0).comap
         (D.locToA₀ (Localization (Algebra.algebraMapSubmonoid S r.primeCompl))).toRingHom
       = Ideal.map (algebraMap S (Localization (Algebra.algebraMapSubmonoid S r.primeCompl))) q :=
@@ -292,7 +292,7 @@ theorem locInitial_under :
 `Stacks.Flatness.comap_map_eq_map_of_comap_eq` for the localization of `toRight i`, whose
 compatibility with the localization maps is
 `Module.CompleteDevissage.locToRight_algebraMap`. -/
-theorem locTransition_under (i : Fin D.stepCount) :
+theorem _root_.Stacks.Module.CompleteDevissage.PrimeData.locTransition_under (i : Fin D.stepCount) :
     (pd.locUpperPrime i.succ).comap (D.locToRight i).toRingHom
       = pd.locLowerPrime i.castSucc :=
   Stacks.Flatness.comap_map_eq_map_of_comap_eq
@@ -324,7 +324,7 @@ with prime data produced before localizing yields one after.
 
 No primality of `q` is assumed: it follows from the prime data by
 `Module.CompleteDevissage.PrimeData.isPrime`. -/
-noncomputable def localize :
+noncomputable def _root_.Stacks.Module.CompleteDevissage.PrimeData.localize :
     D.localizeAtPrime.PrimeData
       (Ideal.map (algebraMap S (Localization (Algebra.algebraMapSubmonoid S r.primeCompl))) q)
     where

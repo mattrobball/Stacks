@@ -29,22 +29,24 @@ tame symbols in a common extension (`Stacks.Chow.tameSymbol_hub_comparison`) giv
 * [Stacks Project, Tag 0EQV](https://stacks.math.columbia.edu/tag/0EQV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite IsLocalRing Stacks.Chow
+open _root_.CategoryTheory Opposite _root_.IsLocalRing Stacks.Chow
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicFunctionAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
-    (Z : PrimeDivisor B S hS X) (V : SmallEtale B S hS X) (hV : IsAffine (chartScheme V))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
+    (Z : PrimeDivisor B S hS X) (V : SmallEtale B S hS X) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (w : chartScheme V)
     (𝔮 : {𝔮 : Ideal ((chartScheme V).presheaf.stalk w) // 𝔮.IsPrime ∧ 𝔮.height = 1})
     (hq : chartSchemeToPoints B S hS X V (Stacks.Chow.intermediatePointOfHeightOnePrime w 𝔮) =
@@ -676,3 +678,4 @@ theorem heightOnePrime_tameSymbolOrd_eq_zero_of_generates
 end AlgebraicGeometry.Space
 
 end
+end Stacks

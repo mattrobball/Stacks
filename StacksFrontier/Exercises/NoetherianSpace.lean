@@ -25,6 +25,7 @@ lets well-founded induction on closed subsets be used directly, with no conversi
 * [Stacks Project, Tag 027F](https://stacks.math.columbia.edu/tag/027F)
 -/
 
+namespace Stacks
 @[expose] public section
 
 add_to_stacks 027F "Noetherian spaces" TopologicalSpace.NoetherianSpace
@@ -32,6 +33,7 @@ add_to_sga "4 VI 2.15" TopologicalSpace.NoetherianSpace
 add_to_ega "0 2.2.1" TopologicalSpace.NoetherianSpace
 
 namespace TopologicalSpace
+open scoped _root_.TopologicalSpace
 
 /-- A topological space is Artinian if its ascending chains of closed subsets stabilize. -/
 @[stacks 027F "Artinian spaces"]
@@ -41,3 +43,4 @@ abbrev ArtinianSpace (X : Type*) [TopologicalSpace X] : Prop :=
 end TopologicalSpace
 
 end
+end Stacks

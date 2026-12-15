@@ -15,18 +15,19 @@ the filtered-colimit description of the category of relatively perfect objects (
 This is part 10 of 10 of `StacksFrontier.Homology.RelativelyPerfect.Colimit`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits ZeroObject
 open CochainComplex.DerivedExtensionScalars
 open StacksDraft.TorAmplitude
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 open Stacks.HomologyColimit
 
 namespace PseudoCoherence
 
-open StacksDraft.RelativelyPerfect (finite_homCochain_support homCochainBaseChange
+open _root_.Stacks.StacksDraft.RelativelyPerfect (finite_homCochain_support homCochainBaseChange
     homCochainBaseChange_bijective homCochainBaseChange_tmul homCochainExtendScalars
     homCochainRestrict homComplexBaseChange linearMap_isBaseChange_of_finiteFree)
 
@@ -36,11 +37,11 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [-instance] CochainComplex.DerivedTensor.instAdditiveModuleCatExtensionScalars
   CochainComplex.DerivedTensor.instIsLeftAdjointModuleCatExtensionScalars
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Nerve Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Nerve Opposite
 
 namespace Strictification
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Bicategory
 open scoped CategoryTheory.Bicategory
 
 universe uIndex vIndex uObject vMorphism
@@ -93,7 +94,7 @@ end Strictification
 
 namespace Strictification
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w vSource uSource vTarget uTarget
 
@@ -122,7 +123,7 @@ end Strictification
 
 namespace Strictification
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory CategoryTheory.Bicategory
 
 universe w uIndex vIndex uObject
 
@@ -160,7 +161,7 @@ end Strictification
 
 namespace Strictification
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory CategoryTheory.Bicategory
 
 universe uIndex vIndex uObject
 
@@ -840,3 +841,4 @@ public theorem relativelyPerfectComplexes_filteredColimit
 end PseudoCoherence
 
 end
+end Stacks

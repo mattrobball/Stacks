@@ -44,13 +44,15 @@ written down.
   arbitrary site.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 
 universe u m
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 /-- Sheafification of presheaves of abelian groups exists on the open-cover site of a topological
 space, because that site is essentially small. -/
@@ -82,3 +84,4 @@ theorem nonempty_principalPartsSequence_opens {X : TopCat.{u}}
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

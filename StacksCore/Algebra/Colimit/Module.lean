@@ -6,6 +6,7 @@ import StacksCore.Tactic.StacksAttribute
 
 /-! ## Colimits in the Category of Modules -/
 
+namespace Stacks
 add_to_stacks 00D5 Module.DirectLimit
 add_to_stacks 00D5 DirectLimit.Module.of
 add_to_stacks 00D5 DirectLimit.Module.lift
@@ -132,3 +133,4 @@ public def Module.DirectLimit.homologyColimitEquiv
   LinearEquiv.ofBijective (hMapToLimit g hg g' hg') (hMapToLimit_bijective g hg g' hg')
 
 end
+end Stacks

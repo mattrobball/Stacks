@@ -28,13 +28,15 @@ its image as a surjective étale morphism by Tag 06NF.
 * [Stacks Project, Tag 03FY](https://stacks.math.columbia.edu/tag/03FY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -43,19 +45,19 @@ each of which admits a surjective étale atlas from an affine scheme and maps in
 open of `S`. -/
 @[stacks 03FY]
 theorem exists_zariski_cover_affine_etale_atlas
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F) :
     ∃ (I : Type u) (X : I → Subfunctor F),
       IsZariskiCover B S hS I X ∧
       ∀ i, ∃ (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ (X i).toFunctor) (V : S.Opens),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
         (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf f ∧
         (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf f ∧
-        IsAffineOpen V ∧
+        AlgebraicGeometry.IsAffineOpen V ∧
         ∀ (T : BigFppfOver B S hS) (_ : (X i).toFunctor.obj (Opposite.op T))
           (t : (BigFppfOver.toScheme B S hS).obj T), (B.inclusion.map T.hom) t ∈ V := by
   classical
@@ -64,7 +66,7 @@ theorem exists_zariski_cover_affine_etale_atlas
     exists_etale_surjective_coproduct_affine_cover B S hS F hF
   -- Each summand of the atlas is an object of the site over `S`, étale over `F`.
   have hcoprod : B.Contains (∐ Y) := by
-    change (∐ Y).size < B.cutoff
+    change (AlgebraicGeometry.Scheme.size (∐ Y)) < B.cutoff
     rw [Scheme.size_congr e]
     exact U.left.property
   have hYsmall (i : I) : B.Contains (Y i) :=
@@ -77,7 +79,7 @@ theorem exists_zariski_cover_affine_etale_atlas
   set gi : ∀ i, Ui i ⟶ U := fun i ↦ Over.homMk (giMap i)
   have hmapgi (i : I) : G.map (gi i) = Sigma.ι Y i ≫ e.hom := B.inclusion.map_preimage _
   have hfiEtale (i : I) : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) G).presheaf (yoneda.map (gi i) ≫ f) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) G).presheaf (yoneda.map (gi i) ≫ f) :=
     etale_comp_of_scheme B S hS (gi i) f (by rw [hmapgi]; infer_instance) hetale
   have hfiOpen (i : I) :
       IsOpen (Set.range (pointsMap B S hS (yoneda.obj (Ui i)) (yoneda.map (gi i) ≫ f))) := by
@@ -97,12 +99,12 @@ theorem exists_zariski_cover_affine_etale_atlas
     rw [isZariskiCover_iff_iUnion_points B S hS F hF I X hXopen]
     refine Set.eq_univ_iff_forall.mpr fun x ↦ ?_
     obtain ⟨p, hp⟩ := (surjective_iff_surjective_pointsMap B S hS F hF U f).mp hsurj x
-    have htop : (⨆ i : I, (Sigma.ι Y i).opensRange) = ⊤ := (sigmaOpenCover Y).iSup_opensRange
+    have htop : (⨆ i : I, (Sigma.ι Y i).opensRange) = ⊤ := (AlgebraicGeometry.sigmaOpenCover Y).iSup_opensRange
     have hmem : e.inv (pointsToScheme B S hS U p) ∈ ⨆ i : I, (Sigma.ι Y i).opensRange := by
       rw [htop]
       trivial
     obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp hmem
-    obtain ⟨y, hy⟩ := Scheme.Hom.mem_opensRange.mp hi
+    obtain ⟨y, hy⟩ := AlgebraicGeometry.Scheme.Hom.mem_opensRange.mp hi
     obtain ⟨q, hq⟩ := exists_pointsMap_yonedaMap_eq_of_mem_range B S hS (gi i) p
       ⟨y, by rw [hmapgi]; change e.hom ((Sigma.ι Y i) y) = _; rw [hy]; simp⟩
     refine Set.mem_iUnion.mpr ⟨i, ?_⟩
@@ -126,7 +128,7 @@ theorem exists_zariski_cover_affine_etale_atlas
     set W := hf'surj.rep.pullback g
     set q : W ⟶ T := hf'surj.rep.snd g
     set a : W ⟶ Ui i := yoneda.preimage (hf'surj.rep.fst g)
-    have hqsurj : Surjective (G.map q) := hf'surj.property_snd g
+    have hqsurj : AlgebraicGeometry.Surjective (G.map q) := hf'surj.property_snd g
     obtain ⟨w, hw⟩ := (G.map q).surjective t
     have hbaseOf {P Q : BigFppfOver B S hS} (m : P ⟶ Q) :
         B.inclusion.map m.left ≫ B.inclusion.map Q.hom = B.inclusion.map P.hom := by
@@ -147,3 +149,4 @@ theorem exists_zariski_cover_affine_etale_atlas
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -34,15 +34,17 @@ and so do the two actions on the ring of functions of the chart of the source of
 * [Stacks Project, Tag 083K](https://stacks.math.columbia.edu/tag/083K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullback of functions along a morphism from an étale scheme chart of `X` to an object `Y₀` of
 the big fppf category over `S`, as a ring map from the ring of functions of `Y₀` to the ring of
@@ -125,7 +127,7 @@ theorem isScalarTower_chartDiagram (f : X ⟶ Y) (d : ChartDiagram B S hS X.obj 
     have h2 := congrArg (fun k : chartScheme d.U ⟶ S => k.appTop.hom r) h
     change ((BigFppfOver.toScheme B S hS).map d.g).appTop.hom
       ((chartToBase B S hS Y d.V).appTop.hom r) = (chartToBase B S hS X d.U).appTop.hom r
-    simpa only [Scheme.Hom.comp_appTop, CommRingCat.comp_apply] using h2
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply] using h2
   change chartDiagramRestrict B S hS f d (chartToBaseRingHom B S hS Y d.V r * a) * c =
     chartToBaseRingHom B S hS X d.U r * (chartDiagramRestrict B S hS f d a * c)
   rw [map_mul, hcomp, mul_assoc]
@@ -133,3 +135,4 @@ theorem isScalarTower_chartDiagram (f : X ⟶ Y) (d : ChartDiagram B S hS X.obj 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

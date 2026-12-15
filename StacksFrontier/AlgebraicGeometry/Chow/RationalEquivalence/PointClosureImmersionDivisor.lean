@@ -62,7 +62,7 @@ attribute [local instance] isIntegral_integralComponentAt
 coefficient of the principal divisor there.** Pushforward along a closed immersion transports a
 coefficient from a point to its image. -/
 theorem principalDivisorPushforward_apply_subschemeι (C : ChowSituation.{u}) {X : Scheme.{u}}
-    (p : X ⟶ C.S) [LocallyOfFiniteType p] (W : X.IdealSheafData) [hW : IsIntegral W.subscheme]
+    (p : X ⟶ C.S) [LocallyOfFiniteType p] (W : X.IdealSheafData) [hW : AlgebraicGeometry.IsIntegral W.subscheme]
     [IsLocallyNoetherian W.subscheme] (g : (rationalFunctions W.subscheme)ˣ)
     (z : W.subscheme) :
     principalDivisorPushforward C p W hW g (W.subschemeι.base z) =

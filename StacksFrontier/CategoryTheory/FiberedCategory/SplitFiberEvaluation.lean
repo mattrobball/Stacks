@@ -38,17 +38,19 @@ comparable, and then only up to equivalence.
 * [Stacks Project, Tag 02XY](https://stacks.math.columbia.edu/tag/02XY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
 
 namespace SplitFiber
 
-attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
+attribute [local implicit_reducible] CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.fiberInclusion
   Functor.chosenPullbacks
 
 variable (p : 𝒳 ⥤ 𝒞) [p.IsFibered]
@@ -56,17 +58,17 @@ variable (p : 𝒳 ⥤ 𝒞) [p.IsFibered]
 /-- Evaluation of the fibre of the split model over `V` in the fibre of `p` over `V`: the pair
 `(x, f)` is sent to the chosen pullback `f^* x`, and a morphism to itself, the two hom types being
 equal. -/
-noncomputable def evaluation (V : 𝒞) : p.SplitFiber V ⥤ p.Fiber V where
+noncomputable def evaluation (V : 𝒞) : (SplitFiber p V) ⥤ p.Fiber V where
   obj o := o.toFiber
   map α := toFiberHom α
 
 /-- Evaluation sends the pair `(x, f)` to the chosen pullback `f^* x`. -/
 @[simp]
-lemma evaluation_obj (V : 𝒞) (o : p.SplitFiber V) : (evaluation p V).obj o = o.toFiber := rfl
+lemma evaluation_obj (V : 𝒞) (o : (SplitFiber p V)) : (evaluation p V).obj o = o.toFiber := rfl
 
 /-- Evaluation acts on a morphism of split fibres as the same morphism of fibres. -/
 @[simp]
-lemma evaluation_map {V : 𝒞} {o o' : p.SplitFiber V} (α : o ⟶ o') :
+lemma evaluation_map {V : 𝒞} {o o' : (SplitFiber p V)} (α : o ⟶ o') :
     (evaluation p V).map α = toFiberHom α := rfl
 
 /-- Evaluation is full. -/
@@ -89,7 +91,7 @@ instance isEquivalence_evaluation (V : 𝒞) : (evaluation p V).IsEquivalence wh
 over `V` and the fibre `𝒳_V` of `p`, given by evaluation. The tag itself is registered on
 `CategoryTheory.Functor.exists_isFibredEquivalenceOver_presheafOfCategories`, the equivalence of
 the whole fibred categories. -/
-noncomputable def fiberEquiv (V : 𝒞) : p.SplitFiber V ≌ p.Fiber V :=
+noncomputable def fiberEquiv (V : 𝒞) : (SplitFiber p V) ≌ p.Fiber V :=
   (evaluation p V).asEquivalence
 
 /-- The functor of `fiberEquiv p V` is `evaluation p V`. -/
@@ -99,12 +101,12 @@ lemma fiberEquiv_functor (V : 𝒞) : (fiberEquiv p V).functor = evaluation p V 
 /-- The comparison between the twofold chosen pullback and the chosen pullback along the
 composite is compatible with the projection to the first chosen pullback. -/
 @[reassoc]
-lemma pullbackFiberCompIso_hom_pullbackFiberProj {V W : 𝒞} (g : W ⟶ V) (o : p.SplitFiber V) :
-    Fiber.fiberInclusion.map (pullbackFiberCompIso o.obj o.hom g).hom ≫
+lemma pullbackFiberCompIso_hom_pullbackFiberProj {V W : 𝒞} (g : W ⟶ V) (o : (SplitFiber p V)) :
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (pullbackFiberCompIso o.obj o.hom g).hom ≫
         pullbackFiberProj o.obj o.hom g =
-      IsPreFibered.pullbackMap o.toFiber.property g := by
-  apply IsStronglyCartesian.ext p o.hom o.proj g
-  rw [Category.assoc, pullbackFiberProj_fac, pullbackFiberCompIso_hom_fac]
+      CategoryTheory.Functor.IsPreFibered.pullbackMap o.toFiber.property g := by
+  apply CategoryTheory.Functor.IsStronglyCartesian.ext p o.hom o.proj g
+  rw [CategoryTheory.Category.assoc, pullbackFiberProj_fac, pullbackFiberCompIso_hom_fac]
 
 /-- Evaluation intertwines the strict restriction functor of the split model along `g` with the
 pullback functor along `g` of the canonical choice of pullbacks. The strict diagram of split fibres
@@ -113,19 +115,19 @@ functors of Stacks 02XN. -/
 noncomputable def evaluationPullbackIso {V W : 𝒞} (g : W ⟶ V) :
     evaluation p V ⋙ (chosenPullbacks p).pullbackFunctor g ≅
       restrict p g ⋙ evaluation p W :=
-  NatIso.ofComponents (fun o => pullbackFiberCompIso o.obj o.hom g)
+  CategoryTheory.NatIso.ofComponents (fun o => pullbackFiberCompIso o.obj o.hom g)
     (fun {o o'} α => by
       apply fiber_hom_ext_of_cartesian (g ≫ o'.hom)
-        (IsPreFibered.pullbackMap o'.obj.property (g ≫ o'.hom))
-        (IsPreFibered.pullbackMap.IsCartesian o'.obj.property (g ≫ o'.hom))
-      change Fiber.fiberInclusion.map
+        (CategoryTheory.Functor.IsPreFibered.pullbackMap o'.obj.property (g ≫ o'.hom))
+        (CategoryTheory.Functor.IsPreFibered.pullbackMap.IsCartesian o'.obj.property (g ≫ o'.hom))
+      change CategoryTheory.Functor.Fiber.fiberInclusion.map
           ((chosenPullbacks p).homMap g (toFiberHom α) ≫
             (pullbackFiberCompIso o'.obj o'.hom g).hom) ≫ _ =
-        Fiber.fiberInclusion.map
+        CategoryTheory.Functor.Fiber.fiberInclusion.map
           ((pullbackFiberCompIso o.obj o.hom g).hom ≫ restrictHom g (toFiberHom α)) ≫ _
-      rw [Functor.map_comp, Functor.map_comp, Category.assoc,
-        pullbackFiberCompIso_hom_fac, ← Category.assoc, chosenPullbacks_homMap,
-        pullbackFiberHom_fac, Category.assoc, Category.assoc, restrictHom_fac,
+      rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc,
+        pullbackFiberCompIso_hom_fac, ← CategoryTheory.Category.assoc, chosenPullbacks_homMap,
+        pullbackFiberHom_fac, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, restrictHom_fac,
         pullbackFiberCompIso_hom_pullbackFiberProj_assoc])
 
 end SplitFiber
@@ -133,3 +135,4 @@ end SplitFiber
 end CategoryTheory.Functor
 
 end
+end Stacks

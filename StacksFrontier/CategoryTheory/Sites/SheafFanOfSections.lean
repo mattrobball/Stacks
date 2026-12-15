@@ -26,6 +26,7 @@ the two diagram comparisons involved is definitional — `Discrete.functor f ⋙
 category — so both go through `CategoryTheory.Limits.IsLimit.equivOfNatIsoOfIso`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -66,3 +67,4 @@ noncomputable def isLimitFanOfSections {f : I → Sheaf J A} {P : Sheaf J A} (p 
 end CategoryTheory
 
 end
+end Stacks

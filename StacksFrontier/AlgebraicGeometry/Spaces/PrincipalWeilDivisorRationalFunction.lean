@@ -46,18 +46,20 @@ further hypothesis: an integral algebraic space is decent by Stacks 0AD4.
 * [Stacks Project, Tag 0ENQ](https://stacks.math.columbia.edu/tag/0ENQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
 
 /-- **Stacks 0ENP.** The *principal Weil divisor* `div_X(f) = ∑ ord_Z(f) [Z]` of an invertible
 rational function `f` on a locally Noetherian integral algebraic space `X`, the sum running over
@@ -143,3 +145,4 @@ theorem divRationalFunction_div (f g : (rationalFunctions B S hS hX)ˣ) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

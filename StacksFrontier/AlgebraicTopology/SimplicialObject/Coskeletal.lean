@@ -82,24 +82,26 @@ preserves connected limits.
 * [Stacks, Tag 08NJ](https://stacks.math.columbia.edu/tag/08NJ)
 -/
 
+namespace Stacks
 section
 
 universe w w' v u v₁ u₁ v₂ u₂
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory _root_.CategoryTheory.SimplicialObject
 
-open Opposite Simplicial Limits
+open Opposite Simplicial _root_.CategoryTheory.Limits
 
-variable {C : Type u} [Category.{v} C]
+variable {C : Type u} [CategoryTheory.Category.{v} C]
 
 /-- The components of the fan `Limits.Fan.mk P p` are the given morphisms `p`. -/
 private lemma fan_mk_π_app {β : Type w} {f : β → C} (P : C) (p : ∀ b, P ⟶ f b)
-    (j : Discrete β) : (Fan.mk P p).π.app j = p j.as :=
+    (j : CategoryTheory.Discrete β) : (Fan.mk P p).π.app j = p j.as :=
   rfl
 
 section SelfProduct
 
-variable {X : C} {U : SimplicialObject C}
+variable {X : C} {U : CategoryTheory.SimplicialObject C}
   {π : ∀ n : ℕ, Fin (n + 1) → (U.obj (op ⦋n⦌) ⟶ X)}
 
 /-- The `i`-th projection of `U_n` is the `i`-th vertex map followed by the projection of `U_0`;
@@ -117,7 +119,7 @@ private lemma injective_app_zero_comp_π
     (hU : ∀ n : ℕ, IsLimit (Fan.mk (U.obj (op ⦋n⦌)) (π n)))
     (hπ : ∀ {n m : ℕ} (φ : ⦋n⦌ ⟶ ⦋m⦌) (i : Fin (n + 1)),
       U.map φ.op ≫ π n i = π m (φ.toOrderHom i))
-    (V : SimplicialObject C) :
+    (V : CategoryTheory.SimplicialObject C) :
     Function.Injective (fun f : V ⟶ U => f.app (op ⦋0⦌) ≫ π 0 0) := by
   intro f g h
   have h' : f.app (op ⦋0⦌) ≫ π 0 0 = g.app (op ⦋0⦌) ≫ π 0 0 := h
@@ -126,8 +128,8 @@ private lemma injective_app_zero_comp_π
   refine (hU k).hom_ext fun j => ?_
   have hf := f.naturality (SimplexCategory.const ⦋0⦌ ⦋k⦌ j.as).op
   have hg := g.naturality (SimplexCategory.const ⦋0⦌ ⦋k⦌ j.as).op
-  rw [fan_mk_π_app, ← map_const_op_comp_π_zero hπ k j.as, ← Category.assoc, ← Category.assoc,
-    ← hf, ← hg, Category.assoc, Category.assoc, h']
+  rw [fan_mk_π_app, ← map_const_op_comp_π_zero hπ k j.as, ← CategoryTheory.Category.assoc, ← CategoryTheory.Category.assoc,
+    ← hf, ← hg, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, h']
 
 /-- Every morphism `g : V_0 ⟶ X` comes from a morphism `V ⟶ U` into the self-product simplicial
 object of `X`, namely from the one whose coordinates are the composites `V(i) ≫ g` of `g` with
@@ -136,7 +138,7 @@ private lemma surjective_app_zero_comp_π
     (hU : ∀ n : ℕ, IsLimit (Fan.mk (U.obj (op ⦋n⦌)) (π n)))
     (hπ : ∀ {n m : ℕ} (φ : ⦋n⦌ ⟶ ⦋m⦌) (i : Fin (n + 1)),
       U.map φ.op ≫ π n i = π m (φ.toOrderHom i))
-    (V : SimplicialObject C) :
+    (V : CategoryTheory.SimplicialObject C) :
     Function.Surjective (fun f : V ⟶ U => f.app (op ⦋0⦌) ≫ π 0 0) := by
   intro g
   refine ⟨⟨fun n => (hU n.unop.len).lift (Fan.mk _ (fun i =>
@@ -145,14 +147,14 @@ private lemma surjective_app_zero_comp_π
     obtain ⟨⟨a⟩⟩ := n; obtain ⟨⟨b⟩⟩ := m
     refine (hU b).hom_ext fun j => ?_
     have h1 : U.map ψ ≫ π b j.as = π a (ψ.unop.toOrderHom j.as) := hπ ψ.unop j.as
-    rw [fan_mk_π_app, Category.assoc, Category.assoc, h1, ← fan_mk_π_app _ (π b) j,
-      ← fan_mk_π_app _ (π a) (Discrete.mk (ψ.unop.toOrderHom j.as)), IsLimit.fac, IsLimit.fac,
-      fan_mk_π_app, fan_mk_π_app, ← Category.assoc, ← V.map_comp, ← Quiver.Hom.op_unop ψ,
-      ← op_comp, SimplexCategory.const_comp, Quiver.Hom.unop_op]
+    rw [fan_mk_π_app, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, h1, ← fan_mk_π_app _ (π b) j,
+      ← fan_mk_π_app _ (π a) (CategoryTheory.Discrete.mk (ψ.unop.toOrderHom j.as)), IsLimit.fac, IsLimit.fac,
+      fan_mk_π_app, fan_mk_π_app, ← CategoryTheory.Category.assoc, ← V.map_comp, ← Quiver.Hom.op_unop ψ,
+      ← CategoryTheory.op_comp, SimplexCategory.const_comp, Quiver.Hom.unop_op]
   · have h0 : SimplexCategory.const ⦋0⦌ ⦋0⦌ 0 = 𝟙 ⦋0⦌ := by ext x : 3; simp [Fin.eq_zero]
     dsimp only
-    rw [← fan_mk_π_app _ (π 0) (Discrete.mk 0), IsLimit.fac, fan_mk_π_app, h0, op_id, V.map_id,
-      Category.id_comp]
+    rw [← fan_mk_π_app _ (π 0) (CategoryTheory.Discrete.mk 0), IsLimit.fac, fan_mk_π_app, h0, CategoryTheory.op_id, V.map_id,
+      CategoryTheory.Category.id_comp]
 
 end SelfProduct
 
@@ -167,20 +169,21 @@ namely the composite of its degree-`0` component with the projection `π 0 0`. I
 @[stacks 0182 "the self-product simplicial object is stated abstractly, by product cones on \
   the terms of an arbitrary `U`, rather than by choosing a model of `X ^ (n + 1)`; the \
   hom-set formula is reduced, as in the source, to `Mor(V, U) = Mor(V₀, X)`"]
-public theorem bijective_app_zero_comp_π {X : C} {U : SimplicialObject C}
+public theorem bijective_app_zero_comp_π {X : C} {U : CategoryTheory.SimplicialObject C}
     (π : ∀ n : ℕ, Fin (n + 1) → (U.obj (op ⦋n⦌) ⟶ X))
     (hU : ∀ n : ℕ, IsLimit (Fan.mk (U.obj (op ⦋n⦌)) (π n)))
     (hπ : ∀ {n m : ℕ} (φ : ⦋n⦌ ⟶ ⦋m⦌) (i : Fin (n + 1)),
       U.map φ.op ≫ π n i = π m (φ.toOrderHom i))
-    (V : SimplicialObject C) :
+    (V : CategoryTheory.SimplicialObject C) :
     Function.Bijective (fun f : V ⟶ U => f.app (op ⦋0⦌) ≫ π 0 0) :=
   ⟨injective_app_zero_comp_π hU hπ V, surjective_app_zero_comp_π hU hπ V⟩
 
 end CategoryTheory.SimplicialObject
 
 namespace CategoryTheory.SimplicialObject.Truncated
+open scoped _root_.CategoryTheory _root_.CategoryTheory.SimplicialObject _root_.CategoryTheory.SimplicialObject.Truncated
 
-open Opposite Simplicial Limits
+open Opposite Simplicial _root_.CategoryTheory.Limits
 
 section MatchingFamilies
 
@@ -220,13 +223,13 @@ private lemma exists_comp_δ_eq_of_comp_δ_eq {i j : Fin (m + 2)} (hij : i ≤ j
     simp only [SimplexCategory.comp_toOrderHom, OrderHom.comp_coe, Function.comp_apply] at hx'
     exact hx'.trans hval
   obtain ⟨ξ, hξ⟩ := SimplexCategory.eq_comp_δ_of_not_surjective' φ i hφ
-  refine ⟨ξ, (cancel_mono (SimplexCategory.δ i.castSucc)).mp ?_, hξ⟩
-  rw [h, hξ, Category.assoc, SimplexCategory.δ_comp_δ hij, Category.assoc]
+  refine ⟨ξ, (CategoryTheory.cancel_mono (SimplexCategory.δ i.castSucc)).mp ?_, hξ⟩
+  rw [h, hξ, CategoryTheory.Category.assoc, SimplexCategory.δ_comp_δ hij, CategoryTheory.Category.assoc]
 
 /-- Every object of the `(n + 1)`-truncated slice category over `⦋n + 2⦌` factors through a face
 `δ i : ⦋n + 1⦌ ⟶ ⦋n + 2⦌`. -/
 private lemma exists_comp_δ_eq {n : ℕ}
-    (X : StructuredArrow (op ⦋n + 2⦌) (SimplexCategory.Truncated.inclusion (n + 1)).op) :
+    (X : CategoryTheory.StructuredArrow (op ⦋n + 2⦌) (SimplexCategory.Truncated.inclusion (n + 1)).op) :
     ∃ (i : Fin (n + 3)) (ψ : X.right.unop.obj ⟶ ⦋n + 1⦌),
       ψ ≫ SimplexCategory.δ i = X.hom.unop := by
   obtain ⟨i, hi⟩ := exists_notMem_range X.right.unop.property X.hom.unop
@@ -237,8 +240,8 @@ end MatchingFamilies
 
 section
 
-variable {C : Type u} [Category.{v} C] {n : ℕ}
-  (U : SimplicialObject.Truncated C (n + 1)) {T : C}
+variable {C : Type u} [CategoryTheory.Category.{v} C] {n : ℕ}
+  (U : CategoryTheory.SimplicialObject.Truncated C (n + 1)) {T : C}
 
 /-- A family `(f_0, …, f_{n + 2})` of morphisms `T ⟶ U_{n + 1}` is a *matching family* if
 `d_{j - 1} ∘ f_i = d_i ∘ f_j` for all `i < j`, written as in the first simplicial identity. -/
@@ -255,10 +258,10 @@ variable {f : Fin (n + 3) →
 /-- `U` applied to a map that factors through the face `δ i`, split into its two factors. -/
 private lemma map_homMk_comp_δ {a : SimplexCategory.Truncated (n + 1)} (ξ : a.obj ⟶ ⦋n⦌)
     (i : Fin (n + 2)) :
-    U.map (ObjectProperty.homMk (ξ ≫ SimplexCategory.δ i) :
+    U.map (CategoryTheory.ObjectProperty.homMk (ξ ≫ SimplexCategory.δ i) :
         a ⟶ ⟨⦋n + 1⦌, le_rfl⟩).op =
       U.map (SimplexCategory.Truncated.δ (n + 1) i n.le_succ le_rfl).op ≫
-        U.map (ObjectProperty.homMk ξ : a ⟶ ⟨⦋n⦌, n.le_succ⟩).op := by
+        U.map (CategoryTheory.ObjectProperty.homMk ξ : a ⟶ ⟨⦋n⦌, n.le_succ⟩).op := by
   rw [← U.map_comp]
   rfl
 
@@ -266,8 +269,8 @@ private lemma map_homMk_comp_δ {a : SimplexCategory.Truncated (n + 1)} (ξ : a.
 into its two factors. -/
 private lemma map_homMk_comp {a b : (SimplexCategory.Truncated (n + 1))ᵒᵖ} (g : a ⟶ b)
     (ψ : a.unop.obj ⟶ ⦋n + 1⦌) :
-    U.map (ObjectProperty.homMk (g.unop.hom ≫ ψ) : b.unop ⟶ ⟨⦋n + 1⦌, le_rfl⟩).op =
-      U.map (ObjectProperty.homMk ψ : a.unop ⟶ ⟨⦋n + 1⦌, le_rfl⟩).op ≫ U.map g := by
+    U.map (CategoryTheory.ObjectProperty.homMk (g.unop.hom ≫ ψ) : b.unop ⟶ ⟨⦋n + 1⦌, le_rfl⟩).op =
+      U.map (CategoryTheory.ObjectProperty.homMk ψ : a.unop ⟶ ⟨⦋n + 1⦌, le_rfl⟩).op ≫ U.map g := by
   rw [← U.map_comp]
   rfl
 
@@ -278,10 +281,10 @@ private lemma comp_map_eq_of_comp_δ_eq_le (hf : IsMatching U f)
     {a : SimplexCategory.Truncated (n + 1)} {i j : Fin (n + 2)} (hij : i ≤ j)
     {ψ φ : a.obj ⟶ ⦋n + 1⦌}
     (h : ψ ≫ SimplexCategory.δ i.castSucc = φ ≫ SimplexCategory.δ j.succ) :
-    f i.castSucc ≫ U.map (ObjectProperty.homMk ψ : a ⟶ ⟨⦋n + 1⦌, le_rfl⟩).op =
-      f j.succ ≫ U.map (ObjectProperty.homMk φ : a ⟶ ⟨⦋n + 1⦌, le_rfl⟩).op := by
+    f i.castSucc ≫ U.map (CategoryTheory.ObjectProperty.homMk ψ : a ⟶ ⟨⦋n + 1⦌, le_rfl⟩).op =
+      f j.succ ≫ U.map (CategoryTheory.ObjectProperty.homMk φ : a ⟶ ⟨⦋n + 1⦌, le_rfl⟩).op := by
   obtain ⟨ξ, rfl, rfl⟩ := exists_comp_δ_eq_of_comp_δ_eq hij h
-  rw [map_homMk_comp_δ, map_homMk_comp_δ, ← Category.assoc, ← Category.assoc, hf i j hij]
+  rw [map_homMk_comp_δ, map_homMk_comp_δ, ← CategoryTheory.Category.assoc, ← CategoryTheory.Category.assoc, hf i j hij]
 
 /-- Independence of the omitted vertex for a pair of distinct vertices, written `I < J` instead
 of `I = i` and `J = j + 1` with `i ≤ j`. -/
@@ -289,8 +292,8 @@ private lemma comp_map_eq_of_comp_δ_eq_lt (hf : IsMatching U f)
     {a : SimplexCategory.Truncated (n + 1)} {I J : Fin (n + 3)} (hIJ : I < J)
     {ψ φ : a.obj ⟶ ⦋n + 1⦌}
     (h : ψ ≫ SimplexCategory.δ I = φ ≫ SimplexCategory.δ J) :
-    f I ≫ U.map (ObjectProperty.homMk ψ : a ⟶ ⟨⦋n + 1⦌, le_rfl⟩).op =
-      f J ≫ U.map (ObjectProperty.homMk φ : a ⟶ ⟨⦋n + 1⦌, le_rfl⟩).op := by
+    f I ≫ U.map (CategoryTheory.ObjectProperty.homMk ψ : a ⟶ ⟨⦋n + 1⦌, le_rfl⟩).op =
+      f J ≫ U.map (CategoryTheory.ObjectProperty.homMk φ : a ⟶ ⟨⦋n + 1⦌, le_rfl⟩).op := by
   obtain ⟨i, rfl⟩ : ∃ i, I = i.castSucc :=
     ⟨I.castPred (Fin.ne_last_of_lt hIJ), (Fin.castSucc_castPred I _).symm⟩
   obtain ⟨j, rfl⟩ : ∃ j, J = j.succ :=
@@ -302,54 +305,54 @@ family prescribes at an object of the slice category is well defined. -/
 private lemma comp_map_eq_of_comp_δ_eq (hf : IsMatching U f)
     {a : SimplexCategory.Truncated (n + 1)} {I J : Fin (n + 3)} {ψ φ : a.obj ⟶ ⦋n + 1⦌}
     (h : ψ ≫ SimplexCategory.δ I = φ ≫ SimplexCategory.δ J) :
-    f I ≫ U.map (ObjectProperty.homMk ψ : a ⟶ ⟨⦋n + 1⦌, le_rfl⟩).op =
-      f J ≫ U.map (ObjectProperty.homMk φ : a ⟶ ⟨⦋n + 1⦌, le_rfl⟩).op := by
+    f I ≫ U.map (CategoryTheory.ObjectProperty.homMk ψ : a ⟶ ⟨⦋n + 1⦌, le_rfl⟩).op =
+      f J ≫ U.map (CategoryTheory.ObjectProperty.homMk φ : a ⟶ ⟨⦋n + 1⦌, le_rfl⟩).op := by
   rcases lt_trichotomy I J with hIJ | rfl | hIJ
   · exact comp_map_eq_of_comp_δ_eq_lt U hf hIJ h
-  · rw [(cancel_mono (SimplexCategory.δ I)).mp h]
+  · rw [(CategoryTheory.cancel_mono (SimplexCategory.δ I)).mp h]
   · exact (comp_map_eq_of_comp_δ_eq_lt U hf hIJ h.symm).symm
 
 /-- **A cone's leg at an object of the slice category is its leg at any face through which that
 object factors.** If `ψ ≫ δ i = X.hom`, i.e. `ψ` is a morphism `X ⟶ δ i` of the slice category,
 then `π.app X = π.app (δ i) ≫ U(ψ)`; this is naturality of `π` at that morphism. -/
 private lemma app_comp_map
-    (π : (Functor.const (StructuredArrow (op ⦋n + 2⦌)
+    (π : (CategoryTheory.Functor.const (CategoryTheory.StructuredArrow (op ⦋n + 2⦌)
         (SimplexCategory.Truncated.inclusion (n + 1)).op)).obj T ⟶
-      StructuredArrow.proj (op ⦋n + 2⦌)
+      CategoryTheory.StructuredArrow.proj (op ⦋n + 2⦌)
         (SimplexCategory.Truncated.inclusion (n + 1)).op ⋙ U)
-    {X : StructuredArrow (op ⦋n + 2⦌) (SimplexCategory.Truncated.inclusion (n + 1)).op}
+    {X : CategoryTheory.StructuredArrow (op ⦋n + 2⦌) (SimplexCategory.Truncated.inclusion (n + 1)).op}
     (i : Fin (n + 3)) (ψ : X.right.unop.obj ⟶ ⦋n + 1⦌)
     (hi : ψ ≫ SimplexCategory.δ i = X.hom.unop) :
-    π.app (StructuredArrow.mk
+    π.app (CategoryTheory.StructuredArrow.mk
           (Y := op (⟨⦋n + 1⦌, le_rfl⟩ : SimplexCategory.Truncated (n + 1)))
           (SimplexCategory.δ i).op) ≫
-        U.map (ObjectProperty.homMk ψ :
+        U.map (CategoryTheory.ObjectProperty.homMk ψ :
           X.right.unop ⟶ ⟨⦋n + 1⦌, le_rfl⟩).op = π.app X := by
-  have h := π.naturality (StructuredArrow.homMk
-    (f := StructuredArrow.mk
+  have h := π.naturality (CategoryTheory.StructuredArrow.homMk
+    (f := CategoryTheory.StructuredArrow.mk
       (Y := op (⟨⦋n + 1⦌, le_rfl⟩ : SimplexCategory.Truncated (n + 1)))
       (SimplexCategory.δ i).op)
     (f' := X)
-    (ObjectProperty.homMk ψ : X.right.unop ⟶ ⟨⦋n + 1⦌, le_rfl⟩).op
+    (CategoryTheory.ObjectProperty.homMk ψ : X.right.unop ⟶ ⟨⦋n + 1⦌, le_rfl⟩).op
     (by exact Quiver.Hom.unop_inj.eq_iff.mp hi))
-  simp only [Functor.const_obj_obj, Functor.const_obj_map, Functor.comp_map,
-    StructuredArrow.proj_map, StructuredArrow.homMk_right, Category.id_comp] at h
+  simp only [CategoryTheory.Functor.const_obj_obj, CategoryTheory.Functor.const_obj_map, CategoryTheory.Functor.comp_map,
+    CategoryTheory.StructuredArrow.proj_map, CategoryTheory.StructuredArrow.homMk_right, CategoryTheory.Category.id_comp] at h
   exact h.symm
 
 /-- **The legs of a cone at the faces form a matching family**: the two composites
 `f i ≫ U(δ_j)` and `f (j + 1) ≫ U(δ_i)` are the leg of the cone at one and the same object of
 the slice category, namely at `δ_i ∘ δ_{j - 1} = δ_j ∘ δ_i : ⦋n⦌ ⟶ ⦋n + 2⦌`. -/
 private lemma isMatching_of_app_δ
-    (π : (Functor.const (StructuredArrow (op ⦋n + 2⦌)
+    (π : (CategoryTheory.Functor.const (CategoryTheory.StructuredArrow (op ⦋n + 2⦌)
         (SimplexCategory.Truncated.inclusion (n + 1)).op)).obj T ⟶
-      StructuredArrow.proj (op ⦋n + 2⦌)
+      CategoryTheory.StructuredArrow.proj (op ⦋n + 2⦌)
         (SimplexCategory.Truncated.inclusion (n + 1)).op ⋙ U)
-    (hπ : ∀ i : Fin (n + 3), π.app (StructuredArrow.mk
+    (hπ : ∀ i : Fin (n + 3), π.app (CategoryTheory.StructuredArrow.mk
       (Y := op (⟨⦋n + 1⦌, le_rfl⟩ : SimplexCategory.Truncated (n + 1)))
       (SimplexCategory.δ i).op) = f i) :
     IsMatching U f := by
   intro i j hij
-  have h := app_comp_map U π (X := StructuredArrow.mk
+  have h := app_comp_map U π (X := CategoryTheory.StructuredArrow.mk
     (Y := op (⟨⦋n⦌, n.le_succ⟩ : SimplexCategory.Truncated (n + 1)))
     (SimplexCategory.δ j ≫ SimplexCategory.δ i.castSucc).op)
   rw [← hπ i.castSucc, ← hπ j.succ, h i.castSucc (SimplexCategory.δ j) rfl,
@@ -357,7 +360,7 @@ private lemma isMatching_of_app_δ
 
 end
 
-variable {C : Type u} [Category.{v} C] {n : ℕ}
+variable {C : Type u} [CategoryTheory.Category.{v} C] {n : ℕ}
 
 /-- **Stacks 0186**.
 A matching family of morphisms into the top term of a truncated simplicial object is the same thing
@@ -370,14 +373,14 @@ Consequently, if the functor of matching families is represented by an object `U
 `U_{n + 2} = lim_{(Δ/⦋n + 2⦌)^{opp}_{≤ n + 1}} U`. -/
 @[stacks 0186 "the representing object of the functor of matching families is the limit over \
   the truncated slice category, via restriction of a cone to its legs at the faces"]
-public theorem existsUnique_cone_app_δ_eq_iff (U : SimplicialObject.Truncated C (n + 1)) (T : C)
+public theorem existsUnique_cone_app_δ_eq_iff (U : CategoryTheory.SimplicialObject.Truncated C (n + 1)) (T : C)
     (f : Fin (n + 3) →
       (T ⟶ U.obj (op (⟨⦋n + 1⦌, le_rfl⟩ : SimplexCategory.Truncated (n + 1))))) :
-    (∃! π : (Functor.const (StructuredArrow (op ⦋n + 2⦌)
+    (∃! π : (CategoryTheory.Functor.const (CategoryTheory.StructuredArrow (op ⦋n + 2⦌)
           (SimplexCategory.Truncated.inclusion (n + 1)).op)).obj T ⟶
-        StructuredArrow.proj (op ⦋n + 2⦌)
+        CategoryTheory.StructuredArrow.proj (op ⦋n + 2⦌)
           (SimplexCategory.Truncated.inclusion (n + 1)).op ⋙ U,
-      ∀ i : Fin (n + 3), π.app (StructuredArrow.mk
+      ∀ i : Fin (n + 3), π.app (CategoryTheory.StructuredArrow.mk
         (Y := op (⟨⦋n + 1⦌, le_rfl⟩ : SimplexCategory.Truncated (n + 1)))
         (SimplexCategory.δ i).op) = f i) ↔
       ∀ i j : Fin (n + 2), i ≤ j →
@@ -386,44 +389,45 @@ public theorem existsUnique_cone_app_δ_eq_iff (U : SimplicialObject.Truncated C
   refine ⟨fun ⟨π, hπ, _⟩ => isMatching_of_app_δ U π hπ, fun hf => ?_⟩
   choose i ψ hψ using exists_comp_δ_eq (n := n)
   refine ⟨⟨fun X => f (i X) ≫
-    U.map (ObjectProperty.homMk (ψ X) : X.right.unop ⟶ ⟨⦋n + 1⦌, le_rfl⟩).op, ?_⟩, ?_, ?_⟩
+    U.map (CategoryTheory.ObjectProperty.homMk (ψ X) : X.right.unop ⟶ ⟨⦋n + 1⦌, le_rfl⟩).op, ?_⟩, ?_, ?_⟩
   · intro X Y g
     have h := comp_map_eq_of_comp_δ_eq U hf (ψ := g.right.unop.hom ≫ ψ X) (φ := ψ Y)
-      (by rw [Category.assoc, hψ X, hψ Y]
-          exact congrArg Quiver.Hom.unop (StructuredArrow.w g))
-    rw [map_homMk_comp, ← Category.assoc] at h
+      (by rw [CategoryTheory.Category.assoc, hψ X, hψ Y]
+          exact congrArg Quiver.Hom.unop (CategoryTheory.StructuredArrow.w g))
+    rw [map_homMk_comp, ← CategoryTheory.Category.assoc] at h
     simpa using h.symm
   · intro i₀
     refine (comp_map_eq_of_comp_δ_eq U hf (J := i₀) (φ := 𝟙 ⦋n + 1⦌)
       (by rw [hψ]; simp)).trans ?_
     simp
   · intro π' hπ'
-    exact NatTrans.ext (funext fun X => by
+    exact CategoryTheory.NatTrans.ext (funext fun X => by
       rw [← app_comp_map U π' (i X) (ψ X) (hψ X), hπ'])
 
 end CategoryTheory.SimplicialObject.Truncated
 
 namespace CategoryTheory.SimplicialObject.Truncated
+open scoped _root_.CategoryTheory _root_.CategoryTheory.SimplicialObject _root_.CategoryTheory.SimplicialObject.Truncated
 
-open Opposite Simplicial Limits
-open scoped SimplexCategory.Truncated CategoryTheory.SimplicialObject.Truncated
+open Opposite Simplicial _root_.CategoryTheory.Limits
+open scoped SimplexCategory.Truncated CategoryTheory.SimplicialObject.Truncated _root_.CategoryTheory.SimplicialObject.Truncated
 
-variable {C : Type u} [Category.{v} C] {n : ℕ}
+variable {C : Type u} [CategoryTheory.Category.{v} C] {n : ℕ}
 
 section OneStepExtension
 
 /-- The truncated slice category `(Δ/⦋n + 2⦌)_{≤ n + 1}`. -/
 @[sga "4 Vbis 3.0.1" "partial"]
-private abbrev slice (n : ℕ) := StructuredArrow (op (⦋n + 2⦌ : SimplexCategory))
+private abbrev slice (n : ℕ) := CategoryTheory.StructuredArrow (op (⦋n + 2⦌ : SimplexCategory))
     (SimplexCategory.Truncated.inclusion (n + 1)).op
 
 /-- The diagram over the truncated slice category defined by `U`. -/
-private abbrev diagram (U : SimplicialObject.Truncated C (n + 1)) : slice n ⥤ C :=
-  StructuredArrow.proj _ _ ⋙ U
+private abbrev diagram (U : CategoryTheory.SimplicialObject.Truncated C (n + 1)) : slice n ⥤ C :=
+  CategoryTheory.StructuredArrow.proj _ _ ⋙ U
 
 /-- The object `δ_i : ⦋n + 1⦌ ⟶ ⦋n + 2⦌` of the truncated slice category. -/
 private abbrev faceObj (i : Fin (n + 3)) : slice n :=
-  StructuredArrow.mk (Y := op ⦋n + 1⦌ₙ₊₁) (SimplexCategory.δ i).op
+  CategoryTheory.StructuredArrow.mk (Y := op ⦋n + 1⦌ₙ₊₁) (SimplexCategory.δ i).op
 
 /-- The inclusion of the `(n + 1)`-truncated into the `(n + 2)`-truncated simplex category,
 opposed. -/
@@ -435,20 +439,20 @@ private abbrev inclOp (n : ℕ) :
 `SimplexCategory.Truncated.inclusion (n + 1)` over `⦋n + 2⦌`, an equivalence because
 `SimplexCategory.Truncated.inclusion (n + 2)` is fully faithful. -/
 private abbrev postEquiv (n : ℕ) :=
-  StructuredArrow.post (op ⦋n + 2⦌ₙ₊₂) (inclOp n)
+  CategoryTheory.StructuredArrow.post (op ⦋n + 2⦌ₙ₊₂) (inclOp n)
     (SimplexCategory.Truncated.inclusion (n + 2)).op
 
 /-- The legs of a cone over the truncated slice category at the `n + 3` faces
 `δ_i : ⦋n + 1⦌ ⟶ ⦋n + 2⦌` form a matching family: both composites are the leg at the object
 `δ_j ∘ δ_{i.castSucc} = δ_i ∘ δ_{j.succ}`. -/
-private theorem matchingFamily_cone_app_face (U : SimplicialObject.Truncated C (n + 1))
+private theorem matchingFamily_cone_app_face (U : CategoryTheory.SimplicialObject.Truncated C (n + 1))
     (s : Cone (diagram U)) : IsMatching U (fun i => s.π.app (faceObj i)) :=
   isMatching_of_app_δ U s.π fun _ => rfl
 
 /-- A cone over the truncated slice category is determined by its legs at the `n + 3` faces
 `δ_i : ⦋n + 1⦌ ⟶ ⦋n + 2⦌`. -/
-private theorem cone_hom_ext {U : SimplicialObject.Truncated C (n + 1)} {T : C}
-    {π π' : (Functor.const (slice n)).obj T ⟶ diagram U}
+private theorem cone_hom_ext {U : CategoryTheory.SimplicialObject.Truncated C (n + 1)} {T : C}
+    {π π' : (CategoryTheory.Functor.const (slice n)).obj T ⟶ diagram U}
     (h : ∀ i, π.app (faceObj i) = π'.app (faceObj i)) : π = π' := by
   obtain ⟨π₀, -, huq⟩ := (existsUnique_cone_app_δ_eq_iff U T
     fun i => π.app (faceObj i)).mpr (matchingFamily_cone_app_face U (Cone.mk T π))
@@ -456,14 +460,14 @@ private theorem cone_hom_ext {U : SimplicialObject.Truncated C (n + 1)} {T : C}
 
 /-- A morphism to the vertex of a cone over the truncated slice category factors that cone as
 soon as it factors its legs at the `n + 3` faces, a cone being determined by those legs. -/
-private theorem comp_π_app_eq_iff {U : SimplicialObject.Truncated C (n + 1)}
+private theorem comp_π_app_eq_iff {U : CategoryTheory.SimplicialObject.Truncated C (n + 1)}
     {s t : Cone (diagram U)} (h : t.pt ⟶ s.pt) :
     (∀ j, h ≫ s.π.app j = t.π.app j) ↔ ∀ i, h ≫ s.π.app (faceObj i) = t.π.app (faceObj i) :=
-  ⟨fun H _ => H _, fun H j => congrArg (fun σ => NatTrans.app σ j)
-    (cone_hom_ext (π := (Functor.const (slice n)).map h ≫ s.π) H)⟩
+  ⟨fun H _ => H _, fun H j => congrArg (fun σ => CategoryTheory.NatTrans.app σ j)
+    (cone_hom_ext (π := (CategoryTheory.Functor.const (slice n)).map h ≫ s.π) H)⟩
 
 /-- A cone whose legs at the faces are a universal matching family is a limit cone. -/
-private noncomputable def isLimitOfIsUniversal {U : SimplicialObject.Truncated C (n + 1)}
+private noncomputable def isLimitOfIsUniversal {U : CategoryTheory.SimplicialObject.Truncated C (n + 1)}
     (s : Cone (diagram U))
     (huniv : ∀ (T : C) (g : Fin (n + 3) → (T ⟶ U _⦋n + 1⦌ₙ₊₁)), IsMatching U g →
       ∃! h : T ⟶ s.pt, ∀ i, h ≫ s.π.app (faceObj i) = g i) :
@@ -474,20 +478,20 @@ private noncomputable def isLimitOfIsUniversal {U : SimplicialObject.Truncated C
 
 /-- A limit cone over `(Δ/⦋n + 2⦌)_{≤ n + 1}`, read along the identification `postEquiv n` as a
 limit cone over the slice taken inside the `(n + 2)`-truncated simplex category. -/
-private noncomputable def isLimitWhiskerPost {U : SimplicialObject.Truncated C (n + 1)}
+private noncomputable def isLimitWhiskerPost {U : CategoryTheory.SimplicialObject.Truncated C (n + 1)}
     {s : Cone (diagram U)} (hs : IsLimit s) : IsLimit (s.whisker (postEquiv n)) :=
   hs.whiskerEquivalence (postEquiv n).asEquivalence
 
 /-- `U` admits a pointwise right Kan extension along `inclOp n` as soon as `U` has a limit over the
 truncated slice category of `⦋n + 2⦌`. -/
 private theorem hasPointwiseRightKanExtension_of_isLimit
-    {U : SimplicialObject.Truncated C (n + 1)} {s : Cone (diagram U)} (hs : IsLimit s) :
+    {U : CategoryTheory.SimplicialObject.Truncated C (n + 1)} {s : Cone (diagram U)} (hs : IsLimit s) :
     (inclOp n).HasPointwiseRightKanExtension U := by
   intro d
   obtain ⟨⟨x, hx⟩⟩ := d
   by_cases hd : x.len ≤ n + 1
   · exact (inferInstance :
-      HasLimit (StructuredArrow.proj ((inclOp n).obj (op ⟨x, hd⟩)) (inclOp n) ⋙ U))
+      HasLimit (CategoryTheory.StructuredArrow.proj ((inclOp n).obj (op ⟨x, hd⟩)) (inclOp n) ⋙ U))
   · obtain ⟨m⟩ := x
     obtain rfl : m = n + 2 := by dsimp only at hx hd; omega
     exact ⟨_, isLimitWhiskerPost hs⟩
@@ -507,7 +511,7 @@ extension of `U` along the inclusion of truncated simplex categories; the latter
 @[stacks 0187 "the adjointness is stated as the universal property of a right Kan extension \
   along the inclusion of the truncated simplex categories"]
 public theorem exists_isRightKanExtension_of_matchingFamily {n : ℕ}
-    (U : SimplicialObject.Truncated C (n + 1)) (Y : C)
+    (U : CategoryTheory.SimplicialObject.Truncated C (n + 1)) (Y : C)
     (f : Fin (n + 3) → (Y ⟶ U _⦋n + 1⦌ₙ₊₁))
     (hf : ∀ i j : Fin (n + 2), i ≤ j →
       f i.castSucc ≫ U.map (SimplexCategory.Truncated.δ (n + 1) j (by trunc) (by trunc)).op =
@@ -517,9 +521,9 @@ public theorem exists_isRightKanExtension_of_matchingFamily {n : ℕ}
         g i.castSucc ≫ U.map (SimplexCategory.Truncated.δ (n + 1) j (by trunc) (by trunc)).op =
           g j.succ ≫ U.map (SimplexCategory.Truncated.δ (n + 1) i (by trunc) (by trunc)).op) →
       ∃! h : T ⟶ Y, ∀ i, h ≫ f i = g i) :
-    ∃ (Ũ : SimplicialObject.Truncated C (n + 2))
-      (α : (SimplicialObject.Truncated.trunc C (n + 2) (n + 1)).obj Ũ ⟶ U),
-      IsIso α ∧ Ũ.IsRightKanExtension α ∧
+    ∃ (Ũ : CategoryTheory.SimplicialObject.Truncated C (n + 2))
+      (α : (CategoryTheory.SimplicialObject.Truncated.trunc C (n + 2) (n + 1)).obj Ũ ⟶ U),
+      CategoryTheory.IsIso α ∧ Ũ.IsRightKanExtension α ∧
         ∃ e : Ũ _⦋n + 2⦌ₙ₊₂ ≅ Y, ∀ i : Fin (n + 3),
           e.hom ≫ f i =
             Ũ.map (SimplexCategory.Truncated.δ (n + 2) i (by trunc) (by trunc)).op ≫
@@ -529,26 +533,27 @@ public theorem exists_isRightKanExtension_of_matchingFamily {n : ℕ}
     isLimitOfIsUniversal _ fun T g hg => by simpa only [hπ] using huniv T g hg
   have hpt : (inclOp n).HasPointwiseRightKanExtension U :=
     hasPointwiseRightKanExtension_of_isLimit hlim
-  have hpw := Functor.pointwiseRightKanExtensionIsPointwiseRightKanExtension (inclOp n) U
+  have hpw := CategoryTheory.Functor.pointwiseRightKanExtensionIsPointwiseRightKanExtension (inclOp n) U
   have hpw₂ := hpw (op ⦋n + 2⦌ₙ₊₂)
-  rw [Functor.RightExtension.IsPointwiseRightKanExtensionAt] at hpw₂
+  rw [CategoryTheory.Functor.RightExtension.IsPointwiseRightKanExtensionAt] at hpw₂
   refine ⟨(inclOp n).pointwiseRightKanExtension U,
     (inclOp n).pointwiseRightKanExtensionCounit U, hpw.isIso_hom, inferInstance,
     IsLimit.conePointUniqueUpToIso hpw₂ (isLimitWhiskerPost hlim), fun i => ?_⟩
   rw [← hπ i]
   exact IsLimit.conePointUniqueUpToIso_hom_comp hpw₂ (isLimitWhiskerPost hlim)
-    (StructuredArrow.mk (Y := op ⦋n + 1⦌ₙ₊₁)
+    (CategoryTheory.StructuredArrow.mk (Y := op ⦋n + 1⦌ₙ₊₁)
       (SimplexCategory.Truncated.δ (n + 2) i (by trunc) (by trunc)).op)
 
 end CategoryTheory.SimplicialObject.Truncated
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory _root_.CategoryTheory.SimplicialObject
 
-open Limits _root_.CategoryTheory.Functor
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 
 section KanExtension
 
-variable {A B D H : Type*} [Category A] [Category B] [Category D] [Category H]
+variable {A B D H : Type*} [CategoryTheory.Category A] [CategoryTheory.Category B] [CategoryTheory.Category D] [CategoryTheory.Category H]
 
 /-- A right extension whose universal property holds as a bijection of hom-sets is a right Kan
 extension. -/
@@ -557,10 +562,10 @@ private lemma isRightKanExtension_of_bijective {L : A ⥤ D} {F : A ⥤ H} (F' :
     (hα : ∀ G : D ⥤ H, Function.Bijective (fun φ : G ⟶ F' ↦ whiskerLeft L φ ≫ α)) :
     F'.IsRightKanExtension α where
   nonempty_isUniversal := ⟨IsTerminal.ofUniqueHom
-    (fun E ↦ CostructuredArrow.homMk ((Equiv.ofBijective _ (hα E.left)).symm E.hom)
+    (fun E ↦ CategoryTheory.CostructuredArrow.homMk ((Equiv.ofBijective _ (hα E.left)).symm E.hom)
       ((Equiv.ofBijective _ (hα E.left)).apply_symm_apply E.hom))
-    fun E φ ↦ CostructuredArrow.hom_ext _ _ <| (hα E.left).injective <|
-      (CostructuredArrow.w φ).trans
+    fun E φ ↦ CategoryTheory.CostructuredArrow.hom_ext _ _ <| (hα E.left).injective <|
+      (CategoryTheory.CostructuredArrow.w φ).trans
         ((Equiv.ofBijective _ (hα E.left)).apply_symm_apply E.hom).symm⟩
 
 /-- If `L₂` is fully faithful and `X` is a pointwise right Kan extension of `F` along `L₁ ⋙ L₂`,
@@ -569,10 +574,10 @@ private lemma isRightKanExtension_restrict_of_comp (L₁ : A ⥤ B) (L₂ : B �
     [L₂.Faithful] {F : A ⥤ H} (X : D ⥤ H) (α : (L₁ ⋙ L₂) ⋙ X ⟶ F)
     [(L₁ ⋙ L₂).HasPointwiseRightKanExtension F] [X.IsRightKanExtension α] :
     (L₂ ⋙ X).IsRightKanExtension (L := L₁) α :=
-  Functor.RightExtension.IsPointwiseRightKanExtension.isRightKanExtension
-    (E := Functor.RightExtension.mk (L := L₁) (L₂ ⋙ X) α) fun Y ↦
-      Truncated.restrictIsPointwiseRightKanExtensionAt (Functor.RightExtension.mk X α) Y
-        (Functor.isPointwiseRightKanExtensionOfIsRightKanExtension X α _)
+  RightExtension.IsPointwiseRightKanExtension.isRightKanExtension
+    (E := RightExtension.mk (L := L₁) (L₂ ⋙ X) α) fun Y ↦
+      Truncated.restrictIsPointwiseRightKanExtensionAt (RightExtension.mk X α) Y
+        (isPointwiseRightKanExtensionOfIsRightKanExtension X α _)
 
 /-- Right Kan extensions compose: if `L₂` is fully faithful and `X` is a pointwise right Kan
 extension of `F` along `L₁ ⋙ L₂`, then `X` is a right Kan extension of `L₂ ⋙ X` along `L₂`, via
@@ -584,8 +589,8 @@ private lemma isRightKanExtension_id_of_comp (L₁ : A ⥤ B) (L₂ : B ⥤ D) [
   have := isRightKanExtension_restrict_of_comp L₁ L₂ X α
   refine isRightKanExtension_of_bijective _ _ fun G ↦ ?_
   have key : (fun φ : G ⟶ X ↦ whiskerLeft L₂ φ ≫ 𝟙 (L₂ ⋙ X)) =
-      (Functor.homEquivOfIsRightKanExtension X α G).trans
-        (Functor.homEquivOfIsRightKanExtension (L := L₁) (L₂ ⋙ X) α (L₂ ⋙ G)).symm := by
+      (homEquivOfIsRightKanExtension X α G).trans
+        (homEquivOfIsRightKanExtension (L := L₁) (L₂ ⋙ X) α (L₂ ⋙ G)).symm := by
     funext φ
     simp only [Equiv.trans_apply]
     refine (Equiv.eq_symm_apply _).mpr ?_
@@ -601,24 +606,24 @@ private noncomputable def adjunctionOfIsRightKanExtension (L : A ⥤ B) (R : (A 
     (ε : R ⋙ (whiskeringLeft A B H).obj L ⟶ 𝟭 _)
     (hR : ∀ F, (R.obj F).IsRightKanExtension (ε.app F)) :
     (whiskeringLeft A B H).obj L ⊣ R :=
-  Adjunction.mkOfHomEquiv
+  CategoryTheory.Adjunction.mkOfHomEquiv
     { homEquiv := fun G F ↦
         have := hR F
-        (Functor.homEquivOfIsRightKanExtension (α := ε.app F) _ G).symm
+        (homEquivOfIsRightKanExtension (α := ε.app F) _ G).symm
       homEquiv_naturality_right := fun {G F₁ F₂} β f ↦ by
         have := hR F₁
         have := hR F₂
-        refine Functor.hom_ext_of_isRightKanExtension _ (ε.app F₂) _ _ ?_
+        refine hom_ext_of_isRightKanExtension _ (ε.app F₂) _ _ ?_
         ext X
-        dsimp [Functor.homEquivOfIsRightKanExtension]
-        rw [Functor.liftOfIsRightKanExtension_fac_app, NatTrans.comp_app, Category.assoc]
-        have h := congr_app (ε.naturality f) X
+        dsimp [homEquivOfIsRightKanExtension]
+        rw [liftOfIsRightKanExtension_fac_app, CategoryTheory.NatTrans.comp_app, CategoryTheory.Category.assoc]
+        have h := CategoryTheory.congr_app (ε.naturality f) X
         dsimp at h ⊢
-        rw [h, Functor.liftOfIsRightKanExtension_fac_app_assoc]
+        rw [h, liftOfIsRightKanExtension_fac_app_assoc]
       homEquiv_naturality_left_symm := fun {G₁ G₂ F} β f ↦ by
         have := hR F
-        dsimp [Functor.homEquivOfIsRightKanExtension]
-        rw [Category.assoc] }
+        dsimp [homEquivOfIsRightKanExtension]
+        rw [CategoryTheory.Category.assoc] }
 
 /-- A fibre product of right Kan extensions is a right Kan extension of the fibre product. Let
 `(U', εU)`, `(V', εV)`, `(W', εW)` be right Kan extensions along `L` of `U`, `V`, `W`, and let
@@ -634,31 +639,31 @@ private lemma isRightKanExtension_pullback {L : A ⥤ D} {U V W : A ⥤ H} (f : 
     (pullback f' g').IsRightKanExtension
       (pullback.lift (whiskerLeft L (pullback.fst f' g') ≫ εU)
         (whiskerLeft L (pullback.snd f' g') ≫ εW) (by
-          rw [Category.assoc, Category.assoc, ← hf, ← hg, ← whiskerLeft_comp_assoc,
+          rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, ← hf, ← hg, ← whiskerLeft_comp_assoc,
             ← whiskerLeft_comp_assoc, pullback.condition]) :
         L ⋙ pullback f' g' ⟶ pullback f g) := by
   refine isRightKanExtension_of_bijective _ _ fun G ↦ ⟨fun φ ψ h ↦ ?_, fun β ↦ ?_⟩
   · have h₁ := h =≫ pullback.fst f g
     have h₂ := h =≫ pullback.snd f g
-    simp only [Category.assoc, pullback.lift_fst, pullback.lift_snd] at h₁ h₂
+    simp only [CategoryTheory.Category.assoc, pullback.lift_fst, pullback.lift_snd] at h₁ h₂
     refine pullback.hom_ext (U'.hom_ext_of_isRightKanExtension εU _ _ ?_)
       (W'.hom_ext_of_isRightKanExtension εW _ _ ?_)
-    · simpa only [whiskerLeft_comp, Category.assoc] using h₁
-    · simpa only [whiskerLeft_comp, Category.assoc] using h₂
+    · simpa only [whiskerLeft_comp, CategoryTheory.Category.assoc] using h₁
+    · simpa only [whiskerLeft_comp, CategoryTheory.Category.assoc] using h₂
   · let a := U'.liftOfIsRightKanExtension εU G (β ≫ pullback.fst f g)
     let b := W'.liftOfIsRightKanExtension εW G (β ≫ pullback.snd f g)
     have hab : a ≫ f' = b ≫ g' := V'.hom_ext_of_isRightKanExtension εV _ _ (by
-      simp only [whiskerLeft_comp, Category.assoc, hf, hg, a, b,
+      simp only [whiskerLeft_comp, CategoryTheory.Category.assoc, hf, hg, a, b,
         liftOfIsRightKanExtension_fac_assoc, pullback.condition])
     refine ⟨pullback.lift a b hab, pullback.hom_ext ?_ ?_⟩
-    · simp only [Category.assoc, pullback.lift_fst, ← whiskerLeft_comp_assoc, a,
+    · simp only [CategoryTheory.Category.assoc, pullback.lift_fst, ← whiskerLeft_comp_assoc, a,
         liftOfIsRightKanExtension_fac]
-    · simp only [Category.assoc, pullback.lift_snd, ← whiskerLeft_comp_assoc, b,
+    · simp only [CategoryTheory.Category.assoc, pullback.lift_snd, ← whiskerLeft_comp_assoc, b,
         liftOfIsRightKanExtension_fac]
 
 end KanExtension
 
-variable {C : Type u} [Category.{v} C]
+variable {C : Type u} [CategoryTheory.Category.{v} C]
 
 section TwoLevels
 
@@ -678,8 +683,8 @@ private lemma hasPointwiseRightKanExtension_op_incl_comp
 include h in
 /-- A simplicial object which is a right Kan extension of an `n`-truncated object along
 `(Δ_{≤n} ⊆ Δ)ᵒᵖ` is `m`-coskeletal for every `m ≥ n`. -/
-private lemma isCoskeletal_of_isRightKanExtension' (X : SimplicialObject C)
-    {U : SimplicialObject.Truncated C n}
+private lemma isCoskeletal_of_isRightKanExtension' (X : CategoryTheory.SimplicialObject C)
+    {U : CategoryTheory.SimplicialObject.Truncated C n}
     (α : (SimplexCategory.Truncated.inclusion n).op ⋙ X ⟶ U)
     (hX : X.IsRightKanExtension α) : X.IsCoskeletal m :=
   have := hasPointwiseRightKanExtension_op_incl_comp h U
@@ -691,22 +696,22 @@ private lemma isCoskeletal_of_isRightKanExtension' (X : SimplicialObject C)
 /-- The `m`-truncation of the `n`-th coskeleton of an `n`-truncated simplicial object `U` is a
 right Kan extension of `U` along `(Δ_{≤n} ⊆ Δ_{≤m})ᵒᵖ`, with structure map the counit of
 `cosk_n`. -/
-private lemma isRightKanExtension_ranCounit_app (U : SimplicialObject.Truncated C n) :
-    ((Truncated.cosk n ⋙ truncation m).obj U).IsRightKanExtension
+private lemma isRightKanExtension_ranCounit_app (U : CategoryTheory.SimplicialObject.Truncated C n) :
+    ((CategoryTheory.SimplicialObject.Truncated.cosk n ⋙ CategoryTheory.SimplicialObject.truncation m).obj U).IsRightKanExtension
       (L := (SimplexCategory.Truncated.incl n m h).op) (F := U)
       ((SimplexCategory.Truncated.inclusion n).op.ranCounit.app U) :=
   have := hasPointwiseRightKanExtension_op_incl_comp h U
-  have : ((Truncated.cosk n).obj U).IsRightKanExtension
+  have : ((CategoryTheory.SimplicialObject.Truncated.cosk n).obj U).IsRightKanExtension
       (L := (SimplexCategory.Truncated.incl n m h).op ⋙
         (SimplexCategory.Truncated.inclusion m).op)
       ((SimplexCategory.Truncated.inclusion n).op.ranCounit.app U) :=
     inferInstanceAs ((((SimplexCategory.Truncated.inclusion n).op.ran).obj U).IsRightKanExtension
       ((SimplexCategory.Truncated.inclusion n).op.ranCounit.app U))
-  isRightKanExtension_restrict_of_comp _ _ ((Truncated.cosk n).obj U) _
+  isRightKanExtension_restrict_of_comp _ _ ((CategoryTheory.SimplicialObject.Truncated.cosk n).obj U) _
 
 /-- The further truncation `sk_n : Simp_m(C) ⥤ Simp_n(C)` is left adjoint to `sk_m cosk_n`. -/
 private noncomputable def truncCoskAdj :
-    Truncated.trunc C m n h ⊣ Truncated.cosk n ⋙ truncation m :=
+    CategoryTheory.SimplicialObject.Truncated.trunc C m n h ⊣ CategoryTheory.SimplicialObject.Truncated.cosk n ⋙ CategoryTheory.SimplicialObject.truncation m :=
   adjunctionOfIsRightKanExtension (SimplexCategory.Truncated.incl n m h).op _
     (SimplexCategory.Truncated.inclusion n).op.ranCounit (isRightKanExtension_ranCounit_app h)
 
@@ -729,27 +734,28 @@ public theorem nonempty_truncCoskAdj_and_isIso_coskAdj_unit_app {n m : ℕ} (h :
       (SimplexCategory.Truncated.inclusion n).op.HasPointwiseRightKanExtension F]
     [∀ F : (SimplexCategory.Truncated m)ᵒᵖ ⥤ C,
       (SimplexCategory.Truncated.inclusion m).op.HasPointwiseRightKanExtension F] :
-    Nonempty (Truncated.trunc C m n h ⊣ Truncated.cosk n ⋙ truncation m) ∧
-      (∀ U : SimplicialObject.Truncated C n,
-        IsIso ((coskAdj m).unit.app ((Truncated.cosk n).obj U))) ∧
-      (∀ X : SimplicialObject C,
-        IsIso ((coskAdj n).unit.app X) → IsIso ((coskAdj m).unit.app X)) :=
+    Nonempty (CategoryTheory.SimplicialObject.Truncated.trunc C m n h ⊣ CategoryTheory.SimplicialObject.Truncated.cosk n ⋙ CategoryTheory.SimplicialObject.truncation m) ∧
+      (∀ U : CategoryTheory.SimplicialObject.Truncated C n,
+        CategoryTheory.IsIso ((CategoryTheory.SimplicialObject.coskAdj m).unit.app ((CategoryTheory.SimplicialObject.Truncated.cosk n).obj U))) ∧
+      (∀ X : CategoryTheory.SimplicialObject C,
+        CategoryTheory.IsIso ((CategoryTheory.SimplicialObject.coskAdj n).unit.app X) → CategoryTheory.IsIso ((CategoryTheory.SimplicialObject.coskAdj m).unit.app X)) :=
   ⟨⟨truncCoskAdj h⟩,
-    fun U ↦ (SimplicialObject.isCoskeletal_iff_isIso _ m).mp
+    fun U ↦ (CategoryTheory.SimplicialObject.isCoskeletal_iff_isIso _ m).mp
       (isCoskeletal_of_isRightKanExtension' h _
         ((SimplexCategory.Truncated.inclusion n).op.ranCounit.app U) inferInstance),
     fun X hX ↦
-      have hc : X.IsCoskeletal n := (SimplicialObject.isCoskeletal_iff_isIso X n).mpr hX
-      (SimplicialObject.isCoskeletal_iff_isIso X m).mp
+      have hc : X.IsCoskeletal n := (CategoryTheory.SimplicialObject.isCoskeletal_iff_isIso X n).mpr hX
+      (CategoryTheory.SimplicialObject.isCoskeletal_iff_isIso X m).mp
         (isCoskeletal_of_isRightKanExtension' h X _ hc.isRightKanExtension)⟩
 
 end CategoryTheory.SimplicialObject
 
 namespace CategoryTheory.SimplicialObject.Truncated
+open scoped _root_.CategoryTheory _root_.CategoryTheory.SimplicialObject _root_.CategoryTheory.SimplicialObject.Truncated
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {C : Type u} [Category.{v} C]
+variable {C : Type u} [CategoryTheory.Category.{v} C]
 
 /-- The `n`-th coskeleton functor `cosk n : Simp_n(C) ⥤ Simp(C)`, when it exists on all of
 `Simp_n(C)`, preserves all limits, being right adjoint to `truncation n`. In particular it
@@ -758,14 +764,14 @@ coskeleta involved is `isIso_pullback_lift_coskMap`. -/
 public instance cosk.preservesLimitsOfSize (n : ℕ)
     [∀ F : (SimplexCategory.Truncated n)ᵒᵖ ⥤ C,
       (SimplexCategory.Truncated.inclusion n).op.HasRightKanExtension F] :
-    PreservesLimitsOfSize.{w, w'} (Truncated.cosk (C := C) n) :=
-  (SimplicialObject.coskAdj n).rightAdjoint_preservesLimits
+    PreservesLimitsOfSize.{w, w'} (CategoryTheory.SimplicialObject.Truncated.cosk (C := C) n) :=
+  (CategoryTheory.SimplicialObject.coskAdj n).rightAdjoint_preservesLimits
 
 /-- The morphism `cosk_n U ⟶ cosk_n V` induced by a morphism `f : U ⟶ V` of `n`-truncated
 simplicial objects, for `U` and `V` whose coskeleta exist (as chosen right Kan extensions along
 `(Δ_{≤ n} ⊆ Δ)ᵒᵖ`); it is the morphism corresponding to `sk_n cosk_n U ⟶ U ⟶ V` under the
 universal property of `cosk_n V`. -/
-public noncomputable def coskMap {n : ℕ} {U V : SimplicialObject.Truncated C n}
+public noncomputable def coskMap {n : ℕ} {U V : CategoryTheory.SimplicialObject.Truncated C n}
     [(SimplexCategory.Truncated.inclusion n).op.HasRightKanExtension U]
     [(SimplexCategory.Truncated.inclusion n).op.HasRightKanExtension V] (f : U ⟶ V) :
     (SimplexCategory.Truncated.inclusion n).op.rightKanExtension U ⟶
@@ -776,22 +782,22 @@ public noncomputable def coskMap {n : ℕ} {U V : SimplicialObject.Truncated C n
 
 /-- The morphism `coskMap f` is compatible with the structure maps of the coskeleta. -/
 @[reassoc (attr := simp)]
-public lemma whiskerLeft_coskMap_comp_counit {n : ℕ} {U V : SimplicialObject.Truncated C n}
+public lemma whiskerLeft_coskMap_comp_counit {n : ℕ} {U V : CategoryTheory.SimplicialObject.Truncated C n}
     [(SimplexCategory.Truncated.inclusion n).op.HasRightKanExtension U]
     [(SimplexCategory.Truncated.inclusion n).op.HasRightKanExtension V] (f : U ⟶ V) :
-    Functor.whiskerLeft (SimplexCategory.Truncated.inclusion n).op (coskMap f) ≫
+    CategoryTheory.Functor.whiskerLeft (SimplexCategory.Truncated.inclusion n).op (coskMap f) ≫
         (SimplexCategory.Truncated.inclusion n).op.rightKanExtensionCounit V =
       (SimplexCategory.Truncated.inclusion n).op.rightKanExtensionCounit U ≫ f :=
-  Functor.liftOfIsRightKanExtension_fac _ _ _ _
+  CategoryTheory.Functor.liftOfIsRightKanExtension_fac _ _ _ _
 
 /-- `coskMap` is compatible with composition. -/
-public lemma coskMap_comp {n : ℕ} {U V W : SimplicialObject.Truncated C n}
+public lemma coskMap_comp {n : ℕ} {U V W : CategoryTheory.SimplicialObject.Truncated C n}
     [(SimplexCategory.Truncated.inclusion n).op.HasRightKanExtension U]
     [(SimplexCategory.Truncated.inclusion n).op.HasRightKanExtension V]
     [(SimplexCategory.Truncated.inclusion n).op.HasRightKanExtension W]
     (f : U ⟶ V) (g : V ⟶ W) : coskMap (f ≫ g) = coskMap f ≫ coskMap g := by
-  refine Functor.rightKanExtension_hom_ext _ _ _ _ ?_
-  simp [Functor.whiskerLeft_comp]
+  refine CategoryTheory.Functor.rightKanExtension_hom_ext _ _ _ _ ?_
+  simp [CategoryTheory.Functor.whiskerLeft_comp]
 
 /-- **Stacks 018D**.
 Let `C` be a category with fibre products, and let `f : U ⟶ V`, `g : W ⟶ V` be morphisms of
@@ -805,12 +811,12 @@ products. -/
   isomorphism; the coskeleta are the right Kan extensions along `(Δ_{≤ n} ⊆ Δ)ᵒᵖ`, assumed to \
   exist for `U`, `V`, `W` and `U ×_V W` only"]
 public theorem isIso_pullback_lift_coskMap [HasPullbacks C] {n : ℕ}
-    {U V W : SimplicialObject.Truncated C n} (f : U ⟶ V) (g : W ⟶ V)
+    {U V W : CategoryTheory.SimplicialObject.Truncated C n} (f : U ⟶ V) (g : W ⟶ V)
     [(SimplexCategory.Truncated.inclusion n).op.HasRightKanExtension U]
     [(SimplexCategory.Truncated.inclusion n).op.HasRightKanExtension V]
     [(SimplexCategory.Truncated.inclusion n).op.HasRightKanExtension W]
     [(SimplexCategory.Truncated.inclusion n).op.HasRightKanExtension (pullback f g)] :
-    IsIso (pullback.lift (coskMap (pullback.fst f g)) (coskMap (pullback.snd f g))
+    CategoryTheory.IsIso (pullback.lift (coskMap (pullback.fst f g)) (coskMap (pullback.snd f g))
       (by rw [← coskMap_comp, ← coskMap_comp, pullback.condition]) :
       (SimplexCategory.Truncated.inclusion n).op.rightKanExtension (pullback f g) ⟶
         pullback (coskMap f) (coskMap g)) := by
@@ -820,50 +826,52 @@ public theorem isIso_pullback_lift_coskMap [HasPullbacks C] {n : ℕ}
     ((SimplexCategory.Truncated.inclusion n).op.rightKanExtensionCounit W)
     (coskMap f) (coskMap g) (whiskerLeft_coskMap_comp_counit f)
     (whiskerLeft_coskMap_comp_counit g)
-  refine (Functor.isRightKanExtension_iff_isIso _
+  refine (CategoryTheory.Functor.isRightKanExtension_iff_isIso _
     (pullback.lift
-      (Functor.whiskerLeft _ (pullback.fst (coskMap f) (coskMap g)) ≫
+      (CategoryTheory.Functor.whiskerLeft _ (pullback.fst (coskMap f) (coskMap g)) ≫
         (SimplexCategory.Truncated.inclusion n).op.rightKanExtensionCounit U)
-      (Functor.whiskerLeft _ (pullback.snd (coskMap f) (coskMap g)) ≫
+      (CategoryTheory.Functor.whiskerLeft _ (pullback.snd (coskMap f) (coskMap g)) ≫
         (SimplexCategory.Truncated.inclusion n).op.rightKanExtensionCounit W) _)
     ((SimplexCategory.Truncated.inclusion n).op.rightKanExtensionCounit (pullback f g)) ?_).mp
     inferInstance
   refine pullback.hom_ext ?_ ?_
-  · rw [Category.assoc, pullback.lift_fst, ← Functor.whiskerLeft_comp_assoc, pullback.lift_fst,
+  · rw [CategoryTheory.Category.assoc, pullback.lift_fst, ← CategoryTheory.Functor.whiskerLeft_comp_assoc, pullback.lift_fst,
       whiskerLeft_coskMap_comp_counit]
-  · rw [Category.assoc, pullback.lift_snd, ← Functor.whiskerLeft_comp_assoc, pullback.lift_snd,
+  · rw [CategoryTheory.Category.assoc, pullback.lift_snd, ← CategoryTheory.Functor.whiskerLeft_comp_assoc, pullback.lift_snd,
       whiskerLeft_coskMap_comp_counit]
 
 end CategoryTheory.SimplicialObject.Truncated
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 /-- **A functor preserving connected limits preserves the pointwise right Kan extensions along a
 final functor.** The limit computing a pointwise right Kan extension along `L : J ⥤ K` at `k : K`
 is indexed by the comma category `StructuredArrow k L`, which is connected precisely because `L`
 is final, so preservation of connected limits of that one shape is all that is used. -/
-public lemma preservesPointwiseRightKanExtensions_of_final {J : Type u₁} [Category.{v₁} J]
-    {K : Type u₂} [Category.{v₂} K] {B : Type u} [Category.{v} B] {D : Type w}
-    [Category.{w'} D] (G : B ⥤ D) (L : J ⥤ K) [L.Final]
-    (hG : ∀ (I : Type (max u₁ v₂)) [Category.{v₁} I] [IsConnected I],
-      Limits.PreservesLimitsOfShape I G) :
+public lemma preservesPointwiseRightKanExtensions_of_final {J : Type u₁} [CategoryTheory.Category.{v₁} J]
+    {K : Type u₂} [CategoryTheory.Category.{v₂} K] {B : Type u} [CategoryTheory.Category.{v} B] {D : Type w}
+    [CategoryTheory.Category.{w'} D] (G : B ⥤ D) (L : J ⥤ K) [L.Final]
+    (hG : ∀ (I : Type (max u₁ v₂)) [CategoryTheory.Category.{v₁} I] [CategoryTheory.IsConnected I],
+      CategoryTheory.Limits.PreservesLimitsOfShape I G) :
     G.PreservesPointwiseRightKanExtensions L := by
   intro Z k
-  have := hG (StructuredArrow k L)
+  have := hG (CategoryTheory.StructuredArrow k L)
   infer_instance
 
 end CategoryTheory.Functor
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Over
 
 /-- The forgetful functor `Over.forget X : C/X ⥤ C` of a slice category preserves the pointwise
 right Kan extensions along a final functor `L : J ⥤ K`. -/
 private lemma preservesPointwiseRightKanExtensions_forget_of_final {J : Type u₁}
-    [Category.{v₁} J] {K : Type u₂} [Category.{v₂} K] {C : Type u} [Category.{v} C] (X : C)
-    (L : J ⥤ K) [L.Final] : (Over.forget X).PreservesPointwiseRightKanExtensions L :=
+    [CategoryTheory.Category.{v₁} J] {K : Type u₂} [CategoryTheory.Category.{v₂} K] {C : Type u} [CategoryTheory.Category.{v} C] (X : C)
+    (L : J ⥤ K) [L.Final] : (CategoryTheory.Over.forget X).PreservesPointwiseRightKanExtensions L :=
   fun _ _ => inferInstance
 
-variable {C : Type u} [Category.{v} C]
+variable {C : Type u} [CategoryTheory.Category.{v} C]
 
 /-- **Stacks 08NJ**.
 For a category `C` and an object `X : C`, the forgetful functor `Over.forget X : C/X ⥤ C` commutes
@@ -875,7 +883,7 @@ computed in `C`, the comparison being the whiskering of the structure map. -/
   `(Δ_{≤m} ⊆ Δ)ᵒᵖ`, which is what \"cosk_m computed in C/X is computed in C\" says with the \
   comparison map pinned; the source's finite limits in `C` are not needed"]
 public instance preservesPointwiseRightKanExtensions_forget_inclusion_succ_op (X : C) (k : ℕ) :
-    (Over.forget X).PreservesPointwiseRightKanExtensions
+    (CategoryTheory.Over.forget X).PreservesPointwiseRightKanExtensions
       (SimplexCategory.Truncated.inclusion (k + 1)).op :=
   preservesPointwiseRightKanExtensions_forget_of_final X _
 
@@ -921,9 +929,10 @@ section
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.SimplicialObject.Truncated
+open scoped _root_.CategoryTheory.SimplicialObject _root_.CategoryTheory.SimplicialObject.Truncated
 
 variable {C : Type*} [Category C]
 
@@ -1066,11 +1075,12 @@ section
 
 @[expose] public section
 
-open CategoryTheory SimplicialObject Limits
+open CategoryTheory _root_.CategoryTheory SimplicialObject Limits
 
 universe v u
 
 namespace CategoryTheory.SimplicialObject.Truncated
+open scoped _root_.CategoryTheory.SimplicialObject.Truncated
 
 variable {C : Type u} [Category.{v} C]
 
@@ -1247,3 +1257,4 @@ end CategoryTheory.SimplicialObject.Truncated
 end
 
 end
+end Stacks

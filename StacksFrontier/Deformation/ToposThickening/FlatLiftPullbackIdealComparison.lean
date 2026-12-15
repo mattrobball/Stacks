@@ -91,10 +91,11 @@ morphism of sheaves of commutative rings generalised, so that the crossing is di
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.SheafOfModules.FlatSquareZero (ringMap)
 open Stacks.SheafOfModules.ChangeOfRings (unitToRestrictScalarsUnit)
 open Stacks.Sheaves.ToposPullback (pullbackModuleUnitIso)
@@ -416,3 +417,4 @@ theorem isStrictPullbackIdealMap_iff_isStrict :
 end Deformation.ToposThickening
 
 end
+end Stacks

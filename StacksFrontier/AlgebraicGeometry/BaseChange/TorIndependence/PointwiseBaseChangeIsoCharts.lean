@@ -33,18 +33,20 @@ pointwise statement is proved from an approximation that exists on affine opens 
 * [Stacks Project, Tag 0DJ8](https://stacks.math.columbia.edu/tag/0DJ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces Stacks.Cohomology.DerivedBaseChange
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- **Stacks 0DJ9, from condition (1) of Stacks 0DJ8 on the charts.** For a cartesian square of
 schemes with `f` quasi-compact and quasi-separated, an object `K` of `D_QCoh(𝒪_X)` and a morphism
@@ -53,16 +55,16 @@ affine-open chart of the square the datum pulled back to the square of spectra o
 invertible maps of Stacks 0DJ7 at every point and in every degree. Then the composition
 `Lg^*Rf_*K ⟶ Rf'_*L(g')^*K ⟶ Rf'_*K'` is an isomorphism. -/
 theorem isIso_derivedBaseChangeComp_of_chartwise (sq : IsPullback g' f' f g)
-    [QuasiCompact f] [QuasiSeparated f] (K : DerivedCategory X.Modules)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] (K : DerivedCategory X.Modules)
     (K' : DerivedCategory X'.Modules) (φ : (derivedPullback g'.toLRSHom.toShHom).obj K ⟶ K')
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsQuasicoherent)
     (hK' : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X'.Modules n).obj K').IsQuasicoherent)
-    (hp : ∀ (ch : BaseChangeChart f g f' g') (y : Spec ch.A') (n : ℤ),
-      IsIso (baseChangeCohomologyMap (Spec.map ch.a) (Spec.map ch.b) (Spec.map ch.d)
-        (Spec.map ch.c) (isPullback_specMap ch.isPushout).w
+    (hp : ∀ (ch : BaseChangeChart f g f' g') (y : AlgebraicGeometry.Spec ch.A') (n : ℤ),
+      IsIso (baseChangeCohomologyMap (AlgebraicGeometry.Spec.map ch.a) (AlgebraicGeometry.Spec.map ch.b) (AlgebraicGeometry.Spec.map ch.d)
+        (AlgebraicGeometry.Spec.map ch.c) (isPullback_specMap ch.isPushout).w
         ((derivedPullback ch.incU.toLRSHom.toShHom).obj K)
         ((derivedPullback ch.incU'.toLRSHom.toShHom).obj K')
-        (Stacks.Cohomology.BaseChangeCover.pullDatum (Spec.map ch.c).toLRSHom.toShHom
+        (Stacks.Cohomology.BaseChangeCover.pullDatum (AlgebraicGeometry.Spec.map ch.c).toLRSHom.toShHom
           ch.incU'.toLRSHom.toShHom ch.incU.toLRSHom.toShHom g'.toLRSHom.toShHom
           (comp_toShHom_of_comm ch.wU'U.symm) K K' φ) y n)) :
     IsIso (derivedBaseChangeComp f g f' g' sq.w K K' φ) := by
@@ -82,3 +84,4 @@ theorem isIso_derivedBaseChangeComp_of_chartwise (sq : IsPullback g' f' f g)
 end AlgebraicGeometry
 
 end
+end Stacks

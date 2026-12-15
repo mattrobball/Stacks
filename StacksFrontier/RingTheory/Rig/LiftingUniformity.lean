@@ -96,10 +96,11 @@ relation of Stacks 0GAP, and `Rig.exists_limit_algHom`'s hypothesis `ψ(J) ⊆ I
 * [Stacks Project, Tag 0AK6](https://stacks.math.columbia.edu/tag/0AK6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory RestrictedPowerSeries Stacks.LocalCohomology.UniformityIII
-open scoped TensorProduct
+open _root_.CategoryTheory RestrictedPowerSeries Stacks.LocalCohomology.UniformityIII
+open scoped _root_.TensorProduct
 
 namespace Rig
 
@@ -586,7 +587,7 @@ public theorem exists_algHom_lift_of_extension
     {I : Ideal A} (B : AdicFiniteTypeAlgebra.{u, v} A I)
     (P : CompletedPolynomialPresentation I B) (c : ℕ)
     (hExt : ∀ a ∈ I ^ c, ∀ (N : ModuleCat.{max u v} B.carrier)
-      (ξ : DerivedCategory.Ext
+      (ξ : CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (completedNaiveCotangentComplex B P).cochainComplex)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
       (algebraMap A B.carrier a) • ξ = 0)
@@ -744,7 +745,7 @@ public theorem exists_algHom_lift_of_dualSituation'
     {I : Ideal A} (B : AdicFiniteTypeAlgebra.{u, v} A I)
     (P : CompletedPolynomialPresentation I B) (c : ℕ)
     (hExt : ∀ a ∈ I ^ c, ∀ (N : ModuleCat.{max u v} B.carrier)
-      (ξ : DerivedCategory.Ext
+      (ξ : CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (completedNaiveCotangentComplex B P).cochainComplex)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
       (algebraMap A B.carrier a) • ξ = 0)
@@ -817,7 +818,7 @@ public theorem exists_algHom_lift_of_dualSituation
     {I : Ideal A} (B : AdicFiniteTypeAlgebra.{u, v} A I)
     (P : CompletedPolynomialPresentation I B) (c : ℕ)
     (hExt : ∀ a ∈ I ^ c, ∀ (N : ModuleCat.{max u v} B.carrier)
-      (ξ : DerivedCategory.Ext
+      (ξ : CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (completedNaiveCotangentComplex B P).cochainComplex)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
       (algebraMap A B.carrier a) • ξ = 0)
@@ -848,3 +849,4 @@ end Main
 end Rig
 
 end
+end Stacks

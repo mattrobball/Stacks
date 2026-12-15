@@ -145,7 +145,7 @@ variable {D D' X X' : Scheme.{u}} (π : D ⟶ X) (π' : D' ⟶ X') (h : X' ⟶ X
   (hφ : φ ≫ π = π' ≫ h)
 
 /-- The open `π⁻¹(W) ×_W W'` of `D ×_X X'` over affine opens `W ⊆ X`, `W' ⊆ h⁻¹(W)`. -/
-abbrev pullbackChart (W : X.Opens) (W' : X'.Opens) : (pullback π h).Opens :=
+abbrev pullbackChart (W : X.Opens) (W' : X'.Opens) : (Limits.pullback π h).Opens :=
   pullback.fst π h ⁻¹ᵁ (π ⁻¹ᵁ W) ⊓ pullback.snd π h ⁻¹ᵁ W'
 
 /-- If `π` is affine and `W ⊆ X`, `W' ⊆ h⁻¹(W)` are affine opens, then `pullbackChart π h W W'` is
@@ -176,7 +176,7 @@ theorem iSup_pullbackChart [IsAffineHom π] :
   refine eq_top_iff.2 fun z _ => ?_
   obtain ⟨W, hW⟩ := Stacks.Divisors.exists_affineOpens_mem (π (pullback.fst π h z))
   have hz : h (pullback.snd π h z) ∈ W.val := by
-    have := congrArg (fun q : pullback π h ⟶ X => q z) (pullback.condition (f := π) (g := h))
+    have := congrArg (fun q : Limits.pullback π h ⟶ X => q z) (pullback.condition (f := π) (g := h))
     simp only [Scheme.Hom.comp_apply] at this
     rw [← this]
     exact hW
@@ -197,7 +197,7 @@ theorem surjective_appLE_pullbackChart (W : X.Opens) (W' : X'.Opens) (_hW' : W' 
     Function.Surjective
       ((pullback.lift φ π' hφ).appLE (pullbackChart π h W W') (π' ⁻¹ᵁ W') hle').hom := by
   let : Algebra Γ(X', W') Γ(D', π' ⁻¹ᵁ W') := (π'.appLE W' (π' ⁻¹ᵁ W') le_rfl).hom.toAlgebra
-  have key : ∀ {Z : Scheme.{u}} (g : pullback π h ⟶ Z) (q : D' ⟶ Z)
+  have key : ∀ {Z : Scheme.{u}} (g : Limits.pullback π h ⟶ Z) (q : D' ⟶ Z)
       (_ : pullback.lift φ π' hφ ≫ g = q) (A : Z.Opens) (hA : pullbackChart π h W W' ≤ g ⁻¹ᵁ A)
       (hq : π' ⁻¹ᵁ W' ≤ q ⁻¹ᵁ A) (y : Γ(Z, A)),
       ((pullback.lift φ π' hφ).appLE (pullbackChart π h W W') (π' ⁻¹ᵁ W') hle').hom
@@ -295,12 +295,12 @@ instance isClosedImmersion_deformationBaseChangeLift :
 support of the zero scheme of the parameter `t⁻¹`. -/
 theorem mem_complementOpen_iff (I : U.IdealSheafData) (x : deformationSpace I) :
     x ∈ complementOpen I ↔
-      x ∉ (Stacks.Divisors.zeroScheme (deformationSpace I) (Scheme.unitModule (deformationSpace I))
+      x ∉ (Stacks.Divisors.zeroScheme (deformationSpace I) (AlgebraicGeometry.Scheme.unitModule (deformationSpace I))
         (paramGlobal I)).support := by
   have h := congrArg (fun S : Set (deformationSpace I) => x ∈ S) (range_zeroScheme_paramGlobal I)
   simp only [Scheme.IdealSheafData.range_subschemeι, Scheme.Opens.range_ι, Set.mem_compl_iff] at h
   change x ∈ (complementOpen I : Set (deformationSpace I)) ↔ ¬ x ∈
-    ((Stacks.Divisors.zeroScheme (deformationSpace I) (Scheme.unitModule (deformationSpace I))
+    ((Stacks.Divisors.zeroScheme (deformationSpace I) (AlgebraicGeometry.Scheme.unitModule (deformationSpace I))
       (paramGlobal I)).support : Set (deformationSpace I))
   rw [h, not_not]
 

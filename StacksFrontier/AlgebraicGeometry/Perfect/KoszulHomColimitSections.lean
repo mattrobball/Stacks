@@ -50,9 +50,10 @@ also preserves the colimit, so the two moves commute in either order.
 * [Stacks Project, Tag 08CZ](https://stacks.math.columbia.edu/tag/08CZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.ComplexShape Opposite _root_.TopologicalSpace
 open scoped Stacks.MappingTelescope
 
 universe u
@@ -103,3 +104,4 @@ public def koszulHomSectionsIso :
 end Koszul.DerivedSystem
 
 end
+end Stacks

@@ -47,10 +47,11 @@ two universal properties.
 * [Stacks Project, Tag 07IY](https://stacks.math.columbia.edu/tag/07IY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry CategoryTheory.Limits Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -62,7 +63,7 @@ variable (T : DividedPowerScheme.{u}) (Y : Scheme.{u}) (f : T.scheme ⟶ Y)
 
 /-- The divided power relations over an open, as a set of sections of `Ω_{T/Y}` there. -/
 def dpRelationSet (W : T.scheme.Opens) :
-    Set ↥((Scheme.Hom.relativeDifferentials f).val.obj (op W)) :=
+    Set ↥((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.obj (op W)) :=
   Set.range fun z : ↥(sectionIdeal T.scheme.sheaf T.ideal (op W)) × ℕ ↦
     dpRelationSection T Y f W z.1 z.2
 
@@ -70,7 +71,7 @@ def dpRelationSet (W : T.scheme.Opens) :
 relations of the sections of the divided power ideal there. -/
 def dpRelationSpan (W : T.scheme.Opens) :
     Submodule ↑(T.scheme.ringCatSheaf.obj.obj (op W))
-      ↥((Scheme.Hom.relativeDifferentials f).val.obj (op W)) :=
+      ↥((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.obj (op W)) :=
   Submodule.span _ (dpRelationSet T Y f W)
 
 /-- Each divided power relation lies in the span of the divided power relations. -/
@@ -82,15 +83,15 @@ theorem dpRelationSection_mem_span (W : T.scheme.Opens)
 /-- **Restriction carries the span of the divided power relations into the span of the divided
 power relations**, because it carries each relation to a relation. -/
 theorem dpRelationSpan_map {W W' : T.scheme.Opens} (i : op W ⟶ op W')
-    {s : ↥((Scheme.Hom.relativeDifferentials f).val.obj (op W))}
+    {s : ↥((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.obj (op W))}
     (hs : s ∈ dpRelationSpan T Y f W) :
-    (Scheme.Hom.relativeDifferentials f).val.map i s ∈ dpRelationSpan T Y f W' := by
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.map i s ∈ dpRelationSpan T Y f W' := by
   have hle : dpRelationSpan T Y f W ≤
       (dpRelationSpan T Y f W').comap
-        ((Scheme.Hom.relativeDifferentials f).val.restrictₛₗ i) := by
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.restrictₛₗ i) := by
     refine Submodule.span_le.mpr ?_
     rintro _ ⟨⟨x, n⟩, rfl⟩
-    have h : (Scheme.Hom.relativeDifferentials f).val.map i (dpRelationSection T Y f W x n) ∈
+    have h : (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.map i (dpRelationSection T Y f W x n) ∈
         dpRelationSpan T Y f W' := by
       rw [map_dpRelationSection]
       exact dpRelationSection_mem_span T Y f W' _ n
@@ -99,18 +100,18 @@ theorem dpRelationSpan_map {W W' : T.scheme.Opens} (i : op W ⟶ op W')
 
 /-- Two successive restrictions of a section of `Ω_{T/Y}` are one restriction. -/
 private theorem relDiff_map_map {W V V' : T.scheme.Opens} (h₁ : V ≤ W) (h₂ : V' ≤ V)
-    (s : ↥((Scheme.Hom.relativeDifferentials f).val.obj (op W))) :
-    (Scheme.Hom.relativeDifferentials f).val.map (homOfLE h₂).op
-        ((Scheme.Hom.relativeDifferentials f).val.map (homOfLE h₁).op s) =
-      (Scheme.Hom.relativeDifferentials f).val.map (homOfLE (h₂.trans h₁)).op s :=
-  ((Scheme.Hom.relativeDifferentials f).val.map_comp_apply (homOfLE h₁).op (homOfLE h₂).op s).symm
+    (s : ↥((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.obj (op W))) :
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.map (homOfLE h₂).op
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.map (homOfLE h₁).op s) =
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.map (homOfLE (h₂.trans h₁)).op s :=
+  ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.map_comp_apply (homOfLE h₁).op (homOfLE h₂).op s).symm
 
 /-- A restricted section lying in the span of the relations restricts into the smaller span. -/
 private theorem dpRelationSpan_map_map {W V V' : T.scheme.Opens} (h₁ : V ≤ W) (h₂ : V' ≤ V)
-    {s : ↥((Scheme.Hom.relativeDifferentials f).val.obj (op W))}
-    (hs : (Scheme.Hom.relativeDifferentials f).val.map (homOfLE h₁).op s ∈
+    {s : ↥((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.obj (op W))}
+    (hs : (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.map (homOfLE h₁).op s ∈
       dpRelationSpan T Y f V) :
-    (Scheme.Hom.relativeDifferentials f).val.map (homOfLE (h₂.trans h₁)).op s ∈
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.map (homOfLE (h₂.trans h₁)).op s ∈
       dpRelationSpan T Y f V' := by
   have h := dpRelationSpan_map T Y f (homOfLE h₂).op hs
   rwa [relDiff_map_map] at h
@@ -120,11 +121,11 @@ private theorem dpRelationSpan_map_map {W V V' : T.scheme.Opens} (h₁ : V ≤ W
 /-- **The subsheaf of divided power relations** inside `Ω_{T/Y}`: a section over `W` belongs to it
 when every point of `W` has a neighbourhood in `W` over which the section is a combination of
 divided power relations. -/
-def dpRelationSubmodule : (Scheme.Hom.relativeDifferentials f).Submodule where
+def dpRelationSubmodule : (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).Submodule where
   toSubmodule :=
     { obj := fun W ↦
         { carrier := {s | ∀ p ∈ W.unop, ∃ (V : T.scheme.Opens) (h : V ≤ W.unop), p ∈ V ∧
-            (Scheme.Hom.relativeDifferentials f).val.map (homOfLE h).op s ∈
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.map (homOfLE h).op s ∈
               dpRelationSpan T Y f V}
           add_mem' := by
             rintro s t hs ht p hp
@@ -156,25 +157,25 @@ def dpRelationSubmodule : (Scheme.Hom.relativeDifferentials f).Submodule where
         have h := dpRelationSpan_map T Y f
           (homOfLE (inf_le_left (a := V) (b := W'.unop))).op hmem
         rw [relDiff_map_map] at h
-        have hi : (Scheme.Hom.relativeDifferentials f).val.map
+        have hi : (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.map
             (homOfLE (inf_le_right (a := V) (b := W'.unop))).op
-              ((Scheme.Hom.relativeDifferentials f).val.restrictₛₗ i s) =
-            (Scheme.Hom.relativeDifferentials f).val.map
+              ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.restrictₛₗ i s) =
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.map
               (homOfLE (inf_le_left.trans hle : V ⊓ W'.unop ≤ W.unop)).op s := by
           rw [PresheafOfModules.restrictₛₗ_apply,
-            ← (Scheme.Hom.relativeDifferentials f).val.map_comp_apply]
-          exact (Scheme.Hom.relativeDifferentials f).val.congr_map_apply (Subsingleton.elim _ _) s
+            ← (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.map_comp_apply]
+          exact (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.congr_map_apply (Subsingleton.elim _ _) s
         rwa [hi] }
   isSheaf := by
     rintro W s hs p hp
     obtain ⟨V, g, hg, hpV⟩ := hs p hp
     obtain ⟨V', h', hpV', hmem⟩ := hg p hpV
     refine ⟨V', h'.trans g.le, hpV', ?_⟩
-    have hcomp : (Scheme.Hom.relativeDifferentials f).val.map (homOfLE h').op
-          ((Scheme.Hom.relativeDifferentials f).val.map g.op s) =
-        (Scheme.Hom.relativeDifferentials f).val.map (homOfLE (h'.trans g.le)).op s := by
-      rw [← (Scheme.Hom.relativeDifferentials f).val.map_comp_apply]
-      exact (Scheme.Hom.relativeDifferentials f).val.congr_map_apply (Subsingleton.elim _ _) s
+    have hcomp : (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.map (homOfLE h').op
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.map g.op s) =
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.map (homOfLE (h'.trans g.le)).op s := by
+      rw [← (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.map_comp_apply]
+      exact (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.congr_map_apply (Subsingleton.elim _ _) s
     rwa [← hcomp]
 
 /-- Each divided power relation is a section of the subsheaf of divided power relations. -/
@@ -183,9 +184,9 @@ theorem dpRelationSection_mem_submodule (W : T.scheme.Opens)
     dpRelationSection T Y f W x n ∈ (dpRelationSubmodule T Y f).obj (op W) := by
   intro p hp
   refine ⟨W, le_rfl, hp, ?_⟩
-  rw [(Scheme.Hom.relativeDifferentials f).val.congr_map_apply
+  rw [(AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.congr_map_apply
     (Subsingleton.elim (homOfLE (le_refl W)).op (𝟙 (op W))),
-    (Scheme.Hom.relativeDifferentials f).val.map_id]
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.map_id]
   exact dpRelationSection_mem_span T Y f W x n
 
 /-! ### The quotient of the relative differentials by the relations -/
@@ -208,7 +209,7 @@ def dpDiffAsSheaf : _root_.SheafOfModules.{u} T.scheme.ringCatSheaf :=
 def dpQuotient : T.scheme.Modules := cokernel (dpRelationSubmodule T Y f).ι
 
 /-- The quotient map onto `Ω_{T/Y}` modulo the divided power relations. -/
-def dpQuotientMk : Scheme.Hom.relativeDifferentials f ⟶ dpQuotient T Y f :=
+def dpQuotientMk : AlgebraicGeometry.Scheme.Hom.relativeDifferentials f ⟶ dpQuotient T Y f :=
   cokernel.π (dpRelationSubmodule T Y f).ι
 
 /-- The sections of the quotient over an open, as a module over the ring of sections of `𝒪_T`
@@ -226,7 +227,7 @@ instance dpQuotientSectionsModule (W : T.scheme.Opens) :
 /-- A scalar of `𝒪_T` acts on the sections of `Ω_{T/Y}` the same way however the ring of
 sections is spelled. -/
 theorem relDiffSmulCast (W : T.scheme.Opens) (c : ↑(T.scheme.sheaf.obj.obj (op W)))
-    (z : ↥((Scheme.Hom.relativeDifferentials f).val.obj (op W))) :
+    (z : ↥((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.obj (op W))) :
     c • z = (id c : ↑(T.scheme.ringCatSheaf.obj.obj (op W))) • z := rfl
 
 /-- A scalar of `𝒪_T` acts on the sections of the quotient the same way however the ring of
@@ -237,7 +238,7 @@ theorem dpQuotientSmulCast (W : T.scheme.Opens) (c : ↑(T.scheme.sheaf.obj.obj 
 
 /-- The quotient map kills every section of the subsheaf of divided power relations. -/
 theorem dpQuotientMk_apply_eq_zero (W : T.scheme.Opens)
-    {s : ↥((Scheme.Hom.relativeDifferentials f).val.obj (op W))}
+    {s : ↥((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.obj (op W))}
     (hs : s ∈ (dpRelationSubmodule T Y f).obj (op W)) :
     (dpQuotientMk T Y f).val.app (op W) s = 0 :=
   congrArg
@@ -247,7 +248,7 @@ theorem dpQuotientMk_apply_eq_zero (W : T.scheme.Opens)
 
 /-- The comparison map kills every section of the span of the divided power relations. -/
 theorem toDpDifferentials_apply_span_eq_zero (W : T.scheme.Opens)
-    {s : ↥((Scheme.Hom.relativeDifferentials f).val.obj (op W))}
+    {s : ↥((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.obj (op W))}
     (hs : s ∈ dpRelationSpan T Y f W) :
     (toDpDifferentials T Y f).val.app (op W) s = 0 := by
   have hle : dpRelationSpan T Y f W ≤
@@ -275,7 +276,7 @@ private theorem hom_app_eq_zero_of_local {X : Scheme.{u}} {M N : X.Modules} (φ 
 section is locally a combination of relations, and the divided power differentials form a
 sheaf. -/
 theorem toDpDifferentials_apply_eq_zero (W : T.scheme.Opens)
-    {s : ↥((Scheme.Hom.relativeDifferentials f).val.obj (op W))}
+    {s : ↥((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.obj (op W))}
     (hs : s ∈ (dpRelationSubmodule T Y f).obj (op W)) :
     (toDpDifferentials T Y f).val.app (op W) s = 0 := by
   refine hom_app_eq_zero_of_local (toDpDifferentials T Y f) fun p hp ↦ ?_
@@ -312,18 +313,18 @@ derivation followed by the quotient map. -/
 def dpQuotientApp (W : T.scheme.Opens) :
     ↑(T.scheme.sheaf.obj.obj (op W)) → ↥((dpQuotient T Y f).val.obj (op W)) :=
   fun x ↦ (dpQuotientMk T Y f).val.app (op W)
-    ((Scheme.Hom.universalRelativeDerivation f).d x)
+    ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d x)
 
 /-- The divided power derivation of the quotient is additive on sections. -/
 theorem dpQuotientApp_add (W : T.scheme.Opens) (x y : ↑(T.scheme.sheaf.obj.obj (op W))) :
     dpQuotientApp T Y f W (x + y) = dpQuotientApp T Y f W x + dpQuotientApp T Y f W y :=
   (congrArg ((dpQuotientMk T Y f).val.app (op W))
-      (map_add (Scheme.Hom.universalRelativeDerivation f).d x y)).trans
+      (map_add (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d x y)).trans
     (map_add ((dpQuotientMk T Y f).val.app (op W)).hom _ _)
 
 /-- The quotient map is linear over the ring of sections of `𝒪_T`. -/
 theorem dpQuotientMk_smul (W : T.scheme.Opens) (c : ↑(T.scheme.sheaf.obj.obj (op W)))
-    (z : ↥((Scheme.Hom.relativeDifferentials f).val.obj (op W))) :
+    (z : ↥((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.obj (op W))) :
     (dpQuotientMk T Y f).val.app (op W) (c • z) =
       c • (dpQuotientMk T Y f).val.app (op W) z := by
   rw [relDiffSmulCast T Y f W, dpQuotientSmulCast T Y f W]
@@ -333,9 +334,9 @@ theorem dpQuotientMk_smul (W : T.scheme.Opens) (c : ↑(T.scheme.sheaf.obj.obj (
 theorem dpQuotientApp_mul (W : T.scheme.Opens) (x y : ↑(T.scheme.sheaf.obj.obj (op W))) :
     dpQuotientApp T Y f W (x * y) =
       x • dpQuotientApp T Y f W y + y • dpQuotientApp T Y f W x := by
-  have hd := (Scheme.Hom.universalRelativeDerivation f).d_mul (X := op W) x y
+  have hd := (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d_mul (X := op W) x y
   change (dpQuotientMk T Y f).val.app (op W)
-    ((Scheme.Hom.universalRelativeDerivation f).d (x * y)) = _
+    ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d (x * y)) = _
   rw [hd, map_add, dpQuotientMk_smul, dpQuotientMk_smul]
   rfl
 
@@ -343,9 +344,9 @@ theorem dpQuotientApp_mul (W : T.scheme.Opens) (x y : ↑(T.scheme.sheaf.obj.obj
 theorem dpQuotientApp_appLE (W : T.scheme.Opens) (V : Y.Opens) (h : W ≤ f ⁻¹ᵁ V)
     (a : Γ(Y, V)) : dpQuotientApp T Y f W ((f.appLE V W h).hom a) = 0 := by
   change (dpQuotientMk T Y f).val.app (op W)
-    ((Scheme.Hom.universalRelativeDerivation f).d ((f.appLE V W h).hom a)) = _
+    ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d ((f.appLE V W h).hom a)) = _
   rw [Stacks.AlgebraicGeometry.AffineDifferentials.d_appLE_eq_zero f _
-    (Scheme.Hom.universalRelativeDerivation f) V W h a]
+    (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f) V W h a]
   exact map_zero ((dpQuotientMk T Y f).val.app (op W)).hom
 
 /-- The divided power derivation of the quotient obeys the divided power chain rule
@@ -364,13 +365,13 @@ theorem dpQuotientApp_naturality {W W' : T.scheme.Opens} (i : W' ⟶ W)
     (x : ↑(T.scheme.sheaf.obj.obj (op W))) :
     (dpQuotient T Y f).val.map i.op (dpQuotientApp T Y f W x) =
       dpQuotientApp T Y f W' (T.scheme.sheaf.obj.map i.op x) := by
-  have hd : (Scheme.Hom.universalRelativeDerivation f).d (T.scheme.sheaf.obj.map i.op x) =
-      (Scheme.Hom.relativeDifferentials f).val.map i.op
-        ((Scheme.Hom.universalRelativeDerivation f).d x) :=
-    (Scheme.Hom.universalRelativeDerivation f).d_map i.op x
+  have hd : (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d (T.scheme.sheaf.obj.map i.op x) =
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.map i.op
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d x) :=
+    (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d_map i.op x
   change (dpQuotient T Y f).val.map i.op
       ((dpQuotientMk T Y f).val.app (op W)
-        ((Scheme.Hom.universalRelativeDerivation f).d x)) = _
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d x)) = _
   rw [← PresheafOfModules.naturality_apply (dpQuotientMk T Y f).val i.op, ← hd]
   rfl
 
@@ -415,8 +416,8 @@ theorem dpQuotientToDifferentials_app (W : T.scheme.Opens)
     (x : ↑(T.scheme.sheaf.obj.obj (op W))) :
     (dpQuotientToDifferentials T Y f).val.app (op W) (dpQuotientApp T Y f W x) =
       sheafApp T Y f W x :=
-  (congrArg (fun φ : Scheme.Hom.relativeDifferentials f ⟶ dpDifferentialsSheaf T Y f ↦
-      φ.val.app (op W) ((Scheme.Hom.universalRelativeDerivation f).d x))
+  (congrArg (fun φ : AlgebraicGeometry.Scheme.Hom.relativeDifferentials f ⟶ dpDifferentialsSheaf T Y f ↦
+      φ.val.app (op W) ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d x))
     (dpQuotientMk_comp_dpQuotientToDifferentials T Y f)).trans
       (toDpDifferentials_d T Y f W x)
 
@@ -436,18 +437,18 @@ def dpDifferentialsIsoQuotient : dpDifferentialsSheaf T Y f ≅ dpQuotient T Y f
   inv_hom_id := by
     have key : toDpDifferentials T Y f ≫ differentialsToDpQuotient T Y f =
         dpQuotientMk T Y f := by
-      refine (Scheme.Hom.existsUnique_hom_relativeDifferentials f (dpQuotient T Y f)
-        ((Scheme.Hom.universalRelativeDerivation f).postcomp
+      refine (AlgebraicGeometry.Scheme.Hom.existsUnique_hom_relativeDifferentials f (dpQuotient T Y f)
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).postcomp
           (dpQuotientMk T Y f).val)).unique ?_ rfl
       ext W a
       have h1 : (toDpDifferentials T Y f).val.app W
-          ((Scheme.Hom.universalRelativeDerivation f).d a) = sheafApp T Y f W.unop a :=
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d a) = sheafApp T Y f W.unop a :=
         toDpDifferentials_d T Y f W.unop a
       have h2 : (differentialsToDpQuotient T Y f).val.app W (sheafApp T Y f W.unop a) =
           dpQuotientApp T Y f W.unop a := differentialsToDpQuotient_app T Y f W.unop a
       change (differentialsToDpQuotient T Y f).val.app W
           ((toDpDifferentials T Y f).val.app W
-            ((Scheme.Hom.universalRelativeDerivation f).d a)) = _
+            ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d a)) = _
       rw [h1, h2]
       rfl
     have : Epi (cokernel.π (dpRelationSubmodule T Y f).ι) :=
@@ -455,7 +456,7 @@ def dpDifferentialsIsoQuotient : dpDifferentialsSheaf T Y f ≅ dpQuotient T Y f
     refine (cancel_epi (cokernel.π (dpRelationSubmodule T Y f).ι)).1 ?_
     refine Eq.trans ?_ (Category.comp_id _).symm
     refine (Category.assoc _ _ _).symm.trans ?_
-    exact (congrArg (fun φ : Scheme.Hom.relativeDifferentials f ⟶ dpDifferentialsSheaf T Y f ↦
+    exact (congrArg (fun φ : AlgebraicGeometry.Scheme.Hom.relativeDifferentials f ⟶ dpDifferentialsSheaf T Y f ↦
       φ ≫ differentialsToDpQuotient T Y f)
       (dpQuotientMk_comp_dpQuotientToDifferentials T Y f)).trans key
 
@@ -483,7 +484,7 @@ def dpIndex (T : DividedPowerScheme.{u}) (V : T.scheme.Opens) : Type u :=
 def dpRelationRestrictedSection (V : T.scheme.Opens) (U : V.toScheme.Opens)
     (i : dpIndex T V) :
     ↥((dpRelationSubmodule T Y f).obj (op (V.ι ''ᵁ U))) :=
-  ⟨(Scheme.Hom.relativeDifferentials f).val.map (homOfLE (image_le_dpTop V U)).op
+  ⟨(AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.map (homOfLE (image_le_dpTop V U)).op
       (dpRelationSection T Y f (dpTop T V) i.1 i.2),
     (dpRelationSubmodule T Y f).map _ (dpRelationSection_mem_submodule T Y f _ i.1 i.2)⟩
 
@@ -507,7 +508,7 @@ def dpRelationFreeHom (V : T.scheme.Opens) :
 /-- The presentation map: the free module on the relations, mapped into the restricted
 relative differentials. -/
 def dpPresentation (V : T.scheme.Opens) :
-    dpFree T V ⟶ (dpRestrict T V).obj (Scheme.Hom.relativeDifferentials f) :=
+    dpFree T V ⟶ (dpRestrict T V).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) :=
   dpRelationFreeHom T Y f V ≫ (dpRestrict T V).map (dpRelationSubmodule T Y f).ι
 
 /-- Scalars of `𝒪_T` act on the sections of a restricted module through the identification of
@@ -537,20 +538,20 @@ theorem dpPresentationπ_relation (V : T.scheme.Opens) (U : V.toScheme.Opens)
 /-- Scalars of `𝒪_T` act on restricted sections however the ring of sections is spelled. -/
 theorem smulGammaCast (V : T.scheme.Opens) (U : V.toScheme.Opens)
     (c : ↑Γ(V.toScheme, U))
-    (z : ↑Γ((Scheme.Hom.relativeDifferentials f).restrict V.ι, U)) :
+    (z : ↑Γ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).restrict V.ι, U)) :
     c • z = (id c : ↑(V.toScheme.ringCatSheaf.obj.obj (op U))) •
       (id z : ↥(((dpRestrict T V).obj
-        (Scheme.Hom.relativeDifferentials f)).val.obj (op U))) := rfl
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)).val.obj (op U))) := rfl
 
 /-- Scalars of `𝒪_T` act on the sections of `Ω_{T/Y}` over the image of an open of `V` the same
 way as on the sections of the restricted module there. -/
 theorem relDiffRestrictSmul (V : T.scheme.Opens) (U : V.toScheme.Opens)
     (c : ↑(T.scheme.sheaf.obj.obj (op (V.ι ''ᵁ U))))
-    (z : ↥((Scheme.Hom.relativeDifferentials f).val.obj (op (V.ι ''ᵁ U)))) :
+    (z : ↥((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.obj (op (V.ι ''ᵁ U)))) :
     c • z = (id c : ↑(V.toScheme.ringCatSheaf.obj.obj (op U))) •
       (id z : ↥(((dpRestrict T V).obj
-        (Scheme.Hom.relativeDifferentials f)).val.obj (op U))) :=
-  (restrictSmul T (Scheme.Hom.relativeDifferentials f) V U (id c) (id z)).symm.trans
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)).val.obj (op U))) :=
+  (restrictSmul T (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) V U (id c) (id z)).symm.trans
     (smulGammaCast T Y f V U (id c) (id z))
 
 /-- The sections of the cokernel of the presentation over an open of `V`, as a module over the
@@ -563,7 +564,7 @@ instance dpPresentationCokernelModule (V : T.scheme.Opens) (U : V.toScheme.Opens
 /-- The quotient map onto the cokernel of the presentation, as a linear map over the ring of
 sections of `𝒪_T` on the image of an open of `V`. -/
 def dpPresentationπₗ (V : T.scheme.Opens) (U : V.toScheme.Opens) :
-    ↥((Scheme.Hom.relativeDifferentials f).val.obj (op (V.ι ''ᵁ U))) →ₗ[↑(T.scheme.sheaf.obj.obj
+    ↥((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.obj (op (V.ι ''ᵁ U))) →ₗ[↑(T.scheme.sheaf.obj.obj
         (op (V.ι ''ᵁ U)))]
       ↥((cokernel (dpPresentation T Y f V)).val.obj (op U)) where
   toFun z := ((cokernel.π (dpPresentation T Y f V)).val.app (op U)).hom z
@@ -576,12 +577,12 @@ def dpPresentationπₗ (V : T.scheme.Opens) (U : V.toScheme.Opens) :
 the cokernel of the presentation. -/
 def dpPresentationKernel (V : T.scheme.Opens) (U : V.toScheme.Opens) :
     Submodule ↑(T.scheme.sheaf.obj.obj (op (V.ι ''ᵁ U)))
-      ↥((Scheme.Hom.relativeDifferentials f).val.obj (op (V.ι ''ᵁ U))) :=
+      ↥((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.obj (op (V.ι ''ᵁ U))) :=
   LinearMap.ker (dpPresentationπₗ T Y f V U)
 
 /-- Membership in that kernel is the vanishing of the image section. -/
 theorem mem_dpPresentationKernel (V : T.scheme.Opens) (U : V.toScheme.Opens)
-    {z : ↥((Scheme.Hom.relativeDifferentials f).val.obj (op (V.ι ''ᵁ U)))} :
+    {z : ↥((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.obj (op (V.ι ''ᵁ U)))} :
     z ∈ dpPresentationKernel T Y f V U ↔
       ((cokernel.π (dpPresentation T Y f V)).val.app (op U)).hom z = 0 := Iff.rfl
 
@@ -654,7 +655,7 @@ theorem dpRelationSection_mem_kernel (V : T.scheme.Opens) (hV : IsAffineOpen (dp
     (y : ↥(sectionIdeal T.scheme.sheaf T.ideal (op (V.ι ''ᵁ U)))) (m : ℕ) :
     dpRelationSection T Y f (V.ι ''ᵁ U) y m ∈ dpPresentationKernel T Y f V U := by
   refine dpRelation_mem_of_mem_span
-    (fun b c ↦ (Scheme.Hom.universalRelativeDerivation f).d_mul (X := op (V.ι ''ᵁ U)) b c)
+    (fun b c ↦ (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d_mul (X := op (V.ι ''ᵁ U)) b c)
     (dpPresentationKernel T Y f V U)
     (S := Set.range fun x : ↥(sectionIdeal T.scheme.sheaf T.ideal (op (dpTop T V))) ↦
       (DividedPowerStructure.restrict T.ideal (homOfLE (image_le_dpTop V U)).op x :
@@ -702,9 +703,9 @@ theorem dpPresentation_relation_vanish (V : T.scheme.Opens)
     exact fun q hq ↦ hZle (haZ hq)
   refine ⟨V.ι ⁻¹ᵁ T.scheme.basicOpen a, hU₁le, hpa, ?_⟩
   change ((cokernel.π (dpPresentation T Y f V)).val.app _).hom
-    (((dpRestrict T V).obj (Scheme.Hom.relativeDifferentials f)).val.map (homOfLE hU₁le).op
+    (((dpRestrict T V).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)).val.map (homOfLE hU₁le).op
       (id s.val)) = 0
-  have hspan : (Scheme.Hom.relativeDifferentials f).val.map
+  have hspan : (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.map
       (homOfLE (Scheme.Hom.image_mono V.ι hU₁le)).op s.val ∈
       dpRelationSpan T Y f (V.ι ''ᵁ (V.ι ⁻¹ᵁ T.scheme.basicOpen a)) :=
     dpRelationSpan_map_map T Y f hZle ((le_of_eq hU₁).trans haZ) hZmem
@@ -742,7 +743,7 @@ theorem restrict_dpQuotient_isQuasicoherent (V : T.scheme.affineOpens) :
   have hfree : (dpFree T (V : T.scheme.Opens)).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineQcohEquivalence.isQuasicoherent_free _
   have hΩ : ((dpRestrict T (V : T.scheme.Opens)).obj
-      (Scheme.Hom.relativeDifferentials f)).IsQuasicoherent := inferInstance
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)).IsQuasicoherent := inferInstance
   have hcok : (cokernel (dpPresentation T Y f (V : T.scheme.Opens))).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel _
   exact (SheafOfModules.isQuasicoherent
@@ -771,3 +772,4 @@ end Affine
 end Crystalline
 
 end
+end Stacks

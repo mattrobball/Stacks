@@ -36,7 +36,7 @@ open Stacks.BaseAdicFiltration Stacks.Algebraization Stacks.ModuleSkyscraper
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.AlgebraicGeometry.FreenessOverDVR
 
@@ -46,7 +46,7 @@ variable {A : Type u} [CommRing A] [IsLocalRing A] {X : Scheme.{u}} (f : X ⟶ S
 /-- **A coherent module supported where `π` is invertible is zero**, for `f` universally closed
 over a local ring and `π` in the maximal ideal. -/
 theorem supp_eq_empty_of_supp_subset_basicOpen [UniversallyClosed f]
-    (hπ : π ∈ IsLocalRing.maximalIdeal A) (G : X.Modules) (hG : G.IsCoherent)
+    (hπ : π ∈ IsLocalRing.maximalIdeal A) (G : X.Modules) (hG : (Root.SheafOfModules.IsCoherent G))
     (hsupp : ∀ x : X, ¬ IsUnit ((X.presheaf.Γgerm x).hom (baseScalarMap f π)) →
       x ∉ SheafOfModules.supp G) :
     SheafOfModules.supp G = ∅ := by
@@ -72,18 +72,18 @@ with `X` locally Noetherian, and `π` in the maximal ideal of `A`. A morphism `�
 finite locally free modules for which there is an isomorphism `ψ : F / πʲ F ≅ E / πʲ E`, `j ≥ 1`,
 compatible with `α` and the two quotient projections, is an isomorphism. -/
 theorem isIso_of_comp_adicProj [UniversallyClosed f] [IsLocallyNoetherian X]
-    (hπ : π ∈ IsLocalRing.maximalIdeal A) {F E : X.Modules} (hF : F.IsFiniteLocallyFree)
-    (hE : E.IsFiniteLocallyFree) (α : F ⟶ E) {j : ℕ} (hj : 1 ≤ j)
+    (hπ : π ∈ IsLocalRing.maximalIdeal A) {F E : X.Modules} (hF : (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree F))
+    (hE : (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree E)) (α : F ⟶ E) {j : ℕ} (hj : 1 ≤ j)
     (ψ : adicQuotient f (Ideal.span {π}) j F ≅ adicQuotient f (Ideal.span {π}) j E)
-    (hα : α ≫ adicProj f (Ideal.span {π}) j E = adicProj f (Ideal.span {π}) j F ≫ ψ.hom) :
+    (hα : α ≫ BaseAdicFiltration.adicProj f (Ideal.span {π}) j E = BaseAdicFiltration.adicProj f (Ideal.span {π}) j F ≫ ψ.hom) :
     IsIso α := by
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F :=
     (Stacks.Modules.isFiniteLocallyFree_iff_localGenerators F).mp hF
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E :=
     (Stacks.Modules.isFiniteLocallyFree_iff_localGenerators E).mp hE
-  have hFc : F.IsCoherent :=
+  have hFc : (Root.SheafOfModules.IsCoherent F) :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isFiniteLocallyFree _ F
-  have hEc : E.IsCoherent :=
+  have hEc : (Root.SheafOfModules.IsCoherent E) :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isFiniteLocallyFree _ E
   have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   have : E.IsQuasicoherent := isQuasicoherent_of_isCoherent E
@@ -99,10 +99,10 @@ theorem isIso_of_comp_adicProj [UniversallyClosed f] [IsLocallyNoetherian X]
     have hψ : Function.Bijective ((modulesStalkFunctor X x).map ψ.hom).hom :=
       (ConcreteCategory.isIso_iff_bijective _).1 (inferInstance : IsIso
         ((modulesStalkFunctor X x).map ψ.hom))
-    have hcomm : ∀ m, ((modulesStalkFunctor X x).map (adicProj f (Ideal.span {π}) j E)).hom
+    have hcomm : ∀ m, ((modulesStalkFunctor X x).map (BaseAdicFiltration.adicProj f (Ideal.span {π}) j E)).hom
         (((modulesStalkFunctor X x).map α).hom m) =
         ((modulesStalkFunctor X x).map ψ.hom).hom
-          (((modulesStalkFunctor X x).map (adicProj f (Ideal.span {π}) j F)).hom m) := fun m => by
+          (((modulesStalkFunctor X x).map (BaseAdicFiltration.adicProj f (Ideal.span {π}) j F)).hom m) := fun m => by
       simpa only [Functor.map_comp, ModuleCat.hom_comp, LinearMap.comp_apply] using
         congrArg (fun φ => ((modulesStalkFunctor X x).map φ).hom m) hα
     exact bijective_of_bijective_reduction (IsLocalRing.mem_maximalIdeal _ |>.2 hx) hj _ _ _

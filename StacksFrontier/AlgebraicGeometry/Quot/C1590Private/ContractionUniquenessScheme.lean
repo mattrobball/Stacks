@@ -32,34 +32,36 @@ instance by the algebraic spaces they represent.
 * [Stacks Project, Tag 0E89](https://stacks.math.columbia.edu/tag/0E89)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 /-- **Fibre data on cartesian presentations give fibre data on the chosen fibre products.** -/
-theorem fibreData_of_isPullback {S T : Scheme.{u}} (t : T ⟶ S) {X Y₁ Y₂ : Scheme.{u}}
-    (fX : X ⟶ S) (fY₁ : Y₁ ⟶ S) (fY₂ : Y₂ ⟶ S) [IsProper fX] [IsProper fY₁]
+theorem fibreData_of_isPullback {S T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ S) {X Y₁ Y₂ : AlgebraicGeometry.Scheme.{u}}
+    (fX : X ⟶ S) (fY₁ : Y₁ ⟶ S) (fY₂ : Y₂ ⟶ S) [AlgebraicGeometry.IsProper fX] [AlgebraicGeometry.IsProper fY₁]
     (c₁ : X ⟶ Y₁) (hc₁ : c₁ ≫ fY₁ = fX) (c₂ : X ⟶ Y₂) (hc₂ : c₂ ≫ fY₂ = fX)
-    {V W₁ W₂ : Scheme.{u}} (v : V ⟶ T) (w₁ : W₁ ⟶ T) (w₂ : W₂ ⟶ T) (qV : V ⟶ X)
+    {V W₁ W₂ : AlgebraicGeometry.Scheme.{u}} (v : V ⟶ T) (w₁ : W₁ ⟶ T) (w₂ : W₂ ⟶ T) (qV : V ⟶ X)
     (r₁ : W₁ ⟶ Y₁) (r₂ : W₂ ⟶ Y₂) (hV : IsPullback qV v fX t) (hW₁ : IsPullback r₁ w₁ fY₁ t)
     (hW₂ : IsPullback r₂ w₂ fY₂ t) (m₁ : V ⟶ W₁) (m₂ : V ⟶ W₂) (hm₁ : m₁ ≫ w₁ = v)
     (hm₁r : m₁ ≫ r₁ = qV ≫ c₁) (hm₂ : m₂ ≫ w₂ = v) (hm₂r : m₂ ≫ r₂ = qV ≫ c₂) (ε : W₁ ≅ W₂)
     (hε : ε.hom ≫ w₂ = w₁) (hεm : m₁ ≫ ε.hom = m₂)
     (hdim : topologicalKrullDim V ≤ ((1 : ℕ) : WithBot ℕ∞))
     (h0 : IsIso (Scheme.Modules.unitToPushforwardUnit m₁))
-    (hR : IsZero (((Scheme.Modules.pushforward m₁).rightDerived 1).obj
+    (hR : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward m₁).rightDerived 1).obj
       (SheafOfModules.unit V.ringCatSheaf))) :
-    ∃ φ : pullback fY₁ t ≅ pullback fY₂ t, φ.hom ≫ pullback.snd _ _ = pullback.snd _ _ ∧
+    ∃ φ : Limits.pullback fY₁ t ≅ Limits.pullback fY₂ t, φ.hom ≫ pullback.snd _ _ = pullback.snd _ _ ∧
       fibreHom t fX fY₁ c₁ hc₁ ≫ φ.hom = fibreHom t fX fY₂ c₂ hc₂ ∧
       (∀ y, topologicalKrullDim ((fibreHom t fX fY₁ c₁ hc₁).fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞)) ∧
       IsIso (Scheme.Modules.unitToPushforwardUnit (fibreHom t fX fY₁ c₁ hc₁)) ∧
-      IsZero (((Scheme.Modules.pushforward (fibreHom t fX fY₁ c₁ hc₁)).rightDerived 1).obj
-        (SheafOfModules.unit (pullback fX t).ringCatSheaf)) := by
-  have : IsProper c₁ := by subst hc₁; exact IsProper.of_comp c₁ fY₁
+      IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward (fibreHom t fX fY₁ c₁ hc₁)).rightDerived 1).obj
+        (SheafOfModules.unit (Limits.pullback fX t).ringCatSheaf)) := by
+  have : AlgebraicGeometry.IsProper c₁ := by subst hc₁; exact AlgebraicGeometry.IsProper.of_comp c₁ fY₁
   set eV := hV.isoPullback
   set e₁ := hW₁.isoPullback
   set e₂ := hW₂.isoPullback
@@ -85,19 +87,19 @@ theorem fibreData_of_isPullback {S T : Scheme.{u}} (t : T ⟶ S) {X Y₁ Y₂ : 
     simp only [Iso.trans_hom, Iso.symm_hom, Iso.hom_inv_id_assoc]
     rw [reassoc_of% hεm, hk₂]
   -- the conditions, along the isomorphism of presentations
-  have hdimX : topologicalKrullDim ↥(pullback fX t) ≤ ((1 : ℕ) : WithBot ℕ∞) :=
-    (Topology.IsInducing.topologicalKrullDim_le (Scheme.Hom.homeomorph eV.inv).isInducing).trans
+  have hdimX : topologicalKrullDim ↥(Limits.pullback fX t) ≤ ((1 : ℕ) : WithBot ℕ∞) :=
+    (Topology.IsInducing.topologicalKrullDim_le (AlgebraicGeometry.Scheme.Hom.homeomorph eV.inv).isInducing).trans
       hdim
   have hdimF : ∀ y, topologicalKrullDim ((fibreHom t fX fY₁ c₁ hc₁).fiber y) ≤
       ((1 : ℕ) : WithBot ℕ∞) := fun y =>
     (Topology.IsInducing.topologicalKrullDim_le
       ((fibreHom t fX fY₁ c₁ hc₁).fiberι y).isEmbedding.isInducing).trans hdimX
-  have : IsProper (fibreHom t fX fY₁ c₁ hc₁) :=
+  have : AlgebraicGeometry.IsProper (fibreHom t fX fY₁ c₁ hc₁) :=
     MorphismProperty.of_isPullback (isPullback_fibreHom_fst t fX fY₁ c₁ hc₁) inferInstance
   have H : IsPullback eV.hom m₁ (fibreHom t fX fY₁ c₁ hc₁) e₁.hom :=
     IsPullback.of_horiz_isIso ⟨hk₁⟩
-  have : Flat e₁.hom := inferInstance
-  have : Surjective e₁.hom := inferInstance
+  have : AlgebraicGeometry.Flat e₁.hom := inferInstance
+  have : AlgebraicGeometry.Surjective e₁.hom := inferInstance
   obtain ⟨h0', hR'⟩ := fibreConditions_of_isPullback_of_surjective H hdimF h0 hR
   exact ⟨hdimF, h0', hR'⟩
 
@@ -107,9 +109,9 @@ theorem fibreData_of_isPullback {S T : Scheme.{u}} (t : T ⟶ S) {X Y₁ Y₂ : 
 cartesian presentations of the base changes: there is an isomorphism `A₁ ≅ A₂` over `U` of any two
 presentations of `Y₁ ×_S U` and `Y₂ ×_S U`, compatible with `c₁` and `c₂` on any presentation of
 `X ×_S U`. -/
-def IsoOverOfIsPullback {S U X Y₁ Y₂ : Scheme.{u}} (e : U ⟶ S) (fX : X ⟶ S) (fY₁ : Y₁ ⟶ S)
+def IsoOverOfIsPullback {S U X Y₁ Y₂ : AlgebraicGeometry.Scheme.{u}} (e : U ⟶ S) (fX : X ⟶ S) (fY₁ : Y₁ ⟶ S)
     (fY₂ : Y₂ ⟶ S) (c₁ : X ⟶ Y₁) (c₂ : X ⟶ Y₂) : Prop :=
-  ∀ ⦃A₁ A₂ AX : Scheme.{u}⦄ (j₁ : A₁ ⟶ Y₁) (p₁ : A₁ ⟶ U) (j₂ : A₂ ⟶ Y₂) (p₂ : A₂ ⟶ U)
+  ∀ ⦃A₁ A₂ AX : AlgebraicGeometry.Scheme.{u}⦄ (j₁ : A₁ ⟶ Y₁) (p₁ : A₁ ⟶ U) (j₂ : A₂ ⟶ Y₂) (p₂ : A₂ ⟶ U)
     (jX : AX ⟶ X) (pX : AX ⟶ U), IsPullback j₁ p₁ fY₁ e → IsPullback j₂ p₂ fY₂ e →
     IsPullback jX pX fX e →
     ∃ θ : A₁ ≅ A₂, θ.hom ≫ p₂ = p₁ ∧ ∀ (a₁ : AX ⟶ A₁) (a₂ : AX ⟶ A₂),
@@ -117,7 +119,7 @@ def IsoOverOfIsPullback {S U X Y₁ Y₂ : Scheme.{u}} (e : U ⟶ S) (fX : X ⟶
 
 /-- An isomorphism of the preimages of an open `U ⊆ S` compatible with `c₁` and `c₂` gives the
 conclusion on arbitrary cartesian presentations over `U.ι`. -/
-theorem isoOverOfIsPullback_of_preimage {S X Y₁ Y₂ : Scheme.{u}} (fX : X ⟶ S) (fY₁ : Y₁ ⟶ S)
+theorem isoOverOfIsPullback_of_preimage {S X Y₁ Y₂ : AlgebraicGeometry.Scheme.{u}} (fX : X ⟶ S) (fY₁ : Y₁ ⟶ S)
     (fY₂ : Y₂ ⟶ S) (c₁ : X ⟶ Y₁) (c₂ : X ⟶ Y₂) (U : S.Opens)
     (ψ : (fY₁ ⁻¹ᵁ U).toScheme ≅ (fY₂ ⁻¹ᵁ U).toScheme)
     (hψ : ψ.hom ≫ (fY₂ ⁻¹ᵁ U).ι ≫ fY₂ = (fY₁ ⁻¹ᵁ U).ι ≫ fY₁)
@@ -125,16 +127,16 @@ theorem isoOverOfIsPullback_of_preimage {S X Y₁ Y₂ : Scheme.{u}} (fX : X ⟶
       a ≫ (fY₁ ⁻¹ᵁ U).ι = (fX ⁻¹ᵁ U).ι ≫ c₁ → a ≫ ψ.hom ≫ (fY₂ ⁻¹ᵁ U).ι = (fX ⁻¹ᵁ U).ι ≫ c₂) :
     IsoOverOfIsPullback U.ι fX fY₁ fY₂ c₁ c₂ := by
   intro A₁ A₂ AX j₁ p₁ j₂ p₂ jX pX h₁ h₂ hX
-  let κ₁ := h₁.isoIsPullback _ _ (isPullback_morphismRestrict fY₁ U).flip
-  let κ₂ := h₂.isoIsPullback _ _ (isPullback_morphismRestrict fY₂ U).flip
-  let κX := hX.isoIsPullback _ _ (isPullback_morphismRestrict fX U).flip
+  let κ₁ := h₁.isoIsPullback _ _ (AlgebraicGeometry.isPullback_morphismRestrict fY₁ U).flip
+  let κ₂ := h₂.isoIsPullback _ _ (AlgebraicGeometry.isPullback_morphismRestrict fY₂ U).flip
+  let κX := hX.isoIsPullback _ _ (AlgebraicGeometry.isPullback_morphismRestrict fX U).flip
   have hκ₁f : κ₁.hom ≫ (fY₁ ⁻¹ᵁ U).ι = j₁ := IsPullback.isoIsPullback_hom_fst _ _ _ _
   have hκ₁s : κ₁.hom ≫ fY₁ ∣_ U = p₁ := IsPullback.isoIsPullback_hom_snd _ _ _ _
   have hκ₂f : κ₂.hom ≫ (fY₂ ⁻¹ᵁ U).ι = j₂ := IsPullback.isoIsPullback_hom_fst _ _ _ _
   have hκ₂s : κ₂.inv ≫ p₂ = fY₂ ∣_ U := IsPullback.isoIsPullback_inv_snd _ _ _ _
   have hκXf : κX.inv ≫ jX = (fX ⁻¹ᵁ U).ι := IsPullback.isoIsPullback_inv_fst _ _ _ _
   have hψ' : ψ.hom ≫ fY₂ ∣_ U = fY₁ ∣_ U := by
-    rw [← cancel_mono U.ι, Category.assoc, morphismRestrict_ι, hψ, morphismRestrict_ι]
+    rw [← cancel_mono U.ι, Category.assoc, AlgebraicGeometry.morphismRestrict_ι, hψ, AlgebraicGeometry.morphismRestrict_ι]
   refine ⟨κ₁ ≪≫ ψ ≪≫ κ₂.symm, ?_, fun a₁ a₂ ha₁ ha₂ => ?_⟩
   · simp only [Iso.trans_hom, Iso.symm_hom, Category.assoc]
     rw [hκ₂s, hψ', hκ₁s]
@@ -157,64 +159,64 @@ there is `ε : W₁ ≅ W₂` over `Spec K` with `m₁ ≫ ε = m₂`, that `dim
 `𝒪_{W₁} ≅ m₁,*𝒪_V` and `R¹m₁,*𝒪_V = 0`. Then there is an open immersion `e : U ⟶ S` whose image
 contains `s`, over which the base changes of `Y₁` and `Y₂` are isomorphic compatibly with `c₁` and
 `c₂` (`AlgebraicGeometry.C1590Private.IsoOverOfIsPullback`). -/
-theorem exists_openImmersion_iso_of_fibre_of_isPullback {S : Scheme.{u}} {K : Type u} [Field K]
-    (t : Spec (.of K) ⟶ S) (s : S) (hs : t (IsLocalRing.closedPoint K) = s)
-    {X Y₁ Y₂ : Scheme.{u}} (fX : X ⟶ S) (fY₁ : Y₁ ⟶ S) (fY₂ : Y₂ ⟶ S)
-    [IsProper fX] [Flat fX] [LocallyOfFinitePresentation fX] [IsProper fY₁] [Flat fY₁]
-    [LocallyOfFinitePresentation fY₁] [IsProper fY₂] [Flat fY₂] [LocallyOfFinitePresentation fY₂]
+theorem exists_openImmersion_iso_of_fibre_of_isPullback {S : AlgebraicGeometry.Scheme.{u}} {K : Type u} [Field K]
+    (t : AlgebraicGeometry.Spec (.of K) ⟶ S) (s : S) (hs : t (IsLocalRing.closedPoint K) = s)
+    {X Y₁ Y₂ : AlgebraicGeometry.Scheme.{u}} (fX : X ⟶ S) (fY₁ : Y₁ ⟶ S) (fY₂ : Y₂ ⟶ S)
+    [AlgebraicGeometry.IsProper fX] [AlgebraicGeometry.Flat fX] [AlgebraicGeometry.LocallyOfFinitePresentation fX] [AlgebraicGeometry.IsProper fY₁] [AlgebraicGeometry.Flat fY₁]
+    [AlgebraicGeometry.LocallyOfFinitePresentation fY₁] [AlgebraicGeometry.IsProper fY₂] [AlgebraicGeometry.Flat fY₂] [AlgebraicGeometry.LocallyOfFinitePresentation fY₂]
     (c₁ : X ⟶ Y₁) (hc₁ : c₁ ≫ fY₁ = fX) (c₂ : X ⟶ Y₂) (hc₂ : c₂ ≫ fY₂ = fX)
-    {V W₁ W₂ : Scheme.{u}} (v : V ⟶ Spec (.of K)) (w₁ : W₁ ⟶ Spec (.of K))
-    (w₂ : W₂ ⟶ Spec (.of K)) (qV : V ⟶ X) (r₁ : W₁ ⟶ Y₁) (r₂ : W₂ ⟶ Y₂)
+    {V W₁ W₂ : AlgebraicGeometry.Scheme.{u}} (v : V ⟶ AlgebraicGeometry.Spec (.of K)) (w₁ : W₁ ⟶ AlgebraicGeometry.Spec (.of K))
+    (w₂ : W₂ ⟶ AlgebraicGeometry.Spec (.of K)) (qV : V ⟶ X) (r₁ : W₁ ⟶ Y₁) (r₂ : W₂ ⟶ Y₂)
     (hV : IsPullback qV v fX t) (hW₁ : IsPullback r₁ w₁ fY₁ t) (hW₂ : IsPullback r₂ w₂ fY₂ t)
     (m₁ : V ⟶ W₁) (m₂ : V ⟶ W₂) (hm₁ : m₁ ≫ w₁ = v) (hm₁r : m₁ ≫ r₁ = qV ≫ c₁)
     (hm₂ : m₂ ≫ w₂ = v) (hm₂r : m₂ ≫ r₂ = qV ≫ c₂) (ε : W₁ ≅ W₂) (hε : ε.hom ≫ w₂ = w₁)
     (hεm : m₁ ≫ ε.hom = m₂) (hdim : topologicalKrullDim V ≤ ((1 : ℕ) : WithBot ℕ∞))
     (h0 : IsIso (Scheme.Modules.unitToPushforwardUnit m₁))
-    (hR : IsZero (((Scheme.Modules.pushforward m₁).rightDerived 1).obj
+    (hR : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward m₁).rightDerived 1).obj
       (SheafOfModules.unit V.ringCatSheaf))) :
-    ∃ (U : Scheme.{u}) (e : U ⟶ S), IsOpenImmersion e ∧ s ∈ Set.range e ∧
+    ∃ (U : AlgebraicGeometry.Scheme.{u}) (e : U ⟶ S), AlgebraicGeometry.IsOpenImmersion e ∧ s ∈ Set.range e ∧
       IsoOverOfIsPullback e fX fY₁ fY₂ c₁ c₂ := by
   obtain ⟨φ, hφ, hφc, hdim', h0', hR'⟩ := fibreData_of_isPullback t fX fY₁ fY₂ c₁ hc₁ c₂ hc₂
     v w₁ w₂ qV r₁ r₂ hV hW₁ hW₂ m₁ m₂ hm₁ hm₁r hm₂ hm₂r ε hε hεm hdim h0 hR
-  have : IsProper c₁ := by subst hc₁; exact IsProper.of_comp c₁ fY₁
+  have : AlgebraicGeometry.IsProper c₁ := by subst hc₁; exact AlgebraicGeometry.IsProper.of_comp c₁ fY₁
   -- an affine neighbourhood of `s`
-  obtain ⟨V₀, hV₀, hsV₀, -⟩ := exists_isAffineOpen_mem_and_subset (x := s) (U := ⊤) trivial
-  have : IsAffine V₀.toScheme := hV₀
+  obtain ⟨V₀, hV₀, hsV₀, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := s) (U := ⊤) trivial
+  have : AlgebraicGeometry.IsAffine V₀.toScheme := hV₀
   have ht : Set.range t ⊆ Set.range V₀.ι := by
     rintro _ ⟨x, rfl⟩
-    rw [Scheme.Opens.range_ι, Subsingleton.elim x (IsLocalRing.closedPoint K), hs]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι, Subsingleton.elim x (IsLocalRing.closedPoint K), hs]
     exact hsV₀
-  set t' := IsOpenImmersion.lift V₀.ι t ht
-  have ht' : t' ≫ V₀.ι = t := IsOpenImmersion.lift_fac _ _ _
+  set t' := AlgebraicGeometry.IsOpenImmersion.lift V₀.ι t ht
+  have ht' : t' ≫ V₀.ι = t := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   -- the restricted configuration
   set fX' := fX ∣_ V₀
   set fY₁' := fY₁ ∣_ V₀
   set fY₂' := fY₂ ∣_ V₀
-  have sqX := (isPullback_morphismRestrict fX V₀).flip
-  have sqY₁ := (isPullback_morphismRestrict fY₁ V₀).flip
-  have sqY₂ := (isPullback_morphismRestrict fY₂ V₀).flip
-  have : IsProper fX' := MorphismProperty.of_isPullback sqX inferInstance
-  have : Flat fX' := MorphismProperty.of_isPullback sqX inferInstance
-  have : LocallyOfFinitePresentation fX' := MorphismProperty.of_isPullback sqX inferInstance
-  have : IsProper fY₁' := MorphismProperty.of_isPullback sqY₁ inferInstance
-  have : Flat fY₁' := MorphismProperty.of_isPullback sqY₁ inferInstance
-  have : LocallyOfFinitePresentation fY₁' := MorphismProperty.of_isPullback sqY₁ inferInstance
-  have : IsProper fY₂' := MorphismProperty.of_isPullback sqY₂ inferInstance
-  have : Flat fY₂' := MorphismProperty.of_isPullback sqY₂ inferInstance
-  have : LocallyOfFinitePresentation fY₂' := MorphismProperty.of_isPullback sqY₂ inferInstance
-  have hle : ∀ {Y : Scheme.{u}} (fY : Y ⟶ S) (c : X ⟶ Y), c ≫ fY = fX →
+  have sqX := (AlgebraicGeometry.isPullback_morphismRestrict fX V₀).flip
+  have sqY₁ := (AlgebraicGeometry.isPullback_morphismRestrict fY₁ V₀).flip
+  have sqY₂ := (AlgebraicGeometry.isPullback_morphismRestrict fY₂ V₀).flip
+  have : AlgebraicGeometry.IsProper fX' := MorphismProperty.of_isPullback sqX inferInstance
+  have : AlgebraicGeometry.Flat fX' := MorphismProperty.of_isPullback sqX inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation fX' := MorphismProperty.of_isPullback sqX inferInstance
+  have : AlgebraicGeometry.IsProper fY₁' := MorphismProperty.of_isPullback sqY₁ inferInstance
+  have : AlgebraicGeometry.Flat fY₁' := MorphismProperty.of_isPullback sqY₁ inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation fY₁' := MorphismProperty.of_isPullback sqY₁ inferInstance
+  have : AlgebraicGeometry.IsProper fY₂' := MorphismProperty.of_isPullback sqY₂ inferInstance
+  have : AlgebraicGeometry.Flat fY₂' := MorphismProperty.of_isPullback sqY₂ inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation fY₂' := MorphismProperty.of_isPullback sqY₂ inferInstance
+  have hle : ∀ {Y : AlgebraicGeometry.Scheme.{u}} (fY : Y ⟶ S) (c : X ⟶ Y), c ≫ fY = fX →
       fX ⁻¹ᵁ V₀ ≤ c ⁻¹ᵁ fY ⁻¹ᵁ V₀ := fun fY c hc => by
-    rw [← Scheme.Hom.comp_preimage, hc]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, hc]
   set c₁' := c₁.resLE (fY₁ ⁻¹ᵁ V₀) (fX ⁻¹ᵁ V₀) (hle fY₁ c₁ hc₁)
   set c₂' := c₂.resLE (fY₂ ⁻¹ᵁ V₀) (fX ⁻¹ᵁ V₀) (hle fY₂ c₂ hc₂)
-  have hcc₁ : c₁' ≫ (fY₁ ⁻¹ᵁ V₀).ι = (fX ⁻¹ᵁ V₀).ι ≫ c₁ := Scheme.Hom.resLE_comp_ι _ _
-  have hcc₂ : c₂' ≫ (fY₂ ⁻¹ᵁ V₀).ι = (fX ⁻¹ᵁ V₀).ι ≫ c₂ := Scheme.Hom.resLE_comp_ι _ _
+  have hcc₁ : c₁' ≫ (fY₁ ⁻¹ᵁ V₀).ι = (fX ⁻¹ᵁ V₀).ι ≫ c₁ := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
+  have hcc₂ : c₂' ≫ (fY₂ ⁻¹ᵁ V₀).ι = (fX ⁻¹ᵁ V₀).ι ≫ c₂ := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
   have hc₁' : c₁' ≫ fY₁' = fX' := by
-    rw [← cancel_mono V₀.ι, Category.assoc, morphismRestrict_ι, reassoc_of% hcc₁, hc₁,
-      morphismRestrict_ι]
+    rw [← cancel_mono V₀.ι, Category.assoc, AlgebraicGeometry.morphismRestrict_ι, reassoc_of% hcc₁, hc₁,
+      AlgebraicGeometry.morphismRestrict_ι]
   have hc₂' : c₂' ≫ fY₂' = fX' := by
-    rw [← cancel_mono V₀.ι, Category.assoc, morphismRestrict_ι, reassoc_of% hcc₂, hc₂,
-      morphismRestrict_ι]
+    rw [← cancel_mono V₀.ι, Category.assoc, AlgebraicGeometry.morphismRestrict_ι, reassoc_of% hcc₂, hc₂,
+      AlgebraicGeometry.morphismRestrict_ι]
   have hsq₁ : IsPullback (fX ⁻¹ᵁ V₀).ι c₁' c₁ (fY₁ ⁻¹ᵁ V₀).ι :=
     IsPullback.of_bot (by rw [hc₁', hc₁]; exact sqX) hcc₁.symm sqY₁
   have hsq₂ : IsPullback (fX ⁻¹ᵁ V₀).ι c₂' c₂ (fY₂ ⁻¹ᵁ V₀).ι :=
@@ -231,15 +233,15 @@ theorem exists_openImmersion_iso_of_fibre_of_isPullback {S : Scheme.{u}} {K : Ty
   set n₂ := fibreMap hst fY₂ fY₂' (fY₂ ⁻¹ᵁ V₀).ι sqY₂.w.symm
   have : IsIso n₁ := PY₁.isIso_fst_of_isIso
   have : IsIso n₂ := PY₂.isIso_fst_of_isIso
-  have : Flat n₁ := inferInstance
-  have : IsProper (fibreHom t fX fY₁ c₁ hc₁) :=
+  have : AlgebraicGeometry.Flat n₁ := inferInstance
+  have : AlgebraicGeometry.IsProper (fibreHom t fX fY₁ c₁ hc₁) :=
     MorphismProperty.of_isPullback (isPullback_fibreHom_fst t fX fY₁ c₁ hc₁) inferInstance
   obtain ⟨h0'', hR''⟩ := fibreConditions_of_isPullback H₁ hdim' h0' hR'
   have hdim'' : ∀ y, topologicalKrullDim ((fibreHom t' fX' fY₁' c₁' hc₁').fiber y) ≤
       ((1 : ℕ) : WithBot ℕ∞) := fun y =>
     Stacks.AlgebraicGeometry.TopDegreeBaseChange.topologicalKrullDim_fiber_le_of_isPullback H₁ 1
       y (hdim' _)
-  let φ' : pullback fY₁' t' ≅ pullback fY₂' t' := asIso n₁ ≪≫ φ ≪≫ (asIso n₂).symm
+  let φ' : Limits.pullback fY₁' t' ≅ Limits.pullback fY₂' t' := asIso n₁ ≪≫ φ ≪≫ (asIso n₂).symm
   have hn₁ : n₁ ≫ pullback.snd fY₁ t = pullback.snd fY₁' t' := by
     rw [fibreMap_snd, Category.comp_id]
   have hn₂ : n₂ ≫ pullback.snd fY₂ t = pullback.snd fY₂' t' := by
@@ -260,17 +262,17 @@ theorem exists_openImmersion_iso_of_fibre_of_isPullback {S : Scheme.{u}} {K : Ty
   refine ⟨U', U'.ι ≫ V₀.ι, inferInstance, ⟨⟨⟨s, hsV₀⟩, hsU'⟩, rfl⟩, ?_⟩
   intro A₁ A₂ AX j₁ p₁ j₂ p₂ jX pX h₁ h₂ hX
   -- the presentations over `V₀`
-  have hres : ∀ {Y : Scheme.{u}} (fY : Y ⟶ S) {A : Scheme.{u}} (j : A ⟶ Y) (p : A ⟶ U'),
+  have hres : ∀ {Y : AlgebraicGeometry.Scheme.{u}} (fY : Y ⟶ S) {A : AlgebraicGeometry.Scheme.{u}} (j : A ⟶ Y) (p : A ⟶ U'),
       IsPullback j p fY (U'.ι ≫ V₀.ι) → ∀ a, fY (j a) ∈ V₀ := fun fY A j p h a => by
-    rw [← Scheme.Hom.comp_apply, h.w, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h.w, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact ((p ≫ U'.ι) a).property
-  have hlift : ∀ {Y : Scheme.{u}} (fY : Y ⟶ S) {A : Scheme.{u}} (j : A ⟶ Y) (p : A ⟶ U')
+  have hlift : ∀ {Y : AlgebraicGeometry.Scheme.{u}} (fY : Y ⟶ S) {A : AlgebraicGeometry.Scheme.{u}} (j : A ⟶ Y) (p : A ⟶ U')
       (h : IsPullback j p fY (U'.ι ≫ V₀.ι)),
       IsPullback (toPreimage fY V₀ j (hres fY j p h)) p (fY ∣_ V₀) U'.ι := fun fY A j p h => by
-    refine IsPullback.of_right ?_ ?_ (isPullback_morphismRestrict fY V₀).flip
+    refine IsPullback.of_right ?_ ?_ (AlgebraicGeometry.isPullback_morphismRestrict fY V₀).flip
     · rw [toPreimage_ι]
       exact h
-    · rw [← cancel_mono V₀.ι, Category.assoc, morphismRestrict_ι, toPreimage_ι_assoc, h.w,
+    · rw [← cancel_mono V₀.ι, Category.assoc, AlgebraicGeometry.morphismRestrict_ι, toPreimage_ι_assoc, h.w,
         Category.assoc]
   obtain ⟨θ, hθ, hθc⟩ := hconv _ _ _ _ _ _ (hlift fY₁ j₁ p₁ h₁) (hlift fY₂ j₂ p₂ h₂)
     (hlift fX jX pX hX)
@@ -283,3 +285,4 @@ theorem exists_openImmersion_iso_of_fibre_of_isPullback {S : Scheme.{u}} {K : Ty
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

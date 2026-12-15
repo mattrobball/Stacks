@@ -110,7 +110,7 @@ theorem cohomologicalDimension_eq_iff_not_isZero_localCohomologyModule
 derived category of `A`-modules, `Ext^i_A(A, K)` is the degree-`i` cohomology module of `K`. -/
 def extSingleRegularLinearEquivHomology (A : Type u) [CommRing A]
     (K : DerivedCategory (ModuleCat.{u} A)) (i : ℤ) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A A)) K i ≃ₗ[A]
       (DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj K :=
   letI : Projective (ModuleCat.of A A) :=
@@ -180,13 +180,13 @@ theorem not_isZero_topLocalCohomologyModule_of_isNormalizedDualizingComplex
     rw [not_nontrivial_iff_subsingleton] at hcon
     exact not_nontrivial _ hloc
   let e := extSingleRegularLinearEquivHomology A ω (-(d : ℤ))
-  have hExt : Nontrivial (DerivedCategory.Ext K ω (-(d : ℤ))) :=
+  have hExt : Nontrivial (CategoryTheory.DerivedCategory.Ext K ω (-(d : ℤ))) :=
     e.toEquiv.nontrivial_congr.mpr hHom
   let : Module.Finite A ((DerivedCategory.homologyFunctor (ModuleCat.{u} A)
       (-(d : ℤ))).obj ω) := hω.1.finiteCohomology (-(d : ℤ))
-  let : Module.Finite A (DerivedCategory.Ext K ω (-(d : ℤ))) := Module.Finite.equiv e.symm
+  let : Module.Finite A (CategoryTheory.DerivedCategory.Ext K ω (-(d : ℤ))) := Module.Finite.equiv e.symm
   have hcompl : Nontrivial
-      (AdicCompletion (IsLocalRing.maximalIdeal A) (DerivedCategory.Ext K ω (-(d : ℤ)))) :=
+      (AdicCompletion (IsLocalRing.maximalIdeal A) (CategoryTheory.DerivedCategory.Ext K ω (-(d : ℤ)))) :=
     nontrivial_adicCompletion_maximalIdeal A _
   obtain ⟨duality⟩ :=
     Dualizing.LocalDuality.nonempty_adicCompletion_ext_linearEquiv_linearMap_localCohomology

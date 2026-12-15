@@ -43,20 +43,23 @@ and the extensionality principle they are consumed through.
 * [Stacks Project, Tag 00XL](https://stacks.math.columbia.edu/tag/00XL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category Limits Opposite
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits Opposite
 
 universe w w' v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 section Nested
 
-variable {C₁ : Type u₁} [Category.{v₁} C₁] {C₂ : Type u₂} [Category.{v₂} C₂]
-  {C₃ : Type u₃} [Category.{v₃} C₃] {H : Type w} [Category.{w'} H]
+variable {C₁ : Type u₁} [CategoryTheory.Category.{v₁} C₁] {C₂ : Type u₂} [CategoryTheory.Category.{v₂} C₂]
+  {C₃ : Type u₃} [CategoryTheory.Category.{v₃} C₃] {H : Type w} [CategoryTheory.Category.{w'} H]
 
 /-- **Two maps into a pair of nested right Kan extensions, read at an object, agree as soon as
 they agree against the two counits.**
@@ -70,7 +73,7 @@ theorem ran_comp_obj_obj_hom_ext (L : C₁ ⥤ C₂) (L' : C₂ ⥤ C₃)
     [∀ P : C₁ ⥤ H, L.HasRightKanExtension P] [∀ P : C₂ ⥤ H, L'.HasRightKanExtension P]
     (P : C₁ ⥤ H) [(L ⋙ L').HasPointwiseRightKanExtension P] (Y : C₃) {Z : H}
     {f g : Z ⟶ (L'.ran.obj (L.ran.obj P)).obj Y}
-    (h : ∀ d : StructuredArrow Y (L ⋙ L'),
+    (h : ∀ d : CategoryTheory.StructuredArrow Y (L ⋙ L'),
       f ≫ (L'.ran.obj (L.ran.obj P)).map d.hom ≫
           (L'.ranCounit.app (L.ran.obj P)).app (L.obj d.right) ≫
             (L.ranCounit.app P).app d.right =
@@ -78,11 +81,11 @@ theorem ran_comp_obj_obj_hom_ext (L : C₁ ⥤ C₂) (L' : C₂ ⥤ C₃)
           (L'.ranCounit.app (L.ran.obj P)).app (L.obj d.right) ≫
             (L.ranCounit.app P).app d.right) :
     f = g := by
-  have : IsIso (ranCompIsoOfAdjunctions H L L').inv := Iso.isIso_inv _
-  have : IsIso ((ranCompIsoOfAdjunctions H L L').inv.app P) := NatIso.isIso_app_of_isIso _ _
-  have : IsIso (((ranCompIsoOfAdjunctions H L L').inv.app P).app Y) :=
-    NatIso.isIso_app_of_isIso _ _
-  rw [← cancel_mono (((ranCompIsoOfAdjunctions H L L').inv.app P).app Y)]
+  have : CategoryTheory.IsIso (ranCompIsoOfAdjunctions H L L').inv := CategoryTheory.Iso.isIso_inv _
+  have : CategoryTheory.IsIso ((ranCompIsoOfAdjunctions H L L').inv.app P) := CategoryTheory.NatIso.isIso_app_of_isIso _ _
+  have : CategoryTheory.IsIso (((ranCompIsoOfAdjunctions H L L').inv.app P).app Y) :=
+    CategoryTheory.NatIso.isIso_app_of_isIso _ _
+  rw [← CategoryTheory.cancel_mono (((ranCompIsoOfAdjunctions H L L').inv.app P).app Y)]
   refine ran_obj_obj_hom_ext (L ⋙ L') P Y fun d ↦ ?_
   have hnat : ((ranCompIsoOfAdjunctions H L L').inv.app P).app Y ≫
         ((L ⋙ L').ran.obj P).map d.hom =
@@ -97,8 +100,8 @@ theorem ran_comp_obj_obj_hom_ext (L : C₁ ⥤ C₂) (L' : C₂ ⥤ C₃)
           (L'.ranCounit.app (L.ran.obj P)).app (L.obj d.right) ≫
             (L.ranCounit.app P).app d.right := by
     intro z
-    rw [Category.assoc, ← Category.assoc (((ranCompIsoOfAdjunctions H L L').inv.app P).app Y),
-      hnat, Category.assoc, hc]
+    rw [assoc, ← assoc (((ranCompIsoOfAdjunctions H L L').inv.app P).app Y),
+      hnat, assoc, hc]
   rw [key f, key g]
   exact h d
 
@@ -106,12 +109,12 @@ end Nested
 
 section Sites
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-  {E : Type u₃} [Category.{v₃} E] {A : Type w} [Category.{w'} A]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
+  {E : Type u₃} [CategoryTheory.Category.{v₃} E] {A : Type w} [CategoryTheory.Category.{w'} A]
 
 section Unit
 
-variable (ι : C ⥤ D) (A) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
+variable (ι : C ⥤ D) (A) (J : CategoryTheory.GrothendieckTopology C) (K : CategoryTheory.GrothendieckTopology D)
   [ι.IsCocontinuous J K] [ι.IsContinuous J K]
   [∀ P : Cᵒᵖ ⥤ A, ι.op.HasPointwiseRightKanExtension P]
 
@@ -123,7 +126,7 @@ On underlying presheaves the adjunction is the right Kan extension adjunction, b
 `CategoryTheory.Functor.sheafAdjunctionCocontinuous_unit_app_hom`, so this is its triangle
 identity `CategoryTheory.Functor.ranCounit_app_app_ranAdjunction_unit_app_app`. -/
 theorem sheafAdjunctionCocontinuous_unit_app_hom_app_comp_ranCounit
-    (W : Sheaf K A) (X : Cᵒᵖ) :
+    (W : CategoryTheory.Sheaf K A) (X : Cᵒᵖ) :
     ((ι.sheafAdjunctionCocontinuous A J K).unit.app W).hom.app (ι.op.obj X) ≫
         (ι.op.ranCounit.app (ι.op ⋙ W.obj)).app X =
       𝟙 (W.obj.obj (ι.op.obj X)) := by
@@ -135,7 +138,7 @@ end Unit
 section Comp
 
 variable {F : C ⥤ D} {G : D ⥤ E} {FG : C ⥤ E} (e : F ⋙ G ≅ FG)
-  (J : GrothendieckTopology C) (K : GrothendieckTopology D) (L : GrothendieckTopology E)
+  (J : CategoryTheory.GrothendieckTopology C) (K : CategoryTheory.GrothendieckTopology D) (L : CategoryTheory.GrothendieckTopology E)
   [F.IsContinuous J K] [G.IsContinuous K L] [FG.IsContinuous J L]
   [F.IsCocontinuous J K] [G.IsCocontinuous K L] [FG.IsCocontinuous J L]
   [∀ P : Cᵒᵖ ⥤ A, F.op.HasPointwiseRightKanExtension P]
@@ -154,27 +157,27 @@ the two counits, `CategoryTheory.Adjunction.comp_counit_app`, and that of each c
 pushforward adjunction is the corresponding Kan extension counit,
 `CategoryTheory.Functor.sheafAdjunctionCocontinuous_counit_app_hom`. -/
 theorem rightAdjointUniq_sheafAdjunctionCocontinuous_inv_app_hom_app_comp_ranCounit
-    (W : Sheaf J A) (X : Cᵒᵖ) :
-    ((Adjunction.rightAdjointUniq
-            (Adjunction.ofNatIsoLeft
+    (W : CategoryTheory.Sheaf J A) (X : Cᵒᵖ) :
+    ((CategoryTheory.Adjunction.rightAdjointUniq
+            (CategoryTheory.Adjunction.ofNatIsoLeft
               ((G.sheafAdjunctionCocontinuous A K L).comp (F.sheafAdjunctionCocontinuous A J K))
-              (Functor.sheafPushforwardContinuousComp' (A := A) e J K L))
+              (CategoryTheory.Functor.sheafPushforwardContinuousComp' (A := A) e J K L))
             (FG.sheafAdjunctionCocontinuous A J L)).inv.app W).hom.app (FG.op.obj X) ≫
         (G.op.ran.obj (F.op.ran.obj W.obj)).map (e.hom.app X.unop).op ≫
           (G.op.ranCounit.app (F.op.ran.obj W.obj)).app (F.op.obj X) ≫
             (F.op.ranCounit.app W.obj).app X =
       (FG.op.ranCounit.app W.obj).app X := by
-  have h := Adjunction.rightAdjointUniq_hom_app_counit
+  have h := CategoryTheory.Adjunction.rightAdjointUniq_hom_app_counit
     (FG.sheafAdjunctionCocontinuous A J L)
-    (Adjunction.ofNatIsoLeft
+    (CategoryTheory.Adjunction.ofNatIsoLeft
       ((G.sheafAdjunctionCocontinuous A K L).comp (F.sheafAdjunctionCocontinuous A J K))
-      (Functor.sheafPushforwardContinuousComp' (A := A) e J K L)) W
+      (CategoryTheory.Functor.sheafPushforwardContinuousComp' (A := A) e J K L)) W
   have h2 : (FG.sheafPushforwardContinuous A J L).map
-        ((Adjunction.rightAdjointUniq (FG.sheafAdjunctionCocontinuous A J L)
-          (Adjunction.ofNatIsoLeft
+        ((CategoryTheory.Adjunction.rightAdjointUniq (FG.sheafAdjunctionCocontinuous A J L)
+          (CategoryTheory.Adjunction.ofNatIsoLeft
             ((G.sheafAdjunctionCocontinuous A K L).comp (F.sheafAdjunctionCocontinuous A J K))
-            (Functor.sheafPushforwardContinuousComp' (A := A) e J K L))).hom.app W) ≫
-      (Functor.sheafPushforwardContinuousComp' (A := A) e J K L).inv.app
+            (CategoryTheory.Functor.sheafPushforwardContinuousComp' (A := A) e J K L))).hom.app W) ≫
+      (CategoryTheory.Functor.sheafPushforwardContinuousComp' (A := A) e J K L).inv.app
           ((G.sheafPushforwardCocontinuous A K L).obj
             ((F.sheafPushforwardCocontinuous A J K).obj W)) ≫
         (F.sheafPushforwardContinuous A J K).map
@@ -182,13 +185,13 @@ theorem rightAdjointUniq_sheafAdjunctionCocontinuous_inv_app_hom_app_comp_ranCou
               ((F.sheafPushforwardCocontinuous A J K).obj W)) ≫
           (F.sheafAdjunctionCocontinuous A J K).counit.app W =
       (FG.sheafAdjunctionCocontinuous A J L).counit.app W := by
-    simpa only [Adjunction.ofNatIsoLeft_counit, Adjunction.comp_counit_app, NatTrans.comp_app,
-      Functor.whiskerLeft_app, Functor.comp_obj, Category.assoc] using h
-  have hcomp := NatTrans.congr_app ((sheafToPresheaf J A).congr_map h2) X
-  have h3 : ((Adjunction.rightAdjointUniq (FG.sheafAdjunctionCocontinuous A J L)
-            (Adjunction.ofNatIsoLeft
+    simpa only [CategoryTheory.Adjunction.ofNatIsoLeft_counit, CategoryTheory.Adjunction.comp_counit_app, CategoryTheory.NatTrans.comp_app,
+      CategoryTheory.Functor.whiskerLeft_app, CategoryTheory.Functor.comp_obj, assoc] using h
+  have hcomp := CategoryTheory.NatTrans.congr_app ((CategoryTheory.sheafToPresheaf J A).congr_map h2) X
+  have h3 : ((CategoryTheory.Adjunction.rightAdjointUniq (FG.sheafAdjunctionCocontinuous A J L)
+            (CategoryTheory.Adjunction.ofNatIsoLeft
               ((G.sheafAdjunctionCocontinuous A K L).comp (F.sheafAdjunctionCocontinuous A J K))
-              (Functor.sheafPushforwardContinuousComp' (A := A) e J K L))).hom.app W).hom.app
+              (CategoryTheory.Functor.sheafPushforwardContinuousComp' (A := A) e J K L))).hom.app W).hom.app
           (FG.op.obj X) ≫
       ((G.op.ran.obj (F.op.ran.obj W.obj)).map (e.hom.app X.unop).op ≫ 𝟙 _) ≫
         ((G.sheafAdjunctionCocontinuous A K L).counit.app
@@ -198,20 +201,20 @@ theorem rightAdjointUniq_sheafAdjunctionCocontinuous_inv_app_hom_app_comp_ranCou
   have hGc : ((G.sheafAdjunctionCocontinuous A K L).counit.app
         ((F.sheafPushforwardCocontinuous A J K).obj W)).hom.app (F.op.obj X) =
       (G.op.ranCounit.app (F.op.ran.obj W.obj)).app (F.op.obj X) :=
-    (NatTrans.congr_app (G.sheafAdjunctionCocontinuous_counit_app_hom A K L
+    (CategoryTheory.NatTrans.congr_app (G.sheafAdjunctionCocontinuous_counit_app_hom A K L
         ((F.sheafPushforwardCocontinuous A J K).obj W)) (F.op.obj X)).trans
-      (NatTrans.congr_app (NatTrans.congr_app (Functor.ranAdjunction_counit G.op A)
+      (CategoryTheory.NatTrans.congr_app (CategoryTheory.NatTrans.congr_app (CategoryTheory.Functor.ranAdjunction_counit G.op A)
         (F.op.ran.obj W.obj)) (F.op.obj X))
   have hFc : ((F.sheafAdjunctionCocontinuous A J K).counit.app W).hom.app X =
       (F.op.ranCounit.app W.obj).app X :=
-    (NatTrans.congr_app (F.sheafAdjunctionCocontinuous_counit_app_hom A J K W) X).trans
-      (NatTrans.congr_app (NatTrans.congr_app (Functor.ranAdjunction_counit F.op A) W.obj) X)
+    (CategoryTheory.NatTrans.congr_app (F.sheafAdjunctionCocontinuous_counit_app_hom A J K W) X).trans
+      (CategoryTheory.NatTrans.congr_app (CategoryTheory.NatTrans.congr_app (CategoryTheory.Functor.ranAdjunction_counit F.op A) W.obj) X)
   have hFGc : ((FG.sheafAdjunctionCocontinuous A J L).counit.app W).hom.app X =
       (FG.op.ranCounit.app W.obj).app X :=
-    (NatTrans.congr_app (FG.sheafAdjunctionCocontinuous_counit_app_hom A J L W) X).trans
-      (NatTrans.congr_app (NatTrans.congr_app (Functor.ranAdjunction_counit FG.op A) W.obj) X)
-  rw [Adjunction.rightAdjointUniq_inv_app, ← hGc, ← hFc, ← hFGc,
-    ← Category.comp_id ((G.op.ran.obj (F.op.ran.obj W.obj)).map (e.hom.app X.unop).op)]
+    (CategoryTheory.NatTrans.congr_app (FG.sheafAdjunctionCocontinuous_counit_app_hom A J L W) X).trans
+      (CategoryTheory.NatTrans.congr_app (CategoryTheory.NatTrans.congr_app (CategoryTheory.Functor.ranAdjunction_counit FG.op A) W.obj) X)
+  rw [CategoryTheory.Adjunction.rightAdjointUniq_inv_app, ← hGc, ← hFc, ← hFGc,
+    ← comp_id ((G.op.ran.obj (F.op.ran.obj W.obj)).map (e.hom.app X.unop).op)]
   exact h3
 
 end Comp
@@ -223,3 +226,4 @@ end Functor
 end CategoryTheory
 
 end
+end Stacks

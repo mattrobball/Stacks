@@ -113,18 +113,20 @@ objects of the site and of its slices both lie in `Type (u + 1)`, which is what
 * [Stacks Project, Tag 03D4](https://stacks.math.columbia.edu/tag/03D4)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The chart given by an isomorphism with a representable presheaf -/
 
@@ -188,10 +190,10 @@ theorem hasGlobalPresentation_of_over_isTerminal
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (R : Sheaf (SmallEtale.topology B S hS F) RingCat.{u})
     {T : SmallEtale B S hS F} (hT : IsTerminal T) (M : SheafOfModules.{u} R)
-    (h : (M.over T).HasGlobalPresentation) : M.HasGlobalPresentation := by
+    (h : (SheafOfModules.HasGlobalPresentation (M.over T))) : (SheafOfModules.HasGlobalPresentation M) := by
   have _hds' : ((Over.equivalenceOfIsTerminal hT).symm).inverse.IsDenseSubsite
       ((SmallEtale.topology B S hS F).over T) (SmallEtale.topology B S hS F) :=
-    GrothendieckTopology.isDenseSubsite_overForget (SmallEtale.topology B S hS F) hT
+    CategoryTheory.GrothendieckTopology.isDenseSubsite_overForget (SmallEtale.topology B S hS F) hT
   have _hc : ((Over.equivalenceOfIsTerminal hT).symm).inverse.IsContinuous
       ((SmallEtale.topology B S hS F).over T) (SmallEtale.topology B S hS F) :=
     inferInstanceAs ((Over.forget T).IsContinuous
@@ -205,7 +207,7 @@ theorem hasGlobalPresentation_of_over_isTerminal
     (Stacks.SheafOfModules.reindexEquivalence.{u, u + 1}
       (J' := SmallEtale.topology B S hS F) E (R.over T)).isLeftAdjoint_functor
   have hFzero : FF.PreservesZeroMorphisms := ⟨fun _ _ => rfl⟩
-  have step : (F₀.obj (M.over T)).HasGlobalPresentation :=
+  have step : (SheafOfModules.HasGlobalPresentation (F₀.obj (M.over T))) :=
     Stacks.SheafOfModules.hasGlobalPresentation_map (F₀ := F₀) (F := FF) _
       (Stacks.SheafOfModules.pushforwardUliftIso.{u + 1, u, u, u, u + 1} φ
         (SheafOfModules.unit (R.over T)))
@@ -225,7 +227,7 @@ private theorem nonempty_presentation_of_over_isTerminal
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (R : Sheaf (SmallEtale.topology B S hS F) RingCat.{u})
     {T : SmallEtale B S hS F} (hT : IsTerminal T) (M : SheafOfModules.{u} R)
-    (h : (M.over T).HasGlobalPresentation) : Nonempty M.Presentation :=
+    (h : (SheafOfModules.HasGlobalPresentation (M.over T))) : Nonempty M.Presentation :=
   (hasGlobalPresentation_of_over_isTerminal B S hS R hT M h).nonempty_presentation_of_isTerminal hT
 
 /-- **A quasi-coherent `𝒜`-module on a representable space with affine underlying scheme admits a
@@ -240,10 +242,10 @@ by `AlgebraicGeometry.Space.isTerminal_idChart`, so
 and `SheafOfModules.HasGlobalPresentation.nonempty_presentation_of_isTerminal` shrinks its index
 types to the universe of the sections. -/
 theorem nonempty_presentation_directImageAlgebra_of_isAffine (V : BigFppfOver B S hS)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (f : Y ⟶ schemeSpace V) (hf : IsAffineHom B S hS f.hom)
     (G : SheafOfModules.{u} (structureRingSheafDirectImage B S hS f))
-    (hG : G.IsQuasicoherentOnSite) : Nonempty G.Presentation :=
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) : Nonempty G.Presentation :=
   nonempty_presentation_of_over_isTerminal B S hS _ (isTerminal_idChart B S hS V) G
     (hasGlobalPresentation_over_affine_chart_directImageAlgebra B S hS f hf G hG
       (idChart B S hS V) hV)
@@ -260,15 +262,15 @@ affine underlying scheme, and the rest is Stacks 03DX for the small étale ringe
 `AlgebraicGeometry.Space.hasGlobalPresentation_over_of_isAffine`, carried over the terminal
 object. -/
 theorem nonempty_presentation_of_isAffineHom_of_isAffine (V : BigFppfOver B S hS)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (f : Y ⟶ schemeSpace V) (hf : IsAffineHom B S hS f.hom)
-    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : M.IsQuasicoherentOnSite) :
+    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     Nonempty M.Presentation := by
   obtain ⟨W, e, P, -, hP⟩ :=
     exists_representing_over_of_isAffineHom B S hS Y.property f.hom hf
   have : _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map P) := hP
-  have hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W) :=
-    isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map P)
+  have hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map P)
   exact nonempty_presentation_of_over_isTerminal B S hS _ (isTerminal_isoChart B S hS e.symm) M
     (hasGlobalPresentation_over_of_isAffine B S hS Y M hM (isoChart B S hS e.symm) hW)
 
@@ -299,7 +301,7 @@ general case is `AlgebraicGeometry.Space.isEquivalence_affineQuasicoherentDirect
 (`StacksFrontier/AlgebraicGeometry/Spaces/AffineDirectImageEquivalence.lean`), which reduces to the
 present one chart by chart. -/
 theorem affineDirectImageEquivalence_of_affineSchemeTarget (V : BigFppfOver B S hS)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (f : Y ⟶ schemeSpace V) (hf : IsAffineHom B S hS f.hom) :
     AffineDirectImageEquivalence B S hS f :=
   affineDirectImageEquivalence_of_schemeTarget_of_presentations B S hS V f hf
@@ -309,3 +311,4 @@ theorem affineDirectImageEquivalence_of_affineSchemeTarget (V : BigFppfOver B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

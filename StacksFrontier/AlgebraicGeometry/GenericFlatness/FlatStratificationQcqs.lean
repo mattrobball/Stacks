@@ -53,14 +53,16 @@ limit is `X`.
 * [Stacks Project, Tag 07RN](https://stacks.math.columbia.edu/tag/07RN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.GenericFlatness
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Flatness over a stratum and base change -/
 
@@ -72,17 +74,17 @@ over `T`.
 
 This is the transport step of [Stacks, Tag 0ASY]: the strata produced over the Noetherian base
 `S₀` are pulled back to `S`, and this is what makes their flatness survive. -/
-private lemma isFlatOver_pullback_snd_of_model {X S X₀ S₀ T T₀ : Scheme.{u}}
+private lemma isFlatOver_pullback_snd_of_model {X S X₀ S₀ T T₀ : AlgebraicGeometry.Scheme.{u}}
     {x : X ⟶ X₀} {f : X ⟶ S} {f₀ : X₀ ⟶ S₀} {s : S ⟶ S₀}
     (h : IsPullback x f f₀ s) (g : T ⟶ S) (g₀ : T₀ ⟶ S₀)
     (v : T ⟶ T₀) (hv : g ≫ s = v ≫ g₀)
     (M : X₀.Modules) [M.IsQuasicoherent] (F : X.Modules)
-    (eF : F ≅ (Scheme.Modules.pullback x).obj M)
+    (eF : F ≅ (AlgebraicGeometry.Scheme.Modules.pullback x).obj M)
     (hM : IsFlatOver (pullback.snd f₀ g₀).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (pullback.fst f₀ g₀)).obj M)) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f₀ g₀)).obj M)) :
     IsFlatOver (pullback.snd f g).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (pullback.fst f g)).obj F) := by
-  let m : pullback f g ⟶ pullback f₀ g₀ :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj F) := by
+  let m : Limits.pullback f g ⟶ Limits.pullback f₀ g₀ :=
     pullback.lift (pullback.fst f g ≫ x) (pullback.snd f g ≫ v) (by
       calc
         (pullback.fst f g ≫ x) ≫ f₀ = (pullback.fst f g ≫ f) ≫ s := by
@@ -93,31 +95,31 @@ private lemma isFlatOver_pullback_snd_of_model {X S X₀ S₀ T T₀ : Scheme.{u
     simpa only [m, pullback.lift_fst, ← hv] using (IsPullback.of_hasPullback f g).paste_horiz h
   have hm : IsPullback m (pullback.snd f g) (pullback.snd f₀ g₀) v :=
     hout'.of_right (pullback.lift_snd _ _ _) (IsPullback.of_hasPullback f₀ g₀)
-  have hQ : ((Scheme.Modules.pullback (pullback.fst f₀ g₀)).obj M).IsQuasicoherent :=
+  have hQ : ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f₀ g₀)).obj M).IsQuasicoherent :=
     inferInstance
   have hG : IsFlatOver (pullback.snd f g).toLRSHom.toShHom
-      ((Scheme.Modules.pullback m).obj
-        ((Scheme.Modules.pullback (pullback.fst f₀ g₀)).obj M)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback m).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f₀ g₀)).obj M)) :=
     @modulePullback_isFlatOver _ _ _ _ _ _ _ _ hm _ hQ hM
   exact isFlatOver_of_moduleIso _
-    ((Scheme.Modules.pullbackComp m (pullback.fst f₀ g₀)).app M ≪≫
-      (Scheme.Modules.pullbackCongr (pullback.lift_fst _ _ _)).app M ≪≫
-      ((Scheme.Modules.pullbackComp (pullback.fst f g) x).app M).symm ≪≫
-      (Scheme.Modules.pullback (pullback.fst f g)).mapIso eF.symm) hG
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp m (pullback.fst f₀ g₀)).app M ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr (pullback.lift_fst _ _ _)).app M ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp (pullback.fst f g) x).app M).symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).mapIso eF.symm) hG
 
 /-- **Flatness over a stratum is inherited by any further base change of the stratum.** This is
 the degenerate case of `AlgebraicGeometry.isFlatOver_pullback_snd_of_model` in which the model is
 the given situation itself, and it is the hypothesis
 `Stacks.GenericFlatness.HasStratification.comap` asks for. -/
-public lemma isFlatOver_pullback_snd_comp_of_isFlatOver {X S U V : Scheme.{u}} (f : X ⟶ S)
+public lemma isFlatOver_pullback_snd_comp_of_isFlatOver {X S U V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (F : X.Modules) [F.IsQuasicoherent] (a : U ⟶ S) (b : V ⟶ U)
     (h : IsFlatOver (pullback.snd f a).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (pullback.fst f a)).obj F)) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f a)).obj F)) :
     IsFlatOver (pullback.snd f (b ≫ a)).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (pullback.fst f (b ≫ a))).obj F) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (b ≫ a))).obj F) :=
   isFlatOver_pullback_snd_of_model (x := 𝟙 X) (f := f) (f₀ := f) (s := 𝟙 S)
     (IsPullback.of_horiz_isIso ⟨by simp⟩) (b ≫ a) a b (by simp) F F
-    ((Scheme.Modules.pullbackId X).app F).symm h
+    ((AlgebraicGeometry.Scheme.Modules.pullbackId X).app F).symm h
 
 /-- **Flatness over a stratum is inherited by any further base change of the stratum.** This is
 the degenerate case of `AlgebraicGeometry.isFlatOver_pullback_snd_of_model` in which the model is
@@ -129,27 +131,27 @@ private alias isFlatOver_pullback_snd_comp := isFlatOver_pullback_snd_comp_of_is
 `e : P ≅ X`, the morphism `f : X ⟶ S` is the base change along `s : S ⟶ T` of a morphism of
 finite presentation `fa : Y ⟶ T` to a Noetherian scheme, and `ℱ` corresponds to the pullback of
 a finitely presented module on `Y`, then `ℱ` has a flat stratification over `S`. -/
-private lemma hasStratification_isFlatOver_of_isPullback {X S P Y T : Scheme.{u}} [IsNoetherian T]
+private lemma hasStratification_isFlatOver_of_isPullback {X S P Y T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian T]
     {f : X ⟶ S} {fa : Y ⟶ T} {s : S ⟶ T} {q : P ⟶ Y} {p : P ⟶ S}
     (hsq : IsPullback q p fa s) (e : P ≅ X) (he : e.hom ≫ f = p) (hfa : FinitePresentation fa)
     (F : X.Modules) (M : Y.Modules) [M.IsFinitePresentation]
-    (eM : (Scheme.Modules.pullback e.hom).obj F ≅ (Scheme.Modules.pullback q).obj M) :
+    (eM : (AlgebraicGeometry.Scheme.Modules.pullback e.hom).obj F ≅ (AlgebraicGeometry.Scheme.Modules.pullback q).obj M) :
     HasStratification S (fun _ b ↦ IsFlatOver (pullback.snd f b).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (pullback.fst f b)).obj F)) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f b)).obj F)) := by
   subst he
   have hsqX : IsPullback (e.inv ≫ q) f fa s := by
     have hi : IsPullback e.inv f (e.hom ≫ f) (𝟙 S) := IsPullback.of_horiz_isIso ⟨by simp⟩
     simpa only [Category.id_comp] using hi.paste_horiz hsq
-  let eF : F ≅ (Scheme.Modules.pullback (e.inv ≫ q)).obj M :=
-    ((Scheme.Modules.pullbackComp e.inv e.hom).app F ≪≫
-      (Scheme.Modules.pullbackCongr e.inv_hom_id).app F ≪≫
-      (Scheme.Modules.pullbackId X).app F).symm ≪≫
-    (Scheme.Modules.pullback e.inv).mapIso eM ≪≫ (Scheme.Modules.pullbackComp e.inv q).app M
+  let eF : F ≅ (AlgebraicGeometry.Scheme.Modules.pullback (e.inv ≫ q)).obj M :=
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp e.inv e.hom).app F ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr e.inv_hom_id).app F ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackId X).app F).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback e.inv).mapIso eM ≪≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp e.inv q).app M
   have : M.IsQuasicoherent := SheafOfModules.instIsQuasicoherentOfIsFinitePresentation M
   -- Stratify the Noetherian stage, then pull the chain back to `S`.
   have hN := HasStratification.comap
     (P := fun _ b ↦ IsFlatOver (pullback.snd fa b).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (pullback.fst fa b)).obj M))
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst fa b)).obj M))
     (fun b d hb ↦ isFlatOver_pullback_snd_comp_of_isFlatOver fa M b d hb)
     (exists_flat_stratification_of_isNoetherian fa hfa M) s
   exact hN.mono fun U b hb ↦
@@ -168,7 +170,7 @@ and whose last closed subscheme is empty, such that the pullback of `ℱ` to the
 The general case is reduced to the Noetherian case
 `AlgebraicGeometry.exists_flat_stratification_of_isNoetherian`; see the module docstring. -/
 @[stacks 0ASY, ega "IV 6.9.3" "more general", ega "IV 8.9.5"]
-public theorem exists_flat_stratification {X S : Scheme.{u}} (f : X ⟶ S)
+public theorem exists_flat_stratification {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace S] [QuasiSeparatedSpace S]
     (hf : FinitePresentation f) (F : X.Modules) [F.IsFinitePresentation] :
     ∃ (t : ℕ) (I : Fin (t + 1) → S.IdealSheafData),
@@ -182,7 +184,7 @@ public theorem exists_flat_stratification {X S : Scheme.{u}} (f : X ⟶ S)
         let U : Z.subscheme.Opens := Z.subschemeι ⁻¹ᵁ V
         let g : U.toScheme ⟶ S := U.ι ≫ Z.subschemeι
         IsFlatOver (pullback.snd f g).toLRSHom.toShHom
-          ((Scheme.Modules.pullback (pullback.fst f g)).obj F) := by
+          ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj F) := by
   classical
   -- Write `S` as a cofiltered limit of schemes of finite type over `ℤ`.
   let app := finiteTypeApproximation (S := S)
@@ -192,23 +194,23 @@ public theorem exists_flat_stratification {X S : Scheme.{u}} (f : X ⟶ S)
   let D := app.ambient
   let c : Cone D := Cone.mk S app.ambientCone
   have hc : IsLimit c := app.ambientCone_isLimit
-  have : ∀ {i j : app.indexTypeᵒᵈ} (e : i ⟶ j), IsAffineHom (D.map e) := app.transition_affine
-  have : ∀ i, LocallyOfFiniteType (terminal.from (D.obj i)) := app.locallyOfFiniteType
-  have : ∀ i, QuasiCompact (terminal.from (D.obj i)) := app.quasiCompact
-  have : ∀ i, IsNoetherian (D.obj i) := fun i ↦
+  have : ∀ {i j : app.indexTypeᵒᵈ} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e) := app.transition_affine
+  have : ∀ i, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj i)) := app.locallyOfFiniteType
+  have : ∀ i, AlgebraicGeometry.QuasiCompact (terminal.from (D.obj i)) := app.quasiCompact
+  have : ∀ i, AlgebraicGeometry.IsNoetherian (D.obj i) := fun i ↦
     AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType_terminal_from (D.obj i)
   -- Descend `f` to a model over one of the Noetherian stages.
   obtain ⟨i₀, X₀, hX₀, ⟨eX₀⟩⟩ :=
     LimitDescent.exists_model_of_finitePresentation_of_essentiallySmall D c hc (Over.mk f) hf
-  have : LocallyOfFinitePresentation X₀.hom := hX₀.1
-  have : QuasiCompact X₀.hom := hX₀.2.1
-  have : QuasiSeparated X₀.hom := hX₀.2.2
-  have : CompactSpace X₀.left := QuasiCompact.compactSpace_of_compactSpace X₀.hom
-  have : QuasiSeparatedSpace X₀.left := quasiSeparatedSpace_of_quasiSeparated X₀.hom
+  have : AlgebraicGeometry.LocallyOfFinitePresentation X₀.hom := hX₀.1
+  have : AlgebraicGeometry.QuasiCompact X₀.hom := hX₀.2.1
+  have : AlgebraicGeometry.QuasiSeparated X₀.hom := hX₀.2.2
+  have : CompactSpace X₀.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X₀.hom
+  have : QuasiSeparatedSpace X₀.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated X₀.hom
   -- The diagram of base changes of that model, whose limit is `X`.
-  let Y : Over i₀ ⥤ Scheme.{u} := baseChangeDiagram D i₀ X₀
+  let Y : Over i₀ ⥤ AlgebraicGeometry.Scheme.{u} := baseChangeDiagram D i₀ X₀
   let cY : Cone Y := baseChangeCone D c i₀ X₀
-  have : ∀ {a b : Over i₀} (g : a ⟶ b), IsAffineHom (Y.map g) := fun g ↦
+  have : ∀ {a b : Over i₀} (g : a ⟶ b), AlgebraicGeometry.IsAffineHom (Y.map g) := fun g ↦
     isAffineHom_baseChangeDiagram_map D i₀ X₀ g
   have : ∀ a : Over i₀, CompactSpace (Y.obj a) := compactSpace_baseChangeDiagram_obj D i₀ X₀
   have : ∀ a : Over i₀, QuasiSeparatedSpace (Y.obj a) :=
@@ -220,11 +222,11 @@ public theorem exists_flat_stratification {X S : Scheme.{u}} (f : X ⟶ S)
       show eX₀.inv.left ≫ f = pullback.snd X₀.hom (c.π.app i₀) from Over.w eX₀.inv]
     exact pullbackSymmetry_hom_comp_snd _ _
   -- Descend `ℱ` to a model over a further stage.
-  have : ((Scheme.Modules.pullback eX.hom).obj F).IsFinitePresentation :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F).IsFinitePresentation :=
     Stacks.AlgebraicGeometry.ModuleLimits.isFinitePresentation_pullback eX.hom F
   obtain ⟨a, Fa, hFa, ⟨eFbase⟩⟩ :=
     Stacks.AlgebraicGeometry.ModuleLimits.exists_isFinitePresentation_pullback_iso_of_qcqs
-      Y cY (baseChangeConeIsLimit D hc i₀ X₀) ((Scheme.Modules.pullback eX.hom).obj F)
+      Y cY (baseChangeConeIsLimit D hc i₀ X₀) ((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F)
   have : Fa.IsFinitePresentation := hFa
   -- The model situation over the Noetherian stage `a`, and its comparison with `f` and `ℱ`.
   have hsq : IsPullback (cY.π.app a) (pullback.fst (c.π.app i₀) X₀.hom)
@@ -238,3 +240,4 @@ public theorem exists_flat_stratification {X S : Scheme.{u}} (f : X ⟶ S)
 end AlgebraicGeometry
 
 end
+end Stacks

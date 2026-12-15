@@ -65,7 +65,7 @@ binding the equation locally *with its type written out* goes through.
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
 open Stacks.Topology.Irreducible
 open Stacks.SheafOfModules Stacks.SheafOfModules.Invertible
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

@@ -82,7 +82,7 @@ far vertical leg, the near vertical leg is flat.
 
 Taking the lower edge to be the identity gives flat descent along the second factor of a
 composite, `Rig.flat_of_faithfullyFlat_comp`. -/
-theorem flat_of_faithfullyFlat_square
+theorem _root_.Stacks.Rig.flat_of_faithfullyFlat_square
     {A A' B B' : Type*} [CommRing A] [CommRing A'] [CommRing B] [CommRing B']
     (f : A →+* B) (α : A →+* A') (β : B →+* B') (g : A' →+* B')
     (hcomm : β.comp f = g.comp α) (hα : α.Flat) (hβ : β.FaithfullyFlat)
@@ -102,13 +102,13 @@ theorem flat_of_faithfullyFlat_square
     LinearEquiv.restrictScalars A
       ((TensorProduct.comm B B' B).trans (Algebra.TensorProduct.lid B B').toLinearEquiv)
   exact RingHom.flat_algebraMap_iff.mpr <|
-    (Module.Flat.tensorProduct_iff_of_faithfullyFlat
+    (Stacks.Module.Flat.tensorProduct_iff_of_faithfullyFlat
       (R := A) (S := B) (S' := B') (M := B)).mp (Module.Flat.of_linearEquiv e)
 
 /-! ### Comparing module and ring adic completions -/
 
 /-- Restricting scalars of `(I.map (algebraMap R S)) ^ n • ⊤` to `R` gives `I ^ n • ⊤`. -/
-private theorem restrictScalars_map_pow_smul_top
+private theorem _root_.Stacks.Rig.restrictScalars_map_pow_smul_top
     {R S : Type*} [CommRing R] [CommRing S] (I : Ideal R)
     [Algebra R S] [IsScalarTower R S S] (n : ℕ) :
     (((I.map (algebraMap R S)) ^ n • (⊤ : Submodule S S)).restrictScalars R) =
@@ -117,67 +117,67 @@ private theorem restrictScalars_map_pow_smul_top
 
 /-- The `n`-th stage of the module-theoretic `I`-adic completion of an `R`-algebra `S` agrees with
 the `n`-th stage of its ring-theoretic completion along the extension of `I`. -/
-private noncomputable def quotPowSMulEquivQuotPow
+private noncomputable def _root_.Stacks.Rig.quotPowSMulEquivQuotPow
     {R S : Type*} [CommRing R] [CommRing S] (I : Ideal R)
     [Algebra R S] [IsScalarTower R S S] (n : ℕ) :
     (S ⧸ I ^ n • (⊤ : Submodule R S)) ≃ₗ[R]
       S ⧸ ((I.map (algebraMap R S)) ^ n • (⊤ : Submodule S S)) := by
-  exact (Submodule.quotEquivOfEq _ _ (restrictScalars_map_pow_smul_top I n).symm).trans
+  exact (Submodule.quotEquivOfEq _ _ (Stacks.Rig.restrictScalars_map_pow_smul_top I n).symm).trans
     (Submodule.Quotient.restrictScalarsEquiv R
       ((I.map (algebraMap R S)) ^ n • (⊤ : Submodule S S)))
 
-private theorem quotPowSMulEquivQuotPow_mk
+private theorem _root_.Stacks.Rig.quotPowSMulEquivQuotPow_mk
     {R S : Type*} [CommRing R] [CommRing S] (I : Ideal R)
     [Algebra R S] [IsScalarTower R S S] (n : ℕ) (x : S) :
-    quotPowSMulEquivQuotPow I n (Submodule.Quotient.mk x) = Submodule.Quotient.mk x := by
-  change (Submodule.quotEquivOfEq _ _ (restrictScalars_map_pow_smul_top I n).symm).trans
+    Stacks.Rig.quotPowSMulEquivQuotPow I n (Submodule.Quotient.mk x) = Submodule.Quotient.mk x := by
+  change (Submodule.quotEquivOfEq _ _ (Stacks.Rig.restrictScalars_map_pow_smul_top I n).symm).trans
       (Submodule.Quotient.restrictScalarsEquiv R
         ((I.map (algebraMap R S)) ^ n • (⊤ : Submodule S S)))
       (Submodule.Quotient.mk x) = Submodule.Quotient.mk x
   simp only [LinearEquiv.trans_apply, Submodule.quotEquivOfEq_mk,
     Submodule.Quotient.restrictScalarsEquiv_mk]
 
-private theorem quotPowSMulEquivQuotPow_transitionMap
+private theorem _root_.Stacks.Rig.quotPowSMulEquivQuotPow_transitionMap
     {R S : Type*} [CommRing R] [CommRing S] (I : Ideal R)
     [Algebra R S] [IsScalarTower R S S] {m n : ℕ} (h : m ≤ n)
     (x : S ⧸ I ^ n • (⊤ : Submodule R S)) :
-    quotPowSMulEquivQuotPow I m (AdicCompletion.transitionMap I S h x) =
+    Stacks.Rig.quotPowSMulEquivQuotPow I m (AdicCompletion.transitionMap I S h x) =
       AdicCompletion.transitionMap (I.map (algebraMap R S)) S h
-        (quotPowSMulEquivQuotPow I n x) := by
+        (Stacks.Rig.quotPowSMulEquivQuotPow I n x) := by
   induction x using Quotient.inductionOn with
   | _ x =>
       simp only [AdicCompletion.transitionMap, Submodule.factorPow]
-      change quotPowSMulEquivQuotPow I m (Submodule.Quotient.mk x) =
+      change Stacks.Rig.quotPowSMulEquivQuotPow I m (Submodule.Quotient.mk x) =
         Submodule.factor (Submodule.pow_smul_top_le (I.map (algebraMap R S)) S h)
-          (quotPowSMulEquivQuotPow I n (Submodule.Quotient.mk x))
-      rw [quotPowSMulEquivQuotPow_mk, quotPowSMulEquivQuotPow_mk]
+          (Stacks.Rig.quotPowSMulEquivQuotPow I n (Submodule.Quotient.mk x))
+      rw [Stacks.Rig.quotPowSMulEquivQuotPow_mk, Stacks.Rig.quotPowSMulEquivQuotPow_mk]
       exact (Submodule.factor_mk
         (Submodule.pow_smul_top_le (I.map (algebraMap R S)) S h) x).symm
 
 /-- The module-theoretic `I`-adic completion of an `R`-algebra `S` is `R`-linearly isomorphic to
 the ring-theoretic adic completion of `S` along the extension of `I`. -/
-private noncomputable def adicCompletionRestrictEquiv
+private noncomputable def _root_.Stacks.Rig.adicCompletionRestrictEquiv
     {R S : Type*} [CommRing R] [CommRing S] (I : Ideal R)
     [Algebra R S] [IsScalarTower R S S] :
     AdicCompletion I S ≃ₗ[R] AdicCompletion (I.map (algebraMap R S)) S where
-  toFun x := ⟨fun n => quotPowSMulEquivQuotPow I n (x.val n), by
+  toFun x := ⟨fun n => Stacks.Rig.quotPowSMulEquivQuotPow I n (x.val n), by
     intro m n h
-    rw [← quotPowSMulEquivQuotPow_transitionMap I h, x.property h]⟩
-  invFun x := ⟨fun n => (quotPowSMulEquivQuotPow I n).symm (x.val n), by
+    rw [← Stacks.Rig.quotPowSMulEquivQuotPow_transitionMap I h, x.property h]⟩
+  invFun x := ⟨fun n => (Stacks.Rig.quotPowSMulEquivQuotPow I n).symm (x.val n), by
     intro m n h
-    apply (quotPowSMulEquivQuotPow I m).injective
-    rw [quotPowSMulEquivQuotPow_transitionMap I h]
+    apply (Stacks.Rig.quotPowSMulEquivQuotPow I m).injective
+    rw [Stacks.Rig.quotPowSMulEquivQuotPow_transitionMap I h]
     simp [x.property h]⟩
-  left_inv x := AdicCompletion.ext fun n ↦ (quotPowSMulEquivQuotPow I n).symm_apply_apply (x.val n)
-  right_inv x := AdicCompletion.ext fun n ↦ (quotPowSMulEquivQuotPow I n).apply_symm_apply (x.val n)
+  left_inv x := AdicCompletion.ext fun n ↦ (Stacks.Rig.quotPowSMulEquivQuotPow I n).symm_apply_apply (x.val n)
+  right_inv x := AdicCompletion.ext fun n ↦ (Stacks.Rig.quotPowSMulEquivQuotPow I n).apply_symm_apply (x.val n)
   map_add' x y := AdicCompletion.ext fun n ↦
-    (quotPowSMulEquivQuotPow I n).map_add (x.val n) (y.val n)
-  map_smul' r x := AdicCompletion.ext fun n ↦ (quotPowSMulEquivQuotPow I n).map_smul r (x.val n)
+    (Stacks.Rig.quotPowSMulEquivQuotPow I n).map_add (x.val n) (y.val n)
+  map_smul' r x := AdicCompletion.ext fun n ↦ (Stacks.Rig.quotPowSMulEquivQuotPow I n).map_smul r (x.val n)
 
 /-- Upgrading `Rig.adicCompletionRestrictEquiv` to a semilinear isomorphism over the completion of
 the base, once the map of completions induced by `algebraMap R S` is known to be the structure
 map. -/
-private noncomputable def adicCompletionRestrictEquivOverCompletion
+private noncomputable def _root_.Stacks.Rig.adicCompletionRestrictEquivOverCompletion
     {R S : Type*} [CommRing R] [CommRing S] (I : Ideal R)
     [Algebra R S] [IsScalarTower R S S]
     (fhat : AdicCompletion I R →+* AdicCompletion (I.map (algebraMap R S)) S)
@@ -194,7 +194,7 @@ private noncomputable def adicCompletionRestrictEquivOverCompletion
     AdicCompletion I S ≃ₗ[AdicCompletion I R]
       AdicCompletion (I.map (algebraMap R S)) S := by
   let J : Ideal S := I.map (algebraMap R S)
-  let e := adicCompletionRestrictEquiv (R := R) (S := S) I
+  let e := Stacks.Rig.adicCompletionRestrictEquiv (R := R) (S := S) I
   refine
     { toFun := e
       invFun := e.symm
@@ -208,12 +208,12 @@ private noncomputable def adicCompletionRestrictEquivOverCompletion
   intro n
   obtain ⟨r, hr⟩ := Ideal.Quotient.mk_surjective (AdicCompletion.evalₐ I n a)
   have ha_val : a.val n = Submodule.Quotient.mk r :=
-    AdicCompletion.val_eq_mk I n a r hr.symm
+    Stacks.AdicCompletion.val_eq_mk I n a r hr.symm
   have hfa_eval := hfhat_eval n a
   rw [hr.symm, Ideal.quotientMap_mk] at hfa_eval
   have hfhat_val : (fhat a).val n = Submodule.Quotient.mk (algebraMap R S r) :=
-    AdicCompletion.val_eq_mk (I.map (algebraMap R S)) n (fhat a) (algebraMap R S r) hfa_eval
-  change quotPowSMulEquivQuotPow I n ((a • x).val n) = (fhat a * e x).val n
+    Stacks.AdicCompletion.val_eq_mk (I.map (algebraMap R S)) n (fhat a) (algebraMap R S r) hfa_eval
+  change Stacks.Rig.quotPowSMulEquivQuotPow I n ((a • x).val n) = (fhat a * e x).val n
   rw [AdicCompletion.smul_eval, AdicCompletion.val_mul, ha_val, hfhat_val]
   have hmul (y : S ⧸ (J ^ n • (⊤ : Submodule S S))) :
       (Submodule.Quotient.mk (algebraMap R S r) : S ⧸ (J ^ n • (⊤ : Submodule S S))) * y =
@@ -226,14 +226,14 @@ private noncomputable def adicCompletionRestrictEquivOverCompletion
       (Submodule.Quotient.mk r : R ⧸ (I ^ n • (⊤ : Submodule R R))) • x.val n = r • x.val n := by
     induction x.val n using Quotient.inductionOn with
     | _ y => rfl
-  have hex : (e x).val n = quotPowSMulEquivQuotPow I n (x.val n) := rfl
+  have hex : (e x).val n = Stacks.Rig.quotPowSMulEquivQuotPow I n (x.val n) := rfl
   rw [hmul, hex, hscalar]
-  exact (quotPowSMulEquivQuotPow I n).map_smul r (x.val n)
+  exact (Stacks.Rig.quotPowSMulEquivQuotPow I n).map_smul r (x.val n)
 
 /-! ### Flatness and faithful flatness of induced maps of adic completions -/
 
 /-- The map of adic completions induced by a flat algebra map out of a Noetherian ring is flat. -/
-private theorem flat_mapAdicCompletion
+private theorem _root_.Stacks.Rig.flat_mapAdicCompletion
     {R : Type u} {S : Type v} [CommRing R] [CommRing S] [IsNoetherianRing R]
     [Algebra R S] [IsScalarTower R S S]
     (I : Ideal R) (hflat : (algebraMap R S).Flat) :
@@ -247,38 +247,38 @@ private theorem flat_mapAdicCompletion
   have htor := by
     let : Module.Flat (ULift.{v} R) (ULift.{u} S) :=
       Module.Flat.ulift_left_iff.mpr inferInstance
-    exact isZero_Tor_one_of_flat (ModuleCat.of (ULift.{v} R) (ULift.{u} S))
+    exact Stacks.isZero_Tor_one_of_flat (ModuleCat.of (ULift.{v} R) (ULift.{u} S))
       (ModuleCat.of (ULift.{v} R) (ULift.{v} (R ⧸ I)))
   have hmodule :=
-    (AdicCompletion.isNoetherianRing_and_flat_of_flat_quotient I I.fg_of_isNoetherianRing
+    (Stacks.AdicCompletion.isNoetherianRing_and_flat_of_flat_quotient I I.fg_of_isNoetherianRing
       inferInstance hflatQ htor).2
   let fhat := Stacks.Nagata.PthRootDescent.mapAdicCompletion I (I.map (algebraMap R S)) (le_refl _)
   let : Algebra (AdicCompletion I R) (AdicCompletion (I.map (algebraMap R S)) S) :=
     fhat.toAlgebra
   let : IsScalarTower (AdicCompletion I R) (AdicCompletion (I.map (algebraMap R S)) S)
       (AdicCompletion (I.map (algebraMap R S)) S) := IsScalarTower.of_algebraMap_eq' rfl
-  let e := adicCompletionRestrictEquivOverCompletion I fhat rfl
+  let e := Stacks.Rig.adicCompletionRestrictEquivOverCompletion I fhat rfl
     (fun n a => Stacks.Nagata.PthRootDescent.evalₐ_mapAdicCompletion le_rfl n a)
   let : Module.Flat (AdicCompletion I R) (AdicCompletion I S) := hmodule
   exact RingHom.flat_algebraMap_iff.mpr (Module.Flat.of_linearEquiv e.symm)
 
 /-- The adic completion of a ring modulo the extension of the defining ideal is the original
 quotient. -/
-private noncomputable def adicCompletionQuotientEquiv
+private noncomputable def _root_.Stacks.Rig.adicCompletionQuotientEquiv
     {R : Type*} [CommRing R] (I : Ideal R) (hIFG : I.FG) :
     AdicCompletion I R ⧸ I.map (algebraMap R (AdicCompletion I R)) ≃+* R ⧸ I :=
   (Ideal.quotEquivOfEq (AdicCompletion.ker_evalOneₐ_eq_map I hIFG).symm).trans
     (RingHom.quotientKerEquivOfSurjective (AdicCompletion.evalOneₐ_surjective I))
 
-private theorem adicCompletionQuotientEquiv_mk
+private theorem _root_.Stacks.Rig.adicCompletionQuotientEquiv_mk
     {R : Type*} [CommRing R] (I : Ideal R) (hIFG : I.FG) (x : AdicCompletion I R) :
-    adicCompletionQuotientEquiv I hIFG (Ideal.Quotient.mk _ x) = AdicCompletion.evalOneₐ I x := by
+    Stacks.Rig.adicCompletionQuotientEquiv I hIFG (Ideal.Quotient.mk _ x) = AdicCompletion.evalOneₐ I x := by
   change RingHom.quotientKerEquivOfSurjective (AdicCompletion.evalOneₐ_surjective I)
     (Ideal.Quotient.mk (RingHom.ker (AdicCompletion.evalOneₐ I).toRingHom) x) = _
   rw [RingHom.quotientKerEquivOfSurjective_apply_mk]
   rfl
 
-private theorem evalOneₐ_mapAdicCompletion
+private theorem _root_.Stacks.Rig.evalOneₐ_mapAdicCompletion
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     (I : Ideal R) (J : Ideal S) (hmap : I.map (algebraMap R S) ≤ J) (x : AdicCompletion I R) :
     AdicCompletion.evalOneₐ J (Stacks.Nagata.PthRootDescent.mapAdicCompletion I J hmap x) =
@@ -300,7 +300,7 @@ private theorem evalOneₐ_mapAdicCompletion
 
 /-- A flat ring homomorphism whose reduction modulo an ideal contained in the Jacobson radical is
 faithfully flat is itself faithfully flat. -/
-private theorem faithfullyFlat_of_flat_of_quotient
+private theorem _root_.Stacks.Rig.faithfullyFlat_of_flat_of_quotient
     {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
     (I : Ideal R) (J : Ideal S) (hIJ : I.map f ≤ J)
     (hIjac : I ≤ Ring.jacobson R) (hflat : f.Flat)
@@ -345,7 +345,7 @@ private theorem faithfullyFlat_of_flat_of_quotient
 
 /-- The map of adic completions induced by a faithfully flat algebra map out of a Noetherian ring
 is faithfully flat. -/
-private theorem faithfullyFlat_mapAdicCompletion
+private theorem _root_.Stacks.Rig.faithfullyFlat_mapAdicCompletion
     {R S : Type*} [CommRing R] [CommRing S] [IsNoetherianRing R]
     [Algebra R S] [IsScalarTower R S S] (I : Ideal R)
     (hff : (algebraMap R S).FaithfullyFlat) :
@@ -358,7 +358,7 @@ private theorem faithfullyFlat_mapAdicCompletion
   let : Algebra (AdicCompletion I R) (AdicCompletion J S) := fhat.toAlgebra
   let : IsScalarTower (AdicCompletion I R) (AdicCompletion J S) (AdicCompletion J S) :=
     IsScalarTower.of_algebraMap_eq' rfl
-  have hflat : fhat.Flat := flat_mapAdicCompletion I hff.flat
+  have hflat : fhat.Flat := Stacks.Rig.flat_mapAdicCompletion I hff.flat
   have hcomp_of : fhat.comp (algebraMap R (AdicCompletion I R)) =
       (algebraMap S (AdicCompletion J S)).comp (algebraMap R S) := by
     ext x
@@ -367,8 +367,8 @@ private theorem faithfullyFlat_mapAdicCompletion
     change (I.map (algebraMap R (AdicCompletion I R))).map fhat ≤
       J.map (algebraMap S (AdicCompletion J S))
     rw [Ideal.map_map, hcomp_of, Ideal.map_map]
-  let eR := adicCompletionQuotientEquiv I I.fg_of_isNoetherianRing
-  let eS := adicCompletionQuotientEquiv J (I.fg_of_isNoetherianRing.map _)
+  let eR := Stacks.Rig.adicCompletionQuotientEquiv I I.fg_of_isNoetherianRing
+  let eS := Stacks.Rig.adicCompletionQuotientEquiv J (I.fg_of_isNoetherianRing.map _)
   let q : R ⧸ I →+* S ⧸ J :=
     Ideal.quotientMap J (algebraMap R S)
       (Ideal.map_le_iff_le_comap.mp (show Ideal.map (algebraMap R S) I ≤ J from le_rfl))
@@ -403,11 +403,11 @@ private theorem faithfullyFlat_mapAdicCompletion
   have heq : eS.toRingHom.comp (Ideal.quotientMap Jhat fhat
       (Ideal.map_le_iff_le_comap.mp hmap)) = q.comp eR.toRingHom := by
     ext x
-    change adicCompletionQuotientEquiv J (I.fg_of_isNoetherianRing.map _)
+    change Stacks.Rig.adicCompletionQuotientEquiv J (I.fg_of_isNoetherianRing.map _)
         (Ideal.Quotient.mk Jhat (fhat x)) =
-      q (adicCompletionQuotientEquiv I I.fg_of_isNoetherianRing (Ideal.Quotient.mk Ihat x))
-    rw [adicCompletionQuotientEquiv_mk, adicCompletionQuotientEquiv_mk]
-    exact evalOneₐ_mapAdicCompletion I J le_rfl x
+      q (Stacks.Rig.adicCompletionQuotientEquiv I I.fg_of_isNoetherianRing (Ideal.Quotient.mk Ihat x))
+    rw [Stacks.Rig.adicCompletionQuotientEquiv_mk, Stacks.Rig.adicCompletionQuotientEquiv_mk]
+    exact Stacks.Rig.evalOneₐ_mapAdicCompletion I J le_rfl x
   have hqhat :
       (Ideal.quotientMap Jhat fhat (Ideal.map_le_iff_le_comap.mp hmap)).FaithfullyFlat := by
     have hqhat_eq : Ideal.quotientMap Jhat fhat (Ideal.map_le_iff_le_comap.mp hmap) =
@@ -420,41 +420,41 @@ private theorem faithfullyFlat_mapAdicCompletion
       RingHom.FaithfullyFlat.of_bijective eR.bijective
     have heS : (eS.symm.toRingHom).FaithfullyFlat :=
       RingHom.FaithfullyFlat.of_bijective eS.symm.bijective
-    exact RingHom.FaithfullyFlat.comp (RingHom.FaithfullyFlat.comp heR hq) heS
+    exact Stacks.RingHom.FaithfullyFlat.comp (Stacks.RingHom.FaithfullyFlat.comp heR hq) heS
   have hIjac : Ihat ≤ Ring.jacobson (AdicCompletion I R) := by
     simpa only [Ideal.jacobson_bot] using
-      (AdicCompletion.isUnit_of_isUnit_evalOneₐ_and_isUnit_one_add_and_le_jacobson_bot
+      (Stacks.AdicCompletion.isUnit_of_isUnit_evalOneₐ_and_isUnit_one_add_and_le_jacobson_bot
         I).2.2.2.1
-  exact faithfullyFlat_of_flat_of_quotient fhat Ihat Jhat hmap hIjac hflat hqhat
+  exact Stacks.Rig.faithfullyFlat_of_flat_of_quotient fhat Ihat Jhat hmap hIjac hflat hqhat
 
 /-- The map of adic completions induced by a flat algebra map out of a Noetherian ring is flat,
 stated for an ideal of the target equal to the extension of the ideal of the source. -/
-public theorem flat_mapAdicCompletion_of_eq
+public theorem _root_.Stacks.Rig.flat_mapAdicCompletion_of_eq
     {R : Type u} {S : Type v} [CommRing R] [CommRing S] [IsNoetherianRing R]
     [Algebra R S] [IsScalarTower R S S]
     (I : Ideal R) (J : Ideal S) (hIJ : I.map (algebraMap R S) = J)
     (hflat : (algebraMap R S).Flat) :
     (Stacks.Nagata.PthRootDescent.mapAdicCompletion I J (le_of_eq hIJ)).Flat := by
   subst J
-  exact flat_mapAdicCompletion I hflat
+  exact Stacks.Rig.flat_mapAdicCompletion I hflat
 
-private theorem faithfullyFlat_mapAdicCompletion_of_eq
+private theorem _root_.Stacks.Rig.faithfullyFlat_mapAdicCompletion_of_eq
     {R : Type u} {S : Type v} [CommRing R] [CommRing S] [IsNoetherianRing R]
     [Algebra R S] [IsScalarTower R S S]
     (I : Ideal R) (J : Ideal S) (hIJ : I.map (algebraMap R S) = J)
     (hff : (algebraMap R S).FaithfullyFlat) :
     (Stacks.Nagata.PthRootDescent.mapAdicCompletion I J (le_of_eq hIJ)).FaithfullyFlat := by
   subst J
-  exact faithfullyFlat_mapAdicCompletion I hff
+  exact Stacks.Rig.faithfullyFlat_mapAdicCompletion I hff
 
 /-! ### Adicness, continuity and topological finite type of the completed maps -/
 
-private theorem isAdic_adicTopology {R : Type*} [CommRing R] (I : Ideal R) :
+private theorem _root_.Stacks.Rig.isAdic_adicTopology {R : Type*} [CommRing R] (I : Ideal R) :
     @IsAdic R _ I.adicTopology I := rfl
 
 /-- The map of adic completions induced by a ring homomorphism carrying `I` onto `J` is adic for
 the adic topologies of the extended ideals. -/
-private theorem isAdic_mapAdicCompletion
+private theorem _root_.Stacks.Rig.isAdic_mapAdicCompletion
     {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (I : Ideal R) (J : Ideal S)
     (hIJ : I.map f = J) :
     letI : Algebra R S := f.toAlgebra
@@ -462,7 +462,7 @@ private theorem isAdic_mapAdicCompletion
       (I.map (algebraMap R (AdicCompletion I R))).adicTopology
     letI : TopologicalSpace (AdicCompletion J S) :=
       (J.map (algebraMap S (AdicCompletion J S))).adicTopology
-    RingHom.IsAdic (Stacks.Nagata.PthRootDescent.mapAdicCompletion I J (le_of_eq hIJ)) := by
+    Stacks.RingHom.IsAdic (Stacks.Nagata.PthRootDescent.mapAdicCompletion I J (le_of_eq hIJ)) := by
   let : Algebra R S := f.toAlgebra
   let fhat := Stacks.Nagata.PthRootDescent.mapAdicCompletion I J (le_of_eq hIJ)
   let Ihat : Ideal (AdicCompletion I R) := I.map (algebraMap R (AdicCompletion I R))
@@ -477,18 +477,18 @@ private theorem isAdic_mapAdicCompletion
   have hmap : Ihat.map fhat = Jhat := by
     dsimp only [Ihat, Jhat]
     rw [Ideal.map_map, hcomp, ← Ideal.map_map, halg]
-  exact ⟨Ihat, isAdic_adicTopology Ihat, hmap.symm ▸ isAdic_adicTopology Jhat⟩
+  exact ⟨Ihat, Stacks.Rig.isAdic_adicTopology Ihat, hmap.symm ▸ Stacks.Rig.isAdic_adicTopology Jhat⟩
 
 /-- Extending an ideal along the two sides of a commuting square of ring homomorphisms gives the
 same ideal. -/
-private theorem map_map_eq_map_map
+private theorem _root_.Stacks.Rig.map_map_eq_map_map
     {R S R' S' : Type*} [CommRing R] [CommRing S] [CommRing R'] [CommRing S']
     (f : R →+* S) (a : R →+* R') (b : S →+* S') (g : R' →+* S') (h : g.comp a = b.comp f)
     (I : Ideal R) : (I.map a).map g = (I.map f).map b := by
   rw [Ideal.map_map, Ideal.map_map, h]
 
 /-- A ring has dense image in its adic completion along a finitely generated ideal. -/
-public theorem denseRange_algebraMap_adicCompletion
+public theorem _root_.Stacks.Rig.denseRange_algebraMap_adicCompletion
     {R : Type*} [CommRing R] (I : Ideal R) (hI : I.FG) :
     letI : TopologicalSpace (AdicCompletion I R) :=
       (I.map (algebraMap R (AdicCompletion I R))).adicTopology
@@ -518,13 +518,13 @@ public theorem denseRange_algebraMap_adicCompletion
 
 /-- Topological finite type is inherited by the map of principal localizations induced by a
 topologically finite type homomorphism. -/
-public theorem isTopologicallyOfFiniteType_awayMap
+public theorem _root_.Stacks.Rig.isTopologicallyOfFiniteType_awayMap
     {A B : Type*} [CommRing A] [CommRing B] [TopologicalSpace B] [IsTopologicalRing B]
-    (φ : A →+* B) (hφ : TopologicalRing.IsTopologicallyOfFiniteType φ)
+    (φ : A →+* B) (hφ : Stacks.TopologicalRing.IsTopologicallyOfFiniteType φ)
     (I : Ideal B) (hI : IsAdic I) (a : A) :
     letI : TopologicalSpace (Localization.Away (φ a)) :=
       (I.map (algebraMap B (Localization.Away (φ a)))).adicTopology
-    TopologicalRing.IsTopologicallyOfFiniteType
+    Stacks.TopologicalRing.IsTopologicallyOfFiniteType
       (IsLocalization.Away.map (Localization.Away a) (Localization.Away (φ a)) φ a) := by
   obtain ⟨n, F, hFC, hFdense⟩ := hφ
   let L := Localization.Away a
@@ -605,16 +605,16 @@ public theorem isTopologicallyOfFiniteType_awayMap
 
 /-- Topological finite type passes to a map of adic completions compatible with the structure
 maps. -/
-private theorem isTopologicallyOfFiniteType_completion
+private theorem _root_.Stacks.Rig.isTopologicallyOfFiniteType_completion
     {R S : Type*} [CommRing R] [CommRing S] [TopologicalSpace S]
     (I : Ideal R) (J : Ideal S) (hJ : J.FG) (hJadic : IsAdic J)
     (f : R →+* S) (fhat : AdicCompletion I R →+* AdicCompletion J S)
     (hcomm : fhat.comp (algebraMap R (AdicCompletion I R)) =
       (algebraMap S (AdicCompletion J S)).comp f)
-    (hf : TopologicalRing.IsTopologicallyOfFiniteType f) :
+    (hf : Stacks.TopologicalRing.IsTopologicallyOfFiniteType f) :
     letI : TopologicalSpace (AdicCompletion J S) :=
       (J.map (algebraMap S (AdicCompletion J S))).adicTopology
-    TopologicalRing.IsTopologicallyOfFiniteType fhat := by
+    Stacks.TopologicalRing.IsTopologicallyOfFiniteType fhat := by
   obtain ⟨n, F, hFC, hFdense⟩ := hf
   let Jhat : Ideal (AdicCompletion J S) := J.map (algebraMap S (AdicCompletion J S))
   let : TopologicalSpace (AdicCompletion J S) := Jhat.adicTopology
@@ -628,9 +628,9 @@ private theorem isTopologicallyOfFiniteType_completion
   refine ⟨n, Fhat, RingHom.ext fun a => ?_, ?_⟩
   · simp only [RingHom.comp_apply, Fhat, MvPolynomial.eval₂Hom_C, RingHom.algebraMap_toAlgebra]
   · have hpoly : DenseRange (g ∘ F) :=
-      (denseRange_algebraMap_adicCompletion J hJ).comp hFdense (by
+      (Stacks.Rig.denseRange_algebraMap_adicCompletion J hJ).comp hFdense (by
         rw [hJadic]
-        exact (RingHom.continuous_adic_iff g J Jhat).2
+        exact (Stacks.RingHom.continuous_adic_iff g J Jhat).2
           ⟨1, le_rfl, fun x hx => Ideal.mem_map_of_mem g (by simpa only [pow_one] using hx)⟩)
     have hcomp : Fhat.comp c = g.comp F := by
       refine MvPolynomial.ringHom_ext (fun a => ?_) (fun i => by simp [Fhat, c, g])
@@ -644,7 +644,7 @@ private theorem isTopologicallyOfFiniteType_completion
 
 /-- The map of principal localizations of `f` at `r` is, up to the equivalences induced by
 `ULift.ringEquiv`, the map of principal localizations of the `ULift`ed homomorphism. -/
-private theorem exists_ulift_awayMap_comp
+private theorem _root_.Stacks.Rig.exists_ulift_awayMap_comp
     {R : Type u} {S : Type v} [CommRing R] [CommRing S] (f : R →+* S) (r : R)
     (Rloc Sloc : Type*) [CommRing Rloc] [CommRing Sloc] [Algebra R Rloc] [Algebra S Sloc]
     [IsLocalization.Away r Rloc] [IsLocalization.Away (f r) Sloc] :
@@ -688,11 +688,11 @@ private theorem exists_ulift_awayMap_comp
       congrArg g (IsLocalization.ringEquivOfRingEquiv_eq hR x).symm
 
 /-- The map of principal localizations induced by a flat ring homomorphism is flat. -/
-public theorem flat_awayMap
+public theorem _root_.Stacks.Rig.flat_awayMap
     {R : Type u} {S : Type v} [CommRing R] [CommRing S] (f : R →+* S) (r : R) (hf : f.Flat) :
     (IsLocalization.Away.map (Localization.Away r) (Localization.Away (f r)) f r).Flat := by
   obtain ⟨eR, eS, hcomp⟩ :=
-    exists_ulift_awayMap_comp f r (Localization.Away r) (Localization.Away (f r))
+    Stacks.Rig.exists_ulift_awayMap_comp f r (Localization.Away r) (Localization.Away (f r))
   let fU : ULift.{max u v} R →+* ULift.{max u v} S := RingHom.ulift f
   let rU := ULift.up (α := R) r
   have hgU : (IsLocalization.Away.map (Localization.Away rU) (Localization.Away (fU rU))
@@ -705,13 +705,13 @@ public theorem flat_awayMap
 
 /-- The map of principal localizations induced by a faithfully flat ring homomorphism is
 faithfully flat. -/
-private theorem faithfullyFlat_awayMap
+private theorem _root_.Stacks.Rig.faithfullyFlat_awayMap
     {R : Type u} {S : Type v} [CommRing R] [CommRing S] (f : R →+* S) (r : R)
     (Rloc : Type u) (Sloc : Type v) [CommRing Rloc] [CommRing Sloc]
     [Algebra R Rloc] [Algebra S Sloc] [IsLocalization.Away r Rloc]
     [IsLocalization.Away (f r) Sloc] (hf : f.FaithfullyFlat) :
     (IsLocalization.Away.map Rloc Sloc f r).FaithfullyFlat := by
-  obtain ⟨eR, eS, hcomp⟩ := exists_ulift_awayMap_comp f r Rloc Sloc
+  obtain ⟨eR, eS, hcomp⟩ := Stacks.Rig.exists_ulift_awayMap_comp f r Rloc Sloc
   let fU : ULift.{max u v} R →+* ULift.{max u v} S := RingHom.ulift f
   let rU := ULift.up (α := R) r
   let g := IsLocalization.Away.map Rloc Sloc f r
@@ -720,14 +720,14 @@ private theorem faithfullyFlat_awayMap
       RingHom.FaithfullyFlat.of_bijective ULift.ringEquiv.bijective
     have hSe : (ULift.ringEquiv : ULift.{max u v} S ≃+* S).symm.toRingHom.FaithfullyFlat :=
       RingHom.FaithfullyFlat.of_bijective ULift.ringEquiv.symm.bijective
-    exact RingHom.FaithfullyFlat.comp (RingHom.FaithfullyFlat.comp hRe hf) hSe
+    exact Stacks.RingHom.FaithfullyFlat.comp (Stacks.RingHom.FaithfullyFlat.comp hRe hf) hSe
   have hgU : (IsLocalization.Away.map (Localization.Away rU) (Localization.Away (fU rU))
       fU rU).FaithfullyFlat :=
     RingHom.IsStableUnderBaseChange.isLocalization_map
       RingHom.FaithfullyFlat.isStableUnderBaseChange (Submonoid.powers rU) fU hfU
-  have hcompFF := hgU.comp (RingHom.FaithfullyFlat.of_bijective (f := eS.toRingHom) eS.bijective)
+  have hcompFF := (Stacks.RingHom.FaithfullyFlat.comp hgU (RingHom.FaithfullyFlat.of_bijective (f := eS.toRingHom) eS.bijective))
   rw [hcomp] at hcompFF
-  have hfinal := RingHom.FaithfullyFlat.comp
+  have hfinal := Stacks.RingHom.FaithfullyFlat.comp
     (RingHom.FaithfullyFlat.of_bijective (f := eR.symm.toRingHom) eR.symm.bijective) hcompFF
   rwa [show (g.comp eR.toRingHom).comp eR.symm.toRingHom = g from by ext x; simp] at hfinal
 
@@ -739,34 +739,34 @@ namespace RingHom
 topological finite type between Noetherian weakly admissible rings whose lower horizontal map is
 flat and whose upper horizontal map is faithfully flat: if `φ'` is rig-flat, so is `φ`. -/
 @[stacks 0GGT]
-public theorem isRigFlat_of_faithfullyFlat
+public theorem _root_.Stacks.Rig.RingHom.isRigFlat_of_faithfullyFlat
     {A A' B B' : Type*} [CommRing A] [CommRing A'] [CommRing B] [CommRing B']
     [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
     [TopologicalSpace A'] [IsTopologicalRing A'] [IsLinearTopology A' A']
     [TopologicalSpace B] [IsTopologicalRing B] [IsLinearTopology B B]
     [TopologicalSpace B'] [IsTopologicalRing B'] [IsLinearTopology B' B']
     [IsNoetherianRing A] [IsNoetherianRing A'] [IsNoetherianRing B] [IsNoetherianRing B']
-    (_hA : TopologicalRing.IsWeaklyAdmissible A) (_hA' : TopologicalRing.IsWeaklyAdmissible A')
-    (_hB : TopologicalRing.IsWeaklyAdmissible B) (_hB' : TopologicalRing.IsWeaklyAdmissible B')
+    (_hA : Stacks.TopologicalRing.IsWeaklyAdmissible A) (_hA' : Stacks.TopologicalRing.IsWeaklyAdmissible A')
+    (_hB : Stacks.TopologicalRing.IsWeaklyAdmissible B) (_hB' : Stacks.TopologicalRing.IsWeaklyAdmissible B')
     (φ : A →+* B) (α : A →+* A') (β : B →+* B') (φ' : A' →+* B')
     (hcomm : β.comp φ = φ'.comp α)
     (_hφ_cont : Continuous φ) (_hα_cont : Continuous α)
     (_hβ_cont : Continuous β) (_hφ'_cont : Continuous φ')
-    (hφ_adic : _root_.RingHom.IsAdic φ) (hα_adic : _root_.RingHom.IsAdic α)
-    (_hβ_adic : _root_.RingHom.IsAdic β) (hφ'_adic : _root_.RingHom.IsAdic φ')
-    (hφ_ft : TopologicalRing.IsTopologicallyOfFiniteType φ)
-    (_hα_ft : TopologicalRing.IsTopologicallyOfFiniteType α)
-    (_hβ_ft : TopologicalRing.IsTopologicallyOfFiniteType β)
-    (_hφ'_ft : TopologicalRing.IsTopologicallyOfFiniteType φ')
+    (hφ_adic : Stacks.RingHom.IsAdic φ) (hα_adic : Stacks.RingHom.IsAdic α)
+    (_hβ_adic : Stacks.RingHom.IsAdic β) (hφ'_adic : Stacks.RingHom.IsAdic φ')
+    (hφ_ft : Stacks.TopologicalRing.IsTopologicallyOfFiniteType φ)
+    (_hα_ft : Stacks.TopologicalRing.IsTopologicallyOfFiniteType α)
+    (_hβ_ft : Stacks.TopologicalRing.IsTopologicallyOfFiniteType β)
+    (_hφ'_ft : Stacks.TopologicalRing.IsTopologicallyOfFiniteType φ')
     (hα_flat : α.Flat) (hβ_ff : β.FaithfullyFlat)
-    (hφ'_rigFlat : Rig.RingHom.IsRigFlat φ') :
-    Rig.RingHom.IsRigFlat φ := by
+    (hφ'_rigFlat : Stacks.Rig.RingHom.IsRigFlat φ') :
+    Stacks.Rig.RingHom.IsRigFlat φ := by
   obtain ⟨-, -, hφ'_local⟩ := hφ'_rigFlat
   refine ⟨hφ_adic, hφ_ft, ?_⟩
   intro I hI hIφ f
-  have hIα : IsAdic (I.map α) := _root_.RingHom.isAdic_map_of_isAdic α hα_adic hI
+  have hIα : IsAdic (I.map α) := Stacks.RingHom.isAdic_map_of_isAdic α hα_adic hI
   obtain ⟨-, -, hφhat'_flat⟩ := hφ'_local (I.map α) hIα
-    (_root_.RingHom.isAdic_map_of_isAdic φ' hφ'_adic hIα) (α f)
+    (Stacks.RingHom.isAdic_map_of_isAdic φ' hφ'_adic hIα) (α f)
   let A₀ := Localization.Away f
   let A₁ := Localization.Away (α f)
   let B₀ := Localization.Away (φ f)
@@ -795,11 +795,11 @@ public theorem isRigFlat_of_faithfullyFlat
     rw [RingHom.comp_assoc _ _ β₀₁, hφ₀base, ← RingHom.comp_assoc _ _ β₀₁, hβ₀₁base,
       RingHom.comp_assoc _ _ (algebraMap B' B₁), hcomm, RingHom.comp_assoc _ _ φ₁, hα₀₁base,
       ← RingHom.comp_assoc _ _ φ₁, hφ₁base, RingHom.comp_assoc]
-  have hI₀₁ : I₀.map α₀₁ = I₁ := map_map_eq_map_map α _ _ _ hα₀₁base I
-  have hI₀φ : I₀.map φ₀ = J₀ := map_map_eq_map_map φ _ _ _ hφ₀base I
+  have hI₀₁ : I₀.map α₀₁ = I₁ := Stacks.Rig.map_map_eq_map_map α _ _ _ hα₀₁base I
+  have hI₀φ : I₀.map φ₀ = J₀ := Stacks.Rig.map_map_eq_map_map φ _ _ _ hφ₀base I
   have hJ₀₁ : J₀.map β₀₁ = J₁ := by
-    rw [map_map_eq_map_map β _ _ _ hβ₀₁base, Ideal.map_map φ β, hcomm, ← Ideal.map_map]
-  have hI₁φ : I₁.map φ₁ = J₁ := map_map_eq_map_map φ' _ _ _ hφ₁base (I.map α)
+    rw [Stacks.Rig.map_map_eq_map_map β _ _ _ hβ₀₁base, Ideal.map_map φ β, hcomm, ← Ideal.map_map]
+  have hI₁φ : I₁.map φ₁ = J₁ := Stacks.Rig.map_map_eq_map_map φ' _ _ _ hφ₁base (I.map α)
   let C₀ := AdicCompletion I₀ A₀
   let C₁ := AdicCompletion I₁ A₁
   let D₀ := AdicCompletion J₀ B₀
@@ -828,20 +828,20 @@ public theorem isRigFlat_of_faithfullyFlat
   let φhat : C₀ →+* D₀ := Stacks.Nagata.PthRootDescent.mapAdicCompletion I₀ J₀ (le_of_eq hI₀φ)
   let βhat : D₀ →+* D₁ := Stacks.Nagata.PthRootDescent.mapAdicCompletion J₀ J₁ (le_of_eq hJ₀₁)
   let φhat' : C₁ →+* D₁ := Stacks.Nagata.PthRootDescent.mapAdicCompletion I₁ J₁ (le_of_eq hI₁φ)
-  have hαhat_adic : _root_.RingHom.IsAdic αhat := isAdic_mapAdicCompletion α₀₁ I₀ I₁ hI₀₁
+  have hαhat_adic : Stacks.RingHom.IsAdic αhat := Stacks.Rig.isAdic_mapAdicCompletion α₀₁ I₀ I₁ hI₀₁
   have hαhat_flat : αhat.Flat :=
-    flat_mapAdicCompletion_of_eq I₀ I₁ hI₀₁ (flat_awayMap α f hα_flat)
+    Stacks.Rig.flat_mapAdicCompletion_of_eq I₀ I₁ hI₀₁ (Stacks.Rig.flat_awayMap α f hα_flat)
   have hβhat_ff : βhat.FaithfullyFlat :=
-    faithfullyFlat_mapAdicCompletion_of_eq J₀ J₁ hJ₀₁
-      (faithfullyFlat_awayMap β (φ f) B₀ B₁ hβ_ff)
-  have hφhat_adic : _root_.RingHom.IsAdic φhat := isAdic_mapAdicCompletion φ₀ I₀ J₀ hI₀φ
+    Stacks.Rig.faithfullyFlat_mapAdicCompletion_of_eq J₀ J₁ hJ₀₁
+      (Stacks.Rig.faithfullyFlat_awayMap β (φ f) B₀ B₁ hβ_ff)
+  have hφhat_adic : Stacks.RingHom.IsAdic φhat := Stacks.Rig.isAdic_mapAdicCompletion φ₀ I₀ J₀ hI₀φ
   let : TopologicalSpace A₀ := I₀.adicTopology
   let : TopologicalSpace B₀ := J₀.adicTopology
-  have hφhat_ft : TopologicalRing.IsTopologicallyOfFiniteType φhat :=
-    isTopologicallyOfFiniteType_completion I₀ J₀ J₀.fg_of_isNoetherianRing
-      (isAdic_adicTopology J₀) φ₀ φhat
+  have hφhat_ft : Stacks.TopologicalRing.IsTopologicallyOfFiniteType φhat :=
+    Stacks.Rig.isTopologicallyOfFiniteType_completion I₀ J₀ J₀.fg_of_isNoetherianRing
+      (Stacks.Rig.isAdic_adicTopology J₀) φ₀ φhat
       (RingHom.ext fun a => Stacks.Nagata.PthRootDescent.mapAdicCompletion_of (le_of_eq hI₀φ) a)
-      (isTopologicallyOfFiniteType_awayMap φ hφ_ft (I.map φ) hIφ f)
+      (Stacks.Rig.isTopologicallyOfFiniteType_awayMap φ hφ_ft (I.map φ) hIφ f)
   have hhat_comm : βhat.comp φhat = φhat'.comp αhat := by
     refine RingHom.ext fun x => AdicCompletion.ext_evalₐ fun n => ?_
     obtain ⟨a, ha⟩ := Ideal.Quotient.mk_surjective (AdicCompletion.evalₐ I₀ n x)
@@ -855,20 +855,20 @@ public theorem isRigFlat_of_faithfullyFlat
   refine ⟨hφhat_adic, hφhat_ft, ?_⟩
   intro x hx
   have hright := hφhat'_flat (αhat x)
-    (IsTopologicallyNilpotent.map (continuous_of_isAdic αhat hαhat_adic) hx)
-  refine flat_of_faithfullyFlat_square
+    (IsTopologicallyNilpotent.map (Stacks.Rig.RingHom.continuous_of_isAdic αhat hαhat_adic) hx)
+  refine Stacks.Rig.flat_of_faithfullyFlat_square
     ((algebraMap D₀ (Localization.Away (φhat x))).comp φhat) αhat
     (IsLocalization.Away.map (Localization.Away (φhat x))
       (Localization.Away (βhat (φhat x))) βhat (φhat x))
     ((algebraMap D₁ (Localization.Away (βhat (φhat x)))).comp φhat') ?_ hαhat_flat
-    (faithfullyFlat_awayMap βhat (φhat x) (Localization.Away (φhat x))
+    (Stacks.Rig.faithfullyFlat_awayMap βhat (φhat x) (Localization.Away (φhat x))
       (Localization.Away (βhat (φhat x))) hβhat_ff) ?_
   · refine RingHom.ext fun y => ?_
     simp only [RingHom.comp_apply, IsLocalization.Away.map, IsLocalization.map_eq]
     exact congrArg (algebraMap D₁ (Localization.Away (βhat (φhat x))))
       (DFunLike.congr_fun hhat_comm y)
   · rw [show βhat (φhat x) = φhat' (αhat x) from DFunLike.congr_fun hhat_comm x,
-      show φhat' = Rig.RingHom.completedAwayMap φ' (I.map α) (α f) from rfl]
+      show φhat' = Stacks.Rig.RingHom.completedAwayMap φ' (I.map α) (α f) from rfl]
     exact hright
 
 end RingHom

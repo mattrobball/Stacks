@@ -40,39 +40,39 @@ namespace Stacks.EtaleCohomology.SmoothBaseChange
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigEtaleSite.{u}) {X S S' X' : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X S S' X' : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
   (hS' : B.Contains S') (hX' : B.Contains X') {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X}
   {f' : X' ⟶ S'} (sq : IsPullback g' f' f g) (K : smallEtaleDerivedCategory X)
-  {x' : GeometricPoint X'}
+  {x' : AlgebraicGeometry.GeometricPoint X'}
 
 /-- The vanishing-cycles fibre map of `f` at the image of a geometric point of the strict
 henselization of `S'` is an isomorphism when `f'` is locally acyclic at `x'`. -/
 private theorem isIso_vanishingCyclesFibreMap_map_of_isPushout
-    (hpush : IsPushout (CommRingCat.ofHom (baseChangeEtaleLocalRingHom B hS hS' sq x'))
-      (CommRingCat.ofHom (etaleLocalRingHom B hX hS f (x'.map g')))
-      (CommRingCat.ofHom (etaleLocalRingHom B hX' hS' f' x'))
-      (CommRingCat.ofHom (etaleLocalRingHom B hX' hX g' x')))
-    (h : IsLocallyAcyclicAt B hX' hS' f' ((smallEtaleDerivedPullbackAb g').obj K) x')
-    (t' : GeometricPoint (strictHenselization B S' hS' (x'.map f'))) :
-    IsIso ((vanishingCyclesFibreMap B hX hS f (x'.map g')
-      (t'.map (baseChangeStrictHenselizationMap B hS hS' sq x'))).app K) := by
-  have key := NatTrans.congr_app (vanishingCyclesMap_pullback B hX hX' g' x' _ _ _
-    (vanishingCyclesFibreToStrictHenselization_comp_strictHenselizationSquareMap
+    (hpush : IsPushout (CommRingCat.ofHom (AlgebraicGeometry.baseChangeEtaleLocalRingHom B hS hS' sq x'))
+      (CommRingCat.ofHom (AlgebraicGeometry.etaleLocalRingHom B hX hS f (x'.map g')))
+      (CommRingCat.ofHom (AlgebraicGeometry.etaleLocalRingHom B hX' hS' f' x'))
+      (CommRingCat.ofHom (AlgebraicGeometry.etaleLocalRingHom B hX' hX g' x')))
+    (h : AlgebraicGeometry.IsLocallyAcyclicAt B hX' hS' f' ((smallEtaleDerivedPullbackAb g').obj K) x')
+    (t' : AlgebraicGeometry.GeometricPoint (AlgebraicGeometry.strictHenselization B S' hS' (x'.map f'))) :
+    IsIso ((AlgebraicGeometry.vanishingCyclesFibreMap B hX hS f (x'.map g')
+      (t'.map (AlgebraicGeometry.baseChangeStrictHenselizationMap B hS hS' sq x'))).app K) := by
+  have key := NatTrans.congr_app (AlgebraicGeometry.vanishingCyclesMap_pullback B hX hX' g' x' _ _ _
+    (AlgebraicGeometry.vanishingCyclesFibreToStrictHenselization_comp_strictHenselizationSquareMap
       B hX hS hS' hX' sq t' hpush)) K
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
     Functor.associator_inv_app, Category.id_comp] at key
-  have hD : IsIso ((vanishingCyclesMap B X' hX' x'
-      (vanishingCyclesFibreToStrictHenselization B hX' hS' f' x' t')).app
+  have hD : IsIso ((AlgebraicGeometry.vanishingCyclesMap B X' hX' x'
+      (AlgebraicGeometry.vanishingCyclesFibreToStrictHenselization B hX' hS' f' x' t')).app
         ((smallEtaleDerivedPullbackAb g').obj K)) := h t'
   have hE := Stacks.EtaleCohomology.isIso_smallEtaleDerivedGlobalSectionsRestriction
-    (vanishingCyclesFibreBaseChangeIso B hX hS hS' hX' sq t' hpush).hom
-  rw [vanishingCyclesFibreMap_eq]
+    (AlgebraicGeometry.vanishingCyclesFibreBaseChangeIso B hX hS hS' hX' sq t' hpush).hom
+  rw [AlgebraicGeometry.vanishingCyclesFibreMap_eq]
   have hE' : IsIso ((smallEtaleDerivedGlobalSectionsRestriction
-      (vanishingCyclesFibreBaseChangeIso B hX hS hS' hX' sq t' hpush).hom).app
+      (AlgebraicGeometry.vanishingCyclesFibreBaseChangeIso B hX hS hS' hX' sq t' hpush).hom).app
         ((smallEtaleDerivedPullbackAb
-          (vanishingCyclesFibreToStrictHenselization B hX hS f (x'.map g')
-            (t'.map (baseChangeStrictHenselizationMap B hS hS' sq x')) ≫
-              strictHenselizationToBase B X hX (x'.map g'))).obj K)) :=
+          (AlgebraicGeometry.vanishingCyclesFibreToStrictHenselization B hX hS f (x'.map g')
+            (t'.map (AlgebraicGeometry.baseChangeStrictHenselizationMap B hS hS' sq x')) ≫
+              AlgebraicGeometry.strictHenselizationToBase B X hX (x'.map g'))).obj K)) :=
     NatIso.isIso_app_of_isIso _ _
   refine @IsIso.of_isIso_fac_right _ _ _ _ _ _ _ _ ?_ ?_ key.symm
   · exact @IsIso.comp_isIso _ _ _ _ _ _ _ hE' (Functor.map_isIso _ _)
@@ -84,19 +84,19 @@ an isomorphism of strict henselizations of the bases.** The identity of
 of Tag 0GJN for `f'` at `(x', t')` and for `f` at `(x, t)`, `t` the image of `t'`, up to
 isomorphisms; every `t` is such an image when the strict henselizations of the bases agree. -/
 theorem isLocallyAcyclicAt_of_isPushout_of_isIso
-    (hpush : IsPushout (CommRingCat.ofHom (baseChangeEtaleLocalRingHom B hS hS' sq x'))
-      (CommRingCat.ofHom (etaleLocalRingHom B hX hS f (x'.map g')))
-      (CommRingCat.ofHom (etaleLocalRingHom B hX' hS' f' x'))
-      (CommRingCat.ofHom (etaleLocalRingHom B hX' hX g' x')))
-    [IsIso (baseChangeStrictHenselizationMap B hS hS' sq x')]
-    (h : IsLocallyAcyclicAt B hX' hS' f' ((smallEtaleDerivedPullbackAb g').obj K) x') :
-    IsLocallyAcyclicAt B hX hS f K (x'.map g') := by
+    (hpush : IsPushout (CommRingCat.ofHom (AlgebraicGeometry.baseChangeEtaleLocalRingHom B hS hS' sq x'))
+      (CommRingCat.ofHom (AlgebraicGeometry.etaleLocalRingHom B hX hS f (x'.map g')))
+      (CommRingCat.ofHom (AlgebraicGeometry.etaleLocalRingHom B hX' hS' f' x'))
+      (CommRingCat.ofHom (AlgebraicGeometry.etaleLocalRingHom B hX' hX g' x')))
+    [IsIso (AlgebraicGeometry.baseChangeStrictHenselizationMap B hS hS' sq x')]
+    (h : AlgebraicGeometry.IsLocallyAcyclicAt B hX' hS' f' ((smallEtaleDerivedPullbackAb g').obj K) x') :
+    AlgebraicGeometry.IsLocallyAcyclicAt B hX hS f K (x'.map g') := by
   intro t
-  let φ := baseChangeStrictHenselizationMap B hS hS' sq x'
-  let t' : GeometricPoint (strictHenselization B S' hS' (x'.map f')) := ⟨_, t.hom ≫ inv φ⟩
+  let φ := AlgebraicGeometry.baseChangeStrictHenselizationMap B hS hS' sq x'
+  let t' : AlgebraicGeometry.GeometricPoint (AlgebraicGeometry.strictHenselization B S' hS' (x'.map f')) := ⟨_, t.hom ≫ inv φ⟩
   have ht : t'.map φ = t := by
     cases t
-    simp only [GeometricPoint.map, t', Category.assoc, IsIso.inv_hom_id, Category.comp_id]
+    simp only [AlgebraicGeometry.GeometricPoint.map, t', Category.assoc, IsIso.inv_hom_id, Category.comp_id]
   rw [← ht]
   exact isIso_vanishingCyclesFibreMap_map_of_isPushout B hX hS hS' hX' sq K hpush h t'
 

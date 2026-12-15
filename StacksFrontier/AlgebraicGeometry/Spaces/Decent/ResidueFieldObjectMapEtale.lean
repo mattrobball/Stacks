@@ -40,9 +40,10 @@ formally étale (`Algebra.FormallyEtale.of_isSeparable`) and of finite presentat
 étale.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
@@ -71,6 +72,7 @@ theorem Algebra.Etale.residueField_of_formallyUnramified (R A : Type*) [CommRing
   exact ⟨inferInstance, inferInstance⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The residue field extension of an étale morphism is étale.** For an étale morphism of
 schemes `f : X ⟶ Y` and a point `x` of `X`, the morphism `Spec κ(x) ⟶ Spec κ(f(x))` induced by
@@ -79,22 +81,22 @@ alias etale_specMap_residueFieldMap := AlgebraicGeometry.etale_residueFieldMap
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The morphism of residue-field points induced by an étale morphism is étale.** For a
 morphism `f : T ⟶ Q` of the big fppf site over `S` whose underlying morphism of schemes is
 étale and a point `p` of `T`, the morphism `Spec κ(p) ⟶ Spec κ(f(p))` of residue-field points of
 the site has étale underlying morphism of schemes. -/
 theorem etale_residueFieldObjectMap (T Q : BigFppfOver B S hS) (f : T ⟶ Q)
-    (hf : Etale ((BigFppfOver.toScheme B S hS).map f)) (p : T.left.obj) :
-    Etale ((BigFppfOver.toScheme B S hS).map (residueFieldObjectMap B S hS T Q f p)) := by
-  have : Etale f.left.hom := hf
+    (hf : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map f)) (p : T.left.obj) :
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (residueFieldObjectMap B S hS T Q f p)) := by
+  have : AlgebraicGeometry.Etale f.left.hom := hf
   exact etale_specMap_residueFieldMap f.left.hom p
 
 /-- **The morphism of represented algebraic spaces induced on residue-field points by an étale
 morphism is étale.** -/
 theorem isEtale_schemeSpaceMap_residueFieldObjectMap (T Q : BigFppfOver B S hS) (f : T ⟶ Q)
-    (hf : Etale ((BigFppfOver.toScheme B S hS).map f)) (p : T.left.obj) :
+    (hf : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map f)) (p : T.left.obj) :
     IsEtale B S hS (schemeSpaceMap (residueFieldObjectMap B S hS T Q f p)).hom :=
   isEtale_schemeSpaceMap B S hS _ _ (etale_residueFieldObjectMap B S hS T Q f hf p)
 
@@ -103,3 +105,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

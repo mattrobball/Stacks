@@ -24,6 +24,7 @@ closed `Z`, the intersection `E ∩ Z` either contains a nonempty open of `Z` or
 
 @[expose] public section
 
+namespace Stacks
 variable {X : Type*} [TopologicalSpace X]
 
 /-- The intersection `E ∩ Z` *contains a nonempty open of `Z`* (in the subspace topology on `Z`)
@@ -252,3 +253,4 @@ lemma isConstructible_of_constant_near_genericPoints {T : Type*} [TopologicalSpa
   rw [e]
   exact IsConstructible.iUnion fun i ↦ ((hUr i).isConstructible (hU i)).inter
     ((hVr i).isConstructible (hV i)).compl
+end Stacks

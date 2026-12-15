@@ -207,7 +207,7 @@ private theorem isIso_unboundedSectionsUnit_app_of_injective
     rwa [show X.obj = (HomotopyCategory.quotient _ _).obj X.obj.as from rfl,
       HomotopyCategory.plus_quotient_obj_iff] at hX
   have hK : CochainComplex.IsKInjective X.obj.as := CochainComplex.isKInjective_of_injective _ n
-  exact (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  exact (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     ((sectionsWithSupportInFunctor.{w, w₂} C T).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh)
     (fun L ↦ by
@@ -293,9 +293,9 @@ private lemma unit_comp_compareIso :
     letI P : ObjectProperty (ModuleCat.{max u v} A) := fun M ↦ IsIPowerTorsion A M I
     letI : P.IsSerreClass := isSerreClass_isIPowerTorsion I hI
     letI : PreservesFiniteLimits P.ι :=
-      ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
+      CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
     letI : PreservesFiniteColimits P.ι :=
-      ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
+      CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
     derivedSectionsWithSupportInUnit.{u, v} A (PrimeSpectrum.zeroLocus (I : Set A)) ≫
         whiskerLeft DerivedCategory.Qh
           (derivedSectionsWithSupportInIsoDerivedPowerTorsion.{u, v} A I hI).hom =
@@ -334,9 +334,9 @@ private lemma compareIso_comp_derivedPowerTorsionCounit :
     letI P : ObjectProperty (ModuleCat.{max u v} A) := fun M ↦ IsIPowerTorsion A M I
     letI : P.IsSerreClass := isSerreClass_isIPowerTorsion I hI
     letI : PreservesFiniteLimits P.ι :=
-      ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
+      CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
     letI : PreservesFiniteColimits P.ι :=
-      ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
+      CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
     (derivedSectionsWithSupportInIsoDerivedPowerTorsion.{u, v} A I hI).hom ≫
         Dualizing.derivedPowerTorsionCounit.{u, v} A I hI =
       derivedSectionsWithSupportInAugmentation.{u, v} A

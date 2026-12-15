@@ -101,7 +101,7 @@ an instance found at the point of use.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedSectionsLeray
 open Stacks.Cohomology.HypercohomologyEdge.HomologyComparison (derivedHomologyComparison)
@@ -213,8 +213,8 @@ open of an affine scheme and a `K` with quasi-coherent cohomology the acyclicity
 [Stacks, Tag 01XB]. -/
 theorem isIso_sectionsOverOpenHomologyComparison_app_of_isGE (n : ℤ)
     (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing Y))) [K.IsGE n]
-    (hH : ∀ j : ℤ, (sectionsOverOpen Y V).rightAcyclic
-      ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing Y)) j).obj K)) :
+    (hH : ∀ j : ℤ, (CategoryTheory.Functor.rightAcyclic (sectionsOverOpen Y V)
+      ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing Y)) j).obj K))) :
     IsIso ((derivedHomologyComparison (sectionsOverOpen Y V) (derivedSectionsOverOpen Y V)
       (derivedSectionsOverOpenUnit Y V) (exists_quasiIso_isKInjective Y) q).app K) :=
   Stacks.BoundedBelowEdge.isIso_derivedHomologyComparison_app_of_isGE (sectionsOverOpen Y V)

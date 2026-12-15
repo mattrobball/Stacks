@@ -36,7 +36,8 @@ the canonical map `O ⟶ Oh` factors as `a ≫ b`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe v u w
 
@@ -78,11 +79,11 @@ private instance commRing_comp_forget_obj (O : Sheaf J CommRingCat.{w}) (U : C�
 
 private lemma localizationMap_isFlat_and_epi
     (O : Sheaf J CommRingCat.{w})
-    (h : Presheaf.globalSections (O.obj ⋙ forget CommRingCat.{w}))
+    (h : CategoryTheory.Presheaf.globalSections (O.obj ⋙ forget CommRingCat.{w}))
     (P : Cᵒᵖ ⥤ CommRingCat.{w}) (a : O.obj ⟶ P)
     (hP : ∀ U, letI : Algebra (O.obj.obj U) (P.obj U) := (a.app U).hom.toAlgebra
       IsLocalization.Away
-        (show O.obj.obj U from (Presheaf.globalSectionsEquivSections _ h).val U) (P.obj U))
+        (show O.obj.obj U from (CategoryTheory.Presheaf.globalSectionsEquivSections _ h).val U) (P.obj U))
     (Oh : Sheaf J CommRingCat.{w}) (b : P ⟶ Oh.obj)
     [Presheaf.IsLocallyInjective J b] [Presheaf.IsLocallySurjective J b]
     (f : O ⟶ Oh) (hf : f.hom = a ≫ b) :
@@ -242,11 +243,11 @@ private lemma localizationMap_isFlat_and_epi
 Here `P` is the objectwise localization presheaf and `Oh` is any associated sheaf of `P`. -/
 public lemma localizationMap_isFlat
     (O : Sheaf J CommRingCat.{w})
-    (h : Presheaf.globalSections (O.obj ⋙ forget CommRingCat.{w}))
+    (h : CategoryTheory.Presheaf.globalSections (O.obj ⋙ forget CommRingCat.{w}))
     (P : Cᵒᵖ ⥤ CommRingCat.{w}) (a : O.obj ⟶ P)
     (hP : ∀ U, letI : Algebra (O.obj.obj U) (P.obj U) := (a.app U).hom.toAlgebra
       IsLocalization.Away
-        (show O.obj.obj U from (Presheaf.globalSectionsEquivSections _ h).val U) (P.obj U))
+        (show O.obj.obj U from (CategoryTheory.Presheaf.globalSectionsEquivSections _ h).val U) (P.obj U))
     (Oh : Sheaf J CommRingCat.{w}) (b : P ⟶ Oh.obj)
     [Presheaf.IsLocallyInjective J b] [Presheaf.IsLocallySurjective J b]
     (f : O ⟶ Oh) (hf : f.hom = a ≫ b) :
@@ -257,14 +258,15 @@ public lemma localizationMap_isFlat
 epimorphism. The target may be any sheaf associated to the objectwise localization presheaf. -/
 public lemma localizationMap_epi
     (O : Sheaf J CommRingCat.{w})
-    (h : Presheaf.globalSections (O.obj ⋙ forget CommRingCat.{w}))
+    (h : CategoryTheory.Presheaf.globalSections (O.obj ⋙ forget CommRingCat.{w}))
     (P : Cᵒᵖ ⥤ CommRingCat.{w}) (a : O.obj ⟶ P)
     (hP : ∀ U, letI : Algebra (O.obj.obj U) (P.obj U) := (a.app U).hom.toAlgebra
       IsLocalization.Away
-        (show O.obj.obj U from (Presheaf.globalSectionsEquivSections _ h).val U) (P.obj U))
+        (show O.obj.obj U from (CategoryTheory.Presheaf.globalSectionsEquivSections _ h).val U) (P.obj U))
     (Oh : Sheaf J CommRingCat.{w}) (b : P ⟶ Oh.obj)
     [Presheaf.IsLocallyInjective J b] [Presheaf.IsLocallySurjective J b]
     (f : O ⟶ Oh) (hf : f.hom = a ≫ b) : Epi f :=
   (localizationMap_isFlat_and_epi O h P a hP Oh b f hf).2
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

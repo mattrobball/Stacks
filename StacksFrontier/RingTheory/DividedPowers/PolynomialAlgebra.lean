@@ -47,9 +47,11 @@ law, and is set to zero.
 
 @[expose] public section
 
+namespace Stacks
 open Finset
 
 namespace DividedPowers
+open scoped _root_.DividedPowers
 
 /-- The inverse in `A` of `n!` when `n < p`. The value outside that range is irrelevant to the
 divided-power addition formula and is set to zero. -/
@@ -288,3 +290,4 @@ public lemma factorial_mul_of_smul_add {A : Type*} [CommRing A] (I : Ideal A) (p
     ← mul_assoc, factorialInverse_mul_factorial p hp hA (by omega), one_mul]
 
 end DividedPowers
+end Stacks

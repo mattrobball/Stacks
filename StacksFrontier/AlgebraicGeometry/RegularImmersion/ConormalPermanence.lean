@@ -183,7 +183,7 @@ theorem exists_koszulRegular_sections_of_basis {X : LocallyRingedSpace.{u}}
   have hgen' : ∀ (y : X) (hy : y ∈ V), stalkIdeal J y =
       Jid (fun k ↦ X.presheaf.germ V y hy (g k)) :=
     fun y hy ↦ stalkIdeal_eq_jid_of_isGeneratedByOn J g hgen y hy
-  have hqr : ∀ (y : X) (hy : y ∈ V), IsQuasiRegular (X.presheaf.stalk y)
+  have hqr : ∀ (y : X) (hy : y ∈ V), RingTheory.Sequence.IsQuasiRegular (X.presheaf.stalk y)
       (List.ofFn fun k ↦ X.presheaf.germ V y hy (g k)) := fun y hy ↦
     Koszul.isQuasiRegular_of_isH1RegularOn
       ((Koszul.isH1RegularOn_self_iff _).2 (hK y hy).isH1Regular)

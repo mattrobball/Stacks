@@ -171,7 +171,7 @@ theorem iteratedChernCapOnChow_capOnChow_eq_zero_of_effectiveCartierDivisors (M 
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M]
     (D D' : X.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor D]
     [Stacks.Divisors.IsEffectiveCartierDivisor D']
-    (eM : Scheme.Modules.tensorObj M (Stacks.Divisors.divisorSheaf D') ≅
+    (eM : AlgebraicGeometry.Scheme.Modules.tensorObj M (Stacks.Divisors.divisorSheaf D') ≅
       Stacks.Divisors.divisorSheaf D)
     {n : ℕ} (N : Fin n → X.Modules)
     [∀ i, AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property (N i)]
@@ -224,7 +224,7 @@ theorem iteratedChernCapOnChow_ofFn_succ_eq_zero_of_effectiveCartierDivisors {n 
     [∀ i, AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property (N i)]
     (D D' : X.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor D]
     [Stacks.Divisors.IsEffectiveCartierDivisor D']
-    (eM : Scheme.Modules.tensorObj (N (Fin.last n)) (Stacks.Divisors.divisorSheaf D') ≅
+    (eM : AlgebraicGeometry.Scheme.Modules.tensorObj (N (Fin.last n)) (Stacks.Divisors.divisorSheaf D') ≅
       Stacks.Divisors.divisorSheaf D)
     (IH : ∀ (T' : Scheme.{u}) (g : T' ⟶ D.subscheme) (_ : LocallyOfFiniteType g) (u' : T' ⟶ X)
       (_ : LocallyOfFiniteType u') (_ : g ≫ D.subschemeι = u') (q' : T' ⟶ C.S)
@@ -280,7 +280,7 @@ The ample invertible module is used only through Stacks 0AYM, and Noetherianness
 Stacks 0AYM and the dimension drop; both follow from the source's hypothesis that `X` be of
 finite type over the base, the base being locally Noetherian. -/
 theorem iteratedChernCapOnChow_ofFn_eq_zero_of_topologicalKrullDim_le (d : ℕ) {X : Scheme.{u}}
-    (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [IsNoetherian X] (A : X.Modules)
+    (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [AlgebraicGeometry.IsNoetherian X] (A : X.Modules)
     [Stacks.Ample.IsInvertibleModule X A] (hA : Stacks.Ample.IsAmple X A)
     (hdim : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) (N : Fin (d + 1) → X.Modules)
     [∀ i, AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property (N i)]
@@ -290,7 +290,7 @@ theorem iteratedChernCapOnChow_ofFn_eq_zero_of_topologicalKrullDim_le (d : ℕ) 
       (k + ((List.ofFn fun i => invCap C q ((Scheme.Modules.pullback u).obj (N i))).length : ℤ))) :
     iteratedChernCapOnChow C q
       (List.ofFn fun i => invCap C q ((Scheme.Modules.pullback u).obj (N i))) k α = 0 := by
-  have key : ∀ (d : ℕ) (X : Scheme.{u}) (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [IsNoetherian X]
+  have key : ∀ (d : ℕ) (X : Scheme.{u}) (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [AlgebraicGeometry.IsNoetherian X]
       (A : X.Modules) [Stacks.Ample.IsInvertibleModule X A] (_ : Stacks.Ample.IsAmple X A)
       (_ : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) (N : Fin (d + 1) → X.Modules)
       [∀ i, AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
@@ -317,11 +317,11 @@ theorem iteratedChernCapOnChow_ofFn_eq_zero_of_topologicalKrullDim_le (d : ℕ) 
         (inferInstance : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
           X.ringCatSheaf.property (N (Fin.last (d + 1))))
       obtain ⟨D, D', hD, hD', -, -, ⟨e⟩⟩ :=
-        InvertibleSheafGeneral.exists_effectiveCartierDivisors_tensor_invertibleSheaf A hA
+        AlgebraicGeometry.InvertibleSheafGeneral.exists_effectiveCartierDivisors_tensor_invertibleSheaf A hA
           (N (Fin.last (d + 1))) (E := (∅ : Set X)) Set.finite_empty
       have := hD
       have := hD'
-      have eM : Scheme.Modules.tensorObj (N (Fin.last (d + 1)))
+      have eM : AlgebraicGeometry.Scheme.Modules.tensorObj (N (Fin.last (d + 1)))
           (Stacks.Divisors.divisorSheaf D') ≅ Stacks.Divisors.divisorSheaf D :=
         (Stacks.SheafOfModules.tensorObjIso X.sheaf.obj X.ringCatSheaf.property
           (N (Fin.last (d + 1))) (Stacks.Divisors.invertibleSheaf' D')).symm ≪≫ e
@@ -340,7 +340,7 @@ theorem iteratedChernCapOnChow_ofFn_eq_zero_of_topologicalKrullDim_le (d : ℕ) 
         have := hE
         have := hg
         have := hq'
-        have : IsNoetherian (E.subscheme : Scheme.{u}) :=
+        have : AlgebraicGeometry.IsNoetherian (E.subscheme : Scheme.{u}) :=
           AlgebraicGeometry.isNoetherian_source_of_isProper E.subschemeι
         have : Stacks.Ample.IsInvertibleModule E.subscheme
             ((Scheme.Modules.pullback E.subschemeι).obj A) :=

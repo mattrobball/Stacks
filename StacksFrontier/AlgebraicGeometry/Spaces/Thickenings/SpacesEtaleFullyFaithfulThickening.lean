@@ -43,16 +43,18 @@ with no hypothesis on the order of the thickening.
   inclusion of an `n`th-order thickening is faithful and full.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
@@ -94,3 +96,4 @@ noncomputable def fullyFaithfulSpacesBaseChangeOfIsNthOrderThickening {n : ℕ} 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -61,7 +61,7 @@ the generic point `ξ` of its top `δ(ξ) ≥ δ(x) + d ≥ -n`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open TopologicalSpace.IrreducibleCloseds (closureSingleton coe_closureSingleton)
+open _root_.Stacks.TopologicalSpace.IrreducibleCloseds (closureSingleton coe_closureSingleton)
 open Stacks.AlgebraicGeometry.CodimensionOneDivisor
 open scoped ZeroObject
 
@@ -113,7 +113,7 @@ theorem exists_isNormalizedDualizingComplex_stalk_homology {X : Scheme.{u}}
   let E := DerivedCategory.Q.objPreimage K
   have hE : Nonempty (DerivedCategory.Q.obj E ≅ K) := ⟨DerivedCategory.Q.objObjPreimageIso K⟩
   exact ⟨(derivedStalkOfComplex x E)⟦-associatedShiftFunction K x⟧, (hnorm x E hE _).mpr rfl,
-    fun i => ⟨(((modulesStalkFunctor x).mapDerivedCategoryHomologyIso i).app K).symm ≪≫
+    fun i => ⟨(((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (modulesStalkFunctor x) i)).app K).symm ≪≫
       (DerivedCategory.homologyFunctor _ i).mapIso
         ((modulesStalkFunctor x).mapDerivedCategory.mapIso hE.some.symm ≪≫
           (modulesStalkFunctor x).mapDerivedCategoryFactors.app E) ≪≫

@@ -25,9 +25,11 @@ limit is canonically isomorphic to the quotient of the original direct limit by 
 The statement is given for an arbitrary ideal, not only for a prime one.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Ring.DirectLimit
+open scoped _root_.Ring _root_.Ring.DirectLimit
 
 universe u v
 
@@ -115,3 +117,4 @@ noncomputable def quotientDirectLimitEquiv
 end Ring.DirectLimit
 
 end
+end Stacks

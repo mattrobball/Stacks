@@ -45,9 +45,10 @@ triangle.
 * [Stacks Project, Tag 0DDE](https://stacks.math.columbia.edu/tag/0DDE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard
@@ -55,6 +56,7 @@ attribute [local instance] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0EW5.** Let `X` be a scheme and `Z ⊆ X` the closed subscheme cut out by
 a quasi-coherent ideal `I` of finite type (finitely generated on every affine open), with blowup
@@ -74,7 +76,7 @@ adjunction units and its second map is the difference of the two comparison maps
 `Ri_*(K|_Z) ⟶ Rc_*(K|_E)` (along `c = i ∘ π`) and `Rb_*(K|_{X'}) ⟶ Rc_*(K|_E)` (along
 `c = b ∘ j`). -/
 @[stacks 0EW5]
-public theorem exists_distTriang_blowUp {X : Scheme.{u}} (I : X.IdealSheafData)
+public theorem exists_distTriang_blowUp {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
     (hI : ∀ U : X.affineOpens, (I.ideal U).FG)
     (K : DerivedCategory (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})) (n : ℤ)
     (hK : K.IsGE n)
@@ -91,7 +93,7 @@ public theorem exists_distTriang_blowUp {X : Scheme.{u}} (I : X.IdealSheafData)
         distTriang (DerivedCategory (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})) :=
   exists_distTriang_of_isPullback_of_cohomologyCommutesWithBaseChange.{u, 0}
     I.subschemeι (blowUpToBase I) (exceptionalIdeal I).subschemeι (exceptionalDivisorToCenter I)
-    _ (isPullback_exceptionalDivisor I).w rfl (Scheme.Opens.ι I.support.compl)
+    _ (isPullback_exceptionalDivisor I).w rfl (AlgebraicGeometry.Scheme.Opens.ι I.support.compl)
     (range_subschemeι_compl_eq I) (isPullback_exceptionalDivisor I)
     _ _ (isPullback_blowUpToBase_restrict_compl_support I)
     (cohomologyCommutesWithBaseChange_blowUpToBase_of_fg I hI) K n hK hT
@@ -99,3 +101,4 @@ public theorem exists_distTriang_blowUp {X : Scheme.{u}} (I : X.IdealSheafData)
 end AlgebraicGeometry
 
 end
+end Stacks

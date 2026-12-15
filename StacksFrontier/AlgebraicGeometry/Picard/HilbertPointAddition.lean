@@ -301,7 +301,7 @@ def familyAddPoint (X T : Over S) [SmoothOfRelativeDimension 1 X.hom] {d : ℕ}
     have : SmoothOfRelativeDimension 1 ((Over.pullback T.hom).obj X).hom :=
       (smoothOfRelativeDimension_isStableUnderBaseChange 1).of_isPullback
         (IsPullback.of_hasPullback X.hom T.hom) inferInstance
-    isFiniteLocallyFreeOfRank_mul ((Over.pullback T.hom).obj X).hom D.ideal
+    AlgebraicGeometry.isFiniteLocallyFreeOfRank_mul ((Over.pullback T.hom).obj X).hom D.ideal
       (pointIdeal X T x) d 1
 
 @[simp]
@@ -328,7 +328,7 @@ theorem exists_familyAddPoint_eq {X T : Over S} [SmoothOfRelativeDimension 1 X.h
   have := isFiniteLocallyFreeOfRank_pointIdeal X T x
   have := D.isFiniteLocallyFreeOfRank
   have := smoothOfRelativeDimension_one_pullback_hom X T
-  obtain ⟨E, hE, hrank⟩ := exists_isFiniteLocallyFreeOfRank_sub_mul_eq_of_le
+  obtain ⟨E, hE, hrank⟩ := AlgebraicGeometry.exists_isFiniteLocallyFreeOfRank_sub_mul_eq_of_le
     ((Over.pullback T.hom).obj X).hom (pointIdeal X T x) D.ideal 1 (d + 1) h
   rw [Nat.add_sub_cancel] at hrank
   exact ⟨⟨E, hrank⟩, hE.trans (mul_comm _ _)⟩
@@ -378,7 +378,7 @@ theorem eq_of_comp_eq (hf : IsPointAddition hH hH' f) {T : Over S} (g g' : T ⟶
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ 1
   have := smoothOfRelativeDimension_one_pullback_hom X T
   have hK : Stacks.Divisors.IsEffectiveCartierDivisor (pointIdeal X T (g ≫ prod.snd)) :=
-    (isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree
+    (AlgebraicGeometry.isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree
       ((Over.pullback T.hom).obj X).hom (pointIdeal X T (g ≫ prod.snd))).1
   refine prod.hom_ext ?_ hx
   refine hH.family.injective (HilbertFamily.ext ?_)

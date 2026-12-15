@@ -35,13 +35,15 @@ generates, the covering families are recorded as indexed families besides the to
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigSyntomicSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigSyntomicSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The big syntomic category over `S` is the slice of the chosen big syntomic category at `S`. -/
 @[stacks 03X3 "part (1), category"]
@@ -53,7 +55,7 @@ namespace BigSyntomicOver
 public abbrev forget : BigSyntomicOver B S hS ⥤ B.category := Over.forget (B.obj S hS)
 
 /-- The functor taking a scheme over `S` to its underlying scheme. -/
-public abbrev toScheme : BigSyntomicOver B S hS ⥤ Scheme.{u} :=
+public abbrev toScheme : BigSyntomicOver B S hS ⥤ AlgebraicGeometry.Scheme.{u} :=
   forget B S hS ⋙ B.inclusion
 
 /-- A family in the slice is covering precisely when its underlying family is covering in the
@@ -70,7 +72,7 @@ end BigSyntomicOver
 
 /-- The property that a scheme over `S` has affine source. -/
 public abbrev BigSyntomicOver.IsAffineOver : ObjectProperty (BigSyntomicOver B S hS) :=
-  fun X ↦ IsAffine ((BigSyntomicOver.toScheme B S hS).obj X)
+  fun X ↦ AlgebraicGeometry.IsAffine ((BigSyntomicOver.toScheme B S hS).obj X)
 
 /-- The big affine syntomic category over `S` is the full subcategory of the big syntomic category
 over `S` on affine source schemes. -/
@@ -84,12 +86,12 @@ public abbrev inclusion : BigAffineSyntomic B S hS ⥤ BigSyntomicOver B S hS :=
   (BigSyntomicOver.IsAffineOver B S hS).ι
 
 /-- The functor taking an affine scheme over `S` to its underlying scheme. -/
-public abbrev toScheme : BigAffineSyntomic B S hS ⥤ Scheme.{u} :=
+public abbrev toScheme : BigAffineSyntomic B S hS ⥤ AlgebraicGeometry.Scheme.{u} :=
   inclusion B S hS ⋙ BigSyntomicOver.toScheme B S hS
 
 /-- The underlying scheme of an object of the big affine syntomic category is affine. -/
 public instance isAffine_toScheme_obj (X : BigAffineSyntomic B S hS) :
-    IsAffine ((toScheme B S hS).obj X) := X.property
+    AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X) := X.property
 
 /-- A family in the affine category is standard syntomic when its underlying scheme family is a
 standard syntomic covering. -/
@@ -117,3 +119,4 @@ public abbrev topology : GrothendieckTopology (BigAffineSyntomic B S hS) :=
 end BigAffineSyntomic
 
 end AlgebraicGeometry
+end Stacks

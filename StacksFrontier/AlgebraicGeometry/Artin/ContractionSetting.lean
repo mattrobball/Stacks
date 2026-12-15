@@ -71,13 +71,15 @@ source's standing hypothesis on `W`; it is also what makes the reduction of `W` 
 * [Stacks Project, Tag 0GH8](https://stacks.math.columbia.edu/tag/0GH8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Artin
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -92,7 +94,7 @@ The open subspace `U' ⊆ X'` with `|U'| = |X'| ∖ T'` is constructed from `T'`
 `AlgebraicGeometry.Artin.ContractionSetting.Wred`. -/
 @[stacks 0GH8 "the standing data S, X', T', W and g, with W_red the reduction of W constructed \
 by Stacks 0AIN"]
-structure ContractionSetting (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) where
+structure ContractionSetting (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) where
   /-- The base scheme `S` is locally Noetherian. -/
   isLocallyNoetherian_base : _root_.AlgebraicGeometry.IsLocallyNoetherian S
   /-- The algebraic space `X'`, as a presheaf on the big fppf site of `S`. -/
@@ -126,7 +128,7 @@ structure ContractionSetting (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Cont
 
 namespace ContractionSetting
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (c : ContractionSetting B S hS)
 
 /-- The reduction `W_red` of `W`, constructed by Stacks 0AIN, as an fppf sheaf of
@@ -180,3 +182,4 @@ end ContractionSetting
 end AlgebraicGeometry.Artin
 
 end
+end Stacks

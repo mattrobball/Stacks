@@ -33,9 +33,11 @@ pair. For an affine scheme, nonemptiness refers to the underlying scheme.
 
 @[expose] public section
 
+namespace Stacks
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory Opposite
 
@@ -65,35 +67,36 @@ private theorem ofHom_fst_ne_ofHom_snd (k : Type u) [Field k] :
 member. -/
 theorem exists_nonempty_scheme_of_isEffectiveEpiFamily
     {k : Type u} [Field k] {I : Type w}
-    (V : I → Scheme.{u})
-    (f : ∀ i, V i ⟶ Spec (CommRingCat.of k))
+    (V : I → AlgebraicGeometry.Scheme.{u})
+    (f : ∀ i, V i ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
     (h : StacksEffectiveEpi.IsEffectiveEpiFamily V f) :
     ∃ i, Nonempty (V i) := by
   refine exists_nonempty_of_isEffectiveEpiFamily V f h (fun i ↦ V i)
-    (Y := Spec (CommRingCat.of (k × k)))
+    (Y := AlgebraicGeometry.Spec (CommRingCat.of (k × k)))
     (fun i hi a b ↦ by
       let _ : IsEmpty (V i) := hi
-      exact (isInitialOfIsEmpty (X := V i)).hom_ext a b)
-    (Spec.map (CommRingCat.ofHom (RingHom.fst k k)))
-    (Spec.map (CommRingCat.ofHom (RingHom.snd k k)))
-    fun e ↦ ofHom_fst_ne_ofHom_snd k (Spec.map_injective e)
+      exact (AlgebraicGeometry.isInitialOfIsEmpty (X := V i)).hom_ext a b)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingHom.fst k k)))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingHom.snd k k)))
+    fun e ↦ ofHom_fst_ne_ofHom_snd k (AlgebraicGeometry.Spec.map_injective e)
 
 /-- An effective epimorphic family of affine schemes over the spectrum of a field has a
 nonempty member. -/
 theorem exists_nonempty_affineScheme_of_isEffectiveEpiFamily
     {k : Type u} [Field k] {I : Type w}
-    (V : I → AffineScheme.{u})
-    (f : ∀ i, V i ⟶ AffineScheme.Spec.obj (op (CommRingCat.of k)))
+    (V : I → AlgebraicGeometry.AffineScheme.{u})
+    (f : ∀ i, V i ⟶ AlgebraicGeometry.AffineScheme.Spec.obj (op (CommRingCat.of k)))
     (h : StacksEffectiveEpi.IsEffectiveEpiFamily V f) :
     ∃ i, Nonempty (V i).obj := by
   refine exists_nonempty_of_isEffectiveEpiFamily V f h (fun i ↦ (V i).obj)
-    (Y := AffineScheme.Spec.obj (op (CommRingCat.of (k × k))))
+    (Y := AlgebraicGeometry.AffineScheme.Spec.obj (op (CommRingCat.of (k × k))))
     (fun i hi a b ↦ by
       let _ : IsEmpty (V i).obj := hi
-      exact AffineScheme.forgetToScheme.map_injective
-        ((isInitialOfIsEmpty (X := (V i).obj)).hom_ext _ _))
-    (AffineScheme.Spec.map (CommRingCat.ofHom (RingHom.fst k k)).op)
-    (AffineScheme.Spec.map (CommRingCat.ofHom (RingHom.snd k k)).op)
-    fun e ↦ ofHom_fst_ne_ofHom_snd k (Quiver.Hom.op_inj (AffineScheme.Spec.map_injective e))
+      exact AlgebraicGeometry.AffineScheme.forgetToScheme.map_injective
+        ((AlgebraicGeometry.isInitialOfIsEmpty (X := (V i).obj)).hom_ext _ _))
+    (AlgebraicGeometry.AffineScheme.Spec.map (CommRingCat.ofHom (RingHom.fst k k)).op)
+    (AlgebraicGeometry.AffineScheme.Spec.map (CommRingCat.ofHom (RingHom.snd k k)).op)
+    fun e ↦ ofHom_fst_ne_ofHom_snd k (Quiver.Hom.op_inj (AlgebraicGeometry.AffineScheme.Spec.map_injective e))
 
 end AlgebraicGeometry
+end Stacks

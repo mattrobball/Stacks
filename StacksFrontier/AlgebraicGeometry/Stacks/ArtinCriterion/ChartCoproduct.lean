@@ -70,9 +70,10 @@ disjoint étale cover.
 * [Stacks Project, Tag 07Y3](https://stacks.math.columbia.edu/tag/07Y3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
 
@@ -93,19 +94,19 @@ enough, so omitting it gives the stronger criterion. It is also the half a modul
 satisfy here: an object of the stack of curves carries an algebraic space, a presheaf on the
 site, and the presheaves isomorphic to a given one are not bounded by any object of the site. -/
 public abbrev IsSizeBounded
-    (𝒳 : CatFiberedInGroupoids.{u, vX, u + 1, uX}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX}
       (AlgebraicGeometry.BigFppfOver B S hS)) : Prop :=
   ∃ T : AlgebraicGeometry.BigFppfOver B S hS,
     ∀ (U : AlgebraicGeometry.BigFppfOver B S hS) (k : Type u) [Field k],
       U.left.obj = Spec (.of k) →
       Deformation.Artin.IsFiniteTypeOver B S hS U →
       Cardinal.lift.{u, uX}
-          (Cardinal.mk (Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber U)))) ≤
-        Cardinal.lift.{uX, u} T.left.obj.size
+          (Cardinal.mk (_root_.Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber U)))) ≤
+        Cardinal.lift.{uX, u} (AlgebraicGeometry.Scheme.size T.left.obj)
 
 section BoundedFields
 
-open Cardinal
+open _root_.Cardinal
 
 private theorem exists_quotient_freeCommRing_equiv (κ : Cardinal.{u})
     (k : Type u) [Field k] (hk : #k ≤ κ) :
@@ -158,36 +159,36 @@ private theorem sigma_cardinal_le {I : Type u} (F : I → Type u)
     _ = #I * κ := Cardinal.sum_const' I κ
     _ ≤ κ := Cardinal.mul_le_of_le hκ hI le_rfl
 
-open AlgebraicGeometry CategoryTheory
+open AlgebraicGeometry _root_.AlgebraicGeometry _root_.CategoryTheory
 
 private abbrev fieldBaseData (S : Scheme.{u}) :=
   Σ U : S.affineOpens,
-    Σ I : {I : Ideal (FreeCommRing S.size.out) // I.IsMaximal},
-      Γ(S, U.val) →+* (FreeCommRing S.size.out ⧸ I.val)
+    Σ I : {I : Ideal (FreeCommRing (AlgebraicGeometry.Scheme.size S).out) // I.IsMaximal},
+      Γ(S, U.val) →+* (FreeCommRing (AlgebraicGeometry.Scheme.size S).out ⧸ I.val)
 
 private theorem fieldBaseData_cardinal_le (S : Scheme.{u}) :
-    #(fieldBaseData S) ≤ 2 ^ S.size := by
-  have hκ : ℵ₀ ≤ 2 ^ S.size := S.aleph0_le_size.trans (Cardinal.cantor S.size).le
-  exact sigma_cardinal_le _ hκ (S.mk_affineOpens_le_size.trans (Cardinal.cantor S.size).le)
+    #(fieldBaseData S) ≤ 2 ^ (AlgebraicGeometry.Scheme.size S) := by
+  have hκ : ℵ₀ ≤ 2 ^ (AlgebraicGeometry.Scheme.size S) := (AlgebraicGeometry.Scheme.aleph0_le_size S).trans (Cardinal.cantor (AlgebraicGeometry.Scheme.size S)).le
+  exact sigma_cardinal_le _ hκ ((AlgebraicGeometry.Scheme.mk_affineOpens_le_size S).trans (Cardinal.cantor (AlgebraicGeometry.Scheme.size S)).le)
     fun U => sigma_cardinal_le _ hκ
-      (maximalIdeals_freeCommRing_cardinal_le S.size S.aleph0_le_size) fun I =>
-        ringHom_cardinal_le_two_power S.size S.aleph0_le_size _ _ (S.mk_sections_le_size U)
-          (quotient_freeCommRing_cardinal_le S.size S.aleph0_le_size I.val)
+      (maximalIdeals_freeCommRing_cardinal_le (AlgebraicGeometry.Scheme.size S) (AlgebraicGeometry.Scheme.aleph0_le_size S)) fun I =>
+        ringHom_cardinal_le_two_power (AlgebraicGeometry.Scheme.size S) (AlgebraicGeometry.Scheme.aleph0_le_size S) _ _ ((AlgebraicGeometry.Scheme.mk_sections_le_size S U))
+          (quotient_freeCommRing_cardinal_le (AlgebraicGeometry.Scheme.size S) (AlgebraicGeometry.Scheme.aleph0_le_size S) I.val)
 
 private def fieldBaseMap (S : Scheme.{u}) (d : fieldBaseData S) :
-    Spec (.of (FreeCommRing S.size.out ⧸ d.2.1.val)) ⟶ S :=
+    Spec (.of (FreeCommRing (AlgebraicGeometry.Scheme.size S).out ⧸ d.2.1.val)) ⟶ S :=
   Spec.map (CommRingCat.ofHom d.2.2) ≫ d.1.property.fromSpec
 
 private theorem exists_fieldBaseMap
     (S : Scheme.{u}) (k : Type u) [Field k] (f : Spec (.of k) ⟶ S)
     [LocallyOfFiniteType f] [QuasiCompact f] :
-    ∃ (d : fieldBaseData S) (e : (FreeCommRing S.size.out ⧸ d.2.1.val) ≃+* k),
+    ∃ (d : fieldBaseData S) (e : (FreeCommRing (AlgebraicGeometry.Scheme.size S).out ⧸ d.2.1.val) ≃+* k),
       Spec.map (CommRingCat.ofHom e.toRingHom) ≫ fieldBaseMap S d = f := by
-  have hk : #k ≤ S.size := by
+  have hk : #k ≤ (AlgebraicGeometry.Scheme.size S) := by
     have h := Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact f
     rw [Scheme.size_Spec] at h
     exact (le_max_right _ _).trans h
-  obtain ⟨I, hI, ⟨e⟩⟩ := exists_quotient_freeCommRing_equiv S.size k hk
+  obtain ⟨I, hI, ⟨e⟩⟩ := exists_quotient_freeCommRing_equiv (AlgebraicGeometry.Scheme.size S) k hk
   obtain ⟨U, hU, hx, _⟩ := exists_isAffineOpen_mem_and_subset
     (show f (IsLocalRing.closedPoint k) ∈ (⊤ : S.Opens) from trivial)
   have hrange : Set.range f ⊆ Set.range hU.fromSpec := by
@@ -217,18 +218,18 @@ private abbrev finiteTypeFieldBaseData (S : Scheme.{u}) :=
     QuasiCompact (fieldBaseMap S d)}
 
 @[instance_reducible] private def fieldBaseField (S : Scheme.{u}) (d : fieldBaseData S) :
-    Field (FreeCommRing S.size.out ⧸ d.2.1.val) := by
+    Field (FreeCommRing (AlgebraicGeometry.Scheme.size S).out ⧸ d.2.1.val) := by
   haveI : d.2.1.val.IsMaximal := d.2.1.property
   exact Ideal.Quotient.field d.2.1.val
 
 private theorem fieldBase_spec_mem
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (d : fieldBaseData S) :
-    B.Contains (Spec (.of (FreeCommRing S.size.out ⧸ d.2.1.val))) := by
-  change (Spec (.of (FreeCommRing S.size.out ⧸ d.2.1.val))).size < B.cutoff
+    B.Contains (Spec (.of (FreeCommRing (AlgebraicGeometry.Scheme.size S).out ⧸ d.2.1.val))) := by
+  change (AlgebraicGeometry.Scheme.size (Spec (.of (FreeCommRing (AlgebraicGeometry.Scheme.size S).out ⧸ d.2.1.val)))) < B.cutoff
   rw [Scheme.size_Spec]
-  exact (max_le S.aleph0_le_size
-    (quotient_freeCommRing_cardinal_le S.size S.aleph0_le_size d.2.1.val)).trans_lt hS
+  exact (max_le (AlgebraicGeometry.Scheme.aleph0_le_size S)
+    (quotient_freeCommRing_cardinal_le (AlgebraicGeometry.Scheme.size S) (AlgebraicGeometry.Scheme.aleph0_le_size S) d.2.1.val)).trans_lt hS
 
 private def fieldBaseOver
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
@@ -240,7 +241,7 @@ private theorem exists_finiteTypeFieldBaseMap
     (S : Scheme.{u}) (k : Type u) [Field k] (f : Spec (.of k) ⟶ S)
     [LocallyOfFiniteType f] [QuasiCompact f] :
     ∃ (d : finiteTypeFieldBaseData S)
-      (e : (FreeCommRing S.size.out ⧸ d.val.2.1.val) ≃+* k),
+      (e : (FreeCommRing (AlgebraicGeometry.Scheme.size S).out ⧸ d.val.2.1.val) ≃+* k),
       Spec.map (CommRingCat.ofHom e.toRingHom) ≫ fieldBaseMap S d.val = f := by
   obtain ⟨d, e, he⟩ := exists_fieldBaseMap S k f
   have : IsIso (Spec.map (CommRingCat.ofHom e.toRingHom)) := by
@@ -265,38 +266,38 @@ private theorem small_cardinal_of_lift_le (C : Type w) (κ : Cardinal.{u})
 end BoundedFields
 
 private theorem exists_bounded_fieldFiber_index
-    (𝒳 : CatFiberedInGroupoids.{u, vX, u + 1, uX}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX}
       (AlgebraicGeometry.BigFppfOver B S hS))
     (hsize : IsSizeBounded B S hS 𝒳) :
     ∃ I : Type u, Cardinal.mk I < B.cutoff ∧
       Nonempty (I ≃ (Σ d : finiteTypeFieldBaseData S,
-        Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber (fieldBaseOver B S hS d.val))))) := by
+        _root_.Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber (fieldBaseOver B S hS d.val))))) := by
   classical
   obtain ⟨T, hT⟩ := hsize
   have hbound (d : finiteTypeFieldBaseData S) :
       ∃ h : Small.{u}
-          (Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber (fieldBaseOver B S hS d.val)))),
+          (_root_.Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber (fieldBaseOver B S hS d.val)))),
         have := h
         Cardinal.mk (Shrink.{u}
-          (Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber (fieldBaseOver B S hS d.val))))) ≤
-          T.left.obj.size := by
-    let : Field (FreeCommRing S.size.out ⧸ d.val.2.1.val) := fieldBaseField S d.val
-    apply small_cardinal_of_lift_le _ T.left.obj.size
-    exact hT (fieldBaseOver B S hS d.val) (FreeCommRing S.size.out ⧸ d.val.2.1.val)
+          (_root_.Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber (fieldBaseOver B S hS d.val))))) ≤
+          (AlgebraicGeometry.Scheme.size T.left.obj) := by
+    let : Field (FreeCommRing (AlgebraicGeometry.Scheme.size S).out ⧸ d.val.2.1.val) := fieldBaseField S d.val
+    apply small_cardinal_of_lift_le _ (AlgebraicGeometry.Scheme.size T.left.obj)
+    exact hT (fieldBaseOver B S hS d.val) (FreeCommRing (AlgebraicGeometry.Scheme.size S).out ⧸ d.val.2.1.val)
       rfl ⟨d.property.1, d.property.2⟩
   let hsmall (d : finiteTypeFieldBaseData S) := (hbound d).choose
   have hcard (d : finiteTypeFieldBaseData S) := (hbound d).choose_spec
   let (d : finiteTypeFieldBaseData S) :
-      Small.{u} (Quotient (isIsomorphicSetoid
+      Small.{u} (_root_.Quotient (isIsomorphicSetoid
         (𝒳.val.p.Fiber (fieldBaseOver B S hS d.val)))) := hsmall d
   let I := Σ d : finiteTypeFieldBaseData S,
-    Shrink.{u} (Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber (fieldBaseOver B S hS d.val))))
+    Shrink.{u} (_root_.Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber (fieldBaseOver B S hS d.val))))
   let e : I ≃ (Σ d : finiteTypeFieldBaseData S,
-      Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber (fieldBaseOver B S hS d.val)))) :=
+      _root_.Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber (fieldBaseOver B S hS d.val)))) :=
     { toFun := fun i => ⟨i.1, (equivShrink
-        (Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber (fieldBaseOver B S hS i.1.val))))).symm i.2⟩
+        (_root_.Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber (fieldBaseOver B S hS i.1.val))))).symm i.2⟩
       invFun := fun i => ⟨i.1, equivShrink
-        (Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber (fieldBaseOver B S hS i.1.val)))) i.2⟩
+        (_root_.Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber (fieldBaseOver B S hS i.1.val)))) i.2⟩
       left_inv := by
         rintro ⟨d, x⟩
         exact congrArg (Sigma.mk d) ((equivShrink _).apply_symm_apply x)
@@ -304,8 +305,8 @@ private theorem exists_bounded_fieldFiber_index
         rintro ⟨d, x⟩
         exact congrArg (Sigma.mk d) ((equivShrink _).symm_apply_apply x) }
   refine ⟨I, ?_, ⟨e⟩⟩
-  let κ := max (2 ^ S.size) T.left.obj.size
-  have hκ : Cardinal.aleph0 ≤ κ := T.left.obj.aleph0_le_size.trans (le_max_right _ _)
+  let κ := max (2 ^ (AlgebraicGeometry.Scheme.size S)) (AlgebraicGeometry.Scheme.size T.left.obj)
+  have hκ : Cardinal.aleph0 ≤ κ := (AlgebraicGeometry.Scheme.aleph0_le_size T.left.obj).trans (le_max_right _ _)
   have hI : Cardinal.mk I ≤ κ := sigma_cardinal_le _ hκ
     (((Cardinal.mk_subtype_le _).trans (fieldBaseData_cardinal_le S)).trans (le_max_left _ _))
     fun d => (hcard d).trans (le_max_right _ _)
@@ -350,17 +351,17 @@ private theorem isFiniteTypePoint_image_of_specField
     change Module.Finite (S.residueField s) (S.residueField s)
     infer_instance
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 private theorem contains_coproduct_of_finiteType {ι : Type u}
     (U : ι → AlgebraicGeometry.BigFppfOver B S hS)
     (hι : Cardinal.mk ι < B.cutoff)
     (hU : ∀ i, Deformation.Artin.IsFiniteTypeOver B S hS (U i)) :
     B.Contains (∐ fun i => (U i).left.obj) := by
-  let κ := max (Cardinal.mk ι) S.size
+  let κ := max (Cardinal.mk ι) (AlgebraicGeometry.Scheme.size S)
   have hκ : κ < B.cutoff := max_lt hι hS
   apply lt_of_le_of_lt (schemeSize_coproduct_le _ κ
-    (S.aleph0_le_size.trans (le_max_right _ _)) (le_max_left _ _) ?_) hκ
+    ((AlgebraicGeometry.Scheme.aleph0_le_size S).trans (le_max_right _ _)) (le_max_left _ _) ?_) hκ
   intro i
   have : LocallyOfFiniteType (B.inclusion.map (U i).hom) := (hU i).1
   have : QuasiCompact (B.inclusion.map (U i).hom) := (hU i).2
@@ -372,7 +373,7 @@ private def finiteTypeCoproduct {ι : Type u}
     (hι : Cardinal.mk ι < B.cutoff)
     (hU : ∀ i, Deformation.Artin.IsFiniteTypeOver B S hS (U i)) :
     AlgebraicGeometry.BigFppfOver B S hS :=
-  Over.mk (ObjectProperty.homMk (Sigma.desc (fun i => B.inclusion.map (U i).hom)) :
+  Over.mk (ObjectProperty.homMk (Limits.Sigma.desc (fun i => B.inclusion.map (U i).hom)) :
     B.obj (contains_coproduct_of_finiteType B S hS U hι hU) ⟶ B.obj hS)
 
 private def finiteTypeCoproductι {ι : Type u}
@@ -409,13 +410,13 @@ private theorem finiteTypeCoproductι_jointly_surjective {ι : Type u}
 section DisjointCover
 universe t
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 attribute [local implicit_reducible] Fiber Fiber.fiberInclusion Fiber.mk
 private theorem fiber_homs_of_empty_cover
     {C : Type u} [Category C] {D : Type w} [Category.{v} D]
     {p : D ⥤ C} {J : GrothendieckTopology C}
-    (hp : p.IsStackInGroupoids.{t} J) {U : C} (hU : ⊥ ∈ J U)
+    (hp : (CategoryTheory.Functor.IsStackInGroupoids.{t} p J)) {U : C} (hU : ⊥ ∈ J U)
     (x y : p.Fiber U) : Nonempty (x ≅ y) ∧ Subsingleton (x ⟶ y) := by
   have hg := hp.isFiberedInGroupoids.fiber_isGroupoid U
   have h := hp.isom_isSheaf x.val y.val x.property y.property
@@ -426,19 +427,19 @@ private theorem fiber_homs_of_empty_cover
     (fun e _ => e.elim) (fun e _ => e.elim)
   obtain ⟨f, hf, huniq⟩ := h (fun e => e.elim) (fun e => e.elim)
     (fun e => e.elim) (fun e _ => e.elim)
-  refine ⟨⟨fibreIsoMk hf.1 hf.2.1⟩, ⟨?_⟩⟩
+  refine ⟨⟨CategoryTheory.Functor.fibreIsoMk hf.1 hf.2.1⟩, ⟨?_⟩⟩
   intro a b
   apply Fiber.hom_ext
-  have ha := huniq a.val ⟨fibreHom_of_fiberHom a,
+  have ha := huniq a.val ⟨CategoryTheory.Functor.fibreHom_of_fiberHom a,
     inferInstanceAs (IsIso (Fiber.fiberInclusion.map a)), fun e => e.elim⟩
-  have hb := huniq b.val ⟨fibreHom_of_fiberHom b,
+  have hb := huniq b.val ⟨CategoryTheory.Functor.fibreHom_of_fiberHom b,
     inferInstanceAs (IsIso (Fiber.fiberInclusion.map b)), fun e => e.elim⟩
   exact ha.trans hb.symm
 
 private def disjointRestrictionIso
     {C : Type u} [Category C] {D : Type w} [Category.{v} D]
     {p : D ⥤ C} [p.IsFibered] {J : GrothendieckTopology C}
-    (hp : p.IsStackInGroupoids.{t} J)
+    (hp : (CategoryTheory.Functor.IsStackInGroupoids.{t} p J))
     {I : Type*} (V : I → C) (U : C) (f : ∀ i, V i ⟶ U)
     (hm : ∀ i, Mono (f i))
     (hd : ∀ {i j}, i ≠ j → ∀ {W : C} (a : W ⟶ V i) (b : W ⟶ V j),
@@ -446,8 +447,8 @@ private def disjointRestrictionIso
     (xs : ∀ i, p.Fiber (V i))
     {W : C} (i j : I) (a : W ⟶ V i) (b : W ⟶ V j)
     (hab : a ≫ f i = b ≫ f j)
-    (xr : Restriction p a (xs i).val (xs i).property)
-    (yr : Restriction p b (xs j).val (xs j).property) :
+    (xr : CategoryTheory.Functor.Restriction p a (xs i).val (xs i).property)
+    (yr : CategoryTheory.Functor.Restriction p b (xs j).val (xs j).property) :
     (Fiber.mk xr.hpt : p.Fiber W) ≅ (Fiber.mk yr.hpt : p.Fiber W) := by
   classical
   by_cases hij : i = j
@@ -461,15 +462,15 @@ private def disjointRestrictionIso
 private theorem disjointRestrictionIso_self_fac
     {C : Type u} [Category C] {D : Type w} [Category.{v} D]
     {p : D ⥤ C} [p.IsFibered] {J : GrothendieckTopology C}
-    (hp : p.IsStackInGroupoids.{t} J)
+    (hp : (CategoryTheory.Functor.IsStackInGroupoids.{t} p J))
     {I : Type*} (V : I → C) (U : C) (f : ∀ i, V i ⟶ U)
     (hm : ∀ i, Mono (f i))
     (hd : ∀ {i j}, i ≠ j → ∀ {W : C} (a : W ⟶ V i) (b : W ⟶ V j),
       a ≫ f i = b ≫ f j → ⊥ ∈ J W)
     (xs : ∀ i, p.Fiber (V i))
     {W : C} (i : I) (a b : W ⟶ V i) (hab : a ≫ f i = b ≫ f i)
-    (xr : Restriction p a (xs i).val (xs i).property)
-    (yr : Restriction p b (xs i).val (xs i).property) :
+    (xr : CategoryTheory.Functor.Restriction p a (xs i).val (xs i).property)
+    (yr : CategoryTheory.Functor.Restriction p b (xs i).val (xs i).property) :
     (disjointRestrictionIso hp V U f hm hd xs i i a b hab xr yr).hom.val ≫ yr.hom =
       xr.hom := by
   have : Mono (f i) := hm i
@@ -479,12 +480,12 @@ private theorem disjointRestrictionIso_self_fac
   change (Fiber.fiberInclusion.map xr.fiberIso.inv ≫
     Fiber.fiberInclusion.map yr.fiberIso.hom) ≫ yr.hom = _
   rw [Category.assoc]
-  rw [Restriction.fiberIso_hom_fac, Restriction.fiberIso_inv_fac]
+  rw [CategoryTheory.Functor.Restriction.fiberIso_hom_fac, CategoryTheory.Functor.Restriction.fiberIso_inv_fac]
 
 private theorem disjointRestrictionIso_restrict
     {C : Type u} [Category C] {D : Type w} [Category.{v} D]
     {p : D ⥤ C} [p.IsFibered] {J : GrothendieckTopology C}
-    (hp : p.IsStackInGroupoids.{t} J)
+    (hp : (CategoryTheory.Functor.IsStackInGroupoids.{t} p J))
     {I : Type*} (V : I → C) (U : C) (f : ∀ i, V i ⟶ U)
     (hm : ∀ i, Mono (f i))
     (hd : ∀ {i j}, i ≠ j → ∀ {W : C} (a : W ⟶ V i) (b : W ⟶ V j),
@@ -494,39 +495,39 @@ private theorem disjointRestrictionIso_restrict
     (hab : a ≫ f i = b ≫ f j)
     (g : Z ⟶ W) (c : Z ⟶ V i) (d : Z ⟶ V j)
     (hc : c = g ≫ a) (hd' : d = g ≫ b) (hcd : c ≫ f i = d ≫ f j)
-    (xr : Restriction p a (xs i).val (xs i).property)
-    (yr : Restriction p b (xs j).val (xs j).property)
-    (xz : Restriction p c (xs i).val (xs i).property)
-    (yz : Restriction p d (xs j).val (xs j).property) :
-    IsRestrictionOf p g hc hd' xr yr xz yz
+    (xr : CategoryTheory.Functor.Restriction p a (xs i).val (xs i).property)
+    (yr : CategoryTheory.Functor.Restriction p b (xs j).val (xs j).property)
+    (xz : CategoryTheory.Functor.Restriction p c (xs i).val (xs i).property)
+    (yz : CategoryTheory.Functor.Restriction p d (xs j).val (xs j).property) :
+    CategoryTheory.Functor.IsRestrictionOf p g hc hd' xr yr xz yz
       (disjointRestrictionIso hp V U f hm hd xs i j a b hab xr yr).hom.val
       (disjointRestrictionIso hp V U f hm hd xs i j c d hcd xz yz).hom.val := by
   let e := disjointRestrictionIso hp V U f hm hd xs i j a b hab xr yr
   let e' := disjointRestrictionIso hp V U f hm hd xs i j c d hcd xz yz
   have he : p.IsHomLift (𝟙 W) e.hom.val := e.hom.property
   have he' : p.IsHomLift (𝟙 Z) e'.hom.val := e'.hom.property
-  have hcx := Restriction.isHomLift_compTo g a hc xr xz
-  have hcy := Restriction.isHomLift_compTo g b hd' yr yz
-  have hleft : p.IsHomLift g (e'.hom.val ≫ Restriction.compTo p g b hd' yr yz) :=
-    isHomLift_of_eq (n := 𝟙 Z ≫ g) inferInstance (Category.id_comp _)
-  have hright : p.IsHomLift g (Restriction.compTo p g a hc xr xz ≫ e.hom.val) :=
-    isHomLift_of_eq (n := g ≫ 𝟙 W) inferInstance (Category.comp_id _)
-  change e'.hom.val ≫ Restriction.compTo p g b hd' yr yz =
-    Restriction.compTo p g a hc xr xz ≫ e.hom.val
+  have hcx := CategoryTheory.Functor.Restriction.isHomLift_compTo g a hc xr xz
+  have hcy := CategoryTheory.Functor.Restriction.isHomLift_compTo g b hd' yr yz
+  have hleft : p.IsHomLift g (e'.hom.val ≫ CategoryTheory.Functor.Restriction.compTo p g b hd' yr yz) :=
+    CategoryTheory.Functor.isHomLift_of_eq (n := 𝟙 Z ≫ g) inferInstance (Category.id_comp _)
+  have hright : p.IsHomLift g (CategoryTheory.Functor.Restriction.compTo p g a hc xr xz ≫ e.hom.val) :=
+    CategoryTheory.Functor.isHomLift_of_eq (n := g ≫ 𝟙 W) inferInstance (Category.comp_id _)
+  change e'.hom.val ≫ CategoryTheory.Functor.Restriction.compTo p g b hd' yr yz =
+    CategoryTheory.Functor.Restriction.compTo p g a hc xr xz ≫ e.hom.val
   by_cases hij : i = j
   · subst j
     have hcart := yr.isStronglyCartesian_hom
     apply IsStronglyCartesian.ext p b yr.hom g
-    rw [Category.assoc, Restriction.compTo_hom, disjointRestrictionIso_self_fac, Category.assoc,
-      disjointRestrictionIso_self_fac, Restriction.compTo_hom]
-  · exact hom_unique_of_fiber_isThin p g
+    rw [Category.assoc, CategoryTheory.Functor.Restriction.compTo_hom, disjointRestrictionIso_self_fac, Category.assoc,
+      disjointRestrictionIso_self_fac, CategoryTheory.Functor.Restriction.compTo_hom]
+  · exact CategoryTheory.Functor.hom_unique_of_fiber_isThin p g
       (fun x y => (fiber_homs_of_empty_cover hp (hd hij c d hcd) x y).2)
       _ _ hleft hright
 
 private theorem disjointRestrictionIso_cocycle
     {C : Type u} [Category C] {D : Type w} [Category.{v} D]
     {p : D ⥤ C} [p.IsFibered] {J : GrothendieckTopology C}
-    (hp : p.IsStackInGroupoids.{t} J)
+    (hp : (CategoryTheory.Functor.IsStackInGroupoids.{t} p J))
     {I : Type*} (V : I → C) (U : C) (f : ∀ i, V i ⟶ U)
     (hm : ∀ i, Mono (f i))
     (hd : ∀ {i j}, i ≠ j → ∀ {W : C} (a : W ⟶ V i) (b : W ⟶ V j),
@@ -534,9 +535,9 @@ private theorem disjointRestrictionIso_cocycle
     (xs : ∀ i, p.Fiber (V i))
     {W : C} (i j k : I) (a : W ⟶ V i) (b : W ⟶ V j) (c : W ⟶ V k)
     (hab : a ≫ f i = b ≫ f j) (hbc : b ≫ f j = c ≫ f k)
-    (xr : Restriction p a (xs i).val (xs i).property)
-    (yr : Restriction p b (xs j).val (xs j).property)
-    (zr : Restriction p c (xs k).val (xs k).property) :
+    (xr : CategoryTheory.Functor.Restriction p a (xs i).val (xs i).property)
+    (yr : CategoryTheory.Functor.Restriction p b (xs j).val (xs j).property)
+    (zr : CategoryTheory.Functor.Restriction p c (xs k).val (xs k).property) :
     (disjointRestrictionIso hp V U f hm hd xs i k a c (hab.trans hbc) xr zr).hom.val =
       (disjointRestrictionIso hp V U f hm hd xs i j a b hab xr yr).hom.val ≫
         (disjointRestrictionIso hp V U f hm hd xs j k b c hbc yr zr).hom.val := by
@@ -547,7 +548,7 @@ private theorem disjointRestrictionIso_cocycle
   have he₁ : p.IsHomLift (𝟙 W) e₁.hom.val := e₁.hom.property
   have he₂ : p.IsHomLift (𝟙 W) e₂.hom.val := e₂.hom.property
   have hecomp : p.IsHomLift (𝟙 W) (e₁.hom.val ≫ e₂.hom.val) :=
-    isHomLift_of_eq (n := 𝟙 W ≫ 𝟙 W) inferInstance (Category.id_comp _)
+    CategoryTheory.Functor.isHomLift_of_eq (n := 𝟙 W ≫ 𝟙 W) inferInstance (Category.id_comp _)
   change e.hom.val = e₁.hom.val ≫ e₂.hom.val
   by_cases hij : i = j
   · subst j
@@ -557,22 +558,22 @@ private theorem disjointRestrictionIso_cocycle
       apply IsStronglyCartesian.ext p c zr.hom (𝟙 W)
       rw [disjointRestrictionIso_self_fac, Category.assoc,
         disjointRestrictionIso_self_fac, disjointRestrictionIso_self_fac]
-    · exact hom_unique_of_fiber_isThin p (𝟙 W)
+    · exact CategoryTheory.Functor.hom_unique_of_fiber_isThin p (𝟙 W)
         (fun x y => (fiber_homs_of_empty_cover hp (hd hik a c (hab.trans hbc)) x y).2)
         _ _ he hecomp
-  · exact hom_unique_of_fiber_isThin p (𝟙 W)
+  · exact CategoryTheory.Functor.hom_unique_of_fiber_isThin p (𝟙 W)
       (fun x y => (fiber_homs_of_empty_cover hp (hd hij a b hab) x y).2)
       _ _ he hecomp
 
 private def chosenRestriction {C : Type u} [Category C]
     {D : Type w} [Category.{v} D] (p : D ⥤ C) [p.IsFibered]
-    {U V : C} (x : p.Fiber U) (f : V ⟶ U) : Restriction p f x.val x.property :=
-  Restriction.ofCartesian (pullbackFiber p x f).property x.property
+    {U V : C} (x : p.Fiber U) (f : V ⟶ U) : CategoryTheory.Functor.Restriction p f x.val x.property :=
+  CategoryTheory.Functor.Restriction.ofCartesian (CategoryTheory.Functor.pullbackFiber p x f).property x.property
     (IsPreFibered.pullbackMap x.property f) inferInstance
 
 private theorem exists_fiber_of_disjoint_cover
     {C : Type u} [Category C] [HasPullbacks C] {D : Type w} [Category.{v} D]
-    {p : D ⥤ C} {J : GrothendieckTopology C} (hp : p.IsStackInGroupoids.{t} J)
+    {p : D ⥤ C} {J : GrothendieckTopology C} (hp : (CategoryTheory.Functor.IsStackInGroupoids.{t} p J))
     {U : C} {I : Type t} (V : I → C) (f : ∀ i, V i ⟶ U)
     (hf : Sieve.ofArrows V f ∈ J U)
     (hm : ∀ i, Mono (f i))
@@ -580,15 +581,15 @@ private theorem exists_fiber_of_disjoint_cover
       a ≫ f i = b ≫ f j → ⊥ ∈ J W)
     (xs : ∀ i, p.Fiber (V i)) :
     haveI : p.IsFibered := hp.isFiberedInGroupoids.isFibered
-    ∃ x : p.Fiber U, ∀ i, Nonempty (pullbackFiber p x (f i) ≅ xs i) := by
+    ∃ x : p.Fiber U, ∀ i, Nonempty (CategoryTheory.Functor.pullbackFiber p x (f i) ≅ xs i) := by
   classical
   let : p.IsFibered := hp.isFiberedInGroupoids.isFibered
-  let Vij i j := pullback (f i) (f j)
+  let Vij i j := Limits.pullback (f i) (f j)
   let pr₁ i j : Vij i j ⟶ V i := pullback.fst _ _
   let pr₂ i j : Vij i j ⟶ V j := pullback.snd _ _
   have hij i j : IsPullback (pr₁ i j) (pr₂ i j) (f i) (f j) :=
     IsPullback.of_hasPullback _ _
-  let Vijk i j k := pullback (pr₂ i j) (pr₁ j k)
+  let Vijk i j k := Limits.pullback (pr₂ i j) (pr₁ j k)
   let s₁₂ i j k : Vijk i j k ⟶ Vij i j := pullback.fst _ _
   let s₂₃ i j k : Vijk i j k ⟶ Vij j k := pullback.snd _ _
   have hijk i j k : IsPullback (s₁₂ i j k) (s₂₃ i j k) (pr₂ i j) (pr₁ j k) :=
@@ -625,7 +626,7 @@ private theorem exists_fiber_of_disjoint_cover
       xrij := xr
       xrji := yr
       φ := fun i j => (φ i j).hom.val
-      φ_fibreHom := fun i j => fibreHom_of_fiberHom (φ i j).hom
+      φ_fibreHom := fun i j => CategoryTheory.Functor.fibreHom_of_fiberHom (φ i j).hom
       φ_iso := fun i j => inferInstanceAs (IsIso (Fiber.fiberInclusion.map (φ i j).hom))
       wi := wi
       wj := wj
@@ -646,7 +647,7 @@ private theorem exists_fiber_of_disjoint_cover
         i j k _ _ _ _ _ _ _ _ }
   obtain ⟨x, hx, r, ψ, hψ, hψiso, _⟩ := hp.effective_descent V f hf Vij pr₁ pr₂ hij
     Vijk s₁₂ s₂₃ hijk q₁ q₂ q₃ _ _ _ dat
-  exact ⟨⟨x, hx⟩, fun i => ⟨(r i).fiberIso ≪≫ fibreIsoMk (hψ i) (hψiso i)⟩⟩
+  exact ⟨⟨x, hx⟩, fun i => ⟨(r i).fiberIso ≪≫ CategoryTheory.Functor.fibreIsoMk (hψ i) (hψiso i)⟩⟩
 
 private lemma sieve_mem_of_etale
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
@@ -742,7 +743,7 @@ private theorem schemeBelow_closed_under_isomorphisms (B : AlgebraicGeometry.Big
     (AlgebraicGeometry.schemeSizeBelow B.cutoff).IsClosedUnderIsomorphisms :=
   ⟨by
     intro X Y e h
-    change Y.size < B.cutoff
+    change (AlgebraicGeometry.Scheme.size Y) < B.cutoff
     rwa [← Scheme.size_congr e]⟩
 
 private theorem schemeBelow_closed_under_pullbacks (B : AlgebraicGeometry.BigFppfSite.{u}) :
@@ -751,14 +752,14 @@ private theorem schemeBelow_closed_under_pullbacks (B : AlgebraicGeometry.BigFpp
     schemeBelow_closed_under_isomorphisms B
   exact .mk' (by
     rintro _ ⟨F, hF⟩
-    change (limit F).size < B.cutoff
+    change (AlgebraicGeometry.Scheme.size (limit F)) < B.cutoff
     rw [Scheme.size_congr (HasLimit.isoOfNatIso (diagramIsoCospan F))]
     exact Scheme.size_pullback_lt _ _ (hF .left) (hF .right))
 
 private theorem exists_fiber_of_coproduct
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {D : Type w} [Category.{v} D] (p : D ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsStackInGroupoids.{u + 1} ((AlgebraicGeometry.etaleTopology B).over (B.obj hS)))
+    (hp : (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} p ((AlgebraicGeometry.etaleTopology B).over (B.obj hS))))
     {I : Type u} (X : I → AlgebraicGeometry.BigFppfOver B S hS)
     (V : AlgebraicGeometry.BigFppfOver B S hS) (j : ∀ i, X i ⟶ V)
     (e : (∐ (fun i => (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (X i))) ≅
@@ -766,7 +767,7 @@ private theorem exists_fiber_of_coproduct
     (he : ∀ i, Sigma.ι _ i ≫ e.hom = (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (j i))
     (xs : ∀ i, p.Fiber (X i)) :
     haveI : p.IsFibered := hp.isFiberedInGroupoids.isFibered
-    ∃ x : p.Fiber V, ∀ i, Nonempty (pullbackFiber p x (j i) ≅ xs i) := by
+    ∃ x : p.Fiber V, ∀ i, Nonempty (CategoryTheory.Functor.pullbackFiber p x (j i) ≅ xs i) := by
   let : p.IsFibered := hp.isFiberedInGroupoids.isFibered
   let : (AlgebraicGeometry.schemeSizeBelow B.cutoff).IsClosedUnderLimitsOfShape WalkingCospan :=
     schemeBelow_closed_under_pullbacks B
@@ -786,3 +787,4 @@ end DisjointCover
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

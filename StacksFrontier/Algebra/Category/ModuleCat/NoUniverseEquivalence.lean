@@ -43,6 +43,7 @@ exactly what this refutes.  Nothing in the argument is special to that step; the
 * Mathlib, `not_small_type`, in `Mathlib.Logic.Small.Basic`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -50,6 +51,7 @@ open CategoryTheory
 universe u u₂
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- **A category of modules is not equivalent to a category with smaller Hom-sets.**  For a
 nontrivial ring `R` in `Type (u + 1)` there is no equivalence between `ModuleCat.{u + 1} R` and a
@@ -76,3 +78,4 @@ theorem not_nonempty_equivalence_of_category_succ {R : Type (u + 1)} [Ring R] [N
 end ModuleCat
 
 end
+end Stacks

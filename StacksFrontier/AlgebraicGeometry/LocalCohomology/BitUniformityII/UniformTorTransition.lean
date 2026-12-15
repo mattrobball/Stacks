@@ -84,8 +84,9 @@ while the level alone fixes the degree of the conclusion.
 @[expose] public section
 
 
-open CategoryTheory
-open CategoryTheory.MonoidalCategory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory
+open _root_.CategoryTheory.MonoidalCategory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -1234,3 +1235,4 @@ theorem exists_uniform_tor_transition_eq_zero_of_pow_le_annihilator_tor'
   obtain ⟨c₁, hann⟩ :=
     Stacks.LocalCohomology.UniformityII.exists_pow_le_annihilator_tor_quotient_pow_blowup g hg
   exact exists_uniform_tor_transition_eq_zero_of_pow_le_annihilator_level_tor' g hg t c₁ hann
+end Stacks

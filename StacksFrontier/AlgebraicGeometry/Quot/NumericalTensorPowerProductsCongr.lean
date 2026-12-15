@@ -41,6 +41,7 @@ isomorphic to the derived pullbacks of the perfect objects `E_{j,i}` on the Noet
 * [Stacks Project, Tag 09RJ](https://stacks.math.columbia.edu/tag/09RJ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafify_denseRestrict
 attribute [local instance] AlgebraicGeometry.RingedSite.wEqualsLocallyBijective_denseRestrict
 attribute [local instance] AlgebraicGeometry.Space.instEssentiallySmallSmallEtaleRingedSite
@@ -57,15 +58,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Congr
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- **The derived dual is invariant under isomorphism**: `E ≅ E'` gives `E^∨ ≅ E'^∨`. -/
@@ -94,14 +96,14 @@ def derivedTensorPowerProductCongrIso {r : ℕ}
     letI := HasDerivedCategory.standard (Modules.{u, u} B S hS F hF)
     derivedTensorPowerProduct B S hS F hF E n ≅ derivedTensorPowerProduct B S hS F hF E' n :=
   letI := HasDerivedCategory.standard (Modules.{u, u} B S hS F hF)
-  Functor.multiTensorPowCongrIso _ _ e (fun j => derivedDualCongrIso (e j)) n
+  CategoryTheory.Functor.multiTensorPowCongrIso _ _ e (fun j => derivedDualCongrIso (e j)) n
 
 end Congr
 
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 attribute [local instance] isGrothendieckAbelian_modules
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
 
 namespace NumericalSituation
 
@@ -170,3 +172,4 @@ end NumericalSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

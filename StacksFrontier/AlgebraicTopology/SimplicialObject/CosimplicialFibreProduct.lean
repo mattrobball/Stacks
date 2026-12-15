@@ -34,11 +34,13 @@ The degreewise fibre product is a fibre product in the category of cosimplicial 
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.CosimplicialObject
+open scoped _root_.CategoryTheory.CosimplicialObject
 
 /-- **Stacks 0173**.
 Let `C` be a category, `U V W` cosimplicial objects of `C`, and `a : V ⟶ U`, `b : W ⟶ U`
@@ -54,7 +56,8 @@ theorem isBijective_canonicalMap_pointwisePullback
     (a : V ⟶ U) (b : W ⟶ U) [∀ n, HasPullback (a.app n) (b.app n)]
     (T : CosimplicialObject C) :
     Function.Bijective
-      (PullbackCone.canonicalMap a b (isPullback_pointwisePullback a b).cone (T := T)) :=
-  isBijective_canonicalMap (isPullback_pointwisePullback a b) T
+      (Limits.PullbackCone.canonicalMap a b (Limits.isPullback_pointwisePullback a b).cone (T := T)) :=
+  isBijective_canonicalMap (Limits.isPullback_pointwisePullback a b) T
 
 end CategoryTheory.CosimplicialObject
+end Stacks

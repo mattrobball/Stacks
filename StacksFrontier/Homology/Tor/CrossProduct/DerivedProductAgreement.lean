@@ -11,14 +11,15 @@ K-projective models, the normalized comparison of lifted tensor complexes, and t
 identification of the cycles of the lifted cochain complexes.
 -/
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CochainComplex.DerivedTensor
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CochainComplex.DerivedTensor
 open scoped TensorProduct
 
 universe uR uA v w x
 
 noncomputable section
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 set_option backward.isDefEq.respectTransparency false
 namespace TorCrossProduct
@@ -41,7 +42,7 @@ private lemma projective_liftScalars_mapHomologicalComplex_X
 private lemma liftedCochain_kFlat
     {A : Type uA} [CommRing A]
     (K : ChainComplex (ModuleCat.{max uA w} A) ℕ)
-    [∀ n, Projective (K.X n)] : (liftedCochain.{uA, w} A K).KFlat := by
+    [∀ n, Projective (K.X n)] : (Stacks.CochainComplex.KFlat (liftedCochain.{uA, w} A K)) := by
   have := projective_liftScalars_mapHomologicalComplex_X.{uA, w} K
   change CochainComplex.KFlat
     (((((liftScalars.{uA, w} A).mapHomologicalComplex
@@ -99,7 +100,7 @@ only at the pair of representatives the construction of
 lifts to a chain map, so the chosen representatives can be compared with the given ones. -/
 public lemma cohomologyTensorProduct_map_eq_of_isKProjective
     (P₀ Q₀ : CochainComplex (ModuleCat.{w} B) ℤ) [P₀.IsKProjective]
-    [Q₀.IsKProjective] (hP₀ : P₀.KFlat) (hQ₀ : Q₀.KFlat) (i j : ℤ)
+    [Q₀.IsKProjective] (hP₀ : (Stacks.CochainComplex.KFlat P₀)) (hQ₀ : (Stacks.CochainComplex.KFlat Q₀)) (i j : ℤ)
     (z₀ : P₀.cycles i ⊗ Q₀.cycles j ⟶ (P₀ ⊗ Q₀).cycles (i + j))
     (hz₀ : z₀ ≫ (P₀ ⊗ Q₀).iCycles (i + j) =
       (P₀.iCycles i ⊗ₘ Q₀.iCycles j) ≫ HomologicalComplex.ιTensorObj P₀ Q₀ i j (i + j) rfl) :
@@ -729,3 +730,4 @@ end Agreement
 end TorCrossProduct
 
 end
+end Stacks

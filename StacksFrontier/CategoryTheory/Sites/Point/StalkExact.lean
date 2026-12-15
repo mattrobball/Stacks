@@ -15,6 +15,7 @@ public import Mathlib.CategoryTheory.Sites.Sheafification
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits Opposite
 
 universe v u
@@ -70,3 +71,4 @@ theorem main_theorem00Y8
     rw [← adj.homEquiv_naturality_left, Equiv.symm_apply_apply]
   convert Φ.bijective using 1
   exact (funext hΦ).symm
+end Stacks

@@ -52,9 +52,10 @@ another route can use these statements after a single rewriting step.
 * [Stacks Project, Tag 0H0E](https://stacks.math.columbia.edu/tag/0H0E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.PresheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.PresheafOfModules
 
 universe u v w m
 
@@ -65,8 +66,9 @@ private abbrev AlgebraicGeometry.flatMorphismsOfSchemes :
   @AlgebraicGeometry.Flat
 
 namespace AlgebraicGeometry.Stack.AffineCategory
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 /-- The associated affine topology of Stacks 0H0A for the topology indexed by `τ`. -/
@@ -77,47 +79,47 @@ local notation "𝒥" τ => associatedAffineTopology B S hS p (BigAffineFppf.sit
 section Rings
 
 variable (R : (AffineCategory B S hS p)ᵒᵖ ⥤ CommRingCat.{u})
-  (hR : R = (toScheme B S hS p).op ⋙ Scheme.Γ)
+  (hR : R = (toScheme B S hS p).op ⋙ AlgebraicGeometry.Scheme.Γ)
 include hR
 
 /-- The ring of functions is flat along an arrow whose underlying morphism of schemes is
 flat. -/
 theorem flat_map_of_flat {x y : AffineCategory B S hS p} (f : y ⟶ x)
-    (hf : Flat ((toScheme B S hS p).map f)) : (R.map f.op).hom.Flat := by
+    (hf : AlgebraicGeometry.Flat ((toScheme B S hS p).map f)) : (R.map f.op).hom.Flat := by
   subst hR
   have := isAffine_toScheme_obj B S hS p x
   have := isAffine_toScheme_obj B S hS p y
-  exact HasRingHomProperty.appTop (P := @Flat) ((toScheme B S hS p).map f) hf
+  exact AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Flat) ((toScheme B S hS p).map f) hf
 
 /-- Along a finite family which is a flat covering of the underlying affine schemes, the product
 of the ring maps is faithfully flat. -/
 theorem faithfullyFlat_pi_map {x : AffineCategory B S hS p} (E : PreZeroHypercover.{m} x)
     (hfin : Finite E.I₀)
     (hE : (E.map (toScheme B S hS p)).presieve₀ ∈
-      Scheme.precoverage @Flat ((toScheme B S hS p).obj x)) :
+      AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Flat ((toScheme B S hS p).obj x)) :
     (RingHom.pi (fun k => (R.map (E.f k).op).hom)).FaithfullyFlat := by
   subst hR
   have := isAffine_toScheme_obj B S hS p x
   have (k : E.I₀) := isAffine_toScheme_obj B S hS p (E.X k)
-  obtain ⟨hcov, hfl⟩ := (Scheme.presieve₀_mem_precoverage_iff
+  obtain ⟨hcov, hfl⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
     (E.map (toScheme B S hS p))).mp hE
-  have _ (k : E.I₀) : Flat ((toScheme B S hS p).map (E.f k)) := hfl k
+  have _ (k : E.I₀) : AlgebraicGeometry.Flat ((toScheme B S hS p).map (E.f k)) := hfl k
   exact Scheme.faithfullyFlat_pi_appTop (fun k => (toScheme B S hS p).obj (E.X k))
     (fun k => (toScheme B S hS p).map (E.f k)) hcov
 
 /-- A fibre product square of the affine subcategory becomes a pushout square of rings. -/
-theorem isPushout_map (hp : p.IsFiberedInGroupoids) {X Y Z P : AffineCategory B S hS p}
+theorem isPushout_map (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {X Y Z P : AffineCategory B S hS p}
     {fst : P ⟶ X} {snd : P ⟶ Y} {a : X ⟶ Z} {b : Y ⟶ Z} (h : IsPullback fst snd a b) :
     IsPushout (R.map a.op) (R.map b.op) (R.map fst.op) (R.map snd.op) := by
   subst hR
   have := preservesPullbacks_toScheme B S hS p hp
   change IsPushout ((toScheme B S hS p).map a).appTop ((toScheme B S hS p).map b).appTop
     ((toScheme B S hS p).map fst).appTop ((toScheme B S hS p).map snd).appTop
-  exact isPushout_appTop_of_isPullback (Functor.map_isPullback (toScheme B S hS p) h)
+  exact AlgebraicGeometry.isPushout_appTop_of_isPullback (Functor.map_isPullback (toScheme B S hS p) h)
 
 /-- A fibre product square of a slice of the affine subcategory becomes a pushout square of the
 restricted rings. -/
-theorem isPushout_map_over (hp : p.IsFiberedInGroupoids) (x : AffineCategory B S hS p)
+theorem isPushout_map_over (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : AffineCategory B S hS p)
     {X Y Z P : Over x}
     {fst : P ⟶ X} {snd : P ⟶ Y} {a : X ⟶ Z} {b : Y ⟶ Z} (h : IsPullback fst snd a b) :
     IsPushout (((Over.forget x).op ⋙ R).map a.op) (((Over.forget x).op ⋙ R).map b.op)
@@ -132,12 +134,12 @@ end Rings
 section Sheaf
 
 variable (R : (AffineCategory B S hS p)ᵒᵖ ⥤ CommRingCat.{u})
-  (hR : R = (toScheme B S hS p).op ⋙ Scheme.Γ)
+  (hR : R = (toScheme B S hS p).op ⋙ AlgebraicGeometry.Scheme.Γ)
 include hR
 
 /-- **A cartesian presheaf of modules on the affine subcategory is a sheaf** for each of the five
 associated affine topologies of Stacks 0H0A. -/
-theorem isSheaf_of_cartesian (hp : p.IsFiberedInGroupoids) (τ : SiteKind)
+theorem isSheaf_of_cartesian (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind)
     (M : PresheafOfModules.{max m u} (R ⋙ forget₂ CommRingCat RingCat))
     (hM : ∀ {X Y : (AffineCategory B S hS p)ᵒᵖ} (f : X ⟶ Y),
       IsIso (restrictionBaseChange.{v, w, u, m} M f)) :
@@ -156,7 +158,7 @@ theorem isSheaf_of_cartesian (hp : p.IsFiberedInGroupoids) (τ : SiteKind)
 
 /-- **A cartesian presheaf of modules on a slice of the affine subcategory is a sheaf** for the
 localization of each of the five associated affine topologies. -/
-theorem isSheaf_over_of_cartesian (hp : p.IsFiberedInGroupoids) (τ : SiteKind)
+theorem isSheaf_over_of_cartesian (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind)
     (x : AffineCategory B S hS p)
     (M : PresheafOfModules.{max m u}
       ((Over.forget x).op ⋙ R ⋙ forget₂ CommRingCat RingCat))
@@ -192,25 +194,25 @@ end Sheaf
 section Cartesian
 
 variable (R : (AffineCategory B S hS p)ᵒᵖ ⥤ CommRingCat.{u})
-  (hR : R = (toScheme B S hS p).op ⋙ Scheme.Γ)
+  (hR : R = (toScheme B S hS p).op ⋙ AlgebraicGeometry.Scheme.Γ)
 include hR
 
 /-- **A quasi-coherent sheaf of modules on `𝒳_{affine, τ}` is cartesian, at a module universe
 containing the site.** See `isIso_restrictionBaseChange_of_isQuasicoherentOnSite` for the
 statement at an arbitrary module universe. -/
 theorem isIso_restrictionBaseChange_of_isQuasicoherentOnSite_large
-    (hp : p.IsFiberedInGroupoids) (τ : SiteKind)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind)
     (hRs : Presheaf.IsSheaf (𝒥 τ) (R ⋙ forget₂ CommRingCat RingCat))
     (N : SheafOfModules.{max m u v w}
       (⟨R ⋙ forget₂ CommRingCat RingCat, hRs⟩ : Sheaf (𝒥 τ) RingCat.{u}))
-    (hN : N.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     {X Y : (AffineCategory B S hS p)ᵒᵖ} (f : X ⟶ Y) :
     IsIso (restrictionBaseChange.{v, w, u, max m v w} N.val f) := by
   classical
   have := hasPullbacks B S hS p hp
   have := preservesPullbacks_toScheme B S hS p hp
   -- the module is cartesian over every arrow of a slice on which it has a global presentation
-  have hcart : ∀ (W : AffineCategory B S hS p), (N.over W).HasGlobalPresentation →
+  have hcart : ∀ (W : AffineCategory B S hS p), (SheafOfModules.HasGlobalPresentation (N.over W)) →
       ∀ {A A' : AffineCategory B S hS p} (a : A ⟶ W) (a' : A' ⟶ W) (b : A ⟶ A'), b ≫ a' = a →
         IsIso (restrictionBaseChange.{v, w, u, max m v w} N.val b.op) := by
     intro W hW A A' a a' b hb
@@ -223,8 +225,8 @@ theorem isIso_restrictionBaseChange_of_isQuasicoherentOnSite_large
   -- every object has a finite flat covering on whose members the module is globally presented
   have hcov : ∀ V : AffineCategory B S hS p, ∃ E : PreZeroHypercover.{u + 1} V, Finite E.I₀ ∧
       (E.map (toScheme B S hS p)).presieve₀ ∈
-        Scheme.precoverage @Flat ((toScheme B S hS p).obj V) ∧
-      E.sieve₀ ∈ (𝒥 τ) V ∧ ∀ k, (N.over (E.X k)).HasGlobalPresentation := by
+        AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Flat ((toScheme B S hS p).obj V) ∧
+      E.sieve₀ ∈ (𝒥 τ) V ∧ ∀ k, (SheafOfModules.HasGlobalPresentation (N.over (E.X k))) := by
     intro V
     obtain ⟨I, Vs, fs, hcover, hpres⟩ := hN.locally_hasGlobalPresentation V
     obtain ⟨E, hfin, hE, hEcov, hle⟩ := exists_finite_flat_covering B S hS p hp τ _ hcover
@@ -238,7 +240,7 @@ theorem isIso_restrictionBaseChange_of_isQuasicoherentOnSite_large
       (forget AddCommGrpCat)).mp N.isSheaf
   -- the module is cartesian over every arrow which is flat on the underlying schemes
   have hflat : ∀ {U V : AffineCategory B S hS p} (g : U ⟶ V),
-      Flat ((toScheme B S hS p).map g) →
+      AlgebraicGeometry.Flat ((toScheme B S hS p).map g) →
         IsIso (restrictionBaseChange.{v, w, u, max m v w} N.val g.op) := by
     intro U V g hg
     obtain ⟨E, hfin, -, hEcov, hpres⟩ := hcov V
@@ -269,20 +271,20 @@ theorem isIso_restrictionBaseChange_of_isQuasicoherentOnSite_large
   -- an arbitrary arrow: descend along the pulled back covering, which is faithfully flat
   obtain ⟨E, hfin, hE, -, hpres⟩ := hcov X.unop
   let g : Y.unop ⟶ X.unop := f.unop
-  let K := (Scheme.precoverage @Flat).comap (toScheme B S hS p)
+  let K := (AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Flat).comap (toScheme B S hS p)
   have : K.IsStableUnderBaseChange := inferInstanceAs (Precoverage.IsStableUnderBaseChange
-    ((Scheme.precoverage flatMorphismsOfSchemes.{u}).comap (toScheme B S hS p)))
+    ((AlgebraicGeometry.Scheme.precoverage flatMorphismsOfSchemes.{u}).comap (toScheme B S hS p)))
   have he : E.presieve₀ ∈ K X.unop := by
-    change E.presieve₀.map (toScheme B S hS p) ∈ Scheme.precoverage @Flat _
+    change E.presieve₀.map (toScheme B S hS p) ∈ AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Flat _
     rwa [← PreZeroHypercover.presieve₀_map]
   have he' : (E.pullback₂ g).presieve₀ ∈ K Y.unop :=
     K.mem_coverings_of_isPullback _ he _ _ _
       (fun i => (IsPullback.of_hasPullback (E.f i) g).flip)
   have he'' : ((E.pullback₂ g).map (toScheme B S hS p)).presieve₀ ∈
-      Scheme.precoverage @Flat ((toScheme B S hS p).obj Y.unop) := by
+      AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Flat ((toScheme B S hS p).obj Y.unop) := by
     rw [PreZeroHypercover.presieve₀_map]
     exact he'
-  obtain ⟨-, hfl⟩ := (Scheme.presieve₀_mem_precoverage_iff _).mp he''
+  obtain ⟨-, hfl⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).mp he''
   have hff := faithfullyFlat_pi_map B S hS p R hR (E.pullback₂ g) hfin he''
   refine isIso_restrictionBaseChange_of_faithfullyFlat N.val f
     (fun k => op (pullback (E.f k) g)) (fun k => (pullback.snd (E.f k) g).op) hff
@@ -293,7 +295,7 @@ theorem isIso_restrictionBaseChange_of_isQuasicoherentOnSite_large
     rw [← op_comp, ← op_comp, pullback.condition]
   rw [hcomp]
   refine isIso_restrictionBaseChange_comp N.val _ _ (hflat _ ?_) ?_
-  · obtain ⟨-, hfl'⟩ := (Scheme.presieve₀_mem_precoverage_iff _).mp hE
+  · obtain ⟨-, hfl'⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).mp hE
     exact hfl' k
   · exact hcart _ (hpres k) (pullback.fst (E.f k) g) (𝟙 _) _ (by simp)
 
@@ -302,11 +304,11 @@ theorem isIso_restrictionBaseChange_of_isQuasicoherentOnSite_large
 isomorphism. The sections are first raised to a universe containing the site, where global
 presentations live, and bijectivity of the comparison descends back. -/
 theorem isIso_restrictionBaseChange_of_isQuasicoherentOnSite
-    (hp : p.IsFiberedInGroupoids) (τ : SiteKind)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind)
     (hRs : Presheaf.IsSheaf (𝒥 τ) (R ⋙ forget₂ CommRingCat RingCat))
     (F : SheafOfModules.{u}
       (⟨R ⋙ forget₂ CommRingCat RingCat, hRs⟩ : Sheaf (𝒥 τ) RingCat.{u}))
-    (hF : F.IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     {X Y : (AffineCategory B S hS p)ᵒᵖ} (f : X ⟶ Y) :
     IsIso (restrictionBaseChange.{v, w, u, u} F.val f) := by
   have h := isIso_restrictionBaseChange_of_isQuasicoherentOnSite_large.{u, v, w, u}
@@ -322,3 +324,4 @@ end Cartesian
 end AlgebraicGeometry.Stack.AffineCategory
 
 end
+end Stacks

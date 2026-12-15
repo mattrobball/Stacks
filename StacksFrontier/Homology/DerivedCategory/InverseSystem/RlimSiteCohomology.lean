@@ -42,6 +42,7 @@ functor of a composite with an exact equivalence on the left.
 * [Stacks Project, Tag 091A](https://stacks.math.columbia.edu/tag/091A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Limits
@@ -92,3 +93,4 @@ public noncomputable def diagramLimitAndRightDerivedIsoSiteCohomology
 end Rlim.ChaoticSite
 
 end
+end Stacks

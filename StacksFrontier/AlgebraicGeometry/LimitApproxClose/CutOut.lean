@@ -56,43 +56,46 @@ to anything in this file.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe v w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A diagram cut out by the images of a natural transformation is that transformation's
 source.** Here `V` is a compatible family of opens of `D` equal stagewise to the images
 of `ν`. -/
 noncomputable def compatibleOpensDiagramIso {J : Type w} [Category.{v} J]
-    {D E : J ⥤ Scheme.{u}} (ν : E ⟶ D) [∀ j, IsOpenImmersion (ν.app j)]
+    {D E : J ⥤ AlgebraicGeometry.Scheme.{u}} (ν : E ⟶ D) [∀ j, AlgebraicGeometry.IsOpenImmersion (ν.app j)]
     (V : ∀ j, (D.obj j).Opens) (hV : ∀ ⦃j k : J⦄ (u : j ⟶ k), D.map u ⁻¹ᵁ V k = V j)
     (hνV : ∀ j, (ν.app j).opensRange = V j) :
     E ≅ compatibleOpensDiagram D V hV :=
   NatIso.ofComponents
-    (fun j ↦ IsOpenImmersion.isoOfRangeEq (ν.app j) (V j).ι (by
-      rw [Scheme.Opens.range_ι, ← hνV j, Scheme.Hom.coe_opensRange]))
+    (fun j ↦ AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq (ν.app j) (V j).ι (by
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι, ← hνV j, AlgebraicGeometry.Scheme.Hom.coe_opensRange]))
     fun {j k} u ↦ by
-      refine (cancel_mono (Scheme.Opens.ι (V k))).mp ?_
-      rw [Category.assoc, IsOpenImmersion.isoOfRangeEq_hom_fac, Category.assoc,
-        Scheme.Hom.resLE_comp_ι, ← Category.assoc, IsOpenImmersion.isoOfRangeEq_hom_fac,
+      refine (cancel_mono (AlgebraicGeometry.Scheme.Opens.ι (V k))).mp ?_
+      rw [Category.assoc, AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac, Category.assoc,
+        AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, ← Category.assoc, AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac,
         ν.naturality u]
 
 /-- The defining equation of the components of
 `AlgebraicGeometry.compatibleOpensDiagramIso`. -/
 @[simp]
 lemma compatibleOpensDiagramIso_hom_app_ι {J : Type w} [Category.{v} J]
-    {D E : J ⥤ Scheme.{u}} (ν : E ⟶ D) [∀ j, IsOpenImmersion (ν.app j)]
+    {D E : J ⥤ AlgebraicGeometry.Scheme.{u}} (ν : E ⟶ D) [∀ j, AlgebraicGeometry.IsOpenImmersion (ν.app j)]
     (V : ∀ j, (D.obj j).Opens) (hV : ∀ ⦃j k : J⦄ (u : j ⟶ k), D.map u ⁻¹ᵁ V k = V j)
     (hνV : ∀ j, (ν.app j).opensRange = V j) (j : J) :
     (compatibleOpensDiagramIso ν V hV hνV).hom.app j ≫ (V j).ι = ν.app j :=
-  IsOpenImmersion.isoOfRangeEq_hom_fac (ν.app j) ((V j).ι)
-    (by rw [Scheme.Opens.range_ι, ← hνV j, Scheme.Hom.coe_opensRange])
+  AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac (ν.app j) ((V j).ι)
+    (by rw [AlgebraicGeometry.Scheme.Opens.range_ι, ← hνV j, AlgebraicGeometry.Scheme.Hom.coe_opensRange])
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
-variable {W X Y : Scheme.{u}} (f : W ⟶ X) (g : W ⟶ Y) [IsOpenImmersion f] [IsOpenImmersion g]
+variable {W X Y : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ X) (g : W ⟶ Y) [AlgebraicGeometry.IsOpenImmersion f] [AlgebraicGeometry.IsOpenImmersion g]
 
 /-- **Inside a glueing the two legs meet exactly in the image of the common open subscheme.** -/
 lemma gluePair_opensRange_inf :
@@ -102,17 +105,17 @@ lemma gluePair_opensRange_inf :
   · obtain ⟨p, hp⟩ := ht.1
     obtain ⟨q, hq⟩ := ht.2
     obtain ⟨z, hzp, -⟩ := (gluePairInl_eq_gluePairInr_iff f g).mp (hp.trans hq.symm)
-    exact ⟨z, by rw [Scheme.Hom.comp_apply, hzp, hp]⟩
+    exact ⟨z, by rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hzp, hp]⟩
   · obtain ⟨z, rfl⟩ := ht
-    refine ⟨⟨f z, (Scheme.Hom.comp_apply _ _ _).symm⟩, ⟨g z, ?_⟩⟩
-    rw [← Scheme.Hom.comp_apply, ← gluePair_condition f g, Scheme.Hom.comp_apply]
+    refine ⟨⟨f z, (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).symm⟩, ⟨g z, ?_⟩⟩
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← gluePair_condition f g, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 end Scheme
 
 section Functor
 
-variable {J : Type w} [Category.{v} J] {Dw Dx Dy : J ⥤ Scheme.{u}} (α : Dw ⟶ Dx) (β : Dw ⟶ Dy)
-  [∀ j, IsOpenImmersion (α.app j)] [∀ j, IsOpenImmersion (β.app j)]
+variable {J : Type w} [Category.{v} J] {Dw Dx Dy : J ⥤ AlgebraicGeometry.Scheme.{u}} (α : Dw ⟶ Dx) (β : Dw ⟶ Dy)
+  [∀ j, AlgebraicGeometry.IsOpenImmersion (α.app j)] [∀ j, AlgebraicGeometry.IsOpenImmersion (β.app j)]
   (hα : ∀ ⦃j k : J⦄ (u : j ⟶ k), Dx.map u ⁻¹ᵁ (α.app k).opensRange = (α.app j).opensRange)
   (hβ : ∀ ⦃j k : J⦄ (u : j ⟶ k), Dy.map u ⁻¹ᵁ (β.app k).opensRange = (β.app j).opensRange)
 
@@ -158,8 +161,8 @@ noncomputable def gluePairFunctorInrIso :
 /-- Each component of the composite of `α` with the first leg of the glued diagram is an open
 immersion. -/
 instance isOpenImmersion_comp_gluePairFunctorInl_app (j : J) :
-    IsOpenImmersion ((α ≫ gluePairFunctorInl α β).app j) :=
-  inferInstanceAs (IsOpenImmersion (α.app j ≫ (gluePairFunctorInl α β).app j))
+    AlgebraicGeometry.IsOpenImmersion ((α ≫ gluePairFunctorInl α β).app j) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (α.app j ≫ (gluePairFunctorInl α β).app j))
 
 /-- **The subdiagram of the glued stages cut out by the intersection of the two legs is the
 common diagram.** -/
@@ -174,3 +177,4 @@ noncomputable def gluePairFunctorInterIso :
 end Functor
 
 end AlgebraicGeometry
+end Stacks

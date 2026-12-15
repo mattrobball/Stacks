@@ -39,9 +39,10 @@ quasi-inverse: the round trip through `prod.lift` replaces an object `(T, a, b, 
 two components lie over `T`, so the unit would carry those anyway.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -185,3 +186,4 @@ instance instIsEquivalenceSliceProd : (sliceProd U V).IsEquivalence :=
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

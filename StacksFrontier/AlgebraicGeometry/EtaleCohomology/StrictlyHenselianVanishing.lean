@@ -134,7 +134,7 @@ private theorem exists_residue_compatible_retraction
 
 private theorem etale_section_unique
     {R : Type u} [CommRing R] [IsLocalRing R]
-    (s : GeometricPoint (Spec (.of R)))
+    (s : AlgebraicGeometry.GeometricPoint (Spec (.of R)))
     (hs : s.LiesOver (IsLocalRing.closedPoint R))
     (T : Scheme.{u}) (g : T ⟶ Spec (.of R)) [Etale g]
     (t₁ t₂ : Spec (.of R) ⟶ T)
@@ -181,7 +181,7 @@ private theorem etale_section_unique
 private theorem exists_etale_section
     {R : Type u} [CommRing R] [HenselianLocalRing R]
     [IsSepClosed (IsLocalRing.ResidueField R)]
-    (s : GeometricPoint (Spec (.of R)))
+    (s : AlgebraicGeometry.GeometricPoint (Spec (.of R)))
     (hs : s.LiesOver (IsLocalRing.closedPoint R))
     (T : Scheme.{u}) (g : T ⟶ Spec (.of R)) [Etale g]
     (x : s.source ⟶ T) (hx : x ≫ g = s.hom) :
@@ -265,43 +265,43 @@ private theorem exists_etale_section
     _ = z ≫ j := by rw [hpoint]
     _ = x := hz
 
-variable (B : BigEtaleSite.{u}) (R : Type u) [CommRing R]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (R : Type u) [CommRing R]
   (hS : B.Contains (Spec (.of R)))
-  (s : GeometricPoint (Spec (.of R)))
+  (s : AlgebraicGeometry.GeometricPoint (Spec (.of R)))
 
 /-- The final object of the small étale site, equipped with the chosen lift of
 the geometric point, is an étale neighborhood. -/
 public def finalNeighborhood :
-    (geometricPointFiber B (Spec (.of R)) hS s).Elements :=
-  Functor.elementsMk _ (SmallEtale.final B (Spec (.of R)) hS)
-    ⟨s.hom, by simp [SmallEtale.final]⟩
+    (AlgebraicGeometry.geometricPointFiber B (Spec (.of R)) hS s).Elements :=
+  Functor.elementsMk _ (AlgebraicGeometry.SmallEtale.final B (Spec (.of R)) hS)
+    ⟨s.hom, by simp [AlgebraicGeometry.SmallEtale.final]⟩
 
 /-- The canonical map from global sections to the stalk at a geometric point. -/
 public def globalSectionsToEtaleStalk
-    [HasWeakSheafify (SmallEtale.topology B (Spec (.of R)) hS)
+    [HasWeakSheafify (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS)
       (Type (u + 1))]
-    (F : Sheaf (SmallEtale.topology B (Spec (.of R)) hS)
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS)
       (Type (u + 1))) :
-    (Sheaf.Γ (SmallEtale.topology B (Spec (.of R)) hS)
+    (Sheaf.Γ (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS)
       (Type (u + 1))).obj F ⟶
-      etaleStalk B (Spec (.of R)) hS s F.obj :=
+      AlgebraicGeometry.etaleStalk B (Spec (.of R)) hS s F.obj :=
   (Sheaf.ΓNatIsoSheafSections
-      (SmallEtale.topology B (Spec (.of R)) hS)
+      (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS)
       (Type (u + 1))
-      (SmallEtale.finalIsTerminal B (Spec (.of R)) hS)).hom.app F ≫
+      (AlgebraicGeometry.SmallEtale.finalIsTerminal B (Spec (.of R)) hS)).hom.app F ≫
     colimit.ι
       ((Functor.Elements.π
-        (geometricPointFiber B (Spec (.of R)) hS s)).op ⋙ F.obj)
+        (AlgebraicGeometry.geometricPointFiber B (Spec (.of R)) hS s)).op ⋙ F.obj)
       (op (finalNeighborhood B R hS s))
 
 private noncomputable def finalToNeighborhood
-    (B : BigEtaleSite.{u}) (R : Type u) [CommRing R]
-    (hS : B.Contains (Spec (.of R))) (s : GeometricPoint (Spec (.of R)))
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (R : Type u) [CommRing R]
+    (hS : B.Contains (Spec (.of R))) (s : AlgebraicGeometry.GeometricPoint (Spec (.of R)))
     [StrictlyHenselianLocalRing R]
     (hs : s.LiesOver (IsLocalRing.closedPoint R))
-    (U : (geometricPointFiber B (Spec (.of R)) hS s).Elements) :
+    (U : (AlgebraicGeometry.geometricPointFiber B (Spec (.of R)) hS s).Elements) :
     finalNeighborhood B R hS s ⟶ U := by
-  let T := (SmallEtale.toScheme B (Spec (.of R)) hS).obj U.obj
+  let T := (AlgebraicGeometry.SmallEtale.toScheme B (Spec (.of R)) hS).obj U.obj
   let g : T ⟶ Spec (.of R) := B.inclusion.map U.obj.obj.hom
   letI : Etale g := U.obj.property
   let hex := exists_etale_section s hs T g U.val.val U.val.property
@@ -316,93 +316,93 @@ private noncomputable def finalToNeighborhood
     apply B.inclusion.map_injective
     rw [Functor.map_comp, hfB]
     exact htbase
-  let fOver : (SmallEtale.inclusion B (Spec (.of R)) hS).obj
-      (SmallEtale.final B (Spec (.of R)) hS) ⟶
-      (SmallEtale.inclusion B (Spec (.of R)) hS).obj U.obj :=
+  let fOver : (AlgebraicGeometry.SmallEtale.inclusion B (Spec (.of R)) hS).obj
+      (AlgebraicGeometry.SmallEtale.final B (Spec (.of R)) hS) ⟶
+      (AlgebraicGeometry.SmallEtale.inclusion B (Spec (.of R)) hS).obj U.obj :=
     Over.homMk fB hover
-  let f : (SmallEtale.final B (Spec (.of R)) hS) ⟶ U.obj :=
-    (SmallEtale.inclusion B (Spec (.of R)) hS).preimage fOver
-  have hmap : (SmallEtale.inclusion B (Spec (.of R)) hS).map f = fOver :=
-    (SmallEtale.inclusion B (Spec (.of R)) hS).map_preimage fOver
-  have hf : (SmallEtale.toScheme B (Spec (.of R)) hS).map f = t := by
+  let f : (AlgebraicGeometry.SmallEtale.final B (Spec (.of R)) hS) ⟶ U.obj :=
+    (AlgebraicGeometry.SmallEtale.inclusion B (Spec (.of R)) hS).preimage fOver
+  have hmap : (AlgebraicGeometry.SmallEtale.inclusion B (Spec (.of R)) hS).map f = fOver :=
+    (AlgebraicGeometry.SmallEtale.inclusion B (Spec (.of R)) hS).map_preimage fOver
+  have hf : (AlgebraicGeometry.SmallEtale.toScheme B (Spec (.of R)) hS).map f = t := by
     change B.inclusion.map
       ((Over.forget (B.obj (Spec (.of R)) hS)).map
-        ((SmallEtale.inclusion B (Spec (.of R)) hS).map f)) = t
+        ((AlgebraicGeometry.SmallEtale.inclusion B (Spec (.of R)) hS).map f)) = t
     rw [hmap]
     exact hfB
   refine Functor.Elements.homMk (x := finalNeighborhood B R hS s) (y := U) f ?_
   apply Subtype.ext
-  change s.hom ≫ (SmallEtale.toScheme B (Spec (.of R)) hS).map f = U.val.val
+  change s.hom ≫ (AlgebraicGeometry.SmallEtale.toScheme B (Spec (.of R)) hS).map f = U.val.val
   rw [hf]
   exact htpoint
 
 /-- A morphism of the small étale site is a morphism of schemes over the structure maps. -/
-private theorem toScheme_map_comp_structure {X Y : SmallEtale B (Spec (.of R)) hS} (f : X ⟶ Y) :
-    (SmallEtale.toScheme B (Spec (.of R)) hS).map f ≫ B.inclusion.map Y.obj.hom =
+private theorem toScheme_map_comp_structure {X Y : AlgebraicGeometry.SmallEtale B (Spec (.of R)) hS} (f : X ⟶ Y) :
+    (AlgebraicGeometry.SmallEtale.toScheme B (Spec (.of R)) hS).map f ≫ B.inclusion.map Y.obj.hom =
       B.inclusion.map X.obj.hom := by
-  change B.inclusion.map ((SmallEtale.inclusion B (Spec (.of R)) hS).map f).left ≫
+  change B.inclusion.map ((AlgebraicGeometry.SmallEtale.inclusion B (Spec (.of R)) hS).map f).left ≫
     B.inclusion.map Y.obj.hom = _
   rw [← Functor.map_comp]
-  exact congrArg B.inclusion.map (Over.w ((SmallEtale.inclusion B (Spec (.of R)) hS).map f))
+  exact congrArg B.inclusion.map (Over.w ((AlgebraicGeometry.SmallEtale.inclusion B (Spec (.of R)) hS).map f))
 
 private noncomputable def finalNeighborhood_initial
-    (B : BigEtaleSite.{u}) (R : Type u) [CommRing R]
-    (hS : B.Contains (Spec (.of R))) (s : GeometricPoint (Spec (.of R)))
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (R : Type u) [CommRing R]
+    (hS : B.Contains (Spec (.of R))) (s : AlgebraicGeometry.GeometricPoint (Spec (.of R)))
     [StrictlyHenselianLocalRing R]
     (hs : s.LiesOver (IsLocalRing.closedPoint R)) :
     IsInitial (finalNeighborhood B R hS s) := by
   refine IsInitial.ofUniqueHom (fun U => finalToNeighborhood B R hS s hs U) ?_
   intro U m
-  let T := (SmallEtale.toScheme B (Spec (.of R)) hS).obj U.obj
+  let T := (AlgebraicGeometry.SmallEtale.toScheme B (Spec (.of R)) hS).obj U.obj
   let g : T ⟶ Spec (.of R) := B.inclusion.map U.obj.obj.hom
   let : Etale g := U.obj.property
   let f := finalToNeighborhood B R hS s hs U
   have hbase (k : finalNeighborhood B R hS s ⟶ U) :
-      (SmallEtale.toScheme B (Spec (.of R)) hS).map k.hom ≫ g = 𝟙 (Spec (.of R)) := by
+      (AlgebraicGeometry.SmallEtale.toScheme B (Spec (.of R)) hS).map k.hom ≫ g = 𝟙 (Spec (.of R)) := by
     rw [toScheme_map_comp_structure]
-    simp [finalNeighborhood, SmallEtale.final]
+    simp [finalNeighborhood, AlgebraicGeometry.SmallEtale.final]
   have hmPoint : s.hom ≫
-      (SmallEtale.toScheme B (Spec (.of R)) hS).map m.hom = U.val.val :=
+      (AlgebraicGeometry.SmallEtale.toScheme B (Spec (.of R)) hS).map m.hom = U.val.val :=
     congrArg Subtype.val m.map_val
   have hfPoint : s.hom ≫
-      (SmallEtale.toScheme B (Spec (.of R)) hS).map f.hom = U.val.val :=
+      (AlgebraicGeometry.SmallEtale.toScheme B (Spec (.of R)) hS).map f.hom = U.val.val :=
     congrArg Subtype.val f.map_val
   have heq := etale_section_unique s hs T g
-    ((SmallEtale.toScheme B (Spec (.of R)) hS).map m.hom)
-    ((SmallEtale.toScheme B (Spec (.of R)) hS).map f.hom)
+    ((AlgebraicGeometry.SmallEtale.toScheme B (Spec (.of R)) hS).map m.hom)
+    ((AlgebraicGeometry.SmallEtale.toScheme B (Spec (.of R)) hS).map f.hom)
     (hbase m) (hbase f) (by rw [hmPoint, hfPoint])
   apply Functor.Elements.hom_ext
-  exact (SmallEtale.toScheme B (Spec (.of R)) hS).map_injective heq
+  exact (AlgebraicGeometry.SmallEtale.toScheme B (Spec (.of R)) hS).map_injective heq
 
 /-- The final object of the small étale site, with its canonical lift of the geometric point,
 is initial among the étale neighbourhoods of that point: the lift extends to a section of the
 structure morphism of any neighbourhood, uniquely. -/
 public theorem nonempty_isInitial_finalNeighborhood
-    (B : BigEtaleSite.{u}) (R : Type u) [CommRing R]
-    (hS : B.Contains (Spec (.of R))) (s : GeometricPoint (Spec (.of R)))
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (R : Type u) [CommRing R]
+    (hS : B.Contains (Spec (.of R))) (s : AlgebraicGeometry.GeometricPoint (Spec (.of R)))
     [StrictlyHenselianLocalRing R]
     (hs : s.LiesOver (IsLocalRing.closedPoint R)) :
     Nonempty (IsInitial (finalNeighborhood B R hS s)) :=
   ⟨finalNeighborhood_initial B R hS s hs⟩
 
 private noncomputable def smallEtalePoint
-    (B : BigEtaleSite.{u}) (R : Type u) [CommRing R]
-    (hS : B.Contains (Spec (.of R))) (s : GeometricPoint (Spec (.of R)))
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (R : Type u) [CommRing R]
+    (hS : B.Contains (Spec (.of R))) (s : AlgebraicGeometry.GeometricPoint (Spec (.of R)))
     [StrictlyHenselianLocalRing R]
     (hs : s.LiesOver (IsLocalRing.closedPoint R)) :
-    (SmallEtale.topology B (Spec (.of R)) hS).Point where
-  fiber := geometricPointFiber B (Spec (.of R)) hS s
+    (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS).Point where
+  fiber := AlgebraicGeometry.geometricPointFiber B (Spec (.of R)) hS s
   isCofiltered := by
     let I := finalNeighborhood B R hS s
     have hI := finalNeighborhood_initial B R hS s hs
     let : IsCofilteredOrEmpty
-        (geometricPointFiber B (Spec (.of R)) hS s).Elements := {
+        (AlgebraicGeometry.geometricPointFiber B (Spec (.of R)) hS s).Elements := {
       cone_objs := fun X Y => ⟨I, hI.to X, hI.to Y, trivial⟩
       cone_maps := by
         intro X Y f g
         exact ⟨I, hI.to X, hI.hom_ext _ _⟩
     }
-    let : Nonempty (geometricPointFiber B (Spec (.of R)) hS s).Elements := ⟨I⟩
+    let : Nonempty (AlgebraicGeometry.geometricPointFiber B (Spec (.of R)) hS s).Elements := ⟨I⟩
     exact IsCofiltered.mk
   initiallySmall := inferInstance
   jointly_surjective := by
@@ -410,20 +410,20 @@ private noncomputable def smallEtalePoint
     induction hmem with
     | of X P hR =>
         obtain ⟨E, hEq, hCover⟩ := hR
-        let iSmall := SmallEtale.inclusion B (Spec (.of R)) hS
-        let iOver := BigEtaleOver.forget B (Spec (.of R)) hS
-        let toSch := (iSmall ⋙ iOver) ⋙ schemeBelowInclusion B.cutoff
+        let iSmall := AlgebraicGeometry.SmallEtale.inclusion B (Spec (.of R)) hS
+        let iOver := AlgebraicGeometry.BigEtaleOver.forget B (Spec (.of R)) hS
+        let toSch := (iSmall ⋙ iOver) ⋙ AlgebraicGeometry.schemeBelowInclusion B.cutoff
         let fS := fun i : E.I₀ => toSch.map (E.f i)
         have hB : B.IsCovering ⟨(iSmall ⋙ iOver).obj X,
             E.map (iSmall ⋙ iOver)⟩ := hCover
         have hFam : Presieve.ofArrows (fun i => toSch.obj (E.X i)) fS ∈
             Scheme.etalePrecoverage (toSch.obj X) := by
-          have hEtale := BigEtaleSite.IsCovering.etale hB
-          simpa [IsEtaleCovering, Scheme.etalePrecoverage,
+          have hEtale := AlgebraicGeometry.BigEtaleSite.IsCovering.etale hB
+          simpa [AlgebraicGeometry.IsEtaleCovering, Scheme.etalePrecoverage,
             PreZeroHypercover.presieve₀, PreZeroHypercover.map,
-            SmallEtale.toScheme, BigEtaleOver.toScheme,
-            BigEtaleOver.forget, SmallEtale.inclusion,
-            schemeBelowInclusion, Functor.comp_obj, Functor.comp_map,
+            AlgebraicGeometry.SmallEtale.toScheme, AlgebraicGeometry.BigEtaleOver.toScheme,
+            AlgebraicGeometry.BigEtaleOver.forget, AlgebraicGeometry.SmallEtale.inclusion,
+            AlgebraicGeometry.schemeBelowInclusion, Functor.comp_obj, Functor.comp_map,
             iSmall, iOver, toSch, fS] using hEtale
         have hCoverPoint := (Scheme.ofArrows_mem_precoverage_iff (@Etale)).mp hFam
         obtain ⟨i, ⟨y, hy⟩⟩ := hCoverPoint.1 (x.val default)
@@ -443,43 +443,43 @@ private noncomputable def smallEtalePoint
     | top X =>
         exact ⟨X, 𝟙 X, by simp, x, by simp⟩
     | pullback X S hCover Y f h =>
-        obtain ⟨Z, g, hmem, z, hz⟩ := h ((geometricPointFiber B
+        obtain ⟨Z, g, hmem, z, hz⟩ := h ((AlgebraicGeometry.geometricPointFiber B
           (Spec (.of R)) hS s).map f x)
         let Q := pullback f g
         let pY : Q ⟶ Y := pullback.fst f g
         let pZ : Q ⟶ Z := pullback.snd f g
-        have hcompat : z.val ≫ (SmallEtale.toScheme B
+        have hcompat : z.val ≫ (AlgebraicGeometry.SmallEtale.toScheme B
             (Spec (.of R)) hS).map g =
-            x.val ≫ (SmallEtale.toScheme B (Spec (.of R)) hS).map f :=
+            x.val ≫ (AlgebraicGeometry.SmallEtale.toScheme B (Spec (.of R)) hS).map f :=
           congrArg Subtype.val hz
         let c : PullbackCone
-            ((SmallEtale.toScheme B (Spec (.of R)) hS).map f)
-            ((SmallEtale.toScheme B (Spec (.of R)) hS).map g) :=
+            ((AlgebraicGeometry.SmallEtale.toScheme B (Spec (.of R)) hS).map f)
+            ((AlgebraicGeometry.SmallEtale.toScheme B (Spec (.of R)) hS).map g) :=
           PullbackCone.mk x.val z.val hcompat.symm
         let hlim : IsLimit ((pullback.cone f g).map
-            (SmallEtale.toScheme B (Spec (.of R)) hS)) :=
+            (AlgebraicGeometry.SmallEtale.toScheme B (Spec (.of R)) hS)) :=
           ((pullback.cone f g).isLimitMapConeEquiv
-            (SmallEtale.toScheme B (Spec (.of R)) hS)).toFun
-            (isLimitOfPreserves (SmallEtale.toScheme B
+            (AlgebraicGeometry.SmallEtale.toScheme B (Spec (.of R)) hS)).toFun
+            (isLimitOfPreserves (AlgebraicGeometry.SmallEtale.toScheme B
               (Spec (.of R)) hS) (pullback.isLimit f g))
-        let q : s.source ⟶ (SmallEtale.toScheme B
+        let q : s.source ⟶ (AlgebraicGeometry.SmallEtale.toScheme B
             (Spec (.of R)) hS).obj Q := hlim.lift c
-        have hqY : q ≫ (SmallEtale.toScheme B
+        have hqY : q ≫ (AlgebraicGeometry.SmallEtale.toScheme B
             (Spec (.of R)) hS).map pY = x.val :=
           hlim.fac c WalkingCospan.left
-        have hqZ : q ≫ (SmallEtale.toScheme B
+        have hqZ : q ≫ (AlgebraicGeometry.SmallEtale.toScheme B
             (Spec (.of R)) hS).map pZ = z.val :=
           hlim.fac c WalkingCospan.right
         have hqbase : q ≫ B.inclusion.map Q.obj.hom = s.hom := by
           calc
             q ≫ B.inclusion.map Q.obj.hom =
-                q ≫ (SmallEtale.toScheme B (Spec (.of R)) hS).map pY ≫
+                q ≫ (AlgebraicGeometry.SmallEtale.toScheme B (Spec (.of R)) hS).map pY ≫
                   B.inclusion.map Y.obj.hom := by rw [toScheme_map_comp_structure]
             _ = x.val ≫ B.inclusion.map Y.obj.hom := by rw [← Category.assoc, hqY]
             _ = s.hom := x.property
-        let qx : (geometricPointFiber B
+        let qx : (AlgebraicGeometry.geometricPointFiber B
             (Spec (.of R)) hS s).obj Q := ⟨q, hqbase⟩
-        have hqpoint : ((geometricPointFiber B
+        have hqpoint : ((AlgebraicGeometry.geometricPointFiber B
             (Spec (.of R)) hS s).map pY) qx = x :=
           Subtype.ext hqY
         refine ⟨Q, pY, ?_, qx, hqpoint⟩
@@ -491,15 +491,15 @@ private noncomputable def smallEtalePoint
         refine ⟨Z, g ≫ f, ?_, z, ?_⟩
         · rw [Sieve.pullback_apply] at hTf
           simpa [Category.assoc] using hTf
-        · change ((geometricPointFiber B
+        · change ((AlgebraicGeometry.geometricPointFiber B
             (Spec (.of R)) hS s).map f)
-            (((geometricPointFiber B
+            (((AlgebraicGeometry.geometricPointFiber B
               (Spec (.of R)) hS s).map g) z) = x
           rw [hz, hy]
 
 private noncomputable def closedGeometricPoint
     (R : Type u) [CommRing R] [IsLocalRing R] :
-    GeometricPoint (Spec (.of R)) :=
+    AlgebraicGeometry.GeometricPoint (Spec (.of R)) :=
   ⟨AlgebraicClosure (IsLocalRing.ResidueField R),
     Spec.map (CommRingCat.ofHom
       ((algebraMap (IsLocalRing.ResidueField R)
@@ -509,7 +509,7 @@ private noncomputable def closedGeometricPoint
 private theorem closedGeometricPoint_liesOver
     (R : Type u) [CommRing R] [IsLocalRing R] :
     (closedGeometricPoint R).LiesOver (IsLocalRing.closedPoint R) := by
-  dsimp only [GeometricPoint.LiesOver, closedGeometricPoint]
+  dsimp only [AlgebraicGeometry.GeometricPoint.LiesOver, closedGeometricPoint]
   let K := IsLocalRing.ResidueField R
   let Ω := AlgebraicClosure K
   let f : R →+* Ω := (algebraMap K Ω).comp (IsLocalRing.residue R)
@@ -526,30 +526,30 @@ private theorem closedGeometricPoint_liesOver
   exact hf
 
 private noncomputable def closedPointEtalePoint
-    (B : BigEtaleSite.{u}) (R : Type u) [CommRing R]
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (R : Type u) [CommRing R]
     (hS : B.Contains (Spec (.of R)))
-    (s : GeometricPoint (Spec (.of R)))
+    (s : AlgebraicGeometry.GeometricPoint (Spec (.of R)))
     [StrictlyHenselianLocalRing R]
     (hs : s.LiesOver (IsLocalRing.closedPoint R)) :
     CategoryTheory.GrothendieckTopology.Point.{u}
-      (SmallEtale.topology B (Spec (.of R)) hS) :=
+      (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS) :=
   smallEtalePoint B R hS s hs
 
 /-- On a strictly henselian local ring, restriction to the final object followed by the colimit
 inclusion at the final neighbourhood is an isomorphism. -/
 private theorem isIso_sections_final_comp_colimit_ι
     [StrictlyHenselianLocalRing R] (hs : s.LiesOver (IsLocalRing.closedPoint R))
-    {C : Type*} [Category C] [HasWeakSheafify (SmallEtale.topology B (Spec (.of R)) hS) C]
-    (F : Sheaf (SmallEtale.topology B (Spec (.of R)) hS) C)
-    [HasColimit ((Functor.Elements.π (geometricPointFiber B (Spec (.of R)) hS s)).op ⋙ F.obj)] :
-    IsIso ((Sheaf.ΓNatIsoSheafSections (SmallEtale.topology B (Spec (.of R)) hS) C
-        (SmallEtale.finalIsTerminal B (Spec (.of R)) hS)).hom.app F ≫
-      colimit.ι ((Functor.Elements.π (geometricPointFiber B (Spec (.of R)) hS s)).op ⋙ F.obj)
+    {C : Type*} [Category C] [HasWeakSheafify (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS) C]
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS) C)
+    [HasColimit ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B (Spec (.of R)) hS s)).op ⋙ F.obj)] :
+    IsIso ((Sheaf.ΓNatIsoSheafSections (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS) C
+        (AlgebraicGeometry.SmallEtale.finalIsTerminal B (Spec (.of R)) hS)).hom.app F ≫
+      colimit.ι ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B (Spec (.of R)) hS s)).op ⋙ F.obj)
         (op (finalNeighborhood B R hS s))) := by
-  have hΓ : IsIso ((Sheaf.ΓNatIsoSheafSections (SmallEtale.topology B (Spec (.of R)) hS) C
-      (SmallEtale.finalIsTerminal B (Spec (.of R)) hS)).hom.app F) := inferInstance
+  have hΓ : IsIso ((Sheaf.ΓNatIsoSheafSections (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS) C
+      (AlgebraicGeometry.SmallEtale.finalIsTerminal B (Spec (.of R)) hS)).hom.app F) := inferInstance
   have hι : IsIso (colimit.ι ((Functor.Elements.π
-      (geometricPointFiber B (Spec (.of R)) hS s)).op ⋙ F.obj) (op (finalNeighborhood B R hS s))) :=
+      (AlgebraicGeometry.geometricPointFiber B (Spec (.of R)) hS s)).op ⋙ F.obj) (op (finalNeighborhood B R hS s))) :=
     (colimit.isColimit _).isIso_ι_app_of_isTerminal _
       (IsInitial.op _ (finalNeighborhood_initial B R hS s hs))
   exact Iso.isIso_hom ((@asIso _ _ _ _ _ hΓ) ≪≫ (@asIso _ _ _ _ _ hι))
@@ -561,38 +561,38 @@ map is an isomorphism for every sheaf of sets. -/
 public theorem isIso_globalSectionsToEtaleStalk
     [StrictlyHenselianLocalRing R]
     (hs : s.LiesOver (IsLocalRing.closedPoint R))
-    [HasWeakSheafify (SmallEtale.topology B (Spec (.of R)) hS)
+    [HasWeakSheafify (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS)
       (Type (u + 1))]
-    (F : Sheaf (SmallEtale.topology B (Spec (.of R)) hS)
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS)
       (Type (u + 1))) :
     IsIso (globalSectionsToEtaleStalk B R hS s F) := by
   exact isIso_sections_final_comp_colimit_ι B R hS s hs F
 
 private noncomputable def globalSectionsToPointFiber
-    (B : BigEtaleSite.{u}) (R : Type u) [CommRing R]
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (R : Type u) [CommRing R]
     (hS : B.Contains (Spec (.of R)))
-    (s : GeometricPoint (Spec (.of R)))
+    (s : AlgebraicGeometry.GeometricPoint (Spec (.of R)))
     [StrictlyHenselianLocalRing R]
     (hs : s.LiesOver (IsLocalRing.closedPoint R))
-    [HasSheafify (SmallEtale.topology B (Spec (.of R)) hS)
+    [HasSheafify (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS)
       AddCommGrpCat.{u + 1}] :
-    Sheaf.Γ (SmallEtale.topology B (Spec (.of R)) hS)
+    Sheaf.Γ (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS)
       AddCommGrpCat.{u + 1} ⟶
     (closedPointEtalePoint B R hS s hs).sheafFiber.{u, u, u + 1, u + 1, u + 2}
       (A := AddCommGrpCat.{u + 1}) := by
-  let J := SmallEtale.topology B (Spec (.of R)) hS
-  let T := SmallEtale.final B (Spec (.of R)) hS
+  let J := AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS
+  let T := AlgebraicGeometry.SmallEtale.final B (Spec (.of R)) hS
   let I := finalNeighborhood B R hS s
   refine {
     app F := (Sheaf.ΓNatIsoSheafSections J AddCommGrpCat.{u + 1}
-      (SmallEtale.finalIsTerminal B (Spec (.of R)) hS)).hom.app F ≫
+      (AlgebraicGeometry.SmallEtale.finalIsTerminal B (Spec (.of R)) hS)).hom.app F ≫
       colimit.ι ((Functor.Elements.π
-        (geometricPointFiber B (Spec (.of R)) hS s)).op ⋙ F.obj)
+        (AlgebraicGeometry.geometricPointFiber B (Spec (.of R)) hS s)).op ⋙ F.obj)
         (op I)
     naturality := ?_ }
   intro F G f
   let γ := Sheaf.ΓNatIsoSheafSections J AddCommGrpCat.{u + 1}
-    (SmallEtale.finalIsTerminal B (Spec (.of R)) hS)
+    (AlgebraicGeometry.SmallEtale.finalIsTerminal B (Spec (.of R)) hS)
   let Φ := closedPointEtalePoint B R hS s hs
   have hobj : I.obj = T := by rfl
   let x : Φ.fiber.obj T := hobj ▸ I.val
@@ -610,27 +610,27 @@ private noncomputable def globalSectionsToPointFiber
           simp [T, sheafSections]
 
 private theorem isIso_globalSectionsToPointFiber_app
-    (B : BigEtaleSite.{u}) (R : Type u) [CommRing R]
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (R : Type u) [CommRing R]
     (hS : B.Contains (Spec (.of R)))
-    (s : GeometricPoint (Spec (.of R)))
+    (s : AlgebraicGeometry.GeometricPoint (Spec (.of R)))
     [StrictlyHenselianLocalRing R]
     (hs : s.LiesOver (IsLocalRing.closedPoint R))
-    [HasSheafify (SmallEtale.topology B (Spec (.of R)) hS)
+    [HasSheafify (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS)
       AddCommGrpCat.{u + 1}]
-    (F : Sheaf (SmallEtale.topology B (Spec (.of R)) hS)
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS)
       AddCommGrpCat.{u + 1}) :
     IsIso ((globalSectionsToPointFiber B R hS s hs).app F) := by
   exact isIso_sections_final_comp_colimit_ι B R hS s hs F
 
 private noncomputable def globalSectionsIsoPointFiber
-    (B : BigEtaleSite.{u}) (R : Type u) [CommRing R]
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (R : Type u) [CommRing R]
     (hS : B.Contains (Spec (.of R)))
-    (s : GeometricPoint (Spec (.of R)))
+    (s : AlgebraicGeometry.GeometricPoint (Spec (.of R)))
     [StrictlyHenselianLocalRing R]
     (hs : s.LiesOver (IsLocalRing.closedPoint R))
-    [HasSheafify (SmallEtale.topology B (Spec (.of R)) hS)
+    [HasSheafify (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS)
       AddCommGrpCat.{u + 1}] :
-    Sheaf.Γ (SmallEtale.topology B (Spec (.of R)) hS)
+    Sheaf.Γ (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS)
       AddCommGrpCat.{u + 1} ≅
     (closedPointEtalePoint B R hS s hs).sheafFiber.{u, u, u + 1, u + 1, u + 2}
       (A := AddCommGrpCat.{u + 1}) :=
@@ -647,10 +647,10 @@ scheme are exact. As a right adjoint, this functor already preserves limits. -/
 @[stacks 03QO "exactness of global sections"]
 public instance globalSections_preservesFiniteColimits
     [StrictlyHenselianLocalRing R]
-    [HasSheafify (SmallEtale.topology B (Spec (.of R)) hS)
+    [HasSheafify (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS)
       AddCommGrpCat.{u + 1}] :
     PreservesFiniteColimits
-      (Sheaf.Γ (SmallEtale.topology B (Spec (.of R)) hS)
+      (Sheaf.Γ (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS)
         AddCommGrpCat.{u + 1}) := by
   let s := closedGeometricPoint R
   have hs : s.LiesOver (IsLocalRing.closedPoint R) := closedGeometricPoint_liesOver R
@@ -665,26 +665,26 @@ henselian local scheme vanishes. -/
   sga "4 VIII 8.6" "strictly henselian, p≥1"]
 public theorem subsingleton_etaleCohomology
     [StrictlyHenselianLocalRing R]
-    [HasSheafify (SmallEtale.topology B (Spec (.of R)) hS)
+    [HasSheafify (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS)
       AddCommGrpCat.{u + 1}]
-    [HasExt.{w} (Sheaf (SmallEtale.topology B (Spec (.of R)) hS)
+    [HasExt.{w} (Sheaf (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS)
       AddCommGrpCat.{u + 1})]
-    (F : Sheaf (SmallEtale.topology B (Spec (.of R)) hS)
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS)
       AddCommGrpCat.{u + 1}) (p : ℕ) (hp : 1 ≤ p) :
     Subsingleton (Sheaf.H.{w, u + 1} F p) := by
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : p ≠ 0)
-  let J := SmallEtale.topology B (Spec (.of R)) hS
+  let J := AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hS
   let Γ := Sheaf.Γ J AddCommGrpCat.{u + 1}
   let γ := Sheaf.ΓNatIsoSheafSections J AddCommGrpCat.{u + 1}
-    (SmallEtale.finalIsTerminal B (Spec (.of R)) hS)
+    (AlgebraicGeometry.SmallEtale.finalIsTerminal B (Spec (.of R)) hS)
   let : PreservesFiniteColimits Γ := globalSections_preservesFiniteColimits B R hS
   let : Functor.PreservesEpimorphisms Γ := inferInstance
   let : Functor.PreservesEpimorphisms
       ((sheafSections J AddCommGrpCat.{u + 1}).obj
-        (op (SmallEtale.final B (Spec (.of R)) hS))) :=
+        (op (AlgebraicGeometry.SmallEtale.final B (Spec (.of R)) hS))) :=
     Functor.PreservesEpimorphisms.of_iso γ
   let adj := constantSheafAdj J AddCommGrpCat.{u + 1}
-    (SmallEtale.finalIsTerminal B (Spec (.of R)) hS)
+    (AlgebraicGeometry.SmallEtale.finalIsTerminal B (Spec (.of R)) hS)
   let : Projective ((constantSheaf J AddCommGrpCat.{u + 1}).obj
       (AddCommGrpCat.of (ULift ℤ))) :=
     adj.map_projective _ (projective_ulift_int.{u + 1})

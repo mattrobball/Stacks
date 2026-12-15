@@ -53,9 +53,10 @@ homomorphism.  The map itself and its invertibility on `D⁺(R)` are
 * [Stacks Project, Tag 0E2A](https://stacks.math.columbia.edu/tag/0E2A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open StacksDraft.DerivedRingEquivIso
 
 attribute [local instance] HasDerivedCategory.standard
@@ -386,3 +387,4 @@ theorem kFlatAlgebraActionEq_of_tensorComparisonCompatibility
 end Dualizing
 
 end
+end Stacks

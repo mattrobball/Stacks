@@ -99,12 +99,13 @@ compatible local algebra maps from the representing complete algebra.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Predeformation categories -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w v₁ u₁
 
 /-- The residue field `k`, regarded as an object of the category `𝒞_Λ` of Artinian local
@@ -151,7 +152,7 @@ end
 /-! ### The canonical point over the residue field -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w
 
 /-- Each component of a natural isomorphism of set-valued functors is injective. -/
@@ -223,7 +224,7 @@ end
 /-! ### The category of objects over a fixed object -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe v₁ v₂ u₁ u₂
 
 add_to_stacks 06GU "category_of_objects_over_x" CategoryTheory.Over
@@ -265,14 +266,14 @@ end
 /-! ### Localizing a category cofibered in groupoids at an object -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w v₁ u₁ u₂ v₂
 
 
 
 private theorem cofibered_left_cancel
     {F : Type u₁} [Category.{v₁} F] {C : Type u₂} [Category.{v₂} C]
-    {p : F ⥤ C} (hp : p.op.IsFiberedInGroupoids)
+    {p : F ⥤ C} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p.op))
     {a b c : F} (f : a ⟶ b) {g h : b ⟶ c}
     (hmap : p.map g = p.map h) (hcomp : f ≫ g = f ≫ h) : g = h := by
   obtain ⟨χ, hχ, huniq⟩ := existsUnique_factor_of_isHomLift hp f (f ≫ g) (p.map g) (by simp)
@@ -285,7 +286,7 @@ a given object `a` over `A`: there is an object over `B` and a morphism `a ⟶ b
 This is the pushforward of `a` along `f`, read off from the lifting property of `p.op`. -/
 theorem cofibered_lift
     {F : Type u₁} [Category.{v₁} F] {C : Type u₂} [Category.{v₂} C]
-    {p : F ⥤ C} (hp : p.op.IsFiberedInGroupoids)
+    {p : F ⥤ C} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p.op))
     {a : F} {A B : C} (ha : p.obj a = A) (f : A ⟶ B) :
     ∃ (b : F) (φ : a ⟶ b), p.obj b = B ∧ p.IsHomLift f φ := by
   subst A
@@ -295,7 +296,7 @@ theorem cofibered_lift
   have hb : p.obj b = B := by
     have h := IsHomLift.domain_eq (p := p.op) f.op φop
     exact congrArg Opposite.unop h
-  exact ⟨b, φ, hb, isHomLift_unop p f.op φ.op (inst := hφ)⟩
+  exact ⟨b, φ, hb, CategoryTheory.isHomLift_unop p f.op φ.op (inst := hφ)⟩
 
 private noncomputable def residueMorphism
     {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -383,7 +384,7 @@ private lemma objectsOver_arrow_isIso
     {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
     {F : Type u₁} [Category.{v₁} F]
     (p : F ⥤ ArtinianLocalAlgCat.{u, max v w, w} Λ k)
-    (hp : p.op.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p.op))
     (x : p.Fiber (residueFieldObject.{u, v, w} Λ k))
     (y : Over x.val)
     (hy : p.obj y.left = residueFieldObject.{u, v, w} Λ k) : IsIso y.hom := by
@@ -411,7 +412,7 @@ public theorem isPredeformationCategory_objectsOverFunctor
   classical
   let q := objectsOverFunctor p x.val
   refine ⟨?_, ?_⟩
-  · change q.op.IsFiberedInGroupoids
+  · change (CategoryTheory.Functor.IsFiberedInGroupoids q.op)
     refine ⟨?_, ?_⟩
     · intro V U f a ha
       let a0 : Over x.val := Opposite.unop a
@@ -438,7 +439,7 @@ public theorem isPredeformationCategory_objectsOverFunctor
         apply IsHomLift.of_fac' q f.unop g ha' hb
         simpa [q, g] using IsHomLift.fac' p f.unop φ
       have hgop : q.op.IsHomLift f g.op := by
-        simpa using isHomLift_op q f.unop g (inst := hg)
+        simpa using CategoryTheory.isHomLift_op q f.unop g (inst := hg)
       refine ⟨Opposite.op b0, g.op, ?_⟩
       simpa using hgop
     · intro a b c φ ψ f h
@@ -522,7 +523,7 @@ end
 /-! ### Predeformation functors -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w t
 
 /-- The projection from the category of elements of a functor `F : C ⥤ Type t` to `C` is
@@ -530,7 +531,7 @@ cofibered in groupoids. -/
 public theorem categoryOfElements_π_isCofibered
     {C : Type u} [Category.{v} C] (F : C ⥤ Type t) :
     IsCofiberedInGroupoids (Functor.Elements.π F) := by
-  change Functor.IsFiberedInGroupoids (Functor.Elements.π F).op
+  change CategoryTheory.Functor.IsFiberedInGroupoids (Functor.Elements.π F).op
   constructor
   · intro V U f x hx
     rcases V with ⟨V⟩
@@ -680,7 +681,7 @@ end
 /-! ### Prorepresentable functors -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w x
 
 
@@ -747,3 +748,4 @@ theorem isProrepresentableULift_iff {Λ : Type u} {k : Type w} [CommRing Λ] [Fi
 end
 
 end Deformation
+end Stacks

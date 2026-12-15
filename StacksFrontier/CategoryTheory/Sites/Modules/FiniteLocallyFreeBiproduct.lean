@@ -120,9 +120,9 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 locally free: a preadditive category identifies it with the direct sum. -/
 theorem isFiniteLocallyFreeOnSite_coprod {F G : _root_.SheafOfModules.{w} R}
     [HasBinaryBiproduct F G] [HasBinaryCoproduct F G]
-    (hF : _root_.SheafOfModules.IsFiniteLocallyFreeOnSite F)
-    (hG : _root_.SheafOfModules.IsFiniteLocallyFreeOnSite G) :
-    _root_.SheafOfModules.IsFiniteLocallyFreeOnSite (F ⨿ G) :=
+    (hF : IsFiniteLocallyFreeOnSite F)
+    (hG : IsFiniteLocallyFreeOnSite G) :
+    IsFiniteLocallyFreeOnSite (F ⨿ G) :=
   Intrinsic.isFiniteLocallyFreeOnSite_of_iso (biprod.isoCoprod F G)
     (isFiniteLocallyFreeOnSite_biprod _ _ hF hG)
 
@@ -130,9 +130,9 @@ theorem isFiniteLocallyFreeOnSite_coprod {F G : _root_.SheafOfModules.{w} R}
 free: a preadditive category identifies it with the direct sum. -/
 theorem isFiniteLocallyFreeOnSite_prod {F G : _root_.SheafOfModules.{w} R}
     [HasBinaryBiproduct F G] [HasBinaryProduct F G]
-    (hF : _root_.SheafOfModules.IsFiniteLocallyFreeOnSite F)
-    (hG : _root_.SheafOfModules.IsFiniteLocallyFreeOnSite G) :
-    _root_.SheafOfModules.IsFiniteLocallyFreeOnSite (F ⨯ G) :=
+    (hF : IsFiniteLocallyFreeOnSite F)
+    (hG : IsFiniteLocallyFreeOnSite G) :
+    IsFiniteLocallyFreeOnSite (F ⨯ G) :=
   Intrinsic.isFiniteLocallyFreeOnSite_of_iso (biprod.isoProd F G)
     (isFiniteLocallyFreeOnSite_biprod _ _ hF hG)
 
@@ -141,15 +141,15 @@ each `M i` is a coproduct of `n i` copies of the structure sheaf, then `⨁ M` i
 copies indexed by `Σ i, Fin (n i)`, which is finite; `CategoryTheory.Limits.isColimitCofanSigma`
 splices the cofans and `Finite.equivFin` reindexes the total space by a `Fin`. -/
 theorem isFiniteFree_biproduct {ι : Type} [Finite ι] (M : ι → _root_.SheafOfModules.{w} R)
-    [HasBiproduct M] (hM : ∀ i, _root_.SheafOfModules.IsFiniteFree R (M i)) :
-    _root_.SheafOfModules.IsFiniteFree R (⨁ M) := by
+    [HasBiproduct M] (hM : ∀ i, IsFiniteFree R (M i)) :
+    IsFiniteFree R (⨁ M) := by
   choose n p hp using fun i =>
-    (_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit R (M i)).1 (hM i)
+    (isFiniteFree_iff_exists_isColimit R (M i)).1 (hM i)
   have hZ : IsColimit (Cofan.mk (⨁ M) (biproduct.ι M)) := biproduct.isColimit M
   have hs := Cofan.isColimitEquivOfEquiv
     (ε := (Finite.equivFin (Σ i, Fin (n i))).symm) _
-    (isColimitCofanSigma (fun i => (hp i).some) hZ)
-  exact (_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit R (⨁ M)).2
+    (CategoryTheory.Limits.isColimitCofanSigma (fun i => (hp i).some) hZ)
+  exact (isFiniteFree_iff_exists_isColimit R (⨁ M)).2
     ⟨Nat.card (Σ i, Fin (n i)), _, ⟨hs⟩⟩
 
 /-- **The direct sum of a finite family of finite locally free sheaves of modules on a site is
@@ -164,11 +164,11 @@ covering; on each member of the intersection every summand is finite free, so
 restriction is additive and hence preserves finite biproducts. -/
 theorem isFiniteLocallyFreeOnSite_biproduct {ι : Type} [Finite ι]
     (M : ι → _root_.SheafOfModules.{w} R) [HasBiproduct M]
-    (hM : ∀ i, _root_.SheafOfModules.IsFiniteLocallyFreeOnSite (M i)) :
-    _root_.SheafOfModules.IsFiniteLocallyFreeOnSite (⨁ M) := by
+    (hM : ∀ i, IsFiniteLocallyFreeOnSite (M i)) :
+    IsFiniteLocallyFreeOnSite (⨁ M) := by
   intro U
   choose Idx V a hcov hfree using fun i =>
-    (_root_.SheafOfModules.isFiniteLocallyFreeOnSite_iff_exists_cover_isColimit (M i)).1
+    (isFiniteLocallyFreeOnSite_iff_exists_cover_isColimit (M i)).1
       (hM i) U
   refine ⟨{q : Σ Z : C, Z ⟶ U // ∀ i, Sieve.ofArrows (V i) (a i) q.2}, fun q => q.val.1,
     fun q => q.val.2, ?_, ?_⟩
@@ -178,8 +178,8 @@ theorem isFiniteLocallyFreeOnSite_biproduct {ι : Type} [Finite ι]
       {q : Σ Z : C, Z ⟶ U // ∀ i, Sieve.ofArrows (V i) (a i) q.2})
   · intro q
     choose j g _hjg using fun i => (Sieve.mem_ofArrows_iff (V i) (a i) q.val.2).1 (q.property i)
-    have hres : ∀ i, _root_.SheafOfModules.IsFiniteFree (R.over q.val.1) ((M i).over q.val.1) :=
-      fun i => (_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).2
+    have hres : ∀ i, IsFiniteFree (R.over q.val.1) ((M i).over q.val.1) :=
+      fun i => (isFiniteFree_iff_exists_isColimit _ _).2
         (exists_isColimitCofan_over_of_le (M i) (g i) (hfree i (j i)))
     exact Intrinsic.isFiniteFree_of_iso
       (Functor.mapBiproduct (_root_.SheafOfModules.overFunctor.{w} R q.val.1) M).symm
@@ -199,11 +199,11 @@ higher power is one tensor product with `F` away from its predecessor, which is 
 `Stacks.SheafOfModules.TensorLocalProperties.tensorSheaf_isFiniteLocallyFreeOnSite`. -/
 theorem isFiniteLocallyFreeOnSite_tensorPower
     (F : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp))
-    (hF : _root_.SheafOfModules.IsFiniteLocallyFreeOnSite F) (n : ℕ) :
-    _root_.SheafOfModules.IsFiniteLocallyFreeOnSite
-      (_root_.SheafOfModules.tensorPower J F n) := by
+    (hF : IsFiniteLocallyFreeOnSite F) (n : ℕ) :
+    IsFiniteLocallyFreeOnSite
+      (tensorPower J F n) := by
   induction n with
-  | zero => exact _root_.SheafOfModules.isFiniteLocallyFreeOnSite_unit
+  | zero => exact isFiniteLocallyFreeOnSite_unit
   | succ n ih =>
     match n, ih with
     | 0, _ => exact hF

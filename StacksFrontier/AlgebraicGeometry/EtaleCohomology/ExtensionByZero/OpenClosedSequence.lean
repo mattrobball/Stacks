@@ -109,7 +109,7 @@ variable {C : Type*} [Category* C] {J : GrothendieckTopology C}
 
 /-- An isomorphism of fibre functors is an isomorphism of points of a site.  Morphisms of points
 run opposite to morphisms of fibre functors, so the direction is reversed. -/
-def isoOfFiberIso {Φ Ψ : Point.{w} J} (e : Φ.fiber ≅ Ψ.fiber) : Ψ ≅ Φ where
+def _root_.Stacks.CategoryTheory.GrothendieckTopology.Point.isoOfFiberIso {Φ Ψ : Point.{w} J} (e : Φ.fiber ≅ Ψ.fiber) : Ψ ≅ Φ where
   hom := ⟨e.hom⟩
   inv := ⟨e.inv⟩
   hom_inv_id := by ext; simp
@@ -118,7 +118,7 @@ def isoOfFiberIso {Φ Ψ : Point.{w} J} (e : Φ.fiber ≅ Ψ.fiber) : Ψ ≅ Φ 
 /-- Isomorphic points of a site have isomorphic stalk functors on sheaves. (Mathlib's
 `Point.sheafFiberMapIso` is a different statement: the fibre functor of a point transported
 along a continuous cocontinuous functor of sites.) -/
-def sheafFiberIso {Φ Ψ : Point.{w} J} (ε : Ψ ≅ Φ)
+def _root_.Stacks.CategoryTheory.GrothendieckTopology.Point.sheafFiberIso {Φ Ψ : Point.{w} J} (ε : Ψ ≅ Φ)
     (A : Type*) [Category* A] [HasColimitsOfSize.{w, w} A] :
     Φ.sheafFiber (A := A) ≅ Ψ.sheafFiber where
   hom := ε.hom.sheafFiber
@@ -145,16 +145,16 @@ def etaleAbelianInverseImageSheafFiberIso {Y X : Scheme.{u}} (f : Y ⟶ X)
     {Ω : Type u} [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ Y) :
     haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
     etaleAbelianInverseImage.{u, v} f ⋙
-        ((pointSmallEtale s).ulift.{max (u + 1) v}).sheafFiber ≅
-      ((pointSmallEtale (s ≫ f)).ulift.{max (u + 1) v}).sheafFiber := by
+        ((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) v} (pointSmallEtale s))).sheafFiber ≅
+      ((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) v} (pointSmallEtale (s ≫ f)))).sheafFiber := by
   haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
   let G := smallEtaleBaseChange f
-  let Φ := (pointSmallEtale s).ulift.{max (u + 1) v}
+  let Φ := (CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) v} (pointSmallEtale s))
   have hG : CoverPreserving X.smallEtaleTopology Y.smallEtaleTopology G :=
     CoverPreserving.of_isContinuous _ _ _
   let _ : InitiallySmall.{max (u + 1) v} (G ⋙ Φ.fiber).Elements :=
     initiallySmall_of_essentiallySmall _
-  let e : ((pointSmallEtale (s ≫ f)).ulift.{max (u + 1) v}).fiber ≅ (Φ.comap G hG).fiber :=
+  let e : ((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) v} (pointSmallEtale (s ≫ f)))).fiber ≅ (Φ.comap G hG).fiber :=
     Functor.isoWhiskerRight (pointSmallEtaleBaseChangeFiberIso f s)
         uliftFunctor.{max (u + 1) v, u} ≪≫
       Functor.associator _ _ _
@@ -163,18 +163,18 @@ def etaleAbelianInverseImageSheafFiberIso {Y X : Scheme.{u}} (f : Y ⟶ X)
         AddCommGrpCat.{max (u + 1) v} X.smallEtaleTopology Y.smallEtaleTopology).symm
       Φ.sheafFiber ≪≫
     (Φ.sheafFiberComapIso G hG AddCommGrpCat.{max (u + 1) v}).symm ≪≫
-    (GrothendieckTopology.Point.sheafFiberIso
-      (GrothendieckTopology.Point.isoOfFiberIso e) AddCommGrpCat.{max (u + 1) v}).symm
+    (CategoryTheory.GrothendieckTopology.Point.sheafFiberIso
+      (CategoryTheory.GrothendieckTopology.Point.isoOfFiberIso e) AddCommGrpCat.{max (u + 1) v}).symm
 
 /-- A map of abelian sheaves on the small étale site of `X` whose inverse image along `f : Y ⟶ X`
 is invertible has invertible stalk at the image `s ≫ f` of every geometric point `s` of `Y`. -/
 theorem isIso_sheafFiber_map_of_isIso_etaleAbelianInverseImage {Y X : Scheme.{u}} (f : Y ⟶ X)
     {Ω : Type u} [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ Y)
     {F G : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}} (γ : F ⟶ G)
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
       IsIso ((etaleAbelianInverseImage.{u, v} f).map γ)] :
     haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
-    IsIso (((pointSmallEtale (s ≫ f)).ulift.{max (u + 1) v}).sheafFiber.map γ) :=
+    IsIso (((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) v} (pointSmallEtale (s ≫ f)))).sheafFiber.map γ) :=
   haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
   by
   refine (NatIso.isIso_map_iff (etaleAbelianInverseImageSheafFiberIso.{u, v} f s) γ).mp ?_
@@ -218,7 +218,7 @@ is left adjoint to base change along `j`, so the adjunction of presheaf categori
 that site-level adjunction restricts to the full subcategories of sheaves. -/
 def etaleRestrictionAbelianDirectImageAdj {U X : Scheme.{u}} (j : U ⟶ X) [Etale j] :
     etaleRestriction.{u, v} j ⊣ etaleAbelianDirectImage.{u, v} j :=
-  ((smallEtaleComposeBaseChangeAdj j).op.whiskerLeft
+  ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj j).op.whiskerLeft
       AddCommGrpCat.{max (u + 1) v}).restrictFullyFaithful
     (fullyFaithfulSheafToPresheaf _ _) (fullyFaithfulSheafToPresheaf _ _)
     (Iso.refl _) (Iso.refl _)
@@ -286,7 +286,7 @@ include hij
 /-- The base change to `Z` of an étale scheme over `U` is empty, `U` and `Z` having disjoint
 images in `X`. -/
 theorem isEmpty_smallEtaleBaseChange_smallEtaleCompose (W : U.Etale) :
-    IsEmpty ((smallEtaleBaseChange i).obj ((smallEtaleCompose j).obj W)).left := by
+    IsEmpty ((smallEtaleBaseChange i).obj ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).obj W)).left := by
   change IsEmpty (Limits.pullback (C := Scheme.{u}) (W.hom ≫ j) i)
   refine Scheme.isEmpty_pullback _ _ (Set.disjoint_left.2 ?_)
   rintro x ⟨w, rfl⟩ ⟨z, hz⟩
@@ -305,7 +305,7 @@ adjunction `j_! ⊣ j^{-1}` and the vanishing of `j^{-1} i_*`. -/
 private theorem extensionByZero_hom_ext_etaleAbelianDirectImage
     {A : Sheaf U.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}}
     {B : Sheaf Z.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}}
-    (f g : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (f g : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       (extensionByZero.{u, v} j).obj A ⟶ (etaleAbelianDirectImage.{u, v} i).obj B) :
     haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
     f = g :=
@@ -386,15 +386,15 @@ omit hij [Etale j] in
 `j^{-1}` has invertible stalk at every geometric point of the family `complementPoint`. -/
 theorem isIso_sheafFiber_map_complementPoint
     {F G : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}} (γ : F ⟶ G)
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Z;
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Z;
       IsIso ((etaleAbelianInverseImage.{u, v} i).map γ)]
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} U;
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} U;
       IsIso ((etaleAbelianInverseImage.{u, v} j).map γ)] (a : Z ⊕ U) :
     haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
     haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} U
     haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Z
-    IsIso (((pointSmallEtale
-      (complementPoint i j a)).ulift.{max (u + 1) v}).sheafFiber.map γ) :=
+    IsIso (((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) v} (pointSmallEtale
+      (complementPoint i j a)))).sheafFiber.map γ) :=
   haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
   haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} U
   haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Z
@@ -416,19 +416,19 @@ of points of `X_étale`, and the stalk of an inverse image at such a point is th
 original sheaf there. -/
 theorem isIso_of_isIso_etaleAbelianInverseImage
     {F G : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}} (γ : F ⟶ G)
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Z;
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Z;
       IsIso ((etaleAbelianInverseImage.{u, v} i).map γ)]
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} U;
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} U;
       IsIso ((etaleAbelianInverseImage.{u, v} j).map γ)] : IsIso γ :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} U
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Z
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} U
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Z
   by
-  have hP : (ObjectProperty.ofObj (fun a ↦ (pointSmallEtale
-      (complementPoint i j a)).ulift.{max (u + 1) v})).IsConservativeFamilyOfPoints :=
-    Scheme.isConservative_pointSmallEtale_ulift _ (iUnion_range_complementPoint i j hij)
-  have happ : ∀ p : (ObjectProperty.ofObj (fun a ↦ (pointSmallEtale
-      (complementPoint i j a)).ulift.{max (u + 1) v})).FullSubcategory,
+  have hP : (ObjectProperty.ofObj (fun a ↦ (CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) v} (pointSmallEtale
+      (complementPoint i j a))))).IsConservativeFamilyOfPoints :=
+    AlgebraicGeometry.Scheme.isConservative_pointSmallEtale_ulift _ (iUnion_range_complementPoint i j hij)
+  have happ : ∀ p : (ObjectProperty.ofObj (fun a ↦ (CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) v} (pointSmallEtale
+      (complementPoint i j a))))).FullSubcategory,
       IsIso (p.obj.sheafFiber.map γ) := by
     rintro ⟨_, ⟨a⟩⟩
     exact isIso_sheafFiber_map_complementPoint i j γ a
@@ -461,7 +461,7 @@ theorem shortExact_extensionByZero_etaleAbelianDirectImage {Z U X : Scheme.{u}} 
   refine ⟨extensionByZero_counit_comp_inverseImage_unit i j hij F, ?_⟩
   have (b : Bool) : HasSheafify (smallEtaleTopology (if b then U else Z))
       AddCommGrpCat.{max (u + 1) v} :=
-    Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} _
+    AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} _
   let L : (b : Bool) → Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ⥤
       Sheaf (smallEtaleTopology (if b then U else Z)) AddCommGrpCat.{max (u + 1) v} := fun
     | false => etaleAbelianInverseImage.{u, v} i

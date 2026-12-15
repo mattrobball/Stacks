@@ -101,7 +101,7 @@ spellings and exhausts its heartbeats.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 open Stacks.Sheaves.RingedToposModules
 
@@ -121,9 +121,9 @@ adjunct of the underlying map of `φ`. Both sides are the unit followed by the d
 lemma ringSheafMap_ringImageAdjunction_homEquiv (O : Sheaf K RingCat.{ww'})
     (O' : Sheaf J RingCat.{ww}) (φ : inverseImageRingSheaf f O ⟶ O') :
     (sheafCompose K (forget RingCat.{ww'})).map ((ringImageAdjunction f).homEquiv O O' φ) =
-      f.adj.homEquiv (Sheaf.ringSheaf O) (Sheaf.ringSheaf O')
+      f.adj.homEquiv (CategoryTheory.Sheaf.ringSheaf O) (CategoryTheory.Sheaf.ringSheaf O')
         ((sheafCompose J (forget RingCat.{ww})).map φ) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 end Stacks.Sheaves.ToposPushforward
 
@@ -146,7 +146,7 @@ This is the map along which scalars are extended to form the pullback of a sheaf
 sheaves of *commutative* rings, obtained from the same `f♯` through the adjunction for sheaves
 of commutative rings; the identification of the two is not needed here and is not recorded. -/
 @[sga "6 0 4.4"]
-def fSharpInverseImageRing (f : RingedToposHom X Y) :
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.fSharpInverseImageRing (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
     inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ⟶
       Stacks.SheafOfModules.Tensor.ringSheaf X.O :=
   ((ringImageAdjunction f.toToposHom).homEquiv (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
@@ -156,10 +156,10 @@ def fSharpInverseImageRing (f : RingedToposHom X Y) :
 map is the adjunct, under `f⁻¹ ⊣ f_*` for sheaves of sets, of the inverse-image form
 `f⁻¹O_D ⟶ O_C`. This is the equation that the four-field morphism of ringed topoi of the
 modules development carries as a field; here it holds by construction. -/
-lemma fSharpInverseImageRing_adjunct (f : RingedToposHom X Y) :
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.fSharpInverseImageRing_adjunct (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
     (sheafCompose Y.J (forget RingCat.{w'})).map f.fSharpRing =
-      f.toToposHom.adj.homEquiv (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-        (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
+      f.toToposHom.adj.homEquiv (Stacks.CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
+        (Stacks.CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
         ((sheafCompose X.J (forget RingCat.{w})).map f.fSharpInverseImageRing) :=
   (congrArg (fun m ↦ (sheafCompose Y.J (forget RingCat.{w'})).map m)
     (((ringImageAdjunction f.toToposHom).homEquiv (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
@@ -171,7 +171,7 @@ morphism of ringed topoi in the sense of Stacks 01D3. The two extra fields are t
 inverse-image form of the structure map and the equation making it adjunct to the direct-image
 form, and both are supplied by `fSharpInverseImageRing` and
 `fSharpInverseImageRing_adjunct`. -/
-def toModulesHom (f : RingedToposHom X Y) :
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.toModulesHom (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
     Stacks.Sheaves.RingedToposModules.RingedToposHom X Y where
   toToposHom := f.toToposHom
   fSharp := f.fSharpRing
@@ -179,15 +179,15 @@ def toModulesHom (f : RingedToposHom X Y) :
   fSharp_adjunct := f.fSharpInverseImageRing_adjunct
 
 @[simp]
-lemma toModulesHom_toToposHom (f : RingedToposHom X Y) :
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.toModulesHom_toToposHom (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
     f.toModulesHom.toToposHom = f.toToposHom := rfl
 
 @[simp]
-lemma toModulesHom_fSharp (f : RingedToposHom X Y) :
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.toModulesHom_fSharp (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
     f.toModulesHom.fSharp = f.fSharpRing := rfl
 
 @[simp]
-lemma toModulesHom_fSharpInverseImage (f : RingedToposHom X Y) :
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.toModulesHom_fSharpInverseImage (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
     f.toModulesHom.fSharpInverseImage = f.fSharpInverseImageRing := rfl
 
 section Modules
@@ -201,59 +201,59 @@ of ringed topoi, read as a section of the direct image of
 equal on the nose — both are the direct image of the underlying sheaf of sets of the module —
 and this records that identification once, so that the two scalar actions and the two
 additions can be compared without re-checking it. -/
-def toModulesSections (f : RingedToposHom X Y)
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.toModulesSections (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (Z : Y.Cᵒᵖ)
-    (x : (Sheaf.sectionsFunctor Y.J Z).obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+    (x : (Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J Z).obj
+      (Stacks.CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
         ((Stacks.Sheaves.RingedToposModules.pushforwardModules f.toModulesHom).obj F))) :
-    (Sheaf.sectionsFunctor Y.J Z).obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
-        ((pushforwardModules f).obj F)) := x
+    (Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J Z).obj
+      (Stacks.CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+        ((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).obj F)) := x
 
 /-- The inverse reading of `AlgebraicGeometry.RingedToposHom.toModulesSections`. -/
-def ofModulesSections (f : RingedToposHom X Y)
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.ofModulesSections (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (Z : Y.Cᵒᵖ)
-    (x : (Sheaf.sectionsFunctor Y.J Z).obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
-        ((pushforwardModules f).obj F))) :
-    (Sheaf.sectionsFunctor Y.J Z).obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+    (x : (Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J Z).obj
+      (Stacks.CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+        ((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).obj F))) :
+    (Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J Z).obj
+      (Stacks.CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
         ((Stacks.Sheaves.RingedToposModules.pushforwardModules f.toModulesHom).obj F)) := x
 
 omit [X.J.HasSheafCompose (forget AddCommGrpCat.{w})] in
 /-- Addition on the sections of a direct image of a sheaf of modules is the direct-image
 addition of Stacks 03D1: the restriction of scalars along `f♯` does not change it. -/
-lemma pushforwardModules_add (f : RingedToposHom X Y)
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules_add (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (Z : Y.Cᵒᵖ)
-    (x y : (Sheaf.sectionsFunctor Y.J Z).obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
-        ((pushforwardModules f).obj F))) :
+    (x y : (Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J Z).obj
+      (Stacks.CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+        ((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).obj F))) :
     x + y =
-      Sheaf.moduleAddObj (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F
-        (f.toToposHom.pushforward ⋙ Sheaf.sectionsFunctor Y.J Z) x y :=
-  (Sheaf.sectionsFunctor_map_moduleAddHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
-      ((pushforwardModules f).obj F) Z x y).symm.trans
+      Stacks.CategoryTheory.Sheaf.moduleAddObj (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F
+        (f.toToposHom.pushforward ⋙ Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J Z) x y :=
+  (Stacks.CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+      ((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).obj F) Z x y).symm.trans
     (moduleAddHom_pullback_apply Y.J f.toToposHom.pushforward
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F Z x y)
 
 /-- Addition on the sections of the direct image taken through the four-field morphism of
 ringed topoi is the same direct-image addition: neither of the two restrictions of scalars it
 is built from changes it. -/
-lemma toModulesHom_pushforwardModules_add (f : RingedToposHom X Y)
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.toModulesHom_pushforwardModules_add (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (Z : Y.Cᵒᵖ)
-    (x y : (Sheaf.sectionsFunctor Y.J Z).obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+    (x y : (Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J Z).obj
+      (Stacks.CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
         ((Stacks.Sheaves.RingedToposModules.pushforwardModules f.toModulesHom).obj F))) :
     x + y =
-      Sheaf.moduleAddObj (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F
-        (f.toToposHom.pushforward ⋙ Sheaf.sectionsFunctor Y.J Z) x y :=
+      Stacks.CategoryTheory.Sheaf.moduleAddObj (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F
+        (f.toToposHom.pushforward ⋙ Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J Z) x y :=
   f.pushforwardModules_add F Z x y
 
 /-- The two additions on the sections of a direct image of a sheaf of modules agree. -/
-lemma toModulesSections_add (f : RingedToposHom X Y)
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.toModulesSections_add (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (Z : Y.Cᵒᵖ)
-    (x y : (Sheaf.sectionsFunctor Y.J Z).obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+    (x y : (Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J Z).obj
+      (Stacks.CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
         ((Stacks.Sheaves.RingedToposModules.pushforwardModules f.toModulesHom).obj F))) :
     f.toModulesSections F Z (x + y) =
       f.toModulesSections F Z x + f.toModulesSections F Z y :=
@@ -261,11 +261,11 @@ lemma toModulesSections_add (f : RingedToposHom X Y)
 
 /-- The two additions on the sections of a direct image of a sheaf of modules agree, read in
 the other direction. -/
-lemma ofModulesSections_add (f : RingedToposHom X Y)
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.ofModulesSections_add (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (Z : Y.Cᵒᵖ)
-    (x y : (Sheaf.sectionsFunctor Y.J Z).obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
-        ((pushforwardModules f).obj F))) :
+    (x y : (Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J Z).obj
+      (Stacks.CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+        ((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).obj F))) :
     f.ofModulesSections F Z (x + y) =
       f.ofModulesSections F Z x + f.ofModulesSections F Z y :=
   rfl
@@ -274,24 +274,24 @@ lemma ofModulesSections_add (f : RingedToposHom X Y)
 restriction, along the direct-image form `f♯ : O_D ⟶ f_*O_C` of the structure map, of the
 direct-image action `f_*O_C × f_*F ⟶ f_*F` of Stacks 03D1. This is the module structure
 prescribed by Stacks 03D6 part (1). -/
-lemma pushforwardModules_smul (f : RingedToposHom X Y)
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules_smul (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (Z : Y.Cᵒᵖ)
-    (r : (Sheaf.sectionsFunctor Y.J Z).obj
-      (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
-    (x : (Sheaf.sectionsFunctor Y.J Z).obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
-        ((pushforwardModules f).obj F))) :
+    (r : (Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J Z).obj
+      (Stacks.CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
+    (x : (Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J Z).obj
+      (Stacks.CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+        ((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).obj F))) :
     r • x =
-      Sheaf.moduleSMulObj (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F
-        (f.toToposHom.pushforward ⋙ Sheaf.sectionsFunctor Y.J Z)
-        ((Sheaf.sectionsFunctor Y.J Z).map
+      Stacks.CategoryTheory.Sheaf.moduleSMulObj (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F
+        (f.toToposHom.pushforward ⋙ Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J Z)
+        ((Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J Z).map
           ((sheafCompose Y.J (forget RingCat.{w'})).map f.fSharpRing) r) x :=
-  (Sheaf.sectionsFunctor_map_moduleSMulHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
-      ((pushforwardModules f).obj F) Z r x).symm.trans
+  (Stacks.CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+      ((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).obj F) Z r x).symm.trans
     ((moduleSMulObj_restrictScalars f.fSharpRing
           (pullbackModuleObj Y.J f.toToposHom.pushforward
             (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F)
-          (Sheaf.sectionsFunctor Y.J Z) r x).trans
+          (Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J Z) r x).trans
       (moduleSMulHom_pullback_apply Y.J f.toToposHom.pushforward
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F Z _ x))
 
@@ -300,12 +300,12 @@ four-field one carries the scalar first along the unit `O_D ⟶ f_*f⁻¹O_D` an
 direct image of the inverse-image form of the structure map, and that composite is `f♯` —
 which is exactly `fSharpInverseImageRing_adjunct`, through
 `Stacks.Sheaves.RingedToposModules.fSharp_sections`. -/
-lemma toModulesSections_smul (f : RingedToposHom X Y)
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.toModulesSections_smul (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (Z : Y.Cᵒᵖ)
-    (r : (Sheaf.sectionsFunctor Y.J Z).obj
-      (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
-    (x : (Sheaf.sectionsFunctor Y.J Z).obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+    (r : (Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J Z).obj
+      (Stacks.CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
+    (x : (Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J Z).obj
+      (Stacks.CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
         ((Stacks.Sheaves.RingedToposModules.pushforwardModules f.toModulesHom).obj F))) :
     f.toModulesSections F Z (r • x) = r • f.toModulesSections F Z x :=
   (Stacks.Sheaves.RingedToposModules.pushforwardModules_smul f.toModulesHom F Z r x).trans
@@ -313,13 +313,13 @@ lemma toModulesSections_smul (f : RingedToposHom X Y)
 
 /-- The two scalar actions on the sections of a direct image of a sheaf of modules agree, read
 in the other direction. -/
-lemma ofModulesSections_smul (f : RingedToposHom X Y)
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.ofModulesSections_smul (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (Z : Y.Cᵒᵖ)
-    (r : (Sheaf.sectionsFunctor Y.J Z).obj
-      (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
-    (x : (Sheaf.sectionsFunctor Y.J Z).obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
-        ((pushforwardModules f).obj F))) :
+    (r : (Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J Z).obj
+      (Stacks.CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
+    (x : (Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J Z).obj
+      (Stacks.CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+        ((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).obj F))) :
     f.ofModulesSections F Z (r • x) = r • f.ofModulesSections F Z x :=
   (f.toModulesSections_smul F Z r (f.ofModulesSections F Z x)).symm
 
@@ -329,15 +329,15 @@ topoi of the modules development agrees with the direct image of
 on the nose and the comparison is the identity on them; that it is additive is because
 restriction of scalars does not touch the addition, and that it is linear is the fact that the
 two forms of the structure map are adjunct. -/
-def toModulesPushforwardIsoApp (f : RingedToposHom X Y)
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.toModulesPushforwardIsoApp (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     (Stacks.Sheaves.RingedToposModules.pushforwardModules f.toModulesHom).obj F ≅
-      (pushforwardModules f).obj F where
+      (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).obj F where
   hom := ofSheafHom (𝟙 (f.toToposHom.pushforward.obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F)))
+      (Stacks.CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F)))
     (f.toModulesSections_add F) (f.toModulesSections_smul F)
   inv := ofSheafHom (𝟙 (f.toToposHom.pushforward.obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F)))
+      (Stacks.CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) F)))
     (f.ofModulesSections_add F) (f.ofModulesSections_smul F)
   hom_inv_id := hom_ext_moduleSheafFunctor rfl
   inv_hom_id := hom_ext_moduleSheafFunctor rfl
@@ -345,11 +345,11 @@ def toModulesPushforwardIsoApp (f : RingedToposHom X Y)
 /-- The identification of the direct image of sheaves of modules built from the four-field
 morphism of ringed topoi with `AlgebraicGeometry.RingedToposHom.pushforwardModules`, naturally
 in the module. Each component is the identity on underlying sheaves of sets. -/
-def toModulesPushforwardIso (f : RingedToposHom X Y) :
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.toModulesPushforwardIso (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
     Stacks.Sheaves.RingedToposModules.pushforwardModules f.toModulesHom ≅
-      pushforwardModules f :=
+      Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f :=
   NatIso.ofComponents (f.toModulesPushforwardIsoApp) fun _ ↦
-    hom_ext_moduleSheafFunctor (Sheaf.hom_ext_sections fun _ _ ↦ rfl)
+    hom_ext_moduleSheafFunctor (Stacks.CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl)
 
 variable [HasWeakSheafify X.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
@@ -361,8 +361,8 @@ bijection `Hom_{O_C}(f^*G, F) = Hom_{O_D}(G, f_*F)`, naturally in both variables
 It is the adjunction of the modules development for the four-field morphism `toModulesHom`,
 with the right adjoint transported along `toModulesPushforwardIso`. -/
 @[stacks 03D7 "for the two-field morphism of ringed topoi", sga "4 IV 13.4" "(a) 13.4.1"]
-def pullbackAdjPushforwardModules (f : RingedToposHom X Y) :
-    f.toModulesHom.pullbackModules ⊣ pushforwardModules f :=
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
+    f.toModulesHom.pullbackModules ⊣ Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f :=
   (Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
     f.toModulesHom).ofNatIsoRight f.toModulesPushforwardIso
 
@@ -370,7 +370,7 @@ def pullbackAdjPushforwardModules (f : RingedToposHom X Y) :
 left adjoint of the additive direct image. This is what lets it be applied degreewise to
 complexes, which is how the total pullback `Lf^*` of Stacks 06YY and the derived adjunction of
 Stacks 07A6 are formed. -/
-theorem pullbackModules_additive (f : RingedToposHom X Y) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_additive (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
     (f.toModulesHom.pullbackModules).Additive := by
   let : HasBinaryBiproducts
       (SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf.{u', v', w'} Y.O)) :=
@@ -378,12 +378,12 @@ theorem pullbackModules_additive (f : RingedToposHom X Y) :
   let : HasBinaryBiproducts
       (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, w} X.O)) :=
     HasBinaryBiproducts.of_hasBinaryProducts
-  have := (pullbackAdjPushforwardModules f).isLeftAdjoint
+  have := (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).isLeftAdjoint
   have : PreservesBinaryBiproducts f.toModulesHom.pullbackModules :=
     preservesBinaryBiproducts_of_preservesBinaryCoproducts _
   exact Functor.additive_of_preservesBinaryBiproducts _
 
-attribute [instance] pullbackModules_additive
+attribute [instance] Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_additive
 
 /-! ### Exactness of the direct image and of the pullback
 
@@ -397,9 +397,9 @@ universe t t'
 topoi commutes with all limits, of every diagram size: it is a right adjoint, the left adjoint
 being the pullback `f^*` of Stacks 03D6. -/
 @[stacks 03DC "part (1): the direct image commutes with all limits"]
-theorem pushforwardModules_preservesLimitsOfSize (f : RingedToposHom X Y) :
-    PreservesLimitsOfSize.{t, t'} (pushforwardModules f) :=
-  (pullbackAdjPushforwardModules f).rightAdjoint_preservesLimits
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules_preservesLimitsOfSize (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
+    PreservesLimitsOfSize.{t, t'} (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f) :=
+  (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).rightAdjoint_preservesLimits
 
 /-- **Stacks 03DC, part (1).** The direct image of sheaves of modules along a morphism of ringed
 topoi is left exact. This is the finite case of
@@ -407,9 +407,9 @@ topoi is left exact. This is the finite case of
 @[stacks 03DC "part (1): the direct image is left exact",
   sga "4 V 5.0" "left exactness of u_*",
   sga "4 IV 13.6" "u_* left exact"]
-theorem pushforwardModules_preservesFiniteLimits (f : RingedToposHom X Y) :
-    PreservesFiniteLimits (pushforwardModules f) :=
-  have := pushforwardModules_preservesLimitsOfSize.{_, _, _, _, _, _, 0, 0} f
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules_preservesFiniteLimits (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
+    PreservesFiniteLimits (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f) :=
+  have := Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules_preservesLimitsOfSize.{_, _, _, _, _, _, 0, 0} f
   inferInstance
 
 /-- **Stacks 03DC, part (2).** The pullback of sheaves of modules along a morphism of ringed
@@ -417,17 +417,17 @@ topoi commutes with all colimits, of every diagram size: it is a left adjoint, t
 being the direct image `f_*` of Stacks 03D6. -/
 @[stacks 03DC "part (2): the pullback commutes with all colimits",
   sga "4 IV 13.6" "u* commutes w/ colimits", sga "4 IV 11.2.2" "j_X^* inductive limits"]
-theorem pullbackModules_preservesColimitsOfSize (f : RingedToposHom X Y) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_preservesColimitsOfSize (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
     PreservesColimitsOfSize.{t, t'} (f.toModulesHom.pullbackModules) :=
-  (pullbackAdjPushforwardModules f).leftAdjoint_preservesColimits
+  (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).leftAdjoint_preservesColimits
 
 /-- **Stacks 03DC, part (2).** The pullback of sheaves of modules along a morphism of ringed
 topoi is right exact. This is the finite case of
 `AlgebraicGeometry.RingedToposHom.pullbackModules_preservesColimitsOfSize`. -/
 @[stacks 03DC "part (2): the pullback is right exact", sga "4 IV 13.6" "u* right exact"]
-theorem pullbackModules_preservesFiniteColimits (f : RingedToposHom X Y) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_preservesFiniteColimits (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
     PreservesFiniteColimits (f.toModulesHom.pullbackModules) :=
-  have := pullbackModules_preservesColimitsOfSize.{_, _, _, _, _, _, 0, 0} f
+  have := Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_preservesColimitsOfSize.{_, _, _, _, _, _, 0, 0} f
   inferInstance
 
 end Modules

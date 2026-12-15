@@ -113,17 +113,17 @@ omit [J.HasSheafCompose (forget RingCat)] in
 sheaf of sets: the transported module is built so that its sections *are* the sections of `Φ`
 of the underlying sheaf of sets. -/
 lemma moduleSheaf_pullbackModuleObj (O : Sheaf K RingCat.{ww'}) (N : SheafOfModules.{ww'} O) :
-    Sheaf.moduleSheaf (pullbackRingSheaf J Φ O) (pullbackModuleObj J Φ O N) =
-      Φ.obj (Sheaf.moduleSheaf O N) := rfl
+    CategoryTheory.Sheaf.moduleSheaf (pullbackRingSheaf J Φ O) (pullbackModuleObj J Φ O N) =
+      Φ.obj (CategoryTheory.Sheaf.moduleSheaf O N) := rfl
 
 omit [J.HasSheafCompose (forget RingCat)] in
 /-- The two readings of the inverse image of `G`, each with its scalars further restricted
 along `u`, have the same underlying sheaf of sets. -/
 lemma moduleSheaf_restrictScalars_pullbackModuleObj_restrictScalars
     {R : Sheaf J RingCat.{ww}} (u : R ⟶ pullbackRingSheaf J Φ S') :
-    Sheaf.moduleSheaf R ((SheafOfModules.restrictScalars u).obj
+    CategoryTheory.Sheaf.moduleSheaf R ((SheafOfModules.restrictScalars u).obj
         (pullbackModuleObj J Φ S' ((SheafOfModules.restrictScalars α).obj G))) =
-      Sheaf.moduleSheaf R ((SheafOfModules.restrictScalars u).obj
+      CategoryTheory.Sheaf.moduleSheaf R ((SheafOfModules.restrictScalars u).obj
         ((SheafOfModules.restrictScalars (pullbackRingSheafMap J Φ α)).obj
           (pullbackModuleObj J Φ S G))) :=
   rfl
@@ -133,7 +133,7 @@ after a further restriction of scalars along `u`, is the identity on underlying 
 sets.** -/
 lemma moduleSheafFunctor_map_restrictScalars_map_pullbackModuleObjRestrictScalarsInv
     {R : Sheaf J RingCat.{ww}} (u : R ⟶ pullbackRingSheaf J Φ S') :
-    (Sheaf.moduleSheafFunctor R).map ((SheafOfModules.restrictScalars u).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor R).map ((SheafOfModules.restrictScalars u).map
         (pullbackModuleObjRestrictScalarsInv J Φ α G)) =
       eqToHom (moduleSheaf_restrictScalars_pullbackModuleObj_restrictScalars J Φ α G u) :=
   (moduleSheafFunctor_map_restrictScalars_map u _).trans
@@ -161,9 +161,9 @@ sheaf of sets, the target being spelled at the direct-image layer so that it is 
 `Stacks.Sheaves.RingedToposModules.moduleSheaf_restrictScalars_pullbackModuleObj_restrictScalars`
 there. -/
 lemma moduleSheaf_directImageModules_pullbackModuleObj_restrictScalars :
-    Sheaf.moduleSheaf S' ((directImageModules f S').obj
+    CategoryTheory.Sheaf.moduleSheaf S' ((directImageModules f S').obj
         (pullbackModuleObj J f.inverseImage S' ((SheafOfModules.restrictScalars α).obj G))) =
-      Sheaf.moduleSheaf S' ((SheafOfModules.restrictScalars (ringUnit f S')).obj
+      CategoryTheory.Sheaf.moduleSheaf S' ((SheafOfModules.restrictScalars (ringUnit f S')).obj
         (pullbackModuleObj K f.pushforward (inverseImageRingSheaf f S')
           ((SheafOfModules.restrictScalars (pullbackRingSheafMap J f.inverseImage α)).obj
             (pullbackModuleObj J f.inverseImage S G)))) :=
@@ -174,7 +174,7 @@ lemma moduleSheaf_directImageModules_pullbackModuleObj_restrictScalars :
 /-- **The direct image of the inverse of the comparison of the inverse image with restriction
 of scalars is the identity on underlying sheaves of sets.** -/
 lemma moduleSheafFunctor_map_directImageModules_map_pullbackModuleObjRestrictScalarsInv :
-    (Sheaf.moduleSheafFunctor S').map ((directImageModules f S').map
+    (CategoryTheory.Sheaf.moduleSheafFunctor S').map ((directImageModules f S').map
         (pullbackModuleObjRestrictScalarsInv J f.inverseImage α G)) =
       eqToHom (moduleSheaf_directImageModules_pullbackModuleObj_restrictScalars f α G) :=
   (moduleSheafFunctor_map_directImageModules_map f S' _).trans
@@ -185,9 +185,9 @@ lemma moduleSheafFunctor_map_directImageModules_map_pullbackModuleObjRestrictSca
 /-- The underlying sheaf of sets of the direct image of the inverse image of `G`, and of the
 same with both restrictions of scalars moved outwards, agree. -/
 lemma moduleSheaf_directImageInverseImageRestrictScalars :
-    Sheaf.moduleSheaf S' ((directImageModules f S').obj
+    CategoryTheory.Sheaf.moduleSheaf S' ((directImageModules f S').obj
         (pullbackModuleObj J f.inverseImage S' ((SheafOfModules.restrictScalars α).obj G))) =
-      Sheaf.moduleSheaf S' ((SheafOfModules.restrictScalars (ringUnit f S')).obj
+      CategoryTheory.Sheaf.moduleSheaf S' ((SheafOfModules.restrictScalars (ringUnit f S')).obj
         ((SheafOfModules.restrictScalars (pullbackRingSheafMap K f.pushforward
             (pullbackRingSheafMap J f.inverseImage α))).obj
           (pullbackModuleObj K f.pushforward (pullbackRingSheaf J f.inverseImage S)
@@ -200,7 +200,7 @@ lemma moduleSheaf_directImageInverseImageRestrictScalars :
 /-- **The two comparisons in turn are the identity on underlying sheaves of sets.**  This is
 the shape of `AlgebraicGeometry.Space.directImageKernelIdealUnitIso`. -/
 lemma moduleSheafFunctor_map_directImageInverseImageRestrictScalarsInv :
-    (Sheaf.moduleSheafFunctor S').map
+    (CategoryTheory.Sheaf.moduleSheafFunctor S').map
         ((directImageModules f S').map
             (pullbackModuleObjRestrictScalarsInv J f.inverseImage α G) ≫
           (SheafOfModules.restrictScalars (ringUnit f S')).map
@@ -231,7 +231,7 @@ variable {C : Type us} [Category.{vs} C] {J : GrothendieckTopology C}
 /-- **A transport along an equality of sheaves of sets is the identity on sections**, up to the
 equality of the two types of sections that the transport is along.  Proved by `cases` on the
 equality, which is what makes it cheap: both sheaves are variables. -/
-lemma heq_eqToHom_hom_app {A A' : Sheaf J (Type ws)} (h : A = A') (U : Cᵒᵖ)
+lemma _root_.Stacks.CategoryTheory.Sheaf.heq_eqToHom_hom_app {A A' : Sheaf J (Type ws)} (h : A = A') (U : Cᵒᵖ)
     (x : A.obj.obj U) : HEq ((eqToHom h).hom.app U x) x := by
   cases h
   rfl
@@ -254,19 +254,19 @@ This is the whole descent from the underlying sheaves of sets to sections, and i
 variables so that a geometric consumer pays only for the application; see the implementation
 notes. -/
 lemma heq_val_app_of_moduleSheafFunctor_map_eq_eqToHom (a : M ⟶ N)
-    (h : Sheaf.moduleSheaf R M = Sheaf.moduleSheaf R N)
-    (ha : (Sheaf.moduleSheafFunctor R).map a = eqToHom h) (U : Cᵒᵖ) (x : M.val.obj U) :
+    (h : CategoryTheory.Sheaf.moduleSheaf R M = CategoryTheory.Sheaf.moduleSheaf R N)
+    (ha : (CategoryTheory.Sheaf.moduleSheafFunctor R).map a = eqToHom h) (U : Cᵒᵖ) (x : M.val.obj U) :
     HEq (a.val.app U x) x :=
   (heq_of_eq ((moduleSheafFunctor_map_hom_app a U x).symm.trans
-      (Sheaf.hom_congr_app_apply ha U x))).trans (Sheaf.heq_eqToHom_hom_app h U x)
+      (CategoryTheory.Sheaf.hom_congr_app_apply ha U x))).trans (CategoryTheory.Sheaf.heq_eqToHom_hom_app h U x)
 
 omit [J.HasSheafCompose (forget RingCat)] in
 /-- **The same as an equality**, for a consumer that already has the section in both of the two
 types: the two types of sections are equal, so a statement which types `x` and `y` alike and
 asserts `HEq x y` identifies them, and the `HEq` above becomes an `Eq`. -/
 lemma val_app_eq_of_moduleSheafFunctor_map_eq_eqToHom (a : M ⟶ N)
-    (h : Sheaf.moduleSheaf R M = Sheaf.moduleSheaf R N)
-    (ha : (Sheaf.moduleSheafFunctor R).map a = eqToHom h) (U : Cᵒᵖ) (x : M.val.obj U)
+    (h : CategoryTheory.Sheaf.moduleSheaf R M = CategoryTheory.Sheaf.moduleSheaf R N)
+    (ha : (CategoryTheory.Sheaf.moduleSheafFunctor R).map a = eqToHom h) (U : Cᵒᵖ) (x : M.val.obj U)
     (y : N.val.obj U) (hxy : HEq x y) : a.val.app U x = y :=
   eq_of_heq ((heq_val_app_of_moduleSheafFunctor_map_eq_eqToHom a h ha U x).trans hxy)
 
@@ -280,31 +280,31 @@ open Stacks.Sheaves.RingedToposModules
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X Y : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- The factorisation of `AlgebraicGeometry.Space.directImageKernelIdealUnitIso` into the two
 comparisons, as a named equation; see the implementation notes for why it is named. -/
-theorem directImageKernelIdealUnitIso_hom_eq (f : X ⟶ Y) :
-    (directImageKernelIdealUnitIso B S hS f).hom =
-      (directImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-            (structureRingSheaf B S hS Y)).map
-          (pullbackModuleObjRestrictScalarsInv (SmallEtale.topology B S hS X.obj)
-            (smallEtaleRingedToposHom B S hS f).toToposHom.inverseImage
-            (structureSharp B S hS f)
-            (SheafOfModules.unit (structureRingSheafDirectImage B S hS f))) ≫
+theorem _root_.Stacks.AlgebraicGeometry.Space.directImageKernelIdealUnitIso_hom_eq (f : X ⟶ Y) :
+    (Stacks.AlgebraicGeometry.Space.directImageKernelIdealUnitIso B S hS f).hom =
+      (directImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+            (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y)).map
+          (pullbackModuleObjRestrictScalarsInv (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom.inverseImage
+            (Stacks.AlgebraicGeometry.Space.structureSharp B S hS f)
+            (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS f))) ≫
         (SheafOfModules.restrictScalars
-            (ringUnit (smallEtaleRingedToposHom B S hS f).toToposHom
-              (structureRingSheaf B S hS Y))).map
-          (pullbackModuleObjRestrictScalarsInv (SmallEtale.topology B S hS Y.obj)
-            (smallEtaleRingedToposHom B S hS f).toToposHom.pushforward
-            (pullbackRingSheafMap (SmallEtale.topology B S hS X.obj)
-              (smallEtaleRingedToposHom B S hS f).toToposHom.inverseImage
-              (structureSharp B S hS f))
-            (pullbackModuleObj (SmallEtale.topology B S hS X.obj)
-              (smallEtaleRingedToposHom B S hS f).toToposHom.inverseImage
-              (structureRingSheafDirectImage B S hS f)
-              (SheafOfModules.unit (structureRingSheafDirectImage B S hS f)))) := rfl
+            (ringUnit (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+              (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y))).map
+          (pullbackModuleObjRestrictScalarsInv (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom.pushforward
+            (pullbackRingSheafMap (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+              (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom.inverseImage
+              (Stacks.AlgebraicGeometry.Space.structureSharp B S hS f))
+            (pullbackModuleObj (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+              (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom.inverseImage
+              (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS f)
+              (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS f)))) := rfl
 
 /-- **The comparison identifying `f_*f⁻¹f_*𝒪_X` with a unit module is the identity on
 underlying sheaves of sets**, at an arbitrary morphism of algebraic spaces.  Both of its
@@ -314,17 +314,17 @@ factors are, by the composite lemma
 No type is restated: the equality of the two underlying sheaves of sets that types the
 `eqToHom` is that lemma's own, instantiated here.  Writing the two objects out instead
 exhausts the heartbeat budget. -/
-theorem moduleSheafFunctor_map_directImageKernelIdealUnitIso_hom (f : X ⟶ Y) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
-        (directImageKernelIdealUnitIso B S hS f).hom =
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_directImageKernelIdealUnitIso_hom (f : X ⟶ Y) :
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y)).map
+        (Stacks.AlgebraicGeometry.Space.directImageKernelIdealUnitIso B S hS f).hom =
       eqToHom (moduleSheaf_directImageInverseImageRestrictScalars
-        (smallEtaleRingedToposHom B S hS f).toToposHom (structureSharp B S hS f)
-        (SheafOfModules.unit (structureRingSheafDirectImage B S hS f))) :=
-  (congrArg (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
-        (directImageKernelIdealUnitIso_hom_eq B S hS f)).trans
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom (Stacks.AlgebraicGeometry.Space.structureSharp B S hS f)
+        (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS f))) :=
+  (congrArg (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y)).map
+        (Stacks.AlgebraicGeometry.Space.directImageKernelIdealUnitIso_hom_eq B S hS f)).trans
     (moduleSheafFunctor_map_directImageInverseImageRestrictScalarsInv
-      (smallEtaleRingedToposHom B S hS f).toToposHom (structureSharp B S hS f)
-      (SheafOfModules.unit (structureRingSheafDirectImage B S hS f)))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom (Stacks.AlgebraicGeometry.Space.structureSharp B S hS f)
+      (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS f)))
 
 /-- **The comparison identifying `f_*f⁻¹f_*𝒪_X` with a unit module is the identity on
 sections**, at an arbitrary morphism of algebraic spaces: a section of the third term of the
@@ -336,18 +336,18 @@ on a section, by one application of
 `HEq`, and `val_app_eq_of_moduleSheafFunctor_map_eq_eqToHom` is the form that gives an `Eq`
 where the consumer's own statement types both sides alike; see the implementation notes for why
 the `Eq` cannot be stated here. -/
-theorem heq_directImageKernelIdealUnitIso_hom_val_app (f : X ⟶ Y)
-    (U : (SmallEtale B S hS Y.obj)ᵒᵖ)
-    (x : ((directImageModules (smallEtaleRingedToposHom B S hS f).toToposHom
-          (structureRingSheaf B S hS Y)).obj
-        (pullbackModuleObj (SmallEtale.topology B S hS X.obj)
-          (smallEtaleRingedToposHom B S hS f).toToposHom.inverseImage
-          (structureRingSheaf B S hS Y)
-          ((SheafOfModules.restrictScalars (structureSharp B S hS f)).obj
-            (SheafOfModules.unit (structureRingSheafDirectImage B S hS f))))).val.obj U) :
-    HEq ((directImageKernelIdealUnitIso B S hS f).hom.val.app U x) x :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.heq_directImageKernelIdealUnitIso_hom_val_app (f : X ⟶ Y)
+    (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ)
+    (x : ((directImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom
+          (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y)).obj
+        (pullbackModuleObj (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toToposHom.inverseImage
+          (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y)
+          ((SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.Space.structureSharp B S hS f)).obj
+            (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS f))))).val.obj U) :
+    HEq ((Stacks.AlgebraicGeometry.Space.directImageKernelIdealUnitIso B S hS f).hom.val.app U x) x :=
   heq_val_app_of_moduleSheafFunctor_map_eq_eqToHom _ _
-    (moduleSheafFunctor_map_directImageKernelIdealUnitIso_hom B S hS f) U x
+    (Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_directImageKernelIdealUnitIso_hom B S hS f) U x
 
 end AlgebraicGeometry.Space
 

@@ -67,7 +67,7 @@ theorem finsum_sigma {J : Type*} {I : J → Type*} {M : Type*} [AddCommMonoid M]
 integral closed subschemes witnessing its rational equivalence to zero can be taken inside `T`. -/
 def IsRationallyEquivalentToZeroWithin (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S)
     [LocallyOfFiniteType p] (k : ℤ) (α : CycleGroup C p k) (T : Set X) : Prop :=
-  ∃ (J : Type u) (W : J → X.IdealSheafData) (hW : ∀ j, IsIntegral (W j).subscheme)
+  ∃ (J : Type u) (W : J → X.IdealSheafData) (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (_ : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)),
     (LocallyFinite fun j ↦ ((W j).support : Set X)) ∧ (∀ j, ((W j).support : Set X) ⊆ T) ∧
       ∃ g : ∀ j, (rationalFunctions (W j).subscheme)ˣ,
@@ -117,7 +117,7 @@ family `{W_{j,i}}` of integral closed subschemes of delta-dimension `k + 1` is r
 equivalent to zero within any set containing the family. -/
 theorem rationallyEquivalentToZeroWithin_of_sigma_presentation (C : ChowSituation.{u})
     {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ) {J : Type u} {I : J → Type u}
-    (W : ∀ j, I j → X.IdealSheafData) (hW : ∀ j i, IsIntegral (W j i).subscheme)
+    (W : ∀ j, I j → X.IdealSheafData) (hW : ∀ j i, AlgebraicGeometry.IsIntegral (W j i).subscheme)
     (hDim : ∀ j i, schemeDeltaDimension C ((W j i).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (hLocal : LocallyFinite fun s : (j : J) × I j ↦ ((W s.1 s.2).support : Set X))
     (g : ∀ j i, (rationalFunctions (W j i).subscheme)ˣ) (T : Set X)
@@ -144,7 +144,7 @@ principal divisors of a `J`-indexed family of families of rational functions on 
 subschemes of delta-dimension `k + 1` is rationally equivalent to zero. -/
 theorem rationallyEquivalentToZero_of_sigma_presentation (C : ChowSituation.{u})
     {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ) {J : Type u} {I : J → Type u}
-    (W : ∀ j, I j → X.IdealSheafData) (hW : ∀ j i, IsIntegral (W j i).subscheme)
+    (W : ∀ j, I j → X.IdealSheafData) (hW : ∀ j i, AlgebraicGeometry.IsIntegral (W j i).subscheme)
     (hDim : ∀ j i, schemeDeltaDimension C ((W j i).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (hLocal : LocallyFinite fun s : (j : J) × I j ↦ ((W s.1 s.2).support : Set X))
     (g : ∀ j i, (rationalFunctions (W j i).subscheme)ˣ) {α : CycleGroup C p k}

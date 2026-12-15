@@ -20,11 +20,12 @@ finite dimension there.
   of deformation categories and the tangent map of a `1`-morphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 section Abstract
 
@@ -202,3 +203,4 @@ end TangentModule
 end Deformation
 
 end
+end Stacks

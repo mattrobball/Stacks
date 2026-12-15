@@ -173,12 +173,12 @@ apply `Stacks.Chow.cycleAssociatedToClosedSubscheme_eq_single` to the integral c
 and to the identity of `X`, whose source is integral by hypothesis. The relative dimension of the
 generic point is `k` because `X` is irreducible. -/
 theorem cycleAssociatedToClosedSubscheme_integralComponentAt_genericPoint_eq_fundamentalCycle
-    (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] [IsIntegral X]
+    (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral X]
     {k : ℤ} (hk : schemeDeltaDimension C p = (k : EInt)) :
     cycleAssociatedToClosedSubscheme C p (integralComponentAt (genericPoint X)).subschemeι k =
       fundamentalCycle C p k := by
   classical
-  let _ : IsIntegral (integralComponentAt (genericPoint X)).subscheme :=
+  let _ : AlgebraicGeometry.IsIntegral (integralComponentAt (genericPoint X)).subscheme :=
     isIntegral_integralComponentAt _
   have hgen : relativeDimension C.dimensionFunction p (genericPoint X) = k :=
     WithBotTop.coe_injective ((schemeDeltaDimension_eq_genericPoint C p).symm.trans hk)
@@ -207,7 +207,7 @@ the generic point of `X` by
 above. -/
 theorem mem_range_flatPullbackChow_cycleAssociatedToClosedSubscheme_integralComponentAt_genericPoint
     (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
-    (f : X ⟶ Y) [LocallyOfFiniteType f] [AlgebraicGeometry.Flat f] [IsIntegral X] [IsIntegral Y]
+    (f : X ⟶ Y) [LocallyOfFiniteType f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
     (r : ℕ) (hf : AlgebraicGeometry.RelativeDimension f r) {k : ℤ}
     (hk : schemeDeltaDimension C sY = (k : EInt))
     (hX : schemeDeltaDimension C (f ≫ sY) = ((k + (r : ℤ) : ℤ) : EInt)) :

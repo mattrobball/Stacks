@@ -47,18 +47,20 @@ and the adjunction restricts to the equivalence.
 * [Stacks Project, Definition 24.33.1 (Tag 0GZ9)](https://stacks.math.columbia.edu/tag/0GZ9)
 -/
 
+namespace Stacks
 attribute [local instance] SheafOfModules.DifferentialGradedModule.Chaotic.qc_isStableUnderRetracts
 attribute [local instance]
   SheafOfModules.DifferentialGradedModule.chaoticQuasiIsomorphismsHasRightCalculusOfFractions
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf CategoryTheory.Functor
-open DifferentialGradedModule (acyclic' toHomotopyCategory)
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf _root_.CategoryTheory.Functor
+open _root_.Stacks.DifferentialGradedModule (acyclic' toHomotopyCategory)
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
   GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
@@ -145,7 +147,7 @@ theorem isIso_extensionToDerived_map {X Y : HomotopyCategory.{u, u, u} (A.restri
 quasi-isomorphisms. -/
 theorem hasLeftDerivedFunctor_extensionToDerived :
     (extensionToDerived F A).HasLeftDerivedFunctor (quasiIsomorphisms.{u, u, u} (A.restrict F)) :=
-  have := LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_resolutions
+  have := CategoryTheory.LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_resolutions
     (quasiIsomorphisms.{u, u, u} (A.restrict F)) (sectionGoodProperty (A.restrict F))
     (exists_sectionGoodProperty (A.restrict F)) _
     (fun s hs hX hY => isIso_extensionToDerived_map F A s hs hX hY)
@@ -182,7 +184,7 @@ instance isLeftDerivedFunctor_derivedExtension :
 theorem isIso_derivedExtensionCounit_app {X : HomotopyCategory.{u, u, u} (A.restrict F)}
     (hX : sectionGoodProperty (A.restrict F) X) :
     IsIso ((derivedExtensionCounit F A).app X) :=
-  LeftDerivedByResolutions.isIso_app_of_resolutions (quasiIsomorphisms.{u, u, u} (A.restrict F))
+  CategoryTheory.LeftDerivedByResolutions.isIso_app_of_resolutions (quasiIsomorphisms.{u, u, u} (A.restrict F))
     (sectionGoodProperty (A.restrict F)) (exists_sectionGoodProperty (A.restrict F)) _
     (fun s hs hX hY => isIso_extensionToDerived_map F A s hs hX hY)
     (toDerivedCategory.{u, u, u} (A.restrict F)) (derivedExtension F A)
@@ -204,7 +206,7 @@ instance isLeftDerivedFunctor_derivedExtension_comp :
       ((Functor.associator _ _ _).inv ≫
         Functor.whiskerRight (derivedExtensionCounit F A) (derivedRestriction F A))
       (quasiIsomorphisms.{u, u, u} (A.restrict F)) :=
-  LeftDerivedByResolutions.isLeftDerivedFunctor_comp_of_resolutions
+  CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_comp_of_resolutions
     (quasiIsomorphisms.{u, u, u} (A.restrict F)) (sectionGoodProperty (A.restrict F))
     (exists_sectionGoodProperty (A.restrict F)) _
     (fun s hs hX hY => isIso_extensionToDerived_map F A s hs hX hY)
@@ -416,3 +418,4 @@ end DifferentialGradedModule.ChaoticExtension
 end SheafOfModules
 
 end
+end Stacks

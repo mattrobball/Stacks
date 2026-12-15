@@ -42,9 +42,10 @@ and naming is compatible with composing equivalences.
 * [Stacks Project, Tag 04SD](https://stacks.math.columbia.edu/tag/04SD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v u a v₁ u₁ v₂ u₂
 
@@ -226,3 +227,4 @@ end Section
 end CategoryTheory.PresheafOfCategories
 
 end
+end Stacks

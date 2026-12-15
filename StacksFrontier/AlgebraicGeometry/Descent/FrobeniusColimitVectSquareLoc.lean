@@ -61,16 +61,18 @@ the instantiation take `V` to be `Spec (A_g)` itself.
 * [Stacks Project, Tag 0EXE](https://stacks.math.columbia.edu/tag/0EXE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (p : ℕ) [Fact p.Prime] {X Z V W : Scheme.{u}}
+variable (p : ℕ) [Fact p.Prime] {X Z V W : AlgebraicGeometry.Scheme.{u}}
   (z : Z ⟶ X) (ιV : V ⟶ X) (zV : W ⟶ V) (ιW : W ⟶ Z)
   (hX : IsInCharacteristic X p) (hZ : IsInCharacteristic Z p)
   (hV : IsInCharacteristic V p) (hW : IsInCharacteristic W p)
@@ -126,3 +128,4 @@ theorem frobeniusColimitVectorBundlesSquareLoc_comp
 end AlgebraicGeometry
 
 end
+end Stacks

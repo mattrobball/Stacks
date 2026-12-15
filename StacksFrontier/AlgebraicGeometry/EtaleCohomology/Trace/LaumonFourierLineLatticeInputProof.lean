@@ -68,18 +68,18 @@ theorem laumonFourierLineLatticeInput : LaumonFourierLineLatticeInput.{u} := by
   let R := Polynomial (Polynomial (Polynomial k))
   let Xm := Stacks.ArtinSchreier.specObject R B hS₀
   let pUm : Spec (.of R) ⟶ U.obj := laumonModelPr₁ k ≫ inv e
-  let wm : GeometricPoint (Spec (.of R)) := (x.map e).map
+  let wm : AlgebraicGeometry.GeometricPoint (Spec (.of R)) := (x.map e).map
     (Spec.map (CommRingCat.ofHom ((mapRingHom (evalRingHom (0 : k))).comp
       (evalRingHom (0 : Polynomial (Polynomial k))))))
-  obtain ⟨t₀⟩ := nonempty_finiteEtaleFiberFunctorIso (x := x) (x' := wm.map pUm)
-  let π := (etaleFundamentalGroupBasePointHom t₀).comp (etaleFundamentalGroupMap pUm wm)
+  obtain ⟨t₀⟩ := AlgebraicGeometry.nonempty_finiteEtaleFiberFunctorIso (x := x) (x' := wm.map pUm)
+  let π := (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t₀).comp (AlgebraicGeometry.etaleFundamentalGroupMap pUm wm)
   obtain ⟨pm⟩ := nonempty_finiteEtaleFiberFunctor_cover k (laumonModelKernel k n) wm
   let χm := artinSchreierCharacter k R (laumonModelKernel k n) ψ wm pm
   let ρ₀ := characterTwist (σ.comp π.toMonoidHom) χm
   have hρ₀ : Continuous (restrictScalarsRep b ρ₀) :=
     continuous_restrictScalarsRep_characterTwist_artinSchreierCharacter k R _ b ψ wm pm _
       (hσ.comp π.continuous)
-  have := compactSpace_etaleFundamentalGroup (Spec (.of R)) wm
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup (Spec (.of R)) wm
   let ρm := integralModel (restrictScalarsRep b ρ₀) hρ₀
   have hρm : Continuous ρm := continuous_integralModel _ hρ₀
   refine ⟨LatticeModelIndex ρm, Fintype.ofFinite _, latticeModelSheaf B Xm wm ρm hρm,
@@ -88,23 +88,23 @@ theorem laumonFourierLineLatticeInput : LaumonFourierLineLatticeInput.{u} := by
   intro k' _ _ _ a hS z hz pz hσ₁
   -- the family at `(k', a₀)`
   let fm := laumonParamPlaneHom k k' B a hS hS₀
-  obtain ⟨t⟩ := nonempty_finiteEtaleFiberFunctorIso (x := wm) (x' := z.map fm.hom)
-  let φ := (etaleFundamentalGroupBasePointHom t).comp (etaleFundamentalGroupMap fm.hom z)
+  obtain ⟨t⟩ := AlgebraicGeometry.nonempty_finiteEtaleFiberFunctorIso (x := wm) (x' := z.map fm.hom)
+  let φ := (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t).comp (AlgebraicGeometry.etaleFundamentalGroupMap fm.hom z)
   let ψ' := ψ.compAddMonoidHom (Algebra.trace k k').toAddMonoidHom
-  let ι₀ := hz ▸ (etaleFundamentalGroupMap
+  let ι₀ := hz ▸ (AlgebraicGeometry.etaleFundamentalGroupMap
     (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k'))) ≫ inv e)
       (z.map (laumonFamilyPr₁ k'))).toMonoidHom
   let σ₁ := σ.comp ι₀
   let ρfam := laumonFourierFamilyRep k' ψ' n a z pz σ₁
   have hρfam : Continuous (restrictScalarsRep b ρfam) :=
     continuous_restrictScalarsRep_laumonFourierFamilyRep k' b ψ' n a z pz σ₁ hσ₁
-  have := compactSpace_etaleFundamentalGroup (Spec (.of (Polynomial (Polynomial k')))) z
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup (Spec (.of (Polynomial (Polynomial k')))) z
   let ρf := integralModel (restrictScalarsRep b ρfam) hρfam
   have hρf : Continuous ρf := continuous_integralModel _ hρfam
   -- the two routes to `U`, and the characters
   obtain ⟨γ, hγ⟩ := exists_conj_laumonModelPr₁ k k' a e z hz wm t₀ t
   have hσc : ∀ g, (σ.comp π.toMonoidHom) (φ g) =
-      σ γ * (σ₁.comp (etaleFundamentalGroupMap (laumonFamilyPr₁ k') z).toMonoidHom) g *
+      σ γ * (σ₁.comp (AlgebraicGeometry.etaleFundamentalGroupMap (laumonFamilyPr₁ k') z).toMonoidHom) g *
         (σ γ)⁻¹ := fun g => by
     change σ (π (φ g)) = _
     rw [show π (φ g) = _ from hγ g, map_mul, map_mul, map_inv]
@@ -143,7 +143,7 @@ theorem laumonFourierLineLatticeInput : LaumonFourierLineLatticeInput.{u} := by
     rw [MonoidHom.range_comp]
     exact Subgroup.Normal.map inferInstance _ (MulAut.conj γ).surjective
   have hcomm : ∀ g, π.toMonoidHom (φ.toMonoidHom g) =
-      ι ((etaleFundamentalGroupMap (laumonFamilyPr₁ k') z).toMonoidHom g) := fun g => hγ g
+      ι ((AlgebraicGeometry.etaleFundamentalGroupMap (laumonFamilyPr₁ k') z).toMonoidHom g) := fun g => hγ g
   -- the index
   have hp : p.Prime := Fact.out
   have hdvd : (N.comap φ.toMonoidHom).index ∣ p ^ q := by
@@ -158,7 +158,7 @@ theorem laumonFourierLineLatticeInput : LaumonFourierLineLatticeInput.{u} := by
     exact (Nat.prime_dvd_prime_iff_eq Fact.out hp).1 h0
   -- Clifford and Brauer–Nesbitt
   have hcon := hasConstituentsIn_latticeModule_restrict ρm ρf φ.toMonoidHom Q hQ π.toMonoidHom
-    (etaleFundamentalGroupMap (laumonFamilyPr₁ k') z).toMonoidHom
+    (AlgebraicGeometry.etaleFundamentalGroupMap (laumonFamilyPr₁ k') z).toMonoidHom
     (surjective_etaleFundamentalGroupMap_laumonFamilyPr₁ k' z) ι hcomm N hfac hidx (0 + 1)
   exact isExtensionSummandClosure_representationLAdicSheaf_levelZero B fm z t ρm hρm ρf hρf hcon
 
@@ -171,16 +171,16 @@ section WeightBound
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- **[Tag 03VH](https://stacks.math.columbia.edu/tag/03VH) from the leaf inputs, with the lattice
@@ -206,10 +206,10 @@ theorem LAdicSheaf.weightBound_of_leaves''
     (he : ∀ (K : Type u) [Field K] [IsAlgClosed K], ProperCurveRelativeDualityInput ℓ K)
     {k : Type u} [Field k] [Fintype k] (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
-    (hℓ : ℓ ≠ p) (X : B.Scheme) [IsNoetherian X.obj] [ConnectedSpace X.obj] (f : X.obj ⟶
+    (hℓ : ℓ ≠ p) (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj] [ConnectedSpace X.obj] (f : X.obj ⟶
         Spec (.of k))
-    [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] (j : CompactificationOf (Over.mk f))
-    (x : GeometricPoint X.obj) {r : ℕ} (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ])
+    [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
+    (x : AlgebraicGeometry.GeometricPoint X.obj) {r : ℕ} (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ])
     (hρ : Continuous ρ)
     (hD : ∀ ι : ℚ_[ℓ] →+* ℂ, HasDeligneConclusions (geometricFrobeniusFamily f x) p ι ρ) :
     (∀ (i : ℤ) (ι : ℚ_[ℓ] →+* ℂ),

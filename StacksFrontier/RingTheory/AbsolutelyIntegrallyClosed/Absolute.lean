@@ -53,9 +53,10 @@ extension of `A`. The usual description is recovered by `isAlgClosed_fractionRin
 * [Stacks: Tag 0DCK](https://stacks.math.columbia.edu/tag/0DCK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Polynomial
+open _root_.Polynomial
 
 open scoped nonZeroDivisors
 
@@ -305,3 +306,4 @@ theorem exists_isAbsoluteIntegralClosure (A : Type u) [CommRing A] [IsDomain A] 
     isAbsoluteIntegralClosure_absoluteIntegralClosure A⟩
 
 end
+end Stacks

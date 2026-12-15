@@ -66,6 +66,7 @@ is functorial by the unique action on morphisms compatible with the triple. So t
 * [Stacks, Tag 019S](https://stacks.math.columbia.edu/tag/019S)
 -/
 
+namespace Stacks
 section
 
 @[expose] public section
@@ -76,7 +77,7 @@ universe v u
 
 section CylinderRepresents
 
-open CategoryTheory Category Limits Preadditive
+open _root_.CategoryTheory Category Limits Preadditive
 open HomologicalComplex HomologicalComplex.cylinder
 
 section
@@ -222,12 +223,12 @@ end CylinderRepresents
 
 section FromChainHomotopy
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
-open AlgebraicTopology AlgebraicTopology.DoldKan
+open _root_.CategoryTheory CategoryTheory.Category _root_.CategoryTheory.Limits
+open _root_.AlgebraicTopology AlgebraicTopology.DoldKan
 
 section CylinderModel
 
-open Opposite Simplicial SSet SSet.IntervalSimplex
+open Opposite Simplicial _root_.SSet SSet.IntervalSimplex
 
 /-! #### The simplicial object `U × Δ[1]` -/
 
@@ -245,7 +246,7 @@ variable {A : Type u} [Category.{v} A] [Abelian A]
 copies of `U_n`. The index sets are finite, so the coproducts exist in any abelian
 category. -/
 private noncomputable def cyl (U : SimplicialObject A) : SimplicialObject A :=
-  U.copower (Δ[1] : SSet.{0})
+  (CategoryTheory.Functor.copower U (Δ[1] : SSet.{0}))
 
 /-- The inclusion of the summand of `(U × Δ[1])_n` indexed by `α ∈ Δ[1]_n`. -/
 private noncomputable def cylι (U : SimplicialObject A) (m : SimplexCategoryᵒᵖ)
@@ -329,7 +330,7 @@ inclusions `e₀`, `e₁ : U ⟶ U × Δ[1]`. -/
 private noncomputable def cylEdge (U : SimplicialObject A) (a : Fin 2) : U ⟶ cyl U where
   app m := cylι U m (stdSimplex.const 1 a m)
   naturality m m' φ := by
-    rw [cylι_comp_map, map_const]
+    rw [cylι_comp_map, Stacks.SSet.IntervalSimplex.map_const]
 
 private lemma cylEdge_app (U : SimplicialObject A) (a : Fin 2) (m : SimplexCategoryᵒᵖ) :
     (cylEdge U a).app m = cylι U m (stdSimplex.const 1 a m) :=
@@ -780,6 +781,7 @@ private theorem exists_universal_homotopy_toCylinder (U : SimplicialObject A) :
 end
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {A : Type u} [Category.{v} A] [Abelian A] {U V : SimplicialObject A} {a b : U ⟶ V}
 
@@ -799,7 +801,7 @@ normalized Moore complex. By [Stacks, Tag 019L] such a `K` is the same thing as 
   `N(h)` is `s(h)` conjugated by the canonical splitting `N ⊆ s` of 019A"]
 public theorem exists_homotopy_of_homotopy_normalizedMooreComplex_map
     (H : _root_.Homotopy ((normalizedMooreComplex A).map a) ((normalizedMooreComplex A).map b)) :
-    ∃ K : Homotopy a b, ∀ n : ℕ, H.hom n (n + 1) =
+    ∃ K : CategoryTheory.SimplicialObject.Homotopy a b, ∀ n : ℕ, H.hom n (n + 1) =
       (inclusionOfMooreComplexMap U).f n ≫ K.toChainHomotopy.hom n (n + 1) ≫
         (PInftyToNormalizedMooreComplex V).f (n + 1) := by
   obtain ⟨W, e₀, e₁, Λ, ψ, hψ₀, hψ₁, hψh⟩ := exists_universal_homotopy_toCylinder U
@@ -897,9 +899,10 @@ section
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CochainComplex.diamond
+open scoped _root_.CochainComplex
 
 variable {C : Type*} [Category C] [Preadditive C] [HasBinaryBiproducts C]
 
@@ -921,7 +924,7 @@ theorem col_col (A : CochainComplex C ℤ) (i : ℤ) : col A i ≫ col A (i + 1)
 
 /-- The diamond complex `⋄A` with `(⋄A)_n = A_n ⊕ A_n ⊕ A_{n+1}`. -/
 @[implicit_reducible]
-noncomputable def _root_.CochainComplex.diamond (A : CochainComplex C ℤ) : CochainComplex C ℤ where
+noncomputable def _root_.Stacks.CochainComplex.diamond (A : CochainComplex C ℤ) : CochainComplex C ℤ where
   X n := A.X n ⊞ A.X n ⊞ A.X (n + 1)
   d i j := if h : i + 1 = j then col A i ≫ eqToHom (by rw [h]) else 0
   shape i j hij := by
@@ -1286,3 +1289,4 @@ end CochainComplex.diamond
 end
 
 end
+end Stacks

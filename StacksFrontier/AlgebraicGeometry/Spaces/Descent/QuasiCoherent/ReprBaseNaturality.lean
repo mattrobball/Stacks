@@ -47,15 +47,17 @@ morphisms out of a quasi-coherent module.
 * [Stacks Project, Tag 041E](https://stacks.math.columbia.edu/tag/041E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Two morphisms of the big fppf category over `S` representing the same morphism of
 representable algebraic spaces are equal. -/
@@ -154,11 +156,11 @@ attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSit
 underlying scheme is injective. -/
 theorem representedZariski_map_injective {V : BigFppfOver B S hS}
     {F F' : SheafOfModules.{u} (representedStructureRingSheaf B S hS V)}
-    (hF : F.IsQuasicoherentOnSite) {x y : F ⟶ F'}
-    (h : (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) {x y : F ⟶ F'}
+    (h : (SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map
       ((representedSmallEtaleModuleEquivalence B S hS V).inverse.map x) =
-      (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      (SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map
       ((representedSmallEtaleModuleEquivalence B S hS V).inverse.map y)) : x = y :=
   (bijective_representedZariski_map B S hS F F' hF).1 h
@@ -168,16 +170,16 @@ represented morphism is the pullback of its reading, conjugated by the compariso
 `AlgebraicGeometry.Space.representedZariskiModulePullbackIso`. -/
 theorem representedZariski_map_modulePullback {V W : BigFppfOver B S hS} (g : V ⟶ W)
     {F F' : SheafOfModules.{u} (representedStructureRingSheaf B S hS W)}
-    (hF : F.IsQuasicoherentOnSite) (hF' : F'.IsQuasicoherentOnSite) (ψ : F ⟶ F') :
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hF' : (SheafOfModules.IsQuasicoherentOnSite F')) (ψ : F ⟶ F') :
+    (SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map
       ((representedSmallEtaleModuleEquivalence B S hS V).inverse.map
         ((modulePullback B S hS (representedSpaceMap B S hS g)).map ψ)) =
       (representedZariskiModulePullbackIso B S hS g
         (relativelyRepresentable_yoneda_map B S hS g) F hF).inv ≫
-        (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+        (AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
             (associatedBigEtaleSite B) g.left)).map
-          ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+          ((SmallEtale.restrictModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj W) W.left.property).map
               ((representedSmallEtaleModuleEquivalence B S hS W).inverse.map ψ)) ≫
         (representedZariskiModulePullbackIso B S hS g
@@ -192,16 +194,16 @@ theorem transitionOn_naturality_of_zariskiTransitionOn
     {D E : DescentDatum B S hS (representedFamily B S hS T) (representedFamilyMap B S hS T f)}
     (app : ∀ t, D.F t ⟶ E.F t) {Y : BigFppfOver B S hS} {q : Y ⟶ U} {i j : I}
     (a : Y ⟶ T i) (b : Y ⟶ T j) (ha : a ≫ f i = q) (hb : b ≫ f j = q)
-    (hzar : (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+    (hzar : (AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
                 (associatedBigEtaleSite B) a.left)).map
-              ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+              ((SmallEtale.restrictModule (associatedBigEtaleSite B)
                     ((BigFppfOver.toScheme B S hS).obj (T i)) (T i).left.property).map
                   ((representedSmallEtaleModuleEquivalence B S hS (T i)).inverse.map (app i))) ≫
           (zariskiTransitionOn B S hS T f E a b ha hb).hom =
         (zariskiTransitionOn B S hS T f D a b ha hb).hom ≫
-          (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+          (AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
                 (associatedBigEtaleSite B) b.left)).map
-              ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+              ((SmallEtale.restrictModule (associatedBigEtaleSite B)
                     ((BigFppfOver.toScheme B S hS).obj (T j)) (T j).left.property).map
                   ((representedSmallEtaleModuleEquivalence B S hS (T j)).inverse.map (app j)))) :
     (modulePullback B S hS (representedSpaceMap B S hS a)).map (app i) ≫
@@ -220,7 +222,7 @@ theorem transitionOn_naturality_of_zariskiTransitionOn
     (isQuasicoherentOnSite_modulePullback_representedSpaceMap B S hS a
       (relativelyRepresentable_yoneda_map B S hS a) (D.F i) (D.quasicoherent i)) ?_
   exact reading_step ((representedSmallEtaleModuleEquivalence B S hS Y).inverse ⋙
-      _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj Y) Y.left.property) _ _ _ _
     (representedZariskiModulePullbackIso B S hS a
         (relativelyRepresentable_yoneda_map B S hS a) (D.F i) (D.quasicoherent i))
@@ -249,16 +251,16 @@ def IsZariskiNatural
     (app : ∀ t, D.F t ⟶ E.F t) : Prop :=
   ∀ (Y : BigFppfOver B S hS) (q : Y ⟶ U) (i j : I) (a : Y ⟶ T i) (b : Y ⟶ T j)
       (ha : a ≫ f i = q) (hb : b ≫ f j = q),
-      (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+      (AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
                 (associatedBigEtaleSite B) a.left)).map
-              ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+              ((SmallEtale.restrictModule (associatedBigEtaleSite B)
                     ((BigFppfOver.toScheme B S hS).obj (T i)) (T i).left.property).map
                   ((representedSmallEtaleModuleEquivalence B S hS (T i)).inverse.map (app i))) ≫
           (zariskiTransitionOn B S hS T f E a b ha hb).hom =
         (zariskiTransitionOn B S hS T f D a b ha hb).hom ≫
-          (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+          (AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
                 (associatedBigEtaleSite B) b.left)).map
-              ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+              ((SmallEtale.restrictModule (associatedBigEtaleSite B)
                     ((BigFppfOver.toScheme B S hS).obj (T j)) (T j).left.property).map
                   ((representedSmallEtaleModuleEquivalence B S hS (T j)).inverse.map (app j)))
 
@@ -299,3 +301,4 @@ end QuasiCoherentDescent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

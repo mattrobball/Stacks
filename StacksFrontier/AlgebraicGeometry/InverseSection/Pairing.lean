@@ -121,7 +121,7 @@ universe v₁ u₁ w₁ u
 
 open CategoryTheory TopologicalSpace Opposite TensorProduct MonoidalCategory
 open AlgebraicGeometry Stacks.SheafOfModules.TensorSheafification
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 namespace Stacks.InverseSection
 

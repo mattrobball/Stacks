@@ -38,6 +38,7 @@ This file states those four conclusions for an exceptional curve of the first ki
 * [Stacks Project, Tag 0C2K](https://stacks.math.columbia.edu/tag/0C2K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open AlgebraicGeometry.SemistableReduction
@@ -45,8 +46,9 @@ open AlgebraicGeometry.SemistableReduction
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
 
 /-- Two elements of the ring of compatible functions on the thickenings of `D`, together with
 five statements about them and the projection-kernel filtration: the filtration is
@@ -142,7 +144,7 @@ thickenings is a Noetherian complete local ring. -/
 @[stacks 0C2K
   "the complete Noetherian local clause, granting the five geometric inputs as \
 `ExceptionalMonomialData`"]
-public theorem isNoetherianCompleteLocalRing_formalNeighborhoodRing [IsNoetherian X]
+public theorem isNoetherianCompleteLocalRing_formalNeighborhoodRing [AlgebraicGeometry.IsNoetherian X]
     (_hE : IsExceptionalCurveOfFirstKind D k e) (M : ExceptionalMonomialData D) :
     IsNoetherianCompleteLocalRing (formalNeighborhoodRing D) :=
   formalNeighborhoodRing_isNoetherianCompleteLocalRing D M.monomialFiltration
@@ -152,7 +154,7 @@ public theorem isNoetherianCompleteLocalRing_formalNeighborhoodRing [IsNoetheria
 thickenings is a regular local ring. -/
 @[stacks 0C2K
   "the regularity clause, granting the five geometric inputs as `ExceptionalMonomialData`"]
-public theorem isRegularLocalRing_formalNeighborhoodRing [IsNoetherian X]
+public theorem isRegularLocalRing_formalNeighborhoodRing [AlgebraicGeometry.IsNoetherian X]
     (_hE : IsExceptionalCurveOfFirstKind D k e) (M : ExceptionalMonomialData D) :
     IsRegularLocalRing (formalNeighborhoodRing D) :=
   formalNeighborhoodRing_isRegularLocalRing D M.monomialFiltration
@@ -162,7 +164,7 @@ public theorem isRegularLocalRing_formalNeighborhoodRing [IsNoetherian X]
 thickenings has Krull dimension `2`. -/
 @[stacks 0C2K
   "the dimension clause, granting the five geometric inputs as `ExceptionalMonomialData`"]
-public theorem ringKrullDim_formalNeighborhoodRing_eq_two [IsNoetherian X]
+public theorem ringKrullDim_formalNeighborhoodRing_eq_two [AlgebraicGeometry.IsNoetherian X]
     (_hE : IsExceptionalCurveOfFirstKind D k e) (M : ExceptionalMonomialData D) :
     ringKrullDim (formalNeighborhoodRing D) = 2 :=
   formalNeighborhoodRing_ringKrullDim D M.monomialFiltration
@@ -174,7 +176,7 @@ functions to the `(n + 1)`-st thickening is the `(n + 1)`-st power of its maxima
   "the projection-kernel clause, granting the five geometric inputs as \
 `ExceptionalMonomialData`"]
 public theorem ker_formalNeighborhoodProjection_eq_maximalIdeal_pow_of_isExceptionalCurveOfFirstKind
-    [IsNoetherian X] (_hE : IsExceptionalCurveOfFirstKind D k e)
+    [AlgebraicGeometry.IsNoetherian X] (_hE : IsExceptionalCurveOfFirstKind D k e)
     (M : ExceptionalMonomialData D) (n : ℕ) :
     letI : IsLocalRing (formalNeighborhoodRing D) := M.monomialFiltration.isLocalRing
     RingHom.ker (formalNeighborhoodProjection D n) =
@@ -185,3 +187,4 @@ public theorem ker_formalNeighborhoodProjection_eq_maximalIdeal_pow_of_isExcepti
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

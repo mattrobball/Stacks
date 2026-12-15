@@ -69,7 +69,7 @@ variable {C : Type*} [Category C] [Preadditive C]
 
 /-- The **Hom complex** `Hom^•(L, M)` of complexes `L`, `M` in an `R`-linear category, as a
 complex of `R`-modules: its degree-`n` term is `Cochain L M n` and its differential is `δ`. -/
-noncomputable def HomComplexR (R : Type*) [Ring R] [Linear R C]
+noncomputable def _root_.Stacks.CochainComplex.HomComplexR (R : Type*) [Ring R] [Linear R C]
     (L M : CochainComplex C ℤ) : CochainComplex (ModuleCat R) ℤ where
   X n := ModuleCat.of R (Cochain L M n)
   d n m := ModuleCat.ofHom (δ_hom R L M n m)
@@ -83,9 +83,9 @@ noncomputable def HomComplexR (R : Type*) [Ring R] [Linear R C]
 
 /-- The differential of `HomComplexR R L M` is exactly the Hom-complex differential `δ`. -/
 @[simp]
-theorem HomComplexR_d_apply (R : Type*) [Ring R] [Linear R C]
+theorem _root_.Stacks.CochainComplex.HomComplexR_d_apply (R : Type*) [Ring R] [Linear R C]
     (L M : CochainComplex C ℤ) (n m : ℤ) (z : Cochain L M n) :
-    ((HomComplexR R L M).d n m).hom z = δ n m z := rfl
+    ((Stacks.CochainComplex.HomComplexR R L M).d n m).hom z = δ n m z := rfl
 
 section TensorObj
 
@@ -95,7 +95,7 @@ variable (R : Type*) [CommRing R]
 `d_K(x) ⊗ y + (-1)^r x ⊗ d_L(y)`, with the first term in `K^{r+1} ⊗ L^s` and the second in
 `K^r ⊗ L^{s+1}`. -/
 @[reassoc]
-theorem ιTensorObj_d (K L : CochainComplex (ModuleCat R) ℤ) (r s p p' : ℤ)
+theorem _root_.Stacks.CochainComplex.ιTensorObj_d (K L : CochainComplex (ModuleCat R) ℤ) (r s p p' : ℤ)
     (h : r + s = p) (hp : p + 1 = p') :
     ιTensorObj K L r s p h ≫ (K ⊗ L).d p p'
       = (K.d r (r + 1) ▷ L.X s) ≫ ιTensorObj K L (r + 1) s p' (by omega)
@@ -120,7 +120,7 @@ theorem ιTensorObj_d (K L : CochainComplex (ModuleCat R) ℤ) (r s p p' : ℤ)
 /-- On the summand `K^{i₁} ⊗ L^{i₂}`, the morphism `f ⊗ₘ g` of total complexes restricts to
 `f^{i₁} ⊗ g^{i₂} : K^{i₁} ⊗ L^{i₂} → K'^{i₁} ⊗ L'^{i₂}`. -/
 @[reassoc]
-theorem ιTensorObj_tensorHom {K K' L L' : CochainComplex (ModuleCat R) ℤ}
+theorem _root_.Stacks.CochainComplex.ιTensorObj_tensorHom {K K' L L' : CochainComplex (ModuleCat R) ℤ}
     (f : K ⟶ K') (g : L ⟶ L') (i₁ i₂ j : ℤ) (h : i₁ + i₂ = j) :
     ιTensorObj K L i₁ i₂ j h ≫ (f ⊗ₘ g).f j
       = (f.f i₁ ⊗ₘ g.f i₂) ≫ ιTensorObj K' L' i₁ i₂ j h := by

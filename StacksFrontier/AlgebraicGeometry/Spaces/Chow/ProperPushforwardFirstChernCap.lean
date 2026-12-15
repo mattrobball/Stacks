@@ -176,13 +176,15 @@ finer — is the honest form of the lemma.
 * [Stacks Project, Tag 0ER5](https://stacks.math.columbia.edu/tag/0ER5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u w v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] Classical.propDecidable
@@ -678,3 +680,4 @@ end Projection
 end AlgebraicGeometry.Space
 
 end
+end Stacks

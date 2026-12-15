@@ -36,15 +36,17 @@ This is the hypothesis `FormallySmooth (a ≫ b)` of
 * [Stacks Project, Tag 04AM](https://stacks.math.columbia.edu/tag/04AM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A smooth morphism of algebraic spaces becomes formally smooth after an étale atlas of its
 source.** There is a surjective étale atlas `a : U ⟶ X` of the source, from a representable
@@ -61,16 +63,16 @@ theorem exists_atlas_formallySmooth_comp_of_isSmooth
     (f : X ⟶ Y) (hf : IsSmooth B S hS f) :
     ∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X),
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a ∧
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a ∧
       FormallySmooth (a ≫ f) := by
   obtain ⟨V, b, hbSurj, hbEtale⟩ := hY.exists_atlas
   obtain ⟨U, a, ψ, hdiag, haSurj, haEtale⟩ :=
     exists_surjective_etale_presentation_lift B S hS hX hY f V b hbSurj hbEtale
-  have hψ : Smooth ((BigFppfOver.toScheme B S hS).map ψ) :=
+  have hψ : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map ψ) :=
     hf U V a b ψ haEtale hbEtale hdiag.symm
   have hψF : FormallySmooth (yoneda.map ψ) :=
     formallySmooth_yoneda_map_of_formallySmoothScheme
@@ -85,3 +87,4 @@ theorem exists_atlas_formallySmooth_comp_of_isSmooth
 end AlgebraicGeometry.Space
 
 end
+end Stacks

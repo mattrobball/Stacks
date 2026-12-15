@@ -165,21 +165,21 @@ variable (C : ChowSituation.{u}) {V Z W : Scheme.{u}} (sV : V ⟶ C.S) [LocallyO
 same group. -/
 def bivariantClassSourceComponentCongr {u₁ u₂ : _root_.ConnectedComponents Z} (hu : u₁ = u₂)
     (n : ℤ) :
-    BivariantClass C (gysinSystemOfInvertible C) ((Z.connectedComponentOpens u₁).ι ≫ sZ)
-        ((W.connectedComponentOpens (h.continuous.connectedComponentsMap u₁)).ι ≫ sW)
-        (h.resConnectedComponent u₁) (h.resConnectedComponent_comp_ι_comp hh u₁) n ≃+
-      BivariantClass C (gysinSystemOfInvertible C) ((Z.connectedComponentOpens u₂).ι ≫ sZ)
-        ((W.connectedComponentOpens (h.continuous.connectedComponentsMap u₂)).ι ≫ sW)
-        (h.resConnectedComponent u₂) (h.resConnectedComponent_comp_ι_comp hh u₂) n := by
+    BivariantClass C (gysinSystemOfInvertible C) (((AlgebraicGeometry.Scheme.connectedComponentOpens Z u₁)).ι ≫ sZ)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens W (h.continuous.connectedComponentsMap u₁))).ι ≫ sW)
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent h u₁)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp h) hh u₁) n ≃+
+      BivariantClass C (gysinSystemOfInvertible C) (((AlgebraicGeometry.Scheme.connectedComponentOpens Z u₂)).ι ≫ sZ)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens W (h.continuous.connectedComponentsMap u₂))).ι ≫ sW)
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent h u₂)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp h) hh u₂) n := by
   subst hu
   exact AddEquiv.refl _
 
 /-- The transport of `Stacks.Chow.bivariantClassSourceComponentCongr` changes nothing. -/
 theorem bivariantClassSourceComponentCongr_heq {u₁ u₂ : _root_.ConnectedComponents Z}
     (hu : u₁ = u₂) (n : ℤ)
-    (x : BivariantClass C (gysinSystemOfInvertible C) ((Z.connectedComponentOpens u₁).ι ≫ sZ)
-        ((W.connectedComponentOpens (h.continuous.connectedComponentsMap u₁)).ι ≫ sW)
-        (h.resConnectedComponent u₁) (h.resConnectedComponent_comp_ι_comp hh u₁) n) :
+    (x : BivariantClass C (gysinSystemOfInvertible C) (((AlgebraicGeometry.Scheme.connectedComponentOpens Z u₁)).ι ≫ sZ)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens W (h.continuous.connectedComponentsMap u₁))).ι ≫ sW)
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent h u₁)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp h) hh u₁) n) :
     bivariantClassSourceComponentCongr C sZ sW h hh hu n x ≍ x := by
   subst hu
   rfl
@@ -201,25 +201,25 @@ restriction of `h` to a connected component `Z_u` of `Z` respects replacing `u` 
 and the left factor by a heterogeneously equal one. -/
 theorem bivariantCompositeOfInvertible_heq_of_source_component
     {u₁ u₂ : _root_.ConnectedComponents Z} (hu : u₁ = u₂)
-    (φ₁ : V ⟶ (Z.connectedComponentOpens u₁ : Scheme.{u})) [LocallyOfFiniteType φ₁]
-    (φ₂ : V ⟶ (Z.connectedComponentOpens u₂ : Scheme.{u})) [LocallyOfFiniteType φ₂]
-    (hφ : φ₁ ≍ φ₂) (hφ₁ : φ₁ ≫ ((Z.connectedComponentOpens u₁).ι ≫ sZ) = sV)
-    (hφ₂ : φ₂ ≫ ((Z.connectedComponentOpens u₂).ι ≫ sZ) = sV) (p q : ℤ)
-    (a₁ : BivariantClass C (gysinSystemOfInvertible C) sV ((Z.connectedComponentOpens u₁).ι ≫ sZ)
+    (φ₁ : V ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens Z u₁) : Scheme.{u})) [LocallyOfFiniteType φ₁]
+    (φ₂ : V ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens Z u₂) : Scheme.{u})) [LocallyOfFiniteType φ₂]
+    (hφ : φ₁ ≍ φ₂) (hφ₁ : φ₁ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Z u₁)).ι ≫ sZ) = sV)
+    (hφ₂ : φ₂ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Z u₂)).ι ≫ sZ) = sV) (p q : ℤ)
+    (a₁ : BivariantClass C (gysinSystemOfInvertible C) sV (((AlgebraicGeometry.Scheme.connectedComponentOpens Z u₁)).ι ≫ sZ)
       φ₁ hφ₁ p)
-    (a₂ : BivariantClass C (gysinSystemOfInvertible C) sV ((Z.connectedComponentOpens u₂).ι ≫ sZ)
+    (a₂ : BivariantClass C (gysinSystemOfInvertible C) sV (((AlgebraicGeometry.Scheme.connectedComponentOpens Z u₂)).ι ≫ sZ)
       φ₂ hφ₂ p) (ha : a₁ ≍ a₂)
-    (b₁ : BivariantClass C (gysinSystemOfInvertible C) ((Z.connectedComponentOpens u₁).ι ≫ sZ)
-        ((W.connectedComponentOpens (h.continuous.connectedComponentsMap u₁)).ι ≫ sW)
-        (h.resConnectedComponent u₁) (h.resConnectedComponent_comp_ι_comp hh u₁) q)
-    (b₂ : BivariantClass C (gysinSystemOfInvertible C) ((Z.connectedComponentOpens u₂).ι ≫ sZ)
-        ((W.connectedComponentOpens (h.continuous.connectedComponentsMap u₂)).ι ≫ sW)
-        (h.resConnectedComponent u₂) (h.resConnectedComponent_comp_ι_comp hh u₂) q)
+    (b₁ : BivariantClass C (gysinSystemOfInvertible C) (((AlgebraicGeometry.Scheme.connectedComponentOpens Z u₁)).ι ≫ sZ)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens W (h.continuous.connectedComponentsMap u₁))).ι ≫ sW)
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent h u₁)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp h) hh u₁) q)
+    (b₂ : BivariantClass C (gysinSystemOfInvertible C) (((AlgebraicGeometry.Scheme.connectedComponentOpens Z u₂)).ι ≫ sZ)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens W (h.continuous.connectedComponentsMap u₂))).ι ≫ sW)
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent h u₂)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp h) hh u₂) q)
     (hb : b₁ ≍ b₂) :
-    bivariantCompositeOfInvertible C sV _ _ φ₁ (h.resConnectedComponent u₁) hφ₁
-        (h.resConnectedComponent_comp_ι_comp hh u₁) p q a₁ b₁ ≍
-      bivariantCompositeOfInvertible C sV _ _ φ₂ (h.resConnectedComponent u₂) hφ₂
-        (h.resConnectedComponent_comp_ι_comp hh u₂) p q a₂ b₂ := by
+    bivariantCompositeOfInvertible C sV _ _ φ₁ ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent h u₁)) hφ₁
+        ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp h) hh u₁) p q a₁ b₁ ≍
+      bivariantCompositeOfInvertible C sV _ _ φ₂ ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent h u₂)) hφ₂
+        ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp h) hh u₂) p q a₂ b₂ := by
   subst hu
   obtain rfl := eq_of_heq hφ
   obtain rfl := eq_of_heq ha
@@ -233,14 +233,14 @@ morphism. -/
 theorem bivariantCompositeOfInvertible_heq_of_target_component {Y' : Scheme.{u}}
     (sY' : Y' ⟶ C.S) [LocallyOfFiniteType sY'] (φ : V ⟶ Y') [LocallyOfFiniteType φ]
     (hφ : φ ≫ sY' = sV) {j₁ j₂ : _root_.ConnectedComponents W} (hj : j₁ = j₂)
-    (ψ₁ : Y' ⟶ (W.connectedComponentOpens j₁ : Scheme.{u})) [LocallyOfFiniteType ψ₁]
-    (ψ₂ : Y' ⟶ (W.connectedComponentOpens j₂ : Scheme.{u})) [LocallyOfFiniteType ψ₂]
-    (hψ : ψ₁ ≍ ψ₂) (hψ₁ : ψ₁ ≫ ((W.connectedComponentOpens j₁).ι ≫ sW) = sY')
-    (hψ₂ : ψ₂ ≫ ((W.connectedComponentOpens j₂).ι ≫ sW) = sY') (p q : ℤ)
+    (ψ₁ : Y' ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens W j₁) : Scheme.{u})) [LocallyOfFiniteType ψ₁]
+    (ψ₂ : Y' ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens W j₂) : Scheme.{u})) [LocallyOfFiniteType ψ₂]
+    (hψ : ψ₁ ≍ ψ₂) (hψ₁ : ψ₁ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens W j₁)).ι ≫ sW) = sY')
+    (hψ₂ : ψ₂ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens W j₂)).ι ≫ sW) = sY') (p q : ℤ)
     (a : BivariantClass C (gysinSystemOfInvertible C) sV sY' φ hφ p)
-    (b₁ : BivariantClass C (gysinSystemOfInvertible C) sY' ((W.connectedComponentOpens j₁).ι ≫ sW)
+    (b₁ : BivariantClass C (gysinSystemOfInvertible C) sY' (((AlgebraicGeometry.Scheme.connectedComponentOpens W j₁)).ι ≫ sW)
       ψ₁ hψ₁ q)
-    (b₂ : BivariantClass C (gysinSystemOfInvertible C) sY' ((W.connectedComponentOpens j₂).ι ≫ sW)
+    (b₂ : BivariantClass C (gysinSystemOfInvertible C) sY' (((AlgebraicGeometry.Scheme.connectedComponentOpens W j₂)).ι ≫ sW)
       ψ₂ hψ₂ q) (hb : b₁ ≍ b₂) :
     bivariantCompositeOfInvertible C sV sY' _ φ ψ₁ hφ hψ₁ p q a b₁ ≍
       bivariantCompositeOfInvertible C sV sY' _ φ ψ₂ hφ hψ₂ p q a b₂ := by
@@ -265,19 +265,19 @@ variable (C : ChowSituation.{u}) {X Y Z W : Scheme.{u}} (sX : X ⟶ C.S) [Locall
 /-- The identification of the groups of classes on a connected component `X_w` of `X` for the
 equal morphisms `(f ≫ g) ≫ h` and `f ≫ (g ≫ h)`. -/
 def completedAssocTransport (w : _root_.ConnectedComponents X) (n : ℤ) :
-    BivariantClass C (gysinSystemOfInvertible C) ((X.connectedComponentOpens w).ι ≫ sX)
-        ((W.connectedComponentOpens (((f ≫ g) ≫ h).continuous.connectedComponentsMap w)).ι ≫ sW)
-        (((f ≫ g) ≫ h).resConnectedComponent w)
-        (((f ≫ g) ≫ h).resConnectedComponent_comp_ι_comp
+    BivariantClass C (gysinSystemOfInvertible C) (((AlgebraicGeometry.Scheme.connectedComponentOpens X w)).ι ≫ sX)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens W (((f ≫ g) ≫ h).continuous.connectedComponentsMap w))).ι ≫ sW)
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent ((f ≫ g) ≫ h) w))
+        ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp ((f ≫ g) ≫ h))
           (comp_comp_structureMorphism_eq (comp_comp_structureMorphism_eq hf hg) hh) w) n ≃+
-      BivariantClass C (gysinSystemOfInvertible C) ((X.connectedComponentOpens w).ι ≫ sX)
-        ((W.connectedComponentOpens ((f ≫ g ≫ h).continuous.connectedComponentsMap w)).ι ≫ sW)
-        ((f ≫ g ≫ h).resConnectedComponent w)
-        ((f ≫ g ≫ h).resConnectedComponent_comp_ι_comp
+      BivariantClass C (gysinSystemOfInvertible C) (((AlgebraicGeometry.Scheme.connectedComponentOpens X w)).ι ≫ sX)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens W ((f ≫ g ≫ h).continuous.connectedComponentsMap w))).ι ≫ sW)
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent (f ≫ g ≫ h) w))
+        ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp (f ≫ g ≫ h))
           (comp_comp_structureMorphism_eq hf (comp_comp_structureMorphism_eq hg hh)) w) n :=
   bivariantClassComponentCongr C (gysinSystemOfInvertible C)
-    ((X.connectedComponentOpens w).ι ≫ sX) sW (by rw [Category.assoc]) _ _
-    (congr_arg_heq (fun k : X ⟶ W ↦ k.resConnectedComponent w) (Category.assoc f g h)) _ _ n
+    (((AlgebraicGeometry.Scheme.connectedComponentOpens X w)).ι ≫ sX) sW (by rw [Category.assoc]) _ _
+    (congr_arg_heq (fun k : X ⟶ W ↦ (AlgebraicGeometry.Scheme.Hom.resConnectedComponent k w)) (Category.assoc f g h)) _ _ n
 
 omit [LocallyOfFiniteType sY] [LocallyOfFiniteType sZ] [IsLocallyNoetherian Y]
   [IsLocallyNoetherian Z] in
@@ -290,21 +290,21 @@ theorem completedAssocTransport_heq (w : _root_.ConnectedComponents X) (n : ℤ)
 connected components `X_w`, `Y_{a(w)}` and `Z_{(f ≫ g)(w)}`, the two iterated composites, read
 through the transports of the completed composition, agree. -/
 theorem completedAssoc_homogeneous (w : _root_.ConnectedComponents X) (p q r : ℤ)
-    (x : BivariantClass C (gysinSystemOfInvertible C) ((X.connectedComponentOpens w).ι ≫ sX)
-      ((Y.connectedComponentOpens (f.continuous.connectedComponentsMap w)).ι ≫ sY)
-      (f.resConnectedComponent w) (f.resConnectedComponent_comp_ι_comp hf w) p)
+    (x : BivariantClass C (gysinSystemOfInvertible C) (((AlgebraicGeometry.Scheme.connectedComponentOpens X w)).ι ≫ sX)
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap w))).ι ≫ sY)
+      ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f w)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf w) p)
     (y : BivariantClass C (gysinSystemOfInvertible C)
-      ((Y.connectedComponentOpens (f.continuous.connectedComponentsMap w)).ι ≫ sY)
-      ((Z.connectedComponentOpens (g.continuous.connectedComponentsMap
-        (f.continuous.connectedComponentsMap w))).ι ≫ sZ)
-      (g.resConnectedComponent (f.continuous.connectedComponentsMap w))
-      (g.resConnectedComponent_comp_ι_comp hg (f.continuous.connectedComponentsMap w)) q)
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap w))).ι ≫ sY)
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens Z (g.continuous.connectedComponentsMap
+        (f.continuous.connectedComponentsMap w)))).ι ≫ sZ)
+      ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g (f.continuous.connectedComponentsMap w)))
+      ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp g) hg (f.continuous.connectedComponentsMap w)) q)
     (z : BivariantClass C (gysinSystemOfInvertible C)
-      ((Z.connectedComponentOpens ((f ≫ g).continuous.connectedComponentsMap w)).ι ≫ sZ)
-      ((W.connectedComponentOpens (h.continuous.connectedComponentsMap
-        ((f ≫ g).continuous.connectedComponentsMap w))).ι ≫ sW)
-      (h.resConnectedComponent ((f ≫ g).continuous.connectedComponentsMap w))
-      (h.resConnectedComponent_comp_ι_comp hh ((f ≫ g).continuous.connectedComponentsMap w)) r) :
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens Z ((f ≫ g).continuous.connectedComponentsMap w))).ι ≫ sZ)
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens W (h.continuous.connectedComponentsMap
+        ((f ≫ g).continuous.connectedComponentsMap w)))).ι ≫ sW)
+      ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent h ((f ≫ g).continuous.connectedComponentsMap w)))
+      ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp h) hh ((f ≫ g).continuous.connectedComponentsMap w)) r) :
     completedAssocTransport C sX sY sZ sW f g h hf hg hh w (p + q + r)
         (completedBivariantCompositeTransport C (gysinSystemOfInvertible C) sX sZ sW (f ≫ g) h
           (comp_comp_structureMorphism_eq hf hg) hh w (p + q + r)
@@ -318,20 +318,20 @@ theorem completedAssoc_homogeneous (w : _root_.ConnectedComponents X) (p q r : �
             (f.continuous.connectedComponentsMap w) (q + r)
             (bivariantCompositeOfInvertible C _ _ _ _ _ _ _ q r y
               (bivariantClassSourceComponentCongr C sZ sW h hh
-                (Scheme.Hom.connectedComponentsMap_comp f g w) r z)))) := by
+                (AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_comp f g w) r z)))) := by
   refine (completedAssocTransport_heq C sX sY sZ sW f g h hf hg hh w _ _).trans ?_
   refine (bivariantClassComponentCongr_heq C _ _ _ _ _ _ _ _ _ _).trans ?_
   refine HEq.trans ?_ (bivariantClassComponentCongr_heq C _ _ _ _ _ _ _ _ _ _).symm
   refine (bivariantCompositeOfInvertible_heq_of_source_component C _ sZ sW h hh
-    (Scheme.Hom.connectedComponentsMap_comp f g w) _ _
-    (Scheme.Hom.heq_resConnectedComponent_comp f g w) _ _ _ _ _ _
+    (AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_comp f g w) _ _
+    (AlgebraicGeometry.Scheme.Hom.heq_resConnectedComponent_comp f g w) _ _ _ _ _ _
     (bivariantClassComponentCongr_heq C _ _ _ _ _ _ _ _ _ _) _ _
     (bivariantClassSourceComponentCongr_heq C sZ sW h hh
-      (Scheme.Hom.connectedComponentsMap_comp f g w) r z).symm).trans ?_
+      (AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_comp f g w) r z).symm).trans ?_
   refine (bivariantCompositeOfInvertible_assoc C _ _ _ _ _ _ _ _ _ _ p q r x y _).trans ?_
   exact bivariantCompositeOfInvertible_heq_of_target_component C (sW := sW)
-    (hj := (Scheme.Hom.connectedComponentsMap_comp g h _).symm)
-    (hψ := (Scheme.Hom.heq_resConnectedComponent_comp g h _).symm) (a := x)
+    (hj := (AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_comp g h _).symm)
+    (hψ := (AlgebraicGeometry.Scheme.Hom.heq_resConnectedComponent_comp g h _).symm) (a := x)
     (hb := (bivariantClassComponentCongr_heq C _ _ _ _ _ _ _ _ _ _).symm)
 
 /-- **Associativity of the composition on completions.** For completed classes
@@ -352,7 +352,7 @@ theorem completedBivariantCompositeOfInvertible_assoc
   refine completedBivariantGroup_heq_of_apply_heq C (Category.assoc f g h) _ _ fun w n ↦ ?_
   have hb : g.continuous.connectedComponentsMap (f.continuous.connectedComponentsMap w) =
       (f ≫ g).continuous.connectedComponentsMap w :=
-    (Scheme.Hom.connectedComponentsMap_comp f g w).symm
+    (AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_comp f g w).symm
   let Φ := completedAssocTransport C sX sY sZ sW f g h hf hg hh w
   suffices hΦ : DFinsupp.mapRange.addEquiv Φ
       (completedBivariantCompositeOfInvertible C sX sZ sW (f ≫ g) h
@@ -365,54 +365,54 @@ theorem completedBivariantCompositeOfInvertible_assoc
     exact (completedAssocTransport_heq C sX sY sZ sW f g h hf hg hh w n _).symm
   have key := directSumBilinear_assoc_of_mapRange
     (fun p q ↦ bivariantCompositeBilinear C (gysinSystemOfInvertible C)
-      ((X.connectedComponentOpens w).ι ≫ sX)
-      ((Y.connectedComponentOpens (f.continuous.connectedComponentsMap w)).ι ≫ sY)
-      ((Z.connectedComponentOpens (g.continuous.connectedComponentsMap
-        (f.continuous.connectedComponentsMap w))).ι ≫ sZ)
-      (f.resConnectedComponent w) (g.resConnectedComponent (f.continuous.connectedComponentsMap w))
-      (f.resConnectedComponent_comp_ι_comp hf w)
-      (g.resConnectedComponent_comp_ι_comp hg (f.continuous.connectedComponentsMap w)) p q
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens X w)).ι ≫ sX)
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap w))).ι ≫ sY)
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens Z (g.continuous.connectedComponentsMap
+        (f.continuous.connectedComponentsMap w)))).ι ≫ sZ)
+      ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f w)) ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g (f.continuous.connectedComponentsMap w)))
+      ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf w)
+      ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp g) hg (f.continuous.connectedComponentsMap w)) p q
       (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso C)
       (gysinSystemOfInvertible_isNaturalUnderPullbackCompPushforward C))
     (completedBivariantCompositeTransport C (gysinSystemOfInvertible C) sX sY sZ f g hf hg w)
     (fun p q ↦ bivariantCompositeBilinear C (gysinSystemOfInvertible C)
-      ((X.connectedComponentOpens w).ι ≫ sX)
-      ((Z.connectedComponentOpens ((f ≫ g).continuous.connectedComponentsMap w)).ι ≫ sZ)
-      ((W.connectedComponentOpens (h.continuous.connectedComponentsMap
-        ((f ≫ g).continuous.connectedComponentsMap w))).ι ≫ sW)
-      ((f ≫ g).resConnectedComponent w)
-      (h.resConnectedComponent ((f ≫ g).continuous.connectedComponentsMap w))
-      ((f ≫ g).resConnectedComponent_comp_ι_comp (comp_comp_structureMorphism_eq hf hg) w)
-      (h.resConnectedComponent_comp_ι_comp hh ((f ≫ g).continuous.connectedComponentsMap w)) p q
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens X w)).ι ≫ sX)
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens Z ((f ≫ g).continuous.connectedComponentsMap w))).ι ≫ sZ)
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens W (h.continuous.connectedComponentsMap
+        ((f ≫ g).continuous.connectedComponentsMap w)))).ι ≫ sW)
+      ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent (f ≫ g) w))
+      ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent h ((f ≫ g).continuous.connectedComponentsMap w)))
+      ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp (f ≫ g)) (comp_comp_structureMorphism_eq hf hg) w)
+      ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp h) hh ((f ≫ g).continuous.connectedComponentsMap w)) p q
       (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso C)
       (gysinSystemOfInvertible_isNaturalUnderPullbackCompPushforward C))
     (completedBivariantCompositeTransport C (gysinSystemOfInvertible C) sX sZ sW (f ≫ g) h
       (comp_comp_structureMorphism_eq hf hg) hh w) Φ
     (fun q r ↦ bivariantCompositeBilinear C (gysinSystemOfInvertible C)
-      ((Y.connectedComponentOpens (f.continuous.connectedComponentsMap w)).ι ≫ sY)
-      ((Z.connectedComponentOpens (g.continuous.connectedComponentsMap
-        (f.continuous.connectedComponentsMap w))).ι ≫ sZ)
-      ((W.connectedComponentOpens (h.continuous.connectedComponentsMap
-        (g.continuous.connectedComponentsMap (f.continuous.connectedComponentsMap w)))).ι ≫ sW)
-      (g.resConnectedComponent (f.continuous.connectedComponentsMap w))
-      (h.resConnectedComponent (g.continuous.connectedComponentsMap
-        (f.continuous.connectedComponentsMap w)))
-      (g.resConnectedComponent_comp_ι_comp hg (f.continuous.connectedComponentsMap w))
-      (h.resConnectedComponent_comp_ι_comp hh (g.continuous.connectedComponentsMap
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap w))).ι ≫ sY)
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens Z (g.continuous.connectedComponentsMap
+        (f.continuous.connectedComponentsMap w)))).ι ≫ sZ)
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens W (h.continuous.connectedComponentsMap
+        (g.continuous.connectedComponentsMap (f.continuous.connectedComponentsMap w))))).ι ≫ sW)
+      ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g (f.continuous.connectedComponentsMap w)))
+      ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent h (g.continuous.connectedComponentsMap
+        (f.continuous.connectedComponentsMap w))))
+      ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp g) hg (f.continuous.connectedComponentsMap w))
+      ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp h) hh (g.continuous.connectedComponentsMap
         (f.continuous.connectedComponentsMap w))) q r
       (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso C)
       (gysinSystemOfInvertible_isNaturalUnderPullbackCompPushforward C))
     (completedBivariantCompositeTransport C (gysinSystemOfInvertible C) sY sZ sW g h hg hh
       (f.continuous.connectedComponentsMap w))
     (fun p t ↦ bivariantCompositeBilinear C (gysinSystemOfInvertible C)
-      ((X.connectedComponentOpens w).ι ≫ sX)
-      ((Y.connectedComponentOpens (f.continuous.connectedComponentsMap w)).ι ≫ sY)
-      ((W.connectedComponentOpens ((g ≫ h).continuous.connectedComponentsMap
-        (f.continuous.connectedComponentsMap w))).ι ≫ sW)
-      (f.resConnectedComponent w) ((g ≫ h).resConnectedComponent
-        (f.continuous.connectedComponentsMap w))
-      (f.resConnectedComponent_comp_ι_comp hf w)
-      ((g ≫ h).resConnectedComponent_comp_ι_comp (comp_comp_structureMorphism_eq hg hh)
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens X w)).ι ≫ sX)
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap w))).ι ≫ sY)
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens W ((g ≫ h).continuous.connectedComponentsMap
+        (f.continuous.connectedComponentsMap w)))).ι ≫ sW)
+      ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f w)) ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent (g ≫ h)
+        (f.continuous.connectedComponentsMap w)))
+      ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf w)
+      ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp (g ≫ h)) (comp_comp_structureMorphism_eq hg hh)
         (f.continuous.connectedComponentsMap w)) p t
       (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso C)
       (gysinSystemOfInvertible_isNaturalUnderPullbackCompPushforward C))

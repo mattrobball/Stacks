@@ -93,7 +93,7 @@ namespace AlgebraicGeometry.Proj
 /-- **A grading carries at most one `GradedRing` structure.** The `SetLike.GradedMonoid` half is
 a proposition and the `DirectSum.Decomposition` half is a subsingleton — a decomposition is
 determined by the recomposition it inverts — so the two structures agree field by field. -/
-theorem gradedRing_eq {σ : Type v} {R : Type u} [CommRing R] [SetLike σ R]
+theorem _root_.Stacks.AlgebraicGeometry.Proj.gradedRing_eq {σ : Type v} {R : Type u} [CommRing R] [SetLike σ R]
     [AddSubgroupClass σ R] {𝒜 : ℕ → σ} (i j : GradedRing 𝒜) : i = j :=
   congrArg
     (fun dec : DirectSum.Decomposition 𝒜 =>
@@ -112,20 +112,20 @@ Stating it this way is what lets the degree-`d` open of a restricted graded alge
 with the degree-`d` open of the algebra over the image open: see
 `Stacks.AlgebraicGeometry.RelativeProjBridge.SheafGradedAlgebra.restrict_ι_degreeOpen_toScheme`
 and the implementation notes of this file. -/
-theorem degreeOpen_toScheme_congr {σ₁ σ₂ : Type v} {R₁ R₂ : Type u}
+theorem _root_.Stacks.AlgebraicGeometry.Proj.degreeOpen_toScheme_congr {σ₁ σ₂ : Type v} {R₁ R₂ : Type u}
     [cr₁ : CommRing R₁] [cr₂ : CommRing R₂] [sl₁ : SetLike σ₁ R₁] [sl₂ : SetLike σ₂ R₂]
     [asc₁ : AddSubgroupClass σ₁ R₁] [asc₂ : AddSubgroupClass σ₂ R₂]
     (𝒜 : ℕ → σ₁) (ℬ : ℕ → σ₂) (i : GradedRing 𝒜) (j : GradedRing ℬ)
     (hR : R₁ = R₂) (hσ : σ₁ = σ₂) (hcr : HEq cr₁ cr₂) (hsl : HEq sl₁ sl₂) (h𝒜 : HEq 𝒜 ℬ)
     (d : ℕ) :
-    (@AlgebraicGeometry.Proj.degreeOpen σ₁ R₁ cr₁ sl₁ asc₁ 𝒜 i d).toScheme
-      = (@AlgebraicGeometry.Proj.degreeOpen σ₂ R₂ cr₂ sl₂ asc₂ ℬ j d).toScheme := by
+    (@Stacks.AlgebraicGeometry.Proj.degreeOpen σ₁ R₁ cr₁ sl₁ asc₁ 𝒜 i d).toScheme
+      = (@Stacks.AlgebraicGeometry.Proj.degreeOpen σ₂ R₂ cr₂ sl₂ asc₂ ℬ j d).toScheme := by
   subst hR
   subst hσ
   obtain rfl := eq_of_heq hcr
   obtain rfl := eq_of_heq hsl
   obtain rfl := eq_of_heq h𝒜
-  obtain rfl := gradedRing_eq i j
+  obtain rfl := Stacks.AlgebraicGeometry.Proj.gradedRing_eq i j
   rfl
 
 /-- **The congruence for `AlgebraicGeometry.Proj.degreeOpen` along an equality of indices**, for
@@ -134,11 +134,11 @@ same scheme.
 
 This is the half of the identification that moves `A.grading (U.ι ''ᵁ ⊤)` to `A.grading U`, where
 nothing has to be unfolded and `subst` does all the work. -/
-theorem degreeOpen_toScheme_congr_index {ι : Type*} {σ : ι → Type v} {R : ι → Type u}
+theorem _root_.Stacks.AlgebraicGeometry.Proj.degreeOpen_toScheme_congr_index {ι : Type*} {σ : ι → Type v} {R : ι → Type u}
     [∀ a, CommRing (R a)] [∀ a, SetLike (σ a) (R a)] [∀ a, AddSubgroupClass (σ a) (R a)]
     (𝒜 : ∀ a, ℕ → σ a) [∀ a, GradedRing (𝒜 a)] {a b : ι} (h : a = b) (d : ℕ) :
-    (AlgebraicGeometry.Proj.degreeOpen (𝒜 a) d).toScheme
-      = (AlgebraicGeometry.Proj.degreeOpen (𝒜 b) d).toScheme := by
+    (Stacks.AlgebraicGeometry.Proj.degreeOpen (𝒜 a) d).toScheme
+      = (Stacks.AlgebraicGeometry.Proj.degreeOpen (𝒜 b) d).toScheme := by
   subst h; rfl
 
 end AlgebraicGeometry.Proj

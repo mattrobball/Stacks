@@ -40,7 +40,7 @@ there.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Pretriangulated
+open CategoryTheory CategoryTheory.Limits ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Pretriangulated
 
 namespace Stacks.Cohomology.RightDerivedBoundary
 
@@ -79,9 +79,9 @@ theorem plusQuotientCompQhIso_hom_app_eq {C : Type*} [Category* C] [Abelian C]
 
 /-- **The unit of `mapCochainComplexPlusDerivedUnit`, read in `D(ℬ)`, is `unitD`.** -/
 theorem ι_map_mapCochainComplexPlusDerivedUnit_app (L : CochainComplex.Plus A) :
-    DerivedCategory.Plus.ι.map ((Functor.mapCochainComplexPlusDerivedUnit F).app L) =
+    DerivedCategory.Plus.ι.map ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F).app L) =
       unitD F L := by
-  rw [Functor.mapCochainComplexPlusDerivedUnit_app, unitD, CategoryTheory.Functor.map_comp,
+  rw [CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app, unitD, CategoryTheory.Functor.map_comp,
     ι_map_plusQuotientCompQhIso_inv_app, plusQuotientCompQhIso_hom_app_eq]
   exact whisker_eq _ (CategoryTheory.Functor.map_comp _ _ _)
 
@@ -151,12 +151,12 @@ complexes which `F` keeps short exact,
 theorem plusδ_comp_unit (S : ShortComplex (CochainComplex.Plus A)) (hS : (toSC S).ShortExact)
     (hFS : (toSC (S.map F.mapCochainComplexPlus)).ShortExact) :
     plusδ (S.map F.mapCochainComplexPlus) hFS ≫
-        ((Functor.mapCochainComplexPlusDerivedUnit F).app S.X₁)⟦(1 : ℤ)⟧' =
-      (Functor.mapCochainComplexPlusDerivedUnit F).app S.X₃ ≫
-        Functor.mapδ F.rightDerivedFunctorPlus (plusδ S hS) := by
-  refine Functor.mapδ_cancel DerivedCategory.Plus.ι _ _ _ _ ?_
+        ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F).app S.X₁)⟦(1 : ℤ)⟧' =
+      (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F).app S.X₃ ≫
+        CategoryTheory.Functor.mapδ F.rightDerivedFunctorPlus (plusδ S hS) := by
+  refine CategoryTheory.Functor.mapδ_cancel DerivedCategory.Plus.ι _ _ _ _ ?_
   rw [mapδ_ι_plusδ, ι_map_mapCochainComplexPlusDerivedUnit_app,
-    ι_map_mapCochainComplexPlusDerivedUnit_app, ← Functor.mapδ_comp]
+    ι_map_mapCochainComplexPlusDerivedUnit_app, ← CategoryTheory.Functor.mapδ_comp]
   obtain rfl := commShift_eq_of_unit F
   exact triangleOfSESδ_comp_unitD F S hS hFS
 
@@ -184,19 +184,19 @@ theorem plusδ_comp_twistComparison (S : ShortComplex (CochainComplex.Plus A))
     (hS : (toSC S).ShortExact) (h₁ : (toSC (S.map F₁.mapCochainComplexPlus)).ShortExact)
     (h₂ : (toSC ((S.map F₁.mapCochainComplexPlus).map F₂.mapCochainComplexPlus)).ShortExact) :
     plusδ ((S.map F₁.mapCochainComplexPlus).map F₂.mapCochainComplexPlus) h₂ ≫
-        ((Functor.mapCochainComplexPlusDerivedUnit F₂).app (F₁.mapCochainComplexPlus.obj S.X₁) ≫
+        ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F₂).app (F₁.mapCochainComplexPlus.obj S.X₁) ≫
           F₂.rightDerivedFunctorPlus.map
-            ((Functor.mapCochainComplexPlusDerivedUnit F₁).app S.X₁))⟦(1 : ℤ)⟧' =
-      ((Functor.mapCochainComplexPlusDerivedUnit F₂).app (F₁.mapCochainComplexPlus.obj S.X₃) ≫
+            ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F₁).app S.X₁))⟦(1 : ℤ)⟧' =
+      ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F₂).app (F₁.mapCochainComplexPlus.obj S.X₃) ≫
           F₂.rightDerivedFunctorPlus.map
-            ((Functor.mapCochainComplexPlusDerivedUnit F₁).app S.X₃)) ≫
-        Functor.mapδ F₂.rightDerivedFunctorPlus
-          (Functor.mapδ F₁.rightDerivedFunctorPlus (plusδ S hS)) :=
+            ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F₁).app S.X₃)) ≫
+        CategoryTheory.Functor.mapδ F₂.rightDerivedFunctorPlus
+          (CategoryTheory.Functor.mapδ F₁.rightDerivedFunctorPlus (plusδ S hS)) :=
   shift_paste _ _ _ _ _ _ _ (plusδ_comp_unit F₂ (S.map F₁.mapCochainComplexPlus) h₁ h₂)
-    (Functor.mapδ_naturality F₂.rightDerivedFunctorPlus (plusδ (S.map F₁.mapCochainComplexPlus) h₁)
-      (Functor.mapδ F₁.rightDerivedFunctorPlus (plusδ S hS))
-      ((Functor.mapCochainComplexPlusDerivedUnit F₁).app S.X₃)
-      ((Functor.mapCochainComplexPlusDerivedUnit F₁).app S.X₁) (plusδ_comp_unit F₁ S hS h₁))
+    (CategoryTheory.Functor.mapδ_naturality F₂.rightDerivedFunctorPlus (plusδ (S.map F₁.mapCochainComplexPlus) h₁)
+      (CategoryTheory.Functor.mapδ F₁.rightDerivedFunctorPlus (plusδ S hS))
+      ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F₁).app S.X₃)
+      ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F₁).app S.X₁) (plusδ_comp_unit F₁ S hS h₁))
 
 end Composite
 
@@ -258,8 +258,8 @@ attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
-attribute [local instance] CategoryTheory.Functor.commShiftRightDerivedFunctorPlus
-  CategoryTheory.Functor.natTransCommShiftRightDerivedFunctorPlusUnit
+attribute [local instance] Stacks.DerivedIndexing.commShiftRightDerivedFunctorPlus
+  Stacks.DerivedIndexing.natTransCommShiftRightDerivedFunctorPlusUnit
 
 section TwistTriangle
 
@@ -272,76 +272,76 @@ variable {R : Type u} [Ring R] {C D : Type u₁} [Category.{v₁} C] [Category.{
   {S : ShortComplex (CochainComplex C ℤ)} (hS : S.ShortExact)
   (h₁ : CochainComplex.plus C S.X₁) (h₂ : CochainComplex.plus C S.X₂)
   (h₃ : CochainComplex.plus C S.X₃)
-  {τ : S ⟶ S.map (P.mapHomologicalComplex (ComplexShape.up ℤ))} (Rs : TwistResolution P τ)
+  {τ : S ⟶ S.map (P.mapHomologicalComplex (ComplexShape.up ℤ))} (Rs : Stacks.CategoryTheory.Functor.TwistResolution P τ)
 
 omit [P.PreservesInjectiveObjects] in
 /-- **The connecting morphism of the twisted triangle is the canonical one**: the image under
 `RF₂ ∘ RF₁` of the connecting morphism of the distinguished triangle of the short exact sequence
 in `D⁺(𝒞)`.  It does not depend on the twisted injective resolution. -/
-theorem twistTriangle_mor₃_eq :
-    (twistTriangle F₁ F₂ h₁ h₂ h₃ Rs).mor₃ =
-      Functor.mapδ (F₂.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι)
-        (Functor.mapδ F₁.rightDerivedFunctorPlus (plusδ (plusShortComplex S h₁ h₂ h₃) hS)) := by
+theorem _root_.Stacks.CategoryTheory.Functor.twistTriangle_mor₃_eq :
+    (Stacks.CategoryTheory.Functor.twistTriangle F₁ F₂ h₁ h₂ h₃ Rs).mor₃ =
+      Stacks.CategoryTheory.Functor.mapδ (F₂.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι)
+        (Stacks.CategoryTheory.Functor.mapδ F₁.rightDerivedFunctorPlus (plusδ (plusShortComplex S h₁ h₂ h₃) hS)) := by
   let Sp := plusShortComplex S h₁ h₂ h₃
   let Tp := plusShortComplex Rs.T Rs.plus₁ Rs.plus₂ Rs.plus₃
   let ψp : Sp ⟶ Tp := plusShortComplexMap Rs.ψ h₁ h₂ h₃ Rs.plus₁ Rs.plus₂ Rs.plus₃
   have hT : (toSC Tp).ShortExact := Rs.shortExact
   have h₁T : (toSC (Tp.map F₁.mapCochainComplexPlus)).ShortExact :=
-    CochainComplex.shortExact_map_of_splitting Rs.split F₁
+    Stacks.CochainComplex.shortExact_map_of_splitting Rs.split F₁
   have h₂T : (toSC ((Tp.map F₁.mapCochainComplexPlus).map F₂.mapCochainComplexPlus)).ShortExact :=
     Rs.image_shortExact F₁ F₂
   -- naturality of the canonical connecting morphism along the resolution
-  have hN := Functor.mapδ_naturality (F₂.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι)
-    (Functor.mapδ F₁.rightDerivedFunctorPlus (plusδ Sp hS))
-    (Functor.mapδ F₁.rightDerivedFunctorPlus (plusδ Tp hT))
+  have hN := Stacks.CategoryTheory.Functor.mapδ_naturality (F₂.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι)
+    (Stacks.CategoryTheory.Functor.mapδ F₁.rightDerivedFunctorPlus (plusδ Sp hS))
+    (Stacks.CategoryTheory.Functor.mapδ F₁.rightDerivedFunctorPlus (plusδ Tp hT))
     (F₁.rightDerivedFunctorPlus.map (DerivedCategory.Plus.Q.map ψp.τ₃))
     (F₁.rightDerivedFunctorPlus.map (DerivedCategory.Plus.Q.map ψp.τ₁))
-    (Functor.mapδ_naturality F₁.rightDerivedFunctorPlus _ _ _ _
+    (Stacks.CategoryTheory.Functor.mapδ_naturality F₁.rightDerivedFunctorPlus _ _ _ _
       (Stacks.Cech.Hypercohomology.plusδ_naturality (S := Sp) (S' := Tp) hS hT ψp))
   -- the comparison carries the connecting morphism of the image to the canonical one
   have := natTransCommShift_unit_of_unith F₁
   have := natTransCommShift_unit_of_unith F₂
-  have hK := Functor.mapδ_naturality DerivedCategory.Plus.ι _ _ _ _
+  have hK := Stacks.CategoryTheory.Functor.mapδ_naturality DerivedCategory.Plus.ι _ _ _ _
     (plusδ_comp_twistComparison F₁ F₂ Tp hT h₁T h₂T)
-  rw [mapδ_ι_plusδ, ← Functor.mapδ_comp] at hK
-  have := isIso_twistComparison F₁ F₂ Tp.X₁ Rs.injective₁
-  have := isIso_twistComparison F₁ F₂ Tp.X₃ Rs.injective₃
+  rw [mapδ_ι_plusδ, ← Stacks.CategoryTheory.Functor.mapδ_comp] at hK
+  have := Stacks.CategoryTheory.Functor.isIso_twistComparison F₁ F₂ Tp.X₁ Rs.injective₁
+  have := Stacks.CategoryTheory.Functor.isIso_twistComparison F₁ F₂ Tp.X₃ Rs.injective₃
   have key := shift_iso_paste _ _ _ _ _
-    (DerivedCategory.Plus.ι.map (twistComparison F₁ F₂ Tp.X₁))
-    (DerivedCategory.Plus.ι.map (twistComparison F₁ F₂ Tp.X₃)) hN hK
+    (DerivedCategory.Plus.ι.map (Stacks.CategoryTheory.Functor.twistComparison F₁ F₂ Tp.X₁))
+    (DerivedCategory.Plus.ι.map (Stacks.CategoryTheory.Functor.twistComparison F₁ F₂ Tp.X₃)) hN hK
   have hiso : ∀ {K T : CochainComplex.Plus C} (ψ : K ⟶ T) (_ : QuasiIso ψ.hom)
-      (hT : ∀ n, Injective (T.obj.X n)), (twistResolutionIso F₁ F₂ ψ hT).hom =
+      (hT : ∀ n, Injective (T.obj.X n)), (Stacks.CategoryTheory.Functor.twistResolutionIso F₁ F₂ ψ hT).hom =
         DerivedCategory.Plus.ι.map (F₂.rightDerivedFunctorPlus.map
           (F₁.rightDerivedFunctorPlus.map (DerivedCategory.Plus.Q.map ψ))) ≫
-        have := isIso_twistComparison F₁ F₂ T hT
-        CategoryTheory.inv (DerivedCategory.Plus.ι.map (twistComparison F₁ F₂ T)) := by
+        have := Stacks.CategoryTheory.Functor.isIso_twistComparison F₁ F₂ T hT
+        CategoryTheory.inv (DerivedCategory.Plus.ι.map (Stacks.CategoryTheory.Functor.twistComparison F₁ F₂ T)) := by
     intro K T ψ _ hT
-    have := isIso_twistComparison F₁ F₂ T hT
+    have := Stacks.CategoryTheory.Functor.isIso_twistComparison F₁ F₂ T hT
     rw [← CategoryTheory.Functor.map_inv
       (DerivedCategory.Plus.ι : DerivedCategory.Plus (ModuleCat.{max u v} R) ⥤ _)
-      (twistComparison F₁ F₂ T)]
+      (Stacks.CategoryTheory.Functor.twistComparison F₁ F₂ T)]
     exact CategoryTheory.Functor.map_comp
       (DerivedCategory.Plus.ι : DerivedCategory.Plus (ModuleCat.{max u v} R) ⥤ _) _ _
-  dsimp only [twistTriangle, Triangle.mk_mor₃, TwistResolution.iso₁, TwistResolution.iso₃]
+  dsimp only [Stacks.CategoryTheory.Functor.twistTriangle, Triangle.mk_mor₃, Stacks.CategoryTheory.Functor.TwistResolution.iso₁, Stacks.CategoryTheory.Functor.TwistResolution.iso₃]
   exact shift_iso_cancel _ _ _ _ _ _ (hiso _ Rs.quasiIso₁ Rs.injective₁)
     (hiso _ Rs.quasiIso₃ Rs.injective₃) key
 
 omit [F₁.PreservesInjectiveObjects] in
 /-- **The connecting morphism of the canonical triangle is natural** in the short exact
 sequence. -/
-theorem mapδ_plusδ_naturality {S S' : ShortComplex (CochainComplex C ℤ)} (hS : S.ShortExact)
+theorem _root_.Stacks.CategoryTheory.Functor.mapδ_plusδ_naturality {S S' : ShortComplex (CochainComplex C ℤ)} (hS : S.ShortExact)
     (hS' : S'.ShortExact) (h₁ : CochainComplex.plus C S.X₁) (h₂ : CochainComplex.plus C S.X₂)
     (h₃ : CochainComplex.plus C S.X₃) (h₁' : CochainComplex.plus C S'.X₁)
     (h₂' : CochainComplex.plus C S'.X₂) (h₃' : CochainComplex.plus C S'.X₃) (φ : S ⟶ S') :
-    Functor.mapδ (F₂.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι)
-        (Functor.mapδ F₁.rightDerivedFunctorPlus (plusδ (plusShortComplex S h₁ h₂ h₃) hS)) ≫
-        (twistDerivedMap F₁ F₂ h₁ h₁' φ.τ₁)⟦(1 : ℤ)⟧' =
-      twistDerivedMap F₁ F₂ h₃ h₃' φ.τ₃ ≫
-        Functor.mapδ (F₂.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι)
-          (Functor.mapδ F₁.rightDerivedFunctorPlus
+    Stacks.CategoryTheory.Functor.mapδ (F₂.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι)
+        (Stacks.CategoryTheory.Functor.mapδ F₁.rightDerivedFunctorPlus (plusδ (plusShortComplex S h₁ h₂ h₃) hS)) ≫
+        (Stacks.CategoryTheory.Functor.twistDerivedMap F₁ F₂ h₁ h₁' φ.τ₁)⟦(1 : ℤ)⟧' =
+      Stacks.CategoryTheory.Functor.twistDerivedMap F₁ F₂ h₃ h₃' φ.τ₃ ≫
+        Stacks.CategoryTheory.Functor.mapδ (F₂.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι)
+          (Stacks.CategoryTheory.Functor.mapδ F₁.rightDerivedFunctorPlus
             (plusδ (plusShortComplex S' h₁' h₂' h₃') hS')) :=
-  Functor.mapδ_naturality (F₂.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι) _ _ _ _
-    (Functor.mapδ_naturality F₁.rightDerivedFunctorPlus _ _ _ _
+  Stacks.CategoryTheory.Functor.mapδ_naturality (F₂.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι) _ _ _ _
+    (Stacks.CategoryTheory.Functor.mapδ_naturality F₁.rightDerivedFunctorPlus _ _ _ _
       (Stacks.Cech.Hypercohomology.plusδ_naturality (S := plusShortComplex S h₁ h₂ h₃)
         (S' := plusShortComplex S' h₁' h₂' h₃') hS hS'
         (plusShortComplexMap φ h₁ h₂ h₃ h₁' h₂' h₃')))
@@ -349,18 +349,18 @@ theorem mapδ_plusδ_naturality {S S' : ShortComplex (CochainComplex C ℤ)} (hS
 omit [P.PreservesInjectiveObjects] in
 /-- **The connecting morphism of the twisted triangle is natural** in the short exact sequence,
 whatever the twisted injective resolutions. -/
-theorem twistTriangle_mor₃_naturality {S S' : ShortComplex (CochainComplex C ℤ)}
+theorem _root_.Stacks.CategoryTheory.Functor.twistTriangle_mor₃_naturality {S S' : ShortComplex (CochainComplex C ℤ)}
     (hS : S.ShortExact) (hS' : S'.ShortExact) (h₁ : CochainComplex.plus C S.X₁)
     (h₂ : CochainComplex.plus C S.X₂) (h₃ : CochainComplex.plus C S.X₃)
     (h₁' : CochainComplex.plus C S'.X₁) (h₂' : CochainComplex.plus C S'.X₂)
     (h₃' : CochainComplex.plus C S'.X₃)
     {τ : S ⟶ S.map (P.mapHomologicalComplex (ComplexShape.up ℤ))}
     {τ' : S' ⟶ S'.map (P.mapHomologicalComplex (ComplexShape.up ℤ))}
-    (Rs : TwistResolution P τ) (Rs' : TwistResolution P τ') (φ : S ⟶ S') :
-    (twistTriangle F₁ F₂ h₁ h₂ h₃ Rs).mor₃ ≫ (twistDerivedMap F₁ F₂ h₁ h₁' φ.τ₁)⟦(1 : ℤ)⟧' =
-      twistDerivedMap F₁ F₂ h₃ h₃' φ.τ₃ ≫ (twistTriangle F₁ F₂ h₁' h₂' h₃' Rs').mor₃ := by
-  rw [twistTriangle_mor₃_eq F₁ F₂ hS h₁ h₂ h₃ Rs, twistTriangle_mor₃_eq F₁ F₂ hS' h₁' h₂' h₃' Rs']
-  exact mapδ_plusδ_naturality F₁ F₂ hS hS' h₁ h₂ h₃ h₁' h₂' h₃' φ
+    (Rs : Stacks.CategoryTheory.Functor.TwistResolution P τ) (Rs' : Stacks.CategoryTheory.Functor.TwistResolution P τ') (φ : S ⟶ S') :
+    (Stacks.CategoryTheory.Functor.twistTriangle F₁ F₂ h₁ h₂ h₃ Rs).mor₃ ≫ (Stacks.CategoryTheory.Functor.twistDerivedMap F₁ F₂ h₁ h₁' φ.τ₁)⟦(1 : ℤ)⟧' =
+      Stacks.CategoryTheory.Functor.twistDerivedMap F₁ F₂ h₃ h₃' φ.τ₃ ≫ (Stacks.CategoryTheory.Functor.twistTriangle F₁ F₂ h₁' h₂' h₃' Rs').mor₃ := by
+  rw [Stacks.CategoryTheory.Functor.twistTriangle_mor₃_eq F₁ F₂ hS h₁ h₂ h₃ Rs, Stacks.CategoryTheory.Functor.twistTriangle_mor₃_eq F₁ F₂ hS' h₁' h₂' h₃' Rs']
+  exact Stacks.CategoryTheory.Functor.mapδ_plusδ_naturality F₁ F₂ hS hS' h₁ h₂ h₃ h₁' h₂' h₃' φ
 
 end TwistTriangle
 

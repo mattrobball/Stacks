@@ -29,6 +29,7 @@ the second and third following from the first by rotating triangles.
   are [Stacks, Tag 04E6].
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
@@ -37,8 +38,8 @@ universe v u
 
 section Index
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-  CategoryTheory.MorphismProperty
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+  _root_.CategoryTheory.MorphismProperty
 
 section General
 
@@ -46,7 +47,7 @@ variable {C : Type u} [Category.{v} C] {W : MorphismProperty C}
 
 /-- A saturated multiplicative system contains every isomorphism: MS4 applied to the two
 composites `u⁻¹ ≫ u = 𝟙` and `u ≫ u⁻¹ = 𝟙`, both of which lie in `W` by MS1. -/
-private lemma isomorphisms_le_of_isSaturated (hW : W.IsSaturated) :
+private lemma isomorphisms_le_of_isSaturated (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) :
     MorphismProperty.isomorphisms C ≤ W := by
   have := hW.isMultiplicative
   intro A B u hu
@@ -94,7 +95,7 @@ omit [HasZeroObject C] [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive
   [Pretriangulated C] in
 /-- A morphism of `W` out of `X⟦n⟧` is dominated by the `n`-fold shift of a morphism of `W`
 out of `X`: the shift is an equivalence and `W` is stable under it. -/
-private lemma exists_shift_desc (hW : W.IsSaturated) [W.IsCompatibleWithShift ℤ] {X V : C}
+private lemma exists_shift_desc (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) [W.IsCompatibleWithShift ℤ] {X V : C}
     (n : ℤ) (w : X⟦n⟧ ⟶ V) (hw : W w) :
     ∃ (V' : C) (v : X ⟶ V') (_ : W v) (k : V ≅ V'⟦n⟧), w ≫ k.hom = v⟦n⟧' := by
   obtain ⟨V', v, k, hk⟩ := exists_desc (shiftEquiv C n) w
@@ -106,7 +107,7 @@ private lemma exists_shift_desc (hW : W.IsSaturated) [W.IsCompatibleWithShift �
 /-- Completion is inherited by a shifted vertex: `π ⋙ shiftFunctor C n` completes as soon as
 `π` does. This is what makes the third side of a triangle, which lands in
 `π₁ ⋙ shiftFunctor C 1`, no different from the other two. -/
-private lemma completes_shift (hW : W.IsSaturated) [W.IsCompatibleWithShift ℤ]
+private lemma completes_shift (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) [W.IsCompatibleWithShift ℤ]
     {π : Triangle C ⥤ C} (hπ : Completes W π) (n : ℤ) :
     Completes W (π ⋙ shiftFunctor C n) := by
   intro S hS V w hw
@@ -136,7 +137,7 @@ omit [W.HasLeftCalculusOfFractions] in
 /-- Transport of a completion along the rotation of triangles: a `W`-morphism of triangles out
 of `T.rotate` gives one out of `T` into the inverse rotation of its target, with the
 components shifted back by one place. -/
-private lemma exists_invRotate_hom (hW : W.IsSaturated) {T S : Triangle C} (φ : T.rotate ⟶ S)
+private lemma exists_invRotate_hom (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) {T S : Triangle C} (φ : T.rotate ⟶ S)
     (h₁ : W φ.hom₁) (h₂ : W φ.hom₂) (h₃ : W φ.hom₃) :
     ∃ ψ : T ⟶ S.invRotate, W ψ.hom₁ ∧ W ψ.hom₂ ∧ W ψ.hom₃ ∧
       ψ.hom₂ = φ.hom₁ ∧ ψ.hom₃ = φ.hom₂ := by
@@ -151,14 +152,14 @@ private lemma exists_invRotate_hom (hW : W.IsSaturated) {T S : Triangle C} (φ :
   · exact W.comp_mem _ _ (W.id_mem T.obj₃) h₂
 
 /-- **Completion at the second vertex**, deduced from the first by rotation. -/
-private lemma completes_π₂ (hW : W.IsSaturated) : Completes W Triangle.π₂ := by
+private lemma completes_π₂ (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) : Completes W Triangle.π₂ := by
   intro T hT V v hv
   obtain ⟨S, hS, φ, u, hu, h₁, h₂, h₃⟩ := completes_π₁ T.rotate (rot_of_distTriang T hT) V v hv
   obtain ⟨ψ, k₁, k₂, k₃, e₂, _⟩ := exists_invRotate_hom hW φ h₁ h₂ h₃
   exact ⟨S.invRotate, inv_rot_of_distTriang S hS, ψ, u, hu.trans e₂.symm, k₁, k₂, k₃⟩
 
 /-- **Completion at the third vertex**, deduced from the second by rotation. -/
-private lemma completes_π₃ (hW : W.IsSaturated) : Completes W Triangle.π₃ := by
+private lemma completes_π₃ (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) : Completes W Triangle.π₃ := by
   intro T hT V v hv
   obtain ⟨S, hS, φ, u, hu, h₁, h₂, h₃⟩ :=
     completes_π₂ hW T.rotate (rot_of_distTriang T hT) V v hv
@@ -341,7 +342,7 @@ private lemma exists_sq {T : Triangle C} {π ρ : Triangle C ⥤ C} (μ : π ⟶
 /-- **The three components.** Three successive replacements of `B`, one at each vertex,
 produce a candidate morphism out of `A`: the Ore condition MS2 at the first, second and third
 vertex. -/
-private lemma exists_cand (hW : W.IsSaturated) {T : Triangle C} {A B : Under T}
+private lemma exists_cand (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) {T : Triangle C} {A B : Under T}
     (hA : objProp W T A) (hB : objProp W T B) :
     ∃ (B' : Under T) (_ : objProp W T B') (_ : B ⟶ B'), Nonempty (Cand A B') := by
   obtain ⟨B₁, hB₁, β₁, a₁, e₁⟩ := exists_component completes_π₁ (A := A) hA.2.1 hB
@@ -354,7 +355,7 @@ private lemma exists_cand (hW : W.IsSaturated) {T : Triangle C} {A B : Under T}
 target. The target of the second is replaced six times: three times to produce a candidate
 (`exists_cand`), and three more to make its three squares commute, each `exists_sq`
 preserving — by `comp_sq` — the squares already made to commute. -/
-private lemma exists_cocone (hW : W.IsSaturated) {T : Triangle C} {A B : Under T}
+private lemma exists_cocone (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) {T : Triangle C} {A B : Under T}
     (hA : objProp W T A) (hB : objProp W T B) :
     ∃ (Z : Under T) (_ : objProp W T Z), Nonempty (A ⟶ Z) ∧ Nonempty (B ⟶ Z) := by
   obtain ⟨B₀, hB₀, β₀, ⟨c⟩⟩ := exists_cand hW hA hB
@@ -377,7 +378,7 @@ private lemma exists_cocone (hW : W.IsSaturated) {T : Triangle C} {A B : Under T
 
 /-- **Condition (3) of filteredness**: two parallel morphisms between objects of the index
 category are equalized by a further morphism, one vertex at a time. -/
-private lemma exists_coeq (hW : W.IsSaturated) {T : Triangle C} {A B : Under T}
+private lemma exists_coeq (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) {T : Triangle C} {A B : Under T}
     (hA : objProp W T A) (hB : objProp W T B) (f g : A ⟶ B) :
     ∃ (Z : Under T) (_ : objProp W T Z) (β : B ⟶ Z), f ≫ β = g ≫ β := by
   obtain ⟨Z₁, hZ₁, β₁, q₁⟩ := exists_equalize completes_π₁ hA.2.1 hB f g
@@ -418,7 +419,7 @@ end Index
 
 section IndexMain
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
@@ -434,7 +435,7 @@ Then `ℐ` is filtered, and the three functors `ℐ ⥤ X/W`, `ℐ ⥤ Y/W`, `�
 on morphisms under `T` — are cofinal. -/
 @[stacks 05R9, sga "4 XVII 1.2.2.1"]
 theorem CategoryTheory.MorphismProperty.IsSaturated.isFiltered_and_final_component
-    {W : MorphismProperty C} (hW : W.IsSaturated) [W.IsCompatibleWithTriangulation]
+    {W : MorphismProperty C} (hW : (IsSaturated W)) [W.IsCompatibleWithTriangulation]
     {T : Triangle C} (hT : T ∈ distTriang C) (ℐ : ObjectProperty (Under T))
     (hℐ : ∀ A : Under T, ℐ A ↔
       A.right ∈ distTriang C ∧ W A.hom.hom₁ ∧ W A.hom.hom₂ ∧ W A.hom.hom₃) :
@@ -468,3 +469,4 @@ theorem CategoryTheory.MorphismProperty.IsSaturated.isFiltered_and_final_compone
 end IndexMain
 
 end
+end Stacks

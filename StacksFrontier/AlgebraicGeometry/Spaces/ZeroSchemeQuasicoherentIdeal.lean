@@ -130,15 +130,17 @@ section of an arbitrary `𝒪_X`-module.
 * [Stacks Project, Tag 0B8M](https://stacks.math.columbia.edu/tag/0B8M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Restriction of the evaluation ideal -/
 
@@ -194,7 +196,7 @@ noncomputable def sectionEvaluationSubmodule (X : AlgebraicSpaces B S hS)
     (L : Modules.{u, u} B S hS X.obj X.property) (s : L.sections) :
     (SheafOfModules.unit (structureRingSheaf B S hS X)).val.Submodule where
   obj W := ⨆ (U : SmallEtale B S hS X.obj)
-      (_ : IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj) (f : W.unop ⟶ U),
+      (_ : AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj) (f : W.unop ⟶ U),
     Ideal.map (chartRestrict (hF := X.property) f) (sectionEvaluationIdealAt B S hS X L s U)
   map {W W'} g := by
     refine iSup_le fun U => iSup_le fun hU => iSup_le fun f => ?_
@@ -202,7 +204,7 @@ noncomputable def sectionEvaluationSubmodule (X : AlgebraicSpaces B S hS)
     have hle : Ideal.map (chartRestrict (hF := X.property) (g.unop ≫ f))
           (sectionEvaluationIdealAt B S hS X L s U) ≤
         ⨆ (U' : SmallEtale B S hS X.obj)
-          (_ : IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U').obj) (f' : W'.unop ⟶ U'),
+          (_ : AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U').obj) (f' : W'.unop ⟶ U'),
           Ideal.map (chartRestrict (hF := X.property) f')
             (sectionEvaluationIdealAt B S hS X L s U') :=
       le_iSup_of_le U (le_iSup_of_le hU (le_iSup_of_le (g.unop ≫ f) le_rfl))
@@ -214,7 +216,7 @@ noncomputable def sectionEvaluationSubmodule (X : AlgebraicSpaces B S hS)
 ideals it generates, taken over that chart. -/
 theorem sectionEvaluationIdealAt_le_sectionEvaluationSubmodule_obj (X : AlgebraicSpaces B S hS)
     (L : Modules.{u, u} B S hS X.obj X.property) (s : L.sections) (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj) :
     sectionEvaluationIdealAt B S hS X L s U ≤
       (sectionEvaluationSubmodule B S hS X L s).obj (op U) := by
   have hid : sectionEvaluationIdealAt B S hS X L s U ≤
@@ -237,7 +239,7 @@ applied to each morphism of affine charts. -/
 theorem sectionEvaluationSubmodule_obj_eq_of_isCartesianOnAffineCharts
     (X : AlgebraicSpaces B S hS) (L : Modules.{u, u} B S hS X.obj X.property) (s : L.sections)
     (hL : IsCartesianOnAffineCharts L) (V : SmallEtale B S hS X.obj)
-    (hV : IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj V).obj) :
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj V).obj) :
     (sectionEvaluationSubmodule B S hS X L s).obj (op V) =
       sectionEvaluationIdealAt B S hS X L s V := by
   refine le_antisymm (iSup_le fun U => iSup_le fun hU => iSup_le fun f => ?_)
@@ -270,7 +272,7 @@ theorem sectionEvaluationSubmodule_le_sectionEvaluationIdeal (X : AlgebraicSpace
 section over every affine étale chart. -/
 theorem sectionEvaluationIdealAt_le_sectionEvaluationIdeal_obj (X : AlgebraicSpaces B S hS)
     (L : Modules.{u, u} B S hS X.obj X.property) (s : L.sections) (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj) :
     sectionEvaluationIdealAt B S hS X L s U ≤
       (sectionEvaluationIdeal B S hS X L s).obj (op U) :=
   (sectionEvaluationIdealAt_le_sectionEvaluationSubmodule_obj B S hS X L s U hU).trans
@@ -282,7 +284,7 @@ theorem sectionEvaluationIdeal_le (X : AlgebraicSpaces B S hS)
     (L : Modules.{u, u} B S hS X.obj X.property) (s : L.sections)
     (N : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
     (hN : ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
       sectionEvaluationIdealAt B S hS X L s U ≤ N.obj (op U)) :
     sectionEvaluationIdeal B S hS X L s ≤ N := by
   refine sInf_le (show sectionEvaluationSubmodule B S hS X L s ≤ N.toSubmodule from
@@ -299,7 +301,7 @@ theorem eq_sectionEvaluationIdeal_of_forall_isAffine (X : AlgebraicSpaces B S hS
     (L : Modules.{u, u} B S hS X.obj X.property) (s : L.sections)
     (N : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
     (hN : ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
       N.obj (op U) = sectionEvaluationIdealAt B S hS X L s U) :
     N = sectionEvaluationIdeal B S hS X L s :=
   le_antisymm
@@ -321,13 +323,13 @@ all that separates those assertions from Stacks 0846.  Neither is available; see
 implementation notes. -/
 theorem exists_definingIdealAt_eq_sectionEvaluationIdealAt (X : AlgebraicSpaces B S hS)
     (L : Modules.{u, u} B S hS X.obj X.property) (s : L.sections)
-    (hqc : (sectionEvaluationIdeal B S hS X L s).toSheafOfModules.IsQuasicoherentOnSite)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite (sectionEvaluationIdeal B S hS X L s).toSheafOfModules))
     (haff : ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
       (sectionEvaluationIdeal B S hS X L s).obj (op U) =
         sectionEvaluationIdealAt B S hS X L s U) :
     ∃ Z : ClosedSubspaces B S hS X.obj, ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
       definingIdealAt B S hS X Z (op U) = sectionEvaluationIdealAt B S hS X L s U := by
   obtain ⟨Z, hZ⟩ := exists_definingIdealAt_eq_of_isQuasicoherentOnSite B S hS X
     (sectionEvaluationIdeal B S hS X L s) hqc
@@ -339,14 +341,14 @@ sheaf of ideals of Stacks 0845.**  Under the hypotheses of
 the section is the closed subspace that sheaf of ideals defines. -/
 theorem exists_zeroSchemeSubfunctor_eq_sectionEvaluationIdeal (X : AlgebraicSpaces B S hS)
     (L : Modules.{u, u} B S hS X.obj X.property) (s : L.sections)
-    (hqc : (sectionEvaluationIdeal B S hS X L s).toSheafOfModules.IsQuasicoherentOnSite)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite (sectionEvaluationIdeal B S hS X L s).toSheafOfModules))
     (haff : ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
       (sectionEvaluationIdeal B S hS X L s).obj (op U) =
         sectionEvaluationIdealAt B S hS X L s U) :
     ∃ Z : ClosedSubspaces B S hS X.obj, zeroSchemeSubfunctor B S hS X L s = Z.val ∧
       ∀ U : SmallEtale B S hS X.obj,
-        IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
         definingIdealAt B S hS X Z (op U) = sectionEvaluationIdealAt B S hS X L s U := by
   obtain ⟨Z, hZ⟩ :=
     exists_definingIdealAt_eq_sectionEvaluationIdealAt B S hS X L s hqc haff
@@ -355,3 +357,4 @@ theorem exists_zeroSchemeSubfunctor_eq_sectionEvaluationIdeal (X : AlgebraicSpac
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -91,7 +91,7 @@ instance isProper_projSpaceOver : IsProper (projSpaceOver k n).hom :=
   isProper_projectiveSpaceOver n (Spec (CommRingCat.of k))
 
 /-- Projective space `ℙⁿ_k` over a field is a Noetherian scheme. -/
-instance isNoetherian_projSpace : IsNoetherian (projectiveSpaceOverRing n (CommRingCat.of k)) :=
+instance isNoetherian_projSpace : AlgebraicGeometry.IsNoetherian (projectiveSpaceOverRing n (CommRingCat.of k)) :=
   Stacks.AlgebraicGeometry.ProperSupportCoherent.isNoetherian_of_isProper_over_field
     (projSpaceOver k n)
 

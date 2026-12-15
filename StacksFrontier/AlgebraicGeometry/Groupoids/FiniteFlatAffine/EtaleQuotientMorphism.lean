@@ -83,7 +83,8 @@ pure inseparability argument is not needed.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
 open CartesianMonoidalCategory
 
 noncomputable section
@@ -396,3 +397,4 @@ end GroupoidScheme
 end AlgebraicGeometry
 
 end
+end Stacks

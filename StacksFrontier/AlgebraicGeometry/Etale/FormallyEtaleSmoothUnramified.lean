@@ -32,6 +32,7 @@ coordinate rings; it is compared with uniqueness of fillers through
 * [Stacks Project, Tag 02HH](https://stacks.math.columbia.edu/tag/02HH)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -39,31 +40,33 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of schemes is formally étale if and only if it is formally smooth and formally
 unramified. -/
 @[stacks 02HH, ega "IV 17.1.1" "étale ⟺ smooth+unram"]
 theorem formallyEtale_iff_formallySmooth_and_formallyUnramified
-    {X S : Scheme.{u}} (f : X ⟶ S) :
-    FormallyEtale f ↔ (FormallySmooth f ∧ FormallyUnramified f) := by
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
+    FormallyEtale f ↔ (FormallySmooth f ∧ AlgebraicGeometry.FormallyUnramified f) := by
   refine ⟨fun hf => ⟨?_, ?_⟩, ?_⟩
   · intro T T' hT hT' i hi g p hcomm
     obtain ⟨h, hh, -⟩ := hf i hi p g hcomm
     exact ⟨h, hh.2, hh.1⟩
-  · refine FormallyUnramified.of_hom_ext f fun R T φ hφ hker g₁ g₂ hig hgf => ?_
-    obtain ⟨h, -, huniq⟩ := hf (Spec.map φ)
-      (Stacks.Smooth.isFirstOrderThickening_specMap φ hφ hker) (g₁ ≫ f) (Spec.map φ ≫ g₁)
+  · refine AlgebraicGeometry.FormallyUnramified.of_hom_ext f fun R T φ hφ hker g₁ g₂ hig hgf => ?_
+    obtain ⟨h, -, huniq⟩ := hf (AlgebraicGeometry.Spec.map φ)
+      (Stacks.Smooth.isFirstOrderThickening_specMap φ hφ hker) (g₁ ≫ f) (AlgebraicGeometry.Spec.map φ ≫ g₁)
       (by simp)
     exact (huniq g₁ ⟨rfl, rfl⟩).trans (huniq g₂ ⟨hig.symm, hgf.symm⟩).symm
   · rintro ⟨hsmooth, hunram⟩
-    let : FormallyUnramified f := hunram
+    let : AlgebraicGeometry.FormallyUnramified f := hunram
     intro T T' hT hT' i hi p g hcomm
     obtain ⟨h, hhf, hhi⟩ := hsmooth hT hT' i hi g p hcomm
     refine ⟨h, ⟨hhi, hhf⟩, fun h' hh' => ?_⟩
-    have : IsClosedImmersion i := hi.1
-    exact FormallyUnramified.hom_ext i ⟨2, by simpa using hi.2⟩ f
+    have : AlgebraicGeometry.IsClosedImmersion i := hi.1
+    exact AlgebraicGeometry.FormallyUnramified.hom_ext i ⟨2, by simpa using hi.2⟩ f
       (hh'.1.trans hhi.symm) (hh'.2.trans hhf.symm)
 
 end AlgebraicGeometry
 
 end
+end Stacks

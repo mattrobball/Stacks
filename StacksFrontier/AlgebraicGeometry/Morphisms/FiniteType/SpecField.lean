@@ -35,7 +35,9 @@ canonical embedding of its residue field into `k`.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory
 
@@ -83,38 +85,38 @@ private lemma exists_finite_localization {R k : Type*} [CommRing R] [Field k]
 
 /-- A morphism from the spectrum of a field factors through an affine open of the target as the
 spectrum of the induced map on coordinate rings. -/
-private lemma specMap_appLE_fromSpec {k : Type u} [Field k] {S : Scheme.{u}}
-    (f : Spec (.of k) ⟶ S) (U : S.affineOpens) (hU : ⊤ ≤ f ⁻¹ᵁ U.val) :
-    Spec.map (f.appLE U ⊤ hU ≫ (Scheme.ΓSpecIso (.of k)).hom) ≫ U.property.fromSpec = f := by
-  rw [Spec.map_comp, Category.assoc, U.property.SpecMap_appLE_fromSpec f (isAffineOpen_top _),
-    IsAffineOpen.fromSpec_top, Scheme.isoSpec_Spec]
+private lemma specMap_appLE_fromSpec {k : Type u} [Field k] {S : AlgebraicGeometry.Scheme.{u}}
+    (f : AlgebraicGeometry.Spec (.of k) ⟶ S) (U : S.affineOpens) (hU : ⊤ ≤ f ⁻¹ᵁ U.val) :
+    AlgebraicGeometry.Spec.map (f.appLE U ⊤ hU ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom) ≫ U.property.fromSpec = f := by
+  rw [AlgebraicGeometry.Spec.map_comp, Category.assoc, U.property.SpecMap_appLE_fromSpec f (AlgebraicGeometry.isAffineOpen_top _),
+    AlgebraicGeometry.IsAffineOpen.fromSpec_top, AlgebraicGeometry.Scheme.isoSpec_Spec]
   simp
 
 /-- A morphism from the spectrum of a field to an open subscheme is finite exactly when its
 image is a closed point and the induced residue field extension is finite. -/
 private lemma finite_iff_closed_and_finite_residue {k : Type u} [Field k]
-    {S V : Scheme.{u}} (f : Spec (.of k) ⟶ S) (g : Spec (.of k) ⟶ V)
-    (i : V ⟶ S) [IsOpenImmersion i] (hgf : g ≫ i = f) :
-    IsFinite g ↔ IsClosed ({g (IsLocalRing.closedPoint k)} : Set V) ∧
-      ((Scheme.SpecToEquivOfField k S f).2.hom).Finite := by
-  let y := (Scheme.SpecToEquivOfField k S f).1
-  let e := (Scheme.SpecToEquivOfField k S f).2
+    {S V : AlgebraicGeometry.Scheme.{u}} (f : AlgebraicGeometry.Spec (.of k) ⟶ S) (g : AlgebraicGeometry.Spec (.of k) ⟶ V)
+    (i : V ⟶ S) [AlgebraicGeometry.IsOpenImmersion i] (hgf : g ≫ i = f) :
+    AlgebraicGeometry.IsFinite g ↔ IsClosed ({g (IsLocalRing.closedPoint k)} : Set V) ∧
+      ((AlgebraicGeometry.Scheme.SpecToEquivOfField k S f).2.hom).Finite := by
+  let y := (AlgebraicGeometry.Scheme.SpecToEquivOfField k S f).1
+  let e := (AlgebraicGeometry.Scheme.SpecToEquivOfField k S f).2
   have hy : i (g (IsLocalRing.closedPoint k)) = y := by
     change (g ≫ i) (IsLocalRing.closedPoint k) = f (IsLocalRing.closedPoint k)
     rw [hgf]
   have hr : Set.range (S.fromSpecResidueField y) ⊆ Set.range i := by
     rw [S.range_fromSpecResidueField]
     rintro _ rfl; exact ⟨_, hy⟩
-  let d := IsOpenImmersion.lift i (S.fromSpecResidueField y) hr
-  have hd : d ≫ i = S.fromSpecResidueField y := IsOpenImmersion.lift_fac _ _ _
-  have hfac : Spec.map e ≫ d = g := by
+  let d := AlgebraicGeometry.IsOpenImmersion.lift i (S.fromSpecResidueField y) hr
+  have hd : d ≫ i = S.fromSpecResidueField y := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+  have hfac : AlgebraicGeometry.Spec.map e ≫ d = g := by
     rw [← cancel_mono i, Category.assoc, hd, hgf]
-    exact (Scheme.SpecToEquivOfField k S).symm_apply_apply f
-  have : IsPreimmersion d := (IsPreimmersion.comp_iff d i).mp (hd ▸ inferInstance)
+    exact (AlgebraicGeometry.Scheme.SpecToEquivOfField k S).symm_apply_apply f
+  have : AlgebraicGeometry.IsPreimmersion d := (AlgebraicGeometry.IsPreimmersion.comp_iff d i).mp (hd ▸ inferInstance)
   have hrd : Set.range d = {g (IsLocalRing.closedPoint k)} := by
     rw [Set.range_unique, Set.singleton_eq_singleton_iff]
     apply i.isOpenEmbedding.injective
-    change (d ≫ i) _ = _; rw [hd, Scheme.fromSpecResidueField_apply, hy]
+    change (d ≫ i) _ = _; rw [hd, AlgebraicGeometry.Scheme.fromSpecResidueField_apply, hy]
   constructor
   · intro hg
     refine ⟨?_, ?_⟩
@@ -122,32 +124,32 @@ private lemma finite_iff_closed_and_finite_residue {k : Type u} [Field k]
         rw [Set.range_unique, Set.singleton_eq_singleton_iff]
         exact congrArg g (Subsingleton.elim _ _)
       rw [← heq]; exact g.isClosedMap.isClosed_range
-    · have : IsFinite (Spec.map e ≫ d) := hfac.symm ▸ hg
-      exact (IsFinite.SpecMap_iff e).mp (IsFinite.of_comp (Spec.map e) d)
+    · have : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map e ≫ d) := hfac.symm ▸ hg
+      exact (AlgebraicGeometry.IsFinite.SpecMap_iff e).mp (AlgebraicGeometry.IsFinite.of_comp (AlgebraicGeometry.Spec.map e) d)
   · rintro ⟨hc, he⟩
-    have : IsFinite (Spec.map e) := (IsFinite.SpecMap_iff e).mpr he
-    have : IsClosedImmersion d := .of_isPreimmersion d (hrd.symm ▸ hc)
+    have : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map e) := (AlgebraicGeometry.IsFinite.SpecMap_iff e).mpr he
+    have : AlgebraicGeometry.IsClosedImmersion d := .of_isPreimmersion d (hrd.symm ▸ hc)
     rw [← hfac]; infer_instance
 
 /-- **Stacks Project, Tag 01TA.** For a morphism from the spectrum of a field, being of finite
 type, being locally of finite type, admitting a finite affine coordinate-ring map around its
 image, and having closed image with finite residue field extension are equivalent. -/
 @[stacks 01TA]
-theorem finiteType_specField_tfae {k : Type u} [Field k] {S : Scheme.{u}}
-    (f : Spec (.of k) ⟶ S) :
+theorem finiteType_specField_tfae {k : Type u} [Field k] {S : AlgebraicGeometry.Scheme.{u}}
+    (f : AlgebraicGeometry.Spec (.of k) ⟶ S) :
     List.TFAE [
-      LocallyOfFiniteType f ∧ QuasiCompact f,
-      LocallyOfFiniteType f,
+      AlgebraicGeometry.LocallyOfFiniteType f ∧ AlgebraicGeometry.QuasiCompact f,
+      AlgebraicGeometry.LocallyOfFiniteType f,
       ∃ (U : S.affineOpens)
-          (hU : (⊤ : (Spec (.of k)).Opens) ≤ f ⁻¹ᵁ U.val),
-        ((f.appLE U ⊤ hU) ≫ (Scheme.ΓSpecIso (.of k)).hom).hom.Finite,
+          (hU : (⊤ : (AlgebraicGeometry.Spec (.of k)).Opens) ≤ f ⁻¹ᵁ U.val),
+        ((f.appLE U ⊤ hU) ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom).hom.Finite,
       ∃ (U : S.affineOpens)
-          (_hU : (⊤ : (Spec (.of k)).Opens) ≤ f ⁻¹ᵁ U.val)
+          (_hU : (⊤ : (AlgebraicGeometry.Spec (.of k)).Opens) ≤ f ⁻¹ᵁ U.val)
           (x : U.val),
-        (x : S) = ((Scheme.SpecToEquivOfField k S) f).1 ∧
+        (x : S) = ((AlgebraicGeometry.Scheme.SpecToEquivOfField k S) f).1 ∧
           IsClosed ({x} : Set U.val) ∧
-          letI := ((Scheme.SpecToEquivOfField k S) f).2.hom.toAlgebra
-          Module.Finite (S.residueField ((Scheme.SpecToEquivOfField k S) f).1) k] := by
+          letI := ((AlgebraicGeometry.Scheme.SpecToEquivOfField k S) f).2.hom.toAlgebra
+          Module.Finite (S.residueField ((AlgebraicGeometry.Scheme.SpecToEquivOfField k S) f).1) k] := by
   tfae_have 1 ↔ 2 :=
     ⟨And.left, fun h => ⟨h, ⟨fun U _ _ => (Set.toFinite (f ⁻¹' U)).isCompact⟩⟩⟩
   tfae_have 2 → 3 := by
@@ -156,19 +158,19 @@ theorem finiteType_specField_tfae {k : Type u} [Field k] {S : Scheme.{u}}
       S.isBasis_affineOpens.exists_subset_of_mem_open
         (Set.mem_univ (f (IsLocalRing.closedPoint k))) isOpen_univ
     let V : S.affineOpens := ⟨U, hU⟩
-    have htop : (⊤ : (Spec (.of k)).Opens) ≤ f ⁻¹ᵁ U := by
+    have htop : (⊤ : (AlgebraicGeometry.Spec (.of k)).Opens) ≤ f ⁻¹ᵁ U := by
       intro x _; change f x ∈ U
       rwa [Subsingleton.elim x (IsLocalRing.closedPoint k)]
-    let φ := f.appLE U ⊤ htop ≫ (Scheme.ΓSpecIso (.of k)).hom
+    let φ := f.appLE U ⊤ htop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom
     have hφ : φ.hom.FiniteType :=
       (RingHom.FiniteType.of_surjective _
-        (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (.of k)).hom).2).comp
-        (f.finiteType_appLE hU (isAffineOpen_top _) htop)
+        (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom).2).comp
+        (f.finiteType_appLE hU (AlgebraicGeometry.isAffineOpen_top _) htop)
     obtain ⟨r, hr, hfin⟩ := exists_finite_localization φ.hom hφ
-    have hbasic : (⊤ : (Spec (.of k)).Opens) ≤ f ⁻¹ᵁ S.basicOpen r := by
+    have hbasic : (⊤ : (AlgebraicGeometry.Spec (.of k)).Opens) ≤ f ⁻¹ᵁ S.basicOpen r := by
       intro x _; change f x ∈ S.basicOpen r
       rw [← specMap_appLE_fromSpec f V htop]
-      change Spec.map φ x ∈ hU.fromSpec ⁻¹ᵁ S.basicOpen r
+      change AlgebraicGeometry.Spec.map φ x ∈ hU.fromSpec ⁻¹ᵁ S.basicOpen r
       rw [hU.fromSpec_preimage_basicOpen]
       change φ.hom r ∉ x.asIdeal
       rw [Subsingleton.elim x (IsLocalRing.closedPoint k)]
@@ -179,42 +181,43 @@ theorem finiteType_specField_tfae {k : Type u} [Field k] {S : Scheme.{u}}
     have := hU.isLocalization_basicOpen r
     apply hfin Γ(S, S.basicOpen r)
     change (S.presheaf.map (homOfLE (S.basicOpen_le r)).op ≫
-      (f.appLE (S.basicOpen r) ⊤ hbasic ≫ (Scheme.ΓSpecIso (.of k)).hom)).hom = φ.hom
+      (f.appLE (S.basicOpen r) ⊤ hbasic ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom)).hom = φ.hom
     rw [f.map_appLE_assoc]
   tfae_have 3 → 2 := by
     rintro ⟨U, hU, hf⟩
-    have hUaff : IsAffineOpen (U.val : S.Opens) := U.property
-    have : IsFinite (Spec.map (f.appLE U ⊤ hU ≫ (Scheme.ΓSpecIso (.of k)).hom)) :=
-      (IsFinite.SpecMap_iff _).mpr hf
-    have : IsOpenImmersion hUaff.fromSpec := hUaff.isOpenImmersion_fromSpec
+    have hUaff : AlgebraicGeometry.IsAffineOpen (U.val : S.Opens) := U.property
+    have : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (f.appLE U ⊤ hU ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom)) :=
+      (AlgebraicGeometry.IsFinite.SpecMap_iff _).mpr hf
+    have : AlgebraicGeometry.IsOpenImmersion hUaff.fromSpec := hUaff.isOpenImmersion_fromSpec
     rw [← specMap_appLE_fromSpec f U hU]; infer_instance
   tfae_have 3 ↔ 4 := by
     constructor
     · rintro ⟨U, hU, hf⟩
-      have hUaff : IsAffineOpen (U.val : S.Opens) := U.property
-      let φ := f.appLE U ⊤ hU ≫ (Scheme.ΓSpecIso (.of k)).hom
-      let g := Spec.map φ ≫ hUaff.isoSpec.inv
+      have hUaff : AlgebraicGeometry.IsAffineOpen (U.val : S.Opens) := U.property
+      let φ := f.appLE U ⊤ hU ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom
+      let g := AlgebraicGeometry.Spec.map φ ≫ hUaff.isoSpec.inv
       have hgf : g ≫ U.val.ι = f := by
-        dsimp only [g]; rw [Category.assoc, IsAffineOpen.isoSpec_inv_ι]
+        dsimp only [g]; rw [Category.assoc, AlgebraicGeometry.IsAffineOpen.isoSpec_inv_ι]
         exact specMap_appLE_fromSpec f U hU
-      have : IsFinite (Spec.map φ) := (IsFinite.SpecMap_iff _).mpr hf
+      have : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map φ) := (AlgebraicGeometry.IsFinite.SpecMap_iff _).mpr hf
       obtain ⟨hc, he⟩ := (finite_iff_closed_and_finite_residue f g U.val.ι hgf).mp inferInstance
       exact ⟨U, hU, g (IsLocalRing.closedPoint k),
-        congrArg (fun t : Spec (.of k) ⟶ S => t (IsLocalRing.closedPoint k)) hgf, hc, he⟩
+        congrArg (fun t : AlgebraicGeometry.Spec (.of k) ⟶ S => t (IsLocalRing.closedPoint k)) hgf, hc, he⟩
     · rintro ⟨U, hU, x, hx, hc, he⟩
-      have hUaff : IsAffineOpen (U.val : S.Opens) := U.property
-      let φ := f.appLE U ⊤ hU ≫ (Scheme.ΓSpecIso (.of k)).hom
-      let g := Spec.map φ ≫ hUaff.isoSpec.inv
+      have hUaff : AlgebraicGeometry.IsAffineOpen (U.val : S.Opens) := U.property
+      let φ := f.appLE U ⊤ hU ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom
+      let g := AlgebraicGeometry.Spec.map φ ≫ hUaff.isoSpec.inv
       have hgf : g ≫ U.val.ι = f := by
-        dsimp only [g]; rw [Category.assoc, IsAffineOpen.isoSpec_inv_ι]
+        dsimp only [g]; rw [Category.assoc, AlgebraicGeometry.IsAffineOpen.isoSpec_inv_ι]
         exact specMap_appLE_fromSpec f U hU
       have hpoint : g (IsLocalRing.closedPoint k) = x := by
         apply Subtype.ext
         change (g ≫ U.val.ι) (IsLocalRing.closedPoint k) = x.val
         rw [hgf, hx]; rfl
-      have hg : IsFinite g :=
+      have hg : AlgebraicGeometry.IsFinite g :=
         (finite_iff_closed_and_finite_residue f g U.val.ι hgf).mpr ⟨hpoint.symm ▸ hc, he⟩
-      exact ⟨U, hU, (IsFinite.SpecMap_iff φ).mp (IsFinite.of_comp (Spec.map φ) hUaff.isoSpec.inv)⟩
+      exact ⟨U, hU, (AlgebraicGeometry.IsFinite.SpecMap_iff φ).mp (AlgebraicGeometry.IsFinite.of_comp (AlgebraicGeometry.Spec.map φ) hUaff.isoSpec.inv)⟩
   tfae_finish
 
 end AlgebraicGeometry
+end Stacks

@@ -34,11 +34,13 @@ detected at a finite stage.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Set TopologicalSpace
 
 universe u
 
 namespace CategoryTheory.IsCofiltered
+open scoped _root_.CategoryTheory.IsCofiltered
 
 /-- In a cofiltered category, finitely many pairs of parallel morphisms out of a single source
 can be equalized simultaneously: there is a morphism `e : w' ⟶ w` with `e ≫ f a = e ≫ g a` for
@@ -90,7 +92,7 @@ theorem exists_compatible_point_of_finite_constraints
   let tgts : ι → J := fun σ => σ.val.1.2
   let f_fun : (a : ι) → (w ⟶ tgts a) := fun σ => mor σ.val.1.1 (hσ1_mem σ.val σ.property) ≫ σ.val.2
   let g_fun : (a : ι) → (w ⟶ tgts a) := fun σ => mor σ.val.1.2 (hσ2_mem σ.val σ.property)
-  obtain ⟨w', e, heq⟩ := IsCofiltered.exists_equalizer_finset w tgts f_fun g_fun Finset.univ
+  obtain ⟨w', e, heq⟩ := CategoryTheory.IsCofiltered.exists_equalizer_finset w tgts f_fun g_fun Finset.univ
   obtain ⟨z, hz⟩ := hC_nonempty w' (e ≫ mor i hi_mem)
   have hFobj_nonempty : ∀ j : J, Nonempty (F.obj j) := by
     intro j
@@ -148,7 +150,7 @@ theorem exists_compatible_family_mem
       (fun x => x σ.1.2)
       (@Continuous.comp _ _ _ prodTop (constructibleTopology (↥(F.obj σ.1.1)))
         (constructibleTopology (↥(F.obj σ.1.2))) _ _
-        (hF_map σ.2).continuous_constructibleTopology (hcont σ.1.1))
+        (IsSpectralMap.continuous_constructibleTopology (hF_map σ.2)) (hcont σ.1.1))
       (hcont σ.1.2)
   have hFIP : ∀ (u : Finset ι),
       (({x : (j : J) → ↥(F.obj j) | x i ∈ C}) ∩ ⋂ σ ∈ u, T σ).Nonempty := by
@@ -261,3 +263,4 @@ theorem preimage_limit_π_subset_iff_exists_map_preimage_subset
     preimage_limit_π_subset_of_exists_map_preimage_subset F i E G⟩
 
 end SpectralLimits
+end Stacks

@@ -18,6 +18,7 @@ object, compatibly with the transitions.
   datum.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -50,7 +51,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -74,7 +75,7 @@ theorem cechTransitionNat'_app {m n : SimplexCategory} (φ : m ⟶ n)
           (cechObject P OC f) n t).mapDerivedCategory.map
           (((situation (overRingedSite P OC (X := X)).J
               (cechObject P OC f)).derivedComponentModuleTransition
-            (structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f)) φ).app
+            (CategoryTheory.SimplicialSemiRepresentable.structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f)) φ).app
               ((cechTotalRestriction P OC f).mapDerivedCategory.obj N)) ≫
         (cechSummandIso P OC f n t).hom.app N :=
   rfl
@@ -90,7 +91,7 @@ theorem cechPullbackNat_app (N₀ : LocalDerivedCategory.{0} (pretopologyRingedS
           (cechLift (X := pretopologyRingedSite P OC) f) φ t).hom.app
             (((situation (overRingedSite P OC (X := X)).J
                 (cechObject P OC f)).derivedComponentModuleRestriction
-              (structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f)) m).obj
+              (CategoryTheory.SimplicialSemiRepresentable.structureSheaf (overRingedSite P OC (X := X)) (cechObject P OC f)) m).obj
                 ((cechTotalRestriction P OC f).mapDerivedCategory.obj N)) ≫
         ((globalLocallyGiven P OC f N₀).restriction
           (((cechLift (X := pretopologyRingedSite P OC) f).map φ.op).φ t)).map
@@ -121,3 +122,4 @@ def canonicalSummandIdentification (N : LocalDerivedCategory.{0} (pretopologyRin
 end AlgebraicGeometry.RingedSite.CoveringGlueing
 
 end
+end Stacks

@@ -26,9 +26,11 @@ maps of the square, for coefficients `A` and for coefficients `B`, be compared.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄ va ua vb ub
 
@@ -46,9 +48,9 @@ variable {C₁ : Type u₁} [Category.{v₁} C₁] {C₂ : Type u₂} [Category.
 def sheafPushforwardSquare (A : Type ua) [Category.{va} A] :
     ug'.sheafPushforwardContinuous A J₂ J₁ ⋙ uf.sheafPushforwardContinuous A J₄ J₂ ≅
       uf'.sheafPushforwardContinuous A J₃ J₁ ⋙ ug.sheafPushforwardContinuous A J₄ J₃ :=
-  letI := isContinuous_comp uf ug' J₄ J₂ J₁
-  letI := isContinuous_comp ug uf' J₄ J₃ J₁
-  sheafPushforwardContinuousIso e A J₄ J₁
+  letI := Functor.isContinuous_comp uf ug' J₄ J₂ J₁
+  letI := Functor.isContinuous_comp ug uf' J₄ J₃ J₁
+  Functor.sheafPushforwardContinuousIso e A J₄ J₁
 
 variable {A : Type ua} [Category.{va} A] {B : Type ub} [Category.{vb} B] (G : A ⥤ B)
   [J₁.HasSheafCompose G] [J₂.HasSheafCompose G] [J₃.HasSheafCompose G] [J₄.HasSheafCompose G]
@@ -77,19 +79,19 @@ open TwoSquare in
 /-- **The square of pushforwards commutes with the change of coefficients**, in the form of the
 hypothesis of `Stacks.CategoryTheory.mateEquiv_symm_hComp_eq`. -/
 theorem sheafPushforwardSquare_vComp_sheafCompose :
-    ((TwoSquare.mk _ _ _ _ (ug'.sheafComposeSheafPushforwardIso A J₂ J₁ G).inv ≫ᵥ
+    ((TwoSquare.mk _ _ _ _ ((sheafComposeSheafPushforwardIso ug' A J₂ J₁ G)).inv ≫ᵥ
         TwoSquare.mk _ _ _ _ (sheafPushforwardSquare J₁ J₂ J₃ J₄ e B).hom).whiskerRight
-          (uf.sheafComposeSheafPushforwardIso A J₄ J₂ G).inv).whiskerLeft
-        (uf'.sheafComposeSheafPushforwardIso A J₃ J₁ G).hom =
+          ((sheafComposeSheafPushforwardIso uf A J₄ J₂ G)).inv).whiskerLeft
+        ((sheafComposeSheafPushforwardIso uf' A J₃ J₁ G)).hom =
       TwoSquare.mk _ _ _ _ (sheafPushforwardSquare J₁ J₂ J₃ J₄ e A).hom ≫ᵥ
-        TwoSquare.mk _ _ _ _ (ug.sheafComposeSheafPushforwardIso A J₄ J₃ G).inv := by
+        TwoSquare.mk _ _ _ _ ((sheafComposeSheafPushforwardIso ug A J₄ J₃ G)).inv := by
   ext Z x
   have h := congrArg (fun φ => φ.hom.app x)
     (sheafCompose_map_sheafPushforwardSquare_hom_app J₁ J₂ J₃ J₄ e G Z)
-  simp only [comp_obj, TwoSquare.whiskerLeft, TwoSquare.whiskerRight,
+  simp only [Functor.comp_obj, TwoSquare.whiskerLeft, TwoSquare.whiskerRight,
     sheafComposeSheafPushforwardIso, Iso.refl_inv, vComp, Iso.refl_hom, Category.assoc,
-    NatTrans.comp_app, associator_inv_app, whiskerRight_app, NatTrans.id_app, associator_hom_app,
-    whiskerLeft_app, Category.id_comp, ObjectProperty.FullSubcategory.comp_hom,
+    NatTrans.comp_app, Functor.associator_inv_app, Functor.whiskerRight_app, NatTrans.id_app, Functor.associator_hom_app,
+    Functor.whiskerLeft_app, Category.id_comp, ObjectProperty.FullSubcategory.comp_hom,
     sheafCompose_map_hom]
   change 𝟙 _ ≫ 𝟙 _ ≫ ((sheafPushforwardSquare J₁ J₂ J₃ J₄ e B).hom.app
       ((sheafCompose J₁ G).obj Z)).hom.app x ≫ 𝟙 _ =
@@ -98,3 +100,4 @@ theorem sheafPushforwardSquare_vComp_sheafCompose :
   exact h.symm
 
 end CategoryTheory.Functor
+end Stacks

@@ -63,20 +63,23 @@ structure sheaf is the unit and `Θtensor` that the construction is the restrict
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.TopologicalSpace
   StrictlyPerfect
 
 universe d d' u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Finite Tor dimension at a single certificate -/
 
 namespace RingedSpace.CertifiedDerivedSheafTensoring
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
-variable {Z : RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} Z)]
+variable {Z : AlgebraicGeometry.RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} Z)]
   (C : CertifiedDerivedSheafTensoring.{d, u} Z)
 
 /-- Widening the interval weakens Tor amplitude. -/
@@ -180,8 +183,9 @@ end RingedSpace.CertifiedDerivedSheafTensoring
 /-! ### Restriction of scalars along `f⁻¹𝒪_S ⟶ 𝒪_X` over an open subspace -/
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- The map of sheaves of rings `f⁻¹𝒪_S|_V ⟶ 𝒪_X|_V` over an open subspace `V`: the map
 `AlgebraicGeometry.Scheme.Hom.inverseImageRingToStructure` of `f⁻¹𝒪_S ⟶ 𝒪_X`, read on the opens
@@ -247,7 +251,7 @@ variable
         U.isOpenEmbedding))]
   [hdcX : ∀ U : TopologicalSpace.Opens X.toRingedSpace.carrier,
     HasDerivedCategory.{d'} (OXMod.{u, u} (X.toRingedSpace.restrict U.isOpenEmbedding))]
-  [Flat f] [LocallyOfFinitePresentation f]
+  [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
   (D : ∀ U : TopologicalSpace.Opens
       (RingedSpace.inverseImage S.toRingedSpace f.base).carrier,
     RingedSpace.CertifiedDerivedSheafTensoring.{d', u}
@@ -279,7 +283,7 @@ public def ScalarRestrictionFlat : Prop :=
       (O := ((RingedSpace.inverseImage S.toRingedSpace f.base).restrict V.isOpenEmbedding).sheaf)
       ((scalarRestrictionOpen f V).obj N)
 
-omit hdcX [Flat f] [LocallyOfFinitePresentation f] in
+omit hdcX [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] in
 /-- The local half of the first assertion of Stacks 0DI4: over an open subspace on which a
 strictly perfect complex `P` represents `E`, the restriction of scalars of `E` to `f⁻¹𝒪_S` has
 finite Tor dimension. -/
@@ -333,7 +337,7 @@ of `D(𝒪_X)` is perfect relative to `S`. -/
 public theorem isPerfectRelativeTo_of_isPerfect
     (hamp : FlatRepresentativeBounds f D) (hflat : ScalarRestrictionFlat f)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) (hE : RingedSpace.IsPerfect E) :
-    f.IsPerfectRelativeTo D E := by
+    (IsPerfectRelativeTo f D E) := by
   refine ⟨hE.isPseudoCoherent, ?_⟩
   obtain ⟨Fc, ⟨I, U, hsup, hmod⟩, ⟨eE⟩⟩ := hE
   refine ⟨I, U, hsup, fun i => ?_⟩
@@ -346,7 +350,7 @@ modules which is closed under isomorphisms and retracts, contains the zero objec
 first and third two-out-of-three rules in a distinguished triangle, and contains the structure
 sheaf in degree zero. -/
 public def StrictlyPerfectInduction : Prop :=
-  ∀ (Z : RingedSpace.{u, u}) [HasDerivedCategory.{d'} (OXMod.{u, u} Z)]
+  ∀ (Z : AlgebraicGeometry.RingedSpace.{u, u}) [HasDerivedCategory.{d'} (OXMod.{u, u} Z)]
       (Pr : DerivedCategory (OXMod.{u, u} Z) → Prop),
     (∀ A B : DerivedCategory (OXMod.{u, u} Z), (A ≅ B) → Pr A → Pr B) →
     (∀ (A B : DerivedCategory (OXMod.{u, u} Z)) (i : A ⟶ B) (r : B ⟶ A),
@@ -381,7 +385,7 @@ variable
 
 omit [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)]
   [HasDerivedCategory.{d'} (OXMod.{u, u} (RingedSpace.inverseImage S.toRingedSpace f.base))]
-  [Flat f] [LocallyOfFinitePresentation f] in
+  [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] in
 include commShift triangulated in
 /-- Finite Tor dimension of the image under a triangulated functor `Θ` propagates to the third
 vertex of a distinguished triangle. -/
@@ -404,7 +408,7 @@ private theorem hasFiniteTorDimension_Θ_obj₃
 
 omit [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)]
   [HasDerivedCategory.{d'} (OXMod.{u, u} (RingedSpace.inverseImage S.toRingedSpace f.base))]
-  [Flat f] [LocallyOfFinitePresentation f] in
+  [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] in
 include commShift triangulated in
 /-- Finite Tor dimension of the image under a triangulated functor `Θ` propagates to the first
 vertex of a distinguished triangle. -/
@@ -427,7 +431,7 @@ private theorem hasFiniteTorDimension_Θ_obj₁
 
 omit [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)]
   [HasDerivedCategory.{d'} (OXMod.{u, u} (RingedSpace.inverseImage S.toRingedSpace f.base))]
-  [Flat f] [LocallyOfFinitePresentation f] in
+  [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] in
 include commShift triangulated in
 /-- Given the triangulated induction `hind`, the image under a triangulated functor `Θ` of a
 strictly perfect complex has finite Tor dimension as soon as the image of the structure sheaf
@@ -474,7 +478,7 @@ section TensorObjective
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable [Flat f] [LocallyOfFinitePresentation f]
+variable [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
   (D : ∀ U : TopologicalSpace.Opens
       (RingedSpace.inverseImage S.toRingedSpace f.base).carrier,
     RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
@@ -528,10 +532,10 @@ public theorem isPerfectRelativeTo_derivedTensor
           (((Stacks.Cohomology.PseudoCoherentTensor.derivedTensorProduct
             X.toRingedSpace).tensor.obj A).obj M)))
     (hK : RingedSpace.IsPerfect.{u, u + 1} K)
-    (hM : f.IsPerfectRelativeTo D M) :
-    f.IsPerfectRelativeTo D
+    (hM : (IsPerfectRelativeTo f D M)) :
+    (IsPerfectRelativeTo f D
       (((Stacks.Cohomology.PseudoCoherentTensor.derivedTensorProduct
-        X.toRingedSpace).tensor.obj K).obj M) := by
+        X.toRingedSpace).tensor.obj K).obj M)) := by
   refine ⟨Stacks.Cohomology.PseudoCoherentTensor.isPseudoCoherent_canonicalDerivedTensorProduct
     X.toRingedSpace hcl K M hK.isPseudoCoherent hM.1, ?_⟩
   obtain ⟨Fc, ⟨I, U, hsupU, hmod⟩, ⟨eK⟩⟩ := hK
@@ -571,3 +575,4 @@ end Scheme.Hom
 end AlgebraicGeometry
 
 end
+end Stacks

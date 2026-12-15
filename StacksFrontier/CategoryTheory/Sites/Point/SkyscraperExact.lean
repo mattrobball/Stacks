@@ -65,7 +65,7 @@ open scoped Stacks.SheafLimitsProd
 
 namespace Stacks.Topos.Skyscraper
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor CategoryTheory.Sites
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Functor CategoryTheory.Sites
 
 universe w v u
 

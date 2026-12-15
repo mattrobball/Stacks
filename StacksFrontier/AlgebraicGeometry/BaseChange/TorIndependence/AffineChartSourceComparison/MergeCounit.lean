@@ -21,22 +21,24 @@ transports `AlgebraicGeometry.map_eqToHom_comp_comp_hom_extend` and
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars
   totalDerivedExtensionScalarsComp totalDerivedExtensionScalarsComp_comparison
   derivedExtensionScalarsAdjunction)
-open scoped TensorProduct ChangeOfRings
+open scoped _root_.TensorProduct ChangeOfRings
 
 universe u w v₁ v₂ v₃ u₁ u₂ u₃
 
 /-! ### The reconciliation at the `Spec 𝒪_X(U)` corner -/
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 /-- **A morphism determined by its composite with one half of an inverse pair.** -/
 theorem eq_comp_inv_of {𝒞 : Type u₁} [Category.{v₁} 𝒞] {W X Y : 𝒞} (a : W ⟶ X)
@@ -439,6 +441,7 @@ end Merge
 end RingTheory.TorIndependence
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The two factors of `AlgebraicGeometry.totalDerivedExtensionScalarsCompIsoRestrict`: the
 composition isomorphism of derived extension of scalars along `b` and `σ` read backwards,
@@ -511,20 +514,20 @@ public theorem map_totalDerivedExtensionScalarsCompIsoRestrict_hom_comp_counit
 
 section SubstTransport
 
-variable {A : CommRingCat.{u}} {𝒳 : Scheme.{u}}
+variable {A : CommRingCat.{u}} {𝒳 : AlgebraicGeometry.Scheme.{u}}
 
 /-- The stalk map is unchanged by precomposing the stalk congruence of a reflexive equality. -/
-private theorem stalkMap_hom_eq_stalkCongr_rfl (i : Spec A ⟶ 𝒳) (w : Spec A) :
+private theorem stalkMap_hom_eq_stalkCongr_rfl (i : AlgebraicGeometry.Spec A ⟶ 𝒳) (w : AlgebraicGeometry.Spec A) :
     (i.stalkMap w).hom =
       ((𝒳.presheaf.stalkCongr (.of_eq (rfl : i w = i w))).hom ≫ i.stalkMap w).hom := by
   simp
 
 /-- The germ localization of the derived stalk, extended along a further map, read at a point
 presented through an equality of points. -/
-public theorem derivedStalkAffineSections_extend_comp_obj_eq (i : Spec A ⟶ 𝒳) (w : Spec A)
+public theorem derivedStalkAffineSections_extend_comp_obj_eq (i : AlgebraicGeometry.Spec A ⟶ 𝒳) (w : AlgebraicGeometry.Spec A)
     (z : 𝒳) (hz : z = i w) (K : DerivedCategory 𝒳.Modules) {T : Type u} [CommRing T]
     [HasDerivedCategory.{u} (ModuleCat.{u} T)]
-    (r : ToType ((Spec A).presheaf.stalk w) →+* T) :
+    (r : ToType ((AlgebraicGeometry.Spec A).presheaf.stalk w) →+* T) :
     (totalDerivedExtensionScalars.{u, u, u} (r.comp (i.stalkMap w).hom)).functor.obj
         ((derivedStalkFunctor (i w)).obj K) =
       (totalDerivedExtensionScalars.{u, u, u}
@@ -536,10 +539,10 @@ public theorem derivedStalkAffineSections_extend_comp_obj_eq (i : Spec A ⟶ �
     (stalkMap_hom_eq_stalkCongr_rfl i w)
 
 /-- The transport of the point crosses the composition isomorphism. -/
-public theorem map_eqToHom_comp_comp_hom_extend (i : Spec A ⟶ 𝒳) (w : Spec A) (z : 𝒳)
+public theorem map_eqToHom_comp_comp_hom_extend (i : AlgebraicGeometry.Spec A ⟶ 𝒳) (w : AlgebraicGeometry.Spec A) (z : 𝒳)
     (hz : z = i w) (K : DerivedCategory 𝒳.Modules) {T T' : Type u} [CommRing T] [CommRing T']
     [HasDerivedCategory.{u} (ModuleCat.{u} T)] [HasDerivedCategory.{u} (ModuleCat.{u} T')]
-    (r : ToType ((Spec A).presheaf.stalk w) →+* T) (p : T →+* T') :
+    (r : ToType ((AlgebraicGeometry.Spec A).presheaf.stalk w) →+* T) (p : T →+* T') :
     (totalDerivedExtensionScalars.{u, u, u} p).functor.map
           (eqToHom (derivedStalkAffineSections_extend_comp_obj_eq i w z hz K r)) ≫
         (totalDerivedExtensionScalarsComp.{u, u}
@@ -554,21 +557,21 @@ public theorem map_eqToHom_comp_comp_hom_extend (i : Spec A ⟶ 𝒳) (w : Spec 
     p ((derivedStalkFunctor (i w)).obj K)
 
 /-- The transport of a morphism of schemes crosses the composition isomorphism. -/
-public theorem comp_inv_comp_map_eqToHom_stalk {A' : CommRingCat.{u}} (y : Spec A')
+public theorem comp_inv_comp_map_eqToHom_stalk {A' : CommRingCat.{u}} (y : AlgebraicGeometry.Spec A')
     (K : DerivedCategory 𝒳.Modules) {T : Type u} [CommRing T]
-    [HasDerivedCategory.{u} (ModuleCat.{u} T)] (t t' : Spec A' ⟶ 𝒳) (hw : t = t')
-    (p : ToType ((Spec A').presheaf.stalk y) →+* T) :
+    [HasDerivedCategory.{u} (ModuleCat.{u} T)] (t t' : AlgebraicGeometry.Spec A' ⟶ 𝒳) (hw : t = t')
+    (p : ToType ((AlgebraicGeometry.Spec A').presheaf.stalk y) →+* T) :
     (totalDerivedExtensionScalarsComp.{u, u} (t.stalkMap y).hom p).inv.app
           ((derivedStalkFunctor (t y)).obj K) ≫
         (totalDerivedExtensionScalars.{u, u, u} p).functor.map
             (eqToHom (congrArg
-              (fun s : Spec A' ⟶ 𝒳 =>
+              (fun s : AlgebraicGeometry.Spec A' ⟶ 𝒳 =>
                 (totalDerivedExtensionScalars.{u, u, u} (s.stalkMap y).hom).functor.obj
                   ((derivedStalkFunctor (s y)).obj K)) hw)) ≫
           (totalDerivedExtensionScalarsComp.{u, u} (t'.stalkMap y).hom p).hom.app
             ((derivedStalkFunctor (t' y)).obj K) =
       eqToHom (congrArg
-        (fun s : Spec A' ⟶ 𝒳 =>
+        (fun s : AlgebraicGeometry.Spec A' ⟶ 𝒳 =>
           (totalDerivedExtensionScalars.{u, u, u} (p.comp (s.stalkMap y).hom)).functor.obj
             ((derivedStalkFunctor (s y)).obj K)) hw) := by
   subst hw
@@ -579,3 +582,4 @@ end SubstTransport
 end AlgebraicGeometry
 
 end
+end Stacks

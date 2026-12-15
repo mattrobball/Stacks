@@ -34,7 +34,7 @@ K-flatness.
 @[expose] public noncomputable section
 
 open CategoryTheory MonoidalCategory AlgebraicGeometry Limits
-open CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe w w' u
 
@@ -122,7 +122,7 @@ functors on the K-flat objects of the homotopy category. -/
 def kFlatComparison :
     kFlatQ (curriedTensor (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Y)) ⋙
         Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f ≅
-      Functor.kFlatLift (StacksDraft.KFlat.modulePullback f) (kFlat_pullback f) ⋙
+      CategoryTheory.Functor.kFlatLift (StacksDraft.KFlat.modulePullback f) (kFlat_pullback f) ⋙
         kFlatQ (curriedTensor (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X)) :=
   NatIso.ofComponents
     (fun P => @asIso _ _ _ _
@@ -150,7 +150,7 @@ def derivedPullbackMonoidal :
         (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X)
         (Stacks.SheafOfModules.DerivedMonoidal.exists_kFlat_resolution X.sheaf))
       (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f) :=
-  Functor.kFlatComputedMonoidal (StacksDraft.KFlat.modulePullback f) (kFlat_pullback f)
+  CategoryTheory.Functor.kFlatComputedMonoidal (StacksDraft.KFlat.modulePullback f) (kFlat_pullback f)
     (Stacks.SheafOfModules.DerivedMonoidal.exists_kFlat_resolution Y.sheaf)
     (Stacks.SheafOfModules.DerivedMonoidal.exists_kFlat_resolution X.sheaf)
     (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f) (kFlatComparison f)

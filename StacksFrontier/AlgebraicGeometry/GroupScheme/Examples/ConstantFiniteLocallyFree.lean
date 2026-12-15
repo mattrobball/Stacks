@@ -47,13 +47,15 @@ stability is available unranked
 * [Stacks Project, Tag 02KD](https://stacks.math.columbia.edu/tag/02KD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The coproduct of finitely many copies of the terminal scheme is finite locally free over the
 terminal scheme: it is the spectrum of the ring of functions on the index type with values in
@@ -70,32 +72,32 @@ theorem isFiniteLocallyFree_terminal_from_constantSchemeOverIntegers
   let B : CommRingCat.{u} := .of (Shrink.{u} G → ULift.{u} ℤ)
   let φ : CommRingCat.of (ULift.{u} ℤ) ⟶ B :=
     CommRingCat.ofHom (RingHom.pi fun _ : Shrink.{u} G ↦ RingHom.id (ULift.{u} ℤ))
-  let e₀ : (⊤_ Scheme.{u}) ≅ Spec (CommRingCat.of (ULift.{u} ℤ)) :=
-    terminalIsTerminal.uniqueUpToIso specULiftZIsTerminal.{u}
-  have hB : Stacks.Morphisms.IsFiniteLocallyFree (terminal.from (Spec B)) := by
+  let e₀ : (⊤_ AlgebraicGeometry.Scheme.{u}) ≅ AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)) :=
+    terminalIsTerminal.uniqueUpToIso AlgebraicGeometry.specULiftZIsTerminal.{u}
+  have hB : Stacks.Morphisms.IsFiniteLocallyFree (terminal.from (AlgebraicGeometry.Spec B)) := by
     rw [← MorphismProperty.cancel_right_of_respectsIso
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u}) (terminal.from (Spec B)) e₀.hom,
-      specULiftZIsTerminal.hom_ext (terminal.from (Spec B) ≫ e₀.hom) (Spec.map φ),
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u}) (terminal.from (AlgebraicGeometry.Spec B)) e₀.hom,
+      AlgebraicGeometry.specULiftZIsTerminal.hom_ext (terminal.from (AlgebraicGeometry.Spec B) ≫ e₀.hom) (AlgebraicGeometry.Spec.map φ),
       Stacks.Morphisms.specMap_finiteLocallyFree_iff_module]
     refine (Module.isFiniteLocallyFree_iff_finite_projective _ _).mpr ⟨?_, ?_⟩
     · exact inferInstanceAs (Module.Finite (ULift.{u} ℤ) (Shrink.{u} G → ULift.{u} ℤ))
     · exact Module.Projective.of_free (R := ULift.{u} ℤ) (P := Shrink.{u} G → ULift.{u} ℤ)
-  let eT : constantSchemeOverIntegers.{u} G ≅ Spec B :=
-    (Sigma.whiskerEquiv (f := fun _ : G ↦ ⊤_ Scheme.{u})
-        (g := fun _ : Shrink.{u} G ↦ Spec (CommRingCat.of (ULift.{u} ℤ)))
+  let eT : constantSchemeOverIntegers.{u} G ≅ AlgebraicGeometry.Spec B :=
+    (Sigma.whiskerEquiv (f := fun _ : G ↦ ⊤_ AlgebraicGeometry.Scheme.{u})
+        (g := fun _ : Shrink.{u} G ↦ AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)))
         (equivShrink.{u} G) fun _ ↦ e₀.symm).trans
-      (asIso (sigmaSpec fun _ : Shrink.{u} G ↦ CommRingCat.of (ULift.{u} ℤ)))
-  rw [← terminalIsTerminal.hom_ext (eT.hom ≫ terminal.from (Spec B))
+      (asIso (AlgebraicGeometry.sigmaSpec fun _ : Shrink.{u} G ↦ CommRingCat.of (ULift.{u} ℤ)))
+  rw [← terminalIsTerminal.hom_ext (eT.hom ≫ terminal.from (AlgebraicGeometry.Spec B))
     (terminal.from (constantSchemeOverIntegers.{u} G))]
   exact (MorphismProperty.cancel_left_of_respectsIso
-    (@Stacks.Morphisms.IsFiniteLocallyFree.{u}) eT.hom (terminal.from (Spec B))).mpr hB
+    (@Stacks.Morphisms.IsFiniteLocallyFree.{u}) eT.hom (terminal.from (AlgebraicGeometry.Spec B))).mpr hB
 
 /-- The constant group scheme `G_S` of a finite abstract group `G` is finite locally free over
 `S`: it is the base change of the coproduct of `|G|` copies of the terminal scheme, and finite
 local freeness is stable under base change. -/
 @[sga "4 VII 2.1" "For a finite group G"]
 instance isFiniteLocallyFree_constantGroupScheme (G : Type v) [Small.{u} G] [Group G] [Finite G]
-    (S : Scheme.{u}) :
+    (S : AlgebraicGeometry.Scheme.{u}) :
     Stacks.Morphisms.IsFiniteLocallyFree (constantGroupScheme.{u} G S).X.hom :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (P := @Stacks.Morphisms.IsFiniteLocallyFree.{u})
@@ -106,3 +108,4 @@ instance isFiniteLocallyFree_constantGroupScheme (G : Type v) [Small.{u} G] [Gro
 end AlgebraicGeometry
 
 end
+end Stacks

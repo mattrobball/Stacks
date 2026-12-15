@@ -160,8 +160,8 @@ public theorem exists_tildePullbackAddEquiv (R : CommRingCat.{u}) (M : ModuleCat
 
 /-! ### The affine sections of the associated module of `M^~` -/
 
-variable {τ : CoveringTopology} (A : CommRingCat.{u}) (B : BigSite τ (Spec A))
-  (hA : schemeSizeBelow B.cutoff (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} (A : CommRingCat.{u}) (B : BigSite τ (Spec A))
+  (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A))
 
 /-- **The structure morphism of the base object of a chosen big site over `Spec A` is an
 identity.** The base object is the spectrum of `A` viewed as an `A`-algebra of the site, over
@@ -197,7 +197,7 @@ public theorem nonempty_baseSectionsTildeIso (M : ModuleCat.{u} A) :
 /-- The `A`-algebras of a chosen big site over `Spec A`, as the index of the module-valued
 functors of the chapter. -/
 public noncomputable abbrev baseAlgebraInclusion :=
-  AdequateFunctor.siteAlgebraInclusion (↥A) (schemeSizeBelow B.cutoff)
+  AdequateFunctor.siteAlgebraInclusion (↥A) (AlgebraicGeometry.schemeSizeBelow B.cutoff)
 
 include hA in
 /-- **The affine-section functor of `(M^~)ᵃ` is the module extension of `M`.** The comparison

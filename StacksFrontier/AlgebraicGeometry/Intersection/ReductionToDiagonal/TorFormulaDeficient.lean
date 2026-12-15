@@ -122,15 +122,15 @@ theorem ker_prodMap_subschemeι {k : Type u} [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) (I J : X.IdealSheafData) :
     (Diagonal.prodMap f I.subschemeι J.subschemeι).ker =
       I.comap (pullback.fst f f) ⊔ J.comap (pullback.snd f f) := by
-  have hcomm : (Scheme.IdealSheafData.productSubschemeIso f f I J).hom ≫
+  have hcomm : (AlgebraicGeometry.Scheme.IdealSheafData.productSubschemeIso f f I J).hom ≫
       Diagonal.prodMap f I.subschemeι J.subschemeι =
       (I.comap (pullback.fst f f) ⊔ J.comap (pullback.snd f f)).subschemeι := by
     refine pullback.hom_ext ?_ ?_
     · rw [Category.assoc, Diagonal.prodMap_comp_fst]
-      exact Scheme.IdealSheafData.productSubschemeIso_hom_fst_subschemeι f f I J
+      exact AlgebraicGeometry.Scheme.IdealSheafData.productSubschemeIso_hom_fst_subschemeι f f I J
     · rw [Category.assoc, Diagonal.prodMap_comp_snd]
-      exact Scheme.IdealSheafData.productSubschemeIso_hom_snd_subschemeι f f I J
-  rw [← Scheme.Hom.ker_comp_of_isIso (Scheme.IdealSheafData.productSubschemeIso f f I J).hom
+      exact AlgebraicGeometry.Scheme.IdealSheafData.productSubschemeIso_hom_snd_subschemeι f f I J
+  rw [← Scheme.Hom.ker_comp_of_isIso (AlgebraicGeometry.Scheme.IdealSheafData.productSubschemeIso f f I J).hom
     (Diagonal.prodMap f I.subschemeι J.subschemeι), hcomm,
     Scheme.IdealSheafData.ker_subschemeι]
 
@@ -139,16 +139,16 @@ two quasi-coherent sheaves of ideals on `X` and `z` a point of the support of `I
 product `I.subscheme ×_X J.subscheme` has a point lying over `z`. -/
 theorem exists_pullback_subschemeι_apply_eq {X : Scheme.{u}} (I J : X.IdealSheafData) {z : X}
     (hz : z ∈ ((I ⊔ J).support : Set X)) :
-    ∃ ζ : ↑(pullback I.subschemeι J.subschemeι),
+    ∃ ζ : ↑(Limits.pullback I.subschemeι J.subschemeι),
       I.subschemeι (pullback.fst I.subschemeι J.subschemeι ζ) = z := by
   obtain ⟨y, hy⟩ : z ∈ Set.range (I ⊔ J).subschemeι.base := by
     rwa [Scheme.IdealSheafData.range_subschemeι]
-  refine ⟨(Scheme.IdealSheafData.isPullback_subscheme_sup X I J).isoPullback.hom y, ?_⟩
+  refine ⟨(AlgebraicGeometry.Scheme.IdealSheafData.isPullback_subscheme_sup X I J).isoPullback.hom y, ?_⟩
   have h1 : pullback.fst I.subschemeι J.subschemeι
-      ((Scheme.IdealSheafData.isPullback_subscheme_sup X I J).isoPullback.hom y) =
+      ((AlgebraicGeometry.Scheme.IdealSheafData.isPullback_subscheme_sup X I J).isoPullback.hom y) =
       Scheme.IdealSheafData.inclusion (le_sup_left : I ≤ I ⊔ J) y := by
     rw [← AlgebraicGeometry.Scheme.Hom.comp_apply,
-      (Scheme.IdealSheafData.isPullback_subscheme_sup X I J).isoPullback_hom_fst]
+      (AlgebraicGeometry.Scheme.IdealSheafData.isPullback_subscheme_sup X I J).isoPullback_hom_fst]
   rw [h1, ← AlgebraicGeometry.Scheme.Hom.comp_apply,
     Scheme.IdealSheafData.inclusion_subschemeι]
   exact hy
@@ -180,7 +180,7 @@ integral with generic point `a` in `X`, the local ring of `V` at a point `v` has
 `δ(a) - δ(ι v)`. This is Tag 0A21 in the form `dim 𝒪_{V, v} = dim V - dim closure {v}`. -/
 theorem ringKrullDim_stalk_subscheme_eq_toNat_sub (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f] (I : X.IdealSheafData)
-    (hI : IsIntegral I.subscheme) (v : I.subscheme) :
+    (hI : AlgebraicGeometry.IsIntegral I.subscheme) (v : I.subscheme) :
     ringKrullDim (I.subscheme.presheaf.stalk v) =
       ((((relativeDimension C.dimensionFunction f (genericPointOf I hI) -
         relativeDimension C.dimensionFunction f (I.subschemeι v)).toNat : ℕ) : ℕ∞) :
@@ -254,15 +254,15 @@ If `dim V + dim W < dX + n`, then the local ideal of `V ×ₖ W` at `Δ(z)` has
 which is the deficit hypothesis of the Hilbert-polynomial vanishing criterion for the pair
 `(Δ, V ×ₖ W)` on `X ×ₖ X`. -/
 theorem ringKrullDim_quotient_stalk_sup_comap_lt (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsVariety k f] (I J : X.IdealSheafData)
-    (hI : IsIntegral I.subscheme) (hJ : IsIntegral J.subscheme) {n : ℤ} {dX : ℕ}
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f] (I J : X.IdealSheafData)
+    (hI : AlgebraicGeometry.IsIntegral I.subscheme) (hJ : AlgebraicGeometry.IsIntegral J.subscheme) {n : ℤ} {dX : ℕ}
     (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞)) {z : X}
     (hz : z ∈ ((I ⊔ J).support : Set X))
     (hzn : relativeDimension (fieldChowSituation k).dimensionFunction f z = n)
     (hdef : relativeDimension (fieldChowSituation k).dimensionFunction f (genericPointOf I hI) +
         relativeDimension (fieldChowSituation k).dimensionFunction f (genericPointOf J hJ) <
       (dX : ℤ) + n) :
-    ringKrullDim ((pullback f f).presheaf.stalk (pullback.diagonal f z) ⧸
+    ringKrullDim ((Limits.pullback f f).presheaf.stalk (pullback.diagonal f z) ⧸
       AlgebraicGeometry.IdealSheafData.stalk
         (I.comap (pullback.fst f f) ⊔ J.comap (pullback.snd f f))
         (pullback.diagonal f z)) < (dX : WithBot ℕ∞) := by
@@ -270,7 +270,7 @@ theorem ringKrullDim_quotient_stalk_sup_comap_lt (k : Type u) [Field k] {X : Sch
   let := hJ
   obtain ⟨ζ, hζ⟩ := exists_pullback_subschemeι_apply_eq I J hz
   -- the relative dimension at `z` is at most each of the three global dimensions
-  have hle : ∀ (K : X.IdealSheafData) (hK : IsIntegral K.subscheme), z ∈ (K.support : Set X) →
+  have hle : ∀ (K : X.IdealSheafData) (hK : AlgebraicGeometry.IsIntegral K.subscheme), z ∈ (K.support : Set X) →
       n ≤ relativeDimension (fieldChowSituation k).dimensionFunction f (genericPointOf K hK) := by
     intro K hK hzK
     rw [← hzn]
@@ -287,7 +287,7 @@ theorem ringKrullDim_quotient_stalk_sup_comap_lt (k : Type u) [Field k] {X : Sch
     rw [genericPoint_spec X]
     exact Set.mem_univ z
   -- the three local dimensions
-  have hloc : ∀ (K : X.IdealSheafData) (hK : IsIntegral K.subscheme) (v : K.subscheme),
+  have hloc : ∀ (K : X.IdealSheafData) (hK : AlgebraicGeometry.IsIntegral K.subscheme) (v : K.subscheme),
       K.subschemeι v = z → ringKrullDim (K.subscheme.presheaf.stalk v) =
       ((((relativeDimension (fieldChowSituation k).dimensionFunction f
         (genericPointOf K hK) - n).toNat : ℕ) : ℕ∞) : WithBot ℕ∞) := by
@@ -304,15 +304,15 @@ theorem ringKrullDim_quotient_stalk_sup_comap_lt (k : Type u) [Field k] {X : Sch
   have hadd := Diagonal.ringKrullDim_quotient_stalk_ker_prodMap_add f I.subschemeι J.subschemeι ζ
   rw [ker_prodMap_subschemeι f I J, hζ, hV, hW, hXz, hdX] at hadd
   -- the dimension of the quotient is finite
-  obtain ⟨q, hq⟩ : ∃ q : ℕ, ringKrullDim ((pullback f f).presheaf.stalk
+  obtain ⟨q, hq⟩ : ∃ q : ℕ, ringKrullDim ((Limits.pullback f f).presheaf.stalk
       (pullback.diagonal f z) ⧸ AlgebraicGeometry.IdealSheafData.stalk
         (I.comap (pullback.fst f f) ⊔ J.comap (pullback.snd f f))
         (pullback.diagonal f z)) = (q : WithBot ℕ∞) := by
-    have hlnQ : IsLocallyNoetherian (pullback (I.subschemeι ≫ f) (J.subschemeι ≫ f)) :=
+    have hlnQ : IsLocallyNoetherian (Limits.pullback (I.subschemeι ≫ f) (J.subschemeι ≫ f)) :=
       LocallyOfFiniteType.isLocallyNoetherian
         (pullback.fst (I.subschemeι ≫ f) (J.subschemeι ≫ f) ≫ (I.subschemeι ≫ f))
     obtain ⟨q, hq⟩ := Diagonal.exists_ringKrullDim_eq_natCast
-      ((pullback (I.subschemeι ≫ f) (J.subschemeι ≫ f)).presheaf.stalk
+      ((Limits.pullback (I.subschemeι ≫ f) (J.subschemeι ≫ f)).presheaf.stalk
         (Diagonal.interToProd f I.subschemeι J.subschemeι ζ))
     refine ⟨q, ?_⟩
     rw [← hζ, ← ker_prodMap_subschemeι f I J,
@@ -344,7 +344,7 @@ closed point three of the `Tor` modules are nonzero, of lengths `1`, `2` and `1`
 alternating sum vanishes. The proof is the source's, through the reduction to the diagonal of
 Tag 0B0U and the Hilbert-polynomial criterion of Tag 0B04; see the module documentation. -/
 theorem torSubvarietyProductOfBound_eq_zero_of_lt (k : Type u) [Field k] [IsAlgClosed k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsVariety k f] (hX : IsRegular X)
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f] (hX : AlgebraicGeometry.IsRegular X)
     [IsLocallyNoetherian X] (n : ℤ) (a b : X)
     (hab : AlgebraicGeometry.TorFormula.TorSupportBound (Stacks.Chow.fieldChowSituation k) f hX
       n a b)
@@ -356,8 +356,8 @@ theorem torSubvarietyProductOfBound_eq_zero_of_lt (k : Type u) [Field k] [IsAlgC
         < (dX : ℤ) + n) :
     AlgebraicGeometry.TorFormula.torSubvarietyProductOfBound (Stacks.Chow.fieldChowSituation k) f
       hX n hab = 0 := by
-  have hI : IsIntegral (integralComponentAt a).subscheme := isIntegral_integralComponentAt a
-  have hJ : IsIntegral (integralComponentAt b).subscheme := isIntegral_integralComponentAt b
+  have hI : AlgebraicGeometry.IsIntegral (integralComponentAt a).subscheme := isIntegral_integralComponentAt a
+  have hJ : AlgebraicGeometry.IsIntegral (integralComponentAt b).subscheme := isIntegral_integralComponentAt b
   have hsupp : (((integralComponentAt a ⊔ integralComponentAt b).support :
       TopologicalSpace.Closeds X) : Set X) =
       closure ({a} : Set X) ∩ closure ({b} : Set X) := by
@@ -368,16 +368,16 @@ theorem torSubvarietyProductOfBound_eq_zero_of_lt (k : Type u) [Field k] [IsAlgC
   have hgenJ : genericPointOf (integralComponentAt b) hJ = b :=
     genericPointOf_integralComponentAt b
   refine Function.locallyFinsuppWithin.ext fun z => ?_
-  change TorFormula.torSubvarietyProductOfBound (fieldChowSituation k) f hX n hab z = 0
+  change AlgebraicGeometry.TorFormula.torSubvarietyProductOfBound (fieldChowSituation k) f hX n hab z = 0
   by_cases hzn : relativeDimension (fieldChowSituation k).dimensionFunction f z = n
   · by_cases hzab : z ∈ closure ({a} : Set X) ∩ closure ({b} : Set X)
     · have hzsup : z ∈ (((integralComponentAt a ⊔ integralComponentAt b).support :
           TopologicalSpace.Closeds X) : Set X) := by rw [hsupp]; exact hzab
       have hcoeff :=
-        TorFormula.torSubvarietyProductOfBound_apply_eq_localIntersectionMultiplicity
+        AlgebraicGeometry.TorFormula.torSubvarietyProductOfBound_apply_eq_localIntersectionMultiplicity
           (fieldChowSituation k) f hX n hab dX hdX.le hzn hzab.1 hzab.2
-      have hzero : (TorFormula.localIdealAt a z).localIntersectionMultiplicity
-          (X.presheaf.stalk z ⧸ TorFormula.localIdealAt b z) = 0 := by
+      have hzero : (Ideal.localIntersectionMultiplicity (AlgebraicGeometry.TorFormula.localIdealAt a z)
+          (X.presheaf.stalk z ⧸ AlgebraicGeometry.TorFormula.localIdealAt b z)) = 0 := by
         change Ideal.localIntersectionMultiplicity
             (AlgebraicGeometry.IdealSheafData.stalk (integralComponentAt a) z)
             (X.presheaf.stalk z ⧸
@@ -385,12 +385,12 @@ theorem torSubvarietyProductOfBound_eq_zero_of_lt (k : Type u) [Field k] [IsAlgC
         have : Smooth (pullback.fst f f ≫ f) :=
           AlgebraicGeometry.smooth_pullback_of_isRegular f f hX hX
         have : IsRegularLocalRing
-            ((pullback f f).presheaf.stalk (pullback.diagonal f z)) :=
-          AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field
+            ((Limits.pullback f f).presheaf.stalk (pullback.diagonal f z)) :=
+          Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field
             (pullback.fst f f ≫ f) _
         obtain ⟨g, hgreg, hgspan⟩ :=
           Diagonal.exists_isRegular_fin_generating_ker_stalkMap_diagonal f hX z hdX
-        have h0 : ringKrullDim ((pullback f f).presheaf.stalk (pullback.diagonal f z) ⧸
+        have h0 : ringKrullDim ((Limits.pullback f f).presheaf.stalk (pullback.diagonal f z) ⧸
             (RingHom.ker ((pullback.diagonal f).stalkMap z).hom ⊔
               AlgebraicGeometry.IdealSheafData.stalk
                 ((integralComponentAt a).comap (pullback.fst f f) ⊔
@@ -414,9 +414,9 @@ theorem torSubvarietyProductOfBound_eq_zero_of_lt (k : Type u) [Field k] [IsAlgC
         exact hvan
       rw [hzero] at hcoeff
       exact_mod_cast hcoeff
-    · exact TorFormula.torSubvarietyProductOfBound_apply_eq_zero_of_notMem_inter
+    · exact AlgebraicGeometry.TorFormula.torSubvarietyProductOfBound_apply_eq_zero_of_notMem_inter
         (fieldChowSituation k) f hX n hab dX hdX.le hzab
-  · exact TorFormula.torSubvarietyProductOfBound_apply_eq_zero_of_relativeDimension_ne
+  · exact AlgebraicGeometry.TorFormula.torSubvarietyProductOfBound_apply_eq_zero_of_relativeDimension_ne
       (fieldChowSituation k) f hX n hab dX hdX.le hzn
 
 end Stacks.Intersection.ReductionToDiagonal

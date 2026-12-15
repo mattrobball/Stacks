@@ -57,7 +57,7 @@ The coherence of `F₀` and `F_∞`, needed to form their cycles, is Stacks 0EBF
 the statement rather than assumed. -/
 @[stacks 02S6]
 theorem rationallyEquivalent_cycleAssociatedToCoherentSheaf_fibres
-    (F : (projectiveLineProduct f).Modules) [F.IsCoherent]
+    (F : (projectiveLineProduct f).Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hSupp : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ productBase f) ≤
       ((k + 1 : ℤ) : EInt))
     (h₀ : haveI := isCoherent_zeroFibreModule C f F

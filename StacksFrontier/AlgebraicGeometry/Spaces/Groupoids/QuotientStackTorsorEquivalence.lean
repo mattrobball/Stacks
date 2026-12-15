@@ -65,9 +65,10 @@ the bare existence of an equivalence.
 * [Stacks Project, Tag 0444](https://stacks.math.columbia.edu/tag/0444)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped MonoidalCategory CategoryTheory.MonObj
 
 universe u
@@ -83,12 +84,12 @@ variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
 Stacks 026F. -/
 theorem TorsorWithMap.projection_isStack_of_isAlgebraicSpace
     (hX' : IsAlgebraicSpace 𝒞 S hS X.left) :
-    (TorsorWithMap.projection hB G X).IsStack (BigFppfOver.topology 𝒞 S hS) :=
+    (CategoryTheory.Functor.IsStack (TorsorWithMap.projection hB G X) (BigFppfOver.topology 𝒞 S hS)) :=
   let : HasPullbacks (BigFppfOver 𝒞 S hS) := inferInstance
   let : (TorsorWithMap.projection hB G X).IsFibered :=
     (TorsorWithMap.projection_isFiberedInGroupoids (hB := hB) (G := G) X
       (torsorProjection_isFiberedInGroupoids hB G)).isFibered
-  Functor.isStack_of_isStackInGroupoids
+  CategoryTheory.Functor.isStack_of_isStackInGroupoids
     (TorsorWithMap.projection_isStackInGroupoids_of_isAlgebraicSpace.{u, u + 1} hB G X hX')
 
 /-- The comparison `F_p`, read on the universe-lifted pointwise presentation, lies strictly over
@@ -107,7 +108,7 @@ Stacks 0436 attached to `F_p`. -/
 def actionPointwiseComparisonExtension :
     (Stack.quotientStackOfAction ⟨B, hB⟩ G.obj.X X G.property hX).obj ⥤
       TorsorWithMap hB G X :=
-  Functor.Stackification.extendGroupoid
+  CategoryTheory.Functor.Stackification.extendGroupoid
     (Stack.isFiberedInGroupoids_quotientPrestack _)
     (Stack.isFiberedInGroupoids_quotientStack _) (Stack.isStack_quotientStack _)
     (TorsorWithMap.projection_isFiberedInGroupoids (hB := hB) (G := G) X
@@ -122,7 +123,7 @@ def actionPointwiseComparisonExtension :
 theorem actionPointwiseComparisonExtension_comp_projection :
     actionPointwiseComparisonExtension hB G X hX ⋙ TorsorWithMap.projection hB G X =
       (Stack.quotientStackOfAction ⟨B, hB⟩ G.obj.X X G.property hX).p :=
-  Functor.Stackification.extendGroupoid_comp_eq ..
+  CategoryTheory.Functor.Stackification.extendGroupoid_comp_eq ..
 
 /-- The unit of Stacks 0436 for `F_p`: the extension restricted along the canonical map to the
 stackification is `F_p` on the universe-lifted pointwise presentation. -/
@@ -132,7 +133,7 @@ def actionPointwiseComparisonExtensionUnit :
       (Stack.quotientPrestackEquivalence
           (groupoidOfAction ⟨B, hB⟩ G.obj.X X G.property hX).groupoid).inverse ⋙
         actionPointwiseComparison hB G X hX :=
-  Functor.Stackification.unitGroupoid
+  CategoryTheory.Functor.Stackification.unitGroupoid
     (Stack.isFiberedInGroupoids_quotientPrestack _)
     (Stack.isFiberedInGroupoids_quotientStack _) (Stack.isStack_quotientStack _)
     (TorsorWithMap.projection_isFiberedInGroupoids (hB := hB) (G := G) X
@@ -151,7 +152,7 @@ theorem actionPointwiseComparisonExtensionUnit_isHomLift
       (𝟙 ((Stack.quotientPrestack
         (groupoidOfAction ⟨B, hB⟩ G.obj.X X G.property hX).groupoid).p.obj A))
       ((actionPointwiseComparisonExtensionUnit hB G X hX).hom.app A) :=
-  Functor.Stackification.isHomLift_unitGroupoid_app (A := A) ..
+  CategoryTheory.Functor.Stackification.isHomLift_unitGroupoid_app (A := A) ..
 
 /-- The extension restricted along the canonical map from the *unlifted* pointwise presentation
 is `F_p`: the unit, whiskered with the universe lift. -/
@@ -198,7 +199,7 @@ def quotientStackTorsorEquivalence :
     (torsorProjection_isFiberedInGroupoids hB G)
   haveI : (TorsorWithMap.projection hB G X).IsFibered := hsq.isFibered
   have hF := hq.isFibredOneMorphism (actionPointwiseComparison_lift_comp hB G X hX)
-  refine ⟨Functor.Stackification.equivalenceOverOfStackifications
+  refine ⟨CategoryTheory.Functor.Stackification.equivalenceOverOfStackifications
     (Stack.isFiberedInGroupoids_quotientStack _) hq (Stack.isStack_quotientStack _) hsq
     (Stack.isFibredOneMorphism_toQuotientStack _) hF
     (Stack.isLocallyBijective_toQuotientStack _)
@@ -222,3 +223,4 @@ def quotientStackTorsorEquivalence :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

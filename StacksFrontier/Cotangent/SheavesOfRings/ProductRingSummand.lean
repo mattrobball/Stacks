@@ -30,11 +30,13 @@ scalars along the second projection, hence exact.
   `B`-module read over `B ⨯ D` vanishes.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w
 
@@ -518,7 +520,7 @@ def prodSndSummandAdjunction : prodSndSummand.{u, v, w} J (B := B) (D := D) ⊣
     refine (prodRestrictSndFullyFaithful.{u, v, w} J (B := B) (D := D)).map_injective ?_
     dsimp only
     simp only [Functor.comp_obj, Functor.map_comp, Functor.FullyFaithful.map_preimage,
-      Functor.map_id]
+      CategoryTheory.Functor.map_id]
     rw [prodSndSummandIncl_naturality, prodSndSummandIncl_proj]
   right_triangle_components N := by
     simp only [Functor.id_obj, Functor.comp_obj, Functor.FullyFaithful.map_preimage]
@@ -552,7 +554,7 @@ def prodRestrictSndSummandAdjunction : prodRestrictSnd J B D ⊣
     simp only [Functor.id_obj, Functor.comp_obj, Functor.map_comp,
       Functor.FullyFaithful.map_preimage, Category.assoc, prodSndSummandIncl_naturality,
       prodSndSummandProj_incl_assoc, prodMulFst_prodRestrictSnd, sub_zero, Category.id_comp,
-      Functor.map_id]
+      CategoryTheory.Functor.map_id]
 
 /-- The second summand functor is a left adjoint. -/
 instance : (prodSndSummand.{u, v, w} J (B := B) (D := D)).IsLeftAdjoint :=
@@ -590,9 +592,10 @@ lemma isZero_prodSndSummand_prodRestrictFst (X : targetModules.{u, v, w} J B) :
   refine (cancel_mono (prodSndSummandIncl J ((prodRestrictFst J B D).obj X))).1 ?_
   have h := prodSndSummandProj_incl J ((prodRestrictFst J B D).obj X)
   rw [prodMulFst_prodRestrictFst, sub_self] at h
-  rw [Functor.map_id, Functor.map_zero, zero_comp, Category.id_comp,
+  rw [CategoryTheory.Functor.map_id, Functor.map_zero, zero_comp, Category.id_comp,
     ← prodSndSummandIncl_proj_assoc J _ (prodSndSummandIncl J _), h, comp_zero]
 
 end CategoryTheory.Sheaf
 
 end
+end Stacks

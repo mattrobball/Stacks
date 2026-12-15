@@ -22,13 +22,15 @@ realization of `E : EtaleSquareZeroExtension f` finds the declarations stated th
 * [Stacks Project, Tag 05ZT](https://stacks.math.columbia.edu/tag/05ZT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry.Space.EtaleSquareZeroExtension
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
 
 /-- **A realization of a square-zero extension** `E` of `𝒪_X` relative to `f : X ⟶ Y`, a
@@ -41,3 +43,4 @@ abbrev Realization (E : EtaleSquareZeroExtension f) : Type _ :=
 end AlgebraicGeometry.Space.EtaleSquareZeroExtension
 
 end
+end Stacks

@@ -33,6 +33,7 @@ and of [Stacks Project, Tag 0E42].
 * [Stacks Project, Tag 0E41](https://stacks.math.columbia.edu/tag/0E41)
 -/
 
+namespace Stacks
 attribute [local instance high] AlgebraicGeometry.Space.modelWEqualsLocallyBijectiveULift
 
 attribute [local instance high]
@@ -50,7 +51,7 @@ attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open AlgebraicGeometry.Space Deformation.AlgebraExtension Stacks.Cohomology.SiteModules
 
 universe w u
@@ -58,10 +59,10 @@ universe w u
 namespace Deformation.Examples
 
 variable {Λ : Type u} {k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable (B : BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
 variable (hSpec : ∀ A : ArtinianLocalAlgCat.{u, u, u} Λ k, B.Contains (Spec (.of A)))
-variable (X : (BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
+variable (X : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
+  (hX : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
   (toK : X ⟶ yoneda.obj (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)))
 
 /-- The rings of sections of the structure sheaf of the model, read as a sheaf of rings, are
@@ -70,7 +71,7 @@ local instance isMulCommutative_ringSheafOfSite_smallEtaleModelStructureSheaf_ob
     (V : (SmallEtaleModel B (Spec (.of Λ)) hΛ X)ᵒᵖ) :
     IsMulCommutative ((ringSheafOfSite
       (smallEtaleModelStructureSheaf B (Spec (.of Λ)) hΛ (spaceOf B hΛ X hX))).obj.obj V) :=
-  ⟨⟨fun a b => mul_comm (G := (structureSheaf B (Spec (.of Λ)) hΛ X hX).obj.obj
+  ⟨⟨fun a b => mul_comm (G := (AlgebraicGeometry.Space.structureSheaf B (Spec (.of Λ)) hΛ X hX).obj.obj
     (op ((smallEtaleModelEquiv B (Spec (.of Λ)) hΛ (spaceOf B hΛ X hX)).inverse.obj V.unop))) a b⟩⟩
 
 /-- The action of `k` on the model of the small étale site of `X` through the structure
@@ -235,16 +236,16 @@ def spaceTangentExtRankOneModelLinearEquiv :
 the universe of `NL_{X/k}` and `k` acts through `Stacks.SheafOfModules.linearOver`. -/
 def spaceTangentExtRankOneLinearEquivUliftUnit
     [HasDerivedCategory.{w} (SheafOfModules.{u + 1}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (Space.structureSheaf B (Spec (.of Λ)) hΛ X hX)))] :
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Space.structureSheaf B (Spec (.of Λ)) hΛ X hX)))] :
     letI : Linear k (SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
-        (Space.structureSheaf B (Spec (.of Λ)) hΛ X hX))) :=
+        (AlgebraicGeometry.Space.structureSheaf B (Spec (.of Λ)) hΛ X hX))) :=
       Stacks.SheafOfModules.linearOver _ (spaceResidueFieldRingHom B hΛ hSpec X hX toK)
     (spaceTangentExtFunctor B hΛ hSpec X hX toK).obj (FGModuleCat.of k k) ≃ₗ[k]
-      DerivedCategory.Ext
-        (DerivedCategory.Q.obj (Space.naiveCotangentComplex B (Spec (.of Λ)) hΛ
+      CategoryTheory.DerivedCategory.Ext
+        (DerivedCategory.Q.obj (naiveCotangentComplex B (Spec (.of Λ)) hΛ
           (spaceStructureMap B hΛ hSpec X hX toK)))
         ((DerivedCategory.singleFunctor _ 0).obj (Stacks.SheafOfModules.uliftUnit.{u + 1}
-          (Stacks.SheafOfModules.Tensor.ringSheaf (Space.structureSheaf B (Spec (.of Λ)) hΛ X hX))))
+          (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Space.structureSheaf B (Spec (.of Λ)) hΛ X hX))))
         1 :=
   (spaceTangentExtRankOneModelLinearEquiv B hΛ hSpec X hX toK).trans
     (modelHomLinearEquivNaiveCotangentExt B (Spec (.of Λ)) hΛ
@@ -257,21 +258,21 @@ sections raised to the universe of `NL_{X/k}`
 acts through `Deformation.Examples.spaceResidueFieldRingHom`: the terms of the first display of
 Stacks 0E41 and of `Deformation.Examples.moduleFinite_spaceNaiveCotangentExt`. -/
 def spaceTangentExtRankOneLinearEquiv
-    [HasDerivedCategory.{w} (Space.NaiveCotangentModules B (Spec (.of Λ)) hΛ (spaceOf B hΛ X hX))] :
-    letI := Space.naiveCotangentModulesLinear B (Spec (.of Λ)) hΛ (X := spaceOf B hΛ X hX)
+    [HasDerivedCategory.{w} (NaiveCotangentModules B (Spec (.of Λ)) hΛ (spaceOf B hΛ X hX))] :
+    letI := naiveCotangentModulesLinear B (Spec (.of Λ)) hΛ (X := spaceOf B hΛ X hX)
       (spaceResidueFieldRingHom B hΛ hSpec X hX toK)
     (spaceTangentExtFunctor B hΛ hSpec X hX toK).obj (FGModuleCat.of k k) ≃ₗ[k]
-      DerivedCategory.Ext
-        (DerivedCategory.Q.obj (Space.naiveCotangentComplex B (Spec (.of Λ)) hΛ
+      CategoryTheory.DerivedCategory.Ext
+        (DerivedCategory.Q.obj (naiveCotangentComplex B (Spec (.of Λ)) hΛ
           (spaceStructureMap B hΛ hSpec X hX toK)))
         ((DerivedCategory.singleFunctor _ 0).obj
-          (Space.naiveCotangentCoefficient B (Spec (.of Λ)) hΛ
+          (naiveCotangentCoefficient B (Spec (.of Λ)) hΛ
             (spaceStructureModule B hΛ (spaceOf B hΛ X hX)))) 1 :=
   letI : HasDerivedCategory.{w} (SheafOfModules.{u + 1}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (Space.structureSheaf B (Spec (.of Λ)) hΛ X hX))) :=
-    inferInstanceAs (HasDerivedCategory.{w} (Space.NaiveCotangentModules B (Spec (.of Λ)) hΛ
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Space.structureSheaf B (Spec (.of Λ)) hΛ X hX))) :=
+    inferInstanceAs (HasDerivedCategory.{w} (NaiveCotangentModules B (Spec (.of Λ)) hΛ
       (spaceOf B hΛ X hX)))
-  letI := Space.naiveCotangentModulesLinear B (Spec (.of Λ)) hΛ (X := spaceOf B hΛ X hX)
+  letI := naiveCotangentModulesLinear B (Spec (.of Λ)) hΛ (X := spaceOf B hΛ X hX)
     (spaceResidueFieldRingHom B hΛ hSpec X hX toK)
   (spaceTangentExtRankOneLinearEquivUliftUnit B hΛ hSpec X hX toK).trans
     { toFun := fun x => x
@@ -284,3 +285,4 @@ def spaceTangentExtRankOneLinearEquiv
 end Deformation.Examples
 
 end
+end Stacks

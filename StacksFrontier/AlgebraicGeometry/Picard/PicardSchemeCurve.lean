@@ -61,10 +61,10 @@ universe u
 
 namespace Stacks.AbelMap
 
-variable {k : Type u} [Field k] [IsSepClosed k] (B : BigFppfSite.{u}) {X : Scheme.{u}}
+variable {k : Type u} [Field k] [IsSepClosed k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}}
   (hX : B.Contains X) (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
-  [IsCurve k (B.inclusion.map f)] [Smooth (B.inclusion.map f)]
-  (hproj : IsProjective (B.inclusion.map f))
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [Smooth (B.inclusion.map f)]
+  (hproj : AlgebraicGeometry.IsProjective (B.inclusion.map f))
 
 include hproj in
 /-- The conclusion of [Stacks, Tag 0B9Y] for the curve, at the instances of
@@ -79,7 +79,7 @@ theorem twistToNormalized'_of_isSepClosed : TwistToNormalized' B hX hk f hproj :
 form `Stacks.AbelMap.LargeDegreeVanishing` takes. -/
 theorem largeDegreeVanishing : LargeDegreeVanishing.{u} :=
   fun K _ _ _ fZ _ _ M hM hdeg =>
-    isZero_cohomologyOverField_one_of_two_mul_genus_sub_one_le_invertibleCurveDegree K fZ M hM hdeg
+    AlgebraicGeometry.isZero_cohomologyOverField_one_of_two_mul_genus_sub_one_le_invertibleCurveDegree K fZ M hM hdeg
 
 include hproj in
 /-- **Stacks Project, Tag 0BA0, clause (1).** -/
@@ -91,16 +91,16 @@ theorem picardScheme_clause_one :
     Nonempty (IsColimit (Cofan.mk (picardScheme B hX hk f)
         fun d => (picardDegreeLocus B hX hk f (curveSection B hX hk f)
           (curveSection_comp B hX hk f) d).ι)) ∧
-      ∀ d : ℤ, SmoothOfRelativeDimension (genus (B.inclusion.map f))
+      ∀ d : ℤ, SmoothOfRelativeDimension (AlgebraicGeometry.genus (B.inclusion.map f))
           (picardDegreeComponentHom B hX hk f (curveSection B hX hk f)
             (curveSection_comp B hX hk f) d) ∧
         IsProper (picardDegreeComponentHom B hX hk f (curveSection B hX hk f)
             (curveSection_comp B hX hk f) d) ∧
-        IsVariety k (picardDegreeComponentHom B hX hk f (curveSection B hX hk f)
+        AlgebraicGeometry.IsVariety k (picardDegreeComponentHom B hX hk f (curveSection B hX hk f)
             (curveSection_comp B hX hk f) d) ∧
         topologicalKrullDim (B.inclusion.obj (picardSchemeDegreeComponent B hX hk f
             (curveSection B hX hk f) (curveSection_comp B hX hk f) d).left) =
-          (genus (B.inclusion.map f) : WithBot ℕ∞) :=
+          (AlgebraicGeometry.genus (B.inclusion.map f) : WithBot ℕ∞) :=
   picardScheme_clause_one_of B hX hk f hproj (twistToNormalized'_of_isSepClosed B hX hk f hproj)
 
 include hproj in
@@ -116,8 +116,8 @@ theorem picardScheme_clause_two (d : ℤ) :
     Nonempty ((baseOver B hk ⟶ picardSchemeDegreeComponent B hX hk f (curveSection B hX hk f)
         (curveSection_comp B hX hk f) d) ≃
       {x : Stacks.Picard.ofScheme X //
-        @invertibleCurveDegree k _ X (B.inclusion.map f) _
-          (IsCurve.topologicalKrullDim_eq_one (k := k) (f := B.inclusion.map f)).le (rep x)
+        @AlgebraicGeometry.invertibleCurveDegree k _ X (B.inclusion.map f) _
+          (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := B.inclusion.map f)).le (rep x)
           (Stacks.Picard.picardRepresentative X.toRingedSpace x).property = d}) :=
   picardScheme_clause_two_of B hX hk f hproj (twistToNormalized'_of_isSepClosed B hX hk f hproj) d
 
@@ -140,7 +140,7 @@ part (1) (`Stacks.Hilbert.Curve.hilbertScheme_geometry`), the degree-`d` Hilbert
 points of `X` is represented by a proper scheme over `k`, which lies in the site
 (`Stacks.PicardFunctor.contains_of_isProper`). -/
 theorem exists_hilbertSchemeOfRank_of_isSepClosed (d : ℕ) :
-    ∃ H : BigFppfOver B (Spec (.of k)) hk,
+    ∃ H : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk,
       Nonempty (Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk (B.inclusion.map f))
         (Over.mk (B.inclusion.map H.hom)) d) := by
   have := geometricallyIrreducible_of_isSepClosed B hX hk f
@@ -162,22 +162,22 @@ theorem picardScheme_clauses_four_five_six (d : ℕ) :
     haveI := geometricallyIrreducible_of_isSepClosed B hX hk f
     haveI := isProjectiveVariety_of_isProjective B hX hk f hproj
     haveI := isRepresentable_picardFunctor_of_isSepClosed B hX hk f
-    (∃ H : BigFppfOver B (Spec (.of k)) hk,
+    (∃ H : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk,
       Nonempty (Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk (B.inclusion.map f))
         (Over.mk (B.inclusion.map H.hom)) d)) ∧
-    ∀ (H : BigFppfOver B (Spec (.of k)) hk)
+    ∀ (H : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
       (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk (B.inclusion.map f))
         (Over.mk (B.inclusion.map H.hom)) d),
     ∃! γ : H ⟶ picardSchemeDegreeComponent B hX hk f (curveSection B hX hk f)
         (curveSection_comp B hX hk f) d,
-      (∀ {T : BigFppfOver B (Spec (.of k)) hk} (t : T ⟶ H),
+      (∀ {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (t : T ⟶ H),
         picardHomEquiv B hX hk f (t ≫ γ ≫ picardSchemeDegreeComponentι B hX hk f
             (curveSection B hX hk f) (curveSection_comp B hX hk f) d) =
           (toPicardFunctor B hX hk f).app (op T) (hH.family (testMap B hk t)).picardClass) ∧
-      (genus (B.inclusion.map f) ≤ d → Surjective (B.inclusion.map γ.left)) ∧
-      (2 * (genus (B.inclusion.map f) : ℤ) - 1 ≤ d →
+      (AlgebraicGeometry.genus (B.inclusion.map f) ≤ d → Surjective (B.inclusion.map γ.left)) ∧
+      (2 * (AlgebraicGeometry.genus (B.inclusion.map f) : ℤ) - 1 ≤ d →
         AlgebraicGeometry.Smooth (B.inclusion.map γ.left)) ∧
-      (d = genus (B.inclusion.map f) → IsBirational (B.inclusion.map γ.left)) :=
+      (d = AlgebraicGeometry.genus (B.inclusion.map f) → AlgebraicGeometry.IsBirational (B.inclusion.map γ.left)) :=
   ⟨exists_hilbertSchemeOfRank_of_isSepClosed B hX hk f hproj d, fun H hH =>
     picardScheme_clauses_four_five_six_of B hX hk f hproj
       (twistToNormalized'_of_isSepClosed B hX hk f hproj) largeDegreeVanishing d H hH⟩
@@ -189,7 +189,7 @@ theorem isAbelianVariety_picardDegreeZero_of_isSepClosed :
     haveI := geometricallyIrreducible_of_isSepClosed B hX hk f
     haveI := isProjectiveVariety_of_isProjective B hX hk f hproj
     haveI := isRepresentable_picardFunctor_of_isSepClosed B hX hk f
-    IsAbelianVariety k (picardDegreeZeroSubgroup B hX hk f (curveSection B hX hk f)
+    AlgebraicGeometry.IsAbelianVariety k (picardDegreeZeroSubgroup B hX hk f (curveSection B hX hk f)
       (curveSection_comp B hX hk f)).carrier.X :=
   isAbelianVariety_picardDegreeZero_of B hX hk f hproj
     (twistToNormalized'_of_isSepClosed B hX hk f hproj)
@@ -199,10 +199,10 @@ include hproj in
 smooth projective curve `X` over `k`: the hypothesis `hdvd` of the consumers of
 [Stacks, Tags 03RQ and 03RR], from clause (1) of [Stacks, Tag 0BA0]. -/
 theorem exists_nsmul_eq_of_mem_picardDegreeZero_of_isAlgClosed [IsAlgClosed k] (n : ℕ)
-    (hn : IsUnit (n : k)) (x : schemePicard X)
+    (hn : IsUnit (n : k)) (x : AlgebraicGeometry.schemePicard X)
     (hx : haveI : IsProper (B.inclusion.map f) := hproj.isProper
-      x ∈ picardDegreeZero k (B.inclusion.map f)
-        (IsCurve.topologicalKrullDim_eq_one (k := k) (f := B.inclusion.map f)).le) :
+      x ∈ AlgebraicGeometry.picardDegreeZero k (B.inclusion.map f)
+        (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := B.inclusion.map f)).le) :
     ∃ y, n • y = x :=
   exists_nsmul_eq_of_mem_picardDegreeZero_of B hX hk f hproj
     (twistToNormalized'_of_isSepClosed B hX hk f hproj) n hn x hx
@@ -213,10 +213,10 @@ end Stacks.AbelMap
 
 namespace Stacks.AbelMap
 
-variable {k : Type u} [Field k] [IsSepClosed k] (B : BigFppfSite.{u}) {X : Scheme.{u}}
+variable {k : Type u} [Field k] [IsSepClosed k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}}
   (hX : B.Contains X) (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
-  [IsCurve k (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
-  [Smooth (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
+  [Smooth (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 (Spec (.of k)))
 
 /-- **The facts about `Pic⁰_{X/k}` that [Stacks, Tags 03RQ and 03RR] consume**, at every rational
@@ -228,13 +228,13 @@ theorem picardDegreeZero_inputs_of_isSepClosed :
       IsProper (B.inclusion.map (picardSchemeDegreeComponent B hX hk f σ hσ 0).hom) ∧
       AlgebraicGeometry.Smooth
         (B.inclusion.map (picardSchemeDegreeComponent B hX hk f σ hσ 0).hom) ∧
-      IsIntegral (B.inclusion.obj (picardSchemeDegreeComponent B hX hk f σ hσ 0).left) ∧
+      AlgebraicGeometry.IsIntegral (B.inclusion.obj (picardSchemeDegreeComponent B hX hk f σ hσ 0).left) ∧
       Stacks.Groupoids.abelianVarietyDimension
-        (picardDegreeZeroSubgroup B hX hk f σ hσ).carrier.X = genus (B.inclusion.map f) := by
+        (picardDegreeZeroSubgroup B hX hk f σ hσ).carrier.X = AlgebraicGeometry.genus (B.inclusion.map f) := by
   have hrep := isRepresentable_picardFunctor_of_isSepClosed B hX hk f
   obtain ⟨hsm, hpr, hvar, hdim⟩ := picardDegreeComponent_smooth_proper_variety B hX hk f σ hσ
     (twistToNormalized_of_isSepClosed_of_isProjectiveVariety B hX hk f) 0
-  refine ⟨hrep, hpr, @SmoothOfRelativeDimension.smooth (genus (B.inclusion.map f)) _ _ _ hsm,
+  refine ⟨hrep, hpr, @SmoothOfRelativeDimension.smooth (AlgebraicGeometry.genus (B.inclusion.map f)) _ _ _ hsm,
     hvar.toIsIntegral, ?_⟩
   change ((topologicalKrullDim (B.inclusion.obj
     (picardSchemeDegreeComponent B hX hk f σ hσ 0).left)).unbotD 0).toNat = _

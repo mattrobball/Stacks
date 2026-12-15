@@ -68,7 +68,7 @@ filtration of `A` transports.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits SheafOfModules
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits SheafOfModules _root_.Stacks.AlgebraicGeometry.SheafOfModules
 open Stacks.AlgebraicGeometry.CoherentDevissage
 open Stacks.AlgebraicGeometry.DevissageBounded
 
@@ -85,7 +85,7 @@ section Preimage
 variable {A F D : X.Modules} (ι : A ⟶ F) (m : D ⟶ cokernel ι)
 
 /-- The canonical map from `A` into the preimage in `F` of a subobject `m : D ⟶ F / A`. -/
-def toPreimageOfSub : A ⟶ pullback m (cokernel.π ι) :=
+def toPreimageOfSub : A ⟶ Limits.pullback m (cokernel.π ι) :=
   pullback.lift 0 ι (by simp)
 
 /-- The composite of `toPreimageOfSub ι m` with the projection to `D` is zero. -/
@@ -147,11 +147,11 @@ quotient. The filtration data for `cokernel ι` is taken apart into its componen
 induction can be run on `q`; `hasDevissageWith_trans'` is the usable form. -/
 theorem hasDevissageWith_trans {Q : X.Modules → Prop}
     (hQ : ∀ {M N : X.Modules}, (M ≅ N) → Q M → Q N) :
-    ∀ (q : ℕ) {A F : X.Modules} (ι : A ⟶ F), Mono ι → F.IsCoherent →
+    ∀ (q : ℕ) {A F : X.Modules} (ι : A ⟶ F), Mono ι → (Root.SheafOfModules.IsCoherent F) →
       HasDevissageWith Q A →
       ∀ (K : ℕ → X.Modules) (f : ∀ i, K i ⟶ K (i + 1)), (∀ i, i < q → Mono (f i)) →
-        IsZero (K 0) → (∀ i, i ≤ q → (K i).IsCoherent) →
-        (∀ i, i < q → (cokernel (f i)).IsCoherent) → (K q ≅ cokernel ι) →
+        IsZero (K 0) → (∀ i, i ≤ q → (Root.SheafOfModules.IsCoherent (K i))) →
+        (∀ i, i < q → (Root.SheafOfModules.IsCoherent (cokernel (f i)))) → (K q ≅ cokernel ι) →
         (∀ i, i < q → Q (cokernel (f i))) → HasDevissageWith Q F := by
   intro q
   induction q with
@@ -178,7 +178,7 @@ theorem hasDevissageWith_trans {Q : X.Modules → Prop}
     have hQj := hQ hiso.symm (hq q (by omega))
     have hcj := isCoherent_of_iso' hiso (hcoker q (by omega))
     -- the preimage is coherent, being the sub of a short exact sequence with coherent ends
-    have hEc : (pullback (f q ≫ e.hom) (cokernel.π ι)).IsCoherent :=
+    have hEc : (Root.SheafOfModules.IsCoherent (Limits.pullback (f q ≫ e.hom) (cokernel.π ι))) :=
       AlgebraicGeometry.CoherentAbelian.isCoherent_X₁_of_shortExact
         (S := ShortComplex.mk (pullback.snd (f q ≫ e.hom) (cokernel.π ι))
           (cokernel.π _) (cokernel.condition _))
@@ -197,7 +197,7 @@ both `A` and `F / A` carry bounded dévissage filtrations with quotients in `Q`,
 `F`. The class `Q` is required only to be invariant under isomorphism. -/
 theorem hasDevissageWith_trans' {Q : X.Modules → Prop}
     (hQ : ∀ {M N : X.Modules}, (M ≅ N) → Q M → Q N)
-    {A F : X.Modules} (ι : A ⟶ F) [Mono ι] (hFc : F.IsCoherent)
+    {A F : X.Modules} (ι : A ⟶ F) [Mono ι] (hFc : (Root.SheafOfModules.IsCoherent F))
     (hA : HasDevissageWith Q A) (hC : HasDevissageWith Q (cokernel ι)) :
     HasDevissageWith Q F := by
   obtain ⟨q, K, f, hmono, hzero, hcoh, hcoker, ⟨e⟩, hq⟩ := hC

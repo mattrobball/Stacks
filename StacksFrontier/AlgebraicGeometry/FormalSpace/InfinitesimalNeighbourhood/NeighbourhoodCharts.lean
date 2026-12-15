@@ -32,26 +32,28 @@ infinitesimal neighbourhood `W_k` of `W_red` pulls back to the stage `Spec(A_j/�
 * [Stacks Project, Tag 0GHM](https://stacks.math.columbia.edu/tag/0GHM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalRing
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] sheaf_hasColimits
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Precomposing a jointly locally surjective family with isomorphisms keeps it jointly locally
 surjective. -/
 theorem isLocallySurjective_sigmaDesc_iso_comp {X : FppfSheaf B S hS} {I : Type (u + 1)}
     {U V : I → FppfSheaf B S hS} (e : ∀ i, U i ≅ V i) (f : ∀ i, V i ⟶ X)
-    (hf : Sheaf.IsLocallySurjective (Sigma.desc f)) :
-    Sheaf.IsLocallySurjective (Sigma.desc fun i => (e i).hom ≫ f i) := by
-  refine (Sheaf.isLocallySurjective_sigmaDesc_iff _).2 fun T s => ?_
-  obtain ⟨R, hR, h⟩ := (Sheaf.isLocallySurjective_sigmaDesc_iff f).1 hf s
+    (hf : Sheaf.IsLocallySurjective (Limits.Sigma.desc f)) :
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i => (e i).hom ≫ f i) := by
+  refine (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_iff _).2 fun T s => ?_
+  obtain ⟨R, hR, h⟩ := (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_iff f).1 hf s
   refine ⟨R, hR, fun V g hg => ?_⟩
   obtain ⟨i, t, ht⟩ := h g hg
   refine ⟨i, (e i).inv.hom.app _ t, ?_⟩
@@ -64,7 +66,7 @@ formal charts which are representable by algebraic spaces and étale and whose s
 spectra of Noetherian adic topological rings. -/
 theorem exists_presentedEtaleCharts {W : FppfSheaf B S hS} (hW : IsLocallyNoetherian B S hS W) :
     ∃ (I : Type (u + 1)) (c : I → PresentedEtaleChart B S hS W),
-      Sheaf.IsLocallySurjective (Sigma.desc fun j => (c j).chart) := by
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc fun j => (c j).chart) := by
   classical
   obtain ⟨-, I, Xi, f, hXi, hf, hcover, hN⟩ := hW
   choose A i₁ i₂ i₃ i₄ hP hNoeth hadic using fun j => (hN j).2
@@ -133,13 +135,13 @@ variable {W Wred : FppfSheaf B S hS} {i : Wred ⟶ W}
 images of the `k`-th stages of a jointly locally surjective family of Noetherian charts. -/
 theorem reductionNeighbourhood_eq_sheafify (hred : IsReduction B S hS W Wred i)
     {I : Type (u + 1)} (c : I → PresentedEtaleChart B S hS W)
-    (hcover : Sheaf.IsLocallySurjective (Sigma.desc fun j => (c j).chart)) (k : ℕ) :
+    (hcover : Sheaf.IsLocallySurjective (Limits.Sigma.desc fun j => (c j).chart)) (k : ℕ) :
     reductionNeighbourhood i k = (⨆ j, Subfunctor.range
       (stageIncl (c j).system ((c j).powStage k) ≫ (c j).chart).hom).sheafify
         (BigFppfOver.topology B S hS) := by
   refine le_antisymm (fun T t ht => ?_) (Subfunctor.sheafify_le _ _ (iSup_le fun j => ?_)
     ((isSheaf_iff_isSheaf_of_type _ _).1 W.property) (isSheaf_reductionNeighbourhood k))
-  · obtain ⟨R, hR, h⟩ := (Sheaf.isLocallySurjective_sigmaDesc_iff _).1 hcover t
+  · obtain ⟨R, hR, h⟩ := (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_iff _).1 hcover t
     refine mem_topology_of_affine hR fun V g hV hg => ?_
     obtain ⟨j, y, hy⟩ := h g hg
     obtain ⟨z, rfl⟩ := ((c j).mem_range_powStage_iff_mem hred k y).2
@@ -152,3 +154,4 @@ theorem reductionNeighbourhood_eq_sheafify (hred : IsReduction B S hS W Wred i)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

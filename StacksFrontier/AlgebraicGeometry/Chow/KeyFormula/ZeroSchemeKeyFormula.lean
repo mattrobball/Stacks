@@ -56,7 +56,7 @@ nonzerodivisor, so `Z(t)` is an effective Cartier divisor and `M` is the inverti
 `Z(t)` with `t` the canonical section; the statement is then
 `Stacks.Chow.isCoordinateAt_one_divisorSheafGlobalSection` transported along that
 isomorphism. -/
-theorem isCoordinateAt_one_of_notMem_support_zeroScheme {Y : Scheme.{u}} [IsIntegral Y]
+theorem isCoordinateAt_one_of_notMem_support_zeroScheme {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y]
     [IsLocallyNoetherian Y] (M : Y.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property M]
     (t : Γ(M, ⊤)) (ht : t ≠ 0) {ξ : Y}
@@ -67,8 +67,8 @@ theorem isCoordinateAt_one_of_notMem_support_zeroScheme {Y : Scheme.{u}} [IsInte
   have hne : (Stacks.Divisors.sectionsOfTop M t).eval (op ⊤) ≠ 0 := by rw [hst]; exact ht
   have hreg : ∀ U : Y.Opens, Function.Injective fun r : Γ(Y, U) =>
       r • M.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op t := by
-    have h := injective_smul_res_of_isRegularSection M (Stacks.Divisors.sectionsOfTop M t)
-      (isRegularSection_of_eval_top_ne_zero M (Stacks.Divisors.sectionsOfTop M t) hne)
+    have h := AlgebraicGeometry.injective_smul_res_of_isRegularSection M (Stacks.Divisors.sectionsOfTop M t)
+      (AlgebraicGeometry.isRegularSection_of_eval_top_ne_zero M (Stacks.Divisors.sectionsOfTop M t) hne)
     rwa [hst] at h
   have hE : IsEffectiveCartierDivisor (Stacks.Divisors.zeroScheme Y M t) := by
     have h := isEffectiveCartierDivisor_zeroScheme_of_eval_top_ne_zero Y M
@@ -77,17 +77,17 @@ theorem isCoordinateAt_one_of_notMem_support_zeroScheme {Y : Scheme.{u}} [IsInte
   obtain ⟨φ, hsec⟩ : ∃ φ : M ≅ divisorSheaf (Stacks.Divisors.zeroScheme Y M t),
       φ.hom.val.app (op ⊤) t =
         divisorSheafGlobalSection (Stacks.Divisors.zeroScheme Y M t) :=
-    ⟨invertibleSheafIsoZeroScheme M t hreg, invertibleSheafIsoZeroScheme_section M t hreg⟩
+    ⟨AlgebraicGeometry.invertibleSheafIsoZeroScheme M t hreg, AlgebraicGeometry.invertibleSheafIsoZeroScheme_section M t hreg⟩
   have happ : φ.inv.val.app (op ⊤)
       (divisorSheafGlobalSection (Stacks.Divisors.zeroScheme Y M t)) = t := by
     rw [← hsec]
     exact congrArg (fun ψ : M ⟶ M => Scheme.Modules.Hom.app ψ ⊤ t) φ.hom_inv_id
-  have hgerm : stalkLinearMap (divisorSheaf (Stacks.Divisors.zeroScheme Y M t)) M φ.inv
+  have hgerm : Root.AlgebraicGeometry.stalkLinearMap (divisorSheaf (Stacks.Divisors.zeroScheme Y M t)) M φ.inv
         (genericPoint Y)
         ((divisorSheaf (Stacks.Divisors.zeroScheme Y M t)).presheaf.germ ⊤ (genericPoint Y)
           trivial (divisorSheafGlobalSection (Stacks.Divisors.zeroScheme Y M t))) =
       M.presheaf.germ ⊤ (genericPoint Y) trivial t :=
-    (stalkLinearMap_germ _ M φ.inv ⊤ (genericPoint Y) trivial _).trans
+    (AlgebraicGeometry.stalkLinearMap_germ _ M φ.inv ⊤ (genericPoint Y) trivial _).trans
       (congrArg (fun z : Γ(M, ⊤) => M.presheaf.germ ⊤ (genericPoint Y) trivial z) happ)
   obtain ⟨m, hm, hsa⟩ := (isCoordinateAt_one_divisorSheafGlobalSection
     (Stacks.Divisors.zeroScheme Y M t) hξ).mapStalkLinearMap
@@ -106,7 +106,7 @@ This generalizes
 the invertible sheaf of a divisor and its canonical section. -/
 theorem KeyFormulaSituation.isRationallyEquivalentToZeroWithin_leftCoeff_zeroScheme
     (C : ChowSituation.{u}) {Y : Scheme.{u}} (q : Y ⟶ C.S) [LocallyOfFiniteType q]
-    [IsIntegral Y] [IsLocallyNoetherian Y] (M : Y.Modules)
+    [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian Y] (M : Y.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property M]
     (t : Γ(M, ⊤)) (ht : t ≠ 0) {N : Y.Modules}
     [AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property N]

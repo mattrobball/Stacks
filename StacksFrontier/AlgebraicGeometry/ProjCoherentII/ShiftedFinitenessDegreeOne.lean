@@ -85,7 +85,7 @@ degree-one hypothesis, and the Veronese reduction that removes it is not finishe
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace DirectSum
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj
   (associatedModuleSheaf twistedGlobalSections)
 open Stacks.AlgebraicGeometry.ProjShiftedSections
   (shiftedSectionsComponent shiftedModuleGlobalSections globalSectionsModuleMap)

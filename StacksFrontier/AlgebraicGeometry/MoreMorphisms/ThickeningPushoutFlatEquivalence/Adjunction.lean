@@ -334,7 +334,7 @@ private theorem unit_comp_pushforward_unit {A B C : Scheme.{u}} (p : A ⟶ B) (q
 followed by the restriction of `a` to `U`. -/
 @[reassoc]
 theorem unit_comp_targetUnitNat (M : V'.Modules)
-    {G : (pullback (pushout.inr i f) g).Modules}
+    {G : (Limits.pullback (pushout.inr i f) g).Modules}
     (a : (Scheme.Modules.pullback (targetRestriction i f g)).obj M ⟶ G) :
     (Scheme.Modules.pullbackPushforwardAdjunction (targetRestriction i f g)).unit.app M ≫
         (Scheme.Modules.pushforward (targetRestriction i f g)).map a ≫
@@ -351,7 +351,7 @@ theorem unit_comp_targetUnitNat (M : V'.Modules)
 `Stacks.Pushout.ambientOverlap` followed by the restriction of `b` to `U`. -/
 @[reassoc]
 theorem unit_comp_ambientUnitNat (M : V'.Modules)
-    {F : (pullback (pushout.inl i f) g).Modules}
+    {F : (Limits.pullback (pushout.inl i f) g).Modules}
     (b : (Scheme.Modules.pullback (ambientRestriction i f g)).obj M ⟶ F) :
     (Scheme.Modules.pullbackPushforwardAdjunction (ambientRestriction i f g)).unit.app M ≫
         (Scheme.Modules.pushforward (ambientRestriction i f g)).map b ≫
@@ -416,7 +416,7 @@ theorem homEquiv_glue_condition (M : V'.Modules) (T : GluingTriple i f g)
 /-- The transpose of the first projection of the glued module: a morphism from `M` into the glued
 module of `T` restricts to a morphism on `V`. -/
 noncomputable abbrev glueProjTarget (M : V'.Modules) (T : GluingTriple i f g)
-    (h : M ⟶ pullback ((glueTargetNat i f g).app T) ((glueAmbientNat i f g).app T)) :
+    (h : M ⟶ Limits.pullback ((glueTargetNat i f g).app T) ((glueAmbientNat i f g).app T)) :
     (Scheme.Modules.pullback (targetRestriction i f g)).obj M ⟶ T.target :=
   ((Scheme.Modules.pullbackPushforwardAdjunction (targetRestriction i f g)).homEquiv
     M T.target).symm (h ≫ pullback.fst _ _)
@@ -424,7 +424,7 @@ noncomputable abbrev glueProjTarget (M : V'.Modules) (T : GluingTriple i f g)
 /-- The transpose of the second projection of the glued module: a morphism from `M` into the
 glued module of `T` restricts to a morphism on `U'`. -/
 noncomputable abbrev glueProjAmbient (M : V'.Modules) (T : GluingTriple i f g)
-    (h : M ⟶ pullback ((glueTargetNat i f g).app T) ((glueAmbientNat i f g).app T)) :
+    (h : M ⟶ Limits.pullback ((glueTargetNat i f g).app T) ((glueAmbientNat i f g).app T)) :
     (Scheme.Modules.pullback (ambientRestriction i f g)).obj M ⟶ T.ambient :=
   ((Scheme.Modules.pullbackPushforwardAdjunction (ambientRestriction i f g)).homEquiv
     M T.ambient).symm (h ≫ pullback.snd _ _)
@@ -432,7 +432,7 @@ noncomputable abbrev glueProjAmbient (M : V'.Modules) (T : GluingTriple i f g)
 /-- The two transposed projections of the glued module agree on `U` through the comparison of the
 triple. -/
 theorem glueProj_comm (M : V'.Modules) (T : GluingTriple i f g)
-    (h : M ⟶ pullback ((glueTargetNat i f g).app T) ((glueAmbientNat i f g).app T)) :
+    (h : M ⟶ Limits.pullback ((glueTargetNat i f g).app T) ((glueAmbientNat i f g).app T)) :
     (Scheme.Modules.pullback (commonToTarget i f g)).map (glueProjTarget i f g M T h) ≫
         T.comparison.hom =
       ((overlapComparison i f g).app M).hom ≫
@@ -447,7 +447,7 @@ theorem glueProj_comm (M : V'.Modules) (T : GluingTriple i f g)
 `M` into the glued module. -/
 noncomputable def tripleHomEquiv (M : V'.Modules) (T : GluingTriple i f g) :
     ((baseChangeTripleFunctor i f g).obj M ⟶ T) ≃
-      (M ⟶ pullback ((glueTargetNat i f g).app T) ((glueAmbientNat i f g).app T)) where
+      (M ⟶ Limits.pullback ((glueTargetNat i f g).app T) ((glueAmbientNat i f g).app T)) where
   toFun φ := pullback.lift
       ((Scheme.Modules.pullbackPushforwardAdjunction (targetRestriction i f g)).homEquiv
         M T.target (GluingTripleHom.target φ))

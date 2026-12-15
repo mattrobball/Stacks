@@ -26,18 +26,20 @@ bottom rank stratum on an affine chart. It is a private, unregistered helper.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space.DescentStratum
+open scoped _root_.AlgebraicGeometry
 
 /-- **A quasi-compact open of an immersed subscheme of an affine scheme is cut out by a finitely
 generated ideal on affine test schemes.** -/
-theorem exists_fg_ideal_range_subset_compl_iff_of_isImmersion {W Z : Scheme.{u}} [IsAffine W]
+theorem exists_fg_ideal_range_subset_compl_iff_of_isImmersion {W Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine W]
     (ι : Z ⟶ W) [AlgebraicGeometry.IsImmersion ι] {C : Set Z} (hC : IsClosed C)
     (hCc : IsCompact Cᶜ) :
-    ∃ J : Ideal Γ(W, ⊤), J.FG ∧ ∀ (T : Scheme.{u}) [IsAffine T] (h : T ⟶ Z),
+    ∃ J : Ideal Γ(W, ⊤), J.FG ∧ ∀ (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T] (h : T ⟶ Z),
       (Set.range h.base ⊆ Cᶜ ↔ J.map (h ≫ ι).appTop.hom = ⊤) := by
   obtain ⟨O, hO, hOC⟩ := ι.isEmbedding.isInducing.isOpen_iff.1 hC.isOpen_compl
   have hU : IsCompact (ι.base '' Cᶜ) := hCc.image ι.base.hom.continuous
@@ -69,3 +71,4 @@ theorem exists_fg_ideal_range_subset_compl_iff_of_isImmersion {W Z : Scheme.{u}}
     exact hOC.le (hO'O (hh ⟨t, rfl⟩))
 
 end AlgebraicGeometry.Space.DescentStratum
+end Stacks

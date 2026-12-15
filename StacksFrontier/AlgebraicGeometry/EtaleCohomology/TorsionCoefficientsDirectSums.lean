@@ -150,14 +150,14 @@ instance etaleModuleForget_preservesColimitsOfShape (K : Type (u + 1)) [SmallCat
     PreservesColimitsOfShape K (etaleModuleForget Λ X) := by
   let : PreservesColimits (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}) :=
     ModuleCat.forget₂PreservesColimitsOfSize.{u + 1, 0, u + 1, u + 1} Λ
-  exact preservesColimitsOfShape_sheafCompose _ _ K
+  exact CategoryTheory.preservesColimitsOfShape_sheafCompose _ _ K
 
 /-- The underlying abelian sheaf functor is right exact. -/
 instance etaleModuleForget_preservesFiniteColimits :
     PreservesFiniteColimits (etaleModuleForget Λ X) := by
   let : PreservesColimits (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}) :=
     ModuleCat.forget₂PreservesColimitsOfSize.{u + 1, 0, u + 1, u + 1} Λ
-  exact ⟨fun K _ _ => preservesColimitsOfShape_sheafCompose _ _ K⟩
+  exact ⟨fun K _ _ => CategoryTheory.preservesColimitsOfShape_sheafCompose _ _ K⟩
 
 /-- The underlying abelian sheaf functor is left exact: limits of sheaves are computed on
 presheaves, where it is postcomposition with a limit preserving functor. -/
@@ -229,7 +229,7 @@ theorem exists_injective_sheafOfModules_toSheaf_iso (I : EtaleModules.{u, 0} Λ 
     hasSheafCompose_of_preservesLimitsOfSize _
   let : X.smallEtaleTopology.HasSheafCompose e₀.inverse :=
     hasSheafCompose_of_preservesLimitsOfSize _
-  let E₁ := Sheaf.coefficientEquivalence X.smallEtaleTopology e₀
+  let E₁ := CategoryTheory.Sheaf.coefficientEquivalence X.smallEtaleTopology e₀
   let : HasSheafify X.smallEtaleTopology (ModuleCat.{u + 1} (ULift.{u + 1} Λ)) :=
     etaleModules_hasSheafify.{u, u + 1} (ULift.{u + 1} Λ) X
   let : X.smallEtaleTopology.HasSheafCompose
@@ -259,7 +259,7 @@ variable (Λ : Type) [CommRing Λ] {X Y : Scheme.{u}} (f : X ⟶ Y)
 image of abelian sheaves.** -/
 theorem rightAcyclic_etaleAbelianDirectImage_etaleModuleForget_obj (I : EtaleModules.{u, 0} Λ X)
     [Injective I] :
-    (etaleAbelianDirectImage.{u, 0} f).rightAcyclic ((etaleModuleForget Λ X).obj I) := by
+    (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, 0} f) ((etaleModuleForget Λ X).obj I)) := by
   refine (Stacks.Cohomology.LerayDegreewise.rightAcyclic_iff_isZero_rightDerived _ _).2 ?_
   intro p hp
   obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by omega⟩
@@ -323,8 +323,8 @@ def etaleModuleGlobalSectionsForgetIso :
 sections**: its cohomology is that of an injective sheaf of modules over a sheaf of rings, which
 vanishes in positive degrees ([Stacks, Tag 03FD]). -/
 theorem rightAcyclic_Γ_etaleModuleForget_obj (I : EtaleModules.{u, 0} Λ X) [Injective I] :
-    (Sheaf.Γ X.smallEtaleTopology AddCommGrpCat.{u + 1}).rightAcyclic
-      ((etaleModuleForget Λ X).obj I) := by
+    (CategoryTheory.Functor.rightAcyclic (Sheaf.Γ X.smallEtaleTopology AddCommGrpCat.{u + 1})
+      ((etaleModuleForget Λ X).obj I)) := by
   refine (Stacks.Cohomology.LerayDegreewise.rightAcyclic_iff_isZero_rightDerived _ _).2 ?_
   intro p hp
   obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by omega⟩
@@ -384,14 +384,14 @@ when `n = 0` in `Λ` for some `n ≥ 1`. -/
 private theorem exists_isZero_rightDerived_etaleModuleDirectImage_aux
     (Λ : Type) [CommRing Λ] (n : ℕ) (hn : 0 < n) (hΛ : (n : Λ) = 0)
     {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f]
-    (hcd : f.etaleCohomologicalDimension < ⊤) :
+    (hcd : (AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension f) < ⊤) :
     ∃ d : ℕ, ∀ q : ℕ, d ≤ q → ∀ F : EtaleModules.{u, 0} Λ X,
       IsZero (((etaleModuleDirectImage.{u, 0} Λ f).rightDerived q).obj F) := by
   obtain ⟨d, hd⟩ := ENat.ne_top_iff_exists.1 hcd.ne
   refine ⟨d + 1, fun q hq F => isZero_of_isZero_etaleModuleForget_obj _ _ ?_⟩
   refine IsZero.of_iso ?_ ((rightDerivedEtaleModuleDirectImageForgetIso Λ f q).app F)
-  refine f.isZero_rightDerived_etaleAbelianDirectImage _
-    (torsionSheafProperty_etaleModuleForget_obj_aux Λ n hn hΛ X F) q ?_
+  refine (AlgebraicGeometry.Scheme.Hom.isZero_rightDerived_etaleAbelianDirectImage f _
+    (torsionSheafProperty_etaleModuleForget_obj_aux Λ n hn hΛ X F) q) ?_
   rw [← hd]
   exact_mod_cast hq
 
@@ -401,7 +401,7 @@ include hn in
 defined by vanishing on torsion abelian sheaves; a sheaf of `ℤ/nℤ`-modules is torsion, and its
 higher direct images are those of its underlying abelian sheaf. -/
 theorem exists_isZero_rightDerived_etaleModuleDirectImage_zmod
-    (hcd : f.etaleCohomologicalDimension < ⊤) :
+    (hcd : (AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension f) < ⊤) :
     ∃ d : ℕ, ∀ q : ℕ, d ≤ q → ∀ F : EtaleModules.{u, 0} (ZMod n) X,
       IsZero (((etaleModuleDirectImage.{u, 0} (ZMod n) f).rightDerived q).obj F) :=
   exists_isZero_rightDerived_etaleModuleDirectImage_aux _ n hn (ZMod.natCast_self n) f hcd
@@ -421,7 +421,7 @@ commuting with direct sums (Tag 09Z1 for a constant system) is
 f quasi-compact and quasi-separated with cd(f) < ∞, n ≥ 1"]
 theorem preservesColimitsOfShape_derivedDirectImage_zmod
     {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f]
-    (hcd : f.etaleCohomologicalDimension < ⊤) (n : ℕ) (hn : 0 < n)
+    (hcd : (AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension f) < ⊤) (n : ℕ) (hn : 0 < n)
     [HasDerivedCategory.{z} (EtaleModules.{u, 0} (ZMod n) X)]
     [HasDerivedCategory.{z} (EtaleModules.{u, 0} (ZMod n) Y)]
     (RF : DerivedCategory (EtaleModules.{u, 0} (ZMod n) X) ⥤
@@ -451,7 +451,7 @@ variable (n : ℕ) (hn : 0 < n) (X : Scheme.{u}) [CompactSpace X] [QuasiSeparate
 private theorem exists_isZero_rightDerived_etaleModuleGlobalSections_aux
     (Λ : Type) [CommRing Λ] (n : ℕ) (hn : 0 < n) (hΛ : (n : Λ) = 0)
     (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X]
-    (hcd : Scheme.etaleCohomologicalDimension X < ⊤) :
+    (hcd : AlgebraicGeometry.Scheme.etaleCohomologicalDimension X < ⊤) :
     ∃ d : ℕ, ∀ q : ℕ, d ≤ q → ∀ F : EtaleModules.{u, 0} Λ X,
       IsZero (((etaleModuleGlobalSections.{u, 0} Λ X).rightDerived q).obj F) := by
   obtain ⟨d, hd⟩ := ENat.ne_top_iff_exists.1 hcd.ne
@@ -460,7 +460,7 @@ private theorem exists_isZero_rightDerived_etaleModuleGlobalSections_aux
       ((etaleModuleForget Λ X).obj F)) := by
     refine (Cohomology.GlobalSections.subsingleton_sheafH_iff_isZero_rightDerivedΓ.{0}
       X.smallEtaleTopology _ q).1 ?_
-    refine Scheme.isEtaleCohomologyBound_etaleCohomologicalDimension X _
+    refine AlgebraicGeometry.Scheme.isEtaleCohomologyBound_etaleCohomologicalDimension X _
       (torsionSheafProperty_etaleModuleForget_obj_aux Λ n hn hΛ X F) q ?_
     rw [← hd]
     exact_mod_cast hq
@@ -476,7 +476,7 @@ include hn in
 defined by vanishing on torsion abelian sheaves; a sheaf of `ℤ/nℤ`-modules is torsion, and its
 cohomology is that of its underlying abelian sheaf. -/
 theorem exists_isZero_rightDerived_etaleModuleGlobalSections_zmod
-    (hcd : Scheme.etaleCohomologicalDimension X < ⊤) :
+    (hcd : AlgebraicGeometry.Scheme.etaleCohomologicalDimension X < ⊤) :
     ∃ d : ℕ, ∀ q : ℕ, d ≤ q → ∀ F : EtaleModules.{u, 0} (ZMod n) X,
       IsZero (((etaleModuleGlobalSections.{u, 0} (ZMod n) X).rightDerived q).obj F) :=
   exists_isZero_rightDerived_etaleModuleGlobalSections_aux _ n hn (ZMod.natCast_self n) X hcd
@@ -496,7 +496,7 @@ commuting with direct sums is
 @[stacks 0F11 "(2): RΓ(X, -) : D(X_étale, ℤ/nℤ) ⟶ D(ℤ/nℤ) commutes with direct sums for X
 quasi-compact and quasi-separated with cd(X) < ∞, n ≥ 1"]
 theorem preservesColimitsOfShape_derivedGlobalSections_zmod
-    (hcd : Scheme.etaleCohomologicalDimension X < ⊤)
+    (hcd : AlgebraicGeometry.Scheme.etaleCohomologicalDimension X < ⊤)
     [HasDerivedCategory.{z} (EtaleModules.{u, 0} (ZMod n) X)]
     [HasDerivedCategory.{z} (ModuleCat.{u + 1} (ZMod n))]
     (RF : DerivedCategory (EtaleModules.{u, 0} (ZMod n) X) ⥤
@@ -540,7 +540,7 @@ direct images are those of its underlying abelian sheaf. -/
 theorem exists_isZero_rightDerived_etaleModuleDirectImage_of_natCast_eq_zero
     (Λ : Type) [CommRing Λ] (n : ℕ) (hn : 0 < n) (hΛ : (n : Λ) = 0)
     {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f]
-    (hcd : f.etaleCohomologicalDimension < ⊤) :
+    (hcd : (AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension f) < ⊤) :
     ∃ d : ℕ, ∀ q : ℕ, d ≤ q → ∀ F : EtaleModules.{u, 0} Λ X,
       IsZero (((etaleModuleDirectImage.{u, 0} Λ f).rightDerived q).obj F) :=
   exists_isZero_rightDerived_etaleModuleDirectImage_aux Λ n hn hΛ f hcd
@@ -551,7 +551,7 @@ cohomology is that of its underlying abelian sheaf. -/
 theorem exists_isZero_rightDerived_etaleModuleGlobalSections_of_natCast_eq_zero
     (Λ : Type) [CommRing Λ] (n : ℕ) (hn : 0 < n) (hΛ : (n : Λ) = 0)
     (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X]
-    (hcd : Scheme.etaleCohomologicalDimension X < ⊤) :
+    (hcd : AlgebraicGeometry.Scheme.etaleCohomologicalDimension X < ⊤) :
     ∃ d : ℕ, ∀ q : ℕ, d ≤ q → ∀ F : EtaleModules.{u, 0} Λ X,
       IsZero (((etaleModuleGlobalSections.{u, 0} Λ X).rightDerived q).obj F) :=
   exists_isZero_rightDerived_etaleModuleGlobalSections_aux Λ n hn hΛ X hcd
@@ -570,7 +570,7 @@ quasi-compact and quasi-separated with cd(f) < ∞, for every commutative ring �
 for some n ≥ 1 (the source's case is Λ = ℤ/nℤ)"]
 theorem preservesColimitsOfShape_derivedDirectImage_of_natCast_eq_zero
     {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f]
-    (hcd : f.etaleCohomologicalDimension < ⊤)
+    (hcd : (AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension f) < ⊤)
     (Λ : Type) [CommRing Λ] (n : ℕ) (hn : 0 < n) (hΛ : (n : Λ) = 0)
     [HasDerivedCategory.{z} (EtaleModules.{u, 0} Λ X)]
     [HasDerivedCategory.{z} (EtaleModules.{u, 0} Λ Y)]
@@ -599,7 +599,7 @@ quasi-compact and quasi-separated with cd(X) < ∞, for every commutative ring �
 for some n ≥ 1 (the source's case is Λ = ℤ/nℤ)"]
 theorem preservesColimitsOfShape_derivedGlobalSections_of_natCast_eq_zero
     (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X]
-    (hcd : Scheme.etaleCohomologicalDimension X < ⊤)
+    (hcd : AlgebraicGeometry.Scheme.etaleCohomologicalDimension X < ⊤)
     (Λ : Type) [CommRing Λ] (n : ℕ) (hn : 0 < n) (hΛ : (n : Λ) = 0)
     [HasDerivedCategory.{z} (EtaleModules.{u, 0} Λ X)]
     [HasDerivedCategory.{z} (ModuleCat.{u + 1} Λ)]

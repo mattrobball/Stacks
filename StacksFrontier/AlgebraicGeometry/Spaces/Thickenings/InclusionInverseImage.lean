@@ -51,15 +51,17 @@ needed.
 * [Stacks Project, Tag 04HA](https://stacks.math.columbia.edu/tag/04HA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS} {G : Subfunctor X.obj}
 
 /-- The inclusion of a thickening is the inclusion of the closed subspace it is. -/
@@ -91,3 +93,4 @@ theorem isEquivalence_inverseImage_inclusion_of_isThickening (hG : IsThickening 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

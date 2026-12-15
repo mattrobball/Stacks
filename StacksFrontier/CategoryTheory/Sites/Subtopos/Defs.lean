@@ -26,7 +26,8 @@ Tags covered: 08LV.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe w v u
 
@@ -59,3 +60,4 @@ theorem isSubtopos_essImage_pushforward {J : GrothendieckTopology C} {D : Type u
     {f : MorphismOfTopoi (Sheaf K (Type w)) (Sheaf J (Type w))} (hf : f.IsEmbedding) :
     IsSubtopos J f.pushforward.essImage :=
   ⟨D, inferInstance, K, f, hf, rfl⟩
+end Stacks

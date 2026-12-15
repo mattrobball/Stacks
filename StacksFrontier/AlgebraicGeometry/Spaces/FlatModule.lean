@@ -74,23 +74,25 @@ consumers of this predicate can state anything.
 * [Stacks Project, Tag 08KT](https://stacks.math.columbia.edu/tag/08KT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Flatness of a module on an algebraic space over the target, on one commuting square of
 étale scheme charts: the restriction of `F` to the source chart is flat over the target chart,
 relative to the vertical morphism of schemes of the square. -/
-noncomputable abbrev IsFlatOverOnChartDiagram (B : BigFppfSite.{u}) (S : Scheme.{u})
+noncomputable abbrev IsFlatOverOnChartDiagram (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) {f : X ⟶ Y}
     (F : Modules.{u, u} B S hS X hX) (d : ChartDiagram B S hS X Y f) : Prop :=
   AlgebraicGeometry.IsFlatOver
-    (LocallyRingedSpace.forgetToSheafedSpace.map
+    (AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace.map
       ((BigFppfOver.toScheme B S hS).map d.g).toLRSHom)
     (restrictToChart B S hS hX F d.U)
 
@@ -98,7 +100,7 @@ noncomputable abbrev IsFlatOverOnChartDiagram (B : BigFppfSite.{u}) (S : Scheme.
 commuting square of étale scheme charts of `f`, its restriction to the chart of `X` is flat
 over the chart of `Y`. -/
 @[stacks 05VV "flatness over the target"]
-noncomputable abbrev IsFlatOver (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+noncomputable abbrev IsFlatOver (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X) (f : X ⟶ Y)
     (F : Modules.{u, u} B S hS X hX) : Prop :=
   ∀ d : ChartDiagram B S hS X Y f, IsFlatOverOnChartDiagram B S hS hX F d
@@ -128,21 +130,21 @@ the conjunction of this one over all `x` of `|X|` is
 `StacksFrontier/AlgebraicGeometry/Spaces/FlatModuleAllPoints.lean`, again downstream of this file
 because the converse direction rests on the chart independence. -/
 @[stacks 05VV "flatness over the target at a point of |X|"]
-noncomputable def IsFlatOverAtPoint (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+noncomputable def IsFlatOverAtPoint (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X) (f : X ⟶ Y)
     (F : Modules.{u, u} B S hS X hX) (x : points B S hS X) : Prop :=
   ∃ (d : ChartDiagram B S hS X Y f) (u : etaleChartScheme B S hS d.U),
     pointsMap B S hS (yoneda.obj d.U.obj.left) d.U.obj.hom
         ((pointsEquivScheme B S hS d.U.obj.left).symm u) = x ∧
       AlgebraicGeometry.IsFlatOverAt
-        (LocallyRingedSpace.forgetToSheafedSpace.map
+        (AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace.map
           ((BigFppfOver.toScheme B S hS).map d.g).toLRSHom)
         (restrictToChart B S hS hX F d.U) u
 
 /-- Flatness of `F` over `Y` gives flatness of `F` over `Y` at every point of the source chart
 of every commuting square of étale scheme charts: the global predicate is the same ringed-space
 condition on the restriction of `F` to that chart, asked at every point of it. -/
-theorem isFlatOverAtPoint_of_isFlatOver {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem isFlatOverAtPoint_of_isFlatOver {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) {f : X ⟶ Y} (F : Modules.{u, u} B S hS X hX)
     (h : IsFlatOver B S hS hX f F) (d : ChartDiagram B S hS X Y f)
@@ -155,3 +157,4 @@ theorem isFlatOverAtPoint_of_isFlatOver {B : BigFppfSite.{u}} {S : Scheme.{u}}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

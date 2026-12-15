@@ -33,15 +33,17 @@ module whose statement is strengthened here keeps its original statement there; 
 form lives here under a primed name.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A family of morphisms of fppf sheaves obtained by composing a jointly locally surjective
 family `(qⱼ : Gⱼ ⟶ X)` with a jointly locally surjective family over each of its sources is
@@ -99,7 +101,7 @@ theorem exists_affineEtaleCover_chartFactorization_comp'
     fun p ↦ hVcover.1 p.1, fun p ↦ hWaffine p.1, fun p ↦ hVcover.2.1 p.1,
     fun p ↦ hWetale p.1, fun p ↦ ?_, fun p ↦ hWsquare p.1, fun p ↦ hWproperty p.1⟩
   · exact isLocallySurjective_sigmaDesc_comp' B S hS (fun j ↦ pullback.snd (v j) f) m
-      (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd f v hVcover.2.2) hUsurj
+      (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd f v hVcover.2.2) hUsurj
   · rw [Category.assoc, Category.assoc, ← pullback.condition]
 
 /-- **Stacks 0GBI**, in the form the covering of its proof produces: if `P` is stable under
@@ -282,3 +284,4 @@ theorem transfersCancellationOnAffineEtaleDiagrams'
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -31,6 +31,7 @@ basis of neighbourhoods of `x`, `dim` is monotone in the open set, and `D(g)` is
 
 @[expose] public section
 
+namespace Stacks
 /-- **The dimension of a standard open is that of the localization it carries.** The map
 `Spec(R_g) → Spec(R)` is an open embedding with image `D(g)`, hence a homeomorphism onto `D(g)`,
 and `dim Spec(R_g) = dim(R_g)`. -/
@@ -84,3 +85,4 @@ theorem noether_normalization_at_point_topologicalKrullDimAt
   obtain ⟨g, hg, d, ψ, hd, hloc, hinj, hfin⟩ := noether_normalization_at_point (k := k) q
   exact ⟨g, hg, d, ψ, hd,
     hloc.trans (topologicalKrullDimAt_eq_localDimAtPrime k ⟨q, ‹_›⟩).symm, hinj, hfin⟩
+end Stacks

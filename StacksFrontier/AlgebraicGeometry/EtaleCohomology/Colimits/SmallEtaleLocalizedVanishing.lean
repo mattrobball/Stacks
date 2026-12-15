@@ -47,8 +47,8 @@ have `H^p(U ×_S X, 𝒢) = colim H^p(U_i ×_{S_i} X_i, 𝒢_i) = 0`".
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -174,7 +174,7 @@ theorem isCohomologyColimit_localizedPresentedSystem [Nonempty I] (hc : IsLimit 
       {(localizedCone D i₀ b c).pt} : Set Scheme.{max u v}) := by
     have : Small.{max u v} ↥(Set.range (localizedDiagram D i₀ b).obj) := small_range _
     infer_instance
-  obtain ⟨B', hB'⟩ := BigEtaleSite.exists_contains_of_small
+  obtain ⟨B', hB'⟩ := AlgebraicGeometry.BigEtaleSite.exists_contains_of_small
     (Set.range (localizedDiagram D i₀ b).obj ∪ {(localizedCone D i₀ b c).pt} :
       Set Scheme.{max u v})
   exact isCohomologyColimit_of_isLimit.{v, u} (localizedDiagram D i₀ b)
@@ -303,9 +303,9 @@ abbrev qcqsLevelSections (j : (GeIndex i₀)ᵒᵖ) :
     (E.sys.obj ((geIndexOpFunctor i₀).obj j)).obj.obj
         (op ((smallEtaleBaseChange (D.map (geIndexToBase i₀ j))).obj W)) ⟶
       ((localizedPresentedSystem D i₀ W.hom c E).sys.obj j).obj.obj
-        (op (Etale.mk (𝟙 ((localizedDiagram D i₀ W.hom).obj j)))) :=
+        (op (AlgebraicGeometry.Scheme.Etale.mk (𝟙 ((localizedDiagram D i₀ W.hom).obj j)))) :=
   etaleSectionsPullback ((localizedProj D i₀ W.hom).app j)
-    (Etale.mk ((localizedProj D i₀ W.hom).app j)) (𝟙 _) (Category.id_comp _)
+    (AlgebraicGeometry.Scheme.Etale.mk ((localizedProj D i₀ W.hom).app j)) (𝟙 _) (Category.id_comp _)
     (E.sys.obj ((geIndexOpFunctor i₀).obj j))
 
 /-- The identification of the sections of `𝓕` over `W_X` with global sections of its
@@ -313,9 +313,9 @@ restriction. -/
 abbrev qcqsLimitSections :
     E.sheaf.obj.obj (op ((smallEtaleBaseChange (c.π.app (op i₀))).obj W)) ⟶
       (localizedPresentedSystem D i₀ W.hom c E).sheaf.obj.obj
-        (op (Etale.mk (𝟙 (localizedCone D i₀ W.hom c).pt))) :=
+        (op (AlgebraicGeometry.Scheme.Etale.mk (𝟙 (localizedCone D i₀ W.hom c).pt))) :=
   etaleSectionsPullback (localizedLimitMap D i₀ W.hom c)
-    (Etale.mk (localizedLimitMap D i₀ W.hom c)) (𝟙 _) (Category.id_comp _) E.sheaf
+    (AlgebraicGeometry.Scheme.Etale.mk (localizedLimitMap D i₀ W.hom c)) (𝟙 _) (Category.id_comp _) E.sheaf
 
 /-- Restricting along a morphism `g` of étale objects, after pulling back along the identity of the
 source, is pulling back along any `r` equal to the left component of `g`. -/
@@ -408,8 +408,8 @@ theorem isCohomologyColimit_zero_transfer {I' : Type V} [Preorder I'] {D' : I'�
     (E'' : PresentedSystem (c := c') P) (h : IsCohomologyColimit E'' 0)
     {A : I'ᵒᵖ → AddCommGrpCat.{U + 1}} {M : AddCommGrpCat.{U + 1}}
     (leg : ∀ j, A j ⟶ M) (trans : ∀ {j k : I'ᵒᵖ}, (k ⟶ j) → (A j ⟶ A k))
-    (Θ : ∀ j, A j ⟶ (E''.sys.obj j).obj.obj (op (Etale.mk (𝟙 (D'.obj j)))))
-    (Θ' : M ⟶ E''.sheaf.obj.obj (op (Etale.mk (𝟙 c'.pt))))
+    (Θ : ∀ j, A j ⟶ (E''.sys.obj j).obj.obj (op (AlgebraicGeometry.Scheme.Etale.mk (𝟙 (D'.obj j)))))
+    (Θ' : M ⟶ E''.sheaf.obj.obj (op (AlgebraicGeometry.Scheme.Etale.mk (𝟙 c'.pt))))
     (hΘ : ∀ j, Function.Bijective (Θ j)) (hΘ' : Function.Bijective Θ')
     (hleg : ∀ j t, E''.legSection j (Θ j t) = Θ' (leg j t))
     (htrans : ∀ {j k : I'ᵒᵖ} (b : k ⟶ j),

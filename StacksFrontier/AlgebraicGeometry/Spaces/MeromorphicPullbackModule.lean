@@ -105,16 +105,18 @@ invertible module.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 open Stacks.PresheafOfModules.ChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The presheaf `𝒮_F⁻¹M` of sectionwise localizations of a sheaf of `𝒪_F`-modules: the
 extension of scalars of `M` along the canonical map `𝒪_F ⟶ 𝒮_F⁻¹𝒪_F` into the presheaf of
@@ -340,3 +342,4 @@ end FractionRule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -40,19 +40,21 @@ The meromorphic section of a global section is also natural in the module: a mor
 * [Stacks Project, Tag 0EN5](https://stacks.math.columbia.edu/tag/0EN5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The meromorphic section of a global section is natural in the module**: a morphism
 `φ : M ⟶ N` of `𝒪_F`-modules carries the meromorphic section of a global section `σ` of `M` to
@@ -114,3 +116,4 @@ theorem pullbackMeromorphicSection_globalSectionMeromorphic (σ : M.sections) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -133,24 +133,24 @@ proved for an arbitrary ideal `I` in
 `Stacks.Algebraization.exists_shortExact_adicCompletion_cohomology_whole` there. -/
 public theorem exists_shortExact_cohomology_limit_adicQuotients
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A)
-    {X : Scheme.{u}} [IsNoetherian X] (f : X ⟶ Spec (.of A))
-    (F : X.Modules) [F.IsCoherent]
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (f : X ⟶ Spec (.of A))
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hfinite : ∀ p : ℤ, Module.Finite A
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).obj
-        ((derivedGlobalSectionsOver f).obj
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj F))))
     (p : ℤ) :
     let T : ℕᵒᵖ ⥤ DerivedCategory (ModuleCat.{u} A) :=
       adicQuotientSystem (Stacks.Cohomology.FormalFunctions.baseIdealSheaf A I f) F ⋙
-        DerivedCategory.singleFunctor X.Modules 0 ⋙ derivedGlobalSectionsOver f
+        DerivedCategory.singleFunctor X.Modules 0 ⋙ AlgebraicGeometry.derivedGlobalSectionsOver f
     let H : ℤ → DerivedCategory (ModuleCat.{u} A) ⥤ ModuleCat.{u} A := fun q ↦
       DerivedCategory.homologyFunctor (ModuleCat.{u} A) q
     (∃ (i : CompletionSequences.firstDerivedLimit A (T ⋙ H (p - 1)) ⟶
-        (H p).obj ((derivedGlobalSectionsOver f).obj
+        (H p).obj ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj
             (limit (adicQuotientSystem
               (Stacks.Cohomology.FormalFunctions.baseIdealSheaf A I f) F)))))
-      (q : (H p).obj ((derivedGlobalSectionsOver f).obj
+      (q : (H p).obj ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj
             (limit (adicQuotientSystem
               (Stacks.Cohomology.FormalFunctions.baseIdealSheaf A I f) F)))) ⟶
@@ -163,14 +163,14 @@ public theorem exists_shortExact_cohomology_limit_adicQuotients
         (_ : C ⊣ (show ObjectProperty (DerivedCategory (ModuleCat.{u} A)) from
           fun L ↦ IsDerivedComplete I L).ι),
       Nonempty
-        ((H p).obj ((C.obj ((derivedGlobalSectionsOver f).obj
+        ((H p).obj ((C.obj ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
               ((DerivedCategory.singleFunctor X.Modules 0).obj F))).obj) ≅
           ModuleCat.of A (AdicCompletion I
-            ((H p).obj ((derivedGlobalSectionsOver f).obj
+            ((H p).obj ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
               ((DerivedCategory.singleFunctor X.Modules 0).obj F))))) := by
   intro T H
   set single := DerivedCategory.singleFunctor X.Modules 0
-  set D := derivedGlobalSectionsOver f
+  set D := AlgebraicGeometry.derivedGlobalSectionsOver f
   set S := adicQuotientSystem (Stacks.Cohomology.FormalFunctions.baseIdealSheaf A I f) F
   refine ⟨?_, ?_⟩
   · -- [Stacks, Tag 0A0K]: the ordinary limit of the adic quotient tower is its derived limit.
@@ -179,9 +179,9 @@ public theorem exists_shortExact_cohomology_limit_adicQuotients
         (Stacks.Cohomology.FormalFunctions.baseIdealSheaf A I f) F
     -- [Stacks, Tag 08U1]: derived global sections carry that to a derived limit in `D(A)`.
     obtain ⟨hprod, hlim⟩ :=
-      isDerivedLimit_map_derivedGlobalSectionsOver f (S ⋙ single) (single.obj (limit S)) hlimSheaf
+      AlgebraicGeometry.isDerivedLimit_map_derivedGlobalSectionsOver f (S ⋙ single) (single.obj (limit S)) hlimSheaf
     have hprod' : HasProduct fun n : ℕ ↦ T.obj ⟨n⟩ := hprod
-    have hlim' : IsDerivedLimit T (D.obj (single.obj (limit S))) := hlim
+    have hlim' : CategoryTheory.Pretriangulated.IsDerivedLimit T (D.obj (single.obj (limit S))) := hlim
     -- [Stacks, Tag 07KZ]: the Milnor short exact sequence of that derived limit.
     obtain ⟨-, hmilnor⟩ :=
       ModuleDerivedLimitTriangle.derivedLimit_iso_and_homology_shortExact.{u, u} A T
@@ -222,11 +222,11 @@ theorem carries no tag; it is exactly the transport along `hBLX` of
 `Completion/GeneralCohomologyAdicCompletion.lean`. -/
 public theorem exists_shortExact_adicCompletion_cohomology_of_forall_reflector
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A)
-    {X : Scheme.{u}} [IsNoetherian X] (f : X ⟶ Spec (.of A))
-    (F : X.Modules) [F.IsCoherent]
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (f : X ⟶ Spec (.of A))
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hfinite : ∀ p : ℤ, Module.Finite A
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).obj
-        ((derivedGlobalSectionsOver f).obj
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj F))))
     (hBLX : ∀ (C : DerivedCategory (ModuleCat.{u} A) ⥤
         (show ObjectProperty (DerivedCategory (ModuleCat.{u} A)) from
@@ -234,24 +234,24 @@ public theorem exists_shortExact_adicCompletion_cohomology_of_forall_reflector
         (_ : C ⊣ (show ObjectProperty (DerivedCategory (ModuleCat.{u} A)) from
           fun L ↦ IsDerivedComplete I L).ι),
       Nonempty
-        ((C.obj ((derivedGlobalSectionsOver f).obj
+        ((C.obj ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
             ((DerivedCategory.singleFunctor X.Modules 0).obj F))).obj ≅
-          (derivedGlobalSectionsOver f).obj
+          (AlgebraicGeometry.derivedGlobalSectionsOver f).obj
             ((DerivedCategory.singleFunctor X.Modules 0).obj
               (limit (adicQuotientSystem
                 (Stacks.Cohomology.FormalFunctions.baseIdealSheaf A I f) F)))))
     (p : ℤ) :
     let T : ℕᵒᵖ ⥤ DerivedCategory (ModuleCat.{u} A) :=
       adicQuotientSystem (Stacks.Cohomology.FormalFunctions.baseIdealSheaf A I f) F ⋙
-        DerivedCategory.singleFunctor X.Modules 0 ⋙ derivedGlobalSectionsOver f
+        DerivedCategory.singleFunctor X.Modules 0 ⋙ AlgebraicGeometry.derivedGlobalSectionsOver f
     let H : ℤ → DerivedCategory (ModuleCat.{u} A) ⥤ ModuleCat.{u} A := fun q ↦
       DerivedCategory.homologyFunctor (ModuleCat.{u} A) q
     ∃ (i : CompletionSequences.firstDerivedLimit A (T ⋙ H (p - 1)) ⟶
         ModuleCat.of A (AdicCompletion I
-          ((H p).obj ((derivedGlobalSectionsOver f).obj
+          ((H p).obj ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
             ((DerivedCategory.singleFunctor X.Modules 0).obj F)))))
       (q : ModuleCat.of A (AdicCompletion I
-          ((H p).obj ((derivedGlobalSectionsOver f).obj
+          ((H p).obj ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
             ((DerivedCategory.singleFunctor X.Modules 0).obj F)))) ⟶
         limit (T ⋙ H p))
       (w : i ≫ q = 0),

@@ -75,9 +75,11 @@ for injective ones: `RingHom.Flat.of_injective_of_isDiscreteValuationRing` and
 
 @[expose] public section
 
-open CategoryTheory NumberField PrimeSpectrum
+namespace Stacks
+open _root_.CategoryTheory NumberField _root_.PrimeSpectrum
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -86,14 +88,14 @@ noncomputable section
 variable (K L : Type u) [Field K] [Field L] [NumberField K] [NumberField L] [Algebra K L]
 
 /-- The morphism on spectra of rings of integers is finite. -/
-instance : IsFinite (ringOfIntegersSpecMap K L) :=
-  (IsFinite.SpecMap_iff _).2 (IsIntegralClosure.finite (𝓞 K) K L (𝓞 L))
+instance : AlgebraicGeometry.IsFinite (ringOfIntegersSpecMap K L) :=
+  (AlgebraicGeometry.IsFinite.SpecMap_iff _).2 (IsIntegralClosure.finite (𝓞 K) K L (𝓞 L))
 
 /-- The morphism on spectra of rings of integers is flat. -/
 @[stacks 024Z "the morphism Spec(O_L) -> Spec(O_K) is flat (on all of Spec(O_L), so in \
 particular on X)"]
-instance flat_ringOfIntegersSpecMap : Flat (ringOfIntegersSpecMap K L) :=
-  (HasRingHomProperty.Spec_iff (P := @Flat)).2
+instance flat_ringOfIntegersSpecMap : AlgebraicGeometry.Flat (ringOfIntegersSpecMap K L) :=
+  (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat)).2
     (RingHom.flat_algebraMap_iff.mpr inferInstance)
 
 /-- The points of `Spec(𝒪_L)` where `f : Spec(𝒪_L) → Spec(𝒪_K)` is unramified in the sense of
@@ -142,9 +144,9 @@ theorem stalkwiseUnramifiedAt_ringOfIntegersSpecMap_iff_isUnramifiedAt
 theorem isEtaleAt_ringOfIntegersSpecMap_of_isUnramifiedAt
     (q : PrimeSpectrum (𝓞 L)) (hq : Algebra.IsUnramifiedAt (𝓞 K) q.asIdeal) :
     IsEtaleAt (ringOfIntegersSpecMap K L) q :=
-  ⟨Flat.stalkMap (ringOfIntegersSpecMap K L) q,
+  ⟨AlgebraicGeometry.Flat.stalkMap (ringOfIntegersSpecMap K L) q,
     (stalkwiseUnramifiedAt_ringOfIntegersSpecMap_iff_isUnramifiedAt K L q).2 hq,
-    LocallyOfFiniteType.stalkMap (ringOfIntegersSpecMap K L) q⟩
+    AlgebraicGeometry.LocallyOfFiniteType.stalkMap (ringOfIntegersSpecMap K L) q⟩
 
 section Different
 
@@ -304,12 +306,12 @@ theorem zeroLocus_algebraDiscriminantIdeal :
   exact ⟨fun ⟨q, hq, h⟩ => ⟨q, h, hq⟩, fun ⟨q, h, hq⟩ => ⟨q, hq, h⟩⟩
 
 /-- `X`: the complement in `Spec(𝒪_L)` of the closed subset defined by the different. -/
-def differentOpen : (Scheme.Spec.obj (Opposite.op (CommRingCat.of (𝓞 L)))).Opens :=
+def differentOpen : (AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of (𝓞 L)))).Opens :=
   ⟨(zeroLocus (differentIdeal (𝓞 K) (𝓞 L) : Set (𝓞 L)))ᶜ,
     (isClosed_zeroLocus _).isOpen_compl⟩
 
 /-- `Y`: the complement in `Spec(𝒪_K)` of the closed subset defined by the discriminant. -/
-def discriminantOpen : (Scheme.Spec.obj (Opposite.op (CommRingCat.of (𝓞 K)))).Opens :=
+def discriminantOpen : (AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of (𝓞 K)))).Opens :=
   ⟨(zeroLocus (Stacks.Discriminant.algebraDiscriminantIdeal (𝓞 K) (𝓞 L) : Set (𝓞 K)))ᶜ,
     (isClosed_zeroLocus _).isOpen_compl⟩
 
@@ -318,9 +320,9 @@ morphism `X → Spec(𝒪_K)` is unramified; it is furthermore flat, and hence i
 @[stacks 024Z "the morphism X -> Spec(O_K) is unramified, flat, and hence etale"]
 theorem stalkwiseUnramified_flat_and_etale_differentOpen :
     StalkwiseUnramified ((differentOpen K L).ι ≫ ringOfIntegersSpecMap K L) ∧
-      Flat ((differentOpen K L).ι ≫ ringOfIntegersSpecMap K L) ∧
-        Etale ((differentOpen K L).ι ≫ ringOfIntegersSpecMap K L) := by
-  have hetale : Etale ((differentOpen K L).ι ≫ ringOfIntegersSpecMap K L) := by
+      AlgebraicGeometry.Flat ((differentOpen K L).ι ≫ ringOfIntegersSpecMap K L) ∧
+        AlgebraicGeometry.Etale ((differentOpen K L).ι ≫ ringOfIntegersSpecMap K L) := by
+  have hetale : AlgebraicGeometry.Etale ((differentOpen K L).ι ≫ ringOfIntegersSpecMap K L) := by
     rw [etale_iff_forall_isEtaleAt]
     intro x
     have hx : (x.val : PrimeSpectrum (𝓞 L)) ∉
@@ -330,7 +332,7 @@ theorem stalkwiseUnramified_flat_and_etale_differentOpen :
     change (((differentOpen K L).ι ≫ ringOfIntegersSpecMap K L).stalkMap x).hom.Flat ∧
       (((differentOpen K L).ι ≫ ringOfIntegersSpecMap K L).stalkMap x).hom.FormallyUnramified ∧
       (((differentOpen K L).ι ≫ ringOfIntegersSpecMap K L).stalkMap x).hom.EssFiniteType
-    rw [Scheme.Hom.stalkMap_comp]
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
     exact ⟨(@RingHom.RespectsIso.cancel_right_isIso _ RingHom.Flat.respectsIso _ _ _
         (ringOfIntegersSpecMap K L |>.stalkMap x.val) ((differentOpen K L).ι.stalkMap x)
         hiso).mpr h.1,
@@ -341,7 +343,7 @@ theorem stalkwiseUnramified_flat_and_etale_differentOpen :
         (ringOfIntegersSpecMap K L |>.stalkMap x.val) ((differentOpen K L).ι.stalkMap x)
         hiso).mpr h.2.2⟩
   exact ⟨⟨fun x ↦ ((etale_iff_forall_isEtaleAt _).mp hetale x).2.1⟩,
-    (Etale.iff_flat_and_formallyUnramified.mp hetale).1, hetale⟩
+    (AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified.mp hetale).1, hetale⟩
 
 /-- In a Galois extension, if one prime of `𝒪_L` above a prime of `𝒪_K` is unramified then so
 is every prime above it: the Galois group permutes them transitively, so they share their
@@ -407,22 +409,22 @@ theorem preimage_discriminantOpen_of_isGalois [IsGalois K L] :
 
 /-- The morphism `X → Y` is étale, because it is étale at every point of `X`. -/
 theorem etale_morphismRestrict_discriminantOpen [IsGalois K L] :
-    Etale (ringOfIntegersSpecMap K L ∣_ discriminantOpen K L) := by
+    AlgebraicGeometry.Etale (ringOfIntegersSpecMap K L ∣_ discriminantOpen K L) := by
   rw [etale_iff_forall_isEtaleAt]
   intro x
   have hx : (x.val : PrimeSpectrum (𝓞 L)) ∈ differentOpen K L := by
     rw [← preimage_discriminantOpen_of_isGalois K L]
     exact x.property
   have h := isEtaleAt_of_notMem_zeroLocus_differentIdeal K L x.val hx
-  have e := morphismRestrictStalkMap (ringOfIntegersSpecMap K L) (discriminantOpen K L) x
+  have e := AlgebraicGeometry.morphismRestrictStalkMap (ringOfIntegersSpecMap K L) (discriminantOpen K L) x
   exact ⟨(RingHom.Flat.respectsIso.arrow_mk_iso_iff e).mpr h.1,
     (RingHom.FormallyUnramified.respectsIso.arrow_mk_iso_iff e).mpr h.2.1,
     (RingHom.EssFiniteType.respectsIso.arrow_mk_iso_iff e).mpr h.2.2⟩
 
 /-- The morphism `Spec(𝒪_L) → Spec(𝒪_K)` is surjective: every prime of `𝒪_K` lies under a prime
 of `𝒪_L`, the extension being integral and injective. -/
-theorem surjective_ringOfIntegersSpecMap : Surjective (ringOfIntegersSpecMap K L) := by
-  rw [surjective_iff]
+theorem surjective_ringOfIntegersSpecMap : AlgebraicGeometry.Surjective (ringOfIntegersSpecMap K L) := by
+  rw [AlgebraicGeometry.surjective_iff]
   intro (p : PrimeSpectrum (𝓞 K))
   obtain ⟨Q, -, hQ, hQp⟩ := Ideal.exists_ideal_over_prime_of_isIntegral (S := 𝓞 L) p.asIdeal ⊥
     ((Ideal.comap_bot_of_injective _ (FaithfulSMul.algebraMap_injective (𝓞 K) (𝓞 L))).le.trans
@@ -431,15 +433,15 @@ theorem surjective_ringOfIntegersSpecMap : Surjective (ringOfIntegersSpecMap K L
 
 /-- The restriction of a surjective morphism over an open of its target is surjective. -/
 theorem surjective_morphismRestrict_ringOfIntegersSpecMap
-    (U : (Scheme.Spec.obj (Opposite.op (CommRingCat.of (𝓞 K)))).Opens) :
-    Surjective (ringOfIntegersSpecMap K L ∣_ U) := by
-  have hs := (surjective_iff _).mp (surjective_ringOfIntegersSpecMap K L)
-  rw [surjective_iff]
+    (U : (AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of (𝓞 K)))).Opens) :
+    AlgebraicGeometry.Surjective (ringOfIntegersSpecMap K L ∣_ U) := by
+  have hs := (AlgebraicGeometry.surjective_iff _).mp (surjective_ringOfIntegersSpecMap K L)
+  rw [AlgebraicGeometry.surjective_iff]
   rintro ⟨y, hy⟩
   obtain ⟨x, hx⟩ := hs y
   have hxU : x ∈ ringOfIntegersSpecMap K L ⁻¹ᵁ U := show ringOfIntegersSpecMap K L x ∈ U from
     hx ▸ hy
-  exact ⟨⟨x, hxU⟩, Subtype.ext ((morphismRestrict_base_coe _ U ⟨x, hxU⟩).trans hx)⟩
+  exact ⟨⟨x, hxU⟩, Subtype.ext ((AlgebraicGeometry.morphismRestrict_base_coe _ U ⟨x, hxU⟩).trans hx)⟩
 
 /-- If `L/K` is finite Galois and `Y` is the complement of the closed subset defined by the
 discriminant in `Spec(𝒪_K)`, then the preimage of `Y` is the complement `X` of the closed subset
@@ -449,9 +451,9 @@ surjective: a finite étale covering. -/
 surjective): a finite etale covering"]
 theorem isFinite_and_etale_morphismRestrict_discriminantOpen [IsGalois K L] :
     ringOfIntegersSpecMap K L ⁻¹ᵁ discriminantOpen K L = differentOpen K L ∧
-      IsFinite (ringOfIntegersSpecMap K L ∣_ discriminantOpen K L) ∧
-        Etale (ringOfIntegersSpecMap K L ∣_ discriminantOpen K L) ∧
-          Surjective (ringOfIntegersSpecMap K L ∣_ discriminantOpen K L) :=
+      AlgebraicGeometry.IsFinite (ringOfIntegersSpecMap K L ∣_ discriminantOpen K L) ∧
+        AlgebraicGeometry.Etale (ringOfIntegersSpecMap K L ∣_ discriminantOpen K L) ∧
+          AlgebraicGeometry.Surjective (ringOfIntegersSpecMap K L ∣_ discriminantOpen K L) :=
   ⟨preimage_discriminantOpen_of_isGalois K L, inferInstance,
     etale_morphismRestrict_discriminantOpen K L,
     surjective_morphismRestrict_ringOfIntegersSpecMap K L _⟩
@@ -461,3 +463,4 @@ end Different
 end
 
 end AlgebraicGeometry
+end Stacks

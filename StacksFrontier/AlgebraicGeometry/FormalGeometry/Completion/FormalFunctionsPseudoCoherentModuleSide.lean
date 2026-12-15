@@ -82,7 +82,7 @@ discharged at the tag's generality — is out of date:
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.Cohomology.HypercohomologyEdge
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.HypercohomologyEdge
 
 universe u
 
@@ -157,7 +157,7 @@ together with the finiteness of the `H^n(U, K)`; the second equality is \
 public theorem homology_derivedCompletion_derivedSections_iso_adicCompletion
     (X : Scheme.{u}) [IsLocallyNoetherian X] (𝓘 : X.IdealSheafData)
     (K : DerivedCategory X.Modules)
-    (hK : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K)
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K)
     (U : X.affineOpens) (p : ℤ) :
     let P : ObjectProperty (DerivedCategory (ModuleCat.{u} Γ(X, U.val))) :=
       fun L ↦ IsDerivedComplete (𝓘.ideal U) L
@@ -195,7 +195,7 @@ note. -/
 public theorem exists_adjunction_and_homology_derivedSections_derivedCompletion_iso_adicCompletion
     (X : Scheme.{u}) [IsLocallyNoetherian X] (𝓘 : X.IdealSheafData)
     (K Kc : DerivedCategory X.Modules)
-    (hK : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K)
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K)
     (U : X.affineOpens) (p : ℤ) :
     let P : ObjectProperty (DerivedCategory (ModuleCat.{u} Γ(X, U.val))) :=
       fun L ↦ IsDerivedComplete (𝓘.ideal U) L
@@ -233,7 +233,7 @@ for every such `C`. -/
 public theorem exists_adjunction_and_adicCompletion_homology_derivedSections_iso_derivedCompletion
     (X : Scheme.{u}) [IsLocallyNoetherian X] (𝓘 : X.IdealSheafData)
     (K : DerivedCategory X.Modules)
-    (hK : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K)
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K)
     (U : X.affineOpens) (p : ℤ) :
     let P : ObjectProperty (DerivedCategory (ModuleCat.{u} Γ(X, U.val))) :=
       fun L ↦ IsDerivedComplete (𝓘.ideal U) L

@@ -149,7 +149,7 @@ left exact, so `Stacks.RightDerivedPlus.rightDerivedPlusZeroIso` applies to it. 
 written `((0 : ℕ) : ℤ)` because that is the shape in which the statements of
 `TensorComparison.lean` take it. -/
 abbrev directImageZeroIso :
-    ((Scheme.Modules.pushforward f).rightDerivedPlus ((0 : ℕ) : ℤ)) ≅
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) ((0 : ℕ) : ℤ))) ≅
       Scheme.Modules.pushforward f :=
   rightDerivedPlusZeroIso (Scheme.Modules.pushforward f)
 
@@ -158,7 +158,7 @@ abbrev directImageZeroIso :
 normalisation applied to its source. -/
 abbrev tensorMapZeroFactor :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf).obj
-        (((Scheme.Modules.pushforward f).rightDerivedPlus ((0 : ℕ) : ℤ)).obj F)).obj G ⟶
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) ((0 : ℕ) : ℤ))).obj F)).obj G ⟶
       (Scheme.Modules.pushforward f).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).obj F).obj
           ((Scheme.Modules.pullback f).obj G)) := by
@@ -180,8 +180,8 @@ modules: the adjoint transpose of the pullback tensor comparison, read through t
 normalisation on both sides. -/
 def higherDirectImageTensorMapZero :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf).obj
-        (((Scheme.Modules.pushforward f).rightDerivedPlus ((0 : ℕ) : ℤ)).obj F)).obj G ⟶
-      ((Scheme.Modules.pushforward f).rightDerivedPlus ((0 : ℕ) : ℤ)).obj
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) ((0 : ℕ) : ℤ))).obj F)).obj G ⟶
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) ((0 : ℕ) : ℤ))).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).obj F).obj
           ((Scheme.Modules.pullback f).obj G)) :=
   tensorMapZeroFactor f F G ≫
@@ -257,11 +257,11 @@ identification of its inverse with the canonical map, so that the identification
 morphism and not by an unspecified isomorphism of objects. -/
 def higherDirectImageTensorIsoZero
     (h : IsIso (projectionFormulaMap f.toLRSHom.toShHom F G)) :
-    { e : ((Scheme.Modules.pushforward f).rightDerivedPlus ((0 : ℕ) : ℤ)).obj
+    { e : ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) ((0 : ℕ) : ℤ))).obj
           (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).obj F).obj
             ((Scheme.Modules.pullback f).obj G)) ≅
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf).obj
-          (((Scheme.Modules.pushforward f).rightDerivedPlus ((0 : ℕ) : ℤ)).obj F)).obj G //
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) ((0 : ℕ) : ℤ))).obj F)).obj G //
       e.inv = higherDirectImageTensorMapZero f F G } :=
   haveI : IsIso (higherDirectImageTensorMapZero f F G) :=
     isIso_higherDirectImageTensorMapZero f F G h
@@ -277,11 +277,11 @@ The canonicity condition is the only hypothesis that is not discharged somewhere
 def topDirectImageTensorComparisonZero
     (hc : IsHigherDirectImageTensorMap f F G 0 (higherDirectImageTensorMapZero f F G))
     (h : IsIso (projectionFormulaMap f.toLRSHom.toShHom F G)) :
-    { e : ((Scheme.Modules.pushforward f).rightDerivedPlus ((0 : ℕ) : ℤ)).obj
+    { e : ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) ((0 : ℕ) : ℤ))).obj
           (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).obj F).obj
             ((Scheme.Modules.pullback f).obj G)) ≅
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf).obj
-          (((Scheme.Modules.pushforward f).rightDerivedPlus ((0 : ℕ) : ℤ)).obj F)).obj G //
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) ((0 : ℕ) : ℤ))).obj F)).obj G //
       IsHigherDirectImageTensorMap f F G 0 e.inv } :=
   haveI : IsIso (higherDirectImageTensorMapZero f F G) :=
     isIso_higherDirectImageTensorMapZero f F G h

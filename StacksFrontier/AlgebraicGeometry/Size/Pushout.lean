@@ -34,20 +34,22 @@ site.
 * [Stacks Project, Tag 07VX](https://stacks.math.columbia.edu/tag/07VX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits Cardinal Stacks.Thickenings
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Stacks.Thickenings
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X X' Y Q : Scheme.{u}} {i : X ⟶ X'} {f : X ⟶ Y} {A : X' ⟶ Q} {B : Y ⟶ Q}
+variable {X X' Y Q : AlgebraicGeometry.Scheme.{u}} {i : X ⟶ X'} {f : X ⟶ Y} {A : X' ⟶ Q} {B : Y ⟶ Q}
 
 /-- On every open `U` of the canonical pushout of a thickening and an affine morphism, a
 section is determined by its restrictions to the two preimages of `U`. -/
 theorem Scheme.pushout_app_injective (i : X ⟶ X') (f : X ⟶ Y) (hi : IsThickening i)
-    [IsAffineHom f] [HasPushout i f] (U : (pushout i f).Opens) :
+    [AlgebraicGeometry.IsAffineHom f] [HasPushout i f] (U : (pushout i f).Opens) :
     Function.Injective fun s : Γ(pushout i f, U) =>
       ((pushout.inr i f).app U s, (pushout.inl i f).app U s) := by
   intro s t hst
@@ -60,23 +62,23 @@ theorem Scheme.pushout_app_injective (i : X ⟶ X') (f : X ⟶ Y) (hi : IsThicke
 thickening, `f : X ⟶ Y` is affine and `Q` carries a pushout square, then
 `size Q ≤ max (2 ^ 2 ^ size Y) (2 ^ size Y * 2 ^ size X')`. -/
 theorem Scheme.size_le_of_isPushout_of_isThickening (hpo : IsPushout i f A B)
-    (hi : IsThickening i) [IsAffineHom f] :
-    Q.size ≤ max ((2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ Y.size)
-      ((2 : Cardinal.{u}) ^ Y.size * (2 : Cardinal.{u}) ^ X'.size) := by
+    (hi : IsThickening i) [AlgebraicGeometry.IsAffineHom f] :
+    (size Q) ≤ max ((2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ (size Y))
+      ((2 : Cardinal.{u}) ^ (size Y) * (2 : Cardinal.{u}) ^ (size X')) := by
   have : HasPushout i f := hpo.hasPushout
   rw [Scheme.size_congr hpo.isoPushout]
   refine Scheme.size_le_of_bounds ?_ ?_ ?_
-  · exact le_max_of_le_left (Y.aleph0_le_size.trans
+  · exact le_max_of_le_left ((aleph0_le_size Y).trans
       ((cantor _).le.trans (cantor _).le))
-  · refine le_max_of_le_left ((pushout i f).mk_affineOpens_le_two_pow.trans
+  · refine le_max_of_le_left ((mk_affineOpens_le_two_pow (pushout i f)).trans
       (power_le_power_left two_ne_zero ?_))
     exact (mk_le_of_surjective (Stacks.Pushout.pushout_inr_isThickening' i f hi).2).trans
-      Y.mk_le_two_pow_size
+      (mk_le_two_pow_size Y)
   · intro U
     refine le_max_of_le_right ((mk_le_of_injective
       (Scheme.pushout_app_injective i f hi U.val)).trans ?_)
     rw [mk_prod, lift_id, lift_id]
-    exact mul_le_mul' (Y.mk_sections_le_two_pow_size _) (X'.mk_sections_le_two_pow_size _)
+    exact mul_le_mul' ((mk_sections_le_two_pow_size Y _)) ((mk_sections_le_two_pow_size X' _))
 
 /-- **A pushout along a thickening and an affine morphism stays below a strong limit cutoff.**
 If `size Y < κ` and `size X' < κ` for a strong limit cardinal `κ`, then `size Q < κ` for every
@@ -84,10 +86,11 @@ scheme `Q` carrying the pushout square of a thickening `i : X ⟶ X'` and an aff
 `f : X ⟶ Y`. -/
 theorem Scheme.size_lt_of_isPushout_of_isThickening_of_isStrongPrelimit {κ : Cardinal.{u}}
     (hsl : Cardinal.IsStrongPrelimit κ) (hpo : IsPushout i f A B) (hi : IsThickening i)
-    [IsAffineHom f] (hY : Y.size < κ) (hX' : X'.size < κ) : Q.size < κ :=
+    [AlgebraicGeometry.IsAffineHom f] (hY : (size Y) < κ) (hX' : (size X') < κ) : (size Q) < κ :=
   (Scheme.size_le_of_isPushout_of_isThickening hpo hi).trans_lt <| max_lt (hsl (hsl hY))
-    (Cardinal.mul_lt_of_lt (Y.aleph0_le_size.trans hY.le) (hsl hY) (hsl hX'))
+    (Cardinal.mul_lt_of_lt ((aleph0_le_size Y).trans hY.le) (hsl hY) (hsl hX'))
 
 end AlgebraicGeometry
 
 end
+end Stacks

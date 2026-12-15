@@ -51,9 +51,11 @@ Coefficients are extracted from the source by `srcCoeff`, built from the monomia
 
 @[expose] public section
 
+namespace Stacks
 open RingTheory.Sequence
 
 namespace RingTheory.Sequence
+open scoped _root_.RingTheory
 
 variable {R : Type*} [CommRing R] {c : ℕ}
 
@@ -225,3 +227,4 @@ lemma exists_coeff_mem_of_mem_smul_Jid {v : Fin c → R} {m : Ideal R} {z : R}
     simp [← Finset.sum_add_distrib, add_mul]
 
 end RingTheory.Sequence
+end Stacks

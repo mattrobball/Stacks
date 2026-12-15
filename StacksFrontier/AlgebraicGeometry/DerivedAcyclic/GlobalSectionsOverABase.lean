@@ -32,15 +32,17 @@ isomorphic functors are invertible on exactly the same objects.
 * [Stacks Project, Tag 0G9P](https://stacks.math.columbia.edu/tag/0G9P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology (sectionsFunctor)
 open Stacks.Cohomology.SiteCohomologyPresheaf
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **Right derived functors of isomorphic functors are invertible at the same objects.** The
 isomorphism of right derived functors induced by `τ` is compatible with the two units, so
@@ -52,9 +54,9 @@ theorem isIso_rightDerivedUnit_app_of_iso {C D H : Type*}
     [RF.IsRightDerivedFunctor α W] [RF'.IsRightDerivedFunctor α' W]
     (τ : F ≅ F') (Z : C) (h : IsIso (α.app Z)) :
     IsIso (α'.app Z) := by
-  have key := rightDerivedNatTrans_app RF RF' α α' W τ.hom Z
-  have hnat : IsIso ((rightDerivedNatTrans RF RF' α α' W τ.hom).app (L.obj Z)) :=
-    inferInstanceAs (IsIso ((rightDerivedNatIso RF RF' α α' W τ).hom.app (L.obj Z)))
+  have key := Functor.rightDerivedNatTrans_app RF RF' α α' W τ.hom Z
+  have hnat : IsIso ((Functor.rightDerivedNatTrans RF RF' α α' W τ.hom).app (L.obj Z)) :=
+    inferInstanceAs (IsIso ((Functor.rightDerivedNatIso RF RF' α α' W τ).hom.app (L.obj Z)))
   have : IsIso (τ.hom.app Z ≫ α'.app Z) := by
     rw [← key]
     infer_instance
@@ -63,15 +65,16 @@ theorem isIso_rightDerivedUnit_app_of_iso {C D H : Type*}
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A))
 
 /-- Restriction of scalars along `A ≅ Γ(Spec A, 𝒪) ⟶ Γ(X, 𝒪_X)`. Composing global sections with
 it is `A`-linear global sections `AlgebraicGeometry.globalSectionsOver`. -/
 abbrev restrictScalarsOver : ModuleCat.{u} Γ(X, ⊤) ⥤ ModuleCat.{u} A :=
-  ModuleCat.restrictScalars (((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ f.appTop).hom)
+  ModuleCat.restrictScalars (((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ f.appTop).hom)
 
 /-- Restriction of scalars to `A` preserves finite limits. -/
 instance preservesFiniteLimits_restrictScalarsOver :
@@ -89,7 +92,7 @@ global sections.** This is [Stacks, Tag 0G9P] over a base ring: the canonical co
 theorem isIso_derivedGlobalSectionsOverUnit_app_of_termwise_acyclic
     [CompactSpace (X : Type u)] [QuasiSeparatedSpace (X : Type u)]
     (K : CochainComplex X.Modules ℤ) (hqc : ∀ n, (K.X n).IsQuasicoherent)
-    (hacyclic : ∀ n, (sectionsFunctor X ⊤).rightAcyclic (K.X n)) :
+    (hacyclic : ∀ n, (CategoryTheory.Functor.rightAcyclic (sectionsFunctor X ⊤) (K.X n))) :
     IsIso ((derivedGlobalSectionsOverUnit f).app
       ((HomotopyCategory.quotient X.Modules (ComplexShape.up ℤ)).obj K)) := by
   let W := HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)
@@ -105,10 +108,11 @@ theorem isIso_derivedGlobalSectionsOverUnit_app_of_termwise_acyclic
     rw [totalRightDerivedCompUnit_app]
     exact Functor.map_isIso _ _
   have := isRightDerivedFunctor_totalRightDerived_comp Fh T.mapDerivedCategory
-  exact Functor.isIso_rightDerivedUnit_app_of_iso _ _
+  exact CategoryTheory.Functor.isIso_rightDerivedUnit_app_of_iso _ _
     (totalRightDerivedCompUnit Fh T.mapDerivedCategory) (derivedGlobalSectionsOverUnit f) W
     (mapDerivedCategorySourceIso (sectionsFunctor X ⊤) T) _ hcomp
 
 end AlgebraicGeometry
 
 end
+end Stacks

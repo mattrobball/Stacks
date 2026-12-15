@@ -52,13 +52,15 @@ scheme theory of `V` over itself, and of every scheme locally of finite type ove
 * [Stacks Project, Tag 0EDT](https://stacks.math.columbia.edu/tag/0EDT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Topology
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -69,9 +71,9 @@ atlas by a locally Noetherian scheme, and for a represented space that is a prop
 representing scheme, Stacks 03E8. -/
 theorem isLocallyNoetherian_of_isGood_yoneda {V : BigFppfOver D.site D.base D.base_mem}
     (sY : yoneda.obj V ⟶ D.space) (hY : D.IsGood sY) :
-    IsLocallyNoetherian ((BigFppfOver.toScheme D.site D.base D.base_mem).obj V) :=
+    AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme D.site D.base D.base_mem).obj V) :=
   (exists_atlas_iff_of_representable D.site D.base D.base_mem (yoneda.obj V)
-    (fun T : Scheme.{u} => IsLocallyNoetherian T) V (Iso.refl _)).1
+    (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) V (Iso.refl _)).1
     (hasEtaleLocalProperty_isLocallyNoetherian_of_isGood D sY hY)
 
 /-- The scheme representing a good space is universally catenary: the space is universally
@@ -79,7 +81,7 @@ catenary, being locally of finite type over the universally catenary base, Stack
 identity is an étale chart of it. -/
 theorem isUniversallyCatenary_of_isGood_yoneda {V : BigFppfOver D.site D.base D.base_mem}
     (sY : yoneda.obj V ⟶ D.space) (hY : D.IsGood sY)
-    [IsLocallyNoetherian ((BigFppfOver.toScheme D.site D.base D.base_mem).obj V)] :
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme D.site D.base D.base_mem).obj V)] :
     Scheme.IsUniversallyCatenary ((BigFppfOver.toScheme D.site D.base D.base_mem).obj V) :=
   isUniversallyCatenary_chart_of_isUniversallyCatenary D.site D.base D.base_mem hY.1
     (isUniversallyCatenary_of_isLocallyOfFiniteType D.site D.base D.base_mem D.isAlgebraicSpace
@@ -127,7 +129,7 @@ theorem isDeltaCompatible_representedChowSituation {V : BigFppfOver D.site D.bas
 /-- The relative transcendence degree, Stacks 04NM, of the morphism of represented spaces
 induced by a morphism of schemes `g`, at a point, is the transcendence degree of the residue
 field extension of `g` at the corresponding point: read it on the identity charts. -/
-theorem hasTranscendenceDegreeAt_yoneda_map (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem hasTranscendenceDegreeAt_yoneda_map (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {U V : BigFppfOver B S hS} (g : U ⟶ V)
     (x : points B S hS (yoneda.obj U)) :
     HasTranscendenceDegreeAt B S hS (yoneda.map g) x
@@ -153,8 +155,8 @@ law on the scheme side. -/
 theorem IsDeltaCompatible.comp {U V : BigFppfOver D.site D.base D.base_mem}
     {sY : yoneda.obj V ⟶ D.space} (hY : D.IsGood sY) {C : Stacks.Chow.ChowSituation.{u}}
     {t₀ : (BigFppfOver.toScheme D.site D.base D.base_mem).obj V ⟶ C.S}
-    [LocallyOfFiniteType t₀] (h : IsDeltaCompatible D V sY C t₀) (g : U ⟶ V)
-    [LocallyOfFiniteType ((BigFppfOver.toScheme D.site D.base D.base_mem).map g)] :
+    [AlgebraicGeometry.LocallyOfFiniteType t₀] (h : IsDeltaCompatible D V sY C t₀) (g : U ⟶ V)
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme D.site D.base D.base_mem).map g)] :
     IsDeltaCompatible D U (yoneda.map g ≫ sY) C
       ((BigFppfOver.toScheme D.site D.base D.base_mem).map g ≫ t₀) := by
   intro x
@@ -187,7 +189,7 @@ morphism of schemes locally of finite type. Then the scheme `U` with `g` into th
 theorem isDeltaCompatible_representedChowSituation_comp
     {U V : BigFppfOver D.site D.base D.base_mem} (sY : yoneda.obj V ⟶ D.space)
     (hY : D.IsGood sY) (g : U ⟶ V)
-    [LocallyOfFiniteType ((BigFppfOver.toScheme D.site D.base D.base_mem).map g)] :
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme D.site D.base D.base_mem).map g)] :
     IsDeltaCompatible D U (yoneda.map g ≫ sY) (representedChowSituation D sY hY)
       ((BigFppfOver.toScheme D.site D.base D.base_mem).map g) := by
   have h := (isDeltaCompatible_representedChowSituation D sY hY).comp hY g
@@ -196,3 +198,4 @@ theorem isDeltaCompatible_representedChowSituation_comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

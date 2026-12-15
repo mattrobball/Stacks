@@ -163,8 +163,8 @@ theorem tensorPowerIsoPowObj_succ (L : X.Modules) (n : ℕ) :
 the reindexing: on a nonempty open where the coherent module `ℱ` on an integral locally
 Noetherian scheme is invertible, the reflexive powers of [Stacks, Tag 0EBN] are the powers
 [Stacks, Tag 01PW] is stated for. -/
-def restrictReflexivePowerIsoPowObj (F : X.Modules) (V : X.Opens) [IsIntegral X]
-    [IsLocallyNoetherian X] (hF : _root_.SheafOfModules.IsCoherent F) [Nonempty V.toScheme]
+def restrictReflexivePowerIsoPowObj (F : X.Modules) (V : X.Opens) [AlgebraicGeometry.IsIntegral X]
+    [IsLocallyNoetherian X] (hF : Root.SheafOfModules.IsCoherent F) [Nonempty V.toScheme]
     (hV : Stacks.SheafOfModules.IsInvertible V.toScheme.sheaf.obj
       V.toScheme.ringCatSheaf.property ((Scheme.Modules.restrictFunctor V.ι).obj F)) (n : ℕ) :
     (Scheme.Modules.restrictFunctor V.ι).obj (reflexivePower F (n + 1)) ≅

@@ -44,7 +44,7 @@ a fibre product of a big site. -/
 theorem exists_etale_slice_cover_of_unramified_pair (B : BigFppfSite.{u}) {E W : Scheme.{u}}
     (hE : B.Contains E) (hW : B.Contains W) (s t : E ⟶ W) [Smooth s] [Smooth t]
     (hDM : ∀ e : E, UnramifiedAt (pullback.lift s t (terminal.hom_ext _ _) :
-      E ⟶ pullback (terminal.from W) (terminal.from W)) e) :
+      E ⟶ Limits.pullback (terminal.from W) (terminal.from W)) e) :
     ∃ (Z P : Scheme.{u}) (ι : Z ⟶ W), B.Contains Z ∧ B.Contains P ∧
       ∀ (EZ : Scheme.{u}) (pr₁ : EZ ⟶ E) (pr₂ : EZ ⟶ Z), IsPullback pr₁ pr₂ s ι →
         ∃ p : P ⟶ EZ, Etale p ∧ Etale (p ≫ pr₁ ≫ t) ∧ Function.Surjective (p ≫ pr₂).base ∧
@@ -52,23 +52,23 @@ theorem exists_etale_slice_cover_of_unramified_pair (B : BigFppfSite.{u}) {E W :
   classical
   choose Y P ι p hmono hp het hsurj hx using
     fun e : E => exists_etale_slice_of_unramified_pair s t hDM e
-  let ιZ : (∐ Y) ⟶ W := Sigma.desc ι
-  let m : ∀ e, pullback s (ι e) ⟶ pullback s ιZ := fun e =>
+  let ιZ : (∐ Y) ⟶ W := Limits.Sigma.desc ι
+  let m : ∀ e, Limits.pullback s (ι e) ⟶ Limits.pullback s ιZ := fun e =>
     pullback.map s (ι e) s ιZ (𝟙 E) (Sigma.ι Y e) (𝟙 W) (by simp) (by simp [ιZ])
   have hm : ∀ e, IsOpenImmersion (m e) := fun e => by dsimp only [m]; infer_instance
   have hmfst : ∀ e, m e ≫ pullback.fst s ιZ = pullback.fst s (ι e) := fun e => by simp [m]
   have hmsnd : ∀ e, m e ≫ pullback.snd s ιZ = pullback.snd s (ι e) ≫ Sigma.ι Y e :=
     fun e => by simp [m]
-  let pZ : (∐ P) ⟶ pullback s ιZ := Sigma.desc fun e => p e ≫ m e
+  let pZ : (∐ P) ⟶ Limits.pullback s ιZ := Limits.Sigma.desc fun e => p e ≫ m e
   have hpZ : ∀ e, Sigma.ι P e ≫ pZ = p e ≫ m e := fun e => by simp [pZ]
   -- the size bound
-  let μ : Cardinal.{u} := (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ max E.size W.size)
+  let μ : Cardinal.{u} := (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ max (AlgebraicGeometry.Scheme.size E) (AlgebraicGeometry.Scheme.size W))
   have hμ : μ < B.cutoff :=
     B.cutoff_isStrongPrelimit (B.cutoff_isStrongPrelimit (max_lt hE hW))
-  have hℵ : ℵ₀ ≤ μ := E.aleph0_le_size.trans ((le_max_left _ _).trans
+  have hℵ : ℵ₀ ≤ μ := (AlgebraicGeometry.Scheme.aleph0_le_size E).trans ((le_max_left _ _).trans
     ((cantor _).le.trans (cantor _).le))
-  have hle : ∀ {X : Scheme.{u}}, X.size ≤ max E.size W.size →
-      (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ X.size) ≤ μ := fun h =>
+  have hle : ∀ {X : Scheme.{u}}, (AlgebraicGeometry.Scheme.size X) ≤ max (AlgebraicGeometry.Scheme.size E) (AlgebraicGeometry.Scheme.size W) →
+      (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ (AlgebraicGeometry.Scheme.size X)) ≤ μ := fun h =>
     power_le_power_left two_ne_zero (power_le_power_left two_ne_zero h)
   have hK : #E ≤ μ := (mk_scheme_le_two_power_size E).trans
     ((cantor _).le.trans (hle (le_max_left _ _)))
@@ -99,7 +99,7 @@ theorem exists_etale_slice_cover_of_unramified_pair (B : BigFppfSite.{u}) {E W :
       have := hp e
       have := hm e
       infer_instance
-  · have h : pZ ≫ pullback.fst s ιZ ≫ t = Sigma.desc fun e => p e ≫ pullback.fst s (ι e) ≫ t := by
+  · have h : pZ ≫ pullback.fst s ιZ ≫ t = Limits.Sigma.desc fun e => p e ≫ pullback.fst s (ι e) ≫ t := by
       refine Sigma.hom_ext _ _ fun e => ?_
       rw [Sigma.ι_comp_desc, reassoc_of% (hpZ e), reassoc_of% (hmfst e)]
     rw [h]

@@ -15,6 +15,7 @@ vanishes for every `n`, and `𝒪_{Y'}` is a weak generator of `D_QCoh(𝒪_{Y'}
 * `AlgebraicGeometry.Space.isIso_of_isIso_derivedModulePushforward_map`
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_qcohDerived
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -23,15 +24,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {Y Y' : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {Y Y' : AlgebraicSpaces B S hS}
 
 /-- **`Rg_*` reflects isomorphisms of `D_QCoh` out of an affine algebraic space.**  For
 `g : Y' ⟶ Y` with `Y'` affine, a morphism `φ` of `D_QCoh(𝒪_{Y'})` is an isomorphism as soon as
@@ -75,3 +77,4 @@ theorem isIso_of_isIso_derivedModulePushforward_map (g : Y' ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

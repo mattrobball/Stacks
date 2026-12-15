@@ -74,9 +74,10 @@ the standard model, forced by `Dualizing.IsNormalizedDualizingComplex`.
 * [Stacks Project, Tag 0AWX](https://stacks.math.columbia.edu/tag/0AWX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory StacksDraft.DerivedHom
+open _root_.CategoryTheory StacksDraft.DerivedHom
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEquiv_symm
@@ -435,3 +436,4 @@ public theorem exists_addEquiv_hom_homology_derivedTensor_matlisDual
 end Dualizing
 
 end
+end Stacks

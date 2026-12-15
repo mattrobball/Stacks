@@ -50,18 +50,20 @@ is stated here together with the equivalence of the tag's three conditions.
 * [Stacks Project, Tag 0A4H](https://stacks.math.columbia.edu/tag/0A4H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- A point mapped along `α` and then `β` lies in the range of the points map of `α ≫ β`. -/
 private theorem mem_range_pointsMap_comp {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -87,10 +89,10 @@ theorem exists_isRepresentable_isOpenSubspace_of_localRingDimension_eq_zero
   obtain ⟨W, b, hWaff, hbEt, w, hw⟩ := exists_affine_etale_chart_at_point B S hS F hF x
   have hb : IsEtale B S hS b := isEtale_of_presheaf_etale B S hS hbEt
   have hWalg : IsAlgebraicSpace B S hS (yoneda.obj W) :=
-    _root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS W
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hWaff
+    isAlgebraicSpace_yoneda B S hS W
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hWaff
   have hWqs : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj W) :=
-    quasiSeparatedSpace_of_isAffine _
+    AlgebraicGeometry.quasiSeparatedSpace_of_isAffine _
   have hfib : {y : points B S hS (yoneda.obj W) |
       pointsMap B S hS (yoneda.obj W) b y = x}.Finite :=
     ((isDecentSpace_iff_hasFiniteChartAndRelationFibersAtEveryPoint B S hS F hF).mp hdec x
@@ -125,7 +127,7 @@ theorem exists_isRepresentable_isOpenSubspace_of_localRingDimension_eq_zero
       (presheaf_etale_of_isEtale B S hS hχEt)
   have hV'alg : IsAlgebraicSpace B S hS V'.toFunctor := hV'open.1
   have hψfin : IsFinite B S hS ψ :=
-    isFinite_of_isPullback B S hS (isPullback_id_of_comp_mono ψ V'.ι hψχ) hχfin
+    isFinite_of_isPullback B S hS (CategoryTheory.Limits.isPullback_id_of_comp_mono ψ V'.ι hψχ) hχfin
   obtain ⟨uU, huU⟩ := hfibsub (show pointsMap B S hS (yoneda.obj W) b w = x from hw)
   have hxVx : pointsMap B S hS V.toFunctor V.ι (pointsMap B S hS U.toFunctor g uU) = x := by
     rw [← pointsMap_comp_apply, hcomm, pointsMap_comp_apply, huU, hw]
@@ -191,3 +193,4 @@ theorem tfae_localRingDimension_eq_zero_and_exists_isRepresentable_isOpenSubspac
 end AlgebraicGeometry.Space
 
 end
+end Stacks

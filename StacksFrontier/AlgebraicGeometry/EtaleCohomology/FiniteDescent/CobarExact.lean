@@ -171,14 +171,14 @@ retained: the degree-`0` component of the homotopy equivalence is the `L`-image 
 augmentation of the cobar resolution. That is what identifies the degree-`0` spot of the
 contraction with the unit of the adjunction. -/
 public theorem exists_homotopyEquiv_hom_f_zero (Z : SimplicialObject.Augmented Aᵒᵖ)
-    (h : ∀ n : ℕ, Z.left.obj (op ⦋n⦌) = ((mnd L R).op.iterate (n + 1)).obj (op X))
+    (h : ∀ n : ℕ, Z.left.obj (op ⦋n⦌) = ((CategoryTheory.Functor.iterate (mnd L R).op (n + 1))).obj (op X))
     (hZ : Z.right = op X)
     (hδ : ∀ (n : ℕ) (j : Fin (n + 2)),
       Z.left.δ j = eqToHom (h (n + 1)) ≫
-        (Godement.face (cod adj) (n + 1) j).app (op X) ≫ eqToHom (h n).symm)
+        (CategoryTheory.Godement.face (cod adj) (n + 1) j).app (op X) ≫ eqToHom (h n).symm)
     (hσ : ∀ (n : ℕ) (j : Fin (n + 1)),
       Z.left.σ j = eqToHom (h n) ≫
-        (Godement.degeneracy (cos adj) n j).app (op X) ≫ eqToHom (h (n + 1)).symm)
+        (CategoryTheory.Godement.degeneracy (cos adj) n j).app (op X) ≫ eqToHom (h (n + 1)).symm)
     (hhom : Z.hom.app (op ⦋0⦌) = eqToHom (h 0) ≫ (cod adj).app (op X) ≫ eqToHom hZ.symm) :
     ∃ he : HomotopyEquiv
       (AlternatingFaceMapComplex.obj (SimplicialObject.Augmented.drop.obj
@@ -188,9 +188,9 @@ public theorem exists_homotopyEquiv_hom_f_zero (Z : SimplicialObject.Augmented A
       he.hom.f 0 = L.op.map (Z.hom.app (op ⦋0⦌)) :=
   ⟨(extraDegeneracy adj X ((SimplicialObject.Augmented.whiskeringObj Aᵒᵖ Bᵒᵖ L.op).obj Z)
       (fun n => congrArg L.op.obj (h n)) (congrArg L.op.obj hZ)
-      (fun n j => Godement.Prep.map_eq_eqToHom_comp L.op (hδ n j))
-      (fun n j => Godement.Prep.map_eq_eqToHom_comp L.op (hσ n j))
-      ((Category.comp_id _).trans (Godement.Prep.map_eq_eqToHom_comp L.op hhom))).homotopyEquiv,
+      (fun n j => CategoryTheory.Godement.Prep.map_eq_eqToHom_comp L.op (hδ n j))
+      (fun n j => CategoryTheory.Godement.Prep.map_eq_eqToHom_comp L.op (hσ n j))
+      ((Category.comp_id _).trans (CategoryTheory.Godement.Prep.map_eq_eqToHom_comp L.op hhom))).homotopyEquiv,
     (AlternatingFaceMapComplex.ε_app_f_zero _).trans (Category.comp_id _)⟩
 
 end Contraction
@@ -211,8 +211,8 @@ public theorem exists_exact_cobar
     (hrefl : ∀ S : ShortComplex A, (S.map L).Exact → S.Exact)
     (hmono : ∀ {P Q : A} (φ : P ⟶ Q), Mono (L.map φ) → Mono φ)
     (X : A) :
-    ∃ (d : ∀ n : ℕ, ((Stacks.Cobar.mnd L R).iterate (n + 1)).obj X ⟶
-          ((Stacks.Cobar.mnd L R).iterate (n + 2)).obj X)
+    ∃ (d : ∀ n : ℕ, ((CategoryTheory.Functor.iterate (Stacks.Cobar.mnd L R) (n + 1))).obj X ⟶
+          ((CategoryTheory.Functor.iterate (Stacks.Cobar.mnd L R) (n + 2))).obj X)
       (haug : adj.unit.app X ≫ d 0 = 0)
       (hdd : ∀ n : ℕ, d n ≫ d (n + 1) = 0),
       Mono (adj.unit.app X) ∧ (ShortComplex.mk _ _ haug).Exact ∧
@@ -231,8 +231,8 @@ public theorem exists_exact_cobar
   have hhom' : Z.hom.app (op ⦋0⦌)
       = eqToHom (hobj 0) ≫ (adj.unit.app X).op ≫ eqToHom hZ.symm := hhom
   -- the differentials of the cobar complex, read in `Aᵒᵖ`
-  obtain ⟨D, hD⟩ : ∃ D : ∀ n : ℕ, op (((mnd L R).iterate (n + 2)).obj X) ⟶
-        op (((mnd L R).iterate (n + 1)).obj X),
+  obtain ⟨D, hD⟩ : ∃ D : ∀ n : ℕ, op (((CategoryTheory.Functor.iterate (mnd L R) (n + 2))).obj X) ⟶
+        op (((CategoryTheory.Functor.iterate (mnd L R) (n + 1))).obj X),
       ∀ n : ℕ, D n = eqToHom (hobj (n + 1)).symm ≫
         (AlternatingFaceMapComplex.obj Z.left).d (n + 1) n ≫ eqToHom (hobj n) :=
     ⟨_, fun _ => rfl⟩

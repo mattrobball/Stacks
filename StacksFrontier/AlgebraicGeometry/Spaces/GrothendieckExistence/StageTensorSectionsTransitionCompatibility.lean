@@ -38,8 +38,8 @@ the lemmas over variable categories `Stacks.TensorSingleSectionsTransition.*`, w
 given, so that the kernel compares the arguments rather than unfolding the projections.
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -49,7 +49,7 @@ universe u
 
 namespace Stacks.TensorSingleSectionsTransition
 
-open CategoryTheory Functor
+open CategoryTheory _root_.Functor _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ v₄ v₅ v₆ u₁ u₂ u₃ u₄ u₅ u₆
 
@@ -123,28 +123,28 @@ end Stacks.TensorSingleSectionsTransition
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {U U₁ U₀ : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U₁)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U₀)]
-  {X X₁ X₀ : AlgebraicSpaces B S hS}
-  (h : X ⟶ schemeSpace U)
-  (h₁ : X₁ ⟶ schemeSpace U₁)
-  (h₀ : X₀ ⟶ schemeSpace U₀)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {U U₁ U₀ : Stacks.AlgebraicGeometry.BigFppfOver B S hS} [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U₁)]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U₀)]
+  {X X₁ X₀ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+  (h : X ⟶ Stacks.AlgebraicGeometry.schemeSpace U)
+  (h₁ : X₁ ⟶ Stacks.AlgebraicGeometry.schemeSpace U₁)
+  (h₀ : X₀ ⟶ Stacks.AlgebraicGeometry.schemeSpace U₀)
   (g₁ : U₁ ⟶ U) (gt : U₀ ⟶ U₁) (g₀ : U₀ ⟶ U) (hg : gt ≫ g₁ = g₀)
   (i₁ : X₁ ⟶ X) (t : X₀ ⟶ X₁) (i₀ : X₀ ⟶ X) (hi : t ≫ i₁ = i₀)
-  (w₁ : i₁ ≫ h = h₁ ≫ representedSpaceMap B S hS g₁)
-  (wt : t ≫ h₁ = h₀ ≫ representedSpaceMap B S hS gt)
-  (w₀ : i₀ ≫ h = h₀ ≫ representedSpaceMap B S hS g₀)
-  (hc : (representedAffineCommRingCatHom B S hS g₀).hom =
-    (representedAffineCommRingCatHom B S hS gt).hom.comp
-      (representedAffineCommRingCatHom B S hS g₁).hom)
-  (hi₁ : IsAffineHom B S hS i₁.hom) (hi₀ : IsAffineHom B S hS i₀.hom)
-  (ht : IsAffineHom B S hS t.hom)
-  (F : Modules.{u, u} B S hS X₀.obj X₀.property) (hF : F.IsQuasicoherentOnSite)
-  (F₁ : Modules.{u, u} B S hS X₁.obj X₁.property) (hF₁ : F₁.IsQuasicoherentOnSite)
-  (a : F₁ ⟶ (modulePushforward B S hS t).obj F)
-  (E : spaceDerivedCategory B S hS X)
+  (w₁ : i₁ ≫ h = h₁ ≫ Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₁)
+  (wt : t ≫ h₁ = h₀ ≫ Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS gt)
+  (w₀ : i₀ ≫ h = h₀ ≫ Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀)
+  (hc : (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom =
+    (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS gt).hom.comp
+      (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₁).hom)
+  (hi₁ : Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS i₁.hom) (hi₀ : Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS i₀.hom)
+  (ht : Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS t.hom)
+  (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X₀.obj X₀.property) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
+  (F₁ : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X₁.obj X₁.property) (hF₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite F₁))
+  (a : F₁ ⟶ (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS t).obj F)
+  (E : Stacks.AlgebraicGeometry.Space.spaceDerivedCategory B S hS X)
 
 section StandardModel
 
@@ -152,39 +152,39 @@ attribute [local instance] HasDerivedCategory.standard
 
 /-- `RΓ(X, E ⊗^𝐋 (i_*F)[0])` over variable spaces: the form of
 `AlgebraicGeometry.Space.FlatSheafExistenceSituation.stageTensorSectionsSource`. -/
-abbrev tensorSingleSectionsSource :
-    StacksDraft.ringDerivedCategory Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) :=
-  (representedAffineDerivedSections B S hS U).obj
-    ((derivedModulePushforward B S hS h).obj
-      (((smallEtaleDerivedTensor B S hS X).obj E).obj
-        ((spaceDerivedSingle B S hS X 0).obj ((modulePushforward B S hS i₀).obj F))))
+abbrev _root_.Stacks.AlgebraicGeometry.Space.tensorSingleSectionsSource :
+    Stacks.StacksDraft.ringDerivedCategory Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤) :=
+  (Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U).obj
+    ((Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS h).obj
+      (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj E).obj
+        ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X 0).obj ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS i₀).obj F))))
 
 /-- `Li^*E ⊗^𝐋 F[0]` on `X₀` over variable spaces: the form of
 `AlgebraicGeometry.Space.FlatSheafExistenceSituation.stageTensorObj`. -/
-abbrev tensorSingleSectionsObj :
-    DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X₀)) :=
-  ((smallEtaleDerivedTensor B S hS X₀).obj
-      ((smallEtaleDerivedModulePullback B S hS i₀).obj E)).obj
+abbrev _root_.Stacks.AlgebraicGeometry.Space.tensorSingleSectionsObj :
+    DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X₀)) :=
+  ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X₀).obj
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS i₀).obj E)).obj
     ((DerivedCategory.singleFunctor _ 0).obj F)
 
 /-- `RΓ(X₀, Li^*E ⊗^𝐋 F[0])` in `D(R₀)` over variable spaces: the form of
 `AlgebraicGeometry.Space.FlatSheafExistenceSituation.stageTensorSectionsTarget`. -/
-abbrev tensorSingleSectionsTarget :
-    StacksDraft.ringDerivedCategory Γ((BigFppfOver.toScheme B S hS).obj U₀, ⊤) :=
-  (representedAffineDerivedSections B S hS U₀).obj
-    ((derivedModulePushforward B S hS h₀).obj (tensorSingleSectionsObj B S hS i₀ F E))
+abbrev _root_.Stacks.AlgebraicGeometry.Space.tensorSingleSectionsTarget :
+    Stacks.StacksDraft.ringDerivedCategory Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U₀, ⊤) :=
+  (Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U₀).obj
+    ((Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS h₀).obj (Stacks.AlgebraicGeometry.Space.tensorSingleSectionsObj B S hS i₀ F E))
 
 end StandardModel
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U₁)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U₀)] in
+omit [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U₁)]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U₀)] in
 /-- `RΓ(X, E ⊗^𝐋 -)` over a variable space: the form of
 `AlgebraicGeometry.Space.FlatSheafExistenceSituation.tensorSectionsFunctor`. -/
-abbrev tensorSingleSectionsFunctor :
-    spaceDerivedCategory B S hS X ⥤
-      StacksDraft.ringDerivedCategory Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) :=
-  (smallEtaleDerivedTensor B S hS X).obj E ⋙
-    (derivedModulePushforward B S hS h ⋙ representedAffineDerivedSections B S hS U)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.tensorSingleSectionsFunctor :
+    Stacks.AlgebraicGeometry.Space.spaceDerivedCategory B S hS X ⥤
+      Stacks.StacksDraft.ringDerivedCategory Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤) :=
+  (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj E ⋙
+    (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS h ⋙ Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U)
 
 section Core
 
@@ -195,82 +195,82 @@ attribute [local instance] HasDerivedCategory.standard
 identification `RΓ(X₁, Rt_* -) ≅ RΓ(X₀, -)`, `RΓ(X₀, c ⊗^𝐋 K)` for `c : Lt^*Li'^* ⟶ Li^*` and the
 comparison of restrictions of scalars, grouped as in
 `AlgebraicGeometry.Space.affineBaseDerivedSectionsPushforwardComp`. -/
-def tensorSingleSectionsTransitionCompNatTrans
-    {K₁ : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X₁))}
-    {K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X₀))}
-    (u : K₁ ⟶ (derivedModulePushforward B S hS t).obj K)
-    (c : smallEtaleDerivedModulePullback B S hS i₁ ⋙ smallEtaleDerivedModulePullback B S hS t ⟶
-      smallEtaleDerivedModulePullback B S hS i₀) :=
+def _root_.Stacks.AlgebraicGeometry.Space.tensorSingleSectionsTransitionCompNatTrans
+    {K₁ : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X₁))}
+    {K : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X₀))}
+    (u : K₁ ⟶ (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS t).obj K)
+    (c : Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS i₁ ⋙ Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS t ⟶
+      Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS i₀) :=
   Functor.whiskerRight
-      (Functor.whiskerRight (Functor.whiskerLeft (smallEtaleDerivedModulePullback B S hS i₁)
-          ((smallEtaleDerivedTensor B S hS X₁).flip.map u ≫
-            smallEtaleProjectionFormulaSndNatTrans t K))
-          (derivedModulePushforward B S hS h₁ ⋙ representedAffineDerivedSections B S hS U₁) ≫
-        Functor.whiskerLeft (smallEtaleDerivedModulePullback B S hS i₁ ⋙
-            smallEtaleDerivedModulePullback B S hS t ⋙
-              (smallEtaleDerivedTensor B S hS X₀).flip.obj K)
-          (affineBaseDerivedSectionsPushforwardIso B S hS gt h₁ h₀ t wt).hom ≫
+      (Functor.whiskerRight (Functor.whiskerLeft (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS i₁)
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X₁).flip.map u ≫
+            Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaSndNatTrans t K))
+          (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS h₁ ⋙ Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U₁) ≫
+        Functor.whiskerLeft (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS i₁ ⋙
+            Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS t ⋙
+              (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X₀).flip.obj K)
+          (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsPushforwardIso B S hS gt h₁ h₀ t wt).hom ≫
         Functor.whiskerRight (Functor.whiskerRight c
-            ((smallEtaleDerivedTensor B S hS X₀).flip.obj K ⋙
-              (derivedModulePushforward B S hS h₀ ⋙ representedAffineDerivedSections B S hS U₀)))
-          (StacksDraft.ringRestrictScalars (representedAffineCommRingCatHom B S hS gt).hom))
-      (StacksDraft.ringRestrictScalars (representedAffineCommRingCatHom B S hS g₁).hom) ≫
-    Functor.whiskerLeft (smallEtaleDerivedModulePullback B S hS i₀ ⋙
-        (smallEtaleDerivedTensor B S hS X₀).flip.obj K ⋙
-        (derivedModulePushforward B S hS h₀ ⋙ representedAffineDerivedSections B S hS U₀))
-      (StacksDraft.DerivedInverseLimit.derivedRestrictScalarsComp.{u, u}
-        (representedAffineCommRingCatHom B S hS g₁).hom
-        (representedAffineCommRingCatHom B S hS gt).hom
-        (representedAffineCommRingCatHom B S hS g₀).hom hc).hom
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X₀).flip.obj K ⋙
+              (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS h₀ ⋙ Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U₀)))
+          (Stacks.StacksDraft.ringRestrictScalars (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS gt).hom))
+      (Stacks.StacksDraft.ringRestrictScalars (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₁).hom) ≫
+    Functor.whiskerLeft (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS i₀ ⋙
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X₀).flip.obj K ⋙
+        (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS h₀ ⋙ Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U₀))
+      (Stacks.StacksDraft.DerivedInverseLimit.derivedRestrictScalarsComp.{u, u}
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₁).hom
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS gt).hom
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom hc).hom
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
+omit [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)] in
 /-- `tensorSingleSectionsTransitionCompNatTrans` does not see whether `F[0]` is written with the
 single functor of the standard model on the topos or with `spaceDerivedSingle`, nor whether the
 comparison `(t_*F)[0] ⟶ Rt_*(F[0])` is written as `modulePushforwardSingleToDerived` or as the
 inverse of `derivedModulePushforwardSingleIsoOfIsAffineHom`. -/
-theorem tensorSingleSectionsTransitionCompNatTrans_spaceSingle
-    (c : smallEtaleDerivedModulePullback B S hS i₁ ⋙ smallEtaleDerivedModulePullback B S hS t ⟶
-      smallEtaleDerivedModulePullback B S hS i₀) :
-    tensorSingleSectionsTransitionCompNatTrans B S hS h₁ h₀ g₁ gt g₀ i₁ t i₀ wt hc
+theorem _root_.Stacks.AlgebraicGeometry.Space.tensorSingleSectionsTransitionCompNatTrans_spaceSingle
+    (c : Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS i₁ ⋙ Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS t ⟶
+      Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS i₀) :
+    Stacks.AlgebraicGeometry.Space.tensorSingleSectionsTransitionCompNatTrans B S hS h₁ h₀ g₁ gt g₀ i₁ t i₀ wt hc
         ((DerivedCategory.singleFunctor _ 0).map a ≫
-          (modulePushforwardSingleToDerived B S hS t).app F) c =
-      tensorSingleSectionsTransitionCompNatTrans B S hS h₁ h₀ g₁ gt g₀ i₁ t i₀ wt hc
-        ((spaceDerivedSingle B S hS X₁ 0).map a ≫
-          (derivedModulePushforwardSingleIsoOfIsAffineHom B S hS t ht F hF).inv :
-          _ ⟶ (derivedModulePushforward B S hS t).obj ((spaceDerivedSingle B S hS X₀ 0).obj F)) c :=
+          (Stacks.AlgebraicGeometry.Space.modulePushforwardSingleToDerived B S hS t).app F) c =
+      Stacks.AlgebraicGeometry.Space.tensorSingleSectionsTransitionCompNatTrans B S hS h₁ h₀ g₁ gt g₀ i₁ t i₀ wt hc
+        ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X₁ 0).map a ≫
+          (Stacks.AlgebraicGeometry.Space.derivedModulePushforwardSingleIsoOfIsAffineHom B S hS t ht F hF).inv :
+          _ ⟶ (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS t).obj ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X₀ 0).obj F)) c :=
   rfl
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
+omit [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)] in
 /-- `tensorSingleSectionsTransitionNatTrans` is `tensorSingleSectionsTransitionCompNatTrans` at
 `a[0] ≫ ((t_*F)[0] ⟶ Rt_*(F[0]))` and `Lt^*Li'^* ≅ Li^*`. -/
-theorem tensorSingleSectionsTransitionNatTrans_eq_compNatTrans :
-    tensorSingleSectionsTransitionNatTrans B S hS h₁ h₀ g₁ gt g₀ i₁ t i₀ hi wt hc F F₁ a =
-      tensorSingleSectionsTransitionCompNatTrans B S hS h₁ h₀ g₁ gt g₀ i₁ t i₀ wt hc
+theorem _root_.Stacks.AlgebraicGeometry.Space.tensorSingleSectionsTransitionNatTrans_eq_compNatTrans :
+    Stacks.AlgebraicGeometry.Space.tensorSingleSectionsTransitionNatTrans B S hS h₁ h₀ g₁ gt g₀ i₁ t i₀ hi wt hc F F₁ a =
+      Stacks.AlgebraicGeometry.Space.tensorSingleSectionsTransitionCompNatTrans B S hS h₁ h₀ g₁ gt g₀ i₁ t i₀ wt hc
         ((DerivedCategory.singleFunctor _ 0).map a ≫
-          (modulePushforwardSingleToDerived B S hS t).app F)
-        (smallEtaleDerivedModulePullbackCompIso B S hS t i₁ ≪≫
-          smallEtaleDerivedModulePullbackCongr B S hS hi).hom :=
+          (Stacks.AlgebraicGeometry.Space.modulePushforwardSingleToDerived B S hS t).app F)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS t i₁ ≪≫
+          Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr B S hS hi).hom :=
   Stacks.TensorSingleSectionsTransition.whiskerRight_whiskerLeft_assoc
-    (smallEtaleDerivedModulePullback B S hS i₁) (smallEtaleDerivedModulePullback B S hS t)
-    (smallEtaleDerivedModulePullback B S hS i₀)
-    ((smallEtaleDerivedTensor B S hS X₁).flip.obj ((DerivedCategory.singleFunctor _ 0).obj F₁))
-    ((smallEtaleDerivedTensor B S hS X₀).flip.obj ((DerivedCategory.singleFunctor _ 0).obj F))
-    _ (derivedModulePushforward B S hS h₁ ⋙ representedAffineDerivedSections B S hS U₁)
-    (derivedModulePushforward B S hS h₀ ⋙ representedAffineDerivedSections B S hS U₀)
-    (StacksDraft.ringRestrictScalars (representedAffineCommRingCatHom B S hS gt).hom)
-    (StacksDraft.ringRestrictScalars (representedAffineCommRingCatHom B S hS g₁).hom)
-    (StacksDraft.ringRestrictScalars (representedAffineCommRingCatHom B S hS g₀).hom)
-    ((smallEtaleDerivedTensor B S hS X₁).flip.map
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS i₁) (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS t)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS i₀)
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X₁).flip.obj ((DerivedCategory.singleFunctor _ 0).obj F₁))
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X₀).flip.obj ((DerivedCategory.singleFunctor _ 0).obj F))
+    _ (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS h₁ ⋙ Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U₁)
+    (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS h₀ ⋙ Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U₀)
+    (Stacks.StacksDraft.ringRestrictScalars (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS gt).hom)
+    (Stacks.StacksDraft.ringRestrictScalars (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₁).hom)
+    (Stacks.StacksDraft.ringRestrictScalars (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom)
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X₁).flip.map
         ((DerivedCategory.singleFunctor _ 0).map a ≫
-          (modulePushforwardSingleToDerived B S hS t).app F) ≫
-      smallEtaleProjectionFormulaSndNatTrans t ((DerivedCategory.singleFunctor _ 0).obj F))
-    (affineBaseDerivedSectionsPushforwardIso B S hS gt h₁ h₀ t wt).hom
-    (smallEtaleDerivedModulePullbackCompIso B S hS t i₁ ≪≫
-      smallEtaleDerivedModulePullbackCongr B S hS hi).hom
-    (StacksDraft.DerivedInverseLimit.derivedRestrictScalarsComp.{u, u}
-      (representedAffineCommRingCatHom B S hS g₁).hom
-      (representedAffineCommRingCatHom B S hS gt).hom
-      (representedAffineCommRingCatHom B S hS g₀).hom hc).hom
+          (Stacks.AlgebraicGeometry.Space.modulePushforwardSingleToDerived B S hS t).app F) ≫
+      Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaSndNatTrans t ((DerivedCategory.singleFunctor _ 0).obj F))
+    (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsPushforwardIso B S hS gt h₁ h₀ t wt).hom
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS t i₁ ≪≫
+      Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr B S hS hi).hom
+    (Stacks.StacksDraft.DerivedInverseLimit.derivedRestrictScalarsComp.{u, u}
+      (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₁).hom
+      (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS gt).hom
+      (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom hc).hom
 
 end Core
 
@@ -281,124 +281,124 @@ scalars of `affineBaseDerivedSectionsPushforwardComp` of
 `E|_{X₁} ⊗^𝐋 (a[0] ≫ (t_*F)[0] ≅ Rt_*(F[0]))` and the projection formula of `t`, and of
 `RΓ(X₀, - ⊗^𝐋 F[0])` of `c : Lt^*Li'^* ≅ Li^*`, followed by the comparison of restrictions of
 scalars. Every map is a variable `ψ₀, ψ₁, σ, π, τ, c` given together with an equation. -/
-theorem tensorSingleSectionsTransition_compatible
-    (cI : (modulePushforward B S hS i₁).obj ((modulePushforward B S hS t).obj F) ≅
-      (modulePushforward B S hS i₀).obj F)
-    (hcI : cI = (modulePushforwardCompIso B S hS t i₁).app F ≪≫
-      eqToIso (congrArg (fun φ => (modulePushforward B S hS φ).obj F) hi))
-    (m : (modulePushforward B S hS i₁).obj F₁ ⟶ (modulePushforward B S hS i₀).obj F)
-    (hm : m = (modulePushforward B S hS i₁).map a ≫ cI.hom)
-    (N₀ : _) (hN₀ : N₀ = tensorSingleSectionsNatTrans B S hS h h₀ g₀ i₀ w₀ hi₀ F hF)
-    (ψ₀ : tensorSingleSectionsSource B S hS h i₀ F E ⟶
-      (StacksDraft.ringRestrictScalars (representedAffineCommRingCatHom B S hS g₀).hom).obj
-        (tensorSingleSectionsTarget B S hS h₀ i₀ F E))
+theorem _root_.Stacks.AlgebraicGeometry.Space.tensorSingleSectionsTransition_compatible
+    (cI : (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS i₁).obj ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS t).obj F) ≅
+      (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS i₀).obj F)
+    (hcI : cI = (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS t i₁).app F ≪≫
+      eqToIso (congrArg (fun φ => (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS φ).obj F) hi))
+    (m : (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS i₁).obj F₁ ⟶ (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS i₀).obj F)
+    (hm : m = (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS i₁).map a ≫ cI.hom)
+    (N₀ : _) (hN₀ : N₀ = Stacks.AlgebraicGeometry.Space.tensorSingleSectionsNatTrans B S hS h h₀ g₀ i₀ w₀ hi₀ F hF)
+    (ψ₀ : Stacks.AlgebraicGeometry.Space.tensorSingleSectionsSource B S hS h i₀ F E ⟶
+      (Stacks.StacksDraft.ringRestrictScalars (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom).obj
+        (Stacks.AlgebraicGeometry.Space.tensorSingleSectionsTarget B S hS h₀ i₀ F E))
     (hψ₀ : ψ₀ = N₀.app E)
-    (N₁ : _) (hN₁ : N₁ = tensorSingleSectionsNatTrans B S hS h h₁ g₁ i₁ w₁ hi₁ F₁ hF₁)
-    (ψ₁ : tensorSingleSectionsSource B S hS h i₁ F₁ E ⟶
-      (StacksDraft.ringRestrictScalars (representedAffineCommRingCatHom B S hS g₁).hom).obj
-        (tensorSingleSectionsTarget B S hS h₁ i₁ F₁ E))
+    (N₁ : _) (hN₁ : N₁ = Stacks.AlgebraicGeometry.Space.tensorSingleSectionsNatTrans B S hS h h₁ g₁ i₁ w₁ hi₁ F₁ hF₁)
+    (ψ₁ : Stacks.AlgebraicGeometry.Space.tensorSingleSectionsSource B S hS h i₁ F₁ E ⟶
+      (Stacks.StacksDraft.ringRestrictScalars (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₁).hom).obj
+        (Stacks.AlgebraicGeometry.Space.tensorSingleSectionsTarget B S hS h₁ i₁ F₁ E))
     (hψ₁ : ψ₁ = N₁.app E)
-    (c : smallEtaleDerivedModulePullback B S hS i₁ ⋙ smallEtaleDerivedModulePullback B S hS t ≅
-      smallEtaleDerivedModulePullback B S hS i₀)
-    (hcc : c = smallEtaleDerivedModulePullbackCompIso B S hS t i₁ ≪≫
-      smallEtaleDerivedModulePullbackCongr B S hS hi)
-    (σ : ((smallEtaleDerivedTensor B S hS X₁).obj
-        ((smallEtaleDerivedModulePullback B S hS i₁).obj E)).obj
-      ((spaceDerivedSingle B S hS X₁ 0).obj F₁) ⟶
-    (derivedModulePushforward B S hS t).obj
-      (((smallEtaleDerivedTensor B S hS X₀).obj
-          ((smallEtaleDerivedModulePullback B S hS t).obj
-            ((smallEtaleDerivedModulePullback B S hS i₁).obj E))).obj
-        ((spaceDerivedSingle B S hS X₀ 0).obj F)))
-    (hσ : σ = smallEtaleProjectionFormulaComp t
-      ((smallEtaleDerivedModulePullback B S hS i₁).obj E)
-      ((spaceDerivedSingle B S hS X₁ 0).map a ≫
-        (derivedModulePushforwardSingleIsoOfIsAffineHom B S hS t ht F hF).inv :
-        _ ⟶ (derivedModulePushforward B S hS t).obj ((spaceDerivedSingle B S hS X₀ 0).obj F)))
-    (π : (derivedModulePushforward B S hS h₀ ⋙ representedAffineDerivedSections B S hS U₀).obj
-      (((smallEtaleDerivedTensor B S hS X₀).obj
-          ((smallEtaleDerivedModulePullback B S hS t).obj
-            ((smallEtaleDerivedModulePullback B S hS i₁).obj E))).obj
-        ((spaceDerivedSingle B S hS X₀ 0).obj F)) ⟶
-      tensorSingleSectionsTarget B S hS h₀ i₀ F E)
-    (hπ : π = (derivedModulePushforward B S hS h₀ ⋙ representedAffineDerivedSections B S hS U₀).map
-      (((smallEtaleDerivedTensor B S hS X₀).flip.obj ((spaceDerivedSingle B S hS X₀ 0).obj F)).map
+    (c : Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS i₁ ⋙ Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS t ≅
+      Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS i₀)
+    (hcc : c = Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS t i₁ ≪≫
+      Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr B S hS hi)
+    (σ : ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X₁).obj
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS i₁).obj E)).obj
+      ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X₁ 0).obj F₁) ⟶
+    (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS t).obj
+      (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X₀).obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS t).obj
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS i₁).obj E))).obj
+        ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X₀ 0).obj F)))
+    (hσ : σ = Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaComp t
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS i₁).obj E)
+      ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X₁ 0).map a ≫
+        (Stacks.AlgebraicGeometry.Space.derivedModulePushforwardSingleIsoOfIsAffineHom B S hS t ht F hF).inv :
+        _ ⟶ (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS t).obj ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X₀ 0).obj F)))
+    (π : (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS h₀ ⋙ Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U₀).obj
+      (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X₀).obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS t).obj
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS i₁).obj E))).obj
+        ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X₀ 0).obj F)) ⟶
+      Stacks.AlgebraicGeometry.Space.tensorSingleSectionsTarget B S hS h₀ i₀ F E)
+    (hπ : π = (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS h₀ ⋙ Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U₀).map
+      (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X₀).flip.obj ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X₀ 0).obj F)).map
         (c.hom.app E)))
-    (τ : tensorSingleSectionsTarget B S hS h₁ i₁ F₁ E ⟶
-      (StacksDraft.ringRestrictScalars (representedAffineCommRingCatHom B S hS gt).hom).obj
-        (tensorSingleSectionsTarget B S hS h₀ i₀ F E))
-    (hτ : τ = affineBaseDerivedSectionsPushforwardComp B S hS gt h₁ h₀ t wt σ π) :
-    (tensorSingleSectionsFunctor B S hS h E).map ((spaceDerivedSingle B S hS X 0).map m) ≫ ψ₀ =
-    ψ₁ ≫ (StacksDraft.ringRestrictScalars (representedAffineCommRingCatHom B S hS g₁).hom).map τ ≫
-      (StacksDraft.DerivedInverseLimit.derivedRestrictScalarsComp.{u, u}
-        (representedAffineCommRingCatHom B S hS g₁).hom
-        (representedAffineCommRingCatHom B S hS gt).hom
-        (representedAffineCommRingCatHom B S hS g₀).hom hc).hom.app
-        (tensorSingleSectionsTarget B S hS h₀ i₀ F E) := by
+    (τ : Stacks.AlgebraicGeometry.Space.tensorSingleSectionsTarget B S hS h₁ i₁ F₁ E ⟶
+      (Stacks.StacksDraft.ringRestrictScalars (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS gt).hom).obj
+        (Stacks.AlgebraicGeometry.Space.tensorSingleSectionsTarget B S hS h₀ i₀ F E))
+    (hτ : τ = Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsPushforwardComp B S hS gt h₁ h₀ t wt σ π) :
+    (Stacks.AlgebraicGeometry.Space.tensorSingleSectionsFunctor B S hS h E).map ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X 0).map m) ≫ ψ₀ =
+    ψ₁ ≫ (Stacks.StacksDraft.ringRestrictScalars (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₁).hom).map τ ≫
+      (Stacks.StacksDraft.DerivedInverseLimit.derivedRestrictScalarsComp.{u, u}
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₁).hom
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS gt).hom
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom hc).hom.app
+        (Stacks.AlgebraicGeometry.Space.tensorSingleSectionsTarget B S hS h₀ i₀ F E) := by
   subst hcI hm hcc hN₀ hN₁
-  have h7 := tensorSingleSectionsNatTrans_comp B S hS h h₁ h₀ g₁ gt g₀ hg i₁ t i₀ hi w₁ wt w₀ hc
+  have h7 := Stacks.AlgebraicGeometry.Space.tensorSingleSectionsNatTrans_comp B S hS h h₁ h₀ g₁ gt g₀ hg i₁ t i₀ hi w₁ wt w₀ hc
     hi₁ hi₀ F hF F₁ hF₁ a _ rfl _ rfl
-    (modulePushforwardSingleToDerived_comp B S hS t i₁ i₀ hi F)
-  have hTT := (tensorSingleSectionsTransitionNatTrans_eq_compNatTrans B S hS h₁ h₀ g₁ gt g₀ i₁ t
+    (Stacks.AlgebraicGeometry.Space.modulePushforwardSingleToDerived_comp B S hS t i₁ i₀ hi F)
+  have hTT := (Stacks.AlgebraicGeometry.Space.tensorSingleSectionsTransitionNatTrans_eq_compNatTrans B S hS h₁ h₀ g₁ gt g₀ i₁ t
     i₀ hi wt hc F F₁ a).trans
-    (tensorSingleSectionsTransitionCompNatTrans_spaceSingle B S hS h₁ h₀ g₁ gt g₀ i₁ t i₀ wt hc ht
-      F hF F₁ a (smallEtaleDerivedModulePullbackCompIso B S hS t i₁ ≪≫
-        smallEtaleDerivedModulePullbackCongr B S hS hi).hom)
+    (Stacks.AlgebraicGeometry.Space.tensorSingleSectionsTransitionCompNatTrans_spaceSingle B S hS h₁ h₀ g₁ gt g₀ i₁ t i₀ wt hc ht
+      F hF F₁ a (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS t i₁ ≪≫
+        Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr B S hS hi).hom)
   exact Stacks.TensorSingleSectionsTransition.comp_app_eq_of _ _ _ _ h7 E _ rfl ψ₀ hψ₀ ψ₁ hψ₁ _
     ((congrArg (fun θ => NatTrans.app θ E) hTT).trans
       (Stacks.TensorSingleSectionsTransition.app_eq_comp
-        (smallEtaleDerivedModulePullback B S hS i₁) (smallEtaleDerivedModulePullback B S hS t)
-        (smallEtaleDerivedModulePullback B S hS i₀) (smallEtaleDerivedTensor B S hS X₁)
-        (smallEtaleDerivedTensor B S hS X₀) _
-        (derivedModulePushforward B S hS h₁ ⋙ representedAffineDerivedSections B S hS U₁)
-        (derivedModulePushforward B S hS h₀ ⋙ representedAffineDerivedSections B S hS U₀)
-        (StacksDraft.ringRestrictScalars (representedAffineCommRingCatHom B S hS gt).hom)
-        (StacksDraft.ringRestrictScalars (representedAffineCommRingCatHom B S hS g₁).hom)
-        (StacksDraft.ringRestrictScalars (representedAffineCommRingCatHom B S hS g₀).hom)
-        (fun W => smallEtaleProjectionFormulaSndNatTrans t W)
-        (affineBaseDerivedSectionsPushforwardIso B S hS gt h₁ h₀ t wt).hom
-        (smallEtaleDerivedModulePullbackCompIso B S hS t i₁ ≪≫
-          smallEtaleDerivedModulePullbackCongr B S hS hi).hom
-        (StacksDraft.DerivedInverseLimit.derivedRestrictScalarsComp.{u, u}
-          (representedAffineCommRingCatHom B S hS g₁).hom
-          (representedAffineCommRingCatHom B S hS gt).hom
-          (representedAffineCommRingCatHom B S hS g₀).hom hc).hom
-        ((spaceDerivedSingle B S hS X₁ 0).map a ≫
-          (derivedModulePushforwardSingleIsoOfIsAffineHom B S hS t ht F hF).inv :
-          _ ⟶ (derivedModulePushforward B S hS t).obj ((spaceDerivedSingle B S hS X₀ 0).obj F))
-        (tensorSingleSectionsTransitionCompNatTrans B S hS h₁ h₀ g₁ gt g₀ i₁ t i₀ wt hc
-          ((spaceDerivedSingle B S hS X₁ 0).map a ≫
-            (derivedModulePushforwardSingleIsoOfIsAffineHom B S hS t ht F hF).inv :
-            _ ⟶ (derivedModulePushforward B S hS t).obj ((spaceDerivedSingle B S hS X₀ 0).obj F))
-          (smallEtaleDerivedModulePullbackCompIso B S hS t i₁ ≪≫
-            smallEtaleDerivedModulePullbackCongr B S hS hi).hom)
-        rfl (fun M _ _ u => smallEtaleProjectionFormulaComp t M u) (fun _ _ _ _ => rfl)
-        (fun a z => affineBaseDerivedSectionsPushforwardComp B S hS gt h₁ h₀ t wt a z)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS i₁) (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS t)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS i₀) (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X₁)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X₀) _
+        (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS h₁ ⋙ Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U₁)
+        (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS h₀ ⋙ Stacks.AlgebraicGeometry.Space.representedAffineDerivedSections B S hS U₀)
+        (Stacks.StacksDraft.ringRestrictScalars (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS gt).hom)
+        (Stacks.StacksDraft.ringRestrictScalars (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₁).hom)
+        (Stacks.StacksDraft.ringRestrictScalars (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom)
+        (fun W => Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaSndNatTrans t W)
+        (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsPushforwardIso B S hS gt h₁ h₀ t wt).hom
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS t i₁ ≪≫
+          Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr B S hS hi).hom
+        (Stacks.StacksDraft.DerivedInverseLimit.derivedRestrictScalarsComp.{u, u}
+          (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₁).hom
+          (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS gt).hom
+          (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom hc).hom
+        ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X₁ 0).map a ≫
+          (Stacks.AlgebraicGeometry.Space.derivedModulePushforwardSingleIsoOfIsAffineHom B S hS t ht F hF).inv :
+          _ ⟶ (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS t).obj ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X₀ 0).obj F))
+        (Stacks.AlgebraicGeometry.Space.tensorSingleSectionsTransitionCompNatTrans B S hS h₁ h₀ g₁ gt g₀ i₁ t i₀ wt hc
+          ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X₁ 0).map a ≫
+            (Stacks.AlgebraicGeometry.Space.derivedModulePushforwardSingleIsoOfIsAffineHom B S hS t ht F hF).inv :
+            _ ⟶ (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS t).obj ((Stacks.AlgebraicGeometry.Space.spaceDerivedSingle B S hS X₀ 0).obj F))
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS t i₁ ≪≫
+            Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr B S hS hi).hom)
+        rfl (fun M _ _ u => Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaComp t M u) (fun _ _ _ _ => rfl)
+        (fun a z => Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsPushforwardComp B S hS gt h₁ h₀ t wt a z)
         (fun _ _ => rfl) E σ hσ π hπ τ hτ))
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.FlatSheafExistenceSituation
 
-variable (D : FlatSheafExistenceSituation.{u}) (n : ℕ)
-  (E : spaceDerivedCategory D.B D.S D.containsLimitBase D.X.left)
+variable (D : Stacks.AlgebraicGeometry.Space.FlatSheafExistenceSituation.{u}) (n : ℕ)
+  (E : Stacks.AlgebraicGeometry.Space.spaceDerivedCategory D.B D.S D.containsLimitBase D.X.left)
 
 /-- **The identifications `RΓ(X, E ⊗^𝐋 iₙ,* Fₙ) ≅ RΓ(Xₙ, E|_{Xₙ} ⊗^𝐋 Fₙ)` are compatible with
 the transitions** (the hypothesis `htr` of
 `AlgebraicGeometry.Space.FlatSheafExistenceSituation.isPerfect_limitTensorSections_and_isIso_of`):
 the instance of `AlgebraicGeometry.Space.tensorSingleSectionsTransition_compatible` along
 `iₙ = tₙ ≫ iₙ₊₁`. -/
-theorem stageTensorSectionsTransitionCompatible : D.StageTensorSectionsTransitionCompatible E n :=
-  tensorSingleSectionsTransition_compatible D.B D.S D.containsLimitBase
-    (U := limitBaseObject D.system D.B D.containsLimitBase)
-    (U₁ := baseObjectAt D.system D.B D.containsLimitBase D.containsBaseAt (n + 1))
-    (U₀ := baseObjectAt D.system D.B D.containsLimitBase D.containsBaseAt n)
+theorem _root_.Stacks.AlgebraicGeometry.Space.FlatSheafExistenceSituation.stageTensorSectionsTransitionCompatible : D.StageTensorSectionsTransitionCompatible E n :=
+  Stacks.AlgebraicGeometry.Space.tensorSingleSectionsTransition_compatible D.B D.S D.containsLimitBase
+    (U := Stacks.AlgebraicGeometry.Space.limitBaseObject D.system D.B D.containsLimitBase)
+    (U₁ := Stacks.AlgebraicGeometry.Space.baseObjectAt D.system D.B D.containsLimitBase D.containsBaseAt (n + 1))
+    (U₀ := Stacks.AlgebraicGeometry.Space.baseObjectAt D.system D.B D.containsLimitBase D.containsBaseAt n)
     (X := D.X.left) (X₁ := D.stage (n + 1)) (X₀ := D.stage n) D.X.hom (D.stageToBase (n + 1))
     (D.stageToBase n)
-    (baseObjectProjection D.system D.B D.containsLimitBase D.containsBaseAt (n + 1))
-    (baseObjectTransition D.system D.B D.containsLimitBase D.containsBaseAt n)
-    (baseObjectProjection D.system D.B D.containsLimitBase D.containsBaseAt n)
-    (baseObjectTransition_baseObjectProjection D.system D.B D.containsLimitBase D.containsBaseAt n)
+    (Stacks.AlgebraicGeometry.Space.baseObjectProjection D.system D.B D.containsLimitBase D.containsBaseAt (n + 1))
+    (Stacks.AlgebraicGeometry.Space.baseObjectTransition D.system D.B D.containsLimitBase D.containsBaseAt n)
+    (Stacks.AlgebraicGeometry.Space.baseObjectProjection D.system D.B D.containsLimitBase D.containsBaseAt n)
+    (Stacks.AlgebraicGeometry.Space.baseObjectTransition_baseObjectProjection D.system D.B D.containsLimitBase D.containsBaseAt n)
     (D.closedImmersion (n + 1)) (D.transition n) (D.closedImmersion n)
     (D.transition_closedImmersion n) (D.closedImmersion_comp_hom (n + 1))
     (D.transition_comp_stageToBase n) (D.closedImmersion_comp_hom n) (D.stageRingHom_eq_comp n)

@@ -225,6 +225,7 @@ local-bijectivity inputs of `...restrictOpenSheafifyIso` are supplied by `haveI`
 * [Stacks Project, Tag 07KM](https://stacks.math.columbia.edu/tag/07KM)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -234,8 +235,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -473,7 +474,7 @@ theorem isLocallyInjective_tensorRestrictionSheafULiftUnit (A : CrystallineThick
   have := GrothendieckTopology.W.isLocallyInjective
     ((Opens.grothendieckTopology A.obj.thickening.target.scheme).W_toSheafify
       (tensorRestriction A F i).presheaf)
-  Presheaf.isLocallyInjective_whiskerRight_uliftFunctor
+  CategoryTheory.Presheaf.isLocallyInjective_whiskerRight_uliftFunctor
     (Opens.grothendieckTopology A.obj.thickening.target.scheme) _
 
 /-- `tensorRestrictionSheafULiftUnit` is Zariski-locally surjective; see
@@ -486,7 +487,7 @@ theorem isLocallySurjective_tensorRestrictionSheafULiftUnit (A : CrystallineThic
   have := GrothendieckTopology.W.isLocallySurjective
     ((Opens.grothendieckTopology A.obj.thickening.target.scheme).W_toSheafify
       (tensorRestriction A F i).presheaf)
-  Presheaf.isLocallySurjective_whiskerRight_uliftFunctor
+  CategoryTheory.Presheaf.isLocallySurjective_whiskerRight_uliftFunctor
     (Opens.grothendieckTopology A.obj.thickening.target.scheme) _
 
 /-- **The restriction to the ambient scheme of an object of the coefficient sheaf
@@ -757,3 +758,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

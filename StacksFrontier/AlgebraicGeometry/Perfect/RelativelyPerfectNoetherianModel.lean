@@ -34,59 +34,61 @@ finite presentation `X' ⟶ S'` over a Noetherian scheme `S'` and of an `S'`-per
 * [Stacks Project, Tag 0DJT](https://stacks.math.columbia.edu/tag/0DJT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite StrictlyPerfect
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A flat proper morphism of finite presentation `f : X ⟶ S` over an affine base has a
 Noetherian approximation: a directed system of Noetherian schemes with affine transition
 morphisms with limit `S`, and at its base stage a flat proper morphism of finite presentation
 whose base change to `S` is `f`. -/
 @[ega "IV 12.0.2" "special case"]
-theorem exists_descentSituation_flat_proper_model {X S : Scheme.{u}} [IsAffine S] (f : X ⟶ S)
-    [Flat f] [IsProper f] [LocallyOfFinitePresentation f] :
+theorem exists_descentSituation_flat_proper_model {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] (f : X ⟶ S)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.LocallyOfFinitePresentation f] :
     ∃ (J : Type u) (_ : Preorder J) (_ : IsDirected J (· ≤ ·)) (D : DescentSituation.{u, u} J)
       (X₀ : Over (D.system.obj (op D.base))),
-      (∀ j : J, IsNoetherian (D.system.obj (op j))) ∧ Flat X₀.hom ∧ IsProper X₀.hom ∧
+      (∀ j : J, AlgebraicGeometry.IsNoetherian (D.system.obj (op j))) ∧ AlgebraicGeometry.Flat X₀.hom ∧ AlgebraicGeometry.IsProper X₀.hom ∧
         FinitePresentation X₀.hom ∧
         ∃ e : D.limitCone.pt ≅ S,
           Nonempty ((Over.pullback (D.limitCone.π.app (op D.base))).obj X₀ ≅
             Over.mk (f ≫ e.inv)) := by
   obtain ⟨J, _, _, _, D₀, hS, -, -⟩ := exists_limitNoetherianSituation_of_isAffine S
   let e : D₀.limitCone.pt ≅ S := eqToIso hS
-  have (j : J) : IsNoetherian (D₀.system.obj (op j)) := D₀.noetherian j
-  have (j : Jᵒᵖ) : IsNoetherian (D₀.system.obj j) := D₀.noetherian j.unop
+  have (j : J) : AlgebraicGeometry.IsNoetherian (D₀.system.obj (op j)) := D₀.noetherian j
+  have (j : Jᵒᵖ) : AlgebraicGeometry.IsNoetherian (D₀.system.obj j) := D₀.noetherian j.unop
   have (j : Jᵒᵖ) : CompactSpace (D₀.system.obj j) := inferInstance
   have (j : Jᵒᵖ) : QuasiSeparatedSpace (D₀.system.obj j) := inferInstance
-  have : ∀ {i j : Jᵒᵖ} (g : i ⟶ j), IsAffineHom (D₀.system.map g) := D₀.transition_affine
+  have : ∀ {i j : Jᵒᵖ} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D₀.system.map g) := D₀.transition_affine
   let XS : Over D₀.limitCone.pt := Over.mk (f ≫ e.inv)
-  have : IsProper XS.hom := by dsimp [XS]; infer_instance
+  have : AlgebraicGeometry.IsProper XS.hom := by dsimp [XS]; infer_instance
   have hXfp : FinitePresentation XS.hom := by
     dsimp [XS]
     exact ⟨inferInstance, inferInstance, inferInstance⟩
   obtain ⟨j, Xj, hXjfp, hXjp, ⟨ej⟩⟩ :=
     exists_isProper_finitePresentation_overPullbackObj_of_isLimit D₀.system D₀.limitCone
       D₀.isLimit XS hXfp
-  have : IsProper Xj.hom := hXjp
-  have : LocallyOfFinitePresentation Xj.hom := hXjfp.1
-  have : CompactSpace Xj.left := QuasiCompact.compactSpace_of_compactSpace Xj.hom
-  have : QuasiSeparatedSpace Xj.left := quasiSeparatedSpace_of_quasiSeparated Xj.hom
+  have : AlgebraicGeometry.IsProper Xj.hom := hXjp
+  have : AlgebraicGeometry.LocallyOfFinitePresentation Xj.hom := hXjfp.1
+  have : CompactSpace Xj.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace Xj.hom
+  have : QuasiSeparatedSpace Xj.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated Xj.hom
   let f₀ : Xj ⟶ Over.mk (𝟙 (D₀.system.obj j)) := Over.homMk Xj.hom
-  have : LocallyOfFinitePresentation f₀.left :=
-    (inferInstance : LocallyOfFinitePresentation Xj.hom)
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f₀.left :=
+    (inferInstance : AlgebraicGeometry.LocallyOfFinitePresentation Xj.hom)
   have : CompactSpace (Over.mk (𝟙 (D₀.system.obj j))).left :=
     (inferInstance : CompactSpace (D₀.system.obj j))
   have : QuasiSeparatedSpace (Over.mk (𝟙 (D₀.system.obj j))).left :=
     (inferInstance : QuasiSeparatedSpace (D₀.system.obj j))
-  have hri : MorphismProperty.RespectsIso (@Flat : MorphismProperty Scheme.{u}) :=
+  have hri : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have : Flat ((Over.pullback (D₀.limitCone.π.app j)).map f₀).left := by
+  have : AlgebraicGeometry.Flat ((Over.pullback (D₀.limitCone.π.app j)).map f₀).left := by
     rw [flat_overPullback_terminal_iff]
-    exact prop_of_overIso (@Flat) ej (show Flat (f ≫ e.inv) from inferInstance)
+    exact prop_of_overIso (@AlgebraicGeometry.Flat) ej (show AlgebraicGeometry.Flat (f ≫ e.inv) from inferInstance)
   obtain ⟨i, g, hg⟩ := exists_flat_baseChange_of_limitBaseChange D₀.system D₀.limitCone j Xj
     (Over.mk (𝟙 _)) f₀ D₀.isLimit
   rw [flat_overPullback_terminal_iff] at hg
@@ -107,11 +109,11 @@ theorem exists_descentSituation_flat_proper_model {X S : Scheme.{u}} [IsAffine S
 /-- A flat proper morphism of finite presentation `f : X ⟶ S` over an affine base is the limit
 of a relative descent situation of [Stacks, Tag 0DI6] with Noetherian stages and proper
 `X₀ ⟶ S₀`, up to isomorphisms of source and target. -/
-theorem exists_relativeDescentSituation_flat_proper_model {X S : Scheme.{u}} [IsAffine S]
-    (f : X ⟶ S) [Flat f] [IsProper f] [LocallyOfFinitePresentation f] :
+theorem exists_relativeDescentSituation_flat_proper_model {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S]
+    (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.LocallyOfFinitePresentation f] :
     ∃ (J : Type u) (_ : Preorder J) (_ : IsDirected J (· ≤ ·))
       (R : RelativeDescentSituation.{u, u} J),
-      (∀ j : J, IsNoetherian (R.descent.system.obj (op j))) ∧ IsProper R.X₀.hom ∧
+      (∀ j : J, AlgebraicGeometry.IsNoetherian (R.descent.system.obj (op j))) ∧ AlgebraicGeometry.IsProper R.X₀.hom ∧
         ∃ (eX : R.limitScheme ≅ X) (eS : R.descent.limitCone.pt ≅ S),
           eX.hom ≫ f = R.structureMapLimit ≫ eS.hom := by
   obtain ⟨J, _, _, D, X₀, hN, hfl, hpr, hfp, eS, ⟨eX⟩⟩ :=
@@ -136,21 +138,21 @@ S --g---> S'
 ```
 with `S'` Noetherian and `f'` flat, proper and of finite presentation, and an `S'`-perfect `E'`
 on `X'` with `L(g')^*E' ≅ E`. -/
-theorem exists_isPerfectRelativeTo_noetherianModel {X S : Scheme.{u}} [IsAffine S] (f : X ⟶ S)
-    [Flat f] [IsProper f] [LocallyOfFinitePresentation f]
+theorem exists_isPerfectRelativeTo_noetherianModel {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] (f : X ⟶ S)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
-    (hE : f.IsPerfectRelativeTo
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily.{u + 1, u} _) E) :
-    ∃ (S' X' : Scheme.{u}) (_ : IsNoetherian S') (f' : X' ⟶ S') (_ : Flat f') (_ : IsProper f')
-      (_ : LocallyOfFinitePresentation f') (g : S ⟶ S') (g' : X ⟶ X'),
+    (hE : (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f
+      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily.{u + 1, u} _) E)) :
+    ∃ (S' X' : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsNoetherian S') (f' : X' ⟶ S') (_ : AlgebraicGeometry.Flat f') (_ : AlgebraicGeometry.IsProper f')
+      (_ : AlgebraicGeometry.LocallyOfFinitePresentation f') (g : S ⟶ S') (g' : X ⟶ X'),
       IsPullback g' f f' g ∧ ∃ E' : DerivedCategory (OXMod.{u, u} X'.toRingedSpace),
-        f'.IsPerfectRelativeTo
-          (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily.{u + 1, u} _) E' ∧
+        (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f'
+          (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily.{u + 1, u} _) E') ∧
           Nonempty ((derivedPullback g'.toLRSHom.toShHom).obj E' ≅ E) := by
   obtain ⟨J, _, _, R, hN, hpr, eX, eS, hw⟩ := exists_relativeDescentSituation_flat_proper_model f
-  let : Flat R.X₀.hom := R.flat
-  let : LocallyOfFinitePresentation R.X₀.hom := R.finitePresentation.locallyOfFinitePresentation
-  have : IsProper R.X₀.hom := hpr
+  let : AlgebraicGeometry.Flat R.X₀.hom := R.flat
+  let : AlgebraicGeometry.LocallyOfFinitePresentation R.X₀.hom := R.finitePresentation.locallyOfFinitePresentation
+  have : AlgebraicGeometry.IsProper R.X₀.hom := hpr
   let ψ : Scheme.Hom.ringedArrow R.structureMapLimit ≅ Scheme.Hom.ringedArrow f :=
     Arrow.isoMk (Scheme.forgetToRingedSpace.mapIso eX) (Scheme.forgetToRingedSpace.mapIso eS)
       (by
@@ -158,16 +160,16 @@ theorem exists_isPerfectRelativeTo_noetherianModel {X S : Scheme.{u}} [IsAffine 
           Scheme.forgetToRingedSpace.map R.structureMapLimit ≫
             Scheme.forgetToRingedSpace.map eS.hom
         rw [← Functor.map_comp, ← Functor.map_comp, hw])
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : CompactSpace R.limitScheme := (Scheme.homeoOfIso eX.symm).compactSpace
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : CompactSpace R.limitScheme := (AlgebraicGeometry.Scheme.homeoOfIso eX.symm).compactSpace
   have hElim := (Scheme.Hom.isPerfectRelativeTo_arrowIso_iff R.structureMapLimit f ψ E).2 hE
   obtain ⟨i, Ei, hEi, ⟨eE⟩⟩ := R.perfectEssentiallySurjectiveCanonical _ hElim
-  have : IsNoetherian (R.descent.system.obj (op i.val)) := hN i.val
-  have : Flat (R.structureMapAt i) := MorphismProperty.IsStableUnderBaseChange.of_isPullback
+  have : AlgebraicGeometry.IsNoetherian (R.descent.system.obj (op i.val)) := hN i.val
+  have : AlgebraicGeometry.Flat (R.structureMapAt i) := MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (IsPullback.of_hasPullback R.X₀.hom (R.baseMap i)) inferInstance
-  have : IsProper (R.structureMapAt i) := MorphismProperty.IsStableUnderBaseChange.of_isPullback
+  have : AlgebraicGeometry.IsProper (R.structureMapAt i) := MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (IsPullback.of_hasPullback R.X₀.hom (R.baseMap i)) inferInstance
-  have : LocallyOfFinitePresentation (R.structureMapAt i) :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (R.structureMapAt i) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback R.X₀.hom (R.baseMap i)) inferInstance
   have hsq : IsPullback (eX.inv ≫ R.projection i) f (R.structureMapAt i)
@@ -190,3 +192,4 @@ end Object
 end AlgebraicGeometry
 
 end
+end Stacks

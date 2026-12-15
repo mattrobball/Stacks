@@ -24,35 +24,37 @@ trivializes a fibre trivializes `L` over a neighbourhood of it
 * `AlgebraicGeometry.Cube.Openness.exists_basicOpen_of_fibre_inputs`: the reduction.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open StacksDraft.ConeLift (bcObj bcMap bcUnit)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
+open _root_.Stacks.StacksDraft.ConeLift (bcObj bcMap bcUnit)
 
 universe u
 
 noncomputable section
 
 namespace AlgebraicGeometry.Cube.Openness
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {k : Type u} [Field k] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
-  [IsProper f] [IsProper g]
-  (x : Spec (.of k) ⟶ X) (hx : x ≫ f = 𝟙 _) (y : Spec (.of k) ⟶ Y) (hy : y ≫ g = 𝟙 _)
+variable {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+  [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsProper g]
+  (x : AlgebraicGeometry.Spec (.of k) ⟶ X) (hx : x ≫ f = 𝟙 _) (y : AlgebraicGeometry.Spec (.of k) ⟶ Y) (hy : y ≫ g = 𝟙 _)
   (R : Type u) [CommRing R] [IsNoetherianRing R] [Algebra k R]
   {I J : Type u} [Finite I] [Finite J] [LinearOrder (I × J)]
   (UX : I → X.Opens) (UY : J → Y.Opens)
-  (hUXa : ∀ a, IsAffineOpen (UX a)) (hUYa : ∀ b, IsAffineOpen (UY b))
+  (hUXa : ∀ a, AlgebraicGeometry.IsAffineOpen (UX a)) (hUYa : ∀ b, AlgebraicGeometry.IsAffineOpen (UY b))
   (hUX : (⊤ : X.Opens) = ⨆ a, UX a) (hUY : (⊤ : Y.Opens) = ⨆ b, UY b)
   (L : (Q f g R).Modules)
 
 /-- The alternating Čech complex of an invertible module on a proper flat scheme of finite type
 over a Noetherian ring has flat terms and perfect image in the derived category. -/
 private theorem flat_and_isPerfect_of_isInvertible {R : Type u} [CommRing R] [IsNoetherianRing R]
-    {Z : Scheme.{u}} (h : Z ⟶ Spec (.of R)) [IsProper h] [Flat h]
+    {Z : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.IsProper h] [AlgebraicGeometry.Flat h]
     {K : Type u} [Finite K] [LinearOrder K] (V : K → Z.Opens) (hV : (⊤ : Z.Opens) = ⨆ i, V i)
-    (hVa : ∀ i, IsAffineOpen (V i)) (M : Z.Modules)
+    (hVa : ∀ i, AlgebraicGeometry.IsAffineOpen (V i)) (M : Z.Modules)
     (hM : AlgebraicGeometry.SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property M) :
     (∀ n, Module.Flat R ((Stacks.Cech.alternatingCechModuleComplex h V M).X n)) ∧
       StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
@@ -69,10 +71,10 @@ private theorem flat_and_isPerfect_of_isInvertible {R : Type u} [CommRing R] [Is
 include hUXa hUYa hUX hUY in
 /-- **The openness step of the theorem of the cube, from its fibrewise inputs.** -/
 theorem exists_basicOpen_of_fibre_inputs
-    (hL : Stacks.SheafOfModules.IsInvertible (Q f g R).presheaf (Q f g R).ringCatIsSheaf L)
+    (hL : Stacks.SheafOfModules.IsInvertible (Q f g R).presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf (Q f g R)) L)
     (𝔭 : PrimeSpectrum R)
-    (τ : (Scheme.Modules.pullback (pullback.fst (qR f g R)
-        (Spec.map (CommRingCat.ofHom (algebraMap R 𝔭.asIdeal.ResidueField))))).obj L ≅
+    (τ : (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst (qR f g R)
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R 𝔭.asIdeal.ResidueField))))).obj L ≅
       SheafOfModules.unit _)
     (h0 : ∀ z : bcObj (algebraMap R 𝔭.asIdeal.ResidueField) ((C f g R UX UY L).X 0),
       (bcMap (algebraMap R 𝔭.asIdeal.ResidueField) ((C f g R UX UY L).d 0 1)).hom z = 0 →
@@ -97,7 +99,7 @@ theorem exists_basicOpen_of_fibre_inputs
       ∃ z' : (DY f g x hx R UX UY L).X 0, ((DY f g x hx R UX UY L).d 0 1).hom z' = 0 ∧
         ∃ t : R, t ∉ 𝔭.asIdeal ∧
           (bcUnit (algebraMap R 𝔭.asIdeal.ResidueField) _).hom z' = t • z) :
-    ∃ r : R, r ∉ 𝔭.asIdeal ∧ Nonempty ((Scheme.Modules.pullback
+    ∃ r : R, r ∉ 𝔭.asIdeal ∧ Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback
       ((qR f g R) ⁻¹ᵁ PrimeSpectrum.basicOpen (R := CommRingCat.of R) r).ι).obj L ≅
         SheafOfModules.unit _) := by
   classical
@@ -123,14 +125,14 @@ theorem exists_basicOpen_of_fibre_inputs
   have := hflatC
   have := hflatX
   have := hflatY
-  have hb : ∀ {Z : Scheme.{u}} (h : Z ⟶ Spec (.of R)) (V : I × J → Z.Opens) (N : Z.Modules)
+  have hb : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ AlgebraicGeometry.Spec (.of R)) (V : I × J → Z.Opens) (N : Z.Modules)
       (n : ℕ), Fintype.card (I × J) ≤ n →
       IsZero ((Stacks.Cech.alternatingCechModuleComplex h V N).X n) := fun h V N n hn =>
     @ModuleCat.isZero_of_subsingleton _ _ _ (Stacks.Cech.subsingleton_alternatingSubmodule h V N hn)
   -- the trivializing section of the fibre
   obtain ⟨x0, hx0, hdict⟩ := exists_fibre_cocycle (algebraMap R 𝔭.asIdeal.ResidueField)
     (qR f g R) (pullback.snd (qR f g R)
-      (Spec.map (CommRingCat.ofHom (algebraMap R 𝔭.asIdeal.ResidueField))))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R 𝔭.asIdeal.ResidueField))))
     (pullback.fst _ _) (IsPullback.of_hasPullback _ _) L (W f g R UX UY) hWa hW τ
   -- the lift
   obtain ⟨c, hc, s, hs, hcx⟩ := StacksDraft.ConeLift.exists_cocycle_lift_of_two_faces
@@ -144,3 +146,4 @@ end AlgebraicGeometry.Cube.Openness
 end
 
 end
+end Stacks

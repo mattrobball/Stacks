@@ -46,17 +46,19 @@ is (`AlgebraicGeometry.Space.isClosedImmersion_of_isPullback_adicFibreSucc_tower
 * [Stacks Project, Tag 09ZX](https://stacks.math.columbia.edu/tag/09ZX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section General
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism of algebraic spaces whose base change to a finite-order thickening of its
 target is a closed immersion is a closed immersion.**  Here the thickening is a subfunctor
@@ -76,12 +78,12 @@ theorem isClosedImmersion_of_isPullback_of_isFiniteOrderThickening {Y' X' : Alge
       sourceThickening := isThickening_preimage B S hS G f hG.choose_spec.1
       targetFiniteOrder := hG
       morphism := Arrow.homMk (G.fromPreimage f.hom) f.hom (Subfunctor.fromPreimage_ι G f.hom)
-      cartesian := Subfunctor.isPullback_fromPreimage G f.hom }
+      cartesian := CategoryTheory.Subfunctor.isPullback_fromPreimage G f.hom }
   have sq' : IsPullback (j ≫ e.hom) t G.ι f.hom := by
     refine IsPullback.of_iso sq.flip (Iso.refl _) e (Iso.refl _) (Iso.refl _) ?_ ?_ ?_ ?_ <;> simp
   have hM : IsClosedImmersion B S hS (G.fromPreimage f.hom) := by
     rw [(Iso.eq_inv_comp _).2
-      (sq'.isoIsPullback_hom_fst _ _ (Subfunctor.isPullback_fromPreimage G f.hom))]
+      (sq'.isoIsPullback_hom_fst _ _ (CategoryTheory.Subfunctor.isPullback_fromPreimage G f.hom))]
     exact isClosedImmersion_comp B S hS _ _ (isClosedImmersion_of_isIso B S hS _)
       (isClosedImmersion_comp B S hS _ _ hj (isClosedImmersion_of_isIso B S hS _))
   exact M.isClosedImmersion_iff.1 hM
@@ -91,12 +93,12 @@ end General
 section AdicFibre
 
 variable (A : Type u) [CommRing A] (I : Ideal A) (B : BigFppfSite.{u})
-  (hS : B.Contains (Spec (.of A))) (hSn : ∀ n, B.Contains (adicThickening A I n))
+  (hS : B.Contains (AlgebraicGeometry.Spec (.of A))) (hSn : ∀ n, B.Contains (adicThickening A I n))
 
 /-- The adic fibre `X_n` is the base change of `X_{n+1}` along `Spec(A / I^{n+1}) ⟶
 Spec(A / I^{n+2})`. -/
 theorem isPullback_adicFibreSucc_adicThickeningSuccMap
-    {X : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+    {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
     (fX : X ⟶ yoneda.obj (baseObject A B hS)) (n : ℕ) :
     IsPullback (adicFibreSucc A I B hS hSn fX n)
       (pullback.snd fX (yoneda.map (adicThickeningMap A I B hS hSn n)))
@@ -111,54 +113,54 @@ theorem isPullback_adicFibreSucc_adicThickeningSuccMap
 immersion**, for the adic fibres `X_n = X ×_S Spec(A / I^{n+1})` of a presheaf `X` over
 `S = Spec A`: `X_n ⊆ X_{n+1}` is a first-order thickening. -/
 theorem isClosedImmersion_of_isPullback_adicFibreSucc
-    {X : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hS X) (fX : X ⟶ yoneda.obj (baseObject A B hS))
-    (n : ℕ) {Z Z' : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
-    (hZ' : IsAlgebraicSpace B (Spec (.of A)) hS Z')
+    {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hS X) (fX : X ⟶ yoneda.obj (baseObject A B hS))
+    (n : ℕ) {Z Z' : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+    (hZ' : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hS Z')
     (j : Z ⟶ adicFibre A I B hS hSn fX n) (j' : Z' ⟶ adicFibre A I B hS hSn fX (n + 1))
     (t : Z ⟶ Z') (h : IsPullback t j j' (adicFibreSucc A I B hS hSn fX n))
-    (hj : IsClosedImmersion B (Spec (.of A)) hS j) :
-    IsClosedImmersion B (Spec (.of A)) hS j' := by
+    (hj : IsClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hS j) :
+    IsClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hS j' := by
   let T' := adicThickeningObject A I B hS hSn (n + 1)
   let ι0 := adicThickeningSuccMap A I B hS hSn n
   have hι0 : Stacks.Thickenings.IsNthOrderThickening 1
-      ((BigFppfOver.toScheme B (Spec (.of A)) hS).map ι0) :=
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hS).map ι0) :=
     AlgebraicGeometry.isFirstOrderThickening_adicThickeningSucc A I n
   have : Mono (yoneda.map ι0) := mono_yoneda_map_of_isClosedImmersion ι0 hι0.1
-  let G0 : Subfunctor ((schemeSpaceFunctor B (Spec (.of A)) hS).obj T').obj :=
+  let G0 : Subfunctor ((schemeSpaceFunctor B (AlgebraicGeometry.Spec (.of A)) hS).obj T').obj :=
     Subfunctor.range (yoneda.map ι0)
-  let Y' : AlgebraicSpaces B (Spec (.of A)) hS :=
+  let Y' : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hS :=
     ⟨adicFibre A I B hS hSn fX (n + 1), isAlgebraicSpace_adicFibre A I B hS hSn hX fX (n + 1)⟩
-  let q : Y' ⟶ (schemeSpaceFunctor B (Spec (.of A)) hS).obj T' :=
+  let q : Y' ⟶ (schemeSpaceFunctor B (AlgebraicGeometry.Spec (.of A)) hS).obj T' :=
     ObjectProperty.homMk (pullback.snd fX (yoneda.map (adicThickeningMap A I B hS hSn (n + 1))))
   let G : Subfunctor Y'.obj := G0.preimage q.hom
-  have hG : IsFiniteOrderThickening B (Spec (.of A)) hS Y' G :=
-    ⟨1, isNthOrderThickening_preimage B (Spec (.of A)) hS G0 q
-      (isNthOrderThickening_range_yoneda_map B (Spec (.of A)) hS 1 ι0 hι0)⟩
-  let r := rangeIsoOfMono B (Spec (.of A)) hS (yoneda.map ι0)
+  have hG : IsFiniteOrderThickening B (AlgebraicGeometry.Spec (.of A)) hS Y' G :=
+    ⟨1, isNthOrderThickening_preimage B (AlgebraicGeometry.Spec (.of A)) hS G0 q
+      (isNthOrderThickening_range_yoneda_map B (AlgebraicGeometry.Spec (.of A)) hS 1 ι0 hι0)⟩
+  let r := rangeIsoOfMono B (AlgebraicGeometry.Spec (.of A)) hS (yoneda.map ι0)
   have sq1 : IsPullback (pullback.snd fX (yoneda.map (adicThickeningMap A I B hS hSn n)) ≫ r.hom)
       (adicFibreSucc A I B hS hSn fX n) G0.ι q.hom :=
     IsPullback.of_iso (isPullback_adicFibreSucc_adicThickeningSuccMap A I B hS hSn fX n).flip
       (Iso.refl _) r (Iso.refl _) (Iso.refl _) (by simp) (by simp)
-      ((Category.comp_id _).trans (rangeIsoOfMono_hom_ι B (Spec (.of A)) hS (yoneda.map ι0)).symm)
+      ((Category.comp_id _).trans (rangeIsoOfMono_hom_ι B (AlgebraicGeometry.Spec (.of A)) hS (yoneda.map ι0)).symm)
       ((Category.comp_id _).trans (Category.id_comp _).symm)
-  let e := sq1.isoIsPullback _ _ (Subfunctor.isPullback_fromPreimage G0 q.hom)
+  let e := sq1.isoIsPullback _ _ (CategoryTheory.Subfunctor.isPullback_fromPreimage G0 q.hom)
   have he : e.hom ≫ G.ι = adicFibreSucc A I B hS hSn fX n :=
-    sq1.isoIsPullback_hom_snd _ _ (Subfunctor.isPullback_fromPreimage G0 q.hom)
-  exact isClosedImmersion_of_isPullback_of_isFiniteOrderThickening B (Spec (.of A)) hS
+    sq1.isoIsPullback_hom_snd _ _ (CategoryTheory.Subfunctor.isPullback_fromPreimage G0 q.hom)
+  exact isClosedImmersion_of_isPullback_of_isFiniteOrderThickening B (AlgebraicGeometry.Spec (.of A)) hS
     (X' := ⟨Z', hZ'⟩) G hG e t j (ObjectProperty.homMk j') (by rwa [he]) hj
 
 /-- **A cartesian tower over the adic fibres is a tower of closed immersions as soon as its
 first member is a closed immersion.** -/
 theorem isClosedImmersion_of_isPullback_adicFibreSucc_tower
-    {X : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hS X) (fX : X ⟶ yoneda.obj (baseObject A B hS))
-    (Z : ℕ → (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u)
-    (hZ : ∀ n, IsAlgebraicSpace B (Spec (.of A)) hS (Z n))
+    {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hS X) (fX : X ⟶ yoneda.obj (baseObject A B hS))
+    (Z : ℕ → (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u)
+    (hZ : ∀ n, IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hS (Z n))
     (j : ∀ n, Z n ⟶ adicFibre A I B hS hSn fX n) (t : ∀ n, Z n ⟶ Z (n + 1))
     (hcart : ∀ n, IsPullback (t n) (j n) (j (n + 1)) (adicFibreSucc A I B hS hSn fX n))
-    (hj : IsClosedImmersion B (Spec (.of A)) hS (j 0)) (n : ℕ) :
-    IsClosedImmersion B (Spec (.of A)) hS (j n) := by
+    (hj : IsClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hS (j 0)) (n : ℕ) :
+    IsClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hS (j n) := by
   induction n with
   | zero => exact hj
   | succ n ih =>
@@ -170,3 +172,4 @@ end AdicFibre
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -130,7 +130,7 @@ theorem mul_comm_sheafify
   rw [A.sheafify_mul_restrict α i j (X := X) f.op x y x₀ y₀ hx₀ hy₀,
     A.sheafify_mul_restrict α j i (X := X) f.op y x y₀ x₀ hy₀ hx₀]
   exact Stacks.heq_apply _ _
-    (fun n s => PresheafOfModules.Hom.app (sheafifyUnit α (P n)) (op Y) s) (add_comm i j)
+    (fun n s => PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit α (P n)) (op Y) s) (add_comm i j)
     (hc i j (op Y) x₀ y₀)
 
 end Stacks.GradedAlgebra
@@ -147,27 +147,27 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (F : SheafOfModules.{w} (toRingCat J Osharp))
+  (F : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp))
 
 /-- **The symmetric algebra of a sheaf of modules is graded commutative.** This is the
 `mul_comm` condition of a relative `Proj` situation, Tag 01NN. -/
-theorem mul_comm_sheafifiedSymmetricAlgebra (i j : ℤ) (U : Cᵒᵖ)
-    (a : ((sheafifiedSymmetricAlgebra J F).piece i).val.obj U)
-    (b : ((sheafifiedSymmetricAlgebra J F).piece j).val.obj U) :
-    HEq (((sheafifiedSymmetricAlgebra J F).mul i j).app U a b)
-      (((sheafifiedSymmetricAlgebra J F).mul j i).app U b a) :=
-  (PresheafOfModules.symPowIntGradedAlgebra F.val).mul_comm_sheafify
-    (𝟙 (toRingCat J Osharp).obj)
-    (PresheafOfModules.symPowIntMul_comm F.val) i j U a b
+theorem _root_.Stacks.SheafOfModules.mul_comm_sheafifiedSymmetricAlgebra (i j : ℤ) (U : Cᵒᵖ)
+    (a : ((Stacks.SheafOfModules.sheafifiedSymmetricAlgebra J F).piece i).val.obj U)
+    (b : ((Stacks.SheafOfModules.sheafifiedSymmetricAlgebra J F).piece j).val.obj U) :
+    HEq (((Stacks.SheafOfModules.sheafifiedSymmetricAlgebra J F).mul i j).app U a b)
+      (((Stacks.SheafOfModules.sheafifiedSymmetricAlgebra J F).mul j i).app U b a) :=
+  (Stacks.PresheafOfModules.symPowIntGradedAlgebra F.val).mul_comm_sheafify
+    (𝟙 (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj)
+    (Stacks.PresheafOfModules.symPowIntMul_comm F.val) i j U a b
 
 /-- **The negative homogeneous pieces of the symmetric algebra are zero objects.** The
 sectionwise statement `symmetricPiece_eq_zero_of_neg_sheafifiedSymmetricAlgebra` says only that
 every local section vanishes; this is the `negative_isZero` condition of Tag 01NN. -/
-theorem isZero_sheafifiedSymmetricAlgebra_piece_of_neg (n : ℤ) (hn : n < 0) :
-    IsZero ((sheafifiedSymmetricAlgebra J F).piece n) :=
+theorem _root_.Stacks.SheafOfModules.isZero_sheafifiedSymmetricAlgebra_piece_of_neg (n : ℤ) (hn : n < 0) :
+    IsZero ((Stacks.SheafOfModules.sheafifiedSymmetricAlgebra J F).piece n) :=
   (IsZero.iff_id_eq_zero _).2 (by
     ext U x
-    exact symmetricPiece_eq_zero_of_neg_sheafifiedSymmetricAlgebra J F n hn U x)
+    exact Stacks.SheafOfModules.symmetricPiece_eq_zero_of_neg_sheafifiedSymmetricAlgebra J F n hn U x)
 
 section Quasicoherent
 
@@ -177,14 +177,14 @@ variable [HasBinaryProducts C] [HasSheafify J AddCommGrpCat.{w}]
 
 /-- **Quasi-coherence of the symmetric pieces in every integer degree follows from
 quasi-coherence in the nonnegative degrees**, the negative pieces being zero. -/
-theorem isQuasicoherent_sheafifiedSymmetricAlgebra_piece
-    (hqc : ∀ n : ℕ, ((sheafifiedSymmetricAlgebra J F).piece (n : ℤ)).IsQuasicoherent)
-    (n : ℤ) : ((sheafifiedSymmetricAlgebra J F).piece n).IsQuasicoherent := by
+theorem _root_.Stacks.SheafOfModules.isQuasicoherent_sheafifiedSymmetricAlgebra_piece
+    (hqc : ∀ n : ℕ, ((Stacks.SheafOfModules.sheafifiedSymmetricAlgebra J F).piece (n : ℤ)).IsQuasicoherent)
+    (n : ℤ) : ((Stacks.SheafOfModules.sheafifiedSymmetricAlgebra J F).piece n).IsQuasicoherent := by
   rcases le_or_gt 0 n with hn | hn
   · obtain ⟨k, rfl⟩ := Int.eq_ofNat_of_zero_le hn
     exact hqc k
   · exact Stacks.AlgebraicGeometry.HigherDirectImage.isQuasicoherent_of_isZero
-      (isZero_sheafifiedSymmetricAlgebra_piece_of_neg J F n hn)
+      (Stacks.SheafOfModules.isZero_sheafifiedSymmetricAlgebra_piece_of_neg J F n hn)
 
 end Quasicoherent
 

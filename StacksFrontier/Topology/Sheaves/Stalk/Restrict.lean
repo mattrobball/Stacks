@@ -22,11 +22,13 @@ its image. Its stalk at a point `u` of `U` is the stalk of `P` at `j u`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 universe v u
 
 namespace TopCat.Presheaf
+open scoped _root_.TopCat _root_.TopCat.Presheaf
 
 variable {X : TopCat.{v}} (U : Opens X)
 
@@ -82,3 +84,4 @@ lemma isIso_stalkFunctor_map_whiskerLeft_iff (P Q : TopCat.Presheaf C X) (φ : P
       Iso.hom_inv_id, Category.comp_id], isIso_comp_left_iff, isIso_comp_right_iff]
 
 end TopCat.Presheaf
+end Stacks

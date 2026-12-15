@@ -42,6 +42,7 @@ statement proved here is more general than the source's.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits Set TopologicalSpace
 
 universe u v
@@ -83,7 +84,7 @@ theorem isClosed_equalizer_piConstructible
     (constructibleTopology (F.obj j)) (piConstructibleTopology F)
     (t2Space_constructibleTopology (F.obj j)) (fun u => (F.map a).hom (u i)) (fun u => u j)
     (@Continuous.comp _ _ _ (piConstructibleTopology F) (constructibleTopology (F.obj i))
-      (constructibleTopology (F.obj j)) _ _ (hF a).continuous_constructibleTopology
+      (constructibleTopology (F.obj j)) _ _ (Stacks.IsSpectralMap.continuous_constructibleTopology (hF a))
       (continuous_apply_piConstructible F i))
     (continuous_apply_piConstructible F j)
 
@@ -176,3 +177,4 @@ theorem compactSpace_limit (hF : ∀ {j i : J} (a : j ⟶ i), IsSpectralMap (F.m
     @isClosed_univ _ (constructibleTopology (F.obj j))⟩
 
 end SpectralLimits
+end Stacks

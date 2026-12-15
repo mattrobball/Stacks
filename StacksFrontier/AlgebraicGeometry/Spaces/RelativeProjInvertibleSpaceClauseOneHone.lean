@@ -34,9 +34,10 @@ restricted modules with the modules attached to their Zariski readings.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u m
@@ -45,10 +46,11 @@ attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafi
   AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section PsiPoint
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
   (f : X ⟶ Y) (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS Y))
   (L : SheafOfModules.{u}
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O))
@@ -64,13 +66,13 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : Algeb
 /-- The module attached to a composite of two morphisms of quasi-coherent modules, the second
 one the identification `pointLaurentReadingIso`, on underlying morphisms. -/
 theorem map_zariskiReadingQcohMap_hom_comp_map_pointLaurentReadingIso_hom
-    (hN : ((etalePointAlgebra ((gradedPull (X := smallEtaleRingedTopos B S hS X)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite ((etalePointAlgebra ((gradedPull (X := smallEtaleRingedTopos B S hS X)
       (Y := smallEtaleRingedTopos B S hS Y) (smallEtaleRingedToposHom B S hS f)).obj A)
-        T x).piece n).IsQuasicoherentOnSite)
-    (hN' : ((etalePointAlgebra (Stacks.SheafOfModules.TensorPower.laurentAlgebra
+        T x).piece n)))
+    (hN' : (SheafOfModules.IsQuasicoherentOnSite ((etalePointAlgebra (Stacks.SheafOfModules.TensorPower.laurentAlgebra
       (smallEtaleRingedTopos B S hS X).O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O).property L)
-        T x).piece n).IsQuasicoherentOnSite) :
+        T x).piece n))) :
     ((representedQuasicoherentSchemeEquivalence B S hS T).functor.map
         (zariskiReadingQcohMap T hN hN' ((modulePullback B S hS (pointHom x)).map (ψ.app n)))).hom ≫
       ((representedQuasicoherentSchemeEquivalence B S hS T).functor.map
@@ -89,9 +91,9 @@ identification `x^*(ℒ^{⊗ n}) ≅ ((x^*ℒ)^{⊗ n})^a`, is the identificatio
 `AlgebraicGeometry.Space.pointAlgebraHom` of `ψ` and the identification
 `AlgebraicGeometry.Space.pointLaurentHom` of the restricted Laurent algebra. -/
 theorem modulePullback_map_psi_app_comp_pointTargetIso_hom
-    (hN : ((etalePointAlgebra ((gradedPull (X := smallEtaleRingedTopos B S hS X)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite ((etalePointAlgebra ((gradedPull (X := smallEtaleRingedTopos B S hS X)
       (Y := smallEtaleRingedTopos B S hS Y) (smallEtaleRingedToposHom B S hS f)).obj A)
-        T x).piece n).IsQuasicoherentOnSite) :
+        T x).piece n))) :
     (modulePullback B S hS (pointHom x)).map (ψ.app n) ≫ (pointTargetIso L T x n).hom =
       (zariskiReadingQuasicoherentIso T _ hN).hom ≫
         ((representedQuasicoherentSchemeEquivalence B S hS T).functor.map
@@ -128,10 +130,10 @@ modules, is the composition comparison of Stacks 03LU**: the identification
 `x^*(f^*𝒜_n) ≅ (x ≫ f)^*𝒜_n`, the transport along `x ≫ f = f ∘ x` and the identification
 `(f ∘ x)^*𝒜_n ≅ (((f ∘ x)^*𝒜)_n)^a`. -/
 theorem zariskiReadingQuasicoherentIso_hom_comp_map_pullbackPointHom_app
-    (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite)
-    (hN : ((etalePointAlgebra ((gradedPull (X := smallEtaleRingedTopos B S hS X)
+    (hA : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (A.piece n)))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite ((etalePointAlgebra ((gradedPull (X := smallEtaleRingedTopos B S hS X)
       (Y := smallEtaleRingedTopos B S hS Y) (smallEtaleRingedToposHom B S hS f)).obj A)
-        T x).piece n).IsQuasicoherentOnSite) :
+        T x).piece n))) :
     (zariskiReadingQuasicoherentIso T _ hN).hom ≫
         ((representedQuasicoherentSchemeEquivalence B S hS T).functor.map
           (ObjectProperty.homMk ((pullbackPointHom f A (Iso.refl _) T x).app n) :
@@ -154,10 +156,10 @@ theorem zariskiReadingQuasicoherentIso_hom_comp_map_pullbackPointHom_app
 /-- The modules attached to the comparison `pullbackPointHom` and to `pointPsi`, composed: the
 module attached to the restriction of `ψ` followed by `pointLaurentHom`. -/
 theorem map_homMk_pullbackPointHom_app_comp_map_homMk_pointPsi_app
-    (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite)
-    (hN : ((etalePointAlgebra ((gradedPull (X := smallEtaleRingedTopos B S hS X)
+    (hA : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (A.piece n)))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite ((etalePointAlgebra ((gradedPull (X := smallEtaleRingedTopos B S hS X)
       (Y := smallEtaleRingedTopos B S hS Y) (smallEtaleRingedToposHom B S hS f)).obj A)
-        T x).piece n).IsQuasicoherentOnSite) :
+        T x).piece n))) :
     ((representedQuasicoherentSchemeEquivalence B S hS T).functor.map
         (ObjectProperty.homMk ((pullbackPointHom f A (Iso.refl _) T x).app n) :
           zariskiReadingQcoh T _ hN ⟶ zariskiReadingQcoh T _
@@ -183,10 +185,10 @@ attached to the restriction `x^*ψ` of `ψ` in degree `n` (`AlgebraicGeometry.Sp
 the inverse image along `x` of `ψ_n` followed by the identification
 `x^*(ℒ^{⊗ n}) ≅ ((x^*ℒ)^{⊗ n})^a`. -/
 theorem compIso_hom_app_comp_map_pointPsi_app
-    (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite)
-    (hN : ((etalePointAlgebra ((gradedPull (X := smallEtaleRingedTopos B S hS X)
+    (hA : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (A.piece n)))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite ((etalePointAlgebra ((gradedPull (X := smallEtaleRingedTopos B S hS X)
       (Y := smallEtaleRingedTopos B S hS Y) (smallEtaleRingedToposHom B S hS f)).obj A)
-        T x).piece n).IsQuasicoherentOnSite) :
+        T x).piece n))) :
     (modulePullbackCompIso B S hS (pointHom x) f).hom.app (A.piece n) ≫
         pullbackTransport (A.piece n) (rfl : pointHom x ≫ f = pointHom (x ≫ f.hom)) ≫
         (zariskiReadingQuasicoherentIso T _
@@ -209,3 +211,4 @@ end PsiPoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

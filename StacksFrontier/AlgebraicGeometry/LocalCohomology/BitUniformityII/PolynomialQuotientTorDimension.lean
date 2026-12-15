@@ -202,7 +202,7 @@ theorem isZero_tor_quotient_idealOfVars (N : ModuleCat.{u} (MvPolynomial (Fin r)
             (Pi.basisFun (MvPolynomial (Fin 0) A) (Fin 0)).span_eq i
             (by simpa using Nat.pos_of_ne_zero hi)
         exact ModuleCat.isZero_of_subsingleton _
-      | succ m => exact isKoszulRegular_X m
+      | succ m => exact Stacks.MvPolynomial.isKoszulRegular_X m
     exact Koszul.isZero_tor_of_lt (X : Fin r → MvPolynomial (Fin r) A) hf N hp
 
 /-- A finite direct sum of copies of `R/(x)` has vanishing `Tor_p(-, N)` for `p > r`. -/

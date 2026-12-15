@@ -8,6 +8,7 @@ public import Mathlib.LinearAlgebra.Quotient.Basic
 
 @[expose] public section
 
+namespace Stacks
 /-- A set spans the quotient `M ⧸ N` exactly when it spans `M` together with `N`.
 
 `Submodule.map_mkQ_eq_top` says this for a submodule; this is the span-level form, and it is what
@@ -20,5 +21,6 @@ theorem Submodule.span_image_mkQ_eq_top_iff {R M : Type*} [Ring R] [AddCommGroup
 @[simp]
 lemma Submodule.subtype_mkQ (R M : Type*) [Ring R] [AddCommGroup M] [Module R M]
     (p : Submodule R M) : (Submodule.mkQ p) ∘ₗ p.subtype = 0 := by
-  ext; simp only [LinearMap.coe_comp, coe_subtype, Function.comp_apply, mkQ_apply,
-    LinearMap.zero_apply, Quotient.mk_eq_zero, SetLike.coe_mem]
+  ext; simp only [LinearMap.coe_comp, _root_.Submodule.coe_subtype, Function.comp_apply, _root_.Submodule.mkQ_apply,
+    LinearMap.zero_apply, _root_.Submodule.Quotient.mk_eq_zero, SetLike.coe_mem]
+end Stacks

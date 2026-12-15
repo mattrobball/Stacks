@@ -74,9 +74,10 @@ tensor product left for the kernel to do.
 * [Stacks Project, Tag 09LS](https://stacks.math.columbia.edu/tag/09LS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGraded DifferentialGraded.Bimodule
+open _root_.CategoryTheory DifferentialGraded DifferentialGraded.Bimodule
 
 universe u
 
@@ -260,3 +261,4 @@ end Tower
 end Koszul
 
 end
+end Stacks

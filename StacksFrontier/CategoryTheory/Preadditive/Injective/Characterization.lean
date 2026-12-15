@@ -24,6 +24,7 @@ abelian category; it plays the role of the group of extensions of `B` by `I` of 
 Section 010I.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -128,3 +129,4 @@ theorem injective_tfae (I : 𝒜) :
   tfae_finish
 
 end
+end Stacks

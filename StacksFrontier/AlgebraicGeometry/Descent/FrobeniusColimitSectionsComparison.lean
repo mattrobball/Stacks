@@ -86,14 +86,16 @@ under the `implicit` transparency level"*.
 * [Stacks Project, Tag 0EXD](https://stacks.math.columbia.edu/tag/0EXD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open Stacks.Frobenius TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open Stacks.Frobenius _root_.TopologicalSpace
 
 universe u
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 /-- **One step of the Frobenius tower of a presheaf of commutative rings, on an element**: the
 transition from stage `n` to stage `n + 1` raises a section to its `p`-th power. This is
@@ -111,8 +113,9 @@ theorem frobeniusTowerAt_map_succ_apply {C : Type*} [Category* C] (G : Cᵒᵖ �
 end CategoryTheory.Presheaf
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
 
 /-- The top open of a scheme is quasi-compact when the scheme is. -/
 lemma isCompact_coe_top [CompactSpace X] : IsCompact ((⊤ : X.Opens) : Set X) := by
@@ -131,9 +134,9 @@ lemma frobeniusStructureSheafι_app_top_pow (n : ℕ) (a : Γ(X, ⊤)) :
 `colim_F 𝒪_X` on global sections, with the sections of `𝒪_X` spelled as the value of the
 Frobenius tower of `Γ(-, 𝒪)` at the stage. -/
 noncomputable def frobeniusColimitSectionsLeg (n : ℕ) :
-    (CategoryTheory.Presheaf.frobeniusTowerAt Scheme.Γ.{u} p (op X)).obj n ⟶
+    (CategoryTheory.Presheaf.frobeniusTowerAt AlgebraicGeometry.Scheme.Γ.{u} p (op X)).obj n ⟶
       ToType ((frobeniusColimitRingSheaf X p hX).obj.obj (op ⊤)) :=
-  ↾(fun (a : (CategoryTheory.Presheaf.frobeniusTowerAt Scheme.Γ.{u} p (op X)).obj n) =>
+  ↾(fun (a : (CategoryTheory.Presheaf.frobeniusTowerAt AlgebraicGeometry.Scheme.Γ.{u} p (op X)).obj n) =>
       (frobeniusStructureSheafι X p hX n).hom.app (op ⊤) a)
 
 /-- The stage-`n` leg is the stage-`n` coprojection on global sections. -/
@@ -146,13 +149,13 @@ lemma frobeniusColimitSectionsLeg_apply (n : ℕ) (a : Γ(X, ⊤)) :
 compatibility is that moving up one stage of the tower raises a function to its `p`-th power,
 which the coprojections absorb. -/
 noncomputable def frobeniusColimitSectionsCocone :
-    Cocone (CategoryTheory.Presheaf.frobeniusTowerAt Scheme.Γ.{u} p (op X)) where
+    Cocone (CategoryTheory.Presheaf.frobeniusTowerAt AlgebraicGeometry.Scheme.Γ.{u} p (op X)) where
   pt := ToType ((frobeniusColimitRingSheaf X p hX).obj.obj (op ⊤))
   ι := NatTrans.ofSequence (frobeniusColimitSectionsLeg X p hX)
     (fun n => by
       ext a
       refine Eq.trans (congrArg (fun t => frobeniusColimitSectionsLeg X p hX (n + 1) t)
-        (CategoryTheory.Presheaf.frobeniusTowerAt_map_succ_apply Scheme.Γ.{u} p (op X) n a)) ?_
+        (CategoryTheory.Presheaf.frobeniusTowerAt_map_succ_apply AlgebraicGeometry.Scheme.Γ.{u} p (op X) n a)) ?_
       exact frobeniusStructureSheafι_app_top_pow X p hX n a)
 
 /-- **The comparison `colim_F Γ(X, 𝒪) ⟶ Γ(colim_F 𝒪_X, X)`.** A class of global functions
@@ -163,34 +166,34 @@ noncomputable def frobeniusColimitSectionsComparison :
     (frobeniusColimitGlobalSections.{u} p).obj (op X) →
       ToType ((frobeniusColimitRingSheaf X p hX).obj.obj (op ⊤)) :=
   fun x => colimit.desc _ (frobeniusColimitSectionsCocone X p hX)
-    ((CategoryTheory.Presheaf.frobeniusColimitObjIso Scheme.Γ.{u} p (op X)).hom x)
+    ((CategoryTheory.Presheaf.frobeniusColimitObjIso AlgebraicGeometry.Scheme.Γ.{u} p (op X)).hom x)
 
 /-- **The comparison takes the class of a global function at stage `n` to its image under the
 stage-`n` coprojection.** Since every class is represented at some stage, this determines the
 comparison. -/
 lemma frobeniusColimitSectionsComparison_stage (n : ℕ) (a : Γ(X, ⊤)) :
     frobeniusColimitSectionsComparison X p hX
-        (CategoryTheory.Presheaf.frobeniusColimitStage Scheme.Γ.{u} p n (op X) a) =
+        (CategoryTheory.Presheaf.frobeniusColimitStage AlgebraicGeometry.Scheme.Γ.{u} p n (op X) a) =
       (frobeniusStructureSheafι X p hX n).hom.app (op ⊤) a := by
-  have hinv : (CategoryTheory.Presheaf.frobeniusColimitObjIso Scheme.Γ.{u} p (op X)).inv
-        (colimit.ι (CategoryTheory.Presheaf.frobeniusTowerAt Scheme.Γ.{u} p (op X)) n a) =
-      CategoryTheory.Presheaf.frobeniusColimitStage Scheme.Γ.{u} p n (op X) a :=
+  have hinv : (CategoryTheory.Presheaf.frobeniusColimitObjIso AlgebraicGeometry.Scheme.Γ.{u} p (op X)).inv
+        (colimit.ι (CategoryTheory.Presheaf.frobeniusTowerAt AlgebraicGeometry.Scheme.Γ.{u} p (op X)) n a) =
+      CategoryTheory.Presheaf.frobeniusColimitStage AlgebraicGeometry.Scheme.Γ.{u} p n (op X) a :=
     ConcreteCategory.congr_hom
       (colimitObjIsoColimitCompEvaluation_ι_inv
-        (CategoryTheory.Presheaf.frobeniusTower Scheme.Γ.{u} p) n (op X)) a
-  have hhom : (CategoryTheory.Presheaf.frobeniusColimitObjIso Scheme.Γ.{u} p (op X)).hom
-        (CategoryTheory.Presheaf.frobeniusColimitStage Scheme.Γ.{u} p n (op X) a) =
-      colimit.ι (CategoryTheory.Presheaf.frobeniusTowerAt Scheme.Γ.{u} p (op X)) n a := by
+        (CategoryTheory.Presheaf.frobeniusTower AlgebraicGeometry.Scheme.Γ.{u} p) n (op X)) a
+  have hhom : (CategoryTheory.Presheaf.frobeniusColimitObjIso AlgebraicGeometry.Scheme.Γ.{u} p (op X)).hom
+        (CategoryTheory.Presheaf.frobeniusColimitStage AlgebraicGeometry.Scheme.Γ.{u} p n (op X) a) =
+      colimit.ι (CategoryTheory.Presheaf.frobeniusTowerAt AlgebraicGeometry.Scheme.Γ.{u} p (op X)) n a := by
     rw [← hinv]
-    exact (CategoryTheory.Presheaf.frobeniusColimitObjIso Scheme.Γ.{u} p (op X)).inv_hom_id_apply _
-  have hd : colimit.desc (CategoryTheory.Presheaf.frobeniusTowerAt Scheme.Γ.{u} p (op X))
+    exact (CategoryTheory.Presheaf.frobeniusColimitObjIso AlgebraicGeometry.Scheme.Γ.{u} p (op X)).inv_hom_id_apply _
+  have hd : colimit.desc (CategoryTheory.Presheaf.frobeniusTowerAt AlgebraicGeometry.Scheme.Γ.{u} p (op X))
         (frobeniusColimitSectionsCocone X p hX)
-        (colimit.ι (CategoryTheory.Presheaf.frobeniusTowerAt Scheme.Γ.{u} p (op X)) n a) =
+        (colimit.ι (CategoryTheory.Presheaf.frobeniusTowerAt AlgebraicGeometry.Scheme.Γ.{u} p (op X)) n a) =
       frobeniusColimitSectionsLeg X p hX n a :=
     ConcreteCategory.congr_hom (colimit.ι_desc (frobeniusColimitSectionsCocone X p hX) n) a
   change colimit.desc _ (frobeniusColimitSectionsCocone X p hX)
-      ((CategoryTheory.Presheaf.frobeniusColimitObjIso Scheme.Γ.{u} p (op X)).hom
-        (CategoryTheory.Presheaf.frobeniusColimitStage Scheme.Γ.{u} p n (op X) a)) = _
+      ((CategoryTheory.Presheaf.frobeniusColimitObjIso AlgebraicGeometry.Scheme.Γ.{u} p (op X)).hom
+        (CategoryTheory.Presheaf.frobeniusColimitStage AlgebraicGeometry.Scheme.Γ.{u} p n (op X) a)) = _
   rw [hhom]
   exact hd
 
@@ -216,14 +219,14 @@ theorem injective_frobeniusColimitSectionsComparison [CompactSpace X] :
     Function.Injective (frobeniusColimitSectionsComparison X p hX) := by
   intro x y hxy
   obtain ⟨n, a, rfl⟩ :=
-    CategoryTheory.Presheaf.exists_frobeniusColimitStage_eq Scheme.Γ.{u} p (op X) x
+    CategoryTheory.Presheaf.exists_frobeniusColimitStage_eq AlgebraicGeometry.Scheme.Γ.{u} p (op X) x
   obtain ⟨m, b, rfl⟩ :=
-    CategoryTheory.Presheaf.exists_frobeniusColimitStage_eq Scheme.Γ.{u} p (op X) y
+    CategoryTheory.Presheaf.exists_frobeniusColimitStage_eq AlgebraicGeometry.Scheme.Γ.{u} p (op X) y
   exact eq_of_comp_eq_of_twist_injective (fun m a => a ^ p ^ m)
-    (fun n a => CategoryTheory.Presheaf.frobeniusColimitStage Scheme.Γ.{u} p n (op X) a)
+    (fun n a => CategoryTheory.Presheaf.frobeniusColimitStage AlgebraicGeometry.Scheme.Γ.{u} p n (op X) a)
     (fun n a => (frobeniusStructureSheafι X p hX n).hom.app (op ⊤) a)
     (frobeniusColimitSectionsComparison X p hX)
-    (fun n m a => CategoryTheory.Presheaf.frobeniusColimitStage_add Scheme.Γ.{u} p n m (op X) a)
+    (fun n m a => CategoryTheory.Presheaf.frobeniusColimitStage_add AlgebraicGeometry.Scheme.Γ.{u} p n m (op X) a)
     (frobeniusColimitSectionsComparison_stage X p hX)
     (fun N _ _ h => exists_pow_eq_of_frobeniusStructureSheafι_app_eq X p hX ⊤
       (isCompact_coe_top X) N _ _ h) hxy
@@ -237,7 +240,7 @@ theorem surjective_frobeniusColimitSectionsComparison [CompactSpace X]
   intro s
   obtain ⟨n, a, ha⟩ := exists_frobeniusStructureSheafι_app_eq X p hX ⊤
     (isCompact_coe_top X) s
-  exact ⟨CategoryTheory.Presheaf.frobeniusColimitStage Scheme.Γ.{u} p n (op X) a,
+  exact ⟨CategoryTheory.Presheaf.frobeniusColimitStage AlgebraicGeometry.Scheme.Γ.{u} p n (op X) a,
     (frobeniusColimitSectionsComparison_stage X p hX n a).trans ha⟩
 
 /-- **The comparison `colim_F Γ(X, 𝒪) ⟶ Γ(colim_F 𝒪_X, X)` is bijective for a quasi-compact
@@ -304,7 +307,7 @@ variable {X}
 /-- **Restriction of global sections of `colim_F 𝒪` along a morphism of schemes** in
 characteristic `p`: the canonical morphism `colim_F 𝒪_Y ⟶ f_*(colim_F 𝒪_X)` of
 `AlgebraicGeometry.frobeniusColimitStructureSheafHom`, read on global sections. -/
-noncomputable def frobeniusColimitSectionsRestrict {X Y : Scheme.{u}} (f : X ⟶ Y)
+noncomputable def frobeniusColimitSectionsRestrict {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) :
     ToType ((frobeniusColimitRingSheaf Y p hY).obj.obj (op ⊤)) →
       ToType ((frobeniusColimitRingSheaf X p hX).obj.obj (op ⊤)) :=
@@ -315,21 +318,21 @@ the stage-`n` coprojection of `colim_F 𝒪_Y` restricts to the image of its res
 stage-`n` coprojection of `colim_F 𝒪_X`. This is
 `AlgebraicGeometry.frobeniusColimitι_comp_frobeniusColimitStructureSheafHom` on global
 sections. -/
-lemma frobeniusColimitSectionsRestrict_stage {X Y : Scheme.{u}} (f : X ⟶ Y)
+lemma frobeniusColimitSectionsRestrict_stage {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) (n : ℕ) (b : Γ(Y, ⊤)) :
     frobeniusColimitSectionsRestrict p f hX hY
         ((frobeniusStructureSheafι Y p hY n).hom.app (op ⊤) b) =
       (frobeniusStructureSheafι X p hX n).hom.app (op ⊤) (f.appTop b) :=
   ConcreteCategory.congr_hom
-    (congrArg (fun q : Y.ringSheafOnOpens ⟶
-        (f.ringSheafPushforward).obj (frobeniusColimitRingSheaf X p hX) =>
+    (congrArg (fun q : (AlgebraicGeometry.Scheme.ringSheafOnOpens Y) ⟶
+        ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward f)).obj (frobeniusColimitRingSheaf X p hX) =>
       NatTrans.app q.hom (op (⊤ : Y.Opens)))
       (frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p f hX hY n)) b
 
 /-- **The comparison is natural in the scheme.** For a morphism `f : X ⟶ Y` of schemes in
 characteristic `p`, restricting a class of global functions on `Y` along `f` and then comparing
 is comparing on `Y` and then restricting the resulting global section of `colim_F 𝒪_Y`. -/
-lemma frobeniusColimitSectionsComparison_naturality {X Y : Scheme.{u}} (f : X ⟶ Y)
+lemma frobeniusColimitSectionsComparison_naturality {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p)
     (x : (frobeniusColimitGlobalSections.{u} p).obj (op Y)) :
     frobeniusColimitSectionsComparison X p hX
@@ -337,11 +340,11 @@ lemma frobeniusColimitSectionsComparison_naturality {X Y : Scheme.{u}} (f : X �
       frobeniusColimitSectionsRestrict p f hX hY
         (frobeniusColimitSectionsComparison Y p hY x) := by
   obtain ⟨n, b, rfl⟩ :=
-    CategoryTheory.Presheaf.exists_frobeniusColimitStage_eq Scheme.Γ.{u} p (op Y) x
+    CategoryTheory.Presheaf.exists_frobeniusColimitStage_eq AlgebraicGeometry.Scheme.Γ.{u} p (op Y) x
   refine Eq.trans (congrArg (frobeniusColimitSectionsComparison X p hX)
-    (CategoryTheory.Presheaf.frobeniusColimit_map_stage Scheme.Γ.{u} p f.op n b)) ?_
+    (CategoryTheory.Presheaf.frobeniusColimit_map_stage AlgebraicGeometry.Scheme.Γ.{u} p f.op n b)) ?_
   refine Eq.trans (frobeniusColimitSectionsComparison_stage X p hX n
-    ((Scheme.Γ.map f.op).hom b)) ?_
+    ((AlgebraicGeometry.Scheme.Γ.map f.op).hom b)) ?_
   refine Eq.trans ?_ (congrArg (frobeniusColimitSectionsRestrict p f hX hY)
     (frobeniusColimitSectionsComparison_stage Y p hY n b)).symm
   exact (frobeniusColimitSectionsRestrict_stage p f hX hY n b).symm
@@ -349,3 +352,4 @@ lemma frobeniusColimitSectionsComparison_naturality {X Y : Scheme.{u}} (f : X �
 end AlgebraicGeometry
 
 end
+end Stacks

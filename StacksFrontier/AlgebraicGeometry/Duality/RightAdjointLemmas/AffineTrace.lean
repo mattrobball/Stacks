@@ -70,13 +70,14 @@ sheafification with its quasi-inverse.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.QuasicoherentDerived
 
 universe u
@@ -166,7 +167,7 @@ theorem isIso_derivedHomComparison_app_of_isKInjective (f : A →+* B)
     dsimp [derivedHom, derivedHomComparison]
     infer_instance
   have : EnoughInjectives (ModuleCat.{u} A) := ModuleCat.enoughInjectives.{u, u} A
-  exact (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  exact (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       ((ModuleCat.coextendScalars.{u, u, u} f).mapHomotopyCategory
         (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       (fun K ↦
@@ -178,6 +179,7 @@ theorem isIso_derivedHomComparison_app_of_isKInjective (f : A →+* B)
 end Dualizing.AnyModel
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C C' D D' : Type*} [Category* C] [Category* C'] [Category* D] [Category* D']
 
@@ -195,7 +197,7 @@ theorem ofSquare_counit_app_functor (eR : C ≌ C') (eS : D ≌ D')
   have hn₂ := h.hom.naturality (RH.map (eR.unitInv.app K))
   have hn₃ := adjRes.counit.naturality (eR.unitInv.app K)
   simp only [Functor.comp_map, Functor.comp_obj, Functor.id_obj, Functor.id_map] at hn₁ hn₂ hn₃
-  simp only [ofSquare, ofNatIsoLeft, comp_counit_app, Equivalence.toAdjunction,
+  simp only [ofSquare, Adjunction.ofNatIsoLeft, Adjunction.comp_counit_app, Equivalence.toAdjunction,
     Equivalence.symm_inverse, Trans.trans, Equivalence.symm_counit, NatTrans.comp_app,
     Functor.whiskerLeft_app, Iso.trans_inv,
     Functor.isoWhiskerLeft_inv, Functor.isoWhiskerRight_inv, Iso.symm_inv,
@@ -209,12 +211,13 @@ theorem ofSquare_counit_app_functor (eR : C ≌ C') (eS : D ≌ D')
   congr 1
   rw [hn₃]
   simp only [Category.assoc]
-  rw [← Functor.map_comp_assoc, Equivalence.unitIso_hom_inv_id_app, Functor.map_id,
+  rw [← Functor.map_comp_assoc, Equivalence.unitIso_hom_inv_id_app, CategoryTheory.Functor.map_id,
     Category.id_comp]
 
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Cancelling an isomorphism against its inverse inside a functor: if `T = F.map i.hom ≫ g`, then
 `F.map (a ≫ i.inv) ≫ T = F.map a ≫ g`. -/
@@ -229,8 +232,8 @@ variable {R S : CommRingCat.{u}} (φ : R ⟶ S)
 /-- The adjunction `Rf_* ⊣ AlgebraicGeometry.affineTwistedInverseImage φ` for `f = Spec φ`,
 obtained by conjugating `Dualizing.AnyModel.derivedHomAdjunction` along derived sheafification. -/
 def derivedQuasicoherentPushforwardAdjAffineTwistedInverseImage :
-    derivedQuasicoherentPushforward (Spec.map φ) ⊣ affineTwistedInverseImage φ :=
-  Adjunction.ofSquare (derivedTilde R).asEquivalence (derivedTilde S).asEquivalence
+    derivedQuasicoherentPushforward (AlgebraicGeometry.Spec.map φ) ⊣ affineTwistedInverseImage φ :=
+  CategoryTheory.Adjunction.ofSquare (derivedTilde R).asEquivalence (derivedTilde S).asEquivalence
     (Dualizing.AnyModel.derivedHomAdjunction φ.hom)
     (derivedTildeCompDerivedQuasicoherentPushforwardIso φ)
 
@@ -242,7 +245,7 @@ theorem derivedQuasicoherentPushforwardAdjAffineTwistedInverseImage_counit_app
     (K : DerivedCategory (ModuleCat.{u} R)) :
     (derivedQuasicoherentPushforwardAdjAffineTwistedInverseImage φ).counit.app
         ((derivedTilde R).obj K) =
-      (derivedQuasicoherentPushforward (Spec.map φ)).map
+      (derivedQuasicoherentPushforward (AlgebraicGeometry.Spec.map φ)).map
           ((derivedTilde_comp_affineTwistedInverseImageIsoDerivedHom φ).hom.app K) ≫
         (derivedTildeCompDerivedQuasicoherentPushforwardIso φ).hom.app
           ((Dualizing.AnyModel.derivedHom.{u, u, u, u, u} φ.hom).obj K) ≫
@@ -253,7 +256,7 @@ theorem derivedQuasicoherentPushforwardAdjAffineTwistedInverseImage_counit_app
         ((derivedTilde R).asEquivalence.unitInv.app K)) := by
     exact (Category.id_comp _).trans (Category.comp_id _)
   rw [hdt]
-  exact Adjunction.ofSquare_counit_app_functor _ _ _ _ K
+  exact CategoryTheory.Adjunction.ofSquare_counit_app_functor _ _ _ _ K
 
 /-- **The right adjoint of `Rf_*` for `f = Spec φ` is `RHom_R(S, -)`, compatibly with the trace.**
 For the right adjoint `a = Stacks.Duality.twistedInverseImage (Spec.map φ) _` of
@@ -263,13 +266,13 @@ For the right adjoint `a = Stacks.Duality.twistedInverseImage (Spec.map φ) _` o
 (`CategoryTheory.Adjunction.rightAdjointUniq`, which respects the counits), followed by
 `AlgebraicGeometry.derivedTilde_comp_affineTwistedInverseImageIsoDerivedHom`. -/
 def derivedTildeCompTwistedInverseImageIsoDerivedHom :
-    derivedTilde R ⋙ Stacks.Duality.twistedInverseImage (Spec.map φ)
-        (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs (Spec.map φ)) ≅
+    derivedTilde R ⋙ Stacks.Duality.twistedInverseImage (AlgebraicGeometry.Spec.map φ)
+        (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs (AlgebraicGeometry.Spec.map φ)) ≅
       Dualizing.AnyModel.derivedHom.{u, u, u, u, u} φ.hom ⋙ derivedTilde S :=
   Functor.isoWhiskerLeft (derivedTilde R)
       (Adjunction.rightAdjointUniq
-        (Stacks.Duality.twistedInverseImageAdjunction (Spec.map φ)
-          (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs (Spec.map φ)))
+        (Stacks.Duality.twistedInverseImageAdjunction (AlgebraicGeometry.Spec.map φ)
+          (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs (AlgebraicGeometry.Spec.map φ)))
         (derivedQuasicoherentPushforwardAdjAffineTwistedInverseImage φ)) ≪≫
     derivedTilde_comp_affineTwistedInverseImageIsoDerivedHom φ
 
@@ -289,21 +292,21 @@ That counit is the map induced by the `R`-module map `R ⟶ S`: on complexes it 
 @[stacks 0B6L "the trace map Tr_f of f = Spec(S) → Spec(R) is, under a(K~) ≅ RHom_R(S, K)~ and \
 Rf_*(M~) ≅ (M_R)~, the map RHom_R(S, K) → K of the derived restriction–Hom adjunction"]
 theorem qcqsTrace_specMap_app_derivedTilde (K : DerivedCategory (ModuleCat.{u} R)) :
-    (Stacks.Duality.qcqsTrace (Spec.map φ)).app ((derivedTilde R).obj K) =
-      (derivedQuasicoherentPushforward (Spec.map φ)).map
+    (Stacks.Duality.qcqsTrace (AlgebraicGeometry.Spec.map φ)).app ((derivedTilde R).obj K) =
+      (derivedQuasicoherentPushforward (AlgebraicGeometry.Spec.map φ)).map
           ((derivedTildeCompTwistedInverseImageIsoDerivedHom φ).hom.app K) ≫
         (derivedTildeCompDerivedQuasicoherentPushforwardIso φ).hom.app
           ((Dualizing.AnyModel.derivedHom.{u, u, u, u, u} φ.hom).obj K) ≫
         (derivedTilde R).map
           ((Dualizing.AnyModel.derivedHomAdjunction φ.hom).counit.app K) := by
   have h₁ := Adjunction.rightAdjointUniq_hom_app_counit
-    (Stacks.Duality.twistedInverseImageAdjunction (Spec.map φ)
-      (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs (Spec.map φ)))
+    (Stacks.Duality.twistedInverseImageAdjunction (AlgebraicGeometry.Spec.map φ)
+      (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs (AlgebraicGeometry.Spec.map φ)))
     (derivedQuasicoherentPushforwardAdjAffineTwistedInverseImage φ) ((derivedTilde R).obj K)
   simp only [derivedQuasicoherentPushforwardAdjAffineTwistedInverseImage_counit_app] at h₁
   refine h₁.symm.trans ?_
   exact (Category.assoc _ _ _).symm.trans
-    (congrArg (· ≫ _) ((derivedQuasicoherentPushforward (Spec.map φ)).map_comp _ _).symm)
+    (congrArg (· ≫ _) ((derivedQuasicoherentPushforward (AlgebraicGeometry.Spec.map φ)).map_comp _ _).symm)
 
 /-- **Stacks 0B6L, on complexes: the trace is induced by `R ⟶ S`.** Let `φ : R ⟶ S`,
 `f = Spec φ`, and let `K` be a complex of `R`-modules. Through the comparison
@@ -317,12 +320,12 @@ computes `Tr_{f, K~}` itself. -/
 Hom_R(S, K) → K induced by R → S, an isomorphism for K K-injective"]
 theorem qcqsTrace_specMap_app_derivedTilde_Qh
     (K : HomotopyCategory (ModuleCat.{u} R) (ComplexShape.up ℤ)) :
-    (derivedQuasicoherentPushforward (Spec.map φ)).map
+    (derivedQuasicoherentPushforward (AlgebraicGeometry.Spec.map φ)).map
         ((derivedTilde S).map
             ((Dualizing.AnyModel.derivedHomComparison φ.hom).app K) ≫
           (derivedTildeCompTwistedInverseImageIsoDerivedHom φ).inv.app
             (DerivedCategory.Qh.obj K)) ≫
-      (Stacks.Duality.qcqsTrace (Spec.map φ)).app
+      (Stacks.Duality.qcqsTrace (AlgebraicGeometry.Spec.map φ)).app
         ((derivedTilde R).obj (DerivedCategory.Qh.obj K)) =
     (derivedTildeCompDerivedQuasicoherentPushforwardIso φ).hom.app
         (DerivedCategory.Qh.obj
@@ -333,7 +336,7 @@ theorem qcqsTrace_specMap_app_derivedTilde_Qh
           DerivedCategory.Qh.map
             ((Dualizing.homotopyAdjunction (ModuleCat.restrictCoextendScalarsAdj.{u} φ.hom)
               (.up ℤ)).counit.app K)) := by
-  have hn : (derivedQuasicoherentPushforward (Spec.map φ)).map
+  have hn : (derivedQuasicoherentPushforward (AlgebraicGeometry.Spec.map φ)).map
         ((derivedTilde S).map ((Dualizing.AnyModel.derivedHomComparison φ.hom).app K)) ≫
       (derivedTildeCompDerivedQuasicoherentPushforwardIso φ).hom.app
         ((Dualizing.AnyModel.derivedHom.{u, u, u, u, u} φ.hom).obj (DerivedCategory.Qh.obj K)) =
@@ -347,7 +350,7 @@ theorem qcqsTrace_specMap_app_derivedTilde_Qh
   refine (map_comp_inv_comp_eq_map_comp _ _
     ((derivedTildeCompTwistedInverseImageIsoDerivedHom φ).app (DerivedCategory.Qh.obj K)) _ _
     (qcqsTrace_specMap_app_derivedTilde φ (DerivedCategory.Qh.obj K))).trans ?_
-  have key : (derivedQuasicoherentPushforward (Spec.map φ)).map
+  have key : (derivedQuasicoherentPushforward (AlgebraicGeometry.Spec.map φ)).map
         ((derivedTilde S).map ((Dualizing.AnyModel.derivedHomComparison φ.hom).app K)) ≫
       (derivedTildeCompDerivedQuasicoherentPushforwardIso φ).hom.app
         ((Dualizing.AnyModel.derivedHom.{u, u, u, u, u} φ.hom).obj (DerivedCategory.Qh.obj K)) ≫
@@ -371,3 +374,4 @@ theorem qcqsTrace_specMap_app_derivedTilde_Qh
 end AlgebraicGeometry
 
 end
+end Stacks

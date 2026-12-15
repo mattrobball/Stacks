@@ -122,9 +122,9 @@ theorem boxOpen_inter_prodCover {p : ℕ} (σ : Fin (p + 1) → I × J) :
   rw [boxOpen_obj, fst_inter_prodCover, snd_inter_prodCover]
   ext z
   change z ∈ ((pullback.fst a b ⁻¹ᵁ (⨅ j, U (σ j).1) ⊓ pullback.snd a b ⁻¹ᵁ (⨅ j, V (σ j).2) :
-      (pullback a b).Opens) : Set _) ↔
+      (Limits.pullback a b).Opens) : Set _) ↔
     z ∈ ((⨅ j, (pullback.fst a b ⁻¹ᵁ U (σ j).1 ⊓ pullback.snd a b ⁻¹ᵁ V (σ j).2) :
-      (pullback a b).Opens) : Set _)
+      (Limits.pullback a b).Opens) : Set _)
   simp only [Opens.coe_inf, Opens.coe_iInf, Set.mem_inter_iff, Set.mem_iInter,
     SetLike.mem_coe, Scheme.Hom.mem_preimage, mem_iInf_opens]
   exact ⟨fun h j => ⟨h.1 j, h.2 j⟩, fun h => ⟨fun j => (h j).1, fun j => (h j).2⟩⟩
@@ -197,22 +197,22 @@ theorem isAffineOpen_inter_boxOpen_prodCover {p : ℕ} (σ : Fin (p + 1) → CX.
 
 /-- `Hⁿ(X ×_k Y, ℱ ⊠ 𝒢)` computed by the product covering. -/
 def cechEquivProd (n : ℕ) :
-    H (sectionsK (pullback f g) (structureRingHom (pullback.fst f g ≫ f))
-        (externalTensorProduct f g F G)) ((boxOpen f g).obj ∘ prodCover CX.U CY.U) n ≃ₗ[k]
-      cohomologyK (pullback.fst f g ≫ f) (externalTensorProduct f g F G) n :=
-  cechEquiv (pullback f g) (structureRingHom (pullback.fst f g ≫ f))
-    (externalTensorProduct f g F G) _ (iSup_boxOpen_prodCover f g CX.U CY.U CX.iSup_eq CY.iSup_eq)
-    n (bijective_cechClass_of_isAffineOpen (pullback f g) _ _ _
+    H (sectionsK (Limits.pullback f g) (structureRingHom (pullback.fst f g ≫ f))
+        (AlgebraicGeometry.externalTensorProduct f g F G)) ((boxOpen f g).obj ∘ prodCover CX.U CY.U) n ≃ₗ[k]
+      cohomologyK (pullback.fst f g ≫ f) (AlgebraicGeometry.externalTensorProduct f g F G) n :=
+  cechEquiv (Limits.pullback f g) (structureRingHom (pullback.fst f g ≫ f))
+    (AlgebraicGeometry.externalTensorProduct f g F G) _ (iSup_boxOpen_prodCover f g CX.U CY.U CX.iSup_eq CY.iSup_eq)
+    n (bijective_cechClass_of_isAffineOpen (Limits.pullback f g) _ _ _
       (fun _ σ => isAffineOpen_inter_boxOpen_prodCover f g CX CY σ) _)
 
 /-- `cechEquivProd` carries the class of a Čech cocycle to its class in cohomology. -/
-theorem cechEquivProd_Hmk {n : ℕ} (z : Cochain (sectionsK (pullback f g)
-      (structureRingHom (pullback.fst f g ≫ f)) (externalTensorProduct f g F G))
+theorem cechEquivProd_Hmk {n : ℕ} (z : Cochain (sectionsK (Limits.pullback f g)
+      (structureRingHom (pullback.fst f g ≫ f)) (AlgebraicGeometry.externalTensorProduct f g F G))
       ((boxOpen f g).obj ∘ prodCover CX.U CY.U) n) (hz : d _ _ n z = 0) :
     cechEquivProd f g CX CY F G n (Hmk _ _ z hz) =
-      (rightDerivedIsoHypercohomology (pullback f g) (externalTensorProduct f g F G) n).inv.hom
-        (classK (pullback f g) (structureRingHom (pullback.fst f g ≫ f))
-          (externalTensorProduct f g F G) _
+      (rightDerivedIsoHypercohomology (Limits.pullback f g) (AlgebraicGeometry.externalTensorProduct f g F G) n).inv.hom
+        (classK (Limits.pullback f g) (structureRingHom (pullback.fst f g ≫ f))
+          (AlgebraicGeometry.externalTensorProduct f g F G) _
           (iSup_boxOpen_prodCover f g CX.U CY.U CX.iSup_eq CY.iSup_eq) z hz) :=
   rfl
 
@@ -221,8 +221,8 @@ presheaf `(A, B) ↦ Γ(A, ℱ) ⊗_k Γ(B, 𝒢)` on pairs of opens. -/
 def cechEquivBox (n : ℕ) :
     H (extTensor (sectionsK X (structureRingHom f) F) (sectionsK Y (structureRingHom g) G))
         (prodCover CX.U CY.U) n ≃ₗ[k]
-      H (sectionsK (pullback f g) (structureRingHom (pullback.fst f g ≫ f))
-        (externalTensorProduct f g F G)) ((boxOpen f g).obj ∘ prodCover CX.U CY.U) n :=
+      H (sectionsK (Limits.pullback f g) (structureRingHom (pullback.fst f g ≫ f))
+        (AlgebraicGeometry.externalTensorProduct f g F G)) ((boxOpen f g).obj ∘ prodCover CX.U CY.U) n :=
   (LinearEquiv.ofBijective _ (bijective_Hmap_of_bijective (prodCover CX.U CY.U)
     (boxMap (Scheme.ΓSpecIso (.of k)).inv.hom f g F G) (fun σ =>
       bijective_boxMap_app _ f g F G _ bijective_ΓSpecIso_inv
@@ -233,7 +233,7 @@ def cechEquivBox (n : ℕ) :
 
 /-- **The Künneth isomorphism**, for chosen finite affine coverings. -/
 def kunnethIsoOfCovers (n : ℕ) :
-    cohomologyK (pullback.fst f g ≫ f) (externalTensorProduct f g F G) n ≃ₗ[k]
+    cohomologyK (pullback.fst f g ≫ f) (AlgebraicGeometry.externalTensorProduct f g F G) n ≃ₗ[k]
       DirectSum {pq : ℕ × ℕ // pq.1 + pq.2 = n}
         (fun pq => cohomologyK f F pq.val.1 ⊗[k] cohomologyK g G pq.val.2) :=
   (cechEquivProd f g CX CY F G n).symm.trans ((cechEquivBox f g CX CY F G n).symm.trans
@@ -248,8 +248,8 @@ def kunnethIsoOfCovers (n : ℕ) :
 `c_{i₀ … i_p}| ⊠ e_{j_p … jₙ}|`. -/
 def boxCup {n : ℕ} (pq : Idx n) (c : Cochain (sectionsK X (structureRingHom f) F) CX.U pq.val.1)
     (e : Cochain (sectionsK Y (structureRingHom g) G) CY.U pq.val.2) :
-    Cochain (sectionsK (pullback f g) (structureRingHom (pullback.fst f g ≫ f))
-      (externalTensorProduct f g F G)) ((boxOpen f g).obj ∘ prodCover CX.U CY.U) n :=
+    Cochain (sectionsK (Limits.pullback f g) (structureRingHom (pullback.fst f g ≫ f))
+      (AlgebraicGeometry.externalTensorProduct f g F G)) ((boxOpen f g).obj ∘ prodCover CX.U CY.U) n :=
   transportCochain (boxOpen f g) _ (prodCover CX.U CY.U)
     (fun σ => boxOpen_inter_prodCover f g CX.U CY.U σ) n
     (mapCochain (prodCover CX.U CY.U) (boxMap (Scheme.ΓSpecIso (.of k)).inv.hom f g F G) n
@@ -267,8 +267,8 @@ theorem d_boxCup {n : ℕ} (pq : Idx n)
     (fun σ => boxOpen_inter_prodCover f g CX.U CY.U σ) n _).trans ?_
   change transportCochain _ _ _ _ (n + 1) (d (boxPresheaf _ f g F G) _ n _) = 0
   rw [← mapCochain_d, d_cup_eq_zero pq.property hc he, map_zero]
-  exact map_zero (transportCochain (boxOpen f g) (sectionsK (pullback f g)
-    (structureRingHom (pullback.fst f g ≫ f)) (externalTensorProduct f g F G))
+  exact map_zero (transportCochain (boxOpen f g) (sectionsK (Limits.pullback f g)
+    (structureRingHom (pullback.fst f g ≫ f)) (AlgebraicGeometry.externalTensorProduct f g F G))
     (prodCover CX.U CY.U) (fun σ => boxOpen_inter_prodCover f g CX.U CY.U σ) (n + 1))
 
 omit [IsAffineHom (pullback.diagonal (terminal.from X))]
@@ -377,7 +377,7 @@ quasi-coherent: H^n(X x_k Y, pr_1^*F (x) pr_2^*G) is the direct sum over p + q =
 H^p(X, F) (x)_k H^q(Y, G), the isomorphism being the Cech-level cup product of pulled-back \
 cocycles"]
 def kunnethIsoOfAffineDiagonal [CompactSpace X] [CompactSpace Y] (n : ℕ) :
-    cohomologyK (pullback.fst f g ≫ f) (externalTensorProduct f g F G) n ≃ₗ[k]
+    cohomologyK (pullback.fst f g ≫ f) (AlgebraicGeometry.externalTensorProduct f g F G) n ≃ₗ[k]
       DirectSum {pq : ℕ × ℕ // pq.1 + pq.2 = n}
         (fun pq => cohomologyK f F pq.val.1 ⊗[k] cohomologyK g G pq.val.2) :=
   kunnethIsoOfCovers f g (finiteAffineCover X) (finiteAffineCover Y) F G n

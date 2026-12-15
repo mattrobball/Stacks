@@ -80,9 +80,10 @@ criterion of `StacksFrontier/Deformation/TangentSpace/FiniteDimensional.lean`.
 * [Stacks Project, Tag 06IJ](https://stacks.math.columbia.edu/tag/06IJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TensorProduct Stacks.Deformation
+open _root_.CategoryTheory _root_.TensorProduct Stacks.Deformation
 
 namespace Deformation
 
@@ -347,3 +348,4 @@ end Clause
 end Deformation.Examples
 
 end
+end Stacks

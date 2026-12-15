@@ -45,6 +45,7 @@ type `A`-algebra. This is [Elkik, III Théorème 7], the third case of Stacks Re
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u v
 
 namespace Rig
@@ -436,3 +437,4 @@ public theorem exists_finiteType_adicCompletion_algEquiv_of_isRigSmooth_principa
     ⟨eTot.trans (adicCompletionCongr (Ideal.span {a}) E)⟩⟩
 
 end Rig
+end Stacks

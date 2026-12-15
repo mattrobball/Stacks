@@ -74,8 +74,8 @@ theorem residueFieldMap_eqToHom_isIso {X Y : Scheme.{u}} (h : X = Y) (x : X) :
 
 /-! ### The lift of an integral closed subscheme -/
 
-variable {X Y : Scheme.{u}} (f : Y ⟶ X) (hcd : IsCompletelyDecomposed f) (W : X.IdealSheafData)
-  (hW : IsIntegral W.subscheme)
+variable {X Y : Scheme.{u}} (f : Y ⟶ X) (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (W : X.IdealSheafData)
+  (hW : AlgebraicGeometry.IsIntegral W.subscheme)
 
 /-- The integral closed subscheme of `Y` lifting an integral closed subscheme `W` of `X` along a
 completely decomposed morphism `f : Y ⟶ X`: the integral closed subscheme whose generic point is
@@ -85,7 +85,7 @@ def envelopeSubschemeLift : Y.IdealSheafData :=
 
 /-- The lift of an integral closed subscheme is integral. -/
 theorem isIntegral_envelopeSubschemeLift :
-    IsIntegral (envelopeSubschemeLift f hcd W hW).subscheme :=
+    AlgebraicGeometry.IsIntegral (envelopeSubschemeLift f hcd W hW).subscheme :=
   isIntegral_integralComponentAt _
 
 /-- The generic point of the lift is the chosen preimage of the generic point of `W`. -/

@@ -60,15 +60,17 @@ universe `u`, the setting of Tag 0FTZ.
 * [Stacks Project, Lemma 22.35.6 (Tag 09S6)](https://stacks.math.columbia.edu/tag/09S6)
 -/
 
+namespace Stacks
 attribute [local instance] SheafOfModules.DifferentialGradedModule.Chaotic.qc_isStableUnderRetracts
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace SheafOfModules.DifferentialGradedModule.Chaotic
+open scoped _root_.SheafOfModules
 
 attribute [local instance] Stacks.SheafOfModules.botWEqualsLocallyBijective
 
@@ -169,3 +171,4 @@ theorem qc_derivedExtension_iff_and_isEquivalence :
 end SheafOfModules.DifferentialGradedModule.Chaotic
 
 end
+end Stacks

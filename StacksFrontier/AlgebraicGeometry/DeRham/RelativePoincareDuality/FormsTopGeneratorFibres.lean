@@ -31,13 +31,13 @@ fibres is supplied by [Stacks, Tag 0G8D] and [Stacks, Tag 0G8E].
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.DeRham.GysinCohomologyBaseChange
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DeRham.GysinCohomologyBaseChange
 
 universe u
 
@@ -52,12 +52,12 @@ variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) {I 
 action of the base.** -/
 theorem alternatingCechModuleComplexMap_globalSmul_apply (F : X.Modules) (a : A) (n : ℕ)
     (s : (alternatingCechModuleComplex f U F).X n) :
-    (alternatingCechModuleComplexMap f U (globalSmul ((globalRingHom f).hom a) F)).f n s =
+    (alternatingCechModuleComplexMap f U (AlgebraicGeometry.globalSmul ((globalRingHom f).hom a) F)).f n s =
       a • s := by
   refine Subtype.ext (funext fun i => ?_)
-  change (globalSmul _ F).app (CechCochains.inter U i) (s.val i) =
+  change (AlgebraicGeometry.globalSmul _ F).app (CechCochains.inter U i) (s.val i) =
     (baseRingHom f (CechCochains.inter U i)).hom a • s.val i
-  rw [globalSmul_app]
+  rw [AlgebraicGeometry.globalSmul_app]
   rfl
 
 /-- A morphism of complexes of modules acting as a scalar in every degree acts as that scalar on
@@ -79,7 +79,7 @@ scalar action. -/
 theorem homologyMap_alternatingCechModuleComplexMap_globalSmul_apply (F : X.Modules) (a : A)
     (n : ℕ) (x : (alternatingCechModuleComplex f U F).homology n) :
     (HomologicalComplex.homologyMap
-      (alternatingCechModuleComplexMap f U (globalSmul ((globalRingHom f).hom a) F)) n).hom x =
+      (alternatingCechModuleComplexMap f U (AlgebraicGeometry.globalSmul ((globalRingHom f).hom a) F)) n).hom x =
       a • x :=
   homologyMap_apply_eq_smul_of_f _ a (alternatingCechModuleComplexMap_globalSmul_apply f U F a) n x
 
@@ -92,12 +92,12 @@ theorem hgroupIsoAlternatingCechModuleHomology_hom_globalSmul (F : X.Modules)
     [F.IsQuasicoherent] (a : A) (q : ℕ) (x : Hgroup X.ringCatSheaf ⊤ q F) :
     (show (alternatingCechModuleComplex f U F).homology q from
         (hgroupIsoAlternatingCechModuleHomology f U hU haff F q).hom
-          (((Hfunctor X.ringCatSheaf ⊤ q).map (globalSmul ((globalRingHom f).hom a) F)).hom x)) =
+          (((Hfunctor X.ringCatSheaf ⊤ q).map (AlgebraicGeometry.globalSmul ((globalRingHom f).hom a) F)).hom x)) =
       a • (show (alternatingCechModuleComplex f U F).homology q from
         (hgroupIsoAlternatingCechModuleHomology f U hU haff F q).hom x) := by
   have hn := congrArg (fun k => k.hom x)
     (hgroupIsoAlternatingCechModuleHomology_naturality f U hU haff
-      (globalSmul ((globalRingHom f).hom a) F) q)
+      (AlgebraicGeometry.globalSmul ((globalRingHom f).hom a) F) q)
   exact hn.trans (homologyMap_alternatingCechModuleComplexMap_globalSmul_apply f U F a q _)
 
 /-- The inverse identification carries the scalar action to multiplication by a base function. -/
@@ -107,7 +107,7 @@ theorem hgroupIsoAlternatingCechModuleHomology_inv_smul (F : X.Modules) [F.IsQua
         (show (forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u}).obj
           ((alternatingCechModuleComplex f U F).homology q) from
           (a • x : (alternatingCechModuleComplex f U F).homology q)) =
-      ((Hfunctor X.ringCatSheaf ⊤ q).map (globalSmul ((globalRingHom f).hom a) F)).hom
+      ((Hfunctor X.ringCatSheaf ⊤ q).map (AlgebraicGeometry.globalSmul ((globalRingHom f).hom a) F)).hom
         ((hgroupIsoAlternatingCechModuleHomology f U hU haff F q).inv x) := by
   apply (ConcreteCategory.bijective_of_isIso
     (hgroupIsoAlternatingCechModuleHomology f U hU haff F q).hom).1
@@ -129,22 +129,22 @@ on `Ω^p_{X/A}` to multiplication by `φ c` on `g_*Ω^p_{X'/A'}`. -/
 theorem formsBaseChangeHom_comp_globalSmul (p : ℤ) (c : A) :
     Stacks.Gysin.formsBaseChangeHom g f f' (Spec.map (CommRingCat.ofHom φ)) hsq.w p ≫
         (modulePushforward g.toLRSHom.toShHom).map
-          (globalSmul ((globalRingHom f').hom (φ c)) (f'.relativeDifferentialForms p)) =
-      globalSmul ((globalRingHom f).hom c) (f.relativeDifferentialForms p) ≫
+          (AlgebraicGeometry.globalSmul ((globalRingHom f').hom (φ c)) ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' p))) =
+      AlgebraicGeometry.globalSmul ((globalRingHom f).hom c) ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f p)) ≫
         Stacks.Gysin.formsBaseChangeHom g f f' (Spec.map (CommRingCat.ofHom φ)) hsq.w p := by
   ext V t
-  change (globalSmul ((globalRingHom f').hom (φ c)) (f'.relativeDifferentialForms p)).app
+  change (AlgebraicGeometry.globalSmul ((globalRingHom f').hom (φ c)) ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' p))).app
       (g ⁻¹ᵁ V)
       ((Stacks.Gysin.formsBaseChangeHom g f f' (Spec.map (CommRingCat.ofHom φ)) hsq.w p).app V t) =
     (Stacks.Gysin.formsBaseChangeHom g f f' (Spec.map (CommRingCat.ofHom φ)) hsq.w p).app V
-      ((globalSmul ((globalRingHom f).hom c) (f.relativeDifferentialForms p)).app V t)
-  refine (globalSmul_app _ _ _ _).trans ?_
-  refine Eq.trans ?_ (congrArg _ (globalSmul_app _ _ _ _)).symm
+      ((AlgebraicGeometry.globalSmul ((globalRingHom f).hom c) ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f p))).app V t)
+  refine (AlgebraicGeometry.globalSmul_app _ _ _ _).trans ?_
+  refine Eq.trans ?_ (congrArg _ (AlgebraicGeometry.globalSmul_app _ _ _ _)).symm
   refine Eq.trans ?_ (Scheme.Modules.Hom.app_smul
-    (N := pushforwardModule g (f'.relativeDifferentialForms p))
+    (N := pushforwardModule g ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' p)))
     (Stacks.Gysin.formsBaseChangeHom g f f' (Spec.map (CommRingCat.ofHom φ)) hsq.w p) _ _).symm
-  have hb : g.app V (restrictTop ((globalRingHom f).hom c) V) =
-      restrictTop ((globalRingHom f').hom (φ c)) (g ⁻¹ᵁ V) := by
+  have hb : g.app V (AlgebraicGeometry.restrictTop ((globalRingHom f).hom c) V) =
+      AlgebraicGeometry.restrictTop ((globalRingHom f').hom (φ c)) (g ⁻¹ᵁ V) := by
     have h := congr($(baseRingHom_comp_app φ f f' g hsq V).hom c)
     rw [CommRingCat.hom_comp, CommRingCat.hom_comp] at h
     exact h
@@ -153,20 +153,20 @@ theorem formsBaseChangeHom_comp_globalSmul (p : ℤ) (c : A) :
 
 /-- **The pullback map along a base change of forms is semilinear over the base.** -/
 theorem pullbackHgroup_formsBaseChangeHom_globalSmul (p : ℤ) (c : A) (a m : ℤ) (n : ℕ)
-    (hn : m - a = n) (x : Hgroup X.ringCatSheaf ⊤ n (f.relativeDifferentialForms p)) :
+    (hn : m - a = n) (x : Hgroup X.ringCatSheaf ⊤ n ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f p))) :
     (pullbackHgroup (CohomologyPullbackComparison.canonical g.toLRSHom.toShHom) a m n hn
         (Stacks.Gysin.formsBaseChangeHom g f f' (Spec.map (CommRingCat.ofHom φ)) hsq.w p)).hom
         (((Hfunctor X.ringCatSheaf ⊤ n).map
-          (globalSmul ((globalRingHom f).hom c) (f.relativeDifferentialForms p))).hom x) =
+          (AlgebraicGeometry.globalSmul ((globalRingHom f).hom c) ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f p)))).hom x) =
       ((Hfunctor X'.ringCatSheaf ⊤ n).map
-          (globalSmul ((globalRingHom f').hom (φ c)) (f'.relativeDifferentialForms p))).hom
+          (AlgebraicGeometry.globalSmul ((globalRingHom f').hom (φ c)) ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' p)))).hom
         ((pullbackHgroup (CohomologyPullbackComparison.canonical g.toLRSHom.toShHom) a m n hn
           (Stacks.Gysin.formsBaseChangeHom g f f' (Spec.map (CommRingCat.ofHom φ)) hsq.w p)).hom
           x) :=
   congrArg (fun k => k.hom x) (pullbackHgroup_naturality
     (CohomologyPullbackComparison.canonical g.toLRSHom.toShHom) a m n hn
-    (globalSmul ((globalRingHom f).hom c) (f.relativeDifferentialForms p))
-    (globalSmul ((globalRingHom f').hom (φ c)) (f'.relativeDifferentialForms p)) _ _
+    (AlgebraicGeometry.globalSmul ((globalRingHom f).hom c) ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f p)))
+    (AlgebraicGeometry.globalSmul ((globalRingHom f').hom (φ c)) ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' p))) _ _
     (formsBaseChangeHom_comp_globalSmul φ f f' g hsq p c))
 
 end Semilinear
@@ -214,7 +214,7 @@ variable {A : Type u} [CommRing A] [IsNoetherianRing A] {X : Scheme.{u}} (f : X 
   [IsProper f] {I : Type u} [Finite I] [LinearOrder I] (U : I → X.Opens)
   (hU : (⊤ : X.Opens) = ⨆ i, U i) (hUaff : ∀ i, IsAffineOpen (U i))
 
-attribute [local instance] Scheme.Hom.isQuasicoherent_relativeDifferentialForms
+attribute [local instance] AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms
 
 include hU hUaff in
 /-- **A generator of the top cohomology of differential forms is detected on the closed fibres.**
@@ -225,34 +225,34 @@ every maximal ideal `𝔪` and every cartesian square `X' = X ×_{Spec A} Spec A
 `H^{q+1}(X', Ω^p_{X'/(A/𝔪)})` is a multiple, by a function from the base, of the pullback of `ξ`.
 Then every `(q+1)`-cocycle is, up to a coboundary, a multiple of `z`. -/
 theorem exists_sub_smul_eq_d_of_forall_closedFibre (p q : ℕ)
-    (hflat : IsFlatOver f.toLRSHom.toShHom (f.relativeDifferentialForms (p : ℤ)))
-    [(f.relativeDifferentialForms (p : ℤ)).IsCoherent]
+    (hflat : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ))))
+    [(Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ))))]
     (hfib : ∀ t : Spec (.of A), topologicalKrullDim (f.fiber t) ≤ ((q + 1 : ℕ) : WithBot ℕ∞))
-    (z : (alternatingCechModuleComplex f U (f.relativeDifferentialForms (p : ℤ))).X (q + 1))
-    (hz : (alternatingCechModuleComplex f U (f.relativeDifferentialForms (p : ℤ))).d (q + 1)
+    (z : (alternatingCechModuleComplex f U ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))).X (q + 1))
+    (hz : (alternatingCechModuleComplex f U ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))).d (q + 1)
       (q + 1 + 1) z = 0)
     (hgen : ∀ (m : Ideal A), m.IsMaximal → ∀ (X' : Scheme.{u}) (f' : X' ⟶ Spec (.of (A ⧸ m)))
       (g : X' ⟶ X) (hsq : IsPullback g f' f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk m))))
-      (y' : Hgroup X'.ringCatSheaf ⊤ (q + 1) (f'.relativeDifferentialForms (p : ℤ))),
+      (y' : Hgroup X'.ringCatSheaf ⊤ (q + 1) ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' (p : ℤ)))),
       ∃ c : A, y' = ((Hfunctor X'.ringCatSheaf ⊤ (q + 1)).map
-        (globalSmul ((globalRingHom f').hom (Ideal.Quotient.mk m c))
-          (f'.relativeDifferentialForms (p : ℤ)))).hom
+        (AlgebraicGeometry.globalSmul ((globalRingHom f').hom (Ideal.Quotient.mk m c))
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' (p : ℤ))))).hom
         ((pullbackHgroup (CohomologyPullbackComparison.canonical g.toLRSHom.toShHom) 0
           ((q + 1 : ℕ) : ℤ) (q + 1) (by simp)
           (Stacks.Gysin.formsBaseChangeHom g f f'
             (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk m))) hsq.w (p : ℤ))).hom
           ((hgroupIsoAlternatingCechModuleHomology f U hU
-            (fun _ s => inter_isAffineOpen f U hUaff s) (f.relativeDifferentialForms (p : ℤ))
+            (fun _ s => inter_isAffineOpen f U hUaff s) ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))
             (q + 1)).inv (homologyClassOf _ q z hz))))
-    (y : (alternatingCechModuleComplex f U (f.relativeDifferentialForms (p : ℤ))).X (q + 1))
-    (hy : (alternatingCechModuleComplex f U (f.relativeDifferentialForms (p : ℤ))).d (q + 1)
+    (y : (alternatingCechModuleComplex f U ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))).X (q + 1))
+    (hy : (alternatingCechModuleComplex f U ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))).d (q + 1)
       (q + 1 + 1) y = 0) :
-    ∃ (a : A) (v : (alternatingCechModuleComplex f U (f.relativeDifferentialForms (p : ℤ))).X q),
-      (alternatingCechModuleComplex f U (f.relativeDifferentialForms (p : ℤ))).d q (q + 1) v =
+    ∃ (a : A) (v : (alternatingCechModuleComplex f U ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))).X q),
+      (alternatingCechModuleComplex f U ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))).d q (q + 1) v =
         y - a • z := by
   classical
   have := Fintype.ofFinite I
-  let K := alternatingCechModuleComplex f U (f.relativeDifferentialForms (p : ℤ))
+  let K := alternatingCechModuleComplex f U ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))
   set haff : ∀ (r : ℕ) (s : Fin (r + 1) → I), IsAffineOpen (⨅ k, U (s k)) :=
     fun _ s => inter_isAffineOpen f U hUaff s
   have : ∀ i, Module.Flat A
@@ -280,10 +280,10 @@ theorem exists_sub_smul_eq_d_of_forall_closedFibre (p q : ℕ)
     MorphismProperty.of_isPullback (P := @IsClosedImmersion) hsq.flip hspec
   have : Fact (Topology.IsClosedEmbedding g.toLRSHom.toShHom.hom.base) :=
     ⟨g.isClosedEmbedding⟩
-  have : (pushforwardModule g (f'.relativeDifferentialForms (p : ℤ))).IsQuasicoherent :=
+  have : (pushforwardModule g ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' (p : ℤ)))).IsQuasicoherent :=
     inferInstanceAs ((Scheme.Modules.pushforward g).obj
-      (f'.relativeDifferentialForms (p : ℤ))).IsQuasicoherent
-  set e := hgroupIsoAlternatingCechModuleHomology f U hU haff (f.relativeDifferentialForms (p : ℤ))
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' (p : ℤ)))).IsQuasicoherent
+  set e := hgroupIsoAlternatingCechModuleHomology f U hU haff ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))
     (q + 1)
   set φF := Stacks.Gysin.formsBaseChangeHom g f f' (Spec.map (CommRingCat.ofHom φm)) hsq.w (p : ℤ)
   set P := pullbackHgroup (CohomologyPullbackComparison.canonical g.toLRSHom.toShHom) 0
@@ -302,7 +302,7 @@ theorem exists_sub_smul_eq_d_of_forall_closedFibre (p q : ℕ)
   have hinv : e.inv (homologyClassOf K q (y₀ - c • z) hyz) =
       e.inv (homologyClassOf K q y₀ hy₀) -
         ((Hfunctor X.ringCatSheaf ⊤ (q + 1)).map
-          (globalSmul ((globalRingHom f).hom c) (f.relativeDifferentialForms (p : ℤ)))).hom
+          (AlgebraicGeometry.globalSmul ((globalRingHom f).hom c) ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ))))).hom
           (e.inv (homologyClassOf K q z hz)) := by
     rw [hcz, map_sub]
     congr 1

@@ -47,13 +47,15 @@ Two facts, in opposite directions.
 * [Stacks Project, Tag 02WQ](https://stacks.math.columbia.edu/tag/02WQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal Ordinal
+open _root_.Cardinal Ordinal
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A regular cutoff makes the cofinality hypothesis vacuous.** If the size cutoff of a big
 fppf site is a regular cardinal then it equals its own cofinality, so an index type of
@@ -176,3 +178,4 @@ public theorem exists_cutoff_not_lt_cof :
 end AlgebraicGeometry
 
 end
+end Stacks

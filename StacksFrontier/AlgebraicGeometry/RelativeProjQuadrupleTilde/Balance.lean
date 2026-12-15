@@ -223,7 +223,7 @@ theorem fracPull_smul (m : ℤ) (i : ℕ) (a : s.sectionPieces U.val (i * d))
       (show (AlgebraicGeometry.Proj (s.sectionRingGrading U.val)).ringCatSheaf.obj.obj
           (op (Proj.basicOpen (s.sectionRingGrading U.val) (cHom U.val c))) from
         Proj.awayToSection _ _ (algFrac U c i a)) • fracChart ℳ U c m x :=
-    (congrArg (degreeZeroToSection (s.sectionRingGrading U.val) (sectionModuleGrading ℳ U.val)
+    (congrArg (ProjectiveSpectrum.Proj.degreeZeroToSection (s.sectionRingGrading U.val) (sectionModuleGrading ℳ U.val)
       (cHom U.val c)) (fracElt_smul ℳ U.val c m i a x y hy)).trans (map_smul _ _ _)
   exact (congrArg (Scheme.Modules.pullbackSection g (moduleChart ℳ U) _ ⊤ hg) h1).trans
     (pullbackSection_smul g _ _ ⊤ hg _ _)

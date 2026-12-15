@@ -47,9 +47,10 @@ identification of the one-step dévissage with the stage's in
 * [Stacks Project, Tag 05I0](https://stacks.math.columbia.edu/tag/05I0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CommRingCat TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat _root_.TopologicalSpace
 
 universe u
 
@@ -86,6 +87,7 @@ public theorem AlgebraicGeometry.asFiber_eq_specFiberPoint (R S : Type u) [CommR
         (AlgebraicGeometry.fiberι_specFiberPoint R S (q.under R) q rfl).symm))
 
 namespace Module.DevissageStage
+open scoped _root_.Module
 
 variable {R S N : Type u} [CommRing R] [CommRing S] [Algebra R S] [Algebra.FiniteType R S]
   [AddCommGroup N] [Module S N] [Module.Finite S N] {q : Ideal S} [hqp : q.IsPrime]
@@ -168,3 +170,4 @@ public def toPointedStage (hst : st.toData.FibresHaveRelativeDimension)
 end Module.DevissageStage
 
 end
+end Stacks

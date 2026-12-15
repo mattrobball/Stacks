@@ -40,19 +40,21 @@ Stacks 0CQJ, `[S/A] ≌ [[S/A]] ≌ A-Torsors ≌ 𝒜/S-Torsors`, and the class
 * `AlgebraicGeometry.Stack.isClassifyingInvariant_classifyingStackClass`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped MonoidalCategory MonObj
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open Space Stacks.Cohomology.Torsors
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (A : Over S) [GrpObj A] [IsCommMonObj A] (hA : B.Contains A.left) (hsm : Smooth A.hom)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (A : Over S) [GrpObj A] [IsCommMonObj A] (hA : B.Contains A.left) (hsm : AlgebraicGeometry.Smooth A.hom)
 
 /-- The base `S`, as an algebraic space over itself. -/
 abbrev classifyingBaseSpace : AlgebraicSpaces B S hS :=
@@ -162,3 +164,4 @@ theorem isClassifyingInvariant_classifyingStackClass :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

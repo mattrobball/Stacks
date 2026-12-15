@@ -61,13 +61,15 @@ thing the affine-morphism case of Tag 0B3E needs.
 * [Stacks Project, Tag 01W9](https://stacks.math.columbia.edu/tag/01W9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0GK4.** Let `k` be a field, let `X` be a proper scheme over `k` and let
 `ν : X^ν ⟶ X` be the normalization morphism. Then `X^ν` is proper over `k`, and if `X` is
@@ -79,25 +81,25 @@ the source's own hypotheses, with nothing assumed about projectivity. Over the a
 read with either notion. -/
 @[stacks 0GK4]
 public theorem isProper_and_isProjective_normalizationOverField (k : Type u) [Field k]
-    {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsProper p] :
-    IsProper (normalizationOverField k p ≫ p) ∧
+    {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p] :
+    AlgebraicGeometry.IsProper (normalizationOverField k p ≫ p) ∧
       (IsProjective p → IsProjective (normalizationOverField k p ≫ p)) := by
-  let : LocallyOfFiniteType p := IsProper.toLocallyOfFiniteType
+  let : AlgebraicGeometry.LocallyOfFiniteType p := AlgebraicGeometry.IsProper.toLocallyOfFiniteType
   let := isFinite_normalizationOverField k p
-  have hproper : IsProper (normalizationOverField k p ≫ p) :=
+  have hproper : AlgebraicGeometry.IsProper (normalizationOverField k p ≫ p) :=
     isProper_normalizationOverField_comp k p
   refine ⟨hproper, fun hproj => ?_⟩
   obtain ⟨n, i, hi, -⟩ := (isProjective_iff_isProjectiveMorphism_of_isAffine p).mp hproj
-  have : IsClosedImmersion i := hi
+  have : AlgebraicGeometry.IsClosedImmersion i := hi
   have hample : ∃ (L : (normalizationSchemeOverField k p).Modules)
       (hL : Stacks.Ample.IsInvertibleModule (normalizationSchemeOverField k p) L),
       let : Stacks.Ample.IsInvertibleModule (normalizationSchemeOverField k p) L := hL
       Stacks.Ample.IsAmple (normalizationSchemeOverField k p) L :=
     ⟨Stacks.AmpleLocallyClosed.pullbackModule (normalizationOverField k p ≫ i)
-        (Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n (Spec (.of k))),
+        (Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n (AlgebraicGeometry.Spec (.of k))),
       inferInstance,
       Stacks.AmplePullback.isAmple_modulePullback_of_isAffineHom _ _
-        (Stacks.ProjectiveSpace.isAmple_projectiveSpaceTwistingSheaf n (Spec (.of k)))⟩
+        (Stacks.ProjectiveSpace.isAmple_projectiveSpaceTwistingSheaf n (AlgebraicGeometry.Spec (.of k)))⟩
   exact (isProjectiveMorphism_iff_isHQuasiProjective_and_isProper.mpr
     ⟨isHQuasiProjective_of_exists_isAmple _ inferInstance inferInstance hample,
       hproper⟩).isProjective
@@ -105,3 +107,4 @@ public theorem isProper_and_isProjective_normalizationOverField (k : Type u) [Fi
 end AlgebraicGeometry
 
 end
+end Stacks

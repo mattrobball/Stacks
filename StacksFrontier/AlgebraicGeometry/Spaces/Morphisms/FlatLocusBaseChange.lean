@@ -62,13 +62,15 @@ morphism of schemes is flatness of the stalk map.
 * [Stacks Project, Tag 05X3](https://stacks.math.columbia.edu/tag/05X3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -77,17 +79,17 @@ attribute [local instance] pointTopology
 /-- The germ morphism induced by a morphism of schemes at a point of its source is flat, in the
 sense of Stacks 04ND, exactly when the induced homomorphism of local rings at that point is
 flat. -/
-private theorem isFlat_germ_iff_isFlatAt {U V : Scheme.{u}} (k : U ⟶ V) (x : U) :
+private theorem isFlat_germ_iff_isFlatAt {U V : AlgebraicGeometry.Scheme.{u}} (k : U ⟶ V) (x : U) :
     MorphismOfGerms.IsFlat (MorphismOfGerms.ofSchemeHom k x) ↔
-      _root_.AlgebraicGeometry.IsFlatAt k.toLRSHom.toShHom x := by
+      AlgebraicGeometry.IsFlatAt k.toLRSHom.toShHom x := by
   refine ⟨flatAt_of_isFlat_germ k x, fun hk => ?_⟩
   refine ⟨⟨⊤, by simp, U.topIso.hom ≫ k, rfl⟩, rfl, ?_⟩
   change ((U.topIso.hom ≫ k).stalkMap ⟨x, by simp⟩).hom.Flat
   exact (congrArg (fun j => j.hom.Flat)
-    (Scheme.Hom.stalkMap_comp U.topIso.hom k ⟨x, by simp⟩)).mpr
-      (hk.comp (Flat.stalkMap U.topIso.hom ⟨x, by simp⟩))
+    (AlgebraicGeometry.Scheme.Hom.stalkMap_comp U.topIso.hom k ⟨x, by simp⟩)).mpr
+      (hk.comp (AlgebraicGeometry.Flat.stalkMap U.topIso.hom ⟨x, by simp⟩))
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -105,13 +107,13 @@ local instance (priority := high) hasPullback_presheaf_flatLocusBaseChange
 /-- A morphism of presheaves on the big fppf site over `S` is *chart-surjective* when it is
 relatively representable with surjective base changes to the objects of the site. -/
 private abbrev ChartSurjective {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G) : Prop :=
-  (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf a
 
 /-- A morphism of presheaves on the big fppf site over `S` is *chart-étale* when it is relatively
 representable with étale base changes to the objects of the site. -/
 private abbrev ChartEtale {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G) : Prop :=
-  (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf a
 
 /-- A morphism of presheaves on the big fppf site over `S` is *chart-surjective* when it is
@@ -119,7 +121,7 @@ relatively representable with surjective base changes to the objects of the site
 statement of `ChartSurjective` as a declaration public signatures may mention. -/
 public abbrev IsRelativelySurjectiveOnCharts {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (a : F ⟶ G) : Prop :=
-  (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf a
 
 /-- A morphism of presheaves on the big fppf site over `S` is *chart-étale* when it is relatively
@@ -127,12 +129,12 @@ representable with étale base changes to the objects of the site.  This is the 
 `ChartEtale` as a declaration public signatures may mention. -/
 public abbrev IsRelativelyEtaleOnCharts {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (a : F ⟶ G) : Prop :=
-  (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf a
 
 /-- A relatively representable property of chart morphisms inherited from a property of scheme
 morphisms stable under composition is itself stable under composition. -/
-private theorem chartProperty_comp (P : MorphismProperty Scheme.{u})
+private theorem chartProperty_comp (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : P.IsStableUnderComposition) {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (a : F ⟶ G) (b : G ⟶ H)
     (ha : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf a)
@@ -145,7 +147,7 @@ private theorem chartProperty_comp (P : MorphismProperty Scheme.{u})
   exact MorphismProperty.comp_mem Q.presheaf _ _ ha hb
 
 /-- A relatively representable property of chart morphisms is stable under base change. -/
-private theorem chartProperty_of_isPullback (P : MorphismProperty Scheme.{u})
+private theorem chartProperty_of_isPullback (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {F G H K : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {a : K ⟶ F} {b : K ⟶ G} {c : F ⟶ H} {d : G ⟶ H}
     (hsq : IsPullback a b c d)
     (hd : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf d) :
@@ -157,7 +159,7 @@ private theorem chartProperty_of_isPullback (P : MorphismProperty Scheme.{u})
 
 /-- The first projection of a fibre product of presheaves inherits a relatively representable
 property of chart morphisms from the morphism it is a base change of. -/
-private theorem chartProperty_pullback_fst (P : MorphismProperty Scheme.{u})
+private theorem chartProperty_pullback_fst (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ H) (b : G ⟶ H)
     (hb : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf b) :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (pullback.fst a b) :=
@@ -165,9 +167,9 @@ private theorem chartProperty_pullback_fst (P : MorphismProperty Scheme.{u})
 
 /-- A morphism into a fibre product of presheaves, composed with its first projection, has a
 relatively representable property of chart morphisms when it and the second leg have it. -/
-private theorem chartProperty_comp_pullback_fst (P : MorphismProperty Scheme.{u})
+private theorem chartProperty_comp_pullback_fst (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : P.IsStableUnderComposition) {F G H K : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    {b : F ⟶ H} {c : G ⟶ H} {a : K ⟶ pullback b c}
+    {b : F ⟶ H} {c : G ⟶ H} {a : K ⟶ Limits.pullback b c}
     (ha : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf a)
     (hc : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf c) :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (a ≫ pullback.fst b c) :=
@@ -177,7 +179,7 @@ private theorem chartProperty_comp_pullback_fst (P : MorphismProperty Scheme.{u}
 between the charts of a pointed étale chart, at the chart's source point. -/
 private theorem isFlatAt_iff_of_etaleChartAtPoint {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {f : F ⟶ G} {x : points B S hS F} (c : EtaleChartAtPoint B S hS f x) :
-    IsFlatAt B S hS f x ↔ _root_.AlgebraicGeometry.IsFlatAt
+    IsFlatAt B S hS f x ↔ AlgebraicGeometry.IsFlatAt
       ((BigFppfOver.toScheme B S hS).map c.h).toLRSHom.toShHom (c.sourcePoint B S hS) :=
   (holdsOnEveryEtaleChartAtPoint_iff_of_chart B S hS (@MorphismOfGerms.IsFlat.{u})
     MorphismOfGerms.isEtaleLocalOnSourceAndTarget_isFlat _ _ c).trans
@@ -194,13 +196,13 @@ private theorem exists_etale_chart_of_isPullback
     {X Y Y' P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) (g : Y' ⟶ Y)
     {π : P ⟶ X} {ρ : P ⟶ Y'} (sq : IsPullback π ρ f g)
     {U V V' : BigFppfOver B S hS} (α : U ⟶ V) (δ : V' ⟶ V) (v : yoneda.obj V ⟶ Y)
-    (aU : yoneda.obj U ⟶ pullback f v) (bV : yoneda.obj V' ⟶ pullback g v)
+    (aU : yoneda.obj U ⟶ Limits.pullback f v) (bV : yoneda.obj V' ⟶ Limits.pullback g v)
     (hα : yoneda.map α = aU ≫ pullback.snd f v)
     (hδ : yoneda.map δ = bV ≫ pullback.snd g v)
     (hvS : ChartSurjective B S hS v) (hvE : ChartEtale B S hS v)
     (haS : ChartSurjective B S hS aU) (haE : ChartEtale B S hS aU)
     (hbS : ChartSurjective B S hS bV) (hbE : ChartEtale B S hS bV) :
-    ∃ c : yoneda.obj (pullback α δ) ⟶ P,
+    ∃ c : yoneda.obj (Limits.pullback α δ) ⟶ P,
       ChartSurjective B S hS c ∧ ChartEtale B S hS c ∧
         c ≫ π = yoneda.map (pullback.fst α δ) ≫ aU ≫ pullback.fst f v ∧
         c ≫ ρ = yoneda.map (pullback.snd α δ) ≫ bV ≫ pullback.fst g v := by
@@ -210,7 +212,7 @@ private theorem exists_etale_chart_of_isPullback
   have hd : d = bV ≫ pullback.fst g v := rfl
   have hcommG : yoneda.map δ ≫ v = d ≫ g := by
     rw [hd, hδ, Category.assoc, Category.assoc, pullback.condition]
-  let k₁ : yoneda.obj (pullback α δ) ⟶ pullback (pullback.snd f v) (yoneda.map δ) :=
+  let k₁ : yoneda.obj (Limits.pullback α δ) ⟶ Limits.pullback (pullback.snd f v) (yoneda.map δ) :=
     pullback.lift (yoneda.map (pullback.fst α δ) ≫ aU) (yoneda.map (pullback.snd α δ)) (by
       rw [Category.assoc, ← hα]
       exact hsite.w)
@@ -224,7 +226,7 @@ private theorem exists_etale_chart_of_isPullback
       (t := (IsPullback.of_hasPullback (pullback.snd f v) (yoneda.map δ)).flip)
     rw [hk₁snd, ← hα]
     exact hsite.flip
-  let k₂ : pullback (pullback.snd f v) (yoneda.map δ) ⟶ P :=
+  let k₂ : Limits.pullback (pullback.snd f v) (yoneda.map δ) ⟶ P :=
     sq.lift (pullback.fst (pullback.snd f v) (yoneda.map δ) ≫ pullback.fst f v)
       (pullback.snd (pullback.snd f v) (yoneda.map δ) ≫ d) (by
         rw [Category.assoc, pullback.condition, ← Category.assoc, pullback.condition,
@@ -302,9 +304,9 @@ structure BaseChangeChartTower {X Y Z Y' Z' X' : (BigFppfOver B S hS)ᵒᵖ ⥤ 
   /-- the chart morphism `α` lies over `f` -/
   commF : yoneda.map α ≫ v = u ≫ f
   /-- the induced chart of `Y'` -/
-  cV : yoneda.obj (pullback β γ) ⟶ Y'
+  cV : yoneda.obj (Limits.pullback β γ) ⟶ Y'
   /-- the induced chart of `X'` -/
-  cU : yoneda.obj (pullback α (pullback.fst β γ)) ⟶ X'
+  cU : yoneda.obj (Limits.pullback α (pullback.fst β γ)) ⟶ X'
   /-- the chart of `Y'` is étale -/
   cVEtale : IsRelativelyEtaleOnCharts B S hS cV
   /-- the chart of `X'` is étale -/
@@ -324,16 +326,16 @@ variable {X Y Z Y' Z' X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {g' : X' ⟶ X} {f' : X' ⟶ Y'} (C : BaseChangeChartTower B S hS f q h g q' g' f')
 
 /-- The morphism of charts `V ×_W W' ⟶ V` induced by `γ`. -/
-noncomputable abbrev pV : pullback C.β C.γ ⟶ C.V := pullback.fst C.β C.γ
+noncomputable abbrev pV : Limits.pullback C.β C.γ ⟶ C.V := pullback.fst C.β C.γ
 
 /-- The morphism of charts `V ×_W W' ⟶ W'` induced by `β`. -/
-noncomputable abbrev pW' : pullback C.β C.γ ⟶ C.W' := pullback.snd C.β C.γ
+noncomputable abbrev pW' : Limits.pullback C.β C.γ ⟶ C.W' := pullback.snd C.β C.γ
 
 /-- The morphism of charts `U ×_V (V ×_W W') ⟶ U` induced by `pV`. -/
-noncomputable abbrev qU : pullback C.α C.pV ⟶ C.U := pullback.fst C.α C.pV
+noncomputable abbrev qU : Limits.pullback C.α C.pV ⟶ C.U := pullback.fst C.α C.pV
 
 /-- The morphism of charts `U ×_V (V ×_W W') ⟶ V ×_W W'` induced by `α`. -/
-noncomputable abbrev fU : pullback C.α C.pV ⟶ pullback C.β C.γ := pullback.snd C.α C.pV
+noncomputable abbrev fU : Limits.pullback C.α C.pV ⟶ Limits.pullback C.β C.γ := pullback.snd C.α C.pV
 
 /-- The lower cartesian square of chart schemes: the chart of `Y'` over the chart of `Y`. -/
 theorem isPullbackY :
@@ -402,13 +404,13 @@ theorem exists_baseChangeChartTower
   have hγ : yoneda.map γ = c₀ ≫ pullback.snd h w := yoneda.map_preimage _
   obtain ⟨cV, -, hcVE, hcV1, hcV2⟩ := exists_etale_chart_of_isPullback B S hS q h
     sqY β γ w a₀ c₀ hβ hγ hwS hwE haS haE hcS hcE
-  set pV : pullback β γ ⟶ V := pullback.fst β γ with hpV
-  set pW' : pullback β γ ⟶ W' := pullback.snd β γ with hpW'
+  set pV : Limits.pullback β γ ⟶ V := pullback.fst β γ with hpV
+  set pW' : Limits.pullback β γ ⟶ W' := pullback.snd β γ with hpW'
   have hcVfst : cV ≫ g = yoneda.map pV ≫ v := by rw [hcV1, hv]
-  let dV : yoneda.obj (pullback β γ) ⟶ pullback g v := pullback.lift cV (yoneda.map pV) hcVfst
+  let dV : yoneda.obj (Limits.pullback β γ) ⟶ Limits.pullback g v := pullback.lift cV (yoneda.map pV) hcVfst
   have hdVfst : dV ≫ pullback.fst g v = cV := pullback.lift_fst _ _ _
   have hdVsnd : dV ≫ pullback.snd g v = yoneda.map pV := pullback.lift_snd _ _ _
-  let N : pullback g v ⟶ pullback h w :=
+  let N : Limits.pullback g v ⟶ Limits.pullback h w :=
     pullback.lift (pullback.fst g v ≫ q') (pullback.snd g v ≫ yoneda.map β) (by
       rw [Category.assoc, ← sqY.w, ← Category.assoc, pullback.condition, Category.assoc,
         Category.assoc, hcommQ])
@@ -466,57 +468,57 @@ theorem isFlatAt_baseChangeOverBase_iff
     (hZ : IsAlgebraicSpace B S hS Z) (hZ' : IsAlgebraicSpace B S hS Z')
     (f : X ⟶ Y) (p : X ⟶ Z) (q : Y ⟶ Z) (hfq : f ≫ q = p) (g : Z' ⟶ Z)
     (hp : IsLocallyOfFinitePresentation B S hS p) (hpflat : IsFlat B S hS p)
-    (hq : IsLocallyOfFiniteType B S hS q) (x' : points B S hS (pullback p g)) :
+    (hq : IsLocallyOfFiniteType B S hS q) (x' : points B S hS (Limits.pullback p g)) :
     IsFlatAt B S hS (baseChangeOverBase B S hS f p q hfq g) x' ↔
-      IsFlatAt B S hS f (pointsMap B S hS (pullback p g) (pullback.fst p g) x') := by
+      IsFlatAt B S hS f (pointsMap B S hS (Limits.pullback p g) (pullback.fst p g) x') := by
   let T := BigFppfOver.toScheme B S hS
   obtain ⟨C⟩ := exists_baseChangeChartTower B S hS hX hY hZ hZ'
     (IsPullback.of_hasPullback q g) (isPullback_baseChangeOverBase B S hS f p q hfq g)
   have hcommP : yoneda.map (C.α ≫ C.β) ≫ C.w = C.u ≫ p := by rw [C.commP, hfq]
-  have _ : LocallyOfFinitePresentation (T.map C.α ≫ T.map C.β) := by
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation (T.map C.α ≫ T.map C.β) := by
     rw [← Functor.map_comp]
     exact hp C.U C.W C.u C.w (C.α ≫ C.β) C.uEtale C.wEtale hcommP
   have _ : _root_.AlgebraicGeometry.Flat (T.map C.α ≫ T.map C.β) := by
     rw [← Functor.map_comp]
     exact hpflat C.U C.W C.u C.w (C.α ≫ C.β) C.uEtale C.wEtale hcommP
-  have _ : LocallyOfFiniteType (T.map C.β) := hq C.V C.W C.v C.w C.β C.vEtale C.wEtale C.commQ
-  have hpt (y : T.obj (pullback C.α C.pV)) :
-      _root_.AlgebraicGeometry.IsFlatAt (T.map C.fU).toLRSHom.toShHom y ↔
-        _root_.AlgebraicGeometry.IsFlatAt (T.map C.α).toLRSHom.toShHom (T.map C.qU y) := by
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (T.map C.β) := hq C.V C.W C.v C.w C.β C.vEtale C.wEtale C.commQ
+  have hpt (y : T.obj (Limits.pullback C.α C.pV)) :
+      AlgebraicGeometry.IsFlatAt (T.map C.fU).toLRSHom.toShHom y ↔
+        AlgebraicGeometry.IsFlatAt (T.map C.α).toLRSHom.toShHom (T.map C.qU y) := by
     simpa only [Set.mem_ofPred_eq, Set.mem_preimage] using Set.ext_iff.mp
-      (_root_.AlgebraicGeometry.setOf_isFlatAt_baseChange C.isPullbackY C.isPullbackX) y
-  obtain ⟨z, hz⟩ := (presheafSurjective_iff_isSurjective_yoneda B S hS (pullback p g)
-    (isAlgebraicSpace_pullback B S hS p g hX hZ' hZ) (pullback C.α C.pV) C.cU).mp
+      (setOf_isFlatAt_baseChange C.isPullbackY C.isPullbackX) y
+  obtain ⟨z, hz⟩ := (presheafSurjective_iff_isSurjective_yoneda B S hS (Limits.pullback p g)
+    (isAlgebraicSpace_pullback B S hS p g hX hZ' hZ) (Limits.pullback C.α C.pV) C.cU).mp
       C.cUSurjective x'
   obtain ⟨r, rfl⟩ := Quot.exists_rep z
-  have hzr : pointsMap B S hS (yoneda.obj (pullback C.α C.pV)) C.cU
-      (r.class B S hS (yoneda.obj (pullback C.α C.pV))) = x' := hz
+  have hzr : pointsMap B S hS (yoneda.obj (Limits.pullback C.α C.pV)) C.cU
+      (r.class B S hS (yoneda.obj (Limits.pullback C.α C.pV))) = x' := hz
   let chartBC : EtaleChartAtPoint B S hS (baseChangeOverBase B S hS f p q hfq g) x' :=
-    { U := pullback C.α C.pV, V := pullback C.β C.γ, a := C.cU, b := C.cV, h := C.fU
+    { U := Limits.pullback C.α C.pV, V := Limits.pullback C.β C.γ, a := C.cU, b := C.cV, h := C.fU
       a_etale := C.cUEtale, b_etale := C.cVEtale, comm := C.cUsnd.symm
       representative := r
       point := IsLocalRing.closedPoint r.carrier
       maps_to := hzr }
   let chartF : EtaleChartAtPoint B S hS f
-      (pointsMap B S hS (pullback p g) (pullback.fst p g) x') :=
+      (pointsMap B S hS (Limits.pullback p g) (pullback.fst p g) x') :=
     { U := C.U, V := C.V, a := C.u, b := C.v, h := C.α
       a_etale := C.uEtale, b_etale := C.vEtale, comm := C.commF
       representative :=
-        FieldValuedPoint.map B S hS (yoneda.obj (pullback C.α C.pV)) (yoneda.map C.qU) r
+        FieldValuedPoint.map B S hS (yoneda.obj (Limits.pullback C.α C.pV)) (yoneda.map C.qU) r
       point := IsLocalRing.closedPoint r.carrier
       maps_to := by
         change (pointsMap B S hS (yoneda.obj C.U) C.u ∘
-          pointsMap B S hS (yoneda.obj (pullback C.α C.pV)) (yoneda.map C.qU))
-            (r.class B S hS (yoneda.obj (pullback C.α C.pV))) = _
-        rw [← pointsMap_comp B S hS (yoneda.obj (pullback C.α C.pV)) (yoneda.map C.qU) C.u,
+          pointsMap B S hS (yoneda.obj (Limits.pullback C.α C.pV)) (yoneda.map C.qU))
+            (r.class B S hS (yoneda.obj (Limits.pullback C.α C.pV))) = _
+        rw [← pointsMap_comp B S hS (yoneda.obj (Limits.pullback C.α C.pV)) (yoneda.map C.qU) C.u,
           ← C.cUfst,
-          pointsMap_comp B S hS (yoneda.obj (pullback C.α C.pV)) C.cU (pullback.fst p g)]
+          pointsMap_comp B S hS (yoneda.obj (Limits.pullback C.α C.pV)) C.cU (pullback.fst p g)]
         simp only [Function.comp_apply, hzr] }
   have hsource : chartF.sourcePoint B S hS = T.map C.qU (chartBC.sourcePoint B S hS) := by
     change T.map (r.value ≫ C.qU) (IsLocalRing.closedPoint r.carrier) =
       T.map C.qU ((T.map r.value) (IsLocalRing.closedPoint r.carrier))
     rw [Functor.map_comp]
-    exact Scheme.Hom.comp_apply _ _ _
+    exact AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _
   refine (isFlatAt_iff_of_etaleChartAtPoint B S hS chartBC).trans
     (Iff.trans ?_ (isFlatAt_iff_of_etaleChartAtPoint B S hS chartF).symm)
   rw [hsource]
@@ -541,10 +543,10 @@ theorem flatLocusOpenAndStableUnderBaseChange
     (hq : IsLocallyOfFiniteType B S hS q) :
     IsOpen {x : points B S hS X | IsFlatAt B S hS f x} ∧
       ∀ (Z' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B S hS Z' →
-        ∀ (g : Z' ⟶ Z) (x' : points B S hS (pullback p g)),
+        ∀ (g : Z' ⟶ Z) (x' : points B S hS (Limits.pullback p g)),
           IsFlatAt B S hS (baseChangeOverBase B S hS f p q hfq g) x' ↔
             IsFlatAt B S hS f
-              (pointsMap B S hS (pullback p g) (pullback.fst p g) x') :=
+              (pointsMap B S hS (Limits.pullback p g) (pullback.fst p g) x') :=
   ⟨isOpen_setOf_isFlatAt_of_isLocallyOfFinitePresentation_comp B S hS hX hY hZ f p q hfq hp hq,
     fun _ hZ' g x' =>
       isFlatAt_baseChangeOverBase_iff B S hS hX hY hZ hZ' f p q hfq g hp hpflat hq x'⟩
@@ -552,3 +554,4 @@ theorem flatLocusOpenAndStableUnderBaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

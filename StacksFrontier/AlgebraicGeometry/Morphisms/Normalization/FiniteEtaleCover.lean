@@ -48,26 +48,28 @@ compatible with the morphisms to `X`.
 * [Stacks Project, Tag 0BQL](https://stacks.math.columbia.edu/tag/0BQL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace IsLocalRing
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Along a flat morphism to an irreducible scheme every generic point of the source is carried
 to the generic point of the target. -/
-private theorem genericPoint_image_of_flat {X Y : Scheme.{u}} [IrreducibleSpace X]
-    (f : Y ⟶ X) [Flat f] (η : genericPoints Y) : f η.val = genericPoint X := by
-  obtain ⟨z, hzy, hfz⟩ := Flat.generalizingMap f (genericPoint_specializes (f η.val))
+private theorem genericPoint_image_of_flat {X Y : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X]
+    (f : Y ⟶ X) [AlgebraicGeometry.Flat f] (η : genericPoints Y) : f η.val = genericPoint X := by
+  obtain ⟨z, hzy, hfz⟩ := AlgebraicGeometry.Flat.generalizingMap f (genericPoint_specializes (f η.val))
   rwa [← Stacks.AlgebraicGeometry.GenericPointGluing.eq_of_specializes_genericPoint η.property hzy]
 
 /-- A flat, locally quasi-finite and quasi-compact morphism to an irreducible scheme has a
 source with finitely many generic points: they all lie in the fibre over the generic point of
 the target, which is finite. -/
-private theorem finite_genericPoints_of_flat_quasiFinite {X Y : Scheme.{u}}
-    [IrreducibleSpace X] (f : Y ⟶ X) [Flat f] [LocallyQuasiFinite f] [QuasiCompact f] :
+private theorem finite_genericPoints_of_flat_quasiFinite {X Y : AlgebraicGeometry.Scheme.{u}}
+    [IrreducibleSpace X] (f : Y ⟶ X) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyQuasiFinite f] [AlgebraicGeometry.QuasiCompact f] :
     Finite (genericPoints Y) := by
   let η := genericPoint X
   let toFiber : genericPoints Y → f ⁻¹' ({η} : Set X) := fun y =>
@@ -113,9 +115,9 @@ private alias dominant_map_genericPoint := AlgebraicGeometry.map_genericPoint_of
 
 /-- A connected finite étale cover of a normal integral scheme is integral. -/
 @[stacks 0BQL "integrality", sga "1 I 10.1" "integrality, finite case"]
-theorem isIntegral_of_finite_etale_connected {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [IsIntegral X] [IsNormal X] [IsFinite f] [Etale f]
-    [ConnectedSpace Y] : IsIntegral Y := by
+theorem isIntegral_of_finite_etale_connected {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.IsIntegral X] [IsNormal X] [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Etale f]
+    [ConnectedSpace Y] : AlgebraicGeometry.IsIntegral Y := by
   have : IsNormal Y := isNormal_of_etale f
   obtain ⟨ι, Z, _, hZintegral, ⟨e⟩⟩ :=
     (isNormal_iff_exists_iso_coproduct
@@ -125,33 +127,33 @@ theorem isIntegral_of_finite_etale_connected {X Y : Scheme.{u}} (f : Y ⟶ X)
           Finite.of_equiv (genericPoints Y) genericPoints.equiv
         exact finite_irreducibleComponents_open_of_finite (U : Set Y) U.isOpen)).mp
       (inferInstance : IsNormal Y)
-  let C : Scheme.{u} := ∐ Z
-  let htop : Y ≃ₜ C := TopCat.homeoOfIso (Scheme.forgetToTop.mapIso e)
+  let C : AlgebraicGeometry.Scheme.{u} := ∐ Z
+  let htop : Y ≃ₜ C := TopCat.homeoOfIso (AlgebraicGeometry.Scheme.forgetToTop.mapIso e)
   let : ConnectedSpace C := htop.connectedSpace_iff.mp inferInstance
   let : ConnectedSpace (Σ i, Z i) :=
     (AlgebraicGeometry.sigmaMk Z).connectedSpace_iff.mpr inferInstance
   have hι : Nonempty ι :=
     ⟨((AlgebraicGeometry.sigmaMk Z).symm (e.hom (Classical.choice inferInstance))).1⟩
   have : Subsingleton ι := ⟨fun i j => by
-    let : IsIntegral (Z i) := hZintegral i
+    let : AlgebraicGeometry.IsIntegral (Z i) := hZintegral i
     obtain ⟨xi⟩ := (inferInstance : Nonempty (Z i))
-    let : IsIntegral (Z j) := hZintegral j
+    let : AlgebraicGeometry.IsIntegral (Z j) := hZintegral j
     obtain ⟨xj⟩ := (inferInstance : Nonempty (Z j))
-    have hconn : IsConnected (Set.univ : Set (Σ k, Z k)) := isConnected_univ
+    have hconn : _root_.IsConnected (Set.univ : Set (Σ k, Z k)) := isConnected_univ
     have hsub := hconn.isPreconnected.subset_isClopen isClopen_range_sigmaMk
       ⟨⟨i, xi⟩, Set.mem_univ _, xi, rfl⟩
     obtain ⟨x, hx⟩ := hsub (Set.mem_univ (⟨j, xj⟩ : Σ k, Z k))
     exact congrArg Sigma.fst hx⟩
   let : Unique ι := uniqueOfSubsingleton (Classical.choice hι)
-  let : IsIntegral (Z default) := hZintegral default
-  exact IsIntegral.of_isIso (e ≪≫ CategoryTheory.Limits.coproductUniqueIso Z).inv
+  let : AlgebraicGeometry.IsIntegral (Z default) := hZintegral default
+  exact AlgebraicGeometry.IsIntegral.of_isIso (e ≪≫ CategoryTheory.Limits.coproductUniqueIso Z).inv
 
 /-- The generic-point morphism `Spec 𝒪_{Y, η} ⟶ Y` of an irreducible scheme is dominant. -/
 private theorem isDominant_fromSpecStalk_genericPoint_of_irreducibleSpace
-    (Y : Scheme.{u}) [IrreducibleSpace Y] :
-    IsDominant (Y.fromSpecStalk (genericPoint Y)) := by
+    (Y : AlgebraicGeometry.Scheme.{u}) [IrreducibleSpace Y] :
+    AlgebraicGeometry.IsDominant (Y.fromSpecStalk (genericPoint Y)) := by
   have hηrange : genericPoint Y ∈ Set.range (Y.fromSpecStalk (genericPoint Y)).base :=
-    ⟨closedPoint (Y.presheaf.stalk _), Scheme.fromSpecStalk_closedPoint (X := Y) (x := _)⟩
+    ⟨closedPoint (Y.presheaf.stalk _), AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint (X := Y) (x := _)⟩
   refine ⟨?_⟩
   change Dense (Set.range (Y.fromSpecStalk (genericPoint Y)).base)
   rw [dense_iff_closure_eq]
@@ -163,14 +165,14 @@ private theorem isDominant_fromSpecStalk_genericPoint_of_irreducibleSpace
   exact closure_mono (Set.singleton_subset_iff.mpr hηrange) hy
 
 /-- The morphism `Spec 𝒪_{Y, y} ⟶ Y` induces an isomorphism on stalks at the closed point. -/
-private theorem isIso_stalkMap_closedPoint_fromSpecStalk (Y : Scheme.{u}) (y : Y) :
+private theorem isIso_stalkMap_closedPoint_fromSpecStalk (Y : AlgebraicGeometry.Scheme.{u}) (y : Y) :
     IsIso ((Y.fromSpecStalk y).stalkMap (closedPoint (Y.presheaf.stalk y))) := by
-  have h : IsIso (Scheme.stalkClosedPointTo (Y.fromSpecStalk y)) := by
-    rw [Scheme.stalkClosedPointTo_fromSpecStalk]
+  have h : IsIso (AlgebraicGeometry.Scheme.stalkClosedPointTo (Y.fromSpecStalk y)) := by
+    rw [AlgebraicGeometry.Scheme.stalkClosedPointTo_fromSpecStalk]
     infer_instance
   change IsIso ((Y.fromSpecStalk y).stalkMap (closedPoint (Y.presheaf.stalk y)) ≫
-    (stalkClosedPointIso _).hom) at h
-  exact IsIso.of_isIso_comp_right _ (stalkClosedPointIso _).hom
+    (AlgebraicGeometry.stalkClosedPointIso _).hom) at h
+  exact IsIso.of_isIso_comp_right _ (AlgebraicGeometry.stalkClosedPointIso _).hom
 
 /-- If a composite of ring maps is an isomorphism and the middle ring is a field, then the
 second map is an isomorphism. -/
@@ -184,7 +186,7 @@ private theorem isIso_of_isIso_comp_of_isField {A B C : CommRingCat.{u}} (a : A 
     ⟨b.hom.injective, Function.Surjective.of_comp hs⟩
 
 /-- Equal morphisms of schemes have isomorphic stalk maps. -/
-private theorem isIso_stalkMap_of_hom_eq {X Y : Scheme.{u}} {φ ψ : X ⟶ Y} (h : φ = ψ) (x : X)
+private theorem isIso_stalkMap_of_hom_eq {X Y : AlgebraicGeometry.Scheme.{u}} {φ ψ : X ⟶ Y} (h : φ = ψ) (x : X)
     [IsIso (ψ.stalkMap x)] : IsIso (φ.stalkMap x) := by
   subst h
   infer_instance
@@ -192,34 +194,34 @@ private theorem isIso_stalkMap_of_hom_eq {X Y : Scheme.{u}} {φ ψ : X ⟶ Y} (h
 /-- An integral normal scheme is the relative normalization of its base in its function field
 whenever the structural morphism is integral. -/
 private theorem normalizationDesc_isIso_of_integral_normal_source
-    {X Y : Scheme.{u}} (f : Y ⟶ X) [IsIntegral Y] [IsNormal Y] [IsIntegralHom f] :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsIntegral Y] [IsNormal Y] [AlgebraicGeometry.IsIntegralHom f] :
     IsIso ((Y.fromSpecStalk (genericPoint Y) ≫ f).normalizationDesc
       (Y.fromSpecStalk (genericPoint Y)) f rfl) := by
   let η := genericPoint Y
   let g := Y.fromSpecStalk η
-  have : QuasiCompact g := by
+  have : AlgebraicGeometry.QuasiCompact g := by
     dsimp [g]
     infer_instance
-  have : QuasiSeparated g := by
+  have : AlgebraicGeometry.QuasiSeparated g := by
     dsimp [g]
     infer_instance
   let n := g ≫ f
   let k := n.normalizationDesc g f rfl
   change IsIso k
   have hfactor : n.toNormalization ≫ k = g := n.toNormalization_normalizationDesc g f rfl
-  have : IsDominant g := isDominant_fromSpecStalk_genericPoint_of_irreducibleSpace Y
-  have : IsDominant (n.toNormalization ≫ k) := by rwa [hfactor]
-  have : IsDominant k := IsDominant.of_comp n.toNormalization k
+  have : AlgebraicGeometry.IsDominant g := isDominant_fromSpecStalk_genericPoint_of_irreducibleSpace Y
+  have : AlgebraicGeometry.IsDominant (n.toNormalization ≫ k) := by rwa [hfactor]
+  have : AlgebraicGeometry.IsDominant k := AlgebraicGeometry.IsDominant.of_comp n.toNormalization k
   have hkpoint : k (genericPoint n.normalization) = η := by
     simpa [η] using map_genericPoint_of_isDominant k
-  let S : Scheme.{u} := Spec (.of (Y.presheaf.stalk η))
+  let S : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of (Y.presheaf.stalk η))
   have hsource : genericPoint S = closedPoint (Y.presheaf.stalk η) := Subsingleton.elim _ _
   let z := n.toNormalization (genericPoint S)
   have hnormpoint : z = genericPoint n.normalization :=
     map_genericPoint_of_isDominant n.toNormalization
   have hfieldAtZ : IsField (n.normalization.presheaf.stalk z) := by
     rw [hnormpoint]
-    exact isField_stalk_of_closure_mem_irreducibleComponents _ _ (by
+    exact AlgebraicGeometry.isField_stalk_of_closure_mem_irreducibleComponents _ _ (by
       simp [irreducibleComponents_eq_singleton])
   have : IsIso (g.stalkMap (genericPoint S)) := by
     rw [hsource]
@@ -227,7 +229,7 @@ private theorem normalizationDesc_isIso_of_integral_normal_source
   have hcompRaw : IsIso ((n.toNormalization ≫ k).stalkMap (genericPoint S)) :=
     isIso_stalkMap_of_hom_eq hfactor _
   have : IsIso (k.stalkMap z ≫ n.toNormalization.stalkMap (genericPoint S)) := by
-    have hEq := Scheme.Hom.stalkMap_comp n.toNormalization k (genericPoint S)
+    have hEq := AlgebraicGeometry.Scheme.Hom.stalkMap_comp n.toNormalization k (genericPoint S)
     simpa [z] using hEq ▸ hcompRaw
   have : IsIso (n.toNormalization.stalkMap (genericPoint S)) :=
     isIso_of_isIso_comp_of_isField (k.stalkMap z) _ hfieldAtZ
@@ -252,16 +254,17 @@ normalization of the base in the function field of the cover. -/
   sga "1 I 10.1" "finite étale case",
   sga "1 I 10.2" "finite => normalization"]
 theorem normalizationDesc_isIso_of_finite_etale_connected
-    {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [IsIntegral X] [IsNormal X] [IsFinite f] [Etale f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.IsIntegral X] [IsNormal X] [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Etale f]
     [ConnectedSpace Y] :
-    let : IsIntegral Y := isIntegral_of_finite_etale_connected f
+    let : AlgebraicGeometry.IsIntegral Y := isIntegral_of_finite_etale_connected f
     IsIso ((Y.fromSpecStalk (genericPoint Y) ≫ f).normalizationDesc
       (Y.fromSpecStalk (genericPoint Y)) f rfl) := by
-  let : IsIntegral Y := isIntegral_of_finite_etale_connected f
+  let : AlgebraicGeometry.IsIntegral Y := isIntegral_of_finite_etale_connected f
   let : IsNormal Y := isNormal_of_etale f
   exact normalizationDesc_isIso_of_integral_normal_source f
 
 end AlgebraicGeometry
 
 end
+end Stacks

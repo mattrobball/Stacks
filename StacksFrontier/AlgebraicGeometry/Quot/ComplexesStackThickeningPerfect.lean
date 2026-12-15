@@ -58,6 +58,7 @@ schemes of the source.
 * [Stacks Project, Tag 0DJJ](https://stacks.math.columbia.edu/tag/0DJJ)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -69,12 +70,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWeakSheafify_over
   AlgebraicGeometry.Space.inverseImageRingedSite_wEqualsLocallyBijective_over
@@ -101,7 +103,7 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
 -- are stated only for it, and a plain-priority pin loses to the global instances.
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The Tor amplitude of the derived stalk, read over the base, is invariant under isomorphism. -/
 private theorem hasTorAmplitudeCanonical_derivedModuleFiber_of_iso
@@ -281,7 +283,7 @@ theorem exists_hasTorAmplitude_derivedRestriction_of_pull_of_isAffine
       ((derivedScalarRestriction B S hS p).obj
         (((smallEtaleDerivedPullbackData B S hS).pull φ).obj E)))
     (U' : (inverseImageRingedSite B S hS q).C)
-    (hU' : IsAffine ((BigFppfOver.toScheme B S hS).obj U'.obj.left)) :
+    (hU' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'.obj.left)) :
     ∃ a b : ℤ, Stacks.SheafOfModules.DerivedTensorProduct.HasTorAmplitude.{u + 1, u, u, u + 1}
       (Stacks.SheafOfModules.canonicalDerivedTensorProduct.{u + 1, u, u + 1}
         ((inverseImageRingedSite B S hS q).over U'))
@@ -294,7 +296,7 @@ theorem exists_hasTorAmplitude_derivedRestriction_of_pull_of_isAffine
   let sn := hr.snd U'.obj.hom
   have : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map sn) :=
     hφ.property_snd U'.obj.hom
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) :=
     (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
       ((BigFppfOver.toScheme B S hS).map sn)).1
   obtain ⟨a, b, hgood⟩ :=
@@ -321,7 +323,7 @@ theorem exists_hasTorAmplitude_derivedRestriction_of_pull_of_isAffine
     obtain ⟨x, ξ, hξ, ⟨ζ, hζ⟩, hP⟩ := hgood t
     refine ⟨⟨x, ξ, hξ, hP⟩, ζ, ?_⟩
     change (BigFppfOver.toScheme B S hS).map (ξ ≫ sn) ζ = v
-    rwa [Functor.map_comp, Scheme.Hom.comp_apply, hζ]
+    rwa [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hζ]
   · rintro ⟨x, ξ, hξ, hP⟩
     exact hasTorAmplitudeCanonical_derivedModuleFiber_of_pull_of_isNilpotent hpb hφ hq E x
       (hstalk _).1 (hstalk _).2 a b hP
@@ -492,3 +494,4 @@ end ComplexesSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

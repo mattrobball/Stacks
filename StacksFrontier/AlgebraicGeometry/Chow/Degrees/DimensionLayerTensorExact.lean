@@ -50,23 +50,23 @@ tensoring on the right by a finite locally free `ℱ`. -/
 theorem exists_shortExact_tensorModules_of_isFiniteLocallyFree {A B D : X.Modules} (F : X.Modules)
     (hF : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) F)
     (u : A ⟶ B) (v : B ⟶ D) (w : u ≫ v = 0) (h : (ShortComplex.mk u v w).ShortExact) :
-    ∃ (u' : tensorModules A F ⟶ tensorModules B F)
-      (v' : tensorModules B F ⟶ tensorModules D F) (w' : u' ≫ v' = 0),
+    ∃ (u' : AlgebraicGeometry.tensorModules A F ⟶ AlgebraicGeometry.tensorModules B F)
+      (v' : AlgebraicGeometry.tensorModules B F ⟶ AlgebraicGeometry.tensorModules D F) (w' : u' ≫ v' = 0),
       (ShortComplex.mk u' v' w').ShortExact := by
   have := h.mono_f
   have := h.epi_g
   have : Stacks.FiniteLocallyFree.IsFiniteLocallyFree (R := X.ringCatSheaf) F :=
     Stacks.StalkFreeBridge.finiteLocallyFree_isFiniteLocallyFree F (hM := hF)
-  exact Scheme.Modules.tensorObj_shortExact u v w h.exact F
-    (Scheme.Modules.isFlat_of_isFiniteLocallyFree F)
+  exact AlgebraicGeometry.Scheme.Modules.tensorObj_shortExact u v w h.exact F
+    (AlgebraicGeometry.Scheme.Modules.isFlat_of_isFiniteLocallyFree F)
 
 /-- A short exact sequence `0 ⟶ A ⟶ B ⟶ D ⟶ 0` of `𝒪_X`-modules stays short exact after
 tensoring on the right by an invertible `ℒ`. -/
 theorem exists_shortExact_tensorModules {A B D : X.Modules} (L : X.Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
     (u : A ⟶ B) (v : B ⟶ D) (w : u ≫ v = 0) (h : (ShortComplex.mk u v w).ShortExact) :
-    ∃ (u' : tensorModules A L ⟶ tensorModules B L)
-      (v' : tensorModules B L ⟶ tensorModules D L) (w' : u' ≫ v' = 0),
+    ∃ (u' : AlgebraicGeometry.tensorModules A L ⟶ AlgebraicGeometry.tensorModules B L)
+      (v' : AlgebraicGeometry.tensorModules B L ⟶ AlgebraicGeometry.tensorModules D L) (w' : u' ≫ v' = 0),
       (ShortComplex.mk u' v' w').ShortExact :=
   exists_shortExact_tensorModules_of_isFiniteLocallyFree L
     (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree.{u, u, u} L 1
@@ -81,7 +81,7 @@ variable (C : ChowSituation.{u}) (f : X ⟶ C.S) [LocallyOfFiniteType f]
 supports have delta-dimension at most `b`, and an invertible `ℒ`, the class of `B ⊗ ℒ` in the
 Grothendieck group of the layer `(a, b]` is the sum of the classes of `A ⊗ ℒ` and `D ⊗ ℒ`. -/
 theorem coherentDimensionKZeroMk_layerMkTensor_add_of_modules (a b : ℤ) {A B D : X.Modules}
-    [A.IsCoherent] [B.IsCoherent] [D.IsCoherent] (u : A ⟶ B) (v : B ⟶ D) (w : u ≫ v = 0)
+    [(Root.SheafOfModules.IsCoherent A)] [(Root.SheafOfModules.IsCoherent B)] [(Root.SheafOfModules.IsCoherent D)] (u : A ⟶ B) (v : B ⟶ D) (w : u ≫ v = 0)
     (h : (ShortComplex.mk u v w).ShortExact) (L : X.Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
     (hA : schemeDeltaDimension C ((reducedSupport A).subschemeι ≫ f) ≤ (b : EInt))

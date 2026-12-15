@@ -47,13 +47,15 @@ the cap product being the one of Stacks 0EQJ at the canonical choices.
 * [Stacks Project, Tag 0EQJ](https://stacks.math.columbia.edu/tag/0EQJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -428,3 +430,4 @@ theorem rationallyEquivalentOn_topSegreCycle_flatPullbackMap_integralCycle_of_re
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

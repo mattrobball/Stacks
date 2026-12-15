@@ -152,8 +152,8 @@ instance isContinuous_prodSnd_inheritedTopology :
     (CategoryTheory.Prod.snd SimplexCategory C).IsContinuous
       (projectionTopology C J) J where
   op_comp_isSheaf_of_types G := by
-    refine Presieve.isSheaf_inheritedTopology _ J _ fun X S hS => ?_
-    refine Presieve.isSheafFor_functorPullback_snd _ X S ?_
+    refine CategoryTheory.Presieve.isSheaf_inheritedTopology _ J _ fun X S hS => ?_
+    refine CategoryTheory.Presieve.isSheafFor_functorPullback_snd _ X S ?_
     exact ((isSheaf_iff_isSheaf_of_type J G.obj).1 G.property) S hS
 
 /-- `π^{-1}O`, the restriction along the projection of a sheaf of commutative rings on `C`. -/
@@ -183,10 +183,10 @@ sheaf for the inherited topology: being a sheaf on `Δ × C` is a coordinatewise
 presheaf is the underlying presheaf of `A_n`. -/
 theorem isSheaf_associatedCommRingPresheaf (A : SimplicialObject (Sheaf J CommRingCat.{u})) :
     Presheaf.IsSheaf (projectionTopology C J) (associatedCommRingPresheaf J A) := by
-  refine Presheaf.isSheaf_inheritedTopology_prodSnd J _ fun n => ?_
+  refine CategoryTheory.Presheaf.isSheaf_inheritedTopology_prodSnd J _ fun n => ?_
   refine (Presheaf.isSheaf_of_iso_iff
-    (NatIso.ofComponents (fun _ => Iso.refl _) (by intros; simp [Functor.prodSectionSnd]) :
-      (Functor.prodSectionSnd n).op ⋙ associatedCommRingPresheaf J A ≅
+    (NatIso.ofComponents (fun _ => Iso.refl _) (by intros; simp [CategoryTheory.Functor.prodSectionSnd]) :
+      (CategoryTheory.Functor.prodSectionSnd n).op ⋙ associatedCommRingPresheaf J A ≅
         (A.obj (op n)).obj)).2 (A.obj (op n)).property
 
 /-- **The sheaf of commutative rings on `Δ × C` associated to a simplicial sheaf of commutative
@@ -282,7 +282,7 @@ def derivedSimplicialBaseChange_commShift
   derivedPullbackCommShift.{u}
     (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u}
       (projectionTopology C J) (simplicialCommRingSheafMap J f))
-    (Functor.isMorphismOfSites_id _)
+    (CategoryTheory.Functor.isMorphismOfSites_id _)
 
 attribute [local instance] Stacks.SimplicialModules.derivedSimplicialBaseChange_commShift
 
@@ -294,7 +294,7 @@ theorem derivedSimplicialBaseChange_isTriangulated
   derivedPullback_isTriangulated_of_isMorphismOfSites.{u}
     (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u}
       (projectionTopology C J) (simplicialCommRingSheafMap J f))
-    (Functor.isMorphismOfSites_id _)
+    (CategoryTheory.Functor.isMorphismOfSites_id _)
 
 attribute [local instance] Stacks.SimplicialModules.derivedSimplicialBaseChange_isTriangulated
 
@@ -325,7 +325,7 @@ def derivedBaseChangeToProjectionRing_commShift
   derivedPullbackCommShift.{u}
     (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u}
       (projectionTopology C J) (augmentationCommRingMap J ε))
-    (Functor.isMorphismOfSites_id _)
+    (CategoryTheory.Functor.isMorphismOfSites_id _)
 
 attribute [local instance] Stacks.SimplicialModules.derivedBaseChangeToProjectionRing_commShift
 
@@ -338,7 +338,7 @@ theorem derivedBaseChangeToProjectionRing_isTriangulated
   derivedPullback_isTriangulated_of_isMorphismOfSites.{u}
     (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u}
       (projectionTopology C J) (augmentationCommRingMap J ε))
-    (Functor.isMorphismOfSites_id _)
+    (CategoryTheory.Functor.isMorphismOfSites_id _)
 
 attribute [local instance] Stacks.SimplicialModules.derivedBaseChangeToProjectionRing_isTriangulated
 

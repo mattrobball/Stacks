@@ -75,7 +75,7 @@ open CategoryTheory CategoryTheory.Limits MonoidalCategory
 universe w u v
 
 /-- An additive functor preserving monomorphisms preserves the monomorphism `n • 𝟙 A`. -/
-private theorem mono_zsmul_id_obj {C D : Type*} [Category C] [Category D] [Preadditive C]
+private theorem _root_.Stacks.mono_zsmul_id_obj {C D : Type*} [Category C] [Category D] [Preadditive C]
     [Preadditive D] (G : C ⥤ D) [G.Additive] [G.PreservesMonomorphisms] {A : C} (n : ℤ)
     (h : Mono (n • 𝟙 A)) : Mono (n • 𝟙 (G.obj A)) := by
   have : Mono (G.map (n • 𝟙 A)) := G.map_mono _
@@ -83,41 +83,41 @@ private theorem mono_zsmul_id_obj {C D : Type*} [Category C] [Category D] [Pread
 
 namespace AddCommGrpCat
 
-attribute [local instance] AddCommGrpCat.monoidalCategory AddCommGrpCat.braidedCategoryGeneral
+attribute [local instance] Stacks.AddCommGrpCat.monoidalCategory Stacks.AddCommGrpCat.braidedCategoryGeneral
 
 /-- The universe-lifted integers are a principal ideal ring. -/
-lemma isPrincipalIdealRing_uliftInt_unconditional : IsPrincipalIdealRing (ULiftInt.{w}) :=
+lemma _root_.Stacks.AddCommGrpCat.isPrincipalIdealRing_uliftInt_unconditional : IsPrincipalIdealRing (Stacks.AddCommGrpCat.ULiftInt.{w}) :=
   IsPrincipalIdealRing.of_surjective (ULift.ringEquiv.{0, w} (R := ℤ)).symm
     (ULift.ringEquiv.{0, w} (R := ℤ)).symm.surjective
 
 /-- A module over the universe-lifted integers on which multiplication by every nonzero integer
 is a monomorphism is flat. -/
-lemma flat_of_mono_zsmul (M : ModuleCat.{w} ULiftInt.{w})
-    (hM : ∀ n : ℤ, n ≠ 0 → Mono (n • 𝟙 M)) : Module.Flat ULiftInt.{w} M := by
-  have := isPrincipalIdealRing_uliftInt_unconditional.{w}
+lemma _root_.Stacks.AddCommGrpCat.flat_of_mono_zsmul (M : ModuleCat.{w} Stacks.AddCommGrpCat.ULiftInt.{w})
+    (hM : ∀ n : ℤ, n ≠ 0 → Mono (n • 𝟙 M)) : Module.Flat Stacks.AddCommGrpCat.ULiftInt.{w} M := by
+  have := Stacks.AddCommGrpCat.isPrincipalIdealRing_uliftInt_unconditional.{w}
   rw [Module.Flat.flat_iff_torsion_eq_bot_of_isBezout, eq_bot_iff]
   intro x hx
   obtain ⟨⟨r, hr⟩, hrx⟩ := (Submodule.mem_torsion_iff x).1 hx
   have hr0 : r.down ≠ 0 := fun h ↦ nonZeroDivisors.ne_zero hr (ULift.ext h)
   have hinj := (ModuleCat.mono_iff_injective (r.down • 𝟙 M)).1 (hM _ hr0)
-  have hrr : r = ((r.down : ℤ) : ULiftInt.{w}) := by
+  have hrr : r = ((r.down : ℤ) : Stacks.AddCommGrpCat.ULiftInt.{w}) := by
     cases r
     ext
     simp
   refine (Submodule.mem_bot _).2 (hinj ?_)
   change r.down • x = r.down • (0 : M)
-  rw [smul_zero, ← Int.cast_smul_eq_zsmul ULiftInt.{w}, ← hrr]
+  rw [smul_zero, ← Int.cast_smul_eq_zsmul Stacks.AddCommGrpCat.ULiftInt.{w}, ← hrr]
   exact hrx
 
 /-- **Tensoring with a torsion-free abelian group preserves monomorphisms**: such a group is a
 flat module over (a universe-lifted copy of) `ℤ`. -/
-theorem mono_whiskerRight_of_mono_zsmul {A : AddCommGrpCat.{w}}
+theorem _root_.Stacks.AddCommGrpCat.mono_whiskerRight_of_mono_zsmul {A : AddCommGrpCat.{w}}
     (hA : ∀ n : ℤ, n ≠ 0 → Mono (n • 𝟙 A)) {G H : AddCommGrpCat.{w}} (f : G ⟶ H) [Mono f] :
     Mono (f ▷ A) := by
-  let e := uliftIntEquivalence.{w}
+  let e := Stacks.AddCommGrpCat.uliftIntEquivalence.{w}
   let : e.inverse.Additive := e.inverse.additive_of_preserves_binary_products
-  have : Module.Flat ULiftInt.{w} (e.inverse.obj A) := by
-    exact flat_of_mono_zsmul _ fun n hn ↦ mono_zsmul_id_obj e.inverse n (hA n hn)
+  have : Module.Flat Stacks.AddCommGrpCat.ULiftInt.{w} (e.inverse.obj A) := by
+    exact Stacks.AddCommGrpCat.flat_of_mono_zsmul _ fun n hn ↦ Stacks.mono_zsmul_id_obj e.inverse n (hA n hn)
   have : PreservesFiniteLimits (tensorRight (e.inverse.obj A)) := inferInstance
   change Mono (e.functor.map (e.inverse.map f ▷ e.inverse.obj A))
   have : Mono (e.inverse.map f ▷ e.inverse.obj A) :=
@@ -125,10 +125,10 @@ theorem mono_whiskerRight_of_mono_zsmul {A : AddCommGrpCat.{w}}
   exact e.functor.map_mono _
 
 /-- **Tensoring on the left with a torsion-free abelian group preserves monomorphisms.** -/
-theorem mono_whiskerLeft_of_mono_zsmul {A : AddCommGrpCat.{w}}
+theorem _root_.Stacks.AddCommGrpCat.mono_whiskerLeft_of_mono_zsmul {A : AddCommGrpCat.{w}}
     (hA : ∀ n : ℤ, n ≠ 0 → Mono (n • 𝟙 A)) {G H : AddCommGrpCat.{w}} (f : G ⟶ H) [Mono f] :
     Mono (A ◁ f) := by
-  have := mono_whiskerRight_of_mono_zsmul hA f
+  have := Stacks.AddCommGrpCat.mono_whiskerRight_of_mono_zsmul hA f
   have h := NatIso.naturality_2 (BraidedCategory.tensorLeftIsoTensorRight A) f
   change Mono ((tensorLeft A).map f)
   rw [← h]
@@ -137,16 +137,16 @@ theorem mono_whiskerLeft_of_mono_zsmul {A : AddCommGrpCat.{w}}
 
 /-- Multiplication by a nonzero integer on the tensor unit of abelian groups is a
 monomorphism. -/
-lemma mono_zsmul_id_tensorUnit (n : ℤ) (hn : n ≠ 0) : Mono (n • 𝟙 (𝟙_ AddCommGrpCat.{w})) := by
-  let e := uliftIntEquivalence.{w}
+lemma _root_.Stacks.AddCommGrpCat.mono_zsmul_id_tensorUnit (n : ℤ) (hn : n ≠ 0) : Mono (n • 𝟙 (𝟙_ AddCommGrpCat.{w})) := by
+  let e := Stacks.AddCommGrpCat.uliftIntEquivalence.{w}
   let : e.functor.Additive := e.functor.additive_of_preserves_binary_products
-  have : Mono (n • 𝟙 (ModuleCat.of ULiftInt.{w} ULiftInt.{w})) := by
+  have : Mono (n • 𝟙 (ModuleCat.of Stacks.AddCommGrpCat.ULiftInt.{w} Stacks.AddCommGrpCat.ULiftInt.{w})) := by
     rw [ModuleCat.mono_iff_injective]
     intro x y hxy
     change n • x = n • y at hxy
     ext
     exact smul_right_injective ℤ hn (congrArg ULift.down hxy)
-  exact mono_zsmul_id_obj e.functor n this
+  exact Stacks.mono_zsmul_id_obj e.functor n this
 
 end AddCommGrpCat
 
@@ -157,7 +157,7 @@ open AlgebraicGeometry
 attribute [local instance] AddCommGrpCat.monoidalCategory AddCommGrpCat.braidedCategoryGeneral
   AddCommGrpCat.monoidalClosedGeneral etaleAbelianMonoidalCategory
 
-variable {X : Scheme.{u}}
+variable {X : _root_.AlgebraicGeometry.Scheme.{u}}
 
 /-- In a preadditive category, multiplication by an integer on an object is a monomorphism as
 soon as it is one on an isomorphic object. -/
@@ -210,7 +210,7 @@ theorem isFlat_of_mono_zsmul {F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max 
   let := isMonoidal_W_smallEtale.{u, v} X
   constructor
   intro G H f _
-  rw [← NatIso.naturality_2 (Sheaf.tensorRightIso X.smallEtaleTopology F) f]
+  rw [← NatIso.naturality_2 (CategoryTheory.Sheaf.tensorRightIso X.smallEtaleTopology F) f]
   have : Mono ((presheafToSheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).map
       (f.hom ▷ F.obj)) := by
     refine mono_presheafToSheaf_map_of_mono_app _ fun U ↦ ?_
@@ -232,7 +232,7 @@ theorem preservesMonomorphisms_tensorLeft_of_mono_zsmul
   let := isMonoidal_W_smallEtale.{u, v} X
   constructor
   intro G H f _
-  rw [← NatIso.naturality_2 (Sheaf.tensorLeftIso X.smallEtaleTopology F) f]
+  rw [← NatIso.naturality_2 (CategoryTheory.Sheaf.tensorLeftIso X.smallEtaleTopology F) f]
   have : Mono ((presheafToSheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).map
       (F.obj ◁ f.hom)) := by
     refine mono_presheafToSheaf_map_of_mono_app _ fun U ↦ ?_
@@ -356,7 +356,7 @@ instance preservesColimitsOfSize_tensorLeft
   haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
   by
   let := isMonoidal_W_smallEtale.{u, v} X
-  exact Sheaf.preservesColimitsOfSize_tensorLeft X.smallEtaleTopology F
+  exact CategoryTheory.Sheaf.preservesColimitsOfSize_tensorLeft X.smallEtaleTopology F
 
 /-- Tensoring on the right by a fixed abelian étale sheaf preserves colimits. -/
 instance preservesColimitsOfSize_tensorRight
@@ -366,7 +366,7 @@ instance preservesColimitsOfSize_tensorRight
   haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
   by
   let := isMonoidal_W_smallEtale.{u, v} X
-  exact Sheaf.preservesColimitsOfSize_tensorRight X.smallEtaleTopology F
+  exact CategoryTheory.Sheaf.preservesColimitsOfSize_tensorRight X.smallEtaleTopology F
 
 /-- Tensoring on the left by a fixed abelian étale sheaf preserves sequential colimits. -/
 instance preservesColimitsOfShape_nat_tensorLeft

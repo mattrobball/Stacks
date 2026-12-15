@@ -101,7 +101,7 @@ private alias galoisCoverComparison_summand := galoisCoverComparison_ι
 
 /-- The coproduct of one copy of `X` is `X`. -/
 def punitSigmaIso {X : Scheme.{u}} : (∐ fun _ : PUnit.{1} ↦ X) ≅ X where
-  hom := Sigma.desc fun _ ↦ 𝟙 X
+  hom := Limits.Sigma.desc fun _ ↦ 𝟙 X
   inv := Sigma.ι (fun _ : PUnit.{1} ↦ X) PUnit.unit
   hom_inv_id := by
     apply Sigma.hom_ext
@@ -121,8 +121,8 @@ variable {G : Type u} [Finite G] {S X T : Scheme.{u}}
 product of `X` and the coproduct of the copies of `T`: on the summand indexed by `σ` it is the
 identity in the `X` coordinate and the inclusion of the `σ`-th summand in the other. -/
 def baseChangeSigmaMap (f : X ⟶ S) (g : T ⟶ S) :
-    (∐ fun _ : G ↦ pullback f g) ⟶ pullback f (Sigma.desc fun _ : G ↦ g) :=
-  Sigma.desc fun σ ↦ pullback.map f g f (Sigma.desc fun _ : G ↦ g) (𝟙 X)
+    (∐ fun _ : G ↦ pullback f g) ⟶ pullback f (Limits.Sigma.desc fun _ : G ↦ g) :=
+  Limits.Sigma.desc fun σ ↦ pullback.map f g f (Limits.Sigma.desc fun _ : G ↦ g) (𝟙 X)
     (Sigma.ι (fun _ : G ↦ T) σ) (𝟙 S) (by simp) (by simp)
 
 omit [Finite G] in
@@ -131,7 +131,7 @@ projection is the first projection of `X ×_S T`. -/
 @[simp]
 lemma baseChangeSigmaMap_ι_fst (f : X ⟶ S) (g : T ⟶ S) (σ : G) :
     Sigma.ι (fun _ : G ↦ pullback f g) σ ≫ baseChangeSigmaMap (G := G) f g ≫
-        pullback.fst f (Sigma.desc fun _ : G ↦ g) = pullback.fst f g := by
+        pullback.fst f (Limits.Sigma.desc fun _ : G ↦ g) = pullback.fst f g := by
   rw [← Category.assoc, baseChangeSigmaMap, Sigma.ι_comp_desc, pullback.lift_fst, Category.comp_id]
 
 omit [Finite G] in
@@ -141,7 +141,7 @@ summand. -/
 @[simp]
 lemma baseChangeSigmaMap_ι_snd (f : X ⟶ S) (g : T ⟶ S) (σ : G) :
     Sigma.ι (fun _ : G ↦ pullback f g) σ ≫ baseChangeSigmaMap (G := G) f g ≫
-        pullback.snd f (Sigma.desc fun _ : G ↦ g) =
+        pullback.snd f (Limits.Sigma.desc fun _ : G ↦ g) =
       pullback.snd f g ≫ Sigma.ι (fun _ : G ↦ T) σ := by
   rw [← Category.assoc, baseChangeSigmaMap, Sigma.ι_comp_desc, pullback.lift_snd]
 
@@ -157,14 +157,14 @@ instance isIso_baseChangeSigmaMap (f : X ⟶ S) (g : T ⟶ S) :
   let eReindex : (∐ fun _ : G ↦ pullback f g) ≅ (∐ fun _ : PUnit.{1} × G ↦ pullback f g) :=
     Sigma.whiskerEquiv (Equiv.punitProd G).symm fun _ ↦ Iso.refl (pullback f g)
   let c : (∐ fun _ : PUnit.{1} × G ↦ pullback f g) ⟶
-      pullback (Sigma.desc fUmap) (Sigma.desc gGmap) :=
-    Sigma.desc fun p ↦ pullback.map f g (Sigma.desc fUmap) (Sigma.desc gGmap)
+      pullback (Limits.Sigma.desc fUmap) (Limits.Sigma.desc gGmap) :=
+    Limits.Sigma.desc fun p ↦ pullback.map f g (Limits.Sigma.desc fUmap) (Limits.Sigma.desc gGmap)
       (Sigma.ι fU p.1) (Sigma.ι gG p.2) (𝟙 S) (by simp [fUmap]) (by simp [gGmap])
   have hc : IsIso c := by
     dsimp only [c, fUmap, gGmap]
     infer_instance
-  let a : pullback (Sigma.desc fUmap) (Sigma.desc gGmap) ⟶ pullback f (Sigma.desc gGmap) :=
-    pullback.map (Sigma.desc fUmap) (Sigma.desc gGmap) f (Sigma.desc gGmap)
+  let a : pullback (Limits.Sigma.desc fUmap) (Limits.Sigma.desc gGmap) ⟶ pullback f (Limits.Sigma.desc gGmap) :=
+    pullback.map (Limits.Sigma.desc fUmap) (Limits.Sigma.desc gGmap) f (Limits.Sigma.desc gGmap)
       punitSigmaIso.hom (𝟙 _) (𝟙 _)
       (by
         apply Sigma.hom_ext
@@ -193,7 +193,7 @@ instance isIso_baseChangeSigmaMap (f : X ⟶ S) (g : T ⟶ S) :
 
 /-- **Base change commutes with a finite coproduct.** -/
 def baseChangeSigmaIso (f : X ⟶ S) (g : T ⟶ S) :
-    (∐ fun _ : G ↦ pullback f g) ≅ pullback f (Sigma.desc fun _ : G ↦ g) :=
+    (∐ fun _ : G ↦ pullback f g) ≅ pullback f (Limits.Sigma.desc fun _ : G ↦ g) :=
   asIso (baseChangeSigmaMap (G := G) f g)
 
 /-- The forward map of `baseChangeSigmaIso` is `baseChangeSigmaMap`. -/
@@ -249,52 +249,52 @@ morphisms `Spec σ`.  The group is the opposite one because `Spec` is contravari
 def specGaloisAction : Action Scheme.{u} (K ≃ₐ[k] K)ᵐᵒᵖ where
   V := Spec (.of K)
   ρ :=
-    { toFun := fun σ ↦ .of (specMapAlgAut k K σ.unop)
+    { toFun := fun σ ↦ .of (AlgebraicGeometry.specMapAlgAut k K σ.unop)
       map_one' := by ext1; simp
       map_mul' := fun σ τ ↦ by
         ext1
-        change specMapAlgAut k K (τ.unop * σ.unop) =
-          specMapAlgAut k K τ.unop ≫ specMapAlgAut k K σ.unop
-        exact specMapAlgAut_mul k K τ.unop σ.unop }
+        change AlgebraicGeometry.specMapAlgAut k K (τ.unop * σ.unop) =
+          AlgebraicGeometry.specMapAlgAut k K τ.unop ≫ AlgebraicGeometry.specMapAlgAut k K σ.unop
+        exact AlgebraicGeometry.specMapAlgAut_mul k K τ.unop σ.unop }
 
 /-- The Galois action on `Spec K` as an action over `Spec k`: each `Spec σ` lies over `Spec k`
 because `σ` is a `k`-algebra map. -/
 def specGaloisOverAction : (K ≃ₐ[k] K)ᵐᵒᵖ →* Aut (Over.mk (specOfExtension k K)) :=
   actionOverAut (specGaloisAction k K) (specOfExtension k K)
-    fun σ ↦ specMapAlgAut_comp_structureMap k K σ.unop
+    fun σ ↦ AlgebraicGeometry.specMapAlgAut_comp_structureMap k K σ.unop
 
 /-- The automorphism of `Spec K` over `Spec k` attached to `σ` has underlying morphism
 `Spec σ`. -/
 @[simp]
 lemma specGaloisOverAction_hom_left (σ : K ≃ₐ[k] K) :
-    (specGaloisOverAction k K (.op σ)).asIso.hom.left = specMapAlgAut k K σ := rfl
+    (specGaloisOverAction k K (.op σ)).asIso.hom.left = AlgebraicGeometry.specMapAlgAut k K σ := rfl
 
 /-! ### The Galois situation of a base change -/
 
 variable (Z : Over (Spec (.of k)))
 
 /-- The projection `X_K ⟶ X` of the base change of a `k`-scheme to a field extension. -/
-abbrev baseChangeProjection : SchemeOver.baseChange k K Z ⟶ Z.left :=
+abbrev baseChangeProjection : AlgebraicGeometry.SchemeOver.baseChange k K Z ⟶ Z.left :=
   pullback.fst Z.hom (specOfExtension k K)
 
 /-- A twist `id_X × Spec σ` does not move the projection `X_K ⟶ X`. -/
 lemma baseChangeAction_comp_fst (σ : (K ≃ₐ[k] K)ᵐᵒᵖ) :
-    ((galoisActionOnBaseChange k K Z).ρ σ).asHom ≫ baseChangeProjection k K Z =
+    ((AlgebraicGeometry.galoisActionOnBaseChange k K Z).ρ σ).asHom ≫ baseChangeProjection k K Z =
       baseChangeProjection k K Z := by
-  dsimp [galoisActionOnBaseChange, SchemeOver.baseChange]
+  dsimp [AlgebraicGeometry.galoisActionOnBaseChange, AlgebraicGeometry.SchemeOver.baseChange]
   simp [pullback.map]
 
 /-- A twist `id_X × Spec σ` acts on the `Spec K` coordinate by `Spec σ`. -/
 lemma baseChangeAction_comp_snd (σ : (K ≃ₐ[k] K)ᵐᵒᵖ) :
-    ((galoisActionOnBaseChange k K Z).ρ σ).asHom ≫ pullback.snd Z.hom (specOfExtension k K) =
-      pullback.snd Z.hom (specOfExtension k K) ≫ specMapAlgAut k K σ.unop := by
-  dsimp [galoisActionOnBaseChange, SchemeOver.baseChange]
+    ((AlgebraicGeometry.galoisActionOnBaseChange k K Z).ρ σ).asHom ≫ pullback.snd Z.hom (specOfExtension k K) =
+      pullback.snd Z.hom (specOfExtension k K) ≫ AlgebraicGeometry.specMapAlgAut k K σ.unop := by
+  dsimp [AlgebraicGeometry.galoisActionOnBaseChange, AlgebraicGeometry.SchemeOver.baseChange]
   simp only [pullback.map, Category.comp_id, pullback.lift_snd]
 
 /-- The action of `Gᵐᵒᵖ` on the base change `X_K`, read as an action over `X`. -/
 def baseChangeOverAction :
     (K ≃ₐ[k] K)ᵐᵒᵖ →* Aut (Over.mk (baseChangeProjection k K Z)) :=
-  actionOverAut (galoisActionOnBaseChange k K Z) (baseChangeProjection k K Z)
+  actionOverAut (AlgebraicGeometry.galoisActionOnBaseChange k K Z) (baseChangeProjection k K Z)
     (baseChangeAction_comp_fst k K Z)
 
 /-- The automorphism of `X_K` over `X` attached to `σ` has underlying morphism the twist
@@ -302,7 +302,7 @@ def baseChangeOverAction :
 @[simp]
 lemma baseChangeOverAction_hom_left (σ : (K ≃ₐ[k] K)ᵐᵒᵖ) :
     (baseChangeOverAction k K Z σ).asIso.hom.left =
-      ((galoisActionOnBaseChange k K Z).ρ σ).asHom := rfl
+      ((AlgebraicGeometry.galoisActionOnBaseChange k K Z).ρ σ).asHom := rfl
 
 /-- The projection `X_K ⟶ X` is surjective. -/
 lemma surjective_baseChangeProjection : Surjective (baseChangeProjection k K Z) := by
@@ -327,7 +327,7 @@ identity on every summand. -/
 lemma galoisCoverComparison_spec_comp_fst :
     galoisCoverComparison (specOfExtension k K) (specGaloisOverAction k K) ≫
         pullback.fst (specOfExtension k K) (specOfExtension k K) =
-      Sigma.desc fun _ : K ≃ₐ[k] K ↦ 𝟙 (Spec (.of K)) := by
+      Limits.Sigma.desc fun _ : K ≃ₐ[k] K ↦ 𝟙 (Spec (.of K)) := by
   classical
   exact Sigma.hom_ext _ _ fun σ ↦ by rw [Sigma.ι_comp_desc, galoisCoverComparison_ι_fst]
 
@@ -336,7 +336,7 @@ lemma galoisCoverComparison_spec_comp_fst :
 lemma galoisCoverComparison_spec_comp_snd :
     galoisCoverComparison (specOfExtension k K) (specGaloisOverAction k K) ≫
         pullback.snd (specOfExtension k K) (specOfExtension k K) =
-      Sigma.desc fun σ : K ≃ₐ[k] K ↦ specMapAlgAut k K σ := by
+      Limits.Sigma.desc fun σ : K ≃ₐ[k] K ↦ AlgebraicGeometry.specMapAlgAut k K σ := by
   classical
   apply Sigma.hom_ext
   intro σ
@@ -348,7 +348,7 @@ which is `Spec K ⟶ Spec k` on every summand. -/
 lemma galoisCoverComparison_spec_comp_fst_comp :
     galoisCoverComparison (specOfExtension k K) (specGaloisOverAction k K) ≫
         (pullback.fst (specOfExtension k K) (specOfExtension k K) ≫ specOfExtension k K) =
-      Sigma.desc fun _ : K ≃ₐ[k] K ↦ specOfExtension k K := by
+      Limits.Sigma.desc fun _ : K ≃ₐ[k] K ↦ specOfExtension k K := by
   classical
   rw [← Category.assoc, galoisCoverComparison_spec_comp_fst]
   apply Sigma.hom_ext
@@ -361,7 +361,7 @@ variable [IsGalois k K]
 
 /-- The projection `X_K ⟶ X` is étale when `K/k` is finite Galois. -/
 lemma etale_baseChangeProjection : Etale (baseChangeProjection k K Z) := by
-  have : Etale (specOfExtension k K) := etale_specMap_algebraMap k K
+  have : Etale (specOfExtension k K) := AlgebraicGeometry.etale_specMap_algebraMap k K
   infer_instance
 
 /-- The Galois cover comparison of `Spec K ⟶ Spec k`, composed with the identification of
@@ -378,7 +378,7 @@ lemma galoisCoverComparison_spec_comp_pullbackSpecIso :
   let e := pullbackSpecIso k K K
   let ev := IsGalois.tensorEvalAlgHom (k := k) (K := K) σ
   let c : Spec (.of K) ⟶ pullback (specOfExtension k K) (specOfExtension k K) :=
-    pullback.lift (𝟙 (Spec (.of K))) (specMapAlgAut k K σ) (by simp)
+    pullback.lift (𝟙 (Spec (.of K))) (AlgebraicGeometry.specMapAlgAut k K σ) (by simp)
   have hl : CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom : K →+* K ⊗[k] K) ≫
       CommRingCat.ofHom ev.toRingHom = 𝟙 (CommRingCat.of K) := by
     ext x
@@ -398,7 +398,7 @@ lemma galoisCoverComparison_spec_comp_pullbackSpecIso :
       rw [pullback.lift_snd, Category.assoc]
       dsimp only [e]
       rw [pullbackSpecIso_inv_snd]
-      simpa [specMapAlgAut] using (congrArg Spec.map hr).symm
+      simpa [AlgebraicGeometry.specMapAlgAut] using (congrArg Spec.map hr).symm
   calc
     _ = c ≫ e.hom := by
         have hcmp : Sigma.ι _ σ ≫
@@ -437,10 +437,10 @@ lemma isIso_galoisCoverComparison_spec :
 /-- The base change along `X ⟶ Spec k` of the Galois cover comparison of
 `Spec K ⟶ Spec k`. -/
 def baseChangeCoverComparisonMap :
-    pullback Z.hom (Sigma.desc fun _ : K ≃ₐ[k] K ↦ specOfExtension k K) ⟶
+    pullback Z.hom (Limits.Sigma.desc fun _ : K ≃ₐ[k] K ↦ specOfExtension k K) ⟶
       pullback Z.hom (pullback.fst (specOfExtension k K) (specOfExtension k K) ≫
         specOfExtension k K) :=
-  pullback.map Z.hom (Sigma.desc fun _ : K ≃ₐ[k] K ↦ specOfExtension k K) Z.hom
+  pullback.map Z.hom (Limits.Sigma.desc fun _ : K ≃ₐ[k] K ↦ specOfExtension k K) Z.hom
     (pullback.fst (specOfExtension k K) (specOfExtension k K) ≫ specOfExtension k K)
     (𝟙 Z.left) (galoisCoverComparison (specOfExtension k K) (specGaloisOverAction k K))
     (𝟙 (Spec (.of k))) (Category.comp_id Z.hom)
@@ -462,7 +462,7 @@ base change of the Galois cover comparison of `Spec K ⟶ Spec k`. -/
 lemma galoisCoverComparison_baseChange_comp_selfPullbackFstIso
     (b : (K ≃ₐ[k] K)ᵐᵒᵖ →* Aut (Over.mk (baseChangeProjection k K Z)))
     (hb : ∀ σ : K ≃ₐ[k] K,
-      (b (.op σ)).asIso.hom.left = ((galoisActionOnBaseChange k K Z).ρ (.op σ)).asHom) :
+      (b (.op σ)).asIso.hom.left = ((AlgebraicGeometry.galoisActionOnBaseChange k K Z).ρ (.op σ)).asHom) :
     galoisCoverComparison (baseChangeProjection k K Z) b ≫
         (selfPullbackFstIso Z.hom (specOfExtension k K)).hom =
       baseChangeSigmaMap (G := K ≃ₐ[k] K) Z.hom (specOfExtension k K) ≫
@@ -471,13 +471,13 @@ lemma galoisCoverComparison_baseChange_comp_selfPullbackFstIso
   have hcBase_fst : baseChangeCoverComparisonMap k K Z ≫
       pullback.fst Z.hom (pullback.fst (specOfExtension k K) (specOfExtension k K) ≫
         specOfExtension k K) =
-      pullback.fst Z.hom (Sigma.desc fun _ : K ≃ₐ[k] K ↦ specOfExtension k K) := by
+      pullback.fst Z.hom (Limits.Sigma.desc fun _ : K ≃ₐ[k] K ↦ specOfExtension k K) := by
     dsimp only [baseChangeCoverComparisonMap, pullback.map]
     rw [pullback.lift_fst, Category.comp_id]
   have hcBase_snd : baseChangeCoverComparisonMap k K Z ≫
       pullback.snd Z.hom (pullback.fst (specOfExtension k K) (specOfExtension k K) ≫
         specOfExtension k K) =
-      pullback.snd Z.hom (Sigma.desc fun _ : K ≃ₐ[k] K ↦ specOfExtension k K) ≫
+      pullback.snd Z.hom (Limits.Sigma.desc fun _ : K ≃ₐ[k] K ↦ specOfExtension k K) ≫
         galoisCoverComparison (specOfExtension k K) (specGaloisOverAction k K) := by
     dsimp only [baseChangeCoverComparisonMap, pullback.map]
     rw [pullback.lift_snd]
@@ -486,14 +486,14 @@ lemma galoisCoverComparison_baseChange_comp_selfPullbackFstIso
   have hAfst := reassoc_of% galoisCoverComparison_ι_fst (baseChangeProjection k K Z) b σ
   have hAsnd := reassoc_of%
     ((galoisCoverComparison_ι_snd (baseChangeProjection k K Z) b σ).trans (hb σ))
-  have hBfst : Sigma.ι (fun _ : K ≃ₐ[k] K ↦ SchemeOver.baseChange k K Z) σ ≫
+  have hBfst : Sigma.ι (fun _ : K ≃ₐ[k] K ↦ AlgebraicGeometry.SchemeOver.baseChange k K Z) σ ≫
       baseChangeSigmaMap (G := K ≃ₐ[k] K) Z.hom (specOfExtension k K) ≫
-        pullback.fst Z.hom (Sigma.desc fun _ : K ≃ₐ[k] K ↦ specOfExtension k K) =
+        pullback.fst Z.hom (Limits.Sigma.desc fun _ : K ≃ₐ[k] K ↦ specOfExtension k K) =
       pullback.fst Z.hom (specOfExtension k K) :=
     baseChangeSigmaMap_ι_fst (G := K ≃ₐ[k] K) Z.hom (specOfExtension k K) σ
-  have hBsnd : Sigma.ι (fun _ : K ≃ₐ[k] K ↦ SchemeOver.baseChange k K Z) σ ≫
+  have hBsnd : Sigma.ι (fun _ : K ≃ₐ[k] K ↦ AlgebraicGeometry.SchemeOver.baseChange k K Z) σ ≫
       baseChangeSigmaMap (G := K ≃ₐ[k] K) Z.hom (specOfExtension k K) ≫
-        pullback.snd Z.hom (Sigma.desc fun _ : K ≃ₐ[k] K ↦ specOfExtension k K) =
+        pullback.snd Z.hom (Limits.Sigma.desc fun _ : K ≃ₐ[k] K ↦ specOfExtension k K) =
       pullback.snd Z.hom (specOfExtension k K) ≫
         Sigma.ι (fun _ : K ≃ₐ[k] K ↦ Spec (.of K)) σ :=
     baseChangeSigmaMap_ι_snd (G := K ≃ₐ[k] K) Z.hom (specOfExtension k K) σ

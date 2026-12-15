@@ -40,23 +40,25 @@ No `@[stacks]` attribute: neither statement is a numbered assertion.  Stacks 03L
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U V : AlgebraicSpaces B S hS}
 
 /-- **The direct image of modules is the direct image of sheaves of sets on underlying sheaves.**
 Restriction of scalars along the structure map of Stacks 03G8 leaves the underlying sheaf of sets
 alone. -/
 theorem modulePushforward_comp_moduleSheafFunctor (h : U ⟶ V) :
-    modulePushforward B S hS h ⋙ Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V) =
-      Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U) ⋙
+    modulePushforward B S hS h ⋙ CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V) =
+      CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U) ⋙
         smallEtaleDirectImage B S hS h :=
   rfl
 
@@ -64,11 +66,12 @@ theorem modulePushforward_comp_moduleSheafFunctor (h : U ⟶ V) :
 Both only reindex sections along small étale postcomposition. -/
 theorem etaleModulePullback_comp_moduleSheafFunctor (h : U ⟶ V) (hh : IsEtale B S hS h.hom) :
     etaleModulePullback.{u, u} B S hS h hh ⋙
-        Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U) =
-      Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V) ⋙
+        CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U) =
+      CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V) ⋙
         smallEtaleSetRestriction B S hS h hh :=
   rfl
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

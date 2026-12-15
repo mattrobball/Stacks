@@ -104,7 +104,7 @@ exactly as recorded for `localCohomologySheafPullbackNatIso`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedOpenImmersion (derivedPullbackOpenImmersionIso)
 open Stacks.SheafOfModules.SupportedSections
@@ -153,8 +153,8 @@ def derivedExcisionSourceComparison (hZ : IsClosed Z) (n : ℕ)
         ((derivedSupportedSectionsOnClosed X Z hZ).obj
           ((DerivedCategory.singleFunctor
             (_root_.SheafOfModules.{u} (structureSheafRing X)) 0).obj M))) ≫
-    ((modulePullback (closedSubsetRestriction f Z)).mapDerivedCategoryHomologyIso
-          (n : ℤ)).hom.app
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (modulePullback (closedSubsetRestriction f Z))
+          (n : ℤ))).hom.app
         ((derivedSupportedSectionsOnClosed X Z hZ).obj
           ((DerivedCategory.singleFunctor
             (_root_.SheafOfModules.{u} (structureSheafRing X)) 0).obj M)) ≫

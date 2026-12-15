@@ -25,21 +25,23 @@ sequence of blowups of the proof of [Stacks, Tag 0BBV].
 * [Stacks Project, Tag 0BBT](https://stacks.math.columbia.edu/tag/0BBT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.ResolutionOfSurfaces
+open _root_.CategoryTheory Stacks.ResolutionOfSurfaces
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The map from `A` to a local ring of a scheme over `Spec(A)` through the global sections is the
 map through the local ring of `Spec(A)`. -/
-theorem stalkAlgebraOfSpec_eq_baseRingToStalk (A : Type u) [CommRing A] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) (x : X) : stalkAlgebraOfSpec A f x = baseRingToStalk f x := by
+theorem stalkAlgebraOfSpec_eq_baseRingToStalk (A : Type u) [CommRing A] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (x : X) : stalkAlgebraOfSpec A f x = baseRingToStalk f x := by
   have h1 : f.appTop ≫ X.presheaf.germ ⊤ x trivial =
-      (Spec (.of A)).presheaf.germ ⊤ (f x) trivial ≫ f.stalkMap x :=
-    (Scheme.Hom.germ_stalkMap f ⊤ x trivial).symm
+      (AlgebraicGeometry.Spec (.of A)).presheaf.germ ⊤ (f x) trivial ≫ f.stalkMap x :=
+    (AlgebraicGeometry.Scheme.Hom.germ_stalkMap f ⊤ x trivial).symm
   rw [stalkAlgebraOfSpec, baseRingToStalk, h1, ← Category.assoc]
   rfl
 
@@ -51,15 +53,15 @@ at every singular point `x` of `X`. -/
 theorem exists_singularPointBlowupChain_principal (A : Type u) [CommRing A]
     [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A] (hN : IsNagataRing A)
     (hdim : ringKrullDim A = 2) (hA : DefinesRationalSingularity A) (J : Ideal A) (hJ : J ≠ ⊥) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-      SingularPointBlowupChain IsNormal (Spec (.of A)) Y f ∧
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+      SingularPointBlowupChain IsNormal (AlgebraicGeometry.Spec (.of A)) Y f ∧
         ∀ y : Y, y ∈ singularLocus Y →
           ∃ t : Y.presheaf.stalk y, Ideal.map (stalkAlgebraOfSpec A f y) J = Ideal.span {t} := by
   have := hN
   obtain ⟨Y, q, -, hq, hJY⟩ := exists_isModification_map_eq_span_singleton A J hJ
-  have : IsProper q := hq.isProper
-  have hNagata : IsNagataScheme (Spec (.of A)) := isNagataScheme_spec_of_isNagataRing A ‹_›
-  have hdimS : topologicalKrullDim (Spec (.of A)) = 2 :=
+  have : AlgebraicGeometry.IsProper q := hq.isProper
+  have hNagata : IsNagataScheme (AlgebraicGeometry.Spec (.of A)) := isNagataScheme_spec_of_isNagataRing A ‹_›
+  have hdimS : topologicalKrullDim (AlgebraicGeometry.Spec (.of A)) = 2 :=
     (PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim A).trans hdim
   obtain ⟨Z, g, h, hchain, hhg⟩ :=
     exists_normalizedBlowUpChain_dominating hNagata hdimS q hq.isBirational
@@ -75,3 +77,4 @@ theorem exists_singularPointBlowupChain_principal (A : Type u) [CommRing A]
 end AlgebraicGeometry
 
 end
+end Stacks

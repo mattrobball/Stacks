@@ -183,8 +183,8 @@ predicate different from the one in which that description is stated and proved.
 
 No `@[stacks]` attribute is placed here: the statement still carries `hchart`, and rewriting a
 hypothesis into an equal one neither registers nor discharges anything. -/
-theorem isDualizingComplex_fShriek_of_hasUpperShriekCharts {S : Scheme.{u}} [IsNoetherian S]
-    {X Y : FTS S} (f : X ⟶ Y)
+theorem isDualizingComplex_fShriek_of_hasUpperShriekCharts {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
+    {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
     (fShriek : quasiCoherentDerivedCategoryPlus Y.left ⥤ quasiCoherentDerivedCategoryPlus X.left)
     (K : quasiCoherentDerivedCategoryPlus Y.left)
     (hchart : @HasUpperShriekCharts X.left Y.left _ _ f.left

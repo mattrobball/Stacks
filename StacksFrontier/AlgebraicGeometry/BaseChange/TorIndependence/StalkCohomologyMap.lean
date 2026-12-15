@@ -63,9 +63,10 @@ the standard model with morphisms in `Type (u + 1)` are wanted here.
 * [Stacks Project, Tag 0DJ7](https://stacks.math.columbia.edu/tag/0DJ7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 open RingTheory.TorIndependence
 open scoped TensorProduct
 open scoped ChangeOfRings
@@ -73,6 +74,7 @@ open scoped ChangeOfRings
 universe u w'
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasDerivedCategory_ringedSpaceModules
 
@@ -80,7 +82,7 @@ attribute [local instance] hasDerivedCategory_ringedSpaceModules
 `f : X ⟶ S`, `g : S' ⟶ S`, `f' : X' ⟶ S'`, `g' : X' ⟶ X` and a point `x'` of `X'`, the two
 images of `x'` in `S` agree, and the stalk map of `g` transported along that agreement is a ring
 map `𝒪_{S, f(g' x')} ⟶ 𝒪_{S', f' x'}`. -/
-def baseStalkMap {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
+def baseStalkMap {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
     (f' : X' ⟶ S') (g' : X' ⟶ X) (w : g' ≫ f = f' ≫ g) (x' : X') :
     S.presheaf.stalk (f (g' x')) →+* S'.presheaf.stalk (f' x') :=
   ((S.presheaf.stalkCongr (.of_eq (congrArg (fun h : X' ⟶ S ↦ h x') w))).hom ≫
@@ -88,13 +90,13 @@ def baseStalkMap {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
 
 /-- **The square of stalk rings of a commutative square of schemes commutes.** Going round by
 `X` and going round by `S'` give the same ring map `𝒪_{S, f(g' x')} ⟶ 𝒪_{X', x'}`. -/
-theorem stalkMap_square {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
+theorem stalkMap_square {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
     (f' : X' ⟶ S') (g' : X' ⟶ X) (w : g' ≫ f = f' ≫ g) (x' : X') :
     (g'.stalkMap x').hom.comp (f.stalkMap (g' x')).hom =
       (f'.stalkMap x').hom.comp (baseStalkMap f g f' g' w x') := by
   have h := congrArg CommRingCat.Hom.hom
-    (Scheme.Hom.stalkMap_congr_hom (g' ≫ f) (f' ≫ g) w x')
-  rw [Scheme.Hom.stalkMap_comp, Scheme.Hom.stalkMap_comp] at h
+    (AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom (g' ≫ f) (f' ≫ g) w x')
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp, AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at h
   dsimp [baseStalkMap]
   rw [← RingHom.comp_assoc]
   exact h
@@ -103,7 +105,7 @@ theorem stalkMap_square {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
 a morphism `φ : L(g')^* K ⟶ K'` over a commutative square of schemes. No flatness,
 cartesianness or Tor independence is required. -/
 @[stacks 0DJ7]
-def baseChangeCohomologyMap {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
+def baseChangeCohomologyMap {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
     (f' : X' ⟶ S') (g' : X' ⟶ X) (w : g' ≫ f = f' ≫ g)
     [HasDerivedCategory.{w'} X.Modules] [HasDerivedCategory.{w'} X'.Modules]
     (K : DerivedCategory X.Modules) (K' : DerivedCategory X'.Modules)
@@ -139,7 +141,7 @@ def baseChangeCohomologyMap {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S
 /-- The pointwise base-change map is natural in the target of the scheme-level morphism:
 composing `φ` with `ψ : K' ⟶ K''` composes the induced map with the stalkwise cohomology of
 `ψ`. -/
-theorem baseChangeCohomologyMap_comp {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
+theorem baseChangeCohomologyMap_comp {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
     (f' : X' ⟶ S') (g' : X' ⟶ X) (w : g' ≫ f = f' ≫ g)
     [HasDerivedCategory.{w'} X.Modules] [HasDerivedCategory.{w'} X'.Modules]
     (K : DerivedCategory X.Modules) (K' K'' : DerivedCategory X'.Modules)
@@ -207,9 +209,9 @@ theorem baseChangeCohomologyMap_comp {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g :
     rw [show (derivedStalkFunctor x').map (φ ≫ ψ) =
       (derivedStalkFunctor x').map φ ≫ ψ' from Functor.map_comp _ _ _]
     simp only [Functor.map_comp, Category.assoc]
-  let e'φ := ((ModuleCat.restrictScalars iR).mapDerivedCategoryHomologyIso n).app
+  let e'φ := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars iR) n)).app
     ((derivedStalkFunctor x').obj K')
-  let e'ψ := ((ModuleCat.restrictScalars iR).mapDerivedCategoryHomologyIso n).app
+  let e'ψ := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars iR) n)).app
     ((derivedStalkFunctor x').obj K'')
   have hφ := Classical.choose_spec Pφ.exists
   have hψ := Classical.choose_spec Pψ.exists
@@ -231,8 +233,9 @@ theorem baseChangeCohomologyMap_comp {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g :
       ((Classical.choose Pφ.exists).hom ((1 : A') ⊗ₜ[((A ⊗[R] R')), t] m))
   rw [hφ m₀, hq, ModuleCat.comp_apply]
   exact congrArg (fun l => l.hom (qφ.hom m₀))
-    (((ModuleCat.restrictScalars iR).mapDerivedCategoryHomologyIso n).hom.naturality ψ')
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars iR) n)).hom.naturality ψ')
 
 end AlgebraicGeometry
 
 end
+end Stacks

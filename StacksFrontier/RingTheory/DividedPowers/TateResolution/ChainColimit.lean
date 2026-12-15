@@ -60,9 +60,11 @@ identity up to the proof-irrelevant inequality.
 * [Stacks Project, Tag 09PS](https://stacks.math.columbia.edu/tag/09PS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v z
 
@@ -335,3 +337,4 @@ end Chain
 end DividedPowers.TateResolution
 
 end
+end Stacks

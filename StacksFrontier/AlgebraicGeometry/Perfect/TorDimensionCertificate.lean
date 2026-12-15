@@ -55,17 +55,19 @@ states them in.
 * [Stacks Project, Definition 20.48.1 (Tag 08CG)](https://stacks.math.columbia.edu/tag/08CG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 universe d d' u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 section Congr
 
-variable {X : RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} X)]
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} X)]
 
 namespace CertifiedDerivedSheafTensoring
 
@@ -130,7 +132,7 @@ end Congr
 
 section CongrLocal
 
-variable (X : RingedSpace.{u, u}) [HasDerivedCategory.{d} (OXMod.{u, u} X)]
+variable (X : AlgebraicGeometry.RingedSpace.{u, u}) [HasDerivedCategory.{d} (OXMod.{u, u} X)]
   [∀ U : Opens X.carrier,
     HasDerivedCategory.{d'} (OXMod.{u, u} (X.restrict U.isOpenEmbedding))]
 
@@ -153,3 +155,4 @@ end CongrLocal
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

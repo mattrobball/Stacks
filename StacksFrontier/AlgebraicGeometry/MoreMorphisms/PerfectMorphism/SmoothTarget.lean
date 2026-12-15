@@ -35,25 +35,27 @@ Stacks 067R and perfect by Stacks 068C. Perfectness composes by Stacks 0689.
 * [The Stacks Project, Lemma 31.22.5 (067R)](https://stacks.math.columbia.edu/tag/067R)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A section of a smooth morphism of schemes is perfect: it is a regular immersion by Stacks
 067R, and a regular immersion is perfect by Stacks 068C. -/
-public theorem perfect_of_smooth_section {W X : Scheme.{u}} (g : W ⟶ X) [Smooth g] (σ : X ⟶ W)
+public theorem perfect_of_smooth_section {W X : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ X) [AlgebraicGeometry.Smooth g] (σ : X ⟶ W)
     (hσ : σ ≫ g = 𝟙 X) : Perfect σ := by
-  have : IsImmersion σ := _root_.Stacks.AlgebraicGeometry.isImmersion_of_comp_eq_id σ g hσ
+  have : AlgebraicGeometry.IsImmersion σ := _root_.Stacks.AlgebraicGeometry.isImmersion_of_comp_eq_id σ g hσ
   exact perfect_of_isRegularImmersion σ
     (_root_.Stacks.AlgebraicGeometry.isRegularImmersion_of_smooth_section g σ hσ)
 
 /-- **Stacks 068D.** Let `f : X ⟶ Y` and `q : Y ⟶ S` be morphisms of schemes with `q` smooth. If
 the composite `f ≫ q` is perfect, then `f` is perfect. -/
-public theorem perfect_of_comp_of_smooth {X Y S : Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ S) [Smooth q]
+public theorem perfect_of_comp_of_smooth {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ S) [AlgebraicGeometry.Smooth q]
     [Perfect (f ≫ q)] : Perfect f := by
   have hw : 𝟙 X ≫ f ≫ q = f ≫ q := Category.id_comp _
   have : Perfect (pullback.lift (𝟙 X) f hw) :=
@@ -65,11 +67,12 @@ public theorem perfect_of_comp_of_smooth {X Y S : Scheme.{u}} (f : X ⟶ Y) (q :
 /-- **Stacks 068D.** In a commutative triangle of morphisms of schemes with `f ≫ q = p`, `q`
 smooth and `p` perfect, the morphism `f` is perfect. -/
 @[stacks 068D]
-public theorem perfect_of_comp_eq_of_smooth {X Y S : Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ S)
-    {p : X ⟶ S} (hfq : f ≫ q = p) [Smooth q] [Perfect p] : Perfect f := by
+public theorem perfect_of_comp_eq_of_smooth {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ S)
+    {p : X ⟶ S} (hfq : f ≫ q = p) [AlgebraicGeometry.Smooth q] [Perfect p] : Perfect f := by
   subst hfq
   exact perfect_of_comp_of_smooth f q
 
 end AlgebraicGeometry
 
 end
+end Stacks

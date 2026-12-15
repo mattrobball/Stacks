@@ -140,9 +140,10 @@ suggest them.
 * [Stacks Project, Lemma 60.17.3, Tag 07JG](https://stacks.math.columbia.edu/tag/07JG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open DividedPowers
+open _root_.DividedPowers
 open scoped TensorProduct
 
 universe uA uB uW
@@ -158,29 +159,29 @@ variable (A : Type uA) [CommRing A] (B : DividedPowerRing.{uB}) [Algebra A B] (W
 
 /-- **The `p`-adic completion `D'` of `P = B⟨x_w : w ∈ W⟩`.** -/
 public abbrev completedDividedPowerPolynomialRing : Type (max uB uW) :=
-  AdicCompletion (pAdicIdeal (A := setIndexedDividedPowerPolynomialAlgebra B W) p)
-    (setIndexedDividedPowerPolynomialAlgebra B W)
+  AdicCompletion (DividedPowers.pAdicIdeal (A := DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) p)
+    (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
 
 /-- **`Ω̂¹_{D'}`**, the `p`-adic completion of the divided power differentials `Ω¹_{P/A,δ'}` of
 `P = B⟨x_w : w ∈ W⟩`.  The completion is along `(p) ⊆ P`, which is what makes it a module over
 `D'`. -/
 public abbrev completedPolynomialDifferentials : Type (max uB uW) :=
-  AdicCompletion (pAdicIdeal (A := setIndexedDividedPowerPolynomialAlgebra B W) p)
-    (dividedPowerDifferentials (A := A) (setIndexedDividedPowerPolynomialDividedPowers B W))
+  AdicCompletion (DividedPowers.pAdicIdeal (A := DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) p)
+    (dividedPowerDifferentials (A := A) (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W))
 
 /-- The first summand of the completed decomposition: the `p`-adic completion of the base change
 `P ⊗_B Ω¹_{B/A,δ}`, which is the `D' ⊗̂_D Ω̂¹_D` of [Stacks, Tag 07LD]. -/
 public abbrev completedPolynomialCoefficientDifferentials : Type (max uB uW) :=
-  AdicCompletion (pAdicIdeal (A := setIndexedDividedPowerPolynomialAlgebra B W) p)
-    (setIndexedDividedPowerPolynomialAlgebra B W ⊗[B]
+  AdicCompletion (DividedPowers.pAdicIdeal (A := DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) p)
+    (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W ⊗[B]
       dividedPowerDifferentials (A := A) B.dividedPowers)
 
 /-- The second summand of the completed decomposition: the `p`-adic completion of the free
 `P`-module `⨁_w P · d x_w` on the differentials of the variables, which is the completed direct
 sum `⨁̂_w D' · d x_w` of [Stacks, Tag 07LD]. -/
 public abbrev completedPolynomialVariableDifferentials : Type (max uB uW) :=
-  AdicCompletion (pAdicIdeal (A := setIndexedDividedPowerPolynomialAlgebra B W) p)
-    (W →₀ setIndexedDividedPowerPolynomialAlgebra B W)
+  AdicCompletion (DividedPowers.pAdicIdeal (A := DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) p)
+    (W →₀ DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
 
 /-- **The `p`-adically completed divided power polynomial decomposition of differentials:**
 
@@ -193,14 +194,14 @@ public def completedDividedPowerPolynomialDifferentialsEquiv :
     completedPolynomialDifferentials A B W p ≃ₗ[completedDividedPowerPolynomialRing B W p]
       completedPolynomialCoefficientDifferentials A B W p ×
         completedPolynomialVariableDifferentials B W p :=
-  (AdicCompletion.congr (pAdicIdeal (A := setIndexedDividedPowerPolynomialAlgebra B W) p)
+  (AdicCompletion.congr (DividedPowers.pAdicIdeal (A := DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) p)
       (dividedPowerDifferentialsDividedPowerPolynomialEquiv (A := A) B W).val).trans
     (AdicCompletion.prodEquiv _ _ _)
 
 /-- The completed decomposition on an element coming from the uncompleted differentials is the
 completion of the uncompleted decomposition, componentwise. -/
 private theorem completedDividedPowerPolynomialDifferentialsEquiv_of
-    (x : dividedPowerDifferentials (A := A) (setIndexedDividedPowerPolynomialDividedPowers B W)) :
+    (x : dividedPowerDifferentials (A := A) (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)) :
     completedDividedPowerPolynomialDifferentialsEquiv A B W p (AdicCompletion.of _ _ x) =
       (AdicCompletion.of _ _ ((dividedPowerDifferentialsDividedPowerPolynomialEquiv
           (A := A) B W).val x).1,
@@ -220,9 +221,9 @@ private theorem completedDividedPowerPolynomialDifferentialsEquiv_of
 public theorem completedDividedPowerPolynomialDifferentialsEquiv_coefficient (b : B) :
     completedDividedPowerPolynomialDifferentialsEquiv A B W p
         (AdicCompletion.of _ _ (dividedPowerDifferential (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowers B W)
-          (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W) b))) =
-      (AdicCompletion.of _ _ ((1 : setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[B]
+          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+          (algebraMap (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) b))) =
+      (AdicCompletion.of _ _ ((1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[B]
         dividedPowerDifferential (A := A) B.dividedPowers b), 0) := by
   rw [completedDividedPowerPolynomialDifferentialsEquiv_of,
     (dividedPowerDifferentialsDividedPowerPolynomialEquiv (A := A) B W).property.1 b]
@@ -233,10 +234,10 @@ standard generator of the second summand, exactly as in [Stacks, Tag 07HS]. -/
 public theorem completedDividedPowerPolynomialDifferentialsEquiv_variable (w : W) :
     completedDividedPowerPolynomialDifferentialsEquiv A B W p
         (AdicCompletion.of _ _ (dividedPowerDifferential (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowers B W)
-          (dividedPowerPolynomialVariable (B : Type uB) w))) =
+          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+          (DividedPowers.dividedPowerPolynomialVariable (B : Type uB) w))) =
       (0, AdicCompletion.of _ _ (Finsupp.single w
-        (1 : setIndexedDividedPowerPolynomialAlgebra B W))) := by
+        (1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W))) := by
   rw [completedDividedPowerPolynomialDifferentialsEquiv_of,
     (dividedPowerDifferentialsDividedPowerPolynomialEquiv (A := A) B W).property.2 w]
   exact Prod.ext (map_zero _) rfl
@@ -277,9 +278,9 @@ private theorem sumEquivOfFintype_symm_of_lof {R : Type*} [CommRing R] (I : Idea
 which is what makes it a module over `D'`.  It is the completion of an exterior power, not the
 exterior power of a completion; no comparison with the latter is claimed. -/
 public abbrev completedPolynomialForms (n : ℕ) : Type (max uB uW) :=
-  AdicCompletion (pAdicIdeal (A := setIndexedDividedPowerPolynomialAlgebra B W) p)
+  AdicCompletion (DividedPowers.pAdicIdeal (A := DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) p)
     (dividedPowerDifferentialForms (A := A)
-      (setIndexedDividedPowerPolynomialDividedPowers B W) n)
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n)
 
 /-- The coefficient factor in bidegree `i`: the `p`-adic completion of `⋀ⁱ_P (P ⊗_B Ω¹_{B/A,δ})`.
 
@@ -290,9 +291,9 @@ and a tensor product of completions is not the completion of a tensor product.  
 is free to close — exterior power over `P` of a base change versus base change of an exterior
 power over `B` — is closed by `completedPolynomialCoefficientFormsBaseChangeEquiv`. -/
 public abbrev completedPolynomialCoefficientForms (i : ℕ) : Type (max uB uW) :=
-  AdicCompletion (pAdicIdeal (A := setIndexedDividedPowerPolynomialAlgebra B W) p)
-    (⋀[setIndexedDividedPowerPolynomialAlgebra B W]^i
-      (setIndexedDividedPowerPolynomialAlgebra B W ⊗[B]
+  AdicCompletion (DividedPowers.pAdicIdeal (A := DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) p)
+    (⋀[DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]^i
+      (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W ⊗[B]
         dividedPowerDifferentials (A := A) B.dividedPowers))
 
 /-- The variable factor in bidegree `j`: the `p`-adic completion of `⋀ʲ_P (W →₀ P)`, the
@@ -303,9 +304,9 @@ that `Ω¹_{P/B,δ} ≅ (W →₀ P)`, indeed no divided power differentials of 
 is also an `AdicCompletion` of a module built from `W →₀ P`, never a direct sum over `W` of
 completions, those two agreeing only for a finite family of variables. -/
 public abbrev completedPolynomialVariableForms (j : ℕ) : Type (max uB uW) :=
-  AdicCompletion (pAdicIdeal (A := setIndexedDividedPowerPolynomialAlgebra B W) p)
-    (⋀[setIndexedDividedPowerPolynomialAlgebra B W]^j
-      (W →₀ setIndexedDividedPowerPolynomialAlgebra B W))
+  AdicCompletion (DividedPowers.pAdicIdeal (A := DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) p)
+    (⋀[DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]^j
+      (W →₀ DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W))
 
 /-- The bidegree-`(i, j)` summand of the degree-`n` decomposition: the `p`-adic completion of
 `(⋀ⁱ_P (P ⊗_B Ω¹_{B/A,δ})) ⊗_P (⋀ʲ_P (W →₀ P))`.
@@ -315,13 +316,13 @@ tensor product is what the Künneth splitting of the exterior power produces, an
 with a completed tensor product of the two completed factors is a separate statement that is not
 made here. -/
 public abbrev completedPolynomialBidegreeForms (i j : ℕ) : Type (max uB uW) :=
-  AdicCompletion (pAdicIdeal (A := setIndexedDividedPowerPolynomialAlgebra B W) p)
-    (TensorProduct (setIndexedDividedPowerPolynomialAlgebra B W)
-      (⋀[setIndexedDividedPowerPolynomialAlgebra B W]^i
-        (setIndexedDividedPowerPolynomialAlgebra B W ⊗[B]
+  AdicCompletion (DividedPowers.pAdicIdeal (A := DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) p)
+    (TensorProduct (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+      (⋀[DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]^i
+        (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W ⊗[B]
           dividedPowerDifferentials (A := A) B.dividedPowers))
-      (⋀[setIndexedDividedPowerPolynomialAlgebra B W]^j
-        (W →₀ setIndexedDividedPowerPolynomialAlgebra B W)))
+      (⋀[DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]^j
+        (W →₀ DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)))
 
 /-- **The coefficient factor is the completion of `P ⊗_B Ωⁱ_{B/A,δ}`.**  The exterior power may
 be taken over `B` and then base changed, instead of over `P` after base changing, by
@@ -333,15 +334,15 @@ This is the only one of the three gaps between `completedPolynomialCoefficientFo
 `(p) ⊆ B`, and the completion of a tensor product rather than a tensor product of completions —
 remain open, and nothing below pretends otherwise. -/
 public def completedPolynomialCoefficientFormsBaseChangeEquiv (i : ℕ) :
-    AdicCompletion (pAdicIdeal (A := setIndexedDividedPowerPolynomialAlgebra B W) p)
-        (setIndexedDividedPowerPolynomialAlgebra B W ⊗[B]
+    AdicCompletion (DividedPowers.pAdicIdeal (A := DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) p)
+        (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W ⊗[B]
           dividedPowerDifferentialForms (A := A) B.dividedPowers i) ≃ₗ[
       completedDividedPowerPolynomialRing B W p]
       completedPolynomialCoefficientForms A B W p i :=
   AdicCompletion.congr _
     (exteriorPower.baseChangeEquiv (B : Type uB)
       (dividedPowerDifferentials (A := A) B.dividedPowers)
-      (setIndexedDividedPowerPolynomialAlgebra B W) i)
+      (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) i)
 
 /-- **The `p`-adically completed divided power polynomial decomposition of differential forms in
 degree `n`:**
@@ -358,7 +359,7 @@ public def completedDividedPowerPolynomialFormsEquiv (n : ℕ) :
     completedPolynomialForms A B W p n ≃ₗ[completedDividedPowerPolynomialRing B W p]
       DirectSum {ij : ℕ × ℕ // ij.1 + ij.2 = n}
         (fun ij ↦ completedPolynomialBidegreeForms A B W p ij.val.1 ij.val.2) :=
-  (AdicCompletion.congr (pAdicIdeal (A := setIndexedDividedPowerPolynomialAlgebra B W) p)
+  (AdicCompletion.congr (DividedPowers.pAdicIdeal (A := DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) p)
       (exteriorPowerCongr n
             (dividedPowerDifferentialsDividedPowerPolynomialEquiv (A := A) B W).val ≪≫ₗ
           exteriorPower.prodEquivDirectSum n)).trans
@@ -370,7 +371,7 @@ image of `Ωⁿ_{P/A,δ'}` is `p`-adically dense, so this and `D'`-linearity det
 equivalence. -/
 public theorem completedDividedPowerPolynomialFormsEquiv_of (n : ℕ)
     (x : dividedPowerDifferentialForms (A := A)
-      (setIndexedDividedPowerPolynomialDividedPowers B W) n) :
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n) :
     completedDividedPowerPolynomialFormsEquiv A B W p n (AdicCompletion.of _ _ x) =
       (AdicCompletion.sumEquivOfFintype _ _).symm (AdicCompletion.of _ _
         (exteriorPower.prodEquivDirectSum n
@@ -392,39 +393,39 @@ public theorem completedDividedPowerPolynomialFormsEquiv_wedge (i j : ℕ) (b : 
     (w : Fin j → W) :
     completedDividedPowerPolynomialFormsEquiv A B W p (i + j)
         (AdicCompletion.of _ _ (exteriorPower.ιMulti
-          (setIndexedDividedPowerPolynomialAlgebra B W) (i + j)
+          (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) (i + j)
           (Fin.append
             (fun k ↦ dividedPowerDifferential (A := A)
-              (setIndexedDividedPowerPolynomialDividedPowers B W)
-              (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W) (b k)))
+              (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+              (algebraMap (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) (b k)))
             fun k ↦ dividedPowerDifferential (A := A)
-              (setIndexedDividedPowerPolynomialDividedPowers B W)
-              (dividedPowerPolynomialVariable (B : Type uB) (w k))))) =
+              (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+              (DividedPowers.dividedPowerPolynomialVariable (B : Type uB) (w k))))) =
       DirectSum.lof (completedDividedPowerPolynomialRing B W p)
         {ij : ℕ × ℕ // ij.1 + ij.2 = i + j}
         (fun ij ↦ completedPolynomialBidegreeForms A B W p ij.val.1 ij.val.2) ⟨(i, j), rfl⟩
         (AdicCompletion.of _ _
-          (exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W) i
-              (fun k ↦ (1 : setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[B]
+          (exteriorPower.ιMulti (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) i
+              (fun k ↦ (1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[B]
                 dividedPowerDifferential (A := A) B.dividedPowers (b k)) ⊗ₜ[
-            setIndexedDividedPowerPolynomialAlgebra B W]
-            exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W) j
+            DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]
+            exteriorPower.ιMulti (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) j
               fun k ↦ Finsupp.single (w k)
-                (1 : setIndexedDividedPowerPolynomialAlgebra B W))) := by
+                (1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W))) := by
   have hsplit : (fun m ↦ (dividedPowerDifferentialsDividedPowerPolynomialEquiv (A := A) B W).val
         (Fin.append
           (fun k ↦ dividedPowerDifferential (A := A)
-            (setIndexedDividedPowerPolynomialDividedPowers B W)
-            (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W) (b k)))
+            (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+            (algebraMap (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) (b k)))
           (fun k ↦ dividedPowerDifferential (A := A)
-            (setIndexedDividedPowerPolynomialDividedPowers B W)
-            (dividedPowerPolynomialVariable (B : Type uB) (w k))) m)) =
+            (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+            (DividedPowers.dividedPowerPolynomialVariable (B : Type uB) (w k))) m)) =
       Fin.append
-        (fun k ↦ LinearMap.inl (setIndexedDividedPowerPolynomialAlgebra B W) _ _
-          ((1 : setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[B]
+        (fun k ↦ LinearMap.inl (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) _ _
+          ((1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[B]
             dividedPowerDifferential (A := A) B.dividedPowers (b k)))
-        fun k ↦ LinearMap.inr (setIndexedDividedPowerPolynomialAlgebra B W) _ _
-          (Finsupp.single (w k) (1 : setIndexedDividedPowerPolynomialAlgebra B W)) := by
+        fun k ↦ LinearMap.inr (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) _ _
+          (Finsupp.single (w k) (1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)) := by
     funext m
     refine Fin.addCases (fun k ↦ ?_) (fun k ↦ ?_) m
     · rw [Fin.append_left, Fin.append_left]
@@ -434,59 +435,59 @@ public theorem completedDividedPowerPolynomialFormsEquiv_wedge (i j : ℕ) (b : 
   have hinner : exteriorPower.prodEquivDirectSum (i + j)
         (exteriorPowerCongr (i + j)
           (dividedPowerDifferentialsDividedPowerPolynomialEquiv (A := A) B W).val
-          (exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W) (i + j)
+          (exteriorPower.ιMulti (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) (i + j)
             (Fin.append
               (fun k ↦ dividedPowerDifferential (A := A)
-                (setIndexedDividedPowerPolynomialDividedPowers B W)
-                (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W) (b k)))
+                (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+                (algebraMap (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) (b k)))
               fun k ↦ dividedPowerDifferential (A := A)
-                (setIndexedDividedPowerPolynomialDividedPowers B W)
-                (dividedPowerPolynomialVariable (B : Type uB) (w k))))) =
-      DirectSum.lof (setIndexedDividedPowerPolynomialAlgebra B W)
+                (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+                (DividedPowers.dividedPowerPolynomialVariable (B : Type uB) (w k))))) =
+      DirectSum.lof (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
         {pq : ℕ × ℕ // pq.1 + pq.2 = i + j}
-        (fun pq ↦ TensorProduct (setIndexedDividedPowerPolynomialAlgebra B W)
-          (⋀[setIndexedDividedPowerPolynomialAlgebra B W]^pq.val.1
-            (setIndexedDividedPowerPolynomialAlgebra B W ⊗[B]
+        (fun pq ↦ TensorProduct (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+          (⋀[DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]^pq.val.1
+            (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W ⊗[B]
               dividedPowerDifferentials (A := A) B.dividedPowers))
-          (⋀[setIndexedDividedPowerPolynomialAlgebra B W]^pq.val.2
-            (W →₀ setIndexedDividedPowerPolynomialAlgebra B W))) ⟨(i, j), rfl⟩
-        (exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W) i
-            (fun k ↦ (1 : setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[B]
+          (⋀[DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]^pq.val.2
+            (W →₀ DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W))) ⟨(i, j), rfl⟩
+        (exteriorPower.ιMulti (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) i
+            (fun k ↦ (1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[B]
               dividedPowerDifferential (A := A) B.dividedPowers (b k)) ⊗ₜ[
-          setIndexedDividedPowerPolynomialAlgebra B W]
-          exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W) j
+          DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]
+          exteriorPower.ιMulti (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) j
             fun k ↦ Finsupp.single (w k)
-              (1 : setIndexedDividedPowerPolynomialAlgebra B W)) := by
+              (1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)) := by
     refine Eq.trans (DFunLike.congr_arg (exteriorPower.prodEquivDirectSum (i + j))
       ((exteriorPowerCongr_ιMulti (i + j) _ _).trans
         (DFunLike.congr_arg
-          (exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W) (i + j))
+          (exteriorPower.ιMulti (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) (i + j))
           hsplit))) ?_
     exact prodEquivDirectSum_ιMulti_append i j
-      (fun k ↦ (1 : setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[B]
+      (fun k ↦ (1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[B]
         dividedPowerDifferential (A := A) B.dividedPowers (b k))
-      fun k ↦ Finsupp.single (w k) (1 : setIndexedDividedPowerPolynomialAlgebra B W)
+      fun k ↦ Finsupp.single (w k) (1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
   have hlast := sumEquivOfFintype_symm_of_lof
-    (pAdicIdeal (A := setIndexedDividedPowerPolynomialAlgebra B W) p)
+    (DividedPowers.pAdicIdeal (A := DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) p)
     (fun pq : {pq : ℕ × ℕ // pq.1 + pq.2 = i + j} ↦
-      TensorProduct (setIndexedDividedPowerPolynomialAlgebra B W)
-        (⋀[setIndexedDividedPowerPolynomialAlgebra B W]^pq.val.1
-          (setIndexedDividedPowerPolynomialAlgebra B W ⊗[B]
+      TensorProduct (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+        (⋀[DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]^pq.val.1
+          (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W ⊗[B]
             dividedPowerDifferentials (A := A) B.dividedPowers))
-        (⋀[setIndexedDividedPowerPolynomialAlgebra B W]^pq.val.2
-          (W →₀ setIndexedDividedPowerPolynomialAlgebra B W)))
+        (⋀[DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]^pq.val.2
+          (W →₀ DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)))
     (⟨(i, j), rfl⟩ : {pq : ℕ × ℕ // pq.1 + pq.2 = i + j})
-    (exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W) i
-        (fun k ↦ (1 : setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[B]
+    (exteriorPower.ιMulti (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) i
+        (fun k ↦ (1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[B]
           dividedPowerDifferential (A := A) B.dividedPowers (b k)) ⊗ₜ[
-      setIndexedDividedPowerPolynomialAlgebra B W]
-      exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W) j
-        fun k ↦ Finsupp.single (w k) (1 : setIndexedDividedPowerPolynomialAlgebra B W))
+      DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]
+      exteriorPower.ιMulti (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) j
+        fun k ↦ Finsupp.single (w k) (1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W))
   exact (completedDividedPowerPolynomialFormsEquiv_of A B W p (i + j) _).trans
     ((DFunLike.congr_arg (AdicCompletion.sumEquivOfFintype
-          (pAdicIdeal (A := setIndexedDividedPowerPolynomialAlgebra B W) p) _).symm
+          (DividedPowers.pAdicIdeal (A := DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) p) _).symm
         (DFunLike.congr_arg (AdicCompletion.of
-          (pAdicIdeal (A := setIndexedDividedPowerPolynomialAlgebra B W) p) _) hinner)).trans
+          (DividedPowers.pAdicIdeal (A := DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) p) _) hinner)).trans
       hlast)
 
 end Completed
@@ -496,3 +497,4 @@ end DividedPowerPolynomial
 end Crystalline
 
 end
+end Stacks

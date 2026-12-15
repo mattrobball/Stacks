@@ -57,25 +57,27 @@ by the identity maps `toHodgeComponentBase` and `ofHodgeComponentBase`.
 * [Stacks Project, Section 0FKU](https://stacks.math.columbia.edu/tag/0FKU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory ComplexShape Opposite
-open TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite
+open _root_.TopologicalSpace
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule)
-open scoped TensorProduct Stacks.Topology.SheafTensorAdditiveOnOpens
+open scoped _root_.TensorProduct Stacks.Topology.SheafTensorAdditiveOnOpens
 
 universe u
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] abelianModules hasSheafifyOpens wEqualsLocallyBijectiveOpens
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
 
 /-- A sheaf of `A`-modules as an `ℕ`-indexed complex concentrated in degree `0`. -/
@@ -355,7 +357,7 @@ theorem isScaledTranspose_tmul {p p' r : ℕ} {m : FormsMultiplication B p p' r}
       (k • m').val.app U (((Stacks.SheafOfModules.Tensor.sheafificationAdjunction A).unit.app
         (PresheafOfModules.tensorObj (deRhamTerm B p').val (deRhamTerm B p).val)).app U
           (y ⊗ₜ[A.obj.obj U] x)) :=
-  (eq_of_heq (h U x y)).trans (_root_.SheafOfModules.zsmul_val_app k m' U _).symm
+  (eq_of_heq (h U x y)).trans (SheafOfModules.zsmul_val_app k m' U _).symm
 
 /-- The multiplication of complexes concentrated in degree `0` is `ℤ`-linear in the underlying
 morphism. -/
@@ -377,3 +379,4 @@ theorem singleMultiplication_zsmul
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

@@ -72,7 +72,8 @@ from the global-section data alone.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 open scoped RightActions
 
 namespace Deformation.Artin
@@ -214,30 +215,30 @@ open Functor
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {X : Type w} [Category X] {p : X ⥤ BigFppfOver B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {X : Type w} [Category X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 /-- **The Rim–Schlessinger comparison in the iso-fibre.** Under (RS*), restriction along the
 two projections identifies the lifts of a fixed object across the pushout of a square-zero
 surjection with pairs of lifts across its two branches. -/
 public theorem exists_squareZeroLiftEquivalence
-    (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
-    (U V W Z : BigAffineFppf B S hS)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
+    (U V W Z : AlgebraicGeometry.BigAffineFppf B S hS)
     (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z) (h : f ≫ i = g ≫ j)
-    (hpb : IsPullback ((BigAffineFppf.toScheme B S hS).map i).appTop
-      ((BigAffineFppf.toScheme B S hS).map j).appTop
-      ((BigAffineFppf.toScheme B S hS).map f).appTop
-      ((BigAffineFppf.toScheme B S hS).map g).appTop)
+    (hpb : IsPullback ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map i).appTop
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map j).appTop
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map f).appTop
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g).appTop)
     (hsurj : Function.Surjective
-      (((BigAffineFppf.toScheme B S hS).map g).appTop.hom))
-    (hsq : RingHom.ker (((BigAffineFppf.toScheme B S hS).map g).appTop.hom) ^ 2 = ⊥) :
+      (((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g).appTop.hom))
+    (hsq : RingHom.ker (((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g).appTop.hom) ^ 2 = ⊥) :
     letI : p.IsFibered := hp.isFibered
-    let c := Functor.chosenPullbacks p
-    let ι := BigAffineFppf.inclusion B S hS
+    let c := CategoryTheory.Functor.chosenPullbacks p
+    let ι := AlgebraicGeometry.BigAffineFppf.inclusion B S hS
     ∀ x : p.Fiber (ι.obj U),
-      ∃ E : IsoFiber (c.pullbackFunctor (ι.map (f ≫ i))) x ≌
-          (IsoFiber (c.pullbackFunctor (ι.map f)) x ×
-            IsoFiber (c.pullbackFunctor (ι.map g)) x),
+      ∃ E : CategoryTheory.Functor.IsoFiber (c.pullbackFunctor (ι.map (f ≫ i))) x ≌
+          (CategoryTheory.Functor.IsoFiber (c.pullbackFunctor (ι.map f)) x ×
+            CategoryTheory.Functor.IsoFiber (c.pullbackFunctor (ι.map g)) x),
         (∀ t,
           ((E.functor.obj t).1).obj.left = (c.pullbackFunctor (ι.map i)).obj t.obj.left ∧
           ((E.functor.obj t).2).obj.left = (c.pullbackFunctor (ι.map j)).obj t.obj.left) ∧
@@ -264,7 +265,7 @@ public theorem exists_squareZeroLiftEquivalence
   let E₀ := fiberSquareComparison p c (ι.map f) (ι.map g) (ι.map i) (ι.map j)
     (by simpa only [Functor.map_comp] using congrArg ι.map h)
   let : E₀.IsEquivalence := hRS U V W Z f g i j h hpb hsurj hsq
-  let P := categoricalPullbackFst F G
+  let P := CategoryTheory.Functor.categoricalPullbackFst F G
   have hmap : ι.map f ≫ ι.map i = ι.map (f ≫ i) := ι.map_comp f i
   let α : E₀ ⋙ P ≅ L ⋙ 𝟭 _ :=
     (c.pullbackFunctorCompIso (ι.map f) (ι.map i)).symm ≪≫
@@ -278,20 +279,20 @@ public theorem exists_squareZeroLiftEquivalence
     change (CostructuredArrow.map₂ α.hom (𝟙 x)).IsEquivalence
     infer_instance
   let : IsGroupoid (p.Fiber (ι.obj U)) := hp.fiber_isGroupoid (ι.obj U)
-  have hA₀ : (IsIsoCostructuredArrow P x).inverseImage A₀.asEquivalence.functor =
-      IsIsoCostructuredArrow L x := by
+  have hA₀ : (CategoryTheory.Functor.IsIsoCostructuredArrow P x).inverseImage A₀.asEquivalence.functor =
+      CategoryTheory.Functor.IsIsoCostructuredArrow L x := by
     ext t
     change IsIso (A₀.obj t).hom ↔ IsIso t.hom
     exact ⟨fun _ => IsGroupoid.all_isIso _, fun _ => IsGroupoid.all_isIso _⟩
-  let Q := costructuredArrowCategoricalPullbackEquiv F G x (hp.fiber_isGroupoid (ι.obj U))
-  have hQ : (IsIsoCostructuredArrowPair F G x).inverseImage Q.functor =
-      IsIsoCostructuredArrow P x := by
+  let Q := CategoryTheory.Functor.costructuredArrowCategoricalPullbackEquiv F G x (hp.fiber_isGroupoid (ι.obj U))
+  have hQ : (CategoryTheory.Functor.IsIsoCostructuredArrowPair F G x).inverseImage Q.functor =
+      CategoryTheory.Functor.IsIsoCostructuredArrow P x := by
     ext t
     change (IsIso (Q.functor.obj t).1.hom ∧ IsIso (Q.functor.obj t).2.hom) ↔ IsIso t.hom
     refine ⟨fun _ => inferInstance, fun _ => ⟨inferInstance, inferInstance⟩⟩
   refine ⟨(A₀.asEquivalence.congrFullSubcategory hA₀).trans
     ((Q.congrFullSubcategory (by simpa only [Q] using hQ)).trans
-      (isoFiberProdEquivalence F G x)), ?_, ?_, ?_⟩
+      (CategoryTheory.Functor.isoFiberProdEquivalence F G x)), ?_, ?_, ?_⟩
   · intro t
     exact ⟨rfl, rfl⟩
   · intro t t' m
@@ -299,14 +300,14 @@ public theorem exists_squareZeroLiftEquivalence
   · intro t
     refine ⟨?_, ?_⟩
     · change HEq ((Q.functor.obj (A₀.obj t.obj)).1.hom) _
-      simp only [Q, A₀, costructuredArrowCategoricalPullbackEquiv_functor_obj_fst_hom,
+      simp only [Q, A₀, CategoryTheory.Functor.costructuredArrowCategoricalPullbackEquiv_functor_obj_fst_hom,
         CostructuredArrow.map₂_obj_hom]
       refine heq_of_eq ?_
       simp only [α, L, eqToIso_refl, Iso.refl_trans, id_obj, Functor.id_map, Category.comp_id,
         comp_obj, Iso.app_hom, Iso.symm_hom]
       exact congrArg (· ≫ t.obj.hom) (Category.comp_id _)
     · change HEq ((Q.functor.obj (A₀.obj t.obj)).2.hom) _
-      simp only [Q, A₀, costructuredArrowCategoricalPullbackEquiv_functor_obj_snd_hom,
+      simp only [Q, A₀, CategoryTheory.Functor.costructuredArrowCategoricalPullbackEquiv_functor_obj_snd_hom,
         CostructuredArrow.map₂_obj_hom]
       refine heq_of_eq ?_
       simp only [α, L, E₀, fiberSquareComparison,
@@ -317,23 +318,23 @@ public theorem exists_squareZeroLiftEquivalence
 /-- For a self-fibre product of a square-zero surjection, restriction along the two
 projections identifies its lifts with two lifts across the original surjection. -/
 public theorem exists_selfPullbackLiftEquivalence
-    (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
-    (U V Z : BigAffineFppf B S hS)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
+    (U V Z : AlgebraicGeometry.BigAffineFppf B S hS)
     (r : U ⟶ V) (q₁ q₂ : V ⟶ Z) (h : r ≫ q₁ = r ≫ q₂)
-    (hpb : IsPullback ((BigAffineFppf.toScheme B S hS).map q₁).appTop
-      ((BigAffineFppf.toScheme B S hS).map q₂).appTop
-      ((BigAffineFppf.toScheme B S hS).map r).appTop
-      ((BigAffineFppf.toScheme B S hS).map r).appTop)
+    (hpb : IsPullback ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map q₁).appTop
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map q₂).appTop
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map r).appTop
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map r).appTop)
     (hsurj : Function.Surjective
-      (((BigAffineFppf.toScheme B S hS).map r).appTop.hom))
-    (hsq : RingHom.ker (((BigAffineFppf.toScheme B S hS).map r).appTop.hom) ^ 2 = ⊥) :
+      (((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map r).appTop.hom))
+    (hsq : RingHom.ker (((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map r).appTop.hom) ^ 2 = ⊥) :
     letI : p.IsFibered := hp.isFibered
-    let c := Functor.chosenPullbacks p
-    let ι := BigAffineFppf.inclusion B S hS
+    let c := CategoryTheory.Functor.chosenPullbacks p
+    let ι := AlgebraicGeometry.BigAffineFppf.inclusion B S hS
     ∀ x : p.Fiber (ι.obj U),
-      ∃ E : IsoFiber (c.pullbackFunctor (ι.map (r ≫ q₁))) x ≌
-          (IsoFiber (c.pullbackFunctor (ι.map r)) x ×
-            IsoFiber (c.pullbackFunctor (ι.map r)) x),
+      ∃ E : CategoryTheory.Functor.IsoFiber (c.pullbackFunctor (ι.map (r ≫ q₁))) x ≌
+          (CategoryTheory.Functor.IsoFiber (c.pullbackFunctor (ι.map r)) x ×
+            CategoryTheory.Functor.IsoFiber (c.pullbackFunctor (ι.map r)) x),
         (∀ t,
           ((E.functor.obj t).1).obj.left = (c.pullbackFunctor (ι.map q₁)).obj t.obj.left ∧
           ((E.functor.obj t).2).obj.left = (c.pullbackFunctor (ι.map q₂)).obj t.obj.left) ∧
@@ -386,33 +387,33 @@ public theorem isoOfGlobalSectionsEquiv_hom_appTop {Y Z : Scheme.{u}} [IsAffine 
         simp [isoOfGlobalSectionsEquiv]
   exact congrArg CommRingCat.Hom.hom (Spec.map_injective hm)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **The difference isomorphism as an isomorphism over the thickening.** Two affine objects
 of the site presenting the self-fibre product of a square-zero surjection and its fibre
 product with the trivial square-zero extension are isomorphic over the thickening, by the
 difference isomorphism of global sections. -/
 public noncomputable def squareZeroDifferenceOverIso
-    (U U₁ U₂ : BigAffineFppf B S hS) (q₁ : U ⟶ U₁) (q₂ : U ⟶ U₂)
+    (U U₁ U₂ : AlgebraicGeometry.BigAffineFppf B S hS) (q₁ : U ⟶ U₁) (q₂ : U ⟶ U₂)
     (f : A' →+* A) (hf : Function.Surjective f) (hsq : RingHom.ker f ^ 2 = ⊥)
-    (κU : Γ((BigAffineFppf.toScheme B S hS).obj U, ⊤) ≃+* A')
-    (κ₁ : Γ((BigAffineFppf.toScheme B S hS).obj U₁, ⊤) ≃+* f.pullback f)
+    (κU : Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj U, ⊤) ≃+* A')
+    (κ₁ : Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj U₁, ⊤) ≃+* f.pullback f)
     (κ₂ : letI := Stacks.Smooth.kerModule hf hsq
-      Γ((BigAffineFppf.toScheme B S hS).obj U₂, ⊤) ≃+*
+      Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj U₂, ⊤) ≃+*
         f.pullback (TrivSqZeroExt.fstHom A A (RingHom.ker f)).toRingHom)
-    (hκ₁ : ∀ a, κU (((BigAffineFppf.toScheme B S hS).map q₁).appTop.hom a) = (κ₁ a).val.1)
-    (hκ₂ : ∀ a, κU (((BigAffineFppf.toScheme B S hS).map q₂).appTop.hom a) = (κ₂ a).val.1)
+    (hκ₁ : ∀ a, κU (((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map q₁).appTop.hom a) = (κ₁ a).val.1)
+    (hκ₂ : ∀ a, κU (((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map q₂).appTop.hom a) = (κ₂ a).val.1)
     (hκS : letI := Stacks.Smooth.kerModule hf hsq
-      let T := BigAffineFppf.toScheme B S hS
+      let T := AlgebraicGeometry.BigAffineFppf.toScheme B S hS
       let e := κ₁.trans ((squareZeroDifferenceEquiv f hf hsq).val.trans κ₂.symm)
       (T.obj U₂).isoSpec.hom ≫ Spec.map (CommRingCat.ofHom e.toRingHom) ≫
         (T.obj U₁).isoSpec.inv ≫ B.inclusion.map U₁.obj.hom =
           B.inclusion.map U₂.obj.hom) :
     { e : U₂ ≅ U₁ // q₂ ≫ e.hom = q₁ ∧
-        ∀ a, κ₂ (((BigAffineFppf.toScheme B S hS).map e.hom).appTop.hom a) =
+        ∀ a, κ₂ (((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map e.hom).appTop.hom a) =
           (squareZeroDifferenceEquiv f hf hsq).val (κ₁ a) } := by
   letI := Stacks.Smooth.kerModule hf hsq
-  let T := BigAffineFppf.toScheme B S hS
+  let T := AlgebraicGeometry.BigAffineFppf.toScheme B S hS
   let ringEquiv := κ₁.trans ((squareZeroDifferenceEquiv f hf hsq).val.trans κ₂.symm)
   let αIso := isoOfGlobalSectionsEquiv ringEquiv
   let α := αIso.hom
@@ -434,10 +435,10 @@ public noncomputable def squareZeroDifferenceOverIso
     rw [Functor.map_comp, hα'map]
     exact hbase
   let e : U₂ ≅ U₁ := Functor.preimageIso
-    (F := BigAffineFppf.inclusion B S hS) (Over.isoMk α' hbase')
+    (F := AlgebraicGeometry.BigAffineFppf.inclusion B S hS) (Over.isoMk α' hbase')
   have hEmap : T.map e.hom = α := by
-    change B.inclusion.map ((BigFppfOver.forget B S hS).map
-      ((BigAffineFppf.inclusion B S hS).map e.hom)) = α
+    change B.inclusion.map ((AlgebraicGeometry.BigFppfOver.forget B S hS).map
+      ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map e.hom)) = α
     simp only [e, Functor.preimageIso_hom, Functor.map_preimage, Over.forget_map,
       Over.isoMk_hom_left]
     exact hα'map
@@ -461,32 +462,32 @@ public noncomputable def squareZeroDifferenceOverIso
 /-- Restriction along the difference isomorphism is an equivalence between the lifts across
 the two fibre products it compares. -/
 public theorem exists_differenceTransportLiftEquivalence
-    {X : Type*} [Category X] (p : X ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
-    (D U U₁ U₂ : BigAffineFppf B S hS) (d : D ⟶ U) (q₁ : U ⟶ U₁) (q₂ : U ⟶ U₂)
+    {X : Type*} [Category X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (D U U₁ U₂ : AlgebraicGeometry.BigAffineFppf B S hS) (d : D ⟶ U) (q₁ : U ⟶ U₁) (q₂ : U ⟶ U₂)
     (f : A' →+* A) (hf : Function.Surjective f) (hsq : RingHom.ker f ^ 2 = ⊥)
-    (κU : Γ((BigAffineFppf.toScheme B S hS).obj U, ⊤) ≃+* A')
-    (κ₁ : Γ((BigAffineFppf.toScheme B S hS).obj U₁, ⊤) ≃+* f.pullback f)
+    (κU : Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj U, ⊤) ≃+* A')
+    (κ₁ : Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj U₁, ⊤) ≃+* f.pullback f)
     (κ₂ : letI := Stacks.Smooth.kerModule hf hsq
-      Γ((BigAffineFppf.toScheme B S hS).obj U₂, ⊤) ≃+*
+      Γ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj U₂, ⊤) ≃+*
         f.pullback (TrivSqZeroExt.fstHom A A (RingHom.ker f)).toRingHom)
-    (hκ₁ : ∀ a, κU (((BigAffineFppf.toScheme B S hS).map q₁).appTop.hom a) = (κ₁ a).val.1)
-    (hκ₂ : ∀ a, κU (((BigAffineFppf.toScheme B S hS).map q₂).appTop.hom a) = (κ₂ a).val.1)
+    (hκ₁ : ∀ a, κU (((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map q₁).appTop.hom a) = (κ₁ a).val.1)
+    (hκ₂ : ∀ a, κU (((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map q₂).appTop.hom a) = (κ₂ a).val.1)
     (hκS : letI := Stacks.Smooth.kerModule hf hsq
-      let T := BigAffineFppf.toScheme B S hS
+      let T := AlgebraicGeometry.BigAffineFppf.toScheme B S hS
       let e := κ₁.trans ((squareZeroDifferenceEquiv f hf hsq).val.trans κ₂.symm)
       (T.obj U₂).isoSpec.hom ≫ Spec.map (CommRingCat.ofHom e.toRingHom) ≫
         (T.obj U₁).isoSpec.inv ≫ B.inclusion.map U₁.obj.hom =
           B.inclusion.map U₂.obj.hom) :
     letI : p.IsFibered := hp.isFibered
-    let c := Functor.chosenPullbacks p
-    let ι := BigAffineFppf.inclusion B S hS
+    let c := CategoryTheory.Functor.chosenPullbacks p
+    let ι := AlgebraicGeometry.BigAffineFppf.inclusion B S hS
     let e := (squareZeroDifferenceOverIso U U₁ U₂ q₁ q₂ f hf hsq κU κ₁ κ₂ hκ₁ hκ₂ hκS).val
     let he : q₂ ≫ e.hom = q₁ :=
       (squareZeroDifferenceOverIso U U₁ U₂ q₁ q₂ f hf hsq κU κ₁ κ₂ hκ₁ hκ₂ hκS).property.1
     ∀ x : p.Fiber (ι.obj D),
-      ∃ E : Functor.IsoFiber (c.pullbackFunctor (ι.map (d ≫ q₁))) x ≌
-          Functor.IsoFiber (c.pullbackFunctor (ι.map (d ≫ q₂))) x,
+      ∃ E : CategoryTheory.Functor.IsoFiber (c.pullbackFunctor (ι.map (d ≫ q₁))) x ≌
+          CategoryTheory.Functor.IsoFiber (c.pullbackFunctor (ι.map (d ≫ q₂))) x,
         (∀ t, (E.functor.obj t).obj.left = (c.pullbackFunctor (ι.map e.hom)).obj t.obj.left) ∧
         (∀ t t' (m : t ⟶ t'),
           HEq (E.functor.map m).hom.left
@@ -549,3 +550,4 @@ public theorem exists_differenceTransportLiftEquivalence
 end Over
 
 end Deformation.Artin
+end Stacks

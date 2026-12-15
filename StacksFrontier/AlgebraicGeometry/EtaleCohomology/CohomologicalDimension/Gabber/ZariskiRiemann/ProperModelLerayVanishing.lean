@@ -72,9 +72,9 @@ theorem torsionSheafProperty_rightDerived_smallEtaleDirectImageAb_of_nsmul_eq_ze
     (hF : ∀ (T : η.Etale) (s : F.obj.obj (op T)), n • s = 0) (q : ℕ) :
     Stacks.Torsion.torsionSheafProperty Y.smallEtaleTopology
       (((smallEtaleDirectImageAb.{u + 1} j).rightDerived q).obj F) :=
-  torsionSheafProperty_of_forall_nsmul_eq_zero hn
-    ((forall_nsmul_eq_zero_iff_nsmul_id_eq_zero _).2
-      (nsmul_id_obj_eq_zero _ ((forall_nsmul_eq_zero_iff_nsmul_id_eq_zero F).1 hF)))
+  AlgebraicGeometry.Scheme.torsionSheafProperty_of_forall_nsmul_eq_zero hn
+    ((AlgebraicGeometry.Scheme.forall_nsmul_eq_zero_iff_nsmul_id_eq_zero _).2
+      (AlgebraicGeometry.Scheme.nsmul_id_obj_eq_zero _ ((AlgebraicGeometry.Scheme.forall_nsmul_eq_zero_iff_nsmul_id_eq_zero F).1 hF)))
 
 include hx in
 /-- **The antidiagonal vanishing of the spectral sequence
@@ -106,7 +106,7 @@ theorem subsingleton_sheafH_of_forall_geometricClosedFibre_support
     (h : ∀ q : ℕ, q ≤ m → ∀ y ∈ smallEtaleSupport
       ((etaleAbelianInverseImage.{u, 0} (pullback.fst f x)).obj
         (((smallEtaleDirectImageAb.{u + 1} j).rightDerived q).obj F)),
-      ∃ a : ℕ, 2 * a < m - q ∧ y ∈ Scheme.trdegLESet Ω (pullback.snd f x) a) :
+      ∃ a : ℕ, 2 * a < m - q ∧ y ∈ AlgebraicGeometry.Scheme.trdegLESet Ω (pullback.snd f x) a) :
     Subsingleton (Sheaf.H.{u + 1} F m) := by
   refine subsingleton_sheafH_of_forall_geometricClosedFibre_rightDerived f x hx j F hn hF m
     fun q hq ↦ ?_
@@ -116,12 +116,12 @@ theorem subsingleton_sheafH_of_forall_geometricClosedFibre_support
   have : IsSepClosed Ω := IsSepClosed.of_isAlgClosed Ω
   have : QuasiCompact f := inferInstance
   have : CompactSpace (Spec (.of Ω)) := inferInstance
-  have : CompactSpace (pullback f x).carrier :=
+  have : CompactSpace (Limits.pullback f x).carrier :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.snd f x)
   -- instance search for `LocallyOfFiniteType f` times out on v4.35.0: take it from `IsProper`
   have : LocallyOfFiniteType f := IsProper.toLocallyOfFiniteType
   have : LocallyOfFiniteType (pullback.snd f x) := inferInstance
-  exact subsingleton_H_of_forall_mem_smallEtaleSupport_two_mul_lt Ω (pullback.snd f x)
+  exact AlgebraicGeometry.subsingleton_H_of_forall_mem_smallEtaleSupport_two_mul_lt Ω (pullback.snd f x)
     ((etaleAbelianInverseImage.{u, 0} (pullback.fst f x)).obj
       (((smallEtaleDirectImageAb.{u + 1} j).rightDerived q).obj F)) ht (m - q) (h q hq)
 
@@ -137,8 +137,8 @@ theorem isTorsionVanishingBound_of_forall_geometricClosedFibre_support {n : ℕ}
       (∀ (T : η.Etale) (s : F.obj.obj (op T)), n • s = 0) → ∀ q : ℕ,
         ∀ y ∈ smallEtaleSupport ((etaleAbelianInverseImage.{u, 0} (pullback.fst f x)).obj
           (((smallEtaleDirectImageAb.{u + 1} j).rightDerived q).obj F)),
-        ∃ a : ℕ, 2 * a + q ≤ N ∧ y ∈ Scheme.trdegLESet Ω (pullback.snd f x) a) :
-    IsTorsionVanishingBound η n (N : WithBot ℕ∞) := by
+        ∃ a : ℕ, 2 * a + q ≤ N ∧ y ∈ AlgebraicGeometry.Scheme.trdegLESet Ω (pullback.snd f x) a) :
+    AlgebraicGeometry.Scheme.IsTorsionVanishingBound η n (N : WithBot ℕ∞) := by
   intro F hF m hm
   have hm' : N < m := by exact_mod_cast hm
   refine subsingleton_sheafH_of_forall_geometricClosedFibre_support f x hx j F hn hF m

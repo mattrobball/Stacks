@@ -54,9 +54,10 @@ predicate, matching `AlgebraicGeometry.IsEtaleAt`.
 * [Stacks Project, Tag 00UW](https://stacks.math.columbia.edu/tag/00UW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
@@ -84,11 +85,12 @@ public theorem Module.Flat.of_isRegularLocalRing_of_map_maximalIdeal
     (hmap : (maximalIdeal R).map (algebraMap R S) = maximalIdeal S)
     (hdim : ringKrullDim S = ringKrullDim R) :
     Module.Flat R S :=
-  .of_isMaximalCohenMacaulay_of_map_maximalIdeal
+  of_isMaximalCohenMacaulay_of_map_maximalIdeal
     (IsRegularLocalRing.isRegular_and_isRegularLocalRing_quotient_and_isMaximalCohenMacaulay
       S).2 hmap hdim
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A formally unramified, essentially of finite type local homomorphism of local rings extends
 the maximal ideal to the maximal ideal. -/
@@ -103,7 +105,7 @@ private theorem map_maximalIdeal_of_formallyUnramified {R S : Type*} [CommRing R
 /-- The stalk map of a morphism of schemes at a point where both local rings are regular of the
 same Krull dimension, and where the maximal ideal of the target extends to the maximal ideal of
 the source, is flat. -/
-public theorem flat_stalkMap_of_map_maximalIdeal {X Y : Scheme.{u}} (g : X ⟶ Y) (x : X)
+public theorem flat_stalkMap_of_map_maximalIdeal {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (x : X)
     [IsRegularLocalRing (Y.presheaf.stalk (g.base x))] [IsRegularLocalRing (X.presheaf.stalk x)]
     (hmap : Ideal.map (g.stalkMap x).hom (maximalIdeal (Y.presheaf.stalk (g.base x))) =
       maximalIdeal (X.presheaf.stalk x))
@@ -119,23 +121,23 @@ public theorem flat_stalkMap_of_map_maximalIdeal {X Y : Scheme.{u}} (g : X ⟶ Y
 /-- **Étaleness at a nonsingular point.** A morphism locally of finite type over a locally
 Noetherian scheme which is unramified at a point where both local rings are regular of the same
 Krull dimension is étale at that point. -/
-public theorem etaleAt_of_unramifiedAt_of_ringKrullDim_eq {X Y : Scheme.{u}} (g : X ⟶ Y)
-    [LocallyOfFiniteType g] [IsLocallyNoetherian Y] (x : X)
+public theorem etaleAt_of_unramifiedAt_of_ringKrullDim_eq {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.IsLocallyNoetherian Y] (x : X)
     [IsRegularLocalRing (Y.presheaf.stalk (g.base x))] [IsRegularLocalRing (X.presheaf.stalk x)]
     (hg : UnramifiedAt g x)
     (hdim : ringKrullDim (X.presheaf.stalk x) = ringKrullDim (Y.presheaf.stalk (g.base x))) :
     EtaleAt g x := by
   have hfu : (g.stalkMap x).hom.FormallyUnramified :=
     (unramifiedAt_iff_formallyUnramified_stalkMap g x).mp hg
-  have heft : (g.stalkMap x).hom.EssFiniteType := LocallyOfFiniteType.stalkMap g x
+  have heft : (g.stalkMap x).hom.EssFiniteType := AlgebraicGeometry.LocallyOfFiniteType.stalkMap g x
   refine (isEtaleAt_iff_etaleAt g x).mp ⟨?_, hfu, heft⟩
   exact flat_stalkMap_of_map_maximalIdeal g x
     (map_maximalIdeal_of_formallyUnramified _ hfu heft) hdim
 
 /-- Under the hypotheses of `AlgebraicGeometry.etaleAt_of_unramifiedAt_of_ringKrullDim_eq` the
 morphism is in particular smooth at the point. -/
-public theorem smoothAt_of_unramifiedAt_of_ringKrullDim_eq {X Y : Scheme.{u}} (g : X ⟶ Y)
-    [LocallyOfFiniteType g] [IsLocallyNoetherian Y] (x : X)
+public theorem smoothAt_of_unramifiedAt_of_ringKrullDim_eq {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.IsLocallyNoetherian Y] (x : X)
     [IsRegularLocalRing (Y.presheaf.stalk (g.base x))] [IsRegularLocalRing (X.presheaf.stalk x)]
     (hg : UnramifiedAt g x)
     (hdim : ringKrullDim (X.presheaf.stalk x) = ringKrullDim (Y.presheaf.stalk (g.base x))) :
@@ -146,3 +148,4 @@ public theorem smoothAt_of_unramifiedAt_of_ringKrullDim_eq {X Y : Scheme.{u}} (g
 end AlgebraicGeometry
 
 end
+end Stacks

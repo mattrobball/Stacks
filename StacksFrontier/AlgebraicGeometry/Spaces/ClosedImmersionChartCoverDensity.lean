@@ -56,19 +56,21 @@ chosen covering families of the big étale site.
 * [Stacks Project, Tag 04FW](https://stacks.math.columbia.edu/tag/04FW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Morphisms of the site from morphisms of schemes -/
 
 /-- A morphism of schemes between the schemes underlying two objects of the big fppf site of `S`
 which commutes with their structure morphisms to `S` comes from a morphism of the site. -/
-public def siteHomOfSchemeHom (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+public def siteHomOfSchemeHom (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {T T' : BigFppfOver B S hS}
     (m : (BigFppfOver.toScheme B S hS).obj T ⟶ (BigFppfOver.toScheme B S hS).obj T')
     (hm : m ≫ B.inclusion.map T'.hom = B.inclusion.map T.hom) : T ⟶ T' :=
@@ -76,7 +78,7 @@ public def siteHomOfSchemeHom (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Con
     rwa [Functor.map_comp, Functor.map_preimage]))
 
 /-- `AlgebraicGeometry.Space.siteHomOfSchemeHom` lifts the given morphism of schemes. -/
-public theorem siteHomOfSchemeHom_map (B : BigFppfSite.{u}) (S : Scheme.{u})
+public theorem siteHomOfSchemeHom_map (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {T T' : BigFppfOver B S hS}
     (m : (BigFppfOver.toScheme B S hS).obj T ⟶ (BigFppfOver.toScheme B S hS).obj T')
     (hm : m ≫ B.inclusion.map T'.hom = B.inclusion.map T.hom) :
@@ -88,7 +90,7 @@ public theorem siteHomOfSchemeHom_map (B : BigFppfSite.{u}) (S : Scheme.{u})
 /-- Every étale chart of a closed subspace `Z` of `X` admits a family of morphisms from base
 changes along the closed immersion of étale charts of `X` which is jointly surjective on the
 points of the underlying schemes. -/
-private theorem exists_baseChange_chart_cover (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem exists_baseChange_chart_cover (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {Z X : AlgebraicSpaces B S hS} (i : Z ⟶ X)
     (hi : IsClosedImmersion B S hS i.hom) (V : SmallEtale B S hS Z.obj) :
     ∃ (K : Type (u + 1)) (Y : K → SmallEtale B S hS X.obj)
@@ -106,20 +108,20 @@ private theorem exists_baseChange_chart_cover (B : BigFppfSite.{u}) (S : Scheme.
       ((BigFppfOver.toScheme B S hS).map jW) := hi.property_snd Wc.obj.hom
   let pV : V.property.rep.pullback g ⟶ V.obj.left := V.property.rep.fst' g
   let qV : V.property.rep.pullback g ⟶ hi.rep.pullback Wc.obj.hom := V.property.rep.snd g
-  have hqVet : Etale ((BigFppfOver.toScheme B S hS).map qV) := V.property.property_snd g
+  have hqVet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map qV) := V.property.property_snd g
   have hVpb : IsPullback (yoneda.map pV) (yoneda.map qV) V.obj.hom g :=
     V.property.rep.isPullback' g
   have hpVsurj : Function.Surjective ((BigFppfOver.toScheme B S hS).map pV) := by
     let P := MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)
     have hgsurj : P.presheaf g :=
       (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
         (hi.rep.isPullback Wc.obj.hom).flip hatlSurj
     have hraw : P.presheaf (yoneda.map pV) :=
       (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback hVpb.flip hgsurj
     have hiv : P pV := MorphismProperty.of_relative_map hraw
-    have : Surjective ((BigFppfOver.toScheme B S hS).map pV) := hiv
-    exact Scheme.Hom.surjective _
+    have : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map pV) := hiv
+    exact AlgebraicGeometry.Scheme.Hom.surjective _
   -- Stacks 04FW on the closed immersion `W ×_X Z ⟶ W` and the étale `V ×_Z (W ×_X Z)`.
   obtain ⟨Cov, Uamb, fU, hfUet, hCov⟩ :=
     Stacks.Etale.exists_etale_openCover_isomorphic_pullback_of_isClosedImmersion.{u, u + 1}
@@ -130,9 +132,9 @@ private theorem exists_baseChange_chart_cover (B : BigFppfSite.{u}) (S : Scheme.
       (pullback (fU j) ((BigFppfOver.toScheme B S hS).map jW)).OpenCover := fun j =>
     (AO j).pullback₁ (pullback.fst (fU j) ((BigFppfOver.toScheme B S hS).map jW))
   have hAUet : ∀ k : Σ j : Cov.I₀, (Uamb j).affineOpenCover.I₀,
-      Etale ((AO k.1).f k.2 ≫ fU k.1) := by
+      AlgebraicGeometry.Etale ((AO k.1).f k.2 ≫ fU k.1) := by
     intro k
-    have : Etale (fU k.1) := hfUet k.1
+    have : AlgebraicGeometry.Etale (fU k.1) := hfUet k.1
     have : AlgebraicGeometry.IsOpenImmersion ((AO k.1).f k.2) := (AO k.1).map_prop k.2
     infer_instance
   have hsize : ∀ k : Σ j : Cov.I₀, (Uamb j).affineOpenCover.I₀,
@@ -150,7 +152,7 @@ private theorem exists_baseChange_chart_cover (B : BigFppfSite.{u}) (S : Scheme.
     Over.homMk (Av k) rfl
   have hAmap : ∀ k, (BigFppfOver.toScheme B S hS).map (Amap k) =
       (AO k.1).f k.2 ≫ fU k.1 := fun k => B.inclusion.map_preimage _
-  have hAet : ∀ k, Etale ((BigFppfOver.toScheme B S hS).map (Amap k)) := fun k => by
+  have hAet : ∀ k, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (Amap k)) := fun k => by
     rw [hAmap k]
     exact hAUet k
   let Y : (Σ j : Cov.I₀, (Uamb j).affineOpenCover.I₀) → SmallEtale B S hS X.obj := fun k =>
@@ -238,7 +240,7 @@ private theorem exists_baseChange_chart_cover (B : BigFppfSite.{u}) (S : Scheme.
   rw [hmapφ ⟨j, a⟩]
   change (BigFppfOver.toScheme B S hS).map pV
     (Cov.f j ((e j).inv ((CovA j).f a ((κ ⟨j, a⟩).hom ((κ ⟨j, a⟩).inv y))))) = x
-  rw [Scheme.inv_hom_apply, hy, Scheme.hom_inv_apply, hw, hz]
+  rw [AlgebraicGeometry.Scheme.inv_hom_apply, hy, AlgebraicGeometry.Scheme.hom_inv_apply, hw, hz]
 
 /-! ### Cover density -/
 
@@ -248,7 +250,7 @@ scheme `S`. Base change along `i` of étale scheme charts of `X` is cover dense 
 charts of `X`. -/
 @[stacks 04E5 "part (1): cover density of chart base change"]
 theorem smallBaseChange_isCoverDense_of_isClosedImmersion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X : AlgebraicSpaces B S hS} (i : Z ⟶ X)
     (hi : IsClosedImmersion B S hS i.hom) :
     (smallBaseChange B S hS i hi.rep).IsCoverDense (SmallEtale.topology B S hS Z.obj) := by
@@ -292,3 +294,4 @@ theorem smallBaseChange_isCoverDense_of_isClosedImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

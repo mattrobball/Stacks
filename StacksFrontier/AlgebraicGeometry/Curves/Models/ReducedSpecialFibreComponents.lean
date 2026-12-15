@@ -111,7 +111,7 @@ theorem reducedSpecialFibre_order_dvd_gcd_specialFiberComponents :
     IsEffectiveCartierDivisor (reducedSpecialFibre Finset.univ
         S.specialFiberComponentIdeal S.specialFiberMultiplicity) ∧
       ((Finset.univ.gcd S.specialFiberMultiplicity : ℕ) : ℤ) •
-          picardClass (reducedSpecialFibre Finset.univ S.specialFiberComponentIdeal
+          Divisors.picardClass (reducedSpecialFibre Finset.univ S.specialFiberComponentIdeal
             S.specialFiberMultiplicity) = 0 ∧
       IsInvertible (reducedSpecialFibre Finset.univ S.specialFiberComponentIdeal
           S.specialFiberMultiplicity).subscheme.presheaf
@@ -120,7 +120,7 @@ theorem reducedSpecialFibre_order_dvd_gcd_specialFiberComponents :
         (Stacks.Thickenings.immersionConormalSheaf (reducedSpecialFibre Finset.univ
           S.specialFiberComponentIdeal S.specialFiberMultiplicity).subschemeι) ∧
       ((Finset.univ.gcd S.specialFiberMultiplicity : ℕ) : ℤ) •
-          picardClass (reducedSpecialFibre Finset.univ S.specialFiberComponentIdeal
+          SheafOfModules.picardClass (reducedSpecialFibre Finset.univ S.specialFiberComponentIdeal
               S.specialFiberMultiplicity).subscheme.presheaf
             (structureIsSheaf (reducedSpecialFibre Finset.univ S.specialFiberComponentIdeal
               S.specialFiberMultiplicity).subscheme.toRingedSpace)
@@ -139,7 +139,7 @@ special fibre of the decomposition of `X_k` into its irreducible components. -/
 @[stacks 0C67 "O_X(D) has order dividing d in Pic(X), at the canonical decomposition of X_k \
 into its irreducible components"]
 theorem addOrderOf_picardClass_reducedSpecialFibre_specialFiberComponents_dvd :
-    addOrderOf (picardClass (reducedSpecialFibre Finset.univ S.specialFiberComponentIdeal
+    addOrderOf (Divisors.picardClass (reducedSpecialFibre Finset.univ S.specialFiberComponentIdeal
       S.specialFiberMultiplicity)) ∣ Finset.univ.gcd S.specialFiberMultiplicity :=
   addOrderOf_picardClass_reducedSpecialFibre_dvd S Finset.univ S.specialFiberComponentIdeal
     S.specialFiberMultiplicity S.specialFiberIdeal_eq_prod
@@ -151,7 +151,7 @@ irreducible components. -/
 @[stacks 0C67 "the conormal class of D has order dividing d in Pic(D), at the canonical \
 decomposition of X_k into its irreducible components"]
 theorem addOrderOf_picardClass_immersionConormalSheaf_specialFiberComponents_dvd :
-    addOrderOf (picardClass (reducedSpecialFibre Finset.univ S.specialFiberComponentIdeal
+    addOrderOf (SheafOfModules.picardClass (reducedSpecialFibre Finset.univ S.specialFiberComponentIdeal
         S.specialFiberMultiplicity).subscheme.presheaf
       (structureIsSheaf (reducedSpecialFibre Finset.univ S.specialFiberComponentIdeal
         S.specialFiberMultiplicity).subscheme.toRingedSpace)

@@ -69,9 +69,10 @@ form of `dim_k (V ⧸ W) - 1` describes. The numerical corollary is stated from
 * [Stacks Project, Tag 0B1R](https://stacks.math.columbia.edu/tag/0B1R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory HomogeneousIdeal TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory HomogeneousIdeal _root_.TopologicalSpace
 
 universe u
 
@@ -193,3 +194,4 @@ public theorem topologicalKrullDim_linearSubspace_eq_one
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

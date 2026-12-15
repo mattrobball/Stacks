@@ -101,11 +101,13 @@ category the source forms.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe t a v u
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -526,3 +528,4 @@ theorem exists_smul_one_of_isoUnit (A : GradedAlgebra.{t, t} R)
   ⟨_, eq_smul_one_of_isoUnit A e he U x _ rfl⟩
 
 end SheafOfModules.GradedAlgebra
+end Stacks

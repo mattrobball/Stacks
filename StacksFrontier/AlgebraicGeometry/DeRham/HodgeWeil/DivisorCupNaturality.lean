@@ -30,11 +30,11 @@ in the two sheaves: if `u : F ⟶ F'` and `v : G ⟶ G'` satisfy `m' ∘ (u ⊗ 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
-open ComplexShape
+open ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.Cohomology.GlobalKunneth (baseRing baseSections)
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule cohomologyMap totalCupPairing)
-open AlgebraicGeometry.SheafOfModules (baseRingedSpace)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (baseRingedSpace)
 open scoped TensorProduct
 
 universe u

@@ -413,7 +413,7 @@ theorem quasiIso_isStableUnderProductsOfShape :
     infer_instance
   have hnat := piComparison_naturality F X₁ X₂ f
   have hrw : F.map (Limits.Pi.map f)
-      = piComparison F X₁ ≫ Limits.Pi.map (fun j => F.map (f j)) ≫ inv (piComparison F X₂) := by
+      = piComparison F X₁ ≫ Limits.Pi.map (fun j => F.map (f j)) ≫ CategoryTheory.inv (piComparison F X₂) := by
     rw [← Category.assoc, hnat, Category.assoc, IsIso.hom_inv_id, Category.comp_id]
   rw [hrw]
   infer_instance
@@ -1303,7 +1303,7 @@ theorem isIso_piComparison_homologyFunctor
       infer_instance
     infer_instance
   have hrw : piComparison H Y
-      = inv (H.map (Limits.Pi.map (fun i => (e i).hom)))
+      = CategoryTheory.inv (H.map (Limits.Pi.map (fun i => (e i).hom)))
         ≫ piComparison H (fun i => Q.obj (K i)) ≫ Limits.Pi.map (fun i => H.map (e i).hom) := by
     rw [hnat, ← Category.assoc, IsIso.inv_hom_id, Category.id_comp]
   rw [hrw]

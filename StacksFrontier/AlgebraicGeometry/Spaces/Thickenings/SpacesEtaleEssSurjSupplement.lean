@@ -13,37 +13,39 @@ space with representable kernel pair is an effective epimorphism onto sheaves, a
 map of a lifted étale presentation is surjective and étale.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Groupoids
 
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 private instance : MorphismProperty.IsMultiplicative (etaleOnSite B S hS) where
   id_mem A := by
-    change Etale ((BigFppfOver.toScheme B S hS).map (𝟙 A))
-    simpa using (inferInstance : Etale (𝟙 ((BigFppfOver.toScheme B S hS).obj A)))
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (𝟙 A))
+    simpa using (inferInstance : AlgebraicGeometry.Etale (𝟙 ((BigFppfOver.toScheme B S hS).obj A)))
   comp_mem {A C D} p q hp hq := by
-    have hp' : Etale ((BigFppfOver.toScheme B S hS).map p) := hp
-    have hq' : Etale ((BigFppfOver.toScheme B S hS).map q) := hq
-    change Etale ((BigFppfOver.toScheme B S hS).map (p ≫ q))
+    have hp' : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) := hp
+    have hq' : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) := hq
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (p ≫ q))
     rw [Functor.map_comp]
     infer_instance
 
 private instance : MorphismProperty.IsMultiplicative (surjectiveOnSite B S hS) where
   id_mem A := by
-    change Surjective ((BigFppfOver.toScheme B S hS).map (𝟙 A))
-    simpa using (inferInstance : Surjective (𝟙 ((BigFppfOver.toScheme B S hS).obj A)))
+    change AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (𝟙 A))
+    simpa using (inferInstance : AlgebraicGeometry.Surjective (𝟙 ((BigFppfOver.toScheme B S hS).obj A)))
   comp_mem {A C D} p q hp hq := by
-    have hp' : Surjective ((BigFppfOver.toScheme B S hS).map p) := hp
-    have hq' : Surjective ((BigFppfOver.toScheme B S hS).map q) := hq
-    change Surjective ((BigFppfOver.toScheme B S hS).map (p ≫ q))
+    have hp' : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p) := hp
+    have hq' : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) := hq
+    change AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (p ≫ q))
     rw [Functor.map_comp]
     infer_instance
 
@@ -51,20 +53,20 @@ private instance : (etaleOnSite B S hS).RespectsIso :=
   MorphismProperty.respectsIso_of_isStableUnderComposition
     (fun _ _ k hk ↦ by
       have : IsIso k := hk
-      exact (inferInstance : Etale ((BigFppfOver.toScheme B S hS).map k)))
+      exact (inferInstance : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map k)))
 
 private instance : (surjectiveOnSite B S hS).RespectsIso :=
   MorphismProperty.respectsIso_of_isStableUnderComposition
     (fun _ _ k hk ↦ by
       have : IsIso k := hk
-      exact (inferInstance : Surjective ((BigFppfOver.toScheme B S hS).map k)))
+      exact (inferInstance : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map k)))
 
 /-- Étaleness on the site is stable under base change, because étaleness of schemes is and
 the forgetful functor to schemes preserves fibre products. -/
 theorem etaleSite_isStableUnderBaseChange' :
     (etaleOnSite B S hS).IsStableUnderBaseChange where
   of_isPullback sq hg :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Etale)
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Etale)
       (sq.map (BigFppfOver.toScheme B S hS)) hg
 
 /-- An étale morphism of presheaves out of a representable one is relatively étale: test the
@@ -165,3 +167,4 @@ variable {f : X ⟶ Y} {C : SpacesEtale B S hS X}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

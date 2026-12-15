@@ -49,9 +49,10 @@ quantifies over a choice of pullbacks for the target fibration.
 * [Stacks Project, Tag 02ZY](https://stacks.math.columbia.edu/tag/02ZY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Functor
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 
 namespace AlgebraicGeometry
@@ -76,15 +77,15 @@ private theorem fiberHom_injective_of_fst_isFiberedInSetoids
     (pT : T ⥤ C) (pA : A ⥤ C) (pY : Y ⥤ C)
     (G : T ⥤ Y) (F : A ⥤ Y)
     (hF : F ⋙ pY = pA)
-    (hpA : pA.IsFiberedInGroupoids)
-    (hsetoid : (TwoFibreProductOver.fst pT pA pY G F).IsFiberedInSetoids)
+    (hpA : (CategoryTheory.Functor.IsFiberedInGroupoids pA))
+    (hsetoid : (CategoryTheory.Functor.IsFiberedInSetoids (CategoryTheory.TwoFibreProductOver.fst pT pA pY G F)))
     (U : C) (t : T) (ht : pT.obj t = U)
     {a b : pA.Fiber U} (ξ : G.obj t ≅ F.obj (Fiber.fiberInclusion.obj b))
     (hξ : pY.IsHomLift (𝟙 U) ξ.hom)
     (φ φ' : a ⟶ b)
     (hφ : F.map (Fiber.fiberInclusion.map φ) =
       F.map (Fiber.fiberInclusion.map φ')) : φ = φ' := by
-  let p := TwoFibreProductOver.fst pT pA pY G F
+  let p := CategoryTheory.TwoFibreProductOver.fst pT pA pY G F
   let x := Fiber.fiberInclusion.obj a
   let x' := Fiber.fiberInclusion.obj b
   let φ₀ := Fiber.fiberInclusion.map φ
@@ -95,20 +96,20 @@ private theorem fiberHom_injective_of_fst_isFiberedInSetoids
   have hφ₀ : pA.IsHomLift (𝟙 U) φ₀ := φ.property
   have hφ₀' : pA.IsHomLift (𝟙 U) φ₀' := φ'.property
   have hFφ : pY.IsHomLift (𝟙 U) (F.map φ₀) :=
-    Functor.isHomLift_map_of_comp_eq hF (𝟙 U) φ₀
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq hF (𝟙 U) φ₀
   have hFφ' : pY.IsHomLift (𝟙 U) (F.map φ₀') :=
-    Functor.isHomLift_map_of_comp_eq hF (𝟙 U) φ₀'
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq hF (𝟙 U) φ₀'
   have hφIsoInv : pA.IsHomLift (𝟙 U) φIso.inv := by
     have : pA.IsHomLift (𝟙 U) φIso.hom := hφ₀
     exact IsHomLift.lift_id_inv pA U φIso
   have hξa : pY.IsHomLift (𝟙 U) ξa.hom := by
     have hFφinv : pY.IsHomLift (𝟙 U) (F.map φIso.inv) :=
-      Functor.isHomLift_map_of_comp_eq hF (𝟙 U) φIso.inv
+      CategoryTheory.Functor.isHomLift_map_of_comp_eq hF (𝟙 U) φIso.inv
     exact IsHomLift.comp_lift_id_right pY (𝟙 U) ξ.hom (F.map φIso.inv)
-  let P : TwoFibreProductOver pT pA pY G F :=
+  let P : CategoryTheory.TwoFibreProductOver pT pA pY G F :=
     { base := U, x := t, y := x, hx := ht, hy := a.property,
       iso := ξa, vertical := hξa }
-  let Q : TwoFibreProductOver pT pA pY G F :=
+  let Q : CategoryTheory.TwoFibreProductOver pT pA pY G F :=
     { base := U, x := t, y := x', hx := ht, hy := b.property,
       iso := ξ, vertical := hξ }
   have hta : pT.IsHomLift (𝟙 U) (𝟙 t) :=
@@ -121,19 +122,19 @@ private theorem fiberHom_injective_of_fst_isFiberedInSetoids
     { hbase := 𝟙 U, a := 𝟙 t, b := φ₀',
       ha := hta, hb := hφ₀',
       w := by simp [Q, P, ξa, φIso, φ₀, hφ] }
-  let : p.IsHomLift (𝟙 t) Φ := IsHomLift.map p Φ
-  let : p.IsHomLift (𝟙 t) Φ' := IsHomLift.map p Φ'
+  let : p.IsHomLift (𝟙 t) Φ := CategoryTheory.IsHomLift.map p Φ
+  let : p.IsHomLift (𝟙 t) Φ' := CategoryTheory.IsHomLift.map p Φ'
   let P' : p.Fiber t := ⟨P, rfl⟩
   let Q' : p.Fiber t := ⟨Q, rfl⟩
   have hthin := hsetoid.fiber_isThin t
   have : Subsingleton (P' ⟶ Q') := hthin P' Q'
   have hEq : (Fiber.homMk p t Φ) = Fiber.homMk p t Φ' := Subsingleton.elim _ _
   have hEq' : Φ = Φ' := by simpa using congrArg Fiber.fiberInclusion.map hEq
-  have hEqb : φ₀ = φ₀' := by simpa [Φ, Φ'] using congrArg TwoFibreProductOver.Hom.b hEq'
+  have hEqb : φ₀ = φ₀' := by simpa [Φ, Φ'] using congrArg CategoryTheory.TwoFibreProductOver.Hom.b hEq'
   exact Fiber.fiberInclusion.map_injective hEqb
 
 attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
-  TwoFibreProductOver.fst
+  CategoryTheory.TwoFibreProductOver.fst
 
 private theorem fst_fiberHom_b_isHomLift
     {C : Type baseObj} [Category.{baseHom} C]
@@ -142,9 +143,9 @@ private theorem fst_fiberHom_b_isHomLift
     {Y : Type objD} [Category.{homD} Y]
     (pT : T ⥤ C) (pA : A ⥤ C) (pY : Y ⥤ C)
     (G : T ⥤ Y) (F : A ⥤ Y) {V : T}
-    {P Q : (TwoFibreProductOver.fst pT pA pY G F).Fiber V} (w : P ⟶ Q) :
+    {P Q : (CategoryTheory.TwoFibreProductOver.fst pT pA pY G F).Fiber V} (w : P ⟶ Q) :
     pA.IsHomLift (𝟙 (pT.obj V)) (Fiber.fiberInclusion.map w).b := by
-  let p := TwoFibreProductOver.fst pT pA pY G F
+  let p := CategoryTheory.TwoFibreProductOver.fst pT pA pY G F
   let w₀ := Fiber.fiberInclusion.map w
   let : p.IsHomLift (𝟙 V) w₀ := w.property
   let xP : pA.Fiber (pT.obj V) :=
@@ -157,7 +158,7 @@ private theorem fst_fiberHom_b_isHomLift
       IsHomLift.fac' p (𝟙 V) w₀
     calc
       w₀.hbase = eqToHom P.val.hx.symm ≫ pT.map w₀.a ≫ eqToHom Q.val.hx :=
-        TwoFibreProductOver.Hom.hbase_eq w₀
+        CategoryTheory.TwoFibreProductOver.Hom.hbase_eq w₀
       _ = eqToHom P.val.hy.symm ≫ eqToHom xP.property ≫
           𝟙 (pT.obj V) ≫ eqToHom xQ.property.symm ≫ eqToHom Q.val.hy := by
         rw [hwa]
@@ -181,11 +182,11 @@ private theorem fst_fiber_isThin_of_faithful
     (G : T ⥤ Y) (F : A ⥤ Y)
     (hF : F ⋙ pY = pA)
     (hfaithful : ∀ U : C, (Stacks.RepresentableMorphism.inducedFiberFunctor pA pY F hF U).Faithful)
-    (V : T) : Quiver.IsThin ((TwoFibreProductOver.fst pT pA pY G F).Fiber V) := by
+    (V : T) : Quiver.IsThin ((CategoryTheory.TwoFibreProductOver.fst pT pA pY G F).Fiber V) := by
   intro A B
   constructor
   intro u v
-  let p := TwoFibreProductOver.fst pT pA pY G F
+  let p := CategoryTheory.TwoFibreProductOver.fst pT pA pY G F
   let u₀ := Fiber.fiberInclusion.map u
   let v₀ := Fiber.fiberInclusion.map v
   let : p.IsHomLift (𝟙 V) u₀ := u.property
@@ -221,7 +222,7 @@ private theorem fst_fiber_isThin_of_faithful
     simp only [φu, φv] at h
     change u₀.b = v₀.b
     exact h
-  exact Subtype.ext (TwoFibreProductOver.Hom.ext' ha hb)
+  exact Subtype.ext (CategoryTheory.TwoFibreProductOver.Hom.ext' ha hb)
 
 private theorem fst_isFiberedInSetoids_of_faithful
     {C : Type baseObj} [Category.{baseHom} C]
@@ -231,10 +232,10 @@ private theorem fst_isFiberedInSetoids_of_faithful
     (pT : T ⥤ C) (pA : A ⥤ C) (pY : Y ⥤ C)
     (G : T ⥤ Y) (F : A ⥤ Y)
     (hF : F ⋙ pY = pA)
-    (hP : (TwoFibreProductOver.fst pT pA pY G F).IsFiberedInGroupoids)
+    (hP : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.fst pT pA pY G F)))
     (hfaithful :
       ∀ U : C, (Stacks.RepresentableMorphism.inducedFiberFunctor pA pY F hF U).Faithful) :
-    (TwoFibreProductOver.fst pT pA pY G F).IsFiberedInSetoids :=
+    (CategoryTheory.Functor.IsFiberedInSetoids (CategoryTheory.TwoFibreProductOver.fst pT pA pY G F)) :=
   { isFiberedInGroupoids := hP
     fiber_isThin := fst_fiber_isThin_of_faithful pT pA pY G F hF hfaithful }
 
@@ -243,29 +244,29 @@ private theorem isoClassMk_inducedFiberFunctor_pullbackFiber
     {S : Type objA} [Category.{homA} S]
     {T : Type objA} [Category.{homY} T]
     (p : S ⥤ C) (q : T ⥤ C) [p.IsFibered] [q.IsFibered]
-    (hq : q.IsFiberedInGroupoids) (Φ : S ⥤ T) (hΦ : Φ ⋙ q = p)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (Φ : S ⥤ T) (hΦ : Φ ⋙ q = p)
     {V W : C} (f : V ⟶ W) (a : p.Fiber W) :
-    Functor.isoClassMk q ((Stacks.RepresentableMorphism.inducedFiberFunctor p q Φ hΦ V).obj
-        (Functor.pullbackFiber p a f)) =
-      q.isoClassPresheaf.map f.op (Functor.isoClassMk q
+    CategoryTheory.Functor.isoClassMk q ((Stacks.RepresentableMorphism.inducedFiberFunctor p q Φ hΦ V).obj
+        (CategoryTheory.Functor.pullbackFiber p a f)) =
+      (CategoryTheory.Functor.isoClassPresheaf q).map f.op (CategoryTheory.Functor.isoClassMk q
         ((Stacks.RepresentableMorphism.inducedFiberFunctor p q Φ hΦ W).obj a)) := by
-  rw [Functor.isoClassPresheaf_map_isoClassMk]
+  rw [CategoryTheory.Functor.isoClassPresheaf_map_isoClassMk]
   let χ := IsPreFibered.pullbackMap a.property f
-  have hχq : q.IsHomLift f (Φ.map χ) := Functor.isHomLift_map_of_comp_eq hΦ f χ
+  have hχq : q.IsHomLift f (Φ.map χ) := CategoryTheory.Functor.isHomLift_map_of_comp_eq hΦ f χ
   have hcart : q.IsCartesian f (Φ.map χ) := by
     have := hq.isStronglyCartesian_homLift f (Φ.map χ)
     infer_instance
-  exact Functor.isoClassMk_eq_pullbackFiber_of_isCartesian f
+  exact CategoryTheory.Functor.isoClassMk_eq_pullbackFiber_of_isCartesian f
     ((Stacks.RepresentableMorphism.inducedFiberFunctor p q Φ hΦ W).obj a)
     ((Stacks.RepresentableMorphism.inducedFiberFunctor p q Φ hΦ V).obj
-      (Functor.pullbackFiber p a f)) (Φ.map χ) hχq hcart
+      (CategoryTheory.Functor.pullbackFiber p a f)) (Φ.map χ) hχq hcart
 
 /-- A functor induces a map on isomorphism classes of objects. -/
 private def isoClassMapOfFunctor {D : Type objA} [Category.{homA} D] {E : Type objY}
     [Category.{homY} E] (Φ : D ⥤ E) :
-    Quotient (isIsomorphicSetoid D) → Quotient (isIsomorphicSetoid E) :=
+    _root_.Quotient (isIsomorphicSetoid D) → _root_.Quotient (isIsomorphicSetoid E) :=
   Quotient.map Φ.obj fun _ _ hab =>
-    (isIsomorphicSetoid_r_iff _ _).2 ⟨Φ.mapIso ((isIsomorphicSetoid_r_iff _ _).1 hab).some⟩
+    (CategoryTheory.Functor.isIsomorphicSetoid_r_iff _ _).2 ⟨Φ.mapIso ((CategoryTheory.Functor.isIsomorphicSetoid_r_iff _ _).1 hab).some⟩
 
 private noncomputable def isoClassPresheafIsoOfMutuallyInverseOnObjects
     {C : Type baseObj} [Category.{baseHom} C]
@@ -273,12 +274,12 @@ private noncomputable def isoClassPresheafIsoOfMutuallyInverseOnObjects
     {T : Type objA} [Category.{homY} T]
     (p : S ⥤ C) (q : T ⥤ C)
     [p.IsFibered] [q.IsFibered]
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (Φ : S ⥤ T) (hΦ : Φ ⋙ q = p)
     (Ψ : T ⥤ S) (hΨ : Ψ ⋙ p = q)
     (hΨΦ : ∀ x : S, Ψ.obj (Φ.obj x) = x)
     (hΦΨ : ∀ y : T, Φ.obj (Ψ.obj y) = y) :
-    p.isoClassPresheaf ≅ q.isoClassPresheaf := by
+    (CategoryTheory.Functor.isoClassPresheaf p) ≅ (CategoryTheory.Functor.isoClassPresheaf q) := by
   letI : p.IsFibered := hp.isFibered
   letI : q.IsFibered := hq.isFibered
   let φFiber (V : C) : p.Fiber V ⥤ q.Fiber V :=
@@ -289,33 +290,33 @@ private noncomputable def isoClassPresheafIsoOfMutuallyInverseOnObjects
     Functor.Fiber.inducedFunctor (F := Functor.Fiber.fiberInclusion ⋙ Ψ) (by
       rw [Functor.assoc, hΨ]
       exact Functor.Fiber.fiberInclusion_comp_eq_const)
-  let φClass (V : C) : p.isoClassPresheaf.obj (Opposite.op V) →
-      q.isoClassPresheaf.obj (Opposite.op V) :=
+  let φClass (V : C) : (CategoryTheory.Functor.isoClassPresheaf p).obj (Opposite.op V) →
+      (CategoryTheory.Functor.isoClassPresheaf q).obj (Opposite.op V) :=
     isoClassMapOfFunctor (φFiber V)
-  let ψClass (V : C) : q.isoClassPresheaf.obj (Opposite.op V) →
-      p.isoClassPresheaf.obj (Opposite.op V) :=
+  let ψClass (V : C) : (CategoryTheory.Functor.isoClassPresheaf q).obj (Opposite.op V) →
+      (CategoryTheory.Functor.isoClassPresheaf p).obj (Opposite.op V) :=
     isoClassMapOfFunctor (ψFiber V)
-  have hleft (V : C) (x : p.isoClassPresheaf.obj (Opposite.op V)) :
+  have hleft (V : C) (x : (CategoryTheory.Functor.isoClassPresheaf p).obj (Opposite.op V)) :
       ψClass V (φClass V x) = x := by
     induction x using Quotient.ind with
     | _ a =>
       apply Quotient.sound
-      apply (Functor.isIsomorphicSetoid_r_iff _ _).2
+      apply (CategoryTheory.Functor.isIsomorphicSetoid_r_iff _ _).2
       exact ⟨eqToIso (Subtype.ext (hΨΦ a.val))⟩
-  have hright (V : C) (x : q.isoClassPresheaf.obj (Opposite.op V)) :
+  have hright (V : C) (x : (CategoryTheory.Functor.isoClassPresheaf q).obj (Opposite.op V)) :
       φClass V (ψClass V x) = x := by
     induction x using Quotient.ind with
     | _ a =>
       apply Quotient.sound
-      apply (Functor.isIsomorphicSetoid_r_iff _ _).2
+      apply (CategoryTheory.Functor.isIsomorphicSetoid_r_iff _ _).2
       exact ⟨eqToIso (Subtype.ext (hΦΨ a.val))⟩
-  have hnat {V W : C} (f : V ⟶ W) (x : p.isoClassPresheaf.obj (Opposite.op W)) :
-      φClass V (p.isoClassPresheaf.map f.op x) =
-        q.isoClassPresheaf.map f.op (φClass W x) := by
+  have hnat {V W : C} (f : V ⟶ W) (x : (CategoryTheory.Functor.isoClassPresheaf p).obj (Opposite.op W)) :
+      φClass V ((CategoryTheory.Functor.isoClassPresheaf p).map f.op x) =
+        (CategoryTheory.Functor.isoClassPresheaf q).map f.op (φClass W x) := by
     induction x using Quotient.ind with
     | _ a =>
-      change φClass V (p.isoClassPresheaf.map f.op (Functor.isoClassMk p a)) = _
-      rw [Functor.isoClassPresheaf_map_isoClassMk]
+      change φClass V ((CategoryTheory.Functor.isoClassPresheaf p).map f.op (CategoryTheory.Functor.isoClassMk p a)) = _
+      rw [CategoryTheory.Functor.isoClassPresheaf_map_isoClassMk]
       exact isoClassMk_inducedFiberFunctor_pullbackFiber p q hq Φ hΦ f a
   exact NatIso.ofComponents (fun V => Equiv.toIso
     { toFun := φClass V.unop
@@ -335,8 +336,8 @@ variable {C : Type uC} [Category.{vC} C] {T : Type uT} [Category.{vT} T]
 
 private def baseChangeFunctor (R : D ⥤ T) (pT : T ⥤ C) (pA : A ⥤ C)
     (pY : Y ⥤ C) (G : T ⥤ Y) (F : A ⥤ Y) :
-    TwoFibreProductOver (R ⋙ pT) pA pY (R ⋙ G) F ⥤
-      TwoFibreProductOver pT pA pY G F where
+    CategoryTheory.TwoFibreProductOver (R ⋙ pT) pA pY (R ⋙ G) F ⥤
+      CategoryTheory.TwoFibreProductOver pT pA pY G F where
   obj P := { P with x := R.obj P.x }
   map φ := { φ with
     a := R.map φ.a
@@ -346,21 +347,21 @@ private def baseChangeFunctor (R : D ⥤ T) (pT : T ⥤ C) (pA : A ⥤ C)
         (IsHomLift.domain_eq (R ⋙ pT) φ.hbase φ.a)
         (IsHomLift.codomain_eq (R ⋙ pT) φ.hbase φ.a)
         (IsHomLift.fac' (R ⋙ pT) φ.hbase φ.a) }
-  map_id P := TwoFibreProductOver.Hom.ext' (R.map_id _) rfl
-  map_comp φ ψ := TwoFibreProductOver.Hom.ext' (R.map_comp _ _) rfl
+  map_id P := CategoryTheory.TwoFibreProductOver.Hom.ext' (R.map_id _) rfl
+  map_comp φ ψ := CategoryTheory.TwoFibreProductOver.Hom.ext' (R.map_comp _ _) rfl
 
 private def baseChangeFiberFunctor (R : D ⥤ T) (pT : T ⥤ C) (pA : A ⥤ C)
     (pY : Y ⥤ C) (G : T ⥤ Y) (F : A ⥤ Y) (V : D) :
-    (TwoFibreProductOver.fst (R ⋙ pT) pA pY (R ⋙ G) F).Fiber V ⥤
-      (TwoFibreProductOver.fst pT pA pY G F).Fiber (R.obj V) where
+    (CategoryTheory.TwoFibreProductOver.fst (R ⋙ pT) pA pY (R ⋙ G) F).Fiber V ⥤
+      (CategoryTheory.TwoFibreProductOver.fst pT pA pY G F).Fiber (R.obj V) where
   obj P := ⟨(baseChangeFunctor R pT pA pY G F).obj P.val, congrArg R.obj P.property⟩
   map {P Q} φ := ⟨(baseChangeFunctor R pT pA pY G F).map φ.val, by
     have := φ.property
-    apply IsHomLift.of_fac' (TwoFibreProductOver.fst pT pA pY G F)
+    apply IsHomLift.of_fac' (CategoryTheory.TwoFibreProductOver.fst pT pA pY G F)
       (𝟙 (R.obj V)) ((baseChangeFunctor R pT pA pY G F).map φ.val)
       (congrArg R.obj P.property) (congrArg R.obj Q.property)
     change R.map φ.val.a = _
-    have he := IsHomLift.fac' (TwoFibreProductOver.fst (R ⋙ pT) pA pY (R ⋙ G) F) (𝟙 V) φ.val
+    have he := IsHomLift.fac' (CategoryTheory.TwoFibreProductOver.fst (R ⋙ pT) pA pY (R ⋙ G) F) (𝟙 V) φ.val
     change φ.val.a = _ at he
     rw [he]
     rw [Category.id_comp, eqToHom_trans, eqToHom_map, Category.id_comp]
@@ -389,11 +390,11 @@ private theorem baseChangeFiberFunctor_full
   subst x'
   have hφ := φ.property
   have ha : φ.val.a = 𝟙 (R.obj V) := by
-    have h := IsHomLift.fac' (TwoFibreProductOver.fst pT pA pY G F) (𝟙 (R.obj V)) φ.val
+    have h := IsHomLift.fac' (CategoryTheory.TwoFibreProductOver.fst pT pA pY G F) (𝟙 (R.obj V)) φ.val
     rw [Category.id_comp, eqToHom_trans] at h
     change φ.val.a = eqToHom (rfl : R.obj V = R.obj V) at h
     exact h.trans (eqToHom_refl _ _)
-  let ψ : (⟨b, V, y, hx, hy, i, hi⟩ : TwoFibreProductOver (R ⋙ pT) pA pY (R ⋙ G) F) ⟶
+  let ψ : (⟨b, V, y, hx, hy, i, hi⟩ : CategoryTheory.TwoFibreProductOver (R ⋙ pT) pA pY (R ⋙ G) F) ⟶
       ⟨b', V, y', hx', hy', i', hi'⟩ :=
     { hbase := φ.val.hbase
       a := 𝟙 V
@@ -406,9 +407,9 @@ private theorem baseChangeFiberFunctor_full
         simpa using IsHomLift.fac' pT φ.val.hbase (𝟙 (R.obj V))
       hb := φ.val.hb
       w := by simpa [ha, baseChangeFiberFunctor, baseChangeFunctor] using φ.val.w }
-  refine ⟨⟨ψ, IsHomLift.of_fac' _ (𝟙 V) ψ rfl rfl (by simp [ψ, TwoFibreProductOver.fst])⟩, ?_⟩
+  refine ⟨⟨ψ, IsHomLift.of_fac' _ (𝟙 V) ψ rfl rfl (by simp [ψ, CategoryTheory.TwoFibreProductOver.fst])⟩, ?_⟩
   apply Subtype.ext
-  apply TwoFibreProductOver.Hom.ext'
+  apply CategoryTheory.TwoFibreProductOver.Hom.ext'
   · simpa [baseChangeFiberFunctor, baseChangeFunctor, ψ] using ha.symm
   · rfl
 
@@ -416,19 +417,19 @@ private noncomputable def baseChangeIsoClassPresheafIso
     {D : Type uT} [Category.{vD} D]
     (R : D ⥤ T) (pT : T ⥤ C) (pA : A ⥤ C)
     (pY : Y ⥤ C) (G : T ⥤ Y) (F : A ⥤ Y)
-    (hp : (TwoFibreProductOver.fst (R ⋙ pT) pA pY (R ⋙ G) F).IsFiberedInGroupoids)
-    (hq : (TwoFibreProductOver.fst pT pA pY G F).IsFiberedInGroupoids) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.fst (R ⋙ pT) pA pY (R ⋙ G) F)))
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.fst pT pA pY G F))) :
     letI := hp.isFibered
     letI := hq.isFibered
-    (TwoFibreProductOver.fst (R ⋙ pT) pA pY (R ⋙ G) F).isoClassPresheaf ≅
-      R.op ⋙ (TwoFibreProductOver.fst pT pA pY G F).isoClassPresheaf := by
-  let p := TwoFibreProductOver.fst (R ⋙ pT) pA pY (R ⋙ G) F
-  let q := TwoFibreProductOver.fst pT pA pY G F
+    (CategoryTheory.Functor.isoClassPresheaf (CategoryTheory.TwoFibreProductOver.fst (R ⋙ pT) pA pY (R ⋙ G) F)) ≅
+      R.op ⋙ (CategoryTheory.Functor.isoClassPresheaf (CategoryTheory.TwoFibreProductOver.fst pT pA pY G F)) := by
+  let p := CategoryTheory.TwoFibreProductOver.fst (R ⋙ pT) pA pY (R ⋙ G) F
+  let q := CategoryTheory.TwoFibreProductOver.fst pT pA pY G F
   letI := hp.isFibered
   letI := hq.isFibered
   let Φ := baseChangeFunctor R pT pA pY G F
   let ΦV := baseChangeFiberFunctor R pT pA pY G F
-  let φ (V : D) : p.isoClassPresheaf.obj (.op V) → q.isoClassPresheaf.obj (.op (R.obj V)) :=
+  let φ (V : D) : (CategoryTheory.Functor.isoClassPresheaf p).obj (.op V) → (CategoryTheory.Functor.isoClassPresheaf q).obj (.op (R.obj V)) :=
     isoClassMapOfFunctor (ΦV V)
   have hbij (V : D) : Function.Bijective (φ V) := by
     have : (ΦV V).Full := baseChangeFiberFunctor_full R pT pA pY G F V
@@ -437,25 +438,25 @@ private noncomputable def baseChangeIsoClassPresheafIso
     · intro a b hab
       induction a using Quotient.ind with | _ a =>
         induction b using Quotient.ind with | _ b =>
-          obtain ⟨i⟩ := (isoClassMk_eq_iff ((ΦV V).obj a) ((ΦV V).obj b)).1 hab
-          exact isoClassMk_eq_of_iso (asIso ((ΦV V).preimage i.hom))
+          obtain ⟨i⟩ := (CategoryTheory.Functor.isoClassMk_eq_iff ((ΦV V).obj a) ((ΦV V).obj b)).1 hab
+          exact CategoryTheory.Functor.isoClassMk_eq_of_iso (asIso ((ΦV V).preimage i.hom))
     · intro b
-      obtain ⟨b, rfl⟩ := isoClassMk_surjective b
+      obtain ⟨b, rfl⟩ := CategoryTheory.Functor.isoClassMk_surjective b
       obtain ⟨a, rfl⟩ := baseChangeFiberFunctor_obj_surjective R pT pA pY G F V b
-      exact ⟨isoClassMk p a, rfl⟩
-  have hnat {V W : D} (g : V ⟶ W) (x : p.isoClassPresheaf.obj (.op W)) :
-      φ V (p.isoClassPresheaf.map g.op x) =
-        q.isoClassPresheaf.map (R.map g).op (φ W x) := by
+      exact ⟨CategoryTheory.Functor.isoClassMk p a, rfl⟩
+  have hnat {V W : D} (g : V ⟶ W) (x : (CategoryTheory.Functor.isoClassPresheaf p).obj (.op W)) :
+      φ V ((CategoryTheory.Functor.isoClassPresheaf p).map g.op x) =
+        (CategoryTheory.Functor.isoClassPresheaf q).map (R.map g).op (φ W x) := by
     induction x using Quotient.ind with | _ a =>
-      change φ V (p.isoClassPresheaf.map g.op (isoClassMk p a)) = _
-      rw [isoClassPresheaf_map_isoClassMk]
-      change isoClassMk q ((ΦV V).obj (pullbackFiber p a g)) =
-        q.isoClassPresheaf.map (R.map g).op (isoClassMk q ((ΦV W).obj a))
-      rw [isoClassPresheaf_map_isoClassMk]
+      change φ V ((CategoryTheory.Functor.isoClassPresheaf p).map g.op (CategoryTheory.Functor.isoClassMk p a)) = _
+      rw [CategoryTheory.Functor.isoClassPresheaf_map_isoClassMk]
+      change CategoryTheory.Functor.isoClassMk q ((ΦV V).obj (CategoryTheory.Functor.pullbackFiber p a g)) =
+        (CategoryTheory.Functor.isoClassPresheaf q).map (R.map g).op (CategoryTheory.Functor.isoClassMk q ((ΦV W).obj a))
+      rw [CategoryTheory.Functor.isoClassPresheaf_map_isoClassMk]
       let χ := IsPreFibered.pullbackMap a.property g
       have hχq : q.IsHomLift (R.map g) (Φ.map χ) := by
         apply IsHomLift.of_fac' q (R.map g) (Φ.map χ)
-          (congrArg R.obj (pullbackFiber p a g).property) (congrArg R.obj a.property)
+          (congrArg R.obj (CategoryTheory.Functor.pullbackFiber p a g).property) (congrArg R.obj a.property)
         change R.map χ.a = _
         have he := IsHomLift.fac' p g χ
         change χ.a = _ at he
@@ -465,8 +466,8 @@ private noncomputable def baseChangeIsoClassPresheafIso
       have hcart : q.IsCartesian (R.map g) (Φ.map χ) := by
         have := hq.isStronglyCartesian_homLift (R.map g) (Φ.map χ)
         infer_instance
-      exact isoClassMk_eq_pullbackFiber_of_isCartesian (R.map g)
-        ((ΦV W).obj a) ((ΦV V).obj (pullbackFiber p a g)) (Φ.map χ) hχq hcart
+      exact CategoryTheory.Functor.isoClassMk_eq_pullbackFiber_of_isCartesian (R.map g)
+        ((ΦV W).obj a) ((ΦV V).obj (CategoryTheory.Functor.pullbackFiber p a g)) (Φ.map χ) hχq hcart
   exact NatIso.ofComponents (fun V => (Equiv.ofBijective (φ V.unop) (hbij V.unop)).toIso)
     (by intro V W g; ext x; exact hnat g.unop x)
 
@@ -474,12 +475,12 @@ private noncomputable def baseChangeIsoClassPresheafIsoOfCompEq
     {D : Type uT} [Category.{vD} D]
     (R : D ⥤ T) (pD : D ⥤ C) (pT : T ⥤ C) (pA : A ⥤ C)
     (pY : Y ⥤ C) (G : T ⥤ Y) (F : A ⥤ Y) (hR : R ⋙ pT = pD)
-    (hp : (TwoFibreProductOver.fst pD pA pY (R ⋙ G) F).IsFiberedInGroupoids)
-    (hq : (TwoFibreProductOver.fst pT pA pY G F).IsFiberedInGroupoids) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.fst pD pA pY (R ⋙ G) F)))
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.fst pT pA pY G F))) :
     letI := hp.isFibered
     letI := hq.isFibered
-    (TwoFibreProductOver.fst pD pA pY (R ⋙ G) F).isoClassPresheaf ≅
-      R.op ⋙ (TwoFibreProductOver.fst pT pA pY G F).isoClassPresheaf := by
+    (CategoryTheory.Functor.isoClassPresheaf (CategoryTheory.TwoFibreProductOver.fst pD pA pY (R ⋙ G) F)) ≅
+      R.op ⋙ (CategoryTheory.Functor.isoClassPresheaf (CategoryTheory.TwoFibreProductOver.fst pT pA pY G F)) := by
   subst pD
   exact baseChangeIsoClassPresheafIso R pT pA pY G F hp hq
 
@@ -491,14 +492,14 @@ universe u v w
 on schemes over `U` is an algebraic space, naturally in the test scheme. -/
 public def IsAlgebraicSpacePairIsoClassPresheaf
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (AlgebraicGeometry.BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
-    (c : 𝒴.val.p.ChoiceOfPullbacks)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks 𝒴.val.p))
     (U : AlgebraicGeometry.BigFppfOver B S hS) (y : 𝒴.val.p.Fiber U) : Prop :=
   let 𝒰 := AlgebraicGeometry.BigFppfOver B U.left.obj U.left.property
   let P := U.iteratedSliceBackward.op ⋙
-    PairIsoClass.presheaf (CatFiberedInGroupoids.homFunctor f) c y
-      𝒳.property 𝒴.property (CatFiberedInGroupoids.homFunctor_comp_p f)
+    CategoryTheory.PairIsoClass.presheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor f) c y
+      𝒳.property 𝒴.property (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)
   ∃ F : 𝒰ᵒᵖ ⥤ Type u,
     AlgebraicGeometry.IsAlgebraicSpace B U.left.obj U.left.property F ∧
       ∃ e : ∀ V, P.obj V ≃ F.obj V,
@@ -518,59 +519,59 @@ private theorem exists_natural_equiv_of_iso {J : Type uAux} [Category.{vAux} J]
 
 private theorem sliceFunctor_comp_p
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS)}
-    (c : 𝒴.val.p.ChoiceOfPullbacks) (U : AlgebraicGeometry.BigFppfOver B S hS)
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS)}
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks 𝒴.val.p)) (U : AlgebraicGeometry.BigFppfOver B S hS)
     (y : 𝒴.val.p.Fiber U) :
     (U.iteratedSliceBackward ⋙ c.sliceFunctor y) ⋙ 𝒴.val.p = Over.map U.hom := by
   rw [Functor.assoc, c.sliceFunctor_comp y, Over.iteratedSliceBackward_forget]
 
 private theorem fst_overMap_isFiberedInGroupoids
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (AlgebraicGeometry.BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (U : AlgebraicGeometry.BigFppfOver B S hS)
     (G : AlgebraicGeometry.BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
     (hG : G ⋙ 𝒴.val.p = Over.map U.hom) :
-    (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p G
-      (CatFiberedInGroupoids.homFunctor f)).IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p G
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f))) :=
   Stack.fst_isFiberedInGroupoids_overMap
     (𝒞 := AlgebraicGeometry.BigFppfSite.Schemes B) (U := U.left) (S := B.obj hS)
     (f := U.hom) (𝒜 := 𝒳.val.obj) (𝒟 := 𝒴.val.obj)
-    𝒳.val.p 𝒴.val.p G (CatFiberedInGroupoids.homFunctor f)
+    𝒳.val.p 𝒴.val.p G (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
     𝒳.isFiberedInGroupoids 𝒴.isFiberedInGroupoids hG
-    (CatFiberedInGroupoids.homFunctor_comp_p f)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)
 
 /-- A morphism of categories fibred in groupoids that is representable by algebraic spaces is
 faithful on every fibre. -/
 private theorem inducedFiberFunctor_faithful_of_isRepresentableByAlgebraicSpaces
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (AlgebraicGeometry.BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
-    (c : 𝒴.val.p.ChoiceOfPullbacks)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks 𝒴.val.p))
     (hrep : AlgebraicGeometry.IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (U : AlgebraicGeometry.BigFppfOver B S hS) :
     (Stacks.RepresentableMorphism.inducedFiberFunctor 𝒳.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor f)
-      (CatFiberedInGroupoids.homFunctor_comp_p f) U).Faithful := by
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) U).Faithful := by
   constructor
   intro a b φ φ' h
-  have hφ : (CatFiberedInGroupoids.homFunctor f).map (Fiber.fiberInclusion.map φ) =
-      (CatFiberedInGroupoids.homFunctor f).map (Fiber.fiberInclusion.map φ') :=
+  have hφ : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map (Fiber.fiberInclusion.map φ) =
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map (Fiber.fiberInclusion.map φ') :=
     (Stacks.RepresentableMorphism.inducedFiberFunctor_map_eq_iff
-      𝒳.val.p 𝒴.val.p (CatFiberedInGroupoids.homFunctor f)
-      (CatFiberedInGroupoids.homFunctor_comp_p f) U φ φ').1 h
+      𝒳.val.p 𝒴.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) U φ φ').1 h
   let 𝒰 := AlgebraicGeometry.BigFppfOver B U.left.obj U.left.property
   let p𝒰 : 𝒰 ⥤ AlgebraicGeometry.BigFppfOver B S hS := Over.map U.hom
   let y : 𝒴.val.p.Fiber U :=
-    ⟨(CatFiberedInGroupoids.homFunctor f).obj (Fiber.fiberInclusion.obj b),
-      (Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p f)
+    ⟨(CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj (Fiber.fiberInclusion.obj b),
+      (Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)
         (Fiber.fiberInclusion.obj b)).trans b.property⟩
   let G : 𝒰 ⥤ 𝒴.val.obj := U.iteratedSliceBackward ⋙ c.sliceFunctor y
   have hG : G ⋙ 𝒴.val.p = p𝒰 := sliceFunctor_comp_p B S hS c U y
   obtain ⟨Fspace, hspace, hEquiv⟩ := hrep U G hG
-  let Pcat : CatFiberedInGroupoids 𝒰 :=
-    ⟨BasedCategory.ofFunctor (TwoFibreProductOver.fst p𝒰 𝒳.val.p 𝒴.val.p G
-      (CatFiberedInGroupoids.homFunctor f)), fst_overMap_isFiberedInGroupoids B S hS f U G hG⟩
+  let Pcat : CategoryTheory.CatFiberedInGroupoids 𝒰 :=
+    ⟨BasedCategory.ofFunctor (CategoryTheory.TwoFibreProductOver.fst p𝒰 𝒳.val.p 𝒴.val.p G
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f)), fst_overMap_isFiberedInGroupoids B S hS f U G hG⟩
   have hsetoid := (AlgebraicGeometry.isRepresentableByAlgebraicSpace_iff
     B U.left.obj U.left.property Pcat).mp ⟨Fspace, hspace, hEquiv⟩ |>.1
   let v₀ : 𝒰 := Over.mk (𝟙 U.left)
@@ -580,7 +581,7 @@ private theorem inducedFiberFunctor_faithful_of_isRepresentableByAlgebraicSpaces
     rfl
   have hGv : G.obj v₀ = Fiber.fiberInclusion.obj (c.obj (𝟙 U) y) :=
     congrArg (fun m : U ⟶ U => Fiber.fiberInclusion.obj (c.obj m y)) hid
-  let ξ : G.obj v₀ ≅ (CatFiberedInGroupoids.homFunctor f).obj
+  let ξ : G.obj v₀ ≅ (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj
       (Fiber.fiberInclusion.obj b) :=
     eqToIso hGv ≪≫ Fiber.fiberInclusion.mapIso (c.objIdIso y)
   have hξ : 𝒴.val.p.IsHomLift (𝟙 U) ξ.hom := by
@@ -596,8 +597,8 @@ private theorem inducedFiberFunctor_faithful_of_isRepresentableByAlgebraicSpaces
       (eqToHom hGv ≫ Fiber.fiberInclusion.map (c.objIdIso y).hom)
     exact IsHomLift.comp_of_lift_id 𝒴.val.p U _ _
   exact fiberHom_injective_of_fst_isFiberedInSetoids
-    p𝒰 𝒳.val.p 𝒴.val.p G (CatFiberedInGroupoids.homFunctor f)
-    (CatFiberedInGroupoids.homFunctor_comp_p f) 𝒳.isFiberedInGroupoids
+    p𝒰 𝒳.val.p 𝒴.val.p G (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) 𝒳.isFiberedInGroupoids
     hsetoid U v₀ hv₀ ξ hξ φ φ' hφ
 
 /-- For a morphism of categories fibred in groupoids that is representable by algebraic spaces,
@@ -605,9 +606,9 @@ the presheaf of isomorphism classes of pairs attached to any object of the targe
 algebraic space. -/
 private theorem isAlgebraicSpacePairIsoClassPresheaf_of_isRepresentableByAlgebraicSpaces
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (AlgebraicGeometry.BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
-    (c : 𝒴.val.p.ChoiceOfPullbacks)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks 𝒴.val.p))
     (hrep : AlgebraicGeometry.IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (U : AlgebraicGeometry.BigFppfOver B S hS) (y : 𝒴.val.p.Fiber U) :
     IsAlgebraicSpacePairIsoClassPresheaf B S hS f c U y := by
@@ -616,33 +617,33 @@ private theorem isAlgebraicSpacePairIsoClassPresheaf_of_isRepresentableByAlgebra
   let G : 𝒰 ⥤ 𝒴.val.obj := U.iteratedSliceBackward ⋙ c.sliceFunctor y
   have hG : G ⋙ 𝒴.val.p = p𝒰 := sliceFunctor_comp_p B S hS c U y
   obtain ⟨Fspace, hspace, hEquiv⟩ := hrep U G hG
-  let Fst := TwoFibreProductOver.fst p𝒰 𝒳.val.p 𝒴.val.p G
-    (CatFiberedInGroupoids.homFunctor f)
-  have hFst : Fst.IsFiberedInGroupoids := fst_overMap_isFiberedInGroupoids B S hS f U G hG
-  let Pcat : CatFiberedInGroupoids 𝒰 := ⟨BasedCategory.ofFunctor Fst, hFst⟩
+  let Fst := CategoryTheory.TwoFibreProductOver.fst p𝒰 𝒳.val.p 𝒴.val.p G
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+  have hFst : (CategoryTheory.Functor.IsFiberedInGroupoids Fst) := fst_overMap_isFiberedInGroupoids B S hS f U G hG
+  let Pcat : CategoryTheory.CatFiberedInGroupoids 𝒰 := ⟨BasedCategory.ofFunctor Fst, hFst⟩
   have hclass := (AlgebraicGeometry.isRepresentableByAlgebraicSpace_iff
     B U.left.obj U.left.property Pcat).mp ⟨Fspace, hspace, hEquiv⟩ |>.2
   let := hFst.isFibered
-  let i : Fst.isoClassPresheaf ≅ U.iteratedSliceBackward.op ⋙
-      PairIsoClass.presheaf (CatFiberedInGroupoids.homFunctor f) c y
-        𝒳.property 𝒴.property (CatFiberedInGroupoids.homFunctor_comp_p f) :=
+  let i : (CategoryTheory.Functor.isoClassPresheaf Fst) ≅ U.iteratedSliceBackward.op ⋙
+      CategoryTheory.PairIsoClass.presheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor f) c y
+        𝒳.property 𝒴.property (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) :=
     baseChangeIsoClassPresheafIsoOfCompEq U.iteratedSliceBackward p𝒰 (Over.forget U)
-      𝒳.val.p 𝒴.val.p (c.sliceFunctor y) (CatFiberedInGroupoids.homFunctor f)
+      𝒳.val.p 𝒴.val.p (c.sliceFunctor y) (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
       (Over.iteratedSliceBackward_forget U) hFst
-      (PairIsoClass.isFiberedInGroupoids _ c y 𝒳.property 𝒴.property
-        (CatFiberedInGroupoids.homFunctor_comp_p f))
+      (CategoryTheory.PairIsoClass.isFiberedInGroupoids _ c y 𝒳.property 𝒴.property
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f))
   obtain ⟨Fcls, hcls, e, he⟩ := hclass
   exact ⟨Fcls, hcls, exists_natural_equiv_of_iso i.symm e he⟩
 
 private theorem exists_iso_sliceFunctor_isHomLift
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS)}
-    (c : 𝒴.val.p.ChoiceOfPullbacks) (U : AlgebraicGeometry.BigFppfOver B S hS)
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS)}
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks 𝒴.val.p)) (U : AlgebraicGeometry.BigFppfOver B S hS)
     (G : AlgebraicGeometry.BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
     (hG : G ⋙ 𝒴.val.p = Over.map U.hom)
     (hG' : (U.iteratedSliceEquiv.functor ⋙ G) ⋙ 𝒴.val.p = Over.forget U) :
     ∃ α : G ≅ U.iteratedSliceBackward ⋙ c.sliceFunctor
-        (Functor.ChoiceOfPullbacks.sliceObj (U.iteratedSliceEquiv.functor ⋙ G) hG'),
+        (CategoryTheory.Functor.ChoiceOfPullbacks.sliceObj (U.iteratedSliceEquiv.functor ⋙ G) hG'),
       ∀ V, 𝒴.val.p.IsHomLift (𝟙 ((Over.map U.hom).obj V)) (α.hom.app V) := by
   let p𝒰 : AlgebraicGeometry.BigFppfOver B U.left.obj U.left.property ⥤
       AlgebraicGeometry.BigFppfOver B S hS := Over.map U.hom
@@ -650,7 +651,7 @@ private theorem exists_iso_sliceFunctor_isHomLift
   let G' := U.iteratedSliceEquiv.functor ⋙ G
   let α' := c.sliceFunctorIso G' hG' 𝒴.isFiberedInGroupoids
   let α : G ≅ U.iteratedSliceBackward ⋙
-      c.sliceFunctor (Functor.ChoiceOfPullbacks.sliceObj G' hG') :=
+      c.sliceFunctor (CategoryTheory.Functor.ChoiceOfPullbacks.sliceObj G' hG') :=
     (Functor.leftUnitor G).symm ≪≫
       Functor.isoWhiskerRight U.iteratedSliceEquiv.counitIso G ≪≫
       Functor.associator U.iteratedSliceEquiv.inverse U.iteratedSliceEquiv.functor G ≪≫
@@ -667,7 +668,7 @@ private theorem exists_iso_sliceFunctor_isHomLift
       simpa [hc]
     let : p𝒰.IsHomLift (𝟙 (p𝒰.obj V))
         (U.iteratedSliceEquiv.counitIso.app V).hom := hunit
-    have hh := Functor.isHomLift_map_of_comp_eq hG (𝟙 (p𝒰.obj V))
+    have hh := CategoryTheory.Functor.isHomLift_map_of_comp_eq hG (𝟙 (p𝒰.obj V))
       (U.iteratedSliceEquiv.counitIso.app V).hom
     simpa [hc] using hh
   have hα' := c.sliceFunctorIso_hom_app_isHomLift G' hG' 𝒴.isFiberedInGroupoids
@@ -694,13 +695,13 @@ private theorem exists_iso_sliceFunctor_isHomLift
 
 private theorem isRepresentableByAlgebraicSpace_fst_of_isHomLift_iso
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (AlgebraicGeometry.BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
-    (c : 𝒴.val.p.ChoiceOfPullbacks)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks 𝒴.val.p))
     (hfaithful : ∀ U : AlgebraicGeometry.BigFppfOver B S hS,
       (Stacks.RepresentableMorphism.inducedFiberFunctor 𝒳.val.p 𝒴.val.p
-        (CatFiberedInGroupoids.homFunctor f)
-        (CatFiberedInGroupoids.homFunctor_comp_p f) U).Faithful)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) U).Faithful)
     (U : AlgebraicGeometry.BigFppfOver B S hS) (y : 𝒴.val.p.Fiber U)
     (hy : IsAlgebraicSpacePairIsoClassPresheaf B S hS f c U y)
     (G : AlgebraicGeometry.BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
@@ -708,41 +709,41 @@ private theorem isRepresentableByAlgebraicSpace_fst_of_isHomLift_iso
     (α : G ≅ U.iteratedSliceBackward ⋙ c.sliceFunctor y)
     (hα : ∀ V, 𝒴.val.p.IsHomLift (𝟙 ((Over.map U.hom).obj V)) (α.hom.app V)) :
     AlgebraicGeometry.IsRepresentableByAlgebraicSpace B U.left.obj U.left.property
-      ⟨BasedCategory.ofFunctor (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p G
-        (CatFiberedInGroupoids.homFunctor f)),
+      ⟨BasedCategory.ofFunctor (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p G
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f)),
         fst_overMap_isFiberedInGroupoids B S hS f U G hG⟩ := by
   let 𝒰 := AlgebraicGeometry.BigFppfOver B U.left.obj U.left.property
   let p𝒰 : 𝒰 ⥤ AlgebraicGeometry.BigFppfOver B S hS := Over.map U.hom
-  let F := CatFiberedInGroupoids.homFunctor f
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor f
   let Gcan : 𝒰 ⥤ 𝒴.val.obj := U.iteratedSliceBackward ⋙ c.sliceFunctor y
-  let Fst : TwoFibreProductOver p𝒰 𝒳.val.p 𝒴.val.p G F ⥤ 𝒰 :=
-    TwoFibreProductOver.fst p𝒰 𝒳.val.p 𝒴.val.p G F
-  have hFst : Fst.IsFiberedInGroupoids := fst_overMap_isFiberedInGroupoids B S hS f U G hG
-  let FstCan : TwoFibreProductOver p𝒰 𝒳.val.p 𝒴.val.p Gcan F ⥤ 𝒰 :=
-    TwoFibreProductOver.fst p𝒰 𝒳.val.p 𝒴.val.p Gcan F
-  have hFstCan : FstCan.IsFiberedInGroupoids :=
+  let Fst : CategoryTheory.TwoFibreProductOver p𝒰 𝒳.val.p 𝒴.val.p G F ⥤ 𝒰 :=
+    CategoryTheory.TwoFibreProductOver.fst p𝒰 𝒳.val.p 𝒴.val.p G F
+  have hFst : (CategoryTheory.Functor.IsFiberedInGroupoids Fst) := fst_overMap_isFiberedInGroupoids B S hS f U G hG
+  let FstCan : CategoryTheory.TwoFibreProductOver p𝒰 𝒳.val.p 𝒴.val.p Gcan F ⥤ 𝒰 :=
+    CategoryTheory.TwoFibreProductOver.fst p𝒰 𝒳.val.p 𝒴.val.p Gcan F
+  have hFstCan : (CategoryTheory.Functor.IsFiberedInGroupoids FstCan) :=
     fst_overMap_isFiberedInGroupoids B S hS f U Gcan (sliceFunctor_comp_p B S hS c U y)
-  have hsetoid : Fst.IsFiberedInSetoids := fst_isFiberedInSetoids_of_faithful
-    p𝒰 𝒳.val.p 𝒴.val.p G F (CatFiberedInGroupoids.homFunctor_comp_p f) hFst hfaithful
-  let Pcat : CatFiberedInGroupoids 𝒰 := ⟨BasedCategory.ofFunctor Fst, hFst⟩
+  have hsetoid : (CategoryTheory.Functor.IsFiberedInSetoids Fst) := fst_isFiberedInSetoids_of_faithful
+    p𝒰 𝒳.val.p 𝒴.val.p G F (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) hFst hfaithful
+  let Pcat : CategoryTheory.CatFiberedInGroupoids 𝒰 := ⟨BasedCategory.ofFunctor Fst, hFst⟩
   obtain ⟨Fspace, hspace, e, he⟩ := hy
   let : Fst.IsFibered := hFst.isFibered
   let : FstCan.IsFibered := hFstCan.isFibered
   have hiso := isoClassPresheafIsoOfMutuallyInverseOnObjects
     Fst FstCan hFst hFstCan
-    (TwoFibreProductOver.reindex α hα)
-    (TwoFibreProductOver.reindex_comp_fst α hα)
-    (TwoFibreProductOver.reindexSymm α hα)
-    (TwoFibreProductOver.reindexSymm_comp_fst α hα)
-    (TwoFibreProductOver.reindexSymm_reindex_obj α hα)
-    (TwoFibreProductOver.reindex_reindexSymm_obj α hα)
-  let i : FstCan.isoClassPresheaf ≅ U.iteratedSliceBackward.op ⋙
-      PairIsoClass.presheaf F c y 𝒳.property 𝒴.property
-        (CatFiberedInGroupoids.homFunctor_comp_p f) :=
+    (CategoryTheory.TwoFibreProductOver.reindex α hα)
+    (CategoryTheory.TwoFibreProductOver.reindex_comp_fst α hα)
+    (CategoryTheory.TwoFibreProductOver.reindexSymm α hα)
+    (CategoryTheory.TwoFibreProductOver.reindexSymm_comp_fst α hα)
+    (CategoryTheory.TwoFibreProductOver.reindexSymm_reindex_obj α hα)
+    (CategoryTheory.TwoFibreProductOver.reindex_reindexSymm_obj α hα)
+  let i : (CategoryTheory.Functor.isoClassPresheaf FstCan) ≅ U.iteratedSliceBackward.op ⋙
+      CategoryTheory.PairIsoClass.presheaf F c y 𝒳.property 𝒴.property
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) :=
     baseChangeIsoClassPresheafIsoOfCompEq U.iteratedSliceBackward p𝒰 (Over.forget U)
       𝒳.val.p 𝒴.val.p (c.sliceFunctor y) F (Over.iteratedSliceBackward_forget U) hFstCan
-      (PairIsoClass.isFiberedInGroupoids _ c y 𝒳.property 𝒴.property
-        (CatFiberedInGroupoids.homFunctor_comp_p f))
+      (CategoryTheory.PairIsoClass.isFiberedInGroupoids _ c y 𝒳.property 𝒴.property
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f))
   let j := hiso ≪≫ i
   have hclassActual : AlgebraicGeometry.IsAlgebraicSpaceIsoClassPresheaf
       B U.left.obj U.left.property Pcat := by
@@ -757,14 +758,14 @@ algebraic space over that scheme. -/
 @[stacks 02ZY]
 public theorem isRepresentableByAlgebraicSpaces_iff_associatedMap
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (AlgebraicGeometry.BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
-    (c : 𝒴.val.p.ChoiceOfPullbacks) :
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks 𝒴.val.p)) :
     AlgebraicGeometry.IsRepresentableByAlgebraicSpaces B S hS f.hom ↔
       ((∀ U : AlgebraicGeometry.BigFppfOver B S hS,
         (Stacks.RepresentableMorphism.inducedFiberFunctor 𝒳.val.p 𝒴.val.p
-          (CatFiberedInGroupoids.homFunctor f)
-          (CatFiberedInGroupoids.homFunctor_comp_p f) U).Faithful) ∧
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) U).Faithful) ∧
         (∀ (U : AlgebraicGeometry.BigFppfOver B S hS) (y : 𝒴.val.p.Fiber U),
           IsAlgebraicSpacePairIsoClassPresheaf B S hS f c U y)) := by
   constructor
@@ -777,7 +778,7 @@ public theorem isRepresentableByAlgebraicSpaces_iff_associatedMap
       dsimp [G']
       rw [Functor.assoc, hG]
       exact map_eq_forget_iteratedSlice U.hom
-    let y := Functor.ChoiceOfPullbacks.sliceObj G' hG'
+    let y := CategoryTheory.Functor.ChoiceOfPullbacks.sliceObj G' hG'
     obtain ⟨α, hα⟩ := exists_iso_sliceFunctor_isHomLift B S hS c U G hG hG'
     obtain ⟨Fspace, hspace, hEquiv⟩ := isRepresentableByAlgebraicSpace_fst_of_isHomLift_iso
       B S hS f c h.1 U y (h.2 U y) G hG α hα
@@ -786,3 +787,4 @@ public theorem isRepresentableByAlgebraicSpaces_iff_associatedMap
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -22,7 +22,8 @@ Tags covered: 08M0.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe w v u v' u'
 
@@ -53,3 +54,4 @@ def IsClosedImmersion (f : MorphismOfTopoi (Sheaf K (Type w)) (Sheaf J (Type w))
   f.IsEmbedding ∧ IsClosedSubtopos J f.pushforward.essImage
 
 end MorphismOfTopoi
+end Stacks

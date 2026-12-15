@@ -34,6 +34,7 @@ In a distinguished triangle `R ⟶ E ⟶ E' ⟶ R[1]` the object `E'` then has `
 * [Stacks Project, Tag 08HB](https://stacks.math.columbia.edu/tag/08HB)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -43,13 +44,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance 10000] HasDerivedCategory.standard smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective smallEtaleRingedSite_hasSheafify_over
@@ -114,9 +116,9 @@ theorem isWeakSerre_quasicoherentSheaves_smallEtaleRingedSite :
     WeakSerre.IsWeakSerre (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))) := by
   have := isWeakSerreClass_quasicoherentSheaves B S hS ⟨F, hF⟩
-  refine ⟨inferInstance, ObjectProperty.exists_prop_of_isWeakSerreClass _,
+  refine ⟨inferInstance, CategoryTheory.ObjectProperty.exists_prop_of_isWeakSerreClass _,
     fun E h₀ h₁ h₃ h₄ => ?_⟩
-  exact ObjectProperty.prop_mid_of_exact₄ (ObjectProperty.prop_obj₂_of_exact _)
+  exact CategoryTheory.ObjectProperty.prop_mid_of_exact₄ (CategoryTheory.ObjectProperty.prop_obj₂_of_exact _)
     E.zero₀ E.zero₁ E.zero₂ E.exact₁ E.exact₂ E.exact₃ h₀ h₁ h₃ h₄
 
 /-- In a distinguished triangle of `D(𝒪_F)` whose first two vertices have quasi-coherent
@@ -160,7 +162,7 @@ private theorem mem_supportOfSheaf_homology_mapDerivedCategory_iff {X Y : Algebr
       pointsMap B S hS X.obj f.hom y ∈ supportOfSheaf B S hS Y.obj ((SheafOfModules.toSheaf _).obj
         ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS Y.obj Y.property) i).obj F)) := by
   exact (Set.ext_iff.1 (supportOfSheaf_eq_of_iso B S hS X
-    (((etaleModulePullback B S hS f hf).mapDerivedCategoryHomologyIso i).app F)) y).trans
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback B S hS f hf) i)).app F)) y).trans
     (Set.ext_iff.1 (supportOfSheaf_toSheaf_etaleModulePullback B S hS f hf _) y)
 
 /-- **Support on an elementary distinguished square is tested on its two members**: an object
@@ -390,7 +392,7 @@ theorem exists_approximation_step (T : Set (points B S hS W.obj))
   · -- the amplitude over `U` drops
     have hEU0 : ∀ j : ℤ, t < j → IsZero ((DerivedCategory.homologyFunctor _ j).obj EU.obj) := by
       intro j hj
-      refine IsZero.of_iso ?_ (((edsRestrictOpen B S hS hsq).mapDerivedCategoryHomologyIso j).app
+      refine IsZero.of_iso ?_ (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (edsRestrictOpen B S hS hsq) j)).app
         E.obj)
       refine (isZero_etaleModulePullback_iff_disjoint_supportOfSheaf B S hS
         (edsOpenHom B S hS hsq) (isEtale_edsOpenHom B S hS hsq) _).2 ?_
@@ -400,7 +402,7 @@ theorem exists_approximation_step (T : Set (points B S hS W.obj))
     refine cohomologySupportedOnFrom_compl_range_of_isZero B S hS (edsOpenHom B S hS hsq)
       (isEtale_edsOpenHom B S hS hsq) t Z fun i hi => ?_
     refine IsZero.of_iso ?_
-      (((edsRestrictOpen B S hS hsq).mapDerivedCategoryHomologyIso i).app Z).symm
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (edsRestrictOpen B S hS hsq) i)).app Z).symm
     have hTriO := O.map_distinguished _ hTri
     have hR0 : IsZero ((DerivedCategory.homologyFunctor _ (i + 1)).obj (O.obj R)) :=
       (isZero_homology_biprod_shift B S hS P (i + 1) (hP0 _ (by omega))
@@ -420,3 +422,5 @@ theorem exists_approximation_step (T : Set (points B S hS W.obj))
 end Square
 
 end AlgebraicGeometry.Space
+end
+end Stacks

@@ -46,9 +46,10 @@ descent needs, and it is the composite of the four naturality statements of the 
 * [Stacks Project, Tag 0A63](https://stacks.math.columbia.edu/tag/0A63)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory
 open CochainComplex.DerivedTensor StacksDraft.DerivedHom
 
 universe u
@@ -86,11 +87,11 @@ public abbrev overRingData : DerivedHomAdjunction (R := A) :=
   derivedHomAdjunctionOverRing.{u, 0, u + 1} A
 
 variable {A}
-variable (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat)
+variable (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
 
 include hP in
 /-- Restriction of scalars along the canonical ring isomorphism preserves K-flatness. -/
-public theorem kFlat_liftComplex : ((liftComplex A).obj P).KFlat :=
+public theorem kFlat_liftComplex : (Stacks.CochainComplex.KFlat ((liftComplex A).obj P)) :=
   isKFlat_restrictScalars_of_ringEquiv (ULift.ringEquiv.{u, 0} (R := A)) P hP
 
 /-- **The K-flat comparison for the tensor product of the canonical tensor--Hom adjunction
@@ -235,7 +236,7 @@ end Bridge
 
 section Descent
 
-variable {A : Type u} [CommRing A] (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat)
+variable {A : Type u} [CommRing A] (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
 
 /-- The K-flat comparison read at an object isomorphic to `Q P`. -/
 public def tensorOverRingIsoOf (M : DerivedCategory (ModuleCat.{u} A))
@@ -397,3 +398,4 @@ end Descent
 end Deformation.Artin
 
 end
+end Stacks

@@ -60,12 +60,13 @@ germ layer duplicates the public `TautologicalSectionLinear`: importing it here 
 * [Stacks Project, Tag 01CY](https://stacks.math.columbia.edu/tag/01CY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace Opposite
 open Stacks.SheafOfModules Stacks.SheafOfModules.TensorStalkRingedSpace
 open Stacks.AlgebraicGeometry.ProjStalkGlobalSections
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -91,7 +92,7 @@ local ring there. Every slot of a tensor of tautological sections contributes it
 this one homomorphism, which is what lets the slots' ratios be multiplied. -/
 public def scalarGerm {T : Scheme.{u}} (τ : T ⟶ Spec (.of k)) (t : T) :
     k →+* ringStalk T.toRingedSpace t :=
-  (ringGerm T.toRingedSpace t ⊤ (Opens.mem_top t)).comp
+  (TensorStalkRingedSpace.ringGerm T.toRingedSpace t ⊤ (Opens.mem_top t)).comp
     ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ τ.appTop).hom
 
 /-- A nonzero constant has unit germ: a nonzero element of a field has unit image under any ring
@@ -102,7 +103,7 @@ public theorem isUnit_scalarGerm {T : Scheme.{u}} (τ : T ⟶ Spec (.of k)) (t :
 
 /-- The germ of the constant function `r` is the value at `r` of the germ homomorphism. -/
 public theorem ringGerm_scalarTop {T : Scheme.{u}} (τ : T ⟶ Spec (.of k)) (t : T) (r : k) :
-    ringGerm T.toRingedSpace t ⊤ (Opens.mem_top t) (scalarTop k τ r) = scalarGerm k τ t r := rfl
+    TensorStalkRingedSpace.ringGerm T.toRingedSpace t ⊤ (Opens.mem_top t) (scalarTop k τ r) = scalarGerm k τ t r := rfl
 
 /-- Constants are compatible with pullback: the pullback of the constant `r` along a morphism of
 schemes over `Spec k` is the constant `r`. -/
@@ -727,3 +728,4 @@ end Closed
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

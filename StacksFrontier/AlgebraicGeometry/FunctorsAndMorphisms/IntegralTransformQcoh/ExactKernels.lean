@@ -73,10 +73,11 @@ transform is being computed.
 * [Stacks Project, Tag 0GMU](https://stacks.math.columbia.edu/tag/0GMU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -110,22 +111,22 @@ theorem exactLinearCoproductFunctor_le_rightExactLinearCoproductFunctor :
 `X`. -/
 def integralTransformIntegrand
     (K : (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) :
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) :
     (SheafOfModules.isQuasicoherent X.left.ringCatSheaf).FullSubcategory ⥤
-      (pullback X.hom Y.hom).Modules :=
+      (Limits.pullback X.hom Y.hom).Modules :=
   ObjectProperty.ι (SheafOfModules.isQuasicoherent X.left.ringCatSheaf) ⋙
     Scheme.Modules.pullback (pullback.fst X.hom Y.hom) ⋙
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
-      ⟨(pullback X.hom Y.hom).presheaf,
-        Presheaf.isSheaf_of_isSheaf_comp _ ((pullback X.hom Y.hom).presheaf)
+      ⟨(Limits.pullback X.hom Y.hom).presheaf,
+        Presheaf.isSheaf_of_isSheaf_comp _ ((Limits.pullback X.hom Y.hom).presheaf)
           (forget₂ CommRingCat RingCat)
-              ((pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj (K.obj))
+              ((Limits.pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj (K.obj))
 
 /-- The pullback--tensor--pushforward formula of Tag 0FZB is the integrand followed by direct
 image along the second projection. -/
 theorem integralTransformIntegrand_comp_pushforward
     (K : (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) :
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) :
     integralTransformIntegrand R X Y K ⋙
         Scheme.Modules.pushforward (pullback.snd X.hom Y.hom) =
       integralTransformFormula R X Y K.obj := rfl
@@ -136,7 +137,7 @@ conditions of the tag when `K` is flat over `X` and the positive higher direct i
 def integralTransformExactKernel :
     ObjectProperty
       ((SheafOfModules.isQuasicoherent
-        (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) :=
+        (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) :=
   fun K =>
     IsFlatOver (pullback.fst X.hom Y.hom).toLRSHom.toShHom K.obj ∧
       ∀ (F : (SheafOfModules.isQuasicoherent X.left.ringCatSheaf).FullSubcategory) (q : ℕ),
@@ -152,59 +153,59 @@ on `X ×_R Y`; this is Tag 0GMU, after the symmetry of the tensor product and th
 the quasi-coherent modules, both of which are exact. -/
 theorem exactFunctor_integralTransformIntegrand
     (K : (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
     (hK : IsFlatOver (pullback.fst X.hom Y.hom).toLRSHom.toShHom K.obj) :
     exactFunctor _ _ (integralTransformIntegrand R X Y K) := by
-  have h : exactFunctor X.left.Modules (pullback X.hom Y.hom).Modules
+  have h : exactFunctor X.left.Modules (Limits.pullback X.hom Y.hom).Modules
       (Scheme.Modules.pullback (pullback.fst X.hom Y.hom) ⋙
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
-          ⟨(pullback X.hom Y.hom).presheaf,
-            Presheaf.isSheaf_of_isSheaf_comp _ ((pullback X.hom Y.hom).presheaf)
-              (forget₂ CommRingCat RingCat) ((pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj
+          ⟨(Limits.pullback X.hom Y.hom).presheaf,
+            Presheaf.isSheaf_of_isSheaf_comp _ ((Limits.pullback X.hom Y.hom).presheaf)
+              (forget₂ CommRingCat RingCat) ((Limits.pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj
               (K.obj))) :=
     (exactFunctor _ _).prop_of_iso
       (Functor.isoWhiskerLeft (Scheme.Modules.pullback (pullback.fst X.hom Y.hom))
         ((Stacks.SheafOfModules.TensorPower.tensorLeftIsoTensorRight
-          ((pullback X.hom Y.hom)).presheaf ((pullback X.hom Y.hom)).ringCatSheaf.property
+          ((Limits.pullback X.hom Y.hom)).presheaf ((Limits.pullback X.hom Y.hom)).ringCatSheaf.property
           (K.obj)))).symm
       (Stacks.SheafOfModules.pullbackTensorFunctor_exact
         (pullback.fst X.hom Y.hom).toLRSHom.toShHom K.obj hK)
   have hlim : PreservesFiniteLimits
       (Scheme.Modules.pullback (pullback.fst X.hom Y.hom) ⋙
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
-          ⟨(pullback X.hom Y.hom).presheaf,
-            Presheaf.isSheaf_of_isSheaf_comp _ ((pullback X.hom Y.hom).presheaf)
-              (forget₂ CommRingCat RingCat) ((pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj
+          ⟨(Limits.pullback X.hom Y.hom).presheaf,
+            Presheaf.isSheaf_of_isSheaf_comp _ ((Limits.pullback X.hom Y.hom).presheaf)
+              (forget₂ CommRingCat RingCat) ((Limits.pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj
               (K.obj))) := ((exactFunctor_iff _).mp h).1
   have hcolim : PreservesFiniteColimits
       (Scheme.Modules.pullback (pullback.fst X.hom Y.hom) ⋙
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
-          ⟨(pullback X.hom Y.hom).presheaf,
-            Presheaf.isSheaf_of_isSheaf_comp _ ((pullback X.hom Y.hom).presheaf)
-              (forget₂ CommRingCat RingCat) ((pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj
+          ⟨(Limits.pullback X.hom Y.hom).presheaf,
+            Presheaf.isSheaf_of_isSheaf_comp _ ((Limits.pullback X.hom Y.hom).presheaf)
+              (forget₂ CommRingCat RingCat) ((Limits.pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj
               (K.obj))) := ((exactFunctor_iff _).mp h).2
   refine (exactFunctor_iff _).mpr ⟨?_, ?_⟩
   · exact @comp_preservesFiniteLimits _ _ _ _ _ _
       (ObjectProperty.ι (SheafOfModules.isQuasicoherent X.left.ringCatSheaf))
       (Scheme.Modules.pullback (pullback.fst X.hom Y.hom) ⋙
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
-          ⟨(pullback X.hom Y.hom).presheaf,
-            Presheaf.isSheaf_of_isSheaf_comp _ ((pullback X.hom Y.hom).presheaf)
-              (forget₂ CommRingCat RingCat) ((pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj
+          ⟨(Limits.pullback X.hom Y.hom).presheaf,
+            Presheaf.isSheaf_of_isSheaf_comp _ ((Limits.pullback X.hom Y.hom).presheaf)
+              (forget₂ CommRingCat RingCat) ((Limits.pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj
               (K.obj))) inferInstance hlim
   · exact @comp_preservesFiniteColimits _ _ _ _ _ _
       (ObjectProperty.ι (SheafOfModules.isQuasicoherent X.left.ringCatSheaf))
       (Scheme.Modules.pullback (pullback.fst X.hom Y.hom) ⋙
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
-          ⟨(pullback X.hom Y.hom).presheaf,
-            Presheaf.isSheaf_of_isSheaf_comp _ ((pullback X.hom Y.hom).presheaf)
-              (forget₂ CommRingCat RingCat) ((pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj
+          ⟨(Limits.pullback X.hom Y.hom).presheaf,
+            Presheaf.isSheaf_of_isSheaf_comp _ ((Limits.pullback X.hom Y.hom).presheaf)
+              (forget₂ CommRingCat RingCat) ((Limits.pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj
               (K.obj))) inferInstance hcolim
 
 /-- The integrand preserves zero morphisms: it preserves initial objects, being right exact. -/
 theorem preservesZeroMorphisms_integralTransformIntegrand
     (K : (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
     (hK : IsFlatOver (pullback.fst X.hom Y.hom).toLRSHom.toShHom K.obj) :
     (integralTransformIntegrand R X Y K).PreservesZeroMorphisms := by
   have hcolim : PreservesFiniteColimits (integralTransformIntegrand R X Y K) :=
@@ -220,7 +221,7 @@ exact, and direct image along the second projection, being a right adjoint, pres
 limits. -/
 theorem preservesFiniteLimits_integralTransformFormula
     (K : (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
     (hK : IsFlatOver (pullback.fst X.hom Y.hom).toLRSHom.toShHom K.obj) :
     PreservesFiniteLimits (integralTransformFormula R X Y K.obj) := by
   have hint : PreservesFiniteLimits (integralTransformIntegrand R X Y K) :=
@@ -234,7 +235,7 @@ theorem preservesFiniteLimits_integralTransformFormula
 is and the inclusion of the quasi-coherent modules of the target is. -/
 theorem additive_integralTransformFormula [CompactSpace X.left] [QuasiSeparatedSpace X.left]
     (K : (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) :
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory) :
     (integralTransformFormula R X Y K.obj).Additive := by
   have hiota : (ObjectProperty.ι
       (SheafOfModules.isQuasicoherent Y.left.ringCatSheaf)).Additive := ⟨by intros; rfl⟩
@@ -270,7 +271,7 @@ image along the second projection keeps it short exact. -/
 theorem preservesFiniteColimits_integralTransformFormula
     [CompactSpace X.left] [QuasiSeparatedSpace X.left]
     (K : (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
     (hK : integralTransformExactKernel R X Y K) :
     PreservesFiniteColimits (integralTransformFormula R X Y K.obj) := by
   have hadd : (integralTransformFormula R X Y K.obj).Additive :=
@@ -299,7 +300,7 @@ vanishing of the first higher direct image, through the long exact sequence. -/
 theorem exactLinearCoproductFunctor_quasicoherentIntegralTransform
     [CompactSpace X.left] [QuasiSeparatedSpace X.left]
     (K : (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
     (hK : integralTransformExactKernel R X Y K) :
     exactLinearCoproductFunctor R X Y (quasicoherentIntegralTransform R X Y K) := by
   refine ⟨⟨quasicoherentIntegralTransform_additive R X Y K,
@@ -344,3 +345,4 @@ def integralTransformExactKernelFunctor
 end AlgebraicGeometry
 
 end
+end Stacks

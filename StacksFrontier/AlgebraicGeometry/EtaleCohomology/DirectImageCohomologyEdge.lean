@@ -52,8 +52,8 @@ sequences of `Ext`, and the five lemma, with the degree-`q` case for `I` and `Q`
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -64,9 +64,9 @@ universe u v w
 namespace Stacks.EtaleCohomology
 
 variable {X Y : Scheme.{u}} (i : Y ⟶ X)
-  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+  [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
     HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
-  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
+  [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
     HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
 
 /-- **The edge map** `H ^ q (X_étale, i_* B) ⟶ H ^ q (Y_étale, B)` for `i : Y ⟶ X`: restriction
@@ -81,7 +81,7 @@ def etaleCohomologyDirectImageEdge (B : Sheaf Y.smallEtaleTopology AddCommGrpCat
 restriction of `x` along `i`. -/
 theorem etaleCohomologyDirectImageEdge_apply
     (B : Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) (q : ℕ)
-    (x : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (x : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       Sheaf.H.{w} ((etaleAbelianDirectImage.{u, v} i).obj B) q) :
     etaleCohomologyDirectImageEdge.{u, v, w} i B q x =
       Sheaf.H.map ((etaleAbelianInverseImageDirectImageAdj.{u, v} i).counit.app B) q
@@ -91,7 +91,7 @@ theorem etaleCohomologyDirectImageEdge_apply
 /-- **The edge map is natural in the sheaf.** -/
 theorem etaleCohomologyDirectImageEdge_map
     {B B' : Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}} (g : B ⟶ B') (q : ℕ)
-    (x : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (x : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       Sheaf.H.{w} ((etaleAbelianDirectImage.{u, v} i).obj B) q) :
     etaleCohomologyDirectImageEdge.{u, v, w} i B' q
         (Sheaf.H.map ((etaleAbelianDirectImage.{u, v} i).map g) q x) =
@@ -107,10 +107,10 @@ theorem etaleCohomologyDirectImageEdge_map
 `Y_étale` whose direct image is again short exact. -/
 theorem etaleCohomologyDirectImageEdge_comp_extClass
     {S : ShortComplex (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})}
-    (hS : S.ShortExact) (hS' : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hS : S.ShortExact) (hS' : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       (S.map (etaleAbelianDirectImage.{u, v} i)).ShortExact)
     (q r : ℕ) (hqr : q + 1 = r)
-    (x : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (x : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       Sheaf.H.{w} ((etaleAbelianDirectImage.{u, v} i).obj S.X₃) q) :
     etaleCohomologyDirectImageEdge.{u, v, w} i S.X₁ r (x.comp hS'.extClass hqr) =
       (etaleCohomologyDirectImageEdge.{u, v, w} i S.X₃ q x).comp hS.extClass hqr :=
@@ -172,12 +172,12 @@ with `I` injective, whose direct image is short exact. If the edge map is surjec
 bijective for `Q` in degree `n`, it is bijective for `B` in degree `n + 1`. -/
 theorem bijective_etaleCohomologyDirectImageEdge_succ
     {S : ShortComplex (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})}
-    (hS : S.ShortExact) (hS' : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hS : S.ShortExact) (hS' : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       (S.map (etaleAbelianDirectImage.{u, v} i)).ShortExact)
     [Injective S.X₂] [Injective ((etaleAbelianDirectImage.{u, v} i).obj S.X₂)] (n : ℕ)
-    (h₂ : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (h₂ : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       Function.Surjective (etaleCohomologyDirectImageEdge.{u, v, w} i S.X₂ n))
-    (h₃ : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (h₃ : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       Function.Bijective (etaleCohomologyDirectImageEdge.{u, v, w} i S.X₃ n)) :
     Function.Bijective (etaleCohomologyDirectImageEdge.{u, v, w} i S.X₁ (n + 1)) :=
   by
@@ -200,16 +200,16 @@ theorem bijective_etaleCohomologyDirectImageEdge_succ
     obtain ⟨z', rfl⟩ := h₃.2 z
     exact ⟨z'.comp hS'.extClass rfl, hc₂ z'⟩
 
-omit [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+omit [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
     HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
-  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
+  [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
     HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})] in
 /-- The direct image of a short exact sequence `0 ⟶ S.X₁ ⟶ S.X₂ ⟶ S.X₃ ⟶ 0` is short exact when
 `R¹ i_* S.X₁` vanishes. -/
 private theorem shortExact_map_etaleAbelianDirectImage
     {S : ShortComplex (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})}
     (hS : S.ShortExact)
-    (h : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (h : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       IsZero (((etaleAbelianDirectImage.{u, v} i).rightDerived 1).obj S.X₁)) :
     (S.map (etaleAbelianDirectImage.{u, v} i)).ShortExact :=
   by

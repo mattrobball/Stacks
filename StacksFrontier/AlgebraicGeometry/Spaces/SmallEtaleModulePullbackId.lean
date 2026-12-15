@@ -111,16 +111,18 @@ unavailable; see the implementation notes of
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The direct image of sheaves of sets along an identity -/
 
@@ -248,7 +250,7 @@ theorem structureSharpRanSet_id (X : AlgebraicSpaces B S hS) :
     structureSharpRanSet B S hS (𝟙 X) ≫
         (smallEtaleDirectImageRanIdIso B S hS X).hom.app (structureSetSheaf B S hS X) =
       𝟙 (structureSetSheaf B S hS X) := by
-  refine Sheaf.hom_ext_sections (fun W x ↦ ?_)
+  refine CategoryTheory.Sheaf.hom_ext_sections (fun W x ↦ ?_)
   obtain ⟨V⟩ := W
   exact (smallEtaleDirectImageRanIdIso_hom_app_apply B S hS X (structureSetSheaf B S hS X) V
       (structureMapApp B S hS (𝟙 X) V x)).trans
@@ -345,3 +347,4 @@ attribute [local instance] reflectsIsomorphisms_modulePullback_id
 end AlgebraicGeometry.Space
 
 end
+end Stacks

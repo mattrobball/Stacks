@@ -53,7 +53,7 @@ private theorem isIso_derivedBaseChangeMap_of_iso_horiz {A B C D : Scheme.{u}} (
     (a : A ⟶ C) (b : B ⟶ D) (k : C ⟶ D) [IsIso i] [IsIso k] (w : i ≫ b = a ≫ k)
     (E : DerivedCategory (SheafOfModules.{u} (structureSheafRing B.toSheafedSpace))) :
     IsIso (derivedBaseChangeMap i.toLRSHom.toShHom a.toLRSHom.toShHom b.toLRSHom.toShHom
-      k.toLRSHom.toShHom (comp_toShHom_of_comm w) E) :=
+      k.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm w) E) :=
   isIso_derivedBaseChangeMap_of_isOpenImmersions _ _ _ _
     (isPullback_toShHom_of_isOpenImmersion i a b k (IsPullback.of_horiz_isIso ⟨w⟩)) E
 
@@ -71,23 +71,23 @@ theorem isIso_comp_of_isIso_comp_of_iso {Z₁ Z₁' T₁ T₁' Z₂ Z₂' T₂ T
     (E' : DerivedCategory (SheafOfModules.{u} (structureSheafRing Z₁'.toSheafedSpace)))
     (ψ : (derivedPullback gZ₁.toLRSHom.toShHom).obj E ⟶ E')
     (h : IsIso (derivedBaseChangeMap gZ₂.toLRSHom.toShHom fZ₂'.toLRSHom.toShHom
-        fZ₂.toLRSHom.toShHom gT₂.toLRSHom.toShHom (comp_toShHom_of_comm hq₂)
+        fZ₂.toLRSHom.toShHom gT₂.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm hq₂)
         ((derivedPullback iZ.toLRSHom.toShHom).obj E) ≫
       (derivedPushforward fZ₂'.toLRSHom.toShHom).map
         (pullDatum gZ₂.toLRSHom.toShHom iZ'.toLRSHom.toShHom iZ.toLRSHom.toShHom
-          gZ₁.toLRSHom.toShHom (comp_toShHom_of_comm hg) E E' ψ))) :
+          gZ₁.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm hg) E E' ψ))) :
     IsIso (derivedBaseChangeMap gZ₁.toLRSHom.toShHom fZ₁'.toLRSHom.toShHom fZ₁.toLRSHom.toShHom
-        gT₁.toLRSHom.toShHom (comp_toShHom_of_comm hq₁) E ≫
+        gT₁.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm hq₁) E ≫
       (derivedPushforward fZ₁'.toLRSHom.toShHom).map ψ) := by
   have := isIso_derivedBaseChangeMap_of_iso_horiz iZ fZ₂ fZ₁ iT h₁ E
   have := isIso_derivedBaseChangeMap_of_iso_horiz iZ' fZ₂' fZ₁' iT' h₂ E'
   exact isIso_of_isIso_derivedPullback_map iT' _
     (isIso_derivedPullback_map_comp_of_chart gZ₁.toLRSHom.toShHom fZ₁'.toLRSHom.toShHom
-      fZ₁.toLRSHom.toShHom gT₁.toLRSHom.toShHom (comp_toShHom_of_comm hq₁) iZ.toLRSHom.toShHom
+      fZ₁.toLRSHom.toShHom gT₁.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm hq₁) iZ.toLRSHom.toShHom
       iZ'.toLRSHom.toShHom fZ₂.toLRSHom.toShHom fZ₂'.toLRSHom.toShHom gZ₂.toLRSHom.toShHom
-      gT₂.toLRSHom.toShHom iT.toLRSHom.toShHom iT'.toLRSHom.toShHom (comp_toShHom_of_comm hg)
-      (comp_toShHom_of_comm hq₂) (comp_toShHom_of_comm h₁) (comp_toShHom_of_comm h₂)
-      (comp_toShHom_of_comm hT) E E' ψ h)
+      gT₂.toLRSHom.toShHom iT.toLRSHom.toShHom iT'.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm hg)
+      (AlgebraicGeometry.comp_toShHom_of_comm hq₂) (AlgebraicGeometry.comp_toShHom_of_comm h₁) (AlgebraicGeometry.comp_toShHom_of_comm h₂)
+      (AlgebraicGeometry.comp_toShHom_of_comm hT) E E' ψ h)
 
 /-- The composition attached to a pulled-back datum depends on the two morphisms it is pulled
 back along only up to equality. -/
@@ -99,17 +99,17 @@ theorem isIso_comp_pullDatum_congr {W W' X X' T T' : Scheme.{u}} (gW : W' ⟶ W)
     (K' : DerivedCategory (SheafOfModules.{u} (structureSheafRing X'.toSheafedSpace)))
     (φ : (derivedPullback g'.toLRSHom.toShHom).obj K ⟶ K') :
     IsIso (derivedBaseChangeMap gW.toLRSHom.toShHom fW'.toLRSHom.toShHom fW.toLRSHom.toShHom
-        gT.toLRSHom.toShHom (comp_toShHom_of_comm hq)
+        gT.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm hq)
           ((derivedPullback e₁.toLRSHom.toShHom).obj K) ≫
       (derivedPushforward fW'.toLRSHom.toShHom).map
         (pullDatum gW.toLRSHom.toShHom e₁'.toLRSHom.toShHom e₁.toLRSHom.toShHom
-          g'.toLRSHom.toShHom (comp_toShHom_of_comm w₁) K K' φ)) ↔
+          g'.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm w₁) K K' φ)) ↔
     IsIso (derivedBaseChangeMap gW.toLRSHom.toShHom fW'.toLRSHom.toShHom fW.toLRSHom.toShHom
-        gT.toLRSHom.toShHom (comp_toShHom_of_comm hq)
+        gT.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm hq)
           ((derivedPullback e₂.toLRSHom.toShHom).obj K) ≫
       (derivedPushforward fW'.toLRSHom.toShHom).map
         (pullDatum gW.toLRSHom.toShHom e₂'.toLRSHom.toShHom e₂.toLRSHom.toShHom
-          g'.toLRSHom.toShHom (comp_toShHom_of_comm w₂) K K' φ)) := by
+          g'.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm w₂) K K' φ)) := by
   subst h h'
   rfl
 
@@ -132,19 +132,19 @@ theorem repGood_of_chart (sq : IsPullback g' f' f g) (V : S.Opens) (V' : S'.Open
     (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toSheafedSpace)))
     (K' : DerivedCategory (SheafOfModules.{u} (structureSheafRing X'.toSheafedSpace)))
     (φ : (derivedPullback g'.toLRSHom.toShHom).obj K ⟶ K')
-    (H : let ch := BaseChangeChart.ofAffineOpens sq U V V' hU hV hV' hUV hle
+    (H : let ch := AlgebraicGeometry.BaseChangeChart.ofAffineOpens sq U V V' hU hV hV' hUV hle
       IsIso (derivedBaseChangeMap (Spec.map ch.c).toLRSHom.toShHom
           (Spec.map ch.d).toLRSHom.toShHom (Spec.map ch.a).toLRSHom.toShHom
           (Spec.map ch.b).toLRSHom.toShHom
-          (comp_toShHom_of_comm (isPullback_SpecMap_of_isPushout _ _ _ _ ch.isPushout).w)
+          (AlgebraicGeometry.comp_toShHom_of_comm (isPullback_SpecMap_of_isPushout _ _ _ _ ch.isPushout).w)
           ((derivedPullback ch.incU.toLRSHom.toShHom).obj K) ≫
         (derivedPushforward (Spec.map ch.d).toLRSHom.toShHom).map
           (pullDatum (Spec.map ch.c).toLRSHom.toShHom ch.incU'.toLRSHom.toShHom
-            ch.incU.toLRSHom.toShHom g'.toLRSHom.toShHom (comp_toShHom_of_comm ch.wU'U.symm)
+            ch.incU.toLRSHom.toShHom g'.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm ch.wU'U.symm)
             K K' φ))) :
     repGood% f f' g' V.ι V'.ι (g.resLE V V' hle) K K' φ U := by
   intro Z Z' j j' fZ fZ' gZ _ _ hr hf hf' hg hq
-  let ch := BaseChangeChart.ofAffineOpens sq U V V' hU hV hV' hUV hle
+  let ch := AlgebraicGeometry.BaseChangeChart.ofAffineOpens sq U V V' hU hV hV' hUV hle
   have := ch.isOpenImmersion_incU
   have := ch.isOpenImmersion_incV
   have := ch.isOpenImmersion_incV'
@@ -180,7 +180,7 @@ theorem repGood_of_chart (sq : IsPullback g' f' f g) (V : S.Opens) (V' : S'.Open
   refine (isIso_bc_iff_of_iso _ _ _ _ _ _ _ _ _
     (pullDatum_comp (Spec.map ch.c).toLRSHom.toShHom iZ'.toLRSHom.toShHom
       iZ.toLRSHom.toShHom gZ.toLRSHom.toShHom j'.toLRSHom.toShHom j.toLRSHom.toShHom
-      g'.toLRSHom.toShHom (comp_toShHom_of_comm hg₂) (comp_toShHom_of_comm hg) K K' φ)).2 ?_
+      g'.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm hg₂) (AlgebraicGeometry.comp_toShHom_of_comm hg) K K' φ)).2 ?_
   exact (isIso_comp_pullDatum_congr (Spec.map ch.c) (Spec.map ch.a) (Spec.map ch.d)
     (Spec.map ch.b) hsp.w g' hiZ.symm hiZ'.symm ch.wU'U.symm
     (by rw [← Category.assoc, hg₂, Category.assoc, hg, Category.assoc]) K K' φ).1 H

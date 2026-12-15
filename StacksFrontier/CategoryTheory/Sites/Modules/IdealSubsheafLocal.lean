@@ -54,7 +54,7 @@ conclude.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.AlgebraicGeometry
 
 universe w v₁ u₁ u v
 

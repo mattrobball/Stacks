@@ -36,30 +36,32 @@ These are inputs of the proof of [Stacks, Tag 0BF2](https://stacks.math.columbia
 * [Stacks Project, Tag 0BF2](https://stacks.math.columbia.edu/tag/0BF2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.HigherDirectImage Stacks.AffineProjectionFormula Stacks.RingedSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open RingedSpaceModuleAdjunction
-open AlgebraicGeometry.BottomRankStratum (comp_toLRSHom_toShHom)
+open _root_.Stacks.AlgebraicGeometry.BottomRankStratum (comp_toLRSHom_toShHom)
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
   (E : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
 
 /-- The morphism `X_{T'} ⟶ X_T` of base changes induced by `k : T' ⟶ T`. -/
-noncomputable abbrev descentBaseChangeMap {T T' : Scheme.{u}} (g : T ⟶ S) (k : T' ⟶ T) :
-    pullback f (k ≫ g) ⟶ pullback f g :=
+noncomputable abbrev descentBaseChangeMap {T T' : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (k : T' ⟶ T) :
+    Limits.pullback f (k ≫ g) ⟶ Limits.pullback f g :=
   pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ k)
     (by rw [pullback.condition, Category.assoc])
 
 /-- The pullback of `ℰ` to `X_{T'}` is the pullback along `X_{T'} ⟶ X_T` of its pullback to
 `X_T`. -/
-noncomputable def modulePullbackFstCompIso {T T' : Scheme.{u}} (g : T ⟶ S) (k : T' ⟶ T) :
+noncomputable def modulePullbackFstCompIso {T T' : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (k : T' ⟶ T) :
     (modulePullback (pullback.fst f (k ≫ g)).toLRSHom.toShHom).obj E ≅
       (modulePullback (descentBaseChangeMap f g k).toLRSHom.toShHom).obj
         ((modulePullback (pullback.fst f g).toLRSHom.toShHom).obj E) :=
@@ -69,7 +71,7 @@ noncomputable def modulePullbackFstCompIso {T T' : Scheme.{u}} (g : T ⟶ S) (k 
 
 /-- The pullback to `X_{T'}` of the pullback `k^*N` of a module on `T` is the pullback along
 `X_{T'} ⟶ X_T` of the pullback of `N` to `X_T`. -/
-noncomputable def modulePullbackSndCompIso {T T' : Scheme.{u}} (g : T ⟶ S) (k : T' ⟶ T)
+noncomputable def modulePullbackSndCompIso {T T' : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (k : T' ⟶ T)
     (N : SheafOfModules.{u} (structureSheafRing T.toRingedSpace)) :
     (modulePullback (pullback.snd f (k ≫ g)).toLRSHom.toShHom).obj
         ((modulePullback k.toLRSHom.toShHom).obj N) ≅
@@ -84,13 +86,13 @@ noncomputable def modulePullbackSndCompIso {T T' : Scheme.{u}} (g : T ⟶ S) (k 
 
 /-- `ℰ` is *free of rank `n` along* `g : T ⟶ S` when its pullback to `X_T` is the free module of
 rank `n`. -/
-def IsFreeAlong {T : Scheme.{u}} (g : T ⟶ S) (n : ℕ) : Prop :=
+def IsFreeAlong {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (n : ℕ) : Prop :=
   Nonempty ((modulePullback (pullback.fst f g).toLRSHom.toShHom).obj E ≅
-    SheafOfModules.free (R := structureSheafRing (pullback f g).toRingedSpace)
+    SheafOfModules.free (R := structureSheafRing (Limits.pullback f g).toRingedSpace)
       (ULift.{u} (Fin n)))
 
 /-- Freeness along `g` is inherited by every precomposite `k ≫ g`. -/
-theorem IsFreeAlong.comp {T T' : Scheme.{u}} {g : T ⟶ S} {n : ℕ} (h : IsFreeAlong f E g n)
+theorem IsFreeAlong.comp {T T' : AlgebraicGeometry.Scheme.{u}} {g : T ⟶ S} {n : ℕ} (h : IsFreeAlong f E g n)
     (k : T' ⟶ T) : IsFreeAlong f E (k ≫ g) n :=
   ⟨modulePullbackFstCompIso f E g k ≪≫
     (modulePullback (descentBaseChangeMap f g k).toLRSHom.toShHom).mapIso h.some ≪≫
@@ -100,7 +102,7 @@ theorem IsFreeAlong.comp {T T' : Scheme.{u}} {g : T ⟶ S} {n : ℕ} (h : IsFree
 then every point `t` of `T` has an open neighbourhood `V` along which `ℰ` is free of some finite
 rank: the descended module is free of finite rank on a neighbourhood of `t`, and so is its
 pullback to `X_V`. -/
-theorem DescendsFromBase.exists_isFreeAlong {T : Scheme.{u}} {g : T ⟶ S}
+theorem DescendsFromBase.exists_isFreeAlong {T : AlgebraicGeometry.Scheme.{u}} {g : T ⟶ S}
     (h : DescendsFromBase f E g) (t : T) :
     ∃ (V : T.Opens) (_ : t ∈ V) (n : ℕ), IsFreeAlong f E (V.ι ≫ g) n := by
   obtain ⟨N, hN, ⟨e⟩⟩ := h
@@ -126,7 +128,7 @@ theorem DescendsFromBase.exists_isFreeAlong {T : Scheme.{u}} {g : T ⟶ S}
 `a : T ⟶ U`, `ℰ` descends along `a ≫ φ` for `f` exactly when its pullback to `X ×_S U` descends
 along `a` for the base change `X ×_S U ⟶ U`: both base changes of `X` to `T` are identified by
 `pullbackLeftPullbackSndIso`. -/
-theorem descendsFromBase_comp_iff {U T : Scheme.{u}} (φ : U ⟶ S) (a : T ⟶ U) :
+theorem descendsFromBase_comp_iff {U T : AlgebraicGeometry.Scheme.{u}} (φ : U ⟶ S) (a : T ⟶ U) :
     DescendsFromBase f E (a ≫ φ) ↔
       DescendsFromBase (pullback.snd f φ)
         ((modulePullback (pullback.fst f φ).toLRSHom.toShHom).obj E) a := by
@@ -156,3 +158,4 @@ theorem descendsFromBase_comp_iff {U T : Scheme.{u}} (φ : U ⟶ S) (a : T ⟶ U
 end AlgebraicGeometry
 
 end
+end Stacks

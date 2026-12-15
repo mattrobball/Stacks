@@ -31,7 +31,7 @@ local half of the fibration step of the trace formula in any dimension, [Stacks,
 
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open CategoryTheory.FilteredDerived Stacks.Frobenius
+open _root_.Stacks.CategoryTheory.FilteredDerived Stacks.Frobenius
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -42,12 +42,12 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] moduleCat_hasLimitsOfSize etaleModules_ab5OfSize
 
 /-- The stalk functor at a geometric point `s`, on sheaves of `Λ`-modules on `X_étale`. -/
-abbrev geometricStalkFunctor (Λ : Type r) [Ring Λ] {X : Scheme.{u}} (s : GeometricPoint X) :
+abbrev geometricStalkFunctor (Λ : Type r) [Ring Λ] {X : Scheme.{u}} (s : AlgebraicGeometry.GeometricPoint X) :
     EtaleModules.{u, r} Λ X ⥤ ModuleCat.{max (u + 1) r} Λ :=
   (Scheme.pointSmallEtale s.hom).sheafFiber
 
 /-- The stalk at a geometric point `s` of a complex of sheaves of `Λ`-modules on `X_étale`. -/
-abbrev geometricStalkComplex (Λ : Type r) [Ring Λ] {X : Scheme.{u}} (s : GeometricPoint X)
+abbrev geometricStalkComplex (Λ : Type r) [Ring Λ] {X : Scheme.{u}} (s : AlgebraicGeometry.GeometricPoint X)
     (C : CochainComplex (EtaleModules.{u, r} Λ X) ℤ) :
     CochainComplex (ModuleCat.{max (u + 1) r} Λ) ℤ :=
   ((geometricStalkFunctor Λ s).mapHomologicalComplex (ComplexShape.up ℤ)).obj C
@@ -94,7 +94,7 @@ omit [Finite Λ] in
 `RΓ(Spec k̄, y^{-1} C)`. -/
 theorem stalkTrace_eq_frobeniusRestrictionCohomologyEndo_point {X : Scheme.{u}}
     (y : Spec (.of k) ⟶ X) (C : CochainComplex.Plus (EtaleModules.{u, 0} Λ X))
-    (hstalk : ∀ s : GeometricPoint (Spec (.of k)), StacksDraft.Perfect.IsPerfect
+    (hstalk : ∀ s : AlgebraicGeometry.GeometricPoint (Spec (.of k)), StacksDraft.Perfect.IsPerfect
       (DerivedCategory.Q.obj (geometricStalkComplex.{u, 0} Λ s
         ((etaleModuleInverseImage.{u, 0} Λ y).mapCochainComplexPlus.obj C).obj)))
     (hC₀ : StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
@@ -134,7 +134,7 @@ theorem stalkTrace_eq_frobeniusRestrictionCohomologyEndo_point {X : Scheme.{u}}
 theorem stalkTrace_directImage_eq_fibre {W P : Over (Spec (.of k))} (gb : W ⟶ P)
     [IsProper gb.left] (J : CochainComplex.Plus (EtaleModules.{u, 0} Λ W.left))
     (hJ : ∀ n, Injective (J.obj.X n)) (y : Spec (.of k) ⟶ P.left)
-    (hstalk : ∀ s : GeometricPoint (Spec (.of k)), StacksDraft.Perfect.IsPerfect
+    (hstalk : ∀ s : AlgebraicGeometry.GeometricPoint (Spec (.of k)), StacksDraft.Perfect.IsPerfect
       (DerivedCategory.Q.obj (geometricStalkComplex.{u, 0} Λ s
           ((etaleModuleInverseImage.{u, 0} Λ y).mapCochainComplexPlus.obj
             ((etaleModuleDirectImage.{u, 0} Λ gb.left).mapCochainComplexPlus.obj J)).obj)))
@@ -164,20 +164,20 @@ theorem stalkTrace_directImage_eq_fibre {W P : Over (Spec (.of k))} (gb : W ⟶ 
       (IsPullback.of_hasPullback gb.left y) (DerivedCategory.Q.obj J.obj) a)
   have : EnoughInjectives (EtaleModules.{u, 0} Λ (fibreOver gb y).left) :=
     etaleModules_enoughInjectives.{u, 0} Λ _
-  obtain ⟨T, ψ, hψ, hTi, -, -⟩ := Functor.exists_twist_lift_of_injectiveResolution
+  obtain ⟨T, ψ, hψ, hTi, -, -⟩ := CategoryTheory.Functor.exists_twist_lift_of_injectiveResolution
     (𝟭 (EtaleModules.{u, 0} Λ (fibreOver gb y).left))
     ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst gb.left y)).mapCochainComplexPlus.obj J) (𝟙 _)
-  let φ := Functor.baseChangeComp
+  let φ := CategoryTheory.Functor.baseChangeComp
     (etaleModuleDirectImage.{u, 0} Λ (pullback.snd gb.left y))
     (etaleModuleDirectImage.{u, 0} Λ gb.left) (etaleModuleInverseImage.{u, 0} Λ y)
     (etaleModuleInverseImage.{u, 0} Λ (pullback.fst gb.left y))
     (etaleModuleBaseChange Λ gb.left (pullback.snd gb.left y) y (pullback.fst gb.left y)
       pullback.condition.symm) J ψ
-  have : EnoughInjectives (EtaleModules.{u, 0} Λ (pullback gb.left y)) :=
+  have : EnoughInjectives (EtaleModules.{u, 0} Λ (Limits.pullback gb.left y)) :=
     etaleModules_enoughInjectives.{u, 0} Λ _
   have : EnoughInjectives (EtaleModules.{u, 0} Λ (Spec (.of k))) :=
     etaleModules_enoughInjectives.{u, 0} Λ _
-  have hφ : QuasiIso φ.hom := Functor.BaseChangeQuasiIsoAt.quasiIso_baseChangeComp
+  have hφ : QuasiIso φ.hom := CategoryTheory.Functor.BaseChangeQuasiIsoAt.quasiIso_baseChangeComp
     (etaleModuleDirectImage.{u, 0} Λ (pullback.snd gb.left y))
     (etaleModuleDirectImage.{u, 0} Λ gb.left) (etaleModuleInverseImage.{u, 0} Λ y)
     (etaleModuleInverseImage.{u, 0} Λ (pullback.fst gb.left y))

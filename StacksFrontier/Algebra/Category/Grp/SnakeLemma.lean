@@ -17,13 +17,16 @@ surjectivity of its last map under the corresponding hypotheses on the rows.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open CategoryTheory
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 namespace SnakeInput
+open scoped _root_.CategoryTheory.ShortComplex.SnakeInput
 
 /-- The snake lemma for abelian groups, with both of its "moreover" clauses. Given a commutative
 diagram of abelian groups with exact rows `L₁ = (X ⟶ Y ⟶ Z ⟶ 0)` and `L₂ = (0 ⟶ U ⟶ V ⟶ W)`,
@@ -35,7 +38,7 @@ surjective then `Coker β ⟶ Coker γ` is surjective. -/
 @[stacks 07JW "the full statement for abelian groups, including both \"moreover\" clauses \
 (Ker α → Ker β injective if X → Y is, Coker β → Coker γ surjective if V → W is); the exactness \
 part alone is Mathlib's `SnakeInput.snake_lemma`, for any abelian category"]
-theorem snake_lemma_addCommGrpCat (S : SnakeInput AddCommGrpCat.{u}) :
+theorem snake_lemma_addCommGrpCat (S : ShortComplex.SnakeInput AddCommGrpCat.{u}) :
     S.composableArrows.Exact ∧
       (Function.Injective S.L₁.f → Function.Injective S.L₀.f) ∧
       (Function.Surjective S.L₂.g → Function.Surjective S.L₃.g) := by
@@ -48,3 +51,4 @@ theorem snake_lemma_addCommGrpCat (S : SnakeInput AddCommGrpCat.{u}) :
 end SnakeInput
 
 end CategoryTheory.ShortComplex
+end Stacks

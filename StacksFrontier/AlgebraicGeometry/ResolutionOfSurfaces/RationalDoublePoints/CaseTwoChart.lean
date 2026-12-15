@@ -32,13 +32,15 @@ two-dimensional local ring in case II, the analysis of the source gives
 * [Stacks Project, Tag 0BGE](https://stacks.math.columbia.edu/tag/0BGE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing Polynomial
+open _root_.IsLocalRing _root_.Polynomial
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Integral closure -/
 
@@ -1006,3 +1008,4 @@ end ChartTwo
 end AlgebraicGeometry
 
 end
+end Stacks

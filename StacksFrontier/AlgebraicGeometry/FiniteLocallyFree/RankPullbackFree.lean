@@ -34,17 +34,19 @@ point of the image of `q`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace LocallyFreeRank
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace LocallyFreeRank
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The restriction of a sheaf of modules to an open on which it is free on the slice site is
 free on the same index type. -/
-def restrictIsoFreeOfOverIso {X : Scheme.{u}} (E : X.Modules) (V : X.Opens) (I : Type u)
+def restrictIsoFreeOfOverIso {X : AlgebraicGeometry.Scheme.{u}} (E : X.Modules) (V : X.Opens) (I : Type u)
     (e : SheafOfModules.free.{u} I ≅ (toRingSheafModule E).over V) :
-    (restrictFunctor V.ι).obj E ≅ SheafOfModules.free.{u} I :=
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj E ≅ SheafOfModules.free.{u} I :=
   letI := hasSheafify_overOpens V
   letI := wEqualsLocallyBijective_overOpens V
   restrictIsoFreeOfGeneratingSections E V
@@ -53,57 +55,58 @@ def restrictIsoFreeOfOverIso {X : Scheme.{u}} (E : X.Modules) (V : X.Opens) (I :
 
 /-- If `E` is free on `I` over an open `V`, then the pullback of `E` along `q` is free on `I`
 over the preimage of `V`. -/
-def restrictPullbackIsoFree {X T : Scheme.{u}} (E : X.Modules) (q : T ⟶ X) (V : X.Opens)
-    (I : Type u) (eV : (restrictFunctor V.ι).obj E ≅ SheafOfModules.free.{u} I) :
-    (restrictFunctor (q ⁻¹ᵁ V).ι).obj ((pullback q).obj E) ≅ SheafOfModules.free.{u} I :=
-  (restrictFunctorIsoPullback (q ⁻¹ᵁ V).ι).app _ ≪≫
-    (pullbackComp (q ⁻¹ᵁ V).ι q).app E ≪≫
-    (pullbackCongr (morphismRestrict_ι q V).symm).app E ≪≫
-    (pullbackComp (q ∣_ V) V.ι).symm.app E ≪≫
-    (pullback (q ∣_ V)).mapIso ((restrictFunctorIsoPullback V.ι).symm.app E ≪≫ eV) ≪≫
+def restrictPullbackIsoFree {X T : AlgebraicGeometry.Scheme.{u}} (E : X.Modules) (q : T ⟶ X) (V : X.Opens)
+    (I : Type u) (eV : (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj E ≅ SheafOfModules.free.{u} I) :
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor (q ⁻¹ᵁ V).ι).obj ((AlgebraicGeometry.Scheme.Modules.pullback q).obj E) ≅ SheafOfModules.free.{u} I :=
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (q ⁻¹ᵁ V).ι).app _ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp (q ⁻¹ᵁ V).ι q).app E ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr (AlgebraicGeometry.morphismRestrict_ι q V).symm).app E ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp (q ∣_ V) V.ι).symm.app E ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback (q ∣_ V)).mapIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).symm.app E ≪≫ eV) ≪≫
     pullbackFreeIso (q ∣_ V) I
 
 /-- An isomorphism between the restriction of a sheaf of modules to an open and a free sheaf of
 modules is a trivialisation of it on that open. -/
-def trivializationOfRestrictIso {T : Scheme.{u}} (F : T.Modules) (W : T.Opens) (I : Type u)
-    (e : (restrictFunctor W.ι).obj F ≅ SheafOfModules.free.{u} I) :
+def trivializationOfRestrictIso {T : AlgebraicGeometry.Scheme.{u}} (F : T.Modules) (W : T.Opens) (I : Type u)
+    (e : (AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).obj F ≅ SheafOfModules.free.{u} I) :
     Trivialization T.toTopCat (toRingSheaf T.toTopCat T.sheaf) F W :=
-  ⟨I, (overFunctorEquiv W).app F ≪≫ e⟩
+  ⟨I, (AlgebraicGeometry.Scheme.Modules.overFunctorEquiv W).app F ≪≫ e⟩
 
 /-- If the pullback of a finite
 locally free module `E` along `q : T ⟶ X` is free on a finite type `J`, then `E` has rank `#J`
 at every point of the image of `q`. -/
-theorem mem_rankStratum_of_pullback_iso_free_of_finite {X T : Scheme.{u}} (E : X.Modules)
+theorem mem_rankStratum_of_pullback_iso_free_of_finite {X T : AlgebraicGeometry.Scheme.{u}} (E : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] (q : T ⟶ X)
-    (J : Type u) [Finite J] (e : (pullback q).obj E ≅ SheafOfModules.free.{u} J) (t : T) :
+    (J : Type u) [Finite J] (e : (AlgebraicGeometry.Scheme.Modules.pullback q).obj E ≅ SheafOfModules.free.{u} J) (t : T) :
     q t ∈ rankStratum E (Nat.card J) := by
   obtain ⟨V, hV, -, I, ⟨eI⟩, ⟨eV⟩⟩ :=
     exists_free_nbhd_of_mem_rankStratum E _ (q t) ((mem_rankStratum E).2 rfl)
   have ht : t ∈ q ⁻¹ᵁ V := hV
   have hcard : Nat.card I = Nat.card J := congrArg Cardinal.toNat <|
     Trivialization.rank_eq_of_mem T.toTopCat T.sheaf (scheme_stalksNontrivial T)
-      ((pullback q).obj E) t ht ht
+      ((AlgebraicGeometry.Scheme.Modules.pullback q).obj E) t ht ht
       (trivializationOfRestrictIso _ _ I
         (restrictPullbackIsoFree E q V I (restrictIsoFreeOfOverIso E V I eV)))
       (trivializationOfRestrictIso _ _ J
-        ((restrictFunctor (q ⁻¹ᵁ V).ι).mapIso e ≪≫ (restrictFreeIso (q ⁻¹ᵁ V).ι J).symm))
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (q ⁻¹ᵁ V).ι).mapIso e ≪≫ (restrictFreeIso (q ⁻¹ᵁ V).ι J).symm))
   rw [Nat.card_congr eI, Nat.card_fin] at hcard
   exact (mem_rankStratum E).2 hcard
 
 /-- If the pullback of a finite locally free module `E` along `q : T ⟶ X` is the free module of
 rank `m`, then `E` has rank `m` at every point of the image of `q`. -/
-theorem mem_rankStratum_of_pullback_iso_free {X T : Scheme.{u}} (E : X.Modules)
+theorem mem_rankStratum_of_pullback_iso_free {X T : AlgebraicGeometry.Scheme.{u}} (E : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] (q : T ⟶ X) {m : ℕ}
-    (e : (Scheme.Modules.pullback q).obj E ≅ SheafOfModules.free (ULift.{u} (Fin m))) (t : T) :
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback q).obj E ≅ SheafOfModules.free (ULift.{u} (Fin m))) (t : T) :
     q t ∈ rankStratum E m := by
   simpa using mem_rankStratum_of_pullback_iso_free_of_finite E q _ e t
 
 /-- If the pullback of a finite locally free module `E` along `q : T ⟶ X` is free on the empty
 type, then `E` has rank `0` at every point of the image of `q`. -/
-theorem mem_rankStratum_zero_of_pullback_iso_free_pempty {X T : Scheme.{u}} (E : X.Modules)
+theorem mem_rankStratum_zero_of_pullback_iso_free_pempty {X T : AlgebraicGeometry.Scheme.{u}} (E : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] (q : T ⟶ X)
-    (e : (Scheme.Modules.pullback q).obj E ≅ SheafOfModules.free PEmpty.{u + 1}) (t : T) :
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback q).obj E ≅ SheafOfModules.free PEmpty.{u + 1}) (t : T) :
     q t ∈ rankStratum E 0 := by
   simpa using mem_rankStratum_of_pullback_iso_free_of_finite E q _ e t
 
 end AlgebraicGeometry.Scheme.Modules
+end Stacks

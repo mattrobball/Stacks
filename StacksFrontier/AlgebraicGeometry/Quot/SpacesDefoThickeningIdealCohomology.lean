@@ -45,17 +45,19 @@ obstruction group `H²(Xₙ, 𝓘)` is read on `X₁`.
 * [Stacks Project, Tag 06BH](https://stacks.math.columbia.edu/tag/06BH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] enoughInjectives_sheaf_smallEtale hasExt_sheaf_smallEtale
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The inverse image `g⁻¹(T)` of a square-zero base extension, as an algebraic space.**  This
 is the source of `AlgebraicGeometry.Space.preimageProjection` and of
@@ -239,3 +241,4 @@ theorem hasRelativeDimensionLE_squareZeroPreimageProjection {T T' : BigFppfOver 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

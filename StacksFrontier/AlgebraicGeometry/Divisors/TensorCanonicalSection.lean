@@ -52,21 +52,21 @@ variable {X : Scheme.{u}}
 
 /-- Tensoring a morphism `g : A ⟶ B` of `𝒪_X`-modules on the left by `F`, as a morphism
 `F ⊗_{𝒪_X} A ⟶ F ⊗_{𝒪_X} B`. -/
-def Scheme.Modules.tensorLeftMap (F : X.Modules) {A B : X.Modules} (g : A ⟶ B) :
-    Scheme.Modules.tensorObj F A ⟶ Scheme.Modules.tensorObj F B :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.tensorLeftMap (F : X.Modules) {A B : X.Modules} (g : A ⟶ B) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.tensorObj F A ⟶ Stacks.AlgebraicGeometry.Scheme.Modules.tensorObj F B :=
   ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
     ⟨(X).presheaf, (X).IsSheaf⟩).obj F).map g
 
 /-- Tensoring the identity of `A` on the left by `F` gives the identity of `F ⊗_{𝒪_X} A`. -/
 @[simp]
-theorem Scheme.Modules.tensorLeftMap_id (F A : X.Modules) :
-    Scheme.Modules.tensorLeftMap F (𝟙 A) = 𝟙 (Scheme.Modules.tensorObj F A) :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.tensorLeftMap_id (F A : X.Modules) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.tensorLeftMap F (𝟙 A) = 𝟙 (Stacks.AlgebraicGeometry.Scheme.Modules.tensorObj F A) :=
   ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
     ⟨(X).presheaf, (X).IsSheaf⟩).obj F).map_id A
 
 /-- The right unit constraint `F ⊗_{𝒪_X} 𝒪_X ≅ F` of the sheaf tensor product on a scheme. -/
-abbrev Scheme.Modules.tensorRightUnitor (F : X.Modules) :
-    Scheme.Modules.tensorObj F (SheafOfModules.unit X.ringCatSheaf) ≅ F :=
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Modules.tensorRightUnitor (F : X.Modules) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.tensorObj F (SheafOfModules.unit X.ringCatSheaf) ≅ F :=
   Stacks.SheafOfModules.Invertible.tensorProductRightUnitor X.sheaf.obj X.ringCatSheaf.property F
 
 end AlgebraicGeometry
@@ -84,19 +84,19 @@ noncomputable def canonicalSectionHom (D : X.IdealSheafData) :
 /-- **Multiplication by the canonical section of `𝒪_X(D)`.** For `D` an effective Cartier
 divisor this is the map `F ⟶ F ⊗_{𝒪_X} 𝒪_X(D)` induced by the inclusion `𝒪_X ⊆ 𝒪_X(D)`. -/
 noncomputable def tensorCanonicalSection (D : X.IdealSheafData) (F : X.Modules) :
-    F ⟶ Scheme.Modules.tensorObj F (invertibleSheaf' D) :=
-  (Scheme.Modules.tensorRightUnitor F).inv ≫
-    Scheme.Modules.tensorLeftMap F (canonicalSectionHom D)
+    F ⟶ AlgebraicGeometry.Scheme.Modules.tensorObj F (invertibleSheaf' D) :=
+  (AlgebraicGeometry.Scheme.Modules.tensorRightUnitor F).inv ≫
+    AlgebraicGeometry.Scheme.Modules.tensorLeftMap F (canonicalSectionHom D)
 
 /-- Multiplication by the canonical section commutes with tensoring a morphism of modules by
 `𝒪_X(D)`: both sides are the image under the tensor bifunctor of the one morphism of pairs
 `(f, 1_D)`. -/
 theorem tensorLeftMap_canonicalSectionHom_comp_tensorRightMap (D : X.IdealSheafData)
     {F G : X.Modules} (f : F ⟶ G) :
-    Scheme.Modules.tensorLeftMap F (canonicalSectionHom D) ≫
-        Scheme.Modules.tensorRightMap f (invertibleSheaf' D) =
-      Scheme.Modules.tensorRightMap f (SheafOfModules.unit X.ringCatSheaf) ≫
-        Scheme.Modules.tensorLeftMap G (canonicalSectionHom D) :=
+    AlgebraicGeometry.Scheme.Modules.tensorLeftMap F (canonicalSectionHom D) ≫
+        AlgebraicGeometry.Scheme.Modules.tensorRightMap f (invertibleSheaf' D) =
+      AlgebraicGeometry.Scheme.Modules.tensorRightMap f (SheafOfModules.unit X.ringCatSheaf) ≫
+        AlgebraicGeometry.Scheme.Modules.tensorLeftMap G (canonicalSectionHom D) :=
   ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
     ⟨(X).presheaf, (X).IsSheaf⟩).map f).naturality (canonicalSectionHom D)
 

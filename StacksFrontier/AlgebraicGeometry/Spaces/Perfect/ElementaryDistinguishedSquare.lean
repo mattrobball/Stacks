@@ -83,13 +83,15 @@ morphism of presheaves into `W`.
 * [Stacks Project, Tag 03JJ](https://stacks.math.columbia.edu/tag/03JJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -97,7 +99,7 @@ attribute [local instance] pointTopology
 morphism `f : V ⟶ W` which is an isomorphism over the reduced closed subspace on the
 complement of `U` form an *elementary distinguished square*. -/
 @[stacks 08GM]
-structure IsElementaryDistinguishedSquare (B : BigFppfSite.{u}) (S : Scheme.{u})
+structure IsElementaryDistinguishedSquare (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {W V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hW : IsAlgebraicSpace B S hS W) (U : Subfunctor W) (f : V ⟶ W) : Prop where
   /-- The source of the étale morphism is an algebraic space over `S`. -/
@@ -118,7 +120,7 @@ structure IsElementaryDistinguishedSquare (B : BigFppfSite.{u}) (S : Scheme.{u})
 /-- An elementary distinguished square is exactly an open subspace together with an étale
 morphism which is an isomorphism over the reduced closed complement of that subspace. -/
 @[stacks 08GM "characterization"]
-theorem isElementaryDistinguishedSquare_iff (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isElementaryDistinguishedSquare_iff (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {W V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hW : IsAlgebraicSpace B S hS W) (U : Subfunctor W) (f : V ⟶ W) :
     IsElementaryDistinguishedSquare B S hS hW U f ↔
@@ -133,7 +135,7 @@ theorem isElementaryDistinguishedSquare_iff (B : BigFppfSite.{u}) (S : Scheme.{u
 /-- Points over a pullback square of algebraic spaces with a common image lift to the
 pullback. -/
 private theorem exists_point_of_isPullback_of_isAlgebraicSpace (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {P X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {P X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hP : IsAlgebraicSpace B S hS P) (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (hZ : IsAlgebraicSpace B S hS Z)
     {p : P ⟶ X} {q : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z} (sq : IsPullback p q f g)
@@ -147,7 +149,7 @@ private theorem exists_point_of_isPullback_of_isAlgebraicSpace (B : BigFppfSite.
 
 /-- Étaleness is stable under base change along a pullback square of algebraic spaces. -/
 private theorem isEtale_of_isPullback_of_isAlgebraicSpace (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {P X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {P X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hP : IsAlgebraicSpace B S hS P) (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (hZ : IsAlgebraicSpace B S hS Z)
     {p : P ⟶ X} {q : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z} (sq : IsPullback p q f g)
@@ -162,7 +164,7 @@ private theorem isEtale_of_isPullback_of_isAlgebraicSpace (B : BigFppfSite.{u})
 distinguished after base change along any morphism of algebraic spaces: the open subspace is
 replaced by its preimage and the étale morphism by its base change. -/
 @[stacks 08GN "base_change"]
-theorem isElementaryDistinguishedSquare_preimage (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isElementaryDistinguishedSquare_preimage (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S)
     {W V W' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hW : IsAlgebraicSpace B S hS W)
     (hW' : IsAlgebraicSpace B S hS W') (U : Subfunctor W) (f : V ⟶ W)
@@ -173,7 +175,7 @@ theorem isElementaryDistinguishedSquare_preimage (B : BigFppfSite.{u}) (S : Sche
   have hVAlg : IsAlgebraicSpace B S hS (Limits.pullback f p) :=
     isAlgebraicSpace_pullback B S hS f p h.isAlgebraicSpace hW' hW
   have hsqU : IsPullback (U.fromPreimage p) (U.preimage p).ι U.ι p :=
-    Subfunctor.isPullback_preimage p U
+    CategoryTheory.Subfunctor.isPullback_preimage p U
   have hPreOpen : IsOpenSubspace B S hS (U.preimage p) :=
     isOpenSubspace_preimage B S hS p U hW hW' h.isOpenSubspace
   have hPreAlg : IsAlgebraicSpace B S hS (U.preimage p).toFunctor := hPreOpen.1
@@ -206,7 +208,7 @@ theorem isElementaryDistinguishedSquare_preimage (B : BigFppfSite.{u}) (S : Sche
     hComplementClosed with hT'
   have hT'alg : IsAlgebraicSpace B S hS T'.toFunctor :=
     isAlgebraicSpace_reducedClosedSubspace B S hS W' hW' _ _
-  have hT'red : HasEtaleLocalProperty B S hS T'.toFunctor (fun Y : Scheme.{u} => IsReduced Y) :=
+  have hT'red : HasEtaleLocalProperty B S hS T'.toFunctor (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) :=
     hasEtaleLocalProperty_isReduced_reducedClosedSubspace B S hS W' hW' _ _
   have hTsupp : Set.range (pointsMap B S hS T.toFunctor T.ι) =
       (Set.range (pointsMap B S hS U.toFunctor U.ι))ᶜ :=
@@ -238,11 +240,11 @@ theorem isElementaryDistinguishedSquare_preimage (B : BigFppfSite.{u}) (S : Sche
       _ = (T'.fromPreimage (Limits.pullback.snd f p) ≫ g) ≫ T.ι := by
           rw [Category.assoc, Category.assoc, hg]
   have sqT : IsPullback (T.fromPreimage f) (T.preimage f).ι T.ι f :=
-    Subfunctor.isPullback_preimage f T
+    CategoryTheory.Subfunctor.isPullback_preimage f T
   have hOuter : IsPullback ((T'.preimage (Limits.pullback.snd f p)).ι ≫ Limits.pullback.fst f p)
       (T'.fromPreimage (Limits.pullback.snd f p)) f (g ≫ T.ι) := by
     simpa only [hg] using
-      (Subfunctor.isPullback_preimage (Limits.pullback.snd f p) T').flip.paste_horiz
+      (CategoryTheory.Subfunctor.isPullback_preimage (Limits.pullback.snd f p) T').flip.paste_horiz
         (IsPullback.of_hasPullback f p)
   have hSmall : IsPullback
       (sqT.lift (T'.fromPreimage (Limits.pullback.snd f p) ≫ g)
@@ -265,7 +267,7 @@ need not be an open subspace, and `U'` is presented inside `W'` as the range of 
 inclusion `U' ⟶ W'`. -/
 @[stacks 08GN "open_restriction"]
 theorem isElementaryDistinguishedSquare_openRestriction (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {W V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hW : IsAlgebraicSpace B S hS W)
     (U : Subfunctor W) (f : V ⟶ W)
     (hsq : IsElementaryDistinguishedSquare B S hS hW U f)
@@ -343,7 +345,7 @@ theorem isElementaryDistinguishedSquare_openRestriction (B : BigFppfSite.{u})
   have hRopen : IsOpenSubspace B S hS (W'.preimage f) :=
     isOpenSubspace_preimage B S hS f W' hW hsq.isAlgebraicSpace hW'
   have hpre : IsPullback (W'.fromPreimage f) (W'.preimage f).ι W'.ι f :=
-    Subfunctor.isPullback_preimage f W'
+    CategoryTheory.Subfunctor.isPullback_preimage f W'
   have hrEtale : IsEtale B S hS (W'.fromPreimage f) :=
     isEtale_of_isPullback_of_isAlgebraicSpace B S hS hRopen.1 hsq.isAlgebraicSpace hW'.1 hW
       hpre.flip hsq.isEtale
@@ -379,7 +381,7 @@ theorem isElementaryDistinguishedSquare_openRestriction (B : BigFppfSite.{u})
   have hToldAlg : IsAlgebraicSpace B S hS Told.toFunctor :=
     isAlgebraicSpace_reducedClosedSubspace B S hS W hW _ hsq.isClosedComplement
   have hTnewRed : HasEtaleLocalProperty B S hS Tnew.toFunctor
-      (fun Y : Scheme.{u} => IsReduced Y) :=
+      (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) :=
     hasEtaleLocalProperty_isReduced_reducedClosedSubspace B S hS W'.toFunctor hW'.1 _ hClosed
   have hTnewSupport : Set.range (pointsMap B S hS Tnew.toFunctor Tnew.ι) =
       (Set.range (pointsMap B S hS U''.toFunctor U''.ι))ᶜ :=
@@ -426,9 +428,9 @@ theorem isElementaryDistinguishedSquare_openRestriction (B : BigFppfSite.{u})
       (Tnew.ι ≫ W'.ι)).2 hTnewAvoidsU
   -- The preimage of the old complement in `V`, over which `f` is an isomorphism.
   have hpreOld : IsPullback (Told.fromPreimage f) (Told.preimage f).ι Told.ι f :=
-    Subfunctor.isPullback_preimage f Told
+    CategoryTheory.Subfunctor.isPullback_preimage f Told
   have hOldPreAlg : IsAlgebraicSpace B S hS (Told.preimage f).toFunctor :=
-    _root_.AlgebraicGeometry.isAlgebraicSpace_of_iso B S hS hpreOld.isoPullback
+    AlgebraicGeometry.isAlgebraicSpace_of_iso B S hS hpreOld.isoPullback
       (isAlgebraicSpace_pullback B S hS Told.ι f hToldAlg hsq.isAlgebraicSpace hW)
   have hIsoOld : IsIso (Told.fromPreimage f) := hsq.isIsoOverComplement
   let oldInv : Tnew.toFunctor ⟶ (Told.preimage f).toFunctor :=
@@ -484,7 +486,7 @@ theorem isElementaryDistinguishedSquare_openRestriction (B : BigFppfSite.{u})
   -- The restriction of `f'` over the new complement is a split epimorphism onto it which is
   -- also a monomorphism, hence an isomorphism.
   have hpreNew : IsPullback (Tnew.fromPreimage f') (Tnew.preimage f').ι Tnew.ι f' :=
-    Subfunctor.isPullback_preimage f' Tnew
+    CategoryTheory.Subfunctor.isPullback_preimage f' Tnew
   let sec : Tnew.toFunctor ⟶ (Tnew.preimage f').toFunctor :=
     hpreNew.lift (𝟙 Tnew.toFunctor) g' hg'f.symm
   have hsecMap : sec ≫ Tnew.fromPreimage f' = 𝟙 Tnew.toFunctor :=
@@ -531,18 +533,18 @@ morphism `g : S' ⟶ S` of the site. An étale chart of the source restricts to 
 the restricted source by `CategoryTheory.OverShriek.restrictYonedaIso`, and the restriction of
 a relative property of morphisms is
 `CategoryTheory.OverShriek.relative_relocalizeRestrict_map`. -/
-private theorem isEtale_relocalizeRestrict (B : BigFppfSite.{u}) (S S' : Scheme.{u})
+private theorem isEtale_relocalizeRestrict (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (hS' : B.Contains S') (g : B.obj hS' ⟶ B.obj hS)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (hG : IsAlgebraicSpace B S hS G) (f : F ⟶ G) (hf : IsEtale B S hS f) :
-    IsEtale B S' hS' ((OverShriek.relocalizeRestrict g).map f) := by
+    IsEtale B S' hS' ((CategoryTheory.OverShriek.relocalizeRestrict g).map f) := by
   have _ : Limits.HasPullbacks B.Schemes := inferInstance
   have _ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S' hS')).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   have _ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S' hS')).RespectsIso :=
     have := etale_scheme_respectsIso.{u}
     MorphismProperty.RespectsIso.inverseImage _ _
@@ -550,46 +552,46 @@ private theorem isEtale_relocalizeRestrict (B : BigFppfSite.{u}) (S S' : Scheme.
   refine (isEtale_iff_exists_source_chart B S' hS'
     (isAlgebraicSpace_relocalizeRestrict B S' S hS' hS g F hF)
     (isAlgebraicSpace_relocalizeRestrict B S' S hS' hS g G hG) _).2
-    ⟨(Over.pullback g).obj A, (OverShriek.restrictYonedaIso g A).hom ≫
-      (OverShriek.relocalizeRestrict g).map a, ?_, ?_, ?_⟩
+    ⟨(Over.pullback g).obj A, (CategoryTheory.OverShriek.restrictYonedaIso g A).hom ≫
+      (CategoryTheory.OverShriek.relocalizeRestrict g).map a, ?_, ?_, ?_⟩
   · exact MorphismProperty.RespectsIso.precomp _ _ _
-      (OverShriek.relative_relocalizeRestrict_map g
+      (CategoryTheory.OverShriek.relative_relocalizeRestrict_map g
         (inverseImage_restrictReindexSnd B S' S hS' hS g
           (@AlgebraicGeometry.Surjective.{u})) hsurj)
   · exact MorphismProperty.RespectsIso.precomp _ _ _
-      (OverShriek.relative_relocalizeRestrict_map g
+      (CategoryTheory.OverShriek.relative_relocalizeRestrict_map g
         (inverseImage_restrictReindexSnd B S' S hS' hS g
           (@AlgebraicGeometry.Etale.{u})) hetale)
   · refine (isEtale_iff_presheaf_of_yoneda B S' hS' _).2 ?_
-    have hcomp := OverShriek.relative_relocalizeRestrict_map g
+    have hcomp := CategoryTheory.OverShriek.relative_relocalizeRestrict_map g
       (inverseImage_restrictReindexSnd B S' S hS' hS g
         (@AlgebraicGeometry.Etale.{u})) (hf A a hetale)
     rw [Functor.map_comp] at hcomp
     simpa only [Category.assoc] using MorphismProperty.RespectsIso.precomp _
-      (OverShriek.restrictYonedaIso g A).hom _ hcomp
+      (CategoryTheory.OverShriek.restrictYonedaIso g A).hom _ hcomp
 
 /-- An étale-local property of schemes enjoyed by an algebraic space over `S'` is enjoyed by
 the same space viewed over `S` along the lower-shriek extension of `g : S' ⟶ S`: the extension
 of an étale atlas is an étale atlas by the same scheme. -/
 private theorem hasEtaleLocalProperty_relocalizePresheafFunctor (B : BigFppfSite.{u})
-    (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+    (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
     (g : B.obj hS' ⟶ B.obj hS) {F : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u}
-    (P : ObjectProperty Scheme.{u}) [P.IsLocal Scheme.etalePrecoverage]
+    (P : ObjectProperty AlgebraicGeometry.Scheme.{u}) [P.IsLocal AlgebraicGeometry.Scheme.etalePrecoverage]
     (hF : HasEtaleLocalProperty B S' hS' F P) :
-    HasEtaleLocalProperty B S hS ((OverShriek.relocalizePresheafFunctor g).obj F) P := by
+    HasEtaleLocalProperty B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) P := by
   have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u}) :=
     etale_scheme_respectsIso.{u}
   have _ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   have _ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   obtain ⟨A, a, hsurj, hetale, hP⟩ := hF
   refine ⟨(Over.map g).obj A, (relocalizedYonedaIso B (B.obj hS') (B.obj hS) g A).inv ≫
-    (OverShriek.relocalizePresheafFunctor g).map a, ?_, ?_, hP⟩
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map a, ?_, ?_, hP⟩
   · exact MorphismProperty.RespectsIso.precomp _ _ _
       (presheaf_relocalized B S' S hS' hS g (@AlgebraicGeometry.Surjective.{u}) a hsurj)
   · exact MorphismProperty.RespectsIso.precomp _ _ _
@@ -603,17 +605,17 @@ factorisation of its structure morphism through `S'`; a common extension witness
 meets `U` therefore produces a field-valued point of the restricted `U` meeting the
 restriction of the morphism, which is what the hypothesis excludes. -/
 private theorem disjoint_range_pointsMap_relocalizeOfRestricted (B : BigFppfSite.{u})
-    (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+    (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
     (g : B.obj hS' ⟶ B.obj hS) {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {F : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u} (U : Subfunctor W)
-    (a : F ⟶ (OverShriek.relocalizeRestrict g).obj W)
+    (a : F ⟶ (CategoryTheory.OverShriek.relocalizeRestrict g).obj W)
     (ha : Disjoint (Set.range (pointsMap B S' hS' F a))
       (Set.range (pointsMap B S' hS'
-        (Subfunctor.range ((OverShriek.relocalizeRestrict g).map U.ι)).toFunctor
-        (Subfunctor.range ((OverShriek.relocalizeRestrict g).map U.ι)).ι))) :
+        (Subfunctor.range ((CategoryTheory.OverShriek.relocalizeRestrict g).map U.ι)).toFunctor
+        (Subfunctor.range ((CategoryTheory.OverShriek.relocalizeRestrict g).map U.ι)).ι))) :
     Disjoint (Set.range (pointsMap B S hS
-        ((OverShriek.relocalizePresheafFunctor g).obj F)
-        (OverShriek.relocalizeOfRestricted g a)))
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)
+        (CategoryTheory.OverShriek.relocalizeOfRestricted g a)))
       (Set.range (pointsMap B S hS U.toFunctor U.ι)) := by
   rw [Set.disjoint_left] at ha ⊢
   rintro x ⟨p, rfl⟩ ⟨q, heq⟩
@@ -621,8 +623,8 @@ private theorem disjoint_range_pointsMap_relocalizeOfRestricted (B : BigFppfSite
   induction q using Quot.inductionOn with | h q =>
   obtain ⟨r, ⟨s, hs⟩, ⟨t, ht⟩⟩ :=
     (FieldValuedPoint.class_eq_class_iff B S hS W (q.map B S hS U.toFunctor U.ι)
-      (p.map B S hS ((OverShriek.relocalizePresheafFunctor g).obj F)
-        (OverShriek.relocalizeOfRestricted g a))).1 heq
+      (p.map B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)
+        (CategoryTheory.OverShriek.relocalizeOfRestricted g a))).1 heq
   change r.siteObject ⟶ q.siteObject at s
   change r.siteObject ⟶ p.siteObject at t
   -- The factorisation of the structure morphism of `p` through `S'` carried by `p`.
@@ -658,7 +660,7 @@ private theorem disjoint_range_pointsMap_relocalizeOfRestricted (B : BigFppfSite
   have hm : a.app (op A') r'.value ∈ U.obj (op ((Over.map g).obj A')) :=
     hval ▸ U.map (e ≫ s).op q.value.property
   let z : FieldValuedPoint B S' hS'
-      (Subfunctor.range ((OverShriek.relocalizeRestrict g).map U.ι)).toFunctor :=
+      (Subfunctor.range ((CategoryTheory.OverShriek.relocalizeRestrict g).map U.ι)).toFunctor :=
     { carrier := r.carrier
       field := r.field
       contained := r.contained
@@ -699,46 +701,46 @@ subspace is replaced by the image of the restricted inclusion and the étale mor
 restriction. -/
 @[stacks 08GN "scheme_change"]
 theorem isElementaryDistinguishedSquare_relocalizeRestrict (B : BigFppfSite.{u})
-    (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+    (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
     (g : B.obj hS' ⟶ B.obj hS) {W V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hW : IsAlgebraicSpace B S hS W) (U : Subfunctor W) (f : V ⟶ W)
     (h : IsElementaryDistinguishedSquare B S hS hW U f) :
     IsElementaryDistinguishedSquare B S' hS'
       (isAlgebraicSpace_relocalizeRestrict B S' S hS' hS g W hW)
-      (Subfunctor.range ((OverShriek.relocalizeRestrict g).map U.ι))
-      ((OverShriek.relocalizeRestrict g).map f) := by
+      (Subfunctor.range ((CategoryTheory.OverShriek.relocalizeRestrict g).map U.ι))
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).map f) := by
   classical
   have _ : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S' hS')).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   have hW' : IsAlgebraicSpace B S' hS'
-      ((OverShriek.relocalizeRestrict g).obj W) :=
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).obj W) :=
     isAlgebraicSpace_relocalizeRestrict B S' S hS' hS g W hW
   have hVres : IsAlgebraicSpace B S' hS'
-      ((OverShriek.relocalizeRestrict g).obj V) :=
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).obj V) :=
     isAlgebraicSpace_relocalizeRestrict B S' S hS' hS g V h.isAlgebraicSpace
   -- The restricted inclusion is a monomorphism, so its image is a copy of the restriction
   -- of `U`, and it is an open subspace.
-  have hmono : Mono ((OverShriek.relocalizeRestrict g).map U.ι) :=
+  have hmono : Mono ((CategoryTheory.OverShriek.relocalizeRestrict g).map U.ι) :=
     Functor.map_mono _ U.ι
-  let U' : Subfunctor ((OverShriek.relocalizeRestrict g).obj W) :=
-    Subfunctor.range ((OverShriek.relocalizeRestrict g).map U.ι)
-  let eU : (OverShriek.relocalizeRestrict g).obj U.toFunctor ≅ U'.toFunctor :=
-    asIso (Subfunctor.toRange ((OverShriek.relocalizeRestrict g).map U.ι))
+  let U' : Subfunctor ((CategoryTheory.OverShriek.relocalizeRestrict g).obj W) :=
+    Subfunctor.range ((CategoryTheory.OverShriek.relocalizeRestrict g).map U.ι)
+  let eU : (CategoryTheory.OverShriek.relocalizeRestrict g).obj U.toFunctor ≅ U'.toFunctor :=
+    asIso (Subfunctor.toRange ((CategoryTheory.OverShriek.relocalizeRestrict g).map U.ι))
   have hU'alg : IsAlgebraicSpace B S' hS' U'.toFunctor :=
     isAlgebraicSpace_of_iso B S' hS' eU
       (isAlgebraicSpace_relocalizeRestrict B S' S hS' hS g U.toFunctor h.isOpenSubspace.1)
   have hU'open : IsOpenSubspace B S' hS' U' := by
     refine ⟨hU'alg, ?_⟩
-    have hopen := OverShriek.relative_relocalizeRestrict_map g
+    have hopen := CategoryTheory.OverShriek.relative_relocalizeRestrict_map g
       (inverseImage_restrictReindexSnd B S' S hS' hS g
         (@_root_.AlgebraicGeometry.IsOpenImmersion.{u})) h.isOpenSubspace.2
-    have heq : eU.inv ≫ (OverShriek.relocalizeRestrict g).map U.ι = U'.ι :=
-      calc eU.inv ≫ (OverShriek.relocalizeRestrict g).map U.ι =
-            eU.inv ≫ (Subfunctor.toRange ((OverShriek.relocalizeRestrict g).map U.ι) ≫ U'.ι) :=
+    have heq : eU.inv ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map U.ι = U'.ι :=
+      calc eU.inv ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map U.ι =
+            eU.inv ≫ (Subfunctor.toRange ((CategoryTheory.OverShriek.relocalizeRestrict g).map U.ι) ≫ U'.ι) :=
             congrArg (fun k => eU.inv ≫ k)
-              (Subfunctor.toRange_ι ((OverShriek.relocalizeRestrict g).map U.ι)).symm
+              (Subfunctor.toRange_ι ((CategoryTheory.OverShriek.relocalizeRestrict g).map U.ι)).symm
         _ = U'.ι := by simp [eU]
     rw [← heq]
     exact MorphismProperty.RespectsIso.precomp _ eU.inv _ hopen
@@ -751,54 +753,55 @@ theorem isElementaryDistinguishedSquare_relocalizeRestrict (B : BigFppfSite.{u})
   -- The two reduced closed complements, and the lift of the extension of the new one.
   let T : Subfunctor W := reducedClosedSubspace B S hS W hW
     (Set.range (pointsMap B S hS U.toFunctor U.ι))ᶜ h.isClosedComplement
-  let T' : Subfunctor ((OverShriek.relocalizeRestrict g).obj W) :=
-    reducedClosedSubspace B S' hS' ((OverShriek.relocalizeRestrict g).obj W) hW'
+  let T' : Subfunctor ((CategoryTheory.OverShriek.relocalizeRestrict g).obj W) :=
+    reducedClosedSubspace B S' hS' ((CategoryTheory.OverShriek.relocalizeRestrict g).obj W) hW'
       (Set.range (pointsMap B S' hS' U'.toFunctor U'.ι))ᶜ hc
   have hT'alg : IsAlgebraicSpace B S' hS' T'.toFunctor :=
     isAlgebraicSpace_reducedClosedSubspace B S' hS'
-      ((OverShriek.relocalizeRestrict g).obj W) hW' _ hc
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).obj W) hW' _ hc
   have hT'supp : Set.range (pointsMap B S' hS' T'.toFunctor T'.ι) =
       (Set.range (pointsMap B S' hS' U'.toFunctor U'.ι))ᶜ :=
     range_pointsMap_ι_reducedClosedSubspace B S' hS'
-      ((OverShriek.relocalizeRestrict g).obj W) hW' _ hc
-  let b := OverShriek.relocalizeOfRestricted g T'.ι
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).obj W) hW' _ hc
+  let b := CategoryTheory.OverShriek.relocalizeOfRestricted g T'.ι
   have hb : Disjoint (Set.range (pointsMap B S hS
-        ((OverShriek.relocalizePresheafFunctor g).obj T'.toFunctor) b))
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj T'.toFunctor) b))
       (Set.range (pointsMap B S hS U.toFunctor U.ι)) := by
     refine disjoint_range_pointsMap_relocalizeOfRestricted B S S' hS hS' g U T'.ι ?_
     rw [Set.disjoint_left]
     intro x hx hxU
     exact (hT'supp ▸ hx) hxU
   have hbT : Set.range (pointsMap B S hS
-        ((OverShriek.relocalizePresheafFunctor g).obj T'.toFunctor) b) ⊆
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj T'.toFunctor) b) ⊆
       (Set.range (pointsMap B S hS U.toFunctor U.ι))ᶜ :=
     fun x hx hxU => Set.disjoint_left.1 hb hx hxU
-  obtain ⟨k, hk⟩ : ∃ k : (OverShriek.relocalizePresheafFunctor g).obj T'.toFunctor ⟶
+  obtain ⟨k, hk⟩ : ∃ k : (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj T'.toFunctor ⟶
       T.toFunctor, k ≫ T.ι = b :=
     (exists_lift_reducedClosedSubspace_iff_pointsMap_range_subset B S hS W hW
       (Set.range (pointsMap B S hS U.toFunctor U.ι))ᶜ h.isClosedComplement
       (isAlgebraicSpace_viewOver B S' S hS' hS g T'.toFunctor hT'alg)
       (hasEtaleLocalProperty_relocalizePresheafFunctor B S S' hS hS' g _
         (hasEtaleLocalProperty_isReduced_reducedClosedSubspace B S' hS'
-          ((OverShriek.relocalizeRestrict g).obj W) hW' _ hc)) b).2 hbT
+          ((CategoryTheory.OverShriek.relocalizeRestrict g).obj W) hW' _ hc)) b).2 hbT
   -- The restriction of `T`, which `T'` maps into, and over which `f` restricts to an
   -- isomorphism because its restriction does.
-  let Tr : Subfunctor ((OverShriek.relocalizeRestrict g).obj W) :=
+  let Tr : Subfunctor ((CategoryTheory.OverShriek.relocalizeRestrict g).obj W) :=
     { obj X := T.obj ((Over.map g).op.obj X)
       map {_ _} m := T.map ((Over.map g).op.map m) }
-  let k' : T'.toFunctor ⟶ Tr.toFunctor := OverShriek.relocalizeToRestricted g k
+  let k' : T'.toFunctor ⟶ Tr.toFunctor := CategoryTheory.OverShriek.relocalizeToRestricted g k
   have hk' : k' ≫ Tr.ι = T'.ι :=
-    calc k' ≫ Tr.ι = OverShriek.relocalizeToRestricted g (k ≫ T.ι) := rfl
-      _ = OverShriek.relocalizeToRestricted g b := by rw [hk]
-      _ = T'.ι := OverShriek.relocalizeToRestricted_relocalizeOfRestricted g T'.ι
+    calc k' ≫ Tr.ι = CategoryTheory.OverShriek.relocalizeToRestricted g (k ≫ T.ι) := rfl
+      _ = CategoryTheory.OverShriek.relocalizeToRestricted g b := by rw [hk]
+      _ = T'.ι := CategoryTheory.OverShriek.relocalizeToRestricted_relocalizeOfRestricted g T'.ι
   have hTiso : IsIso (T.fromPreimage f) := h.isIsoOverComplement
-  have hTriso : IsIso (Tr.fromPreimage ((OverShriek.relocalizeRestrict g).map f)) := by
-    change IsIso ((OverShriek.relocalizeRestrict g).map (T.fromPreimage f))
+  have hTriso : IsIso (Tr.fromPreimage ((CategoryTheory.OverShriek.relocalizeRestrict g).map f)) := by
+    change IsIso ((CategoryTheory.OverShriek.relocalizeRestrict g).map (T.fromPreimage f))
     infer_instance
   exact ⟨hVres, hU'open,
     isEtale_relocalizeRestrict B S S' hS hS' g h.isAlgebraicSpace hW f h.isEtale, hc,
-    isIso_fromPreimage_of_lift ((OverShriek.relocalizeRestrict g).map f) Tr T' k' hk'⟩
+    isIso_fromPreimage_of_lift ((CategoryTheory.OverShriek.relocalizeRestrict g).map f) Tr T' k' hk'⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

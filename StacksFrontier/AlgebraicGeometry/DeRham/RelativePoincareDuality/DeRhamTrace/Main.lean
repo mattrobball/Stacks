@@ -31,13 +31,14 @@ perfect complexes ([Stacks, Tag 0G8K]).
 * [Stacks Project, Tag 0G8K](https://stacks.math.columbia.edu/tag/0G8K)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Stacks.StandardDerivedModel
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
 open Stacks.DerivedTensor.RingedSite (DerivedModules derivedTensorProductFunctor
@@ -47,18 +48,19 @@ open Stacks.DeRhamDirectImage (inverseImageBase inverseImageBaseProjection)
 universe u
 
 namespace AlgebraicGeometry.RelativeDualitySituation
+open scoped _root_.AlgebraicGeometry
 
 variable (D : RelativeDualitySituation.{u})
 
 /-- `Scheme.Hom.exists_eq_formsShiftSMul_comp` from a perfect pairing in degree zero. -/
-theorem _root_.AlgebraicGeometry.Scheme.Hom.exists_eq_formsShiftSMul_comp_of_isPerfectDerivedPairing
-    {X S : Scheme.{u}} {f : X ⟶ S} (DY : DerivedTensorHomAdjunction S) (n : ℤ)
-    {t : (Stacks.Duality.derivedPushforward f).obj ((f.formsInDegreeZero n)⟦n⟧) ⟶
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.exists_eq_formsShiftSMul_comp_of_isPerfectDerivedPairing
+    {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (DY : DerivedTensorHomAdjunction S) (n : ℤ)
+    {t : (Stacks.Duality.derivedPushforward f).obj (((AlgebraicGeometry.Scheme.Hom.formsInDegreeZero f n))⟦n⟧) ⟶
       (Stacks.Duality.derivedStructureSheafInDegree S 0).obj}
-    (ht : IsPerfectDerivedPairing DY (f.relativeHodgePairing n 0 (n - 0) (by ring) t))
-    (t' : (Stacks.Duality.derivedPushforward f).obj ((f.formsInDegreeZero n)⟦n⟧) ⟶
+    (ht : IsPerfectDerivedPairing DY ((AlgebraicGeometry.Scheme.Hom.relativeHodgePairing f n 0 (n - 0) (by ring) t)))
+    (t' : (Stacks.Duality.derivedPushforward f).obj (((AlgebraicGeometry.Scheme.Hom.formsInDegreeZero f n))⟦n⟧) ⟶
       (Stacks.Duality.derivedStructureSheafInDegree S 0).obj) :
-    ∃ g : Γ(X, ⊤), t' = f.formsShiftSMul n g ≫ t :=
+    ∃ g : Γ(X, ⊤), t' = (AlgebraicGeometry.Scheme.Hom.formsShiftSMul f n g) ≫ t :=
   Scheme.Hom.exists_eq_formsShiftSMul_comp DY n ht.2.2 t'
 
 /-- `H^0(Rf_*(Ω^•[2n])) ≅ R^{2n}f_*Ω^•`. -/
@@ -146,7 +148,7 @@ theorem existsUnique_deRhamPoincareTrace_of_trace {t₀}
       apply D.bijective_topInclusion_comp.1
       change D.topInclusion ≫ _ = D.topInclusion ≫ _
       have hs' : D.topInclusion ≫ s = t₀ := hs
-      exact hg.trans ((congrArg (D.f.formsShiftSMul D.n g ≫ ·) hs'.symm).trans
+      exact hg.trans ((congrArg ((AlgebraicGeometry.Scheme.Hom.formsShiftSMul D.f D.n g) ≫ ·) hs'.symm).trans
         ((Category.assoc _ _ _).symm.trans
           ((congrArg (· ≫ s) (D.topInclusion_comp_smul g).symm).trans (Category.assoc _ _ _))))
     have hu : IsUnit g := D.isUnit_of_isDeRhamPoincareTrace_smul_comp g s hP (e ▸ ht')
@@ -187,3 +189,4 @@ theorem existsUnique_deRhamPoincareTrace :
 end AlgebraicGeometry.RelativeDualitySituation
 
 end
+end Stacks

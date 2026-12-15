@@ -28,9 +28,10 @@ This is the derivation clause of the postcomposition law of the action `θ · a'
 * [Stacks Project, Tag 0CK8](https://stacks.math.columbia.edu/tag/0CK8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
@@ -60,22 +61,22 @@ theorem pullbackRingSheafMap_sub_app_apply {A R : Sheaf J RingCat.{w₁}} (φ ψ
     (pullbackRingSheafMap K Φ φ).hom.app Y y - (pullbackRingSheafMap K Φ ψ).hom.app Y y =
       (Φ.map δ).hom.app Y y := by
   have hset : (sheafCompose J (forget RingCat.{w₁})).map φ =
-      prod.lift ((sheafCompose J (forget RingCat.{w₁})).map ψ) δ ≫ Sheaf.ringAddHom R :=
-    Sheaf.hom_ext_sections fun X x ↦ by
-      rw [Functor.map_comp_apply, Functor.map_lift_apply, Sheaf.sectionsFunctor_map_ringAddHom]
+      prod.lift ((sheafCompose J (forget RingCat.{w₁})).map ψ) δ ≫ CategoryTheory.Sheaf.ringAddHom R :=
+    CategoryTheory.Sheaf.hom_ext_sections fun X x ↦ by
+      rw [Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply, CategoryTheory.Sheaf.sectionsFunctor_map_ringAddHom]
       exact ((congrArg (fun z : ToType (R.obj.obj X) ↦ ψ.hom.app X x + z) (hδ X x)).trans
         (add_sub_cancel _ _)).symm
   have key : (pullbackRingSheafMap K Φ φ).hom.app Y y =
       (pullbackRingSheafMap K Φ ψ).hom.app Y y +
         (show ToType ((pullbackRingSheaf K Φ R).obj.obj Y) from (Φ.map δ).hom.app Y y) := by
-    change (Φ ⋙ Sheaf.sectionsFunctor K Y).map ((sheafCompose J (forget RingCat.{w₁})).map φ) y =
-      Sheaf.ringAddObj R (Φ ⋙ Sheaf.sectionsFunctor K Y)
-        ((Φ ⋙ Sheaf.sectionsFunctor K Y).map ((sheafCompose J (forget RingCat.{w₁})).map ψ) y)
-        ((Φ ⋙ Sheaf.sectionsFunctor K Y).map δ y)
-    refine (congrArg (fun m ↦ (Φ ⋙ Sheaf.sectionsFunctor K Y).map m y) hset).trans ?_
-    refine ((Φ ⋙ Sheaf.sectionsFunctor K Y).map_comp_apply _ _ y).trans ?_
-    exact congrArg ((Φ ⋙ Sheaf.sectionsFunctor K Y).map (Sheaf.ringAddHom R))
-      (Functor.map_lift_apply (P := Φ ⋙ Sheaf.sectionsFunctor K Y)
+    change (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor K Y).map ((sheafCompose J (forget RingCat.{w₁})).map φ) y =
+      CategoryTheory.Sheaf.ringAddObj R (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor K Y)
+        ((Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor K Y).map ((sheafCompose J (forget RingCat.{w₁})).map ψ) y)
+        ((Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor K Y).map δ y)
+    refine (congrArg (fun m ↦ (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor K Y).map m y) hset).trans ?_
+    refine ((Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor K Y).map_comp_apply _ _ y).trans ?_
+    exact congrArg ((Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor K Y).map (CategoryTheory.Sheaf.ringAddHom R))
+      (CategoryTheory.Functor.map_lift_apply (P := Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor K Y)
         ((sheafCompose J (forget RingCat.{w₁})).map ψ) δ y)
   rw [key, add_sub_cancel_left]
 
@@ -125,8 +126,9 @@ theorem comp_comp_comp_comp_cancel {A₀ A₁ A₂ A₃ : 𝒜} (i : A₀ ⟶ A�
 end Chase
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local irreducible] modulePullback
 
@@ -168,9 +170,9 @@ section.  Stated at a variable morphism of modules, so that no consumer unfolds 
 theorem setSheafHom_comp_moduleSheafFunctor_map_app
     {A : Sheaf (SmallEtale.topology B S hS Y.obj) (Type
         u)} {M N : Modules.{u, u} B S hS Y.obj Y.property}
-    (P : A ⟶ (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj M) (g : M ⟶ N)
+    (P : A ⟶ (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj M) (g : M ⟶ N)
     (V : (SmallEtale B S hS Y.obj)ᵒᵖ) (a : A.obj.obj V) :
-    (P ≫ (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map g).hom.app V a =
+    (P ≫ (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map g).hom.app V a =
       (g.val.app V).hom (P.hom.app V a) :=
   rfl
 
@@ -179,7 +181,7 @@ theorem universalDerivationHom_comp_moduleSheafFunctor_map_app (b : Y ⟶ Y')
     {N : Modules.{u, u} B S hS Y.obj Y.property} (g : sheafOfDifferentials B S hS b ⟶ N)
     (V : (SmallEtale B S hS Y.obj)ᵒᵖ) (y : (structureRingSheaf B S hS Y).obj.obj V) :
     (universalDerivationHom B S hS b ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map g).hom.app V y =
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map g).hom.app V y =
       (g.val.app V).hom ((universalDerivation B S hS b).d y) :=
   rfl
 
@@ -279,16 +281,16 @@ theorem universalDerivationHom_comp_homEquiv_comp_sheafOfDifferentialsMap (b : R
     (C : Modules.{u, u} B S hS Q.obj Q.property)
     (θ : (modulePullback B S hS e).obj (sheafOfDifferentials B S hS b) ⟶ C) :
     universalDerivationHom B S hS b'' ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS R'')).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS R'')).map
           ((modulePullbackAdjunction B S hS
           (@CategoryStruct.comp (AlgebraicSpaces B S hS) _ _ _ _ e f₀)).homEquiv _ _
             (postcompDerivationDatum B S hS b b'' f₀ t hcomm e C θ)) =
       pushforwardUniversalDerivationHom B S hS f₀ b ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS R'')).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS R'')).map
           ((modulePushforward B S hS f₀).map
               ((modulePullbackAdjunction B S hS e).homEquiv _ _ θ) ≫
             (modulePushforwardCompIso B S hS e f₀).hom.app C) :=
-  comp_map_eq_of_factorization (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS R''))
+  comp_map_eq_of_factorization (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS R''))
     (universalDerivationHom B S hS b'')
     ((modulePullbackAdjunction B S hS
       (@CategoryStruct.comp (AlgebraicSpaces B S hS) _ _ _ _ e f₀)).homEquiv _ _
@@ -313,8 +315,8 @@ theorem moduleSheafFunctor_map_modulePushforwardCompIso_hom_app_comp
     {V₁ V₂ V₃ : AlgebraicSpaces B S hS} (f : V₁ ⟶ V₂) (g : V₂ ⟶ V₃)
     (M : Modules.{u, u} B S hS V₁.obj V₁.property)
     {A : Sheaf (SmallEtale.topology B S hS V₁.obj) (Type u)}
-    (m : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V₁)).obj M ⟶ A) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V₃)).map
+    (m : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V₁)).obj M ⟶ A) :
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V₃)).map
         ((modulePushforwardCompIso B S hS f g).hom.app M) ≫
       (smallToposMorphismTypeU B S hS (f ≫ g)).pushforward.map m =
       (smallToposMorphismTypeU B S hS g).pushforward.map
@@ -329,8 +331,8 @@ variable modules, so that using it at a composite is an instantiation. -/
 theorem moduleSheafFunctor_map_comp_app {V : AlgebraicSpaces B S hS}
     {L M N : Modules.{u, u} B S hS V.obj V.property} (a : L ⟶ M) (b : M ⟶ N)
     (W : (SmallEtale B S hS V.obj)ᵒᵖ)
-    (z : ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V)).obj L).obj.obj W) :
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V)).map (a ≫ b)).hom.app W z =
+    (z : ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V)).obj L).obj.obj W) :
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V)).map (a ≫ b)).hom.app W z =
       (b.val.app W).hom ((a.val.app W).hom z) :=
   rfl
 
@@ -343,12 +345,12 @@ theorem moduleSheafFunctor_map_modulePushforward_map_comp_modulePushforwardCompI
     {V₀ V₁ V₂ : AlgebraicSpaces B S hS} (f₁ : V₀ ⟶ V₁) (f : V₁ ⟶ V₂)
     (C : Modules.{u, u} B S hS V₀.obj V₀.property) {M : Modules.{u, u} B S hS V₁.obj V₁.property}
     (h : M ⟶ (modulePushforward B S hS f₁).obj C) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V₂)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V₂)).map
         ((modulePushforward B S hS f).map h ≫ (modulePushforwardCompIso B S hS f₁ f).hom.app C) =
       (smallEtaleDirectImage B S hS f).map
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V₁)).map h) ≫
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V₁)).map h) ≫
         (smallToposMorphismTypeU_comp B S hS f₁ f).hom.app
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V₀)).obj C) :=
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V₀)).obj C) :=
   CategoryTheory.Sheaf.hom_ext_sections fun W z ↦
     (moduleSheafFunctor_map_comp_app B S hS (M := (modulePushforward B S hS f).obj
         ((modulePushforward B S hS f₁).obj C))
@@ -361,19 +363,19 @@ theorem moduleSheafFunctor_map_modulePushforward_map_comp_modulePushforwardCompI
 theorem smallToposMorphismTypeU_comp_hom_app_comp_map {V₀ V₁ V₂ : AlgebraicSpaces B S hS}
     (f₁ : V₀ ⟶ V₁) (f : V₁ ⟶ V₂) (C : Modules.{u, u} B S hS V₀.obj V₀.property)
     {A' : Sheaf (SmallEtale.topology B S hS V₀.obj) (Type u)}
-    (m : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V₀)).obj C ⟶ A') :
+    (m : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V₀)).obj C ⟶ A') :
     CategoryStruct.comp
         (X := (smallToposMorphismTypeU B S hS f).pushforward.obj
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V₁)).obj
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V₁)).obj
             ((modulePushforward B S hS f₁).obj C)))
-        (Y := (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V₂)).obj
+        (Y := (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V₂)).obj
           ((modulePushforward B S hS (f₁ ≫ f)).obj C))
         ((smallToposMorphismTypeU_comp B S hS f₁ f).hom.app
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V₀)).obj C))
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V₀)).obj C))
         ((smallToposMorphismTypeU B S hS (f₁ ≫ f)).pushforward.map m) =
       CategoryStruct.comp
         (X := (smallToposMorphismTypeU B S hS f).pushforward.obj
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V₁)).obj
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V₁)).obj
             ((modulePushforward B S hS f₁).obj C)))
         ((smallToposMorphismTypeU B S hS f).pushforward.map
           ((smallToposMorphismTypeU B S hS f₁).pushforward.map m))
@@ -417,7 +419,7 @@ noncomputable def restrictedDerivationSetHom
       (CategoryTheory.forget RingCat.{u})).map
       (structureSharpRingInverseImage B S hS (subspaceInclusion B S hS W W₀)) ≫
     universalDerivationHom B S hS (subspaceInclusion B S hS W W₀ ≫ q) ≫
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
       (⟨W₀.val.toFunctor, W₀.property.1⟩ : AlgebraicSpaces B S hS))).map g ≫
     (smallToposMorphismTypeU B S hS e₀).pushforward.map (conormalSetInclusion B S hS Z hZ)
 
@@ -431,7 +433,7 @@ theorem restrictedDerivationSetHom_eq
           (CategoryTheory.forget RingCat.{u})).map
           (structureSharpRingInverseImage B S hS (subspaceInclusion B S hS W W₀)) ≫
         universalDerivationHom B S hS (subspaceInclusion B S hS W W₀ ≫ q) ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨W₀.val.toFunctor, W₀.property.1⟩ : AlgebraicSpaces B S hS))).map g ≫
         (smallToposMorphismTypeU B S hS e₀).pushforward.map (conormalSetInclusion B S hS Z hZ) :=
   rfl
@@ -551,15 +553,15 @@ iterated direct images of sheaves of sets: the instance of
 theorem probeH1
     (g₀ : sheafOfDifferentials B S hS (subspaceInclusion B S hS W W₀ ≫ q) ⟶
       (modulePushforward B S hS e₀).obj (conormalModule B S hS X Z)) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
         (⟨W₀'.val.toFunctor, W₀'.property.1⟩ : AlgebraicSpaces B S hS))).map
         ((modulePushforward B S hS f₀).map g₀ ≫
           (modulePushforwardCompIso B S hS e₀ f₀).hom.app (conormalModule B S hS X Z)) =
       (smallEtaleDirectImage B S hS f₀).map
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨W₀.val.toFunctor, W₀.property.1⟩ : AlgebraicSpaces B S hS))).map g₀) ≫
         (smallToposMorphismTypeU_comp B S hS e₀ f₀).hom.app
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
             (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))).obj
                 (conormalModule B S hS X Z)) :=
   moduleSheafFunctor_map_modulePushforward_map_comp_modulePushforwardCompIso_hom_app B S hS
@@ -572,10 +574,10 @@ theorem probeH2
     (g₀ : sheafOfDifferentials B S hS (subspaceInclusion B S hS W W₀ ≫ q) ⟶
       (modulePushforward B S hS e₀).obj (conormalModule B S hS X Z)) :
     (smallEtaleDirectImage B S hS f₀).map
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨W₀.val.toFunctor, W₀.property.1⟩ : AlgebraicSpaces B S hS))).map g₀) =
       (smallToposMorphismTypeU B S hS f₀).pushforward.map
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨W₀.val.toFunctor, W₀.property.1⟩ : AlgebraicSpaces B S hS))).map g₀) := rfl
 
 /-- `AlgebraicGeometry.Space.probeH1` with the direct image along `f₀` spelled as the pushforward
@@ -583,15 +585,15 @@ of `AlgebraicGeometry.Space.smallToposMorphismTypeU` of `f₀`. -/
 theorem probeH3
     (g₀ : sheafOfDifferentials B S hS (subspaceInclusion B S hS W W₀ ≫ q) ⟶
       (modulePushforward B S hS e₀).obj (conormalModule B S hS X Z)) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
         (⟨W₀'.val.toFunctor, W₀'.property.1⟩ : AlgebraicSpaces B S hS))).map
         ((modulePushforward B S hS f₀).map g₀ ≫
           (modulePushforwardCompIso B S hS e₀ f₀).hom.app (conormalModule B S hS X Z)) =
       (smallToposMorphismTypeU B S hS f₀).pushforward.map
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨W₀.val.toFunctor, W₀.property.1⟩ : AlgebraicSpaces B S hS))).map g₀) ≫
         (smallToposMorphismTypeU_comp B S hS e₀ f₀).hom.app
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
             (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))).obj
                 (conormalModule B S hS X Z)) :=
   moduleSheafFunctor_map_modulePushforward_map_comp_modulePushforwardCompIso_hom_app B S hS
@@ -610,10 +612,10 @@ theorem restrictedDerivationSetHom_postcomp
       (modulePushforward B S hS (@CategoryStruct.comp (AlgebraicSpaces B S hS) _ _ _ _ e₀ f₀)).obj
         (conormalModule B S hS X Z))
     (hg : universalDerivationHom B S hS (subspaceInclusion B S hS W' W₀' ≫ q') ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨W₀'.val.toFunctor, W₀'.property.1⟩ : AlgebraicSpaces B S hS))).map g =
       pushforwardUniversalDerivationHom B S hS f₀ (subspaceInclusion B S hS W W₀ ≫ q) ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨W₀'.val.toFunctor, W₀'.property.1⟩ : AlgebraicSpaces B S hS))).map
           ((modulePushforward B S hS f₀).map g₀ ≫
           (modulePushforwardCompIso B S hS e₀ f₀).hom.app (conormalModule B S hS X Z))) :
@@ -636,7 +638,7 @@ theorem restrictedDerivationSetHom_postcomp
     (Fu := (smallToposMorphismTypeU B S hS f₀).pushforward.map
         (universalDerivationHom B S hS (subspaceInclusion B S hS W W₀ ≫ q)))
     (Fg := (smallToposMorphismTypeU B S hS f₀).pushforward.map
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨W₀.val.toFunctor, W₀.property.1⟩ : AlgebraicSpaces B S hS))).map g₀))
     (Fj := (smallToposMorphismTypeU B S hS f₀).pushforward.map
         ((sheafCompose (SmallEtale.topology B S hS
@@ -647,11 +649,11 @@ theorem restrictedDerivationSetHom_postcomp
         ((smallToposMorphismTypeU B S hS e₀).pushforward.map (conormalSetInclusion B S hS Z hZ)))
     (s := structureSharpSet B S hS f₀)
     (mc := (smallToposMorphismTypeU_comp B S hS e₀ f₀).hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))).obj
               (conormalModule B S hS X Z)))
     (P := pushforwardUniversalDerivationHom B S hS f₀ (subspaceInclusion B S hS W W₀ ≫ q))
-    (mm := (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+    (mm := (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
         (⟨W₀'.val.toFunctor, W₀'.property.1⟩ : AlgebraicSpaces B S hS))).map
         ((modulePushforward B S hS f₀).map g₀ ≫
           (modulePushforwardCompIso B S hS e₀ f₀).hom.app (conormalModule B S hS X Z)))
@@ -671,7 +673,7 @@ theorem restrictedDerivationSetHom_postcomp
             (CategoryTheory.forget RingCat.{u})).map
             (structureSharpRingInverseImage B S hS (subspaceInclusion B S hS W W₀)))
         (universalDerivationHom B S hS (subspaceInclusion B S hS W W₀ ≫ q))
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
             (⟨W₀.val.toFunctor, W₀.property.1⟩ : AlgebraicSpaces B S hS))).map g₀)
         ((smallToposMorphismTypeU B S hS e₀).pushforward.map (conormalSetInclusion B S hS Z hZ))
 
@@ -786,12 +788,12 @@ theorem ι_derivationFamilyOfHom_comp_target_of_eq (c b : X ⟶ W)
           (comp_assoc_of_square_algebraicSpaces B S hS Z W₀ W₀' b e₀ f₀ hb f' hf)).hom.app V
           x := by
   have hg : universalDerivationHom B S hS (subspaceInclusion B S hS W' W₀' ≫ q') ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨W₀'.val.toFunctor, W₀'.property.1⟩ : AlgebraicSpaces B S hS))).map
           ((modulePullbackAdjunction B S hS
             (@CategoryStruct.comp (AlgebraicSpaces B S hS) _ _ _ _ e₀ f₀)).homEquiv _ _ θ'') =
       pushforwardUniversalDerivationHom B S hS f₀ (subspaceInclusion B S hS W W₀ ≫ q) ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨W₀'.val.toFunctor, W₀'.property.1⟩ : AlgebraicSpaces B S hS))).map
           ((modulePushforward B S hS f₀).map
             ((modulePullbackAdjunction B S hS e₀).homEquiv _ _ θ) ≫
@@ -927,3 +929,4 @@ end PostcompositionLaw
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -61,13 +61,15 @@ that this needs.
 * [Stacks Project, Tag 075D](https://stacks.math.columbia.edu/tag/075D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w t s
 
 namespace CategoryTheory.Functor.IsFiberedInGroupoids
+open scoped _root_.CategoryTheory.Functor
 
 universe u₁ v₁ u₂ v₂
 
@@ -77,7 +79,7 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 already lifted can be completed: given `φ : x ⟶ y`, objects `a` over `x` and `b` over `y`, and a
 morphism `β : p a ⟶ p b` making the square commute, there is an arrow `a ⟶ b` lying over `β`
 and filling the square. -/
-theorem exists_hom_of_commSq (hp : p.IsFiberedInGroupoids) {x y : C} (φ : x ⟶ y) {a b : C}
+theorem exists_hom_of_commSq (hp : (IsFiberedInGroupoids p)) {x y : C} (φ : x ⟶ y) {a b : C}
     (ha : a ⟶ x) (hb : b ⟶ y) (β : p.obj a ⟶ p.obj b)
     (hβ : β ≫ p.map hb = p.map ha ≫ p.map φ) :
     ∃ α : a ⟶ b, p.map α = β ∧ α ≫ hb = ha ≫ φ := by
@@ -95,7 +97,7 @@ theorem exists_hom_of_commSq (hp : p.IsFiberedInGroupoids) {x y : C} (φ : x ⟶
 
 /-- In a category fibred in groupoids, two parallel arrows lying over the same morphism of the
 base and factoring the same arrow are equal: the fill-in of the second axiom is unique. -/
-theorem hom_eq_of_map_eq_of_comp_eq (hp : p.IsFiberedInGroupoids) {a b c : C} {f₁ f₂ : a ⟶ b}
+theorem hom_eq_of_map_eq_of_comp_eq (hp : (IsFiberedInGroupoids p)) {a b c : C} {f₁ f₂ : a ⟶ b}
     (k : b ⟶ c) (hmap : p.map f₁ = p.map f₂) (hfac : f₁ ≫ k = f₂ ≫ k) : f₁ = f₂ := by
   obtain ⟨u, _, huniq⟩ := hp.unique_lift k (f₁ ≫ k) (p.map f₁) (by simp)
   exact (huniq f₁ ⟨rfl, rfl⟩).trans (huniq f₂ ⟨hmap.symm, hfac.symm⟩).symm
@@ -210,7 +212,7 @@ The existence of such an arrow is what makes
 `AlgebraicGeometry.Stack.restrictionPushforwardComparison_app` applicable; the two conditions
 are exactly that lemma's hypotheses. -/
 theorem exists_restrictionComparisonLift {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) {x y : 𝒳} (φ : x ⟶ y)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x y : 𝒳} (φ : x ⟶ y)
     (W : SmallEtale E (p.obj y).left.obj (contains_base B E h S hS p y)) :
     letI : (Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).IsEquivalence :=
       isEquivalence_overPost B S hS p hp x
@@ -247,7 +249,7 @@ theorem exists_restrictionComparisonLift {𝒳 : Type v} [Category.{w} 𝒳]
     (congrArg (fun k => ey.inv.left ≫ k) heyW.symm).trans
       ((Category.assoc _ _ _).symm.trans
         ((congrArg (fun k => k ≫ V'.hom) heyInvHom).trans (Category.id_comp _)))
-  have hfstW : fst' ≫ V'.hom = U'.hom ≫ I.map f := map_comp_eq_map_comp I pullback.condition
+  have hfstW : fst' ≫ V'.hom = U'.hom ≫ I.map f := CategoryTheory.map_comp_eq_map_comp I pullback.condition
   have hβ : (ex.hom.left ≫ fst' ≫ ey.inv.left) ≫ q.map y'.hom =
       q.map x'.hom ≫ q.map φ :=
     (Category.assoc _ _ _).trans
@@ -268,7 +270,7 @@ theorem exists_restrictionComparisonLift {𝒳 : Type v} [Category.{w} 𝒳]
   have hβOver : βOver ≫ p.map y'.hom = p.map x'.hom ≫ p.map φ :=
     Over.OverMorphism.ext hβ
   obtain ⟨α, hαmap, hαfac⟩ :=
-    Functor.IsFiberedInGroupoids.exists_hom_of_commSq hp φ x'.hom y'.hom βOver hβOver
+    CategoryTheory.Functor.IsFiberedInGroupoids.exists_hom_of_commSq hp φ x'.hom y'.hom βOver hβOver
   have hqα : q.map α = ex.hom.left ≫ fst' ≫ ey.inv.left :=
     congrArg Over.Hom.left hαmap
   refine ⟨α, hαfac, ?_⟩
@@ -278,7 +280,7 @@ theorem exists_restrictionComparisonLift {𝒳 : Type v} [Category.{w} 𝒳]
         ((congrArg (fun k => ex.hom.left ≫ k) (Category.assoc _ _ _)).trans
           ((congrArg (fun k => ex.hom.left ≫ fst' ≫ k) heyInvHom).trans
             (congrArg (fun k => ex.hom.left ≫ k) (Category.comp_id _)))))
-  exact map_comp_eq_map_comp B.inclusion hkey
+  exact CategoryTheory.map_comp_eq_map_comp B.inclusion hkey
 
 /-- **Stacks 075D (1)** for the direct-image comparisons of Stacks 06W2: the comparison for a
 composite arrow, followed by restriction along the composition comparison of base changes, is
@@ -288,7 +290,7 @@ This is the form with content; the inverse-image statement of the source is its 
 for a presheaf with values in an arbitrary category. -/
 @[stacks 075D "part (1), the direct-image form"]
 theorem restrictionPushforwardComparison_app_comp {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) {x y z : 𝒳}
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x y z : 𝒳}
     (φ : x ⟶ y) (ψ : y ⟶ z) {A : Type t} [Category.{s} A] (F : 𝒳ᵒᵖ ⥤ A)
     (W : SmallEtale E (p.obj z).left.obj (contains_base B E h S hS p z)) :
     (restrictionPushforwardComparison B E h S hS p hp ψ F).app (Opposite.op W) ≫
@@ -359,11 +361,11 @@ theorem restrictionPushforwardComparison_app_comp {𝒳 : Type v} [Category.{w} 
     congrArg Over.Hom.left (Fx.asEquivalence.counitIso.hom.naturality k)
   have hβbase : B.inclusion.map ((p.map β).left) ≫ B.inclusion.map εc.hom.left =
       B.inclusion.map εx.hom.left ≫ B.inclusion.map k.left :=
-    map_comp_eq_map_comp B.inclusion hβnat
+    CategoryTheory.map_comp_eq_map_comp B.inclusion hβnat
   have hkproj : B.inclusion.map k.left ≫ E.inclusion.map (pullback.fst W.obj.hom fg) =
       E.inclusion.map (pullback.fst Wy.obj.hom f) ≫
         E.inclusion.map (pullback.fst W.obj.hom g) :=
-    map_comp_eq_map_comp E.inclusion
+    CategoryTheory.map_comp_eq_map_comp E.inclusion
       (smallEtaleBaseChange_factoredCompIso_hom_app_fst E _ _ _ f g fg hfg W)
   have hεzIso : IsIso εz.hom.left := by
     change IsIso ((Over.forget (q.obj z)).map εz.hom)
@@ -403,7 +405,7 @@ theorem restrictionPushforwardComparison_app_comp {𝒳 : Type v} [Category.{w} 
                   ((congrArg (fun m => αφ ≫ m) hαψfac'.symm).trans
                     (Category.assoc _ _ _).symm)))))))
   have harrow : β ≫ αc = αφ ≫ αψ :=
-    Functor.IsFiberedInGroupoids.hom_eq_of_map_eq_of_comp_eq hp
+    CategoryTheory.Functor.IsFiberedInGroupoids.hom_eq_of_map_eq_of_comp_eq hp
       (Fz.inv.obj (jz.obj W)).hom hmap hfac
   rw [harrow]
 
@@ -412,7 +414,7 @@ map of Stacks 06W3 for a composite arrow is the composite of the two comparison 
 canonical identification of successive small étale inverse images. -/
 @[stacks 075D "part (1)"]
 theorem restrictionInverseImageComparison_comp {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) {x y z : 𝒳}
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x y z : 𝒳}
     (φ : x ⟶ y) (ψ : y ⟶ z)
     (F : Sheaf (associatedTopology B S hS p (etaleTopology B)) (Type (max (u + 1) t))) :
     ((smallEtaleBaseChange E (smallEtaleBaseMorphism B E h S hS p φ)).sheafPullback
@@ -476,10 +478,11 @@ theorem restrictionInverseImageComparison_comp {𝒳 : Type v} [Category.{w} �
       ((Gφ.sheafPullback (Type (max (u + 1) t)) Jy Jx).map ((adjψ.homEquiv Sz Sy).symm cψ) ≫
         (adjφ.homEquiv Sy Sx).symm cφ) =
     (adjψ.comp adjφ).homEquiv Sz Sx (ePull.hom.app Sz ≫ (adjc.homEquiv Sz Sx).symm cc)
-  rw [comp_homEquiv_symm_comp adjψ adjφ cψ cφ,
-    homEquiv_comp_conjugate (adjψ.comp adjφ) adjc ePull ePush he Sz cc]
+  rw [CategoryTheory.comp_homEquiv_symm_comp adjψ adjφ cψ cφ,
+    CategoryTheory.homEquiv_comp_conjugate (adjψ.comp adjφ) adjc ePull ePush he Sz cc]
   exact hpush
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

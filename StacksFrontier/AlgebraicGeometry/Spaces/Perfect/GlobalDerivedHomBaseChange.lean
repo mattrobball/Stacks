@@ -48,23 +48,25 @@ the canonical map of Stacks 0E4S,
 * [Stacks Project, Tag 08JF](https://stacks.math.columbia.edu/tag/08JF)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U' U : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U' U : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
 
 /-- **`RΓ(X, -)` over an affine base, with its left adjoint**: for `f : X ⟶ U` with `U` affine
 representable, `Lf^* ∘ Φ_R ⊣ RΓ(U, Rf_* -)`, the composite of the adjunction `Φ_R ⊣ RΓ(U, -)` and
@@ -314,11 +316,12 @@ theorem isIso_globalDerivedHomBaseChangeMap_of_isIso_derivedPushforward
           (smallEtaleDerivedPullbackSheafHomMap g' M K)) _ h₀
   rw [DerivedCategory.isIso_iff]
   intro n
-  have := ((ModuleCat.restrictScalars
-    (representedAffineCommRingCatHom B S hS g).hom).isIso_mapDerivedCategory_map_iff _).1 h₁ n
+  have := ((CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff (ModuleCat.restrictScalars
+    (representedAffineCommRingCatHom B S hS g).hom) _)).1 h₁ n
   exact isIso_of_reflects_iso _
     (ModuleCat.restrictScalars (representedAffineCommRingCatHom B S hS g).hom)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

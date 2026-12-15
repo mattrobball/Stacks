@@ -44,6 +44,7 @@ applies — and then transported to `cx` itself.  Writing it the other way round
 extensionality on `P` of a coproduct.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
@@ -53,6 +54,7 @@ noncomputable section
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {A : Type u} [Category.{v} A] [MonoidalCategory A] [Preadditive A]
   [MonoidalPreadditive A] [HasZeroObject A]
@@ -125,3 +127,4 @@ end CochainComplex
 end
 
 end
+end Stacks

@@ -40,13 +40,15 @@ whose witnessing isomorphisms are existentially quantified.
 * [Stacks Project, Tag 012W](https://stacks.math.columbia.edu/tag/012W)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.SpectralSequence
+open scoped _root_.CategoryTheory.SpectralSequence
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
   {ι : Type*} {c : ℤ → ComplexShape ι} {r₀ : ℤ}
@@ -55,7 +57,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 isomorphism. -/
 instance isIso_hom_of_isIso {E E' : SpectralSequence C c r₀} (f : E ⟶ E') [IsIso f] (r : ℤ)
     (hr : r₀ ≤ r) : IsIso (f.hom r hr) :=
-  inferInstanceAs (IsIso ((pageFunctor C c r₀ r hr).map f))
+  inferInstanceAs (IsIso ((CategoryTheory.SpectralSequence.pageFunctor C c r₀ r hr).map f))
 
 /-- A morphism of spectral sequences is an isomorphism in each bidegree of each page, when it is
 an isomorphism. -/
@@ -74,37 +76,37 @@ private theorem d_eq_zero_of_hom_of_epi {c' : ComplexShape ι} {K L : Homologica
 /-- **The differentials into a bidegree vanish on a page of a spectral sequence exactly when they
 do on the isomorphic sequence.** -/
 theorem hasEdgeMonoAt_of_iso {E E' : SpectralSequence C c r₀} (e : E ≅ E') (pq : ι) (r : ℤ)
-    [E.HasEdgeMonoAt pq r] : E'.HasEdgeMonoAt pq r where
-  le := E.le₀_of_hasEdgeMonoAt pq r
+    [(HasEdgeMonoAt E pq r)] : (HasEdgeMonoAt E' pq r) where
+  le := (le₀_of_hasEdgeMonoAt E pq r)
   zero pq' := by
-    exact d_eq_zero_of_hom_of_epi (e.hom.hom r (E.le₀_of_hasEdgeMonoAt pq r))
-      (E.d_eq_zero_of_hasEdgeMonoAt pq' pq r)
+    exact d_eq_zero_of_hom_of_epi (e.hom.hom r ((le₀_of_hasEdgeMonoAt E pq r)))
+      ((d_eq_zero_of_hasEdgeMonoAt E pq' pq r))
 
 /-- **The differentials out of a bidegree vanish on a page of a spectral sequence exactly when
 they do on the isomorphic sequence.** -/
 theorem hasEdgeEpiAt_of_iso {E E' : SpectralSequence C c r₀} (e : E ≅ E') (pq : ι) (r : ℤ)
-    [E.HasEdgeEpiAt pq r] : E'.HasEdgeEpiAt pq r where
-  le := E.le₀_of_hasEdgeEpiAt pq r
+    [(HasEdgeEpiAt E pq r)] : (HasEdgeEpiAt E' pq r) where
+  le := (le₀_of_hasEdgeEpiAt E pq r)
   zero pq' := by
-    exact d_eq_zero_of_hom_of_epi (e.hom.hom r (E.le₀_of_hasEdgeEpiAt pq r))
-      (E.d_eq_zero_of_hasEdgeEpiAt pq pq' r)
+    exact d_eq_zero_of_hom_of_epi (e.hom.hom r ((le₀_of_hasEdgeEpiAt E pq r)))
+      ((d_eq_zero_of_hasEdgeEpiAt E pq pq' r))
 
 /-- **The infinity page exists at a bidegree exactly when it does on the isomorphic sequence.**
 The two sequences have isomorphic pages, compatibly with the differentials, so a differential
 vanishes on one exactly when it vanishes on the other. -/
 theorem hasPageInfinityAt_of_iso {E E' : SpectralSequence C c r₀} (e : E ≅ E') (pq : ι)
-    [E.HasPageInfinityAt pq] : E'.HasPageInfinityAt pq where
+    [(HasPageInfinityAt E pq)] : (HasPageInfinityAt E' pq) where
   nonempty_hasEdgeMonoSet := by
-    obtain ⟨r, hr⟩ := E.nonempty_hasEdgeMonoSet pq
+    obtain ⟨r, hr⟩ := (nonempty_hasEdgeMonoSet E pq)
     exact ⟨r, hr.1, fun r' hrr' => have := hr.2 r' hrr'; hasEdgeMonoAt_of_iso e pq r'⟩
   nonempty_hasEdgeEpiSet := by
-    obtain ⟨r, hr⟩ := E.nonempty_hasEdgeEpiSet pq
+    obtain ⟨r, hr⟩ := (nonempty_hasEdgeEpiSet E pq)
     exact ⟨r, hr.1, fun r' hrr' => have := hr.2 r' hrr'; hasEdgeEpiAt_of_iso e pq r'⟩
 
 /-- **The infinity pages of two isomorphic spectral sequences are isomorphic.** -/
 noncomputable def pageInfinityIsoOfIso {E E' : SpectralSequence C c r₀} (e : E ≅ E') (pq : ι)
-    [E.HasPageInfinityAt pq] [E'.HasPageInfinityAt pq] :
-    E'.pageInfinity pq ≅ E.pageInfinity pq :=
+    [(HasPageInfinityAt E pq)] [(HasPageInfinityAt E' pq)] :
+    (pageInfinity E' pq) ≅ (pageInfinity E pq) :=
   haveI : IsIso (Hom.mapPageInfinity e.inv pq) :=
     Hom.isIso_mapPageInfinity_of_isIso_hom e.inv r₀ pq (hr := le_rfl) inferInstance
   asIso (Hom.mapPageInfinity e.inv pq)
@@ -116,7 +118,7 @@ unchanged, and its graded pieces are identified with the infinity page of `E'` t
 theorem AbutsTo.ofSequenceIso {E E' : CohomologicalSpectralSequence C r₀} {H : ℤ → C}
     (hE : AbutsTo E H) (e : E ≅ E') : AbutsTo E' H := by
   obtain ⟨hinf, F, hF, hbounds, hgr⟩ := hE
-  have hinf' : ∀ p q : ℤ, E'.HasPageInfinityAt (p, q) := fun p q =>
+  have hinf' : ∀ p q : ℤ, (HasPageInfinityAt E' (p, q)) := fun p q =>
     have := hinf p q; hasPageInfinityAt_of_iso e (p, q)
   refine ⟨hinf', F, hF, hbounds, fun p q => ?_⟩
   have := hinf p q
@@ -126,3 +128,4 @@ theorem AbutsTo.ofSequenceIso {E E' : CohomologicalSpectralSequence C r₀} {H :
 end CategoryTheory.SpectralSequence
 
 end
+end Stacks

@@ -117,7 +117,7 @@ scoped instance stageIsPushout (F : Finset σ) :
 open Classical in
 /-- The retraction `N[x_s, s ∈ σ] → N[x_s, s ∈ F]` sending the variables outside `F` to `0`. -/
 def retraction (F : Finset σ) : MvPolynomial σ N →ₐ[N] MvPolynomial F N :=
-  aeval fun s => if h : s ∈ F then X ⟨s, h⟩ else 0
+  aeval fun s => if h : s ∈ F then _root_.MvPolynomial.X ⟨s, h⟩ else 0
 
 /-- The retraction `R → R_F` is a left inverse of the renaming of variables `R_F → R`. -/
 theorem retraction_rename (F : Finset σ) (x : MvPolynomial F N) :

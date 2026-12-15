@@ -103,15 +103,17 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 0822](https://stacks.math.columbia.edu/tag/0822)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- An étale scheme chart of `X ×_Y V` is an étale scheme chart of `X`: its structure morphism
@@ -189,7 +191,7 @@ theorem directImageChartProjection_naturality (f : X ⟶ Y) (V : SmallEtale B S 
     {j₁ j₂ : StructuredArrow (op (chartBaseChange B S hS f V)) (comparisonFunctor B S hS X).op}
     (φ : j₁ ⟶ j₂)
     (a : (smallEtaleDirectImage B S hS f ⋙
-      Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).obj
+      CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).obj
         (structureSetSheaf B S hS X)) :
     (structureSetSheaf B S hS X).obj.map φ.right
         ((directImageChartProjection B S hS f V j₁).app (structureSetSheaf B S hS X) a) =
@@ -225,13 +227,13 @@ theorem injective_directImageChartProjection_of_singleton_covering (f : X ⟶ Y)
     Function.Injective ((directImageChartProjection B S hS f V j).app
       (structureSetSheaf B S hS X)) := by
   have hcancel : ∀ z : (smallEtaleDirectImage B S hS f ⋙
-      Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).obj
+      CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).obj
         (structureSetSheaf B S hS X),
       ((smallEtaleDirectImageRanIso B S hS f).inv.app (structureSetSheaf B S hS X)).hom.app
           (op V)
         (((smallEtaleDirectImageRanIso B S hS f).hom.app
           (structureSetSheaf B S hS X)).hom.app (op V) z) = z := fun z =>
-    Sheaf.hom_congr_app_apply
+    CategoryTheory.Sheaf.hom_congr_app_apply
       (((smallEtaleDirectImageRanIso B S hS f).app (structureSetSheaf B S hS X)).hom_inv_id)
       (op V) z
   intro a b h
@@ -367,3 +369,4 @@ theorem isIso_integralClosureInclusion_pushforwardAlgebra_of_universallyClosed (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

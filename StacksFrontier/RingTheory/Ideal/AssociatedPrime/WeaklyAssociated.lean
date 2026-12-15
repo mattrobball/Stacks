@@ -309,7 +309,7 @@ an associated prime of `M` in Mathlib's sense (the radical of the annihilator of
 `p ∈ WeakAss(M)`, i.e. `p` is minimal among the primes containing the annihilator of an element of
 `M`. -/
 @[stacks 058A]
-public theorem isAssociatedPrime_tfae_of_fg {R : Type*} [CommSemiring R] {M : Type*}
+public theorem _root_.Stacks.isAssociatedPrime_tfae_of_fg {R : Type*} [CommSemiring R] {M : Type*}
     [AddCommMonoid M] [Module R M] {p : Ideal R} (hp : p.FG) :
     List.TFAE [(p.IsPrime ∧ ∃ m : M, p = (R ∙ m).annihilator),
       IsAssociatedPrime p M,
@@ -320,7 +320,7 @@ public theorem isAssociatedPrime_tfae_of_fg {R : Type*} [CommSemiring R] {M : Ty
 `Ass(M) = WeakAss(M)`: a prime of `R` is the radical of the annihilator of an element of `M` if and
 only if it is minimal among the primes containing the annihilator of an element of `M`. -/
 @[stacks 058A]
-public theorem associatedPrimes_eq_setOf_exists_mem_minimalPrimes_annihilator {R : Type*}
+public theorem _root_.Stacks.associatedPrimes_eq_setOf_exists_mem_minimalPrimes_annihilator {R : Type*}
     [CommSemiring R] [IsNoetherianRing R] {M : Type*} [AddCommMonoid M] [Module R M] :
     associatedPrimes R M =
       {p : Ideal R | ∃ m : M, p ∈ (R ∙ m).annihilator.minimalPrimes} := by
@@ -463,7 +463,7 @@ weakly associated prime, support, annihilator, minimal prime, localization
 the elements of the support of `M` is weakly associated to `M`, i.e. `𝔭` is minimal over the
 annihilator of some element of `M`. -/
 @[stacks 05C4]
-public theorem Module.exists_mem_minimalPrimes_annihilator_span_singleton_of_minimal_mem_support
+public theorem _root_.Stacks.Module.exists_mem_minimalPrimes_annihilator_span_singleton_of_minimal_mem_support
     {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M] {p : PrimeSpectrum R}
     (hp : Minimal (· ∈ Module.support R M) p) :
     ∃ m : M, p.asIdeal ∈ (R ∙ m).annihilator.minimalPrimes :=
@@ -677,7 +677,7 @@ weakly associated prime, exact sequence, annihilator, minimal prime
 map of `R`-modules. Then `WeakAss(M) ⊆ WeakAss(M')`, where `WeakAss(N)` is the set of primes of `R`
 minimal over the annihilator of an element of `N`. -/
 @[stacks 0548]
-public theorem Module.weaklyAssociatedPrimes_subset_of_injective
+public theorem _root_.Stacks.Module.weaklyAssociatedPrimes_subset_of_injective
     {R : Type*} [CommSemiring R] {M M' : Type*}
     [AddCommMonoid M] [Module R M] [AddCommMonoid M'] [Module R M']
     {f : M →ₗ[R] M'} (hf : Function.Injective f) :
@@ -692,7 +692,7 @@ sequence of `R`-modules, i.e. `f : M →ₗ[R] M'` is injective with image the k
 `g : M' →ₗ[R] M''`. Then `WeakAss(M') ⊆ WeakAss(M) ∪ WeakAss(M'')`, where `WeakAss(N)` is the set
 of primes of `R` minimal over the annihilator of an element of `N`. -/
 @[stacks 0548]
-public theorem Module.weaklyAssociatedPrimes_subset_union_of_exact
+public theorem _root_.Stacks.Module.weaklyAssociatedPrimes_subset_union_of_exact
     {R : Type*} [CommSemiring R] {M M' M'' : Type*}
     [AddCommMonoid M] [Module R M] [AddCommMonoid M'] [Module R M']
     [AddCommMonoid M''] [Module R M''] {f : M →ₗ[R] M'} {g : M' →ₗ[R] M''}

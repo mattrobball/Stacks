@@ -37,24 +37,26 @@ uniform in the Zariski open `O` of `chartScheme V`.
 * [Stacks Project, Tag 081V](https://stacks.math.columbia.edu/tag/081V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Cardinal Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.Cardinal Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The sections of a direct-image algebra over the Zariski opens of a chart are bounded
 uniformly in the open: there is an object `T` of the site with
 `#(f_* 𝒪_Y)(openChart V O) ≤ 2 ^ T.size` for every Zariski open `O` of `chartScheme V`. -/
 theorem exists_contains_mk_sections_pushforwardAlgebra_openChart_le
     {X : AlgebraicSpaces B S hS} (Z : Over X) (V : SmallEtale B S hS X.obj) :
-    ∃ T : Scheme.{u}, B.Contains T ∧ ∀ O : (chartScheme V).Opens,
+    ∃ T : AlgebraicGeometry.Scheme.{u}, B.Contains T ∧ ∀ O : (chartScheme V).Opens,
       #(ToType ((pushforwardAlgebra B S hS Z).right.obj.obj
-        (op (openChart B S hS X.obj V O)))) ≤ 2 ^ T.size := by
+        (op (openChart B S hS X.obj V O)))) ≤ 2 ^ (AlgebraicGeometry.Scheme.size T) := by
   obtain ⟨W, hW⟩ :=
     exists_openChart_isCovering_chartBaseChange_openChart B S hS Z.hom V
   refine ⟨chartScheme W, SmallEtale.contains_chartScheme B S hS Z.left.obj W, fun O => ?_⟩
@@ -74,10 +76,10 @@ opens of a chart are bounded uniformly in the open: there is an object `T` of th
 `#𝒪'(openChart V O) ≤ 2 ^ T.size` for every Zariski open `O` of `chartScheme V`. -/
 theorem exists_contains_mk_sections_integralClosureSheaf_openChart_le
     {X : AlgebraicSpaces B S hS} (Z : Over X) (V : SmallEtale B S hS X.obj) :
-    ∃ T : Scheme.{u}, B.Contains T ∧ ∀ O : (chartScheme V).Opens,
+    ∃ T : AlgebraicGeometry.Scheme.{u}, B.Contains T ∧ ∀ O : (chartScheme V).Opens,
       #(ToType ((AlgebraSheaf.integralClosureSheaf
           (pushforwardAlgebra B S hS Z)).right.obj.obj
-        (op (openChart B S hS X.obj V O)))) ≤ 2 ^ T.size := by
+        (op (openChart B S hS X.obj V O)))) ≤ 2 ^ (AlgebraicGeometry.Scheme.size T) := by
   obtain ⟨T, hT, hbound⟩ :=
     exists_contains_mk_sections_pushforwardAlgebra_openChart_le B S hS Z V
   exact ⟨T, hT, fun O => (Cardinal.mk_le_of_injective
@@ -104,3 +106,4 @@ theorem contains_chartRelativeSpec_integralClosureSheaf_pushforwardAlgebra
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -24,48 +24,50 @@ step of the proof of [Stacks, Tag 0FZN].
 * [Stacks Project, Tag 0FZJ](https://stacks.math.columbia.edu/tag/0FZJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.CoherentKernels
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] (X Y : Over (Spec (.of k)))
+variable (k : Type u) [Field k] (X Y : Over (AlgebraicGeometry.Spec (.of k)))
 
 /-- **The kernel of [Stacks, Tag 0FZH] is coherent when its integral transform sends `𝒪_X` to a
 coherent module.** It is a quotient of `𝒪_X ⊠ F_𝒦(𝒪_X)` by [Stacks, Tag 0FZJ], and that external
 tensor product of coherent modules is coherent on the locally Noetherian scheme `X ×_k Y`. -/
 theorem isCoherent_of_integralTransformExactKernel
-    [LocallyOfFiniteType X.hom] [QuasiCompact X.hom] [IsSeparated X.hom]
-    [LocallyOfFiniteType Y.hom]
-    (K : (SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
+    [AlgebraicGeometry.LocallyOfFiniteType X.hom] [AlgebraicGeometry.QuasiCompact X.hom] [AlgebraicGeometry.IsSeparated X.hom]
+    [AlgebraicGeometry.LocallyOfFiniteType Y.hom]
+    (K : (SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
     (hK : integralTransformExactKernel k X Y K)
-    (hO : letI : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
-      ((quasicoherentIntegralTransform k X Y K).obj
+    (hO : letI : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
+      (Root.SheafOfModules.IsCoherent ((quasicoherentIntegralTransform k X Y K).obj
         ⟨SheafOfModules.unit X.left.ringCatSheaf,
           Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit
-            X.left⟩).obj.IsCoherent) :
-    K.obj.IsCoherent := by
-  let : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
-  have : IsLocallyNoetherian X.left := LocallyOfFiniteType.isLocallyNoetherian X.hom
-  have : IsLocallyNoetherian (pullback X.hom Y.hom) :=
-    LocallyOfFiniteType.isLocallyNoetherian (pullback.fst X.hom Y.hom ≫ X.hom)
+            X.left⟩).obj)) :
+    (Root.SheafOfModules.IsCoherent K.obj) := by
+  let : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
+  have : AlgebraicGeometry.IsLocallyNoetherian X.left := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian X.hom
+  have : AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback X.hom Y.hom) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (pullback.fst X.hom Y.hom ≫ X.hom)
   obtain ⟨e, he⟩ := exists_epi_externalTensorProduct_unit k X Y K hK
-  have hO' : (SheafOfModules.unit X.left.ringCatSheaf).IsCoherent :=
+  have hO' : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.left.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
-  have h₁ : ((Scheme.Modules.pullback (pullback.fst X.hom Y.hom)).obj
-      (SheafOfModules.unit X.left.ringCatSheaf)).IsCoherent :=
+  have h₁ : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst X.hom Y.hom)).obj
+      (SheafOfModules.unit X.left.ringCatSheaf))) :=
     isCoherent_pullback _ _
-  have h₂ : ((Scheme.Modules.pullback (pullback.snd X.hom Y.hom)).obj
+  have h₂ : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd X.hom Y.hom)).obj
       ((quasicoherentIntegralTransform k X Y K).obj
         ⟨SheafOfModules.unit X.left.ringCatSheaf,
           Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit
-            X.left⟩).obj).IsCoherent :=
+            X.left⟩).obj)) :=
     @isCoherent_pullback _ _ _ _ _ hO
   have hE := @AlgebraicGeometry.SheafOfModules.tensorSheaf_isCoherent
-    (pullback X.hom Y.hom).toRingedSpace _ _ h₁ h₂
+    (Limits.pullback X.hom Y.hom).toRingedSpace _ _ h₁ h₂
   have : K.obj.IsQuasicoherent := K.property
   have : (externalTensorProduct X.hom Y.hom (SheafOfModules.unit X.left.ringCatSheaf)
       ((quasicoherentIntegralTransform k X Y K).obj
@@ -79,3 +81,4 @@ theorem isCoherent_of_integralTransformExactKernel
 end AlgebraicGeometry.CoherentKernels
 
 end
+end Stacks

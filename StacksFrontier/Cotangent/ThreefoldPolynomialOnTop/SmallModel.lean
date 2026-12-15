@@ -42,13 +42,15 @@ of Tag 08PM, through Tag 08QI.
 * [Stacks Project, Tag 08PM](https://stacks.math.columbia.edu/tag/08PM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-! ### The criterion of Tag 08Q9 at the small model of the restricted tower site -/
 
@@ -495,3 +497,4 @@ end Standard
 end CommAlgCat
 
 end
+end Stacks

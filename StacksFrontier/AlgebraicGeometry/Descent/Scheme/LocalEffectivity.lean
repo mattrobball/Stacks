@@ -37,13 +37,15 @@ how the source uses it.
 
 noncomputable section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace DescentDatum
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 /-- **Effectivity of a descent datum is local on the scheme it is carried by.** Let
 `f : X ⟶ S` be a surjective, quasi-compact, flat morphism of schemes and let `(V, φ)` be a
@@ -56,8 +58,8 @@ Only the inclusion `φ(W ×_S X) ⊆ X ×_S W` is asked for. The reverse inclusi
 datum, follows from the cocycle condition by
 `AlgebraicGeometry.DescentDatum.isTransitionInvariant_of_le`. -/
 @[stacks 0AP4]
-theorem isEffective_of_forall_exists_restrictOpen_le {S X : Scheme.{u}} {f : X ⟶ S}
-    [Surjective f] [Flat f] [QuasiCompact f] (D : DescentDatum f)
+theorem isEffective_of_forall_exists_restrictOpen_le {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] (D : DescentDatum f)
     (h : ∀ v : D.over.left, ∃ (W : D.over.left.Opens)
       (hW : D.transitionPullbackIso.hom ''ᵁ (pullback.fst (D.over.hom ≫ f) f ⁻¹ᵁ W) ≤
         pullback.snd f (D.over.hom ≫ f) ⁻¹ᵁ W),
@@ -71,3 +73,4 @@ theorem isEffective_of_forall_exists_restrictOpen_le {S X : Scheme.{u}} {f : X �
 end DescentDatum
 
 end AlgebraicGeometry
+end Stacks

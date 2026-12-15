@@ -55,13 +55,15 @@ morphism is moreover H-projective (`AlgebraicGeometry.IsProjectiveMorphism`).
 * [Stacks Project, Tag 089A](https://stacks.math.columbia.edu/tag/089A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **[Stacks, Tag 0E7R], algebraization of formal curves.** Let `A` be a complete local
 Noetherian ring, `S = Spec A`, `Sₙ = Spec (A / 𝔪 ^ (n + 1))`, and let `Xₙ ⟶ Sₙ` be algebraic spaces
@@ -72,20 +74,20 @@ and morphisms `kₙ : Xₙ ⟶ Y`, compatible with the `iₙ`, identifying each 
 theorem exists_isProjective_algebraization_of_dimension_le_one
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     [IsAdicComplete (maximalIdeal A) A]
-    (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of A)))
-    (X : ℕ → (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u)
-    (hX : ∀ n, IsAlgebraicSpace B (Spec (.of A)) hS (X n))
+    (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (X : ℕ → (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u)
+    (hX : ∀ n, IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hS (X n))
     (p : ∀ n, X n ⟶ yoneda.obj (adicThickeningObject A (maximalIdeal A) B hS
       (contains_adicThickening A (maximalIdeal A) B hS) n))
     (i : ∀ n, X n ⟶ X (n + 1))
     (hcart : ∀ n, IsPullback (i n) (p n) (p (n + 1))
       (yoneda.map (adicThickeningSuccMap A (maximalIdeal A) B hS
         (contains_adicThickening A (maximalIdeal A) B hS) n)))
-    (hproper : IsProper B (Spec (.of A)) hS (p 0))
-    (hdim : dimension B (Spec (.of A)) hS (X 0) (hX 0) ≤ 1) :
-    ∃ (Y : Scheme.{u}) (hY : B.Contains Y) (fY : Y ⟶ Spec (.of A)),
+    (hproper : IsProper B (AlgebraicGeometry.Spec (.of A)) hS (p 0))
+    (hdim : dimension B (AlgebraicGeometry.Spec (.of A)) hS (X 0) (hX 0) ≤ 1) :
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (hY : B.Contains Y) (fY : Y ⟶ AlgebraicGeometry.Spec (.of A)),
       IsProjective fY ∧ IsProjectiveMorphism fY ∧
-      ∃ k : ∀ n, X n ⟶ yoneda.obj (siteObject B (Spec (.of A)) hS hY fY),
+      ∃ k : ∀ n, X n ⟶ yoneda.obj (siteObject B (AlgebraicGeometry.Spec (.of A)) hS hY fY),
         (∀ n, i n ≫ k (n + 1) = k n) ∧
         ∀ n, IsPullback (k n) (p n) (yoneda.map (siteObjectToBase A B hS hY fY))
           (yoneda.map (adicThickeningMap A (maximalIdeal A) B hS
@@ -105,3 +107,4 @@ theorem exists_isProjective_algebraization_of_dimension_le_one
 end AlgebraicGeometry.Space
 
 end
+end Stacks

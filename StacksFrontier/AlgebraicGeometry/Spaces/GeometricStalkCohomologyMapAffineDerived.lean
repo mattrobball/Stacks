@@ -24,6 +24,7 @@ a geometric point of `yoneda.obj U`. Then `(Φ K)_{x̄} ≅ K ⊗ᴸ_A 𝒪_{x̄
   the degreewise comparison.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
   AlgebraicGeometry.Space.preservesFiniteColimits_representedAffineAssociated
@@ -33,15 +34,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Over a flat ring map the comparison of derived with degreewise extension of scalars is an
 isomorphism at every complex. -/
@@ -63,7 +65,7 @@ theorem isIso_totalDerivedExtensionScalars_comparison_of_flat {R A : Type u} [Co
 
 section Stalk
 
-variable (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
   (x : GeometricPoint B S hS (yoneda.obj U))
 
 /-- The geometric stalk at `x̄`, as a functor out of the `𝒪`-modules of `yoneda.obj U`. -/
@@ -75,7 +77,7 @@ abbrev representedStalkFunctor :
     (etaleSitePoint B S hS (yoneda.obj U) x (isAlgebraicSpace_yoneda B S hS U))
     (smallEtaleRingedTopos B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).O
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
 /-- The geometric stalk functor at `x̄` is additive. -/
 theorem additive_representedStalkFunctor : (representedStalkFunctor B S hS U x).Additive :=
   Stacks.instAdditiveSheafModuleFiberOfCommRing
@@ -84,7 +86,7 @@ theorem additive_representedStalkFunctor : (representedStalkFunctor B S hS U x).
 
 attribute [local instance] AlgebraicGeometry.Space.additive_representedStalkFunctor
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
 /-- The geometric stalk functor at `x̄` preserves finite limits. -/
 theorem preservesFiniteLimits_representedStalkFunctor :
     PreservesFiniteLimits (representedStalkFunctor B S hS U x) :=
@@ -94,7 +96,7 @@ theorem preservesFiniteLimits_representedStalkFunctor :
 
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_representedStalkFunctor
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
 /-- The geometric stalk functor at `x̄` preserves finite colimits. -/
 theorem preservesFiniteColimits_representedStalkFunctor :
     PreservesFiniteColimits (representedStalkFunctor B S hS U x) :=
@@ -213,3 +215,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

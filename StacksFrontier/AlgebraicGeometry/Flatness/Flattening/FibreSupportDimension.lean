@@ -85,13 +85,15 @@ elementary fact but neither specializes to the other.
 * [Stacks Project, Tag 057S](https://stacks.math.columbia.edu/tag/057S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The induction variable -/
 
@@ -104,10 +106,10 @@ bounds the dimensions of the fibres themselves, read on the subspace `Supp ℱ_s
 bound is taken strict so that the induction can be run on `n` with the hypothesis
 `dim Supp ℱ_s < n`, whose `n = 0` case is the vacuous one. -/
 @[sga "4 XVII 5.1.4" "more general"]
-theorem exists_topologicalKrullDim_supp_fiber_lt {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] [QuasiCompact f] [CompactSpace S] (F : X.Modules) :
+theorem exists_topologicalKrullDim_supp_fiber_lt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [CompactSpace S] (F : X.Modules) :
     ∃ n : ℕ, ∀ s : S, topologicalKrullDim
-      (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι s)).obj F)) < n := by
+      (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F)) < n := by
   obtain ⟨n, hn⟩ := exists_topologicalKrullDim_fiber_le f
   refine ⟨n + 1, fun s ↦ lt_of_le_of_lt
     ((topologicalKrullDim_subspace_le (f.fiber s) _).trans (hn s)) ?_⟩
@@ -117,7 +119,7 @@ theorem exists_topologicalKrullDim_supp_fiber_lt {X S : Scheme.{u}} (f : X ⟶ S
 
 /-- **A module is flat over the base at a point outside its support.** The stalk there is zero,
 and the zero module is flat. -/
-theorem isFlatOverAt_of_notMem_supp {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
+theorem isFlatOverAt_of_notMem_supp {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
     (hx : x ∉ SheafOfModules.supp F) :
     IsFlatOverAt f.toLRSHom.toShHom F x := by
   have : Subsingleton (F.presheaf.stalk x) :=
@@ -135,19 +137,19 @@ over the base, so no blowup is needed.
 
 A point of the support of `ℱ` would give a point of the support of the fibre module through
 [Stacks, Tag 056J], and a nonempty space has Krull dimension at least `0`. -/
-theorem isFlatOver_of_topologicalKrullDim_supp_fiber_lt_zero {X S : Scheme.{u}} (f : X ⟶ S)
+theorem isFlatOver_of_topologicalKrullDim_supp_fiber_lt_zero {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (F : X.Modules) [F.IsFiniteType]
     (hdim : ∀ s : S, topologicalKrullDim
-      (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι s)).obj F)) < 0) :
+      (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F)) < 0) :
     IsFlatOver f.toLRSHom.toShHom F := by
   intro x
   refine isFlatOverAt_of_notMem_supp f F x fun hx ↦ ?_
   have hx' : f.asFiber x ∈
-      SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F) := by
+      SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F) := by
     rw [Stacks.Modules.supp_pullback]
     simpa using hx
   have : Nonempty (IrreducibleCloseds
-      (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F))) :=
+      (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F))) :=
     ⟨⟨closure {(⟨f.asFiber x, hx'⟩ : _)}, isIrreducible_singleton.closure, isClosed_closure⟩⟩
   exact absurd (hdim (f x)) (not_lt_of_ge (Order.krullDim_nonneg))
 
@@ -158,15 +160,15 @@ morphism of an elementary dévissage ([Stacks, Tag 057S]) is the *local* dimensi
 support at the chosen point, so it is below any bound for the *global* dimension of that
 support. This is what makes the dévissage step of [Stacks, Tag 0815] a descent of the
 induction variable. -/
-theorem ElementaryDevissage.dimension_lt {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
+theorem ElementaryDevissage.dimension_lt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
     (hx : f.asFiber x ∈
-      SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F))
+      SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F))
     (D : ElementaryDevissage f F x hx) {n : ℕ}
     (hdim : topologicalKrullDim
-      (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)) < n) :
+      (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)) < n) :
     D.n < n := by
   have hle := topologicalKrullDimAt_le_topologicalKrullDim
-    (X := SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F))
+    (X := SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F))
     ⟨f.asFiber x, hx⟩
   rw [D.dimension] at hle
   exact_mod_cast lt_of_le_of_lt hle hdim
@@ -174,7 +176,7 @@ theorem ElementaryDevissage.dimension_lt {X S : Scheme.{u}} (f : X ⟶ S) (F : X
 /-- The generic point of every fibre of `f` lies in an open subset of the source which surjects
 onto the base. Indeed the open subset meets the fibre, and a nonempty open subset of an
 irreducible space contains its generic point. -/
-theorem genericPoint_mem_open_of_surjective_on_base {X S : Scheme.{u}} (f : X ⟶ S)
+theorem genericPoint_mem_open_of_surjective_on_base {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     [∀ s : S, IrreducibleSpace (f.fiber s)] (V : X.Opens)
     (hV : Function.Surjective (V.ι ≫ f).base) (s : S) :
     f.fiberι s (genericPoint (f.fiber s)) ∈ V := by
@@ -199,18 +201,18 @@ proper closed subset of the irreducible fibre.
 
 This is how the Stacks proof of [Stacks, Tag 0815] lowers the induction variable after replacing
 `ℱ` by the cokernel of a map that is an isomorphism over `V`. -/
-theorem topologicalKrullDim_supp_fiber_lt_of_disjoint_surjective_open {X S : Scheme.{u}}
+theorem topologicalKrullDim_supp_fiber_lt_of_disjoint_surjective_open {X S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) [∀ s : S, IrreducibleSpace (f.fiber s)] (F : X.Modules) [F.IsFiniteType]
     (V : X.Opens) (hV : Function.Surjective (V.ι ≫ f).base)
     (hFV : Disjoint (SheafOfModules.supp F) (V : Set X)) {n : ℕ}
     (hdim : ∀ s : S, topologicalKrullDim (f.fiber s) ≤ n) :
     ∀ s : S, topologicalKrullDim
-      (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι s)).obj F)) < n := by
+      (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F)) < n := by
   intro s
-  have _ : ((Scheme.Modules.pullback (f.fiberι s)).obj F).IsFiniteType :=
+  have _ : ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F).IsFiniteType :=
     SheafOfModules.pullback_isFiniteType (f.fiberι s).toLRSHom.toShHom F
   have hmiss : genericPoint (f.fiber s) ∉
-      SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι s)).obj F) := by
+      SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F) := by
     rw [Stacks.Modules.supp_pullback]
     exact fun hmem ↦ Set.disjoint_left.mp hFV hmem
       (genericPoint_mem_open_of_surjective_on_base f V hV s)
@@ -220,8 +222,8 @@ theorem topologicalKrullDim_supp_fiber_lt_of_disjoint_surjective_open {X S : Sch
 
 /-- A module whose pullback to an open subset is zero has support disjoint from that open
 subset, by [Stacks, Tag 056J]. -/
-theorem disjoint_supp_of_isZero_pullback_open {X : Scheme.{u}} (F : X.Modules) [F.IsFiniteType]
-    (V : X.Opens) (hV : IsZero ((Scheme.Modules.pullback V.ι).obj F)) :
+theorem disjoint_supp_of_isZero_pullback_open {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) [F.IsFiniteType]
+    (V : X.Opens) (hV : IsZero ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj F)) :
     Disjoint (SheafOfModules.supp F) (V : Set X) := by
   rw [Set.disjoint_left]
   intro x hx hxV
@@ -238,25 +240,26 @@ dimension strictly below any bound for the dimensions of the fibres.
 This is the form in which [Stacks, Tag 0815] lowers its induction variable: having arranged, over
 a neighbourhood of the generic point of each fibre, a map from a finite free module which is an
 isomorphism there, the proof passes to the cokernel, whose fibre supports have dropped. -/
-theorem topologicalKrullDim_supp_cokernel_fiber_lt {X S : Scheme.{u}} (f : X ⟶ S)
+theorem topologicalKrullDim_supp_cokernel_fiber_lt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     [∀ s : S, IrreducibleSpace (f.fiber s)] {G F : X.Modules} [F.IsFiniteType] (α : G ⟶ F)
     (V : X.Opens) (hV : Function.Surjective (V.ι ≫ f).base)
-    (hα : IsIso ((Scheme.Modules.pullback V.ι).map α)) {n : ℕ}
+    (hα : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).map α)) {n : ℕ}
     (hdim : ∀ s : S, topologicalKrullDim (f.fiber s) ≤ n) :
     ∀ s : S, topologicalKrullDim
-      (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι s)).obj (cokernel α))) < n := by
+      (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj (cokernel α))) < n := by
   have hepi : Epi (cokernel.π α) := inferInstance
   have _ : (cokernel α).IsFiniteType :=
     @Stacks.SheafOfModules.isFiniteType_of_epi'.{u} _ _ _ _ _ _ _ _ _ (cokernel.π α)
       inferInstance hepi
   have _ := hα
-  have hzero : IsZero ((Scheme.Modules.pullback V.ι).obj (cokernel α)) :=
+  have hzero : IsZero ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj (cokernel α)) :=
     (Stacks.AlgebraicGeometry.FiniteTypeSubmodule.isZero_cokernel_of_epi
-      ((Scheme.Modules.pullback V.ι).map α)).of_iso
-      (PreservesCokernel.iso (Scheme.Modules.pullback V.ι) α)
+      ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).map α)).of_iso
+      (PreservesCokernel.iso (AlgebraicGeometry.Scheme.Modules.pullback V.ι) α)
   exact topologicalKrullDim_supp_fiber_lt_of_disjoint_surjective_open f (cokernel α) V hV
     (disjoint_supp_of_isZero_pullback_open _ V hzero) hdim
 
 end AlgebraicGeometry
 
 end
+end Stacks

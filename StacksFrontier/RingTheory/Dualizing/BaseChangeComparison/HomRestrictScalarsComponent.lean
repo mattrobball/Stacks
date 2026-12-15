@@ -67,7 +67,7 @@ third factor by an ascribed `let` to
 
 section HomRestrictScalarsComponent
 
-open CategoryTheory StacksDraft.DerivedHom
+open CategoryTheory _root_.Stacks.StacksDraft.DerivedHom
 
 namespace Stacks.DerivedHom.BaseChange
 
@@ -141,7 +141,7 @@ public theorem derivedHomRestrictScalarsNatIso_hom_app_kFlatKInjective
       (I : CochainComplex (ModuleCat.{max uR uA uM} (ULift.{max uR uA uM} R)) ℤ)
       [J.IsKInjective] [I.IsKInjective]
       (q : (CochainComplex.restrictScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM}
-        f').obj J ⟶ I) [QuasiIso q] (hK₀ : K₀.KFlat)
+        f').obj J ⟶ I) [QuasiIso q] (hK₀ : (CochainComplex.KFlat K₀))
       (eX : E.functor.obj K.unop ≅ DerivedCategory.Q.obj K₀)
       (eY : S.functor.obj M ≅ DerivedCategory.Q.obj J),
     (derivedHomRestrictScalarsNatIso.{uR, uA, uM} f F comparison).hom.app (K, M) =
@@ -164,7 +164,7 @@ public theorem derivedHomRestrictScalarsNatIso_hom_app_kFlatKInjective
   intro F comparison hF K M a E S f' U V T a' δ τ HR HA K₀ J I hJ hI q hq hK₀ eX eY
   rw [derivedHomRestrictScalarsNatIso_hom_app.{uR, uA, uM} f F comparison K M,
     modelRestrictScalarsNatIso_hom_app_of_iso f' T.B T.alphaB K₀ J I q hK₀ eX eY,
-    Adjunction.leftAdjointUniq_comp_ofNatIsoRight_inv_app]
+    CategoryTheory.Adjunction.leftAdjointUniq_comp_ofNatIsoRight_inv_app]
 
 /-- **The component formula for [stacks 0E1W], with every scalar-restriction comparison at a
 class.**
@@ -232,7 +232,7 @@ public theorem derivedHomRestrictScalarsNatIso_hom_app_kFlatKInjective_Q
       (I : CochainComplex (ModuleCat.{max uR uA uM} (ULift.{max uR uA uM} R)) ℤ)
       [J.IsKInjective] [I.IsKInjective]
       (q : (CochainComplex.restrictScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM}
-        f').obj J ⟶ I) [QuasiIso q] (hK₀ : K₀.KFlat)
+        f').obj J ⟶ I) [QuasiIso q] (hK₀ : (CochainComplex.KFlat K₀))
       (eX : E.functor.obj K.unop ≅ DerivedCategory.Q.obj K₀)
       (eY : S.functor.obj M ≅ DerivedCategory.Q.obj J),
     (derivedHomRestrictScalarsNatIso.{uR, uA, uM} f F comparison).hom.app (K, M) =
@@ -402,7 +402,7 @@ public theorem derivedHomRestrictScalarsNatIso_inv_app_kFlatKInjective
       (I : CochainComplex (ModuleCat.{max uR uA uM} (ULift.{max uR uA uM} R)) ℤ)
       [J.IsKInjective] [I.IsKInjective]
       (q : (CochainComplex.restrictScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM}
-        f').obj J ⟶ I) [QuasiIso q] (hK₀ : K₀.KFlat)
+        f').obj J ⟶ I) [QuasiIso q] (hK₀ : (CochainComplex.KFlat K₀))
       (eX : E.functor.obj K.unop ≅ DerivedCategory.Q.obj K₀)
       (eY : S.functor.obj M ≅ DerivedCategory.Q.obj J),
     (derivedHomRestrictScalarsNatIso.{uR, uA, uM} f F comparison).inv.app (K, M) =
@@ -424,7 +424,7 @@ public theorem derivedHomRestrictScalarsNatIso_inv_app_kFlatKInjective
   intro F comparison hF K M a E S f' U V T a' δ τ HR HA K₀ J I hJ hI q hq hK₀ eX eY
   rw [derivedHomRestrictScalarsNatIso_inv_app.{uR, uA, uM} f F comparison K M,
     modelRestrictScalarsNatIso_inv_app_of_iso f' T.B T.alphaB K₀ J I q hK₀ eX eY,
-    Adjunction.leftAdjointUniq_comp_ofNatIsoRight_hom_app]
+    CategoryTheory.Adjunction.leftAdjointUniq_comp_ofNatIsoRight_hom_app]
 
 /-- **The inverse component formula for [stacks 0E1W], with every scalar-restriction comparison at
 a class.**
@@ -496,7 +496,7 @@ public theorem derivedHomRestrictScalarsNatIso_inv_app_kFlatKInjective_Q
       (I : CochainComplex (ModuleCat.{max uR uA uM} (ULift.{max uR uA uM} R)) ℤ)
       [J.IsKInjective] [I.IsKInjective]
       (q : (CochainComplex.restrictScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM}
-        f').obj J ⟶ I) [QuasiIso q] (hK₀ : K₀.KFlat)
+        f').obj J ⟶ I) [QuasiIso q] (hK₀ : (CochainComplex.KFlat K₀))
       (eX : E.functor.obj K.unop ≅ DerivedCategory.Q.obj K₀)
       (eY : S.functor.obj M ≅ DerivedCategory.Q.obj J),
     (derivedHomRestrictScalarsNatIso.{uR, uA, uM} f F comparison).inv.app (K, M) =

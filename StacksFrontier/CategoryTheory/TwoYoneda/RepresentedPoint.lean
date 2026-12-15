@@ -47,11 +47,13 @@ computation.
 * [Stacks Project, Tag 004B](https://stacks.math.columbia.edu/tag/004B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Functor.TwoYoneda
+open scoped _root_.CategoryTheory.Functor
 
 universe u₁ u₂ v₁ v₂
 
@@ -62,7 +64,7 @@ assembled from the chosen cartesian lifts of an object `x` of the fibre of `p` o
 at the terminal object to an object canonically isomorphic to `x`: the chosen lift at `𝟙 U` is an
 arrow of the fibre, and the fibre of a category fibred in groupoids is a groupoid. -/
 @[stacks 004B "essential surjectivity of evaluation, as data"]
-noncomputable def liftBasedEvaluationIso (p : S ⥤ C) (hp : p.IsFiberedInGroupoids) (U : C)
+noncomputable def liftBasedEvaluationIso (p : S ⥤ C) (hp : (IsFiberedInGroupoids p)) (U : C)
     (x : p.Fiber U) :
     (Functor.twoYonedaEvaluation p U).obj (liftBased p hp U x) ≅ x := by
   have := hp.fiber_isGroupoid U
@@ -71,7 +73,7 @@ noncomputable def liftBasedEvaluationIso (p : S ⥤ C) (hp : p.IsFiberedInGroupo
   have e := asIso (Functor.Fiber.homMk p U (chosenLift p hp U x (Over.mk (𝟙 U))).φ)
   exact e
 
-variable (p : S ⥤ C) (hp : p.IsFiberedInGroupoids) (U : C)
+variable (p : S ⥤ C) (hp : (IsFiberedInGroupoids p)) (U : C)
   {G G' : BasedCategory.ofFunctor (Over.forget U) ⥤ᵇ BasedCategory.ofFunctor p}
 
 /-- **Stacks 004B**, fullness as data. The 2-morphism of functors over `C` on the slice `C/U`
@@ -104,3 +106,4 @@ theorem twoYonedaEvaluation_map_hom₂OfFiberHom
 end CategoryTheory.Functor.TwoYoneda
 
 end
+end Stacks

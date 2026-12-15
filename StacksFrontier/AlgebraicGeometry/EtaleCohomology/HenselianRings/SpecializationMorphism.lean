@@ -28,13 +28,15 @@ point of its source to `t`.
 * [Stacks Project, Tag 0GJ4](https://stacks.math.columbia.edu/tag/0GJ4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing Stacks.Henselian.EtaleLifting
+open _root_.CategoryTheory _root_.IsLocalRing Stacks.Henselian.EtaleLifting
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An algebra map out of a separable extension factors through the separable closure of the
 base in the target. -/
@@ -50,7 +52,7 @@ private def algHomIntoSeparableClosure (K : Type u) (E : Type u) (F : Type u)
   map_add' x y := Subtype.ext (f.map_add x y)
   commutes' r := Subtype.ext (f.commutes r)
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The closed point of the strict henselization at a geometric point maps to the image of that
 geometric point in the scheme. -/
@@ -61,12 +63,12 @@ public theorem strictHenselizationToBase_closedPoint (s : GeometricPoint S) :
   let A := etaleLocalRing B S hS s
   let f : ↥R →+* ↥A := structureSheafStalkFromLocalRing B S hS s
   have : IsLocalHom f := inferInstanceAs (IsLocalHom (algebraMap ↥R ↥A))
-  have hclosed : Spec.map (CommRingCat.ofHom f) (closedPoint (↥A : Type u)) =
+  have hclosed : AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) (closedPoint (↥A : Type u)) =
       closedPoint (↥R : Type u) :=
     PrimeSpectrum.ext (IsLocalRing.maximalIdeal_comap f)
   change (S.fromSpecStalk (s.hom (closedPoint s.residueField)))
-      (Spec.map (CommRingCat.ofHom f) (closedPoint (↥A : Type u))) = _
-  rw [hclosed, Scheme.fromSpecStalk_closedPoint]
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) (closedPoint (↥A : Type u))) = _
+  rw [hclosed, AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
 
 /-- The image in `S` of a point of the strict henselization at a geometric point `s` specializes
 to the image of `s`. -/
@@ -94,45 +96,45 @@ private theorem comap_asIdeal_eq_comap_maximalIdeal (s : GeometricPoint S)
   let Ry := S.presheaf.stalk y
   have hys := specializes_strictHenselizationToBase B S hS s x
   let hR : ↥R →+* ↥Ry := (S.presheaf.stalkSpecializes hys).hom
-  let z : Spec (.of ↥R) := Spec.map (CommRingCat.ofHom (algebraMap ↥R ↥A)) x
-  let w : Spec (.of ↥R) := PrimeSpectrum.comap hR (closedPoint (↥Ry : Type u))
+  let z : AlgebraicGeometry.Spec (.of ↥R) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↥R ↥A)) x
+  let w : AlgebraicGeometry.Spec (.of ↥R) := PrimeSpectrum.comap hR (closedPoint (↥Ry : Type u))
   have hz : (S.fromSpecStalk (s.hom (closedPoint s.residueField))) z = y := rfl
   have hw : (S.fromSpecStalk (s.hom (closedPoint s.residueField))) w = y := by
-    have h := Scheme.SpecMap_stalkSpecializes_fromSpecStalk hys
+    have h := AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk hys
     have h' := congrArg
-      (fun f : Spec (.of ↥Ry) ⟶ S => f.base.hom (closedPoint (↥Ry : Type u))) h
-    simp only [Scheme.Hom.comp_base] at h'
+      (fun f : AlgebraicGeometry.Spec (.of ↥Ry) ⟶ S => f.base.hom (closedPoint (↥Ry : Type u))) h
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_base] at h'
     change (S.fromSpecStalk (s.hom (closedPoint s.residueField))).base.hom w =
       (S.fromSpecStalk y).base.hom (closedPoint (↥Ry : Type u)) at h'
-    rwa [Scheme.fromSpecStalk_closedPoint] at h'
+    rwa [AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint] at h'
   have hzw : z = w :=
-    (IsPreimmersion.isEmbedding (S.fromSpecStalk (s.hom (closedPoint s.residueField)))).injective
+    (AlgebraicGeometry.IsPreimmersion.isEmbedding (S.fromSpecStalk (s.hom (closedPoint s.residueField)))).injective
       (hz.trans hw.symm)
   exact congrArg PrimeSpectrum.asIdeal hzw
 
 /-- Restricting along a stalk specialization map does not change the composite to the scheme. -/
-private theorem spec_map_comp_stalkSpecializes_fromSpecStalk {S : Scheme.{u}} {x y : S}
+private theorem spec_map_comp_stalkSpecializes_fromSpecStalk {S : AlgebraicGeometry.Scheme.{u}} {x y : S}
     (h : x ⤳ y) {T : Type u} [CommRing T] (u : ↥(S.presheaf.stalk x) →+* T) :
-    Spec.map (CommRingCat.ofHom (u.comp (S.presheaf.stalkSpecializes h).hom)) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (u.comp (S.presheaf.stalkSpecializes h).hom)) ≫
         S.fromSpecStalk y =
-      Spec.map (CommRingCat.ofHom u) ≫ S.fromSpecStalk x := by
-  rw [CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc]
-  exact congrArg (Spec.map (CommRingCat.ofHom u) ≫ ·)
-    (Scheme.SpecMap_stalkSpecializes_fromSpecStalk h)
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom u) ≫ S.fromSpecStalk x := by
+  rw [CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, Category.assoc]
+  exact congrArg (AlgebraicGeometry.Spec.map (CommRingCat.ofHom u) ≫ ·)
+    (AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk h)
 
 /-- Two ring maps which agree after composing with `Spec` and `fromSpecStalk` are equal. -/
-private theorem ringHom_eq_of_spec_map_comp_fromSpecStalk_eq {S : Scheme.{u}} {x : S}
+private theorem ringHom_eq_of_spec_map_comp_fromSpecStalk_eq {S : AlgebraicGeometry.Scheme.{u}} {x : S}
     {T : Type u} [CommRing T] {a b : ↥(S.presheaf.stalk x) →+* T}
-    (h : Spec.map (CommRingCat.ofHom a) ≫ S.fromSpecStalk x =
-      Spec.map (CommRingCat.ofHom b) ≫ S.fromSpecStalk x) : a = b :=
-  congrArg CommRingCat.Hom.hom (Spec.map_injective ((cancel_mono _).1 h))
+    (h : AlgebraicGeometry.Spec.map (CommRingCat.ofHom a) ≫ S.fromSpecStalk x =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom b) ≫ S.fromSpecStalk x) : a = b :=
+  congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_injective ((cancel_mono _).1 h))
 
 /-- Evaluating a germ at `s` in the residue field of a point `x` of the strict henselization is
 evaluating it in the residue field of the image of `x`, followed by the residue-field map of the
 structure morphism. -/
 private theorem residueFieldIso_inv_comp_algebraMap_eq (s : GeometricPoint S)
     (x : PrimeSpectrum ↥(etaleLocalRing B S hS s)) :
-    (((Scheme.Spec.residueFieldIso (.of ↥(etaleLocalRing B S hS s)) x).inv.hom).comp
+    (((AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of ↥(etaleLocalRing B S hS s)) x).inv.hom).comp
           (algebraMap ↥(etaleLocalRing B S hS s) x.asIdeal.ResidueField)).comp
         (algebraMap ↥(S.presheaf.stalk (s.hom (closedPoint s.residueField)))
           ↥(etaleLocalRing B S hS s)) =
@@ -142,48 +144,48 @@ private theorem residueFieldIso_inv_comp_algebraMap_eq (s : GeometricPoint S)
             (specializes_strictHenselizationToBase B S hS s x)).hom) := by
   let R := S.presheaf.stalk (s.hom (closedPoint s.residueField))
   let A := etaleLocalRing B S hS s
-  let X := Spec (.of ↥A)
+  let X := AlgebraicGeometry.Spec (.of ↥A)
   let q : Ideal ↥A := x.asIdeal
   let y : S := (strictHenselizationToBase B S hS s) x
   let Ry := S.presheaf.stalk y
   have hys := specializes_strictHenselizationToBase B S hS s x
   let hR : ↥R →+* ↥Ry := (S.presheaf.stalkSpecializes hys).hom
-  let eX := Scheme.Spec.residueFieldIso (.of ↥A) x
+  let eX := AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of ↥A) x
   let fxy := (strictHenselizationToBase B S hS s).residueFieldMap x
   have hscheme :
-      Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         ((eX.inv.hom.comp (algebraMap ↥A q.ResidueField)).comp (algebraMap ↥R ↥A))) ≫
           S.fromSpecStalk (s.hom (closedPoint s.residueField)) =
-      Spec.map (CommRingCat.ofHom (fxy.hom.comp ((residue (↥Ry : Type u)).comp hR))) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (fxy.hom.comp ((residue (↥Ry : Type u)).comp hR))) ≫
           S.fromSpecStalk (s.hom (closedPoint s.residueField)) := by
-    have h0 : Spec.map (CommRingCat.ofHom
+    have h0 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           ((eX.inv.hom.comp (algebraMap ↥A q.ResidueField)).comp (algebraMap ↥R ↥A))) ≫
           S.fromSpecStalk (s.hom (closedPoint s.residueField)) =
-        (Spec.map eX.inv ≫ Spec.map (CommRingCat.ofHom (algebraMap ↥A q.ResidueField))) ≫
+        (AlgebraicGeometry.Spec.map eX.inv ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↥A q.ResidueField))) ≫
           strictHenselizationToBase B S hS s := by
       rw [show CommRingCat.ofHom
             ((eX.inv.hom.comp (algebraMap ↥A q.ResidueField)).comp (algebraMap ↥R ↥A)) =
           CommRingCat.ofHom (algebraMap ↥R ↥A) ≫
             (CommRingCat.ofHom (algebraMap ↥A q.ResidueField) ≫ eX.inv) from rfl,
-        Spec.map_comp, Spec.map_comp]
+        AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_comp]
       simp only [strictHenselizationToBase, Category.assoc]
-    have hLHS : Spec.map (CommRingCat.ofHom
+    have hLHS : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           ((eX.inv.hom.comp (algebraMap ↥A q.ResidueField)).comp (algebraMap ↥R ↥A))) ≫
           S.fromSpecStalk (s.hom (closedPoint s.residueField)) =
         X.fromSpecResidueField x ≫ strictHenselizationToBase B S hS s :=
       h0.trans (congrArg (fun m => m ≫ strictHenselizationToBase B S hS s)
-        (Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField (.of ↥A) x))
-    have hRHS : Spec.map (CommRingCat.ofHom
+        (AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField (.of ↥A) x))
+    have hRHS : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (fxy.hom.comp ((residue (↥Ry : Type u)).comp hR))) ≫
           S.fromSpecStalk (s.hom (closedPoint s.residueField)) =
-        Spec.map fxy ≫ S.fromSpecResidueField y := by
+        AlgebraicGeometry.Spec.map fxy ≫ S.fromSpecResidueField y := by
       refine (spec_map_comp_stalkSpecializes_fromSpecStalk hys
         (fxy.hom.comp (residue (↥Ry : Type u)))).trans ?_
       exact (congrArg (· ≫ S.fromSpecStalk y)
-        (Spec.map_comp (CommRingCat.ofHom (residue (↥Ry : Type u))) fxy)).trans
+        (AlgebraicGeometry.Spec.map_comp (CommRingCat.ofHom (residue (↥Ry : Type u))) fxy)).trans
         (Category.assoc _ _ _)
     rw [hLHS, hRHS]
-    exact (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField
+    exact (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField
       (strictHenselizationToBase B S hS s) x).symm
   exact ringHom_eq_of_spec_map_comp_fromSpecStalk_eq hscheme
 
@@ -203,7 +205,7 @@ public theorem existsUnique_specializationMorphism (s : GeometricPoint S)
   dsimp only
   let R := S.presheaf.stalk (s.hom (closedPoint s.residueField))
   let A := etaleLocalRing B S hS s
-  let X := Spec (.of ↥A)
+  let X := AlgebraicGeometry.Spec (.of ↥A)
   let F := t.residueField
   let x : PrimeSpectrum ↥A := t.hom (closedPoint F)
   let q : Ideal ↥A := x.asIdeal
@@ -216,13 +218,13 @@ public theorem existsUnique_specializationMorphism (s : GeometricPoint S)
   let K := (ResidueField (↥Ry : Type u))
   let E := (X.residueField x : Type u)
   let fxy := (strictHenselizationToBase B S hS s).residueFieldMap x
-  let fyΩ := Scheme.descResidueField (Scheme.stalkClosedPointTo tS.hom)
-  let fxΩ := Scheme.descResidueField (Scheme.stalkClosedPointTo t.hom)
+  let fyΩ := AlgebraicGeometry.Scheme.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo tS.hom)
+  let fxΩ := AlgebraicGeometry.Scheme.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo t.hom)
   let : Algebra K E := fxy.hom.toAlgebra
   let : Algebra K F := fyΩ.hom.toAlgebra
   have hres : fxy ≫ fxΩ = fyΩ := by
     dsimp [fxy, fxΩ, fyΩ, tS, GeometricPoint.map]
-    exact (Scheme.descResidueField_stalkClosedPointTo_comp
+    exact (AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_comp
       (strictHenselizationToBase B S hS s) t.hom).symm
   let fEΩ : E →ₐ[K] F :=
     { toRingHom := fxΩ.hom
@@ -248,7 +250,7 @@ public theorem existsUnique_specializationMorphism (s : GeometricPoint S)
   let : Algebra ↥R C := gR.toAlgebra
   let p0 : Ideal ↥R := q.comap (algebraMap ↥R ↥A)
   let : p0.IsPrime := Ideal.IsPrime.comap _
-  let eX := Scheme.Spec.residueFieldIso (.of ↥A) x
+  let eX := AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of ↥A) x
   let τ : q.ResidueField →+* ResidueField C :=
     (Tt.strictHenselizationResidueEquiv).toRingHom.comp (φ.toRingHom.comp eX.inv.hom)
   have hcontract : p0 = (maximalIdeal (↥Ry : Type u)).comap hR :=
@@ -290,31 +292,31 @@ public theorem existsUnique_specializationMorphism (s : GeometricPoint S)
         rw [f.commutes]
         change eAlg (algebraMap (↥Ry) C (hR r)) = _
         exact e.property.1 (hR r) }
-  let c : strictHenselization B S hS tS ⟶ X := Spec.map (CommRingCat.ofHom g.toRingHom)
-  have ht : Spec.map (CommRingCat.ofHom
+  let c : strictHenselization B S hS tS ⟶ X := AlgebraicGeometry.Spec.map (CommRingCat.ofHom g.toRingHom)
+  have ht : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (fxΩ.hom.comp (eX.inv.hom.comp (algebraMap ↥A q.ResidueField)))) = t.hom := by
-    simp only [CommRingCat.ofHom_comp, Spec.map_comp]
-    change Spec.map fxΩ ≫ Spec.map eX.inv ≫
-      Spec.map (CommRingCat.ofHom (algebraMap ↥A q.ResidueField)) = t.hom
-    rw [Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField]
-    exact Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField F X t.hom
+    simp only [CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp]
+    change AlgebraicGeometry.Spec.map fxΩ ≫ AlgebraicGeometry.Spec.map eX.inv ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↥A q.ResidueField)) = t.hom
+    rw [AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField]
+    exact AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField F X t.hom
   refine ⟨c, ?_, ?_⟩
   · constructor
-    · change Spec.map (CommRingCat.ofHom g.toRingHom) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap ↥R ↥A)) ≫
+    · change AlgebraicGeometry.Spec.map (CommRingCat.ofHom g.toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↥R ↥A)) ≫
           S.fromSpecStalk (s.hom (closedPoint s.residueField)) =
-        Spec.map (CommRingCat.ofHom (algebraMap (↥Ry)
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (↥Ry)
           ↥(etaleLocalRing B S hS tS))) ≫ S.fromSpecStalk y
       have hg : g.toRingHom.comp (algebraMap ↥R ↥A) =
           (algebraMap (↥Ry) ↥(etaleLocalRing B S hS tS)).comp hR :=
         RingHom.ext g.commutes
-      rw [← Spec.map_comp_assoc, ← CommRingCat.ofHom_comp, hg,
+      rw [← AlgebraicGeometry.Spec.map_comp_assoc, ← CommRingCat.ofHom_comp, hg,
         spec_map_comp_stalkSpecializes_fromSpecStalk hys]
-    · change Spec.map (CommRingCat.ofHom
+    · change AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (structureSheafStalkToGeometricField B S hS tS)) ≫
-        Spec.map (CommRingCat.ofHom g.toRingHom) = t.hom
-      rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← ht]
-      apply congrArg (fun hom => Spec.map (CommRingCat.ofHom hom))
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom g.toRingHom) = t.hom
+      rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← ht]
+      apply congrArg (fun hom => AlgebraicGeometry.Spec.map (CommRingCat.ofHom hom))
       ext a
       change structureSheafStalkToGeometricField B S hS tS (e.val (f a)) = _
       rw [e.property.2]
@@ -327,17 +329,17 @@ public theorem existsUnique_specializationMorphism (s : GeometricPoint S)
       rw [RingEquiv.symm_apply_apply]
       rfl
   · intro d hd
-    let dRing := (Spec.homEquiv d).hom
-    have hdSpec : Spec.map (CommRingCat.ofHom dRing) = d :=
-      Spec.homEquiv.symm_apply_apply d
+    let dRing := (AlgebraicGeometry.Spec.homEquiv d).hom
+    have hdSpec : AlgebraicGeometry.Spec.map (CommRingCat.ofHom dRing) = d :=
+      AlgebraicGeometry.Spec.homEquiv.symm_apply_apply d
     have hdBase : dRing.comp (algebraMap ↥R ↥A) =
         (algebraMap (↥Ry) ↥(etaleLocalRing B S hS tS)).comp hR := by
       have hright := spec_map_comp_stalkSpecializes_fromSpecStalk hys
         (algebraMap (↥Ry) ↥(etaleLocalRing B S hS tS))
-      have hleft : Spec.map (CommRingCat.ofHom (dRing.comp (algebraMap ↥R ↥A))) ≫
+      have hleft : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dRing.comp (algebraMap ↥R ↥A))) ≫
           S.fromSpecStalk (s.hom (closedPoint s.residueField)) =
           d ≫ strictHenselizationToBase B S hS s := by
-        rw [CommRingCat.ofHom_comp, Spec.map_comp, hdSpec]
+        rw [CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, hdSpec]
         rfl
       exact ringHom_eq_of_spec_map_comp_fromSpecStalk_eq (hleft.trans (hd.1.trans hright.symm))
     let dAlg : ↥A →ₐ[↥R] C :=
@@ -350,13 +352,13 @@ public theorem existsUnique_specializationMorphism (s : GeometricPoint S)
           exact eAlg.symm.commutes (hR r) }
     have hdPoint : (structureSheafStalkToGeometricField B S hS tS).comp dRing =
         fxΩ.hom.comp (eX.inv.hom.comp (algebraMap ↥A q.ResidueField)) := by
-      have heq : Spec.map (CommRingCat.ofHom
+      have heq : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           ((structureSheafStalkToGeometricField B S hS tS).comp dRing)) =
-          Spec.map (CommRingCat.ofHom
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom
             (fxΩ.hom.comp (eX.inv.hom.comp (algebraMap ↥A q.ResidueField)))) := by
-        rw [CommRingCat.ofHom_comp, Spec.map_comp, hdSpec, ht]
+        rw [CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, hdSpec, ht]
         exact hd.2
-      exact congrArg CommRingCat.Hom.hom (Spec.map_injective heq)
+      exact congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_injective heq)
     have hdResidue : InducesResidueMap q dAlg.toRingHom τ := by
       ext a
       have hpoint := congrArg (fun hom : ↥A →+* F => hom a) hdPoint
@@ -384,7 +386,7 @@ public theorem existsUnique_specializationMorphism (s : GeometricPoint S)
     have hdAlg := hfu dAlg ⟨hdIdeal, hdResidue⟩
     rw [← hdSpec]
     apply congrArg (fun hom : ↥A →+* ↥(etaleLocalRing B S hS tS) =>
-      Spec.map (CommRingCat.ofHom hom))
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom hom))
     change dRing = g.toRingHom
     ext a
     have heq := congrArg (fun hom : ↥A →ₐ[↥R] C => eAlg (hom a)) hdAlg
@@ -404,3 +406,4 @@ public def specializationMorphism (s : GeometricPoint S)
 end AlgebraicGeometry
 
 end
+end Stacks

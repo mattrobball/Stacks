@@ -43,20 +43,22 @@ scheme is affine.
 * [Stacks Project, Tag 073E](https://stacks.math.columbia.edu/tag/073E)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 
 attribute [local instance] HasDerivedCategory.standard
@@ -91,10 +93,10 @@ private theorem val_app_mem_ker_cokernel_π {X : AlgebraicSpaces B S hS}
 epimorphism. -/
 private theorem epi_factorThru_ker_cokernel_π {X : AlgebraicSpaces B S hS}
     {G N : Modules.{u, u} B S hS X.obj X.property} (ψ : G ⟶ N) :
-    Epi ((SheafOfModules.Submodule.ker (cokernel.π ψ)).factorThru ψ
-      (val_app_mem_ker_cokernel_π B S hS ψ)) := by
-  have hq : (SheafOfModules.Submodule.ker (cokernel.π ψ)).factorThru ψ
-      (val_app_mem_ker_cokernel_π B S hS ψ) =
+    Epi ((SheafOfModules.Submodule.factorThru (SheafOfModules.Submodule.ker (cokernel.π ψ)) ψ
+      (val_app_mem_ker_cokernel_π B S hS ψ))) := by
+  have hq : (SheafOfModules.Submodule.factorThru (SheafOfModules.Submodule.ker (cokernel.π ψ)) ψ
+      (val_app_mem_ker_cokernel_π B S hS ψ)) =
       Abelian.factorThruImage (C := Modules.{u, u} B S hS X.obj X.property) ψ ≫
         (SheafOfModules.Submodule.kerIsoKernel _).inv := by
     rw [← cancel_mono (SheafOfModules.Submodule.ker (cokernel.π ψ)).ι]
@@ -117,20 +119,20 @@ theorem surjective_sectionsMap_of_forall_isCoherent_isZero_rightDerived_one
         IsZero (((globalSectionsFunctor.{u + 1, u, u, u} (Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS X.obj X.property).O)).rightDerived 1).obj F))
     {M N : Modules.{u, u} B S hS X.obj X.property} (g : M ⟶ N) (hg : Epi g)
-    (hM : M.IsQuasicoherentOnSite) (hN' : N.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN' : (SheafOfModules.IsQuasicoherentOnSite N)) :
     Function.Surjective (SheafOfModules.sectionsMap g) := by
   have := enoughInjectives_modules B S hS X.obj X.property
   have := preservesFiniteLimits_globalSectionsFunctor_structureRingSheaf B S hS X.obj X.property
   have := isClosedUnderKernels_quasicoherentSheaves_smallEtale B S hS X.obj X.property
   have := isClosedUnderCokernels_quasicoherentSheaves B S hS X.obj X.property
-  have hXN : Fact (HasEtaleLocalProperty B S hS X.obj IsLocallyNoetherian) := ⟨hN.2.2⟩
+  have hXN : Fact (HasEtaleLocalProperty B S hS X.obj AlgebraicGeometry.IsLocallyNoetherian) := ⟨hN.2.2⟩
   intro t
   -- a surjective affine chart, and a lift over it
   obtain ⟨U, hU, hUsurj, -⟩ := exists_surjective_isNoetherianAffineChart B S hS hZ X hN
   have hsurj : IsSurjective B S hS U.obj.hom :=
     (presheafSurjective_iff_isSurjective_yoneda B S hS X.obj X.property U.obj.left
         U.obj.hom).1 hUsurj
-  have hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS X.obj).obj U)) := hU.1
   obtain ⟨m, hm⟩ := surjective_val_app_of_epi_of_isQuasicoherentOnSite g hg hM hN' U hUaff
     (t.val (op U))
@@ -151,8 +153,8 @@ theorem surjective_sectionsMap_of_forall_isCoherent_isZero_rightDerived_one
       (fun _ _ f => Subtype.ext (t.property f))
   -- the corestriction of `ψ` to its image is an epimorphism with coherent kernel
   let q : G.toSheafOfModules ⟶ J.toSheafOfModules :=
-    J.factorThru ψ (val_app_mem_ker_cokernel_π B S hS ψ)
-  have hJq : J.toSheafOfModules.IsQuasicoherentOnSite :=
+    (SheafOfModules.Submodule.factorThru J ψ (val_app_mem_ker_cokernel_π B S hS ψ))
+  have hJq : (SheafOfModules.IsQuasicoherentOnSite J.toSheafOfModules) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso (SheafOfModules.Submodule.kerIsoKernel _).symm
       ((SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u} _).prop_kernel _ hN'
         ((SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u} _).prop_cokernel ψ
@@ -199,3 +201,4 @@ theorem isAffineSpace_of_forall_isCoherent_isZero_rightDerived_one (X : Algebrai
 end AlgebraicGeometry.Space
 
 end
+end Stacks

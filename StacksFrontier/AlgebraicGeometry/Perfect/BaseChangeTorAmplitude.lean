@@ -35,9 +35,10 @@ change of rings.
 * [Stacks Project, Tag 0C0V](https://stacks.math.columbia.edu/tag/0C0V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
   RingedSpaceModuleAdjunction Opposite
 open CochainComplex.DerivedTensor CochainComplex.DerivedExtensionScalars
 open StacksDraft.TorAmplitude CategoryTheory.MonoidalCategory
@@ -207,7 +208,7 @@ public theorem hasTorAmplitudeCanonical_restrict_flat_extension
     {R A B : Type u} [CommRing R] [CommRing A] [CommRing B]
     [Algebra R A] [Algebra A B] [Algebra R B] [IsScalarTower R A B]
     [Module.Flat A B]
-    (K : CochainComplex (ModuleCat.{u} A) ℤ) (hK : K.KFlat) (a b : ℤ)
+    (K : CochainComplex (ModuleCat.{u} A) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) (a b : ℤ)
     (hamp : HasTorAmplitudeCanonical R
       ((ModuleCat.restrictScalars (algebraMap R A)).mapDerivedCategory.obj
         (DerivedCategory.Q.obj K)) a b) :
@@ -259,7 +260,7 @@ public theorem hasTorAmplitudeCanonical_torIndependent_flatBaseChange
     [Algebra A C] [Algebra B C] [Algebra T C]
     [IsScalarTower A T C] [IsScalarTower B T C] [Module.Flat T C]
     (htor : RingTheory.TorIndependence.TorIndependent R A B)
-    (K : CochainComplex (ModuleCat.{u} A) ℤ) (hK : K.KFlat) (a b : ℤ)
+    (K : CochainComplex (ModuleCat.{u} A) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) (a b : ℤ)
     (hamp : HasTorAmplitudeCanonical R
       ((ModuleCat.restrictScalars (algebraMap R A)).mapDerivedCategory.obj
         (DerivedCategory.Q.obj K)) a b) :
@@ -314,3 +315,4 @@ public theorem ringTorIndependent_of_schemeTorIndependent_stalks
 end AlgebraicGeometry.BaseChangeTorAmplitude
 
 end
+end Stacks

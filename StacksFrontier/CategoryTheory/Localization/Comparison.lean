@@ -35,6 +35,7 @@ than a strict isomorphism of categories, which is the standard reading.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.MorphismProperty
 
 namespace CategoryTheory.MorphismProperty
@@ -79,3 +80,4 @@ noncomputable def compLeftFractionEquivRightFractionFunctor :
   Localization.compUniqFunctor _ _ _
 
 end CategoryTheory.MorphismProperty
+end Stacks

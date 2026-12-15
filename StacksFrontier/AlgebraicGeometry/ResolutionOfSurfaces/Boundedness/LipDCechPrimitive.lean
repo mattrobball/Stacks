@@ -17,13 +17,15 @@ family `tⱼ ∈ Γ(Oⱼ, M)`, then the corrected primitives `eⱼ - tⱼ` glue 
 * `AlgebraicGeometry.PuncturedRestriction.exists_d_eq_of_cech`: the gluing.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.PuncturedRestriction
+open scoped _root_.AlgebraicGeometry
 
 variable {T : Type u} [TopologicalSpace T] {R : Sheaf (Opens.grothendieckTopology T) RingCat.{u}}
   [HasSheafify (Opens.grothendieckTopology T) AddCommGrpCat.{u}]
@@ -70,3 +72,4 @@ theorem exists_d_eq_of_cech {O : Opens T} {J : Type u} (Oj : J → Opens T) (hle
 end AlgebraicGeometry.PuncturedRestriction
 
 end
+end Stacks

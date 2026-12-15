@@ -47,11 +47,13 @@ schemes; under the source's hypotheses it is exactly the stated notion.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of schemes is **birational** if it induces a bijection on the generic points of
 irreducible components and an isomorphism on the local rings at every such point of its source.
@@ -59,29 +61,30 @@ irreducible components and an isomorphism on the local rings at every such point
 This definition is meaningful without the finiteness hypotheses on the sets of irreducible
 components imposed in [Stacks Project, Tag 01RO]. -/
 @[stacks 01RO, ega "I 2.2.9", ega "IV 6.15.4" "finitely many comps", ega "I 6.5.5"]
-def IsBirational {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop :=
+def IsBirational {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) : Prop :=
   Set.BijOn f (genericPoints X) (genericPoints Y) ∧
     ∀ x : X, x ∈ genericPoints X → IsIso (f.stalkMap x)
 
 /-- The defining characterization of a birational morphism. -/
-theorem isBirational_iff {X Y : Scheme.{u}} (f : X ⟶ Y) :
+theorem isBirational_iff {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     IsBirational f ↔ Set.BijOn f (genericPoints X) (genericPoints Y) ∧
         ∀ x : X, x ∈ genericPoints X → IsIso (f.stalkMap x) := Iff.rfl
 
 /-- A birational morphism bijects the generic points of irreducible components. -/
-theorem IsBirational.bijOn {X Y : Scheme.{u}} {f : X ⟶ Y} (hf : IsBirational f) :
+theorem IsBirational.bijOn {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} (hf : IsBirational f) :
     Set.BijOn f (genericPoints X) (genericPoints Y) := hf.1
 
 /-- The map on local rings induced by a birational morphism at a generic point is an
 isomorphism. -/
-theorem IsBirational.isIso_stalkMap {X Y : Scheme.{u}} {f : X ⟶ Y}
+theorem IsBirational.isIso_stalkMap {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y}
     (hf : IsBirational f) (x : X) (hx : x ∈ genericPoints X) : IsIso (f.stalkMap x) := hf.2 x hx
 
 /-- A morphism which bijects generic points and induces isomorphisms on their local rings is
 birational. -/
-theorem isBirational_of_bijOn_of_isIso_stalkMap {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem isBirational_of_bijOn_of_isIso_stalkMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hbij : Set.BijOn f (genericPoints X) (genericPoints Y))
     (hstalk : ∀ x : X, x ∈ genericPoints X → IsIso (f.stalkMap x)) :
     IsBirational f := ⟨hbij, hstalk⟩
 
 end AlgebraicGeometry
+end Stacks

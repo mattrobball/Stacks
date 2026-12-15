@@ -47,7 +47,7 @@ commutativity of the left square.
 /-- **The inclusion of an open subset into a larger set is an open embedding.** Its range is the
 preimage of `U` under the inclusion of `V`, which is open in the subspace `V` because `U` is open
 in `X`; openness of `V` is not needed. -/
-public theorem IsOpen.isOpenEmbedding_inclusion {X : Type*} [TopologicalSpace X] {U V : Set X}
+public theorem _root_.Stacks.IsOpen.isOpenEmbedding_inclusion {X : Type*} [TopologicalSpace X] {U V : Set X}
     (hU : IsOpen U) (h : U ⊆ V) : Topology.IsOpenEmbedding (Set.inclusion h) where
   __ := Topology.IsEmbedding.inclusion h
   isOpen_range := by
@@ -59,8 +59,8 @@ public theorem IsOpen.isOpenEmbedding_inclusion {X : Type*} [TopologicalSpace X]
 
 namespace Stacks.ProjStandardOpenBaseChange
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
-open HomogeneousLocalization
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.HomogeneousLocalization
 
 universe u v
 
@@ -200,7 +200,7 @@ public theorem isOpenEmbedding_gradedPrimesVertical (hfd : f ∈ 𝒜 d) (hd : 0
     simp only [Function.comp_apply, ← h1, Homeomorph.symm_apply_apply]
   rw [hfact]
   exact (gradedPrimesHomeoBasicOpen 𝒜 hfd hd).symm.isOpenEmbedding.comp
-    (((ProjectiveSpectrum.basicOpen 𝒜 g).isOpen.isOpenEmbedding_inclusion hsub).comp
+    (((Stacks.IsOpen.isOpenEmbedding_inclusion (ProjectiveSpectrum.basicOpen 𝒜 g).isOpen hsub)).comp
       (gradedPrimesHomeoBasicOpen 𝒜 hge he).isOpenEmbedding)
 
 end Vertical

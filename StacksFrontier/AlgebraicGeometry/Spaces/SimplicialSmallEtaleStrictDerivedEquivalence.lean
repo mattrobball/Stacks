@@ -20,6 +20,7 @@ categories of modules.
   of the total sites is an equivalence.
 -/
 
+namespace Stacks
 open AlgebraicGeometry.Space.SimplicialSpacesEtaleSite in
 attribute [local instance]
   hasLeftDerivedFunctor_pullbackOnHomotopy_strictComponentRingedToposHom
@@ -30,7 +31,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 
 universe u
@@ -39,8 +40,9 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : SimplicialObject (AlgebraicSpaces B S hS))
 
 /-- **The derived pullback along the comparison of a strict component is an equivalence**
@@ -63,3 +65,5 @@ instance isEquivalence_derivedPullback_strictRingedToposHom :
   exact this
 
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+end
+end Stacks

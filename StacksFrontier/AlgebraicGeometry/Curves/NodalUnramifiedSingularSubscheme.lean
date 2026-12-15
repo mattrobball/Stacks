@@ -135,13 +135,13 @@ The unique fibre of the structure morphism is homeomorphic to the scheme itself,
 of `AlgebraicGeometry.RelativeDimension` transport from the scheme to the fibre. -/
 theorem relativeDimension_one_of_equidimensional (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [LocallyOfFiniteType f]
-    (hequi : Equidimensional X) (hdim : topologicalKrullDim X = 1) :
-    RelativeDimension f 1 := by
+    (hequi : TopologicalSpace.Equidimensional X) (hdim : topologicalKrullDim X = 1) :
+    AlgebraicGeometry.RelativeDimension f 1 := by
   intro s _
   have hpre := preimage_singleton_eq_univ_of_field k f s
   let e : f.fiber s ≃ₜ X :=
     (f.fiberHomeo s).trans ((Homeomorph.setCongr hpre).trans (Homeomorph.Set.univ X))
-  refine ⟨Equidimensional.of_homeomorph e hequi, ?_⟩
+  refine ⟨TopologicalSpace.Equidimensional.of_homeomorph e hequi, ?_⟩
   rw [IsHomeomorph.topologicalKrullDim_eq e e.isHomeomorph, hdim]
   norm_num
 
@@ -151,11 +151,11 @@ local ring is the local dimension of the scheme (Tag 0A21), and equidimensionali
 local dimension equal to the dimension of the scheme. -/
 theorem ringKrullDim_stalk_eq_one_of_equidimensional (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [LocallyOfFiniteType f]
-    (hequi : Equidimensional X) (hdim : topologicalKrullDim X = 1)
+    (hequi : TopologicalSpace.Equidimensional X) (hdim : topologicalKrullDim X = 1)
     (x : X) (hx : IsClosed ({x} : Set X)) :
     ringKrullDim (X.presheaf.stalk x) = 1 := by
-  rw [← topologicalKrullDimAt_eq_krullDimOfRing_stalk k X f x hx]
-  exact topologicalKrullDimAt_eq_of_equidimensional k X f (d := 1) hequi
+  rw [← AlgebraicGeometry.topologicalKrullDimAt_eq_krullDimOfRing_stalk k X f x hx]
+  exact AlgebraicGeometry.topologicalKrullDimAt_eq_of_equidimensional k X f (d := 1) hequi
     (by norm_num [hdim]) x
 
 /-! ### Local rings of a scheme unramified over a field -/
@@ -164,7 +164,7 @@ theorem ringKrullDim_stalk_eq_one_of_equidimensional (k : Type u) [Field k] {X :
 @[sga "3 XI 1.3" "(i)(a)⇒(d)"]
 private theorem isReduced_of_formallyUnramified_over_base_field (k : Type u) [Field k]
     {Z : Scheme.{u}} (g : Z ⟶ AlgebraicGeometry.Spec (.of k)) [FormallyUnramified g]
-    [LocallyOfFiniteType g] : IsReduced Z := by
+    [LocallyOfFiniteType g] : AlgebraicGeometry.IsReduced Z := by
   wlog hZ : ∃ A : CommRingCat.{u}, Z = AlgebraicGeometry.Spec A generalizing Z
   · rw [IsReduced.iff_of_openCover Z Z.affineCover]
     intro i
@@ -201,12 +201,12 @@ reduced and its underlying space is discrete, so every point is a maximal point 
 scheme. -/
 @[sga "3 XI 1.3" "(ii)"]
 theorem isField_stalk_of_unramified_over_field (k : Type u) [Field k] {Z : Scheme.{u}}
-    (g : Z ⟶ AlgebraicGeometry.Spec (.of k)) [Unramified g] (z : Z) :
+    (g : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Unramified g] (z : Z) :
     IsField (Z.presheaf.stalk z) := by
-  have : FormallyUnramified g := formallyUnramified_of_unramified g
-  have : IsReduced Z := isReduced_of_formallyUnramified_over_base_field k g
+  have : FormallyUnramified g := AlgebraicGeometry.formallyUnramified_of_unramified g
+  have : AlgebraicGeometry.IsReduced Z := isReduced_of_formallyUnramified_over_base_field k g
   have : DiscreteTopology Z := discreteTopology_of_unramified_over_base_field k g
-  exact isField_stalk_of_isMax (x := z) fun b hb =>
+  exact AlgebraicGeometry.isField_stalk_of_isMax (x := z) fun b hb =>
     (specializes_iff_eq.mp (show b ⤳ z from hb)) ▸ le_rfl
 
 /-! ### The residue field extension at a point of an unramified subscheme -/
@@ -216,7 +216,7 @@ separable.**  If `i ≫ f` is unramified and `i` is surjective on stalks, then t
 map of `i` is an isomorphism, so the residue field extension of `f` at `i z` is the one of
 `i ≫ f` at `z`, which is separable by Tag 02G8. -/
 theorem isSeparable_residueField_of_unramified_comp {X Z S : Scheme.{u}} (f : X ⟶ S) (i : Z ⟶ X)
-    [SurjectiveOnStalks i] [Unramified (i ≫ f)] (z : Z) :
+    [SurjectiveOnStalks i] [AlgebraicGeometry.Unramified (i ≫ f)] (z : Z) :
     letI : Algebra (S.residueField (f.base (i.base z))) (X.residueField (i.base z)) :=
       (f.residueFieldMap (i.base z)).hom.toAlgebra
     Algebra.IsSeparable (S.residueField (f.base (i.base z))) (X.residueField (i.base z)) := by
@@ -225,7 +225,7 @@ theorem isSeparable_residueField_of_unramified_comp {X Z S : Scheme.{u}} (f : X 
   let : Algebra (S.residueField (f.base (i.base z))) (Z.residueField z) :=
     ((i ≫ f).residueFieldMap z).hom.toAlgebra
   have hsep : Algebra.IsSeparable (S.residueField (f.base (i.base z))) (Z.residueField z) :=
-    isSeparable_residueField_of_unramified (i ≫ f) z
+    AlgebraicGeometry.isSeparable_residueField_of_unramified (i ≫ f) z
   let eiso : X.residueField (i.base z) ≃+* Z.residueField z :=
     (asIso (i.residueFieldMap z)).commRingCatIsoToRingEquiv
   have key : ∀ a, eiso ((f.residueFieldMap (i.base z)).hom a) =
@@ -279,9 +279,9 @@ arbitrary base field"]`) and `Stacks.Curves.isNode_iff_isNodalAlgebra_stalk`
 @[stacks 0C4E "the implication (2) ⟹ (1), via condition (5) of Tag 0C4D at every closed point"]
 theorem smoothAt_or_isSeparable_and_depth_eq_one_and_fittingIdeal_eq_maximalIdeal
     (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
-    [LocallyOfFiniteType f] (hequi : Equidimensional X) (hdim : topologicalKrullDim X = 1)
-    (hlci : IsLocalCompleteIntersectionOverField f)
-    (hZ : Unramified ((relativeSingularIdeal f).subschemeι ≫ f))
+    [LocallyOfFiniteType f] (hequi : TopologicalSpace.Equidimensional X) (hdim : topologicalKrullDim X = 1)
+    (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionOverField f)
+    (hZ : AlgebraicGeometry.Unramified ((AlgebraicGeometry.relativeSingularIdeal f).subschemeι ≫ f))
     (x : X) (hx : IsClosed ({x} : Set X)) :
     letI : Algebra ((AlgebraicGeometry.Spec (.of k)).residueField (f.base x))
         (X.residueField x) := (f.residueFieldMap x).hom.toAlgebra
@@ -291,42 +291,42 @@ theorem smoothAt_or_isSeparable_and_depth_eq_one_and_fittingIdeal_eq_maximalIdea
         ringKrullDim (X.presheaf.stalk x) = 1 ∧
           Module.depth (X.presheaf.stalk x) (maximalIdeal (X.presheaf.stalk x))
               (X.presheaf.stalk x) = 1 ∧
-            IdealSheafData.stalk (relativeSingularIdeal f) x =
+            AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.relativeSingularIdeal f) x =
               maximalIdeal (X.presheaf.stalk x))) := by
   let : Algebra ((AlgebraicGeometry.Spec (.of k)).residueField (f.base x)) (X.residueField x) :=
     (f.residueFieldMap x).hom.toAlgebra
   by_cases hsm : InfinitesimalLifting.SmoothAt f x
   · exact Or.inl hsm
   -- the point lies in the subscheme cut out by the first Fitting ideal, by Tag 0C3K
-  have hRD : RelativeDimension f 1 := relativeDimension_one_of_equidimensional k f hequi hdim
+  have hRD : AlgebraicGeometry.RelativeDimension f 1 := relativeDimension_one_of_equidimensional k f hequi hdim
   have : Flat f := inferInstance
   have : LocallyOfFinitePresentation f := inferInstance
-  obtain ⟨z, rfl⟩ : x ∈ Set.range (relativeSingularIdeal f).subschemeι :=
-    (mem_fittingIdeal_relativeDifferentials_iff_not_smoothAt f 1 hRD x).mpr hsm
+  obtain ⟨z, rfl⟩ : x ∈ Set.range (AlgebraicGeometry.relativeSingularIdeal f).subschemeι :=
+    (AlgebraicGeometry.mem_fittingIdeal_relativeDifferentials_iff_not_smoothAt f 1 hRD x).mpr hsm
   refine Or.inr ⟨isSeparable_residueField_of_unramified_comp f _ z, ?_, ?_, ?_⟩
   · exact ringKrullDim_stalk_eq_one_of_equidimensional k f hequi hdim _ hx
   · -- a local complete intersection over a field has Cohen-Macaulay local rings
-    let : Algebra k (X.presheaf.stalk ((relativeSingularIdeal f).subschemeι.base z)) :=
+    let : Algebra k (X.presheaf.stalk ((AlgebraicGeometry.relativeSingularIdeal f).subschemeι.base z)) :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
         X.presheaf.germ ⊤ _ (by simp)).hom.toAlgebra
     have hci : IsCompleteIntersection k
-        (X.presheaf.stalk ((relativeSingularIdeal f).subschemeι.base z)) := by
-      have h := ((localCompleteIntersection_tfae k X f).out 1 3).mp hlci
+        (X.presheaf.stalk ((AlgebraicGeometry.relativeSingularIdeal f).subschemeι.base z)) := by
+      have h := ((AlgebraicGeometry.localCompleteIntersection_tfae k X f).out 1 3).mp hlci
       exact h _
-    have : IsNoetherianRing (X.presheaf.stalk ((relativeSingularIdeal f).subschemeι.base z)) :=
-      (isNagataRing_stalk_of_locallyOfFiniteType k f
-        ((relativeSingularIdeal f).subschemeι.base z)).isNoetherianRing
+    have : IsNoetherianRing (X.presheaf.stalk ((AlgebraicGeometry.relativeSingularIdeal f).subschemeι.base z)) :=
+      (AlgebraicGeometry.isNagataRing_stalk_of_locallyOfFiniteType k f
+        ((AlgebraicGeometry.relativeSingularIdeal f).subschemeι.base z)).isNoetherianRing
     have hCM := hci.isMaximalCohenMacaulay
     rw [Module.IsMaximalCohenMacaulay,
       ringKrullDim_stalk_eq_one_of_equidimensional k f hequi hdim _ hx] at hCM
     exact_mod_cast hCM
   · -- the local ring of the subscheme is a field, so the stalk of the ideal is maximal
-    let : Field ((relativeSingularIdeal f).subscheme.presheaf.stalk z) :=
+    let : Field ((AlgebraicGeometry.relativeSingularIdeal f).subscheme.presheaf.stalk z) :=
       (isField_stalk_of_unramified_over_field k
-        ((relativeSingularIdeal f).subschemeι ≫ f) z).toField
-    exact (IdealSheafData.ker_stalkMap_subschemeι_eq_stalk (relativeSingularIdeal f) z).symm.trans
+        ((AlgebraicGeometry.relativeSingularIdeal f).subschemeι ≫ f) z).toField
+    exact (AlgebraicGeometry.IdealSheafData.ker_stalkMap_subschemeι_eq_stalk (AlgebraicGeometry.relativeSingularIdeal f) z).symm.trans
       (IsLocalRing.ker_eq_maximalIdeal _
-        ((relativeSingularIdeal f).subschemeι.stalkMap_surjective z))
+        ((AlgebraicGeometry.relativeSingularIdeal f).subschemeι.stalkMap_surjective z))
 
 end Stacks.Curves
 

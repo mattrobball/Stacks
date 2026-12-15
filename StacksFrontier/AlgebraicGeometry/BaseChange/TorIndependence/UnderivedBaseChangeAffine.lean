@@ -41,7 +41,7 @@ quasi-coherent modules.
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.DerivedBaseChange
 
@@ -80,7 +80,7 @@ theorem homotopyPullbackPushforwardAdjunction_unit_app {A B : RingedSpace.{u, u}
     (W : HomotopyCategory (SheafOfModules.{u} (structureSheafRing B)) (ComplexShape.up ℤ)) :
     (DerivedAdjunctionOnRingedSpaces.homotopyPullbackPushforwardAdjunction p).unit.app W =
       (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
-        ((Adjunction.mapHomologicalComplexAdjunction (modulePullbackPushforwardAdjunction p)
+        ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (modulePullbackPushforwardAdjunction p)
           (ComplexShape.up ℤ)).unit.app W.as) :=
   rfl
 
@@ -89,7 +89,7 @@ theorem homotopyPullbackPushforwardAdjunction_counit_app {A B : RingedSpace.{u, 
     (W : HomotopyCategory (SheafOfModules.{u} (structureSheafRing A)) (ComplexShape.up ℤ)) :
     (DerivedAdjunctionOnRingedSpaces.homotopyPullbackPushforwardAdjunction p).counit.app W =
       (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
-        ((Adjunction.mapHomologicalComplexAdjunction (modulePullbackPushforwardAdjunction p)
+        ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (modulePullbackPushforwardAdjunction p)
           (ComplexShape.up ℤ)).counit.app W.as) :=
   rfl
 
@@ -143,7 +143,7 @@ variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} 
 morphism of Stacks 02KG. -/
 theorem moduleBaseChange_eq (w : g' ≫ f = f' ≫ g) :
     moduleBaseChange g'.toLRSHom.toShHom f'.toLRSHom.toShHom f.toLRSHom.toShHom
-        g.toLRSHom.toShHom (comp_toShHom_of_comm w) =
+        g.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm w) =
       Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans w := by
   rw [Stacks.Modules.baseChangeNatTrans_eq_mateEquiv, moduleBaseChange]
   congr 2
@@ -154,7 +154,7 @@ theorem isIso_underivedBaseChangeSquare_app_quotient (sq : IsPullback g' f' f g)
     (C : CochainComplex (SheafOfModules.{u} (structureSheafRing X.toSheafedSpace)) ℤ)
     (hC : ∀ n, (C.X n).IsQuasicoherent) :
     IsIso ((underivedBaseChangeSquare g'.toLRSHom.toShHom f'.toLRSHom.toShHom f.toLRSHom.toShHom
-        g.toLRSHom.toShHom (comp_toShHom_of_comm sq.w)).app
+        g.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm sq.w)).app
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj C)) := by
   rw [underivedBaseChangeSquare_app_quotient_eq, moduleBaseChange_eq sq.w]
   have : ∀ n, IsIso (((NatTrans.mapHomologicalComplex

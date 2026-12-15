@@ -26,15 +26,17 @@ the base change of the composite at `i₀`.
   groupoid are the diagonal of the kernel pair.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (X₀ : AlgebraicSpaces B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (X₀ : AlgebraicSpaces B S hS)
 
 /-- `productChartPairMap` is unchanged when `g` is replaced by an equal morphism. -/
 theorem productChartPairMap_congr {T₀ U₀ R₀ : BigFppfOver B S hS}
@@ -251,3 +253,4 @@ end ProductChartData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

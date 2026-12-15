@@ -29,9 +29,10 @@ of curves (Stacks 0E75).
 * [Stacks Project, Tag 089W](https://stacks.math.columbia.edu/tag/089W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry
+open _root_.CategoryTheory Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.AffineBase
 
 universe u
@@ -141,7 +142,7 @@ theorem IsStableContraction.hasGenusTwoNoRationalTailNoRationalBridge [IsProper 
     exact IsIso.of_isIso_comp_right _ c.appTop
   have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (Y ↘ Spec (.of k)).appTop) :=
     inferInstanceAs (IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ gY.appTop))
-  have : IsReduced Y := h.isReduced
+  have : AlgebraicGeometry.IsReduced Y := h.isReduced
   obtain ⟨hω, hL⟩ := h.isAmple
   have : SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property
       (Stacks.Duality.dualizingSheafOverField (Y ↘ Spec (.of k))) := hω
@@ -149,7 +150,7 @@ theorem IsStableContraction.hasGenusTwoNoRationalTailNoRationalBridge [IsProper 
       (Stacks.Duality.dualizingSheafOverField (Y ↘ Spec (.of k))) := hL
   refine ⟨(IsStableContraction.genus_eq h hdim).symm ▸ hg, fun C hC => ?_,
     ⟨h.isProper, fun C => ?_⟩⟩
-  · have : IsIntegral C.subscheme := hC.1
+  · have : AlgebraicGeometry.IsIntegral C.subscheme := hC.1
     exact not_isRationalTail_of_isAmple_dualizingSheafOverField k Y h.topologicalKrullDim_eq hL' C
       (h.isInvertible_dualizingSheafOverField_subscheme C hC.1
         (Stacks.Curves.topologicalKrullDim_subscheme_eq_one_of_isRationalTail k Y
@@ -162,3 +163,4 @@ end Stable
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

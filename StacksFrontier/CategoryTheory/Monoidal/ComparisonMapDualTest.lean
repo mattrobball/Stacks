@@ -29,21 +29,24 @@ formal part of the proof of part (3) of [Stacks, Tag 0AA8].
   diagonal of `dualTestAdjunction` is bijective on global sections.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category MonoidalCategory Functor.OplaxMonoidal Functor.LaxMonoidal
+open _root_.CategoryTheory.Category _root_.CategoryTheory.MonoidalCategory _root_.CategoryTheory.Functor.OplaxMonoidal _root_.CategoryTheory.Functor.LaxMonoidal
 
-variable {C D : Type*} [Category C] [Category D] [MonoidalCategory C] [MonoidalCategory D]
+variable {C D : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory D]
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-! ### The diagonal of an adjunction `(- ⊗ Q) ⊣ W` -/
 
 section Diagonal
 
-variable {Q : C} {W : C ⥤ C} (adjQ : tensorRight Q ⊣ W)
+variable {Q : C} {W : C ⥤ C} (adjQ : CategoryTheory.MonoidalCategory.tensorRight Q ⊣ W)
 
 /-- **The tensor–hom diagonal** `J ⊗ W K ⟶ W (J ⊗ K)` of an adjunction `(- ⊗ Q) ⊣ W`: the
 adjoint transpose of the associator followed by `J` tensored with the counit at `K`. -/
@@ -53,19 +56,19 @@ def tensorRightDiagonal (J K : C) : J ⊗ W.obj K ⟶ W.obj (J ⊗ K) :=
 /-- The defining equation of the diagonal. -/
 @[reassoc]
 lemma tensorRightDiagonal_whiskerRight_comp_counit (J K : C) :
-    adjQ.tensorRightDiagonal J K ▷ Q ≫ adjQ.counit.app (J ⊗ K) =
+    (Adjunction.tensorRightDiagonal adjQ J K) ▷ Q ≫ adjQ.counit.app (J ⊗ K) =
       (α_ J (W.obj K) Q).hom ≫ J ◁ adjQ.counit.app K := by
   have h := (adjQ.homEquiv _ _).symm_apply_apply
     ((α_ J (W.obj K) Q).hom ≫ J ◁ adjQ.counit.app K)
-  rwa [Adjunction.homEquiv_counit] at h
+  rwa [CategoryTheory.Adjunction.homEquiv_counit] at h
 
 /-- A morphism into `W (J ⊗ K)` with the defining property of the diagonal is the diagonal. -/
 lemma eq_tensorRightDiagonal {J K : C} (θ : J ⊗ W.obj K ⟶ W.obj (J ⊗ K))
     (h : θ ▷ Q ≫ adjQ.counit.app (J ⊗ K) = (α_ J (W.obj K) Q).hom ≫ J ◁ adjQ.counit.app K) :
-    θ = adjQ.tensorRightDiagonal J K := by
+    θ = (Adjunction.tensorRightDiagonal adjQ J K) := by
   apply (adjQ.homEquiv _ _).symm.injective
-  rw [Adjunction.homEquiv_counit, Adjunction.homEquiv_counit]
-  exact h.trans (adjQ.tensorRightDiagonal_whiskerRight_comp_counit J K).symm
+  rw [CategoryTheory.Adjunction.homEquiv_counit, CategoryTheory.Adjunction.homEquiv_counit]
+  exact h.trans ((Adjunction.tensorRightDiagonal_whiskerRight_comp_counit adjQ J K)).symm
 
 end Diagonal
 
@@ -74,33 +77,33 @@ end Diagonal
 section DualTest
 
 variable {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) [F.Monoidal]
-  [∀ (K : C) (M : D), IsIso (adj.projectionMap K M)] {a : C ⥤ D} (adj₂ : G ⊣ a)
-  (P P' : D) [ExactPairing P P']
+  [∀ (K : C) (M : D), CategoryTheory.IsIso ((projectionMap adj K M))] {a : C ⥤ D} (adj₂ : G ⊣ a)
+  (P P' : D) [CategoryTheory.ExactPairing P P']
 
 /-- The projection maps at `P`, as an isomorphism `- ⊗ G P ≅ G (F (-) ⊗ P)`. -/
-def projectionRightIso : tensorRight (G.obj P) ≅ (F ⋙ tensorRight P) ⋙ G :=
-  NatIso.ofComponents (fun K => asIso (adj.projectionMap K P))
-    (fun f => adj.projectionMap_whiskerRight f P)
+def projectionRightIso : CategoryTheory.MonoidalCategory.tensorRight (G.obj P) ≅ (F ⋙ CategoryTheory.MonoidalCategory.tensorRight P) ⋙ G :=
+  CategoryTheory.NatIso.ofComponents (fun K => CategoryTheory.asIso ((projectionMap adj K P)))
+    (fun f => (projectionMap_whiskerRight adj f P))
 
 /-- The component of `projectionRightIso` at `K` is the projection map `K ⊗ G P ⟶ G (F K ⊗ P)`. -/
 @[simp]
 lemma projectionRightIso_hom_app (K : C) :
-    (adj.projectionRightIso P).hom.app K = adj.projectionMap K P :=
+    ((Adjunction.projectionRightIso adj P)).hom.app K = (projectionMap adj K P) :=
   rfl
 
 /-- **The adjunction `(- ⊗ G P) ⊣ G ((a -) ⊗ P')`** for an exact pairing `(P, P')`: the
 composite of `F ⊣ G`, `(- ⊗ P) ⊣ (- ⊗ P')` and `G ⊣ a`, transported along the projection
 maps. -/
-def dualTestAdjunction : tensorRight (G.obj P) ⊣ a ⋙ tensorRight P' ⋙ G :=
-  ((adj.comp (tensorRightAdjunction P P')).comp adj₂).ofNatIsoLeft
-    (adj.projectionRightIso P).symm
+def dualTestAdjunction : CategoryTheory.MonoidalCategory.tensorRight (G.obj P) ⊣ a ⋙ CategoryTheory.MonoidalCategory.tensorRight P' ⋙ G :=
+  ((adj.comp (CategoryTheory.tensorRightAdjunction P P')).comp adj₂).ofNatIsoLeft
+    ((Adjunction.projectionRightIso adj P)).symm
 
 /-- The counit of `dualTestAdjunction` at `K` is the projection map, followed by `G` applied to
 the counit of `F ⊣ G` and the evaluation of the pairing `(P, P')`, followed by the counit of
 `G ⊣ a`. -/
 lemma dualTestAdjunction_counit_app (K : C) :
-    (adj.dualTestAdjunction adj₂ P P').counit.app K =
-      adj.projectionMap (G.obj (a.obj K ⊗ P')) P ≫
+    ((Adjunction.dualTestAdjunction adj adj₂ P P')).counit.app K =
+      (projectionMap adj (G.obj (a.obj K ⊗ P')) P) ≫
         G.map (adj.counit.app (a.obj K ⊗ P') ▷ P ≫ (α_ (a.obj K) P' P).hom ≫
           a.obj K ◁ ε_ P P' ≫ (ρ_ (a.obj K)).hom) ≫ adj₂.counit.app K := by
   simp [dualTestAdjunction, tensorRightAdjunction_counit_app]
@@ -109,18 +112,18 @@ lemma dualTestAdjunction_counit_app (K : C) :
 projection map and the comparison map tensored with `P'`. -/
 def dualTestComparison (J K : C) :
     J ⊗ G.obj (a.obj K ⊗ P') ⟶ G.obj (a.obj (J ⊗ K) ⊗ P') :=
-  adj.projectionMap J (a.obj K ⊗ P') ≫
-    G.map ((α_ (F.obj J) (a.obj K) P').inv ≫ adj.comparisonMap adj₂ J K ▷ P')
+  (projectionMap adj J (a.obj K ⊗ P')) ≫
+    G.map ((α_ (F.obj J) (a.obj K) P').inv ≫ (comparisonMap adj adj₂ J K) ▷ P')
 
 /-- The adjoint transpose of `dualTestComparison` under `F ⊣ G`. -/
 @[reassoc]
 lemma map_dualTestComparison_comp_counit (J K : C) :
-    F.map (adj.dualTestComparison adj₂ P' J K) ≫ adj.counit.app (a.obj (J ⊗ K) ⊗ P') =
+    F.map ((Adjunction.dualTestComparison adj adj₂ P' J K)) ≫ adj.counit.app (a.obj (J ⊗ K) ⊗ P') =
       δ F J (G.obj (a.obj K ⊗ P')) ≫ F.obj J ◁ adj.counit.app (a.obj K ⊗ P') ≫
-        (α_ (F.obj J) (a.obj K) P').inv ≫ adj.comparisonMap adj₂ J K ▷ P' := by
+        (α_ (F.obj J) (a.obj K) P').inv ≫ (comparisonMap adj adj₂ J K) ▷ P' := by
   have hc := adj.counit.naturality
-    ((α_ (F.obj J) (a.obj K) P').inv ≫ adj.comparisonMap adj₂ J K ▷ P')
-  dsimp only [Functor.comp_map, Functor.id_map, Functor.comp_obj, Functor.id_obj] at hc
+    ((α_ (F.obj J) (a.obj K) P').inv ≫ (comparisonMap adj adj₂ J K) ▷ P')
+  dsimp only [CategoryTheory.Functor.comp_map, CategoryTheory.Functor.id_map, CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.id_obj] at hc
   rw [dualTestComparison, F.map_comp, assoc, hc, map_projectionMap_comp_counit_assoc]
 
 /-- The comparison map commutes with the evaluation of the pairing `(P, P')`. -/
@@ -138,19 +141,19 @@ lemma dualTest_coherence (J : C) (M : C) (L : D) (c : F.obj M ⟶ L ⊗ P') :
         (α_ (F.obj J ⊗ L) P' P).hom ≫ (F.obj J ⊗ L) ◁ ε_ P P' ≫ (ρ_ (F.obj J ⊗ L)).hom) =
       δ F J M ▷ P ≫ (α_ (F.obj J) (F.obj M) P).hom ≫
         F.obj J ◁ (c ▷ P ≫ (α_ L P' P).hom ≫ L ◁ ε_ P P' ≫ (ρ_ L).hom) := by
-  simp only [comp_whiskerRight, assoc, MonoidalCategory.whiskerLeft_comp]
+  simp only [comp_whiskerRight, assoc, whiskerLeft_comp]
   congr 1
   monoidal
 
 /-- **The composite of the projection map and the comparison map is the diagonal** of
 `dualTestAdjunction`. -/
 theorem dualTestComparison_eq (J K : C) :
-    adj.dualTestComparison adj₂ P' J K =
-      (adj.dualTestAdjunction adj₂ P P').tensorRightDiagonal J K := by
-  refine (adj.dualTestAdjunction adj₂ P P').eq_tensorRightDiagonal _ ?_
+    (Adjunction.dualTestComparison adj adj₂ P' J K) =
+      (Adjunction.tensorRightDiagonal ((Adjunction.dualTestAdjunction adj adj₂ P P')) J K) := by
+  refine (Adjunction.eq_tensorRightDiagonal ((Adjunction.dualTestAdjunction adj adj₂ P P')) _) ?_
   rw [dualTestAdjunction_counit_app, dualTestAdjunction_counit_app]
-  dsimp only [Functor.comp_obj, Functor.flip_obj_obj, curriedTensor_obj_obj]
-  rw [adj.projectionMap_whiskerRight_assoc, ← G.map_comp_assoc, ← comp_whiskerRight_assoc,
+  dsimp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.flip_obj_obj, curriedTensor_obj_obj]
+  rw [(projectionMap_whiskerRight_assoc adj), ← G.map_comp_assoc, ← comp_whiskerRight_assoc,
     map_dualTestComparison_comp_counit]
   simp only [comp_whiskerRight, assoc]
   rw [whiskerRight_whiskerRight_comp_evaluation]
@@ -161,34 +164,34 @@ theorem dualTestComparison_eq (J K : C) :
   simp only [G.map_comp, comp_whiskerRight, assoc] at hΦ
   simp only [G.map_comp, assoc]
   rw [map_comparisonMap_comp_counit, reassoc_of% hΦ]
-  have h₂ : G.map (F.obj J ◁ Ψ) ≫ inv (adj.projectionMap J (a.obj K)) =
-      inv (adj.projectionMap J (F.obj M ⊗ P)) ≫ J ◁ G.map Ψ := by
-    rw [IsIso.comp_inv_eq, assoc, adj.whiskerLeft_projectionMap, IsIso.inv_hom_id_assoc]
-  have h₃ : adj.projectionMap (J ⊗ M) P ≫ G.map (δ F J M ▷ P) =
-      (α_ J M (G.obj P)).hom ≫ J ◁ adj.projectionMap M P ≫ adj.projectionMap J (F.obj M ⊗ P) ≫
+  have h₂ : G.map (F.obj J ◁ Ψ) ≫ CategoryTheory.inv ((projectionMap adj J (a.obj K))) =
+      CategoryTheory.inv ((projectionMap adj J (F.obj M ⊗ P))) ≫ J ◁ G.map Ψ := by
+    rw [CategoryTheory.IsIso.comp_inv_eq, assoc, (whiskerLeft_projectionMap adj), CategoryTheory.IsIso.inv_hom_id_assoc]
+  have h₃ : (projectionMap adj (J ⊗ M) P) ≫ G.map (δ F J M ▷ P) =
+      (α_ J M (G.obj P)).hom ≫ J ◁ (projectionMap adj M P) ≫ (projectionMap adj J (F.obj M ⊗ P)) ≫
         G.map (α_ (F.obj J) (F.obj M) P).inv := by
-    rw [adj.projectionMap_assoc, Iso.hom_inv_id_assoc]
-  rw [reassoc_of% h₃, ← G.map_comp_assoc, Iso.inv_hom_id, G.map_id, id_comp, reassoc_of% h₂,
-    IsIso.hom_inv_id_assoc]
-  simp only [MonoidalCategory.whiskerLeft_comp]
+    rw [(projectionMap_assoc adj), CategoryTheory.Iso.hom_inv_id_assoc]
+  rw [reassoc_of% h₃, ← G.map_comp_assoc, CategoryTheory.Iso.inv_hom_id, G.map_id, id_comp, reassoc_of% h₂,
+    CategoryTheory.IsIso.hom_inv_id_assoc]
+  simp only [whiskerLeft_comp]
   rfl
 
 /-- **Morphisms out of `P` are global sections of `G (- ⊗ P')`**: the bijection
 `(P ⟶ Z) ≃ (𝟙_C ⟶ G (Z ⊗ P'))` of the exact pairing `(P, P')` and the adjunction `F ⊣ G`. -/
 def homEquivDualTest (Z : D) : (P ⟶ Z) ≃ (𝟙_ C ⟶ G.obj (Z ⊗ P')) :=
-  ((Iso.homCongr (λ_ P) (Iso.refl Z)).symm.trans (tensorRightHomEquiv (𝟙_ D) P P' Z)).trans
-    ((Iso.homCongr (Functor.Monoidal.εIso F) (Iso.refl _)).trans (adj.homEquiv _ _))
+  ((CategoryTheory.Iso.homCongr (λ_ P) (CategoryTheory.Iso.refl Z)).symm.trans (CategoryTheory.tensorRightHomEquiv (𝟙_ D) P P' Z)).trans
+    ((CategoryTheory.Iso.homCongr (CategoryTheory.Functor.Monoidal.εIso F) (CategoryTheory.Iso.refl _)).trans (adj.homEquiv _ _))
 
-omit [∀ (K : C) (M : D), IsIso (adj.projectionMap K M)] in
+omit [∀ (K : C) (M : D), CategoryTheory.IsIso ((projectionMap adj K M))] in
 /-- `homEquivDualTest` is natural in the target. -/
 lemma homEquivDualTest_comp {Z₁ Z₂ : D} (u : P ⟶ Z₁) (φ : Z₁ ⟶ Z₂) :
-    adj.homEquivDualTest P P' Z₂ (u ≫ φ) = adj.homEquivDualTest P P' Z₁ u ≫ G.map (φ ▷ P') := by
-  simp only [homEquivDualTest, Equiv.trans_apply, Iso.homCongr_symm, Iso.refl_symm,
-    Iso.homCongr_apply, Iso.refl_hom, comp_id, Iso.symm_inv, assoc,
-    ← tensorRightHomEquiv_naturality, ← Adjunction.homEquiv_naturality_right]
+    (Adjunction.homEquivDualTest adj P P' Z₂ (u ≫ φ)) = (Adjunction.homEquivDualTest adj P P' Z₁ u) ≫ G.map (φ ▷ P') := by
+  simp only [homEquivDualTest, Equiv.trans_apply, CategoryTheory.Iso.homCongr_symm, CategoryTheory.Iso.refl_symm,
+    CategoryTheory.Iso.homCongr_apply, CategoryTheory.Iso.refl_hom, comp_id, CategoryTheory.Iso.symm_inv, assoc,
+    ← CategoryTheory.tensorRightHomEquiv_naturality, ← CategoryTheory.Adjunction.homEquiv_naturality_right]
 
 /-- Bijectivity transfers along bijections intertwining two maps. -/
-lemma _root_.Function.bijective_iff_of_equiv {α β α' β' : Sort*} (e₁ : α ≃ α') (e₂ : β ≃ β')
+lemma _root_.Stacks.Function.bijective_iff_of_equiv {α β α' β' : Sort*} (e₁ : α ≃ α') (e₂ : β ≃ β')
     (f : α → β) (g : α' → β') (h : ∀ x, e₂ (f x) = g (e₁ x)) :
     Function.Bijective f ↔ Function.Bijective g := by
   have hg : g = e₂ ∘ f ∘ e₁.symm := funext fun x => by simp [h]
@@ -199,17 +202,17 @@ comparison map `F J ⊗ a K ⟶ a (J ⊗ K)` is bijective on morphisms out of `P
 postcomposition with the diagonal `J ⊗ W K ⟶ W (J ⊗ K)` of the adjunction
 `(- ⊗ G P) ⊣ W = G ((a -) ⊗ P')` is bijective on global sections. -/
 theorem bijective_comp_comparisonMap_iff (J K : C) :
-    Function.Bijective (fun u : P ⟶ F.obj J ⊗ a.obj K => u ≫ adj.comparisonMap adj₂ J K) ↔
+    Function.Bijective (fun u : P ⟶ F.obj J ⊗ a.obj K => u ≫ (comparisonMap adj adj₂ J K)) ↔
       Function.Bijective (fun v : 𝟙_ C ⟶ J ⊗ G.obj (a.obj K ⊗ P') =>
-        v ≫ (adj.dualTestAdjunction adj₂ P P').tensorRightDiagonal J K) := by
-  rw [Function.bijective_iff_of_equiv (adj.homEquivDualTest P P' _) (adj.homEquivDualTest P P' _)
-    _ (fun v => v ≫ G.map (adj.comparisonMap adj₂ J K ▷ P'))
-    (fun u => adj.homEquivDualTest_comp P P' u _)]
-  let i := asIso (adj.projectionMap J (a.obj K ⊗ P')) ≪≫ G.mapIso (α_ (F.obj J) (a.obj K) P').symm
-  refine (Function.bijective_iff_of_equiv (Iso.homCongr (Iso.refl _) i) (Equiv.refl _)
+        v ≫ (Adjunction.tensorRightDiagonal ((Adjunction.dualTestAdjunction adj adj₂ P P')) J K)) := by
+  rw [Function.bijective_iff_of_equiv ((Adjunction.homEquivDualTest adj P P' _)) ((Adjunction.homEquivDualTest adj P P' _))
+    _ (fun v => v ≫ G.map ((comparisonMap adj adj₂ J K) ▷ P'))
+    (fun u => (Adjunction.homEquivDualTest_comp adj P P' u _))]
+  let i := CategoryTheory.asIso ((projectionMap adj J (a.obj K ⊗ P'))) ≪≫ G.mapIso (α_ (F.obj J) (a.obj K) P').symm
+  refine (Function.bijective_iff_of_equiv (CategoryTheory.Iso.homCongr (CategoryTheory.Iso.refl _) i) (Equiv.refl _)
     (fun v : 𝟙_ C ⟶ J ⊗ G.obj (a.obj K ⊗ P') =>
-      v ≫ (adj.dualTestAdjunction adj₂ P P').tensorRightDiagonal J K)
-    (fun w => w ≫ G.map (adj.comparisonMap adj₂ J K ▷ P')) fun v => ?_).symm
+      v ≫ (Adjunction.tensorRightDiagonal ((Adjunction.dualTestAdjunction adj adj₂ P P')) J K))
+    (fun w => w ≫ G.map ((comparisonMap adj adj₂ J K) ▷ P')) fun v => ?_).symm
   rw [← dualTestComparison_eq, dualTestComparison]
   simp [i]
 
@@ -220,3 +223,4 @@ end Adjunction
 end CategoryTheory
 
 end
+end Stacks

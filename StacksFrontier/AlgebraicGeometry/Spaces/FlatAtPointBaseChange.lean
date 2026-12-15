@@ -101,17 +101,19 @@ its structure-sheaf case.
 * [Stacks Project, Tag 03ML](https://stacks.math.columbia.edu/tag/03ML)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Base change of flatness at a point, for morphisms of algebraic spaces** — the structure
 sheaf case of **Stacks 05VW**. In a cartesian square of algebraic spaces over `S`, the
@@ -138,12 +140,12 @@ theorem isFlatAt_of_isPullback
     IsFlatAt B S hS f'.hom x' := by
   classical
   have _ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
     inverseImage_isStableUnderComposition B S hS etale_isStableUnderComposition
   have hQbc := MorphismProperty.relative_isStableUnderBaseChange
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (F := yoneda)
   obtain ⟨U, V, U', V', p, q, pU, pV', v, a, b, c, hcharts, hap, hbq, hcX, hcY,
       hvSurj, hvEtale, haSurj, haEtale, hbSurj, hbEtale, hcSurj, hcEtale⟩ :=
@@ -168,7 +170,7 @@ theorem isFlatAt_of_isPullback
   have hAEtale := MorphismProperty.comp_mem _ a (Limits.pullback.snd v f.hom) haEtale hSndFEtale
   have hBEtale := MorphismProperty.comp_mem _ b (Limits.pullback.snd v g.hom) hbEtale hSndGEtale
   have hcXEtale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (c ≫ e.inv) :=
     have _ : IsIso e.inv := ⟨e.hom, e.inv_hom_id, e.hom_inv_id⟩
     MorphismProperty.RespectsIso.postcomp _ e.inv c hcEtale
@@ -230,12 +232,12 @@ theorem isFlatAt_of_isPullback
       (BigFppfOver.toScheme B S hS).map pU
         (((BigFppfOver.toScheme B S hS).map r.value) (IsLocalRing.closedPoint r.carrier))
     rw [Functor.map_comp]
-    exact Scheme.Hom.comp_apply _ _ _
+    exact AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _
   refine (holdsOnEveryEtaleChartAtPoint_iff_some B S hS _
     MorphismOfGerms.isEtaleLocalOnSourceAndTarget_isFlat X₁.property Y₁.property
     f'.hom x').mpr ⟨chartF', ?_⟩
   refine (MorphismOfGerms.isFlat_ofSchemeHom_iff _ _).mpr ?_
-  refine _root_.AlgebraicGeometry.isFlatAt_of_isPullback hcharts.flip
+  refine AlgebraicGeometry.isFlatAt_of_isPullback hcharts.flip
     (chartF'.sourcePoint B S hS) ?_
   rw [← hsource]
   exact (MorphismOfGerms.isFlat_ofSchemeHom_iff _ _).mp (hf chartF)
@@ -249,11 +251,11 @@ and let `a` be a nonzerodivisor on `U`.  A global function on `V` annihilated by
 pullback of `a` has vanishing germ at a point `y`: if the germ of that pullback is a unit this
 is immediate, and otherwise flatness of `h` at `y` carries `a` to a nonzerodivisor on the local
 ring of `V` at `y`. -/
-private theorem germ_eq_zero_of_pow_mul_eq_zero_of_isFlatAt {V U : Scheme.{u}} [IsAffine U]
+private theorem germ_eq_zero_of_pow_mul_eq_zero_of_isFlatAt {V U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U]
     (h : V ⟶ U) {a : Γ(U, ⊤)} (ha : IsSMulRegular Γ(U, ⊤) a) (s : Γ(V, ⊤)) (n : ℕ)
     (hn : h.appTop a ^ n * s = 0) (y : V)
     (hflat : ¬ IsUnit (V.presheaf.germ ⊤ y trivial (h.appTop a)) →
-      _root_.AlgebraicGeometry.IsFlatAt h.toLRSHom.toShHom y) :
+      AlgebraicGeometry.IsFlatAt h.toLRSHom.toShHom y) :
     V.presheaf.germ ⊤ y trivial s = 0 := by
   have hzero : V.presheaf.germ ⊤ y trivial (h.appTop a) ^ n *
       V.presheaf.germ ⊤ y trivial s = 0 := by
@@ -264,7 +266,7 @@ private theorem germ_eq_zero_of_pow_mul_eq_zero_of_isFlatAt {V U : Scheme.{u}} [
     set aR : U.presheaf.stalk (h.base y) :=
       U.presheaf.germ ⊤ (h.base y) trivial a with haR
     have hregR : IsSMulRegular (U.presheaf.stalk (h.base y)) aR :=
-      isSMulRegular_germ_of_isAffineOpen U (isAffineOpen_top U) ha ⟨h.base y, trivial⟩
+      isSMulRegular_germ_of_isAffineOpen U (AlgebraicGeometry.isAffineOpen_top U) ha ⟨h.base y, trivial⟩
     have hnzd : ∀ {R : Type u} [CommRing R] {c : R},
         IsSMulRegular R c → c ∈ nonZeroDivisors R := fun hc =>
       mem_nonZeroDivisors_iff.mpr
@@ -276,7 +278,7 @@ private theorem germ_eq_zero_of_pow_mul_eq_zero_of_isFlatAt {V U : Scheme.{u}} [
       (h.stalkMap y).hom.toAlgebra
     have : Module.Flat (U.presheaf.stalk (h.base y)) (V.presheaf.stalk y) := hfl
     have hscalar : V.presheaf.germ ⊤ y trivial (h.appTop a) = (h.stalkMap y).hom aR := by
-      rw [haR, Scheme.Hom.germ_stalkMap_apply h ⊤ y trivial a]
+      rw [haR, AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply h ⊤ y trivial a]
       rfl
     have hsmul : aR ^ n • V.presheaf.germ ⊤ y trivial s =
         (h.stalkMap y).hom (aR ^ n) * V.presheaf.germ ⊤ y trivial s := rfl
@@ -288,11 +290,11 @@ private theorem germ_eq_zero_of_pow_mul_eq_zero_of_isFlatAt {V U : Scheme.{u}} [
 /-- **A section killed by a power of the pullback of a nonzerodivisor vanishes, if the morphism
 is flat wherever that pullback is not invertible.**  Every germ vanishes by
 `AlgebraicGeometry.Space.germ_eq_zero_of_pow_mul_eq_zero_of_isFlatAt`. -/
-private theorem eq_zero_of_pow_mul_eq_zero_of_isFlatAt {V U : Scheme.{u}} [IsAffine U]
+private theorem eq_zero_of_pow_mul_eq_zero_of_isFlatAt {V U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U]
     (h : V ⟶ U) {a : Γ(U, ⊤)} (ha : IsSMulRegular Γ(U, ⊤) a) (s : Γ(V, ⊤)) (n : ℕ)
     (hn : h.appTop a ^ n * s = 0)
     (hflat : ∀ y : V, ¬ IsUnit (V.presheaf.germ ⊤ y trivial (h.appTop a)) →
-      _root_.AlgebraicGeometry.IsFlatAt h.toLRSHom.toShHom y) :
+      AlgebraicGeometry.IsFlatAt h.toLRSHom.toShHom y) :
     s = 0 := by
   refine TopCat.Presheaf.section_ext V.sheaf ⊤ s 0 fun y hy => ?_
   rw [map_zero]
@@ -322,8 +324,8 @@ theorem exists_affine_chartPair_isRegular_span_definingIdealAt
     ∃ (T : SmallEtale B S hS Y.obj) (π : T ⟶ V) (U : SmallEtale B S hS X.obj)
         (p : T.obj.left ⟶ U.obj.left) (a : Γ((BigFppfOver.toScheme B S hS).obj U.obj.left, ⊤)),
       yoneda.map p ≫ U.obj.hom = T.obj.hom ≫ f.hom ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T.obj.left) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.obj.left) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) ∧
       IsSMulRegular Γ((BigFppfOver.toScheme B S hS).obj U.obj.left, ⊤) a ∧
       definingIdealAt B S hS Y ⟨D.val.preimage f.hom,
           isClosedSubspace_preimage B S hS f.hom D.val X.property Y.property D.property⟩ (op T) =
@@ -343,8 +345,8 @@ theorem exists_affine_chartPair_isRegular_span_definingIdealAt
       T₃.obj.hom ≫ f.hom := by
     rw [Functor.map_comp, Category.assoc, hp₂, ← Category.assoc]
     exact congrArg (fun φ => φ ≫ f.hom) (CostructuredArrow.w (π₃.hom))
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj U'.obj.left) := hU'aff
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₃.obj.left) := hT₃aff
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'.obj.left) := hU'aff
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₃.obj.left) := hT₃aff
   refine ⟨T₃, π₃ ≫ π₂ ≫ π₁, U', (SmallEtale.toOver B S hS Y.obj).map π₃ ≫ p₂, a, hp₃,
     hT₃aff, hU'aff, hreg.left.isSMulRegular, ?_, w₃, ?_⟩
   · rw [definingIdealAt_preimage_eq_map B S hS f D U' T₃
@@ -353,8 +355,8 @@ theorem exists_affine_chartPair_isRegular_span_definingIdealAt
       ((SmallEtale.toOver B S hS Y.obj).map π₃ ≫ p₂)).appTop.hom {a}).trans ?_
     congr 1
     exact Set.image_singleton
-  · rw [Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply,
-      Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply, hw₃, hw₂, hz₁]
+  · rw [Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply,
+      Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hw₃, hw₂, hz₁]
 
 
 /-! ### No sections supported on the inverse image -/
@@ -366,7 +368,7 @@ private theorem schemeIsFlatAt_chart_of_isFlatAt {X Y : AlgebraicSpaces B S hS} 
     (hp : yoneda.map p ≫ U.obj.hom = T.obj.hom ≫ f.hom)
     (y : (BigFppfOver.toScheme B S hS).obj T.obj.left)
     (hflat : IsFlatAt B S hS f.hom (chartPointsMap T y)) :
-    _root_.AlgebraicGeometry.IsFlatAt
+    AlgebraicGeometry.IsFlatAt
       ((BigFppfOver.toScheme B S hS).map p).toLRSHom.toShHom y := by
   obtain ⟨q, hq⟩ := exists_fieldValuedPoint_schemePoint_eq B S hS T.obj.left y
   have hfwd : (schemePointsHomeomorph B S hS T.obj.left)
@@ -435,7 +437,7 @@ theorem hasNoSectionsSupportedIn_preimage_of_isFlatAt
         isClosedSubspace_preimage B S hS f.hom D.val X.property Y.property D.property⟩ with hDpre
   set G : Modules.{u, u} B S hS Y.obj Y.property := SheafOfModules.unit (structureRingSheaf
       B S hS Y)
-  have hGqc : G.IsQuasicoherentOnSite := SheafOfModules.isQuasicoherentOnSite_unit _
+  have hGqc : (SheafOfModules.IsQuasicoherentOnSite G) := Root.SheafOfModules.isQuasicoherentOnSite_unit _
   intro W₀ s hs
   have hzi : ∀ x : points B S hS (yoneda.obj ((SmallEtale.toOver B S hS Y.obj).obj W₀)),
       x ∈ zeroImages B S hS Y.obj (moduleAddSheaf B S hS Y.obj Y.property G) W₀ s := by
@@ -443,8 +445,8 @@ theorem hasNoSectionsSupportedIn_preimage_of_isFlatAt
     obtain ⟨T, π, U, p, a, hp, hTaff, hUaff, hareg, hgen, w, hw⟩ :=
       exists_affine_chartPair_isRegular_span_definingIdealAt B S hS f D hD W₀
         (pointsToScheme B S hS ((SmallEtale.toOver B S hS Y.obj).obj W₀) x)
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hUaff
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj T.obj.left) := hTaff
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hUaff
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.obj.left) := hTaff
     -- membership in the primary component of a principal ideal, as annihilation by a power
     have hprim : ∀ {R : Type u} [CommRing R] (a s : R),
         s ∈ Ideal.primaryComponent R (Ideal.span {a}) ↔ ∃ n : ℕ, a ^ n * s = 0 := by
@@ -487,12 +489,12 @@ theorem hasNoSectionsSupportedIn_preimage_of_isFlatAt
           Set.range (pointsMap B S hS Dpre.val.toFunctor Dpre.val.ι) := by
         rw [← Set.mem_preimage, preimage_chartPointsMap_range_ι_eq_zeroLocus B S hS Y Dpre T
           hTaff (Ideal.span {((BigFppfOver.toScheme B S hS).map p).appTop a}) hgen]
-        refine (Scheme.mem_zeroLocus_iff _ _ y).mpr ?_
+        refine (AlgebraicGeometry.Scheme.mem_zeroLocus_iff _ _ y).mpr ?_
         rintro c hc
         obtain ⟨d, rfl⟩ := Ideal.mem_span_singleton.mp hc
-        rw [Scheme.basicOpen_mul]
+        rw [AlgebraicGeometry.Scheme.basicOpen_mul]
         intro hmemc
-        exact hy ((Scheme.mem_basicOpen (chartScheme T) (U := ⊤) _ y trivial).mp hmemc.1)
+        exact hy ((AlgebraicGeometry.Scheme.mem_basicOpen (chartScheme T) (U := ⊤) _ y trivial).mp hmemc.1)
       rwa [hDpre, range_pointsMap_preimage_ι B S hS f.hom D.val] at hpt
     refine ⟨T, π, hres, ?_⟩
     obtain ⟨y₀, hy₀⟩ := surjective_pointsToScheme B S hS ((SmallEtale.toOver B S hS Y.obj).obj T) w
@@ -573,3 +575,4 @@ end Blowup
 end AlgebraicGeometry.Space
 
 end
+end Stacks

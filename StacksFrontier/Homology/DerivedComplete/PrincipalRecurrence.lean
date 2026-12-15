@@ -45,9 +45,10 @@ they apply equally to kernels, cokernels and extensions in `ModuleCat A`.
 * [The Stacks Project, Tag 091U](https://stacks.math.columbia.edu/tag/091U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -350,7 +351,7 @@ instance isClosedUnderExtensions_completeModules (I : Ideal A) :
 /-- **Stacks 091U, first part.** The derived complete `A`-modules with respect to `I` form a weak
 Serre subcategory of `ModuleCat A`. -/
 instance isWeakSerreClass_isDerivedCompleteModule (I : Ideal A) :
-    (completeModules.{u, v} I).IsWeakSerreClass where
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (completeModules.{u, v} I)) where
 
 end SerreClass
 
@@ -359,3 +360,4 @@ end DerivedCompleteRecurrence
 end
 
 end
+end Stacks

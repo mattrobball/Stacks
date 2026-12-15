@@ -52,11 +52,12 @@ rewriting across these index spellings fails for want of a type-correct motive.
 * [Stacks Project, Tag 0C2K](https://stacks.math.columbia.edu/tag/0C2K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory TopologicalSpace Opposite
+open _root_.CategoryTheory MonoidalCategory _root_.TopologicalSpace Opposite
 open Stacks.Monoidal (PowerSystem)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.TwistTensor
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading)
 
@@ -66,6 +67,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 attribute [local instance] Stacks.PullbackSheafTensor.monoidalModules
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 variable (k : Type u) [Field k]
 
@@ -97,3 +99,4 @@ public theorem projectiveLineTwistPowerSystem_succIso_app_gradedPieceFormEquiv (
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

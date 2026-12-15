@@ -115,7 +115,7 @@ variable (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfF
 
 /-- The proper pushforward along `p` of the principal divisor of a rational function on an
 integral closed subscheme of `X`, as a cycle on `Y`. -/
-def properPushforwardPrincipalDivisor (V : X.IdealSheafData) (hV : IsIntegral V.subscheme)
+def properPushforwardPrincipalDivisor (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (g : (rationalFunctions V.subscheme)ˣ) : AlgebraicCycle Y ℤ :=
   AlgebraicCycle.map p (relativeDimension C.dimensionFunction sX)
     (relativeDimension C.dimensionFunction sY) (principalDivisorPushforward C sX V hV g)
@@ -130,11 +130,11 @@ The first alternative is Stacks 02RU and the second is Stacks 02RT; neither is f
 this repository, so this is carried as a hypothesis. See the module documentation of
 `StacksFrontier.AlgebraicGeometry.Chow.ProperPushforwardChow.Reduction`. -/
 def ProperPushforwardKillsPrincipalDivisor (k : ℤ) : Prop :=
-  ∀ (V : X.IdealSheafData) (hV : IsIntegral V.subscheme),
+  ∀ (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme),
     schemeDeltaDimension C (V.subschemeι ≫ sX) = ((k + 1 : ℤ) : EInt) →
       ∀ g : (rationalFunctions V.subscheme)ˣ,
         properPushforwardPrincipalDivisor C sX sY p V hV g = 0 ∨
-          ∃ hT : IsIntegral (V.map p).subscheme,
+          ∃ hT : AlgebraicGeometry.IsIntegral (V.map p).subscheme,
             schemeDeltaDimension C ((V.map p).subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt) ∧
               ∃ h : (rationalFunctions (V.map p).subscheme)ˣ,
                 properPushforwardPrincipalDivisor C sX sY p V hV g =
@@ -152,7 +152,7 @@ theorem properPushforwardFactorsThroughRationalEquivalence_of_killsPrincipalDivi
   intro α hα
   obtain ⟨J, W, hW, hDim, hLocal, g, hg⟩ := hα
   -- the index set of the new family: those `j` for which the pushforward is a principal divisor
-  set P : J → Prop := fun j ↦ ∃ hT : IsIntegral ((W j).map p).subscheme,
+  set P : J → Prop := fun j ↦ ∃ hT : AlgebraicGeometry.IsIntegral ((W j).map p).subscheme,
     schemeDeltaDimension C (((W j).map p).subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt) ∧
       ∃ h : (rationalFunctions ((W j).map p).subscheme)ˣ,
         properPushforwardPrincipalDivisor C sX sY p (W j) (hW j) (g j) =

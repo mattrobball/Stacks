@@ -93,9 +93,10 @@ that are covered.
 * [Stacks Project, Tag 07W2](https://stacks.math.columbia.edu/tag/07W2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
@@ -140,7 +141,7 @@ noncomputable def baseChangeFunctor {X X' Y Y' : C} (i : X ⟶ X') (f : X ⟶ Y)
 /-- The map from the common restriction `U` of a compatible pair, computed on the `X'`-side as
 `U' ×_{X'} X`, to its `Y`-component `V`, using the comparison isomorphism. -/
 noncomputable def sourceMap {X X' Y : C} (i : X ⟶ X') (f : X ⟶ Y) (T : GluingData i f) :
-    pullback T.obj.right.hom i ⟶ T.obj.left.left := by
+    Limits.pullback T.obj.right.hom i ⟶ T.obj.left.left := by
   letI : IsIso T.obj.hom := T.property
   exact (inv T.obj.hom).left ≫ pullback.fst T.obj.left.hom f
 
@@ -483,8 +484,8 @@ noncomputable def gluingFromPair {X X' Y Y' : C} (i : X ⟶ X') (f : X ⟶ Y)
     {T : GluingData i f} {Z : Over Y'} (h : T ⟶ (baseChangeFunctor i f w).obj Z) :
     (gluingFunctor i f w hpo).obj T ⟶ Z := by
   letI := hpo T
-  let hr : T.obj.right.left ⟶ pullback Z.hom a := h.hom.right.left
-  let hl : T.obj.left.left ⟶ pullback Z.hom b := h.hom.left.left
+  let hr : T.obj.right.left ⟶ Limits.pullback Z.hom a := h.hom.right.left
+  let hl : T.obj.left.left ⟶ Limits.pullback Z.hom b := h.hom.left.left
   have hcompat : pullback.fst T.obj.right.hom i ≫ hr ≫ pullback.fst Z.hom a =
       sourceMap i f T ≫ hl ≫ pullback.fst Z.hom b :=
     (compatiblePairHom_agree i f w h).symm
@@ -691,8 +692,9 @@ noncomputable def adjunction {X X' Y Y' : C} (i : X ⟶ X') (f : X ⟶ Y)
 end CategoryTheory.PushoutGluing
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A base change of a thickening of algebraic spaces over `S` is a thickening: a thickening is
 a closed immersion that is surjective on points, and both classes are stable under base
@@ -851,7 +853,7 @@ theorem exists_etaleChartCube_gluingData_of_isThickening_of_isAffineHom
     ∃ (U₁ U₁' V₁ G₁ : BigFppfOver B S hS) (G : AlgebraicSpaces B S hS)
       (aG : T.obj.right.left ⟶ G) (bG : T.obj.left.left ⟶ G) (k : U₁ ⟶ U₁') (g : U₁ ⟶ V₁)
       (aG₁ : U₁' ⟶ G₁) (bG₁ : V₁ ⟶ G₁)
-      (p : yoneda.obj U₁ ⟶ (pullback T.obj.right.hom i).obj)
+      (p : yoneda.obj U₁ ⟶ (Limits.pullback T.obj.right.hom i).obj)
       (p' : yoneda.obj U₁' ⟶ T.obj.right.left.obj)
       (q : yoneda.obj V₁ ⟶ T.obj.left.left.obj) (r : yoneda.obj G₁ ⟶ G.obj),
       IsPushout (pullback.fst T.obj.right.hom i)
@@ -878,3 +880,4 @@ theorem exists_etaleChartCube_gluingData_of_isThickening_of_isAffineHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -36,9 +36,11 @@ The shape of the incidence graph is settled in
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 /-- In a numerical type with exactly four components, the intersection matrix balances the
 multiplicities four terms at a time. -/
@@ -692,3 +694,4 @@ public lemma isMinimal_and_genus_eq_one_iff_of_componentCount_eq_four (T : Numer
     isMinimal_and_genus_eq_one_of_isGenusOneConfiguration T⟩
 
 end AlgebraicGeometry.NumericalType
+end Stacks

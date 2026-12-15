@@ -91,15 +91,17 @@ local ring, and each of those carries its own registration where it is proved.
 * [Stacks Project, Tag 0B8M](https://stacks.math.columbia.edu/tag/0B8M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The restriction to the scheme underlying a representable algebraic space -/
 
@@ -110,7 +112,7 @@ associated-module functor of Stacks 03DU. -/
 def idChartRestriction (U : BigFppfOver B S hS) {hY : IsAlgebraicSpace B S hS (yoneda.obj U)}
     (M : Modules.{u, u} B S hS (yoneda.obj U) hY) :
     ((BigFppfOver.toScheme B S hS).obj U).Modules :=
-  (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+  (SmallEtale.restrictModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
     ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj M)
 
@@ -145,7 +147,7 @@ quasi-coherent module on a spectrum with free global sections is the structure s
 restriction to the small Zariski site reflects isomorphisms of quasi-coherent modules. -/
 theorem nonempty_iso_unit_of_isInvertibleModule_of_forall_eq_top
     (U : BigFppfOver B S hS) {R : CommRingCat.{u}}
-    (hU : (BigFppfOver.toScheme B S hS).obj U = Spec R)
+    (hU : (BigFppfOver.toScheme B S hS).obj U = AlgebraicGeometry.Spec R)
     (t : chartScheme (idEtaleChart B S hS U))
     (ht : ∀ O : (chartScheme (idEtaleChart B S hS U)).Opens, t ∈ O → O = ⊤)
     (hY : IsAlgebraicSpace B S hS (yoneda.obj U)) (N : Modules.{u, u} B S hS (yoneda.obj U) hY)
@@ -157,16 +159,16 @@ theorem nonempty_iso_unit_of_isInvertibleModule_of_forall_eq_top
   let Nu : Modules.{u, u} B S hS (yoneda.obj U) hY :=
     SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS (yoneda.obj U) hY).O))
-  have hqcN : N.IsQuasicoherentOnSite :=
+  have hqcN : (SheafOfModules.IsQuasicoherentOnSite N) :=
     isQuasicoherentOnSite_of_isInvertibleModule ⟨yoneda.obj U, hY⟩ N hN
-  have hqcNu : Nu.IsQuasicoherentOnSite := SheafOfModules.isQuasicoherentOnSite_unit _
-  have hqcInv : ∀ (M : Modules.{u, u} B S hS (yoneda.obj U) hY), M.IsQuasicoherentOnSite →
-      (G.inverse.obj M).IsQuasicoherentOnSite := fun M hM =>
+  have hqcNu : (SheafOfModules.IsQuasicoherentOnSite Nu) := Root.SheafOfModules.isQuasicoherentOnSite_unit _
+  have hqcInv : ∀ (M : Modules.{u, u} B S hS (yoneda.obj U) hY), (SheafOfModules.IsQuasicoherentOnSite M) →
+      (SheafOfModules.IsQuasicoherentOnSite (G.inverse.obj M)) := fun M hM =>
     (isQuasicoherentOnSite_representedSmallEtaleModule_iff B S hS U _).1
       (SheafOfModules.IsQuasicoherentOnSite.of_iso (G.counitIso.app M).symm hM)
-  have hqcIC : ∀ (M : Modules.{u, u} B S hS (yoneda.obj U) hY), M.IsQuasicoherentOnSite →
+  have hqcIC : ∀ (M : Modules.{u, u} B S hS (yoneda.obj U) hY), (SheafOfModules.IsQuasicoherentOnSite M) →
       SheafOfModules.IsQuasicoherent (idChartRestriction B S hS U M) := fun M hM =>
-    _root_.AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule
+    SmallEtale.isQuasicoherent_restrictModule
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property
       (G.inverse.obj M) (hqcInv M hM)
   obtain ⟨ybar, q, hq, hpt⟩ :=
@@ -176,7 +178,7 @@ theorem nonempty_iso_unit_of_isInvertibleModule_of_forall_eq_top
   obtain ⟨eN⟩ := nonempty_iso_unit_of_isQuasicoherent_of_gammaTop hU
     (idChartRestriction B S hS U N) (hqcIC N hqcN)
     (Scheme.Modules.gammaTopTransport (restrictToChartIsoIdChartRestriction B S hS U N) h)
-  obtain ⟨e⟩ := _root_.AlgebraicGeometry.SmallEtale.nonempty_iso_of_iso_restrictModule
+  obtain ⟨e⟩ := SmallEtale.nonempty_iso_of_iso_restrictModule
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property
     (G.inverse.obj N) (G.inverse.obj Nu) (hqcInv N hqcN) (hqcInv Nu hqcNu)
     (eN ≪≫ (idChartRestrictionUnitIso B S hS U hY).symm)
@@ -185,3 +187,4 @@ theorem nonempty_iso_unit_of_isInvertibleModule_of_forall_eq_top
 end AlgebraicGeometry.Space
 
 end
+end Stacks

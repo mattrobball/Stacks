@@ -97,10 +97,11 @@ avoids both problems.
 * [Stacks Project, Tag 07LF](https://stacks.math.columbia.edu/tag/07LF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -274,3 +275,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

@@ -152,19 +152,19 @@ def affineTildeIsoBaseTilde : affineTilde S.Y' ≅ baseTilde S :=
 sections**, by [Stacks, Tag 01I7]: global sections is fully faithful on the quasi-coherent
 modules, and the global sections of an associated module are the module one started from. -/
 def affineTildeObjIso (G : S.Y'.Modules) [G.IsQuasicoherent] :
-    (affineTilde S.Y').obj ((moduleGlobalSections S.Y').obj G) ≅ G :=
+    (affineTilde S.Y').obj ((Cohomology.AffineBase.moduleGlobalSections S.Y').obj G) ≅ G :=
   (ObjectProperty.ι (SheafOfModules.isQuasicoherent S.Y'.ringCatSheaf)).mapIso
     ((affineQuasicoherentSectionsFullyFaithful S.Y').preimageIso
-      (X := ⟨(affineTilde S.Y').obj ((moduleGlobalSections S.Y').obj G),
-        affineTilde_quasicoherent S.Y' ((moduleGlobalSections S.Y').obj G)⟩)
+      (X := ⟨(affineTilde S.Y').obj ((Cohomology.AffineBase.moduleGlobalSections S.Y').obj G),
+        affineTilde_quasicoherent S.Y' ((Cohomology.AffineBase.moduleGlobalSections S.Y').obj G)⟩)
       (Y := ⟨G, inferInstance⟩)
-      (affineTildeSectionsIso S.Y' ((moduleGlobalSections S.Y').obj G)).symm)
+      (affineTildeSectionsIso S.Y' ((Cohomology.AffineBase.moduleGlobalSections S.Y').obj G)).symm)
 
 /-- **Every quasi-coherent module on the affine base is an associated module**, in the shape the
 Eilenberg-Watts hypotheses are stated at. -/
 def baseTildeObjIso (G : S.Y'.Modules) [G.IsQuasicoherent] :
-    (baseTilde S).obj ((moduleGlobalSections S.Y').obj G) ≅ G :=
-  ((affineTildeIsoBaseTilde S).app ((moduleGlobalSections S.Y').obj G)).symm ≪≫
+    (baseTilde S).obj ((Cohomology.AffineBase.moduleGlobalSections S.Y').obj G) ≅ G :=
+  ((affineTildeIsoBaseTilde S).app ((Cohomology.AffineBase.moduleGlobalSections S.Y').obj G)).symm ≪≫
     affineTildeObjIso S G
 
 /-! ### A transformation of the two functors, read on modules over the base ring -/
@@ -178,13 +178,13 @@ an associated module `M~`, so a transformation of the two functors of the conclu
 along `M ↦ M~` and takes global sections to a transformation of endofunctors of
 `Γ(Y', ⊤)`-modules; that is the shape the Eilenberg-Watts rigidity criterion consumes. -/
 def affineNatTrans : affineSourceFunctor S F' ⟶
-    baseTilde S ⋙ topDirectImageTensorFunctor S.f' F' S.d ⋙ moduleGlobalSections S.Y' :=
-  Functor.whiskerRight (Functor.whiskerLeft (baseTilde S) τ) (moduleGlobalSections S.Y')
+    baseTilde S ⋙ topDirectImageTensorFunctor S.f' F' S.d ⋙ Cohomology.AffineBase.moduleGlobalSections S.Y' :=
+  Functor.whiskerRight (Functor.whiskerLeft (baseTilde S) τ) (Cohomology.AffineBase.moduleGlobalSections S.Y')
 
 /-- The component of the transformation on modules over the base ring. -/
 theorem affineNatTrans_app (M : ModuleCat.{u} Γ(S.Y', ⊤)) :
     (affineNatTrans S F' τ).app M =
-      (moduleGlobalSections S.Y').map (τ.app ((baseTilde S).obj M)) := rfl
+      (Cohomology.AffineBase.moduleGlobalSections S.Y').map (τ.app ((baseTilde S).obj M)) := rfl
 
 /-! ### The target, computed -/
 
@@ -201,28 +201,32 @@ global sections of the degree-`d` higher direct image of a quasi-coherent module
 degree-`d` cohomology, with scalars restricted along `(f')^♯`. -/
 def cohomologySectionsIso :
     ObjectProperty.ι (SheafOfModules.isQuasicoherent S.X'.ringCatSheaf) ⋙
-        (Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ) ⋙
-          moduleGlobalSections S.Y' ≅
+        (@CategoryTheory.Functor.rightDerivedPlus _ _ inferInstance inferInstance inferInstance
+          inferInstance inferInstance inferInstance (Scheme.Modules.pushforward S.f')
+          (inferInstanceAs (Scheme.Modules.pushforward S.f').Additive) inferInstance (S.d : ℤ)) ⋙
+          Cohomology.AffineBase.moduleGlobalSections S.Y' ≅
       qcohCohomology S.X' S.d ⋙ ModuleCat.restrictScalars S.f'.appTop.hom :=
   haveI := S.quasiCompact_f'
   haveI := S.quasiSeparated_f'
   (cohomologyIsoGlobalSectionsRightDerivedPushforward S.f' (S.d : ℤ)).symm ≪≫
     Functor.isoWhiskerLeft (ObjectProperty.ι (SheafOfModules.isQuasicoherent S.X'.ringCatSheaf))
       (Functor.isoWhiskerRight
-        (Stacks.DerivedIndexing.rightDerivedIso (moduleGlobalSections S.X') S.d).symm
+        (Stacks.DerivedIndexing.rightDerivedIso (Cohomology.AffineBase.moduleGlobalSections S.X') S.d).symm
         (ModuleCat.restrictScalars S.f'.appTop.hom))
 
 /-- **The target functor of conclusion (b), read on modules over the base ring, is the one whose
 Eilenberg-Watts hypotheses are proved**: the sections of `R^d f'_*(F' ⊗ (f')^* M~)` are the
 cohomology `H^d(X', F' ⊗ (f')^* M~)`. -/
 def affineTargetIso :
-    baseTilde S ⋙ topDirectImageTensorFunctor S.f' F' S.d ⋙ moduleGlobalSections S.Y' ≅
+    baseTilde S ⋙ topDirectImageTensorFunctor S.f' F' S.d ⋙ Cohomology.AffineBase.moduleGlobalSections S.Y' ≅
       affineTargetFunctor S F' :=
   Functor.isoWhiskerRight (baseTildePullbackIso S)
       ((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨S.X'.toRingedSpace.presheaf, S.X'.toRingedSpace.IsSheaf⟩).obj F' ⋙
-        (Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ) ⋙
-          moduleGlobalSections S.Y') ≪≫
+        (@CategoryTheory.Functor.rightDerivedPlus _ _ inferInstance inferInstance inferInstance
+          inferInstance inferInstance inferInstance (Scheme.Modules.pushforward S.f')
+          (inferInstanceAs (Scheme.Modules.pushforward S.f').Additive) inferInstance (S.d : ℤ)) ⋙
+          Cohomology.AffineBase.moduleGlobalSections S.Y') ≪≫
     Functor.isoWhiskerLeft
       (geometricFactor Γ(S.Y', ⊤) S.affineBaseOver (coefficientQcoh S F'))
       (cohomologySectionsIso S)
@@ -240,7 +244,7 @@ theorem isIso_app_baseTilde_self (hτ : IsIso (τ.app (Scheme.unitModule S.Y')))
 as soon as the transformation itself is invertible at the structure sheaf of the base. -/
 theorem isIso_affineNatTrans_app_self (hτ : IsIso (τ.app (Scheme.unitModule S.Y'))) :
     IsIso ((affineNatTrans S F' τ).app (ModuleCat.of Γ(S.Y', ⊤) Γ(S.Y', ⊤))) :=
-  Iso.isIso_hom ((moduleGlobalSections S.Y').mapIso
+  Iso.isIso_hom ((Cohomology.AffineBase.moduleGlobalSections S.Y').mapIso
     (@asIso _ _ _ _ (τ.app ((baseTilde S).obj (ModuleCat.of Γ(S.Y', ⊤) Γ(S.Y', ⊤))))
       (isIso_app_baseTilde_self S F' τ hτ)))
 
@@ -276,7 +280,7 @@ sections, by [Stacks, Tag 01I7], and the transformation is natural. -/
 theorem isIso_app_of_isAffine_base (hτ : IsIso (τ.app (Scheme.unitModule S.Y')))
     (G : S.Y'.Modules) [G.IsQuasicoherent] : IsIso (τ.app G) :=
   CategoryTheory.NatTrans.isIso_app_of_iso τ (baseTildeObjIso S G)
-    (isIso_app_baseTilde S F' τ hτ ((moduleGlobalSections S.Y').obj G))
+    (isIso_app_baseTilde S F' τ hτ ((Cohomology.AffineBase.moduleGlobalSections S.Y').obj G))
 
 /-! **Conclusion (b) over an affine base is not stated here.**  The affine-base invertibility of
 `higherDirectImageTensorMap` that this file's machinery yields is the special case

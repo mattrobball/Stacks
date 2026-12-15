@@ -51,9 +51,10 @@ module with a basis.
 * [Stacks Project, Tag 0DVT](https://stacks.math.columbia.edu/tag/0DVT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation
 
@@ -716,3 +717,4 @@ theorem exists_infinitesimalAutomorphismsLinearEquivH0
 end Deformation
 
 end
+end Stacks

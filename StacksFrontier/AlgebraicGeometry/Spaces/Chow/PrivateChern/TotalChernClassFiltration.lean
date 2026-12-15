@@ -25,15 +25,17 @@ With `x_i = c₁(ℒ_i)` the total Chern class is `c(ℰ) = ∏_{i=1}^r (1 + x_i
 * [Stacks Project, Tag 0ES8](https://stacks.math.columbia.edu/tag/0ES8)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Subobject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Subobject
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 variable {D : BaseSpaceDimensionSituation.{u}} {X : D.Ambient} {sX : X ⟶ D.space}
   {hX : D.IsGood sX}
@@ -72,3 +74,4 @@ theorem totalChernCap_eq_prod_one_add_chernCap_one
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

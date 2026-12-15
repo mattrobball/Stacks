@@ -46,15 +46,17 @@ the object along it lies in one of the substacks.
 * [Stacks Project, Tag 04YM](https://stacks.math.columbia.edu/tag/04YM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A finite family of 1-morphisms out of quasi-compact algebraic stacks which is jointly
 surjective on points has quasi-compact target.** The map out of the disjoint union of the point
@@ -130,3 +132,4 @@ theorem isQuasiCompactStack_of_isOpenSubstackCover
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

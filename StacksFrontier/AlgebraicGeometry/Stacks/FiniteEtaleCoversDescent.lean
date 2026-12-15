@@ -66,15 +66,17 @@ covering family to the whole sieve,
 * [Stacks Project, Tag 02VN](https://stacks.math.columbia.edu/tag/02VN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 -- A fibre of a functor is a subtype of its source, a point of the fibre is read through that
 -- subtype, and the base of a finite étale cover is the value of the projection on it along a chain
@@ -92,24 +94,24 @@ section Property
 étaleness is Stacks 02VN. -/
 theorem isFinite_inf_etale_isLocalAtTarget_fpqc :
     MorphismProperty.IsLocalAtTarget
-      ((@IsFinite.{u} ⊓ @Etale.{u} : MorphismProperty Scheme.{u})) Scheme.fpqcPrecoverage :=
+      ((@AlgebraicGeometry.IsFinite.{u} ⊓ @AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) AlgebraicGeometry.Scheme.fpqcPrecoverage :=
   have _h1 := Stacks.Morphisms.isFinite_isLocalAtTarget_fpqc.{u}
   MorphismProperty.IsLocalAtTarget.inf _ _
 
 /-- **Being finite and étale is fpqc local on the base**, in the form consumed below: a morphism
 whose base change along every member of an fpqc covering family is finite and étale is itself
 finite and étale. -/
-theorem isFinite_inf_etale_of_fpqcCover {T : Scheme.{u}} {I : Type w}
-    (V : I → Scheme.{u}) (f : ∀ i, V i ⟶ T)
-    (hf : Presieve.ofArrows V f ∈ Scheme.fpqcPrecoverage T)
-    {Z : Scheme.{u}} (q : Z ⟶ T)
-    (h : ∀ i, (@IsFinite ⊓ @Etale : MorphismProperty Scheme.{u}) (pullback.snd q (f i))) :
-    (@IsFinite ⊓ @Etale : MorphismProperty Scheme.{u}) q := by
+theorem isFinite_inf_etale_of_fpqcCover {T : AlgebraicGeometry.Scheme.{u}} {I : Type w}
+    (V : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, V i ⟶ T)
+    (hf : Presieve.ofArrows V f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T)
+    {Z : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ T)
+    (h : ∀ i, (@AlgebraicGeometry.IsFinite ⊓ @AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) (pullback.snd q (f i))) :
+    (@AlgebraicGeometry.IsFinite ⊓ @AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) q := by
   have : MorphismProperty.IsLocalAtTarget
-      ((@IsFinite ⊓ @Etale : MorphismProperty Scheme.{u})) Scheme.fpqcPrecoverage :=
+      ((@AlgebraicGeometry.IsFinite ⊓ @AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})) AlgebraicGeometry.Scheme.fpqcPrecoverage :=
     isFinite_inf_etale_isLocalAtTarget_fpqc.{u}
   refine MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd
-    (P := (@IsFinite ⊓ @Etale : MorphismProperty Scheme.{u})) hf ?_
+    (P := (@AlgebraicGeometry.IsFinite ⊓ @AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})) hf ?_
   intro W g _ hg
   cases hg with
   | mk i => exact h i
@@ -117,13 +119,13 @@ theorem isFinite_inf_etale_of_fpqcCover {T : Scheme.{u}} {I : Type w}
 /-- **The source of a finite étale morphism into a scheme contained in a big fppf site is
 contained in that site.** Such a morphism is finite, hence quasi-compact, and étale, hence
 locally of finite type, so it does not raise the size of its target past the cutoff. -/
-theorem contains_of_isFinite_inf_etale (B : BigFppfSite.{u}) {T Z : Scheme.{u}} (q : Z ⟶ T)
-    (hT : B.Contains T) (hq : (@IsFinite ⊓ @Etale : MorphismProperty Scheme.{u}) q) :
+theorem contains_of_isFinite_inf_etale (B : BigFppfSite.{u}) {T Z : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ T)
+    (hT : B.Contains T) (hq : (@AlgebraicGeometry.IsFinite ⊓ @AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) q) :
     B.Contains Z := by
-  have : IsFinite q := hq.1
-  have : Etale q := hq.2
-  have : QuasiCompact q := inferInstance
-  have : LocallyOfFiniteType q := inferInstance
+  have : AlgebraicGeometry.IsFinite q := hq.1
+  have : AlgebraicGeometry.Etale q := hq.2
+  have : AlgebraicGeometry.QuasiCompact q := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType q := inferInstance
   exact Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact q hT
 
 end Property
@@ -132,7 +134,7 @@ end Property
 
 section Cartesian
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of `FÉt` lies over the morphism of bases it carries. -/
 lemma finiteEtaleProjection_isHomLift {x y : FiniteEtaleCovers B S hS} (Φ : x ⟶ y) :
@@ -265,7 +267,7 @@ theorem Stack.FiniteHilbert.CartesianSieveDiagram.map_comp_q_comp {C : Type*} [C
     D.map hf hg a ha ≫ D.q f hf ≫ f = D.q g hg ≫ g := by
   rw [← Category.assoc, (D.square hf hg a ha).w, Category.assoc, ha]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The objects of a diagram with cartesian, strictly composable transition squares descend
 along a covering family of the sieve whose underlying family of schemes is an fpqc covering
@@ -281,9 +283,9 @@ theorem cartesianSieveDiagram_exists_scheme_cocone {U : BigFppfOver B S hS} {R :
     (f : ∀ i, V i ⟶ U) (hR : ∀ i, R (f i))
     (hf : Presieve.ofArrows (fun i => (BigFppfOver.toScheme B S hS).obj (V i))
       (fun i => (BigFppfOver.toScheme B S hS).map (f i)) ∈
-      Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj U))
-    (haff : ∀ i, IsAffineHom ((BigFppfOver.toScheme B S hS).map (D.q (f i) (hR i)))) :
-    ∃ (Z : Scheme.{u}) (pz : Z ⟶ (BigFppfOver.toScheme B S hS).obj U)
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj U))
+    (haff : ∀ i, AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map (D.q (f i) (hR i)))) :
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (pz : Z ⟶ (BigFppfOver.toScheme B S hS).obj U)
       (g : ∀ i, (BigFppfOver.toScheme B S hS).obj (D.obj (f i) (hR i)) ⟶ Z),
       (∀ i, IsPullback (g i) ((BigFppfOver.toScheme B S hS).map (D.q (f i) (hR i))) pz
         ((BigFppfOver.toScheme B S hS).map (f i))) ∧
@@ -414,7 +416,7 @@ theorem cartesianSieveDiagram_exists_scheme_cocone {U : BigFppfOver B S hS} {R :
     exact (hp₂ i j).symm
   -- the cocycle condition, read on the triple overlaps
   have hcocycle (i j k : ι) : prod.map (φ i j).hom (𝟙 (XO k)) ≫
-      prodMapLastTwo (φ j k).hom = prodMapFirstThird (φ i k).hom := by
+      CategoryTheory.Limits.prodMapLastTwo (φ j k).hom = CategoryTheory.Limits.prodMapFirstThird (φ i k).hom := by
     let m₁₂ : WT i j k ⟶ WO i j :=
       Over.homMk (H.map (d₁₂ i j k)) (hmapw (m₂ i j) (m₃ i j k) (tt i j k) rfl)
     let m₂₃ : WT i j k ⟶ WO j k :=
@@ -521,11 +523,11 @@ theorem cartesianSieveDiagram_exists_site_cocone {U : BigFppfOver B S hS} {R : S
     (f : ∀ i, V i ⟶ U) (hR : ∀ i, R (f i))
     (hf : Presieve.ofArrows (fun i => (BigFppfOver.toScheme B S hS).obj (V i))
       (fun i => (BigFppfOver.toScheme B S hS).map (f i)) ∈
-      Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj U))
-    (hfe : ∀ i, (@IsFinite ⊓ @Etale : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj U))
+    (hfe : ∀ i, (@AlgebraicGeometry.IsFinite ⊓ @AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})
       ((BigFppfOver.toScheme B S hS).map (D.q (f i) (hR i)))) :
     ∃ (Z : BigFppfOver B S hS) (pz : Z ⟶ U) (g : ∀ i, D.obj (f i) (hR i) ⟶ Z),
-      (@IsFinite ⊓ @Etale : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsFinite ⊓ @AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})
           ((BigFppfOver.toScheme B S hS).map pz) ∧
         (∀ i, IsPullback (g i) (D.q (f i) (hR i)) pz (f i)) ∧
         ∀ {W : BigFppfOver B S hS} (i j : ι) (α : W ⟶ V i) (β : W ⟶ V j)
@@ -535,12 +537,12 @@ theorem cartesianSieveDiagram_exists_site_cocone {U : BigFppfOver B S hS} {R : S
   classical
   have := hasPullbacks_bigFppfOver B S hS
   let H := BigFppfOver.toScheme B S hS
-  have hbc : (@IsFinite ⊓ @Etale : MorphismProperty Scheme.{u}).IsStableUnderBaseChange :=
+  have hbc : (@AlgebraicGeometry.IsFinite ⊓ @AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}).IsStableUnderBaseChange :=
     MorphismProperty.IsStableUnderBaseChange.inf
   obtain ⟨Z, pz, g, hsq, hglue⟩ := cartesianSieveDiagram_exists_scheme_cocone B S hS D f hR hf
     fun i => isFinite_inf_etale_le_isAffineHom _ (hfe i)
   -- the descended morphism is finite étale, so `Z` is an object of the site
-  have hpz : (@IsFinite ⊓ @Etale : MorphismProperty Scheme.{u}) pz := by
+  have hpz : (@AlgebraicGeometry.IsFinite ⊓ @AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) pz := by
     refine isFinite_inf_etale_of_fpqcCover _ _ hf pz fun i => ?_
     have hs : IsPullback (hsq i).isoPullback.inv (pullback.snd pz (H.map (f i)))
         (H.map (D.q (f i) (hR i))) (𝟙 (H.obj (V i))) := by
@@ -601,9 +603,9 @@ section Effectivity
 
 open Stack.FiniteHilbert
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U : BigFppfOver B S hS} {R : Sieve U}
-  (Dd : Functor.SieveDescentDatum (finiteEtaleProjection B S hS) R)
+  (Dd : CategoryTheory.Functor.SieveDescentDatum (finiteEtaleProjection B S hS) R)
 
 /-- The base component of a transition morphism of a descent datum of `FÉt` relative to a sieve
 is the factorisation it is taken along. -/
@@ -661,7 +663,7 @@ section Stack
 
 open Stack.FiniteHilbert
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Condition (3) of Stacks 026F for `FÉt`.** Every descent datum of `FÉt` relative to a
 covering sieve of the big fppf category over `S` is effective.
@@ -673,9 +675,9 @@ Stacks 02LA and Stacks 02VN — a finite étale morphism is affine and being fin
 local on the base — and the resulting cocone is extended to the whole sieve by subcanonicality of
 the site. -/
 theorem finiteEtaleProjection_hasEffectiveDescent :
-    (finiteEtaleProjection B S hS).HasEffectiveDescent (BigFppfOver.topology B S hS) := by
+    (CategoryTheory.Functor.HasEffectiveDescent (finiteEtaleProjection B S hS) (BigFppfOver.topology B S hS)) := by
   classical
-  refine Functor.hasEffectiveDescent_of_familyRefinements
+  refine CategoryTheory.Functor.hasEffectiveDescent_of_familyRefinements
     (fun W x y => finiteEtaleProjection_isMorSheaf B S hS W x y) ?_
   intro U R hRmem
   obtain ⟨I, X, fX, rfl⟩ := R.exists_eq_ofArrows
@@ -685,14 +687,14 @@ theorem finiteEtaleProjection_hasEffectiveDescent :
   have hRE : ∀ i, (Sieve.ofArrows E.X E.f) (E.f i) := fun i => Sieve.ofArrows_mk E.X E.f i
   -- the structure morphisms of the diagram are finite étale
   have htransport : ∀ {A T T' : BigFppfOver B S hS} (α : A ⟶ T) (h : T = T'),
-      (@IsFinite ⊓ @Etale : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsFinite ⊓ @AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})
           ((BigFppfOver.toScheme B S hS).map α) →
-        (@IsFinite ⊓ @Etale : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsFinite ⊓ @AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})
           ((BigFppfOver.toScheme B S hS).map (α ≫ eqToHom h)) := by
     intro A T T' α h hα
     cases h
     simpa using hα
-  have hfe : ∀ i, (@IsFinite ⊓ @Etale : MorphismProperty Scheme.{u})
+  have hfe : ∀ i, (@AlgebraicGeometry.IsFinite ⊓ @AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})
       ((BigFppfOver.toScheme B S hS).map
         ((finiteEtaleSourceDiagram B S hS Dd).q (E.f i) (hRE i))) := fun i =>
     htransport _ _ (Dd.obj (E.f i) (hRE i)).val.prop
@@ -747,7 +749,7 @@ Condition (1) is `AlgebraicGeometry.finiteEtaleProjection_isFibered`, condition 
 `AlgebraicGeometry.finiteEtaleProjection_hasEffectiveDescent`. -/
 @[stacks 0BLZ]
 theorem finiteEtaleProjection_isStack :
-    Functor.IsStack (finiteEtaleProjection B S hS) (BigFppfOver.topology B S hS) where
+    CategoryTheory.Functor.IsStack (finiteEtaleProjection B S hS) (BigFppfOver.topology B S hS) where
   isFibered := inferInstance
   isMorSheaf U x y := finiteEtaleProjection_isMorSheaf B S hS U x y
   hasEffectiveDescent := finiteEtaleProjection_hasEffectiveDescent B S hS
@@ -759,3 +761,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

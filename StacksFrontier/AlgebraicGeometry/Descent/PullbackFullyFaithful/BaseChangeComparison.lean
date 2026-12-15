@@ -33,15 +33,17 @@ natural in `D`.
 
 noncomputable section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry.DescentData
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 section PullbackMap
 
-variable {X X' : Scheme.{u}} (f : X' ⟶ X)
+variable {X X' : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X)
 
 /-- For `v : V ⟶ W` over `X`, the base change `f^* v` followed by the first projection of
 `f^* W` equals the first projection of `f^* V` followed by `v`. -/
@@ -60,7 +62,7 @@ lemma pullbackMap_left_snd {V W : Over X} (v : V ⟶ W) :
 
 end PullbackMap
 
-variable {S X X' : Scheme.{u}} {a : X ⟶ S} (D : DescentData (fun _ : Unit ↦ a))
+variable {S X X' : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S} (D : DescentData (fun _ : Unit ↦ a))
   (f₀ f₁ : X' ⟶ X) (hf : f₀ ≫ a = f₁ ≫ a)
 
 include hf in
@@ -174,3 +176,4 @@ lemma baseChangeMap_naturality {D E : DescentData (fun _ : Unit ↦ a)} (g : D �
       (by rw [← Category.assoc, pullbackMap_left_snd])
 
 end AlgebraicGeometry.DescentData
+end Stacks

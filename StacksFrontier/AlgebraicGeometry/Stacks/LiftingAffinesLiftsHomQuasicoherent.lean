@@ -47,13 +47,15 @@ Stacks 0CKG (2):
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.EtaleSmoothLift
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -80,8 +82,8 @@ theorem liftsActingGroup_eq : LiftsActingGroup hι₁ ξ = (liftsSource hι₁ �
 /-- `Δ^*Ω_{I/U'}` is of finite presentation when `p' : I' ⟶ U'` is smooth. -/
 theorem isFinitePresentationOnSite_liftsSource
     (hp : Space.IsSmooth B S hS ξ.selfIntersection.fst.hom) :
-    (liftsSource hι₁ ξ).IsFinitePresentationOnSite := by
-  have hsq := Subfunctor.isPullback_preimage ξ.selfIntersection.fst.hom (baseSubspace hι₁ ξ).val
+    (SheafOfModules.IsFinitePresentationOnSite (liftsSource hι₁ ξ)) := by
+  have hsq := CategoryTheory.Subfunctor.isPullback_preimage ξ.selfIntersection.fst.hom (baseSubspace hι₁ ξ).val
   have hsm : Space.IsSmooth B S hS
       (Space.preimageProjection B S hS ξ.selfIntersection.fst (baseSubspace hι₁ ξ)).hom :=
     Space.isSmooth_of_isPullback hsq
@@ -101,11 +103,12 @@ quasi-coherent** when `p' : I' ⟶ U'` is smooth (Stacks 0CKG (2), the quasi-coh
 theorem isQuasicoherentOnSite_liftsHom (hp : Space.IsSmooth B S hS ξ.selfIntersection.fst.hom) :
     letI := Space.smallEtaleRingedSite_essentiallySmall B S hS (liftsZSpace hι₁ ξ).obj
       (liftsZSpace hι₁ ξ).property
-    (RingedSite.internalHomSheafSmall
+    (SheafOfModules.IsQuasicoherentOnSite (RingedSite.internalHomSheafSmall
       (Space.smallEtaleRingedSite B S hS (liftsZSpace hι₁ ξ).obj (liftsZSpace hι₁ ξ).property)
-      (liftsSource hι₁ ξ) (liftsTarget hι₁ ξ)).IsQuasicoherentOnSite := by
+      (liftsSource hι₁ ξ) (liftsTarget hι₁ ξ))) := by
   have := isFinitePresentationOnSite_liftsSource hι₁ ξ hp
   exact Space.isQuasicoherentOnSite_internalHomSheafSmall B S hS _ _ _ _ inferInstance
     (Space.isQuasicoherentOnSite_conormalModule B S hS _ _) inferInstance
 
 end AlgebraicGeometry.Stack.EtaleSmoothLift
+end Stacks

@@ -74,15 +74,17 @@ sheaf `(SmallEtale.topology B S hS Y.1).yoneda.obj V` and the ring map
 * [Stacks Project, Tag 03G4](https://stacks.math.columbia.edu/tag/03G4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS}
 
 attribute [local instance] smallEtaleTopology_subcanonical
@@ -228,7 +230,7 @@ theorem chartRingHom_chartFiberToInvRep (V : SmallEtale B S hS Y.obj)
     (U : SmallEtale B S hS X.obj) (c : (chartFiber B S hS f V).toFunctor.obj (op U)) :
     chartRingHom (smallEtaleRingedToposHom B S hS f) V U
         ((chartFiberToInvRep f V).app (op U) c) =
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map c.val).op := by
+      AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map c.val).op := by
   ext b
   exact (chartRingHom_apply (smallEtaleRingedToposHom B S hS f) V U _ b).trans
     (invCoord_app_chartFiberToInvRep f V U c b)
@@ -241,14 +243,15 @@ over `f` is that chart map.
 This is the tautological identification which the direct-image route of Stacks 03G8
 (`AlgebraicGeometry.Space.smallEtaleRingedToposHom_representable`) supplies only for a
 representable `f`. -/
-theorem chartSchemeHom_chartFiberToInvRep (V : SmallEtale B S hS Y.obj) [IsAffine (chartSch V)]
+theorem chartSchemeHom_chartFiberToInvRep (V : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartSch V)]
     (U : SmallEtale B S hS X.obj) (c : (chartFiber B S hS f V).toFunctor.obj (op U)) :
     chartSchemeHom (smallEtaleRingedToposHom B S hS f) V U
         ((chartFiberToInvRep f V).app (op U) c) =
       (BigFppfOver.toScheme B S hS).map c.val := by
-  apply ext_of_isAffine
-  rw [chartSchemeHom_appTop, chartRingHom_chartFiberToInvRep, Scheme.Γ_map_op]
+  apply AlgebraicGeometry.ext_of_isAffine
+  rw [chartSchemeHom_appTop, chartRingHom_chartFiberToInvRep, AlgebraicGeometry.Scheme.Γ_map_op]
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -46,9 +46,10 @@ one-step approximation in each degree.
 * [Stacks Project, Tag 08CR](https://stacks.math.columbia.edu/tag/08CR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated
 open TopologicalSpace
 
 namespace AlgebraicGeometry.PerfectApproximation
@@ -126,3 +127,4 @@ theorem approximationHolds_of_oneStep (T : Set X) (m : ℤ)
 end AlgebraicGeometry.PerfectApproximation
 
 end
+end Stacks

@@ -61,20 +61,22 @@ point.
 * [Stacks Project, Tag 03JI](https://stacks.math.columbia.edu/tag/03JI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.Groupoids Stacks.Morphisms
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
 
 /-- The invariant affine opens of the object scheme of a groupoid scheme. -/
 private abbrev InvariantAffineOpens : Type u :=
-  {V : G.objects.left.Opens // IsInvariantOpen G V ∧ IsAffineOpen V}
+  {V : G.objects.left.Opens // IsInvariantOpen G V ∧ AlgebraicGeometry.IsAffineOpen V}
 
 /-- **The covering step of Stacks Project, Tag 07S6.** Let `(U, R, s, t, c)` be a groupoid
 scheme with `s` and `t` finite locally free. If every nonempty closed subset of `U` contains a
@@ -84,10 +86,10 @@ point of `U` has an `R`-invariant affine open neighbourhood. -/
 theorem forall_exists_isInvariantOpen_isAffineOpen_mem
     [IsFiniteLocallyFree G.source.left] [IsFiniteLocallyFree G.target.left]
     (h : ∀ Z : Set G.objects.left, IsClosed Z → Z.Nonempty →
-      ∃ u ∈ Z, ∃ W : G.objects.left.Opens, IsAffineOpen W ∧
+      ∃ u ∈ Z, ∃ W : G.objects.left.Opens, AlgebraicGeometry.IsAffineOpen W ∧
         G.target.left.base '' (G.source.left.base ⁻¹' {u}) ⊆ (W : Set G.objects.left))
     (u : G.objects.left) :
-    ∃ V : G.objects.left.Opens, IsInvariantOpen G V ∧ IsAffineOpen V ∧ u ∈ V := by
+    ∃ V : G.objects.left.Opens, IsInvariantOpen G V ∧ AlgebraicGeometry.IsAffineOpen V ∧ u ∈ V := by
   have htop : (⨆ i : InvariantAffineOpens G, (i : G.objects.left.Opens)) = ⊤ := by
     by_contra hne
     have hZ : (((⨆ i : InvariantAffineOpens G, (i : G.objects.left.Opens)) :
@@ -112,11 +114,11 @@ points. -/
 theorem exists_isInvariantOpen_isAffineOpen_cover
     [IsFiniteLocallyFree G.source.left] [IsFiniteLocallyFree G.target.left]
     (h : ∀ Z : Set G.objects.left, IsClosed Z → Z.Nonempty →
-      ∃ u ∈ Z, ∃ W : G.objects.left.Opens, IsAffineOpen W ∧
+      ∃ u ∈ Z, ∃ W : G.objects.left.Opens, AlgebraicGeometry.IsAffineOpen W ∧
         G.target.left.base '' (G.source.left.base ⁻¹' {u}) ⊆ (W : Set G.objects.left)) :
     ∃ (ι : Type u) (V : ι → G.objects.left.Opens),
       (∀ i, IsInvariantOpen G (V i)) ∧
-      (∀ i, IsAffineOpen (V i)) ∧
+      (∀ i, AlgebraicGeometry.IsAffineOpen (V i)) ∧
       ⨆ i, V i = ⊤ := by
   classical
   choose V hVinv hVaff hVmem using forall_exists_isInvariantOpen_isAffineOpen_mem G h
@@ -129,13 +131,13 @@ open: the class is the image of a fibre of `s`, which is finite. -/
 theorem exists_isAffineOpen_saturation_subset_of_forall_finite
     [IsFiniteLocallyFree G.source.left]
     (hfin : ∀ E : Set G.objects.left, E.Finite →
-      ∃ W : G.objects.left.Opens, IsAffineOpen W ∧ E ⊆ (W : Set G.objects.left))
+      ∃ W : G.objects.left.Opens, AlgebraicGeometry.IsAffineOpen W ∧ E ⊆ (W : Set G.objects.left))
     (u : G.objects.left) :
-    ∃ W : G.objects.left.Opens, IsAffineOpen W ∧
+    ∃ W : G.objects.left.Opens, AlgebraicGeometry.IsAffineOpen W ∧
       G.target.left.base '' (G.source.left.base ⁻¹' {u}) ⊆ (W : Set G.objects.left) := by
   obtain ⟨hsfin, -, -⟩ := (isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
     G.source.left).mp inferInstance
-  have hs : IsFinite G.source.left := hsfin
+  have hs : AlgebraicGeometry.IsFinite G.source.left := hsfin
   exact hfin _ ((G.source.left.finite_preimage_singleton u).image _)
 
 /-- **The covering of Stacks Project, Tag 07S6, under the hypothesis of Tag 03JI.** Let
@@ -146,10 +148,10 @@ subset of `U` is contained in an affine open of `U`, then `U` has an open coveri
 theorem exists_isInvariantOpen_isAffineOpen_cover_of_forall_finite
     [IsFiniteLocallyFree G.source.left] [IsFiniteLocallyFree G.target.left]
     (hfin : ∀ E : Set G.objects.left, E.Finite →
-      ∃ W : G.objects.left.Opens, IsAffineOpen W ∧ E ⊆ (W : Set G.objects.left)) :
+      ∃ W : G.objects.left.Opens, AlgebraicGeometry.IsAffineOpen W ∧ E ⊆ (W : Set G.objects.left)) :
     ∃ (ι : Type u) (V : ι → G.objects.left.Opens),
       (∀ i, IsInvariantOpen G (V i)) ∧
-      (∀ i, IsAffineOpen (V i)) ∧
+      (∀ i, AlgebraicGeometry.IsAffineOpen (V i)) ∧
       ⨆ i, V i = ⊤ :=
   exists_isInvariantOpen_isAffineOpen_cover G fun _ _ hZne => by
     obtain ⟨u, hu⟩ := hZne
@@ -158,3 +160,4 @@ theorem exists_isInvariantOpen_isAffineOpen_cover_of_forall_finite
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

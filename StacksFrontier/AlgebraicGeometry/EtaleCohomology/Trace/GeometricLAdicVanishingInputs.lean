@@ -42,7 +42,7 @@ of whose fibres have dimension at most `n`, and every torsion abelian sheaf `F` 
 def ProperDirectImageVanishingStatement : Prop :=
   ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] (n : ℕ),
     (∀ y : Y, topologicalKrullDim (f.fiber y) ≤ n) →
-      f.IsEtaleHigherDirectImageBound ((2 * n : ℕ) : ℕ∞)
+      (AlgebraicGeometry.Scheme.Hom.IsEtaleHigherDirectImageBound f ((2 * n : ℕ) : ℕ∞))
 
 /-- **The absolute case of [Stacks, Tag 095U] over a separably closed field, for sheaves of
 `ℤ/m`-modules, as a statement.**  For every scheme `Y` proper over a separably closed field `K`

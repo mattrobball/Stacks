@@ -32,10 +32,11 @@ given such an ideal.
 * [Stacks Project, Tag 0801](https://stacks.math.columbia.edu/tag/0801)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -56,7 +57,7 @@ theorem exists_finiteType_iso_quotientProjHom (s : RelativeProjSituation.{u, u})
     (hi : IsClosedImmersion s.site s.base s.containsBase i.hom)
     (hfp : IsLocallyOfFinitePresentation s.site s.base s.containsBase i.hom) :
     ∃ d : ℕ, 0 < d ∧ ∃ (F : (s.algebra.piece (d : ℤ)).Submodule)
-      (hF : F.toSheafOfModules.IsQuasicoherentOnSite), F.toSheafOfModules.IsFiniteType ∧
+      (hF : (SheafOfModules.IsQuasicoherentOnSite F.toSheafOfModules)), F.toSheafOfModules.IsFiniteType ∧
         ∃ e : Z ≅ (GradedIdeal.ofDegree s F hF).quotientSituation.Proj,
           e.hom ≫ (GradedIdeal.ofDegree s F hF).quotientProjHom = i :=
   exists_finiteType_iso_quotientProjHom_of_gradedIdeal (BigFppfSite.contains_terminal s.site)
@@ -66,3 +67,4 @@ theorem exists_finiteType_iso_quotientProjHom (s : RelativeProjSituation.{u, u})
 end AlgebraicGeometry.Space.RelativeProjSituation
 
 end
+end Stacks

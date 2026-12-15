@@ -103,7 +103,7 @@ variable {C : Type u} [SmallCategory C] {R R' : Cᵒᵖ ⥤ RingCat.{u}}
 are the sections over the representing object, and an epimorphism of presheaves of modules is
 surjective on sections. -/
 @[sga "4 V 2.3.1"]
-instance freeYonedaProjective (X : C) : Projective ((free R).obj (yoneda.obj X)) where
+instance _root_.Stacks.PresheafOfModules.freeYonedaProjective (X : C) : Projective ((free R).obj (yoneda.obj X)) where
   factors {_ _} g e he := by
     have := he
     obtain ⟨y, hy⟩ := surjective_of_epi e (Opposite.op X) (freeYonedaEquiv g)
@@ -114,18 +114,18 @@ instance freeYonedaProjective (X : C) : Projective ((free R).obj (yoneda.obj X))
 /-- **Presheaves of modules over a small site have enough projectives**: every presheaf of
 modules receives an epimorphism from the coproduct, indexed by its sections, of the free
 presheaves of modules on the representables, and that coproduct is projective. -/
-instance enoughProjectives : EnoughProjectives (PresheafOfModules.{u} R) :=
+instance _root_.Stacks.PresheafOfModules.enoughProjectives : EnoughProjectives (PresheafOfModules.{u} R) :=
   ⟨fun M => ⟨{ p := M.freeYonedaCoproduct, f := M.fromFreeYonedaCoproduct }⟩⟩
 
 /-- **Countable filtered colimits of presheaves of modules are exact**, since they are computed
 on the underlying presheaves of abelian groups, where this is Grothendieck's axiom AB5. -/
-instance hasExactColimitsOfShapeNat :
+instance _root_.Stacks.PresheafOfModules.hasExactColimitsOfShapeNat :
     HasExactColimitsOfShape ℕ (PresheafOfModules.{u} R) :=
   HasExactColimitsOfShape.domain_of_functor ℕ (toPresheaf R)
 
 /-- **Restriction of scalars for presheaves of modules is exact**: it does not change the
 underlying presheaf of abelian groups, where exactness is tested. -/
-instance restrictScalars_preservesHomology (φ : R ⟶ R') :
+instance _root_.Stacks.PresheafOfModules.restrictScalars_preservesHomology (φ : R ⟶ R') :
     (restrictScalars.{u} φ).PreservesHomology := by
   apply Functor.preservesHomology_of_map_exact
   intro S hS
@@ -133,12 +133,12 @@ instance restrictScalars_preservesHomology (φ : R ⟶ R') :
   exact hS.map (toPresheaf R')
 
 /-- Restriction of scalars for presheaves of modules is left exact. -/
-instance restrictScalars_preservesFiniteLimits (φ : R ⟶ R') :
+instance _root_.Stacks.PresheafOfModules.restrictScalars_preservesFiniteLimits (φ : R ⟶ R') :
     PreservesFiniteLimits (restrictScalars.{u} φ) :=
   Functor.preservesFiniteLimits_of_preservesHomology _
 
 /-- Restriction of scalars for presheaves of modules is right exact. -/
-instance restrictScalars_preservesFiniteColimits (φ : R ⟶ R') :
+instance _root_.Stacks.PresheafOfModules.restrictScalars_preservesFiniteColimits (φ : R ⟶ R') :
     PreservesFiniteColimits (restrictScalars.{u} φ) :=
   Functor.preservesFiniteColimits_of_preservesHomology _
 

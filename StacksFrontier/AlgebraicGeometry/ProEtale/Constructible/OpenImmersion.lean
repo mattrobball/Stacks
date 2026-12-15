@@ -22,13 +22,15 @@ constructible and lisse `Λ`-sheaves.
   constructible `Λ`-sheaf restricts to a lisse constructible `Λ`-sheaf on an open subscheme.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.ModuleSheaf Stacks.ConstantSheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.ModuleSheaf Stacks.ConstantSheaf
 
 universe w v u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] proetalePostcompose_isContinuous hasWeakSheafify_proEt_moduleCat
   hasWeakSheafify_proEt_over_moduleCat
@@ -40,8 +42,8 @@ variable {Λ : Type v} [CommRing Λ]
 the image of `f`, so they lift along `f` to a stratification of `V`, and the inverse image to each
 stratum is unchanged. -/
 theorem isConstructibleModuleSheaf'_proetaleModuleInverseImage [IsNoetherianRing Λ]
-    {X Y : Scheme.{u}} (f : Y ⟶ X) [IsOpenImmersion f]
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ))
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion f]
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ))
     (hF : IsConstructibleModuleSheaf'.{u, v, w} X Λ F) :
     IsConstructibleModuleSheaf'.{u, v, w} Y Λ
       ((proetaleModuleInverseImage.{u, v, w} f Λ).obj F) := by
@@ -52,12 +54,12 @@ theorem isConstructibleModuleSheaf'_proetaleModuleInverseImage [IsNoetherianRing
   have hsub (i : Fin s.n) : Set.range (s.inclusion i).base ⊆ Set.range f.base :=
     (s.contained i).trans hWrange
   let m (i : Fin s.n) : s.piece i ⟶ Y :=
-    IsOpenImmersion.lift f (s.inclusion i) (hsub i)
+    AlgebraicGeometry.IsOpenImmersion.lift f (s.inclusion i) (hsub i)
   have hm (i : Fin s.n) : m i ≫ f = s.inclusion i :=
-    IsOpenImmersion.lift_fac f (s.inclusion i) (hsub i)
+    AlgebraicGeometry.IsOpenImmersion.lift_fac f (s.inclusion i) (hsub i)
   have hiff (i : Fin s.n) (z : s.piece i) (y : Y) :
       (m i).base z = y ↔ (s.inclusion i).base z = f y := by
-    rw [← hm i, Scheme.Hom.comp_apply]
+    rw [← hm i, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact f.isOpenEmbedding.injective.eq_iff.symm
   have hcontained (i : Fin s.n) : Set.range (m i).base ⊆ (V.val : Set Y) := by
     rintro y ⟨z, rfl⟩
@@ -67,7 +69,7 @@ theorem isConstructibleModuleSheaf'_proetaleModuleInverseImage [IsNoetherianRing
     n := s.n
     piece := s.piece
     inclusion := m
-    isImmersion i := (IsImmersion.comp_iff (m i) f).mp <| by
+    isImmersion i := (AlgebraicGeometry.IsImmersion.comp_iff (m i) f).mp <| by
       rw [hm i]
       exact s.isImmersion i
     contained := hcontained
@@ -110,7 +112,7 @@ theorem isConstructibleModuleSheaf'_proetaleModuleInverseImage [IsNoetherianRing
 /-- Local constancy of a sheaf is invariant under isomorphism. -/
 theorem isLocallyConstant_of_iso {C : Type*} [Category C] {J : GrothendieckTopology C}
     {D : Type*} [Category D] [∀ U : C, HasWeakSheafify (J.over U) D] {F F' : Sheaf J D}
-    (e : F ≅ F') [hF : IsLocallyConstant J F] : IsLocallyConstant J F' where
+    (e : F ≅ F') [hF : ConstantSheaf.IsLocallyConstant J F] : ConstantSheaf.IsLocallyConstant J F' where
   exists_cover U := by
     obtain ⟨I, V, f, hf, h⟩ := hF.exists_cover U
     exact ⟨I, V, f, hf, fun i => ⟨ObjectProperty.prop_of_iso _
@@ -118,12 +120,12 @@ theorem isLocallyConstant_of_iso {C : Type*} [Category C] {J : GrothendieckTopol
 
 /-- **Inverse image preserves local constancy** (Stacks 093R), for sheaves of modules on the
 small pro-étale sites along any morphism of schemes. -/
-theorem isLocallyConstant_proetaleModuleInverseImage {X Y : Scheme.{u}} (g : Y ⟶ X)
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ))
-    [IsLocallyConstant (Scheme.ProEt.topology X) F] :
-    IsLocallyConstant (Scheme.ProEt.topology Y)
+theorem isLocallyConstant_proetaleModuleInverseImage {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X)
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ))
+    [ConstantSheaf.IsLocallyConstant (AlgebraicGeometry.Scheme.ProEt.topology X) F] :
+    ConstantSheaf.IsLocallyConstant (AlgebraicGeometry.Scheme.ProEt.topology Y)
       ((proetaleModuleInverseImage.{u, v, w} g Λ).obj F) := by
-  have := isLocallyConstant_sheafPullback (Scheme.ProEt.topology X) (Scheme.ProEt.topology Y)
+  have := isLocallyConstant_sheafPullback (AlgebraicGeometry.Scheme.ProEt.topology X) (AlgebraicGeometry.Scheme.ProEt.topology Y)
     (ModuleCat.{max (u + 1) v w} Λ) (Scheme.proetaleBaseChange g)
     (CoverPreserving.of_isContinuous _ _ _) F
   exact isLocallyConstant_of_iso
@@ -132,8 +134,8 @@ theorem isLocallyConstant_proetaleModuleInverseImage {X Y : Scheme.{u}} (g : Y �
 variable {I : Ideal Λ}
 
 /-- Being a lisse constructible `Λ`-sheaf is invariant under isomorphism. -/
-theorem IsLisseAdicModuleSheaf.of_iso [IsNoetherianRing Λ] {X : Scheme.{u}}
-    {F F' : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)} (e : F ≅ F')
+theorem IsLisseAdicModuleSheaf.of_iso [IsNoetherianRing Λ] {X : AlgebraicGeometry.Scheme.{u}}
+    {F F' : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)} (e : F ≅ F')
     (hF : IsLisseAdicModuleSheaf.{w} X Λ I F) : IsLisseAdicModuleSheaf.{w} X Λ I F' := by
   obtain ⟨Q, q, ⟨hlim⟩, hQ⟩ := hF
   refine ⟨Q, (Functor.const ℕᵒᵖ).map e.inv ≫ q, ⟨?_⟩, fun n => ⟨?_, (hQ n).2⟩⟩
@@ -143,14 +145,14 @@ theorem IsLisseAdicModuleSheaf.of_iso [IsNoetherianRing Λ] {X : Scheme.{u}}
 /-- **A lisse constructible `Λ`-sheaf restricts to one on an open subscheme.** Inverse image along
 an open immersion is restriction along it: a `Λ`-linear left adjoint preserving limits, which
 commutes with restriction of coefficients and preserves constructibility and local constancy. -/
-theorem IsLisseAdicModuleSheaf.proetaleModuleInverseImage [IsNoetherianRing Λ] {X Y : Scheme.{u}}
-    (f : Y ⟶ X) [IsOpenImmersion f]
-    {F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)}
+theorem IsLisseAdicModuleSheaf.proetaleModuleInverseImage [IsNoetherianRing Λ] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion f]
+    {F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)}
     (hF : IsLisseAdicModuleSheaf.{w} X Λ I F) :
     IsLisseAdicModuleSheaf.{w} Y Λ I ((proetaleModuleInverseImage.{u, v, w} f Λ).obj F) := by
   let A := ModuleCat.{max (u + 1) v w} Λ
   let R := (proetalePostcompose f).sheafPushforwardContinuous A
-    (Scheme.ProEt.topology Y) (Scheme.ProEt.topology X)
+    (AlgebraicGeometry.Scheme.ProEt.topology Y) (AlgebraicGeometry.Scheme.ProEt.topology X)
   have : R.Linear Λ := ⟨fun _ _ => rfl⟩
   refine IsLisseAdicModuleSheaf.of_iso
     ((proetaleModuleInverseImageIsoRestriction.{u, v, w} Λ f).app F).symm ?_
@@ -159,7 +161,7 @@ theorem IsLisseAdicModuleSheaf.proetaleModuleInverseImage [IsNoetherianRing Λ] 
   · exact (hQ n).1.map R ((proetalePostcomposeAdjunction f).sheafPushforwardContinuous _ _)
   · obtain ⟨-, G, ⟨e⟩, hGc, hGl⟩ := hQ n
     let R' := (proetalePostcompose f).sheafPushforwardContinuous
-      (ModuleCat.{max (u + 1) v w} (Λ ⧸ I ^ n)) (Scheme.ProEt.topology Y) (Scheme.ProEt.topology X)
+      (ModuleCat.{max (u + 1) v w} (Λ ⧸ I ^ n)) (AlgebraicGeometry.Scheme.ProEt.topology Y) (AlgebraicGeometry.Scheme.ProEt.topology X)
     let e' := (proetaleModuleInverseImageIsoRestriction.{u, v, w} (Λ ⧸ I ^ n) f).app G
     refine ⟨R'.obj G, ⟨R.mapIso e⟩, ObjectProperty.prop_of_iso _ e'
       (isConstructibleModuleSheaf'_proetaleModuleInverseImage f G hGc), ?_⟩
@@ -169,3 +171,4 @@ theorem IsLisseAdicModuleSheaf.proetaleModuleInverseImage [IsNoetherianRing Λ] 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

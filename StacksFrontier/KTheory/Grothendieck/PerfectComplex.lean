@@ -36,6 +36,7 @@ representative, and the statement asserts independence of that choice.
 * [Stacks Project, Tag 0AFY](https://stacks.math.columbia.edu/tag/0AFY)
 -/
 
+namespace Stacks
 section
 
 universe u w
@@ -702,3 +703,4 @@ public theorem K0.exists_eulerChar_perfect (R : Type u) [CommRing R]
     exact eulerCharComplex_eq_sum R P a b hGE hLE hfinite hprojective
 
 end
+end Stacks

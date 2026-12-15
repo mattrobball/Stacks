@@ -90,7 +90,7 @@ K-flat representative of `K` and K-injective representatives of `L` and `M`. -/
 def derivedSheafHomEvaluation (K L M : DerivedCategory (SheafOfModules.{u} (Tensor.ringSheaf Rc))) :
     ((derivedTensor Rc).obj (((derivedSheafHom Rc).obj (op L)).obj M)).obj K ⟶
       ((derivedSheafHom Rc).obj (op (((derivedSheafHom Rc).obj (op K)).obj L))).obj M :=
-  RingedSite.derivedSheafHomEvaluation (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.derivedSheafHomEvaluation (ringedSite Rc)
     (canonicalDerivedTensorProduct (ringedSite Rc)) (derivedInternalHom Rc) K L M
 
 /-- **Stacks 0A8U.** Derived evaluation is functorial in all three objects at once: covariant in
@@ -104,7 +104,7 @@ theorem derivedSheafHomEvaluation_natural
         derivedSheafHomEvaluation Rc K' L' M' =
       derivedSheafHomEvaluation Rc K L M ≫
         derivedSheafHomMap Rc (derivedSheafHomMap Rc f g) h :=
-  RingedSite.derivedSheafHomEvaluation_natural (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.derivedSheafHomEvaluation_natural (ringedSite Rc)
     (canonicalDerivedTensorProduct (ringedSite Rc)) (derivedInternalHom Rc) f g h
 
 /-- **Stacks 0A8U.** On a K-flat representative `P` of `K` and K-injective representatives `J`
@@ -116,13 +116,13 @@ theorem derivedSheafHomEvaluation_model
     (hP : IsKFlat Rc P) [J.IsKInjective] [I.IsKInjective] :
     derivedSheafHomEvaluation Rc (DerivedCategory.Q.obj P) (DerivedCategory.Q.obj J)
           (DerivedCategory.Q.obj I) ≫
-        (RingedSite.derivedEvaluationTargetComparison (ringedSite Rc)
+        (AlgebraicGeometry.RingedSite.derivedEvaluationTargetComparison (ringedSite Rc)
           (derivedInternalHom Rc) P J I).hom =
-      (RingedSite.derivedEvaluationSourceComparison (ringedSite Rc)
+      (AlgebraicGeometry.RingedSite.derivedEvaluationSourceComparison (ringedSite Rc)
           (canonicalDerivedTensorProduct (ringedSite Rc)) (derivedInternalHom Rc)
           P J I hP).hom ≫
-        DerivedCategory.Q.map (RingedSite.evaluationMap (ringedSite Rc) P J I) :=
-  RingedSite.derivedSheafHomEvaluation_model (ringedSite Rc)
+        DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.evaluationMap (ringedSite Rc) P J I) :=
+  AlgebraicGeometry.RingedSite.derivedSheafHomEvaluation_model (ringedSite Rc)
     (canonicalDerivedTensorProduct (ringedSite Rc)) (derivedInternalHom Rc) P J I hP
 
 end Stacks.SheafOfModules

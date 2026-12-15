@@ -91,13 +91,15 @@ stability of a morphism property is applied.
 * [Stacks Project, Tag 00VM](https://stacks.math.columbia.edu/tag/00VM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe t u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Fibre products in the big fppf site of a scheme -/
 
@@ -119,7 +121,7 @@ theorem isPullback_inclusion_left {V : B.Schemes} {W₁ W₂ T : Over V} (a : W�
 under base change and composition.**  The structure morphism of `W₁ ×_T W₂` to `V` factors as the
 first projection followed by the structure morphism of `W₁`, and the first projection lies over a
 base change of the morphism below `b`. -/
-theorem prop_hom_pullback (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+theorem prop_hom_pullback (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
     [P.IsStableUnderComposition] {V : B.Schemes} {W₁ W₂ T : Over V} (a : W₁ ⟶ T) (b : W₂ ⟶ T)
     (h₁ : P (B.inclusion.map W₁.hom)) (h₂ : P (B.inclusion.map b.left)) :
     P (B.inclusion.map (pullback a b).hom) := by
@@ -132,8 +134,8 @@ flatly.**  This is the first half of the certification that the reduced sheaf co
 `AlgebraicGeometry.Stack.isSheafFor_ofArrows_iff_pullbackCompatible_overPost` only looks at
 objects lying over a flat morphism locally of finite presentation. -/
 theorem flat_hom_pullback_toMkId {V X₁ X₂ : B.Schemes} (f₁ : X₁ ⟶ V) (f₂ : X₂ ⟶ V)
-    (h₁ : Flat (B.inclusion.map f₁)) (h₂ : Flat (B.inclusion.map f₂)) :
-    Flat (B.inclusion.map (pullback
+    (h₁ : AlgebraicGeometry.Flat (B.inclusion.map f₁)) (h₂ : AlgebraicGeometry.Flat (B.inclusion.map f₂)) :
+    AlgebraicGeometry.Flat (B.inclusion.map (pullback
       (Over.homMk f₁ (by simp) : Over.mk f₁ ⟶ Over.mk (𝟙 V))
       (Over.homMk f₂ (by simp) : Over.mk f₂ ⟶ Over.mk (𝟙 V))).hom) :=
   prop_hom_pullback B _ _ _ h₁ h₂
@@ -144,9 +146,9 @@ that the reduced sheaf condition of
 `AlgebraicGeometry.Stack.isSheafFor_ofArrows_iff_pullbackCompatible_overPost` only looks at
 objects lying over a flat morphism locally of finite presentation. -/
 theorem locallyOfFinitePresentation_hom_pullback_toMkId {V X₁ X₂ : B.Schemes} (f₁ : X₁ ⟶ V)
-    (f₂ : X₂ ⟶ V) (h₁ : LocallyOfFinitePresentation (B.inclusion.map f₁))
-    (h₂ : LocallyOfFinitePresentation (B.inclusion.map f₂)) :
-    LocallyOfFinitePresentation (B.inclusion.map (pullback
+    (f₂ : X₂ ⟶ V) (h₁ : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map f₁))
+    (h₂ : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map f₂)) :
+    AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (pullback
       (Over.homMk f₁ (by simp) : Over.mk f₁ ⟶ Over.mk (𝟙 V))
       (Over.homMk f₂ (by simp) : Over.mk f₂ ⟶ Over.mk (𝟙 V))).hom) :=
   prop_hom_pullback B _ _ _ h₁ h₂
@@ -155,8 +157,8 @@ end FibreProducts
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (x : 𝒳) (P : 𝒳ᵒᵖ ⥤ Type t)
   (Q : (Over ((p ⋙ Over.forget (B.obj hS)).obj x))ᵒᵖ ⥤ Type t)
 
@@ -292,8 +294,8 @@ the cut from `CategoryTheory.Presieve.Arrows.Compatible` to
 of that lemma speaks only about arrows lying over a morphism which is flat and locally of finite
 presentation, and these are the objects the reduced condition quantifies over. -/
 theorem flat_hom_pullback_overPost {I : Type*} {z : I → 𝒳} (φ : ∀ i, z i ⟶ x)
-    (hflat : ∀ i, Flat (B.inclusion.map (p.map (φ i)).left)) (i j : I) :
-    Flat (B.inclusion.map (pullback
+    (hflat : ∀ i, AlgebraicGeometry.Flat (B.inclusion.map (p.map (φ i)).left)) (i j : I) :
+    AlgebraicGeometry.Flat (B.inclusion.map (pullback
       (Over.homMk ((p ⋙ Over.forget (B.obj hS)).map (φ i)) (by simp) :
         Over.mk ((p ⋙ Over.forget (B.obj hS)).map (φ i)) ⟶
           Over.mk (𝟙 ((p ⋙ Over.forget (B.obj hS)).obj x)))
@@ -307,8 +309,8 @@ of finite presentation.**  The companion of
 `AlgebraicGeometry.Stack.flat_hom_pullback_overPost`. -/
 theorem locallyOfFinitePresentation_hom_pullback_overPost {I : Type*} {z : I → 𝒳}
     (φ : ∀ i, z i ⟶ x)
-    (hlfp : ∀ i, LocallyOfFinitePresentation (B.inclusion.map (p.map (φ i)).left)) (i j : I) :
-    LocallyOfFinitePresentation (B.inclusion.map (pullback
+    (hlfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (p.map (φ i)).left)) (i j : I) :
+    AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (pullback
       (Over.homMk ((p ⋙ Over.forget (B.obj hS)).map (φ i)) (by simp) :
         Over.mk ((p ⋙ Over.forget (B.obj hS)).map (φ i)) ⟶
           Over.mk (𝟙 ((p ⋙ Over.forget (B.obj hS)).obj x)))
@@ -322,3 +324,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

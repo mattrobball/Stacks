@@ -73,10 +73,11 @@ abelian sheaf on `Z`, and the left exactness of that realization are the declara
 * [Stacks Project, Tag 01AX](https://stacks.math.columbia.edu/tag/01AX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopCat TopologicalSpace
-open AlgebraicGeometry.SheafOfModules (supportedSectionsSheaf supportedSectionsSheafι
+open CategoryTheory CategoryTheory.Limits Opposite _root_.TopCat TopologicalSpace
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (supportedSectionsSheaf supportedSectionsSheafι
   supportedSectionsSheafι_app mem_supportedSections_iff)
 
 universe u
@@ -416,3 +417,4 @@ theorem closedInclusionPushforward_preservesColimits
 end ClosedImmersionSheaves
 
 end
+end Stacks

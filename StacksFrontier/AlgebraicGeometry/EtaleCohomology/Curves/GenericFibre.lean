@@ -87,7 +87,7 @@ universe u v
 `closure {x}` is an irreducible component and `y ⤳ x`, then `closure {x} ⊆ closure {y}`, and
 `closure {y}` is irreducible, so maximality forces the two closures to agree; a T0 space then
 has `y = x`. -/
-theorem eq_of_specializes_of_closure_mem_irreducibleComponents {α : Type*} [TopologicalSpace α]
+theorem _root_.Stacks.eq_of_specializes_of_closure_mem_irreducibleComponents {α : Type*} [TopologicalSpace α]
     [T0Space α] {x y : α} (hx : closure {x} ∈ irreducibleComponents α) (h : y ⤳ x) : y = x :=
   (h.antisymm (specializes_iff_closure_subset.2
     (hx.eq_of_ge isIrreducible_singleton.closure h.closure_subset).le)).eq
@@ -99,7 +99,7 @@ variable {X U : Scheme.{u}} (f : U ⟶ X) [Flat f] [IrreducibleSpace X]
 /-- **Along a flat morphism to an irreducible scheme, every point of the source is a
 specialization of a point lying over the generic point.** The generic point of `X` is a
 generalization of every point of `X`, and generalizations lift along a flat morphism. -/
-theorem exists_specializes_base_eq_genericPoint (u : U) :
+theorem _root_.Stacks.AlgebraicGeometry.exists_specializes_base_eq_genericPoint (u : U) :
     ∃ u' : U, u' ⤳ u ∧ f.base u' = genericPoint X :=
   Flat.generalizingMap f (a := u) (b := genericPoint X) (genericPoint_specializes _)
 
@@ -114,11 +114,11 @@ Flatness is used only to lift the generalization `genericPoint X ⤳ f u` to a g
 `u' ⤳ u` over it, and `u` admits no proper generalization because `closure {u}` is already a
 maximal irreducible closed subset. -/
 @[ega "IV 18.10.6" "(i), (ii)"]
-theorem base_eq_genericPoint_of_closure_mem_irreducibleComponents {u : U}
+theorem _root_.Stacks.AlgebraicGeometry.base_eq_genericPoint_of_closure_mem_irreducibleComponents {u : U}
     (hu : closure {u} ∈ irreducibleComponents U) :
     f.base u = genericPoint X := by
-  obtain ⟨u', hu', hfu'⟩ := exists_specializes_base_eq_genericPoint f u
-  rw [← hfu', eq_of_specializes_of_closure_mem_irreducibleComponents hu hu']
+  obtain ⟨u', hu', hfu'⟩ := Stacks.AlgebraicGeometry.exists_specializes_base_eq_genericPoint f u
+  rw [← hfu', Stacks.eq_of_specializes_of_closure_mem_irreducibleComponents hu hu']
 
 end AlgebraicGeometry
 
@@ -173,7 +173,7 @@ instance isDominant_genericPointInclusion : IsDominant (genericPointInclusion X)
 
 /-- **The inclusion of the generic point of an integral scheme is scheme-theoretically
 dominant.** A dominant morphism to a reduced scheme has trivial kernel. -/
-instance isSchemeTheoreticallyDominant_genericPointInclusion [IsReduced X] :
+instance isSchemeTheoreticallyDominant_genericPointInclusion [AlgebraicGeometry.IsReduced X] :
     IsSchemeTheoreticallyDominant (genericPointInclusion X) :=
   .of_isDominant _
 
@@ -194,7 +194,7 @@ theorem exists_pullback_genericPointInclusion_eq_of_mem_irreducibleComponents (V
     inferInstanceAs (IrreducibleSpace ↥X)
   obtain ⟨z, hz, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := V.hom)
     (g := genericPointInclusion X) u (IsLocalRing.closedPoint X.functionField)
-    ((base_eq_genericPoint_of_closure_mem_irreducibleComponents V.hom hu).trans
+    ((AlgebraicGeometry.base_eq_genericPoint_of_closure_mem_irreducibleComponents V.hom hu).trans
       (genericPointInclusion_base X _).symm)
   exact ⟨z, hz⟩
 
@@ -236,7 +236,7 @@ end Mono
 
 section DivisorSequence
 
-variable (X : Scheme.{u}) [IsIntegral X]
+variable (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
 
 /-- **The first map of the divisor sequence is injective**: on an integral scheme the comparison
 morphism `𝐆_{m,X} ⟶ j_* 𝐆_{m,K}` at the inclusion of the generic point is a monomorphism, so

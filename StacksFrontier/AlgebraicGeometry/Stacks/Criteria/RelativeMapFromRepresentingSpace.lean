@@ -55,23 +55,25 @@ of Stacks 06CK use.
 * [Stacks Project, Tag 06CK](https://stacks.math.columbia.edu/tag/06CK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v₁ v₂ w₁ w₂
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : BasedCategory.{v₁, w₁} (BigFppfOver B S hS)}
   {𝒴 : BasedCategory.{v₂, w₂} (BigFppfOver B S hS)}
   {F : 𝒳 ⥤ᵇ 𝒴} {U : BigFppfOver B S hS}
   {y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.obj}
   {Xy : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u}
   {e : StacksRepresentableCFG.EquivalenceOver
-    (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor)
-    (presheafOfCategories (Xy ⋙ typeToCat)).p}
+    (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor)
+    (CategoryTheory.presheafOfCategories (Xy ⋙ typeToCat)).p}
 
 /-! ### Surjectivity -/
 
@@ -89,7 +91,7 @@ theorem exists_relativeSection_eq (Z : BigFppfOver B U.left.obj U.left.property)
       (α : y.obj Z ≅ F.toFunctor.obj x)
       (hα : 𝒴.p.IsHomLift (𝟙 ((Over.map U.hom).obj Z)) α.hom),
       relativeSection F y e Z x hx α hα = s := by
-  obtain ⟨z, hz, hzs⟩ := PresheafOfCategories.exists_sectionOfObj e (W := Z) s
+  obtain ⟨z, hz, hzs⟩ := CategoryTheory.PresheafOfCategories.exists_sectionOfObj e (W := Z) s
   obtain ⟨base, zx, zy, hbase, hzy, iso, vert⟩ := z
   change zx = Z at hz
   subst hz
@@ -140,23 +142,23 @@ theorem exists_hom_of_relativeSection_eq {Z : BigFppfOver B U.left.obj U.left.pr
     (hs : relativeSection F y e Z x hx α hα = relativeSection F y e Z x' hx' α' hα') :
     ∃ a : x ⟶ x', 𝒳.p.IsHomLift (𝟙 ((Over.map U.hom).obj Z)) a ∧
       α'.hom = α.hom ≫ F.toFunctor.map a := by
-  have i := PresheafOfCategories.fiberIsoOfSectionOfObj_eq e
+  have i := CategoryTheory.PresheafOfCategories.fiberIsoOfSectionOfObj_eq e
     (z := relativeObj F y Z x hx α hα) (z' := relativeObj F y Z x' hx' α' hα') rfl rfl hs
   obtain ⟨φ, hφ⟩ :
       ∃ φ : relativeObj F y Z x hx α hα ⟶ relativeObj F y Z x' hx' α' hα',
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor).IsHomLift (𝟙 Z) φ :=
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor).IsHomLift (𝟙 Z) φ :=
     ⟨Functor.Fiber.fiberInclusion.map i.hom, i.hom.property⟩
   have := hφ
   have hφa : φ.a = 𝟙 Z := by
     have h : φ.a = eqToHom (rfl : Z = Z) ≫ 𝟙 Z ≫ eqToHom (rfl : Z = Z) :=
       CategoryTheory.IsHomLift.fac'
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor) (𝟙 Z) φ
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor) (𝟙 Z) φ
     simpa using h
   have hbase : φ.hbase = 𝟙 ((Over.map U.hom).obj Z) := by
     have h : φ.hbase = eqToHom (rfl : (Over.map U.hom).obj Z = (Over.map U.hom).obj Z) ≫
         (Over.map U.hom).map φ.a ≫
         eqToHom (rfl : (Over.map U.hom).obj Z = (Over.map U.hom).obj Z) :=
-      TwoFibreProductOver.Hom.hbase_eq φ
+      CategoryTheory.TwoFibreProductOver.Hom.hbase_eq φ
     rw [hφa] at h
     simpa using h
   refine ⟨φ.b, ?_, ?_⟩
@@ -171,3 +173,4 @@ theorem exists_hom_of_relativeSection_eq {Z : BigFppfOver B U.left.obj U.left.pr
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

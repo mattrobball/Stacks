@@ -29,21 +29,23 @@ schemes: this is "`U' ⟶ U` is étale" in the proof of Stacks 0DUQ, the hypothe
   `𝒰' = 𝒮_W`, the induced morphism of schemes `W ⟶ U` is étale.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ChartBaseChange
 
 variable {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} (h : 𝒳' ⟶ 𝒳) {U : BigFppfOver B S hS}
   (x : schemeStack.{u, w} B S hS U ⟶ 𝒳)
-  {𝒰' : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+  {𝒰' : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   (eK : StacksRepresentableCFG.EquivalenceOver 𝒰'.val.p
     (chartBaseChangeSquare h x).pt.val.val.p)
 
@@ -77,9 +79,9 @@ theorem isRelativelyEtale_chartMap
     (relativeProperty_baseChange.{u, u, u + 1} B S hS
       (fun _ _ m => Space.IsEtale B S hS m.hom)
       𝒳'.val 𝒳.val (schemeStack.{u, w} B S hS U).val h.hom x.hom
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} h.hom x.hom).swap
-      (Bicategory.isTwoFibreProduct_swap
-        (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} h.hom x.hom).swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+        (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
           h.hom x.hom)) hrel)⟩
 
 /-- **The morphism of representing algebraic spaces of the base-changed chart map is étale.** -/
@@ -87,9 +89,9 @@ theorem isEtale_representingMap_chartMap
     (hrep : IsRepresentableByAlgebraicSpaces B S hS h.hom.hom) (he : IsEtale B S hS h)
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
-    (eF : StacksRepresentableCFG.EquivalenceOver 𝒰'.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+    (eF : StacksRepresentableCFG.EquivalenceOver 𝒰'.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver (schemeStack.{u, w} B S hS U).val.val.p
-      (presheafOfCategories (G ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) :
     Space.IsEtale B S hS (representingMap B S hS _ _ F G eF eG (chartMap h x eK)) :=
   isEtale_representingMap_of_isRelativelyEtale B S hS (chartMap h x eK)
     (isRepresentableByAlgebraicSpaces_chartMap h x eK hrep) F G hF hG eF eG
@@ -103,9 +105,9 @@ theorem etale_toScheme_map_of_chartMap {W : BigFppfOver B S hS}
     (hrep : IsRepresentableByAlgebraicSpaces B S hS h.hom.hom) (he : IsEtale B S hS h)
     (fU : W ⟶ U)
     (hfU : yoneda.map fU = representingMap B S hS _ _ (yoneda.obj W) (yoneda.obj U)
-      (PresheafOfCategories.sliceElementsEquivalenceOver W)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U) (chartMap h x eK)) :
-    Etale ((BigFppfOver.toScheme B S hS).map fU) := by
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) (chartMap h x eK)) :
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map fU) := by
   refine Space.etale_of_isEtale_yoneda_map B S hS ?_
   rw [hfU]
   exact isEtale_representingMap_chartMap h x eK hrep he _ _ (isAlgebraicSpace_yoneda B S hS W)
@@ -116,3 +118,4 @@ end ChartBaseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

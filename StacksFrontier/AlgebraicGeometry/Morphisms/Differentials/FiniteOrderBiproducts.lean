@@ -33,17 +33,19 @@ projections are the module-sheaf inclusions and projections, read as operators o
 * [Stacks Project, Tag 0G46](https://stacks.math.columbia.edu/tag/0G46)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FiniteOrderDifferentialOperatorCategory
 
-variable {X S : Scheme.{u}} {a : X ⟶ S}
+variable {X S : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S}
 
 attribute [local instance] HasFiniteBiproducts.of_hasFiniteProducts
 
@@ -69,7 +71,7 @@ lemma homOrderZeroAddMonoidHom_comp {F G H : FiniteOrderDifferentialOperatorCate
       homOrderZeroAddMonoidHom F H (f ≫ g) := rfl
 
 /-- A biproduct of finitely many quasi-coherent modules is quasi-coherent. -/
-instance _root_.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_biproduct {J : Type} [Finite J]
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_biproduct {J : Type} [Finite J]
     (g : J → X.Modules) [∀ j, (g j).IsQuasicoherent] : (⨁ g).IsQuasicoherent :=
   Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_of_isColimit
     (D := Discrete.functor g) (fun k => (inferInstance : (g k.as).IsQuasicoherent))
@@ -85,7 +87,7 @@ noncomputable abbrev biproductObj {J : Type} [Finite J]
 /-- The inclusions and projections of the biproduct of the underlying modules, read as
 differential operators of order zero. -/
 noncomputable abbrev bicone {J : Type} [Finite J]
-    (g : J → FiniteOrderDifferentialOperatorCategory a) : Bicone g where
+    (g : J → FiniteOrderDifferentialOperatorCategory a) : Limits.Bicone g where
   pt := biproductObj g
   π j := homOrderZeroAddMonoidHom _ _ (biproduct.π (fun j => (g j).module) j)
   ι j := homOrderZeroAddMonoidHom _ _ (biproduct.ι (fun j => (g j).module) j)
@@ -120,3 +122,4 @@ end FiniteOrderDifferentialOperatorCategory
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -35,10 +35,11 @@ module is `h^*ℱ'₂`.
 * [Stacks Project, Tag 08MJ](https://stacks.math.columbia.edu/tag/08MJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
@@ -82,7 +83,7 @@ omit [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget Rin
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify X.J AddCommGrpCat.{w}] in
 /-- A morphism whose composite with the unit of an adjunction vanishes is killed by the left
 adjoint. -/
-theorem _root_.CategoryTheory.Adjunction.map_eq_zero_of_comp_unit_eq_zero {ℬ : Type*} [Category ℬ]
+theorem _root_.Stacks.CategoryTheory.Adjunction.map_eq_zero_of_comp_unit_eq_zero {ℬ : Type*} [Category ℬ]
     [Preadditive ℬ] {L : 𝒜 ⥤ ℬ} {R : ℬ ⥤ 𝒜} (adj : L ⊣ R) [L.PreservesZeroMorphisms]
     [R.PreservesZeroMorphisms] {M N : 𝒜} (f : M ⟶ N) (hf : f ≫ adj.unit.app N = 0) :
     L.map f = 0 := by
@@ -190,7 +191,7 @@ omit [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget Rin
 /-- `isIso_homEquiv_symm_of_extensions` for two degree-zero Yoneda extensions. -/
 theorem isIso_homEquiv_symm_of_yonedaExtensions {ℬ : Type*} [Category ℬ] [Abelian ℬ]
     {L : 𝒜 ⥤ ℬ} {R : ℬ ⥤ 𝒜} (adj : L ⊣ R) [L.IsLeftAdjoint] {A₁ A₃ : 𝒜} {B₁ B₃ : ℬ}
-    (E : Abelian.YonedaExtension A₃ A₁ 0) (P : Abelian.YonedaExtension B₃ B₁ 0)
+    (E : CategoryTheory.Abelian.YonedaExtension A₃ A₁ 0) (P : CategoryTheory.Abelian.YonedaExtension B₃ B₁ 0)
     (u : E.Z.left ⟶ R.obj P.Z.left) (κ : A₁ ⟶ R.obj B₁) (φ : A₃ ⟶ R.obj B₃)
     (hu : E.f ≫ u = κ ≫ R.map P.f) (hug : u ≫ R.map P.g = E.g ≫ φ)
     [Epi ((adj.homEquiv _ _).symm κ)] [IsIso ((adj.homEquiv _ _).symm φ)]
@@ -278,7 +279,7 @@ theorem isLocallySurjective_hSharp :
 `ℱ'₂`**: its kernel term is the ideal product `I₂·ℱ'₂`, read as `I₂ ⊗_O ℱ` through the canonical
 map of Stacks 08MQ, so its canonical action map is the identity. -/
 noncomputable def secondExtension :
-    Abelian.YonedaExtension ((structureRestrict D.i₂).obj D.F)
+    CategoryTheory.Abelian.YonedaExtension ((structureRestrict D.i₂).obj D.F)
       ((structureRestrict D.i₂).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
           D.F).obj D.upper.lower.second.I)) 0 :=
@@ -317,13 +318,13 @@ noncomputable abbrev kernelMap :
 /-- The pushout of the extension attached to `ℱ'₂` along the map of kernel modules: a short
 complex `0 ⟶ I₁ ⊗ ℱ ⟶ ℱ'₂ ⊔_{I₂ ⊗ ℱ} (I₁ ⊗ ℱ) ⟶ ℱ ⟶ 0` of `O'₂`-modules. -/
 noncomputable abbrev pushoutComplex :=
-  Abelian.pushoutShortComplex
+  CategoryTheory.Abelian.pushoutShortComplex
     (ShortComplex.mk D.secondExtension.f D.secondExtension.g
       (yonedaExtension_comp_zero D.secondExtension)) D.kernelMap
 
 /-- The pushout is short exact. -/
 theorem pushoutComplex_shortExact : D.pushoutComplex.ShortExact :=
-  Abelian.pushoutShortComplex_shortExact (yonedaExtension_shortExact D.secondExtension) _
+  CategoryTheory.Abelian.pushoutShortComplex_shortExact (yonedaExtension_shortExact D.secondExtension) _
 
 /-- **The pushout is annihilated by the kernel of `h^♯ : O'₂ ⟶ O'₁`.** -/
 theorem pushout_smul_eq_zero (U : Y.Cᵒᵖ) (a : D.upper.lower.O₂.obj.obj U)
@@ -416,12 +417,12 @@ noncomputable def restrictScalarsHFullyFaithful :
 
 /-- The pushout, read with its outer terms restricted along `O'₂ ⟶ O'₁ ⟶ i_*O`. -/
 noncomputable def pushoutExtension :
-    Abelian.YonedaExtension
+    CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars D.upper.lower.ringMapH).obj ((structureRestrict i).obj D.F))
       ((SheafOfModules.restrictScalars D.upper.lower.ringMapH).obj ((structureRestrict i).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj D.F).obj
           D.upper.lower.first.I))) 0 :=
-  Abelian.shortExactYonedaExtension (S := ShortComplex.mk
+  CategoryTheory.Abelian.shortExactYonedaExtension (S := ShortComplex.mk
       ((D.upper.lower.restrictHIso _).hom ≫ D.pushoutComplex.f)
       (D.pushoutComplex.g ≫ (D.upper.lower.restrictHIso D.F).inv)
       (by rw [Category.assoc, ← Category.assoc D.pushoutComplex.f, D.pushoutComplex.zero,
@@ -442,7 +443,7 @@ theorem pushoutExtension_essImage :
 
 /-- The descent of the pushout along `h^♯`, with its comparison to the pushout. -/
 theorem exists_pulledExtension :
-    ∃ (E : Abelian.YonedaExtension ((structureRestrict i).obj D.F)
+    ∃ (E : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj D.F)
         ((structureRestrict i).obj
           (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
           D.F).obj D.upper.lower.first.I)) 0)
@@ -455,13 +456,13 @@ theorem exists_pulledExtension :
   have hex := restrictScalars_exact D.upper.lower.ringMapH
   have := hex.1
   have := hex.2
-  exact Abelian.yonedaExtension_descend _ D.restrictScalarsHFullyFaithful _
+  exact CategoryTheory.Abelian.yonedaExtension_descend _ D.restrictScalarsHFullyFaithful _
     D.pushoutExtension_essImage
 
 /-- The descent of the pushout along `h^♯`: an extension `0 ⟶ I₁ ⊗ ℱ ⟶ P ⟶ ℱ ⟶ 0` of
 `O'₁`-modules. -/
 noncomputable def pushoutDescent :
-    Abelian.YonedaExtension ((structureRestrict i).obj D.F)
+    CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj D.F)
       ((structureRestrict i).obj (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
         D.F).obj D.upper.lower.first.I)) 0 :=
   D.exists_pulledExtension.choose
@@ -505,7 +506,7 @@ noncomputable abbrev kernelMap₃₂ :=
 composite `I₃ ⊗ ℱ ⟶ I₂ ⊗ ℱ ⟶ E ⟶ M` with any `O'₂`-linear map into an `O'₁`-module
 vanishes.** -/
 theorem kernelMap₃₂_comp_f_comp_eq_zero
-    (E : Abelian.YonedaExtension ((structureRestrict D.i₂).obj D.F)
+    (E : CategoryTheory.Abelian.YonedaExtension ((structureRestrict D.i₂).obj D.F)
       ((structureRestrict D.i₂).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
           D.F).obj D.upper.lower.second.I)) 0)
@@ -609,7 +610,7 @@ theorem adjH_homEquiv_symm_kernelMap :
       (D.adjH.homEquiv_naturality_right_symm _ _)
 
 /-- `h^*` kills `I₃ ⊗ ℱ ⟶ I₂ ⊗ ℱ ⟶ ℱ'₂`. -/
-theorem map_kernelMap₃₂_comp_map_f (E : Abelian.YonedaExtension ((structureRestrict D.i₂).obj D.F)
+theorem map_kernelMap₃₂_comp_map_f (E : CategoryTheory.Abelian.YonedaExtension ((structureRestrict D.i₂).obj D.F)
       ((structureRestrict D.i₂).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
           D.F).obj D.upper.lower.second.I)) 0)
@@ -620,7 +621,7 @@ theorem map_kernelMap₃₂_comp_map_f (E : Abelian.YonedaExtension ((structureR
   rw [← Functor.map_comp]
   have h := D.kernelMap₃₂_comp_f_comp_eq_zero E hE (D.adjH.unit.app E.Z.left)
   rw [← Category.assoc] at h
-  exact Adjunction.map_eq_zero_of_comp_unit_eq_zero D.adjH _ h
+  exact CategoryTheory.Adjunction.map_eq_zero_of_comp_unit_eq_zero D.adjH _ h
 
 omit [HasSheafify Y.J AddCommGrpCat.{w}] in
 /-- The map `I₃ ⊗ ℱ ⟶ I₂ ⊗ ℱ` commutes with the identifications `h^*(Iₖ ⊗ ℱ) = Iₖ ⊗ ℱ`. -/
@@ -657,7 +658,7 @@ theorem idealTensor_shortExact_restrict :
 
 /-- **The kernel of the comparison on kernel terms is killed in `h^*ℱ'₂`.** -/
 theorem comp_map_f_eq_zero
-    (E : Abelian.YonedaExtension ((structureRestrict D.i₂).obj D.F)
+    (E : CategoryTheory.Abelian.YonedaExtension ((structureRestrict D.i₂).obj D.F)
       ((structureRestrict D.i₂).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
           D.F).obj D.upper.lower.second.I)) 0)
@@ -701,12 +702,12 @@ theorem comp_map_f_eq_zero
 /-- **A map out of `ℱ'₂` into an extension over `O'₁` compatible with `I₂ ⊗ ℱ ⟶ I₁ ⊗ ℱ` and with
 the projections to `ℱ` transposes to an isomorphism out of `h^*ℱ'₂`.** -/
 theorem isIso_adjH_homEquiv_symm
-    (E : Abelian.YonedaExtension ((structureRestrict D.i₂).obj D.F)
+    (E : CategoryTheory.Abelian.YonedaExtension ((structureRestrict D.i₂).obj D.F)
       ((structureRestrict D.i₂).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
           D.F).obj D.upper.lower.second.I)) 0)
     (hE : (extensionActionMap D.upper.lower.second E).val = 𝟙 _)
-    (P : Abelian.YonedaExtension ((structureRestrict i).obj D.F)
+    (P : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj D.F)
       ((structureRestrict i).obj (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
         D.F).obj D.upper.lower.first.I)) 0)
     (u : E.Z.left ⟶ (SheafOfModules.restrictScalars D.upper.lower.ringMapH).obj P.Z.left)
@@ -759,7 +760,7 @@ theorem pushoutInclusion_comp_g :
       D.secondExtension.g ≫ (D.upper.lower.restrictHIso D.F).inv := by
   rw [← D.pushoutDescentIso_g, Category.assoc, Iso.inv_hom_id_assoc, ← Category.assoc]
   exact congrArg (· ≫ (D.upper.lower.restrictHIso D.F).inv)
-    (Abelian.inl_pushoutShortComplex_g (ShortComplex.mk D.secondExtension.f D.secondExtension.g
+    (CategoryTheory.Abelian.inl_pushoutShortComplex_g (ShortComplex.mk D.secondExtension.f D.secondExtension.g
       (yonedaExtension_comp_zero D.secondExtension)) D.kernelMap)
 
 /-- **`h^*ℱ'₂` is the descended pushout**: the map `h^*ℱ'₂ ⟶ P` adjoint to the inclusion of
@@ -815,3 +816,4 @@ end FlatThickeningComplexSituation
 end Deformation.ToposThickening
 
 end
+end Stacks

@@ -62,18 +62,20 @@ supplied, on a base-changed chart `V ×_Y X ⟶ V` — a finite morphism of sche
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (π : X ⟶ Y)
 
-open CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 variable (hrep : yoneda.relativelyRepresentable π.hom)
 
@@ -209,20 +211,20 @@ theorem bijective_toScheme_map_geometricFiberBaseChangeEquiv (y : GeometricPoint
 
 /-- A morphism `P : T ⟶ A` whose composite with `r : A ⟶ Z` factors through an open `U` of `Z`
 factors through the preimage `r ⁻¹ᵁ U`, compatibly with the restriction `r ∣_ U`. -/
-theorem _root_.AlgebraicGeometry.exists_lift_preimage_of_comp_eq {T A Z : Scheme} (P : T ⟶ A)
+theorem _root_.Stacks.AlgebraicGeometry.exists_lift_preimage_of_comp_eq {T A Z : AlgebraicGeometry.Scheme} (P : T ⟶ A)
     (r : A ⟶ Z) (U : Z.Opens) (n : T ⟶ U) (h : P ≫ r = n ≫ U.ι) :
     ∃ n' : T ⟶ r ⁻¹ᵁ U, n' ≫ (r ⁻¹ᵁ U).ι = P ∧ n' ≫ (r ∣_ U) = n := by
   have hrange : Set.range P ⊆ Set.range (r ⁻¹ᵁ U).ι := by
     rintro _ ⟨p, rfl⟩
     refine ⟨⟨P p, ?_⟩, rfl⟩
     change r (P p) ∈ U
-    rw [← Scheme.Hom.comp_apply, h, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact (n p).property
-  refine ⟨IsOpenImmersion.lift _ P hrange, IsOpenImmersion.lift_fac _ _ _, ?_⟩
-  rw [← cancel_mono U.ι, Category.assoc, morphismRestrict_ι, ← Category.assoc,
-    IsOpenImmersion.lift_fac, h]
+  refine ⟨AlgebraicGeometry.IsOpenImmersion.lift _ P hrange, AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _, ?_⟩
+  rw [← cancel_mono U.ι, Category.assoc, AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc,
+    AlgebraicGeometry.IsOpenImmersion.lift_fac, h]
 
-open TopologicalSpace in
+open _root_.TopologicalSpace in
 /-- **Refining neighbourhoods of the lifts to a partition (the geometric input to Stacks 0DK3).**
 Let `π : X ⟶ Y` be finite, `y` a geometric point of `Y` and `t` a lift of `y` into an étale
 chart `V` of `Y`. Given for every lift `v` of `y` an étale neighbourhood `W v` of `v` over the base
@@ -258,7 +260,7 @@ theorem exists_partition_smallBaseChange (hπ : IsFinite B S hS π.hom)
   let uf := smallBaseChange B S hS π hrep
   let E := fun v => geometricFiberBaseChangeEquiv B S hS π hrep y v
   have : IsAlgClosed y.val.carrier := y.property
-  let ysch : _root_.AlgebraicGeometry.GeometricPoint (chartScheme V) :=
+  let ysch : AlgebraicGeometry.GeometricPoint (chartScheme V) :=
     { residueField := y.val.carrier, hom := H.map t.val }
   let f : chartScheme (uf.obj V) ⟶ chartScheme V := H.map (hrep.snd V.obj.hom)
   have : _root_.AlgebraicGeometry.IsFinite f := isFinite_toScheme_map_snd B S hS π hrep hπ V
@@ -266,7 +268,7 @@ theorem exists_partition_smallBaseChange (hπ : IsFinite B S hS π.hom)
       g ≫ f = ysch.hom} :=
     ⟨H.map (E v V t).val, (H.map_comp _ _).symm.trans
       (congrArg H.map (geometricFiberBaseChangeEquiv_snd B S hS π hrep y v V t))⟩
-  have hEt (v : GeometricLifts B S hS π y) : Etale (H.map (O.map (a v))) :=
+  have hEt (v : GeometricLifts B S hS π y) : AlgebraicGeometry.Etale (H.map (O.map (a v))) :=
     etale_toScheme_toOver_map B S hS X.obj (a v)
   obtain ⟨Vs, hVs, e, he, q, hq, Nsc, bsc, hb, hn, hdis, hcov⟩ :=
     exists_etale_partition_refining_of_isFinite f ysch Λ
@@ -282,7 +284,7 @@ theorem exists_partition_smallBaseChange (hπ : IsFinite B S hS π.hom)
   have hr : H.map (O.map (uf.map g)) ≫ f = H.map (hrep.snd V'.obj.hom) ≫ e :=
     (H.map_comp _ _).symm.trans ((congrArg H.map (smallBaseChange_map_snd B S hS π hrep g)).trans
       (H.map_comp _ _))
-  let r : chartScheme (uf.obj V') ⟶ pullback f e := pullback.lift _ _ hr
+  let r : chartScheme (uf.obj V') ⟶ Limits.pullback f e := pullback.lift _ _ hr
   let N' (v : GeometricLifts B S hS π y) : (chartScheme (uf.obj V')).Opens := r ⁻¹ᵁ Nsc v
   have hNc (v : GeometricLifts B S hS π y) : B.Contains (N' v) :=
     Scheme.size_lt_of_isOpenImmersion (N' v).ι (uf.obj V').obj.left.left.property
@@ -293,7 +295,7 @@ theorem exists_partition_smallBaseChange (hπ : IsFinite B S hS π.hom)
   have hβ (v : GeometricLifts B S hS π y) :
       ((r ∣_ Nsc v) ≫ bsc v) ≫ H.map (O.map (a v)) =
         (N' v).ι ≫ H.map (O.map (uf.map g)) := by
-    rw [Category.assoc, hb v, ← Category.assoc, morphismRestrict_ι, Category.assoc]
+    rw [Category.assoc, hb v, ← Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
     exact congrArg ((N' v).ι ≫ ·) (pullback.lift_fst _ _ hr)
   choose b hbcomm hbH using fun v => exists_chartOfEtaleSchemeHom_hom B S hS
     (uf.obj V') (hNc v) (N' v).ι inferInstance (a v) (uf.map g) ((r ∣_ Nsc v) ≫ bsc v) (hβ v)
@@ -335,7 +337,7 @@ theorem exists_partition_smallBaseChange (hπ : IsFinite B S hS π.hom)
   · exact (O ⋙ H).mono_of_mono_map (inferInstanceAs (Mono (N' v).ι))
   · refine SmallEtale.bot_mem_topology B S hS X.obj T ⟨fun z => ?_⟩
     have he := congrArg (fun m => H.map (O.map m) z) hpp'
-    simp only [Functor.map_comp, Scheme.Hom.comp_apply] at he
+    simp only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply] at he
     have h1 : r (H.map (O.map (c i)) (H.map (O.map p) z)) ∈ Nsc i := (H.map (O.map p) z).property
     have h2 : r (H.map (O.map (c j)) (H.map (O.map p') z)) ∈ Nsc j := (H.map (O.map p') z).property
     rw [he] at h1
@@ -358,13 +360,13 @@ arbitrary universe containing `Type u`, the universe of the fibres of the points
 theorem bijective_presheafFiberCompToPi_of_isFinite (hπ : IsFinite B S hS π.hom)
     (y : GeometricPoint B S hS Y.obj)
     (F : Sheaf (SmallEtale.topology B S hS X.obj) (Type (max u w))) :
-    Function.Bijective (GrothendieckTopology.Point.presheafFiberCompToPi.{u, w, u, u + 1, u, u + 1}
+    Function.Bijective (CategoryTheory.GrothendieckTopology.Point.presheafFiberCompToPi.{u, w, u, u + 1, u, u + 1}
       (smallBaseChange B S hS π (relativelyRepresentable_hom_of_isFinite B S hS π hπ))
       (etaleSitePoint B S hS Y.obj y Y.property)
       (fun v => etaleSitePoint B S hS X.obj (geometricLiftPoint B S hS π y v) X.property)
       (geometricFiberBaseChangeIso B S hS π (relativelyRepresentable_hom_of_isFinite B S hS π hπ) y)
       F.obj) :=
-  GrothendieckTopology.Point.bijective_presheafFiberCompToPi.{u, w, u, u + 1, u, u + 1} _ _ _ _ F
+  CategoryTheory.GrothendieckTopology.Point.bijective_presheafFiberCompToPi.{u, w, u, u + 1, u, u + 1} _ _ _ _ F
     (exists_partition_smallBaseChange B S hS π _ hπ y)
 
 /-- The identification of the stalk at a geometric point `y` of `Y` with the stalk of the
@@ -400,7 +402,7 @@ theorem bijective_pushforwardFiberMap_of_isFinite (hπ : IsFinite B S hS π.hom)
         (etaleSitePoint B S hS Y.obj y Y.property)
         (stalkInverseImageIsoOfLift B S hS π hrep y v)).app M z) := by
   let := (smallBaseChange_isMorphismOfSites B S hS π hrep).toIsContinuous
-  exact (GrothendieckTopology.Point.bijective_pushforwardFiberMap_iff
+  exact (CategoryTheory.GrothendieckTopology.Point.bijective_pushforwardFiberMap_iff
     (smallBaseChange B S hS π hrep) (etaleSitePoint B S hS Y.obj y Y.property)
     (fun v => etaleSitePoint B S hS X.obj (geometricLiftPoint B S hS π y v) X.property)
     (geometricFiberBaseChangeIso B S hS π hrep y) (smallToposMorphismTypeU B S hS π)
@@ -410,3 +412,4 @@ theorem bijective_pushforwardFiberMap_of_isFinite (hπ : IsFinite B S hS π.hom)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

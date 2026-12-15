@@ -42,20 +42,22 @@ hypothesis on the morphism is flatness.
 * [Stacks Project, Tag 080F](https://stacks.math.columbia.edu/tag/080F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The strict transform of a module finite locally free of rank `r` near a point is finite
 locally free of rank `r` near every point above it.** Let `f : X ⟶ S` be flat, `ℐ` a centre and
 `F` a quasi-coherent `𝒪_X`-module. If `F` is finite locally free of rank `r` on a neighbourhood of
 the image of `z : X ×_S Bl_ℐ(S)` in `X`, then the strict transform of `F` along the blowup is
 finite locally free of rank `r` on a neighbourhood of `z`. -/
-theorem freeAtPointOfRank_strictTransformSheaf {X S : Scheme.{u}} (f : X ⟶ S) [Flat f]
+theorem freeAtPointOfRank_strictTransformSheaf {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f]
     (I : S.IdealSheafData) (F : X.Modules) [F.IsQuasicoherent]
     (z : Stacks.StrictTransform.baseChange f (blowUpToBase I)) (r : ℕ)
     (hz : FreeAtPointOfRank F ((pullback.fst f (blowUpToBase I)).base z) r) :
@@ -65,7 +67,7 @@ theorem freeAtPointOfRank_strictTransformSheaf {X S : Scheme.{u}} (f : X ⟶ S) 
   obtain ⟨W, hzW, hdata⟩ := hz
   -- The family and the module restricted to `W`.
   set g : W.toScheme ⟶ S := W.ι ≫ f with hg
-  set G : W.toScheme.Modules := (Scheme.Modules.pullback W.ι).obj F with hG
+  set G : W.toScheme.Modules := (AlgebraicGeometry.Scheme.Modules.pullback W.ι).obj F with hG
   have hrk : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} G r :=
     { exists_isFiniteLocallyFreeOfRankData := hdata.exists_isFiniteLocallyFreeOfRankData }
   have hflf : SheafOfModules.IsFiniteLocallyFree.{u, u, u} G :=
@@ -83,8 +85,8 @@ theorem freeAtPointOfRank_strictTransformSheaf {X S : Scheme.{u}} (f : X ⟶ S) 
     rw [Category.comp_id, Category.id_comp]
   set j := pullback.map g (blowUpToBase I) f (blowUpToBase I) W.ι (𝟙 (blowUp I)) (𝟙 S) h₁ h₂
     with hj
-  have hjoi : IsOpenImmersion j :=
-    Scheme.pullback_map_isOpenImmersion g (blowUpToBase I) f (blowUpToBase I) W.ι
+  have hjoi : AlgebraicGeometry.IsOpenImmersion j :=
+    AlgebraicGeometry.Scheme.pullback_map_isOpenImmersion g (blowUpToBase I) f (blowUpToBase I) W.ι
       (𝟙 (blowUp I)) (𝟙 S) h₁ h₂
   have hfst : j ≫ pullback.fst f (blowUpToBase I) = pullback.fst g (blowUpToBase I) ≫ W.ι := by
     rw [hj, pullback.lift_fst]
@@ -98,19 +100,19 @@ theorem freeAtPointOfRank_strictTransformSheaf {X S : Scheme.{u}} (f : X ⟶ S) 
     rw [← Set.preimage_comp, ← hsnd]
     rfl
   -- The comparison of the two pulled-back modules.
-  set eF : (Scheme.Modules.pullback (pullback.fst g (blowUpToBase I))).obj G ≅
-      (Scheme.Modules.pullback j).obj
-        ((Scheme.Modules.pullback (pullback.fst f (blowUpToBase I))).obj F) :=
-    (Scheme.Modules.pullbackComp (pullback.fst g (blowUpToBase I)) W.ι).app F ≪≫
-      (Scheme.Modules.pullbackCongr hfst.symm).app F ≪≫
-      ((Scheme.Modules.pullbackComp j (pullback.fst f (blowUpToBase I))).app F).symm with heF
+  set eF : (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst g (blowUpToBase I))).obj G ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback j).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (blowUpToBase I))).obj F) :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp (pullback.fst g (blowUpToBase I)) W.ι).app F ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr hfst.symm).app F ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp j (pullback.fst f (blowUpToBase I))).app F).symm with heF
   have eSh := Stacks.StrictTransform.sheafRestrictIso f (blowUpToBase I) (exceptionalIdeal I)
     g (blowUpToBase I) (exceptionalIdeal I) j hZ F G eF
   -- So the strict transform of `F`, pulled back along `j`, is the pullback of `F`.
-  have hiso : (Scheme.Modules.pullback j).obj
+  have hiso : (AlgebraicGeometry.Scheme.Modules.pullback j).obj
       (Stacks.StrictTransform.sheaf f (blowUpToBase I) (exceptionalIdeal I) F) ≅
-      (Scheme.Modules.pullback j).obj
-        ((Scheme.Modules.pullback (pullback.fst f (blowUpToBase I))).obj F) :=
+      (AlgebraicGeometry.Scheme.Modules.pullback j).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (blowUpToBase I))).obj F) :=
     eSh.symm ≪≫ eπ.symm ≪≫ eF
   -- `z` lies in the image of `j`.
   set V₀ : (Stacks.StrictTransform.baseChange f (blowUpToBase I)).Opens :=
@@ -118,13 +120,13 @@ theorem freeAtPointOfRank_strictTransformSheaf {X S : Scheme.{u}} (f : X ⟶ S) 
   have hzV₀ : z ∈ V₀ := hzW
   have hrange : Set.range (V₀.ι ≫ pullback.fst f (blowUpToBase I)).base ⊆
       Set.range W.ι.base := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     rintro _ ⟨v, rfl⟩
     exact v.property
   set m : V₀.toScheme ⟶ W.toScheme :=
-    IsOpenImmersion.lift W.ι (V₀.ι ≫ pullback.fst f (blowUpToBase I)) hrange with hm
+    AlgebraicGeometry.IsOpenImmersion.lift W.ι (V₀.ι ≫ pullback.fst f (blowUpToBase I)) hrange with hm
   have hmfac : m ≫ W.ι = V₀.ι ≫ pullback.fst f (blowUpToBase I) :=
-    IsOpenImmersion.lift_fac _ _ hrange
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ hrange
   have hlift : m ≫ g = (V₀.ι ≫ pullback.snd f (blowUpToBase I)) ≫ blowUpToBase I := by
     rw [hg, ← Category.assoc, hmfac, Category.assoc, Category.assoc, pullback.condition]
   set k : V₀.toScheme ⟶ Stacks.StrictTransform.baseChange g (blowUpToBase I) :=
@@ -138,11 +140,11 @@ theorem freeAtPointOfRank_strictTransformSheaf {X S : Scheme.{u}} (f : X ⟶ S) 
     rw [← hkj]
     rfl
   -- Transport freeness along the identification.
-  have hpb : FreeAtPointOfRank ((Scheme.Modules.pullback j).obj
-      ((Scheme.Modules.pullback (pullback.fst f (blowUpToBase I))).obj F))
+  have hpb : FreeAtPointOfRank ((AlgebraicGeometry.Scheme.Modules.pullback j).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (blowUpToBase I))).obj F))
       (k.base ⟨z, hzV₀⟩) r := by
     refine freeAtPointOfRank_pullback j
-      ((Scheme.Modules.pullback (pullback.fst f (blowUpToBase I))).obj F) _ r ?_
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (blowUpToBase I))).obj F) _ r ?_
     rw [hjz]
     exact freeAtPointOfRank_pullback (pullback.fst f (blowUpToBase I)) F z r ⟨W, hzW, hdata⟩
   have hres := freeAtPointOfRank_of_isOpenImmersion j
@@ -153,3 +155,4 @@ theorem freeAtPointOfRank_strictTransformSheaf {X S : Scheme.{u}} (f : X ⟶ S) 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -41,6 +41,7 @@ statement is Stacks 08HE.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedZariskiModulePullback
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
@@ -59,22 +60,23 @@ attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocally
 
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (T : BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (T : BigFppfOver B S hS)
 
 /-- The equivalence of small étale sites of Stacks 04M0 is continuous, at the spelling of the two
 ringed sites. -/
 theorem isContinuous_representedSmallEtaleEquivalence_functor_ringedSite :
     (representedSmallEtaleEquivalence B S hS T).functor.IsContinuous
       (smallEtaleRingedSite B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)).J
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+      (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
         (representedSchemeRepresentedZariskiRingedToposHom B S hS T) T.left.property).J :=
   isContinuous_representedSmallEtaleEquivalence_functor B S hS T
 
@@ -85,7 +87,7 @@ attribute [local instance]
 spelling of the two ringed sites. -/
 theorem isContinuous_representedSmallEtaleEquivalence_inverse_smallEtaleRingedSite :
     (representedSmallEtaleEquivalence B S hS T).inverse.IsContinuous
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+      (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
         (representedSchemeRepresentedZariskiRingedToposHom B S hS T) T.left.property).J
       (smallEtaleRingedSite B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)).J :=
   isContinuous_representedSmallEtaleEquivalence_inverse B S hS T
@@ -97,14 +99,14 @@ attribute [local instance]
 equivalence of module categories it is. -/
 abbrev representedPushforwardEquivalence :
     SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+      (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
         (representedSchemeRepresentedZariskiRingedToposHom B S hS T) T.left.property).O) ≌
       SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)).O) :=
   RingedSite.pushforwardEquivalenceOfIsIso
     (X := smallEtaleRingedSite B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (Y := _root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+    (Y := AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
       (representedSchemeRepresentedZariskiRingedToposHom B S hS T) T.left.property)
     (hfun := isContinuous_representedSmallEtaleEquivalence_functor B S hS T)
     (hinv := isContinuous_representedSmallEtaleEquivalence_inverse B S hS T)
@@ -125,7 +127,7 @@ def representedZariskiDerivedPullbackObjIso
     (E : DerivedCategory (representedSchemeRepresentedZariskiRingedToposHom B S hS T).Modules) :
     (representedZariskiDerivedPullback B S hS T).obj E ≅
       (representedModulePushforward B S hS T).mapDerivedCategory.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModuleOfSheaf (associatedBigEtaleSite B)
           (representedSchemeRepresentedZariskiRingedToposHom B S hS T)
           T.left.property).mapDerivedCategory.obj E) :=
   haveI := Functor.preservesZeroMorphisms_of_iso
@@ -143,16 +145,16 @@ def representedZariskiDerivedPullbackObjIso
             B S hS T)
         (ComplexShape.up ℤ)).app (DerivedCategory.Q.objPreimage E)) ≪≫
     ((representedModulePushforward B S hS T).mapDerivedCategoryFactors.app
-      (((_root_.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf (associatedBigEtaleSite B)
+      (((SmallEtale.associatedModuleOfSheaf (associatedBigEtaleSite B)
           (representedSchemeRepresentedZariskiRingedToposHom B S hS T)
           T.left.property).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj (DerivedCategory.Q.objPreimage E))).symm ≪≫
     (representedModulePushforward B S hS T).mapDerivedCategory.mapIso
-      (((_root_.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf (associatedBigEtaleSite B)
+      (((SmallEtale.associatedModuleOfSheaf (associatedBigEtaleSite B)
           (representedSchemeRepresentedZariskiRingedToposHom B S hS T)
           T.left.property).mapDerivedCategoryFactors.app
           (DerivedCategory.Q.objPreimage E)).symm ≪≫
-        (_root_.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf (associatedBigEtaleSite B)
+        (SmallEtale.associatedModuleOfSheaf (associatedBigEtaleSite B)
           (representedSchemeRepresentedZariskiRingedToposHom B S hS T)
           T.left.property).mapDerivedCategory.mapIso
           (DerivedCategory.Q.objObjPreimageIso E))
@@ -174,7 +176,7 @@ theorem isPseudoCoherentFrom_representedZariskiDerivedPullback_iff
       (smallEtaleRingedSite B S hS (yoneda.obj T)
         (isAlgebraicSpace_yoneda B S hS T)).IsPseudoCoherentFrom
           ((representedModulePushforward B S hS T).mapDerivedCategory.obj
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf (associatedBigEtaleSite B)
+            ((SmallEtale.associatedModuleOfSheaf (associatedBigEtaleSite B)
               (representedSchemeRepresentedZariskiRingedToposHom B S hS T)
               T.left.property).mapDerivedCategory.obj E)) m :=
     ⟨fun h => RingedSite.isPseudoCoherentFrom_of_iso _ m h
@@ -183,16 +185,16 @@ theorem isPseudoCoherentFrom_representedZariskiDerivedPullback_iff
         (representedZariskiDerivedPullbackObjIso T E)⟩
   have h₂ := RingedSite.isPseudoCoherentFrom_mapDerivedCategory_pushforwardEquivalenceOfIsIso_iff
     (X := smallEtaleRingedSite B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (Y := _root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+    (Y := AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
       (representedSchemeRepresentedZariskiRingedToposHom B S hS T) T.left.property)
     (hfun := isContinuous_representedSmallEtaleEquivalence_functor B S hS T)
     (hinv := isContinuous_representedSmallEtaleEquivalence_inverse B S hS T)
     (representedSmallEtaleEquivalence B S hS T) (representedStructureMap B S hS T)
     (hρ := isIso_representedStructureMap _ _ _ T)
-    ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf (associatedBigEtaleSite B)
+    ((SmallEtale.associatedModuleOfSheaf (associatedBigEtaleSite B)
       (representedSchemeRepresentedZariskiRingedToposHom B S hS T)
       T.left.property).mapDerivedCategory.obj E) m
-  have h₃ := _root_.AlgebraicGeometry.SmallEtale.pseudoCoherentIffAssociatedModule
+  have h₃ := SmallEtale.pseudoCoherentIffAssociatedModule
     (associatedBigEtaleSite B) (representedSchemeRepresentedZariskiRingedToposHom B S hS T)
     T.left.property E m
   have h₄ := RingedSpace.PseudoCoherence.isPseudoCoherentFrom_ringedSite_iff
@@ -215,3 +217,4 @@ theorem isPseudoCoherent_representedZariskiDerivedPullback_iff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

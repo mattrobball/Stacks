@@ -91,11 +91,11 @@ theorem isCoherentOnSite_of_exact₅ {A₀ A₁ A₂ A₃ A₄ : SheafOfModules.
     (w₀ : f₀ ≫ f₁ = 0) (w₁ : f₁ ≫ f₂ = 0) (w₂ : f₂ ≫ f₃ = 0)
     (e₀ : (ShortComplex.mk f₀ f₁ w₀).Exact) (e₁ : (ShortComplex.mk f₁ f₂ w₁).Exact)
     (e₂ : (ShortComplex.mk f₂ f₃ w₂).Exact)
-    (h₀ : _root_.SheafOfModules.IsCoherentOnSite A₀)
-    (h₁ : _root_.SheafOfModules.IsCoherentOnSite A₁)
-    (h₃ : _root_.SheafOfModules.IsCoherentOnSite A₃)
-    (h₄ : _root_.SheafOfModules.IsCoherentOnSite A₄) :
-    _root_.SheafOfModules.IsCoherentOnSite A₂ := by
+    (h₀ : IsCoherentOnSite A₀)
+    (h₁ : IsCoherentOnSite A₁)
+    (h₃ : IsCoherentOnSite A₃)
+    (h₄ : IsCoherentOnSite A₄) :
+    IsCoherentOnSite A₂ := by
   have hmono : Mono (cokernel.desc _ _ w₀) := e₀.mono_cokernelDesc
   have hepi : Epi (kernel.lift _ _ w₂) := e₂.epi_kernelLift
   have wM : cokernel.desc _ _ w₀ ≫ f₂ = 0 := by
@@ -121,7 +121,7 @@ theorem isCoherentOnSite_of_exact₅ {A₀ A₁ A₂ A₃ A₄ : SheafOfModules.
 @[sga "6 IV 2.4" "more general"]
 theorem isWeakSerre_isCoherentOnSite :
     WeakSerre.IsWeakSerre
-      (fun M : SheafOfModules.{m} R => _root_.SheafOfModules.IsCoherentOnSite M) where
+      (fun M : SheafOfModules.{m} R => IsCoherentOnSite M) where
   isClosedUnderIsomorphisms := ⟨fun e h => isCoherentOnSite_of_iso e h⟩
   nonempty := ⟨0, isCoherentOnSite_zero (isZero_zero _)⟩
   mem_of_exact5 E h₀ h₁ h₃ h₄ :=
@@ -129,8 +129,8 @@ theorem isWeakSerre_isCoherentOnSite :
 
 /-- A retract of a coherent module on a site is coherent. -/
 theorem isCoherentOnSite_of_retract {M N : SheafOfModules.{m} R} (h : Retract M N)
-    (hN : _root_.SheafOfModules.IsCoherentOnSite N) :
-    _root_.SheafOfModules.IsCoherentOnSite M :=
+    (hN : IsCoherentOnSite N) :
+    IsCoherentOnSite M :=
   DerivedCategoryB.retract_mem_of_isWeakSerre _ isWeakSerre_isCoherentOnSite h hN
 
 end Stacks.SheafOfModules
@@ -139,67 +139,67 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.RingedSite.Raised
 
-variable (X : RingedSite.{u, v, w})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w})
   [HasSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasSheafify X.J AddCommGrpCat.{max u v w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{max u v w}]
   (L : CochainComplex (SheafOfModules.{w} (ringSheaf X.O)) ℤ)
 
 /-- Every cohomology sheaf of the internal Hom complex `SheafHom(E, L)` is coherent. -/
-def HomHomologyCoherent (E : CochainComplex (SheafOfModules.{w} (ringSheaf X.O)) ℤ) : Prop :=
-  ∀ j : ℤ, SheafOfModules.IsCoherentOnSite ((sheafHomComplex X E L).obj.homology j)
+def _root_.Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent (E : CochainComplex (SheafOfModules.{w} (ringSheaf X.O)) ℤ) : Prop :=
+  ∀ j : ℤ, Stacks.SheafOfModules.IsCoherentOnSite ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X E L).obj.homology j)
 
 variable {X L}
 
 /-- The isomorphism of internal Hom complexes induced by an isomorphism of sources. -/
-def homMapIsoOfIso {E E' : CochainComplex (SheafOfModules.{w} (ringSheaf X.O)) ℤ}
-    (e : E ≅ E') : (sheafHomComplex X E' L).obj ≅ (sheafHomComplex X E L).obj where
-  hom := homMap X e.hom (𝟙 L)
-  inv := homMap X e.inv (𝟙 L)
-  hom_inv_id := by rw [homMap_comp, e.inv_hom_id, Category.comp_id, homMap_id]
-  inv_hom_id := by rw [homMap_comp, e.hom_inv_id, Category.comp_id, homMap_id]
+def _root_.Stacks.AlgebraicGeometry.RingedSite.Raised.homMapIsoOfIso {E E' : CochainComplex (SheafOfModules.{w} (ringSheaf X.O)) ℤ}
+    (e : E ≅ E') : (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X E' L).obj ≅ (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X E L).obj where
+  hom := Stacks.AlgebraicGeometry.RingedSite.homMap X e.hom (𝟙 L)
+  inv := Stacks.AlgebraicGeometry.RingedSite.homMap X e.inv (𝟙 L)
+  hom_inv_id := by rw [Stacks.AlgebraicGeometry.RingedSite.homMap_comp, e.inv_hom_id, Category.comp_id, Stacks.AlgebraicGeometry.RingedSite.homMap_id]
+  inv_hom_id := by rw [Stacks.AlgebraicGeometry.RingedSite.homMap_comp, e.hom_inv_id, Category.comp_id, Stacks.AlgebraicGeometry.RingedSite.homMap_id]
 
 omit [HasSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] in
 /-- The coherence of the cohomology of the internal Hom complex depends only on the source up
 to isomorphism. -/
-theorem HomHomologyCoherent.of_iso {E E' : CochainComplex (SheafOfModules.{w} (ringSheaf X.O)) ℤ}
-    (e : E ≅ E') (h : HomHomologyCoherent X L E') : HomHomologyCoherent X L E := fun j =>
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent.of_iso {E E' : CochainComplex (SheafOfModules.{w} (ringSheaf X.O)) ℤ}
+    (e : E ≅ E') (h : Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent X L E') : Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent X L E := fun j =>
   Stacks.SheafOfModules.isCoherentOnSite_of_iso
-    ((HomologicalComplex.homologyFunctor _ _ j).mapIso (homMapIsoOfIso (L := L) e)) (h j)
+    ((HomologicalComplex.homologyFunctor _ _ j).mapIso (Stacks.AlgebraicGeometry.RingedSite.Raised.homMapIsoOfIso (L := L) e)) (h j)
 
 omit [HasSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] in
 /-- A retract of the source passes to a retract of the cohomology of the internal Hom
 complex. -/
-theorem HomHomologyCoherent.of_retract
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent.of_retract
     {E E' : CochainComplex (SheafOfModules.{w} (ringSheaf X.O)) ℤ}
-    (ρ : Retract E E') (h : HomHomologyCoherent X L E') : HomHomologyCoherent X L E := fun j =>
+    (ρ : Retract E E') (h : Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent X L E') : Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent X L E := fun j =>
   Stacks.SheafOfModules.isCoherentOnSite_of_retract
-    ⟨HomologicalComplex.homologyMap (homMap X ρ.r (𝟙 L)) j,
-      HomologicalComplex.homologyMap (homMap X ρ.i (𝟙 L)) j, by
-        rw [← HomologicalComplex.homologyMap_comp, homMap_comp, ρ.retract, Category.comp_id,
-          homMap_id, HomologicalComplex.homologyMap_id]⟩ (h j)
+    ⟨HomologicalComplex.homologyMap (Stacks.AlgebraicGeometry.RingedSite.homMap X ρ.r (𝟙 L)) j,
+      HomologicalComplex.homologyMap (Stacks.AlgebraicGeometry.RingedSite.homMap X ρ.i (𝟙 L)) j, by
+        rw [← HomologicalComplex.homologyMap_comp, Stacks.AlgebraicGeometry.RingedSite.homMap_comp, ρ.retract, Category.comp_id,
+          Stacks.AlgebraicGeometry.RingedSite.homMap_id, HomologicalComplex.homologyMap_id]⟩ (h j)
 
 omit [HasSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] in
 /-- A zero source has an internal Hom complex with coherent (zero) cohomology. -/
-theorem HomHomologyCoherent.of_isZero
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent.of_isZero
     {E : CochainComplex (SheafOfModules.{w} (ringSheaf X.O)) ℤ} (hE : IsZero E) :
-    HomHomologyCoherent X L E := fun j =>
+    Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent X L E := fun j =>
   Stacks.SheafOfModules.isCoherentOnSite_zero
     ((HomologicalComplex.homologyFunctor _ _ j).map_isZero
-      (sheafHomComplex_isZero_of_isZero X hE L))
+      (Stacks.AlgebraicGeometry.RingedSite.Raised.sheafHomComplex_isZero_of_isZero X hE L))
 
 omit [HasSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] in
 /-- **Two out of three for a termwise split short complex of sources.** If the outer sources
 have internal Hom complexes with coherent cohomology, so does the middle one: the internal Hom
 complexes form a short exact sequence, and its long exact cohomology sequence has the middle
 cohomology sheaf flanked by four coherent ones. -/
-theorem HomHomologyCoherent.of_degreewiseSplit
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent.of_degreewiseSplit
     (S : ShortComplex (CochainComplex (SheafOfModules.{w} (ringSheaf X.O)) ℤ))
     (σ : ∀ p : ℤ, (S.map (HomologicalComplex.eval _ _ p)).Splitting)
-    (h₁ : HomHomologyCoherent X L S.X₁) (h₃ : HomHomologyCoherent X L S.X₃) :
-    HomHomologyCoherent X L S.X₂ := by
+    (h₁ : Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent X L S.X₁) (h₃ : Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent X L S.X₃) :
+    Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent X L S.X₂ := by
   intro j
-  have hT := internalHomShortComplex_shortExact X S L σ
+  have hT := Stacks.AlgebraicGeometry.RingedSite.Raised.internalHomShortComplex_shortExact X S L σ
   exact Stacks.SheafOfModules.isCoherentOnSite_of_exact₅ _ _ _
     (hT.homology_exact₁ (j - 1) j (by simp)) (hT.homology_exact₂ j)
     (hT.homology_exact₃ j (j + 1) (by simp))
@@ -208,22 +208,22 @@ theorem HomHomologyCoherent.of_degreewiseSplit
 /-- **The unit source.** For a source concentrated in degree `k` with that term the structure
 sheaf, the internal Hom complex is, on three-term truncations, the universe lift of `L` shifted
 by `k`; the universe lift is exact and preserves coherence. -/
-theorem HomHomologyCoherent.single_unit
-    (hL : ∀ q, SheafOfModules.IsCoherentOnSite (L.homology q)) (k : ℤ) :
-    HomHomologyCoherent X L ((HomologicalComplex.single _ (ComplexShape.up ℤ) k).obj
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent.single_unit
+    (hL : ∀ q, Stacks.SheafOfModules.IsCoherentOnSite (L.homology q)) (k : ℤ) :
+    Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent X L ((HomologicalComplex.single _ (ComplexShape.up ℤ) k).obj
       (SheafOfModules.unit (ringSheaf X.O))) := by
   intro j
   let E := (HomologicalComplex.single _ (ComplexShape.up ℤ) k).obj
     (SheafOfModules.unit (ringSheaf X.O))
-  let G := SheafOfModules.uliftForPresentationFunctor.{u, v, w, w, max u v w}
+  let G := Stacks.SheafOfModules.uliftForPresentationFunctor.{u, v, w, w, max u v w}
     (R := ringSheaf X.O)
   have : PreservesFiniteLimits G :=
-    SheafOfModules.preservesFiniteLimits_uliftForPresentationFunctor (ringSheaf X.O)
+    Stacks.SheafOfModules.preservesFiniteLimits_uliftForPresentationFunctor (ringSheaf X.O)
   have : PreservesFiniteColimits G :=
-    SheafOfModules.preservesFiniteColimits_uliftForPresentationFunctor.{u, v, w, w, max u v w}
+    Stacks.SheafOfModules.preservesFiniteColimits_uliftForPresentationFunctor.{u, v, w, w, max u v w}
   have : G.Additive := Functor.additive_of_preserves_binary_products G
-  let e₁ := (sheafHomComplex X E L).obj.homologyIsoSc' (j - 1) j (j + 1) (by simp) (by simp)
-  let e₂ := ShortComplex.homologyMapIso (homUnitShortComplexIso X (F := L) k (j - 1) j (j + 1)
+  let e₁ := (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X E L).obj.homologyIsoSc' (j - 1) j (j + 1) (by simp) (by simp)
+  let e₂ := ShortComplex.homologyMapIso (Stacks.AlgebraicGeometry.RingedSite.Raised.homUnitShortComplexIso X (F := L) k (j - 1) j (j + 1)
     (by omega) rfl (HomologicalComplex.singleObjXSelf _ k _)
     (HomologicalComplex.single_obj_d (c := ComplexShape.up ℤ) k _ k (k + 1))
     (fun p hp => HomologicalComplex.isZero_single_obj_X _ _ _ p hp))
@@ -231,50 +231,50 @@ theorem HomHomologyCoherent.single_unit
   let e₄ := G.mapIso (L.homologyIsoSc' (k + (j - 1)) (k + j) (k + (j + 1))
     (by simp; omega) (by simp; omega)).symm
   exact Stacks.SheafOfModules.isCoherentOnSite_of_iso (e₁ ≪≫ e₂ ≪≫ e₃ ≪≫ e₄).symm
-    (SheafOfModules.isCoherentOnSite_uliftForPresentation _ (hL (k + j)))
+    (Stacks.Root.SheafOfModules.isCoherentOnSite_uliftForPresentation _ (hL (k + j)))
 
 /-- Sheaves of modules on a ringed site have finite biproducts, being abelian. -/
-local instance hasFiniteBiproducts_sheafOfModules :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.Raised.hasFiniteBiproducts_sheafOfModules :
     HasFiniteBiproducts (SheafOfModules.{w} (ringSheaf X.O)) :=
   HasFiniteBiproducts.of_hasFiniteProducts
 
 /-- **A binary biproduct in one degree.** The split short complex `A ⟶ A ⊞ B ⟶ B`, placed in
 degree `k`, is termwise split, so two out of three applies. -/
-theorem HomHomologyCoherent.single_biprod (k : ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent.single_biprod (k : ℤ)
     (A B : SheafOfModules.{w} (ringSheaf X.O))
-    (hA : HomHomologyCoherent X L ((HomologicalComplex.single _ (ComplexShape.up ℤ) k).obj A))
-    (hB : HomHomologyCoherent X L ((HomologicalComplex.single _ (ComplexShape.up ℤ) k).obj B)) :
-    HomHomologyCoherent X L ((HomologicalComplex.single _ (ComplexShape.up ℤ) k).obj (A ⊞ B)) := by
+    (hA : Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent X L ((HomologicalComplex.single _ (ComplexShape.up ℤ) k).obj A))
+    (hB : Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent X L ((HomologicalComplex.single _ (ComplexShape.up ℤ) k).obj B)) :
+    Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent X L ((HomologicalComplex.single _ (ComplexShape.up ℤ) k).obj (A ⊞ B)) := by
   let Sg := HomologicalComplex.single (SheafOfModules.{w} (ringSheaf X.O)) (ComplexShape.up ℤ) k
   let T := (ShortComplex.mk (biprod.inl : A ⟶ A ⊞ B) biprod.snd (by simp)).map Sg
-  exact HomHomologyCoherent.of_degreewiseSplit T
+  exact Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent.of_degreewiseSplit T
     (fun p => ((ShortComplex.Splitting.ofHasBinaryBiproduct A B).map Sg).map _) hA hB
 
 /-- **A finite free module in one degree.** By induction on the rank, through the splittings
 `O^{⊕(r+1)} ≅ O^{⊕r} ⊞ O`. -/
-theorem HomHomologyCoherent.single_biproduct_unit
-    (hL : ∀ q, SheafOfModules.IsCoherentOnSite (L.homology q)) (k : ℤ) (r : ℕ) :
-    HomHomologyCoherent X L ((HomologicalComplex.single _ (ComplexShape.up ℤ) k).obj
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent.single_biproduct_unit
+    (hL : ∀ q, Stacks.SheafOfModules.IsCoherentOnSite (L.homology q)) (k : ℤ) (r : ℕ) :
+    Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent X L ((HomologicalComplex.single _ (ComplexShape.up ℤ) k).obj
       (⨁ fun _ : Fin r => SheafOfModules.unit (ringSheaf X.O))) := by
   let Sg := HomologicalComplex.single (SheafOfModules.{w} (ringSheaf X.O)) (ComplexShape.up ℤ) k
   induction r with
   | zero =>
-    exact HomHomologyCoherent.of_isZero
-      (Sg.map_isZero (isZero_biproduct_fin_zero (SheafOfModules.unit (ringSheaf X.O))))
+    exact Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent.of_isZero
+      (Sg.map_isZero (Stacks.AlgebraicGeometry.RingedSite.isZero_biproduct_fin_zero (SheafOfModules.unit (ringSheaf X.O))))
   | succ r ih =>
-    exact HomHomologyCoherent.of_iso
-      (Sg.mapIso (biproductFinSuccIso (SheafOfModules.unit (ringSheaf X.O)) r))
-      (HomHomologyCoherent.single_biprod k _ _ ih (HomHomologyCoherent.single_unit hL k))
+    exact Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent.of_iso
+      (Sg.mapIso (Stacks.AlgebraicGeometry.RingedSite.biproductFinSuccIso (SheafOfModules.unit (ringSheaf X.O)) r))
+      (Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent.single_biprod k _ _ ih (Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent.single_unit hL k))
 
 /-- **A direct summand of a finite free module in one degree.** It is a retract of a finite
 free module, which is a finite biproduct of copies of the structure sheaf. -/
-theorem HomHomologyCoherent.single_of_isDirectSummandOfFiniteFree
-    (hL : ∀ q, SheafOfModules.IsCoherentOnSite (L.homology q)) (k : ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent.single_of_isDirectSummandOfFiniteFree
+    (hL : ∀ q, Stacks.SheafOfModules.IsCoherentOnSite (L.homology q)) (k : ℤ)
     {Q : SheafOfModules.{w} (ringSheaf X.O)}
-    (hQ : _root_.IsDirectSummandOfFiniteFree (ringSheaf X.O) Q) :
-    HomHomologyCoherent X L ((HomologicalComplex.single _ (ComplexShape.up ℤ) k).obj Q) := by
+    (hQ : Stacks.IsDirectSummandOfFiniteFree (ringSheaf X.O) Q) :
+    Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent X L ((HomologicalComplex.single _ (ComplexShape.up ℤ) k).obj Q) := by
   obtain ⟨n, i, r, hir⟩ :=
-    (_root_.isDirectSummandOfFiniteFree_iff_free (ringSheaf X.O) Q).1 hQ
+    (Stacks.isDirectSummandOfFiniteFree_iff_free (ringSheaf X.O) Q).1 hQ
   let hfree : SheafOfModules.free (R := ringSheaf X.O) (ULift.{w} (Fin n)) ≅
       ⨁ fun _ : Fin n => SheafOfModules.unit (ringSheaf X.O) :=
     (IsColimit.coconePointUniqueUpToIso
@@ -289,60 +289,60 @@ theorem HomHomologyCoherent.single_of_isDirectSummandOfFiniteFree
   let ρ : Retract Q (⨁ fun _ : Fin n => SheafOfModules.unit (ringSheaf X.O)) :=
     ⟨i ≫ hfree.hom, hfree.inv ≫ r, by
       rw [Category.assoc, ← Category.assoc hfree.hom, hfree.hom_inv_id, Category.id_comp, hir]⟩
-  exact HomHomologyCoherent.of_retract (ρ.map Sg)
-    (HomHomologyCoherent.single_biproduct_unit hL k n)
+  exact Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent.of_retract (ρ.map Sg)
+    (Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent.single_biproduct_unit hL k n)
 
 omit [HasSheafify X.J AddCommGrpCat.{max u v w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{max u v w}] in
 /-- A zero module is a direct summand of a finite free module. -/
-theorem isDirectSummandOfFiniteFree_of_isZero {Q : SheafOfModules.{w} (ringSheaf X.O)}
-    (hQ : IsZero Q) : _root_.IsDirectSummandOfFiniteFree (ringSheaf X.O) Q :=
-  (_root_.isDirectSummandOfFiniteFree_iff_free (ringSheaf X.O) Q).2
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Raised.isDirectSummandOfFiniteFree_of_isZero {Q : SheafOfModules.{w} (ringSheaf X.O)}
+    (hQ : IsZero Q) : Stacks.IsDirectSummandOfFiniteFree (ringSheaf X.O) Q :=
+  (Stacks.isDirectSummandOfFiniteFree_iff_free (ringSheaf X.O) Q).2
     ⟨0, 0, 0, hQ.eq_of_src _ _⟩
 
 /-- **The bounded case.** If `E` vanishes outside the window `[a, a + r)` and each of its terms
 is a direct summand of a finite free module, the internal Hom complex out of `E` has coherent
 cohomology. The lowest term is split off by `bottomProjection`, whose kernel has a shorter
 window. -/
-theorem HomHomologyCoherent.of_bounded
-    (hL : ∀ q, SheafOfModules.IsCoherentOnSite (L.homology q)) (r : ℕ) (a : ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent.of_bounded
+    (hL : ∀ q, Stacks.SheafOfModules.IsCoherentOnSite (L.homology q)) (r : ℕ) (a : ℤ)
     (E : CochainComplex (SheafOfModules.{w} (ringSheaf X.O)) ℤ)
     (hlo : ∀ i, i < a → IsZero (E.X i)) (hhi : ∀ i, a + r ≤ i → IsZero (E.X i))
-    (hterm : ∀ i, _root_.IsDirectSummandOfFiniteFree (ringSheaf X.O) (E.X i)) :
-    HomHomologyCoherent X L E := by
+    (hterm : ∀ i, Stacks.IsDirectSummandOfFiniteFree (ringSheaf X.O) (E.X i)) :
+    Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent X L E := by
   induction r generalizing a E with
   | zero =>
-    exact HomHomologyCoherent.of_isZero (complex_isZero_of_terms E fun i =>
+    exact Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent.of_isZero (Stacks.AlgebraicGeometry.RingedSite.complex_isZero_of_terms E fun i =>
       (lt_or_ge i a).elim (hlo i) fun hi => hhi i (by push_cast; omega))
   | succ r ih =>
     have ha : IsZero (E.X (a - 1)) := hlo (a - 1) (by omega)
-    set p := bottomProjection E a ha
+    set p := Stacks.AlgebraicGeometry.RingedSite.bottomProjection E a ha
     set K := kernel p
-    have hz : IsZero (K.X a) := isZero_kernel_bottomProjection_X_self E a ha
+    have hz : IsZero (K.X a) := Stacks.AlgebraicGeometry.RingedSite.isZero_kernel_bottomProjection_X_self E a ha
     have eK (i : ℤ) (hi : i ≠ a) : K.X i ≅ E.X i :=
-      have := isIso_kernel_ι_bottomProjection_f E a ha i hi
+      have := Stacks.AlgebraicGeometry.RingedSite.isIso_kernel_ι_bottomProjection_f E a ha i hi
       asIso ((kernel.ι p).f i)
-    have hKterm (i : ℤ) : _root_.IsDirectSummandOfFiniteFree (ringSheaf X.O) (K.X i) := by
+    have hKterm (i : ℤ) : Stacks.IsDirectSummandOfFiniteFree (ringSheaf X.O) (K.X i) := by
       by_cases hi : i = a
       · subst i
-        exact isDirectSummandOfFiniteFree_of_isZero hz
-      · exact _root_.IsDirectSummandOfFiniteFree.of_iso (ringSheaf X.O) (eK i hi) (hterm i)
+        exact Stacks.AlgebraicGeometry.RingedSite.Raised.isDirectSummandOfFiniteFree_of_isZero hz
+      · exact Stacks.IsDirectSummandOfFiniteFree.of_iso (ringSheaf X.O) (eK i hi) (hterm i)
     have hKlo (i : ℤ) (hi : i < a + 1) : IsZero (K.X i) :=
       if hia : i = a then hia ▸ hz else (hlo i (by omega)).of_iso (eK i hia)
     have hKhi (i : ℤ) (hi : a + 1 + r ≤ i) : IsZero (K.X i) :=
       (hhi i (by push_cast; omega)).of_iso (eK i (by omega))
-    have hAq : HomHomologyCoherent X L
+    have hAq : Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent X L
         ((HomologicalComplex.single (SheafOfModules.{w} (ringSheaf X.O))
           (ComplexShape.up ℤ) a).obj (E.X a)) :=
-      HomHomologyCoherent.single_of_isDirectSummandOfFiniteFree hL a (hterm a)
-    refine HomHomologyCoherent.of_degreewiseSplit
+      Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent.single_of_isDirectSummandOfFiniteFree hL a (hterm a)
+    refine Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent.of_degreewiseSplit
       (ShortComplex.mk (kernel.ι p) p (kernel.condition p)) (fun i => ?_)
       (ih (a + 1) K hKlo hKhi hKterm) hAq
     by_cases hi : i = a
     · subst i
-      exact ShortComplex.Splitting.ofIsZeroOfIsIso _ hz (isIso_bottomProjection_f_self E a ha)
+      exact ShortComplex.Splitting.ofIsZeroOfIsIso _ hz (Stacks.AlgebraicGeometry.RingedSite.isIso_bottomProjection_f_self E a ha)
     · exact ShortComplex.Splitting.ofIsIsoOfIsZero _
-        (isIso_kernel_ι_bottomProjection_f E a ha i hi)
+        (Stacks.AlgebraicGeometry.RingedSite.isIso_kernel_ι_bottomProjection_f E a ha i hi)
         (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) a (E.X a) i hi)
 
 /-- **The cohomology of the internal Hom complex out of a strictly perfect complex into a complex
@@ -351,14 +351,14 @@ with coherent cohomology is coherent.**
 `P` is strictly perfect in the sense of Stacks 08FL and every cohomology sheaf of `L` is
 coherent. Nothing else is assumed: neither coherence of the structure sheaf nor any property of
 `L` beyond the coherence of its cohomology. -/
-theorem isCoherentOnSite_homology_sheafHomComplex_of_isStrictlyPerfect
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Raised.isCoherentOnSite_homology_sheafHomComplex_of_isStrictlyPerfect
     (P : CochainComplex (SheafOfModules.{w} (ringSheaf X.O)) ℤ)
-    (hP : _root_.IsStrictlyPerfect (ringSheaf X.O) P)
-    (hL : ∀ q, SheafOfModules.IsCoherentOnSite (L.homology q)) (j : ℤ) :
-    SheafOfModules.IsCoherentOnSite ((sheafHomComplex X P L).obj.homology j) := by
+    (hP : Stacks.IsStrictlyPerfect (ringSheaf X.O) P)
+    (hL : ∀ q, Stacks.SheafOfModules.IsCoherentOnSite (L.homology q)) (j : ℤ) :
+    Stacks.SheafOfModules.IsCoherentOnSite ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X P L).obj.homology j) := by
   obtain ⟨a, ha⟩ := hP.bounded.bddBelow
   obtain ⟨b, hb⟩ := hP.bounded.bddAbove
-  refine HomHomologyCoherent.of_bounded hL (b - a + 1).toNat a P ?_ ?_ hP.termDirectSummand j <;>
+  refine Stacks.AlgebraicGeometry.RingedSite.Raised.HomHomologyCoherent.of_bounded hL (b - a + 1).toNat a P ?_ ?_ hP.termDirectSummand j <;>
   · intro i hi
     by_contra hz
     have := ha hz
@@ -371,7 +371,7 @@ end AlgebraicGeometry.RingedSite.Raised
 
 namespace AlgebraicGeometry.RingedSite.Raised
 
-variable (Y : RingedSite.{c, u, u}) [EssentiallySmall.{u} Y.C]
+variable (Y : Stacks.AlgebraicGeometry.RingedSite.{c, u, u}) [EssentiallySmall.{u} Y.C]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ U : Y.C, HasWeakSheafify (Y.J.over U) AddCommGrpCat.{u}]
   [∀ U : Y.C, (Y.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -385,17 +385,17 @@ bounded-below K-injective complex has no cohomology below the difference of the 
 The canonical truncation `τ_{≤ d} C' ⟶ C'` is a quasi-isomorphism, so by Stacks 0A95 it induces
 a quasi-isomorphism of internal Hom complexes into `J'`, and `SheafHom(τ_{≤ d} C', J')` is
 concentrated in degrees `≥ b - d` on the nose. -/
-theorem isZero_homology_sheafHomComplex_of_isLE
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Raised.isZero_homology_sheafHomComplex_of_isLE
     (C' J' : CochainComplex (SheafOfModules.{u} (ringSheaf Y.O)) ℤ) (d b : ℤ)
     [C'.IsLE d] [J'.IsKInjective] [J'.IsStrictlyGE b] (n : ℤ) (hn : n < b - d) :
-    IsZero ((sheafHomComplex Y C' J').obj.homology n) := by
-  have hq : QuasiIso (homMap Y (C'.ιTruncLE d) (𝟙 J')) :=
-    homMap_quasiIso Y (𝟙 J') (C'.ιTruncLE d)
-  have := isStrictlyGE_sheafHomComplex Y (C'.truncLE d) J' d b
-  have h0 : IsZero ((sheafHomComplex Y (C'.truncLE d) J').obj.homology n) :=
-    ((sheafHomComplex Y (C'.truncLE d) J').obj.exactAt_of_isGE (b - d) n hn).isZero_homology
+    IsZero ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex Y C' J').obj.homology n) := by
+  have hq : QuasiIso (Stacks.AlgebraicGeometry.RingedSite.homMap Y (C'.ιTruncLE d) (𝟙 J')) :=
+    Stacks.AlgebraicGeometry.RingedSite.homMap_quasiIso Y (𝟙 J') (C'.ιTruncLE d)
+  have := Stacks.AlgebraicGeometry.RingedSite.isStrictlyGE_sheafHomComplex Y (C'.truncLE d) J' d b
+  have h0 : IsZero ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex Y (C'.truncLE d) J').obj.homology n) :=
+    ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex Y (C'.truncLE d) J').obj.exactAt_of_isGE (b - d) n hn).isZero_homology
   exact IsZero.of_iso h0 (asIso (HomologicalComplex.homologyMap
-    (homMap Y (C'.ιTruncLE d) (𝟙 J')) n))
+    (Stacks.AlgebraicGeometry.RingedSite.homMap Y (C'.ιTruncLE d) (𝟙 J')) n))
 
 /-- **Comparison of the internal Hom complex along an approximation with acyclic cone in high
 degrees.** Let `α : P ⟶ A'` be a morphism of complexes whose mapping cone has no cohomology in
@@ -408,23 +408,23 @@ The rotated cone triangle `A' ⟶ C(α) ⟶ P[1]` is termwise split, so the inte
 into `J'` form a short exact sequence, and the cohomology of `SheafHom(C(α), J')` vanishes in the
 two degrees which flank the connecting morphism, by
 `AlgebraicGeometry.RingedSite.Raised.isZero_homology_sheafHomComplex_of_isLE`. -/
-def sheafHomComplexHomologyIsoOfApproximation
+def _root_.Stacks.AlgebraicGeometry.RingedSite.Raised.sheafHomComplexHomologyIsoOfApproximation
     {P A' : CochainComplex (SheafOfModules.{u} (ringSheaf Y.O)) ℤ} (α : P ⟶ A')
     (J' : CochainComplex (SheafOfModules.{u} (ringSheaf Y.O)) ℤ) (m b n : ℤ)
     (hcone : ∀ i, m ≤ i → IsZero ((CochainComplex.mappingCone α).homology i))
     [J'.IsKInjective] [J'.IsStrictlyGE b] (hn : n + 1 ≤ b - m) :
-    (sheafHomComplex Y A' J').obj.homology n ≅
-      (sheafHomComplex Y (P⟦(1 : ℤ)⟧) J').obj.homology (n + 1) := by
+    (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex Y A' J').obj.homology n ≅
+      (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex Y (P⟦(1 : ℤ)⟧) J').obj.homology (n + 1) := by
   have : (CochainComplex.mappingCone α).IsLE (m - 1) := by
     rw [CochainComplex.isLE_iff]
     intro i hi
     exact (HomologicalComplex.exactAt_iff_isZero_homology _ _).2 (hcone i (by omega))
-  exact (internalHomShortComplex_shortExact Y
+  exact (Stacks.AlgebraicGeometry.RingedSite.Raised.internalHomShortComplex_shortExact Y
     (CochainComplex.mappingCone.triangleRotateShortComplex α) J'
     (CochainComplex.mappingCone.triangleRotateShortComplexSplitting α)).δIso n (n + 1) (by simp)
-    (isZero_homology_sheafHomComplex_of_isLE Y (CochainComplex.mappingCone α) J' (m - 1) b n
+    (Stacks.AlgebraicGeometry.RingedSite.Raised.isZero_homology_sheafHomComplex_of_isLE Y (CochainComplex.mappingCone α) J' (m - 1) b n
       (by omega))
-    (isZero_homology_sheafHomComplex_of_isLE Y (CochainComplex.mappingCone α) J' (m - 1) b
+    (Stacks.AlgebraicGeometry.RingedSite.Raised.isZero_homology_sheafHomComplex_of_isLE Y (CochainComplex.mappingCone α) J' (m - 1) b
       (n + 1) (by omega))
 
 /-- **Coherence of the cohomology of the internal Hom complex out of a complex with a strictly
@@ -432,18 +432,18 @@ perfect approximation.** Let `α : P ⟶ A'` be a morphism from a strictly perfe
 mapping cone has no cohomology in degrees `≥ m`, and let `J'` be a K-injective complex
 concentrated in degrees `≥ b` with coherent cohomology sheaves. Then
 `Hⁿ(SheafHom(A', J'))` is coherent for every `n` with `n + 1 ≤ b - m`. -/
-theorem isCoherentOnSite_homology_sheafHomComplex_of_approximation
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Raised.isCoherentOnSite_homology_sheafHomComplex_of_approximation
     {P A' : CochainComplex (SheafOfModules.{u} (ringSheaf Y.O)) ℤ}
-    (hP : _root_.IsStrictlyPerfect (ringSheaf Y.O) P) (α : P ⟶ A')
+    (hP : Stacks.IsStrictlyPerfect (ringSheaf Y.O) P) (α : P ⟶ A')
     (J' : CochainComplex (SheafOfModules.{u} (ringSheaf Y.O)) ℤ) (m b n : ℤ)
     (hcone : ∀ i, m ≤ i → IsZero ((CochainComplex.mappingCone α).homology i))
     [J'.IsKInjective] [J'.IsStrictlyGE b]
-    (hJ : ∀ q, SheafOfModules.IsCoherentOnSite (J'.homology q)) (hn : n + 1 ≤ b - m) :
-    SheafOfModules.IsCoherentOnSite ((sheafHomComplex Y A' J').obj.homology n) :=
+    (hJ : ∀ q, Stacks.SheafOfModules.IsCoherentOnSite (J'.homology q)) (hn : n + 1 ≤ b - m) :
+    Stacks.SheafOfModules.IsCoherentOnSite ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex Y A' J').obj.homology n) :=
   Stacks.SheafOfModules.isCoherentOnSite_of_iso
-    (sheafHomComplexHomologyIsoOfApproximation Y α J' m b n hcone hn).symm
-    (isCoherentOnSite_homology_sheafHomComplex_of_isStrictlyPerfect (P⟦(1 : ℤ)⟧)
-      (SheafOfModules.isStrictlyPerfect_shift (ringSheaf Y.O) hP 1) hJ (n + 1))
+    (Stacks.AlgebraicGeometry.RingedSite.Raised.sheafHomComplexHomologyIsoOfApproximation Y α J' m b n hcone hn).symm
+    (Stacks.AlgebraicGeometry.RingedSite.Raised.isCoherentOnSite_homology_sheafHomComplex_of_isStrictlyPerfect (P⟦(1 : ℤ)⟧)
+      (Stacks.SheafOfModules.isStrictlyPerfect_shift (ringSheaf Y.O) hP 1) hJ (n + 1))
 
 end AlgebraicGeometry.RingedSite.Raised
 

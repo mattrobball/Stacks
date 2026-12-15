@@ -56,7 +56,7 @@ competing instance in scope would silently produce a different one.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsLeray (sectionsOverOpen)
 
 universe u
@@ -90,7 +90,7 @@ sections.** -/
 theorem rightAcyclic_sectionsOver_of_isZero_hgroup
     (F : SheafOfModules.{u} (structureSheafRing X))
     (h : ∀ p : ℕ, 0 < p → IsZero (Hgroup (structureSheafRing X) ⊤ p F)) :
-    (sectionsOver X ρ).rightAcyclic F :=
+    (CategoryTheory.Functor.rightAcyclic (sectionsOver X ρ) F) :=
   (Stacks.Cohomology.rightAcyclic_iff_isZero_rightDerived (sectionsOver X ρ) F).2
     fun p hp => isZero_rightDerived_sectionsOver_of_isZero_hgroup X ρ p F (h p hp)
 
@@ -112,7 +112,7 @@ the unbounded derived global sections of `K`. -/
 theorem isIso_sectionsOverComplexComparison_app
     (K : CochainComplex (SheafOfModules.{u} (structureSheafRing X)) ℤ)
     (hK : CochainComplex.plus _ K)
-    (hac : ∀ n : ℤ, (sectionsOver X ρ).rightAcyclic (K.X n)) :
+    (hac : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (sectionsOver X ρ) (K.X n))) :
     IsIso ((sectionsOverComplexComparison X ρ).app K) := by
   have h := Stacks.DerivedAcyclic.isIso_app_of_plus_of_rightAcyclic (sectionsOver X ρ)
     (derivedSectionsOver X ρ) (derivedSectionsOverUnit X ρ) K hK hac
@@ -125,7 +125,7 @@ global sections**, as an isomorphism of `D(B)`. -/
 def sectionsOverComplexIso
     (K : CochainComplex (SheafOfModules.{u} (structureSheafRing X)) ℤ)
     (hK : CochainComplex.plus _ K)
-    (hac : ∀ n : ℤ, (sectionsOver X ρ).rightAcyclic (K.X n)) :
+    (hac : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (sectionsOver X ρ) (K.X n))) :
     DerivedCategory.Q.obj (((sectionsOver X ρ).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≅
       (derivedSectionsOver X ρ).obj (DerivedCategory.Q.obj K) :=
   @asIso _ _ _ _ _ (isIso_sectionsOverComplexComparison_app X ρ K hK hac)

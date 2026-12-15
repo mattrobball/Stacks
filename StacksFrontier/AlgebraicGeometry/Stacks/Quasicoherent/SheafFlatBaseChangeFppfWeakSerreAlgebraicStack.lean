@@ -27,16 +27,18 @@ lie in the namespace `AlgebraicGeometry.Stack`. This file puts the two together 
 * [Stacks Project, Tag 0762](https://stacks.math.columbia.edu/tag/0762)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 attribute [local instance] hasSheafify_associatedTopology_algebraicStack
   wEqualsLocallyBijective_associatedTopology_algebraicStack enoughInjectives_fppfModules
@@ -46,7 +48,7 @@ attribute [local instance] hasSheafify_associatedTopology_algebraicStack
 change property, read with the pullback of sheaves, form a weak Serre subcategory of
 `Mod(𝒪_𝒳)`: Stacks 0771 (2) for the fppf site. -/
 instance isWeakSerreClass_locallyQuasicoherentSheafFlatBaseChangeFppfModules :
-    (lqcohSheafFbcFppfModules.{u, _, u} B E h S hS 𝒳).IsWeakSerreClass :=
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (lqcohSheafFbcFppfModules.{u, _, u} B E h S hS 𝒳)) :=
   isWeakSerreClass_locallyQuasicoherentSheafFlatBaseChangeFppf_of_rightDerived_vanishing
     B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
     (fun F hF x hx ↦ isZero_rightDerived_evaluation_of_sheafFlatBaseChange_algebraicStack
@@ -55,3 +57,4 @@ instance isWeakSerreClass_locallyQuasicoherentSheafFlatBaseChangeFppfModules :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

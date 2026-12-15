@@ -79,15 +79,15 @@ This is the kernel counterpart of
 `AlgebraicGeometry.Scheme.Modules.surjective_stalkLinearMap_iff_notMem_supp_cokernel`. -/
 public theorem injective_stalkFunctor_map_iff_notMem_supp_kernel {A B : X.Modules} (f : A ⟶ B)
     (x : X) :
-    Function.Injective ((Scheme.Modules.stalkFunctor X x).map f) ↔
+    Function.Injective ((AlgebraicGeometry.Scheme.Modules.stalkFunctor X x).map f) ↔
       x ∉ SheafOfModules.supp (kernel f) := by
   refine Iff.trans
-    (Iff.symm (ModuleCat.mono_iff_injective ((Scheme.Modules.stalkFunctor X x).map f)))
-    (Iff.trans ?_ (Scheme.Modules.notMem_supp_iff_isZero_stalk (kernel f) x).symm)
-  exact ⟨fun _ => IsZero.of_iso (isZero_kernel_of_mono ((Scheme.Modules.stalkFunctor X x).map f))
-      (PreservesKernel.iso (Scheme.Modules.stalkFunctor X x) f),
+    (Iff.symm (ModuleCat.mono_iff_injective ((AlgebraicGeometry.Scheme.Modules.stalkFunctor X x).map f)))
+    (Iff.trans ?_ (AlgebraicGeometry.Scheme.Modules.notMem_supp_iff_isZero_stalk (kernel f) x).symm)
+  exact ⟨fun _ => IsZero.of_iso (isZero_kernel_of_mono ((AlgebraicGeometry.Scheme.Modules.stalkFunctor X x).map f))
+      (PreservesKernel.iso (AlgebraicGeometry.Scheme.Modules.stalkFunctor X x) f),
     fun h => Abelian.mono_of_kernel_ι_eq_zero _
-      ((IsZero.of_iso h (PreservesKernel.iso (Scheme.Modules.stalkFunctor X x) f).symm).eq_of_src
+      ((IsZero.of_iso h (PreservesKernel.iso (AlgebraicGeometry.Scheme.Modules.stalkFunctor X x) f).symm).eq_of_src
         _ _)⟩
 
 /-- **The support of the target of an epimorphism is contained in the support of its source.**
@@ -98,18 +98,18 @@ public theorem supp_subset_supp_of_epi {M N : X.Modules} (p : M ⟶ N) (hp : Epi
   intro x hx
   by_contra hM
   have hsub := ModuleCat.isZero_iff_subsingleton.1
-    ((Scheme.Modules.notMem_supp_iff_isZero_stalk M x).1 hM)
+    ((AlgebraicGeometry.Scheme.Modules.notMem_supp_iff_isZero_stalk M x).1 hM)
   have := hp
-  have := Scheme.Modules.epi_sheafOfModules p
-  have hepi : Epi ((Scheme.Modules.stalkFunctor X x).map p) :=
-    preserves_epi_of_preservesColimit (Scheme.Modules.stalkFunctor X x) p
-  have hsurj := (ModuleCat.epi_iff_surjective ((Scheme.Modules.stalkFunctor X x).map p)).1 hepi
-  have hNzero : IsZero ((Scheme.Modules.stalkFunctor X x).obj N) := by
+  have := AlgebraicGeometry.Scheme.Modules.epi_sheafOfModules p
+  have hepi : Epi ((AlgebraicGeometry.Scheme.Modules.stalkFunctor X x).map p) :=
+    preserves_epi_of_preservesColimit (AlgebraicGeometry.Scheme.Modules.stalkFunctor X x) p
+  have hsurj := (ModuleCat.epi_iff_surjective ((AlgebraicGeometry.Scheme.Modules.stalkFunctor X x).map p)).1 hepi
+  have hNzero : IsZero ((AlgebraicGeometry.Scheme.Modules.stalkFunctor X x).obj N) := by
     refine ModuleCat.isZero_iff_subsingleton.2 ⟨fun a b => ?_⟩
     obtain ⟨a', ha'⟩ := hsurj a
     obtain ⟨b', hb'⟩ := hsurj b
     exact ha'.symm.trans ((congrArg _ (hsub.elim a' b')).trans hb')
-  exact (Scheme.Modules.notMem_supp_iff_isZero_stalk N x).2 hNzero hx
+  exact (AlgebraicGeometry.Scheme.Modules.notMem_supp_iff_isZero_stalk N x).2 hNzero hx
 
 /-! ### The completion of a module supported off the ideal -/
 
@@ -117,16 +117,16 @@ public theorem supp_subset_supp_of_epi {M N : X.Modules} (p : M ⟶ N) (hp : Epi
 completion is a quotient of the module, so its support lies in the support of the module; and the
 term is annihilated by a power of `ℐ`, so its support lies in `V(ℐ)` by [Stacks, Tag 01Y9]. The
 two bounds being disjoint, every term has empty support and is zero. -/
-public theorem isZero_completionFunctor_obj_of_notMem_supp_on_support [IsNoetherian X]
+public theorem isZero_completionFunctor_obj_of_notMem_supp_on_support [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData)
     (M : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
     (h : ∀ x : X, x ∈ (I.support : Set X) → x ∉ SheafOfModules.supp M.obj) :
     IsZero ((completionFunctor X I).obj M) := by
   have hterm (n : ℕ) :
       IsZero (C := X.Modules) (((completionFunctor X I).obj M).obj.obj (op n)) := by
-    have _ : (((completionFunctor X I).obj M).obj.obj (op n)).IsCoherent :=
+    have _ : (Root.SheafOfModules.IsCoherent (((completionFunctor X I).obj M).obj.obj (op n))) :=
       ((completionFunctor X I).obj M).property.1 n
-    have hI := (exists_idealPowerMultiple_eq_bot_iff_supp_subset
+    have hI := (AlgebraicGeometry.exists_idealPowerMultiple_eq_bot_iff_supp_subset
       (((completionFunctor X I).obj M).obj.obj (op n)) I).1
         ⟨n + 1, ((completionFunctor X I).obj M).property.2.1 n⟩
     have hM := supp_subset_supp_of_epi (completionProjection X I M n)
@@ -144,7 +144,7 @@ to an isomorphism.** Taking stalks is exact, so the kernel and the cokernel of t
 no support where the stalk map is an isomorphism, hence none along `V(ℐ)`; their completions
 therefore vanish. Completion is exact ([Stacks, Tag 0881]), so it carries them to the kernel and
 the cokernel of the completed morphism, which is then both a monomorphism and an epimorphism. -/
-public theorem isIso_completionFunctor_map_of_isIso_stalkMap_on_support [IsNoetherian X]
+public theorem isIso_completionFunctor_map_of_isIso_stalkMap_on_support [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData)
     {G H : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf} (f : G ⟶ H)
     (hf : ∀ x : X, x ∈ (I.support : Set X) →
@@ -155,31 +155,31 @@ public theorem isIso_completionFunctor_map_of_isIso_stalkMap_on_support [IsNoeth
   have _ := hexact.1
   have _ := hexact.2
   have _ : PreservesFiniteLimits
-      (ObjectProperty.ι (fun M : SheafOfModules.{u} X.ringCatSheaf => M.IsCoherent)) :=
-    ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
+      (ObjectProperty.ι (fun M : SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M))) :=
+    CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
   have _ : PreservesFiniteColimits
-      (ObjectProperty.ι (fun M : SheafOfModules.{u} X.ringCatSheaf => M.IsCoherent)) :=
-    ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
+      (ObjectProperty.ι (fun M : SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M))) :=
+    CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
   -- the kernel and the cokernel of `f.hom` have no support along `V(ℐ)`
   have hiso (x : X) (hx : x ∈ (I.support : Set X)) :
-      IsIso ((Scheme.Modules.stalkFunctor X x).map f.hom) := hf x hx
+      IsIso ((AlgebraicGeometry.Scheme.Modules.stalkFunctor X x).map f.hom) := hf x hx
   have hbij (x : X) (hx : x ∈ (I.support : Set X)) :
-      Function.Bijective ((Scheme.Modules.stalkFunctor X x).map f.hom) := by
+      Function.Bijective ((AlgebraicGeometry.Scheme.Modules.stalkFunctor X x).map f.hom) := by
     have := hiso x hx
-    exact ConcreteCategory.bijective_of_isIso ((Scheme.Modules.stalkFunctor X x).map f.hom)
+    exact ConcreteCategory.bijective_of_isIso ((AlgebraicGeometry.Scheme.Modules.stalkFunctor X x).map f.hom)
   have hkerSupp (x : X) (hx : x ∈ (I.support : Set X)) :
       x ∉ SheafOfModules.supp (kernel (C := X.Modules) f.hom) :=
     (injective_stalkFunctor_map_iff_notMem_supp_kernel f.hom x).1 (hbij x hx).1
   have hcokSupp (x : X) (hx : x ∈ (I.support : Set X)) :
       x ∉ SheafOfModules.supp (cokernel (C := X.Modules) f.hom) :=
-    (Scheme.Modules.surjective_stalkLinearMap_iff_notMem_supp_cokernel f.hom x).1 (hbij x hx).2
+    (AlgebraicGeometry.Scheme.Modules.surjective_stalkLinearMap_iff_notMem_supp_cokernel f.hom x).1 (hbij x hx).2
   -- transport along the comparison of the coherent kernel with the kernel of sheaves
   have hkerIso : (kernel f).obj ≅ kernel (C := X.Modules) f.hom :=
     PreservesKernel.iso
-      (ObjectProperty.ι (fun M : SheafOfModules.{u} X.ringCatSheaf => M.IsCoherent)) f
+      (ObjectProperty.ι (fun M : SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M))) f
   have hcokIso : (cokernel f).obj ≅ cokernel (C := X.Modules) f.hom :=
     PreservesCokernel.iso
-      (ObjectProperty.ι (fun M : SheafOfModules.{u} X.ringCatSheaf => M.IsCoherent)) f
+      (ObjectProperty.ι (fun M : SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M))) f
   have hkerZero : IsZero ((completionFunctor X I).obj (kernel f)) :=
     isZero_completionFunctor_obj_of_notMem_supp_on_support I (kernel f) fun x hx =>
       (SheafOfModules.supp_eq_of_iso hkerIso) ▸ hkerSupp x hx

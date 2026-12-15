@@ -210,7 +210,7 @@ theorem hasFiniteLowDegreeCohomology_iff_hasDepthDimensionAt_two_of_iso
 
 section SufficientCondition
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- An additive bijection from a module over a localization `Aₚ` of `A` to a module over a ring
 `B` receiving `Aₚ` by `f` is semilinear over `f` as soon as it is so on the image of `A`: an
@@ -444,7 +444,7 @@ end SufficientCondition
 
 section Stalks
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- **The depth of a stalk of `F ≅ M̃|_U`.** At a point `y` of `U` over the prime `𝔭`, the depth of
 the stalk `F_y` over `𝒪_{U,y}` is the depth of `M_𝔭` over `A_𝔭`. -/
@@ -456,9 +456,9 @@ theorem depth_stalk_eq_depth_localizedModule_of_iso_restrict (G : S.U.toScheme.M
       Module.depth (Localization.AtPrime p.asIdeal) (maximalIdeal (Localization.AtPrime p.asIdeal))
         (LocalizedModule p.asIdeal.primeCompl M) := by
   subst hp
-  rw [Scheme.Modules.depth_stalk_congr e y]
-  exact (Scheme.Modules.depth_stalk_restrict S.U.ι (tilde M) y).trans
-    (depth_stalk_tilde_eq_depth_localizedModule (R := CommRingCat.of S.A) M
+  rw [AlgebraicGeometry.Scheme.Modules.depth_stalk_congr e y]
+  exact (AlgebraicGeometry.Scheme.Modules.depth_stalk_restrict S.U.ι (tilde M) y).trans
+    (AlgebraicGeometry.depth_stalk_tilde_eq_depth_localizedModule (R := CommRingCat.of S.A) M
       (S.U.ι.base y) (underlyingPrime S y) rfl)
 
 /-- A module killed by `I` has zero localization at every prime not containing `I`. -/
@@ -486,7 +486,7 @@ theorem exists_finite_smul_eq_bot_iso_restrict_tilde
 /-- The open `U ∩ Y` of `Y = Spec(A ⧸ I)`: the complement of the vanishing locus of the image of
 `𝔞`. -/
 abbrev intersectionUY : (Spec (CommRingCat.of (S.A ⧸ S.I))).Opens :=
-  zeroLocusCompl (A := CommRingCat.of (S.A ⧸ S.I)) (S.a.map (Ideal.Quotient.mk S.I))
+  AlgebraicGeometry.zeroLocusCompl (A := CommRingCat.of (S.A ⧸ S.I)) (S.a.map (Ideal.Quotient.mk S.I))
 
 /-- `U ∩ Y` maps into `U` under the closed immersion `Y ⟶ X`. -/
 theorem intersectionUY_le_preimage : intersectionUY S ≤ S.Yι ⁻¹ᵁ S.U := by
@@ -579,7 +579,7 @@ theorem finite_lowDegreeCohomology_iff_depthDimension_of_isDualizingComplex
               (IsLocalRing.maximalIdeal (S.U.toScheme.presheaf.stalk y))
               ((F.obj.obj (op 0)).presheaf.stalk y) +
             (q.asIdeal.map (Ideal.Quotient.mk (underlyingPrime S y).asIdeal)).height) ∧
-      (Scheme.Modules.IsFiniteLocallyFree
+      (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree
           ((Scheme.Modules.pullback (intersectionUYι S)).obj (F.obj.obj (op 0))) →
         PropertySkRing (S.A ⧸ S.I) 2 →
         (∀ p ∈ S.I.minimalPrimes, ∀ q ∈ S.a.minimalPrimes, p ≤ q →
@@ -619,7 +619,7 @@ theorem finite_lowDegreeCohomology_iff_depthDimension_of_isDualizingComplex
       ((tilde.functor (CommRingCat.of S.A)).mapIso eN.symm)
   -- the three conditions on `N`
   have hcond : HasLocallyFreeCodimensionThreeCondition S N :=
-    ⟨Scheme.Modules.IsFiniteLocallyFree.of_iso
+    ⟨AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree.of_iso
       ((Scheme.Modules.pullback (intersectionUYι S)).mapIso e' ≪≫
         pullbackIntersectionUYιTildeIso S N) hlf, hS₂, hcodim⟩
   have : Module.Finite S.A ((ModuleCat.restrictScalars (Ideal.Quotient.mk S.I)).obj N) :=

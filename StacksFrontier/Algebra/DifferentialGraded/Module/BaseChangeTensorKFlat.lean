@@ -96,10 +96,11 @@ following the encoding of Tag 09JJ used throughout this chapter; K-flatness is t
   [Tag 09LM](https://stacks.math.columbia.edu/tag/09LM).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped TensorProduct DirectSum
+open _root_.CategoryTheory
+open scoped TensorProduct _root_.DirectSum
 
 universe u
 
@@ -1057,3 +1058,4 @@ def derivedTensorFunctorCompIsoOfKFlat
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

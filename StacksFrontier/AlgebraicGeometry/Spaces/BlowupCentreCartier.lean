@@ -142,7 +142,7 @@ end Stacks.Blowup
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The sheaf of ideals a closed subspace induces on an étale scheme chart -/
 
@@ -153,18 +153,18 @@ induces on an *affine* étale scheme chart `A` is the ideal sheaf of the single 
 
 An ideal sheaf on an affine scheme is determined by its ideal of global sections, and that
 ideal is computed by `AlgebraicGeometry.Space.ker_appTop_subschemeι_idealSheafDataOfChart`. -/
-theorem idealSheafDataOfChart_eq_ofIdealTop (X : AlgebraicSpaces B S hS)
-    (Z : ClosedSubspaces B S hS X.obj) (A : SmallEtale B S hS X.obj)
-    [IsAffine (chartScheme A)] :
-    idealSheafDataOfChart B S hS X (definingIdealSheaf B S hS X Z)
-        (definingIdealSheaf_isCartesianOnAffineCharts B S hS X Z) A =
-      Scheme.IdealSheafData.ofIdealTop (X := chartScheme A)
-        (definingIdealAt B S hS X Z (op A)) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart_eq_ofIdealTop (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    [IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme A)] :
+    Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z)
+        (Stacks.AlgebraicGeometry.Space.definingIdealSheaf_isCartesianOnAffineCharts B S hS X Z) A =
+      Scheme.IdealSheafData.ofIdealTop (X := Stacks.AlgebraicGeometry.Space.chartScheme A)
+        (Stacks.AlgebraicGeometry.Space.definingIdealAt B S hS X Z (op A)) :=
   Scheme.IdealSheafData.ext_of_isAffine
     (((Scheme.IdealSheafData.ker_subschemeι_app _ ⟨⊤, isAffineOpen_top _⟩).symm.trans
-      (ker_appTop_subschemeι_idealSheafDataOfChart B S hS X (definingIdealSheaf B S hS X Z)
-        (definingIdealSheaf_isCartesianOnAffineCharts B S hS X Z) A inferInstance)).trans
-      (Stacks.Divisors.ideal_ofIdealTop_top (isAffineOpen_top (chartScheme A)) _).symm)
+      (Stacks.AlgebraicGeometry.Space.ker_appTop_subschemeι_idealSheafDataOfChart B S hS X (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z)
+        (Stacks.AlgebraicGeometry.Space.definingIdealSheaf_isCartesianOnAffineCharts B S hS X Z) A inferInstance)).trans
+      (Stacks.Divisors.ideal_ofIdealTop_top (isAffineOpen_top (Stacks.AlgebraicGeometry.Space.chartScheme A)) _).symm)
 
 /-- **The ideal sheaf of the inverse image of the centre on the presenting scheme of a
 presentation is the Rees chart ideal.**  This is
@@ -172,23 +172,23 @@ presentation is the Rees chart ideal.**  This is
 `AlgebraicGeometry.Space.presentationChart` of an étale presentation: the sheaf of ideals whose
 Rees algebra the blowup of `X` along `Z` is the relative `Proj` of is the ideal sheaf of
 `Z ×_X U` on `U`. -/
-theorem ker_rep_snd_eq_reesChartIdeal (X : AlgebraicSpaces B S hS)
-    (Z : ClosedSubspaces B S hS X.obj) (P : Presentation B S hS X.obj X.property) :
-    ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd P.toSpace)).ker =
-      reesChartIdeal (centreIdeal Z) (isCartesianOnAffineCharts_centreIdeal Z) P :=
-  ker_rep_snd_eq_idealSheafDataOfChart B S hS X Z (presentationChart P)
+theorem _root_.Stacks.AlgebraicGeometry.Space.ker_rep_snd_eq_reesChartIdeal (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (P : Stacks.AlgebraicGeometry.Space.Presentation B S hS X.obj X.property) :
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd P.toSpace)).ker =
+      Stacks.AlgebraicGeometry.Space.reesChartIdeal (Stacks.AlgebraicGeometry.Space.centreIdeal Z) (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P :=
+  Stacks.AlgebraicGeometry.Space.ker_rep_snd_eq_idealSheafDataOfChart B S hS X Z (Stacks.AlgebraicGeometry.Space.presentationChart P)
 
 /-! ### The inverse image of the centre along the blowup -/
 
-variable {B S hS} {X : AlgebraicSpaces B S hS}
-  [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
-  (Z : ClosedSubspaces B S hS X.obj) (P : Presentation B S hS X.obj X.property)
-  (hcU : B.Contains (reesChartSituation (centreIdeal Z)
-      (isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj)
-  (hcR : B.Contains (reesRelationSituation (centreIdeal Z)
-      (isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj)
-  (hcRR : B.Contains (reesDoubleSituation (centreIdeal Z)
-      (isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj)
+variable {B S hS} {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+  [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)]
+  (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (P : Stacks.AlgebraicGeometry.Space.Presentation B S hS X.obj X.property)
+  (hcU : B.Contains (Stacks.AlgebraicGeometry.Space.reesChartSituation (Stacks.AlgebraicGeometry.Space.centreIdeal Z)
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj)
+  (hcR : B.Contains (Stacks.AlgebraicGeometry.Space.reesRelationSituation (Stacks.AlgebraicGeometry.Space.centreIdeal Z)
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj)
+  (hcRR : B.Contains (Stacks.AlgebraicGeometry.Space.reesDoubleSituation (Stacks.AlgebraicGeometry.Space.centreIdeal Z)
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj)
 
 /-- The glueing datum of Tag 084C out of which the blowup
 `AlgebraicGeometry.Space.blowUpAlong'` of `X` along `Z` is built: the Rees glueing datum of the
@@ -199,12 +199,12 @@ projections discharged by
 The blowup, its structure morphism and its exceptional divisor are this datum's relative `Proj`,
 structure morphism and inverse image of the centre; naming the datum is what gives access to its
 chart `P_U ⟶ X'`. -/
-def blowUpGlueingData : RelativeProjGlueingData B S hS X.obj X.property :=
-  reesGlueingData (centreIdeal Z) (isCartesianOnAffineCharts_centreIdeal Z) P hcU hcR
-    (isEquivalenceRelation_post_reesProj (centreIdeal Z)
-      (isCartesianOnAffineCharts_centreIdeal Z) P hcU hcR hcRR)
+def _root_.Stacks.AlgebraicGeometry.Space.blowUpGlueingData : Stacks.AlgebraicGeometry.Space.RelativeProjGlueingData B S hS X.obj X.property :=
+  Stacks.AlgebraicGeometry.Space.reesGlueingData (Stacks.AlgebraicGeometry.Space.centreIdeal Z) (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P hcU hcR
+    (Stacks.AlgebraicGeometry.Space.isEquivalenceRelation_post_reesProj (Stacks.AlgebraicGeometry.Space.centreIdeal Z)
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P hcU hcR hcRR)
 
-omit [HasSheafify (BigFppfOver.topology B S hS) (Type u)] in
+omit [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)] in
 /-- **The inverse image of the centre along the chart of the blowup is the exceptional ideal of
 the scheme-level relative `Proj`.**  On the étale scheme chart `P_U` of the blowup, the ideal
 sheaf of the inverse image of the exceptional divisor `b⁻¹(Z)` is the inverse image of the Rees
@@ -213,17 +213,17 @@ chart ideal along the structure morphism `P_U ⟶ U`.
 The chart square `AlgebraicGeometry.Space.RelativeProjGlueingData.chart_comp_toBase` identifies
 the restriction of `b` to the chart with `P_U ⟶ U ⟶ X`, inverse images of a closed subspace on
 charts compose, and the ideal sheaf of `Z ×_X U` on `U` is the Rees chart ideal. -/
-theorem ker_rep_snd_blowUpChart :
-    ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd
-        (yoneda.map (blowUpGlueingData Z P hcU hcR hcRR).projChartHom ≫ P.toSpace))).ker =
-      (reesChartIdeal (centreIdeal Z) (isCartesianOnAffineCharts_centreIdeal Z) P).comap
-        ((BigFppfOver.toScheme B S hS).map
-          (blowUpGlueingData Z P hcU hcR hcRR).projChartHom) :=
-  (schemeKer_snd_comp B S hS Z P.toSpace
-      (blowUpGlueingData Z P hcU hcR hcRR).projChartHom).trans
-    (congrArg (fun J => J.comap ((BigFppfOver.toScheme B S hS).map
-        (blowUpGlueingData Z P hcU hcR hcRR).projChartHom))
-      (ker_rep_snd_eq_reesChartIdeal B S hS X Z P))
+theorem _root_.Stacks.AlgebraicGeometry.Space.ker_rep_snd_blowUpChart :
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd
+        (yoneda.map (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).projChartHom ≫ P.toSpace))).ker =
+      (Stacks.AlgebraicGeometry.Space.reesChartIdeal (Stacks.AlgebraicGeometry.Space.centreIdeal Z) (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P).comap
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+          (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).projChartHom) :=
+  (Stacks.AlgebraicGeometry.Space.schemeKer_snd_comp B S hS Z P.toSpace
+      (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).projChartHom).trans
+    (congrArg (fun J => J.comap ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+        (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).projChartHom))
+      (Stacks.AlgebraicGeometry.Space.ker_rep_snd_eq_reesChartIdeal B S hS X Z P))
 
 /-- **The membership half of Stacks 085U.**  The inverse image of the centre `Z` along the
 blowing up `b : X' ⟶ X` of `X` along `Z` is an effective Cartier divisor on `X'`; equivalently,
@@ -236,35 +236,35 @@ image of the Rees chart ideal along `P_U ⟶ U`.  The hypothesis `hE` is the sch
 assertion of Tag 02OS part (2) for the relative `Proj` of the Rees algebra of that ideal; see
 `AlgebraicGeometry.Space.isPullbackDefined_blowUpAlongHom'_of_iso` for the form in which only a
 comparison of the two constructions of the blowup of a scheme is needed. -/
-theorem isPullbackDefined_blowUpAlongHom'
+theorem _root_.Stacks.AlgebraicGeometry.Space.isPullbackDefined_blowUpAlongHom'
     (hE : Stacks.Divisors.IsEffectiveCartierDivisor
-      ((reesChartIdeal (centreIdeal Z) (isCartesianOnAffineCharts_centreIdeal Z) P).comap
-        (reesChartSituation (centreIdeal Z)
-          (isCartesianOnAffineCharts_centreIdeal Z) P).relativeProjToBase)) :
-    IsPullbackDefined B S hS (blowUpAlongHom' Z P hcU hcR hcRR) Z := by
-  have hcomp : (blowUpGlueingData Z P hcU hcR hcRR).chart ≫
-      (blowUpGlueingData Z P hcU hcR hcRR).toBase =
-      yoneda.map (blowUpGlueingData Z P hcU hcR hcRR).projChartHom ≫ P.toSpace :=
-    (blowUpGlueingData Z P hcU hcR hcRR).chart_comp_toBase
-  have hci : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map
-      (Z.property.2.rep.snd (yoneda.map (blowUpGlueingData Z P hcU hcR hcRR).projChartHom ≫
+      ((Stacks.AlgebraicGeometry.Space.reesChartIdeal (Stacks.AlgebraicGeometry.Space.centreIdeal Z) (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P).comap
+        (Stacks.AlgebraicGeometry.Space.reesChartSituation (Stacks.AlgebraicGeometry.Space.centreIdeal Z)
+          (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P).relativeProjToBase)) :
+    Stacks.AlgebraicGeometry.Space.IsPullbackDefined B S hS (Stacks.AlgebraicGeometry.Space.blowUpAlongHom' Z P hcU hcR hcRR) Z := by
+  have hcomp : (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).chart ≫
+      (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).toBase =
+      yoneda.map (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).projChartHom ≫ P.toSpace :=
+    (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).chart_comp_toBase
+  have hci : _root_.AlgebraicGeometry.IsClosedImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+      (Z.property.2.rep.snd (yoneda.map (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).projChartHom ≫
         P.toSpace))) := Z.property.2.property_snd _
-  refine isEffectiveCartierDivisor_of_hasEffectiveCartierEtaleCover B S hS _ _
-    ⟨(blowUpGlueingData Z P hcU hcR hcRR).projChart, (blowUpGlueingData Z P hcU hcR hcRR).chart,
-      isEtale_of_presheaf_etale B S hS (blowUpGlueingData Z P hcU hcR hcRR).chart_etale,
-      isSurjective_of_presheafSurjective B S hS _
-        (blowUpGlueingData Z P hcU hcR hcRR).chart_surjective, ?_⟩
-  have hj : (Z.val.preimage (blowUpAlongHom' Z P hcU hcR hcRR).hom).preimage
-        (blowUpGlueingData Z P hcU hcR hcRR).chart =
+  refine Stacks.AlgebraicGeometry.Space.isEffectiveCartierDivisor_of_hasEffectiveCartierEtaleCover B S hS _ _
+    ⟨(Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).projChart, (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).chart,
+      Stacks.AlgebraicGeometry.Space.isEtale_of_presheaf_etale B S hS (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).chart_etale,
+      Stacks.AlgebraicGeometry.Space.isSurjective_of_presheafSurjective B S hS _
+        (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).chart_surjective, ?_⟩
+  have hj : (Z.val.preimage (Stacks.AlgebraicGeometry.Space.blowUpAlongHom' Z P hcU hcR hcRR).hom).preimage
+        (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).chart =
       Subfunctor.range (yoneda.map (Z.property.2.rep.snd
-        (yoneda.map (blowUpGlueingData Z P hcU hcR hcRR).projChartHom ≫ P.toSpace))) := by
-    change Z.val.preimage ((blowUpGlueingData Z P hcU hcR hcRR).chart ≫
-      (blowUpGlueingData Z P hcU hcR hcRR).toBase) = _
+        (yoneda.map (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).projChartHom ≫ P.toSpace))) := by
+    change Z.val.preimage ((Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).chart ≫
+      (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).toBase) = _
     rw [hcomp]
-    exact preimage_eq_range_rep_snd B S hS X Z _
-      (yoneda.map (blowUpGlueingData Z P hcU hcR hcRR).projChartHom ≫ P.toSpace)
-  exact (isSchemeEffectiveCartierPullback_iff_ker B S hS _ _ _ _ _ _ hj).2
-    (ker_rep_snd_blowUpChart Z P hcU hcR hcRR ▸ hE)
+    exact Stacks.AlgebraicGeometry.Space.preimage_eq_range_rep_snd B S hS X Z _
+      (yoneda.map (Stacks.AlgebraicGeometry.Space.blowUpGlueingData Z P hcU hcR hcRR).projChartHom ≫ P.toSpace)
+  exact (Stacks.AlgebraicGeometry.Space.isSchemeEffectiveCartierPullback_iff_ker B S hS _ _ _ _ _ _ hj).2
+    (Stacks.AlgebraicGeometry.Space.ker_rep_snd_blowUpChart Z P hcU hcR hcRR ▸ hE)
 
 /-- **The membership half of Stacks 085U, from the comparison of the two constructions of the
 blowup of a scheme.**  If the relative `Proj` of the Rees algebra sheaf of the chart ideal is
@@ -276,17 +276,17 @@ The comparison is the analogue for `Stacks.Blowup.reesSituation` of
 `AlgebraicGeometry.reesDataIso`; it carries no divisor content, and Tag 02OS part (2) for the
 blowup of a scheme supplies the rest through
 `Stacks.Blowup.isEffectiveCartierDivisor_comap_relativeProjToBase_of_iso`. -/
-theorem isPullbackDefined_blowUpAlongHom'_of_iso
-    (e : (reesChartSituation (centreIdeal Z)
-          (isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj ≅
+theorem _root_.Stacks.AlgebraicGeometry.Space.isPullbackDefined_blowUpAlongHom'_of_iso
+    (e : (Stacks.AlgebraicGeometry.Space.reesChartSituation (Stacks.AlgebraicGeometry.Space.centreIdeal Z)
+          (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj ≅
         Stacks.Blowup.blowUp
-          (reesChartIdeal (centreIdeal Z) (isCartesianOnAffineCharts_centreIdeal Z) P))
+          (Stacks.AlgebraicGeometry.Space.reesChartIdeal (Stacks.AlgebraicGeometry.Space.centreIdeal Z) (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P))
     (he : e.hom ≫ Stacks.Blowup.blowUpToBase
-          (reesChartIdeal (centreIdeal Z) (isCartesianOnAffineCharts_centreIdeal Z) P) =
-        (reesChartSituation (centreIdeal Z)
-          (isCartesianOnAffineCharts_centreIdeal Z) P).relativeProjToBase) :
-    IsPullbackDefined B S hS (blowUpAlongHom' Z P hcU hcR hcRR) Z :=
-  isPullbackDefined_blowUpAlongHom' Z P hcU hcR hcRR
+          (Stacks.AlgebraicGeometry.Space.reesChartIdeal (Stacks.AlgebraicGeometry.Space.centreIdeal Z) (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P) =
+        (Stacks.AlgebraicGeometry.Space.reesChartSituation (Stacks.AlgebraicGeometry.Space.centreIdeal Z)
+          (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P).relativeProjToBase) :
+    Stacks.AlgebraicGeometry.Space.IsPullbackDefined B S hS (Stacks.AlgebraicGeometry.Space.blowUpAlongHom' Z P hcU hcR hcRR) Z :=
+  Stacks.AlgebraicGeometry.Space.isPullbackDefined_blowUpAlongHom' Z P hcU hcR hcRR
     (Stacks.Blowup.isEffectiveCartierDivisor_comap_relativeProjToBase_of_iso _ e he)
 
 /-- **The membership half of Stacks 085U.**  The exceptional divisor `b⁻¹(Z)` of the blowing up
@@ -302,10 +302,10 @@ Finality, the other half of Tag 085U, is
 `AlgebraicGeometry.Space.isBlowupAlong_blowUpAlongHom'`, which is where Tag 085U is registered:
 this statement is `AlgebraicGeometry.Space.IsBlowupAlong.isPullbackDefined` of it, so it carries
 no tag of its own. -/
-theorem isEffectiveCartierDivisor_exceptionalDivisor' :
-    IsEffectiveCartierDivisor B S hS (blowUpAlong' Z P hcU hcR hcRR)
-      (exceptionalDivisor' Z P hcU hcR hcRR) :=
-  isPullbackDefined_blowUpAlongHom' Z P hcU hcR hcRR
+theorem _root_.Stacks.AlgebraicGeometry.Space.isEffectiveCartierDivisor_exceptionalDivisor' :
+    Stacks.AlgebraicGeometry.Space.IsEffectiveCartierDivisor B S hS (Stacks.AlgebraicGeometry.Space.blowUpAlong' Z P hcU hcR hcRR)
+      (Stacks.AlgebraicGeometry.Space.exceptionalDivisor' Z P hcU hcR hcRR) :=
+  Stacks.AlgebraicGeometry.Space.isPullbackDefined_blowUpAlongHom' Z P hcU hcR hcRR
     (Stacks.Blowup.isCartierOver_relativeProjToBase_reesSituation _)
 
 end AlgebraicGeometry.Space

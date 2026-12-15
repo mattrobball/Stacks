@@ -132,15 +132,17 @@ analogue of Stacks 08KS.
 * [Stacks Project, Tag 080E](https://stacks.math.columbia.edu/tag/080E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {A X A' X'' : AlgebraicSpaces B S hS} (f : X ⟶ A) (b : A' ⟶ A)
   (Z : ClosedSubspaces B S hS A.obj) (b'' : X'' ⟶ X)
@@ -396,3 +398,4 @@ end Constructed
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -47,6 +47,7 @@ points, because `TopCat.Presheaf.germ_stalkSpecializes` is then available to com
 * [Stacks Project, Tag 02JU](https://stacks.math.columbia.edu/tag/02JU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -54,68 +55,69 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- A dominant morphism of integral schemes carries the generic point to the generic point. -/
-lemma genericPoint_eq_of_isDominant (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y] [IsDominant f] :
+lemma genericPoint_eq_of_isDominant (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant f] :
     f (genericPoint X) = genericPoint Y :=
-  (tfae_isDominant_of_isIntegral f).out 1 2 |>.mp ‹IsDominant f›
+  (tfae_isDominant_of_isIntegral f).out 1 2 |>.mp ‹AlgebraicGeometry.IsDominant f›
 
 /-- The image of the generic point of `X` under a dominant morphism of integral schemes
 specializes to the generic point of `Y` — indeed equals it. -/
-lemma specializes_genericPoint_of_isDominant (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y]
-    [IsDominant f] : f (genericPoint X) ⤳ genericPoint Y := by
+lemma specializes_genericPoint_of_isDominant (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.IsDominant f] : f (genericPoint X) ⤳ genericPoint Y := by
   rw [genericPoint_eq_of_isDominant f]
 
 /-- The map `R(Y) → R(X)` on function fields induced by a dominant morphism of integral
 schemes. -/
 @[ega "I 8.2.7", ega "II 6.3.9", ega "II 6.4.9" "partial"]
-noncomputable def Scheme.Hom.functionFieldMap (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y]
-    [IsDominant f] : Y.functionField ⟶ X.functionField :=
+noncomputable def Scheme.Hom.functionFieldMap (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.IsDominant f] : Y.functionField ⟶ X.functionField :=
   Y.presheaf.stalkSpecializes (specializes_genericPoint_of_isDominant f) ≫
     f.stalkMap (genericPoint X)
 
 /-- `functionFieldMap` computes on germs at the generic point. -/
 @[reassoc]
-lemma Scheme.Hom.germ_functionFieldMap (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y]
-    [IsDominant f] {U : Y.Opens} {V : X.Opens} (hVU : V ≤ f ⁻¹ᵁ U)
+lemma Scheme.Hom.germ_functionFieldMap (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.IsDominant f] {U : Y.Opens} {V : X.Opens} (hVU : V ≤ f ⁻¹ᵁ U)
     (hU : genericPoint Y ∈ U) (hV : genericPoint X ∈ V) :
-    Y.presheaf.germ U (genericPoint Y) hU ≫ f.functionFieldMap =
+    Y.presheaf.germ U (genericPoint Y) hU ≫ (functionFieldMap f) =
       f.appLE U V hVU ≫ X.presheaf.germ V (genericPoint X) hV := by
   rw [Scheme.Hom.functionFieldMap, ← Category.assoc, Y.presheaf.germ_stalkSpecializes,
-    f.germ_stalkMap, Scheme.Hom.appLE, Category.assoc, X.presheaf.germ_res]
+    f.germ_stalkMap, AlgebraicGeometry.Scheme.Hom.appLE, Category.assoc, X.presheaf.germ_res]
 
 /-- `functionFieldMap` is compatible with the maps from section rings into the function
 fields. -/
-lemma Scheme.Hom.functionFieldMap_germToFunctionField (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y]
-    [IsDominant f] {U : Y.Opens} {V : X.Opens} (hVU : V ≤ f ⁻¹ᵁ U) [Nonempty U] [Nonempty V]
+lemma Scheme.Hom.functionFieldMap_germToFunctionField (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.IsDominant f] {U : Y.Opens} {V : X.Opens} (hVU : V ≤ f ⁻¹ᵁ U) [Nonempty U] [Nonempty V]
     (a : Γ(Y, U)) :
-    f.functionFieldMap (Y.germToFunctionField U a) =
+    (functionFieldMap f (Y.germToFunctionField U a)) =
       X.germToFunctionField V (f.appLE U V hVU a) :=
-  congr($(f.germ_functionFieldMap hVU _ _) a)
+  congr($((germ_functionFieldMap f hVU _ _)) a)
 
 /-- The function field extension of a dominant morphism of integral schemes has the same
 transcendence degree as the extension of section rings over any pair of affine opens
 `V ⊆ f⁻¹(U)`. -/
-theorem trdeg_functionField_eq_trdeg_appLE (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y]
-    [IsDominant f] {U : Y.Opens} {V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
+theorem trdeg_functionField_eq_trdeg_appLE (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.IsDominant f] {U : Y.Opens} {V : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
     (hVU : V ≤ f ⁻¹ᵁ U) [Nonempty U] [Nonempty V] :
-    letI : Algebra Y.functionField X.functionField := f.functionFieldMap.hom.toAlgebra
+    letI : Algebra Y.functionField X.functionField := (Scheme.Hom.functionFieldMap f).hom.toAlgebra
     letI : Algebra Γ(Y, U) Γ(X, V) := (f.appLE U V hVU).hom.toAlgebra
     Algebra.trdeg Y.functionField X.functionField = Algebra.trdeg Γ(Y, U) Γ(X, V) := by
-  let : Algebra Y.functionField X.functionField := f.functionFieldMap.hom.toAlgebra
+  let : Algebra Y.functionField X.functionField := (Scheme.Hom.functionFieldMap f).hom.toAlgebra
   let : Algebra Γ(Y, U) Γ(X, V) := (f.appLE U V hVU).hom.toAlgebra
   let : Algebra Γ(Y, U) X.functionField :=
     (f.appLE U V hVU ≫ X.germToFunctionField V).hom.toAlgebra
   have : IsScalarTower Γ(Y, U) Γ(X, V) X.functionField := .of_algebraMap_eq' rfl
   have : IsScalarTower Γ(Y, U) Y.functionField X.functionField :=
-    .of_algebraMap_eq fun a => (f.functionFieldMap_germToFunctionField hVU a).symm
-  have := functionField_isFractionRing_of_isAffineOpen Y U hU
-  have := functionField_isFractionRing_of_isAffineOpen X V hV
-  have := IsIntegral.component_integral (X := Y) U
-  have := IsIntegral.component_integral (X := X) V
-  have hinj := ((tfae_isDominant_of_isIntegral f).out 1 4).mp ‹IsDominant f›
+    .of_algebraMap_eq fun a => ((Scheme.Hom.functionFieldMap_germToFunctionField f hVU a)).symm
+  have := AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen Y U hU
+  have := AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen X V hV
+  have := AlgebraicGeometry.IsIntegral.component_integral (X := Y) U
+  have := AlgebraicGeometry.IsIntegral.component_integral (X := X) V
+  have hinj := ((tfae_isDominant_of_isIntegral f).out 1 4).mp ‹AlgebraicGeometry.IsDominant f›
   have : FaithfulSMul Γ(Y, U) Γ(X, V) :=
     (faithfulSMul_iff_algebraMap_injective _ _).mpr
       (hinj ⟨V, hV⟩ ⟨U, hU⟩ inferInstance inferInstance hVU)
@@ -124,3 +126,4 @@ theorem trdeg_functionField_eq_trdeg_appLE (f : X ⟶ Y) [IsIntegral X] [IsInteg
 end AlgebraicGeometry
 
 end
+end Stacks

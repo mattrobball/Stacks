@@ -45,16 +45,18 @@ that presentation. Both agree with the corresponding modules of an *arbitrary* p
 * [Stacks Project, Tag 07BN](https://stacks.math.columbia.edu/tag/07BN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
 
 namespace Algebra.Extension
+open scoped _root_.Algebra _root_.Algebra.Extension
 
 universe w u v
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
-  (P : Extension.{w} R S)
+  (P : Algebra.Extension.{w} R S)
 
 /-- **The cokernel of the differential of `NL(α)` is `Ω[S⁄R]`, for every presentation.** The
 three-term sequence `I/I² → Ω_{P/R} ⊗_P S → Ω[S⁄R] → 0` is exact with surjective last map, so
@@ -124,3 +126,4 @@ public theorem annihilator_homology_zero_eq :
 end NaiveCotangent
 
 end
+end Stacks

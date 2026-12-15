@@ -137,7 +137,7 @@ coefficients vanish, since a cycle of delta-dimension `m - 1` on a scheme of del
 is concentrated on the points of codimension one. The two cycles are of course *not* equal: `b`
 is a coordinate at `z` only, and a different point calls for a different coordinate. -/
 theorem meromorphicDivisorCycle_apply_eq_principalDivisorCycle_apply (C : ChowSituation.{u})
-    {A : Scheme.{u}} (q : A ⟶ C.S) [LocallyOfFiniteType q] [IsIntegral A]
+    {A : Scheme.{u}} (q : A ⟶ C.S) [LocallyOfFiniteType q] [AlgebraicGeometry.IsIntegral A]
     [IsLocallyNoetherian A] {m : ℤ} (hm : schemeDeltaDimension C q = (m : EInt)) (M : A.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible A.presheaf A.ringCatSheaf.property M]
     (t : M.presheaf.stalk (genericPoint A)) {b : A.functionField} {z : A}
@@ -149,19 +149,19 @@ theorem meromorphicDivisorCycle_apply_eq_principalDivisorCycle_apply (C : ChowSi
         AlgebraicCycle A ℤ) z := rfl
   rw [hval, principalDivisorCycle_apply]
   by_cases hco : coheight z = 1
-  · have hgen : (PrimeDivisor.ofCoheightOne z hco).genericPoint = z :=
-      PrimeDivisor.genericPoint_ofCoheightOne z hco
+  · have hgen : (AlgebraicGeometry.PrimeDivisor.ofCoheightOne z hco).genericPoint = z :=
+      AlgebraicGeometry.PrimeDivisor.genericPoint_ofCoheightOne z hco
     have h1 := meromorphicDivisorCycle_genericPoint C q hm
-      (isTrivializedNear_of_isInvertible M) t (PrimeDivisor.ofCoheightOne z hco)
-    have hb' : IsCoordinateAt M (PrimeDivisor.ofCoheightOne z hco).genericPoint t b := by
+      (isTrivializedNear_of_isInvertible M) t (AlgebraicGeometry.PrimeDivisor.ofCoheightOne z hco)
+    have hb' : IsCoordinateAt M (AlgebraicGeometry.PrimeDivisor.ofCoheightOne z hco).genericPoint t b := by
       rw [hgen]; exact hb
     have h2 := orderOfVanishing_eq (L := M)
-      (isTrivializedNear_of_isInvertible M (PrimeDivisor.ofCoheightOne z hco).genericPoint) hb'
+      (isTrivializedNear_of_isInvertible M (AlgebraicGeometry.PrimeDivisor.ofCoheightOne z hco).genericPoint) hb'
     rw [hgen] at h1 h2
     rw [h1, h2]
   · rw [Scheme.ord_eq_zero_of_coheight_neq_one hco b]
     exact meromorphicDivisorCycle_eq_zero C q hm (isTrivializedNear_of_isInvertible M) t z
-      fun Z hZ ↦ hco (hZ ▸ PrimeDivisor.coheight_genericPoint Z)
+      fun Z hZ ↦ hco (hZ ▸ AlgebraicGeometry.PrimeDivisor.coheight_genericPoint Z)
 
 /-! ### Stacks 0EPJ -/
 
@@ -185,7 +185,7 @@ cycles, and at a fixed point of `X` only finitely many components contribute. -/
 @[stacks 0EPJ]
 theorem flatPullback_meromorphicDivisor_eq_sum_components (C : ChowSituation.{u})
     {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S)
-    [LocallyOfFiniteType sY] [IsIntegral Y] (f : X ⟶ Y) [LocallyOfFiniteType f] [Flat f]
+    [LocallyOfFiniteType sY] [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ Y) [LocallyOfFiniteType f] [Flat f]
     (hbase : f ≫ sY = sX) (r : ℕ) (hf : AlgebraicGeometry.RelativeDimension f r) {n : ℤ}
     (hY : schemeDeltaDimension C sY = (n : EInt)) (L : Y.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L]
@@ -195,7 +195,7 @@ theorem flatPullback_meromorphicDivisor_eq_sum_components (C : ChowSituation.{u}
         (meromorphicDivisorCycleOfInvertible C sY hY L s).val).val x =
       ∑ᶠ W : irreducibleComponents X,
         (cycleAssociatedToClosedSubscheme C sX (𝟙 X) (n + (r : ℤ))).val W.property.1.genericPoint *
-          (letI : IsIntegral (integralComponentAt W.property.1.genericPoint).subscheme :=
+          (letI : AlgebraicGeometry.IsIntegral (integralComponentAt W.property.1.genericPoint).subscheme :=
              isIntegral_integralComponentAt _
            letI : IsLocallyNoetherian (integralComponentAt W.property.1.genericPoint).subscheme :=
              LocallyOfFiniteType.isLocallyNoetherian
@@ -230,7 +230,7 @@ theorem flatPullback_meromorphicDivisor_eq_sum_components (C : ChowSituation.{u}
   rw [hleft, hEPH]
   -- and the right hand sides agree component by component
   refine finsum_congr fun W ↦ ?_
-  let : IsIntegral (integralComponentAt W.property.1.genericPoint).subscheme :=
+  let : AlgebraicGeometry.IsIntegral (integralComponentAt W.property.1.genericPoint).subscheme :=
     isIntegral_integralComponentAt _
   let : IsLocallyNoetherian (integralComponentAt W.property.1.genericPoint).subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian

@@ -20,13 +20,15 @@ all `S`-schemes, is then locally surjective for the fppf topology.
   gives local surjectivity of the map on restricted functors of points.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A flat, locally finitely presented and surjective morphism of `S`-schemes induces a
 locally surjective map of functors of points on the big fppf site over `S`. -/
@@ -36,3 +38,4 @@ alias isLocallySurjective_pointsMap_of_flat_locallyOfFinitePresentation_surjecti
 end AlgebraicGeometry
 
 end
+end Stacks

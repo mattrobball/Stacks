@@ -50,15 +50,17 @@ fail to elaborate. The abelian structure used is Mathlib's, at the pinned univer
 * [Stacks Project, Tag 08HE](https://stacks.math.columbia.edu/tag/08HE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u d d'
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   [HasDerivedCategory.{d} (_root_.SheafOfModules.{u} S.ringCatSheaf)]
   [HasDerivedCategory.{d'} (_root_.SheafOfModules.{u} (structureSheaf B S hS))]
 
@@ -67,18 +69,19 @@ variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 finite type on the small Zariski site. -/
 public theorem isFiniteTypeOnSite_homology_of_isFiniteTypeOnSite_homology_associatedModule
     (E : DerivedCategory (_root_.SheafOfModules.{u} S.ringCatSheaf)) (n : ℤ)
-    (hft : _root_.SheafOfModules.IsFiniteTypeOnSite
+    (hft : SheafOfModules.IsFiniteTypeOnSite
       ((DerivedCategory.homologyFunctor (_root_.SheafOfModules.{u} (structureSheaf B S hS)) n).obj
         ((associatedModuleOfSheaf B S hS).mapDerivedCategory.obj E))) :
-    _root_.SheafOfModules.IsFiniteTypeOnSite
+    SheafOfModules.IsFiniteTypeOnSite
       ((DerivedCategory.homologyFunctor (_root_.SheafOfModules.{u} S.ringCatSheaf) n).obj E) := by
-  have hpull : _root_.SheafOfModules.IsFiniteTypeOnSite
+  have hpull : SheafOfModules.IsFiniteTypeOnSite
       ((associatedModule B S hS).obj
         ((DerivedCategory.homologyFunctor (_root_.SheafOfModules.{u} S.ringCatSheaf) n).obj E)) :=
     Stacks.SheafOfModules.FiniteTypeTransport.isFiniteTypeOnSite_of_iso
-      (((associatedModuleOfSheaf B S hS).mapDerivedCategoryHomologyIso n).app E) hft
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (associatedModuleOfSheaf B S hS) n)).app E) hft
   exact isFiniteTypeOnSite_of_associatedModule B S hS _ hpull
 
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -42,19 +42,21 @@ along a morphism of affine charts is `AlgebraicGeometry.Space.exists_basis_restr
 * [Stacks Project, Tag 01CK](https://stacks.math.columbia.edu/tag/01CK)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u u₁ v₁
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### The comparison morphism attached to a basis -/
@@ -88,16 +90,16 @@ private theorem sliceFreeComparison_app_single (G : Modules.{u, u} B S hS F hF)
 chart below.** -/
 private theorem bijective_sliceFreeComparison_app (G : Modules.{u, u} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G) (U : SmallEtale B S hS F)
-    (hU : IsAffine (chartScheme U)) {I : Type u}
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) {I : Type u}
     (b : Module.Basis I (chartRing B S hS F hF U) (G.val.obj (op U)))
-    (V : Over U) (hV : IsAffine (chartScheme V.left)) :
+    (V : Over U) (hV : AlgebraicGeometry.IsAffine (chartScheme V.left)) :
     Function.Bijective
       ((sliceFreeComparison B S hS F hF G U (fun i => b i)).val.app (op V)).hom := by
   classical
   have hfs : Function.Bijective (Stacks.Sites.freeSectionsMap
       (R := SmallEtale.sliceRingSheaf B S hS F hF U) I (op V)).hom :=
     Stacks.Sites.bijective_freeSectionsMap I V
-      (GrothendieckTopology.isQuasiCompactObject_over _ V
+      (CategoryTheory.GrothendieckTopology.isQuasiCompactObject_over _ V
         (isQuasiCompactObject_of_isAffine B S hS F V.left hV))
   obtain ⟨b'', hb''⟩ := exists_basis_restrict G hG hU hV V.hom b
   let b' : Module.Basis I ((SmallEtale.sliceRingSheaf B S hS F hF U).obj.obj (op V))
@@ -142,7 +144,7 @@ include hF in
 isomorphism, for a module cartesian on affine charts. -/
 private theorem isIso_sliceFreeComparison (G : Modules.{u, u} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G) (U : SmallEtale B S hS F)
-    (hU : IsAffine (chartScheme U)) {I : Type u}
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) {I : Type u}
     (b : Module.Basis I (chartRing B S hS F hF U) (G.val.obj (op U))) :
     IsIso (sliceFreeComparison B S hS F hF G U (fun i => b i)) :=
   SmallEtale.isIso_of_bijective_app_of_isAffine B S hS F hF U _ fun V hV =>
@@ -154,7 +156,7 @@ private theorem isIso_sliceFreeComparison (G : Modules.{u, u} B S hS F hF)
 free on the slice at `T`**, on the same index type. -/
 theorem nonempty_iso_free_over_of_basis (G : Modules.{u, u} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G) (T : SmallEtale B S hS F)
-    (hT : IsAffine (chartScheme T)) {I : Type u}
+    (hT : AlgebraicGeometry.IsAffine (chartScheme T)) {I : Type u}
     (b : Module.Basis I (chartRing B S hS F hF T) (G.val.obj (op T))) :
     Nonempty (G.over T ≅ SheafOfModules.free (R := SmallEtale.sliceRingSheaf B S hS F hF T) I) :=
   have := isIso_sliceFreeComparison B S hS F hF G hG T hT b
@@ -168,7 +170,7 @@ sections of the free module. -/
 noncomputable def basisOfIsoFreeOver (G : Modules.{u, u} B S hS F hF) (T : SmallEtale B S hS F)
     {I : Type u}
     (e : G.over T ≅ SheafOfModules.free (R := SmallEtale.sliceRingSheaf B S hS F hF T) I)
-    (V : Over T) (hV : IsAffine (chartScheme V.left)) :
+    (V : Over T) (hV : AlgebraicGeometry.IsAffine (chartScheme V.left)) :
     Module.Basis I ((SmallEtale.sliceRingSheaf B S hS F hF T).obj.obj (op V))
       ((SmallEtale.sliceModule B S hS F hF T G).val.obj (op V)) :=
   (Finsupp.basisSingleOne (ι := I)
@@ -176,7 +178,7 @@ noncomputable def basisOfIsoFreeOver (G : Modules.{u, u} B S hS F hF) (T : Small
     ((LinearEquiv.ofBijective (Stacks.Sites.freeSectionsMap
         (R := SmallEtale.sliceRingSheaf B S hS F hF T) I (op V)).hom
       (Stacks.Sites.bijective_freeSectionsMap I V
-        (GrothendieckTopology.isQuasiCompactObject_over _ V
+        (CategoryTheory.GrothendieckTopology.isQuasiCompactObject_over _ V
           (isQuasiCompactObject_of_isAffine B S hS F V.left hV)))).trans
       ((SheafOfModules.forget _ ⋙ PresheafOfModules.evaluation _ (op V)).mapIso
         e.symm).toLinearEquiv)
@@ -186,7 +188,7 @@ the tautological sections of the free module. -/
 theorem basisOfIsoFreeOver_apply (G : Modules.{u, u} B S hS F hF) (T : SmallEtale B S hS F)
     {I : Type u}
     (e : G.over T ≅ SheafOfModules.free (R := SmallEtale.sliceRingSheaf B S hS F hF T) I)
-    (V : Over T) (hV : IsAffine (chartScheme V.left)) (i : I) :
+    (V : Over T) (hV : AlgebraicGeometry.IsAffine (chartScheme V.left)) (i : I) :
     basisOfIsoFreeOver B S hS F hF G T e V hV i =
       PresheafOfModules.sections.eval
         (SheafOfModules.sectionsMap e.inv (SheafOfModules.freeSection i)) (op V) := by
@@ -206,7 +208,7 @@ the sections over every affine chart above `T`.** -/
 theorem nonempty_basis_of_iso_free_over (G : Modules.{u, u} B S hS F hF) (T : SmallEtale B S hS F)
     {I : Type u}
     (e : G.over T ≅ SheafOfModules.free (R := SmallEtale.sliceRingSheaf B S hS F hF T) I)
-    (V : Over T) (hV : IsAffine (chartScheme V.left)) :
+    (V : Over T) (hV : AlgebraicGeometry.IsAffine (chartScheme V.left)) :
     Nonempty (Module.Basis I ((SmallEtale.sliceRingSheaf B S hS F hF T).obj.obj (op V))
       ((SmallEtale.sliceModule B S hS F hF T G).val.obj (op V))) :=
   ⟨basisOfIsoFreeOver B S hS F hF G T e V hV⟩
@@ -219,7 +221,7 @@ cartesian on affine charts, becomes an isomorphism on the slice at `T` as soon a
 on the sections over `T`.** -/
 theorem isIso_over_map_of_bijective_app {M N : Modules.{u, u} B S hS F hF} (φ : M ⟶ N)
     (hN : IsCartesianOnAffineCharts N) (T : SmallEtale B S hS F)
-    (hT : IsAffine (chartScheme T)) {I : Type u}
+    (hT : AlgebraicGeometry.IsAffine (chartScheme T)) {I : Type u}
     (e : M.over T ≅ SheafOfModules.free (R := SmallEtale.sliceRingSheaf B S hS F hF T) I)
     (hφ : Function.Bijective (φ.val.app (op T)).hom) :
     IsIso ((SheafOfModules.overFunctor
@@ -349,3 +351,4 @@ theorem isFiniteLocallyFreeOnSite_of_coversTop_iso_free (M : Modules.{u, u} B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -63,6 +63,7 @@ clopen, and the quasi-compact opens form a topological basis, so `T₀` forces t
 
 @[expose] public section
 
+namespace Stacks
 open Topology
 
 variable {X : Type*} [TopologicalSpace X]
@@ -223,3 +224,4 @@ Stacks 0905. -/
 theorem profinite_iff_t2 [SpectralSpace X] :
     (T2Space X ∧ TotallyDisconnectedSpace X) ↔ T2Space X :=
   ⟨And.left, fun h => ⟨h, @totallyDisconnectedSpace_of_t2 X _ _ h⟩⟩
+end Stacks

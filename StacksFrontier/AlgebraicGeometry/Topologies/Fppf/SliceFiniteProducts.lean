@@ -36,15 +36,17 @@ of points of the scheme over `S` that it names.
   an object of the site belongs to the site.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The comparison functor to schemes over `S` preserves the final object.** The final object
 of either slice is the identity of its base, and the comparison functor sends the identity of
@@ -115,3 +117,4 @@ def bigFppfOverRestrictedYonedaIso (W : BigFppfOver B S hS) :
 end AlgebraicGeometry
 
 end
+end Stacks

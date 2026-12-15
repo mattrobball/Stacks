@@ -152,7 +152,7 @@ theorem isCompatTriple_of_values {ι : ℕ → Type*} (s : ∀ m, ι m → Γ(�
       refine (hom_app_map _ hW₁ _).trans ?_
       exact congrArg (((Scheme.Modules.pullback t).obj ((Scheme.Modules.pullback g₂).obj
           (𝓑.piece (m : ℤ)))).presheaf.map (homOfLE hW₁).op).hom
-        (Scheme.Modules.pullbackComp_inv_unit t g₂ _ ⊤ (s m i))
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp_inv_unit t g₂ _ ⊤ (s m i))
     have v2 : ((Scheme.Modules.pullback t).map (ψ₂.app (m : ℤ))).app (g₁ ⁻¹ᵁ ⊤)
         (((Scheme.Modules.pullback t).obj ((Scheme.Modules.pullback g₂).obj
           (𝓑.piece (m : ℤ)))).presheaf.map (homOfLE hW₁).op

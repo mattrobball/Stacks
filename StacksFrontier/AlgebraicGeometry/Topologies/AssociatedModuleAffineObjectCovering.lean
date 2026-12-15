@@ -160,7 +160,7 @@ namespace AlgebraicGeometry.Scheme
 precoverage is `AlgebraicGeometry.Scheme.propQCPrecoverage @AlgebraicGeometry.Flat`, whose second
 factor is an intersection with the jointly surjective precoverage; generating a topology is
 monotone. -/
-public theorem fpqcTopology_le_jointlySurjectiveTopology :
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.fpqcTopology_le_jointlySurjectiveTopology :
     Scheme.fpqcTopology.{u} ≤ Scheme.jointlySurjectiveTopology.{u} := by
   rw [Scheme.jointlySurjectiveTopology_eq_toGrothendieck_jointlySurjectivePretopology]
   change Scheme.fpqcTopology ≤
@@ -171,10 +171,10 @@ public theorem fpqcTopology_le_jointlySurjectiveTopology :
 
 /-- **An fpqc covering sieve of schemes is jointly surjective**: every point of the base is in the
 image of one of its arrows. -/
-public theorem exists_mem_arrows_of_mem_fpqcTopology {X : Scheme.{u}} {R : Sieve X}
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.exists_mem_arrows_of_mem_fpqcTopology {X : Scheme.{u}} {R : Sieve X}
     (hR : R ∈ Scheme.fpqcTopology.{u} X) (x : X) :
     ∃ (Z : Scheme.{u}) (g : Z ⟶ X), R.arrows g ∧ x ∈ Set.range g.base := by
-  have hcov := fpqcTopology_le_jointlySurjectiveTopology _ hR
+  have hcov := Stacks.AlgebraicGeometry.Scheme.fpqcTopology_le_jointlySurjectiveTopology _ hR
   rw [Scheme.mem_jointlySurjectiveTopology_iff_jointlySurjectivePretopology] at hcov
   change R.arrows ∈ Scheme.jointlySurjectivePrecoverage X at hcov
   rw [Presieve.mem_comap_jointlySurjectivePrecoverage_iff] at hcov
@@ -216,7 +216,7 @@ public theorem not_coverByImage_isAffine_mem_toGrothendieck
   intro hmem
   have hpush :=
     (coverPreserving_toScheme_of_mem_fpqcPrecoverage K toOver hfpqc).cover_preserve hmem
-  obtain ⟨Z, g, hg, hx⟩ := Scheme.exists_mem_arrows_of_mem_fpqcTopology hpush x
+  obtain ⟨Z, g, hg, hx⟩ := AlgebraicGeometry.Scheme.exists_mem_arrows_of_mem_fpqcTopology hpush x
   obtain ⟨W, q, k, hq, rfl⟩ := hg
   obtain ⟨⟨⟨Y, hY⟩, l, h, -⟩⟩ := hq
   obtain ⟨z, -⟩ := hx

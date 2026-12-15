@@ -334,7 +334,7 @@ def linearOfHom : Linear R (SheafOfModules.{w} (ringSheaf J O)) :=
   letI : Linear ↥(Stacks.Cohomology.SiteModules.GlobalSectionRing (ringSheaf J O))
       (SheafOfModules.{w} (ringSheaf J O)) :=
     Stacks.Cohomology.SiteModules.linearSheafOfModules (ringSheaf J O)
-  Linear.ofRingHom (globalSectionRingHomOfHom R J O θ)
+  CategoryTheory.Linear.ofRingHom (globalSectionRingHomOfHom R J O θ)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- **`𝓕 ⊗_R (-)` is `R`-linear**, in the form taking a morphism of presheaves of rings. -/

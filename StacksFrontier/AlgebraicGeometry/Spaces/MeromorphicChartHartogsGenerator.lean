@@ -67,23 +67,25 @@ affineness.
 * [Stacks Project, Tag 0EPX](https://stacks.math.columbia.edu/tag/0EPX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Order
+open _root_.CategoryTheory Opposite _root_.Order
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 attribute [local instance] nonempty_top_chartScheme
 attribute [local instance] chartMeromorphicFunctionAlgebra chartFunctionFieldAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (L : Modules.{u, u} B S hS X.obj X.property)
     (V : SmallEtale B S hS X.obj)
     (e : (W : SmallEtale B S hS X.obj) → (W ⟶ V) → L.val.obj (op W))
@@ -170,9 +172,9 @@ to a global section whose germ at the generic point is `1`, and the germ of an i
 injective, so their product is `1`. -/
 theorem exists_isUnit_chartRatio_of_forall_ord_eq_zero
     [AlgebraicGeometry.IsIntegral (chartScheme V)]
-    [IsLocallyNoetherian (chartScheme V)]
+    [AlgebraicGeometry.IsLocallyNoetherian (chartScheme V)]
     [AlgebraicGeometry.IsNormal (chartScheme V)]
-    (hV : IsAffine (chartScheme V))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (hne : chartRatio B S hS X.obj X.property L V e hcompat hfree t ≠ 0)
     (h0 : ∀ z : chartScheme V, coheight z = 1 →
       (chartScheme V).ord (chartMeromorphicFunctionFieldEquiv B S hS X hwa hfin V hV
@@ -189,12 +191,12 @@ theorem exists_isUnit_chartRatio_of_forall_ord_eq_zero
       (chartScheme V).ord (chartMeromorphicFunctionFieldEquiv B S hS X hwa hfin V hV
         (chartRatio B S hS X.obj X.property L V e hcompat hfree t))⁻¹ z = 0 := by
     intro z hz
-    rw [Scheme.ord_inv, h0 z hz, neg_zero]
+    rw [AlgebraicGeometry.Scheme.ord_inv, h0 z hz, neg_zero]
   obtain ⟨a, ha⟩ := exists_globalSection_of_forall_ord_eq_zero (X := chartScheme V) hz0 h0
   obtain ⟨b, hb⟩ :=
     exists_globalSection_of_forall_ord_eq_zero (X := chartScheme V) (inv_ne_zero hz0) h0inv
   have hab : a * b = 1 := by
-    refine germ_injective_of_isIntegral (X := chartScheme V) (U := ⊤)
+    refine AlgebraicGeometry.germ_injective_of_isIntegral (X := chartScheme V) (U := ⊤)
       (genericPoint (chartScheme V)) trivial ?_
     rw [map_mul, ha, hb, map_one, mul_inv_cancel₀ hz0]
   refine ⟨a, IsUnit.of_mul_eq_one b hab,
@@ -215,9 +217,9 @@ is the identification of the two ratios, which supplies `h0` through
 `AlgebraicGeometry.Space.PrimeDivisor.ord_chart_eq_zero_of_isUnit_of_etaleFractionRing_eq`. -/
 theorem generatesOnChart_of_forall_ord_eq_zero
     [AlgebraicGeometry.IsIntegral (chartScheme V)]
-    [IsLocallyNoetherian (chartScheme V)]
+    [AlgebraicGeometry.IsLocallyNoetherian (chartScheme V)]
     [AlgebraicGeometry.IsNormal (chartScheme V)]
-    (hV : IsAffine (chartScheme V))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (hne : chartRatio B S hS X.obj X.property L V e hcompat hfree t ≠ 0)
     (h0 : ∀ z : chartScheme V, coheight z = 1 →
       (chartScheme V).ord (chartMeromorphicFunctionFieldEquiv B S hS X hwa hfin V hV
@@ -241,7 +243,7 @@ injective, which forces `1 = 0` in `𝒦_X(V)`. But over an integral affine char
 function field of the chart scheme by Stacks 0EN6, part (2)
 (`AlgebraicGeometry.Space.chartMeromorphicFunctionFieldEquiv`), and that is a field. -/
 theorem chartRatio_ne_zero_of_isRegularMeromorphicSection
-    [AlgebraicGeometry.IsIntegral (chartScheme V)] (hV : IsAffine (chartScheme V))
+    [AlgebraicGeometry.IsIntegral (chartScheme V)] (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (hreg : IsRegularMeromorphicSection.{u, u} B S hS X.obj X.property L t) :
     chartRatio B S hS X.obj X.property L V e hcompat hfree t ≠ 0 := by
   intro h
@@ -279,3 +281,4 @@ theorem chartRatio_ne_zero_of_isRegularMeromorphicSection
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -59,7 +59,8 @@ the final four results part (5).
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
@@ -67,7 +68,7 @@ namespace AlgebraicGeometry
 
 /-- The fibre product of a morphism with the identity is the source of the morphism. -/
 private noncomputable def identityTargetPullbackIso {U R : Scheme.{u}}
-    (t : R ⟶ U) : pullback (𝟙 U) t ≅ R :=
+    (t : R ⟶ U) : Limits.pullback (𝟙 U) t ≅ R :=
   asIso (pullback.snd (𝟙 U) t)
 
 /-- `identityTargetPullbackIso` carries the morphism to the first projection. -/
@@ -82,7 +83,7 @@ private noncomputable def sourcePullbackAssocIso {C : Type*} [Category C]
     (t : T ⟶ R) (s : R ⟶ U) (g : W ⟶ U)
     [HasPullback s g] [HasPullback t (pullback.fst s g)]
     [HasPullback (t ≫ s) g] :
-    pullback t (pullback.fst s g) ≅ pullback (t ≫ s) g :=
+    Limits.pullback t (pullback.fst s g) ≅ Limits.pullback (t ≫ s) g :=
   pullbackRightPullbackFstIso s g t
 
 /-- The second projection through `sourcePullbackAssocIso`. -/
@@ -97,7 +98,7 @@ private theorem sourcePullbackAssocIso_hom_snd {C : Type*} [Category C]
 /-- The fibre product of an open immersion with a morphism is the inverse image open. -/
 private noncomputable def targetOpenPullbackIso {X Y : Scheme.{u}}
     (W : Y.Opens) (f : X ⟶ Y) :
-    pullback W.ι f ≅ f ⁻¹ᵁ W := by
+    Limits.pullback W.ι f ≅ f ⁻¹ᵁ W := by
   let V := f ⁻¹ᵁ W
   exact IsOpenImmersion.isoOfRangeEq (pullback.snd W.ι f) V.ι (by
     simp [V, IsOpenImmersion.range_pullbackSnd])
@@ -513,10 +514,10 @@ private theorem restrictionSource_cohenMacaulay_of_targetPreimage {S : Scheme.{u
   let V : G.arrows.left.Opens := G.target.left ⁻¹ᵁ W
   let g : Over.mk (W.ι ≫ G.objects.hom) ⟶ G.objects :=
     Over.homMk (U := Over.mk (W.ι ≫ G.objects.hom)) (V := G.objects) W.ι (by rfl)
-  let A := pullback g G.target
+  let A := Limits.pullback g G.target
   let t := pullback.snd g G.target
   let fV := V.ι ≫ G.source.left
-  let eAcomp : A.left ≅ pullback W.ι G.target.left :=
+  let eAcomp : A.left ≅ Limits.pullback W.ι G.target.left :=
     PreservesPullback.iso (Over.forget S) g G.target
   let eAopen := targetOpenPullbackIso W G.target.left
   let eA : A.left ≅ V := eAcomp ≪≫ eAopen
@@ -549,15 +550,15 @@ private theorem restrictionSource_cohenMacaulay_of_targetPreimage {S : Scheme.{u
     fun y => isLocallyNoetherian_fiber_pullback fA W.ι hfA y
   have hcmQ : Scheme.Hom.IsCohenMacaulay (pullback.snd fA W.ι) hfQ :=
     fun x => isCohenMacaulayAt_pullback fA W.ι hfA x (hcmA ((pullback.fst fA W.ι).base x))
-  let qOver := pullback fOver g
-  let Q := pullback fA W.ι
+  let qOver := Limits.pullback fOver g
+  let Q := Limits.pullback fA W.ι
   let eQ : qOver.left ≅ Q := by
     change (Over.forget S).obj qOver ≅
-      pullback ((Over.forget S).map fOver) ((Over.forget S).map g)
+      Limits.pullback ((Over.forget S).map fOver) ((Over.forget S).map g)
     simpa [Over.forget_map, fA] using
       (PreservesPullback.iso (Over.forget S) fOver g)
   let eAssoc : restrictionArrows G g ≅ qOver := by
-    change pullback t (pullback.fst G.source g) ≅ pullback fOver g
+    change Limits.pullback t (pullback.fst G.source g) ≅ Limits.pullback fOver g
     exact sourcePullbackAssocIso t G.source g
   let eAssocScheme := (Over.forget S).mapIso eAssoc
   let eP : (restrictionArrows G g).left ≅ Q := eAssocScheme ≪≫ eQ
@@ -673,3 +674,4 @@ public theorem restricted_target_locallyOfFinitePresentation {S : Scheme.{u}}
   exact restrictionTarget_locallyOfFinitePresentation G (cohenMacaulayOpen G).ι
 
 end AlgebraicGeometry
+end Stacks

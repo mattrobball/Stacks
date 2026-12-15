@@ -98,20 +98,20 @@ have the filtration-finiteness vocabulary of
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
-open StacksDraft.StupidTruncation
+open _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.StacksDraft.StupidTruncation
 open Stacks.Cohomology.HypercohomologyEdge.HomologyComparison
 
 universe u
 
 /-- **The brutal truncation filtration is finite in every degree**: in degree `n` the step
 `σ_{≥ n}K^•` already exhausts `K^n`, and the step `σ_{≥ n + 1}K^•` vanishes there. -/
-lemma CochainComplex.stupidTruncationFiltration_isDegreewiseFinite {C : Type*} [Category* C]
+lemma _root_.Stacks.CochainComplex.stupidTruncationFiltration_isDegreewiseFinite {C : Type*} [Category* C]
     [Abelian C] (K : CochainComplex C ℤ) :
-    (CochainComplex.stupidTruncationFiltration K).filtration.IsDegreewiseFinite := by
+    (Stacks.CategoryTheory.Filtration.IsDegreewiseFinite (Stacks.CochainComplex.stupidTruncationFiltration K).filtration) := by
   intro n
   refine ⟨n, n + 1, ?_, ?_⟩
-  · rw [show ((CochainComplex.stupidTruncationFiltration K).filtration.ι.app (op n)).f n =
+  · rw [show ((Stacks.CochainComplex.stupidTruncationFiltration K).filtration.ι.app (op n)).f n =
         (stupidTruncGEXIso K n n le_rfl).hom from ιStupidTruncGE_f K n n le_rfl]
     exact (stupidTruncGEXIso K n n le_rfl).isIso_hom
   · exact CochainComplex.isZero_of_isStrictlyGE
@@ -132,7 +132,7 @@ truncation filtration represents `F^p[-p]`. -/
 def stupidGradedPieceHypercohomologyIso
     (F : CochainComplex (SheafOfModules.{u} (structureSheafRing X)) ℤ) (p q : ℤ) :
     hypercohomology X RΓ
-        ((FilteredObject.gr p).obj (CochainComplex.stupidTruncationFiltration F)) (p + q) ≅
+        ((CategoryTheory.FilteredObject.gr p).obj (CochainComplex.stupidTruncationFiltration F)) (p + q) ≅
       (DerivedCategory.homologyFunctor
           (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤))) (p + q)).obj
         (RΓ.obj (((DerivedCategory.singleFunctor
@@ -193,7 +193,7 @@ structure StupidTruncationSpectralSequence (X : RingedSpace.{u, u})
   /-- Every filtration step is replaced quasi-isomorphically. -/
   replacementMap_step_quasiIso (p : ℤ) : QuasiIso (replacementMap.natTrans.app (op p))
   /-- Every associated graded piece is replaced quasi-isomorphically. -/
-  replacementMap_gr_quasiIso (p : ℤ) : QuasiIso ((FilteredObject.gr p).map replacementMap)
+  replacementMap_gr_quasiIso (p : ℤ) : QuasiIso ((CategoryTheory.FilteredObject.gr p).map replacementMap)
   /-- `E_1^{p, q} = H^{p + q}(X, F^p[-p])`. -/
   e₁IsoShift (p q : ℤ) : Nonempty
     (((globalSectionsSpectralSequence X replacement).page 1 (by omega)).X (p, q) ≅
@@ -215,7 +215,7 @@ abbrev StupidTruncationSpectralSequence.spectralSequence {X : RingedSpace.{u, u}
     {F : CochainComplex (SheafOfModules.{u} (structureSheafRing X)) ℤ}
     (S : StupidTruncationSpectralSequence X F) :
     CohomologicalSpectralSequence (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤))) 1 :=
-  (globalSectionsSpectralSequence X S.replacement).shiftStart (by omega)
+  (CategoryTheory.SpectralSequence.shiftStart (globalSectionsSpectralSequence X S.replacement) (by omega))
 
 /-- Global sections on a ringed space has an everywhere-defined unbounded right-derived functor,
 with its comparison from underived global sections. -/
@@ -248,11 +248,11 @@ def StupidTruncationSpectralSequence.ofFirstPageIso {X : RingedSpace.{u, u}}
     {I : CochainComplex.Filtered (SheafOfModules.{u} (structureSheafRing X))}
     (i : CochainComplex.stupidTruncationFiltration F ⟶ I) (hi : QuasiIso i.hom)
     (hstep : ∀ p : ℤ, QuasiIso (i.natTrans.app (op p)))
-    (hgr : ∀ p : ℤ, QuasiIso ((FilteredObject.gr p).map i))
+    (hgr : ∀ p : ℤ, QuasiIso ((CategoryTheory.FilteredObject.gr p).map i))
     (hfirst : ∀ p q : ℤ, Nonempty
       (((globalSectionsSpectralSequence X I).page 1 (by omega)).X (p, q) ≅
         hypercohomology X RΓ
-          ((FilteredObject.gr p).obj (CochainComplex.stupidTruncationFiltration F)) (p + q))) :
+          ((CategoryTheory.FilteredObject.gr p).obj (CochainComplex.stupidTruncationFiltration F)) (p + q))) :
     StupidTruncationSpectralSequence X F where
   RΓ := RΓ
   α := α
@@ -309,10 +309,10 @@ theorem exists_boundedBelowStupidTruncationSpectralSequence (X : RingedSpace.{u,
     (hF : F.IsStrictlyGE a) :
     ∃ S : StupidTruncationSpectralSequence X F,
       S.replacement.X.IsStrictlyGE a ∧
-      S.replacement.filtration.IsDegreewiseFinite ∧
-      (∀ n : ℤ, (CochainComplex.evalFil S.replacement n).IsFilteredInjective) ∧
+      (CategoryTheory.Filtration.IsDegreewiseFinite S.replacement.filtration) ∧
+      (∀ n : ℤ, (CategoryTheory.FilteredObject.IsFilteredInjective (CochainComplex.evalFil S.replacement n))) ∧
       IsBounded S.spectralSequence ∧
-      SpectralSequence.AbutsTo S.spectralSequence
+      CategoryTheory.SpectralSequence.AbutsTo S.spectralSequence
         (fun n => hypercohomology X S.RΓ F n) := by
   obtain ⟨RΓ, α, hRΓ⟩ := exists_isRightDerivedFunctor_globalSections X
   obtain ⟨I, i, hIge, hIfin, hIfilInj, hgr, hstep, hhom, -, hfirst, hbdd,
@@ -322,7 +322,7 @@ theorem exists_boundedBelowStupidTruncationSpectralSequence (X : RingedSpace.{u,
       (CochainComplex.stupidTruncationFiltration_isDegreewiseFinite F)
   refine ⟨.ofFirstPageIso hRΓ i hhom hstep hgr hfirst,
     hIge, hIfin, hIfilInj, hbdd, ?_⟩
-  exact SpectralSequence.AbutsTo.shiftStart
+  exact CategoryTheory.SpectralSequence.AbutsTo.shiftStart
     (E := globalSectionsSpectralSequence X I) ⟨hinf, Fil, hFil, hFilFinite, hinfIso⟩ (by omega)
 
 /-- The spectral sequence of [Stacks, Tag 0BKK] computed by a filtered K-injective resolution `R`
@@ -332,7 +332,7 @@ abbrev FilteredKInjectiveResolution.spectralSequence {X : RingedSpace.{u, u}}
     {K : CochainComplex.Filtered (SheafOfModules.{u} (structureSheafRing X))}
     (R : FilteredKInjectiveResolution X K) :
     CohomologicalSpectralSequence (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤))) 1 :=
-  (globalSectionsSpectralSequence X R.obj).shiftStart (by omega)
+  (CategoryTheory.SpectralSequence.shiftStart (globalSectionsSpectralSequence X R.obj) (by omega))
 
 /-- **Stacks 0FLK.** Let `F^•` be a complex of `O_X`-modules on a ringed space `X`, filtered by
 its brutal truncations `F^pF^• = σ_{≥ p}F^•`. This filtered complex has a filtered K-injective
@@ -371,7 +371,7 @@ theorem stupidTruncation_filteredKInjectiveResolution_spectralSequence (X : Ring
             (SheafOfModules.{u} (structureSheafRing X)) 0).obj (F.X p))))) ∧
       ∀ a : ℤ, F.IsStrictlyGE a →
         IsBounded R.spectralSequence ∧
-        SpectralSequence.AbutsTo R.spectralSequence (fun n => hypercohomology X RΓ F n) := by
+        CategoryTheory.SpectralSequence.AbutsTo R.spectralSequence (fun n => hypercohomology X RΓ F n) := by
   have := hRΓ
   have : IsGrothendieckAbelian.{u} (SheafOfModules.{u} (structureSheafRing X)) := inferInstance
   refine ⟨?_, fun R => ⟨fun p q => ?_, fun p q => ?_, fun a hF => ?_⟩⟩
@@ -390,7 +390,7 @@ theorem stupidTruncation_filteredKInjectiveResolution_spectralSequence (X : Ring
       (CochainComplex.stupidTruncationFiltration_isDegreewiseFinite F)
     obtain ⟨hzero, hiso⟩ := R₀.hypercohomology_bounds_of_isDegreewiseFinite RΓ α hfin
     obtain ⟨hbdd, Fil, hFil, -, hFilFinite, hinf, hinfIso⟩ := R.converges RΓ α hzero hiso
-    exact ⟨hbdd, SpectralSequence.AbutsTo.shiftStart (E := globalSectionsSpectralSequence X R.obj)
+    exact ⟨hbdd, CategoryTheory.SpectralSequence.AbutsTo.shiftStart (E := globalSectionsSpectralSequence X R.obj)
       ⟨hinf, Fil, hFil, hFilFinite, hinfIso⟩ (by omega)⟩
 
 end Stacks.Cohomology.FilteredComplex

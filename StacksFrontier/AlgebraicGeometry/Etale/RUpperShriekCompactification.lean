@@ -79,19 +79,21 @@ cannot be fixed before the compactification is produced.
 * [Stacks Project, Tag 05K0](https://stacks.math.columbia.edu/tag/05K0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Compactification
 
 variable (B : BigEtaleSite.{u}) (Λ : Type u) [Ring Λ] {X Xbar Y : B.Scheme}
   (j : X ⟶ Xbar) (fbar : Xbar ⟶ Y)
-  [IsOpenImmersion (B.inclusion.map j)] [IsFinite (B.inclusion.map fbar)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] [AlgebraicGeometry.IsFinite (B.inclusion.map fbar)]
   [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X Λ)]
   [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B Xbar Λ)]
   [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B Y Λ)]
@@ -106,7 +108,7 @@ variable (B : BigEtaleSite.{u}) (Λ : Type u) [Ring Λ] {X Xbar Y : B.Scheme}
 functor induced on derived categories by `f̄_*`, which is exact. -/
 def rightDerivedIsoMapDerivedCategoryOfIsFinite :
     RFbar ≅ (etalePushforwardMod B Λ fbar).mapDerivedCategory :=
-  haveI := Functor.isRightDerivedFunctor_mapDerivedCategory_of_exact
+  haveI := CategoryTheory.Functor.isRightDerivedFunctor_mapDerivedCategory_of_exact
     (etalePushforwardMod B Λ fbar)
   Functor.rightDerivedNatIso RFbar (etalePushforwardMod B Λ fbar).mapDerivedCategory α
     (etalePushforwardMod B Λ fbar).mapDerivedCategoryFactorsh.inv
@@ -182,13 +184,13 @@ compactification (made canonical by [Stacks, Tag 0F7I]) and the functor `Rf^!` o
 @[ega "IV 18.12.13" "special case"]
 theorem exists_compactification_rightAdjointIso_moduleRUpperShriekFunctor
     (B : BigEtaleSite.{u}) (Λ : Type u) [Ring Λ] {X Y : B.Scheme} (f : X ⟶ Y)
-    [IsSeparated (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map f)] [QuasiCompact (B.inclusion.map f)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.QuasiCompact (B.inclusion.map f)]
     [CompactSpace Y.obj] [QuasiSeparatedSpace Y.obj]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B Y Λ)] :
     ∃ (Xbar : B.Scheme) (j : X ⟶ Xbar) (fbar : Xbar ⟶ Y)
-      (_ : IsOpenImmersion (B.inclusion.map j)) (_ : IsFinite (B.inclusion.map fbar)),
+      (_ : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)) (_ : AlgebraicGeometry.IsFinite (B.inclusion.map fbar)),
       f = j ≫ fbar ∧
       ∀ [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B Xbar Λ)]
         (RFbar : DerivedCategory (ModuleSheaf.{u, u, u} B Xbar Λ) ⥤
@@ -210,3 +212,4 @@ theorem exists_compactification_rightAdjointIso_moduleRUpperShriekFunctor
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

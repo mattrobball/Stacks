@@ -64,8 +64,8 @@ transform in [Tag 03VH](https://stacks.math.columbia.edu/tag/03VH).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.LAdicTower
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.CategoryTheory.LAdicTower
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -76,19 +76,19 @@ attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
 section Levels
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  {U W : B.Scheme} [IsNoetherian U.obj] [IsNoetherian W.obj] (g : U ⟶ W)
-  (jg : CompactificationOf (Over.mk (B.inclusion.map g)))
+  {U W : B.Scheme} [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian W.obj] (g : U ⟶ W)
+  (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g)))
 
 /-! ### The levels of `R^r g_! G` and the tower `n ↦ R^r g_! G'ₙ` -/
 
@@ -198,7 +198,7 @@ private theorem whiskerRight_comp_eq_nsmul_id {J C D : Type*} [Category* J] [Cat
     [Category* D] [Preadditive C] [Preadditive D] {F G : J ⥤ C} (α : F ⟶ G) (β : G ⟶ F)
     (Φ : C ⥤ D) [Φ.Additive] (k : ℕ) (h : α ≫ β = k • 𝟙 F) :
     Functor.whiskerRight α Φ ≫ Functor.whiskerRight β Φ = k • 𝟙 _ := by
-  rw [← Functor.whiskerRight_comp, h, Functor.whiskerRight_nsmul_of_additive,
+  rw [← Functor.whiskerRight_comp, h, CategoryTheory.Functor.whiskerRight_nsmul_of_additive,
     Functor.whiskerRight_id']
 
 /-- Whiskering on the right by a functor preserves commuting squares of natural transformations. -/
@@ -261,23 +261,23 @@ end Levels
 
 section BaseChange
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  {U W U' V : B.Scheme} [IsNoetherian U.obj] [IsNoetherian W.obj] [IsNoetherian U'.obj]
-  [IsNoetherian V.obj] (g : U ⟶ W)
+  {U W U' V : B.Scheme} [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian W.obj] [AlgebraicGeometry.IsNoetherian U'.obj]
+  [AlgebraicGeometry.IsNoetherian V.obj] (g : U ⟶ W)
   [LocallyOfFiniteType (B.inclusion.map g)] [QuasiCompact (B.inclusion.map g)]
-  [IsSeparated (B.inclusion.map g)] (jg : CompactificationOf (Over.mk (B.inclusion.map g)))
+  [IsSeparated (B.inclusion.map g)] (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g)))
   (g' : U' ⟶ V) [LocallyOfFiniteType (B.inclusion.map g')] [QuasiCompact (B.inclusion.map g')]
-  [IsSeparated (B.inclusion.map g')] (jg' : CompactificationOf (Over.mk (B.inclusion.map g')))
+  [IsSeparated (B.inclusion.map g')] (jg' : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g')))
   (jU : U' ⟶ U) (jV : V ⟶ W)
   (hpb : IsPullback (B.inclusion.map jU) (B.inclusion.map g') (B.inclusion.map g)
     (B.inclusion.map jV))
@@ -353,7 +353,7 @@ theorem LAdicSheaf.lowerShriekTowerBaseChangeInv_naturality (φ : K ⟶ K) (r : 
         (lowerShriekHomology ℤ_[ℓ] (B.inclusion.map g) jg r))
         (etaleModuleInverseImage.{u, 0} ℤ_[ℓ] (B.inclusion.map jV)) := by
     rw [← Iso.inv_comp_eq, ← Category.assoc, ← Iso.eq_comp_inv]
-    exact (ObjectProperty.liftWhiskerIso_inv_naturality (IsLPowerTorsion ℓ U.obj)
+    exact (CategoryTheory.ObjectProperty.liftWhiskerIso_inv_naturality (IsLPowerTorsion ℓ U.obj)
       (LAdicSheaf.padicTower B U ℓ (LAdicSheaf.flatModel B ℓ K))
       (fun m => ⟨m.unop + 1, LAdicSheaf.padicTower_annihilated B U ℓ _ m.unop⟩)
       (LAdicSheaf.padicTowerMap (LAdicSheaf.torsionFreeModelMap φ (LAdicSheaf.torsionBound K)))

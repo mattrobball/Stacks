@@ -100,13 +100,15 @@ image of `U` has no points, so that the scheme-theoretic closure of `U ×_X G` i
 * [Stacks Project, Tag 080P](https://stacks.math.columbia.edu/tag/080P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -139,7 +141,7 @@ private theorem eq_closure_of_isOpen_of_dense {α : Type*} [TopologicalSpace α]
   · exact h
   · exact absurd h (Set.disjoint_left.mp hA₂ hx)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Scheme-theoretic density implies density on points -/
 
@@ -332,3 +334,4 @@ theorem subspacePointSet_eq_closure_of_decomposition {X X' : AlgebraicSpaces B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

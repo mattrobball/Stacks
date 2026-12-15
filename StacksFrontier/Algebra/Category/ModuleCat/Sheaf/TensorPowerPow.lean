@@ -51,37 +51,37 @@ variable {C : Type u} [Category.{v} C]
 
 /-- The comparison `(f ^ k).functor ≅ (e ^ (n * k)).functor` for a natural number `k`, by
 ascending recursion on `k`. -/
-def powPowNat (e f : C ≌ C) (n : ℤ) (α : f.functor ≅ (e ^ n).functor) :
+def _root_.Stacks.CategoryTheory.Equivalence.powPowNat (e f : C ≌ C) (n : ℤ) (α : f.functor ≅ (e ^ n).functor) :
     (k : ℕ) → ((f ^ (k : ℤ)).functor ≅ (e ^ (n * k)).functor)
   | 0 => eqToIso (by rw [Nat.cast_zero, mul_zero]; rfl)
   | k + 1 =>
-      (powSucc f (k : ℤ) ((k + 1 : ℕ) : ℤ) (by push_cast; rfl)).symm ≪≫
-        Functor.isoWhiskerRight (powPowNat e f n α k) f.functor ≪≫
+      (Stacks.CategoryTheory.Equivalence.powSucc f (k : ℤ) ((k + 1 : ℕ) : ℤ) (by push_cast; rfl)).symm ≪≫
+        Functor.isoWhiskerRight (Stacks.CategoryTheory.Equivalence.powPowNat e f n α k) f.functor ≪≫
         Functor.isoWhiskerLeft (e ^ (n * k)).functor α ≪≫
-        powAdd e (n * k) n (n * ((k + 1 : ℕ) : ℤ)) (by push_cast; ring)
+        Stacks.CategoryTheory.Equivalence.powAdd e (n * k) n (n * ((k + 1 : ℕ) : ℤ)) (by push_cast; ring)
 
 /-- The comparison `(f ^ (-k)).functor ≅ (e ^ (n * (-k))).functor` for a natural number `k`, by
 descending recursion, each step cancelling `f` on the right. -/
-def powPowNeg (e f : C ≌ C) (n : ℤ) (α : f.functor ≅ (e ^ n).functor) :
+def _root_.Stacks.CategoryTheory.Equivalence.powPowNeg (e f : C ≌ C) (n : ℤ) (α : f.functor ≅ (e ^ n).functor) :
     (k : ℕ) → ((f ^ (-(k : ℤ))).functor ≅ (e ^ (n * -(k : ℤ))).functor)
   | 0 => eqToIso (by rw [Nat.cast_zero, neg_zero, mul_zero]; rfl)
   | k + 1 =>
       Stacks.SheafOfModules.TensorPower.cancelRightEquivalence f
-        (powSucc f (-((k + 1 : ℕ) : ℤ)) (-(k : ℤ)) (by push_cast; ring) ≪≫
-          powPowNeg e f n α k ≪≫
-          (powAdd e (n * -((k + 1 : ℕ) : ℤ)) n (n * -(k : ℤ)) (by push_cast; ring)).symm ≪≫
+        (Stacks.CategoryTheory.Equivalence.powSucc f (-((k + 1 : ℕ) : ℤ)) (-(k : ℤ)) (by push_cast; ring) ≪≫
+          Stacks.CategoryTheory.Equivalence.powPowNeg e f n α k ≪≫
+          (Stacks.CategoryTheory.Equivalence.powAdd e (n * -((k + 1 : ℕ) : ℤ)) n (n * -(k : ℤ)) (by push_cast; ring)).symm ≪≫
           Functor.isoWhiskerLeft (e ^ (n * -((k + 1 : ℕ) : ℤ))).functor α.symm)
 
 /-- **Powers of a power of an autoequivalence.** If the functor of the autoequivalence `f` is
 isomorphic to that of `e ^ n`, then for every integer `m` the functor of `f ^ m` is isomorphic
 to that of `e ^ (n * m)`. -/
-def powPowFunctorIso (e f : C ≌ C) (n : ℤ) (α : f.functor ≅ (e ^ n).functor) :
+def _root_.Stacks.CategoryTheory.Equivalence.powPowFunctorIso (e f : C ≌ C) (n : ℤ) (α : f.functor ≅ (e ^ n).functor) :
     (m : ℤ) → ((f ^ m).functor ≅ (e ^ (n * m)).functor)
-  | Int.ofNat k => powPowNat e f n α k
+  | Int.ofNat k => Stacks.CategoryTheory.Equivalence.powPowNat e f n α k
   | Int.negSucc k =>
       eqToIso (congrArg (fun p : ℤ => (f ^ p).functor)
           (show Int.negSucc k = -((k + 1 : ℕ) : ℤ) from rfl)) ≪≫
-        powPowNeg e f n α (k + 1) ≪≫
+        Stacks.CategoryTheory.Equivalence.powPowNeg e f n α (k + 1) ≪≫
         eqToIso (congrArg (fun p : ℤ => (e ^ (n * p)).functor)
           (show -((k + 1 : ℕ) : ℤ) = Int.negSucc k from rfl))
 
@@ -89,7 +89,7 @@ end CategoryTheory.Equivalence
 
 namespace Stacks.SheafOfModules.Invertible
 
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (O : Cᵒᵖ ⥤ CommRingCat.{w})
@@ -106,7 +106,7 @@ def tensorPowerTensorPowerIso
     letI := tensorPower_isInvertible O hO L n
     tensorPower O hO (tensorPower O hO L n) m ≅ tensorPower O hO L (n * m) :=
   letI := tensorPower_isInvertible O hO L n
-  (Equivalence.powPowFunctorIso
+  (CategoryTheory.Equivalence.powPowFunctorIso
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w}
       ⟨O, Presheaf.isSheaf_of_isSheaf_comp _ O (forget₂ CommRingCat RingCat) hO⟩).flip.obj
         L).asEquivalence

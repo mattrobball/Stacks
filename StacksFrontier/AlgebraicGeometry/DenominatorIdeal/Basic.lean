@@ -60,17 +60,17 @@ abbrev O : Sheaf (Opens.grothendieckTopology X) RingCat.{u} :=
 /-- The sheaf of total quotient rings of a scheme, read as a sheaf of rings. -/
 abbrev KRing : Sheaf (Opens.grothendieckTopology X) RingCat.{u} :=
   Stacks.Sheaves.Differentials.ringSheaf.{u, u} (C := Opens X) (J := Opens.grothendieckTopology X)
-    (totalQuotientSheaf X.sheaf)
+    (AlgebraicGeometry.totalQuotientSheaf X.sheaf)
 
 /-- The sheaf `K_X(L)` of meromorphic sections of `L`. -/
 abbrev K (L : SheafOfModules.{u} (O X)) : SheafOfModules.{u} (KRing X) :=
-  meromorphicSectionSheaf.{u, u} X.sheaf L
+  AlgebraicGeometry.meromorphicSectionSheaf.{u, u} X.sheaf L
 
 /-- The morphism of sheaves of rings underlying the canonical map to the sheaf of total
 quotient rings. -/
 abbrev ringSheafMap : O X ⟶ KRing X :=
   (sheafCompose (Opens.grothendieckTopology X)
-    (forget₂ CommRingCat.{u} RingCat.{u})).map (toTotalQuotientSheaf X.sheaf)
+    (forget₂ CommRingCat.{u} RingCat.{u})).map (AlgebraicGeometry.toTotalQuotientSheaf X.sheaf)
 
 /-- The sheaf of meromorphic sections of `L`, read as a sheaf of `𝒪_X`-modules. -/
 def kAsOModule (L : SheafOfModules.{u} (O X)) : SheafOfModules.{u} (O X) :=
@@ -81,15 +81,15 @@ adjunction `Stacks.Sheaves.ChangeOfRings.changeOfRingsRestrictScalarsAdjunction`
 and restriction of scalars along `𝒪_X ⟶ K_X`. -/
 def toK (L : SheafOfModules.{u} (O X)) : L ⟶ kAsOModule X L :=
   (Stacks.Sheaves.ChangeOfRings.changeOfRingsRestrictScalarsAdjunction
-    (Opens.grothendieckTopology X) (toTotalQuotientSheaf X.sheaf)).unit.app L
+    (Opens.grothendieckTopology X) (AlgebraicGeometry.toTotalQuotientSheaf X.sheaf)).unit.app L
 
 /-- Multiplication by a meromorphic section, as a morphism from the structure sheaf to the sheaf
 of meromorphic sections. -/
-def sectionMap (L : SheafOfModules.{u} (O X)) (s : MeromorphicSection.{u, u} X.sheaf L) :
+def sectionMap (L : SheafOfModules.{u} (O X)) (s : AlgebraicGeometry.MeromorphicSection.{u, u} X.sheaf L) :
     SheafOfModules.unit (O X) ⟶ kAsOModule X L :=
   (kAsOModule X L).unitHomEquiv.symm s
 
-variable (L : SheafOfModules.{u} (O X)) (s : MeromorphicSection.{u, u} X.sheaf L)
+variable (L : SheafOfModules.{u} (O X)) (s : AlgebraicGeometry.MeromorphicSection.{u, u} X.sheaf L)
 
 /-- The sheaf of denominators of a meromorphic section, as the fibre product of multiplication by
 the section and of the canonical map from `L`. -/
@@ -134,7 +134,7 @@ theorem denominatorIdeal_sections (U : Opens X)
 
 /-- Multiplication by a regular meromorphic section is injective on the sections over every open
 set, as a map from the sections of the sheaf of total quotient rings. -/
-lemma injective_regularSection_app (hs : IsRegularMeromorphicSection X.sheaf L s)
+lemma injective_regularSection_app (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s)
     (U : (Opens X)ᵒᵖ) :
     Function.Injective (((K X L).unitHomEquiv.symm s).val.app U) := by
   have hq : Mono ((K X L).unitHomEquiv.symm s) := hs
@@ -149,22 +149,22 @@ sheaf followed by multiplication by that section over the total quotient sheaf. 
 lemma sectionMap_app_apply (U : (Opens X)ᵒᵖ) (f : (SheafOfModules.unit (O X)).val.obj U) :
     (sectionMap X L s).val.app U f =
       ((K X L).unitHomEquiv.symm s).val.app U
-        ((toTotalQuotientSheaf X.sheaf).hom.app U f) := rfl
+        ((AlgebraicGeometry.toTotalQuotientSheaf X.sheaf).hom.app U f) := rfl
 
 /-- Multiplication by a regular meromorphic section is a monomorphism from the structure
 sheaf. -/
-lemma mono_sectionMap (hs : IsRegularMeromorphicSection X.sheaf L s) :
+lemma mono_sectionMap (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) :
     Mono (sectionMap X L s) :=
   Functor.mono_of_mono_map
     (SheafOfModules.forget (O X) ⋙ PresheafOfModules.toPresheaf (O X).obj)
     ((NatTrans.mono_iff_mono_app _).mpr fun U =>
       ConcreteCategory.mono_of_injective _ fun _ _ hab =>
-        toTotalQuotientSheaf_app_injective X U.unop
+        AlgebraicGeometry.toTotalQuotientSheaf_app_injective X U.unop
           (injective_regularSection_app X L s hs U hab))
 
 /-- Multiplication by a regular meromorphic section embeds its denominator ideal in `L`. -/
 @[stacks 02P0 "multiplication is injective"]
-theorem denominatorIdeal_section_mono (hs : IsRegularMeromorphicSection X.sheaf L s) :
+theorem denominatorIdeal_section_mono (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) :
     Mono (denominatorIdealMul X L s) :=
   have := mono_sectionMap X L s hs
   pullback.snd_of_mono

@@ -49,11 +49,13 @@ definition of an exceptional curve of the first kind is carried by a different t
 
 @[expose] public noncomputable section
 
-open CategoryTheory RingedSpaceModuleAdjunction
+namespace Stacks
+open _root_.CategoryTheory RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The grading of `k[T₀, T₁]` by total degree, given by its homogeneous submodules. -/
 local instance instGradedAlgebraMvPolynomialFinTwo (k : Type u) [Field k] :
@@ -62,12 +64,13 @@ local instance instGradedAlgebraMvPolynomialFinTwo (k : Type u) [Field k] :
 
 /-- The projective line over a field, as the `Proj` of the graded polynomial ring `k[T₀, T₁]`.
 This is the presentation under which Tag 01MN supplies the twisting sheaves `𝒪(d)`. -/
-public abbrev projectiveLineProj (k : Type u) [Field k] : Scheme.{u} :=
-  Proj (MvPolynomial.homogeneousSubmodule (Fin 2) k)
+public abbrev projectiveLineProj (k : Type u) [Field k] : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 2) k)
 
 namespace Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
 
 /-- **An exceptional curve of the first kind.** Relative to an isomorphism
 `e : 𝐏¹_k ≅ E` of the projective line with the subscheme cut out by `D`, the ideal sheaf `D` is
@@ -96,3 +99,4 @@ public theorem IsExceptionalCurveOfFirstKind.nonempty_normalSheafIso
 end Scheme.IdealSheafData
 
 end AlgebraicGeometry
+end Stacks

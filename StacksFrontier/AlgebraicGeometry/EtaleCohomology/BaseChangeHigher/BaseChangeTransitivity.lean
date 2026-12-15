@@ -431,12 +431,12 @@ Then a class `ξ` in the stalk at `x` of `R^r h₀_* e₀⁻¹ F₀` has image o
 base change map over `W₁` exactly when it does over `W₂`. -/
 theorem forall_stalk_ne_iff_of_universalHomeomorphism (h₁ : Y₁ ⟶ X) (e₁ : Y₁ ⟶ W₁)
     (π₁ : W₁ ⟶ T₀) (g₁ : W₁ ⟶ V) (h₂ : Y₂ ⟶ X) (e₂ : Y₂ ⟶ W₂) (π₂ : W₂ ⟶ T₀) (g₂ : W₂ ⟶ V)
-    (φ : W₁ ⟶ W₂) [UniversalHomeomorphism φ] (hπ : π₁ = φ ≫ π₂) (yφ : Y₁ ⟶ Y₂)
-    [UniversalHomeomorphism yφ] (hφh : h₁ ≫ 𝟙 X = yφ ≫ h₂) (hφe : yφ ≫ e₂ = e₁ ≫ φ)
+    (φ : W₁ ⟶ W₂) [AlgebraicGeometry.UniversalHomeomorphism φ] (hπ : π₁ = φ ≫ π₂) (yφ : Y₁ ⟶ Y₂)
+    [AlgebraicGeometry.UniversalHomeomorphism yφ] (hφh : h₁ ≫ 𝟙 X = yφ ≫ h₂) (hφe : yφ ≫ e₂ = e₁ ≫ φ)
     (y₁ : Y₁ ⟶ Y₀) (y₂ : Y₂ ⟶ Y₀) (hy₁ : y₁ ≫ e₀ = e₁ ≫ π₁) (hy₂ : y₂ ≫ e₀ = e₂ ≫ π₂)
     (hyh₁ : h₁ ≫ 𝟙 X = y₁ ≫ h₀) (hyh₂ : h₂ ≫ 𝟙 X = y₂ ≫ h₀) (hy : y₁ = yφ ≫ y₂)
     (w₁ : h₁ ≫ fV = e₁ ≫ g₁) (w₂ : h₂ ≫ fV = e₂ ≫ g₂) (wφ : g₁ ≫ 𝟙 V = φ ≫ g₂)
-    (x : GeometricPoint X)
+    (x : AlgebraicGeometry.GeometricPoint X)
     (ξ : (smallEtaleStalkAb x.hom).obj ((smallEtalePullbackAb (𝟙 X)).obj
       (((smallEtalePushforwardAb h₀).rightDerived r).obj ((smallEtalePullbackAb e₀).obj F₀)))) :
     (∀ η, (smallEtaleStalkAb x.hom).map

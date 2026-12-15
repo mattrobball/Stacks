@@ -42,34 +42,36 @@ to the base `Spec ℤ`, where Noetherian approximation is available.
 * [Stacks Project, Tag 0CTM](https://stacks.math.columbia.edu/tag/0CTM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (h : B.obj hS ⟶ B.obj hS') (X : AlgebraicSpaces B S hS)
-  (hX' : IsAlgebraicSpace B S' hS' ((OverShriek.relocalizePresheafFunctor h).obj X.obj))
+  (hX' : IsAlgebraicSpace B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj X.obj))
   {T : BigFppfOver B S hS}
 
 /-- The identification `Λ_h h_T ≅ h_{T/S'}` of Stacks 03I4 (2), as an isomorphism of presheaves on
 the big fppf site of `S'`. -/
 def relocalizeYonedaSchemeIso (T : BigFppfOver B S hS) :
     Iso (C := (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u)
-      ((OverShriek.relocalizePresheafFunctor h).obj (yoneda.obj T))
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj (yoneda.obj T))
       (yoneda.obj ((Over.map h).obj T)) :=
   relocalizedYonedaIso B (B.obj hS) (B.obj hS') h T
 
 /-- **A morphism to a scheme viewed over a larger base.** The lower shriek of `f : X ⟶ h_T`,
 followed by the identification `Λ_h h_T ≅ h_{T/S'}` of Stacks 03I4 (2). -/
 def relocalizeSchemeSpaceMap (f : X ⟶ schemeSpace T) :
-    (⟨(OverShriek.relocalizePresheafFunctor h).obj X.obj, hX'⟩ : AlgebraicSpaces B S' hS') ⟶
+    (⟨(CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj X.obj, hX'⟩ : AlgebraicSpaces B S' hS') ⟶
       schemeSpace ((Over.map h).obj T) :=
-  ObjectProperty.homMk ((OverShriek.relocalizePresheafFunctor h).map f.hom ≫
+  ObjectProperty.homMk ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f.hom ≫
     (relocalizeYonedaSchemeIso B S S' hS hS' h T).hom)
 
 /-- On the chart of `Λ_h X` extended from a chart `U` of `X`, the relocalized morphism is the
@@ -89,7 +91,7 @@ theorem chartToBaseOfMap_relocalizeSchemeSpaceMap (f : X ⟶ schemeSpace T)
         (relocalizedYonedaIso B (B.obj hS) (B.obj hS') h T).inv := by
     rw [← hid, relocalizeChart_naturality, Category.comp_id]
   have key : relocalizeChart B S S' hS hS' h V.obj.hom ≫
-      ((OverShriek.relocalizePresheafFunctor h).map f.hom ≫
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f.hom ≫
         (relocalizedYonedaIso B (B.obj hS) (B.obj hS') h T).hom) =
       yoneda.map ((Over.map h).map (chartToBaseOfMap f V)) :=
     (Category.assoc _ _ _).symm.trans
@@ -114,13 +116,13 @@ theorem globalFunctionsOfMap_relocalizeSchemeSpaceMap (f : X ⟶ schemeSpace T)
   have key := congrArg (fun
       (c : ((SmallEtale.relocalizeEquivalence B S S' hS hS' h X.obj).functor.obj
       V).obj.left ⟶ (Over.map h).obj T) =>
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S' hS').map c).op).hom r') hc
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S' hS').map c).op).hom r') hc
   exact key
 
 /-- **Properness survives viewing the morphism over a larger base.** -/
 theorem isProper_relocalizeSchemeSpaceMap (f : X ⟶ schemeSpace T) (hf : IsProper B S hS f.hom) :
     IsProper B S' hS' (relocalizeSchemeSpaceMap B S S' hS hS' h X hX' f).hom :=
-  @isProper_of_arrowIso B S' hS' _ _ _ _ ((OverShriek.relocalizePresheafFunctor h).map f.hom)
+  @isProper_of_arrowIso B S' hS' _ _ _ _ ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f.hom)
     (relocalizeSchemeSpaceMap B S S' hS hS' h X hX' f).hom (𝟙 _)
     (relocalizeYonedaSchemeIso B S S' hS hS' h T).hom inferInstance (Iso.isIso_hom _)
     (Category.id_comp _)
@@ -138,7 +140,7 @@ theorem isFinitePresentation_relocalizeSchemeSpaceMap (f : X ⟶ schemeSpace T)
     (hf : IsFinitePresentation B S hS f.hom) :
     IsFinitePresentation B S' hS' (relocalizeSchemeSpaceMap B S S' hS hS' h X hX' f).hom :=
   @isFinitePresentation_of_arrowIso B S' hS' _ _ _ _
-    ((OverShriek.relocalizePresheafFunctor h).map f.hom)
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f.hom)
     (relocalizeSchemeSpaceMap B S S' hS hS' h X hX' f).hom (𝟙 _)
     (relocalizeYonedaSchemeIso B S S' hS hS' h T).hom inferInstance (Iso.isIso_hom _)
     (Category.id_comp _)
@@ -156,11 +158,11 @@ finite presentation over an affine `T`. If, along the relocalized morphism
 `Γ(T, 𝒪_T)`, then the derived direct image along `f` of every perfect object is perfect on the
 point `(pt, Γ(T, 𝒪_T))`. -/
 theorem isPerfect_derivedPushforward_spacesEtaleModelToBaseRing_of_relocalize
-    (hZ : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ schemeSpace T) (hflat : IsFlat B S hS f.hom)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ schemeSpace T) (hflat : IsFlat B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (H : ∀ E' : DerivedCategory (spacesEtaleModelRingedTopos B S' hS'
-        (⟨(OverShriek.relocalizePresheafFunctor h).obj X.obj, hX'⟩ :
+        (⟨(CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj X.obj, hX'⟩ :
           AlgebraicSpaces B S' hS')).Modules,
       (spacesEtaleModelRingedTopos B S' hS' _).IsPerfect E' →
       StacksDraft.PseudoCoherence.IsPseudoCoherent
@@ -185,11 +187,11 @@ scheme, the derived direct image `Rf'_*E'` of every perfect `E'` is pseudo-coher
 presentation with `T` affine, `Rf_*E` is perfect on the point `(pt, Γ(T, 𝒪_T))` for every perfect
 `E`. The morphism over `Spec ℤ` is `Λ f : Λ X ⟶ h_{T/ℤ}`, the lower shriek along `S ⟶ Spec ℤ`. -/
 theorem isPerfect_derivedPushforward_spacesEtaleModelToBaseRing_of_integers
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (f : X ⟶ schemeSpace T) (hf : IsProper B S hS f.hom) (hfp : IsFinitePresentation B S hS f.hom)
     (hflat : IsFlat B S hS f.hom)
-    (Hℤ : ∀ (X' : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ) (T' : BigFppfOver B (⊤_ Scheme.{u}) hZ)
-      (f' : X' ⟶ schemeSpace T'), IsAffine ((BigFppfOver.toScheme B _ hZ).obj T') →
+    (Hℤ : ∀ (X' : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (T' : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+      (f' : X' ⟶ schemeSpace T'), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj T') →
       IsProper B _ hZ f'.hom → IsFlat B _ hZ f'.hom → IsFinitePresentation B _ hZ f'.hom →
       ∀ E' : DerivedCategory (spacesEtaleModelRingedTopos B _ hZ X').Modules,
         (spacesEtaleModelRingedTopos B _ hZ X').IsPerfect E' →
@@ -202,13 +204,13 @@ theorem isPerfect_derivedPushforward_spacesEtaleModelToBaseRing_of_integers
     (pointRingedTopos (CommRingCat.of (baseRing B S hS T))).IsPerfect
       ((derivedPushforward (spacesEtaleModelToBaseRing B S hS X (baseRingHomOfMap f))).obj E) := by
   let h : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
-  have hX' := isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ h X.obj X.property
-  exact isPerfect_derivedPushforward_spacesEtaleModelToBaseRing_of_relocalize B S (⊤_ Scheme.{u})
+  have hX' := isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ h X.obj X.property
+  exact isPerfect_derivedPushforward_spacesEtaleModelToBaseRing_of_relocalize B S (⊤_ AlgebraicGeometry.Scheme.{u})
     hS hZ h X hX' hZ f hflat hfp hT
-    (Hℤ _ _ (relocalizeSchemeSpaceMap B S (⊤_ Scheme.{u}) hS hZ h X hX' f) hT
-      (isProper_relocalizeSchemeSpaceMap B S (⊤_ Scheme.{u}) hS hZ h X hX' f hf)
-      (isFlat_relocalizeSchemeSpaceMap B S (⊤_ Scheme.{u}) hS hZ h X hX' f hflat)
-      (isFinitePresentation_relocalizeSchemeSpaceMap B S (⊤_ Scheme.{u}) hS hZ h X hX' f hfp))
+    (Hℤ _ _ (relocalizeSchemeSpaceMap B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ h X hX' f) hT
+      (isProper_relocalizeSchemeSpaceMap B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ h X hX' f hf)
+      (isFlat_relocalizeSchemeSpaceMap B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ h X hX' f hflat)
+      (isFinitePresentation_relocalizeSchemeSpaceMap B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ h X hX' f hfp))
     E hE
 
 end Perfect
@@ -216,3 +218,4 @@ end Perfect
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -85,8 +85,9 @@ elsewhere, and carry no tag.
 * [The Stacks Project, Lemma 15.85.13 (0E1U)](https://stacks.math.columbia.edu/tag/0E1U)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open scoped ChangeOfRings TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open scoped ChangeOfRings _root_.TensorProduct
 
 namespace StacksDraft.RelativelyPerfect
 
@@ -339,11 +340,11 @@ private lemma isZero_homology_iff_of_quasiIso {C : Type*} [Category C] [Abelian 
 /-- A K-flat complex quasi-isomorphic to a complex of projective-resolution Tor amplitude in
 `[a, b]` has termwise Tor amplitude in `[a, b]`. -/
 private lemma termwise_torAmplitude_of_quasiIso {R : Type u} [CommRing R]
-    (P L : CochainComplex (ModuleCat.{u} R) ℤ) (π : P ⟶ L) [QuasiIso π] (hP : P.KFlat)
+    (P L : CochainComplex (ModuleCat.{u} R) ℤ) (π : P ⟶ L) [QuasiIso π] (hP : (Stacks.CochainComplex.KFlat P))
     (a b : ℤ) (hL : StacksDraft.TorAmplitude.FaithfullyFlat.HasTorAmplitude L a b) :
     StacksDraft.TorAmplitude.Termwise.HasTorAmplitudeIn P a b := by
   intro M i hi
-  have hkf : (StacksDraft.TorAmplitude.FaithfullyFlat.projResComplex M).KFlat :=
+  have hkf : (Stacks.CochainComplex.KFlat (StacksDraft.TorAmplitude.FaithfullyFlat.projResComplex M)) :=
     StacksDraft.TorAmplitude.kFlat_of_isStrictlyLE_projective
       (ProjectiveResolution.of M).cochainComplex 0 inferInstance
   have : QuasiIso ((tensorRight (StacksDraft.TorAmplitude.FaithfullyFlat.projResComplex M)).map
@@ -476,7 +477,7 @@ private lemma exists_bounded_flat_of_boundedAbove_flat
   have : PR.IsStrictlyLE d := inferInstance
   have hPRflat : ∀ n : ℤ, Module.Flat R (PR.X n) := hflat
   have : ∀ n : ℤ, Module.Flat R (PR.X n) := hPRflat
-  have hPRkflat : PR.KFlat :=
+  have hPRkflat : (Stacks.CochainComplex.KFlat PR) :=
     (CochainComplex.KFlat.kFlat_of_flat PR d)
   have htor : StacksDraft.TorAmplitude.Termwise.HasTorAmplitudeIn PR a b :=
     termwise_torAmplitude_of_quasiIso PR LR πR hPRkflat a b hL
@@ -676,3 +677,4 @@ public theorem exists_homComplex_representation
     exact ⟨hfp hpseudo, fun n ↦ homComplexR_finitePresentation P F a c n⟩
 
 end StacksDraft.RelativelyPerfect
+end Stacks

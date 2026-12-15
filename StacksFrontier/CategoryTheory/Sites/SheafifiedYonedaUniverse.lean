@@ -62,9 +62,11 @@ sheafification, for instance a forgetful functor between algebraic categories.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory Limits Opposite
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v t u₁ v₁ u₂ v₂
 
@@ -201,3 +203,4 @@ theorem isPullback_op_map_of_isPushout [HasWeakSheafify J (Type max u v)] (sq : 
 end Sections
 
 end CategoryTheory.Sheaf
+end Stacks

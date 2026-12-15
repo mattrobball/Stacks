@@ -79,17 +79,19 @@ defined here, and which needs the restriction functor along that open immersion 
 * [Stacks Project, Tag 04CD](https://stacks.math.columbia.edu/tag/04CD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Membership in the open complement of a subfunctor, unfolded: a section lies in the
@@ -188,3 +190,4 @@ theorem isOpenSubspace_openSubspaceOfPoints_compl_range_pointsMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

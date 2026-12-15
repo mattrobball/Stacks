@@ -49,9 +49,10 @@ The lifting property of [Stacks, Tag 06V0] over the algebras of a site is
 * [Stacks Project, Tag 06V2](https://stacks.math.columbia.edu/tag/06V2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe w v u u₁ v₁
 
@@ -128,14 +129,14 @@ include hκ hsl in
 /-- [Stacks, Tag 06V2] over the algebras of a site: the cokernel of a morphism of adequate
 module-valued functors on the algebras whose spectra have size below the cutoff is adequate. -/
 public theorem isAdequate_cokernel_site (A : Type u) [CommRing A]
-    (hA : (Spec (CommRingCat.of A)).size < κ)
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < κ)
     {F G : ModuleValuedFunctorOn.{max u w, u}
-      (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))}
+      (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))}
     (φ : F ⟶ G)
-    (hF : IsAdequate (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) F)
-    (hG : IsAdequate (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) G) :
-    IsAdequate (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) (cokernel φ) :=
-  isAdequate_cokernel_on.{w, u} (BaseAlgebraObject.siteOfSpecMem (schemeSizeBelow κ) hA)
+    (hF : IsAdequate (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ)) F)
+    (hG : IsAdequate (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ)) G) :
+    IsAdequate (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ)) (cokernel φ) :=
+  isAdequate_cokernel_on.{w, u} (BaseAlgebraObject.siteOfSpecMem (AlgebraicGeometry.schemeSizeBelow κ) hA)
     (finiteFreeKernelLifting_site.{w} hκ hsl A hA) φ hF hG
 
 end Site
@@ -143,3 +144,4 @@ end Site
 end AdequateFunctor
 
 end
+end Stacks

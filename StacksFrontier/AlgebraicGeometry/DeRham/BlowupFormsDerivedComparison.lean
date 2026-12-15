@@ -73,12 +73,12 @@ to the right-derived-functor structure of `AlgebraicGeometry.schemeDerivedPushfo
 through the two identifications of `K ↦ K[0]` with its homotopy-category spellings. -/
 def pushforwardSingleToDerived {X Y : Scheme.{u}} (g : X ⟶ Y) (N : X.Modules) :
     (DerivedCategory.singleFunctor Y.Modules 0).obj ((Scheme.Modules.pushforward g).obj N) ⟶
-      (schemeDerivedPushforward g).obj ((DerivedCategory.singleFunctor X.Modules 0).obj N) :=
+      (AlgebraicGeometry.schemeDerivedPushforward g).obj ((DerivedCategory.singleFunctor X.Modules 0).obj N) :=
   (DerivedCategory.singleFunctorIsoCompQh Y.Modules 0).hom.app _ ≫
     DerivedCategory.Qh.map
-      (((Scheme.Modules.pushforward g).mapHomotopyCategorySingleFunctor 0).inv.app N) ≫
-    (schemeDerivedPushforwardUnit g).app ((HomotopyCategory.singleFunctor X.Modules 0).obj N) ≫
-    (schemeDerivedPushforward g).map
+      (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (Scheme.Modules.pushforward g) 0)).inv.app N) ≫
+    (AlgebraicGeometry.schemeDerivedPushforwardUnit g).app ((HomotopyCategory.singleFunctor X.Modules 0).obj N) ≫
+    (AlgebraicGeometry.schemeDerivedPushforward g).map
       ((DerivedCategory.singleFunctorIsoCompQh X.Modules 0).inv.app N)
 
 /-- The canonical map `Ω^a_{X/S} ⟶ Rb_*Ω^a_{X'/S}` of
@@ -87,7 +87,7 @@ def pushforwardSingleToDerived {X Y : Scheme.{u}} (g : X ⟶ Y) (N : X.Modules) 
 theorem formsDerivedDirectImage_eq {S X X' : Scheme.{u}} (f : X ⟶ S) (b : X' ⟶ X) (a : ℤ) :
     formsDerivedDirectImage f b a =
       (DerivedCategory.singleFunctor X.Modules 0).map
-          (Scheme.Hom.formsDirectImageComparison b f a) ≫
+          (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison b f a) ≫
         pushforwardSingleToDerived b _ := by
   simp only [formsDerivedDirectImage, pushforwardSingleToDerived]
 
@@ -113,10 +113,10 @@ variable {S X X' Z E : Scheme.{u}} (f : X ⟶ S) {j : E ⟶ X'} {b : X' ⟶ X} {
 `j ≫ b = p ≫ i`: the two composition isomorphisms of [Stacks, Tag 0D5T] and the equality
 `j ≫ b = p ≫ i` between them. -/
 def formsDerivedSquareIso (a : ℤ) :
-    (schemeDerivedPushforward b).obj
-        ((schemeDerivedPushforward j).obj (formsSingle (j ≫ b ≫ f) a)) ≅
-      (schemeDerivedPushforward i).obj
-        ((schemeDerivedPushforward p).obj (formsSingle (p ≫ i ≫ f) a)) :=
+    (AlgebraicGeometry.schemeDerivedPushforward b).obj
+        ((AlgebraicGeometry.schemeDerivedPushforward j).obj (formsSingle (j ≫ b ≫ f) a)) ≅
+      (AlgebraicGeometry.schemeDerivedPushforward i).obj
+        ((AlgebraicGeometry.schemeDerivedPushforward p).obj (formsSingle (p ≫ i ≫ f) a)) :=
   (derivedPushforwardCompIso (hom j) (hom b)).app _ ≪≫
     eqToIso (derivedPushforward_formsSingle_congr
       ((schemeCohomologyHom_comp j b).trans (congrArg hom w))
@@ -128,12 +128,12 @@ def formsDerivedSquareIso (a : ℤ) :
 `Ω^a_{X'/S} ⟶ j_*Ω^a_{E/S} ⟶ Rj_*Ω^a_{E/S}`, followed by the composition isomorphism
 `Rb_*Rj_* ≅ R(j ≫ b)_*`, then the equality `j ≫ b = p ≫ i`, then `R(p ≫ i)_* ≅ Ri_*Rp_*`. -/
 def formsDerivedSquareComparison (a : ℤ) :
-    (schemeDerivedPushforward b).obj (formsSingle (b ≫ f) a) ⟶
-      (schemeDerivedPushforward i).obj
-        ((schemeDerivedPushforward p).obj (formsSingle (p ≫ i ≫ f) a)) :=
-  (schemeDerivedPushforward b).map
+    (AlgebraicGeometry.schemeDerivedPushforward b).obj (formsSingle (b ≫ f) a) ⟶
+      (AlgebraicGeometry.schemeDerivedPushforward i).obj
+        ((AlgebraicGeometry.schemeDerivedPushforward p).obj (formsSingle (p ≫ i ≫ f) a)) :=
+  (AlgebraicGeometry.schemeDerivedPushforward b).map
       ((DerivedCategory.singleFunctor _ 0).map
-          (Scheme.Hom.formsDirectImageComparison j (b ≫ f) a) ≫
+          (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison j (b ≫ f) a) ≫
         pushforwardSingleToDerived j _) ≫
     (formsDerivedSquareIso f w a).hom
 
@@ -148,18 +148,18 @@ along the closed subscheme cut out by `i`, `E` is its exceptional divisor and
 `Ri_*Rp_*`, which is `i_*Rp_*` because `i_*` is exact; see
 `Stacks.DeRham.derivedPushforwardHomologyIsoOfIsClosedImmersion`. -/
 def blowupFormsDerivedComparison (a : ℤ) :
-    (schemeDerivedPushforward (blowUpToBase i.ker)).obj
-        (formsSingle (blowUpToBase i.ker ≫ f) a) ⟶
-      (schemeDerivedPushforward i).obj
-        ((schemeDerivedPushforward (exceptionalDivisorToCentre i)).obj
-          (formsSingle (exceptionalDivisorToCentre i ≫ i ≫ f) a)) :=
-  formsDerivedSquareComparison f (exceptionalDivisorToCentre_comp i).symm a
+    (AlgebraicGeometry.schemeDerivedPushforward (AlgebraicGeometry.blowUpToBase i.ker)).obj
+        (formsSingle (AlgebraicGeometry.blowUpToBase i.ker ≫ f) a) ⟶
+      (AlgebraicGeometry.schemeDerivedPushforward i).obj
+        ((AlgebraicGeometry.schemeDerivedPushforward (AlgebraicGeometry.exceptionalDivisorToCentre i)).obj
+          (formsSingle (AlgebraicGeometry.exceptionalDivisorToCentre i ≫ i ≫ f) a)) :=
+  formsDerivedSquareComparison f (AlgebraicGeometry.exceptionalDivisorToCentre_comp i).symm a
 
 /-- **The cohomology sheaves of `Ri_*L` are `i_*` of those of `L`**, for a closed immersion `i`:
 `H^q(Ri_*L) ≅ i_*H^q(L)`, because `i_*` is exact. -/
 def derivedPushforwardHomologyIsoOfIsClosedImmersion (q : ℤ)
     (L : DerivedCategory Z.Modules) :
-    (DerivedCategory.homologyFunctor X.Modules q).obj ((schemeDerivedPushforward i).obj L) ≅
+    (DerivedCategory.homologyFunctor X.Modules q).obj ((AlgebraicGeometry.schemeDerivedPushforward i).obj L) ≅
       (Scheme.Modules.pushforward i).obj ((DerivedCategory.homologyFunctor Z.Modules q).obj L) :=
   Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforwardHomologyFunctorObjIso
     (hom i) q L

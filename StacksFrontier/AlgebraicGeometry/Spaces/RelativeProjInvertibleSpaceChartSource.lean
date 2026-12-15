@@ -186,9 +186,10 @@ of their type agree only after unfolding `AlgebraicGeometry.Space.smallEtaleRing
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u m
@@ -199,10 +200,11 @@ attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafi
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Canonical
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {V W L F F' P : AlgebraicSpaces B S hS}
 
 /-- The inner half of `AlgebraicGeometry.Space.modulePullback_sourceChain_left_comp_compHom`: the
@@ -561,7 +563,7 @@ end AbstractChases
 
 section Bridge
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Tt Tt' Ff Ff' : BigFppfOver B S hS} {P L : AlgebraicSpaces B S hS}
 
 /-- The module attached to the comparison `σ` of the two pullbacks, preceded by the module
@@ -730,6 +732,7 @@ end Bridge
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (s : RelativeProjSituation.{u, m})
   (Px : Presentation s.site s.base s.containsBase s.space.obj s.space.property)
@@ -762,6 +765,7 @@ theorem fibreToSpaceTwistModuleIso_comp_of_eq (f : yoneda.obj T ⟶ s.space.obj)
 end AlgebraicGeometry.Space.RelativeProjSituation
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 variable {s : RelativeProjSituation.{u, m}}
   {X : AlgebraicSpaces s.shrink.site s.shrink.base s.shrink.containsBase} {f : X ⟶ s.shrink.space}
@@ -989,3 +993,4 @@ theorem chartSource_sides (d : ℤ)
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

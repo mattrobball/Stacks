@@ -28,9 +28,11 @@ five lemma for pushed pairings applies to the unshifted pairings upstairs.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace CategoryTheory.Functor.PairingPushData
+open scoped _root_.CategoryTheory.Functor
 
 variable {C₁ C₂ C D : Type*} [Category* C₁] [Category* C₂] [Category* C] [Category* D]
   [HasZeroObject C₁] [HasZeroObject C₂] [Preadditive C₁] [Preadditive C₂] [Preadditive D]
@@ -98,3 +100,4 @@ theorem pushedPairing_shiftTarget (P : PairingPushData T T' R) (m : ℤ) {K : C�
   exact (Category.assoc _ _ _).trans (congrArg (_ ≫ ·) (Category.assoc _ _ _).symm)
 
 end CategoryTheory.Functor.PairingPushData
+end Stacks

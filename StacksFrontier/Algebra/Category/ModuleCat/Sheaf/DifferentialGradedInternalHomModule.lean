@@ -51,11 +51,13 @@ Postcomposition is sign-free: `(c ∘ q)(x) = c (q x)`, and with the differentia
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe t a z s v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -287,7 +289,7 @@ open CochainComplex.HomComplex
 
 /-- An integer multiple of a morphism of sheaves of modules acts on sections by that multiple. -/
 theorem homSections_zsmul' {S T : SheafOfModules.{s} R} (k : ℤ) (f : S ⟶ T) (U : Cᵒᵖ)
-    (x : S.val.obj U) : homSections (k • f) U x = k • homSections f U x := by
+    (x : S.val.obj U) : Root.SheafOfModules.homSections (k • f) U x = k • Root.SheafOfModules.homSections f U x := by
   have hv : (k • f).val = k • f.val := by
     change (SheafOfModules.forget R).map (k • f) = _
     rw [Functor.map_zsmul]
@@ -302,7 +304,7 @@ theorem homSections_zsmul' {S T : SheafOfModules.{s} R} (k : ℤ) (f : S ⟶ T) 
 
 /-- A sign multiple of a morphism of sheaves of modules acts on sections by that sign. -/
 theorem homSections_units_smul {S T : SheafOfModules.{s} R} (k : ℤˣ) (f : S ⟶ T) (U : Cᵒᵖ)
-    (x : S.val.obj U) : homSections (k • f) U x = (k : ℤ) • homSections f U x := by
+    (x : S.val.obj U) : Root.SheafOfModules.homSections (k • f) U x = (k : ℤ) • Root.SheafOfModules.homSections f U x := by
   rw [Units.smul_def]
   exact homSections_zsmul' (k : ℤ) f U x
 
@@ -346,7 +348,7 @@ variable {K : DifferentialGradedModule.{t, a, z} A} {L L' : DifferentialGradedMo
 `c : L ⟶ L'` of degree `k`: the degree-`m` local homomorphism `c ∘ q`, where `n + k = m`. -/
 def postcomp (c : Cochain L.complex L'.complex k) (hc : CochainIsLinear c) {n m : ℤ}
     (h : n + k = m) (q : LocalHom K L n U) : LocalHom K L' m U where
-  app i j hij V := (homSections (c.v (i + n) j (by omega)) (op V.left)).comp (q.app i (i + n) rfl V)
+  app i j hij V := (Root.SheafOfModules.homSections (c.v (i + n) j (by omega)) (op V.left)).comp (q.app i (i + n) rfl V)
   map_smul i j hij V r x := by
     simp only [AddMonoidHom.coe_comp, Function.comp_apply, q.map_smul, homSections_smul]
   naturality i j hij {V W} g x := by
@@ -432,7 +434,7 @@ variable [∀ U : Cᵒᵖ, IsMulCommutative (R.obj.obj U)]
 pieces of the internal homs. -/
 noncomputable def postcompHom {L L' : DifferentialGradedModule.{t, a, s} A} {k : ℤ}
     (c : Cochain L.complex L'.complex k) (hc : CochainIsLinear c) {n m : ℤ} (h : n + k = m) :
-    (sheafHomComplex K L).X n ⟶ (sheafHomComplex K L').X m where
+    (Root.SheafOfModules.sheafHomComplex K L).X n ⟶ (Root.SheafOfModules.sheafHomComplex K L').X m where
   val :=
     { app := fun U => ModuleCat.ofHom
         { toFun := fun q => LocalHom.postcomp (U := U.unop) c hc h q
@@ -452,7 +454,7 @@ theorem postcompHom_app {L L' : DifferentialGradedModule.{t, a, s} A} {k : ℤ}
 between the internal homs: `SheafHom^dg(K, L) ⟶ SheafHom^dg(K, L')`, `q ↦ c ∘ q`. -/
 noncomputable def sheafHomCochain {L L' : DifferentialGradedModule.{t, a, s} A} {k : ℤ}
     (c : Cochain L.complex L'.complex k) (hc : CochainIsLinear c) :
-    Cochain (sheafHomComplex K L) (sheafHomComplex K L') k :=
+    Cochain (Root.SheafOfModules.sheafHomComplex K L) (Root.SheafOfModules.sheafHomComplex K L') k :=
   Cochain.mk fun _ _ h => postcompHom c hc h
 
 /-- The components of `sheafHomCochain c` are the morphisms `postcompHom c`. -/
@@ -464,8 +466,8 @@ theorem sheafHomCochain_v {L L' : DifferentialGradedModule.{t, a, s} A} {k : ℤ
 /-- On local sections, the differential of the internal hom complex is
 `SheafOfModules.LocalHom.diffTo`. -/
 theorem homSections_sheafHomComplex_d {L : DifferentialGradedModule.{t, a, s} A} (n m : ℤ)
-    (h : n + 1 = m) (U : C) (q : ((sheafHomComplex K L).X n).val.obj (op U)) :
-    homSections ((sheafHomComplex K L).d n m) (op U) q =
+    (h : n + 1 = m) (U : C) (q : ((Root.SheafOfModules.sheafHomComplex K L).X n).val.obj (op U)) :
+    Root.SheafOfModules.homSections ((Root.SheafOfModules.sheafHomComplex K L).d n m) (op U) q =
       (LocalHom.diffTo (U := U) q m h : LocalHom K L m U) := by
   subst h
   rw [sheafHomComplex_d_self]
@@ -474,8 +476,8 @@ theorem homSections_sheafHomComplex_d {L : DifferentialGradedModule.{t, a, s} A}
 /-- On local sections, `postcompHom c` is `SheafOfModules.LocalHom.postcomp`. -/
 theorem homSections_postcompHom {L L' : DifferentialGradedModule.{t, a, s} A} {k : ℤ}
     (c : Cochain L.complex L'.complex k) (hc : CochainIsLinear c) {n m : ℤ} (h : n + k = m)
-    (U : C) (q : ((sheafHomComplex K L).X n).val.obj (op U)) :
-    homSections (postcompHom (K := K) c hc h) (op U) q =
+    (U : C) (q : ((Root.SheafOfModules.sheafHomComplex K L).X n).val.obj (op U)) :
+    Root.SheafOfModules.homSections (postcompHom (K := K) c hc h) (op U) q =
       (LocalHom.postcomp (U := U) c hc h q : LocalHom K L' m U) := rfl
 
 /-- **Postcomposition commutes with the differentials**: the internal hom of the differential
@@ -676,8 +678,8 @@ variable {A A' : DifferentialGradedAlgebra.{t, a} R} (N : DifferentialGradedBimo
 
 /-- The action `(q a)(x) = q (a x)`, as a bilinear map of sheaves of modules. -/
 noncomputable def sheafHomMul (M : DifferentialGradedModule.{t, a, s} A') (n p : ℤ) :
-    BilinearMap ((sheafHomComplex N.toRightModule M).X n) (A.complex.X p)
-      ((sheafHomComplex N.toRightModule M).X (n + p)) where
+    BilinearMap ((Root.SheafOfModules.sheafHomComplex N.toRightModule M).X n) (A.complex.X p)
+      ((Root.SheafOfModules.sheafHomComplex N.toRightModule M).X (n + p)) where
   app U := AddMonoidHom.mk' (fun q => AddMonoidHom.mk' (fun b => LocalHom.actLeft (U := U.unop) q b)
       (fun b b' => LocalHom.actLeft_add_right q b b'))
     (fun q q' => AddMonoidHom.ext fun b => LocalHom.actLeft_add_left q q' b)
@@ -696,19 +698,19 @@ complex of sheaves of local homomorphisms `N|_U → M|_U`, with `(q a)(x) = q (a
 @[stacks 0FRP "SheafHom^dg_B(N, L) is a right differential graded A-module"]
 noncomputable abbrev sheafHomModule (M : DifferentialGradedModule.{t, a, s} A') :
     DifferentialGradedModule.{t, a, max u v z s} A where
-  complex := sheafHomComplex N.toRightModule M
+  complex := Root.SheafOfModules.sheafHomComplex N.toRightModule M
   mul := sheafHomMul N M
   mul_assoc n i j U q b b' := LocalHom.actLeft_actLeft (U := U.unop) q b b'
   mul_one n U q := LocalHom.actLeft_one (U := U.unop) q
   leibniz n i U q b := by
-    change ((sheafHomComplex N.toRightModule M).d (n + i) (n + i + 1)).val.app U
+    change ((Root.SheafOfModules.sheafHomComplex N.toRightModule M).d (n + i) (n + i + 1)).val.app U
       (LocalHom.actLeft (U := U.unop) q b) = _
     rw [sheafHomComplex_d_self, sheafHomComplex_d_self]
     exact LocalHom.diffAt_actLeft q b
 
 /-- The underlying complex of `sheafHomModule N M` is the internal hom complex. -/
 theorem sheafHomModule_complex (M : DifferentialGradedModule.{t, a, s} A') :
-    (sheafHomModule N M).complex = sheafHomComplex N.toRightModule M := rfl
+    (sheafHomModule N M).complex = Root.SheafOfModules.sheafHomComplex N.toRightModule M := rfl
 
 end Module
 
@@ -855,3 +857,4 @@ noncomputable def sheafHomHomotopyExtension : (sheafHomFunctorData N).HomotopyEx
 end Functor
 
 end SheafOfModules
+end Stacks

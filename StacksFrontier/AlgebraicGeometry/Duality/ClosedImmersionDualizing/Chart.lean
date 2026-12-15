@@ -43,7 +43,7 @@ the complex `K` is modelled by a dualizing complex `ω` over `A = Γ(W, V)`; the
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -91,12 +91,12 @@ def chartIso₁
         ((tilde.functor Γ(W, V)).mapDerivedCategory.obj ω)) :=
   restrictRhomOpensIso V K ≪≫
     (rhom (i ∣_ V)).mapIso e ≪≫
-    (rhom (i ∣_ V)).mapIso ((Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _)).app ω).symm
+    (rhom (i ∣_ V)).mapIso ((CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _)).app ω).symm
 
 /-- The second half of the chart computation: transport along `i⁻¹V ≅ Spec Γ(Z, i⁻¹V)` and
 part (2) of [Stacks, Tag 0A78] on `Spec Γ(W, V)`. -/
 def chartIso₂ [IsClosedImmersion (Spec.map (chartRingHom i V))]
-    [IsIso ((affineDerivedSheafHomComparison Γ(W, V) Γ(Z, i ⁻¹ᵁ V) (chartRingHom i V)).app ω)] :
+    [IsIso ((AlgebraicGeometry.affineDerivedSheafHomComparison Γ(W, V) Γ(Z, i ⁻¹ᵁ V) (chartRingHom i V)).app ω)] :
     (rhom (i ∣_ V)).obj ((Scheme.Modules.restrictFunctor hV.isoSpec.hom).mapDerivedCategory.obj
         ((tilde.functor Γ(W, V)).mapDerivedCategory.obj ω)) ≅
       (tilde.functor Γ(Z, i ⁻¹ᵁ V) ⋙
@@ -105,9 +105,9 @@ def chartIso₂ [IsClosedImmersion (Spec.map (chartRingHom i V))]
   (restrictRhomIsoIso (hV.preimage i).isoSpec hV.isoSpec
       (isoSpec_hom_specMap_chartRingHom i hV) _).symm ≪≫
     (Scheme.Modules.restrictFunctor (hV.preimage i).isoSpec.hom).mapDerivedCategory.mapIso
-      (asIso ((affineDerivedSheafHomComparison Γ(W, V) Γ(Z, i ⁻¹ᵁ V) (chartRingHom i V)).app
+      (asIso ((AlgebraicGeometry.affineDerivedSheafHomComparison Γ(W, V) Γ(Z, i ⁻¹ᵁ V) (chartRingHom i V)).app
         ω)).symm ≪≫
-    (Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _)).app _
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _)).app _
 
 end ChartIso
 
@@ -129,7 +129,7 @@ theorem hasDualizingModelOn_rhom [IsLocallyNoetherian W] [IsLocallyNoetherian Z]
   have hfin : (chartRingHom i V).hom.Finite := RingHom.Finite.of_surjective _ hsurj
   have hbdd : DerivedCategoryB.IsBoundedBelow ω :=
     Dualizing.isBoundedBelow_of_bounded.{u, u} ω hω.bounded
-  have := isIso_affineDerivedSheafHomComparison_app_of_noetherian Γ(W, V) Γ(Z, i ⁻¹ᵁ V)
+  have := AlgebraicGeometry.isIso_affineDerivedSheafHomComparison_app_of_noetherian Γ(W, V) Γ(Z, i ⁻¹ᵁ V)
     (chartRingHom i V) ω hbdd
   exact ⟨(Dualizing.derivedHom.{u, u, u} (chartRingHom i V).hom).obj ω,
     Dualizing.isDualizingComplex_derivedHom_of_finite.{u, u} _ hfin ω hω,

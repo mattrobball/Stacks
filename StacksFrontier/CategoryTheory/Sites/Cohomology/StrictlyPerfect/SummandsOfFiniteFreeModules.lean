@@ -71,7 +71,8 @@ projective `R`-modules".
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -719,3 +720,4 @@ def finiteFreeSummandEquivalenceFiniteProjective_iso_globalSections :
   exact ObjectProperty.liftCompιIso Q H hobj
 
 end AlgebraicGeometry.RingedSite
+end Stacks

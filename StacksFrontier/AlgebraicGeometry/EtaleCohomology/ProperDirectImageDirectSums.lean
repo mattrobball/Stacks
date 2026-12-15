@@ -68,8 +68,8 @@ and the universe relative to which they are Grothendieck abelian.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -102,7 +102,7 @@ lemma preservesColimitsOfShape_discrete_etaleModuleForgetUniv (Z : Scheme.{u})
     PreservesColimitsOfShape (Discrete I) (etaleModuleForgetAb.{u, r} Λ Z) := by
   let : PreservesColimits (forget₂ (ModuleCat.{max (u + 1) r} Λ) AddCommGrpCat.{max (u + 1) r}) :=
     ModuleCat.forget₂PreservesColimitsOfSize.{max (u + 1) r, r, max (u + 1) r, max (u + 1) r} Λ
-  exact preservesColimitsOfShape_sheafCompose _ _ (Discrete I)
+  exact CategoryTheory.preservesColimitsOfShape_sheafCompose _ _ (Discrete I)
 
 /-- **Higher direct images of sheaves of `Λ`-modules and of their underlying abelian sheaves
 agree**: `R^q f_* ⋙ forget ≅ forget ⋙ R^q f_*`, for `Λ` in any universe. -/
@@ -271,7 +271,7 @@ lemma isIso_etaleModuleDerivedDirectImageUnboundedUnit_app_sigma_of_isProper {X 
     (IsPullback.of_hasPullback (𝒰.f i) f).flip inferInstance
   have := quasiCompact_of_isProper fi
   have := quasiSeparated_of_isProper fi
-  let XU := pullback (𝒰.f i) f
+  let XU := Limits.pullback (𝒰.f i) f
   let R := (etaleModuleRestriction.{u, r} Λ (pullback.snd (𝒰.f i) f)).mapHomologicalComplex
     (ComplexShape.up ℤ)
   let M : I → CochainComplex (EtaleModules.{u, r} Λ XU) ℤ := fun k ↦ R.obj (L k)

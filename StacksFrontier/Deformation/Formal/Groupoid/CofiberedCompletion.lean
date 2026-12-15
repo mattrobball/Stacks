@@ -54,7 +54,8 @@ and the counit is evaluation at it.
 
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.IsLocalRing
 
 namespace Deformation
 
@@ -783,3 +784,4 @@ public theorem cofiberedCompletion_restriction_isIso
   exact ⟨Function.LeftInverse.injective hright, Function.RightInverse.surjective hleft⟩
 
 end Deformation
+end Stacks

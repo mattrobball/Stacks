@@ -77,17 +77,19 @@ the scheme case Stacks 0AHH, transported along the neighbourhoods of Section 0BH
 * [Stacks Project, Tag 083Y](https://stacks.math.columbia.edu/tag/083Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ClosedPointNeighborhoods
 
@@ -143,7 +145,7 @@ theorem support_ker_rep_snd_toSpace_subset (Z : ClosedSubspaces B S hS D.space.o
   have : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd (D.neighborhood i).toSpace)) :=
     Z.property.2.property_snd _
-  rw [Scheme.Hom.support_ker]
+  rw [AlgebraicGeometry.Scheme.Hom.support_ker]
   refine closure_minimal ?_ (D.isClosed_singleton_neighborhood_point i)
   rintro _ ⟨r, rfl⟩
   have hsq := Z.property.2.rep.isPullback (D.neighborhood i).toSpace
@@ -177,7 +179,7 @@ private theorem exists_pointBlowupChain_isEffectiveCartierDivisor_ker
     (hZ : subspacePointSet B S hS D.space.obj Z.val ⊆ Set.range D.point) (i : Fin n)
     (hreg : IsRegularAt B S hS D.space.obj (D.point i))
     (hdim : localRingDimension B S hS (D.point i) = 2) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ D.neighborhoodScheme i),
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ D.neighborhoodScheme i),
       Stacks.ResolutionOfSurfaces.PointBlowupChain (D.neighborhoodScheme i)
         {(D.neighborhood i).point} Y f ∧
       Stacks.Divisors.IsEffectiveCartierDivisor
@@ -199,7 +201,7 @@ an effective Cartier divisor. -/
 private theorem exists_chart_isSchemeEffectiveCartierPullback_preimage
     (Z : ClosedSubspaces B S hS D.space.obj)
     (hZ : subspacePointSet B S hS D.space.obj Z.val ⊆ Set.range D.point)
-    {Y : Fin n → Scheme.{u}} (f : ∀ i, Y i ⟶ D.neighborhoodScheme i)
+    {Y : Fin n → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, Y i ⟶ D.neighborhoodScheme i)
     (hcart : ∀ i, Stacks.Divisors.IsEffectiveCartierDivisor
       (((BigFppfOver.toScheme B S hS).map
           (Z.property.2.rep.snd (D.neighborhood i).toSpace)).ker.comap
@@ -253,7 +255,7 @@ private theorem exists_chart_isSchemeEffectiveCartierPullback_preimage
     ((((BigFppfOver.toScheme B S hS).map
         (Z.property.2.rep.snd (D.neighborhood k).toSpace)).ker).comap
       ((BigFppfOver.toScheme B S hS).map q))
-  rw [← hθ, Scheme.IdealSheafData.comap_comp]
+  rw [← hθ, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp]
   exact Stacks.Divisors.isPullbackDefined_of_flat θ.hom _ (hcart k)
 
 end ClosedPointNeighborhoods
@@ -272,7 +274,7 @@ image of `Z` along the composite `X_m ⟶ X` is an effective Cartier divisor. -/
 @[stacks 0BHG "the lemma in full, with the source's hypotheses and conclusion and nothing
 carried"]
 theorem exists_blowupFactorization_isPullbackDefined_of_isNoetherian
-    (hterm : B.Contains (⊤_ Scheme.{u}))
+    (hterm : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hterm X.obj)
     (T : Set (points B S hS X.obj)) (hTfinite : T.Finite)
     (hTclosed : ∀ x ∈ T, IsClosed ({x} : Set (points B S hS X.obj)))
@@ -313,3 +315,4 @@ theorem exists_blowupFactorization_isPullbackDefined_of_isNoetherian
 end AlgebraicGeometry.Space
 
 end
+end Stacks

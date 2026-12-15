@@ -26,9 +26,10 @@ On the relations `ℐ` this says that the two restrictions differ by `θ ∘ d`.
 * [Stacks Project, Tag 08UJ](https://stacks.math.columbia.edu/tag/08UJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.Differentials (underlyingRingSheaf)
 open Stacks.Sites.Conormal (kernelIdeal tensorDifferential sectionsLeibnizDerivation
   underlyingRingHomForPullback)
@@ -172,3 +173,4 @@ theorem exists_tensorHom_restriction_sub :
 end Deformation.AlgebraExtension.GeneratorLift
 
 end
+end Stacks

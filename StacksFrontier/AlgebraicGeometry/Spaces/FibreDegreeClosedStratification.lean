@@ -55,22 +55,24 @@ natural number, so the bound is nonnegative as soon as it is used at all.
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Morphisms
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The locus where some fibre degree strictly below `m` occurs. -/
-private def fiberRankLT {X S : Scheme.{u}} (f : X ⟶ S) (m : ℕ) : Set S :=
+private def fiberRankLT {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (m : ℕ) : Set S :=
   {s | ∃ r < m, IsFiniteLocallyFreeOfRank (f.fiberToSpecResidueField s) r}
 
 /-- For universally bounded fibres, consecutive differences of the loci where some fibre degree
 below the index occurs are the loci of a fixed fibre degree. -/
-private lemma fiberRankLT_sdiff_self {X S : Scheme.{u}} (f : X ⟶ S)
+private lemma fiberRankLT_sdiff_self {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (hb : HasUniversallyBoundedFibers f) (r : ℕ) :
     fiberRankLT f (r + 1) \ fiberRankLT f r =
       {s | IsFiniteLocallyFreeOfRank (f.fiberToSpecResidueField s) r} := by
@@ -91,12 +93,12 @@ loci indexed by `ℕ`: a natural number `n` bounding the degrees of the fibres o
 flat, locally finitely presented, locally quasi-finite morphism yields an increasing chain of
 closed subsets from `∅` to the whole target, reaching it at index `n + 1`, whose strata
 universally characterize the base changes which are finite locally free of each degree. -/
-private lemma exists_monotone_closedChain_of_boundsFiberDegrees {X S : Scheme.{u}} (f : X ⟶ S)
-    [Flat f] [LocallyOfFinitePresentation f] [IsSeparated f] [LocallyQuasiFinite f] (n : ℕ)
+private lemma exists_monotone_closedChain_of_boundsFiberDegrees {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyQuasiFinite f] (n : ℕ)
     (hn : BoundsFiberDegrees f (n : ℤ)) :
     ∃ Y : ℕ → Set S, Y 0 = ∅ ∧ (∀ r, IsClosed (Y r)) ∧ Monotone Y ∧
       Y (n + 1) = Set.univ ∧
-      ∀ r : ℕ, r ≤ n → ∀ (T : Scheme.{u}) (t : T ⟶ S),
+      ∀ r : ℕ, r ≤ n → ∀ (T : AlgebraicGeometry.Scheme.{u}) (t : T ⟶ S),
         IsFiniteLocallyFreeOfRank (pullback.snd f t) r ↔
           Set.range t.base ⊆ Y (r + 1) \ Y r := by
   have hb : HasUniversallyBoundedFibers f := ⟨n, hn⟩
@@ -127,7 +129,7 @@ namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks Project, Tag 07S8.** A flat, locally finitely presented, separated, locally
 quasi-finite morphism from a scheme to an algebraic space with universally bounded fibres induces
@@ -167,3 +169,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -36,6 +36,7 @@ restriction of scalars along that homomorphism.
 * [Stacks Project, Tag 00FV](https://stacks.math.columbia.edu/tag/00FV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory IsLocalRing
@@ -43,49 +44,50 @@ open CategoryTheory IsLocalRing
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The canonical morphism `Spec κ(x) ⟶ X`, followed by the unit `X ⟶ Spec Γ(X, ⊤)`, is the
 spectrum of evaluation at `x`. -/
-public theorem Scheme.fromSpecResidueField_toSpecΓ {X : Scheme.{u}} (x : X) :
-    X.fromSpecResidueField x ≫ X.toSpecΓ = Spec.map (X.Γevaluation x) := by
-  rw [Scheme.fromSpecResidueField, Category.assoc, Scheme.fromSpecStalk_toSpecΓ,
-    ← Spec.map_comp]
+public theorem Scheme.fromSpecResidueField_toSpecΓ {X : AlgebraicGeometry.Scheme.{u}} (x : X) :
+    X.fromSpecResidueField x ≫ X.toSpecΓ = AlgebraicGeometry.Spec.map (X.Γevaluation x) := by
+  rw [AlgebraicGeometry.Scheme.fromSpecResidueField, Category.assoc, AlgebraicGeometry.Scheme.fromSpecStalk_toSpecΓ,
+    ← AlgebraicGeometry.Spec.map_comp]
   rfl
 
-variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}}
+variable {k : Type u} [Field k] [IsAlgClosed k] {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The identification of the base field with the residue field at a closed point is evaluation
 at that point, precomposed with the structure morphism on global sections. -/
-public theorem residueFieldIsoBase_inv_eq (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p]
+public theorem residueFieldIsoBase_inv_eq (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p]
     (x : X) (hx : IsClosed ({x} : Set X)) :
-    (residueFieldIsoBase p x hx).inv =
-      (Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ X.Γevaluation x := by
-  apply Spec.map_injective
-  rw [SpecMap_residueFieldIsoBase_inv, Spec.map_comp, Spec.map_comp,
+    (AlgebraicGeometry.residueFieldIsoBase p x hx).inv =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ X.Γevaluation x := by
+  apply AlgebraicGeometry.Spec.map_injective
+  rw [AlgebraicGeometry.SpecMap_residueFieldIsoBase_inv, AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_comp,
     ← Scheme.fromSpecResidueField_toSpecΓ, Category.assoc, Category.assoc,
-    ← Scheme.toSpecΓ_naturality_assoc, toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
+    ← AlgebraicGeometry.Scheme.toSpecΓ_naturality_assoc, AlgebraicGeometry.toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
 
 /-- The structure map of the residue field at a closed point over an algebraically closed field
 is bijective. -/
-public theorem bijective_algebraMap_residueField_of_isClosed (p : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType p] (x : X) (hx : IsClosed ({x} : Set X)) :
+public theorem bijective_algebraMap_residueField_of_isClosed (p : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType p] (x : X) (hx : IsClosed ({x} : Set X)) :
     letI : Algebra k (X.residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ X.Γevaluation x).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ X.Γevaluation x).hom.toAlgebra
     Function.Bijective (algebraMap k (X.residueField x)) := by
   let : Algebra k (X.residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ X.Γevaluation x).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ X.Γevaluation x).hom.toAlgebra
   rw [RingHom.algebraMap_toAlgebra, ← residueFieldIsoBase_inv_eq p x hx]
-  exact ConcreteCategory.bijective_of_isIso (residueFieldIsoBase p x hx).inv
+  exact ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.residueFieldIsoBase p x hx).inv
 
 /-- **The residue field at a closed point of a scheme locally of finite type over an
 algebraically closed field has degree one over the base field.** -/
-public theorem finrank_residueField_of_isClosed (p : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType p] (x : X) (hx : IsClosed ({x} : Set X)) :
+public theorem finrank_residueField_of_isClosed (p : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType p] (x : X) (hx : IsClosed ({x} : Set X)) :
     letI : Algebra k (X.residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ X.Γevaluation x).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ X.Γevaluation x).hom.toAlgebra
     Module.finrank k (X.residueField x) = 1 := by
   let : Algebra k (X.residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ X.Γevaluation x).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ X.Γevaluation x).hom.toAlgebra
   have e : k ≃ₐ[k] X.residueField x :=
     AlgEquiv.ofBijective (Algebra.ofId k _)
       (bijective_algebraMap_residueField_of_isClosed p x hx)
@@ -94,10 +96,10 @@ public theorem finrank_residueField_of_isClosed (p : X ⟶ Spec (.of k))
 /-- **At a closed point of a scheme locally of finite type over an algebraically closed field the
 cotangent space has the same dimension over the base field as over the residue field**, the
 residue field having degree one over the base field. -/
-public theorem finrank_cotangentSpace_base_eq_of_isClosed (p : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType p] (x : X) (hx : IsClosed ({x} : Set X)) :
+public theorem finrank_cotangentSpace_base_eq_of_isClosed (p : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType p] (x : X) (hx : IsClosed ({x} : Set X)) :
     letI : Algebra k (X.residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ X.Γevaluation x).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ X.Γevaluation x).hom.toAlgebra
     letI : Module (X.residueField x) (CotangentSpace (X.presheaf.stalk x)) :=
       inferInstanceAs (Module (ResidueField (X.presheaf.stalk x)) _)
     letI : Module k (CotangentSpace (X.presheaf.stalk x)) :=
@@ -105,7 +107,7 @@ public theorem finrank_cotangentSpace_base_eq_of_isClosed (p : X ⟶ Spec (.of k
     Module.finrank k (CotangentSpace (X.presheaf.stalk x)) =
       Module.finrank (X.residueField x) (CotangentSpace (X.presheaf.stalk x)) := by
   let : Algebra k (X.residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ X.Γevaluation x).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ X.Γevaluation x).hom.toAlgebra
   let : Module (X.residueField x) (CotangentSpace (X.presheaf.stalk x)) :=
     inferInstanceAs (Module (ResidueField (X.presheaf.stalk x)) _)
   let : Module k (CotangentSpace (X.presheaf.stalk x)) :=
@@ -119,3 +121,4 @@ public theorem finrank_cotangentSpace_base_eq_of_isClosed (p : X ⟶ Spec (.of k
 end AlgebraicGeometry
 
 end
+end Stacks

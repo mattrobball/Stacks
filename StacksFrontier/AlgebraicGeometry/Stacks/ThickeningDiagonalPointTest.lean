@@ -108,16 +108,18 @@ unramifiedness it is the fpqc statement restricted along
 * [Stacks Project, Tag 0CJ9](https://stacks.math.columbia.edu/tag/0CJ9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Diagonal
 
@@ -227,3 +229,4 @@ end Diagonal
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

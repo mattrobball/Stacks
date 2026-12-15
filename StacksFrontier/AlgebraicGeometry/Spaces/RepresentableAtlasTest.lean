@@ -59,13 +59,15 @@ transported to `P` by `CategoryTheory.MorphismProperty.arrow_mk_iso_iff`.
 * [Stacks Project, Tag 025Y](https://stacks.math.columbia.edu/tag/025Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 02WZ.** A representable transformation of presheaves on the big fppf site of `S`
 has a base-change stable, fppf local relative property exactly when its base change along one
@@ -73,22 +75,22 @@ surjective étale representable transformation to the target has it. The preshea
 arbitrary: no algebraic space condition on `F` or `G` enters the argument. -/
 @[stacks 02WZ]
 theorem presheaf_inverseImage_iff_atlas_snd
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (P : MorphismProperty Scheme.{u})
-    [P.IsStableUnderBaseChange] [P.IsLocalAtTarget Scheme.fppfPrecoverage]
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsStableUnderBaseChange] [P.IsLocalAtTarget AlgebraicGeometry.Scheme.fppfPrecoverage]
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : G ⟶ F) (hf : yoneda.relativelyRepresentable f)
     (U : BigFppfOver B S hS) (q : yoneda.obj U ⟶ F)
     (hq_surj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q)
     (hq_etale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q) :
     (MorphismProperty.presheaf
       (P.inverseImage (BigFppfOver.toScheme B S hS))) f ↔
       P ((BigFppfOver.toScheme B S hS).map (hf.snd q)) := by
-  let T : BigFppfOver B S hS ⥤ Scheme.{u} := BigFppfOver.toScheme B S hS
+  let T : BigFppfOver B S hS ⥤ AlgebraicGeometry.Scheme.{u} := BigFppfOver.toScheme B S hS
   let Q : MorphismProperty (BigFppfOver B S hS) := P.inverseImage T
   change Q.presheaf f ↔ P (T.map (hf.snd q))
   refine ⟨fun h => h.property_snd q, fun h => ?_⟩
@@ -117,16 +119,17 @@ theorem presheaf_inverseImage_iff_atlas_snd
     MorphismProperty.IsStableUnderBaseChange.of_isPullback (hxC.map T) h
   have hP_z : P (T.map (pullback.snd w s)) :=
     (P.arrow_mk_iso_iff (Arrow.isoMk (T.mapIso e) (Iso.refl _) he_snd')).1 hP_x
-  have : Surjective (T.map s) := hq_surj.property g (qrep.fst g) s (qrep.isPullback g)
-  have : Etale (T.map s) := hq_etale.property g (qrep.fst g) s (qrep.isPullback g)
+  have : AlgebraicGeometry.Surjective (T.map s) := hq_surj.property g (qrep.fst g) s (qrep.isPullback g)
+  have : AlgebraicGeometry.Etale (T.map s) := hq_etale.property g (qrep.fst g) s (qrep.isPullback g)
   have hPcanonical : P (pullback.snd (T.map w) (T.map s)) := by
     rwa [← P.cancel_left_of_respectsIso (hzC.map T).isoPullback.hom,
       (hzC.map T).isoPullback_hom_snd]
   refine (MorphismProperty.IsLocalAtTarget.iff_of_forall_pullbackSnd (P := P)
-    (Scheme.Hom.singleton_mem_fppfPrecoverage (T.map s)) (f := T.map w)).mpr ?_
+    (AlgebraicGeometry.Scheme.Hom.singleton_mem_fppfPrecoverage (T.map s)) (f := T.map w)).mpr ?_
   rintro _ _ _ ⟨⟩
   exact hPcanonical
 
 end AlgebraicGeometry
 
 end
+end Stacks

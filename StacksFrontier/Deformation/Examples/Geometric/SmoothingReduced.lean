@@ -55,7 +55,8 @@ regular ([Stacks, Tag 00TT]).
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -122,17 +123,17 @@ local ring at a generic point of an irreducible component, which is a smooth poi
 (`Deformation.Examples.Smoothing.mem_smoothLocus_of_mem_genericPoints`) and therefore a regular
 local ring, so `X` has property `(R₀)`. -/
 theorem isReduced_of_syntomic_of_finite_compl_smoothLocus [LocallyOfFiniteType f]
-    (hf : IsLocalCompleteIntersectionOverField f) (hfin : (f.smoothLocus : Set X)ᶜ.Finite)
-    (hzero : ∀ x : X, x ∉ zeroDimensionalLocus X) : IsReduced X := by
+    (hf : AlgebraicGeometry.IsLocalCompleteIntersectionOverField f) (hfin : (f.smoothLocus : Set X)ᶜ.Finite)
+    (hzero : ∀ x : X, x ∉ zeroDimensionalLocus X) : AlgebraicGeometry.IsReduced X := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have hCM := isCohenMacaulay_of_syntomic_over_field f hf
-  refine (isReduced_iff_hasPropertyS1_and_isRegularInCodimension_zero X).mpr
-    ⟨(isCohenMacaulay_iff_forall_hasPropertySk X).mp hCM 1, fun x hx => ?_⟩
+  have hCM := AlgebraicGeometry.isCohenMacaulay_of_syntomic_over_field f hf
+  refine (AlgebraicGeometry.isReduced_iff_hasPropertyS1_and_isRegularInCodimension_zero X).mpr
+    ⟨(AlgebraicGeometry.isCohenMacaulay_iff_forall_hasPropertySk X).mp hCM 1, fun x hx => ?_⟩
   have h0 : ringKrullDim (X.presheaf.stalk x) = 0 :=
     le_antisymm (by exact_mod_cast hx) ringKrullDim_nonneg_of_nontrivial
   exact isRegularLocalRing_stalk_of_mem_smoothLocus k f x
     (mem_smoothLocus_of_mem_genericPoints k f hfin
-      ((ringKrullDim_stalk_eq_zero_iff_mem_genericPoints X x).mp h0) (hzero x))
+      ((AlgebraicGeometry.ringKrullDim_stalk_eq_zero_iff_mem_genericPoints X x).mp h0) (hzero x))
 
 /-- In an equidimensional space of dimension one no point is an irreducible component. -/
 theorem notMem_zeroDimensionalLocus_of_equidimensional {T : Type*} [TopologicalSpace T]
@@ -144,7 +145,7 @@ theorem notMem_zeroDimensionalLocus_of_equidimensional {T : Type*} [TopologicalS
     have : DiscreteTopology ({x} : Set T) := Subsingleton.discreteTopology
     exact topologicalKrullDim_zero_of_discreteTopology ({x} : Set T)
   have hle : topologicalKrullDim T ≤ 0 := by
-    rw [topologicalKrullDim_eq_iSup_irreducibleComponents]
+    rw [AlgebraicGeometry.topologicalKrullDim_eq_iSup_irreducibleComponents]
     refine iSup₂_le fun W hW => ?_
     rwa [hequi W hW _ hx']
   rw [hdim] at hle
@@ -155,9 +156,9 @@ dimension one, is reduced.** The form of
 `Deformation.Examples.Smoothing.isReduced_of_syntomic_of_finite_compl_smoothLocus` for the
 equidimensional piece of the decomposition of [Stacks, Tag 0E7Y]. -/
 theorem isReduced_of_syntomic_of_equidimensional [LocallyOfFiniteType f]
-    (hf : IsLocalCompleteIntersectionOverField f) (hfin : (f.smoothLocus : Set X)ᶜ.Finite)
+    (hf : AlgebraicGeometry.IsLocalCompleteIntersectionOverField f) (hfin : (f.smoothLocus : Set X)ᶜ.Finite)
     (hequi : TopologicalSpace.Equidimensional X) (hdim : topologicalKrullDim X = 1) :
-    IsReduced X :=
+    AlgebraicGeometry.IsReduced X :=
   isReduced_of_syntomic_of_finite_compl_smoothLocus k f hf hfin
     (notMem_zeroDimensionalLocus_of_equidimensional hequi hdim)
 
@@ -189,15 +190,15 @@ This is the step "`X̄` is a local complete intersection over `k` because this h
 [Stacks, Tag 01UG] (`AlgebraicGeometry.localCompleteIntersection_tfae`). -/
 theorem isLocalCompleteIntersectionOverField_of_isOpenImmersion {X : Scheme.{u}}
     (p : X ⟶ Spec (.of k)) (j : X ⟶ Y) [IsOpenImmersion j] (hjq : j ≫ q = p)
-    [LocallyOfFiniteType q] (hp : IsLocalCompleteIntersectionOverField p)
+    [LocallyOfFiniteType q] (hp : AlgebraicGeometry.IsLocalCompleteIntersectionOverField p)
     (hdvr : ∀ y : Y, y ∉ Set.range j.base →
       ∃ _ : IsDomain (Y.presheaf.stalk y), IsDiscreteValuationRing (Y.presheaf.stalk y)) :
-    IsLocalCompleteIntersectionOverField q := by
+    AlgebraicGeometry.IsLocalCompleteIntersectionOverField q := by
   have : LocallyOfFiniteType p := hjq ▸ inferInstance
-  refine ((localCompleteIntersection_tfae k Y q).out 1 3).mpr fun y => ?_
+  refine ((AlgebraicGeometry.localCompleteIntersection_tfae k Y q).out 1 3).mpr fun y => ?_
   by_cases hy : y ∈ Set.range j.base
   · obtain ⟨x, rfl⟩ := hy
-    have h3 := ((localCompleteIntersection_tfae k X p).out 1 3).mp hp
+    have h3 := ((AlgebraicGeometry.localCompleteIntersection_tfae k X p).out 1 3).mp hp
     dsimp only at h3
     have hx := h3 x
     let := stalkAlgebra k p x
@@ -235,3 +236,4 @@ theorem finite_compl_smoothLocus_of_isOpenImmersion {X : Scheme.{u}}
 end Compactification
 
 end Deformation.Examples.Smoothing
+end Stacks

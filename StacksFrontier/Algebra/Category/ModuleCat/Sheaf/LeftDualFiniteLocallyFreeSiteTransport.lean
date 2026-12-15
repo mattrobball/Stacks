@@ -70,10 +70,10 @@ noncomputable def freeIsoOfIsColimitCofan {F : _root_.SheafOfModules.{w} R} {n :
 /-- **A finite free sheaf of modules is a retract of `SheafOfModules.free I` for a finite index
 type `I`** (finite freeness as in Stacks 03DE (2)). -/
 theorem exists_retract_free_of_isFiniteFree (F : _root_.SheafOfModules.{w} R)
-    (h : _root_.SheafOfModules.IsFiniteFree R F) :
+    (h : IsFiniteFree R F) :
     ∃ I : Type w, Finite I ∧
       Nonempty (Retract F (_root_.SheafOfModules.free.{w} (R := R) I)) := by
-  obtain ⟨n, ι, ⟨hc⟩⟩ := (_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit R F).1 h
+  obtain ⟨n, ι, ⟨hc⟩⟩ := (isFiniteFree_iff_exists_isColimit R F).1 h
   exact ⟨ULift.{w} (Fin n), inferInstance, ⟨Retract.ofIso (freeIsoOfIsColimitCofan ι hc)⟩⟩
 
 end FiniteFree
@@ -92,13 +92,13 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- If the restriction of `M` to `e.functor.obj V` is finite free, then the restriction to `V`
 of the reindexing of `M` is a retract of a free sheaf of modules on a finite index type. -/
 theorem exists_retract_free_over_reindex (M : _root_.SheafOfModules.{w} R) (V : C')
-    (h : _root_.SheafOfModules.IsFiniteFree (R.over (e.functor.obj V))
+    (h : IsFiniteFree (R.over (e.functor.obj V))
       (M.over (e.functor.obj V))) :
     ∃ I : Type w, Finite I ∧ Nonempty (Retract
       (((_root_.SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj M).over V)
       (_root_.SheafOfModules.free.{w} (R := (reindexRing J' e R).over V) I)) := by
   refine exists_retract_free_of_isFiniteFree _ ?_
-  rw [_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit] at h ⊢
+  rw [isFiniteFree_iff_exists_isColimit] at h ⊢
   obtain ⟨n, ι, ⟨hc⟩⟩ := h
   exact ⟨n, _, ⟨isColimitCofanTransport
     (reindexEquivalence (J' := J'.over V) (Over.postEquiv (X := V) e) (R.over (e.functor.obj V)))
@@ -111,7 +111,7 @@ site universes.**  If `M` is finite locally free on `(C, J)` in the sense of Sta
 then every object `U` of `C'` carries a covering sieve on whose members the reindexing of `M`
 is a retract of a free sheaf of modules on a finite index type. -/
 theorem exists_coveringSieve_retract_free_reindex (M : _root_.SheafOfModules.{w} R)
-    (hM : _root_.SheafOfModules.IsFiniteLocallyFreeOnSite M) (U : C') :
+    (hM : IsFiniteLocallyFreeOnSite M) (U : C') :
     ∃ S : Sieve U, S ∈ J' U ∧ ∀ (V : C') (i : V ⟶ U), S i →
       ∃ I : Type w, Finite I ∧ Nonempty (Retract
         (((_root_.SheafOfModules.pushforward.{w} (𝟙 (reindexRing J' e R))).obj M).over V)
@@ -121,9 +121,9 @@ theorem exists_coveringSieve_retract_free_reindex (M : _root_.SheafOfModules.{w}
     e.functor.cover_lift J' J hcov, fun V i hi ↦ ?_⟩
   obtain ⟨j, a, -⟩ := (Sieve.mem_ofArrows_iff W g (e.functor.map i)).1 hi
   exact exists_retract_free_over_reindex e R M V
-    ((_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).2
+    ((isFiniteFree_iff_exists_isColimit _ _).2
       (exists_isColimitCofan_over_of_le M a
-        ((_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).1 (hfree j))))
+        ((isFiniteFree_iff_exists_isColimit _ _).1 (hfree j))))
 
 end Reindex
 
@@ -154,7 +154,7 @@ omit [J.WEqualsLocallyBijective AddCommGrpCat.{max u' v'}]
 finite free module on `(C', J')`**, at independent site universes. -/
 theorem isLocallyDirectSummandOfFiniteFree_reindex
     (M : _root_.SheafOfModules.{max u' v'} (TensorSheafification.structureSheaf O hO))
-    (hM : _root_.SheafOfModules.IsFiniteLocallyFreeOnSite M) :
+    (hM : IsFiniteLocallyFreeOnSite M) :
     IsLocallyDirectSummandOfFiniteFree (ReindexLeftDual.reindexRingPresheaf O e) hO'
       ((TensorPower.whiskerRestriction (J' := J') O hO e.functor).obj M) :=
   fun U ↦ exists_coveringSieve_retract_free_reindex e
@@ -171,7 +171,7 @@ monoidal structure of Stacks 01CA. -/
 @[instance_reducible]
 noncomputable def hasRightDualOfIsFiniteLocallyFreeOnSite
     (M : _root_.SheafOfModules.{max u' v'} (TensorSheafification.structureSheaf O hO))
-    (hM : _root_.SheafOfModules.IsFiniteLocallyFreeOnSite M) :
+    (hM : IsFiniteLocallyFreeOnSite M) :
     letI := Stacks.SheafOfModules.monoidalCategory O hO
     HasRightDual M :=
   ReindexLeftDual.hasRightDualOfReindexLocalSummandExplicit O hO e hO' M

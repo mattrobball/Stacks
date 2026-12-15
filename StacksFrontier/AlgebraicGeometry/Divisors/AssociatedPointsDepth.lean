@@ -48,7 +48,7 @@ variable {X : Scheme.{u}}
 
 /-- A point at which the stalk of a coherent module has depth at least one along the maximal
 ideal of the local ring is not an associated point of that module. -/
-theorem notMem_associatedPoints_of_one_le_depth (F : X.Modules) [F.IsCoherent] (x : X)
+theorem notMem_associatedPoints_of_one_le_depth (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (x : X)
     (h : (1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
       (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x)) :
@@ -72,7 +72,7 @@ theorem associatedPoints_tensorPowModule_eq (L F : X.Modules)
 
 /-- A coherent module on a quasi-compact locally Noetherian scheme has only finitely many
 associated points. -/
-theorem associatedPoints_finite (F : X.Modules) [IsLocallyNoetherian X] [F.IsCoherent]
+theorem associatedPoints_finite (F : X.Modules) [IsLocallyNoetherian X] [(Root.SheafOfModules.IsCoherent F)]
     [CompactSpace X] : (Stacks.Divisors.associatedPoints F).Finite := by
   simpa using AlgebraicGeometry.associatedPoints_inter_finite F ⊤
     (by simpa using CompactSpace.isCompact_univ (X := X))
@@ -80,7 +80,7 @@ theorem associatedPoints_finite (F : X.Modules) [IsLocallyNoetherian X] [F.IsCoh
 /-- If the stalk of a coherent module has depth at least two at every closed point of `X`, then
 no associated point of that module is a closed point. -/
 theorem not_isClosed_singleton_of_mem_associatedPoints (F : X.Modules) [IsLocallyNoetherian X]
-    [F.IsCoherent]
+    [(Root.SheafOfModules.IsCoherent F)]
     (hdepth : ∀ x : X, IsClosed ({x} : Set X) → (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
       (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x))

@@ -31,8 +31,9 @@ fibre sums this gives `AlgebraicGeometry.exists_universal_constructible_integral
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 
 universe v u
 
@@ -55,7 +56,7 @@ private lemma isLocallyConstant_baseChange_finiteOpen_integral
     {X Y V : Scheme.{u}} {f : X ⟶ Y}
     [LocallyOfFiniteType f] [LocallyQuasiFinite f]
     {w : X → ℤ} (hw : IsWeighting f w)
-    (g : V ⟶ Y) (U : (pullback f g).Opens)
+    (g : V ⟶ Y) (U : (Limits.pullback f g).Opens)
     [IsFinite (U.ι ≫ pullback.snd f g)] :
     IsLocallyConstant (separableDegreeWeightedFiberSum
       (U.ι ≫ pullback.snd f g) (w ∘ (U.ι ≫ pullback.fst f g))) := by
@@ -103,7 +104,7 @@ lemma isPullback_lift_snd
       (pullback.lift (pullback.fst f g') (pullback.snd f g' ≫ h)
         (by rw [Category.assoc, hh]; exact pullback.condition))
       (pullback.snd f g') (pullback.snd f g) h := by
-  let q : pullback f g' ⟶ pullback f g :=
+  let q : Limits.pullback f g' ⟶ Limits.pullback f g :=
     pullback.lift (pullback.fst f g') (pullback.snd f g' ≫ h)
       (by rw [Category.assoc, hh]; exact pullback.condition)
   have hs : IsPullback (q ≫ pullback.fst f g) (pullback.snd f g') f (h ≫ g) := by
@@ -114,10 +115,10 @@ private lemma isPullback_test_of_isPullback
     {X Y X' Y' V : Scheme.{u}}
     {f : X ⟶ Y} {f' : X' ⟶ Y'} {p : X' ⟶ X} {b : Y' ⟶ Y}
     (sq : IsPullback p f' f b) (t : V ⟶ Y') :
-    ∃ q : pullback f' t ⟶ pullback f (t ≫ b),
+    ∃ q : Limits.pullback f' t ⟶ Limits.pullback f (t ≫ b),
       IsPullback q (pullback.snd f' t) (pullback.snd f (t ≫ b)) (𝟙 V) ∧
         q ≫ pullback.fst f (t ≫ b) = pullback.fst f' t ≫ p := by
-  let q : pullback f' t ⟶ pullback f (t ≫ b) :=
+  let q : Limits.pullback f' t ⟶ Limits.pullback f (t ≫ b) :=
     pullback.lift (pullback.fst f' t ≫ p) (pullback.snd f' t)
       (by rw [Category.assoc, sq.w, ← Category.assoc, pullback.condition,
             Category.assoc])
@@ -131,7 +132,7 @@ private lemma isPullback_pullback_of_isPullback
     {X Y X' Y' V : Scheme.{u}}
     {f : X ⟶ Y} {f' : X' ⟶ Y'} {p : X' ⟶ X} {b : Y' ⟶ Y}
     (sq : IsPullback p f' f b) (g : V ⟶ Y) :
-    ∃ q : pullback f' (pullback.fst b g) ⟶ pullback f g,
+    ∃ q : Limits.pullback f' (pullback.fst b g) ⟶ Limits.pullback f g,
       IsPullback q (pullback.snd f' (pullback.fst b g)) (pullback.snd f g) (pullback.snd b g) ∧
         q ≫ pullback.fst f g = pullback.fst f' (pullback.fst b g) ≫ p := by
   obtain ⟨q, hq, hqfst⟩ := isPullback_test_of_isPullback sq (pullback.fst b g)
@@ -144,7 +145,7 @@ lemma isLocallyConstant_finiteOpen_integral_of_isPullback
     {X Y X' Y' V : Scheme.{u}}
     {f : X ⟶ Y} {f' : X' ⟶ Y'} {p : X' ⟶ X} {b : Y' ⟶ Y}
     (sq : IsPullback p f' f b) [LocallyOfFiniteType f'] [LocallyQuasiFinite f']
-    (g : V ⟶ Y) (U : (pullback f g).Opens)
+    (g : V ⟶ Y) (U : (Limits.pullback f g).Opens)
     [IsFinite (U.ι ≫ pullback.snd f g)]
     (w : X → ℤ) (w' : X' → ℤ) (hww : w' = w ∘ p)
     (hw' : IsWeighting f' w') :
@@ -163,7 +164,7 @@ lemma isLocallyConstant_finiteOpen_integral_of_isPullback
 
 private lemma isLocallyConstant_finiteOpen_of_universal
     {X Y V V' S : Scheme.{u}} (f : X ⟶ Y) (g : V ⟶ Y) (g' : V' ⟶ Y)
-    (U : (pullback f g).Opens) (U' : (pullback f g').Opens)
+    (U : (Limits.pullback f g).Opens) (U' : (Limits.pullback f g').Opens)
     [IsFinite (U.ι ≫ pullback.snd f g)]
     (h : V' ⟶ V) (hh : h ≫ g = g')
     (hU : (pullback.lift (pullback.fst f g') (pullback.snd f g' ≫ h)
@@ -183,14 +184,14 @@ private lemma isLocallyConstant_finiteOpen_of_universal
 
 private lemma isLocallyConstant_integral_of_affine_finiteOpen
     {X Y U V : Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) [IsAffine V]
-    (H : ∀ (g : V ⟶ Y) (W : (pullback f g).Opens),
+    (H : ∀ (g : V ⟶ Y) (W : (Limits.pullback f g).Opens),
       IsFinite (W.ι ≫ pullback.snd f g) →
       IsLocallyConstant (separableDegreeWeightedFiberSum
         (W.ι ≫ pullback.snd f g) (w ∘ (W.ι ≫ pullback.fst f g))))
     (h : U ⟶ X) (π : U ⟶ V) (g : V ⟶ Y) (comm : h ≫ f = π ≫ g)
     [IsOpenImmersion (pullback.lift h π comm)] [IsFinite π] :
     IsLocallyConstant (separableDegreeWeightedFiberSum π (w ∘ h)) := by
-  let j : U ⟶ pullback f g := pullback.lift h π comm
+  let j : U ⟶ Limits.pullback f g := pullback.lift h π comm
   let W := j.opensRange
   let e : U ≅ (W : Scheme) := IsOpenImmersion.isoOfRangeEq j W.ι (by simp [W])
   have he : e.hom ≫ W.ι = j := by simp [e]
@@ -241,7 +242,7 @@ private lemma isLocallyConstant_of_affineOpen
 private lemma isWeighting_of_affine_finiteOpen
     {X Y : Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ)
     (H : ∀ (V : Scheme.{u}) [IsAffine V] (g : V ⟶ Y)
-      (W : (pullback f g).Opens), IsFinite (W.ι ≫ pullback.snd f g) →
+      (W : (Limits.pullback f g).Opens), IsFinite (W.ι ≫ pullback.snd f g) →
       IsLocallyConstant (separableDegreeWeightedFiberSum
         (W.ι ≫ pullback.snd f g) (w ∘ (W.ι ≫ pullback.fst f g)))) :
     IsWeighting f w := by
@@ -258,9 +259,9 @@ private lemma isWeighting_of_affine_finiteOpen
   have comm' : h' ≫ f = π' ≫ g' := by
     dsimp only [h', g']
     rw [Category.assoc, comm, ← Category.assoc, ← hπ', Category.assoc]
-  let j : U ⟶ pullback f g := pullback.lift h π comm
-  let j' : (U' : Scheme) ⟶ pullback f g' := pullback.lift h' π' comm'
-  let q : pullback f g' ⟶ pullback f g :=
+  let j : U ⟶ Limits.pullback f g := pullback.lift h π comm
+  let j' : (U' : Scheme) ⟶ Limits.pullback f g' := pullback.lift h' π' comm'
+  let q : Limits.pullback f g' ⟶ Limits.pullback f g :=
     pullback.lift (pullback.fst f g') (pullback.snd f g' ≫ T.val.ι)
       (by rw [Category.assoc]; exact pullback.condition)
   have sq : IsPullback q (pullback.snd f g') (pullback.snd f g) T.val.ι :=
@@ -286,9 +287,9 @@ private lemma isWeighting_of_affine_finiteOpen
 
 private lemma isWeighting_of_universal_finiteOpen
     {X Y V : Scheme.{u}} (f : X ⟶ Y) (g : V ⟶ Y)
-    (U : (pullback f g).Opens) [IsFinite (U.ι ≫ pullback.snd f g)]
+    (U : (Limits.pullback f g).Opens) [IsFinite (U.ι ≫ pullback.snd f g)]
     (huniv : ∀ (V' : Scheme.{u}) [IsAffine V'] (g' : V' ⟶ Y)
-      (U' : (pullback f g').Opens), IsFinite (U'.ι ≫ pullback.snd f g') →
+      (U' : (Limits.pullback f g').Opens), IsFinite (U'.ι ≫ pullback.snd f g') →
       ∃ (h : V' ⟶ V) (hh : h ≫ g = g'),
         (pullback.lift (pullback.fst f g') (pullback.snd f g' ≫ h)
           (by rw [Category.assoc, hh]; exact pullback.condition)) ⁻¹ᵁ U = U')
@@ -306,9 +307,9 @@ lemma isWeighting_of_universal_finiteOpen_baseChange
     {X Y X' Y' V : Scheme.{u}}
     {f : X ⟶ Y} {f' : X' ⟶ Y'} {p : X' ⟶ X} {b : Y' ⟶ Y}
     (sq : IsPullback p f' f b) (g : V ⟶ Y)
-    (U : (pullback f g).Opens) [IsFinite (U.ι ≫ pullback.snd f g)]
+    (U : (Limits.pullback f g).Opens) [IsFinite (U.ι ≫ pullback.snd f g)]
     (huniv : ∀ (T : Scheme.{u}) [IsAffine T] (t : T ⟶ Y)
-      (W : (pullback f t).Opens), IsFinite (W.ι ≫ pullback.snd f t) →
+      (W : (Limits.pullback f t).Opens), IsFinite (W.ι ≫ pullback.snd f t) →
       ∃ (h : T ⟶ V) (hh : h ≫ g = t),
         (pullback.lift (pullback.fst f t) (pullback.snd f t ≫ h)
           (by rw [Category.assoc, hh]; exact pullback.condition)) ⁻¹ᵁ U = W)
@@ -322,7 +323,7 @@ lemma isWeighting_of_universal_finiteOpen_baseChange
   intro T _ t W hW
   obtain ⟨q, hq, hqfst⟩ := isPullback_test_of_isPullback sq t
   let : IsIso q := hq.isIso_fst_of_isIso
-  let r : pullback f (t ≫ b) ⟶ pullback f' t := inv q
+  let r : Limits.pullback f (t ≫ b) ⟶ Limits.pullback f' t := inv q
   have hr : r ≫ pullback.snd f' t = pullback.snd f (t ≫ b) := by
     have hq' := hq.w
     rw [Category.comp_id] at hq'
@@ -349,10 +350,10 @@ lemma exists_universal_constructible_integral
     (f : X ⟶ Y) [LocallyQuasiFinite f] (hf : FinitePresentation f)
     (w : X → ℤ) (hfinite : (Set.range w).Finite)
     (hlevels : ∀ n, Topology.IsConstructible {x | w x = n}) :
-    ∃ (V : Scheme.{u}) (g : V ⟶ Y) (U : (pullback f g).Opens),
+    ∃ (V : Scheme.{u}) (g : V ⟶ Y) (U : (Limits.pullback f g).Opens),
       FinitePresentation g ∧ IsFinite (U.ι ≫ pullback.snd f g) ∧
       (∀ (V' : Scheme.{u}) [IsAffine V'] (g' : V' ⟶ Y)
-        (U' : (pullback f g').Opens), IsFinite (U'.ι ≫ pullback.snd f g') →
+        (U' : (Limits.pullback f g').Opens), IsFinite (U'.ι ≫ pullback.snd f g') →
         ∃ (h : V' ⟶ V) (hh : h ≫ g = g'),
           (pullback.lift (pullback.fst f g') (pullback.snd f g' ≫ h)
             (by rw [Category.assoc, hh]; exact pullback.condition)) ⁻¹ᵁ U = U') ∧
@@ -379,3 +380,4 @@ lemma exists_universal_constructible_integral
 
 end AlgebraicGeometry
 
+end Stacks

@@ -35,9 +35,10 @@ algebraization [Stacks, Tag 0E7R].
 * [Stacks Project, Tag 0E7R](https://stacks.math.columbia.edu/tag/0E7R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -104,7 +105,7 @@ theorem bijective_towerRingHom (n : ℕ) : Function.Bijective (towerRingHom X ξ
 /-- **The structure morphism of the tower**: `ξ_n` lies over the base of `ξ_n`, which is the
 `n`-th thickening of the formal disc. -/
 def towerHom (n : ℕ) :
-    (ξ.level n).scheme ⟶ adicThickening (PowerSeries k) (discIdeal k) n :=
+    (ξ.level n).scheme ⟶ AlgebraicGeometry.adicThickening (PowerSeries k) (discIdeal k) n :=
   (ξ.level n).toBase ≫ Spec.map (CommRingCat.ofHom (towerRingHom X ξ σ n))
 
 /-- The morphism of spectra induced by `towerRingHom X ξ σ n` is an isomorphism. -/
@@ -124,8 +125,8 @@ theorem flat_towerHom (n : ℕ) : Flat (towerHom X ξ σ n) := by
 theorem baseSpecMap_comp_towerRingHom (n : ℕ) :
     baseSpecMap (ξ.transition n).base ≫ Spec.map (CommRingCat.ofHom (towerRingHom X ξ σ (n + 1))) =
       Spec.map (CommRingCat.ofHom (towerRingHom X ξ σ n)) ≫
-        adicThickeningSucc (PowerSeries k) (discIdeal k) n := by
-  rw [baseSpecMap, adicThickeningSucc, ← Spec.map_comp, ← Spec.map_comp]
+        AlgebraicGeometry.adicThickeningSucc (PowerSeries k) (discIdeal k) n := by
+  rw [baseSpecMap, AlgebraicGeometry.adicThickeningSucc, ← Spec.map_comp, ← Spec.map_comp]
   congr 1
   ext a
   have h := congrArg (fun f => f.hom (Ideal.Quotient.mk (truncIdeal k (n + 1)) a))
@@ -135,7 +136,7 @@ theorem baseSpecMap_comp_towerRingHom (n : ℕ) :
 /-- **The transition squares of the tower are cartesian.** -/
 theorem isPullback_towerHom (n : ℕ) :
     IsPullback (ξ.transition n).map (towerHom X ξ σ n) (towerHom X ξ σ (n + 1))
-      (adicThickeningSucc (PowerSeries k) (discIdeal k) n) :=
+      (AlgebraicGeometry.adicThickeningSucc (PowerSeries k) (discIdeal k) n) :=
   (ξ.transition n).cartesian.paste_vert
     (IsPullback.of_vert_isIso ⟨baseSpecMap_comp_towerRingHom X ξ σ n⟩)
 
@@ -214,3 +215,4 @@ end Tower
 end Deformation.Examples.Smoothing
 
 end
+end Stacks

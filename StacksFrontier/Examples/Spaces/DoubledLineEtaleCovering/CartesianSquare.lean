@@ -9,47 +9,49 @@ The square `Y ← Y₁ ⨿ Y₂`, `X ← 𝐀¹_k` of Stacks 05ZI: it commutes, 
 surjection of fppf sheaves, and away from characteristic two the square is cartesian.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Examples Stacks.Examples.AffineOverAlgebraicSpace
 
 universe u
 
 namespace AlgebraicGeometry.AffineLineInvolution
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
-variable (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
+variable (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
 
-variable [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)]
+variable [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)]
 
 /-! ### The square of the remark -/
 
 /-- `Y₁ ⨿ Y₂` of the square of Stacks 05ZI: the coproduct of two copies of the chart `𝐀¹_k`
 of Stacks 05Z6, as an object of the site. -/
-noncomputable abbrev chartPair : BigFppfOver B (Spec (.of k)) hk :=
-  BigFppfOver.sigmaObj B (Spec (.of k)) hk fun _ : Bool => affineLineChart k B hk
+noncomputable abbrev chartPair : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk :=
+  BigFppfOver.sigmaObj B (AlgebraicGeometry.Spec (.of k)) hk fun _ : Bool => affineLineChart k B hk
 
 /-- The inclusion of the `b`-th copy of the chart `𝐀¹_k` into `Y₁ ⨿ Y₂`. -/
 noncomputable abbrev chartPairIncl (b : Bool) :
     affineLineChart k B hk ⟶ chartPair k B hk :=
-  BigFppfOver.sigmaIncl B (Spec (.of k)) hk (fun _ : Bool => affineLineChart k B hk) b
+  BigFppfOver.sigmaIncl B (AlgebraicGeometry.Spec (.of k)) hk (fun _ : Bool => affineLineChart k B hk) b
 
 /-- **The top edge of the square of Stacks 05ZI**, `Y₁ ⨿ Y₂ ⟶ Y`: the two charts of the
 doubled line. -/
 noncomputable def chartPairToDoubledLine : chartPair k B hk ⟶ doubledLineSite k B hk :=
   Cofan.IsColimit.desc
-    (BigFppfOver.isColimit_sigmaCofan B (Spec (.of k)) hk fun _ : Bool => affineLineChart k B hk)
+    (BigFppfOver.isColimit_sigmaCofan B (AlgebraicGeometry.Spec (.of k)) hk fun _ : Bool => affineLineChart k B hk)
     (doubledChartHom k B hk)
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- On the `b`-th copy of `𝐀¹_k`, the top edge `Y₁ ⨿ Y₂ ⟶ Y` is the `b`-th chart. -/
 @[simp]
 theorem chartPairIncl_comp_chartPairToDoubledLine (b : Bool) :
     chartPairIncl k B hk b ≫ chartPairToDoubledLine k B hk = doubledChartHom k B hk b :=
   Cofan.IsColimit.fac
-    (BigFppfOver.isColimit_sigmaCofan B (Spec (.of k)) hk fun _ : Bool => affineLineChart k B hk)
+    (BigFppfOver.isColimit_sigmaCofan B (AlgebraicGeometry.Spec (.of k)) hk fun _ : Bool => affineLineChart k B hk)
     (doubledChartHom k B hk) b
 
 /-- The twist of the `b`-th copy of the chart `𝐀¹_k`: the identity on the first copy and
@@ -57,12 +59,12 @@ negation of the coordinate on the second. -/
 noncomputable def chartTwist (b : Bool) : affineLineChart k B hk ⟶ affineLineChart k B hk :=
   bif b then chartNeg k B hk else 𝟙 (affineLineChart k B hk)
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- The twist of the first copy is the identity. -/
 @[simp]
 theorem chartTwist_false : chartTwist k B hk false = 𝟙 (affineLineChart k B hk) := rfl
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- The twist of the second copy is negation of the coordinate. -/
 @[simp]
 theorem chartTwist_true : chartTwist k B hk true = chartNeg k B hk := rfl
@@ -71,32 +73,32 @@ theorem chartTwist_true : chartTwist k B hk true = chartNeg k B hk := rfl
 first copy of the affine line and negation of the coordinate on the second. -/
 noncomputable def chartPairToAffineLine : chartPair k B hk ⟶ affineLineChart k B hk :=
   Cofan.IsColimit.desc
-    (BigFppfOver.isColimit_sigmaCofan B (Spec (.of k)) hk fun _ : Bool => affineLineChart k B hk)
+    (BigFppfOver.isColimit_sigmaCofan B (AlgebraicGeometry.Spec (.of k)) hk fun _ : Bool => affineLineChart k B hk)
     (chartTwist k B hk)
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- On the `b`-th copy of `𝐀¹_k`, the map `Y₁ ⨿ Y₂ ⟶ 𝐀¹_k` is the twist `chartTwist`. -/
 @[simp]
 theorem chartPairIncl_comp_chartPairToAffineLine (b : Bool) :
     chartPairIncl k B hk b ≫ chartPairToAffineLine k B hk = chartTwist k B hk b :=
   Cofan.IsColimit.fac
-    (BigFppfOver.isColimit_sigmaCofan B (Spec (.of k)) hk fun _ : Bool => affineLineChart k B hk)
+    (BigFppfOver.isColimit_sigmaCofan B (AlgebraicGeometry.Spec (.of k)) hk fun _ : Bool => affineLineChart k B hk)
     (chartTwist k B hk) b
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- The two copies of the chart `𝐀¹_k` cover their coproduct `Y₁ ⨿ Y₂`. -/
 theorem ofArrows_chartPairIncl_mem_topology :
     Sieve.ofArrows (fun _ : Bool => affineLineChart k B hk) (chartPairIncl k B hk) ∈
-      BigFppfOver.topology B (Spec (.of k)) hk (chartPair k B hk) :=
-  BigFppfOver.sieve_sigmaCofan_mem_topology B (Spec (.of k)) hk
+      BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk (chartPair k B hk) :=
+  BigFppfOver.sieve_sigmaCofan_mem_topology B (AlgebraicGeometry.Spec (.of k)) hk
     fun _ : Bool => affineLineChart k B hk
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- The inclusion of the punctured affine line followed by negation of the coordinate, read on
 the underlying schemes of the site. -/
 @[simp]
 theorem toScheme_map_puncturedChartNeg :
-    (BigFppfOver.toScheme B (Spec (.of k)) hk).map (puncturedChartNeg k B hk) =
+    (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (puncturedChartNeg k B hk) =
       (puncturedAffineLineOpen k).ι ≫ (affineLineNeg k).left :=
   congrArg Over.Hom.left (post_puncturedChartNeg k B hk)
 
@@ -106,7 +108,7 @@ instance isSplitMono_doubledChartHom (b : Bool) : IsSplitMono (doubledChartHom k
   ⟨⟨{ retraction := doubledProjHom k B hk
       id := doubledChartHom_comp_doubledProjHom k B hk b }⟩⟩
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- **Away from characteristic two, two morphisms of the site into the chart `𝐀¹_k` which land
 in two *distinct* copies of the chart and agree after composing with both edges of the square of
 Stacks 05ZI have a source with no points.** They are equal and factor through the punctured
@@ -114,11 +116,11 @@ line, by `AlgebraicGeometry.AffineLineInvolution.eq_and_exists_punctured_factor`
 distinct labels then make their common factorization equal to its own composite with negation of
 the coordinate, which on the punctured line forces the source to be empty. -/
 theorem isEmpty_of_comp_chartTwist_eq (hchar : (2 : k) ≠ 0)
-    {Z : BigFppfOver B (Spec (.of k)) hk} {b b' : Bool} (hbb : b ≠ b')
+    {Z : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk} {b b' : Bool} (hbb : b ≠ b')
     (e d : Z ⟶ affineLineChart k B hk)
     (hD : e ≫ doubledChartHom k B hk b = d ≫ doubledChartHom k B hk b')
     (hA : e ≫ chartTwist k B hk b = d ≫ chartTwist k B hk b') :
-    IsEmpty ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj Z) := by
+    IsEmpty ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj Z) := by
   obtain ⟨hed, q, hq⟩ := eq_and_exists_punctured_factor k B hk hbb e d hD
   rw [← hed] at hA
   have htw : e = e ≫ chartNeg k B hk := by
@@ -135,13 +137,13 @@ theorem isEmpty_of_comp_chartTwist_eq (hchar : (2 : k) ≠ 0)
       q ≫ puncturedChartNeg k B hk := by
     rw [puncturedChartNeg_eq_comp, ← Category.assoc, hq]
     exact htw
-  have h' := congrArg (BigFppfOver.toScheme B (Spec (.of k)) hk).map hqq
+  have h' := congrArg (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map hqq
   simp only [Functor.map_comp, toScheme_map_puncturedChartInclusion,
     toScheme_map_puncturedChartNeg] at h'
   exact isEmpty_of_comp_puncturedAffineLineOpen_ι_eq k hchar (B.inclusion.map Z.hom)
-    ((BigFppfOver.toScheme B (Spec (.of k)) hk).map q) h'
+    ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map q) h'
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- **The two edges of the square of Stacks 05ZI separate the two copies of the chart.** Two
 morphisms of the site into the chart `𝐀¹_k`, placed in the copies indexed by `b` and `b'`,
 which agree after composing with both edges of the square, have the same composite with the
@@ -149,7 +151,7 @@ two coproduct inclusions. For `b = b'` this is because a chart of the doubled li
 monomorphism; for `b ≠ b'` the source has no points, by
 `AlgebraicGeometry.AffineLineInvolution.isEmpty_of_comp_chartTwist_eq`. -/
 theorem comp_chartPairIncl_eq (hchar : (2 : k) ≠ 0)
-    {Z : BigFppfOver B (Spec (.of k)) hk} (b b' : Bool)
+    {Z : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk} (b b' : Bool)
     (e d : Z ⟶ affineLineChart k B hk)
     (hD : e ≫ doubledChartHom k B hk b = d ≫ doubledChartHom k B hk b')
     (hA : e ≫ chartTwist k B hk b = d ≫ chartTwist k B hk b') :
@@ -157,27 +159,27 @@ theorem comp_chartPairIncl_eq (hchar : (2 : k) ≠ 0)
   by_cases hbb : b = b'
   · subst hbb
     rw [(cancel_mono (doubledChartHom k B hk b)).mp hD]
-  · have hempty : IsEmpty ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj Z) :=
+  · have hempty : IsEmpty ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj Z) :=
       isEmpty_of_comp_chartTwist_eq k B hk hchar hbb e d hD hA
-    exact (Over.isInitialOfIsInitialLeft (Y := Z)
-      (isInitial_schemeBelow B (isInitial_iff_isEmpty.mpr hempty).some)).hom_ext _ _
+    exact (CategoryTheory.Over.isInitialOfIsInitialLeft (Y := Z)
+      (isInitial_schemeBelow B (AlgebraicGeometry.isInitial_iff_isEmpty.mpr hempty).some)).hom_ext _ _
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- The two charts of the doubled line agree on the punctured line, read on the morphisms of
 the site. -/
 theorem puncturedChartInclusion_comp_doubledChartHom :
     puncturedChartInclusion k B hk ≫ doubledChartHom k B hk true =
       puncturedChartInclusion k B hk ≫ doubledChartHom k B hk false := by
-  have hmap : (BigFppfOver.toScheme B (Spec (.of k)) hk).map
+  have hmap : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map
         (puncturedChartInclusion k B hk ≫ doubledChartHom k B hk true) =
-      (BigFppfOver.toScheme B (Spec (.of k)) hk).map
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map
         (puncturedChartInclusion k B hk ≫ doubledChartHom k B hk false) := by
     rw [Functor.map_comp, Functor.map_comp, toScheme_map_puncturedChartInclusion,
       toScheme_map_doubledChartHom, toScheme_map_doubledChartHom]
     exact doubleSectionCover_chart_agree (affineLine k).left (puncturedAffineLineOpen k)
-  exact BigFppfOver.map_toScheme_injective B (Spec (.of k)) hk hmap
+  exact BigFppfOver.map_toScheme_injective B (AlgebraicGeometry.Spec (.of k)) hk hmap
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- Negation of the coordinate carries the punctured chart into itself: as a morphism of the
 site it factors through the inclusion of the punctured chart. -/
 theorem exists_puncturedChartNeg_factor :
@@ -185,13 +187,13 @@ theorem exists_puncturedChartNeg_factor :
       n ≫ puncturedChartInclusion k B hk = puncturedChartNeg k B hk := by
   have hι : _root_.AlgebraicGeometry.IsOpenImmersion (puncturedAffineLineOpen k).ι :=
     inferInstance
-  have hoi : IsOpenImmersion ((BigFppfOver.toScheme B (Spec (.of k)) hk).map
+  have hoi : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map
       (puncturedChartInclusion k B hk)) := by
     rw [toScheme_map_puncturedChartInclusion]
     exact hι
-  have hsub : Set.range ((BigFppfOver.toScheme B (Spec (.of k)) hk).map
+  have hsub : Set.range ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map
         (puncturedChartNeg k B hk)) ⊆
-      Set.range ((BigFppfOver.toScheme B (Spec (.of k)) hk).map
+      Set.range ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map
         (puncturedChartInclusion k B hk)) := by
     rw [toScheme_map_puncturedChartNeg, toScheme_map_puncturedChartInclusion]
     exact range_subset_range_puncturedAffineLineOpen_ι k
@@ -200,7 +202,7 @@ theorem exists_puncturedChartNeg_factor :
       (puncturedChartNeg k B hk) hsub
   exact ⟨n, hn⟩
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- The two charts of the doubled line also agree after negation of the coordinate on the
 punctured line, negation carrying the punctured line into itself. -/
 theorem puncturedChartNeg_comp_doubledChartHom :
@@ -211,7 +213,7 @@ theorem puncturedChartNeg_comp_doubledChartHom :
 
 /-! ### Lifting the relation of Stacks 02Z1 to the pair of charts -/
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- Twisting twice by the same label is the identity. -/
 @[simp]
 theorem chartTwist_comp_self (b : Bool) :
@@ -224,10 +226,10 @@ theorem chartTwist_comp_self (b : Bool) :
     rw [Functor.map_comp, post_chartNeg, CategoryTheory.Functor.map_id]
     exact affineLineNeg_comp_affineLineNeg k
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- Two morphisms out of the relation chart of Stacks 02Z1 which agree on both summands are
 equal: the relation scheme is a coproduct over the ground field. -/
-theorem relationChart_hom_ext {Q : BigFppfOver B (Spec (.of k)) hk}
+theorem relationChart_hom_ext {Q : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk}
     (f g : AffineOverAlgebraicSpace.relationChart k B hk ⟶ Q)
     (hd : chartDelta k B hk ≫ f = chartDelta k B hk ≫ g)
     (hg : chartGamma k B hk ≫ f = chartGamma k B hk ≫ g) : f = g := by
@@ -240,37 +242,37 @@ theorem relationChart_hom_ext {Q : BigFppfOver B (Spec (.of k)) hk}
     exact h
 
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- The two projections of the relation chart of Stacks 02Z1, in the two spellings used in
 this development. -/
 theorem chartTarget_eq_relationTarget : chartTarget k B hk = relationTarget k B hk := rfl
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- The source projection of the relation chart, in the two spellings used in this
 development. -/
 theorem chartSource_eq_relationSource : chartSource k B hk = relationSource k B hk := rfl
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- The inclusion of the punctured line into the affine line, in the two spellings used in
 this development. -/
 theorem chartPunctured_eq_puncturedChartInclusion :
     chartPunctured k B hk = puncturedChartInclusion k B hk := rfl
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- Negation of the coordinate is an involution of the chart of the site. -/
 theorem chartNeg_comp_chartNeg :
     chartNeg k B hk ≫ chartNeg k B hk = 𝟙 (affineLineChart k B hk) := by
   have h := chartTwist_comp_self k B hk true
   rwa [chartTwist_true] at h
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- The two charts of the doubled line agree on the punctured line. -/
 theorem chartPunctured_comp_doubledChartHom :
     chartPunctured k B hk ≫ doubledChartHom k B hk true =
       chartPunctured k B hk ≫ doubledChartHom k B hk false :=
   puncturedChartInclusion_comp_doubledChartHom k B hk
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- The two charts of the doubled line agree on the punctured line after negation of the
 coordinate. -/
 theorem chartPuncturedNeg_comp_doubledChartHom :
@@ -294,7 +296,7 @@ noncomputable def relationToChartPair (b : Bool) :
         (((chartPunctured k B hk ≫ chartNeg k B hk) ≫ chartTwist k B hk (!b)) ≫
           chartPairIncl k B hk (!b))))
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- `relationToChartPair`, read on the schemes over `Spec k`. -/
 theorem post_relationToChartPair (b : Bool) :
     (Over.post (X := B.obj hk) B.inclusion).map (relationToChartPair k B hk b) =
@@ -306,7 +308,7 @@ theorem post_relationToChartPair (b : Bool) :
             chartPairIncl k B hk (!b))) :=
   (Over.post (X := B.obj hk) B.inclusion).map_preimage _
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- On the diagonal summand, `relationToChartPair b` is the twisted inclusion of the `b`-th
 copy. -/
 theorem chartDelta_comp_relationToChartPair (b : Bool) :
@@ -316,7 +318,7 @@ theorem chartDelta_comp_relationToChartPair (b : Bool) :
   rw [Functor.map_comp, post_chartDelta, post_relationToChartPair]
   exact coprod.inl_desc _ _
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- On the graph summand, `relationToChartPair b` is negation followed by the twisted inclusion
 of the other copy. -/
 theorem chartGamma_comp_relationToChartPair (b : Bool) :
@@ -327,7 +329,7 @@ theorem chartGamma_comp_relationToChartPair (b : Bool) :
   rw [Functor.map_comp, post_chartGamma, post_relationToChartPair]
   exact coprod.inr_desc _ _
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- The lift of the relation to `Y₁ ⨿ Y₂` has the second projection of the relation as its
 composite with the right edge of the square. -/
 theorem relationToChartPair_comp_chartPairToAffineLine (b : Bool) :
@@ -347,7 +349,7 @@ theorem relationToChartPair_comp_chartPairToAffineLine (b : Bool) :
       simp only [Category.assoc, chartPairIncl_comp_chartPairToAffineLine]
     rw [h1, chartTwist_comp_self, Category.comp_id, chartGamma_comp_chartSource]
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- The lift of the relation to `Y₁ ⨿ Y₂` has the first projection of the relation, twisted by
 `b` and followed by the `b`-th chart of the doubled line, as its composite with the top edge of
 the square. -/
@@ -405,48 +407,48 @@ theorem doubledChartQuotientMap_eq (b : Bool) :
       Category.id_comp]
   | true => rw [doubledChartQuotientMap_true, chartTwist_true]
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- **Pulling back the covering of the doubled line by its two charts.** Any morphism of the
 site into `Y` factors through one of the two charts of the doubled line on each member of an
 open covering of its source. -/
-theorem exists_doubledChartHom_factor_cover {T : BigFppfOver B (Spec (.of k)) hk}
+theorem exists_doubledChartHom_factor_cover {T : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk}
     (y : T ⟶ doubledLineSite k B hk) :
-    ∃ (W : Bool → BigFppfOver B (Spec (.of k)) hk) (p : ∀ b, W b ⟶ T)
+    ∃ (W : Bool → BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk) (p : ∀ b, W b ⟶ T)
       (c : ∀ b, W b ⟶ affineLineChart k B hk),
-      (∀ b, IsOpenImmersion ((BigFppfOver.toScheme B (Spec (.of k)) hk).map (p b))) ∧
-      (∀ x : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj T,
-        ∃ b, x ∈ Set.range ((BigFppfOver.toScheme B (Spec (.of k)) hk).map (p b))) ∧
+      (∀ b, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (p b))) ∧
+      (∀ x : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj T,
+        ∃ b, x ∈ Set.range ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (p b))) ∧
       ∀ b, p b ≫ y = c b ≫ doubledChartHom k B hk b := by
   classical
-  have hoi : ∀ b, IsOpenImmersion
-      ((BigFppfOver.toScheme B (Spec (.of k)) hk).map (doubledChartHom k B hk b)) := by
+  have hoi : ∀ b, AlgebraicGeometry.IsOpenImmersion
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (doubledChartHom k B hk b)) := by
     intro b
     rw [toScheme_map_doubledChartHom]
     exact (doubledLineData k).isOpenImmersion_chart b
   choose W p hpimm hprange _hpuniv using fun b : Bool =>
     exists_restrict_bigFppfOver T
-      ((BigFppfOver.toScheme B (Spec (.of k)) hk).map y ⁻¹ᵁ
-        ((BigFppfOver.toScheme B (Spec (.of k)) hk).map (doubledChartHom k B hk b)).opensRange)
-  have hsub : ∀ b, Set.range ((BigFppfOver.toScheme B (Spec (.of k)) hk).map (p b ≫ y)) ⊆
-      Set.range ((BigFppfOver.toScheme B (Spec (.of k)) hk).map
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map y ⁻¹ᵁ
+        ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (doubledChartHom k B hk b)).opensRange)
+  have hsub : ∀ b, Set.range ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (p b ≫ y)) ⊆
+      Set.range ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map
         (doubledChartHom k B hk b)) := by
     intro b z hz
     obtain ⟨x, rfl⟩ := hz
-    have hx : (BigFppfOver.toScheme B (Spec (.of k)) hk).map (p b) x ∈
-        Set.range ((BigFppfOver.toScheme B (Spec (.of k)) hk).map (p b)) := ⟨x, rfl⟩
+    have hx : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (p b) x ∈
+        Set.range ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (p b)) := ⟨x, rfl⟩
     rw [hprange b] at hx
-    rw [Functor.map_comp, Scheme.Hom.comp_apply]
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hx
   choose c hc _hcu using fun b : Bool =>
     BigFppfOver.existsUnique_lift_of_isOpenImmersion (doubledChartHom k B hk b) (hoi b)
       (p b ≫ y) (hsub b)
   refine ⟨W, p, c, hpimm, fun x => ?_, fun b => (hc b).symm⟩
   obtain ⟨b, w, hw⟩ := (doubledLineData k).exists_chart_eq
-    ((BigFppfOver.toScheme B (Spec (.of k)) hk).map y x)
+    ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map y x)
   refine ⟨b, ?_⟩
   rw [hprange b]
-  change (BigFppfOver.toScheme B (Spec (.of k)) hk).map y x ∈
-    Set.range ((BigFppfOver.toScheme B (Spec (.of k)) hk).map
+  change (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map y x ∈
+    Set.range ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map
       (doubledChartHom k B hk b)).base
   rw [toScheme_map_doubledChartHom]
   exact ⟨w, hw⟩
@@ -457,7 +459,7 @@ image in `X` as `az`, then the pair `(hz, az)` comes from `Y₁ ⨿ Y₂`: the r
 is the kernel pair of the chart `𝐀¹_k ⟶ X`, and
 `AlgebraicGeometry.AffineLineInvolution.relationToChartPair` carries it into `Y₁ ⨿ Y₂`. -/
 theorem exists_chartPair_lift_of_factor (hchar : (2 : k) ≠ 0)
-    {Z : BigFppfOver B (Spec (.of k)) hk} (b : Bool)
+    {Z : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk} (b : Bool)
     (hz : Z ⟶ doubledLineSite k B hk) (az hf : Z ⟶ affineLineChart k B hk)
     (hfac : hf ≫ doubledChartHom k B hk b = hz)
     (hqc : yoneda.map (hf ≫ chartTwist k B hk b) ≫ quotientChart k B hk =
@@ -483,24 +485,24 @@ theorem exists_chartPair_lift_of_factor (hchar : (2 : k) ≠ 0)
       Category.id_comp, hfac]
   · rw [Category.assoc, relationToChartPair_comp_chartPairToAffineLine, hrs]
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- **The decomposition of a test object along a morphism into `Y₁ ⨿ Y₂`.** A morphism of the
 site into the coproduct of the two copies of the chart `𝐀¹_k` decomposes its source into two
 open pieces which cover it, on each of which the morphism factors through the corresponding
 coproduct inclusion. This is Stacks 02WO for the coproduct of two representable sheaves. -/
-theorem exists_chartPair_decomposition {T : BigFppfOver B (Spec (.of k)) hk}
+theorem exists_chartPair_decomposition {T : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk}
     (u : T ⟶ chartPair k B hk) :
-    ∃ (W : Bool → BigFppfOver B (Spec (.of k)) hk) (p : ∀ b, W b ⟶ T)
+    ∃ (W : Bool → BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk) (p : ∀ b, W b ⟶ T)
       (c : ∀ b, W b ⟶ affineLineChart k B hk),
-      (∀ b, IsOpenImmersion ((BigFppfOver.toScheme B (Spec (.of k)) hk).map (p b))) ∧
-      (∀ x : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj T,
-        ∃ b, x ∈ Set.range ((BigFppfOver.toScheme B (Spec (.of k)) hk).map (p b))) ∧
+      (∀ b, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (p b))) ∧
+      (∀ x : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj T,
+        ∃ b, x ∈ Set.range ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (p b))) ∧
       ∀ b, c b ≫ chartPairIncl k B hk b = p b ≫ u := by
   obtain ⟨W, p, hoi, hsec, -, hcov, -⟩ :=
     Sheaf.exists_clopen_decomposition_of_isColimit_cofan
-      (fun b : Bool => (BigFppfOver.topology B (Spec (.of k)) hk).yoneda.map
+      (fun b : Bool => (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk).yoneda.map
         (chartPairIncl k B hk b))
-      (BigFppfOver.isColimit_yoneda_sigmaCofan B (Spec (.of k)) hk
+      (BigFppfOver.isColimit_yoneda_sigmaCofan B (AlgebraicGeometry.Spec (.of k)) hk
         fun _ : Bool => affineLineChart k B hk)
       T u
   choose c hc using hsec
@@ -509,24 +511,24 @@ theorem exists_chartPair_decomposition {T : BigFppfOver B (Spec (.of k)) hk}
 /-- Two morphisms of the site which agree on every member of a covering family by open
 immersions are equal. -/
 private theorem hom_ext_of_ofArrows_mem_topology {k : Type u} [Field k] {B : BigFppfSite.{u}}
-    {hk : B.Contains (Spec (.of k))} {ι : Type*} {T Q : BigFppfOver B (Spec (.of k)) hk}
-    {W : ι → BigFppfOver B (Spec (.of k)) hk} {p : ∀ i, W i ⟶ T}
-    (hsieve : Sieve.ofArrows W p ∈ BigFppfOver.topology B (Spec (.of k)) hk T)
+    {hk : B.Contains (AlgebraicGeometry.Spec (.of k))} {ι : Type*} {T Q : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk}
+    {W : ι → BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk} {p : ∀ i, W i ⟶ T}
+    (hsieve : Sieve.ofArrows W p ∈ BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk T)
     {f g : T ⟶ Q} (h : ∀ i, p i ≫ f = p i ≫ g) : f = g := by
   refine yoneda.map_injective (Space.hom_ext_of_mem_topology
-    (BigFppfOver.topology B (Spec (.of k)) hk)
-    (BigFppfOver.isSheaf_yoneda_obj B (Spec (.of k)) hk Q) _ hsieve fun {Z} e he => ?_)
+    (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
+    (BigFppfOver.isSheaf_yoneda_obj B (AlgebraicGeometry.Spec (.of k)) hk Q) _ hsieve fun {Z} e he => ?_)
   obtain ⟨i, a, rfl⟩ := (Sieve.mem_ofArrows_iff _ _ e).1 he
   rw [← Functor.map_comp, ← Functor.map_comp]
   exact congrArg yoneda.map (by rw [Category.assoc, Category.assoc, h i])
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- **The two edges of the square of Stacks 05ZI are jointly monomorphic.** Away from
 characteristic two a morphism of the site into `Y₁ ⨿ Y₂` is determined by its composites with
 the two edges: decomposing its source along each of two such morphisms puts both of them in a
 single copy of the chart locally, where
 `AlgebraicGeometry.AffineLineInvolution.comp_chartPairIncl_eq` applies. -/
-theorem chartPair_hom_ext (hchar : (2 : k) ≠ 0) {T : BigFppfOver B (Spec (.of k)) hk}
+theorem chartPair_hom_ext (hchar : (2 : k) ≠ 0) {T : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk}
     (u u' : T ⟶ chartPair k B hk)
     (hD : u ≫ chartPairToDoubledLine k B hk = u' ≫ chartPairToDoubledLine k B hk)
     (hA : u ≫ chartPairToAffineLine k B hk = u' ≫ chartPairToAffineLine k B hk) :
@@ -537,7 +539,7 @@ theorem chartPair_hom_ext (hchar : (2 : k) ≠ 0) {T : BigFppfOver B (Spec (.of 
     intro b
     obtain ⟨V, pp, d, hVoi, hVcov, hVfac⟩ :=
       exists_chartPair_decomposition k B hk (p b ≫ u')
-    have hedge : ∀ {Q : BigFppfOver B (Spec (.of k)) hk} (g : chartPair k B hk ⟶ Q),
+    have hedge : ∀ {Q : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk} (g : chartPair k B hk ⟶ Q),
         u ≫ g = u' ≫ g → ∀ b', (pp b' ≫ c b) ≫ (chartPairIncl k B hk b ≫ g) =
           d b' ≫ (chartPairIncl k B hk b' ≫ g) := by
       intro Q g hg b'
@@ -554,32 +556,32 @@ theorem chartPair_hom_ext (hchar : (2 : k) ≠ 0) {T : BigFppfOver B (Spec (.of 
       rw [← hWfac b, ← Category.assoc,
         comp_chartPairIncl_eq k B hk hchar b b' (pp b' ≫ c b) (d b') hD' hA', hVfac b']
     exact hom_ext_of_ofArrows_mem_topology
-      (BigFppfOver.ofArrows_mem_topology_of_isOpenImmersion B (Spec (.of k)) hk pp hVoi hVcov)
+      (BigFppfOver.ofArrows_mem_topology_of_isOpenImmersion B (AlgebraicGeometry.Spec (.of k)) hk pp hVoi hVcov)
       hlocal
   exact hom_ext_of_ofArrows_mem_topology
-    (BigFppfOver.ofArrows_mem_topology_of_isOpenImmersion B (Spec (.of k)) hk p hWoi hWcov) hstep
+    (BigFppfOver.ofArrows_mem_topology_of_isOpenImmersion B (AlgebraicGeometry.Spec (.of k)) hk p hWoi hWcov) hstep
 
 /-- The chart `𝐀¹_k ⟶ X` of Stacks 05Z6 is a surjection of fppf sheaves: it is the projection
 onto a quotient sheaf, read through an isomorphism. -/
 theorem isLocallySurjective_quotientChart :
-    Presheaf.IsLocallySurjective (BigFppfOver.topology B (Spec (.of k)) hk)
+    Presheaf.IsLocallySurjective (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
       (quotientChart k B hk) := by
-  have : Presheaf.IsLocallySurjective (BigFppfOver.topology B (Spec (.of k)) hk)
-      (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of k)) hk)
+  have : Presheaf.IsLocallySurjective (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
+      (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
         (Over.post (X := B.obj hk) B.inclusion) (involutionRelation k)) :=
     Stacks.Groupoids.isLocallySurjective_toQuotientSheaf _ _ _
   exact inferInstanceAs (Presheaf.IsLocallySurjective _
     ((affineLinePointsIso k B hk).inv ≫
-      Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of k)) hk)
+      Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
         (Over.post B.inclusion) (involutionRelation k)))
 
 /-- **The morphism `Y ⟶ X` of Stacks 05ZI is a surjection of fppf sheaves.** The chart
 `𝐀¹_k ⟶ X` of Stacks 05Z6 is one, and it factors through `Y ⟶ X` through the first chart of
 the doubled line. -/
 theorem isLocallySurjective_coveringMorphism :
-    Presheaf.IsLocallySurjective (BigFppfOver.topology B (Spec (.of k)) hk)
+    Presheaf.IsLocallySurjective (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
       (coveringMorphism k B hk) := by
-  have : Presheaf.IsLocallySurjective (BigFppfOver.topology B (Spec (.of k)) hk)
+  have : Presheaf.IsLocallySurjective (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
       (doubledChartQuotientMap k B hk false) := isLocallySurjective_quotientChart k B hk
   exact Presheaf.isLocallySurjective_of_isLocallySurjective_fac _
     (doubledChartHom_comp_coveringMorphism k B hk false)
@@ -590,7 +592,7 @@ of the coordinate followed by that chart. -/
 theorem chartPairToDoubledLine_comp_coveringMorphism :
     yoneda.map (chartPairToDoubledLine k B hk) ≫ coveringMorphism k B hk =
       yoneda.map (chartPairToAffineLine k B hk) ≫ quotientChart k B hk := by
-  refine Space.hom_ext_of_mem_topology (BigFppfOver.topology B (Spec (.of k)) hk)
+  refine Space.hom_ext_of_mem_topology (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
     (involutionQuotient k B hk).property _
     (ofArrows_chartPairIncl_mem_topology k B hk) fun {Z} e he => ?_
   obtain ⟨b, a, rfl⟩ := (Sieve.mem_ofArrows_iff _ _ e).1 he
@@ -649,9 +651,9 @@ theorem isPullback_chartPairToDoubledLine (hchar : (2 : k) ≠ 0) :
     exact h1
   choose u hu1 hu2 using hloc
   have hsieve : Sieve.ofArrows W p ∈
-      BigFppfOver.topology B (Spec (.of k)) hk V.unop :=
-    BigFppfOver.ofArrows_mem_topology_of_isOpenImmersion B (Spec (.of k)) hk p hoi hcov
-  have hcompat : ∀ (b b' : Bool) (Z : BigFppfOver B (Spec (.of k)) hk)
+      BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk V.unop :=
+    BigFppfOver.ofArrows_mem_topology_of_isOpenImmersion B (AlgebraicGeometry.Spec (.of k)) hk p hoi hcov
+  have hcompat : ∀ (b b' : Bool) (Z : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)
       (s : Z ⟶ W b) (t : Z ⟶ W b'), s ≫ p b = t ≫ p b' →
       yoneda.map s ≫ yoneda.map (u b) = yoneda.map t ≫ yoneda.map (u b') := by
     intro b b' Z s t hst
@@ -662,8 +664,8 @@ theorem isPullback_chartPairToDoubledLine (hchar : (2 : k) ≠ 0) :
     · rw [Category.assoc, Category.assoc, hu2 b, hu2 b', ← Category.assoc, ← Category.assoc,
         hst]
   obtain ⟨d, hd⟩ := Space.exists_glue_of_mem_topology
-    (BigFppfOver.topology B (Spec (.of k)) hk)
-    (BigFppfOver.isSheaf_yoneda_obj B (Spec (.of k)) hk (chartPair k B hk))
+    (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
+    (BigFppfOver.isSheaf_yoneda_obj B (AlgebraicGeometry.Spec (.of k)) hk (chartPair k B hk))
     W p hsieve (fun b => yoneda.map (u b)) hcompat
   obtain ⟨uu, huu⟩ := yoneda.map_surjective d
   have hpu : ∀ b, p b ≫ uu = u b := by
@@ -683,3 +685,4 @@ theorem isPullback_chartPairToDoubledLine (hchar : (2 : k) ≠ 0) :
 end AlgebraicGeometry.AffineLineInvolution
 
 end
+end Stacks

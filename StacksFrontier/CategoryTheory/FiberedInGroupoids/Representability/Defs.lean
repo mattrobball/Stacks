@@ -45,6 +45,7 @@ isomorphic to `p`. The source's notion, an equivalence in the 2-category of grou
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Functor
 
 /-- A category fibred in groupoids `p : 𝒮 ⥤ 𝒞` is *representable* if there exists
@@ -55,3 +56,4 @@ structure IsRepresentable {𝒞 : Type*} [Category 𝒞] {𝒮 : Type*} [Categor
   exists_equiv : ∃ (X : 𝒞) (j : 𝒮 ≌ Over X),
     Nonempty (j.functor ⋙ Over.forget X ≅ p)
 
+end Stacks

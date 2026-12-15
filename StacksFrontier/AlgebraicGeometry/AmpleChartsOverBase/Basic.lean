@@ -211,12 +211,12 @@ base added; it says nothing about `𝒪(1)`, which remains
 `Stacks.AmpleImmersionReduction.TwistPullback`. -/
 theorem exists_generating_hom_over_of_isAmple (hL : IsAmple X L) {S : Scheme.{u}} (f : X ⟶ S) :
     ∃ (N : ℕ) (n : ℕ) (s : Fin (n + 1) → Γ(tensorPowModule X L (N : ℤ), ⊤))
-      (p : X ⟶ projectiveSpaceOver n S),
+      (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S),
       1 ≤ N ∧ GeneratesStalks s ∧ (∀ i, IsAffineOpen (nvCover s i)) ∧
         (∀ i, ∃ V : S.Opens, IsAffineOpen V ∧ nvCover s i ≤ f ⁻¹ᵁ V) ∧
         p ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f ∧
-        ∀ i, (nvCover s i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f ∧
+        ∀ i, (nvCover s i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
           Stacks.SectionsToProjectiveSpace.toProjectiveSpaceAtUniverse (chartRatio s i)
             (span_range_chartRatio s i) := by
   obtain ⟨N, n, s, hN, hgen, haff, hover⟩ := exists_generating_family_over_of_isAmple L hL f

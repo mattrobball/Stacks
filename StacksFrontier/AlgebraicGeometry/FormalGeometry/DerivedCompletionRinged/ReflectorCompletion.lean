@@ -53,9 +53,10 @@ the inclusion of a full subcategory sends `⟨K, hK⟩` to `K` on the nose.
 * [Stacks Project, Tag 099F](https://stacks.math.columbia.edu/tag/099F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -168,3 +169,4 @@ theorem exists_iso_derivedCompletion_of_bijective_precomp
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

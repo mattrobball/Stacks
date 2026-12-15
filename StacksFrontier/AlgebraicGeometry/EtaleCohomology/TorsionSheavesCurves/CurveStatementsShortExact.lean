@@ -40,8 +40,8 @@ Noetherian scheme in `Stacks.EtaleCohomology.CurveStatements.of_shortExact`.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -61,7 +61,7 @@ granted that constructibility of the middle term gives constructibility of the o
 on a Noetherian scheme is Proposition 09BH). -/
 theorem CurveStatements.of_shortExact_of_constructible (hS : S.ShortExact)
     (h₁ : CurveStatements.{u, v, w} π S.X₁) (h₃ : CurveStatements.{u, v, w} π S.X₃)
-    (hc : ∀ (B : BigEtaleSite.{u}) (hX : B.Contains X)
+    (hc : ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains X)
       [∀ (T T' : B.Scheme) (f : T' ⟶ T),
         ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
           AddCommGrpCat.{max (u + 1) v}

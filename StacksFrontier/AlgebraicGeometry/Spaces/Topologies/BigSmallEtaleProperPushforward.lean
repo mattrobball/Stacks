@@ -45,15 +45,17 @@ it is an isomorphism when `f` is proper; this is shown granted Stacks 0A3U, prop
 * [Stacks Project, Tag 0DGC](https://stacks.math.columbia.edu/tag/0DGC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TwoSquare
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TwoSquare
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 /-! ### The square of Tag 0DF6 with the big direct image as a restriction -/
 
@@ -101,7 +103,7 @@ def bigEtalePullbackCompSquare :
     (T.bigEtaleTopology X) (T.bigEtaleTopology Y) (T.bigEtaleTopology Y')
   letI := Functor.isContinuous_comp (Over.pullback g) (Over.pullback f')
     (T.bigEtaleTopology X) (T.bigEtaleTopology X') (T.bigEtaleTopology Y')
-  Functor.sheafPushforwardContinuousNatTrans (overPullbackCompSquare g' f' f g sq.w)
+  Functor.sheafPushforwardContinuousNatTrans (CategoryTheory.overPullbackCompSquare g' f' f g sq.w)
     (Type (u + 1)) (T.bigEtaleTopology X) (T.bigEtaleTopology Y')
 
 /-- **The cube of direct images commutes.** Around the cartesian square `Y' = Y ×_X X'`, the
@@ -117,7 +119,7 @@ theorem bigSmallEtale_pushforwardCube :
         (bigSmallEtalePullbackSquare T g').inv := by
   rw [Space.spacesPushforwardCompSquare_eq]
   ext H U x
-  change H.obj.map ((overPullbackCompSquare g' f' f g sq.w).app
+  change H.obj.map ((CategoryTheory.overPullbackCompSquare g' f' f g sq.w).app
       ((Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem X).obj U.unop)).op x = _
   change _ = H.obj.map ((Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem Y').map
       ((Space.spacesBaseChangeCompSquare T.fppfSite S T.fppf_mem g' f' f g sq.w).app U.unop)).op x
@@ -148,7 +150,7 @@ theorem bigToSmallEtaleBaseChange_cube :
                 (T.bigEtaleTopology Y') (T.bigEtaleTopology Y)))
             ((smallEtaleMorphism T g').adj.comp (bigToSmallEtaleMorphism T Y').adj)).symm
           (bigSmallEtalePullbackSquare T g').inv) := by
-  refine mateEquiv_symm_vComp_eq_of_cube (bigToSmallEtaleMorphism T Y).adj
+  refine CategoryTheory.mateEquiv_symm_vComp_eq_of_cube (bigToSmallEtaleMorphism T Y).adj
     (bigToSmallEtaleMorphism T X).adj (bigToSmallEtaleMorphism T Y').adj
     (bigToSmallEtaleMorphism T X').adj _ _ (smallEtaleMorphism T g').adj
     (smallEtaleMorphism T g).adj _ _ _ _ _ _ ?_
@@ -178,12 +180,12 @@ theorem mateEquiv_symm_bigEtalePullbackCompSquare :
         ((Over.pullback f').sheafPushforwardContinuous (Type (u + 1)) (T.bigEtaleTopology X')
           (T.bigEtaleTopology Y'))
         (Functor.sheafPushforwardContinuousNatTrans
-          (Over.beckChevalleyIso sq).hom (Type (u + 1)) (T.bigEtaleTopology X')
+          (CategoryTheory.Over.beckChevalleyIso sq).hom (Type (u + 1)) (T.bigEtaleTopology X')
           (T.bigEtaleTopology Y)) := by
-  rw [Equiv.symm_apply_eq, mateEquiv_sheafPushforwardContinuousNatTrans (Over.mapPullbackAdj g)
+  rw [Equiv.symm_apply_eq, CategoryTheory.mateEquiv_sheafPushforwardContinuousNatTrans (Over.mapPullbackAdj g)
     (Over.mapPullbackAdj g') (T.bigEtaleTopology X') (T.bigEtaleTopology X)
     (T.bigEtaleTopology Y') (T.bigEtaleTopology Y) (TwoSquare.mk _ _ _ _
-      (Over.beckChevalleyIso sq).hom), mateEquiv_beckChevalleyIso]
+      (CategoryTheory.Over.beckChevalleyIso sq).hom), CategoryTheory.mateEquiv_beckChevalleyIso]
   rfl
 
 end Cube
@@ -206,7 +208,7 @@ theorem isIso_map_bigToSmallEtaleBaseChange_app {X Y : T.Spaces} (f : Y ⟶ X)
   have := isIso_bigToSmallEtaleMorphism_unit T Y
   have : IsIso (TwoSquare.mk _ _ _ _ (bigSmallEtalePullbackSquare T f).hom) :=
     inferInstanceAs (IsIso (bigSmallEtalePullbackSquare T f).hom)
-  exact isIso_map_mateEquiv_symm_app_of_isIso_unit (bigToSmallEtaleMorphism T Y).adj
+  exact CategoryTheory.isIso_map_mateEquiv_symm_app_of_isIso_unit (bigToSmallEtaleMorphism T Y).adj
     (bigToSmallEtaleMorphism T X).adj _ K
 
 /-- **Stacks 0DGD, part (1), granted Stacks 0A3U, as invertibility of the mate.** Let
@@ -215,14 +217,14 @@ map `π_X⁻¹ ∘ f_{small,*} ⟶ f_{big,*} ∘ π_Y⁻¹` is an isomorphism. S
 `h0A3U`. -/
 theorem isIso_bigToSmallEtaleBaseChange {X Y : T.Spaces} (f : Y ⟶ X)
     (hf : Space.IsProper T.fppfSite S T.fppf_mem f.hom)
-    (h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+    (h0A3U : ∀ {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
       (sq : IsPullback g' f' f g), _root_.AlgebraicGeometry.IsProper f →
         IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w)) :
     IsIso (bigToSmallEtaleBaseChange T f) := by
   suffices h : ∀ K, IsIso ((bigToSmallEtaleBaseChange T f).app K) from
     NatIso.isIso_of_isIso_app _
   intro K
-  suffices hV : ∀ V : Over X, IsIso (((bigToSmallEtaleBaseChange T f).app K).hom.app (op V)) by
+  suffices hV : ∀ V : Over X, IsIso (((bigToSmallEtaleBaseChange T f).app K).hom.app (Opposite.op V)) by
     have : IsIso ((sheafToPresheaf _ _).map ((bigToSmallEtaleBaseChange T f).app K)) :=
       NatIso.isIso_of_isIso_app (((bigToSmallEtaleBaseChange T f).app K).hom)
     exact (fullyFaithfulSheafToPresheaf _ _).isIso_of_isIso_map
@@ -231,18 +233,18 @@ theorem isIso_bigToSmallEtaleBaseChange {X Y : T.Spaces} (f : Y ⟶ X)
   have sq := IsPullback.of_hasPullback f V.hom
   have := Functor.isContinuous_comp (Over.pullback (pullback.snd f V.hom))
     (Over.map (pullback.fst f V.hom)) (T.bigEtaleTopology V.left)
-    (T.bigEtaleTopology (pullback f V.hom)) (T.bigEtaleTopology Y)
+    (T.bigEtaleTopology (Limits.pullback f V.hom)) (T.bigEtaleTopology Y)
   have := Functor.isContinuous_comp (Over.map V.hom) (Over.pullback f)
     (T.bigEtaleTopology V.left) (T.bigEtaleTopology X) (T.bigEtaleTopology Y)
   have hb : IsIso ((mateEquiv
       ((Over.mapPullbackAdj (pullback.fst f V.hom)).sheafPushforwardContinuous
-        (E := Type (u + 1)) (T.bigEtaleTopology (pullback f V.hom)) (T.bigEtaleTopology Y))
+        (E := Type (u + 1)) (T.bigEtaleTopology (Limits.pullback f V.hom)) (T.bigEtaleTopology Y))
       ((Over.mapPullbackAdj V.hom).sheafPushforwardContinuous (E := Type (u + 1))
         (T.bigEtaleTopology V.left) (T.bigEtaleTopology X))).symm
       (TwoSquare.mk _ _ _ _ (bigEtalePullbackCompSquare T f V.hom (pullback.fst f V.hom)
         (pullback.snd f V.hom) sq))) := by
     rw [mateEquiv_symm_bigEtalePullbackCompSquare]
-    exact (Functor.sheafPushforwardContinuousIso (Over.beckChevalleyIso sq).symm (Type (u + 1))
+    exact (Functor.sheafPushforwardContinuousIso (CategoryTheory.Over.beckChevalleyIso sq).symm (Type (u + 1))
       (T.bigEtaleTopology V.left) (T.bigEtaleTopology Y)).isIso_hom
   have hs : IsIso ((mateEquiv (smallEtaleMorphism T (pullback.fst f V.hom)).adj
       (smallEtaleMorphism T V.hom).adj).symm (TwoSquare.mk _ _ _ _
@@ -250,8 +252,8 @@ theorem isIso_bigToSmallEtaleBaseChange {X Y : T.Spaces} (f : Y ⟶ X)
           (pullback.snd f V.hom) f V.hom sq.w))) :=
     Space.isIso_spacesToposBaseChangeSquare_of_isProper_of_properBaseChange T.fppfSite S T.fppf_mem
       h0A3U f hf V.hom (pullback.fst f V.hom) (pullback.snd f V.hom) sq
-  have h := isIso_map_map_mateEquiv_symm_app_of_cube (bigToSmallEtaleMorphism T Y).adj
-    (bigToSmallEtaleMorphism T X).adj (bigToSmallEtaleMorphism T (pullback f V.hom)).adj
+  have h := CategoryTheory.isIso_map_map_mateEquiv_symm_app_of_cube (bigToSmallEtaleMorphism T Y).adj
+    (bigToSmallEtaleMorphism T X).adj (bigToSmallEtaleMorphism T (Limits.pullback f V.hom)).adj
     (bigToSmallEtaleMorphism T V.left).adj _ _ (smallEtaleMorphism T (pullback.fst f V.hom)).adj
     (smallEtaleMorphism T V.hom).adj _ _ _ _ _ _
     (by rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply]
@@ -264,9 +266,9 @@ theorem isIso_bigToSmallEtaleBaseChange {X Y : T.Spaces} (f : Y ⟶ X)
       (((Over.map V.hom).sheafPushforwardContinuous (Type (u + 1)) (T.bigEtaleTopology V.left)
         (T.bigEtaleTopology X)).map ((bigToSmallEtaleBaseChange T f).app K)))) :=
     @Functor.map_isIso _ _ _ _ _ _ (sheafToPresheaf _ _) _ h
-  have h2 : IsIso (((bigToSmallEtaleBaseChange T f).app K).hom.app (op W)) :=
+  have h2 : IsIso (((bigToSmallEtaleBaseChange T f).app K).hom.app (Opposite.op W)) :=
     @NatIso.isIso_app_of_isIso _ _ _ _ _ _ _ h1
-      (op (Space.SpacesEtale.final T.fppfSite S T.fppf_mem V.left))
+      (Opposite.op (Space.SpacesEtale.final T.fppfSite S T.fppf_mem V.left))
   let e : W ≅ V := Over.isoMk (Iso.refl _) (by simp [W, Space.SpacesEtale.final])
   exact (NatTrans.isIso_app_iff_of_iso _ e.op).mp h2
 
@@ -279,7 +281,7 @@ Tag 0DF5, identified with restriction along `Over.pullback f` by
 hypothesis `h0A3U`. -/
 def bigToSmallEtalePushforwardIso {X Y : T.Spaces} (f : Y ⟶ X)
     (hf : Space.IsProper T.fppfSite S T.fppf_mem f.hom)
-    (h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+    (h0A3U : ∀ {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
       (sq : IsPullback g' f' f g), _root_.AlgebraicGeometry.IsProper f →
         IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w)) :
     (smallEtaleMorphism T f).pushforward ⋙ (bigToSmallEtaleMorphism T X).inverseImage ≅
@@ -291,3 +293,4 @@ def bigToSmallEtalePushforwardIso {X Y : T.Spaces} (f : Y ⟶ X)
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

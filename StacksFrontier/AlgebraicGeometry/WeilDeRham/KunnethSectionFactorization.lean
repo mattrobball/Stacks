@@ -67,12 +67,12 @@ uses no property of the retraction beyond `u ≫ s = 𝟙`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.GlobalKunneth
 open Stacks.Cohomology.KunnethCupWithClass (pullbackSections)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
@@ -407,7 +407,7 @@ theorem nonempty_sectionsOverBase_unitInDegree_iso
         (LinearEquiv.ofBijective l hl).toModuleIso.symm
   have := AlgebraicGeometry.StandardModel.isIso_derivedTildeGlobalSectionsAdjunction_unit
     (CommRingCat.of A)
-  let eT := asIso ((derivedTildeGlobalSectionsAdjunction (CommRingCat.of A)).val.unit.app
+  let eT := asIso ((AlgebraicGeometry.derivedTildeGlobalSectionsAdjunction (CommRingCat.of A)).val.unit.app
     ((DerivedCategory.singleFunctor (ModuleCat.{u} A) (n : ℤ)).obj (ModuleCat.of A A)))
   let eS : (tilde.functor (CommRingCat.of A)).mapDerivedCategory.obj
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) (n : ℤ)).obj (ModuleCat.of A A)) ≅
@@ -415,7 +415,7 @@ theorem nonempty_sectionsOverBase_unitInDegree_iso
     ((tilde.functor (CommRingCat.of A)).mapDerivedCategorySingleFunctor (n : ℤ)).app
         (ModuleCat.of A A) ≪≫
       (DerivedCategory.singleFunctor _ (n : ℤ)).mapIso tildeSelf
-  exact ⟨Φ.preimageIso (eR.symm ≪≫ (derivedGlobalSectionsOver (𝟙 (Spec (.of A)))).mapIso eS.symm ≪≫
+  exact ⟨Φ.preimageIso (eR.symm ≪≫ (AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec (.of A)))).mapIso eS.symm ≪≫
     eT.symm ≪≫ e₁.symm)⟩
 
 end Affine

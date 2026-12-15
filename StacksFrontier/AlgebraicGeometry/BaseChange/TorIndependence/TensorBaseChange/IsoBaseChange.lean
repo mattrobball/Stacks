@@ -37,12 +37,14 @@ At the level of rings: for a square of rings `R → A`, `R → R'`, `A → A'`, 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -98,12 +100,13 @@ theorem isIso_ringBaseChangeCohomologyMap_of_bijective
 end RingTheory.TorIndependence
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- **The map of Stacks 0DJ7 at an isomorphism, for a square with invertible vertical arrows.**
 If `f` and `f'` are isomorphisms and `φ : L(g')^*K ⟶ K'` is an isomorphism, then the map of
@@ -155,3 +158,4 @@ theorem isIso_of_isIso_baseChangeCohomologyMap_of_isIso [IsIso f] [IsIso f']
   exact (isIso_derivedStalkFunctor_map_iff x' φ).1 (hst x')
 
 end AlgebraicGeometry
+end Stacks

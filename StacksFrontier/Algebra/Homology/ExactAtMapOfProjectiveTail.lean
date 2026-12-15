@@ -20,9 +20,11 @@ which preserves epimorphisms carries `K` to a complex which is still exact in ev
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C D : Type*} [Category* C] [Abelian C] [Category* D] [Abelian D]
 
@@ -57,7 +59,7 @@ private noncomputable def kernelShortComplex (j : ℤ) : ShortComplex C :=
 
 /-- The comparison of `Z^j → K^j → Z^{j+1}` with `Z^j → K^j → K^{j+1}`. -/
 private noncomputable def cyclesToKernelShortComplex (j : ℤ) :
-    K.cyclesShortComplex j ⟶ K.kernelShortComplex j :=
+    (Stacks.CochainComplex.cyclesShortComplex K j) ⟶ (Stacks.CochainComplex.kernelShortComplex K j) :=
   { τ₁ := 𝟙 _
     τ₂ := 𝟙 _
     τ₃ := kernel.ι (K.d (j + 1) (j + 1 + 1))
@@ -66,16 +68,16 @@ private noncomputable def cyclesToKernelShortComplex (j : ℤ) :
 
 /-- If `K` is exact in degree `j + 1`, then `0 → Z^j → K^j → Z^{j+1} → 0` is short exact. -/
 lemma cyclesShortComplex_shortExact (j : ℤ) (h : K.ExactAt (j + 1)) :
-    (K.cyclesShortComplex j).ShortExact := by
+    ((Stacks.CochainComplex.cyclesShortComplex K j)).ShortExact := by
   refine ShortComplex.ShortExact.mk' ?_
-    (inferInstance : Mono (kernel.ι (K.d j (j + 1)))) (K.epi_kernel_lift_of_exactAt j h)
-  have hS' : (K.kernelShortComplex j).Exact :=
+    (inferInstance : Mono (kernel.ι (K.d j (j + 1)))) ((Stacks.CochainComplex.epi_kernel_lift_of_exactAt K j h))
+  have hS' : ((Stacks.CochainComplex.kernelShortComplex K j)).Exact :=
     ShortComplex.exact_of_f_is_kernel _ (kernelIsKernel _)
-  have : Epi (K.cyclesToKernelShortComplex j).τ₁ := (inferInstance : Epi (𝟙 _))
-  have : IsIso (K.cyclesToKernelShortComplex j).τ₂ := (inferInstance : IsIso (𝟙 _))
-  have : Mono (K.cyclesToKernelShortComplex j).τ₃ :=
+  have : Epi ((Stacks.CochainComplex.cyclesToKernelShortComplex K j)).τ₁ := (inferInstance : Epi (𝟙 _))
+  have : IsIso ((Stacks.CochainComplex.cyclesToKernelShortComplex K j)).τ₂ := (inferInstance : IsIso (𝟙 _))
+  have : Mono ((Stacks.CochainComplex.cyclesToKernelShortComplex K j)).τ₃ :=
     (inferInstance : Mono (kernel.ι (K.d (j + 1) (j + 1 + 1))))
-  exact (ShortComplex.exact_iff_of_epi_of_isIso_of_mono (K.cyclesToKernelShortComplex j)).2 hS'
+  exact (ShortComplex.exact_iff_of_epi_of_isIso_of_mono ((Stacks.CochainComplex.cyclesToKernelShortComplex K j))).2 hS'
 
 variable {K}
 
@@ -94,12 +96,12 @@ theorem projective_kernel_d_of_projective_tail (n m : ℤ) (hK : ∀ i, m < i �
     exact (IsZero.of_mono (kernel.ι (K.d j (j + 1))) (hK j (by simpa using hjm))).projective
   | succ k ih =>
     intro j hj hjm
-    have : Projective (K.cyclesShortComplex j).X₃ :=
+    have : Projective ((Stacks.CochainComplex.cyclesShortComplex K j)).X₃ :=
       ih (j + 1) (by omega) (by push_cast at hjm ⊢; omega)
     have := hproj j hj
-    let s := (K.cyclesShortComplex_shortExact j (hex (j + 1) (by omega))).splittingOfProjective
+    let s := ((Stacks.CochainComplex.cyclesShortComplex_shortExact K j (hex (j + 1) (by omega)))).splittingOfProjective
     exact Retract.projective (X := kernel (K.d j (j + 1))) (Y := K.X j)
-      ⟨(K.cyclesShortComplex j).f, s.r, s.f_r⟩
+      ⟨((Stacks.CochainComplex.cyclesShortComplex K j)).f, s.r, s.f_r⟩
 
 end
 
@@ -113,18 +115,18 @@ theorem exactAt_mapHomologicalComplex_of_projective_tail (F : C ⥤ D) [F.Additi
     (hproj : ∀ i, n < i → Projective (K.X i)) (j : ℤ) (hj : n ≤ j) :
     ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).ExactAt j := by
   rw [HomologicalComplex.exactAt_iff' _ (j - 1) j (j + 1) (by simp) (by simp)]
-  have : Projective (K.cyclesShortComplex j).X₃ :=
+  have : Projective ((Stacks.CochainComplex.cyclesShortComplex K j)).X₃ :=
     projective_kernel_d_of_projective_tail n m hK hex hproj (j + 1) (by omega)
-  let sj := (K.cyclesShortComplex_shortExact j (hex (j + 1) (by omega))).splittingOfProjective
-  have : Projective (K.cyclesShortComplex (j + 1)).X₃ :=
+  let sj := ((Stacks.CochainComplex.cyclesShortComplex_shortExact K j (hex (j + 1) (by omega)))).splittingOfProjective
+  have : Projective ((Stacks.CochainComplex.cyclesShortComplex K (j + 1))).X₃ :=
     projective_kernel_d_of_projective_tail n m hK hex hproj (j + 1 + 1) (by omega)
   have : IsSplitMono (kernel.ι (K.d (j + 1) (j + 1 + 1))) :=
-    let s := (K.cyclesShortComplex_shortExact (j + 1)
-      (hex (j + 1 + 1) (by omega))).splittingOfProjective
+    let s := ((Stacks.CochainComplex.cyclesShortComplex_shortExact K (j + 1)
+      (hex (j + 1 + 1) (by omega)))).splittingOfProjective
     IsSplitMono.mk' ⟨s.r, s.f_r⟩
   have hepi := epi_kernel_lift_of_exactAt_aux K (j - 1) j (j + 1) (by simp) (by simp) (hex j hj)
   change ((K.sc' (j - 1) j (j + 1)).map F).Exact
-  let φ : (K.sc' (j - 1) j (j + 1)).map F ⟶ (K.kernelShortComplex j).map F :=
+  let φ : (K.sc' (j - 1) j (j + 1)).map F ⟶ ((Stacks.CochainComplex.kernelShortComplex K j)).map F :=
     { τ₁ := F.map (kernel.lift (K.d j (j + 1)) (K.d (j - 1) j) (K.d_comp_d _ _ _))
       τ₂ := 𝟙 _
       τ₃ := 𝟙 _
@@ -137,13 +139,14 @@ theorem exactAt_mapHomologicalComplex_of_projective_tail (F : C ⥤ D) [F.Additi
   have : IsIso φ.τ₂ := (inferInstance : IsIso (𝟙 _))
   have : Mono φ.τ₃ := (inferInstance : Mono (𝟙 _))
   rw [ShortComplex.exact_iff_of_epi_of_isIso_of_mono φ]
-  have : Epi (F.mapShortComplex.map (K.cyclesToKernelShortComplex j)).τ₁ :=
+  have : Epi (F.mapShortComplex.map ((Stacks.CochainComplex.cyclesToKernelShortComplex K j))).τ₁ :=
     (inferInstance : Epi (F.map (𝟙 _)))
-  have : IsIso (F.mapShortComplex.map (K.cyclesToKernelShortComplex j)).τ₂ :=
+  have : IsIso (F.mapShortComplex.map ((Stacks.CochainComplex.cyclesToKernelShortComplex K j))).τ₂ :=
     (inferInstance : IsIso (F.map (𝟙 _)))
-  have : Mono (F.mapShortComplex.map (K.cyclesToKernelShortComplex j)).τ₃ :=
+  have : Mono (F.mapShortComplex.map ((Stacks.CochainComplex.cyclesToKernelShortComplex K j))).τ₃ :=
     (inferInstance : Mono (F.map (kernel.ι (K.d (j + 1) (j + 1 + 1)))))
   exact (ShortComplex.exact_iff_of_epi_of_isIso_of_mono
-    (F.mapShortComplex.map (K.cyclesToKernelShortComplex j))).1 (sj.map F).exact
+    (F.mapShortComplex.map ((Stacks.CochainComplex.cyclesToKernelShortComplex K j)))).1 (sj.map F).exact
 
 end CochainComplex
+end Stacks

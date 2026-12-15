@@ -35,6 +35,7 @@ is rig-closed.
 * [Stacks Project, Tag 0AMU](https://stacks.math.columbia.edu/tag/0AMU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TopologicalRing RestrictedPowerSeries
@@ -254,7 +255,7 @@ public theorem flat_atPrime_comap_of_ringEquiv {R R' S : Type u} [CommRing R] [C
     RingHom.Flat.respectsIso.1 _ E.symm h
   rwa [← hE, hcancel] at h'
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- **Flatness of `A{σ} → B ⊗̂[A] A{σ}` at a rig-closed point.**  Let `A → B` be a continuous
 adic and naively rig-flat homomorphism of Noetherian adic topological rings, complete along an
@@ -338,3 +339,4 @@ public theorem flat_atPrime_completedTensorProduct_restrictedPowerSeries
 end Rig
 
 end
+end Stacks

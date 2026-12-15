@@ -32,9 +32,10 @@ two canonical maps agree across that equality.
 * [Stacks Project, Section 07HX](https://stacks.math.columbia.edu/tag/07HX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
 open scoped Stacks.StandardDerivedModel
@@ -77,16 +78,16 @@ theorem deRhamPushforwardChain_heq :
         (Category.comp_id _).symm)
       (Stacks.DeRhamPullback.deRhamPushforwardChain f g) := by
   refine hom_heq_of_val_app_heq (congrArg (fun h : inverseImageBase (f ≫ g) ⟶ inverseImageBase g =>
-    ((_root_.pushforward h).mapHomologicalComplex (ComplexShape.up ℕ)).obj
+    ((pushforward h).mapHomologicalComplex (ComplexShape.up ℕ)).obj
       (Scheme.Hom.deRhamComplex (f ≫ g))) (baseMap_eq_relativeBase f g)) _ _ fun n U x => ?_
   have h2 := heq_of_eq (Stacks.DeRhamBaseChange.pushforwardSquareIso_inv_val_app f (f ≫ g) g (𝟙 S)
     (Category.comp_id _).symm _ U
-    (((_root_.pushforward (toInverseImageBase g)).map
+    (((pushforward (toInverseImageBase g)).map
       (formsAdjoint f (f ≫ g) g (𝟙 S) (Category.comp_id _).symm n)).val.app U x))
   have h3 := heq_of_eq (Stacks.DeRhamPullback.pushforwardSquareIso_inv_val_app f g _ U
-    (((_root_.pushforward (toInverseImageBase g)).map
+    (((pushforward (toInverseImageBase g)).map
       (Stacks.DeRhamPullback.formsPushforwardComponent f g n)).val.app U x))
-  have h4 := congrArg (fun φ => (((_root_.pushforward (toInverseImageBase g)).map φ).val.app U) x)
+  have h4 := congrArg (fun φ => (((pushforward (toInverseImageBase g)).map φ).val.app U) x)
     (formsAdjoint_eq_deRhamFormsPushforwardHom f (f ≫ g) g (𝟙 S) (Category.comp_id _).symm n)
   exact h2.trans ((heq_of_eq h4).trans h3.symm)
 
@@ -177,3 +178,4 @@ theorem deRhamDirectImageMap_comp_eqToHom :
 end AlgebraicGeometry.DeRhamLerayHirsch
 
 end
+end Stacks

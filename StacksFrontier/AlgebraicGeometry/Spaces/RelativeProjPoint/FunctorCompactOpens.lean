@@ -50,19 +50,21 @@ This is the site-level counterpart of `AlgebraicGeometry.Scheme.QcExtension.equi
 * [Stacks Project, Tag 0849](https://stacks.math.columbia.edu/tag/0849)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The limit over the quasi-compact opens of a test object -/
 
 section CompactOpens
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Morphisms into a Zariski open of a test object are determined by their composites with the
 inclusion**, the inclusion of an open subscheme being a monomorphism. -/
@@ -79,7 +81,7 @@ morphism `w : W ⟶ T` out of a quasi-compact test object passes,
 `AlgebraicGeometry.Scheme.compactOpenFactorization`. -/
 def factorOpens {T W : BigFppfOver B S hS}
     (hW : CompactSpace ((BigFppfOver.toScheme B S hS).obj W)) (w : W ⟶ T) :
-    ((BigFppfOver.toScheme B S hS).obj T).CompactOpens :=
+    (AlgebraicGeometry.Scheme.CompactOpens ((BigFppfOver.toScheme B S hS).obj T)) :=
   ⟨(Scheme.compactOpenFactorization hW ((BigFppfOver.toScheme B S hS).map w)).opens,
     (Scheme.compactOpenFactorization hW ((BigFppfOver.toScheme B S hS).map w)).isCompact_opens⟩
 
@@ -107,9 +109,9 @@ of `Φ(V)`, one for each quasi-compact open `V` of the scheme of `T`, compatible
 inclusions between them. -/
 abbrev CompactOpensLimit (Φ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v) (T : BigFppfOver B S hS) :
     Type (max u v) :=
-  {ξ : ∀ V : ((BigFppfOver.toScheme B S hS).obj T).CompactOpens,
+  {ξ : ∀ V : (AlgebraicGeometry.Scheme.CompactOpens ((BigFppfOver.toScheme B S hS).obj T)),
       Φ.obj (op (opensObject B S hS T V.val)) //
-    ∀ (V V' : ((BigFppfOver.toScheme B S hS).obj T).CompactOpens) (h : V'.val ≤ V.val),
+    ∀ (V V' : (AlgebraicGeometry.Scheme.CompactOpens ((BigFppfOver.toScheme B S hS).obj T))) (h : V'.val ≤ V.val),
       Φ.map (GradedAlgebraRestriction.opensObjectHomOfLE T h).op (ξ V) = ξ V'}
 
 /-- Restricting a family indexed by the quasi-compact test objects over `T` to the inclusions of
@@ -126,11 +128,11 @@ def restrictCompactOpens {T : BigFppfOver B S hS} (s : SiteQcExtension Φ T) :
 depend on the quasi-compact open it is factored through**: two factorizations agree after the
 inclusion into the union of their opens. -/
 theorem map_eq_map_of_comp_ι_eq {T : BigFppfOver B S hS} (ξ : CompactOpensLimit Φ T)
-    {W : BigFppfOver B S hS} (V V' : ((BigFppfOver.toScheme B S hS).obj T).CompactOpens)
+    {W : BigFppfOver B S hS} (V V' : (AlgebraicGeometry.Scheme.CompactOpens ((BigFppfOver.toScheme B S hS).obj T)))
     (k : W ⟶ opensObject B S hS T V.val) (k' : W ⟶ opensObject B S hS T V'.val)
     (hk : k ≫ opensObjectι B S hS T V.val = k' ≫ opensObjectι B S hS T V'.val) :
     Φ.map k.op (ξ.val V) = Φ.map k'.op (ξ.val V') := by
-  let U : ((BigFppfOver.toScheme B S hS).obj T).CompactOpens :=
+  let U : (AlgebraicGeometry.Scheme.CompactOpens ((BigFppfOver.toScheme B S hS).obj T)) :=
     ⟨V.val ⊔ V'.val, by rw [TopologicalSpace.Opens.coe_sup]; exact V.property.union V'.property⟩
   have hV : V.val ≤ U.val := le_sup_left
   have hV' : V'.val ≤ U.val := le_sup_right
@@ -186,7 +188,7 @@ def equivCompactOpens (T : BigFppfOver B S hS) :
 /-- The component of `equivCompactOpens T s` at a quasi-compact open `V` of `T` is the value of
 `s` at the inclusion of `V`. -/
 @[simp] theorem equivCompactOpens_apply_coe {T : BigFppfOver B S hS} (s : SiteQcExtension Φ T)
-    (V : ((BigFppfOver.toScheme B S hS).obj T).CompactOpens) :
+    (V : (AlgebraicGeometry.Scheme.CompactOpens ((BigFppfOver.toScheme B S hS).obj T))) :
     (equivCompactOpens T s).val V =
       s.val _ (compactSpace_opensObject T V) (opensObjectι B S hS T V.val) :=
   rfl
@@ -315,3 +317,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

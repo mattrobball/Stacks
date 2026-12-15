@@ -25,7 +25,7 @@ not.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction ExtensionByZeroModules
+open _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.HigherDirectImage
 

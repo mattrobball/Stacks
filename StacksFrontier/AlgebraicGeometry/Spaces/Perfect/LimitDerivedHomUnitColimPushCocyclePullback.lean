@@ -39,15 +39,17 @@ about 53,000 heartbeats.  The hypothesis alone, in the isomorphism form, costs a
 pointwise form, bridging it to the generic lemma's own shape is what does not finish.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The comparisons of the inverse images of `𝒪`-modules on the spaces-étale models and on the
 small étale sites are compatible with composition**, given that the comparisons
@@ -81,7 +83,7 @@ theorem spacesEtaleModelModulesPullbackHom_comp {X Y Z : AlgebraicSpaces B S hS}
           (spacesEtaleModelModulesEquiv B S hS X).functor := by
   rw [spacesEtaleModelModulesPullbackHom_eq, spacesEtaleModelModulesPullbackHom_eq,
     spacesEtaleModelModulesPullbackHom_eq]
-  exact Adjunction.leftAdjointCompIso_whiskerLeft_comp_mateOfRightIso_of_iso
+  exact CategoryTheory.Adjunction.leftAdjointCompIso_whiskerLeft_comp_mateOfRightIso_of_iso
     (spacesEtaleModelHom B S hS g).pullbackPushforwardAdjunctionTopos
     (spacesEtaleModelHom B S hS f).pullbackPushforwardAdjunctionTopos
     (spacesEtaleModelHom B S hS (f ≫ g)).pullbackPushforwardAdjunctionTopos
@@ -129,3 +131,4 @@ theorem spacesEtaleModelModulesPullbackHom_comp_of_chart {X Y Z : AlgebraicSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -63,39 +63,41 @@ immersion `(Xd d).ι` keeps it étale and does not change the induced morphism o
 * [Stacks Project, Tag 0E11](https://stacks.math.columbia.edu/tag/0E11)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Function
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Function
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The fibres of a morphism locally of finite presentation are locally Noetherian: a fibre is
 of finite type over the residue field of its image point. -/
-private theorem isLocallyNoetherian_fiber_of_finitePresentation {X Z : Scheme.{u}}
-    (g : X ⟶ Z) [LocallyOfFinitePresentation g] (y : Z) : IsLocallyNoetherian (g.fiber y) := by
-  have : LocallyOfFiniteType (g.fiberToSpecResidueField y) := by
-    change LocallyOfFiniteType (pullback.snd g (Z.fromSpecResidueField y))
+private theorem isLocallyNoetherian_fiber_of_finitePresentation {X Z : AlgebraicGeometry.Scheme.{u}}
+    (g : X ⟶ Z) [AlgebraicGeometry.LocallyOfFinitePresentation g] (y : Z) : AlgebraicGeometry.IsLocallyNoetherian (g.fiber y) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType (g.fiberToSpecResidueField y) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (pullback.snd g (Z.fromSpecResidueField y))
     infer_instance
-  exact LocallyOfFiniteType.isLocallyNoetherian (g.fiberToSpecResidueField y)
+  exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (g.fiberToSpecResidueField y)
 
 /-- The germ-level Cohen–Macaulay fibre condition at a point of the source, read as a condition
 on the stalk of the set-theoretic fibre over a prescribed image point. -/
-private theorem exists_isCohenMacaulayLocalRing_stalk_fiber {X Z : Scheme.{u}} (g : X ⟶ Z)
+private theorem exists_isCohenMacaulayLocalRing_stalk_fiber {X Z : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Z)
     {x : X} {y : Z} (hxy : g x = y) (z : g.fiber y) (hz : g.fiberι y z = x)
     (h : HasCohenMacaulayFiberLocalRing (MorphismOfGerms.ofSchemeHom g x)) :
     ∃ hN : IsNoetherianRing ((g.fiber y).presheaf.stalk z),
       @IsCohenMacaulayLocalRing ((g.fiber y).presheaf.stalk z) _ hN _ := by
   subst hxy
   obtain rfl : z = g.asFiber x :=
-    (g.fiberι (g x)).isEmbedding.injective (hz.trans (Scheme.Hom.fiberι_asFiber g x).symm)
+    (g.fiberι (g x)).isEmbedding.injective (hz.trans (AlgebraicGeometry.Scheme.Hom.fiberι_asFiber g x).symm)
   exact (hasCohenMacaulayFiberLocalRing_ofSchemeHom_iff g x).mp h
 
 /-- On the `d`-th canonical relative-dimension piece of Tag 02NM the fibre has local dimension
 `d`: the restriction of the morphism to that piece has relative dimension `d`. -/
-private theorem topologicalKrullDimAt_fiber_eq_of_mem_relativeDimensionOpen {X Z : Scheme.{u}}
-    (g : X ⟶ Z) [Flat g] [LocallyOfFinitePresentation g]
+private theorem topologicalKrullDimAt_fiber_eq_of_mem_relativeDimensionOpen {X Z : AlgebraicGeometry.Scheme.{u}}
+    (g : X ⟶ Z) [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFinitePresentation g]
     (hCM : ∀ y : Z, IsCohenMacaulay (g.fiber y)) (d : ℕ) (x : X)
     (hx : x ∈ relativeDimensionOpen g hCM d) :
     topologicalKrullDimAt (g.fiber (g x)) (g.asFiber x) = (d : WithBot ℕ∞) :=
@@ -104,7 +106,7 @@ private theorem topologicalKrullDimAt_fiber_eq_of_mem_relativeDimensionOpen {X Z
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -113,10 +115,10 @@ represented base change, because an open immersion of schemes is étale. -/
 private theorem presheaf_etale_of_presheaf_isOpenImmersion
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {i : F ⟶ G} (hi : IsOpenImmersion B S hS i) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf i := by
-  have hle : (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}) ≤
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) := fun _ _ m hm =>
+  have hle : (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) := fun _ _ m hm =>
     have := hm
     inferInstance
   exact MorphismProperty.relative_monotone
@@ -128,7 +130,7 @@ variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 union of the other members. -/
 private theorem isClosed_of_isOpen_of_pairwise_disjoint {ι α : Type*} [TopologicalSpace α]
     {W : ι → Set α} (ho : ∀ i, IsOpen (W i)) (hc : ∀ x, ∃ i, x ∈ W i)
-    (hd : Pairwise (Disjoint on W)) (i : ι) : IsClosed (W i) := by
+    (hd : _root_.Pairwise (Disjoint on W)) (i : ι) : IsClosed (W i) := by
   have hEq : (W i)ᶜ = ⋃ j : {j : ι // j ≠ i}, W j := by
     ext x
     simp only [Set.mem_compl_iff, Set.mem_iUnion]
@@ -145,7 +147,7 @@ private theorem isClosed_of_isOpen_of_pairwise_disjoint {ι α : Type*} [Topolog
 chart of the restriction extends to one of `f` by precomposing with the inclusion. -/
 private theorem hasRelativeDimension_ι_comp {Z : Subfunctor X} (f : X ⟶ Y)
     (hZ : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf Z.ι) (d : ℕ)
     (h : ∀ x, HasRelativeDimensionAt (d : ℕ∞) B S hS f (pointsMap B S hS Z.toFunctor Z.ι x)) :
     HasRelativeDimension d B S hS (Z.ι ≫ f) := by
@@ -164,10 +166,10 @@ field-valued representative `t` of a point of the source chart as its representa
 private noncomputable def etaleChartOfRepresentative (f : X ⟶ Y)
     {U V : BigFppfOver B S hS} (p : yoneda.obj U ⟶ X) (q : yoneda.obj V ⟶ Y) (α : U ⟶ V)
     (hp : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (hq : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (hcomm : yoneda.map α ≫ q = p ≫ f) (t : FieldValuedPoint B S hS (yoneda.obj U)) :
     EtaleChartAtPoint B S hS f
@@ -188,22 +190,22 @@ Cohen–Macaulayness of that local ring. -/
 private theorem isCohenMacaulay_fiber_chartMap (f : X ⟶ Y) (hCM : IsCohenMacaulay B S hS f)
     {U V : BigFppfOver B S hS} (p : yoneda.obj U ⟶ X) (q : yoneda.obj V ⟶ Y) (α : U ⟶ V)
     (hp : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (hq : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (hcomm : yoneda.map α ≫ q = p ≫ f)
-    [LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map α)]
+    [AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map α)]
     (y : (BigFppfOver.toScheme B S hS).obj V) :
-    _root_.AlgebraicGeometry.IsCohenMacaulay
+    AlgebraicGeometry.IsCohenMacaulay
       (((BigFppfOver.toScheme B S hS).map α).fiber y) := by
   set g := (BigFppfOver.toScheme B S hS).map α
   have htfae := (isCohenMacaulay_tfae_stalk (g.fiber y)).out 2 1
-    (a := IsLocallyNoetherian (g.fiber y) ∧ ∀ z : g.fiber y,
+    (a := AlgebraicGeometry.IsLocallyNoetherian (g.fiber y) ∧ ∀ z : g.fiber y,
       ∃ h : IsNoetherianRing ((g.fiber y).presheaf.stalk z),
         @IsCohenMacaulayLocalRing ((g.fiber y).presheaf.stalk z) _ h _)
-    (b := _root_.AlgebraicGeometry.IsCohenMacaulay (g.fiber y))
+    (b := AlgebraicGeometry.IsCohenMacaulay (g.fiber y))
     (h₁ := by simp) (h₂ := by simp)
   refine htfae.mp ⟨isLocallyNoetherian_fiber_of_finitePresentation g y, fun z => ?_⟩
   set x := g.fiberι y z
@@ -226,16 +228,16 @@ private theorem hasRelativeDimensionAt_of_mem_relativeDimensionOpen (f : X ⟶ Y
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     {U V : BigFppfOver B S hS} (p : yoneda.obj U ⟶ X) (q : yoneda.obj V ⟶ Y) (α : U ⟶ V)
     (hp : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (hq : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (hcomm : yoneda.map α ≫ q = p ≫ f)
-    [Flat ((BigFppfOver.toScheme B S hS).map α)]
-    [LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map α)]
+    [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map α)]
+    [AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map α)]
     (hfib : ∀ y : (BigFppfOver.toScheme B S hS).obj V,
-      _root_.AlgebraicGeometry.IsCohenMacaulay
+      AlgebraicGeometry.IsCohenMacaulay
         (((BigFppfOver.toScheme B S hS).map α).fiber y))
     (d : ℕ) (w : points B S hS (yoneda.obj U))
     (hw : pointsToScheme B S hS U w ∈
@@ -244,10 +246,10 @@ private theorem hasRelativeDimensionAt_of_mem_relativeDimensionOpen (f : X ⟶ Y
   obtain ⟨t, rfl⟩ := Quot.exists_rep w
   let c := etaleChartOfRepresentative B S hS f p q α hp hq hcomm t
   refine (holdsOnEveryEtaleChartAtPoint_iff_some B S hS
-    (@_root_.AlgebraicGeometry.HasFiberDimensionAt.{u} (d : ℕ∞))
-    (_root_.AlgebraicGeometry.fiberDimensionAt_isEtaleLocalOnSourceAndTarget (d : ℕ∞))
+    (@HasFiberDimensionAt.{u} (d : ℕ∞))
+    (fiberDimensionAt_isEtaleLocalOnSourceAndTarget (d : ℕ∞))
     hX hY f _).mpr ⟨c, ?_⟩
-  exact (_root_.AlgebraicGeometry.hasFiberDimensionAt_ofSchemeHom_iff _ _ _).mpr
+  exact (hasFiberDimensionAt_ofSchemeHom_iff _ _ _).mpr
     (topologicalKrullDimAt_fiber_eq_of_mem_relativeDimensionOpen _ hfib d _ hw)
 
 /-- **The relative dimension at a point is unique.** Two natural numbers which are both the
@@ -258,11 +260,11 @@ private theorem eq_of_hasRelativeDimensionAt (hX : IsAlgebraicSpace B S hS X)
     (hd : HasRelativeDimensionAt (d : ℕ∞) B S hS f x)
     (he : HasRelativeDimensionAt (e : ℕ∞) B S hS f x) : d = e := by
   obtain ⟨c, hc⟩ := (holdsOnEveryEtaleChartAtPoint_iff_some B S hS
-    (@_root_.AlgebraicGeometry.HasFiberDimensionAt.{u} (e : ℕ∞))
-    (_root_.AlgebraicGeometry.fiberDimensionAt_isEtaleLocalOnSourceAndTarget (e : ℕ∞))
+    (@HasFiberDimensionAt.{u} (e : ℕ∞))
+    (fiberDimensionAt_isEtaleLocalOnSourceAndTarget (e : ℕ∞))
     hX hY f x).mp he
-  exact_mod_cast ((_root_.AlgebraicGeometry.hasFiberDimensionAt_ofSchemeHom_iff _ _ _).mp
-    (hd c)).symm.trans ((_root_.AlgebraicGeometry.hasFiberDimensionAt_ofSchemeHom_iff _ _ _).mp hc)
+  exact_mod_cast ((hasFiberDimensionAt_ofSchemeHom_iff _ _ _).mp
+    (hd c)).symm.trans ((hasFiberDimensionAt_ofSchemeHom_iff _ _ _).mp hc)
 
 /-- **Stacks 0E11.** A locally finitely presented Cohen–Macaulay morphism of algebraic spaces
 over `S` decomposes its source into open-and-closed subspaces of constant relative dimension:
@@ -282,17 +284,17 @@ theorem exists_clopen_relativeDimension_decomposition (hX : IsAlgebraicSpace B S
       (∀ d : ℕ, IsOpenSubspace B S hS (Xd d) ∧ IsClosedSubspace B S hS (Xd d)) ∧
       (∀ x : points B S hS X, ∃ d : ℕ,
         x ∈ Set.range (pointsMap B S hS (Xd d).toFunctor (Xd d).ι)) ∧
-      Pairwise (Disjoint on fun d : ℕ =>
+      _root_.Pairwise (Disjoint on fun d : ℕ =>
         Set.range (pointsMap B S hS (Xd d).toFunctor (Xd d).ι)) ∧
       (∀ d : ℕ, HasRelativeDimension d B S hS ((Xd d).ι ≫ f)) := by
   classical
   obtain ⟨V, q, hqSurj, hqEtale⟩ := hY.exists_atlas
   obtain ⟨U, p, α, hcomm, hpSurj, hpEtale⟩ :=
     exists_surjective_etale_presentation_lift B S hS hX hY f V q hqSurj hqEtale
-  have : Flat ((BigFppfOver.toScheme B S hS).map α) :=
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map α) :=
     (isFlat_iff_forall_isFlatAt B S hS f).mpr (fun x => (hCM x).1) U V p q α hpEtale hqEtale
       hcomm.symm
-  have : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map α) :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map α) :=
     hfp U V p q α hpEtale hqEtale hcomm.symm
   have hfib := isCohenMacaulay_fiber_chartMap B S hS f hCM p q α hpEtale hqEtale hcomm.symm
   -- The `d`-th piece of the point space of `X`: the image under the chart's map on points of
@@ -318,7 +320,7 @@ theorem exists_clopen_relativeDimension_decomposition (hX : IsAlgebraicSpace B S
     exact ⟨d, w, hd, rfl⟩
   have hrel := hasRelativeDimensionAt_of_mem_relativeDimensionOpen B S hS f hX hY p q α hpEtale
     hqEtale hcomm.symm hfib
-  have hWdisj : Pairwise (Disjoint on W) := fun i j hij => Set.disjoint_left.mpr
+  have hWdisj : _root_.Pairwise (Disjoint on W) := fun i j hij => Set.disjoint_left.mpr
     fun x ⟨wi, hwi, hxi⟩ ⟨wj, hwj, hxj⟩ => hij (eq_of_hasRelativeDimensionAt B S hS hX hY f x
       (hxi ▸ hrel i wi hwi) (hxj ▸ hrel j wj hwj))
   refine ⟨fun d => openSubspaceOfPoints B S hS X (W d), fun d => ⟨?_, ?_⟩, ?_, ?_, ?_⟩
@@ -340,3 +342,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

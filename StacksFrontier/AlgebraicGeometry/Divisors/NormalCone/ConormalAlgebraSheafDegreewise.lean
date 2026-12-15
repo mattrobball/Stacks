@@ -216,7 +216,7 @@ section DegreeZero
 private abbrev pieceZeroIso :
     (conormalSymmetricAlgebra D.subschemeι).piece 0 ≅
       SheafOfModules.unit D.subscheme.ringCatSheaf :=
-  Scheme.Modules.symmetricAlgebraPieceZeroIso D.subscheme (conormalSheafDegreeOne D.subschemeι)
+  AlgebraicGeometry.Scheme.Modules.symmetricAlgebraPieceZeroIso D.subscheme (conormalSheafDegreeOne D.subschemeι)
 
 /-- **For an effective Cartier divisor `D`, every degree-zero homogeneous local section of
 `𝒞_{D/X,*}` is the image of a function under the structure morphism of the algebra sheaf.** -/
@@ -239,7 +239,7 @@ theorem exists_hom_app_eq_ungradedIncl_zero (U : D.subscheme.Opens)
       ((pieceZeroIso D).hom.val.app (op U)) y := by
     rw [map_smul (ModuleCat.Hom.hom ((pieceZeroIso D).hom.val.app (op U))) r
       ((conormalSymmetricAlgebra D.subschemeι).one.eval (op U)),
-      Scheme.Modules.symmetricAlgebraPieceZeroIso_hom_one D.subscheme
+      AlgebraicGeometry.Scheme.Modules.symmetricAlgebraPieceZeroIso_hom_one D.subscheme
         (conormalSheafDegreeOne D.subschemeι) (op U), hr]
     change r • (1 : D.subscheme.ringCatSheaf.obj.obj (op U)) = r
     exact (smul_eq_mul _ _).trans (mul_one r)
@@ -252,7 +252,7 @@ theorem exists_hom_app_eq_ungradedIncl_zero (U : D.subscheme.Opens)
     ((((conormalSymmetricAlgebraSheafHom D.subschemeι).right.hom).app (op U)).hom)
     ((Stacks.RelativeSpec.gradedAlgebraSheaf_hom_app D.subscheme
         (conormalSymmetricAlgebra D.subschemeι)
-        (Scheme.Modules.symmetricAlgebra_mul_comm D.subscheme
+        (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm D.subscheme
           (conormalSheafDegreeOne D.subschemeι)) (op U) r).trans
       (congrArg ((conormalSymmetricAlgebra D.subschemeι).ungradedIncl 0) hone)))
   exact (ConcreteCategory.congr_hom (NatTrans.congr_app

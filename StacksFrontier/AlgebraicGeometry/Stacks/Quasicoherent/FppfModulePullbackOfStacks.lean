@@ -32,16 +32,18 @@ used in the proof of the adjointness of `Lf^*_QCoh` and `Rf_{QCoh,*}`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
 
 /-- **The inverse image `f^* : Mod(𝒪_𝒴) ⥤ Mod(𝒪_𝒳)` of fppf modules along a 1-morphism of
@@ -52,7 +54,7 @@ abbrev fppfModulePullbackOfStacks :
     fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒴 ⥤ fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒳 :=
   modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS 𝒳.val.val.p 𝒴.val.val.p
     𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
     (B.baseTopology .fppf) (B.baseTopology_le_topology .fppf)
 
 /-- **Stacks 06WE, the adjunction `f^* ⊣ f_*`** on fppf modules of algebraic stacks at module
@@ -61,7 +63,7 @@ def fppfModuleAdjunctionOfStacks :
     fppfModulePullbackOfStacks B S hS f ⊣ fppfModuleSheafPushforwardOfStacks B S hS f :=
   moduleSheafAdjunction.{u, u + 1, u, u, u + 1, u} B S hS 𝒳.val.val.p 𝒴.val.val.p
     𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
     (B.baseTopology .fppf) (B.baseTopology_le_topology .fppf)
 
 /-- The inverse image is additive. -/
@@ -79,3 +81,4 @@ instance preservesFiniteColimits_fppfModulePullbackOfStacks :
   preservesFiniteColimits_modulePullback.{u, u + 1, u, u, u + 1, u} B S hS _ _ _ _ _ _ _ _
 
 end AlgebraicGeometry.Stack
+end Stacks

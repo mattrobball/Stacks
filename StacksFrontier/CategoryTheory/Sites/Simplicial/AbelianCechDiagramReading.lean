@@ -93,9 +93,10 @@ defined.
 * [Stacks Project, Tag 0D8B](https://stacks.math.columbia.edu/tag/0D8B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄ u
 
@@ -361,3 +362,4 @@ end SemiRepresentable
 end CategoryTheory
 
 end
+end Stacks

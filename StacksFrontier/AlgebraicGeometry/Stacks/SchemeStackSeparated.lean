@@ -33,11 +33,13 @@ which is separated.
 * [Stacks Project, Tag 050D](https://stacks.math.columbia.edu/tag/050D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -48,51 +50,52 @@ over the base.** If the algebraic stack `𝒵` over `S₀` is equivalent over th
 represented by an object `T` of the site whose structure morphism to the base object is a
 separated morphism of schemes, then `𝒵` is separated over `S₀`: its structure morphism is, read on
 representing algebraic spaces, the Yoneda image of that structure morphism (Stacks 04YS). -/
-theorem isSeparatedOver_of_equivalenceOver_yoneda {S₀ : Scheme.{u}} (h₀ : B.Contains S₀)
+theorem isSeparatedOver_of_equivalenceOver_yoneda {S₀ : AlgebraicGeometry.Scheme.{u}} (h₀ : B.Contains S₀)
     (𝒵 : AlgebraicStacks.{u, w} B S₀ h₀) (T : BigFppfOver B S₀ h₀)
     (hT : _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S₀ h₀).map
       ((Over.mkIdTerminal : IsTerminal (Over.mk (𝟙 (B.obj h₀)))).from T)))
     (e : StacksRepresentableCFG.EquivalenceOver 𝒵.val.val.p
-      (presheafOfCategories (yoneda.obj T ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (yoneda.obj T ⋙ typeToCat)).p) :
     IsSeparatedOver.{u, w} B S₀ h₀ 𝒵 := by
   refine (AlgebraicStacks.isSeparated_iff_isSeparated_representingMap B S₀ h₀ (yoneda.obj T)
-    (yoneda.obj (Over.mk (𝟙 (B.obj h₀)))) e (PresheafOfCategories.sliceElementsEquivalenceOver _)
+    (yoneda.obj (Over.mk (𝟙 (B.obj h₀)))) e (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
     (structureMorphism.{u, w} B S₀ h₀ 𝒵) (isAlgebraicSpace_yoneda B S₀ h₀ T)
     (isAlgebraicSpace_yoneda B S₀ h₀ (Over.mk (𝟙 (B.obj h₀))))).2 ?_
   have hk : representingMap B S₀ h₀ 𝒵.val
       (schemeStack.{u, w} B S₀ h₀ (Over.mk (𝟙 (B.obj h₀)))).val
       (yoneda.obj T) (yoneda.obj (Over.mk (𝟙 (B.obj h₀))))
-      e (PresheafOfCategories.sliceElementsEquivalenceOver _)
+      e (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
       (structureMorphism.{u, w} B S₀ h₀ 𝒵).hom =
       yoneda.map (Over.mkIdTerminal.from T) :=
     (Over.mkIdTerminal.isTerminalObj yoneda _).hom_ext _ _
   rw [hk]
   exact (Space.isSeparated_yoneda_map_iff B S₀ h₀ (Over.mkIdTerminal.from T)).2 hT
 
-variable (S : Scheme.{u}) (hS : B.Contains S)
+variable (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The algebraic stack of an affine scheme is separated**, in the absolute sense of
 Stacks 050D part (7). Its view over the terminal scheme is equivalent over the terminal scheme to
 the stack represented by the same affine scheme there
 (`AlgebraicGeometry.Stack.factorSliceInverse`), and a morphism of schemes out of an affine scheme
 is separated. -/
-theorem isAbsolutelySeparated_schemeStack_of_isAffine (hZ : B.Contains (⊤_ Scheme.{u}))
-    (T : BigFppfOver B S hS) (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+theorem isAbsolutelySeparated_schemeStack_of_isAffine (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    (T : BigFppfOver B S hS) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
     AlgebraicStacks.IsAbsolutelySeparated.{u, w} B S hS hZ (schemeStack.{u, w} B S hS T) := by
   let g : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
   obtain ⟨k⟩ := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence
-    (schemeFibredCategory B (⊤_ Scheme.{u}) hZ ((Over.map g).obj T)).isFiberedInGroupoids
-    (changeBaseFiberedInGroupoids B S (⊤_ Scheme.{u}) hS hZ g
+    (schemeFibredCategory B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ ((Over.map g).obj T)).isFiberedInGroupoids
+    (changeBaseFiberedInGroupoids B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g
       (schemeFibredCategory B S hS T)).isFiberedInGroupoids
-    (factorSliceInverse B S (⊤_ Scheme.{u}) hS hZ g T).toFunctor
-    (factorSliceInverse B S (⊤_ Scheme.{u}) hS hZ g T).w
-    (isEquivalence_factorSliceInverse B S (⊤_ Scheme.{u}) hS hZ g T)
-  have : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj ((Over.map g).obj T)) := hT
+    (factorSliceInverse B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g T).toFunctor
+    (factorSliceInverse B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g T).w
+    (isEquivalence_factorSliceInverse B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g T)
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj ((Over.map g).obj T)) := hT
   exact isSeparatedOver_of_equivalenceOver_yoneda.{u, w} B hZ
     (AlgebraicStacks.viewOverIntegers.{u, w} B S hS hZ (schemeStack.{u, w} B S hS T))
     ((Over.map g).obj T) inferInstance
-    (k.symm.trans (PresheafOfCategories.sliceElementsEquivalenceOver _))
+    (k.symm.trans (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _))
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

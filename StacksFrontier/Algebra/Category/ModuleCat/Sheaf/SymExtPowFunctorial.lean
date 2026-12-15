@@ -51,13 +51,15 @@ exhausts the heartbeat limit.
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v u w a
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 section Functorial
 
@@ -72,7 +74,7 @@ noncomputable def symPowMap (n : ℕ)
     have h1 := SymmetricAlgebra.mapₛₗ_eq_comp (F.restrictₛₗ f) (α.app Y).hom
       ((G.restrictₛₗ f).comp (α.app X).hom) (fun _ => rfl)
       (fun m => by rw [LinearMap.comp_apply, PresheafOfModules.restrictₛₗ_apply,
-        PresheafOfModules.restrictₛₗ_apply, naturality_apply])
+        PresheafOfModules.restrictₛₗ_apply, _root_.PresheafOfModules.naturality_apply])
       (↑(PresheafOfModules.symPowSections n F X x) : SymmetricAlgebra _ _)
     have h2 := SymmetricAlgebra.mapₛₗ_eq_comp (α.app X).hom (G.restrictₛₗ f)
       ((G.restrictₛₗ f).comp (α.app X).hom) (fun _ => rfl) (fun _ => rfl)
@@ -130,7 +132,7 @@ noncomputable def extPowMap (n : ℕ)
     have h1 := ExteriorAlgebra.mapₛₗ_eq_comp (F.restrictₛₗ f) (α.app Y).hom
       ((G.restrictₛₗ f).comp (α.app X).hom) (fun _ => rfl)
       (fun m => by rw [LinearMap.comp_apply, PresheafOfModules.restrictₛₗ_apply,
-        PresheafOfModules.restrictₛₗ_apply, naturality_apply])
+        PresheafOfModules.restrictₛₗ_apply, _root_.PresheafOfModules.naturality_apply])
       (↑(PresheafOfModules.extPowSections n F X x) : ExteriorAlgebra _ _)
     have h2 := ExteriorAlgebra.mapₛₗ_eq_comp (α.app X).hom (G.restrictₛₗ f)
       ((G.restrictₛₗ f).comp (α.app X).hom) (fun _ => rfl) (fun _ => rfl)
@@ -187,3 +189,4 @@ end Functorial
 end PresheafOfModules
 
 end
+end Stacks

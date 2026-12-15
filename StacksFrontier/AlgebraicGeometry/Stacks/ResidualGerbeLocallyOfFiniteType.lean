@@ -35,15 +35,17 @@ the proof of **Stacks 06G3**, where `𝒴` is the residual gerbe of `𝒳` at a 
 * [Stacks Project, Tag 0DQJ](https://stacks.math.columbia.edu/tag/0DQJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Local finite type descends along a field-spectrum cover of a reduced locally Noetherian
 one-point algebraic stack.** Let `𝒴` be an algebraic stack over `S` which is reduced with exactly
@@ -74,3 +76,4 @@ theorem isLocallyOfFiniteType_of_fieldSpectrumCover_comp
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

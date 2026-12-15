@@ -11,17 +11,19 @@ dominated by a geometric point `x̄`, the Betti numbers of `E` at `x̄` and at `
 numbers of the one object `Lx̄^* E` on the spectrum of the algebraically closed field of `x̄`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X : AlgebraicSpaces B S hS}
 
@@ -97,3 +99,4 @@ theorem geometricFibreBetti_eq_of_image_eq_of_fieldSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

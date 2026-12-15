@@ -56,7 +56,7 @@ public theorem isQuasiAffine_of_morphismNorm (f : X ⟶ Y) [IsFinite f] {d : ℕ
     rintro x (rfl : f.base x = y)
     exact hyV
   obtain ⟨g, hgE, hgW⟩ :=
-    X.exists_basicOpen_subset_of_finite_of_isQuasiAffine hEfin (f ⁻¹ᵁ V) hEW
+    (AlgebraicGeometry.Scheme.exists_basicOpen_subset_of_finite_of_isQuasiAffine X hEfin (f ⁻¹ᵁ V) hEW)
   set a : Γ(X, f ⁻¹ᵁ (⊤ : Y.Opens)) :=
     X.presheaf.map (homOfLE (le_top : f ⁻¹ᵁ (⊤ : Y.Opens) ≤ ⊤)).op g with ha
   have hba : X.basicOpen a = X.basicOpen g := by

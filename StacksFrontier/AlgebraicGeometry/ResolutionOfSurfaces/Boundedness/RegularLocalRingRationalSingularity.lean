@@ -52,14 +52,16 @@ the vanishing across such a blowup as
 * [Stacks Project, Tag 0567](https://stacks.math.columbia.edu/tag/0567)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.ResolutionOfSurfaces
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The argument of [Stacks, Tag 0B4Q] over two of its inputs.** A Nagata regular local ring
 `A` of dimension two defines a rational singularity, once the two inputs below are given. The
@@ -82,16 +84,16 @@ Cf. Stacks Tag 0B4Q; not registered because it carries the hypotheses `dominate`
 and `blowUpStep` (Stacks Tag 0AGS with the right-hand exactness of Stacks Tag 0AXF). -/
 public theorem definesRationalSingularity_of_isRegularLocalRing_unconditional (A : Type u)
     [CommRing A] [IsDomain A] [IsRegularLocalRing A] [IsNagataRing A] (_hdim : ringKrullDim A = 2)
-    (dominate : ∀ (X : Scheme.{u}), IsNormal X → ∀ f : X ⟶ Spec (.of A), IsModification f →
-      ∃ (Y : Scheme.{u}) (p : Y ⟶ Spec (.of A)) (g : Y ⟶ X),
-        PointBlowupChain (Spec (.of A)) {IsLocalRing.closedPoint A} Y p ∧
+    (dominate : ∀ (X : AlgebraicGeometry.Scheme.{u}), IsNormal X → ∀ f : X ⟶ AlgebraicGeometry.Spec (.of A), IsModification f →
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (p : Y ⟶ AlgebraicGeometry.Spec (.of A)) (g : Y ⟶ X),
+        PointBlowupChain (AlgebraicGeometry.Spec (.of A)) {IsLocalRing.closedPoint A} Y p ∧
           IsNormal Y ∧ IsModification p ∧ g ≫ f = p)
-    (blowUpStep : ∀ (W : Scheme.{u}) (h : W ⟶ Spec (.of A)),
-      PointBlowupChain (Spec (.of A)) {IsLocalRing.closedPoint A} W h →
+    (blowUpStep : ∀ (W : AlgebraicGeometry.Scheme.{u}) (h : W ⟶ AlgebraicGeometry.Spec (.of A)),
+      PointBlowupChain (AlgebraicGeometry.Spec (.of A)) {IsLocalRing.closedPoint A} W h →
       ∀ (w : W) (hw : IsClosed ({w} : Set W)),
         FirstStructureSheafCohomologyVanishes W →
         FirstStructureSheafCohomologyVanishes
-          (blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))) :
+          (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))) :
     DefinesRationalSingularity A := by
   intro X hX f hf
   obtain ⟨Y, p, g, hchain, hYnormal, hpmod, hgp⟩ := dominate X hX f hf
@@ -101,3 +103,4 @@ public theorem definesRationalSingularity_of_isRegularLocalRing_unconditional (A
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -22,15 +22,17 @@ This is [Stacks, Tag 0CQ4].
 * [Stacks Project, Tag 0CQ4](https://stacks.math.columbia.edu/tag/0CQ4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Flattening by blowing up.** Let `f : 𝒳 ⟶ Y` be a 1-morphism from an algebraic stack to an
 algebraic space and `V ⊆ Y` an open subspace, with (1) `Y` quasi-compact and quasi-separated, (2)
@@ -77,3 +79,4 @@ theorem exists_admissibleBlowup_flat_finitePresentation_closedSubstack
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

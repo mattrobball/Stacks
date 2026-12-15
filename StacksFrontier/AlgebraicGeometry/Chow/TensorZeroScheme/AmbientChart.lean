@@ -125,7 +125,7 @@ universe u
 
 namespace Stacks.Chow
 
-open AlgebraicGeometry.AffineSpace
+open _root_.AlgebraicGeometry.AffineSpace
 
 /-! ### Affine space on a sum index type -/
 
@@ -531,7 +531,7 @@ theorem exists_isAffineOpen_basis_sections₂ {X : Scheme.{u}} (E F : X.Modules)
       ∃ U : X.Opens, x ∈ U ∧ ∀ V : X.Opens, IsAffineOpen V → (V : Set X) ⊆ U →
         Nonempty (Module.Basis (Fin r) Γ(X, V) Γ(G, V)) := by
     intro G _ _
-    obtain ⟨U, hxU, ⟨e⟩⟩ := Scheme.Modules.isFiniteLocallyFreeOfRank_of_sheaf G r x
+    obtain ⟨U, hxU, ⟨e⟩⟩ := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_sheaf G r x
     refine ⟨U, hxU, fun V hV hVU ↦ ?_⟩
     have hr : Set.range hV.fromSpec.base ⊆ Set.range U.ι.base := by
       rwa [← Scheme.Hom.coe_opensRange, hV.opensRange_fromSpec, Scheme.Opens.range_ι]

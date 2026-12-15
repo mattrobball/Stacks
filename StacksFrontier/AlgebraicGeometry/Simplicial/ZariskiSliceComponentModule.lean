@@ -123,11 +123,11 @@ variable (X : SimplicialObject Scheme.{u}) (a : SimplexCategoryᵒᵖ)
 
 /-- The object `(a, W)` of the total Zariski site, written as the image of the open `W` under the
 inclusion of the degree-`a` site, so that the slice comparisons typecheck on the nose. -/
-public abbrev sliceObj : ZariskiOpen X := (levelFunctor (zariskiSpace X) a).obj W
+public abbrev _root_.Stacks.AlgebraicGeometry.SimplicialScheme.sliceObj : Stacks.AlgebraicGeometry.SimplicialScheme.ZariskiOpen X := (levelFunctor (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiSpace X) a).obj W
 
 /-- Every slice of the open-set site of a scheme is essentially small in the universe of the
 scheme. -/
-public instance essentiallySmall_over_opens (S : Scheme.{u}) (V : Opens S) :
+public instance _root_.Stacks.AlgebraicGeometry.SimplicialScheme.essentiallySmall_over_opens (S : Scheme.{u}) (V : Opens S) :
     EssentiallySmall.{u} (Over V) :=
   essentiallySmall_of_small_of_locallySmall (Over V)
 
@@ -137,7 +137,7 @@ Not an instance: instance search finds this through Mathlib's plus construction
 (`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover` and
 the generic `WEqualsLocallyBijective` instance), so that the abelian structures built on it have one
 elaborated form; use it by name only where a term is wanted. -/
-public theorem opensOver_hasSheafify (S : Scheme.{u}) (V : Opens S) :
+public theorem _root_.Stacks.AlgebraicGeometry.SimplicialScheme.opensOver_hasSheafify (S : Scheme.{u}) (V : Opens S) :
     HasSheafify ((Opens.grothendieckTopology ↥S).over V) AddCommGrpCat.{u} := by
   let : CategoryTheory.Limits.PreservesLimits (forget AddCommGrpCat.{u}) :=
     AddCommGrpCat.forget_preservesLimits
@@ -151,7 +151,7 @@ Not an instance: instance search finds this through Mathlib's plus construction
 (`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover` and
 the generic `WEqualsLocallyBijective` instance), so that the abelian structures built on it have one
 elaborated form; use it by name only where a term is wanted. -/
-public theorem opensOver_wEqualsLocallyBijective (S : Scheme.{u}) (V : Opens S) :
+public theorem _root_.Stacks.AlgebraicGeometry.SimplicialScheme.opensOver_wEqualsLocallyBijective (S : Scheme.{u}) (V : Opens S) :
     ((Opens.grothendieckTopology ↥S).over V).WEqualsLocallyBijective AddCommGrpCat.{u} := by
   let : CategoryTheory.Limits.PreservesLimits (forget AddCommGrpCat.{u}) :=
     AddCommGrpCat.forget_preservesLimits
@@ -160,80 +160,80 @@ public theorem opensOver_wEqualsLocallyBijective (S : Scheme.{u}) (V : Opens S) 
 
 /-- The inclusion of one simplicial degree into the total Zariski site is cocontinuous, in the
 spelling of the degree site that goes through the scheme. -/
-public instance levelFunctor_isCocontinuous_opens (k : SimplexCategoryᵒᵖ) :
-    @Functor.IsCocontinuous (Opens ↥(X.obj k)) _ (ZariskiOpen X) _
-      (levelFunctor (zariskiSpace X) k)
-      (Opens.grothendieckTopology ↥(X.obj k)) (zariskiTopology X) :=
-  levelFunctor_isCocontinuous (zariskiSpace X) k
+public instance _root_.Stacks.AlgebraicGeometry.SimplicialScheme.levelFunctor_isCocontinuous_opens (k : SimplexCategoryᵒᵖ) :
+    @Functor.IsCocontinuous (Opens ↥(X.obj k)) _ (Stacks.AlgebraicGeometry.SimplicialScheme.ZariskiOpen X) _
+      (levelFunctor (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiSpace X) k)
+      (Opens.grothendieckTopology ↥(X.obj k)) (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiTopology X) :=
+  levelFunctor_isCocontinuous (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiSpace X) k
 
 /-- The identification of the degree-`k` component of `𝒪_X` with the structure sheaf of `X_k` is
 an isomorphism, in the spelling of the degree site that goes through the scheme. -/
-public theorem isIso_componentStructureHom_opens (k : SimplexCategoryᵒᵖ) :
+public theorem _root_.Stacks.AlgebraicGeometry.SimplicialScheme.isIso_componentStructureHom_opens (k : SimplexCategoryᵒᵖ) :
     @IsIso (Sheaf (Opens.grothendieckTopology ↥(X.obj k)) RingCat.{u}) _ _ _
-      (componentStructureHom X k) :=
-  isIso_componentStructureHom X k
+      (Stacks.AlgebraicGeometry.SimplicialScheme.componentStructureHom X k) :=
+  Stacks.AlgebraicGeometry.SimplicialScheme.isIso_componentStructureHom X k
 
-attribute [local instance] AlgebraicGeometry.SimplicialScheme.isIso_componentStructureHom_opens
+attribute [local instance] Stacks.AlgebraicGeometry.SimplicialScheme.isIso_componentStructureHom_opens
 
 /-- The inclusion of the degree-`a` component site into the slice of the total Zariski site at
 `(a, W)`: it sends an open `V ≤ W` of `X_a` to the object `(a, V)` over `(a, W)`. -/
-public abbrev sliceComponentFunctor : Over W ⥤ Over (sliceObj X a W) :=
-  Over.post (X := W) (levelFunctor (zariskiSpace X) a)
+public abbrev _root_.Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentFunctor : Over W ⥤ Over (Stacks.AlgebraicGeometry.SimplicialScheme.sliceObj X a W) :=
+  Over.post (X := W) (levelFunctor (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiSpace X) a)
 
 /-- The inclusion of the degree-`a` component site into the slice at `(a, W)` is continuous. -/
-public instance sliceComponentFunctor_isContinuous :
-    (sliceComponentFunctor X a W).IsContinuous
+public instance _root_.Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentFunctor_isContinuous :
+    (Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentFunctor X a W).IsContinuous
       ((Opens.grothendieckTopology ↥(X.obj a)).over W)
-      ((zariskiTopology X).over (sliceObj X a W)) :=
-  levelFunctor_overPost_isContinuous (zariskiSpace X) a W
+      ((Stacks.AlgebraicGeometry.SimplicialScheme.zariskiTopology X).over (Stacks.AlgebraicGeometry.SimplicialScheme.sliceObj X a W)) :=
+  levelFunctor_overPost_isContinuous (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiSpace X) a W
 
 /-- The inclusion of the degree-`a` component site into the slice at `(a, W)` is cocontinuous. -/
-public instance sliceComponentFunctor_isCocontinuous :
-    (sliceComponentFunctor X a W).IsCocontinuous
+public instance _root_.Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentFunctor_isCocontinuous :
+    (Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentFunctor X a W).IsCocontinuous
       ((Opens.grothendieckTopology ↥(X.obj a)).over W)
-      ((zariskiTopology X).over (sliceObj X a W)) :=
+      ((Stacks.AlgebraicGeometry.SimplicialScheme.zariskiTopology X).over (Stacks.AlgebraicGeometry.SimplicialScheme.sliceObj X a W)) :=
   inferInstance
 
 /-- The structure sheaf of the slice of the total Zariski site at `(a, W)`: the restriction of
 `𝒪_X` to the slice. -/
-public noncomputable abbrev sliceStructureRingSheaf :=
-  (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedTopos X).O).over (sliceObj X a W)
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.SimplicialScheme.sliceStructureRingSheaf :=
+  (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiRingedTopos X).O).over (Stacks.AlgebraicGeometry.SimplicialScheme.sliceObj X a W)
 
 /-- The structure sheaf of the slice of the degree-`a` site at `W`. -/
-public noncomputable abbrev sliceDegreeRingSheaf := ((X.obj a).ringCatSheaf).over W
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.SimplicialScheme.sliceDegreeRingSheaf := ((X.obj a).ringCatSheaf).over W
 
 /-- The degree-`a` component of a sheaf of modules on the slice of the total Zariski site at
 `(a, W)`: a sheaf of modules on the slice of the open-set site of `X_a` at `W`. -/
-public noncomputable abbrev sliceComponentModule :=
-  SheafOfModules.pushforward.{u} (SheafOfModules.overComparison (componentStructureHom X a) W)
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentModule :=
+  SheafOfModules.pushforward.{u} (Stacks.SheafOfModules.overComparison (Stacks.AlgebraicGeometry.SimplicialScheme.componentStructureHom X a) W)
 
 /-- The sections of the degree-`a` component of a module on the slice at `(a, W)` over an open
 `V ≤ W` are the sections of the module over the object `(a, V)` of the slice. -/
-public theorem sliceComponentModule_obj_val_obj
-    (M : @SheafOfModules.{u} (Over (sliceObj X a W)) _ _ (sliceStructureRingSheaf X a W))
+public theorem _root_.Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentModule_obj_val_obj
+    (M : @SheafOfModules.{u} (Over (Stacks.AlgebraicGeometry.SimplicialScheme.sliceObj X a W)) _ _ (Stacks.AlgebraicGeometry.SimplicialScheme.sliceStructureRingSheaf X a W))
     (V : (Over W)ᵒᵖ) :
-    (((sliceComponentModule X a W).obj M).val.obj V : Type u) =
-      M.val.obj (op ((sliceComponentFunctor X a W).obj V.unop)) :=
+    (((Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentModule X a W).obj M).val.obj V : Type u) =
+      M.val.obj (op ((Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentFunctor X a W).obj V.unop)) :=
   rfl
 
 /-- **The component of the slice is the slice of the component.** Restricting a sheaf of modules
 on the total Zariski site to the slice at `(a, W)` and then taking its degree-`a` component is
 restricting its degree-`a` component to `W`: both are the restriction along the functor of sites
 `V ↦ (a, V)` from the slice of the degree-`a` site at `W` to the total site. -/
-public noncomputable def sliceComponentModuleOverFunctorIso :
-    SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedTopos X).O)
-        (sliceObj X a W) ⋙ sliceComponentModule X a W ≅
-      componentModule X a ⋙ SheafOfModules.overFunctor.{u} ((X.obj a).ringCatSheaf) W :=
+public noncomputable def _root_.Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentModuleOverFunctorIso :
+    SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiRingedTopos X).O)
+        (Stacks.AlgebraicGeometry.SimplicialScheme.sliceObj X a W) ⋙ Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentModule X a W ≅
+      Stacks.AlgebraicGeometry.SimplicialScheme.componentModule X a ⋙ SheafOfModules.overFunctor.{u} ((X.obj a).ringCatSheaf) W :=
   Iso.refl _
 
 /-- The degree-`a` component functor on the slice at `(a, W)` preserves colimits. -/
-public theorem sliceComponentModule_preservesColimitsOfSize :
-    PreservesColimitsOfSize.{u, u} (sliceComponentModule X a W) :=
-  Stacks.SheafOfModules.pushforward_preservesColimits (sliceComponentFunctor X a W)
-    (SheafOfModules.overComparison (componentStructureHom X a) W)
+public theorem _root_.Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentModule_preservesColimitsOfSize :
+    PreservesColimitsOfSize.{u, u} (Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentModule X a W) :=
+  Stacks.SheafOfModules.pushforward_preservesColimits (Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentFunctor X a W)
+    (Stacks.SheafOfModules.overComparison (Stacks.AlgebraicGeometry.SimplicialScheme.componentStructureHom X a) W)
 
 attribute [local instance]
-  AlgebraicGeometry.SimplicialScheme.sliceComponentModule_preservesColimitsOfSize
+  Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentModule_preservesColimitsOfSize
 
 section At
 
@@ -241,57 +241,57 @@ variable {a}
 
 /-- The open `(X φ)⁻¹W` of `X_b`, for a simplex map `φ : b ⟶ a`: the degree-`b` part of the
 object `(a, W)` of the total Zariski site. -/
-public abbrev slicePreimage {b : SimplexCategoryᵒᵖ} (φ : b ⟶ a) : Opens ↥(X.obj b) :=
+public abbrev _root_.Stacks.AlgebraicGeometry.SimplicialScheme.slicePreimage {b : SimplexCategoryᵒᵖ} (φ : b ⟶ a) : Opens ↥(X.obj b) :=
   (Opens.map (X.map φ).base).obj W
 
 /-- The arrow `(b, (X φ)⁻¹W) ⟶ (a, W)` of the total Zariski site lying over `φ`. -/
-public abbrev sliceTransitionHom {b : SimplexCategoryᵒᵖ} (φ : b ⟶ a) :
-    sliceObj X b (slicePreimage X W φ) ⟶ sliceObj X a W :=
-  SimplicialSheafSystem.transitionHom (X := zariskiSpace X) φ W
+public abbrev _root_.Stacks.AlgebraicGeometry.SimplicialScheme.sliceTransitionHom {b : SimplexCategoryᵒᵖ} (φ : b ⟶ a) :
+    Stacks.AlgebraicGeometry.SimplicialScheme.sliceObj X b (Stacks.AlgebraicGeometry.SimplicialScheme.slicePreimage X W φ) ⟶ Stacks.AlgebraicGeometry.SimplicialScheme.sliceObj X a W :=
+  SimplicialSheafSystem.transitionHom (X := Stacks.AlgebraicGeometry.SimplicialScheme.zariskiSpace X) φ W
 
 /-- The inclusion of the degree-`φ` component site into the slice of the total Zariski site at
 `(a, W)`, for a simplex map `φ : b ⟶ a`: it sends an open `V ≤ (X φ)⁻¹W` of `X_b` to the object
 `(b, V)` of the total site, with its arrow over `φ` to `(a, W)`. -/
-public abbrev sliceComponentFunctorAt {b : SimplexCategoryᵒᵖ} (φ : b ⟶ a) :
-    Over (slicePreimage X W φ) ⥤ Over (sliceObj X a W) :=
-  sliceComponentFunctor X b (slicePreimage X W φ) ⋙ Over.map (sliceTransitionHom X W φ)
+public abbrev _root_.Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentFunctorAt {b : SimplexCategoryᵒᵖ} (φ : b ⟶ a) :
+    Over (Stacks.AlgebraicGeometry.SimplicialScheme.slicePreimage X W φ) ⥤ Over (Stacks.AlgebraicGeometry.SimplicialScheme.sliceObj X a W) :=
+  Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentFunctor X b (Stacks.AlgebraicGeometry.SimplicialScheme.slicePreimage X W φ) ⋙ Over.map (Stacks.AlgebraicGeometry.SimplicialScheme.sliceTransitionHom X W φ)
 
 /-- The inclusion of the degree-`φ` component site into the slice at `(a, W)` is continuous. -/
-public instance sliceComponentFunctorAt_isContinuous {b : SimplexCategoryᵒᵖ} (φ : b ⟶ a) :
-    (sliceComponentFunctorAt X W φ).IsContinuous
-      ((Opens.grothendieckTopology ↥(X.obj b)).over (slicePreimage X W φ))
-      ((zariskiTopology X).over (sliceObj X a W)) :=
+public instance _root_.Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentFunctorAt_isContinuous {b : SimplexCategoryᵒᵖ} (φ : b ⟶ a) :
+    (Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentFunctorAt X W φ).IsContinuous
+      ((Opens.grothendieckTopology ↥(X.obj b)).over (Stacks.AlgebraicGeometry.SimplicialScheme.slicePreimage X W φ))
+      ((Stacks.AlgebraicGeometry.SimplicialScheme.zariskiTopology X).over (Stacks.AlgebraicGeometry.SimplicialScheme.sliceObj X a W)) :=
   inferInstance
 
 /-- The inclusion of the degree-`φ` component site into the slice at `(a, W)` is cocontinuous. -/
-public instance sliceComponentFunctorAt_isCocontinuous {b : SimplexCategoryᵒᵖ} (φ : b ⟶ a) :
-    (sliceComponentFunctorAt X W φ).IsCocontinuous
-      ((Opens.grothendieckTopology ↥(X.obj b)).over (slicePreimage X W φ))
-      ((zariskiTopology X).over (sliceObj X a W)) :=
+public instance _root_.Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentFunctorAt_isCocontinuous {b : SimplexCategoryᵒᵖ} (φ : b ⟶ a) :
+    (Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentFunctorAt X W φ).IsCocontinuous
+      ((Opens.grothendieckTopology ↥(X.obj b)).over (Stacks.AlgebraicGeometry.SimplicialScheme.slicePreimage X W φ))
+      ((Stacks.AlgebraicGeometry.SimplicialScheme.zariskiTopology X).over (Stacks.AlgebraicGeometry.SimplicialScheme.sliceObj X a W)) :=
   isCocontinuous_comp
-    (J := (Opens.grothendieckTopology ↥(X.obj b)).over (slicePreimage X W φ))
-    (K := (zariskiTopology X).over (sliceObj X b (slicePreimage X W φ)))
-    (L := (zariskiTopology X).over (sliceObj X a W))
-    (G := sliceComponentFunctor X b (slicePreimage X W φ))
-    (G' := Over.map (sliceTransitionHom X W φ))
+    (J := (Opens.grothendieckTopology ↥(X.obj b)).over (Stacks.AlgebraicGeometry.SimplicialScheme.slicePreimage X W φ))
+    (K := (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiTopology X).over (Stacks.AlgebraicGeometry.SimplicialScheme.sliceObj X b (Stacks.AlgebraicGeometry.SimplicialScheme.slicePreimage X W φ)))
+    (L := (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiTopology X).over (Stacks.AlgebraicGeometry.SimplicialScheme.sliceObj X a W))
+    (G := Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentFunctor X b (Stacks.AlgebraicGeometry.SimplicialScheme.slicePreimage X W φ))
+    (G' := Over.map (Stacks.AlgebraicGeometry.SimplicialScheme.sliceTransitionHom X W φ))
 
 /-- The structure map of the degree-`φ` component inclusion of the slice at `(a, W)`: the
 structure map of the degree-`b` component inclusion of the slice at `(b, (X φ)⁻¹W)`, followed by
 restriction of `𝒪_X` along the arrow over `φ`. -/
-public noncomputable def sliceComponentStructureHomAt {b : SimplexCategoryᵒᵖ} (φ : b ⟶ a) :
-    ((X.obj b).ringCatSheaf).over (slicePreimage X W φ) ⟶
-      ((sliceComponentFunctorAt X W φ).sheafPushforwardContinuous RingCat.{u}
-          ((Opens.grothendieckTopology ↥(X.obj b)).over (slicePreimage X W φ))
-          (((zariskiRingedTopos X).J).over
-            (sliceObj X a W))).obj
-        ((Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedTopos X).O).over (sliceObj X a W)) :=
-  SheafOfModules.overComparison (componentStructureHom X b) (slicePreimage X W φ) ≫
-    ((sliceComponentFunctor X b (slicePreimage X W φ)).sheafPushforwardContinuous RingCat.{u}
-      ((Opens.grothendieckTopology ↥(X.obj b)).over (slicePreimage X W φ))
-      (((zariskiRingedTopos X).J).over
-        (sliceObj X b (slicePreimage X W φ)))).map
-      (Sheaf.pushforwardOverMapIso (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedTopos X).O)
-        (sliceTransitionHom X W φ)).inv
+public noncomputable def _root_.Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentStructureHomAt {b : SimplexCategoryᵒᵖ} (φ : b ⟶ a) :
+    ((X.obj b).ringCatSheaf).over (Stacks.AlgebraicGeometry.SimplicialScheme.slicePreimage X W φ) ⟶
+      ((Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentFunctorAt X W φ).sheafPushforwardContinuous RingCat.{u}
+          ((Opens.grothendieckTopology ↥(X.obj b)).over (Stacks.AlgebraicGeometry.SimplicialScheme.slicePreimage X W φ))
+          (((Stacks.AlgebraicGeometry.SimplicialScheme.zariskiRingedTopos X).J).over
+            (Stacks.AlgebraicGeometry.SimplicialScheme.sliceObj X a W))).obj
+        ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiRingedTopos X).O).over (Stacks.AlgebraicGeometry.SimplicialScheme.sliceObj X a W)) :=
+  Stacks.SheafOfModules.overComparison (Stacks.AlgebraicGeometry.SimplicialScheme.componentStructureHom X b) (Stacks.AlgebraicGeometry.SimplicialScheme.slicePreimage X W φ) ≫
+    ((Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentFunctor X b (Stacks.AlgebraicGeometry.SimplicialScheme.slicePreimage X W φ)).sheafPushforwardContinuous RingCat.{u}
+      ((Opens.grothendieckTopology ↥(X.obj b)).over (Stacks.AlgebraicGeometry.SimplicialScheme.slicePreimage X W φ))
+      (((Stacks.AlgebraicGeometry.SimplicialScheme.zariskiRingedTopos X).J).over
+        (Stacks.AlgebraicGeometry.SimplicialScheme.sliceObj X b (Stacks.AlgebraicGeometry.SimplicialScheme.slicePreimage X W φ)))).map
+      (Sheaf.pushforwardOverMapIso (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiRingedTopos X).O)
+        (Stacks.AlgebraicGeometry.SimplicialScheme.sliceTransitionHom X W φ)).inv
 
 /-- The degree-`φ` component of a sheaf of modules on the slice of the total Zariski site at
 `(a, W)`, for a simplex map `φ : b ⟶ a`: a sheaf of modules on the slice of the open-set site of
@@ -300,32 +300,32 @@ public noncomputable def sliceComponentStructureHomAt {b : SimplexCategoryᵒᵖ
 It is the restriction along the arrow over `φ` followed by the degree-`b` component of the slice
 at `(b, (X φ)⁻¹W)`, which is the same functor, because both are the restriction along the
 inclusion `V ↦ (b, V)`. -/
-public noncomputable abbrev sliceComponentModuleAt {b : SimplexCategoryᵒᵖ} (φ : b ⟶ a) :=
-  SheafOfModules.pushforward.{u} (sliceComponentStructureHomAt X W φ)
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentModuleAt {b : SimplexCategoryᵒᵖ} (φ : b ⟶ a) :=
+  SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentStructureHomAt X W φ)
 
 /-- The degree-`φ` component functor on the slice at `(a, W)` preserves colimits. -/
-public theorem sliceComponentModuleAt_preservesColimitsOfSize
+public theorem _root_.Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentModuleAt_preservesColimitsOfSize
     {b : SimplexCategoryᵒᵖ} (φ : b ⟶ a) :
-    PreservesColimitsOfSize.{u, u} (sliceComponentModuleAt X W φ) :=
-  Stacks.SheafOfModules.pushforward_preservesColimits (sliceComponentFunctorAt X W φ)
-    (sliceComponentStructureHomAt X W φ)
+    PreservesColimitsOfSize.{u, u} (Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentModuleAt X W φ) :=
+  Stacks.SheafOfModules.pushforward_preservesColimits (Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentFunctorAt X W φ)
+    (Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentStructureHomAt X W φ)
 
 attribute [local instance]
-  AlgebraicGeometry.SimplicialScheme.sliceComponentModuleAt_preservesColimitsOfSize
+  Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentModuleAt_preservesColimitsOfSize
 
 /-- **The degree-`φ` component of the restriction to the slice is the restriction of the
 degree-`b` component.** -/
-public noncomputable def sliceComponentModuleAtOverIso (F : Modules X) {b : SimplexCategoryᵒᵖ}
+public noncomputable def _root_.Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentModuleAtOverIso (F : Stacks.AlgebraicGeometry.SimplicialScheme.Modules X) {b : SimplexCategoryᵒᵖ}
     (φ : b ⟶ a) :
-    (sliceComponentModuleAt X W φ).obj (F.over (sliceObj X a W)) ≅
-      ((componentModule X b).obj F).over (slicePreimage X W φ) :=
+    (Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentModuleAt X W φ).obj (F.over (Stacks.AlgebraicGeometry.SimplicialScheme.sliceObj X a W)) ≅
+      ((Stacks.AlgebraicGeometry.SimplicialScheme.componentModule X b).obj F).over (Stacks.AlgebraicGeometry.SimplicialScheme.slicePreimage X W φ) :=
   Iso.refl _
 
 /-- Every object of the slice of the total Zariski site at `(a, W)` is isomorphic to one in the
 image of the degree-`φ` component inclusion, for `φ` the simplex map underlying its own structure
 arrow: an object of the slice is an open `V` of `X_b` contained in `(X φ)⁻¹W`. -/
-public def sliceComponentFunctorAtObjIso (T : Over (sliceObj X a W)) :
-    (sliceComponentFunctorAt X W (SimplicialOpen.Hom.base T.hom)).obj
+public def _root_.Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentFunctorAtObjIso (T : Over (Stacks.AlgebraicGeometry.SimplicialScheme.sliceObj X a W)) :
+    (Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentFunctorAt X W (SimplicialOpen.Hom.base T.hom)).obj
         (Over.mk (homOfLE (SimplicialOpen.Hom.le T.hom))) ≅ T :=
   Over.isoMk (Iso.refl _) (by
     apply SimplicialOpen.Hom.ext
@@ -337,31 +337,31 @@ morphism of sheaves of modules on the slice at `(a, W)` whose degree-`φ` compon
 for every simplex map `φ : b ⟶ a` is invertible: every object of the slice lies, up to
 isomorphism, in the image of one of the component inclusions, and the sections of the degree-`φ`
 component over such an object are the sections of the module itself. -/
-public theorem isIso_of_forall_isIso_sliceComponentModuleAt
-    {M N : @SheafOfModules.{u} (Over (sliceObj X a W)) _ _ (sliceStructureRingSheaf X a W)}
+public theorem _root_.Stacks.AlgebraicGeometry.SimplicialScheme.isIso_of_forall_isIso_sliceComponentModuleAt
+    {M N : @SheafOfModules.{u} (Over (Stacks.AlgebraicGeometry.SimplicialScheme.sliceObj X a W)) _ _ (Stacks.AlgebraicGeometry.SimplicialScheme.sliceStructureRingSheaf X a W)}
     (α : M ⟶ N)
-    (h : ∀ (b : SimplexCategoryᵒᵖ) (φ : b ⟶ a), IsIso ((sliceComponentModuleAt X W φ).map α)) :
+    (h : ∀ (b : SimplexCategoryᵒᵖ) (φ : b ⟶ a), IsIso ((Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentModuleAt X W φ).map α)) :
     IsIso α := by
   refine Stacks.SheafOfModules.isIso_of_forall_isIso_forget_app α fun A => ?_
   have := h A.unop.left.degree (SimplicialOpen.Hom.base A.unop.hom)
   have : IsIso ((SheafOfModules.forget (((X.obj A.unop.left.degree).ringCatSheaf).over
-      (slicePreimage X W (SimplicialOpen.Hom.base A.unop.hom))) ⋙
+      (Stacks.AlgebraicGeometry.SimplicialScheme.slicePreimage X W (SimplicialOpen.Hom.base A.unop.hom))) ⋙
       PresheafOfModules.toPresheaf _).map
-      ((sliceComponentModuleAt X W (SimplicialOpen.Hom.base A.unop.hom)).map α)) :=
+      ((Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentModuleAt X W (SimplicialOpen.Hom.base A.unop.hom)).map α)) :=
     Functor.map_isIso _ _
   have : IsIso (((SheafOfModules.forget
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedTopos X).O).over
-      (sliceObj X a W)) ⋙
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiRingedTopos X).O).over
+      (Stacks.AlgebraicGeometry.SimplicialScheme.sliceObj X a W)) ⋙
       PresheafOfModules.toPresheaf _).map α).app
-      (op ((sliceComponentFunctorAt X W (SimplicialOpen.Hom.base A.unop.hom)).obj
+      (op ((Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentFunctorAt X W (SimplicialOpen.Hom.base A.unop.hom)).obj
         (Over.mk (homOfLE (SimplicialOpen.Hom.le A.unop.hom)))))) :=
     NatIso.isIso_app_of_isIso ((SheafOfModules.forget _ ⋙ PresheafOfModules.toPresheaf _).map
-      ((sliceComponentModuleAt X W (SimplicialOpen.Hom.base A.unop.hom)).map α))
+      ((Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentModuleAt X W (SimplicialOpen.Hom.base A.unop.hom)).map α))
       (op (Over.mk (homOfLE (SimplicialOpen.Hom.le A.unop.hom))))
   have key := Stacks.CategoryTheory.isIso_app_of_objIso
-    ((SheafOfModules.forget ((Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedTopos X).O).over
-      (sliceObj X a W)) ⋙ PresheafOfModules.toPresheaf _).map α)
-    (sliceComponentFunctorAtObjIso X W A.unop)
+    ((SheafOfModules.forget ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiRingedTopos X).O).over
+      (Stacks.AlgebraicGeometry.SimplicialScheme.sliceObj X a W)) ⋙ PresheafOfModules.toPresheaf _).map α)
+    (Stacks.AlgebraicGeometry.SimplicialScheme.sliceComponentFunctorAtObjIso X W A.unop)
   rw [← Opposite.op_unop A]
   exact key
 

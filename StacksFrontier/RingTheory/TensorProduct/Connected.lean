@@ -316,7 +316,7 @@ end Stacks.TensorProduct.ConnectedSpectrum
 
 @[expose] public section
 
-open scoped TensorProduct
+open scoped TensorProduct _root_.Stacks.TensorProduct
 
 namespace Algebra.TensorProduct
 
@@ -329,7 +329,7 @@ be a separably algebraically closed field and let `R` and `S` be `k`-algebras. I
   nonemptiness as the source's notion of a connected space does.",
   sga "3 X 9.7.2" "affine case",
   sga "3 X 9.7.1" "affine case, i = 1"]
-public instance connectedSpace_primeSpectrum (k : Type u) (R : Type v) (S : Type w) [Field k]
+public instance _root_.Stacks.Algebra.TensorProduct.connectedSpace_primeSpectrum (k : Type u) (R : Type v) (S : Type w) [Field k]
     [IsSepClosed k] [CommRing R] [Algebra k R] [CommRing S] [Algebra k S]
     [ConnectedSpace (PrimeSpectrum R)] [ConnectedSpace (PrimeSpectrum S)] :
     ConnectedSpace (PrimeSpectrum (R ⊗[k] S)) :=
@@ -339,7 +339,7 @@ end Algebra.TensorProduct
 
 @[expose] public section
 
-open scoped TensorProduct
+open scoped TensorProduct _root_.Stacks.TensorProduct
 
 namespace Stacks.TensorProduct.IdempotentBijection
 
@@ -463,7 +463,7 @@ end
 
 @[expose] public section
 
-open scoped TensorProduct
+open scoped TensorProduct _root_.Stacks.TensorProduct
 
 namespace Algebra.TensorProduct
 
@@ -476,9 +476,9 @@ components. -/
   `k`-algebra `S` induces a bijection on idempotents and a bijection on connected components of
   the spectra. Both assertions of the lemma; the second is stated as a bijection, as in the
   source, rather than as the homeomorphism of Varieties, Lemma 0385."]
-public theorem bijOn_isIdempotentElem_and_bijective_connectedComponentsMap
+public theorem _root_.Stacks.Algebra.TensorProduct.bijOn_isIdempotentElem_and_bijective_connectedComponentsMap
     (k : Type u) [Field k] (S : Type v) [CommRing S] [Algebra k S]
-    [IsGeometricallyConnected k S] (R : Type w) [CommRing R] [Algebra k R] :
+    [Stacks.Algebra.IsGeometricallyConnected k S] (R : Type w) [CommRing R] [Algebra k R] :
     Set.BijOn (algebraMap R (R ⊗[k] S)) {e | IsIdempotentElem e} {e | IsIdempotentElem e} ∧
       Function.Bijective (PrimeSpectrum.continuous_comap
         (algebraMap R (R ⊗[k] S))).connectedComponentsMap :=

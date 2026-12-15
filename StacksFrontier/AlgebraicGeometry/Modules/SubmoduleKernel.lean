@@ -161,7 +161,7 @@ object of `X.Modules`.
 The type of `SheafOfModules.Submodule.toSheafOfModules` is the generic
 `SheafOfModules X.ringCatSheaf`, and no instance registered for `X.Modules` applies to that
 spelling; being an `abbrev` whose stated type is `X.Modules`, this does not have that defect. -/
-public noncomputable abbrev asModules (N : SheafOfModules.Submodule M) : X.Modules :=
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.Submodule.asModules (N : SheafOfModules.Submodule M) : X.Modules :=
   N.toSheafOfModules
 
 /-- The inclusion of a submodule sheaf into the ambient module, with its source ascribed at
@@ -170,78 +170,78 @@ public noncomputable abbrev asModules (N : SheafOfModules.Submodule M) : X.Modul
 `SheafOfModules.Submodule.ι` has the generic `SheafOfModules X.ringCatSheaf` as the type of its
 source, and no instance of `X.Modules` applies to that spelling; this re-export is what makes
 the inclusion usable in a term that also mentions `X.Modules`. -/
-public def ιModules (N : SheafOfModules.Submodule M) : N.asModules ⟶ M :=
+public def _root_.Stacks.AlgebraicGeometry.SheafOfModules.Submodule.ιModules (N : SheafOfModules.Submodule M) : (Stacks.AlgebraicGeometry.SheafOfModules.Submodule.asModules N) ⟶ M :=
   N.ι
 
 /-- The underlying morphism of presheaves of `N.ιModules` is the inclusion of the submodule
 presheaf `N.toSubmodule`. -/
 @[simp]
-public lemma ιModules_val (N : SheafOfModules.Submodule M) :
-    N.ιModules.val = N.toSubmodule.ι :=
+public lemma _root_.Stacks.AlgebraicGeometry.SheafOfModules.Submodule.ιModules_val (N : SheafOfModules.Submodule M) :
+    (Stacks.AlgebraicGeometry.SheafOfModules.Submodule.ιModules N).val = N.toSubmodule.ι :=
   rfl
 
 /-- The inclusion of a submodule sheaf is a monomorphism, stated at `X.Modules`. -/
-public instance mono_ιModules (N : SheafOfModules.Submodule M) : Mono N.ιModules :=
+public instance _root_.Stacks.AlgebraicGeometry.SheafOfModules.Submodule.mono_ιModules (N : SheafOfModules.Submodule M) : Mono (Stacks.AlgebraicGeometry.SheafOfModules.Submodule.ιModules N) :=
   mono_ι N
 
 /-- A section of a submodule sheaf whose inclusion into the ambient module vanishes is zero. -/
-public lemma eq_zero_of_ιModules_app_eq_zero (N : _root_.SheafOfModules.Submodule M)
+public lemma _root_.Stacks.AlgebraicGeometry.SheafOfModules.Submodule.eq_zero_of_ιModules_app_eq_zero (N : _root_.SheafOfModules.Submodule M)
     (W : X.Opens)
-    (s : Γ(N.asModules, W)) (h : (N.ιModules).app W s = 0) : s = 0 :=
+    (s : Γ((Stacks.AlgebraicGeometry.SheafOfModules.Submodule.asModules N), W)) (h : ((Stacks.AlgebraicGeometry.SheafOfModules.Submodule.ιModules N)).app W s = 0) : s = 0 :=
   Subtype.ext h
 
 /-- The inclusion of a submodule sheaf carries a section into the submodule of sections. -/
-public lemma mem_of_ιModules_app (N : _root_.SheafOfModules.Submodule M) (W : X.Opens)
-    (s : Γ(N.asModules, W)) : (N.ιModules).app W s ∈ N.toSubmodule.obj (op W) :=
+public lemma _root_.Stacks.AlgebraicGeometry.SheafOfModules.Submodule.mem_of_ιModules_app (N : _root_.SheafOfModules.Submodule M) (W : X.Opens)
+    (s : Γ((Stacks.AlgebraicGeometry.SheafOfModules.Submodule.asModules N), W)) : ((Stacks.AlgebraicGeometry.SheafOfModules.Submodule.ιModules N)).app W s ∈ N.toSubmodule.obj (op W) :=
   s.property
 
 /-- The zero morphism out of a submodule sheaf, with its source ascribed at `X.Modules`.
 
 At the generic spelling of the source the numeral `0` has no `OfNat` instance, because instance
 search cannot see that `X.ringCatSheaf` is a sheaf for `Opens.grothendieckTopology ↥X`. -/
-public def zeroHom (N : SheafOfModules.Submodule M) (P : X.Modules) : N.asModules ⟶ P :=
+public def _root_.Stacks.AlgebraicGeometry.SheafOfModules.Submodule.zeroHom (N : SheafOfModules.Submodule M) (P : X.Modules) : (Stacks.AlgebraicGeometry.SheafOfModules.Submodule.asModules N) ⟶ P :=
   0
 
 /-- The morphism `N.zeroHom P` is the zero morphism. -/
 @[simp]
-public lemma zeroHom_eq_zero (N : SheafOfModules.Submodule M) (P : X.Modules) :
-    N.zeroHom P = 0 :=
+public lemma _root_.Stacks.AlgebraicGeometry.SheafOfModules.Submodule.zeroHom_eq_zero (N : SheafOfModules.Submodule M) (P : X.Modules) :
+    (Stacks.AlgebraicGeometry.SheafOfModules.Submodule.zeroHom N P) = 0 :=
   rfl
 
 variable {F G : X.Modules}
 
 /-- The inclusion of the embedded kernel of `f`, followed by `f`, is zero, stated at
 `X.Modules`. -/
-public lemma ιModules_kernelSubmodule_comp (f : F ⟶ G) :
-    (kernelSubmodule f).ιModules ≫ f = 0 :=
+public lemma _root_.Stacks.AlgebraicGeometry.SheafOfModules.Submodule.ιModules_kernelSubmodule_comp (f : F ⟶ G) :
+    (Stacks.AlgebraicGeometry.SheafOfModules.Submodule.ιModules (kernelSubmodule f)) ≫ f = 0 :=
   kernelSubmodule_ι_comp f
 
 /-- The map from the embedded kernel of `f` to its categorical kernel is an isomorphism, stated
 at `X.Modules`. -/
-public lemma isIso_kernelLift (f : F ⟶ G) :
-    IsIso (kernel.lift f (kernelSubmodule f).ιModules (ιModules_kernelSubmodule_comp f)) :=
+public lemma _root_.Stacks.AlgebraicGeometry.SheafOfModules.Submodule.isIso_kernelLift (f : F ⟶ G) :
+    IsIso (kernel.lift f (Stacks.AlgebraicGeometry.SheafOfModules.Submodule.ιModules (kernelSubmodule f)) (Stacks.AlgebraicGeometry.SheafOfModules.Submodule.ιModules_kernelSubmodule_comp f)) :=
   isIso_kernelSubmodule_lift f
 
 /-- The embedded kernel
 `Stacks.AlgebraicGeometry.RegularIdealSheaf.kernelSubmodule f` of a morphism of modules on
 a scheme is its categorical kernel. -/
-public def kernelIso (f : F ⟶ G) : (kernelSubmodule f).asModules ≅ kernel f :=
-  have := isIso_kernelLift f
-  asIso (kernel.lift f (kernelSubmodule f).ιModules (ιModules_kernelSubmodule_comp f))
+public def _root_.Stacks.AlgebraicGeometry.SheafOfModules.Submodule.kernelIso (f : F ⟶ G) : (Stacks.AlgebraicGeometry.SheafOfModules.Submodule.asModules (kernelSubmodule f)) ≅ kernel f :=
+  have := Stacks.AlgebraicGeometry.SheafOfModules.Submodule.isIso_kernelLift f
+  asIso (kernel.lift f (Stacks.AlgebraicGeometry.SheafOfModules.Submodule.ιModules (kernelSubmodule f)) (Stacks.AlgebraicGeometry.SheafOfModules.Submodule.ιModules_kernelSubmodule_comp f))
 
 /-- The forward map of `kernelIso f` is the lift through `kernel.ι f` of the inclusion of the
 embedded kernel. -/
 @[simp]
-public lemma kernelIso_hom (f : F ⟶ G) : (kernelIso f).hom =
-    kernel.lift f (kernelSubmodule f).ιModules (ιModules_kernelSubmodule_comp f) :=
+public lemma _root_.Stacks.AlgebraicGeometry.SheafOfModules.Submodule.kernelIso_hom (f : F ⟶ G) : (Stacks.AlgebraicGeometry.SheafOfModules.Submodule.kernelIso f).hom =
+    kernel.lift f (Stacks.AlgebraicGeometry.SheafOfModules.Submodule.ιModules (kernelSubmodule f)) (Stacks.AlgebraicGeometry.SheafOfModules.Submodule.ιModules_kernelSubmodule_comp f) :=
   rfl
 
 /-- The identification of the embedded kernel with the categorical kernel is compatible with the
 two inclusions into the source, stated at `X.Modules`. -/
-public lemma kernelIso_hom_comp_ι (f : F ⟶ G) :
-    (kernelIso f).hom ≫ kernel.ι f = (kernelSubmodule f).ιModules := by
-  rw [kernelIso_hom]
-  exact kernel.lift_ι f (kernelSubmodule f).ιModules (ιModules_kernelSubmodule_comp f)
+public lemma _root_.Stacks.AlgebraicGeometry.SheafOfModules.Submodule.kernelIso_hom_comp_ι (f : F ⟶ G) :
+    (Stacks.AlgebraicGeometry.SheafOfModules.Submodule.kernelIso f).hom ≫ kernel.ι f = (Stacks.AlgebraicGeometry.SheafOfModules.Submodule.ιModules (kernelSubmodule f)) := by
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.Submodule.kernelIso_hom]
+  exact kernel.lift_ι f (Stacks.AlgebraicGeometry.SheafOfModules.Submodule.ιModules (kernelSubmodule f)) (Stacks.AlgebraicGeometry.SheafOfModules.Submodule.ιModules_kernelSubmodule_comp f)
 
 end
 

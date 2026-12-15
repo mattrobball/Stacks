@@ -60,15 +60,17 @@ input to it.  Consumers that register a tag on the strength of this theorem say 
 * [Stacks Project, Tag 023T](https://stacks.math.columbia.edu/tag/023T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A global presentation of a restriction of `𝒢` restricts further.**  If the restriction of
 `𝒢` to the localization of `(Sch/S)_fppf` at `T` has a global presentation and `Z` maps to `T`,
@@ -76,7 +78,7 @@ then the restriction of `𝒢` to the localization at `Z` has one too.  This is
 `Stacks.SheafOfModules.hasGlobalPresentation_overMap`, read at the big fppf site of `S`. -/
 public theorem hasGlobalPresentation_over_of_refines
     (G : SheafOfModules.{u} (structureSheaf B S hS)) {Z T : BigFppfOver B S hS} (f : Z ⟶ T)
-    (h : (G.over T).HasGlobalPresentation) : (G.over Z).HasGlobalPresentation :=
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (G.over T))) : (Stacks.SheafOfModules.HasGlobalPresentation (G.over Z)) :=
   Stacks.SheafOfModules.hasGlobalPresentation_overMap G f h
 
 /-- **Stacks 03DX (1), essential surjectivity, for `τ = fppf`, with no hypothesis.**  Every
@@ -100,7 +102,7 @@ public theorem essImage_associatedModuleQcoh_of_isQuasicoherentOnSite
   obtain ⟨I, X, hX, hP⟩ :=
     (Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_hasGlobalPresentation G).1 hG
   obtain ⟨J, Y, hY, hfpqc, hre⟩ := exists_coversTop_fpqc_refinement B S hS X hX
-  have hPY : ∀ j, (G.over (Y j)).HasGlobalPresentation := by
+  have hPY : ∀ j, (Stacks.SheafOfModules.HasGlobalPresentation (G.over (Y j))) := by
     intro j
     obtain ⟨i, ⟨f⟩⟩ := hre j
     exact hasGlobalPresentation_over_of_refines B S hS G f (hP i)
@@ -111,3 +113,4 @@ public theorem essImage_associatedModuleQcoh_of_isQuasicoherentOnSite
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

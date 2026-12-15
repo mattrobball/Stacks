@@ -43,18 +43,20 @@ equivalent to it (`Stacks.Cohomology.PerfectComplexes.isPerfect_of_ringedSite`).
 * [Stacks Project, Tag 09IS](https://stacks.math.columbia.edu/tag/09IS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.SheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}}
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The derived tensor product of `D(𝒪_X)` in the spelling of `Stacks.SheafOfModules.derivedTensor`
 is symmetric. -/
@@ -73,7 +75,7 @@ This is the second step of the source proof of Stacks 0GES: the hypothesis makes
 `H^i(X, G^∨ ⊗^𝐋 K)` vanish for `i ≫ 0`, which is condition (5) of Stacks 0GEN, and that
 proposition's implication to condition (1) concludes. -/
 theorem exists_isZero_homology_of_derivedGlobalSectionsOver_isPseudoCoherent
-    (f : X ⟶ Spec (CommRingCat.of A)) [QuasiCompact f] [QuasiSeparated f]
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (G K : DerivedCategory (StructureSheafModules X.sheaf))
     (hG : (ringedSite X.sheaf).IsPerfect G)
     (hgen : ∀ L : DerivedCategory (StructureSheafModules X.sheaf),
@@ -88,8 +90,8 @@ theorem exists_isZero_homology_of_derivedGlobalSectionsOver_isPseudoCoherent
           ((derivedGlobalSectionsOver f).obj (((derivedTensor X.sheaf).obj E).obj K))) :
     ∃ b : ℤ, ∀ i : ℤ, b < i →
       IsZero ((DerivedCategory.homologyFunctor (StructureSheafModules X.sheaf) i).obj K) := by
-  have hqc : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have hqs : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
+  have hqc : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have hqs : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   have hpc' : ∀ E : DerivedCategory (StructureSheafModules X.sheaf),
       (ringedSite X.sheaf).IsPerfect E →
         StacksDraft.PseudoCoherence.IsPseudoCoherent
@@ -109,8 +111,8 @@ presentation over `A`, with structure morphism `f : X ⟶ Spec A`, and let `K �
 `D(𝒪_X)`, then `K` is pseudo-coherent relative to `A`. -/
 @[stacks 0GES]
 theorem isPseudoCoherent_of_derivedGlobalSectionsOver_tensor_isPerfect
-    (f : X ⟶ Spec (CommRingCat.of A)) [IsSeparated f] [QuasiCompact f]
-    [LocallyOfFinitePresentation f]
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (K : DerivedCategory (StructureSheafModules X.sheaf))
     (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
       (StructureSheafModules X.sheaf) i).obj K).IsQuasicoherent)
@@ -118,9 +120,9 @@ theorem isPseudoCoherent_of_derivedGlobalSectionsOver_tensor_isPerfect
       Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E →
         StacksDraft.PseudoCoherence.IsPseudoCoherent
           ((derivedGlobalSectionsOver f).obj (((derivedTensor X.sheaf).obj E).obj K))) :
-    f.IsPseudoCoherent K := by
-  have hqc : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have hqs : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
+    (Scheme.Hom.IsPseudoCoherent f K) := by
+  have hqc : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have hqs : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   obtain ⟨G, hG, hgen⟩ := exists_isPerfect_generator hqc hqs
   have hKb := exists_isZero_homology_of_derivedGlobalSectionsOver_isPseudoCoherent f G K hG hgen
     hK hpc
@@ -138,3 +140,4 @@ theorem isPseudoCoherent_of_derivedGlobalSectionsOver_tensor_isPerfect
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -44,15 +44,17 @@ is what keeps `Module (meromorphicChartRing …) (…)` solvable by instance sea
 * [Stacks Project, Tag 0EN6](https://stacks.math.columbia.edu/tag/0EN6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The ring `𝒦_F(U)` of meromorphic functions over an étale chart `U`, read off the structure
@@ -78,3 +80,4 @@ noncomputable instance meromorphicChartRing_commRing (U : SmallEtale B S hS F) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -50,15 +50,15 @@ on `T` commutes with arbitrary direct sums of objects of `D_QCoh(𝒪_X)`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 open CategoryTheory.Pretriangulated
-open ExtensionByZeroModules
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.ExtensionByZeroModules
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.RestrictionCover
 open Stacks.Cohomology.SectionsWithSupport (openComplement)
 open Stacks.Duality.DerivedPushforward
@@ -93,15 +93,15 @@ theorem preservesColimitsOfShape_discrete_of_distTriang
     [PreservesColimitsOfShape (Discrete I) B] :
     PreservesColimitsOfShape (Discrete I) A := by
   have : PreservesColimitsOfShape (Discrete I) (CategoryTheory.shiftFunctor C (1 : ℤ)) :=
-    (shiftFunctor_preservesProductsCoproducts_and_productCoproductTriangle_distinguished
+    (CategoryTheory.Pretriangulated.shiftFunctor_preservesProductsCoproducts_and_productCoproductTriangle_distinguished
       (C := C) I).2.1 1
   have key : ∀ K : I → S, PreservesColimit (Discrete.functor K) A := by
     intro K
     let T : I → Triangle C := fun i ↦ Triangle.mk (a.app (K i)) (b.app (K i)) (c.app (K i))
     let T' : Triangle C := Triangle.mk (a.app (∐ K)) (b.app (∐ K)) (c.app (∐ K))
-    let α : (∐ fun i ↦ A.obj (K i)) ⟶ A.obj (∐ K) := Sigma.desc fun i ↦ A.map (Sigma.ι K i)
-    let β : (∐ fun i ↦ M.obj (K i)) ⟶ M.obj (∐ K) := Sigma.desc fun i ↦ M.map (Sigma.ι K i)
-    let γ : (∐ fun i ↦ B.obj (K i)) ⟶ B.obj (∐ K) := Sigma.desc fun i ↦ B.map (Sigma.ι K i)
+    let α : (∐ fun i ↦ A.obj (K i)) ⟶ A.obj (∐ K) := Limits.Sigma.desc fun i ↦ A.map (Sigma.ι K i)
+    let β : (∐ fun i ↦ M.obj (K i)) ⟶ M.obj (∐ K) := Limits.Sigma.desc fun i ↦ M.map (Sigma.ι K i)
+    let γ : (∐ fun i ↦ B.obj (K i)) ⟶ B.obj (∐ K) := Limits.Sigma.desc fun i ↦ B.map (Sigma.ι K i)
     have hβ : IsIso β :=
       (Cofan.nonempty_isColimit_iff_isIso_sigmaDesc _).mp
         ⟨isColimitOfHasCoproductOfPreservesColimit M K⟩
@@ -110,9 +110,9 @@ theorem preservesColimitsOfShape_discrete_of_distTriang
         ⟨isColimitOfHasCoproductOfPreservesColimit B K⟩
     let TSigma : Triangle C := Triangle.mk (Limits.Sigma.map fun i ↦ (T i).mor₁)
       (Limits.Sigma.map fun i ↦ (T i).mor₂)
-      (Sigma.desc fun i ↦ (T i).mor₃ ≫ (Sigma.ι (fun i ↦ (T i).obj₁) i)⟦(1 : ℤ)⟧')
+      (Limits.Sigma.desc fun i ↦ (T i).mor₃ ≫ (Sigma.ι (fun i ↦ (T i).obj₁) i)⟦(1 : ℤ)⟧')
     have hTSigma : TSigma ∈ distTriang C :=
-      (shiftFunctor_preservesProductsCoproducts_and_productCoproductTriangle_distinguished
+      (CategoryTheory.Pretriangulated.shiftFunctor_preservesProductsCoproducts_and_productCoproductTriangle_distinguished
         (C := C) I).2.2.2 T fun i ↦ h (K i)
     have hT' : T' ∈ distTriang C := h (∐ K)
     have h₁ : TSigma.mor₁ ≫ β = α ≫ T'.mor₁ := by
@@ -127,7 +127,7 @@ theorem preservesColimitsOfShape_discrete_of_distTriang
     have hα : IsIso α :=
       isIso₁_of_isIso₂₃ (Triangle.homMk TSigma T' α β γ h₁ h₂ h₃) hTSigma hT' hβ hγ
     have hc : IsColimit (Cofan.mk (A.obj (∐ K)) fun i ↦ A.map (Sigma.ι K i)) := by
-      have : IsIso (Sigma.desc (Cofan.mk (A.obj (∐ K)) fun i ↦ A.map (Sigma.ι K i)).inj) := by
+      have : IsIso (Limits.Sigma.desc (Cofan.mk (A.obj (∐ K)) fun i ↦ A.map (Sigma.ι K i)).inj) := by
         simpa [Cofan.inj, α] using hα
       exact Cofan.isColimitOfIsIsoSigmaDesc _
     exact preservesColimit_of_preserves_colimit_cocone (coproductIsCoproduct K)

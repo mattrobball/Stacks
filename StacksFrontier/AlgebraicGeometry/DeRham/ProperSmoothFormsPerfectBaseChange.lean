@@ -81,9 +81,10 @@ stalks of `Ω^p_{X/S}` are flat over the stalks of `𝒪_S`. That composition is
 * [Stacks Project, Tag 05P2](https://stacks.math.columbia.edu/tag/05P2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction StrictlyPerfect
 open Stacks.Cohomology.ProperSupportPerfection (derivedPushforwardOX)
 
@@ -118,7 +119,7 @@ variable {C : Type u₁} [Category.{v} C] {J : GrothendieckTopology C}
   [∀ U : C, (J.over U).HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [∀ U : C, (J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{u}]
-  {F : _root_.SheafOfModules.{u} (Sheaf.toRingCat J Osharp)}
+  {F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- **A trivialising covering of a finite locally free sheaf of modules trivialises its exterior
 powers.** If `F` is finite locally free, there is a trivialising covering of `F` by objects
@@ -132,19 +133,19 @@ of a free sheaf on an arbitrary index type, well-ordered here to supply the line
 Mathlib's exterior basis needs. -/
 @[sga "6 X 6.1" "special case"]
 public theorem exists_exteriorPower_over_iso_free
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J F)
+    (A : SheafOfModules.TensorExteriorSymmetricAlgebras J F)
     [hF : SheafOfModules.IsFiniteLocallyFree.{u, v, u₁} F] :
     ∃ q : F.LocalGeneratorsData.{u₁}, (∀ i, Finite (q.generators i).I) ∧
       ∀ (i : q.I) (n : ℕ), Nonempty ((A.exteriorPower n).over (q.X i) ≅
-        _root_.SheafOfModules.free (R := (Sheaf.toRingCat J Osharp).over (q.X i))
+        _root_.SheafOfModules.free (R := (CategoryTheory.Sheaf.toRingCat J Osharp).over (q.X i))
           ↥(Set.powersetCard ((q.generators i).I) n)) := by
   classical
   obtain ⟨q, hfree, hfin⟩ := hF.exists_isFiniteLocallyFreeData
   refine ⟨q, fun i => (hfin.isFiniteType i).finite, fun i n => ?_⟩
   let _ : LinearOrder ((q.generators i).I) := IsWellOrder.linearOrder WellOrderingRel
   have : IsIso (q.generators i).π := hfree.isIso i
-  let B := _root_.SheafOfModules.algebras (Osharp := Osharp.over (q.X i)) (J.over (q.X i))
-    (show _root_.SheafOfModules.{u} (Sheaf.toRingCat (J.over (q.X i)) (Osharp.over (q.X i)))
+  let B := SheafOfModules.algebras (Osharp := Osharp.over (q.X i)) (J.over (q.X i))
+    (show _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (J.over (q.X i)) (Osharp.over (q.X i)))
       from F.over (q.X i))
   exact ⟨(Stacks.SheafOfModules.exteriorPowerOverIso F (q.X i) n A.exterior A.exteriorGenerator
       A.exterior_isExteriorAlgebra B.exterior B.exteriorGenerator
@@ -162,13 +163,13 @@ with index types the `n`-element subsets of `γ i`, which are finite in number b
 are finite (`exists_exteriorPower_over_iso_free`). -/
 @[ega "0 5.5.4" "partial", sga "6 X 6.1" "special case"]
 public theorem isFiniteLocallyFree_exteriorPower
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J F) (n : ℕ)
+    (A : SheafOfModules.TensorExteriorSymmetricAlgebras J F) (n : ℕ)
     [SheafOfModules.IsFiniteLocallyFree.{u, v, u₁} F] :
     SheafOfModules.IsFiniteLocallyFree.{u, v, u₁} (A.exteriorPower n) := by
   classical
   obtain ⟨q, hfin, hE⟩ := exists_exteriorPower_over_iso_free A
   have E : ∀ i : q.I, (A.exteriorPower n).over (q.X i) ≅
-      _root_.SheafOfModules.free (R := (Sheaf.toRingCat J Osharp).over (q.X i))
+      _root_.SheafOfModules.free (R := (CategoryTheory.Sheaf.toRingCat J Osharp).over (q.X i))
         ↥(Set.powersetCard ((q.generators i).I) n) := fun i => (hE i n).some
   have hfinite : ∀ i : q.I, Finite ↥(Set.powersetCard ((q.generators i).I) n) := fun i =>
     have : Finite ((q.generators i).I) := hfin i
@@ -181,7 +182,7 @@ public theorem isFiniteLocallyFree_exteriorPower
     change IsIso ((_root_.SheafOfModules.free.generatingSections
       ↥(Set.powersetCard ((q.generators i).I) n)).ofEpi (E i).inv).π
     have h0 : IsIso (_root_.SheafOfModules.free.generatingSections
-        (R := (Sheaf.toRingCat J Osharp).over (q.X i))
+        (R := (CategoryTheory.Sheaf.toRingCat J Osharp).over (q.X i))
         ↥(Set.powersetCard ((q.generators i).I) n)).π := by
       rw [_root_.SheafOfModules.free.generatingSections_π]
       exact IsIso.id _
@@ -205,10 +206,10 @@ public theorem isFiniteLocallyFree_exteriorPower_scheme {X : Scheme.{u}} (F : X.
     [hF : SheafOfModules.IsFiniteLocallyFree.{u, u, u} F] (n : ℕ) :
     SheafOfModules.IsFiniteLocallyFree.{u, u, u} (Scheme.Modules.exteriorPower F (n : ℤ)) :=
   have : SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      (R := Sheaf.toRingCat (_root_.Opens.grothendieckTopology X) X.sheaf) F := hF
+      (R := CategoryTheory.Sheaf.toRingCat (_root_.Opens.grothendieckTopology X) X.sheaf) F := hF
   isFiniteLocallyFree_exteriorPower
     (J := _root_.Opens.grothendieckTopology X) (Osharp := X.sheaf)
-    (_root_.SheafOfModules.algebras _ F) n
+    (SheafOfModules.algebras _ F) n
 
 /-! ### The relative differential forms of a smooth morphism -/
 
@@ -296,11 +297,11 @@ public theorem exists_forall_subsingleton_relativeDifferentialForms [Smooth f] (
       Subsingleton ((Scheme.Hom.relativeDifferentialForms f (p : ℤ)).val.obj (Opposite.op W)) := by
   classical
   have : SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      (R := Sheaf.toRingCat (_root_.Opens.grothendieckTopology X) X.sheaf)
+      (R := CategoryTheory.Sheaf.toRingCat (_root_.Opens.grothendieckTopology X) X.sheaf)
       (Scheme.Hom.relativeDifferentials f) := Scheme.Hom.isFiniteLocallyFree_relativeDifferentials f
   obtain ⟨q, hfin, hE⟩ := exists_exteriorPower_over_iso_free
     (J := _root_.Opens.grothendieckTopology X) (Osharp := X.sheaf)
-    (_root_.SheafOfModules.algebras _ (Scheme.Hom.relativeDifferentials f))
+    (SheafOfModules.algebras _ (Scheme.Hom.relativeDifferentials f))
   -- over a member of the covering the forms of large degree vanish
   have hz : ∀ (i : q.I) (p : ℕ), Nat.card (q.generators i).I < p → ∀ W : X.Opens,
       W ≤ q.X i →
@@ -311,10 +312,10 @@ public theorem exists_forall_subsingleton_relativeDifferentialForms [Smooth f] (
     have hempty : IsEmpty ↥(Set.powersetCard ((q.generators i).I) p) :=
       Set.isEmpty_coe_sort.mpr (Set.powersetCard.eq_empty_iff.mpr
         ((ENat.card_eq_coe_natCard _).trans_lt (by exact_mod_cast hp)))
-    have hZ : IsZero (((_root_.SheafOfModules.algebras _
+    have hZ : IsZero (((SheafOfModules.algebras _
         (Scheme.Hom.relativeDifferentials f)).exteriorPower p).over (q.X i)) :=
       IsZero.of_iso (Stacks.SheafOfModules.isZero_free_of_isEmpty
-        (R := (Sheaf.toRingCat (_root_.Opens.grothendieckTopology X) X.sheaf).over (q.X i))
+        (R := (CategoryTheory.Sheaf.toRingCat (_root_.Opens.grothendieckTopology X) X.sheaf).over (q.X i))
         ↥(Set.powersetCard ((q.generators i).I) p)) (hE i p).some
     exact subsingleton_val_obj_of_isZero_over _ (homOfLE hW) hZ
   -- a finite subcover of `U`
@@ -335,3 +336,4 @@ end Forms
 end AlgebraicGeometry.ProperSmoothDeRham
 
 end
+end Stacks

@@ -65,6 +65,7 @@ intermediate topology has to be named — so that composite is given as an insta
 * [Stacks Project, Tag 0D7M](https://stacks.math.columbia.edu/tag/0D7M)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.SimplicialScheme.isIso_sliceComponentStructureHom
 attribute [local instance]
   AlgebraicGeometry.SimplicialScheme.sliceComponentModuleAt_preservesColimitsOfSize
@@ -73,15 +74,16 @@ attribute [local instance]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Topology.Simplicial
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
-variable (X : SimplicialObject Scheme.{u}) {a b : SimplexCategoryᵒᵖ} (W : Opens ↥(X.obj a))
+variable (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) {a b : SimplexCategoryᵒᵖ} (W : Opens ↥(X.obj a))
   (φ : b ⟶ a)
 
 /-- The localized inverse image `V ↦ (X φ)⁻¹V` from the slice of the degree-`a` site at `W` to
@@ -153,7 +155,7 @@ public theorem sliceTransitionStructureHom_eq :
       (forget₂ CommRingCat RingCat.{u}).map ((X.map φ).c.app (op V.unop.left)) := rfl
   refine hl.trans (Eq.trans ?_ hr.symm)
   exact congrArg ((forget₂ CommRingCat RingCat.{u}).map)
-    (Scheme.Hom.appLE_eq_app (X.map φ) (U := V.unop.left))
+    (AlgebraicGeometry.Scheme.Hom.appLE_eq_app (X.map φ) (U := V.unop.left))
 
 /-- **The direct form of the transition of Stacks 09WF on a slice of the total Zariski site.**
 For a map of simplicial degrees `φ : b ⟶ a` the restriction maps of a sheaf of modules on the
@@ -376,3 +378,4 @@ public theorem isIso_sliceComponentModuleTransition_of_presentation
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

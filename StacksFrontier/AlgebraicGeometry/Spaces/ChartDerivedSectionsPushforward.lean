@@ -27,6 +27,7 @@ over `T` in which the base change maps of [Stacks, Tag 0CX8] are stated.
 * `AlgebraicGeometry.Space.chartDerivedSectionsPushforwardIso`: `RΓ(U, -)|_R ≅ RΓ_R(h_U, Lu^* -)`.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.additive_etaleModulePullback_representedChartToSpace
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -39,30 +40,31 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasRightDerivedFunctor_chartSections
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Represented
 
 variable {V T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (g : V ⟶ T)
     (f : (⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ : AlgebraicSpaces B S hS) ⟶
       ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩)
     (hf : f = representedSpaceMap B S hS g)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
 include hf in
 /-- If `f = h_g`, then `𝟙 ≫ f = 𝟙 ≫ h_g`. -/
 theorem representedAffineDerivedSectionsRestrict_w :
@@ -97,8 +99,8 @@ def representedAffineDerivedSectionsRestrictIso :
 end Represented
 
 variable (X : AlgebraicSpaces B S hS) (U : SmallEtale B S hS X.obj)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U))]
-  {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U))]
+  {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
   (h : X ⟶ ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩)
   (g : (SmallEtale.toOver B S hS X.obj).obj U ⟶ T)
   (w : representedChartToSpace X U ≫ h = representedSpaceMap B S hS g)
@@ -124,3 +126,4 @@ def chartDerivedSectionsPushforwardIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

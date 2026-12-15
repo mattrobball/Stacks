@@ -51,7 +51,9 @@ only input it needs: no divided power structure on the augmentation ideal of
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowerAlgebra
+open scoped _root_.DividedPowerAlgebra
 
 open MvPolynomial
 
@@ -64,14 +66,14 @@ variable {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M] {�
 and an exponent vector `k`. -/
 public noncomputable def dpMonomial (R : Type u) [CommRing R] {M : Type v} [AddCommGroup M]
     [Module R M] {ι : Type w} (v : ι → M) (k : ι →₀ ℕ) : DividedPowerAlgebra R M :=
-  k.prod fun i m ↦ dp R m (v i)
+  k.prod fun i m ↦ DividedPowerAlgebra.dp R m (v i)
 
 /-- The divided power monomials attached to a spanning family span the divided power algebra.
 This is `DividedPowerAlgebra.submodule_span_prod_dp_eq_top` restated for `dpMonomial`. -/
 public theorem span_range_dpMonomial_eq_top {v : ι → M}
     (hv : Submodule.span R (Set.range v) = ⊤) :
     Submodule.span R (Set.range (dpMonomial R v)) = ⊤ :=
-  submodule_span_prod_dp_eq_top hv
+  DividedPowerAlgebra.submodule_span_prod_dp_eq_top hv
 
 open Classical in
 /-- The comparison map from the divided power algebra of a free module to an ordinary polynomial
@@ -80,18 +82,18 @@ obtained from the universal property of the divided power algebra applied to the
 `MvPolynomial ι K`, which carries the divided power structure `x^[n] = xⁿ / n!`. -/
 public noncomputable def toRatMvPolynomial (b : Module.Basis ι R M) (K : Type*) [CommRing K]
     [Algebra ℚ K] [Algebra R K] : DividedPowerAlgebra R M →ₐ[R] MvPolynomial ι K :=
-  lift (DividedPowers.RatAlgebra.dividedPowers (⊤ : Ideal (MvPolynomial ι K)))
+  DividedPowerAlgebra.lift (DividedPowers.RatAlgebra.dividedPowers (⊤ : Ideal (MvPolynomial ι K)))
     (b.constr R fun i ↦ (MvPolynomial.X i : MvPolynomial ι K)) fun _ ↦ Submodule.mem_top
 
 /-- The comparison map sends the `n`th divided power of a basis vector to `Xᵢⁿ / n!`. -/
 public theorem toRatMvPolynomial_dp_basis (b : Module.Basis ι R M) (n : ℕ) (i : ι) :
-    toRatMvPolynomial b K (dp R n (b i))
+    toRatMvPolynomial b K (DividedPowerAlgebra.dp R n (b i))
       = MvPolynomial.C (Ring.inverse (n.factorial : K))
         * (MvPolynomial.X i : MvPolynomial ι K) ^ n := by
   classical
   have hC : ((n.factorial : ℕ) : MvPolynomial ι K)
       = MvPolynomial.C (n.factorial : K) := by simp
-  rw [toRatMvPolynomial, lift_apply_dp, Module.Basis.constr_basis,
+  rw [toRatMvPolynomial, DividedPowerAlgebra.lift_apply_dp, Module.Basis.constr_basis,
     DividedPowers.RatAlgebra.dpow_apply, ite_eq_left Submodule.mem_top,
     Ring.inverse_mul_eq_iff_eq_mul _ _ _
       (IsUnit.natCast_factorial_of_algebra (A := MvPolynomial ι K) ℚ n),
@@ -119,7 +121,7 @@ public theorem toRatMvPolynomial_dpMonomial (b : Module.Basis ι R M) (k : ι �
       = MvPolynomial.monomial k (dpMonomialCoeff K k) := by
   classical
   rw [dpMonomial, Finsupp.prod, map_prod]
-  calc ∏ i ∈ k.support, toRatMvPolynomial b K (dp R (k i) (b i))
+  calc ∏ i ∈ k.support, toRatMvPolynomial b K (DividedPowerAlgebra.dp R (k i) (b i))
       = ∏ i ∈ k.support, (MvPolynomial.C (Ring.inverse ((k i).factorial : K))
           * (MvPolynomial.X i : MvPolynomial ι K) ^ (k i)) :=
         Finset.prod_congr rfl fun i _ ↦ toRatMvPolynomial_dp_basis b _ _
@@ -190,7 +192,8 @@ public noncomputable def basisDPMonomialFinsupp (R : Type u) [CommRing R] {ι : 
 public theorem basisDPMonomialFinsupp_apply (R : Type u) [CommRing R] {ι : Type w}
     (K : Type*) [CommRing K] [Algebra ℚ K] [Algebra R K]
     (hinj : Function.Injective (algebraMap R K)) (k : ι →₀ ℕ) :
-    basisDPMonomialFinsupp R K hinj k = k.prod fun i m ↦ dp R m (Finsupp.single i (1 : R)) := by
+    basisDPMonomialFinsupp R K hinj k = k.prod fun i m ↦ DividedPowerAlgebra.dp R m (Finsupp.single i (1 : R)) := by
   rw [basisDPMonomialFinsupp, basisDPMonomial_apply, dpMonomial, Finsupp.coe_basisSingleOne]
 
 end DividedPowerAlgebra
+end Stacks

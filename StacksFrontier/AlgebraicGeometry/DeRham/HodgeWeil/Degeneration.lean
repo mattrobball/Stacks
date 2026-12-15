@@ -93,7 +93,7 @@ spelling carries the commutative ring structure of `A(X)` as an instance; the pr
 universe w v u
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry AlgebraicGeometry.SheafOfModules RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SheafOfModules _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.FilteredComplex
 
 namespace Stacks.HodgeWeil
@@ -110,7 +110,7 @@ images under `F` of those of `E`, and a faithful functor preserving zero morphis
 the zero morphisms to zero. -/
 theorem degeneratesAt_map_iff (F : C ⥤ D) [F.Additive] [F.PreservesHomology] [F.Faithful]
     (E : SpectralSequence C c r₀) (r : ℤ) (hr : r₀ ≤ r) :
-    (E.map F).DegeneratesAt r hr ↔ E.DegeneratesAt r hr :=
+    (CategoryTheory.SpectralSequence.DegeneratesAt ((CategoryTheory.SpectralSequence.map (E := E) F)) r hr) ↔ (CategoryTheory.SpectralSequence.DegeneratesAt E r hr) :=
   forall_congr' fun _ => forall_congr' fun _ => forall_congr' fun _ => forall_congr' fun _ =>
     F.map_eq_zero_iff
 
@@ -149,32 +149,32 @@ theorem isZero_page_of_notMem_Icc {r : ℤ} {hr : r₀ ≤ r}
 
 /-- **`ℓ(H^n) ≤ ∑_{p + q = n} ℓ(E_r^{p, q})`** for a spectral sequence of modules abutting to
 `H` whose page `E_r` lies in the first quadrant. -/
-theorem length_abutment_le_sum_antidiagonal (hE : SpectralSequence.AbutsTo E H) (r : ℤ)
+theorem length_abutment_le_sum_antidiagonal (hE : CategoryTheory.SpectralSequence.AbutsTo E H) (r : ℤ)
     (hr : r₀ ≤ r) (hzero : ∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero ((E.page r hr).X (p, q)))
     (n : ℕ) :
     Module.length R (H n) ≤ ∑ pq ∈ Finset.antidiagonal n,
       Module.length R ((E.page r hr).X ((pq.1 : ℤ), (pq.2 : ℤ))) := by
   rw [← sum_Icc_eq_sum_antidiagonal (fun p q => Module.length R ((E.page r hr).X (p, q)))]
-  exact SpectralSequence.length_abutment_le_sum hE n r hr _ (isZero_page_of_notMem_Icc hzero n)
+  exact CategoryTheory.SpectralSequence.length_abutment_le_sum hE n r hr _ (isZero_page_of_notMem_Icc hzero n)
 
 /-- If the page `E_r` of a spectral sequence abutting to `H` lies in the first quadrant, then
 `H^n = 0` for `n < 0`. -/
-theorem isZero_abutment_of_neg (hE : SpectralSequence.AbutsTo E H) (r : ℤ) (hr : r₀ ≤ r)
+theorem isZero_abutment_of_neg (hE : CategoryTheory.SpectralSequence.AbutsTo E H) (r : ℤ) (hr : r₀ ≤ r)
     (hzero : ∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero ((E.page r hr).X (p, q))) {n : ℤ} (hn : n < 0) :
     IsZero (H n) := by
   rw [← ModuleCat.length_eq_zero_iff_isZero]
-  exact le_antisymm ((SpectralSequence.length_abutment_le_sum hE n r hr ∅
+  exact le_antisymm ((CategoryTheory.SpectralSequence.length_abutment_le_sum hE n r hr ∅
     fun p _ => hzero p (n - p) (by omega)).trans_eq Finset.sum_empty) zero_le
 
 /-- **The numerical criterion for degeneration, first quadrant form.** Let `E` be a spectral
 sequence of modules abutting to `H` whose page `E_r` lies in the first quadrant and has terms of
 finite length. Then `E` degenerates at `E_r` if and only if
 `ℓ(H^n) = ∑_{p + q = n} ℓ(E_r^{p, q})` for every `n ≥ 0`. -/
-theorem degeneratesAt_iff_length_eq_sum_antidiagonal (hE : SpectralSequence.AbutsTo E H)
+theorem degeneratesAt_iff_length_eq_sum_antidiagonal (hE : CategoryTheory.SpectralSequence.AbutsTo E H)
     (r : ℤ) (hr : r₀ ≤ r)
     (hzero : ∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero ((E.page r hr).X (p, q)))
     (hfin : ∀ p q : ℕ, Module.length R ((E.page r hr).X ((p : ℤ), (q : ℤ))) ≠ ⊤) :
-    E.DegeneratesAt r hr ↔ ∀ n : ℕ, Module.length R (H n) =
+    (CategoryTheory.SpectralSequence.DegeneratesAt E r hr) ↔ ∀ n : ℕ, Module.length R (H n) =
       ∑ pq ∈ Finset.antidiagonal n, Module.length R ((E.page r hr).X ((pq.1 : ℤ), (pq.2 : ℤ))) := by
   have hfin' : ∀ pq : ℤ × ℤ, Module.length R ((E.page r hr).X pq) ≠ ⊤ := by
     rintro ⟨p, q⟩
@@ -184,7 +184,7 @@ theorem degeneratesAt_iff_length_eq_sum_antidiagonal (hE : SpectralSequence.Abut
       lift q to ℕ using (by omega)
       exact hfin p q
   have hsum := sum_Icc_eq_sum_antidiagonal (fun p q => Module.length R ((E.page r hr).X (p, q)))
-  rw [SpectralSequence.degeneratesAt_iff_length_eq hE r hr (fun n => Finset.Icc 0 n)
+  rw [CategoryTheory.SpectralSequence.degeneratesAt_iff_length_eq hE r hr (fun n => Finset.Icc 0 n)
     (isZero_page_of_notMem_Icc hzero) hfin']
   refine ⟨fun h n => ?_, fun h n => ?_⟩
   · rw [h n, hsum]
@@ -201,24 +201,24 @@ spectral sequence of `R`-modules abutting to `H` whose page `E_r` lies in the fi
 let `σ : k →+* R` be a ring map from a field. If the terms of `E_r` are finite dimensional over
 `k`, then `E` degenerates at `E_r` if and only if `dim_k H^n = ∑_{p + q = n} dim_k E_r^{p, q}`
 for every `n ≥ 0`. -/
-theorem degeneratesAt_iff_finrank_eq_sum_antidiagonal (hE : SpectralSequence.AbutsTo E H)
+theorem degeneratesAt_iff_finrank_eq_sum_antidiagonal (hE : CategoryTheory.SpectralSequence.AbutsTo E H)
     (r : ℤ) (hr : r₀ ≤ r)
     (hzero : ∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero ((E.page r hr).X (p, q)))
     (hfin : ∀ p q : ℕ, FiniteDimensional k
       ((ModuleCat.restrictScalars.{v} σ).obj ((E.page r hr).X ((p : ℤ), (q : ℤ))))) :
-    E.DegeneratesAt r hr ↔ ∀ n : ℕ,
+    (CategoryTheory.SpectralSequence.DegeneratesAt E r hr) ↔ ∀ n : ℕ,
       Module.finrank k ((ModuleCat.restrictScalars.{v} σ).obj (H n)) =
         ∑ pq ∈ Finset.antidiagonal n, Module.finrank k
           ((ModuleCat.restrictScalars.{v} σ).obj ((E.page r hr).X ((pq.1 : ℤ), (pq.2 : ℤ)))) := by
   let F := ModuleCat.restrictScalars.{v} σ
   have hE' := hE.map F
-  have hzero' : ∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero (((E.map F).page r hr).X (p, q)) :=
+  have hzero' : ∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero ((((CategoryTheory.SpectralSequence.map (E := E) F)).page r hr).X (p, q)) :=
     fun p q h => F.map_isZero (hzero p q h)
-  have hlen : ∀ p q : ℕ, Module.length k (((E.map F).page r hr).X ((p : ℤ), (q : ℤ))) =
+  have hlen : ∀ p q : ℕ, Module.length k ((((CategoryTheory.SpectralSequence.map (E := E) F)).page r hr).X ((p : ℤ), (q : ℤ))) =
       Module.finrank k (F.obj ((E.page r hr).X ((p : ℤ), (q : ℤ)))) := fun p q => by
     have := hfin p q
     exact Module.length_eq_finrank k (F.obj ((E.page r hr).X ((p : ℤ), (q : ℤ))))
-  have hfinℓ : ∀ p q : ℕ, Module.length k (((E.map F).page r hr).X ((p : ℤ), (q : ℤ))) ≠ ⊤ :=
+  have hfinℓ : ∀ p q : ℕ, Module.length k ((((CategoryTheory.SpectralSequence.map (E := E) F)).page r hr).X ((p : ℤ), (q : ℤ))) ≠ ⊤ :=
     fun p q => (hlen p q).trans_ne (ENat.natCast_ne_top _)
   have hH : ∀ n : ℕ, FiniteDimensional k (F.obj (H n)) := fun n => by
     have hle := length_abutment_le_sum_antidiagonal hE' r hr hzero' n
@@ -307,7 +307,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 variable {X : RingedSpace.{u, u}}
 variable {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
@@ -337,10 +337,10 @@ Hodge groups `H^q(X, Ω^p)` have finite length over `A(X)`. Then `S` degenerates
 only if `ℓ(H^n_{dR}) = ∑_{p + q = n} ℓ(H^q(X, Ω^p))` for every `n`. -/
 theorem degeneratesAt_one_iff_length_deRham_eq_sum_hodge
     (S : StupidTruncationSpectralSequence (baseRingedSpace A) (deRhamComplexInt (X := X) B D))
-    (hS : SpectralSequence.AbutsTo S.spectralSequence (deRhamCohomology (X := X) B D))
+    (hS : CategoryTheory.SpectralSequence.AbutsTo S.spectralSequence (deRhamCohomology (X := X) B D))
     (hfin : ∀ p q : ℕ, Module.length ((underlyingRingSheaf.{u, u} A).obj.obj (op ⊤))
       (hodgeCohomologyComponent (X := X) B p q) ≠ ⊤) :
-    S.spectralSequence.DegeneratesAt 1 ↔ ∀ n : ℕ,
+    (CategoryTheory.SpectralSequence.DegeneratesAt S.spectralSequence 1) ↔ ∀ n : ℕ,
       Module.length ((underlyingRingSheaf.{u, u} A).obj.obj (op ⊤))
           (deRhamCohomology (X := X) B D n) =
         ∑ pq ∈ Finset.antidiagonal n, Module.length ((underlyingRingSheaf.{u, u} A).obj.obj (op ⊤))
@@ -373,10 +373,10 @@ betti numbers of a Weil cohomology theory are dimensions over `k`. -/
 theorem degeneratesAt_one_iff_finrank_deRham_eq_sum_hodge {k : Type w} [Field k]
     (σ : k →+* (underlyingRingSheaf.{u, u} A).obj.obj (op ⊤))
     (S : StupidTruncationSpectralSequence (baseRingedSpace A) (deRhamComplexInt (X := X) B D))
-    (hS : SpectralSequence.AbutsTo S.spectralSequence (deRhamCohomology (X := X) B D))
+    (hS : CategoryTheory.SpectralSequence.AbutsTo S.spectralSequence (deRhamCohomology (X := X) B D))
     (hfin : ∀ p q : ℕ, FiniteDimensional k
       ((ModuleCat.restrictScalars.{u} σ).obj (hodgeCohomologyComponent (X := X) B p q))) :
-    S.spectralSequence.DegeneratesAt 1 ↔ ∀ n : ℕ,
+    (CategoryTheory.SpectralSequence.DegeneratesAt S.spectralSequence 1) ↔ ∀ n : ℕ,
       Module.finrank k ((ModuleCat.restrictScalars.{u} σ).obj
           (deRhamCohomology (X := X) B D n)) =
         ∑ pq ∈ Finset.antidiagonal n, Module.finrank k

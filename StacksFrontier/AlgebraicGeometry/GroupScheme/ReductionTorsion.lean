@@ -41,14 +41,16 @@ together with an injective `R`-algebra map `gk : O → k` into a field. This fil
   order.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {R : Type u} [CommRing R]
 
@@ -56,13 +58,13 @@ variable {R : Type u} [CommRing R]
 injective `R`-algebra map to a field, two morphisms `Spec O ⟶ 𝒜` over `Spec R` into a separated
 scheme over `Spec R` that agree on `Spec k` are equal. -/
 theorem specOverMap_comp_injective {O k : Type u} [CommRing O] [IsDomain O] [Algebra R O]
-    [Field k] [Algebra R k] (𝒜 : Over (Spec (.of R))) [IsSeparated 𝒜.hom] (gk : O →ₐ[R] k)
+    [Field k] [Algebra R k] (𝒜 : Over (AlgebraicGeometry.Spec (.of R))) [AlgebraicGeometry.IsSeparated 𝒜.hom] (gk : O →ₐ[R] k)
     (hgk : Function.Injective gk) :
     Function.Injective (fun a : specOver R O ⟶ 𝒜 => specOverMap gk ≫ a) := by
   intro a b h
-  have hdom : IsDominant (Spec.map (CommRingCat.ofHom gk.toRingHom)) := by
-    rw [isDominant_iff, DenseRange, dense_iff_closure_eq]
-    have hp : (Spec.map (CommRingCat.ofHom gk.toRingHom)) (IsLocalRing.closedPoint k) =
+  have hdom : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Spec.map (CommRingCat.ofHom gk.toRingHom)) := by
+    rw [AlgebraicGeometry.isDominant_iff, DenseRange, dense_iff_closure_eq]
+    have hp : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom gk.toRingHom)) (IsLocalRing.closedPoint k) =
         (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum O) := by
       apply PrimeSpectrum.ext
       change Ideal.comap gk.toRingHom (IsLocalRing.maximalIdeal k) = ⊥
@@ -73,11 +75,12 @@ theorem specOverMap_comp_injective {O k : Type u} [CommRing O] [IsDomain O] [Alg
       Set.univ
     rw [PrimeSpectrum.closure_singleton]
     exact PrimeSpectrum.zeroLocus_bot
-  have : IsReduced (specOver R O).left := inferInstanceAs (IsReduced (Spec (.of O)))
+  have : AlgebraicGeometry.IsReduced (specOver R O).left := inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of O)))
   apply Over.OverMorphism.ext
-  exact ext_of_isDominant_of_isSeparated 𝒜.hom ((Over.w a).trans (Over.w b).symm)
-    (Spec.map (CommRingCat.ofHom gk.toRingHom)) (congrArg CommaMorphism.left h)
+  exact AlgebraicGeometry.ext_of_isDominant_of_isSeparated 𝒜.hom ((Over.w a).trans (Over.w b).symm)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom gk.toRingHom)) (congrArg CommaMorphism.left h)
 
 end AlgebraicGeometry
 
 end
+end Stacks

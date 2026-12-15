@@ -48,13 +48,15 @@ compatible families.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Presheaf
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe w v₁ v₂ u₁ u₂
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
 
 /-- Restriction of compatible families of sections along a functor whose opposite is initial is
 a bijection: this is `CategoryTheory.Functor.bijective_sectionsPrecomp` read on global sections
@@ -63,7 +65,7 @@ noncomputable def globalSectionsPrecompEquivOfInitial (u : C ⥤ D) [u.op.Initia
     (F : Dᵒᵖ ⥤ Type w) :
     globalSections F ≃ globalSections (u.op ⋙ F) :=
   (globalSectionsEquivSections F).trans
-    ((Equiv.ofBijective _ (Functor.bijective_sectionsPrecomp u.op F)).trans
+    ((Equiv.ofBijective _ (CategoryTheory.Functor.bijective_sectionsPrecomp u.op F)).trans
       (globalSectionsEquivSections (u.op ⋙ F)).symm)
 
 /-- The bijection `globalSectionsPrecompEquivOfInitial` on sections: the compatible family of
@@ -74,8 +76,8 @@ theorem globalSectionsEquivSections_globalSectionsPrecompEquivOfInitial (u : C �
         (globalSectionsPrecompEquivOfInitial u F s)).val (op X) =
       (globalSectionsEquivSections F s).val (op (u.obj X)) := by
   simp only [globalSectionsPrecompEquivOfInitial, Equiv.trans_apply,
-    Equiv.apply_symm_apply, Equiv.ofBijective_apply, Functor.sectionsPrecomp_coe,
-    Functor.op_obj]
+    Equiv.apply_symm_apply, Equiv.ofBijective_apply, CategoryTheory.Functor.sectionsPrecomp_coe,
+    CategoryTheory.Functor.op_obj]
 
 /-- **Invariance of global sections under an equivalence of the index category.** For an
 equivalence `e : C ≌ D` the global sections of a presheaf on `D` are the global sections of its
@@ -109,14 +111,14 @@ theorem globalSectionsEquivSections_comp {F H : Cᵒᵖ ⥤ Type w} (s : globalS
 theorem globalSectionsPrecompEquivOfInitial_naturality (u : C ⥤ D) [u.op.Initial]
     {F H : Dᵒᵖ ⥤ Type w} (η : F ⟶ H) (s : globalSections F) :
     globalSectionsPrecompEquivOfInitial u H (s ≫ η) =
-      globalSectionsPrecompEquivOfInitial u F s ≫ Functor.whiskerLeft u.op η := by
+      globalSectionsPrecompEquivOfInitial u F s ≫ CategoryTheory.Functor.whiskerLeft u.op η := by
   apply (globalSectionsEquivSections (u.op ⋙ H)).injective
   apply Subtype.ext
   funext X
   obtain ⟨X, rfl⟩ : ∃ Y : C, op Y = X := ⟨X.unop, rfl⟩
   rw [globalSectionsEquivSections_globalSectionsPrecompEquivOfInitial u H (s ≫ η) X,
     globalSectionsEquivSections_comp (globalSectionsPrecompEquivOfInitial u F s)
-      (Functor.whiskerLeft u.op η) (op X),
+      (CategoryTheory.Functor.whiskerLeft u.op η) (op X),
     globalSectionsEquivSections_globalSectionsPrecompEquivOfInitial u F s X,
     globalSectionsEquivSections_comp s η (op (u.obj X))]
   rfl
@@ -125,7 +127,8 @@ theorem globalSectionsPrecompEquivOfInitial_naturality (u : C ⥤ D) [u.op.Initi
 theorem globalSectionsPrecompEquiv_naturality (e : C ≌ D) {F H : Dᵒᵖ ⥤ Type w} (η : F ⟶ H)
     (s : globalSections F) :
     globalSectionsPrecompEquiv e H (s ≫ η) =
-      globalSectionsPrecompEquiv e F s ≫ Functor.whiskerLeft e.functor.op η :=
+      globalSectionsPrecompEquiv e F s ≫ CategoryTheory.Functor.whiskerLeft e.functor.op η :=
   globalSectionsPrecompEquivOfInitial_naturality e.functor η s
 
 end CategoryTheory.Presheaf
+end Stacks

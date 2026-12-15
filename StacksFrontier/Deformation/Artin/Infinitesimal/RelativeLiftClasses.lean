@@ -39,7 +39,8 @@ class over `L`. This is the last step of the proof of Stacks 0CYF, applied to
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -74,7 +75,7 @@ end Generic
 namespace AugmentedSiteRing
 
 variable {A A' : Type u} [CommRing A] [CommRing A']
-  {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
   {toS' : Spec (.of A') ⟶ S} {hA' : B.Contains (Spec (.of A'))}
 
@@ -106,7 +107,7 @@ variable (s : algebraOver A B S hS toS hA ⟶ algebraOver A' B S hS toS' hA')
 
 section
 
-variable {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {x : X}
+variable {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {x : X}
   {hx : p.obj x = algebraOver A B S hS toS hA}
 
 /-- A lift `y` of `x` to `Spec A'` lies over `Spec A'`. -/
@@ -150,7 +151,7 @@ public def relativeHom (T : AugmentedSiteRing A B S hS toS hA)
     change T.arrow ≫ 𝟙 _ = s ≫ δ
     rw [Category.comp_id, hδ])
 
-variable {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {x : X}
+variable {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {x : X}
   {hx : p.obj x = algebraOver A B S hS toS hA}
 
 variable (e : (Under.post p).Fiber (Under.mk (eqToHom hx ≫ s)))
@@ -171,7 +172,7 @@ theorem compareObj_hom (D : AugmentedSiteRing A' B S hS toS' hA')
     (compareObj s q hs e D d).val.hom = e.val.hom ≫ d.val.hom := rfl
 
 /-- Lift classes of `y` mapped to lift classes of `x`. -/
-public def compareClass (hp : p.IsFiberedInGroupoids) (D : AugmentedSiteRing A' B S hS toS' hA') :
+public def compareClass (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (D : AugmentedSiteRing A' B S hS toS' hA') :
     classes p e.val.right (obj_eq_of_lift s e) D → classes p x hx (restrict s q hs D) :=
   Quotient.lift (fun d => Quotient.mk _ (compareObj s q hs e D d)) (by
     rintro d d' ⟨i⟩
@@ -187,12 +188,12 @@ public def compareClass (hp : p.IsFiberedInGroupoids) (D : AugmentedSiteRing A' 
     rwa [map_id] at h)
 
 /-- `compareClass` sends the class of a lift `d` to the class of `compareObj s q hs e D d`. -/
-theorem compareClass_mk (hp : p.IsFiberedInGroupoids) (D : AugmentedSiteRing A' B S hS toS' hA')
+theorem compareClass_mk (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (D : AugmentedSiteRing A' B S hS toS' hA')
     (d : (Under.post p).Fiber (Under.mk (eqToHom (obj_eq_of_lift s e) ≫ D.arrow))) :
     compareClass s q hs e hp D (Quotient.mk _ d) = Quotient.mk _ (compareObj s q hs e D d) := rfl
 
 /-- The comparison of lift classes is compatible with pullback. -/
-public theorem compareClass_map (hp : p.IsFiberedInGroupoids)
+public theorem compareClass_map (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {D E : AugmentedSiteRing A' B S hS toS' hA'}
     (f : Hom D E) (z : classes p e.val.right (obj_eq_of_lift s e) D) :
     map p x hx hp (Hom.restrict s q hs f) (compareClass s q hs e hp D z) =
@@ -211,16 +212,16 @@ end AugmentedSiteRing
 namespace AugmentedSiteRing
 
 variable {A : Type u} [CommRing A]
-  {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
-  {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {x : X}
+  {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {x : X}
   {hx : p.obj x = algebraOver A B S hS toS hA}
 
 /-- **Condition (RS*) for a fibre product over `Q`, on lift classes.** Let `L = A₀ ×_Q T` be a
 fibre product of algebras augmented to `A`, formed over a third such algebra `Q`, with `T → Q`
 surjective with square-zero kernel. If a lift class of `x` over `T` and one over `A₀` have the
 same restriction to `Q`, then both are restrictions of one lift class over `L`. -/
-public theorem exists_classes_map_eq_of_isPullback (hp : p.IsFiberedInGroupoids)
+public theorem exists_classes_map_eq_of_isPullback (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp)
     {Q T A₀ L : AugmentedSiteRing A B S hS toS hA}
     (δ : Hom T Q) (φδ : T.ring →+* Q.ring)
@@ -231,8 +232,8 @@ public theorem exists_classes_map_eq_of_isPullback (hp : p.IsFiberedInGroupoids)
     (hφκ : B.inclusion.map κ.right.left = Spec.map (CommRingCat.ofHom φκ))
     (l₁ : Hom L T) (l₂ : Hom L A₀) (h₁ : δ ≫ l₁ = κ) (h₂ : ι ≫ l₂ = κ)
     (hpb : IsPullback
-      ((BigFppfOver.toScheme B S hS).map l₂.right).appTop
-      ((BigFppfOver.toScheme B S hS).map l₁.right).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map l₂.right).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map l₁.right).appTop
       (Spec.map (CommRingCat.ofHom φι)).appTop
       (Spec.map (CommRingCat.ofHom φδ)).appTop)
     (hsurj : Function.Surjective φδ) (hsq : (RingHom.ker φδ) ^ 2 = ⊥)
@@ -307,3 +308,4 @@ public theorem exists_classes_map_eq_of_isPullback (hp : p.IsFiberedInGroupoids)
 end AugmentedSiteRing
 
 end Deformation.Artin
+end Stacks

@@ -22,7 +22,9 @@ every contribution is nonnegative, and some component is not a minus-two index.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 /-- A minimal numerical type with more than one component has genus at least one. -/
 @[stacks 0C7B]
@@ -36,3 +38,4 @@ public lemma one_le_genus_of_isMinimal (T : NumericalType) (hT : IsMinimal T)
     linarith)
 
 end AlgebraicGeometry.NumericalType
+end Stacks

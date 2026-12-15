@@ -216,7 +216,7 @@ adjoint; its right adjoint is restriction of scalars. -/
 theorem mapDerivedCategory_isLeftAdjoint (f : A →+* B)
     [PreservesFiniteLimits (ModuleCat.extendScalars.{u, uB, max u uB v} f)] :
     (ModuleCat.extendScalars.{u, uB, max u uB v} f).mapDerivedCategory.IsLeftAdjoint :=
-  (Adjunction.mapDerivedCategory
+  (CategoryTheory.Adjunction.mapDerivedCategory
     (ModuleCat.extendRestrictScalarsAdj.{max u v, u, uB} f)).isLeftAdjoint
 
 attribute [local instance] mapDerivedCategory_isLeftAdjoint

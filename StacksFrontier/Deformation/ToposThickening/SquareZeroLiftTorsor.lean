@@ -37,9 +37,10 @@ class by the complex `H` of the source).
 * [Stacks Project, Tag 0DIZ](https://stacks.math.columbia.edu/tag/0DIZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe d d₀ v' u u'
 
@@ -107,7 +108,7 @@ theorem exists_addTorsor_squareZeroLifts
     [Nonempty (DerivedLift (derivedExtensionOfScalarsData.{d, d₀} f) K₀)] :
     ∃ τ : AddTorsor (K₀.obj ⟶
         ((derivedTensorRight.{d₀} (squareZeroIdeal f hf hsq)).obj K₀.obj)⟦(1 : ℤ)⟧)
-        (Quotient (DerivedLift.setoid (T := derivedExtensionOfScalarsData.{d, d₀} f) (K₀ := K₀))),
+        (_root_.Quotient (DerivedLift.setoid (T := derivedExtensionOfScalarsData.{d, d₀} f) (K₀ := K₀))),
       ∀ (ξ : K₀.obj ⟶ ((derivedTensorRight.{d₀} (squareZeroIdeal f hf hsq)).obj K₀.obj)⟦(1 : ℤ)⟧)
         (L' L'' : DerivedLift (derivedExtensionOfScalarsData.{d, d₀} f) K₀),
         τ.vadd ξ ⟦L'⟧ = ⟦L''⟧ ↔
@@ -123,3 +124,4 @@ theorem exists_addTorsor_squareZeroLifts
 end Deformation.ComplexLift
 
 end
+end Stacks

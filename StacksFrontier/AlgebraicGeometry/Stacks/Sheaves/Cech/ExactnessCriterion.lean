@@ -60,8 +60,8 @@ public theorem exact_of_exact_inverseImage_of_covering_image
     (p : 𝒰 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
     (q : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
     (F : 𝒰 ⥤ 𝒳)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (hF : p.IsFibredOneMorphism q F)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q F))
     (τ : AlgebraicGeometry.SiteKind)
     (hcover : ∀ x : 𝒳, ∃ R : Sieve x,
       R ∈ AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ x ∧

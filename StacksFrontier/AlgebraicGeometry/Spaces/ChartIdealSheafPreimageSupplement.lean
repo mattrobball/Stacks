@@ -25,17 +25,19 @@ have, and are kept in a module of their own so that its header is unchanged.
 * `ker_rep_snd_eq_idealSheafDataOfChart_kernelIdealSheaf`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The sections of the kernel ideal sheaf of a representable morphism over an étale chart
 are the kernel of pullback of regular functions along the canonical base change.**  This is
@@ -45,7 +47,7 @@ of `AlgebraicGeometry.Space.definingIdealAt_eq_ker`. -/
 theorem kernelIdealSheaf_obj_eq_ker {Z X : AlgebraicSpaces B S hS} (i : Z ⟶ X)
     (hi : yoneda.relativelyRepresentable i.hom) (U : SmallEtale B S hS X.obj) :
     (kernelIdealSheaf B S hS i).obj (op U) =
-      RingHom.ker (Scheme.Γ.map
+      RingHom.ker (AlgebraicGeometry.Scheme.Γ.map
         ((BigFppfOver.toScheme B S hS).map (hi.snd U.obj.hom)).op).hom :=
   (ker_structureSharp_eq B S hS i hi U).trans
     (congrArg RingHom.ker (chartPullbackRingHom_chartBaseChangeArrow B S hS i hi U))
@@ -55,10 +57,10 @@ ideal sheaf of the ideal of sections of its kernel ideal sheaf there.**  The gen
 `AlgebraicGeometry.Space.ker_rep_snd_eq_ofIdealTop_definingIdealAt`. -/
 theorem ker_rep_snd_eq_ofIdealTop_kernelIdealSheaf {Z X : AlgebraicSpaces B S hS} (i : Z ⟶ X)
     (hi : IsClosedImmersion B S hS i.hom) (U : SmallEtale B S hS X.obj)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)] :
     ((BigFppfOver.toScheme B S hS).map (hi.rep.snd U.obj.hom)).ker =
-      Scheme.IdealSheafData.ofIdealTop ((kernelIdealSheaf B S hS i).obj (op U)) := by
-  rw [Scheme.ker_of_isAffine, kernelIdealSheaf_obj_eq_ker B S hS i hi.rep U, Scheme.Γ_map_op]
+      AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop ((kernelIdealSheaf B S hS i).obj (op U)) := by
+  rw [AlgebraicGeometry.Scheme.ker_of_isAffine, kernelIdealSheaf_obj_eq_ker B S hS i hi.rep U, AlgebraicGeometry.Scheme.Γ_map_op]
   rfl
 
 /-- **The sheaf of ideals that the kernel ideal sheaf of a closed immersion induces on an étale
@@ -76,14 +78,14 @@ theorem ker_rep_snd_eq_idealSheafDataOfChart_kernelIdealSheaf {Z X : AlgebraicSp
       idealSheafDataOfChart B S hS X (kernelIdealSheaf B S hS i)
         (isCartesianOnAffineCharts_kernelIdealSheaf B S hS i
           (isQuasiCompact_of_isClosedImmersion' B S hS hi)) A := by
-  refine Scheme.IdealSheafData.ext (funext fun V => ?_)
-  have hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext (funext fun V => ?_)
+  have hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (openChart B S hS X.obj A V.val).obj.left) := V.property
-  have hTop : IsAffineOpen (⊤ : ((BigFppfOver.toScheme B S hS).obj
-      (openChart B S hS X.obj A V.val).obj.left).Opens) := isAffineOpen_top _
+  have hTop : AlgebraicGeometry.IsAffineOpen (⊤ : ((BigFppfOver.toScheme B S hS).obj
+      (openChart B S hS X.obj A V.val).obj.left).Opens) := AlgebraicGeometry.isAffineOpen_top _
   have haff : ((BigFppfOver.toScheme B S hS).map
         (hi.rep.snd (openChart B S hS X.obj A V.val).obj.hom)).ker =
-      Scheme.IdealSheafData.ofIdealTop
+      AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
         ((kernelIdealSheaf B S hS i).obj (op (openChart B S hS X.obj A V.val))) :=
     ker_rep_snd_eq_ofIdealTop_kernelIdealSheaf B S hS i hi (openChart B S hS X.obj A V.val)
   have hcomap : ((BigFppfOver.toScheme B S hS).map
@@ -99,7 +101,7 @@ theorem ker_rep_snd_eq_idealSheafDataOfChart_kernelIdealSheaf {Z X : AlgebraicSp
       Ideal.map (V.val.topIso.inv.hom)
         ((((BigFppfOver.toScheme B S hS).map (hi.rep.snd A.obj.hom)).ker).ideal V) := by
     refine (Stacks.Divisors.ideal_ofIdealTop_top hTop _).symm.trans ?_
-    refine (congrArg (fun J => Scheme.IdealSheafData.ideal J ⟨⊤, hTop⟩)
+    refine (congrArg (fun J => AlgebraicGeometry.Scheme.IdealSheafData.ideal J ⟨⊤, hTop⟩)
       (haff.symm.trans hcomap)).trans ?_
     refine Eq.trans (Stacks.IdealSheaf.ideal_comap_appLE
       (((BigFppfOver.toScheme B S hS).map (hi.rep.snd A.obj.hom)).ker) V.val.ι V
@@ -119,3 +121,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

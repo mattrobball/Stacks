@@ -39,9 +39,10 @@ corresponding square of rings: `Ā_J = Ā_K ⊗_{R ⧸ K} R ⧸ J`.
 * [Stacks Project, Tag 0AN8](https://stacks.math.columbia.edu/tag/0AN8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -71,7 +72,7 @@ variable {𝔅 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝔅.Contains S}
 transition of the stage base changes, conjugated by the identifications
 `AlgebraicGeometry.FormalSpace.isoStageBaseChange`. -/
 theorem map_stageBaseChangeModelMap {J K : WeakIdeals R} (g : J ⟶ K) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
         (stageBaseChangeModelMap D v hY hV hv g) =
       (isoStageBaseChange D v hY hV hv J).hom ≫ (stageBaseChangeDiagram D v).map g ≫
         (isoStageBaseChange D v hY hV hv K).inv :=
@@ -80,45 +81,45 @@ theorem map_stageBaseChangeModelMap {J K : WeakIdeals R} (g : J ⟶ K) :
 /-- The transition morphism of the chosen affine models is compatible with their projections to
 the source of the chart. -/
 theorem map_stageBaseChangeModelMap_comp_fst {J K : WeakIdeals R} (g : J ⟶ K) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
           (stageBaseChangeModelMap D v hY hV hv g) ≫
         (stageBaseChangeModel D v hY hV hv K).fst =
       (stageBaseChangeModel D v hY hV hv J).fst := by
   rw [map_stageBaseChangeModelMap]
   exact (comp_iso_conj' _ _ _ (𝟙 _) (isoStageBaseChange_hom_snd D v hY hV hv J)
     (isoStageBaseChange_hom_snd D v hY hV hv K)
-    ((baseChangeDiagram_map_snd (colimit.cocone (formalSpectrumDiagram D)) v g).trans
+    ((CategoryTheory.Limits.baseChangeDiagram_map_snd (colimit.cocone (formalSpectrumDiagram D)) v g).trans
       (Category.comp_id _).symm)).trans (Category.comp_id _)
 
 /-- The transition morphism of the chosen affine models lies over the transition morphism of the
 quotient stages. -/
 theorem map_stageBaseChangeModelMap_comp_proj {J K : WeakIdeals R} (g : J ⟶ K) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
           (stageBaseChangeModelMap D v hY hV hv g) ≫
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
           (stageBaseChangeModel D v hY hV hv K).proj =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
           (stageBaseChangeModel D v hY hV hv J).proj ≫
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
           ((BigAffineFppf.inclusion 𝔅 S hS).map (D.diagram.map g)) := by
   rw [map_stageBaseChangeModelMap]
   exact comp_iso_conj' _ _ _ _ (isoStageBaseChange_hom_fst D v hY hV hv J)
     (isoStageBaseChange_hom_fst D v hY hV hv K)
-    (baseChangeDiagram_map_fst (colimit.cocone (formalSpectrumDiagram D)) v g)
+    (CategoryTheory.Limits.baseChangeDiagram_map_fst (colimit.cocone (formalSpectrumDiagram D)) v g)
 
 /-- The chosen affine models of the stage base changes are cartesian over the stages, as a square
 of fppf sheaves. -/
 theorem isPullback_map_stageBaseChangeModelMap {J K : WeakIdeals R} (g : J ⟶ K) :
     IsPullback
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
         (stageBaseChangeModelMap D v hY hV hv g))
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
         (stageBaseChangeModel D v hY hV hv J).proj)
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
         (stageBaseChangeModel D v hY hV hv K).proj)
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
         ((BigAffineFppf.inclusion 𝔅 S hS).map (D.diagram.map g))) := by
-  have hw : (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+  have hw : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
         ((BigAffineFppf.inclusion 𝔅 S hS).map (D.diagram.map g)) ≫
       formalSpectrumInclusion D K = formalSpectrumInclusion D J :=
     colimit.w (formalSpectrumDiagram D) g
@@ -137,7 +138,7 @@ theorem isPullback_stageBaseChangeModelMap_site {J K : WeakIdeals R} (g : J ⟶ 
       ((BigAffineFppf.inclusion 𝔅 S hS).map (D.diagram.map g)) := by
   have _ := (sheafifiedYonedaFF 𝔅 S hS).full
   have _ := (sheafifiedYonedaFF 𝔅 S hS).faithful
-  exact IsPullback.of_map_of_faithful (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS))
+  exact IsPullback.of_map_of_faithful (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS))
     (isPullback_map_stageBaseChangeModelMap D v hY hV hv g)
 
 /-- The chosen affine models of the stage base changes are cartesian over the stages, as a square
@@ -194,3 +195,4 @@ theorem isPushout_stageBaseChangeRingHom {J K : WeakIdeals R} (g : J ⟶ K) :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

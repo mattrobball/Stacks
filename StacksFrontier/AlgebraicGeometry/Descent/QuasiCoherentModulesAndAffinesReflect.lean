@@ -83,13 +83,15 @@ converse for an ambient module — are registered where they belong, on
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The five big affine sites of Stacks 0GZV -/
 
@@ -102,10 +104,10 @@ This is the converse of
 quasi-coherence half of the implication (1) ⇒ (7) of Stacks 0GZV; the existence half is
 `AlgebraicGeometry.bigAffineFppf_exists_moduleLift`. -/
 public theorem bigAffineFppf_isQuasicoherentOnSite_reflect
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (M : SheafOfModules.{u} (BigFppfOver.structureSheaf B S hS))
-    (hM : ((bigAffineFppfModuleRestriction B S hS).obj M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite :=
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((bigAffineFppfModuleRestriction B S hS).obj M))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_restriction
     (BigAffineFppf.inclusion B S hS) (BigFppfOver.structureSheaf B S hS) M hM
 
@@ -113,10 +115,10 @@ public theorem bigAffineFppf_isQuasicoherentOnSite_reflect
 to `(Aff/S)_fppf` is**, which is the precise sense in which quasi-coherence is intrinsic to the
 ringed topos presented by either of the two sites. -/
 public theorem bigAffineFppf_isQuasicoherentOnSite_restriction_iff
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (M : SheafOfModules.{u} (BigFppfOver.structureSheaf B S hS)) :
-    ((bigAffineFppfModuleRestriction B S hS).obj M).IsQuasicoherentOnSite ↔
-      M.IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((bigAffineFppfModuleRestriction B S hS).obj M)) ↔
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite M) :=
   ⟨bigAffineFppf_isQuasicoherentOnSite_reflect B S hS M,
     bigAffineFppf_isQuasicoherentOnSite_restriction B S hS M⟩
 
@@ -126,11 +128,11 @@ existence of an ambient lift.** The forward direction is
 `AlgebraicGeometry.bigAffineFppf_isQuasicoherentOnSite_reflect`, which upgrades an arbitrary
 lift of a quasi-coherent `𝓕` to a quasi-coherent one. -/
 public theorem bigAffineFppf_isRestrictionOfQuasicoherent_iff_isQuasicoherentOnSite
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineFppfRingedSite B S hS).O)) :
     BigAffineFppf.IsRestrictionOfQuasicoherent B S hS F ↔
-      (F.IsQuasicoherentOnSite ∧
+      ((Stacks.SheafOfModules.IsQuasicoherentOnSite F) ∧
         ∃ M : SheafOfModules.{u} (BigFppfOver.structureSheaf B S hS),
           Nonempty (F ≅ (bigAffineFppfModuleRestriction B S hS).obj M)) := by
   constructor
@@ -144,15 +146,15 @@ public theorem bigAffineFppf_isRestrictionOfQuasicoherent_iff_isQuasicoherentOnS
 /-- **Quasi-coherence reflects along restriction to `(Aff/S)_Zar`**, the converse of
 `AlgebraicGeometry.bigAffineZariski_isQuasicoherentOnSite_restriction`. -/
 public theorem bigAffineZariski_isQuasicoherentOnSite_reflect
-    (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (M : SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (bigZariskiOverRingedSite B S hS).O))
-    (hM : ((SheafOfModules.pushforward.{u} (F := BigAffineZariski.inclusion B S hS)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{u} (F := BigAffineZariski.inclusion B S hS)
       (R := (Stacks.SheafOfModules.Tensor.ringSheaf (bigZariskiOverRingedSite B S hS).O))
       (S := (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineZariskiRingedSite B S hS).O))
         (𝟙 _)).obj
-        M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite :=
+        M))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) :=
   have := (BigAffineZariski.inclusion_isSpecialCocontinuous B S hS).1
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_restriction
     (BigAffineZariski.inclusion B S hS) _ M hM
@@ -160,15 +162,15 @@ public theorem bigAffineZariski_isQuasicoherentOnSite_reflect
 /-- **Quasi-coherence reflects along restriction to `(Aff/S)_étale`**, the converse of
 `AlgebraicGeometry.bigAffineEtale_isQuasicoherentOnSite_restriction`. -/
 public theorem bigAffineEtale_isQuasicoherentOnSite_reflect
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (M : SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (bigEtaleOverRingedSite B S hS).O))
-    (hM : ((SheafOfModules.pushforward.{u} (F := BigAffineEtale.inclusion B S hS)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{u} (F := BigAffineEtale.inclusion B S hS)
       (R := (Stacks.SheafOfModules.Tensor.ringSheaf (bigEtaleOverRingedSite B S hS).O))
       (S := (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineEtaleRingedSite B S hS).O))
         (𝟙 _)).obj
-        M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite :=
+        M))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) :=
   have := (BigAffineEtale.inclusion_isSpecialCocontinuous B S hS).1
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_restriction
     (BigAffineEtale.inclusion B S hS) _ M hM
@@ -176,15 +178,15 @@ public theorem bigAffineEtale_isQuasicoherentOnSite_reflect
 /-- **Quasi-coherence reflects along restriction to `(Aff/S)_smooth`**, the converse of
 `AlgebraicGeometry.bigAffineSmooth_isQuasicoherentOnSite_restriction`. -/
 public theorem bigAffineSmooth_isQuasicoherentOnSite_reflect
-    (B : BigSmoothSite.{u}) (S : Scheme.{u}) (hS : S.size < B.cutoff)
+    (B : BigSmoothSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff)
     (M : SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (bigSmoothOverRingedSite B S hS).O))
-    (hM : ((SheafOfModules.pushforward.{u} (F := BigAffineSmooth.inclusion B S hS)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{u} (F := BigAffineSmooth.inclusion B S hS)
       (R := (Stacks.SheafOfModules.Tensor.ringSheaf (bigSmoothOverRingedSite B S hS).O))
       (S := (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineSmoothRingedSite B S hS).O))
         (𝟙 _)).obj
-        M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite :=
+        M))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) :=
   have := (BigAffineSmooth.inclusion_isSpecialCocontinuous B S hS).1
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_restriction
     (BigAffineSmooth.inclusion B S hS) _ M hM
@@ -192,15 +194,15 @@ public theorem bigAffineSmooth_isQuasicoherentOnSite_reflect
 /-- **Quasi-coherence reflects along restriction to `(Aff/S)_syntomic`**, the converse of
 `AlgebraicGeometry.bigAffineSyntomic_isQuasicoherentOnSite_restriction`. -/
 public theorem bigAffineSyntomic_isQuasicoherentOnSite_reflect
-    (B : BigSyntomicSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigSyntomicSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (M : SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (bigSyntomicOverRingedSite B S hS).O))
-    (hM : ((SheafOfModules.pushforward.{u} (F := BigAffineSyntomic.inclusion B S hS)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{u} (F := BigAffineSyntomic.inclusion B S hS)
       (R := (Stacks.SheafOfModules.Tensor.ringSheaf (bigSyntomicOverRingedSite B S hS).O))
       (S := (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineSyntomicRingedSite B S hS).O))
         (𝟙 _)).obj
-        M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite :=
+        M))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) :=
   have := (BigAffineSyntomic.inclusion_isSpecialCocontinuous B S hS).1
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_restriction
     (BigAffineSyntomic.inclusion B S hS) _ M hM
@@ -210,15 +212,15 @@ public theorem bigAffineSyntomic_isQuasicoherentOnSite_reflect
 /-- **Quasi-coherence reflects along restriction to the small affine Zariski site**, the
 converse of `AlgebraicGeometry.smallAffineZariski_isQuasicoherentOnSite_restriction`. -/
 public theorem smallAffineZariski_isQuasicoherentOnSite_reflect
-    (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (M : SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallZariskiRingedSite B S hS).O))
-    (hM : ((SheafOfModules.pushforward.{u} (F := SmallAffineZariski.inclusion B S hS)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{u} (F := SmallAffineZariski.inclusion B S hS)
       (R := (Stacks.SheafOfModules.Tensor.ringSheaf (smallZariskiRingedSite B S hS).O))
       (S := (Stacks.SheafOfModules.Tensor.ringSheaf (smallAffineZariskiRingedSite B S hS).O))
         (𝟙 _)).obj
-        M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite :=
+        M))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) :=
   have := (SmallAffineZariski.inclusion_isSpecialCocontinuous B S hS).1
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_restriction
     (SmallAffineZariski.inclusion B S hS) _ M hM
@@ -233,15 +235,15 @@ other statements of
 equivalent to quasi-coherence of the module on `S_étale` itself, rather than strictly weaker as
 that file's header says. -/
 public theorem smallAffineEtale_isQuasicoherentOnSite_reflect
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (M : SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O))
-    (hM : ((SheafOfModules.pushforward.{u} (F := SmallAffineEtale.inclusion B S hS)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{u} (F := SmallAffineEtale.inclusion B S hS)
       (R := (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O))
       (S := (Stacks.SheafOfModules.Tensor.ringSheaf (smallAffineEtaleRingedSite B S hS).O))
         (𝟙 _)).obj
-        M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite :=
+        M))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) :=
   have := (SmallAffineEtale.inclusion_isSpecialCocontinuous B S hS).1
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_restriction
     (SmallAffineEtale.inclusion B S hS) _ M hM
@@ -249,3 +251,4 @@ public theorem smallAffineEtale_isQuasicoherentOnSite_reflect
 end AlgebraicGeometry
 
 end
+end Stacks

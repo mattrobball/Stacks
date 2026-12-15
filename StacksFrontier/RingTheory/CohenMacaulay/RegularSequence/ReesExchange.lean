@@ -32,6 +32,7 @@ exchange).
   has positive depth.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /- **Sub-maximal regular sequences extend (Stacks 00LK / Rees).**
@@ -658,3 +659,4 @@ theorem depth_pos_quot_of_length_lt_depth {R : Type*} [CommRing R] [IsNoetherian
   exact depth_pos_of_exists_smulRegular hreg
 
 end
+end Stacks

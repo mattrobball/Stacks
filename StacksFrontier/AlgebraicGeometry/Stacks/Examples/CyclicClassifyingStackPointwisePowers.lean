@@ -47,7 +47,7 @@ universe u
 
 namespace Stacks.Examples.UnboundedDerivedPushforward
 
-variable (p : ℕ) [NeZero p] {k : Type u} [Field k] (𝒞 : BigFppfSite.{u})
+variable (p : ℕ) [NeZero p] {k : Type u} [Field k] (𝒞 : AlgebraicGeometry.BigFppfSite.{u})
   (hS : 𝒞.Contains (Spec (.of (Polynomial k))))
 
 /-- The groupoid in functors whose pointwise quotient is `[S/_p(ℤ/pℤ)]`: the trivial action
@@ -57,17 +57,17 @@ abbrev cyclicGroupoidInFunctors := (cyclicActionGroupoid p 𝒞 hS).toGroupoidIn
 /-- The groupoid at a test scheme has a single object: the objects are the morphisms to the
 final object of the site. -/
 instance subsingleton_cyclicGroupoidInFunctors_objects
-    (V : (BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS)ᵒᵖ) :
+    (V : (AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS)ᵒᵖ) :
     Subsingleton ((cyclicGroupoidInFunctors p 𝒞 hS).objects.obj V) :=
   ⟨fun a b => (isTerminalCyclicBaseObject 𝒞 hS).hom_ext a b⟩
 
 /-- The constant group scheme `(ℤ/pℤ)_S`, as an object of the site. -/
-abbrev cyclicGroupSiteObject : BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS :=
-  Space.constantGroupSiteObject 𝒞 _ hS (CyclicGroup p) (contains_cyclicGroupScheme p 𝒞 hS)
+abbrev cyclicGroupSiteObject : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS :=
+  AlgebraicGeometry.Space.constantGroupSiteObject 𝒞 _ hS (CyclicGroup p) (contains_cyclicGroupScheme p 𝒞 hS)
 
 /-- The first projection of a pullback along an identity is an isomorphism. -/
 def pullbackFstIsoOfEqId {C : Type*} [Category* C] {X Y : C} (f : X ⟶ Y) (g : Y ⟶ Y)
-    (hg : g = 𝟙 Y) [HasPullback f g] : pullback f g ≅ X :=
+    (hg : g = 𝟙 Y) [HasPullback f g] : Limits.pullback f g ≅ X :=
   haveI : IsIso g := hg ▸ inferInstance
   asIso (pullback.fst f g)
 
@@ -76,39 +76,39 @@ represented by `G_S`. -/
 def cyclicArrowsIso :
     (cyclicGroupoidInFunctors p 𝒞 hS).arrows ≅ yoneda.obj (cyclicGroupSiteObject p 𝒞 hS) :=
   (pullbackFstIsoOfEqId _ _ rfl : (cyclicGroupoidInFunctors p 𝒞 hS).arrows ≅ _) ≪≫
-    Space.terminalSpaceProdIso 𝒞 _ hS _ ≪≫
-      (Space.pointsOnSiteRepresentableBy 𝒞 _ hS _
-        (Space.constantGroupSiteObjectGrpObj 𝒞 _ hS _ _)).toIso.symm
+    AlgebraicGeometry.Space.terminalSpaceProdIso 𝒞 _ hS _ ≪≫
+      (AlgebraicGeometry.Space.pointsOnSiteRepresentableBy 𝒞 _ hS _
+        (AlgebraicGeometry.Space.constantGroupSiteObjectGrpObj 𝒞 _ hS _ _)).toIso.symm
 
 section
 
 variable (H : Type) [Small.{u} H] [Group H]
-  (hH : 𝒞.Contains (constantGroupScheme.{u} H (Spec (.of (Polynomial k)))).X.left)
+  (hH : 𝒞.Contains (AlgebraicGeometry.constantGroupScheme.{u} H (Spec (.of (Polynomial k)))).X.left)
 
 /-- A morphism to a finite constant group scheme of the site is a locally constant map on the
 source, by Stacks 03YW. -/
-def siteHomEquivLocallyConstant (V : BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS) :
-    (V ⟶ Space.constantGroupSiteObject 𝒞 _ hS H hH) ≃
-      LocallyConstant ((Space.toSchemeOver 𝒞 _ hS).obj V).left H :=
-  (Space.pointsOnSiteRepresentableBy 𝒞 _ hS _
-        (Space.constantGroupSiteObjectGrpObj 𝒞 _ hS H hH)).homEquiv.trans
+def siteHomEquivLocallyConstant (V : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS) :
+    (V ⟶ AlgebraicGeometry.Space.constantGroupSiteObject 𝒞 _ hS H hH) ≃
+      LocallyConstant ((AlgebraicGeometry.Space.toSchemeOver 𝒞 _ hS).obj V).left H :=
+  (AlgebraicGeometry.Space.pointsOnSiteRepresentableBy 𝒞 _ hS _
+        (AlgebraicGeometry.Space.constantGroupSiteObjectGrpObj 𝒞 _ hS H hH)).homEquiv.trans
     (Equiv.ulift.{0}.symm.trans
-      ((constantGroupSchemePointsIsoLocallyConstantMaps H (Spec (.of (Polynomial k)))).app
-        (op ((Space.toSchemeOver 𝒞 _ hS).obj V))).groupIsoToMulEquiv.toEquiv)
+      ((AlgebraicGeometry.constantGroupSchemePointsIsoLocallyConstantMaps H (Spec (.of (Polynomial k)))).app
+        (op ((AlgebraicGeometry.Space.toSchemeOver 𝒞 _ hS).obj V))).groupIsoToMulEquiv.toEquiv)
 
 /-- `siteHomEquivLocallyConstant` is natural: precomposition is pullback of locally constant
 maps. -/
-theorem siteHomEquivLocallyConstant_comp {V V' : BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS}
-    (c : V' ⟶ V) (b : V ⟶ Space.constantGroupSiteObject 𝒞 _ hS H hH) :
+theorem siteHomEquivLocallyConstant_comp {V V' : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS}
+    (c : V' ⟶ V) (b : V ⟶ AlgebraicGeometry.Space.constantGroupSiteObject 𝒞 _ hS H hH) :
     siteHomEquivLocallyConstant 𝒞 hS H hH V' (c ≫ b) =
       (siteHomEquivLocallyConstant 𝒞 hS H hH V b).comap
-        ⟨((Space.toSchemeOver 𝒞 _ hS).map c).left.base, by fun_prop⟩ := by
-  change ((constantGroupSchemePointsIsoLocallyConstantMaps H (Spec (.of (Polynomial k)))).hom.app _
-    (ULift.up ((Space.toSchemeOver 𝒞 _ hS).map (c ≫ b)))) = _
+        ⟨((AlgebraicGeometry.Space.toSchemeOver 𝒞 _ hS).map c).left.base, by fun_prop⟩ := by
+  change ((AlgebraicGeometry.constantGroupSchemePointsIsoLocallyConstantMaps H (Spec (.of (Polynomial k)))).hom.app _
+    (ULift.up ((AlgebraicGeometry.Space.toSchemeOver 𝒞 _ hS).map (c ≫ b)))) = _
   rw [Functor.map_comp]
   exact ConcreteCategory.congr_hom
-    ((constantGroupSchemePointsIsoLocallyConstantMaps H (Spec (.of (Polynomial k)))).hom.naturality
-      ((Space.toSchemeOver 𝒞 _ hS).map c).op) (ULift.up ((Space.toSchemeOver 𝒞 _ hS).map b))
+    ((AlgebraicGeometry.constantGroupSchemePointsIsoLocallyConstantMaps H (Spec (.of (Polynomial k)))).hom.naturality
+      ((AlgebraicGeometry.Space.toSchemeOver 𝒞 _ hS).map c).op) (ULift.up ((AlgebraicGeometry.Space.toSchemeOver 𝒞 _ hS).map b))
 
 end
 
@@ -134,13 +134,13 @@ abbrev CyclicPowerGroup (n : ℕ) := Fin n → CyclicGroup p
 include hS in
 /-- The site contains the constant group scheme of `(ℤ/pℤ)^n`. -/
 theorem contains_cyclicPowerGroupScheme (n : ℕ) :
-    𝒞.Contains (constantGroupScheme.{u} (CyclicPowerGroup p n)
+    𝒞.Contains (AlgebraicGeometry.constantGroupScheme.{u} (CyclicPowerGroup p n)
       (Spec (.of (Polynomial k)))).X.left :=
-  Space.contains_constantGroupScheme.{u} (CyclicPowerGroup p n) hS
+  AlgebraicGeometry.Space.contains_constantGroupScheme.{u} (CyclicPowerGroup p n) hS
 
 /-- The constant group scheme of `(ℤ/pℤ)^n`, as an object of the site. -/
-abbrev cyclicPowerSiteObject (n : ℕ) : BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS :=
-  Space.constantGroupSiteObject 𝒞 _ hS (CyclicPowerGroup p n)
+abbrev cyclicPowerSiteObject (n : ℕ) : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS :=
+  AlgebraicGeometry.Space.constantGroupSiteObject 𝒞 _ hS (CyclicPowerGroup p n)
     (contains_cyclicPowerGroupScheme p 𝒞 hS n)
 
 /-- The `i`-th projection `(ℤ/pℤ)^n_S ⟶ (ℤ/pℤ)_S`. -/
@@ -152,7 +152,7 @@ def cyclicPowerProj (n : ℕ) (i : Fin n) :
 
 /-- A morphism followed by the `i`-th projection is read through the `i`-th coordinate. -/
 theorem siteHomEquivLocallyConstant_comp_cyclicPowerProj (n : ℕ) (i : Fin n)
-    {V : BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS} (b : V ⟶ cyclicPowerSiteObject p 𝒞 hS n) :
+    {V : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS} (b : V ⟶ cyclicPowerSiteObject p 𝒞 hS n) :
     siteHomEquivLocallyConstant 𝒞 hS (CyclicGroup p) _ V (b ≫ cyclicPowerProj p 𝒞 hS n i) =
       (siteHomEquivLocallyConstant 𝒞 hS (CyclicPowerGroup p n) _ V b).map (fun g => g i) := by
   rw [siteHomEquivLocallyConstant_comp, cyclicPowerProj, Equiv.apply_symm_apply]
@@ -162,7 +162,7 @@ theorem siteHomEquivLocallyConstant_comp_cyclicPowerProj (n : ℕ) (i : Fin n)
 /-- **`(ℤ/pℤ)^n_S` is the `n`-th power of `(ℤ/pℤ)_S`**: a morphism to it is the family of its
 composites with the projections. -/
 theorem bijective_comp_cyclicPowerProj (n : ℕ)
-    (V : BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS) :
+    (V : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS) :
     Function.Bijective (fun (b : V ⟶ cyclicPowerSiteObject p 𝒞 hS n) (i : Fin n) =>
       b ≫ cyclicPowerProj p 𝒞 hS n i) := by
   have key : (fun (b : V ⟶ cyclicPowerSiteObject p 𝒞 hS n) (i : Fin n) =>
@@ -179,12 +179,12 @@ theorem bijective_comp_cyclicPowerProj (n : ℕ)
     ((bijective_locallyConstant_map_apply _ n).comp (Equiv.bijective _))
 
 /-- The arrows of the groupoid at `V` are the morphisms `V ⟶ (ℤ/pℤ)_S`. -/
-def cyclicArrowsEquiv (V : BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS) :
+def cyclicArrowsEquiv (V : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS) :
     (cyclicGroupoidInFunctors p 𝒞 hS).arrows.obj (op V) ≃ (V ⟶ cyclicGroupSiteObject p 𝒞 hS) :=
   ((cyclicArrowsIso p 𝒞 hS).app (op V)).toEquiv
 
 /-- `cyclicArrowsEquiv` is natural. -/
-theorem cyclicArrowsEquiv_map {V V' : BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS}
+theorem cyclicArrowsEquiv_map {V V' : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS}
     (c : V' ⟶ V) (a : (cyclicGroupoidInFunctors p 𝒞 hS).arrows.obj (op V)) :
     cyclicArrowsEquiv p 𝒞 hS V' ((cyclicGroupoidInFunctors p 𝒞 hS).arrows.map c.op a) =
       c ≫ cyclicArrowsEquiv p 𝒞 hS V a :=
@@ -242,7 +242,7 @@ end Groupoid
 
 /-- Any two objects of the groupoid at a test scheme agree: the objects are the morphisms to the
 final object. -/
-theorem cyclicGroupoidInFunctors_objects_eq {V : (BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS)ᵒᵖ}
+theorem cyclicGroupoidInFunctors_objects_eq {V : (AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS)ᵒᵖ}
     (a b : (cyclicGroupoidInFunctors p 𝒞 hS).objects.obj V) : a = b :=
   Subsingleton.elim a b
 
@@ -314,12 +314,12 @@ theorem cyclicPointwiseHomArrow_comp {x y z : (cyclicPointwise p 𝒞 hS).obj} (
   congr 1
   refine (AlgebraicGeometry.Stack.SelfIntersection.evaluationArrowEquiv_comp_catEqToHom
     (cyclicGroupoidInFunctors p 𝒞 hS) (op x.base)
-    (((Stack.evaluationGroupoidFunctor (cyclicGroupoidInFunctors p 𝒞 hS) ⋙
+    (((AlgebraicGeometry.Stack.evaluationGroupoidFunctor (cyclicGroupoidInFunctors p 𝒞 hS) ⋙
       Grpd.forgetToCat).map_comp g.base.op f.base.op).symm) z.fiber _).trans ?_
   exact Deformation.evaluationMap_map_arrow (cyclicGroupoidInFunctors p 𝒞 hS) f.base.op g.fiber
 
 /-- The object of the pointwise quotient over `T`, with the unique point of the final space. -/
-def cyclicPointwiseObj (T : BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS) :
+def cyclicPointwiseObj (T : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS) :
     (cyclicPointwise p 𝒞 hS).obj where
   base := T
   fiber := ((isTerminalCyclicBaseObject 𝒞 hS).from T :
@@ -557,7 +557,7 @@ theorem natCard_cyclicPointwiseUnitObject_end :
           cyclicPointwiseHomArrow_homMk (x := cyclicPointwiseUnitObject p 𝒞 hS)
             (y := cyclicPointwiseUnitObject p 𝒞 hS) p 𝒞 hS _ a⟩⟩
   refine (Nat.card_congr (e.trans (cyclicArrowsEquiv p 𝒞 hS _))).trans ?_
-  refine (Space.natCard_baseTerminal_hom_constantGroupSiteObject 𝒞 hS (CyclicGroup p)
+  refine (AlgebraicGeometry.Space.natCard_baseTerminal_hom_constantGroupSiteObject 𝒞 hS (CyclicGroup p)
     (contains_cyclicGroupScheme p 𝒞 hS)).trans ?_
   exact (Nat.card_congr Multiplicative.toAdd).trans (Nat.card_zmod p)
 
@@ -571,12 +571,12 @@ def cyclicPointwisePiBaseIso (n : ℕ) :
 /-- The description of the functions on an object of the site by their values at the points over
 `S` is invariant under isomorphism. -/
 theorem bijective_structureSheaf_map_of_iso
-    {X W : BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS} (e : X ≅ W)
-    (h : Function.Bijective (fun (s : ↥((BigFppfOver.structureSheaf 𝒞 _ hS).obj.obj (op W)))
-      (b : cyclicBaseObject 𝒞 hS ⟶ W) => (BigFppfOver.structureSheaf 𝒞 _ hS).obj.map b.op s)) :
-    Function.Bijective (fun (s : ↥((BigFppfOver.structureSheaf 𝒞 _ hS).obj.obj (op X)))
-      (b : cyclicBaseObject 𝒞 hS ⟶ X) => (BigFppfOver.structureSheaf 𝒞 _ hS).obj.map b.op s) := by
-  let 𝒪 := (BigFppfOver.structureSheaf 𝒞 _ hS).obj
+    {X W : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS} (e : X ≅ W)
+    (h : Function.Bijective (fun (s : ↥((AlgebraicGeometry.BigFppfOver.structureSheaf 𝒞 _ hS).obj.obj (op W)))
+      (b : cyclicBaseObject 𝒞 hS ⟶ W) => (AlgebraicGeometry.BigFppfOver.structureSheaf 𝒞 _ hS).obj.map b.op s)) :
+    Function.Bijective (fun (s : ↥((AlgebraicGeometry.BigFppfOver.structureSheaf 𝒞 _ hS).obj.obj (op X)))
+      (b : cyclicBaseObject 𝒞 hS ⟶ X) => (AlgebraicGeometry.BigFppfOver.structureSheaf 𝒞 _ hS).obj.map b.op s) := by
+  let 𝒪 := (AlgebraicGeometry.BigFppfOver.structureSheaf 𝒞 _ hS).obj
   let E : ((cyclicBaseObject 𝒞 hS ⟶ W) → ↥(𝒪.obj (op (cyclicBaseObject 𝒞 hS)))) ≃
       ((cyclicBaseObject 𝒞 hS ⟶ X) → ↥(𝒪.obj (op (cyclicBaseObject 𝒞 hS)))) :=
     { toFun F b := F (b ≫ e.hom)
@@ -596,23 +596,23 @@ theorem bijective_structureSheaf_map_of_iso
 /-- **The functions on the base of `U^{n+1}` are the functions on its points over `S`**, with
 values in `Γ(S, 𝒪_S)`. -/
 theorem bijective_structureSheaf_map_cyclicPointwisePi (n : ℕ) :
-    Function.Bijective (fun (s : ↥((BigFppfOver.structureSheaf 𝒞 _ hS).obj.obj
+    Function.Bijective (fun (s : ↥((AlgebraicGeometry.BigFppfOver.structureSheaf 𝒞 _ hS).obj.obj
         (op ((cyclicPointwise p 𝒞 hS).p.obj
           (∏ᶜ fun _ : Fin (n + 1) => cyclicPointwiseUnitObject p 𝒞 hS)))))
       (b : cyclicBaseObject 𝒞 hS ⟶ (cyclicPointwise p 𝒞 hS).p.obj
         (∏ᶜ fun _ : Fin (n + 1) => cyclicPointwiseUnitObject p 𝒞 hS)) =>
-        (BigFppfOver.structureSheaf 𝒞 _ hS).obj.map b.op s) :=
+        (AlgebraicGeometry.BigFppfOver.structureSheaf 𝒞 _ hS).obj.map b.op s) :=
   bijective_structureSheaf_map_of_iso 𝒞 hS (cyclicPointwisePiBaseIso p 𝒞 hS n)
-    (Space.bijective_structureSheaf_map_constantGroupSiteObject 𝒞 hS (CyclicPowerGroup p n)
+    (AlgebraicGeometry.Space.bijective_structureSheaf_map_constantGroupSiteObject 𝒞 hS (CyclicPowerGroup p n)
       (contains_cyclicPowerGroupScheme p 𝒞 hS n))
 
 /-- **The base of `U^{n+1}` is affine.** -/
 theorem isAffine_cyclicPointwisePi (n : ℕ) :
-    IsAffine ((BigFppfOver.toScheme 𝒞 _ hS).obj ((cyclicPointwise p 𝒞 hS).p.obj
+    IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 _ hS).obj ((cyclicPointwise p 𝒞 hS).p.obj
       (∏ᶜ fun _ : Fin (n + 1) => cyclicPointwiseUnitObject p 𝒞 hS))) :=
-  haveI := Space.isAffine_constantGroupSiteObject 𝒞 hS (CyclicPowerGroup p n)
+  haveI := AlgebraicGeometry.Space.isAffine_constantGroupSiteObject 𝒞 hS (CyclicPowerGroup p n)
     (contains_cyclicPowerGroupScheme p 𝒞 hS n)
   IsAffine.of_isIso
-    ((BigFppfOver.toScheme 𝒞 _ hS).mapIso (cyclicPointwisePiBaseIso p 𝒞 hS n)).hom
+    ((AlgebraicGeometry.BigFppfOver.toScheme 𝒞 _ hS).mapIso (cyclicPointwisePiBaseIso p 𝒞 hS n)).hom
 
 end Stacks.Examples.UnboundedDerivedPushforward

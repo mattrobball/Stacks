@@ -76,14 +76,14 @@ theorem sheafOfModules_isFiniteLocallyFree_conormalSheaf_of_smooth {Z X S : Sche
   have := hS.epi_g
   have h₂ : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := Z.ringCatSheaf) (Stacks.ConormalSequenceRight.conormalShortComplex i p).X₂ :=
-    VectorBundleKZero.isFiniteLocallyFree_toSheaf
-      (VectorBundleKZero.isFiniteLocallyFree_pullback i _
-        (have := Scheme.Hom.isFiniteLocallyFree_relativeDifferentials p
+    AlgebraicGeometry.VectorBundleKZero.isFiniteLocallyFree_toSheaf
+      (AlgebraicGeometry.VectorBundleKZero.isFiniteLocallyFree_pullback i _
+        (have := AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFree_relativeDifferentials p
          Stacks.StalkFreeBridge.finiteLocallyFree_isFiniteLocallyFree _))
   have h₃ : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := Z.ringCatSheaf) (Stacks.ConormalSequenceRight.conormalShortComplex i p).X₃ :=
-    Scheme.Hom.isFiniteLocallyFree_relativeDifferentials (i ≫ p)
-  have hker := isFiniteLocallyFree_kernel_of_epi_of_isFiniteLocallyFree
+    AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFree_relativeDifferentials (i ≫ p)
+  have hker := AlgebraicGeometry.isFiniteLocallyFree_kernel_of_epi_of_isFiniteLocallyFree
     (Stacks.ConormalSequenceRight.conormalShortComplex i p).g h₂ h₃
   have e := IsLimit.conePointUniqueUpToIso hS.fIsKernel (limit.isLimit _)
   have h₁ := @AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso _ _ _ e.symm hker
@@ -109,11 +109,11 @@ variable {Z X Y : Scheme.{u}} (i : Z ⟶ X) (j : Z ⟶ Y) (p : X ⟶ Y)
 theorem classOf_conormalSheaf_of_smooth (h : i ≫ p = j)
     (hj : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := Z.ringCatSheaf)
       (conormalSheaf j : Z.Modules)) :
-    VectorBundleKZero.classOf Z (conormalSheaf i) =
-      VectorBundleKZero.classOf Z (conormalSheaf j) +
-        VectorBundleKZero.pullbackRingHom i
-          (VectorBundleKZero.classOf X (Scheme.Hom.relativeDifferentials p)) := by
-  have hp : FormallySmooth p :=
+    AlgebraicGeometry.VectorBundleKZero.classOf Z (conormalSheaf i) =
+      AlgebraicGeometry.VectorBundleKZero.classOf Z (conormalSheaf j) +
+        AlgebraicGeometry.VectorBundleKZero.pullbackRingHom i
+          (AlgebraicGeometry.VectorBundleKZero.classOf X (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)) := by
+  have hp : AlgebraicGeometry.FormallySmooth p :=
     ((Stacks.Smooth.smooth_iff_locallyOfFinitePresentation_and_formallySmooth p).mp
       inferInstance).2
   have hS := Stacks.ConormalSequenceUnramifiedPair.shortExact_of_comp_eq_zero_of_exact i j p h hp
@@ -126,23 +126,23 @@ theorem classOf_conormalSheaf_of_smooth (h : i ≫ p = j)
   have eX : (conormalSheaf i : Z.Modules) ≅ S.X₂ :=
     Stacks.Thickenings.immersionConormalSheafIsoUniversalConormalSheaf i
   have hΩ : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf)
-      (Scheme.Hom.relativeDifferentials p) :=
-    have := Scheme.Hom.isFiniteLocallyFree_relativeDifferentials p
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) :=
+    have := AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFree_relativeDifferentials p
     Stacks.StalkFreeBridge.finiteLocallyFree_isFiniteLocallyFree _
   have h₃ : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := Z.ringCatSheaf) S.X₃ :=
-    VectorBundleKZero.isFiniteLocallyFree_pullback i _ hΩ
+    AlgebraicGeometry.VectorBundleKZero.isFiniteLocallyFree_pullback i _ hΩ
   have h₁ : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := Z.ringCatSheaf) S.X₁ :=
     @Stacks.FiniteLocallyFree.IsFiniteLocallyFree.of_iso.{u, u, u} _ _ _ _ _ _ _ _ eY hj
   have h₂ : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := Z.ringCatSheaf) S.X₂ :=
-    VectorBundleKZero.isFiniteLocallyFree_ofSheaf
+    AlgebraicGeometry.VectorBundleKZero.isFiniteLocallyFree_ofSheaf
       (Stacks.Chow.GenuineChern.isFiniteLocallyFree_of_shortExact S hS
-        (VectorBundleKZero.isFiniteLocallyFree_toSheaf h₁)
-        (VectorBundleKZero.isFiniteLocallyFree_toSheaf h₃))
-  have hrel := VectorBundleKZero.classOf_shortExact S.f S.g S.zero h₁ h₂ h₃ hS.exact
-  rw [VectorBundleKZero.classOf_eq_of_iso eX
+        (AlgebraicGeometry.VectorBundleKZero.isFiniteLocallyFree_toSheaf h₁)
+        (AlgebraicGeometry.VectorBundleKZero.isFiniteLocallyFree_toSheaf h₃))
+  have hrel := AlgebraicGeometry.VectorBundleKZero.classOf_shortExact S.f S.g S.zero h₁ h₂ h₃ hS.exact
+  rw [AlgebraicGeometry.VectorBundleKZero.classOf_eq_of_iso eX
       (@Stacks.FiniteLocallyFree.IsFiniteLocallyFree.of_iso.{u, u, u} _ _ _ _ _ _ _ _ eX.symm h₂),
-    VectorBundleKZero.classOf_eq_of_iso eY hj, hrel,
-    VectorBundleKZero.pullbackRingHom_classOf i _ hΩ]
+    AlgebraicGeometry.VectorBundleKZero.classOf_eq_of_iso eY hj, hrel,
+    AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf i _ hΩ]
 
 /-- **A class of `𝒞_{Z/Y}` pulled back along `i` gives one of `𝒞_{Z/X}`.** For immersions
 `i : Z ⟶ X` and `j : Z ⟶ Y` with `i ≫ p = j` and `p` smooth, if `𝒞_{Z/Y}` is finite locally free
@@ -151,12 +151,12 @@ is `i^*(β + [Ω_{X/Y}])`. -/
 theorem exists_pullbackRingHom_eq_classOf_conormalSheaf_of_smooth (h : i ≫ p = j)
     (hj : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := Z.ringCatSheaf)
       (conormalSheaf j : Z.Modules))
-    (hβ : ∃ β : VectorBundleKZero X,
-      VectorBundleKZero.pullbackRingHom i β = VectorBundleKZero.classOf Z (conormalSheaf j)) :
-    ∃ β : VectorBundleKZero X,
-      VectorBundleKZero.pullbackRingHom i β = VectorBundleKZero.classOf Z (conormalSheaf i) := by
+    (hβ : ∃ β : AlgebraicGeometry.VectorBundleKZero X,
+      AlgebraicGeometry.VectorBundleKZero.pullbackRingHom i β = AlgebraicGeometry.VectorBundleKZero.classOf Z (conormalSheaf j)) :
+    ∃ β : AlgebraicGeometry.VectorBundleKZero X,
+      AlgebraicGeometry.VectorBundleKZero.pullbackRingHom i β = AlgebraicGeometry.VectorBundleKZero.classOf Z (conormalSheaf i) := by
   obtain ⟨β, hβ⟩ := hβ
-  refine ⟨β + VectorBundleKZero.classOf X (Scheme.Hom.relativeDifferentials p), ?_⟩
+  refine ⟨β + AlgebraicGeometry.VectorBundleKZero.classOf X (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p), ?_⟩
   rw [map_add, hβ, classOf_conormalSheaf_of_smooth i j p h hj]
 
 end Stacks.Conormal

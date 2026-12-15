@@ -30,7 +30,7 @@ only additive.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open HomologicalComplex ComplexShape StacksDraft.StupidTruncation
+open HomologicalComplex ComplexShape _root_.Stacks.StacksDraft.StupidTruncation
 
 namespace Stacks.HomotopyDevissage
 

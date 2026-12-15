@@ -164,7 +164,7 @@ variable {C₁ : Type w₁} [Category.{w₂} C₁] {C₂ : Type w₃} [Category.
 indexed by the pairs `(t, r)` of integers with `t + r = n`. This is the universal property of
 `HomologicalComplex.mapBifunctorDesc` and `HomologicalComplex.mapBifunctor.hom_ext` read as a
 coproduct. -/
-public def isColimitCofanιMapBifunctor :
+public def _root_.Stacks.HomologicalComplex.isColimitCofanιMapBifunctor :
     IsColimit (Cofan.mk ((mapBifunctor K₁ K₂ F (ComplexShape.up ℤ)).X n)
       (fun ij : {ij : ℤ × ℤ // ij.1 + ij.2 = n} =>
         ιMapBifunctor K₁ K₂ F (ComplexShape.up ℤ) ij.val.1 ij.val.2 n
@@ -182,57 +182,57 @@ namespace AlgebraicGeometry.RingedSite
 
 universe u
 
-variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
 
-attribute [local instance] ringSheafSectionsCommRing presheafOfModulesMonoidalCategory
-  curriedTensorPreservesZeroMorphisms curriedTensorObjPreservesZeroMorphisms
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.ringSheafSectionsCommRing Stacks.AlgebraicGeometry.RingedSite.presheafOfModulesMonoidalCategory
+  Stacks.AlgebraicGeometry.RingedSite.curriedTensorPreservesZeroMorphisms Stacks.AlgebraicGeometry.RingedSite.curriedTensorObjPreservesZeroMorphisms
 
 variable (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
   (n : ℤ) (W : X.C)
 
 /-- The inclusion of the `(t, r)` summand into the degree-`n` term of the presheaf-level total
 tensor complex `AlgebraicGeometry.RingedSite.tensorTotalPresheaf`, read on sections over `W`. -/
-public abbrev ιTensorTotalPresheafSections (t r : ℤ) (h : t + r = n) :
-    (tensorTotalPresheafTerm X A B t r).obj (op W) ⟶
-      ((tensorTotalPresheaf X A B).X n).obj (op W) :=
+public abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.ιTensorTotalPresheafSections (t r : ℤ) (h : t + r = n) :
+    (Stacks.AlgebraicGeometry.RingedSite.tensorTotalPresheafTerm X A B t r).obj (op W) ⟶
+      ((Stacks.AlgebraicGeometry.RingedSite.tensorTotalPresheaf X A B).X n).obj (op W) :=
   (PresheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj (op W)).map
-    (ιTensorTotalPresheaf X A B t r n h)
+    (Stacks.AlgebraicGeometry.RingedSite.ιTensorTotalPresheaf X A B t r n h)
 
 /-- **The summand inclusions into the degree-`n` term of the presheaf-level total complex, read
 on sections over `W`, form a colimiting cofan of modules.** The presheaf-level total complex is
 a coproduct of presheaves of modules, and evaluation at `W` preserves it. -/
-public def isColimitCofanTensorTotalPresheafSections :
-    IsColimit (Cofan.mk (((tensorTotalPresheaf X A B).X n).obj (op W))
+public def _root_.Stacks.AlgebraicGeometry.RingedSite.isColimitCofanTensorTotalPresheafSections :
+    IsColimit (Cofan.mk (((Stacks.AlgebraicGeometry.RingedSite.tensorTotalPresheaf X A B).X n).obj (op W))
       (fun ij : {ij : ℤ × ℤ // ij.1 + ij.2 = n} =>
-        ιTensorTotalPresheafSections X A B n W ij.val.1 ij.val.2 ij.property)) :=
+        Stacks.AlgebraicGeometry.RingedSite.ιTensorTotalPresheafSections X A B n W ij.val.1 ij.val.2 ij.property)) :=
   isColimitCofanMkObjOfIsColimit
     (PresheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj (op W)) _ _
-    (HomologicalComplex.isColimitCofanιMapBifunctor (underlyingPresheafComplex X A)
-      (underlyingPresheafComplex X B)
+    (Stacks.HomologicalComplex.isColimitCofanιMapBifunctor (Stacks.AlgebraicGeometry.RingedSite.underlyingPresheafComplex X A)
+      (Stacks.AlgebraicGeometry.RingedSite.underlyingPresheafComplex X B)
       (curriedTensor (PresheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)) n)
 
 /-- **Every section of the degree-`n` term of the presheaf-level total tensor complex is a finite
 sum of pure tensors — over the very object it is given on.** No shrinking occurs: the
 presheaf-level total complex is a coproduct formed objectwise, and the objectwise tensor product
 of presheaves of modules is the tensor product of the modules of sections. -/
-public theorem exists_sum_tmul_tensorTotalPresheaf
-    (u : ((tensorTotalPresheaf X A B).X n).obj (op W)) :
+public theorem _root_.Stacks.AlgebraicGeometry.RingedSite.exists_sum_tmul_tensorTotalPresheaf
+    (u : ((Stacks.AlgebraicGeometry.RingedSite.tensorTotalPresheaf X A B).X n).obj (op W)) :
     ∃ (κ : Type) (_ : Fintype κ) (t r : κ → ℤ) (h : ∀ j, t j + r j = n)
       (a : ∀ j, (A.X (t j)).val.obj (op W)) (b : ∀ j, (B.X (r j)).val.obj (op W)),
-      u = ∑ j, (ιTensorTotalPresheafSections X A B n W (t j) (r j) (h j)).hom
+      u = ∑ j, (Stacks.AlgebraicGeometry.RingedSite.ιTensorTotalPresheafSections X A B n W (t j) (r j) (h j)).hom
         (a j ⊗ₜ[(Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj (op W)] b j) := by
   classical
   obtain ⟨S, y, hy⟩ := Stacks.SheafOfModules.CoproductSheafification.exists_finset_eq_sum_inj
-    (isColimitCofanTensorTotalPresheafSections X A B n W) u
+    (Stacks.AlgebraicGeometry.RingedSite.isColimitCofanTensorTotalPresheafSections X A B n W) u
   choose m a b hab using fun ij : {ij : ℤ × ℤ // ij.1 + ij.2 = n} =>
     TensorProduct.exists_sum_tmul_eq (y ij)
   have key : ∀ ij : {ij : ℤ × ℤ // ij.1 + ij.2 = n},
-      (ιTensorTotalPresheafSections X A B n W ij.val.1 ij.val.2 ij.property).hom (y ij) =
-        ∑ j : Fin (m ij), (ιTensorTotalPresheafSections X A B n W ij.val.1 ij.val.2 ij.property).hom
+      (Stacks.AlgebraicGeometry.RingedSite.ιTensorTotalPresheafSections X A B n W ij.val.1 ij.val.2 ij.property).hom (y ij) =
+        ∑ j : Fin (m ij), (Stacks.AlgebraicGeometry.RingedSite.ιTensorTotalPresheafSections X A B n W ij.val.1 ij.val.2 ij.property).hom
           (a ij j ⊗ₜ[(Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj (op W)] b ij j) := by
     intro ij
     rw [hab ij]
-    exact map_sum (ιTensorTotalPresheafSections X A B n W ij.val.1 ij.val.2
+    exact map_sum (Stacks.AlgebraicGeometry.RingedSite.ιTensorTotalPresheafSections X A B n W ij.val.1 ij.val.2
         ij.property).hom _ Finset.univ
   refine ⟨(ij : {x // x ∈ S}) × Fin (m ij.val), inferInstance,
     fun j => (j.1 : {ij : ℤ × ℤ // ij.1 + ij.2 = n}).val.1,
@@ -245,16 +245,16 @@ public theorem exists_sum_tmul_tensorTotalPresheaf
 
 /-- The sheafification unit of the degree-`n` term of the presheaf-level total tensor complex is
 locally surjective: this is the one localization the decomposition needs. -/
-public theorem isLocallySurjective_unit_tensorTotalPresheaf :
+public theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isLocallySurjective_unit_tensorTotalPresheaf :
     Presheaf.IsLocallySurjective X.J
       ((PresheafOfModules.toPresheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj).map
         ((PresheafOfModules.sheafificationAdjunction
           (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)).unit.app
-          ((tensorTotalPresheaf X A B).X n))) := by
+          ((Stacks.AlgebraicGeometry.RingedSite.tensorTotalPresheaf X A B).X n))) := by
   change Presheaf.IsLocallySurjective X.J
     (CategoryTheory.toSheafify X.J
       ((PresheafOfModules.toPresheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj).obj
-        ((tensorTotalPresheaf X A B).X n)))
+        ((Stacks.AlgebraicGeometry.RingedSite.tensorTotalPresheaf X A B).X n)))
   infer_instance
 
 /-- **A section of the total tensor complex is, on a covering sieve, a finite sum of pure
@@ -265,21 +265,21 @@ and `bⱼ` of `B^{rⱼ}` with `tⱼ + rⱼ = n`.
 This is the passage through a total complex that the single-tensor statement
 `Stacks.SheafOfModules.TensorUnit.exists_sieve_sum_monoidalTensorSection` does not give, and it
 is the first step of the proof of Stacks 0FPD, conclusion (a). -/
-public theorem exists_sieve_sum_tensorTotalSection (U : X.C)
-    (s : ((tensorTotal X A B).X n).val.obj (op U)) :
+public theorem _root_.Stacks.AlgebraicGeometry.RingedSite.exists_sieve_sum_tensorTotalSection (U : X.C)
+    (s : ((Stacks.AlgebraicGeometry.RingedSite.tensorTotal X A B).X n).val.obj (op U)) :
     ∃ T : Sieve U, T ∈ X.J U ∧ ∀ ⦃W : X.C⦄ (g : W ⟶ U), T.arrows g →
       ∃ (κ : Type) (_ : Fintype κ) (t r : κ → ℤ) (h : ∀ j, t j + r j = n)
         (a : ∀ j, (A.X (t j)).val.obj (op W)) (b : ∀ j, (B.X (r j)).val.obj (op W)),
-        ((tensorTotal X A B).X n).val.map g.op s =
-          ∑ j, tensorTotalSectionAt X A B W (t j) (r j) n (h j) (a j) (b j) := by
-  refine ⟨_, (isLocallySurjective_unit_tensorTotalPresheaf X A B n).imageSieve_mem s, ?_⟩
+        ((Stacks.AlgebraicGeometry.RingedSite.tensorTotal X A B).X n).val.map g.op s =
+          ∑ j, Stacks.AlgebraicGeometry.RingedSite.tensorTotalSectionAt X A B W (t j) (r j) n (h j) (a j) (b j) := by
+  refine ⟨_, (Stacks.AlgebraicGeometry.RingedSite.isLocallySurjective_unit_tensorTotalPresheaf X A B n).imageSieve_mem s, ?_⟩
   rintro W g ⟨u, hu⟩
-  obtain ⟨κ, hκ, t, r, h, a, b, hab⟩ := exists_sum_tmul_tensorTotalPresheaf X A B n W u
+  obtain ⟨κ, hκ, t, r, h, a, b, hab⟩ := Stacks.AlgebraicGeometry.RingedSite.exists_sum_tmul_tensorTotalPresheaf X A B n W u
   refine ⟨κ, hκ, t, r, h, a, b, hu.symm.trans ?_⟩
   rw [hab]
   exact map_sum (((PresheafOfModules.sheafificationAdjunction
     (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)).unit.app
-    ((tensorTotalPresheaf X A B).X n)).app (op W)).hom _ Finset.univ
+    ((Stacks.AlgebraicGeometry.RingedSite.tensorTotalPresheaf X A B).X n)).app (op W)).hom _ Finset.univ
 
 end AlgebraicGeometry.RingedSite
 
@@ -291,7 +291,7 @@ universe u
 
 variable (X : AlgebraicGeometry.RingedSpace.{u, u})
   (A B : CochainComplex
-    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite X).O)) ℤ) (n : ℤ)
+    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSpace.ringedSite X).O)) ℤ) (n : ℤ)
 
 /-- **A section of the total tensor complex on a ringed space is, on a neighbourhood of each
 point, a finite sum of pure tensors.** Given a section `s` of `Tot(A ⊗_{𝒪_X} B)^n` over an open
@@ -302,14 +302,14 @@ point, a finite sum of pure tensors.** Given a section `s` of `Tot(A ⊗_{𝒪_X
 This is the shape the shrinking argument of Stacks 0FPD, conclusion (a), consumes: membership of
 a sieve in the open-cover topology is by definition the existence of such a `V` at every
 point. -/
-public theorem exists_nhd_sum_tensorTotalSection (U : Opens X.carrier)
-    (s : ((tensorTotal (ringedSite X) A B).X n).val.obj (op U)) (x : X.carrier) (hx : x ∈ U) :
+public theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.exists_nhd_sum_tensorTotalSection (U : Opens X.carrier)
+    (s : ((Stacks.AlgebraicGeometry.RingedSite.tensorTotal (Stacks.AlgebraicGeometry.RingedSpace.ringedSite X) A B).X n).val.obj (op U)) (x : X.carrier) (hx : x ∈ U) :
     ∃ (V : Opens X.carrier) (hVU : V ≤ U), x ∈ V ∧
       ∃ (κ : Type) (_ : Fintype κ) (t r : κ → ℤ) (h : ∀ j, t j + r j = n)
         (a : ∀ j, (A.X (t j)).val.obj (op V)) (b : ∀ j, (B.X (r j)).val.obj (op V)),
-        ((tensorTotal (ringedSite X) A B).X n).val.map (homOfLE hVU).op s =
-          ∑ j, tensorTotalSectionAt (ringedSite X) A B V (t j) (r j) n (h j) (a j) (b j) := by
-  obtain ⟨T, hT, hsum⟩ := exists_sieve_sum_tensorTotalSection (ringedSite X) A B n U s
+        ((Stacks.AlgebraicGeometry.RingedSite.tensorTotal (Stacks.AlgebraicGeometry.RingedSpace.ringedSite X) A B).X n).val.map (homOfLE hVU).op s =
+          ∑ j, Stacks.AlgebraicGeometry.RingedSite.tensorTotalSectionAt (Stacks.AlgebraicGeometry.RingedSpace.ringedSite X) A B V (t j) (r j) n (h j) (a j) (b j) := by
+  obtain ⟨T, hT, hsum⟩ := Stacks.AlgebraicGeometry.RingedSite.exists_sieve_sum_tensorTotalSection (Stacks.AlgebraicGeometry.RingedSpace.ringedSite X) A B n U s
   obtain ⟨V, k, hk, hxV⟩ := (Opens.mem_grothendieckTopology _).mp hT x hx
   obtain ⟨κ, hκ, t, r, h, a, b, hab⟩ := hsum k hk
   exact ⟨V, leOfHom k, hxV, κ, hκ, t, r, h, a, b, by

@@ -108,15 +108,17 @@ about that comparison.
 * [Stacks Project, Tag 06KB](https://stacks.math.columbia.edu/tag/06KB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The 1-morphism attached to a map of presheaves by Stacks 0458 takes a point of the fibred
@@ -194,7 +196,7 @@ these is unfolded at `implicit` transparency, so a goal naming both a point and 
 idiom as in `Quotient/ProjectionTwoArrow.lean` and
 `StacksFrontier/CategoryTheory/Sites/Stack/IsomPresheaf.lean` — is what lets the ordinary tactics
 see through it. -/
-attribute [local implicit_reducible] fibredCategory typeToGrpd
+attribute [local implicit_reducible] fibredCategory CategoryTheory.typeToGrpd
   Bicategory.InducedBicategory BasedCategory.ofFunctor
   CategoryTheory.Functor.toPseudofunctor'
   CategoryTheory.pseudofunctorOfIsLocallyDiscrete Quiver.Hom.toLoc
@@ -395,7 +397,7 @@ private lemma arrowImage_comp (hβ : IsCocycle G X f β)
 
 /-- The action of an arrow is invertible: its component of `β` lies over an identity of the site,
 and a vertical arrow of a category fibred in groupoids is an isomorphism. -/
-private lemma arrowImage_isIso (hX : X.p.IsFiberedInGroupoids)
+private lemma arrowImage_isIso (hX : (CategoryTheory.Functor.IsFiberedInGroupoids X.p))
     (T : BigFppfOver C S hS)
     {x y : G.objects.obj.obj (Opposite.op T)} (a : G.arrows.obj.obj (Opposite.op T))
     (hs : G.source.hom.app (Opposite.op T) a = x)
@@ -410,7 +412,7 @@ private lemma arrowImage_isIso (hX : X.p.IsFiberedInGroupoids)
   infer_instance
 
 /-- The action preserves identity arrows: an invertible idempotent is an identity. -/
-private lemma arrowImage_id (hX : X.p.IsFiberedInGroupoids) (hβ : IsCocycle G X f β)
+private lemma arrowImage_id (hX : (CategoryTheory.Functor.IsFiberedInGroupoids X.p)) (hβ : IsCocycle G X f β)
     (T : BigFppfOver C S hS)
     (x : G.toGroupoidInFunctors.Evaluation (Opposite.op T)) :
     let e := G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op T)
@@ -430,7 +432,7 @@ private lemma arrowImage_id (hX : X.p.IsFiberedInGroupoids) (hβ : IsCocycle G X
 
 /-- The action of the arrows, read as a functor out of the evaluated groupoid at a test object of
 the site. -/
-private noncomputable def fibreCocycleFunctor (hX : X.p.IsFiberedInGroupoids)
+private noncomputable def fibreCocycleFunctor (hX : (CategoryTheory.Functor.IsFiberedInGroupoids X.p))
     (hβ : IsCocycle G X f β) (T : BigFppfOver C S hS) :
     G.toGroupoidInFunctors.Evaluation (Opposite.op T) ⥤ X.obj where
   obj x := f.obj (point G.objects.obj T x)
@@ -442,7 +444,7 @@ private noncomputable def fibreCocycleFunctor (hX : X.p.IsFiberedInGroupoids)
   map_comp := arrowImage_comp G X f β hβ T
 
 /-- These fibrewise functors are compatible with restriction along an arrow of the site. -/
-private lemma fibreCocycleFunctor_baseChange (hX : X.p.IsFiberedInGroupoids)
+private lemma fibreCocycleFunctor_baseChange (hX : (CategoryTheory.Functor.IsFiberedInGroupoids X.p))
     (hβ : IsCocycle G X f β)
     {T T' : BigFppfOver C S hS} (k : T ⟶ T')
     {x y : G.toGroupoidInFunctors.Evaluation (Opposite.op T')} (a : x ⟶ y) :
@@ -460,7 +462,7 @@ private lemma fibreCocycleFunctor_baseChange (hX : X.p.IsFiberedInGroupoids)
 
 /-- The pointwise groupoid fibration of `G`, the presentation the quotient stack stackifies. -/
 private noncomputable abbrev presentation :=
-  presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)
+  CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)
 
 /-- The base component of an identity of the presentation. -/
 private lemma presentation_id_base (x : (presentation G).obj) :
@@ -475,7 +477,7 @@ private lemma presentation_id_fiber (x : (presentation G).obj) :
     (𝟙 x : x ⟶ x).fiber =
       @eqToHom (G.toGroupoidInFunctors.Evaluation (Opposite.op x.base)) _ _ _
         (G.objects.obj.map_id_apply (Opposite.op x.base) x.fiber).symm := by
-  dsimp only [presentation, presheafOfGroupoids, presheafOfCategories,
+  dsimp only [presentation, CategoryTheory.presheafOfGroupoids, CategoryTheory.presheafOfCategories,
     BasedCategory.ofFunctor] at x ⊢
   simp only [Pseudofunctor.CoGrothendieck.categoryStruct_id_fiber,
     Functor.toPseudofunctor'_mapId, eqToIso.inv, Cat.eqToHom_app]
@@ -487,11 +489,11 @@ private lemma presentation_comp_fiber {x y z : (presentation G).obj}
     (a ≫ b).fiber = a.fiber ≫
       (Deformation.evaluationMap G.toGroupoidInFunctors a.base.op).map b.fiber ≫
         eqToHom (G.objects.obj.map_comp_apply b.base.op a.base.op z.fiber).symm :=
-  PresheafOfCategories.comp_fiber _ a b
+  CategoryTheory.PresheafOfCategories.comp_fiber _ a b
 
 /-- The value on an arrow of the presentation of the 1-morphism the cocycle defines: first the
 action of its fibre arrow, then the image under `f` of the canonical arrow over its base. -/
-private noncomputable def cocycleMap (hX : X.p.IsFiberedInGroupoids)
+private noncomputable def cocycleMap (hX : (CategoryTheory.Functor.IsFiberedInGroupoids X.p))
     (hβ : IsCocycle G X f β) {x y : (presentation G).obj} (a : x ⟶ y) :
     f.obj (point G.objects.obj x.base x.fiber) ⟶
       f.obj (point G.objects.obj y.base y.fiber) :=
@@ -499,7 +501,7 @@ private noncomputable def cocycleMap (hX : X.p.IsFiberedInGroupoids)
     f.map (pointHom G.objects.obj a.base (y := y.fiber) rfl)
 
 /-- It preserves identities. -/
-private lemma cocycleMap_id (hX : X.p.IsFiberedInGroupoids)
+private lemma cocycleMap_id (hX : (CategoryTheory.Functor.IsFiberedInGroupoids X.p))
     (hβ : IsCocycle G X f β) (x : (presentation G).obj) :
     cocycleMap G X f β hX hβ (𝟙 x) = 𝟙 _ := by
   simp only [cocycleMap, presentation_id_base, presentation_id_fiber]
@@ -520,7 +522,7 @@ private lemma cocycleMap_id (hX : X.p.IsFiberedInGroupoids)
   exact f.map_id _
 
 /-- It preserves composition. -/
-private lemma cocycleMap_comp (hX : X.p.IsFiberedInGroupoids)
+private lemma cocycleMap_comp (hX : (CategoryTheory.Functor.IsFiberedInGroupoids X.p))
     (hβ : IsCocycle G X f β) {x y z : (presentation G).obj}
     (a : x ⟶ y) (b : y ⟶ z) :
     cocycleMap G X f β hX hβ (a ≫ b) =
@@ -560,7 +562,7 @@ private lemma cocycleMap_comp (hX : X.p.IsFiberedInGroupoids)
     (fibreCocycleFunctor_baseChange G X f β hX hβ a.base b.fiber)
 
 /-- The functor out of the pointwise groupoid presentation that the cocycle defines. -/
-private noncomputable def cocycleFunctor (hX : X.p.IsFiberedInGroupoids)
+private noncomputable def cocycleFunctor (hX : (CategoryTheory.Functor.IsFiberedInGroupoids X.p))
     (hβ : IsCocycle G X f β) : (presentation G).obj ⥤ X.obj where
   obj x := f.obj (point G.objects.obj x.base x.fiber)
   map := cocycleMap G X f β hX hβ
@@ -585,7 +587,7 @@ private lemma arrowImage_lift
   infer_instance
 
 /-- The functor the cocycle defines lies over the site on arrows. -/
-private lemma cocycleMap_lift (hX : X.p.IsFiberedInGroupoids)
+private lemma cocycleMap_lift (hX : (CategoryTheory.Functor.IsFiberedInGroupoids X.p))
     (hβ : IsCocycle G X f β) {x y : (presentation G).obj} (a : x ⟶ y) :
     X.p.IsHomLift a.base (cocycleMap G X f β hX hβ a) := by
   have := pointHom_lift G.objects.obj a.base (y := y.fiber) rfl
@@ -597,7 +599,7 @@ private lemma cocycleMap_lift (hX : X.p.IsFiberedInGroupoids)
   infer_instance
 
 /-- The functor the cocycle defines commutes strictly with the projections to the site. -/
-private lemma cocycleFunctor_over (hX : X.p.IsFiberedInGroupoids)
+private lemma cocycleFunctor_over (hX : (CategoryTheory.Functor.IsFiberedInGroupoids X.p))
     (hβ : IsCocycle G X f β) :
     cocycleFunctor G X f β hX hβ ⋙ X.p = (presentation G).p := by
   apply CategoryTheory.Functor.ext
@@ -611,14 +613,14 @@ private lemma cocycleFunctor_over (hX : X.p.IsFiberedInGroupoids)
 
 /-- The 1-morphism over the site from the pointwise groupoid presentation to `X` that the cocycle
 defines. -/
-private noncomputable def cocycleBasedFunctor (hX : X.p.IsFiberedInGroupoids)
+private noncomputable def cocycleBasedFunctor (hX : (CategoryTheory.Functor.IsFiberedInGroupoids X.p))
     (hβ : IsCocycle G X f β) : BasedFunctor (presentation G) X where
   toFunctor := cocycleFunctor G X f β hX hβ
   w := cocycleFunctor_over G X f β hX hβ
 
 /-- On the arrows coming from the object space — those which are identities in their fibre — the
 functor the cocycle defines agrees with `f`. -/
-private lemma cocycleFunctor_map_projectionArrow (hX : X.p.IsFiberedInGroupoids)
+private lemma cocycleFunctor_map_projectionArrow (hX : (CategoryTheory.Functor.IsFiberedInGroupoids X.p))
     (hβ : IsCocycle G X f β)
     {x y : (fibredCategory C S hS G.objects.obj).val.obj} (a : x ⟶ y)
     (b : (⟨x.base, Discrete.as x.fiber⟩ : (presentation G).obj) ⟶
@@ -661,7 +663,7 @@ private lemma evaluation_hom_ext_transport
 
 /-- On a vertical arrow of the presentation whose underlying element of the arrow space is a given
 arrow, the functor the cocycle defines has precisely the prescribed action as its value. -/
-private lemma cocycleFunctor_map_verticalArrow (hX : X.p.IsFiberedInGroupoids)
+private lemma cocycleFunctor_map_verticalArrow (hX : (CategoryTheory.Functor.IsFiberedInGroupoids X.p))
     (hβ : IsCocycle G X f β) (T : BigFppfOver C S hS)
     (a : G.arrows.obj.obj (Opposite.op T))
     (b : (⟨T, G.source.hom.app (Opposite.op T) a⟩ : (presentation G).obj) ⟶
@@ -701,7 +703,7 @@ private lemma cocycleFunctor_map_verticalArrow (hX : X.p.IsFiberedInGroupoids)
 
 /-- A comparison on the presentation restricts, along the projection of Stacks 044R, to a
 comparison on the object space. -/
-private noncomputable def projectionComparison (hX : X.p.IsFiberedInGroupoids)
+private noncomputable def projectionComparison (hX : (CategoryTheory.Functor.IsFiberedInGroupoids X.p))
     (hβ : IsCocycle G X f β) (g : BasedFunctor (quotientStack G) X)
     (η : pointwiseToQuotientStack G ⋙ g.toFunctor ≅
       cocycleFunctor G X f β hX hβ) :
@@ -721,7 +723,7 @@ private noncomputable def projectionComparison (hX : X.p.IsFiberedInGroupoids)
     rw [hn])
 
 /-- That comparison, as a 2-isomorphism over the site. -/
-private noncomputable def projectionBasedComparison (hX : X.p.IsFiberedInGroupoids)
+private noncomputable def projectionBasedComparison (hX : (CategoryTheory.Functor.IsFiberedInGroupoids X.p))
     (hβ : IsCocycle G X f β) (g : BasedFunctor (quotientStack G) X)
     (η : pointwiseToQuotientStack G ⋙ g.toFunctor ≅
       cocycleFunctor G X f β hX hβ)
@@ -737,7 +739,7 @@ private noncomputable def projectionBasedComparison (hX : X.p.IsFiberedInGroupoi
 
 /-- The functor the cocycle defines, on the universe-lifted presentation that the stackification
 construction consumes. -/
-private noncomputable def quotientPrestackCocycleFunctor (hX : X.p.IsFiberedInGroupoids)
+private noncomputable def quotientPrestackCocycleFunctor (hX : (CategoryTheory.Functor.IsFiberedInGroupoids X.p))
     (hβ : IsCocycle G X f β) : BasedFunctor (quotientPrestack G) X where
   toFunctor := ULiftHom.down.{u, u + 1, u + 1} (C := (presentation G).obj) ⋙
     cocycleFunctor G X f β hX hβ
@@ -747,13 +749,13 @@ private noncomputable def quotientPrestackCocycleFunctor (hX : X.p.IsFiberedInGr
 
 /-- Restricting it along the universe lift returns the original functor. -/
 private lemma quotientPrestackCocycleFunctor_comp_equivalence
-    (hX : X.p.IsFiberedInGroupoids) (hβ : IsCocycle G X f β) :
+    (hX : (CategoryTheory.Functor.IsFiberedInGroupoids X.p)) (hβ : IsCocycle G X f β) :
     (quotientPrestackEquivalence G).functor ⋙
         (quotientPrestackCocycleFunctor G X f β hX hβ).toFunctor =
       cocycleFunctor G X f β hX hβ := rfl
 
 /-- The components of the comparison on the object space. -/
-private lemma projectionBasedComparison_app (hX : X.p.IsFiberedInGroupoids)
+private lemma projectionBasedComparison_app (hX : (CategoryTheory.Functor.IsFiberedInGroupoids X.p))
     (hβ : IsCocycle G X f β) (g : BasedFunctor (quotientStack G) X)
     (η : pointwiseToQuotientStack G ⋙ g.toFunctor ≅
       cocycleFunctor G X f β hX hβ)
@@ -788,7 +790,7 @@ private lemma naturality_of_heq {D : Type*} [Category D]
 
 /-- The comparison on the object space carries the canonical 2-morphism of Stacks 044S to the
 prescribed cocycle. -/
-private lemma projectionBasedComparison_twoArrow (hX : X.p.IsFiberedInGroupoids)
+private lemma projectionBasedComparison_twoArrow (hX : (CategoryTheory.Functor.IsFiberedInGroupoids X.p))
     (hβ : IsCocycle G X f β) (g : BasedFunctor (quotientStack G) X)
     (η : pointwiseToQuotientStack G ⋙ g.toFunctor ≅
       cocycleFunctor G X f β hX hβ)
@@ -848,26 +850,26 @@ clauses of Stacks 02ZN which exhibit the quotient as the stackification of its p
 `AlgebraicGeometry.Stack.isLocallyBijective_toQuotientStack` and
 `AlgebraicGeometry.Stack.essImage_toQuotientStack`. -/
 private theorem exists_extension_along_toQuotientStack
-    (hX : X.p.IsStackInGroupoids.{u + 1} (BigFppfOver.topology C S hS))
+    (hX : (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} X.p (BigFppfOver.topology C S hS)))
     (g₀ : BasedFunctor (quotientPrestack G) X) :
     ∃ (g : BasedFunctor (quotientStack G) X)
       (η : toQuotientStack G ⋙ g.toFunctor ≅ g₀.toFunctor),
       ∀ x : (quotientPrestack G).obj,
         X.p.IsHomLift (𝟙 ((quotientPrestack G).p.obj x)) (η.hom.app x) := by
   have hqfib : X.p.IsFibered := hX.isFiberedInGroupoids.isFibered
-  have hsq : X.p.IsStack (BigFppfOver.topology C S hS) :=
-    Functor.isStack_of_isStackInGroupoids hX
+  have hsq : (CategoryTheory.Functor.IsStack X.p (BigFppfOver.topology C S hS)) :=
+    CategoryTheory.Functor.isStack_of_isStackInGroupoids hX
   have hp := isFiberedInGroupoids_quotientPrestack G
   have hp' := isFiberedInGroupoids_quotientStack G
   have hsp' := isStack_quotientStack G
   have hGc := (isFibredOneMorphism_toQuotientStack G).comp_eq
-  refine ⟨⟨Functor.Stackification.extendGroupoid hp hp' hsp' hX.isFiberedInGroupoids hsq
+  refine ⟨⟨CategoryTheory.Functor.Stackification.extendGroupoid hp hp' hsp' hX.isFiberedInGroupoids hsq
       hGc g₀.w (isLocallyBijective_toQuotientStack G) (essImage_toQuotientStack G),
-      Functor.Stackification.extendGroupoid_comp_eq hp hp' hsp' hX.isFiberedInGroupoids hsq
+      CategoryTheory.Functor.Stackification.extendGroupoid_comp_eq hp hp' hsp' hX.isFiberedInGroupoids hsq
         hGc g₀.w (isLocallyBijective_toQuotientStack G) (essImage_toQuotientStack G)⟩,
-    Functor.Stackification.unitGroupoid hp hp' hsp' hX.isFiberedInGroupoids hsq
+    CategoryTheory.Functor.Stackification.unitGroupoid hp hp' hsp' hX.isFiberedInGroupoids hsq
       hGc g₀.w (isLocallyBijective_toQuotientStack G) (essImage_toQuotientStack G),
-    fun x => Functor.Stackification.isHomLift_unitGroupoid_app hp hp' hsp'
+    fun x => CategoryTheory.Functor.Stackification.isHomLift_unitGroupoid_app hp hp' hsp'
       hX.isFiberedInGroupoids hsq hGc g₀.w (isLocallyBijective_toQuotientStack G)
       (essImage_toQuotientStack G) x⟩
 
@@ -883,7 +885,7 @@ cocycle descends to a 1-morphism `g` out of the quotient stack, with a 2-isomorp
 `AlgebraicGeometry.Stack.quotientStack_desc`.  Leaving it a hypothesis costs nothing and leaves
 the universes of `X` unconstrained. -/
 public theorem quotientStack_desc_of_extendsAlongStackification
-    (hX : X.p.IsFiberedInGroupoids) (hβ : IsCocycle G X f β)
+    (hX : (CategoryTheory.Functor.IsFiberedInGroupoids X.p)) (hβ : IsCocycle G X f β)
     (hext : ∀ g₀ : BasedFunctor (quotientPrestack G) X,
       ∃ (g : BasedFunctor (quotientStack G) X)
         (η : toQuotientStack G ⋙ g.toFunctor ≅ g₀.toFunctor),
@@ -918,7 +920,7 @@ it. -/
 public theorem quotientStack_desc
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (X : BasedCategory (BigFppfOver C S hS))
-    (hX : X.p.IsStackInGroupoids.{u + 1} (BigFppfOver.topology C S hS))
+    (hX : (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} X.p (BigFppfOver.topology C S hS)))
     (f : BasedFunctor (fibredCategory C S hS G.objects.obj).val X)
     (β : BasedFunctor.comp
       (associatedMap C S hS G.source.hom).val.hom f ⟶
@@ -937,3 +939,4 @@ public theorem quotientStack_desc
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

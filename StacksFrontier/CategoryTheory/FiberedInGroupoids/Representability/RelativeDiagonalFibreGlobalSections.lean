@@ -22,9 +22,10 @@ comparison isomorphism.
   global sections of `relVertHomPresheaf` are these families.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
@@ -53,7 +54,7 @@ variable {p𝒯 Y}
 lemma RelVertFamily.ext {ψ ψ' : RelVertFamily p𝒯 Y} (h : ∀ a, ψ.val a = ψ'.val a) : ψ = ψ' :=
   Subtype.ext (funext h)
 
-variable (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids)
+variable (hq : (Functor.IsFiberedInGroupoids q)) (hp : (Functor.IsFiberedInGroupoids p))
   (hY : Y ⋙ RelProdP p q F = p𝒯) (hF : F ⋙ q = p)
 
 /-- **Global sections of `relVertHomPresheaf` are natural families of vertical morphisms over the
@@ -89,3 +90,4 @@ lemma relVertHomGlobalSectionEquiv_apply_coe
 end CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
 end
+end Stacks

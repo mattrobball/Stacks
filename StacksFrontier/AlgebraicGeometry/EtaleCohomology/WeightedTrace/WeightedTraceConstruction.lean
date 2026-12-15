@@ -161,18 +161,20 @@ and `weightedTraceStalkMap`, so that it never appears in a statement.
 * [Stacks Project, Tag 03PU](https://stacks.math.columbia.edu/tag/03PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped DirectSum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.DirectSum
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Transport
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Moving a morphism of presheaves across the identification of the stalks at two equal
 geometric points. -/
@@ -305,7 +307,7 @@ end FiberPoint
 section WeightedTrace
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- **The fibre integral on a geometric stalk.** The weighted sum over the geometric fibre of
 `f` above a geometric point `s` of `Y`, as a map out of the direct sum of stalks which the
@@ -322,7 +324,7 @@ public def weightedTraceStalkMap (w : X.obj → ℤ)
   AddCommGrpCat.ofHom
     (DirectSum.toAddMonoid (weightedTraceStalkSummand.{u, v} B f w F s))
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- The weighted sum over the geometric fibre, on the summand indexed by a point `x` of the
 fibre: the weight of `x` times the identification of the stalk of `f^{-1}F` at `x` with the
 stalk of `F` at `s`. -/
@@ -507,7 +509,7 @@ The other `0GKG` attributes in the development are all explicitly scoped: the é
 `...WeightedTrace.EtaleTraceCounit`, the fibre integral for an étale morphism in
 `...WeightedTrace.EtaleCanonicalWeighting`, and the fibre integral for a general locally
 quasi-finite morphism and a general weighting in `...WeightedTrace.FibreIntegral`. -/
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- For the zero weighting the weighted sum over the geometric fibre is the zero map. -/
 public theorem weightedTraceStalkMap_zero
     (F : Sheaf (SmallEtale.topology B Y.obj Y.property) AddCommGrpCat.{max (u + 1) v})
@@ -555,3 +557,4 @@ end SmallEtale
 end AlgebraicGeometry
 
 end
+end Stacks

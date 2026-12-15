@@ -105,8 +105,8 @@ available, and at it they are all instances.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -413,7 +413,7 @@ public theorem torsionCohomologyProperty_smallEtaleDerivedDirectImage
       (DerivedCategory.Plus.ι.obj K)) :
     torsionCohomologyProperty.{max (u + 1) v} Y.smallEtaleTopology
       (DerivedCategory.Plus.ι.obj ((smallEtaleDerivedDirectImage.{v} f).obj K)) :=
-  (Functor.derivedCategoryBPlus_rightDerivedFunctorPlus_obj
+  (CategoryTheory.Functor.derivedCategoryBPlus_rightDerivedFunctorPlus_obj
     (smallEtaleDirectImageAb.{max (u + 1) v} f)
     (torsionSheafProperty X.smallEtaleTopology) (torsionSheafProperty Y.smallEtaleTopology)
     (fun M hM p => torsionSheafProperty_rightDerived_smallEtaleDirectImageAb.{v} f p M hM) K

@@ -91,15 +91,17 @@ is that the registered isomorphism is the canonical one.
 * [Stacks Project, Tag 04CU](https://stacks.math.columbia.edu/tag/04CU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y U V : AlgebraicSpaces B S hS}
 
 /-! ### The three equation lemmas -/
@@ -205,3 +207,4 @@ theorem universalDerivation_sheafOfDifferentialsEtaleLocalizationIso (f : X ⟶ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

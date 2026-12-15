@@ -40,7 +40,7 @@ variable {R : Type u} [Ring R] (S : ShortComplex (ModuleCat.{v} R))
 
 /-- **The homology of a short complex of modules**, as the quotient of the kernel of `g` by the
 part of the image of `f` lying in it. -/
-def moduleCatHomologyLinearEquiv :
+def _root_.Stacks.CategoryTheory.ShortComplex.moduleCatHomologyLinearEquiv :
     S.homology ≃ₗ[R] (LinearMap.ker S.g.hom ⧸
       (LinearMap.range S.f.hom).submoduleOf (LinearMap.ker S.g.hom)) :=
   S.moduleCatLeftHomologyData.homologyIso.toLinearEquiv.trans
@@ -81,7 +81,7 @@ theorem toCochainComplex_d_hom (i : ℤ) :
 def homologyLinearEquivHcohom (hf : IsRegular f) (j : ℤ) :
     M.toCochainComplex.homology (j + 1) ≃ₗ[A] Hcohom (boundedFTFComplex M hf) j :=
   (M.toCochainComplex.homologyIsoSc' j (j + 1) (j + 1 + 1) (by simp) (by simp)).toLinearEquiv.trans
-    (((M.toCochainComplex.sc' j (j + 1) (j + 1 + 1)).moduleCatHomologyLinearEquiv).trans
+    (((CategoryTheory.ShortComplex.moduleCatHomologyLinearEquiv (M.toCochainComplex.sc' j (j + 1) (j + 1 + 1)))).trans
       (Submodule.Quotient.equiv _ _ (LinearEquiv.ofEq _ _ (by
           change LinearMap.ker (M.toCochainComplex.d (j + 1) (j + 1 + 1)).hom = _
           rw [toCochainComplex_d_hom]
@@ -139,8 +139,8 @@ def etaHomologyLinearEquivHeta (hf : IsRegular f) (j : ℤ) :
     (etaObject f M.toCochainComplex).homology (j + 1) ≃ₗ[A] Heta (boundedFTFComplex M hf) j :=
   ((etaObject f M.toCochainComplex).homologyIsoSc' j (j + 1) (j + 1 + 1) (by simp)
       (by simp)).toLinearEquiv.trans
-    ((((etaObject f M.toCochainComplex).sc' j (j + 1)
-        (j + 1 + 1)).moduleCatHomologyLinearEquiv).trans
+    (((CategoryTheory.ShortComplex.moduleCatHomologyLinearEquiv ((etaObject f M.toCochainComplex).sc' j (j + 1)
+        (j + 1 + 1)))).trans
       (Submodule.Quotient.equiv _ _ (etaCyclesEquivZeta M hf j) (by
         ext x
         simp only [Submodule.mem_map, Submodule.submoduleOf, Submodule.mem_comap,

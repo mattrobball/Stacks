@@ -56,6 +56,7 @@ projection keeps every subsequent rewrite type-correct without having to unfold
 * [Stacks Project, Tag 0CNI](https://stacks.math.columbia.edu/tag/0CNI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -215,10 +216,11 @@ noncomputable def finiteSubproductsConeIsLimit [HasProduct X] :
 end CategoryTheory.Limits.ProductsFromFiniteCofiltered
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Splitting off the factor indexed by `none` identifies a product over `Option α` in `Over K`
 with the binary product of that factor and the product of the remaining factors. -/
-noncomputable def overOptionProductIso {K : Scheme.{u}} {α : Type w}
+noncomputable def overOptionProductIso {K : AlgebraicGeometry.Scheme.{u}} {α : Type w}
     (Y : Option α → Over K) [HasProduct Y] [HasProduct (fun a : α => Y (some a))]
     [HasBinaryProduct (Y none) (∏ᶜ fun a : α => Y (some a))] :
     (∏ᶜ Y) ≅ Y none ⨯ (∏ᶜ fun a : α => Y (some a)) where
@@ -239,103 +241,104 @@ noncomputable def overOptionProductIso {K : Scheme.{u}} {α : Type w}
 
 /-- A limit of a finite diagram in `Over S` with affine vertices over an affine `S` has affine
 vertex. -/
-private lemma affine_of_isLimitOverProduct {S : Scheme.{u}} {J : Type w} [Finite J]
-    (F : Discrete J ⥤ Over S) (c : Cone F) (hc : IsLimit c) [IsAffine S]
-    (hF : ∀ j, IsAffine (F.obj j).left) : IsAffine c.pt.left := by
+private lemma affine_of_isLimitOverProduct {S : AlgebraicGeometry.Scheme.{u}} {J : Type w} [Finite J]
+    (F : Discrete J ⥤ Over S) (c : Cone F) (hc : IsLimit c) [AlgebraicGeometry.IsAffine S]
+    (hF : ∀ j, AlgebraicGeometry.IsAffine (F.obj j).left) : AlgebraicGeometry.IsAffine c.pt.left := by
   let e := Over.ConstructProducts.conesEquiv S F
   let c' := e.inverse.obj c
   have hc₁ : IsLimit (e.functor.obj c') := IsLimit.ofIsoLimit hc (e.counitIso.app c).symm
   have hc₂ : IsLimit c' := (IsLimit.ofConeEquiv e) hc₁
   have (j : WidePullbackShape J) :
-      IsAffine ((Over.ConstructProducts.widePullbackDiagramOfDiagramOver S F).obj j) := by
+      AlgebraicGeometry.IsAffine ((Over.ConstructProducts.widePullbackDiagramOfDiagramOver S F).obj j) := by
     cases j with
-    | none => exact ‹IsAffine S›
+    | none => exact ‹AlgebraicGeometry.IsAffine S›
     | some j => simpa [Over.ConstructProducts.widePullbackDiagramOfDiagramOver] using hF ⟨j⟩
-  exact Scheme.isAffine_of_isLimit c' hc₂
+  exact AlgebraicGeometry.Scheme.isAffine_of_isLimit c' hc₂
 
 /-- The structure morphism of the product in `Over S` of a finite family of schemes affine
 over `S` is again affine. -/
-lemma isAffineHom_over_finiteProduct {S : Scheme.{u}} {J : Type w} [Finite J]
-    (F : J → Over S) (hF : ∀ j, IsAffineHom (F j).hom) : IsAffineHom (∏ᶜ F).hom := by
-  apply isAffineHom_of_forall_exists_isAffineOpen
+lemma isAffineHom_over_finiteProduct {S : AlgebraicGeometry.Scheme.{u}} {J : Type w} [Finite J]
+    (F : J → Over S) (hF : ∀ j, AlgebraicGeometry.IsAffineHom (F j).hom) : AlgebraicGeometry.IsAffineHom (∏ᶜ F).hom := by
+  apply AlgebraicGeometry.isAffineHom_of_forall_exists_isAffineOpen
   intro x
   obtain ⟨i, y, rfl⟩ := S.affineCover.exists_eq x
   let U : S.Opens := (S.affineCover.f i).opensRange
-  have hU : IsAffineOpen U := isAffineOpen_opensRange _
-  have : IsAffine U := hU
+  have hU : AlgebraicGeometry.IsAffineOpen U := AlgebraicGeometry.isAffineOpen_opensRange _
+  have : AlgebraicGeometry.IsAffine U := hU
   have hUmem : (S.affineCover.f i).base y ∈ U := ⟨y, rfl⟩
   let F' := Discrete.functor F
   let G := F' ⋙ Over.pullback U.ι
   let c := (Over.pullback U.ι).mapCone (limit.cone F')
   have hc : IsLimit c := isLimitOfPreserves (Over.pullback U.ι) (limit.isLimit F')
-  have hG : ∀ j, IsAffine (G.obj j).left := by
+  have hG : ∀ j, AlgebraicGeometry.IsAffine (G.obj j).left := by
     intro j
-    have : MorphismProperty.IsStableUnderBaseChangeAlong (P := @IsAffineHom) U.ι :=
+    have : MorphismProperty.IsStableUnderBaseChangeAlong (P := @AlgebraicGeometry.IsAffineHom) U.ι :=
       ⟨fun pb hf => MorphismProperty.IsStableUnderBaseChange.of_isPullback pb hf⟩
-    have : IsAffineHom (pullback.snd (F j.as).hom U.ι) :=
+    have : AlgebraicGeometry.IsAffineHom (pullback.snd (F j.as).hom U.ι) :=
       MorphismProperty.pullback_snd _ _ (hF j.as)
-    exact isAffine_of_isAffineHom (pullback.snd (F j.as).hom U.ι)
-  have hpb : IsAffine c.pt.left := affine_of_isLimitOverProduct G c hc hG
-  have hpre : IsAffineOpen ((∏ᶜ F).hom ⁻¹ᵁ U) := by
-    have : IsAffine (pullback (∏ᶜ F).hom U.ι) := by
+    exact AlgebraicGeometry.isAffine_of_isAffineHom (pullback.snd (F j.as).hom U.ι)
+  have hpb : AlgebraicGeometry.IsAffine c.pt.left := affine_of_isLimitOverProduct G c hc hG
+  have hpre : AlgebraicGeometry.IsAffineOpen ((∏ᶜ F).hom ⁻¹ᵁ U) := by
+    have : AlgebraicGeometry.IsAffine (pullback (∏ᶜ F).hom U.ι) := by
       simpa [c, G, F', Over.pullback] using hpb
-    exact IsAffine.of_isIso (pullbackRestrictIsoRestrict (∏ᶜ F).hom U).inv
+    exact AlgebraicGeometry.IsAffine.of_isIso (AlgebraicGeometry.pullbackRestrictIsoRestrict (∏ᶜ F).hom U).inv
   exact ⟨U, hUmem, hU, hpre⟩
 
 /-- Every object of the system of finite subproducts of a family affine over `S` is affine
 over `S`. -/
-private lemma isAffineHom_liftToFinsetObj_obj_hom {I : Type u} {S : Scheme.{u}}
-    {T : I → Scheme.{u}} (f : ∀ i, T i ⟶ S) [∀ i, IsAffineHom (f i)]
+private lemma isAffineHom_liftToFinsetObj_obj_hom {I : Type u} {S : AlgebraicGeometry.Scheme.{u}}
+    {T : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, T i ⟶ S) [∀ i, AlgebraicGeometry.IsAffineHom (f i)]
     (J : (Finset (Discrete I))ᵒᵖ) :
-    IsAffineHom ((liftToFinsetObj (Discrete.functor fun i => Over.mk (f i))).obj J).hom := by
+    AlgebraicGeometry.IsAffineHom ((liftToFinsetObj (Discrete.functor fun i => Over.mk (f i))).obj J).hom := by
   simpa [liftToFinsetObj] using
     isAffineHom_over_finiteProduct (fun x : J.unop => Over.mk (f x.val.as))
-      (fun x => inferInstanceAs (IsAffineHom (f x.val.as)))
+      (fun x => inferInstanceAs (AlgebraicGeometry.IsAffineHom (f x.val.as)))
 
 /-- Every transition morphism of the system of finite subproducts of a family affine over `S`
 is affine. -/
-private lemma isAffineHom_liftToFinsetObj_map {I : Type u} {S : Scheme.{u}}
-    {T : I → Scheme.{u}} (f : ∀ i, T i ⟶ S) [∀ i, IsAffineHom (f i)]
+private lemma isAffineHom_liftToFinsetObj_map {I : Type u} {S : AlgebraicGeometry.Scheme.{u}}
+    {T : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, T i ⟶ S) [∀ i, AlgebraicGeometry.IsAffineHom (f i)]
     (J K : (Finset (Discrete I))ᵒᵖ) (g : J ⟶ K) :
-    IsAffineHom
+    AlgebraicGeometry.IsAffineHom
       (((liftToFinsetObj (Discrete.functor fun i => Over.mk (f i))) ⋙ Over.forget S).map g) := by
   set D := liftToFinsetObj (Discrete.functor fun i => Over.mk (f i)) with hD
-  have : IsAffineHom (D.obj K).hom := isAffineHom_liftToFinsetObj_obj_hom f K
-  have : IsAffineHom (((D ⋙ Over.forget S).map g) ≫ (D.obj K).hom) := by
+  have : AlgebraicGeometry.IsAffineHom (D.obj K).hom := isAffineHom_liftToFinsetObj_obj_hom f K
+  have : AlgebraicGeometry.IsAffineHom (((D ⋙ Over.forget S).map g) ≫ (D.obj K).hom) := by
     simpa using isAffineHom_liftToFinsetObj_obj_hom f J
-  exact IsAffineHom.of_comp ((D ⋙ Over.forget S).map g) (D.obj K).hom
+  exact AlgebraicGeometry.IsAffineHom.of_comp ((D ⋙ Over.forget S).map g) (D.obj K).hom
 
 /-- An arbitrary family of schemes affine over `S` has a product in the category of schemes
 over `S`. -/
 @[stacks 0CNI "existence"]
-theorem hasProduct_of_isAffineHom {I : Type u} (S : Scheme.{u})
-    (T : I → Scheme.{u}) (f : ∀ i, T i ⟶ S) [∀ i, IsAffineHom (f i)] :
+theorem hasProduct_of_isAffineHom {I : Type u} (S : AlgebraicGeometry.Scheme.{u})
+    (T : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, T i ⟶ S) [∀ i, AlgebraicGeometry.IsAffineHom (f i)] :
     HasProduct (fun i => Over.mk (f i)) := by
   classical
   set X : I → Over S := fun i => Over.mk (f i) with hX
   set D := liftToFinsetObj (Discrete.functor X) with hD
   have hmap (J K : (Finset (Discrete I))ᵒᵖ) (g : J ⟶ K) :
-      IsAffineHom ((D ⋙ Over.forget S).map g) := isAffineHom_liftToFinsetObj_map f J K g
+      AlgebraicGeometry.IsAffineHom ((D ⋙ Over.forget S).map g) := isAffineHom_liftToFinsetObj_map f J K g
   have : HasLimit (D ⋙ Over.forget S) :=
     hasLimit_of_isCofiltered_of_isAffineHom (D ⋙ Over.forget S)
   have : HasLimit D := hasLimit_of_created D (Over.forget S)
-  exact hasProduct_of_hasLimit_liftToFinsetObj X
+  exact CategoryTheory.Limits.ProductsFromFiniteCofiltered.hasProduct_of_hasLimit_liftToFinsetObj X
 
 /-- The canonical projection from the infinite product of a family of schemes affine over `S`
 onto any of its finite subproducts is affine. -/
 @[stacks 0CNI "affine projections"]
-theorem isAffineHom_finiteSubproductsCone_π_app {I : Type u} (S : Scheme.{u})
-    (T : I → Scheme.{u}) (f : ∀ i, T i ⟶ S) [∀ i, IsAffineHom (f i)]
+theorem isAffineHom_finiteSubproductsCone_π_app {I : Type u} (S : AlgebraicGeometry.Scheme.{u})
+    (T : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, T i ⟶ S) [∀ i, AlgebraicGeometry.IsAffineHom (f i)]
     [HasProduct (fun i => Over.mk (f i))] (J : (Finset (Discrete I))ᵒᵖ) :
-    IsAffineHom ((finiteSubproductsCone (fun i => Over.mk (f i))).π.app J).left := by
+    AlgebraicGeometry.IsAffineHom ((finiteSubproductsCone (fun i => Over.mk (f i))).π.app J).left := by
   set X : I → Over S := fun i => Over.mk (f i) with hX
   set D := liftToFinsetObj (Discrete.functor X) with hD
-  have hc' := isLimitOfPreserves (Over.forget S) (finiteSubproductsConeIsLimit X)
+  have hc' := isLimitOfPreserves (Over.forget S) (CategoryTheory.Limits.ProductsFromFiniteCofiltered.finiteSubproductsConeIsLimit X)
   have hmap (J K : (Finset (Discrete I))ᵒᵖ) (g : J ⟶ K) :
-      IsAffineHom ((D ⋙ Over.forget S).map g) := isAffineHom_liftToFinsetObj_map f J K g
-  exact isAffineHom_π_app (D ⋙ Over.forget S)
+      AlgebraicGeometry.IsAffineHom ((D ⋙ Over.forget S).map g) := isAffineHom_liftToFinsetObj_map f J K g
+  exact AlgebraicGeometry.isAffineHom_π_app (D ⋙ Over.forget S)
     ((Functor.mapCone (Over.forget S)) (finiteSubproductsCone X)) hc' J
 
 end AlgebraicGeometry
 
 end
+end Stacks

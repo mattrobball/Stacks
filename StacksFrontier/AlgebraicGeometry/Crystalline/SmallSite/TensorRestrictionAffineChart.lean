@@ -54,6 +54,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 00DL](https://stacks.math.columbia.edu/tag/00DL)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -64,11 +65,11 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory AlgebraicGeometry Opposite
-open TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry Opposite
+open _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.AffineChartLocalization
 open Stacks.AlgebraicGeometry.QuasicoherentBaseChange
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.AlgebraicGeometry.AffineChartLocalization.sectionsModule
 
@@ -131,7 +132,7 @@ to the ambient scheme, along `Crystalline.openTopRes`. -/
 def restrictedAlgebra (W : A.obj.thickening.target.scheme.Opens) :
     Algebra Γ(A.obj.thickening.target.scheme, W)
       ((restrictedCommRing A).obj (op W) : Type u) :=
-  (_root_.Crystalline.openTopRes W).hom.toAlgebra
+  (openTopRes W).hom.toAlgebra
 
 /-- The algebra structure carried by a restriction map of the restriction of `𝒪_{X/S}`. -/
 @[instance_reducible]
@@ -145,10 +146,10 @@ def restrictedAlgebraOfLE {W W' : A.obj.thickening.target.scheme.Opens} (h : W' 
 def openTopResEquiv (W : A.obj.thickening.target.scheme.Opens) :
     Γ(A.obj.thickening.target.scheme, W) ≃+*
       ((restrictedCommRing A).obj (op W) : Type u) where
-  toFun := (_root_.Crystalline.openTopRes W).hom
-  invFun := (_root_.Crystalline.openTopResInv W).hom
-  left_inv r := congr($(_root_.Crystalline.openTopRes_openTopResInv W).hom r)
-  right_inv s := congr($(_root_.Crystalline.openTopResInv_openTopRes W).hom s)
+  toFun := (openTopRes W).hom
+  invFun := (openTopResInv W).hom
+  left_inv r := congr($(openTopRes_openTopResInv W).hom r)
+  right_inv s := congr($(openTopResInv_openTopRes W).hom s)
   map_mul' := map_mul _
   map_add' := map_add _
 
@@ -158,8 +159,8 @@ theorem restrictedCommRing_map_openTopRes
     {W W' : A.obj.thickening.target.scheme.Opens} (h : W' ≤ W)
     (r : Γ(A.obj.thickening.target.scheme, W)) :
     ((restrictedCommRing A).map (homOfLE h).op).hom
-        ((_root_.Crystalline.openTopRes W).hom r) =
-      (_root_.Crystalline.openTopRes W').hom
+        ((openTopRes W).hom r) =
+      (openTopRes W').hom
         (A.obj.thickening.target.scheme.presheaf.map (homOfLE h).op r) :=
   (congrArg (fun φ : Γ(A.obj.thickening.target.scheme, W) ⟶
       (restrictedCommRing A).obj (op W') ↦ (CommRingCat.Hom.hom φ) r)
@@ -261,7 +262,7 @@ theorem isLocalization_restrictedCommRing [IsAffine A.obj.thickening.target.sche
   let : Algebra Γ(A.obj.thickening.target.scheme, ⊤)
       ((restrictedCommRing A).obj
         (op (A.obj.thickening.target.scheme.basicOpen g)) : Type u) :=
-    ((_root_.Crystalline.openTopRes
+    ((openTopRes
           (A.obj.thickening.target.scheme.basicOpen g)).hom.comp
       (A.obj.thickening.target.scheme.presheaf.map (homOfLE hUV).op).hom).toAlgebra
   let eU : Γ(A.obj.thickening.target.scheme, A.obj.thickening.target.scheme.basicOpen g) ≃ₐ[
@@ -281,7 +282,7 @@ theorem isLocalization_restrictedCommRing [IsAffine A.obj.thickening.target.sche
       ((openTopResEquiv A (⊤ : A.obj.thickening.target.scheme.Opens)).symm_apply_apply g)
   · intro x
     refine (restrictedCommRing_map_openTopRes A hUV
-      ((_root_.Crystalline.openTopResInv
+      ((openTopResInv
         (⊤ : A.obj.thickening.target.scheme.Opens)).hom x)).symm.trans ?_ |>.symm
     exact congrArg ((restrictedCommRing A).map (homOfLE hUV).op).hom
       ((openTopResEquiv A (⊤ : A.obj.thickening.target.scheme.Opens)).apply_symm_apply x)
@@ -421,3 +422,4 @@ theorem bijective_toSheafify_app_tensorDifferentialFormsPresheaf_of_localizes
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

@@ -52,14 +52,16 @@ structure sheaf of the small étale site then makes it zero.  That argument is i
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two elementary facts about powers of ideals -/
 
@@ -82,7 +84,7 @@ private theorem map_pow_eq_bot {R S : Type*} [CommSemiring R] [CommSemiring S] (
     {I : Ideal R} {m : ℕ} (h : I ^ m = ⊥) : Ideal.map φ I ^ m = ⊥ := by
   rw [← Ideal.map_pow, h, Ideal.map_bot]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Locality of the vanishing of a power of the defining ideal -/
 
@@ -134,8 +136,8 @@ theorem isNthOrderThickening_preimage {n : ℕ} {Y' X' : AlgebraicSpaces B S hS}
   obtain ⟨J, W, a, d, hdU, hWaff, hVaff, hcov⟩ :=
     exists_affine_chartDiagram_ofArrows B S hS f U
   refine definingIdealAt_pow_eq_bot_of_ofArrows B S hS X' _ n U W a hcov fun i => ?_
-  have hVa : IsAffine ((BigFppfOver.toScheme B S hS).obj (d i).V.obj.left) := hVaff i
-  have hUa : IsAffine ((BigFppfOver.toScheme B S hS).obj (d i).U.obj.left) := by
+  have hVa : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (d i).V.obj.left) := hVaff i
+  have hUa : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (d i).U.obj.left) := by
     rw [hdU i]; exact hWaff i
   have hkey := definingIdealAt_preimage_eq_map B S hS f ⟨Y, hY.1.1⟩ (d i).V (d i).U
     (d i).g (d i).comm.symm
@@ -166,3 +168,4 @@ theorem isFiniteOrderThickening_preimage {Y' X' : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

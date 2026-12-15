@@ -58,9 +58,10 @@ the limit are abbreviated for the same reason, to keep the stated types small.
 * [Stacks Project, Tag 08BT](https://stacks.math.columbia.edu/tag/08BT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction ExtensionByZeroModules
+open _root_.AlgebraicGeometry _root_.CategoryTheory RingedSpaceModuleAdjunction ExtensionByZeroModules
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.ExtensionByZero
   (derivedExtensionRestriction derivedRestriction extensionRestrictionExtEquiv precompAddEquiv)
@@ -191,3 +192,4 @@ end Sup
 end AlgebraicGeometry.RelativeDescentSituation
 
 end
+end Stacks

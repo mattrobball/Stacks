@@ -72,7 +72,7 @@ theorem exists_isSheaf_obj_iso_of_isDenseSubsite
   have hf : IsIso f := by
     rw [ConcreteCategory.isIso_iff_bijective]
     exact (ConcreteCategory.isIso_iff_bijective (φ.app (op (I.obj X')))).mp
-      (Presheaf.isIso_toSheafify_app_of_isDenseSubsite J' J I M₀.presheaf (hL Y) X')
+      (CategoryTheory.Presheaf.isIso_toSheafify_app_of_isDenseSubsite J' J I M₀.presheaf (hL Y) X')
   have hY : ∀ g : R.obj.obj (op (I.obj X')) →+* R.obj.obj (op (I.obj X')),
       g = RingHom.id _ → Nonempty ((ModuleCat.extendScalars.{r, r, max t r} g).obj Y ≅ Y) := by
     rintro g rfl

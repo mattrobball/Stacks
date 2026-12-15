@@ -76,7 +76,7 @@ which that construction uses, is provided by `siteHasSheafify` and
 @[expose] public section
 
 open CategoryTheory PresheafOfModules
-open AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite universalDerivationOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite universalDerivationOfSite)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 namespace Stacks.Sheaves.Differentials

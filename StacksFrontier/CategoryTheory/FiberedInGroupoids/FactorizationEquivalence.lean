@@ -27,12 +27,14 @@ existential.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Functor.IsFiberedInGroupoids.Factorization
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe u₁ v₁ u₂ v₂ u₃ v₃
 
-variable {𝒞 : Type u₂} [Category.{v₂} 𝒞] {𝒳 : Type u₁} [Category.{v₁} 𝒳]
-  {𝒴 : Type u₃} [Category.{v₃} 𝒴] (p : 𝒳 ⥤ 𝒞) (q : 𝒴 ⥤ 𝒞) (F : 𝒳 ⥤ 𝒴)
+variable {𝒞 : Type u₂} [CategoryTheory.Category.{v₂} 𝒞] {𝒳 : Type u₁} [CategoryTheory.Category.{v₁} 𝒳]
+  {𝒴 : Type u₃} [CategoryTheory.Category.{v₃} 𝒴] (p : 𝒳 ⥤ 𝒞) (q : 𝒴 ⥤ 𝒞) (F : 𝒳 ⥤ 𝒴)
 
 /-- The comparison functor `𝒳 ⥤ XPrime q F` is an equivalence over `𝒞`: its quasi-inverse
 `XPrime.projLeft` commutes strictly with the structure functors, and the unit and counit
@@ -41,12 +43,12 @@ def XPrime.isEquivalenceOver :
     IsEquivalenceOver p (XPrime.structureFunctor p q F) (XPrime.fromLeft q F) where
   inv := XPrime.projLeft q F
   inv_over := XPrime.projLeft_comp_eq p q F
-  unitIso := eqToIso (XPrime.fromLeft_comp_projLeft q F)
+  unitIso := CategoryTheory.eqToIso (XPrime.fromLeft_comp_projLeft q F)
   counitIso := XPrime.counitIso q F
   unit_vertical := by
     intro A
     refine (IsHomLift.id_iff_exists_eqToHom p _).2 ⟨rfl, ?_⟩
-    rw [eqToIso.hom, eqToHom_app, eqToHom_map]
+    rw [CategoryTheory.eqToIso.hom, CategoryTheory.eqToHom_app, CategoryTheory.eqToHom_map]
   counit_vertical := by
     intro A
     refine (IsHomLift.id_iff_exists_eqToHom (XPrime.structureFunctor p q F) _).2 ⟨rfl, ?_⟩
@@ -56,7 +58,7 @@ def XPrime.isEquivalenceOver :
 `XPrime.fromLeft` and the projection `XPrime.projLeft`. -/
 def XPrime.equivalence : 𝒳 ≌ XPrime q F :=
   .mk (XPrime.fromLeft q F) (XPrime.projLeft q F)
-    (eqToIso (XPrime.fromLeft_comp_projLeft q F).symm) (XPrime.counitIso q F)
+    (CategoryTheory.eqToIso (XPrime.fromLeft_comp_projLeft q F).symm) (XPrime.counitIso q F)
 
 /-- The functor of `XPrime.equivalence q F` is `XPrime.fromLeft q F`. -/
 @[simp]
@@ -67,3 +69,4 @@ lemma XPrime.equivalence_functor : (XPrime.equivalence q F).functor = XPrime.fro
 lemma XPrime.equivalence_inverse : (XPrime.equivalence q F).inverse = XPrime.projLeft q F := rfl
 
 end CategoryTheory.Functor.IsFiberedInGroupoids.Factorization
+end Stacks

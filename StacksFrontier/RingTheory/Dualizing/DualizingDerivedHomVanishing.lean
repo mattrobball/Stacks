@@ -25,9 +25,10 @@ Stacks 0EFX (local duality at the primes of `T`), which in turn feeds Theorem 0E
 * [Stacks Project, Tag 0EFX](https://stacks.math.columbia.edu/tag/0EFX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -60,3 +61,4 @@ theorem exists_isZero_homology_dualizingDerivedHom_of_lt_or_gt {A : Type u} [Com
 end Dualizing
 
 end
+end Stacks

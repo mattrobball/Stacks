@@ -51,15 +51,17 @@ presentation through `Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_of_isFinit
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (W : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (W : AlgebraicSpaces B S hS)
   (F : SheafOfModules.{u} (structureRingSheaf B S hS W))
 
 /-- A trivialization of `ℰ` over a chart restricts along a morphism of charts. -/
@@ -88,7 +90,7 @@ def vectorBundle : AffineOver B S hS W :=
   boundedRelativeSpec B S hS (symmetricQuasicoherentAlgebra B S hS W F)
     (sectionsBelowCutoff_symmetricAlgebraSheaf B S hS W F
       (SheafOfModules.IsQuasicoherentOnSite.of_isQuasicoherent F)
-      (_root_.SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite
+      (SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite
         (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_of_isFiniteLocallyFree F hF)))
 
 /-- The projection `p : E ⟶ W` of the vector bundle. -/
@@ -101,7 +103,7 @@ def pushforwardAlgebraVectorBundleIso :
   pushforwardAlgebraBoundedRelativeSpecIso B S hS (symmetricQuasicoherentAlgebra B S hS W F)
     (sectionsBelowCutoff_symmetricAlgebraSheaf B S hS W F
       (SheafOfModules.IsQuasicoherentOnSite.of_isQuasicoherent F)
-      (_root_.SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite
+      (SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite
         (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_of_isFiniteLocallyFree F hF)))
 
 /-- The projection of the vector bundle is an affine morphism. -/
@@ -112,3 +114,4 @@ theorem isAffineHom_vectorBundleProjection :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

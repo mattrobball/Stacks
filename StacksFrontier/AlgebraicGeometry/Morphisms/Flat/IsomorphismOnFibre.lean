@@ -72,9 +72,10 @@ the fibre at `s`.
 * [Stacks Project, Tag 0255](https://stacks.math.columbia.edu/tag/0255)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.CoherentOfFiniteType
 open Stacks.Flatness
@@ -82,64 +83,65 @@ open Stacks.Flatness
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Base change along a morphism of bases -/
 
 /-- The base change of a morphism over `S` along `q : T ⟶ S`, read as the second projection of
 a pullback over the base change of the target. -/
-private noncomputable def overPullbackMapArrowIso {S T : Scheme.{u}} {X Y : Over S} (p : X ⟶ Y)
+private noncomputable def overPullbackMapArrowIso {S T : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (p : X ⟶ Y)
     (q : T ⟶ S) :
     Arrow.mk ((Over.pullback q).map p).left ≅
       Arrow.mk (pullback.snd p.left (pullback.fst Y.hom q)) :=
   Arrow.isoMk (asIso (overPullback_isPullback q X Y p).isoPullback.hom) (Iso.refl _)
     (overPullback_isPullback q X Y p).isoPullback_hom_snd
 
-private lemma isIso_overPullback_map_iff {S T : Scheme.{u}} (q : T ⟶ S) (X Y : Over S)
+private lemma isIso_overPullback_map_iff {S T : AlgebraicGeometry.Scheme.{u}} (q : T ⟶ S) (X Y : Over S)
     (p : X ⟶ Y) :
     IsIso ((Over.pullback q).map p).left ↔
       IsIso (pullback.snd p.left (pullback.fst Y.hom q)) := by
   rw [← (overPullback_isPullback q X Y p).isoPullback_hom_snd]
   exact isIso_comp_left_iff _ _
 
-private lemma isIso_overPullback_comp {A B C : Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C)
+private lemma isIso_overPullback_comp {A B C : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C)
     {P Q : Over C} (k : P ⟶ Q)
     (hk : IsIso ((Over.pullback f).map ((Over.pullback g).map k)).left) :
     IsIso ((Over.pullback (f ≫ g)).map k).left :=
-  (overPullback_map_comp_iff (MorphismProperty.isomorphisms Scheme.{u}) g f k).mpr hk
+  (overPullback_map_comp_iff (MorphismProperty.isomorphisms AlgebraicGeometry.Scheme.{u}) g f k).mpr hk
 
-private lemma isIso_overPullback_comp_of_isIso {A B C : Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C)
+private lemma isIso_overPullback_comp_of_isIso {A B C : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C)
     {P Q : Over C} (k : P ⟶ Q)
     (hk : IsIso ((Over.pullback (f ≫ g)).map k).left) :
     IsIso ((Over.pullback f).map ((Over.pullback g).map k)).left :=
-  (overPullback_map_comp_iff (MorphismProperty.isomorphisms Scheme.{u}) g f k).mp hk
+  (overPullback_map_comp_iff (MorphismProperty.isomorphisms AlgebraicGeometry.Scheme.{u}) g f k).mp hk
 
 /-- Base change along an isomorphism of bases reflects being an isomorphism: the two projections
 of the pullback squares are themselves isomorphisms. -/
-private lemma isIso_of_isIso_overPullback_isIso {A B : Scheme.{u}} (q : A ⟶ B) [IsIso q]
+private lemma isIso_of_isIso_overPullback_isIso {A B : AlgebraicGeometry.Scheme.{u}} (q : A ⟶ B) [IsIso q]
     {P Q : Over B} (k : P ⟶ Q) (hk : IsIso ((Over.pullback q).map k).left) : IsIso k.left :=
-  (MorphismProperty.arrow_mk_iso_iff (P := MorphismProperty.isomorphisms Scheme.{u})
+  (MorphismProperty.arrow_mk_iso_iff (P := MorphismProperty.isomorphisms AlgebraicGeometry.Scheme.{u})
     (Arrow.isoMk (asIso (pullback.fst P.hom q)) (asIso (pullback.fst Q.hom q))
       (overPullback_isPullback q P Q k).w)).mp hk
 
 /-- Base change to the residue field of a point of an open subscheme, factored through the open
 subscheme. -/
-private lemma isIso_overPullback_residueAfterOpen {S : Scheme.{u}} {X Y : Over S} (p : X ⟶ Y)
+private lemma isIso_overPullback_residueAfterOpen {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (p : X ⟶ Y)
     (U : S.Opens) (s : S) (hs : s ∈ U)
     (hp : IsIso ((Over.pullback (S.fromSpecResidueField s)).map p).left) :
     IsIso ((Over.pullback (U.toScheme.fromSpecResidueField ⟨s, hs⟩)).map
       ((Over.pullback U.ι).map p)).left := by
   have hpDirect : IsIso ((Over.pullback
       (U.toScheme.fromSpecResidueField ⟨s, hs⟩ ≫ U.ι)).map p).left := by
-    rw [← Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField U.ι ⟨s, hs⟩]
-    exact overPullback_map_comp (MorphismProperty.isomorphisms Scheme.{u})
-      (S.fromSpecResidueField s) (Spec.map (U.ι.residueFieldMap ⟨s, hs⟩)) p hp
+    rw [← AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField U.ι ⟨s, hs⟩]
+    exact overPullback_map_comp (MorphismProperty.isomorphisms AlgebraicGeometry.Scheme.{u})
+      (S.fromSpecResidueField s) (AlgebraicGeometry.Spec.map (U.ι.residueFieldMap ⟨s, hs⟩)) p hp
   exact isIso_overPullback_comp_of_isIso _ U.ι p hpDirect
 
 /-! ### Consequences of fibrewise isomorphy -/
 
 /-- A morphism over `S` which becomes an isomorphism after base change along `q : B ⟶ S` has
 singleton fibres above the image of `B`. -/
-private lemma subsingleton_preimage_of_fiber_isIso {S B : Scheme.{u}} {X Y : Over S} (p : X ⟶ Y)
+private lemma subsingleton_preimage_of_fiber_isIso {S B : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (p : X ⟶ Y)
     (q : B ⟶ S) (hp : IsIso ((Over.pullback q).map p).left)
     (y : Y.left) (b : B) (hy : Y.hom y = q b) :
     Subsingleton (p.left ⁻¹' {y}) := by
@@ -148,27 +150,27 @@ private lemma subsingleton_preimage_of_fiber_isIso {S B : Scheme.{u}} {X Y : Ove
     (isIso_overPullback_map_iff q X Y p).mp hp
   have hinj : Function.Injective (pullback.snd p.left v) :=
     (ConcreteCategory.bijective_of_isIso
-      (Scheme.forgetToTop.map (pullback.snd p.left v))).injective
+      (AlgebraicGeometry.Scheme.forgetToTop.map (pullback.snd p.left v))).injective
   refine ⟨fun x₁ x₂ => Subtype.ext ?_⟩
-  obtain ⟨y₁, hy₁⟩ := Scheme.Pullback.exists_preimage_pullback y b hy
-  obtain ⟨x₁', hx₁', hx₁''⟩ := Scheme.Pullback.exists_preimage_pullback
+  obtain ⟨y₁, hy₁⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback y b hy
+  obtain ⟨x₁', hx₁', hx₁''⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
     x₁.val y₁ (by rw [x₁.property, hy₁.1])
-  obtain ⟨x₂', hx₂', hx₂''⟩ := Scheme.Pullback.exists_preimage_pullback
+  obtain ⟨x₂', hx₂', hx₂''⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
     x₂.val y₁ (by rw [x₂.property, hy₁.1])
   obtain rfl : x₁' = x₂' := hinj (by rw [hx₁'', hx₂''])
   exact hx₁'.symm.trans hx₂'
 
 /-- A proper morphism which is an isomorphism on the fibre at `s` is quasi-finite at every point
 above `s`. -/
-private lemma quasiFiniteAt_of_isIso_fiber {S : Scheme.{u}} {X Y : Over S} (p : X ⟶ Y)
-    [IsProper p.left] (s : S)
+private lemma quasiFiniteAt_of_isIso_fiber {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (p : X ⟶ Y)
+    [AlgebraicGeometry.IsProper p.left] (s : S)
     [IsIso ((Over.pullback (S.fromSpecResidueField s)).map p).left]
     (x : X.left) (hx : X.hom x = s) :
     p.left.QuasiFiniteAt x := by
   have hy : Y.hom (p.left x) = s := by
-    rwa [← Scheme.Hom.comp_apply, p.w]
+    rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, p.w]
   obtain ⟨b, hb⟩ : s ∈ Set.range (S.fromSpecResidueField s) := by
-    rw [Scheme.range_fromSpecResidueField]
+    rw [AlgebraicGeometry.Scheme.range_fromSpecResidueField]
     simp
   have hsub : Subsingleton (p.left ⁻¹' {p.left x}) :=
     subsingleton_preimage_of_fiber_isIso p (S.fromSpecResidueField s)
@@ -177,12 +179,12 @@ private lemma quasiFiniteAt_of_isIso_fiber {S : Scheme.{u}} {X Y : Over S} (p : 
     ⟨fun _ _ => (p.left.fiberHomeo _).injective (hsub.elim _ _)⟩
   have hsupp : ({p.left.asFiber x} : Set (p.left.fiber (p.left x))) = Set.univ :=
     Set.eq_univ_of_forall fun _ => Set.mem_singleton_iff.mpr (Subsingleton.elim _ _)
-  rw [Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber, hsupp]
+  rw [AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber, hsupp]
   exact isOpen_univ
 
 /-- An open subset of the source of a proper morphism containing a whole fibre contains the
 preimage of an open neighbourhood of that point of the base. -/
-private lemma exists_base_open_preimage_le {S X : Scheme.{u}} (f : X ⟶ S) [IsProper f] (s : S)
+private lemma exists_base_open_preimage_le {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f] (s : S)
     (W : X.Opens) (hW : ∀ x : X, f x = s → x ∈ W) :
     ∃ U : S.Opens, s ∈ U ∧ ∀ x : X, f x ∈ U → x ∈ W := by
   let C : Set X := (W : Set X)ᶜ
@@ -199,7 +201,7 @@ private lemma exists_base_open_preimage_le {S X : Scheme.{u}} (f : X ⟶ S) [IsP
 
 /-- The morphism induced on the fibres over `s` by `f : X ⟶ Y` sits in a pullback square over
 `f` and the inclusion of the fibre of `Y`. -/
-private lemma fiberHom_isPullback {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) (s : S) :
+private lemma fiberHom_isPullback {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) (s : S) :
     IsPullback ((f ≫ g).fiberι s) (fiberHom f g s) f (g.fiberι s) := by
   have h1 : fiberHom f g s ≫ g.fiberι s = (f ≫ g).fiberι s ≫ f := pullback.lift_fst ..
   have h2 : fiberHom f g s ≫ g.fiberToSpecResidueField s =
@@ -212,7 +214,7 @@ private lemma fiberHom_isPullback {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ 
   exact (IsPullback.of_hasPullback (f ≫ g) (S.fromSpecResidueField s)).flip
 
 /-- Fibrewise isomorphy of a morphism over `S`, read on the fibre schemes. -/
-private lemma isIso_fiberHom_of_overPullback {S : Scheme.{u}} {X Y : Over S} (p : X ⟶ Y) (s : S)
+private lemma isIso_fiberHom_of_overPullback {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (p : X ⟶ Y) (s : S)
     [IsIso ((Over.pullback (S.fromSpecResidueField s)).map p).left] :
     IsIso (fiberHom p.left Y.hom s) := by
   have hsnd : IsIso (pullback.snd p.left (Y.hom.fiberι s)) :=
@@ -228,17 +230,17 @@ private alias exists_ne_zero_stalk_unit := exists_ne_zero_unitStalk
 /-- **Stacks Project, Tag 0G0Q**, the key local step. With `X` and `Y` proper over a Noetherian
 `S`, `X` flat over `S` at `x` and `p` an isomorphism on the fibre at `s`, the morphism `p` is
 flat at `x` whenever `x` lies above `s`. -/
-private lemma flatAt_of_isIso_fiber {S : Scheme.{u}} [IsNoetherian S] {X Y : Over S} (p : X ⟶ Y)
-    [IsProper X.hom] [IsProper Y.hom] (s : S)
+private lemma flatAt_of_isIso_fiber {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : Over S} (p : X ⟶ Y)
+    [AlgebraicGeometry.IsProper X.hom] [AlgebraicGeometry.IsProper Y.hom] (s : S)
     [IsIso ((Over.pullback (S.fromSpecResidueField s)).map p).left]
     (x : X.left) (hx : X.hom x = s)
     (hXflat : AlgebraicGeometry.IsFlatAt X.hom.toLRSHom.toShHom x) :
     AlgebraicGeometry.IsFlatAt p.left.toLRSHom.toShHom x := by
   obtain rfl : s = Y.hom (p.left x) := by
-    rw [← hx, ← Scheme.Hom.comp_apply, p.w]
+    rw [← hx, ← AlgebraicGeometry.Scheme.Hom.comp_apply, p.w]
   let F : X.left.Modules := SheafOfModules.unit X.left.ringCatSheaf
-  have : IsLocallyNoetherian X.left := LocallyOfFiniteType.isLocallyNoetherian X.hom
-  have : IsLocallyNoetherian Y.left := LocallyOfFiniteType.isLocallyNoetherian Y.hom
+  have : AlgebraicGeometry.IsLocallyNoetherian X.left := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian X.hom
+  have : AlgebraicGeometry.IsLocallyNoetherian Y.left := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian Y.hom
   let f := p.left
   let g := Y.hom
   let fiberMap := fiberHom f g (g (f x))
@@ -246,13 +248,13 @@ private lemma flatAt_of_isIso_fiber {S : Scheme.{u}} [IsNoetherian S] {X Y : Ove
   have hfg : (f ≫ g) x = g (f x) := rfl
   let sourcePoint : (f ≫ g).fiber (g (f x)) := hfg ▸ (f ≫ g).asFiber x
   let sourceFiberModule :=
-    ((Scheme.Modules.pullback ((f ≫ g).fiberι (g (f x)))).obj F)
+    ((AlgebraicGeometry.Scheme.Modules.pullback ((f ≫ g).fiberι (g (f x)))).obj F)
   have hpull : AlgebraicGeometry.IsFlatOverAt fiberMapR sourceFiberModule sourcePoint := by
     have : IsIso fiberMap := isIso_fiberHom_of_overPullback p (g (f x))
     have hunit : AlgebraicGeometry.IsFlatOverAt fiberMapR
         (SheafOfModules.unit ((f ≫ g).fiber (g (f x))).ringCatSheaf) sourcePoint :=
       (isFlatOverAt_unit_iff_isFlatAt fiberMap sourcePoint).mpr
-        (Flat.stalkMap fiberMap sourcePoint)
+        (AlgebraicGeometry.Flat.stalkMap fiberMap sourcePoint)
     exact (isFlatOverAt_iff_of_moduleIso fiberMapR
       (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso ((f ≫ g).fiberι (g (f x))))
       sourcePoint).mpr hunit
@@ -277,17 +279,17 @@ private lemma flatAt_of_isIso_fiber {S : Scheme.{u}} [IsNoetherian S] {X Y : Ove
   simpa [f, F] using (isFlatOverAt_unit_iff_isFlatAt f x).mp hmid.2
 
 /-- The underlying morphism of a morphism between schemes proper over `S` is proper. -/
-private lemma isProper_left_of_isProper {S : Scheme.{u}} {X Y : Over S} (p : X ⟶ Y)
-    [IsProper X.hom] [IsProper Y.hom] : IsProper p.left := by
-  have : IsProper (p.left ≫ Y.hom) := by
+private lemma isProper_left_of_isProper {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (p : X ⟶ Y)
+    [AlgebraicGeometry.IsProper X.hom] [AlgebraicGeometry.IsProper Y.hom] : AlgebraicGeometry.IsProper p.left := by
+  have : AlgebraicGeometry.IsProper (p.left ≫ Y.hom) := by
     rw [p.w]
     infer_instance
-  exact IsProper.of_comp p.left Y.hom
+  exact AlgebraicGeometry.IsProper.of_comp p.left Y.hom
 
 /-- The source of a proper morphism which is an isomorphism on the fibre at `s` is quasi-finite
 over the target above an open neighbourhood of `s`. -/
-private lemma exists_base_neighborhood_quasiFinite_on_source {S : Scheme.{u}} [IsNoetherian S]
-    {X Y : Over S} (p : X ⟶ Y) [IsProper X.hom] [IsProper Y.hom] (s : S)
+private lemma exists_base_neighborhood_quasiFinite_on_source {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
+    {X Y : Over S} (p : X ⟶ Y) [AlgebraicGeometry.IsProper X.hom] [AlgebraicGeometry.IsProper Y.hom] (s : S)
     [IsIso ((Over.pullback (S.fromSpecResidueField s)).map p).left] :
     ∃ U : S.Opens, s ∈ U ∧
       ∀ x : X.left, X.hom x ∈ U → p.left.QuasiFiniteAt x := by
@@ -299,61 +301,61 @@ private lemma exists_base_neighborhood_quasiFinite_on_source {S : Scheme.{u}} [I
 
 /-- A morphism which is quasi-finite above an open `U` of the base is finite over the preimage
 of `U` in the target, when it is proper. -/
-private lemma isFinite_restrict_of_quasiFinite_near_source {X Y S : Scheme.{u}} (f : X ⟶ Y)
+private lemma isFinite_restrict_of_quasiFinite_near_source {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (g : Y ⟶ S) (U : S.Opens) (hnear : ∀ x : X, (f ≫ g) x ∈ U → f.QuasiFiniteAt x)
-    [IsProper f] :
-    IsFinite (f ∣_ (g ⁻¹ᵁ U)) := by
+    [AlgebraicGeometry.IsProper f] :
+    AlgebraicGeometry.IsFinite (f ∣_ (g ⁻¹ᵁ U)) := by
   let V : Y.Opens := g ⁻¹ᵁ U
-  have hqf : LocallyQuasiFinite (f ∣_ V) := by
-    rw [← Scheme.Hom.quasiFiniteLocus_eq_top_iff]
+  have hqf : AlgebraicGeometry.LocallyQuasiFinite (f ∣_ V) := by
+    rw [← AlgebraicGeometry.Scheme.Hom.quasiFiniteLocus_eq_top_iff]
     ext x
     have hpoint : f.QuasiFiniteAt ((f ⁻¹ᵁ V).ι x) := hnear _ x.property
-    rw [← Scheme.Hom.quasiFiniteAt_comp_iff_of_isOpenImmersion, ← morphismRestrict_ι,
-      Scheme.Hom.quasiFiniteAt_comp_iff] at hpoint
+    rw [← AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_comp_iff_of_isOpenImmersion, ← AlgebraicGeometry.morphismRestrict_ι,
+      AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_comp_iff] at hpoint
     simpa [V] using hpoint
-  exact IsFinite.of_isProper_of_locallyQuasiFinite (f ∣_ V)
+  exact AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite (f ∣_ V)
 
 /-- The base change of `f : X ⟶ Y` along the base change of an open `U` of `S` is the
 restriction of `f` over the preimage of `U`. -/
-private noncomputable def pullbackSndRestrictArrowIso {X Y S : Scheme.{u}} (f : X ⟶ Y)
+private noncomputable def pullbackSndRestrictArrowIso {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (g : Y ⟶ S) (U : S.Opens) :
     Arrow.mk (pullback.snd f (pullback.fst g U.ι)) ≅ Arrow.mk (f ∣_ (g ⁻¹ᵁ U)) := by
   let V : Y.Opens := g ⁻¹ᵁ U
-  let eY := pullbackRestrictIsoRestrict g U
+  let eY := AlgebraicGeometry.pullbackRestrictIsoRestrict g U
   let m := pullback.map f (pullback.fst g U.ι) f V.ι
     (𝟙 _) eY.hom (𝟙 _) (by simp)
-      (pullbackRestrictIsoRestrict_hom_ι g U).symm
+      (AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_ι g U).symm
   have hm : IsIso m :=
     pullback.map_isIso f (pullback.fst g U.ι) f V.ι
       (𝟙 _) eY.hom (𝟙 _) (by simp)
-      (pullbackRestrictIsoRestrict_hom_ι g U).symm
-  let eX := asIso m ≪≫ pullbackRestrictIsoRestrict f V
+      (AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_ι g U).symm
+  let eX := asIso m ≪≫ AlgebraicGeometry.pullbackRestrictIsoRestrict f V
   have hcomm : eX.hom ≫ (f ∣_ V) =
       pullback.snd f (pullback.fst g U.ι) ≫ eY.hom := by
-    rw [show eX.hom = m ≫ (pullbackRestrictIsoRestrict f V).hom from rfl, Category.assoc,
-      pullbackRestrictIsoRestrict_hom_morphismRestrict]
+    rw [show eX.hom = m ≫ (AlgebraicGeometry.pullbackRestrictIsoRestrict f V).hom from rfl, Category.assoc,
+      AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_morphismRestrict]
     exact pullback.lift_snd ..
   exact Arrow.isoMk eX eY hcomm
 
 /-- A property stable under isomorphisms holding for the restriction of `p.left` over the
 preimage of `U` holds for the base change of `p` along `U.ι`. -/
-private lemma overPullback_map_of_restrict {P : MorphismProperty Scheme.{u}} [P.RespectsIso]
-    {S : Scheme.{u}} {X Y : Over S} (p : X ⟶ Y) (U : S.Opens) (h : P (p.left ∣_ (Y.hom ⁻¹ᵁ U))) :
+private lemma overPullback_map_of_restrict {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.RespectsIso]
+    {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (p : X ⟶ Y) (U : S.Opens) (h : P (p.left ∣_ (Y.hom ⁻¹ᵁ U))) :
     P ((Over.pullback U.ι).map p).left :=
   (MorphismProperty.arrow_mk_iso_iff (P := P) (overPullbackMapArrowIso p U.ι)).mpr
     ((MorphismProperty.arrow_mk_iso_iff (P := P)
       (pullbackSndRestrictArrowIso p.left Y.hom U)).mpr h)
 
 /-- A morphism flat at every point above an open `V` of the target is flat over `V`. -/
-private lemma flat_restrict_of_flatAt {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens)
+private lemma flat_restrict_of_flatAt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens)
     (hflat : ∀ x : X, f x ∈ V →
-      AlgebraicGeometry.IsFlatAt f.toLRSHom.toShHom x) : Flat (f ∣_ V) := by
+      AlgebraicGeometry.IsFlatAt f.toLRSHom.toShHom x) : AlgebraicGeometry.Flat (f ∣_ V) := by
   rw [← f.resLE_eq_morphismRestrict (U := V)]
-  apply Flat.of_stalkMap
+  apply AlgebraicGeometry.Flat.of_stalkMap
   intro z
   have hf : (f.stalkMap ((f ⁻¹ᵁ V).ι z)).hom.Flat := hflat _ z.property
   exact (RingHom.Flat.respectsIso.arrow_mk_iso_iff
-    (Scheme.Hom.resLEStalkMap f (U := V) (V := f ⁻¹ᵁ V) le_rfl z)).mpr hf
+    (AlgebraicGeometry.Scheme.Hom.resLEStalkMap f (U := V) (V := f ⁻¹ᵁ V) le_rfl z)).mpr hf
 
 /-! ### The theorem -/
 
@@ -366,18 +368,18 @@ neighbourhood of `s`.
 The source's own hypothesis, flatness of `X ⟶ S` everywhere, is the specialization
 `AlgebraicGeometry.exists_isIso_baseChange_of_isIso_fiber` below. -/
 public theorem exists_isIso_baseChange_of_flatAt_of_isIso_fiber
-    {S : Scheme.{u}} [IsNoetherian S] {X Y : Over S} (p : X ⟶ Y)
-    [IsProper X.hom] [IsProper Y.hom] (s : S)
+    {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : Over S} (p : X ⟶ Y)
+    [AlgebraicGeometry.IsProper X.hom] [AlgebraicGeometry.IsProper Y.hom] (s : S)
     [IsIso ((Over.pullback (S.fromSpecResidueField s)).map p).left]
     (hXflat : ∀ x : X.left, X.hom x = s →
       AlgebraicGeometry.IsFlatAt X.hom.toLRSHom.toShHom x) :
     ∃ U : S.Opens, s ∈ U ∧ IsIso ((Over.pullback U.ι).map p).left := by
-  have : MorphismProperty.RespectsIso (@IsFinite) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsFinite) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have : MorphismProperty.RespectsIso (@Flat) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have : IsLocallyNoetherian X.left := LocallyOfFiniteType.isLocallyNoetherian X.hom
-  have : IsLocallyNoetherian Y.left := LocallyOfFiniteType.isLocallyNoetherian Y.hom
+  have : AlgebraicGeometry.IsLocallyNoetherian X.left := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian X.hom
+  have : AlgebraicGeometry.IsLocallyNoetherian Y.left := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian Y.hom
   have := isProper_left_of_isProper p
   let W : X.left.Opens := ⟨{x | AlgebraicGeometry.IsFlatAt p.left.toLRSHom.toShHom x},
     AlgebraicGeometry.isOpen_setOf_isFlatAt_of_isLocallyNoetherian p.left⟩
@@ -387,23 +389,23 @@ public theorem exists_isIso_baseChange_of_flatAt_of_isIso_fiber
   let U : S.Opens := Uf ⊓ Uq
   have hsU : s ∈ U := ⟨hsUf, hsUq⟩
   have hbaseU : ∀ x : X.left, Y.hom (p.left x) ∈ U → X.hom x ∈ U := fun x hx => by
-    rwa [← Scheme.Hom.comp_apply, p.w] at hx
+    rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, p.w] at hx
   let pU := (Over.pullback U.ι).map p
-  have : IsFinite pU.left :=
-    overPullback_map_of_restrict (P := @IsFinite) p U
+  have : AlgebraicGeometry.IsFinite pU.left :=
+    overPullback_map_of_restrict (P := @AlgebraicGeometry.IsFinite) p U
       (isFinite_restrict_of_quasiFinite_near_source p.left Y.hom U fun x hx =>
-        hUq x (hbaseU x (by simpa only [Scheme.Hom.comp_apply] using hx)).2)
-  have : Flat pU.left :=
-    overPullback_map_of_restrict (P := @Flat) p U
+        hUq x (hbaseU x (by simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using hx)).2)
+  have : AlgebraicGeometry.Flat pU.left :=
+    overPullback_map_of_restrict (P := @AlgebraicGeometry.Flat) p U
       (flat_restrict_of_flatAt p.left (Y.hom ⁻¹ᵁ U) fun x hx => hUf x (hbaseU x hx).1)
   let YU := (Over.pullback U.ι).obj Y
   let gU := YU.hom
-  have : IsLocallyNoetherian U.toScheme := LocallyOfFiniteType.isLocallyNoetherian U.ι
-  have : IsProper gU := by
+  have : AlgebraicGeometry.IsLocallyNoetherian U.toScheme := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian U.ι
+  have : AlgebraicGeometry.IsProper gU := by
     dsimp [gU, YU]
     infer_instance
-  have : IsLocallyNoetherian YU.left := LocallyOfFiniteType.isLocallyNoetherian gU
-  have : LocallyOfFinitePresentation pU.left :=
+  have : AlgebraicGeometry.IsLocallyNoetherian YU.left := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian gU
+  have : AlgebraicGeometry.LocallyOfFinitePresentation pU.left :=
     (AlgebraicGeometry.finitePresentation_of_finiteType pU.left).1
   let us : U.toScheme := ⟨s, hsU⟩
   have : IsIso ((Over.pullback (U.toScheme.fromSpecResidueField us)).map pU).left :=
@@ -411,26 +413,26 @@ public theorem exists_isIso_baseChange_of_flatAt_of_isIso_fiber
   let fiberMapU := fiberHom pU.left gU us
   have : IsIso fiberMapU := isIso_fiberHom_of_overPullback pU us
   let R : YU.left.Opens :=
-    ⟨{y | Scheme.Hom.finrank pU.left y = 1},
-      (Scheme.Hom.isLocallyConstant_finrank pU.left).isOpen_fiber 1⟩
+    ⟨{y | AlgebraicGeometry.Scheme.Hom.finrank pU.left y = 1},
+      (AlgebraicGeometry.Scheme.Hom.isLocallyConstant_finrank pU.left).isOpen_fiber 1⟩
   obtain ⟨W, husW, hW⟩ := exists_base_open_preimage_le gU us R fun y hy => by
-    change Scheme.Hom.finrank pU.left y = 1
+    change AlgebraicGeometry.Scheme.Hom.finrank pU.left y = 1
     let z := (gU.fiberHomeo us).symm ⟨y, hy⟩
     have hz : gU.fiberι us z = y := gU.fiberι_fiberHomeo_symm us ⟨y, hy⟩
-    have hcompat : Scheme.Hom.finrank fiberMapU z = Scheme.Hom.finrank pU.left y := by
+    have hcompat : AlgebraicGeometry.Scheme.Hom.finrank fiberMapU z = AlgebraicGeometry.Scheme.Hom.finrank pU.left y := by
       rw [← hz]
-      exact Scheme.Hom.finrank_of_isPullback ((pU.left ≫ gU).fiberι us) fiberMapU pU.left
+      exact AlgebraicGeometry.Scheme.Hom.finrank_of_isPullback ((pU.left ≫ gU).fiberι us) fiberMapU pU.left
         (gU.fiberι us) (fiberHom_isPullback pU.left gU us) z
-    exact hcompat.symm.trans (congrFun (Scheme.Hom.finrank_eq_one_of_isIso fiberMapU) z)
+    exact hcompat.symm.trans (congrFun (AlgebraicGeometry.Scheme.Hom.finrank_eq_one_of_isIso fiberMapU) z)
   let fW := pullback.snd pU.left (pullback.fst gU W.ι)
   have hIsoFW : IsIso fW := by
-    rw [Scheme.Hom.isIso_iff_finrank_eq]
+    rw [AlgebraicGeometry.Scheme.Hom.isIso_iff_finrank_eq]
     funext z
     have hbase : gU (pullback.fst gU W.ι z) ∈ W := by
-      rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply]
       exact (pullback.snd gU W.ι z).property
-    change Scheme.Hom.finrank fW z = 1
-    exact (Scheme.Hom.finrank_pullback_snd pU.left (pullback.fst gU W.ι) z).trans
+    change AlgebraicGeometry.Scheme.Hom.finrank fW z = 1
+    exact (AlgebraicGeometry.Scheme.Hom.finrank_pullback_snd pU.left (pullback.fst gU W.ι) z).trans
       (hW (pullback.fst gU W.ι z) hbase)
   have hIsoQ : IsIso ((Over.pullback (W.ι ≫ U.ι)).map p).left :=
     isIso_overPullback_comp W.ι U.ι p
@@ -438,7 +440,7 @@ public theorem exists_isIso_baseChange_of_flatAt_of_isIso_fiber
         (overPullbackMapArrowIso pU W.ι)).mpr hIsoFW)
   let eBase := U.ι.isoImage W
   have hIsoBaseComp : IsIso ((Over.pullback (eBase.hom ≫ (U.ι ''ᵁ W).ι)).map p).left := by
-    rwa [Scheme.Hom.isoImage_hom_ι U.ι W]
+    rwa [AlgebraicGeometry.Scheme.Hom.isoImage_hom_ι U.ι W]
   exact ⟨U.ι ''ᵁ W, ⟨us, husW, by simp [us]⟩,
     isIso_of_isIso_overPullback_isIso eBase.hom ((Over.pullback (U.ι ''ᵁ W).ι).map p)
       (isIso_overPullback_comp_of_isIso eBase.hom (U.ι ''ᵁ W).ι p hIsoBaseComp)⟩
@@ -448,12 +450,13 @@ public theorem exists_isIso_baseChange_of_flatAt_of_isIso_fiber
 isomorphism after base change to some open neighbourhood of `s`. -/
 @[stacks 0G0Q, ega "III 4.6.7" "(ii)"]
 public theorem exists_isIso_baseChange_of_isIso_fiber
-    {S : Scheme.{u}} [IsNoetherian S] {X Y : Over S} (p : X ⟶ Y)
-    [IsProper X.hom] [IsProper Y.hom] [Flat X.hom] (s : S)
+    {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : Over S} (p : X ⟶ Y)
+    [AlgebraicGeometry.IsProper X.hom] [AlgebraicGeometry.IsProper Y.hom] [AlgebraicGeometry.Flat X.hom] (s : S)
     [IsIso ((Over.pullback (S.fromSpecResidueField s)).map p).left] :
     ∃ U : S.Opens, s ∈ U ∧ IsIso ((Over.pullback U.ι).map p).left :=
-  exists_isIso_baseChange_of_flatAt_of_isIso_fiber p s fun x _ => Flat.stalkMap X.hom x
+  exists_isIso_baseChange_of_flatAt_of_isIso_fiber p s fun x _ => AlgebraicGeometry.Flat.stalkMap X.hom x
 
 end AlgebraicGeometry
 
 end
+end Stacks

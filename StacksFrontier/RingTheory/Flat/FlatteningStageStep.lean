@@ -43,15 +43,17 @@ image of `B^(⊕ r)` meets `I M` in `I`-multiples.
 * [Stacks Project, Tag 05PG](https://stacks.math.columbia.edu/tag/05PG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w x y
 
 namespace Module
+open scoped _root_.Module
 
 /-- **A submodule with flat cokernel meets `𝔞 X` in `𝔞 Y`.** Let `0 → Y → X → Z → 0` be exact with
 `Z` flat over `T`. If the image of `y ∈ Y` lies in `𝔞 X` for an ideal `𝔞` of `T`, then `y ∈ 𝔞 Y`:
@@ -225,7 +227,7 @@ theorem isFlatAtPrimesAbove_quotient_iff {A : Type u} [CommRing A] [IsLocalRing 
 of `A`-modules and an `A`-algebra `A'`, right exactness of the tensor product identifies the
 quotient of `A' ⊗_A N` by the image of `A' ⊗_A α` with `A' ⊗_A (N ⧸ Im α)`. -/
 @[ega "0 7.3.1" "more general"]
-noncomputable def _root_.LinearMap.quotRangeBaseChangeEquiv {A : Type u} [CommRing A]
+noncomputable def _root_.Stacks.LinearMap.quotRangeBaseChangeEquiv {A : Type u} [CommRing A]
     (A' : Type v) [CommRing A'] [Algebra A A'] {P : Type w} [AddCommGroup P] [Module A P]
     {N : Type x} [AddCommGroup N] [Module A N] (α : P →ₗ[A] N) :
     ((A' ⊗[A] N) ⧸ LinearMap.range (α.baseChange A')) ≃ₗ[A']
@@ -505,3 +507,4 @@ end Step
 end Module
 
 end
+end Stacks

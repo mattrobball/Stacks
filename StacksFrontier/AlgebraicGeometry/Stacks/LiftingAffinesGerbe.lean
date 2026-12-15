@@ -51,7 +51,8 @@ and condition (3) (local connectedness) follows from **Stacks 0CJW**.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Bicategory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory _root_.CategoryTheory.Limits
 
 universe u w t
 
@@ -73,8 +74,9 @@ theorem eqToHom_comp_hom_comp_eqToHom_comp_inv_of_eqToHom {C : Type*} [Category 
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- **A jointly point-surjective family generates a covering sieve of the spaces-étale site.** -/
 theorem ofArrows_mem_topology {U : SpacesEtale B S hS X} {I : Type (u + 1)}
@@ -90,8 +92,9 @@ theorem ofArrows_mem_topology {U : SpacesEtale B S hS X} {I : Type (u + 1)}
 end AlgebraicGeometry.Space.SpacesEtale
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -185,7 +188,7 @@ def ofIsPullback : EtaleSmoothLift B S hS ι hι W x hx :=
     ambientMap := (algebraicSpaceStackFunctor B S hS).map f' ≫ ξ.ambientMap
     isSmooth_ambientMap := AlgebraicStacks.isSmooth_comp B S hS _ _ hsm ξ.isSmooth_ambientMap
     comm := ofIsPullbackComm ξ f j f' hpb
-    isTwoFibreProduct := Bicategory.isTwoFibreProduct_of_paste_of_eqToHom _
+    isTwoFibreProduct := CategoryTheory.Bicategory.isTwoFibreProduct_of_paste_of_eqToHom _
       ξ.isTwoFibreProduct _ hT hTw ((subsingleton_hom₂_algebraicSpaceStackFunctor_obj _ _).elim _ _)
       ha _ rfl }
 
@@ -229,7 +232,7 @@ def ofIsPullbackHomOf (η : EtaleSmoothLift B S hS ι hι W x hx) (fη : V ⟶ �
   ambient := f''
   inclusion_comp := hfη
   comm := γ.inv
-  coherence := eqToHom_comp_hom_comp_eqToHom_comp_inv_of_eqToHom
+  coherence := CategoryTheory.eqToHom_comp_hom_comp_eqToHom_comp_inv_of_eqToHom
     (left_leg (ofIsPullback ξ f j f' hf' hpb) ξ f) (left_leg (ofIsPullback ξ f j f' hf' hpb) η fη)
     (algebraicSpaceStackFunctor_map_comp_whisker_eq hpb.w.symm ξ.ambientMap) _ _ _
     (whiskerLeftIso ((algebraicSpaceStackFunctor B S hS).map f.hom.left) ξ.comm)
@@ -283,7 +286,7 @@ is **Stacks 0CJV** applied to the smooth composite `U ⟶ W ⟶ 𝒳`: it covers
 smooth lifts for `x ∘ a`, which are smooth lifts for `x` through
 `AlgebraicGeometry.Stack.EtaleSmoothLift.ofEtaleOpen`. -/
 theorem locallyNonempty_proj :
-    Functor.LocallyNonempty (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
+    CategoryTheory.Functor.LocallyNonempty (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
       (Space.SpacesEtale.topology B S hS W) := fun U => by
   obtain ⟨J, ξ, hcov⟩ :=
     exists_isEtaleCovering_etaleSmoothLift B S hS ι hι U.obj.left _ (isSmooth_map_comp hx U)
@@ -328,7 +331,7 @@ fillers over `U_k = (f'_k)⁻¹(U) = (f''_k)⁻¹(U)`. The smooth lift `(U_k, U'
 to `ξ` through `f'_k` and to `η` through `f''_k` and `γ_k⁻¹`, and the `U_k` cover `U` because the
 `U'_k` cover `U'`. -/
 theorem locallyConnected_proj :
-    Functor.LocallyConnected (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
+    CategoryTheory.Functor.LocallyConnected (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
       (Space.SpacesEtale.topology B S hS W) := by
   intro U ξ η hξ hη
   subst hξ
@@ -368,10 +371,11 @@ thickening `ι : 𝒳 ⟶ 𝒳'` constructed in Stacks 0CJP is a gerbe (Stacks 0
 families indexed by an arbitrary universe `t` in the stack condition. -/
 @[stacks 0CJX]
 theorem isGerbe_proj :
-    Functor.IsGerbe.{t} (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
+    CategoryTheory.Functor.IsGerbe.{t} (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
       (Space.SpacesEtale.topology B S hS W) :=
   ⟨isStackInGroupoids_proj, locallyNonempty_proj, locallyConnected_proj⟩
 
 end EtaleSmoothLift
 
 end AlgebraicGeometry.Stack
+end Stacks

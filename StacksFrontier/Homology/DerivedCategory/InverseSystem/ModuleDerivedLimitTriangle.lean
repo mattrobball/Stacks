@@ -45,9 +45,10 @@ vertices, and the shift functor is fully faithful. Exactness of countable produc
 
 * [Stacks: Tag 07KZ](https://stacks.math.columbia.edu/tag/07KZ)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 namespace ModuleDerivedLimitTriangle
 
@@ -70,10 +71,10 @@ public theorem derivedLimit_iso_and_homology_shortExact
     (F : CategoryTheory.Functor ℕᵒᵖ (DerivedCategory (ModuleCat.{max v u} R)))
     [HasProduct fun n : ℕ => F.obj (op n)] :
     (∀ (K K' : DerivedCategory (ModuleCat.{max v u} R)),
-      Pretriangulated.IsDerivedLimit F K →
-        Pretriangulated.IsDerivedLimit F K' → Nonempty (K ≅ K')) ∧
+      CategoryTheory.Pretriangulated.IsDerivedLimit F K →
+        CategoryTheory.Pretriangulated.IsDerivedLimit F K' → Nonempty (K ≅ K')) ∧
       ∀ (K : DerivedCategory (ModuleCat.{max v u} R)),
-        Pretriangulated.IsDerivedLimit F K →
+        CategoryTheory.Pretriangulated.IsDerivedLimit F K →
           let X : ℕ → DerivedCategory (ModuleCat.{max v u} R) := fun n ↦ F.obj (op n)
           let d : (∏ᶜ X) ⟶ ∏ᶜ X := Pi.lift fun n : ℕ ↦
             Pi.π X n - Pi.π X (n + 1) ≫ F.map (homOfLE (Nat.le_succ n)).op
@@ -119,3 +120,4 @@ public theorem derivedLimit_iso_and_homology_shortExact
 end ModuleDerivedLimitTriangle
 
 end
+end Stacks

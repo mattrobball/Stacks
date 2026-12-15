@@ -49,16 +49,18 @@ the ungraded realization whose relative spectrum Stacks 09RU takes:
 * [Stacks Project, Tag 03M1](https://stacks.math.columbia.edu/tag/03M1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The two powers of a sheaf of ideals of `𝒪_Y` agree**: `SheafOfModules.idealSheafPow`,
 defined by local membership in the sectionwise powers, is the product
@@ -78,7 +80,7 @@ theorem idealSheafPow_eq_idealPowSubmodule_ringSheaf (Y : AlgebraicSpaces B S hS
       (M := SheafOfModules.unit
         (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O))
       (X := op W) hf (SheafOfModules.unitOf 1)
-    rw [SheafOfModules.unit_smul, mul_one] at h
+    rw [Root.SheafOfModules.unit_smul, mul_one] at h
     exact h
   · obtain ⟨T, hT, hTa⟩ := Stacks.SheafOfModules.exists_sieve_of_mem_sheafifySubmodule ha
     refine (SheafOfModules.mem_idealSheafPow_iff I n _).2
@@ -112,8 +114,8 @@ nonnegative degree.  The `n`-th power in the sense of `SheafOfModules.idealSheaf
 `Stacks.Sites.idealPow`, which is the product of itself with the structure sheaf, and that
 product is quasi-coherent by `AlgebraicGeometry.Space.isQuasicoherentOnSite_idealPowSubmodule`. -/
 theorem isQuasicoherentOnSite_kernelIdealSheafZPow_natCast (i : Z ⟶ X)
-    (hI : (kernelIdealSheaf B S hS i).toSheafOfModules.IsQuasicoherentOnSite) (n : ℕ) :
-    (kernelIdealSheafZPow B S hS i (n : ℤ)).toSheafOfModules.IsQuasicoherentOnSite := by
+    (hI : (SheafOfModules.IsQuasicoherentOnSite (kernelIdealSheaf B S hS i).toSheafOfModules)) (n : ℕ) :
+    (SheafOfModules.IsQuasicoherentOnSite (kernelIdealSheafZPow B S hS i (n : ℤ)).toSheafOfModules) := by
   have hpow : kernelIdealSheafZPow B S hS i (n : ℤ) =
       idealPowSubmodule (kernelIdealSheaf B S hS i) n (SheafOfModules.unit
         (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -125,7 +127,7 @@ theorem isQuasicoherentOnSite_kernelIdealSheafZPow_natCast (i : Z ⟶ X)
   rw [hpow]
   exact isQuasicoherentOnSite_idealPowSubmodule B S hS X.obj X.property (kernelIdealSheaf B S hS i)
     (SheafOfModules.unit (structureRingSheaf B S hS X))
-    (SheafOfModules.isQuasicoherentOnSite_unit _) hI n
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _) hI n
 
 /-- The zero sheaf of ideals is a zero object of the sheaves of modules. -/
 theorem isZero_zeroIdealSheaf_toSheafOfModules (Y : AlgebraicSpaces B S hS) :
@@ -163,7 +165,7 @@ the ideal sheaf of the image, which is quasi-coherent, and inverse image along a
 immersion preserves quasi-coherence. -/
 theorem isQuasicoherentOnSite_conormalAlgebraOfImmersion_piece (hX : IsAlgebraicSpace B S hS X₀)
     (hZ : IsAlgebraicSpace B S hS Z₀) (i : Z₀ ⟶ X₀) (hi : IsImmersion B S hS i) (n : ℕ) :
-    ((conormalAlgebraOfImmersion B S hS hX hZ i hi).piece (n : ℤ)).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite ((conormalAlgebraOfImmersion B S hS hX hZ i hi).piece (n : ℤ))) := by
   rw [conormalAlgebraOfImmersion_piece]
   refine isQuasicoherentOnSite_modulePullback_of_isClosedImmersion B S hS _
     (isClosedImmersion_boundaryComplementLift B S hS hX hZ i hi) _ ?_
@@ -200,3 +202,4 @@ theorem isQuasicoherent_conormalAlgebraSheafOfImmersion (hX : IsAlgebraicSpace B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

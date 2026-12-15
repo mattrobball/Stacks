@@ -33,20 +33,22 @@ colimit input of Stacks 01SB, carried across the square.
 * [Stacks Project, Tag 08AI](https://stacks.math.columbia.edu/tag/08AI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₂ u₂ u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
 
 variable {K : Type u₂} [Category.{v₂} K] [HasColimitsOfShape K AddCommGrpCat.{u}]
   [∀ R : CommRingCat.{u}, HasColimitsOfShape K (ModuleCat.{u} R)]
-  [∀ W : Scheme.{u}, HasColimitsOfShape K W.Modules]
+  [∀ W : AlgebraicGeometry.Scheme.{u}, HasColimitsOfShape K W.Modules]
 
 /-- The direct image along a morphism of representable algebraic spaces, conjugated back to the
 small étale sites of the two schemes by the comparison equivalences: it is the small étale direct
@@ -74,20 +76,20 @@ equivalence, where it is still a diagram of quasi-coherent modules and where
 `AlgebraicGeometry.SmallEtale.preservesColimit_pushforward_of_isAffineHom` applies; the two
 equivalences preserve all colimits, being left adjoints. -/
 theorem preservesColimit_modulePushforward_representedSpaceMap
-    [_root_.AlgebraicGeometry.IsAffineHom (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+    [_root_.AlgebraicGeometry.IsAffineHom (SmallEtale.schemeHom
       (associatedBigEtaleSite B) g.left)]
     {D : K ⥤ Modules.{u, u} B S hS (yoneda.obj T')
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T')}
-    (hD : ∀ k, (D.obj k).IsQuasicoherentOnSite) :
+    (hD : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (D.obj k))) :
     PreservesColimit D (modulePushforward B S hS (representedSpaceMap B S hS g)) := by
-  have hD' : ∀ k, ((D ⋙ (representedSmallEtaleModuleEquivalence B S hS T').inverse).obj
-      k).IsQuasicoherentOnSite := fun k ↦
+  have hD' : ∀ k, (SheafOfModules.IsQuasicoherentOnSite ((D ⋙ (representedSmallEtaleModuleEquivalence B S hS T').inverse).obj
+      k)) := fun k ↦
     (isQuasicoherentOnSite_representedSmallEtaleModule_iff B S hS T' _).1
       (SheafOfModules.IsQuasicoherentOnSite.of_iso
         ((representedSmallEtaleModuleEquivalence B S hS T').counitIso.app (D.obj k)).symm (hD k))
   have _h1 : PreservesColimit (D ⋙ (representedSmallEtaleModuleEquivalence B S hS T').inverse)
       (SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS g)) :=
-    _root_.AlgebraicGeometry.SmallEtale.preservesColimit_pushforward_of_isAffineHom
+    SmallEtale.preservesColimit_pushforward_of_isAffineHom
       (associatedBigEtaleSite B) g.left hD'
   have _e1 : PreservesColimit D (representedSmallEtaleModuleEquivalence B S hS T').inverse :=
     (Adjunction.leftAdjoint_preservesColimits
@@ -111,3 +113,4 @@ theorem preservesColimit_modulePushforward_representedSpaceMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

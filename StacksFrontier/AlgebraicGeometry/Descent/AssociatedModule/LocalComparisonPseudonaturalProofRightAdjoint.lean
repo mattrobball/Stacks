@@ -143,7 +143,7 @@ on.  The isomorphism of Stacks 04IR is by construction the conjugate of the tran
 equality of functors holds by `rfl`, so its components are identities. -/
 public theorem unit_comp_starIteratedSliceForwardIsoPullback_inv_app (W : Over V) :
     (Over.mapPullbackAdj f).unit.app W ≫
-        (starIteratedSliceForwardIsoPullback f).inv.app ((Over.map f).obj W) =
+        (CategoryTheory.starIteratedSliceForwardIsoPullback f).inv.app ((Over.map f).obj W) =
       ((Over.mk f).iteratedSliceEquiv.symm.toAdjunction.comp
         (Over.forgetAdjStar (Over.mk f))).unit.app W := by
   refine Eq.trans (Stacks.Mates.unit_comp_conjugateIsoEquiv_inv_app _ _ _ W) ?_
@@ -188,7 +188,7 @@ the iterated pushforward actually carries. -/
 public theorem comparisonComp_backSharp_starIteratedSliceForwardIsoPullback :
     Sheaf.toPushforwardOverPullback R f ≫
         (@Functor.sheafPushforwardContinuousNatTrans (Over U) _ (Over V) _ _ _
-          (starIteratedSliceForwardIsoPullback f).hom RingCat.{w} _ (J.over U) (J.over V)
+          (CategoryTheory.starIteratedSliceForwardIsoPullback f).hom RingCat.{w} _ (J.over U) (J.over V)
           (isContinuous_starIteratedSliceForward f)
           (isContinuous_overPullback f)).app (R.over V) =
       @SheafOfModules.comparisonComp (Over U) _ (Over (Over.mk f)) _ (Over V) _
@@ -219,7 +219,7 @@ public noncomputable abbrev overMapStarPushforwardIsoOverPullback :=
       _ _ _ (isContinuous_iteratedSliceEquivSymm_inverse f) (overMapReindexBackSharp f R) ≪≫
     (@SheafOfModules.pushforwardCongr₂.{w} _ _ _ _ _ _ _ _ _ _
       (isContinuous_starIteratedSliceForward f) (isContinuous_overPullback f)
-      (Sheaf.toPushforwardOverPullback R f) _ (starIteratedSliceForwardIsoPullback f)
+      (Sheaf.toPushforwardOverPullback R f) _ (CategoryTheory.starIteratedSliceForwardIsoPullback f)
       (comparisonComp_backSharp_starIteratedSliceForwardIsoPullback f R)).symm
 
 /-- **The comparison of the two right adjoints of restriction along an arrow of a site is the
@@ -245,7 +245,7 @@ public theorem rightAdjointUniq_overMapStarAdjunction :
       overMapStarPushforwardIsoOverPullback f R := by
   refine (Stacks.Mates.rightAdjointUniq_eq_of_counit _ _ _ fun M => ?_).symm
   ext W x
-  change (M.val.presheaf.map ((starIteratedSliceForwardIsoPullback f).inv.app
+  change (M.val.presheaf.map ((CategoryTheory.starIteratedSliceForwardIsoPullback f).inv.app
         ((Over.map f).obj W.unop)).op ≫
       M.val.presheaf.map ((Over.mapPullbackAdj f).unit.app W.unop).op) x =
     (M.val.presheaf.map ((Over.mk f).iteratedSliceEquiv.symm.inverse.map
@@ -263,7 +263,7 @@ namespace AlgebraicGeometry.BigFppfOver
 
 open Stacks.SheafOfModules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- **The comparison of the two right adjoints of restriction to an object of the big fppf site,
 computed.**  `AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso` is the contraction
@@ -279,10 +279,10 @@ arbitrary site, where it is `CategoryTheory.starIteratedSliceForwardIsoPullback`
 and the comparison of right adjoints at the big fppf site is its instance, by
 `AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso_eq_rightAdjointUniq_overMap` and
 `Stacks.SheafOfModules.rightAdjointUniq_overMapStarAdjunction`. -/
-public theorem objRestrictRightAdjointIso_eq :
-    objRestrictRightAdjointIso B S hS T =
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso_eq :
+    Stacks.AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso B S hS T =
       overMapStarPushforwardIsoOverPullback (J := B.topology) T.hom B.structureSheaf :=
-  (objRestrictRightAdjointIso_eq_rightAdjointUniq_overMap B S hS T).trans
+  (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictRightAdjointIso_eq_rightAdjointUniq_overMap B S hS T).trans
     (rightAdjointUniq_overMapStarAdjunction (J := B.topology) T.hom B.structureSheaf)
 
 end AlgebraicGeometry.BigFppfOver

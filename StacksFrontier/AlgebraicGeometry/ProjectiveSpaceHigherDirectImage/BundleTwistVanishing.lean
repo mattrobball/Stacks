@@ -182,7 +182,7 @@ public theorem isZero_rightDerivedPlus_pushforward_piece (D : TwistData A) (t : 
     (hgen : ∀ V ∈ B, ∃ (_ : IsAffineOpen V) (x : Fin k → A.sectionRing V),
       (∀ i, x i ∈ A.grading V 1) ∧ Algebra.adjoin (A.grading V 0) (Set.range x) = ⊤)
     (q : ℕ) (hq : k ≤ q) :
-    IsZero (((Scheme.Modules.pushforward (relativeProj A).toBase).rightDerivedPlus (q : ℤ)).obj
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (relativeProj A).toBase) (q : ℤ))).obj
       (D.algebra.piece t)) := by
   have : (D.algebra.piece t).IsQuasicoherent := D.isQuasicoherent t
   refine AlgebraicGeometry.isZero_rightDerivedPlus_pushforward_of_affine_cover_bound
@@ -254,7 +254,7 @@ public theorem isZero_rightDerivedPlus_pushforward_piece_of_span (D : TwistData 
       (Algebra.adjoin (A.grading V 0) (A.grading V 1 : Set (A.sectionRing V)) = ⊤) ∧
         ∃ y : Fin k → A.sectionPieces V 1, Submodule.span Γ(S, V) (Set.range y) = ⊤)
     (q : ℕ) (hq : k ≤ q) :
-    IsZero (((Scheme.Modules.pushforward (relativeProj A).toBase).rightDerivedPlus (q : ℤ)).obj
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (relativeProj A).toBase) (q : ℤ))).obj
       (D.algebra.piece t)) := by
   refine isZero_rightDerivedPlus_pushforward_piece D t k hB (fun V hVB => ?_) q hq
   obtain ⟨hVa, hg, y, hy⟩ := hgen V hVB
@@ -393,8 +393,8 @@ public theorem isZero_rightDerivedPlus_pushforward_twist (n : ℕ)
     (hfree : Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1))
     (D : TwistData (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)) (d : ℤ) (q : ℤ)
     (hq : q < 0 ∨ (n : ℤ) < q) :
-    IsZero (((Scheme.Modules.pushforward
-        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase).rightDerivedPlus
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase))
       q).obj (D.algebra.piece d)) := by
   classical
   rcases hq with hq | hq

@@ -70,8 +70,8 @@ For a morphism `b/a : Y'/X' → Y/X` (with `a = sq.base`, `b = sq.cover`) and a 
 there are affine opens `U ⊆ X`, `V ⊆ Y`, `U' ⊆ X'`, `V' ⊆ Y'` with `y' ∈ V'`, compatible with the
 four maps, such that `Γ(Y', V')` is a chart base change of `Γ(X, U) → Γ(Y, V)` along
 `Γ(X, U) → Γ(X', U')`, for the algebra structures given by the maps on sections. -/
-theorem exists_chartBaseChange {X Y X' Y' : Scheme.{u}} {f : Y ⟶ X} {f' : Y' ⟶ X'}
-    (sq : OpenBaseChangeSquare f f') (y' : Y') :
+theorem _root_.Stacks.AlgebraicGeometry.TateMap.OpenBaseChangeSquare.exists_chartBaseChange {X Y X' Y' : Scheme.{u}} {f : Y ⟶ X} {f' : Y' ⟶ X'}
+    (sq : Stacks.AlgebraicGeometry.TateMap.OpenBaseChangeSquare f f') (y' : Y') :
     ∃ (U : X.affineOpens) (V : Y.affineOpens) (U' : X'.affineOpens) (V' : Y'.affineOpens)
       (hVU : V.val ≤ f ⁻¹ᵁ U.val) (hU'U : U'.val ≤ sq.base ⁻¹ᵁ U.val) (hV'U' : V'.val ≤
           f' ⁻¹ᵁ U'.val)
@@ -106,7 +106,7 @@ theorem exists_chartBaseChange {X Y X' Y' : Scheme.{u}} {f : Y ⟶ X} {f' : Y' �
   -- the affine open of the fibre product
   set W : (pullback sq.base f).Opens :=
     pullback.snd sq.base f ⁻¹ᵁ V ⊓ pullback.fst sq.base f ⁻¹ᵁ U' with hWdef
-  have hW : IsAffineOpen W := IsAffineOpen.inf_preimage_of_isPullback H hU hV hVU hU' hU'U rfl
+  have hW : IsAffineOpen W := Stacks.AlgebraicGeometry.IsAffineOpen.inf_preimage_of_isPullback H hU hV hVU hU' hU'U rfl
   have hιfst : ∀ z, pullback.fst sq.base f (ι z) = f' z := fun z ↦ by
     rw [← Scheme.Hom.comp_apply, hι, pullback.lift_fst]
   have hιsnd : ∀ z, pullback.snd sq.base f (ι z) = sq.cover z := fun z ↦ by
@@ -150,7 +150,7 @@ theorem exists_chartBaseChange {X Y X' Y' : Scheme.{u}} {f : Y ⟶ X} {f' : Y' �
         ((sq.base.appLE U U' hU'U) ≫ (pullback.fst sq.base f).appLE U' W inf_le_right) a
       rw [Scheme.Hom.appLE_comp_appLE, Scheme.Hom.appLE_comp_appLE, appLE_eq H.w]
   have : Algebra.IsPushout Γ(X, U) Γ(X', U') Γ(Y, V) Γ(pullback sq.base f, W) :=
-    algebra_isPushout_appLE_of_isPullback H hU hV hVU hU' hU'U rfl
+    Stacks.AlgebraicGeometry.algebra_isPushout_appLE_of_isPullback H hU hV hVU hU' hU'U rfl
       (fun _ ↦ rfl) (fun _ ↦ rfl) (fun _ ↦ rfl) (fun _ ↦ rfl)
   -- `Γ(Y', V')` is the localization of `Γ(P, W)` away from `g`
   let : Algebra Γ(pullback sq.base f, W) Γ(Y', V') := (ι.appLE W V' hV'W).hom.toAlgebra

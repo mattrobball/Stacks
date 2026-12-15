@@ -30,25 +30,27 @@ morphism of the source is the composite `f ≫ p` and the assertion that `f` is 
 * [Stacks Project, Tag 05AX](https://stacks.math.columbia.edu/tag/05AX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Smoothness over a field descends at a point through a morphism which is flat there, provided
 both schemes are locally of finite type over the field. -/
 @[stacks 05AX "pointwise statement"]
 public theorem smoothAt_of_flatAt
-    {k : Type u} [Field k] {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (p : Y ⟶ Spec (.of k)) [LocallyOfFiniteType (f ≫ p)] [LocallyOfFiniteType p]
+    {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (p : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType (f ≫ p)] [AlgebraicGeometry.LocallyOfFiniteType p]
     (x : X) (hX : InfinitesimalLifting.SmoothAt (f ≫ p) x)
     (hf : AlgebraicGeometry.IsFlatAt f.toLRSHom.toShHom x) :
     InfinitesimalLifting.SmoothAt p (f x) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (f ≫ p)
-  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian p
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (f ≫ p)
+  have : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian p
   apply (isGeometricallyRegularAt_iff_smoothAt p (f x)).mp
   exact isGeometricallyRegularAt_of_flatAt f p x
     ((isGeometricallyRegularAt_iff_smoothAt (f ≫ p) x).mpr hX) hf
@@ -57,20 +59,21 @@ public theorem smoothAt_of_flatAt
 locally of finite type over that field. -/
 @[stacks 05AX "global consequence"]
 public theorem smooth_of_flat_of_surjective
-    {k : Type u} [Field k] {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (p : Y ⟶ Spec (.of k)) [LocallyOfFiniteType p] [Smooth (f ≫ p)]
-    [Flat f] [Surjective f] : Smooth p := by
-  let _ := HasRingHomProperty.instIsZariskiLocalAtSource (P := @Smooth) (Q := RingHom.Smooth)
-  let _ := HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Smooth) (Q := RingHom.Smooth)
-  let _ := (inferInstance : MorphismProperty.Respects (@Smooth) (@IsOpenImmersion)).toRespectsRight
-  apply (IsZariskiLocalAtSource.iff_exists_resLE (P := @Smooth) (f := p)).mpr
+    {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (p : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.Smooth (f ≫ p)]
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Surjective f] : AlgebraicGeometry.Smooth p := by
+  let _ := AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Smooth) (Q := RingHom.Smooth)
+  let _ := AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @AlgebraicGeometry.Smooth) (Q := RingHom.Smooth)
+  let _ := (inferInstance : MorphismProperty.Respects (@AlgebraicGeometry.Smooth) (@AlgebraicGeometry.IsOpenImmersion)).toRespectsRight
+  apply (AlgebraicGeometry.IsZariskiLocalAtSource.iff_exists_resLE (P := @AlgebraicGeometry.Smooth) (f := p)).mpr
   intro y
   obtain ⟨x, rfl⟩ := f.surjective y
   obtain ⟨U, hxU, hU⟩ := smoothAt_of_flatAt f p x
-    ⟨⊤, trivial, IsZariskiLocalAtSource.resLE le_top (inferInstance : Smooth (f ≫ p))⟩
-    (Flat.stalkMap f x)
+    ⟨⊤, trivial, AlgebraicGeometry.IsZariskiLocalAtSource.resLE le_top (inferInstance : AlgebraicGeometry.Smooth (f ≫ p))⟩
+    (AlgebraicGeometry.Flat.stalkMap f x)
   exact ⟨⊤, U, hxU, le_top, hU⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

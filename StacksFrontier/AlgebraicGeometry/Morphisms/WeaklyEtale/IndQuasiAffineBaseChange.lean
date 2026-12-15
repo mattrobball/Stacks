@@ -46,6 +46,7 @@ subscheme of it.
 * [Stacks Project, Tag 0BCK](https://stacks.math.columbia.edu/tag/0BCK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -53,38 +54,39 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A quasi-compact ind-quasi-affine scheme is quasi-affine. -/
-lemma Scheme.IsQuasiAffine.of_isIndQuasiAffine (Z : Scheme.{u}) [IsIndQuasiAffine Z]
+lemma Scheme.IsQuasiAffine.of_isIndQuasiAffine (Z : AlgebraicGeometry.Scheme.{u}) [IsIndQuasiAffine Z]
     [CompactSpace Z] : Z.IsQuasiAffine :=
   have : (⊤ : Z.Opens).toScheme.IsQuasiAffine :=
     IsIndQuasiAffine.isQuasiAffine ⊤ (by simpa using isCompact_univ (X := Z))
-  Scheme.IsQuasiAffine.of_isImmersion Z.topIso.inv
+  AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion Z.topIso.inv
 
 /-- A quasi-compact scheme admitting an open immersion into an ind-quasi-affine scheme is
 quasi-affine. -/
-lemma Scheme.IsQuasiAffine.of_isOpenImmersion_of_isIndQuasiAffine {X V : Scheme.{u}}
-    [IsIndQuasiAffine V] (j : X ⟶ V) [IsOpenImmersion j] [CompactSpace X] : X.IsQuasiAffine :=
+lemma Scheme.IsQuasiAffine.of_isOpenImmersion_of_isIndQuasiAffine {X V : AlgebraicGeometry.Scheme.{u}}
+    [IsIndQuasiAffine V] (j : X ⟶ V) [AlgebraicGeometry.IsOpenImmersion j] [CompactSpace X] : X.IsQuasiAffine :=
   have : (j.opensRange).toScheme.IsQuasiAffine :=
     IsIndQuasiAffine.isQuasiAffine j.opensRange (by simpa using isCompact_range j.continuous)
-  Scheme.IsQuasiAffine.of_isImmersion j.isoOpensRange.hom
+  AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion j.isoOpensRange.hom
 
 /-- A scheme admitting an open immersion into an ind-quasi-affine scheme is ind-quasi-affine. In
 particular an open subscheme of an ind-quasi-affine scheme is ind-quasi-affine. -/
-lemma IsIndQuasiAffine.of_isOpenImmersion {X V : Scheme.{u}} [IsIndQuasiAffine V] (j : X ⟶ V)
-    [IsOpenImmersion j] : IsIndQuasiAffine X := by
+lemma IsIndQuasiAffine.of_isOpenImmersion {X V : AlgebraicGeometry.Scheme.{u}} [IsIndQuasiAffine V] (j : X ⟶ V)
+    [AlgebraicGeometry.IsOpenImmersion j] : IsIndQuasiAffine X := by
   refine ⟨fun W hW ↦ ?_⟩
   have : CompactSpace W.toScheme := isCompact_iff_compactSpace.mp hW
   exact Scheme.IsQuasiAffine.of_isOpenImmersion_of_isIndQuasiAffine (W.ι ≫ j)
 
 /-- The part of an ind-quasi-affine open subscheme lying in another open subscheme is
 ind-quasi-affine, viewed as an open subscheme of the latter. -/
-lemma IsIndQuasiAffine.opens_ι_preimage {X : Scheme.{u}} (W V : X.Opens)
+lemma IsIndQuasiAffine.opens_ι_preimage {X : AlgebraicGeometry.Scheme.{u}} (W V : X.Opens)
     [IsIndQuasiAffine V.toScheme] : IsIndQuasiAffine (W.ι ⁻¹ᵁ V).toScheme :=
   IsIndQuasiAffine.of_isOpenImmersion ((X.restrictRestrictComm W V).hom ≫ (V.ι ⁻¹ᵁ W).ι)
 
 /-- The source of an affine morphism into an ind-quasi-affine scheme is ind-quasi-affine. -/
-lemma IsIndQuasiAffine.of_isAffineHom {Z Y : Scheme.{u}} (h : Z ⟶ Y) [IsAffineHom h]
+lemma IsIndQuasiAffine.of_isAffineHom {Z Y : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ Y) [AlgebraicGeometry.IsAffineHom h]
     [IsIndQuasiAffine Y] : IsIndQuasiAffine Z := by
   refine ⟨fun W hW ↦ ?_⟩
   obtain ⟨K, hKc, hKo, hKsub, -⟩ := PrespectralSpace.exists_isCompact_and_isOpen_between
@@ -92,20 +94,20 @@ lemma IsIndQuasiAffine.of_isAffineHom {Z Y : Scheme.{u}} (h : Z ⟶ Y) [IsAffine
   let Y₀ : Y.Opens := ⟨K, hKo⟩
   have : Y₀.toScheme.IsQuasiAffine := IsIndQuasiAffine.isQuasiAffine Y₀ hKc
   have hle : W ≤ h ⁻¹ᵁ Y₀ := fun x hx ↦ hKsub ⟨x, hx, rfl⟩
-  have : IsAffineHom (h ∣_ Y₀) :=
+  have : AlgebraicGeometry.IsAffineHom (h ∣_ Y₀) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (isPullback_morphismRestrict h Y₀).flip inferInstance
-  have : (h ⁻¹ᵁ Y₀).toScheme.IsQuasiAffine := Scheme.IsQuasiAffine.of_isAffineHom (h ∣_ Y₀)
+      (AlgebraicGeometry.isPullback_morphismRestrict h Y₀).flip inferInstance
+  have : (h ⁻¹ᵁ Y₀).toScheme.IsQuasiAffine := AlgebraicGeometry.Scheme.IsQuasiAffine.of_isAffineHom (h ∣_ Y₀)
   have : CompactSpace W.toScheme := isCompact_iff_compactSpace.mp hW
-  exact Scheme.IsQuasiAffine.of_isImmersion (Z.homOfLE hle)
+  exact AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion (Z.homOfLE hle)
 
 /-- Ind-quasi-affineness of a morphism of schemes is the affine-local property that the source
 is an ind-quasi-affine scheme. -/
 instance hasAffineProperty_isIndQuasiAffineHom :
-    HasAffineProperty @IsIndQuasiAffineHom fun X _ _ _ ↦ IsIndQuasiAffine X where
+    AlgebraicGeometry.HasAffineProperty @IsIndQuasiAffineHom fun X _ _ _ ↦ IsIndQuasiAffine X where
   isLocal_affineProperty := by
     constructor
-    · apply AffineTargetMorphismProperty.respectsIso_mk
+    · apply AlgebraicGeometry.AffineTargetMorphismProperty.respectsIso_mk
       · rintro X Y Z e _ _ H
         have : IsIndQuasiAffine Y := H
         exact IsIndQuasiAffine.of_isAffineHom e.hom
@@ -113,7 +115,7 @@ instance hasAffineProperty_isIndQuasiAffineHom :
     · intro X Y _ f r H
       have : IsIndQuasiAffine X := H
       change IsIndQuasiAffine _
-      rw [Scheme.preimage_basicOpen_top]
+      rw [AlgebraicGeometry.Scheme.preimage_basicOpen_top]
       exact IsIndQuasiAffine.of_isOpenImmersion (X.basicOpen (f.appTop r)).ι
     · intro X Y _ f S hS hS'
       have hS'' : ∀ r : S, IsIndQuasiAffine (f ⁻¹ᵁ Y.basicOpen r.val).toScheme := hS'
@@ -124,29 +126,29 @@ instance hasAffineProperty_isIndQuasiAffineHom :
       refine Scheme.IsQuasiAffine.of_span_eq_top _ _ hS ?_
       rintro _ ⟨r, hr, rfl⟩
       have hc : IsCompact (W.toScheme.basicOpen ((W.ι ≫ f).appTop r) : Set W.toScheme) := by
-        simpa using isRetrocompact_basicOpen (X := W.toScheme) ((W.ι ≫ f).appTop r)
+        simpa using AlgebraicGeometry.isRetrocompact_basicOpen (X := W.toScheme) ((W.ι ≫ f).appTop r)
           isCompact_univ isOpen_univ
       have := hS'' ⟨r, hr⟩
       have hiqa : IsIndQuasiAffine (W.ι ⁻¹ᵁ f ⁻¹ᵁ Y.basicOpen r).toScheme :=
         IsIndQuasiAffine.opens_ι_preimage W (f ⁻¹ᵁ Y.basicOpen r)
-      rw [← Scheme.preimage_basicOpen_top, Scheme.Hom.comp_preimage] at hc ⊢
+      rw [← AlgebraicGeometry.Scheme.preimage_basicOpen_top, AlgebraicGeometry.Scheme.Hom.comp_preimage] at hc ⊢
       have : CompactSpace (W.ι ⁻¹ᵁ f ⁻¹ᵁ Y.basicOpen r).toScheme :=
         isCompact_iff_compactSpace.mp hc
       exact Scheme.IsQuasiAffine.of_isIndQuasiAffine _
   eq_targetAffineLocally' := by
     ext X Y f
-    simp only [targetAffineLocally, Scheme.affineOpens, Set.coe_ofPred, Set.mem_ofPred_eq,
+    simp only [AlgebraicGeometry.targetAffineLocally, AlgebraicGeometry.Scheme.affineOpens, Set.coe_ofPred, Set.mem_ofPred_eq,
       Subtype.forall, isIndQuasiAffineHom_iff]
 
 /-- The second projection of a pullback of an ind-quasi-affine morphism is ind-quasi-affine. -/
-instance IsIndQuasiAffineHom.instPullbackSnd {X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z)
+instance IsIndQuasiAffineHom.instPullbackSnd {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z)
     [IsIndQuasiAffineHom f] : IsIndQuasiAffineHom (pullback.snd f g) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback f g)
     inferInstance
 
 /-- A morphism of schemes that is the base change of an ind-quasi-affine morphism along an
 arbitrary morphism is ind-quasi-affine. -/
-theorem isIndQuasiAffineHom_of_isPullback {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {g : Y' ⟶ Y}
+theorem isIndQuasiAffineHom_of_isPullback {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : Y' ⟶ Y}
     {f' : X' ⟶ Y'} {p : X' ⟶ X} (H : IsPullback p f' f g) [IsIndQuasiAffineHom f] :
     IsIndQuasiAffineHom f' :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback H inferInstance
@@ -154,3 +156,4 @@ theorem isIndQuasiAffineHom_of_isPullback {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y}
 end AlgebraicGeometry
 
 end
+end Stacks

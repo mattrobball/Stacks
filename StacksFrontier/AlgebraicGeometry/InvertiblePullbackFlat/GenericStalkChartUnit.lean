@@ -76,25 +76,27 @@ No tag attribute: the statement carries an affine chart and a point of `X`, neit
 * [Stacks Project, Tag 0BD7](https://stacks.math.columbia.edu/tag/0BD7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory Limits Opposite TopologicalSpace
+open _root_.CategoryTheory Limits Opposite _root_.TopologicalSpace
 open Stacks.RingedSpace Stacks.SheafOfModules
-open scoped TensorProduct
+open scoped _root_.TensorProduct _root_.Stacks.SheafOfModules.TensorProduct
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [IsIntegral X] [IsIntegral Y] {x : X}
-  {V : Y.Opens} {U : X.Opens} (hV : IsAffineOpen V) (hU : IsAffineOpen U)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] {x : X}
+  {V : Y.Opens} {U : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hU : AlgebraicGeometry.IsAffineOpen U)
   (e : U ≤ f ⁻¹ᵁ V) (hx : x ∈ U)
   (L : SheafOfModules.{u} (structureRingSheaf X.toRingedSpace))
   (hgen : AlgebraicGeometry.SheafOfModules.IsTrivial
     (f.fiber (genericPoint Y)).presheaf
     (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat)
       (f.fiber (genericPoint Y)).IsSheaf)
-    ((Scheme.Modules.pullback (f.fiberι (genericPoint Y))).obj L))
+    ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (genericPoint Y))).obj L))
   (hL : IsInvertible X.presheaf (structureSheafRing X.toRingedSpace).property L)
   (genU : GeneratorSections X.toRingedSpace L U)
 
@@ -103,8 +105,8 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [IsIntegral X] [IsIntegral Y]
 `Ideal.Fiber ⊥ 𝒪_{X, x}` into the function field; `g` and `r` are still nonzero elements of
 `𝒪_{Y, f x}` and `u` still a unit of `𝒪_{X, x}`. -/
 theorem exists_isUnit_mul_eq_stalkFiberBotToGenericStalk [IsNormal Y]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    (hfib : ∀ y : Y, IsIntegral (f.fiber y)) :
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y]
+    (hfib : ∀ y : Y, AlgebraicGeometry.IsIntegral (f.fiber y)) :
     letI : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
     letI : Algebra ↑(Y.presheaf.stalk (f x)) ↑(X.presheaf.stalk x) :=
       (f.stalkMap x).hom.toAlgebra
@@ -112,7 +114,7 @@ theorem exists_isUnit_mul_eq_stalkFiberBotToGenericStalk [IsNormal Y]
       ((algebraMap ↑(X.presheaf.stalk x) X.functionField).comp
         (algebraMap ↑(Y.presheaf.stalk (f x)) ↑(X.presheaf.stalk x))).toAlgebra
     letI : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-    letI : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+    letI : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
     ∃ (g r : ↑(Y.presheaf.stalk (f x))) (u : ↑(X.presheaf.stalk x)),
       g ≠ 0 ∧ r ≠ 0 ∧ IsUnit u ∧
         algebraMap ↑(Y.presheaf.stalk (f x)) X.functionField r
@@ -125,7 +127,7 @@ theorem exists_isUnit_mul_eq_stalkFiberBotToGenericStalk [IsNormal Y]
   let : Algebra ↑(Y.presheaf.stalk (f x)) ↑(X.presheaf.stalk x) :=
     (f.stalkMap x).hom.toAlgebra
   let : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-  let : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+  let : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
   let : Algebra ↑(X.presheaf.stalk x)
       ((⊥ : Ideal ↑(Y.presheaf.stalk (f x))).Fiber ↑(X.presheaf.stalk x)) :=
     Algebra.TensorProduct.rightAlgebra
@@ -146,7 +148,7 @@ theorem stalkFiberBotToGenericStalk_chartFiberBotToStalkFiberBot_one_tmul (a : �
     letI : Algebra ↑(Y.presheaf.stalk (f x)) ↑(X.presheaf.stalk x) :=
       (f.stalkMap x).hom.toAlgebra
     letI : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-    letI : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+    letI : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
     letI : Nonempty U := ⟨⟨x, hx⟩⟩
     stalkFiberBotToGenericStalk f x (chartFiberBotToStalkFiberBot f hV e hx
         ((1 : (⊥ : Ideal ↑Γ(Y, V)).ResidueField) ⊗ₜ[↑Γ(Y, V)] a))
@@ -155,14 +157,14 @@ theorem stalkFiberBotToGenericStalk_chartFiberBotToStalkFiberBot_one_tmul (a : �
   let : Algebra ↑(Y.presheaf.stalk (f x)) ↑(X.presheaf.stalk x) :=
     (f.stalkMap x).hom.toAlgebra
   let : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-  let : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+  let : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
   let : Nonempty U := ⟨⟨x, hx⟩⟩
   let : Algebra ↑(X.presheaf.stalk x)
       ((⊥ : Ideal ↑(Y.presheaf.stalk (f x))).Fiber ↑(X.presheaf.stalk x)) :=
     Algebra.TensorProduct.rightAlgebra
   rw [chartFiberBotToStalkFiberBot_one_tmul f hV e hx a]
   exact (stalkFiberBotToGenericStalk_algebraMap_stalk f x ((X.presheaf.germ U x hx).hom a)).trans
-    (Scheme.algebraMap_germ_eq_germToFunctionField X hx a)
+    (AlgebraicGeometry.Scheme.algebraMap_germ_eq_germToFunctionField X hx a)
 
 /-- **That equation determines the map.** `Ideal.Fiber ⊥ Γ(X, U)` is the localization of
 `Γ(X, U)` at the nonzero elements of `Γ(Y, V)` (`IsLocalization.tensorRight`), so a ring
@@ -175,7 +177,7 @@ theorem eq_stalkFiberBotToGenericStalk_comp_chartFiberBotToStalkFiberBot :
     letI : Algebra ↑(Y.presheaf.stalk (f x)) ↑(X.presheaf.stalk x) :=
       (f.stalkMap x).hom.toAlgebra
     letI : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-    letI : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+    letI : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
     letI : Nonempty U := ⟨⟨x, hx⟩⟩
     ∀ φ : ((⊥ : Ideal ↑Γ(Y, V)).Fiber ↑Γ(X, U)) →+* X.functionField,
       (∀ a : ↑Γ(X, U),
@@ -186,7 +188,7 @@ theorem eq_stalkFiberBotToGenericStalk_comp_chartFiberBotToStalkFiberBot :
   let : Algebra ↑(Y.presheaf.stalk (f x)) ↑(X.presheaf.stalk x) :=
     (f.stalkMap x).hom.toAlgebra
   let : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-  let : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+  let : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
   let : Nonempty U := ⟨⟨x, hx⟩⟩
   let : Algebra ↑Γ(X, U) ((⊥ : Ideal ↑Γ(Y, V)).Fiber ↑Γ(X, U)) :=
     Algebra.TensorProduct.rightAlgebra
@@ -201,7 +203,7 @@ theorem eq_stalkFiberBotToGenericStalk_comp_chartFiberBotToStalkFiberBot :
   exact (hφ a).trans
     (stalkFiberBotToGenericStalk_chartFiberBotToStalkFiberBot_one_tmul f hV e hx a).symm
 
-omit [Flat f] in
+omit [AlgebraicGeometry.Flat f] in
 /-- **The chart of the generic fibre contains the point over the generic point of `X`.** `U` is a
 nonempty open of an irreducible space, so the generic point of `X` lies in it, and the chart is
 the whole of the part of the generic fibre lying over `U`. -/
@@ -212,7 +214,7 @@ theorem mem_genericFiberChartOpens_of_base_eq_genericPoint (x₀ : f.fiber (gene
     rw [hx₀]
     exact ((genericPoint_spec X).mem_open_set_iff U.isOpen).mpr ⟨x, trivial, hx⟩)
 
-omit [Flat f] in
+omit [AlgebraicGeometry.Flat f] in
 /-- **The generic point of `X` lies in the generic fibre**, for a surjective `f`. This is what
 makes the hypothesis `hx₀` below satisfiable. -/
 theorem exists_fiberι_base_eq_genericPoint (hsurj : Function.Surjective f.base) :
@@ -232,7 +234,7 @@ def genericFiberStalkIsoFunctionField (x₀ : f.fiber (genericPoint Y))
   X.presheaf.stalkCongr (Inseparable.of_eq hx₀.symm) ≪≫
     asIso ((f.fiberι (genericPoint Y)).stalkMap x₀)
 
-omit [Flat f] in
+omit [AlgebraicGeometry.Flat f] in
 /-- **The inverse of `AlgebraicGeometry.genericFiberStalkIsoFunctionField`, factored.** It is
 `CategoryTheory.inv` of the stalk map of the fibre inclusion followed by the specialization
 isomorphism of `𝒪_X` between `x₀`'s image and the generic point of `X`. -/
@@ -253,7 +255,7 @@ theorem genericFiberStalkIsoFunctionField_inv_apply (x₀ : f.fiber (genericPoin
         (X.presheaf.stalkCongr (Inseparable.of_eq hx₀)).hom := rfl
   exact (ConcreteCategory.congr_hom hsplit w).trans (CategoryTheory.comp_apply _ _ w)
 
-omit [Flat f] in
+omit [AlgebraicGeometry.Flat f] in
 /-- **The germ at `x₀` read through the chart.** A section `a` of `𝒪_X` on `U`, restricted to the
 chart of the generic fibre and taken at `x₀`, is the germ of `a` at the generic point of `X`
 carried over by `AlgebraicGeometry.genericFiberStalkIsoFunctionField`. -/
@@ -304,7 +306,7 @@ theorem stalkFiberBotToGenericStalk_chartFiberBotToStalkFiberBot_genericFiberCha
     letI : Algebra ↑(Y.presheaf.stalk (f x)) ↑(X.presheaf.stalk x) :=
       (f.stalkMap x).hom.toAlgebra
     letI : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-    letI : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+    letI : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
     stalkFiberBotToGenericStalk f x
         (chartFiberBotToStalkFiberBot f hV e hx
           (genericFiberChartSections f hV hU e hx b)) =
@@ -315,7 +317,7 @@ theorem stalkFiberBotToGenericStalk_chartFiberBotToStalkFiberBot_genericFiberCha
   let : Algebra ↑(Y.presheaf.stalk (f x)) ↑(X.presheaf.stalk x) :=
     (f.stalkMap x).hom.toAlgebra
   let : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-  let : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+  let : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
   let : Nonempty U := ⟨⟨x, hx⟩⟩
   obtain ⟨ε, hε⟩ : ∃ ε : ↑Γ(f.fiber (genericPoint Y), genericFiberChartOpens f hV hU e hx) ≃+*
       ((⊥ : Ideal ↑Γ(Y, V)).Fiber ↑Γ(X, U)),
@@ -357,8 +359,8 @@ germ, at the point `x₀` of the generic fibre over the generic point of `X`, of
 trivializing generator of `ℒ_ξ` against the chart's generator. The chart still fixes which
 section is taken, but no ring of the chart occurs any longer. -/
 theorem exists_isUnit_mul_eq_germ_generatorRatio [IsNormal Y]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    (hfib : ∀ y : Y, IsIntegral (f.fiber y)) (x₀ : f.fiber (genericPoint Y))
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y]
+    (hfib : ∀ y : Y, AlgebraicGeometry.IsIntegral (f.fiber y)) (x₀ : f.fiber (genericPoint Y))
     (hx₀ : (f.fiberι (genericPoint Y)).base x₀ = genericPoint X) :
     letI : Algebra ↑(Y.presheaf.stalk (f x)) ↑(X.presheaf.stalk x) :=
       (f.stalkMap x).hom.toAlgebra
@@ -394,3 +396,4 @@ theorem exists_isUnit_mul_eq_germ_generatorRatio [IsNormal Y]
 end AlgebraicGeometry
 
 end
+end Stacks

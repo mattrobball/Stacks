@@ -28,7 +28,7 @@ one over `O`, and an endomorphism of a geometric point acts on the stalk as the 
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 open scoped Matrix
 
@@ -36,28 +36,28 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj]
+  [AlgebraicGeometry.IsNoetherian X.obj]
 
-omit [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+omit [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] in
 /-- The morphism of an intertwiner depends only on the matrix. -/
 public theorem representationLAdicSheafMap_congr
-    {ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]} (hρ : Continuous ρ)
+    {ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]} (hρ : Continuous ρ)
     {A A' : Matrix (Fin r) (Fin r) ℤ_[ℓ]} (h : A = A')
     (hA : ∀ g, A * (ρ g).val = (ρ g).val * A) (hA' : ∀ g, A' * (ρ g).val = (ρ g).val * A') :
     representationLAdicSheafMap B X x (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x)
@@ -71,7 +71,7 @@ public theorem representationLAdicSheafMap_congr
 (a representation with coefficients in `O`): `O` acts on `ℱ_ρ` through the morphisms of the
 intertwiners `μ(o)`. -/
 public def representationCoefficientSheaf {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O]
-    (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ)
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ)
     (μ : O →+* Matrix (Fin r) (Fin r) ℤ_[ℓ]) (hμ : ∀ o g, μ o * (ρ g).val = (ρ g).val * μ o) :
     LAdicSheaf.CoefficientSheaf B X ℓ O where
   toLAdicSheaf := representationLAdicSheaf B X x
@@ -93,7 +93,7 @@ public def representationCoefficientSheaf {O : Type} [CommRing O] [Algebra ℤ_[
 /-- The action of `o : O` on `representationCoefficientSheaf` is the morphism of the intertwiner
 `μ o`. -/
 public theorem representationCoefficientSheaf_act {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O]
-    (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ)
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ)
     (μ : O →+* Matrix (Fin r) (Fin r) ℤ_[ℓ]) (hμ : ∀ o g, μ o * (ρ g).val = (ρ g).val * μ o)
     (o : O) :
     ((representationCoefficientSheaf B X x ρ hρ μ hμ).act o).asHom =
@@ -106,44 +106,44 @@ public theorem representationCoefficientSheaf_act {O : Type} [CommRing O] [Algeb
 section Character
 
 variable {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O] {d : ℕ} (b : Module.Basis (Fin d) ℤ_[ℓ] O)
-  (χ : EtaleFundamentalGroup X.obj x →* Oˣ)
+  (χ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* Oˣ)
 
 /-- The `ℤ_ℓ`-representation `π₁ → GL_d(ℤ_ℓ)` of an `O^×`-valued character: multiplication by
 `χ(g)` on `O ≅ ℤ_ℓ^d`. -/
-public def characterRepresentation : EtaleFundamentalGroup X.obj x →* GL (Fin d) ℤ_[ℓ] :=
+public def characterRepresentation : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin d) ℤ_[ℓ] :=
   (Units.map (Algebra.leftMulMatrix b).toMonoidHom).comp χ
 
 omit [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [AlgebraicGeometry.IsNoetherian X.obj] in
 /-- The matrix of `characterRepresentation b χ g` is the matrix of multiplication by `χ g` in the
 basis `b`. -/
-public theorem characterRepresentation_val (g : EtaleFundamentalGroup X.obj x) :
+public theorem characterRepresentation_val (g : AlgebraicGeometry.EtaleFundamentalGroup X.obj x) :
     (characterRepresentation B X x b χ g).val = Algebra.leftMulMatrix b (χ g : O) :=
   rfl
 
 omit [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [AlgebraicGeometry.IsNoetherian X.obj] in
 /-- The matrix of multiplication by `o : O` in the basis `b` commutes with
 `characterRepresentation b χ g`. -/
-public theorem leftMulMatrix_commute (o : O) (g : EtaleFundamentalGroup X.obj x) :
+public theorem leftMulMatrix_commute (o : O) (g : AlgebraicGeometry.EtaleFundamentalGroup X.obj x) :
     (Algebra.leftMulMatrix b).toRingHom o * (characterRepresentation B X x b χ g).val =
       (characterRepresentation B X x b χ g).val * (Algebra.leftMulMatrix b).toRingHom o := by
   rw [characterRepresentation_val]
@@ -159,8 +159,8 @@ public def characterSheaf (hχ : Continuous (characterRepresentation B X x b χ)
 variable (hχ : Continuous (characterRepresentation B X x b χ))
 
 /-- The stalk of `ℱ_χ` at `s̄` is `O`, along a path `t` from `s̄` to `x̄`, as `ℤ_ℓ`-modules. -/
-public def characterSheafStalkEquiv {s : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x) :
+public def characterSheafStalkEquiv {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x) :
     LAdicSheaf.stalk B X ℓ (characterSheaf B X x b χ hχ).toLAdicSheaf s ≃ₗ[ℤ_[ℓ]] O :=
   (representationLevelTrivialization B X x (characterRepresentation B X x b χ) hχ
     t).stalkEquiv.trans b.equivFun.symm
@@ -175,8 +175,8 @@ private theorem equivFun_symm_leftMulMatrix_mulVec (o : O) (w : Fin d → ℤ_[�
 
 /-- `characterSheafStalkEquiv` is `O`-linear: it sends `o • v` to
 `o * characterSheafStalkEquiv t v`. -/
-public theorem characterSheafStalkEquiv_smul {s : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x) (o : O)
+public theorem characterSheafStalkEquiv_smul {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x) (o : O)
     (v : LAdicSheaf.stalk B X ℓ (characterSheaf B X x b χ hχ).toLAdicSheaf s) :
     characterSheafStalkEquiv B X x b χ hχ t (o • v) =
       o * characterSheafStalkEquiv B X x b χ hχ t v := by
@@ -186,8 +186,8 @@ public theorem characterSheafStalkEquiv_smul {s : GeometricPoint X.obj}
   exact equivFun_symm_leftMulMatrix_mulVec b o _
 
 /-- **The stalk of `ℱ_χ` is free of rank one over `O`**, along a path `t` from `s̄` to `x̄`. -/
-public def characterSheafStalkLinearEquiv {s : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x) :
+public def characterSheafStalkLinearEquiv {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x) :
     LAdicSheaf.stalk B X ℓ (characterSheaf B X x b χ hχ).toLAdicSheaf s ≃ₗ[O] O :=
   { characterSheafStalkEquiv B X x b χ hχ t with
     map_smul' := fun o v => characterSheafStalkEquiv_smul B X x b χ hχ t o v }
@@ -195,16 +195,16 @@ public def characterSheafStalkLinearEquiv {s : GeometricPoint X.obj}
 /-- **An endomorphism `a` of the geometric point `s̄` acts on the stalk of `ℱ_χ` by multiplication
 by `χ(g)`**, where `g ∈ π₁(X, x̄)` is the transport along `t` of the automorphism `σ` of the fibre
 functor at `s̄` given by precomposition with `a`. -/
-public theorem characterSheafStalkLinearEquiv_stalkEnd {s : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x) (a : GeometricPoint.Hom s s)
-    (σ : EtaleFundamentalGroup X.obj s) (hσ : σ.asIso.hom = finiteEtaleFiberMap a)
+public theorem characterSheafStalkLinearEquiv_stalkEnd {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x) (a : AlgebraicGeometry.GeometricPoint.Hom s s)
+    (σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj s) (hσ : σ.asIso.hom = AlgebraicGeometry.finiteEtaleFiberMap a)
     (v : LAdicSheaf.stalk B X ℓ (characterSheaf B X x b χ hχ).toLAdicSheaf s) :
     characterSheafStalkLinearEquiv B X x b χ hχ t ((characterSheaf B X x b χ hχ).stalkEnd a v) =
-      (χ (etaleFundamentalGroupMulEquiv t σ) : O) *
+      (χ (AlgebraicGeometry.etaleFundamentalGroupMulEquiv t σ) : O) *
         characterSheafStalkLinearEquiv B X x b χ hχ t v := by
   set T := representationLevelTrivialization B X x (characterRepresentation B X x b χ) hχ t
   have hT : T.stalkEquiv (LAdicSheaf.stalkEnd B X ℓ _ a v) =
-      (characterRepresentation B X x b χ (etaleFundamentalGroupMulEquiv t σ)).val *ᵥ
+      (characterRepresentation B X x b χ (AlgebraicGeometry.etaleFundamentalGroupMulEquiv t σ)).val *ᵥ
         T.stalkEquiv v := by
     funext i
     apply eq_of_toZModPow_succ_eq
@@ -225,11 +225,11 @@ public theorem characterSheafStalkLinearEquiv_stalkEnd {s : GeometricPoint X.obj
   exact equivFun_symm_leftMulMatrix_mulVec b _ _
 
 /-- **The geometric point action on the stalk of `ℱ_χ` is the scalar `χ(g)`.** -/
-public theorem characterSheaf_stalkEnd_eq_smul {s : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x) (a : GeometricPoint.Hom s s)
-    (σ : EtaleFundamentalGroup X.obj s) (hσ : σ.asIso.hom = finiteEtaleFiberMap a) :
+public theorem characterSheaf_stalkEnd_eq_smul {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x) (a : AlgebraicGeometry.GeometricPoint.Hom s s)
+    (σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj s) (hσ : σ.asIso.hom = AlgebraicGeometry.finiteEtaleFiberMap a) :
     (characterSheaf B X x b χ hχ).stalkEnd a =
-      (χ (etaleFundamentalGroupMulEquiv t σ) : O) • LinearMap.id := by
+      (χ (AlgebraicGeometry.etaleFundamentalGroupMulEquiv t σ) : O) • LinearMap.id := by
   refine LinearMap.ext fun v => ?_
   apply (characterSheafStalkLinearEquiv B X x b χ hχ t).injective
   rw [characterSheafStalkLinearEquiv_stalkEnd B X x b χ hχ t a σ hσ, LinearMap.smul_apply,

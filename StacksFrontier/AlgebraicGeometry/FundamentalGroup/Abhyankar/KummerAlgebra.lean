@@ -34,11 +34,13 @@ Let `A` be a local ring and `f ∈ 𝔪_A`. The standard tamely ramified algebra
 
 @[expose] public noncomputable section
 
-open Polynomial IsLocalRing
+namespace Stacks
+open _root_.Polynomial _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Abhyankar
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A] (f : A) (e : ℕ)
 
@@ -256,3 +258,4 @@ theorem strictlyHenselianLocalRing (hf : f ∈ maximalIdeal A) :
 end StrictlyHenselian
 
 end AlgebraicGeometry.Abhyankar
+end Stacks

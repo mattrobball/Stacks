@@ -105,9 +105,9 @@ over a universal homeomorphism `φ : W₁ ⟶ W₂`, has the obstruction conditi
 square over `W₂` has it. -/
 private theorem obstructionCondition_iff {V X_V T₀ Y₀ : Scheme.{u}} {fV : X_V ⟶ V}
     {g₀ : T₀ ⟶ V} {h₀ : Y₀ ⟶ X_V} {e₀ : Y₀ ⟶ T₀} (sq₀ : IsPullback h₀ e₀ fV g₀)
-    {F₀ : Sheaf (smallEtaleTopology T₀) Ab.{u + 1}} {r : ℕ} (x : GeometricPoint X_V)
+    {F₀ : Sheaf (smallEtaleTopology T₀) Ab.{u + 1}} {r : ℕ} (x : AlgebraicGeometry.GeometricPoint X_V)
     (ξ : obstructionStalk h₀ e₀ F₀ r x) {W₁ W₂ Y₁ Y₂ : Scheme.{u}} (φ : W₁ ⟶ W₂)
-    [UniversalHomeomorphism φ] (π : W₂ ⟶ T₀) (h₁ : Y₁ ⟶ X_V) (e₁ : Y₁ ⟶ W₁)
+    [AlgebraicGeometry.UniversalHomeomorphism φ] (π : W₂ ⟶ T₀) (h₁ : Y₁ ⟶ X_V) (e₁ : Y₁ ⟶ W₁)
     (sq₁ : IsPullback h₁ e₁ fV ((φ ≫ π) ≫ g₀)) (y₁ : Y₁ ⟶ Y₀) (hy₁ : y₁ ≫ e₀ = e₁ ≫ φ ≫ π)
     (hyh₁ : h₁ ≫ 𝟙 X_V = y₁ ≫ h₀) (h₂ : Y₂ ⟶ X_V) (e₂ : Y₂ ⟶ W₂)
     (sq₂ : IsPullback h₂ e₂ fV (π ≫ g₀)) (y₂ : Y₂ ⟶ Y₀) (hy₂ : y₂ ≫ e₀ = e₂ ≫ π)
@@ -153,12 +153,12 @@ to `Z`. -/
 public theorem obstructionSurvives_iff_of_isThickening {V X_V T₀ Y₀ : Scheme.{u}}
     {fV : X_V ⟶ V} {g₀ : T₀ ⟶ V} {h₀ : Y₀ ⟶ X_V} {e₀ : Y₀ ⟶ T₀}
     (sq₀ : IsPullback h₀ e₀ fV g₀) (F₀ : Sheaf (smallEtaleTopology T₀) Ab.{u + 1}) (r : ℕ)
-    (x : GeometricPoint X_V) (ξ : obstructionStalk h₀ e₀ F₀ r x) {Z Z' : Scheme.{u}}
+    (x : AlgebraicGeometry.GeometricPoint X_V) (ξ : obstructionStalk h₀ e₀ F₀ r x) {Z Z' : Scheme.{u}}
     (i : Z ⟶ Z') (π : Z' ⟶ T₀) (hi : IsThickening i) :
     ObstructionSurvives fV g₀ h₀ e₀ F₀ r x ξ Z (i ≫ π) ↔
       ObstructionSurvives fV g₀ h₀ e₀ F₀ r x ξ Z' π := by
   have := hi.1
-  have : UniversalHomeomorphism i :=
+  have : AlgebraicGeometry.UniversalHomeomorphism i :=
     Stacks.Etale.universalHomeomorphism_of_isClosedImmersion_of_surjective i hi.2
   constructor
   · rintro ⟨Y₁, h₁, e₁, g₁, rfl, sq₁, y₁, hy₁, hyh₁, hne⟩
@@ -272,7 +272,7 @@ public theorem exists_affine_field_not_isIso_higherBaseChangeMapAb {X S : Scheme
     (mono_higherBaseChangeMapAb_app_of_annihilated f n q (v ≫ s) (pv ≫ p) fV g₀ h₀ e₀ hprev
       hpaste sq₀ (hann _ _ hF₀)) hfail₀
   -- The dévissage of 0F06, applied to the property `ObstructionSurvives`.
-  obtain ⟨K, hK, gK, hPK⟩ := exists_field_point_of_isDirected
+  obtain ⟨K, hK, gK, hPK⟩ := AlgebraicGeometry.exists_field_point_of_isDirected
     (ObstructionSurvives fV g₀ h₀ e₀ F₀ (q + 1) x ξ)
     (fun i f hi ↦ obstructionSurvives_iff_of_isThickening sq₀ F₀ (q + 1) x ξ i f hi)
     (by

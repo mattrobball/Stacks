@@ -37,6 +37,7 @@ is short exact.
 * [Stacks Project, Tag 0ESD](https://stacks.math.columbia.edu/tag/0ESD)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.instEssentiallySmallSmallEtaleRingedSite
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -47,7 +48,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory Limits AlgebraicGeometry
+open _root_.CategoryTheory MonoidalCategory Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -66,9 +67,9 @@ theorem isFlat_of_hasRightDual (M : Modules.{u, u} B S hS F hF) [HasRightDual M]
   let : SymmetricCategory (Modules.{u, u} B S hS F hF) :=
     RingedSite.modulesSymmetric (smallEtaleRingedSite B S hS F hF)
   let : ExactPairing Mᘁ M := BraidedCategory.exactPairing_swap M Mᘁ
-  have hc : PreservesFiniteColimits (tensorRight M) :=
+  have hc : PreservesFiniteColimits (MonoidalCategory.tensorRight M) :=
     (tensorRightAdjunction M Mᘁ).leftAdjoint_preservesColimits.preservesFiniteColimits.{0, 0}
-  have hl : PreservesFiniteLimits (tensorRight M) :=
+  have hl : PreservesFiniteLimits (MonoidalCategory.tensorRight M) :=
     (tensorRightAdjunction Mᘁ M).rightAdjoint_preservesLimits.preservesFiniteLimits.{0, 0}
   have e := RingedSite.tensorRightIso (smallEtaleRingedSite B S hS F hF) M
   rw [AlgebraicGeometry.SheafOfModules.IsFlat, exactFunctor_iff]
@@ -98,10 +99,10 @@ theorem mono_whiskerRight_of_shortExact {S' : ShortComplex (Modules.{u, u} B S h
 exact**, the maps being the right adjoint mates. -/
 theorem shortExact_rightDual {S' : ShortComplex (Modules.{u, u} B S hS F hF)}
     (hS' : S'.ShortExact) [HasRightDual S'.X₁] [HasRightDual S'.X₂] [HasRightDual S'.X₃] :
-    S'.rightDual.ShortExact := by
+    (CategoryTheory.ShortComplex.rightDual S').ShortExact := by
   let : BraidedCategory (Modules.{u, u} B S hS F hF) :=
     RingedSite.modulesBraided (smallEtaleRingedSite B S hS F hF)
-  exact hS'.rightDual (mono_whiskerRight_of_shortExact B S hS F hF hS')
+  exact (CategoryTheory.ShortComplex.ShortExact.rightDual hS' (mono_whiskerRight_of_shortExact B S hS F hF hS'))
 
 /-- **Duality is exact on short exact sequences of finite locally free modules on an algebraic
 space.** If `0 ⟶ ℰ₁ ⟶ ℰ₂ ⟶ ℰ₃ ⟶ 0` is a short exact sequence of finite locally free
@@ -120,13 +121,13 @@ theorem exists_shortExact_dual {S' : ShortComplex (Modules.{u, u} B S hS F hF)}
   let := hasRightDual_of_isFiniteLocallyFreeOnSite B S hS F hF S'.X₁ h₁
   let := hasRightDual_of_isFiniteLocallyFreeOnSite B S hS F hF S'.X₂ h₂
   let := hasRightDual_of_isFiniteLocallyFreeOnSite B S hS F hF S'.X₃ h₃
-  let e₁ := rightDualIsoIhomUnit S'.X₁ S'.X₁ᘁ
-  let e₂ := rightDualIsoIhomUnit S'.X₂ S'.X₂ᘁ
-  let e₃ := rightDualIsoIhomUnit S'.X₃ S'.X₃ᘁ
+  let e₁ := CategoryTheory.rightDualIsoIhomUnit S'.X₁ S'.X₁ᘁ
+  let e₂ := CategoryTheory.rightDualIsoIhomUnit S'.X₂ S'.X₂ᘁ
+  let e₃ := CategoryTheory.rightDualIsoIhomUnit S'.X₃ S'.X₃ᘁ
   have hse := shortExact_rightDual B S hS F hF hS'
   refine ⟨e₃.inv ≫ rightAdjointMate S'.g ≫ e₂.hom, e₂.inv ≫ rightAdjointMate S'.f ≫ e₁.hom,
     by simp only [Category.assoc, Iso.hom_inv_id_assoc,
-      reassoc_of% (show rightAdjointMate S'.g ≫ rightAdjointMate S'.f = 0 from S'.rightDual.zero),
+      reassoc_of% (show rightAdjointMate S'.g ≫ rightAdjointMate S'.f = 0 from (CategoryTheory.ShortComplex.rightDual S').zero),
       zero_comp, comp_zero], ?_⟩
   refine ShortComplex.shortExact_of_iso (ShortComplex.isoMk e₃ e₂ e₁ ?_ ?_) hse <;> simp
 
@@ -141,3 +142,4 @@ theorem isFiniteLocallyFreeOfRank_dual (M : Modules.{u, u} B S hS F hF) {r : ℕ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

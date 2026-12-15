@@ -39,17 +39,19 @@ for the fpqc topology of Stacks 03YH, which is **Stacks 0CFW**.
 * [Stacks Project, Tag 0CFW](https://stacks.math.columbia.edu/tag/0CFW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -167,10 +169,11 @@ instance universallySubmersive_isLocalAtTarget_fpqc :
   let r : ∀ i, Z i ⟶ Yi i := fun i ↦ ObjectProperty.homMk (pullback.fst (gi i).hom a.hom)
   refine isSubmersive_of_fpqcCovering B S hS f' Z k
     (isFpqcCovering_pullback B S hS gi a hcover.2.2) fun i ↦ ?_
-  exact MorphismProperty.universally_of_factorization (isSubmersiveProperty B S hS)
+  exact CategoryTheory.MorphismProperty.universally_of_factorization (isSubmersiveProperty B S hS)
     ((AlgebraicSpaces.isPullback_fiberProduct B S hS (k i) f').paste_vert sq) (gi i) (r i)
     (AlgebraicSpaces.isPullback_fiberProduct B S hS (gi i) a).w (hlocal (gi i) (.mk i))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

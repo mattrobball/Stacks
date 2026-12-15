@@ -16,6 +16,7 @@ terms `F i`: `Hom(O, -)` is fully faithful on such objects.
 * `CategoryTheory.homModuleLiftComplexIso`: `Hom(O, -)` of the lifted complex is `M`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory.Limits
@@ -23,9 +24,10 @@ open CategoryTheory.Limits
 universe v w u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-variable {C : Type u} [Category.{v} C] [Preadditive C] [HasFiniteBiproducts C]
-  {R : Type w} [CommRing R] {O : C} {ρ : R →+* End O} (hρ : Function.Bijective ρ)
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Preadditive C] [HasFiniteBiproducts C]
+  {R : Type w} [CommRing R] {O : C} {ρ : R →+* CategoryTheory.End O} (hρ : Function.Bijective ρ)
   {ι : Type*} {c : ComplexShape ι} (M : HomologicalComplex (ModuleCat.{v} R) c) (F : ι → C)
   (hF : ∀ i, IsRetractOfFiniteFree O (F i)) (e : ∀ i, (homModule O ρ).obj (F i) ≅ M.X i)
 
@@ -51,3 +53,4 @@ lemma isZero_homModuleLiftComplex_X {i : ι} (h : IsZero (M.X i)) :
 end CategoryTheory
 
 end
+end Stacks

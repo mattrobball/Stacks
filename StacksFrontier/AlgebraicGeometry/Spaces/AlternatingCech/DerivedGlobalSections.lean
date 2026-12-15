@@ -96,13 +96,15 @@ cohomology is `Ext` out of the constant sheaf `ℤ`.
 * [Stacks, Tag 06XR](https://stacks.math.columbia.edu/tag/06XR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
@@ -123,19 +125,19 @@ lemma isIso_kernelLift_of_quasiIsoAt {D K : CochainComplex A ℤ} (φ : D ⟶ K)
   have hiD : IsIso (D.iCycles 0) := D.isIso_iCycles 0 1 (by simp) (h1.eq_of_tgt _ _)
   have hπD : IsIso (D.homologyπ 0) := D.isIso_homologyπ (-1) 0 (by simp) (hm1.eq_of_src _ _)
   have hπK : IsIso (K.homologyπ 0) := K.isIso_homologyπ (-1) 0 (by simp) (hkm1.eq_of_src _ _)
-  have hhom : IsIso (homologyMap φ 0) := (quasiIsoAt_iff_isIso_homologyMap φ 0).1 inferInstance
-  have hcyc : IsIso (cyclesMap φ 0) := by
-    have h : IsIso (cyclesMap φ 0 ≫ K.homologyπ 0) := by
-      rw [← homologyπ_naturality]
+  have hhom : IsIso (HomologicalComplex.homologyMap φ 0) := (quasiIsoAt_iff_isIso_homologyMap φ 0).1 inferInstance
+  have hcyc : IsIso (HomologicalComplex.cyclesMap φ 0) := by
+    have h : IsIso (HomologicalComplex.cyclesMap φ 0 ≫ K.homologyπ 0) := by
+      rw [← HomologicalComplex.homologyπ_naturality]
       infer_instance
     exact IsIso.of_isIso_comp_right _ (K.homologyπ 0)
   let hk := K.cyclesIsKernel 0 1 (by simp)
   let e : K.cycles 0 ≅ kernel (K.d 0 1) := IsLimit.conePointUniqueUpToIso hk (limit.isLimit _)
   have he : e.hom ≫ kernel.ι (K.d 0 1) = K.iCycles 0 :=
     IsLimit.conePointUniqueUpToIso_hom_comp hk (limit.isLimit _) WalkingParallelPair.zero
-  have key : kernel.lift (K.d 0 1) (φ.f 0) hφ = inv (D.iCycles 0) ≫ cyclesMap φ 0 ≫ e.hom := by
+  have key : kernel.lift (K.d 0 1) (φ.f 0) hφ = inv (D.iCycles 0) ≫ HomologicalComplex.cyclesMap φ 0 ≫ e.hom := by
     refine (cancel_mono (kernel.ι (K.d 0 1))).1 ?_
-    rw [kernel.lift_ι, Category.assoc, Category.assoc, he, cyclesMap_i, ← Category.assoc,
+    rw [kernel.lift_ι, Category.assoc, Category.assoc, he, HomologicalComplex.cyclesMap_i, ← Category.assoc,
       IsIso.inv_hom_id, Category.id_comp]
   rw [key]
   infer_instance
@@ -166,6 +168,7 @@ lemma isIso_kernelLift_of_quasiIsoAt' {D K : CochainComplex A ℤ} (φ : D ⟶ K
 end HomologicalComplex
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -173,12 +176,12 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 complex `K`. -/
 abbrev yonedaOp (J : C) (K : CochainComplex C ℤ) : CochainComplex AddCommGrpCat.{v} ℤ :=
   ((preadditiveYoneda.obj J).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-    ((opEquivalence C).functor.obj (op K))
+    ((_root_.CochainComplex.opEquivalence C).functor.obj (op K))
 
 /-- `Hom_C(-, J)` applied to a morphism of cochain complexes. -/
 def yonedaOpMap (J : C) {K L : CochainComplex C ℤ} (a : K ⟶ L) : yonedaOp J L ⟶ yonedaOp J K :=
   ((preadditiveYoneda.obj J).mapHomologicalComplex (ComplexShape.up ℤ)).map
-    ((opEquivalence C).functor.map a.op)
+    ((_root_.CochainComplex.opEquivalence C).functor.map a.op)
 
 /-- **[Stacks 0136].** `Hom_C(-, J)` is exact for `J` injective, hence preserves homology. -/
 lemma preservesHomology_preadditiveYoneda_obj (J : C) [Injective J] :
@@ -190,12 +193,12 @@ lemma preservesHomology_preadditiveYoneda_obj (J : C) [Injective J] :
 /-- `Hom_C(-, J)` carries a quasi-isomorphism to a quasi-isomorphism, for `J` injective. -/
 lemma quasiIso_yonedaOpMap (J : C) [Injective J] {K L : CochainComplex C ℤ} (a : K ⟶ L)
     [QuasiIso a] : QuasiIso (yonedaOpMap J a) := by
-  have h : QuasiIso ((opEquivalence C).functor.map a.op) :=
+  have h : QuasiIso ((_root_.CochainComplex.opEquivalence C).functor.map a.op) :=
     (quasiIso_opEquivalence_functor_map_iff a).2 inferInstance
   have := preservesHomology_preadditiveYoneda_obj J
   exact inferInstanceAs (QuasiIso
     (((preadditiveYoneda.obj J).mapHomologicalComplex (ComplexShape.up ℤ)).map
-      ((opEquivalence C).functor.map a.op)))
+      ((_root_.CochainComplex.opEquivalence C).functor.map a.op)))
 
 /-- `Hom(K⁻ᵖ, J)` vanishes where `K` does. -/
 lemma isZero_yonedaOp_X (J : C) (K : CochainComplex C ℤ) (p : ℤ) (h : IsZero (K.X (-p))) :
@@ -207,8 +210,9 @@ end CochainComplex
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-! ### The complex of global sections -/
@@ -570,7 +574,7 @@ def globalSectionsHomologyAddEquivZExt
     (F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1}) (n : ℤ) :
     (globalSectionsCochainComplex B S hS X
         (injectiveResolutionCocomplex B S hS X F)).homology n ≃+
-      Abelian.zExt (constantIntSheaf B S hS X) F n :=
+      CategoryTheory.Abelian.zExt (constantIntSheaf B S hS X) F n :=
   CochainComplex.HomBicomplex.coyonedaHomologyAddEquivZExt (constantIntSheaf B S hS X) F
     (injectiveResolutionCocomplex B S hS X F)
     (CochainComplex.HomBicomplex.isInjectiveResolution_injectiveResolutionSingle F) n
@@ -598,3 +602,4 @@ def derivedGlobalSectionsHomologyAddEquivSheafH
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

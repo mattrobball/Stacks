@@ -36,9 +36,10 @@ Applying `F` to `ε` and reading the result through axiom (B) for `B` gives a cl
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v u' v' w w'
 
@@ -259,7 +260,7 @@ theorem map_neg_one_pow_smul {x y : A.Obj} {n : ℤ} (m : ℕ) (f : A.Hom x y n)
 variable (SA : ShiftAxiomB A) (SB : ShiftAxiomB B)
 
 /-- The identification of axiom (B) sends closed morphisms to closed morphisms. -/
-theorem _root_.DGCategory.ShiftAxiomB.d_toShift_eq_zero (S : ShiftAxiomB B) (n : ℤ)
+theorem _root_.Stacks.DGCategory.ShiftAxiomB.d_toShift_eq_zero (S : ShiftAxiomB B) (n : ℤ)
     {x y : B.Obj} {k : ℤ} (f : B.Hom x y (k + n)) (hf : B.d f = 0) :
     B.d (S.toShift n x y k f) = 0 :=
   ShiftAxiomB.d_toShift_eq_zero_of_d n f hf
@@ -375,7 +376,7 @@ is the identity, and the one for `a + b` is the composite of those for `a` and f
 property of the identifications of axiom (B) — which axiom (B) itself does not pin down — and it
 is what makes the comparisons `F(x[n]) ≅ F(x)[n]` compatible with the coherence isomorphisms of
 the translations. -/
-structure _root_.DGCategory.ShiftAxiomB.UnitCoherent {C : DGCategory.{v, u} R₁}
+structure _root_.Stacks.DGCategory.ShiftAxiomB.UnitCoherent {C : DGCategory.{v, u} R₁}
     (S : ShiftAxiomB C) : Prop where
   /-- The canonical morphism for the shift by `0` is the identity. -/
   zero : ∀ x : C.Obj, HEq (S.unit 0 x) (C.id x)
@@ -386,7 +387,7 @@ structure _root_.DGCategory.ShiftAxiomB.UnitCoherent {C : DGCategory.{v, u} R₁
 
 /-- Two degree-zero morphisms into `y[n]` are heterogeneously equal when their composites with
 the canonical morphism `y[n] ⟶ y` are. -/
-theorem _root_.DGCategory.ShiftAxiomB.heq_of_unit_comp_heq {C : DGCategory.{v, u} R₁}
+theorem _root_.Stacks.DGCategory.ShiftAxiomB.heq_of_unit_comp_heq {C : DGCategory.{v, u} R₁}
     (S : ShiftAxiomB C) (n : ℤ) {W W' y T : C.Obj} (hT : (S.shiftFunctor n).obj y = T)
     (g₁ : C.Hom W ((S.shiftFunctor n).obj y) 0) (g₂ : C.Hom W' T 0) (hW : W = W')
     (u' : C.Hom T y (0 + n)) (hu : HEq (S.unit n y) u') (h₁ : (0 + n) + 0 = 0 + n)
@@ -569,3 +570,4 @@ theorem isTriangulated (CA : ConeSituation A) (CB : ConeSituation B)
 end AddDGFunctor
 
 end DGCategory
+end Stacks

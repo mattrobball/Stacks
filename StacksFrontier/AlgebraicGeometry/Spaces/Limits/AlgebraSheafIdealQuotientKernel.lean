@@ -126,8 +126,8 @@ end Stacks.Sites
 
 namespace AlgebraicGeometry.Space.AlgebraSheaf
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F}
 
 /-- **The kernel ideal of the quotient morphism `A ⟶ A/I` is exactly `I`.**
 
@@ -138,18 +138,18 @@ the sheafification together with locality of membership in a sheaf of ideals.
 So the quotient of an algebra sheaf on an algebraic space by a sheaf of ideals is a quotient *by
 that ideal* and not by a larger one, even though its sections over a chart are the sections of a
 sheafification and not the objectwise quotient. -/
-theorem kerIdeal_toIdealQuotient (A : AlgebraSheaf.{u, u} B S hS F hF) (I : A.IdealSheaf) :
-    kerIdeal (A.toIdealQuotient I) = I :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.kerIdeal_toIdealQuotient (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF) (I : A.IdealSheaf) :
+    Stacks.AlgebraicGeometry.Space.AlgebraSheaf.kerIdeal (A.toIdealQuotient I) = I :=
   le_antisymm
     (SheafOfModules.Submodule.le_iff.2 fun U a ha =>
       Stacks.Sites.mem_of_toQuotientRingSheaf_app_eq_zero.{u, u + 1, u} I U a
-        ((mem_kerIdeal (A.toIdealQuotient I) U a).1 ha))
-    (le_kerIdeal_toIdealQuotient A I)
+        ((Stacks.AlgebraicGeometry.Space.AlgebraSheaf.mem_kerIdeal (A.toIdealQuotient I) U a).1 ha))
+    (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.le_kerIdeal_toIdealQuotient A I)
 
 /-- **A section of `A` is killed by the quotient morphism `A ⟶ A/I` exactly when it lies in
 `I`.** -/
-theorem toIdealQuotient_app_eq_zero_iff (A : AlgebraSheaf.{u, u} B S hS F hF) (I : A.IdealSheaf)
-    (U : (SmallEtale B S hS F)ᵒᵖ) (a : A.right.obj.obj U) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.toIdealQuotient_app_eq_zero_iff (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF) (I : A.IdealSheaf)
+    (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)ᵒᵖ) (a : A.right.obj.obj U) :
     ((A.toIdealQuotient I).right.hom.app U).hom a = 0 ↔ a ∈ I.obj U :=
   Stacks.Sites.toQuotientRingSheaf_app_eq_zero_iff.{u, u + 1, u} I U a
 

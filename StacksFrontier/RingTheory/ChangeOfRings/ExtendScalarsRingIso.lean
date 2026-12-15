@@ -14,6 +14,7 @@ it lives here rather than being restated in each development that needs it.
 * `RingHom.extendScalarsRingIso`: extension of scalars takes the source ring to the target ring.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -21,6 +22,7 @@ open CategoryTheory
 universe u
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- Extension of scalars along a ring map takes the source, viewed as a module over itself, to
 the target. -/
@@ -32,3 +34,4 @@ def extendScalarsRingIso {R S : Type u} [CommRing R] [CommRing S] (φ : R →+* 
 end RingHom
 
 end
+end Stacks

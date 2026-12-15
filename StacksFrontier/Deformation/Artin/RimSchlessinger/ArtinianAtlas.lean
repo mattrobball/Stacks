@@ -56,10 +56,11 @@ the presentation. No Noetherian hypothesis on `S` is needed.
 * [Stacks Project, Tag 04AM](https://stacks.math.columbia.edu/tag/04AM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Functor CategoryTheory.Limits Opposite
-  IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits Opposite
+  _root_.IsLocalRing
 
 universe u v w
 
@@ -76,7 +77,7 @@ with nilpotent kernel, both algebras over a ring `R'` with `Spec R' ⟶ S` fixed
 along `Spec A₀ ⟶ Spec A`: the thickening is a composite of first-order thickenings of spectra of
 quotients of `A`. -/
 theorem hasLiftsAlong_specOverHom_of_isNilpotent
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} {P : 𝒳 ⟶ 𝒴}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} {P : 𝒳 ⟶ 𝒴}
     (hP : IsFormallySmoothOnObjectsOn B S hS (Space.HasFiniteLocalNilpotentSections B S hS) 𝒳 𝒴 P)
     (R₀ : Type u) [CommRing R₀] [IsLocalRing R₀] (hR₀ : IsNilpotent (maximalIdeal R₀))
     {R' : Type u} [CommRing R'] (s₀ : Spec (.of R') ⟶ S) (n : ℕ) :
@@ -139,7 +140,7 @@ objects for the larger test objects whose global sections are finite over a loca
 nilpotent maximal ideal. Then `P` has lifts along every closed immersion `T ⟶ T'` with nilpotent
 kernel into an affine such test object `T'`. -/
 theorem hasLiftsAlong_of_isNilpotent
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} {P : 𝒳 ⟶ 𝒴}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} {P : 𝒳 ⟶ 𝒴}
     (hP : IsFormallySmoothOnObjectsOn B S hS (Space.HasFiniteLocalNilpotentSections B S hS) 𝒳 𝒴 P)
     {T T' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
     (hT' : Space.HasFiniteLocalNilpotentSections B S hS T') (i : T ⟶ T')
@@ -176,7 +177,7 @@ end AlgebraicGeometry.Stack
 
 namespace Deformation.Artin
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The maximal ideal of an Artinian local ring is nilpotent. -/
 private theorem isNilpotent_maximalIdeal_of_isArtinianRing (R : Type*) [CommRing R]
@@ -217,27 +218,27 @@ thickening `Y ⟶ Y'`, and over each of them the lift is carried across the base
 against such test objects because a smooth morphism of algebraic spaces lifts over them
 (`AlgebraicGeometry.Space.formallySmoothOn_hasFiniteLocalNilpotentSections_of_isSmooth`). -/
 @[stacks 07WQ]
-theorem satisfiesRS_of_isAlgebraicStack (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) :
+theorem satisfiesRS_of_isAlgebraicStack (𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS) :
     SatisfiesRS B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids := by
   obtain ⟨h𝒳, hrest⟩ := 𝒳.property
   dsimp only at hrest
   obtain ⟨⟨hst, -⟩, -, U, f, hrep, hprop⟩ := hrest
-  have hdiag := Stack.SelfIntersection.hasRepresentableDiagonal_of_isAlgebraicStack B S hS 𝒳.val
+  have hdiag := AlgebraicGeometry.Stack.SelfIntersection.hasRepresentableDiagonal_of_isAlgebraicStack B S hS 𝒳.val
     𝒳.property
-  let P : Stack.schemeFibredCategory B S hS U ⟶ 𝒳.val := Bicategory.InducedBicategory.mkHom f
+  let P : AlgebraicGeometry.Stack.schemeFibredCategory B S hS U ⟶ 𝒳.val := Bicategory.InducedBicategory.mkHom f
   -- the presentation is formally smooth on objects against finite test objects
-  have hsm : ∀ {X Y : AlgebraicSpaces B S hS} (m : X ⟶ Y), Space.IsSmooth B S hS m.hom →
-      Space.FormallySmoothOn (Space.HasFiniteLocalNilpotentSections B S hS) m.hom :=
+  have hsm : ∀ {X Y : AlgebraicGeometry.AlgebraicSpaces B S hS} (m : X ⟶ Y), AlgebraicGeometry.Space.IsSmooth B S hS m.hom →
+      AlgebraicGeometry.Space.FormallySmoothOn (AlgebraicGeometry.Space.HasFiniteLocalNilpotentSections B S hS) m.hom :=
     fun {X Y} _ hm =>
-      Space.formallySmoothOn_hasFiniteLocalNilpotentSections_of_isSmooth B S hS X.property
+      AlgebraicGeometry.Space.formallySmoothOn_hasFiniteLocalNilpotentSections_of_isSmooth B S hS X.property
         Y.property hm
-  have hFS : Stack.IsFormallySmoothOnObjectsOn B S hS (Space.HasFiniteLocalNilpotentSections B S hS)
-      (Stack.schemeFibredCategory B S hS U) 𝒳.val P :=
-    BigFppfOver.isFormallySmoothOnObjectsOn_of_formallySmoothOn B S hS _ P hrep
+  have hFS : AlgebraicGeometry.Stack.IsFormallySmoothOnObjectsOn B S hS (AlgebraicGeometry.Space.HasFiniteLocalNilpotentSections B S hS)
+      (AlgebraicGeometry.Stack.schemeFibredCategory B S hS U) 𝒳.val P :=
+    AlgebraicGeometry.BigFppfOver.isFormallySmoothOnObjectsOn_of_formallySmoothOn B S hS _ P hrep
       (fun V y hy F hF hE => hsm _ (hprop V y hy F hF hE).2)
   let : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
   intro X X' Y Y' i j i' j' w hX hX' hY hY' _ _ _ _ hci hpo
-  let T := BigFppfOver.toScheme B S hS
+  let T := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   have : IsAffine (T.obj X) := hX.1
   have : IsAffine (T.obj X') := hX'.1
   have : IsAffine (T.obj Y) := hY.1
@@ -256,15 +257,15 @@ theorem satisfiesRS_of_isAlgebraicStack (𝒳 : Stack.AlgebraicStacks.{u, w} B S
   have hgt := isThickening_of_surjective_appTop_of_isArtinianRing (T.map i) hisurj
   have hit := isThickening_of_surjective_appTop_of_isArtinianRing (T.map j')
     (surjective_of_isPullback hΓ hisurj)
-  let Q : BaseSquare (BigFppfOver B S hS) := ⟨X, Y, X', Y', j, i, j', i', w.symm⟩
+  let Q : CategoryTheory.Functor.BaseSquare (AlgebraicGeometry.BigFppfOver B S hS) := ⟨X, Y, X', Y', j, i, j', i', w.symm⟩
   have : IsAffineHom (T.map j) := isAffineHom_of_isAffine _
   have hFF := fullyFaithful_fiberSquareComparison_of_hasRepresentableDiagonal B S hS 𝒳.val hdiag
     i j i' j' w hgt hpo
   have := hFF.full
   have := hFF.faithful
   -- lifts along the base changes of the thickening `X ⟶ X'`
-  have hlift : ∀ (Z₁ : BigFppfOver B S hS) (τ : Z₁ ⟶ Q.Z), Etale (T.map τ) →
-      IsAffine (T.obj Z₁) → Stack.HasLiftsAlong P (Q.baseChange τ).g := by
+  have hlift : ∀ (Z₁ : AlgebraicGeometry.BigFppfOver B S hS) (τ : Z₁ ⟶ Q.Z), Etale (T.map τ) →
+      IsAffine (T.obj Z₁) → AlgebraicGeometry.Stack.HasLiftsAlong P (Q.baseChange τ).g := by
     intro Z₁ τ hτ hZ₁
     have := hτ
     have := hZ₁
@@ -285,7 +286,7 @@ theorem satisfiesRS_of_isAlgebraicStack (𝒳 : Stack.AlgebraicStacks.{u, w} B S
       HasRingHomProperty.appTop @Etale _ inferInstance
     have : Module.Finite Γ(T.obj X', ⊤) Γ(T.obj Qk.W, ⊤) := Module.Finite.of_quasiFinite
     have : IsArtinianRing Γ(T.obj Qk.W, ⊤) := IsArtinianRing.of_finite Γ(T.obj X', ⊤) _
-    have hT' : Space.HasFiniteLocalNilpotentSections B S hS Qk.W :=
+    have hT' : AlgebraicGeometry.Space.HasFiniteLocalNilpotentSections B S hS Qk.W :=
       ⟨Γ(T.obj X', ⊤), inferInstance, inferInstance, inferInstance,
         isNilpotent_maximalIdeal_of_isArtinianRing _, inferInstance⟩
     have hnil : IsNilpotent (RingHom.ker (T.map Qk.g).appTop.hom) := by
@@ -295,8 +296,8 @@ theorem satisfiesRS_of_isAlgebraicStack (𝒳 : Stack.AlgebraicStacks.{u, w} B S
             Ideal.pow_right_mono (fun _ ha => mem_nilradical.2
               (hthk.isNilpotent_of_mem_ker_appTop ha)) k
         _ = ⊥ := by rw [hk, Ideal.zero_eq_bot]
-    exact Stack.hasLiftsAlong_of_isNilpotent hFS hT' Qk.g hci' hnil
-  have : (fiberSquareComparison 𝒳.val.val.p (chosenPullbacks 𝒳.val.val.p) j i j' i'
+    exact AlgebraicGeometry.Stack.hasLiftsAlong_of_isNilpotent hFS hT' Qk.g hci' hnil
+  have : (fiberSquareComparison 𝒳.val.val.p (CategoryTheory.Functor.chosenPullbacks 𝒳.val.val.p) j i j' i'
       w.symm).EssSurj :=
     essSurj_fiberSquareComparison_of_nonempty_cocone 𝒳.val.isFiberedInGroupoids _ j i j' i'
       w.symm fun s => nonempty_cocone_of_atlas_of_hasLiftsAlong B S hS 𝒳.val hst hdiag P hrep
@@ -306,3 +307,4 @@ theorem satisfiesRS_of_isAlgebraicStack (𝒳 : Stack.AlgebraicStacks.{u, w} B S
 end Deformation.Artin
 
 end
+end Stacks

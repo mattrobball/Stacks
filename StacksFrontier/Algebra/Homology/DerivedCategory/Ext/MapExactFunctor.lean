@@ -23,14 +23,16 @@ is Stacks 010O.
 
 @[expose] public section
 
+namespace Stacks
 universe w w' u u' v v'
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Abelian
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian
 
-variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
-  {D : Type u'} [Category.{v'} D] [Abelian D] [HasExt.{w'} D]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Abelian C] [CategoryTheory.HasExt.{w} C]
+  {D : Type u'} [CategoryTheory.Category.{v'} D] [CategoryTheory.Abelian D] [CategoryTheory.HasExt.{w'} D]
 
 /-- **Stacks 010O.** An exact functor `F : C ⥤ D` of abelian categories induces, for all objects
 `A, B` of `C`, the abelian group homomorphism `F.mapExtAddHom B A 1 : Ext¹(B, A) →+
@@ -39,9 +41,10 @@ extension `0 → F A → F E → F B → 0`. -/
 @[stacks 010O "The group homomorphism is `CategoryTheory.Functor.mapExtAddHom` in degree one;
 `Ext¹` is the group of extensions by `CategoryTheory.Abelian.Ext.extClass`."]
 theorem Functor.mapExtAddHom_one_extClass (F : C ⥤ D) [F.Additive]
-    [PreservesFiniteLimits F] [PreservesFiniteColimits F] {E : ShortComplex C}
+    [PreservesFiniteLimits F] [PreservesFiniteColimits F] {E : CategoryTheory.ShortComplex C}
     (hE : E.ShortExact) :
     F.mapExtAddHom E.X₃ E.X₁ 1 hE.extClass = (hE.map_of_exact F).extClass := by
-  rw [Functor.mapExtAddHom_apply, Ext.mapExactFunctor_extClass]
+  rw [CategoryTheory.Functor.mapExtAddHom_apply, Ext.mapExactFunctor_extClass]
 
 end CategoryTheory
+end Stacks

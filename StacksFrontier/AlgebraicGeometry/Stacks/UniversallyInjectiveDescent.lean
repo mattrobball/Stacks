@@ -64,15 +64,17 @@ identifies.
 * [Stacks Project, Tag 0DTP](https://stacks.math.columbia.edu/tag/0DTP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Injectivity on points descends along a surjective leg of a cospan.** If `E` is a 2-fibre
 product of `(c, h)` whose first projection is injective on points and `c` is surjective, then `h`
@@ -81,7 +83,7 @@ of the source of `c` over that image (**Stacks 04XH**), to two points of `E` sha
 projection. -/
 theorem injective_pointsMap_of_isSurjective_of_isTwoFibreProduct
     {𝒞 𝒳 𝒵 : AlgebraicStacks.{u, w} B S hS} {c : 𝒞 ⟶ 𝒵} {h : 𝒳 ⟶ 𝒵}
-    (E : Bicategory.TwoCommSq c h) (hE : Bicategory.IsTwoFibreProduct E)
+    (E : CategoryTheory.Bicategory.TwoCommSq c h) (hE : CategoryTheory.Bicategory.IsTwoFibreProduct E)
     (hc : IsSurjective B S hS c)
     (hfst : Function.Injective (AlgebraicStacks.pointsMap B S hS E.fst)) :
     Function.Injective (AlgebraicStacks.pointsMap B S hS h) := by
@@ -119,12 +121,12 @@ theorem universallyInjective_of_isSurjective_baseChange
   have hT := AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS C.fst Q.fst
   -- `T` is a 2-fibre product of `(C.fst ≫ g, f)`, and `E` one of `(C.snd ≫ d, f)`; the two
   -- cospans are identified by the filler of `C`, so reindexing puts both over the first.
-  have hEpaste : Bicategory.IsTwoFibreProduct
+  have hEpaste : CategoryTheory.Bicategory.IsTwoFibreProduct
       ((F.pasteFst E).reindexFst C.iso.symm) :=
-    Bicategory.isTwoFibreProduct_reindexFst C.iso.symm
-      (Bicategory.isTwoFibreProduct_pasteFst F hF E hE)
-  have hTpaste : Bicategory.IsTwoFibreProduct (Q.pasteFst T) :=
-    Bicategory.isTwoFibreProduct_pasteFst Q hQ T hT
+    CategoryTheory.Bicategory.isTwoFibreProduct_reindexFst C.iso.symm
+      (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst F hF E hE)
+  have hTpaste : CategoryTheory.Bicategory.IsTwoFibreProduct (Q.pasteFst T) :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst Q hQ T hT
   -- stated at the reindexed pasted square, whose first projection *is* `E.fst`; annotating it
   -- as such instead would make the elaborator pick `E` for the lemma's implicit square
   have hEinj := injective_pointsMap_fst_of_isTwoFibreProduct B S hS hEpaste hTpaste
@@ -155,3 +157,4 @@ theorem universallyInjective_of_fppfCover
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -28,15 +28,17 @@ quasi-separated scheme is quasi-separated in the absolute sense of Stacks 050D, 
 * [Stacks Project, Tag 050D](https://stacks.math.columbia.edu/tag/050D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The diagonal of a morphism of the site whose source is quasi-separated is quasi-compact**, as
 a morphism of algebraic spaces. The forgetful functor to schemes carries it to the diagonal of the
@@ -91,19 +93,19 @@ theorem isQuasiSeparatedOver_viewOverInt_schemeStack [QuasiSeparatedSpace S] :
       ⟨viewOverIntSchemeStackEquivalenceOver.{u, w, w'} B S hS⟩⟩ f.hom
   have hk : representingMap B _ (contains_specULiftZ B) _ _ (yoneda.obj V) (yoneda.obj W)
       (viewOverIntSchemeStackEquivalenceOver.{u, w, w'} B S hS)
-      (PresheafOfCategories.sliceElementsEquivalenceOver W) f.hom =
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) f.hom =
       yoneda.map (Over.mkIdTerminal.from V) :=
     (Over.mkIdTerminal.isTerminalObj yoneda _).hom_ext _ _
   exact ⟨hasRelativeProperty_relativeDiagonal_of_prop_yoneda_diagonal B _ (contains_specULiftZ B)
       (Space.quasiCompactProperty B _ (contains_specULiftZ B)) f.hom hrep V W
       (viewOverIntSchemeStackEquivalenceOver.{u, w, w'} B S hS)
-      (PresheafOfCategories.sliceElementsEquivalenceOver W) _ hk
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) _ hk
       (isRepresentableByAlgebraicSpaces_relativeDiagonal_algebraicStacks B _ _ f)
       (isQuasiCompact_yoneda_map_diagonal B _ (contains_specULiftZ B) _),
     hasRelativeProperty_relativeDiagonal_of_prop_yoneda_diagonal B _ (contains_specULiftZ B)
       (Space.quasiSeparatedProperty B _ (contains_specULiftZ B)) f.hom hrep V W
       (viewOverIntSchemeStackEquivalenceOver.{u, w, w'} B S hS)
-      (PresheafOfCategories.sliceElementsEquivalenceOver W) _ hk
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) _ hk
       (isRepresentableByAlgebraicSpaces_relativeDiagonal_algebraicStacks B _ _ f)
       (isQuasiSeparated_yoneda_map_diagonal B _ (contains_specULiftZ B) _)⟩
 
@@ -116,3 +118,4 @@ theorem isQuasiSeparatedAbs_schemeStack_base [QuasiSeparatedSpace S] :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

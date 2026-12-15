@@ -51,21 +51,23 @@ which that statement has no `_of_hypotheses` form for.
 * [Stacks Project, Tag 0DII](https://stacks.math.columbia.edu/tag/0DII)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.SmallEtale.hasDerivedCategory_smallEtaleRingedSite
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u d d'
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable [HasDerivedCategory.{d}
-    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))]
+    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O))]
   [HasDerivedCategory.{d'} (SheafOfModules.{u} (structureSheaf B S hS))]
 
 /-- **The triangle datum of the induction step of Stacks 08HE (2) ⇒ (1), with both conjuncts of
@@ -82,48 +84,48 @@ That is the whole of what `AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_of_
 of its step, for the predicate `P` of Stacks 0DII. -/
 public theorem exists_distTriang_free_of_lift_smallEtale_quasicoherent (m n : ℤ)
     (E : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O)))
     [DerivedCategory.IsLE E n] (ι : Type u) [Finite ι]
     (φ : SheafOfModules.free
-        (R := (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) ι ⟶
+        (R := (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O)) ι ⟶
       (DerivedCategory.homologyFunctor
-        (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))
+        (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O))
         n).obj E)
     (hφ : Epi φ)
     (f : (DerivedCategory.singleFunctor
-          (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) 0).obj
+          (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O)) 0).obj
         (SheafOfModules.free
-          (R := (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) ι) ⟶ E⟦n⟧)
+          (R := (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O)) ι) ⟶ E⟦n⟧)
     (hf : f ≫ (DerivedCategory.TStructure.t.truncGEπ 0).app (E⟦n⟧) =
       DerivedCategory.singleMapTruncGEZeroShift E n φ)
     (hE : IsPseudoCoherentFromSmallEtale B S hS E m)
     (hEq : ∀ j : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) j).obj
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O)) j).obj
         E).IsQuasicoherent) :
     ∃ T : Triangle (DerivedCategory
-        (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))),
+        (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O))),
       T ∈ distTriang (DerivedCategory
-          (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))) ∧
-        Nonempty (T.obj₂ ≅ E) ∧ S.zariskiRingedSite.IsPseudoCoherentFrom T.obj₁ m ∧
+          (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O))) ∧
+        Nonempty (T.obj₂ ≅ E) ∧ (AlgebraicGeometry.Scheme.zariskiRingedSite S).IsPseudoCoherentFrom T.obj₁ m ∧
           IsPseudoCoherentFromSmallEtale B S hS T.obj₃ m ∧
             (∀ j : ℤ, ((DerivedCategory.homologyFunctor
-              (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))
+              (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O))
                 j).obj T.obj₃).IsQuasicoherent) ∧
               ∀ j : ℤ, n ≤ j →
                 IsZero ((DerivedCategory.homologyFunctor
                   (SheafOfModules.{u}
-                    (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))
+                    (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O))
                   j).obj T.obj₃) := by
   obtain ⟨T, hT, ⟨e₂⟩, hone, ⟨e₁⟩, hqcoh, hzero⟩ :=
     exists_distTriang_free_of_lift_isQuasicoherent S m n E ι φ hφ f hf hEq
   refine ⟨T, hT, ⟨e₂⟩, hone, ?_, hqcoh, hzero⟩
   refine isPseudoCoherentFromSmallEtale_obj₃_of_distinguished B S hS m T hT ?_ ?_
   · exact pseudoCoherentToAssociatedModule_of_slice_exact B S hS T.obj₁ (m + 1)
-      (RingedSite.isPseudoCoherentFrom_of_iso S.zariskiRingedSite (m + 1)
-        (S.zariskiRingedSite.isPseudoCoherentFrom_singleFunctor_obj_free n (m + 1) ι) e₁)
+      (RingedSite.isPseudoCoherentFrom_of_iso (AlgebraicGeometry.Scheme.zariskiRingedSite S) (m + 1)
+        ((AlgebraicGeometry.Scheme.zariskiRingedSite S).isPseudoCoherentFrom_singleFunctor_obj_free n (m + 1) ι) e₁)
   · exact RingedSite.isPseudoCoherentFrom_of_iso (smallEtaleRingedSite B S hS) m hE
       ((@Functor.mapDerivedCategory.{d, d'}
-        (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))
+        (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O))
         _ _ inferInstance (SheafOfModules.{u} (structureSheaf B S hS)) _ _ inferInstance
         (associatedModuleOfSheaf B S hS)
         (inferInstance : (associatedModuleOfSheaf B S hS).Additive)
@@ -133,3 +135,4 @@ public theorem exists_distTriang_free_of_lift_smallEtale_quasicoherent (m n : �
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

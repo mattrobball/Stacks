@@ -291,12 +291,12 @@ equality is proved in every degree at once. -/
 public theorem gradedHom_comp_pushforwardUnitMulBy (w : Γ(X, ⊤)ˣ) :
     gradedHom g F (κ ≫ pushforwardUnitMulBy g (w : Γ(X, ⊤))) =
       (gradedHom g F κ).comp (pushforwardUnitScale g w) := by
-  refine ((isSymmetricAlgebra_symmetricAlgebra T F).isUniversal.desc_unique
+  refine ((AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra T F).isUniversal.desc_unique
     (pushforwardUnitGradedAlgebra g) _
       (pairwiseCommutes_pushforwardUnit g F _) ?_).symm
   have h₁ : (pushforwardUnitScale g w).app 1 = pushforwardUnitMulBy g (w : Γ(X, ⊤)) :=
     congrArg (fun v : Γ(X, ⊤)ˣ => pushforwardUnitMulBy g (v : Γ(X, ⊤))) (zpow_one w)
-  change symmetricAlgebraGen T F ≫ (gradedHom g F κ).app 1 ≫ (pushforwardUnitScale g w).app 1 =
+  change AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen T F ≫ (gradedHom g F κ).app 1 ≫ (pushforwardUnitScale g w).app 1 =
     κ ≫ pushforwardUnitMulBy g (w : Γ(X, ⊤))
   exact ((Category.assoc _ _ _).symm.trans
     (congrArg (· ≫ (pushforwardUnitScale g w).app 1) (gradedHom_degree_one g F κ))).trans
@@ -305,7 +305,7 @@ public theorem gradedHom_comp_pushforwardUnitMulBy (w : Γ(X, ⊤)ˣ) :
 /-- **The degree-`n` coefficient of the dehomogenization of a rescaled trivialization.** -/
 public theorem datum_toFun_pushforwardUnitMulBy (U : T.Opens) {B : Type u} [CommRing B]
     (φ : X.ringCatSheaf.obj.obj (op (g ⁻¹ᵁ U)) →+* B) (w : Γ(X, ⊤)ˣ) (n : ℕ)
-    (x : ((Scheme.Modules.symmetricAlgebra T F).piece (n : ℤ)).val.obj (op U)) :
+    (x : ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra T F).piece (n : ℤ)).val.obj (op U)) :
     (datum g F (κ ≫ pushforwardUnitMulBy g (w : Γ(X, ⊤))) U φ).toFun (n : ℤ) x =
       φ (resPushforward g (op U) (w : Γ(X, ⊤))) ^ n *
         (datum g F κ U φ).toFun (n : ℤ) x := by
@@ -314,7 +314,7 @@ public theorem datum_toFun_pushforwardUnitMulBy (U : T.Opens) {B : Type u} [Comm
       (pushforwardUnitMulBy g ((w ^ (n : ℤ) : Γ(X, ⊤)ˣ) : Γ(X, ⊤))).val.app (op U)
         (((gradedHom g F κ).app (n : ℤ)).val.app (op U) x) :=
     congrArg (fun h : SheafOfModules.GradedAlgebra.UnitalHom
-        (Scheme.Modules.symmetricAlgebra T F) (pushforwardUnitGradedAlgebra g) =>
+        (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra T F) (pushforwardUnitGradedAlgebra g) =>
       (h.app (n : ℤ)).val.app (op U) x) (gradedHom_comp_pushforwardUnitMulBy g F κ w)
   have hw : ((w ^ (n : ℤ) : Γ(X, ⊤)ˣ) : Γ(X, ⊤)) = (w : Γ(X, ⊤)) ^ n :=
     (congrArg Units.val (zpow_natCast w n)).trans (Units.val_pow_eq_pow_val w n)

@@ -64,9 +64,10 @@ colimit property is proved in
 * [Stacks Project, Tag 01PW](https://stacks.math.columbia.edu/tag/01PW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.AlgebraicGeometry.ReflexiveModules (IsReflexive toDoubleDual unitModule
   isReflexive_unit)
 open Stacks.AlgebraicGeometry.ReflexiveHull (CoherentReflexiveModules)
@@ -74,39 +75,40 @@ open Stacks.AlgebraicGeometry.ReflexiveHull (CoherentReflexiveModules)
 universe u
 
 namespace AlgebraicGeometry.CoherentReflexive
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] (U : X.Opens)
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] (U : X.Opens)
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- **The ordinary tensor product of two modules trivial on `U` is reflexive on `U`.**  It is
 isomorphic there to the structure sheaf, which is reflexive on any scheme. -/
 theorem isReflexive_restrict_tensorObj_of_unitIso (A B : CoherentReflexiveModules X)
-    (eA : Scheme.Modules.restrict A.obj.obj U.ι ≅ unitModule U.toScheme)
-    (eB : Scheme.Modules.restrict B.obj.obj U.ι ≅ unitModule U.toScheme) :
+    (eA : AlgebraicGeometry.Scheme.Modules.restrict A.obj.obj U.ι ≅ unitModule U.toScheme)
+    (eB : AlgebraicGeometry.Scheme.Modules.restrict B.obj.obj U.ι ≅ unitModule U.toScheme) :
     IsReflexive ((Scheme.Modules.tensorObj A.obj.obj B.obj.obj).restrict U.ι) := by
-  have : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
-  have eT : Scheme.Modules.tensorObj (Scheme.Modules.restrict A.obj.obj U.ι)
-      (Scheme.Modules.restrict B.obj.obj U.ι) ≅ unitModule U.toScheme :=
+  have : AlgebraicGeometry.IsLocallyNoetherian U.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion U.ι
+  have eT : Scheme.Modules.tensorObj (AlgebraicGeometry.Scheme.Modules.restrict A.obj.obj U.ι)
+      (AlgebraicGeometry.Scheme.Modules.restrict B.obj.obj U.ι) ≅ unitModule U.toScheme :=
     Stacks.SheafOfModules.Invertible.tensorProductIso U.toScheme.sheaf.obj
         U.toScheme.ringCatSheaf.property eA eB ≪≫
       Stacks.SheafOfModules.Invertible.tensorProductLeftUnitor U.toScheme.sheaf.obj
         U.toScheme.ringCatSheaf.property (unitModule U.toScheme)
   have hTinv : SheafOfModules.IsInvertible U.toScheme.sheaf.obj
       U.toScheme.ringCatSheaf.property
-      (Scheme.Modules.tensorObj (Scheme.Modules.restrict A.obj.obj U.ι)
-        (Scheme.Modules.restrict B.obj.obj U.ι)) :=
+      (Scheme.Modules.tensorObj (AlgebraicGeometry.Scheme.Modules.restrict A.obj.obj U.ι)
+        (AlgebraicGeometry.Scheme.Modules.restrict B.obj.obj U.ι)) :=
     Stacks.UFDExtensionGlobal.isInvertible_of_iso eT.symm (SheafOfModules.isInvertible_unit _ _)
   have := Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ _ hTinv
-  have : (Scheme.Modules.tensorObj (Scheme.Modules.restrict A.obj.obj U.ι)
-      (Scheme.Modules.restrict B.obj.obj U.ι)).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (Scheme.Modules.tensorObj (AlgebraicGeometry.Scheme.Modules.restrict A.obj.obj U.ι)
+      (AlgebraicGeometry.Scheme.Modules.restrict B.obj.obj U.ι))) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible U.toScheme _
-  have hcoh : _root_.SheafOfModules.IsCoherent (Scheme.Modules.tensorObj A.obj.obj B.obj.obj) :=
+  have hcoh : Root.SheafOfModules.IsCoherent (Scheme.Modules.tensorObj A.obj.obj B.obj.obj) :=
     (ordinaryTensor A B).property
-  have : ((Scheme.Modules.tensorObj A.obj.obj B.obj.obj).restrict U.ι).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.tensorObj A.obj.obj B.obj.obj).restrict U.ι)) :=
     Stacks.AlgebraicGeometry.ReflexiveModules.isCoherent_restrict_of_isCoherent X U _ hcoh
   let e : (Scheme.Modules.tensorObj A.obj.obj B.obj.obj).restrict U.ι ≅
-      Scheme.Modules.tensorObj (Scheme.Modules.restrict A.obj.obj U.ι)
-        (Scheme.Modules.restrict B.obj.obj U.ι) :=
+      Scheme.Modules.tensorObj (AlgebraicGeometry.Scheme.Modules.restrict A.obj.obj U.ι)
+        (AlgebraicGeometry.Scheme.Modules.restrict B.obj.obj U.ι) :=
     Stacks.AlgebraicGeometry.RestrictionSections.restrictTensorIso U.ι A.obj.obj B.obj.obj
   exact Stacks.AlgebraicGeometry.ReflexiveEquivalence.isReflexive_of_iso (e ≪≫ eT).symm
     (isReflexive_unit U.toScheme)
@@ -116,48 +118,48 @@ theorem isReflexive_restrict_tensorObj_of_unitIso (A B : CoherentReflexiveModule
 to the structure sheaf there, hence reflexive there, so the canonical map to the double dual
 restricts to an isomorphism on that open. -/
 def tensorObjRestrictUnitIso (A B : CoherentReflexiveModules X)
-    (eA : Scheme.Modules.restrict A.obj.obj U.ι ≅ unitModule U.toScheme)
-    (eB : Scheme.Modules.restrict B.obj.obj U.ι ≅ unitModule U.toScheme) :
-    Scheme.Modules.restrict (tensorObj A B).obj.obj U.ι ≅ unitModule U.toScheme := by
-  haveI : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
-  have eT : Scheme.Modules.tensorObj (Scheme.Modules.restrict A.obj.obj U.ι)
-      (Scheme.Modules.restrict B.obj.obj U.ι) ≅ unitModule U.toScheme :=
+    (eA : AlgebraicGeometry.Scheme.Modules.restrict A.obj.obj U.ι ≅ unitModule U.toScheme)
+    (eB : AlgebraicGeometry.Scheme.Modules.restrict B.obj.obj U.ι ≅ unitModule U.toScheme) :
+    AlgebraicGeometry.Scheme.Modules.restrict (tensorObj A B).obj.obj U.ι ≅ unitModule U.toScheme := by
+  haveI : AlgebraicGeometry.IsLocallyNoetherian U.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion U.ι
+  have eT : Scheme.Modules.tensorObj (AlgebraicGeometry.Scheme.Modules.restrict A.obj.obj U.ι)
+      (AlgebraicGeometry.Scheme.Modules.restrict B.obj.obj U.ι) ≅ unitModule U.toScheme :=
     Stacks.SheafOfModules.Invertible.tensorProductIso U.toScheme.sheaf.obj
         U.toScheme.ringCatSheaf.property eA eB ≪≫
       Stacks.SheafOfModules.Invertible.tensorProductLeftUnitor U.toScheme.sheaf.obj
         U.toScheme.ringCatSheaf.property (unitModule U.toScheme)
   haveI hTinv : SheafOfModules.IsInvertible U.toScheme.sheaf.obj
       U.toScheme.ringCatSheaf.property
-      (Scheme.Modules.tensorObj (Scheme.Modules.restrict A.obj.obj U.ι)
-        (Scheme.Modules.restrict B.obj.obj U.ι)) :=
+      (Scheme.Modules.tensorObj (AlgebraicGeometry.Scheme.Modules.restrict A.obj.obj U.ι)
+        (AlgebraicGeometry.Scheme.Modules.restrict B.obj.obj U.ι)) :=
     Stacks.UFDExtensionGlobal.isInvertible_of_iso eT.symm (SheafOfModules.isInvertible_unit _ _)
   haveI := Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ _ hTinv
-  haveI : (Scheme.Modules.tensorObj (Scheme.Modules.restrict A.obj.obj U.ι)
-      (Scheme.Modules.restrict B.obj.obj U.ι)).IsCoherent :=
+  haveI : (Root.SheafOfModules.IsCoherent (Scheme.Modules.tensorObj (AlgebraicGeometry.Scheme.Modules.restrict A.obj.obj U.ι)
+      (AlgebraicGeometry.Scheme.Modules.restrict B.obj.obj U.ι))) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible U.toScheme _
-  haveI hcoh : _root_.SheafOfModules.IsCoherent (Scheme.Modules.tensorObj A.obj.obj B.obj.obj) :=
+  haveI hcoh : Root.SheafOfModules.IsCoherent (Scheme.Modules.tensorObj A.obj.obj B.obj.obj) :=
     (ordinaryTensor A B).property
-  haveI : ((Scheme.Modules.tensorObj A.obj.obj B.obj.obj).restrict U.ι).IsCoherent :=
+  haveI : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.tensorObj A.obj.obj B.obj.obj).restrict U.ι)) :=
     Stacks.AlgebraicGeometry.ReflexiveModules.isCoherent_restrict_of_isCoherent X U _ hcoh
   let e : (Scheme.Modules.tensorObj A.obj.obj B.obj.obj).restrict U.ι ≅
-      Scheme.Modules.tensorObj (Scheme.Modules.restrict A.obj.obj U.ι)
-        (Scheme.Modules.restrict B.obj.obj U.ι) :=
+      Scheme.Modules.tensorObj (AlgebraicGeometry.Scheme.Modules.restrict A.obj.obj U.ι)
+        (AlgebraicGeometry.Scheme.Modules.restrict B.obj.obj U.ι) :=
     Stacks.AlgebraicGeometry.RestrictionSections.restrictTensorIso U.ι A.obj.obj B.obj.obj
   haveI : IsReflexive ((Scheme.Modules.tensorObj A.obj.obj B.obj.obj).restrict U.ι) :=
     Stacks.AlgebraicGeometry.ReflexiveEquivalence.isReflexive_of_iso (e ≪≫ eT).symm
       (isReflexive_unit U.toScheme)
   haveI := Stacks.AlgebraicGeometry.ReflexiveEquivalence.isIso_restrict_toDoubleDual U
     (Scheme.Modules.tensorObj A.obj.obj B.obj.obj) ‹_›
-  exact (asIso ((Scheme.Modules.restrictFunctor U.ι).map
+  exact (asIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map
     (toDoubleDual (Scheme.Modules.tensorObj A.obj.obj B.obj.obj)))).symm ≪≫ e ≪≫ eT
 
 /-- **`ℱ^{[n]}|_U ≅ 𝒪_U`**: every reflexive tensor power of [Stacks, Tag 0EBN] is trivial on an
 open on which the module itself is, by induction on the recursion defining the powers.  No
 hypothesis on `U` is needed. -/
 def reflexivePowerRestrictUnitIso (F : CoherentReflexiveModules X)
-    (eF : Scheme.Modules.restrict F.obj.obj U.ι ≅ unitModule U.toScheme) :
-    ∀ n : ℕ, Scheme.Modules.restrict (reflexivePower F n).obj.obj U.ι ≅ unitModule U.toScheme
-  | 0 => Scheme.Modules.restrictUnitIso U.ι
+    (eF : AlgebraicGeometry.Scheme.Modules.restrict F.obj.obj U.ι ≅ unitModule U.toScheme) :
+    ∀ n : ℕ, AlgebraicGeometry.Scheme.Modules.restrict (reflexivePower F n).obj.obj U.ι ≅ unitModule U.toScheme
+  | 0 => AlgebraicGeometry.Scheme.Modules.restrictUnitIso U.ι
   | n + 1 =>
     tensorObjRestrictUnitIso U F (reflexivePower F n) eF
       (reflexivePowerRestrictUnitIso F eF n)
@@ -165,3 +167,4 @@ def reflexivePowerRestrictUnitIso (F : CoherentReflexiveModules X)
 end AlgebraicGeometry.CoherentReflexive
 
 end
+end Stacks

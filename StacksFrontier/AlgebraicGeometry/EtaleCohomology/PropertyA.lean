@@ -64,6 +64,7 @@ model morphism is finite.
 * [Stacks Project, Tag 04DM](https://stacks.math.columbia.edu/tag/04DM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -72,15 +73,16 @@ open scoped TensorProduct
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Property (A) for a morphism of schemes: for every scheme `U` étale over the source and
 every point `u` of `U` there is an étale morphism `V ⟶ Y`, a decomposition of `X ×_Y V` into
 two open and closed pieces, and a morphism over `X` from the first piece to `U` whose image
 contains `u`. -/
-def HasPropertyA {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop :=
-  ∀ {U : Scheme.{u}} (p : U ⟶ X) [Etale p] (u : U),
-    ∃ (V : Scheme.{u}) (g : V ⟶ Y) (_ : Etale g)
-      (W W' : Scheme.{u}) (e : (W ⨿ W') ≅ pullback f g) (h : W ⟶ U),
+def HasPropertyA {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) : Prop :=
+  ∀ {U : AlgebraicGeometry.Scheme.{u}} (p : U ⟶ X) [AlgebraicGeometry.Etale p] (u : U),
+    ∃ (V : AlgebraicGeometry.Scheme.{u}) (g : V ⟶ Y) (_ : AlgebraicGeometry.Etale g)
+      (W W' : AlgebraicGeometry.Scheme.{u}) (e : (W ⨿ W') ≅ pullback f g) (h : W ⟶ U),
       h ≫ p = coprod.inl ≫ e.hom ≫ pullback.fst f g ∧
         ∃ w : W, h.base w = u
 
@@ -90,8 +92,8 @@ A point of the source of a separated locally quasi-finite morphism is isolated i
 there is an étale neighbourhood `V` of its image over which the base change splits into finite
 open and closed pieces, one of which meets the distinguished fibre exactly in a point lying
 over `s`. -/
-private theorem exists_etaleNeighborhood_decomposition_through_point {S T : Scheme.{u}}
-    (q : S ⟶ T) (s : S) [IsSeparated q] [LocallyOfFiniteType q] [LocallyQuasiFinite q] :
+private theorem exists_etaleNeighborhood_decomposition_through_point {S T : AlgebraicGeometry.Scheme.{u}}
+    (q : S ⟶ T) (s : S) [AlgebraicGeometry.IsSeparated q] [AlgebraicGeometry.LocallyOfFiniteType q] [AlgebraicGeometry.LocallyQuasiFinite q] :
     ∃ (V : EtaleNeighborhood T (q s))
       (m : Fin 1 → ℕ)
       (D : Option (Σ i, Fin (m i)) → (pullback q V.toBase).Opens)
@@ -102,7 +104,7 @@ private theorem exists_etaleNeighborhood_decomposition_through_point {S T : Sche
       (∀ i j,
         let V' := D (some ⟨i, j⟩)
         let g := V'.ι ≫ pullback.snd q V.toBase
-        IsFinite g ∧
+        AlgebraicGeometry.IsFinite g ∧
           g ⁻¹' {V.point} = {v i j} ∧
           (V'.ι ≫ pullback.fst q V.toBase) (v i j) = q.fiberι (q s) (q.asFiber s) ∧
           ∃ hvu : g (v i j) = V.point,
@@ -117,13 +119,13 @@ private theorem exists_etaleNeighborhood_decomposition_through_point {S T : Sche
   let x : Fin 1 → q.fiber (q s) := fun _ => q.asFiber s
   have hxi : ∀ i, IsIsolatedPoint (x i) := fun i => by
     rw [isIsolatedPoint_iff]
-    exact Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mp (q.quasiFiniteAt s)
+    exact AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mp (q.quasiFiniteAt s)
   obtain ⟨V, m, D, v, hdisj, hcover, hclopen, hpieces, hrest⟩ :=
     exists_etaleNeighborhood_purelyInseparable_decomposition
       q 1 (q s) x (fun _ _ _ => Subsingleton.elim _ _) hxi
   refine ⟨V, m, D, v, hdisj, hcover, hclopen, hpieces, hrest, ?_⟩
   obtain ⟨z, hzfst, hzsnd⟩ :=
-    Scheme.Pullback.exists_preimage_pullback s V.point V.map_point.symm
+    AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback s V.point V.map_point.symm
   obtain ⟨k, hk⟩ := Set.mem_iUnion.mp (hcover.ge (Set.mem_univ z))
   cases k with
   | none =>
@@ -139,7 +141,7 @@ private theorem exists_etaleNeighborhood_decomposition_through_point {S T : Sche
 /-- In a tower `C ⟶ T ⟶ S` of morphisms of schemes, if the residue field extension of the
 composite at a point `z` of `C` is purely inseparable, then so is the residue field extension
 of `C ⟶ T` at `z`. -/
-theorem isPurelyInseparable_residueFieldMap_of_comp {C T S : Scheme.{u}} (r : C ⟶ T)
+theorem isPurelyInseparable_residueFieldMap_of_comp {C T S : AlgebraicGeometry.Scheme.{u}} (r : C ⟶ T)
     (s : T ⟶ S) (g : C ⟶ S) (hrs : r ≫ s = g) (z : C) {x : S} (hz : g z = x)
     (hpure : ((S.residueFieldCongr hz).inv ≫ g.residueFieldMap z).hom.IsPurelyInseparable) :
     let hxs : r z = r z := rfl
@@ -156,11 +158,11 @@ theorem isPurelyInseparable_residueFieldMap_of_comp {C T S : Scheme.{u}} (r : C 
   let β : CommRingCat.of L ⟶ CommRingCat.of M := r.residueFieldMap z
   have hmaps : s.residueFieldMap (r z) ≫ r.residueFieldMap z =
       (S.residueFieldCongr hrz).hom ≫ g.residueFieldMap z :=
-    (Scheme.residueFieldMap_comp r s z).symm.trans (Scheme.Hom.residueFieldMap_congr hrs z)
+    (AlgebraicGeometry.Scheme.residueFieldMap_comp r s z).symm.trans (AlgebraicGeometry.Scheme.Hom.residueFieldMap_congr hrs z)
   have hcomp : γ ≫ β = α := by
     dsimp [γ, β, α]
     simp only [Category.assoc, hmaps]
-    rw [← Category.assoc, ← Iso.trans_hom, Scheme.residueFieldCongr_trans]
+    rw [← Category.assoc, ← Iso.trans_hom, AlgebraicGeometry.Scheme.residueFieldCongr_trans]
   let algKL : Algebra K L := γ.hom.toAlgebra
   let algLM : Algebra L M := β.hom.toAlgebra
   let algKM : Algebra K M := α.hom.toAlgebra
@@ -173,8 +175,8 @@ theorem isPurelyInseparable_residueFieldMap_of_comp {C T S : Scheme.{u}} (r : C 
 
 /-- For a universally closed morphism `g : X ⟶ S` and an open `R` of `X` containing the fibre
 over `x`, some open neighbourhood of `x` has preimage contained in `R`. -/
-theorem exists_opens_forall_mem_of_fiber_subset {X S : Scheme.{u}} (g : X ⟶ S)
-    [UniversallyClosed g] (R : X.Opens) (x : S) (hx : ∀ a, g a = x → a ∈ R) :
+theorem exists_opens_forall_mem_of_fiber_subset {X S : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ S)
+    [AlgebraicGeometry.UniversallyClosed g] (R : X.Opens) (x : S) (hx : ∀ a, g a = x → a ∈ R) :
     ∃ V : S.Opens, x ∈ V ∧ ∀ a, g a ∈ V → a ∈ R := by
   refine ⟨⟨(g.base '' (R : Set X)ᶜ)ᶜ, (g.isClosedMap _ R.is_open'.isClosed_compl).isOpen_compl⟩,
     ?_, fun a ha => ?_⟩
@@ -186,10 +188,10 @@ theorem exists_opens_forall_mem_of_fiber_subset {X S : Scheme.{u}} (g : X ⟶ S)
 
 /-- Two complementary opens of a scheme decompose it as the coproduct of their open
 subschemes, the first coprojection being the inclusion of the first open. -/
-theorem exists_coprodIso_of_isCompl {T : Scheme.{u}} {W W' : T.Opens} (h : IsCompl W W') :
+theorem exists_coprodIso_of_isCompl {T : AlgebraicGeometry.Scheme.{u}} {W W' : T.Opens} (h : IsCompl W W') :
     ∃ e : W.toScheme ⨿ W'.toScheme ≅ T, coprod.inl ≫ e.hom = W.ι := by
-  obtain ⟨H⟩ := nonempty_isColimit_binaryCofanMk_of_isCompl W.ι W'.ι
-    (by simpa [Scheme.Opens.opensRange_ι] using h)
+  obtain ⟨H⟩ := AlgebraicGeometry.nonempty_isColimit_binaryCofanMk_of_isCompl W.ι W'.ι
+    (by simpa [AlgebraicGeometry.Scheme.Opens.opensRange_ι] using h)
   exact ⟨(coprodIsCoprod W.toScheme W'.toScheme).coconePointUniqueUpToIso H,
     IsColimit.comp_coconePointUniqueUpToIso_hom (coprodIsCoprod W.toScheme W'.toScheme) H
       ⟨WalkingPair.left⟩⟩
@@ -202,17 +204,17 @@ theorem isCompl_opens_compl_of_isClosed {T : Type*} [TopologicalSpace T]
     apply TopologicalSpace.Opens.ext <;> ext x <;> simp
 
 /-- The images of the two pieces of a decomposition `W ⨿ W' ≅ T` are complementary opens. -/
-theorem isCompl_opensRange_inl_inr_comp {T W W' : Scheme.{u}} (e : W ⨿ W' ≅ T) :
+theorem isCompl_opensRange_inl_inr_comp {T W W' : AlgebraicGeometry.Scheme.{u}} (e : W ⨿ W' ≅ T) :
     IsCompl (coprod.inl ≫ e.hom).opensRange (coprod.inr ≫ e.hom).opensRange := by
-  have h := (isCompl_opensRange_inl_inr W W').map e.inv.base.frameHom
+  have h := (AlgebraicGeometry.isCompl_opensRange_inl_inr W W').map e.inv.base.frameHom
   change IsCompl (e.inv ⁻¹ᵁ (coprod.inl : W ⟶ W ⨿ W').opensRange)
     (e.inv ⁻¹ᵁ (coprod.inr : W' ⟶ W ⨿ W').opensRange) at h
-  rw [Scheme.Hom.inv_preimage, Scheme.Hom.inv_preimage] at h
-  simpa [Scheme.Hom.opensRange_comp] using h
+  rw [AlgebraicGeometry.Scheme.Hom.inv_preimage, AlgebraicGeometry.Scheme.Hom.inv_preimage] at h
+  simpa [AlgebraicGeometry.Scheme.Hom.opensRange_comp] using h
 
 /-- A point of `U` has an affine open neighbourhood mapping into an affine open of `Y`. -/
-private theorem exists_isAffineOpen_le_preimage {U Y : Scheme.{u}} (q : U ⟶ Y) (u : U) :
-    ∃ (B : Y.Opens) (A : U.Opens), IsAffineOpen B ∧ IsAffineOpen A ∧ u ∈ A ∧ A ≤ q ⁻¹ᵁ B := by
+private theorem exists_isAffineOpen_le_preimage {U Y : AlgebraicGeometry.Scheme.{u}} (q : U ⟶ Y) (u : U) :
+    ∃ (B : Y.Opens) (A : U.Opens), AlgebraicGeometry.IsAffineOpen B ∧ AlgebraicGeometry.IsAffineOpen A ∧ u ∈ A ∧ A ≤ q ⁻¹ᵁ B := by
   obtain ⟨_, ⟨B, hB, rfl⟩, hyB, -⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open (a := q u) (by trivial) isOpen_univ
   obtain ⟨_, ⟨A, hA, rfl⟩, huA, hAB⟩ := U.isBasis_affineOpens.exists_subset_of_mem_open
@@ -221,43 +223,43 @@ private theorem exists_isAffineOpen_le_preimage {U Y : Scheme.{u}} (q : U ⟶ Y)
 
 /-- Property (A) for `f` can be checked on schemes `U` étale over the source for which the
 composite `U ⟶ Y` is separated. -/
-theorem hasPropertyA_of_forall_isSeparated {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (H : ∀ {U : Scheme.{u}} (p : U ⟶ X) [Etale p] [IsSeparated (p ≫ f)] (u : U),
-      ∃ (V : Scheme.{u}) (g : V ⟶ Y) (_ : Etale g) (W W' : Scheme.{u})
+theorem hasPropertyA_of_forall_isSeparated {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (H : ∀ {U : AlgebraicGeometry.Scheme.{u}} (p : U ⟶ X) [AlgebraicGeometry.Etale p] [AlgebraicGeometry.IsSeparated (p ≫ f)] (u : U),
+      ∃ (V : AlgebraicGeometry.Scheme.{u}) (g : V ⟶ Y) (_ : AlgebraicGeometry.Etale g) (W W' : AlgebraicGeometry.Scheme.{u})
         (e : (W ⨿ W') ≅ pullback f g) (h : W ⟶ U),
         h ≫ p = coprod.inl ≫ e.hom ≫ pullback.fst f g ∧ ∃ w : W, h.base w = u) :
     HasPropertyA f := by
   intro U p _ u
   obtain ⟨B, A, hB, hA, huA, hAB⟩ := exists_isAffineOpen_le_preimage (p ≫ f) u
-  have : IsAffine (Scheme.Opens.toScheme A) := hA
-  have : IsAffine (Scheme.Opens.toScheme B) := hB
-  have : IsSeparated ((Scheme.Opens.ι A ≫ p) ≫ f) := by
-    rw [Category.assoc, ← Scheme.Hom.resLE_comp_ι (p ≫ f) hAB, IsSeparated.comp_iff]
-    exact IsSeparated.of_isAffineHom _
-  obtain ⟨V, g, hg, W, W', e, h, hh, w, hw⟩ := H (Scheme.Opens.ι A ≫ p) ⟨u, huA⟩
-  exact ⟨V, g, hg, W, W', e, h ≫ Scheme.Opens.ι A, by rw [Category.assoc, hh], w, by simp [hw]⟩
+  have : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.Opens.toScheme A) := hA
+  have : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.Opens.toScheme B) := hB
+  have : AlgebraicGeometry.IsSeparated ((AlgebraicGeometry.Scheme.Opens.ι A ≫ p) ≫ f) := by
+    rw [Category.assoc, ← AlgebraicGeometry.Scheme.Hom.resLE_comp_ι (p ≫ f) hAB, AlgebraicGeometry.IsSeparated.comp_iff]
+    exact AlgebraicGeometry.IsSeparated.of_isAffineHom _
+  obtain ⟨V, g, hg, W, W', e, h, hh, w, hw⟩ := H (AlgebraicGeometry.Scheme.Opens.ι A ≫ p) ⟨u, huA⟩
+  exact ⟨V, g, hg, W, W', e, h ≫ AlgebraicGeometry.Scheme.Opens.ι A, by rw [Category.assoc, hh], w, by simp [hw]⟩
 
 /-- An open immersion with closed image into an étale base change `V ×_Y X`, together with a map
 to `U` over `X` hitting `u`, gives the decomposition required by property (A) at `u`. -/
-theorem exists_decomposition_of_isOpenImmersion {X Y U V E : Scheme.{u}} (f : X ⟶ Y)
-    (p : U ⟶ X) (g : V ⟶ Y) [Etale g] (k : E ⟶ pullback g f) [IsOpenImmersion k]
+theorem exists_decomposition_of_isOpenImmersion {X Y U V E : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (p : U ⟶ X) (g : V ⟶ Y) [AlgebraicGeometry.Etale g] (k : E ⟶ pullback g f) [AlgebraicGeometry.IsOpenImmersion k]
     (hk : IsClosed (Set.range k.base)) (a : E ⟶ U)
     (ha : a ≫ p = k ≫ pullback.snd g f) {u : U} (x : E) (hx : a x = u) :
-    ∃ (V : Scheme.{u}) (g : V ⟶ Y) (_ : Etale g) (W W' : Scheme.{u})
+    ∃ (V : AlgebraicGeometry.Scheme.{u}) (g : V ⟶ Y) (_ : AlgebraicGeometry.Etale g) (W W' : AlgebraicGeometry.Scheme.{u})
       (e : (W ⨿ W') ≅ pullback f g) (h : W ⟶ U),
       h ≫ p = coprod.inl ≫ e.hom ≫ pullback.fst f g ∧ ∃ w : W, h.base w = u := by
   obtain ⟨e, he⟩ := exists_coprodIso_of_isCompl (isCompl_opens_compl_of_isClosed k.opensRange hk)
   refine ⟨V, g, inferInstance, _, _, e ≪≫ pullbackSymmetry g f, k.isoOpensRange.inv ≫ a, ?_,
     k.isoOpensRange.hom x, by simp [hx]⟩
   simp only [Iso.trans_hom, Category.assoc, pullbackSymmetry_hom_comp_fst, reassoc_of% he, ha]
-  rw [← Category.assoc, Scheme.Hom.isoOpensRange_inv_comp]
+  rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp]
 
 /-- A finite étale `r : C ⟶ T` over `b : T ⟶ S` whose composite `g` is finite with fibre `{z}`
 over `v` and purely inseparable residue extension at `z` is an isomorphism over an open `O` of
 `T`, and `O` contains the preimage under `r` of `g ⁻¹ V₀` for an open neighbourhood `V₀` of
 `v`. -/
-theorem exists_isIso_morphismRestrict_of_fiber_eq_singleton {C T S : Scheme.{u}} (r : C ⟶ T)
-    [IsFinite r] [Etale r] (b : T ⟶ S) (g : C ⟶ S) [IsFinite g] (hrs : r ≫ b = g) (z : C)
+theorem exists_isIso_morphismRestrict_of_fiber_eq_singleton {C T S : AlgebraicGeometry.Scheme.{u}} (r : C ⟶ T)
+    [AlgebraicGeometry.IsFinite r] [AlgebraicGeometry.Etale r] (b : T ⟶ S) (g : C ⟶ S) [AlgebraicGeometry.IsFinite g] (hrs : r ≫ b = g) (z : C)
     {v : S} (hz : g z = v) (hfib : g ⁻¹' {v} = {z})
     (hpure : ((S.residueFieldCongr hz).inv ≫ g.residueFieldMap z).hom.IsPurelyInseparable) :
     ∃ O : T.Opens, IsIso (r ∣_ O) ∧ ∃ V₀ : S.Opens, v ∈ V₀ ∧ ∀ c, g c ∈ V₀ → c ∈ r ⁻¹ᵁ O := by
@@ -279,9 +281,9 @@ theorem exists_isIso_morphismRestrict_of_fiber_eq_singleton {C T S : Scheme.{u}}
 
 /-- The base change of `f` along `V₀.ι ≫ b` embeds as an open subscheme of the base change along
 `b`, over `X` and over `V₀`, with image the preimage of `V₀`. -/
-theorem exists_isOpenImmersion_pullback_comp_ι {X Y S : Scheme.{u}} (f : X ⟶ Y) (b : S ⟶ Y)
+theorem exists_isOpenImmersion_pullback_comp_ι {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (b : S ⟶ Y)
     (V₀ : S.Opens) :
-    ∃ (j : pullback (V₀.ι ≫ b) f ⟶ pullback f b) (_ : IsOpenImmersion j),
+    ∃ (j : pullback (V₀.ι ≫ b) f ⟶ pullback f b) (_ : AlgebraicGeometry.IsOpenImmersion j),
       j ≫ pullback.snd f b = pullback.fst (V₀.ι ≫ b) f ≫ V₀.ι ∧
         j ≫ pullback.fst f b = pullback.snd (V₀.ι ≫ b) f ∧
           ∀ t, pullback.snd f b t ∈ V₀ → t ∈ Set.range j.base := by
@@ -289,7 +291,7 @@ theorem exists_isOpenImmersion_pullback_comp_ι {X Y S : Scheme.{u}} (f : X ⟶ 
   let s0 := pullbackSymmetry b f
   let j0 : pullback (V₀.ι ≫ b) f ⟶ pullback f b :=
     e0.inv ≫ pullback.snd V₀.ι (pullback.fst b f) ≫ s0.hom
-  have : IsOpenImmersion j0 := by
+  have : AlgebraicGeometry.IsOpenImmersion j0 := by
     dsimp [j0]
     infer_instance
   refine ⟨j0, inferInstance, ?_, ?_, fun t ht => ?_⟩
@@ -313,7 +315,7 @@ theorem exists_isOpenImmersion_pullback_comp_ι {X Y S : Scheme.{u}} (f : X ⟶ 
       change (s0.inv ≫ pullback.fst b f) t = _
       rw [pullbackSymmetry_inv_comp_fst]
     have hjoin : V₀.ι y0 = pullback.fst b f tP := by simpa [y0] using htP.symm
-    obtain ⟨zP, -, hzPP⟩ := Scheme.Pullback.exists_preimage_pullback y0 tP hjoin
+    obtain ⟨zP, -, hzPP⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback y0 tP hjoin
     refine ⟨e0.hom zP, ?_⟩
     change s0.hom (pullback.snd V₀.ι (pullback.fst b f) (e0.inv (e0.hom zP))) = t
     simp [hzPP, tP]
@@ -321,12 +323,12 @@ theorem exists_isOpenImmersion_pullback_comp_ι {X Y S : Scheme.{u}} (f : X ⟶ 
 /-- Let `r : C ⟶ X ×_Y S` be finite and an isomorphism over an open `O`, and let `V₀` be an open
 of `S` over which `r` lands in `O`. Then the base change of `r` to `V₀ ×_Y X` is a finite open
 immersion, and every point of `C` over `V₀` lies in its source. -/
-theorem exists_isOpenImmersion_of_isIso_morphismRestrict {X Y S C : Scheme.{u}} (f : X ⟶ Y)
-    (b : S ⟶ Y) (r : C ⟶ pullback f b) [IsFinite r] (g : C ⟶ S)
+theorem exists_isOpenImmersion_of_isIso_morphismRestrict {X Y S C : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (b : S ⟶ Y) (r : C ⟶ pullback f b) [AlgebraicGeometry.IsFinite r] (g : C ⟶ S)
     (hrs : r ≫ pullback.snd f b = g) (O : (pullback f b).Opens) (hO : IsIso (r ∣_ O))
     (V₀ : S.Opens) (hV₀ : ∀ c, g c ∈ V₀ → c ∈ r ⁻¹ᵁ O) :
-    ∃ (E : Scheme.{u}) (k : E ⟶ pullback (V₀.ι ≫ b) f) (_ : IsOpenImmersion k)
-      (_ : IsFinite k) (a : E ⟶ C),
+    ∃ (E : AlgebraicGeometry.Scheme.{u}) (k : E ⟶ pullback (V₀.ι ≫ b) f) (_ : AlgebraicGeometry.IsOpenImmersion k)
+      (_ : AlgebraicGeometry.IsFinite k) (a : E ⟶ C),
       k ≫ pullback.snd (V₀.ι ≫ b) f = a ≫ r ≫ pullback.fst f b ∧
         ∀ c, g c ∈ V₀ → ∃ x, a x = c := by
   obtain ⟨j0, _, hjbase, hjfst, hjrange⟩ := exists_isOpenImmersion_pullback_comp_ι f b V₀
@@ -349,38 +351,38 @@ theorem exists_isOpenImmersion_of_isIso_morphismRestrict {X Y S C : Scheme.{u}} 
   have harange : Set.range a ⊆ Set.range (r ⁻¹ᵁ O).ι := by
     rintro _ ⟨x, rfl⟩
     exact ⟨⟨a x, haO x⟩, rfl⟩
-  let aO := IsOpenImmersion.lift (r ⁻¹ᵁ O).ι a harange
+  let aO := AlgebraicGeometry.IsOpenImmersion.lift (r ⁻¹ᵁ O).ι a harange
   have haOcomp : aO ≫ (r ⁻¹ᵁ O).ι = a := by simp [aO]
   let rO : (r ⁻¹ᵁ O).toScheme ⟶ O.toScheme := r.resLE O (r ⁻¹ᵁ O) le_rfl
   have : IsIso rO := by
     dsimp [rO]
-    rwa [Scheme.Hom.resLE_eq_morphismRestrict]
+    rwa [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
   have hcO : aO ≫ rO ≫ O.ι = a ≫ r := by
-    rw [Scheme.Hom.resLE_comp_ι, ← Category.assoc, haOcomp]
-  have : IsOpenImmersion (k ≫ j0) := by
+    rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, ← Category.assoc, haOcomp]
+  have : AlgebraicGeometry.IsOpenImmersion (k ≫ j0) := by
     rw [hak, ← hcO]
     infer_instance
-  refine ⟨_, k, IsOpenImmersion.of_comp k j0, inferInstance, a, by rw [← hjfst, reassoc_of% hak],
+  refine ⟨_, k, AlgebraicGeometry.IsOpenImmersion.of_comp k j0, inferInstance, a, by rw [← hjfst, reassoc_of% hak],
     fun c hc => ?_⟩
   obtain ⟨t0, ht0⟩ := hjrange (r c) (by simpa [← hrs] using hc)
-  exact (Scheme.Pullback.exists_preimage_pullback c t0 ht0.symm).imp fun _ hx => hx.1
+  exact (AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback c t0 ht0.symm).imp fun _ hx => hx.1
 
 /-- The decomposition required by property (A) at a point of a scheme `U` étale over the source
 of a separated locally quasi-finite morphism `f`, when `U ⟶ Y` is separated. -/
-theorem exists_decomposition_of_isSeparated {X Y U : Scheme.{u}} (f : X ⟶ Y)
-    [IsSeparated f] [LocallyOfFiniteType f] [LocallyQuasiFinite f] (p : U ⟶ X) [Etale p]
-    [IsSeparated (p ≫ f)] (u : U) :
-    ∃ (V : Scheme.{u}) (g : V ⟶ Y) (_ : Etale g) (W W' : Scheme.{u})
+theorem exists_decomposition_of_isSeparated {X Y U : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] (p : U ⟶ X) [AlgebraicGeometry.Etale p]
+    [AlgebraicGeometry.IsSeparated (p ≫ f)] (u : U) :
+    ∃ (V : AlgebraicGeometry.Scheme.{u}) (g : V ⟶ Y) (_ : AlgebraicGeometry.Etale g) (W W' : AlgebraicGeometry.Scheme.{u})
       (e : (W ⨿ W') ≅ pullback f g) (h : W ⟶ U),
       h ≫ p = coprod.inl ≫ e.hom ≫ pullback.fst f g ∧ ∃ w : W, h.base w = u := by
   let q : U ⟶ Y := p ≫ f
-  have : IsSeparated q := ‹_›
-  have : LocallyQuasiFinite p := (locallyQuasiFinite_of_etale p).2
+  have : AlgebraicGeometry.IsSeparated q := ‹_›
+  have : AlgebraicGeometry.LocallyQuasiFinite p := (locallyQuasiFinite_of_etale p).2
   obtain ⟨V, m, D, v, _, -, _, hpieces, _, ⟨j, hpoint⟩⟩ :=
     exists_etaleNeighborhood_decomposition_through_point q u
   let C : (pullback q V.toBase).Opens := D (some ⟨0, j⟩)
   obtain ⟨hfinC, hfiberC, _, ⟨hbaseC, hpureC⟩⟩ := hpieces 0 j
-  have : IsFinite (C.ι ≫ pullback.snd q V.toBase) := hfinC
+  have : AlgebraicGeometry.IsFinite (C.ι ≫ pullback.snd q V.toBase) := hfinC
   let e := pullbackRightPullbackFstIso f V.toBase p
   let r : C.toScheme ⟶ pullback f V.toBase :=
     C.ι ≫ e.inv ≫ pullback.snd p (pullback.fst f V.toBase)
@@ -390,11 +392,11 @@ theorem exists_decomposition_of_isSeparated {X Y U : Scheme.{u}} (f : X ⟶ Y)
   have hrfst : r ≫ pullback.fst f V.toBase = C.ι ≫ pullback.fst q V.toBase ≫ p := by
     dsimp [r, e]
     simp [q, pullbackRightPullbackFstIso_inv_snd_fst]
-  have : IsFinite (r ≫ pullback.snd f V.toBase) := by rwa [hrbase]
-  have : Etale r := by
+  have : AlgebraicGeometry.IsFinite (r ≫ pullback.snd f V.toBase) := by rwa [hrbase]
+  have : AlgebraicGeometry.Etale r := by
     dsimp [r]
     infer_instance
-  have : IsFinite r := IsFinite.of_comp r (pullback.snd f V.toBase)
+  have : AlgebraicGeometry.IsFinite r := AlgebraicGeometry.IsFinite.of_comp r (pullback.snd f V.toBase)
   obtain ⟨O, hO, V₀, hV₀, hV₀O⟩ := exists_isIso_morphismRestrict_of_fiber_eq_singleton r
     (pullback.snd f V.toBase) _ hrbase (v 0 j) hbaseC hfiberC hpureC
   obtain ⟨E, k, _, _, a, hk, ha⟩ :=
@@ -410,13 +412,13 @@ theorem exists_decomposition_of_isSeparated {X Y U : Scheme.{u}} (f : X ⟶ Y)
 /-- **Stacks Project, Tag 04DL.** A separated locally quasi-finite morphism of schemes has
 property (A). -/
 @[stacks 04DL]
-theorem hasPropertyA_of_locallyQuasiFinite {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsSeparated f] [LocallyOfFiniteType f] [LocallyQuasiFinite f] : HasPropertyA f :=
+theorem hasPropertyA_of_locallyQuasiFinite {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] : HasPropertyA f :=
   hasPropertyA_of_forall_isSeparated f fun p _ _ u ↦ exists_decomposition_of_isSeparated f p u
 
 /-- A finite morphism of schemes has property (A): it is separated and locally quasi-finite,
 so `AlgebraicGeometry.hasPropertyA_of_locallyQuasiFinite` applies. -/
-theorem hasPropertyA_of_isFinite {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] :
+theorem hasPropertyA_of_isFinite {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsFinite f] :
     HasPropertyA f :=
   hasPropertyA_of_locallyQuasiFinite f
 
@@ -439,8 +441,8 @@ private theorem exists_finite_etale_model {R : Type u} {A : Type v} {B : Type w}
 `h₀ ≫ p₀ = i₀ ≫ c`. Over the preimage `A` of the range of `i₀` in `X ×_{X₀} T₀` there is a
 morphism `A ⟶ U₀ ×_{X₀} X` over `X` whose image contains every point lying over the image of
 `h₀`. -/
-theorem exists_lift_preimage_opensRange {X X₀ T₀ U₀ W₀ : Scheme.{u}} (π : X ⟶ X₀)
-    (c : T₀ ⟶ X₀) (p₀ : U₀ ⟶ X₀) (h₀ : W₀ ⟶ U₀) (i₀ : W₀ ⟶ T₀) [IsOpenImmersion i₀]
+theorem exists_lift_preimage_opensRange {X X₀ T₀ U₀ W₀ : AlgebraicGeometry.Scheme.{u}} (π : X ⟶ X₀)
+    (c : T₀ ⟶ X₀) (p₀ : U₀ ⟶ X₀) (h₀ : W₀ ⟶ U₀) (i₀ : W₀ ⟶ T₀) [AlgebraicGeometry.IsOpenImmersion i₀]
     (h : h₀ ≫ p₀ = i₀ ≫ c) :
     ∃ l : (pullback.snd π c ⁻¹ᵁ i₀.opensRange).toScheme ⟶ pullback p₀ π,
       l ≫ pullback.snd p₀ π = (pullback.snd π c ⁻¹ᵁ i₀.opensRange).ι ≫ pullback.fst π c ∧
@@ -450,7 +452,7 @@ theorem exists_lift_preimage_opensRange {X X₀ T₀ U₀ W₀ : Scheme.{u}} (π
     (pullback.snd π c).resLE i₀.opensRange A le_rfl ≫ i₀.isoOpensRange.inv
   have ha₀ : a₀ ≫ i₀ = A.ι ≫ pullback.snd π c := by
     dsimp only [a₀]
-    rw [Category.assoc, Scheme.Hom.isoOpensRange_inv_comp, Scheme.Hom.resLE_comp_ι]
+    rw [Category.assoc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
   have hl : (a₀ ≫ h₀) ≫ p₀ = (A.ι ≫ pullback.fst π c) ≫ π := by
     rw [Category.assoc, h, reassoc_of% ha₀, Category.assoc, pullback.condition]
   refine ⟨pullback.lift (a₀ ≫ h₀) (A.ι ≫ pullback.fst π c) hl, pullback.lift_snd _ _ _, ?_⟩
@@ -460,7 +462,7 @@ theorem exists_lift_preimage_opensRange {X X₀ T₀ U₀ W₀ : Scheme.{u}} (π
     pullback.map (h₀ ≫ p₀) π p₀ π h₀ (𝟙 X) (𝟙 X₀) (by simp) (by simp)
   obtain ⟨z, hz⟩ : v ∈ Set.range m.base := by
     change v ∈ Set.range (pullback.map (h₀ ≫ p₀) π p₀ π h₀ (𝟙 X) (𝟙 X₀) (by simp) (by simp))
-    rw [Scheme.Pullback.range_map (h₀ ≫ p₀) π p₀ π h₀ (𝟙 X) (𝟙 X₀) (by simp) (by simp)]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_map (h₀ ≫ p₀) π p₀ π h₀ (𝟙 X) (𝟙 X₀) (by simp) (by simp)]
     exact ⟨⟨w₀, hw₀⟩, ⟨pullback.snd p₀ π v, rfl⟩⟩
   obtain ⟨α, hα₁, hα₂⟩ : ∃ α : S ⟶ pullback π c,
       α ≫ pullback.fst π c = pullback.snd (h₀ ≫ p₀) π ∧
@@ -473,9 +475,9 @@ theorem exists_lift_preimage_opensRange {X X₀ T₀ U₀ W₀ : Scheme.{u}} (π
     refine ⟨⟨α s, ?_⟩, rfl⟩
     change (α ≫ pullback.snd π c) s ∈ i₀.opensRange
     rw [hα₂]
-    exact Scheme.Hom.mem_opensRange.mpr ⟨_, rfl⟩
+    exact AlgebraicGeometry.Scheme.Hom.mem_opensRange.mpr ⟨_, rfl⟩
   obtain ⟨αA, hαA⟩ : ∃ αA : S ⟶ A.toScheme, αA ≫ A.ι = α :=
-    ⟨IsOpenImmersion.lift A.ι α hrange, IsOpenImmersion.lift_fac _ _ _⟩
+    ⟨AlgebraicGeometry.IsOpenImmersion.lift A.ι α hrange, AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
   have hfirst : αA ≫ a₀ = pullback.fst (h₀ ≫ p₀) π := by
     rw [← cancel_mono i₀, Category.assoc, ha₀, reassoc_of% hαA, hα₂]
   have hmap : αA ≫ pullback.lift (a₀ ≫ h₀) (A.ι ≫ pullback.fst π c) hl = m := by
@@ -492,13 +494,13 @@ theorem exists_lift_preimage_opensRange {X X₀ T₀ U₀ W₀ : Scheme.{u}} (π
 source of the latter which is a base change of an étale scheme over the source of the former
 inherits the required decomposition. -/
 private theorem hasPropertyA_baseChange
-    {X₀ Y X U₀ U : Scheme.{u}} (f₀ : X₀ ⟶ Y) (π : X ⟶ X₀)
-    (p₀ : U₀ ⟶ X₀) [Etale p₀] (p : U ⟶ X) [Etale p]
+    {X₀ Y X U₀ U : AlgebraicGeometry.Scheme.{u}} (f₀ : X₀ ⟶ Y) (π : X ⟶ X₀)
+    (p₀ : U₀ ⟶ X₀) [AlgebraicGeometry.Etale p₀] (p : U ⟶ X) [AlgebraicGeometry.Etale p]
     (eU : U ≅ pullback p₀ π)
     (heU : eU.hom ≫ pullback.snd p₀ π = p)
     (hA : HasPropertyA f₀) (u : U) :
-    ∃ (V : Scheme.{u}) (g : V ⟶ Y) (_ : Etale g)
-      (W W' : Scheme.{u}) (e : (W ⨿ W') ≅ pullback (π ≫ f₀) g)
+    ∃ (V : AlgebraicGeometry.Scheme.{u}) (g : V ⟶ Y) (_ : AlgebraicGeometry.Etale g)
+      (W W' : AlgebraicGeometry.Scheme.{u}) (e : (W ⨿ W') ≅ pullback (π ≫ f₀) g)
       (h : W ⟶ U),
       h ≫ p = coprod.inl ≫ e.hom ≫ pullback.fst (π ≫ f₀) g ∧
         ∃ w : W, h.base w = u := by
@@ -520,7 +522,7 @@ private theorem hasPropertyA_baseChange
 
 /-- Transporting a pullback along an isomorphism of arrows. -/
 private noncomputable def pullbackIsoOfIsoArrow
-    {X Y X₀ Y₀ V : Scheme.{u}} (f : X ⟶ Y) (f₀ : X₀ ⟶ Y₀)
+    {X Y X₀ Y₀ V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (f₀ : X₀ ⟶ Y₀)
     (eX : X ≅ X₀) (eY : Y ≅ Y₀) (g : V ⟶ Y₀)
     (h : eX.hom ≫ f₀ = f ≫ eY.hom) :
     pullback f₀ g ≅ pullback f (g ≫ eY.inv) := by
@@ -535,20 +537,20 @@ private noncomputable def pullbackIsoOfIsoArrow
 
 /-- Base change of `f` along a morphism into an open `B` of the target is the base change of the
 restriction `f ∣_ B`, compatibly with the projections to the source. -/
-theorem exists_pullbackIso_morphismRestrict {X Y V : Scheme.{u}} (f : X ⟶ Y) (B : Y.Opens)
+theorem exists_pullbackIso_morphismRestrict {X Y V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (B : Y.Opens)
     (gLoc : V ⟶ B.toScheme) :
     ∃ e : pullback (f ∣_ B) gLoc ≅ pullback f (gLoc ≫ B.ι),
       e.hom ≫ pullback.fst f (gLoc ≫ B.ι) = pullback.fst (f ∣_ B) gLoc ≫ (f ⁻¹ᵁ B).ι := by
-  let eA := pullbackRestrictIsoRestrict f B
+  let eA := AlgebraicGeometry.pullbackRestrictIsoRestrict f B
   let mOpen : pullback (pullback.snd f B.ι) gLoc ⟶ pullback (f ∣_ B) gLoc :=
     pullback.map (pullback.snd f B.ι) gLoc (f ∣_ B) gLoc eA.hom (𝟙 V) (𝟙 B.toScheme)
-      (by rw [Category.comp_id, ← pullbackRestrictIsoRestrict_hom_morphismRestrict])
+      (by rw [Category.comp_id, ← AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_morphismRestrict])
       (Category.comp_id gLoc)
   have : IsIso mOpen := by
     dsimp [mOpen]
     exact pullback.map_isIso (pullback.snd f B.ι) gLoc (f ∣_ B) gLoc eA.hom (𝟙 V)
       (𝟙 B.toScheme)
-      (by rw [Category.comp_id, ← pullbackRestrictIsoRestrict_hom_morphismRestrict])
+      (by rw [Category.comp_id, ← AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_morphismRestrict])
       (Category.comp_id gLoc)
   refine ⟨(asIso mOpen).symm ≪≫ pullbackLeftPullbackSndIso f B.ι gLoc, ?_⟩
   have hmOpen : mOpen ≫ pullback.fst (f ∣_ B) gLoc =
@@ -560,34 +562,34 @@ theorem exists_pullbackIso_morphismRestrict {X Y V : Scheme.{u}} (f : X ⟶ Y) (
     rw [Iso.inv_comp_eq, asIso_hom, reassoc_of% hmOpen, Iso.hom_inv_id, Category.comp_id]
   rw [Iso.trans_hom, Iso.symm_hom, Category.assoc, pullbackLeftPullbackSndIso_hom_fst,
     reassoc_of% hmOpenInv]
-  exact congrArg (pullback.fst (f ∣_ B) gLoc ≫ ·) (pullbackRestrictIsoRestrict_inv_fst f B)
+  exact congrArg (pullback.fst (f ∣_ B) gLoc ≫ ·) (AlgebraicGeometry.pullbackRestrictIsoRestrict_inv_fst f B)
 
 /-- On affine opens, `resLE` corresponds under `isoSpec` to `Spec` of `appLE`. -/
-theorem Scheme.Hom.resLE_comp_isoSpec_hom {U X : Scheme.{u}} (p : U ⟶ X) {A : X.Opens}
-    {D : U.Opens} (hA : IsAffineOpen A) (hD : IsAffineOpen D) (hDU : D ≤ p ⁻¹ᵁ A) :
-    p.resLE A D hDU ≫ hA.isoSpec.hom = hD.isoSpec.hom ≫ Spec.map (p.appLE A D hDU) := by
-  have hcancel : Spec.map (p.appLE A D hDU) ≫ hA.isoSpec.inv =
+theorem Scheme.Hom.resLE_comp_isoSpec_hom {U X : AlgebraicGeometry.Scheme.{u}} (p : U ⟶ X) {A : X.Opens}
+    {D : U.Opens} (hA : AlgebraicGeometry.IsAffineOpen A) (hD : AlgebraicGeometry.IsAffineOpen D) (hDU : D ≤ p ⁻¹ᵁ A) :
+    p.resLE A D hDU ≫ hA.isoSpec.hom = hD.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (p.appLE A D hDU) := by
+  have hcancel : AlgebraicGeometry.Spec.map (p.appLE A D hDU) ≫ hA.isoSpec.inv =
       hD.isoSpec.inv ≫ p.resLE A D hDU := by
     apply (cancel_mono A.ι).mp
     calc
-      Spec.map (p.appLE A D hDU) ≫ hA.isoSpec.inv ≫ A.ι =
-          Spec.map (p.appLE A D hDU) ≫ hA.fromSpec := by
+      AlgebraicGeometry.Spec.map (p.appLE A D hDU) ≫ hA.isoSpec.inv ≫ A.ι =
+          AlgebraicGeometry.Spec.map (p.appLE A D hDU) ≫ hA.fromSpec := by
         simp
-      _ = hD.fromSpec ≫ p := IsAffineOpen.SpecMap_appLE_fromSpec p hA hD hDU
+      _ = hD.fromSpec ≫ p := AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec p hA hD hDU
       _ = hD.isoSpec.inv ≫ D.ι ≫ p := by
         simp
       _ = hD.isoSpec.inv ≫ p.resLE A D hDU ≫ A.ι := by
-        rw [Scheme.Hom.resLE_comp_ι]
-  simpa using (congrArg (fun k : Spec Γ(U, D) ⟶ A.toScheme =>
+        rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
+  simpa using (congrArg (fun k : AlgebraicGeometry.Spec Γ(U, D) ⟶ A.toScheme =>
     hD.isoSpec.hom ≫ k ≫ hA.isoSpec.hom) hcancel).symm
 
 /-- An étale scheme over the spectrum of an integral algebra is the base change of an étale
 scheme over a scheme finite over the base. -/
 theorem exists_isFinite_etale_model_Spec {R A C : CommRingCat.{u}} (φ : R ⟶ A) (ψ : A ⟶ C)
     (hφ : φ.hom.IsIntegral) (hψ : ψ.hom.Etale) :
-    ∃ (X₀ U₀ : Scheme.{u}) (f₀ : X₀ ⟶ Spec R) (π : Spec A ⟶ X₀) (p₀ : U₀ ⟶ X₀)
-      (_ : IsFinite f₀) (_ : Etale p₀) (eU : Spec C ≅ pullback p₀ π),
-      π ≫ f₀ = Spec.map φ ∧ eU.hom ≫ pullback.snd p₀ π = Spec.map ψ := by
+    ∃ (X₀ U₀ : AlgebraicGeometry.Scheme.{u}) (f₀ : X₀ ⟶ AlgebraicGeometry.Spec R) (π : AlgebraicGeometry.Spec A ⟶ X₀) (p₀ : U₀ ⟶ X₀)
+      (_ : AlgebraicGeometry.IsFinite f₀) (_ : AlgebraicGeometry.Etale p₀) (eU : AlgebraicGeometry.Spec C ≅ pullback p₀ π),
+      π ≫ f₀ = AlgebraicGeometry.Spec.map φ ∧ eU.hom ≫ pullback.snd p₀ π = AlgebraicGeometry.Spec.map ψ := by
   algebraize [φ.hom, ψ.hom]
   have : Algebra.IsIntegral R A := by
     apply algebraMap_isIntegral_iff.mp
@@ -598,37 +600,37 @@ theorem exists_isFinite_etale_model_Spec {R A C : CommRingCat.{u}} (φ : R ⟶ A
   obtain ⟨A₀, B₀, _, _, hA₀, hB₀, ⟨eAB⟩⟩ := exists_finite_etale_model (R := R) (A := A) (B := C)
   let eRing : CommRingCat.of C ≅ CommRingCat.of (A ⊗[A₀] B₀) :=
     eAB.toRingEquiv.toCommRingCatIso
-  let π : Spec A ⟶ Spec (CommRingCat.of A₀) := Spec.map (CommRingCat.ofHom (algebraMap A₀ A))
-  let p₀ := Spec.map (CommRingCat.ofHom (algebraMap A₀ B₀))
+  let π : AlgebraicGeometry.Spec A ⟶ AlgebraicGeometry.Spec (CommRingCat.of A₀) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A₀ A))
+  let p₀ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A₀ B₀))
   have hinc : CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom (R := A₀)
       (A := A) (B := B₀)) ≫ eRing.op.inv.unop = ψ := by
     ext a
     change eAB.symm (Algebra.TensorProduct.includeLeftRingHom a) = ψ.hom a
     simpa [Algebra.TensorProduct.includeLeftRingHom_apply, RingHom.algebraMap_toAlgebra]
       using eAB.symm.commutes a
-  refine ⟨_, _, Spec.map (CommRingCat.ofHom (algebraMap R A₀)), π, p₀,
-    (IsFinite.SpecMap_iff _).2 (RingHom.finite_algebraMap.mpr hA₀),
-    HasRingHomProperty.Spec_iff.mpr <| RingHom.etale_algebraMap.mpr hB₀,
-    Scheme.Spec.mapIso eRing.symm.op ≪≫ (pullbackSpecIso A₀ A B₀).symm ≪≫
+  refine ⟨_, _, AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A₀)), π, p₀,
+    (AlgebraicGeometry.IsFinite.SpecMap_iff _).2 (RingHom.finite_algebraMap.mpr hA₀),
+    AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr <| RingHom.etale_algebraMap.mpr hB₀,
+    AlgebraicGeometry.Scheme.Spec.mapIso eRing.symm.op ≪≫ (AlgebraicGeometry.pullbackSpecIso A₀ A B₀).symm ≪≫
       pullbackSymmetry π p₀, ?_, ?_⟩
   · dsimp only [π]
-    rw [← Spec.map_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp]
     congr 1
   · dsimp
     simp only [Category.assoc, pullbackSymmetry_hom_comp_snd]
-    rw [pullbackSpecIso_inv_fst, ← Spec.map_comp, hinc]
+    rw [AlgebraicGeometry.pullbackSpecIso_inv_fst, ← AlgebraicGeometry.Spec.map_comp, hinc]
 
 /-- Property (A) data at a point of an affine open `D` of `U`, for a model `f₁` of the
 restriction `f ∣_ B` along isomorphisms, gives property (A) data for `f` at that point. -/
-theorem exists_decomposition_of_affine_model {X Y U X₁ Y₁ : Scheme.{u}} (f : X ⟶ Y)
+theorem exists_decomposition_of_affine_model {X Y U X₁ Y₁ : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (p : U ⟶ X) (B : Y.Opens) (D : U.Opens) (hDU : D ≤ p ⁻¹ᵁ (f ⁻¹ᵁ B)) (f₁ : X₁ ⟶ Y₁)
     (eX : (f ⁻¹ᵁ B).toScheme ≅ X₁) (eY : B.toScheme ≅ Y₁)
     (hmodel : eX.hom ≫ f₁ = (f ∣_ B) ≫ eY.hom) (p₁ : D.toScheme ⟶ X₁)
     (hp₁ : p.resLE (f ⁻¹ᵁ B) D hDU ≫ eX.hom = p₁) (u : U) (hu : u ∈ D)
-    (H : ∃ (V : Scheme.{u}) (g : V ⟶ Y₁) (_ : Etale g) (W W' : Scheme.{u})
+    (H : ∃ (V : AlgebraicGeometry.Scheme.{u}) (g : V ⟶ Y₁) (_ : AlgebraicGeometry.Etale g) (W W' : AlgebraicGeometry.Scheme.{u})
       (e : (W ⨿ W') ≅ pullback f₁ g) (h : W ⟶ D.toScheme),
       h ≫ p₁ = coprod.inl ≫ e.hom ≫ pullback.fst f₁ g ∧ ∃ w : W, h.base w = ⟨u, hu⟩) :
-    ∃ (V : Scheme.{u}) (g : V ⟶ Y) (_ : Etale g) (W W' : Scheme.{u})
+    ∃ (V : AlgebraicGeometry.Scheme.{u}) (g : V ⟶ Y) (_ : AlgebraicGeometry.Etale g) (W W' : AlgebraicGeometry.Scheme.{u})
       (e : (W ⨿ W') ≅ pullback f g) (h : W ⟶ U),
       h ≫ p = coprod.inl ≫ e.hom ≫ pullback.fst f g ∧ ∃ w : W, h.base w = u := by
   obtain ⟨V, g, hg, W, W', e, h, hh, w, hw⟩ := H
@@ -639,7 +641,7 @@ theorem exists_decomposition_of_affine_model {X Y U X₁ Y₁ : Scheme.{u}} (f :
     dsimp [eModel, pullbackIsoOfIsoArrow]
     rw [pullback.lift_fst]
   refine ⟨V, gLoc ≫ B.ι, inferInstance, W, W', e ≪≫ eModel ≪≫ eOpen, h ≫ D.ι, ?_, w, ?_⟩
-  · rw [Category.assoc, ← Scheme.Hom.resLE_comp_ι p hDU, (Iso.eq_comp_inv eX).mpr hp₁]
+  · rw [Category.assoc, ← AlgebraicGeometry.Scheme.Hom.resLE_comp_ι p hDU, (Iso.eq_comp_inv eX).mpr hp₁]
     simp only [Iso.trans_hom, Category.assoc, hOpen, reassoc_of% hModel, reassoc_of% hh]
   · simp [hw]
 
@@ -648,28 +650,28 @@ every finite morphism of schemes has it: an étale scheme over the source descen
 scheme over a finite model of the morphism, and property (A) passes to a morphism over that
 model. -/
 theorem hasPropertyA_of_isIntegralHom_of_forall_isFinite
-    (hfin : ∀ {X' Y' : Scheme.{u}} (f' : X' ⟶ Y'), IsFinite f' → HasPropertyA f')
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] : HasPropertyA f := by
+    (hfin : ∀ {X' Y' : AlgebraicGeometry.Scheme.{u}} (f' : X' ⟶ Y'), AlgebraicGeometry.IsFinite f' → HasPropertyA f')
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegralHom f] : HasPropertyA f := by
   intro U p hp u
   obtain ⟨B, D, hB, hD, huD, hDU⟩ := exists_isAffineOpen_le_preimage (p ≫ f) u
-  have hA : IsAffineOpen (f ⁻¹ᵁ B) := IsAffineHom.isAffine_preimage (f := f) B hB
+  have hA : AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ B) := AlgebraicGeometry.IsAffineHom.isAffine_preimage (f := f) B hB
   obtain ⟨X₀, U₀, f₀, π, p₀, hf₀, _, eU, hπf, heU⟩ :=
     exists_isFinite_etale_model_Spec (f.appLE B (f ⁻¹ᵁ B) le_rfl) (p.appLE (f ⁻¹ᵁ B) D hDU)
-      (by simpa [Scheme.Hom.appLE_eq_app] using f.isIntegral_app B hB)
+      (by simpa [AlgebraicGeometry.Scheme.Hom.appLE_eq_app] using f.isIntegral_app B hB)
       (hp.etale_appLE hA hD hDU)
-  have : Etale (Spec.map (p.appLE (f ⁻¹ᵁ B) D hDU)) :=
-    HasRingHomProperty.Spec_iff.mpr (hp.etale_appLE hA hD hDU)
+  have : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (p.appLE (f ⁻¹ᵁ B) D hDU)) :=
+    AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr (hp.etale_appLE hA hD hDU)
   refine exists_decomposition_of_affine_model f p B D hDU (π ≫ f₀) hA.isoSpec hB.isoSpec ?_
-    (hD.isoSpec.hom ≫ Spec.map (p.appLE (f ⁻¹ᵁ B) D hDU))
+    (hD.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (p.appLE (f ⁻¹ᵁ B) D hDU))
     (Scheme.Hom.resLE_comp_isoSpec_hom p hA hD hDU) u huD
-    (hasPropertyA_baseChange f₀ π p₀ (hD.isoSpec.hom ≫ Spec.map (p.appLE (f ⁻¹ᵁ B) D hDU))
+    (hasPropertyA_baseChange f₀ π p₀ (hD.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (p.appLE (f ⁻¹ᵁ B) D hDU))
       (hD.isoSpec ≪≫ eU) (by simp [heU]) (hfin f₀ hf₀) ⟨u, huD⟩)
-  rw [hπf, ← Scheme.Hom.resLE_eq_morphismRestrict]
+  rw [hπf, ← AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
   exact (Scheme.Hom.resLE_comp_isoSpec_hom f hB hA le_rfl).symm
 
 /-- **Stacks Project, Tag 04DM.** Every integral morphism of schemes has property (A). -/
 @[stacks 04DM]
-theorem hasPropertyA_of_isIntegralHom {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] :
+theorem hasPropertyA_of_isIntegralHom {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegralHom f] :
     HasPropertyA f :=
   hasPropertyA_of_isIntegralHom_of_forall_isFinite
     (fun f' _ => hasPropertyA_of_isFinite f') f
@@ -677,3 +679,4 @@ theorem hasPropertyA_of_isIntegralHom {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegr
 end AlgebraicGeometry
 
 end
+end Stacks

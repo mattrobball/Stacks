@@ -68,13 +68,15 @@ The sheafification hypotheses are asked for on every localization of `J`, which 
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe v u w z z₁
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -97,7 +99,7 @@ public noncomputable def overRestrictionTensorObjIso
     (G : PresheafOfModules.{z₁} (Osharp.obj ⋙ forget₂ CommRingCat RingCat)) :
     (overRestriction (Osharp := Osharp) V).obj (tensorObj F G) ≅
       tensorObj ((overRestriction V).obj F) ((overRestriction V).obj G) :=
-  isoMk (fun _ => Iso.refl _)
+  _root_.PresheafOfModules.isoMk (fun _ => Iso.refl _)
 
 section Sheafification
 
@@ -109,23 +111,23 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{z}] [HasWeakSheafify J AddCom
 The restriction to `C/V` of the sheaf of modules associated with a presheaf of modules on `C` is
 the sheaf of modules associated with the restriction. -/
 public noncomputable def sheafificationOverIso
-    (P : PresheafOfModules.{z} (toRingCat J Osharp).obj) :
-    ((sheafification (𝟙 (toRingCat J Osharp).obj)).obj P).over V ≅
-      (sheafification (𝟙 ((toRingCat J Osharp).over V).obj)).obj
+    (P : PresheafOfModules.{z} (CategoryTheory.Sheaf.toRingCat J Osharp).obj) :
+    ((_root_.PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).obj P).over V ≅
+      (_root_.PresheafOfModules.sheafification (𝟙 ((CategoryTheory.Sheaf.toRingCat J Osharp).over V).obj)).obj
         ((overRestriction (Osharp := Osharp) V).obj P) := by
-  let R := toRingCat J Osharp
+  let R := CategoryTheory.Sheaf.toRingCat J Osharp
   let JV := J.over V
   let RV := R.over V
   let Pv := (overRestriction (Osharp := Osharp) V).obj P
-  let M := ((sheafification (𝟙 R.obj)).obj P).over V
-  let unitP := (sheafificationAdjunction (𝟙 R.obj)).unit.app P
-  let forgetMap := SheafOfModules.forget RV ⋙ restrictScalars (𝟙 RV.obj)
+  let M := ((_root_.PresheafOfModules.sheafification (𝟙 R.obj)).obj P).over V
+  let unitP := (_root_.PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).unit.app P
+  let forgetMap := SheafOfModules.forget RV ⋙ _root_.PresheafOfModules.restrictScalars (𝟙 RV.obj)
   let γ : Pv ⟶ forgetMap.obj M := (overRestriction V).map unitP
-  let adj := sheafificationAdjunction (𝟙 RV.obj)
-  let e : (sheafification (𝟙 RV.obj)).obj Pv ⟶ M := (adj.homEquiv Pv M).symm γ
+  let adj := _root_.PresheafOfModules.sheafificationAdjunction (𝟙 RV.obj)
+  let e : (_root_.PresheafOfModules.sheafification (𝟙 RV.obj)).obj Pv ⟶ M := (adj.homEquiv Pv M).symm γ
   let η := adj.unit.app Pv
-  let toAb := toPresheaf RV.obj
-  let toAbJ := toPresheaf R.obj
+  let toAb := _root_.PresheafOfModules.toPresheaf RV.obj
+  let toAbJ := _root_.PresheafOfModules.toPresheaf R.obj
   have hecomp : η ≫ forgetMap.map e = γ :=
     (adj.homEquiv_unit (f := e)).symm.trans ((adj.homEquiv Pv M).apply_symm_apply γ)
   have hwhisk : toAb.map γ = Functor.whiskerLeft (Over.forget V).op (toAbJ.map unitP) := rfl
@@ -171,15 +173,15 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{max z z₁}]
 the tensor product of two sheaves of modules on `C` is the tensor product, formed on `C/V`, of
 their restrictions. -/
 public noncomputable def tensorSheafBifunctorOverIso
-    (F : SheafOfModules.{z} (toRingCat J Osharp))
-    (G : SheafOfModules.{z₁} (toRingCat J Osharp)) :
+    (F : SheafOfModules.{z} (CategoryTheory.Sheaf.toRingCat J Osharp))
+    (G : SheafOfModules.{z₁} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z₁} Osharp).obj F).obj G).over V ≅
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{max u v, v, w, z, z₁} (Osharp.over V)).obj (F.over
           V)).obj (G.over V) :=
   (SheafOfModules.overFunctor _ V).mapIso
       ((Stacks.SheafOfModules.Tensor.sheafificationIso Osharp).symm.app (tensorObj F.val G.val)) ≪≫
     sheafificationOverIso V (tensorObj F.val G.val) ≪≫
-    (sheafification (𝟙 ((toRingCat J Osharp).over V).obj)).mapIso
+    (_root_.PresheafOfModules.sheafification (𝟙 ((CategoryTheory.Sheaf.toRingCat J Osharp).over V).obj)).mapIso
       (overRestrictionTensorObjIso V F.val G.val) ≪≫
     (Stacks.SheafOfModules.Tensor.sheafificationIso (Osharp.over V)).app _
 
@@ -188,3 +190,4 @@ end Tensor
 end PresheafOfModules
 
 end
+end Stacks

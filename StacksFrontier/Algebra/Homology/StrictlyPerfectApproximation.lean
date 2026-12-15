@@ -98,6 +98,7 @@ because no consumer of this file needs the generality.
 * [Stacks Project, Tag 08C4](https://stacks.math.columbia.edu/tag/08C4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
@@ -346,3 +347,4 @@ end Truncation
 end StrictlyPerfect
 
 end
+end Stacks

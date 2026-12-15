@@ -135,7 +135,7 @@ end Stacks.Blowup
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Transport of pullback-definedness along an isomorphism over the base -/
 
@@ -155,33 +155,33 @@ beyond that descent is used.
 This is the shape in which the consequences of the uniqueness of blowups need it: a result
 proved for one blowup of `X` in a closed subspace crosses
 `AlgebraicGeometry.Space.IsBlowupAlong.exists_iso` to any other. -/
-theorem isPullbackDefined_of_iso_over {X Y Y' : AlgebraicSpaces B S hS} (e : Y ≅ Y')
-    {f : Y ⟶ X} {g : Y' ⟶ X} (he : e.hom ≫ g = f) (D : ClosedSubspaces B S hS X.obj)
-    (hD : IsPullbackDefined B S hS g D) :
-    IsPullbackDefined B S hS f D := by
-  have hpull : IsPullbackDefined B S hS e.hom (preimageClosedSubspace g D) :=
-    isPullbackDefined_of_isFlat B S hS e.hom _ hD
-      (isFlat_of_isEtale B S hS (isEtale_of_isIso B S hS e.hom.hom))
-  refine isEffectiveCartierDivisor_of_subfunctor_eq ?_ hpull
+theorem _root_.Stacks.AlgebraicGeometry.Space.isPullbackDefined_of_iso_over {X Y Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (e : Y ≅ Y')
+    {f : Y ⟶ X} {g : Y' ⟶ X} (he : e.hom ≫ g = f) (D : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj)
+    (hD : Stacks.AlgebraicGeometry.Space.IsPullbackDefined B S hS g D) :
+    Stacks.AlgebraicGeometry.Space.IsPullbackDefined B S hS f D := by
+  have hpull : Stacks.AlgebraicGeometry.Space.IsPullbackDefined B S hS e.hom (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace g D) :=
+    Stacks.AlgebraicGeometry.Space.isPullbackDefined_of_isFlat B S hS e.hom _ hD
+      (Stacks.AlgebraicGeometry.Space.isFlat_of_isEtale B S hS (Stacks.AlgebraicGeometry.Space.isEtale_of_isIso B S hS e.hom.hom))
+  refine Stacks.AlgebraicGeometry.Space.isEffectiveCartierDivisor_of_subfunctor_eq ?_ hpull
   change D.val.preimage f.hom = (D.val.preimage g.hom).preimage e.hom.hom
   rw [← Subfunctor.preimage_comp D.val e.hom.hom g.hom,
     ← ObjectProperty.FullSubcategory.comp_hom, he]
 
 /-! ### Stacks 085X -/
 
-variable {X : AlgebraicSpaces B S hS} [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
-  (Z : ClosedSubspaces B S hS X.obj) (P : Presentation B S hS X.obj X.property)
-  (hcU : B.Contains (reesChartSituation (centreIdeal Z)
-      (isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj)
-  (hcR : B.Contains (reesRelationSituation (centreIdeal Z)
-      (isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj)
+variable {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)]
+  (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (P : Stacks.AlgebraicGeometry.Space.Presentation B S hS X.obj X.property)
+  (hcU : B.Contains (Stacks.AlgebraicGeometry.Space.reesChartSituation (Stacks.AlgebraicGeometry.Space.centreIdeal Z)
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj)
+  (hcR : B.Contains (Stacks.AlgebraicGeometry.Space.reesRelationSituation (Stacks.AlgebraicGeometry.Space.centreIdeal Z)
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj)
   (heq : CategoryTheory.IsEquivalenceRelation
-      ((Over.post B.inclusion).map (reesProjTarget (centreIdeal Z)
-        (isCartesianOnAffineCharts_centreIdeal Z) P hcU hcR))
-      ((Over.post B.inclusion).map (reesProjSource (centreIdeal Z)
-        (isCartesianOnAffineCharts_centreIdeal Z) P hcU hcR)))
-  (hcRR : B.Contains (reesDoubleSituation (centreIdeal Z)
-      (isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj)
+      ((Over.post B.inclusion).map (Stacks.AlgebraicGeometry.Space.reesProjTarget (Stacks.AlgebraicGeometry.Space.centreIdeal Z)
+        (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P hcU hcR))
+      ((Over.post B.inclusion).map (Stacks.AlgebraicGeometry.Space.reesProjSource (Stacks.AlgebraicGeometry.Space.centreIdeal Z)
+        (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P hcU hcR)))
+  (hcRR : B.Contains (Stacks.AlgebraicGeometry.Space.reesDoubleSituation (Stacks.AlgebraicGeometry.Space.centreIdeal Z)
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj)
 
 /-- **Stacks 085X.** Let `X` be an algebraic space over a scheme `S`, let `Z ⊆ X` be a closed
 subspace and let `b : X' ⟶ X` be the blowing up of `X` along `Z` of Stacks 085Q.  Then for every
@@ -201,47 +201,47 @@ and only name the blowup; the hypothesis on `D` is the source's own. -/
 @[stacks 085X "for the blowup of Stacks 085Q: with no assumed inputs beyond the \
 construction data P, hcU, hcR and heq naming the blowup, every effective Cartier divisor on an \
 algebraic space has a defined pullback along it"]
-theorem isPullbackDefined_blowUpAlongHom (D : ClosedSubspaces B S hS X.obj)
-    (hD : IsEffectiveCartierDivisor B S hS X D) :
-    IsPullbackDefined B S hS (blowUpAlongHom Z P hcU hcR heq) D := by
-  set d := reesGlueingData (centreIdeal Z) (isCartesianOnAffineCharts_centreIdeal Z)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isPullbackDefined_blowUpAlongHom (D : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj)
+    (hD : Stacks.AlgebraicGeometry.Space.IsEffectiveCartierDivisor B S hS X D) :
+    Stacks.AlgebraicGeometry.Space.IsPullbackDefined B S hS (Stacks.AlgebraicGeometry.Space.blowUpAlongHom Z P hcU hcR heq) D := by
+  set d := Stacks.AlgebraicGeometry.Space.reesGlueingData (Stacks.AlgebraicGeometry.Space.centreIdeal Z) (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z)
     P hcU hcR heq with hd
   have hchartE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) d.chart := d.chart_etale
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) d.chart := d.chart_etale
   have hchartS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) d.chart := d.chart_surjective
-  have hproj : (BigFppfOver.toScheme B S hS).map d.projChartHom =
-      (reesChartSituation (centreIdeal Z)
-        (isCartesianOnAffineCharts_centreIdeal Z) P).relativeProjToBase := rfl
-  have hker : ((BigFppfOver.toScheme B S hS).map
-        ((preimageClosedSubspace (blowUpAlongHom Z P hcU hcR heq) D).property.2.rep.snd
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) d.chart := d.chart_surjective
+  have hproj : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map d.projChartHom =
+      (Stacks.AlgebraicGeometry.Space.reesChartSituation (Stacks.AlgebraicGeometry.Space.centreIdeal Z)
+        (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P).relativeProjToBase := rfl
+  have hker : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+        ((Stacks.AlgebraicGeometry.Space.preimageClosedSubspace (Stacks.AlgebraicGeometry.Space.blowUpAlongHom Z P hcU hcR heq) D).property.2.rep.snd
             d.chart)).ker =
-      ((BigFppfOver.toScheme B S hS).map (D.property.2.rep.snd (d.chart ≫ d.toBase))).ker :=
-    schemeKer_snd_preimage B S hS (blowUpAlongHom Z P hcU hcR heq) D
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (D.property.2.rep.snd (d.chart ≫ d.toBase))).ker :=
+    Stacks.AlgebraicGeometry.Space.schemeKer_snd_preimage B S hS (Stacks.AlgebraicGeometry.Space.blowUpAlongHom Z P hcU hcR heq) D
       ⟨CostructuredArrow.mk d.chart, hchartE⟩
-  rw [d.chart_comp_toBase, schemeKer_snd_comp B S hS D d.presentation.toSpace d.projChartHom,
+  rw [d.chart_comp_toBase, Stacks.AlgebraicGeometry.Space.schemeKer_snd_comp B S hS D d.presentation.toSpace d.projChartHom,
     hproj] at hker
   have hDU : Stacks.Divisors.IsEffectiveCartierDivisor
-      ((BigFppfOver.toScheme B S hS).map (D.property.2.rep.snd d.presentation.toSpace)).ker :=
-    (isSchemeEffectiveCartierPullback_iff B S hS X D d.presentation.U
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (D.property.2.rep.snd d.presentation.toSpace)).ker :=
+    (Stacks.AlgebraicGeometry.Space.isSchemeEffectiveCartierPullback_iff B S hS X D d.presentation.U
       d.presentation.toSpace).1
-      (hasEffectiveCartierEtalePullbacks_of_isEffectiveCartier B S hS X D hD
+      (Stacks.AlgebraicGeometry.Space.hasEffectiveCartierEtalePullbacks_of_isEffectiveCartier B S hS X D hD
         d.presentation.U d.presentation.toSpace
-        (isEtale_of_presheaf_etale B S hS d.presentation.etale))
+        (Stacks.AlgebraicGeometry.Space.isEtale_of_presheaf_etale B S hS d.presentation.etale))
   have hcartier : Stacks.Divisors.IsEffectiveCartierDivisor
-      ((((BigFppfOver.toScheme B S hS).map (D.property.2.rep.snd d.presentation.toSpace)).ker).comap
-        ((reesChartSituation (centreIdeal Z)
-          (isCartesianOnAffineCharts_centreIdeal Z) P).relativeProjToBase)) :=
+      ((((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (D.property.2.rep.snd d.presentation.toSpace)).ker).comap
+        ((Stacks.AlgebraicGeometry.Space.reesChartSituation (Stacks.AlgebraicGeometry.Space.centreIdeal Z)
+          (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P).relativeProjToBase)) :=
     Stacks.Blowup.isEffectiveCartierDivisor_comap_relativeProjToBase
-      (reesChartIdeal (centreIdeal Z) (isCartesianOnAffineCharts_centreIdeal Z) P) _ hDU
-  refine isEffectiveCartierDivisor_of_hasEffectiveCartierEtaleCover B S hS _ _
-    ⟨d.projChart, d.chart, isEtale_of_presheaf_etale B S hS hchartE,
-      isSurjective_of_presheafSurjective B S hS d.chart hchartS, ?_⟩
+      (Stacks.AlgebraicGeometry.Space.reesChartIdeal (Stacks.AlgebraicGeometry.Space.centreIdeal Z) (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P) _ hDU
+  refine Stacks.AlgebraicGeometry.Space.isEffectiveCartierDivisor_of_hasEffectiveCartierEtaleCover B S hS _ _
+    ⟨d.projChart, d.chart, Stacks.AlgebraicGeometry.Space.isEtale_of_presheaf_etale B S hS hchartE,
+      Stacks.AlgebraicGeometry.Space.isSurjective_of_presheafSurjective B S hS d.chart hchartS, ?_⟩
   obtain ⟨R, j, e, hmap, hran⟩ :=
-    (ker_eq_iff_exists_closedSubschemePresentation B S hS (blowUpAlong Z P hcU hcR heq)
-      (preimageClosedSubspace (blowUpAlongHom Z P hcU hcR heq) D) d.projChart d.chart _).1 rfl
+    (Stacks.AlgebraicGeometry.Space.ker_eq_iff_exists_closedSubschemePresentation B S hS (Stacks.AlgebraicGeometry.Space.blowUpAlong Z P hcU hcR heq)
+      (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace (Stacks.AlgebraicGeometry.Space.blowUpAlongHom Z P hcU hcR heq) D) d.projChart d.chart _).1 rfl
   exact ⟨_, R, j, e, by rw [hker]; exact hcartier, hmap, hran⟩
 
 include P hcU hcR hcRR in
@@ -265,15 +265,15 @@ only to produce the blowup `b` is compared against; none of them occurs in the c
 @[stacks 085X "the source statement, for any b which is a blowup of X in a closed subspace in \
 the sense of the Stacks 085U universal property; with no assumed inputs apart from the Stacks \
 085Q construction data P, hcU, hcR and hcRR, which does not occur in the conclusion"]
-theorem isPullbackDefined_of_isBlowupAlong {X' : AlgebraicSpaces B S hS} {b : X' ⟶ X}
-    (hb : IsBlowupAlong B S hS Z b) (D : ClosedSubspaces B S hS X.obj)
-    (hD : IsEffectiveCartierDivisor B S hS X D) :
-    IsPullbackDefined B S hS b D := by
-  obtain ⟨e, he⟩ := hb.exists_iso (isBlowupAlong_blowUpAlongHom' Z P hcU hcR hcRR)
-  exact isPullbackDefined_of_iso_over e he D
-    (isPullbackDefined_blowUpAlongHom Z P hcU hcR
-      (isEquivalenceRelation_post_reesProj (centreIdeal Z)
-        (isCartesianOnAffineCharts_centreIdeal Z) P hcU hcR hcRR) D hD)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isPullbackDefined_of_isBlowupAlong {X' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {b : X' ⟶ X}
+    (hb : Stacks.AlgebraicGeometry.Space.IsBlowupAlong B S hS Z b) (D : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj)
+    (hD : Stacks.AlgebraicGeometry.Space.IsEffectiveCartierDivisor B S hS X D) :
+    Stacks.AlgebraicGeometry.Space.IsPullbackDefined B S hS b D := by
+  obtain ⟨e, he⟩ := hb.exists_iso (Stacks.AlgebraicGeometry.Space.isBlowupAlong_blowUpAlongHom' Z P hcU hcR hcRR)
+  exact Stacks.AlgebraicGeometry.Space.isPullbackDefined_of_iso_over e he D
+    (Stacks.AlgebraicGeometry.Space.isPullbackDefined_blowUpAlongHom Z P hcU hcR
+      (Stacks.AlgebraicGeometry.Space.isEquivalenceRelation_post_reesProj (Stacks.AlgebraicGeometry.Space.centreIdeal Z)
+        (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z) P hcU hcR hcRR) D hD)
 
 end AlgebraicGeometry.Space
 

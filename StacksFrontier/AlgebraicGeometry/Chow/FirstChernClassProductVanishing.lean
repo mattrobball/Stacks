@@ -175,7 +175,7 @@ theorem firstChernClassProduct_eq_zero_of_topologicalKrullDim_le [QuasiCompact s
     firstChernClassProduct C sX d L = 0 := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have : CompactSpace X := hA.compactSpace
-  have : IsNoetherian X := { }
+  have : AlgebraicGeometry.IsNoetherian X := { }
   refine BivariantClass.eq_of_idRule_eq C sX (gysinSystemOfInvertible C) _ _ ?_
   intro T g _ k α
   rw [BivariantClass.idRule_zero]

@@ -61,8 +61,8 @@ namespace Stacks.SectionsVanishingOnSubscheme
 
 /-- A closed subscheme of an H-projective scheme is H-projective. -/
 theorem isProjectiveMorphism_comp_of_isClosedImmersion {H X S : Scheme.{u}} (ι : H ⟶ X)
-    [IsClosedImmersion ι] {f : X ⟶ S} (hf : IsProjectiveMorphism f) :
-    IsProjectiveMorphism (ι ≫ f) := by
+    [IsClosedImmersion ι] {f : X ⟶ S} (hf : AlgebraicGeometry.IsProjectiveMorphism f) :
+    AlgebraicGeometry.IsProjectiveMorphism (ι ≫ f) := by
   obtain ⟨n, j, hj, rfl⟩ := hf
   have := hj
   exact ⟨n, ι ≫ j, inferInstance, Category.assoc _ _ _⟩
@@ -97,22 +97,22 @@ closed and let `X` be H-projective, smooth and geometrically irreducible over `k
 immersion `ι : H ⟶ X` with `H` H-projective, smooth and geometrically irreducible over `k`, of
 dimension exactly `d`, and `k`-rational points of `H` mapping to `x` and `x'`. -/
 theorem exists_projective_smooth_geometricallyIrreducible_divisor_pair [IsAlgClosed k]
-    [Smooth f] [GeometricallyIrreducible f] (hproj : IsProjectiveMorphism f)
+    [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f] (hproj : AlgebraicGeometry.IsProjectiveMorphism f)
     {d : ℕ} (hd : 1 ≤ d) (hdim : topologicalKrullDim X = ((d + 1 : ℕ) : WithBot ℕ∞))
     (x x' : Spec (.of k) ⟶ X) (hx : x ≫ f = 𝟙 _) (hx' : x' ≫ f = 𝟙 _) :
     ∃ (H : Scheme.{u}) (ι : H ⟶ X) (_ : IsClosedImmersion ι) (_ : Smooth (ι ≫ f))
-      (_ : GeometricallyIrreducible (ι ≫ f)),
-      IsProjectiveMorphism (ι ≫ f) ∧ topologicalKrullDim H = (d : WithBot ℕ∞) ∧
+      (_ : AlgebraicGeometry.GeometricallyIrreducible (ι ≫ f)),
+      AlgebraicGeometry.IsProjectiveMorphism (ι ≫ f) ∧ topologicalKrullDim H = (d : WithBot ℕ∞) ∧
         ∃ x_H x'_H : Spec (.of k) ⟶ H, x_H ≫ ι = x ∧ x'_H ≫ ι = x' := by
-  have : IsProper f := isProper_of_isProjectiveMorphism f hproj
+  have : IsProper f := AlgebraicGeometry.isProper_of_isProjectiveMorphism f hproj
   obtain ⟨L, hLinv, -, hL⟩ :=
     Stacks.Algebraization.exists_isRelativelyAmple_of_isProjective k f hproj.isProjective
   let : IsInvertibleModule X L := hLinv
   have : Nonempty X := ⟨x (IsLocalRing.closedPoint k)⟩
   set z := x (IsLocalRing.closedPoint k)
   set z' := x' (IsLocalRing.closedPoint k)
-  have hz : IsClosed ({z} : Set X) := isClosed_singleton_apply_closedPoint k f x hx
-  have hz' : IsClosed ({z'} : Set X) := isClosed_singleton_apply_closedPoint k f x' hx'
+  have hz : IsClosed ({z} : Set X) := AlgebraicGeometry.isClosed_singleton_apply_closedPoint k f x hx
+  have hz' : IsClosed ({z'} : Set X) := AlgebraicGeometry.isClosed_singleton_apply_closedPoint k f x' hx'
   set I := Scheme.IdealSheafData.vanishingIdeal (⟨{z, z'}, hz.union hz'⟩ : Closeds X)
   have hsupp : (I.support : Set X) = {z, z'} :=
     Scheme.IdealSheafData.coe_support_vanishingIdeal _
@@ -151,7 +151,7 @@ theorem exists_projective_smooth_geometricallyIrreducible_divisor_pair [IsAlgClo
     have hg : Function.Injective g := fun a b hab =>
       I.subschemeι.isClosedEmbedding.injective (congrArg Subtype.val hab)
     have : Finite I.subscheme := Finite.of_injective g hg
-    refine (finrank_globalSections_le_natCard_of_isReduced k (I.subschemeι ≫ f)).trans ?_
+    refine (AlgebraicGeometry.finrank_globalSections_le_natCard_of_isReduced k (I.subschemeι ≫ f)).trans ?_
     calc Nat.card I.subscheme ≤ Nat.card ({z, z'} : Set X) :=
           Nat.card_le_card_of_injective g hg
       _ ≤ 2 := by
@@ -173,12 +173,12 @@ This is the reduction to a curve in the proofs of [Stacks, Tag 0FH7] and [Stacks
 `exists_projective_smooth_geometricallyIrreducible_divisor_pair` applied `d - 1` times. -/
 theorem exists_projective_smooth_geometricallyIrreducible_curve_pair [IsAlgClosed k] (d : ℕ)
     (hd : 1 ≤ d) :
-    ∀ {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [Smooth f] [GeometricallyIrreducible f],
-      IsProjectiveMorphism f → topologicalKrullDim X = (d : WithBot ℕ∞) →
+    ∀ {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f],
+      AlgebraicGeometry.IsProjectiveMorphism f → topologicalKrullDim X = (d : WithBot ℕ∞) →
       ∀ (x x' : Spec (.of k) ⟶ X), x ≫ f = 𝟙 _ → x' ≫ f = 𝟙 _ →
       ∃ (C : Scheme.{u}) (ι : C ⟶ X) (_ : IsClosedImmersion ι) (_ : Smooth (ι ≫ f))
-        (_ : GeometricallyIrreducible (ι ≫ f)),
-        IsProjectiveMorphism (ι ≫ f) ∧ topologicalKrullDim C = (1 : WithBot ℕ∞) ∧
+        (_ : AlgebraicGeometry.GeometricallyIrreducible (ι ≫ f)),
+        AlgebraicGeometry.IsProjectiveMorphism (ι ≫ f) ∧ topologicalKrullDim C = (1 : WithBot ℕ∞) ∧
           ∃ x_C x'_C : Spec (.of k) ⟶ C, x_C ≫ ι = x ∧ x'_C ≫ ι = x' := by
   induction d, hd using Nat.le_induction with
   | base =>

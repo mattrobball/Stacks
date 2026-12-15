@@ -39,17 +39,19 @@ that double transpose. Only the composition is new.
 * [Stacks Project, Tag 0B36](https://stacks.math.columbia.edu/tag/0B36)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.AlgebraicGeometry.ReflexiveModules
 open Stacks.SheafOfModules.SheafHomStalk
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}} {F F' : X.Modules}
+variable {X : AlgebraicGeometry.Scheme.{u}} {F F' : X.Modules}
 
 section Equiv
 
@@ -105,3 +107,4 @@ end Naturality
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

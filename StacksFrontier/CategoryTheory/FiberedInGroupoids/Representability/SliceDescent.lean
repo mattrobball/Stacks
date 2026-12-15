@@ -45,9 +45,10 @@ representable presheaf of `A/X` is the structure morphism.
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.PresheafOfCategories
 
@@ -58,7 +59,7 @@ variable {C : Type u} [Category.{v} C] {X A : C} (a : A ⟶ X)
 /-- A functor to `C/A` which is strictly over `C/X` of a presheaf is fibred in groupoids. -/
 private theorem isFiberedInGroupoids_of_comp_overMap_eq {G : (Over X)ᵒᵖ ⥤ Type v}
     (q : (presheafOfCategories (G ⋙ typeToCat)).obj ⥤ Over A)
-    (hq : q ⋙ Over.map a = discreteProjection G) : q.IsFiberedInGroupoids :=
+    (hq : q ⋙ Over.map a = discreteProjection G) : (Functor.IsFiberedInGroupoids q) :=
   (Functor.isFiberedInGroupoids_comp_overMap_iff a q).1
     (hq ▸ (isFiberedInSetoids_discreteProjection G).isFiberedInGroupoids)
 
@@ -158,7 +159,7 @@ theorem isEquivalence_toSliceBaseChange : (toSliceBaseChange a q hq).IsEquivalen
     have hgoal : (overMapToElements a).map i.inv ≫ P.iso.hom =
         𝟙 ((overMapToElements a).obj (q.obj P.y)) ≫
           (overMapToElements a).map (q.map (𝟙 P.y)) := by
-      rw [hiinv, Iso.inv_hom_id, q.map_id, Functor.map_id, Category.id_comp]
+      rw [hiinv, Iso.inv_hom_id, q.map_id, CategoryTheory.Functor.map_id, Category.id_comp]
     exact hgoal
   exact Functor.IsEquivalence.mk
 
@@ -197,7 +198,7 @@ presheaf `G`, then `q` is equivalent over `C/A` to the category of elements of a
 points of the final object of `C/A`, taken over the restriction of the presheaf represented by
 `A/X`. -/
 theorem exists_isPullback_nonempty_equivalenceOver_of_comp_overMap
-    (q : 𝒟 ⥤ Over A) (hqf : q.IsFiberedInGroupoids)
+    (q : 𝒟 ⥤ Over A) (hqf : (Functor.IsFiberedInGroupoids q))
     (e : StacksRepresentableCFG.EquivalenceOver (q ⋙ Over.map a) (discreteProjection G)) :
     ∃ (F : (Over A)ᵒᵖ ⥤ Type v)
       (τ : (OverShriek.relocalizeRestrict a).obj G ⟶
@@ -227,3 +228,4 @@ end General
 end CategoryTheory.PresheafOfCategories
 
 end
+end Stacks

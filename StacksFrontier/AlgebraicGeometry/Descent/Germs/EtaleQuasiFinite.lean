@@ -43,34 +43,37 @@ the hypothesis, and the finiteness of the fibres is what is recorded separately 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An étale morphism of schemes is locally quasi-finite. -/
 @[stacks 03WS, stacks 03II "etale_locally_quasi_finite"]
-theorem locallyQuasiFinite_of_etale {X S : Scheme.{u}} (f : X ⟶ S) [Etale f] :
-    LocallyOfFiniteType f ∧ LocallyQuasiFinite f := by
+theorem locallyQuasiFinite_of_etale {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Etale f] :
+    AlgebraicGeometry.LocallyOfFiniteType f ∧ AlgebraicGeometry.LocallyQuasiFinite f := by
   have hu : Unramified f :=
     ⟨fun x ↦ ((etaleAt_iff_smoothAt_and_unramifiedAt f x).mp
-      ((etale_iff_forall_etaleAt f).mp ‹Etale f› x)).2⟩
+      ((etale_iff_forall_etaleAt f).mp ‹AlgebraicGeometry.Etale f› x)).2⟩
   exact ⟨inferInstance, @locallyQuasiFinite_of_unramified _ _ f hu⟩
 
 /-- An étale morphism of schemes is flat, and hence generalizations lift along it. -/
 @[stacks 03II "etale_flat_generalizing", ega "IV 2.3.4" "(i), special case"]
-theorem flat_and_generalizingMap_of_etale {X S : Scheme.{u}} (f : X ⟶ S) [Etale f] :
-    Flat f ∧ GeneralizingMap f.base :=
-  ⟨inferInstance, Flat.generalizingMap f⟩
+theorem flat_and_generalizingMap_of_etale {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Etale f] :
+    AlgebraicGeometry.Flat f ∧ GeneralizingMap f.base :=
+  ⟨inferInstance, AlgebraicGeometry.Flat.generalizingMap f⟩
 
 /-- A quasi-compact étale morphism of schemes has finite fibres.
 
 It is locally quasi-finite, hence quasi-finite as it is quasi-compact. -/
 @[stacks 03II "etale_quasi_compact_finite_fibres"]
-theorem finite_preimage_singleton_of_etale_of_quasiCompact {X S : Scheme.{u}} (f : X ⟶ S)
-    [Etale f] [QuasiCompact f] (s : S) : (f.base ⁻¹' {s}).Finite :=
-  have : LocallyQuasiFinite f := (locallyQuasiFinite_of_etale f).2
+theorem finite_preimage_singleton_of_etale_of_quasiCompact {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.Etale f] [AlgebraicGeometry.QuasiCompact f] (s : S) : (f.base ⁻¹' {s}).Finite :=
+  have : AlgebraicGeometry.LocallyQuasiFinite f := (locallyQuasiFinite_of_etale f).2
   f.finite_preimage_singleton s
 
 end AlgebraicGeometry
+end Stacks

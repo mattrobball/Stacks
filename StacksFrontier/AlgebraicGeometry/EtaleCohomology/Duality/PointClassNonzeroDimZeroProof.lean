@@ -63,10 +63,10 @@ theorem sup_opensRange_eq_top_of_coe_eq_compl {X Y Z : Scheme.{u}} (g : X ⟶ Y)
 `Ext⁰(A, G) ≠ 0` for `A ≅ S₂`, some `x ∈ Ext⁰(B, G)` for `B ≅ S₃` has a nonzero pullback to `A`. -/
 theorem exists_mk₀_comp_ne_zero_of_shortExact.{w, v, w'} {C : Type w'} [Category.{v} C]
     [Abelian C] [HasExt.{w} C] {S : ShortComplex C} (hS : S.ShortExact) {A B : C} (G : C)
-    (eY : S.X₂ ≅ A) (eC : S.X₃ ≅ B) (h₁ : Subsingleton (Ext.{w} S.X₁ G 0))
-    [Nontrivial (Ext.{w} A G 0)] :
-    ∃ x : Ext.{w} B G 0, (Ext.mk₀ (eY.inv ≫ S.g ≫ eC.hom)).comp x (zero_add 0) ≠ 0 := by
-  obtain ⟨z, hz⟩ := exists_ne (0 : Ext.{w} A G 0)
+    (eY : S.X₂ ≅ A) (eC : S.X₃ ≅ B) (h₁ : Subsingleton (CategoryTheory.Abelian.Ext.{w} S.X₁ G 0))
+    [Nontrivial (CategoryTheory.Abelian.Ext.{w} A G 0)] :
+    ∃ x : CategoryTheory.Abelian.Ext.{w} B G 0, (Ext.mk₀ (eY.inv ≫ S.g ≫ eC.hom)).comp x (zero_add 0) ≠ 0 := by
+  obtain ⟨z, hz⟩ := exists_ne (0 : CategoryTheory.Abelian.Ext.{w} A G 0)
   obtain ⟨x, hx⟩ := Ext.contravariant_sequence_exact₂ hS G ((Ext.mk₀ eY.hom).comp z (zero_add 0))
     (@Subsingleton.elim _ h₁ _ _)
   refine ⟨(Ext.mk₀ eC.inv).comp x (zero_add 0), ?_⟩
@@ -78,14 +78,14 @@ theorem exists_mk₀_comp_ne_zero_of_shortExact.{w, v, w'} {C : Type w'} [Catego
 theorem subsingleton_ext_zero_extensionByZero_of_disjoint (ℓ : ℕ) [Fact ℓ.Prime]
     {X W : Scheme.{u}} (V : X.Opens) (j : W ⟶ X) [IsOpenImmersion j]
     (hdisj : Disjoint (Set.range V.ι.base) (Set.range j.base)) :
-    Subsingleton (Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) V.ι).obj
+    Subsingleton (CategoryTheory.Abelian.Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) V.ι).obj
       ((etaleModuleRestriction.{u, 0} (ZMod ℓ) V.ι).obj (unitSheaf (X := X) ℓ)))
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j).obj (unitSheaf (X := W) ℓ)) 0) := by
   have hzero : IsZero ((etaleModuleRestriction.{u, 0} (ZMod ℓ) V.ι).obj
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j).obj (unitSheaf (X := W) ℓ))) :=
     IsZero.of_iso (isZero_etaleModuleInverseImage_extensionByZero_of_disjoint (ZMod ℓ) V.ι
       j hdisj _) ((etaleModuleInverseImageRestrictionIso (ZMod ℓ) V.ι).app _).symm
-  have hvan₀ : Subsingleton (Ext ((etaleModuleRestriction.{u, 0} (ZMod ℓ) V.ι).obj
+  have hvan₀ : Subsingleton (CategoryTheory.Abelian.Ext ((etaleModuleRestriction.{u, 0} (ZMod ℓ) V.ι).obj
       (unitSheaf (X := X) ℓ)) ((etaleModuleRestriction.{u, 0} (ZMod ℓ) V.ι).obj
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j).obj (unitSheaf (X := W) ℓ))) 0) :=
     subsingleton_of_forall_eq 0 fun x => by
@@ -103,11 +103,11 @@ theorem pointClassNonzeroDimZero (ℓ : ℕ) [Fact ℓ.Prime] (k : Type u) [Fiel
   have : QuasiCompact (n ≫ f) := ⟨fun _ _ _ => TopologicalSpace.NoetherianSpace.isCompact _⟩
   have : TopologicalSpace.NoetherianSpace P := (i ≫ n).isEmbedding.isInducing.noetherianSpace
   have : IsProper (i ≫ n ≫ f) :=
-    isProper_of_smoothOfRelativeDimension_zero (i ≫ n ≫ f) ((jc.restrictOpen n).restrictClosed i)
+    AlgebraicGeometry.isProper_of_smoothOfRelativeDimension_zero (i ≫ n ≫ f) ((jc.restrictOpen n).restrictClosed i)
   have hsub : Subsingleton W := subsingleton_of_smoothOfRelativeDimension_zero f
   have hPcl : IsClosed (Set.range (i ≫ n ≫ jc.immersion).base) := by
     have : IsProper ((i ≫ n ≫ jc.immersion) ≫ jc.toBase) := by
-      rw [Category.assoc, Category.assoc, CompactificationOf.immersion_toBase]
+      rw [Category.assoc, Category.assoc, AlgebraicGeometry.CompactificationOf.immersion_toBase]
       infer_instance
     have : IsProper (i ≫ n ≫ jc.immersion) := IsProper.of_comp _ jc.toBase
     exact (i ≫ n ≫ jc.immersion).isClosedMap.isClosed_range
@@ -135,7 +135,7 @@ theorem pointClassNonzeroDimZero (ℓ : ℕ) [Fact ℓ.Prime] (k : Type u) [Fiel
     (subsingleton_ext_zero_extensionByZero_of_disjoint ℓ V jc.immersion hdisj)
     (Stacks.ExtAdjunction.precomp_mk₀_bijective_of_isIso e₁'.hom 0).2
   obtain ⟨eH⟩ := nonempty_ext_zero_addEquiv_zmod_of_smoothOfRelativeDimension_zero ℓ f jc
-  have : Nontrivial (Ext (unitSheaf (X := jc.space) ℓ)
+  have : Nontrivial (CategoryTheory.Abelian.Ext (unitSheaf (X := jc.space) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj (unitSheaf (X := W) ℓ))
         (2 * 0)) := eH.toEquiv.nontrivial
   obtain ⟨x, hx⟩ := exists_mk₀_comp_ne_zero_of_shortExact hS

@@ -78,23 +78,25 @@ syntactic match.
 * [Stacks Project, Tag 004A](https://stacks.math.columbia.edu/tag/004A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
 attribute [local implicit_reducible] AsSmall AsSmall.up AsSmall.down
   Bicategory.InducedBicategory Functor.Fiber Functor.Fiber.fiberInclusion
-  Functor.SplitFiber.restrict Deformation.Artin.fiberCocone
-  Deformation.Artin.fiberDiagram Functor.splitPresheaf Cat.asSmallFunctor
+  CategoryTheory.Functor.SplitFiber.restrict Deformation.Artin.fiberCocone
+  Deformation.Artin.fiberDiagram CategoryTheory.Functor.splitPresheaf Cat.asSmallFunctor
   Deformation.Artin.colimitComparison Deformation.Artin.evaluateSplitFiber
-  BigFppfOver.twoFibreProduct BasedCategory.ofFunctor Functor.fiberMap
+  BigFppfOver.twoFibreProduct BasedCategory.ofFunctor CategoryTheory.Functor.fiberMap
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 𝒴 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (BigFppfOver B S hS))
   (f : 𝒳 ⟶ 𝒴) {I : Type v} [Category.{w} I]
 
 /-- **The componentwise comparison of a split fibre of a 2-fibre product at a stage, unpacked.**
@@ -129,15 +131,15 @@ noncomputable def diagonalFiberCompare (V : BigFppfOver B S hS) :
       (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).property.isFibered
     (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p.Fiber V ⥤
       CategoricalPullback
-        (Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p f) V)
-        (Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p f) V) :=
+        (CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) V)
+        (CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) V) :=
   letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
   letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
   letI : (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p.IsFibered :=
     (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).property.isFibered
-  TwoFibreProductOver.toFiberPullback 𝒳.val.p 𝒳.val.p 𝒴.val.p
-    (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor f)
-    (CatFiberedInGroupoids.homFunctor_comp_p f) (CatFiberedInGroupoids.homFunctor_comp_p f) V
+  CategoryTheory.TwoFibreProductOver.toFiberPullback 𝒳.val.p 𝒳.val.p 𝒴.val.p
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) V
 
 /-- **The comparison `M` of the lower right corners of the two squares of Stacks 0CMW.** It is
 `CategoryTheory.TwoFibreProductOver.asSmallFiberPullback`, read in the spelling the squares of
@@ -152,10 +154,10 @@ noncomputable def diagonalFiberPullback (V : BigFppfOver B S hS) :
         ((BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p.Fiber V) ⥤
       CategoricalPullback
         (AsSmall.down.{max u v, max (u + 1) v w, max (u + 1) v w} ⋙
-          Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p f) V ⋙
+          CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) V ⋙
           AsSmall.up.{max u v, max (u + 1) v w, max (u + 1) v w})
         (AsSmall.down.{max u v, max (u + 1) v w, max (u + 1) v w} ⋙
-          Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p f) V ⋙
+          CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) V ⋙
           AsSmall.up.{max u v, max (u + 1) v w, max (u + 1) v w}) :=
   letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
   letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
@@ -171,10 +173,10 @@ lemma diagonalFiberPullback_eq (V : BigFppfOver B S hS) :
     letI : (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p.IsFibered :=
       (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).property.isFibered
     diagonalFiberPullback B S hS 𝒳 𝒴 f V =
-      TwoFibreProductOver.asSmallFiberPullback.{max (u + 1) v w} 𝒳.val.p 𝒳.val.p 𝒴.val.p
-        (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor f)
-        (CatFiberedInGroupoids.homFunctor_comp_p f)
-        (CatFiberedInGroupoids.homFunctor_comp_p f) V := rfl
+      CategoryTheory.TwoFibreProductOver.asSmallFiberPullback.{max (u + 1) v w} 𝒳.val.p 𝒳.val.p 𝒴.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) V := rfl
 
 /-- **The fibre of the diagonal is the diagonal of the fibre, in the spelling of Stacks 0CMR.**
 This is `CategoryTheory.TwoFibreProductOver.fiberFunctor_diagonal_comp_asSmallFiberPullback`
@@ -190,16 +192,16 @@ lemma fiberFunctor_diagonal_comp_diagonalFiberPullback (V : BigFppfOver B S hS) 
     letI : (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p.IsFibered :=
       (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).property.isFibered
     (AsSmall.down.{max u v, max (u + 1) v w, max (u + 1) v w} ⋙
-          Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p
+          CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p
             (BigFppfOver.twoFibreProductDiagonal.{u, v, w} B S hS 𝒳 𝒴 f)) V ⋙
           AsSmall.up.{max u v, max (u + 1) v w, max (u + 1) v w}) ⋙
         diagonalFiberPullback B S hS 𝒳 𝒴 f V =
-      CategoricalPullback.diagonal
+      CategoryTheory.Limits.CategoricalPullback.diagonal
         (AsSmall.down.{max u v, max (u + 1) v w, max (u + 1) v w} ⋙
-          Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p f) V ⋙
+          CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) V ⋙
           AsSmall.up.{max u v, max (u + 1) v w, max (u + 1) v w}) :=
-  TwoFibreProductOver.fiberFunctor_diagonal_comp_asSmallFiberPullback.{max (u + 1) v w}
-    (CatFiberedInGroupoids.homFunctor_comp_p f) V
+  CategoryTheory.TwoFibreProductOver.fiberFunctor_diagonal_comp_asSmallFiberPullback.{max (u + 1) v w}
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) V
 
 /-- **The comparison `ip` of the lower right legs of the two squares of Stacks 0CMW.** It is the
 transport along `AlgebraicGeometry.Stack.fiberFunctor_diagonal_comp_diagonalFiberPullback`. -/
@@ -209,13 +211,13 @@ noncomputable def diagonalFiberLegIso (V : BigFppfOver B S hS) :
     letI : (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p.IsFibered :=
       (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).property.isFibered
     (AsSmall.down.{max u v, max (u + 1) v w, max (u + 1) v w} ⋙
-          Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p
+          CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p
             (BigFppfOver.twoFibreProductDiagonal.{u, v, w} B S hS 𝒳 𝒴 f)) V ⋙
           AsSmall.up.{max u v, max (u + 1) v w, max (u + 1) v w}) ⋙
         diagonalFiberPullback B S hS 𝒳 𝒴 f V ≅
-      CategoricalPullback.diagonal
+      CategoryTheory.Limits.CategoricalPullback.diagonal
         (AsSmall.down.{max u v, max (u + 1) v w, max (u + 1) v w} ⋙
-          Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p f) V ⋙
+          CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) V ⋙
           AsSmall.up.{max u v, max (u + 1) v w, max (u + 1) v w}) :=
   eqToIso (fiberFunctor_diagonal_comp_diagonalFiberPullback B S hS 𝒳 𝒴 f V)
 
@@ -240,10 +242,10 @@ noncomputable abbrev diagonalLegRestrict (E : I ⥤ BigFppfOver B S hS) (d : Con
       (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).property.isFibered
     ↑((Deformation.Artin.fiberDiagram
           (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p E).obj j) ⥤
-      (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p.SplitFiber d.pt :=
+      (CategoryTheory.Functor.SplitFiber (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p d.pt) :=
   letI : (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p.IsFibered :=
     (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).property.isFibered
-  AsSmall.down ⋙ Functor.SplitFiber.restrict
+  AsSmall.down ⋙ CategoryTheory.Functor.SplitFiber.restrict
     (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p (d.π.app j.unop)
 
 /-- **The comparison of the two factorizations of the lower legs, in the cospan of fibres at the
@@ -284,11 +286,11 @@ lemma ι_comp_colimitSplitFiberTwoFibreProductComparison_comp_mapDiagonal
     (colimit.ι (Deformation.Artin.fiberDiagram
           (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p E) j).toFunctor ⋙
         (colimitSplitFiberTwoFibreProductComparison B S hS 𝒳 𝒴 𝒳 f f E ⋙
-          CategoricalPullback.mapDiagonal
+          CategoryTheory.Limits.CategoricalPullback.mapDiagonal
             (Deformation.Artin.colimitComparison 𝒳.val.p E d ⋙ AsSmall.up)
             (colimMap (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E)).toFunctor
             (AsSmall.down ⋙
-              Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p f) d.pt ⋙
+              CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) d.pt ⋙
               AsSmall.up)
             (Deformation.Artin.colimitComparison 𝒴.val.p E d ⋙ AsSmall.up)
             (canonicalTwoCellUp.{u, v, w, max (u + 1) v w, max u v} B S hS f E d)) =
@@ -302,11 +304,11 @@ lemma ι_comp_colimitSplitFiberTwoFibreProductComparison_comp_mapDiagonal
     (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).property.isFibered
   let := hasColimitsOfSize_cat_fiberDiagram.{u, v, w}
   have h₁ := congrArg
-    (fun H => H ⋙ CategoricalPullback.mapDiagonal
+    (fun H => H ⋙ CategoryTheory.Limits.CategoricalPullback.mapDiagonal
       (Deformation.Artin.colimitComparison 𝒳.val.p E d ⋙ AsSmall.up)
       (colimMap (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E)).toFunctor
       (AsSmall.down ⋙
-        Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p f) d.pt ⋙
+        CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) d.pt ⋙
         AsSmall.up)
       (Deformation.Artin.colimitComparison 𝒴.val.p E d ⋙ AsSmall.up)
       (canonicalTwoCellUp.{u, v, w, max (u + 1) v w, max u v} B S hS f E d))
@@ -354,7 +356,7 @@ lemma ι_comp_colimitComparison_comp_asSmallFiberPullback
     (Deformation.Artin.ι_comp_colimitComparison_comp_up
       (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p E d j)
   exact h₁.trans (congrArg
-    (fun H => AsSmall.down ⋙ Functor.SplitFiber.restrict
+    (fun H => AsSmall.down ⋙ CategoryTheory.Functor.SplitFiber.restrict
       (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p (d.π.app j.unop) ⋙
       Deformation.Artin.evaluateSplitFiber
         (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p d.pt ⋙ H)
@@ -376,11 +378,11 @@ lemma fiberDiagram_map_comp_restrict (E : I ⥤ BigFppfOver B S hS) (d : Cone E)
   let : (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p.IsFibered :=
     (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).property.isFibered
   congrArg (fun H => AsSmall.down ⋙ H)
-    ((Functor.SplitFiber.restrict_comp
+    ((CategoryTheory.Functor.SplitFiber.restrict_comp
         (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p
         (E.map r.unop) (d.π.app j.unop)).trans
       (congrArg
-        (Functor.SplitFiber.restrict
+        (CategoryTheory.Functor.SplitFiber.restrict
           (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p)
         (d.w r.unop)))
 
@@ -396,11 +398,11 @@ noncomputable def diagonalLegIso (E : I ⥤ BigFppfOver B S hS) (d : Cone E) :
       (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).property.isFibered
     letI := hasColimitsOfSize_cat_fiberDiagram.{u, v, w}
     (colimitSplitFiberTwoFibreProductComparison B S hS 𝒳 𝒴 𝒳 f f E ⋙
-        CategoricalPullback.mapDiagonal
+        CategoryTheory.Limits.CategoricalPullback.mapDiagonal
           (Deformation.Artin.colimitComparison 𝒳.val.p E d ⋙ AsSmall.up)
           (colimMap (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E)).toFunctor
           (AsSmall.down ⋙
-            Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p f) d.pt ⋙
+            CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) d.pt ⋙
             AsSmall.up)
           (Deformation.Artin.colimitComparison 𝒴.val.p E d ⋙ AsSmall.up)
           (canonicalTwoCellUp.{u, v, w, max (u + 1) v w, max u v} B S hS f E d)) ≅
@@ -414,17 +416,17 @@ noncomputable def diagonalLegIso (E : I ⥤ BigFppfOver B S hS) (d : Cone E) :
     (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).property.isFibered
   letI := hasColimitsOfSize_cat_fiberDiagram.{u, v, w}
   letI := hasColimitsOfSize_sSet_fiberDiagram.{u, v, w}
-  Cat.natIsoOfStages.{u + 1, v, w}
+  CategoryTheory.Cat.natIsoOfStages.{u + 1, v, w}
     (Deformation.Artin.fiberDiagram
       (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p E)
-    (fun j => Cat.stageIsoOfWhisker
+    (fun j => CategoryTheory.Cat.stageIsoOfWhisker
       (Deformation.Artin.fiberDiagram
         (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p E)
       (diagonalLegFiberIso B S hS 𝒳 𝒴 f d.pt)
       (diagonalLegRestrict B S hS 𝒳 𝒴 f E d)
       (ι_comp_colimitSplitFiberTwoFibreProductComparison_comp_mapDiagonal B S hS 𝒳 𝒴 f E d)
       (ι_comp_colimitComparison_comp_asSmallFiberPullback B S hS 𝒳 𝒴 f E d) j)
-    (fun {_ _} r a => Cat.stageIsoOfWhisker_compat
+    (fun {_ _} r a => CategoryTheory.Cat.stageIsoOfWhisker_compat
       (Deformation.Artin.fiberDiagram
         (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p E)
       (diagonalLegFiberIso B S hS 𝒳 𝒴 f d.pt)
@@ -465,8 +467,8 @@ lemma diagonalLegIso_inv_app_ι (E : I ⥤ BigFppfOver B S hS) (d : Cone E) (j :
     (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).property.isFibered
   let := hasColimitsOfSize_cat_fiberDiagram.{u, v, w}
   let := hasColimitsOfSize_sSet_fiberDiagram.{u, v, w}
-  rw [diagonalLegIso, Cat.natIsoOfStages_inv_app, Cat.stageIsoOfWhisker_inv_app]
-  exact fun {_ _} r b => Cat.stageIsoOfWhisker_compat _ _ _ _ _
+  rw [diagonalLegIso, CategoryTheory.Cat.natIsoOfStages_inv_app, CategoryTheory.Cat.stageIsoOfWhisker_inv_app]
+  exact fun {_ _} r b => CategoryTheory.Cat.stageIsoOfWhisker_compat _ _ _ _ _
     (fun {_ _} t => fiberDiagram_map_comp_restrict B S hS 𝒳 𝒴 f E d t) r b
 
 /-- **The first component of `M` applied to the 2-cell `η` of the diagonal's square.** The
@@ -512,20 +514,20 @@ chosen pullbacks of the 2-fibre product with those of its first factor. -/
 lemma diagonalLegFiberIso_inv_app_fst (V : BigFppfOver B S hS)
     (o : letI : (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p.IsFibered :=
         (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).property.isFibered
-      (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p.SplitFiber V) :
+      (CategoryTheory.Functor.SplitFiber (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p) V) :
     letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
     letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
     letI : (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p.IsFibered :=
       (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).property.isFibered
-    letI : (TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒳.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor f)).IsFibered :=
+    letI : (CategoryTheory.TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒳.val.p 𝒴.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor f)).IsFibered :=
       (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).property.isFibered
     ((diagonalLegFiberIso B S hS 𝒳 𝒴 f V).inv.app o).fst =
       AsSmall.up.map
-        (TwoFibreProductOver.pullbackFiberFstIsoOfFiberedInGroupoids 𝒳.val.p 𝒳.val.p 𝒴.val.p
-          (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor f)
-          (CatFiberedInGroupoids.homFunctor_comp_p f)
-          (CatFiberedInGroupoids.homFunctor_comp_p f) o.obj o.hom
+        (CategoryTheory.TwoFibreProductOver.pullbackFiberFstIsoOfFiberedInGroupoids 𝒳.val.p 𝒳.val.p 𝒴.val.p
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) o.obj o.hom
           𝒳.isFiberedInGroupoids).hom := rfl
 
 /-- The second component of
@@ -533,20 +535,20 @@ lemma diagonalLegFiberIso_inv_app_fst (V : BigFppfOver B S hS)
 lemma diagonalLegFiberIso_inv_app_snd (V : BigFppfOver B S hS)
     (o : letI : (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p.IsFibered :=
         (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).property.isFibered
-      (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p.SplitFiber V) :
+      (CategoryTheory.Functor.SplitFiber (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p) V) :
     letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
     letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
     letI : (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p.IsFibered :=
       (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).property.isFibered
-    letI : (TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒳.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor f)).IsFibered :=
+    letI : (CategoryTheory.TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒳.val.p 𝒴.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor f)).IsFibered :=
       (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).property.isFibered
     ((diagonalLegFiberIso B S hS 𝒳 𝒴 f V).inv.app o).snd =
       AsSmall.up.map
-        (TwoFibreProductOver.pullbackFiberSndIsoOfFiberedInGroupoids 𝒳.val.p 𝒳.val.p 𝒴.val.p
-          (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor f)
-          (CatFiberedInGroupoids.homFunctor_comp_p f)
-          (CatFiberedInGroupoids.homFunctor_comp_p f) o.obj o.hom
+        (CategoryTheory.TwoFibreProductOver.pullbackFiberSndIsoOfFiberedInGroupoids 𝒳.val.p 𝒳.val.p 𝒴.val.p
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) o.obj o.hom
           𝒳.isFiberedInGroupoids).hom := rfl
 
 /-- **The first component of the base-change comparison of the diagonal, read through Stacks
@@ -557,23 +559,23 @@ spelling the squares of Stacks 0CMR use, the 2-cell of
 comparison. -/
 lemma diagonalFiberCompare_map_splitEvaluationIso_hom_app_fst (V : BigFppfOver B S hS)
     (o : letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
-      𝒳.val.p.SplitFiber V) :
+      (CategoryTheory.Functor.SplitFiber 𝒳.val.p) V) :
     letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
     letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
     letI : (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p.IsFibered :=
       (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).property.isFibered
-    letI : (TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒳.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor f)).IsFibered :=
+    letI : (CategoryTheory.TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒳.val.p 𝒴.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor f)).IsFibered :=
       (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).property.isFibered
     ((diagonalFiberCompare B S hS 𝒳 𝒴 f V).map
         ((splitEvaluationIso B S hS
           (BigFppfOver.twoFibreProductDiagonal.{u, v, w} B S hS 𝒳 𝒴 f) V).hom.app
           o)).fst =
-      (TwoFibreProductOver.pullbackFiberFstIsoOfFiberedInGroupoids 𝒳.val.p 𝒳.val.p 𝒴.val.p
-        (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor f)
-        (CatFiberedInGroupoids.homFunctor_comp_p f)
-        (CatFiberedInGroupoids.homFunctor_comp_p f)
-        ((Functor.fiberFunctorOfCompEq
+      (CategoryTheory.TwoFibreProductOver.pullbackFiberFstIsoOfFiberedInGroupoids 𝒳.val.p 𝒳.val.p 𝒴.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)
+        ((CategoryTheory.Functor.fiberFunctorOfCompEq
           (isFibredOneMorphism B S hS
             (BigFppfOver.twoFibreProductDiagonal.{u, v, w} B S hS 𝒳 𝒴 f)).comp_eq o.base).obj
               o.obj) o.hom
@@ -582,11 +584,11 @@ lemma diagonalFiberCompare_map_splitEvaluationIso_hom_app_fst (V : BigFppfOver B
   let : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
   let : (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p.IsFibered :=
     (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).property.isFibered
-  let : (TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒳.val.p 𝒴.val.p
-    (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor f)).IsFibered :=
+  let : (CategoryTheory.TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒳.val.p 𝒴.val.p
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor f)).IsFibered :=
     (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).property.isFibered
-  TwoFibreProductOver.toFiberPullback_map_mapPullbackFiberIso_inv_fst 𝒳.val.p
-    𝒴.val.p (CatFiberedInGroupoids.homFunctor f)
+  CategoryTheory.TwoFibreProductOver.toFiberPullback_map_mapPullbackFiberIso_inv_fst 𝒳.val.p
+    𝒴.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
     (isFibredOneMorphism B S hS (BigFppfOver.twoFibreProductDiagonal.{u, v, w} B S hS 𝒳 𝒴 f))
       𝒳.isFiberedInGroupoids o.obj o.hom
 
@@ -594,23 +596,23 @@ lemma diagonalFiberCompare_map_splitEvaluationIso_hom_app_fst (V : BigFppfOver B
 `AlgebraicGeometry.Stack.diagonalFiberCompare_map_splitEvaluationIso_hom_app_fst`. -/
 lemma diagonalFiberCompare_map_splitEvaluationIso_hom_app_snd (V : BigFppfOver B S hS)
     (o : letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
-      𝒳.val.p.SplitFiber V) :
+      (CategoryTheory.Functor.SplitFiber 𝒳.val.p) V) :
     letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
     letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
     letI : (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p.IsFibered :=
       (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).property.isFibered
-    letI : (TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒳.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor f)).IsFibered :=
+    letI : (CategoryTheory.TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒳.val.p 𝒴.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor f)).IsFibered :=
       (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).property.isFibered
     ((diagonalFiberCompare B S hS 𝒳 𝒴 f V).map
         ((splitEvaluationIso B S hS
           (BigFppfOver.twoFibreProductDiagonal.{u, v, w} B S hS 𝒳 𝒴 f) V).hom.app
           o)).snd =
-      (TwoFibreProductOver.pullbackFiberSndIsoOfFiberedInGroupoids 𝒳.val.p 𝒳.val.p 𝒴.val.p
-        (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor f)
-        (CatFiberedInGroupoids.homFunctor_comp_p f)
-        (CatFiberedInGroupoids.homFunctor_comp_p f)
-        ((Functor.fiberFunctorOfCompEq
+      (CategoryTheory.TwoFibreProductOver.pullbackFiberSndIsoOfFiberedInGroupoids 𝒳.val.p 𝒳.val.p 𝒴.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)
+        ((CategoryTheory.Functor.fiberFunctorOfCompEq
           (isFibredOneMorphism B S hS
             (BigFppfOver.twoFibreProductDiagonal.{u, v, w} B S hS 𝒳 𝒴 f)).comp_eq o.base).obj
               o.obj) o.hom
@@ -619,11 +621,11 @@ lemma diagonalFiberCompare_map_splitEvaluationIso_hom_app_snd (V : BigFppfOver B
   let : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
   let : (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p.IsFibered :=
     (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).property.isFibered
-  let : (TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒳.val.p 𝒴.val.p
-    (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor f)).IsFibered :=
+  let : (CategoryTheory.TwoFibreProductOver.structureFunctor 𝒳.val.p 𝒳.val.p 𝒴.val.p
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor f)).IsFibered :=
     (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).property.isFibered
-  TwoFibreProductOver.toFiberPullback_map_mapPullbackFiberIso_inv_snd 𝒳.val.p
-    𝒴.val.p (CatFiberedInGroupoids.homFunctor f)
+  CategoryTheory.TwoFibreProductOver.toFiberPullback_map_mapPullbackFiberIso_inv_snd 𝒳.val.p
+    𝒴.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
     (isFibredOneMorphism B S hS (BigFppfOver.twoFibreProductDiagonal.{u, v, w} B S hS 𝒳 𝒴 f))
       𝒳.isFiberedInGroupoids o.obj o.hom
 
@@ -632,7 +634,7 @@ diagram restricts to**: the image of the object under the fibre of the diagonal.
 lemma diagonalLegRestrict_obj_fiberDiagramMap_obj
     (E : I ⥤ BigFppfOver B S hS) (d : Cone E) (j : Iᵒᵖ)
     (y₀ : letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
-      𝒳.val.p.SplitFiber (E.obj j.unop)) :
+      (CategoryTheory.Functor.SplitFiber 𝒳.val.p) (E.obj j.unop)) :
     letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
     letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
     letI : (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p.IsFibered :=
@@ -641,7 +643,7 @@ lemma diagonalLegRestrict_obj_fiberDiagramMap_obj
         (((fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS
           (BigFppfOver.twoFibreProductDiagonal.{u, v, w} B S hS 𝒳 𝒴 f) E).app j).toFunctor.obj
           (AsSmall.up.{max u v, max (u + 1) v w, max v w}.obj y₀))).obj =
-      (Functor.fiberFunctorOfCompEq
+      (CategoryTheory.Functor.fiberFunctorOfCompEq
         (isFibredOneMorphism B S hS
           (BigFppfOver.twoFibreProductDiagonal.{u, v, w} B S hS 𝒳 𝒴 f)).comp_eq y₀.base).obj
             y₀.obj := rfl
@@ -652,7 +654,7 @@ followed by the morphism of the stage object. -/
 lemma diagonalLegRestrict_obj_fiberDiagramMap_hom
     (E : I ⥤ BigFppfOver B S hS) (d : Cone E) (j : Iᵒᵖ)
     (y₀ : letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
-      𝒳.val.p.SplitFiber (E.obj j.unop)) :
+      (CategoryTheory.Functor.SplitFiber 𝒳.val.p) (E.obj j.unop)) :
     letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
     letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
     letI : (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒳 f f).val.p.IsFibered :=
@@ -666,3 +668,4 @@ lemma diagonalLegRestrict_obj_fiberDiagramMap_hom
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

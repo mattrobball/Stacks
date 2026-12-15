@@ -27,10 +27,11 @@ action of `σ` coming from the Galois-module structure is carried by `Ψ` to the
 * [Stacks Project, Tag 03UI](https://stacks.math.columbia.edu/tag/03UI), item (2).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
 
 universe u
 
@@ -90,3 +91,4 @@ theorem compactSupportCanonicalTwistEquiv_galoisCompactSupportGroupForgetIso
 end AlgebraicGeometry
 
 end
+end Stacks

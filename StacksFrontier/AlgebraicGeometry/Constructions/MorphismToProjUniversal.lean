@@ -107,7 +107,7 @@ existence-side files are discharged there. The generation condition — that the
 
 open CategoryTheory TopologicalSpace Opposite MonoidalCategory
 open AlgebraicGeometry HomogeneousLocalization
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.MorphismsIntoProj
 open Stacks.AlgebraicGeometry.ProjChartAlphaInstance
@@ -175,8 +175,8 @@ element become the identity. -/
 theorem twistCast_hom_app_degreeSection (φ : Y ⟶ (degreeOpen 𝒜 d).toScheme) {k : ℕ}
     (hk : k = d) (x : 𝒜 k) (hx : (x : A) ∈ 𝒜 d) :
     (twistCast 𝒜 φ hk).hom.app ⊤
-        (pullbackSectionHom (toProj 𝒜 φ) (twistingSheaf 𝒜 (k : ℤ)) ⊤ ⊤ (by simp)
-          (degreeSection 𝒜 k x))
+        (pullbackSectionHom (toProj 𝒜 φ) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (k : ℤ)) ⊤ ⊤ (by simp)
+          (ProjectiveSpectrum.Proj.degreeSection 𝒜 k x))
       = pullbackDegreeSection 𝒜 φ ⟨(x : A), hx⟩ := by
   subst hk
   simp [twistCast, pullbackDegreeSection]
@@ -207,7 +207,7 @@ theorem mem_nonvanishingLocus_degreeSection_iff {k : ℕ} (hk : k = 1 * d) (f : 
     {x : ProjectiveSpectrum.top 𝒜}
     (hx : x ∈ Stacks.AlgebraicGeometry.ProjInvertibleLocus.whereInvertible 𝒜 d) :
     x ∈ Stacks.Ample.nonvanishingLocus (X := AlgebraicGeometry.Proj 𝒜)
-        (twistingSheaf 𝒜 (k : ℤ)) (degreeSection 𝒜 k f) ↔
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (k : ℤ)) (ProjectiveSpectrum.Proj.degreeSection 𝒜 k f) ↔
       x ∈ AlgebraicGeometry.Proj.basicOpen 𝒜 (f : A) := by
   subst hk
   exact Stacks.AlgebraicGeometry.CommonDegreeTwist.mem_nonvanishingLocus_degreeSection_iff'
@@ -220,11 +220,11 @@ theorem pullbackDegreeSection_eq_pullbackGlobalSection
     (φ : Y ⟶ (degreeOpen 𝒜 d).toScheme) (f : 𝒜 d) :
     pullbackDegreeSection 𝒜 φ f
       = Stacks.NonvanishingPullback.pullbackGlobalSection (toProj 𝒜 φ)
-          (twistingSheaf 𝒜 (d : ℤ)) (degreeSection 𝒜 d f) := by
-  change ((Scheme.Modules.pullback (toProj 𝒜 φ)).obj (twistingSheaf 𝒜 (d : ℤ))).presheaf.map
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) (ProjectiveSpectrum.Proj.degreeSection 𝒜 d f) := by
+  change ((Scheme.Modules.pullback (toProj 𝒜 φ)).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ))).presheaf.map
       (eqToHom (show toProj 𝒜 φ ⁻¹ᵁ (⊤ : (AlgebraicGeometry.Proj 𝒜).Opens) = ⊤ from rfl)).op
       (Stacks.NonvanishingPullback.pullbackGlobalSection (toProj 𝒜 φ)
-        (twistingSheaf 𝒜 (d : ℤ)) (degreeSection 𝒜 d f)) = _
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) (ProjectiveSpectrum.Proj.degreeSection 𝒜 d f)) = _
   exact Functor.map_id_apply _ _ _
 
 /-- **The preimage of `D₊(f)` under a morphism through `U_d` is the nonvanishing open of the
@@ -246,7 +246,7 @@ theorem preimage_basicOpen_eq_nonvanishingOpen
   refine (mem_nonvanishingLocus_degreeSection_iff 𝒜 (one_mul d).symm f
     (degreeOpen_le_whereInvertible 𝒜 d (mem_degreeOpen_toProj 𝒜 φ y))).mp ?_
   exact (Stacks.NonvanishingPullback.mem_nonvanishingLocus_pullback_iff (toProj 𝒜 φ)
-    (twistingSheaf 𝒜 (d : ℤ)) (degreeSection 𝒜 d f) y).mp hy
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) (ProjectiveSpectrum.Proj.degreeSection 𝒜 d f) y).mp hy
 
 /-! ### Restricting a chart to a smaller open -/
 

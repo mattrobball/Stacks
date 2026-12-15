@@ -65,7 +65,7 @@ outer vertices vanish has vanishing identity by the uniqueness of maps into a fi
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.Cohomology.HigherDirectImage
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.HigherDirectImage
 open Stacks.SheafOfModules.TensorPower (restrictTensorSheafIso ringedSpaceIsSheaf)
 open Stacks.SheafOfModules.Invertible ( tensorRightFunctor_isEquivalence)
 open Stacks.SheafOfModules.TensorStalkRingedSpace (ringStalk)

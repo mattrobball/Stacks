@@ -23,9 +23,10 @@ sequences are `0 → (f) → A → A ⧸ (f) → 0` and `0 → Ann(f) → A → 
   `A ⧸ (f)` is pseudo-coherent, the annihilator `{a | a • f = 0}` of `f` is finitely generated.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
@@ -44,7 +45,7 @@ theorem isModulePseudoCoherent_ker_of_surjective {M N : Type u} [AddCommGroup M]
   unfold IsModulePseudoCoherent at hM hN ⊢
   rw [pseudoCoherent_iff_all] at hM hN ⊢
   intro m
-  have h := _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_three (m - 1)
+  have h := PseudoCoherence.isPseudoCoherent_of_distinguished_three (m - 1)
     hS.singleTriangle hS.singleTriangle_distinguished (by simpa using hM m) (hN (m - 1))
   rw [sub_add_cancel] at h
   exact h
@@ -83,3 +84,4 @@ end Annihilator
 end StacksDraft.PseudoCoherence
 
 end
+end Stacks

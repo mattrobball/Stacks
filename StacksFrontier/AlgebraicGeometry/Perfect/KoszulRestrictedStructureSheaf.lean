@@ -57,9 +57,10 @@ for the identity morphism of sheaves of rings.
 * [Stacks Project, Tag 08DC](https://stacks.math.columbia.edu/tag/08DC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.ComplexShape Opposite _root_.TopologicalSpace
 open ExtensionByZeroModules Stacks.Cohomology.OpenSubspace
 
 universe u
@@ -185,3 +186,4 @@ end Restrict
 end Koszul.DerivedSystem
 
 end
+end Stacks

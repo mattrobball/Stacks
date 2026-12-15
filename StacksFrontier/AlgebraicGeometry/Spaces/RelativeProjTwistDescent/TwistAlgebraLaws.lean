@@ -46,13 +46,15 @@ comparing the two spellings of the category of `𝒪_P`-modules in it.
 * [Stacks Project, Tag 084D](https://stacks.math.columbia.edu/tag/084D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 universe u m
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (s : RelativeProjSituation.{u, m})
   (Px : Presentation s.site s.base s.containsBase s.space.obj s.space.property)
@@ -150,3 +152,4 @@ theorem twistAlgebraMul_unit (n : ℤ) :
 end AlgebraicGeometry.Space.RelativeProjSituation
 
 end
+end Stacks

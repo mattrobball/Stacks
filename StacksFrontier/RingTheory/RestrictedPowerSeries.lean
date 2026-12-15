@@ -27,6 +27,7 @@ of topologically nilpotent images of the variables.
 * [Stacks Project, Tag 0AL0](https://stacks.math.columbia.edu/tag/0AL0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 section
@@ -987,3 +988,4 @@ end
 end RestrictedPowerSeries
 
 end
+end Stacks

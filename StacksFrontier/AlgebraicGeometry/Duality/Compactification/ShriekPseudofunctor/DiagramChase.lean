@@ -73,7 +73,7 @@ the objects they are needed at.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -85,8 +85,8 @@ namespace Stacks.Duality
 
 section PullbackCocycle
 
-variable {A B C D : Scheme.{u}} [IsNoetherian A] [IsNoetherian B] [IsNoetherian C]
-  [IsNoetherian D]
+variable {A B C D : Scheme.{u}} [AlgebraicGeometry.IsNoetherian A] [AlgebraicGeometry.IsNoetherian B] [AlgebraicGeometry.IsNoetherian C]
+  [AlgebraicGeometry.IsNoetherian D]
 
 /-- The composition formula for derived pullback between Noetherian schemes is the left adjoint
 composition isomorphism of the one for derived direct image. -/
@@ -153,7 +153,7 @@ theorem cocycleShape_app {C₀ C₁ C₂ C₃ : Type*} [Category C₀] [Category
 of morphisms: for `x = j ≫ b` and `j = i ≫ a`, splitting `Lx^*` as `Lb^*` then `Lj^*` and then
 `Lj^*` as `La^*` then `Li^*` is splitting it as `L(a ≫ b)^*` then `Li^*` and then `L(a ≫ b)^*`
 as `Lb^*` then `La^*`. -/
-theorem pbCompN_cocycle_app {A' : Scheme.{u}} [IsNoetherian A'] (i : A' ⟶ A) (a : A ⟶ B)
+theorem pbCompN_cocycle_app {A' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian A'] (i : A' ⟶ A) (a : A ⟶ B)
     (b : B ⟶ C) (j : A' ⟶ B) (x : A' ⟶ C) (hj : j = i ≫ a) (hx : x = j ≫ b)
     (hx' : x = i ≫ a ≫ b) (P : quasiCoherentDerivedCategory C) :
     (pbCongrN hx' ≪≫ (pbCompN i (a ≫ b)).symm).hom.app P ≫ (pb i).map ((pbCompN a b).inv.app P) =
@@ -165,7 +165,7 @@ theorem pbCompN_cocycle_app {A' : Scheme.{u}} [IsNoetherian A'] (i : A' ⟶ A) (
     (pbCongrN_self _) P
 
 /-- The composition formula for derived pullback along equal first factors. -/
-theorem pbCompN_congr_app {A' : Scheme.{u}} [IsNoetherian A'] {j j' : A' ⟶ B} (e : j = j')
+theorem pbCompN_congr_app {A' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian A'] {j j' : A' ⟶ B} (e : j = j')
     (b : B ⟶ C) (e' : j ≫ b = j' ≫ b) (P : quasiCoherentDerivedCategory C) :
     (pbCompN j b).inv.app P ≫ (pbCongrN e).hom.app ((pb b).obj P) =
       (pbCongrN e').hom.app P ≫ (pbCompN j' b).inv.app P := by
@@ -174,7 +174,7 @@ theorem pbCompN_congr_app {A' : Scheme.{u}} [IsNoetherian A'] {j j' : A' ⟶ B} 
   exact (Category.comp_id _).trans (Category.id_comp _).symm
 
 /-- `Stacks.Duality.pbCompN_cocycle_app` as an identity of transformations. -/
-theorem pbCompN_cocycle_nat {A' : Scheme.{u}} [IsNoetherian A'] (i : A' ⟶ A) (a : A ⟶ B)
+theorem pbCompN_cocycle_nat {A' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian A'] (i : A' ⟶ A) (a : A ⟶ B)
     (b : B ⟶ C) (j : A' ⟶ B) (x : A' ⟶ C) (hj : j = i ≫ a) (hx : x = j ≫ b)
     (hx' : x = i ≫ a ≫ b) :
     (pbCongrN hx' ≪≫ (pbCompN i (a ≫ b)).symm).hom ≫ whiskerRight (pbCompN a b).inv (pb i) =
@@ -186,8 +186,8 @@ end PullbackCocycle
 
 section TwistedCoherenceNat
 
-variable {X₁ X₂ Y₁ Y₂ Zs : Scheme.{u}} [IsNoetherian X₁] [IsNoetherian X₂] [IsNoetherian Y₁]
-  [IsNoetherian Y₂] [IsNoetherian Zs]
+variable {X₁ X₂ Y₁ Y₂ Zs : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X₁] [AlgebraicGeometry.IsNoetherian X₂] [AlgebraicGeometry.IsNoetherian Y₁]
+  [AlgebraicGeometry.IsNoetherian Y₂] [AlgebraicGeometry.IsNoetherian Zs]
 
 /-- `Stacks.Duality.compN_square` as an identity of transformations. -/
 theorem compN_square_nat (p₁ : X₁ ⟶ Y₁) (p₂ : X₂ ⟶ Y₂) (e : X₁ ⟶ X₂) (d : Y₁ ⟶ Y₂)

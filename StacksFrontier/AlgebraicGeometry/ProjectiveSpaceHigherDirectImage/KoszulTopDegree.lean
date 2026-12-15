@@ -124,7 +124,7 @@ theorem isZero_push_koszulOver_X (ha : a + ((m + 1 : ℕ) : ℤ) + 1 < 0) (i : �
     IsZero ((push m S q).obj ((koszulOver (m + 1) S a).X i)) := by
   by_cases hi : i < 0 ∨ ((m + 1 : ℕ) : ℤ) + 1 < i
   · exact Functor.map_isZero _ (ProjKoszulOverBase.isZero_koszulOver_X (m + 1) S a i hi)
-  exact Functor.isZero_obj_biproduct (pullPush m S q) (koszulFamily (ULift.{u} ℤ) (m + 1) a i)
+  exact CategoryTheory.Functor.isZero_obj_biproduct (pullPush m S q) (koszulFamily (ULift.{u} ℤ) (m + 1) a i)
     fun _ => isZero_push_twistOver_of_neg m S q hq (by push_cast at hi ⊢; omega)
 
 /-- **Left exactness of `R⁰ f_*`**: the degree-zero higher direct image preserves

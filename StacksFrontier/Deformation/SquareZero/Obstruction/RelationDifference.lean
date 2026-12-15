@@ -55,7 +55,7 @@ public def doubleIsoOfSquare {C : Type*} [Category C] [HasZeroMorphisms C]
 public noncomputable def extOneSourceIso
     {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
     {X Y Z : DerivedCategory C} (e : X ≅ Y) :
-    DerivedCategory.Ext X Z 1 ≃+ DerivedCategory.Ext Y Z 1 where
+    CategoryTheory.DerivedCategory.Ext X Z 1 ≃+ CategoryTheory.DerivedCategory.Ext Y Z 1 where
   toFun f := e.inv ≫ f
   invFun f := e.hom ≫ f
   left_inv f := by simp
@@ -66,7 +66,7 @@ public noncomputable def extOneSourceIso
 public noncomputable def extOneTargetIso
     {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
     {X Y Z : DerivedCategory C} (e : Y ≅ Z) :
-    DerivedCategory.Ext X Y 1 ≃+ DerivedCategory.Ext X Z 1 where
+    CategoryTheory.DerivedCategory.Ext X Y 1 ≃+ CategoryTheory.DerivedCategory.Ext X Z 1 where
   toFun f := f ≫ (shiftFunctor (DerivedCategory C) 1).map e.hom
   invFun f := f ≫ (shiftFunctor (DerivedCategory C) 1).map e.inv
   left_inv f := by simp
@@ -79,7 +79,7 @@ public noncomputable def extOneTargetIso
 public noncomputable def extOneSourceLinearIso (R : Type*) [Ring R]
     {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C] [CategoryTheory.Linear R C]
     {X Y Z : DerivedCategory C} (e : X ≅ Y) :
-    DerivedCategory.Ext X Z 1 ≃ₗ[R] DerivedCategory.Ext Y Z 1 where
+    CategoryTheory.DerivedCategory.Ext X Z 1 ≃ₗ[R] CategoryTheory.DerivedCategory.Ext Y Z 1 where
   __ := extOneSourceIso e
   map_smul' r f := CategoryTheory.Linear.comp_smul _ _ _ e.inv r f
 
@@ -88,7 +88,7 @@ public noncomputable def extOneSourceLinearIso (R : Type*) [Ring R]
 public noncomputable def extOneTargetLinearIso (R : Type*) [Ring R]
     {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C] [CategoryTheory.Linear R C]
     {X Y Z : DerivedCategory C} (e : Y ≅ Z) :
-    DerivedCategory.Ext X Y 1 ≃ₗ[R] DerivedCategory.Ext X Z 1 where
+    CategoryTheory.DerivedCategory.Ext X Y 1 ≃ₗ[R] CategoryTheory.DerivedCategory.Ext X Z 1 where
   __ := extOneTargetIso e
   map_smul' r f := CategoryTheory.Linear.smul_comp _ _ _ r f _
 

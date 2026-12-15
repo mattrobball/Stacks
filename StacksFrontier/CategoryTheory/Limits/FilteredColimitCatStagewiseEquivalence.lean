@@ -54,11 +54,13 @@ product.
 * [Stacks Project, Tag 004A](https://stacks.math.columbia.edu/tag/004A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Cat
+open scoped _root_.CategoryTheory.Cat
 
 universe u v w
 
@@ -197,3 +199,4 @@ end Stagewise
 end CategoryTheory.Cat
 
 end
+end Stacks

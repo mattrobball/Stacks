@@ -51,16 +51,18 @@ through `AlgebraicGeometry.Space.coordinateProjectionUnivIso`.
 * [Stacks Project, Tag 0AEM](https://stacks.math.columbia.edu/tag/0AEM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k] (B : BigFppfSite.{u})
-  (hk : B.Contains (Spec (CommRingCat.of k)))
+  (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k)))
 
 /-! ### Projections between the powers indexed by nested subsets of the coordinates -/
 
@@ -113,26 +115,26 @@ The recursion is on `I` ordered by strict inclusion, and the projections met alo
 compose to a single one by
 `AlgebraicGeometry.Space.subsetProjection_comp_subsetProjection`. -/
 theorem exists_subsetProjection_finite_fibres_of_contraction_step {n : ℕ}
-    {Z : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
+    {Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
     (step : ∀ (I : Finset (Fin n)) (g : projectiveLinePower k B hk I ⟶ Z),
-      (¬ ∀ y : points B (Spec (CommRingCat.of k)) hk Z,
-        {x : points B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) |
-          pointsMap B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) g x =
+      (¬ ∀ y : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z,
+        {x : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) |
+          pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) g x =
             y}.Finite) →
       ∃ (J : Finset (Fin n)) (hJI : J ⊆ I), J ≠ I ∧
         ∃ g' : projectiveLinePower k B hk J ⟶ Z, g = subsetProjection k B hk hJI ≫ g')
     (I : Finset (Fin n)) (g : projectiveLinePower k B hk I ⟶ Z) :
     ∃ (J : Finset (Fin n)) (hJI : J ⊆ I) (g' : projectiveLinePower k B hk J ⟶ Z),
       g = subsetProjection k B hk hJI ≫ g' ∧
-        ∀ y : points B (Spec (CommRingCat.of k)) hk Z,
-          {x : points B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk J) |
-            pointsMap B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk J) g' x =
+        ∀ y : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z,
+          {x : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk J) |
+            pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk J) g' x =
               y}.Finite := by
   induction I using Finset.strongInduction with
   | _ I ih =>
-    by_cases hfin : ∀ y : points B (Spec (CommRingCat.of k)) hk Z,
-        {x : points B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) |
-          pointsMap B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) g x =
+    by_cases hfin : ∀ y : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z,
+        {x : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) |
+          pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) g x =
             y}.Finite
     · exact ⟨I, subset_rfl, g, by rw [subsetProjection_rfl, Category.id_comp], hfin⟩
     · obtain ⟨J, hJI, hJne, g', hg'⟩ := step I g hfin
@@ -152,20 +154,20 @@ This is the iteration started at the full set of coordinates: the projection ont
 is an isomorphism (`AlgebraicGeometry.Space.coordinateProjectionUnivIso`), so the morphism to
 start from is the given one composed with its inverse. -/
 theorem exists_coordinateProjection_finite_fibres_of_contraction_step {n : ℕ}
-    {Z : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
+    {Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
     (step : ∀ (I : Finset (Fin n)) (g : projectiveLinePower k B hk I ⟶ Z),
-      (¬ ∀ y : points B (Spec (CommRingCat.of k)) hk Z,
-        {x : points B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) |
-          pointsMap B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) g x =
+      (¬ ∀ y : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z,
+        {x : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) |
+          pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) g x =
             y}.Finite) →
       ∃ (J : Finset (Fin n)) (hJI : J ⊆ I), J ≠ I ∧
         ∃ g' : projectiveLinePower k B hk J ⟶ Z, g = subsetProjection k B hk hJI ≫ g')
     (w : projectiveLinePower k B hk (Fin n) ⟶ Z) :
     ∃ (I : Finset (Fin n)) (g : projectiveLinePower k B hk I ⟶ Z),
       w = coordinateProjection k B hk n I ≫ g ∧
-        ∀ y : points B (Spec (CommRingCat.of k)) hk Z,
-          {x : points B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) |
-            pointsMap B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) g x =
+        ∀ y : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z,
+          {x : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) |
+            pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) g x =
               y}.Finite := by
   obtain ⟨J, hJ, g, hg, hfib⟩ :=
     exists_subsetProjection_finite_fibres_of_contraction_step step Finset.univ
@@ -182,3 +184,4 @@ theorem exists_coordinateProjection_finite_fibres_of_contraction_step {n : ℕ}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

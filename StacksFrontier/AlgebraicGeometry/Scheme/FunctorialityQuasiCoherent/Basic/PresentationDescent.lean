@@ -23,21 +23,22 @@ pullback along an open immersion transport `IsLocalizedModule` across ring isomo
 * [Stacks Project, Tag 01LC](https://stacks.math.columbia.edu/tag/01LC)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
-open CategoryTheory
-open AlgebraicGeometry
+open _root_.CategoryTheory
+open _root_.AlgebraicGeometry
 
 universe u
 
 
 namespace AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 /-! ## Supplementary results — basic-open presentation descent (the affine keystone)
 
@@ -70,9 +71,10 @@ is -/
 
 section BasicOpenPresentationDescent
 
-open CategoryTheory Limits TopologicalSpace Topology
+open _root_.CategoryTheory Limits TopologicalSpace _root_.Topology
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}}
 
@@ -899,3 +901,5 @@ end Scheme.Modules
 end BasicOpenPresentationDescent
 
 end AlgebraicGeometry
+end
+end Stacks

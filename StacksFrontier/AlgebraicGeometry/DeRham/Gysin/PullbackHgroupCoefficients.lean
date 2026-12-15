@@ -47,7 +47,7 @@ morphisms are stated for classes of morphisms of complexes.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.UnderlyingAbelianSheaf Stacks.Cohomology.OpenSubspace
 open Stacks.DeRham.CohomologicalGysin Stacks.DeRham.GysinCohomologyDeRham
@@ -497,7 +497,7 @@ theorem coefficientSingleMap_eq (a : ℤ) (A : RModules X.toRingedSpace) :
           ((DerivedCategory.singleFunctor _ a).map (𝟙 _) ≫
             (DerivedCategory.singleFunctorIsoCompQh (RModules (inverseImageBase f)) a).hom.app
               ((modulePushforward (toInverseImageBase f)).obj A) ≫
-            DerivedCategory.Qh.map ((Functor.mapHomotopyCategorySingleFunctor
+            DerivedCategory.Qh.map ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor
               (modulePushforward (toInverseImageBase f)) a).inv.app A)) ≫
         coefficientLerayMap f
             ((HomotopyCategory.singleFunctor (RModules X.toRingedSpace) a).obj A) ≫
@@ -584,7 +584,7 @@ private lemma mapDerivedCategory_map_comp_mapDerivedCategoryFactorsh_hom_app_of_
     F.mapDerivedCategory.map
         ((DerivedCategory.singleFunctor C n).map (𝟙 (P.obj M)) ≫
           (DerivedCategory.singleFunctorIsoCompQh C n).hom.app (P.obj M) ≫
-          DerivedCategory.Qh.map ((P.mapHomotopyCategorySingleFunctor n).inv.app M)) ≫
+          DerivedCategory.Qh.map (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor P n)).inv.app M)) ≫
       F.mapDerivedCategoryFactorsh.hom.app
           ((P.mapHomotopyCategory (ComplexShape.up ℤ)).obj
             ((HomotopyCategory.singleFunctor C₁ n).obj M)) =
@@ -596,13 +596,13 @@ private lemma mapDerivedCategory_map_comp_mapDerivedCategoryFactorsh_hom_app_of_
   have h1 := mapDerivedCategorySingleFunctor_hom_app_comp_singleFunctorIsoCompQh_of_degree F n
     (P.obj M)
   have hN := F.mapDerivedCategoryFactorsh.hom.naturality
-    ((P.mapHomotopyCategorySingleFunctor n).inv.app M)
+    (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor P n)).inv.app M)
   dsimp only [Functor.comp_map] at hN
   have hq : (HomotopyCategory.quotient A (ComplexShape.up ℤ)).map
         ((HomologicalComplex.singleMapHomologicalComplex F (ComplexShape.up ℤ) n).inv.app
           (P.obj M)) ≫
       (F.mapHomotopyCategory (ComplexShape.up ℤ)).map
-        ((P.mapHomotopyCategorySingleFunctor n).inv.app M) =
+        (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor P n)).inv.app M) =
       (HomotopyCategory.quotient A (ComplexShape.up ℤ)).map
         ((HomologicalComplex.singleMapHomologicalComplex (P ⋙ F)
           (ComplexShape.up ℤ) n).inv.app M) := by
@@ -612,10 +612,10 @@ private lemma mapDerivedCategory_map_comp_mapDerivedCategoryFactorsh_hom_app_of_
   have hσ : F.mapDerivedCategory.map
         ((DerivedCategory.singleFunctor C n).map (𝟙 (P.obj M)) ≫
           (DerivedCategory.singleFunctorIsoCompQh C n).hom.app (P.obj M) ≫
-          DerivedCategory.Qh.map ((P.mapHomotopyCategorySingleFunctor n).inv.app M)) =
+          DerivedCategory.Qh.map (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor P n)).inv.app M)) =
       F.mapDerivedCategory.map ((DerivedCategory.singleFunctorIsoCompQh C n).hom.app (P.obj M)) ≫
         F.mapDerivedCategory.map
-          (DerivedCategory.Qh.map ((P.mapHomotopyCategorySingleFunctor n).inv.app M)) := by
+          (DerivedCategory.Qh.map (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor P n)).inv.app M)) := by
     rw [CategoryTheory.Functor.map_id, Category.id_comp, Functor.map_comp]
   exact rho_chase_left _ _ _ _ _ _ _ _ _ _ _ hσ hN h1
     (((DerivedCategory.Qh (C := A)).map_comp _ _).symm.trans
@@ -640,7 +640,7 @@ theorem forgetSingle_coefficient (a : ℤ) (A : RModules X.toRingedSpace) :
         ((DerivedCategory.singleFunctor _ a).map (𝟙 _) ≫
           (DerivedCategory.singleFunctorIsoCompQh (RModules (inverseImageBase f)) a).hom.app
             ((modulePushforward (toInverseImageBase f)).obj A) ≫
-          DerivedCategory.Qh.map ((Functor.mapHomotopyCategorySingleFunctor
+          DerivedCategory.Qh.map ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor
             (modulePushforward (toInverseImageBase f)) a).inv.app A)) ≫
       (forgetModules (inverseImageBase f)).mapDerivedCategoryFactorsh.hom.app
           (((modulePushforward (toInverseImageBase f)).mapHomotopyCategory (ComplexShape.up ℤ)).obj
@@ -694,7 +694,7 @@ theorem coefficientSingleMap_eq_forget (a : ℤ) (A : RModules X.toRingedSpace) 
     ((DerivedCategory.singleFunctor _ a).map (𝟙 _) ≫
       (DerivedCategory.singleFunctorIsoCompQh (RModules (inverseImageBase f)) a).hom.app
         ((modulePushforward (toInverseImageBase f)).obj A) ≫
-      DerivedCategory.Qh.map ((Functor.mapHomotopyCategorySingleFunctor
+      DerivedCategory.Qh.map ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor
         (modulePushforward (toInverseImageBase f)) a).inv.app A))
   have hs2 := (globalSectionsForgetIso X.toRingedSpace).inv.naturality
     ((DerivedCategory.singleFunctorIsoCompQh (RModules X.toRingedSpace) a).inv.app A)

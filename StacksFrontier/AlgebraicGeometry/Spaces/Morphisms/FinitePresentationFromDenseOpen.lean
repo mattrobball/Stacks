@@ -112,17 +112,19 @@ and is made a local instance here.
 * [Stacks Project, Tag 05VV](https://stacks.math.columbia.edu/tag/05VV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The open subscheme of a chart cut out by an open subspace -/
 
@@ -167,7 +169,7 @@ private theorem range_pointsMap_preimage {Z W : (BigFppfOver B S hS)ᵒᵖ ⥤ T
     rw [← pointsMap_comp_apply, ← pointsMap_comp_apply, Subfunctor.fromPreimage_ι]
   · rintro x ⟨w, hw⟩
     obtain ⟨z, -, hz⟩ :=
-      exists_points_of_isPullback B S hS (Subfunctor.isPullback_preimage p V) w x hw
+      exists_points_of_isPullback B S hS (CategoryTheory.Subfunctor.isPullback_preimage p V) w x hw
     exact ⟨z, hz⟩
 
 /-- The map on points of the morphism of the site representing the inverse image of an open
@@ -209,7 +211,7 @@ theorem opensRange_snd_eq_chartOpenOfOpenSubspace (V : Subfunctor X)
     rw [← image_pointsToScheme_range, range_pointsMap_yoneda_snd B S hS V hV U,
       range_pointsMap_preimage B S hS U.obj.hom V]
   refine TopologicalSpace.Opens.ext (Set.ext fun u => ?_)
-  rw [Scheme.Hom.coe_opensRange, hset, SetLike.mem_coe, mem_chartOpenOfOpenSubspace_iff]
+  rw [AlgebraicGeometry.Scheme.Hom.coe_opensRange, hset, SetLike.mem_coe, mem_chartOpenOfOpenSubspace_iff]
   refine ⟨?_, fun hu => ⟨(pointsEquivScheme B S hS U.obj.left).symm u, hu,
     (pointsEquivScheme B S hS U.obj.left).apply_symm_apply u⟩⟩
   rintro ⟨w, hw, rfl⟩
@@ -301,7 +303,7 @@ abbrev IsFinitePresentationOverOpenOnCharts (hX : IsAlgebraicSpace B S hS X) (f 
     (F : Modules.{u, u} B S hS X hX) (V : Subfunctor Y)
     (hV : IsOpenSubspace B S hS V) : Prop :=
   ∀ d : ChartDiagram B S hS X Y f,
-    ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map d.g ⁻¹ᵁ
+    ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map d.g ⁻¹ᵁ
         chartOpenOfOpenSubspace B S hS V hV d.V).ι).obj
       (chartModule B S hS hX F d.U)).IsFinitePresentation
 
@@ -322,7 +324,7 @@ theorem isSchemeTheoreticallyDenseOnCharts_of_isSchemeTheoreticallyDense (V : Su
     (hV : IsOpenSubspace B S hS V) (hdense : IsSchemeTheoreticallyDense B S hS V) :
     IsSchemeTheoreticallyDenseOnCharts B S hS V hV := by
   intro W
-  have hdom : ∀ W' : SmallEtale B S hS Y, IsSchemeTheoreticallyDominant
+  have hdom : ∀ W' : SmallEtale B S hS Y, AlgebraicGeometry.IsSchemeTheoreticallyDominant
       ((BigFppfOver.toScheme B S hS).map (hV.2.rep.snd W'.obj.hom)) := fun W' =>
     (schemeTheoreticImageSubfunctor_preimage_eq_top_iff B S hS hV.2 W'.obj.hom).mp
       ((isSchemeTheoreticallyDense_iff_forall_chart B S hS V).mp hdense W')
@@ -337,11 +339,11 @@ theorem isSchemeTheoreticallyDenseOnCharts_of_isSchemeTheoreticallyDense (V : Su
 with a compact open is the image of the inverse image of that open, which is compact because the
 morphism is quasi-compact. -/
 @[ega "IV 1.2.7" "partial"]
-private theorem isRetrocompact_opensRange_of_quasiCompact {A Z : Scheme.{u}} (g : A ⟶ Z)
+private theorem isRetrocompact_opensRange_of_quasiCompact {A Z : AlgebraicGeometry.Scheme.{u}} (g : A ⟶ Z)
     [AlgebraicGeometry.IsOpenImmersion g] [AlgebraicGeometry.QuasiCompact g] :
     IsRetrocompact (g.opensRange : Set Z) := by
   intro P hPcompact hPopen
-  rw [Scheme.Hom.coe_opensRange, Set.inter_comm, ← Set.image_preimage_eq_inter_range]
+  rw [AlgebraicGeometry.Scheme.Hom.coe_opensRange, Set.inter_comm, ← Set.image_preimage_eq_inter_range]
   exact (AlgebraicGeometry.QuasiCompact.isCompact_preimage P hPopen hPcompact).image
     (by fun_prop)
 
@@ -452,3 +454,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

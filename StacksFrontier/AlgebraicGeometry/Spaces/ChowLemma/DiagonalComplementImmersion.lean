@@ -53,15 +53,17 @@ with quasi-compactness of the fibre power.
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- **The morphism from the complement of the diagonals into the finite fibre power over the
@@ -89,10 +91,10 @@ theorem isImmersion_diagonalComplementToOverProdObj (W : BigFppfOver B S hS)
     _root_.AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map
       (diagonalComplementToOverProdObj B S hS X W c hc hsep (n + 1) V e Y j)) := by
   refine (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-    (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}) _).1 ?_
+    (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) _).1 ?_
   have hj' : ∀ i, IsImmersion B S hS (yoneda.map (j i)) := fun i ↦
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-      (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}) (j i)).2 (hj i)
+      (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (j i)).2 (hj i)
   obtain ⟨Φ, hΦ, hΦc⟩ := exists_isImmersion_selfProdOverBase B S hS X hT hXsep
     (chartObj B S hS X W c hc) n (fun i ↦ yoneda.obj (Y i)) (fun i ↦ yoneda.map (j i)) hj'
   have hι := isOpenImmersion_diagonalComplementObjι B S hS X W c hc hsep (n + 1) V e
@@ -131,3 +133,4 @@ theorem isImmersion_diagonalComplementToOverProdObj (W : BigFppfOver B S hS)
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

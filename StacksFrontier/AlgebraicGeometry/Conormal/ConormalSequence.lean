@@ -67,7 +67,7 @@ identification of all three conormal sheaves together with the local-to-global c
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction 
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry AlgebraicGeometry.RingedSpace
 open Stacks.ClosedImmersion
 

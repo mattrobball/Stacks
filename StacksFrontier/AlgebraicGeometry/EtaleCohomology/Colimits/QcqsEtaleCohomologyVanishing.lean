@@ -41,8 +41,8 @@ Tags covered: none.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -52,7 +52,7 @@ universe v u
 
 namespace Stacks.EtaleCohomology.QcqsLimitCohomology
 
-open AlgebraicGeometry Stacks.EtaleCohomology.AffineLimitCohomology
+open _root_.AlgebraicGeometry Stacks.EtaleCohomology.AffineLimitCohomology
 open CategoryTheory.Sites.InverseSystem
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]

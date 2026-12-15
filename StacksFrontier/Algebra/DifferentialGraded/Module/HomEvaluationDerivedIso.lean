@@ -76,13 +76,15 @@ differential graded category live in the universe of the base ring, which for `C
   [Tag 09LE](https://stacks.math.columbia.edu/tag/09LE), the functor `Hom(K, -)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v w u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 section Preadditive
 
@@ -172,3 +174,4 @@ end Beta
 end CochainComplex
 
 end
+end Stacks

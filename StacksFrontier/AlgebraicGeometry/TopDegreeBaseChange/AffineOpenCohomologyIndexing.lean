@@ -95,7 +95,7 @@ abbrev affineOpenCohomologyNat {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (F
     (d : ℕ) : ModuleCat Γ(Y, V) :=
   (ModuleCat.restrictScalars (Scheme.Opens.topIso V).inv.hom).obj
     ((ModuleCat.restrictScalars (f ∣_ V).appTop.hom).obj
-      (((moduleGlobalSections (f ⁻¹ᵁ V : Scheme)).rightDerived d).obj
+      (((Cohomology.AffineBase.moduleGlobalSections (f ⁻¹ᵁ V : Scheme)).rightDerived d).obj
         ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F)))
 
 /-- **The two indexings of the cohomology over an affine open of the target agree.** This is
@@ -107,7 +107,7 @@ def affineOpenCohomologyNatIso {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (F
   (ModuleCat.restrictScalars (Scheme.Opens.topIso V).inv.hom).mapIso
     ((ModuleCat.restrictScalars (f ∣_ V).appTop.hom).mapIso
       ((Stacks.DerivedIndexing.rightDerivedIso
-          (moduleGlobalSections (f ⁻¹ᵁ V : Scheme)) d).app
+          (Cohomology.AffineBase.moduleGlobalSections (f ⁻¹ᵁ V : Scheme)) d).app
         ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F)))
 
 end Stacks.AlgebraicGeometry.TopDegreeBaseChange
@@ -121,10 +121,10 @@ an affine scheme `Z` and a morphism `g : P ⟶ Z`, read as a scheme over `Spec �
 `Scheme.ΓSpecIso` it is built from cancels against
 `AlgebraicGeometry.Scheme.toSpecΓ_appTop`. -/
 theorem baseRingToSections_isoSpec_top {P Z : Scheme.{u}} [IsAffine Z] (g : P ⟶ Z) :
-    baseRingToSections Γ(Z, ⊤) (Over.mk (g ≫ Z.isoSpec.hom)) (op ⊤) = g.appTop.hom := by
+    AlgebraicGeometry.baseRingToSections Γ(Z, ⊤) (Over.mk (g ≫ Z.isoSpec.hom)) (op ⊤) = g.appTop.hom := by
   ext r
   simp only [CommRingCat.of_carrier, Scheme.isoSpec, asIso_hom, Over.mk_left, sheafCompose_obj_obj,
-    Functor.comp_obj, CommRingCat.forgetToRingCat_obj, baseRingToSections, Over.mk_hom,
+    Functor.comp_obj, CommRingCat.forgetToRingCat_obj, AlgebraicGeometry.baseRingToSections, Over.mk_hom,
     Scheme.Hom.comp_app, TopologicalSpace.Opens.map_top, Scheme.toSpecΓ_appTop, cancelIso,
     Functor.comp_map, RingCat.hom_comp, CommRingCat.forgetToRingCat_map_hom, RingHom.coe_comp,
     Function.comp_apply]

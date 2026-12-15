@@ -54,17 +54,19 @@ hand, is injectivity on every group of sections — equivalently local injectivi
 * [Stacks Project, Tag 04FT](https://stacks.math.columbia.edu/tag/04FT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F G : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
 
 private theorem ulift_map_eq_zero_iff
@@ -90,7 +92,7 @@ public theorem etaleGerm_ulift_eq_zero_iff_mem_zeroOpen (t : GeometricPoint S)
     refine (map_eq_zero_iff_range_subset_zeroOpen B S hS F W a W' j).1
       ((ulift_map_eq_zero_iff B S hS F.obj j.op a).1 hzero) ⟨q'.val.base default, ?_⟩
     have hcomp : q'.val ≫ (SmallEtale.toScheme B S hS).map j = q.val := congrArg Subtype.val hq
-    simpa only [Scheme.Hom.comp_apply] using
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using
       congrArg (fun k : t.source ⟶ (SmallEtale.toScheme B S hS).obj W => k default) hcomp
   · intro hmem
     refine (etaleGerm_eq_zero_iff B S hS t
@@ -143,7 +145,7 @@ public theorem supportSheaf_eq_iUnion_image_supportSection :
     obtain ⟨W, q, a, ha⟩ :=
       (not_isZero_etaleStalk_iff_exists_mem_supportSection B S hS F t).1 hnz
     refine ⟨W, a, q.val.base default, ha, ?_⟩
-    simpa only [Scheme.Hom.comp_apply] using
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using
       (congrArg (fun m : t.source ⟶ S => m default) q.property).trans htx
   · rintro ⟨U, a, y, hy, hyx⟩
     have hp : ((GeometricPoint.ofPoint ((SmallEtale.toScheme B S hS).obj U) y).hom).base
@@ -154,7 +156,7 @@ public theorem supportSheaf_eq_iUnion_image_supportSection :
         ⟨U, ⟨_, rfl⟩, a, by rwa [hp]⟩⟩
     change ((GeometricPoint.ofPoint ((SmallEtale.toScheme B S hS).obj U) y).hom ≫
       B.inclusion.map U.obj.hom) default = x
-    rwa [Scheme.Hom.comp_apply, hp]
+    rwa [AlgebraicGeometry.Scheme.Hom.comp_apply, hp]
 
 /-- **Stacks 04FT, part (5).** If a map of abelian sheaves on the small étale site is surjective,
 that is locally surjective, then the support of its target is contained in the support of its
@@ -268,3 +270,4 @@ public theorem isClosed_supportSection_and_supportSheaf_eq_iUnion_image_supportS
 end AlgebraicGeometry
 
 end
+end Stacks

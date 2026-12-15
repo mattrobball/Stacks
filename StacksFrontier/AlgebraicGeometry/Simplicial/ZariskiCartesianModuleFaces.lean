@@ -149,7 +149,7 @@ variable {n m l : SimplexCategoryᵒᵖ}
 
 /-- The comparison of the two composite direct images of modules attached to a composite of
 maps of simplicial degrees: `(X φ)_* ∘ (X ψ)_* ≅ (X (φ ≫ ψ))_*`. -/
-public noncomputable def componentPushforwardCompIso (X : SimplicialObject Scheme.{u})
+public noncomputable def _root_.Stacks.AlgebraicGeometry.SimplicialScheme.componentPushforwardCompIso (X : SimplicialObject Scheme.{u})
     (φ : n ⟶ m) (ψ : m ⟶ l) :
     Scheme.Modules.pushforward (X.map φ) ⋙ Scheme.Modules.pushforward (X.map ψ) ≅
       Scheme.Modules.pushforward (X.map (φ ≫ ψ)) :=
@@ -158,7 +158,7 @@ public noncomputable def componentPushforwardCompIso (X : SimplicialObject Schem
 
 /-- The identification of the direct image of modules along the identity map of simplicial
 degrees with the identity functor. -/
-public noncomputable def componentPushforwardIdIso (X : SimplicialObject Scheme.{u})
+public noncomputable def _root_.Stacks.AlgebraicGeometry.SimplicialScheme.componentPushforwardIdIso (X : SimplicialObject Scheme.{u})
     (n : SimplexCategoryᵒᵖ) :
     𝟭 (X.obj n).Modules ≅ Scheme.Modules.pushforward (X.map (𝟙 n)) :=
   (Scheme.Modules.pushforwardCongr (X.map_id n) ≪≫
@@ -167,44 +167,44 @@ public noncomputable def componentPushforwardIdIso (X : SimplicialObject Scheme.
 /-- **The pullback compositor of Stacks 09WE for a simplicial scheme.** The isomorphism
 `(X (φ ≫ ψ))^* ≅ (X ψ)^* ⋙ (X φ)^*` of left adjoints attached to the comparison
 `componentPushforwardCompIso` of direct images. -/
-public noncomputable def componentPullbackCompIso (X : SimplicialObject Scheme.{u})
+public noncomputable def _root_.Stacks.AlgebraicGeometry.SimplicialScheme.componentPullbackCompIso (X : SimplicialObject Scheme.{u})
     (φ : n ⟶ m) (ψ : m ⟶ l) :
     Scheme.Modules.pullback (X.map (φ ≫ ψ)) ≅
       Scheme.Modules.pullback (X.map ψ) ⋙ Scheme.Modules.pullback (X.map φ) :=
   Adjunction.leftAdjointUniq
     ((Scheme.Modules.pullbackPushforwardAdjunction (X.map (φ ≫ ψ))).ofNatIsoRight
-      (componentPushforwardCompIso X φ ψ).symm)
+      (Stacks.AlgebraicGeometry.SimplicialScheme.componentPushforwardCompIso X φ ψ).symm)
     ((Scheme.Modules.pullbackPushforwardAdjunction (X.map ψ)).comp
       (Scheme.Modules.pullbackPushforwardAdjunction (X.map φ)))
 
 /-- **The cocycle law for the direct transition, for the total Zariski site.** The direct
 transition attached to a composite of maps of simplicial degrees is the composite of the two
 direct transitions, compared by the comparison of composite direct images. -/
-public theorem componentModuleDirectTransition_comp (X : SimplicialObject Scheme.{u})
-    (φ : n ⟶ m) (ψ : m ⟶ l) (F : Modules X) :
-    ((componentModuleDirectTransition X ψ).app F ≫
+public theorem _root_.Stacks.AlgebraicGeometry.SimplicialScheme.componentModuleDirectTransition_comp (X : SimplicialObject Scheme.{u})
+    (φ : n ⟶ m) (ψ : m ⟶ l) (F : Stacks.AlgebraicGeometry.SimplicialScheme.Modules X) :
+    ((Stacks.AlgebraicGeometry.SimplicialScheme.componentModuleDirectTransition X ψ).app F ≫
         (Scheme.Modules.pushforward (X.map ψ)).map
-          ((componentModuleDirectTransition X φ).app F)) ≫
-      (componentPushforwardCompIso X φ ψ).hom.app ((componentModule X n).obj F) =
-      (componentModuleDirectTransition X (φ ≫ ψ)).app F := by
+          ((Stacks.AlgebraicGeometry.SimplicialScheme.componentModuleDirectTransition X φ).app F)) ≫
+      (Stacks.AlgebraicGeometry.SimplicialScheme.componentPushforwardCompIso X φ ψ).hom.app ((Stacks.AlgebraicGeometry.SimplicialScheme.componentModule X n).obj F) =
+      (Stacks.AlgebraicGeometry.SimplicialScheme.componentModuleDirectTransition X (φ ≫ ψ)).app F := by
   ext W x
   simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.pushforward_map_app,
-    componentPushforwardCompIso, Iso.trans_hom, NatTrans.comp_app,
+    Stacks.AlgebraicGeometry.SimplicialScheme.componentPushforwardCompIso, Iso.trans_hom, NatTrans.comp_app,
     Scheme.Modules.pushforwardComp_hom_app_app, Scheme.Modules.pushforwardCongr_hom_app_app]
   have e : X.map (φ ≫ ψ) ⁻¹ᵁ W = (X.map φ ≫ X.map ψ) ⁻¹ᵁ W :=
     congrArg (fun k : X.obj n ⟶ X.obj l => k ⁻¹ᵁ W) (X.map_comp φ ψ)
-  change (F.val.presheaf.map ((levelFunctor (zariskiSpace X) n).map (eqToHom e)).op)
-      ((F.val.presheaf.map (SimplicialSheafSystem.transitionHom (X := zariskiSpace X) φ
-          ((Opens.map ((zariskiSpace X).map ψ)).obj W)).op)
+  change (F.val.presheaf.map ((levelFunctor (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiSpace X) n).map (eqToHom e)).op)
+      ((F.val.presheaf.map (SimplicialSheafSystem.transitionHom (X := Stacks.AlgebraicGeometry.SimplicialScheme.zariskiSpace X) φ
+          ((Opens.map ((Stacks.AlgebraicGeometry.SimplicialScheme.zariskiSpace X).map ψ)).obj W)).op)
         ((F.val.presheaf.map
-          (SimplicialSheafSystem.transitionHom (X := zariskiSpace X) ψ W).op) x)) =
+          (SimplicialSheafSystem.transitionHom (X := Stacks.AlgebraicGeometry.SimplicialScheme.zariskiSpace X) ψ W).op) x)) =
     (F.val.presheaf.map
-      (SimplicialSheafSystem.transitionHom (X := zariskiSpace X) (φ ≫ ψ) W).op) x
-  have key : SimplicialSheafSystem.transitionHom (X := zariskiSpace X) (φ ≫ ψ) W =
-      (levelFunctor (zariskiSpace X) n).map (eqToHom e) ≫
-        SimplicialSheafSystem.transitionHom (X := zariskiSpace X) φ
-            ((Opens.map ((zariskiSpace X).map ψ)).obj W) ≫
-          SimplicialSheafSystem.transitionHom (X := zariskiSpace X) ψ W := by
+      (SimplicialSheafSystem.transitionHom (X := Stacks.AlgebraicGeometry.SimplicialScheme.zariskiSpace X) (φ ≫ ψ) W).op) x
+  have key : SimplicialSheafSystem.transitionHom (X := Stacks.AlgebraicGeometry.SimplicialScheme.zariskiSpace X) (φ ≫ ψ) W =
+      (levelFunctor (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiSpace X) n).map (eqToHom e) ≫
+        SimplicialSheafSystem.transitionHom (X := Stacks.AlgebraicGeometry.SimplicialScheme.zariskiSpace X) φ
+            ((Opens.map ((Stacks.AlgebraicGeometry.SimplicialScheme.zariskiSpace X).map ψ)).obj W) ≫
+          SimplicialSheafSystem.transitionHom (X := Stacks.AlgebraicGeometry.SimplicialScheme.zariskiSpace X) ψ W := by
     apply SimplicialOpen.Hom.ext
     change φ ≫ ψ = (𝟙 n) ≫ φ ≫ ψ
     simp
@@ -213,21 +213,21 @@ public theorem componentModuleDirectTransition_comp (X : SimplicialObject Scheme
 /-- **The identity law for the direct transition, for the total Zariski site.** The direct
 transition attached to the identity map of simplicial degrees is the comparison of the direct
 image along `X (𝟙 n)` with the identity functor. -/
-public theorem componentModuleDirectTransition_id (X : SimplicialObject Scheme.{u})
-    (n : SimplexCategoryᵒᵖ) (F : Modules X) :
-    (componentPushforwardIdIso X n).hom.app ((componentModule X n).obj F) =
-      (componentModuleDirectTransition X (𝟙 n)).app F := by
+public theorem _root_.Stacks.AlgebraicGeometry.SimplicialScheme.componentModuleDirectTransition_id (X : SimplicialObject Scheme.{u})
+    (n : SimplexCategoryᵒᵖ) (F : Stacks.AlgebraicGeometry.SimplicialScheme.Modules X) :
+    (Stacks.AlgebraicGeometry.SimplicialScheme.componentPushforwardIdIso X n).hom.app ((Stacks.AlgebraicGeometry.SimplicialScheme.componentModule X n).obj F) =
+      (Stacks.AlgebraicGeometry.SimplicialScheme.componentModuleDirectTransition X (𝟙 n)).app F := by
   ext W x
-  simp only [componentPushforwardIdIso, Iso.symm_hom, Iso.trans_inv, NatTrans.comp_app,
+  simp only [Stacks.AlgebraicGeometry.SimplicialScheme.componentPushforwardIdIso, Iso.symm_hom, Iso.trans_inv, NatTrans.comp_app,
     Scheme.Modules.Hom.comp_app, Scheme.Modules.pushforwardId_inv_app_app,
     Scheme.Modules.pushforwardCongr_inv_app_app]
   have e : X.map (𝟙 n) ⁻¹ᵁ W = 𝟙 (X.obj n) ⁻¹ᵁ W :=
     congrArg (fun k : X.obj n ⟶ X.obj n => k ⁻¹ᵁ W) (X.map_id n)
-  change (F.val.presheaf.map ((levelFunctor (zariskiSpace X) n).map (eqToHom e)).op) x =
+  change (F.val.presheaf.map ((levelFunctor (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiSpace X) n).map (eqToHom e)).op) x =
     (F.val.presheaf.map
-      (SimplicialSheafSystem.transitionHom (X := zariskiSpace X) (𝟙 n) W).op) x
-  have key : SimplicialSheafSystem.transitionHom (X := zariskiSpace X) (𝟙 n) W =
-      (levelFunctor (zariskiSpace X) n).map (eqToHom e) := by
+      (SimplicialSheafSystem.transitionHom (X := Stacks.AlgebraicGeometry.SimplicialScheme.zariskiSpace X) (𝟙 n) W).op) x
+  have key : SimplicialSheafSystem.transitionHom (X := Stacks.AlgebraicGeometry.SimplicialScheme.zariskiSpace X) (𝟙 n) W =
+      (levelFunctor (Stacks.AlgebraicGeometry.SimplicialScheme.zariskiSpace X) n).map (eqToHom e) := by
     apply SimplicialOpen.Hom.ext
     rfl
   rw [key]
@@ -236,40 +236,40 @@ public theorem componentModuleDirectTransition_id (X : SimplicialObject Scheme.{
 /-- **The cocycle law for the transition of Stacks 09WF, for the total Zariski site.** The
 transition attached to a composite of maps of simplicial degrees is the composite of the two
 transitions, preceded by the pullback compositor. -/
-public theorem componentModuleTransition_comp (X : SimplicialObject Scheme.{u})
-    (φ : n ⟶ m) (ψ : m ⟶ l) (F : Modules X) :
-    componentModuleTransition X (φ ≫ ψ) F =
-      (componentPullbackCompIso X φ ψ).hom.app ((componentModule X l).obj F) ≫
-        (Scheme.Modules.pullback (X.map φ)).map (componentModuleTransition X ψ F) ≫
-          componentModuleTransition X φ F :=
+public theorem _root_.Stacks.AlgebraicGeometry.SimplicialScheme.componentModuleTransition_comp (X : SimplicialObject Scheme.{u})
+    (φ : n ⟶ m) (ψ : m ⟶ l) (F : Stacks.AlgebraicGeometry.SimplicialScheme.Modules X) :
+    Stacks.AlgebraicGeometry.SimplicialScheme.componentModuleTransition X (φ ≫ ψ) F =
+      (Stacks.AlgebraicGeometry.SimplicialScheme.componentPullbackCompIso X φ ψ).hom.app ((Stacks.AlgebraicGeometry.SimplicialScheme.componentModule X l).obj F) ≫
+        (Scheme.Modules.pullback (X.map φ)).map (Stacks.AlgebraicGeometry.SimplicialScheme.componentModuleTransition X ψ F) ≫
+          Stacks.AlgebraicGeometry.SimplicialScheme.componentModuleTransition X φ F :=
   Stacks.CategoryTheory.homEquiv_symm_comp
     (Scheme.Modules.pullbackPushforwardAdjunction (X.map ψ))
     (Scheme.Modules.pullbackPushforwardAdjunction (X.map φ))
     (Scheme.Modules.pullbackPushforwardAdjunction (X.map (φ ≫ ψ)))
-    (componentPushforwardCompIso X φ ψ) ((componentModuleDirectTransition X ψ).app F)
-    ((componentModuleDirectTransition X φ).app F)
-    ((componentModuleDirectTransition X (φ ≫ ψ)).app F)
-    (componentModuleDirectTransition_comp X φ ψ F)
+    (Stacks.AlgebraicGeometry.SimplicialScheme.componentPushforwardCompIso X φ ψ) ((Stacks.AlgebraicGeometry.SimplicialScheme.componentModuleDirectTransition X ψ).app F)
+    ((Stacks.AlgebraicGeometry.SimplicialScheme.componentModuleDirectTransition X φ).app F)
+    ((Stacks.AlgebraicGeometry.SimplicialScheme.componentModuleDirectTransition X (φ ≫ ψ)).app F)
+    (Stacks.AlgebraicGeometry.SimplicialScheme.componentModuleDirectTransition_comp X φ ψ F)
 
 /-- **Invertibility of the transition is stable under composition.** -/
-public theorem isIso_componentModuleTransition_comp (X : SimplicialObject Scheme.{u})
-    (φ : n ⟶ m) (ψ : m ⟶ l) (F : Modules X)
-    (hφ : IsIso (componentModuleTransition X φ F))
-    (hψ : IsIso (componentModuleTransition X ψ F)) :
-    IsIso (componentModuleTransition X (φ ≫ ψ) F) := by
+public theorem _root_.Stacks.AlgebraicGeometry.SimplicialScheme.isIso_componentModuleTransition_comp (X : SimplicialObject Scheme.{u})
+    (φ : n ⟶ m) (ψ : m ⟶ l) (F : Stacks.AlgebraicGeometry.SimplicialScheme.Modules X)
+    (hφ : IsIso (Stacks.AlgebraicGeometry.SimplicialScheme.componentModuleTransition X φ F))
+    (hψ : IsIso (Stacks.AlgebraicGeometry.SimplicialScheme.componentModuleTransition X ψ F)) :
+    IsIso (Stacks.AlgebraicGeometry.SimplicialScheme.componentModuleTransition X (φ ≫ ψ) F) := by
   have := hφ
   have := hψ
-  rw [componentModuleTransition_comp]
+  rw [Stacks.AlgebraicGeometry.SimplicialScheme.componentModuleTransition_comp]
   infer_instance
 
 /-- **The transition along the identity map of simplicial degrees is an isomorphism.** -/
-public theorem isIso_componentModuleTransition_id (X : SimplicialObject Scheme.{u})
-    (n : SimplexCategoryᵒᵖ) (F : Modules X) :
-    IsIso (componentModuleTransition X (𝟙 n) F) :=
+public theorem _root_.Stacks.AlgebraicGeometry.SimplicialScheme.isIso_componentModuleTransition_id (X : SimplicialObject Scheme.{u})
+    (n : SimplexCategoryᵒᵖ) (F : Stacks.AlgebraicGeometry.SimplicialScheme.Modules X) :
+    IsIso (Stacks.AlgebraicGeometry.SimplicialScheme.componentModuleTransition X (𝟙 n) F) :=
   Stacks.CategoryTheory.isIso_homEquiv_symm_natIso
     (Scheme.Modules.pullbackPushforwardAdjunction (X.map (𝟙 n)))
-    (componentPushforwardIdIso X n) ((componentModuleDirectTransition X (𝟙 n)).app F)
-    (componentModuleDirectTransition_id X n F)
+    (Stacks.AlgebraicGeometry.SimplicialScheme.componentPushforwardIdIso X n) ((Stacks.AlgebraicGeometry.SimplicialScheme.componentModuleDirectTransition X (𝟙 n)).app F)
+    (Stacks.AlgebraicGeometry.SimplicialScheme.componentModuleDirectTransition_id X n F)
 
 /-- **Stacks 07TG (3) for the total Zariski site of a simplicial scheme.** A sheaf of
 `𝒪_X`-modules on the total Zariski site of a simplicial scheme is cartesian if and only if the
@@ -282,33 +282,33 @@ part (4), for the derived pullbacks, are not covered here; parts (1) and (2) for
 simplicial-site situation are \
 `CategoryTheory.SimplicialSiteSituation.isCartesianSheaf_iff_faces` and \
 `isCartesianAbSheaf_iff_faces`"]
-public theorem isCartesianModule_iff_faces (X : SimplicialObject Scheme.{u}) (F : Modules X) :
-    IsCartesianModule X F ↔
+public theorem _root_.Stacks.AlgebraicGeometry.SimplicialScheme.isCartesianModule_iff_faces (X : SimplicialObject Scheme.{u}) (F : Stacks.AlgebraicGeometry.SimplicialScheme.Modules X) :
+    Stacks.AlgebraicGeometry.SimplicialScheme.IsCartesianModule X F ↔
       ∀ (k : ℕ) (i : Fin (k + 2)),
-        IsIso (componentModuleTransition X (SimplexCategory.δ i).op F) := by
+        IsIso (Stacks.AlgebraicGeometry.SimplicialScheme.componentModuleTransition X (SimplexCategory.δ i).op F) := by
   refine ⟨fun h k i => h _, fun h => ?_⟩
   let W : MorphismProperty SimplexCategory :=
-    fun _ _ χ => IsIso (componentModuleTransition X χ.op F)
+    fun _ _ χ => IsIso (Stacks.AlgebraicGeometry.SimplicialScheme.componentModuleTransition X χ.op F)
   have hid : ∀ k : SimplexCategory, W (𝟙 k) :=
-    fun k => isIso_componentModuleTransition_id X (op k) F
+    fun k => Stacks.AlgebraicGeometry.SimplicialScheme.isIso_componentModuleTransition_id X (op k) F
   have hcomp : ∀ {a b c : SimplexCategory} (χ : a ⟶ b) (ξ : b ⟶ c), W χ → W ξ → W (χ ≫ ξ) :=
-    fun χ ξ hχ hξ => isIso_componentModuleTransition_comp X ξ.op χ.op F hξ hχ
+    fun χ ξ hχ hξ => Stacks.AlgebraicGeometry.SimplicialScheme.isIso_componentModuleTransition_comp X ξ.op χ.op F hξ hχ
   have : W.ContainsIdentities := ⟨hid⟩
   have : W.IsStableUnderComposition := ⟨fun χ ξ hχ hξ => hcomp χ ξ hχ hξ⟩
   have : W.IsMultiplicative := ⟨⟩
   have hδ : ∀ {k : ℕ} (i : Fin (k + 2)), W (SimplexCategory.δ i) := fun i => h _ i
   have hσ : ∀ {k : ℕ} (i : Fin (k + 1)), W (SimplexCategory.σ i) := by
     intro k i
-    have hface : IsIso (componentModuleTransition X (SimplexCategory.δ i.castSucc).op F) :=
+    have hface : IsIso (Stacks.AlgebraicGeometry.SimplicialScheme.componentModuleTransition X (SimplexCategory.δ i.castSucc).op F) :=
       hδ i.castSucc
     have hop : (SimplexCategory.σ i).op ≫ (SimplexCategory.δ i.castSucc).op =
         𝟙 (op (SimplexCategory.mk k)) :=
       congrArg Quiver.Hom.op SimplexCategory.δ_comp_σ_self
-    have hc : IsIso (componentModuleTransition X
+    have hc : IsIso (Stacks.AlgebraicGeometry.SimplicialScheme.componentModuleTransition X
         ((SimplexCategory.σ i).op ≫ (SimplexCategory.δ i.castSucc).op) F) := by
       rw [hop]
-      exact isIso_componentModuleTransition_id X _ F
-    rw [componentModuleTransition_comp X (SimplexCategory.σ i).op
+      exact Stacks.AlgebraicGeometry.SimplicialScheme.isIso_componentModuleTransition_id X _ F
+    rw [Stacks.AlgebraicGeometry.SimplicialScheme.componentModuleTransition_comp X (SimplexCategory.σ i).op
       (SimplexCategory.δ i.castSucc).op F] at hc
     have := hface
     exact (isIso_comp_left_iff _ _).mp ((isIso_comp_left_iff _ _).mp hc)

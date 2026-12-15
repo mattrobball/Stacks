@@ -37,17 +37,19 @@ morphism is pulled out of the classical derived functors by
 preserving injective objects.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
   smallEtaleRingedSite_hasSheafify_addCommGrpCat
@@ -56,7 +58,7 @@ attribute [local instance] HasDerivedCategory.standard
   preservesFiniteColimits_etaleModulePullback
   isGrothendieckAbelian_modules enoughInjectives_modules hasInjectiveResolutions_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The `n`-th cohomology of the chosen total right derived functor of an additive functor out
 of the modules of an algebraic space, at a module placed in degree `0`, is its `n`-th classical
@@ -93,7 +95,7 @@ def rightDerivedRestrictPushforwardIso {X Y Z : AlgebraicSpaces B S hS} (i : Y �
     (etaleModulePullback.{u, u} B S hS i hi) (modulePushforward B S hS g) n).app G
 
 /-- An additive functor carries a biproduct of two objects with zero images to a zero object. -/
-theorem _root_.CategoryTheory.Functor.isZero_obj_biprod_of_isZero {C D : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.Functor.isZero_obj_biprod_of_isZero {C D : Type*} [Category* C]
     [Category* D] [Preadditive C] [Preadditive D] (F : C ⥤ D) [F.Additive] {A B : C}
     [HasBinaryBiproduct A B] (hA : IsZero (F.obj A)) (hB : IsZero (F.obj B)) :
     IsZero (F.obj (A ⊞ B)) := by
@@ -172,8 +174,8 @@ theorem isZero_rightDerived_succ_of_eds (G : Modules.{u, u} B S hS W.obj W.prope
     hV.of_iso (homologyTotalRightDerivedSingleModulesIso B S hS ΦV G (p + 1) ≪≫
       rightDerivedRestrictPushforwardIso B S hS _ _ _ G (p + 1))
   have h₃ : IsZero ((H.shift ((p + 1 : ℕ) : ℤ)).obj (RU.obj E ⊞ RV.obj E)) :=
-    (DerivedCategory.homologyFunctor (Modules.{u, u} B S hS Z.obj Z.property)
-      ((p + 1 : ℕ) : ℤ)).isZero_obj_biprod_of_isZero hUz hVz
+    (CategoryTheory.Functor.isZero_obj_biprod_of_isZero (DerivedCategory.homologyFunctor (Modules.{u, u} B S hS Z.obj Z.property)
+      ((p + 1 : ℕ) : ℤ)) hUz hVz)
   have h₂ := hex.isZero_X₂ (h₁.eq_of_src _ _) (h₃.eq_of_tgt _ _)
   exact h₂.of_iso (homologyTotalRightDerivedSingleModulesIso B S hS ΦX G (p + 1)).symm
 
@@ -182,3 +184,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

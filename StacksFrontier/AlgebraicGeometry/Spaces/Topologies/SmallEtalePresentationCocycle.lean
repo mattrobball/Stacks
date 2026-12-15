@@ -98,9 +98,10 @@ only to keep that file untouched.
 * [Stacks Project, Tag 0233](https://stacks.math.columbia.edu/tag/0233)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-! ### Cocycle conditions for an abstract family of pullback functors -/
 
@@ -276,10 +277,11 @@ end CategoryTheory
 /-! ### The canonical isomorphism of a presentation and its cocycle condition -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X U R R₂ : AlgebraicSpaces B S hS}
 
 /-- The canonical identification of two iterated small étale inverse images along composable
@@ -292,7 +294,7 @@ noncomputable def inverseImageCompIsoOfEq (m₁ m₂ : R₂ ⟶ R) (n₁ n₂ : 
     (e : m₁ ≫ n₁ = m₂ ≫ n₂) :
     smallEtaleSheafInverseImage B S hS n₁ ⋙ smallEtaleSheafInverseImage B S hS m₁ ≅
       smallEtaleSheafInverseImage B S hS n₂ ⋙ smallEtaleSheafInverseImage B S hS m₂ :=
-  compIsoOfEq (smallEtaleSheafCat B S hS) (@smallEtaleSheafInverseImage B S hS)
+  CategoryTheory.compIsoOfEq (smallEtaleSheafCat B S hS) (@smallEtaleSheafInverseImage B S hS)
     (@smallToposMorphism_comp_inverseImage B S hS) m₁ m₂ n₁ n₂ e
 
 /-- **Stacks 05YY.** Let `φ : U ⟶ X` be a morphism of algebraic spaces with `R = U ×_X U` and
@@ -325,7 +327,7 @@ noncomputable def inverseImageCompIsoOfEqApp (m₁ m₂ : R₂ ⟶ R) (n₁ n₂
         ((smallEtaleSheafInverseImage B S hS n₁).obj G) ≅
       (smallEtaleSheafInverseImage B S hS m₂).obj
         ((smallEtaleSheafInverseImage B S hS n₂).obj G) :=
-  compIsoOfEqApp (smallEtaleSheafCat B S hS) (@smallEtaleSheafInverseImage B S hS)
+  CategoryTheory.compIsoOfEqApp (smallEtaleSheafCat B S hS) (@smallEtaleSheafInverseImage B S hS)
     (@smallToposMorphism_comp_inverseImage B S hS) m₁ m₂ n₁ n₂ e G
 
 /-- **Stacks 05YY.** The isomorphism
@@ -376,7 +378,7 @@ theorem presentationPullbackIsoApp_cocycle (φ : U ⟶ X) (s t : R ⟶ U) (hR : 
           ((smallEtaleSheafInverseImage B S hS φ).obj F)).hom ≫
         (smallEtaleSheafInverseImage B S hS c).map
           (presentationPullbackIsoApp B S hS φ s t hR F).hom :=
-  compIsoOfEqApp_cocycle (smallEtaleSheafCat B S hS) (@smallEtaleSheafInverseImage B S hS)
+  CategoryTheory.compIsoOfEqApp_cocycle (smallEtaleSheafCat B S hS) (@smallEtaleSheafInverseImage B S hS)
     (@smallToposMorphism_comp_inverseImage B S hS)
     (@smallToposMorphism_comp_inverseImage_assoc B S hS)
     φ s t hR.w pr₀ pr₁ c hR₂.w hct hcs F
@@ -384,3 +386,4 @@ theorem presentationPullbackIsoApp_cocycle (φ : U ⟶ X) (s t : R ⟶ U) (hR : 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

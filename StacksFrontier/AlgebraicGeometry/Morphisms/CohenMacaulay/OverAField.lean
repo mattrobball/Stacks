@@ -26,17 +26,19 @@ morphism is.
 * [Stacks Project, Tag 02IO](https://stacks.math.columbia.edu/tag/02IO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The inclusion of the scheme-theoretic fibre of a morphism at a point of its target is an
 isomorphism when the inclusion of the residue field at that point is. -/
-theorem isIso_fiberι_of_isIso_fromSpecResidueField {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y)
+theorem isIso_fiberι_of_isIso_fromSpecResidueField {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (y : Y)
     (hy : IsIso (Y.fromSpecResidueField y)) : IsIso (f.fiberι y) := by
   have := hy
   change IsIso (pullback.fst f (Y.fromSpecResidueField y))
@@ -45,7 +47,7 @@ theorem isIso_fiberι_of_isIso_fromSpecResidueField {X Y : Scheme.{u}} (f : X �
 /-- A scheme carrying a morphism to a nonempty base all of whose residue field inclusions are
 isomorphisms is Cohen–Macaulay exactly when every scheme-theoretic fibre of that morphism is
 Cohen–Macaulay. -/
-theorem isCohenMacaulay_iff_forall_fiber_of_isIso_fromSpecResidueField {X Y : Scheme.{u}}
+theorem isCohenMacaulay_iff_forall_fiber_of_isIso_fromSpecResidueField {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (hne : Nonempty Y)
     (hres : ∀ y : Y, IsIso (Y.fromSpecResidueField y)) :
     (∀ y : Y, IsCohenMacaulay (f.fiber y)) ↔ IsCohenMacaulay X := by
@@ -55,12 +57,13 @@ theorem isCohenMacaulay_iff_forall_fiber_of_isIso_fromSpecResidueField {X Y : Sc
 
 /-- A scheme over a field is Cohen–Macaulay exactly when every scheme-theoretic fibre of its
 structure morphism is Cohen–Macaulay. -/
-theorem isCohenMacaulay_iff_forall_fiber_of_field (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) :
-    (∀ y : Spec (.of k), IsCohenMacaulay (f.fiber y)) ↔ IsCohenMacaulay X :=
+theorem isCohenMacaulay_iff_forall_fiber_of_field (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
+    (∀ y : AlgebraicGeometry.Spec (.of k), IsCohenMacaulay (f.fiber y)) ↔ IsCohenMacaulay X :=
   isCohenMacaulay_iff_forall_fiber_of_isIso_fromSpecResidueField f inferInstance
     (isIso_fromSpecResidueField_of_field k)
 
 end AlgebraicGeometry
 
 end
+end Stacks

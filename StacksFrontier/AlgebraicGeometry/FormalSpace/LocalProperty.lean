@@ -90,15 +90,17 @@ is `AlgebraicGeometry.FormalSpace.hasProperty_tfae_of_isLocallyCountablyIndexed_
 * [Stacks Project, Tag 0CBA](https://stacks.math.columbia.edu/tag/0CBA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of fppf sheaves on the big fppf site of `S` is *representable étale* when it is
 representable by algebraic spaces and the morphism of algebraic spaces obtained from every
@@ -116,7 +118,7 @@ abbrev IsAffineEtaleCover {X : FppfSheaf B S hS} {I : Type (u + 1)} (U : I → F
     (u : ∀ i, U i ⟶ X) : Prop :=
   letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   (∀ i, IsAffineFormalAlgebraicSpace B S hS (U i)) ∧
-    (∀ i, IsRepresentableEtale B S hS (u i)) ∧ Sheaf.IsLocallySurjective (Sigma.desc u)
+    (∀ i, IsRepresentableEtale B S hS (u i)) ∧ Sheaf.IsLocallySurjective (Limits.Sigma.desc u)
 
 /-- Representable étale morphisms of fppf sheaves are closed under composition. -/
 theorem IsRepresentableEtale.comp {X Y Z : FppfSheaf B S hS} {a : X ⟶ Y} {b : Y ⟶ Z}
@@ -289,3 +291,4 @@ theorem hasPropertyOnEveryAffineEtaleDiagram_of_afterSourceCover
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

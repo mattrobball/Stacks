@@ -550,8 +550,8 @@ vector ([Stacks, Tag 0C1K]). -/
 @[stacks 0C1L "the elementary modifications"]
 def IsElementaryStep {k : Type u} [Field k] [IsAlgClosed k] {Y' Y : Over (Spec (.of k))}
     (f : Y' ⟶ Y) : Prop :=
-  (∃ a b : Spec (.of k) ⟶ Y'.left, IsGlueingTwoPoints f.left a b) ∨
-    ∃ θ : Spec (.of (DualNumber k)) ⟶ Y'.left, IsSquishingTangentVector f.left θ
+  (∃ a b : Spec (.of k) ⟶ Y'.left, AlgebraicGeometry.IsGlueingTwoPoints f.left a b) ∨
+    ∃ θ : Spec (.of (DualNumber k)) ⟶ Y'.left, AlgebraicGeometry.IsSquishingTangentVector f.left θ
 
 /-- An elementary modification is finite; finiteness is a conjunct of both
 `AlgebraicGeometry.IsGlueingTwoPoints` and `AlgebraicGeometry.IsSquishingTangentVector`. -/

@@ -25,16 +25,18 @@ Let `𝒳` be an algebraic stack over `S` with quasi-affine diagonal and present
   and surjective.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open CategoryTheory.TwoFibreProductOver CategoryTheory.TwoFibreProductOver.DiagonalFibre
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Space.preservesLimitsOfShape_walkingCospan_toScheme
 
@@ -42,12 +44,12 @@ attribute [local instance] Space.preservesLimitsOfShape_walkingCospan_toScheme
 fppf site. -/
 private instance chartSurjective_isStableUnderBaseChange :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
   ⟨fun hs hg => MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (P := @AlgebraicGeometry.Surjective) (hs.map (BigFppfOver.toScheme B S hS)) hg⟩
 
-variable (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
   {P W T : BigFppfOver B S hS} {g : Over P ⥤ 𝒳.val.obj} (hg : g ⋙ 𝒳.val.p = Over.forget P)
   {X : Over W ⥤ 𝒳.val.obj} (hX : X ⋙ 𝒳.val.p = Over.forget W)
   (pr₁ : T ⟶ W) (pr₂ : T ⟶ P)
@@ -67,7 +69,7 @@ lemma presentation_sigma_ext {Z : BigFppfOver B S hS} {φ₁ φ₂ : Z ⟶ W} (e
     {s₂ : (slicePresentationPresheaf 𝒳 hg hX).obj (op (Over.mk φ₂))}
     (hk : s₁.k = s₂.k)
     (hm : s₁.m ≫ g.map (eqToHom (by rw [hk])) = X.map (eqToHom (by rw [e])) ≫ s₂.m) :
-    (⟨φ₁, s₁⟩ : (OverShriek.presheaf (slicePresentationPresheaf 𝒳 hg hX)).obj (op Z)) =
+    (⟨φ₁, s₁⟩ : (CategoryTheory.OverShriek.presheaf (slicePresentationPresheaf 𝒳 hg hX)).obj (op Z)) =
       ⟨φ₂, s₂⟩ := by
   subst e
   exact congrArg (Sigma.mk φ₁) (SliceSourceFibre.SliceHom.ext' hk (by simpa using hm))
@@ -145,7 +147,7 @@ lemma chartComparison_restrict_m {Z Z' : BigFppfOver B S hS} (k : Z' ⟶ Z) (ψ 
 change presheaf of the presentation along `X`: `(ψ, m) ↦ (ψ ≫ pr₁, ψ ≫ pr₂, m)`. -/
 noncomputable def chartComparison :
     slicePairIsom 𝒳 T (overMap_comp_eq_forget 𝒳 hX pr₁) (overMap_comp_eq_forget 𝒳 hg pr₂) ⟶
-      OverShriek.presheaf (slicePresentationPresheaf 𝒳 hg hX) where
+      CategoryTheory.OverShriek.presheaf (slicePresentationPresheaf 𝒳 hg hX) where
   app Z := ↾fun z => ⟨z.1 ≫ pr₁, ⟨z.1 ≫ pr₂, z.2.val, z.2.property⟩⟩
   naturality {Z Z'} k := by
     ext ⟨ψ, m⟩
@@ -162,8 +164,8 @@ is `ψ ≫ pr₁`. -/
 /-- `AlgebraicGeometry.Stack.chartComparison` followed by the projection of the coproduct presheaf
 to `yoneda.obj W` is the projection to `yoneda.obj T` followed by `yoneda.map pr₁`. -/
 lemma chartComparison_comp_toYoneda :
-    chartComparison 𝒳 hg hX pr₁ pr₂ ≫ OverShriek.presheafToYoneda _ =
-      OverShriek.presheafToYoneda _ ≫ yoneda.map pr₁ := by
+    chartComparison 𝒳 hg hX pr₁ pr₂ ≫ CategoryTheory.OverShriek.presheafToYoneda _ =
+      CategoryTheory.OverShriek.presheafToYoneda _ ≫ yoneda.map pr₁ := by
   ext Z z
   rfl
 
@@ -205,18 +207,18 @@ pairs `(ψ : Z ⟶ T, m : X (ψ ≫ pr₁) ⟶ g (ψ ≫ pr₂))` is represented
 theorem exists_chart (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (hΔ : IsQuasiAffineHom B S hS (diagonal.{u, u, u} B S hS 𝒳))
     (hT : IsLimit (BinaryFan.mk pr₁ pr₂))
-    (hA : IsAlgebraicSpace B S hS (OverShriek.presheaf (slicePresentationPresheaf 𝒳 hg hX)))
+    (hA : IsAlgebraicSpace B S hS (CategoryTheory.OverShriek.presheaf (slicePresentationPresheaf 𝒳 hg hX)))
     (hsurj : Space.IsSurjective B S hS
-      (OverShriek.presheafToYoneda (slicePresentationPresheaf 𝒳 hg hX)))
+      (CategoryTheory.OverShriek.presheafToYoneda (slicePresentationPresheaf 𝒳 hg hX)))
     (hsmooth : Space.IsSmooth B S hS
-      (OverShriek.presheafToYoneda (slicePresentationPresheaf 𝒳 hg hX))) :
+      (CategoryTheory.OverShriek.presheafToYoneda (slicePresentationPresheaf 𝒳 hg hX))) :
     ∃ (Q : BigFppfOver B S hS) (π : Q ⟶ T)
       (e : yoneda.obj Q ≅ slicePairIsom 𝒳 T (overMap_comp_eq_forget 𝒳 hX pr₁)
         (overMap_comp_eq_forget 𝒳 hg pr₂)),
-      e.hom ≫ OverShriek.presheafToYoneda _ = yoneda.map π ∧
-        _root_.AlgebraicGeometry.IsQuasiAffineHom ((BigFppfOver.toScheme B S hS).map π) ∧
-        Smooth ((BigFppfOver.toScheme B S hS).map (π ≫ pr₁)) ∧
-        Surjective ((BigFppfOver.toScheme B S hS).map (π ≫ pr₁)) := by
+      e.hom ≫ CategoryTheory.OverShriek.presheafToYoneda _ = yoneda.map π ∧
+        AlgebraicGeometry.IsQuasiAffineHom ((BigFppfOver.toScheme B S hS).map π) ∧
+        AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (π ≫ pr₁)) ∧
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (π ≫ pr₁)) := by
   obtain ⟨Q, π, e, he, hq⟩ := exists_slicePairIsom_representing 𝒳 T
     (overMap_comp_eq_forget 𝒳 hX pr₁) (overMap_comp_eq_forget 𝒳 hg pr₂) h𝒳 hΔ
   have hκ : IsIso (chartComparison 𝒳 hg hX pr₁ pr₂) := by
@@ -225,7 +227,7 @@ theorem exists_chart (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     exact NatIso.isIso_of_isIso_app _
   have hmap : yoneda.map (π ≫ pr₁) =
       (e.hom ≫ chartComparison 𝒳 hg hX pr₁ pr₂) ≫
-        OverShriek.presheafToYoneda (slicePresentationPresheaf 𝒳 hg hX) := by
+        CategoryTheory.OverShriek.presheafToYoneda (slicePresentationPresheaf 𝒳 hg hX) := by
     rw [Functor.map_comp, ← he, Category.assoc, Category.assoc,
       chartComparison_comp_toYoneda]
   have hQ : IsAlgebraicSpace B S hS (yoneda.obj Q) := isAlgebraicSpace_yoneda B S hS Q
@@ -239,10 +241,11 @@ theorem exists_chart (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
       exact Space.isSurjective_comp B S hS (Space.isSurjective_of_isIso _) hsurj
     exact (MorphismProperty.relative_map_iff (F := yoneda)
       (P := MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).mp
       ((Space.surjective_yonedaMap_iff_surjective_pointsMap B S hS _).mpr hs)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

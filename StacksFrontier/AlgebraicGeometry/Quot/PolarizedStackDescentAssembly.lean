@@ -36,14 +36,16 @@ descended polarization, Stacks 0D3C, read through Stacks 0D32.
 * [Stacks Project, Tag 0D40](https://stacks.math.columbia.edu/tag/0D40)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open CategoryTheory.Functor (Fiber IsPreFibered)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.CategoryTheory.Functor (Fiber IsPreFibered)
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}}
 
@@ -53,7 +55,7 @@ relative to a covering family is a scheme: for every finitely presented, flat an
 members of `D`, compatible with the images of the gluing isomorphisms of `D`, the algebraic space
 of `y` is represented by a scheme of the site. -/
 def PolarizedDescendedIsRepresentable {U : B.Schemes} (E : PreZeroHypercover.{u + 1} U)
-    (D : (polarizedProjection B).SieveDescentDatum (Sieve.ofArrows E.X E.f)) : Prop :=
+    (D : (CategoryTheory.Functor.SieveDescentDatum (polarizedProjection B) (Sieve.ofArrows E.X E.f))) : Prop :=
   ∀ (y : (polarizedFamiliesProperFlatProjection B).Fiber U)
     (ζ : ∀ i, (forgetPolarization B).obj (D.obj (E.f i) (Sieve.ofArrows_mk E.X E.f i)).val ⟶ y.val),
     (∀ i, (polarizedFamiliesProperFlatProjection B).IsHomLift (E.f i) (ζ i)) →
@@ -73,7 +75,7 @@ def PolarizedDescendedIsRepresentable {U : B.Schemes} (E : PreZeroHypercover.{u 
 algebraic space descended from it (Stacks 0D1G) is a scheme.** -/
 theorem SieveDescentDatum.isEffective_of_isRepresentable_descended {U : B.Schemes}
     (E : PreZeroHypercover.{u + 1} U) (hE : B.IsCovering ⟨U, E⟩)
-    (D : (polarizedProjection B).SieveDescentDatum (Sieve.ofArrows E.X E.f))
+    (D : (CategoryTheory.Functor.SieveDescentDatum (polarizedProjection B) (Sieve.ofArrows E.X E.f)))
     (hrep : PolarizedDescendedIsRepresentable E D) : D.IsEffective := by
   have := (polarizedFamiliesProperFlatProjection_isStack B).isFibered
   obtain ⟨y, ζ, hcart, hglue⟩ := isEffective_mapF_forgetPolarization B
@@ -90,7 +92,7 @@ theorem SieveDescentDatum.isEffective_of_isRepresentable_descended {U : B.Scheme
       (forgetPolarization B).map
         (IsPreFibered.pullbackMap (D.obj (E.f i) (Sieve.ofArrows_mk E.X E.f i)).property b) ≫
           ζ (E.f i) (Sieve.ofArrows_mk E.X E.f i) := fun i j _ b b' h =>
-    Functor.SieveDescentDatum.map_comp_eq_of_mapF (forgetPolarization_isFibredOneMorphism B) D
+    CategoryTheory.Functor.SieveDescentDatum.map_comp_eq_of_mapF (forgetPolarization_isFibredOneMorphism B) D
       _ _ b b' h _ _ (hglue _ _ b b' h)
   obtain ⟨Z, ⟨e⟩⟩ := hrep y (fun i => ζ (E.f i) (Sieve.ofArrows_mk E.X E.f i)) hζ hglue'
   exact (PolarizedDescentScheme.ofRepresented y _ hζ hglue' e).isEffective
@@ -105,9 +107,9 @@ families relative to it, the algebraic space descended from the datum is a schem
 assertion of Stacks 0D40 under that condition. -/
 theorem polarizedProjection_isStack_of_isRepresentable_descended
     (hrep : ∀ ⦃U : B.Schemes⦄ (E : PreZeroHypercover.{u + 1} U), B.IsCovering ⟨U, E⟩ →
-      ∀ D : (polarizedProjection B).SieveDescentDatum (Sieve.ofArrows E.X E.f),
+      ∀ D : (CategoryTheory.Functor.SieveDescentDatum (polarizedProjection B) (Sieve.ofArrows E.X E.f)),
         PolarizedDescendedIsRepresentable E D) :
-    (polarizedProjection B).IsStack B.topology :=
+    (CategoryTheory.Functor.IsStack (polarizedProjection B) B.topology) :=
   polarizedProjection_isStack_of_isEffective B fun _ E hE D =>
     SieveDescentDatum.isEffective_of_isRepresentable_descended E hE D (hrep E hE D)
 
@@ -116,13 +118,14 @@ replacement category of polarized families is a stack in groupoids over
 `Spaces'_{fp, flat, proper}` with the topology inherited from the big fppf site. -/
 theorem polarizedSpacesForget_isStackInGroupoids_of_isRepresentable_descended
     (hrep : ∀ ⦃U : B.Schemes⦄ (E : PreZeroHypercover.{u + 1} U), B.IsCovering ⟨U, E⟩ →
-      ∀ D : (polarizedProjection B).SieveDescentDatum (Sieve.ofArrows E.X E.f),
+      ∀ D : (CategoryTheory.Functor.SieveDescentDatum (polarizedProjection B) (Sieve.ofArrows E.X E.f)),
         PolarizedDescendedIsRepresentable E D) :
-    (polarizedSpacesForget B).IsStackInGroupoids.{w}
-      ((polarizedFamiliesProperFlatProjection B).inheritedTopology B.topology) :=
+    (CategoryTheory.Functor.IsStackInGroupoids.{w} (polarizedSpacesForget B)
+      ((CategoryTheory.Functor.inheritedTopology (polarizedFamiliesProperFlatProjection B) B.topology))) :=
   polarizedSpacesForget_isStackInGroupoids_of_isStack B
     (polarizedProjection_isStack_of_isRepresentable_descended B hrep)
 
 end AlgebraicGeometry
 
 end
+end Stacks

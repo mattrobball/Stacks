@@ -28,7 +28,7 @@ is nodal. A Noetherian local algebra over a field is nodal whenever its completi
 
 namespace Stacks.Curves
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v
 

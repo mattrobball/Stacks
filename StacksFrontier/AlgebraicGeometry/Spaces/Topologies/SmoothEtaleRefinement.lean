@@ -24,15 +24,17 @@ algebraic spaces over `S` agree.
 * [Stacks Project, Tag 0CFV](https://stacks.math.columbia.edu/tag/0CFV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A smooth covering of an algebraic space over `S` is refined by an étale covering of it: there
 is an étale covering each of whose members factors through a member of the given smooth covering,
@@ -71,10 +73,10 @@ theorem exists_isEtaleCovering_refining_isSmoothCovering
     { I₀ := Σ _ : I, PUnit.{v + 1}
       X := fun p => toSch.obj (W p.1)
       f := fun p => toSch.map (d p) }
-  have hE : E.presieve₀ ∈ Scheme.precoverage (@Smooth.{u}) (toSch.obj T₀) :=
+  have hE : E.presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth.{u}) (toSch.obj T₀) :=
     isSmoothCovering_yoneda_of_isCovering B S hS
       (fun p : Σ _ : I, PUnit.{v + 1} => W p.1) T₀ d hspaceD
-  let 𝒰 : (toSch.obj T₀).Cover.{v} (Scheme.precoverage (@Smooth.{u})) :=
+  let 𝒰 : (toSch.obj T₀).Cover.{v} (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth.{u})) :=
     { toPreZeroHypercover := E, mem₀ := hE }
   obtain ⟨J, A, p, hAff, hEt, hAsurj, hArefine⟩ :=
     exists_affine_etale_refinement_of_smooth_cover 𝒰
@@ -121,3 +123,4 @@ theorem exists_isEtaleCovering_refining_isSmoothCovering
 end AlgebraicGeometry.Space
 
 end
+end Stacks

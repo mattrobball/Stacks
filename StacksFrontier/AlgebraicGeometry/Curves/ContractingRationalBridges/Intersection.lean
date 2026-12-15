@@ -64,7 +64,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
 equidimensional curve of finite type over a field is itself one-dimensional. -/
 theorem topologicalKrullDim_eq_one_of_support_mem_irreducibleComponents
     [LocallyOfFiniteType (X ↘ Spec (.of k))]
-    (hXeq : Equidimensional X) (hXdim : topologicalKrullDim X = 1)
+    (hXeq : TopologicalSpace.Equidimensional X) (hXdim : topologicalKrullDim X = 1)
     (I : X.IdealSheafData) (hI : (I.support : Set X) ∈ irreducibleComponents X) :
     topologicalKrullDim I.subscheme = 1 :=
   (Stacks.Chow.subschemeHomeoSupport I).isHomeomorph.topologicalKrullDim_eq.trans
@@ -78,7 +78,7 @@ theorem isField_globalSections_bridge (k : Type u) [Field k] (X : Scheme.{u})
     (_hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (_hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalBridge k X C) :
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalBridge k X C) :
     IsField Γ(C.subscheme, ⊤) :=
   have := hC.isIntegral
   isField_of_universallyClosed k (C.subschemeι ≫ (X ↘ Spec (.of k)))
@@ -90,13 +90,13 @@ theorem isReduced_and_equidimensional_and_dim_bridge
     [IsProper (X ↘ Spec (.of k))]
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
-    IsReduced C.subscheme ∧ Equidimensional C.subscheme ∧
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
+    AlgebraicGeometry.IsReduced C.subscheme ∧ TopologicalSpace.Equidimensional C.subscheme ∧
       topologicalKrullDim C.subscheme = 1 := by
   have := hC.isIntegral
-  refine ⟨inferInstance, Equidimensional.of_preirreducibleSpace C.subscheme, ?_⟩
+  refine ⟨inferInstance, TopologicalSpace.Equidimensional.of_preirreducibleSpace C.subscheme, ?_⟩
   exact topologicalKrullDim_eq_one_of_support_mem_irreducibleComponents (k := k) (X := X)
-    (equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hdim) hdim C
+    (AlgebraicGeometry.equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hdim) hdim C
     hC.support_mem_irreducibleComponents
 
 /-- **Every point of the intersection of a rational bridge with the closure of its complement is
@@ -108,12 +108,12 @@ theorem isNode_of_mem_intersection_bridge (k : Type u) [Field k] (X : Scheme.{u}
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalBridge k X C)
-    (w : intersectionWithComplementaryCurve C) :
-    IsNode k X ((intersectionWithComplementaryCurveIdeal C).subschemeι.base w) := by
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalBridge k X C)
+    (w : AlgebraicGeometry.intersectionWithComplementaryCurve C) :
+    IsNode k X ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι.base w) := by
   obtain ⟨_, heq, hdimC⟩ := isReduced_and_equidimensional_and_dim_bridge hdim hC
   exact isNode_of_mem_intersection_complementaryCurve
-    (equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hdim) hdim
+    (AlgebraicGeometry.equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hdim) hdim
     hnodal C heq hdimC w
 
 /-- Every point of the support of the intersection of a rational bridge with the closure of its
@@ -123,8 +123,8 @@ theorem isClosed_singleton_of_mem_support_intersection_bridge
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) {x : X}
-    (hx : x ∈ ((intersectionWithComplementaryCurveIdeal C).support : Set X)) :
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) {x : X}
+    (hx : x ∈ ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).support : Set X)) :
     IsClosed ({x} : Set X) := by
   rw [← Scheme.IdealSheafData.range_subschemeι] at hx
   obtain ⟨w, rfl⟩ := hx
@@ -138,20 +138,20 @@ theorem finite_intersectionWithComplementaryCurve_bridge
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
-    Finite (intersectionWithComplementaryCurve C) := by
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
+    Finite (AlgebraicGeometry.intersectionWithComplementaryCurve C) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of k))
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace (X ↘ Spec (.of k))
   have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
-  have hsclosed : IsClosed ((intersectionWithComplementaryCurveIdeal C).support : Set X) :=
-    (intersectionWithComplementaryCurveIdeal C).support.isClosed
+  have hsclosed : IsClosed ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).support : Set X) :=
+    (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).support.isClosed
   have hdisc :=
     Stacks.AlgebraicGeometry.BirationalCurveFinite.isDiscrete_of_forall_isClosed_singleton
       hsclosed
       fun x hx => isClosed_singleton_of_mem_support_intersection_bridge hdim hnodal hC hx
-  have : Finite ((intersectionWithComplementaryCurveIdeal C).support : Set X) :=
+  have : Finite ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).support : Set X) :=
     hsclosed.isCompact.finite hdisc
   exact Finite.of_equiv _
-    (Stacks.Chow.subschemeHomeoSupport (intersectionWithComplementaryCurveIdeal C)).symm.toEquiv
+    (Stacks.Chow.subschemeHomeoSupport (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).symm.toEquiv
 
 end Stacks.Curves

@@ -41,7 +41,9 @@ without unfolding the construction.
 
 noncomputable section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -325,3 +327,4 @@ noncomputable def tameSymbol {A : Type u} [CommRing A] [IsDomain A]
   rfl
 
 end AlgebraicGeometry
+end Stacks

@@ -66,14 +66,16 @@ algebraic space of **Stacks 0447**.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open MonObj
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- A property `W` of morphisms of presheaves which is stable under base change and holds for
@@ -109,7 +111,7 @@ This is `diagonal_sourceTarget_of_stabilizerUnit` for the separation axioms of *
 that are relative properties, namely separatedness and local separatedness; a relative property
 is stable under base change by
 `CategoryTheory.MorphismProperty.relative_isStableUnderBaseChange`. -/
-private theorem diagonal_sourceTarget_of_stabilizerUnit_relative (P : MorphismProperty Scheme.{u})
+private theorem diagonal_sourceTarget_of_stabilizerUnit_relative (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (he : MorphismProperty.presheaf (P.inverseImage (BigFppfOver.toScheme C S hS))
       (η[stabilizer G]).left) :
@@ -190,3 +192,4 @@ theorem isQuasiSeparated_sourceTarget_iff_stabilizer
     ((isQuasiSeparated_stabilizer_iff_unit_quasiCompact G).mp h)
 
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
+end Stacks

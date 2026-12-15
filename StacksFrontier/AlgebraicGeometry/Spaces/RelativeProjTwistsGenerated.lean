@@ -72,11 +72,12 @@ generated in degree one (`â€¦IsGeneratedInDegreeOne.isGeneratedInDegreeOneOnChar
 * [Stacks Project, Tag 084D](https://stacks.math.columbia.edu/tag/084D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u m
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.RelativeProj (relativeProj)
 
 namespace AlgebraicGeometry.Space
@@ -221,7 +222,7 @@ theorem isInvertibleModule_twistModule (hgen : s.IsGeneratedInDegreeOne) (n : â„
   have hL : Stacks.SheafOfModules.IsInvertible
       ((BigFppfOver.toScheme s.site s.base s.containsBase).obj
         (s.relativeProjPoints.fibre Px.U Px.toSpace)).presheaf
-      (_root_.AlgebraicGeometry.SmallEtale.zariskiStructureIsSheaf _)
+      (SmallEtale.zariskiStructureIsSheaf _)
       (s.twistPieceQcoh Px.U Px.toSpace n).obj :=
     Stacks.RingedSpace.modulePullback_isInvertible_of
       (s.toRelativeProj Px.U Px.toSpace).toLRSHom.toShHom _ hA
@@ -316,3 +317,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

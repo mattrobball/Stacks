@@ -83,11 +83,13 @@ this file.  Nothing below assumes it.
 * [Stacks Project, Tag 01CS](https://stacks.math.columbia.edu/tag/01CS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -104,7 +106,7 @@ attribute [local implicit_reducible] Stacks.SheafOfModules.TensorSheafification.
 
 /-- **The structure sheaf of `X`, as an object of `QCoh(𝒪_X)`.**  Quasi-coherence is
 `AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit`. -/
-def quasicoherentUnit (X : Scheme.{u}) :
+def quasicoherentUnit (X : AlgebraicGeometry.Scheme.{u}) :
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory :=
   ⟨SheafOfModules.unit X.ringCatSheaf, inferInstance⟩
 
@@ -112,7 +114,7 @@ def quasicoherentUnit (X : Scheme.{u}) :
 with the structure sheaf in the *argument* slot of the tensor functor.  The unitor
 `Stacks.SheafOfModules.Invertible.tensorLeftFunctorUnitIso` puts it in the left factor, and
 `Stacks.SheafOfModules.Invertible.tensorLeftFunctorSwap` moves it across. -/
-def tensorLeftFunctorObjUnitSchemeIso {Y : Scheme.{u}} (L : Y.Modules) :
+def tensorLeftFunctorObjUnitSchemeIso {Y : AlgebraicGeometry.Scheme.{u}} (L : Y.Modules) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨Y.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ Y.presheaf
             (forget₂ CommRingCat RingCat) Y.ringCatSheaf.property⟩).obj L).obj
@@ -140,7 +142,7 @@ right unitor then absorbs.
 This is what makes the per-chart sheaves of the reconstruction comparable: they are all
 restrictions of one global module, and nothing about the existential choices that produced them
 is needed. -/
-def restrictMapUnitIsoOfChartIso {X Y : Scheme.{u}}
+def restrictMapUnitIsoOfChartIso {X Y : AlgebraicGeometry.Scheme.{u}}
     (E : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
     {V : Y.Opens} {U : X.Opens}
@@ -150,14 +152,14 @@ def restrictMapUnitIsoOfChartIso {X Y : Scheme.{u}}
     (α : E ⋙ quasicoherentRestriction V.ι ≅ quasicoherentRestriction U.ι ⋙ F)
     (β : F ⋙ ObjectProperty.ι (SheafOfModules.isQuasicoherent V.toScheme.ringCatSheaf) ≅
       pullbackTensorFunctor f.hom L) :
-    Scheme.Modules.restrict (E.obj (quasicoherentUnit X)).obj V.ι ≅ L :=
+    AlgebraicGeometry.Scheme.Modules.restrict (E.obj (quasicoherentUnit X)).obj V.ι ≅ L :=
   (ObjectProperty.ι (SheafOfModules.isQuasicoherent V.toScheme.ringCatSheaf)).mapIso
       (α.app (quasicoherentUnit X)) ≪≫
     β.app ((quasicoherentRestriction U.ι).obj (quasicoherentUnit X)) ≪≫
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨V.toScheme.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ V.toScheme.presheaf
           (forget₂ CommRingCat RingCat) V.toScheme.ringCatSheaf.property⟩).obj L).mapIso
-      ((Scheme.Modules.pullback f.hom).mapIso (Scheme.Modules.restrictUnitIso U.ι) ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullback f.hom).mapIso (AlgebraicGeometry.Scheme.Modules.restrictUnitIso U.ι) ≪≫
         AlgebraicGeometry.Scheme.Modules.pullbackUnitIso f.hom) ≪≫
     tensorLeftFunctorObjUnitSchemeIso L
 
@@ -165,7 +167,7 @@ def restrictMapUnitIsoOfChartIso {X Y : Scheme.{u}}
 
 section Reconstruction
 
-variable {X Y : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
   [QuasiSeparatedSpace Y]
   (e : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ≌
     (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
@@ -185,7 +187,7 @@ theorem isInvertible_map_quasicoherentUnit_of_quasicoherentEquivalence :
       (e.functor.obj (quasicoherentUnit X)).obj := by
   obtain ⟨V, hVcover, hVrest⟩ :=
     exists_isOpenCover_schemeIso_invertibleSheaf_of_isAffineOpenCover e
-      (fun i : X.affineOpens => (i : X.Opens)) (fun i => i.property) (iSup_affineOpens_eq_top X)
+      (fun i : X.affineOpens => (i : X.Opens)) (fun i => i.property) (AlgebraicGeometry.iSup_affineOpens_eq_top X)
   choose hVaff hVc F f L hFequiv hLinv hα hβ using hVrest
   refine Stacks.Modules.isInvertible_of_isInvertible_restrict_isOpenCover _ V hVcover fun i => ?_
   have := hLinv i
@@ -211,13 +213,13 @@ charts.  The three transition hypotheses of the gluing are
 `AlgebraicGeometry.transOfRestrictIso_trans` for the module `e(𝒪_X)`, which restricts to each
 `L i` by `AlgebraicGeometry.restrictMapUnitIsoOfChartIso`. -/
 theorem exists_isOpenCover_invertibleModule_restrictIso_of_isAffineOpenCover {κ : Type u}
-    (U : κ → X.Opens) (hUaff : ∀ i, IsAffineOpen (U i)) (hUcover : IsOpenCover U) :
+    (U : κ → X.Opens) (hUaff : ∀ i, AlgebraicGeometry.IsAffineOpen (U i)) (hUcover : IsOpenCover U) :
     ∃ (V : κ → Y.Opens)
       (F : ∀ i, (SheafOfModules.isQuasicoherent (U i).toScheme.ringCatSheaf).FullSubcategory ⥤
         (SheafOfModules.isQuasicoherent (V i).toScheme.ringCatSheaf).FullSubcategory)
       (f : ∀ i, (V i).toScheme ≅ (U i).toScheme)
       (L : ∀ i, SheafOfModules.{u} (V i).toScheme.ringCatSheaf) (M : Y.Modules),
-      IsOpenCover V ∧ (∀ i, IsAffineOpen (V i)) ∧ (∀ i, (F i).IsEquivalence) ∧
+      IsOpenCover V ∧ (∀ i, AlgebraicGeometry.IsAffineOpen (V i)) ∧ (∀ i, (F i).IsEquivalence) ∧
         (∀ i, Stacks.SheafOfModules.IsInvertible (V i).toScheme.presheaf
           (V i).toScheme.ringCatSheaf.property (L i)) ∧
         (∀ i, Nonempty (e.functor ⋙ quasicoherentRestriction (V i).ι ≅
@@ -226,11 +228,11 @@ theorem exists_isOpenCover_invertibleModule_restrictIso_of_isAffineOpenCover {κ
             (SheafOfModules.isQuasicoherent (V i).toScheme.ringCatSheaf) ≅
           pullbackTensorFunctor (f i).hom (L i))) ∧
         Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property M ∧
-        ∀ i, Nonempty (Scheme.Modules.restrict M (V i).ι ≅ L i) := by
+        ∀ i, Nonempty (AlgebraicGeometry.Scheme.Modules.restrict M (V i).ι ≅ L i) := by
   obtain ⟨V, hVcover, hVrest⟩ :=
     exists_isOpenCover_schemeIso_invertibleSheaf_of_isAffineOpenCover e U hUaff hUcover
   choose hVaff hVc F f L hFequiv hLinv hα hβ using hVrest
-  have hres : ∀ i, Scheme.Modules.restrict (e.functor.obj (quasicoherentUnit X)).obj (V i).ι ≅
+  have hres : ∀ i, AlgebraicGeometry.Scheme.Modules.restrict (e.functor.obj (quasicoherentUnit X)).obj (V i).ι ≅
       L i := fun i =>
     restrictMapUnitIsoOfChartIso e.functor (f i) (L i) (hα i).some (hβ i).some
   obtain ⟨M, hMrest, hMinv⟩ :=
@@ -244,3 +246,4 @@ end Reconstruction
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -26,18 +26,20 @@ is an algebraic space then `β` is upper semicontinuous.
 * [Stacks Project, Tag 0BDI](https://stacks.math.columbia.edu/tag/0BDI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Topology
+open _root_.CategoryTheory _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (β : points B S hS X → ℕ) (i : ℤ)
 
 /-- Every level set of an `i`-th Betti-number function `β` on the points of `X`, in the sense of
@@ -62,3 +64,4 @@ theorem IsEtaleLocallyDerivedFibreBetti.upperSemicontinuous
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -56,7 +56,8 @@ evaluations.
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
 
 namespace CategoryTheory.MonoidalCategory
 
@@ -144,3 +145,4 @@ theorem isIso_of_tensorHomBijective_map (P : C ⥤ D) [P.Monoidal] (K K' : C) {L
   isIso_of_whiskerRight_comp_of_tensorHomBijective (tensorHomBijective_map P K K' h) h' φ hφ
 
 end CategoryTheory.MonoidalCategory
+end Stacks

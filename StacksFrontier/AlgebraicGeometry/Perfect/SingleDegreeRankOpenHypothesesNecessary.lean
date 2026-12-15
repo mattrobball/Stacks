@@ -65,13 +65,15 @@ refutations of statements the tag does not make; they are not clauses of [stacks
 * [The Stacks Project, Lemma 36.31.1 (0BDI)](https://stacks.math.columbia.edu/tag/0BDI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -138,12 +140,12 @@ theorem singleDegreeRankOpen_singleFunctor_unit_eq_top (X : Scheme.{u}) :
     singleDegreeRankOpen ((DerivedCategory.singleFunctor X.Modules 0).obj
       (SheafOfModules.unit X.ringCatSheaf)) 0 1 = ⊤ := by
   refine top_le_iff.1 (le_singleDegreeRankOpen _ 0 1 ((isSingleDegreeRank_iff _ 0 1 ⊤).2
-    ⟨(restrictFunctor (⊤ : X.Opens).ι).obj (SheafOfModules.unit X.ringCatSheaf), ?_, ?_⟩))
+    ⟨(AlgebraicGeometry.Scheme.Modules.restrictFunctor (⊤ : X.Opens).ι).obj (SheafOfModules.unit X.ringCatSheaf), ?_, ?_⟩))
   · exact (isFiniteLocallyFreeOfRank_iff _ 1).1
       (((isFiniteLocallyFreeOfRank_iff _ 1).2
         (AlgebraicGeometry.SheafOfModules.isFiniteLocallyFreeOfRank_unit X)).restrict
           (⊤ : X.Opens).ι)
-  · exact ⟨((restrictFunctor (⊤ : X.Opens).ι).mapDerivedCategorySingleFunctor 0).app _⟩
+  · exact ⟨((AlgebraicGeometry.Scheme.Modules.restrictFunctor (⊤ : X.Opens).ι).mapDerivedCategorySingleFunctor 0).app _⟩
 
 /-! ### The two negative controls -/
 
@@ -201,3 +203,4 @@ theorem not_forall_mem_singleDegreeRankOpen_of_derivedFiberBetti_eq_zero
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

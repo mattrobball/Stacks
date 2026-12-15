@@ -114,15 +114,17 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Stacks 03M8 for the structure sheaf -/
 
@@ -172,7 +174,7 @@ theorem structureSectionsEquivEqualizer_apply_val (X : AlgebraicSpaces B S hS)
 
 namespace LimitSituation
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (A : LimitSituation B S hS hZ X)
 
 /-! ### The module and the group of sections of Stacks 07SI at structure-sheaf coefficients -/
@@ -279,3 +281,4 @@ end LimitSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

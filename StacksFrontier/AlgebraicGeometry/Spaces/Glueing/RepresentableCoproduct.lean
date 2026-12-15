@@ -36,13 +36,15 @@ cofan of schemes is a colimit as soon as the corresponding cofan of sheaves is.
 * [Stacks Project, Tag 02WO](https://stacks.math.columbia.edu/tag/02WO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Alias of `AlgebraicGeometry.BigFppfSite.inclusion_isContinuous`. -/
 alias bigFppf_inclusion_isContinuous := AlgebraicGeometry.BigFppfSite.inclusion_isContinuous
@@ -51,7 +53,7 @@ alias bigFppf_inclusion_isContinuous := AlgebraicGeometry.BigFppfSite.inclusion_
 coproduct decomposition of that scheme. -/
 @[stacks 02WO]
 theorem exists_clopen_scheme_coproduct
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (I : Type v)
     (Fᵢ : I → Sheaf (BigFppfOver.topology B S hS) (Type u))
     (F : Sheaf (BigFppfOver.topology B S hS) (Type u))
@@ -77,13 +79,13 @@ theorem exists_clopen_scheme_coproduct
   let g : ∀ i, G i ⟶ F := fun i => otherInclusion (J := J) (fun k => (ι k).hom) i
   have hbin : ∀ i, IsColimit (BinaryCofan.mk (ι i) (g i)) := fun i => splitColimit ι hcoprod i
   let hopen : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}) T)) (ι i).hom :=
-    fun i => _root_.AlgebraicGeometry.coproductInl_isOpenImmersion B S hS (Fᵢ i) (G i) F
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T)) (ι i).hom :=
+    fun i => coproductInl_isOpenImmersion B S hS (Fᵢ i) (G i) F
       (ι i) (g i) (hbin i)
   have hclosed : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) T))
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T))
         (ι i).hom :=
-    fun i => _root_.AlgebraicGeometry.coproductInl_isClosedImmersion B S hS (Fᵢ i) (G i) F
+    fun i => coproductInl_isClosedImmersion B S hS (Fᵢ i) (G i) F
       (ι i) (g i) (hbin i)
   let Ui : I → BigFppfOver B S hS := fun i => (hopen i).rep.pullback e.inv
   let j : ∀ i, Ui i ⟶ U := fun i => (hopen i).rep.snd e.inv
@@ -124,24 +126,24 @@ theorem exists_clopen_scheme_coproduct
         rw [hd, ← hm i, ← Category.assoc, ← Category.assoc, ← hcompatS i]
         rfl
       exact (Iso.eq_inv_comp eS).2 hq
-  have _ : B.inclusion.IsContinuous B.topology Scheme.fppfTopology :=
+  have _ : B.inclusion.IsContinuous B.topology AlgebraicGeometry.Scheme.fppfTopology :=
     bigFppf_inclusion_isContinuous B
-  have _ : T.IsContinuous J Scheme.fppfTopology := by
+  have _ : T.IsContinuous J AlgebraicGeometry.Scheme.fppfTopology := by
     dsimp [T, BigFppfOver.toScheme, BigFppfOver.forget]
     exact Functor.isContinuous_comp (Over.forget (B.obj hS)) B.inclusion J
-      B.topology Scheme.fppfTopology
-  let HX (X : Scheme.{u}) : Sheaf J (Type u) :=
+      B.topology AlgebraicGeometry.Scheme.fppfTopology
+  let HX (X : AlgebraicGeometry.Scheme.{u}) : Sheaf J (Type u) :=
     ⟨T.op ⋙ yoneda.obj X,
       (isSheaf_iff_isSheaf_of_type J _).2
-        (T.op_comp_isSheaf_of_types J Scheme.fppfTopology
+        (T.op_comp_isSheaf_of_types J AlgebraicGeometry.Scheme.fppfTopology
         ⟨yoneda.obj X,
-            (isSheaf_iff_isSheaf_of_type Scheme.fppfTopology _).2
+            (isSheaf_iff_isSheaf_of_type AlgebraicGeometry.Scheme.fppfTopology _).2
                 (GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable
-                  (J := Scheme.fppfTopology) (yoneda.obj X))⟩)⟩
-  have hHX_map (X : Scheme.{u}) {V W : BigFppfOver B S hS}
+                  (J := AlgebraicGeometry.Scheme.fppfTopology) (yoneda.obj X))⟩)⟩
+  have hHX_map (X : AlgebraicGeometry.Scheme.{u}) {V W : BigFppfOver B S hS}
       (g : V ⟶ W) (f : T.obj W ⟶ X) :
       (HX X).obj.map g.op f = T.map g ≫ f := rfl
-  let γ {V : BigFppfOver B S hS} {X : Scheme.{u}}
+  let γ {V : BigFppfOver B S hS} {X : AlgebraicGeometry.Scheme.{u}}
       (f : T.obj V ⟶ X) : J.yoneda.obj V ⟶ HX X := J.yonedaEquiv.symm f
   let cScheme : Cofan (fun i => T.obj (Ui i)) :=
     Cofan.mk (T.obj U) (fun i => T.map (j i))
@@ -184,3 +186,4 @@ theorem exists_clopen_scheme_coproduct
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -87,20 +87,20 @@ end Stacks.ConstantSheaf
 
 namespace AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
 
 /-- A constructible flat sheaf of `Λ`-modules is, on each stratum of a constructible
 stratification of each affine open, locally constant with projective values. -/
-public theorem isStratifiedLocallyConstantWith_projective_of_isConstructibleFlatModuleSheaf
-    {F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)}
-    (hF : IsConstructibleFlatModuleSheaf B X Λ F) :
-    IsStratifiedLocallyConstantWith B X Λ
+public theorem _root_.Stacks.AlgebraicGeometry.isStratifiedLocallyConstantWith_projective_of_isConstructibleFlatModuleSheaf
+    {F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)}
+    (hF : Stacks.AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F) :
+    Stacks.AlgebraicGeometry.IsStratifiedLocallyConstantWith B X Λ
       (fun E : ModuleCat.{w} Λ => Module.Projective Λ E) F := by
   intro U
   obtain ⟨s, hs⟩ := hF U
@@ -114,15 +114,15 @@ variable [HasColimitsOfSize.{u, u} (ModuleCat.{w} Λ)]
 through the image of the geometric point the sheaf is locally constant with finite projective
 values, so the stalk is one of those values up to isomorphism; a subsingleton module is free,
 hence projective, which covers the degenerate case. -/
-public theorem etaleModuleStalk_projective_of_isConstructibleFlatModuleSheaf
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))
-    (hF : IsConstructibleFlatModuleSheaf B X Λ F) (s : GeometricPoint X.obj) :
-    Module.Projective Λ ((etaleModuleStalkFunctor B X Λ s).obj F) :=
-  stalk_prop_of_isStratifiedLocallyConstantWith B X Λ
+public theorem _root_.Stacks.AlgebraicGeometry.etaleModuleStalk_projective_of_isConstructibleFlatModuleSheaf
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))
+    (hF : Stacks.AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F) (s : Stacks.AlgebraicGeometry.GeometricPoint X.obj) :
+    Module.Projective Λ ((Stacks.AlgebraicGeometry.etaleModuleStalkFunctor B X Λ s).obj F) :=
+  Stacks.AlgebraicGeometry.stalk_prop_of_isStratifiedLocallyConstantWith B X Λ
     (fun E : ModuleCat.{w} Λ => Module.Projective Λ E)
     (fun e hE => have := hE; Module.Projective.of_equiv' e.toLinearEquiv)
     (fun _ hE => have := hE; inferInstance)
-    F (isStratifiedLocallyConstantWith_projective_of_isConstructibleFlatModuleSheaf B X Λ hF) s
+    F (Stacks.AlgebraicGeometry.isStratifiedLocallyConstantWith_projective_of_isConstructibleFlatModuleSheaf B X Λ hF) s
 
 /-- **The stalk of a bounded complex of constructible flat sheaves of `Λ`-modules is perfect.**
 The stalk modules are finite, by `AlgebraicGeometry.stalk_finite` applied to the
@@ -133,21 +133,21 @@ perfection criterion `AlgebraicGeometry.stalk_isPerfect_of_finite_projective` co
 Unlike `AlgebraicGeometry.stalk_isPerfect` this asks nothing of the sheaf of modules over the
 constant coefficient ring sheaf, so it applies directly to the terms of a complex satisfying
 condition (2) of [Stacks, Tag 03TT]. -/
-public theorem stalk_isPerfect_of_isConstructibleFlatModuleSheaf
+public theorem _root_.Stacks.AlgebraicGeometry.stalk_isPerfect_of_isConstructibleFlatModuleSheaf
     (K : CochainComplex
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) ℤ)
+      (Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) ℤ)
     (hbounded : (CochainComplex.plus _ K) ∧ (CochainComplex.minus _ K))
-    (hflat : ∀ i : ℤ, IsConstructibleFlatModuleSheaf B X Λ (K.X i))
-    (s : GeometricPoint X.obj)
+    (hflat : ∀ i : ℤ, Stacks.AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ (K.X i))
+    (s : Stacks.AlgebraicGeometry.GeometricPoint X.obj)
     [HasDerivedCategory (ModuleCat.{w} Λ)] :
-    StacksDraft.Perfect.IsPerfect
-      (DerivedCategory.Q.obj (etaleModuleStalkComplex B X Λ s K)) :=
-  stalk_isPerfect_of_finite_projective B X Λ K hbounded s
-    (fun i => stalk_finite B X Λ K
-      (fun j => isStratifiedLocallyConstantWith_isFG_of_isConstructibleFlatModuleSheaf B X Λ
+    Stacks.StacksDraft.Perfect.IsPerfect
+      (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.etaleModuleStalkComplex B X Λ s K)) :=
+  Stacks.AlgebraicGeometry.stalk_isPerfect_of_finite_projective B X Λ K hbounded s
+    (fun i => Stacks.AlgebraicGeometry.stalk_finite B X Λ K
+      (fun j => Stacks.AlgebraicGeometry.isStratifiedLocallyConstantWith_isFG_of_isConstructibleFlatModuleSheaf B X Λ
         (hflat j))
       s i)
-    (fun i => etaleModuleStalk_projective_of_isConstructibleFlatModuleSheaf B X Λ (K.X i)
+    (fun i => Stacks.AlgebraicGeometry.etaleModuleStalk_projective_of_isConstructibleFlatModuleSheaf B X Λ (K.X i)
       (hflat i) s)
 
 end AlgebraicGeometry

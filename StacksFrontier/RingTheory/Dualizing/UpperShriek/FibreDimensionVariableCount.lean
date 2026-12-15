@@ -52,6 +52,7 @@ each prime to the bound on the supremum that is `Algebra.relativeDimension`.
 * [Stacks Project, Tag 0E9Q](https://stacks.math.columbia.edu/tag/0E9Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -76,7 +77,7 @@ theorem ringKrullDim_fiber_le_variableCount (p : PolynomialPresentation (algebra
     (Algebra.TensorProduct.map (AlgHom.id R 𝔭.ResidueField)
       { p.toRingHom with commutes' := fun r ↦ congrArg (· r) p.commutes }).toRingHom
     (Algebra.TensorProduct.map_surjective _ _ Function.surjective_id p.surjective)).trans ?_
-  rw [𝔭.ringKrullDim_fiber_mvPolynomial (Fin p.variableCount)]
+  rw [(Stacks.Ideal.ringKrullDim_fiber_mvPolynomial 𝔭 (Fin p.variableCount))]
   simp
 
 /-- The dimension of the fibre of `Spec(A) → Spec(R)` at a prime `𝔮 ⊂ A` is at most the number of
@@ -112,3 +113,4 @@ end PolynomialPresentation
 end Dualizing
 
 end
+end Stacks

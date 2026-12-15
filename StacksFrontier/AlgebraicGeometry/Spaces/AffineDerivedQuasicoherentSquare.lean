@@ -108,6 +108,7 @@ properties.
 * [Stacks Project, Tag 071X](https://stacks.math.columbia.edu/tag/071X)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.abelian_quasicoherentSheaves_algebraicSpace
 attribute [local instance]
   AlgebraicGeometry.Space.isClosedUnderCokernels_quasicoherentSheaves_algebraicSpace
@@ -124,15 +125,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 attribute [local instance] isGrothendieckAbelian_modules
@@ -148,7 +150,7 @@ variable (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom)
     [Rf.IsRightDerivedFunctor α
       (HomotopyCategory.quasiIso (Modules.{u, u} B S hS X.obj X.property) (ComplexShape.up ℤ))]
     (hG9N : ∀ K : CochainComplex (Modules.{u, u} B S hS X.obj X.property) ℤ,
-      (∀ n, (K.X n).IsQuasicoherentOnSite) →
+      (∀ n, (SheafOfModules.IsQuasicoherentOnSite (K.X n))) →
         IsIso (α.app ((HomotopyCategory.quotient (Modules.{u, u} B S hS X.obj X.property)
           (ComplexShape.up ℤ)).obj K)))
     (hpush : PushforwardPreservesQuasicoherence B S hS f)
@@ -268,3 +270,4 @@ end
 end AlgebraicGeometry.Space
 
 end
+end Stacks

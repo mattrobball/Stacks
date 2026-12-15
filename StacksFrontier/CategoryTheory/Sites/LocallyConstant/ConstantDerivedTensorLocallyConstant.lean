@@ -186,7 +186,7 @@ def homologyDerivedTensorOverIso (U : C)
         (((derivedTensor Λ (R.over U) (tensorOverRingMap Λ R α U)).obj
             ((J.overPullback (ModuleCat.{u} Λ) U).mapDerivedCategory.obj A)).obj
           ((J.overPullback (ModuleCat.{u} Λ) U).mapDerivedCategory.obj B)) :=
-  (((J.overPullback (ModuleCat.{u} Λ) U).mapDerivedCategoryHomologyIso i).app
+  (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (J.overPullback (ModuleCat.{u} Λ) U) i)).app
       (((derivedTensor Λ R α).obj A).obj B)).symm ≪≫
     (DerivedCategory.homologyFunctor _ i).mapIso (derivedTensorOverObjIso Λ R α U A B)
 

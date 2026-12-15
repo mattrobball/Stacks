@@ -83,7 +83,7 @@ theorem topologicalKrullDim_supp_cokernel_structureUnitHom_le_zero {X' X : Schem
   refine (topologicalKrullDim_le_of_subset hsub).trans ?_
   have : Subsingleton ({x} : Set X) := ⟨fun a b ↦ Subtype.ext (a.property.trans b.property.symm)⟩
   have : Nonempty ({x} : Set X) := ⟨⟨x, rfl⟩⟩
-  exact le_of_eq topologicalKrullDim_eq_zero_of_nonempty_subsingleton
+  exact le_of_eq AlgebraicGeometry.topologicalKrullDim_eq_zero_of_nonempty_subsingleton
 
 /-- **The short exact sequence `0 ⟶ 𝒪_X ⟶ f_*𝒪_{X'} ⟶ f_*𝒪_{X'}/𝒪_X ⟶ 0` of `X.Modules`**,
 for a morphism whose structure-sheaf map is a monomorphism. This is the source's
@@ -120,40 +120,41 @@ theorem eulerCharacteristic_unit_eq_add_finrank (k : Type u) [Field k] {X' X : S
     {x : X} {U : X.Opens} (hU : (U : Set X) = {x}ᶜ) [IsIso (f ∣_ U)] :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
     letI : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian (f ≫ p)
-    letI : (unitModule X).IsCoherent :=
+    letI : (Root.SheafOfModules.IsCoherent (unitModule X)) :=
       Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
-    letI : (unitModule X').IsCoherent :=
+    letI : (Root.SheafOfModules.IsCoherent (unitModule X')) :=
       Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
-    letI : (cokernel (structureUnitHom f)).IsCoherent :=
+    letI : (Root.SheafOfModules.IsCoherent (cokernel (structureUnitHom f))) :=
       AlgebraicGeometry.IrreducibleDevissage.isCoherent_cokernel' _
         Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
         (pushforward_obj_unitModule f ▸
           Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite
             f (unitModule X'))
-    eulerCharacteristic k (f ≫ p) (unitModule X') =
-      eulerCharacteristic k p (unitModule X) +
-        (Module.finrank k (cohomologyOverField k p (cokernel (structureUnitHom f)) 0) : ℤ) := by
+    AlgebraicGeometry.eulerCharacteristic k (f ≫ p) (unitModule X') =
+      AlgebraicGeometry.eulerCharacteristic k p (unitModule X) +
+        (Module.finrank k (AlgebraicGeometry.cohomologyOverField k p (cokernel (structureUnitHom f)) 0) : ℤ) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
   have : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian (f ≫ p)
-  have h1 : (unitModule X).IsCoherent :=
+  have h1 : (Root.SheafOfModules.IsCoherent (unitModule X)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
-  have h1' : (unitModule X').IsCoherent :=
+  have h1' : (Root.SheafOfModules.IsCoherent (unitModule X')) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
-  have h2' : ((Scheme.Modules.pushforward f).obj (unitModule X')).IsCoherent :=
+  have h2' : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj (unitModule X'))) :=
     Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite
       f (unitModule X')
-  have h2 : ((Stacks.AffineAlgebraEquivalence.pushforwardAlgebra f).underlyingModule
-      : X.Modules).IsCoherent := h2'
-  have h3 : (cokernel (structureUnitHom f)).IsCoherent :=
+  have h2 : (Root.SheafOfModules.IsCoherent ((Stacks.AffineAlgebraEquivalence.pushforwardAlgebra f).underlyingModule
+      : X.Modules)) := h2'
+  have h3 : Root.SheafOfModules.IsCoherent (cokernel (structureUnitHom f)) :=
     AlgebraicGeometry.IrreducibleDevissage.isCoherent_cokernel' _ h1 h2
-  have hadd := eulerCharacteristic_add_of_shortExact k p (shortExact_structureUnitHom f hmono)
-  have hpush := eulerCharacteristic_pushforward_of_isAffineHom k f p (unitModule X') h1' h2'
-  have hQ := eulerCharacteristic_eq_finrank_cohomologyOverField_zero_of_supp_le_zero k p
-    (cokernel (structureUnitHom f))
+  have hadd := @AlgebraicGeometry.eulerCharacteristic_add_of_shortExact k _ X p _ _
+    (shortExact_structureUnitHom f hmono) h1 h2 h3
+  have hpush := AlgebraicGeometry.eulerCharacteristic_pushforward_of_isAffineHom k f p (unitModule X') h1' h2'
+  have hQ := @AlgebraicGeometry.eulerCharacteristic_eq_finrank_cohomologyOverField_zero_of_supp_le_zero
+    k _ X p _ (cokernel (structureUnitHom f)) h3
     (topologicalKrullDim_supp_cokernel_structureUnitHom_le_zero f hU)
-  have key : eulerCharacteristic k p ((Scheme.Modules.pushforward f).obj (unitModule X')) =
-      eulerCharacteristic k p (unitModule X) +
-        eulerCharacteristic k p (cokernel (structureUnitHom f)) := hadd
+  have key : AlgebraicGeometry.eulerCharacteristic k p ((Scheme.Modules.pushforward f).obj (unitModule X')) =
+      AlgebraicGeometry.eulerCharacteristic k p (unitModule X) +
+        @AlgebraicGeometry.eulerCharacteristic k _ X p _ (cokernel (structureUnitHom f)) h3 := hadd
   rw [← hpush, key, hQ]
 
 /-! ### The genus across the step -/
@@ -175,11 +176,11 @@ theorem finrank_globalSections_sub_genus_eq (k : Type u) [Field k] {X' X : Schem
     letI : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop).hom.toAlgebra
     letI : Algebra k Γ(X', ⊤) :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫ (f ≫ p).appTop).hom.toAlgebra
-    (Module.finrank k Γ(X', ⊤) : ℤ) - (genus (f ≫ p) : ℤ) =
-      (Module.finrank k Γ(X, ⊤) : ℤ) - (genus p : ℤ) +
-        (Module.finrank k (cohomologyOverField k p (cokernel (structureUnitHom f)) 0) : ℤ) := by
-  have hX := eulerCharacteristic_unit_eq_finrank_globalSections_sub_genus k p hdim
-  have hX' := eulerCharacteristic_unit_eq_finrank_globalSections_sub_genus k (f ≫ p) hdim'
+    (Module.finrank k Γ(X', ⊤) : ℤ) - (AlgebraicGeometry.genus (f ≫ p) : ℤ) =
+      (Module.finrank k Γ(X, ⊤) : ℤ) - (AlgebraicGeometry.genus p : ℤ) +
+        (Module.finrank k (AlgebraicGeometry.cohomologyOverField k p (cokernel (structureUnitHom f)) 0) : ℤ) := by
+  have hX := AlgebraicGeometry.eulerCharacteristic_unit_eq_finrank_globalSections_sub_genus k p hdim
+  have hX' := AlgebraicGeometry.eulerCharacteristic_unit_eq_finrank_globalSections_sub_genus k (f ≫ p) hdim'
   have hmain := eulerCharacteristic_unit_eq_add_finrank k f p hmono hU
   rw [← hX, ← hX']
   exact hmain
@@ -203,8 +204,8 @@ theorem genus_eq_add_finrank_of_finrank_globalSections_eq (k : Type u) [Field k]
     letI : Algebra k Γ(X', ⊤) :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫ (f ≫ p).appTop).hom.toAlgebra
     Module.finrank k Γ(X', ⊤) = Module.finrank k Γ(X, ⊤) →
-      (genus p : ℤ) = (genus (f ≫ p) : ℤ) +
-        (Module.finrank k (cohomologyOverField k p (cokernel (structureUnitHom f)) 0) : ℤ) := by
+      (AlgebraicGeometry.genus p : ℤ) = (AlgebraicGeometry.genus (f ≫ p) : ℤ) +
+        (Module.finrank k (AlgebraicGeometry.cohomologyOverField k p (cokernel (structureUnitHom f)) 0) : ℤ) := by
   intro hsec
   have h := finrank_globalSections_sub_genus_eq k f p hmono hU hdim hdim'
   rw [hsec] at h

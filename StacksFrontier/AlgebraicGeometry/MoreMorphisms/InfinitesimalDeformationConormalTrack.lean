@@ -97,7 +97,7 @@ spellings.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction Opposite TopologicalSpace
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction Opposite TopologicalSpace
 open AlgebraicGeometry.RingedSpace
 open Stacks.Immersion Stacks.Thickenings
 
@@ -187,7 +187,7 @@ canonical. -/
 def conormalSheafPullbackRestrictIso (i : X ⟶ X') [IsImmersion i] (V : X'.Opens) :
     (modulePullback (i ⁻¹ᵁ V).ι.toLRSHom.toShHom).obj (immersionConormalSheaf i) ≅
       immersionConormalSheaf (i ∣_ V) :=
-  (modulePullbackRestrictIso X.toSheafedSpace (i ⁻¹ᵁ V)).app (immersionConormalSheaf i) ≪≫
+  (AlgebraicGeometry.RingedSpace.modulePullbackRestrictIso X.toSheafedSpace (i ⁻¹ᵁ V)).app (immersionConormalSheaf i) ≪≫
     conormalSheafSelfRestrictIso i V ≪≫ conormalSheafSelfIso (i ∣_ V)
 
 /-- **`Stacks.Immersion.conormalSheafPullbackRestrictIso` is the canonical map of the restriction
@@ -209,12 +209,12 @@ namespace AlgebraicGeometry.Scheme.Hom
 to the universal differential on sections.** This is
 `AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation_postcomp_toCotangentSheaf` read at an
 open `W` on a section. -/
-theorem cotangentSheafIso_hom_val_app_d {Y S : Scheme.{u}} (p : Y ⟶ S) (W : Y.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.cotangentSheafIso_hom_val_app_d {Y S : Scheme.{u}} (p : Y ⟶ S) (W : Y.Opens)
     (y : Γ(Y, W)) :
-    (cotangentSheafIso p).hom.val.app (op W) ((universalRelativeDerivation p).d y) =
+    (Stacks.AlgebraicGeometry.Scheme.Hom.cotangentSheafIso p).hom.val.app (op W) ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p).d y) =
       Stacks.Smooth.universalD p W y :=
   PresheafOfModulesOfCommRing.Derivation.congr_d
-    (universalRelativeDerivation_postcomp_toCotangentSheaf p) y
+    (Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation_postcomp_toCotangentSheaf p) y
 
 end AlgebraicGeometry.Scheme.Hom
 
@@ -268,30 +268,30 @@ theorem comp_val_app_apply {Z : Scheme.{u}} {M N P : Z.Modules} (f : M ⟶ N)
 pullback along `a` of `AlgebraicGeometry.Scheme.Hom.cotangentSheafIso`. -/
 def derivationDatumOfCotangent {a : X ⟶ Y} {p : Y ⟶ S} {N : X.Modules}
     (θ : Stacks.Smooth.pullbackCotangentSheaf p a ⟶ N) :
-    (Scheme.Modules.pullback a).obj (Scheme.Hom.relativeDifferentials p) ⟶ N :=
-  (Scheme.Modules.pullback a).map (Scheme.Hom.cotangentSheafIso p).hom ≫ θ
+    (Scheme.Modules.pullback a).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) ⟶ N :=
+  (Scheme.Modules.pullback a).map (AlgebraicGeometry.Scheme.Hom.cotangentSheafIso p).hom ≫ θ
 
 /-- **A derivation datum on the `AlgebraicGeometry.Scheme.Hom.relativeDifferentials` track, read
 on the `Stacks.Smooth.pullbackCotangentSheaf` track.** -/
 def cotangentDatumOfDerivationDatum {a : X ⟶ Y} {p : Y ⟶ S} {N : X.Modules}
-    (φ : (Scheme.Modules.pullback a).obj (Scheme.Hom.relativeDifferentials p) ⟶ N) :
+    (φ : (Scheme.Modules.pullback a).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) ⟶ N) :
     Stacks.Smooth.pullbackCotangentSheaf p a ⟶ N :=
   show (Scheme.Modules.pullback a).obj (Stacks.Smooth.cotangentSheaf p) ⟶ N from
-    (Scheme.Modules.pullback a).map (Scheme.Hom.cotangentSheafIso p).inv ≫ φ
+    (Scheme.Modules.pullback a).map (AlgebraicGeometry.Scheme.Hom.cotangentSheafIso p).inv ≫ φ
 
 /-- `Stacks.Thickenings.derivationDatumOfCotangent` is a left inverse of
 `Stacks.Thickenings.cotangentDatumOfDerivationDatum`. -/
 theorem derivationDatumOfCotangent_cotangentDatum {a : X ⟶ Y} {p : Y ⟶ S} {N : X.Modules}
-    (φ : (Scheme.Modules.pullback a).obj (Scheme.Hom.relativeDifferentials p) ⟶ N) :
+    (φ : (Scheme.Modules.pullback a).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) ⟶ N) :
     derivationDatumOfCotangent (cotangentDatumOfDerivationDatum φ) = φ :=
-  Iso.hom_inv_id_map_assoc (Scheme.Hom.cotangentSheafIso p) (Scheme.Modules.pullback a) φ
+  Iso.hom_inv_id_map_assoc (AlgebraicGeometry.Scheme.Hom.cotangentSheafIso p) (Scheme.Modules.pullback a) φ
 
 /-- `Stacks.Thickenings.cotangentDatumOfDerivationDatum` is a left inverse of
 `Stacks.Thickenings.derivationDatumOfCotangent`. -/
 theorem cotangentDatum_derivationDatumOfCotangent {a : X ⟶ Y} {p : Y ⟶ S} {N : X.Modules}
     (θ : Stacks.Smooth.pullbackCotangentSheaf p a ⟶ N) :
     cotangentDatumOfDerivationDatum (derivationDatumOfCotangent θ) = θ :=
-  Iso.inv_hom_id_map_assoc (Scheme.Hom.cotangentSheafIso p) (Scheme.Modules.pullback a) θ
+  Iso.inv_hom_id_map_assoc (AlgebraicGeometry.Scheme.Hom.cotangentSheafIso p) (Scheme.Modules.pullback a) θ
 
 /-- **The derivation data of the two tracks are the same data.** The two sheaves of relative
 differentials of `p : Y ⟶ S` are canonically isomorphic by
@@ -299,7 +299,7 @@ differentials of `p : Y ⟶ S` are canonically isomorphic by
 is a bijection on morphisms into any sheaf of modules on the source. -/
 def derivationDatumEquiv (a : X ⟶ Y) (p : Y ⟶ S) (N : X.Modules) :
     (Stacks.Smooth.pullbackCotangentSheaf p a ⟶ N) ≃
-      ((Scheme.Modules.pullback a).obj (Scheme.Hom.relativeDifferentials p) ⟶ N) where
+      ((Scheme.Modules.pullback a).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) ⟶ N) where
   toFun := derivationDatumOfCotangent
   invFun := cotangentDatumOfDerivationDatum
   left_inv := cotangentDatum_derivationDatumOfCotangent
@@ -317,12 +317,12 @@ the unit is `Stacks.Smooth.pullbackD_self`. -/
 theorem homEquiv_derivationDatumOfCotangent_d {a : X ⟶ Y} {p : Y ⟶ S} {N : X.Modules}
     (θ : Stacks.Smooth.pullbackCotangentSheaf p a ⟶ N) (W : Y.Opens) (y : Γ(Y, W)) :
     (((Scheme.Modules.pullbackPushforwardAdjunction a).homEquiv
-          (Scheme.Hom.relativeDifferentials p) N (derivationDatumOfCotangent θ)).val.app (op W))
-        ((Scheme.Hom.universalRelativeDerivation p).d y)
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) N (derivationDatumOfCotangent θ)).val.app (op W))
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p).d y)
       = θ.val.app (op (a ⁻¹ᵁ W)) (Stacks.Smooth.pullbackD p a W le_rfl y) := by
   have key : (Scheme.Modules.pullbackPushforwardAdjunction a).homEquiv
-        (Scheme.Hom.relativeDifferentials p) N (derivationDatumOfCotangent θ) =
-      (Scheme.Hom.cotangentSheafIso p).hom ≫
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) N (derivationDatumOfCotangent θ) =
+      (AlgebraicGeometry.Scheme.Hom.cotangentSheafIso p).hom ≫
         (Scheme.Modules.pullbackPushforwardAdjunction a).homEquiv
           (Stacks.Smooth.cotangentSheaf p) N θ :=
     Adjunction.homEquiv_naturality_left _ _ _
@@ -331,16 +331,16 @@ theorem homEquiv_derivationDatumOfCotangent_d {a : X ⟶ Y} {p : Y ⟶ S} {N : X
       (Scheme.Modules.pullbackPushforwardAdjunction a).unit.app
           (Stacks.Smooth.cotangentSheaf p) ≫ (Scheme.Modules.pushforward a).map θ :=
     Adjunction.homEquiv_unit _ _ _ _
-  refine Eq.trans (congrArg (fun φ : Scheme.Hom.relativeDifferentials p ⟶
+  refine Eq.trans (congrArg (fun φ : AlgebraicGeometry.Scheme.Hom.relativeDifferentials p ⟶
       (Scheme.Modules.pushforward a).obj N =>
-        φ.val.app (op W) ((Scheme.Hom.universalRelativeDerivation p).d y)) key) ?_
-  refine Eq.trans (comp_val_app_apply (Scheme.Hom.cotangentSheafIso p).hom
+        φ.val.app (op W) ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p).d y)) key) ?_
+  refine Eq.trans (comp_val_app_apply (AlgebraicGeometry.Scheme.Hom.cotangentSheafIso p).hom
       ((Scheme.Modules.pullbackPushforwardAdjunction a).homEquiv
         (Stacks.Smooth.cotangentSheaf p) N θ) W _) ?_
   refine Eq.trans (congrArg (fun z : Γ(Stacks.Smooth.cotangentSheaf p, W) =>
       ((Scheme.Modules.pullbackPushforwardAdjunction a).homEquiv
           (Stacks.Smooth.cotangentSheaf p) N θ).val.app (op W) z)
-      (Scheme.Hom.cotangentSheafIso_hom_val_app_d p W y)) ?_
+      (AlgebraicGeometry.Scheme.Hom.cotangentSheafIso_hom_val_app_d p W y)) ?_
   refine Eq.trans (congrArg (fun φ : Stacks.Smooth.cotangentSheaf p ⟶
       (Scheme.Modules.pushforward a).obj N =>
         φ.val.app (op W) (Stacks.Smooth.universalD p W y)) key2) ?_

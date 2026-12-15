@@ -54,6 +54,7 @@ universe of `R`, so everything here is stated for `ModuleCat.{u} R` with `R : Ty
 * [The Stacks Project, Tag 0FNH](https://stacks.math.columbia.edu/tag/0FNH)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory MonoidalCategory
@@ -61,6 +62,7 @@ open CategoryTheory MonoidalCategory
 universe u
 
 namespace CochainComplex.HomComplex
+open scoped _root_.CochainComplex
 
 section ShiftTensor
 
@@ -295,3 +297,4 @@ end ShiftTensor
 end CochainComplex.HomComplex
 
 end
+end Stacks

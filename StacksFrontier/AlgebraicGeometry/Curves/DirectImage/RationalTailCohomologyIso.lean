@@ -134,12 +134,12 @@ def pushforwardStructureSheafIso
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    {hC : IsRationalTail k X C} {c : X ⟶ complementaryCurve C}
-    (hc : IsContractionOfRationalTail hC c) :
-    SheafOfModules.unit (complementaryCurve C).ringCatSheaf ≅
+    {hC : AlgebraicGeometry.IsRationalTail k X C} {c : X ⟶ AlgebraicGeometry.complementaryCurve C}
+    (hc : AlgebraicGeometry.IsContractionOfRationalTail hC c) :
+    SheafOfModules.unit (AlgebraicGeometry.complementaryCurve C).ringCatSheaf ≅
       (Scheme.Modules.pushforward c).obj (SheafOfModules.unit X.ringCatSheaf) :=
-  @asIso _ _ _ _ (structureSheafToPushforward c)
-    (isIso_unitToPushforwardObjUnit_of_isIso_ringCatSheafHom c
+  @asIso _ _ _ _ (AlgebraicGeometry.structureSheafToPushforward c)
+    (AlgebraicGeometry.isIso_unitToPushforwardObjUnit_of_isIso_ringCatSheafHom c
       (isIso_structureSheaf_to_pushforward k X hdim hnodal C hC hc))
 
 /-- **Contracting a rational tail does not change the cohomology of the structure sheaf**: for a
@@ -156,15 +156,15 @@ def contractionCohomologyObjIso
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    {hC : IsRationalTail k X C} {c : X ⟶ complementaryCurve C}
-    (hc : IsContractionOfRationalTail hC c) (n : ℕ) :
+    {hC : AlgebraicGeometry.IsRationalTail k X C} {c : X ⟶ AlgebraicGeometry.complementaryCurve C}
+    (hc : AlgebraicGeometry.IsContractionOfRationalTail hC c) (n : ℕ) :
     (ModuleCat.restrictScalars c.appTop.hom).obj
         (((moduleGlobalSections X).rightDerived n).obj (SheafOfModules.unit X.ringCatSheaf)) ≅
-      ((moduleGlobalSections (complementaryCurve C)).rightDerived n).obj
-        (SheafOfModules.unit (complementaryCurve C).ringCatSheaf) :=
-  letI : HasDerivedCategory.{u + 1} (complementaryCurve C).Modules :=
+      ((moduleGlobalSections (AlgebraicGeometry.complementaryCurve C)).rightDerived n).obj
+        (SheafOfModules.unit (AlgebraicGeometry.complementaryCurve C).ringCatSheaf) :=
+  letI : HasDerivedCategory.{u + 1} (AlgebraicGeometry.complementaryCurve C).Modules :=
     HasDerivedCategory.standard _
-  letI : HasDerivedCategory.{u + 1} (ModuleCat.{u} Γ(complementaryCurve C, ⊤)) :=
+  letI : HasDerivedCategory.{u + 1} (ModuleCat.{u} Γ(AlgebraicGeometry.complementaryCurve C, ⊤)) :=
     HasDerivedCategory.standard _
   let R := ModuleCat.restrictScalars.{u} c.appTop.hom
   have _ : R.Additive := ⟨by intros; rfl⟩
@@ -172,13 +172,13 @@ def contractionCohomologyObjIso
   have _ : PreservesFiniteColimits R := ⟨fun _ _ _ => ⟨fun {_} => inferInstance⟩⟩
   have _ : R.PreservesHomology := Functor.preservesHomologyOfExact R
   (Stacks.Cohomology.ModuleComparison.rightDerivedCompIso (moduleGlobalSections X) R
-        (Scheme.Modules.pushforward c ⋙ moduleGlobalSections (complementaryCurve C))
+        (Scheme.Modules.pushforward c ⋙ moduleGlobalSections (AlgebraicGeometry.complementaryCurve C))
         (sectionsRestrictionIsoTop c) n).app (SheafOfModules.unit X.ringCatSheaf) ≪≫
     Stacks.AcyclicCollapse.objIso (Scheme.Modules.pushforward c)
-      (moduleGlobalSections (complementaryCurve C))
+      (moduleGlobalSections (AlgebraicGeometry.complementaryCurve C))
       (Stacks.Cohomology.ClosedImmersion.rightAcyclic_moduleGlobalSections_pushforward_injective c)
       (fun m hm => isZero_rightDerived_pushforward_ambientStructureSheaf hdim hnodal hc m hm) n ≪≫
-    (((moduleGlobalSections (complementaryCurve C)).rightDerived n).mapIso
+    (((moduleGlobalSections (AlgebraicGeometry.complementaryCurve C)).rightDerived n).mapIso
       (pushforwardStructureSheafIso hdim hnodal hc)).symm
 
 /-! ### The genus clause -/
@@ -202,13 +202,13 @@ sections cohomology with scalars restricted along `Scheme.Hom.appTop`. This is
 the structure map traded for the `appTop` one. -/
 def structureSheafCohomologyIsoRestrict (k : Type u) [Field k] {Y : Scheme.{u}}
     (h : Y ⟶ Spec (.of k)) (n : ℕ) :
-    structureSheafCohomology h n ≅
+    AlgebraicGeometry.structureSheafCohomology h n ≅
       (ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫ h.appTop).hom).obj
         (((moduleGlobalSections Y).rightDerived n).obj (SheafOfModules.unit Y.ringCatSheaf)) :=
-  structureSheafCohomologyIsoCohomologyOverField k h n ≪≫
+  AlgebraicGeometry.structureSheafCohomologyIsoCohomologyOverField k h n ≪≫
     (ModuleCat.restrictScalarsCongr (comp_appTop_hom_eq_comp_appLE_hom k h)).symm.app _
 
-variable {c : X ⟶ complementaryCurve C}
+variable {c : X ⟶ AlgebraicGeometry.complementaryCurve C}
 
 omit [IsProper (X ↘ Spec (.of k))] in
 /-- **A contraction of a rational tail is an isomorphism on global functions, with the inclusion
@@ -216,11 +216,11 @@ of the complementary curve as its inverse.** The retraction clause of
 `AlgebraicGeometry.IsContractionOfRationalTail` gives one composite, and the other follows
 because `c.appTop` is invertible
 (`Stacks.Curves.isIso_appTop_of_isContractionOfRationalTail`). -/
-theorem appTop_complementaryCurveι_comp_appTop [IsReduced X] (hC : IsRationalTail k X C)
-    (hc : IsContractionOfRationalTail hC c) :
-    (complementaryCurveι C).appTop ≫ c.appTop = 𝟙 Γ(X, ⊤) := by
+theorem appTop_complementaryCurveι_comp_appTop [AlgebraicGeometry.IsReduced X] (hC : AlgebraicGeometry.IsRationalTail k X C)
+    (hc : AlgebraicGeometry.IsContractionOfRationalTail hC c) :
+    (AlgebraicGeometry.complementaryCurveι C).appTop ≫ c.appTop = 𝟙 Γ(X, ⊤) := by
   have := isIso_appTop_of_isContractionOfRationalTail hC hc
-  have h : c.appTop ≫ (complementaryCurveι C).appTop = 𝟙 _ := by
+  have h : c.appTop ≫ (AlgebraicGeometry.complementaryCurveι C).appTop = 𝟙 _ := by
     rw [← Scheme.Hom.comp_appTop, hc.1]
     simp
   rw [← IsIso.inv_eq_of_hom_inv_id h, IsIso.inv_hom_id]
@@ -230,10 +230,10 @@ omit [IsProper (X ↘ Spec (.of k))] in
 functions.** This is what makes the cohomology comparison
 `Stacks.Curves.contractionCohomologyObjIso` an identification of `k`-modules: the `k`-algebra
 structure of `Γ(X, ⊤)` is the one of `Γ(X', ⊤)` pushed along `c.appTop`. -/
-theorem structureMap_appTop_comp_appTop [IsReduced X] (hC : IsRationalTail k X C)
-    (hc : IsContractionOfRationalTail hC c) :
+theorem structureMap_appTop_comp_appTop [AlgebraicGeometry.IsReduced X] (hC : AlgebraicGeometry.IsRationalTail k X C)
+    (hc : AlgebraicGeometry.IsContractionOfRationalTail hC c) :
     ((Scheme.ΓSpecIso (.of k)).inv ≫
-        (complementaryCurveι C ≫ (X ↘ Spec (.of k))).appTop) ≫ c.appTop =
+        (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))).appTop) ≫ c.appTop =
       (Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop := by
   rw [Scheme.Hom.comp_appTop, Category.assoc, Category.assoc,
     appTop_complementaryCurveι_comp_appTop hC hc, Category.comp_id]
@@ -257,24 +257,24 @@ theorem genus_complementaryCurve
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalTail k X C) :
-    genus (complementaryCurveι C ≫ (X ↘ Spec (.of k))) = genus (X ↘ Spec (.of k)) := by
-  have : IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodal
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalTail k X C) :
+    AlgebraicGeometry.genus (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))) = AlgebraicGeometry.genus (X ↘ Spec (.of k)) := by
+  have : AlgebraicGeometry.IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodal
   set c := canonicalContraction k X hdim hnodal C hC with hcdef
-  have hc : IsContractionOfRationalTail hC c :=
+  have hc : AlgebraicGeometry.IsContractionOfRationalTail hC c :=
     isContractionOfRationalTail_canonicalContraction k X hdim hnodal C hC
   have hgf := congrArg CommRingCat.Hom.hom (structureMap_appTop_comp_appTop hC hc).symm
   rw [CommRingCat.hom_comp] at hgf
-  have e : structureSheafCohomology (X ↘ Spec (.of k)) 1 ≅
-      structureSheafCohomology (complementaryCurveι C ≫ (X ↘ Spec (.of k))) 1 :=
+  have e : AlgebraicGeometry.structureSheafCohomology (X ↘ Spec (.of k)) 1 ≅
+      AlgebraicGeometry.structureSheafCohomology (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))) 1 :=
     structureSheafCohomologyIsoRestrict k (X ↘ Spec (.of k)) 1 ≪≫
       ModuleCat.restrictScalarsComp'App _ _ _ hgf _ ≪≫
       (ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫
-          (complementaryCurveι C ≫ (X ↘ Spec (.of k))).appTop).hom).mapIso
+          (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))).appTop).hom).mapIso
         (contractionCohomologyObjIso hdim hnodal hc 1) ≪≫
       (structureSheafCohomologyIsoRestrict k
-        (complementaryCurveι C ≫ (X ↘ Spec (.of k))) 1).symm
-  rw [genus_eq_finrank_structureSheafCohomology, genus_eq_finrank_structureSheafCohomology]
+        (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))) 1).symm
+  rw [AlgebraicGeometry.genus_eq_finrank_structureSheafCohomology, AlgebraicGeometry.genus_eq_finrank_structureSheafCohomology]
   exact (e.toLinearEquiv.finrank_eq).symm
 
 end Stacks.Curves

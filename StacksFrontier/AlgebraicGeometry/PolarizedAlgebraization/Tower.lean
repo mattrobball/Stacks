@@ -74,7 +74,7 @@ structure PolarizedTower where
   /-- Each structure morphism is flat. -/
   flat : ∀ n : ℕ, Flat (f n)
   /-- Each structure morphism is of finite presentation. -/
-  finitePresentation : ∀ n : ℕ, _root_.AlgebraicGeometry.FinitePresentation (f n)
+  finitePresentation : ∀ n : ℕ, AlgebraicGeometry.FinitePresentation (f n)
   /-- `ℒ_0` is ample on `X_0`. -/
   isAmple : IsAmple (X 0) (L 0)
 

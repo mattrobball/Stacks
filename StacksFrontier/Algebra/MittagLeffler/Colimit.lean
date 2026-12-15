@@ -390,7 +390,7 @@ dominated by a map `g : P → Q` into a finitely presented module, domination me
 the directed system is a functor with a colimit cocone, as in 059E and 059W; universal injectivity
 of `f i j` is injectivity of `(F.map u).hom.rTensor T` for every `T`, as in 058K (1). See the
 module docstring."]
-public theorem ModuleCat.mittagLeffler_pt_of_forall_mittagLeffler_of_forall_rTensor_injective
+public theorem _root_.Stacks.ModuleCat.mittagLeffler_pt_of_forall_mittagLeffler_of_forall_rTensor_injective
     {R : Type u} [CommRing R] [Small.{v} R] {J : Type w} [Preorder J] [IsDirectedOrder J]
     [Nonempty J] {F : J ⥤ ModuleCat.{v} R}
     (hinj : ∀ ⦃i j : J⦄ (u : i ⟶ j) (T : Type v) [AddCommGroup T] [Module R T],
@@ -406,7 +406,7 @@ public theorem ModuleCat.mittagLeffler_pt_of_forall_mittagLeffler_of_forall_rTen
       ∃ (Q : Type v) (_ : AddCommGroup Q) (_ : Module R Q) (_ : Module.FinitePresentation R Q)
         (g : P →ₗ[R] Q), ∀ (N : Type v) [AddCommGroup N] [Module R N],
           LinearMap.ker (f.rTensor N) = LinearMap.ker (g.rTensor N) := by
-  rw [Module.mittagLeffler_iff_piRightHom_injective R (↥c.pt)]
+  rw [Stacks.Module.mittagLeffler_iff_piRightHom_injective R (↥c.pt)]
   intro A Q _ _
   rw [injective_iff_map_eq_zero]
   intro x hx
@@ -426,7 +426,7 @@ public theorem ModuleCat.mittagLeffler_pt_of_forall_mittagLeffler_of_forall_rTen
     funext α
     exact Stacks.MittagLeffler.DirectedColimit.legHom_rTensor_injective hinj hc (Q α) i
       (by rw [hcomp α]; exact (map_zero _).symm)
-  have hinj' := (Module.mittagLeffler_iff_piRightHom_injective R (F.obj i)).mp (hML i) A Q
+  have hinj' := (Stacks.Module.mittagLeffler_iff_piRightHom_injective R (F.obj i)).mp (hML i) A Q
   have hy00 : y = 0 := hinj' (by rw [hy0, map_zero])
   rw [← hy, hy00, map_zero]
 

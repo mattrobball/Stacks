@@ -46,6 +46,7 @@ claim in large degrees.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open Polynomial
 
 /-- **A module over a local ring with infinite residue field is not a finite union of proper
@@ -99,6 +100,7 @@ private theorem factor_span_singleton_sup_mk_eq_zero_iff {A : Type*} [CommRing A
       by simpa using J.neg_mem hc, by ring⟩
 
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 variable {A : Type*} [CommRing A] [IsLocalRing A]
 
@@ -106,31 +108,31 @@ namespace Superficial
 
 variable (A) in
 /-- The Rees algebra of the maximal ideal, as a type. -/
-private abbrev Rees : Type _ := ↥(reesAlgebra (maximalIdeal A))
+private abbrev Rees : Type _ := ↥(reesAlgebra (IsLocalRing.maximalIdeal A))
 
 /-- The monomial `c tⁿ` of the Rees algebra, for `c ∈ 𝔪ⁿ`. -/
-private def mono (n : ℕ) (c : A) (hc : c ∈ maximalIdeal A ^ n) : Rees A :=
+private def mono (n : ℕ) (c : A) (hc : c ∈ IsLocalRing.maximalIdeal A ^ n) : Rees A :=
   ⟨monomial n c, reesAlgebra.monomial_mem.mpr hc⟩
 
-private theorem coe_mono (n : ℕ) (c : A) (hc : c ∈ maximalIdeal A ^ n) :
+private theorem coe_mono (n : ℕ) (c : A) (hc : c ∈ IsLocalRing.maximalIdeal A ^ n) :
     ((mono n c hc : Rees A) : A[X]) = monomial n c :=
   rfl
 
-private theorem coeff_mem (f : Rees A) (n : ℕ) : (f : A[X]).coeff n ∈ maximalIdeal A ^ n :=
+private theorem coeff_mem (f : Rees A) (n : ℕ) : (f : A[X]).coeff n ∈ IsLocalRing.maximalIdeal A ^ n :=
   (mem_reesAlgebra_iff _ _).mp f.property n
 
 /-- The irrelevant ideal `R₊ = (𝔪 t)` of the Rees algebra. -/
 private def irrelevant : Ideal (Rees A) :=
-  Ideal.span (Set.range fun c : maximalIdeal A => mono 1 c.val (by simp))
+  Ideal.span (Set.range fun c : IsLocalRing.maximalIdeal A => mono 1 c.val (by simp))
 
 /-- A monomial of degree `n` lies in the `n`-th power of the irrelevant ideal. -/
-private theorem mono_mem_irrelevant_pow (n : ℕ) (c : A) (hc : c ∈ maximalIdeal A ^ n) :
+private theorem mono_mem_irrelevant_pow (n : ℕ) (c : A) (hc : c ∈ IsLocalRing.maximalIdeal A ^ n) :
     mono n c hc ∈ (irrelevant (A := A)) ^ n := by
   induction n generalizing c with
   | zero =>
     simp
   | succ n ih =>
-    have key : ∀ (c : A) (hc : c ∈ maximalIdeal A ^ n * maximalIdeal A),
+    have key : ∀ (c : A) (hc : c ∈ IsLocalRing.maximalIdeal A ^ n * IsLocalRing.maximalIdeal A),
         mono (n + 1) c (by rw [pow_succ]; exact hc) ∈ irrelevant ^ (n + 1) := by
       intro c hc'
       induction hc' using Submodule.mul_induction_on' with
@@ -151,7 +153,7 @@ private theorem mono_mem_irrelevant_pow (n : ℕ) (c : A) (hc : c ∈ maximalIde
 
 /-- The ideal `𝔞 = 𝔪 R` of the Rees algebra: the coefficient of `tⁿ` lies in `𝔪ⁿ⁺¹`. -/
 private def fib : Ideal (Rees A) where
-  carrier := {f | ∀ n, (f : A[X]).coeff n ∈ maximalIdeal A ^ (n + 1)}
+  carrier := {f | ∀ n, (f : A[X]).coeff n ∈ IsLocalRing.maximalIdeal A ^ (n + 1)}
   add_mem' := by
     intro f g hf hg n
     simpa using Ideal.add_mem _ (hf n) (hg n)
@@ -217,8 +219,8 @@ private theorem mem_sat_of_irrelevant_mul_le {f : Rees A}
 
 /-- The saturation agrees with `𝔞` in large degrees. -/
 private theorem exists_mem_pow_of_mono_mem_sat :
-    ∃ N₀ : ℕ, ∀ n ≥ N₀, ∀ (r : A) (hr : r ∈ maximalIdeal A ^ n), mono n r hr ∈ sat →
-      r ∈ maximalIdeal A ^ (n + 1) := by
+    ∃ N₀ : ℕ, ∀ n ≥ N₀, ∀ (r : A) (hr : r ∈ IsLocalRing.maximalIdeal A ^ n), mono n r hr ∈ sat →
+      r ∈ IsLocalRing.maximalIdeal A ^ (n + 1) := by
   classical
   obtain ⟨s, hs⟩ := (IsNoetherian.noetherian (sat (A := A)) : (sat (A := A)).FG)
   have hmem : ∀ g ∈ s, ∃ k : ℕ, ∀ h ∈ irrelevant ^ k, h * g ∈ fib := fun g hg =>
@@ -249,7 +251,7 @@ private theorem exists_mem_pow_of_mono_mem_sat :
 /-- Some `c t` avoids each associated prime of `R / 𝔞^sat`. -/
 private theorem exists_mono_notMem {P : Ideal (Rees A)}
     (hP : P ∈ associatedPrimes (Rees A) (Rees A ⧸ (sat : Submodule (Rees A) (Rees A)))) :
-    ∃ c : maximalIdeal A, mono 1 c.val (by simp) ∉ P := by
+    ∃ c : IsLocalRing.maximalIdeal A, mono 1 c.val (by simp) ∉ P := by
   obtain ⟨hprime, x, hx⟩ := (isAssociatedPrime_iff).mp hP
   obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ x
   have hcol : ∀ r : Rees A, r ∈ P ↔ r * x ∈ sat := fun r => by
@@ -268,21 +270,21 @@ field and let `Ps` be a finite set of ideals none of which contains `𝔪`. Then
 outside every member of `Ps` and `N` such that for all `n ≥ N`, `r ∈ 𝔪ⁿ` and `b r ∈ 𝔪ⁿ⁺²` imply
 `r ∈ 𝔪ⁿ⁺¹`: the initial form of `b` is a nonzerodivisor on `⊕ 𝔪ⁿ/𝔪ⁿ⁺¹` in large degrees. -/
 theorem exists_mem_maximalIdeal_forall_mul_mem_pow_imp_mem_pow [IsNoetherianRing A]
-    [Infinite (ResidueField A)] (Ps : Finset (Ideal A)) (hPs : ∀ P ∈ Ps, ¬ maximalIdeal A ≤ P) :
-    ∃ b ∈ maximalIdeal A, (∀ P ∈ Ps, b ∉ P) ∧
-      ∃ N : ℕ, ∀ n ≥ N, ∀ r ∈ maximalIdeal A ^ n, b * r ∈ maximalIdeal A ^ (n + 2) →
-        r ∈ maximalIdeal A ^ (n + 1) := by
+    [Infinite (IsLocalRing.ResidueField A)] (Ps : Finset (Ideal A)) (hPs : ∀ P ∈ Ps, ¬ IsLocalRing.maximalIdeal A ≤ P) :
+    ∃ b ∈ IsLocalRing.maximalIdeal A, (∀ P ∈ Ps, b ∉ P) ∧
+      ∃ N : ℕ, ∀ n ≥ N, ∀ r ∈ IsLocalRing.maximalIdeal A ^ n, b * r ∈ IsLocalRing.maximalIdeal A ^ (n + 2) →
+        r ∈ IsLocalRing.maximalIdeal A ^ (n + 1) := by
   classical
-  let ℓ : maximalIdeal A →ₗ[A] Rees A :=
+  let ℓ : IsLocalRing.maximalIdeal A →ₗ[A] Rees A :=
     { toFun := fun c => mono 1 c.val (by simp)
       map_add' := fun c d => Subtype.ext (by simp [coe_mono])
       map_smul' := fun a c => Subtype.ext (by
         simp [coe_mono, Algebra.smul_def, Polynomial.C_mul_monomial]) }
   let Qs := (associatedPrimes.finite (Rees A)
     (Rees A ⧸ (sat : Submodule (Rees A) (Rees A)))).toFinset
-  let p : Ideal (Rees A) ⊕ Ideal A → Submodule A (maximalIdeal A) :=
+  let p : Ideal (Rees A) ⊕ Ideal A → Submodule A (IsLocalRing.maximalIdeal A) :=
     Sum.elim (fun Q => (Q.restrictScalars A).comap ℓ)
-      (fun P => Submodule.comap (maximalIdeal A).subtype (P ⊔ maximalIdeal A ^ 2))
+      (fun P => Submodule.comap (IsLocalRing.maximalIdeal A).subtype (P ⊔ IsLocalRing.maximalIdeal A ^ 2))
   have hp : ∀ i ∈ Qs.disjSum Ps, p i ≠ ⊤ := by
     intro i hi
     rcases i with Q | P
@@ -293,14 +295,14 @@ theorem exists_mem_maximalIdeal_forall_mul_mem_pow_imp_mem_pow [IsNoetherianRing
     · rw [Finset.inr_mem_disjSum] at hi
       intro htop
       refine hPs P hi ?_
-      have hle : maximalIdeal A ≤ P ⊔ maximalIdeal A • maximalIdeal A := by
+      have hle : IsLocalRing.maximalIdeal A ≤ P ⊔ IsLocalRing.maximalIdeal A • IsLocalRing.maximalIdeal A := by
         intro x hx
-        have : (⟨x, hx⟩ : maximalIdeal A) ∈ p (Sum.inr P) := htop ▸ Submodule.mem_top
+        have : (⟨x, hx⟩ : IsLocalRing.maximalIdeal A) ∈ p (Sum.inr P) := htop ▸ Submodule.mem_top
         simpa [p, pow_two, smul_eq_mul] using this
       exact Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _)
-        (ringJacobson_eq_maximalIdeal A).ge hle
+        (IsLocalRing.ringJacobson_eq_maximalIdeal A).ge hle
   have hcov := Submodule.iUnion_ne_univ_of_isLocalRing hp
-  obtain ⟨b, hb⟩ : ∃ b : maximalIdeal A, b ∉ ⋃ i ∈ Qs.disjSum Ps, (p i : Set (maximalIdeal A)) := by
+  obtain ⟨b, hb⟩ : ∃ b : IsLocalRing.maximalIdeal A, b ∉ ⋃ i ∈ Qs.disjSum Ps, (p i : Set (IsLocalRing.maximalIdeal A)) := by
     by_contra! h
     exact hcov (Set.eq_univ_of_forall h)
   simp only [Set.mem_iUnion, SetLike.mem_coe, not_exists] at hb
@@ -338,26 +340,26 @@ proof combines the Artin–Rees lemma for `bA ⊆ A`, which gives `(𝔪ⁿ⁺¹
 hypothesis, which raises the exponent one step at a time. -/
 theorem exists_forall_mul_mem_pow_succ_imp_mem_pow [IsNoetherianRing A] {b : A}
     (hreg : IsSMulRegular A b) {N : ℕ}
-    (hN : ∀ n ≥ N, ∀ r ∈ maximalIdeal A ^ n, b * r ∈ maximalIdeal A ^ (n + 2) →
-      r ∈ maximalIdeal A ^ (n + 1)) :
-    ∃ N' : ℕ, ∀ n ≥ N', ∀ r : A, b * r ∈ maximalIdeal A ^ (n + 1) →
-      r ∈ maximalIdeal A ^ n := by
-  obtain ⟨k, hk⟩ := Ideal.exists_pow_inf_eq_pow_smul (maximalIdeal A) (Ideal.span {b})
+    (hN : ∀ n ≥ N, ∀ r ∈ IsLocalRing.maximalIdeal A ^ n, b * r ∈ IsLocalRing.maximalIdeal A ^ (n + 2) →
+      r ∈ IsLocalRing.maximalIdeal A ^ (n + 1)) :
+    ∃ N' : ℕ, ∀ n ≥ N', ∀ r : A, b * r ∈ IsLocalRing.maximalIdeal A ^ (n + 1) →
+      r ∈ IsLocalRing.maximalIdeal A ^ n := by
+  obtain ⟨k, hk⟩ := Ideal.exists_pow_inf_eq_pow_smul (IsLocalRing.maximalIdeal A) (Ideal.span {b})
   refine ⟨N + k, fun n hn r hr => ?_⟩
-  have h1 : r ∈ maximalIdeal A ^ (n + 1 - k) := by
-    have hmem : b * r ∈ maximalIdeal A ^ (n + 1) • (⊤ : Submodule A A) ⊓ Ideal.span {b} :=
+  have h1 : r ∈ IsLocalRing.maximalIdeal A ^ (n + 1 - k) := by
+    have hmem : b * r ∈ IsLocalRing.maximalIdeal A ^ (n + 1) • (⊤ : Submodule A A) ⊓ Ideal.span {b} :=
       ⟨by simpa using hr, Ideal.mem_span_singleton'.mpr ⟨r, mul_comm _ _⟩⟩
     rw [hk (n + 1) (by omega)] at hmem
-    have hle : maximalIdeal A ^ (n + 1 - k) • (maximalIdeal A ^ k • (⊤ : Submodule A A) ⊓
-        Ideal.span {b}) ≤ Ideal.span {b} * maximalIdeal A ^ (n + 1 - k) :=
-      calc _ ≤ maximalIdeal A ^ (n + 1 - k) • Ideal.span {b} :=
+    have hle : IsLocalRing.maximalIdeal A ^ (n + 1 - k) • (IsLocalRing.maximalIdeal A ^ k • (⊤ : Submodule A A) ⊓
+        Ideal.span {b}) ≤ Ideal.span {b} * IsLocalRing.maximalIdeal A ^ (n + 1 - k) :=
+      calc _ ≤ IsLocalRing.maximalIdeal A ^ (n + 1 - k) • Ideal.span {b} :=
             Submodule.smul_mono le_rfl inf_le_right
         _ = _ := by rw [smul_eq_mul, mul_comm]
     obtain ⟨z, hz, hbz⟩ := Ideal.mem_span_singleton_mul.mp (hle hmem)
     have hzr : z = r := hreg (show b • z = b • r by simpa [smul_eq_mul] using hbz)
     rwa [hzr] at hz
   -- raise the exponent from `n + 1 - k` to `n`
-  have key : ∀ t j : ℕ, j + t = n → N ≤ j → r ∈ maximalIdeal A ^ j → r ∈ maximalIdeal A ^ n := by
+  have key : ∀ t j : ℕ, j + t = n → N ≤ j → r ∈ IsLocalRing.maximalIdeal A ^ j → r ∈ IsLocalRing.maximalIdeal A ^ n := by
     intro t
     induction t with
     | zero => intro j hj _ hr'; rwa [← hj]
@@ -371,17 +373,17 @@ theorem exists_forall_mul_mem_pow_succ_imp_mem_pow [IsNoetherianRing A] {b : A}
 `ℓ(A/(bA + 𝔪ⁿ⁺¹)) + ℓ(A/𝔪ⁿ) = ℓ(A/𝔪ⁿ⁺¹)`, from the exact sequence
 `0 → A/𝔪ⁿ → A/𝔪ⁿ⁺¹ → A/(bA + 𝔪ⁿ⁺¹) → 0` whose first map is multiplication by `b`. -/
 theorem length_quotient_span_singleton_sup_add_length_quotient_pow {b : A}
-    (hb : b ∈ maximalIdeal A) {n : ℕ}
-    (h : ∀ r : A, b * r ∈ maximalIdeal A ^ (n + 1) → r ∈ maximalIdeal A ^ n) :
-    Module.length A (A ⧸ (Ideal.span {b} ⊔ maximalIdeal A ^ (n + 1))) +
-        Module.length A (A ⧸ maximalIdeal A ^ n) =
-      Module.length A (A ⧸ maximalIdeal A ^ (n + 1)) := by
-  let f : A ⧸ maximalIdeal A ^ n →ₗ[A] A ⧸ maximalIdeal A ^ (n + 1) :=
+    (hb : b ∈ IsLocalRing.maximalIdeal A) {n : ℕ}
+    (h : ∀ r : A, b * r ∈ IsLocalRing.maximalIdeal A ^ (n + 1) → r ∈ IsLocalRing.maximalIdeal A ^ n) :
+    Module.length A (A ⧸ (Ideal.span {b} ⊔ IsLocalRing.maximalIdeal A ^ (n + 1))) +
+        Module.length A (A ⧸ IsLocalRing.maximalIdeal A ^ n) =
+      Module.length A (A ⧸ IsLocalRing.maximalIdeal A ^ (n + 1)) := by
+  let f : A ⧸ IsLocalRing.maximalIdeal A ^ n →ₗ[A] A ⧸ IsLocalRing.maximalIdeal A ^ (n + 1) :=
     Submodule.mapQ _ _ (LinearMap.mulLeft A b) fun r hr => by
-      change b * r ∈ maximalIdeal A ^ (n + 1)
+      change b * r ∈ IsLocalRing.maximalIdeal A ^ (n + 1)
       rw [pow_succ']
       exact Ideal.mul_mem_mul hb hr
-  let g : A ⧸ maximalIdeal A ^ (n + 1) →ₗ[A] A ⧸ (Ideal.span {b} ⊔ maximalIdeal A ^ (n + 1)) :=
+  let g : A ⧸ IsLocalRing.maximalIdeal A ^ (n + 1) →ₗ[A] A ⧸ (Ideal.span {b} ⊔ IsLocalRing.maximalIdeal A ^ (n + 1)) :=
     Submodule.factor le_sup_right
   have hf : Function.Injective f := by
     rw [← LinearMap.ker_eq_bot, eq_bot_iff]
@@ -408,9 +410,9 @@ theorem length_quotient_span_singleton_sup_add_length_quotient_pow {b : A}
 satisfies `𝔪 s ⊆ J`, then `ℓ(A/J) ≤ ℓ(A/(sA + J)) + 1`: the kernel of `A/J → A/(sA + J)` is the
 image of `A/𝔪` under multiplication by `s`. -/
 theorem length_quotient_le_length_quotient_span_singleton_sup_add_one {s : A} {J : Ideal A}
-    (hs : ∀ c ∈ maximalIdeal A, c * s ∈ J) :
+    (hs : ∀ c ∈ IsLocalRing.maximalIdeal A, c * s ∈ J) :
     Module.length A (A ⧸ J) ≤ Module.length A (A ⧸ (Ideal.span {s} ⊔ J)) + 1 := by
-  let f : A ⧸ maximalIdeal A →ₗ[A] A ⧸ J :=
+  let f : A ⧸ IsLocalRing.maximalIdeal A →ₗ[A] A ⧸ J :=
     Submodule.mapQ _ _ (LinearMap.mulRight A s) fun c hc => hs c hc
   let g : A ⧸ J →ₗ[A] A ⧸ (Ideal.span {s} ⊔ J) := Submodule.factor le_sup_right
   have hfg : Function.Exact (LinearMap.range f).subtype g := by
@@ -426,10 +428,11 @@ theorem length_quotient_le_length_quotient_span_singleton_sup_add_one {s : A} {J
   rw [Module.length_eq_add_of_exact _ g (Submodule.injective_subtype _)
     (Submodule.factor_surjective _) hfg, add_comm]
   gcongr
-  have hsimple : IsSimpleModule A (A ⧸ maximalIdeal A) :=
-    (isSimpleModule_iff_isCoatom).2 (Ideal.isMaximal_def.mp (maximalIdeal.isMaximal A))
-  calc Module.length A (LinearMap.range f) ≤ Module.length A (A ⧸ maximalIdeal A) :=
+  have hsimple : IsSimpleModule A (A ⧸ IsLocalRing.maximalIdeal A) :=
+    (isSimpleModule_iff_isCoatom).2 (Ideal.isMaximal_def.mp (IsLocalRing.maximalIdeal.isMaximal A))
+  calc Module.length A (LinearMap.range f) ≤ Module.length A (A ⧸ IsLocalRing.maximalIdeal A) :=
         Module.length_le_of_surjective _ f.surjective_rangeRestrict
     _ = 1 := Module.length_eq_one A _
 
 end IsLocalRing
+end Stacks

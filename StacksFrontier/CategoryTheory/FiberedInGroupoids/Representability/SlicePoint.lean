@@ -45,9 +45,10 @@ which is what makes the identification vertical.
 * [Stacks Project, Tag 02ZW](https://stacks.math.columbia.edu/tag/02ZW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace StacksRepresentableCFG
 
@@ -87,7 +88,7 @@ theorem isHomLift_iteratedSliceBackwardIdIso {X : 𝒞} (W : Over X) :
 an object of `𝒞/X` and let `y₀` be an object of `𝒴` lying over `W`. Then there is a 1-morphism
 `y : 𝒞/W.left ⥤ 𝒴` strictly over `CategoryTheory.Over.map W.hom`, together with a vertical
 isomorphism of its value at the tautological object of `𝒞/W.left` with `y₀`. -/
-theorem exists_pointOverMap_of_obj {X : 𝒞} (q : 𝒴 ⥤ Over X) (hq : q.IsFiberedInGroupoids)
+theorem exists_pointOverMap_of_obj {X : 𝒞} (q : 𝒴 ⥤ Over X) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (W : Over X) (y₀ : 𝒴) (hy₀ : q.obj y₀ = W) :
     ∃ (y : Over W.left ⥤ 𝒴) (_ : y ⋙ q = Over.map W.hom)
       (ξ : y.obj (Over.mk (𝟙 W.left)) ≅ y₀), q.IsHomLift (𝟙 W) ξ.hom := by
@@ -96,7 +97,7 @@ theorem exists_pointOverMap_of_obj {X : 𝒞} (q : 𝒴 ⥤ Over X) (hq : q.IsFi
   have hθ : (Over.forget W).IsHomLift (𝟙 W) (iteratedSliceBackwardIdIso W).hom :=
     isHomLift_iteratedSliceBackwardIdIso W
   have hGθ : q.IsHomLift (𝟙 W) (G.map (iteratedSliceBackwardIdIso W).hom) :=
-    Functor.isHomLift_map_of_comp_eq hGq (𝟙 W) (iteratedSliceBackwardIdIso W).hom
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq hGq (𝟙 W) (iteratedSliceBackwardIdIso W).hom
   refine ⟨W.iteratedSliceBackward ⋙ G, ?_, G.mapIso (iteratedSliceBackwardIdIso W) ≪≫ ξ₀, ?_⟩
   · rw [Functor.assoc, hGq, Over.iteratedSliceBackward_forget]
   · simpa using IsHomLift.comp q (𝟙 W) (𝟙 W)
@@ -105,3 +106,4 @@ theorem exists_pointOverMap_of_obj {X : 𝒞} (q : 𝒴 ⥤ Over X) (hq : q.IsFi
 end StacksRepresentableCFG
 
 end
+end Stacks

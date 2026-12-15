@@ -79,7 +79,7 @@ theorem isCoherent_relativeDualizingModule {X Y : Scheme.{u}} [IsLocallyNoetheri
     [(quasiCoherentDerivedPushforward f hpush).IsLeftAdjoint]
     (ωY : quasiCoherentDerivedCategory Y)
     (h : IsDualizingComplex (relativeDualizingComplex f hpush ωY).obj) :
-    _root_.SheafOfModules.IsCoherent (relativeDualizingModule f hpush ωY) :=
+    Root.SheafOfModules.IsCoherent (relativeDualizingModule f hpush ωY) :=
   isCoherent_homology_of_isDualizingComplex h _
 
 end Stacks.Duality

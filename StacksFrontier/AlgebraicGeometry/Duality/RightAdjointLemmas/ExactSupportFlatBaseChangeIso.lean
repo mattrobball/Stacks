@@ -90,11 +90,11 @@ namespace AlgebraicGeometry.RingedSpace
 
 /-- A bounded below object of `D(𝒪_X)` is locally bounded below: take the whole space as the
 neighbourhood of every point. -/
-theorem isLocallyBoundedBelow_of_isBoundedBelow {X : RingedSpace.{u, u}}
-    (E : DerivedCategory (StrictlyPerfect.OXMod.{u, u, u} X))
-    (hE : DerivedCategoryB.IsBoundedBelow E) : IsLocallyBoundedBelow X E := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.isLocallyBoundedBelow_of_isBoundedBelow {X : RingedSpace.{u, u}}
+    (E : DerivedCategory (Stacks.StrictlyPerfect.OXMod.{u, u, u} X))
+    (hE : Stacks.DerivedCategoryB.IsBoundedBelow E) : Stacks.AlgebraicGeometry.RingedSpace.IsLocallyBoundedBelow X E := by
   obtain ⟨n₀, hn₀⟩ := hE
-  exact fun _ => ⟨⊤, trivial, n₀, fun i hi => (restrictModules X ⊤).map_isZero (hn₀ i hi)⟩
+  exact fun _ => ⟨⊤, trivial, n₀, fun i hi => (Stacks.AlgebraicGeometry.RingedSpace.restrictModules X ⊤).map_isZero (hn₀ i hi)⟩
 
 end AlgebraicGeometry.RingedSpace
 
@@ -122,7 +122,7 @@ is an isomorphism: `Ri_*𝒪_Z` is pseudo-coherent by [Stacks, Tag 0AVX]
 pushforward along the exact functor `i_*`, which `derivedPushforwardComparison` identifies with the
 total right derived functor `Ri_*`) and `K` is in particular locally bounded below. -/
 theorem isIso_derivedPullbackSheafHomMap_pushforward_of_flat (f : X' ⟶ X)
-    [AlgebraicGeometry.Flat f] (i : Z ⟶ X) [IsClosedImmersion i] [PseudoCoherent i]
+    [AlgebraicGeometry.Flat f] (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.PseudoCoherent i]
     (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
     (hK : DerivedCategoryB.IsBoundedBelow K) :
     IsIso (Stacks.Cohomology.DerivedInternalHomPullback.derivedPullbackSheafHomMap
@@ -133,14 +133,14 @@ theorem isIso_derivedPullbackSheafHomMap_pushforward_of_flat (f : X' ⟶ X)
     f.toLRSHom.toShHom (fun x => Flat.stalkMap f x)
     ((RingedSpaceModuleAdjunction.modulePushforward
         (Stacks.ClosedImmersion.closedQuotientOfClosedImmersion i).i).mapDerivedCategory.obj
-          (RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite Z.sheaf)))
-    (Scheme.isPseudoCoherent_pushforward_derivedStructureSheaf i inferInstance) K
-    (RingedSpace.isLocallyBoundedBelow_of_isBoundedBelow K hK)
-  have hu : RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite Z.sheaf) =
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite Z.sheaf)))
+    (AlgebraicGeometry.Scheme.isPseudoCoherent_pushforward_derivedStructureSheaf i inferInstance) K
+    (AlgebraicGeometry.RingedSpace.isLocallyBoundedBelow_of_isBoundedBelow K hK)
+  have hu : AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite Z.sheaf) =
       unitObject Z.toSheafedSpace := rfl
   let e : (RingedSpaceModuleAdjunction.modulePushforward
         (Stacks.ClosedImmersion.closedQuotientOfClosedImmersion i).i).mapDerivedCategory.obj
-          (RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite Z.sheaf)) ≅
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite Z.sheaf)) ≅
       (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
         i.toLRSHom.toShHom).obj (unitObject Z.toSheafedSpace) :=
     eqToIso (congrArg (RingedSpaceModuleAdjunction.modulePushforward
@@ -160,7 +160,7 @@ built from.
 by [Stacks, Tag 0GM7] (2), `isIso_derivedPullbackSheafHomMap_pushforward_of_flat`. -/
 theorem isIso_baseChangeSheafHomExactSupportMap_app_of_flat_of_isBoundedBelow
     (sq : IsPullback i' g f i) [IsClosedImmersion i] [AlgebraicGeometry.Flat f]
-    [PseudoCoherent i] (htor : AlgebraicGeometry.TorIndependent i f)
+    [AlgebraicGeometry.PseudoCoherent i] (htor : AlgebraicGeometry.TorIndependent i f)
     (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
     (hbb : DerivedCategoryB.IsBoundedBelow K) :
     IsIso ((baseChangeSheafHomExactSupportMap sq htor).app K) :=
@@ -189,7 +189,7 @@ uses only that `K` is bounded below, as the footnote to the source's second proo
 @[stacks 0E2M]
 theorem baseChangeSheafHomExactSupportMap_isIso_of_flat_pseudoCoherent
     (sq : IsPullback i' g f i) [IsClosedImmersion i] [AlgebraicGeometry.Flat f]
-    [PseudoCoherent i]
+    [AlgebraicGeometry.PseudoCoherent i]
     (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
     (hbb : DerivedCategoryB.IsBoundedBelow K)
     (_hqc : @Stacks.DerivedQCoh.IsDQCoh _ _ _

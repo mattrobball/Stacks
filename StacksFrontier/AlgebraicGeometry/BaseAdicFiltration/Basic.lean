@@ -139,11 +139,11 @@ theorem germ_algebraMap (p : U ⟶ Spec (CommRingCat.of A)) {V : U.Opens} {x : U
 /-- The stalk of `I 𝒪_U` at a point is the image of `I` in the local ring. -/
 theorem stalk_baseIdeal (p : U ⟶ Spec (CommRingCat.of A)) (I : Ideal A) (x : U) :
     letI := stalkAlgebra p x
-    IdealSheafData.stalk (baseIdeal p I) x =
+    AlgebraicGeometry.IdealSheafData.stalk (baseIdeal p I) x =
       I.map (algebraMap A (U.presheaf.stalk x)) := by
   let := stalkAlgebra p x
-  obtain ⟨V, hxV, -⟩ := exists_affineOpen_mem_le x ⊤ trivial
-  rw [IdealSheafData.stalk_eq_map_germ _ _ V hxV, baseIdeal_ideal, Ideal.map_map]
+  obtain ⟨V, hxV, -⟩ := AlgebraicGeometry.exists_affineOpen_mem_le x ⊤ trivial
+  rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ _ _ V hxV, baseIdeal_ideal, Ideal.map_map]
   refine congrArg (Ideal.map · I) (RingHom.ext fun a => ?_)
   let := sectionsAlgebra p V.val
   exact germ_algebraMap p hxV a
@@ -151,7 +151,7 @@ theorem stalk_baseIdeal (p : U ⟶ Spec (CommRingCat.of A)) (I : Ideal A) (x : U
 /-- The `n`-th power of the stalk of `I 𝒪_U` is the image of `Iⁿ`. -/
 theorem stalk_baseIdeal_pow (p : U ⟶ Spec (CommRingCat.of A)) (I : Ideal A) (n : ℕ) (x : U) :
     letI := stalkAlgebra p x
-    IdealSheafData.stalk (baseIdeal p I) x ^ n =
+    AlgebraicGeometry.IdealSheafData.stalk (baseIdeal p I) x ^ n =
       (I.map (algebraMap A (U.presheaf.stalk x))) ^ n :=
   congrArg (· ^ n) (stalk_baseIdeal p I x)
 
@@ -180,7 +180,7 @@ theorem flat_stalk_of_flat (p : U ⟶ Spec (CommRingCat.of A)) [AlgebraicGeometr
     letI := stalkAlgebra p x
     Module.Flat A (U.presheaf.stalk x) := by
   let := stalkAlgebra p x
-  obtain ⟨V, hxV, -⟩ := exists_affineOpen_mem_le x ⊤ trivial
+  obtain ⟨V, hxV, -⟩ := AlgebraicGeometry.exists_affineOpen_mem_le x ⊤ trivial
   let := sectionsAlgebra p V.val
   have hVflat := flat_sections_of_flat p V
   let : Algebra Γ(U, V.val) (U.presheaf.stalk x) :=

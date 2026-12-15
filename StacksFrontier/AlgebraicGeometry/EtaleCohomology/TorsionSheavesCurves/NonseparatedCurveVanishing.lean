@@ -66,8 +66,8 @@ colimits (Tag 03Q5).
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -144,7 +144,7 @@ def TorsionSheafSituation.ofLeIsAffineOpen (V : X.Opens) (hV : IsAffineOpen V)
   have : IsAffineHom (V.ι ≫ π) := isAffineHom_of_isAffine _
   have : IsSeparated (V.ι ≫ π) := IsSeparated.of_isAffineHom _
   have : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian (V.ι ≫ π)
-  have : IsNoetherian V := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian V := ⟨⟩
   have : CompactSpace W := isCompact_iff_compactSpace.1
     (TopologicalSpace.NoetherianSpace.isCompact (W : Set V))
   have : QuasiCompact (W.ι ≫ V.ι ≫ π) := (quasiCompact_iff_compactSpace _).2 ‹_›
@@ -271,7 +271,7 @@ theorem subsingleton_sheafH_of_three_le (q : ℕ) (hq : 3 ≤ q) :
     IsGrothendieckAbelian.hasExt _
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian π
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace π
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   obtain ⟨I, _, _, D, ι, ⟨hc⟩, hD⟩ := exists_isColimit_etaleUlift_mono F
   choose G hG using fun j ↦ (hD j).2
   have he : ∀ j, (etaleUlift.{v} X).obj (G j) ≅ D.obj j := fun j ↦ (hG j).some

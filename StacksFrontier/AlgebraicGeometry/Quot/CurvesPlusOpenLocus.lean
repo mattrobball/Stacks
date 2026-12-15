@@ -79,11 +79,13 @@ family; this is where the independence of the closed subspace structure is used.
 * [Stacks Project, Tag 03H4](https://stacks.math.columbia.edu/tag/03H4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -130,7 +132,7 @@ theorem CurveFamily.range_pointsMap_ι_singularSubspace (X : CurveFamily B hZ) :
 /-- The reduced induced structure on the singular locus is reduced. -/
 theorem CurveFamily.hasEtaleLocalProperty_isReduced_singularSubspace (X : CurveFamily B hZ) :
     Space.HasEtaleLocalProperty B integerBase hZ
-      (CurveFamily.singularSubspace B hZ X).toFunctor (fun Y : Scheme.{u} => IsReduced Y) :=
+      (CurveFamily.singularSubspace B hZ X).toFunctor (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) :=
   Space.hasEtaleLocalProperty_isReduced_reducedClosedSubspace B integerBase hZ X.total.obj
     X.total.property _ _
 
@@ -335,7 +337,7 @@ theorem CurveFamily.range_pointsMap_ι_preimage_singularSubspace {F G : CurveFam
         ((CurveFamily.singularSubspace B hZ G).preimage a.totalMap.hom).ι) =
       CurveFamily.nonSmoothLocus B hZ F := by
   set Z := CurveFamily.singularSubspace B hZ G
-  have sq := Subfunctor.isPullback_preimage a.totalMap.hom Z
+  have sq := CategoryTheory.Subfunctor.isPullback_preimage a.totalMap.hom Z
   rw [CurveFamily.nonSmoothLocus_eq_preimage B hZ a,
     ← CurveFamily.range_pointsMap_ι_singularSubspace B hZ G]
   ext x
@@ -363,7 +365,7 @@ theorem CurveFamily.preimage_finiteSingularBaseLocus {F G : CurveFamily B hZ} (a
   have hZc := CurveFamily.isClosedSubspace_singularSubspace B hZ G
   have sq : IsPullback (Z'.ι ≫ F.toBase.hom) (Z.fromPreimage a.totalMap.hom)
       (schemeSpaceMap a.baseMap).hom (Z.ι ≫ G.toBase.hom) :=
-    ((Subfunctor.isPullback_preimage a.totalMap.hom Z).paste_vert
+    ((CategoryTheory.Subfunctor.isPullback_preimage a.totalMap.hom Z).paste_vert
       (AlgebraicSpaces.isPullback_hom B integerBase hZ a.cartesian)).flip
   have hqf := Space.setOf_isQuasiFiniteAt_eq_preimage_of_isPullback' B integerBase hZ sq
     hZc.1 (schemeSpace G.base).property (schemeSpace F.base).property
@@ -403,3 +405,4 @@ theorem CurveFamily.isFiniteNonSmoothLocus_of_hom {F G : CurveFamily B hZ} (a : 
 end AlgebraicGeometry
 
 end
+end Stacks

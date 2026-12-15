@@ -184,22 +184,22 @@ with `Ω^d_{X/k} ≅ 𝒪_X`. For `i + j = d`, every nonzero `c ∈ Hʲ(X, Ω_{X
 nondegeneracy of `H¹(X, T_{X/k}) × H¹(X, Ω_{X/k}) ⟶ H²(X, 𝒪_X)` used in [Stacks, Tag 0D1R]. -/
 theorem exists_cupContraction_tangent_ne_zero_of_trivialCanonical [Smooth f] (d : ℕ)
     (hequi : TopologicalSpace.Equidimensional X) (hd : topologicalKrullDim X = d)
-    (σ : Scheme.Hom.relativeDifferentialForms f d ≅ SheafOfModules.unit X.ringCatSheaf)
-    (i j : ℤ) (hij : i + j = d) (c : sheafCohomology f (Scheme.Hom.relativeDifferentials f) j)
+    (σ : AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f d ≅ SheafOfModules.unit X.ringCatSheaf)
+    (i j : ℤ) (hij : i + j = d) (c : sheafCohomology f (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) j)
     (hc : c ≠ 0) :
     ∃ v : sheafCohomology f (tensorModule (SheafOfModules.unit X.ringCatSheaf)
-        (dualModule (Scheme.Hom.relativeDifferentials f))) i,
+        (dualModule (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f))) i,
       (cupContraction (cupProductOnSpace X.toRingedSpace)
         (dualContraction (SheafOfModules.unit X.ringCatSheaf)
-          (Scheme.Hom.relativeDifferentials f)) i j d hij).hom (v ⊗ₜ c) ≠ 0 := by
-  have := smoothOfRelativeDimension_of_equidimensional k f hequi d hd
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)) i j d hij).hom (v ⊗ₜ c) ≠ 0 := by
+  have := AlgebraicGeometry.smoothOfRelativeDimension_of_equidimensional k f hequi d hd
   have hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      (Scheme.Hom.relativeDifferentials f) :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) :=
     have := Stacks.Discriminant.isFiniteLocallyFreeOfRank_relativeDifferentials f d
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
-      (Scheme.Hom.relativeDifferentials f) d
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) d
   exact exists_cupContraction_dualContraction_ne_zero_right f
-    (isCohenMacaulay_of_syntomic_over_field f (syntomic_of_smooth f)) hequi d hd hE
+    (AlgebraicGeometry.isCohenMacaulay_of_syntomic_over_field f (AlgebraicGeometry.syntomic_of_smooth f)) hequi d hd hE
     (σ.symm ≪≫ (nonempty_relativeDualizingComplex_iso_and_relativeDualizingModule_iso_of_smooth
       f d).2.some.symm)
     i j hij c hc

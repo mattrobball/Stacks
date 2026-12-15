@@ -141,7 +141,7 @@ theorem spanDet_ne_zero (e : Module.Basis (Fin d) κ W) {φ : (ι → κ) →ₗ
   choose c hc using fun t : Fin d => hφ (e t)
   intro h0
   have h := eval_spanDet e φ (Function.uncurry c)
-  rw [h0, map_zero, Function.curry_uncurry, funext hc, Module.Basis.det_self] at h
+  rw [h0, map_zero, Function.curry_uncurry, _root_.funext hc, Module.Basis.det_self] at h
   exact one_ne_zero h.symm
 
 omit [Fintype ι] [DecidableEq ι] in
@@ -152,7 +152,7 @@ theorem exists_span_eq_top (e : Module.Basis (Fin d) κ W) {φ : (ι → κ) →
     ∃ a : Fin d × ι → κ, Submodule.span κ (Set.range fun t => φ (Function.curry a t)) = ⊤ := by
   choose c hc using fun t : Fin d => hφ (e t)
   refine ⟨Function.uncurry c, ?_⟩
-  rw [Function.curry_uncurry, funext hc]
+  rw [Function.curry_uncurry, _root_.funext hc]
   exact e.span_eq
 
 end Stacks.SpanningTuple

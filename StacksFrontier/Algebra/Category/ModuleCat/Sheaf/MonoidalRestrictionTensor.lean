@@ -132,8 +132,8 @@ section Quasicoherent
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {O : Cᵒᵖ ⥤ CommRingCat.{w}} {Osharp : Sheaf J CommRingCat.{w}} (a : O ⟶ Osharp.obj)
-  [Presheaf.IsLocallyInjective J (toRingCatMap J a)]
-  [Presheaf.IsLocallySurjective J (toRingCatMap J a)]
+  [Presheaf.IsLocallyInjective J (CategoryTheory.Sheaf.toRingCatMap J a)]
+  [Presheaf.IsLocallySurjective J (CategoryTheory.Sheaf.toRingCatMap J a)]
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
 
 /-- **The associated sheaf of the objectwise tensor product of a quasi-coherent sheaf of
@@ -150,13 +150,13 @@ The hypotheses are the quasi-coherence of `F` and of the associated sheaf of `G`
 else. -/
 @[ega "I 9.1.1" "more general"]
 theorem isQuasicoherentOnSite_moduleSheafification_tensorObj
-    (F : SheafOfModules.{w} (toRingCat J Osharp))
+    (F : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp))
     (G : PresheafOfModules.{w} (O ⋙ forget₂ CommRingCat RingCat))
     [SheafOfModules.IsQuasicoherentOnSite F]
     [SheafOfModules.IsQuasicoherentOnSite ((PresheafOfModules.moduleSheafification J a).obj G)] :
-    ((PresheafOfModules.moduleSheafification J a).obj
+    (SheafOfModules.IsQuasicoherentOnSite ((PresheafOfModules.moduleSheafification J a).obj
       (PresheafOfModules.tensorObj
-        ((PresheafOfModules.restrictSheafFunctor J a).obj F) G)).IsQuasicoherentOnSite :=
+        ((PresheafOfModules.restrictSheafFunctor J a).obj F) G))) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     (PresheafOfModules.tensorSheafifyMixedIso J a F G)
     (Stacks.SheafOfModules.TensorLocalProperties.tensorSheaf_isQuasicoherentOnSite J Osharp F

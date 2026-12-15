@@ -46,15 +46,17 @@ continuous homomorphism of `WAdm^{count}`.
 * [Stacks Project, Tag 0ANV](https://stacks.math.columbia.edu/tag/0ANV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Stacks 0ANV for a morphism of affine formal algebraic spaces -/
 
@@ -160,3 +162,4 @@ theorem isLocallyOfFiniteType_tfae_of_isAffineFormalAlgebraicSpace {X Y : FppfSh
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

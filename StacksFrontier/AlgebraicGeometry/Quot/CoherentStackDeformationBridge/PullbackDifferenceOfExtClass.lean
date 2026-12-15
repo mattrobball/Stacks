@@ -40,24 +40,26 @@ this module only does the reduction from differences to classes.
 * [Stacks Project, Tag 08WA](https://stacks.math.columbia.edu/tag/08WA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe e u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
 
 section Fixed
 
 variable {ξ : CoherentObject D} {T' T'₂ : SchemesOver D.Y} {h : ξ.T ⟶ T'} {h₂ : ξ.T ⟶ T'₂}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
   (r : T' ⟶ ξ.T) (hr : h ≫ r = 𝟙 ξ.T)
   (hh : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h.left))
   (hfl : IsFlat B S hS (D.projection T').hom)
@@ -108,9 +110,9 @@ hypothesis `hA` is the naturality of classes for all such data, and the conclusi
 naturality of the differences, with the binders in the same order, for all such data. -/
 theorem thickeningLiftDifference_pullback_of_forall_extClass
     (hA : ∀ {ξ : CoherentObject D} {T' T'₂ : SchemesOver D.Y} {h : ξ.T ⟶ T'} {h₂ : ξ.T ⟶ T'₂}
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left)]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
       (r : T' ⟶ ξ.T) (hr : h ≫ r = 𝟙 ξ.T)
       (hh : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h.left))
       (hfl : IsFlat B S hS (D.projection T').hom)
@@ -139,9 +141,9 @@ theorem thickeningLiftDifference_pullback_of_forall_extClass
         (thickeningLiftExtClass h r hr hh hfl L).comp
           (Abelian.Ext.mk₀ (thickeningCoefficientMap g hg hh hh₂)) (add_zero 1)) :
     ∀ {ξ : CoherentObject D} {T' T'₂ : SchemesOver D.Y} {h : ξ.T ⟶ T'} {h₂ : ξ.T ⟶ T'₂}
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left)]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
       (r : T' ⟶ ξ.T) (hr : h ≫ r = 𝟙 ξ.T)
       (hh : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h.left))
       (hfl : IsFlat B S hS (D.projection T').hom)
@@ -176,3 +178,4 @@ theorem thickeningLiftDifference_pullback_of_forall_extClass
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

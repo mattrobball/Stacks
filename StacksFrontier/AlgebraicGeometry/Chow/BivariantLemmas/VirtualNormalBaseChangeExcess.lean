@@ -133,7 +133,7 @@ presentations transport through a pullback with the same basis-indexing types, w
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ReflexiveModules
 
 universe u
@@ -216,7 +216,7 @@ together with a flat projection of relative dimension `m` for its vector bundle.
 def baseChangeVirtualNormalProjection {Z X X' Nbig : Scheme.{u}} (i : Z ⟶ X)
     [IsClosedImmersion i] (f : X' ⟶ X) (N : VirtualNormalBundle i) (m : ℕ)
     (hrank : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N.bundle m)
-    (q : Nbig ⟶ pullback i f) [LocallyOfFiniteType q] (hflat : AlgebraicGeometry.Flat q)
+    (q : Nbig ⟶ Limits.pullback i f) [LocallyOfFiniteType q] (hflat : AlgebraicGeometry.Flat q)
     (hrd : AlgebraicGeometry.RelativeDimension q m) :
     VirtualNormalBundleProjection (pullback.snd i f) q m where
   normalBundle :=
@@ -236,8 +236,8 @@ variable (C : ChowSituation.{u}) (G : GysinSystem C) {Z X X' Nbig Nsub : Scheme.
   (f : X' ⟶ X) [LocallyOfFiniteType f]
   (sNbig : Nbig ⟶ C.S) [LocallyOfFiniteType sNbig]
   (sNsub : Nsub ⟶ C.S) [LocallyOfFiniteType sNsub]
-  (q : Nbig ⟶ pullback i f) [LocallyOfFiniteType q]
-  (q' : Nsub ⟶ pullback i f) [LocallyOfFiniteType q']
+  (q : Nbig ⟶ Limits.pullback i f) [LocallyOfFiniteType q]
+  (q' : Nsub ⟶ Limits.pullback i f) [LocallyOfFiniteType q']
   (hq : q ≫ (pullback.fst i f ≫ sZ) = sNbig)
   (hq' : q' ≫ (pullback.fst i f ≫ sZ) = sNsub)
   (j : Nsub ⟶ Nbig) [IsClosedImmersion j] (hj : j ≫ q = q')
@@ -245,7 +245,7 @@ variable (C : ChowSituation.{u}) (G : GysinSystem C) {Z X X' Nbig Nsub : Scheme.
   (hrank : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N.bundle m)
   (hflat : AlgebraicGeometry.Flat q) (hrd : AlgebraicGeometry.RelativeDimension q m)
   (P' : VirtualNormalBundleProjection (pullback.snd i f) q' m')
-  (Eb : (pullback i f).Modules)
+  (Eb : (Limits.pullback i f).Modules)
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} Eb e]
   (cap : HigherChernCapRule C e) (hdesc : FlatPullbackDescends C)
   (E : BivariantClass C G sNbig (f ≫ sX) (q ≫ pullback.snd i f)
@@ -295,7 +295,7 @@ theorem virtualNormalGysinRestrictionCap_eq_topChernCap_comp
       (modulePullback (pullback.fst i f).toLRSHom.toShHom).map N.surjection ≫
         Stacks.Immersion.immersionConormalSheafMap (pullback.snd i f) i (pullback.fst i f) f
           (Stacks.Immersion.toShHom_square (isPullback_pullbackSnd i f).w))
-    (x : ↥(pullback i f))
+    (x : ↥(Limits.pullback i f))
     (hinj : ∀ {T : Scheme.{u}} (g₀ : T ⟶ X') [LocallyOfFiniteType g₀] (k : ℤ),
       Function.Injective
         (bundleFlatPullback C (pullback.fst i f ≫ sZ) sNbig (pullback.snd i f) q hq m hflat hrd
@@ -353,7 +353,7 @@ theorem virtualNormalGysinRestriction_eq_of_isTopChernComposition
       (modulePullback (pullback.fst i f).toLRSHom.toShHom).map N.surjection ≫
         Stacks.Immersion.immersionConormalSheafMap (pullback.snd i f) i (pullback.fst i f) f
           (Stacks.Immersion.toShHom_square (isPullback_pullbackSnd i f).w))
-    (x : ↥(pullback i f))
+    (x : ↥(Limits.pullback i f))
     (hinj : ∀ {T : Scheme.{u}} (g₀ : T ⟶ X') [LocallyOfFiniteType g₀] (k : ℤ),
       Function.Injective
         (bundleFlatPullback C (pullback.fst i f ≫ sZ) sNbig (pullback.snd i f) q hq m hflat hrd

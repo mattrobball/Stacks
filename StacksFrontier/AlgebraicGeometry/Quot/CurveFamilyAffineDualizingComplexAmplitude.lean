@@ -46,6 +46,7 @@ Unregistered helpers towards Stacks 0E6P for at-worst-nodal families.
 * [Stacks Project, Tag 0E5V](https://stacks.math.columbia.edu/tag/0E5V)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -55,11 +56,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.CurveFamily
+open scoped _root_.AlgebraicGeometry
 
 -- The same choice of models as `AlgebraicGeometry.CurveFamily.affineDualizingComplex`; the scoped
 -- standard model leaves universe constraints of the module categories on small étale sites stuck.
@@ -106,7 +108,7 @@ outside degree `-1`
 vanish (`AlgebraicGeometry.Space.isZero_homology_of_isZero_restrictToChartScheme_homology`). -/
 theorem isZero_homology_smallEtaleDerivedModulePullback_affineDualizingComplex
     (G : CurveFamily B hZ)
-    (hA : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj G.base))
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj G.base))
     (hG : Space.IsAtWorstNodalOfRelativeDimensionOne B integerBase hZ G.toBase.hom)
     (p : Space.FieldValuedPoint B integerBase hZ (schemeSpace G.base).obj)
     (V : BigFppfOver B integerBase hZ) (v : V ⟶ p.siteObject) (q : yoneda.obj V ⟶ G.total.obj)
@@ -117,7 +119,7 @@ theorem isZero_homology_smallEtaleDerivedModulePullback_affineDualizingComplex
         ((Space.smallEtaleDerivedModulePullback B integerBase hZ
           (ObjectProperty.homMk q : schemeSpace V ⟶ G.total)).obj
             (affineDualizingComplex G hA).obj)) := by
-  have : IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) :=
+  have : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) :=
     isProper_of_isPullback_fieldValuedPoint (isPullback_schemeSpace_of_isPullback_yoneda h)
   have sq := isPullback_fieldPointPresentation h
   have hP := isAffineSpace_fieldPoint (G := G) p
@@ -138,7 +140,7 @@ theorem isZero_homology_smallEtaleDerivedModulePullback_affineDualizingComplex
 has no cohomology above degree `-1`** (the upper half of Stacks 0E6P: `ω^•_{X/S} = ω_{X/S}[1]`).
 -/
 theorem isLE_affineDualizingComplex (G : CurveFamily B hZ)
-    (hA : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj G.base))
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj G.base))
     (hG : Space.IsAtWorstNodalOfRelativeDimensionOne B integerBase hZ G.toBase.hom) :
     (affineDualizingComplex G hA).obj.IsLE (-1) := by
   have hqc := Space.isQuasiCompactSpace_of_isQuasiCompact_hom_of_isAffineSpace B integerBase hZ
@@ -177,3 +179,4 @@ theorem isLE_affineDualizingComplex (G : CurveFamily B hZ)
 end AlgebraicGeometry.CurveFamily
 
 end
+end Stacks

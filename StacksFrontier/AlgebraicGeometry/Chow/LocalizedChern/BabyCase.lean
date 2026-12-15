@@ -161,7 +161,7 @@ module of rank `< p` in degree `0`. The class `c'_p(E₂) ∈ A^p(X₂ ⟶ X)` i
 @[stacks 0F9H "the class c'_p(E₂) in A^p(X₂ ⟶ X), for E₂ restricting on X₁ ∩ X₂ to a finite \
 locally free module of rank < p in degree 0"]
 def closedCoverChernClass (hcover : Set.range i₁ ∪ Set.range i₂ = Set.univ)
-    (hrank : ∃ M : (pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
+    (hrank : ∃ M : (Limits.pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         (pullback.snd i₁ i₂).toLRSHom.toShHom).obj E₂ ≅
           (DerivedCategory.singleFunctor _ 0).obj M)) :
@@ -204,7 +204,7 @@ end PowerSum
 
 section Chern
 
-variable (hrank : ∃ M : (pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
+variable (hrank : ∃ M : (Limits.pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         (pullback.snd i₁ i₂).toLRSHom.toShHom).obj E₂ ≅
           (DerivedCategory.singleFunctor _ 0).obj M))
@@ -297,7 +297,7 @@ theorem properPushforwardChowCohomology_closedCoverChernClass
     (hrank : ∃ M : X₁.Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         i₁.toLRSHom.toShHom).obj E ≅ (DerivedCategory.singleFunctor _ 0).obj M))
-    (hrank₂ : ∃ M : (pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
+    (hrank₂ : ∃ M : (Limits.pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         (pullback.snd i₁ i₂).toLRSHom.toShHom).obj
           ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback

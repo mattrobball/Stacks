@@ -40,14 +40,14 @@ them, so every chase is done by a lemma at a variable category, applied with `ex
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Category Opposite TopologicalSpace AlgebraicGeometry
 open AlgebraicGeometry.Scheme.Hom
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Perfect.SupportedFraction (supportPush supportCohomologySheaf
@@ -55,7 +55,7 @@ open Stacks.Perfect.SupportedFraction (supportPush supportCohomologySheaf
 open Stacks.Perfect.SupportedQuasicoherent (derivedSupportedPushforward)
 open Stacks.Perfect.CechDerivedSupport (equationsClosedSet isClosed_equationsClosedSet)
 open Stacks.Perfect.FractionClass (classMapToSupport)
-open AlgebraicGeometry.RingedSpaceThickening (derivedPullbackSingleObj)
+open _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening (derivedPullbackSingleObj)
 open Stacks.DeRham.GysinCohomologyBaseChange
   (derivedPullbackSingleObj_eq_derivedToOrdinaryPullbackSingle)
 
@@ -67,7 +67,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 section Sections
 
-open Scheme.Modules (pullbackSection)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (pullbackSection)
 
 /-- A morphism of sheaves of modules carries the `inv` of an isomorphism back on sections. -/
 theorem iso_hom_val_app_of_inv {Y : Scheme.{u}} {A B : Y.Modules} (e : A ≅ B) (V : Y.Opens)
@@ -85,7 +85,7 @@ theorem pullbackComp_inv_app_pullbackSection {X Y Z : Scheme.{u}} (f : X ⟶ Y) 
         (pullbackSection (f ≫ g) M U V h a) =
       pullbackSection f ((Scheme.Modules.pullback g).obj M) W V hf
         (pullbackSection g M U W hg a) := by
-  rw [← Scheme.Modules.pullbackSection_comp f g M U W V hg hf h a]
+  rw [← AlgebraicGeometry.Scheme.Modules.pullbackSection_comp f g M U W V hg hf h a]
   change (((Scheme.Modules.pullbackComp f g).hom.app M ≫
     (Scheme.Modules.pullbackComp f g).inv.app M).val.app (op V)) _ = _
   rw [Iso.hom_inv_id_app]
@@ -134,21 +134,21 @@ theorem restrictSquarePullbackHom_app_pullbackSection (N : X.Modules) (O : W.toS
   have s1 : ((Scheme.Modules.restrictFunctorIsoPullback W.ι).hom.app N).val.app (op O) z =
       pullbackSection W.ι N (W.ι ''ᵁ O) O hO z :=
     iso_hom_val_app_of_inv ((Scheme.Modules.restrictFunctorIsoPullback W.ι).app N) O
-      ((Scheme.Modules.restrictFunctorIsoPullback_inv_pullbackSection W.ι N (W.ι ''ᵁ O) O hO
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback_inv_pullbackSection W.ι N (W.ι ''ᵁ O) O hO
         le_rfl z).trans (Stacks.Gysin.presheaf_map_le_refl N _ z))
-  have s2 := Scheme.Modules.pullbackSection_naturality (g ∣_ W)
+  have s2 := AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality (g ∣_ W)
     ((Scheme.Modules.restrictFunctorIsoPullback W.ι).hom.app N) O V h z
   rw [s1] at s2
   have hV1 : V ≤ ((g ∣_ W) ≫ W.ι) ⁻¹ᵁ (W.ι ''ᵁ O) := fun v hv => ⟨_, h hv, rfl⟩
   have hV2 : V ≤ ((g ⁻¹ᵁ W).ι ≫ g) ⁻¹ᵁ (W.ι ''ᵁ O) :=
     fun v hv => image_le_preimage_image g W h ⟨v, hv, rfl⟩
-  have s3 := Scheme.Modules.pullbackSection_comp (g ∣_ W) W.ι N (W.ι ''ᵁ O) O V hO h hV1 z
+  have s3 := AlgebraicGeometry.Scheme.Modules.pullbackSection_comp (g ∣_ W) W.ι N (W.ι ''ᵁ O) O V hO h hV1 z
   have s4 := eqToHom_app_pullbackSection (morphismRestrict_ι g W) N (W.ι ''ᵁ O) V hV1 hV2 z
   have hV3 : V ≤ (g ⁻¹ᵁ W).ι ⁻¹ᵁ (g ⁻¹ᵁ (W.ι ''ᵁ O)) :=
     fun v hv => image_le_preimage_image g W h ⟨v, hv, rfl⟩
   have s5 := pullbackComp_inv_app_pullbackSection (g ⁻¹ᵁ W).ι g N (W.ι ''ᵁ O)
     (g ⁻¹ᵁ (W.ι ''ᵁ O)) V le_rfl hV3 hV2 z
-  have s6 := Scheme.Modules.restrictFunctorIsoPullback_inv_pullbackSection (g ⁻¹ᵁ W).ι
+  have s6 := AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback_inv_pullbackSection (g ⁻¹ᵁ W).ι
     ((Scheme.Modules.pullback g).obj N) (g ⁻¹ᵁ (W.ι ''ᵁ O)) V hV3
     (image_le_preimage_image g W h) (pullbackSection g N (W.ι ''ᵁ O) (g ⁻¹ᵁ (W.ι ''ᵁ O)) le_rfl z)
   have s7 := Stacks.AlgebraicGeometry.ModuleLimits.pullbackSection_shrink g N (W.ι ''ᵁ O)
@@ -463,7 +463,7 @@ section GysinChart
 
 open Stacks.AlgebraicGeometry.ConormalEquations
 open Stacks.AlgebraicGeometry.ModuleLimits (pullbackSection_shrink)
-open Scheme.Modules (pullbackSection)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (pullbackSection)
 
 variable {Z X S Z' X' S' : Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X') (h : Z' ⟶ Z) (g : X' ⟶ X)
   (π : X ⟶ S) (π' : X' ⟶ S') (t : S' ⟶ S)
@@ -496,58 +496,58 @@ theorem chartClsHomOfClassMap_gysinBaseChangePull (hcart : IsPullback h i' i g)
         (gysinBaseChangePull i i' h g π π' t hcart right_comm p hE) =
     restrictSquarePullbackHom g W _ ≫
       (Scheme.Modules.restrictFunctor (g ⁻¹ᵁ W).ι).map
-        (relativeDifferentialFormsMap g π π' t right_comm ((p : ℤ) + (c : ℤ))) ≫
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap g π π' t right_comm ((p : ℤ) + (c : ℤ))) ≫
       chartClsHomOfClassMap i' π' p (g ⁻¹ᵁ W) (fun k => (g ∣_ W).appTop (fW k)) hT'
         (equationsClosedSet_restrict_pullback_range i i' h g hcart W fW hfW).le := by
-  have : (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))).IsQuasicoherent :=
-    isQuasicoherent_relativeDifferentialForms_natCast_add π p c
-  have : (relativeDifferentialForms π' ((p : ℤ) + (c : ℤ))).IsQuasicoherent :=
-    isQuasicoherent_relativeDifferentialForms_natCast_add π' p c
+  have : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))).IsQuasicoherent :=
+    AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms_natCast_add π p c
+  have : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π' ((p : ℤ) + (c : ℤ))).IsQuasicoherent :=
+    AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms_natCast_add π' p c
   have : ((Scheme.Modules.pullback W.ι).obj
-      (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))).IsQuasicoherent :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback W.ι _
   have hLE := isLE_supportPush_range_of_conormalRank i hE
-    (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
   have hN : DerivedCategory.TStructure.t.IsLE ((derivedSupportedPushforward X.toRingedSpace
       (Set.range i.base) (isClosed_range_base i)).obj ((DerivedCategory.singleFunctor _ 0).obj
-        (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))) (c : ℤ) := hLE
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))) (c : ℤ) := hLE
   have hιN := Stacks.AlgebraicGeometry.TopDegreeBaseChange.isLE_derivedPullback_obj'
     (X.toRingedSpace.ofRestrict W.isOpenEmbedding) _ (c : ℤ) hN
   have : DerivedCategory.TStructure.t.IsLE ((derivedSupportedPushforward X.toRingedSpace
       (Set.range i.base) (isClosed_range_base i) ⋙
         derivedPullback (X.toRingedSpace.ofRestrict W.isOpenEmbedding)).obj
       ((DerivedCategory.singleFunctor _ 0).obj
-        (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))) (c : ℤ) := hιN
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))) (c : ℤ) := hιN
   have hLEW₁ := (DerivedCategory.TStructure.t).isLE_of_iso
     ((Stacks.Perfect.SupportPushExcision.derivedSupportedPushforwardPullbackIso
       (X.toRingedSpace.ofRestrict W.isOpenEmbedding) (Set.range i.base)
       (isClosed_range_base i)).app ((DerivedCategory.singleFunctor _ 0).obj
-        (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))) (c : ℤ)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))) (c : ℤ)
   have hLEW₂ := isLE_of_eq_obj (derivedSupportedPushforward_obj_congr hfW
     (isClosed_equationsClosedSet fW) (isClosed_closedSubsetPreimage _ _ (isClosed_range_base i))
     ((DerivedCategory.singleFunctor _ 0).obj ((Scheme.Modules.pullback W.ι).obj
-      (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))))
     (isLE_supportPush_equationsClosedSet fW ((Scheme.Modules.pullback W.ι).obj
-      (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))))
   have key := chartClassMap_restrictSquare g W c (Set.range i.base) (isClosed_range_base i)
-    (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
-    (relativeDifferentialFormsMap g π π' t right_comm ((p : ℤ) + (c : ℤ))) fW hfW
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap g π π' t right_comm ((p : ℤ) + (c : ℤ))) fW hfW
     (range_base_eq_closedSubsetPreimage i i' h g hcart).symm (isClosed_range_base i') hLE
     hLEW₁ hLEW₂
   have hd := derivedPullbackSingleObj_eq_derivedToOrdinaryPullbackSingle
-    g.toLRSHom.toShHom (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
+    g.toLRSHom.toShHom (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
   have hP : gysinBaseChangePull i i' h g π π' t hcart right_comm p hE =
       supportedBaseChangePull g.toLRSHom.toShHom (Set.range i.base) (isClosed_range_base i)
         (c : ℤ) (Stacks.AlgebraicGeometry.TopDegreeBaseChange.derivedToOrdinaryPullbackSingle
-            g.toLRSHom.toShHom (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) 0 ≫
+            g.toLRSHom.toShHom (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) 0 ≫
           (DerivedCategory.singleFunctor _ 0).map
-            (relativeDifferentialFormsMap g π π' t right_comm ((p : ℤ) + (c : ℤ)))) hLE ≫
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap g π π' t right_comm ((p : ℤ) + (c : ℤ)))) hLE ≫
         eqToHom (homology_supportPush_congr
           (range_base_eq_closedSubsetPreimage i i' h g hcart).symm _ (isClosed_range_base i')
           (c : ℤ) _) :=
     congrArg (fun a => supportedBaseChangePull g.toLRSHom.toShHom (Set.range i.base)
         (isClosed_range_base i) (c : ℤ) (a ≫ (DerivedCategory.singleFunctor _ 0).map
-          (relativeDifferentialFormsMap g π π' t right_comm ((p : ℤ) + (c : ℤ)))) hLE ≫
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap g π π' t right_comm ((p : ℤ) + (c : ℤ)))) hLE ≫
         eqToHom (homology_supportPush_congr
           (range_base_eq_closedSubsetPreimage i i' h g hcart).symm _ (isClosed_range_base i')
           (c : ℤ) _)) hd
@@ -564,14 +564,14 @@ theorem chartClsOfClassMap_gysinBaseChangePull (hcart : IsPullback h i' i g)
     (fW : Fin c → Γ(W.toScheme, ⊤)) (hfW : equationsClosedSet fW = W.ι ⁻¹' Set.range i.base)
     (hT : IsClosed (W.ι ⁻¹' Set.range i.base))
     (hT' : IsClosed ((g ⁻¹ᵁ W).ι ⁻¹' Set.range i'.base)) (V : X.Opens) (hV : V ≤ W)
-    (y : Γ(relativeDifferentialForms π ((p : ℤ) + (c : ℤ)), V)) :
+    (y : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)), V)) :
     (((modulePullbackPushforwardAdjunction g.toLRSHom.toShHom).homEquiv _ _
         (gysinBaseChangePull i i' h g π π' t hcart right_comm p hE)).val.app (op V))
         (chartClsOfClassMap i π p W fW hT hfW.le V hV y) =
       chartClsOfClassMap i' π' p (g ⁻¹ᵁ W) (fun k => (g ∣_ W).appTop (fW k)) hT'
         (equationsClosedSet_restrict_pullback_range i i' h g hcart W fW hfW).le (g ⁻¹ᵁ V)
         (fun _ hz => hV hz)
-        (relativeDifferentialFormsPullback g π π' t right_comm ((p : ℤ) + (c : ℤ)) V y) := by
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g π π' t right_comm ((p : ℤ) + (c : ℤ)) V y) := by
   have hV' : g ⁻¹ᵁ V ≤ g ⁻¹ᵁ W := fun _ hz => hV hz
   have hU' : chartOpen (g ⁻¹ᵁ W) hV' ≤ (g ∣_ W) ⁻¹ᵁ chartOpen W hV :=
     (congrArg (fun φ : (g ⁻¹ᵁ W).toScheme ⟶ X => φ ⁻¹ᵁ V) (morphismRestrict_ι g W)).ge
@@ -585,9 +585,9 @@ theorem chartClsOfClassMap_gysinBaseChangePull (hcart : IsPullback h i' i g)
     (gysinBaseChangePull i i' h g π π' t hcart right_comm p hE) V
     (chartClsOfClassMap i π p W fW hT hfW.le V hV y)
   refine s1.trans ?_
-  set y₀ := (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))).presheaf.map
+  set y₀ := (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))).presheaf.map
     (homOfLE (ι_image_chartOpen W hV).le).op y
-  have s2 := Scheme.Modules.pullbackSection_res g (gysinTarget i π c p)
+  have s2 := AlgebraicGeometry.Scheme.Modules.pullbackSection_res g (gysinTarget i π c p)
     (ι_image_chartOpen W hV).ge (g ⁻¹ᵁ V) le_rfl
     (((chartClsHomOfClassMap i π p W fW hT hfW.le).val.app (op (chartOpen W hV))) y₀)
   have s3 := pullbackSection_shrink g (gysinTarget i π c p) (W.ι ''ᵁ chartOpen W hV)
@@ -600,7 +600,7 @@ theorem chartClsOfClassMap_gysinBaseChangePull (hcart : IsPullback h i' i g)
   have s5 := (restrictSquarePullbackHom_app_pullbackSection g W (gysinTarget i π c p)
     (chartOpen W hV) (chartOpen (g ⁻¹ᵁ W) hV') hU'
     (((chartClsHomOfClassMap i π p W fW hT hfW.le).val.app (op (chartOpen W hV))) y₀)).symm
-  have s6 := (Scheme.Modules.pullbackSection_naturality (g ∣_ W)
+  have s6 := (AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality (g ∣_ W)
     (chartClsHomOfClassMap i π p W fW hT hfW.le) (chartOpen W hV) (chartOpen (g ⁻¹ᵁ W) hV')
     hU' y₀).symm
   refine (congrArg _ (s5.trans (congrArg _ s6))).trans ?_
@@ -608,22 +608,22 @@ theorem chartClsOfClassMap_gysinBaseChangePull (hcart : IsPullback h i' i g)
       (pullbackSection (g ∣_ W) _ (chartOpen W hV) (chartOpen (g ⁻¹ᵁ W) hV') hU' y₀)) key
   refine s7.trans ?_
   have s8 := restrictSquarePullbackHom_app_pullbackSection g W
-    (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) (chartOpen W hV)
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) (chartOpen W hV)
     (chartOpen (g ⁻¹ᵁ W) hV') hU' y₀
-  have s9 := Scheme.Modules.pullbackSection_res g (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
+  have s9 := AlgebraicGeometry.Scheme.Modules.pullbackSection_res g (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
     (ι_image_chartOpen W hV).le ((g ⁻¹ᵁ W).ι ''ᵁ chartOpen (g ⁻¹ᵁ W) hV') hh₁ y
   refine (congrArg (fun z => ((chartClsHomOfClassMap i' π' p (g ⁻¹ᵁ W)
       (fun k => (g ∣_ W).appTop (fW k)) hT'
       (equationsClosedSet_restrict_pullback_range i i' h g hcart W fW hfW).le).val.app
         (op (chartOpen (g ⁻¹ᵁ W) hV')))
-      (((relativeDifferentialFormsMap g π π' t right_comm ((p : ℤ) + (c : ℤ))).val.app
+      (((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap g π π' t right_comm ((p : ℤ) + (c : ℤ))).val.app
         (op ((g ⁻¹ᵁ W).ι ''ᵁ chartOpen (g ⁻¹ᵁ W) hV'))) z)) (s8.trans s9)).trans ?_
   refine congrArg (fun z => ((chartClsHomOfClassMap i' π' p (g ⁻¹ᵁ W)
       (fun k => (g ∣_ W).appTop (fW k)) hT'
       (equationsClosedSet_restrict_pullback_range i i' h g hcart W fW hfW).le).val.app
         (op (chartOpen (g ⁻¹ᵁ W) hV'))) z) ?_
   exact (PresheafOfModules.naturality_apply
-    (relativeDifferentialFormsMap g π π' t right_comm ((p : ℤ) + (c : ℤ))).val
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap g π π' t right_comm ((p : ℤ) + (c : ℤ))).val
     (homOfLE (ι_image_chartOpen (g ⁻¹ᵁ W) hV').le).op _)
 
 end GysinChart

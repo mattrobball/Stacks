@@ -25,6 +25,7 @@ isomorphism is an open immersion on an open neighbourhood of `x`.
 * [Stacks Project, Tag 00QS](https://stacks.math.columbia.edu/tag/00QS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -32,13 +33,14 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An isomorphism on one local ring spreads out.** If `f : X ⟶ S` is locally of finite
 presentation and the induced map `𝒪_{S, f x} ⟶ 𝒪_{X, x}` is an isomorphism, then `f` restricts
 to an open immersion on an open neighbourhood of `x`. -/
-theorem exists_isOpenImmersion_of_isIso_stalkMap {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFinitePresentation f] (x : X) (hstalk : IsIso (f.stalkMap x)) :
-    ∃ U : X.Opens, x ∈ U ∧ IsOpenImmersion (U.ι ≫ f) := by
+theorem exists_isOpenImmersion_of_isIso_stalkMap {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (x : X) (hstalk : IsIso (f.stalkMap x)) :
+    ∃ U : X.Opens, x ∈ U ∧ AlgebraicGeometry.IsOpenImmersion (U.ι ≫ f) := by
   obtain ⟨_, ⟨V, hV, rfl⟩, hfxV, -⟩ :=
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f x)) isOpen_univ
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, hUV⟩ :=
@@ -47,7 +49,7 @@ theorem exists_isOpenImmersion_of_isIso_stalkMap {X S : Scheme.{u}} (f : X ⟶ S
   algebraize [(f.appLE V U hUV).hom]
   have hpq : (hV.primeIdealOf ⟨f x, hUV hxU⟩).asIdeal =
       (hU.primeIdealOf ⟨x, hxU⟩).asIdeal.comap (algebraMap Γ(S, V) Γ(X, U)) :=
-    congr($(IsAffineOpen.comap_primeIdealOf_appLE V hV U hU hUV hxU).asIdeal).symm
+    congr($(AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE V hV U hU hUV hxU).asIdeal).symm
   have := IsScalarTower.of_algebraMap_eq
     (R := Γ(S, V)) (S := Γ(X, U))
     (A := Localization.AtPrime (hU.primeIdealOf ⟨x, hxU⟩).asIdeal) fun _ ↦ rfl
@@ -56,7 +58,7 @@ theorem exists_isOpenImmersion_of_isIso_stalkMap {X S : Scheme.{u}} (f : X ⟶ S
       (f.appLE V U hUV).hom hpq) := by
     refine (ConcreteCategory.isIso_iff_bijective (CommRingCat.ofHom _)).mp ?_
     exact ((MorphismProperty.isomorphisms CommRingCat).arrow_mk_iso_iff
-      (IsAffineOpen.arrowStalkMapIso f V hV U hU hUV hxU)).mp hstalk
+      (AlgebraicGeometry.IsAffineOpen.arrowStalkMapIso f V hV U hU hUV hxU)).mp hstalk
   have hcomm : ∀ r : Γ(S, V), Localization.localRingHom
       (hV.primeIdealOf ⟨f x, hUV hxU⟩).asIdeal (hU.primeIdealOf ⟨x, hxU⟩).asIdeal
       (f.appLE V U hUV).hom hpq
@@ -81,7 +83,7 @@ theorem exists_isOpenImmersion_of_isIso_stalkMap {X S : Scheme.{u}} (f : X ⟶ S
   have hxg : x ∈ X.basicOpen g := by
     let _ := X.presheaf.algebra_section_stalk (⟨x, hxU⟩ : U)
     have := hU.isLocalization_stalk ⟨x, hxU⟩
-    exact (Scheme.mem_basicOpen X g x hxU).mpr
+    exact (AlgebraicGeometry.Scheme.mem_basicOpen X g x hxU).mpr
       ((IsLocalization.AtPrime.isUnit_to_map_iff (X.presheaf.stalk (⟨x, hxU⟩ : U))
         (hU.primeIdealOf ⟨x, hxU⟩).asIdeal g).mpr hg)
   have := hU.isLocalization_basicOpen g
@@ -102,12 +104,12 @@ theorem exists_isOpenImmersion_of_isIso_stalkMap {X S : Scheme.{u}} (f : X ⟶ S
       (Localization.Away g), α.commutes] at h2
   have hle : X.basicOpen g ≤ f ⁻¹ᵁ S.basicOpen g' := by
     have h1 : X.basicOpen (f.appLE V U hUV g') = U ⊓ f ⁻¹ᵁ S.basicOpen g' :=
-      Scheme.basicOpen_appLE f U V hUV g'
+      AlgebraicGeometry.Scheme.basicOpen_appLE f U V hUV g'
     have h2 : X.basicOpen (algebraMap Γ(X, U) Γ(X, X.basicOpen g)
         (f.appLE V U hUV g')) = X.basicOpen g := X.basicOpen_of_isUnit hunit
     rw [show algebraMap Γ(X, U) Γ(X, X.basicOpen g) (f.appLE V U hUV g') =
       X.presheaf.map (homOfLE (X.basicOpen_le g)).op (f.appLE V U hUV g') from rfl,
-      Scheme.basicOpen_res, h1] at h2
+      AlgebraicGeometry.Scheme.basicOpen_res, h1] at h2
     exact h2.ge.trans (le_trans inf_le_right inf_le_right)
   let Θ : Γ(X, X.basicOpen g) ≃+* Γ(S, S.basicOpen g') :=
     (α.toRingEquiv.symm.trans ψ.toRingEquiv).trans β.toRingEquiv
@@ -121,10 +123,10 @@ theorem exists_isOpenImmersion_of_isIso_stalkMap {X S : Scheme.{u}} (f : X ⟶ S
       have h1 : S.presheaf.map (homOfLE (S.basicOpen_le g')).op ≫
           f.appLE (S.basicOpen g') (X.basicOpen g) hle =
           f.appLE V (X.basicOpen g) ((X.basicOpen_le g).trans hUV) :=
-        Scheme.Hom.map_appLE f hle _
+        AlgebraicGeometry.Scheme.Hom.map_appLE f hle _
       have h2 : f.appLE V U hUV ≫ X.presheaf.map (homOfLE (X.basicOpen_le g)).op =
           f.appLE V (X.basicOpen g) ((X.basicOpen_le g).trans hUV) :=
-        Scheme.Hom.appLE_map f hUV _
+        AlgebraicGeometry.Scheme.Hom.appLE_map f hUV _
       exact congr($(h1.trans h2.symm) r)
     simp only [RingHom.coe_comp, Function.comp_apply, happ, RingHom.id_apply]
     rw [show (Θ : Γ(X, X.basicOpen g) →+* Γ(S, S.basicOpen g'))
@@ -139,35 +141,36 @@ theorem exists_isOpenImmersion_of_isIso_stalkMap {X S : Scheme.{u}} (f : X ⟶ S
     exact hfun ▸ Θ.symm.bijective
   have : IsIso (f.appLE (S.basicOpen g') (X.basicOpen g) hle) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr hbij'
-  have : IsAffine (X.basicOpen g).toScheme := hU.basicOpen g
-  have : IsAffine (S.basicOpen g').toScheme := hV.basicOpen g'
+  have : AlgebraicGeometry.IsAffine (X.basicOpen g).toScheme := hU.basicOpen g
+  have : AlgebraicGeometry.IsAffine (S.basicOpen g').toScheme := hV.basicOpen g'
   have : IsIso (f.resLE (S.basicOpen g') (X.basicOpen g) hle).appTop := by
-    rw [Scheme.Hom.appTop, Scheme.Hom.resLE_app_top]
+    rw [AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.resLE_app_top]
     infer_instance
   have : IsIso (f.resLE (S.basicOpen g') (X.basicOpen g) hle ≫
       (S.basicOpen g').toScheme.toSpecΓ) := by
-    rw [Scheme.toSpecΓ_naturality]
+    rw [AlgebraicGeometry.Scheme.toSpecΓ_naturality]
     infer_instance
   have : IsIso (f.resLE (S.basicOpen g') (X.basicOpen g) hle) :=
     IsIso.of_isIso_comp_right _ (S.basicOpen g').toScheme.toSpecΓ
   refine ⟨X.basicOpen g, hxg, ?_⟩
-  rw [← Scheme.Hom.resLE_comp_ι f hle]
+  rw [← AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hle]
   infer_instance
 
 /-- An étale morphism whose map of local rings at `x` is an isomorphism is an open immersion on
 an open neighbourhood of `x`. -/
-theorem exists_isOpenImmersion_of_etale_of_isIso_stalkMap {X S : Scheme.{u}} (f : X ⟶ S)
-    [Etale f] (x : X) (hstalk : IsIso (f.stalkMap x)) :
-    ∃ U : X.Opens, x ∈ U ∧ IsOpenImmersion (U.ι ≫ f) :=
+theorem exists_isOpenImmersion_of_etale_of_isIso_stalkMap {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.Etale f] (x : X) (hstalk : IsIso (f.stalkMap x)) :
+    ∃ U : X.Opens, x ∈ U ∧ AlgebraicGeometry.IsOpenImmersion (U.ι ≫ f) :=
   exists_isOpenImmersion_of_isIso_stalkMap f x hstalk
 
 /-- A morphism locally of finite presentation which is an isomorphism on all local rings is a
 local isomorphism, that is, it is source-locally an open immersion. -/
-theorem isLocalIso_of_forall_isIso_stalkMap {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFinitePresentation f] (hstalk : ∀ x : X, IsIso (f.stalkMap x)) :
-    IsLocalIso f :=
+theorem isLocalIso_of_forall_isIso_stalkMap {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (hstalk : ∀ x : X, IsIso (f.stalkMap x)) :
+    AlgebraicGeometry.IsLocalIso f :=
   ⟨fun x ↦ exists_isOpenImmersion_of_isIso_stalkMap f x (hstalk x)⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

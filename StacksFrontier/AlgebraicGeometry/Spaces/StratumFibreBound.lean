@@ -64,15 +64,17 @@ isomorphisms.
 * [Stacks Project, Tag 02KA](https://stacks.math.columbia.edu/tag/02KA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -102,16 +104,16 @@ theorem schemeFibreDegreeGe_iff_presheafFibreDegreeGe
         ∃ r : ℕ, d ≤ r ∧ Stacks.Morphisms.IsFiniteLocallyFreeOfRank
           ((BigFppfOver.toScheme B S hS).map (hf.snd a)) r) ↔
       ((¬ (MorphismProperty.inverseImage
-            (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+            (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS)).presheaf (pullback.fst a f)) ∨
         ∃ r : ℕ, d ≤ r ∧
           (MorphismProperty.inverseImage
             (Stacks.Morphisms.IsFiniteLocallyFreeOfRank.property.{u} r)
             (BigFppfOver.toScheme B S hS)).presheaf (pullback.fst a f)) := by
   have _hfinIso : MorphismProperty.RespectsIso
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-      (P := (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u}))
+      (P := (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
   have hfin := presheafFibreProperty_iff_schemeFibreProperty B S hS
     (P := @_root_.AlgebraicGeometry.IsFinite.{u}) f hf a
   have hrank (r : ℕ) := presheafFibreProperty_iff_schemeFibreProperty B S hS
@@ -121,7 +123,7 @@ theorem schemeFibreDegreeGe_iff_presheafFibreDegreeGe
 
 /-- Postcomposing with an isomorphism does not change whether a morphism is finite locally free of
 rank `r`. -/
-private theorem isFiniteLocallyFreeOfRank_comp_hom_iff {X Y Z : Scheme.{u}} (g : Z ⟶ X)
+private theorem isFiniteLocallyFreeOfRank_comp_hom_iff {X Y Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X)
     (e : X ≅ Y) (r : ℕ) :
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank (g ≫ e.hom) r ↔
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank g r :=
@@ -136,11 +138,11 @@ theorem not_presheafFibreDegreeGe_of_rank_le
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V A : BigFppfOver B S hS}
     (f : yoneda.obj V ⟶ X) (hf : yoneda.relativelyRepresentable f)
     (a : yoneda.obj A ⟶ X) {k : Type u} [Field k]
-    (e : (BigFppfOver.toScheme B S hS).obj A ≅ Spec (.of k)) {n r : ℕ} (hrn : r ≤ n)
+    (e : (BigFppfOver.toScheme B S hS).obj A ≅ AlgebraicGeometry.Spec (.of k)) {n r : ℕ} (hrn : r ≤ n)
     (hr : Stacks.Morphisms.IsFiniteLocallyFreeOfRank
       ((BigFppfOver.toScheme B S hS).map (hf.snd a)) r) :
     ¬ ((¬ (MorphismProperty.inverseImage
-            (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+            (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS)).presheaf (pullback.fst a f)) ∨
         ∃ r' : ℕ, n + 1 ≤ r' ∧
           (MorphismProperty.inverseImage
@@ -165,10 +167,10 @@ theorem hasUniversallyBoundedFibers_restrict_of_not_presheafFibreDegreeGe
     (hj : _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j))
     (n : ℕ)
     (h : ∀ (k : Type u) (_ : Field k) (T : BigFppfOver B S hS),
-      ((BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of k)) →
+      ((BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of k)) →
       ∀ ξ : yoneda.obj T ⟶ X,
         ¬ ((¬ (MorphismProperty.inverseImage
-              (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+              (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
               (BigFppfOver.toScheme B S hS)).presheaf (pullback.fst ξ f)) ∨
           ∃ r : ℕ, n + 1 ≤ r ∧
             (MorphismProperty.inverseImage
@@ -178,9 +180,9 @@ theorem hasUniversallyBoundedFibers_restrict_of_not_presheafFibreDegreeGe
   have _hT : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) := by
     apply comp_preservesLimitsOfShape
   have _hfinIso : MorphismProperty.RespectsIso
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-      (P := (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u}))
+      (P := (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
   refine hasUniversallyBoundedFibers_of_bound B S hS W _ (n : ℤ) fun k _ T e ξ => ?_
   have hnot := h k ‹_› T e ξ
   rw [← schemeFibreDegreeGe_iff_presheafFibreDegreeGe B S hS f hf ξ (n + 1), not_or,
@@ -190,12 +192,12 @@ theorem hasUniversallyBoundedFibers_restrict_of_not_presheafFibreDegreeGe
   have hmopen : _root_.AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map (Limits.pullback.snd j φ)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}))
+      (P := (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       ((IsPullback.of_hasPullback j φ).map (BigFppfOver.toScheme B S hS)) hj
   have _hq : _root_.AlgebraicGeometry.IsFinite
       ((BigFppfOver.toScheme B S hS).map (hf.snd ξ) ≫ e.hom) :=
     MorphismProperty.RespectsIso.postcomp
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u}) e.hom _ hfin
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) e.hom _ hfin
   obtain ⟨r, hrn, hr⟩ := exists_isFiniteLocallyFreeOfRank_le_of_isOpenImmersion_of_isFinite
     ((BigFppfOver.toScheme B S hS).map (hf.snd ξ) ≫ e.hom)
     ((BigFppfOver.toScheme B S hS).map (Limits.pullback.snd j φ)) n
@@ -218,10 +220,10 @@ theorem hasUniversallyBoundedFibers_of_not_presheafFibreDegreeGe
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V : BigFppfOver B S hS}
     (f : yoneda.obj V ⟶ X) (hf : yoneda.relativelyRepresentable f) (n : ℕ)
     (h : ∀ (k : Type u) (_ : Field k) (T : BigFppfOver B S hS),
-      ((BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of k)) →
+      ((BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of k)) →
       ∀ ξ : yoneda.obj T ⟶ X,
         ¬ ((¬ (MorphismProperty.inverseImage
-              (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+              (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
               (BigFppfOver.toScheme B S hS)).presheaf (pullback.fst ξ f)) ∨
           ∃ r : ℕ, n + 1 ≤ r ∧
             (MorphismProperty.inverseImage
@@ -239,3 +241,4 @@ theorem hasUniversallyBoundedFibers_of_not_presheafFibreDegreeGe
 end AlgebraicGeometry.Space
 
 end
+end Stacks

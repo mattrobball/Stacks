@@ -38,11 +38,13 @@ hypotheses and conclusions are those statements'.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LimitNoetherianSituation
 
@@ -55,16 +57,16 @@ sufficiently late stage. -/
 @[stacks 0CNT "eventual flatness"]
 public theorem eventually_flat_morphismAt
     (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (hf : f ≫ pY = pX)
-    [QuasiSeparated pX] [LocallyOfFiniteType pX] [QuasiCompact pX]
-    [QuasiSeparated pY] [LocallyOfFiniteType pY] [QuasiCompact pY]
-    [Flat f] (hfp : FinitePresentation f)
+    [AlgebraicGeometry.QuasiSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.QuasiCompact pX]
+    [AlgebraicGeometry.QuasiSeparated pY] [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.QuasiCompact pY]
+    [AlgebraicGeometry.Flat f] (hfp : FinitePresentation f)
     (GX : GoodDiagram D pX) (GY : GoodDiagram D pY)
     (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀)
     (F : MorphismAt D f GX GY i₀ hX hY) :
     ∃ (i₃ : I) (_ : i₀ ≤ i₃),
-      ∀ (j : Over (op i₀)), i₃ ≤ unop j.left → Flat (F.maps.app j) :=
+      ∀ (j : Over (op i₀)), i₃ ≤ unop j.left → AlgebraicGeometry.Flat (F.maps.app j) :=
   eventually_flat_morphismAt_of_hasFinitePresentationModels
     D f hf hfp GX GY i₀ hX hY F
 
@@ -75,11 +77,11 @@ morphism of finite presentation is cartesian. -/
 @[stacks 0CNT "cartesian transition squares"]
 public theorem eventually_isPullback_morphismAt
     (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (hf : f ≫ pY = pX)
-    [QuasiSeparated pX] [LocallyOfFiniteType pX] [QuasiCompact pX]
-    [QuasiSeparated pY] [LocallyOfFiniteType pY] [QuasiCompact pY]
-    [Flat f] (hfp : FinitePresentation f)
+    [AlgebraicGeometry.QuasiSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.QuasiCompact pX]
+    [AlgebraicGeometry.QuasiSeparated pY] [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.QuasiCompact pY]
+    [AlgebraicGeometry.Flat f] (hfp : FinitePresentation f)
     (GX : GoodDiagram D pX) (GY : GoodDiagram D pY)
     (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀)
     (F : MorphismAt D f GX GY i₀ hX hY) :
@@ -100,11 +102,11 @@ the image systems is cartesian. -/
 @[stacks 0CNT "cartesian limit square"]
 public theorem eventually_isPullback_limit_morphismAt
     (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (hf : f ≫ pY = pX)
-    [QuasiSeparated pX] [LocallyOfFiniteType pX] [QuasiCompact pX]
-    [QuasiSeparated pY] [LocallyOfFiniteType pY] [QuasiCompact pY]
-    [Flat f] (hfp : FinitePresentation f)
+    [AlgebraicGeometry.QuasiSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.QuasiCompact pX]
+    [AlgebraicGeometry.QuasiSeparated pY] [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.QuasiCompact pY]
+    [AlgebraicGeometry.Flat f] (hfp : FinitePresentation f)
     (GX : GoodDiagram D pX) (GY : GoodDiagram D pY)
     (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀)
     (F : MorphismAt D f GX GY i₀ hX hY) :
@@ -132,16 +134,16 @@ The morphisms of the image systems of a flat morphism of finite presentation are
 sufficiently late stage. -/
 public theorem eventually_flat_morphismAt'
     (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (hf : f ≫ pY = pX)
-    [QuasiSeparated pX] [LocallyOfFiniteType pX] [QuasiCompact pX]
-    [QuasiSeparated pY] [LocallyOfFiniteType pY] [QuasiCompact pY]
-    [Flat f] (hfp : FinitePresentation f)
+    [AlgebraicGeometry.QuasiSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.QuasiCompact pX]
+    [AlgebraicGeometry.QuasiSeparated pY] [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.QuasiCompact pY]
+    [AlgebraicGeometry.Flat f] (hfp : FinitePresentation f)
     (GX : GoodDiagram D pX) (GY : GoodDiagram D pY)
     (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀)
     (F : MorphismAt D f GX GY i₀ hX hY) :
     ∃ (i₃ : I) (_ : i₀ ≤ i₃),
-      ∀ (j : Over (op i₀)), i₃ ≤ unop j.left → Flat (F.maps.app j) :=
+      ∀ (j : Over (op i₀)), i₃ ≤ unop j.left → AlgebraicGeometry.Flat (F.maps.app j) :=
   eventually_flat_morphismAt_of_hasFinitePresentationModels'
     D f hf hfp GX GY i₀ hX hY F
 
@@ -152,11 +154,11 @@ On a sufficiently late tail every transition square of the morphism of image sys
 morphism of finite presentation is cartesian. -/
 public theorem eventually_isPullback_morphismAt'
     (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (hf : f ≫ pY = pX)
-    [QuasiSeparated pX] [LocallyOfFiniteType pX] [QuasiCompact pX]
-    [QuasiSeparated pY] [LocallyOfFiniteType pY] [QuasiCompact pY]
-    [Flat f] (hfp : FinitePresentation f)
+    [AlgebraicGeometry.QuasiSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.QuasiCompact pX]
+    [AlgebraicGeometry.QuasiSeparated pY] [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.QuasiCompact pY]
+    [AlgebraicGeometry.Flat f] (hfp : FinitePresentation f)
     (GX : GoodDiagram D pX) (GY : GoodDiagram D pY)
     (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀)
     (F : MorphismAt D f GX GY i₀ hX hY) :
@@ -177,11 +179,11 @@ The square relating a flat morphism of finite presentation to each sufficiently 
 the image systems is cartesian. -/
 public theorem eventually_isPullback_limit_morphismAt'
     (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (hf : f ≫ pY = pX)
-    [QuasiSeparated pX] [LocallyOfFiniteType pX] [QuasiCompact pX]
-    [QuasiSeparated pY] [LocallyOfFiniteType pY] [QuasiCompact pY]
-    [Flat f] (hfp : FinitePresentation f)
+    [AlgebraicGeometry.QuasiSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.QuasiCompact pX]
+    [AlgebraicGeometry.QuasiSeparated pY] [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.QuasiCompact pY]
+    [AlgebraicGeometry.Flat f] (hfp : FinitePresentation f)
     (GX : GoodDiagram D pX) (GY : GoodDiagram D pY)
     (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀)
     (F : MorphismAt D f GX GY i₀ hX hY) :
@@ -197,3 +199,4 @@ public theorem eventually_isPullback_limit_morphismAt'
 end LimitNoetherianSituation
 
 end AlgebraicGeometry
+end Stacks

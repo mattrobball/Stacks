@@ -16,8 +16,9 @@ inclusion `StacksDraft.TorAmplitude.tensorSingleInclusion` of the summands of bi
   `StacksDraft.TorAmplitude.tensorSingleInclusion M K`.
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
-  CategoryTheory.MonoidalCategory HomologicalComplex
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
+  CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 
 namespace StacksDraft.TorAmplitude
 
@@ -33,3 +34,4 @@ public theorem termwiseTensorSingleIso_hom_app (M : ModuleCat.{u} R)
   rfl
 
 end StacksDraft.TorAmplitude
+end Stacks

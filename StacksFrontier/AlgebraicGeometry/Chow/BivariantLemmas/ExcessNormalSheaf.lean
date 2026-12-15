@@ -91,14 +91,14 @@ variable (X : Scheme.{u}) {F G : SheafOfModules.{u} X.ringCatSheaf} [F.IsQuasico
   [G.IsQuasicoherent]
 
 /-- **`𝐕(f)` is an isomorphism when `f` is**: `𝐕` is a functor. -/
-theorem isIso_vectorBundleMap (f : F ⟶ G) [IsIso f] : IsIso (vectorBundleMap X f) :=
-  ⟨⟨vectorBundleMap X (inv f), by rw [← vectorBundleMap_comp, IsIso.inv_hom_id, vectorBundleMap_id],
-    by rw [← vectorBundleMap_comp, IsIso.hom_inv_id, vectorBundleMap_id]⟩⟩
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isIso_vectorBundleMap (f : F ⟶ G) [IsIso f] : IsIso (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleMap X f) :=
+  ⟨⟨Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (inv f), by rw [← Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleMap_comp, IsIso.inv_hom_id, Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleMap_id],
+    by rw [← Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleMap_comp, IsIso.hom_inv_id, Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleMap_id]⟩⟩
 
 /-- **`𝐕(f) : 𝐕(𝒢) ⟶ 𝐕(ℱ)` is an isomorphism of schemes when `f` is an isomorphism.** -/
-theorem isIso_vectorBundleMap_left (f : F ⟶ G) [IsIso f] : IsIso (vectorBundleMap X f).left :=
-  have := isIso_vectorBundleMap X f
-  (Over.forget X).map_isIso (vectorBundleMap X f)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isIso_vectorBundleMap_left (f : F ⟶ G) [IsIso f] : IsIso (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleMap X f).left :=
+  have := Stacks.AlgebraicGeometry.Scheme.Modules.isIso_vectorBundleMap X f
+  (Over.forget X).map_isIso (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleMap X f)
 
 end AlgebraicGeometry.Scheme.Modules
 
@@ -116,7 +116,7 @@ theorem VirtualNormalBundle.isIso_normalBundleEmbedding (N : VirtualNormalBundle
   have : IsIso N.conormalDegreeOneSurjection := by
     unfold VirtualNormalBundle.conormalDegreeOneSurjection
     exact @IsIso.comp_isIso _ _ _ _ _ _ _ ‹IsIso N.surjection› (Iso.isIso_hom _)
-  exact @Scheme.Modules.isIso_vectorBundleMap_left Z _ _ _ _ N.conormalDegreeOneSurjection this
+  exact @AlgebraicGeometry.Scheme.Modules.isIso_vectorBundleMap_left Z _ _ _ _ N.conormalDegreeOneSurjection this
 
 /-- **The normal cone of a regular immersion is the vector bundle of a virtual normal sheaf whose
 surjection `σ` is an isomorphism.** For a regular immersion the canonical morphism

@@ -42,7 +42,7 @@ namespace Stacks.Adequate
 `f` between affine objects of the site, the Čech cohomology of the one-member family `{f}` with
 coefficients in the underlying abelian sheaf of `F` vanishes in every positive degree; that is,
 `Stacks.Adequate.BigSite.AffineCechExactness` holds for `F`. -/
-public theorem affineCechExactness_of_isAdequate {τ : CoveringTopology} {S : Scheme.{u}}
+public theorem affineCechExactness_of_isAdequate {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) (F : SheafOfModules.{max u m} B.structureSheaf) :
     B.AffineCechExactness.{u, m} F := by
   intro hF X Y f hX hY hflat hsurj n hn

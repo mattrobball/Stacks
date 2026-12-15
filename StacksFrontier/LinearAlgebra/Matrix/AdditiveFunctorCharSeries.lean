@@ -39,7 +39,7 @@ sides of the key lemma `Stacks.CharSeriesTraceDetection.coeff_det_eq_of_trace_po
 @[expose] public noncomputable section
 
 open CategoryTheory Matrix PowerSeries
-open CategoryTheory.FilteredDerived
+open _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u v v' w
 

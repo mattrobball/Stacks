@@ -165,10 +165,11 @@ The module universe is pinned to the universe `u` of the schemes, as it is in St
 * [Stacks Project, Tag 0B8J](https://stacks.math.columbia.edu/tag/0B8J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -185,8 +186,9 @@ theorem Module.Free.quotient_smul_top (A : Type*) [CommRing A] (M : Type*) [AddC
   Module.Free.of_equiv (TensorProduct.quotTensorEquivQuotSMulBase A M J)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Freeness and flatness across the comparison of Stacks 05VP -/
 
@@ -201,7 +203,7 @@ flat over `𝒪_{U, u}` by Stacks 0584 (2).  No finiteness is used. -/
 theorem flat_chartZariskiModuleStalk_of_flat_geometricModuleStalk
     {X : AlgebraicSpaces B S hS} {xbar : GeometricPoint B S hS X.obj}
     (N : SmallEtaleNeighborhood xbar) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F)]
     (h : Module.Flat ↥(etaleLocalRing B S hS X.obj xbar)
       ↥(geometricModuleStalk B S hS X xbar F)) :
     Module.Flat ↥(chartLocalRing B S hS X.obj N)
@@ -231,7 +233,7 @@ is a free module over the étale local ring. -/
 theorem free_chartZariskiModuleStalk_iff_free_geometricModuleStalk
     {X : AlgebraicSpaces B S hS} {xbar : GeometricPoint B S hS X.obj}
     (N : SmallEtaleNeighborhood xbar) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] (hfp : IsFinitePresentationOnCharts B S hS X.property F) :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (hfp : IsFinitePresentationOnCharts B S hS X.property F) :
     Module.Free ↥(chartLocalRing B S hS X.obj N)
         ↥(chartZariskiModuleStalk B S hS X.obj X.property N F) ↔
       Module.Free ↥(etaleLocalRing B S hS X.obj xbar)
@@ -315,7 +317,7 @@ whose identification with the stalk on the geometric fibre X_ybar is condition (
 Stacks 05WY and is not available"]
 theorem isFiniteFreeNearGeometricPoint_of_flat_geometricFibreModuleStalk
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] (hf : IsLocallyOfFinitePresentation B S hS f.hom)
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (hf : IsLocallyOfFinitePresentation B S hS f.hom)
     (hfp : IsFinitePresentationOnCharts B S hS X.property F)
     (xbar : GeometricPoint B S hS X.obj)
     (hflat : IsFlatOverAtGeometricPoint B S hS f F xbar)
@@ -342,7 +344,7 @@ O_{X, xbar} / m_ybar O_{X, xbar}; flatness of F over Y, local finite presentatio
 finite presentation of F are not assumed"]
 theorem free_geometricFibreModuleStalk_of_isFiniteFreeNearGeometricPoint
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] (xbar : GeometricPoint B S hS X.obj)
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (xbar : GeometricPoint B S hS X.obj)
     (h : IsFiniteFreeNearGeometricPoint B S hS xbar F) :
     Module.Free (geometricFibreLocalRing B S hS f xbar)
       (geometricFibreModuleStalk B S hS f F xbar) := by
@@ -379,7 +381,7 @@ O_{X, xbar} / m_ybar O_{X, xbar} and clause (4) read as finite freeness on a Zar
 etale SCHEME chart of X around a point above x"]
 theorem flat_geometricFibreModuleStalk_tfae
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] [SheafOfModules.IsFinitePresentationOnSite F]
+    [(SheafOfModules.IsQuasicoherentOnSite F)] [SheafOfModules.IsFinitePresentationOnSite F]
     (hf : IsLocallyOfFinitePresentation B S hS f.hom)
     (xbar : GeometricPoint B S hS X.obj)
     (hflat : IsFlatOverAtGeometricPoint B S hS f F xbar) :
@@ -402,3 +404,4 @@ theorem flat_geometricFibreModuleStalk_tfae
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -68,20 +68,22 @@ pullback of the generator over the postcomposed chart.
 * [Stacks Project, Tag 0EQE](https://stacks.math.columbia.edu/tag/0EQE)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### A chart of `X` and its postcomposition, as one diagram of charts -/
@@ -120,10 +122,10 @@ theorem chartSectionPullback_postcompChartDiagram (f : X ⟶ Y) (hf : IsEtale B 
     (r : (structurePresheaf B S hS Y.obj).obj (op ((smallEtalePostcomp B S hS f hf).obj V))) :
     (chartSectionPullback B S hS (etaleSmallPostcompChartDiagram B S hS f hf V)).hom r = r :=
   have h : chartSectionPullback B S hS (etaleSmallPostcompChartDiagram B S hS f hf V) = 𝟙 _ :=
-    (Scheme.Γ_map_op _).trans
-      ((congrArg Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map_id
+    (AlgebraicGeometry.Scheme.Γ_map_op _).trans
+      ((congrArg AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map_id
         ((SmallEtale.toOver B S hS Y.obj).obj
-          ((smallEtalePostcomp B S hS f hf).obj V)))).trans Scheme.Hom.id_appTop)
+          ((smallEtalePostcomp B S hS f hf).obj V)))).trans AlgebraicGeometry.Scheme.Hom.id_appTop)
   ConcreteCategory.congr_hom h r
 
 /-- The chart pullback of a meromorphic function along
@@ -131,8 +133,8 @@ theorem chartSectionPullback_postcompChartDiagram (f : X ⟶ Y) (hf : IsEtale B 
 the function read there. -/
 theorem chartPointMeromorphicMap_chartMeromorphicFunctionPullback (f : X ⟶ Y)
     (hf : IsEtale B S hS f.hom) (hfm : PullbacksMeromorphicSections B S hS f.hom)
-    (V : SmallEtale B S hS X.obj) (hV : IsAffine (chartScheme V))
-    (hV' : IsAffine (chartScheme ((smallEtalePostcomp B S hS f hf).obj V)))
+    (V : SmallEtale B S hS X.obj) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
+    (hV' : AlgebraicGeometry.IsAffine (chartScheme ((smallEtalePostcomp B S hS f hf).obj V)))
     (hK : IsFractionRing ((structurePresheaf B S hS X.obj).obj (op V))
       ((meromorphicFunctionSheaf B S hS X.obj X.property).obj.obj (op V)))
     (hK' : IsFractionRing
@@ -233,13 +235,13 @@ theorem orderOfVanishingSection_canonicalLocalRatio_pushforwardOfIso_eq
     (hXdec : IsDecentSpace B S hS X.obj) (hYdec : IsDecentSpace B S hS Y.obj)
     (Z : PrimeDivisor B S hS X.obj) (e : X ≅ Y)
     (hXint : IsIntegralSpace B S hS X.obj) (hYint : IsIntegralSpace B S hS Y.obj)
-    (hXN : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
-    (hYN : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (hXN : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
+    (hYN : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : IsInvertibleModule (B := B) Y M)
     (τ : MeromorphicSection.{u, u} B S hS Y.obj Y.property M)
     (hτ : IsRegularMeromorphicSection.{u, u} B S hS Y.obj Y.property M τ)
-    (V : SmallEtale B S hS X.obj) (hV : IsAffine (chartScheme V))
-    (hV' : IsAffine (chartScheme ((smallEtalePostcomp B S hS e.hom
+    (V : SmallEtale B S hS X.obj) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
+    (hV' : AlgebraicGeometry.IsAffine (chartScheme ((smallEtalePostcomp B S hS e.hom
       (isEtale_hom_of_isIso B S hS e.hom)).obj V)))
     (eM : (W : SmallEtale B S hS Y.obj) →
       (W ⟶ (smallEtalePostcomp B S hS e.hom (isEtale_hom_of_isIso B S hS e.hom)).obj V) →
@@ -391,3 +393,4 @@ theorem orderOfVanishingSection_canonicalLocalRatio_pushforwardOfIso_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

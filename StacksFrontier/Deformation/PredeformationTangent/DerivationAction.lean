@@ -49,10 +49,11 @@ what `Deformation.dualNumbersTwistHom_eq_of_formula` and hence naturality rest o
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w u₁ v₁
 
@@ -324,3 +325,4 @@ theorem derivationAction_natural
 end
 
 end Deformation
+end Stacks

@@ -44,13 +44,15 @@ the zero map.
 * [Stacks Project, Tag 0630](https://stacks.math.columbia.edu/tag/0630)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace TopologicalSpace.Opens
+open _root_.CategoryTheory Opposite TopologicalSpace TopologicalSpace.Opens
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private theorem sheaf_sections_ext_of_cover
     {T : TopCat.{u}} (G : TopCat.Sheaf Ab.{u} T) (V : TopologicalSpace.Opens T)
@@ -62,9 +64,9 @@ private theorem sheaf_sections_ext_of_cover
 /-- A morphism of the conormal graded algebras over a commutative square.
 The sectionwise form is equivalent to a graded algebra morphism out of the
 pullback along `f`. -/
-structure ConormalAlgebraHom {Z X Z' X' : Scheme.{u}}
+structure ConormalAlgebraHom {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z')
-    [IsImmersion i] [IsImmersion i'] where
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] where
   /-- The homogeneous maps on compatible opens. -/
   map (n : ℤ) (V : Z.Opens) (W : Z'.Opens) (hVW : V ≤ f ⁻¹ᵁ W) :
     ((Stacks.Conormal.conormalAlgebra i').algebra.piece n).val.obj (op W) →+
@@ -103,8 +105,8 @@ structure ConormalAlgebraHom {Z X Z' X' : Scheme.{u}}
       (Stacks.Conormal.conormalAlgebra i).algebra.one.eval (op V)
 
 private noncomputable def conormalAlgebraMapAt
-    {Z X Z' X' : Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
-    (f : Z ⟶ Z') (g : X ⟶ X') [IsImmersion i] [IsImmersion i']
+    {Z X Z' X' : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
+    (f : Z ⟶ Z') (g : X ⟶ X') [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i']
     (comm : f ≫ i' = i ≫ g) (n : ℕ) (V : Z.Opens) (W : Z'.Opens)
     (hVW : V ≤ f ⁻¹ᵁ W) :
     ((Stacks.Conormal.conormalAlgebra i').algebra.piece (n : ℤ)).val.obj (op W) →+
@@ -120,8 +122,8 @@ private noncomputable def conormalAlgebraMapAt
   exact gluingAddMonoidHom G V charts inc cover maps
     (fun a => conormalChartHom_compatible i i' f g comm V W hVW n a)
 
-private lemma conormal_sections_ext {Z X : Scheme.{u}} (i : Z ⟶ X)
-    [IsImmersion i] (n : ℤ) (V : Z.Opens) {ι : Type u}
+private lemma conormal_sections_ext {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsImmersion i] (n : ℤ) (V : Z.Opens) {ι : Type u}
     (P : ι → Z.Opens) (hPV : ∀ j, P j ≤ V) (hcover : V ≤ ⨆ j, P j)
     (x y : ((Stacks.Conormal.conormalAlgebra i).algebra.piece n).val.obj (op V))
     (hxy : ∀ j, ((Stacks.Conormal.conormalAlgebra i).algebra.piece n).val.map
@@ -137,8 +139,8 @@ affine charts of a commutative square.** Those charts cover the open in question
 (`AlgebraicGeometry.conormalChart_cover`), and a homogeneous piece of the conormal algebra is a
 sheaf. -/
 private lemma conormal_sections_ext_charts
-    {Z X Z' X' : Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
-    (f : Z ⟶ Z') (g : X ⟶ X') [IsImmersion i] [IsImmersion i']
+    {Z X Z' X' : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
+    (f : Z ⟶ Z') (g : X ⟶ X') [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i']
     (comm : f ≫ i' = i ≫ g) (n : ℤ) (V : Z.Opens) (W : Z'.Opens)
     (hVW : V ≤ f ⁻¹ᵁ W)
     (x y : ((Stacks.Conormal.conormalAlgebra i).algebra.piece n).val.obj (op V))
@@ -151,8 +153,8 @@ private lemma conormal_sections_ext_charts
     (conormalChart_cover i i' f g comm V W hVW) x y hxy
 
 private theorem conormalAlgebraMapAt_restrict
-    {Z X Z' X' : Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
-    (f : Z ⟶ Z') (g : X ⟶ X') [IsImmersion i] [IsImmersion i']
+    {Z X Z' X' : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
+    (f : Z ⟶ Z') (g : X ⟶ X') [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i']
     (comm : f ≫ i' = i ≫ g) (n : ℕ) (V : Z.Opens) (W : Z'.Opens)
     (hVW : V ≤ f ⁻¹ᵁ W) (j : ConormalChartIndex i i' f g V W) (a) :
     ((Stacks.Conormal.conormalAlgebra i).algebra.piece (n : ℤ)).val.map
@@ -171,8 +173,8 @@ private theorem conormalAlgebraMapAt_restrict
     (fun a => conormalChartHom_compatible i i' f g comm V W hVW n a) j a
 
 private theorem conormalAlgebraMapAt_restrict_source
-    {Z X Z' X' : Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
-    (f : Z ⟶ Z') (g : X ⟶ X') [IsImmersion i] [IsImmersion i']
+    {Z X Z' X' : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
+    (f : Z ⟶ Z') (g : X ⟶ X') [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i']
     (comm : f ≫ i' = i ≫ g) (n : ℕ) (V₀ V : Z.Opens) (W : Z'.Opens)
     (hV₀V : V₀ ≤ V) (hV₀W : V₀ ≤ f ⁻¹ᵁ W) (hVW : V ≤ f ⁻¹ᵁ W)
     (x : ((Stacks.Conormal.conormalAlgebra i').algebra.piece (n : ℤ)).val.obj (op W)) :
@@ -191,8 +193,8 @@ private theorem conormalAlgebraMapAt_restrict_source
       (conormalAlgebraMapAt_restrict i i' f g comm n V₀ W hV₀W j x).symm)
 
 private theorem conormalAlgebraMapAt_restrict_target
-    {Z X Z' X' : Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
-    (f : Z ⟶ Z') (g : X ⟶ X') [IsImmersion i] [IsImmersion i']
+    {Z X Z' X' : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
+    (f : Z ⟶ Z') (g : X ⟶ X') [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i']
     (comm : f ≫ i' = i ≫ g) (n : ℕ) (V : Z.Opens) (W₀ W : Z'.Opens)
     (hW₀W : W₀ ≤ W) (hVW₀ : V ≤ f ⁻¹ᵁ W₀) (hVW : V ≤ f ⁻¹ᵁ W)
     (x : ((Stacks.Conormal.conormalAlgebra i').algebra.piece (n : ℤ)).val.obj (op W)) :
@@ -211,9 +213,9 @@ private theorem conormalAlgebraMapAt_restrict_target
     (conormalAlgebraMapAt_restrict i i' f g comm n V W hVW jp x).symm)
 
 private theorem conormalChartHom_smul
-    {Z X Z' X' : Scheme.{u}}
+    {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] (comm : f ≫ i' = i ≫ g)
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (comm : f ≫ i' = i ≫ g)
     (V : Z.Opens) (W : Z'.Opens) (hVW : V ≤ f ⁻¹ᵁ W) (n : ℕ)
     (j : ConormalChartIndex i i' f g V W) (r : Γ(Z', W))
     (a : ((Stacks.Conormal.conormalAlgebra i').algebra.piece (n : ℤ)).val.obj (op W)) :
@@ -238,8 +240,8 @@ private theorem conormalChartHom_smul
       (homOfLE j.target_subset).op).hom a)
 
 private theorem ConormalAlgebraHom.ext
-    {Z X Z' X' : Scheme.{u}} {i : Z ⟶ X} {i' : Z' ⟶ X'} {f : Z ⟶ Z'}
-    [IsImmersion i] [IsImmersion i'] (H K : ConormalAlgebraHom i i' f)
+    {Z X Z' X' : AlgebraicGeometry.Scheme.{u}} {i : Z ⟶ X} {i' : Z' ⟶ X'} {f : Z ⟶ Z'}
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (H K : ConormalAlgebraHom i i' f)
     (hmap : ∀ (n : ℤ) (V : Z.Opens) (W : Z'.Opens) (hVW : V ≤ f ⁻¹ᵁ W) (x),
       H.map n V W hVW x = K.map n V W hVW x) : H = K := by
   cases H with
@@ -255,14 +257,14 @@ private theorem ConormalAlgebraHom.ext
       rfl
 
 /-- The affine quotient description of a map between conormal algebras. -/
-def ConormalAlgebraHom.IsCanonical {Z X Z' X' : Scheme.{u}}
+def ConormalAlgebraHom.IsCanonical {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i']
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i']
     (H : ConormalAlgebraHom i i' f) : Prop :=
   ∀ (U : X.affineOpens) (U' : X'.affineOpens)
     (hGU : U.val ≤ g ⁻¹ᵁ U'.val)
-    (hZU : IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl))
-    (hZ'U' : IsClosedImmersion (i'.resLE U'.val (i' ⁻¹ᵁ U'.val) le_rfl))
+    (hZU : AlgebraicGeometry.IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl))
+    (hZ'U' : AlgebraicGeometry.IsClosedImmersion (i'.resLE U'.val (i' ⁻¹ᵁ U'.val) le_rfl))
     (hFU : (i ⁻¹ᵁ U.val) ≤ f ⁻¹ᵁ (i' ⁻¹ᵁ U'.val))
     (n : ℕ) (a : ↥(Stacks.Conormal.chartIdeal i' U' ^ n))
     (b : ↥(Stacks.Conormal.chartIdeal i U ^ n)),
@@ -273,14 +275,14 @@ def ConormalAlgebraHom.IsCanonical {Z X Z' X' : Scheme.{u}}
         (Stacks.Conormal.conormalAlgebra i).localMap U hZU n b
 
 private theorem ConormalAlgebraHom.IsCanonical.map_eq_chartConormalMap
-    {Z X Z' X' : Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
-    (f : Z ⟶ Z') (g : X ⟶ X') [IsImmersion i] [IsImmersion i']
+    {Z X Z' X' : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
+    (f : Z ⟶ Z') (g : X ⟶ X') [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i']
     (comm : f ≫ i' = i ≫ g) (H : ConormalAlgebraHom i i' f)
     (hH : ConormalAlgebraHom.IsCanonical i i' f g H)
     (U : X.affineOpens) (U' : X'.affineOpens)
     (hGU : U.val ≤ g ⁻¹ᵁ U'.val)
-    (hZU : IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl))
-    (hZ'U' : IsClosedImmersion (i'.resLE U'.val (i' ⁻¹ᵁ U'.val) le_rfl))
+    (hZU : AlgebraicGeometry.IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl))
+    (hZ'U' : AlgebraicGeometry.IsClosedImmersion (i'.resLE U'.val (i' ⁻¹ᵁ U'.val) le_rfl))
     (hFU : i ⁻¹ᵁ U.val ≤ f ⁻¹ᵁ (i' ⁻¹ᵁ U'.val)) (n : ℕ)
     (x : ((Stacks.Conormal.conormalAlgebra i').algebra.piece (n : ℤ)).val.obj
       (op (i' ⁻¹ᵁ U'.val))) :
@@ -315,17 +317,17 @@ private theorem ConormalAlgebraHom.IsCanonical.map_eq_chartConormalMap
 
 /-- The canonical graded algebra morphism induced by a commutative square of
 immersions, together with its affine characterization and uniqueness. -/
-structure CanonicalConormalAlgebraHom {Z X Z' X' : Scheme.{u}}
+structure CanonicalConormalAlgebraHom {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] where
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] where
   /-- The graded algebra morphism between the conormal algebras. -/
   hom : ConormalAlgebraHom i i' f
   /-- The ambient ring map carries every ideal power into the corresponding
   ideal power on compatible affine closed-immersion charts. -/
   map_ideal_pow (U : X.affineOpens) (U' : X'.affineOpens)
       (hGU : U.val ≤ g ⁻¹ᵁ U'.val)
-      (hZU : IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl))
-      (hZ'U' : IsClosedImmersion (i'.resLE U'.val (i' ⁻¹ᵁ U'.val) le_rfl))
+      (hZU : AlgebraicGeometry.IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl))
+      (hZ'U' : AlgebraicGeometry.IsClosedImmersion (i'.resLE U'.val (i' ⁻¹ᵁ U'.val) le_rfl))
       (n : ℕ) (a : ↥(Stacks.Conormal.chartIdeal i' U' ^ n)) :
     X.presheaf.map (homOfLE hGU).op ((g.app U'.val).hom (a : Γ(X', U'.val))) ∈
       Stacks.Conormal.chartIdeal i U ^ n
@@ -334,8 +336,8 @@ structure CanonicalConormalAlgebraHom {Z X Z' X' : Scheme.{u}}
   /-- Every morphism with the affine characterization equals `hom`. -/
   unique (H : ConormalAlgebraHom i i' f) (hH : ConormalAlgebraHom.IsCanonical i i' f g H) : H = hom
 
-private lemma conormalPiece_negative_subsingleton {Z X : Scheme.{u}}
-    (i : Z ⟶ X) [IsImmersion i] (n : ℤ) (hn : n < 0) (V : Z.Opens) :
+private lemma conormalPiece_negative_subsingleton {Z X : AlgebraicGeometry.Scheme.{u}}
+    (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i] (n : ℤ) (hn : n < 0) (V : Z.Opens) :
     Subsingleton (((Stacks.Conormal.conormalAlgebra i).algebra.piece n).val.obj (op V)) := by
   let F := (Stacks.Conormal.conormalAlgebra i).algebra.piece n
   have hzero : CategoryTheory.Limits.IsZero ((Stacks.Conormal.conormalAlgebra i).algebra.piece n) :=
@@ -365,8 +367,8 @@ closed immersions and which `g` is compatible with. Those charts cover `V`
 (`AlgebraicGeometry.conormalChart_cover`), and a homogeneous piece of the conormal algebra is a
 sheaf. -/
 lemma conormal_sections_ext_of_affineCharts
-    {Z X Z' X' : Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
-    (f : Z ⟶ Z') (g : X ⟶ X') [IsImmersion i] [IsImmersion i']
+    {Z X Z' X' : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
+    (f : Z ⟶ Z') (g : X ⟶ X') [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i']
     (comm : f ≫ i' = i ≫ g) (n : ℤ) (V : Z.Opens) (W : Z'.Opens)
     (hVW : V ≤ f ⁻¹ᵁ W)
     (x y : ((Stacks.Conormal.conormalAlgebra i).algebra.piece n).val.obj (op V))
@@ -381,8 +383,8 @@ lemma conormal_sections_ext_of_affineCharts
       j.ambient_compatible
 
 private lemma conormalAlgebraMapAt_smul
-    {Z X Z' X' : Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
-    (f : Z ⟶ Z') (g : X ⟶ X') [IsImmersion i] [IsImmersion i']
+    {Z X Z' X' : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
+    (f : Z ⟶ Z') (g : X ⟶ X') [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i']
     (comm : f ≫ i' = i ≫ g) (n : ℕ) (V : Z.Opens) (W : Z'.Opens)
     (hVW : V ≤ f ⁻¹ᵁ W) (r : Γ(Z', W))
     (a : ((Stacks.Conormal.conormalAlgebra i').algebra.piece (n : ℤ)).val.obj (op W)) :
@@ -423,7 +425,7 @@ sum `(n : ℤ) + (m : ℤ)` of two casts. The two integers are definitionally eq
 former spelling occurs in the goals coming from `conormalAlgebraMapAt`, which is indexed by a
 natural number. -/
 private theorem conormalMul_naturality_natCast
-    {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] (n m : ℕ)
+    {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i] (n m : ℕ)
     {U V : Z.Opensᵒᵖ} (h : U ⟶ V)
     (x : ((Stacks.Conormal.conormalAlgebra i).algebra.piece (n : ℤ)).val.obj U)
     (y : ((Stacks.Conormal.conormalAlgebra i).algebra.piece (m : ℤ)).val.obj U) :
@@ -435,8 +437,8 @@ private theorem conormalMul_naturality_natCast
   ((Stacks.Conormal.conormalAlgebra i).algebra.mul (n : ℤ) (m : ℤ)).naturality h x y
 
 private lemma conormalAlgebraMapAt_mul
-    {Z X Z' X' : Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
-    (f : Z ⟶ Z') (g : X ⟶ X') [IsImmersion i] [IsImmersion i']
+    {Z X Z' X' : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
+    (f : Z ⟶ Z') (g : X ⟶ X') [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i']
     (comm : f ≫ i' = i ≫ g) (n m : ℕ) (V : Z.Opens) (W : Z'.Opens)
     (hVW : V ≤ f ⁻¹ᵁ W)
     (a : ((Stacks.Conormal.conormalAlgebra i').algebra.piece (n : ℤ)).val.obj (op W))
@@ -470,8 +472,8 @@ private lemma conormalAlgebraMapAt_mul
               (homOfLE j.source_subset).op _ _).symm))))
 
 private lemma conormalAlgebraMapAt_one
-    {Z X Z' X' : Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
-    (f : Z ⟶ Z') (g : X ⟶ X') [IsImmersion i] [IsImmersion i']
+    {Z X Z' X' : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
+    (f : Z ⟶ Z') (g : X ⟶ X') [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i']
     (comm : f ≫ i' = i ≫ g) (V : Z.Opens) (W : Z'.Opens)
     (hVW : V ≤ f ⁻¹ᵁ W) :
     conormalAlgebraMapAt i i' f g comm 0 V W hVW
@@ -488,12 +490,12 @@ private lemma conormalAlgebraMapAt_one
     (square_chart_preimage_le i i' f g comm j.U.val j.U'.val j.ambient_compatible)
 
 private lemma conormalAlgebraMapAt_chart
-    {Z X Z' X' : Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
-    (f : Z ⟶ Z') (g : X ⟶ X') [IsImmersion i] [IsImmersion i']
+    {Z X Z' X' : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
+    (f : Z ⟶ Z') (g : X ⟶ X') [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i']
     (comm : f ≫ i' = i ≫ g)
     (U : X.affineOpens) (U' : X'.affineOpens) (hGU : U.val ≤ g ⁻¹ᵁ U'.val)
-    (hZU : IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl))
-    (hZ'U' : IsClosedImmersion (i'.resLE U'.val (i' ⁻¹ᵁ U'.val) le_rfl))
+    (hZU : AlgebraicGeometry.IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl))
+    (hZ'U' : AlgebraicGeometry.IsClosedImmersion (i'.resLE U'.val (i' ⁻¹ᵁ U'.val) le_rfl))
     (hFU : i ⁻¹ᵁ U.val ≤ f ⁻¹ᵁ (i' ⁻¹ᵁ U'.val)) (n : ℕ)
     (a : ((Stacks.Conormal.conormalAlgebra i').algebra.piece (n : ℤ)).val.obj
       (op (i' ⁻¹ᵁ U'.val))) :
@@ -522,8 +524,8 @@ private lemma conormalAlgebraMapAt_chart
         n a).symm)
 
 private lemma ConormalAlgebraHom.IsCanonical.map_eq_glued
-    {Z X Z' X' : Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
-    (f : Z ⟶ Z') (g : X ⟶ X') [IsImmersion i] [IsImmersion i']
+    {Z X Z' X' : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
+    (f : Z ⟶ Z') (g : X ⟶ X') [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i']
     (comm : f ≫ i' = i ≫ g) (H : ConormalAlgebraHom i i' f)
     (hH : ConormalAlgebraHom.IsCanonical i i' f g H) (n : ℕ) (V : Z.Opens) (W : Z'.Opens)
     (hVW : V ≤ f ⁻¹ᵁ W)
@@ -544,8 +546,8 @@ private lemma ConormalAlgebraHom.IsCanonical.map_eq_glued
           (conormalChartHom_apply i i' f g comm V W hVW n j a)).symm))
 
 private noncomputable def conormalMapDegree
-    {Z X Z' X' : Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
-    (f : Z ⟶ Z') (g : X ⟶ X') [IsImmersion i] [IsImmersion i']
+    {Z X Z' X' : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
+    (f : Z ⟶ Z') (g : X ⟶ X') [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i']
     (comm : f ≫ i' = i ≫ g) (n : ℤ) (V : Z.Opens) (W : Z'.Opens)
     (hVW : V ≤ f ⁻¹ᵁ W) :
     ((Stacks.Conormal.conormalAlgebra i').algebra.piece n).val.obj (op W) →+
@@ -555,8 +557,8 @@ private noncomputable def conormalMapDegree
   | .negSucc _ => 0
 
 private noncomputable def gluedConormalAlgebraHom
-    {Z X Z' X' : Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
-    (f : Z ⟶ Z') (g : X ⟶ X') [IsImmersion i] [IsImmersion i']
+    {Z X Z' X' : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
+    (f : Z ⟶ Z') (g : X ⟶ X') [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i']
     (comm : f ≫ i' = i ≫ g) : ConormalAlgebraHom i i' f where
   map := conormalMapDegree i i' f g comm
   map_restrict_target n V V' hV'V W hVW a := by
@@ -600,9 +602,9 @@ private noncomputable def gluedConormalAlgebraHom
 algebras over a commutative square of immersions is induced on every affine
 closed-immersion chart by the ring map on ideal-power quotients. -/
 @[stacks 0634]
-noncomputable def conormalAlgebraHom {Z X Z' X' : Scheme.{u}}
+noncomputable def conormalAlgebraHom {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] (comm : f ≫ i' = i ≫ g) :
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (comm : f ≫ i' = i ≫ g) :
     CanonicalConormalAlgebraHom i i' f g := Classical.choice (by
   refine ⟨?_⟩
   refine ⟨gluedConormalAlgebraHom i i' f g comm, ?_, ?_, ?_⟩
@@ -628,3 +630,4 @@ noncomputable def conormalAlgebraHom {Z X Z' X' : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

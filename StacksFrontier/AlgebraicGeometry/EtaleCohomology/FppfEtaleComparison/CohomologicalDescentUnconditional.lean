@@ -42,11 +42,13 @@ instances for the two sheaf categories.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (X : B.Schemes)
   [HasDerivedCategory
@@ -70,3 +72,4 @@ theorem isIso_fppfSmallEtaleAdjunctionDerivedUnit_app
   inferInstance
 
 end AlgebraicGeometry
+end Stacks

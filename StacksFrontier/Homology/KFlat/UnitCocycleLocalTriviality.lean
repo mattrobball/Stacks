@@ -41,16 +41,18 @@ The derived categories used in the proof are the standard models, fixed by `letI
 proof; the statement involves none.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 open Stacks.AlgebraicGeometry.ProperFlatGlobalSections Stacks.AlgebraicGeometry.ProperFlatFamilyCech
-open scoped ChangeOfRings TensorProduct Matrix
+open scoped ChangeOfRings _root_.TensorProduct _root_.Matrix
 
 /-- **Degree-zero cohomology and base change near a point, for a K-flat complex with a unit
 cocycle.** Let `C` be a K-flat complex of flat modules over a Noetherian ring `R`, concentrated in
@@ -275,3 +277,4 @@ theorem exists_away_nonempty_ker_extendScalars_linearEquiv {R : Type u} [CommRin
 end CochainComplex
 
 end
+end Stacks

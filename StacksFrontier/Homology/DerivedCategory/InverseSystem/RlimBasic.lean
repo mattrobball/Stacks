@@ -47,6 +47,7 @@ the derived-limit triangle uses them.
 * [Stacks Project, Tag 07KW](https://stacks.math.columbia.edu/tag/07KW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Limits Opposite
@@ -177,3 +178,4 @@ public theorem limit_kernel_iso (A : InvSystemAb.{u}) :
 end Rlim
 
 end
+end Stacks

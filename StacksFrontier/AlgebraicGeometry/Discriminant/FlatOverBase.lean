@@ -45,9 +45,9 @@ universe u v w x y
 
 namespace Stacks.Discriminant
 
-open Topology
-open TensorProduct
-open scoped TensorProduct
+open _root_.Topology
+open _root_.TensorProduct
+open scoped _root_.TensorProduct
 
 /-- For a finite flat algebra over a Noetherian base the relative dualizing module is the
 linear dual of the algebra, hence flat over the base. -/

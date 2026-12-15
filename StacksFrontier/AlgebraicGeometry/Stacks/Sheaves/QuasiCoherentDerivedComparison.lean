@@ -64,19 +64,21 @@ instance there.
 * [Stacks Project, Tag 075C](https://stacks.math.columbia.edu/tag/075C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.ModulesOnACategory.ChaoticComparison
 open Stacks.ModulesOnACategory.QuasiCoherentEquivalence
 open Stacks.ModulesOnACategory.PullbackQuasiCoherentBaseChange (baseChangeDataOfComm)
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (τ : SiteKind)
 
 /-- **Hypothesis (2) of Stacks 0GZS for `ε : 𝒳_{affine, τ} ⟶ 𝒳_{affine}`.** For every object
@@ -379,3 +381,4 @@ end AlgebraicGeometry.Stack
 
 end
 
+end Stacks

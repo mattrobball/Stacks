@@ -95,13 +95,13 @@ namespace SheafOfModules.GradedModule
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
-  {A : GradedAlgebra.{w, w} (Sheaf.toRingCat J Osharp)}
-  (M : GradedModule.{w, w, w} A)
+  {A : Stacks.SheafOfModules.GradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
+  (M : Stacks.SheafOfModules.GradedModule.{w, w, w} A)
 
 /-- The action `M_n × A_i → M_{n+i}` of a sheaf of graded algebras on a right graded module,
 packaged as a bilinear map of the underlying sheaves of modules. -/
-def smulBilinear (n i : ℤ) :
-    SheafOfModules.BilinearMap (M.piece n) (A.piece i) (M.piece (n + i)) where
+def _root_.Stacks.SheafOfModules.GradedModule.smulBilinear (n i : ℤ) :
+    Stacks.SheafOfModules.BilinearMap (M.piece n) (A.piece i) (M.piece (n + i)) where
   app := M.smul n i
   map_smul_left := M.smul_smul_left n i
   map_smul_right := M.smul_smul_right n i
@@ -109,35 +109,35 @@ def smulBilinear (n i : ℤ) :
 
 /-- The action in degrees `n` and `i`, as a morphism out of the objectwise tensor product of the
 underlying presheaves of modules. -/
-def smulPresheaf (n i : ℤ) :
-    PresheafOfModules.tensorObj (M.piece n).val (A.piece i).val ⟶ (M.piece (n + i)).val :=
-  PresheafOfModules.ofBilinear (M.smulBilinear n i)
+def _root_.Stacks.SheafOfModules.GradedModule.smulPresheaf (n i : ℤ) :
+    Stacks.PresheafOfModules.tensorObj (M.piece n).val (A.piece i).val ⟶ (M.piece (n + i)).val :=
+  Stacks.PresheafOfModules.ofBilinear (M.smulBilinear n i)
 
 /-- On a pure tensor `x ⊗ₜ y` of sections over `U`, `smulPresheaf` is the action `x • y`. -/
 @[simp]
-theorem smulPresheaf_tmul (n i : ℤ) (U : Cᵒᵖ) (x : (M.piece n).val.obj U)
+theorem _root_.Stacks.SheafOfModules.GradedModule.smulPresheaf_tmul (n i : ℤ) (U : Cᵒᵖ) (x : (M.piece n).val.obj U)
     (y : (A.piece i).val.obj U) :
     PresheafOfModules.Hom.app (M.smulPresheaf n i) U (x ⊗ₜ y) = M.smul n i U x y :=
-  PresheafOfModules.ofBilinear_tmul (M.smulBilinear n i) U x y
+  Stacks.PresheafOfModules.ofBilinear_tmul (M.smulBilinear n i) U x y
 
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
 
 /-- The action in degrees `n` and `i` as a morphism of sheaves of modules
 `M_n ⊗ A_i ⟶ M_{n+i}` out of the tensor product sheaf, induced by the bilinear map
 `smulBilinear`; the module counterpart of `SheafOfModules.GradedAlgebra.mulSheaf`. -/
-def smulSheaf (n i : ℤ) :
+def _root_.Stacks.SheafOfModules.GradedModule.smulSheaf (n i : ℤ) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} Osharp).obj (M.piece n)).obj
       (A.piece i) ⟶ M.piece (n + i) :=
-  tensorSheafDesc (M.smulPresheaf n i)
+  Stacks.PresheafOfModules.tensorSheafDesc (M.smulPresheaf n i)
 
 /-- On the image in the tensor product sheaf of a pure tensor `x ⊗ₜ y` of sections over `U`,
 `smulSheaf` is the action `x • y`. -/
 @[simp]
-theorem smulSheaf_unit (n i : ℤ) (U : Cᵒᵖ) (x : (M.piece n).val.obj U)
+theorem _root_.Stacks.SheafOfModules.GradedModule.smulSheaf_unit (n i : ℤ) (U : Cᵒᵖ) (x : (M.piece n).val.obj U)
     (y : (A.piece i).val.obj U) :
     (M.smulSheaf n i).val.app U
-        ((tensorSheafUnit (M.piece n) (A.piece i)).app U (x ⊗ₜ y)) = M.smul n i U x y :=
-  (tensorSheafDesc_unit (M.smulPresheaf n i) U x y).trans (M.smulPresheaf_tmul n i U x y)
+        ((Stacks.PresheafOfModules.tensorSheafUnit (M.piece n) (A.piece i)).app U (x ⊗ₜ y)) = M.smul n i U x y :=
+  (Stacks.PresheafOfModules.tensorSheafDesc_unit (M.smulPresheaf n i) U x y).trans (M.smulPresheaf_tmul n i U x y)
 
 end SheafOfModules.GradedModule
 

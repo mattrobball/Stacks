@@ -35,15 +35,17 @@ The source's displayed formula repeats `c₁(ℒ₁)`; the last factor is `c₁(
 * [Stacks Project, Tag 0ESG](https://stacks.math.columbia.edu/tag/0ESG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
 
 /-- **Stacks 0ESI.** Let `k` be a field, `X` a proper algebraic space over `k`, `Z ⊆ X` a closed
 subspace of dimension `d` and `ℒ₁, …, ℒ_d` invertible `𝒪_X`-modules. Then
@@ -55,15 +57,15 @@ the left hand side the intersection number of Stacks 0EDF, `[Z]_d` the `d`-cycle
 Stacks 0ESG, in Situation 0EDT over `Spec k` with the zero dimension function. -/
 @[stacks 0ESI]
 theorem intersectionNumber_eq_chowGroupZeroDegree_iteratedFirstChernCapCycle
-    (X : AlgebraicSpaces B (Spec (.of k)) hk) (f : X.obj ⟶ yoneda.obj (baseObject k B hk))
-    (hf : IsProper B (Spec (.of k)) hk f) (Z : ClosedSubspaces B (Spec (.of k)) hk X.obj) (d : ℕ)
-    (hd : dimension B (Spec (.of k)) hk Z.val.toFunctor Z.property.1 = d)
-    (L : Fin d → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [hL : ∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk) (f : X.obj ⟶ yoneda.obj (baseObject k B hk))
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hk f) (Z : ClosedSubspaces B (AlgebraicGeometry.Spec (.of k)) hk X.obj) (d : ℕ)
+    (hd : dimension B (AlgebraicGeometry.Spec (.of k)) hk Z.val.toFunctor Z.property.1 = d)
+    (L : Fin d → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [hL : ∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)] :
-    intersectionNumber.{u, w} k B hk X (closedSubspaceToSpace B (Spec (.of k)) hk X Z) d f hf
-        (closedSubspaceInclusion B (Spec (.of k)) hk X Z) Z.property.2 hd L =
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)] :
+    intersectionNumber.{u, w} k B hk X (closedSubspaceToSpace B (AlgebraicGeometry.Spec (.of k)) hk X Z) d f hf
+        (closedSubspaceInclusion B (AlgebraicGeometry.Spec (.of k)) hk X Z) Z.property.2 hd L =
       chowGroupZeroDegree.{v} (fieldSpaceSituation k B hk) f
         (isGood_fieldSpaceSituation_of_isProper k B hk X hf) (𝟙 _)
         (isGood_fieldSpaceSituation_id k B hk) (Category.comp_id f) hf inferInstance
@@ -83,3 +85,4 @@ theorem intersectionNumber_eq_chowGroupZeroDegree_iteratedFirstChernCapCycle
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -41,7 +41,7 @@ variable {k : Type u} [Field k] {X Y : Scheme.{u}} (fX : X ⟶ Spec (.of k))
 /-- Morphisms to the spectrum of a field are flat. -/
 @[ega "IV 11.9.9" "Parenthetical clause"]
 theorem flat_of_spec_field {Z : Scheme.{u}} (f : Z ⟶ Spec (.of k)) : Flat f :=
-  flat_of_isField_stalk _ fun _ => isField_stalk_Spec_field k _
+  AlgebraicGeometry.flat_of_isField_stalk _ fun _ => AlgebraicGeometry.isField_stalk_Spec_field k _
 
 /-- **`𝒪_Y ⟶ π₂_* 𝒪` is an isomorphism** for the projection `π₂ : X ×_k Y ⟶ Y`, `X` proper and
 geometrically integral over `k`. -/
@@ -50,7 +50,7 @@ theorem isIso_unitToPushforwardObjUnit_snd [IsProper fX] [GeometricallyIntegral 
     IsIso (SheafOfModules.unitToPushforwardObjUnit (pullback.snd fX fY).toRingCatSheafHom) := by
   have := flat_of_spec_field fY
   have : IsIso fX.appTop :=
-    have := isIso_globalSections_of_geometricallyIntegral k fX
+    have := AlgebraicGeometry.isIso_globalSections_of_geometricallyIntegral k fX
     IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (.of k)).inv fX.appTop
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace fX
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated fX

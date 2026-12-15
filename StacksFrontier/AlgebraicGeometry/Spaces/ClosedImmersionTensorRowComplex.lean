@@ -45,6 +45,7 @@ The degreewise pullback in the statements is that of
 * [Stacks Project, Tag 08F5](https://stacks.math.columbia.edu/tag/08F5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
@@ -54,13 +55,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {Z X : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {Z X : AlgebraicSpaces B S hS}
 
 /-- For a closed immersion `i`, the canonical map `F ⊗ i_*G ⟶ i_*(i^*F ⊗ G)` formed with
 `(smallEtaleRingedToposHom B S hS i).toModulesHom` is invertible (Stacks 04G0). -/
@@ -135,15 +137,15 @@ theorem isQuasicoherentOnSite_homology_rowComplex_modulePushforward (i : Z ⟶ X
       (((smallEtaleRingedToposHom B S hS i).toModulesHom.pullbackModules.mapHomologicalComplex
         (ComplexShape.up ℤ)).obj P))
     (hq : ∀ n : ℤ,
-      ((((smallEtaleRingedToposHom B S hS i).toModulesHom.pullbackModules.mapHomologicalComplex
-        (ComplexShape.up ℤ)).obj P).homology n).IsQuasicoherentOnSite)
-    (G : Modules.{u, u} B S hS Z.obj Z.property) (hG : G.IsQuasicoherentOnSite) (n : ℤ) :
-    ((CochainComplex.KFlatBifunctor.rowComplex
+      (SheafOfModules.IsQuasicoherentOnSite ((((smallEtaleRingedToposHom B S hS i).toModulesHom.pullbackModules.mapHomologicalComplex
+        (ComplexShape.up ℤ)).obj P).homology n)))
+    (G : Modules.{u, u} B S hS Z.obj Z.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (n : ℤ) :
+    (SheafOfModules.IsQuasicoherentOnSite ((CochainComplex.KFlatBifunctor.rowComplex
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
           (smallEtaleRingedSite B S hS X.obj X.property).O) P
-        ((modulePushforward B S hS i).obj G)).homology n).IsQuasicoherentOnSite := by
-  have hL : ∀ m : ℤ, (((HomologicalComplex.single (Modules.{u, u} B S hS Z.obj Z.property)
-      (ComplexShape.up ℤ) 0).obj G).homology m).IsQuasicoherentOnSite := by
+        ((modulePushforward B S hS i).obj G)).homology n)) := by
+  have hL : ∀ m : ℤ, (SheafOfModules.IsQuasicoherentOnSite (((HomologicalComplex.single (Modules.{u, u} B S hS Z.obj Z.property)
+      (ComplexShape.up ℤ) 0).obj G).homology m)) := by
     intro m
     by_cases hm : m = 0
     · subst hm
@@ -168,3 +170,5 @@ theorem isQuasicoherentOnSite_homology_rowComplex_modulePushforward (i : Z ⟶ X
       (rowComplexModulePushforwardIso B S hS i hi P G).symm
 
 end AlgebraicGeometry.Space
+end
+end Stacks

@@ -108,35 +108,35 @@ attribute [-instance]
   CategoryTheory.Limits.instHasBinaryProductObjOfPreservesLimitDiscreteWalkingPairPair
 
 /-- The square of the underlying sheaf of sets of a sheaf of rings. -/
-noncomputable abbrev ringSq : Sheaf J (Type w) := Sheaf.ringSheaf R ⨯ Sheaf.ringSheaf R
+noncomputable abbrev ringSq : Sheaf J (Type w) := CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.ringSheaf R
 
 /-- The morphism `(f, c) ↦ 1 - f` out of the square of the underlying sheaf of sets of a sheaf
 of rings. -/
-noncomputable def oneSubFst : ringSq R ⟶ Sheaf.ringSheaf R :=
-  prod.lift (terminal.from _ ≫ Sheaf.ringOneHom R) (prod.fst ≫ Sheaf.ringNegHom R) ≫
-    Sheaf.ringAddHom R
+noncomputable def oneSubFst : ringSq R ⟶ CategoryTheory.Sheaf.ringSheaf R :=
+  prod.lift (terminal.from _ ≫ CategoryTheory.Sheaf.ringOneHom R) (prod.fst ≫ CategoryTheory.Sheaf.ringNegHom R) ≫
+    CategoryTheory.Sheaf.ringAddHom R
 
 @[simp]
 lemma sectionsFunctor_map_oneSubFst (X : Cᵒᵖ)
-    (z : (Sheaf.sectionsFunctor.{w} J X).obj (ringSq R)) :
-    (Sheaf.sectionsFunctor.{w} J X).map (oneSubFst R) z =
-      1 - (Sheaf.sectionsFunctor.{w} J X).map prod.fst z := by
-  rw [oneSubFst, Functor.map_comp_apply, Functor.map_lift_apply, Functor.map_comp_apply,
-    Functor.map_terminalFrom_apply, Sheaf.sectionsFunctor_map_ringAddHom,
-    Sheaf.sectionsFunctor_map_ringOneHom, Functor.map_comp_apply,
-    Sheaf.sectionsFunctor_map_ringNegHom, sub_eq_add_neg]
+    (z : (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).obj (ringSq R)) :
+    (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map (oneSubFst R) z =
+      1 - (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map prod.fst z := by
+  rw [oneSubFst, Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply, Functor.map_comp_apply,
+    CategoryTheory.Functor.map_terminalFrom_apply, CategoryTheory.Sheaf.sectionsFunctor_map_ringAddHom,
+    CategoryTheory.Sheaf.sectionsFunctor_map_ringOneHom, Functor.map_comp_apply,
+    CategoryTheory.Sheaf.sectionsFunctor_map_ringNegHom, sub_eq_add_neg]
 
 /-- The multiplier used by the component `b` of the local-unit map: the first projection for
 `b = false`, and `1 -` the first projection for `b = true`. -/
-noncomputable def localUnitFactor (b : Bool) : ringSq R ⟶ Sheaf.ringSheaf R :=
+noncomputable def localUnitFactor (b : Bool) : ringSq R ⟶ CategoryTheory.Sheaf.ringSheaf R :=
   if b then oneSubFst R else prod.fst
 
 @[simp]
 lemma sectionsFunctor_map_localUnitFactor (b : Bool) (X : Cᵒᵖ)
-    (z : (Sheaf.sectionsFunctor.{w} J X).obj (ringSq R)) :
-    (Sheaf.sectionsFunctor.{w} J X).map (localUnitFactor R b) z =
-      (if b then 1 - (Sheaf.sectionsFunctor.{w} J X).map prod.fst z
-        else (Sheaf.sectionsFunctor.{w} J X).map prod.fst z) := by
+    (z : (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).obj (ringSq R)) :
+    (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map (localUnitFactor R b) z =
+      (if b then 1 - (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map prod.fst z
+        else (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map prod.fst z) := by
   cases b with
   | false => simp only [localUnitFactor, Bool.false_eq_true, ite_false]
   | true => simp only [localUnitFactor, ite_true, sectionsFunctor_map_oneSubFst]
@@ -145,19 +145,19 @@ lemma sectionsFunctor_map_localUnitFactor (b : Bool) (X : Cᵒᵖ)
 takes a pair of sections `(f, a)` to `(f, a·f)` for `b = false`, and to `(f, a·(1 - f))` for
 `b = true`. -/
 noncomputable def localUnitBranch (b : Bool) : ringSq R ⟶ ringSq R :=
-  prod.lift prod.fst (prod.lift prod.snd (localUnitFactor R b) ≫ Sheaf.ringMulHom R)
+  prod.lift prod.fst (prod.lift prod.snd (localUnitFactor R b) ≫ CategoryTheory.Sheaf.ringMulHom R)
 
 @[simp]
 lemma sectionsFunctor_map_localUnitBranch (b : Bool) (X : Cᵒᵖ)
-    (z : (Sheaf.sectionsFunctor.{w} J X).obj (ringSq R)) :
-    (Sheaf.sectionsFunctor.{w} J X).map (localUnitBranch R b) z =
-      Functor.prodObjMk (P := Sheaf.sectionsFunctor.{w} J X)
-        ((Sheaf.sectionsFunctor.{w} J X).map prod.fst z)
-        ((Sheaf.sectionsFunctor.{w} J X).map prod.snd z *
-          (if b then 1 - (Sheaf.sectionsFunctor.{w} J X).map prod.fst z
-            else (Sheaf.sectionsFunctor.{w} J X).map prod.fst z)) := by
-  rw [localUnitBranch, Functor.map_lift_apply, Functor.map_comp_apply, Functor.map_lift_apply,
-    Sheaf.sectionsFunctor_map_ringMulHom, sectionsFunctor_map_localUnitFactor]
+    (z : (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).obj (ringSq R)) :
+    (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map (localUnitBranch R b) z =
+      CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w} J X)
+        ((CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map prod.fst z)
+        ((CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map prod.snd z *
+          (if b then 1 - (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map prod.fst z
+            else (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map prod.fst z)) := by
+  rw [localUnitBranch, CategoryTheory.Functor.map_lift_apply, Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply,
+    CategoryTheory.Sheaf.sectionsFunctor_map_ringMulHom, sectionsFunctor_map_localUnitFactor]
 
 /-- The first projection is unchanged by every component of the local-unit map. -/
 lemma localUnitBranch_comp_fst (b : Bool) : localUnitBranch R b ≫ prod.fst = prod.fst := by
@@ -230,63 +230,63 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
 local-unit map exactly when its second coordinate restricts to a multiple of the restriction of
 its first, or of the complement of the restriction of its first. -/
 private lemma exists_localUnitBranch_eq_iff {U V : C} (g : V ⟶ U)
-    (s : (Sheaf.sectionsFunctor J (op U)).obj (ringSq (SheafOfModules.Tensor.ringSheaf O))) :
-    (∃ (b : Bool) (t : (Sheaf.sectionsFunctor J (op V)).obj
+    (s : (CategoryTheory.Sheaf.sectionsFunctor J (op U)).obj (ringSq (SheafOfModules.Tensor.ringSheaf O))) :
+    (∃ (b : Bool) (t : (CategoryTheory.Sheaf.sectionsFunctor J (op V)).obj
           (ringSq (SheafOfModules.Tensor.ringSheaf O))),
-        (Sheaf.sectionsFunctor J (op V)).map
+        (CategoryTheory.Sheaf.sectionsFunctor J (op V)).map
             (localUnitBranch (SheafOfModules.Tensor.ringSheaf O) b) t =
-          (Sheaf.sectionsRestrict (J := J) g.op).app
+          (CategoryTheory.Sheaf.sectionsRestrict (J := J) g.op).app
             (ringSq (SheafOfModules.Tensor.ringSheaf O)) s) ↔
-      ∃ (b : Bool) (a : (Sheaf.sectionsFunctor J (op V)).obj
-          (Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))),
-        (Sheaf.sectionsRestrict (J := J) g.op).app
-            (Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))
-            ((Sheaf.sectionsFunctor J (op U)).map prod.snd s) =
+      ∃ (b : Bool) (a : (CategoryTheory.Sheaf.sectionsFunctor J (op V)).obj
+          (CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))),
+        (CategoryTheory.Sheaf.sectionsRestrict (J := J) g.op).app
+            (CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))
+            ((CategoryTheory.Sheaf.sectionsFunctor J (op U)).map prod.snd s) =
           a * (if b then
-                1 - (Sheaf.sectionsRestrict (J := J) g.op).app
-                  (Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))
-                  ((Sheaf.sectionsFunctor J (op U)).map prod.fst s)
+                1 - (CategoryTheory.Sheaf.sectionsRestrict (J := J) g.op).app
+                  (CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))
+                  ((CategoryTheory.Sheaf.sectionsFunctor J (op U)).map prod.fst s)
               else
-                (Sheaf.sectionsRestrict (J := J) g.op).app
-                  (Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))
-                  ((Sheaf.sectionsFunctor J (op U)).map prod.fst s)) := by
-  have hfst := Functor.natTrans_app_map_apply (Sheaf.sectionsRestrict (J := J) g.op)
-    (prod.fst (X := Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))
-      (Y := Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))) s
-  have hsnd := Functor.natTrans_app_map_apply (Sheaf.sectionsRestrict (J := J) g.op)
-    (prod.snd (X := Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))
-      (Y := Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))) s
+                (CategoryTheory.Sheaf.sectionsRestrict (J := J) g.op).app
+                  (CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))
+                  ((CategoryTheory.Sheaf.sectionsFunctor J (op U)).map prod.fst s)) := by
+  have hfst := CategoryTheory.Functor.natTrans_app_map_apply (CategoryTheory.Sheaf.sectionsRestrict (J := J) g.op)
+    (prod.fst (X := CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))
+      (Y := CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))) s
+  have hsnd := CategoryTheory.Functor.natTrans_app_map_apply (CategoryTheory.Sheaf.sectionsRestrict (J := J) g.op)
+    (prod.snd (X := CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))
+      (Y := CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))) s
   constructor
   · rintro ⟨b, t, ht⟩
     rw [sectionsFunctor_map_localUnitBranch] at ht
-    have h₁ := congrArg ((Sheaf.sectionsFunctor J (op V)).map prod.fst) ht
-    have h₂ := congrArg ((Sheaf.sectionsFunctor J (op V)).map prod.snd) ht
-    rw [Functor.map_fst_prodObjMk, ← hfst] at h₁
-    rw [Functor.map_snd_prodObjMk, ← hsnd] at h₂
-    exact ⟨b, (Sheaf.sectionsFunctor J (op V)).map prod.snd t, by rw [← h₂, h₁]⟩
+    have h₁ := congrArg ((CategoryTheory.Sheaf.sectionsFunctor J (op V)).map prod.fst) ht
+    have h₂ := congrArg ((CategoryTheory.Sheaf.sectionsFunctor J (op V)).map prod.snd) ht
+    rw [CategoryTheory.Functor.map_fst_prodObjMk, ← hfst] at h₁
+    rw [CategoryTheory.Functor.map_snd_prodObjMk, ← hsnd] at h₂
+    exact ⟨b, (CategoryTheory.Sheaf.sectionsFunctor J (op V)).map prod.snd t, by rw [← h₂, h₁]⟩
   · rintro ⟨b, a, ha⟩
-    refine ⟨b, Functor.prodObjMk (P := Sheaf.sectionsFunctor J (op V))
-      (A := Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))
-      (B := Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))
-      ((Sheaf.sectionsRestrict (J := J) g.op).app
-        (Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))
-        ((Sheaf.sectionsFunctor J (op U)).map prod.fst s)) a, ?_⟩
-    rw [sectionsFunctor_map_localUnitBranch, Functor.map_fst_prodObjMk,
-      Functor.map_snd_prodObjMk, ← ha, hfst, hsnd, Functor.prodObjMk_map_fst_map_snd]
+    refine ⟨b, CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor J (op V))
+      (A := CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))
+      (B := CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))
+      ((CategoryTheory.Sheaf.sectionsRestrict (J := J) g.op).app
+        (CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))
+        ((CategoryTheory.Sheaf.sectionsFunctor J (op U)).map prod.fst s)) a, ?_⟩
+    rw [sectionsFunctor_map_localUnitBranch, CategoryTheory.Functor.map_fst_prodObjMk,
+      CategoryTheory.Functor.map_snd_prodObjMk, ← ha, hfst, hsnd, CategoryTheory.Functor.prodObjMk_map_fst_map_snd]
 
 /-- The pair `(f, c)` of sections of the structure sheaf is, after restriction along `g`, in the
 image of one of the two components of the local-unit map exactly when the predicate of condition
 (3) of Stacks 04ES holds for it at `g`. -/
 private lemma exists_localUnitBranch_prodObjMk_iff {U V : C} (g : V ⟶ U)
     (f c : Stacks.Sheaves.LocallyRingedSite.sections O U) :
-    (∃ (b : Bool) (t : (Sheaf.sectionsFunctor J (op V)).obj
+    (∃ (b : Bool) (t : (CategoryTheory.Sheaf.sectionsFunctor J (op V)).obj
           (ringSq (SheafOfModules.Tensor.ringSheaf O))),
-        (Sheaf.sectionsFunctor J (op V)).map
+        (CategoryTheory.Sheaf.sectionsFunctor J (op V)).map
             (localUnitBranch (SheafOfModules.Tensor.ringSheaf O) b) t =
-          (Sheaf.sectionsRestrict (J := J) g.op).app (ringSq (SheafOfModules.Tensor.ringSheaf O))
-            (Functor.prodObjMk (P := Sheaf.sectionsFunctor J (op U))
-              (A := Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))
-              (B := Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O)) f c)) ↔
+          (CategoryTheory.Sheaf.sectionsRestrict (J := J) g.op).app (ringSq (SheafOfModules.Tensor.ringSheaf O))
+            (CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor J (op U))
+              (A := CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))
+              (B := CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O)) f c)) ↔
       ((∃ a : Stacks.Sheaves.LocallyRingedSite.sections O V,
           Stacks.Sheaves.LocallyRingedSite.restrict O g c = a *
             Stacks.Sheaves.LocallyRingedSite.restrict O g f) ∨
@@ -298,12 +298,12 @@ private lemma exists_localUnitBranch_prodObjMk_iff {U V : C} (g : V ⟶ U)
     rw [Stacks.Sheaves.LocallyRingedSite.restrict_sub,
       Stacks.Sheaves.LocallyRingedSite.restrict_one]
   rw [exists_localUnitBranch_eq_iff O g, hone,
-    Functor.map_fst_prodObjMk (P := Sheaf.sectionsFunctor J (op U))
-      (A := Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))
-      (B := Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O)) f c,
-    Functor.map_snd_prodObjMk (P := Sheaf.sectionsFunctor J (op U))
-      (A := Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))
-      (B := Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O)) f c]
+    CategoryTheory.Functor.map_fst_prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor J (op U))
+      (A := CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))
+      (B := CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O)) f c,
+    CategoryTheory.Functor.map_snd_prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor J (op U))
+      (A := CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))
+      (B := CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O)) f c]
   constructor
   · rintro ⟨b, a, ha⟩
     cases b with
@@ -320,24 +320,24 @@ theorem jointlyEpi_localUnitBranch_iff_condition3 :
         (localUnitBranch (SheafOfModules.Tensor.ringSheaf O) true) ↔
       Stacks.Sheaves.LocallyRingedSite.Condition3 O := by
   rw [jointlyEpi_localUnitBranch_iff_isLocallySurjective, localUnitDesc,
-    Sheaf.isLocallySurjective_sigmaDesc_iff]
+    CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_iff]
   constructor
   · intro h U f c
     obtain ⟨T, hT, hcov⟩ :=
-      h (U := U) (Functor.prodObjMk (P := Sheaf.sectionsFunctor J (op U))
-        (A := Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))
-        (B := Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O)) f c)
+      h (U := U) (CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor J (op U))
+        (A := CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))
+        (B := CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O)) f c)
     refine ⟨T, hT, fun V g hg ↦ ?_⟩
     obtain ⟨i, t, ht⟩ := hcov g hg
     exact (exists_localUnitBranch_prodObjMk_iff O g f c).1 ⟨i.down, t, ht⟩
   · intro h U s
-    obtain ⟨T, hT, hcov⟩ := h U ((Sheaf.sectionsFunctor J (op U)).map prod.fst s)
-      ((Sheaf.sectionsFunctor J (op U)).map prod.snd s)
+    obtain ⟨T, hT, hcov⟩ := h U ((CategoryTheory.Sheaf.sectionsFunctor J (op U)).map prod.fst s)
+      ((CategoryTheory.Sheaf.sectionsFunctor J (op U)).map prod.snd s)
     refine ⟨T, hT, fun V g hg ↦ ?_⟩
     obtain ⟨b, t, ht⟩ := (exists_localUnitBranch_prodObjMk_iff O g _ _).2 (hcov g hg)
-    rw [Functor.prodObjMk_map_fst_map_snd (P := Sheaf.sectionsFunctor J (op U))
-      (A := Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))
-      (B := Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O)) s] at ht
+    rw [CategoryTheory.Functor.prodObjMk_map_fst_map_snd (P := CategoryTheory.Sheaf.sectionsFunctor J (op U))
+      (A := CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))
+      (B := CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O)) s] at ht
     exact ⟨ULift.up b, t, ht⟩
 
 end Condition

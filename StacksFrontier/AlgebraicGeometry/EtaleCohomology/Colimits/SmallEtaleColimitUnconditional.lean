@@ -90,7 +90,7 @@ universe v u
 namespace Stacks.EtaleCohomology.SmallEtaleLimitCohomology
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-  (D : Iᵒᵖ ⥤ Scheme.{max u v}) (c : Cone D) (B : BigEtaleSite.{max u v})
+  (D : Iᵒᵖ ⥤ Scheme.{max u v}) (c : Cone D) (B : AlgebraicGeometry.BigEtaleSite.{max u v})
   (hD : ∀ i, B.Contains (D.obj i)) (hX : B.Contains c.pt) (hc : IsLimit c)
   [∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom (D.map a)]
   [∀ i : Iᵒᵖ, CompactSpace (D.obj i)] [∀ i : Iᵒᵖ, QuasiSeparatedSpace (D.obj i)]
@@ -132,7 +132,7 @@ spellings coincide. No hypothesis of this statement is an instance of its own co
 theorem isCohomologyColimit_of_isLimit (p : ℕ)
     (E : PresentedSystem (c := c) IsColimitPresentation) : IsCohomologyColimit E p := by
   have : InitiallySmall.{max u v} Iᵒᵖ := initiallySmall_of_essentiallySmall Iᵒᵖ
-  have : CompactSpace c.pt := Scheme.compactSpace_of_isLimit_of_initiallySmall D c hc
+  have : CompactSpace c.pt := AlgebraicGeometry.Scheme.compactSpace_of_isLimit_of_initiallySmall D c hc
   have : IsAffineHom (c.π.app (op (Classical.arbitrary I))) :=
     QcqsLimitCohomology.isAffineHom_limitProjection D c hc _
   have : QuasiSeparatedSpace c.pt :=

@@ -47,7 +47,7 @@ and neither is an instance; every declaration names the one it means.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe d u
 
@@ -107,7 +107,7 @@ halves. -/
 theorem reseatIso_trans_hom (T : Stacks.DerivedTensor.RingedSite.DerivedTensorProduct R)
     (X Y : DerivedModules R) :
     letI := derivedMonoidal R
-    (reseatIso (derivedTensorBifunctorIso R ≪≫ derivedBifunctorTensorIso R T) X Y).hom =
+    (CategoryTheory.MonoidalCategory.reseatIso (derivedTensorBifunctorIso R ≪≫ derivedBifunctorTensorIso R T) X Y).hom =
       ((derivedTensorBifunctorIso R).hom.app X).app Y ≫
         ((derivedBifunctorTensorIso R T).hom.app X).app Y :=
   rfl
@@ -169,7 +169,7 @@ theorem reseatIso_comp_comparison (T : Stacks.DerivedTensor.RingedSite.DerivedTe
     (K L : Complexes R) (hK : Stacks.SheafOfModules.KFlat R K)
     (hL : Stacks.SheafOfModules.KFlat R L) :
     letI := derivedMonoidal R
-    (reseatIso (derivedTensorBifunctorIso R ≪≫ derivedBifunctorTensorIso R T)
+    (CategoryTheory.MonoidalCategory.reseatIso (derivedTensorBifunctorIso R ≪≫ derivedBifunctorTensorIso R T)
           (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)).hom ≫
         (T.comparison K L hK hL).hom =
       (CochainComplex.KFlatMonoidal.derivedTensorIso (Mod R) (exists_kFlat_resolution R)
@@ -198,7 +198,7 @@ theorem reseatIso_comp_canonicalComparisonHom (K L : Complexes R)
     (hK : Stacks.SheafOfModules.KFlat R K)
     (hL : Stacks.SheafOfModules.KFlat R L) :
     letI := derivedMonoidal R
-    (reseatIso (monoidalTensorCanonicalIso R) (DerivedCategory.Q.obj K)
+    (CategoryTheory.MonoidalCategory.reseatIso (monoidalTensorCanonicalIso R) (DerivedCategory.Q.obj K)
           (DerivedCategory.Q.obj L)).hom ≫ canonicalComparisonHom R K L hK hL =
       (CochainComplex.KFlatMonoidal.derivedTensorIso (Mod R) (exists_kFlat_resolution R)
         hK hL).hom :=
@@ -377,7 +377,7 @@ theorem canonicalComparison_associator (K L M : Complexes R)
     (hM : Stacks.SheafOfModules.KFlat R M) :
     CanonicalComparisonAssociator R K L M hK hL hM :=
   let := derivedMonoidal R
-  reseat_associator_comp_of_eq (monoidalTensorCanonicalIso R) (canonicalUnitIso R)
+  CategoryTheory.MonoidalCategory.reseat_associator_comp_of_eq (monoidalTensorCanonicalIso R) (canonicalUnitIso R)
     (complexAssociatorHom R K L M)
     (reseatIso_comp_canonicalComparisonHom R K L hK hL)
     (reseatIso_comp_canonicalComparisonHom R L M hL hM)
@@ -398,7 +398,7 @@ theorem canonicalComparison_braiding (K L : Complexes R)
       canonicalComparisonHom R K L hK hL ≫ complexBraidingHom R K L :=
   let := derivedMonoidal R
   let := derivedSymmetric R
-  reseatSymmetric_braiding_comp_of_eq (monoidalTensorCanonicalIso R) (canonicalUnitIso R)
+  CategoryTheory.MonoidalCategory.reseatSymmetric_braiding_comp_of_eq (monoidalTensorCanonicalIso R) (canonicalUnitIso R)
     (complexBraidingHom R K L)
     (reseatIso_comp_canonicalComparisonHom R K L hK hL)
     (reseatIso_comp_canonicalComparisonHom R L K hL hK)
@@ -415,7 +415,7 @@ theorem canonicalComparison_rightUnitor (K : Complexes R)
       canonicalComparisonHom R K (𝟙_ (Complexes R)) hK (kFlat_tensorUnit_complexes R) ≫
         complexRightUnitorHom R K :=
   let := derivedMonoidal R
-  reseat_rightUnitor_comp_of_unitality (monoidalTensorCanonicalIso R) (canonicalUnitIso R)
+  CategoryTheory.MonoidalCategory.reseat_rightUnitor_comp_of_unitality (monoidalTensorCanonicalIso R) (canonicalUnitIso R)
     (complexRightUnitorHom R K)
     (reseatIso_comp_canonicalComparisonHom R K (𝟙_ (Complexes R)) hK
       (kFlat_tensorUnit_complexes R))
@@ -432,7 +432,7 @@ theorem canonicalComparison_leftUnitor (K : Complexes R)
       canonicalComparisonHom R (𝟙_ (Complexes R)) K (kFlat_tensorUnit_complexes R) hK ≫
         complexLeftUnitorHom R K :=
   let := derivedMonoidal R
-  reseat_leftUnitor_comp_of_unitality (monoidalTensorCanonicalIso R) (canonicalUnitIso R)
+  CategoryTheory.MonoidalCategory.reseat_leftUnitor_comp_of_unitality (monoidalTensorCanonicalIso R) (canonicalUnitIso R)
     (complexLeftUnitorHom R K)
     (reseatIso_comp_canonicalComparisonHom R (𝟙_ (Complexes R)) K
       (kFlat_tensorUnit_complexes R) hK)

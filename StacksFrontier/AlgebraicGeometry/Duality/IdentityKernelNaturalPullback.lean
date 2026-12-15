@@ -82,8 +82,8 @@ does; the conclusion is read the same way.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.DerivedTensor.RingedSite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
@@ -94,11 +94,11 @@ namespace Stacks.Duality
 attribute [local instance 100000] HasDerivedCategory.standard
 
 /-- The coherent modules on a scheme, as an object property. -/
-def coherentObjects (X : Scheme.{u}) : ObjectProperty X.Modules := fun F => F.IsCoherent
+def coherentObjects (X : Scheme.{u}) : ObjectProperty X.Modules := fun F => (Root.SheafOfModules.IsCoherent F)
 
 section
 
-variable {X : Scheme.{u}} (hX : IsRegular X)
+variable {X : Scheme.{u}} (hX : AlgebraicGeometry.IsRegular X)
 
 include hX
 
@@ -107,7 +107,7 @@ include hX
 theorem perfectDerivedObjects_single_of_coherentObjects
     (F : (coherentObjects X).FullSubcategory) :
     perfectDerivedObjects X ((DerivedCategory.singleFunctor X.Modules 0).obj F.obj) :=
-  have : F.obj.IsCoherent := F.property
+  have : (Root.SheafOfModules.IsCoherent F.obj) := F.property
   AlgebraicGeometry.isPerfect_single_of_isCoherent_of_isRegular hX F.obj
 
 /-- Placing a coherent module in degree zero, read as a functor to the perfect objects. -/
@@ -168,7 +168,7 @@ theorem nonempty_natIso_pullback_coherentObjects_of_representsIdentityOnPerfect
     (eK : K ≅ (dpush s).obj (derivedUnitObject X)) :
     Nonempty ((coherentObjects X).ι ⋙
         Scheme.Modules.pullback (s ≫ Limits.pullback.fst f f) ≅ (coherentObjects X).ι) := by
-  have hX : IsRegular X := isRegular_of_smooth_over_field f
+  have hX : AlgebraicGeometry.IsRegular X := isRegular_of_smooth_over_field f
   refine (nonempty_natIso_derivedPullback_of_representsIdentityOnPerfect f K hΦ s hsnd eK).elim
     fun ν => ⟨?_⟩
   set g := s ≫ Limits.pullback.fst f f

@@ -61,9 +61,9 @@ def overPullbackIsoConstantOfEtaleModuleInverseImage {X : Scheme.{u}} (W : X.Eta
       (constantSheaf W.left.smallEtaleTopology (ModuleCat.{max (u + 1) r} Λ)).obj M) :
     (constantSheaf ((smallEtaleTopology X).over W) (ModuleCat.{max (u + 1) r} Λ)).obj M ≅
       ((smallEtaleTopology X).overPullback _ W).obj F :=
-  letI : (Scheme.Etale.smallEtaleCompose W.hom).IsContinuous
+  letI : (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose W.hom).IsContinuous
       W.left.smallEtaleTopology X.smallEtaleTopology :=
-    Scheme.Etale.smallEtaleCompose_isContinuous _
+    AlgebraicGeometry.Scheme.Etale.smallEtaleCompose_isContinuous _
   letI := Functor.isContinuous_comp (etaleLeftOverFunctor W) (Over.forget W)
     W.left.smallEtaleTopology ((smallEtaleTopology X).over W) X.smallEtaleTopology
   let ρ := (etaleLeftOverFunctor W).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r} Λ)
@@ -82,32 +82,32 @@ end Transfer
 section Quotient
 
 variable {Λ : Type r} [Ring Λ] {S : Scheme.{u}} [IrreducibleSpace S]
-  (hS : IsGeometricallyUnibranch S) {x : GeometricPoint S} (A : PointedGaloisCover x)
+  (hS : AlgebraicGeometry.IsGeometricallyUnibranch S) {x : AlgebraicGeometry.GeometricPoint S} (A : AlgebraicGeometry.PointedGaloisCover x)
   (P : Subgroup (Aut A.obj)) [Finite P]
 
 include hS in
 /-- **A sheaf trivialized by a pointed Galois cover `A` of `S` has inverse image on `A/P`
 trivialized by the Galois covering `A ⟶ A/P`**, with the same value. -/
 theorem nonempty_trivialization_galoisSubgroupQuotient (F : EtaleModules.{u, r} Λ S)
-    (M : ModuleCat.{max (u + 1) r} Λ) (e : GaloisTrivialization A F M) :
+    (M : ModuleCat.{max (u + 1) r} Λ) (e : AlgebraicGeometry.GaloisTrivialization A F M) :
     haveI := A.isGalois
-    Nonempty ((constantSheaf ((galoisSubgroupQuotient A.obj P).left.smallEtaleTopology.over
-        (galoisSubgroupQuotientCovering A.obj P hS).cover) (ModuleCat.{max (u + 1) r} Λ)).obj M ≅
-      ((galoisSubgroupQuotient A.obj P).left.smallEtaleTopology.overPullback _
-        (galoisSubgroupQuotientCovering A.obj P hS).cover).obj
-          ((etaleModuleInverseImage.{u, r} Λ (galoisSubgroupQuotient A.obj P).hom).obj F)) := by
+    Nonempty ((constantSheaf ((AlgebraicGeometry.galoisSubgroupQuotient A.obj P).left.smallEtaleTopology.over
+        (AlgebraicGeometry.galoisSubgroupQuotientCovering A.obj P hS).cover) (ModuleCat.{max (u + 1) r} Λ)).obj M ≅
+      ((AlgebraicGeometry.galoisSubgroupQuotient A.obj P).left.smallEtaleTopology.overPullback _
+        (AlgebraicGeometry.galoisSubgroupQuotientCovering A.obj P hS).cover).obj
+          ((etaleModuleInverseImage.{u, r} Λ (AlgebraicGeometry.galoisSubgroupQuotient A.obj P).hom).obj F)) := by
   have := A.isGalois
-  let W := (PointedGaloisCover.toEtale x).obj A
-  let π := (galoisSubgroupQuotientπ A.obj P).left
-  let Tm := (galoisSubgroupQuotient A.obj P).hom
-  have hcomp : π ≫ Tm = W.hom := MorphismProperty.Over.w (galoisSubgroupQuotientπ A.obj P)
+  let W := (AlgebraicGeometry.PointedGaloisCover.toEtale x).obj A
+  let π := (AlgebraicGeometry.galoisSubgroupQuotientπ A.obj P).left
+  let Tm := (AlgebraicGeometry.galoisSubgroupQuotient A.obj P).hom
+  have hcomp : π ≫ Tm = W.hom := MorphismProperty.Over.w (AlgebraicGeometry.galoisSubgroupQuotientπ A.obj P)
   let i1 := etaleModuleInverseImageIsoConstantOfOverPullback W Λ F M e
   let i2 := (etaleModuleInverseImageCompIso.{u, r} Λ π Tm).app F
   let i3 : (etaleModuleInverseImage.{u, r} Λ (π ≫ Tm)).obj F ≅
       (etaleModuleInverseImage.{u, r} Λ W.hom).obj F :=
     eqToIso (congrArg (fun g ↦ (etaleModuleInverseImage.{u, r} Λ g).obj F) hcomp)
   exact ⟨overPullbackIsoConstantOfEtaleModuleInverseImage Λ
-    (galoisSubgroupQuotientCovering A.obj P hS).cover _ M (i2.symm ≪≫ i3 ≪≫ i1)⟩
+    (AlgebraicGeometry.galoisSubgroupQuotientCovering A.obj P hS).cover _ M (i2.symm ≪≫ i3 ≪≫ i1)⟩
 
 end Quotient
 
@@ -125,7 +125,7 @@ def stableSubmoduleRep {Λ : Type r} [Ring Λ] {P : Type*} [Group P] {N : Type*}
     ext x
     simp [LinearMap.restrict_apply, mul_apply_eq_comp]
 
-variable {T : Scheme.{u}} {P : Type u} [Group P] (G : EtaleGaloisCovering T P)
+variable {T : Scheme.{u}} {P : Type u} [Group P] (G : AlgebraicGeometry.EtaleGaloisCovering T P)
   [ConnectedSpace G.cover.left] {Λ : Type r} [CommRing Λ] {N : Type (max (u + 1) r)}
   [AddCommGroup N] [Module Λ N] (ρ : P →* Module.End Λ N) {F' : EtaleModules.{u, r} Λ T}
   (ι : F' ≅ G.descentSheaf Λ N ρ)
@@ -275,7 +275,7 @@ filtration with constant successive quotients every term restricted to `T₀` is
 irreducible and geometrically unibranch"]
 theorem exists_finiteEtale_primeToEll_constantModuleFiltration {ℓ n : ℕ} (hℓ : ℓ.Prime)
     (_hn : 1 ≤ n) {Λ : Type r} [CommRing Λ] [IsNoetherianRing Λ]
-    {S : Scheme.{u}} [IrreducibleSpace S] (hS : IsGeometricallyUnibranch S)
+    {S : Scheme.{u}} [IrreducibleSpace S] (hS : AlgebraicGeometry.IsGeometricallyUnibranch S)
     (F : EtaleModules.{u, r} Λ S)
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ S.smallEtaleTopology F)
     (hann : ∀ (U : S.Etale) (y : F.obj.obj (op U)), (ℓ ^ n) • y = 0) :
@@ -285,14 +285,14 @@ theorem exists_finiteEtale_primeToEll_constantModuleFiltration {ℓ n : ℕ} (h�
         IsZero (Subobject.underlying.obj X.head) ∧ IsIso X.last.arrow := by
   classical
   have : Fact ℓ.Prime := ⟨hℓ⟩
-  let x : GeometricPoint S := S.algClosedPoint (Classical.arbitrary S)
-  obtain ⟨A, M, hM, ⟨e⟩⟩ := trivializedByPointedGaloisCovers hS x Λ F hF
+  let x : AlgebraicGeometry.GeometricPoint S := (AlgebraicGeometry.Scheme.algClosedPoint S (Classical.arbitrary S))
+  obtain ⟨A, M, hM, ⟨e⟩⟩ := AlgebraicGeometry.trivializedByPointedGaloisCovers hS x Λ F hF
   have := A.isGalois
   obtain ⟨Pₛ⟩ : Nonempty (Sylow ℓ (Aut A.obj)) := inferInstance
   let P : Subgroup (Aut A.obj) := Pₛ
-  let Tq := galoisSubgroupQuotient A.obj P
-  let G := galoisSubgroupQuotientCovering A.obj P hS
-  have : ConnectedSpace G.cover.left := connectedSpace_left_of_isConnected A.obj inferInstance
+  let Tq := AlgebraicGeometry.galoisSubgroupQuotient A.obj P
+  let G := AlgebraicGeometry.galoisSubgroupQuotientCovering A.obj P hS
+  have : ConnectedSpace G.cover.left := AlgebraicGeometry.connectedSpace_left_of_isConnected A.obj inferInstance
   obtain ⟨e'⟩ := nonempty_trivialization_galoisSubgroupQuotient hS A P F M e
   let F' := (etaleModuleInverseImage.{u, r} Λ Tq.hom).obj F
   obtain ⟨ι⟩ := G.nonempty_iso_descentSheaf_coverRep e'
@@ -331,7 +331,7 @@ theorem exists_finiteEtale_primeToEll_constantModuleFiltration {ℓ n : ℕ} (h�
     rw [Representation.single_smul, one_smul] at h₁
     exact h₁
   refine ⟨Tq.left, Tq.hom, P.index, Tq.prop.1, Tq.prop.2,
-    isFiniteLocallyFreeOfRank_galoisSubgroupQuotient A.obj P x, Pₛ.not_dvd_index,
+    AlgebraicGeometry.isFiniteLocallyFreeOfRank_galoisSubgroupQuotient A.obj P x, Pₛ.not_dvd_index,
     ⟨Xs.length, fun i ↦ Subobject.mk (descentSubmoduleMap G ρ ι (Nsub (Xs i))
       (groupRingSubmodule_stable ρ _)), hstep⟩, ?_, ?_⟩
   · refine isZero_underlying_descentSubmoduleMap G ρ ι _ ?_
@@ -388,7 +388,7 @@ theorem prop_of_relSeries_constantFiniteModuleStep {X : Scheme.{u}} {Λ : Type r
 finite `Λ`-modules, and is closed under extensions, holds for `f⁻¹ F`. -/
 theorem exists_finiteEtale_primeToEll_prop_inverseImage {ℓ n : ℕ} (hℓ : ℓ.Prime)
     (hn : 1 ≤ n) {Λ : Type r} [CommRing Λ] [IsNoetherianRing Λ]
-    {S : Scheme.{u}} [IrreducibleSpace S] (hS : IsGeometricallyUnibranch S)
+    {S : Scheme.{u}} [IrreducibleSpace S] (hS : AlgebraicGeometry.IsGeometricallyUnibranch S)
     (F : EtaleModules.{u, r} Λ S)
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ S.smallEtaleTopology F)
     (hann : ∀ (U : S.Etale) (y : F.obj.obj (op U)), (ℓ ^ n) • y = 0) :

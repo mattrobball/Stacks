@@ -64,8 +64,8 @@ universe u v
 
 namespace Stacks.Examples.FlatAlgebraNotFilteredColimit
 
-open scoped TensorProduct IntermediateField.algebraAdjoinAdjoin
-open scoped RatFunc LaurentSeries
+open scoped _root_.TensorProduct IntermediateField.algebraAdjoinAdjoin
+open scoped _root_.RatFunc LaurentSeries
 
 /-- The subalgebra annihilated by a derivation. -/
 def derivationConstants {R B M : Type*} [CommSemiring R] [CommSemiring B]

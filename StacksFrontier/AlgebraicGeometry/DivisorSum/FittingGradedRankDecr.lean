@@ -71,17 +71,19 @@ unchanged — over the zero ring `Γ(X, V) ⧸ ⊤` every module is finite local
 * [Stacks Project, Tag 05JM](https://stacks.math.columbia.edu/tag/05JM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Divisors Stacks.FittingFiltration
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Divisors Stacks.FittingFiltration
 
 attribute [local instance_reducible] AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}} {F : X.Modules}
+variable {X : AlgebraicGeometry.Scheme.{u}} {F : X.Modules}
 
 /-- **The graded pieces of 0ESU's decreasing filtration are finite locally free of rank `i + 1`
 on the divisors.** For a finitely presented `ℱ` and a locally finite family of effective Cartier
@@ -108,25 +110,25 @@ theorem exists_isFiniteLocallyFreeOfRank_submoduleGraded_fittingDecr [F.IsFinite
     ∃ G : (D i).subscheme.Modules,
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} G (i + 1) ∧
         Nonempty (submoduleGraded hle ≅
-          (Scheme.Modules.pushforward (D i).subschemeι).obj G) := by
+          (AlgebraicGeometry.Scheme.Modules.pushforward (D i).subschemeι).obj G) := by
   have := isQuasicoherent_fittingDecr_of_isEffectiveCartierDivisor D F hD hDcart (i + 2)
   have := isQuasicoherent_fittingDecr_of_isEffectiveCartierDivisor D F hD hDcart (i + 1)
   have hqM : (submoduleGraded hle).IsQuasicoherent :=
     inferInstanceAs (cokernel (SheafOfModules.Submodule.homOfLEModules hle)).IsQuasicoherent
   have hann := annihilatedByKer_submoduleGraded_fittingDecr hD hDcart
     (fun x => (hchart x).imp fun _ ⟨hxV, N, e, hlow, htop, _⟩ => ⟨hxV, N, e, hlow, htop⟩) i hle
-  have : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction
+  have : IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
       (D i).subschemeι).unit.app (submoduleGraded hle)) :=
     Stacks.ClosedImmersion.isIso_unit_app_of_smul_eq_zero _ _ hann
-  have u : submoduleGraded hle ≅ (Scheme.Modules.pushforward (D i).subschemeι).obj
-      ((Scheme.Modules.pullback (D i).subschemeι).obj (submoduleGraded hle)) :=
-    asIso ((Scheme.Modules.pullbackPushforwardAdjunction (D i).subschemeι).unit.app
+  have u : submoduleGraded hle ≅ (AlgebraicGeometry.Scheme.Modules.pushforward (D i).subschemeι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (D i).subschemeι).obj (submoduleGraded hle)) :=
+    asIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (D i).subschemeι).unit.app
       (submoduleGraded hle))
-  have hqG : ((Scheme.Modules.pullback (D i).subschemeι).obj
+  have hqG : ((AlgebraicGeometry.Scheme.Modules.pullback (D i).subschemeι).obj
       (submoduleGraded hle)).IsQuasicoherent :=
     @SheafOfModules.modulePullback_isQuasicoherent (D i).subscheme.toRingedSpace
       X.toRingedSpace (D i).subschemeι.toLRSHom.toShHom (submoduleGraded hle) hqM
-  refine ⟨(Scheme.Modules.pullback (D i).subschemeι).obj (submoduleGraded hle), ?_, ⟨u⟩⟩
+  refine ⟨(AlgebraicGeometry.Scheme.Modules.pullback (D i).subschemeι).obj (submoduleGraded hle), ?_, ⟨u⟩⟩
   refine (Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ (i + 1)).mp ?_
   refine Stacks.Modules.isFiniteLocallyFreeOfRank_of_module_affineOpens _ (i + 1) fun y => ?_
   obtain ⟨V, hyV, N, e, hlow, htop, hmem, hunit, hprod⟩ := hchart ((D i).subschemeι.base y)
@@ -138,7 +140,7 @@ theorem exists_isFiniteLocallyFreeOfRank_submoduleGraded_fittingDecr [F.IsFinite
     · exact hlow i hi
     · rw [htop i (by omega), Ideal.span_singleton_eq_top.mpr (hunit (i + 1) hi)]
   have := finitePresentation_sections_on_affine F V
-  have hprod' : ∀ k : ℕ, _root_.fittingIdeal (R := Γ(X, V.val)) (M := Γ(F, V.val)) (k : ℤ) =
+  have hprod' : ∀ k : ℕ, Stacks.fittingIdeal (R := Γ(X, V.val)) (M := Γ(F, V.val)) (k : ℤ) =
       ∏ j ∈ Finset.Icc (k + 1) N, Ideal.span {e j} ^ (j - k) :=
     fun k => (fittingIdeal_ideal F (k : ℤ) V).symm.trans (hprod k)
   have hS : ∀ k : ℕ, sectionsSubmodule (fittingDecr D F (k + 1)) V.val =
@@ -149,13 +151,13 @@ theorem exists_isFiniteLocallyFreeOfRank_submoduleGraded_fittingDecr [F.IsFinite
   let := (isTorsionBySet_gradedQuot_decr_of_eq hP hQ).module
   have := (isTorsionBySet_gradedQuot_decr_of_eq hP hQ).isScalarTower (S := Γ(X, V.val))
   let eu : Γ(submoduleGraded hle, V.val) ≃ₗ[Γ(X, V.val)]
-      Γ((Scheme.Modules.pushforward (D i).subschemeι).obj
-        ((Scheme.Modules.pullback (D i).subschemeι).obj (submoduleGraded hle)), V.val) :=
-    ((SheafOfModules.evaluation X.ringCatSheaf (op V.val)).mapIso u).toLinearEquiv
+      Γ((AlgebraicGeometry.Scheme.Modules.pushforward (D i).subschemeι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (D i).subschemeι).obj (submoduleGraded hle)), V.val) :=
+    ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op V.val)).mapIso u).toLinearEquiv
   let g := (submoduleGradedSectionsEquiv hle V).trans eu
   let gW : gradedQuot (sectionsSubmodule (fittingDecr D F (i + 2)) V.val)
         (sectionsSubmodule (fittingDecr D F (i + 1)) V.val) ≃+
-      Γ((Scheme.Modules.pullback (D i).subschemeι).obj (submoduleGraded hle),
+      Γ((AlgebraicGeometry.Scheme.Modules.pullback (D i).subschemeι).obj (submoduleGraded hle),
         (D i).subschemeι ⁻¹ᵁ V.val) :=
     g.toAddEquiv
   -- The ring of the divisor on the chart is the quotient by the equation.
@@ -179,3 +181,4 @@ theorem exists_isFiniteLocallyFreeOfRank_submoduleGraded_fittingDecr [F.IsFinite
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -64,7 +64,7 @@ namespace Stacks.Algebraization
 
 /-- Relative codimension in a Noetherian scheme is finite: it is bounded by the dimension
 of the local ring at the generic point of the lower endpoint. -/
-public theorem topCodim_ne_top (Y : Scheme.{u}) [IsNoetherian Y]
+public theorem topCodim_ne_top (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y]
     (V W : IrreducibleCloseds Y) :
     IrreducibleClosedsCodim.topCodim V W ≠ ⊤ := by
   let e := irreducibleSetEquivPoints (α := Y)
@@ -80,7 +80,7 @@ public theorem topCodim_ne_top (Y : Scheme.{u}) [IsNoetherian Y]
   exact ne_top_of_le_ne_top hdim hbound
 
 /-- A strict inclusion in a Noetherian scheme has positive natural codimension. -/
-public theorem topCodim_toNat_pos_of_lt (Y : Scheme.{u}) [IsNoetherian Y]
+public theorem topCodim_toNat_pos_of_lt (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y]
     {V W : IrreducibleCloseds Y} (hVW : V < W) :
     0 < (IrreducibleClosedsCodim.topCodim V W).toNat :=
   ENat.toNat_pos (zero_lt_one.trans_le (one_le_topCodim_of_lt V W hVW)).ne'
@@ -88,7 +88,7 @@ public theorem topCodim_toNat_pos_of_lt (Y : Scheme.{u}) [IsNoetherian Y]
 
 /-- Replacing the lower endpoint by a smaller irreducible closed subset can only
 increase the natural codimension, as happens when its generic point specializes. -/
-public theorem topCodim_toNat_anti_left (Y : Scheme.{u}) [IsNoetherian Y]
+public theorem topCodim_toNat_anti_left (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y]
     {V' V W : IrreducibleCloseds Y} (h : V' ≤ V) :
     (IrreducibleClosedsCodim.topCodim V W).toNat ≤
       (IrreducibleClosedsCodim.topCodim V' W).toNat := by
@@ -125,48 +125,48 @@ public structure DistanceSystem (Y : Scheme.{u}) (Z : Closeds Y) (y : Y) where
 /-- The last upper endpoint of a system is the closure of the point the system ends at. -/
 public theorem DistanceSystem.W_last_eq_closureSingleton {Y : Scheme.{u}} {Z : Closeds Y}
     {y : Y} (s : DistanceSystem Y Z y) :
-    s.W (Fin.last s.k) = IrreducibleCloseds.closureSingleton y :=
+    s.W (Fin.last s.k) = Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y :=
   SetLike.coe_injective s.W_last_eq_closure
 
 /-- The codimension `cᵢ = codim(Vᵢ,Wᵢ)` of the `i`-th ascending leg. -/
-public def DistanceSystem.upCodimension {Y : Scheme.{u}} [IsNoetherian Y]
+public def DistanceSystem.upCodimension {Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y]
     {Z : Closeds Y} {y : Y}
     (s : DistanceSystem Y Z y) (i : Fin (s.k + 1)) : ℕ :=
   (IrreducibleClosedsCodim.topCodim (s.V i) (s.W i)).toNat
 
 /-- The codimension `bᵢ = codim(Vᵢ₊₁,Wᵢ)` of the `i`-th descending leg. -/
-public def DistanceSystem.downCodimension {Y : Scheme.{u}} [IsNoetherian Y]
+public def DistanceSystem.downCodimension {Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y]
     {Z : Closeds Y} {y : Y}
     (s : DistanceSystem Y Z y) (i : Fin s.k) : ℕ :=
   (IrreducibleClosedsCodim.topCodim (s.V (Fin.succ i)) (s.W (Fin.castSucc i))).toNat
 
 /-- The natural ascending codimension represents the full topological codimension. -/
-public theorem DistanceSystem.upCodimension_natCast {Y : Scheme.{u}} [IsNoetherian Y]
+public theorem DistanceSystem.upCodimension_natCast {Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y]
     {Z : Closeds Y} {y : Y} (s : DistanceSystem Y Z y) (i : Fin (s.k + 1)) :
     (s.upCodimension i : ℕ∞) = IrreducibleClosedsCodim.topCodim (s.V i) (s.W i) :=
   ENat.natCast_toNat (topCodim_ne_top Y _ _)
 
 /-- The natural descending codimension represents the full topological codimension. -/
-public theorem DistanceSystem.downCodimension_natCast {Y : Scheme.{u}} [IsNoetherian Y]
+public theorem DistanceSystem.downCodimension_natCast {Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y]
     {Z : Closeds Y} {y : Y} (s : DistanceSystem Y Z y) (i : Fin s.k) :
     (s.downCodimension i : ℕ∞) =
       IrreducibleClosedsCodim.topCodim (s.V (Fin.succ i)) (s.W (Fin.castSucc i)) :=
   ENat.natCast_toNat (topCodim_ne_top Y _ _)
 
 /-- A strict ascending leg has positive represented codimension. -/
-public theorem DistanceSystem.upCodimension_pos_of_lt {Y : Scheme.{u}} [IsNoetherian Y]
+public theorem DistanceSystem.upCodimension_pos_of_lt {Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y]
     {Z : Closeds Y} {y : Y} (s : DistanceSystem Y Z y) (i : Fin (s.k + 1))
     (h : s.V i < s.W i) : 0 < s.upCodimension i :=
   topCodim_toNat_pos_of_lt Y h
 
 /-- A strict descending leg has positive represented codimension. -/
-public theorem DistanceSystem.downCodimension_pos_of_lt {Y : Scheme.{u}} [IsNoetherian Y]
+public theorem DistanceSystem.downCodimension_pos_of_lt {Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y]
     {Z : Closeds Y} {y : Y} (s : DistanceSystem Y Z y) (i : Fin s.k)
     (h : s.V (Fin.succ i) < s.W (Fin.castSucc i)) : 0 < s.downCodimension i :=
   topCodim_toNat_pos_of_lt Y h
 
 /-- The weight `k + maxᵢ (cᵢ + ⋯ + cₖ − bᵢ − ⋯ − bₖ₋₁)` of a system. -/
-public def DistanceSystem.weight {Y : Scheme.{u}} [IsNoetherian Y]
+public def DistanceSystem.weight {Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y]
     {Z : Closeds Y} {y : Y}
     (s : DistanceSystem Y Z y) : ℕ :=
   s.k + (Finset.univ : Finset (Fin (s.k + 1))).sup (fun i =>
@@ -178,7 +178,7 @@ It is the minimum weight of all systems of integral closed subschemes from `Z` t
 infinity if there is no system. -/
 @[stacks 0EIX "δ_Z(y): the minimal weight of a zigzag from Z to the closure of y, and ∞ when \
 the connected component of y misses Z"]
-public def distanceFunction (Y : Scheme.{u}) [IsNoetherian Y] (Z : Closeds Y)
+public def distanceFunction (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] (Z : Closeds Y)
     (y : Y) : ℕ∞ := by
   classical
   exact if (connectedComponent y ∩ (Z : Set Y)).Nonempty then
@@ -193,13 +193,13 @@ private def comparableBySpecialization {Y : Scheme.{u}} (x y : Y) : Prop :=
 private noncomputable def upperPointClosure {Y : Scheme.{u}} (x y : Y)
     (_h : comparableBySpecialization x y) : IrreducibleCloseds Y := by
   classical
-  exact if hx : x ⤳ y then IrreducibleCloseds.closureSingleton x
-    else IrreducibleCloseds.closureSingleton y
+  exact if hx : x ⤳ y then Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton x
+    else Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y
 
 private lemma closureSingleton_le_upperPointClosure {Y : Scheme.{u}} {x y : Y}
     (h : comparableBySpecialization x y) :
-    IrreducibleCloseds.closureSingleton x ≤ upperPointClosure x y h ∧
-      IrreducibleCloseds.closureSingleton y ≤ upperPointClosure x y h := by
+    Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton x ≤ upperPointClosure x y h ∧
+      Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y ≤ upperPointClosure x y h := by
   classical
   unfold upperPointClosure
   split_ifs with hx
@@ -235,7 +235,7 @@ public theorem isClopen_of_forall_mem_irreducibleComponents_subset {X : Type*}
 chain of specializations, in either direction. The chain is produced by showing that the set
 of points reachable from `x` is a union of irreducible components, hence clopen. -/
 private lemma exists_specializationChain_of_mem_connectedComponent
-    {Y : Scheme.{u}} [IsNoetherian Y]
+    {Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y]
     {x y : Y} (hy : y ∈ connectedComponent x) :
     Relation.ReflTransGen comparableBySpecialization x y := by
   refine isPreconnected_connectedComponent.subset_isClopen
@@ -253,10 +253,10 @@ current starting point. -/
 private noncomputable def prependDistanceSystem {Y : Scheme.{u}} {Z : Closeds Y}
     {x z y : Y} (hx : x ∈ (Z : Set Y)) (hxy : comparableBySpecialization x z)
     (s : DistanceSystem Y ⊤ y)
-    (hs : s.V ⟨0, Nat.zero_lt_succ s.k⟩ = IrreducibleCloseds.closureSingleton z) :
+    (hs : s.V ⟨0, Nat.zero_lt_succ s.k⟩ = Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton z) :
     DistanceSystem Y Z y := by
   classical
-  refine ⟨s.k + 1, Fin.cases (IrreducibleCloseds.closureSingleton x) s.V,
+  refine ⟨s.k + 1, Fin.cases (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton x) s.V,
     Fin.cases (upperPointClosure x z hxy) s.W, ?_, ?_, ?_, ?_⟩
   · intro i
     refine Fin.cases ?_ (fun j => s.V_le_W j) i
@@ -274,16 +274,16 @@ private noncomputable def prependDistanceSystem {Y : Scheme.{u}} {Z : Closeds Y}
 
 /-- A chain of specializations from a point of `Z` to `y` assembles into a system from `Z`
 to `y` starting at the closure of that point. -/
-private lemma exists_distanceSystem_of_specializationChain {Y : Scheme.{u}} [IsNoetherian Y]
+private lemma exists_distanceSystem_of_specializationChain {Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y]
     {Z : Closeds Y} {x y : Y} (hpath : Relation.ReflTransGen comparableBySpecialization x y)
     (hx : x ∈ (Z : Set Y)) :
     ∃ s : DistanceSystem Y Z y,
-      s.V ⟨0, Nat.zero_lt_succ s.k⟩ = IrreducibleCloseds.closureSingleton x := by
+      s.V ⟨0, Nat.zero_lt_succ s.k⟩ = Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton x := by
   classical
   induction hpath using Relation.ReflTransGen.head_induction_on generalizing Z with
   | refl =>
-      refine ⟨⟨0, fun _ => IrreducibleCloseds.closureSingleton y,
-        fun _ => IrreducibleCloseds.closureSingleton y,
+      refine ⟨⟨0, fun _ => Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y,
+        fun _ => Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y,
         fun _ => le_rfl, fun i => Fin.elim0 i, ?_, rfl⟩, rfl⟩
       change closure ({y} : Set Y) ⊆ (Z : Set Y)
       exact closure_minimal (Set.singleton_subset_iff.mpr hx) Z.isClosed
@@ -295,7 +295,7 @@ private lemma exists_distanceSystem_of_specializationChain {Y : Scheme.{u}} [IsN
 zigzag of integral closed subschemes beginning in `Z` and ending at that point. -/
 @[stacks 0EIX "existence of a zigzag in a connected component meeting Z"]
 public theorem nonempty_distanceSystem_of_connectedComponent_inter
-    (Y : Scheme.{u}) [IsNoetherian Y] (Z : Closeds Y) (y : Y)
+    (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] (Z : Closeds Y) (y : Y)
     (h : (connectedComponent y ∩ (Z : Set Y)).Nonempty) :
     Nonempty (DistanceSystem Y Z y) := by
   obtain ⟨z, hzy, hzZ⟩ := h
@@ -305,7 +305,7 @@ public theorem nonempty_distanceSystem_of_connectedComponent_inter
   exact ⟨s⟩
 
 /-- If the connected component of `y` misses `Z`, its distance is infinite. -/
-public theorem distanceFunction_eq_top_of_disjoint (Y : Scheme.{u}) [IsNoetherian Y]
+public theorem distanceFunction_eq_top_of_disjoint (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y]
     (Z : Closeds Y) (y : Y)
     (h : ¬ (connectedComponent y ∩ (Z : Set Y)).Nonempty) :
     distanceFunction Y Z y = ⊤ := by
@@ -314,7 +314,7 @@ public theorem distanceFunction_eq_top_of_disjoint (Y : Scheme.{u}) [IsNoetheria
 
 /-- When the connected component of `y` meets `Z`, its distance is the minimum of all
 system weights. -/
-public theorem distanceFunction_eq_iInf_of_nonempty (Y : Scheme.{u}) [IsNoetherian Y]
+public theorem distanceFunction_eq_iInf_of_nonempty (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y]
     (Z : Closeds Y) (y : Y)
     (h : (connectedComponent y ∩ (Z : Set Y)).Nonempty) :
     distanceFunction Y Z y = ⨅ s : DistanceSystem Y Z y, (s.weight : ℕ∞) := by

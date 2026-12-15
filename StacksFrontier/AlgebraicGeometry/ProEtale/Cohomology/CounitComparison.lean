@@ -59,19 +59,21 @@ is comparable with the counit along `f'`.
 * [Stacks Project, Tag 09AA](https://stacks.math.columbia.edu/tag/09AA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigProetaleSite.{u})
 
 section Restrict
 
-variable {Z T : B.Scheme} (j : Z ⟶ T) (hj : WeaklyEtale (B.inclusion.map j))
+variable {Z T : B.Scheme} (j : Z ⟶ T) (hj : AlgebraicGeometry.WeaklyEtale (B.inclusion.map j))
 
 /-- Restriction of small pro-étale sheaves of sets along composition with a weakly étale
 morphism `j : Z ⟶ T`: the sections over an object of the small pro-étale site of `Z` are the
@@ -97,7 +99,7 @@ end Restrict
 section Square
 
 variable {T' T S' S : B.Scheme} (g' : T' ⟶ T) (f' : T' ⟶ S') (f : T ⟶ S) (g : S' ⟶ S)
-  (hg : WeaklyEtale (B.inclusion.map g)) (hg' : WeaklyEtale (B.inclusion.map g'))
+  (hg : AlgebraicGeometry.WeaklyEtale (B.inclusion.map g)) (hg' : AlgebraicGeometry.WeaklyEtale (B.inclusion.map g'))
 
 /-- For a cartesian square in a chosen big pro-étale site whose horizontal arrows `g` and `g'`
 are weakly étale, composition with `g` followed by base change along `f` is base change along
@@ -117,7 +119,7 @@ def smallProetaleComposeBaseChangeIso (h : IsPullback g' f' f g) :
         (Over.pullback f' ⋙ Over.map g') := rfl
   exact eqToIso e1 ≪≫
     Functor.isoWhiskerLeft (SmallProetale.inclusion B S'.obj S'.property)
-      (overPullbackBaseChangeIso g' f' f g h) ≪≫ eqToIso e2.symm
+      (CategoryTheory.overPullbackBaseChangeIso g' f' f g h) ≪≫ eqToIso e2.symm
 
 /-- **Direct image across a base-change square of small pro-étale sites.** For a cartesian
 square whose horizontal arrows are weakly étale, direct image along `f` followed by restriction
@@ -275,3 +277,4 @@ theorem smallProetaleMorphism_counit_isIso_of_coversTop_of_baseChange
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

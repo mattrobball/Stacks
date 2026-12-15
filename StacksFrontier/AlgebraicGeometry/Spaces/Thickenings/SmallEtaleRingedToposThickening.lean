@@ -53,15 +53,17 @@ The three clauses are proved as in the source.
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {B S hS}
 
@@ -139,17 +141,17 @@ theorem appTop_snd_eq_zero_of_fSharp_app_eq_zero {X Y : AlgebraicSpaces B S hS} 
     refine Eq.trans ?_ (map_zero ((structureSharp B S hS f).hom.app (op V)).hom).symm
     exact ha
   have hinv : Function.Injective (((smallEtaleDirectImageRanIso B S hS f).inv.app
-      (structureRingSheaf B S hS X).ringSheaf).hom.app (op V)) := by
+      (CategoryTheory.Sheaf.ringSheaf (structureRingSheaf B S hS X))).hom.app (op V)) := by
     refine Function.LeftInverse.injective
       (g := ((smallEtaleDirectImageRanIso B S hS f).hom.app
-        (structureRingSheaf B S hS X).ringSheaf).hom.app (op V)) fun x => ?_
+        (CategoryTheory.Sheaf.ringSheaf (structureRingSheaf B S hS X))).hom.app (op V)) fun x => ?_
     have h : ((smallEtaleDirectImageRanIso B S hS f).inv.app
-        (structureRingSheaf B S hS X).ringSheaf).hom.app (op V) ≫
+        (CategoryTheory.Sheaf.ringSheaf (structureRingSheaf B S hS X))).hom.app (op V) ≫
         ((smallEtaleDirectImageRanIso B S hS f).hom.app
-          (structureRingSheaf B S hS X).ringSheaf).hom.app (op V) = 𝟙 _ :=
+          (CategoryTheory.Sheaf.ringSheaf (structureRingSheaf B S hS X))).hom.app (op V) = 𝟙 _ :=
       congrArg (fun k => k.hom.app (op V))
         ((smallEtaleDirectImageRanIso B S hS f).inv_hom_id_app
-          (structureRingSheaf B S hS X).ringSheaf)
+          (CategoryTheory.Sheaf.ringSheaf (structureRingSheaf B S hS X)))
     rw [← CategoryTheory.comp_apply, h, CategoryTheory.id_apply]
   have happ : structureMapApp B S hS f V a = structureMapApp B S hS f V
       (0 : ToType ((structureRingSheaf B S hS Y).obj.obj (op V))) := by
@@ -160,14 +162,14 @@ theorem appTop_snd_eq_zero_of_fSharp_app_eq_zero {X Y : AlgebraicSpaces B S hS} 
 
 /-- A global function on a quasi-compact scheme which pulls back to zero along a surjective
 morphism is nilpotent: its basic open has empty preimage, hence is empty. -/
-theorem isNilpotent_of_appTop_eq_zero_of_surjective {W V : Scheme.{u}} [CompactSpace V]
+theorem isNilpotent_of_appTop_eq_zero_of_surjective {W V : AlgebraicGeometry.Scheme.{u}} [CompactSpace V]
     (g : W ⟶ V) (hg : Function.Surjective g.base) (a : Γ(V, ⊤)) (ha : g.appTop a = 0) :
     IsNilpotent a := by
-  rw [Scheme.isNilpotent_iff_basicOpen_eq_bot]
+  rw [AlgebraicGeometry.Scheme.isNilpotent_iff_basicOpen_eq_bot]
   refine eq_bot_iff.2 fun x hx => ?_
   obtain ⟨w, rfl⟩ := hg x
   have hw : w ∈ g ⁻¹ᵁ V.basicOpen a := hx
-  rw [Scheme.preimage_basicOpen_top, ha, Scheme.basicOpen_zero] at hw
+  rw [AlgebraicGeometry.Scheme.preimage_basicOpen_top, ha, AlgebraicGeometry.Scheme.basicOpen_zero] at hw
   exact hw
 
 /-- **The kernel of the structure map of a thickening is locally nilpotent.**  Over an affine
@@ -192,7 +194,7 @@ theorem hasLocallyNilpotentKernel_of_isThickeningHom {Z X : AlgebraicSpaces B S 
       ((smallEtaleRingedTopos B S hS X).O.obj.map m.op a) = 0 := by
     rw [← CategoryTheory.comp_apply, hnat, CategoryTheory.comp_apply, ha]
     exact RingHom.map_zero _
-  have hA : IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.obj.left) := A.property
+  have hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.obj.left) := A.property
   have h0 := appTop_snd_eq_zero_of_fSharp_app_eq_zero i hci.rep _ _ hm
   have hs : Function.Surjective
       ((BigFppfOver.toScheme B S hS).map
@@ -220,3 +222,4 @@ theorem isThickening_smallEtaleRingedToposHom_of_isThickeningHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

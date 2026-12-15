@@ -23,22 +23,24 @@ unique isomorphism of pairs of Stacks 0E5Z.
 * `AlgebraicGeometry.Space.RelativeDualizingComplex.existsUnique_iso_of_isIso_homothety`.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
   RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
@@ -149,53 +151,53 @@ theorem conj_eq_of_baseChange_hom
   refine eq_of_smallEtaleDerivedModulePullback_map_eq B S hS hZ'
     (coversTop_affineChartDiagramCharts B S hS (pullback.lift _ _ hπ)) fun i => ?_
   obtain ⟨-, W', q, hq, hW'⟩ := i.property
-  have hW : IsAffineSpace B S hS (chartSpace B S hS (pullback g₁ g₂) W').obj :=
+  have hW : IsAffineSpace B S hS (chartSpace B S hS (Limits.pullback g₁ g₂) W').obj :=
     isAffineSpace_chartSpace B S hS _ W' hW'
   have hfac : chartToSpace B S hS Z i.val ≫ pullback.lift _ _ hπ =
-      chartSpaceMapOver B S hS q ≫ chartToSpace B S hS (pullback g₁ g₂) W' :=
+      chartSpaceMapOver B S hS q ≫ chartToSpace B S hS (Limits.pullback g₁ g₂) W' :=
     (chartSpaceMapOver_comp_chartToSpace B S hS _ q hq).symm
   have hfac₁ : chartToSpace B S hS Z i.val ≫ ρ₁ ≫ f₁ = chartSpaceMapOver B S hS q ≫
-      chartToSpace B S hS (pullback g₁ g₂) W' ≫ pullback.fst g₁ g₂ := by
+      chartToSpace B S hS (Limits.pullback g₁ g₂) W' ≫ pullback.fst g₁ g₂ := by
     simpa only [Category.assoc, pullback.lift_fst] using congrArg (· ≫ pullback.fst g₁ g₂) hfac
   have hfac₂ : chartToSpace B S hS Z i.val ≫ ρ₂ ≫ f₂ = chartSpaceMapOver B S hS q ≫
-      chartToSpace B S hS (pullback g₁ g₂) W' ≫ pullback.snd g₁ g₂ := by
+      chartToSpace B S hS (Limits.pullback g₁ g₂) W' ≫ pullback.snd g₁ g₂ := by
     simpa only [Category.assoc, pullback.lift_snd] using congrArg (· ≫ pullback.snd g₁ g₂) hfac
   have hψ : (chartToSpace B S hS Z i.val ≫ u) ≫ f = chartSpaceMapOver B S hS q ≫
-      chartToSpace B S hS (pullback g₁ g₂) W' ≫ pullback.fst g₁ g₂ ≫ g₁ := by
+      chartToSpace B S hS (Limits.pullback g₁ g₂) W' ≫ pullback.fst g₁ g₂ ≫ g₁ := by
     calc (chartToSpace B S hS Z i.val ≫ u) ≫ f =
           chartToSpace B S hS Z i.val ≫ ρ₁ ≫ g'₁ ≫ f := by rw [← h₁]; simp only [Category.assoc]
       _ = (chartToSpace B S hS Z i.val ≫ ρ₁ ≫ f₁) ≫ g₁ := by
           rw [sq₁.w]; simp only [Category.assoc]
       _ = _ := by rw [hfac₁]; simp only [Category.assoc]
   have sqW := IsPullback.of_hasPullback f
-    (chartToSpace B S hS (pullback g₁ g₂) W' ≫ pullback.fst g₁ g₂ ≫ g₁)
-  have hcond₁ : pullback.fst f (chartToSpace B S hS (pullback g₁ g₂) W' ≫
+    (chartToSpace B S hS (Limits.pullback g₁ g₂) W' ≫ pullback.fst g₁ g₂ ≫ g₁)
+  have hcond₁ : pullback.fst f (chartToSpace B S hS (Limits.pullback g₁ g₂) W' ≫
       pullback.fst g₁ g₂ ≫ g₁) ≫ f = (pullback.snd f _ ≫
-        chartToSpace B S hS (pullback g₁ g₂) W' ≫ pullback.fst g₁ g₂) ≫ g₁ :=
+        chartToSpace B S hS (Limits.pullback g₁ g₂) W' ≫ pullback.fst g₁ g₂) ≫ g₁ :=
     pullback.condition.trans (by simp only [Category.assoc])
-  have hcond₂ : pullback.fst f (chartToSpace B S hS (pullback g₁ g₂) W' ≫
+  have hcond₂ : pullback.fst f (chartToSpace B S hS (Limits.pullback g₁ g₂) W' ≫
       pullback.fst g₁ g₂ ≫ g₁) ≫ f = (pullback.snd f _ ≫
-        chartToSpace B S hS (pullback g₁ g₂) W' ≫ pullback.snd g₁ g₂) ≫ g₂ := by
-    have hc : chartToSpace B S hS (pullback g₁ g₂) W' ≫ pullback.fst g₁ g₂ ≫ g₁ =
-        chartToSpace B S hS (pullback g₁ g₂) W' ≫ pullback.snd g₁ g₂ ≫ g₂ := by
+        chartToSpace B S hS (Limits.pullback g₁ g₂) W' ≫ pullback.snd g₁ g₂) ≫ g₂ := by
+    have hc : chartToSpace B S hS (Limits.pullback g₁ g₂) W' ≫ pullback.fst g₁ g₂ ≫ g₁ =
+        chartToSpace B S hS (Limits.pullback g₁ g₂) W' ≫ pullback.snd g₁ g₂ ≫ g₂ := by
       rw [pullback.condition (f := g₁) (g := g₂)]
     exact pullback.condition.trans ((whisker_eq _ hc).trans (by simp only [Category.assoc]))
-  have hn₂ : (chartToSpace B S hS (pullback g₁ g₂) W' ≫ pullback.snd g₁ g₂) ≫ g₂ =
-      chartToSpace B S hS (pullback g₁ g₂) W' ≫ pullback.fst g₁ g₂ ≫ g₁ := by
+  have hn₂ : (chartToSpace B S hS (Limits.pullback g₁ g₂) W' ≫ pullback.snd g₁ g₂) ≫ g₂ =
+      chartToSpace B S hS (Limits.pullback g₁ g₂) W' ≫ pullback.fst g₁ g₂ ≫ g₁ := by
     rw [Category.assoc, pullback.condition]
   have hB₁ := RelativeDualizingPair.baseChange_hom_of_isPullback D₁.toRelativeDualizingPair
     D₂.toRelativeDualizingPair sq₁ sqW (sq₁.lift _ _ hcond₁)
-    (chartToSpace B S hS (pullback g₁ g₂) W' ≫ pullback.fst g₁ g₂) (sq₁.lift_fst _ _ _)
+    (chartToSpace B S hS (Limits.pullback g₁ g₂) W' ≫ pullback.fst g₁ g₂) (sq₁.lift_fst _ _ _)
     (Category.assoc _ _ _) (sq₁.lift_snd _ _ _) φ₁ hφ₁
   have hB₂ := RelativeDualizingPair.baseChange_hom_of_isPullback D₁.toRelativeDualizingPair
     D₂.toRelativeDualizingPair sq₂ sqW (sq₂.lift _ _ hcond₂)
-    (chartToSpace B S hS (pullback g₁ g₂) W' ≫ pullback.snd g₁ g₂) (sq₂.lift_fst _ _ _)
+    (chartToSpace B S hS (Limits.pullback g₁ g₂) W' ≫ pullback.snd g₁ g₂) (sq₂.lift_fst _ _ _)
     hn₂ (sq₂.lift_snd _ _ _) φ₂ hφ₂
   have heq := (RelativeDualizingPair.existsUnique_baseChange_hom D₁.toRelativeDualizingPair
     D₂.toRelativeDualizingPair sqW hW (D₁.isAffineBaseChangePair _ _ _ sqW hW)
     (D₂.isAffineBaseChangePair _ _ _ sqW hW)).unique hB₁ hB₂
   have hψf : pullback.lift _ _ hψ ≫ pullback.fst f
-      (chartToSpace B S hS (pullback g₁ g₂) W' ≫ pullback.fst g₁ g₂ ≫ g₁) =
+      (chartToSpace B S hS (Limits.pullback g₁ g₂) W' ≫ pullback.fst g₁ g₂ ≫ g₁) =
         chartToSpace B S hS Z i.val ≫ u := pullback.lift_fst _ _ _
   have hr₁ : chartToSpace B S hS Z i.val ≫ ρ₁ = pullback.lift _ _ hψ ≫ sq₁.lift _ _ hcond₁ := by
     refine sq₁.hom_ext ?_ ?_
@@ -221,13 +223,13 @@ morphism `d : ω₁ ⟶ ω₂` whose base change to `X ×_Y V` is the morphism o
 theorem exists_hom_baseChange_hom
     (hKL : (((smallEtaleDerivedSheafHom B S hS X).obj (op D₁.ω)).obj D₂.ω).IsGE 0) :
     ∃ d : D₁.ω ⟶ D₂.ω, ∀ V : {U : SmallEtale B S hS Y.obj //
-        IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj U))},
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj U))},
       (derivedModulePushforward B S hS (pullback.snd f (chartToSpace B S hS Y V.val))).map
           ((smallEtaleDerivedModulePullback B S hS
             (pullback.fst f (chartToSpace B S hS Y V.val))).map d) ≫
         D₂.baseChangeTrace (IsPullback.of_hasPullback f (chartToSpace B S hS Y V.val)) =
       D₁.baseChangeTrace (IsPullback.of_hasPullback f (chartToSpace B S hS Y V.val)) := by
-  have hι : ∀ V : {U : SmallEtale B S hS Y.obj // IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hι : ∀ V : {U : SmallEtale B S hS Y.obj // AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS Y.obj).obj U))},
       ∃ φ : (smallEtaleDerivedModulePullback B S hS
           (pullback.fst f (chartToSpace B S hS Y V.val))).obj D₁.ω ⟶
@@ -242,10 +244,10 @@ theorem exists_hom_baseChange_hom
       (D₂.isAffineBaseChangePair _ _ _ _ _)).exists
   choose ιV hιV using hι
   have hd : ∀ i : {W : SmallEtale B S hS X.obj // HasAffineChartDiagram B S hS f W},
-      ∃ (V : {U : SmallEtale B S hS Y.obj // IsAffine ((BigFppfOver.toScheme B S hS).obj
+      ∃ (V : {U : SmallEtale B S hS Y.obj // AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((SmallEtale.toOver B S hS Y.obj).obj U))})
         (ψ : chartSpace B S hS X (affineChartDiagramCharts B S hS f i) ⟶
-          pullback f (chartToSpace B S hS Y V.val)),
+          Limits.pullback f (chartToSpace B S hS Y V.val)),
         ψ ≫ pullback.fst f (chartToSpace B S hS Y V.val) =
           chartToSpace B S hS X (affineChartDiagramCharts B S hS f i) := by
     intro i
@@ -359,3 +361,4 @@ end RelativeDualizingComplex
 end AlgebraicGeometry.Space
 
 end
+end Stacks

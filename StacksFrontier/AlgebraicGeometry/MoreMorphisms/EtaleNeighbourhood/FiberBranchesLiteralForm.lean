@@ -39,13 +39,15 @@ point. The statement about the fibre `X_s` is
 * [Stacks Project, Tag 0CB5](https://stacks.math.columbia.edu/tag/0CB5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Curves
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Curves
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The two-branch multicross ring is local and not geometrically unibranch -/
 
@@ -116,16 +118,16 @@ theorem not_isGeometricallyUnibranchRing_multicross (k : Type u) [Field k] :
 
 /-- The stalk of the spectrum of a local ring at the closed point is isomorphic to the ring. -/
 private def specStalkClosedPointRingEquiv (R : Type u) [CommRing R] [IsLocalRing R] :
-    (Spec (.of R)).presheaf.stalk (IsLocalRing.closedPoint R) ≃+* R :=
+    (AlgebraicGeometry.Spec (.of R)).presheaf.stalk (IsLocalRing.closedPoint R) ≃+* R :=
   let e : R ≃ₐ[R] Localization.AtPrime (IsLocalRing.maximalIdeal R) :=
     IsLocalization.atUnits R (IsLocalRing.maximalIdeal R).primeCompl
       fun _ hx => IsLocalRing.notMem_maximalIdeal.mp hx
-  (Spec.stalkIso (.of R) (IsLocalRing.closedPoint R)).commRingCatIsoToRingEquiv.trans
+  (AlgebraicGeometry.Spec.stalkIso (.of R) (IsLocalRing.closedPoint R)).commRingCatIsoToRingEquiv.trans
     (e : R ≃+* Localization.AtPrime (IsLocalRing.maximalIdeal R)).symm
 
 /-- A scheme whose local ring at a point is isomorphic to a ring which is not geometrically
 unibranch is not geometrically unibranch at that point. -/
-private theorem not_isGeometricallyUnibranchAt_of_ringEquiv {X : Scheme.{u}} (x : X)
+private theorem not_isGeometricallyUnibranchAt_of_ringEquiv {X : AlgebraicGeometry.Scheme.{u}} (x : X)
     (R : Type u) [CommRing R] [IsLocalRing R] (e : X.presheaf.stalk x ≃+* R)
     (hR : ¬ IsGeometricallyUnibranchRing R) : ¬ IsGeometricallyUnibranchAt X x :=
   fun h => hR (isGeometricallyUnibranchRing_of_ringEquiv e h)
@@ -133,16 +135,16 @@ private theorem not_isGeometricallyUnibranchAt_of_ringEquiv {X : Scheme.{u}} (x 
 /-! ### The fibre of an isomorphism -/
 
 /-- The fibre of an isomorphism at a point is a normal scheme. -/
-theorem isNormal_fiber_of_isIso {X S : Scheme.{u}} (f : X ⟶ S) [IsIso f] (y : S) :
+theorem isNormal_fiber_of_isIso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [IsIso f] (y : S) :
     IsNormal (f.fiber y) := by
   have hiso : IsIso (f.fiberToSpecResidueField y) :=
     inferInstanceAs (IsIso (pullback.snd f (S.fromSpecResidueField y)))
-  have hnormal : IsNormal (Spec (S.residueField y)) :=
+  have hnormal : IsNormal (AlgebraicGeometry.Spec (S.residueField y)) :=
     isNormal_spec_of_isIntegrallyClosed ↥(S.residueField y)
   exact @isNormal_of_iso _ _ (@asIso _ _ _ _ _ hiso) hnormal
 
 /-- The fibre of an isomorphism is geometrically unibranch at every one of its points. -/
-theorem isGeometricallyUnibranchAt_fiber_of_isIso {X S : Scheme.{u}} (f : X ⟶ S)
+theorem isGeometricallyUnibranchAt_fiber_of_isIso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     [IsIso f] (y : S) (z : f.fiber y) : IsGeometricallyUnibranchAt (f.fiber y) z :=
   @isGeometricallyUnibranch_of_isNormal _ (isNormal_fiber_of_isIso f y) z
 
@@ -153,7 +155,7 @@ geometrically unibranch at `x` if and only if for every étale neighbourhood `(U
 there is exactly one irreducible component of the fibre of `U ⟶ S` over `f x` through `u`. -/
 @[stacks 0CB5 "part (4) as printed, about X rather than X_s, is FALSE: counterexample"]
 theorem not_forall_isGeometricallyUnibranchAt_iff_existsUnique_irreducibleComponent :
-    ¬ ∀ (X S : Scheme.{u}) (f : X ⟶ S) (x : X),
+    ¬ ∀ (X S : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ S) (x : X),
         IsGeometricallyUnibranchAt X x ↔
           ∀ U : EtaleNeighborhood X x,
             ∃! Z : irreducibleComponents ((U.toBase ≫ f).fiber (f x)),
@@ -162,7 +164,7 @@ theorem not_forall_isGeometricallyUnibranchAt_iff_existsUnique_irreducibleCompon
   intro h
   let k : Type u := ULift.{u} ℚ
   let R : Type u := ↥(multicross k 2)
-  let X : Scheme.{u} := Spec (.of R)
+  let X : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of R)
   let x : X := IsLocalRing.closedPoint R
   refine absurd ((h X X (𝟙 X) x).mpr ?_)
     (not_isGeometricallyUnibranchAt_of_ringEquiv x R (specStalkClosedPointRingEquiv R)
@@ -173,3 +175,4 @@ theorem not_forall_isGeometricallyUnibranchAt_iff_existsUnique_irreducibleCompon
 end AlgebraicGeometry
 
 end
+end Stacks

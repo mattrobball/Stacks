@@ -32,31 +32,33 @@ to schemes preserves fibre products.
 * [Stacks Project, Tag 0EXE](https://stacks.math.columbia.edu/tag/0EXE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The pseudofunctor `U ↦ Vect(U)` on the big h category over `S`**, the restriction of
 `AlgebraicGeometry.vectPseudofunctor` along the functor to schemes. -/
 abbrev bigHVectPseudofunctor : Pseudofunctor (LocallyDiscrete (BigHOver B S hS)ᵒᵖ) Cat :=
-  vectPseudofunctor.{u}.restrict (BigHOver.toScheme B S hS)
+  (CategoryTheory.Pseudofunctor.restrict vectPseudofunctor.{u} (BigHOver.toScheme B S hS))
 
 variable {B S hS}
 
 /-- **Effective descent of finite locally free modules along a surjective flat quasi-compact
 morphism of the big h site.** -/
 theorem isStackFor_bigHVectPseudofunctor_singleton {X Y : BigHOver B S hS} (f : X ⟶ Y)
-    [Flat ((BigHOver.toScheme B S hS).map f)] [Surjective ((BigHOver.toScheme B S hS).map f)]
-    [QuasiCompact ((BigHOver.toScheme B S hS).map f)] :
+    [AlgebraicGeometry.Flat ((BigHOver.toScheme B S hS).map f)] [AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map f)]
+    [AlgebraicGeometry.QuasiCompact ((BigHOver.toScheme B S hS).map f)] :
     (bigHVectPseudofunctor B S hS).IsStackFor (Presieve.singleton f) := by
   rw [← Presieve.ofArrows_pUnit.{0}, Pseudofunctor.isStackFor_ofArrows_iff,
-    Pseudofunctor.isEquivalence_toDescentData_restrict_iff_of_preserves]
+    CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_restrict_iff_of_preserves]
   have h := isStackFor_vectPseudofunctor_singleton ((BigHOver.toScheme B S hS).map f)
   rw [← Presieve.ofArrows_pUnit.{0}, Pseudofunctor.isStackFor_ofArrows_iff] at h
   exact h
@@ -65,12 +67,13 @@ theorem isStackFor_bigHVectPseudofunctor_singleton {X Y : BigHOver B S hS} (f : 
 finite presentation of the big h site**, the ordinary input to condition (2) of Stacks 0EX9 for
 Stacks Tag 0EXE. -/
 theorem isStackFor_bigHVectPseudofunctor_singleton_of_isProper {X Y : BigHOver B S hS}
-    (f : X ⟶ Y) [Flat ((BigHOver.toScheme B S hS).map f)]
-    [IsProper ((BigHOver.toScheme B S hS).map f)]
-    [Surjective ((BigHOver.toScheme B S hS).map f)] :
+    (f : X ⟶ Y) [AlgebraicGeometry.Flat ((BigHOver.toScheme B S hS).map f)]
+    [AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map f)]
+    [AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map f)] :
     (bigHVectPseudofunctor B S hS).IsStackFor (Presieve.singleton f) :=
   isStackFor_bigHVectPseudofunctor_singleton f
 
 end AlgebraicGeometry
 
 end
+end Stacks

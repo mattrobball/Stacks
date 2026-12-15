@@ -41,15 +41,17 @@ every `τ` on `AlgebraicGeometry.BigFppfOver.baseAssociatedModuleEquivalenceOnSi
 * [Stacks Project, Tag 06WI](https://stacks.math.columbia.edu/tag/06WI)
 * [Stacks Project, Tag 0GN7](https://stacks.math.columbia.edu/tag/0GN7)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The local isomorphisms of Stacks 03DX (1), with their agreement -/
 
@@ -74,7 +76,7 @@ public theorem exists_objRestrict_agree_of_fpqc {I : Type w} (X : I → BigFppfO
     (F : ∀ i, (objScheme B S hS (X i)).Modules) (hF : ∀ i, (F i).IsQuasicoherent)
     (e : ∀ i, (associatedModule B (objScheme B S hS (X i))
       (contains_objScheme B S hS (X i))).obj (F i) ≅ (objRestrict B S hS (X i)).obj G)
-    (hfpqc : (objHypercover B S hS X).presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S) :
+    (hfpqc : (objHypercover B S hS X).presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S) :
     ∃ (𝓕 : S.Modules) (_ : 𝓕.IsQuasicoherent)
       (θ : ∀ i, (objRestrict B S hS (X i)).obj ((associatedModule B S hS).obj 𝓕) ≅
         (objRestrict B S hS (X i)).obj G),
@@ -95,3 +97,4 @@ public theorem exists_objRestrict_agree_of_fpqc {I : Type w} (X : I → BigFppfO
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

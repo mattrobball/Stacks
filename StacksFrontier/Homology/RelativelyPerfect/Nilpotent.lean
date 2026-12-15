@@ -73,9 +73,10 @@ square involves four rings and is stated with a single module universe common to
 * [The Stacks Project, Lemma 15.85.13 (0DJG)](https://stacks.math.columbia.edu/tag/0DJG)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace PseudoCoherence
 
@@ -286,3 +287,4 @@ theorem isRelativelyPerfect_of_derivedExtensionScalars
 end Thickening
 
 end PseudoCoherence
+end Stacks

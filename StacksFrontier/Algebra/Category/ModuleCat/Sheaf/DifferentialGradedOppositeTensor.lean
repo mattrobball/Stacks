@@ -64,9 +64,10 @@ The compatibility with the differentials is checked on local sections as well, t
 * [Stacks Project, Tag 0FSH](https://stacks.math.columbia.edu/tag/0FSH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 open scoped TensorProduct
 
@@ -80,6 +81,7 @@ attribute [local implicit_reducible] SheafOfModules.DifferentialGradedAlgebra.op
   SheafOfModules.LeftDifferentialGradedModule.opRight
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace RelativeTensor
 
@@ -91,7 +93,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 section Graded
 
-variable {B : GradedAlgebra.{t, m} (toRingCat J Osharp)} (F : GradedModule.{t, m, m} B)
+variable {B : GradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)} (F : GradedModule.{t, m, m} B)
   (G : LeftGradedModule.{t, m, m} B)
 
 /-- A local section of the relative tensor product takes an integer multiple in its second
@@ -107,7 +109,7 @@ end Graded
 
 /-- The sheafification unit after the projection of the presentation, on sections: it is
 additive and compatible with integer multiples. -/
-theorem tmulθ_add_zsmul {B : GradedAlgebra.{t, m} (toRingCat J Osharp)}
+theorem tmulθ_add_zsmul {B : GradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     (F : GradedModule.{t, m, m} B) (G : LeftGradedModule.{t, m, m} B) (n : ℤ) (X : Cᵒᵖ) (ε : ℤ)
     (a b : (tensorSum F G n).obj X) :
     PresheafOfModules.Hom.app (gradedTensorUnit F G n) X
@@ -121,7 +123,7 @@ theorem tmulθ_add_zsmul {B : GradedAlgebra.{t, m} (toRingCat J Osharp)}
     map_add (ConcreteCategory.hom (PresheafOfModules.Hom.app (gradedTensorUnit F G n) X)),
     map_zsmul (ConcreteCategory.hom (PresheafOfModules.Hom.app (gradedTensorUnit F G n) X))]
 
-variable {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+variable {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- The differential of the relative tensor product, with its source and target read as the
 graded tensor products they are. -/
@@ -186,7 +188,7 @@ noncomputable def opSwapBalanced (n : ℤ) :
 
 omit [J.WEqualsLocallyBijective AddCommGrpCat] [HasSheafify J AddCommGrpCat] in
 /-- A morphism of sheaves of modules is additive on local sections. -/
-theorem hom_val_app_add {K K' : SheafOfModules.{m} (toRingCat J Osharp)} (φ : K ⟶ K')
+theorem hom_val_app_add {K K' : SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)} (φ : K ⟶ K')
     (X : Cᵒᵖ) (z z' : K.val.obj X) :
     PresheafOfModules.Hom.app φ.val X (z + z') =
       PresheafOfModules.Hom.app φ.val X z + PresheafOfModules.Hom.app φ.val X z' :=
@@ -194,7 +196,7 @@ theorem hom_val_app_add {K K' : SheafOfModules.{m} (toRingCat J Osharp)} (φ : K
 
 omit [J.WEqualsLocallyBijective AddCommGrpCat] [HasSheafify J AddCommGrpCat] in
 /-- A morphism of sheaves of modules commutes with integer multiples of local sections. -/
-theorem hom_val_app_zsmul {K K' : SheafOfModules.{m} (toRingCat J Osharp)} (φ : K ⟶ K')
+theorem hom_val_app_zsmul {K K' : SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)} (φ : K ⟶ K')
     (X : Cᵒᵖ) (ε : ℤ) (z : K.val.obj X) :
     PresheafOfModules.Hom.app φ.val X (ε • z) = ε • PresheafOfModules.Hom.app φ.val X z :=
   map_zsmul (ConcreteCategory.hom (PresheafOfModules.Hom.app φ.val X)) ε z
@@ -344,3 +346,4 @@ end RelativeTensor
 end SheafOfModules
 
 end
+end Stacks

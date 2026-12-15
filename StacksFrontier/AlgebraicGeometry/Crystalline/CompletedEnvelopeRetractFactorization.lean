@@ -48,11 +48,12 @@ clause of [Stacks, Lemma 60.20.2, Tag 07LD]; see
 * [Stacks Project, Lemma 60.21.4, Tag 07LH](https://stacks.math.columbia.edu/tag/07LH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 universe u v
 
@@ -67,12 +68,12 @@ variable {A : DividedPowerRing.{u}} {ι : Type u} {J : Ideal (MvPolynomial ι A)
   (sm' : DPMorphism A.dividedPowers E'.dividedPowers)
   (rho0 : DPMorphism E.object.dividedPowers E'.dividedPowers)
   (a : DPMorphism (envelopeCompletion E p hp).dividedPowers
-    (completedDividedPowers E'.ideal E'.dividedPowers p hp').val)
-  (b : DPMorphism (completedDividedPowers E'.ideal E'.dividedPowers p hp').val
+    (DividedPowers.completedDividedPowers E'.ideal E'.dividedPowers p hp').val)
+  (b : DPMorphism (DividedPowers.completedDividedPowers E'.ideal E'.dividedPowers p hp').val
     (envelopeCompletion E p hp).dividedPowers)
   (haρ : ∀ x : E.object, a.toRingHom
       (algebraMap (E.object : Type u) (envelopeCompletion E p hp : Type u) x) =
-    algebraMap (E' : Type u) (AdicCompletion (pAdicIdeal (A := (E' : Type u)) p) (E' : Type u))
+    algebraMap (E' : Type u) (AdicCompletion (DividedPowers.pAdicIdeal (A := (E' : Type u)) p) (E' : Type u))
       (rho0.toRingHom x))
 
 include haρ in
@@ -89,7 +90,7 @@ public theorem comp_comp_envelopeCompletionStructureMap_of_retract
     (hrho0 : rho0.comp E.structureMap = sm')
     (hb : ∀ y : (A : Type u), b.toRingHom
         (algebraMap (E' : Type u)
-          (AdicCompletion (pAdicIdeal (A := (E' : Type u)) p) (E' : Type u))
+          (AdicCompletion (DividedPowers.pAdicIdeal (A := (E' : Type u)) p) (E' : Type u))
           (sm'.toRingHom y)) =
       algebraMap (E.object : Type u) (envelopeCompletion E p hp : Type u)
         (E.structureMap.toRingHom y)) :
@@ -111,7 +112,7 @@ preimage** of that of `D'` under `ρ_{07HB}` — a conclusion of
 `Crystalline.exists_completedEnvelopeRetract`.  Nothing about `b` beyond `a ∘ b = id` is
 used. -/
 public theorem isAugmentationCompatible_comp_of_envelopeRetract
-    (hab : a.comp b = DPMorphism.id (completedDividedPowers E'.ideal E'.dividedPowers p hp').val)
+    (hab : a.comp b = DPMorphism.id (DividedPowers.completedDividedPowers E'.ideal E'.dividedPowers p hp').val)
     (hrho0pre : ∀ u : E.object, rho0.toRingHom u ∈ E'.ideal → u ∈ E.object.ideal) :
     IsAugmentationCompatible (b.comp a) :=
   isAugmentationCompatible_comp_of_retract E.object.ideal E.object.dividedPowers E'.ideal
@@ -133,13 +134,13 @@ The three displayed identities are the ones the source's argument uses; the valu
 on the coordinates and the invertibility of `α` are in
 `Crystalline.exists_factorization_of_isAugmentationCompatible`, which this applies. -/
 public theorem exists_factorization_of_retract [Fact p.Prime]
-    [Algebra (IntegersAtPrime p) (E.object : Type u)]
+    [Algebra (DividedPowers.IntegersAtPrime p) (E.object : Type u)]
     (hrho0 : rho0.comp E.structureMap = sm')
     (hrho0pre : ∀ u : E.object, rho0.toRingHom u ∈ E'.ideal → u ∈ E.object.ideal)
-    (hab : a.comp b = DPMorphism.id (completedDividedPowers E'.ideal E'.dividedPowers p hp').val)
+    (hab : a.comp b = DPMorphism.id (DividedPowers.completedDividedPowers E'.ideal E'.dividedPowers p hp').val)
     (hb : ∀ y : (A : Type u), b.toRingHom
         (algebraMap (E' : Type u)
-          (AdicCompletion (pAdicIdeal (A := (E' : Type u)) p) (E' : Type u))
+          (AdicCompletion (DividedPowers.pAdicIdeal (A := (E' : Type u)) p) (E' : Type u))
           (sm'.toRingHom y)) =
       algebraMap (E.object : Type u) (envelopeCompletion E p hp : Type u)
         (E.structureMap.toRingHom y)) :
@@ -194,7 +195,7 @@ them.  The `A`-algebra and augmentation compatibility of `ρ` are *not* hypothes
 `Crystalline.isAugmentationCompatible_comp_of_envelopeRetract` at the retract that
 `Crystalline.exists_completedEnvelopeRetract` produces. -/
 public theorem exists_factorization_of_presentationRetract
-    [Algebra (IntegersAtPrime s.p)
+    [Algebra (DividedPowers.IntegersAtPrime s.p)
       ((presentationEnvelope s (f'.comp q)).object : Type u)] :
     ∃ (rho : DPMorphism
         (envelopeCompletion (presentationEnvelope s (f'.comp q)) s.p
@@ -239,3 +240,4 @@ end PresentationRoundTrip
 end Crystalline
 
 end
+end Stacks

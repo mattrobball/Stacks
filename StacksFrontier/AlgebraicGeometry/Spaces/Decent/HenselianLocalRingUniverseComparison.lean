@@ -30,17 +30,19 @@ henselization `R : Type u` of `𝒪_{U, u}` with residue field `κ(u)` is isomor
 * [Stacks Project, Tag 0ENK](https://stacks.math.columbia.edu/tag/0ENK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (x : points B S hS X) (hdec : IsDecentSpace B S hS X)
 
@@ -50,7 +52,7 @@ over the Zariski local ring `𝒪_{U, u}` of an elementary étale neighbourhood,
 theorem exists_algEquiv_henselianLocalRing (U : ElementaryEtaleNeighborhood B S hS X hX x)
     (R : Type u) [CommRing R] [IsLocalRing R]
     [Algebra (U.scheme.left.obj.presheaf.stalk U.point) R]
-    [IsHenselization (U.scheme.left.obj.presheaf.stalk U.point)
+    [IsLocalRing.IsHenselization (U.scheme.left.obj.presheaf.stalk U.point)
       (ResidueField (U.scheme.left.obj.presheaf.stalk U.point)) R] :
     letI := henselianLocalRing_isLocalRing B S hS X hX x hdec
     letI := stalkAlgebra B S hS X hX x hdec U
@@ -74,7 +76,7 @@ theorem PrimeDivisor.exists_algEquiv_genericHenselianLocalRing (Z : PrimeDivisor
     (R : Type u) [CommRing R] [IsLocalRing R]
     [Algebra ((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.stalk
       (Z.genericChart B S hS hX hdec).point) R]
-    [IsHenselization ((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.stalk
+    [IsLocalRing.IsHenselization ((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.stalk
       (Z.genericChart B S hS hX hdec).point)
       (ResidueField ((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.stalk
         (Z.genericChart B S hS hX hdec).point)) R] :
@@ -94,7 +96,7 @@ theorem PrimeDivisor.exists_ringEquiv_genericHenselianLocalRing (Z : PrimeDiviso
     (R : Type u) [CommRing R] [IsLocalRing R]
     [Algebra ((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.stalk
       (Z.genericChart B S hS hX hdec).point) R]
-    [IsHenselization ((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.stalk
+    [IsLocalRing.IsHenselization ((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.stalk
       (Z.genericChart B S hS hX hdec).point)
       (ResidueField ((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.stalk
         (Z.genericChart B S hS hX hdec).point)) R] :
@@ -107,3 +109,4 @@ theorem PrimeDivisor.exists_ringEquiv_genericHenselianLocalRing (Z : PrimeDiviso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

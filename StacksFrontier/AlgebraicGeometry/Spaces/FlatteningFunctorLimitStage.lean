@@ -28,15 +28,17 @@ over the test schemes of `Y`.
 * [Stacks Project, Tag 08K0](https://stacks.math.columbia.edu/tag/08K0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.FlatnessSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Flatness over a cofiltered limit of affine test schemes holds at a stage.** For `f`
 quasi-compact and locally of finite presentation and `F` of finite presentation, if `F_T` is flat
@@ -47,8 +49,8 @@ theorem exists_isFlatAfterBaseChange_of_isLimit (D : FlatnessSituation.{u} B S h
     (hlfp : IsLocallyOfFinitePresentation B S hS D.f.hom)
     (hFfp : SheafOfModules.IsFinitePresentationOnSite D.F)
     {I : Type u} [Category.{u} I] [IsCofiltered I] (E : I ⥤ SchemesOver D.Y) (c : Cone E)
-    (hc : IsLimit (D.testScheme.mapCone c)) (haff : ∀ i, IsAffine (D.testScheme.obj (E.obj i)))
-    (hpt : IsAffine (D.testScheme.obj c.pt)) (hflat : D.IsFlatAfterBaseChange c.pt) :
+    (hc : IsLimit (D.testScheme.mapCone c)) (haff : ∀ i, AlgebraicGeometry.IsAffine (D.testScheme.obj (E.obj i)))
+    (hpt : AlgebraicGeometry.IsAffine (D.testScheme.obj c.pt)) (hflat : D.IsFlatAfterBaseChange c.pt) :
     ∃ i, D.IsFlatAfterBaseChange (E.obj i) :=
   (D.flatFunctor_limitPreserving_iff.mp (D.flatFunctor_limitPreserving hqc hlfp hFfp)) I E c hc
     haff hpt hflat
@@ -56,3 +58,4 @@ theorem exists_isFlatAfterBaseChange_of_isLimit (D : FlatnessSituation.{u} B S h
 end AlgebraicGeometry.Space.FlatnessSituation
 
 end
+end Stacks

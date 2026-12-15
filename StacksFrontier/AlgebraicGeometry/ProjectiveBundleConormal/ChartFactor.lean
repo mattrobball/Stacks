@@ -109,7 +109,7 @@ theorem chartSection_preimage_basicOpen_eq_top {W : X.Opens} (hW : IsAffineOpen 
       (Stacks.NonvanishingLocusRestrict.nonvanishingLocusOn_top
         ((Scheme.Modules.pullback (chartMap E (symPieces E) hW)).obj
           (tautologicalTwist E (symPieces E)))
-        (Scheme.Modules.pullbackSection (chartMap E (symPieces E) hW)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (chartMap E (symPieces E) hW)
           (tautologicalTwist E (symPieces E)) ((bundle E).toBase ⁻¹ᵁ W) ⊤
           (top_le_chartMap_preimage E (symPieces E) hW) (tautologicalSectionOver E W s)))
       ((chartSection E hW hσ).base y)).mp htop)

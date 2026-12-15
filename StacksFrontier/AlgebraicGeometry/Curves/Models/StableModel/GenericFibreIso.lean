@@ -46,7 +46,7 @@ theorem isIso_genericFiberMap
     (hc₀ : Stacks.Curves.StableModel.IsStableContraction S.specialFiberToSpec g₀ c₀)
     {Y : Scheme.{u}} (pY : Y ⟶ Spec (.of S.R)) (c : S.X ⟶ Y) (hc : c ≫ pY = S.X_to_R)
     [IsProper c] (hO : IsIso (SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom))
-    (h : Y₀ ⟶ pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k)))) [IsFinite h]
+    (h : Y₀ ⟶ Limits.pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k)))) [IsFinite h]
     (hh : c₀ ≫ h = S.specialFiberMap pY c hc) :
     IsIso (S.genericFiberMap pY c hc) := by
   have hιK : IsOpenImmersion (Spec.map (CommRingCat.ofHom (algebraMap S.R S.K))) :=
@@ -72,24 +72,24 @@ theorem isIso_genericFiberMap
       (S := Y₀)
     rw [hc₀.topologicalKrullDim_eq] at this
     exact absurd this (by decide)
-  have hsurj₀ : Function.Surjective c₀ := (c₀.surjective_of_isIso_app
+  have hsurj₀ : Function.Surjective c₀ := ((AlgebraicGeometry.Scheme.Hom.surjective_of_isIso_app c₀
     (Stacks.Curves.DualizingPullback.isIso_app_of_isIso_unitToPushforwardObjUnit c₀
-      hc₀.isIso_unitToPushforwardObjUnit)).surj
+      hc₀.isIso_unitToPushforwardObjUnit))).surj
   obtain ⟨ζ, rfl⟩ := hsurj₀ y₀
   have hq₀ : c₀.QuasiFiniteAt ζ := by
-    have : IsNoetherian S.specialFiber := S.isNoetherian_specialFiber
-    exact c₀.quasiFiniteAt_of_finite_preimage_singleton
+    have : AlgebraicGeometry.IsNoetherian S.specialFiber := S.isNoetherian_specialFiber
+    exact (AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_of_finite_preimage_singleton (f := c₀)
       (finite_preimage_singleton_of_not_isClosed_singleton
-        (S.topologicalKrullDim_specialFiber ⟨ζ⟩).le c₀.isClosedMap hy₀)
+        (S.topologicalKrullDim_specialFiber ⟨ζ⟩).le c₀.isClosedMap hy₀))
   have hqk : (S.specialFiberMap pY c hc).QuasiFiniteAt ζ := by
     rw [← hh]
     exact Scheme.Hom.quasiFiniteAt_comp_iff.mpr hq₀
   -- hence `c` is quasi-finite at the image of `ζ`
   have hqX : c.QuasiFiniteAt (S.specialFiberι ζ) := by
     have : LocallyOfFiniteType (S.specialFiberMap pY c hc) := by rw [← hh]; infer_instance
-    obtain ⟨U', hU', hζU', hinj⟩ := Scheme.Hom.quasiFiniteAt_iff_exists_isOpen.mp hqk
+    obtain ⟨U', hU', hζU', hinj⟩ := AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_iff_exists_isOpen.mp hqk
     obtain ⟨U, hU, rfl⟩ := S.specialFiberι.isClosedEmbedding.isInducing.isOpen_iff.mp hU'
-    refine Scheme.Hom.quasiFiniteAt_iff_exists_isOpen.mpr ⟨U, hU, hζU', fun x hxU hcx ↦ ?_⟩
+    refine AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_iff_exists_isOpen.mpr ⟨U, hU, hζU', fun x hxU hcx ↦ ?_⟩
     have hxr : x ∈ Set.range S.specialFiberι := by
       rw [Scheme.Pullback.range_fst]
       have h1 : S.X_to_R x = S.X_to_R (S.specialFiberι ζ) := by
@@ -105,8 +105,8 @@ theorem isIso_genericFiberMap
         Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, hcx])
     rw [hz]
   -- the quasi-finite locus of `c` meets the generic fibre
-  have : IsIntegral S.X := S.toRegularModelSituation.isIntegral_X
-  have : IsNoetherian S.X := S.isIntegralRegularSurface.isNoetherian
+  have : AlgebraicGeometry.IsIntegral S.X := S.toRegularModelSituation.isIntegral_X
+  have : AlgebraicGeometry.IsNoetherian S.X := S.isIntegralRegularSurface.isNoetherian
   have hneK : Nonempty S.genericFiber :=
     ⟨S.genericFiberIso.hom (Nonempty.some inferInstance)⟩
   have hfst := Scheme.Hom.isOpenEmbedding
@@ -120,17 +120,17 @@ theorem isIso_genericFiberMap
   -- the generic fibre is an irreducible Noetherian curve
   have : IsProper (S.genericFiberMap pY c hc) :=
     MorphismProperty.of_isPullback (P := @IsProper) hsq inferInstance
-  have : IsIntegral S.genericFiber :=
+  have : AlgebraicGeometry.IsIntegral S.genericFiber :=
     isIntegral_of_isOpenImmersion (pullback.fst _ _)
   have : TopologicalSpace.NoetherianSpace S.genericFiber :=
     hfst.isInducing.noetherianSpace
   have hdimK : topologicalKrullDim S.genericFiber = 1 := by
     rw [← IsHomeomorph.topologicalKrullDim_eq _ S.genericFiberIso.hom.homeomorph.isHomeomorph]
-    exact IsCurve.topologicalKrullDim_eq_one (f := S.C_to_K)
+    exact AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := S.C_to_K)
   -- so `c_K` is not constant, hence finite
   have hnc : ¬ (Set.range (S.genericFiberMap pY c hc).base).Subsingleton := by
     intro hsub
-    have hcl := Scheme.Hom.isClopen_singleton_of_quasiFiniteAt_of_forall_eq hqK
+    have hcl := AlgebraicGeometry.Scheme.Hom.isClopen_singleton_of_quasiFiniteAt_of_forall_eq hqK
       (fun x' ↦ hsub ⟨x', rfl⟩ ⟨p, rfl⟩)
     have huniv := hcl.eq_univ ⟨p, rfl⟩
     have : Subsingleton S.genericFiber :=
@@ -139,7 +139,7 @@ theorem isIso_genericFiberMap
       S.genericFiber
     rw [hdimK] at this
     exact absurd this (by decide)
-  have := (S.genericFiberMap pY c hc).isFinite_of_not_subsingleton_range hdimK.le hnc
+  have := (AlgebraicGeometry.Scheme.Hom.isFinite_of_not_subsingleton_range (S.genericFiberMap pY c hc) hdimK.le hnc)
   -- `𝒪 = c_*𝒪` survives the flat base change to the generic fibre
   have hcc : IsIso c.c :=
     (Stacks.AlgebraicGeometry.ProperFlatFamilyUnit.isIso_c_iff_isIso_unitToPushforwardObjUnit
@@ -151,8 +151,8 @@ theorem isIso_genericFiberMap
   exact (MorphismProperty.isomorphisms.iff _).mp
     (IsZariskiLocalAtTarget.of_iSup_eq_top (P := MorphismProperty.isomorphisms Scheme)
       (f := S.genericFiberMap pY c hc)
-      (fun W : (pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.K)))).affineOpens ↦
-        (W : (pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.K)))).Opens))
+      (fun W : (Limits.pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.K)))).affineOpens ↦
+        (W : (Limits.pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.K)))).Opens))
       (iSup_affineOpens_eq_top _) fun W ↦
         (MorphismProperty.isomorphisms.iff _).mpr
           ((isIso_morphismRestrict_iff_isIso_app _ W.property).mpr (happ W)))

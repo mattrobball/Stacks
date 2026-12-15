@@ -33,9 +33,10 @@ hypothesis for `Λ^∧ → Λ/I` is the private lemma `isUnit_of_isUnit_limit_pr
 * [Stacks Project, Tag 0CQF](https://stacks.math.columbia.edu/tag/0CQF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 namespace StacksDraft.DerivedInverseLimit
 
@@ -123,3 +124,4 @@ end AdicModel
 end StacksDraft.DerivedInverseLimit
 
 end
+end Stacks

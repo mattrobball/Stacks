@@ -39,46 +39,46 @@ identities (`Stacks.EtaleCohomology.coeff_charpoly_mul_mem_range_ofReal_iff`).
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale Stacks.Frobenius
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale.LAdicSheaf
 
-variable {B : BigEtaleSite.{u}} {X Y : B.Scheme} (f : X ⟶ Y) {ℓ : ℕ} [Fact ℓ.Prime]
+variable {B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}} {X Y : B.Scheme} (f : X ⟶ Y) {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [IsNoetherian X.obj] [IsNoetherian Y.obj]
 
 /-- **The inverse image of a lisse ℓ-adic sheaf is lisse**: at every level, the inverse image of a
 locally constant sheaf along a morphism of small étale sites is locally constant (Tag 093R). -/
-theorem IsLisse.inverseImage {F : LAdicSheaf.{u, u + 1} B Y ℓ} (hF : F.IsLisse) :
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.IsLisse.inverseImage {F : LAdicSheaf.{u, u + 1} B Y ℓ} (hF : F.IsLisse) :
     (LAdicSheaf.inverseImage f F).IsLisse := fun n => by
   refine ⟨fun U => ?_⟩
-  have hH : ∀ V : SmallEtale B Y.obj Y.property,
-      ∃ (I : Type (u + 1)) (W : I → SmallEtale B Y.obj Y.property) (g : ∀ i, W i ⟶ V),
-        Sieve.ofArrows W g ∈ SmallEtale.topology B Y.obj Y.property V ∧ ∀ i,
+  have hH : ∀ V : Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property,
+      ∃ (I : Type (u + 1)) (W : I → Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property) (g : ∀ i, W i ⟶ V),
+        Sieve.ofArrows W g ∈ topology B Y.obj Y.property V ∧ ∀ i,
           ∃ E : ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))), True ∧ Nonempty
-            ((constantSheaf ((SmallEtale.topology B Y.obj Y.property).over (W i)) _).obj E ≅
-              ((SmallEtale.topology B Y.obj Y.property).overPullback _ (W i)).obj
+            ((constantSheaf ((topology B Y.obj Y.property).over (W i)) _).obj E ≅
+              ((topology B Y.obj Y.property).overPullback _ (W i)).obj
                 (F.level n)) := fun V => by
     obtain ⟨I, W, g, hg, hc⟩ := (hF n).exists_cover V
     refine ⟨I, W, g, hg, fun i => ?_⟩
     have := hc i
     obtain ⟨E, ⟨c⟩⟩ := Sheaf.mem_essImage_of_isConstant
-      ((SmallEtale.topology B Y.obj Y.property).over (W i))
-      (((SmallEtale.topology B Y.obj Y.property).overPullback _ (W i)).obj (F.level n))
+      ((topology B Y.obj Y.property).over (W i))
+      (((topology B Y.obj Y.property).overPullback _ (W i)).obj (F.level n))
     exact ⟨E, trivial, ⟨c⟩⟩
   obtain ⟨I, W, g, hg, hc⟩ :=
-    exists_trivializing_cover_smallEtaleSheafPullback B _ f (F.level n) (fun _ => True) hH U
+    Stacks.AlgebraicGeometry.exists_trivializing_cover_smallEtaleSheafPullback B _ f (F.level n) (fun _ => True) hH U
   refine ⟨I, W, g, hg, fun i => ?_⟩
   obtain ⟨E, -, ⟨c⟩⟩ := hc i
   exact Sheaf.isConstant_of_iso _ c.symm
@@ -87,18 +87,18 @@ end AlgebraicGeometry.SmallEtale.LAdicSheaf
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
   {k : Type u} [Field k] [Finite k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
 
 /-- **`ι`-realizability of an ℓ-adic sheaf** (Weil II 1.5, Kedlaya §6), in trace form: there is a
@@ -134,7 +134,7 @@ theorem LAdicSheaf.isIotaRealizable_iff_charpoly (F : LAdicSheaf B X ℓ) (ι : 
 `ι`-realizable representation `ρ` of the étale fundamental group, the sheaf `ℱ_ρ` is
 `ι`-realizable. -/
 theorem LAdicSheaf.isIotaRealizable_representationSheaf [ConnectedSpace X.obj]
-    (x : GeometricPoint X.obj) {r : ℕ} (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ])
+    (x : AlgebraicGeometry.GeometricPoint X.obj) {r : ℕ} (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ])
     (hρ : Continuous ρ) {ι : ℚ_[ℓ] →+* ℂ} (h : Stacks.EtaleCohomology.IsIotaRealizable f x ι ρ) :
     LAdicSheaf.IsIotaRealizable B X ℓ f (LAdicSheaf.representationSheaf B X x ρ hρ) ι := by
   obtain ⟨r', ρ', hρ', hreal⟩ := h
@@ -148,11 +148,11 @@ theorem LAdicSheaf.isIotaRealizable_representationSheaf [ConnectedSpace X.obj]
 section InverseImage
 
 variable {B X} {X' : B.Scheme} (g : X' ⟶ X)
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
-    (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] [IsNoetherian X'.obj]
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
+    (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] [AlgebraicGeometry.IsNoetherian X'.obj]
   [LocallyOfFiniteType (B.inclusion.map g)]
 
-omit [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+omit [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] in
 /-- **Realizability passes to inverse images** along a morphism `g : X' ⟶ X` of schemes of finite
 type over a finite field sending closed points to closed points. -/

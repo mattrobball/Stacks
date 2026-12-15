@@ -64,18 +64,20 @@ is zero.  In degree one, `Φ` is a left inverse of the generator, which is an is
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 /-! ### Degree zero of the graded algebra of the powers of a sheaf of ideals -/
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 universe t v u
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
-  (I : (unit R).Submodule)
+  (I : (SheafOfModules.unit R).Submodule)
 
 /-- Every section of the structure sheaf lies in the zeroth power of a sheaf of ideals. -/
 theorem mem_idealAt_idealSheafZPow_zero {X : Cᵒᵖ} (x : ToType (R.obj.obj X)) :
@@ -85,7 +87,7 @@ theorem mem_idealAt_idealSheafZPow_zero {X : Cᵒᵖ} (x : ToType (R.obj.obj X))
 
 /-- The inverse of the inclusion of the zeroth power of a sheaf of ideals into the structure
 sheaf. -/
-def reesPieceZeroInv : unit R ⟶ reesPiece I 0 where
+def reesPieceZeroInv : SheafOfModules.unit R ⟶ reesPiece I 0 where
   val :=
     { app _ := ModuleCat.ofHom
         { toFun x := reesMk I (n := 0) x (mem_idealAt_idealSheafZPow_zero I x)
@@ -95,7 +97,7 @@ def reesPieceZeroInv : unit R ⟶ reesPiece I 0 where
 
 /-- **Degree zero of `⨁_{n ≥ 0} 𝓘ⁿ` is the structure sheaf**: the zeroth power of a sheaf of
 ideals is the whole structure sheaf, by the inclusion. -/
-def reesPieceZeroIso : reesPiece I 0 ≅ unit R where
+def reesPieceZeroIso : reesPiece I 0 ≅ SheafOfModules.unit R where
   hom := (idealSheafZPow I 0).ι
   inv := reesPieceZeroInv I
   hom_inv_id := rfl
@@ -109,10 +111,11 @@ theorem reesPieceZeroIso_hom_one (X : Cᵒᵖ) :
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Degrees zero and one of the symmetric algebra on an algebraic space -/
 
@@ -295,7 +298,7 @@ open SheafOfModules.GradedAlgebra
 variable {X Z : AlgebraicSpaces B S hS} (i : Z ⟶ X)
     (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS Z))
     (ι : (conormalAlgebra B S hS i).piece 1 ⟶ A.piece 1)
-    (hA : IsSymmetricAlgebra A ι)
+    (hA : SheafOfModules.GradedAlgebra.IsSymmetricAlgebra A ι)
 
 /-- The comparison from the given symmetric algebra `A` to the constructed one. -/
 def symmetricAlgebraComparison : UnitalHom A (conormalSymmetricAlgebra B S hS i) :=
@@ -412,8 +415,8 @@ theorem symmetricAlgebraToConormalAlgebraOfImmersion_surjective_isIso_zero_one
     (ι : (conormalAlgebraOfImmersion B S hS hX hZ i hi).piece 1 ⟶ A.piece 1)
     (hA : SheafOfModules.GradedAlgebra.IsSymmetricAlgebra A ι) :
     ((∀ n : ℕ,
-        ((conormalAlgebraOfImmersion B S hS hX hZ i hi).piece (n : ℤ)).IsQuasicoherentOnSite ∧
-        (A.piece (n : ℤ)).IsQuasicoherentOnSite) ∧
+        (SheafOfModules.IsQuasicoherentOnSite ((conormalAlgebraOfImmersion B S hS hX hZ i hi).piece (n : ℤ))) ∧
+        (SheafOfModules.IsQuasicoherentOnSite (A.piece (n : ℤ)))) ∧
       (∀ n : ℤ, n < 0 →
         IsZero ((conormalAlgebraOfImmersion B S hS hX hZ i hi).piece n) ∧ IsZero (A.piece n))) ∧
     (∀ n : ℤ, Epi ((symmetricAlgebraToConormalAlgebraOfImmersion B S hS hX hZ i hi A ι hA).app n)) ∧
@@ -443,3 +446,4 @@ end Immersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

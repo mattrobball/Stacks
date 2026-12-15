@@ -36,7 +36,7 @@ geometrically integral curve over a finite field with `N m = 1 - ∑ α_i ^ m + 
 Bombieri–Stepanov bounds. No pairing of the `α_i` is needed. -/
 theorem norm_le_sqrt_of_smooth {k : Type u} [Field k] [Fintype k] (pr : ℕ) [Fact pr.Prime]
     [CharP k pr] {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsProper p] [Smooth p]
-    [GeometricallyIntegral p] [IsCurve k p] (N : ℕ → ℕ)
+    [AlgebraicGeometry.GeometricallyIntegral p] [AlgebraicGeometry.IsCurve k p] (N : ℕ → ℕ)
     (hNcard : ∀ m : ℕ, m ≠ 0 → ∀ (K : Type u) [Field K] [Algebra k K] [Finite K],
       Module.finrank k K = m → Nat.card (Stacks.EtaleCohomology.fieldValuedPoints p K) = N m)
     {ι : Type*} [Fintype ι] (α : ι → ℂ)

@@ -67,26 +67,28 @@ continuity and cocontinuity of the forgetful functor apply to it directly.
 * [Stacks Project, Tag 0DBW](https://stacks.math.columbia.edu/tag/0DBW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
 /-- A covering family in the category of algebraic spaces over `S` is an *fppf covering
 family* when the corresponding family of natural transformations is an fppf covering in the
 sense of Stacks 03Y8. -/
-abbrev IsFppfCoveringFamily (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsFppfCoveringFamily (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (E : Covering (AlgebraicSpaces B S hS)) : Prop :=
   IsFppfCovering B S hS (fun i => (E.2.X i).obj) (fun i => (E.2.f i).hom)
 
 /-! ### Finite limits in the slices of the algebraic spaces over a scheme -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The slice of the category of algebraic spaces over `S` at an algebraic space has
 equalizers: it has fibre products by Tag 043C, hence binary products, and those give
@@ -99,7 +101,7 @@ noncomputable instance algebraicSpacesOver_hasEqualizers (X : AlgebraicSpaces B 
 /-- Composition with a morphism of algebraic spaces over `S` preserves limits of any connected
 shape. -/
 noncomputable instance overMap_preservesLimitsOfShape_of_isConnected
-    {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) {I : Type*} [SmallCategory I] [IsConnected I]
+    {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) {I : Type*} [SmallCategory I] [CategoryTheory.IsConnected I]
     [HasLimitsOfShape I (Over Y)] [HasLimitsOfShape I (Over X)] :
     PreservesLimitsOfShape I (Over.map f) :=
   have : PreservesLimitsOfShape I (Over.map f ⋙ Over.forget X) := by
@@ -112,7 +114,7 @@ end Space
 schemes containing `S`, the category of algebraic spaces over `S`, and the set-sized system of
 fppf covering families supplied by Stacks 000X. -/
 @[stacks 0DBV]
-structure BigFppfSpaceSite (S : Scheme.{u}) where
+structure BigFppfSpaceSite (S : AlgebraicGeometry.Scheme.{u}) where
   /-- The chosen big fppf site of schemes. -/
   schemeSite : BigFppfSite.{u}
   /-- The base scheme belongs to the chosen big fppf scheme site. -/
@@ -146,7 +148,7 @@ structure BigFppfSpaceSite (S : Scheme.{u}) where
 
 namespace BigFppfSpaceSite
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The chosen big fppf category of schemes over the base scheme. -/
 abbrev Schemes (T : BigFppfSpaceSite S) :=
@@ -202,7 +204,7 @@ theorem isSite (T : BigFppfSpaceSite S) : IsSite T.IsCovering :=
 
 end BigFppfSpaceSite
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) (X : T.Spaces)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (X : T.Spaces)
 
 /-- **Stacks 0DBW.** The category underlying the big fppf site of an algebraic space `X` of
 the site is the slice of the big fppf category of algebraic spaces at `X`. -/
@@ -224,3 +226,4 @@ abbrev BigFppfSpaceOver.topology : GrothendieckTopology (BigFppfSpaceOver T X) :
 end AlgebraicGeometry
 
 end
+end Stacks

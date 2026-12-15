@@ -56,7 +56,7 @@ the representation `𝒜^{⊗ d} ⟶ 𝓗om(𝓗, 𝓗)` is an isomorphism becau
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry TopologicalSpace
+open CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.Stacks.CategoryTheory.MonoidalCategory AlgebraicGeometry TopologicalSpace
 open Stacks.SheafOfModules
 
 universe u
@@ -119,9 +119,9 @@ theorem isTrivialClass_natTensorPow_of_rank {A : AlgebraSheaf S} (hA : IsAzumaya
     (P).X hqc 𝒰
     (fun i => saltmanPoint (𝒰.f i) (M i)) hq
   -- the image of left multiplication by the glued point
-  have : (image (Mon.leftMul (P) p)).IsQuasicoherent :=
+  have : (image (CategoryTheory.Mon.leftMul (P) p)).IsQuasicoherent :=
     @AlgebraicGeometry.isQuasicoherent_image S _ _ _ hqc hqc
-  set H := image (Mon.leftMul P p) with hH
+  set H := image (CategoryTheory.Mon.leftMul P p) with hH
   -- pullback along the étale cover members preserves finite limits and colimits
   have hE : ∀ i, AlgebraicGeometry.Etale (𝒰.f i) := (etaleCover_spec 𝒰).2
   have : ∀ i, PreservesFiniteLimits (modulePullback (𝒰.f i)) := fun i =>
@@ -131,26 +131,26 @@ theorem isTrivialClass_natTensorPow_of_rank {A : AlgebraSheaf S} (hA : IsAzumaya
     have := hE i
     preservesFiniteColimits_modulePullback (𝒰.f i)
   -- it is locally the free sheaf of rank `(n+1) ^ (n+1)`
-  have hmp : ∀ i, Mon.mapPoint (modulePullback (𝒰.f i))
+  have hmp : ∀ i, CategoryTheory.Mon.mapPoint (modulePullback (𝒰.f i))
         (C := P) p ≫
         (pullbackTrivIso (𝒰.f i) (M i)).hom.hom
       = MonoidalClosed.curry' (altProjFree (𝒰.X i) (n + 1)) := fun i =>
     (congrArg (fun z => z ≫ (pullbackTrivIso (𝒰.f i) (M i)).hom.hom) (hp i)).trans
       (saltmanPoint_comp_pullbackTrivIso_hom (𝒰.f i) (M i))
   have hlocal : ∀ i, Nonempty ((modulePullback (𝒰.f i)).obj
-        (image (Mon.leftMul (P) p)) ≅
+        (image (CategoryTheory.Mon.leftMul (P) p)) ≅
       freeModule (𝒰.X i) (ULift.{u, 0} (Fin (n + 1) → Fin (n + 1)))) := by
     intro i
-    exact ⟨Mon.mapImageLeftMulIso (modulePullback (𝒰.f i)) p ≪≫
-      Mon.imageIsoLeft (pullbackTrivIso (𝒰.f i) (M i)) (hmp i) ≪≫
-      (MonoidalClosed.imageLeftMulCurry'Iso (altPointFree (𝒰.X i) (n + 1))
+    exact ⟨CategoryTheory.Mon.mapImageLeftMulIso (modulePullback (𝒰.f i)) p ≪≫
+      CategoryTheory.Mon.imageIsoLeft (pullbackTrivIso (𝒰.f i) (M i)) (hmp i) ≪≫
+      (CategoryTheory.MonoidalClosed.imageLeftMulCurry'Iso (altPointFree (𝒰.X i) (n + 1))
         (altCovecFree (𝒰.X i) (n + 1)) (altCoordPointFree (𝒰.X i) (n + 1))
         (altCoordCovecFree (𝒰.X i) (n + 1))
         (altPointFree_comp_altCoordCovecFree (𝒰.X i) (n + 1))
         (altCoordPointFree_comp_altCovecFree (𝒰.X i) (n + 1))).symm⟩
   have hHrank : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (C := Opens S)
       (J := Opens.grothendieckTopology S)
-      (image (Mon.leftMul (P) p))
+      (image (CategoryTheory.Mon.leftMul (P) p))
       ((n + 1) ^ (n + 1)) :=
     isFiniteLocallyFreeOfRank_of_etale_cover inferInstance 𝒰 fun i =>
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso (hlocal i).some.symm
@@ -159,47 +159,47 @@ theorem isTrivialClass_natTensorPow_of_rank {A : AlgebraSheaf S} (hA : IsAzumaya
           (Equiv.ulift.trans (Fintype.equivFinOfCardEq (by simp))))
   have hHfree : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (C := Opens S)
       (J := Opens.grothendieckTopology S)
-      (image (Mon.leftMul (P) p)) :=
+      (image (CategoryTheory.Mon.leftMul (P) p)) :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
-      (image (Mon.leftMul (P) p)) ((n + 1) ^ (n + 1))
+      (image (CategoryTheory.Mon.leftMul (P) p)) ((n + 1) ^ (n + 1))
   have hHpos : HasPositiveRank
-      (image (Mon.leftMul (P) p)) :=
+      (image (CategoryTheory.Mon.leftMul (P) p)) :=
     hasPositiveRank_of_rank (by positivity) hHrank
   -- the representation is an isomorphism, because it is so locally
   have : HasRightDual
-      (image (Mon.leftMul (P) p)) :=
+      (image (CategoryTheory.Mon.leftMul (P) p)) :=
     (nonempty_hasRightDual_of_isFiniteLocallyFree hHfree).some
-  have hiso : IsIso (Mon.imageRep (P) p) := by
+  have hiso : IsIso (CategoryTheory.Mon.imageRep (P) p) := by
     refine isIso_of_isIso_algebraPullback_cover 𝒰
-      (Mon.imageRep (P) p) fun i => ?_
-    refine (Mon.isIso_mapMon_imageRep_iff
+      (CategoryTheory.Mon.imageRep (P) p) fun i => ?_
+    refine (CategoryTheory.Mon.isIso_mapMon_imageRep_iff
       (C := P) (modulePullback (𝒰.f i)) p).2 ?_
-    have hD : IsIso (Mon.imageRep
-        (MonoidalClosed.internalEnd
+    have hD : IsIso (CategoryTheory.Mon.imageRep
+        (CategoryTheory.MonoidalClosed.internalEnd
           (freeModule (𝒰.X i) (ULift.{u, 0} (Fin (n + 1) → Fin (n + 1)))))
         (MonoidalClosed.curry' (altProjFree (𝒰.X i) (n + 1)))) :=
-      MonoidalClosed.isIso_imageRep_curry' (altPointFree (𝒰.X i) (n + 1))
+      CategoryTheory.MonoidalClosed.isIso_imageRep_curry' (altPointFree (𝒰.X i) (n + 1))
         (altCovecFree (𝒰.X i) (n + 1)) (altCoordPointFree (𝒰.X i) (n + 1))
         (altCoordCovecFree (𝒰.X i) (n + 1))
         (altPointFree_comp_altCoordCovecFree (𝒰.X i) (n + 1))
         (altCoordPointFree_comp_altCovecFree (𝒰.X i) (n + 1))
     have hcomp : IsIso ((pullbackTrivIso (𝒰.f i) (M i)).hom ≫
-        Mon.imageRep (MonoidalClosed.internalEnd
+        CategoryTheory.Mon.imageRep (CategoryTheory.MonoidalClosed.internalEnd
             (freeModule (𝒰.X i) (ULift.{u, 0} (Fin (n + 1) → Fin (n + 1)))))
           (MonoidalClosed.curry' (altProjFree (𝒰.X i) (n + 1)))) := inferInstance
-    have : IsIso (Mon.imageRep ((algebraPullback (𝒰.f i)).obj
+    have : IsIso (CategoryTheory.Mon.imageRep ((algebraPullback (𝒰.f i)).obj
           (P))
-          (Mon.mapPoint (modulePullback (𝒰.f i))
+          (CategoryTheory.Mon.mapPoint (modulePullback (𝒰.f i))
             (C := P) p) ≫
-        (MonoidalClosed.internalEndCongr
-          (Mon.imageIsoLeft (pullbackTrivIso (𝒰.f i) (M i)) (hmp i))).hom) :=
+        (CategoryTheory.MonoidalClosed.internalEndCongr
+          (CategoryTheory.Mon.imageIsoLeft (pullbackTrivIso (𝒰.f i) (M i)) (hmp i))).hom) :=
       Eq.mp (congrArg IsIso
-        (Mon.imageRep_naturality (pullbackTrivIso (𝒰.f i) (M i)) (hmp i))) hcomp
+        (CategoryTheory.Mon.imageRep_naturality (pullbackTrivIso (𝒰.f i) (M i)) (hmp i))) hcomp
     exact IsIso.of_isIso_comp_right _
-      (MonoidalClosed.internalEndCongr
-        (Mon.imageIsoLeft (pullbackTrivIso (𝒰.f i) (M i)) (hmp i))).hom
-  exact ⟨image (Mon.leftMul (P) p), hHfree, hHpos,
-    ⟨asIso (Mon.imageRep (P) p)⟩⟩
+      (CategoryTheory.MonoidalClosed.internalEndCongr
+        (CategoryTheory.Mon.imageIsoLeft (pullbackTrivIso (𝒰.f i) (M i)) (hmp i))).hom
+  exact ⟨image (CategoryTheory.Mon.leftMul (P) p), hHfree, hHpos,
+    ⟨asIso (CategoryTheory.Mon.imageRep (P) p)⟩⟩
 
 /-- **The class in `Br(S)` of an Azumaya `𝒪_S`-algebra whose underlying sheaf of modules is
 finite locally free of rank `d ^ 2` is annihilated by `d`.**

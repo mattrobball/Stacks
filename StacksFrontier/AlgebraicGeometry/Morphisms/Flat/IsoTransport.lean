@@ -39,11 +39,13 @@ isomorphism `F ≅ G` with no bridging.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Taking the germ of a scalar in the commutative structure presheaf and acting on the germ of
 a section agrees with acting through the germ taken in the underlying presheaf of rings. -/
@@ -131,3 +133,4 @@ theorem isFlatOver_iff_of_moduleIso {X Y : AlgebraicGeometry.RingedSpace.{u, u}}
   forall_congr' fun x ↦ isFlatOverAt_iff_of_moduleIso p e x
 
 end AlgebraicGeometry
+end Stacks

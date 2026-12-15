@@ -53,6 +53,7 @@ open and to the coefficients:
 * [Stacks Project, Proposition 60.20.1, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -69,9 +70,10 @@ universe u
 
 noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.AlphaPChain
+open scoped _root_.AlgebraicGeometry
 
 variable {p : ℕ}
 
@@ -134,7 +136,7 @@ theorem surjective_eval₂Hom_roots : ∀ {C : CommRingCat.{u}} {n : ℕ} (ch : 
 
 end AlgebraicGeometry.AlphaPChain
 
-open CategoryTheory.Limits AlgebraicGeometry Opposite Simplicial
+open _root_.CategoryTheory.Limits AlgebraicGeometry _root_.AlgebraicGeometry Opposite Simplicial
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
 
@@ -146,7 +148,7 @@ variable {S : GlobalCrystallineSituation.{u}}
 quasi-coherent sheaf of `𝒪_{X/S}`-modules on `Cris(X/S)` has vanishing higher cohomology over the
 objects with affine ambient scheme.  A quasi-coherent sheaf is locally quasi-coherent. -/
 theorem abelianSheaf_vanishing07JJ (F : SheafOfModules.{u} (structureSheaf S))
-    (hF : F.IsQuasicoherentOnSite) : Vanishing07JJ S (abelianSheaf F) :=
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) : Vanishing07JJ S (abelianSheaf F) :=
   vanishing07JJ_abelianSheaf F (isLocallyQuasiCoherent_of_isQuasicoherentOnSite F hF)
 
 /-- [Stacks, Tag 07JJ] for the abelian sheaf underlying a quasi-coherent crystal. -/
@@ -312,3 +314,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

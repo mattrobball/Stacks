@@ -41,15 +41,17 @@ spaces need not be a scheme, so this is the form the source's reduction to chart
 * [Stacks Project, Tag 03Z7](https://stacks.math.columbia.edu/tag/03Z7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 03Z7, part (1).** A morphism of algebraic spaces over `S` is *syntomic* when
@@ -58,7 +60,7 @@ syntomic. -/
 @[stacks 03Z7 "part (1): syntomic morphisms"]
 abbrev IsSyntomic (f : X ⟶ Y) : Prop :=
   HoldsOnEveryEtaleChart B S hS
-    (@AlgebraicGeometry.Syntomic.{u} : MorphismProperty Scheme.{u}) f
+    (@AlgebraicGeometry.Syntomic.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f
 
 /-- **Stacks 03Z7, part (2).** A morphism of algebraic spaces over `S` is *syntomic at* a
 point `x` of its source when it is syntomic on some open subspace of the source having a
@@ -72,3 +74,4 @@ abbrev IsSyntomicAt (f : X ⟶ Y) (x : points B S hS X) : Prop :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

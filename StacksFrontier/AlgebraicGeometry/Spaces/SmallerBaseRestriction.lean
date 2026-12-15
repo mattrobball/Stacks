@@ -48,11 +48,13 @@ statement is read with `CategoryTheory.OverShriek.relocalizeToYoneda` rather tha
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open _root_.CategoryTheory Opposite CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -60,15 +62,16 @@ universe u
 extension `Λ_g F`, the structural morphism to the representable algebraic space of `S` is the
 relocalization's own structural morphism: it sends the section of `Λ_g F` indexed by a
 factorization `ψ : T ⟶ S` to `ψ`. -/
-theorem relocalizeToYoneda_eq (B : BigFppfSite.{u}) (S S' : Scheme.{u})
+theorem relocalizeToYoneda_eq (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (hS' : B.Contains S') (g : B.obj hS ⟶ B.obj hS')
     (F : AlgebraicSpaces B S hS) :
     (spacesOverSmallerBaseFunctorForgetIso B S S' hS hS' g).inv.app F ≫
         ((spacesOverSmallerBaseFunctor B S S' hS hS' g).obj F).obj.hom =
-      OverShriek.relocalizeToYoneda g F.obj := by
+      CategoryTheory.OverShriek.relocalizeToYoneda g F.obj := by
   ext W s
   exact spacesOverSmallerBaseFunctor_hom_app_forgetIso_inv_app B S S' hS hS' g F W s
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

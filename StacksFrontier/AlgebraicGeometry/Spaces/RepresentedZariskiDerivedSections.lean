@@ -31,6 +31,7 @@ sides are computed on a K-injective complex `I` representing `Lε^* F` by `Γ(X_
   **`RΓ(X, Lε^* F) ≅ RΓ(X_0, F)`** for `F ∈ D_QCoh(𝒪_{X_0})`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
 attribute [local instance] AlgebraicGeometry.Space.additive_representedZariskiModulePullback
 attribute [local instance]
@@ -47,47 +48,49 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable (X : Scheme.{u}) [IsAffine X]
+variable (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
 
 /-- **Global sections read through `X ≅ Spec Γ(X, 𝒪_X)`.** Pushing an `𝒪_X`-module forward to
 `Spec Γ(X, 𝒪_X)` and taking global sections there is taking global sections over `X`. -/
 theorem isoSpec_hom_appTop_ΓSpecIso_inv_smul (M : X.Modules) (r : Γ(X, ⊤))
-    (x : Γ(M, ⊤)) : (X.isoSpec.hom.appTop ((Scheme.ΓSpecIso Γ(X, ⊤)).inv r)) • x = r • x := by
-  have h : X.isoSpec.hom.appTop ((Scheme.ΓSpecIso Γ(X, ⊤)).inv r) = r := by
-    change X.toSpecΓ.appTop ((Scheme.ΓSpecIso Γ(X, ⊤)).inv r) = r
-    rw [Scheme.toSpecΓ_appTop, ← CommRingCat.comp_apply, Iso.inv_hom_id, CommRingCat.id_apply]
+    (x : Γ(M, ⊤)) : (X.isoSpec.hom.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, ⊤)).inv r)) • x = r • x := by
+  have h : X.isoSpec.hom.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, ⊤)).inv r) = r := by
+    change X.toSpecΓ.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, ⊤)).inv r) = r
+    rw [AlgebraicGeometry.Scheme.toSpecΓ_appTop, ← CommRingCat.comp_apply, Iso.inv_hom_id, CommRingCat.id_apply]
   rw [h]
 
 /-- The global sections of `M` read through `X ≅ Spec Γ(X, 𝒪_X)`, as a `Γ(X, 𝒪_X)`-module, are
 the global sections of `M`: the underlying map is the identity. -/
 def specSectionsIsoApp (M : X.Modules) :
-    (Scheme.Modules.pushforward X.isoSpec.hom ⋙ moduleSpecΓFunctor (R := Γ(X, ⊤))).obj M ≅
+    (AlgebraicGeometry.Scheme.Modules.pushforward X.isoSpec.hom ⋙ AlgebraicGeometry.moduleSpecΓFunctor (R := Γ(X, ⊤))).obj M ≅
       (Stacks.Cohomology.sectionsFunctor X ⊤).obj M :=
   (AddEquiv.toLinearEquiv
-    (M := ↑((Scheme.Modules.pushforward X.isoSpec.hom ⋙ moduleSpecΓFunctor (R := Γ(X, ⊤))).obj M))
+    (M := ↑((AlgebraicGeometry.Scheme.Modules.pushforward X.isoSpec.hom ⋙ AlgebraicGeometry.moduleSpecΓFunctor (R := Γ(X, ⊤))).obj M))
     (M₂ := ↑((Stacks.Cohomology.sectionsFunctor X ⊤).obj M))
     (by rfl) (fun r x ↦ isoSpec_hom_appTop_ΓSpecIso_inv_smul X M r x)).toModuleIso
 
 /-- **Global sections read through `X ≅ Spec Γ(X, 𝒪_X)`.** Pushing an `𝒪_X`-module forward to
 `Spec Γ(X, 𝒪_X)` and taking global sections there is taking global sections over `X`. -/
 def specSectionsIso :
-    Scheme.Modules.pushforward X.isoSpec.hom ⋙ moduleSpecΓFunctor (R := Γ(X, ⊤)) ≅
+    AlgebraicGeometry.Scheme.Modules.pushforward X.isoSpec.hom ⋙ AlgebraicGeometry.moduleSpecΓFunctor (R := Γ(X, ⊤)) ≅
       Stacks.Cohomology.sectionsFunctor X ⊤ :=
   NatIso.ofComponents (specSectionsIsoApp X) fun _ ↦ rfl
 
 end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (T : BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (T : BigFppfOver B S hS)
 
 /-- The inverse of the equivalence of module categories of Stacks 04M0 in its reindexing form is
 the transport `AlgebraicGeometry.Space.representedModuleRestriction`: both are right adjoint to
@@ -99,15 +102,15 @@ def representedSmallEtaleModuleEquivalenceInverseAdjointIso :
     ((representedModuleEquivalence.{u, u} B S hS T).toAdjunction.ofNatIsoLeft
       (representedModulePushforwardIsoSmallEtaleModuleEquivalenceFunctor B S hS T))
 
-variable [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+variable [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
 
 /-- The sections over an affine represented algebraic space are the sections over its scheme of
 `ε_*`. -/
 def representedAffineSectionsIso :
     representedAffineSections B S hS T ≅
       representedZariskiModulePushforwardRepresentedZariskiPullbackExact B S hS T ⋙
-        (Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).obj T).isoSpec.hom ⋙
-          moduleSpecΓFunctor (R := Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))) :=
+        (AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).obj T).isoSpec.hom ⋙
+          AlgebraicGeometry.moduleSpecΓFunctor (R := Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))) :=
   Functor.isoWhiskerRight (representedSmallEtaleModuleEquivalenceInverseAdjointIso T) _ ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
@@ -172,3 +175,4 @@ theorem nonempty_representedAffineDerivedSections_representedZariskiDerivedPullb
 end AlgebraicGeometry.Space
 
 end
+end Stacks

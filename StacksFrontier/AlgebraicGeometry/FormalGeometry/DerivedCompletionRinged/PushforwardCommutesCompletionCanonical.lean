@@ -128,10 +128,11 @@ a site form a Grothendieck abelian category.
 * [Stacks Project, Tag 0H9L](https://stacks.math.columbia.edu/tag/0H9L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
+open _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
@@ -318,7 +319,7 @@ theorem isIso_derivedCompletionPushforwardComparison_of_nonempty_iso
   rw [isIso_derivedCompletionPushforwardComparison_iff_bijective f I I' hI K]
   intro N hN
   obtain ⟨Cn, v, w, hT⟩ :=
-    distinguished_cocone_triangle ((derivedCompletionUnit X I').app K)
+    Pretriangulated.distinguished_cocone_triangle ((derivedCompletionUnit X I').app K)
   have hPC : ObjectProperty.leftOrthogonal (IsDerivedComplete.{u, u, u, u} Y I)
       ((derivedPushforward.{u} f.toRingedToposSiteHom).obj Cn) :=
     leftOrthogonal_isDerivedComplete_derivedPushforward f I I' habs
@@ -370,8 +371,8 @@ variable {X Y : RingedSite.{u, u, u}}
       (ComplexShape.up ℤ)]
   [HasWeakSheafify Y.J CommRingCat.{u}]
   (f : RingedSite.Hom X Y) {r : ℕ}
-  (t : Fin r → Presheaf.globalSections (Y.O.obj ⋙ forget CommRingCat.{u}))
-  (g : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (t : Fin r → CategoryTheory.Presheaf.globalSections (Y.O.obj ⋙ forget CommRingCat.{u}))
+  (g : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (hg : PushGlobalSectionsCompatible f t g)
 
 include hg in
@@ -467,7 +468,7 @@ variable {X Y : RingedSite.{u, u, u}}
       (ComplexShape.up ℤ)]
   [HasWeakSheafify Y.J CommRingCat.{u}]
   (f : RingedSite.Hom X Y) {T : Y.C} (hT : IsTerminal T) (hT' : IsTerminal (f.u.obj T)) {r : ℕ}
-  (t : Fin r → Presheaf.globalSections (Y.O.obj ⋙ forget CommRingCat.{u}))
+  (t : Fin r → CategoryTheory.Presheaf.globalSections (Y.O.obj ⋙ forget CommRingCat.{u}))
 
 include hT in
 /-- **[Stacks, Tag 0A0G] for the canonical comparison map and an arbitrary object, at the
@@ -522,3 +523,4 @@ end Terminal
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

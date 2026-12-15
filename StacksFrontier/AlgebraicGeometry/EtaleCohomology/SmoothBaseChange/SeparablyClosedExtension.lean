@@ -198,7 +198,7 @@ theorem isIso_derivedUnit_app_of_isSepClosed (hSmoothLimit : SmoothLimitBaseChan
     (E : DerivedCategory.Plus (Sheaf (smallEtaleTopology X) Ab.{u + 1}))
     (hE : ∀ q : ℤ, HasTorsionOrdersInvertibleOn (Spec (.of k))
       ((DerivedCategory.Plus.homologyFunctor (Sheaf (smallEtaleTopology X) Ab.{u + 1}) q).obj E)) :
-    IsIso ((smallEtaleAdjunctionAb p).rightDerivedFunctorPlus.unit.app E) := by
+    IsIso ((CategoryTheory.Adjunction.rightDerivedFunctorPlus (smallEtaleAdjunctionAb p)).unit.app E) := by
   have : IsAffineHom p := MorphismProperty.of_isPullback sq.flip inferInstance
   have hE' := fun q ↦ isPrimeToCharacteristicTorsion_of_hasTorsionOrdersInvertibleOn (hE q)
   apply isIso_of_forall_isAffine_bijective
@@ -208,9 +208,9 @@ theorem isIso_derivedUnit_app_of_isSepClosed (hSmoothLimit : SmoothLimitBaseChan
   have sqU := IsPullback.of_hasPullback j p
   let πU := pullback.fst j p
   let jK := pullback.snd j p
-  let u := (smallEtaleAdjunctionAb p).rightDerivedFunctorPlus.unit.app E
+  let u := (CategoryTheory.Adjunction.rightDerivedFunctorPlus (smallEtaleAdjunctionAb p)).unit.app E
   let G := (smallEtalePullbackAb j).rightDerivedFunctorPlus
-  let adjU := (smallEtaleAdjunctionAb πU).rightDerivedFunctorPlus
+  let adjU := (CategoryTheory.Adjunction.rightDerivedFunctorPlus (smallEtaleAdjunctionAb πU))
   let θ := (smallEtaleDerivedPullbackSquareIso j p πU jK sqU.w).hom.app E
   let β := (smallEtaleDerivedBaseChangeAb j p πU jK sqU.w).app
     ((smallEtalePullbackAb p).rightDerivedFunctorPlus.obj E)

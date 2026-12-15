@@ -37,7 +37,7 @@ universe v₁ u₁ u
 
 namespace Stacks.SheafOfModules
 
-open _root_.SheafOfModules
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₁} [Category.{v₁} D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D} {F : C ⥤ D}
@@ -111,7 +111,7 @@ include hZC hZD e in
 (6)), for a continuous functor carrying a terminal object to a terminal object, an isomorphism of
 sheaves of rings and a colimit-preserving restriction. -/
 theorem bijective_pushforward_map_of_hasGlobalPresentation (M N : SheafOfModules.{max u₁ v₁ u} R)
-    (hM : M.HasGlobalPresentation) :
+    (hM : (HasGlobalPresentation M)) :
     Function.Bijective (fun f : M ⟶ N => (pushforward.{max u₁ v₁ u} φ).map f) := by
   obtain ⟨I, K', P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hc⟩⟩ := hM
   have hPb := bijective_pushforward_map_of_isColimit_cofan φ hZC hZD e ι hP N
@@ -151,8 +151,8 @@ theorem bijective_pushforward_map_of_hasGlobalPresentation (M N : SheafOfModules
 include hZC hZD e in
 /-- **Restriction reflects isomorphisms between globally presented modules.** -/
 theorem isIso_of_isIso_pushforward_map_of_hasGlobalPresentation
-    {M N : SheafOfModules.{max u₁ v₁ u} R} (hM : M.HasGlobalPresentation)
-    (hN : N.HasGlobalPresentation) (f : M ⟶ N)
+    {M N : SheafOfModules.{max u₁ v₁ u} R} (hM : (HasGlobalPresentation M))
+    (hN : (HasGlobalPresentation N)) (f : M ⟶ N)
     (hf : IsIso ((pushforward.{max u₁ v₁ u} φ).map f)) : IsIso f := by
   let G := pushforward.{max u₁ v₁ u} φ
   obtain ⟨g, hg⟩ := (bijective_pushforward_map_of_hasGlobalPresentation φ hZC hZD e N M hN).2

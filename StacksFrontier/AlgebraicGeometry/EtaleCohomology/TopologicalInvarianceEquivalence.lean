@@ -84,7 +84,7 @@ universe u
 
 namespace Stacks.Etale
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable {X Y : Scheme.{u}}
 
@@ -94,7 +94,7 @@ full and faithful by the topological invariance of morphisms into an étale sche
 
 Together with essential surjectivity this is Stacks Project, Tag 04DZ. -/
 theorem etalePullback_isEquivalence_of_universalHomeomorphism_of_essSurj
-    (f : X ⟶ Y) [UniversalHomeomorphism f]
+    (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f]
     (hsurj :
       letI : MorphismProperty.HasPullbacksAlong
           (@Etale : MorphismProperty Scheme.{u}) f := ⟨fun _ _ ↦ inferInstance⟩
@@ -162,7 +162,7 @@ of a scheme étale over `Y`, then base change along `f` is an equivalence of sma
 
 This is Stacks Project, Tag 04DZ; the hypothesis is its essential-surjectivity half. -/
 theorem etalePullback_isEquivalence_of_forall_exists_pullback_iso
-    (f : X ⟶ Y) [UniversalHomeomorphism f]
+    (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f]
     (hex : ∀ (U : Scheme.{u}) (p : U ⟶ X), Etale p →
       ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (e : pullback q f ≅ U),
         e.hom ≫ p = pullback.snd q f) :
@@ -180,10 +180,10 @@ theorem etalePullback_isEquivalence_of_forall_exists_pullback_iso
 /-- A universal homeomorphism matches up the open subschemes of its source and target: every
 open subscheme of the source is the preimage of a unique open subscheme of the target. -/
 theorem exists_opens_preimage_eq_of_universalHomeomorphism (f : X ⟶ Y)
-    [UniversalHomeomorphism f] (U : X.Opens) :
+    [AlgebraicGeometry.UniversalHomeomorphism f] (U : X.Opens) :
     ∃! W : Y.Opens, f ⁻¹ᵁ W = U := by
   have hf : IsHomeomorph f.base :=
-    UniversalHomeomorphism.universally_isHomeomorph _ _ _ .of_id_snd
+    AlgebraicGeometry.UniversalHomeomorphism.universally_isHomeomorph _ _ _ .of_id_snd
   refine ⟨⟨f.base '' (U : Set X), hf.isOpenMap _ U.is_open'⟩, ?_, ?_⟩
   · exact TopologicalSpace.Opens.ext (Set.preimage_image_eq _ hf.injective)
   · rintro W rfl
@@ -195,7 +195,7 @@ of `Y`, and `U` is the fibre product of `W` with `X` over `Y`.
 
 This is the case of essential surjectivity in which the étale scheme over `X` is an open
 immersion. -/
-theorem exists_etale_pullback_iso_of_opens (f : X ⟶ Y) [UniversalHomeomorphism f] (U : X.Opens) :
+theorem exists_etale_pullback_iso_of_opens (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f] (U : X.Opens) :
     ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (e : pullback q f ≅ U.toScheme),
       e.hom ≫ U.ι = pullback.snd q f := by
   obtain ⟨W, rfl, -⟩ := exists_opens_preimage_eq_of_universalHomeomorphism f U
@@ -209,16 +209,16 @@ by a unique open subscheme `Z` of `V`, and `U` is the fibre product of `Z` with 
 
 Hence the essential image of base change on small étale sites is closed under passage to open
 subschemes. -/
-theorem exists_etale_pullback_iso_of_opens_pullback (f : X ⟶ Y) [UniversalHomeomorphism f]
+theorem exists_etale_pullback_iso_of_opens_pullback (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f]
     {V : Scheme.{u}} (q : V ⟶ Y) [Etale q] (U : (pullback q f).Opens) :
     ∃ (V' : Scheme.{u}) (q' : V' ⟶ Y) (_ : Etale q')
       (e : pullback q' f ≅ U.toScheme),
       e.hom ≫ (U.ι ≫ pullback.snd q f) = pullback.snd q' f := by
-  have hfst : UniversalHomeomorphism (pullback.fst q f) := by
-    rw [universalHomeomorphism_iff]
+  have hfst : AlgebraicGeometry.UniversalHomeomorphism (pullback.fst q f) := by
+    rw [AlgebraicGeometry.universalHomeomorphism_iff]
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback q f).flip
-      ((universalHomeomorphism_iff f).mp inferInstance)
+      ((AlgebraicGeometry.universalHomeomorphism_iff f).mp inferInstance)
   obtain ⟨Z, rfl, -⟩ := exists_opens_preimage_eq_of_universalHomeomorphism
     (pullback.fst q f) U
   have hsq : IsPullback (pullback.fst q f ∣_ Z)
@@ -239,7 +239,7 @@ composite with `q'` and by the first-projection square. -/
 @[sga "1 IX 1.7" "more general",
   sga "1 IX 4.10" "full faithfulness",
   sga "3 X 2.0" "full faithfulness"]
-theorem existsUnique_hom_of_pullback_hom (f : X ⟶ Y) [UniversalHomeomorphism f]
+theorem existsUnique_hom_of_pullback_hom (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f]
     {V V' : Scheme.{u}} (q : V ⟶ Y) (q' : V' ⟶ Y) [Etale q']
     (φ : pullback q f ⟶ pullback q' f)
     (hφ : φ ≫ pullback.snd q' f = pullback.snd q f) :
@@ -283,7 +283,7 @@ inducing the given one.
 This is the rigidity which makes the cocycle condition automatic in a glueing argument for
 essential surjectivity: the isomorphisms on overlaps are forced, so no compatibility has to be
 checked by hand. -/
-theorem exists_iso_of_pullback_iso (f : X ⟶ Y) [UniversalHomeomorphism f]
+theorem exists_iso_of_pullback_iso (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f]
     {V V' : Scheme.{u}} (q : V ⟶ Y) (q' : V' ⟶ Y) [Etale q] [Etale q']
     (e : pullback q f ≅ pullback q' f)
     (he : e.hom ≫ pullback.snd q' f = pullback.snd q f) :

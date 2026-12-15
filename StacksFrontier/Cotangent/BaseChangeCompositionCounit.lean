@@ -58,13 +58,15 @@ as ill-typed at `implicit` transparency.
 * [Stacks Project, Tag 08QQ](https://stacks.math.columbia.edu/tag/08QQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology Opposite
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable {A A' A'' : Type u} [CommRing A] [CommRing A'] [CommRing A'']
   {B : CommAlgCat.{u} A} {B' : CommAlgCat.{u} A'} {B'' : CommAlgCat.{u} A''}
@@ -144,3 +146,4 @@ theorem quasiIso_squareCotangentComplexMap_counit_of_comp (sq : AlgebraSquare.{u
 end CommAlgCat
 
 end
+end Stacks

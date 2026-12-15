@@ -34,8 +34,8 @@ universe v u w v' u' w' v'' u'' w''
 -- `HasDerivedCategory` instance; the derived pullbacks are built at the standard model.
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-  {Z : RingedSite.{u'', v'', w''}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
+  {Z : AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [Z.J.HasSheafCompose (forget RingCat.{w''})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -48,7 +48,7 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [HasSheafify Y.J AddCommGrpCat.{w'}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w'}]
   [HasSheafify Z.J AddCommGrpCat.{w''}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{w''}]
   [HasSheafify X.J (Type w)] [HasSheafify Y.J (Type w')] [HasSheafify Z.J (Type w'')]
-  (f : RingedToposHom X Y) (g : RingedToposHom Y Z)
+  (f : AlgebraicGeometry.RingedToposHom X Y) (g : AlgebraicGeometry.RingedToposHom Y Z)
 
 attribute [local instance]
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
@@ -57,7 +57,7 @@ attribute [local instance]
 pullbacks.** The composition isomorphism `Lg^* ⋙ Lf^* ≅ Lh^*` of Stacks 0D6D, read through
 `Lφ^* ≅ D(φ^*)`, is the composition isomorphism `D(g^*) ⋙ D(f^*) ≅ D(h^*)`. -/
 theorem derivedPullbackCompIso_hom_comp_leftDerivedIsoMapDerivedCategory
-    {h : RingedToposHom X Z}
+    {h : AlgebraicGeometry.RingedToposHom X Z}
     (e : (g.comp f).toModulesHom.pullbackModules ≅ h.toModulesHom.pullbackModules)
     [g.toModulesHom.pullbackModules.Additive] [f.toModulesHom.pullbackModules.Additive]
     [h.toModulesHom.pullbackModules.Additive]
@@ -77,9 +77,9 @@ theorem derivedPullbackCompIso_hom_comp_leftDerivedIsoMapDerivedCategory
             (derivedPullback f) (derivedPullbackComparison f)).hom ≫
         (Stacks.Homology.mapDerivedCategoryCompIso g.toModulesHom.pullbackModules
           f.toModulesHom.pullbackModules h.toModulesHom.pullbackModules
-          ((RingedToposHom.pullbackModulesCompIso f g).symm ≪≫ e)).hom :=
+          ((AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f g).symm ≪≫ e)).hom :=
   derivedPullbackCompIso_hom_comp_leftDerivedIsoMapDerivedCategoryOfIso f g e _ _ _
-    (Iso.refl _) (Iso.refl _) (Iso.refl _) ((RingedToposHom.pullbackModulesCompIso f g).symm ≪≫ e)
+    (Iso.refl _) (Iso.refl _) (Iso.refl _) ((AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f g).symm ≪≫ e)
     (by simp)
 
 end Stacks.Cohomology.DerivedPullbackCompositionOfToposHom

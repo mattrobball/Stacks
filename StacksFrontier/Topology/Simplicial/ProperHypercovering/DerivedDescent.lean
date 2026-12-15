@@ -132,10 +132,10 @@ It is invertible because the unit is, by `isIso_derivedAdjunction_unit_app_of_is
 (Stacks 09XS). -/
 @[stacks 09XC]
 def derivedGlobalSectionsIsoOfIsHypercovering
-    (hyp : MorphismProperty.IsHypercovering properSurjective ⟨Y, T, b⟩) :
+    (hyp : CategoryTheory.MorphismProperty.IsHypercovering properSurjective ⟨Y, T, b⟩) :
     (Sheaf.Γ (Opens.grothendieckTopology (locallyQuasiCompactHausdorffToTop.obj T))
         AddCommGrpCat.{u}).rightDerivedFunctorPlus ≅
-      (abelianInverseImage Y T b).mapDerivedCategoryPlus ⋙
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (abelianInverseImage Y T b)) ⋙
         (Sheaf.Γ (SimplicialOpen.grothendieckTopology (U Y))
           AddCommGrpCat.{u}).rightDerivedFunctorPlus :=
   have : ∀ K, IsIso ((Stacks.LerayPullbackComparison.lerayPullback (abelianAdjunction Y T b)
@@ -163,7 +163,7 @@ def derivedGlobalSectionsIsoOfIsHypercovering
 /-- The isomorphism of Stacks 09XC is the pullback on derived sections along
 `a : Sh(U_Zar) → Sh(X)`. -/
 theorem derivedGlobalSectionsIsoOfIsHypercovering_hom
-    (hyp : MorphismProperty.IsHypercovering properSurjective ⟨Y, T, b⟩) :
+    (hyp : CategoryTheory.MorphismProperty.IsHypercovering properSurjective ⟨Y, T, b⟩) :
     (derivedGlobalSectionsIsoOfIsHypercovering b hyp).hom =
       Stacks.LerayPullbackComparison.lerayPullback (abelianAdjunction Y T b)
         (Sheaf.Γ (Opens.grothendieckTopology (locallyQuasiCompactHausdorffToTop.obj T))

@@ -132,7 +132,7 @@ instantiates up to default transparency.  This is the device of
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.AbelianModelComparison (abelianPushHomologySingleIso)
 open Stacks.Cohomology.AbelianSupportedCounit (derivedAbelianSupportedPushforward)
 open Stacks.Cohomology.ModulePushforwardComparison (modulePushforwardCompToSheafIso)
@@ -200,9 +200,9 @@ def modelForgetHomology (H : _root_.SheafOfModules.{u} (structureSheafRing X)) :
           ((derivedSupportedSectionsOnClosed X Z hZ).obj
             ((DerivedCategory.singleFunctor
               (_root_.SheafOfModules.{u} (structureSheafRing X)) 0).obj H))) :=
-  (((_root_.SheafOfModules.toSheaf
-    (structureSheafRing (closedSubsetRingedSpace X Z))).mapDerivedCategoryHomologyIso
-      (c : ℤ)).app _).symm
+  (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (_root_.SheafOfModules.toSheaf
+    (structureSheafRing (closedSubsetRingedSpace X Z)))
+      (c : ℤ))).app _).symm
 
 /-- **Forgetting the module structure commutes with placing a module in degree `0`**, in Mathlib's
 spelling `CategoryTheory.Functor.mapDerivedCategorySingleFunctor`, at an object, with both ends of
@@ -309,7 +309,7 @@ theorem singleForgetIso_eq : singleForgetIso H = singleForgetMathlib X.toRingedS
 /-- The common last factor of the two sides of `forgetIsoApp`: the abelian model bridge at the
 underlying abelian sheaf, pushed forward from `T`. -/
 def abelianModelTail :
-    (abelianClosedPushforward X.toRingedSpace T).obj
+    (GysinAbelianSquare.abelianClosedPushforward X.toRingedSpace T).obj
         ((DerivedCategory.homologyFunctor
             (Sheaf (Opens.grothendieckTopology (TopCat.of T)) AddCommGrpCat.{u}) (c : ℤ)).obj
           ((derivedAbelianSupportedSectionsOnClosed X.toRingedSpace T hT).obj
@@ -318,7 +318,7 @@ def abelianModelTail :
               ((abelianSheaf X).obj H)))) ⟶
       (Stacks.Perfect.GysinAbelianSquare.abelianLocalCohomologyPushforward
         X.toRingedSpace T hT c).obj ((abelianSheaf X).obj H) :=
-  (abelianClosedPushforward X.toRingedSpace T).map
+  (GysinAbelianSquare.abelianClosedPushforward X.toRingedSpace T).map
     ((Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived
         (abelianSupportedSectionsOnClosed X.toRingedSpace T hT)
         (derivedAbelianSupportedSectionsOnClosed X.toRingedSpace T hT)
@@ -335,7 +335,7 @@ def pushHomologySingle :
         ((localCohomologySheafOfComplexFunctor X.toRingedSpace T hT (c : ℤ)).obj H) :=
   letI := pushforward_preservesFiniteLimits X.toRingedSpace T
   letI := pushforward_preservesFiniteColimits X.toRingedSpace T hT
-  (Functor.mapDerivedCategoryHomologyFunctorIso
+  (CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso
       (modulePushforward (closedSubsetInclusion X.toRingedSpace T)) (c : ℤ)).app
     ((derivedSupportedSectionsOnClosed X.toRingedSpace T hT).obj
       ((DerivedCategory.singleFunctor X.Modules 0).obj H))
@@ -352,7 +352,7 @@ theorem pushIsoApp_hom :
     (pushIsoApp hT c H).hom =
       (modulePushforwardCompToSheafIso (closedSubsetInclusion X.toRingedSpace T)).hom.app
           ((localCohomologySheafOfComplexFunctor X.toRingedSpace T hT (c : ℤ)).obj H) ≫
-        (abelianClosedPushforward X.toRingedSpace T).map
+        (GysinAbelianSquare.abelianClosedPushforward X.toRingedSpace T).map
           ((modelForgetHomology X.toRingedSpace T hT c H).hom ≫
             (DerivedCategory.homologyFunctor
                 (Sheaf (Opens.grothendieckTopology (TopCat.of T)) AddCommGrpCat.{u}) (c : ℤ)).map
@@ -367,7 +367,7 @@ theorem pushIsoApp_hom :
               ((derivedAbelianSupportedSectionsOnClosed X.toRingedSpace T hT).map
                 (singleForgetMathlib X.toRingedSpace H).hom)) ≫
         abelianModelTail hT c H :=
-  map_comp_head_id (abelianClosedPushforward X.toRingedSpace T)
+  map_comp_head_id (GysinAbelianSquare.abelianClosedPushforward X.toRingedSpace T)
     ((_root_.SheafOfModules.toSheaf
         (structureSheafRing (closedSubsetRingedSpace X.toRingedSpace T))).map
       ((localCohomologySheafOfComplexFunctorIso X.toRingedSpace T hT c).hom.app H))
@@ -412,7 +412,7 @@ def DerivedForgetIdentity : Prop :=
     (abelianSheaf X).map (pushHomologySingle hT c H).hom ≫
         (modulePushforwardCompToSheafIso (closedSubsetInclusion X.toRingedSpace T)).hom.app
           ((localCohomologySheafOfComplexFunctor X.toRingedSpace T hT (c : ℤ)).obj H) ≫
-        (abelianClosedPushforward X.toRingedSpace T).map
+        (GysinAbelianSquare.abelianClosedPushforward X.toRingedSpace T).map
           ((modelForgetHomology X.toRingedSpace T hT c H).hom ≫
             (DerivedCategory.homologyFunctor
                 (Sheaf (Opens.grothendieckTopology (TopCat.of T)) AddCommGrpCat.{u}) (c : ℤ)).map

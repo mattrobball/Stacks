@@ -64,13 +64,15 @@ immersions into relative projective space — are not formulated in the library 
 * [Stacks Project, Tag 0B3E](https://stacks.math.columbia.edu/tag/0B3E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 variable {X S : Scheme.{u}} (f : X ⟶ S) (L : X.Modules)
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
@@ -131,3 +133,4 @@ public theorem isRelativelyAmple_iff_isAmple [IsAffine S] [Subsingleton ↥S] :
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

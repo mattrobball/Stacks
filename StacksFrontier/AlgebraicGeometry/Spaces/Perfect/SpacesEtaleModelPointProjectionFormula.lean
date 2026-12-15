@@ -32,6 +32,7 @@ is an isomorphism for every `E` with quasi-coherent cohomology and every `K ∈ 
 * [Stacks Project, Tag 08FB](https://stacks.math.columbia.edu/tag/08FB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_spacesEtaleModelModulesEquiv_functor
 attribute [local instance] AlgebraicGeometry.Space.qcohDerivedProp_isClosedUnderIsomorphisms
 attribute [local instance] AlgebraicGeometry.Space.qcohDerivedProp_isTriangulated
@@ -41,12 +42,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 attribute [local instance] HasDerivedCategory.standard
@@ -142,15 +144,15 @@ attribute [local instance] AlgebraicGeometry.Space.additive_baseRingPointModules
 
 section ProjectionFormula
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
   {R : Type u} [CommRing R] (φ : R →+* modelGlobalFunctions B S hS X)
 
 attribute [local instance] hasCoproducts_derivedCategory_point
 
 /-- The morphism `(X_{spaces,étale}, 𝒪_X) ⟶ (pt, R)` is presented by a morphism of sites. -/
 theorem isMorphismOfSites_spacesEtaleModelToBaseRing :
-    (spacesEtaleModelToBaseRing B S hS X φ).u.IsMorphismOfSites
-      (pointRingedTopos (CommRingCat.of R)).J (spacesEtaleModelRingedTopos B S hS X).J :=
+    (CategoryTheory.Functor.IsMorphismOfSites (spacesEtaleModelToBaseRing B S hS X φ).u
+      (pointRingedTopos (CommRingCat.of R)).J (spacesEtaleModelRingedTopos B S hS X).J) :=
   isMorphismOfSites_toPointRingedTopos _ (isTerminal_spacesEtaleModelTerminal B S hS X) _
 
 /-- The derived category of the spaces-étale model has direct sums indexed by `Type u`. -/
@@ -164,19 +166,19 @@ attribute [local instance] hasCoproducts_derivedCategory_spacesEtaleModel
 `f = spacesEtaleModelToBaseRing φ`. For every `E` on the spaces-étale model whose image in
 `D(𝒪_X)` has quasi-coherent cohomology and every `K ∈ D(pt, R)`, the projection formula map
 `Rf_*E ⊗^L K ⟶ Rf_*(E ⊗^L Lf^*K)` is an isomorphism. -/
-theorem isIso_projectionFormulaMap_spacesEtaleModelToBaseRing (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isIso_projectionFormulaMap_spacesEtaleModelToBaseRing (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (E : DerivedCategory (spacesEtaleModelRingedTopos B S hS X).Modules)
     (hE : qcohDerivedProp B S hS X
       ((spacesEtaleModelModulesEquiv B S hS X).functor.mapDerivedCategory.obj E))
     (K : DerivedCategory (pointRingedTopos (CommRingCat.of R)).Modules) :
-    haveI := GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+    haveI := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
       (spacesEtaleModelRingedTopos B S hS X).J
-    haveI := GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+    haveI := CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
       (spacesEtaleModelRingedTopos B S hS X).J
-    haveI := GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+    haveI := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
       (pointRingedTopos (CommRingCat.of R)).J
-    haveI := GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+    haveI := CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
       (pointRingedTopos (CommRingCat.of R)).J
     haveI := Stacks.Cohomology.DerivedPullbackOnRingedTopoi.hasLeftDerivedFunctor_pullbackOnHomotopy
       (spacesEtaleModelToBaseRing B S hS X φ)
@@ -217,13 +219,13 @@ theorem isIso_projectionFormulaMap_spacesEtaleModelToBaseRing (hZ : B.Contains (
   -- The spaces-étale model and the point are ringed sites at their diagonal universe, where
   -- Mathlib's plus construction applies: its two hypotheses are named here, as in the statement,
   -- so that the instance arguments of the tensor products are found in one step.
-  have := GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  have := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
     (spacesEtaleModelRingedTopos B S hS X).J
-  have := GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  have := CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
     (spacesEtaleModelRingedTopos B S hS X).J
-  have := GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  have := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
     (pointRingedTopos (CommRingCat.of R)).J
-  have := GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  have := CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
     (pointRingedTopos (CommRingCat.of R)).J
   refine Stacks.Cohomology.ProjectionFormulaGenerated.isIso_projectionFormulaMap_of_generated f
     hmos Q hQsum ?_ (fun T hiso hshift hsum htri hunit =>
@@ -237,3 +239,5 @@ theorem isIso_projectionFormulaMap_spacesEtaleModelToBaseRing (hZ : B.Contains (
 end ProjectionFormula
 
 end AlgebraicGeometry.Space
+end
+end Stacks

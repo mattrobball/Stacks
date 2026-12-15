@@ -46,17 +46,19 @@ and the sheaf property of the universal-injectivity locus on all test schemes ar
 * [Stacks Project, Tag 05MJ](https://stacks.math.columbia.edu/tag/05MJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace ModuleMapSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (D : ModuleMapSituation.{u, u} B S hS)
 
 /-- The base change `u_T` of `u` to a test scheme `T` is injective, in the sense of Stacks 083F:
@@ -70,7 +72,7 @@ preserving monomorphisms. -/
 theorem isInjectiveAt_of_flatMorphisms {T T' : D.SchemesOver} (g : T' ⟶ T)
     (hg : flatMorphisms D.Y g) (h : D.IsInjectiveAt T) : D.IsInjectiveAt T' := by
   have hfl : ∀ {U V : BigFppfOver B S hS} (h : U ⟶ V),
-      Flat ((BigFppfOver.toScheme B S hS).map h) →
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map h) →
         IsFlat B S hS ((schemeSpaceFunctor B S hS).map h).hom := fun {U V} h hh =>
     (isFlat_iff_presheaf B S hS (isAlgebraicSpace_yoneda B S hS U)
       (isAlgebraicSpace_yoneda B S hS V) (Functor.relativelyRepresentable.map yoneda h)).2
@@ -134,27 +136,27 @@ theorem isSheaf_flatInjFunctor :
     Presheaf.IsSheaf (flatFpqcTopology D.Y) D.flatInjFunctor := by
   rw [isSheaf_iff_isSheaf_of_type, flatFpqcTopology, Precoverage.isSheaf_toGrothendieck_iff]
   intro X Z f R hR
-  rw [Presieve.isSheafFor_iff_nonempty_of_subsingleton]
+  rw [CategoryTheory.Presieve.isSheafFor_iff_nonempty_of_subsingleton]
   intro hne
   obtain ⟨I, T, k, rfl⟩ := R.exists_eq_ofArrows
   have hRK : Presieve.ofArrows (fun i => (T i).obj) (fun i => (k i).hom) ∈
-      (Scheme.fpqcPrecoverage.comap (testSchemeFunctor D.Y)) X.obj := by
+      (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (testSchemeFunctor D.Y)) X.obj := by
     rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows] at hR ⊢
     exact hR
-  let P (i : I) : D.SchemesOver := pullback (k i).hom f.hom
+  let P (i : I) : D.SchemesOver := Limits.pullback (k i).hom f.hom
   let p₁ (i : I) : P i ⟶ Z.obj := pullback.snd (k i).hom f.hom
   let p₂ (i : I) : P i ⟶ (T i).obj := pullback.fst (k i).hom f.hom
   have hsq (i : I) : IsPullback (p₂ i) (p₁ i) (k i).hom f.hom := IsPullback.of_hasPullback _ _
   have hPK : Presieve.ofArrows P p₁ ∈
-      (Scheme.fpqcPrecoverage.comap (testSchemeFunctor D.Y)) Z.obj :=
+      (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (testSchemeFunctor D.Y)) Z.obj :=
     Precoverage.mem_coverings_of_isPullback _ hRK f.hom p₁ p₂ fun i => (hsq i).flip
   have hPs : Presieve.ofArrows (fun i => (testSchemeFunctor D.Y).obj (P i))
       (fun i => (testSchemeFunctor D.Y).map (p₁ i)) ∈
-        Scheme.fpqcPrecoverage ((testSchemeFunctor D.Y).obj Z.obj) := by
+        AlgebraicGeometry.Scheme.fpqcPrecoverage ((testSchemeFunctor D.Y).obj Z.obj) := by
     rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows] at hPK
     exact hPK
-  have hcov := (Scheme.ofArrows_mem_precoverage_iff (P := @Flat)).mp
-    (Scheme.propQCPrecoverage_le_precoverage (P := @Flat) _ hPs)
+  have hcov := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Flat)).mp
+    (AlgebraicGeometry.Scheme.propQCPrecoverage_le_precoverage (P := @AlgebraicGeometry.Flat) _ hPs)
   have hp₁ (i : I) : flatMorphisms D.Y (p₁ i) := (flatMorphisms_iff _).2 (hcov.2 i)
   have hp₂ (i : I) : flatMorphisms D.Y (p₂ i) :=
     (flatMorphisms_iff _).2 (MorphismProperty.IsStableUnderBaseChange.of_isPullback
@@ -168,7 +170,7 @@ theorem isSheaf_flatInjFunctor :
     (jointlySurjective_yoneda_of_scheme B S hS (fun i => (P i).left) (fun i => (p₁ i).left)
       fun x => hcov.1 x)
   have hfl : ∀ {U V : BigFppfOver B S hS} (h : U ⟶ V),
-      Flat ((BigFppfOver.toScheme B S hS).map h) →
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map h) →
         IsFlat B S hS ((schemeSpaceFunctor B S hS).map h).hom := fun {U V} h hh =>
     (isFlat_iff_presheaf B S hS (isAlgebraicSpace_yoneda B S hS U)
       (isAlgebraicSpace_yoneda B S hS V) (Functor.relativelyRepresentable.map yoneda h)).2
@@ -185,3 +187,4 @@ end ModuleMapSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -47,20 +47,22 @@ attribute is attached to anything in this file.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe v w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {J : Type w} [Category.{v} J] (D : J ⥤ Scheme.{u}) (V : ∀ j, (D.obj j).Opens)
+variable {J : Type w} [Category.{v} J] (D : J ⥤ AlgebraicGeometry.Scheme.{u}) (V : ∀ j, (D.obj j).Opens)
   (hV : ∀ ⦃j k : J⦄ (f : j ⟶ k), D.map f ⁻¹ᵁ V k = V j)
 
 /-- The natural transformation from the subdiagram cut out by a compatible family of opens `V` to
 `D`, whose component at `j` is the inclusion `(V j).ι` of `V j` into `D.obj j`. -/
 noncomputable def compatibleOpensInclusion : compatibleOpensDiagram D V hV ⟶ D where
   app j := (V j).ι
-  naturality {_ _} f := Scheme.Hom.resLE_comp_ι (D.map f) (hV f).ge
+  naturality {_ _} f := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι (D.map f) (hV f).ge
 
 /-- The component of `compatibleOpensInclusion D V hV` at `j` is the inclusion `(V j).ι`. -/
 @[simp]
@@ -69,13 +71,13 @@ lemma compatibleOpensInclusion_app (j : J) :
 
 /-- Each component of `compatibleOpensInclusion D V hV` is an open immersion. -/
 instance isOpenImmersion_compatibleOpensInclusion_app (j : J) :
-    IsOpenImmersion ((compatibleOpensInclusion D V hV).app j) :=
-  inferInstanceAs (IsOpenImmersion (V j).ι)
+    AlgebraicGeometry.IsOpenImmersion ((compatibleOpensInclusion D V hV).app j) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (V j).ι)
 
 /-- The image of a component of the inclusion is the member of the family. -/
 lemma opensRange_compatibleOpensInclusion_app (j : J) :
     ((compatibleOpensInclusion D V hV).app j).opensRange = V j :=
-  Scheme.Opens.opensRange_ι (V j)
+  AlgebraicGeometry.Scheme.Opens.opensRange_ι (V j)
 
 /-- For `u : j ⟶ k`, the inverse image along `D.map u` of the image of the component of
 `compatibleOpensInclusion D V hV` at `k` is the image of its component at `j`. -/
@@ -86,3 +88,4 @@ lemma preimage_opensRange_compatibleOpensInclusion ⦃j k : J⦄ (u : j ⟶ k) :
   exact hV u
 
 end AlgebraicGeometry
+end Stacks

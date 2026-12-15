@@ -33,18 +33,19 @@ the quotient morphism of a smooth groupoid is then smooth.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Smooth groupoids in functors -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w z
 
 /-- The based functor between categories of elements induced by a natural transformation of
 set-valued functors. -/
 @[implicit_reducible, simps] public def elementsBasedFunctor {C : Type u} [Category.{v} C] {F H :
-  Functor.{v, z} C (Type z)} (α : F ⟶ H) : BasedFunctor (BasedCategory.ofFunctor
+  CategoryTheory.Functor.{v, z} C (Type z)} (α : F ⟶ H) : BasedFunctor (BasedCategory.ofFunctor
     (Functor.Elements.π F)) (BasedCategory.ofFunctor (Functor.Elements.π H)) where
   toFunctor := NatTrans.mapElements α
 
@@ -61,7 +62,7 @@ end
 /-! ### Smoothness of a groupoid and its quotient morphism -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -434,3 +435,4 @@ public theorem source_isSmooth_iff_quotient
 end
 
 end Deformation
+end Stacks

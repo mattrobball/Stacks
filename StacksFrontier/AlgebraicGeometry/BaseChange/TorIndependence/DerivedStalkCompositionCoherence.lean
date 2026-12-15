@@ -70,9 +70,10 @@ what the tag asserts.
 * [Stacks Project, Tag 0DJ8](https://stacks.math.columbia.edu/tag/0DJ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
@@ -160,10 +161,11 @@ public theorem map_eqToHom_eq {D E : Type*} [Category* D] [Category* E] (F : D �
 end StacksDraft.CompositionChase
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.ModuleSkyscraper
 
-variable {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X)
+variable {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X)
 
 /-- **Stacks 0098's composition compatibility, on complexes.** Degreewise this is
 `Stacks.ModuleSkyscraper.pullbackStalkIso_comp_inv_app`, whose last factor is expanded by
@@ -172,7 +174,7 @@ extension of scalars and the transport along `Stacks.ModuleSkyscraper.stalkMap_h
 public theorem pullbackStalkIso_comp_inv_mapHomologicalComplex
     (P : CochainComplex Z.Modules ℤ) :
     (NatIso.mapHomologicalComplex (pullbackStalkIso f x).symm (ComplexShape.up ℤ)).hom.app
-          (((Scheme.Modules.pullback g).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
+          (((AlgebraicGeometry.Scheme.Modules.pullback g).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
         ((ModuleCat.extendScalars (f.stalkMap x).hom).mapHomologicalComplex
             (ComplexShape.up ℤ)).map
           ((NatIso.mapHomologicalComplex (pullbackStalkIso g (f x)).symm
@@ -186,7 +188,7 @@ public theorem pullbackStalkIso_comp_inv_mapHomologicalComplex
           (((modulesStalkFunctor Z (g (f x))).mapHomologicalComplex (ComplexShape.up ℤ)).obj P))
           (stalkMap_hom_comp f g x).symm) =
       ((modulesStalkFunctor X x).mapHomologicalComplex (ComplexShape.up ℤ)).map
-          ((Functor.mapHomologicalComplexCompIso (Scheme.Modules.pullbackComp f g)
+          ((Functor.mapHomologicalComplexCompIso (AlgebraicGeometry.Scheme.Modules.pullbackComp f g)
             (ComplexShape.up ℤ)).hom.app P) ≫
         (NatIso.mapHomologicalComplex (pullbackStalkIso (f ≫ g) x).symm
           (ComplexShape.up ℤ)).hom.app P := by
@@ -235,7 +237,7 @@ equation of complexes, with the transport moved across `DerivedCategory.Q`. -/
 public theorem pullbackStalkIso_comp_inv_mapDerived (P : CochainComplex Z.Modules ℤ) :
     DerivedCategory.Q.map
           ((NatIso.mapHomologicalComplex (pullbackStalkIso f x).symm (ComplexShape.up ℤ)).hom.app
-            (((Scheme.Modules.pullback g).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)) ≫
+            (((AlgebraicGeometry.Scheme.Modules.pullback g).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)) ≫
         DerivedCategory.Q.map
           (((ModuleCat.extendScalars (f.stalkMap x).hom).mapHomologicalComplex
               (ComplexShape.up ℤ)).map
@@ -249,7 +251,7 @@ public theorem pullbackStalkIso_comp_inv_mapDerived (P : CochainComplex Z.Module
           (stalkMap_hom_comp f g x).symm) =
       DerivedCategory.Q.map
           (((modulesStalkFunctor X x).mapHomologicalComplex (ComplexShape.up ℤ)).map
-            ((Functor.mapHomologicalComplexCompIso (Scheme.Modules.pullbackComp f g)
+            ((Functor.mapHomologicalComplexCompIso (AlgebraicGeometry.Scheme.Modules.pullbackComp f g)
               (ComplexShape.up ℤ)).hom.app P)) ≫
         DerivedCategory.Q.map
           ((NatIso.mapHomologicalComplex (pullbackStalkIso (f ≫ g) x).symm
@@ -281,7 +283,7 @@ public theorem derivedPullbackStalkCompIso_hcomp (P : CochainComplex Z.Modules �
             (ComplexShape.up ℤ)).obj P) =
       (derivedStalkFunctor x).map (pullbackComparisonOnComplex (f ≫ g) P) ≫
         (modulesStalkFunctor X x).mapDerivedCategoryFactors.hom.app
-          (((Scheme.Modules.pullback (f ≫ g)).mapHomologicalComplex
+          (((AlgebraicGeometry.Scheme.Modules.pullback (f ≫ g)).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj P) ≫
         DerivedCategory.Q.map
           ((NatIso.mapHomologicalComplex (pullbackStalkIso (f ≫ g) x).symm
@@ -299,7 +301,7 @@ public theorem derivedPullbackStalkCompIso_hcomp (P : CochainComplex Z.Modules �
     ((NatIso.mapHomologicalComplex (pullbackStalkIso g (f x)).symm
       (ComplexShape.up ℤ)).hom.app P)
   have h₆ := derivedPullbackStalkIso_comp_comparison f x
-    (((Scheme.Modules.pullback g).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
+    (((AlgebraicGeometry.Scheme.Modules.pullback g).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
   have hcomp :
       (Stacks.DerivedPullback.Composition.derivedPullbackCompComparisonCanonical
             f.toLRSHom.toShHom g.toLRSHom.toShHom).app (DerivedCategory.Q.obj P) ≫
@@ -307,7 +309,7 @@ public theorem derivedPullbackStalkCompIso_hcomp (P : CochainComplex Z.Modules �
         (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
             f.toLRSHom.toShHom).map (pullbackComparisonOnComplex g P) ≫
           pullbackComparisonOnComplex f
-              (((Scheme.Modules.pullback g).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
+              (((AlgebraicGeometry.Scheme.Modules.pullback g).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
             DerivedCategory.Q.map
               ((Functor.mapHomologicalComplexCompIso
                 (Stacks.DerivedPullback.Composition.modulePullbackComp f.toLRSHom.toShHom
@@ -357,3 +359,4 @@ end Derived
 end AlgebraicGeometry
 
 end
+end Stacks

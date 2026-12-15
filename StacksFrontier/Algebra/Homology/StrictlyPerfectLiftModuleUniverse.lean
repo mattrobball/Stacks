@@ -262,8 +262,8 @@ two sheafification hypotheses, which are what make `Mod(𝒪_X)` abelian and are
 convention. See the module docstring for how the module universe is freed and for the two other
 carriers of this tag. -/
 @[stacks 08C6 "at an arbitrary module universe"]
-theorem exists_over_lift_of_isDirectSummandOfFiniteFree {E F G : OXMod.{u, w} X} (f : E ⟶ F)
-    (p : G ⟶ F) [Epi p] (hE : IsDirectSummandOfFiniteFree E) :
+theorem _root_.Stacks.StrictlyPerfect.exists_over_lift_of_isDirectSummandOfFiniteFree {E F G : Stacks.StrictlyPerfect.OXMod.{u, w} X} (f : E ⟶ F)
+    (p : G ⟶ F) [Epi p] (hE : Stacks.StrictlyPerfect.IsDirectSummandOfFiniteFree E) :
     ∀ x : X.carrier, ∃ U : Opens X.carrier, x ∈ U ∧
       ∃ l : E.over U ⟶ G.over U, l ≫ p.over U = f.over U := by
   intro x

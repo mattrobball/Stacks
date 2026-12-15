@@ -61,8 +61,9 @@ unify. For the same reason the restriction of sheaves of sets is spelled `restri
 * [Stacks Project, Tag 00YT](https://stacks.math.columbia.edu/tag/00YT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Simplicial
 universe u
 namespace CategoryTheory.SimplicialSiteSituation
@@ -186,3 +187,4 @@ theorem sheafCompose_forget_map_componentRestrictionAbInverseImageIso_hom
 
 end CategoryTheory.SimplicialSiteSituation
 end
+end Stacks

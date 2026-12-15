@@ -16,6 +16,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-
 # Problem Description
@@ -942,3 +943,4 @@ theorem isPseudoCoherent_of_distinguished_three
   exact hback.ofIso (shiftShiftNeg T.obj₁ 1)
 
 end PseudoCoherence
+end Stacks

@@ -68,7 +68,7 @@ Nothing here defines a restriction along `X.homOfLE h`; the derived comparison i
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.Cohomology.ClosedSupportPerfect (nestedOpenOfLE restrictNestedIsoRestrict)
 open Stacks.Perfect.SupportedBiprodShift (restrictNestedIsoRestrict_hom_comp_ofRestrict)

@@ -58,31 +58,33 @@ Assuming merely that the two objects are isomorphic would not suffice.
 * [Stacks Project, Tag 08TC](https://stacks.math.columbia.edu/tag/08TC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u v' u'
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
-variable {D : Type u} [Category.{v} D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
+variable {D : Type u} [CategoryTheory.Category.{v} D] [CategoryTheory.Preadditive D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D]
 
 /-! ### Transport along an isomorphism of systems -/
 
 /-- A distinguished triangle whose two last objects are transported along an isomorphism that
 intertwines the middle maps stays distinguished. -/
-private theorem mk_comp_hom_mem_distTriang {C : Type*} [Category C] [Preadditive C]
-    [HasZeroObject C] [HasShift C ℤ] [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
+private theorem mk_comp_hom_mem_distTriang {C : Type*} [CategoryTheory.Category C] [CategoryTheory.Preadditive C]
+    [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [CategoryTheory.Pretriangulated C]
     {A B B' : C} (e : B ≅ B') {p : A ⟶ B} {f : B ⟶ B} {g : B' ⟶ B'} {δ : B ⟶ A⟦(1 : ℤ)⟧}
-    (hfg : f ≫ e.hom = e.hom ≫ g) (hδ : Triangle.mk p f δ ∈ distTriang C) :
-    Triangle.mk (p ≫ e.hom) g (e.inv ≫ δ) ∈ distTriang C :=
-  isomorphic_distinguished _ hδ _
-    (Triangle.isoMk _ _ (Iso.refl A) e.symm e.symm (by simp [Triangle.mk])
+    (hfg : f ≫ e.hom = e.hom ≫ g) (hδ : CategoryTheory.Pretriangulated.Triangle.mk p f δ ∈ distTriang C) :
+    CategoryTheory.Pretriangulated.Triangle.mk (p ≫ e.hom) g (e.inv ≫ δ) ∈ distTriang C :=
+  CategoryTheory.Pretriangulated.isomorphic_distinguished _ hδ _
+    (CategoryTheory.Pretriangulated.Triangle.isoMk _ _ (CategoryTheory.Iso.refl A) e.symm e.symm (by simp [CategoryTheory.Pretriangulated.Triangle.mk])
       (by
-        simpa [Triangle.mk] using (by rw [Iso.comp_inv_eq, Category.assoc, hfg,
-          Iso.inv_hom_id_assoc] : g ≫ e.inv = e.inv ≫ f)) (by simp [Triangle.mk]))
+        simpa [CategoryTheory.Pretriangulated.Triangle.mk] using (by rw [CategoryTheory.Iso.comp_inv_eq, CategoryTheory.Category.assoc, hfg,
+          CategoryTheory.Iso.inv_hom_id_assoc] : g ≫ e.inv = e.inv ≫ f)) (by simp [CategoryTheory.Pretriangulated.Triangle.mk]))
 
 /-- **Being a derived limit transports along an isomorphism of the limit object.** The triangle
 `K ⟶ ∏ Fₙ ⟶ ∏ Fₙ ⟶ K⟦1⟧` witnessing `K = R lim Fₙ` is isomorphic, by an isomorphism which is the
@@ -93,10 +95,10 @@ transports along an isomorphism of the *system*. -/
 theorem IsDerivedLimit.of_isoObj {F : ℕᵒᵖ ⥤ D} [HasProduct fun n : ℕ ↦ F.obj (op n)]
     {K K' : D} (e : K ≅ K') (hK : IsDerivedLimit F K) : IsDerivedLimit F K' := by
   obtain ⟨p, δ, hδ⟩ := hK
-  refine ⟨e.inv ≫ p, δ ≫ (shiftFunctor D (1 : ℤ)).map e.hom, ?_⟩
-  exact isomorphic_distinguished _ hδ _
-    (Triangle.isoMk _ _ e.symm (Iso.refl _) (Iso.refl _) (by simp [Triangle.mk])
-      (by simp [Triangle.mk]) (by simp [Triangle.mk]))
+  refine ⟨e.inv ≫ p, δ ≫ (CategoryTheory.shiftFunctor D (1 : ℤ)).map e.hom, ?_⟩
+  exact CategoryTheory.Pretriangulated.isomorphic_distinguished _ hδ _
+    (CategoryTheory.Pretriangulated.Triangle.isoMk _ _ e.symm (CategoryTheory.Iso.refl _) (CategoryTheory.Iso.refl _) (by simp [CategoryTheory.Pretriangulated.Triangle.mk])
+      (by simp [CategoryTheory.Pretriangulated.Triangle.mk]) (by simp [CategoryTheory.Pretriangulated.Triangle.mk]))
 
 /-- **Being a derived limit transports along an isomorphism of inverse systems.**  If `F ≅ G` as
 functors `ℕᵒᵖ ⥤ D` and `K = R lim Fₙ`, then `K = R lim Gₙ`.
@@ -107,23 +109,23 @@ one of the shape witnessing `K = R lim Gₙ`. -/
 theorem IsDerivedLimit.of_natIso {F G : ℕᵒᵖ ⥤ D}
     [HasProduct fun n : ℕ ↦ F.obj (op n)] [HasProduct fun n : ℕ ↦ G.obj (op n)]
     (c : F ≅ G) {K : D} (hK : IsDerivedLimit F K) : IsDerivedLimit G K := by
-  let c' : Discrete.functor (fun n : ℕ ↦ F.obj (op n)) ≅
-      Discrete.functor (fun n : ℕ ↦ G.obj (op n)) :=
-    Discrete.natIso fun n ↦ c.app (op n.as)
+  let c' : CategoryTheory.Discrete.functor (fun n : ℕ ↦ F.obj (op n)) ≅
+      CategoryTheory.Discrete.functor (fun n : ℕ ↦ G.obj (op n)) :=
+    CategoryTheory.Discrete.natIso fun n ↦ c.app (op n.as)
   let e := HasLimit.isoOfNatIso c'
   have he (n : ℕ) : e.hom ≫ Pi.π (fun n : ℕ ↦ G.obj (op n)) n =
       Pi.π (fun n : ℕ ↦ F.obj (op n)) n ≫ c.hom.app (op n) :=
     HasLimit.isoOfNatIso_hom_π c' ⟨n⟩
   let bF := Pi.lift fun n : ℕ ↦ Pi.π (fun n : ℕ ↦ F.obj (op n)) n -
-    Pi.π (fun n : ℕ ↦ F.obj (op n)) (n + 1) ≫ F.map (homOfLE (Nat.le_succ n)).op
+    Pi.π (fun n : ℕ ↦ F.obj (op n)) (n + 1) ≫ F.map (CategoryTheory.homOfLE (Nat.le_succ n)).op
   let bG := Pi.lift fun n : ℕ ↦ Pi.π (fun n : ℕ ↦ G.obj (op n)) n -
-    Pi.π (fun n : ℕ ↦ G.obj (op n)) (n + 1) ≫ G.map (homOfLE (Nat.le_succ n)).op
+    Pi.π (fun n : ℕ ↦ G.obj (op n)) (n + 1) ≫ G.map (CategoryTheory.homOfLE (Nat.le_succ n)).op
   have hb : bF ≫ e.hom = e.hom ≫ bG := by
     refine Pi.hom_ext _ _ fun n ↦ ?_
-    simp only [bF, bG, Category.assoc, he, Pi.lift_comp_π, Preadditive.comp_sub]
-    rw [← Category.assoc e.hom, he, Category.assoc,
-      ← c.hom.naturality (homOfLE (Nat.le_succ n)).op, ← Category.assoc, Pi.lift_comp_π,
-      Preadditive.sub_comp, Category.assoc]
+    simp only [bF, bG, CategoryTheory.Category.assoc, he, Pi.lift_comp_π, CategoryTheory.Preadditive.comp_sub]
+    rw [← CategoryTheory.Category.assoc e.hom, he, CategoryTheory.Category.assoc,
+      ← c.hom.naturality (CategoryTheory.homOfLE (Nat.le_succ n)).op, ← CategoryTheory.Category.assoc, Pi.lift_comp_π,
+      CategoryTheory.Preadditive.sub_comp, CategoryTheory.Category.assoc]
   obtain ⟨p, δ, hδ⟩ := hK
   exact ⟨p ≫ e.hom, e.inv ≫ δ, mk_comp_hom_mem_distTriang e hb hδ⟩
 
@@ -131,8 +133,8 @@ theorem IsDerivedLimit.of_natIso {F G : ℕᵒᵖ ⥤ D}
 
 section Contravariant
 
-variable {D' : Type u'} [Category.{v'} D'] [Preadditive D'] [HasZeroObject D'] [HasShift D' ℤ]
-  [∀ n : ℤ, (shiftFunctor D' n).Additive] [Pretriangulated D']
+variable {D' : Type u'} [CategoryTheory.Category.{v'} D'] [CategoryTheory.Preadditive D'] [HasZeroObject D'] [CategoryTheory.HasShift D' ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D' n).Additive] [CategoryTheory.Pretriangulated D']
 
 /-- **A contravariant functor carries a derived colimit datum to a derived limit presentation
 whose projections are named.**  Let `H : Dᵒᵖ ⥤ D'` be additive, let it carry every distinguished
@@ -152,43 +154,43 @@ in a far larger import closure; it is that predicate on the nose, so a consumer 
 `exact`. -/
 theorem exists_distTriang_pi_lift_map_coprojections (H : Dᵒᵖ ⥤ D') [H.Additive] (F : ℕ ⥤ D)
     [HasCoproduct F.obj] [HasProduct fun n : ℕ ↦ (F.op ⋙ H).obj (op n)]
-    (hH : ∀ T : Triangle D, T ∈ distTriang D →
+    (hH : ∀ T : CategoryTheory.Pretriangulated.Triangle D, T ∈ distTriang D →
       ∃ δ : H.obj (op T.obj₁) ⟶ (H.obj (op T.obj₃))⟦(1 : ℤ)⟧,
-        Triangle.mk (H.map T.mor₂.op) (H.map T.mor₁.op) δ ∈ distTriang D')
-    (hcomp : IsIso (Pi.lift (fun n : ℕ ↦ H.map (Sigma.ι F.obj n).op) :
+        CategoryTheory.Pretriangulated.Triangle.mk (H.map T.mor₂.op) (H.map T.mor₁.op) δ ∈ distTriang D')
+    (hcomp : CategoryTheory.IsIso (Pi.lift (fun n : ℕ ↦ H.map (Sigma.ι F.obj n).op) :
       H.obj (op (∐ F.obj)) ⟶ ∏ᶜ fun n : ℕ ↦ (F.op ⋙ H).obj (op n)))
     {K : D} {i : ∀ n : ℕ, F.obj n ⟶ K} {c : K ⟶ (∐ F.obj)⟦(1 : ℤ)⟧}
     (hK : IsHomotopyColimitWithCoprojections F K i c) :
     ∃ δ : (∏ᶜ fun n : ℕ ↦ (F.op ⋙ H).obj (op n)) ⟶ (H.obj (op K))⟦(1 : ℤ)⟧,
-      Triangle.mk (Pi.lift (fun n : ℕ ↦ H.map (i n).op) :
+      CategoryTheory.Pretriangulated.Triangle.mk (Pi.lift (fun n : ℕ ↦ H.map (i n).op) :
           H.obj (op K) ⟶ ∏ᶜ fun n : ℕ ↦ (F.op ⋙ H).obj (op n))
         (Pi.lift fun n : ℕ ↦ Pi.π (fun n : ℕ ↦ (F.op ⋙ H).obj (op n)) n -
           Pi.π (fun n : ℕ ↦ (F.op ⋙ H).obj (op n)) (n + 1) ≫
-            (F.op ⋙ H).map (homOfLE (Nat.le_succ n)).op) δ ∈ distTriang D' := by
+            (F.op ⋙ H).map (CategoryTheory.homOfLE (Nat.le_succ n)).op) δ ∈ distTriang D' := by
   obtain ⟨δ, hδ⟩ := hH _ hK.mem_distTriang
   let e : H.obj (op (∐ F.obj)) ≅ ∏ᶜ fun n : ℕ ↦ (F.op ⋙ H).obj (op n) :=
-    @asIso _ _ _ _ _ hcomp
+    @CategoryTheory.asIso _ _ _ _ _ hcomp
   have he (n : ℕ) :
       e.hom ≫ Pi.π (fun n : ℕ ↦ (F.op ⋙ H).obj (op n)) n = H.map (Sigma.ι F.obj n).op :=
     Pi.lift_comp_π _ _
   let d : ∐ F.obj ⟶ ∐ F.obj := Sigma.desc fun n ↦ Sigma.ι F.obj n -
-    F.map (homOfLE (Nat.le_succ n)) ≫ Sigma.ι F.obj (n + 1)
+    F.map (CategoryTheory.homOfLE (Nat.le_succ n)) ≫ Sigma.ι F.obj (n + 1)
   let b := Pi.lift fun n : ℕ ↦ Pi.π (fun n : ℕ ↦ (F.op ⋙ H).obj (op n)) n -
     Pi.π (fun n : ℕ ↦ (F.op ⋙ H).obj (op n)) (n + 1) ≫
-      (F.op ⋙ H).map (homOfLE (Nat.le_succ n)).op
+      (F.op ⋙ H).map (CategoryTheory.homOfLE (Nat.le_succ n)).op
   have hb : H.map d.op ≫ e.hom = e.hom ≫ b := by
     refine Pi.hom_ext _ _ fun n ↦ ?_
-    rw [Category.assoc, he, ← H.map_comp, ← op_comp]
+    rw [CategoryTheory.Category.assoc, he, ← H.map_comp, ← CategoryTheory.op_comp]
     dsimp only [d]
-    rw [Sigma.ι_comp_desc, op_sub, op_comp, H.map_sub, H.map_comp]
-    simp only [b, Category.assoc, Pi.lift_comp_π, Preadditive.comp_sub, he]
-    rw [← Category.assoc, he]
+    rw [Sigma.ι_comp_desc, CategoryTheory.op_sub, CategoryTheory.op_comp, H.map_sub, H.map_comp]
+    simp only [b, CategoryTheory.Category.assoc, Pi.lift_comp_π, CategoryTheory.Preadditive.comp_sub, he]
+    rw [← CategoryTheory.Category.assoc, he]
     rfl
   have hkey : (Pi.lift (fun n : ℕ ↦ H.map (i n).op) :
         H.obj (op K) ⟶ ∏ᶜ fun n : ℕ ↦ (F.op ⋙ H).obj (op n)) =
       H.map (Sigma.desc i).op ≫ e.hom := by
     refine Pi.hom_ext _ _ fun n ↦ ?_
-    rw [Pi.lift_comp_π, Category.assoc, he n, ← H.map_comp, ← op_comp, Sigma.ι_comp_desc]
+    rw [Pi.lift_comp_π, CategoryTheory.Category.assoc, he n, ← H.map_comp, ← CategoryTheory.op_comp, Sigma.ι_comp_desc]
   refine ⟨e.inv ≫ δ, ?_⟩
   rw [hkey]
   exact mk_comp_hom_mem_distTriang e hb hδ
@@ -207,10 +209,10 @@ is `CategoryTheory.Pretriangulated.exists_distTriang_pi_lift_map_coprojections` 
 projections forgotten. -/
 theorem isDerivedLimit_of_isHomotopyColimit (H : Dᵒᵖ ⥤ D') [H.Additive] (F : ℕ ⥤ D)
     [HasCoproduct F.obj] [HasProduct fun n : ℕ ↦ (F.op ⋙ H).obj (op n)]
-    (hH : ∀ T : Triangle D, T ∈ distTriang D →
+    (hH : ∀ T : CategoryTheory.Pretriangulated.Triangle D, T ∈ distTriang D →
       ∃ δ : H.obj (op T.obj₁) ⟶ (H.obj (op T.obj₃))⟦(1 : ℤ)⟧,
-        Triangle.mk (H.map T.mor₂.op) (H.map T.mor₁.op) δ ∈ distTriang D')
-    (hcomp : IsIso (Pi.lift (fun n : ℕ ↦ H.map (Sigma.ι F.obj n).op) :
+        CategoryTheory.Pretriangulated.Triangle.mk (H.map T.mor₂.op) (H.map T.mor₁.op) δ ∈ distTriang D')
+    (hcomp : CategoryTheory.IsIso (Pi.lift (fun n : ℕ ↦ H.map (Sigma.ι F.obj n).op) :
       H.obj (op (∐ F.obj)) ⟶ ∏ᶜ fun n : ℕ ↦ (F.op ⋙ H).obj (op n)))
     {K : D} (hK : IsHomotopyColimit F K) :
     IsDerivedLimit (F.op ⋙ H) (H.obj (op K)) := by
@@ -223,3 +225,4 @@ end Contravariant
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

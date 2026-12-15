@@ -27,15 +27,17 @@ sense of Stacks Definition 4.33.9 (2).
 * [Stacks Project, Tag 0CQJ](https://stacks.math.columbia.edu/tag/0CQJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space.FppfTorsors
+open scoped _root_.AlgebraicGeometry
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
   {B : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u} {hB : IsAlgebraicSpace 𝒞 S hS B}
   {G : GroupAlgebraicSpace 𝒞 S hS B hB}
 
@@ -44,14 +46,14 @@ the big fppf site of `S`: it lies over the site and preserves strongly cartesian
 @[stacks 04UT "the comparison functor is a 1-morphism of fibred categories"]
 theorem isFibredOneMorphism_comparison (hB : IsAlgebraicSpace 𝒞 S hS B)
     (G : GroupAlgebraicSpace 𝒞 S hS B hB) :
-    Functor.IsFibredOneMorphism (projection hB G) (SheafTorsors.projection G.obj)
+    CategoryTheory.Functor.IsFibredOneMorphism (projection hB G) (SheafTorsors.projection G.obj)
       (comparison hB G) where
   comp_eq := comparison_comp_projection hB G
   map_isStronglyCartesian := by
     intro R T f a b φ hφ
     have _ : (projection hB G).IsHomLift f φ := hφ.toIsHomLift
     have _ : (SheafTorsors.projection G.obj).IsHomLift f ((comparison hB G).map φ) :=
-      Functor.isHomLift_map_of_comp_eq (comparison_comp_projection hB G) f φ
+      CategoryTheory.Functor.isHomLift_map_of_comp_eq (comparison_comp_projection hB G) f φ
     exact (SheafTorsors.projection_isFiberedInGroupoids G.obj).isStronglyCartesian_homLift f
       ((comparison hB G).map φ)
 
@@ -63,3 +65,4 @@ add_to_stacks 0CQJ "the canonical functor G-Torsors ⥤ 𝒢/ℬ-Torsors"
 end AlgebraicGeometry.Space.FppfTorsors
 
 end
+end Stacks

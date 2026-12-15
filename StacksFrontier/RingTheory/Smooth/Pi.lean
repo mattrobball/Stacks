@@ -248,7 +248,7 @@ let `S = S' × S''` be a product of `R`-algebras. Then `S` is smooth over `R` if
 
 Each factor is the principal localization of `S` at one of the complementary idempotents
 `(1, 0)` and `(0, 1)`, which is why the equivalence holds; see the module docstring. -/
-public theorem Algebra.Smooth.prod_iff (R : Type*) [CommRing R] (S' : Type*) [CommRing S']
+public theorem _root_.Stacks.Algebra.Smooth.prod_iff (R : Type*) [CommRing R] (S' : Type*) [CommRing S']
     [Algebra R S'] (S'' : Type*) [CommRing S''] [Algebra R S''] :
     Algebra.Smooth R (S' × S'') ↔ Algebra.Smooth R S' ∧ Algebra.Smooth R S'' :=
     by apply Stacks.Smooth.BinaryProduct.solution
@@ -263,11 +263,11 @@ under `R`-algebra isomorphism (`Algebra.Smooth.of_equiv`). -/
 @[stacks 0GIF "The source's `S = S' × S''` is an arbitrary `R`-algebra `S` together with an
 `R`-algebra isomorphism `S ≃ₐ[R] S' × S''`, the product carrying the componentwise `Prod.algebra`
 structure; both directions are proved, and the three algebras may lie in different universes."]
-public theorem Algebra.Smooth.iff_of_algEquiv_prod (R : Type*) [CommRing R] (S : Type*)
+public theorem _root_.Stacks.Algebra.Smooth.iff_of_algEquiv_prod (R : Type*) [CommRing R] (S : Type*)
     [CommRing S] [Algebra R S] (S' : Type*) [CommRing S'] [Algebra R S'] (S'' : Type*)
     [CommRing S''] [Algebra R S''] (e : S ≃ₐ[R] S' × S'') :
     Algebra.Smooth R S ↔ Algebra.Smooth R S' ∧ Algebra.Smooth R S'' := by
-  rw [← Algebra.Smooth.prod_iff]
+  rw [← Stacks.Algebra.Smooth.prod_iff]
   exact ⟨fun _ ↦ .of_equiv e, fun _ ↦ .of_equiv e.symm⟩
 
 end

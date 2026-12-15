@@ -17,19 +17,21 @@ continuous lift `B → A_k^∧` at a stage.
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Artin.LimitStages
+open scoped _root_.AlgebraicGeometry
 
 open Space FormalSpace FormalDictionary FormalRing ContractionSituation
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance]
   AlgebraicGeometry.Artin.FormalDictionary.instTopologicalSpaceAdicCompletion
@@ -72,15 +74,15 @@ variable {c : ContractionSituation B S hS} {I : Type u} [Category.{u} I] [IsCofi
   {D : I ⥤ LocallyNoetherianOver B S hS} {κ : Cone D} {ξ : Triple c κ.pt.obj}
   {w : CompatibilityWitness c κ.pt.obj ξ.Z ξ.u ξ.xhat} {k₀ : I}
   (hκ : IsLimit ((LocallyNoetherianOver.toScheme B S hS).mapCone κ))
-  [hD : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj j).obj)]
-  [hpt : IsAffine ((BigFppfOver.toScheme B S hS).obj κ.pt.obj)]
+  [hD : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj j).obj)]
+  [hpt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj κ.pt.obj)]
   (W : StageWitness c κ ξ w k₀)
   {I₀ : Ideal Γ((BigFppfOver.toScheme B S hS).obj (D.obj k₀).obj, ⊤)}
   (hZI₀ : ∀ x, x ∈ W.Z ↔ Space.pointsToScheme B S hS (D.obj k₀).obj x ∈
     ((BigFppfOver.toScheme B S hS).obj (D.obj k₀).obj).zeroLocus
       (I₀ : Set Γ((BigFppfOver.toScheme B S hS).obj (D.obj k₀).obj, ⊤)))
-  (O : S.Opens) [IsAffine (O : Scheme.{u})] (hOC : B.Contains (O : Scheme.{u}))
-  (f₀ : (BigFppfOver.toScheme B S hS).obj (D.obj k₀).obj ⟶ (O : Scheme.{u}))
+  (O : S.Opens) [AlgebraicGeometry.IsAffine (O : AlgebraicGeometry.Scheme.{u})] (hOC : B.Contains (O : AlgebraicGeometry.Scheme.{u}))
+  (f₀ : (BigFppfOver.toScheme B S hS).obj (D.obj k₀).obj ⟶ (O : AlgebraicGeometry.Scheme.{u}))
   (hf₀ : f₀ ≫ O.ι = (D.obj k₀).obj.hom.hom)
 
 /-! ### The inputs of the lifting argument for the descended system -/
@@ -252,10 +254,10 @@ section OverO
 
 /-- `V_k ⟶ O`. -/
 abbrev stageToOpen' (k : Over k₀) : (BigFppfOver.toScheme B S hS).obj (D.obj k.left).obj ⟶
-    (O : Scheme.{u}) :=
+    (O : AlgebraicGeometry.Scheme.{u}) :=
   (BigFppfOver.toScheme B S hS).map (D.map k.hom).hom ≫ f₀
 
-omit [IsCofiltered I] hD [IsAffine (O : Scheme.{u})] in
+omit [IsCofiltered I] hD [AlgebraicGeometry.IsAffine (O : AlgebraicGeometry.Scheme.{u})] in
 include hf₀ in
 /-- `V_k ⟶ O ⟶ S` is the structure morphism of `V_k`. -/
 theorem stageToOpen'_ι (k : Over k₀) :
@@ -264,34 +266,34 @@ theorem stageToOpen'_ι (k : Over k₀) :
   exact congrArg (fun k => k.hom) (Over.w (D.map k.hom).hom)
 
 /-- `V ⟶ O`. -/
-abbrev limitToOpen : (BigFppfOver.toScheme B S hS).obj κ.pt.obj ⟶ (O : Scheme.{u}) :=
+abbrev limitToOpen : (BigFppfOver.toScheme B S hS).obj κ.pt.obj ⟶ (O : AlgebraicGeometry.Scheme.{u}) :=
   (BigFppfOver.toScheme B S hS).map (κ.π.app k₀).hom ≫ f₀
 
-omit [IsCofiltered I] hD hpt [IsAffine (O : Scheme.{u})] in
+omit [IsCofiltered I] hD hpt [AlgebraicGeometry.IsAffine (O : AlgebraicGeometry.Scheme.{u})] in
 include hf₀ in
 /-- `V ⟶ O ⟶ S` is the structure morphism of `V`. -/
 theorem limitToOpen_ι : limitToOpen (κ := κ) O f₀ ≫ O.ι = κ.pt.obj.hom.hom := by
   rw [Category.assoc, hf₀]
   exact congrArg (fun k => k.hom) (Over.w (κ.π.app k₀).hom)
 
-omit [IsCofiltered I] hD [IsAffine (O : Scheme.{u})] in
+omit [IsCofiltered I] hD [AlgebraicGeometry.IsAffine (O : AlgebraicGeometry.Scheme.{u})] in
 /-- The transition maps of the system `k ↦ Γ(V_k)` are compatible with the maps from `Γ(O)`. -/
-theorem res_stageToOpen' {k k' : Over k₀} (f : k' ⟶ k) (r : Γ((O : Scheme.{u}), ⊤)) :
+theorem res_stageToOpen' {k k' : Over k₀} (f : k' ⟶ k) (r : Γ((O : AlgebraicGeometry.Scheme.{u}), ⊤)) :
     res D f ((stageToOpen' O f₀ k).appTop.hom r) = (stageToOpen' O f₀ k').appTop.hom r := by
   have e : (BigFppfOver.toScheme B S hS).map (D.map f.left).hom ≫ stageToOpen' O f₀ k =
       stageToOpen' O f₀ k' := by
     rw [stageToOpen', stageToOpen', ← Category.assoc, ← Functor.map_comp, map_left_hom_comp]
-  rw [← e, Scheme.Hom.comp_appTop]
+  rw [← e, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   rfl
 
-omit [IsCofiltered I] hD hpt [IsAffine (O : Scheme.{u})] in
+omit [IsCofiltered I] hD hpt [AlgebraicGeometry.IsAffine (O : AlgebraicGeometry.Scheme.{u})] in
 /-- The maps `Γ(V_k) → Γ(V)` are compatible with the maps from `Γ(O)`. -/
-theorem resL_stageToOpen' (k : Over k₀) (r : Γ((O : Scheme.{u}), ⊤)) :
+theorem resL_stageToOpen' (k : Over k₀) (r : Γ((O : AlgebraicGeometry.Scheme.{u}), ⊤)) :
     resL κ k ((stageToOpen' O f₀ k).appTop.hom r) = (limitToOpen (κ := κ) O f₀).appTop.hom r := by
   have e : (BigFppfOver.toScheme B S hS).map (κ.π.app k.left).hom ≫ stageToOpen' O f₀ k =
       limitToOpen (κ := κ) O f₀ := by
     rw [stageToOpen', limitToOpen, ← Category.assoc, ← Functor.map_comp, cone_π_hom_comp]
-  rw [← e, Scheme.Hom.comp_appTop]
+  rw [← e, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   rfl
 
 end OverO
@@ -303,10 +305,10 @@ variable {W₀ : FormalSpace.FppfSheaf B S hS}
   {Bt : Type u} [CommRing Bt] [TopologicalSpace Bt] [IsTopologicalRing Bt]
   [IsLinearTopology Bt Bt] (hB : TopologicalRing.IsWeaklyAdmissible Bt)
   {DB : FormalSpace.QuotientSystem B S hS Bt} (e : W₀ ≅ FormalSpace.formalSpectrum DB)
-  (ρ : Γ((O : Scheme.{u}), ⊤) →+* Bt)
+  (ρ : Γ((O : AlgebraicGeometry.Scheme.{u}), ⊤) →+* Bt)
   (hρ : ∀ J : { J : Ideal Bt // TopologicalRing.IsWeakIdealOfDefinition J },
-    DB.overS J = Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk J.val).comp ρ)) ≫
-      (O : Scheme.{u}).isoSpec.inv ≫ O.ι)
+    DB.overS J = AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk J.val).comp ρ)) ≫
+      (O : AlgebraicGeometry.Scheme.{u}).isoSpec.inv ≫ O.ι)
   {x₀ : Space.completionSheaf B S hS (yoneda.obj κ.pt.obj) ξ.Z ⟶ W₀}
   (hℓ : Space.completionSheafRestrict B S hS W.a _ _ W.toStageModel.subset_preimage_preimage ≫ ℓ =
       Space.completionSheafRestrict B S hS w.p _ ξ.Z (fun _ h => h) ≫ x₀)
@@ -320,7 +322,7 @@ def limitPhi : Bt →+* limitCompletion (κ := κ) I₀ :=
 omit [IsCofiltered I] hD in
 include hρ hf₀ in
 /-- The image in `A^∧` of an element `r` of `Γ(O)`, through `A_k^∧`, is `φ (ρ r)`. -/
-theorem completionToLimit_algebraMap_stageToOpen' (k : Over k₀) (r : Γ((O : Scheme.{u}), ⊤)) :
+theorem completionToLimit_algebraMap_stageToOpen' (k : Over k₀) (r : Γ((O : AlgebraicGeometry.Scheme.{u}), ⊤)) :
     (completionToLimit (κ := κ) I₀ k).hom
         (ULift.up (algebraMap _ _ ((stageToOpen' O f₀ k).appTop.hom r))) =
       limitPhi W hZI₀ hB e (x₀ := x₀) (ρ r) := by
@@ -336,7 +338,7 @@ include hρ hf₀ hOC in
 /-- The image in `C_k^∧` of an element `r` of `Γ(O)`, through `A_k^∧`, is the transport of
 `ψ (ρ r)` along `k ⟶ topStage k₀`. -/
 theorem alpha_algebraMap_stageToOpen' {k : Over k₀} (f : k ⟶ topStage k₀)
-    (r : Γ((O : Scheme.{u}), ⊤)) :
+    (r : Γ((O : AlgebraicGeometry.Scheme.{u}), ⊤)) :
     stageAlpha W hZI₀ k (algebraMap _ _ ((stageToOpen' O f₀ k).appTop.hom r)) =
       towerRingMap (D.map f.left).hom (stageIdeal_map_le I₀ f) (stageQ W (topStage k₀))
         (stageQ W k) (stageHom W f) (stageHom_q W f)
@@ -365,7 +367,7 @@ def stagePsiSys : Bt →+* (towerSystem W I₀).obj (op (topStage k₀)) :=
 omit [IsCofiltered I] in
 include hρ hf₀ hOC in
 /-- **The elements of `R` are liftable at every stage**: `φ` and `ψ` are `R`-linear. -/
-theorem isGoodAt_ρ {k : Over k₀} (f : k ⟶ topStage k₀) (r : Γ((O : Scheme.{u}), ⊤)) :
+theorem isGoodAt_ρ {k : Over k₀} (f : k ⟶ topStage k₀) (r : Γ((O : AlgebraicGeometry.Scheme.{u}), ⊤)) :
     StageLift.IsGoodAt (alphaSystem W hZI₀) (completionToLimit (κ := κ) I₀)
       (limitPhi W hZI₀ hB e (x₀ := x₀)) (stagePsiSys W hZI₀ ℓ hB e) f (ρ r) :=
   ⟨ULift.up (algebraMap _ _ ((stageToOpen' O f₀ k).appTop.hom r)),
@@ -464,3 +466,4 @@ end Lift
 end AlgebraicGeometry.Artin.LimitStages
 
 end
+end Stacks

@@ -59,12 +59,14 @@ same declaration.
 * [The Stacks Project, Lemma 36.22.9 (0E23)](https://stacks.math.columbia.edu/tag/0E23)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces Stacks.Cohomology.DerivedBaseChange
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -73,41 +75,42 @@ attribute [local instance] HasDerivedCategory.standard
 /-! ### Restriction to an open subscheme as a derived pullback -/
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- Restriction to an open subscheme is isomorphic to the derived pullback along the open
 immersion. -/
-public def derivedRestrictIsoDerivedPullback {W Z : Scheme.{u}} (j : W ⟶ Z)
-    [IsOpenImmersion j] :
-    (restrictFunctor j).mapDerivedCategory ≅ derivedPullback j.toLRSHom.toShHom := by
-  letI : (pullback j).Additive := Functor.additive_of_iso (restrictFunctorIsoPullback j)
-  letI : PreservesFiniteLimits (pullback j) :=
-    preservesFiniteLimits_of_natIso (restrictFunctorIsoPullback j)
-  letI : PreservesFiniteColimits (pullback j) :=
-    preservesFiniteColimits_of_natIso (restrictFunctorIsoPullback j)
+public def derivedRestrictIsoDerivedPullback {W Z : AlgebraicGeometry.Scheme.{u}} (j : W ⟶ Z)
+    [AlgebraicGeometry.IsOpenImmersion j] :
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory ≅ derivedPullback j.toLRSHom.toShHom := by
+  letI : (AlgebraicGeometry.Scheme.Modules.pullback j).Additive := Functor.additive_of_iso (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback j)
+  letI : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback j) :=
+    preservesFiniteLimits_of_natIso (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback j)
+  letI : PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pullback j) :=
+    preservesFiniteColimits_of_natIso (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback j)
   letI : PreservesFiniteLimits
       (RingedSpaceModuleAdjunction.modulePullback j.toLRSHom.toShHom) := by
-    change PreservesFiniteLimits (pullback j); infer_instance
+    change PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback j); infer_instance
   letI : PreservesFiniteColimits
       (RingedSpaceModuleAdjunction.modulePullback j.toLRSHom.toShHom) := by
-    change PreservesFiniteColimits (pullback j); infer_instance
+    change PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pullback j); infer_instance
   exact Stacks.Cohomology.PerfectComplexTriangles.mapDerivedCategoryIsoOfNatIso
-      (restrictFunctor j) (pullback j) (restrictFunctorIsoPullback j) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor j) (AlgebraicGeometry.Scheme.Modules.pullback j) (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback j) ≪≫
     (AlgebraicGeometry.SpecField.derivedPullbackMapDerivedIso j.toLRSHom.toShHom).symm
 
 /-- For a commutative square `j ≫ p = v ≫ u` of morphisms of schemes with `j` and `u` open
 immersions, the restriction along `j` of the derived pullback along `p` is the derived pullback
 along `v` of the restriction along `u`. -/
-public def openRestrictionDerivedPullbackIso {X' X U W : Scheme.{u}}
+public def openRestrictionDerivedPullbackIso {X' X U W : AlgebraicGeometry.Scheme.{u}}
     (j : W ⟶ X') (p : X' ⟶ X) (u₀ : U ⟶ X) (v : W ⟶ U)
-    [IsOpenImmersion j] [IsOpenImmersion u₀] (h : j ≫ p = v ≫ u₀)
+    [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsOpenImmersion u₀] (h : j ≫ p = v ≫ u₀)
     (E : DerivedCategory X.Modules) :
-    (restrictFunctor j).mapDerivedCategory.obj
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj
         ((derivedPullback p.toLRSHom.toShHom).obj E) ≅
       (derivedPullback v.toLRSHom.toShHom).obj
-        ((restrictFunctor u₀).mapDerivedCategory.obj E) :=
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor u₀).mapDerivedCategory.obj E) :=
   have hs : j.toLRSHom.toShHom ≫ p.toLRSHom.toShHom =
       v.toLRSHom.toShHom ≫ u₀.toLRSHom.toShHom := by
-    simpa only [Scheme.Hom.comp_toLRSHom, LocallyRingedSpace.comp_toShHom] using
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_toLRSHom, AlgebraicGeometry.LocallyRingedSpace.comp_toShHom] using
       congrArg (fun k : W ⟶ X => k.toLRSHom.toShHom) h
   (derivedRestrictIsoDerivedPullback j).app _ ≪≫
     (Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical
@@ -135,8 +138,8 @@ with `i` a closed immersion and `Z` and `X'` Tor independent over `X`, the canon
 change map `Lf^*(Ri_*K) ⟶ Ri'_*(Lg^*K)` of Stacks 08HY is invertible for every `K` in
 `D(𝒪_Z)`. -/
 public abbrev DerivedBaseChangeIsoOfTorIndependent : Prop :=
-  ∀ {Z' X' Z X : Scheme.{u}} {i' : Z' ⟶ X'} {g : Z' ⟶ Z} {f : X' ⟶ X} {i : Z ⟶ X}
-    (sq : IsPullback i' g f i), IsClosedImmersion i → TorIndependent i f →
+  ∀ {Z' X' Z X : AlgebraicGeometry.Scheme.{u}} {i' : Z' ⟶ X'} {g : Z' ⟶ Z} {f : X' ⟶ X} {i : Z ⟶ X}
+    (sq : IsPullback i' g f i), AlgebraicGeometry.IsClosedImmersion i → TorIndependent i f →
     ∀ K : DerivedCategory Z.Modules,
       IsIso (derivedBaseChangeMap g.toLRSHom.toShHom i'.toLRSHom.toShHom
         i.toLRSHom.toShHom f.toLRSHom.toShHom
@@ -153,15 +156,15 @@ public theorem derivedBaseChangeIsoOfTorIndependent :
 /-- For every closed immersion `i : U ⟶ 𝔸ⁿ_V` of an affine open `U ⊆ f⁻¹(V)` of `X` into affine
 space over an affine open `V` of `S` factoring `f|_U`, and every affine open `V' ⊆ g⁻¹(V)` of `S'`,
 the schemes `U` and `𝔸ⁿ_{V'}` are Tor independent over `𝔸ⁿ_V`. -/
-public abbrev Scheme.Hom.ChartTorIndependence {X S S' : Scheme.{u}} (f : X ⟶ S)
+public abbrev Scheme.Hom.ChartTorIndependence {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (g : S' ⟶ S) : Prop :=
   ∀ (V : S.affineOpens) (V' : S'.affineOpens) (hV' : V'.val ≤ g ⁻¹ᵁ V.val) (U : X.affineOpens)
     (hUV : U.val ≤ f ⁻¹ᵁ V.val) (n : ℕ)
-    (i : (U.val : Scheme.{u}) ⟶ 𝔸(ULift.{u} (Fin n); (V.val : Scheme.{u}))),
-    IsClosedImmersion i →
-      i ≫ 𝔸(ULift.{u} (Fin n); (V.val : Scheme.{u})) ↘ (V.val : Scheme.{u}) =
+    (i : (U.val : AlgebraicGeometry.Scheme.{u}) ⟶ 𝔸(ULift.{u} (Fin n); (V.val : AlgebraicGeometry.Scheme.{u}))),
+    AlgebraicGeometry.IsClosedImmersion i →
+      i ≫ 𝔸(ULift.{u} (Fin n); (V.val : AlgebraicGeometry.Scheme.{u})) ↘ (V.val : AlgebraicGeometry.Scheme.{u}) =
         f.resLE V.val U.val hUV →
-        TorIndependent i (AffineSpace.map (ULift.{u} (Fin n)) (g.resLE V.val V'.val hV'))
+        TorIndependent i (AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n)) (g.resLE V.val V'.val hV'))
 
 /-! ### Base change of a chart -/
 
@@ -169,45 +172,46 @@ public abbrev Scheme.Hom.ChartTorIndependence {X S S' : Scheme.{u}} (f : X ⟶ S
 `V` factoring `f|_U`. The open `W = p_X⁻¹(U) ⊓ p_{S'}⁻¹(V')` of `X ×_S S'` carries a closed
 immersion into `𝔸ⁿ_{V'}` over `V'` factoring the second projection restricted to `W`, and the
 resulting square over `𝔸ⁿ_V` is cartesian. -/
-public theorem exists_isClosedImmersion_baseChange_affineSpace {X S S' : Scheme.{u}}
+public theorem exists_isClosedImmersion_baseChange_affineSpace {X S S' : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : S' ⟶ S) {U : X.Opens} {V : S.Opens} {V' : S'.Opens}
     (hUV : U ≤ f ⁻¹ᵁ V) (hV' : V' ≤ g ⁻¹ᵁ V) (ι : Type u)
-    (i : U.toScheme ⟶ 𝔸(ι; V.toScheme)) [IsClosedImmersion i]
+    (i : U.toScheme ⟶ 𝔸(ι; V.toScheme)) [AlgebraicGeometry.IsClosedImmersion i]
     (hif : i ≫ 𝔸(ι; V.toScheme) ↘ V.toScheme = f.resLE V U hUV) :
-    ∃ e : (pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V' : (pullback f g).Opens).toScheme ⟶
+    ∃ e : (pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V' : (Limits.pullback f g).Opens).toScheme ⟶
         𝔸(ι; V'.toScheme),
-      IsClosedImmersion e ∧
+      AlgebraicGeometry.IsClosedImmersion e ∧
         e ≫ 𝔸(ι; V'.toScheme) ↘ V'.toScheme =
           (pullback.snd f g).resLE V' _ inf_le_right ∧
         IsPullback ((pullback.fst f g).resLE U _ inf_le_left) e i
-          (AffineSpace.map ι (g.resLE V V' hV')) := by
-  set W : (pullback f g).Opens := pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V' with hW
+          (AlgebraicGeometry.AffineSpace.map ι (g.resLE V V' hV')) := by
+  set W : (Limits.pullback f g).Opens := pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V' with hW
   set wU := (pullback.fst f g).resLE U W inf_le_left with hwU
   set wV := (pullback.snd f g).resLE V' W inf_le_right with hwV
   set q := g.resLE V V' hV' with hq
   set pA := 𝔸(ι; V.toScheme) ↘ V.toScheme with hpA
   have hWpb : IsPullback wU wV (f.resLE V U hUV) q :=
-    Scheme.Hom.isPullback_resLE (IsPullback.of_hasPullback f g) hV' hUV rfl
-  have hSpace : IsPullback (AffineSpace.map ι q) (𝔸(ι; V'.toScheme) ↘ V'.toScheme) pA q :=
-    AffineSpace.isPullback_map (n := ι) q
+    AlgebraicGeometry.Scheme.Hom.isPullback_resLE (IsPullback.of_hasPullback f g) hV' hUV rfl
+  have hSpace : IsPullback (AlgebraicGeometry.AffineSpace.map ι q) (𝔸(ι; V'.toScheme) ↘ V'.toScheme) pA q :=
+    AlgebraicGeometry.AffineSpace.isPullback_map (n := ι) q
   have hpbA : IsPullback (pullback.fst pA q) (pullback.snd pA q) pA q :=
     IsPullback.of_hasPullback pA q
   have hcomm : (wU ≫ i) ≫ pA = wV ≫ q := by rw [Category.assoc, hif]; exact hWpb.w
-  set b : W.toScheme ⟶ pullback pA q := hpbA.lift (wU ≫ i) wV hcomm with hb
+  set b : W.toScheme ⟶ Limits.pullback pA q := hpbA.lift (wU ≫ i) wV hcomm with hb
   have hpbChart : IsPullback wU b i (pullback.fst pA q) := by
     rw [hb]
     exact IsPullback.of_bot' (by simpa only [hif] using hWpb) hpbA
-  have hSq : IsPullback wU (b ≫ hSpace.isoPullback.inv) i (AffineSpace.map ι q) := by
+  have hSq : IsPullback wU (b ≫ hSpace.isoPullback.inv) i (AlgebraicGeometry.AffineSpace.map ι q) := by
     refine hpbChart.of_iso (Iso.refl _) (Iso.refl _) hSpace.isoPullback.symm (Iso.refl _)
       ?_ ?_ ?_ ?_ <;> simp [hSpace.isoPullback_inv_fst]
   refine ⟨b ≫ hSpace.isoPullback.inv,
-    MorphismProperty.of_isPullback hSq ‹IsClosedImmersion i›, ?_, hSq⟩
+    MorphismProperty.of_isPullback hSq ‹AlgebraicGeometry.IsClosedImmersion i›, ?_, hSq⟩
   rw [Category.assoc, hSpace.isoPullback_inv_snd, hb]
   exact hpbA.lift_snd _ _ _
 
 /-! ### Base change of the local condition -/
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- Let
 
@@ -221,9 +225,9 @@ be a commutative square with `i` and `e` closed immersions, and let `F` be an ob
 whose derived pushforward along `i` is `m`-pseudo-coherent. If the canonical derived base change
 map is invertible at `F`, then the derived pushforward along `e` of `Lw_U^*F` is
 `m`-pseudo-coherent. -/
-public theorem isPseudoCoherentFromAfterPushforward_baseChange {U W P P' : Scheme.{u}}
+public theorem isPseudoCoherentFromAfterPushforward_baseChange {U W P P' : AlgebraicGeometry.Scheme.{u}}
     (i : U ⟶ P) (e : W ⟶ P') (wU : W ⟶ U) (q : P' ⟶ P)
-    [IsClosedImmersion i] [IsClosedImmersion e] (F : DerivedCategory U.Modules) (m : ℤ)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsClosedImmersion e] (F : DerivedCategory U.Modules) (m : ℤ)
     (hsq : wU.toLRSHom.toShHom ≫ i.toLRSHom.toShHom =
       e.toLRSHom.toShHom ≫ q.toLRSHom.toShHom)
     (hF : IsPseudoCoherentFromAfterPushforward i F m)
@@ -259,36 +263,36 @@ and `S'` are Tor independent over `S` at the affine-space charts
 (`AlgebraicGeometry.Scheme.Hom.ChartTorIndependence`). Then the derived pullback of `E` to
 `X ×_S S'` is `m`-pseudo-coherent relative to `S'`. -/
 public theorem Scheme.Hom.isPseudoCoherentFrom_derivedPullback_of_torIndependentCharts
-    {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) [LocallyOfFiniteType f]
+    {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (E : DerivedCategory X.Modules) (m : ℤ)
-    (hchart : f.ChartTorIndependence g) (hE : f.IsPseudoCoherentFrom E m) :
-    (pullback.snd f g).IsPseudoCoherentFrom
-      ((derivedPullback (pullback.fst f g).toLRSHom.toShHom).obj E) m := by
+    (hchart : (ChartTorIndependence f g)) (hE : (IsPseudoCoherentFrom f E m)) :
+    (IsPseudoCoherentFrom (pullback.snd f g)
+      ((derivedPullback (pullback.fst f g).toLRSHom.toShHom).obj E) m) := by
   classical
   refine ⟨Σ V : S.affineOpens, {V' : S'.affineOpens // V'.val ≤ g ⁻¹ᵁ V.val}, fun a => a.2.val,
     ?_, fun a => ?_⟩
   · refine le_antisymm le_top fun y _ => ?_
     obtain ⟨V₀, hV₀, hyV₀, -⟩ :=
-      exists_isAffineOpen_mem_and_subset (X := S) (x := g.base y) (U := (⊤ : S.Opens)) trivial
+      AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := S) (x := g.base y) (U := (⊤ : S.Opens)) trivial
     obtain ⟨V'₀, hV'₀, hyV'₀, hV'sub⟩ :=
-      exists_isAffineOpen_mem_and_subset (X := S') (x := y) (U := g ⁻¹ᵁ V₀) hyV₀
+      AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := S') (x := y) (U := g ⁻¹ᵁ V₀) hyV₀
     exact Opens.mem_iSup.mpr ⟨⟨⟨V₀, hV₀⟩, ⟨⟨V'₀, hV'₀⟩, hV'sub⟩⟩, hyV'₀⟩
   · set V : S.affineOpens := a.1 with hV
     set V' : S'.affineOpens := a.2.val with hV'def
     have hV' : V'.val ≤ g ⁻¹ᵁ V.val := a.2.property
-    have : IsAffine (V.val : Scheme.{u}) := V.property
-    have : IsAffine (V'.val : Scheme.{u}) := V'.property
+    have : AlgebraicGeometry.IsAffine (V.val : AlgebraicGeometry.Scheme.{u}) := V.property
+    have : AlgebraicGeometry.IsAffine (V'.val : AlgebraicGeometry.Scheme.{u}) := V'.property
     refine ⟨{U : X.affineOpens // U.val ≤ f ⁻¹ᵁ V.val},
       fun p => ⟨pullback.fst f g ⁻¹ᵁ p.val.val ⊓ pullback.snd f g ⁻¹ᵁ V'.val,
-        have : IsAffine (p.val.val : Scheme.{u}) := p.val.property
+        have : AlgebraicGeometry.IsAffine (p.val.val : AlgebraicGeometry.Scheme.{u}) := p.val.property
         isAffineOpen_inf_preimage f g p.property hV'⟩, ?_, fun p => ?_⟩
     · refine le_antisymm (iSup_le fun p => inf_le_right) fun z hz => ?_
       have hxy : f.base ((pullback.fst f g).base z) = g.base ((pullback.snd f g).base z) := by
-        simpa [Scheme.Hom.comp_base] using
-          congrArg (fun k : pullback f g ⟶ S => k.base z) (pullback.condition (f := f) (g := g))
+        simpa [AlgebraicGeometry.Scheme.Hom.comp_base] using
+          congrArg (fun k : Limits.pullback f g ⟶ S => k.base z) (pullback.condition (f := f) (g := g))
       have hfxV : f.base ((pullback.fst f g).base z) ∈ V.val := hxy ▸ hV' hz
       obtain ⟨U₀, hU₀, hzU₀, hU₀sub⟩ :=
-        exists_isAffineOpen_mem_and_subset (X := X) (x := (pullback.fst f g).base z)
+        AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (x := (pullback.fst f g).base z)
           (U := f ⁻¹ᵁ V.val) hfxV
       exact Opens.mem_iSup.mpr ⟨⟨⟨U₀, hU₀⟩, hU₀sub⟩, ⟨hzU₀, hz⟩⟩
     · obtain ⟨n, i, hi, hio, hafter⟩ :=
@@ -297,16 +301,17 @@ public theorem Scheme.Hom.isPseudoCoherentFrom_derivedPullback_of_torIndependent
         exists_isClosedImmersion_baseChange_affineSpace f g p.property hV' (ULift.{u} (Fin n)) i hio
       have hTorChart := hchart V V' hV' p.val p.property n i hi hio
       have hbase := Scheme.Modules.isPseudoCoherentFromAfterPushforward_baseChange i e
-        ((pullback.fst f g).resLE p.val.val _ inf_le_left) (AffineSpace.map (ULift.{u} (Fin n))
+        ((pullback.fst f g).resLE p.val.val _ inf_le_left) (AlgebraicGeometry.AffineSpace.map (ULift.{u} (Fin n))
           (g.resLE V.val V'.val hV')) _ m
         (Stacks.Cohomology.ClosedImmersionBaseChange.comp_toShHom_of_isPullback hSq.flip)
         hafter (derivedBaseChangeIsoOfTorIndependent hSq.flip hi hTorChart _)
       refine ⟨inf_le_right, n, e, he, hebase, hbase.of_iso e ?_⟩
       exact (Scheme.Modules.openRestrictionDerivedPullbackIso
-        (pullback.fst f g ⁻¹ᵁ p.val.val ⊓ pullback.snd f g ⁻¹ᵁ V'.val : (pullback f g).Opens).ι
+        (pullback.fst f g ⁻¹ᵁ p.val.val ⊓ pullback.snd f g ⁻¹ᵁ V'.val : (Limits.pullback f g).Opens).ι
         (pullback.fst f g) p.val.val.ι ((pullback.fst f g).resLE p.val.val _ inf_le_left)
-        (Scheme.Hom.resLE_comp_ι (pullback.fst f g) inf_le_left).symm E).symm
+        (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι (pullback.fst f g) inf_le_left).symm E).symm
 
 end AlgebraicGeometry
 
 end
+end Stacks

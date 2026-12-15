@@ -29,15 +29,17 @@ passes from a composite to its second factor.
 * [Stacks Project, Tag 06PN](https://stacks.math.columbia.edu/tag/06PN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS}
 
@@ -62,7 +64,7 @@ surjective 1-morphism `g : 𝒵 ⟶ 𝒴`: if some 2-commutative square over the
 surjective first projection, then `f` is surjective. -/
 @[stacks 06PM, sga "1 VIII 3.1" "f' surj => f surj"]
 theorem isSurjective_of_isSurjective_twoCommSq_fst {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴}
-    (P : Bicategory.TwoCommSq g f) (hg : IsSurjective B S hS g)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hg : IsSurjective B S hS g)
     (hfst : IsSurjective B S hS P.fst) : IsSurjective B S hS f := by
   intro y
   obtain ⟨z, hz⟩ := hg y
@@ -76,3 +78,4 @@ theorem isSurjective_of_isSurjective_twoCommSq_fst {g : 𝒵 ⟶ 𝒴} {f : 𝒳
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

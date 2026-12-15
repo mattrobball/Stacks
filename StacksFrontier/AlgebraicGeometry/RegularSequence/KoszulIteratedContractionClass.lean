@@ -150,9 +150,9 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify J AddCommGrpCat.{w}]
   {ι : Type w} [DecidableEq ι] [Finite ι]
   {A : SheafOfModules.TensorExteriorSymmetricAlgebras J
-    (SheafOfModules.free (R := toRingCat J Osharp) ι)}
-  {g : SheafOfModules.free (R := toRingCat J Osharp) ι ⟶
-    SheafOfModules.unit (toRingCat J Osharp)} (K : KoszulChainData A g)
+    (SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι)}
+  {g : SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι ⟶
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp)} (K : KoszulChainData A g)
 
 /-- **The one-fold composite of coordinate contractions is a single contraction**, with no
 transport: the empty composite that the recursion of `tupleCoordKoszulDOf` ends with is a
@@ -228,7 +228,7 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
   {A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
     (koszulFreeSheaf Rc r)}
   {φ : koszulFreeSheaf Rc r ⟶
-    SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Rc)}
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc)}
   (K : KoszulChainData.{u, u, u} A φ)
 
 /-- **The `i`-fold composite of the contraction sections**, as a degree-`i` local section of
@@ -239,7 +239,7 @@ noncomputable def iteratedContractionSection :
       ((endComplex Rc (cochain Rc K)).X ((i + 1 : ℕ) : ℤ)).val.obj (op U)
   | 0 => fun f U => contractionSection Rc K (f 0) U
   | i + 1 => fun f U =>
-      RingedSite.compositionSection (ringedSite Rc) U ((i + 1 : ℕ) : ℤ) 1 ((i + 1 + 1 : ℕ) : ℤ)
+      AlgebraicGeometry.RingedSite.compositionSection (ringedSite Rc) U ((i + 1 : ℕ) : ℤ) 1 ((i + 1 + 1 : ℕ) : ℤ)
         (by push_cast; ring) (iteratedContractionSection i (fun k => f k.castSucc) U)
         (contractionSection Rc K (f (Fin.last (i + 1))) U)
 
@@ -254,7 +254,7 @@ theorem iteratedContractionSection_zero (f : Fin 1 → ULift.{u} (Fin r)) (U : O
 theorem iteratedContractionSection_succ (i : ℕ) (f : Fin (i + 1 + 1) → ULift.{u} (Fin r))
     (U : Opens ↥X) :
     iteratedContractionSection Rc K (i + 1) f U =
-      RingedSite.compositionSection (ringedSite Rc) U ((i + 1 : ℕ) : ℤ) 1 ((i + 1 + 1 : ℕ) : ℤ)
+      AlgebraicGeometry.RingedSite.compositionSection (ringedSite Rc) U ((i + 1 : ℕ) : ℤ) 1 ((i + 1 + 1 : ℕ) : ℤ)
         (by push_cast; ring)
         (iteratedContractionSection Rc K i (fun k => f k.castSucc) U)
         (contractionSection Rc K (f (Fin.last (i + 1))) U) := rfl
@@ -267,7 +267,7 @@ needs. -/
 theorem applyHomSectionOver_iteratedContractionSection :
     ∀ (i : ℕ) (f : Fin (i + 1) → ULift.{u} (Fin r)) (U V : Opens ↥X) (g : V ⟶ U) (p q : ℤ)
       (hpq : p + ((i + 1 : ℕ) : ℤ) = q) (x : ((cochain Rc K).X p).val.obj (op V)),
-      RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) U V g ((i + 1 : ℕ) : ℤ) p q
+      AlgebraicGeometry.RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) U V g ((i + 1 : ℕ) : ℤ) p q
           hpq (iteratedContractionSection Rc K i f U) x =
         (K.tupleCoordKoszulDOf (i + 1) (fun k => f k.rev)
           (show -q + ((i + 1 : ℕ) : ℤ) = -p by omega)).val.app (op V) x := by
@@ -295,14 +295,14 @@ theorem applyHomSectionOver_iteratedContractionSection :
         congrArg f (Fin.rev_zero (i + 1))
       have h1 : p + 1 + ((i + 1 : ℕ) : ℤ) = q := by push_cast at hpq ⊢; omega
       have h2 : -(p + 1) + 1 = -p := by ring
-      refine Eq.trans (RingedSite.compositionSection_applyOver (ringedSite Rc) U V g
+      refine Eq.trans (AlgebraicGeometry.RingedSite.compositionSection_applyOver (ringedSite Rc) U V g
         ((i + 1 : ℕ) : ℤ) 1 ((i + 1 + 1 : ℕ) : ℤ) p (p + 1) q (by push_cast; ring) rfl
         (by push_cast at hpq ⊢; omega)
         (iteratedContractionSection Rc K i (fun k => f k.castSucc) U)
         (contractionSection Rc K (f (Fin.last (i + 1))) U) x) ?_
       refine Eq.trans (congrArg
         (fun y : ((cochain Rc K).X (p + 1)).val.obj (op V) =>
-          RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) U V g
+          AlgebraicGeometry.RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) U V g
             ((i + 1 : ℕ) : ℤ) (p + 1) q h1
             (iteratedContractionSection Rc K i (fun k => f k.castSucc) U) y)
         (applyHomSectionOver_contractionSection Rc K (f (Fin.last (i + 1))) U V g p (p + 1)
@@ -323,9 +323,9 @@ theorem iteratedContractionSection_restrict (i : ℕ) (f : Fin (i + 1) → ULift
     ((endComplex Rc (cochain Rc K)).X ((i + 1 : ℕ) : ℤ)).val.map g.op
         (iteratedContractionSection Rc K i f U) =
       iteratedContractionSection Rc K i f V := by
-  refine RingedSite.homSection_ext (ringedSite Rc) (endHom Rc K) V ((i + 1 : ℕ) : ℤ) ?_
+  refine AlgebraicGeometry.RingedSite.homSection_ext (ringedSite Rc) (endHom Rc K) V ((i + 1 : ℕ) : ℤ) ?_
   intro p q hpq W j x
-  rw [← RingedSite.applyHomSectionOver_restrict_comp,
+  rw [← AlgebraicGeometry.RingedSite.applyHomSectionOver_restrict_comp,
     applyHomSectionOver_iteratedContractionSection,
     applyHomSectionOver_iteratedContractionSection]
 
@@ -334,9 +334,9 @@ theorem iteratedContractionSection_restrict (i : ℕ) (f : Fin (i + 1) → ULift
 /-- Composing with the zero section on the left gives zero. -/
 theorem compositionSection_zero_left (U : Opens ↥X) (p q n : ℤ) (hn : p + q = n)
     (γ : ((endComplex Rc (cochain Rc K)).X q).val.obj (op U)) :
-    RingedSite.compositionSection (ringedSite Rc) U p q n hn
+    AlgebraicGeometry.RingedSite.compositionSection (ringedSite Rc) U p q n hn
         (0 : ((endComplex Rc (cochain Rc K)).X p).val.obj (op U)) γ = 0 := by
-  have hz := RingedSite.compositionSection_add_left (ringedSite Rc) U p q n hn
+  have hz := AlgebraicGeometry.RingedSite.compositionSection_add_left (ringedSite Rc) U p q n hn
     (0 : ((endComplex Rc (cochain Rc K)).X p).val.obj (op U)) 0 γ
   rw [add_zero] at hz
   exact left_eq_add.mp hz
@@ -344,9 +344,9 @@ theorem compositionSection_zero_left (U : Opens ↥X) (p q n : ℤ) (hn : p + q 
 /-- Composing with the zero section on the right gives zero. -/
 theorem compositionSection_zero_right (U : Opens ↥X) (p q n : ℤ) (hn : p + q = n)
     (β : ((endComplex Rc (cochain Rc K)).X p).val.obj (op U)) :
-    RingedSite.compositionSection (ringedSite Rc) U p q n hn β
+    AlgebraicGeometry.RingedSite.compositionSection (ringedSite Rc) U p q n hn β
         (0 : ((endComplex Rc (cochain Rc K)).X q).val.obj (op U)) = 0 := by
-  have hz := RingedSite.compositionSection_add_right (ringedSite Rc) U p q n hn β
+  have hz := AlgebraicGeometry.RingedSite.compositionSection_add_right (ringedSite Rc) U p q n hn β
     (0 : ((endComplex Rc (cochain Rc K)).X q).val.obj (op U)) 0
   rw [add_zero] at hz
   exact left_eq_add.mp hz
@@ -362,7 +362,7 @@ theorem d_iteratedContractionSection (i : ℕ) (f : Fin (i + 1) → ULift.{u} (F
   induction i with
   | zero => exact d_contractionSection Rc K (f 0) U
   | succ i ih =>
-      refine Eq.trans (RingedSite.compositionSection_d (ringedSite Rc) U ((i + 1 : ℕ) : ℤ) 1
+      refine Eq.trans (AlgebraicGeometry.RingedSite.compositionSection_d (ringedSite Rc) U ((i + 1 : ℕ) : ℤ) 1
         ((i + 1 + 1 : ℕ) : ℤ) (((i + 1 + 1 : ℕ) : ℤ) + 1) (by push_cast; ring)
         (by push_cast; ring) (iteratedContractionSection Rc K i (fun k => f k.castSucc) U)
         (contractionSection Rc K (f (Fin.last (i + 1))) U)) ?_
@@ -440,7 +440,7 @@ noncomputable def iteratedContractionClassOn (i : ℕ) (f : Fin (i + 1) → ULif
   (((endComplex Rc (cochain Rc K)).homologyπ ((i + 1 : ℕ) : ℤ)).val.app U)
     ((iteratedContractionCycle Rc K i f).val.app U (1 : (structureSheaf Rc).obj.obj U))
 
-attribute [local instance] RingedSite.ringSheafSectionsCommRing
+attribute [local instance] AlgebraicGeometry.RingedSite.ringSheafSectionsCommRing
 
 /-- Two cycles with the same image in the complex have the same homology class. -/
 private theorem homologyπ_app_eq_of_iCycles_app_eq (n : ℤ) (U : (Opens ↥X)ᵒᵖ)

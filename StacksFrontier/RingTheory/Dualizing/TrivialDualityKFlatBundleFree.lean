@@ -52,9 +52,10 @@ by `Stacks0BZE.comparisonOfBundle_bundle`.
 * [The Stacks Project, Tag 0A70](https://stacks.math.columbia.edu/tag/0A70)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex CochainComplex.DerivedTensor
+open _root_.CategoryTheory _root_.CochainComplex CochainComplex.DerivedTensor
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -73,8 +74,8 @@ automorphism of its target, every other field being unchanged. The field occurs 
 field's type and in no axiom, so this is again a bundle: the interface of Stacks 06Y6 determines
 the underlying comparison only up to an automorphism of the tensor-total functor over `R`. -/
 def twistUnderlying (T : DerivedTensorChangeOfRings f N)
-    (θ : tensorRightLarge.{u, max v u} ((restrictScalarsLarge.{v, u, u} f).obj N) ≅
-      tensorRightLarge.{u, max v u} ((restrictScalarsLarge.{v, u, u} f).obj N)) :
+    (θ : CochainComplex.tensorRightLarge.{u, max v u} ((CochainComplex.restrictScalarsLarge.{v, u, u} f).obj N) ≅
+      CochainComplex.tensorRightLarge.{u, max v u} ((CochainComplex.restrictScalarsLarge.{v, u, u} f).obj N)) :
     DerivedTensorChangeOfRings f N where
   directTensor := T.directTensor
   directTensorUnderlying := T.directTensorUnderlying ≪≫ θ
@@ -109,7 +110,7 @@ def kFlatTensorIso (T : DerivedTensorChangeOfRings f N)
     (hK : CochainComplex.KFlat.{u, max v u} K) :
     T.F.obj (DerivedCategory.Q.obj K) ≅
       DerivedCategory.Q.obj
-        ((extendScalarsLarge.{v, u, u} f ⋙ tensorRightLarge.{u, max v u} N).obj K) :=
+        ((CochainComplex.extendScalarsLarge.{v, u, u} f ⋙ CochainComplex.tensorRightLarge.{u, max v u} N).obj K) :=
   letI := T.isIso_alphaF K hK
   asIso (T.alphaF.app K) ≪≫ DerivedCategory.Q.mapIso (T.directTensorComparison.app K)
 
@@ -130,12 +131,12 @@ theorem kFlatTensorIso_naturality (T : DerivedTensorChangeOfRings f N)
     T.F.map (DerivedCategory.Q.map g) ≫ (kFlatTensorIso f T L hL).hom =
       (kFlatTensorIso f T K hK).hom ≫
         DerivedCategory.Q.map
-          ((extendScalarsLarge.{v, u, u} f ⋙ tensorRightLarge.{u, max v u} N).map g) := by
+          ((CochainComplex.extendScalarsLarge.{v, u, u} f ⋙ CochainComplex.tensorRightLarge.{u, max v u} N).map g) := by
   have h1 : T.F.map (DerivedCategory.Q.map g) ≫ T.alphaF.app L =
       T.alphaF.app K ≫ DerivedCategory.Q.map (T.directTensor.map g) := T.alphaF.naturality g
   have h2 : T.directTensor.map g ≫ T.directTensorComparison.hom.app L =
       T.directTensorComparison.hom.app K ≫
-        (extendScalarsLarge.{v, u, u} f ⋙ tensorRightLarge.{u, max v u} N).map g :=
+        (CochainComplex.extendScalarsLarge.{v, u, u} f ⋙ CochainComplex.tensorRightLarge.{u, max v u} N).map g :=
     T.directTensorComparison.hom.naturality g
   rw [kFlatTensorIso_hom, kFlatTensorIso_hom, ← Category.assoc, h1, Category.assoc,
     Category.assoc, ← Functor.map_comp, ← Functor.map_comp, h2]
@@ -148,7 +149,7 @@ section TwistedComparison
 def underlyingNatTransOfBundle
     (T : DerivedTensorChangeOfRings f (dualComplex.{u, v} f)) :
     DerivedCategory.Q ⋙ (T.F ⋙ resDerived f) ⟶
-      tensorRightLarge.{u, max v u} (dualRestricted.{u, v} f) ⋙ DerivedCategory.Q :=
+      CochainComplex.tensorRightLarge.{u, max v u} (dualRestricted.{u, v} f) ⋙ DerivedCategory.Q :=
   Functor.whiskerRight T.alphaF (resDerived f) ≫
     Functor.whiskerLeft T.directTensor
       (ModuleCat.restrictScalars.{max v u} f).mapDerivedCategoryFactors.hom ≫
@@ -174,8 +175,8 @@ Together with `Stacks0BZE.twistUnderlying` this says that the comparison is dete
 interface of Stacks 06Y6 only up to an automorphism of the tensor-total functor over `R`. -/
 theorem comparisonOfBundle_twistUnderlying
     (T : DerivedTensorChangeOfRings f (dualComplex.{u, v} f))
-    (θ : tensorRightLarge.{u, max v u} (dualRestricted.{u, v} f) ≅
-      tensorRightLarge.{u, max v u} (dualRestricted.{u, v} f))
+    (θ : CochainComplex.tensorRightLarge.{u, max v u} (dualRestricted.{u, v} f) ≅
+      CochainComplex.tensorRightLarge.{u, max v u} (dualRestricted.{u, v} f))
     (K : CochainComplex (ModuleCat.{max v u} R) ℤ)
     (hK : CochainComplex.KFlat.{u, max v u} K) :
     comparisonOfBundle.{u, v} f (twistUnderlying.{u, v} f T θ) K hK =
@@ -219,15 +220,15 @@ theorem card_of_tensorIsos
       CochainComplex.KFlat.{u, max v u} K →
         ((Dualizing.derivedHom.{u, v} f).obj (DerivedCategory.Q.obj K) ≅
           DerivedCategory.Q.obj
-            ((extendScalarsLarge.{v, u, u} f ⋙
-              tensorRightLarge.{u, max v u} (dualComplex.{u, v} f)).obj K)))
+            ((CochainComplex.extendScalarsLarge.{v, u, u} f ⋙
+              CochainComplex.tensorRightLarge.{u, max v u} (dualComplex.{u, v} f)).obj K)))
     (he : ∀ K L (hK : CochainComplex.KFlat.{u, max v u} K)
       (hL : CochainComplex.KFlat.{u, max v u} L) (g : K ⟶ L),
       (Dualizing.derivedHom.{u, v} f).map (DerivedCategory.Q.map g) ≫ (e L hL).hom =
         (e K hK).hom ≫
           DerivedCategory.Q.map
-            ((extendScalarsLarge.{v, u, u} f ⋙
-              tensorRightLarge.{u, max v u} (dualComplex.{u, v} f)).map g)) :
+            ((CochainComplex.extendScalarsLarge.{v, u, u} f ⋙
+              CochainComplex.tensorRightLarge.{u, max v u} (dualComplex.{u, v} f)).map g)) :
     letI : MonoidalCategoryStruct (ModuleCat.{max v u} R) :=
       ModuleCat.liftedModuleMonoidalStruct.{u, max v u}
     letI : MonoidalCategory (ModuleCat.{max v u} R) :=
@@ -243,8 +244,8 @@ theorem card_of_tensorIsos
   intro K L hK hL g
   have hnat := kFlatTensorIso_naturality.{u, v} f (bundle.{u, v} f) hK hL g
   have hinv : DerivedCategory.Q.map
-        ((extendScalarsLarge.{v, u, u} f ⋙
-          tensorRightLarge.{u, max v u} (dualComplex.{u, v} f)).map g) ≫
+        ((CochainComplex.extendScalarsLarge.{v, u, u} f ⋙
+          CochainComplex.tensorRightLarge.{u, max v u} (dualComplex.{u, v} f)).map g) ≫
           (kFlatTensorIso.{u, v} f (bundle.{u, v} f) L hL).inv =
       (kFlatTensorIso.{u, v} f (bundle.{u, v} f) K hK).inv ≫
         (bundle.{u, v} f).F.map (DerivedCategory.Q.map g) := by
@@ -258,3 +259,4 @@ end Card
 end Stacks0BZE
 
 end
+end Stacks

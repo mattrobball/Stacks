@@ -93,7 +93,7 @@ by extension from their contractions. This is what lets Tag 01IG, which is state
 `quotientPrime`, be read at an arbitrary point. -/
 theorem eq_quotientPrime (A : Type u) [CommRing A] (f : A)
     (z : PrimeSpectrum (A ⧸ Ideal.span {f})) :
-    z = quotientPrime (Ideal.span {f})
+    z = AlgebraicGeometry.quotientPrime (Ideal.span {f})
       (PrimeSpectrum.comap (Ideal.Quotient.mk (Ideal.span {f})) z).asIdeal
       (span_le_comap A f z) :=
   PrimeSpectrum.ext (Ideal.map_comap_of_surjective _ Ideal.Quotient.mk_surjective z.asIdeal).symm
@@ -106,7 +106,7 @@ theorem ker_stalkMap_closedImmersion (A : Type u) [CommRing A] (f : A)
       Ideal.map (StructureSheaf.toStalk A
         (PrimeSpectrum.comap (Ideal.Quotient.mk (Ideal.span {f})) z)).hom (Ideal.span {f}) := by
   rw [eq_quotientPrime A f z]
-  exact stalkMap_quotient_ker (Ideal.span {f})
+  exact AlgebraicGeometry.stalkMap_quotient_ker (Ideal.span {f})
     (PrimeSpectrum.comap (Ideal.Quotient.mk (Ideal.span {f})) z).asIdeal (span_le_comap A f z)
 
 /-- The kernel of the stalk map of a restricted morphism is the contraction of the kernel of the

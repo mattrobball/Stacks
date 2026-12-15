@@ -32,7 +32,7 @@ left derived functor of it, and uniqueness of left derived functors identifies i
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.DerivedPullbackAlongIso
 

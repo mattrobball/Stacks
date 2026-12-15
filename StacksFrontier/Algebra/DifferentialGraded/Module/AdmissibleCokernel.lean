@@ -37,6 +37,7 @@ not. The quotient is the cokernel of `Subquotient`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u v w
@@ -120,3 +121,4 @@ theorem exists_isAdmissibleShortExact (f : Hom K L) (hf : IsAdmissibleMono f) :
   ⟨f.cokernelObj, f.cokernelπ, f.isAdmissibleShortExact_cokernelπ hf⟩
 
 end DifferentialGradedModule
+end Stacks

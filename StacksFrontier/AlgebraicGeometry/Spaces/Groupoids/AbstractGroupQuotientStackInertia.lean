@@ -89,13 +89,15 @@ exhausts `I_{[X/G]}`.
 * [Stacks Project, Tag 0371](https://stacks.math.columbia.edu/tag/0371)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open _root_.CategoryTheory Opposite CategoryTheory.Limits
 
 universe t z w u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section FixedPresheaf
 
@@ -307,7 +309,7 @@ end FixedAction
 
 section Quotient
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (G : Type w) [CommGroup G]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type w) [CommGroup G]
   [HasWeakSheafify (BigFppfOver.topology B S hS) GrpCat.{w}]
   (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type z) (ρ : G →* Aut X)
 
@@ -328,7 +330,7 @@ lemma total_snd_eq {A : AbstractGroupQuotientStack.{t} B S hS G X ρ}
 unique section of the constant sheaf of groups: the torsor condition (PT) of Stacks 03AH. -/
 lemma existsUnique_totalSmul_eq (A : AbstractGroupQuotientStack.{t} B S hS G X ρ)
     {V : (BigFppfOver B S hS)ᵒᵖ} (p q : A.Total V) (h : q.1 = p.1) :
-    ∃! γ : (constantSheafOfGroups (BigFppfOver.topology B S hS) G).presheaf.obj V,
+    ∃! γ : (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology B S hS) G).presheaf.obj V,
       A.totalSmul γ p = q := by
   obtain ⟨pa, ps⟩ := p
   obtain ⟨qa, qs⟩ := q
@@ -355,7 +357,7 @@ abbrev fixedQuotientStack (g : G) : Type _ :=
 
 /-- `I_{[X/G]}`, the inertia stack of `[[X/G]]`. -/
 abbrev quotientInertia : Type _ :=
-  AbsoluteInertia (AbstractGroupQuotientStack.projection (B := B) (S := S) (hS := hS)
+  CategoryTheory.AbsoluteInertia (AbstractGroupQuotientStack.projection (B := B) (S := S) (hS := hS)
     (G := G) (X := X) (ρ := ρ))
 
 variable {B S hS G X ρ}
@@ -414,8 +416,8 @@ def inertiaSummand (g : G) :
         ((Category.comp_id _).trans (Category.id_comp _).symm) (by
         funext V p
         exact (m.map_equivariant V _ p).symm) }
-  map_id A := RelativeInertiaHom.ext rfl
-  map_comp m m' := RelativeInertiaHom.ext rfl
+  map_id A := CategoryTheory.RelativeInertiaHom.ext rfl
+  map_comp m m' := CategoryTheory.RelativeInertiaHom.ext rfl
 
 /-- The image of an object under `inertiaSummand g` has automorphism translation by `g`. -/
 lemma isTranslationBy_inertiaSummand_obj (g : G)
@@ -466,13 +468,13 @@ def inertiaSummandObjIso {g : G} (Z : quotientInertia B S hS G X ρ)
     { hom := 𝟙 Z.obj
       comm := (Category.id_comp _).trans
         ((translationHom_fixedPull Z hZ).trans (Category.comp_id _).symm) }
-  hom_inv_id := RelativeInertiaHom.ext (Category.id_comp _)
-  inv_hom_id := RelativeInertiaHom.ext (Category.id_comp _)
+  hom_inv_id := CategoryTheory.RelativeInertiaHom.ext (Category.id_comp _)
+  inv_hom_id := CategoryTheory.RelativeInertiaHom.ext (Category.id_comp _)
 
 /-- The functor `inertiaSummand g` is faithful. -/
 instance inertiaSummand_faithful (g : G) : (inertiaSummand (ρ := ρ) g).Faithful where
   map_injective {_ _ m m'} h := by
-    have h1 : fixedPushMap m = fixedPushMap m' := congrArg RelativeInertiaHom.hom h
+    have h1 : fixedPushMap m = fixedPushMap m' := congrArg CategoryTheory.RelativeInertiaHom.hom h
     exact AbstractGroupQuotientStack.Hom.ext (congrArg (fun k => k.base) h1)
       (congrArg (fun k => k.map) h1)
 
@@ -486,7 +488,7 @@ instance inertiaSummand_full (g : G) : (inertiaSummand (ρ := ρ) g).Full where
        bijOn_map := f.hom.bijOn_map
        totalToTarget_comp := fun V p =>
          fixedPresheaf_ext _ (f.hom.totalToTarget_comp V p) },
-     RelativeInertiaHom.ext rfl⟩
+     CategoryTheory.RelativeInertiaHom.ext rfl⟩
 
 /-- The functor `inertiaSummandLift g` is faithful. -/
 instance inertiaSummandLift_faithful (g : G) : (inertiaSummandLift (ρ := ρ) g).Faithful :=
@@ -519,7 +521,7 @@ projection of `[X^g/G]` to the structure functor of the inertia stack. -/
 @[stacks 0374 "the g-summand is an equivalence over the base"]
 theorem inertiaSummandLift_comp_structure (g : G) :
     inertiaSummandLift (ρ := ρ) g ⋙ ObjectProperty.ι (IsTranslationBy (ρ := ρ) g) ⋙
-        relativeInertiaStruct
+        CategoryTheory.relativeInertiaStruct
           (AbstractGroupQuotientStack.projection (B := B) (S := S) (hS := hS) (G := G)
             (X := X) (ρ := ρ))
           (AbstractGroupQuotientStack.projection (B := B) (S := S) (hS := hS) (G := G)
@@ -534,7 +536,7 @@ loci, mapping to the inertia stack of `[[X/G]]`; on the `g`-summand this is
 @[stacks 0374 "the disjoint union of the quotients of the fixed loci"]
 def inertiaCoproduct :
     (Σ g : G, fixedQuotientStack B S hS G X ρ g) ⥤ quotientInertia B S hS G X ρ :=
-  Sigma.desc inertiaSummand
+  CategoryTheory.Sigma.desc inertiaSummand
 
 /-- On the `g`-summand the coproduct of Stacks 0374 is the canonical functor. -/
 @[simp] theorem incl_comp_inertiaCoproduct (g : G) :
@@ -545,7 +547,7 @@ summand it carries the projection of `[X^g/G]` to the structure functor of the i
 @[stacks 0374 "the coproduct over the base"]
 theorem incl_comp_inertiaCoproduct_comp_structure (g : G) :
     Sigma.incl g ⋙ inertiaCoproduct (ρ := ρ) ⋙
-        relativeInertiaStruct
+        CategoryTheory.relativeInertiaStruct
           (AbstractGroupQuotientStack.projection (B := B) (S := S) (hS := hS) (G := G)
             (X := X) (ρ := ρ))
           (AbstractGroupQuotientStack.projection (B := B) (S := S) (hS := hS) (G := G)
@@ -562,7 +564,7 @@ point, which is why the summands of the formula are indexed by `G`. -/
 @[stacks 0374 "the automorphism is a translation"]
 theorem existsUnique_auto_eq_totalSmul (Z : quotientInertia B S hS G X ρ)
     (V : (BigFppfOver B S hS)ᵒᵖ) (p : Z.obj.Total V) :
-    ∃! γ : (constantSheafOfGroups (BigFppfOver.topology B S hS) G).presheaf.obj V,
+    ∃! γ : (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology B S hS) G).presheaf.obj V,
       Z.obj.totalSmul γ p = Z.auto.asIso.hom.map V p :=
   Z.obj.existsUnique_totalSmul_eq p (Z.auto.asIso.hom.map V p) (by
     rw [Z.auto.asIso.hom.fst_map p, show Z.auto.asIso.hom.base = 𝟙 Z.obj.base from Z.cond,
@@ -575,8 +577,8 @@ of the total space of the torsor. -/
 theorem constantSheafOfGroupsUnit_eq_of_isTranslationBy {g h : G}
     (Z : quotientInertia B S hS G X ρ) (hg : IsTranslationBy g Z) (hh : IsTranslationBy h Z)
     (V : (BigFppfOver B S hS)ᵒᵖ) (p : Z.obj.Total V) :
-    constantSheafOfGroupsUnit (BigFppfOver.topology B S hS) G V g =
-      constantSheafOfGroupsUnit (BigFppfOver.topology B S hS) G V h :=
+    CategoryTheory.constantSheafOfGroupsUnit (BigFppfOver.topology B S hS) G V g =
+      CategoryTheory.constantSheafOfGroupsUnit (BigFppfOver.topology B S hS) G V h :=
   (existsUnique_auto_eq_totalSmul Z V p).unique (hg V p).symm (hh V p).symm
 
 /-- **Stacks 0374.** The torsor of an object of `I_{[X/G]}` has points locally in the fppf
@@ -597,3 +599,4 @@ end Quotient
 end AlgebraicGeometry
 
 end
+end Stacks

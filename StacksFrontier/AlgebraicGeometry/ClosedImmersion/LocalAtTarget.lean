@@ -79,7 +79,7 @@ the space, so the covering is reindexed by `Set.range U` before any sheaf datum 
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe v u
 
@@ -517,12 +517,12 @@ the source to its preimage.** This is the comparison between the two ways of pre
 inverse image of an open subset: the hypothesis of locality uses the pullback, while the sheaf
 machinery computes with the restricted ringed space. -/
 noncomputable def pullbackRestrictPreimageIso :
-    pullback (X.ofRestrict U.isOpenEmbedding) f ≅
+    Limits.pullback (X.ofRestrict U.isOpenEmbedding) f ≅
       Z.restrict ((Opens.map f.hom.base).obj U).isOpenEmbedding := by
   let jU := X.ofRestrict U.isOpenEmbedding
   let V := (Opens.map f.hom.base).obj U
   let jV := Z.ofRestrict V.isOpenEmbedding
-  let P := pullback jU f
+  let P := Limits.pullback jU f
   let p := pullback.fst jU f
   let q := pullback.snd jU f
   let g := (Stacks.SheafOfModules.openPreimageFactorization f U).map

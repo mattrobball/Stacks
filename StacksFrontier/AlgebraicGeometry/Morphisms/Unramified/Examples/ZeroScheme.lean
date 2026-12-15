@@ -42,9 +42,11 @@ two morphisms are determined by the standing data and involve no further choices
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 noncomputable section
 
@@ -89,14 +91,14 @@ public theorem equationIdeal_le_prime (S : FullRankJacobianSystem R n m) :
   Ideal.span_le.mpr (Set.range_subset_iff.mpr S.equations_mem_prime)
 
 /-- The closed subscheme of affine `n`-space cut out by the equations. -/
-public abbrev zeroScheme (S : FullRankJacobianSystem R n m) : Scheme.{u} :=
-  Spec (.of (MvPolynomial (Fin n) R ⧸ S.equationIdeal))
+public abbrev zeroScheme (S : FullRankJacobianSystem R n m) : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) R ⧸ S.equationIdeal))
 
 /-- The canonical closed immersion of the zero scheme into affine `n`-space over `Spec R`,
 realized as the spectrum of the polynomial ring. -/
 public def inclusion (S : FullRankJacobianSystem R n m) :
-    S.zeroScheme ⟶ Spec (.of (MvPolynomial (Fin n) R)) :=
-  Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk S.equationIdeal))
+    S.zeroScheme ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) R)) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk S.equationIdeal))
 
 /-- The point of the zero scheme corresponding to the selected prime. -/
 public def point (S : FullRankJacobianSystem R n m) : S.zeroScheme :=
@@ -124,11 +126,12 @@ public theorem mk_notMem_point_asIdeal (S : FullRankJacobianSystem R n m)
   exact hg (by simpa [sub_sub_cancel] using sub_mem hp hdiff)
 
 /-- The structure morphism of the zero scheme to the base. -/
-public def over (S : FullRankJacobianSystem R n m) : S.zeroScheme ⟶ Spec (.of R) :=
-  Spec.map (CommRingCat.ofHom (algebraMap R (MvPolynomial (Fin n) R ⧸ S.equationIdeal)))
+public def over (S : FullRankJacobianSystem R n m) : S.zeroScheme ⟶ AlgebraicGeometry.Spec (.of R) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (MvPolynomial (Fin n) R ⧸ S.equationIdeal)))
 
 end FullRankJacobianSystem
 
 end
 
 end AlgebraicGeometry
+end Stacks

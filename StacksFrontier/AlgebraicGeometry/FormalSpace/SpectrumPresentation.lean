@@ -31,15 +31,17 @@ spectra of the quotients of `A` by its weak ideals of definition, that is, as a
 * [Stacks Project, Tag 0AIF](https://stacks.math.columbia.edu/tag/0AIF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : Type u} [CommRing A] [TopologicalSpace A]
 
 /-- The weak-ideal colimit presentation, in the sense of Stacks 0AIC, of the formal spectrum of a
@@ -51,7 +53,7 @@ noncomputable def QuotientSystem.weakIdealColimitPresentation (D : QuotientSyste
   quotientIso _ := Iso.refl _
   quotientIso_natural {J K} f := by
     change (BigAffineFppf.toScheme B S hS).map (D.transition (leOfHom f)) ≫ 𝟙 _ =
-      𝟙 _ ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (show K.val ≤ J.val from leOfHom f)))
+      𝟙 _ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (show K.val ≤ J.val from leOfHom f)))
     rw [Category.comp_id, Category.id_comp]
     rfl
   colimitIso := Iso.refl _
@@ -79,3 +81,4 @@ theorem hasAllSurjectivePresentations_formalSpectrum [IsTopologicalRing A]
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

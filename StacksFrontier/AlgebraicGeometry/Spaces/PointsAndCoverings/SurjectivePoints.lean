@@ -46,24 +46,26 @@ along the projection.
 * [Stacks Project, Tag 03H5](https://stacks.math.columbia.edu/tag/03H5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A field-valued point of the presheaf represented by `U`, compatible along `σ : U ⟶ V` with
 a given field-valued point of the presheaf represented by `V`, is sent by `|σ|` to the point
 that the latter represents. -/
 theorem pointsMap_yoneda_map_siteFieldPointOfSchemeMap {U V : BigFppfOver B S hS} (σ : U ⟶ V)
     (q : FieldValuedPoint B S hS (yoneda.obj V))
-    {K : Type u} [Field K] (hK : B.Contains (Spec (.of K)))
-    (ρ : Spec (.of K) ⟶ (BigFppfOver.toScheme B S hS).obj U)
-    (c : Spec (.of K) ⟶ Spec (.of q.carrier))
+    {K : Type u} [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+    (ρ : AlgebraicGeometry.Spec (.of K) ⟶ (BigFppfOver.toScheme B S hS).obj U)
+    (c : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of q.carrier))
     (hc : c ≫ B.inclusion.map q.value.left = ρ ≫ (BigFppfOver.toScheme B S hS).map σ) :
     pointsMap B S hS (yoneda.obj U) (yoneda.map σ)
         ((siteFieldPointOfSchemeMap B S hS U hK ρ).class B S hS (yoneda.obj U)) =
@@ -83,22 +85,22 @@ theorem pointsMap_yoneda_map_siteFieldPointOfSchemeMap {U V : BigFppfOver B S hS
 /-- A morphism of the big fppf site of `S` whose underlying morphism of schemes is surjective
 induces a surjection on the points of the represented presheaves. -/
 theorem surjective_pointsMap_yoneda_map {U V : BigFppfOver B S hS} (σ : U ⟶ V)
-    (hσ : Surjective ((BigFppfOver.toScheme B S hS).map σ)) :
+    (hσ : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map σ)) :
     Function.Surjective (pointsMap B S hS (yoneda.obj U) (yoneda.map σ)) := by
   classical
   intro y
   induction y using Quot.ind with | _ q => ?_
-  have hfst : Surjective (pullback.fst (B.inclusion.map q.value.left)
+  have hfst : AlgebraicGeometry.Surjective (pullback.fst (B.inclusion.map q.value.left)
       ((BigFppfOver.toScheme B S hS).map σ)) :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Surjective.{u})
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Surjective.{u})
       (IsPullback.of_hasPullback _ _).flip hσ
-  obtain ⟨w, -⟩ := hfst.surj (Classical.arbitrary (Spec (CommRingCat.of q.carrier)))
+  obtain ⟨w, -⟩ := hfst.surj (Classical.arbitrary (AlgebraicGeometry.Spec (CommRingCat.of q.carrier)))
   have hW : B.Contains (pullback (B.inclusion.map q.value.left)
       ((BigFppfOver.toScheme B S hS).map σ)) :=
     Scheme.size_pullback_lt _ _ q.contained U.left.property
-  have hc : (Scheme.fromSpecResidueField _ w ≫ pullback.fst (B.inclusion.map q.value.left)
+  have hc : (AlgebraicGeometry.Scheme.fromSpecResidueField _ w ≫ pullback.fst (B.inclusion.map q.value.left)
         ((BigFppfOver.toScheme B S hS).map σ)) ≫ B.inclusion.map q.value.left =
-      (Scheme.fromSpecResidueField _ w ≫ pullback.snd (B.inclusion.map q.value.left)
+      (AlgebraicGeometry.Scheme.fromSpecResidueField _ w ≫ pullback.snd (B.inclusion.map q.value.left)
         ((BigFppfOver.toScheme B S hS).map σ)) ≫ (BigFppfOver.toScheme B S hS).map σ := by
     rw [Category.assoc, Category.assoc, pullback.condition]
   exact ⟨_, pointsMap_yoneda_map_siteFieldPointOfSchemeMap B S hS σ q
@@ -113,10 +115,10 @@ private theorem exists_pointsMap_eq_of_isPullback
     (P : BigFppfOver B S hS) (a : yoneda.obj P ⟶ yoneda.obj T)
     (b : P ⟶ FieldValuedPoint.siteObject B S hS F q)
     (hsq : IsPullback a (yoneda.map b) f (yonedaEquiv.symm q.value))
-    (hb : Surjective ((BigFppfOver.toScheme B S hS).map b)) :
+    (hb : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map b)) :
     ∃ z, pointsMap B S hS (yoneda.obj T) f z = q.class B S hS F := by
   classical
-  obtain ⟨w, -⟩ := hb.surj (Classical.arbitrary (Spec (CommRingCat.of q.carrier)))
+  obtain ⟨w, -⟩ := hb.surj (Classical.arbitrary (AlgebraicGeometry.Spec (CommRingCat.of q.carrier)))
   refine ⟨pointsMap B S hS (yoneda.obj P) a
     ((canonicalSiteFieldPoint B S hS P w).class B S hS (yoneda.obj P)), ?_⟩
   have h1 : pointsMap B S hS (yoneda.obj T) f
@@ -142,7 +144,7 @@ private theorem exists_pointsMap_eq_of_isPullback
 after every representable base change induces a surjection on points. -/
 theorem surjective_pointsMap_of_presheaf_surjective
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T : BigFppfOver B S hS} (f : yoneda.obj T ⟶ F)
-    (hf : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hf : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     Function.Surjective (pointsMap B S hS (yoneda.obj T) f) := by
   classical
@@ -156,3 +158,4 @@ theorem surjective_pointsMap_of_presheaf_surjective
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -44,33 +44,35 @@ representing scheme can be glued inside the site.
 * [Stacks Project, Tag 03WX](https://stacks.math.columbia.edu/tag/03WX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits
+open _root_.Cardinal _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The size cutoff: a glued scheme stays in the site -/
 
 /-- The open cover of `Y` given by a jointly surjective family of open immersions. -/
-private def openCoverOfJointlySurjective {Y : Scheme.{u}} {ι : Type v} {X : ι → Scheme.{u}}
-    (g : ∀ i, X i ⟶ Y) [∀ i, IsOpenImmersion (g i)]
+private def openCoverOfJointlySurjective {Y : AlgebraicGeometry.Scheme.{u}} {ι : Type v} {X : ι → AlgebraicGeometry.Scheme.{u}}
+    (g : ∀ i, X i ⟶ Y) [∀ i, AlgebraicGeometry.IsOpenImmersion (g i)]
     (hcov : ∀ y : Y, ∃ i, y ∈ Set.range (g i)) : Y.OpenCover.{v} where
   I₀ := ι
   X := X
   f := g
   mem₀ := by
-    rw [Scheme.presieve₀_mem_precoverage_iff]
+    rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
     exact ⟨hcov, fun i => inferInstance⟩
 
 /-- The size of the target of a jointly surjective family of open immersions is bounded by the
 maximum of the cardinality of the index type and the supremum of the sizes of the sources. -/
-private lemma size_le_of_jointly_surjective {Y : Scheme.{u}} {ι : Type u} [Nonempty ι]
-    {X : ι → Scheme.{u}} (g : ∀ i, X i ⟶ Y) [∀ i, IsOpenImmersion (g i)]
+private lemma size_le_of_jointly_surjective {Y : AlgebraicGeometry.Scheme.{u}} {ι : Type u} [Nonempty ι]
+    {X : ι → AlgebraicGeometry.Scheme.{u}} (g : ∀ i, X i ⟶ Y) [∀ i, AlgebraicGeometry.IsOpenImmersion (g i)]
     (hcov : ∀ y : Y, ∃ i, y ∈ Set.range (g i)) :
-    Y.size ≤ max #ι (⨆ i, (X i).size) := by
+    (AlgebraicGeometry.Scheme.size Y) ≤ max #ι (⨆ i, (AlgebraicGeometry.Scheme.size (X i))) := by
   refine (Scheme.size_le_of_iSup_eq_top (fun i => (g i).opensRange)
     (openCoverOfJointlySurjective g hcov).iSup_opensRange).trans
     (max_le (le_max_left _ _) (ciSup_le' fun i => ?_))
@@ -78,22 +80,22 @@ private lemma size_le_of_jointly_surjective {Y : Scheme.{u}} {ι : Type u} [None
   exact (le_ciSup Cardinal.bddAbove_of_small i).trans (le_max_right _ _)
 
 /-- An open subscheme of a scheme contained in a big fppf site is again contained in it. -/
-theorem BigFppfSite.contains_coe_opens (B : BigFppfSite.{u}) {X : Scheme.{u}}
-    (hX : B.Contains X) (U : X.Opens) : B.Contains (↑U : Scheme.{u}) :=
+theorem BigFppfSite.contains_coe_opens (B : BigFppfSite.{u}) {X : AlgebraicGeometry.Scheme.{u}}
+    (hX : B.Contains X) (U : X.Opens) : B.Contains (↑U : AlgebraicGeometry.Scheme.{u}) :=
   (Scheme.size_coe_opens_le X U).trans_lt hX
 
 /-- The source of an open immersion into a scheme contained in a big fppf site is contained
 in that site. -/
-theorem BigFppfSite.contains_of_isOpenImmersion (B : BigFppfSite.{u}) {U X : Scheme.{u}}
-    (f : U ⟶ X) [IsOpenImmersion f] (hX : B.Contains X) : B.Contains U :=
+theorem BigFppfSite.contains_of_isOpenImmersion (B : BigFppfSite.{u}) {U X : AlgebraicGeometry.Scheme.{u}}
+    (f : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion f] (hX : B.Contains X) : B.Contains U :=
   Scheme.size_lt_of_isOpenImmersion f hX
 
 /-- A scheme covered by the images of open immersions from schemes contained in a big fppf
 site is itself contained in that site, provided the index type is smaller than the
 cofinality of the site's cutoff. -/
-theorem BigFppfSite.contains_of_openCover (B : BigFppfSite.{u}) {Y : Scheme.{u}}
-    {ι : Type u} [Nonempty ι] (hι : #ι < B.cutoff.ord.cof) {X : ι → Scheme.{u}}
-    (g : ∀ i, X i ⟶ Y) [∀ i, IsOpenImmersion (g i)]
+theorem BigFppfSite.contains_of_openCover (B : BigFppfSite.{u}) {Y : AlgebraicGeometry.Scheme.{u}}
+    {ι : Type u} [Nonempty ι] (hι : #ι < B.cutoff.ord.cof) {X : ι → AlgebraicGeometry.Scheme.{u}}
+    (g : ∀ i, X i ⟶ Y) [∀ i, AlgebraicGeometry.IsOpenImmersion (g i)]
     (hcov : ∀ y : Y, ∃ i, y ∈ Set.range (g i)) (hX : ∀ i, B.Contains (X i)) :
     B.Contains Y :=
   (size_le_of_jointly_surjective g hcov).trans_lt
@@ -103,10 +105,10 @@ theorem BigFppfSite.contains_of_openCover (B : BigFppfSite.{u}) {Y : Scheme.{u}}
 size is contained in a big fppf site as soon as the bound and the cardinality of the index
 type are below the site's cutoff. -/
 theorem BigFppfSite.contains_of_openCover_of_size_le (B : BigFppfSite.{u})
-    {Y : Scheme.{u}} {ι : Type u} [Nonempty ι] {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
-    (hι : #ι ≤ μ) {X : ι → Scheme.{u}} (g : ∀ i, X i ⟶ Y)
-    [∀ i, IsOpenImmersion (g i)] (hcov : ∀ y : Y, ∃ i, y ∈ Set.range (g i))
-    (hX : ∀ i, (X i).size ≤ μ) : B.Contains Y :=
+    {Y : AlgebraicGeometry.Scheme.{u}} {ι : Type u} [Nonempty ι] {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
+    (hι : #ι ≤ μ) {X : ι → AlgebraicGeometry.Scheme.{u}} (g : ∀ i, X i ⟶ Y)
+    [∀ i, AlgebraicGeometry.IsOpenImmersion (g i)] (hcov : ∀ y : Y, ∃ i, y ∈ Set.range (g i))
+    (hX : ∀ i, (AlgebraicGeometry.Scheme.size (X i)) ≤ μ) : B.Contains Y :=
   (size_le_of_jointly_surjective g hcov).trans_lt
     (max_lt (hι.trans_lt hμ) ((ciSup_le' hX).trans_lt hμ))
 
@@ -116,7 +118,7 @@ theorem BigFppfSite.contains_of_openCover_of_size_le (B : BigFppfSite.{u})
 site generates a covering sieve of its fppf topology. -/
 theorem BigFppfSite.ofArrows_mem_topology_of_isOpenImmersion (B : BigFppfSite.{u})
     {T : B.Schemes} {ι : Type v} {X : ι → B.Schemes} (f : ∀ i, X i ⟶ T)
-    (hf : ∀ i, IsOpenImmersion (B.inclusion.map (f i)))
+    (hf : ∀ i, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (f i)))
     (hcov : ∀ x : B.inclusion.obj T, ∃ i, x ∈ Set.range (B.inclusion.map (f i))) :
     Sieve.ofArrows X f ∈ B.topology T := by
   have := hf
@@ -136,9 +138,9 @@ theorem BigFppfSite.ofArrows_mem_topology_of_isOpenImmersion (B : BigFppfSite.{u
 /-- A jointly surjective family of open immersions in the big fppf category over `S`
 generates a covering sieve of `AlgebraicGeometry.BigFppfOver.topology`. -/
 theorem BigFppfOver.ofArrows_mem_topology_of_isOpenImmersion (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {T : BigFppfOver B S hS} {ι : Type v}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {T : BigFppfOver B S hS} {ι : Type v}
     {X : ι → BigFppfOver B S hS} (f : ∀ i, X i ⟶ T)
-    (hf : ∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (f i)))
+    (hf : ∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (f i)))
     (hcov : ∀ x : (BigFppfOver.toScheme B S hS).obj T,
       ∃ i, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (f i))) :
     Sieve.ofArrows X f ∈ BigFppfOver.topology B S hS T := by
@@ -149,27 +151,27 @@ theorem BigFppfOver.ofArrows_mem_topology_of_isOpenImmersion (B : BigFppfSite.{u
 
 section Slice
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A scheme contained in a big fppf site, together with a morphism to `S`, regarded as an
 object of the big fppf category over `S`. -/
-def BigFppfOver.mk {Y : Scheme.{u}} (hY : B.Contains Y) (p : Y ⟶ S) : BigFppfOver B S hS :=
+def BigFppfOver.mk {Y : AlgebraicGeometry.Scheme.{u}} (hY : B.Contains Y) (p : Y ⟶ S) : BigFppfOver B S hS :=
   Over.mk (ObjectProperty.homMk (X := B.obj hY) (Y := B.obj hS) p)
 
 /-- The underlying scheme of `BigFppfOver.mk B S hS hY p` is `Y`. -/
-lemma BigFppfOver.toScheme_obj_mk {Y : Scheme.{u}} (hY : B.Contains Y) (p : Y ⟶ S) :
+lemma BigFppfOver.toScheme_obj_mk {Y : AlgebraicGeometry.Scheme.{u}} (hY : B.Contains Y) (p : Y ⟶ S) :
     (BigFppfOver.toScheme B S hS).obj (BigFppfOver.mk B S hS hY p) = Y :=
   rfl
 
 /-- A scheme morphism over `S` into a scheme contained in a big fppf site, regarded as a
 morphism of the big fppf category over `S`. -/
-def BigFppfOver.homMk {Y : Scheme.{u}} (hY : B.Contains Y) (p : Y ⟶ S)
+def BigFppfOver.homMk {Y : AlgebraicGeometry.Scheme.{u}} (hY : B.Contains Y) (p : Y ⟶ S)
     {T : BigFppfOver B S hS} (h : (BigFppfOver.toScheme B S hS).obj T ⟶ Y)
     (w : h ≫ p = B.inclusion.map T.hom) : T ⟶ BigFppfOver.mk B S hS hY p :=
   Over.homMk (ObjectProperty.homMk h) (by apply ObjectProperty.hom_ext; exact w)
 
 /-- The underlying scheme morphism of `BigFppfOver.homMk B S hS hY p h w` is `h`. -/
-lemma BigFppfOver.toScheme_map_homMk {Y : Scheme.{u}} (hY : B.Contains Y) (p : Y ⟶ S)
+lemma BigFppfOver.toScheme_map_homMk {Y : AlgebraicGeometry.Scheme.{u}} (hY : B.Contains Y) (p : Y ⟶ S)
     {T : BigFppfOver B S hS} (h : (BigFppfOver.toScheme B S hS).obj T ⟶ Y)
     (w : h ≫ p = B.inclusion.map T.hom) :
     (BigFppfOver.toScheme B S hS).map (BigFppfOver.homMk B S hS hY p h w) = h :=
@@ -187,7 +189,7 @@ end Slice
 
 section Representability
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Every sheaf `F` for the fppf topology of the big fppf category over `S` with a Zariski
 covering by representable open subfunctors — relatively representable open immersions
@@ -201,9 +203,9 @@ def HasZariskiGluing : Prop :=
     ∀ {ι : Type u} (X : ι → BigFppfOver B S hS) (f : ∀ i, yoneda.obj (X i) ⟶ F),
       (∀ i, Space.IsOpenImmersion B S hS (f i)) →
       Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (Sigma.desc f) →
-      ∃ (Y : Scheme.{u}) (p : Y ⟶ S)
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (p : Y ⟶ S)
         (g : ∀ i, (BigFppfOver.toScheme B S hS).obj (X i) ⟶ Y),
-        (∀ i, IsOpenImmersion (g i)) ∧
+        (∀ i, AlgebraicGeometry.IsOpenImmersion (g i)) ∧
         (∀ i, g i ≫ p = B.inclusion.map (X i).hom) ∧
         (∀ y : Y, ∃ i, y ∈ Set.range (g i)) ∧
         ∀ hY : B.Contains Y, Nonempty (F ≅ yoneda.obj (BigFppfOver.mk B S hS hY p))
@@ -229,3 +231,4 @@ end Representability
 end AlgebraicGeometry
 
 end
+end Stacks

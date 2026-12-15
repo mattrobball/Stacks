@@ -26,12 +26,14 @@ of `π₁(X') → π₁(X)`, whose normality (part of the exactness of Stacks 0B
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped PowerSeries.WithPiTopology
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
+open scoped _root_.PowerSeries.WithPiTopology
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Finiteness half of Stacks 03W1, given the normality of the geometric fundamental group.**
 Under de Jong's conjecture for `X` in every rank, the universal deformation ring of `ρ₀` with
@@ -40,10 +42,10 @@ normal. -/
 theorem moduleFinite_of_isUniversalFixedDeterminantDeformation_of_normal
     (k K : Type u) [Field k] [Finite k] [Field K] [Algebra k K] [IsAlgClosed K]
     (p ℓ n : ℕ) [CharP k p] [Fact ℓ.Prime] (_hℓp : ℓ ≠ p) (hn : ¬ ℓ ∣ n)
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    [IsCurve k f] [Smooth f] [IsProper f] [GeometricallyIrreducible f] [ConnectedSpace X]
-    (X' : Scheme.{u}) (q : X' ⟶ X) (fK : X' ⟶ Spec (.of K))
-    (_hbc : IsPullback q fK f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f] [ConnectedSpace X]
+    (X' : AlgebraicGeometry.Scheme.{u}) (q : X' ⟶ X) (fK : X' ⟶ AlgebraicGeometry.Spec (.of K))
+    (_hbc : IsPullback q fK f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
     [ConnectedSpace X'] (x : GeometricPoint X')
     (ρ₀ : EtaleFundamentalGroup X (x.map q) →ₜ* Matrix.GeneralLinearGroup (Fin n) (ZMod ℓ))
     (δ : EtaleFundamentalGroup X (x.map q) →ₜ* ℤ_[ℓ]ˣ)
@@ -73,3 +75,4 @@ theorem moduleFinite_of_isUniversalFixedDeterminantDeformation_of_normal
     exact (hrange ρ).symm ▸ hconj m ρ
 
 end AlgebraicGeometry
+end Stacks

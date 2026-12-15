@@ -89,9 +89,10 @@ vocabulary and universe setting of those steps so as to compose with them withou
 * [Stacks Project, Tag 08U8](https://stacks.math.columbia.edu/tag/08U8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u w
 
@@ -238,3 +239,4 @@ public theorem nonempty_lift_of_twist
 end Deformation.ToposThickening.FirstOrderLiftDiagram
 
 end
+end Stacks

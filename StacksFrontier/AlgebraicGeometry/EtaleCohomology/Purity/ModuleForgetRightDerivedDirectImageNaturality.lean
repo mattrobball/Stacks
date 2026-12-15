@@ -71,19 +71,19 @@ theorem etaleModuleForgetRightDerivedDirectImageIso_hom_naturality (q : ℕ)
   let sX := DerivedCategory.Plus.singleFunctor (EtaleModules.{u, 0} Λ X) 0
   let sX' := DerivedCategory.Plus.singleFunctor (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) 0
   -- (b) forgetting commutes with cohomology objects
-  have hb : UY.map ((F.rightDerivedPlus (q : ℤ)).map w) ≫
+  have hb : UY.map (((CategoryTheory.Functor.rightDerivedPlus F (q : ℤ))).map w) ≫
       (etaleModuleForgetPlusHomologyIso Λ Y (F.rightDerivedFunctorPlus.obj (sX.obj G'))
         (q : ℤ)).inv =
       (etaleModuleForgetPlusHomologyIso Λ Y (F.rightDerivedFunctorPlus.obj (sX.obj G))
         (q : ℤ)).inv ≫
-        HY.map (UY.mapDerivedCategoryPlus.map (F.rightDerivedFunctorPlus.map (sX.map w))) := by
+        HY.map ((CategoryTheory.Functor.mapDerivedCategoryPlus UY).map (F.rightDerivedFunctorPlus.map (sX.map w))) := by
     have hb' := (StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso UY
       (q : ℤ)).hom.naturality (DerivedCategory.Plus.ι.map
         (F.rightDerivedFunctorPlus.map (sX.map w)))
     exact (Iso.comp_inv_eq _).2 (((Iso.eq_inv_comp _).2 hb'.symm).trans
       (Category.assoc _ _ _).symm)
   -- (d) placing in degree `0` commutes with forgetting
-  have hd : HY.map (F'.rightDerivedFunctorPlus.map (UX.mapDerivedCategoryPlus.map (sX.map w))) ≫
+  have hd : HY.map (F'.rightDerivedFunctorPlus.map ((CategoryTheory.Functor.mapDerivedCategoryPlus UX).map (sX.map w))) ≫
       HY.map (F'.rightDerivedFunctorPlus.map (etaleModuleForgetPlusSingleIso Λ X 0 G').hom) =
       HY.map (F'.rightDerivedFunctorPlus.map (etaleModuleForgetPlusSingleIso Λ X 0 G).hom) ≫
         HY.map (F'.rightDerivedFunctorPlus.map (sX'.map (UX.map w))) := by

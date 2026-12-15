@@ -38,6 +38,7 @@ identifies `F.map ((f ≫ g).base.op.toLoc)` with `F.map (g.base.op.toLoc ≫ f.
 only up to unfolding, so rewriting inside a composite needs the laxer transparency.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Pseudofunctor Opposite
@@ -46,6 +47,7 @@ open scoped CategoryTheory.Bicategory
 universe v₁ u₁ v₂ u₂ v₃ u₃
 
 namespace CategoryTheory.Pseudofunctor.CoGrothendieck
+open scoped _root_.CategoryTheory.Pseudofunctor.CoGrothendieck
 
 variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {F : LocallyDiscrete 𝒮ᵒᵖ ⥤ᵖ Cat.{v₂, u₂}}
   {E : Type u₃} [Category.{v₃} E]
@@ -97,3 +99,4 @@ public def ιCompFunctorFrom (S : 𝒮) :
 end CategoryTheory.Pseudofunctor.CoGrothendieck
 
 end
+end Stacks

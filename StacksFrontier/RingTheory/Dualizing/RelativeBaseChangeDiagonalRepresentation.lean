@@ -71,8 +71,9 @@ latter.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 open CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
@@ -389,3 +390,4 @@ theorem isRelativeDualizingComplex_baseChange_of_residueFieldVanishing'
 end Dualizing
 
 end
+end Stacks

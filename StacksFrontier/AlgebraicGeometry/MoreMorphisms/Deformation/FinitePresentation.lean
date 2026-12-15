@@ -44,7 +44,7 @@ assembled by `Stacks.Thickenings.FirstOrderThickeningChart`.
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 /-- An ideal squeezed between `L` and `L ⊔ I * K`, for a square-zero ideal `I`, equals `L`. -/
-theorem Ideal.eq_of_le_of_le_sup_mul_of_sq_eq_bot {R : Type*} [CommRing R] {I K L : Ideal R}
+theorem _root_.Stacks.Ideal.eq_of_le_of_le_sup_mul_of_sq_eq_bot {R : Type*} [CommRing R] {I K L : Ideal R}
     (hI : I ^ 2 = ⊥) (hLK : L ≤ K) (hK : K ≤ L ⊔ I * K) : K = L := by
   have hIK : I * K ≤ L :=
     calc
@@ -57,7 +57,7 @@ theorem Ideal.eq_of_le_of_le_sup_mul_of_sq_eq_bot {R : Type*} [CommRing R] {I K 
   exact le_antisymm (hK.trans (sup_le le_rfl hIK)) hLK
 
 /-- If `L ≤ K` have the same image under a surjection `q`, then `K ≤ L ⊔ (ker q ⊓ K)`. -/
-theorem Ideal.le_sup_ker_inf_of_map_le {P Q : Type*} [CommRing P] [CommRing Q] {q : P →+* Q}
+theorem _root_.Stacks.Ideal.le_sup_ker_inf_of_map_le {P Q : Type*} [CommRing P] [CommRing Q] {q : P →+* Q}
     (hq : Function.Surjective q) {K L : Ideal P} (hLK : L ≤ K) (h : K.map q ≤ L.map q) :
     K ≤ L ⊔ (RingHom.ker q ⊓ K) := by
   intro x hx
@@ -70,7 +70,7 @@ theorem Ideal.le_sup_ker_inf_of_map_le {P Q : Type*} [CommRing P] [CommRing Q] {
 /-- In a commutative square of ring maps with surjective sides, if the kernel of the lower map
 is the image of the kernel of the left map, then the kernel of the right map is the image of the
 kernel of the upper map. -/
-theorem Ideal.map_ker_eq_ker_of_comp_eq {P P₀ B B₀ : Type*} [CommRing P] [CommRing P₀]
+theorem _root_.Stacks.Ideal.map_ker_eq_ker_of_comp_eq {P P₀ B B₀ : Type*} [CommRing P] [CommRing P₀]
     [CommRing B] [CommRing B₀] {p : P →+* B} {qP : P →+* P₀} {qB : B →+* B₀} {p₀ : P₀ →+* B₀}
     (hcomm : qB.comp p = p₀.comp qP) (hp : Function.Surjective p)
     (hqP : Function.Surjective qP) (hker : RingHom.ker qB = (RingHom.ker qP).map p) :
@@ -91,7 +91,7 @@ theorem Ideal.map_ker_eq_ker_of_comp_eq {P P₀ B B₀ : Type*} [CommRing P] [Co
 
 /-- Let `I ⊆ R` be square-zero and `K` an ideal of an `R`-algebra `P` with `P / K` flat over
 `R`. If the image of `K` under a surjection with kernel `I P` is finitely generated, so is `K`. -/
-theorem Ideal.fg_of_fg_map_of_flat_of_sq_eq_bot {R P Q : Type*} [CommRing R] [CommRing P]
+theorem _root_.Stacks.Ideal.fg_of_fg_map_of_flat_of_sq_eq_bot {R P Q : Type*} [CommRing R] [CommRing P]
     [CommRing Q] [Algebra R P] {I : Ideal R} (hI : I ^ 2 = ⊥) {q : P →+* Q}
     (hq : Function.Surjective q) (hker : RingHom.ker q = I.map (algebraMap R P)) {K : Ideal P}
     [Module.Flat R (P ⧸ K)] (hK : (K.map q).FG) : K.FG := by
@@ -107,14 +107,14 @@ theorem Ideal.fg_of_fg_map_of_flat_of_sq_eq_bot {R P Q : Type*} [CommRing R] [Co
   have hsq : I.map (algebraMap R P) ^ 2 = ⊥ := by rw [← Ideal.map_pow, hI, Ideal.map_bot]
   have hinter : RingHom.ker q ⊓ K ≤ I.map (algebraMap R P) * K := by
     rw [hker]
-    exact Ideal.map_inf_le_map_mul_of_flat I K
-  exact (Ideal.eq_of_le_of_le_sup_mul_of_sq_eq_bot hsq hLK
-    ((Ideal.le_sup_ker_inf_of_map_le hq hLK hmap).trans (sup_le_sup_left hinter _))) ▸
+    exact Stacks.Ideal.map_inf_le_map_mul_of_flat I K
+  exact (Stacks.Ideal.eq_of_le_of_le_sup_mul_of_sq_eq_bot hsq hLK
+    ((Stacks.Ideal.le_sup_ker_inf_of_map_le hq hLK hmap).trans (sup_le_sup_left hinter _))) ▸
     Submodule.fg_span (Set.finite_range z)
 
 /-- A surjection with kernel `J` induces an isomorphism from the quotient by `J`, compatible with
 the quotient map. -/
-private theorem exists_ringEquiv_quotient_apply_mk {P Q : Type*} [CommRing P] [CommRing Q]
+private theorem _root_.Stacks.exists_ringEquiv_quotient_apply_mk {P Q : Type*} [CommRing P] [CommRing Q]
     {J : Ideal P} {q : P →+* Q} (hq : Function.Surjective q) (hJ : RingHom.ker q = J) :
     ∃ e : (P ⧸ J) ≃+* Q, ∀ a, e (Ideal.Quotient.mk J a) = q a :=
   ⟨(Ideal.quotEquivOfEq hJ.symm).trans (RingHom.quotientKerEquivOfSurjective hq), fun a => by
@@ -122,14 +122,14 @@ private theorem exists_ringEquiv_quotient_apply_mk {P Q : Type*} [CommRing P] [C
 
 /-- A ring map which, modulo ideals `J` and `K`, is identified with a map of finite
 presentation induces a map of finite presentation `A' / J → B' / K`. -/
-theorem RingHom.FinitePresentation.quotientMap_of_comp_eq {A' B' A B : Type*} [CommRing A']
+theorem _root_.Stacks.RingHom.FinitePresentation.quotientMap_of_comp_eq {A' B' A B : Type*} [CommRing A']
     [CommRing B'] [CommRing A] [CommRing B] {J : Ideal A'} {K : Ideal B'} {φ' : A' →+* B'}
     {hJK : J ≤ K.comap φ'} (φ : A →+* B) (qA : A' →+* A) (qB : B' →+* B)
     (hqA : Function.Surjective qA) (hqB : Function.Surjective qB) (hJ : RingHom.ker qA = J)
     (hK : RingHom.ker qB = K) (hsq : φ.comp qA = qB.comp φ') (hφ : φ.FinitePresentation) :
     (Ideal.quotientMap K φ' hJK).FinitePresentation := by
-  obtain ⟨eA, heA⟩ := exists_ringEquiv_quotient_apply_mk hqA hJ
-  obtain ⟨eB, heB⟩ := exists_ringEquiv_quotient_apply_mk hqB hK
+  obtain ⟨eA, heA⟩ := Stacks.exists_ringEquiv_quotient_apply_mk hqA hJ
+  obtain ⟨eB, heB⟩ := Stacks.exists_ringEquiv_quotient_apply_mk hqB hK
   have hconj : Ideal.quotientMap K φ' hJK = eB.symm.toRingHom.comp (φ.comp eA.toRingHom) := by
     ext a
     apply eB.injective
@@ -301,7 +301,7 @@ private theorem appLE_finitePresentation_of_firstOrder
     change Ideal.map (φ'.comp α) I = CX.sourceIdeal
     rw [← hcompMap]
   have hquot : (Ideal.quotientMap K φ' Ideal.le_comap_map).FinitePresentation :=
-    .quotientMap_of_comp_eq (f.appLE _ _ hVU).hom (iY.app U').hom (iX.app V').hom
+    RingHom.FinitePresentation.quotientMap_of_comp_eq (f.appLE _ _ hVU).hom (iY.app U').hom (iX.app V').hom
       CY.source_app_surjective CX.source_app_surjective CY.sourceIdeal_eq_ker.symm
       (hK.trans CX.sourceIdeal_eq_ker).symm
       (congrArg CommRingCat.Hom.hom (app_comp_appLE_eq_of_comp_eq hcomm U' V' hV'U hVU))

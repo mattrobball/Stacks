@@ -30,9 +30,11 @@ components than the chain is, up to reversal, a chain of type `A`, `B`, `C` or
 
 @[expose] public section
 
-open Matrix
+namespace Stacks
+open _root_.Matrix
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 private abbrev IsFiveConfiguration (T : NumericalType) (v : Fin 5 → Fin T.componentCount)
     (w : ℤ) : Prop :=
@@ -576,3 +578,4 @@ public lemma classify_long_chain_of_minus_two_indices {t : ℕ} (T : NumericalTy
         hminusTwo W hW hweights hedges hzero (Or.inr hleftB) (Or.inr hrightB))
 
 end AlgebraicGeometry.NumericalType
+end Stacks

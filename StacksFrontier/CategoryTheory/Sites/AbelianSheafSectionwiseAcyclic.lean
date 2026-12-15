@@ -42,13 +42,15 @@ of sheafification; both are available for abelian-group-valued sheaves on any si
 sheafification.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe w v u
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type u} [Category.{v} C]
 
@@ -70,6 +72,7 @@ theorem exactAt_of_sectionwise {ι : Type*} {c : ComplexShape ι}
 end CategoryTheory.Presheaf
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasSheafify J AddCommGrpCat.{w}]
@@ -102,3 +105,4 @@ theorem acyclic_of_sectionwise (X : CochainComplex (Sheaf J AddCommGrpCat.{w}) �
 end CategoryTheory.Sheaf
 
 end
+end Stacks

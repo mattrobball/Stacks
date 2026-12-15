@@ -43,13 +43,15 @@ it builds at a transparency that will not unfold `DerivedCategory.Plus.Qh`.
 * [Stacks, Tag 015M](https://stacks.math.columbia.edu/tag/015M), when it is an isomorphism
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w w₁ w₂ v v₁ v₂ u u₁ u₂
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 -- Pointwise right derivability is found from `EnoughInjectives` before any other instance.
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
@@ -120,7 +122,7 @@ lemma rightDerivedFunctorPlusNatIso_hom_fac_app {F G : A ⥤ B} [F.Additive] [G.
         (rightDerivedFunctorPlusNatIso e).hom.app (DerivedCategory.Plus.Qh.obj K) =
       DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusNatIso e).hom.app K) ≫
         G.rightDerivedFunctorPlusUnith.app K :=
-  rightDerivedNatTrans_app F.rightDerivedFunctorPlus G.rightDerivedFunctorPlus
+  Functor.rightDerivedNatTrans_app F.rightDerivedFunctorPlus G.rightDerivedFunctorPlus
     F.rightDerivedFunctorPlusUnith G.rightDerivedFunctorPlusUnith
     (HomotopyCategory.Plus.quasiIso A)
     (Functor.isoWhiskerRight (mapHomotopyCategoryPlusNatIso e) DerivedCategory.Plus.Qh).hom K
@@ -132,7 +134,7 @@ lemma rightDerivedFunctorPlusNatIso_inv_fac_app {F G : A ⥤ B} [F.Additive] [G.
         (rightDerivedFunctorPlusNatIso e).inv.app (DerivedCategory.Plus.Qh.obj K) =
       DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusNatIso e).inv.app K) ≫
         F.rightDerivedFunctorPlusUnith.app K :=
-  rightDerivedNatTrans_app G.rightDerivedFunctorPlus F.rightDerivedFunctorPlus
+  Functor.rightDerivedNatTrans_app G.rightDerivedFunctorPlus F.rightDerivedFunctorPlus
     G.rightDerivedFunctorPlusUnith F.rightDerivedFunctorPlusUnith
     (HomotopyCategory.Plus.quasiIso A)
     (Functor.isoWhiskerRight (mapHomotopyCategoryPlusNatIso e) DerivedCategory.Plus.Qh).inv K
@@ -326,3 +328,4 @@ end WhiskerRight
 end CategoryTheory.Functor
 
 end
+end Stacks

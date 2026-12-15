@@ -154,7 +154,7 @@ theorem rightUnitor_inv_tensorSectionsAt (M : X.Modules) (V : X.Opens)
     (ρ_ M).inv.val.app (op V) t =
       tensorSectionsAt X.presheaf X.ringCatSheaf.property (op V) M (𝟙_ X.Modules) t (1 : Γ(X, V)) :=
   (congrArg (fun i : M ⊗ 𝟙_ X.Modules ≅ M => i.inv.val.app (op V) t)
-      (_root_.SheafOfModules.rightUnitor_sheafTensor_eq_iso X.toRingedSpace.sheaf M)).trans
+      (SheafOfModules.rightUnitor_sheafTensor_eq_iso X.toRingedSpace.sheaf M)).trans
     (Stacks.SheafOfModules.tensorSheafUnitRightIso_inv_app _ _ M (op V) t)
 
 /-! ### The restricted tensor product on a product section -/
@@ -171,12 +171,12 @@ theorem pullbackTensorComparison_pullbackSection_tensorSectionsAt {Y : Scheme.{u
     (A B : X.Modules) (U : X.Opens) (V : Y.Opens) (h : V ≤ f ⁻¹ᵁ U)
     (a : A.val.obj (op U)) (b : B.val.obj (op U)) :
     (pullbackTensorComparison f A B).val.app (op V)
-        (Scheme.Modules.pullbackSection f (A ⊗ B) U V h
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection f (A ⊗ B) U V h
           (tensorSectionsAt X.presheaf X.ringCatSheaf.property (op U) A B a b)) =
       tensorSectionsAt Y.presheaf Y.ringCatSheaf.property (op V)
         ((Scheme.Modules.pullback f).obj A) ((Scheme.Modules.pullback f).obj B)
-        (Scheme.Modules.pullbackSection f A U V h a)
-        (Scheme.Modules.pullbackSection f B U V h b) := by
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection f A U V h a)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection f B U V h b) := by
   refine Eq.trans (PresheafOfModules.naturality_apply (pullbackTensorComparison f A B).val
     (homOfLE h).op
     (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app (A ⊗ B)).val.app (op U)
@@ -205,9 +205,9 @@ theorem pullbackTensorComparison_inv_tensorSectionsAt {Y : Scheme.{u}} (f : Y �
     (pullbackTensorComparisonIso f A B).inv.val.app (op V)
         (tensorSectionsAt Y.presheaf Y.ringCatSheaf.property (op V)
           ((Scheme.Modules.pullback f).obj A) ((Scheme.Modules.pullback f).obj B)
-          (Scheme.Modules.pullbackSection f A U V h a)
-          (Scheme.Modules.pullbackSection f B U V h b)) =
-      Scheme.Modules.pullbackSection f (A ⊗ B) U V h
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection f A U V h a)
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection f B U V h b)) =
+      AlgebraicGeometry.Scheme.Modules.pullbackSection f (A ⊗ B) U V h
         (tensorSectionsAt X.presheaf X.ringCatSheaf.property (op U) A B a b) :=
   iso_inv_val_app_eq_of (pullbackTensorComparisonIso f A B) V _ _
     (pullbackTensorComparison_pullbackSection_tensorSectionsAt f A B U V h a b)
@@ -259,25 +259,25 @@ theorem restrictTensorIso_hom_tensorSectionsAt (W : X.Opens) (A B : X.Modules)
         (Scheme.Modules.restrictFunctorIsoPullback W.ι).inv.app B).val.app (op V) y)
     ((tensorSectionsAt_whiskerRight ((Scheme.Modules.restrictFunctorIsoPullback W.ι).inv.app A)
           ((Scheme.Modules.pullback W.ι).obj B) V
-          (Scheme.Modules.pullbackSection W.ι A (W.ι ''ᵁ V) V h a)
-          (Scheme.Modules.pullbackSection W.ι B (W.ι ''ᵁ V) V h b)).trans
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection W.ι A (W.ι ''ᵁ V) V h a)
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection W.ι B (W.ι ''ᵁ V) V h b)).trans
       (congrArg (fun z : ((Scheme.Modules.restrictFunctor W.ι).obj A).val.obj (op V) =>
           tensorSectionsAt (↑W : Scheme.{u}).presheaf (↑W : Scheme.{u}).ringCatSheaf.property (op V)
             ((Scheme.Modules.restrictFunctor W.ι).obj A)
             ((Scheme.Modules.pullback W.ι).obj B) z
-            (Scheme.Modules.pullbackSection W.ι B (W.ι ''ᵁ V) V h b))
-        (Scheme.Modules.restrictFunctorIsoPullback_inv_pullbackSection W.ι A (W.ι ''ᵁ V) V h
+            (AlgebraicGeometry.Scheme.Modules.pullbackSection W.ι B (W.ι ''ᵁ V) V h b))
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback_inv_pullbackSection W.ι A (W.ι ''ᵁ V) V h
           le_rfl a)))) ?_
   refine Eq.trans (tensorSectionsAt_whiskerLeft ((Scheme.Modules.restrictFunctor W.ι).obj A)
     ((Scheme.Modules.restrictFunctorIsoPullback W.ι).inv.app B) V
     (A.val.map (homOfLE (le_refl (W.ι ''ᵁ V))).op a)
-    (Scheme.Modules.pullbackSection W.ι B (W.ι ''ᵁ V) V h b)) ?_
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection W.ι B (W.ι ''ᵁ V) V h b)) ?_
   exact congrArg (fun z : ((Scheme.Modules.restrictFunctor W.ι).obj B).val.obj (op V) =>
       tensorSectionsAt (↑W : Scheme.{u}).presheaf (↑W : Scheme.{u}).ringCatSheaf.property (op V)
         ((Scheme.Modules.restrictFunctor W.ι).obj A)
         ((Scheme.Modules.restrictFunctor W.ι).obj B)
         (A.val.map (homOfLE (le_refl (W.ι ''ᵁ V))).op a) z)
-    (Scheme.Modules.restrictFunctorIsoPullback_inv_pullbackSection W.ι B (W.ι ''ᵁ V) V h le_rfl b)
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback_inv_pullbackSection W.ι B (W.ι ''ᵁ V) V h le_rfl b)
 
 /-- **The restriction of a tensor product on a product section, in the inverse direction**: the
 section of `A|_W ⊗ B|_W` determined by `a` and `b` comes from the section of `A ⊗ B` determined by
@@ -562,9 +562,9 @@ trivialisation generates on arbitrarily small opens, and
 `Stacks.SheafOfModules.notMem_maximalIdeal_smul_top_of_exists_surjective_smul` asks exactly for
 that. -/
 theorem notMem_maximalIdeal_smul_top_restrictIsoUnit_inv_one
-    (M : _root_.SheafOfModules.{u} (_root_.structureSheafRing X.toRingedSpace))
+    (M : _root_.SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
     [Stacks.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-      (_root_.structureSheafRing X.toRingedSpace).property M]
+      (structureSheafRing X.toRingedSpace).property M]
     (W : X.Opens)
     (θ : (Scheme.Modules.restrictFunctor W.ι).obj M ≅ 𝟙_ (↑W : Scheme.{u}).Modules)
     (y : X) (hy : y ∈ W.ι ''ᵁ (⊤ : (↑W : Scheme.{u}).Opens)) :
@@ -596,9 +596,9 @@ The open `U` and the inequality `U ≤ j(⊤)` are parameters rather than `W` an
 the equation `hw`, for the transparency reason in this module's implementation notes: the consumer
 instantiates both from its own goal. -/
 theorem notMem_maximalIdeal_smul_top_restrictIsoUnit_res
-    (M : _root_.SheafOfModules.{u} (_root_.structureSheafRing X.toRingedSpace))
+    (M : _root_.SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
     [Stacks.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-      (_root_.structureSheafRing X.toRingedSpace).property M]
+      (structureSheafRing X.toRingedSpace).property M]
     (W : X.Opens)
     (θ : (Scheme.Modules.restrictFunctor W.ι).obj M ≅ 𝟙_ (↑W : Scheme.{u}).Modules)
     (U : X.Opens) (hU : U ≤ W.ι ''ᵁ (⊤ : (↑W : Scheme.{u}).Opens)) (w : M.val.obj (op U))

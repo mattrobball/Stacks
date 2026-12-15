@@ -213,11 +213,11 @@ lemma presheafRestriction_comp_mapAugmentation (f : C' ⥤ C) (g : C'' ⥤ C')
     {Q : ChainComplex (Cᵒᵖ ⥤ AddCommGrpCat.{max u u' u'' v}) ℕ}
     {Z : Cᵒᵖ ⥤ AddCommGrpCat.{max u u' u'' v}}
     (ε : Q ⟶ (ChainComplex.single₀ (Cᵒᵖ ⥤ AddCommGrpCat.{max u u' u'' v})).obj Z) :
-    (presheafRestriction.{u, u'', max u' v} (g ⋙ f)).mapAugmentation ε =
-      (presheafRestriction.{u', u'', max u v} g).mapAugmentation
-        ((presheafRestriction.{u, u', max u'' v} f).mapAugmentation ε) := by
+    (CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u, u'', max u' v} (g ⋙ f)) ε) =
+      (CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u', u'', max u v} g)
+        ((CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u, u', max u'' v} f) ε))) := by
   refine HomologicalComplex.to_single_hom_ext ?_
-  simp only [Functor.mapAugmentation_f_zero]
+  simp only [CategoryTheory.Functor.mapAugmentation_f_zero]
   exact presheafRestriction_comp_map f g (ε.f 0)
 
 end Composition
@@ -232,7 +232,7 @@ variable {C : Type u} {C' : Type u'} [SmallCategory C] [SmallCategory C']
 `f.op ⋙ F`, restriction of presheaves being exact. -/
 instance quasiIso_presheafRestriction_mapAugmentation (f : C' ⥤ C)
     (F : Cᵒᵖ ⥤ AddCommGrpCat.{max u u' v}) :
-    QuasiIso ((presheafRestriction.{u, u', v} f).mapAugmentation (ProjectiveResolution.of F).π) :=
+    QuasiIso ((CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u, u', v} f) (ProjectiveResolution.of F).π)) :=
   inferInstance
 
 /-- The map on homology induced by `f : C' ⥤ C` and `t : F' ⟶ f.op ⋙ F`, with the
@@ -241,8 +241,8 @@ def homologyMapAux (f : C' ⥤ C) {F : Cᵒᵖ ⥤ AddCommGrpCat.{max u u' v}}
     {F' : C'ᵒᵖ ⥤ AddCommGrpCat.{max u u' v}} (t : F' ⟶ f.op ⋙ F) (n : ℕ) :
     ((colim : (C'ᵒᵖ ⥤ AddCommGrpCat.{max u u' v}) ⥤ _).leftDerived n).obj F' ⟶
       ((colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u u' v}) ⥤ _).leftDerived n).obj F :=
-  ProjectiveResolution.transferHomology colim (ProjectiveResolution.of F')
-      ((presheafRestriction.{u, u', v} f).mapAugmentation (ProjectiveResolution.of F).π) t
+  CategoryTheory.ProjectiveResolution.transferHomology colim (ProjectiveResolution.of F')
+      ((CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u, u', v} f) (ProjectiveResolution.of F).π)) t
       (colimitRestrictionPreComplex.{u, u', v} f (ProjectiveResolution.of F).complex) n ≫
     ((ProjectiveResolution.of F).isoLeftDerivedObj colim n).inv
 
@@ -254,7 +254,7 @@ theorem homologyMapAux_eq (f : C' ⥤ C) {F : Cᵒᵖ ⥤ AddCommGrpCat.{max u u
     (φ : (ProjectiveResolution.of F').complex ⟶
       ((presheafRestriction.{u, u', v} f).mapHomologicalComplex (ComplexShape.down ℕ)).obj
         (ProjectiveResolution.of F).complex)
-    (hφ : φ ≫ (presheafRestriction.{u, u', v} f).mapAugmentation (ProjectiveResolution.of F).π =
+    (hφ : φ ≫ (CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u, u', v} f) (ProjectiveResolution.of F).π) =
       (ProjectiveResolution.of F').π ≫ (ChainComplex.single₀ _).map t) :
     homologyMapAux.{u, u', v} f t n =
       ((ProjectiveResolution.of F').isoLeftDerivedObj colim n).hom ≫
@@ -265,8 +265,8 @@ theorem homologyMapAux_eq (f : C' ⥤ C) {F : Cᵒᵖ ⥤ AddCommGrpCat.{max u u
             colimitRestrictionPreComplex.{u, u', v} f (ProjectiveResolution.of F).complex) ≫
         ((ProjectiveResolution.of F).isoLeftDerivedObj colim n).inv := by
   dsimp only [homologyMapAux]
-  rw [ProjectiveResolution.transferHomology_eq colim (ProjectiveResolution.of F')
-      ((presheafRestriction.{u, u', v} f).mapAugmentation (ProjectiveResolution.of F).π) t
+  rw [CategoryTheory.ProjectiveResolution.transferHomology_eq colim (ProjectiveResolution.of F')
+      ((CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u, u', v} f) (ProjectiveResolution.of F).π)) t
       (colimitRestrictionPreComplex.{u, u', v} f (ProjectiveResolution.of F).complex) n φ hφ]
   exact Category.assoc _ _ _
 
@@ -279,21 +279,21 @@ theorem homologyMapAux_iso (f g : C' ⥤ C) (e : f ≅ g)
     homologyMapAux.{u, u', v} f t n = homologyMapAux.{u, u', v} g s n := by
   have haug : presheafRestrictionMapComplex.{u, u', v} f g (NatTrans.op e.hom)
           (ProjectiveResolution.of F).complex ≫
-        (presheafRestriction.{u, u', v} f).mapAugmentation (ProjectiveResolution.of F).π =
-      (presheafRestriction.{u, u', v} g).mapAugmentation (ProjectiveResolution.of F).π ≫
+        (CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u, u', v} f) (ProjectiveResolution.of F).π) =
+      (CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u, u', v} g) (ProjectiveResolution.of F).π) ≫
         (ChainComplex.single₀ _).map
           ((presheafRestrictionMap.{u, u', v} f g (NatTrans.op e.hom)).app F) := by
     refine HomologicalComplex.to_single_hom_ext ?_
     simpa using
       ((presheafRestrictionMap.{u, u', v} f g (NatTrans.op e.hom)).naturality
         ((ProjectiveResolution.of F).π.f 0)).symm
-  have hψ := ProjectiveResolution.lift'_commutes s (ProjectiveResolution.of F')
-    ((presheafRestriction.{u, u', v} g).mapAugmentation (ProjectiveResolution.of F).π)
-  have hφ : (ProjectiveResolution.lift' s (ProjectiveResolution.of F')
-          ((presheafRestriction.{u, u', v} g).mapAugmentation (ProjectiveResolution.of F).π) ≫
+  have hψ := CategoryTheory.ProjectiveResolution.lift'_commutes s (ProjectiveResolution.of F')
+    ((CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u, u', v} g) (ProjectiveResolution.of F).π))
+  have hφ : (CategoryTheory.ProjectiveResolution.lift' s (ProjectiveResolution.of F')
+          ((CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u, u', v} g) (ProjectiveResolution.of F).π)) ≫
         presheafRestrictionMapComplex.{u, u', v} f g (NatTrans.op e.hom)
           (ProjectiveResolution.of F).complex) ≫
-      (presheafRestriction.{u, u', v} f).mapAugmentation (ProjectiveResolution.of F).π =
+      (CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u, u', v} f) (ProjectiveResolution.of F).π) =
       (ProjectiveResolution.of F').π ≫ (ChainComplex.single₀ _).map t := by
     rw [assoc, haug, ← assoc, hψ, assoc, ← Functor.map_comp, h]
     rfl
@@ -311,10 +311,10 @@ variable {C : Type u} [SmallCategory C] [EnoughProjectives (Cᵒᵖ ⥤ AddCommG
 theorem homologyMapAux_id (F : Cᵒᵖ ⥤ AddCommGrpCat.{max u v}) (n : ℕ) :
     homologyMapAux.{u, u, v} (𝟭 C) (𝟙 F) n = 𝟙 _ := by
   have hφ : 𝟙 (ProjectiveResolution.of F).complex ≫
-      (presheafRestriction.{u, u, v} (𝟭 C)).mapAugmentation (ProjectiveResolution.of F).π =
+      (CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u, u, v} (𝟭 C)) (ProjectiveResolution.of F).π) =
       (ProjectiveResolution.of F).π ≫ (ChainComplex.single₀ _).map (𝟙 F) := by
-    refine ProjectiveResolution.comp_single₀_map_eq_of_f_zero _ _ _ _ ?_
-    simp only [HomologicalComplex.id_f, id_comp, Functor.mapAugmentation_f_zero]
+    refine CategoryTheory.ProjectiveResolution.comp_single₀_map_eq_of_f_zero _ _ _ _ ?_
+    simp only [HomologicalComplex.id_f, id_comp, CategoryTheory.Functor.mapAugmentation_f_zero]
     rfl
   have key : ((colim : (Cᵒᵖ ⥤ AddCommGrpCat.{max u v}) ⥤ _).mapHomologicalComplex
             (ComplexShape.down ℕ)).map (𝟙 (ProjectiveResolution.of F).complex) ≫
@@ -343,24 +343,24 @@ theorem homologyMapAux_comp (f : C' ⥤ C) (g : C'' ⥤ C')
     (n : ℕ) :
     homologyMapAux.{u, u'', max u' v} (g ⋙ f) (s ≫ Functor.whiskerLeft g.op t) n =
       homologyMapAux.{u', u'', max u v} g s n ≫ homologyMapAux.{u, u', max u'' v} f t n := by
-  have hψf := ProjectiveResolution.lift'_commutes t (ProjectiveResolution.of F')
-    ((presheafRestriction.{u, u', max u'' v} f).mapAugmentation (ProjectiveResolution.of F).π)
-  have hψg := ProjectiveResolution.lift'_commutes s (ProjectiveResolution.of F'')
-    ((presheafRestriction.{u', u'', max u v} g).mapAugmentation (ProjectiveResolution.of F').π)
-  have hφ : (ProjectiveResolution.lift' s (ProjectiveResolution.of F'')
-            ((presheafRestriction.{u', u'', max u v} g).mapAugmentation
-              (ProjectiveResolution.of F').π) ≫
+  have hψf := CategoryTheory.ProjectiveResolution.lift'_commutes t (ProjectiveResolution.of F')
+    ((CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u, u', max u'' v} f) (ProjectiveResolution.of F).π))
+  have hψg := CategoryTheory.ProjectiveResolution.lift'_commutes s (ProjectiveResolution.of F'')
+    ((CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u', u'', max u v} g) (ProjectiveResolution.of F').π))
+  have hφ : (CategoryTheory.ProjectiveResolution.lift' s (ProjectiveResolution.of F'')
+            ((CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u', u'', max u v} g)
+              (ProjectiveResolution.of F').π)) ≫
           ((presheafRestriction.{u', u'', max u v} g).mapHomologicalComplex
               (ComplexShape.down ℕ)).map
-            (ProjectiveResolution.lift' t (ProjectiveResolution.of F')
-              ((presheafRestriction.{u, u', max u'' v} f).mapAugmentation
-                (ProjectiveResolution.of F).π))) ≫
-        (presheafRestriction.{u, u'', max u' v} (g ⋙ f)).mapAugmentation
-          (ProjectiveResolution.of F).π =
+            (CategoryTheory.ProjectiveResolution.lift' t (ProjectiveResolution.of F')
+              ((CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u, u', max u'' v} f)
+                (ProjectiveResolution.of F).π)))) ≫
+        (CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u, u'', max u' v} (g ⋙ f))
+          (ProjectiveResolution.of F).π) =
       (ProjectiveResolution.of F'').π ≫
         (ChainComplex.single₀ _).map (s ≫ Functor.whiskerLeft g.op t) := by
     rw [presheafRestriction_comp_mapAugmentation f g, assoc,
-      Functor.map_comp_mapAugmentation, hψf, Functor.mapAugmentation_comp_single₀_map,
+      CategoryTheory.Functor.map_comp_mapAugmentation, hψf, CategoryTheory.Functor.mapAugmentation_comp_single₀_map,
       ← assoc, hψg, assoc, ← CategoryTheory.Functor.map_comp]
     rfl
   rw [homologyMapAux_eq (g ⋙ f) _ n _ hφ, homologyMapAux_eq g s n _ hψg,

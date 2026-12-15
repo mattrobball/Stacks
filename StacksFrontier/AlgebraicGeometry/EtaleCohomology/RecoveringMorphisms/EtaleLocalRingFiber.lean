@@ -111,7 +111,7 @@ namespace AlgebraicGeometry
 
 /-- A ring homomorphism conjugated at either end by a ring isomorphism is local as soon as it is:
 ring isomorphisms reflect units. -/
-private theorem isLocalHom_comp_ringEquiv {R S T U : Type*} [Semiring R] [Semiring S]
+private theorem _root_.Stacks.AlgebraicGeometry.isLocalHom_comp_ringEquiv {R S T U : Type*} [Semiring R] [Semiring S]
     [Semiring T] [Semiring U] (ε : R ≃+* S) (F : S →+* T) (δ : T ≃+* U) (hF : IsLocalHom F) :
     IsLocalHom ((δ.toRingHom.comp F).comp ε.toRingHom) := by
   refine ⟨fun a h => ?_⟩
@@ -131,90 +131,90 @@ comparison `Stacks.commRingPresheafFiberIso` with the equality of presheaves
 can be computed on germs
 (`AlgebraicGeometry.toPresheafFiber_comp_etaleLocalRingIsoCommFiber`), which the coefficient
 compatibility of step (3) of [Stacks Project, Tag 04I6] needs. -/
-def etaleLocalRingIsoCommFiber (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (s : GeometricPoint S) :
-    etaleLocalRing B S hS s ≅
+def _root_.Stacks.AlgebraicGeometry.etaleLocalRingIsoCommFiber (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (s : Stacks.AlgebraicGeometry.GeometricPoint S) :
+    Stacks.AlgebraicGeometry.etaleLocalRing B S hS s ≅
       (forget₂ CommRingCat.{u} RingCat.{u}).obj
-        (Stacks.ringFiber (geometricPointSitePoint B S hS s)
-          (SmallEtale.commRingStructurePresheaf B S hS)) :=
-  eqToIso (congrArg ((geometricPointSitePoint B S hS s).presheafFiber (A := RingCat.{u})).obj
-      (commRingStructurePresheaf_comp_forget₂ B S hS).symm) ≪≫
-    Stacks.commRingPresheafFiberIso (geometricPointSitePoint B S hS s)
-      (SmallEtale.commRingStructurePresheaf B S hS)
+        (Stacks.ringFiber (Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS s)
+          (Stacks.AlgebraicGeometry.SmallEtale.commRingStructurePresheaf B S hS)) :=
+  eqToIso (congrArg ((Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS s).presheafFiber (A := RingCat.{u})).obj
+      (Stacks.AlgebraicGeometry.commRingStructurePresheaf_comp_forget₂ B S hS).symm) ≪≫
+    Stacks.commRingPresheafFiberIso (Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS s)
+      (Stacks.AlgebraicGeometry.SmallEtale.commRingStructurePresheaf B S hS)
 
 /-- A germ in the `RingCat`-valued structure sheaf, transported along the equality
 `commRingStructurePresheaf_comp_forget₂`, is the germ in the `CommRingCat`-valued one. -/
-private theorem toPresheafFiber_structureSheaf_comp_eqToHom (B : BigEtaleSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (s : GeometricPoint S) (W : SmallEtale B S hS)
-    (u : (geometricPointSitePoint B S hS s).fiber.obj W) :
-    (geometricPointSitePoint B S hS s).toPresheafFiber W u
-          (SmallEtale.structureSheaf B S hS).obj ≫
-        eqToHom (congrArg ((geometricPointSitePoint B S hS s).presheafFiber
+private theorem _root_.Stacks.AlgebraicGeometry.toPresheafFiber_structureSheaf_comp_eqToHom (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) (s : Stacks.AlgebraicGeometry.GeometricPoint S) (W : Stacks.AlgebraicGeometry.SmallEtale B S hS)
+    (u : (Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS s).fiber.obj W) :
+    (Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS s).toPresheafFiber W u
+          (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS).obj ≫
+        eqToHom (congrArg ((Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS s).presheafFiber
             (A := RingCat.{u})).obj
-          (commRingStructurePresheaf_comp_forget₂ B S hS).symm) =
-      (geometricPointSitePoint B S hS s).toPresheafFiber W u
-        (SmallEtale.commRingStructurePresheaf B S hS ⋙ forget₂ CommRingCat.{u} RingCat.{u}) :=
-  (Stacks.Sheaves.StalkGerm.toPresheafFiber_eqToHom (geometricPointSitePoint B S hS s)
-    (A := RingCat.{u}) (commRingStructurePresheaf_comp_forget₂ B S hS).symm W u rfl).trans
+          (Stacks.AlgebraicGeometry.commRingStructurePresheaf_comp_forget₂ B S hS).symm) =
+      (Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS s).toPresheafFiber W u
+        (Stacks.AlgebraicGeometry.SmallEtale.commRingStructurePresheaf B S hS ⋙ forget₂ CommRingCat.{u} RingCat.{u}) :=
+  (Stacks.Sheaves.StalkGerm.toPresheafFiber_eqToHom (Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS s)
+    (A := RingCat.{u}) (Stacks.AlgebraicGeometry.commRingStructurePresheaf_comp_forget₂ B S hS).symm W u rfl).trans
     (Category.id_comp _)
 
 /-- **The comparison of the two spellings of the étale local ring carries germs to germs.**  The
 germ at a pointed étale neighbourhood `(W, u)` of a global function on `W`, taken in the
 `RingCat`-valued structure sheaf, is its germ taken in the `CommRingCat`-valued one. -/
-theorem toPresheafFiber_comp_etaleLocalRingIsoCommFiber (B : BigEtaleSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (s : GeometricPoint S) (W : SmallEtale B S hS)
-    (u : (geometricPointSitePoint B S hS s).fiber.obj W) :
-    (geometricPointSitePoint B S hS s).toPresheafFiber W u
-          (SmallEtale.structureSheaf B S hS).obj ≫
-        (etaleLocalRingIsoCommFiber B S hS s).hom =
+theorem _root_.Stacks.AlgebraicGeometry.toPresheafFiber_comp_etaleLocalRingIsoCommFiber (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) (s : Stacks.AlgebraicGeometry.GeometricPoint S) (W : Stacks.AlgebraicGeometry.SmallEtale B S hS)
+    (u : (Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS s).fiber.obj W) :
+    (Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS s).toPresheafFiber W u
+          (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS).obj ≫
+        (Stacks.AlgebraicGeometry.etaleLocalRingIsoCommFiber B S hS s).hom =
       (forget₂ CommRingCat.{u} RingCat.{u}).map
-        ((geometricPointSitePoint B S hS s).toPresheafFiber W u
-          (SmallEtale.commRingStructurePresheaf B S hS)) := by
-  change (geometricPointSitePoint B S hS s).toPresheafFiber W u
-        (SmallEtale.structureSheaf B S hS).obj ≫
-      (eqToHom (congrArg ((geometricPointSitePoint B S hS s).presheafFiber
+        ((Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS s).toPresheafFiber W u
+          (Stacks.AlgebraicGeometry.SmallEtale.commRingStructurePresheaf B S hS)) := by
+  change (Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS s).toPresheafFiber W u
+        (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS).obj ≫
+      (eqToHom (congrArg ((Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS s).presheafFiber
             (A := RingCat.{u})).obj
-          (commRingStructurePresheaf_comp_forget₂ B S hS).symm) ≫
-        (Stacks.commRingPresheafFiberIso (geometricPointSitePoint B S hS s)
-          (SmallEtale.commRingStructurePresheaf B S hS)).hom) = _
-  rw [← Category.assoc, toPresheafFiber_structureSheaf_comp_eqToHom B S hS s W u,
+          (Stacks.AlgebraicGeometry.commRingStructurePresheaf_comp_forget₂ B S hS).symm) ≫
+        (Stacks.commRingPresheafFiberIso (Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS s)
+          (Stacks.AlgebraicGeometry.SmallEtale.commRingStructurePresheaf B S hS)).hom) = _
+  rw [← Category.assoc, Stacks.AlgebraicGeometry.toPresheafFiber_structureSheaf_comp_eqToHom B S hS s W u,
     Stacks.commRingPresheafFiberIso, Iso.app_hom]
-  exact (geometricPointSitePoint B S hS s).toPresheafFiber_presheafFiberCompIso_hom_app
-    (F := forget₂ CommRingCat.{u} RingCat.{u}) W u (SmallEtale.commRingStructurePresheaf B S hS)
+  exact (Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS s).toPresheafFiber_presheafFiberCompIso_hom_app
+    (F := forget₂ CommRingCat.{u} RingCat.{u}) W u (Stacks.AlgebraicGeometry.SmallEtale.commRingStructurePresheaf B S hS)
 
 /-- **The `CommRingCat`-valued geometric fibre of the structure sheaf is the étale local ring.**
 This is `AlgebraicGeometry.etaleLocalRingIsoCommFiber` read as a `RingEquiv`, in the direction
 step (3) of [Stacks Project, Tag 04I6] consumes. -/
-def etaleCommRingFiberEquiv (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (s : GeometricPoint S) :
-    Stacks.ringFiber (geometricPointSitePoint B S hS s)
-        (SmallEtale.commRingStructurePresheaf B S hS) ≃+* ↥(etaleLocalRing B S hS s) :=
-  (etaleLocalRingIsoCommFiber B S hS s).ringCatIsoToRingEquiv.symm
+def _root_.Stacks.AlgebraicGeometry.etaleCommRingFiberEquiv (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (s : Stacks.AlgebraicGeometry.GeometricPoint S) :
+    Stacks.ringFiber (Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS s)
+        (Stacks.AlgebraicGeometry.SmallEtale.commRingStructurePresheaf B S hS) ≃+* ↥(Stacks.AlgebraicGeometry.etaleLocalRing B S hS s) :=
+  (Stacks.AlgebraicGeometry.etaleLocalRingIsoCommFiber B S hS s).ringCatIsoToRingEquiv.symm
 
 /-- `AlgebraicGeometry.etaleCommRingFiberEquiv` carries the germ of a global function on a
 pointed étale neighbourhood to its germ in the étale local ring.  The right-hand side is
 `AlgebraicGeometry.etaleLocalRingGerm`, which is defined in a file this one does not import. -/
-theorem etaleCommRingFiberEquiv_toPresheafFiber (B : BigEtaleSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (s : GeometricPoint S) (W : SmallEtale B S hS)
-    (u : (geometricPointSitePoint B S hS s).fiber.obj W)
-    (t : Γ((SmallEtale.toScheme B S hS).obj W, ⊤)) :
-    etaleCommRingFiberEquiv B S hS s
-        (((geometricPointSitePoint B S hS s).toPresheafFiber W u
-          (SmallEtale.commRingStructurePresheaf B S hS)).hom t) =
-      ((geometricPointSitePoint B S hS s).toPresheafFiber W u
-        (SmallEtale.structureSheaf B S hS).obj).hom t :=
-  ((etaleLocalRingIsoCommFiber B S hS s).ringCatIsoToRingEquiv.symm_apply_eq).2
+theorem _root_.Stacks.AlgebraicGeometry.etaleCommRingFiberEquiv_toPresheafFiber (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) (s : Stacks.AlgebraicGeometry.GeometricPoint S) (W : Stacks.AlgebraicGeometry.SmallEtale B S hS)
+    (u : (Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS s).fiber.obj W)
+    (t : Γ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).obj W, ⊤)) :
+    Stacks.AlgebraicGeometry.etaleCommRingFiberEquiv B S hS s
+        (((Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS s).toPresheafFiber W u
+          (Stacks.AlgebraicGeometry.SmallEtale.commRingStructurePresheaf B S hS)).hom t) =
+      ((Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS s).toPresheafFiber W u
+        (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS).obj).hom t :=
+  ((Stacks.AlgebraicGeometry.etaleLocalRingIsoCommFiber B S hS s).ringCatIsoToRingEquiv.symm_apply_eq).2
     (ConcreteCategory.congr_hom
-      (toPresheafFiber_comp_etaleLocalRingIsoCommFiber B S hS s W u) t).symm
+      (Stacks.AlgebraicGeometry.toPresheafFiber_comp_etaleLocalRingIsoCommFiber B S hS s W u) t).symm
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme}
-  (g : RingedToposHom
-    (RingedSite.toRingedTopos (smallEtaleRingedSite B X.obj X.property))
-    (RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property)))
-  (x : GeometricPoint X.obj) (y : GeometricPoint Y.obj)
-  (e : (geometricPointSitePoint B Y.obj Y.property y).sheafFiber (A := Type u) ≅
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme}
+  (g : Stacks.AlgebraicGeometry.RingedToposHom
+    (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos (Stacks.AlgebraicGeometry.smallEtaleRingedSite B X.obj X.property))
+    (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos (Stacks.AlgebraicGeometry.smallEtaleRingedSite B Y.obj Y.property)))
+  (x : Stacks.AlgebraicGeometry.GeometricPoint X.obj) (y : Stacks.AlgebraicGeometry.GeometricPoint Y.obj)
+  (e : (Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property y).sheafFiber (A := Type u) ≅
     g.toToposHom.inverseImage ⋙
-      (geometricPointSitePoint B X.obj X.property x).sheafFiber (A := Type u))
+      (Stacks.AlgebraicGeometry.geometricPointSitePoint B X.obj X.property x).sheafFiber (A := Type u))
 
 /-- **The étale local ring of `Y` at `ȳ` is, as a ring, the fibre at `x̄` of `g⁻¹𝒪_Y`.**
 
@@ -227,24 +227,24 @@ The content is `Stacks.Sheaves.StalkInverseImage.stalkRingEquiv`, Stacks 05V1 fo
 along an arbitrary morphism of topoi; the two comparisons at either end pass between the
 `CommRingCat`-valued fibre of the structure sheaf of the ringed topos and the `RingCat`-valued
 fibre of the sheaf of rings underlying it. -/
-def etaleLocalRingEquivInverseImageFiber :
-    ↥(etaleLocalRing B Y.obj Y.property y) ≃+*
-      ↥(((geometricPointSitePoint B X.obj X.property x).sheafFiber
+def _root_.Stacks.AlgebraicGeometry.etaleLocalRingEquivInverseImageFiber :
+    ↥(Stacks.AlgebraicGeometry.etaleLocalRing B Y.obj Y.property y) ≃+*
+      ↥(((Stacks.AlgebraicGeometry.geometricPointSitePoint B X.obj X.property x).sheafFiber
         (A := CommRingCat.{u})).obj ((inverseImageCommRingFunctor g.toToposHom).obj
-          (RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property)).O)) :=
-  (eqToIso (congrArg ((geometricPointSitePoint B Y.obj Y.property y).presheafFiber
+          (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos (Stacks.AlgebraicGeometry.smallEtaleRingedSite B Y.obj Y.property)).O)) :=
+  (eqToIso (congrArg ((Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property y).presheafFiber
         (A := RingCat.{u})).obj
-      (commRingStructurePresheaf_comp_forget₂ B Y.obj
+      (Stacks.AlgebraicGeometry.commRingStructurePresheaf_comp_forget₂ B Y.obj
         Y.property).symm)).ringCatIsoToRingEquiv.trans
     ((stalkRingEquiv g.toToposHom
           (Stacks.SheafOfModules.Tensor.ringSheaf
-            (RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property)).O)
-          (geometricPointSitePoint B X.obj X.property x)
-          (geometricPointSitePoint B Y.obj Y.property y) e).trans
-      (Stacks.commRingPresheafFiberIso (geometricPointSitePoint B X.obj X.property x)
+            (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos (Stacks.AlgebraicGeometry.smallEtaleRingedSite B Y.obj Y.property)).O)
+          (Stacks.AlgebraicGeometry.geometricPointSitePoint B X.obj X.property x)
+          (Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property y) e).trans
+      (Stacks.commRingPresheafFiberIso (Stacks.AlgebraicGeometry.geometricPointSitePoint B X.obj X.property x)
         ((inverseImageCommRingFunctor g.toToposHom).obj
-          (RingedSite.toRingedTopos
-            (smallEtaleRingedSite B Y.obj Y.property)).O).obj).ringCatIsoToRingEquiv)
+          (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos
+            (Stacks.AlgebraicGeometry.smallEtaleRingedSite B Y.obj Y.property)).O).obj).ringCatIsoToRingEquiv)
 
 /-- **The identification of `𝒪^{ét}_{Y,ȳ}` with the fibre at `x̄` of `g⁻¹𝒪_Y` carries a germ to
 the image of that germ under the hypothesised isomorphism `e` of stalk functors.**
@@ -254,64 +254,64 @@ This is the computation on germs which the coefficient compatibility of step (3)
 germs to germs (`Stacks.Sheaves.StalkGerm.toPresheafFiber_eqToHom`), and the second is
 `Stacks.Sheaves.StalkInverseImage.stalkRingMap_ringStalkComparison`, which is where `e` enters
 and after which the only remaining `e`-dependence is the single application `e.hom.app`. -/
-theorem etaleLocalRingEquivInverseImageFiber_toPresheafFiber
-    (W : SmallEtale B Y.obj Y.property)
-    (u : (geometricPointSitePoint B Y.obj Y.property y).fiber.obj W)
-    (t : Γ((SmallEtale.toScheme B Y.obj Y.property).obj W, ⊤)) :
-    etaleLocalRingEquivInverseImageFiber B g x y e
-        (((geometricPointSitePoint B Y.obj Y.property y).toPresheafFiber W u
-          (SmallEtale.structureSheaf B Y.obj Y.property).obj).hom t) =
-      (Stacks.commRingPresheafFiberIso (geometricPointSitePoint B X.obj X.property x)
+theorem _root_.Stacks.AlgebraicGeometry.etaleLocalRingEquivInverseImageFiber_toPresheafFiber
+    (W : Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property)
+    (u : (Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property y).fiber.obj W)
+    (t : Γ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B Y.obj Y.property).obj W, ⊤)) :
+    Stacks.AlgebraicGeometry.etaleLocalRingEquivInverseImageFiber B g x y e
+        (((Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property y).toPresheafFiber W u
+          (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B Y.obj Y.property).obj).hom t) =
+      (Stacks.commRingPresheafFiberIso (Stacks.AlgebraicGeometry.geometricPointSitePoint B X.obj X.property x)
           ((inverseImageCommRingFunctor g.toToposHom).obj
-            (RingedSite.toRingedTopos
-              (smallEtaleRingedSite B Y.obj Y.property)).O).obj).ringCatIsoToRingEquiv
+            (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos
+              (Stacks.AlgebraicGeometry.smallEtaleRingedSite B Y.obj Y.property)).O).obj).ringCatIsoToRingEquiv
         (Stacks.Sheaves.StalkTransport.ringStalkComparison
-          (geometricPointSitePoint B X.obj X.property x)
+          (Stacks.AlgebraicGeometry.geometricPointSitePoint B X.obj X.property x)
           (inverseImageRingSheaf g.toToposHom
             (Stacks.SheafOfModules.Tensor.ringSheaf
-              (RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property)).O))
-          (e.hom.app (CategoryTheory.Sheaf.ringSheaf
+              (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos (Stacks.AlgebraicGeometry.smallEtaleRingedSite B Y.obj Y.property)).O))
+          (e.hom.app (Stacks.CategoryTheory.Sheaf.ringSheaf
               (Stacks.SheafOfModules.Tensor.ringSheaf
-                (RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property)).O))
-            ((geometricPointSitePoint B Y.obj Y.property y).toPresheafFiber W u
-              (CategoryTheory.Sheaf.ringSheaf
-                (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSite.toRingedTopos
-                  (smallEtaleRingedSite B Y.obj Y.property)).O)).obj t))) := by
+                (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos (Stacks.AlgebraicGeometry.smallEtaleRingedSite B Y.obj Y.property)).O))
+            ((Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property y).toPresheafFiber W u
+              (Stacks.CategoryTheory.Sheaf.ringSheaf
+                (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos
+                  (Stacks.AlgebraicGeometry.smallEtaleRingedSite B Y.obj Y.property)).O)).obj t))) := by
   have hgerm : (eqToIso (congrArg
-          ((geometricPointSitePoint B Y.obj Y.property y).presheafFiber
+          ((Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property y).presheafFiber
             (A := RingCat.{u})).obj
-          (commRingStructurePresheaf_comp_forget₂ B Y.obj
+          (Stacks.AlgebraicGeometry.commRingStructurePresheaf_comp_forget₂ B Y.obj
             Y.property).symm)).ringCatIsoToRingEquiv
-        (((geometricPointSitePoint B Y.obj Y.property y).toPresheafFiber W u
-          (SmallEtale.structureSheaf B Y.obj Y.property).obj).hom t) =
-      Stacks.Sheaves.StalkTransport.ringGerm (geometricPointSitePoint B Y.obj Y.property y)
+        (((Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property y).toPresheafFiber W u
+          (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B Y.obj Y.property).obj).hom t) =
+      Stacks.Sheaves.StalkTransport.ringGerm (Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property y)
         (Stacks.SheafOfModules.Tensor.ringSheaf
-          (RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property)).O) W u t :=
+          (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos (Stacks.AlgebraicGeometry.smallEtaleRingedSite B Y.obj Y.property)).O) W u t :=
     ConcreteCategory.congr_hom
-      (toPresheafFiber_structureSheaf_comp_eqToHom B Y.obj Y.property y W u) t
+      (Stacks.AlgebraicGeometry.toPresheafFiber_structureSheaf_comp_eqToHom B Y.obj Y.property y W u) t
   refine (congrArg (fun z =>
-    (Stacks.commRingPresheafFiberIso (geometricPointSitePoint B X.obj X.property x)
+    (Stacks.commRingPresheafFiberIso (Stacks.AlgebraicGeometry.geometricPointSitePoint B X.obj X.property x)
         ((inverseImageCommRingFunctor g.toToposHom).obj
-          (RingedSite.toRingedTopos
-            (smallEtaleRingedSite B Y.obj Y.property)).O).obj).ringCatIsoToRingEquiv
+          (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos
+            (Stacks.AlgebraicGeometry.smallEtaleRingedSite B Y.obj Y.property)).O).obj).ringCatIsoToRingEquiv
       (stalkRingEquiv g.toToposHom
         (Stacks.SheafOfModules.Tensor.ringSheaf
-          (RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property)).O)
-        (geometricPointSitePoint B X.obj X.property x)
-        (geometricPointSitePoint B Y.obj Y.property y) e z)) hgerm).trans ?_
+          (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos (Stacks.AlgebraicGeometry.smallEtaleRingedSite B Y.obj Y.property)).O)
+        (Stacks.AlgebraicGeometry.geometricPointSitePoint B X.obj X.property x)
+        (Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property y) e z)) hgerm).trans ?_
   refine congrArg
-    (Stacks.commRingPresheafFiberIso (geometricPointSitePoint B X.obj X.property x)
+    (Stacks.commRingPresheafFiberIso (Stacks.AlgebraicGeometry.geometricPointSitePoint B X.obj X.property x)
         ((inverseImageCommRingFunctor g.toToposHom).obj
-          (RingedSite.toRingedTopos
-            (smallEtaleRingedSite B Y.obj Y.property)).O).obj).ringCatIsoToRingEquiv ?_
+          (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos
+            (Stacks.AlgebraicGeometry.smallEtaleRingedSite B Y.obj Y.property)).O).obj).ringCatIsoToRingEquiv ?_
   rw [← Stacks.Sheaves.StalkTransport.ringStalkComparison_ringGerm
-    (geometricPointSitePoint B Y.obj Y.property y)
+    (Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property y)
     (Stacks.SheafOfModules.Tensor.ringSheaf
-      (RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property)).O)
+      (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos (Stacks.AlgebraicGeometry.smallEtaleRingedSite B Y.obj Y.property)).O)
     W u t]
   exact stalkRingMap_ringStalkComparison g.toToposHom _
-    (geometricPointSitePoint B X.obj X.property x)
-    (geometricPointSitePoint B Y.obj Y.property y) e _
+    (Stacks.AlgebraicGeometry.geometricPointSitePoint B X.obj X.property x)
+    (Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property y) e _
 
 /-- **The homomorphism `𝒪^{ét}_{Y,ȳ} ⟶ 𝒪^{ét}_{X,x̄}` of étale local rings** attached to a
 morphism of small étale ringed topoi and a matched pair of geometric points: the identification of
@@ -321,12 +321,12 @@ inverse-image form `g⁻¹𝒪_Y ⟶ 𝒪_X` of the structure map.
 This is the ring map along which step (3) of the proof of [Stacks Project, Tag 04I6] compares the
 two solution sets; it is local by
 `AlgebraicGeometry.isLocalHom_etaleLocalRingHomOfSheafFiberIso`. -/
-def etaleLocalRingHomOfSheafFiberIso :
-    ↥(etaleLocalRing B Y.obj Y.property y) →+* ↥(etaleLocalRing B X.obj X.property x) :=
-  ((etaleCommRingFiberEquiv B X.obj X.property x).toRingHom.comp
-      (((geometricPointSitePoint B X.obj X.property x).sheafFiber
+def _root_.Stacks.AlgebraicGeometry.etaleLocalRingHomOfSheafFiberIso :
+    ↥(Stacks.AlgebraicGeometry.etaleLocalRing B Y.obj Y.property y) →+* ↥(Stacks.AlgebraicGeometry.etaleLocalRing B X.obj X.property x) :=
+  ((Stacks.AlgebraicGeometry.etaleCommRingFiberEquiv B X.obj X.property x).toRingHom.comp
+      (((Stacks.AlgebraicGeometry.geometricPointSitePoint B X.obj X.property x).sheafFiber
         (A := CommRingCat.{u})).map g.fSharpInverseImage).hom).comp
-    (etaleLocalRingEquivInverseImageFiber B g x y e).toRingHom
+    (Stacks.AlgebraicGeometry.etaleLocalRingEquivInverseImageFiber B g x y e).toRingHom
 
 /-- **The homomorphism of étale local rings of a locally ringed morphism of small étale ringed
 topoi is local.**
@@ -336,10 +336,10 @@ This is the only place the *locally* ringed hypothesis enters the proof of
 the structure map is local by
 `AlgebraicGeometry.isLocalHom_geometricSheafFiber_fSharpInverseImage`; the remaining two factors
 are ring isomorphisms, which reflect units. -/
-theorem isLocalHom_etaleLocalRingHomOfSheafFiberIso (hg : g.IsLocallyRinged) :
-    IsLocalHom (etaleLocalRingHomOfSheafFiberIso B g x y e) :=
-  isLocalHom_comp_ringEquiv _ _ _
-    (isLocalHom_geometricSheafFiber_fSharpInverseImage B g hg x)
+theorem _root_.Stacks.AlgebraicGeometry.isLocalHom_etaleLocalRingHomOfSheafFiberIso (hg : g.IsLocallyRinged) :
+    IsLocalHom (Stacks.AlgebraicGeometry.etaleLocalRingHomOfSheafFiberIso B g x y e) :=
+  Stacks.AlgebraicGeometry.isLocalHom_comp_ringEquiv _ _ _
+    (Stacks.AlgebraicGeometry.isLocalHom_geometricSheafFiber_fSharpInverseImage B g hg x)
 
 /-- **The geometric point of `Y` and the local homomorphism of étale local rings which step (3) of
 [Stacks Project, Tag 04I6] produces.**  For `(g, g^♯)` a locally ringed morphism of the small étale
@@ -357,15 +357,15 @@ Both of its rings are strictly henselian local rings by
 `AlgebraicGeometry.etaleLocalRing_strictHenselian`, so this is exactly the datum
 [Stacks Project, Tag 04GX] — `MvPolynomial.bijective_homOverMap_of_etale` — is stated for. -/
 @[sga "4 IV 13.9" "c), special case"]
-theorem exists_geometricPoint_isLocalHom_etaleLocalRingHom (hg : g.IsLocallyRinged) :
-    ∃ (y : GeometricPoint Y.obj)
-      (e : (geometricPointSitePoint B Y.obj Y.property y).sheafFiber (A := Type u) ≅
+theorem _root_.Stacks.AlgebraicGeometry.exists_geometricPoint_isLocalHom_etaleLocalRingHom (hg : g.IsLocallyRinged) :
+    ∃ (y : Stacks.AlgebraicGeometry.GeometricPoint Y.obj)
+      (e : (Stacks.AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property y).sheafFiber (A := Type u) ≅
         g.toToposHom.inverseImage ⋙
-          (geometricPointSitePoint B X.obj X.property x).sheafFiber (A := Type u)),
-      IsLocalHom (etaleLocalRingHomOfSheafFiberIso B g x y e) := by
-  obtain ⟨y, ⟨i⟩⟩ := exists_geometricPoint_inverseImage_comp_sheafFiber_iso B
+          (Stacks.AlgebraicGeometry.geometricPointSitePoint B X.obj X.property x).sheafFiber (A := Type u)),
+      IsLocalHom (Stacks.AlgebraicGeometry.etaleLocalRingHomOfSheafFiberIso B g x y e) := by
+  obtain ⟨y, ⟨i⟩⟩ := Stacks.AlgebraicGeometry.exists_geometricPoint_inverseImage_comp_sheafFiber_iso B
     X.property Y.property g.toToposHom x
-  exact ⟨y, i.symm, isLocalHom_etaleLocalRingHomOfSheafFiberIso B g x y i.symm hg⟩
+  exact ⟨y, i.symm, Stacks.AlgebraicGeometry.isLocalHom_etaleLocalRingHomOfSheafFiberIso B g x y i.symm hg⟩
 
 end AlgebraicGeometry
 

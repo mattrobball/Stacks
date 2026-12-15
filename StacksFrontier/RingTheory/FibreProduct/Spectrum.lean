@@ -31,6 +31,7 @@ first has the kernel of `A' → A` as its image.
 * [Stacks Project, Tag 0B7J](https://stacks.math.columbia.edu/tag/0B7J)
 -/
 
+namespace Stacks
 section
 
 section
@@ -487,3 +488,4 @@ end RingFibreProduct
 end
 
 end
+end Stacks

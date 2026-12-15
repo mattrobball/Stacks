@@ -48,9 +48,10 @@ change along an étale covering of its target on which `F` is finitely presented
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -58,7 +59,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **The internal Hom out of a module finitely presented over `y`, restricted to `𝒳/y`.** If the
 restriction of `F` to the slice `𝒳/y` is the cokernel of a map between finite free modules, then
@@ -67,7 +68,7 @@ of the restriction of `G`. -/
 theorem exists_etaleInternalHom_over_iso_kernel (y : 𝒳)
     (F G : SheafOfModules.{u}
       (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)))
-    (hy : (F.over y).HasFiniteGlobalPresentation) :
+    (hy : (SheafOfModules.HasFiniteGlobalPresentation (F.over y))) :
     ∃ (n k : ℕ) (f : (∏ᶜ fun _ : Fin n => G.over y) ⟶ ∏ᶜ fun _ : Fin k => G.over y),
       Nonempty ((etaleInternalHom B S hS p hp F G).over y ≅ kernel f) := by
   classical
@@ -79,7 +80,7 @@ theorem exists_etaleInternalHom_over_iso_kernel (y : 𝒳)
   have hL : L.FullyFaithful := Stacks.SheafOfModules.moduleULiftFullyFaithful _
   have : PreservesFiniteLimits L := Stacks.SheafOfModules.preservesFiniteLimits_moduleULift
   let IH : SheafOfModules.{max (max v w) w u} (Rs.over y) :=
-    (X.over y).internalHomSheaf (F.over y).uliftForPresentation (L.obj (G.over y))
+    (X.over y).internalHomSheaf (SheafOfModules.uliftForPresentation (F.over y)) (L.obj (G.over y))
   obtain ⟨f', ⟨e'⟩⟩ : ∃ f' : (∏ᶜ fun _ : Fin n => L.obj (G.over y)) ⟶
       ∏ᶜ fun _ : Fin k => L.obj (G.over y), Nonempty (IH ≅ kernel f') :=
     RingedSite.exists_internalHomSheaf_iso_kernel (X.over y) ι hP κ hQ a b hab hb
@@ -107,7 +108,7 @@ theorem isIso_restrictSheafPullbackComparison_etaleInternalHom_of_hasFiniteGloba
     (hflat : Flat (B.inclusion.map (p.map φ).left))
     (F G : SheafOfModules.{u}
       (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)))
-    (hy : (F.over y).HasFiniteGlobalPresentation)
+    (hy : (SheafOfModules.HasFiniteGlobalPresentation (F.over y)))
     (hG : IsIso (restrictSheafPullbackComparison B E h S hS p hp φ G)) :
     IsIso (restrictSheafPullbackComparison B E h S hS p hp φ
       (etaleInternalHom B S hS p hp F G)) := by
@@ -123,10 +124,10 @@ theorem isIso_restrictSheafPullbackComparison_etaleInternalHom_of_hasFiniteGloba
       ((isIso_restrictSheafPullbackComparison_iff_sliceSheafComparison
         B E h S hS p hp φ G).1 hG)
   have hprod : ∀ m : ℕ, IsIso (η.app (∏ᶜ fun _ : Fin m => G.over y)) := fun m =>
-    NatTrans.isIso_app_limit η (Discrete.functor fun _ : Fin m => G.over y)
+    CategoryTheory.NatTrans.isIso_app_limit η (Discrete.functor fun _ : Fin m => G.over y)
       (fun _ => hG')
   have hker : IsIso (η.app (kernel f)) :=
-    NatTrans.isIso_app_limit η (parallelPair f 0) (by
+    CategoryTheory.NatTrans.isIso_app_limit η (parallelPair f 0) (by
       rintro (_ | _)
       · exact hprod n
       · exact hprod k)
@@ -153,7 +154,7 @@ the flat base change property"]
 theorem hasFlatBaseChangePropertySheaf_etaleInternalHom
     (F G : SheafOfModules.{u}
       (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)))
-    (hfp : F.IsFinitePresentationOnSite)
+    (hfp : (SheafOfModules.IsFinitePresentationOnSite F))
     (hG : HasFlatBaseChangePropertySheafUnivLE B E h S hS p hp G) :
     HasFlatBaseChangePropertySheafUnivLE B E h S hS p hp (etaleInternalHom B S hS p hp F G) := by
   intro x y φ hflat
@@ -166,7 +167,7 @@ theorem hasFlatBaseChangePropertySheaf_etaleInternalHom
   have hsurj := map_mem_schemeEtalePrecoverage_of_mem_etalePrecoverage B _ hmem
   rw [PreZeroHypercover.presieve₀, Presieve.map_ofArrows] at hsurj
   replace hsurj := (Scheme.ofArrows_mem_precoverage_iff (P := @Etale)).mp hsurj
-  have hpresE : ∀ j, (F.over (E'.X j)).HasFiniteGlobalPresentation := fun j => by
+  have hpresE : ∀ j, (SheafOfModules.HasFiniteGlobalPresentation (F.over (E'.X j))) := fun j => by
     obtain ⟨W, g, fi, hfi, -⟩ := hle _ _ (Presieve.ofArrows.mk j)
     obtain ⟨i⟩ := hfi
     exact Stacks.SheafOfModules.FinitePresentationTransport.hasFiniteGlobalPresentation_overMap
@@ -179,3 +180,4 @@ theorem hasFlatBaseChangePropertySheaf_etaleInternalHom
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

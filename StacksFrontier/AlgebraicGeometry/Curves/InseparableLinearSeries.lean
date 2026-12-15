@@ -94,9 +94,10 @@ separability across.
 * [Stacks Project, Tag 030O](https://stacks.math.columbia.edu/tag/030O)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.AmpleProjectiveImmersion Stacks.ProjectiveFromSections Stacks.TwistPullbackPinned
 open Stacks.Frobenius
 open Stacks.SectionsToProjectiveSpace (coordGrading)
@@ -104,6 +105,7 @@ open Stacks.SectionsToProjectiveSpace (coordGrading)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {k : Type u} [Field k]
 
@@ -114,18 +116,18 @@ variable {k : Type u} [Field k]
 residue map of a stalk which is already a field; it commutes with the two structure maps because
 both are the global-sections map of the structure morphism followed by a germ, read once in the
 stalk and once in its residue field. -/
-private def genericResidueAlgEquiv {X : Scheme.{u}} (pX : X ⟶ Spec (.of k)) [IsVariety k pX] :
+private def genericResidueAlgEquiv {X : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsVariety k pX] :
     letI : Algebra k X.functionField :=
       varietyFunctionFieldAlgebra ({ toScheme := X, structureMap := pX } : Variety k)
     letI : Algebra k (X.residueField (genericPoint X)) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫
         X.Γevaluation (genericPoint X)).hom.toAlgebra
     X.functionField ≃ₐ[k] X.residueField (genericPoint X) :=
   letI VX : Variety k := { toScheme := X, structureMap := pX }
   letI : Nonempty (⊤ : X.Opens) := ⟨⟨genericPoint X, trivial⟩⟩
   letI : Algebra k X.functionField := varietyFunctionFieldAlgebra VX
   letI : Algebra k (X.residueField (genericPoint X)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫
       X.Γevaluation (genericPoint X)).hom.toAlgebra
   AlgEquiv.ofCommutes (genericResidueEquiv X) fun a => by
     have hff := DFunLike.congr_fun (functionFieldAlgebraMap_eq_germToFunctionField VX) a
@@ -139,21 +141,21 @@ corresponding statement for residue fields at the generic point is
 `AlgebraicGeometry.residueFieldMap_comp_genericResidueEquivOfDominant` carries it to the function
 fields, the compositum being transported by `genericResidueAlgEquiv`. -/
 private theorem mem_compositumFrobenius_iff_exists_functionFieldMap_relativeFrobenius
-    (p : ℕ) [Fact p.Prime] [CharP k p] (hS : IsInCharacteristic (Spec (.of k)) p)
-    {X : Scheme.{u}} (pX : X ⟶ Spec (.of k)) [IsCurve k pX] [Smooth pX]
-    [IsIntegral ((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk pX)).left]
-    [IsDominant (relativeFrobenius (Spec (.of k)) p hS (Over.mk pX)).left]
+    (p : ℕ) [Fact p.Prime] [CharP k p] (hS : IsInCharacteristic (AlgebraicGeometry.Spec (.of k)) p)
+    {X : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k pX] [AlgebraicGeometry.Smooth pX]
+    [AlgebraicGeometry.IsIntegral ((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk pX)).left]
+    [AlgebraicGeometry.IsDominant (relativeFrobenius (AlgebraicGeometry.Spec (.of k)) p hS (Over.mk pX)).left]
     (x : X.functionField) :
     letI : Algebra k X.functionField :=
       varietyFunctionFieldAlgebra ({ toScheme := X, structureMap := pX } : Variety k)
-    ((∃ y, functionFieldMap (relativeFrobenius (Spec (.of k)) p hS (Over.mk pX)).left y = x) ↔
+    ((∃ y, functionFieldMap (relativeFrobenius (AlgebraicGeometry.Spec (.of k)) p hS (Over.mk pX)).left y = x) ↔
       x ∈ compositumFrobenius k X.functionField p) := by
   let : Algebra k X.functionField :=
     varietyFunctionFieldAlgebra ({ toScheme := X, structureMap := pX } : Variety k)
   let : Algebra k (X.residueField (genericPoint X)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop ≫
       X.Γevaluation (genericPoint X)).hom.toAlgebra
-  set F := (relativeFrobenius (Spec (.of k)) p hS (Over.mk pX)).left with hF
+  set F := (relativeFrobenius (AlgebraicGeometry.Spec (.of k)) p hS (Over.mk pX)).left with hF
   set e := genericResidueEquiv X with he
   have hr : (F.residueFieldMap (genericPoint X)).hom.fieldRange =
       compositumFrobenius k (X.residueField (genericPoint X)) p :=
@@ -180,8 +182,8 @@ condition is stated for the residue fields at the generic point; the identificat
 `AlgebraicGeometry.genericResidueEquivOfDominant` carry it to the function fields, and
 `AlgebraicGeometry.residueFieldMap_comp_genericResidueEquivOfDominant` is the compatibility the
 transport of separability and of the degree both need. -/
-private theorem genericFiniteSeparable_of_functionField {X Y : Scheme.{u}} (g : X ⟶ Y)
-    [IsIntegral X] [IsIntegral Y] [IsDominant g]
+private theorem genericFiniteSeparable_of_functionField {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant g]
     (hfin : letI : Algebra Y.functionField X.functionField := (functionFieldMap g).toAlgebra
       Module.Finite Y.functionField X.functionField)
     (hsep : letI : Algebra Y.functionField X.functionField := (functionFieldMap g).toAlgebra
@@ -218,8 +220,8 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 in the compositum of `k` with the `p`-th powers of the function field.** Such a ratio is a global
 function, and `AlgebraicGeometry.germToFunctionField_mem_compositumFrobenius` applies to it. -/
 private theorem germ_ratio_mem_compositumFrobenius_of_nvCover_eq_top
-    (p : ℕ) [Fact p.Prime] [CharP k p] {X : Scheme.{u}} (pX : X ⟶ Spec (.of k))
-    [IsVariety k pX] [Smooth pX] [IsProper pX] {L : X.Modules}
+    (p : ℕ) [Fact p.Prime] [CharP k p] {X : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsVariety k pX] [AlgebraicGeometry.Smooth pX] [AlgebraicGeometry.IsProper pX] {L : X.Modules}
     [Stacks.Ample.IsInvertibleModule X L] {ι : Type*} (t : ι → Γ(L, ⊤)) (i j : ι)
     (htop : nvCover t i = ⊤) (hi : genericPoint X ∈ nvCover t i) :
     letI : Algebra k X.functionField :=
@@ -237,8 +239,8 @@ two chart ratios is a global function.** The two charts are the inverse images o
 standard opens of the projective line
 (`Stacks.ProjectiveFromSections.preimage_basicOpen_eq_nvCover_canonical`), the generic point lies
 in one of them, and a constant morphism sends every point to where it sends the generic point. -/
-private theorem exists_nvCover_eq_top_of_constant {X : Scheme.{u}} {L : X.Modules}
-    [IsIntegral X] [Stacks.Ample.IsInvertibleModule X L] {n : ℕ} (t : Fin (n + 1) → Γ(L, ⊤))
+private theorem exists_nvCover_eq_top_of_constant {X : AlgebraicGeometry.Scheme.{u}} {L : X.Modules}
+    [AlgebraicGeometry.IsIntegral X] [Stacks.Ample.IsInvertibleModule X L] {n : ℕ} (t : Fin (n + 1) → Γ(L, ⊤))
     (hgen : GeneratesStalks t) (hconst : ∃ z : projectiveSpaceAtUniverse.{u} n,
       ∀ x : X, (toProjectiveSpaceAtUniverse t hgen).base x = z) :
     ∃ i, nvCover t i = ⊤ ∧ genericPoint X ∈ nvCover t i := by
@@ -265,25 +267,25 @@ member of the compositum by `germ_ratio_mem_compositumFrobenius_of_nvCover_eq_to
 ratios are mutually inverse at the generic point and the compositum is a subfield, so the given
 ratio would lie in it either way. -/
 private theorem not_constant_toProjectiveSpaceOver_of_notMem_compositumFrobenius
-    (p : ℕ) [Fact p.Prime] [CharP k p] {X : Scheme.{u}} (pX : X ⟶ Spec (.of k))
-    [IsVariety k pX] [Smooth pX] [IsProper pX] {L : X.Modules}
+    (p : ℕ) [Fact p.Prime] [CharP k p] {X : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsVariety k pX] [AlgebraicGeometry.Smooth pX] [AlgebraicGeometry.IsProper pX] {L : X.Modules}
     [Stacks.Ample.IsInvertibleModule X L] (t : Fin 2 → Γ(L, ⊤)) (hgen : GeneratesStalks t)
     (hη : genericPoint X ∈ nvCover t 0)
     (hnot : letI : Algebra k X.functionField :=
         varietyFunctionFieldAlgebra ({ toScheme := X, structureMap := pX } : Variety k)
       X.presheaf.germ (nvCover t 0) (genericPoint X) hη (ratio t 0 1) ∉
         compositumFrobenius k X.functionField p) :
-    ¬ ∃ y : projectiveSpaceOver 1 (Spec (.of k)),
+    ¬ ∃ y : projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)),
       ∀ x : X, (toProjectiveSpaceOver t hgen pX).base x = y := by
   let : Algebra k X.functionField :=
     varietyFunctionFieldAlgebra ({ toScheme := X, structureMap := pX } : Variety k)
   rintro ⟨y, hy⟩
   have hzc : ∀ x : X, (toProjectiveSpaceAtUniverse t hgen).base x =
-      (projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k))).base y := by
+      (projectiveSpaceOver.toIntegralAtUniverse 1 (AlgebraicGeometry.Spec (.of k))).base y := by
     intro x
     rw [← toProjectiveSpaceOver_snd t hgen pX]
-    exact (Scheme.Hom.comp_apply _ _ x).trans
-      (congrArg (projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k))).base (hy x))
+    exact (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ x).trans
+      (congrArg (projectiveSpaceOver.toIntegralAtUniverse 1 (AlgebraicGeometry.Spec (.of k))).base (hy x))
   obtain ⟨i, htop, hi⟩ := exists_nvCover_eq_top_of_constant t hgen ⟨_, hzc⟩
   obtain rfl | rfl : i = 0 ∨ i = 1 := by fin_cases i <;> simp
   · exact hnot (germ_ratio_mem_compositumFrobenius_of_nvCover_eq_top p pX t 0 1 htop hi)
@@ -302,21 +304,21 @@ integral model by `Stacks.ProjectiveFromSections.germ_ratio_mem_range_stalkMap`,
 map factors through the stalk map of `φ` itself, whose image is the image of the extension of
 function fields up to the identification of the stalk at the image of the generic point with the
 function field. -/
-private theorem germ_ratio_mem_range_functionFieldMap {X : Scheme.{u}} [IsIntegral X]
-    (pX : X ⟶ Spec (.of k)) {L : X.Modules} [Stacks.Ample.IsInvertibleModule X L] {n : ℕ}
+private theorem germ_ratio_mem_range_functionFieldMap {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) {L : X.Modules} [Stacks.Ample.IsInvertibleModule X L] {n : ℕ}
     (s : Fin (n + 1) → Γ(L, ⊤)) (hs : GeneratesStalks s) (i j : Fin (n + 1))
     (hη : genericPoint X ∈ nvCover s i)
-    [IsIntegral (projectiveSpaceOver n (Spec (.of k)))]
-    [IsDominant (toProjectiveSpaceOver s hs pX)] :
+    [AlgebraicGeometry.IsIntegral (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of k)))]
+    [AlgebraicGeometry.IsDominant (toProjectiveSpaceOver s hs pX)] :
     X.presheaf.germ (nvCover s i) (genericPoint X) hη (ratio s i j) ∈
       (functionFieldMap (toProjectiveSpaceOver s hs pX)).range := by
   obtain ⟨w, hw⟩ := germ_ratio_mem_range_stalkMap s hs i j hη
-  rw [Scheme.Hom.stalkMap_congr_hom (toProjectiveSpaceAtUniverse s hs)
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom (toProjectiveSpaceAtUniverse s hs)
       (toProjectiveSpaceOver s hs pX ≫
-        projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k)))
+        projectiveSpaceOver.toIntegralAtUniverse n (AlgebraicGeometry.Spec (.of k)))
       (toProjectiveSpaceOver_snd s hs pX).symm (genericPoint X),
-    Scheme.Hom.stalkMap_comp] at hw
-  set ι := (projectiveSpaceOver n (Spec (.of k))).presheaf.stalkCongr
+    AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at hw
+  set ι := (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of k))).presheaf.stalkCongr
     (Inseparable.of_eq (map_genericPoint_of_isDominant
       (toProjectiveSpaceOver s hs pX)).symm) with hιdef
   have hinv : ∀ z, ι.hom.hom (ι.inv.hom z) = z := fun z => by
@@ -335,8 +337,8 @@ end Charts
 
 /-- A nonzero first section of an invertible module on a Noetherian integral scheme has the
 generic point in its chart. -/
-private theorem genericPoint_mem_nvCover_zero_of_ne_zero {X : Scheme.{u}} [IsIntegral X]
-    [IsLocallyNoetherian X] {L : X.Modules} [Stacks.Ample.IsInvertibleModule X L] {n : ℕ}
+private theorem genericPoint_mem_nvCover_zero_of_ne_zero {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] {L : X.Modules} [Stacks.Ample.IsInvertibleModule X L] {n : ℕ}
     (t : Fin (n + 1) → Γ(L, ⊤)) (h : t 0 ≠ 0) : genericPoint X ∈ nvCover t 0 :=
   mem_nvOpen_genericPoint_of_germ_ne_zero L
     (Stacks.AlgebraicGeometry.ReflexiveModules.Γgerm_genericPoint_ne_zero_of_ne_zero L h)
@@ -350,8 +352,8 @@ linear series lies in the compositum of `k` with the `p`-th powers of `k(X)`, th
 `AlgebraicGeometry.exists_hom_over_comp_eq_toProjectiveSpaceOver`, and the factoring morphism
 carries a `𝔤^r_{d'}` on the Frobenius twist with `p · d' = deg ℒ' ≤ d`. -/
 private theorem exists_linearSeries_frobeniusTwist_of_forall_mem_compositumFrobenius
-    (p : ℕ) [Fact p.Prime] [CharP k p] (hS : IsInCharacteristic (Spec (.of k)) p)
-    {X : Scheme.{u}} (pX : X ⟶ Spec (.of k)) [IsCurve k pX] [Smooth pX] [IsProper pX]
+    (p : ℕ) [Fact p.Prime] [CharP k p] (hS : IsInCharacteristic (AlgebraicGeometry.Spec (.of k)) p)
+    {X : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k pX] [AlgebraicGeometry.Smooth pX] [AlgebraicGeometry.IsProper pX]
     (hdim : topologicalKrullDim X ≤ 1) {d r : ℕ} (E : LinearSeries k pX hdim d r)
     [Stacks.Ample.IsInvertibleModule X E.L] (b : Module.Basis (Fin (r + 1)) k E.V)
     (hη : genericPoint X ∈ nvCover (seriesSections E b) 0)
@@ -359,30 +361,30 @@ private theorem exists_linearSeries_frobeniusTwist_of_forall_mem_compositumFrobe
         varietyFunctionFieldAlgebra ({ toScheme := X, structureMap := pX } : Variety k)
       ∀ j, X.presheaf.germ (nvCover (seriesSections E b) 0) (genericPoint X) hη
           (ratio (seriesSections E b) 0 j) ∈ compositumFrobenius k X.functionField p) :
-    letI : IsCurve k ((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk pX)).hom :=
+    letI : IsCurve k ((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk pX)).hom :=
       isCurve_frobeniusTwist_curve p hS pX
-    letI : IsProper ((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk pX)).hom :=
+    letI : AlgebraicGeometry.IsProper ((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk pX)).hom :=
       isProper_frobeniusTwist_curve p hS pX
     ∃ d' : ℕ, p * d' ≤ d ∧ d' ≤ d / p ∧
-      Nonempty (LinearSeries k ((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk pX)).hom
+      Nonempty (LinearSeries k ((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk pX)).hom
         (IsCurve.topologicalKrullDim_eq_one (k := k)
-          (f := ((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk pX)).hom)).le d' r) := by
+          (f := ((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk pX)).hom)).le d' r) := by
   let : Algebra k X.functionField :=
     varietyFunctionFieldAlgebra ({ toScheme := X, structureMap := pX } : Variety k)
-  let : IsCurve k ((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk pX)).hom :=
+  let : IsCurve k ((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk pX)).hom :=
     isCurve_frobeniusTwist_curve p hS pX
-  let : IsProper ((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk pX)).hom :=
+  let : AlgebraicGeometry.IsProper ((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk pX)).hom :=
     isProper_frobeniusTwist_curve p hS pX
-  let : Smooth ((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk pX)).hom :=
+  let : AlgebraicGeometry.Smooth ((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk pX)).hom :=
     smooth_frobeniusTwist_curve p hS pX
-  let : IsNormal ((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk pX)).left :=
+  let : IsNormal ((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk pX)).left :=
     isNormal_frobeniusTwist_curve p hS pX
-  let : IsDominant (relativeFrobenius (Spec (.of k)) p hS (Over.mk pX)).left :=
-    isDominant_of_not_constant k pX ((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk pX)).hom
-      (relativeFrobenius (Spec (.of k)) p hS (Over.mk pX)).left
+  let : AlgebraicGeometry.IsDominant (relativeFrobenius (AlgebraicGeometry.Spec (.of k)) p hS (Over.mk pX)).left :=
+    isDominant_of_not_constant k pX ((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk pX)).hom
+      (relativeFrobenius (AlgebraicGeometry.Spec (.of k)) p hS (Over.mk pX)).left
       (not_constant_relativeFrobenius_curve p hS pX)
   have hreg : IsRegular X := isRegular_of_smooth_over_field pX
-  have : IsLocallyNoetherian X :=
+  have : AlgebraicGeometry.IsLocallyNoetherian X :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isLocallyNoetherian_of_isProper_over_field k pX
   -- The subsheaf generated by the basis sections, with its generating family.
   obtain ⟨L', hL', j₀, s', hgen', hj₀⟩ := hasGeneratingInvertibleLift_seriesSections hreg E b
@@ -396,8 +398,8 @@ private theorem exists_linearSeries_frobeniusTwist_of_forall_mem_compositumFrobe
     germ_ratio_eq_of_app_eq j₀ s' (seriesSections E b) hj₀ 0 j hη' hη
   -- The morphism to `ℙ^r_k` descends along the relative Frobenius.
   obtain ⟨ψ, hψ, hψfac⟩ := exists_hom_over_comp_eq_toProjectiveSpaceOver pX
-    ((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk pX)).hom
-    (relativeFrobenius (Spec (.of k)) p hS (Over.mk pX)).left
+    ((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk pX)).hom
+    (relativeFrobenius (AlgebraicGeometry.Spec (.of k)) p hS (Over.mk pX)).left
     (relativeFrobenius_curve_comp p hS pX) s' hgen' hη'
     (fun j => RingHom.mem_range.mpr (by
       rw [hratio j]
@@ -420,17 +422,17 @@ private theorem exists_linearSeries_frobeniusTwist_of_forall_mem_compositumFrobe
       (by rwa [hcomp])
   -- The descended linear series and its degree.
   obtain ⟨d', hd', hne⟩ := exists_linearSeries_of_comp_eq_toProjectiveSpaceOver pX
-    ((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk pX)).hom hdim
+    ((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk pX)).hom hdim
     (IsCurve.topologicalKrullDim_eq_one (k := k)
-      (f := ((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk pX)).hom)).le
-    (relativeFrobenius (Spec (.of k)) p hS (Over.mk pX)).left
+      (f := ((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk pX)).hom)).le
+    (relativeFrobenius (AlgebraicGeometry.Spec (.of k)) p hS (Over.mk pX)).left
     (relativeFrobenius_curve_comp p hS pX) (not_constant_relativeFrobenius_curve p hS pX)
     p (degreeOver_relativeFrobenius_curve p hS pX) (Fact.out : p.Prime).one_lt.le
     s' hgen' hli ψ hψ hψfac
   have hj₀ne : j₀ ≠ 0 := by
     intro h0
     refine hs0 ?_
-    rw [← hj₀ 0, h0, Scheme.Modules.Hom.zero_app]
+    rw [← hj₀ 0, h0, AlgebraicGeometry.Scheme.Modules.Hom.zero_app]
     rfl
   have hdegle := invertibleCurveDegree_le_of_hom_ne_zero k pX hdim L' E.L j₀ hj₀ne
   rw [← hd', E.degree_eq] at hdegle
@@ -452,7 +454,7 @@ extension of function fields is finite because both are curves and separable by
 list. -/
 private theorem exists_genericallyEtale_pencil_of_notMem_compositumFrobenius
     (p : ℕ) [Fact p.Prime] [CharP k p]
-    {X : Scheme.{u}} (pX : X ⟶ Spec (.of k)) [IsCurve k pX] [Smooth pX] [IsProper pX]
+    {X : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k pX] [AlgebraicGeometry.Smooth pX] [AlgebraicGeometry.IsProper pX]
     (hdim : topologicalKrullDim X ≤ 1) {d r : ℕ} (E : LinearSeries k pX hdim d r)
     [Stacks.Ample.IsInvertibleModule X E.L] (b : Module.Basis (Fin (r + 1)) k E.V)
     (hη : genericPoint X ∈ nvCover (seriesSections E b) 0)
@@ -462,26 +464,26 @@ private theorem exists_genericallyEtale_pencil_of_notMem_compositumFrobenius
       X.presheaf.germ (nvCover (seriesSections E b) 0) (genericPoint X) hη
         (ratio (seriesSections E b) 0 j) ∉ compositumFrobenius k X.functionField p) :
     ∃ (E₁ : LinearSeries k pX hdim d 1) (b₁ : Module.Basis (Fin 2) k E₁.V)
-        (q : X ⟶ projectiveSpaceOver 1 (Spec (.of k)))
-        (_ : q ≫ (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) = pX)
-        (α : (Scheme.Modules.pullback
-            (q ≫ projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k)))).obj
+        (q : X ⟶ projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)))
+        (_ : q ≫ (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) = pX)
+        (α : (AlgebraicGeometry.Scheme.Modules.pullback
+            (q ≫ projectiveSpaceOver.toIntegralAtUniverse 1 (AlgebraicGeometry.Spec (.of k)))).obj
               (twistingSheafAtUniverse.{u} 1) ⟶ E₁.L),
         (∀ i, α.app ⊤ (pullbackCoordSection.{u}
-            (q ≫ projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k))) i) =
+            (q ≫ projectiveSpaceOver.toIntegralAtUniverse 1 (AlgebraicGeometry.Spec (.of k))) i) =
           seriesSections E₁ b₁ i) ∧
-          ∃ U : X.Opens, Nonempty U ∧ Etale (U.ι ≫ q) := by
+          ∃ U : X.Opens, Nonempty U ∧ AlgebraicGeometry.Etale (U.ι ≫ q) := by
   let VX : Variety k := { toScheme := X, structureMap := pX }
   let : Algebra k X.functionField := varietyFunctionFieldAlgebra VX
-  let : IsCurve k (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) :=
+  let : IsCurve k (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) :=
     isCurve_projectiveSpaceOver_one k
   let VY : Variety k :=
-    { toScheme := projectiveSpaceOver 1 (Spec (.of k))
-      structureMap := projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k) }
-  let : Algebra k (projectiveSpaceOver 1 (Spec (.of k))).functionField :=
+    { toScheme := projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k))
+      structureMap := projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k) }
+  let : Algebra k (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k))).functionField :=
     varietyFunctionFieldAlgebra VY
   have hreg : IsRegular X := isRegular_of_smooth_over_field pX
-  have : IsLocallyNoetherian X :=
+  have : AlgebraicGeometry.IsLocallyNoetherian X :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isLocallyNoetherian_of_isProper_over_field k pX
   have : Stacks.Ample.IsInvertibleModule X (E.pencil b hj0).L := (E.pencil b hj0).isInvertible
   -- The pencil spanned by the two basis vectors, with its pinned basis.
@@ -500,50 +502,50 @@ private theorem exists_genericallyEtale_pencil_of_notMem_compositumFrobenius
     germ_ratio_eq_of_app_eq j₁ tt (fun i : Fin 2 => seriesSections E b (if i = 0 then 0 else j))
       (fun i => (hj₁ i).trans (hb₁ i)) 0 1 hη₁ hη
   -- The morphism of Tag 0CCP for the pencil, and its dominance.
-  have hdom : IsDominant (toProjectiveSpaceOver tt hgen₁ pX) :=
-    isDominant_of_not_constant k pX (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))
+  have hdom : AlgebraicGeometry.IsDominant (toProjectiveSpaceOver tt hgen₁ pX) :=
+    isDominant_of_not_constant k pX (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k))
       (toProjectiveSpaceOver tt hgen₁ pX)
       (not_constant_toProjectiveSpaceOver_of_notMem_compositumFrobenius p pX tt hgen₁ hη₁
         (by rwa [hgermeq]))
   have hq : toProjectiveSpaceOver tt hgen₁ pX ≫
-      (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) = pX :=
+      (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) = pX :=
     toProjectiveSpaceOver_fst tt hgen₁ pX
   refine ⟨E.pencil b hj0, b₁, toProjectiveSpaceOver tt hgen₁ pX, hq, ?_⟩
   -- The pinned twist comparison of Tag 0CCP.
-  obtain ⟨α, hα⟩ : ∃ α : (Scheme.Modules.pullback (toProjectiveSpaceOver tt hgen₁ pX ≫
-        projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k)))).obj
+  obtain ⟨α, hα⟩ : ∃ α : (AlgebraicGeometry.Scheme.Modules.pullback (toProjectiveSpaceOver tt hgen₁ pX ≫
+        projectiveSpaceOver.toIntegralAtUniverse 1 (AlgebraicGeometry.Spec (.of k)))).obj
           (twistingSheafAtUniverse.{u} 1) ⟶ (E.pencil b hj0).L,
       ∀ i, α.app ⊤ (pullbackCoordSection.{u} (toProjectiveSpaceOver tt hgen₁ pX ≫
-          projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k))) i) =
+          projectiveSpaceOver.toIntegralAtUniverse 1 (AlgebraicGeometry.Spec (.of k))) i) =
         seriesSections (E.pencil b hj0) b₁ i := by
     rw [toProjectiveSpaceOver_snd tt hgen₁ pX]
     obtain ⟨α₀, hiso, hα₀⟩ :=
       exists_iso_twistingSheafAtUniverse_toProjectiveSpaceAtUniverse tt hgen₁
     exact ⟨α₀ ≫ j₁, fun i => by
-      rw [Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply, hα₀ i, hj₁ i]⟩
+      rw [AlgebraicGeometry.Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply, hα₀ i, hj₁ i]⟩
   refine ⟨α, hα, ?_⟩
   -- Generic etaleness, through clause (5) of the Tag 0C1C list.
-  have : IsDominant (CategoryTheory.Over.homMk (toProjectiveSpaceOver tt hgen₁ pX) hq :
-      Over.mk pX ⟶ Over.mk (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))).left := hdom
-  let : Algebra (projectiveSpaceOver 1 (Spec (.of k))).functionField X.functionField :=
+  have : AlgebraicGeometry.IsDominant (CategoryTheory.Over.homMk (toProjectiveSpaceOver tt hgen₁ pX) hq :
+      Over.mk pX ⟶ Over.mk (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k))).left := hdom
+  let : Algebra (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k))).functionField X.functionField :=
     (functionFieldMap (toProjectiveSpaceOver tt hgen₁ pX)).toAlgebra
-  have : Module.Finite (projectiveSpaceOver 1 (Spec (.of k))).functionField X.functionField :=
+  have : Module.Finite (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k))).functionField X.functionField :=
     finiteDimensional_functionField_of_isCurve pX
-      (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))
+      (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k))
       (toProjectiveSpaceOver tt hgen₁ pX) hq
   have : CharP X.functionField p := charP_functionField p pX
   obtain ⟨ξ, hξ⟩ := germ_ratio_mem_range_functionFieldMap pX tt hgen₁ 0 1 hη₁
-  have hsep : Algebra.IsSeparable (projectiveSpaceOver 1 (Spec (.of k))).functionField
+  have hsep : Algebra.IsSeparable (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k))).functionField
       X.functionField :=
     isSeparable_of_notMem_compositumFrobenius p
       (finrank_compositumFrobenius_functionField p pX)
       (fun a => RingHom.mem_fieldRange.mpr ⟨algebraMap k _ a,
         functionFieldMap_algebraMap VX VY (CategoryTheory.Over.homMk _ hq) a⟩)
-      (f := ξ) (by rwa [show algebraMap (projectiveSpaceOver 1 (Spec (.of k))).functionField
+      (f := ξ) (by rwa [show algebraMap (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k))).functionField
         X.functionField ξ = functionFieldMap (toProjectiveSpaceOver tt hgen₁ pX) ξ from rfl,
         hξ, hgermeq])
   have htfae := (genericallyEtale_tfae pX
-    (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))
+    (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k))
     (toProjectiveSpaceOver tt hgen₁ pX) hq).out 5 4
   exact htfae.mp ⟨hdom, genericFiniteSeparable_of_functionField
     (toProjectiveSpaceOver tt hgen₁ pX) inferInstance hsep⟩
@@ -566,33 +568,33 @@ through the relative Frobenius and the second alternative holds; otherwise the p
 line is generically etale, or a linear series of the same dimension and degree at most d / p on \
 the Frobenius twist"]
 theorem exists_genericallyEtale_pencil_or_linearSeries_frobeniusTwist
-    (p : ℕ) [Fact p.Prime] [CharP k p] (hS : IsInCharacteristic (Spec (.of k)) p)
-    {X : Scheme.{u}} (pX : X ⟶ Spec (.of k)) [IsCurve k pX] [Smooth pX] [IsProper pX]
+    (p : ℕ) [Fact p.Prime] [CharP k p] (hS : IsInCharacteristic (AlgebraicGeometry.Spec (.of k)) p)
+    {X : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k pX] [AlgebraicGeometry.Smooth pX] [AlgebraicGeometry.IsProper pX]
     (hdim : topologicalKrullDim X ≤ 1) {d r : ℕ} (_hr : 1 ≤ r)
     (E : LinearSeries k pX hdim d r) :
     (∃ (E₁ : LinearSeries k pX hdim d 1) (b₁ : Module.Basis (Fin 2) k E₁.V)
-        (q : X ⟶ projectiveSpaceOver 1 (Spec (.of k)))
-        (_ : q ≫ (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) = pX)
-        (α : (Scheme.Modules.pullback
-            (q ≫ projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k)))).obj
+        (q : X ⟶ projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)))
+        (_ : q ≫ (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) = pX)
+        (α : (AlgebraicGeometry.Scheme.Modules.pullback
+            (q ≫ projectiveSpaceOver.toIntegralAtUniverse 1 (AlgebraicGeometry.Spec (.of k)))).obj
               (twistingSheafAtUniverse.{u} 1) ⟶ E₁.L),
         (∀ i, α.app ⊤ (pullbackCoordSection.{u}
-            (q ≫ projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k))) i) =
+            (q ≫ projectiveSpaceOver.toIntegralAtUniverse 1 (AlgebraicGeometry.Spec (.of k))) i) =
           seriesSections E₁ b₁ i) ∧
-          ∃ U : X.Opens, Nonempty U ∧ Etale (U.ι ≫ q)) ∨
-      (letI : IsCurve k ((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk pX)).hom :=
+          ∃ U : X.Opens, Nonempty U ∧ AlgebraicGeometry.Etale (U.ι ≫ q)) ∨
+      (letI : IsCurve k ((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk pX)).hom :=
           isCurve_frobeniusTwist_curve p hS pX
-       letI : IsProper ((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk pX)).hom :=
+       letI : AlgebraicGeometry.IsProper ((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk pX)).hom :=
           isProper_frobeniusTwist_curve p hS pX
        ∃ d' : ℕ, p * d' ≤ d ∧ d' ≤ d / p ∧
-         Nonempty (LinearSeries k ((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk pX)).hom
+         Nonempty (LinearSeries k ((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk pX)).hom
            (IsCurve.topologicalKrullDim_eq_one (k := k)
-             (f := ((frobeniusTwist (Spec (.of k)) p hS).obj (Over.mk pX)).hom)).le d' r)) := by
+             (f := ((frobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS).obj (Over.mk pX)).hom)).le d' r)) := by
   classical
   let : Algebra k X.functionField :=
     varietyFunctionFieldAlgebra ({ toScheme := X, structureMap := pX } : Variety k)
   have : Stacks.Ample.IsInvertibleModule X E.L := E.isInvertible
-  have : IsLocallyNoetherian X :=
+  have : AlgebraicGeometry.IsLocallyNoetherian X :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isLocallyNoetherian_of_isProper_over_field k pX
   obtain ⟨b⟩ := nonempty_basis E
   have hη : genericPoint X ∈ nvCover (seriesSections E b) 0 :=
@@ -613,3 +615,4 @@ theorem exists_genericallyEtale_pencil_or_linearSeries_frobeniusTwist
 end AlgebraicGeometry
 
 end
+end Stacks

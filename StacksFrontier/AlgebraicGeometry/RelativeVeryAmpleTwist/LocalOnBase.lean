@@ -67,7 +67,7 @@ inclusion, as in `Stacks.Tag01VMVeryAmple.isRelativelyVeryAmple_morphismRestrict
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open Stacks.AlgebraicGeometry.RelativeProjInvertibleMorphism
 open Stacks.QuasiProjectiveCompactification
@@ -145,7 +145,7 @@ theorem isImmersionDirectImageBundle_of_isRelativelyVeryAmpleLocallyOnBase (f : 
     have hc : (Stacks.Tag01VMRelativeVeryAmple.symAlgebra
         ((Scheme.Modules.pushforward f).obj L)).componentEquiv W 1
         ⟨genSection _ W (ofSec f L W b), genSection_mem _ W (ofSec f L W b)⟩ =
-        Scheme.Modules.Hom.app (Scheme.Modules.symmetricAlgebraGen S
+        Scheme.Modules.Hom.app (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen S
           ((Scheme.Modules.pushforward f).obj L)) W (ofSec f L W b) := by
       rw [Stacks.AlgebraicGeometry.RelativeProjBridge.SheafGradedAlgebra.componentEquiv_apply]
       exact DirectSum.of_eq_same _ _

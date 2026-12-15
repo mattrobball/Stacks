@@ -66,7 +66,7 @@ theorem flatQuasicoherent_of_isInvertible {W S : Scheme.{u}} (h : W ⟶ S) [Flat
       W.ringCatSheaf.property L] :
     FlatQuasicoherent h L := by
   obtain ⟨_, _⟩ := isFiniteLocallyFree_and_isQuasicoherent_of_isInvertible L
-  exact ⟨inferInstance, VectorBundleCodimensionOne.isFlatOver_of_isFiniteLocallyFree h L⟩
+  exact ⟨inferInstance, AlgebraicGeometry.VectorBundleCodimensionOne.isFlatOver_of_isFiniteLocallyFree h L⟩
 
 section Coherence
 
@@ -104,7 +104,7 @@ theorem pullback_map_pullbackComp_hom_app_comp_pullbackComp_hom_app {A B C D : S
         (Scheme.Modules.pullbackComp a (b ≫ c)).hom.app N = 𝟙 _ := by
     simp only [Category.assoc, ← Functor.map_comp_assoc, Iso.inv_hom_id_app,
       CategoryTheory.Functor.map_id, Category.id_comp]
-  rw [e1, ← Scheme.Modules.pullbackComp_assoc_inv_app a b c N]
+  rw [e1, ← AlgebraicGeometry.Scheme.Modules.pullbackComp_assoc_inv_app a b c N]
   simp only [Category.assoc, Iso.inv_hom_id_app_assoc, Iso.inv_hom_id_app]
 
 /-- **The comparison of two factorisations of a pullback is compatible with pulling back.** Let
@@ -421,8 +421,8 @@ comparison `θ = l₁ ≪≫ l₂⁻¹` of `A|_U` with `A'|_U` through a third m
 identifications of `M|_U` with that module, through `V` and through `U'`, are equal as arrows: they
 agree up to the transport between the two composites `U ⟶ V'`. -/
 theorem arrow_mk_pullbackComp_inv_comp_of_compatible (M : V'.Modules)
-    {A : (pullback (pushout.inr i f) g).Modules} {A' : (pullback (pushout.inl i f) g).Modules}
-    {K : (pullback (i ≫ pushout.inl i f) g).Modules}
+    {A : (Limits.pullback (pushout.inr i f) g).Modules} {A' : (Limits.pullback (pushout.inl i f) g).Modules}
+    {K : (Limits.pullback (i ≫ pushout.inl i f) g).Modules}
     (μ : (Scheme.Modules.pullback (targetRestriction i f g)).obj M ≅ A)
     (ν : (Scheme.Modules.pullback (ambientRestriction i f g)).obj M ≅ A')
     (l₁ : (Scheme.Modules.pullback (commonToTarget i f g)).obj A ≅ K)
@@ -522,7 +522,7 @@ module on `V` flat over `Y`, a quasi-coherent module on `U'` flat over `X'` and 
 of their restrictions to `U` are the restrictions of a quasi-coherent module on `V'` flat over
 `Y'`, compatibly with the given isomorphism. -/
 theorem exists_glue_of_compatible
-    (A : (pullback (pushout.inr i f) g).Modules) (A' : (pullback (pushout.inl i f) g).Modules)
+    (A : (Limits.pullback (pushout.inr i f) g).Modules) (A' : (Limits.pullback (pushout.inl i f) g).Modules)
     (θ : (Scheme.Modules.pullback (commonToTarget i f g)).obj A ≅
       (Scheme.Modules.pullback (commonToAmbient i f g)).obj A')
     (hA : FlatQuasicoherent (targetBase i f g) A) (hA' : FlatQuasicoherent (ambientBase i f g) A') :

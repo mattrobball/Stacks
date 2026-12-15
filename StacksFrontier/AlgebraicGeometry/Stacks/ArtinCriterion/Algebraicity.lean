@@ -165,9 +165,10 @@ the poset of finite type subfields of a residue field, which lives in `Type u`.
 * [Stacks Project, Tag 045G](https://stacks.math.columbia.edu/tag/045G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
 
@@ -177,7 +178,7 @@ universe u v v' v'' w z vX vI wI uX
 
 variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 private def reindexSndRepresentingEquivalence
     {C A D X T : Type*} [Category C] [Category A] [Category D] [Category X] [Category T]
@@ -185,20 +186,20 @@ private def reindexSndRepresentingEquivalence
     {g g' : D ⥤ X} (e : g ≅ g')
     (he : ∀ t, pX.IsHomLift (𝟙 (pD.obj t)) (e.hom.app t)) (r : T ⥤ A)
     (E : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst pA pD pX y g') r) :
-    StacksRepresentableCFG.EquivalenceOver (TwoFibreProductOver.fst pA pD pX y g) r :=
-  (TwoFibreProductOver.reindexSndEquivalenceOver (p𝒳 := pA) (F := y) e he).trans E
+      (CategoryTheory.TwoFibreProductOver.fst pA pD pX y g') r) :
+    StacksRepresentableCFG.EquivalenceOver (CategoryTheory.TwoFibreProductOver.fst pA pD pX y g) r :=
+  (CategoryTheory.TwoFibreProductOver.reindexSndEquivalenceOver (p𝒳 := pA) (F := y) e he).trans E
 
 private theorem isAlgebraicStack_of_smooth_of_field_models [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, vX, u + 1, uX}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX}
       (AlgebraicGeometry.BigFppfOver B S hS))
     (hdiag : HasRepresentableDiagonal B S hS 𝒳)
-    (hstack : 𝒳.val.p.IsStackInGroupoids.{u + 1}
-      ((AlgebraicGeometry.etaleTopology B).over (B.obj hS)))
+    (hstack : (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} 𝒳.val.p
+      ((AlgebraicGeometry.etaleTopology B).over (B.obj hS))))
     (hlimit : Deformation.Artin.IsLimitPreserving.{u, max u vI, max u wI, uX, vX} B S hS 𝒳)
     (W : AlgebraicGeometry.BigFppfOver B S hS) (z : 𝒳.val.p.Fiber W)
     (g : (schemeFibredCategory B S hS W).val ⥤ᵇ 𝒳.val)
-    (heval : Nonempty ((Functor.twoYonedaEvaluation 𝒳.val.p W).obj g ≅ z))
+    (heval : Nonempty ((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.p W).obj g ≅ z))
     (hrep : IsRepresentableByAlgebraicSpaces B S hS g)
     (hmodels : ∀ d : finiteTypeFieldBaseData S,
       ∀ x : 𝒳.val.p.Fiber (fieldBaseOver B S hS d.val),
@@ -210,9 +211,9 @@ private theorem isAlgebraicStack_of_smooth_of_field_models [IsLocallyNoetherian 
       (F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
       (hF : AlgebraicGeometry.IsAlgebraicSpace B V.left.obj V.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map V.hom)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom)
           (schemeFibredCategory B S hS W).val.p 𝒳.val.p y g.toFunctor)
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       AlgebraicGeometry.Space.IsSmooth B S hS
         (AlgebraicGeometry.algebraicSpaceMap B S hS V
           ((spacesOverSmallerBaseFunctor
@@ -239,12 +240,12 @@ type field-valued object of which has a smooth finite type neighbourhood, is an 
 This is the whole of the source's proof of Stacks 07Y4 except for its appeal to Stacks 07XY
 (Lemma 98.13.8), which is `hnbhd`. -/
 public theorem isAlgebraicStack_of_hasSmoothFiniteTypeNeighborhoods [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, vX, u + 1, uX}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX}
       (AlgebraicGeometry.BigFppfOver B S hS))
     (hdiag : HasRepresentableDiagonal B S hS 𝒳)
     (hsize : IsSizeBounded B S hS 𝒳)
-    (hstack : 𝒳.val.p.IsStackInGroupoids.{u + 1}
-      ((AlgebraicGeometry.etaleTopology B).over (B.obj hS)))
+    (hstack : (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} 𝒳.val.p
+      ((AlgebraicGeometry.etaleTopology B).over (B.obj hS))))
     (hlimit : Deformation.Artin.IsLimitPreserving.{u, max u vI, max u wI, uX, vX} B S hS 𝒳)
     (hnbhd : HasSmoothFiniteTypeNeighborhoods B S hS 𝒳) :
     IsAlgebraicStack.{u, u + 1, vX, uX} B S hS 𝒳.val := by
@@ -252,7 +253,7 @@ public theorem isAlgebraicStack_of_hasSmoothFiniteTypeNeighborhoods [IsLocallyNo
   let : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
   obtain ⟨I, hI, ⟨eI⟩⟩ := exists_bounded_fieldFiber_index B S hS 𝒳 hsize
   let d (i : I) := (eI i).1
-  let k (i : I) := FreeCommRing S.size.out ⧸ (d i).val.2.1.val
+  let k (i : I) := FreeCommRing (AlgebraicGeometry.Scheme.size S).out ⧸ (d i).val.2.1.val
   let (i : I) : Field (k i) := fieldBaseField S (d i).val
   let x₀ (i : I) := (eI i).2.out.val
   have hx₀ (i : I) : (𝒳.val.p ⋙ Over.post B.inclusion).obj (x₀ i) =
@@ -268,17 +269,17 @@ public theorem isAlgebraicStack_of_hasSmoothFiniteTypeNeighborhoods [IsLocallyNo
   let j := finiteTypeCoproductι B S hS U hI hfiniteU
   obtain ⟨xW, hxW⟩ := exists_fiber_of_coproduct B S hS 𝒳.val.p hstack U W j
     (Iso.refl _) (fun i => Category.comp_id _) (fun i => ⟨x i, hx i⟩)
-  let ev := Functor.twoYonedaEvaluation 𝒳.val.p W
+  let ev := CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.p W
   let : ev.IsEquivalence :=
-    Functor.twoYonedaEvaluation_isEquivalence 𝒳.val.p 𝒳.property W
+    CategoryTheory.Functor.twoYonedaEvaluation_isEquivalence 𝒳.val.p 𝒳.property W
   let g := ev.objPreimage xW
   have hrestr (i : I) : Nonempty (precomposeSchemePoint 𝒳.val.p (j i) g ≅ f i) := by
     apply schemePoint_iso_of_evaluation_iso 𝒳.val.p 𝒳.property (U i)
     exact ⟨precomposeSchemePoint_evaluationIso 𝒳.val.p 𝒳.property (j i) g ≪≫
-      Functor.pullbackFiberIso (ev.objObjPreimageIso xW) (j i) ≪≫
+      CategoryTheory.Functor.pullbackFiberIso (ev.objObjPreimageIso xW) (j i) ≪≫
       (hxW i).some ≪≫ (hU i).2.2.2.2.2.1.some.symm⟩
   have hmodels₀ (q : Σ d : finiteTypeFieldBaseData S,
-      Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber (fieldBaseOver B S hS d.val)))) :
+      _root_.Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber (fieldBaseOver B S hS d.val)))) :
       ∃ (a : fieldBaseOver B S hS q.1.val ⟶ W) (r : q.2.out.val ⟶ xW.val),
         𝒳.val.p.IsHomLift a r := by
     obtain ⟨i, rfl⟩ := eI.surjective q
@@ -337,7 +338,7 @@ This is `Deformation.Artin.exists_smooth_finiteType_neighborhood` with its base 
 object of the site it already is, and its smoothness clause read through the definition of
 `AlgebraicGeometry.Stack.IsRelativelySmooth`. -/
 public theorem hasSmoothFiniteTypeNeighborhoods_of_artinAxioms [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
       (AlgebraicGeometry.BigFppfOver B S hS))
     (hdiag : HasRepresentableDiagonal B S hS 𝒳)
     (hlimit : Deformation.Artin.IsLimitPreserving.{u, u, u, max (u + 1) v w, max u v} B S hS 𝒳)
@@ -374,11 +375,11 @@ points are G-rings.
 This is `AlgebraicGeometry.Stack.isAlgebraicStack_of_artinAxioms` with the fppf stack condition
 weakened to the étale one by `CategoryTheory.Functor.IsStackInGroupoids.of_le`. -/
 public theorem isAlgebraicStack_of_artinAxioms_of_isStack [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
       (AlgebraicGeometry.BigFppfOver B S hS))
     (hdiag : HasRepresentableDiagonal B S hS 𝒳)
     (hsize : IsSizeBounded B S hS 𝒳)
-    (hfppf : 𝒳.val.p.IsStack (BigFppfOver.topology B S hS))
+    (hfppf : (CategoryTheory.Functor.IsStack 𝒳.val.p (BigFppfOver.topology B S hS)))
     (hlimit : Deformation.Artin.IsLimitPreserving.{u, u, u, max (u + 1) v w, max u v} B S hS 𝒳)
     (hRS : Deformation.Artin.SatisfiesRS B S hS 𝒳.val.p 𝒳.property)
     (htangent : HasFiniteDimensionalTangentSpaces B S hS 𝒳)
@@ -427,12 +428,12 @@ Of axiom [3] only the tangent-space half is asked for, which is all Stacks 07XY 
 universe of the stack condition in the conclusion is free. -/
 @[stacks 07Y4]
 public theorem isAlgebraicStack_of_artinAxioms [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
       (AlgebraicGeometry.BigFppfOver B S hS))
     (hdiag : HasRepresentableDiagonal B S hS 𝒳)
     (hsize : IsSizeBounded B S hS 𝒳)
-    (hstack : 𝒳.val.p.IsStackInGroupoids.{u + 1}
-      ((AlgebraicGeometry.etaleTopology B).over (B.obj hS)))
+    (hstack : (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} 𝒳.val.p
+      ((AlgebraicGeometry.etaleTopology B).over (B.obj hS))))
     (hlimit : Deformation.Artin.IsLimitPreserving.{u, u, u, max (u + 1) v w, max u v} B S hS 𝒳)
     (hRS : Deformation.Artin.SatisfiesRS B S hS 𝒳.val.p 𝒳.property)
     (htangent : HasFiniteDimensionalTangentSpaces B S hS 𝒳)
@@ -458,3 +459,4 @@ public theorem isAlgebraicStack_of_artinAxioms [IsLocallyNoetherian S]
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

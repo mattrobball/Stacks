@@ -129,7 +129,7 @@ immersions and whose verticals are `k` and the induced morphism is cartesian. Th
 is taken as a hypothesis rather than written into the statement, so that the lemma applies to
 any ideal sheaf *equal* to it with no transport. -/
 @[ega "I 4.4.1" "closed case", ega "III 2.6.2.3" "partial"]
-theorem isPullback_subschemeMap_of_comap {T T' : Scheme.{u}} (k : T' ⟶ T)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isPullback_subschemeMap_of_comap {T T' : Scheme.{u}} (k : T' ⟶ T)
     {I : T.IdealSheafData} {K : T'.IdealSheafData} (hK : I.comap k = K) :
     IsPullback K.subschemeι
       (subschemeMap K I k (le_map_iff_comap_le.2 hK.le)) k I.subschemeι :=
@@ -406,7 +406,7 @@ theorem isPullback_over_zeroIdealBaseChangeMap (hsq : IsPullback k p' q g)
       (Scheme.IdealSheafData.le_map_iff_comap_le.2 hK.le)) b a (zeroIdealBaseChangeMap s g) := by
   refine IsPullback.of_bot ?_ hab (isPullback_zeroIdealBaseChangeMap s g).flip
   have hpaste :=
-    (Scheme.IdealSheafData.isPullback_subschemeMap_of_comap k hK).flip.paste_vert hsq
+    (AlgebraicGeometry.Scheme.IdealSheafData.isPullback_subschemeMap_of_comap k hK).flip.paste_vert hsq
   rw [hb, ha] at hpaste
   exact hpaste
 

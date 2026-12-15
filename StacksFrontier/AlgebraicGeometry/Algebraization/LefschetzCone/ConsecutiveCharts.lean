@@ -95,12 +95,12 @@ abbrev gR (ch : ConsecutiveChart L) : sectionRing L :=
 
 omit [Stacks.Ample.IsInvertibleModule X L] in
 /-- The element `c` of the section ring is homogeneous of degree `m + 1`. -/
-theorem cR_mem (ch : ConsecutiveChart L) : ch.cR ∈ grading L (ch.m + 1) :=
+theorem cR_mem (ch : ConsecutiveChart L) : ch.cR ∈ AmpleFiniteAvoidance.grading L (ch.m + 1) :=
   Stacks.ExternalGrading.of_mem_summand _ _
 
 omit [Stacks.Ample.IsInvertibleModule X L] in
 /-- The element `b` of the section ring is homogeneous of degree `m`. -/
-theorem bR_mem (ch : ConsecutiveChart L) : ch.bR ∈ grading L ch.m :=
+theorem bR_mem (ch : ConsecutiveChart L) : ch.bR ∈ AmpleFiniteAvoidance.grading L ch.m :=
   Stacks.ExternalGrading.of_mem_summand _ _
 
 omit [Stacks.Ample.IsInvertibleModule X L] in
@@ -129,7 +129,7 @@ theorem isAffineOpen_nv [IsIso (projHomOfIsAmple L hL)] (ch : ConsecutiveChart L
     IsAffineOpen ch.nv := by
   rw [nv, ← Stacks.SectionRingProjMorphism.projHomOfIsAmple_preimage_projBasicOpen L hL ch.prod
     ch.deg_pos]
-  exact (Proj.isAffineOpen_basicOpen (grading L) _
+  exact (Proj.isAffineOpen_basicOpen (AmpleFiniteAvoidance.grading L) _
     (Stacks.ExternalGrading.of_mem_summand _ ch.prod) ch.deg_pos).preimage_of_isIso _
 
 /-- The open of a chart, as an affine open. -/
@@ -168,21 +168,21 @@ public theorem isBasis_consecutiveChart (hL : Stacks.Ample.IsAmple X L) :
 the chart ratio `f b² / (cb)` under the chart ring map, `f ∈ A₁` being `s`. -/
 public theorem zeroScheme_ideal_consecutiveChart (hL : Stacks.Ample.IsAmple X L)
     [IsIso (projHomOfIsAmple L hL)] (s : Γ(L, ⊤)) (ch : ConsecutiveChart L) :
-    (zeroScheme X L s).ideal (ch.affineOpen hL) =
+    (AlgebraicGeometry.zeroScheme X L s).ideal (ch.affineOpen hL) =
       Ideal.span {Stacks.SectionRingChartMap.chartRingMap L ch.prod le_rfl
                     (Stacks.DegreeOneUnitAway.chartRatio ch.cR_mem ch.bR_mem ch.cR_mul_bR
                       (Stacks.ExternalGrading.of_mem_summand 1 (degreeOneSection L s)))} := by
   rw [zeroScheme_ideal_eq_span_ratio L ch.c ch.b s (ch.affineOpen hL) ch.nv_le_c ch.nv_le_b]
   congr 2
   set fR : sectionRing L := DirectSum.of (powSections L) 1 (degreeOneSection L s) with hfR
-  have hfmem : fR ∈ grading L 1 := Stacks.ExternalGrading.of_mem_summand _ _
-  have hfb : fR * ch.bR ^ 2 ∈ grading L (ch.m + 1 + ch.m) := by
+  have hfmem : fR ∈ AmpleFiniteAvoidance.grading L 1 := Stacks.ExternalGrading.of_mem_summand _ _
+  have hfb : fR * ch.bR ^ 2 ∈ AmpleFiniteAvoidance.grading L (ch.m + 1 + ch.m) := by
     have h := SetLike.mul_mem_graded hfmem (SetLike.pow_mem_graded 2 ch.bR_mem)
     convert h using 2
     ring
-  have hfb' : fR * ch.bR ^ 2 ∈ grading L (1 • (ch.m + 1 + ch.m)) := by rwa [one_smul]
+  have hfb' : fR * ch.bR ^ 2 ∈ AmpleFiniteAvoidance.grading L (1 • (ch.m + 1 + ch.m)) := by rwa [one_smul]
   have hcr : Stacks.DegreeOneUnitAway.chartRatio ch.cR_mem ch.bR_mem ch.cR_mul_bR hfmem =
-      HomogeneousLocalization.Away.mk (grading L)
+      HomogeneousLocalization.Away.mk (AmpleFiniteAvoidance.grading L)
         (Stacks.ExternalGrading.of_mem_summand (ch.m + 1 + ch.m) ch.prod) 1 (fR * ch.bR ^ 2)
         hfb' := by
     apply HomogeneousLocalization.val_injective
@@ -195,7 +195,7 @@ public theorem zeroScheme_ideal_consecutiveChart (hL : Stacks.Ample.IsAmple X L)
   -- `(cb) · f b²` over `(cb)²` is `f b² / cb`, which is `bf / c`
   have hV1 : ch.nv ≤ nvOpen L (Stacks.SectionExtension.powSec L ch.prod 1) :=
     Stacks.SectionRingChartMap.le_nvOpen_powSec L ch.prod le_rfl 1 le_rfl
-  have hgR : ch.gR ∈ grading L ((ch.m + 1 + ch.m) * 1) := by
+  have hgR : ch.gR ∈ AmpleFiniteAvoidance.grading L ((ch.m + 1 + ch.m) * 1) := by
     rw [mul_one]; exact Stacks.ExternalGrading.of_mem_summand _ _
   have key := ratioR_mul L (Stacks.SectionExtension.powSec L ch.prod 1) ch.prod hV1 le_rfl
     (Stacks.SectionRingChartMap.le_nvOpen_powSec L ch.prod le_rfl (1 + 1) (Nat.le_add_left 1 1))

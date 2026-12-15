@@ -114,7 +114,7 @@ universe u v w
 namespace AlgebraicGeometry
 
 /-- The spectrum of a field is a regular scheme. -/
-theorem isRegular_spec_of_field (k : Type u) [Field k] : IsRegular (Spec (.of k)) := fun _ =>
+theorem _root_.Stacks.AlgebraicGeometry.isRegular_spec_of_field (k : Type u) [Field k] : Stacks.AlgebraicGeometry.IsRegular (Spec (.of k)) := fun _ =>
   ⟨⟨⊤, isAffineOpen_top _⟩, trivial,
     IsRegularRing.of_ringEquiv (Scheme.ΓSpecIso (CommRingCat.of k)).commRingCatIsoToRingEquiv.symm⟩
 
@@ -134,7 +134,7 @@ smooth, being a base change of `X ⟶ S`. This is the factorization through whic
 shows that the Gysin map of `f` exists. -/
 def SmoothFactorization.graph {S : Scheme.{u}} (sX : X ⟶ S) [Smooth sX] (sY : Y ⟶ S)
     (f : X ⟶ Y) (hf : f ≫ sY = sX) : SmoothFactorization f where
-  ambient := pullback sX sY
+  ambient := Limits.pullback sX sY
   imm := pullback.lift (𝟙 X) f (by rw [Category.id_comp, hf])
   proj := pullback.snd sX sY
   isImmersion := by
@@ -171,11 +171,11 @@ finite type over the base: the components are restriction to the `X_i`. -/
 def chowGroupConnectedComponentsEquiv (n : ℤ) :
     haveI := LocallyOfFiniteType.isLocallyNoetherian sX
     chowGroup C sX n ≃+ ∀ i : _root_.ConnectedComponents X,
-      chowGroup C ((X.connectedComponentOpens i).ι ≫ sX) n :=
+      chowGroup C (((AlgebraicGeometry.Scheme.connectedComponentOpens X i)).ι ≫ sX) n :=
   haveI := LocallyOfFiniteType.isLocallyNoetherian sX
-  chowGroupClopenRestrictEquiv C sX (fun i => (X.connectedComponentOpens i).ι ≫ sX)
-    (fun i => (X.connectedComponentOpens i).ι) (fun _ => rfl)
-    (by simpa using X.isClopenDecomposition_connectedComponentOpens) n
+  chowGroupClopenRestrictEquiv C sX (fun i => ((AlgebraicGeometry.Scheme.connectedComponentOpens X i)).ι ≫ sX)
+    (fun i => ((AlgebraicGeometry.Scheme.connectedComponentOpens X i)).ι) (fun _ => rfl)
+    (by simpa using (AlgebraicGeometry.Scheme.isClopenDecomposition_connectedComponentOpens X)) n
 
 variable (f : X ⟶ Y) [LocallyOfFiniteType f] (hf : f ≫ sY = sX)
 
@@ -207,12 +207,12 @@ source and target are smooth over the field, hence regular (Stacks 0E9K). -/
 theorem isLocalCompleteIntersectionMorphism_diagonal_of_smooth :
     haveI : LocallyOfFiniteType (pullback.diagonal sX) :=
       locallyOfFiniteType_of_comp _ (pullback.fst sX sX)
-    IsLocalCompleteIntersectionMorphism (pullback.diagonal sX) :=
+    AlgebraicGeometry.IsLocalCompleteIntersectionMorphism (pullback.diagonal sX) :=
   have : LocallyOfFiniteType (pullback.diagonal sX) :=
     locallyOfFiniteType_of_comp _ (pullback.fst sX sX)
-  isLocalCompleteIntersectionMorphism_of_isRegular _
-    (isRegular_of_smooth sX inferInstance (isRegular_spec_of_field k))
-    (isRegular_of_smooth (pullback.fst sX sX ≫ sX) inferInstance (isRegular_spec_of_field k))
+  AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_isRegular _
+    (AlgebraicGeometry.isRegular_of_smooth sX inferInstance (AlgebraicGeometry.isRegular_spec_of_field k))
+    (AlgebraicGeometry.isRegular_of_smooth (pullback.fst sX sX ≫ sX) inferInstance (AlgebraicGeometry.isRegular_spec_of_field k))
 
 /-- **The intersection product of Stacks 0FC0, `α · β = Δ^!(α × β) ∈ CH_*(X)`**, for `X` smooth
 over a field `k`, `α ∈ CH_n(X)` and `β ∈ CH_m(X)`, as the family of its parts
@@ -249,16 +249,16 @@ variable {k : Type u} [Field k]
 
 /-- A smooth projective variety over `k` is a smooth variety over `k`. -/
 instance isSmoothVariety (X : (SmoothProjective k).FullSubcategory) :
-    IsSmoothVariety k X.obj.hom :=
+    AlgebraicGeometry.IsSmoothVariety k X.obj.hom :=
   X.property.1
 
 /-- The structure morphism of a smooth projective variety over `k` is proper. -/
 instance isProper (X : (SmoothProjective k).FullSubcategory) : IsProper X.obj.hom :=
-  isProper_of_isProjectiveMorphism _ X.property.2
+  AlgebraicGeometry.isProper_of_isProjectiveMorphism _ X.property.2
 
 /-- A smooth projective variety over `k` is a regular scheme. -/
-theorem isRegular (X : (SmoothProjective k).FullSubcategory) : IsRegular X.obj.left :=
-  isRegular_of_smooth X.obj.hom inferInstance (isRegular_spec_of_field k)
+theorem isRegular (X : (SmoothProjective k).FullSubcategory) : AlgebraicGeometry.IsRegular X.obj.left :=
+  AlgebraicGeometry.isRegular_of_smooth X.obj.hom inferInstance (AlgebraicGeometry.isRegular_spec_of_field k)
 
 variable {X Y : (SmoothProjective k).FullSubcategory} (f : X ⟶ Y)
 
@@ -280,8 +280,8 @@ instance isProper_hom_left : IsProper f.hom.left := by
 /-- A morphism of smooth projective varieties is a local complete intersection morphism
 (Stacks 0E9K). -/
 theorem isLocalCompleteIntersectionMorphism_hom_left :
-    IsLocalCompleteIntersectionMorphism f.hom.left :=
-  isLocalCompleteIntersectionMorphism_of_isRegular _ (isRegular X) (isRegular Y)
+    AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f.hom.left :=
+  AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_isRegular _ (isRegular X) (isRegular Y)
 
 /-- **The Gysin pullback `f^! : CH_m(Y) ⟶ CH_*(X)`** of a morphism `f : X ⟶ Y` of smooth
 projective varieties, as the family of the parts `(f^!β)_n ∈ CH_n(X)`: the cap product with the
@@ -300,11 +300,11 @@ def gysinPullback (m : ℤ) (β : chowGroup (fieldChowSituation k) Y.obj.hom m) 
 /-- `Spec k` as a smooth projective variety over `k`, with the identity as structure
 morphism. -/
 def point (k : Type u) [Field k] : (SmoothProjective k).FullSubcategory :=
-  haveI : IsVariety k (𝟙 (Spec (.of k))) :=
+  haveI : AlgebraicGeometry.IsVariety k (𝟙 (Spec (.of k))) :=
     { toIsIntegral := inferInstance, toIsSeparated := inferInstance,
       toLocallyOfFiniteType := inferInstance, toQuasiCompact := inferInstance }
-  ⟨Over.mk (𝟙 (Spec (.of k))), (isSmoothVariety_iff k (𝟙 (Spec (.of k)))).2 ⟨inferInstance,
-    inferInstance⟩, isProjectiveMorphism_id _⟩
+  ⟨Over.mk (𝟙 (Spec (.of k))), (AlgebraicGeometry.isSmoothVariety_iff k (𝟙 (Spec (.of k)))).2 ⟨inferInstance,
+    inferInstance⟩, AlgebraicGeometry.isProjectiveMorphism_id _⟩
 
 end SmoothProjective
 

@@ -108,7 +108,7 @@ open Stacks.AlgebraicGeometry.TopDegreeBaseChange
 /-- Vanishing of the `ℕ`-indexed and of the `ℤ`-indexed right derived functor of the global
 sections agree. -/
 private theorem isZero_rightDerivedPlus_iff {X : Scheme.{u}} (n : ℕ) (G : X.Modules) :
-    IsZero (((moduleGlobalSections X).rightDerivedPlus n).obj G) ↔
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections X) n)).obj G) ↔
       IsZero (((moduleGlobalSections X).rightDerived n).obj G) :=
   ⟨fun h => h.of_iso ((Stacks.DerivedIndexing.rightDerivedIso _ n).app G),
     fun h => h.of_iso ((Stacks.DerivedIndexing.rightDerivedIso _ n).app G).symm⟩
@@ -153,8 +153,8 @@ private theorem isZero_firstCohomology_unit_of_isClosedImmersion_projectiveLine
       (SheafOfModules.unit Y.ringCatSheaf)) := by
   have hqc : (Stacks.Tag0B5PClopenLift.idealShortComplex j).X₁.IsQuasicoherent :=
     AlgebraicGeometry.isQuasicoherent_kernel_unitToPushforwardObjUnit j
-  have hP : IsZero (((moduleGlobalSections
-      (AlgebraicGeometry.Proj (polyGrading R 1))).rightDerivedPlus 1).obj
+  have hP : IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections
+      (AlgebraicGeometry.Proj (polyGrading R 1))) 1)).obj
       (Stacks.Tag0B5PClopenLift.idealShortComplex j).X₃) := by
     refine isZero_rightDerivedPlus_one_of_shortExact
       (Stacks.Tag0B5PClopenLift.shortExact_idealShortComplex j) ?_ ?_
@@ -260,10 +260,10 @@ theorem isZero_firstCohomology_of_generatingSections
       (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
         (IsLocalRing.maximalIdeal A)))).Modules) [F.IsQuasicoherent]
     (σ : SheafOfModules.GeneratingSections F) :
-    IsZero (((moduleGlobalSections (AlgebraicGeometry.blowUp
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections (AlgebraicGeometry.blowUp
       (Scheme.IdealSheafData.ofIdealTop
         (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
-          (IsLocalRing.maximalIdeal A))))).rightDerivedPlus 1).obj F) := by
+          (IsLocalRing.maximalIdeal A))))) 1)).obj F) := by
   have := isProper_blowUpToBase_maximalIdeal A
   have : CompactSpace (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.ofIdealTop
       (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom

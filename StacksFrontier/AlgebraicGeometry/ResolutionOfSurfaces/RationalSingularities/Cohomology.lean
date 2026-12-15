@@ -76,15 +76,17 @@ are discharged as follows.
 * [Stacks Project, Tag 0B2K](https://stacks.math.columbia.edu/tag/0B2K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.AffineBase
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange
 
 universe u
 
 namespace AlgebraicGeometry.RationalSingularitySituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -102,7 +104,7 @@ implementation notes of this file. -/
 theorem isZero_cohomology_of_one_lt (hcoh : CohomologyVanishesAboveOne.{u})
     (hdim : ∀ y : S.base, topologicalKrullDim (S.f.fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞))
     (F : S.X.Modules) [F.IsQuasicoherent] (p : ℤ) (hp : 1 < p) :
-    IsZero (((moduleGlobalSections S.X).rightDerivedPlus p).obj F) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections S.X) p)).obj F) :=
   isZero_cohomology_of_affine_of_fiber_dimension_le_one hcoh S.f hdim F p hp
 
 /-- **[Stacks, Tag 0B4X] clause (2).** In Situation [Stacks, Tag 0B4W], a globally generated
@@ -118,10 +120,10 @@ the situation supplies that vanishing in a different model of cohomology, and th
 not assembled here. -/
 theorem isZero_cohomology_one_of_generatingSections (hcoh : CohomologyVanishesAboveOne.{u})
     (hdim : ∀ y : S.base, topologicalKrullDim (S.f.fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞))
-    (hunit : IsZero (((moduleGlobalSections S.X).rightDerivedPlus 1).obj
+    (hunit : IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections S.X) 1)).obj
       (SheafOfModules.unit S.X.ringCatSheaf)))
     (F : S.X.Modules) [F.IsQuasicoherent] (σ : SheafOfModules.GeneratingSections F) :
-    IsZero (((moduleGlobalSections S.X).rightDerivedPlus 1).obj F) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections S.X) 1)).obj F) :=
   isZero_cohomology_one_of_generatingSections_of_fiber_dimension_le_one hcoh S.f hdim hunit F σ
 
 end
@@ -129,3 +131,4 @@ end
 end AlgebraicGeometry.RationalSingularitySituation
 
 end
+end Stacks

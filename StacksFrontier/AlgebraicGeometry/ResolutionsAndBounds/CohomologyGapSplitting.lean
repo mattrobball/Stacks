@@ -67,11 +67,13 @@ canonical, so `Nonempty` is the honest conclusion.
 * [Stacks Project, Tag 05QT](https://stacks.math.columbia.edu/tag/05QT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -80,14 +82,14 @@ attribute [local instance] HasDerivedCategory.standard
 /-! ### Coherence of the cohomology of a truncation -/
 
 /-- A zero sheaf of modules is coherent. -/
-private theorem isCoherent_of_isZero {X : Scheme.{u}} {M : X.Modules} (hM : IsZero M) :
-    M.IsCoherent :=
+private theorem isCoherent_of_isZero {X : AlgebraicGeometry.Scheme.{u}} {M : X.Modules} (hM : IsZero M) :
+    (Root.SheafOfModules.IsCoherent M) :=
   have := CoherentAbelian.coherentModules_containsZero (R := X.ringCatSheaf)
   have := CoherentAbelian.coherentModules_isClosedUnderIsomorphisms (R := X.ringCatSheaf)
-  ObjectProperty.prop_of_isZero (P := fun M : SheafOfModules X.ringCatSheaf => M.IsCoherent) hM
+  ObjectProperty.prop_of_isZero (P := fun M : SheafOfModules X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M)) hM
 
 /-- In degrees `≤ c`, the map from `τ^{≤ c} K` to `K` is an isomorphism on cohomology. -/
-private theorem isIso_homologyMap_truncLEι_app {X : Scheme.{u}} (K : DerivedCategory X.Modules)
+private theorem isIso_homologyMap_truncLEι_app {X : AlgebraicGeometry.Scheme.{u}} (K : DerivedCategory X.Modules)
     (c i : ℤ) (hic : i ≤ c) :
     IsIso ((DerivedCategory.homologyFunctor X.Modules i).map
       ((DerivedCategory.TStructure.t.truncLEι c).app K)) :=
@@ -95,10 +97,10 @@ private theorem isIso_homologyMap_truncLEι_app {X : Scheme.{u}} (K : DerivedCat
 
 /-- Truncating from above preserves coherence of the cohomology: below the truncation degree the
 cohomology is that of the object, and above it the cohomology vanishes. -/
-private theorem isCoherent_homology_truncLE_obj {X : Scheme.{u}} (K : DerivedCategory X.Modules)
-    (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsCoherent) (c i : ℤ) :
-    ((DerivedCategory.homologyFunctor X.Modules i).obj
-      ((DerivedCategory.TStructure.t.truncLE c).obj K)).IsCoherent := by
+private theorem isCoherent_homology_truncLE_obj {X : AlgebraicGeometry.Scheme.{u}} (K : DerivedCategory X.Modules)
+    (hK : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj K))) (c i : ℤ) :
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj
+      ((DerivedCategory.TStructure.t.truncLE c).obj K))) := by
   by_cases hic : i ≤ c
   · have := isIso_homologyMap_truncLEι_app K c i hic
     exact AlgebraicGeometry.isCoherent_of_moduleIso
@@ -108,24 +110,24 @@ private theorem isCoherent_homology_truncLE_obj {X : Scheme.{u}} (K : DerivedCat
 
 /-- Truncating from below preserves coherence of the cohomology: at and above the truncation
 degree the cohomology is that of the object, and below it the cohomology vanishes. -/
-private theorem isCoherent_homology_truncGE_obj {X : Scheme.{u}} (K : DerivedCategory X.Modules)
-    (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsCoherent) (c i : ℤ) :
-    ((DerivedCategory.homologyFunctor X.Modules i).obj
-      ((DerivedCategory.TStructure.t.truncGE c).obj K)).IsCoherent := by
+private theorem isCoherent_homology_truncGE_obj {X : AlgebraicGeometry.Scheme.{u}} (K : DerivedCategory X.Modules)
+    (hK : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj K))) (c i : ℤ) :
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj
+      ((DerivedCategory.TStructure.t.truncGE c).obj K))) := by
   by_cases hic : c ≤ i
-  · have := DerivedCategory.isIso_homologyMap_truncGEπ_app c i hic K
+  · have := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app c i hic K
     exact AlgebraicGeometry.isCoherent_of_moduleIso
       (asIso ((DerivedCategory.homologyFunctor X.Modules i).map
         ((DerivedCategory.TStructure.t.truncGEπ c).app K))) (hK i)
   · exact isCoherent_of_isZero (DerivedCategory.isZero_of_isGE _ c i (by omega))
 
 /-- The cohomology of the shift by one of an object with coherent cohomology is coherent. -/
-private theorem isCoherent_homology_shift {X : Scheme.{u}} (L : DerivedCategory X.Modules)
-    (hL : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj L).IsCoherent) (i : ℤ) :
-    ((DerivedCategory.homologyFunctor X.Modules i).obj (L⟦(1 : ℤ)⟧)).IsCoherent := by
+private theorem isCoherent_homology_shift {X : AlgebraicGeometry.Scheme.{u}} (L : DerivedCategory X.Modules)
+    (hL : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj L))) (i : ℤ) :
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj (L⟦(1 : ℤ)⟧))) := by
   have e := ((DerivedCategory.homologyFunctor X.Modules 0).shiftIso (1 : ℤ) i (i + 1)
     (by omega)).app L
-  have : (((DerivedCategory.homologyFunctor X.Modules 0).shift (i + 1)).obj L).IsCoherent := by
+  have : (Root.SheafOfModules.IsCoherent (((DerivedCategory.homologyFunctor X.Modules 0).shift (i + 1)).obj L)) := by
     simpa [DerivedCategory.shift_homologyFunctor] using hL (i + 1)
   simpa [DerivedCategory.shift_homologyFunctor] using
     AlgebraicGeometry.isCoherent_of_moduleIso e.symm this
@@ -134,7 +136,7 @@ private theorem isCoherent_homology_shift {X : Scheme.{u}} (L : DerivedCategory 
 
 /-- Under the gap hypothesis the truncation of `K` at `a + d - 1` is already concentrated in
 degrees `≤ a`: the degrees it retains above `a` are exactly those the gap hypothesis kills. -/
-private theorem isLE_truncLE_obj_of_cohomology_gap {X : Scheme.{u}}
+private theorem isLE_truncLE_obj_of_cohomology_gap {X : AlgebraicGeometry.Scheme.{u}}
     (K : DerivedCategory X.Modules) (a : ℤ) (d : ℕ)
     (hgap : ∀ i : ℤ, a < i → i < a + (d : ℤ) →
       IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj K)) :
@@ -159,12 +161,12 @@ morphism `τ^{≥ a + d} K ⟶ (τ^{≤ a + d - 1} K)[1]`. The gap hypothesis ma
 morphism concentrated in degrees `< a`, while its source is concentrated in degrees `≥ a + d`,
 so the carried `Hom`-vanishing forces it to be zero and [Stacks, Tag 05QT] splits the
 triangle. -/
-public theorem exists_iso_biprod_truncLE_truncGE (X : Scheme.{u}) [IsNoetherian X]
+public theorem exists_iso_biprod_truncLE_truncGE (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (hX : IsRegular X) (d : ℕ) (hd : topologicalKrullDim X = (d : WithBot ℕ∞))
     (hvan : SeparatedCohomologyHomVanishing X d)
     (K : DerivedCategory X.Modules)
     (hKbdd : DerivedCategory.TStructure.t.bounded K)
-    (hKcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsCoherent)
+    (hKcoh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj K)))
     (a : ℤ)
     (hgap : ∀ i : ℤ, a < i → i < a + (d : ℤ) →
       IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj K)) :
@@ -196,7 +198,7 @@ public theorem exists_iso_biprod_truncLE_truncGE (X : Scheme.{u}) [IsNoetherian 
   have hδ : T.mor₃ = 0 :=
     (show Subsingleton (T.obj₃ ⟶ T.obj₁⟦(1 : ℤ)⟧) from hsub).elim _ _
   obtain ⟨s, hs⟩ := T.coyoneda_exact₃ hT (𝟙 T.obj₃) (by rw [Category.id_comp, hδ])
-  have := isIso_biprod_desc_of_distTriang T hT s hs.symm
+  have := CategoryTheory.Pretriangulated.isIso_biprod_desc_of_distTriang T hT s hs.symm
   exact ⟨(asIso (biprod.desc T.mor₁ s)).symm⟩
 
 /-- **[Stacks, Tag 0FZ4].** Let `X` be a regular Noetherian scheme of finite dimension `d`, with
@@ -210,11 +212,11 @@ This is `exists_iso_biprod_truncLE_truncGE` together with the identification
 `AlgebraicGeometry.forall_separatedCohomologyHomVanishing`, so no hypothesis beyond the
 source's — and `0 < d`, without which the source's statement is false — is assumed. -/
 @[stacks 0FZ4 "a bounded coherent complex splits across a cohomology gap of length the dimension"]
-public theorem exists_iso_biprod_truncations (X : Scheme.{u}) [IsNoetherian X]
+public theorem exists_iso_biprod_truncations (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (hX : IsRegular X) (d : ℕ) (hd : topologicalKrullDim X = (d : WithBot ℕ∞)) (hd0 : 0 < d)
     (K : DerivedCategory X.Modules)
     (hKbdd : DerivedCategory.TStructure.t.bounded K)
-    (hKcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsCoherent)
+    (hKcoh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj K)))
     (a : ℤ)
     (hgap : ∀ i : ℤ, a < i → i < a + (d : ℤ) →
       IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj K)) :
@@ -237,3 +239,4 @@ public theorem exists_iso_biprod_truncations (X : Scheme.{u}) [IsNoetherian X]
 end AlgebraicGeometry
 
 end
+end Stacks

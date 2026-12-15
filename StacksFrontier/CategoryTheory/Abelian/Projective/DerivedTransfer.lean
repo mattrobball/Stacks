@@ -49,13 +49,15 @@ with the other spelling the resulting composite is not type-correct at `implicit
 and even `Category.assoc` fails to rewrite in it.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits
+open _root_.CategoryTheory Category Limits
 
 universe v u vT uT
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {A : Type u} [Category.{v} A] [Abelian A] {T : Type uT} [Category.{vT} T] [Abelian T]
 
@@ -63,16 +65,16 @@ variable {A : Type u} [Category.{v} A] [Abelian A] {T : Type uT} [Category.{vT} 
 applying the functor to the composite augmentation. -/
 lemma map_comp_mapAugmentation (W : A ⥤ T) [W.Additive] {Q₀ Q : ChainComplex A ℕ} {Z : A}
     (χ : Q₀ ⟶ Q) (ε : Q ⟶ (ChainComplex.single₀ A).obj Z) :
-    (W.mapHomologicalComplex (ComplexShape.down ℕ)).map χ ≫ W.mapAugmentation ε =
-      W.mapAugmentation (χ ≫ ε) := by
+    (W.mapHomologicalComplex (ComplexShape.down ℕ)).map χ ≫ (mapAugmentation W ε) =
+      (mapAugmentation W (χ ≫ ε)) := by
   simp [mapAugmentation]
 
 /-- Postcomposing an augmentation with a morphism of the objects resolved commutes with applying
 an additive functor. -/
 lemma mapAugmentation_comp_single₀_map (W : A ⥤ T) [W.Additive] {Q : ChainComplex A ℕ} {Y Z : A}
     (ε : Q ⟶ (ChainComplex.single₀ A).obj Y) (t : Y ⟶ Z) :
-    W.mapAugmentation (ε ≫ (ChainComplex.single₀ A).map t) =
-      W.mapAugmentation ε ≫ (ChainComplex.single₀ T).map (W.map t) := by
+    (mapAugmentation W (ε ≫ (ChainComplex.single₀ A).map t)) =
+      (mapAugmentation W ε) ≫ (ChainComplex.single₀ T).map (W.map t) := by
   rw [mapAugmentation, mapAugmentation,
     (W.mapHomologicalComplex (ComplexShape.down ℕ)).map_comp, assoc, assoc]
   exact congrArg (fun m => (W.mapHomologicalComplex (ComplexShape.down ℕ)).map ε ≫ m)
@@ -81,6 +83,7 @@ lemma mapAugmentation_comp_single₀_map (W : A ⥤ T) [W.Additive] {Q : ChainCo
 end CategoryTheory.Functor
 
 namespace CategoryTheory.ProjectiveResolution
+open scoped _root_.CategoryTheory.ProjectiveResolution
 
 variable {A : Type u} [Category.{v} A] [Abelian A] {T : Type uT} [Category.{vT} T] [Abelian T]
 
@@ -130,3 +133,4 @@ theorem transferHomology_eq (G : A ⥤ T) [G.Additive] {X Y : A} (R : Projective
 end CategoryTheory.ProjectiveResolution
 
 end
+end Stacks

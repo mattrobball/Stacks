@@ -163,14 +163,14 @@ private theorem eventualImageInjectivity_of_kernel
 the dimension of the ring. -/
 private theorem nonminimalDim_le_ringKrullDim {A : Type u} [CommRing A] [IsNoetherianRing A]
     (hdim : ringKrullDim A < ⊤) (S : Set (PrimeSpectrum A)) :
-    nonminimalDim S ≤ ((ringKrullDim A).unbotD 0).toNat := by
+    Stacks.PrimeSpectrum.nonminimalDim S ≤ ((ringKrullDim A).unbotD 0).toNat := by
   by_cases hS : S.Nonempty
   · have hDne : Order.krullDim (OrderDual (↥S)) ≠ ⊥ :=
       (Order.krullDim_ne_bot_iff).2 ⟨⟨hS.choose, hS.choose_spec⟩⟩
     have hDE : Order.krullDim (OrderDual (↥S)) ≤ ringKrullDim A := by
       calc
         Order.krullDim (OrderDual (↥S)) ≤ topologicalKrullDim (↥S) :=
-          krullDim_orderDual_le_topologicalKrullDim S
+          Stacks.PrimeSpectrum.krullDim_orderDual_le_topologicalKrullDim S
         _ ≤ topologicalKrullDim (PrimeSpectrum A) := topologicalKrullDim_subspace_le _ S
         _ = ringKrullDim A := topologicalKrullDim_eq_ringKrullDim A
     refine ENat.toNat_le_toNat (WithBot.unbotD_mono (a := (0 : ℕ∞)) hDne hDE) ?_
@@ -182,7 +182,7 @@ private theorem nonminimalDim_le_ringKrullDim {A : Type u} [CommRing A] [IsNoeth
     have hbot : Order.krullDim (OrderDual (↥(∅ : Set (PrimeSpectrum A)))) = ⊥ := by
       have : IsEmpty (OrderDual (↥(∅ : Set (PrimeSpectrum A)))) := hempty
       exact Order.krullDim_eq_bot
-    simp [nonminimalDim, hbot]
+    simp [Stacks.PrimeSpectrum.nonminimalDim, hbot]
 
 /-! ### The kernel of the inclusion of the nonminimal primes -/
 
@@ -253,11 +253,11 @@ private theorem supportInclusion_kernel_eventually_zero
     (m : ℕ) :
     ∃ c : ℕ, ∃ hmc : m ≤ c,
       ∀ x : (M ⋙ localCohomologyWithSupportInModuleFunctor.{u, v} A
-          (nonminimalPrimes T) i).obj (op c),
-        ((supportInclusionModuleNatTrans.{u, v} A (nonminimalPrimes_subset T) i).app
+          (Stacks.PrimeSpectrum.nonminimalPrimes T) i).obj (op c),
+        ((supportInclusionModuleNatTrans.{u, v} A (Stacks.PrimeSpectrum.nonminimalPrimes_subset T) i).app
           (M.obj (op c))).hom x = 0 →
         ((M ⋙ localCohomologyWithSupportInModuleFunctor.{u, v} A
-          (nonminimalPrimes T) i).map (homOfLE hmc).op).hom x = 0 := by
+          (Stacks.PrimeSpectrum.nonminimalPrimes T) i).map (homOfLE hmc).op).hom x = 0 := by
   obtain ⟨c, hmc, hzero⟩ := hprevious m
   refine ⟨c, hmc, ?_⟩
   intro x hx
@@ -290,7 +290,7 @@ private theorem minimalPrime_localization_image_eq_zero
     (A : Type u) [CommRing A] [IsNoetherianRing A] (hdim : ringKrullDim A < ⊤)
     (T : Set (PrimeSpectrum A)) (hT : StableUnderSpecialization T)
     (M : ℕᵒᵖ ⥤ ModuleCat.{max u v} A) (i : ℤ)
-    (p : PrimeSpectrum A) (hp : p ∈ T \ nonminimalPrimes T)
+    (p : PrimeSpectrum A) (hp : p ∈ T \ Stacks.PrimeSpectrum.nonminimalPrimes T)
     (r m k : ℕ) (hrm : r ≤ m) (hmk : m ≤ k)
     (hinj : ∀ y : (M ⋙ ModuleCat.localizedModuleFunctor.{max u v} p.asIdeal.primeCompl ⋙
         localCohomologyModuleFunctor (Localization p.asIdeal.primeCompl) i).obj (op k),
@@ -422,13 +422,13 @@ private theorem inductiveStep_of_image_injective
     (hG : ∃ cutoff, ∀ (index : ℕ) (hcutoff : cutoff ≤ index), ∃ sourceBound,
       ∃ hindex : index ≤ sourceBound, ∀ (source : ℕ) (hbound : sourceBound ≤ source),
         ∀ x : (M ⋙ localCohomologyWithSupportInModuleFunctor.{u, v} A
-            (nonminimalPrimes S) (i : ℤ)).obj (op source),
+            (Stacks.PrimeSpectrum.nonminimalPrimes S) (i : ℤ)).obj (op source),
           ((M ⋙ localCohomologyWithSupportInModuleFunctor.{u, v} A
-              (nonminimalPrimes S) (i : ℤ)).map (homOfLE (hindex.trans hbound)).op).hom x ∈
+              (Stacks.PrimeSpectrum.nonminimalPrimes S) (i : ℤ)).map (homOfLE (hindex.trans hbound)).op).hom x ∈
             LinearMap.ker ((M ⋙ localCohomologyWithSupportInModuleFunctor.{u, v} A
-              (nonminimalPrimes S) (i : ℤ)).map (homOfLE hcutoff).op).hom →
+              (Stacks.PrimeSpectrum.nonminimalPrimes S) (i : ℤ)).map (homOfLE hcutoff).op).hom →
           ((M ⋙ localCohomologyWithSupportInModuleFunctor.{u, v} A
-            (nonminimalPrimes S) (i : ℤ)).map (homOfLE (hindex.trans hbound)).op).hom x = 0) :
+            (Stacks.PrimeSpectrum.nonminimalPrimes S) (i : ℤ)).map (homOfLE (hindex.trans hbound)).op).hom x = 0) :
     ∃ cutoff, ∀ (index : ℕ) (hcutoff : cutoff ≤ index), ∃ sourceBound,
       ∃ hindex : index ≤ sourceBound, ∀ (source : ℕ) (hbound : sourceBound ≤ source),
         ∀ x : (M ⋙ localCohomologyWithSupportInModuleFunctor.{u, v} A S (i : ℤ)).obj (op source),
@@ -441,10 +441,10 @@ private theorem inductiveStep_of_image_injective
   classical
   obtain ⟨base, hGprop⟩ := hG
   refine eventualImageInjectivity_of_kernel
-    (M ⋙ localCohomologyWithSupportInModuleFunctor.{u, v} A (nonminimalPrimes S) (i : ℤ))
+    (M ⋙ localCohomologyWithSupportInModuleFunctor.{u, v} A (Stacks.PrimeSpectrum.nonminimalPrimes S) (i : ℤ))
     (M ⋙ localCohomologyWithSupportInModuleFunctor.{u, v} A S (i : ℤ))
     (Functor.whiskerLeft M (supportInclusionModuleNatTrans.{u, v} A
-      (nonminimalPrimes_subset S) (i : ℤ))) base ?_ hGprop ?_
+      (Stacks.PrimeSpectrum.nonminimalPrimes_subset S) (i : ℤ))) base ?_ hGprop ?_
   · refine supportInclusion_kernel_eventually_zero.{u, v} A S hS M (i : ℤ) ?_ base
     refine closedSupport_previousDegree_maps_zero_uniform.{u, v} A hdim S M i (fun m => ?_)
     obtain ⟨c, hmc, hprop⟩ := hloc m
@@ -497,13 +497,13 @@ private theorem inductiveStep
     (hG : ∃ cutoff, ∀ (index : ℕ) (hcutoff : cutoff ≤ index), ∃ sourceBound,
       ∃ hindex : index ≤ sourceBound, ∀ (source : ℕ) (hbound : sourceBound ≤ source),
         ∀ x : (M ⋙ localCohomologyWithSupportInModuleFunctor.{u, v} A
-            (nonminimalPrimes S) (i : ℤ)).obj (op source),
+            (Stacks.PrimeSpectrum.nonminimalPrimes S) (i : ℤ)).obj (op source),
           ((M ⋙ localCohomologyWithSupportInModuleFunctor.{u, v} A
-              (nonminimalPrimes S) (i : ℤ)).map (homOfLE (hindex.trans hbound)).op).hom x ∈
+              (Stacks.PrimeSpectrum.nonminimalPrimes S) (i : ℤ)).map (homOfLE (hindex.trans hbound)).op).hom x ∈
             LinearMap.ker ((M ⋙ localCohomologyWithSupportInModuleFunctor.{u, v} A
-              (nonminimalPrimes S) (i : ℤ)).map (homOfLE hcutoff).op).hom →
+              (Stacks.PrimeSpectrum.nonminimalPrimes S) (i : ℤ)).map (homOfLE hcutoff).op).hom →
           ((M ⋙ localCohomologyWithSupportInModuleFunctor.{u, v} A
-            (nonminimalPrimes S) (i : ℤ)).map (homOfLE (hindex.trans hbound)).op).hom x = 0) :
+            (Stacks.PrimeSpectrum.nonminimalPrimes S) (i : ℤ)).map (homOfLE (hindex.trans hbound)).op).hom x = 0) :
     ∃ cutoff, ∀ (index : ℕ) (hcutoff : cutoff ≤ index), ∃ sourceBound,
       ∃ hindex : index ≤ sourceBound, ∀ (source : ℕ) (hbound : sourceBound ≤ source),
         ∀ x : (M ⋙ localCohomologyWithSupportInModuleFunctor.{u, v} A S (i : ℤ)).obj (op source),
@@ -555,7 +555,7 @@ theorem eventually_injective_image_localCohomologyWithSupportIn_of_image_injecti
           (homOfLE (hmc.trans hck)).op).hom x = 0 := by
   classical
   suffices h : ∀ (n : ℕ) (S : Set (PrimeSpectrum A)), StableUnderSpecialization S → S ⊆ T →
-      nonminimalDim S ≤ n →
+      Stacks.PrimeSpectrum.nonminimalDim S ≤ n →
       ∃ m₀ : ℕ, ∀ (m : ℕ) (hm₀m : m₀ ≤ m), ∃ c : ℕ, ∃ hmc : m ≤ c, ∀ (k : ℕ) (hck : c ≤ k),
         ∀ x : (M ⋙ localCohomologyWithSupportInModuleFunctor.{u, v} A S (i : ℤ)).obj (op k),
           ((M ⋙ localCohomologyWithSupportInModuleFunctor.{u, v} A S (i : ℤ)).map
@@ -564,7 +564,7 @@ theorem eventually_injective_image_localCohomologyWithSupportIn_of_image_injecti
               (i : ℤ)).map (homOfLE hm₀m).op).hom →
           ((M ⋙ localCohomologyWithSupportInModuleFunctor.{u, v} A S (i : ℤ)).map
             (homOfLE (hmc.trans hck)).op).hom x = 0 by
-    exact h (nonminimalDim T) T hT Set.Subset.rfl le_rfl
+    exact h (Stacks.PrimeSpectrum.nonminimalDim T) T hT Set.Subset.rfl le_rfl
   intro n
   induction n using Nat.strong_induction_on with
   | _ n ih =>
@@ -572,11 +572,11 @@ theorem eventually_injective_image_localCohomologyWithSupportIn_of_image_injecti
     refine inductiveStep_of_image_injective.{u, v} A hdim S hS M i (fun l => ?_) ?_
     · obtain ⟨c, hmc, hprop⟩ := hloc l
       exact ⟨c, hmc, fun p hp k hck => hprop p (hST hp) k hck⟩
-    by_cases hne : (nonminimalPrimes S).Nonempty
-    · have hlt := nonminimalDim_nonminimalPrimes_lt S (hne.mono (nonminimalPrimes_subset S)) hne
+    by_cases hne : (Stacks.PrimeSpectrum.nonminimalPrimes S).Nonempty
+    · have hlt := Stacks.PrimeSpectrum.nonminimalDim_nonminimalPrimes_lt S (hne.mono (Stacks.PrimeSpectrum.nonminimalPrimes_subset S)) hne
         hdim
-      exact ih _ (by omega) (nonminimalPrimes S) (stableUnderSpecialization_nonminimalPrimes hS)
-        ((nonminimalPrimes_subset S).trans hST) le_rfl
+      exact ih _ (by omega) (Stacks.PrimeSpectrum.nonminimalPrimes S) (Stacks.PrimeSpectrum.stableUnderSpecialization_nonminimalPrimes hS)
+        ((Stacks.PrimeSpectrum.nonminimalPrimes_subset S).trans hST) le_rfl
     · rw [Set.not_nonempty_iff_eq_empty.mp hne]
       exact eventualImageInjectivity_empty.{u, v} A M (i : ℤ)
 

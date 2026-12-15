@@ -84,20 +84,20 @@ namespace AlgebraicGeometry
 back.** The left-hand side is the pullback along `q` of the restriction of `s` to an open `V` of
 the target; the right-hand side is the restriction to `q⁻¹V` of the pullback of `s` as a global
 section. -/
-theorem pullbackSectionHom_resTop {T Y : Scheme.{u}} (q : T ⟶ Y) (L : Y.Modules) (V : Y.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.pullbackSectionHom_resTop {T Y : Scheme.{u}} (q : T ⟶ Y) (L : Y.Modules) (V : Y.Opens)
     (s : Γ(L, ⊤)) :
-    pullbackSectionHom q L V (q ⁻¹ᵁ V) le_rfl (L.presheaf.map (homOfLE le_top).op s) =
+    Stacks.AlgebraicGeometry.pullbackSectionHom q L V (q ⁻¹ᵁ V) le_rfl (L.presheaf.map (homOfLE le_top).op s) =
       ((Scheme.Modules.pullback q).obj L).presheaf.map (homOfLE le_top).op
-        (pullbackGlobalSections q L s) := by
+        (Stacks.AlgebraicGeometry.pullbackGlobalSections q L s) := by
   have hpre : (q ⁻¹ᵁ V) ≤ q ⁻¹ᵁ (⊤ : Y.Opens) := by simp
-  refine Eq.trans (pullbackSectionHom_map q L ⊤ V le_top (q ⁻¹ᵁ V) le_rfl hpre s) ?_
+  refine Eq.trans (Stacks.AlgebraicGeometry.pullbackSectionHom_map q L ⊤ V le_top (q ⁻¹ᵁ V) le_rfl hpre s) ?_
   have hcomp : ((Scheme.Modules.pullback q).obj L).presheaf.map (eqToHom (by simp)).op ≫
       ((Scheme.Modules.pullback q).obj L).presheaf.map
         (homOfLE (le_top : q ⁻¹ᵁ V ≤ ⊤)).op =
       ((Scheme.Modules.pullback q).obj L).presheaf.map (homOfLE hpre).op := by
     rw [← Functor.map_comp, ← op_comp]
     congr 1
-  calc pullbackSectionHom q L ⊤ (q ⁻¹ᵁ V) hpre s
+  calc Stacks.AlgebraicGeometry.pullbackSectionHom q L ⊤ (q ⁻¹ᵁ V) hpre s
       = ((Scheme.Modules.pullback q).obj L).presheaf.map (homOfLE hpre).op
           (((Scheme.Modules.pullbackPushforwardAdjunction q).unit.app L).app ⊤ s) :=
         CategoryTheory.comp_apply _ _ s
@@ -107,7 +107,7 @@ theorem pullbackSectionHom_resTop {T Y : Scheme.{u}} (q : T ⟶ Y) (L : Y.Module
           (((Scheme.Modules.pullbackPushforwardAdjunction q).unit.app L).app ⊤ s) := by
         rw [hcomp]
     _ = ((Scheme.Modules.pullback q).obj L).presheaf.map (homOfLE le_top).op
-          (pullbackGlobalSections q L s) :=
+          (Stacks.AlgebraicGeometry.pullbackGlobalSections q L s) :=
         (CategoryTheory.comp_apply _ _ _).trans
           (congrArg _ (CategoryTheory.comp_apply _ _ s).symm)
 
@@ -125,7 +125,7 @@ contracting `Γ(T, q⁻¹V) ⊗_{Γ(Y, V)} Γ(Y, V)` to `Γ(T, q⁻¹V)` trivial
 def pullbackTrivializationIso :
     ModuleCat.of Γ(T, q ⁻¹ᵁ V) Γ((Scheme.Modules.pullback q).obj L, q ⁻¹ᵁ V) ≅
       ModuleCat.of Γ(T, q ⁻¹ᵁ V) Γ(T, q ⁻¹ᵁ V) :=
-  (affinePullbackSectionsBaseChangeIso q L hV hW le_rfl).symm ≪≫
+  (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso q L hV hW le_rfl).symm ≪≫
     (ModuleCat.extendScalars (q.appLE V (q ⁻¹ᵁ V) le_rfl).hom).mapIso u.toModuleIso ≪≫
       ModuleCat.ExtendScalars.objSelfIso (q.appLE V (q ⁻¹ᵁ V) le_rfl).hom
 
@@ -139,10 +139,10 @@ takes the constant function `1` to the pullback of the section of `L` over `V` t
 the constant function `1`. -/
 theorem pullbackTrivializationIso_inv_one :
     (pullbackTrivializationIso q L hV hW u).inv (1 : Γ(T, q ⁻¹ᵁ V)) =
-      pullbackSectionHom q L V (q ⁻¹ᵁ V) le_rfl (u.symm 1) := by
+      AlgebraicGeometry.pullbackSectionHom q L V (q ⁻¹ᵁ V) le_rfl (u.symm 1) := by
   simp only [pullbackTrivializationIso, Iso.trans_inv, Iso.symm_inv, CategoryTheory.comp_apply]
-  refine Eq.trans ?_ ((affinePullbackSectionsBaseChangeIso_one_tmul q L hV hW le_rfl
-    (u.symm 1)).trans (pullbackSectionHom_apply q L V (q ⁻¹ᵁ V) le_rfl (u.symm 1)).symm)
+  refine Eq.trans ?_ ((AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_one_tmul q L hV hW le_rfl
+    (u.symm 1)).trans (AlgebraicGeometry.pullbackSectionHom_apply q L V (q ⁻¹ᵁ V) le_rfl (u.symm 1)).symm)
   congr 1
 
 /-- **The framing section of the pulled-back trivialization is the pullback of the framing
@@ -151,26 +151,26 @@ as the constant function `1` is the pullback of the section of `L` over `V` that
 the constant function `1`. -/
 theorem pullbackTrivialization_symm_one :
     (pullbackTrivialization q L hV hW u).symm 1 =
-      pullbackSectionHom q L V (q ⁻¹ᵁ V) le_rfl (u.symm 1) :=
+      AlgebraicGeometry.pullbackSectionHom q L V (q ⁻¹ᵁ V) le_rfl (u.symm 1) :=
   pullbackTrivializationIso_inv_one q L hV hW u
 
 /-- **The pulled-back trivialization reads a pulled-back section as the pullback of the function
 `u` reads it as.** -/
 theorem pullbackTrivialization_pullbackSectionHom (a : Γ(L, V)) :
-    pullbackTrivialization q L hV hW u (pullbackSectionHom q L V (q ⁻¹ᵁ V) le_rfl a) =
+    pullbackTrivialization q L hV hW u (AlgebraicGeometry.pullbackSectionHom q L V (q ⁻¹ᵁ V) le_rfl a) =
       q.appLE V (q ⁻¹ᵁ V) le_rfl (u a) := by
   have ha : (u a) • u.symm (1 : Γ(Y, V)) = a :=
     calc (u a) • u.symm (1 : Γ(Y, V))
         = u.symm ((u a) • (1 : Γ(Y, V))) := (u.symm.map_smul _ _).symm
       _ = u.symm (u a) := by rw [smul_eq_mul, mul_one]
       _ = a := u.symm_apply_apply a
-  calc pullbackTrivialization q L hV hW u (pullbackSectionHom q L V (q ⁻¹ᵁ V) le_rfl a)
+  calc pullbackTrivialization q L hV hW u (AlgebraicGeometry.pullbackSectionHom q L V (q ⁻¹ᵁ V) le_rfl a)
       = pullbackTrivialization q L hV hW u
-          (pullbackSectionHom q L V (q ⁻¹ᵁ V) le_rfl ((u a) • u.symm (1 : Γ(Y, V)))) := by
+          (AlgebraicGeometry.pullbackSectionHom q L V (q ⁻¹ᵁ V) le_rfl ((u a) • u.symm (1 : Γ(Y, V)))) := by
         rw [ha]
     _ = pullbackTrivialization q L hV hW u (q.appLE V (q ⁻¹ᵁ V) le_rfl (u a) •
-          pullbackSectionHom q L V (q ⁻¹ᵁ V) le_rfl (u.symm (1 : Γ(Y, V)))) := by
-        rw [pullbackSectionHom_smul]
+          AlgebraicGeometry.pullbackSectionHom q L V (q ⁻¹ᵁ V) le_rfl (u.symm (1 : Γ(Y, V)))) := by
+        rw [AlgebraicGeometry.pullbackSectionHom_smul]
     _ = q.appLE V (q ⁻¹ᵁ V) le_rfl (u a) := by
         rw [← pullbackTrivialization_symm_one q L hV hW u, map_smul,
           LinearEquiv.apply_symm_apply, smul_eq_mul, mul_one]
@@ -182,11 +182,11 @@ the pullback of `s` as the pullback of that function. -/
 theorem pullbackTrivialization_resTop (s : Γ(L, ⊤)) :
     pullbackTrivialization q L hV hW u
         (((Scheme.Modules.pullback q).obj L).presheaf.map (homOfLE le_top).op
-          (pullbackGlobalSections q L s)) =
+          (AlgebraicGeometry.pullbackGlobalSections q L s)) =
       q.appLE V (q ⁻¹ᵁ V) le_rfl (u (L.presheaf.map (homOfLE le_top).op s)) := by
   have h := pullbackTrivialization_pullbackSectionHom q L hV hW u
     (L.presheaf.map (homOfLE le_top).op s)
-  rwa [pullbackSectionHom_resTop q L V s] at h
+  rwa [AlgebraicGeometry.pullbackSectionHom_resTop q L V s] at h
 
 include hV hW in
 /-- **A trivialization of `q^*L` over `q⁻¹V` whose framing section is the pullback of the framing
@@ -194,7 +194,7 @@ section of `u`.** This is the existential packaging of
 `Stacks.Divisors.pullbackTrivialization_symm_one`. -/
 theorem exists_pullbackTrivialization :
     ∃ e : Γ((Scheme.Modules.pullback q).obj L, q ⁻¹ᵁ V) ≃ₗ[Γ(T, q ⁻¹ᵁ V)] Γ(T, q ⁻¹ᵁ V),
-      e.symm 1 = pullbackSectionHom q L V (q ⁻¹ᵁ V) le_rfl (u.symm 1) :=
+      e.symm 1 = AlgebraicGeometry.pullbackSectionHom q L V (q ⁻¹ᵁ V) le_rfl (u.symm 1) :=
   ⟨pullbackTrivialization q L hV hW u, pullbackTrivialization_symm_one q L hV hW u⟩
 
 end Stacks.Divisors

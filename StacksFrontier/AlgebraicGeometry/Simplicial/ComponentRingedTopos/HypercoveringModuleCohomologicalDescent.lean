@@ -158,7 +158,7 @@ adjunction `Lf^* ⊣ Rf_*` of Stacks 07A6 needs no K-flat input. -/
 
 section ExactPullback
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -167,7 +167,7 @@ variable {X Y : RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}] [HasSheafify Y.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposHom X Y) [IsIso f.fSharpInverseImage]
+  (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) [IsIso f.fSharpInverseImage]
 
 omit [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- **Pullback of sheaves of modules along a morphism of ringed topoi with invertible structure
@@ -179,34 +179,34 @@ finite limits.
 
 This is the source's observation `a^* = a⁻¹` for the ringed augmentation of Stacks 0D9W. -/
 @[sga "4 IV 13.7" "partial"]
-theorem pullbackModules_preservesFiniteLimits_of_isIso_fSharp :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_preservesFiniteLimits_of_isIso_fSharp :
     PreservesFiniteLimits f.toModulesHom.pullbackModules := by
   have :=
-    Sheaf.moduleSheafFunctor_preservesFiniteLimits (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+    Stacks.CategoryTheory.Sheaf.moduleSheafFunctor_preservesFiniteLimits (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
   have :=
-    Sheaf.moduleSheafFunctor_preservesFiniteLimits (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+    Stacks.CategoryTheory.Sheaf.moduleSheafFunctor_preservesFiniteLimits (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
   have := f.toToposHom.preservesFiniteLimits
   have : PreservesFiniteLimits (f.toModulesHom.pullbackModules ⋙
-      Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
-    preservesFiniteLimits_of_natIso (pullbackUnderlyingIsoOfIsIso.{u} f).symm
+      Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
+    preservesFiniteLimits_of_natIso (Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnderlyingIsoOfIsIso.{u} f).symm
   exact preservesFiniteLimits_of_reflects_of_preserves _
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))
 
 omit [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [IsIso f.fSharpInverseImage] in
 /-- **Pullback of sheaves of modules along a morphism of ringed topoi is right exact**, being a
 left adjoint. This is the finite case of Stacks 03DC part (2). -/
-theorem pullbackModules_preservesFiniteColimits_of_adjunction :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_preservesFiniteColimits_of_adjunction :
     PreservesFiniteColimits f.toModulesHom.pullbackModules :=
-  have := RingedToposHom.pullbackModules_preservesColimitsOfSize.{_, _, _, _, _, _, u, u} f
+  have := Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_preservesColimitsOfSize.{_, _, _, _, _, _, u, u} f
   PreservesColimitsOfSize.preservesFiniteColimits _
 
-attribute [local instance] pullbackModules_preservesFiniteLimits_of_isIso_fSharp
-  pullbackModules_preservesFiniteColimits_of_adjunction
+attribute [local instance] Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_preservesFiniteLimits_of_isIso_fSharp
+  Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_preservesFiniteColimits_of_adjunction
 
 /-- Every complex is its own resolution by the class of all objects, so that class resolves the
 quasi-isomorphisms. -/
-theorem exists_top_resolution
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.exists_top_resolution
     (M : HomotopyCategory
       (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))
       (ComplexShape.up ℤ)) :
@@ -216,7 +216,7 @@ theorem exists_top_resolution
   ⟨M, trivial, 𝟙 M, MorphismProperty.id_mem _ _⟩
 
 /-- Degreewise pullback inverts every quasi-isomorphism, `f^*` being exact. -/
-theorem pullbackOnHomotopy_inverts_quasiIso
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.pullbackOnHomotopy_inverts_quasiIso
     {M N : HomotopyCategory
       (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))
       (ComplexShape.up ℤ)} (s : M ⟶ N) (hs : targetQuasiIso Y s) :
@@ -228,9 +228,9 @@ theorem pullbackOnHomotopy_inverts_quasiIso
 *all* complexes as resolving class: `f^*` being exact, every complex resolves itself and
 degreewise pullback inverts every quasi-isomorphism. So `Lf^*` is the degreewise pullback, and
 no K-flat complex enters. -/
-def leftDerivedPullbackOfIsIsoFSharp : LeftDerivedPullback f :=
-  LeftDerivedPullback.ofResolving f ⊤ (exists_top_resolution (Y := Y))
-    (fun s hs _ _ => pullbackOnHomotopy_inverts_quasiIso f s hs)
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp : LeftDerivedPullback f :=
+  LeftDerivedPullback.ofResolving f ⊤ (Stacks.AlgebraicGeometry.RingedToposHom.exists_top_resolution (Y := Y))
+    (fun s hs _ _ => Stacks.AlgebraicGeometry.RingedToposHom.pullbackOnHomotopy_inverts_quasiIso f s hs)
 
 /-- **Stacks 07A6 for a morphism of ringed topoi with invertible structure map**, with no
 deferred input: `Lf^*` is left adjoint to `Rf_*` on the unbounded derived categories of sheaves
@@ -240,22 +240,22 @@ No `@[stacks 07A6]` attribute is placed here, by the convention of
 `StacksFrontier/CategoryTheory/Sites/Cohomology/DerivedPushforward/AdjunctionViaFlatPullback.lean`:
 invertibility of the structure map is a hypothesis the source does not have, Stacks 07A6 being
 stated for an arbitrary morphism of ringed topoi. -/
-def derivedAdjunctionOfIsIsoFSharp :
-    (leftDerivedPullbackOfIsIsoFSharp f).functor ⊣ derivedPushforward (X := X) (Y := Y) f :=
-  derivedPullbackPushforwardAdjunction f (leftDerivedPullbackOfIsIsoFSharp f)
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp :
+    (Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).functor ⊣ derivedPushforward (X := X) (Y := Y) f :=
+  derivedPullbackPushforwardAdjunction f (Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f)
 
 /-- The canonical map `E ⟶ Rf_*Lf^*E`, the unit of the derived adjunction. -/
-abbrev derivedPullbackPushforwardUnit :
+abbrev _root_.Stacks.AlgebraicGeometry.RingedToposHom.derivedPullbackPushforwardUnit :
     𝟭 (DerivedCategory
         (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))) ⟶
-      (leftDerivedPullbackOfIsIsoFSharp f).functor ⋙
+      (Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).functor ⋙
         derivedPushforward (X := X) (Y := Y) f :=
-  (derivedAdjunctionOfIsIsoFSharp f).unit
+  (Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp f).unit
 
 /-- The module form of the second input of Stacks 0D8G: for a K-injective complex `I` of
 `O_D`-modules the degreewise pullback `f^*I` computes the derived direct image, that is, the
 canonical map `f_*f^*I ⟶ Rf_*f^*I` is an isomorphism. -/
-def PullbackComputesDerivedPushforward : Prop :=
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.PullbackComputesDerivedPushforward : Prop :=
   ∀ I : CochainComplex
       (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)) ℤ,
     I.IsKInjective →
@@ -276,10 +276,10 @@ at the K-injective complexes; there the derived unit is, after the comparison ma
 `Rf_*`, the degreewise unit, which is invertible by `hunit` degreewise and `hacyclic` on the
 derived side. Neither hypothesis is used by the construction of `Lf^*`, of `Rf_*`, of their
 adjunction or of its unit. -/
-theorem isIso_derivedPullbackPushforwardUnit
-    (hunit : IsIso (pullbackAdjPushforwardModules f).unit)
-    (hacyclic : PullbackComputesDerivedPushforward f) :
-    IsIso (derivedPullbackPushforwardUnit f) := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isIso_derivedPullbackPushforwardUnit
+    (hunit : IsIso (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).unit)
+    (hacyclic : Stacks.AlgebraicGeometry.RingedToposHom.PullbackComputesDerivedPushforward f) :
+    IsIso (Stacks.AlgebraicGeometry.RingedToposHom.derivedPullbackPushforwardUnit f) := by
   have := hunit
   refine Stacks.Cohomology.Localization.natTrans_isIso_of_kInjectives _ (fun I hI => ?_)
   have := hacyclic I hI
@@ -287,18 +287,18 @@ theorem isIso_derivedPullbackPushforwardUnit
     (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))
     (ComplexShape.up ℤ)).obj I with hM
   have : IsIso ((pullbackAdjPushforwardMapHomotopy f).unit.app M) :=
-    Adjunction.isIso_mapHomotopyCategoryAdjunction_unit_app _ _ _
-  have hcmp : IsIso ((leftDerivedPullbackOfIsIsoFSharp f).comparison.app M) :=
-    (leftDerivedPullbackOfIsIsoFSharp f).isIso_comparison M trivial
+    Stacks.CategoryTheory.Adjunction.isIso_mapHomotopyCategoryAdjunction_unit_app _ _ _
+  have hcmp : IsIso ((Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).comparison.app M) :=
+    (Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).isIso_comparison M trivial
   have hfac := derivedPullbackPushforwardAdjunction_unit_fac f
-    (leftDerivedPullbackOfIsIsoFSharp f) M
-  have hcomp : IsIso ((derivedPullbackPushforwardUnit f).app (DerivedCategory.Qh.obj M) ≫
+    (Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f) M
+  have hcomp : IsIso ((Stacks.AlgebraicGeometry.RingedToposHom.derivedPullbackPushforwardUnit f).app (DerivedCategory.Qh.obj M) ≫
       (derivedPushforward (X := X) (Y := Y) f).map
-        ((leftDerivedPullbackOfIsIsoFSharp f).comparison.app M)) := by
-    rw [derivedPullbackPushforwardUnit, derivedAdjunctionOfIsIsoFSharp, hfac]
+        ((Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).comparison.app M)) := by
+    rw [Stacks.AlgebraicGeometry.RingedToposHom.derivedPullbackPushforwardUnit, Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp, hfac]
     infer_instance
   exact IsIso.of_isIso_comp_right _ ((derivedPushforward (X := X) (Y := Y) f).map
-    ((leftDerivedPullbackOfIsIsoFSharp f).comparison.app M))
+    ((Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).comparison.app M))
 
 end ExactPullback
 

@@ -254,10 +254,10 @@ equivalent to `R → S` being smooth and faithfully flat, by `Algebra.Smooth.fla
   `PrimeSpectrum.comap (algebraMap R S)`; the pair is equivalent to smooth plus \
   `Module.FaithfullyFlat R S`. Nagata is `IsNagataRing` of Definition 032R(2), whose Noetherian \
   clause is part of the conclusion rather than a hypothesis on `R`. See the module docstring."]
-public theorem IsNagataRing.of_smooth_of_comap_surjective {R S : Type u} [CommRing R]
+public theorem _root_.Stacks.IsNagataRing.of_smooth_of_comap_surjective {R S : Type u} [CommRing R]
     [CommRing S] [Algebra R S] [Algebra.Smooth R S]
     (hsurj : Function.Surjective (PrimeSpectrum.comap (algebraMap R S)))
-    (hS : IsNagataRing S) : IsNagataRing R :=
+    (hS : Stacks.IsNagataRing S) : Stacks.IsNagataRing R :=
       Stacks.Nagata.SmoothDescent.solution (R := R) (S := S) hsurj hS
 
 end

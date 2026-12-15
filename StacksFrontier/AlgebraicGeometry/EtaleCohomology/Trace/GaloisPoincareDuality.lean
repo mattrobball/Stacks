@@ -51,10 +51,11 @@ identification of `Γ^Gal(ℋom^•(I, K))` is
 * [Stacks Project, Tag 03VM](https://stacks.math.columbia.edu/tag/03VM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
+open _root_.AlgebraicGeometry Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
 open Stacks.ContinuousCohomology Stacks.AbelianInternalHom
 
 universe u
@@ -62,6 +63,7 @@ universe u
 /-! ### Right derived functors on extensions of an object placed in degree zero -/
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
@@ -80,14 +82,14 @@ def rightDerivedFunctorPlusMapSingleInjectiveIso (A : C)
       DerivedCategory.Q.obj ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj I.cocomplex) :=
   DerivedCategory.Plus.ι.mapIso (G.rightDerivedFunctorPlus.mapIso (DerivedCategory.Plus.Q.mapIso
       (Stacks.EtaleCohomology.mapCochainComplexPlusSinglePlusIso E A))) ≪≫
-    (G.rightDerivedFunctorPlusSingleIsoOfAcyclic (E.obj A) I.cocomplex 0 I.ι
-      (fun n => G.rightAcyclic_of_injective (I.cocomplex.X n))).symm
+    ((rightDerivedFunctorPlusSingleIsoOfAcyclic G (E.obj A) I.cocomplex 0 I.ι
+      (fun n => (rightAcyclic_of_injective G (I.cocomplex.X n))))).symm
 
 /-- A functor maps an equality of composites to an equality of composites. -/
 private theorem map_comp_eq_map_comp {S T : Type*} [Category* S] [Category* T] (F : S ⥤ T)
     {A B B' Z : S} {f : A ⟶ B} {g : B ⟶ Z} {f' : A ⟶ B'} {g' : B' ⟶ Z} (h : f ≫ g = f' ≫ g') :
     F.map f ≫ F.map g = F.map f' ≫ F.map g' := by
-  simp only [← map_comp, h]
+  simp only [← Functor.map_comp, h]
 
 /-- **Naturality of `RG(E(A)[0]) ≅ G(I)`** in `A`, for a morphism of resolutions lifting `E(a)`. -/
 theorem rightDerivedFunctorPlusMapSingleInjectiveIso_hom_naturality {A A' : C} (a : A ⟶ A')
@@ -101,15 +103,15 @@ theorem rightDerivedFunctorPlusMapSingleInjectiveIso_hom_naturality {A A' : C} (
     (rightDerivedFunctorPlusMapSingleInjectiveIso E G A I).hom ≫
       DerivedCategory.Q.map ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map φ) := by
   have h₁ := Stacks.EtaleCohomology.mapCochainComplexPlusSinglePlusIso_hom_naturality E a
-  have h₂ := G.rightDerivedFunctorPlusSingleIsoOfAcyclic_hom_naturality (E.map a) I.cocomplex
-    I'.cocomplex 0 I.ι I'.ι (fun n => G.rightAcyclic_of_injective (I.cocomplex.X n))
-    (fun n => G.rightAcyclic_of_injective (I'.cocomplex.X n)) φ hφ
+  have h₂ := (rightDerivedFunctorPlusSingleIsoOfAcyclic_hom_naturality G (E.map a) I.cocomplex
+    I'.cocomplex 0 I.ι I'.ι (fun n => (rightAcyclic_of_injective G (I.cocomplex.X n)))
+    (fun n => (rightAcyclic_of_injective G (I'.cocomplex.X n))) φ hφ)
   have h₃ : DerivedCategory.Plus.ι.map (G.rightDerivedFunctorPlus.map
         ((DerivedCategory.Plus.singleFunctor C' 0).map (E.map a))) ≫
-      (G.rightDerivedFunctorPlusSingleIsoOfAcyclic (E.obj A') I'.cocomplex 0 I'.ι
-        (fun n => G.rightAcyclic_of_injective (I'.cocomplex.X n))).inv =
-      (G.rightDerivedFunctorPlusSingleIsoOfAcyclic (E.obj A) I.cocomplex 0 I.ι
-        (fun n => G.rightAcyclic_of_injective (I.cocomplex.X n))).inv ≫
+      ((rightDerivedFunctorPlusSingleIsoOfAcyclic G (E.obj A') I'.cocomplex 0 I'.ι
+        (fun n => (rightAcyclic_of_injective G (I'.cocomplex.X n))))).inv =
+      ((rightDerivedFunctorPlusSingleIsoOfAcyclic G (E.obj A) I.cocomplex 0 I.ι
+        (fun n => (rightAcyclic_of_injective G (I.cocomplex.X n))))).inv ≫
       DerivedCategory.Q.map ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map φ) := by
     rw [Iso.comp_inv_eq, Category.assoc, Iso.eq_inv_comp]
     exact h₂.symm
@@ -172,8 +174,8 @@ def poincareChosenIndex
     (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x)) :
     PoincareIndex B X x Λ f j where
   M := M
-  I := (injectiveResolution ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj
-    ((representationSheaf B X x Λ).obj M))).toCochainComplexResolution
+  I := (CategoryTheory.InjectiveResolution.toCochainComplexResolution (injectiveResolution ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj
+    ((representationSheaf B X x Λ).obj M))))
   ge := inferInstance
 
 variable {B X x Λ f j}
@@ -218,7 +220,7 @@ def galoisCompactSupportChosenModelIso
       DerivedCategory.Q.obj (galoisHomOpA (Over.mk j.toBase) K
         (poincareChosenIndex B X x Λ f j M).I.cocomplex) :=
   haveI := (poincareChosenIndex B X x Λ f j M).ge
-  Functor.rightDerivedFunctorPlusMapSingleInjectiveIso
+  CategoryTheory.Functor.rightDerivedFunctorPlusMapSingleInjectiveIso
     (etaleModuleExtensionByZero.{u, 0} Λ j.immersion) (galoisGlobalSections Λ (Over.mk j.toBase) K)
     ((representationSheaf.{u, 0} B X x Λ).obj M)
     (poincareChosenIndex B X x Λ f j M).I
@@ -239,7 +241,7 @@ theorem galoisCompactSupportChosenModelIso_hom_naturality (π : N ⟶ M) :
         (ComplexShape.up ℤ)).map (poincareChosenLift π)) :=
   have := (poincareChosenIndex B X x Λ f j M).ge
   have := (poincareChosenIndex B X x Λ f j N).ge
-  Functor.rightDerivedFunctorPlusMapSingleInjectiveIso_hom_naturality
+  CategoryTheory.Functor.rightDerivedFunctorPlusMapSingleInjectiveIso_hom_naturality
     (etaleModuleExtensionByZero.{u, 0} Λ j.immersion) (galoisGlobalSections Λ (Over.mk j.toBase) K)
     ((representationSheaf.{u, 0} B X x Λ).map π)
     (poincareChosenIndex B X x Λ f j N).I (poincareChosenIndex B X x Λ f j M).I
@@ -263,14 +265,14 @@ def cyclotomicChosenResolution :
       ((etaleModuleExtensionByZero (ZMod n) j.immersion).obj
         ((representationSheaf B X _ (ZMod n)).obj (cyclotomicContinuousModule B X f K y n)))) :=
   letI := connectedSpace_of_isCurve B X f
-  (injectiveResolution _).toCochainComplexResolution
+  (CategoryTheory.InjectiveResolution.toCochainComplexResolution (injectiveResolution _))
 
 /-- The chosen injective resolution `cyclotomicChosenResolution` is concentrated in degrees
 `≥ 0`. -/
 instance isStrictlyGE_cyclotomicChosenResolution :
     (cyclotomicChosenResolution B X f K y n j).cocomplex.IsStrictlyGE 0 :=
   letI := connectedSpace_of_isCurve B X f
-  inferInstanceAs ((injectiveResolution _).toCochainComplexResolution.cocomplex.IsStrictlyGE 0)
+  inferInstanceAs ((CategoryTheory.InjectiveResolution.toCochainComplexResolution (injectiveResolution _)).cocomplex.IsStrictlyGE 0)
 
 variable (K₀ : letI := connectedSpace_of_isCurve B X f
     CochainComplex.InjectiveResolution
@@ -452,7 +454,7 @@ theorem galoisPoincareDualityTarget_naturality
             DerivedCategory.Plus.ι).map ((etaleHomOpRepresentationFunctor B X (y.map
             (fieldBaseChangeObjProj B X f K (contains_fieldBaseChange_of_isCurve B X f K)).hom) Λ n
             (cyclotomicContinuousModule B X f K y n)).map π.op)).op))⟦(-2 : ℤ)⟧' :=
-  Functor.map_op_comp_mapIso_symm_op_hom_of_comm _ _ _
+  CategoryTheory.Functor.map_op_comp_mapIso_symm_op_hom_of_comm _ _ _
     (galoisHomOpECyclotomicDerivedIso B X f K y n j K₀ Λ M
       (poincareChosenIndex B X _ Λ f j M).I
       (isFinitePresentationLocallyConstantModuleSheaf_restrictScalars_representationSheaf B X _ n Λ
@@ -504,7 +506,7 @@ theorem galoisPoincareDualityComponentIso_hom_naturality
           DerivedCategory.Plus.ι).map ((etaleHomOpRepresentationFunctor B X (y.map
           (fieldBaseChangeObjProj B X f K (contains_fieldBaseChange_of_isCurve B X f K)).hom) Λ n
           (cyclotomicContinuousModule B X f K y n)).map π.op)).op))⟦(-2 : ℤ)⟧' := by
-  have h₁ := Functor.map_comp_eq_map_comp
+  have h₁ := CategoryTheory.Functor.map_comp_eq_map_comp
     (discreteToCompletedGroupAlgebra.{0, u, u + 1} Λ (K ≃ₐ[k] K)).mapDerivedCategory
     (galoisCompactSupportChosenModelIso_hom_naturality B X (y.map (fieldBaseChangeObjProj B X f K
       (contains_fieldBaseChange_of_isCurve B X f K)).hom) Λ f j K π)
@@ -734,7 +736,7 @@ theorem galoisCompactSupportPoincareDualityComponent_hom_naturality
         (cyclotomicChosenResolution B X f K y (Nat.card Λ) j)
         (isUnit_natCard_of_isUnit_field K Λ hΛ))
       hqi π)).trans <| (Category.assoc _ _ _).trans <|
-    (congrArg (_ ≫ ·) (Functor.map_comp_eq_map_comp (shiftFunctor _ (-2 : ℤ))
+    (congrArg (_ ≫ ·) (CategoryTheory.Functor.map_comp_eq_map_comp (shiftFunctor _ (-2 : ℤ))
       ((pairingRestrictMapDerivedCategoryIso Λ (K ≃ₐ[k] K)).hom.naturality _))).trans
       (Category.assoc _ _ _).symm
 
@@ -936,3 +938,4 @@ end PoincareDuality
 end AlgebraicGeometry
 
 end
+end Stacks

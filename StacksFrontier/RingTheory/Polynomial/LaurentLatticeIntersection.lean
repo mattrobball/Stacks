@@ -32,9 +32,10 @@ on `𝐏¹`.
   finite-dimensional subspace containing the global sections.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Module Polynomial Matrix
+open Module _root_.Polynomial Matrix
 
 namespace Polynomial
 
@@ -231,3 +232,4 @@ theorem card_le_finrank_of_coordLattice_inf_le {s : F} (hs : Transcendental k s)
 end Polynomial
 
 end
+end Stacks

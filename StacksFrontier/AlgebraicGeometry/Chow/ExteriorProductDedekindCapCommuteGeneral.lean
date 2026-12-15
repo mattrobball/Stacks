@@ -88,7 +88,7 @@ theorem dominatesBaseComponent_of_mem_zeroDimensionalLocus (hS : IsDedekindChowB
 /-- A term of the exterior product vanishes once the coefficient of the product of the closures
 vanishes in delta-dimension `n + m - 1` for the relative dimensions of the two points. -/
 private theorem exteriorProductDedekindTerm_eq_zero_of_coeff_eq_zero (a : CycleGroup C f n)
-    (b : CycleGroup C g m) (z : (pullback f g : Scheme.{u})) (x : X) (y : Y)
+    (b : CycleGroup C g m) (z : (Limits.pullback f g : Scheme.{u})) (x : X) (y : Y)
     (h : relativeDimension C.dimensionFunction f x = n →
       relativeDimension C.dimensionFunction g y = m →
       closedSubschemeCycleCoeff C (pullback.fst f g ≫ f)
@@ -111,7 +111,7 @@ zero-dimensional locus contributes nothing to the exterior product: the product 
 closures has delta-dimension `n + m`, so its cycle in delta-dimension `n + m - 1` vanishes. -/
 theorem exteriorProductDedekindTerm_eq_zero_of_mem_zeroDimensionalLocus_left
     (hS : IsDedekindChowBase C) (a : CycleGroup C f n) (b : CycleGroup C g m)
-    (z : (pullback f g : Scheme.{u})) {x : X} (hx : f.base x ∈ zeroDimensionalLocus C) (y : Y) :
+    (z : (Limits.pullback f g : Scheme.{u})) {x : X} (hx : f.base x ∈ zeroDimensionalLocus C) (y : Y) :
     exteriorProductDedekindTerm C f g n m a b z (x, y) = 0 :=
   exteriorProductDedekindTerm_eq_zero_of_coeff_eq_zero f g a b z x y fun hxn hym ↦
     closedSubschemeCycleCoeff_product_eq_zero_of_isClosed_left hS f g x y
@@ -122,7 +122,7 @@ theorem exteriorProductDedekindTerm_eq_zero_of_mem_zeroDimensionalLocus_left
 zero-dimensional locus contributes nothing to the exterior product. -/
 theorem exteriorProductDedekindTerm_eq_zero_of_mem_zeroDimensionalLocus_right
     (hS : IsDedekindChowBase C) (a : CycleGroup C f n) (b : CycleGroup C g m)
-    (z : (pullback f g : Scheme.{u})) (x : X) {y : Y} (hy : g.base y ∈ zeroDimensionalLocus C) :
+    (z : (Limits.pullback f g : Scheme.{u})) (x : X) {y : Y} (hy : g.base y ∈ zeroDimensionalLocus C) :
     exteriorProductDedekindTerm C f g n m a b z (x, y) = 0 :=
   exteriorProductDedekindTerm_eq_zero_of_coeff_eq_zero f g a b z x y fun hxn hym ↦
     closedSubschemeCycleCoeff_product_eq_zero_of_isClosed_right hS f g x y
@@ -133,7 +133,7 @@ theorem exteriorProductDedekindTerm_eq_zero_of_mem_zeroDimensionalLocus_right
 does. -/
 private theorem exteriorProductDedekindCycles_eq_zero_of_term_eq_zero (a : CycleGroup C f n)
     (b : CycleGroup C g m)
-    (h : ∀ (z : (pullback f g : Scheme.{u})) (q : X × Y), a.val q.1 ≠ 0 → b.val q.2 ≠ 0 →
+    (h : ∀ (z : (Limits.pullback f g : Scheme.{u})) (q : X × Y), a.val q.1 ≠ 0 → b.val q.2 ≠ 0 →
       exteriorProductDedekindTerm C f g n m a b z q = 0) :
     exteriorProductDedekindCycles C f g n m a b = 0 := by
   refine Subtype.ext (Function.locallyFinsuppWithin.ext fun z ↦ ?_)

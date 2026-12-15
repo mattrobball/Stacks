@@ -118,15 +118,17 @@ names it explicitly through `@IsOpenMap`.
 * [Stacks Project, Tag 06U2](https://stacks.math.columbia.edu/tag/06U2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The Stacks 04XB notion at universal openness -/
 
@@ -139,7 +141,7 @@ morphism, read as a morphism of algebraic spaces over `S`. This is the notion of
 It is *not* `AlgebraicGeometry.Stack.AlgebraicStacks.UniversallyOpen`, which is Stacks 06U2
 part (2) and tests openness of base changes on the topological spaces of points; the equivalence
 of the two is Stacks 06U1. -/
-abbrev UniversallyOpen {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+abbrev UniversallyOpen {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴) : Prop :=
   ∀ (U : BigFppfOver B S hS)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
@@ -147,9 +149,9 @@ abbrev UniversallyOpen {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigF
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor f))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       Space.UniversallyOpen B S hS
         (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)).hom
@@ -175,7 +177,7 @@ that test on `CategoryTheory.OverShriek.relocalizeToYoneda`, which is the explic
 structural morphism. Only `RespectsIso` is used, so this needs no locality of universal openness
 for the fppf topology. -/
 theorem universallyOpen_iff_forall_relocalize
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) :
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) :
     UniversallyOpen B S hS f ↔
       ∀ (U : BigFppfOver B S hS)
         (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
@@ -183,10 +185,10 @@ theorem universallyOpen_iff_forall_relocalize
         (T : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (_hT : IsAlgebraicSpace B U.left.obj U.left.property T),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-            (CatFiberedInGroupoids.homFunctor f))
-          (presheafOfCategories (T ⋙ typeToCat)).p) →
-        Space.UniversallyOpen B S hS (OverShriek.relocalizeToYoneda U.hom T) := by
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+          (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p) →
+        Space.UniversallyOpen B S hS (CategoryTheory.OverShriek.relocalizeToYoneda U.hom T) := by
   have := universallyOpenMorphismProperty_respectsIso B S hS
   constructor <;> intro H U y hy T hT he
   · exact (prop_algebraicSpaceMap_iff B S hS (Space.universallyOpenMorphismProperty B S hS)
@@ -221,13 +223,13 @@ spaces, so the canonical maps on points of the two representing charts are homeo
 `AlgebraicGeometry.Stack.isHomeomorph_spacePointMap_representing`, and they identify the two maps
 by `AlgebraicGeometry.Stack.spacePointMap_representing_naturality`. -/
 theorem isOpenMap_pointsMap_iff_isOpenMorphism_representingMap
-    (𝒜 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒜 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒜.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒜.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒞.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+      𝒞.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (a : 𝒜 ⟶ 𝒞) :
     @IsOpenMap _ _ (pointTopology B S hS 𝒜) (pointTopology B S hS 𝒞)
         (pointsMap B S hS 𝒜.val 𝒜.property 𝒞.property a.hom) ↔
@@ -250,40 +252,40 @@ theorem isOpenMap_pointsMap_iff_isOpenMorphism_representingMap
 /-- Universal openness of a 1-morphism `f`, at a scheme-valued point `y` of its target, makes the
 first projection of the canonical 2-fibre product square of `f` and `y` open on points. -/
 private theorem isOpenMap_pointsMap_fst_schemeSliceMap_of_universallyOpen
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (H : UniversallyOpen B S hS f) (U : BigFppfOver B S hS)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj) (hy : y ⋙ 𝒴.val.p = Over.map U.hom)
     (T : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hT : IsAlgebraicSpace B U.left.obj U.left.property T)
     (eT : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor f))
-      (presheafOfCategories (T ⋙ typeToCat)).p) :
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+      (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p) :
     @IsOpenMap _ _
-      (pointTopology B S hS (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (pointTopology B S hS (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (schemeSliceMap B S hS U y hy) f).pt)
       (pointTopology B S hS (schemeSlice B S hS U))
-      (pointsMap B S hS (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (pointsMap B S hS (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           (schemeSliceMap B S hS U y hy) f).pt.val
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           (schemeSliceMap B S hS U y hy) f).pt.property
         (schemeSlice B S hS U).property
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           (schemeSliceMap B S hS U y hy) f).fst.hom) := by
   refine (isOpenMap_pointsMap_iff_isOpenMorphism_representingMap B S hS
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       (schemeSliceMap B S hS U y hy) f).pt
-    (schemeSlice B S hS U) ((OverShriek.relocalizePresheafFunctor U.hom).obj T) (yoneda.obj U)
+    (schemeSlice B S hS U) ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T) (yoneda.obj U)
     (isAlgebraicSpace_viewOver B U.left.obj S U.left.property hS U.hom T hT)
     (isAlgebraicSpace_yoneda B S hS U) (relocalizeFibreEquivalence B S hS U f y T eT)
     (schemeSliceEquivalenceOver B S hS U)
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       (schemeSliceMap B S hS U y hy) f).fst).mpr ?_
   rw [representingMap_relocalizeFibre B S hS U f y T eT hy]
   exact MorphismProperty.universally_le (Space.isOpenMorphismProperty B S hS) _
     ((Space.universallyOpen_iff_universally_isOpenMorphism B S hS
-      (ObjectProperty.homMk (OverShriek.relocalizeToYoneda U.hom T) :
-        (⟨(OverShriek.relocalizePresheafFunctor U.hom).obj T,
+      (ObjectProperty.homMk (CategoryTheory.OverShriek.relocalizeToYoneda U.hom T) :
+        (⟨(CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T,
             isAlgebraicSpace_viewOver B U.left.obj S U.left.property hS U.hom T hT⟩ :
           AlgebraicSpaces B S hS) ⟶
         (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS))).mp
@@ -293,30 +295,30 @@ private theorem isOpenMap_pointsMap_fst_schemeSliceMap_of_universallyOpen
 `f` gives it for the first-factor cancellation square of `g`, `f`, `c`, read through the exchange
 of the two factors. -/
 private theorem isOpenMap_pointsMap_fst_cancelFstSquare_swap
-    {𝒵 𝒳 𝒴 𝒰 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒵 𝒳 𝒴 𝒰 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (g : 𝒵 ⟶ 𝒴) (f : 𝒳 ⟶ 𝒴) (c : 𝒰 ⟶ 𝒵) (G : 𝒰 ⟶ 𝒴) (θ : c ≫ g ≅ G)
     (h : @IsOpenMap _ _
-      (pointTopology B S hS (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (pointTopology B S hS (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         G f).pt)
       (pointTopology B S hS 𝒰)
-      (pointsMap B S hS (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (pointsMap B S hS (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           G f).pt.val
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} G f).pt.property
-        𝒰.property (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} G f).pt.property
+        𝒰.property (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           G f).fst.hom)) :
     @IsOpenMap _ _
-      (pointTopology B S hS (CatFiberedInGroupoids.cancelFstSquare.{u, u, u + 1, u + 1}
+      (pointTopology B S hS (CategoryTheory.CatFiberedInGroupoids.cancelFstSquare.{u, u, u + 1, u + 1}
         g f c G θ).swap.pt)
       (pointTopology B S hS 𝒰)
-      (pointsMap B S hS (CatFiberedInGroupoids.cancelFstSquare.{u, u, u + 1, u + 1}
+      (pointsMap B S hS (CategoryTheory.CatFiberedInGroupoids.cancelFstSquare.{u, u, u + 1, u + 1}
           g f c G θ).swap.pt.val
-        (CatFiberedInGroupoids.cancelFstSquare.{u, u, u + 1, u + 1} g f c G θ).swap.pt.property
-        𝒰.property (CatFiberedInGroupoids.cancelFstSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.cancelFstSquare.{u, u, u + 1, u + 1} g f c G θ).swap.pt.property
+        𝒰.property (CategoryTheory.CatFiberedInGroupoids.cancelFstSquare.{u, u, u + 1, u + 1}
           g f c G θ).swap.fst.hom) :=
   isOpenMap_pointsMap_fst_congr B S hS _ _
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} G f)
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_cancelFstSquare.{u, u, u + 1, u + 1} g f c G θ)) h
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} G f)
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_cancelFstSquare.{u, u, u + 1, u + 1} g f c G θ)) h
 
 /-- **Stacks 06U1, (1) implies (2).** A universally open representable 1-morphism in the sense of
 Stacks 04XB has first projection open on points after every base change by an algebraic stack.
@@ -345,11 +347,11 @@ theorem isOpenMap_pointsMap_fst_of_universallyOpen
   classical
   obtain ⟨U, c, hcsurj, hcopen⟩ := exists_sliceChart_isOpenMap_surjective B S hS 𝒵
   let cMor : schemeSlice B S hS U ⟶ 𝒵.val := Bicategory.InducedBicategory.mkHom c
-  let y := CatFiberedInGroupoids.homFunctor (cMor ≫ g.hom)
+  let y := CategoryTheory.CatFiberedInGroupoids.homFunctor (cMor ≫ g.hom)
   have hy : y ⋙ 𝒴.val.val.p = Over.map U.hom :=
-    CatFiberedInGroupoids.homFunctor_comp_p (cMor ≫ g.hom)
-  let Pb := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom f.hom
-  let V := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Pb.fst cMor
+    CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (cMor ≫ g.hom)
+  let Pb := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom f.hom
+  let V := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Pb.fst cMor
   obtain ⟨T, hT, ⟨eT⟩⟩ := hf U y hy
   have hRopen := isOpenMap_pointsMap_fst_cancelFstSquare_swap B S hS g.hom f.hom cMor
     (schemeSliceMap B S hS U y hy) (Iso.refl _)
@@ -372,7 +374,7 @@ theorem isOpenMap_pointsMap_fst_of_universallyOpen
       (congrFun (pointsMap_eq_of_basedNatTrans B S hS _ _ 𝒵.val.property V.iso.inv.hom) x)).trans
       (pointsMap_comp B S hS _ _ _ 𝒵.val.property V.fst.hom Pb.fst.hom x).symm
   · exact (exists_point_of_isTwoFibreProduct B S hS V
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         Pb.fst cMor) cc v h.symm).imp fun _ => And.symm
 
 /-- **Stacks 04SD, read on openness.** For represented categories fibred in groupoids, the first
@@ -380,48 +382,48 @@ projection of the fibre product of the representing presheaves of `f` and `g` is
 if and only if the morphism of representing presheaves induced by the first projection of the
 canonical 2-fibre product square of `f` and `g` is. -/
 private theorem isOpenMorphism_pullback_fst_iff_representingMap_fst
-    (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (F G H T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (hH : IsAlgebraicSpace B S hS H) (hT : IsAlgebraicSpace B S hS T)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒴.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+      𝒴.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (eH : StacksRepresentableCFG.EquivalenceOver
-      𝒵.val.p (presheafOfCategories (H ⋙ typeToCat)).p)
+      𝒵.val.p (CategoryTheory.presheafOfCategories (H ⋙ typeToCat)).p)
     (f : 𝒳 ⟶ 𝒵) (g : 𝒴 ⟶ 𝒵) [(twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g).IsFibered]
     (eT : StacksRepresentableCFG.EquivalenceOver
       (twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g)
-      (presheafOfCategories (T ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p) :
     Space.IsOpenMorphism B S hS (pullback.fst (representingMap B S hS 𝒳 𝒵 F H eF eH f)
         (representingMap B S hS 𝒴 𝒵 G H eG eH g)) ↔
       Space.IsOpenMorphism B S hS (representingMap B S hS
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒳 T F eT eF
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst) := by
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒳 T F eT eF
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst) := by
   have hiso : Arrow.mk (ObjectProperty.homMk (pullback.fst
         (representingMap B S hS 𝒳 𝒵 F H eF eH f) (representingMap B S hS 𝒴 𝒵 G H eG eH g)) :
-      (⟨pullback (representingMap B S hS 𝒳 𝒵 F H eF eH f)
+      (⟨Limits.pullback (representingMap B S hS 𝒳 𝒵 F H eF eH f)
           (representingMap B S hS 𝒴 𝒵 G H eG eH g),
         isAlgebraicSpace_pullback B S hS _ _ hF hG hH⟩ : AlgebraicSpaces B S hS) ⟶
       (⟨F, hF⟩ : AlgebraicSpaces B S hS)) ≅
       Arrow.mk (ObjectProperty.homMk (representingMap B S hS
-          (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒳 T F eT eF
-          (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst) :
+          (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒳 T F eT eF
+          (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst) :
         (⟨T, hT⟩ : AlgebraicSpaces B S hS) ⟶ (⟨F, hF⟩ : AlgebraicSpaces B S hS)) := by
-    refine Arrow.isoMk (ObjectProperty.isoMk _ ((Presheaf.fibreProductIsoPullback _ _).symm ≪≫
+    refine Arrow.isoMk (ObjectProperty.isoMk _ ((CategoryTheory.Presheaf.fibreProductIsoPullback _ _).symm ≪≫
       fibreProductIsoRepresenting B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g T eT)) (Iso.refl _) ?_
     apply ObjectProperty.hom_ext
-    change ((Presheaf.fibreProductIsoPullback _ _).symm ≪≫
+    change ((CategoryTheory.Presheaf.fibreProductIsoPullback _ _).symm ≪≫
         fibreProductIsoRepresenting B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g T eT).hom ≫
         representingMap B S hS
-          (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒳 T F eT eF
-          (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst =
+          (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒳 T F eT eF
+          (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst =
       pullback.fst (representingMap B S hS 𝒳 𝒵 F H eF eH f)
         (representingMap B S hS 𝒴 𝒵 G H eG eH g) ≫ 𝟙 _
     rw [Category.comp_id, Iso.trans_hom, Category.assoc,
       fibreProductIsoRepresenting_hom_comp_representingMap_fst, Iso.symm_hom]
-    exact (Presheaf.isPullback_fibreProduct _ _).isoPullback_inv_fst
+    exact (CategoryTheory.Presheaf.isPullback_fibreProduct _ _).isoPullback_inv_fst
   exact (Space.isOpenMorphismProperty B S hS).arrow_mk_iso_iff hiso
 
 /-- **Stacks 06U1, (2) implies (1).** A representable 1-morphism whose first projection is open on
@@ -460,35 +462,35 @@ theorem universallyOpen_of_isOpenMap_pointsMap_fst
     ⟨fibredCategory B S hS Z, isAlgebraicStack_fibredCategory.{u, w} B S hS Z hZ⟩
   obtain ⟨hZU, hk⟩ := exists_oneMorphism_representingMap_eq B S hS (𝒳 := Zalg) (𝒴 := Ualg)
     Z (yoneda.obj U) (spaceEquivalenceOver B S hS Z) (schemeSliceEquivalenceOver B S hS U) k
-  let Q := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  let Q := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
     (schemeSliceMap B S hS U y hy) f.hom
   let gZ := hZU ≫ Bicategory.InducedBicategory.mkHom (schemeSliceMap B S hS U y hy)
-  let R := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} hZU.hom Q.fst
+  let R := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} hZU.hom Q.fst
   -- the canonical square over the scheme-valued point, and its representing data
   have hQrep := isRepresentableByAlgebraicSpaces_baseChange.{u, u, u} B S hS 𝒳.val 𝒴.val
     (schemeSlice B S hS U) f.hom (schemeSliceMap B S hS U y hy) Q
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (schemeSliceMap B S hS U y hy) f.hom) hf
   -- the hypothesis at the represented stack `Z`
   -- cancel the middle factor, twice, to read it on `Z ×_U (U ×_𝒴 𝒳)`
   have h1 := isOpenMap_pointsMap_fst_cancelFstSquare_swap B S hS (schemeSliceMap B S hS U y hy)
     f.hom hZU.hom gZ.hom (Iso.refl _) (Hpts Zalg gZ)
   have h2 := isOpenMap_pointsMap_fst_congr B S hS
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Q.fst hZU.hom).swap R
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Q.fst hZU.hom).swap R
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         Q.fst hZU.hom))
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} hZU.hom
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} hZU.hom
       Q.fst) h1
   obtain ⟨W, hW, ⟨eW⟩⟩ := isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u} B S hS
     Q.pt (schemeSlice B S hS U) (fibredCategory B S hS Z) Q.fst hZU.hom R
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       hZU.hom Q.fst) hQrep (isRepresentableByAlgebraicSpace_fibredCategory B S hS Z hZ)
   rw [← hk, ← representingMap_relocalizeFibre B S hS U f.hom y T eT hy]
   let _inst : (twoFibreProductStructureFunctor B S hS (fibredCategory B S hS Z) Q.pt
       (schemeSlice B S hS U) hZU.hom Q.fst).IsFibered := R.pt.property.isFibered
   exact (isOpenMorphism_pullback_fst_iff_representingMap_fst B S hS (fibredCategory B S hS Z)
-    Q.pt (schemeSlice B S hS U) Z ((OverShriek.relocalizePresheafFunctor U.hom).obj T)
+    Q.pt (schemeSlice B S hS U) Z ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T)
     (yoneda.obj U) W hZ (isAlgebraicSpace_viewOver B U.left.obj S U.left.property hS U.hom T hT)
     (isAlgebraicSpace_yoneda B S hS U) hW (spaceEquivalenceOver B S hS Z)
     (relocalizeFibreEquivalence B S hS U f.hom y T eT) (schemeSliceEquivalenceOver B S hS U)
@@ -517,3 +519,4 @@ theorem representable_universallyOpen_iff_openMap_baseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

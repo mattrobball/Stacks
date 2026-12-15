@@ -198,10 +198,10 @@ theorem affineLine_homOfVector_add_intCast
     (x : Γ(T.left, ⊤)) (n : ℤ) :
     (Over.homMk (AffineSpace.homOfVector T.hom (fun _ : PUnit.{u + 1} => x + n))
         (AffineSpace.homOfVector_over _ _) :
-      T ⟶ AffineLineInvolution.affineLine k) =
+      T ⟶ AlgebraicGeometry.AffineLineInvolution.affineLine k) =
       Over.homMk (AffineSpace.homOfVector T.hom (fun _ : PUnit.{u + 1} => x))
         (AffineSpace.homOfVector_over _ _) ≫
-        (AffineLineTranslation.translationAction k (Multiplicative.ofAdd n)).asIso.hom := by
+        (AlgebraicGeometry.AffineLineTranslation.translationAction k (Multiplicative.ofAdd n)).asIso.hom := by
   apply Over.OverMorphism.ext
   apply AffineSpace.hom_ext
   · exact (Over.w _).trans (Over.w _).symm
@@ -211,12 +211,12 @@ theorem affineLine_homOfVector_add_intCast
       CommRingCat.comp_apply, AffineSpace.homOfVector_appTop_coord]
     change x + (n : Γ(T.left, ⊤)) =
       (AffineSpace.homOfVector T.hom (fun _ : PUnit.{u + 1} => x)).appTop
-        (((AffineLineTranslation.translationAction k
+        (((AlgebraicGeometry.AffineLineTranslation.translationAction k
           (Multiplicative.ofAdd n)).asIso.hom.left).appTop
           (AffineSpace.coord (Spec (.of k)) PUnit.unit))
     have h := congrArg
       (fun z => (AffineSpace.homOfVector T.hom (fun _ : PUnit.{u + 1} => x)).appTop z)
-      (AffineLineTranslation.translationAction_apply k n)
+      (AlgebraicGeometry.AffineLineTranslation.translationAction_apply k n)
     simpa only [map_add, map_intCast, AffineSpace.homOfVector_appTop_coord] using h.symm
 
 /-! ### Covering sieves out of the relation scheme of a group action -/
@@ -224,16 +224,16 @@ theorem affineLine_homOfVector_add_intCast
 /-- The source map of the graph relation of a group action is the identity on each copy. -/
 theorem actionRelation_ι_source {S : Scheme.{u}} (U : Over S) (G : Type w) [Group G]
     [Small.{u} G] (a : G →* Aut U) (g : G) :
-    Sigma.ι (fun _ : G => U) g ≫ (Space.actionRelation U G a).source = 𝟙 U := by
-  dsimp only [Space.actionRelation, Stacks.Groupoids.PreRelation.source]
+    Sigma.ι (fun _ : G => U) g ≫ (AlgebraicGeometry.Space.actionRelation U G a).source = 𝟙 U := by
+  dsimp only [AlgebraicGeometry.Space.actionRelation, Stacks.Groupoids.PreRelation.source]
   rw [prod.lift_snd]
   exact Sigma.ι_comp_desc _ _
 
 /-- The target map of the graph relation of a group action is `a g` on the copy of `g`. -/
 theorem actionRelation_ι_target {S : Scheme.{u}} (U : Over S) (G : Type w) [Group G]
     [Small.{u} G] (a : G →* Aut U) (g : G) :
-    Sigma.ι (fun _ : G => U) g ≫ (Space.actionRelation U G a).target = (a g).asIso.hom := by
-  dsimp only [Space.actionRelation, Stacks.Groupoids.PreRelation.target]
+    Sigma.ι (fun _ : G => U) g ≫ (AlgebraicGeometry.Space.actionRelation U G a).target = (a g).asIso.hom := by
+  dsimp only [AlgebraicGeometry.Space.actionRelation, Stacks.Groupoids.PreRelation.target]
   rw [prod.lift_fst]
   exact Sigma.ι_comp_desc _ _
 
@@ -244,10 +244,10 @@ theorem quotientSheaf_translate
     (J : GrothendieckTopology C) [HasSheafify J (Type u)]
     (F : C ⥤ Over S) (U : Over S) (G : Type w) [Group G] [Small.{u} G]
     (a : G →* Aut U) (T : Cᵒᵖ) (f : F.obj T.unop ⟶ U) (g : G) :
-    (Stacks.Groupoids.toQuotientSheaf J F (Space.actionRelation U G a)).app T
+    (Stacks.Groupoids.toQuotientSheaf J F (AlgebraicGeometry.Space.actionRelation U G a)).app T
         (f ≫ (a g).asIso.hom) =
-      (Stacks.Groupoids.toQuotientSheaf J F (Space.actionRelation U G a)).app T f := by
-  let j := Space.actionRelation U G a
+      (Stacks.Groupoids.toQuotientSheaf J F (AlgebraicGeometry.Space.actionRelation U G a)).app T f := by
+  let j := AlgebraicGeometry.Space.actionRelation U G a
   let q := Stacks.Groupoids.toQuotientSheaf J F j
   let ι := Sigma.ι (fun _ : G => U) g
   have h := congrArg (fun α => α.app T (f ≫ ι))
@@ -260,13 +260,13 @@ theorem quotientSheaf_translate
 /-- A family of morphisms of the big fppf site of `S` which is an fppf covering of the
 underlying schemes generates a covering sieve. -/
 theorem sieve_mem_of_fppf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {V : BigFppfOver B S hS} (E : PreZeroHypercover.{u + 1} V)
-    (hE : (E.map (BigFppfOver.toScheme B S hS)).presieve₀ ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj V)) :
-    E.sieve₀ ∈ BigFppfOver.topology B S hS V := by
-  have hD : IsFppfCovering ⟨V.left, E.map (Over.forget (B.obj hS))⟩ := by
-    rwa [IsFppfCovering, Precoverage.mem_comap_iff, ← PreZeroHypercover.presieve₀_map]
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {V : AlgebraicGeometry.BigFppfOver B S hS} (E : PreZeroHypercover.{u + 1} V)
+    (hE : (E.map (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presieve₀ ∈
+      Scheme.fppfPrecoverage ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)) :
+    E.sieve₀ ∈ AlgebraicGeometry.BigFppfOver.topology B S hS V := by
+  have hD : AlgebraicGeometry.IsFppfCovering ⟨V.left, E.map (Over.forget (B.obj hS))⟩ := by
+    rwa [AlgebraicGeometry.IsFppfCovering, Precoverage.mem_comap_iff, ← PreZeroHypercover.presieve₀_map]
   apply (B.topology.mem_over_iff E.sieve₀).mpr
   change Sieve.overEquiv V (Sieve.ofArrows E.X E.f) ∈ _
   rw [Sieve.overEquiv_ofArrows]
@@ -275,15 +275,15 @@ theorem sieve_mem_of_fppf
 /-- A family of morphisms of the big fppf site of `S` exhibiting its target as the coproduct
 of its sources generates a covering sieve. -/
 theorem coproduct_sieve_mem
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {I : Type v} [Small.{u} I] (X : I → BigFppfOver B S hS)
-    (V : BigFppfOver B S hS) (j : ∀ i, X i ⟶ V)
-    (e : (∐ (fun i => (BigFppfOver.toScheme B S hS).obj (X i))) ≅
-      (BigFppfOver.toScheme B S hS).obj V)
-    (he : ∀ i, Sigma.ι _ i ≫ e.hom = (BigFppfOver.toScheme B S hS).map (j i)) :
-    Sieve.ofArrows X j ∈ BigFppfOver.topology B S hS V := by
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {I : Type v} [Small.{u} I] (X : I → AlgebraicGeometry.BigFppfOver B S hS)
+    (V : AlgebraicGeometry.BigFppfOver B S hS) (j : ∀ i, X i ⟶ V)
+    (e : (∐ (fun i => (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (X i))) ≅
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)
+    (he : ∀ i, Sigma.ι _ i ≫ e.hom = (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (j i)) :
+    Sieve.ofArrows X j ∈ AlgebraicGeometry.BigFppfOver.topology B S hS V := by
   classical
-  let T := BigFppfOver.toScheme B S hS
+  let T := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   let A := fun i => T.obj (X i)
   let E : PreZeroHypercover.{u + 1} V :=
     { I₀ := ULift.{u + 1} (Shrink.{u} I)
@@ -349,29 +349,29 @@ theorem sheaf_sections_ext_of_cover
 /-- A map from the functor of points of an object of the site into a sheaf which is invariant
 under a group action identifies the source and the target of the graph relation. -/
 theorem actionRelation_coequalizes_of_invariant
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (V : BigFppfOver B S hS) (G : Type v) [Group G] [Small.{u} G]
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (V : AlgebraicGeometry.BigFppfOver B S hS) (G : Type v) [Group G] [Small.{u} G]
     (a : G →* Aut ((Over.post B.inclusion).obj V))
-    (hR : B.Contains (Space.actionRelationScheme
+    (hR : B.Contains (AlgebraicGeometry.Space.actionRelationScheme
       ((Over.post B.inclusion).obj V) G).left)
-    {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (hP : Presheaf.IsSheaf (BigFppfOver.topology B S hS) P)
+    {P : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (hP : Presheaf.IsSheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) P)
     (f : Stacks.Groupoids.points (Over.post B.inclusion)
       ((Over.post B.inclusion).obj V) ⟶ P)
-    (hf : ∀ (T : (BigFppfOver B S hS)ᵒᵖ)
+    (hf : ∀ (T : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ)
       (x : (Over.post B.inclusion).obj T.unop ⟶
       (Over.post B.inclusion).obj V) g, f.app T (x ≫ (a g).asIso.hom) = f.app T x) :
     Stacks.Groupoids.sourceMap (Over.post B.inclusion)
-        (Space.actionRelation ((Over.post B.inclusion).obj V) G a) ≫ f =
+        (AlgebraicGeometry.Space.actionRelation ((Over.post B.inclusion).obj V) G a) ≫ f =
       Stacks.Groupoids.targetMap (Over.post B.inclusion)
-        (Space.actionRelation ((Over.post B.inclusion).obj V) G a) ≫ f := by
+        (AlgebraicGeometry.Space.actionRelation ((Over.post B.inclusion).obj V) G a) ≫ f := by
   classical
   let F := Over.post (X := B.obj hS) B.inclusion
   let U := F.obj V
-  let W := Space.siteActionRelationScheme G B hS V hR
+  let W := AlgebraicGeometry.Space.siteActionRelationScheme G B hS V hR
   let ι (g : G) : V ⟶ W := F.preimage (Sigma.ι (fun _ : G => U) g)
   have hι (g : G) : F.map (ι g) = Sigma.ι (fun _ : G => U) g := F.map_preimage _
-  have hc : Sieve.ofArrows (fun _ : G => V) ι ∈ BigFppfOver.topology B S hS W := by
+  have hc : Sieve.ofArrows (fun _ : G => V) ι ∈ AlgebraicGeometry.BigFppfOver.topology B S hS W := by
     apply coproduct_sieve_mem B S hS _ _ ι
       (PreservesCoproduct.iso (Over.forget S) (fun _ : G => U)).symm
     intro g
@@ -379,7 +379,7 @@ theorem actionRelation_coequalizes_of_invariant
       (PreservesCoproduct.iso (Over.forget S) (fun _ : G => U)).inv = (F.map (ι g)).left
     rw [hι, PreservesCoproduct.iso_inv]
     exact ι_comp_sigmaComparison (Over.forget S) (fun _ : G => U) g
-  let j := Space.actionRelation U G a
+  let j := AlgebraicGeometry.Space.actionRelation U G a
   let s := Stacks.Groupoids.sourceMap F j ≫ f
   let t := Stacks.Groupoids.targetMap F j ≫ f
   apply restrictedYoneda_hom_ext F W s t
@@ -401,20 +401,20 @@ theorem actionRelation_coequalizes_of_invariant
 
 section TranslationQuotient
 
-open AffineLineInvolution AffineLineTranslation
+open _root_.Stacks.AlgebraicGeometry.AffineLineInvolution _root_.Stacks.AlgebraicGeometry.AffineLineTranslation
 
-variable (k : Type u) [Field k] [CharZero k] (B : BigFppfSite.{u})
+variable (k : Type u) [Field k] [CharZero k] (B : AlgebraicGeometry.BigFppfSite.{u})
   (hS : B.Contains (Spec (.of k)))
-  [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)]
+  [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Type u)]
 
 /-- The presheaf of global sections on the big fppf site over `Spec k`. -/
 noncomputable abbrev sectionsPresheaf :
-    (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ CommRingCat.{u} :=
-  (BigFppfOver.toScheme B (Spec (.of k)) hS).op ⋙ Scheme.Γ
+    (AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ CommRingCat.{u} :=
+  (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hS).op ⋙ Scheme.Γ
 
 /-- The fppf sheafification of the presheaf of global sections modulo the integers. -/
-noncomputable abbrev sectionsModZSheaf : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u :=
-  sheafify (BigFppfOver.topology B (Spec (.of k)) hS)
+noncomputable abbrev sectionsModZSheaf : (AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u :=
+  sheafify (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS)
     (sectionsPresheaf k B hS ⋙ sectionsModZ ⋙ forget AddCommGrpCat)
 
 /-- A morphism to the affine line over `Spec k` from an object of the big fppf site is a
@@ -448,14 +448,14 @@ noncomputable def lineSectionsIso :
 /-- The graph relation of the integer translation action on the affine line over `k`. -/
 noncomputable abbrev lineRelation :
     Stacks.Groupoids.PreRelation
-      (Space.actionRelationScheme (affineLine k) (Multiplicative ℤ)) (affineLine k) :=
-  Space.actionRelation (affineLine k) (Multiplicative ℤ) (translationAction k)
+      (AlgebraicGeometry.Space.actionRelationScheme (affineLine k) (Multiplicative ℤ)) (affineLine k) :=
+  AlgebraicGeometry.Space.actionRelation (affineLine k) (Multiplicative ℤ) (translationAction k)
 
 /-- The projection of the functor of points of the affine line onto `𝔸¹_k/ℤ`. -/
 noncomputable abbrev lineToTranslationQuotient :
     Stacks.Groupoids.points (Over.post (X := B.obj hS) B.inclusion) (affineLine k) ⟶
       translationQuotient k B hS (contains_affineLine k B hS) :=
-  Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of k)) hS)
+  Stacks.Groupoids.toQuotientSheaf (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS)
     (Over.post (X := B.obj hS) B.inclusion) (lineRelation k)
 
 /-- The projection of the functor of points of the affine line onto the sheafified sections
@@ -464,7 +464,7 @@ noncomputable abbrev lineToSectionsModZSheaf :
     Stacks.Groupoids.points (Over.post (X := B.obj hS) B.inclusion) (affineLine k) ⟶
       sectionsModZSheaf k B hS :=
   ((lineSectionsIso k B hS).hom ≫ presheafModZProjection (sectionsPresheaf k B hS)) ≫
-    toSheafify (BigFppfOver.topology B (Spec (.of k)) hS) _
+    toSheafify (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) _
 
 /-- The projection of the functor of points of the affine line onto the sections modulo the
 integers is an epimorphism of presheaves. -/
@@ -476,7 +476,7 @@ omit [CharZero k] in
 /-- Reading a global section as a morphism to the affine line and projecting to `𝔸¹_k/ℤ` is
 invariant under translation by the integers. -/
 theorem lineSectionsIso_inv_lineToTranslationQuotient_add_intCast
-    (T : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ) (x : (sectionsPresheaf k B hS).obj T) (n : ℤ) :
+    (T : (AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS)ᵒᵖ) (x : (sectionsPresheaf k B hS).obj T) (n : ℤ) :
     ((lineSectionsIso k B hS).inv ≫ lineToTranslationQuotient k B hS).app T
         (x + (n : (sectionsPresheaf k B hS).obj T)) =
       ((lineSectionsIso k B hS).inv ≫ lineToTranslationQuotient k B hS).app T x := by
@@ -490,18 +490,18 @@ theorem lineSectionsIso_inv_lineToTranslationQuotient_add_intCast
       (fun _ : PUnit.{u + 1} => x')) (AffineSpace.homOfVector_over _ _))
   exact (congrArg (fun y => q.app T y)
     (affineLine_homOfVector_add_intCast k (F.obj T.unop) x' n)).trans
-    (quotientSheaf_translate (BigFppfOver.topology B (Spec (.of k)) hS) F _
+    (quotientSheaf_translate (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) F _
       (Multiplicative ℤ) (translationAction k) T _ (Multiplicative.ofAdd n))
 
 /-- The map from the sheafified sections modulo the integers to `𝔸¹_k/ℤ`. -/
 noncomputable def sectionsModZSheafToTranslationQuotient :
     sectionsModZSheaf k B hS ⟶
       translationQuotient k B hS (contains_affineLine k B hS) :=
-  sheafifyLift (BigFppfOver.topology B (Spec (.of k)) hS)
+  sheafifyLift (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS)
     (presheafModZLift (sectionsPresheaf k B hS)
       ((lineSectionsIso k B hS).inv ≫ lineToTranslationQuotient k B hS)
       (lineSectionsIso_inv_lineToTranslationQuotient_add_intCast k B hS))
-    (Stacks.Groupoids.quotientSheaf (BigFppfOver.topology B (Spec (.of k)) hS)
+    (Stacks.Groupoids.quotientSheaf (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS)
       (Over.post (X := B.obj hS) B.inclusion) (lineRelation k)).property
 
 omit [CharZero k] in
@@ -510,11 +510,11 @@ projection. -/
 theorem lineToSectionsModZSheaf_comp_sectionsModZSheafToTranslationQuotient :
     lineToSectionsModZSheaf k B hS ≫ sectionsModZSheafToTranslationQuotient k B hS =
       lineToTranslationQuotient k B hS := by
-  have h := toSheafify_sheafifyLift (BigFppfOver.topology B (Spec (.of k)) hS)
+  have h := toSheafify_sheafifyLift (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS)
     (presheafModZLift (sectionsPresheaf k B hS)
       ((lineSectionsIso k B hS).inv ≫ lineToTranslationQuotient k B hS)
       (lineSectionsIso_inv_lineToTranslationQuotient_add_intCast k B hS))
-    (Stacks.Groupoids.quotientSheaf (BigFppfOver.topology B (Spec (.of k)) hS)
+    (Stacks.Groupoids.quotientSheaf (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS)
       (Over.post (X := B.obj hS) B.inclusion) (lineRelation k)).property
   refine (congrArg (fun m => ((lineSectionsIso k B hS).hom ≫
     presheafModZProjection (sectionsPresheaf k B hS)) ≫ m) h).trans ?_
@@ -526,7 +526,7 @@ omit [CharZero k] in
 /-- The class modulo the integers of the coordinate of a morphism to the affine line is
 invariant under the translation action. -/
 theorem lineToSectionsModZSheaf_translate
-    (T : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ)
+    (T : (AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS)ᵒᵖ)
     (x : (Over.post (X := B.obj hS) B.inclusion).obj T.unop ⟶
       (Over.post (X := B.obj hS) B.inclusion).obj
         (siteAffineLine k B hS (contains_affineLine k B hS)))
@@ -535,7 +535,7 @@ theorem lineToSectionsModZSheaf_translate
       (lineToSectionsModZSheaf k B hS).app T x := by
   let R := sectionsPresheaf k B hS
   let P := R ⋙ sectionsModZ ⋙ forget AddCommGrpCat
-  let J := BigFppfOver.topology B (Spec (.of k)) hS
+  let J := AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS
   have hact : (((translationAction k g).asIso.hom).left).appTop
       (AffineSpace.coord (Spec (.of k)) PUnit.unit) =
       AffineSpace.coord (Spec (.of k)) PUnit.unit +
@@ -569,18 +569,18 @@ theorem lineToSectionsModZSheaf_translate
 /-- The map from `𝔸¹_k/ℤ` to the sheafified sections modulo the integers. -/
 noncomputable def translationQuotientToSectionsModZSheaf :
     translationQuotient k B hS (contains_affineLine k B hS) ⟶ sectionsModZSheaf k B hS :=
-  (Stacks.Groupoids.quotientSheafDesc (BigFppfOver.topology B (Spec (.of k)) hS)
+  (Stacks.Groupoids.quotientSheafDesc (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS)
     (Over.post (X := B.obj hS) B.inclusion) (lineRelation k)
-    ((presheafToSheaf (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)).obj
+    ((presheafToSheaf (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Type u)).obj
       (sectionsPresheaf k B hS ⋙ sectionsModZ ⋙ forget AddCommGrpCat))
     (lineToSectionsModZSheaf k B hS)
     (actionRelation_coequalizes_of_invariant B (Spec (.of k)) hS
       (siteAffineLine k B hS (contains_affineLine k B hS)) (Multiplicative ℤ)
       (translationAction k)
-      (Space.contains_actionRelationScheme (Multiplicative ℤ) B hS
+      (AlgebraicGeometry.Space.contains_actionRelationScheme (Multiplicative ℤ) B hS
         (siteAffineLine k B hS (contains_affineLine k B hS)) (translationAction k)
         (translationAction_residueFieldFaithful k))
-      ((presheafToSheaf (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)).obj
+      ((presheafToSheaf (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Type u)).obj
         (sectionsPresheaf k B hS ⋙ sectionsModZ ⋙ forget AddCommGrpCat)).property
       (lineToSectionsModZSheaf k B hS)
       (lineToSectionsModZSheaf_translate k B hS))).hom
@@ -599,7 +599,7 @@ noncomputable def translationQuotientIsoSectionsModZSheaf :
   refine ⟨translationQuotientToSectionsModZSheaf k B hS,
     sectionsModZSheafToTranslationQuotient k B hS, ?_, ?_⟩
   · apply sheafify_hom_ext
-      (hQ := (Stacks.Groupoids.quotientSheaf (BigFppfOver.topology B (Spec (.of k)) hS)
+      (hQ := (Stacks.Groupoids.quotientSheaf (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS)
         (Over.post (X := B.obj hS) B.inclusion) (lineRelation k)).property)
     apply coequalizer.hom_ext
     have h : lineToTranslationQuotient k B hS ≫ (translationQuotientToSectionsModZSheaf k B hS ≫
@@ -610,7 +610,7 @@ noncomputable def translationQuotientIsoSectionsModZSheaf :
         lineToSectionsModZSheaf_comp_sectionsModZSheafToTranslationQuotient, Category.comp_id]
     exact h
   · apply sheafify_hom_ext
-      (hQ := ((presheafToSheaf (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)).obj
+      (hQ := ((presheafToSheaf (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Type u)).obj
         (sectionsPresheaf k B hS ⋙ sectionsModZ ⋙ forget AddCommGrpCat)).property)
     apply (cancel_epi ((lineSectionsIso k B hS).hom ≫
       presheafModZProjection (sectionsPresheaf k B hS))).mp
@@ -629,84 +629,84 @@ end TranslationQuotient
 
 section Counterexample
 
-open AffineLineInvolution AffineLineTranslation
+open _root_.Stacks.AlgebraicGeometry.AffineLineInvolution _root_.Stacks.AlgebraicGeometry.AffineLineTranslation
 
 /-- A property of morphisms of presheaves stable under isomorphism holds on the diagonal of a
 presheaf exactly when it holds on the diagonal of any isomorphic presheaf. -/
 theorem diagonal_property_iff_of_iso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (P : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)) [P.RespectsIso]
-    {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ≅ G) : P (diag F) ↔ P (diag G) :=
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (P : MorphismProperty ((AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)) [P.RespectsIso]
+    {F G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ≅ G) : P (diag F) ↔ P (diag G) :=
   P.arrow_mk_iso_iff (Arrow.isoMk e (prod.mapIso e e) (by simp [diag]))
 
-variable (k : Type u) [Field k] [CharZero k] (B : BigFppfSite.{u})
+variable (k : Type u) [Field k] [CharZero k] (B : AlgebraicGeometry.BigFppfSite.{u})
   (hS : B.Contains (Spec (.of k)))
-  [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)]
+  [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Type u)]
 
 /-- The affine line over `k` as an object of the big fppf site over `Spec k`. -/
-noncomputable abbrev lineObj : BigFppfOver B (Spec (.of k)) hS :=
+noncomputable abbrev lineObj : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS :=
   siteAffineLine k B hS (contains_affineLine k B hS)
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] in
+omit [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] in
 /-- The relation scheme of the integer translation action lies in the site. -/
 theorem contains_lineRelationScheme :
-    B.Contains (Space.actionRelationScheme
-      (Space.underlyingOver B hS (lineObj k B hS)) (Multiplicative ℤ)).left :=
-  Space.contains_actionRelationScheme (Multiplicative ℤ) B hS (lineObj k B hS)
+    B.Contains (AlgebraicGeometry.Space.actionRelationScheme
+      (AlgebraicGeometry.Space.underlyingOver B hS (lineObj k B hS)) (Multiplicative ℤ)).left :=
+  AlgebraicGeometry.Space.contains_actionRelationScheme (Multiplicative ℤ) B hS (lineObj k B hS)
     (translationAction k) (translationAction_residueFieldFaithful k)
 
 /-- The source map of the graph relation of the translation action, inside the site. -/
 noncomputable abbrev lineRelationSource :
-    Space.siteActionRelationScheme (Multiplicative ℤ) B hS (lineObj k B hS)
+    AlgebraicGeometry.Space.siteActionRelationScheme (Multiplicative ℤ) B hS (lineObj k B hS)
       (contains_lineRelationScheme k B hS) ⟶ lineObj k B hS :=
-  Space.siteActionRelationSource (Multiplicative ℤ) B hS (lineObj k B hS)
+  AlgebraicGeometry.Space.siteActionRelationSource (Multiplicative ℤ) B hS (lineObj k B hS)
     (contains_lineRelationScheme k B hS)
 
 /-- The target map of the graph relation of the translation action, inside the site. -/
 noncomputable abbrev lineRelationTarget :
-    Space.siteActionRelationScheme (Multiplicative ℤ) B hS (lineObj k B hS)
+    AlgebraicGeometry.Space.siteActionRelationScheme (Multiplicative ℤ) B hS (lineObj k B hS)
       (contains_lineRelationScheme k B hS) ⟶ lineObj k B hS :=
-  Space.siteActionRelationTarget (Multiplicative ℤ) B hS (lineObj k B hS)
+  AlgebraicGeometry.Space.siteActionRelationTarget (Multiplicative ℤ) B hS (lineObj k B hS)
     (contains_lineRelationScheme k B hS) (translationAction k)
 
 private instance isEtaleEquivalenceRelation_lineRelation :
     Stacks.Groupoids.IsEtaleEquivalenceRelation
-      (Space.relation B (Spec (.of k)) hS (lineRelationSource k B hS)
+      (AlgebraicGeometry.Space.relation B (Spec (.of k)) hS (lineRelationSource k B hS)
         (lineRelationTarget k B hS)) :=
   isEtaleEquivalenceRelation_translationActionRelation k
 
-omit [CharZero k] [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] in
+omit [CharZero k] [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] in
 /-- The base `Spec k`, read as a presheaf, is a quasi-separated algebraic space. -/
 theorem isAbsolutelyQuasiSeparated_base :
-    Space.IsAbsolutelyQuasiSeparated B (Spec (.of k)) hS B.contains_terminal
-      (yoneda.obj (Over.mk (𝟙 (B.obj hS)) : BigFppfOver B (Spec (.of k)) hS)) :=
-  Space.isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B (Spec (.of k)) hS _
+    AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B (Spec (.of k)) hS B.contains_terminal
+      (yoneda.obj (Over.mk (𝟙 (B.obj hS)) : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS)) :=
+  AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B (Spec (.of k)) hS _
     B.contains_terminal
     ⟨Over.mk (𝟙 (B.obj hS)), (by change QuasiSeparatedSpace (Spec (.of k)); infer_instance),
       ⟨Functor.RepresentableBy.yoneda _⟩⟩
 
 /-- **Stacks 02Z7.** `𝔸¹_k/ℤ` is an algebraic space over `Spec k`. -/
 theorem isAlgebraicSpace_translationQuotient :
-    IsAlgebraicSpace B (Spec (.of k)) hS
+    AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of k)) hS
       (translationQuotient k B hS (contains_affineLine k B hS)) :=
-  Space.isAlgebraicSpace_actionQuotient (Multiplicative ℤ) B hS (lineObj k B hS)
+  AlgebraicGeometry.Space.isAlgebraicSpace_actionQuotient (Multiplicative ℤ) B hS (lineObj k B hS)
     (translationAction k) (translationAction_residueFieldFaithful k)
-    (Space.isEffectiveDescentAlongCoveringSieve_monomorphisms_inf_lft B (Spec (.of k)) hS)
+    (AlgebraicGeometry.Space.isEffectiveDescentAlongCoveringSieve_monomorphisms_inf_lft B (Spec (.of k)) hS)
 
 /-- The affine line as a chart of `𝔸¹_k/ℤ`. -/
 noncomputable abbrev lineChart :
     yoneda.obj (lineObj k B hS) ⟶ translationQuotient k B hS (contains_affineLine k B hS) :=
-  Space.quotientMap B (Spec (.of k)) hS (lineRelationSource k B hS)
+  AlgebraicGeometry.Space.quotientMap B (Spec (.of k)) hS (lineRelationSource k B hS)
     (lineRelationTarget k B hS)
 
 /-- The chart of `𝔸¹_k/ℤ` is surjective. -/
 theorem surjective_lineChart :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (Spec (.of k)) hS))) (lineChart k B hS) :=
-  Space.quotientMap_surjective B (Spec (.of k)) hS (lineRelationSource k B hS)
+      (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hS))) (lineChart k B hS) :=
+  AlgebraicGeometry.Space.quotientMap_surjective B (Spec (.of k)) hS (lineRelationSource k B hS)
     (lineRelationTarget k B hS)
-    (Space.relativelyRepresentable_quotientMap_of_isAlgebraicSpace B (Spec (.of k)) hS
+    (AlgebraicGeometry.Space.relativelyRepresentable_quotientMap_of_isAlgebraicSpace B (Spec (.of k)) hS
       (lineRelationSource k B hS) (lineRelationTarget k B hS)
       (isAlgebraicSpace_translationQuotient k B hS))
 
@@ -714,38 +714,38 @@ theorem surjective_lineChart :
 theorem etale_lineChart :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (Spec (.of k)) hS))) (lineChart k B hS) :=
-  Space.quotientMap_etale B (Spec (.of k)) hS (lineRelationSource k B hS)
+      (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hS))) (lineChart k B hS) :=
+  AlgebraicGeometry.Space.quotientMap_etale B (Spec (.of k)) hS (lineRelationSource k B hS)
     (lineRelationTarget k B hS)
-    (Space.relativelyRepresentable_quotientMap_of_isAlgebraicSpace B (Spec (.of k)) hS
+    (AlgebraicGeometry.Space.relativelyRepresentable_quotientMap_of_isAlgebraicSpace B (Spec (.of k)) hS
       (lineRelationSource k B hS) (lineRelationTarget k B hS)
       (isAlgebraicSpace_translationQuotient k B hS))
 
 /-- **Stacks 03E3.** `𝔸¹_k/ℤ` is a quasi-compact algebraic space: the affine line is a
 surjective étale chart with quasi-compact underlying scheme. -/
 theorem isQuasiCompactSpace_translationQuotient :
-    Space.IsQuasiCompactSpace B (Spec (.of k)) hS
+    AlgebraicGeometry.Space.IsQuasiCompactSpace B (Spec (.of k)) hS
       (translationQuotient k B hS (contains_affineLine k B hS)) :=
   ⟨lineObj k B hS, lineChart k B hS,
     (by change CompactSpace (AffineSpace PUnit.{u + 1} (Spec (.of k))); infer_instance),
     surjective_lineChart k B hS,
-    Space.isEtale_of_presheaf_etale B (Spec (.of k)) hS (etale_lineChart k B hS)⟩
+    AlgebraicGeometry.Space.isEtale_of_presheaf_etale B (Spec (.of k)) hS (etale_lineChart k B hS)⟩
 
 /-- Any presheaf isomorphic to `𝔸¹_k/ℤ` is locally of finite type over `Spec k`: the affine line
 is a surjective étale chart and is locally of finite type over `Spec k`. -/
 private theorem isLocallyOfFiniteType_of_iso_translationQuotient
-    {Q : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u}
+    {Q : (AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u}
     (e : translationQuotient k B hS (contains_affineLine k B hS) ≅ Q) :
-    Space.IsLocallyOfFiniteType B (Spec (.of k)) hS
-      ((Space.yonedaMkIdTerminal B (Spec (.of k)) hS).from Q) := by
-  refine Space.holdsOnEveryEtaleChart_of_surjectiveChart B (Spec (.of k)) hS _
-    isEtaleLocalOnSourceAndTarget_locallyOfFiniteType ?_
+    AlgebraicGeometry.Space.IsLocallyOfFiniteType B (Spec (.of k)) hS
+      ((AlgebraicGeometry.Space.yonedaMkIdTerminal B (Spec (.of k)) hS).from Q) := by
+  refine AlgebraicGeometry.Space.holdsOnEveryEtaleChart_of_surjectiveChart B (Spec (.of k)) hS _
+    AlgebraicGeometry.isEtaleLocalOnSourceAndTarget_locallyOfFiniteType ?_
   refine ⟨lineObj k B hS, Over.mk (𝟙 (B.obj hS)), lineChart k B hS ≫ e.hom,
     yoneda.map (𝟙 (Over.mk (𝟙 (B.obj hS)))), Over.homMk (lineObj k B hS).hom (by simp),
     MorphismProperty.RespectsIso.postcomp _ e.hom _ (etale_lineChart k B hS), ?_,
     MorphismProperty.RespectsIso.postcomp _ e.hom _ (surjective_lineChart k B hS),
-    (Space.yonedaMkIdTerminal B (Spec (.of k)) hS).hom_ext _ _, ?_⟩
-  · exact (Space.presheaf_yoneda_map_iff B (Spec (.of k)) hS inferInstance _).mpr
+    (AlgebraicGeometry.Space.yonedaMkIdTerminal B (Spec (.of k)) hS).hom_ext _ _, ?_⟩
+  · exact (AlgebraicGeometry.Space.presheaf_yoneda_map_iff B (Spec (.of k)) hS inferInstance _).mpr
       (by change Etale (𝟙 _); infer_instance)
   · change LocallyOfFiniteType ((affineLine k).hom)
     exact (inferInstance : LocallyOfFiniteType
@@ -754,19 +754,19 @@ private theorem isLocallyOfFiniteType_of_iso_translationQuotient
 /-- **Stacks 03XF.** `𝔸¹_k/ℤ` is locally of finite type over `Spec k`: the affine line is a
 surjective étale chart and is locally of finite type over `Spec k`. -/
 theorem isLocallyOfFiniteType_translationQuotient :
-    Space.IsLocallyOfFiniteType B (Spec (.of k)) hS
-      ((Space.yonedaMkIdTerminal B (Spec (.of k)) hS).from
+    AlgebraicGeometry.Space.IsLocallyOfFiniteType B (Spec (.of k)) hS
+      ((AlgebraicGeometry.Space.yonedaMkIdTerminal B (Spec (.of k)) hS).from
         (translationQuotient k B hS (contains_affineLine k B hS))) :=
   isLocallyOfFiniteType_of_iso_translationQuotient k B hS (Iso.refl _)
 
 /-- **Stacks 03XF.** `𝔸¹_k/ℤ` is of finite type over `Spec k`. -/
 theorem isFiniteType_translationQuotient :
-    Space.IsFiniteType B (Spec (.of k)) hS
-      ((Space.yonedaMkIdTerminal B (Spec (.of k)) hS).from
+    AlgebraicGeometry.Space.IsFiniteType B (Spec (.of k)) hS
+      ((AlgebraicGeometry.Space.yonedaMkIdTerminal B (Spec (.of k)) hS).from
         (translationQuotient k B hS (contains_affineLine k B hS))) :=
   ⟨isLocallyOfFiniteType_translationQuotient k B hS,
-    Space.isQuasiCompact_of_isQuasiCompactSpace B (Spec (.of k)) hS B.contains_terminal
-      (isAlgebraicSpace_yoneda B (Spec (.of k)) hS (Over.mk (𝟙 (B.obj hS))))
+    AlgebraicGeometry.Space.isQuasiCompact_of_isQuasiCompactSpace B (Spec (.of k)) hS B.contains_terminal
+      (AlgebraicGeometry.isAlgebraicSpace_yoneda B (Spec (.of k)) hS (Over.mk (𝟙 (B.obj hS))))
       (isAbsolutelyQuasiSeparated_base k B hS)
       (isQuasiCompactSpace_translationQuotient k B hS) _⟩
 
@@ -777,40 +777,40 @@ include hG
 /-- **Stacks 06EA.** `𝔸¹_k/ℤ` is not locally separated over `Spec k`: a locally separated
 algebraic space is decent, and `𝔸¹_k/ℤ` is not. -/
 theorem not_isLocallySeparatedOver_translationQuotient :
-    ¬ Space.IsLocallySeparatedOver B (Spec (.of k)) hS
+    ¬ AlgebraicGeometry.Space.IsLocallySeparatedOver B (Spec (.of k)) hS
       (translationQuotient k B hS (contains_affineLine k B hS)) := fun hsep =>
   not_isDecentSpace_translationQuotient k B hS hG
-    (Space.isDecentSpace_of_isLocallySeparatedOver B (Spec (.of k)) hS
+    (AlgebraicGeometry.Space.isDecentSpace_of_isLocallySeparatedOver B (Spec (.of k)) hS
       (isAlgebraicSpace_translationQuotient k B hS) hsep)
 
 /-- **Stacks 06EA.** `𝔸¹_k/ℤ` is not quasi-separated over `Spec k`: a quasi-separated
 algebraic space is decent, and `𝔸¹_k/ℤ` is not. -/
 theorem not_isQuasiSeparatedOver_translationQuotient :
-    ¬ Space.IsQuasiSeparatedOver B (Spec (.of k)) hS
+    ¬ AlgebraicGeometry.Space.IsQuasiSeparatedOver B (Spec (.of k)) hS
       (translationQuotient k B hS (contains_affineLine k B hS)) := by
   intro hqs
   refine not_isDecentSpace_translationQuotient k B hS hG ?_
-  refine Space.isDecentSpace_of_isAbsolutelyQuasiSeparated B (Spec (.of k)) hS _
+  refine AlgebraicGeometry.Space.isDecentSpace_of_isAbsolutelyQuasiSeparated B (Spec (.of k)) hS _
     (isAlgebraicSpace_translationQuotient k B hS) ?_
-  exact Space.isAbsolutelyQuasiSeparated_of_isQuasiSeparated B (Spec (.of k)) hS
+  exact AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_of_isQuasiSeparated B (Spec (.of k)) hS
     B.contains_terminal (isAlgebraicSpace_translationQuotient k B hS)
     (isAbsolutelyQuasiSeparated_base k B hS)
-    (Space.isQuasiSeparated_of_isQuasiSeparatedOver B (Spec (.of k)) hS hqs
-      ((Space.yonedaMkIdTerminal B (Spec (.of k)) hS).from _))
+    (AlgebraicGeometry.Space.isQuasiSeparated_of_isQuasiSeparatedOver B (Spec (.of k)) hS hqs
+      ((AlgebraicGeometry.Space.yonedaMkIdTerminal B (Spec (.of k)) hS).from _))
 
 /-- **Stacks 06EA.** `𝔸¹_k/ℤ` is not separated over `Spec k`: a separated algebraic space is
 locally separated. -/
 theorem not_isSeparatedOver_translationQuotient :
-    ¬ Space.IsSeparatedOver B (Spec (.of k)) hS
+    ¬ AlgebraicGeometry.Space.IsSeparatedOver B (Spec (.of k)) hS
       (translationQuotient k B hS (contains_affineLine k B hS)) := fun hsep =>
   not_isLocallySeparatedOver_translationQuotient k B hS hG
-    (Space.isImmersion_of_isClosedImmersion B (Spec (.of k)) hS hsep)
+    (AlgebraicGeometry.Space.isImmersion_of_isClosedImmersion B (Spec (.of k)) hS hsep)
 
 end Counterexample
 
 /-! ### Stacks 06EA -/
 
-open AffineLineInvolution AffineLineTranslation in
+open _root_.Stacks.AlgebraicGeometry.AffineLineInvolution _root_.Stacks.AlgebraicGeometry.AffineLineTranslation in
 /-- **Stacks Project, Tag 06EA.** Over a field of characteristic zero there is a group
 algebraic space of finite type over the field which is neither separated, nor quasi-separated,
 nor locally separated.
@@ -821,50 +821,50 @@ sections makes that sheafification a group object, while the quotient fails to b
 quasi-separated or locally separated algebraic space is decent. -/
 @[stacks 06EA]
 theorem exists_isFiniteType_groupAlgebraicSpace_not_isSeparatedOver
-    (k : Type u) [Field k] [CharZero k] (B : BigFppfSite.{u})
+    (k : Type u) [Field k] [CharZero k] (B : AlgebraicGeometry.BigFppfSite.{u})
     (hS : B.Contains (Spec (.of k))) (hG : B.Contains (Spec (.of (RatFunc k)))) :
-    ∃ G : Space.GroupAlgebraicSpace B (Spec (.of k)) hS
+    ∃ G : AlgebraicGeometry.Space.GroupAlgebraicSpace B (Spec (.of k)) hS
         (yoneda.obj (Over.mk (𝟙 (B.obj hS))))
-        (isAlgebraicSpace_yoneda B (Spec (.of k)) hS (Over.mk (𝟙 (B.obj hS)))),
-      Space.IsFiniteType B (Spec (.of k)) hS G.obj.X.hom ∧
-      ¬ Space.IsSeparatedOver B (Spec (.of k)) hS G.obj.X.left ∧
-      ¬ Space.IsQuasiSeparatedOver B (Spec (.of k)) hS G.obj.X.left ∧
-      ¬ Space.IsLocallySeparatedOver B (Spec (.of k)) hS G.obj.X.left := by
-  have : HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u) :=
-    BigFppfOver.hasSheafify_type B (Spec (.of k)) hS
-  let hT := Space.yonedaMkIdTerminal B (Spec (.of k)) hS
+        (AlgebraicGeometry.isAlgebraicSpace_yoneda B (Spec (.of k)) hS (Over.mk (𝟙 (B.obj hS)))),
+      AlgebraicGeometry.Space.IsFiniteType B (Spec (.of k)) hS G.obj.X.hom ∧
+      ¬ AlgebraicGeometry.Space.IsSeparatedOver B (Spec (.of k)) hS G.obj.X.left ∧
+      ¬ AlgebraicGeometry.Space.IsQuasiSeparatedOver B (Spec (.of k)) hS G.obj.X.left ∧
+      ¬ AlgebraicGeometry.Space.IsLocallySeparatedOver B (Spec (.of k)) hS G.obj.X.left := by
+  have : HasSheafify (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Type u) :=
+    AlgebraicGeometry.BigFppfOver.hasSheafify_type B (Spec (.of k)) hS
+  let hT := AlgebraicGeometry.Space.yonedaMkIdTerminal B (Spec (.of k)) hS
   have e := translationQuotientIsoSectionsModZSheaf k B hS
-  have hXalg : IsAlgebraicSpace B (Spec (.of k)) hS (sectionsModZSheaf k B hS) :=
-    isAlgebraicSpace_of_iso B (Spec (.of k)) hS e.symm
+  have hXalg : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of k)) hS (sectionsModZSheaf k B hS) :=
+    AlgebraicGeometry.isAlgebraicSpace_of_iso B (Spec (.of k)) hS e.symm
       (isAlgebraicSpace_translationQuotient k B hS)
   let : GrpObj (sectionsModZSheaf k B hS) :=
-    sheafifiedGroupObject (BigFppfOver.topology B (Spec (.of k)) hS)
+    sheafifiedGroupObject (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS)
       (sectionsPresheaf k B hS ⋙ sectionsModZ)
   let : GrpObj (Over.mk (hT.from (sectionsModZSheaf k B hS))) :=
     groupObjectOverTerminal hT (sectionsModZSheaf k B hS)
   refine ⟨⟨⟨Over.mk (hT.from (sectionsModZSheaf k B hS))⟩, hXalg⟩, ⟨?_, ?_⟩, ?_, ?_, ?_⟩
   · exact isLocallyOfFiniteType_of_iso_translationQuotient k B hS e
-  · exact Space.isQuasiCompact_of_isQuasiCompactSpace B (Spec (.of k)) hS
+  · exact AlgebraicGeometry.Space.isQuasiCompact_of_isQuasiCompactSpace B (Spec (.of k)) hS
       B.contains_terminal
-      (isAlgebraicSpace_yoneda B (Spec (.of k)) hS (Over.mk (𝟙 (B.obj hS))))
+      (AlgebraicGeometry.isAlgebraicSpace_yoneda B (Spec (.of k)) hS (Over.mk (𝟙 (B.obj hS))))
       (isAbsolutelyQuasiSeparated_base k B hS)
-      (Space.IsQuasiCompactSpace.of_iso B (Spec (.of k)) hS
+      (AlgebraicGeometry.Space.IsQuasiCompactSpace.of_iso B (Spec (.of k)) hS
         (isQuasiCompactSpace_translationQuotient k B hS) e) _
   · exact fun hsep => not_isSeparatedOver_translationQuotient k B hS hG
       ((diagonal_property_iff_of_iso B (Spec (.of k)) hS
         ((MorphismProperty.inverseImage
           (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
-          (BigFppfOver.toScheme B (Spec (.of k)) hS)).presheaf) e).2 hsep)
+          (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hS)).presheaf) e).2 hsep)
   · exact fun hqs => not_isQuasiSeparatedOver_translationQuotient k B hS hG
       ((diagonal_property_iff_of_iso B (Spec (.of k)) hS
         ((MorphismProperty.inverseImage
           (@QuasiCompact.{u} : MorphismProperty Scheme.{u})
-          (BigFppfOver.toScheme B (Spec (.of k)) hS)).presheaf) e).2 hqs)
+          (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hS)).presheaf) e).2 hqs)
   · exact fun hloc => not_isLocallySeparatedOver_translationQuotient k B hS hG
       ((diagonal_property_iff_of_iso B (Spec (.of k)) hS
         ((MorphismProperty.inverseImage
           (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
-          (BigFppfOver.toScheme B (Spec (.of k)) hS)).presheaf) e).2 hloc)
+          (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hS)).presheaf) e).2 hloc)
 
 end Stacks.Examples.NonSeparatedGroupSpace
 

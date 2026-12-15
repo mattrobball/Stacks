@@ -91,9 +91,11 @@ its acyclicity proved with no reference to `P` at all. `P` enters only in
 * [Stacks Project, Tag 0F4I](https://stacks.math.columbia.edu/tag/0F4I)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w y
 
@@ -726,3 +728,4 @@ end BaseColimit
 end DividedPowers.TateResolution
 
 end
+end Stacks

@@ -45,6 +45,7 @@ of the target complex `M ⊗^∧_D Ω^*_D` of the tag.  The transition maps are
 * [Stacks Project, Equation 60.17.3, Tag 07JF](https://stacks.math.columbia.edu/tag/07JF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -54,7 +55,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory DividedPowers
+open _root_.CategoryTheory _root_.DividedPowers
 
 universe u v w
 
@@ -162,3 +163,4 @@ end Envelope
 end Crystalline
 
 end
+end Stacks

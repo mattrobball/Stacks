@@ -72,17 +72,17 @@ variable {A : Type u} [Category.{v} A] [Abelian A]
 vanishes one degree lower.** If `K` is a derived limit of `F : ℕᵒᵖ ⥤ D(A)`, every `Hʳ(Fₙ)`
 vanishes and the Milnor difference of the system `n ↦ Hʳ⁻¹(Fₙ)` is an epimorphism, then
 `Hʳ(K) = 0`. -/
-theorem isZero_homology_of_isDerivedLimit (F : ℕᵒᵖ ⥤ DerivedCategory A)
-    [HasProduct fun n : ℕ => F.obj ⟨n⟩] (K : DerivedCategory A) (hK : IsDerivedLimit F K)
+theorem _root_.Stacks.DerivedCategory.isZero_homology_of_isDerivedLimit (F : ℕᵒᵖ ⥤ DerivedCategory A)
+    [HasProduct fun n : ℕ => F.obj ⟨n⟩] (K : DerivedCategory A) (hK : Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit F K)
     (r : ℤ)
     (h₁ : Epi (Stacks.InverseSystem.milnorDifference
       (fun n : ℕ => (homologyFunctor A (r - 1)).obj (F.obj ⟨n⟩))
       (fun n : ℕ => (homologyFunctor A (r - 1)).map (F.map (homOfLE (Nat.le_succ n)).op))))
     (h₂ : ∀ n : ℕ, IsZero ((homologyFunctor A r).obj (F.obj ⟨n⟩))) :
     IsZero ((homologyFunctor A r).obj K) := by
-  obtain ⟨_, _, _, hr⟩ := isDerivedLimit_homology_shortExact F K hK
+  obtain ⟨_, _, _, hr⟩ := Stacks.DerivedCategory.isDerivedLimit_homology_shortExact F K hK
   obtain ⟨_, _, _, _, _, _, _, hSE⟩ := hr r
-  exact isZero_X₂_of_shortExact hSE (@isZero_cokernel_of_epi _ _ _ _ _ _ h₁ _)
-    (isZero_limit_of_forall_isZero _ fun n => h₂ n.unop)
+  exact Stacks.CategoryTheory.Limits.isZero_X₂_of_shortExact hSE (@isZero_cokernel_of_epi _ _ _ _ _ _ h₁ _)
+    (Stacks.CategoryTheory.Limits.isZero_limit_of_forall_isZero _ fun n => h₂ n.unop)
 
 end DerivedCategory

@@ -34,9 +34,10 @@ section ring because it is satisfied on every chart. `L` is ample, of degree thr
 given by the three sections. Finally `projOf C` is smooth, being isomorphic to `X`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.Opposite
 open Stacks.GradedSections (powSections sectionRing)
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.Divisors
@@ -64,13 +65,14 @@ attribute [local implicit_reducible] Stacks.TensorPowers.natTensorPow
 attribute [local instance] Stacks.AlgebraicGeometry.ProjectiveSpaceGeneratingSections.sectionAlgebra
 
 namespace AlgebraicGeometry.GenusOne
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
-  [IsProper (X ↘ Spec (.of k))] [SmoothOfRelativeDimension 1 (X ↘ Spec (.of k))]
-  (h0 : Module.finrank k (structureSheafCohomology (X ↘ Spec (.of k)) 0) = 1)
-  (hg : genus (X ↘ Spec (.of k)) = 1) (p : Spec (.of k) ⟶ X) (hp : p ≫ (X ↘ Spec (.of k)) = 𝟙 _)
-  [IsEffectiveCartierDivisor (Scheme.IdealSheafData.vanishingIdeal
-    (⟨{point p}, isClosed_point (X ↘ Spec (.of k)) p hp⟩ : Closeds X) ^ 1)]
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} [X.Over (AlgebraicGeometry.Spec (.of k))]
+  [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.SmoothOfRelativeDimension 1 (X ↘ AlgebraicGeometry.Spec (.of k))]
+  (h0 : Module.finrank k (structureSheafCohomology (X ↘ AlgebraicGeometry.Spec (.of k)) 0) = 1)
+  (hg : genus (X ↘ AlgebraicGeometry.Spec (.of k)) = 1) (p : AlgebraicGeometry.Spec (.of k) ⟶ X) (hp : p ≫ (X ↘ AlgebraicGeometry.Spec (.of k)) = 𝟙 _)
+  [IsEffectiveCartierDivisor (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+    (⟨{point p}, isClosed_point (X ↘ AlgebraicGeometry.Spec (.of k)) p hp⟩ : Closeds X) ^ 1)]
 
 /-- The three sections `s x, y, s³` of `𝒪_X(p)^{⊗ 3}`. -/
 abbrev cubeSections (x : Γ(natTensorPow (pointDivisorSheaf p hp 1) 2, ⊤))
@@ -89,11 +91,11 @@ theorem isIso_cubicHomOfSections {x : Γ(natTensorPow (pointDivisorSheaf p hp 1)
     {y : Γ(natTensorPow (pointDivisorSheaf p hp 1) 3, ⊤)}
     (hy : ∀ t : Γ(natTensorPow (pointDivisorSheaf p hp 1) 2, ⊤),
       mulSections _ (pointSectionOne p hp) t ≠ y)
-    (C : WeierstrassCurve k) (hrel : SatisfiesCubic C (X ↘ Spec (.of k)) (cubeSections p hp x y))
+    (C : WeierstrassCurve k) (hrel : SatisfiesCubic C (X ↘ AlgebraicGeometry.Spec (.of k)) (cubeSections p hp x y))
     (hcov : IsOpenCover (nvCover (cubeSections p hp x y))) :
     IsIso (cubicHomOfSections hrel hcov) ∧ IsUnit C.Δ := by
-  have := isIntegral (X ↘ Spec (.of k)) h0
-  have := isDiscreteValuationRing_stalk (X ↘ Spec (.of k)) h0 p hp
+  have := isIntegral (X ↘ AlgebraicGeometry.Spec (.of k)) h0
+  have := isDiscreteValuationRing_stalk (X ↘ AlgebraicGeometry.Spec (.of k)) h0 p hp
   have := nontrivial_sectionRing h0 (natTensorPow (pointDivisorSheaf p hp 1) 3)
   set D := cubeData h0 hg p hp with hD
   have hmem : ∀ j, degOneElt _ (cubeSections p hp x y j) ∈
@@ -153,23 +155,24 @@ theorem isIso_cubicHomOfSections {x : Γ(natTensorPow (pointDivisorSheaf p hp 1)
     exact ⟨_, rfl⟩
   -- the isomorphism
   have hL := isAmple_cube h0 p hp
-  have hUC : UniversallyClosed X.toSpecΓ :=
-    Stacks.SectionRingProjMorphism.ToSpecZero.universallyClosed_toSpecΓ (X ↘ Spec (.of k))
+  have hUC : AlgebraicGeometry.UniversallyClosed X.toSpecΓ :=
+    Stacks.SectionRingProjMorphism.ToSpecZero.universallyClosed_toSpecΓ (X ↘ AlgebraicGeometry.Spec (.of k))
   have hiso := isIso_weierstrassModelHom _ k hL C _ hker hv hsurj hUC
   rw [weierstrassModelHom_eq_cubicHomOfSections k hL hker hv hsurj hrel hcov] at hiso
   refine ⟨hiso, ?_⟩
-  have : Smooth (X ↘ Spec (.of k)) := SmoothOfRelativeDimension.smooth 1 _
-  have hproj : projectionOf C = inv (cubicHomOfSections hrel hcov) ≫ (X ↘ Spec (.of k)) :=
+  have : AlgebraicGeometry.Smooth (X ↘ AlgebraicGeometry.Spec (.of k)) := AlgebraicGeometry.SmoothOfRelativeDimension.smooth 1 _
+  have hproj : projectionOf C = inv (cubicHomOfSections hrel hcov) ≫ (X ↘ AlgebraicGeometry.Spec (.of k)) :=
     (IsIso.eq_inv_comp _).mpr (cubicHomOfSections_projectionOf hrel hcov)
-  have : Smooth (projectionOf C) := by rw [hproj]; infer_instance
+  have : AlgebraicGeometry.Smooth (projectionOf C) := by rw [hproj]; infer_instance
   exact isUnit_Δ_of_smooth C this
 
 end AlgebraicGeometry.GenusOne
 
 namespace AlgebraicGeometry.ModuliEllipticCurves.PointedFamily
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] (F : PointedFamily (Spec (.of k))) [IsProper F.map]
-  [SmoothOfRelativeDimension 1 F.map]
+variable {k : Type u} [Field k] (F : PointedFamily (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper F.map]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 F.map]
   (h0 : Module.finrank k (structureSheafCohomology F.map 0) = 1) (h1 : genus F.map = 1)
 
 include h0 h1 in
@@ -177,11 +180,11 @@ include h0 h1 in
 module `L` equal to `𝒪(0(Spec k))` with `s` its canonical section, and `x, y` sections of
 `L^{⊗ 2}`, `L^{⊗ 3}` not divisible by `s`; and the discriminant of the cubic is a unit. -/
 theorem isIso_cubicHomOfSections_of_eq
-    [IsEffectiveCartierDivisor (Scheme.IdealSheafData.vanishingIdeal
+    [IsEffectiveCartierDivisor (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{GenusOne.point F.zero}, GenusOne.isClosed_point F.map F.zero F.zero_map⟩ :
         Closeds F.total) ^ 1)]
     (L : F.total.Modules) [Stacks.Ample.IsInvertibleModule F.total L]
-    (hL : L = modulesInvertibleSheaf (Scheme.IdealSheafData.vanishingIdeal
+    (hL : L = modulesInvertibleSheaf (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{GenusOne.point F.zero}, GenusOne.isClosed_point F.map F.zero F.zero_map⟩ :
         Closeds F.total) ^ 1))
     (σ : Γ(natTensorPow L 1, ⊤)) (hσ : HEq σ (globalSection F.total _
@@ -196,9 +199,9 @@ theorem isIso_cubicHomOfSections_of_eq
     IsIso (cubicHomOfSections hrel hcov) ∧ IsUnit C.Δ := by
   subst hL
   obtain rfl := eq_of_heq hσ
-  let : F.total.Over (Spec (.of k)) := ⟨F.map⟩
-  have : IsProper (F.total ↘ Spec (.of k)) := ‹IsProper F.map›
-  have : SmoothOfRelativeDimension 1 (F.total ↘ Spec (.of k)) := ‹_›
+  let : F.total.Over (AlgebraicGeometry.Spec (.of k)) := ⟨F.map⟩
+  have : AlgebraicGeometry.IsProper (F.total ↘ AlgebraicGeometry.Spec (.of k)) := ‹AlgebraicGeometry.IsProper F.map›
+  have : AlgebraicGeometry.SmoothOfRelativeDimension 1 (F.total ↘ AlgebraicGeometry.Spec (.of k)) := ‹_›
   exact GenusOne.isIso_cubicHomOfSections h0 h1 F.zero F.zero_map
     (fun t ht => hx ⟨t, ht⟩) (fun t ht => hy ⟨t, ht⟩) C hrel hcov
 
@@ -217,9 +220,9 @@ theorem isIso_cubicHomOfSections {x : Γ(natTensorPow F.zeroSheaf 2, ⊤)}
     (hcov : IsOpenCover (nvCover (![mulSections F.zeroSheaf F.zeroSection x, y,
       cube F.zeroSheaf F.zeroSection] : Fin 3 → Γ(natTensorPow F.zeroSheaf 3, ⊤)))) :
     IsIso (cubicHomOfSections hrel hcov) ∧ IsUnit C.Δ := by
-  let : F.total.Over (Spec (.of k)) := ⟨F.map⟩
-  have : IsProper (F.total ↘ Spec (.of k)) := ‹IsProper F.map›
-  have : SmoothOfRelativeDimension 1 (F.total ↘ Spec (.of k)) := ‹_›
+  let : F.total.Over (AlgebraicGeometry.Spec (.of k)) := ⟨F.map⟩
+  have : AlgebraicGeometry.IsProper (F.total ↘ AlgebraicGeometry.Spec (.of k)) := ‹AlgebraicGeometry.IsProper F.map›
+  have : AlgebraicGeometry.SmoothOfRelativeDimension 1 (F.total ↘ AlgebraicGeometry.Spec (.of k)) := ‹_›
   have := GenusOne.isEffectiveCartierDivisor_pow F.map h0 F.zero F.zero_map 1
   exact F.isIso_cubicHomOfSections_of_eq h0 h1 F.zeroSheaf
     (congrArg invertibleSheaf' F.zeroDivisor_eq_pointDivisor) F.zeroSection
@@ -235,3 +238,4 @@ theorem isIso_cubicHomOfSections {x : Γ(natTensorPow F.zeroSheaf 2, ⊤)}
 end AlgebraicGeometry.ModuliEllipticCurves.PointedFamily
 
 end
+end Stacks

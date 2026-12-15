@@ -26,13 +26,15 @@ the geometric point used by the comparison of étale and Galois cohomology.
 * [Stacks Project, Tag 03QU](https://stacks.math.columbia.edu/tag/03QU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Module
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Module
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Torsion
 
@@ -48,16 +50,16 @@ theorem subsingleton_sheafH_spec_of_kummer (K : Type u) [Field K] {ℓ : ℕ} (h
     (hgen : ∀ a : K, a ≠ 0 → ∃ (i : ℕ) (b : K), a = π ^ i * b ^ ℓ)
     (hdeg : ∀ (M : Type u) [Field M] [Algebra K M] [FiniteDimensional K M]
       [Algebra.IsSeparable K M], ∃ k, finrank K M = ℓ ^ k)
-    (F : Sheaf (Spec (.of K)).smallEtaleTopology AddCommGrpCat.{u + 1})
-    (hF : torsionSheafProperty (Spec (.of K)).smallEtaleTopology F) (q : ℕ) (hq : 2 ≤ q) :
-    letI := hasExt_smallEtaleSheaf_objectUniverse (Spec (.of K))
+    (F : Sheaf (AlgebraicGeometry.Spec (.of K)).smallEtaleTopology AddCommGrpCat.{u + 1})
+    (hF : torsionSheafProperty (AlgebraicGeometry.Spec (.of K)).smallEtaleTopology F) (q : ℕ) (hq : 2 ≤ q) :
+    letI := hasExt_smallEtaleSheaf_objectUniverse (AlgebraicGeometry.Spec (.of K))
     Subsingleton (Sheaf.H.{u + 1, u + 1} F q) := by
-  let := hasExt_smallEtaleSheaf_objectUniverse (Spec (.of K))
-  let B := BigEtaleSite.containing (Spec (.of K))
-  have hK : B.Contains (Spec (.of K)) := BigEtaleSite.contains_containing _
+  let := hasExt_smallEtaleSheaf_objectUniverse (AlgebraicGeometry.Spec (.of K))
+  let B := BigEtaleSite.containing (AlgebraicGeometry.Spec (.of K))
+  have hK : B.Contains (AlgebraicGeometry.Spec (.of K)) := BigEtaleSite.contains_containing _
   let sbar := GeometricPoint.ofAlgebraicClosure K
   refine (subsingleton_smallEtaleSheafH_iff_isZero_continuousGroupCohomology B K hK sbar F q).2 ?_
-  set κ := (Spec (CommRingCat.of K)).residueField (sbar.hom default)
+  set κ := (AlgebraicGeometry.Spec (CommRingCat.of K)).residueField (sbar.hom default)
   let e : K ≃+* κ := residueFieldSpecRingEquiv K (sbar.hom default)
   let : Algebra K κ := e.toRingHom.toAlgebra
   let eA : K ≃ₐ[K] κ := AlgEquiv.ofCommutes e (fun _ => rfl)
@@ -83,8 +85,9 @@ theorem subsingleton_sheafH_spec_of_kummer (K : Type u) [Field K] {ℓ : ℕ} (h
   refine Stacks.GroupCohomology.isZero_continuousGroupCohomology_of_torsion hbase q hq _ ?_
   exact fun m => isOfFinAddOrder_iff_nsmul_eq_zero.1
     (isAddTorsion_etaleContinuousGModuleEquivalence_functor_obj B K hK sbar _
-      ((SmallEtale.torsionSheafProperty_toEtaleSite_iff B (Spec (.of K)) hK F).2 hF) m)
+      ((SmallEtale.torsionSheafProperty_toEtaleSite_iff B (AlgebraicGeometry.Spec (.of K)) hK F).2 hF) m)
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -96,7 +96,7 @@ of an additive functor vanish on injective objects, and the source has enough in
 is the half of Stacks 010U that costs nothing. -/
 theorem isUniversal_rightDerivedDeltaFunctor (F : A ⥤ D) [F.Additive] :
     (Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives F).IsUniversal :=
-  DeltaFunctor.isUniversal_of_isZero_injective _
+  CategoryTheory.DeltaFunctor.isUniversal_of_isZero_injective _
     (fun n I _ => F.isZero_rightDerived_obj_injective_succ n I)
 
 variable (Ψ : A ⥤ B) [Ψ.Additive] [PreservesFiniteLimits Ψ] [PreservesFiniteColimits Ψ]
@@ -107,10 +107,10 @@ omit [HasDerivedCategory A] in
 an injective one; its `Ψ`-image is `G`-acyclic by hypothesis, and `G`-acyclicity is the vanishing
 of every higher right derived functor there (Stacks 015C). -/
 theorem effaceable_precomp
-    (hac : ∀ I : A, Injective I → G.rightAcyclic (Ψ.obj I)) :
+    (hac : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (Ψ.obj I))) :
     ((Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives G).precomp
       Ψ).Effaceable :=
-  DeltaFunctor.Effaceable.precomp _ Ψ (fun X =>
+  CategoryTheory.DeltaFunctor.Effaceable.precomp _ Ψ (fun X =>
     ⟨Injective.under X, Injective.ι X, inferInstance, fun n =>
       (Stacks.Cohomology.rightAcyclic_iff_isZero_rightDerived G
           (Ψ.obj (Injective.under X))).1
@@ -119,11 +119,11 @@ theorem effaceable_precomp
 omit [HasDerivedCategory A] in
 /-- **`Ψ ⋙ RⁿG` is a universal δ-functor** (Stacks 010T), by `effaceable_precomp`. -/
 theorem isUniversal_precomp
-    (hac : ∀ I : A, Injective I → G.rightAcyclic (Ψ.obj I)) :
+    (hac : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (Ψ.obj I))) :
     ((Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives G).precomp
       Ψ).IsUniversal :=
   have := effaceable_precomp Ψ G hac
-  DeltaFunctor.isUniversal_of_effaceable _
+  CategoryTheory.DeltaFunctor.isUniversal_of_effaceable _
 
 /-- **The degree-zero comparison**, which involves no choice: in degree zero the right derived
 functors of a left exact functor are that functor, on both sides. -/
@@ -138,35 +138,35 @@ included.
 
 Both sides are universal δ-functors, so Stacks 010U extends `collapseZeroIso` uniquely, and an
 isomorphism of δ-functors is compatible with the connecting morphisms by definition. -/
-def collapseDeltaIso (hac : ∀ I : A, Injective I → G.rightAcyclic (Ψ.obj I)) :
+def collapseDeltaIso (hac : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (Ψ.obj I))) :
     Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives (Ψ ⋙ G) ≅
       (Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives G).precomp Ψ :=
   have := isUniversal_rightDerivedDeltaFunctor (Ψ ⋙ G)
   have := isUniversal_precomp Ψ G hac
-  DeltaFunctor.IsUniversal.isoOfIso (collapseZeroIso Ψ G)
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso (collapseZeroIso Ψ G)
 
 /-- The degree-zero component of the collapse is the canonical comparison. -/
 @[simp]
 theorem collapseDeltaIso_hom_app_zero
-    (hac : ∀ I : A, Injective I → G.rightAcyclic (Ψ.obj I)) :
+    (hac : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (Ψ.obj I))) :
     (collapseDeltaIso Ψ G hac).hom.app 0 = (collapseZeroIso Ψ G).hom := by
   have := isUniversal_rightDerivedDeltaFunctor (Ψ ⋙ G)
   have := isUniversal_precomp Ψ G hac
-  exact DeltaFunctor.IsUniversal.lift_app_zero _ _
+  exact CategoryTheory.DeltaFunctor.IsUniversal.lift_app_zero _ _
 
 /-- The degree-zero component of the inverse collapse is the inverse canonical comparison. -/
 @[simp]
 theorem collapseDeltaIso_inv_app_zero
-    (hac : ∀ I : A, Injective I → G.rightAcyclic (Ψ.obj I)) :
+    (hac : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (Ψ.obj I))) :
     (collapseDeltaIso Ψ G hac).inv.app 0 = (collapseZeroIso Ψ G).inv := by
   have := isUniversal_rightDerivedDeltaFunctor (Ψ ⋙ G)
   have := isUniversal_precomp Ψ G hac
-  exact DeltaFunctor.IsUniversal.lift_app_zero _ _
+  exact CategoryTheory.DeltaFunctor.IsUniversal.lift_app_zero _ _
 
 /-- **The collapse commutes with the connecting morphisms.**  For a short exact sequence `S` of
 `A`, the connecting morphism of `Rⁿ(Ψ ⋙ G)` at `S` and the connecting morphism of `RⁿG` at the
 image sequence `Ψ(S)` are matched by the comparison. -/
-theorem collapseDeltaIso_comm (hac : ∀ I : A, Injective I → G.rightAcyclic (Ψ.obj I))
+theorem collapseDeltaIso_comm (hac : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (Ψ.obj I)))
     {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ) :
     ((collapseDeltaIso Ψ G hac).hom.app n).app S.X₃ ≫
         (Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives G).δ
@@ -178,7 +178,7 @@ theorem collapseDeltaIso_comm (hac : ∀ I : A, Injective I → G.rightAcyclic (
 /-- **The inverse collapse commutes with the connecting morphisms.**  This is the direction a
 consumer wants: it has a comparison *into* `Rⁿ(Ψ ⋙ G)` out of `RⁿG(Ψ −)`, and this says that
 comparison is δ-compatible. -/
-theorem collapseDeltaIso_inv_comm (hac : ∀ I : A, Injective I → G.rightAcyclic (Ψ.obj I))
+theorem collapseDeltaIso_inv_comm (hac : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (Ψ.obj I)))
     {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ) :
     ((collapseDeltaIso Ψ G hac).inv.app n).app S.X₃ ≫
         (Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives (Ψ ⋙ G)).δ hS n =
@@ -189,12 +189,12 @@ theorem collapseDeltaIso_inv_comm (hac : ∀ I : A, Injective I → G.rightAcycl
 
 /-- **The collapse is the unique isomorphism of δ-functors extending the degree-zero
 comparison** (Stacks 010U, uniqueness). -/
-theorem collapseDeltaIso_unique (hac : ∀ I : A, Injective I → G.rightAcyclic (Ψ.obj I))
+theorem collapseDeltaIso_unique (hac : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (Ψ.obj I)))
     (α : Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives (Ψ ⋙ G) ≅
       (Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives G).precomp Ψ)
     (hα : α.hom.app 0 = (collapseZeroIso Ψ G).hom) : α = collapseDeltaIso Ψ G hac := by
   have := isUniversal_rightDerivedDeltaFunctor (Ψ ⋙ G)
-  exact DeltaFunctor.IsUniversal.iso_ext
+  exact CategoryTheory.DeltaFunctor.IsUniversal.iso_ext
     (hα.trans (collapseDeltaIso_hom_app_zero Ψ G hac).symm)
 
 end Stacks.Cohomology.DeltaAcyclicCollapse

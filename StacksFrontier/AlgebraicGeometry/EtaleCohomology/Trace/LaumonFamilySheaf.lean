@@ -39,7 +39,7 @@ sheaf `G` of Laumon's degeneration argument in
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale Polynomial
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Polynomial
 
 universe u
 
@@ -49,13 +49,13 @@ section Continuity
 
 variable (k : Type u) [Field k] [Fintype k] (A : Type u) [CommRing A] [Algebra k A] (g : A)
   [ConnectedSpace (Spec (.of A))] {ℓ : ℕ} [Fact ℓ.Prime] {E : Type} [Field E] [Algebra ℚ_[ℓ] E]
-  {d : ℕ} (b : Module.Basis (Fin d) ℚ_[ℓ] E) (ψ : AddChar k E) (x : GeometricPoint (Spec (.of A)))
-  (p₀ : (finiteEtaleFiberFunctor x).obj (Stacks.ArtinSchreier.cover k A g)) {m : ℕ}
+  {d : ℕ} (b : Module.Basis (Fin d) ℚ_[ℓ] E) (ψ : AddChar k E) (x : AlgebraicGeometry.GeometricPoint (Spec (.of A)))
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (Stacks.ArtinSchreier.cover k A g)) {m : ℕ}
 
 /-- **The twist of a continuous `Res_b σ` by an Artin–Schreier character is continuous**: the
 character factors through the finite discrete group `k`. -/
 public theorem continuous_restrictScalarsRep_characterTwist_artinSchreierCharacter
-    (σ : EtaleFundamentalGroup (Spec (.of A)) x →* GL (Fin m) E)
+    (σ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of A)) x →* GL (Fin m) E)
     (hσ : Continuous (restrictScalarsRep b σ)) :
     Continuous (restrictScalarsRep b (characterTwist σ
       (Stacks.ArtinSchreier.artinSchreierCharacter k A g ψ x p₀))) := by
@@ -103,13 +103,13 @@ end Kernel
 
 section Family
 
-variable (k' : Type u) [Field k'] [Fintype k'] (B : BigEtaleSite.{u})
-  (hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
-  (hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
+variable (k' : Type u) [Field k'] [Fintype k'] (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
+  (hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
   {ℓ : ℕ} [Fact ℓ.Prime] {E : Type} [Field E] [Algebra ℚ_[ℓ] E] {d : ℕ}
   (b : Module.Basis (Fin d) ℚ_[ℓ] E) (ψ' : AddChar k' E) (n₀ : ℕ) (c : k')
-  (z : GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
-  (p₀ : (finiteEtaleFiberFunctor z).obj
+  (z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor z).obj
     (Stacks.ArtinSchreier.cover k' (Polynomial (Polynomial k')) (laumonKernel k' n₀ c))) {m : ℕ}
 
 /-- The first projection `pr₁ : Spec k'[x][t] → Spec k'[x]`: `Spec` of the coefficient
@@ -140,39 +140,39 @@ public theorem laumonFamilyPr₁_ne_laumonFamilyPr₂ : laumonFamilyPr₁ k' ≠
 /-- **The representation of the family sheaf**: `pr₁^* σ₁` twisted by the Artin–Schreier
 character `ψ'(-χ_g)` of the kernel `g = t (xⁿ⁰ + c x)`. -/
 public def laumonFamilyRep
-    (σ₁ : EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
+    (σ₁ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
       GL (Fin m) E) :
-    EtaleFundamentalGroup (Spec (.of (Polynomial (Polynomial k')))) z →* GL (Fin m) E :=
-  characterTwist (σ₁.comp (etaleFundamentalGroupMap (laumonFamilyPr₁ k') z).toMonoidHom)
+    AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial (Polynomial k')))) z →* GL (Fin m) E :=
+  characterTwist (σ₁.comp (AlgebraicGeometry.etaleFundamentalGroupMap (laumonFamilyPr₁ k') z).toMonoidHom)
     (Stacks.ArtinSchreier.artinSchreierCharacter k' (Polynomial (Polynomial k'))
       (laumonKernel k' n₀ c) ψ' z p₀)
 
 /-- If `Res_b σ₁` is continuous, then so is `Res_b` of the family representation
 `Stacks.EtaleCohomology.laumonFamilyRep`. -/
 public theorem continuous_restrictScalarsRep_laumonFamilyRep
-    (σ₁ : EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
+    (σ₁ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
       GL (Fin m) E) (hσ₁ : Continuous (restrictScalarsRep b σ₁)) :
     Continuous (restrictScalarsRep b (laumonFamilyRep k' ψ' n₀ c z p₀ σ₁)) :=
   continuous_restrictScalarsRep_characterTwist_artinSchreierCharacter k'
     (Polynomial (Polynomial k')) (laumonKernel k' n₀ c) b ψ' z p₀ _
-    (hσ₁.comp (etaleFundamentalGroupMap (laumonFamilyPr₁ k') z).continuous)
+    (hσ₁.comp (AlgebraicGeometry.etaleFundamentalGroupMap (laumonFamilyPr₁ k') z).continuous)
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- **The family sheaf `pr₁^*ℱ_{σ₁} ⊗ L_ψ'(t (xⁿ⁰ + c x))` on `Spec k'[x][t]`**, with the action of
 the integral part of `E`: `ℱ_{Res_b K}` for the twisted representation `K`
 (`Stacks.EtaleCohomology.laumonFamilyRep`). -/
 public def laumonFamilySheaf
-    (σ₁ : EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
+    (σ₁ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
       GL (Fin m) E) (hσ₁ : Continuous (restrictScalarsRep b σ₁)) :=
   restrictScalarsRepCoefficientSheaf B
     (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS)
@@ -224,9 +224,9 @@ the integral part of `E`
 (`Stacks.EtaleCohomology.LAdicSheaf.CoefficientSheaf.higherDirectImageShriek`),
 for a compactification `jg` of `pr₂`. -/
 public def laumonFamilyHigherDirectImage
-    (σ₁ : EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
+    (σ₁ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
       GL (Fin m) E) (hσ₁ : Continuous (restrictScalarsRep b σ₁))
-    (jg : CompactificationOf (Over.mk (B.inclusion.map (laumonFamilyProjection k' B hS hL)))) :=
+    (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map (laumonFamilyProjection k' B hS hL)))) :=
   (laumonFamilySheaf k' B hS b ψ' n₀ c z p₀ σ₁ hσ₁).higherDirectImageShriek B ℓ
     (laumonFamilyProjection k' B hS hL) jg 1
 

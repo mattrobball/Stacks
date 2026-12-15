@@ -54,15 +54,17 @@ over `X` to goodness over `Y` is the equivalence
 * [Stacks Project, Tag 0806](https://stacks.math.columbia.edu/tag/0806)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u d
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 namespace AffineChart
 
@@ -71,7 +73,7 @@ variable {S : ComplexAndDivisorSituation.{u, d}}
 /-- **The inverse image of the centre of the blowup of a chart is the product of the inverse
 images of the determinantal ideals.**  Taking inverse images of ideal sheaves is multiplicative,
 by `Stacks.IdealSheaf.comap_finset_prod`. -/
-theorem comap_blowupCentreIdealSheaf_eq_prod (C : AffineChart S) {Z : Scheme.{u}}
+theorem comap_blowupCentreIdealSheaf_eq_prod (C : AffineChart S) {Z : AlgebraicGeometry.Scheme.{u}}
     (g : Z ⟶ (C.U : S.X.Opens).toScheme) :
     C.blowupCentreIdealSheaf.comap g
       = ∏ i ∈ C.complex.bounded.toFinset, (C.determinantalIdealSheaf i).comap g := by
@@ -82,7 +84,7 @@ on the blowup of the inverse image of the centre.**  The inverse image of the wh
 exceptional divisor of that blowup, hence an effective Cartier divisor by Stacks tag 02OS, and a
 factor of an effective Cartier divisor is one by Stacks tag 07ZV. -/
 theorem isEffectiveCartierDivisor_comap_comap_determinantalIdealSheaf (C : AffineChart S)
-    {Z : Scheme.{u}} (g : Z ⟶ (C.U : S.X.Opens).toScheme) {i : ℤ}
+    {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ (C.U : S.X.Opens).toScheme) {i : ℤ}
     (hi : i ∈ C.complex.bounded.toFinset) :
     Stacks.Divisors.IsEffectiveCartierDivisor
       (((C.determinantalIdealSheaf i).comap g).comap
@@ -96,7 +98,7 @@ theorem isEffectiveCartierDivisor_comap_comap_determinantalIdealSheaf (C : Affin
 /-- **The blowing up of `h⁻¹(U)` in the inverse image of the centre of the chart**, read as a
 morphism to `Y`.  This is what the morphism `c` of Stacks tag 0GTY for the pulled-back triple
 restricts to over `h⁻¹(U)`. -/
-def pullbackChartBlowupToBase (C : AffineChart S) {Y : Scheme.{u}} (h : Y ⟶ S.X) :
+def pullbackChartBlowupToBase (C : AffineChart S) {Y : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ S.X) :
     AlgebraicGeometry.blowUp
         (C.blowupCentreIdealSheaf.comap (h ∣_ (C.U : S.X.Opens))) ⟶ Y :=
   AlgebraicGeometry.blowUpToBase
@@ -114,7 +116,7 @@ property of blowing up: a morphism to `h⁻¹(U)` that is good for the pulled-ba
 composing with `h`, good for `(X, D, M)`, and along such a morphism the inverse image of the
 centre is an effective Cartier divisor by
 `AffineChart.isEffectiveCartierDivisor_comap_blowupCentreIdealSheaf`. -/
-theorem isGoodBlowupOver_pullbackChartBlowupToBase (C : AffineChart S) {Y : Scheme.{u}}
+theorem isGoodBlowupOver_pullbackChartBlowupToBase (C : AffineChart S) {Y : AlgebraicGeometry.Scheme.{u}}
     (h : Y ⟶ S.X) (hD : Stacks.Divisors.IsPullbackDefined h S.D) :
     (S.pullback h hD).IsGoodBlowupOver (h ⁻¹ᵁ (C.U : S.X.Opens))
       (C.pullbackChartBlowupToBase h) := by
@@ -122,22 +124,22 @@ theorem isGoodBlowupOver_pullbackChartBlowupToBase (C : AffineChart S) {Y : Sche
       ((S.D.comap h).comap (h ⁻¹ᵁ (C.U : S.X.Opens)).ι) :=
     Stacks.Divisors.isPullbackDefined_of_flat (h ⁻¹ᵁ (C.U : S.X.Opens)).ι (S.D.comap h) hD
   -- composing with the restriction of `h` and the inclusion of the chart
-  have hq : ∀ {T : Scheme.{u}} (x : T ⟶ (h ⁻¹ᵁ (C.U : S.X.Opens)).toScheme),
+  have hq : ∀ {T : AlgebraicGeometry.Scheme.{u}} (x : T ⟶ (h ⁻¹ᵁ (C.U : S.X.Opens)).toScheme),
       (x ≫ (h ∣_ (C.U : S.X.Opens))) ≫ (C.U : S.X.Opens).ι =
         (x ≫ (h ⁻¹ᵁ (C.U : S.X.Opens)).ι) ≫ h :=
-    fun x => by rw [Category.assoc, Category.assoc, morphismRestrict_ι]
+    fun x => by rw [Category.assoc, Category.assoc, AlgebraicGeometry.morphismRestrict_ι]
   have hp : Stacks.Divisors.IsPullbackDefined (C.pullbackChartBlowupToBase h) (S.D.comap h) := by
     change Stacks.Divisors.IsEffectiveCartierDivisor
       ((S.D.comap h).comap (C.pullbackChartBlowupToBase h))
-    rw [pullbackChartBlowupToBase, Scheme.IdealSheafData.comap_comp]
+    rw [pullbackChartBlowupToBase, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp]
     exact isPullbackDefined_blowUpToBase _ _ hιD
   have hgoodX : S.IsGoodOver (C.pullbackChartBlowupToBase h ≫ h) := by
     rw [pullbackChartBlowupToBase, ← hq]
     refine C.isGoodOver_comp_ι _ (by
       change Stacks.Divisors.IsEffectiveCartierDivisor (S.D.comap _)
-      rw [hq, Scheme.IdealSheafData.comap_comp]
+      rw [hq, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp]
       exact hp) fun i hi => ?_
-    rw [Scheme.IdealSheafData.comap_comp]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.comap_comp]
     exact C.isEffectiveCartierDivisor_comap_comap_determinantalIdealSheaf
       (h ∣_ (C.U : S.X.Opens)) hi
   refine ⟨?_, ⟨hp, (S.isGoodOver_comp h hD (C.pullbackChartBlowupToBase h) hp).mp hgoodX⟩,
@@ -146,18 +148,18 @@ theorem isGoodBlowupOver_pullbackChartBlowupToBase (C : AffineChart S) {Y : Sche
     exact ((AlgebraicGeometry.blowUpToBase
       (C.blowupCentreIdealSheaf.comap (h ∣_ (C.U : S.X.Opens)))).base z).property
   · -- the universal property
-    have hfac : IsOpenImmersion.lift (h ⁻¹ᵁ (C.U : S.X.Opens)).ι t
+    have hfac : AlgebraicGeometry.IsOpenImmersion.lift (h ⁻¹ᵁ (C.U : S.X.Opens)).ι t
         (range_subset_range_ι ht) ≫ (h ⁻¹ᵁ (C.U : S.X.Opens)).ι = t :=
-      IsOpenImmersion.lift_fac _ _ _
-    have hgoodt : S.IsGoodOver ((IsOpenImmersion.lift (h ⁻¹ᵁ (C.U : S.X.Opens)).ι t
+      AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+    have hgoodt : S.IsGoodOver ((AlgebraicGeometry.IsOpenImmersion.lift (h ⁻¹ᵁ (C.U : S.X.Opens)).ι t
         (range_subset_range_ι ht) ≫ (h ∣_ (C.U : S.X.Opens))) ≫ (C.U : S.X.Opens).ι) := by
       rw [hq, hfac]
       exact (S.isGoodOver_comp h hD t hgood.pullbackDefined).mpr hgood.isGoodTriple
     obtain ⟨k, hk, huniq⟩ := existsUnique_lift_blowUpToBase
       (C.blowupCentreIdealSheaf.comap (h ∣_ (C.U : S.X.Opens)))
-      (IsOpenImmersion.lift (h ⁻¹ᵁ (C.U : S.X.Opens)).ι t (range_subset_range_ι ht))
+      (AlgebraicGeometry.IsOpenImmersion.lift (h ⁻¹ᵁ (C.U : S.X.Opens)).ι t (range_subset_range_ι ht))
       (by
-        rw [← Scheme.IdealSheafData.comap_comp]
+        rw [← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp]
         exact C.isEffectiveCartierDivisor_comap_blowupCentreIdealSheaf _ hgoodt)
     refine ⟨k, ?_, fun l hl => huniq l ((cancel_mono (h ⁻¹ᵁ (C.U : S.X.Opens)).ι).mp
       (by rw [Category.assoc, hfac]; exact hl))⟩
@@ -179,7 +181,7 @@ restriction of the morphism `c` of tag 0GTY for the pulled-back triple is identi
 one isomorphism over `h⁻¹(U)`, with the strict transform of `h⁻¹(U)` with respect to the \
 restriction of `b` over `U`, which is the blowing up of `U` in the product of the determinantal \
 ideals of the chart"]
-theorem existsUnique_iso_strictTransform (C : AffineChart S) {Y : Scheme.{u}} (h : Y ⟶ S.X)
+theorem existsUnique_iso_strictTransform (C : AffineChart S) {Y : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ S.X)
     (hD : Stacks.Divisors.IsPullbackDefined h S.D) :
     ∃! e : ((S.pullback h hD).goodBlowupToBase ⁻¹ᵁ
         (h ⁻¹ᵁ (C.U : S.X.Opens))).toScheme ≅
@@ -212,10 +214,10 @@ theorem existsUnique_iso_strictTransform (C : AffineChart S) {Y : Scheme.{u}} (h
     rw [pullbackChartBlowupToBase]
     refine ⟨fun he => ?_, fun he => ?_⟩
     · rw [← Category.assoc, he]
-      exact morphismRestrict_ι _ _
+      exact AlgebraicGeometry.morphismRestrict_ι _ _
     · refine (cancel_mono (h ⁻¹ᵁ (C.U : S.X.Opens)).ι).mp ?_
       rw [Category.assoc, he]
-      exact (morphismRestrict_ι _ _).symm
+      exact (AlgebraicGeometry.morphismRestrict_ι _ _).symm
   refine ⟨β ≪≫ ((Over.forget _).mapIso α).symm, ?_, fun e he => ?_⟩
   · change (β.hom ≫ α.inv.left) ≫ _ = _
     rw [Category.assoc]
@@ -234,3 +236,4 @@ end AffineChart
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

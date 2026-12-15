@@ -47,11 +47,13 @@ is what turns the factorization of tag `0356` into a unique factorization.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 01J3 "canonical construction"
   AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
@@ -66,22 +68,23 @@ add_to_stacks 01J3 "reducedness"
   AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal
 
 namespace Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 /-- A reduced closed subscheme structure on a closed subset is its vanishing-ideal structure. -/
 @[stacks 01J3 "uniqueness", ega "I 5.1.2" "uniqueness", ega "I 5.2.1" "closed case, uniqueness"]
-theorem eq_vanishingIdeal_of_isReduced_subscheme {X : Scheme.{u}}
+theorem eq_vanishingIdeal_of_isReduced_subscheme {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (T : Closeds X) (hT : I.support = T)
-    [IsReduced I.subscheme] : I = Scheme.IdealSheafData.vanishingIdeal T := by
-  rw [← hT, vanishingIdeal_support]
-  apply Scheme.IdealSheafData.ext
+    [AlgebraicGeometry.IsReduced I.subscheme] : I = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T := by
+  rw [← hT, AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_support]
+  apply AlgebraicGeometry.Scheme.IdealSheafData.ext
   funext U
   change I.ideal U = (I.ideal U).radical
   let V : I.subscheme.Opens := I.subschemeι ⁻¹ᵁ U.val
-  have hVaff : IsAffineOpen V := IsAffineOpen.preimage U.property I.subschemeι
-  have : IsReduced (V : Scheme) := isReduced_of_isOpenImmersion V.ι
+  have hVaff : AlgebraicGeometry.IsAffineOpen V := AlgebraicGeometry.IsAffineOpen.preimage U.property I.subschemeι
+  have : AlgebraicGeometry.IsReduced (V : AlgebraicGeometry.Scheme) := AlgebraicGeometry.isReduced_of_isOpenImmersion V.ι
   have : _root_.IsReduced Γ(I.subscheme, V) :=
-    (affine_isReduced_iff (.of Γ(I.subscheme, V))).mp
-      (isReduced_of_isOpenImmersion hVaff.isoSpec.inv)
+    (AlgebraicGeometry.affine_isReduced_iff (.of Γ(I.subscheme, V))).mp
+      (AlgebraicGeometry.isReduced_of_isOpenImmersion hVaff.isoSpec.inv)
   exact ((Ideal.isRadical_iff_quotient_reduced _).2
     (isReduced_of_injective
       (I.subschemeObjIso U).symm.commRingCatIsoToRingEquiv.toRingHom
@@ -92,8 +95,8 @@ set-theoretic image lies in the support of that subscheme. -/
 @[stacks 0356 "factorization criterion",
   ega "I 5.2.2" "more general",
   sga "3 VIB 7.3.0" "factorization criterion", sga "3 VIB 7.1" "partial"]
-theorem exists_lift_subschemeι_iff_range_subset_support {X Y : Scheme.{u}}
-    [IsReduced Y] (I : X.IdealSheafData) (f : Y ⟶ X) :
+theorem exists_lift_subschemeι_iff_range_subset_support {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsReduced Y] (I : X.IdealSheafData) (f : Y ⟶ X) :
     (∃ g : Y ⟶ I.subscheme, g ≫ I.subschemeι = f) ↔
       Set.range f ⊆ (I.support : Set X) := by
   constructor
@@ -103,11 +106,11 @@ theorem exists_lift_subschemeι_iff_range_subset_support {X Y : Scheme.{u}}
     exact ⟨g x, rfl⟩
   · intro h
     have hker : I ≤ f.ker := by
-      apply (le_support_iff_le_vanishingIdeal.mp (Closeds.closure_le.mpr h)).trans
-      simpa only [vanishingIdeal_top, Scheme.nilradical_eq_bot, IdealSheafData.map_bot,
-        Closeds.coe_top, Set.image_univ] using (map_vanishingIdeal f (⊤ : Closeds Y)).symm.le
-    exact ⟨IsClosedImmersion.lift I.subschemeι f (by simpa [I.ker_subschemeι] using hker),
-      IsClosedImmersion.lift_fac I.subschemeι f _⟩
+      apply (AlgebraicGeometry.Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal.mp (Closeds.closure_le.mpr h)).trans
+      simpa only [AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_top, AlgebraicGeometry.Scheme.nilradical_eq_bot, AlgebraicGeometry.Scheme.IdealSheafData.map_bot,
+        Closeds.coe_top, Set.image_univ] using (AlgebraicGeometry.Scheme.IdealSheafData.map_vanishingIdeal f (⊤ : Closeds Y)).symm.le
+    exact ⟨AlgebraicGeometry.IsClosedImmersion.lift I.subschemeι f (by simpa [I.ker_subschemeι] using hker),
+      AlgebraicGeometry.IsClosedImmersion.lift_fac I.subschemeι f _⟩
 
 end Scheme.IdealSheafData
 
@@ -115,7 +118,7 @@ end Scheme.IdealSheafData
 @[stacks 0356 "factorization through the reduction",
   ega "I 5.1.5" "reduced source factors",
   ega "I 4.1.8" "special case"]
-theorem Scheme.existsUnique_lift_nilradical_subschemeι {X Y : Scheme.{u}} [IsReduced Y]
+theorem Scheme.existsUnique_lift_nilradical_subschemeι {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced Y]
     (f : Y ⟶ X) :
     ∃! g : Y ⟶ X.nilradical.subscheme, g ≫ X.nilradical.subschemeι = f := by
   obtain ⟨g, hg⟩ := (Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support
@@ -123,3 +126,4 @@ theorem Scheme.existsUnique_lift_nilradical_subschemeι {X Y : Scheme.{u}} [IsRe
   exact ⟨g, hg, fun g' hg' => (cancel_mono X.nilradical.subschemeι).mp (hg'.trans hg.symm)⟩
 
 end AlgebraicGeometry
+end Stacks

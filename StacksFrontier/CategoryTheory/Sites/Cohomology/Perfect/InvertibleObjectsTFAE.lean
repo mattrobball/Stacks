@@ -48,9 +48,10 @@ complex representing `Q(M^•)` there is carried back the same way.
 * [Stacks Project, Tag 0FPV](https://stacks.math.columbia.edu/tag/0FPV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
 open Stacks.SheafOfModules.DerivedMonoidal
 
 universe u d
@@ -89,10 +90,10 @@ objects of `D(O)`, by the two comparisons of Stacks 0FPT, so
 theorem exists_isPerfectComplex_of_tensorIsoUnit_standard (Mc Nc : Complexes X.O)
     (hMc : KFlat X.O Mc) (hNc : KFlat X.O Nc)
     (γ : DerivedCategory.Q.obj (Mc ⊗ Nc) ≅ DerivedCategory.Q.obj
-      ((CochainComplex.singleFunctor (Mod X.O) 0).obj
+      ((CochainComplex.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.O) 0).obj
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
     (γ' : DerivedCategory.Q.obj (Nc ⊗ Mc) ≅ DerivedCategory.Q.obj
-      ((CochainComplex.singleFunctor (Mod X.O) 0).obj
+      ((CochainComplex.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.O) 0).obj
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))) :
     ∃ E : Complexes X.O, X.IsPerfectComplex E ∧
       Nonempty (DerivedCategory.Q.obj E ≅ DerivedCategory.Q.obj Mc) := by
@@ -108,12 +109,12 @@ end Standard
 
 section AnyModel
 
-variable [hd : HasDerivedCategory.{d} (Mod X.O)]
+variable [hd : HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.O)]
 
 /-- **An invertible object of `D(O)` is perfect.** This is the step of the source's proof of
 `(1) ⟹ (2)` of Stacks 0FPY which concludes, from Stacks 0FPV, that an object with an inverse is
 perfect. It holds for any model of `D(O)`: see the implementation notes. -/
-theorem isPerfect_of_isInvertibleObject (M : DerivedCategory (Mod X.O))
+theorem isPerfect_of_isInvertibleObject (M : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.O))
     (hM : IsInvertibleObject X M) :
     X.IsPerfect M := by
   let := derivedMonoidal X.O
@@ -131,9 +132,9 @@ theorem isPerfect_of_isInvertibleObject (M : DerivedCategory (Mod X.O))
   let γ' := ((symmetricMonoidalDerived X.O).comparison Nc Mc hNc' hMc').symm ≪≫
     tensorIso αN αM ≪≫ H.isoRight ≪≫ (symmetricMonoidalDerived X.O).unitIso
   obtain ⟨E, hE, ⟨eE⟩⟩ := exists_isPerfectComplex_of_tensorIsoUnit_standard Mc Nc hMc' hNc'
-    (qObjIsoOfModel hd (HasDerivedCategory.standard (Mod X.O)) γ)
-    (qObjIsoOfModel hd (HasDerivedCategory.standard (Mod X.O)) γ')
-  exact ⟨E, hE, ⟨qObjIsoOfModel (HasDerivedCategory.standard (Mod X.O)) hd eE ≪≫ αM⟩⟩
+    (qObjIsoOfModel hd (HasDerivedCategory.standard (SheafOfModules.DerivedMonoidal.Mod X.O)) γ)
+    (qObjIsoOfModel hd (HasDerivedCategory.standard (SheafOfModules.DerivedMonoidal.Mod X.O)) γ')
+  exact ⟨E, hE, ⟨qObjIsoOfModel (HasDerivedCategory.standard (SheafOfModules.DerivedMonoidal.Mod X.O)) hd eE ≪≫ αM⟩⟩
 
 /-- **Stacks 0FPY.** Let `(C, O)` be a ringed site and let `M` be an object of `D(O)`. The
 following are equivalent:
@@ -162,7 +163,7 @@ K-flat resolutions of Stacks 06YS, which the library constructs at that universe
 so clause (1) has no meaning off it. The four HasSheafify / WEqualsLocallyBijective instance \
 arguments are the library's standard ones, and Mathlib synthesizes all four for every \
 RingedSite.{u, u, u}"]
-theorem isInvertibleObject_tfae (M : DerivedCategory (Mod X.O)) :
+theorem isInvertibleObject_tfae (M : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.O)) :
     [IsInvertibleObject X M, HasInvertibleModuleDecomposition X M].TFAE ∧
       (IsInvertibleObject X M → X.IsPerfect M) ∧
       (IsLocallyRinged X →
@@ -187,3 +188,4 @@ end AnyModel
 end AlgebraicGeometry.RingedSite.InvertibleDerived
 
 end
+end Stacks

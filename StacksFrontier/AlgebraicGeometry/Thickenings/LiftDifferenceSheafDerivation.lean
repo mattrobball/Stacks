@@ -141,7 +141,7 @@ theorem mapDifferenceApp_mem_coefficients (hi : Function.Surjective i.base)
     (comm_a : i ≫ a' = a ≫ j) (comm_b : i ≫ b' = a ≫ j) (V : Y'.Opens) (x : Γ(Y', V)) :
     ((mapDifferenceApp hi comm_a comm_b V x :
         RingHom.ker (i.appLE (a' ⁻¹ᵁ V) (i ⁻¹ᵁ a' ⁻¹ᵁ V) le_rfl).hom) : Γ(X', a' ⁻¹ᵁ V))
-      ∈ (SheafOfModules.kerSubmodule ((Scheme.Modules.pushforward a').map
+      ∈ (Root.SheafOfModules.kerSubmodule ((Scheme.Modules.pushforward a').map
           (SheafOfModules.unitToPushforwardObjUnit i.toRingCatSheafHom))).obj (op V) :=
   (SheafOfModules.mem_kerSubmodule _ _ _).mpr (app_mapDifferenceApp_eq_zero hi comm_a comm_b V x)
 
@@ -205,7 +205,7 @@ noncomputable def mapDifferenceDerivationData [AlgebraicGeometry.IsClosedImmersi
     (hsq : i.ker ^ 2 = ⊥) (hi : Function.Surjective i.base)
     (comm_a : i ≫ a' = a ≫ j) (comm_b : i ≫ b' = a ≫ j) :
     PresheafOfModulesOfCommRing.Derivation' (mapDifferenceCoefficients i a').val
-      (SheafOfModules.constIntMap Y'.presheaf) where
+      (AlgebraicGeometry.SheafOfModules.constIntMap Y'.presheaf) where
   d {W} := AddMonoidHom.mk'
     (fun x => ⟨_, mapDifferenceApp_mem_coefficients hi comm_a comm_b W.unop x⟩)
     (fun x y => Subtype.ext (by
@@ -223,7 +223,7 @@ noncomputable def mapDifferenceDerivationData [AlgebraicGeometry.IsClosedImmersi
   d_map {W W'} f x :=
     Subtype.ext (mapDifferenceApp_res hi comm_a comm_b f.unop.le x).symm
   d_app {W} r := by
-    refine SheafOfModules.constIntMap_app_eq_zero _ (Subtype.ext ?_) r
+    refine AlgebraicGeometry.SheafOfModules.constIntMap_app_eq_zero _ (Subtype.ext ?_) r
     have h : ((mapDifferenceApp hi comm_a comm_b W.unop 1 :
         RingHom.ker (i.appLE (a' ⁻¹ᵁ W.unop) (i ⁻¹ᵁ a' ⁻¹ᵁ W.unop) le_rfl).hom) :
           Γ(X', a' ⁻¹ᵁ W.unop)) = 0 := by
@@ -247,9 +247,9 @@ noncomputable def mapDifferenceSheafDerivation [AlgebraicGeometry.IsClosedImmers
     (hsq : i.ker ^ 2 = ⊥) (hi : Function.Surjective i.base)
     (comm_a : i ≫ a' = a ≫ j) (comm_b : i ≫ b' = a ≫ j)
     (ha' : a' ≫ q = p) (hb' : b' ≫ q = p) :
-    SheafOfModules.SheafDerivation (inverseImageStructureMap q)
+    AlgebraicGeometry.SheafOfModules.SheafDerivation (AlgebraicGeometry.inverseImageStructureMap q)
       (mapDifferenceCoefficients i a') :=
-  SheafOfModules.ofComorphism q (mapDifferenceDerivationData hsq hi comm_a comm_b)
+  AlgebraicGeometry.SheafOfModules.ofComorphism q (mapDifferenceDerivationData hsq hi comm_a comm_b)
     (fun W r => Subtype.ext (by
       have h : ((mapDifferenceApp hi comm_a comm_b (q ⁻¹ᵁ W) ((q.app W).hom r) :
           RingHom.ker (i.appLE (a' ⁻¹ᵁ q ⁻¹ᵁ W) (i ⁻¹ᵁ a' ⁻¹ᵁ q ⁻¹ᵁ W) le_rfl).hom) :

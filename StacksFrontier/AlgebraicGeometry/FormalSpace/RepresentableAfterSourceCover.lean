@@ -62,15 +62,17 @@ site, so Stacks 0BGR concludes.
 * [Stacks Project, Tag 0BGR](https://stacks.math.columbia.edu/tag/0BGR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The inclusion of an affine open of an object `T` of the site is an open immersion of schemes. -/
 private theorem isOpenImmersion_map_openSubobjectHom (T : BigFppfOver B S hS)
@@ -84,7 +86,7 @@ private theorem isOpenImmersion_map_openSubobjectHom (T : BigFppfOver B S hS)
 theorem ofArrows_pullback_affineOpens_mem {W T : BigFppfOver B S hS} (z : W ⟶ T) :
     Sieve.ofArrows
       (fun a : ((BigFppfOver.toScheme B S hS).obj T).affineOpens ↦
-        pullback (Space.openSubobjectHom B S hS T a.val.ι inferInstance) z)
+        Limits.pullback (Space.openSubobjectHom B S hS T a.val.ι inferInstance) z)
       (fun a ↦ pullback.snd (Space.openSubobjectHom B S hS T a.val.ι inferInstance) z) ∈
       BigFppfOver.topology B S hS W := by
   let A := BigFppfOver.toScheme B S hS
@@ -98,15 +100,15 @@ theorem ofArrows_pullback_affineOpens_mem {W T : BigFppfOver B S hS} (z : W ⟶ 
   refine fppf_ofArrows_mem B S hS _ _ (fun a ↦ by have := hr a; infer_instance)
     (fun a ↦ by have := hr a; infer_instance) fun w ↦ ?_
   obtain ⟨a, ha, hwa, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := A.obj T) (x := A.map z w) (U := ⊤) trivial
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := A.obj T) (x := A.map z w) (U := ⊤) trivial
   let a' : (A.obj T).affineOpens := ⟨a, ha⟩
   have hp : A.map (k a') ⟨A.map z w, hwa⟩ = A.map z w := by
     rw [hk a']
     rfl
-  obtain ⟨y, -, hy⟩ := Scheme.Pullback.exists_preimage_pullback
+  obtain ⟨y, -, hy⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
     (f := A.map (k a')) (g := A.map z) ⟨A.map z w, hwa⟩ w hp
   refine ⟨a', ((IsPullback.of_hasPullback _ z).map A).isoPullback.inv y, ?_⟩
-  rw [← Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact (congrArg (fun φ ↦ φ y)
     ((IsPullback.of_hasPullback (k a') z).map A).isoPullback_inv_snd).trans hy
 
@@ -122,7 +124,7 @@ theorem isAlgebraicSpaceULift_of_etaleFamily
     (ht' : Presheaf.IsLocallySurjective (AlgebraicGeometry.BigFppfOver.topology B S hS) t')
     {I : Type (u + 1)} (Ui : I → AlgebraicGeometry.BigFppfOver B S hS)
     (gi : ∀ i, uliftYoneda.{u + 1}.obj (Ui i) ⟶ X.obj)
-    (hgi : ∀ i, (MorphismProperty.inverseImage (@Etale : MorphismProperty Scheme.{u})
+    (hgi : ∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1} (gi i))
     (hcov : (⨆ i, Presheaf.imageSieve (gi i) (uliftYonedaEquiv t')) ∈
       AlgebraicGeometry.BigFppfOver.topology B S hS U) :
@@ -168,12 +170,12 @@ space, and an atlas of it, composed with the projection to `T ×_Y X`, is relati
 theorem exists_atlas_relative_etale_pullback_fst {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     {T : BigFppfOver B S hS} (ξ : uliftYoneda.{u + 1}.obj T ⟶ Y.obj) {U : FppfSheaf B S hS}
     (a : U ⟶ X) (ha : IsRepresentableEtale B S hS a)
-    (hc : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback ξ (a ≫ f).hom)) :
+    (hc : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback ξ (a ≫ f).hom)) :
     ∃ (Z : BigFppfOver B S hS)
-      (q : uliftYoneda.{u + 1}.obj Z ⟶ pullback (pullback.snd ξ f.hom) a.hom),
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (q : uliftYoneda.{u + 1}.obj Z ⟶ Limits.pullback (pullback.snd ξ f.hom) a.hom),
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1} q ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1} q ∧
       (Space.etaleOnSite B S hS).relative uliftYoneda.{u + 1} (q ≫ pullback.fst _ _) := by
   let PE := Space.etaleOnSite B S hS
@@ -204,34 +206,34 @@ theorem iSup_imageSieve_atlas_pullback_fst_mem {X Y : FppfSheaf B S hS} (f : X �
     {I : Type (u + 1)} (U : I → FppfSheaf B S hS) (a : ∀ i, U i ⟶ X)
     (hsurj : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc a))
-    {M : BigFppfOver B S hS} (tF : uliftYoneda.{u + 1}.obj M ⟶ pullback ξ f.hom)
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc a))
+    {M : BigFppfOver B S hS} (tF : uliftYoneda.{u + 1}.obj M ⟶ Limits.pullback ξ f.hom)
     {Z : I → BigFppfOver B S hS}
-    (q : ∀ i, uliftYoneda.{u + 1}.obj (Z i) ⟶ pullback (pullback.snd ξ f.hom) (a i).hom)
-    (hqS : ∀ i, (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (q : ∀ i, uliftYoneda.{u + 1}.obj (Z i) ⟶ Limits.pullback (pullback.snd ξ f.hom) (a i).hom)
+    (hqS : ∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1} (q i))
-    (hqE : ∀ i, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hqE : ∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1} (q i)) :
     (⨆ i, Presheaf.imageSieve (q i ≫ pullback.fst _ _) (uliftYonedaEquiv tF)) ∈
       BigFppfOver.topology B S hS M := by
   have : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   let J := BigFppfOver.topology B S hS
   let Yo := uliftYoneda.{u + 1} (C := BigFppfOver B S hS)
-  let π (i : I) : pullback (pullback.snd ξ f.hom) (a i).hom ⟶ pullback ξ f.hom :=
+  let π (i : I) : Limits.pullback (pullback.snd ξ f.hom) (a i).hom ⟶ Limits.pullback ξ f.hom :=
     pullback.fst _ _
   refine J.transitive (family_imageSieve_mem J U X a hsurj M
     ((pullback.snd ξ f.hom).app _ (uliftYonedaEquiv tF))) _ fun W g hg ↦ ?_
   simp only [iSup, Sieve.sSup_apply, Set.mem_range] at hg
   obtain ⟨_, ⟨i, rfl⟩, z, hz⟩ := hg
-  let σ : Yo.obj W ⟶ pullback ξ f.hom :=
-    uliftYonedaEquiv.symm ((pullback ξ f.hom).map g.op (uliftYonedaEquiv tF))
+  let σ : Yo.obj W ⟶ Limits.pullback ξ f.hom :=
+    uliftYonedaEquiv.symm ((Limits.pullback ξ f.hom).map g.op (uliftYonedaEquiv tF))
   let τ : Yo.obj W ⟶ (U i).obj := uliftYonedaEquiv.symm z
   have hw : σ ≫ pullback.snd ξ f.hom = τ ≫ (a i).hom := by
     apply uliftYonedaEquiv.injective
     simpa [uliftYonedaEquiv_comp, σ, τ] using
       (hz.trans (NatTrans.naturality_apply (pullback.snd ξ f.hom) g.op
         (uliftYonedaEquiv tF)).symm).symm
-  let l : Yo.obj W ⟶ pullback (pullback.snd ξ f.hom) (a i).hom := pullback.lift σ τ hw
+  let l : Yo.obj W ⟶ Limits.pullback (pullback.snd ξ f.hom) (a i).hom := pullback.lift σ τ hw
   refine J.superset_covering ?_ ((isLocallySurjective_of_surjective_etale_uliftYoneda B S hS
     (q i) (hqS i) (hqE i)).imageSieve_mem (uliftYonedaEquiv l))
   rintro W' h ⟨y, hy⟩
@@ -239,7 +241,7 @@ theorem iSup_imageSieve_atlas_pullback_fst_mem {X Y : FppfSheaf B S hS} (f : X �
     (?_ : Presheaf.imageSieve (q i ≫ π i) (uliftYonedaEquiv tF) (h ≫ g))
   refine ⟨y, ?_⟩
   have hl : (π i).app _ (uliftYonedaEquiv l) =
-      (pullback ξ f.hom).map g.op (uliftYonedaEquiv tF) := by
+      (Limits.pullback ξ f.hom).map g.op (uliftYonedaEquiv tF) := by
     rw [← uliftYonedaEquiv_comp, pullback.lift_fst]
     exact Equiv.apply_symm_apply _ _
   simp only [NatTrans.comp_app, types_comp_apply, op_comp, Functor.map_comp]
@@ -264,7 +266,7 @@ theorem isRepresentableByAlgebraicSpacesULift_of_etaleCover_comp
     (ha : ∀ i, IsRepresentableEtale B S hS (a i))
     (hsurj : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc a))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc a))
     (hc : ∀ i, Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (a i ≫ f).hom) :
     Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS f.hom := by
   classical
@@ -272,7 +274,7 @@ theorem isRepresentableByAlgebraicSpacesULift_of_etaleCover_comp
   let J := BigFppfOver.topology B S hS
   let Yo := uliftYoneda.{u + 1} (C := BigFppfOver B S hS)
   intro T ξ
-  let Fs : FppfSheaf B S hS := ⟨pullback ξ f.hom, Presheaf.isSheaf_pullback _ ξ f.hom
+  let Fs : FppfSheaf B S hS := ⟨Limits.pullback ξ f.hom, CategoryTheory.Presheaf.isSheaf_pullback _ ξ f.hom
     (Space.isAlgebraicSpaceULift_uliftYoneda.{u + 1} B S hS T).isSheaf X.property Y.property⟩
   obtain ⟨V₀, R, hV, hR, ⟨eV⟩, -, t, ht, -⟩ := hX
   let tX : Yo.obj V₀ ⟶ X.obj := eV.inv ≫ t.hom
@@ -281,11 +283,11 @@ theorem isRepresentableByAlgebraicSpacesULift_of_etaleCover_comp
     dsimp only [tX]
     infer_instance
   obtain ⟨M, ⟨eM⟩⟩ := essImage_pullback_of_isFormalAlgebraicSpace B S hS hY T V₀ ξ (tX ≫ f.hom)
-  let eM' : Yo.obj M ≅ pullback (pullback.snd ξ f.hom) tX :=
+  let eM' : Yo.obj M ≅ Limits.pullback (pullback.snd ξ f.hom) tX :=
     eM ≪≫ (pullbackLeftPullbackSndIso ξ f.hom tX).symm
   let tF : Yo.obj M ⟶ Fs.obj := eM'.hom ≫ pullback.fst (pullback.snd ξ f.hom) tX
   have htF : Presheaf.IsLocallySurjective J tF := by
-    have := Presheaf.isLocallySurjective_pullback_fst J (pullback.snd ξ f.hom) tX
+    have := CategoryTheory.Presheaf.isLocallySurjective_pullback_fst J (pullback.snd ξ f.hom) tX
     dsimp only [tF]
     infer_instance
   choose Z q hqS hqE hgi using fun i ↦
@@ -329,3 +331,4 @@ theorem isRepresentable_of_isRepresentableAfterSourceCover {X Y : FppfSheaf B S 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

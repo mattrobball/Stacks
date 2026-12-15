@@ -48,7 +48,7 @@ whose middle arrow is `L(g')^* ⋆ ξ ⋆ Lg^*` for `ξ : Rg'_* ∘ a' ⟶ a ∘
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -68,7 +68,7 @@ independent: the unit of `Lg^* ⊣ Rg_*`, then the inverse of `L(g')^* ⋆ ξ �
 [Stacks, Tag 0A9K], then the counit of `L(g')^* ⊣ Rg'_*`. -/
 @[stacks 0AA6]
 def torIndependentTwistedInverseImageBaseChange (sq : IsPullback g' f' f g)
-    (hTor : TorIndependent f g) :
+    (hTor : AlgebraicGeometry.TorIndependent f g) :
     twistedInverseImage f (isQuasicoherent_homology_derivedPushforward_of_qcqs f) ⋙
         quasiCoherentDerivedPullback' g' ⟶
       quasiCoherentDerivedPullback' g ⋙
@@ -86,7 +86,7 @@ def torIndependentTwistedInverseImageBaseChange (sq : IsPullback g' f' f g)
 followed by the inverse of `ξ : Rg'_* ∘ a' ⟶ a ∘ Rg_*`. -/
 @[stacks 0AA6 "the adjoint form a ⟶ a ∘ Rg_* ∘ Lg^* ⟵ Rg'_* ∘ a' ∘ Lg^*"]
 theorem torIndependentTwistedInverseImageBaseChange_homEquiv (sq : IsPullback g' f' f g)
-    (hTor : TorIndependent f g) (K : quasiCoherentDerivedCategory Y) :
+    (hTor : AlgebraicGeometry.TorIndependent f g) (K : quasiCoherentDerivedCategory Y) :
     haveI := isIso_twistedInverseImagePushforwardBaseChange_of_torIndependent sq hTor
     (quasiCoherentDerivedAdjunction g' (isQuasicoherent_homology_derivedPullback' g')
         (isQuasicoherent_homology_derivedPushforward_of_qcqs g')).homEquiv _ _

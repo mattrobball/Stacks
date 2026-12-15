@@ -17,7 +17,8 @@ A flat model of Stacks 02JO may be replaced by an isomorphic model in prescribed
 
 @[expose] public section
 
-open scoped TensorProduct
+namespace Stacks
+open scoped _root_.TensorProduct
 
 /-! ### Universe transport
 
@@ -334,3 +335,4 @@ theorem Module.Flat.exists_small_finitePresentation_model
     inferInstance, inferInstance, (inferInstance : Module D' P'), (inferInstance : Module C P'),
     hP'tower, inferInstance, inferInstance, f',
     inferInstance, inferInstance, inferInstance, hpush, hbase⟩
+end Stacks

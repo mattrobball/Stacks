@@ -52,13 +52,15 @@ applies to `Z_red ⟶ Z`.
 * [Stacks Project, Tag 09IL](https://stacks.math.columbia.edu/tag/09IL)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- **An isomorphism of schemes induces an isomorphism of their normalizations.** The comparison
 is compatible with the two normalization morphisms.
@@ -66,24 +68,24 @@ is compatible with the two normalization morphisms.
 Each direction is the unique lift of the one normalization morphism, composed with the
 isomorphism, through the other; the two composites are identities because the identity is the
 unique lift of a normalization morphism through itself. -/
-theorem exists_normalizationScheme_iso_of_iso {X Y : Scheme.{u}} (e : X ≅ Y)
+theorem exists_normalizationScheme_iso_of_iso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y)
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite) :
-    ∃ d : X.normalizationScheme hX ≅ Y.normalizationScheme hY,
-      d.hom ≫ Y.normalization hY = X.normalization hX ≫ e.hom := by
-  have hgen : ∀ {Z W : Scheme.{u}} (c : Z ≅ W) (z : Z), z ∈ genericPoints Z →
+    ∃ d : (normalizationScheme X hX) ≅ (normalizationScheme Y hY),
+      d.hom ≫ (normalization Y hY) = (normalization X hX) ≫ e.hom := by
+  have hgen : ∀ {Z W : AlgebraicGeometry.Scheme.{u}} (c : Z ≅ W) (z : Z), z ∈ genericPoints Z →
       c.hom.base z ∈ genericPoints W := fun c _ hz =>
     mem_genericPoints_of_generalizingMap
-      (Scheme.homeoOfIso c).isOpenEmbedding.generalizingMap hz
-  have _ : IsNormal (X.normalizationScheme hX) := isNormal_normalizationScheme X hX
-  have _ : IsNormal (Y.normalizationScheme hY) := isNormal_normalizationScheme Y hY
-  obtain ⟨g, hg, -⟩ := existsUnique_lift_normalization hY (X.normalization hX ≫ e.hom)
+      (AlgebraicGeometry.Scheme.homeoOfIso c).isOpenEmbedding.generalizingMap hz
+  have _ : IsNormal ((normalizationScheme X hX)) := isNormal_normalizationScheme X hX
+  have _ : IsNormal ((normalizationScheme Y hY)) := isNormal_normalizationScheme Y hY
+  obtain ⟨g, hg, -⟩ := existsUnique_lift_normalization hY ((normalization X hX) ≫ e.hom)
     fun η => hgen e _ (normalization_mem_genericPoints X hX η.property)
-  obtain ⟨g', hg', -⟩ := existsUnique_lift_normalization hX (Y.normalization hY ≫ e.inv)
+  obtain ⟨g', hg', -⟩ := existsUnique_lift_normalization hX ((normalization Y hY) ≫ e.inv)
     fun η => hgen e.symm _ (normalization_mem_genericPoints Y hY η.property)
-  have huX := existsUnique_lift_normalization hX (X.normalization hX)
+  have huX := existsUnique_lift_normalization hX ((normalization X hX))
     fun η => normalization_mem_genericPoints X hX η.property
-  have huY := existsUnique_lift_normalization hY (Y.normalization hY)
+  have huY := existsUnique_lift_normalization hY ((normalization Y hY))
     fun η => normalization_mem_genericPoints Y hY η.property
   refine ⟨⟨g, g', huX.unique ?_ (Category.id_comp _), huY.unique ?_ (Category.id_comp _)⟩, hg⟩
   · rw [Category.assoc, hg', ← Category.assoc, hg, Category.assoc, e.hom_inv_id,
@@ -95,22 +97,22 @@ theorem exists_normalizationScheme_iso_of_iso {X Y : Scheme.{u}} (e : X ≅ Y)
 normalizations.** Such a closed immersion is the reduction
 (`AlgebraicGeometry.exists_iso_nilradical_subscheme_of_ker_eq_nilradical`), and the normalization
 of a scheme is the normalization of its reduction (Tag 035O). -/
-theorem exists_normalizationScheme_iso_of_ker_eq_nilradical {Z W : Scheme.{u}} (ι : Z ⟶ W)
-    [IsClosedImmersion ι] (hι : ι.ker = W.nilradical)
+theorem exists_normalizationScheme_iso_of_ker_eq_nilradical {Z W : AlgebraicGeometry.Scheme.{u}} (ι : Z ⟶ W)
+    [AlgebraicGeometry.IsClosedImmersion ι] (hι : ι.ker = W.nilradical)
     (hZ : ∀ U : Z.Opens, IsCompact (U : Set Z) → (irreducibleComponents U).Finite)
     (hW : ∀ U : W.Opens, IsCompact (U : Set W) → (irreducibleComponents U).Finite) :
-    ∃ d : W.normalizationScheme hW ≅ Z.normalizationScheme hZ,
-      d.hom ≫ Z.normalization hZ ≫ ι = W.normalization hW := by
+    ∃ d : (normalizationScheme W hW) ≅ (normalizationScheme Z hZ),
+      d.hom ≫ (normalization Z hZ) ≫ ι = (normalization W hW) := by
   obtain ⟨c, hc⟩ := exists_iso_nilradical_subscheme_of_ker_eq_nilradical ι hι
-  obtain ⟨e₀, he₀⟩ := W.exists_normalizationScheme_iso_reduction hW
+  obtain ⟨e₀, he₀⟩ := (exists_normalizationScheme_iso_reduction W hW)
   obtain ⟨d₀, hd₀⟩ := exists_normalizationScheme_iso_of_iso c hZ
-    (W.finite_irreducibleComponents_reduction hW)
+    ((finite_irreducibleComponents_reduction W hW))
   refine ⟨e₀ ≪≫ d₀.symm, ?_⟩
-  have hinv : d₀.inv ≫ Z.normalization hZ ≫ c.hom =
-      W.nilradical.subscheme.normalization (W.finite_irreducibleComponents_reduction hW) := by
+  have hinv : d₀.inv ≫ (normalization Z hZ) ≫ c.hom =
+      (normalization W.nilradical.subscheme ((finite_irreducibleComponents_reduction W hW))) := by
     rw [← hd₀, Iso.inv_hom_id_assoc]
-  have hsplit : (e₀ ≪≫ d₀.symm).hom ≫ Z.normalization hZ ≫ ι =
-      e₀.hom ≫ (d₀.inv ≫ Z.normalization hZ ≫ c.hom) ≫ W.nilradical.subschemeι := by
+  have hsplit : (e₀ ≪≫ d₀.symm).hom ≫ (normalization Z hZ) ≫ ι =
+      e₀.hom ≫ (d₀.inv ≫ (normalization Z hZ) ≫ c.hom) ≫ W.nilradical.subschemeι := by
     rw [← hc]; simp
   rw [hsplit, hinv, he₀]
 
@@ -119,35 +121,36 @@ assumed reduced: the composite `Z_red ⟶ Z ⟶ W` is a surjective closed immers
 source, so it has kernel the nilradical of `W`, and likewise `Z_red ⟶ Z` has kernel the
 nilradical of `Z`; the two resulting comparisons with the normalization of `Z_red` give the
 isomorphism. -/
-theorem exists_normalizationScheme_iso_of_surjective {Z W : Scheme.{u}} (ι : Z ⟶ W)
-    [IsClosedImmersion ι] [Surjective ι]
+theorem exists_normalizationScheme_iso_of_surjective {Z W : AlgebraicGeometry.Scheme.{u}} (ι : Z ⟶ W)
+    [AlgebraicGeometry.IsClosedImmersion ι] [AlgebraicGeometry.Surjective ι]
     (hZ : ∀ U : Z.Opens, IsCompact (U : Set Z) → (irreducibleComponents U).Finite)
     (hW : ∀ U : W.Opens, IsCompact (U : Set W) → (irreducibleComponents U).Finite) :
-    ∃ d : W.normalizationScheme hW ≅ Z.normalizationScheme hZ,
-      d.hom ≫ Z.normalization hZ ≫ ι = W.normalization hW := by
-  have hR : IsReduced Z.nilradical.subscheme := by
-    simpa only [Scheme.IdealSheafData.vanishingIdeal_top] using
+    ∃ d : (normalizationScheme W hW) ≅ (normalizationScheme Z hZ),
+      d.hom ≫ (normalization Z hZ) ≫ ι = (normalization W hW) := by
+  have hR : AlgebraicGeometry.IsReduced Z.nilradical.subscheme := by
+    simpa only [AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_top] using
       Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal (X := Z) ⊤
-  have hsurjR : Surjective Z.nilradical.subschemeι := ⟨fun x ↦
-    Set.mem_range.mp (by rw [Z.nilradical.range_subschemeι, Scheme.support_nilradical]; trivial)⟩
+  have hsurjR : AlgebraicGeometry.Surjective Z.nilradical.subschemeι := ⟨fun x ↦
+    Set.mem_range.mp (by rw [Z.nilradical.range_subschemeι, AlgebraicGeometry.Scheme.support_nilradical]; trivial)⟩
   have _ := hR
   have _ := hsurjR
   obtain ⟨d₁, hd₁⟩ := exists_normalizationScheme_iso_of_ker_eq_nilradical
     (Z.nilradical.subschemeι ≫ ι) (ker_eq_nilradical_of_surjective _)
-    (Z.finite_irreducibleComponents_reduction hZ) hW
+    ((finite_irreducibleComponents_reduction Z hZ)) hW
   obtain ⟨d₂, hd₂⟩ := exists_normalizationScheme_iso_of_ker_eq_nilradical
     Z.nilradical.subschemeι (ker_eq_nilradical_of_surjective _)
-    (Z.finite_irreducibleComponents_reduction hZ) hZ
+    ((finite_irreducibleComponents_reduction Z hZ)) hZ
   refine ⟨d₁ ≪≫ d₂.symm, ?_⟩
-  have hinv : d₂.inv ≫ Z.normalization hZ =
-      Z.nilradical.subscheme.normalization (Z.finite_irreducibleComponents_reduction hZ) ≫
+  have hinv : d₂.inv ≫ (normalization Z hZ) =
+      (normalization Z.nilradical.subscheme ((finite_irreducibleComponents_reduction Z hZ))) ≫
         Z.nilradical.subschemeι := by
     rw [← hd₂, Iso.inv_hom_id_assoc]
-  have hsplit : (d₁ ≪≫ d₂.symm).hom ≫ Z.normalization hZ ≫ ι =
-      d₁.hom ≫ (d₂.inv ≫ Z.normalization hZ) ≫ ι := by simp
+  have hsplit : (d₁ ≪≫ d₂.symm).hom ≫ (normalization Z hZ) ≫ ι =
+      d₁.hom ≫ (d₂.inv ≫ (normalization Z hZ)) ≫ ι := by simp
   rw [hsplit, hinv, Category.assoc]
   exact hd₁
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

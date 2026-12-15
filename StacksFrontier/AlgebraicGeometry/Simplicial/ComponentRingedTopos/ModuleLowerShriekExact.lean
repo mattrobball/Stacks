@@ -121,9 +121,10 @@ of the formula.
 * [Stacks Project, Tag 0D75](https://stacks.math.columbia.edu/tag/0D75)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Sheaves.RingedToposModules
 
 universe v₂ u₂ u
@@ -244,3 +245,4 @@ theorem injective_componentModuleRestriction
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

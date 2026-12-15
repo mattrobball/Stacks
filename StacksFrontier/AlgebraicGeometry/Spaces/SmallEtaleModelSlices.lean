@@ -18,18 +18,20 @@ object `V' := e⁻¹(V)`, this file gives the equivalence of the categories of m
 to the unit (`AlgebraicGeometry.Space.modelSliceUnitIso`).
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleModelRingedSite_functor_isContinuous
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleModelRingedSite_inverse_isContinuous
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The reversed model equivalence, with its source and target spelled as the categories of the
@@ -170,3 +172,4 @@ def modelSliceUnitIso (V : (smallEtaleRingedSite B S hS F hF).C) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

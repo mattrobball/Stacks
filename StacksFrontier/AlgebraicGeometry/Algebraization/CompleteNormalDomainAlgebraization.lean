@@ -115,10 +115,10 @@ theorem satisfiesDepthInequalities_two_three_of_isFiniteLocallyFreeAdic (A : Typ
   · -- `V(𝔭) ∩ V(f𝒪_{X,y}^∧)` is the closed point, so `dim(𝒪_{X,y}^∧/𝔭) ≤ 1`.
     have hy : y ∈ (idealOnOpen S).support := by
       by_contra h
-      have htop := (IdealSheafData.stalk_eq_top_iff_notMem_support (idealOnOpen S) y).mpr h
+      have htop := (AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_notMem_support (idealOnOpen S) y).mpr h
       exact (maximalIdeal.isMaximal _).ne_top
         (top_le_iff.mp (htop ▸ stalk_idealOnOpen_le_maximalIdeal S y z hyz))
-    have hst : IdealSheafData.stalk (idealOnOpen S) y =
+    have hst : AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y =
         Ideal.span {baseToPointStalk S y (show S.A from f)} := by
       rw [stalk_idealOnOpen_eq_map, show S.I = Ideal.span {(show S.A from f)} from rfl,
         Ideal.map_span, Set.image_singleton]

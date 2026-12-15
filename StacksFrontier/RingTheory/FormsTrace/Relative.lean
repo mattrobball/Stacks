@@ -52,9 +52,9 @@ theorem IsWedgeLinear.existsUnique_relative
     {Θ : ∀ p : ℕ, ⋀[B]^p Ω[B⁄ℤ] →ₗ[A] ⋀[A]^p Ω[A⁄ℤ]} (hW : IsWedgeLinear A B Θ) :
     ∃! ΘΛ : ∀ p : ℕ, ⋀[B]^p Ω[B⁄Λ] →ₗ[A] ⋀[A]^p Ω[A⁄Λ],
       ∀ (p : ℕ) (x : ⋀[B]^p Ω[B⁄ℤ]),
-        ΘΛ p (absoluteToRelative Λ B p x) = absoluteToRelative Λ A p (Θ p x) :=
-  ⟨relativeTrace Λ Θ hW, relativeTrace_absoluteToRelative Λ Θ hW,
-    fun ΘΛ hΘΛ => funext fun p => eq_relativeTrace Λ Θ hW p (ΘΛ p) (hΘΛ p)⟩
+        ΘΛ p (KaehlerDifferential.absoluteToRelative Λ B p x) = KaehlerDifferential.absoluteToRelative Λ A p (Θ p x) :=
+  ⟨KaehlerDifferential.relativeTrace Λ Θ hW, KaehlerDifferential.relativeTrace_absoluteToRelative Λ Θ hW,
+    fun ΘΛ hΘΛ => funext fun p => KaehlerDifferential.eq_relativeTrace Λ Θ hW p (ΘΛ p) (hΘΛ p)⟩
 
 variable [Module.Finite A B] [Module.Projective A B]
 
@@ -66,10 +66,10 @@ where `ρ^* = KaehlerDifferential.mapExteriorPower Λ A B p` is the pull-back of
 theorem IsFormsTrace.relativeTrace_smul_mapExteriorPower
     {Θ : ∀ p : ℕ, ⋀[B]^p Ω[B⁄ℤ] →ₗ[A] ⋀[A]^p Ω[A⁄ℤ]} (hT : IsFormsTrace A B Θ)
     (hW : IsWedgeLinear A B Θ) (p : ℕ) (b : B) (ω : ⋀[A]^p Ω[A⁄Λ]) :
-    relativeTrace Λ Θ hW p (b • mapExteriorPower Λ A B p ω) = trace A B b • ω := by
-  obtain ⟨ω', rfl⟩ := absoluteToRelative_surjective Λ A p ω
-  rw [← absoluteToRelative_formsMap, ← map_smul, relativeTrace_absoluteToRelative]
-  exact (congrArg (absoluteToRelative Λ A p) (hT p b ω')).trans (map_smul _ _ _)
+    KaehlerDifferential.relativeTrace Λ Θ hW p (b • KaehlerDifferential.mapExteriorPower Λ A B p ω) = trace A B b • ω := by
+  obtain ⟨ω', rfl⟩ := KaehlerDifferential.absoluteToRelative_surjective Λ A p ω
+  rw [← KaehlerDifferential.absoluteToRelative_formsMap, ← map_smul, KaehlerDifferential.relativeTrace_absoluteToRelative]
+  exact (congrArg (KaehlerDifferential.absoluteToRelative Λ A p) (hT p b ω')).trans (map_smul _ _ _)
 
 end Stacks.FormsTrace
 

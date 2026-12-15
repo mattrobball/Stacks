@@ -37,11 +37,13 @@ in `ℕ∞`, matching the finite degrees and the infinite value in the source.
 * [Stacks Project, Tag 04NK](https://stacks.math.columbia.edu/tag/04NK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.MorphismOfGerms
+open scoped _root_.AlgebraicGeometry
 
-open AlgebraicGeometry CategoryTheory
+open AlgebraicGeometry _root_.AlgebraicGeometry CategoryTheory
 
 universe u
 
@@ -596,3 +598,4 @@ public theorem residueFieldTranscendenceDegree_isEtaleLocalOnSourceAndTarget
 end AlgebraicGeometry.MorphismOfGerms
 
 end
+end Stacks

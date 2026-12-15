@@ -83,9 +83,9 @@ private theorem eq_of_restrict_iso_free {S : Scheme.{u}} (M : S.Modules) {x : S}
     (εV : M.restrict V.ι ≅ SheafOfModules.free.{u} (ULift.{u, 0} (Fin e))) :
     d = e := by
   obtain ⟨σU, hσU, ⟨qU⟩⟩ :=
-    Scheme.Modules.exists_generatingSections_of_restrict_iso_of_rank M U d εU
+    AlgebraicGeometry.Scheme.Modules.exists_generatingSections_of_restrict_iso_of_rank M U d εU
   obtain ⟨σV, hσV, ⟨qV⟩⟩ :=
-    Scheme.Modules.exists_generatingSections_of_restrict_iso_of_rank M V e εV
+    AlgebraicGeometry.Scheme.Modules.exists_generatingSections_of_restrict_iso_of_rank M V e εV
   have := hσU
   have := hσV
   have hrank := LocallyFreeRank.Trivialization.rank_eq_of_mem S.toTopCat S.sheaf
@@ -125,7 +125,7 @@ private theorem mem_freeOfRankLocus_iff {S : Scheme.{u}} (M : S.Modules) (d : �
 its restriction is finite locally free of rank `d`. -/
 private theorem isFiniteLocallyFreeOfRank_restrict_freeOfRankLocus {S : Scheme.{u}}
     (M : S.Modules) (d : ℕ) :
-    Scheme.Modules.IsFiniteLocallyFreeOfRank (M.restrict (freeOfRankLocus M d).ι) d := by
+    AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank (M.restrict (freeOfRankLocus M d).ι) d := by
   intro x
   obtain ⟨W, hW, ⟨ε⟩⟩ := (mem_freeOfRankLocus_iff M d x.val).mp x.property
   refine ⟨(freeOfRankLocus M d).ι ⁻¹ᵁ W, hW, ⟨?_⟩⟩
@@ -135,7 +135,7 @@ private theorem isFiniteLocallyFreeOfRank_restrict_freeOfRankLocus {S : Scheme.{
       (morphismRestrict_ι (freeOfRankLocus M d).ι W)).app M).symm ≪≫
     (Scheme.Modules.restrictFunctorComp ((freeOfRankLocus M d).ι ∣_ W) W.ι).app M ≪≫
     (Scheme.Modules.restrictFunctor ((freeOfRankLocus M d).ι ∣_ W)).mapIso ε ≪≫
-    (Scheme.Modules.restrictFreeIso ((freeOfRankLocus M d).ι ∣_ W)
+    (AlgebraicGeometry.Scheme.Modules.restrictFreeIso ((freeOfRankLocus M d).ι ∣_ W)
       (ULift.{u, 0} (Fin d))).symm
 
 /-- **Stacks Project, Tag 04MH.** The target of a finite locally free morphism of schemes
@@ -165,7 +165,7 @@ theorem exists_isClopenDecomposition_isFiniteLocallyFreeOfRank {X S : Scheme.{u}
       isAffineHom_isStableUnderBaseChange.of_isPullback
         (isPullback_morphismRestrict f (freeOfRankLocus M d)).flip hfAff
     rw [isFiniteLocallyFreeOfRank_iff_pointwise]
-    exact ⟨‹_›, Scheme.Modules.IsFiniteLocallyFreeOfRank.of_iso
+    exact ⟨‹_›, AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank.of_iso
       (pushforwardStructureSheafRestrictIso f (freeOfRankLocus M d))
       (isFiniteLocallyFreeOfRank_restrict_freeOfRankLocus M d)⟩
 

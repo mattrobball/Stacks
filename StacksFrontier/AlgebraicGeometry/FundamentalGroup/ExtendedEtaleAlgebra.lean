@@ -114,9 +114,9 @@ algebra-sheaf form in which [Stacks, Tag 0EY6] states its conclusion. -/
 @[ega "III 4.8.6" "special case"]
 public theorem isCoherent_underlyingModule_pushforwardAlgebra {V X : Scheme.{u}}
     [IsLocallyNoetherian X] (f : V ⟶ X) [IsFinite f] :
-    _root_.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule (pushforwardAlgebra f)) :=
+    Root.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule (pushforwardAlgebra f)) :=
   have : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian f
-  have : _root_.SheafOfModules.IsCoherent (SheafOfModules.unit V.ringCatSheaf) :=
+  have : Root.SheafOfModules.IsCoherent (SheafOfModules.unit V.ringCatSheaf) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
   Stacks.AlgebraicGeometry.PushforwardCoherent.pushforward_isCoherent_of_isFinite f
     (SheafOfModules.unit V.ringCatSheaf)
@@ -128,7 +128,7 @@ get that `π_* 𝒪_V` is finite locally free, hence reflexive. -/
 public theorem isCoherent_underlyingModule_pushforwardAlgebra_of_isOpenImmersion
     {U X V : Scheme.{u}} [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j]
     (π : V ⟶ U) [IsFinite π] :
-    _root_.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule (pushforwardAlgebra π)) :=
+    Root.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule (pushforwardAlgebra π)) :=
   have : IsLocallyNoetherian U := isLocallyNoetherian_of_isOpenImmersion j
   isCoherent_underlyingModule_pushforwardAlgebra π
 
@@ -159,7 +159,7 @@ public theorem isPushout_pushforwardBaseChangeMap_of_isIso {X X' : Scheme.{u}} (
     (W : Over X) (hiso : IsIso (baseChangeAlgebraHom g W)) :
     IsPushout
       ((TopCat.Sheaf.pullback CommRingCat g.base).map (pushforwardAlgebra W.hom).hom)
-      (inverseImageStructureMap g)
+      (AlgebraicGeometry.inverseImageStructureMap g)
       (pushforwardBaseChangeMap g W)
       (pushforwardAlgebra ((Over.pullback g).obj W).hom).hom :=
   (algebraPullback_isPushout g (pushforwardAlgebra W.hom)).of_iso

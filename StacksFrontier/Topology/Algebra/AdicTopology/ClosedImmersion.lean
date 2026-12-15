@@ -24,13 +24,14 @@ surjective, so the closed-immersion criterion cannot be strengthened.
 * [Stacks Project, Tag 0ANR](https://stacks.math.columbia.edu/tag/0ANR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
 
 section
 
-open AlgebraicGeometry CategoryTheory
+open AlgebraicGeometry _root_.CategoryTheory
 
 
 universe u
@@ -1142,3 +1143,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

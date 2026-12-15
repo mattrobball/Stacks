@@ -72,13 +72,15 @@ attached to anything in this file; in particular nothing here is a formalization
 * [Stacks Project, Tag 0805](https://stacks.math.columbia.edu/tag/0805)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The centre of a blowup at a closed point, seen in the local ring there -/
 
@@ -86,14 +88,14 @@ namespace AlgebraicGeometry
 morphism out of the spectrum of the local ring there is the maximal ideal sheaf.** Blowing up a
 closed point `p` of `X` becomes, after the flat base change `Spec 𝒪_{X, p} ⟶ X`, blowing up the
 maximal ideal of `𝒪_{X, p}`. -/
-public theorem comap_fromSpecStalk_vanishingIdeal_singleton (X : Scheme.{u}) (x : X)
+public theorem comap_fromSpecStalk_vanishingIdeal_singleton (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (hx : IsClosed ({x} : Set X)) :
-    (Scheme.IdealSheafData.vanishingIdeal
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨{x}, hx⟩ : TopologicalSpace.Closeds X)).comap (X.fromSpecStalk x) =
       maximalIdealSheaf ↑(X.presheaf.stalk x) := by
-  apply Scheme.IdealSheafData.ext_of_isAffine
+  apply AlgebraicGeometry.Scheme.IdealSheafData.ext_of_isAffine
   rw [ideal_comap_fromSpecStalk, IdealSheafData.stalk_vanishingIdeal_singleton x hx]
-  simp only [maximalIdealSheaf, Scheme.IdealSheafData.ofIdealTop_ideal, homOfLE_refl,
+  simp only [maximalIdealSheaf, AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal, homOfLE_refl,
     CategoryTheory.op_id, CategoryTheory.Functor.map_id, CommRingCat.hom_id, Ideal.map_id]
   rfl
 
@@ -101,16 +103,16 @@ public theorem comap_fromSpecStalk_vanishingIdeal_singleton (X : Scheme.{u}) (x 
 of local rings.** -/
 public theorem comap_maximalIdealSheaf_specMap_ringEquiv {R A : Type u} [CommRing R]
     [IsLocalRing R] [CommRing A] [IsLocalRing A] (ε : R ≃+* A) :
-    (maximalIdealSheaf R).comap (Spec.map (CommRingCat.ofHom (ε : R →+* A))) =
+    (maximalIdealSheaf R).comap (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ε : R →+* A))) =
       maximalIdealSheaf A := by
-  apply Scheme.IdealSheafData.ext_of_isAffine
+  apply AlgebraicGeometry.Scheme.IdealSheafData.ext_of_isAffine
   rw [Stacks.IdealSheaf.ideal_comap_top_of_isAffine]
-  have hnat : ((Spec.map (CommRingCat.ofHom (ε : R →+* A))).appTop).hom.comp
-      (Scheme.ΓSpecIso (.of R)).inv.hom =
-      (Scheme.ΓSpecIso (.of A)).inv.hom.comp (ε : R →+* A) :=
+  have hnat : ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ε : R →+* A))).appTop).hom.comp
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv.hom =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom.comp (ε : R →+* A) :=
     congrArg CommRingCat.Hom.hom
-      (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (ε : R →+* A))).symm
-  simp only [maximalIdealSheaf, Scheme.IdealSheafData.ofIdealTop_ideal, homOfLE_refl,
+      (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (ε : R →+* A))).symm
+  simp only [maximalIdealSheaf, AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal, homOfLE_refl,
     CategoryTheory.op_id, CategoryTheory.Functor.map_id, CommRingCat.hom_id, Ideal.map_id]
   rw [Ideal.map_map, hnat, ← Ideal.map_map]
   exact congrArg _ (IsLocalRing.map_ringEquiv_maximalIdeal ε)
@@ -122,8 +124,8 @@ of the centre along a flat preimmersion, with the same local ring.** Let `g : Y 
 preimmersion, let `I` be an ideal sheaf on `X` and let `q` be a closed point of the blowup of `X`
 in `I` lying over `g y₀`. Then the blowup of `Y` in the inverse image of `I` has a point `w` over
 `y₀` which is closed and at which the local ring is the local ring at `q`. -/
-public theorem exists_isClosed_ringEquiv_stalk_blowUp_comap {X Y : Scheme.{u}} (g : Y ⟶ X)
-    [Flat g] [IsPreimmersion g] (I : X.IdealSheafData) (y₀ : Y) (q : blowUp I)
+public theorem exists_isClosed_ringEquiv_stalk_blowUp_comap {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X)
+    [AlgebraicGeometry.Flat g] [AlgebraicGeometry.IsPreimmersion g] (I : X.IdealSheafData) (y₀ : Y) (q : blowUp I)
     (hq : (blowUpToBase I).base q = g.base y₀)
     (hqc : IsClosed ({q} : Set (blowUp I))) :
     ∃ w : blowUp (I.comap g),
@@ -131,10 +133,10 @@ public theorem exists_isClosed_ringEquiv_stalk_blowUp_comap {X Y : Scheme.{u}} (
       IsClosed ({w} : Set (blowUp (I.comap g))) ∧
       Nonempty ((blowUp (I.comap g)).presheaf.stalk w ≃+* (blowUp I).presheaf.stalk q) := by
   obtain ⟨k, hsq⟩ := exists_isPullback_blowUpToBase_comap g I
-  have : IsPreimmersion k :=
+  have : AlgebraicGeometry.IsPreimmersion k :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq inferInstance
-  have : Flat k := MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq ‹Flat g›
-  obtain ⟨w, hw1, hw2⟩ := Scheme.exists_preimage_of_isPullback hsq y₀ q hq.symm
+  have : AlgebraicGeometry.Flat k := MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq ‹AlgebraicGeometry.Flat g›
+  obtain ⟨w, hw1, hw2⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback hsq y₀ q hq.symm
   have : IsIso (k.stalkMap w) := isIso_stalkMap_of_flat_isPreimmersion k w
   refine ⟨w, hw1, ?_, ?_⟩
   · convert hqc.preimage k.continuous
@@ -150,37 +152,37 @@ ring isomorphic to the local ring of `X` at a closed point `p`, and let `q` be a
 the blowup of `X` in `p` lying over `p`. Then the blowup of `Spec A` in the maximal ideal of `A`
 has a closed point whose local ring is the local ring at `q`. -/
 public theorem exists_isClosed_ringEquiv_stalk_blowUp_maximalIdealSheaf (A : Type u) [CommRing A]
-    [IsLocalRing A] {X : Scheme.{u}} (p : X) (hp : IsClosed ({p} : Set X))
+    [IsLocalRing A] {X : AlgebraicGeometry.Scheme.{u}} (p : X) (hp : IsClosed ({p} : Set X))
     (e : A ≃+* ↑(X.presheaf.stalk p))
-    (q : blowUp (Scheme.IdealSheafData.vanishingIdeal
+    (q : blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{p}, hp⟩ : TopologicalSpace.Closeds X)))
-    (hq : (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
+    (hq : (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{p}, hp⟩ : TopologicalSpace.Closeds X))).base q = p)
-    (hqc : IsClosed ({q} : Set (blowUp (Scheme.IdealSheafData.vanishingIdeal
+    (hqc : IsClosed ({q} : Set (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{p}, hp⟩ : TopologicalSpace.Closeds X))))) :
     ∃ x : blowUp (maximalIdealSheaf A), IsClosed ({x} : Set (blowUp (maximalIdealSheaf A))) ∧
       Nonempty ((blowUp (maximalIdealSheaf A)).presheaf.stalk x ≃+*
-        (blowUp (Scheme.IdealSheafData.vanishingIdeal
+        (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (⟨{p}, hp⟩ : TopologicalSpace.Closeds X))).presheaf.stalk q) := by
-  have : Flat (X.fromSpecStalk p) := flat_fromSpecStalk X p
+  have : AlgebraicGeometry.Flat (X.fromSpecStalk p) := flat_fromSpecStalk X p
   have : IsLocalHom ((CommRingCat.ofHom (e.symm : ↑(X.presheaf.stalk p) →+* A)).hom) :=
     IsLocalHom.of_surjective _ e.symm.surjective
   have : IsIso (CommRingCat.ofHom (e.symm : ↑(X.presheaf.stalk p) →+* A)) :=
     e.symm.toCommRingCatIso.isIso_hom
-  set g := Spec.map (CommRingCat.ofHom (e.symm : ↑(X.presheaf.stalk p) →+* A)) ≫
+  set g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (e.symm : ↑(X.presheaf.stalk p) →+* A)) ≫
     X.fromSpecStalk p with hg
-  have hcomap : (Scheme.IdealSheafData.vanishingIdeal
+  have hcomap : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{p}, hp⟩ : TopologicalSpace.Closeds X)).comap g = maximalIdealSheaf A := by
-    rw [hg, Scheme.IdealSheafData.comap_comp, comap_fromSpecStalk_vanishingIdeal_singleton X p hp,
+    rw [hg, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, comap_fromSpecStalk_vanishingIdeal_singleton X p hp,
       comap_maximalIdealSheaf_specMap_ringEquiv]
   have hy : g.base (closedPoint A) = p :=
-    (Scheme.Hom.comp_apply _ _ _).trans
+    (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).trans
       ((congrArg (fun t => (X.fromSpecStalk p).base t)
-        AlgebraicGeometry.Spec_closedPoint).trans Scheme.fromSpecStalk_closedPoint)
+        AlgebraicGeometry.Spec_closedPoint).trans AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint)
   rw [← hcomap]
   obtain ⟨w, -, hwc, hwe⟩ :=
     exists_isClosed_ringEquiv_stalk_blowUp_comap g
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : TopologicalSpace.Closeds X))
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{p}, hp⟩ : TopologicalSpace.Closeds X))
       (closedPoint A) q (hq.trans hy.symm) hqc
   exact ⟨w, hwc, hwe⟩
 
@@ -195,7 +197,7 @@ of the blowup of `X` in `p` lying over `p`. Then the local ring at `q` is again 
 Situation 0BGC, granted `hratc` and the per-point data `hdata` at the corresponding closed
 point of the blowup of `Spec(S.A)` in the maximal ideal. -/
 public theorem isRationalDoublePointAt_blowUp_of_ringEquiv (S : RationalDoublePointSituation.{u})
-    {X : Scheme.{u}} (p : X) (hp : IsClosed ({p} : Set X))
+    {X : AlgebraicGeometry.Scheme.{u}} (p : X) (hp : IsClosed ({p} : Set X))
     (e : S.A ≃+* ↑(X.presheaf.stalk p))
     (hratc :
       letI : IsNormalDomain (AdicCompletion (IsLocalRing.maximalIdeal S.A) S.A) :=
@@ -214,15 +216,15 @@ public theorem isRationalDoublePointAt_blowUp_of_ringEquiv (S : RationalDoublePo
               Ideal.span (Set.range y) = IsLocalRing.maximalIdeal
                 ((blowUp (maximalIdealSheaf S.A)).presheaf.stalk x)) ∧
           ¬ IsRegularLocalRing ((blowUp (maximalIdealSheaf S.A)).presheaf.stalk x))
-    (q : blowUp (Scheme.IdealSheafData.vanishingIdeal
+    (q : blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{p}, hp⟩ : TopologicalSpace.Closeds X)))
-    (hq : (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
+    (hq : (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{p}, hp⟩ : TopologicalSpace.Closeds X))).base q = p)
-    (hqc : IsClosed ({q} : Set (blowUp (Scheme.IdealSheafData.vanishingIdeal
+    (hqc : IsClosed ({q} : Set (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{p}, hp⟩ : TopologicalSpace.Closeds X)))))
-    (z : (blowUp (Scheme.IdealSheafData.vanishingIdeal
+    (z : (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{p}, hp⟩ : TopologicalSpace.Closeds X))).presheaf.stalk q) :
-    IsRationalDoublePointAt (blowUp (Scheme.IdealSheafData.vanishingIdeal
+    IsRationalDoublePointAt (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{p}, hp⟩ : TopologicalSpace.Closeds X))) q z := by
   obtain ⟨x, hxc, ⟨φ⟩⟩ :=
     exists_isClosed_ringEquiv_stalk_blowUp_maximalIdealSheaf S.A p hp e q hq hqc
@@ -277,7 +279,7 @@ public theorem exists_next_of_chart_isRationalDoublePointAt
     (d : PointBlowupStage.{u} IsRationalDoublePointAt) (U : d.scheme.affineOpens)
     (hpU : d.point ∈ U.val) (a : d.centre.ideal U)
     (hgerm : d.scheme.presheaf.germ U.val d.point hpU (a : Γ(d.scheme, U.val)) = d.elem)
-    (w : Spec (.of (blowupChartRing d.centre U a))) (hmax : w.asIdeal.IsMaximal)
+    (w : AlgebraicGeometry.Spec (.of (blowupChartRing d.centre U a))) (hmax : w.asIdeal.IsMaximal)
     (hcontract : w.asIdeal.comap (algebraMap (d.scheme.presheaf.obj (.op U.val))
         (blowupChartRing d.centre U a)) =
       (U.property.primeIdealOf ⟨d.point, hpU⟩).asIdeal)
@@ -335,7 +337,7 @@ public theorem not_forall_exists_chart (S : RationalDoublePointSituation.{u})
     (hchart : ∀ d : PointBlowupStage.{u} IsRationalDoublePointAt,
       ∃ (U : d.scheme.affineOpens) (hpU : d.point ∈ U.val) (a : d.centre.ideal U),
         d.scheme.presheaf.germ U.val d.point hpU (a : Γ(d.scheme, U.val)) = d.elem ∧
-        ∃ w : Spec (.of (blowupChartRing d.centre U a)), w.asIdeal.IsMaximal ∧
+        ∃ w : AlgebraicGeometry.Spec (.of (blowupChartRing d.centre U a)), w.asIdeal.IsMaximal ∧
           w.asIdeal.comap (algebraMap (d.scheme.presheaf.obj (.op U.val))
               (blowupChartRing d.centre U a)) =
             (U.property.primeIdealOf ⟨d.point, hpU⟩).asIdeal ∧
@@ -375,3 +377,4 @@ end RationalDoublePointSituation
 end AlgebraicGeometry
 
 end
+end Stacks

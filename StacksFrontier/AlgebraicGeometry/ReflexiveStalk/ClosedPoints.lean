@@ -79,12 +79,12 @@ underlying map on elements is `stalkHom`.
 /-- The functor sending an `𝒪_X`-module to the abelian group underlying its stalk at `x`, in
 the spelling of Tag 01AG. -/
 private noncomputable abbrev abStalk (X : Scheme.{u}) (x : X) : X.Modules ⥤ AddCommGrpCat.{u} :=
-  _root_.AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor (structureSheaf X.sheaf) x
+  SheafOfModules.stalkAddCommGroupFunctor (structureSheaf X.sheaf) x
 
 /-- The stalk functor carries the zero morphism to the zero morphism. -/
 private theorem abStalk_map_zero (X : Scheme.{u}) (x : X) (A B : X.Modules) :
     (abStalk X x).map (0 : A ⟶ B) = 0 :=
-  (_root_.AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor_preservesZeroMorphisms
+  (SheafOfModules.stalkAddCommGroupFunctor_preservesZeroMorphisms
     (structureSheaf X.sheaf) x).map_zero A B
 
 /-- The underlying map of the stalk functor of Tag 01AG is `stalkHom`. -/
@@ -99,11 +99,11 @@ private theorem mono_abStalk_map_kernel_ι {F G : X.Modules} (f : F ⟶ G) (x : 
   set S : ShortComplex X.Modules :=
     ShortComplex.mk (0 : kernel f ⟶ kernel f) (kernel.ι f) (by simp) with hS
   have hSexact : S.Exact := (S.exact_iff_mono rfl).2 inferInstance
-  have hSx := (_root_.AlgebraicGeometry.SheafOfModules.exact_iff_stalkShortComplex_exact
+  have hSx := (SheafOfModules.exact_iff_stalkShortComplex_exact
     (structureSheaf X.sheaf) S).mp hSexact x
-  have hf : (_root_.AlgebraicGeometry.SheafOfModules.stalkShortComplex
+  have hf : (SheafOfModules.stalkShortComplex
       (structureSheaf X.sheaf) S x).f = 0 := abStalk_map_zero X x _ _
-  exact ((_root_.AlgebraicGeometry.SheafOfModules.stalkShortComplex
+  exact ((SheafOfModules.stalkShortComplex
     (structureSheaf X.sheaf) S x).exact_iff_mono hf).1 hSx
 
 /-- The stalk of the projection to a cokernel is an epimorphism, by the exactness criterion of
@@ -113,11 +113,11 @@ private theorem epi_abStalk_map_cokernel_π {F G : X.Modules} (f : F ⟶ G) (x :
   set S : ShortComplex X.Modules :=
     ShortComplex.mk (cokernel.π f) (0 : cokernel f ⟶ cokernel f) (by simp) with hS
   have hSexact : S.Exact := (S.exact_iff_epi rfl).2 inferInstance
-  have hSx := (_root_.AlgebraicGeometry.SheafOfModules.exact_iff_stalkShortComplex_exact
+  have hSx := (SheafOfModules.exact_iff_stalkShortComplex_exact
     (structureSheaf X.sheaf) S).mp hSexact x
-  have hg : (_root_.AlgebraicGeometry.SheafOfModules.stalkShortComplex
+  have hg : (SheafOfModules.stalkShortComplex
       (structureSheaf X.sheaf) S x).g = 0 := abStalk_map_zero X x _ _
-  exact ((_root_.AlgebraicGeometry.SheafOfModules.stalkShortComplex
+  exact ((SheafOfModules.stalkShortComplex
     (structureSheaf X.sheaf) S x).exact_iff_epi hg).1 hSx
 
 /-- Every element of a zero stalk vanishes. -/
@@ -165,17 +165,17 @@ public theorem isZero_of_forall_closedPoint_modStalk_eq_zero (X : Scheme.{u})
     [IsLocallyNoetherian X] (G : X.Modules) [G.IsFiniteType]
     (hG : ∀ y : X, y ∈ closedPoints X → ∀ a : modStalk G y, a = 0) :
     IsZero G := by
-  have hsupp : _root_.SheafOfModules.supp G = ∅ := by
+  have hsupp : SheafOfModules.supp G = ∅ := by
     refine Set.eq_empty_iff_forall_notMem.mpr fun z hz => ?_
     obtain ⟨y, hyG, hyclosed⟩ :=
-      _root_.AlgebraicGeometry.nonempty_inter_closedPoints_of_isClosed X ⟨z, hz⟩
-        (_root_.SheafOfModules.isClosed_supp G)
+      nonempty_inter_closedPoints_of_isClosed X ⟨z, hz⟩
+        (SheafOfModules.isClosed_supp G)
     obtain ⟨a, ha⟩ := hyG
     exact ha (hG y hyclosed a)
   have hstalk : ∀ (y : X) (a : modStalk G y), a = 0 := by
     intro y a
     by_contra hne
-    have hmem : y ∈ _root_.SheafOfModules.supp G := ⟨a, hne⟩
+    have hmem : y ∈ SheafOfModules.supp G := ⟨a, hne⟩
     rw [hsupp] at hmem
     exact hmem
   have hiso : IsIso (0 : G ⟶ G) :=
@@ -191,7 +191,7 @@ public theorem isZero_of_forall_closedPoint_modStalk_eq_zero (X : Scheme.{u})
 /-- **The implication (3) ⟹ (1) of Stacks, Tag 0AY3.**  A coherent module on a locally
 Noetherian scheme whose stalks at the closed points are reflexive modules is reflexive. -/
 public theorem isReflexive_of_forall_closedPoint_modStalk (X : Scheme.{u})
-    [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent]
+    [IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (h : ∀ x : X, x ∈ closedPoints X →
       Module.IsReflexive (ringStalk X.sheaf x) (modStalk F x)) :
     IsReflexive F := by
@@ -199,20 +199,20 @@ public theorem isReflexive_of_forall_closedPoint_modStalk (X : Scheme.{u})
     _root_.Stacks.AlgebraicGeometry.CoherentTFAE.isFinitePresentation_of_isCoherent' F
   have hdfp : (dualSheaf F).IsFinitePresentation :=
     isFinitePresentation_dualSheaf F
-  have hdcoh : (dualSheaf F).IsCoherent := ReflexiveEquivalence.isCoherent_dualSheaf F
-  have hddcoh : (dualSheaf (dualSheaf F)).IsCoherent :=
+  have hdcoh : (Root.SheafOfModules.IsCoherent (dualSheaf F)) := ReflexiveEquivalence.isCoherent_dualSheaf F
+  have hddcoh : (Root.SheafOfModules.IsCoherent (dualSheaf (dualSheaf F))) :=
     ReflexiveEquivalence.isCoherent_dualSheaf (dualSheaf F)
   have hbij : ∀ y : X, y ∈ closedPoints X →
       Function.Bijective (stalkHom (toDoubleDual F) y) := fun y hy =>
     (bijective_stalkHom_toDoubleDual_iff F y).mpr (h y hy)
-  have hKc : (kernel (toDoubleDual F)).IsCoherent :=
-    _root_.SheafOfModules.kernel_isCoherent (toDoubleDual F)
-  have hCc : (cokernel (toDoubleDual F)).IsCoherent :=
-    _root_.SheafOfModules.cokernel_isCoherent (toDoubleDual F)
+  have hKc : Root.SheafOfModules.IsCoherent (kernel (toDoubleDual F) : X.Modules) :=
+    SheafOfModules.kernel_isCoherent (toDoubleDual F)
+  have hCc : Root.SheafOfModules.IsCoherent (cokernel (toDoubleDual F) : X.Modules) :=
+    SheafOfModules.cokernel_isCoherent (toDoubleDual F)
   have hKft : (kernel (toDoubleDual F)).IsFiniteType :=
-    _root_.SheafOfModules.IsCoherent.isFiniteType
+    hKc.isFiniteType
   have hCft : (cokernel (toDoubleDual F)).IsFiniteType :=
-    _root_.SheafOfModules.IsCoherent.isFiniteType
+    hCc.isFiniteType
   have hK : IsZero (kernel (toDoubleDual F)) :=
     isZero_of_forall_closedPoint_modStalk_eq_zero X (kernel (toDoubleDual F))
       fun y hy a => modStalk_kernel_eq_zero (toDoubleDual F) y (hbij y hy).1 a
@@ -236,7 +236,7 @@ Integrality of `X` is not needed: reflexivity of a module of finite presentation
 stalks over an arbitrary commutative local ring. -/
 @[stacks 0AY3]
 public theorem isReflexive_tfae (X : Scheme.{u}) [IsLocallyNoetherian X] (F : X.Modules)
-    [F.IsCoherent] :
+    [(Root.SheafOfModules.IsCoherent F)] :
     [IsReflexive F,
       ∀ x : X, Module.IsReflexive (ringStalk X.sheaf x) (modStalk F x),
       ∀ x : X, x ∈ closedPoints X →

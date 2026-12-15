@@ -36,18 +36,20 @@ direct image along the affine morphisms `a` and `b` (Stacks 08AI), on the affine
 * [Stacks Project, Tag 08AI](https://stacks.math.columbia.edu/tag/08AI)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism of étale charts preserves the points of the algebraic space they determine. -/
 theorem pointOfEtaleChart_map_toOver {X : AlgebraicSpaces B S hS} {W U : SmallEtale B S hS X.obj}
@@ -110,10 +112,10 @@ bijective on sections over the objects of the affine chart diagrams of `P` over 
 isomorphism. -/
 private theorem isIso_of_forall_bijective_modulePushforward_map_app {X : AlgebraicSpaces B S hS}
     (f : X ⟶ P) (hf : IsAffineHom B S hS f.hom) {M N : Modules.{u, u} B S hS X.obj X.property}
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) (g : M ⟶ N)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (g : M ⟶ N)
     (hbij : ∀ dT : ChartDiagram B S hS P.obj ((schemeSpaceFunctor B S hS).obj Y').obj p.hom,
-      IsAffine ((SmallEtale.toOver B S hS P.obj ⋙ BigFppfOver.toScheme B S hS).obj dT.U) →
-      IsAffine ((SmallEtale.toOver B S hS ((schemeSpaceFunctor B S hS).obj Y').obj ⋙
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS P.obj ⋙ BigFppfOver.toScheme B S hS).obj dT.U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS ((schemeSpaceFunctor B S hS).obj Y').obj ⋙
         BigFppfOver.toScheme B S hS).obj dT.V) →
       Function.Bijective (((modulePushforward B S hS f).map g).val.app (op dT.U))) :
     IsIso g := by
@@ -138,8 +140,8 @@ variable {A : Modules.{u, u} B S hS V.obj V.property}
 
 /-- **The glued module is quasi-coherent**: it is the kernel of `a_*A ⊕ b_*B' ⟶ (c ≫ a)_*c^*A`,
 a morphism of quasi-coherent modules. -/
-theorem isQuasicoherentOnSite_glue (hA : A.IsQuasicoherentOnSite)
-    (hB : B'.IsQuasicoherentOnSite) : (pullback φ ψ).IsQuasicoherentOnSite := by
+theorem isQuasicoherentOnSite_glue (hA : (SheafOfModules.IsQuasicoherentOnSite A))
+    (hB : (SheafOfModules.IsQuasicoherentOnSite B')) : (SheafOfModules.IsQuasicoherentOnSite (Limits.pullback φ ψ)) := by
   have := isClosedUnderKernels_quasicoherentSheaves_smallEtale B S hS P.obj P.property
   have h₁ := isQuasicoherentOnSite_modulePushforward_of_isAffineHom_unconditional B S hS a
     E.isAffineHom_a A hA
@@ -154,29 +156,29 @@ theorem isQuasicoherentOnSite_glue (hA : A.IsQuasicoherentOnSite)
     (SheafOfModules.isQuasicoherentOnSite_biprod h₁ h₂) h₃
 
 /-- The counit `a^*(a_*A ×_{(c ≫ a)_*c^*A} b_*B') ⟶ A`: the adjoint of the first projection. -/
-def glueCounitFst : (modulePullback B S hS a).obj (pullback φ ψ) ⟶ A :=
+def glueCounitFst : (modulePullback B S hS a).obj (Limits.pullback φ ψ) ⟶ A :=
   ((modulePullbackAdjunction B S hS a).homEquiv _ _).symm (pullback.fst φ ψ)
 
 /-- The counit `b^*(a_*A ×_{(c ≫ a)_*c^*A} b_*B') ⟶ B'`: the adjoint of the second projection. -/
-def glueCounitSnd : (modulePullback B S hS b).obj (pullback φ ψ) ⟶ B' :=
+def glueCounitSnd : (modulePullback B S hS b).obj (Limits.pullback φ ψ) ⟶ B' :=
   ((modulePullbackAdjunction B S hS b).homEquiv _ _).symm (pullback.snd φ ψ)
 
 variable (dT : ChartDiagram B S hS P.obj ((schemeSpaceFunctor B S hS).obj Y').obj p.hom)
 
 /-- The first counit carries the chart section of a section of the glued module to its first
 projection on the chart `W_Y`. -/
-theorem glueCounitFst_chartSection (m : (pullback φ ψ).val.obj (op dT.U)) :
+theorem glueCounitFst_chartSection (m : (Limits.pullback φ ψ).val.obj (op dT.U)) :
     (glueCounitFst φ ψ).val.app (op (E.WY dT))
-        (modulePullbackChartSection B S hS a (pullback φ ψ) (E.dWY dT) m) =
+        (modulePullbackChartSection B S hS a (Limits.pullback φ ψ) (E.dWY dT) m) =
       E.glueFst dT φ ψ m := by
   exact (homEquiv_symm_app_modulePullbackChartSection a _ (E.dWY dT) m).trans
     (E.glueFst_apply dT φ ψ m).symm
 
 /-- The second counit carries the chart section of a section of the glued module to its second
 projection on the chart `W_{Z'}`. -/
-theorem glueCounitSnd_chartSection (m : (pullback φ ψ).val.obj (op dT.U)) :
+theorem glueCounitSnd_chartSection (m : (Limits.pullback φ ψ).val.obj (op dT.U)) :
     (glueCounitSnd φ ψ).val.app (op (E.WZ' dT))
-        (modulePullbackChartSection B S hS b (pullback φ ψ) (E.dWZ' dT) m) =
+        (modulePullbackChartSection B S hS b (Limits.pullback φ ψ) (E.dWZ' dT) m) =
       E.glueSnd dT φ ψ m := by
   exact (homEquiv_symm_app_modulePullbackChartSection b _ (E.dWZ' dT) m).trans
     (E.glueSnd_apply dT φ ψ m).symm
@@ -184,14 +186,14 @@ theorem glueCounitSnd_chartSection (m : (pullback φ ψ).val.obj (op dT.U)) :
 section Affine
 
 variable {φ ψ} (θ : (modulePullback B S hS d).obj B' ⟶ (modulePullback B S hS c).obj A)
-    (hU : IsAffine ((SmallEtale.toOver B S hS P.obj ⋙ BigFppfOver.toScheme B S hS).obj dT.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS ((schemeSpaceFunctor B S hS).obj Y').obj ⋙
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS P.obj ⋙ BigFppfOver.toScheme B S hS).obj dT.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS ((schemeSpaceFunctor B S hS).obj Y').obj ⋙
       BigFppfOver.toScheme B S hS).obj dT.V))
 
 include hU hV in
 /-- On an affine chart diagram `dT`, the first counit is bijective on sections over the chart
 `W_Y`. -/
-theorem bijective_glueCounitFst_app (hA : A.IsQuasicoherentOnSite) (hB : B'.IsQuasicoherentOnSite)
+theorem bijective_glueCounitFst_app (hA : (SheafOfModules.IsQuasicoherentOnSite A)) (hB : (SheafOfModules.IsQuasicoherentOnSite B'))
     (hθ : IsIso θ)
     (hφ : ∀ x, modulePushforwardCounitApp B S hS (c ≫ a) ((modulePullback B S hS c).obj A)
         (E.dWZW dT) (φ.val.app (op dT.U) x) =
@@ -202,7 +204,7 @@ theorem bijective_glueCounitFst_app (hA : A.IsQuasicoherentOnSite) (hB : B'.IsQu
       θ.val.app (op (E.WZ dT)) (modulePullbackChartSection B S hS d B' (E.dWZZ' dT)
         (modulePushforwardCounitApp B S hS b B' (E.dWZ' dT) y))) :
     Function.Bijective ((glueCounitFst φ ψ).val.app (op (E.WY dT))) :=
-  (isBaseChangeAlong_modulePullbackChartSectionₛₗ B S hS a (pullback φ ψ)
+  (isBaseChangeAlong_modulePullbackChartSectionₛₗ B S hS a (Limits.pullback φ ψ)
     (E.isQuasicoherentOnSite_glue φ ψ hA hB) (E.dWY dT) (E.isAffine_WY dT hU) hU).bijective_of_comp
     (E.isBaseChangeAlong_glueFst_glueSnd dT hU hV hA hB (θ := θ) hθ hφ hψ).1
     ((glueCounitFst φ ψ).val.app (op (E.WY dT))).hom (E.glueCounitFst_chartSection φ ψ dT)
@@ -210,7 +212,7 @@ theorem bijective_glueCounitFst_app (hA : A.IsQuasicoherentOnSite) (hB : B'.IsQu
 include hU hV in
 /-- On an affine chart diagram `dT`, the second counit is bijective on sections over the chart
 `W_{Z'}`. -/
-theorem bijective_glueCounitSnd_app (hA : A.IsQuasicoherentOnSite) (hB : B'.IsQuasicoherentOnSite)
+theorem bijective_glueCounitSnd_app (hA : (SheafOfModules.IsQuasicoherentOnSite A)) (hB : (SheafOfModules.IsQuasicoherentOnSite B'))
     (hθ : IsIso θ)
     (hφ : ∀ x, modulePushforwardCounitApp B S hS (c ≫ a) ((modulePullback B S hS c).obj A)
         (E.dWZW dT) (φ.val.app (op dT.U) x) =
@@ -221,7 +223,7 @@ theorem bijective_glueCounitSnd_app (hA : A.IsQuasicoherentOnSite) (hB : B'.IsQu
       θ.val.app (op (E.WZ dT)) (modulePullbackChartSection B S hS d B' (E.dWZZ' dT)
         (modulePushforwardCounitApp B S hS b B' (E.dWZ' dT) y))) :
     Function.Bijective ((glueCounitSnd φ ψ).val.app (op (E.WZ' dT))) :=
-  (isBaseChangeAlong_modulePullbackChartSectionₛₗ B S hS b (pullback φ ψ)
+  (isBaseChangeAlong_modulePullbackChartSectionₛₗ B S hS b (Limits.pullback φ ψ)
     (E.isQuasicoherentOnSite_glue φ ψ hA hB) (E.dWZ' dT) (E.isAffine_WZ' dT hU)
     hU).bijective_of_comp
     (E.isBaseChangeAlong_glueFst_glueSnd dT hU hV hA hB (θ := θ) hθ hφ hψ).2
@@ -230,8 +232,8 @@ theorem bijective_glueCounitSnd_app (hA : A.IsQuasicoherentOnSite) (hB : B'.IsQu
 include hU hV in
 /-- On an affine chart diagram `dT`, the direct image along `a` of the first counit is bijective on
 sections over `dT.U`. -/
-theorem bijective_modulePushforward_map_glueCounitFst_app (hA : A.IsQuasicoherentOnSite)
-    (hB : B'.IsQuasicoherentOnSite) (hθ : IsIso θ)
+theorem bijective_modulePushforward_map_glueCounitFst_app (hA : (SheafOfModules.IsQuasicoherentOnSite A))
+    (hB : (SheafOfModules.IsQuasicoherentOnSite B')) (hθ : IsIso θ)
     (hφ : ∀ x, modulePushforwardCounitApp B S hS (c ≫ a) ((modulePullback B S hS c).obj A)
         (E.dWZW dT) (φ.val.app (op dT.U) x) =
       modulePullbackChartSection B S hS c A (E.dWZ dT)
@@ -248,8 +250,8 @@ theorem bijective_modulePushforward_map_glueCounitFst_app (hA : A.IsQuasicoheren
 include hU hV in
 /-- On an affine chart diagram `dT`, the direct image along `b` of the second counit is bijective
 on sections over `dT.U`. -/
-theorem bijective_modulePushforward_map_glueCounitSnd_app (hA : A.IsQuasicoherentOnSite)
-    (hB : B'.IsQuasicoherentOnSite) (hθ : IsIso θ)
+theorem bijective_modulePushforward_map_glueCounitSnd_app (hA : (SheafOfModules.IsQuasicoherentOnSite A))
+    (hB : (SheafOfModules.IsQuasicoherentOnSite B')) (hθ : IsIso θ)
     (hφ : ∀ x, modulePushforwardCounitApp B S hS (c ≫ a) ((modulePullback B S hS c).obj A)
         (E.dWZW dT) (φ.val.app (op dT.U) x) =
       modulePullbackChartSection B S hS c A (E.dWZ dT)
@@ -271,7 +273,7 @@ variable {φ ψ} (θ : (modulePullback B S hS d).obj B' ⟶ (modulePullback B S 
 
 /-- **The glued module restricts to `A` on `V`** (Stacks 08KV): the counit `a^*G ⟶ A` is an
 isomorphism. -/
-theorem isIso_glueCounitFst (hA : A.IsQuasicoherentOnSite) (hB : B'.IsQuasicoherentOnSite)
+theorem isIso_glueCounitFst (hA : (SheafOfModules.IsQuasicoherentOnSite A)) (hB : (SheafOfModules.IsQuasicoherentOnSite B'))
     (hθ : IsIso θ)
     (hφ : ∀ (dT : ChartDiagram B S hS P.obj ((schemeSpaceFunctor B S hS).obj Y').obj p.hom) x,
       modulePushforwardCounitApp B S hS (c ≫ a) ((modulePullback B S hS c).obj A)
@@ -292,7 +294,7 @@ theorem isIso_glueCounitFst (hA : A.IsQuasicoherentOnSite) (hB : B'.IsQuasicoher
 
 /-- **The glued module restricts to `B'` on `U'`** (Stacks 08KV): the counit `b^*G ⟶ B'` is an
 isomorphism. -/
-theorem isIso_glueCounitSnd (hA : A.IsQuasicoherentOnSite) (hB : B'.IsQuasicoherentOnSite)
+theorem isIso_glueCounitSnd (hA : (SheafOfModules.IsQuasicoherentOnSite A)) (hB : (SheafOfModules.IsQuasicoherentOnSite B'))
     (hθ : IsIso θ)
     (hφ : ∀ (dT : ChartDiagram B S hS P.obj ((schemeSpaceFunctor B S hS).obj Y').obj p.hom) x,
       modulePushforwardCounitApp B S hS (c ≫ a) ((modulePullback B S hS c).obj A)
@@ -312,7 +314,7 @@ theorem isIso_glueCounitSnd (hA : A.IsQuasicoherentOnSite) (hB : B'.IsQuasicoher
       (hφ _) (hψ _)
 
 /-- **The glued module of flat pieces is flat over `Y'`** (Stacks 07RW, read on the charts). -/
-theorem isFlatOver_glue (hA : A.IsQuasicoherentOnSite) (hB : B'.IsQuasicoherentOnSite)
+theorem isFlatOver_glue (hA : (SheafOfModules.IsQuasicoherentOnSite A)) (hB : (SheafOfModules.IsQuasicoherentOnSite B'))
     (hθ : IsIso θ)
     (hAf : IsFlatOver B S hS V.property pV.hom A) (hBf : IsFlatOver B S hS U'.property pU'.hom B')
     (hφ : ∀ (dT : ChartDiagram B S hS P.obj ((schemeSpaceFunctor B S hS).obj Y').obj p.hom) x,
@@ -325,7 +327,7 @@ theorem isFlatOver_glue (hA : A.IsQuasicoherentOnSite) (hB : B'.IsQuasicoherentO
         (E.dWZW dT) (ψ.val.app (op dT.U) y) =
       θ.val.app (op (E.WZ dT)) (modulePullbackChartSection B S hS d B' (E.dWZZ' dT)
         (modulePushforwardCounitApp B S hS b B' (E.dWZ' dT) y))) :
-    IsFlatOver B S hS P.property p.hom (pullback φ ψ) := by
+    IsFlatOver B S hS P.property p.hom (Limits.pullback φ ψ) := by
   refine isFlatOver_of_forall_flat_sections B S hS p _ (E.isQuasicoherentOnSite_glue φ ψ hA hB)
     fun x => ?_
   obtain ⟨d₀, u₀, hu₀⟩ := exists_chartDiagram_pointOfEtaleChart B S hS P.property
@@ -345,3 +347,4 @@ end ThickeningPushoutSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

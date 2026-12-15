@@ -40,18 +40,20 @@ image of a **unit of `𝒪_{U, u}`** as soon as its image in `Q(𝒪^h_{X, ξ})`
 * [Stacks Project, Tag 0EPX](https://stacks.math.columbia.edu/tag/0EPX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] PrimeDivisor.genericStalkMeromorphicAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
 
@@ -60,7 +62,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 /-- The map from the chart at the generic point of a prime divisor to the space is étale, in the
 sense of the presheaf-level property. -/
 private theorem PrimeDivisor.etale_presheaf_genericChart_toSpace :
-    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (Z.genericChart B S hS hX hdec).toSpace :=
   (isEtale_iff_presheaf_of_yoneda B S hS (Z.genericChart B S hS hX hdec).toSpace).1
     (Z.genericChart B S hS hX hdec).etale_toSpace
@@ -96,13 +98,13 @@ theorem PrimeDivisor.coheight_genericChart_point :
 the generic point of a prime divisor, at its distinguished point, is a discrete valuation ring. -/
 theorem PrimeDivisor.exists_isDiscreteValuationRing_genericStalkRing
     (hNormal : IsNormal B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y)) :
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y)) :
     ∃ _ : IsDomain ↥(Z.genericStalkRing B S hS hX hdec),
       IsDiscreteValuationRing ↥(Z.genericStalkRing B S hS hX hdec) := by
   have : AlgebraicGeometry.IsNormal
       ((BigFppfOver.toScheme B S hS).obj (Z.genericChart B S hS hX hdec).scheme) :=
     Z.isNormal_genericChart B S hS hX hdec hNormal
-  have : IsLocallyNoetherian
+  have : AlgebraicGeometry.IsLocallyNoetherian
       ((BigFppfOver.toScheme B S hS).obj (Z.genericChart B S hS hX hdec).scheme) :=
     Z.isLocallyNoetherian_chart B S hS hX hN (Z.genericChart B S hS hX hdec)
   exact ⟨inferInstance, isDiscreteValuationRing_stalk_of_coheight_eq_one
@@ -120,7 +122,7 @@ theorem PrimeDivisor.isLocalHom_genericStalkSectionsToHenselian :
       (Z.genericChart B S hS hX hdec)
   set e : ((structurePresheaf B S hS (Z.genericStalkSpace B S hS hX hdec).obj).obj
         (op (Z.genericStalkChart B S hS hX hdec))) ≃+* ↥(Z.genericStalkRing B S hS hX hdec) :=
-    (Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).commRingCatIsoToRingEquiv
   refine ⟨fun a h ↦ ?_⟩
   obtain ⟨u, hu⟩ : IsUnit (e a) := hloc.map_nonunit _ h
   refine IsUnit.of_mul_eq_one (e.symm ((u⁻¹ : _) : _)) (e.injective ?_)
@@ -130,7 +132,7 @@ theorem PrimeDivisor.isLocalHom_genericStalkSectionsToHenselian :
 /-! ### Unit-ness descends from `𝒪^h_{X, ξ}` to `𝒪_{U, u}` -/
 
 variable (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
     (L : Modules.{u, u} B S hS X hX) (hL : IsInvertibleModule (B := B) ⟨X, hX⟩ L)
 
 /-- The coefficient of Stacks 0EPR is the image of a unit of `𝒪_{U, u}` as soon as the canonical
@@ -153,7 +155,7 @@ theorem PrimeDivisor.exists_isUnit_genericStalkCoefficient_of_isUnit
     Z.exists_isDiscreteValuationRing_genericStalkRing B S hS hX hdec hNormal hN
   let : IsDomain ↥(Z.genericStalkRing B S hS hX hdec) := hdom
   let : IsDiscreteValuationRing ↥(Z.genericStalkRing B S hS hX hdec) := hdvr
-  let e := (Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).commRingCatIsoToRingEquiv
+  let e := (AlgebraicGeometry.Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).commRingCatIsoToRingEquiv
   let : IsDomain ((structurePresheaf B S hS (Z.genericStalkSpace B S hS hX hdec).obj).obj
       (op (Z.genericStalkChart B S hS hX hdec))) :=
     MulEquiv.isDomain ↥(Z.genericStalkRing B S hS hX hdec) e.toMulEquiv
@@ -188,3 +190,4 @@ theorem PrimeDivisor.exists_isUnit_genericStalkCoefficient_of_isUnit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

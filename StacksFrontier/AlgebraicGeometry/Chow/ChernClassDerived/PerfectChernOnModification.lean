@@ -77,7 +77,7 @@ theorem exists_fiberRank_eq_of_irreducibleSpace {Y : Scheme.{u}} [IrreducibleSpa
   let y : Y := _root_.genericPoint Y
   refine ⟨complexRank hP y, fun n ↦ ?_⟩
   let : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (P.X n) := hP.1 n
-  exact Scheme.Modules.isFiniteLocallyFreeOfRank_of_forall_fiberRank_eq (P.X n) _ fun x ↦
+  exact AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_forall_fiberRank_eq (P.X n) _ fun x ↦
     ((isLocallyConstant_fiberRank_X hP n).apply_eq_of_preconnectedSpace x y).trans
       (complexRank_apply hP y n).symm
 
@@ -118,9 +118,9 @@ complex E^bullet of finite locally free O_{W'}-modules of constant ranks represe
 for g' = b . g, and res_{g'}(c_p(E)) = c_p(E^bullet) in A^p(W') for the Chern classes c_p(E) of \
 Tag 0F9E (2), Stacks.Chow.perfectChernClass. The perfectness of E is not needed"]
 theorem exists_properBirational_res_perfectChernClass_eq (hE : HasDefinedChernClasses E)
-    {W : Scheme.{u}} [IsIntegral W] (g : W ⟶ X) [LocallyOfFiniteType g] :
-    ∃ (W' : Scheme.{u}) (b : W' ⟶ W) (_ : IsIntegral W') (_ : IsProper b),
-      IsBirational b ∧
+    {W : Scheme.{u}} [AlgebraicGeometry.IsIntegral W] (g : W ⟶ X) [LocallyOfFiniteType g] :
+    ∃ (W' : Scheme.{u}) (b : W' ⟶ W) (_ : AlgebraicGeometry.IsIntegral W') (_ : IsProper b),
+      AlgebraicGeometry.IsBirational b ∧
       ∃ (ℰ : CochainComplex W'.Modules ℤ) (ρ : ℤ →₀ ℕ)
         (hρ : ∀ n,
           AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (ℰ.X n) (ρ n)),

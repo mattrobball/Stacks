@@ -31,9 +31,10 @@ lifting isomorphism named, and the corresponding unit constraints.
   monoidal structures.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits MonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory
 open CochainComplex.KFlatMonoidal CochainComplex.KFlatBifunctor
 
 universe w w' v₁ u₁ v₂ u₂
@@ -309,3 +310,4 @@ end Derived
 end CategoryTheory
 
 end
+end Stacks

@@ -317,7 +317,7 @@ private theorem maximalIdeal_completedLocalRing (S : AlgebraizationSituation.{u}
       (maximalIdeal (S.U.toScheme.presheaf.stalk y)).map
         (algebraMap (S.U.toScheme.presheaf.stalk y) (completedLocalRing (idealOnOpen S) y)) :=
     (IsLocalRing.eq_maximalIdeal (AdicCompletion.isMaximal_map_of_le
-      (IdealSheafData.stalk (idealOnOpen S) y) (maximalIdeal _) hle
+      (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y) (maximalIdeal _) hle
       (Ideal.fg_of_isNoetherianRing _))).symm
   rw [hmax]
   exact Ideal.map_mono hle
@@ -380,7 +380,7 @@ public theorem isUniversallyCatenary_and_isPRing_completedLocalRing
       IsPRing Stacks.AdicCompletionFibre.cohenMacaulayRingMapProperty.{u}
         (completedLocalRing (idealOnOpen S) y') := by
   obtain ⟨L, hL⟩ := Dualizing.exists_isDualizingComplex_adicCompletion
-    (IdealSheafData.stalk (idealOnOpen S) y') (dualizingComplex_pointStalk S hdual y')
+    (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y') (dualizingComplex_pointStalk S hdual y')
   exact ⟨Dualizing.isUniversallyCatenary_of_isDualizingComplex_univ hL,
     Stacks.AdicCompletionFibre.isPRing_cohenMacaulayRingMapProperty_univ hL⟩
 
@@ -413,7 +413,7 @@ private theorem one_le_completedStalkDepth_of_height_two
     1 ≤ completedStalkDepth (idealOnOpen S) F y p := by
   obtain ⟨y', z', q, hspec, hy'z', hheight', hqy, hqI, hqdim⟩ :=
     exists_specializes_height_one S ha y z hyz hheight
-  have hJmax' : IdealSheafData.stalk (idealOnOpen S) y' ≤
+  have hJmax' : AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y' ≤
       maximalIdeal (S.U.toScheme.presheaf.stalk y') :=
     stalk_idealOnOpen_le_maximalIdeal S y' z' hy'z'
   have hp' : ¬ completedLocalIdeal (idealOnOpen S) y' ≤

@@ -45,13 +45,15 @@ formally smooth local homomorphism, as in the proof of Tag 0DZS.
 * [Stacks Project, Tag 0DZS](https://stacks.math.columbia.edu/tag/0DZS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- If `n.map ψ ≤ m` and `χ` kills `m ^ k`, then `χ ∘ ψ` kills `n ^ k`. -/
 private theorem pow_le_ker_comp_of_map_le {S T X : Type u} [CommRing S] [CommRing T]
@@ -415,3 +417,4 @@ theorem formallySmoothNAdic_algebraMap_iff_of_formallySmoothNAdic {Λ A A' : Typ
 end RingHom
 
 end
+end Stacks

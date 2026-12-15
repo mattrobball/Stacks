@@ -32,7 +32,7 @@ arbitrary rank for a closed immersion, depends on `𝒩` only up to an isomorphi
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.RegularIdealSheaf Stacks.AlgebraicGeometry.ReflexiveModules
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -75,12 +75,12 @@ end DualIso
 /-- **Two finite locally free modules with isomorphic duals have the same rank on every
 connected component.** -/
 theorem componentRank_eq_of_dualIso {W : Scheme.{u}} [LocallyConnectedSpace W] {E E' : W.Modules}
-    [SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
-    [SheafOfModules.IsFiniteLocallyFree.{u, u, u} E'] (ψ : dualSheaf E' ≅ dualSheaf E)
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E'] (ψ : dualSheaf E' ≅ dualSheaf E)
     (a : _root_.ConnectedComponents W) : componentRank E a = componentRank E' a :=
-  (Scheme.Modules.fiberRank_dualSheaf E inferInstance _).symm.trans
-    ((Scheme.Modules.fiberRank_eq_of_iso ψ.symm _).trans
-      (Scheme.Modules.fiberRank_dualSheaf E' inferInstance _))
+  (AlgebraicGeometry.Scheme.Modules.fiberRank_dualSheaf E inferInstance _).symm.trans
+    ((AlgebraicGeometry.Scheme.Modules.fiberRank_eq_of_iso ψ.symm _).trans
+      (AlgebraicGeometry.Scheme.Modules.fiberRank_dualSheaf E' inferInstance _))
 
 section Completed
 
@@ -102,35 +102,35 @@ theorem completedVirtualNormalGysinClass_eq_of_dualIso :
   funext a
   rw [completedVirtualNormalGysinClass_apply, completedVirtualNormalGysinClass_apply]
   have key : ∀ (r r' : ℕ) (_ : r = r')
-      [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.toComponent i a).bundle r]
-      [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩'.toComponent i a).bundle r'],
+      [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.toComponent i a).bundle r]
+      [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩'.toComponent i a).bundle r'],
       DirectSum.of _ (r : ℤ)
-        (BivariantClass.copy C (gysinSystemOfInvertible C) ((Z.connectedComponentOpens a).ι ≫ sZ)
-          ((X.connectedComponentOpens (i.continuous.connectedComponentsMap a)).ι ≫ sX)
+        (BivariantClass.copy C (gysinSystemOfInvertible C) (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ)
+          (((AlgebraicGeometry.Scheme.connectedComponentOpens X (i.continuous.connectedComponentsMap a))).ι ≫ sX)
           (componentRestriction_comp_componentInclusion i a) _
-          (i.resConnectedComponent_comp_ι_comp hi a) (by simp)
-          (openImmersionComposite C ((Z.connectedComponentOpens a).ι ≫ sZ)
+          ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp i) hi a) (by simp)
+          (openImmersionComposite C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ)
             ((componentNeighbourhood i a).ι ≫ sX)
-            ((X.connectedComponentOpens (i.continuous.connectedComponentsMap a)).ι ≫ sX)
+            (((AlgebraicGeometry.Scheme.connectedComponentOpens X (i.continuous.connectedComponentsMap a))).ι ≫ sX)
             (componentRestriction i a) (componentInclusion i a)
             (componentRestriction_comp_structureMorphism C sZ sX i hi a)
             (by rw [← Category.assoc, Scheme.homOfLE_ι]) (r : ℤ)
-            (virtualNormalBundleClass C ((Z.connectedComponentOpens a).ι ≫ sZ)
+            (virtualNormalBundleClass C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ)
               ((componentNeighbourhood i a).ι ≫ sX) (componentRestriction i a)
               (componentRestriction_comp_structureMorphism C sZ sX i hi a) (𝒩.toComponent i a)
               r))) =
       DirectSum.of _ (r' : ℤ)
-        (BivariantClass.copy C (gysinSystemOfInvertible C) ((Z.connectedComponentOpens a).ι ≫ sZ)
-          ((X.connectedComponentOpens (i.continuous.connectedComponentsMap a)).ι ≫ sX)
+        (BivariantClass.copy C (gysinSystemOfInvertible C) (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ)
+          (((AlgebraicGeometry.Scheme.connectedComponentOpens X (i.continuous.connectedComponentsMap a))).ι ≫ sX)
           (componentRestriction_comp_componentInclusion i a) _
-          (i.resConnectedComponent_comp_ι_comp hi a) (by simp)
-          (openImmersionComposite C ((Z.connectedComponentOpens a).ι ≫ sZ)
+          ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp i) hi a) (by simp)
+          (openImmersionComposite C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ)
             ((componentNeighbourhood i a).ι ≫ sX)
-            ((X.connectedComponentOpens (i.continuous.connectedComponentsMap a)).ι ≫ sX)
+            (((AlgebraicGeometry.Scheme.connectedComponentOpens X (i.continuous.connectedComponentsMap a))).ι ≫ sX)
             (componentRestriction i a) (componentInclusion i a)
             (componentRestriction_comp_structureMorphism C sZ sX i hi a)
             (by rw [← Category.assoc, Scheme.homOfLE_ι]) (r' : ℤ)
-            (virtualNormalBundleClass C ((Z.connectedComponentOpens a).ι ≫ sZ)
+            (virtualNormalBundleClass C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ)
               ((componentNeighbourhood i a).ι ≫ sX) (componentRestriction i a)
               (componentRestriction_comp_structureMorphism C sZ sX i hi a) (𝒩'.toComponent i a)
               r'))) := by

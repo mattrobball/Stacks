@@ -76,7 +76,8 @@ it terminates because the second argument of `pairingCounit` strictly decreases.
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory MonoidalClosed
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory MonoidalClosed
 
 noncomputable section
 
@@ -249,3 +250,5 @@ theorem isIso_tensorInternalEnd_of_nonempty_hasRightDual (X Y : C)
 end MonoidalClosed
 
 end CategoryTheory
+end
+end Stacks

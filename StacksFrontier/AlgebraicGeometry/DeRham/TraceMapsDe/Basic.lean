@@ -58,6 +58,7 @@ names for the objects of one counterexample.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace AlgebraicGeometry.NoTraceOnOneForms
 
 /-- The polynomial ring `ℂ[x,y]` in two variables. -/
@@ -356,3 +357,4 @@ theorem two_mul_x_dy_not_mem_range :
   fun h => two_mul_x_dy_not_mem_span (differentialMap_range_le_quadratic_span h)
 
 end AlgebraicGeometry.NoTraceOnOneForms
+end Stacks

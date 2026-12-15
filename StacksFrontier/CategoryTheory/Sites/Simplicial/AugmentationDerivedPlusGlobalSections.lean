@@ -36,9 +36,10 @@ of `RΓ(X, K) = RΓ(U, a⁻¹K)` from cohomological descent `K = Ra_*a⁻¹K` in
 * [Stacks Project, Tag 0D70](https://stacks.math.columbia.edu/tag/0D70)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -68,19 +69,20 @@ def derivedPlusGlobalSectionsComparison :
     (Sheaf.Γ K AddCommGrpCat.{u}).rightDerivedFunctorPlus ⟶
       (totalInverseImageAb S D K a).rightDerivedFunctorPlus ⋙
         (Sheaf.Γ S.totalTopology AddCommGrpCat.{u}).rightDerivedFunctorPlus :=
-  (abelianTotalAdjunction S D K a).rightDerivedFunctorPlusSectionsPullback
+  (Adjunction.rightDerivedFunctorPlusSectionsPullback (abelianTotalAdjunction S D K a)
     (Sheaf.Γ K AddCommGrpCat.{u}) (Sheaf.Γ S.totalTopology AddCommGrpCat.{u})
     (Stacks.Topos.AbelianPushforward.abelianPushforwardΓIso S.totalTopology
-      (totalMorphismOfTopoi S D K a))
+      (totalMorphismOfTopoi S D K a)))
 
 /-- **`RΓ(D, K) = RΓ(C_total, a⁻¹K)` wherever cohomological descent holds**: the comparison is
 invertible at every `K ∈ D⁺(D)` at which the unit `K ⟶ Ra_*(a⁻¹K)` is invertible. -/
 theorem isIso_derivedPlusGlobalSectionsComparison_app
     (X : DerivedCategory.Plus (Sheaf K AddCommGrpCat.{u}))
-    [IsIso ((abelianTotalAdjunction S D K a).rightDerivedFunctorPlus.unit.app X)] :
+    [IsIso ((Adjunction.rightDerivedFunctorPlus (abelianTotalAdjunction S D K a)).unit.app X)] :
     IsIso ((derivedPlusGlobalSectionsComparison S D K a).app X) :=
   Adjunction.isIso_rightDerivedFunctorPlusSectionsPullback_app _ _ _ _ X
 
 end CategoryTheory.SimplicialSiteSituation.Augmentation
 
 end
+end Stacks

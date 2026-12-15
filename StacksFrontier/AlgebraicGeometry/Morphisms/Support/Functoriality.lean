@@ -42,12 +42,14 @@ Invariance of the support under an isomorphism is
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 open scoped ZeroObject
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {T : TopCat.{u}} {R : Sheaf (Opens.grothendieckTopology T) RingCat.{u}}
 
@@ -121,3 +123,4 @@ lemma supp_subset_of_retract {F G : SheafOfModules.{u} R} (i : F ‚ü∂ G) (r : G ‚
   exact (not_nontrivial_iff_subsingleton.2 (AddCommGrpCat.subsingleton_of_isZero hFz)) hx
 
 end SheafOfModules
+end Stacks

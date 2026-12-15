@@ -24,9 +24,10 @@ squares formed by `U_n ⟶ V_n` and the simplicial structure maps are cartesian.
 * `AlgebraicGeometry.BigFppfSpaceSite.isPullback_cechOverPullback_map`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial Stacks.CategoryTheory.Hypercovering
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial Stacks.CategoryTheory.Hypercovering
 open AlgebraicGeometry.Space
 
 universe u
@@ -49,8 +50,9 @@ theorem CategoryTheory.Pretopology.singleton_comp_mem_of_isIso {C : Type*} [Cate
   exact J.transitive _ Ti hg fun _ _ ⟨⟩ => J.has_isos e
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S}
 
 /-- Finite products in the slices of the algebraic spaces over `S`: fibre products. -/
 local instance (Y : T.Spaces) : HasFiniteProducts (Over Y) :=
@@ -83,7 +85,7 @@ theorem singleton_cechOver_obj_zero_mem (J : Pretopology T.Spaces) {V₀ Y : T.S
     Limits.productUniqueIso (fun _ : Fin 1 => Over.mk b₀)
   rw [← Over.w e.hom]
   have : IsIso e.hom.left := inferInstanceAs (IsIso ((Over.forget Y).map e.hom))
-  exact J.singleton_comp_mem_of_isIso e.hom.left b₀ hb₀
+  exact (CategoryTheory.Pretopology.singleton_comp_mem_of_isIso J e.hom.left b₀ hb₀)
 
 /-- **The Čech nerve of a covering morphism is a hypercovering** (Stacks 09X8): for a
 pretopology `J` on the algebraic spaces (e.g. that of the big fppf site) and `b₀ : V₀ ⟶ Y`
@@ -135,3 +137,4 @@ theorem isPullback_cechOverPullbackFst {V₀ Y X : T.Spaces} (b₀ : V₀ ⟶ Y)
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

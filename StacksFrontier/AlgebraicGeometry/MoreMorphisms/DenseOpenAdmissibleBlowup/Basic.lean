@@ -132,23 +132,23 @@ is the exceptional divisor (Tag 02OS), its further inverse image is an effective
 (Tag 0809), and the comparison isomorphism over `X` is flat (Tag 02OO). -/
 theorem isEffectiveCartierDivisor_comap_blowUpToBase_of_eq_mul {I A B : X.IdealSheafData}
     (h : I = A * B) :
-    Stacks.Divisors.IsEffectiveCartierDivisor (A.comap (blowUpToBase I)) := by
+    Stacks.Divisors.IsEffectiveCartierDivisor (A.comap (AlgebraicGeometry.blowUpToBase I)) := by
   subst h
   have hseq : Stacks.Divisors.IsEffectiveCartierDivisor
-      (A.comap (blowUpToBase (B.comap (blowUpToBase A)) ≫ blowUpToBase A)) := by
+      (A.comap (AlgebraicGeometry.blowUpToBase (B.comap (AlgebraicGeometry.blowUpToBase A)) ≫ AlgebraicGeometry.blowUpToBase A)) := by
     rw [Scheme.IdealSheafData.comap_comp]
-    exact AlgebraicGeometry.isPullbackDefined_blowUpToBase (B.comap (blowUpToBase A))
-      (exceptionalIdeal A) (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal A)
-  have e : Over.mk (blowUpToBase (B.comap (blowUpToBase A)) ≫ blowUpToBase A) ≅
-      Over.mk (blowUpToBase (A * B)) := AlgebraicGeometry.blowUpMulIso A B
+    exact AlgebraicGeometry.isPullbackDefined_blowUpToBase (B.comap (AlgebraicGeometry.blowUpToBase A))
+      (AlgebraicGeometry.exceptionalIdeal A) (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal A)
+  have e : Over.mk (AlgebraicGeometry.blowUpToBase (B.comap (AlgebraicGeometry.blowUpToBase A)) ≫ AlgebraicGeometry.blowUpToBase A) ≅
+      Over.mk (AlgebraicGeometry.blowUpToBase (A * B)) := AlgebraicGeometry.blowUpMulIso A B
   have : IsIso e.inv.left := by
     change IsIso ((Over.forget X).map e.inv)
     infer_instance
   have hpull := Stacks.Divisors.isPullbackDefined_of_flat e.inv.left _ hseq
-  have hmap : e.inv.left ≫ (blowUpToBase (B.comap (blowUpToBase A)) ≫ blowUpToBase A) =
-      blowUpToBase (A * B) := Over.w e.inv
+  have hmap : e.inv.left ≫ (AlgebraicGeometry.blowUpToBase (B.comap (AlgebraicGeometry.blowUpToBase A)) ≫ AlgebraicGeometry.blowUpToBase A) =
+      AlgebraicGeometry.blowUpToBase (A * B) := Over.w e.inv
   change Stacks.Divisors.IsEffectiveCartierDivisor
-    ((A.comap (blowUpToBase (B.comap (blowUpToBase A)) ≫ blowUpToBase A)).comap e.inv.left)
+    ((A.comap (AlgebraicGeometry.blowUpToBase (B.comap (AlgebraicGeometry.blowUpToBase A)) ≫ AlgebraicGeometry.blowUpToBase A)).comap e.inv.left)
     at hpull
   rwa [← Scheme.IdealSheafData.comap_comp, hmap] at hpull
 
@@ -159,16 +159,16 @@ invertible and ample relative to the blowup morphism.
 This repackages `AlgebraicGeometry.isRelativelyAmple_twist_reesSituation` with the invertibility
 of the twist (`AlgebraicGeometry.isInvertibleModule_twist_reesSituation`) as an explicit
 witness, the form consumed by the ampleness-on-a-complement predicate. -/
-theorem exists_isRelativelyAmple_twist (I : X.IdealSheafData) (hI : I.IsFiniteType)
-    (t : (reesSituation I).TwistTransition 1) :
-    ∃ (L : (blowUp I).Modules) (hL : AlgebraicGeometry.SheafOfModules.IsInvertible
-        (blowUp I).presheaf (blowUp I).ringCatSheaf.property L),
-      @Stacks.RelativeAmple.IsRelativelyAmple _ _ (blowUpToBase I) L hL := by
-  have hinv : Stacks.Ample.IsInvertibleModule (blowUp I)
+theorem exists_isRelativelyAmple_twist (I : X.IdealSheafData) (hI : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I))
+    (t : (AlgebraicGeometry.reesSituation I).TwistTransition 1) :
+    ∃ (L : (AlgebraicGeometry.blowUp I).Modules) (hL : AlgebraicGeometry.SheafOfModules.IsInvertible
+        (AlgebraicGeometry.blowUp I).presheaf (AlgebraicGeometry.blowUp I).ringCatSheaf.property L),
+      @Stacks.RelativeAmple.IsRelativelyAmple _ _ (AlgebraicGeometry.blowUpToBase I) L hL := by
+  have hinv : Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.blowUp I)
       (Stacks.RelativeProj.Situation.twist t) :=
     AlgebraicGeometry.isInvertibleModule_twist_reesSituation I t
   exact ⟨_, hinv, (Stacks.AmpleBridge.isRelativelyAmple_iff_isRelativelyAmple
-    (blowUpToBase I) _).mp (AlgebraicGeometry.isRelativelyAmple_twist_reesSituation I hI t)⟩
+    (AlgebraicGeometry.blowUpToBase I) _).mp (AlgebraicGeometry.isRelativelyAmple_twist_reesSituation I hI t)⟩
 
 /-- **The construction behind [Stacks, Tag 0GTT], at prescribed generic points.** Let `X` be
 a quasi-compact quasi-separated scheme and let `η 0, …, η (n-1)` be the generic points of
@@ -187,12 +187,12 @@ theorem exists_admissibleBlowup_effectiveCartierCover_of_genericPoints (X : Sche
     (hη : ∀ i, IsGenericPoint (η i) (Z i)) :
     ∃ (U : X.Opens) (I : X.IdealSheafData) (m : ℕ) (W : Fin m → X.Opens)
       (A : Fin m → X.IdealSheafData),
-      IsCompact (U : Set X) ∧ (∀ i, η i ∈ U) ∧ I.IsFiniteType ∧
-        Stacks.Blowup.IsAdmissibleBlowup U (blowUpToBase I) ∧
+      IsCompact (U : Set X) ∧ (∀ i, η i ∈ U) ∧ (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I) ∧
+        Stacks.Blowup.IsAdmissibleBlowup U (AlgebraicGeometry.blowUpToBase I) ∧
         (∀ i, IsAffineOpen (W i)) ∧
         (∀ x : X, ∃ i, x ∈ W i) ∧
-        (∀ i, Stacks.Divisors.IsEffectiveCartierDivisor ((A i).comap (blowUpToBase I))) ∧
-        (∀ i, ((A i).comap (blowUpToBase I)).support.compl = blowUpToBase I ⁻¹ᵁ W i) := by
+        (∀ i, Stacks.Divisors.IsEffectiveCartierDivisor ((A i).comap (AlgebraicGeometry.blowUpToBase I))) ∧
+        (∀ i, ((A i).comap (AlgebraicGeometry.blowUpToBase I)).support.compl = AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ W i) := by
   classical
   -- An affine open through any prescribed point and all the generic points, by Tag 01ZX.
   have htarget (x : X) : ∃ V : X.Opens, IsAffineOpen V ∧ x ∈ V ∧ ∀ i, η i ∈ V :=
@@ -218,28 +218,28 @@ theorem exists_admissibleBlowup_effectiveCartierCover_of_genericPoints (X : Sche
   have hηU : ∀ i, η i ∈ U := fun i =>
     (mem_inf_finset Finset.univ W (η i)).2 fun j _ => hVη (eS j).val i
   -- The finite type ideals cutting out the complements of the `W i`, by Tag 01PH.
-  have hAex (i : Fin m) : ∃ K : X.IdealSheafData, K.IsFiniteType ∧
+  have hAex (i : Fin m) : ∃ K : X.IdealSheafData, (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType K) ∧
       (K.support : Set X) = (W i : Set X)ᶜ :=
     AlgebraicGeometry.exists_isFiniteType_idealSheafData_support_eq_compl (W i) (hWcompact i)
   choose A hAft hAsupport using hAex
   let I : X.IdealSheafData := ∏ i, A i
-  have hIft : I.IsFiniteType := Stacks.Blowup.isFiniteType_prod Finset.univ A hAft
+  have hIft : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I) := Stacks.Blowup.isFiniteType_prod Finset.univ A hAft
   have hIavoid : Disjoint (U : Set X) (I.support : Set X) :=
     Stacks.Blowup.disjoint_support_prod U Finset.univ A fun i _ =>
       Set.disjoint_left.mpr fun x hxU hxi => ((hAsupport i).le hxi) (hUle i hxU)
   -- The complement of the inverse image of `A i` is the inverse image of `W i`.
   have hcompl (i : Fin m) :
-      ((A i).comap (blowUpToBase I)).support.compl = blowUpToBase I ⁻¹ᵁ W i := by
+      ((A i).comap (AlgebraicGeometry.blowUpToBase I)).support.compl = AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ W i := by
     refine Opens.ext (Set.ext fun x => ?_)
-    have h1 : x ∈ ((((A i).comap (blowUpToBase I)).support.compl : (blowUp I).Opens) :
-          Set (blowUp I)) ↔ (blowUpToBase I).base x ∉ ((A i).support : Set X) := by
+    have h1 : x ∈ ((((A i).comap (AlgebraicGeometry.blowUpToBase I)).support.compl : (AlgebraicGeometry.blowUp I).Opens) :
+          Set (AlgebraicGeometry.blowUp I)) ↔ (AlgebraicGeometry.blowUpToBase I).base x ∉ ((A i).support : Set X) := by
       rw [Scheme.IdealSheafData.support_comap]; exact Iff.rfl
-    have h2 : x ∈ ((blowUpToBase I ⁻¹ᵁ W i : (blowUp I).Opens) : Set (blowUp I)) ↔
-        (blowUpToBase I).base x ∈ (W i : Set X) := Iff.rfl
+    have h2 : x ∈ ((AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ W i : (AlgebraicGeometry.blowUp I).Opens) : Set (AlgebraicGeometry.blowUp I)) ↔
+        (AlgebraicGeometry.blowUpToBase I).base x ∈ (W i : Set X) := Iff.rfl
     rw [h1, h2, show ((A i).support : Set X) = (W i : Set X)ᶜ from hAsupport i,
       Set.mem_compl_iff, not_not]
   refine ⟨U, I, m, W, A, hUcompact, hηU, hIft, ?_, hWaff, hWcover, fun i => ?_, hcompl⟩
-  · exact (Stacks.Blowup.isAdmissibleBlowup_iff U (blowUpToBase I)).mpr
+  · exact (Stacks.Blowup.isAdmissibleBlowup_iff U (AlgebraicGeometry.blowUpToBase I)).mpr
       ⟨I, (AlgebraicGeometry.finitePresentation_subschemeι_iff_isFiniteType I).mpr hIft, hIavoid,
         Iso.refl _, Category.id_comp _⟩
   · exact isEffectiveCartierDivisor_comap_blowUpToBase_of_eq_mul
@@ -291,12 +291,12 @@ theorem exists_admissibleBlowup_effectiveCartierCover (X : Scheme.{u})
     [CompactSpace X] [QuasiSeparatedSpace X] [Finite (irreducibleComponents X)] :
     ∃ (U : X.Opens) (I : X.IdealSheafData) (m : ℕ) (W : Fin m → X.Opens)
       (A : Fin m → X.IdealSheafData),
-      IsCompact (U : Set X) ∧ Dense (U : Set X) ∧ I.IsFiniteType ∧
-        Stacks.Blowup.IsAdmissibleBlowup U (blowUpToBase I) ∧
+      IsCompact (U : Set X) ∧ Dense (U : Set X) ∧ (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I) ∧
+        Stacks.Blowup.IsAdmissibleBlowup U (AlgebraicGeometry.blowUpToBase I) ∧
         (∀ i, IsAffineOpen (W i)) ∧
         (∀ x : X, ∃ i, x ∈ W i) ∧
-        (∀ i, Stacks.Divisors.IsEffectiveCartierDivisor ((A i).comap (blowUpToBase I))) ∧
-        (∀ i, ((A i).comap (blowUpToBase I)).support.compl = blowUpToBase I ⁻¹ᵁ W i) := by
+        (∀ i, Stacks.Divisors.IsEffectiveCartierDivisor ((A i).comap (AlgebraicGeometry.blowUpToBase I))) ∧
+        (∀ i, ((A i).comap (AlgebraicGeometry.blowUpToBase I)).support.compl = AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ W i) := by
   obtain ⟨n, Z, hZ, hinj, η, hη, hdense⟩ := exists_genericPoints_forall_mem_dense X
   obtain ⟨U, I, m, W, A, hUc, hηU, hrest⟩ :=
     exists_admissibleBlowup_effectiveCartierCover_of_genericPoints X Z hZ hinj η hη
@@ -312,7 +312,7 @@ theorem exists_isCompact_dense_isAdmissibleBlowup (X : Scheme.{u})
       ∃ (X' : Scheme.{u}) (f : X' ⟶ X), Stacks.Blowup.IsAdmissibleBlowup U f := by
   obtain ⟨U, I, m, W, A, hUc, hUd, -, hadm, -, -, -, -⟩ :=
     exists_admissibleBlowup_effectiveCartierCover X
-  exact ⟨U, hUc, hUd, blowUp I, blowUpToBase I, hadm⟩
+  exact ⟨U, hUc, hUd, AlgebraicGeometry.blowUp I, AlgebraicGeometry.blowUpToBase I, hadm⟩
 
 /-- **The argument of [Stacks, Tag 0GTT] at prescribed generic points, for any choice of
 chart-twist transition data.** Let `X` be a quasi-compact quasi-separated scheme and let
@@ -330,10 +330,10 @@ theorem exists_isCompact_isAdmissibleBlowup_isAmpleFamily_of_genericPoints (X : 
     [CompactSpace X] [QuasiSeparatedSpace X] {n : ℕ} (Z : Fin n → Set X)
     (hZ : ∀ i, Z i ∈ irreducibleComponents X) (hinj : Function.Injective Z) (η : Fin n → X)
     (hη : ∀ i, IsGenericPoint (η i) (Z i))
-    (h01NO : ∀ K : X.IdealSheafData, (reesSituation K).TwistTransition 1) :
+    (h01NO : ∀ K : X.IdealSheafData, (AlgebraicGeometry.reesSituation K).TwistTransition 1) :
     ∃ (U : X.Opens) (I : X.IdealSheafData), IsCompact (U : Set X) ∧ (∀ i, η i ∈ U) ∧
-      I.IsFiniteType ∧ Stacks.Blowup.IsAdmissibleBlowup U (blowUpToBase I) ∧
-        ∃ (J : Type u) (N : J → (blowUp I).Modules), (blowUp I).IsAmpleFamily N := by
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I) ∧ Stacks.Blowup.IsAdmissibleBlowup U (AlgebraicGeometry.blowUpToBase I) ∧
+        ∃ (J : Type u) (N : J → (AlgebraicGeometry.blowUp I).Modules), (AlgebraicGeometry.Scheme.IsAmpleFamily (AlgebraicGeometry.blowUp I) N) := by
   classical
   obtain ⟨U, I, m, W, A, hUc, hηU, hIft, hadm, hWaff, hWcover, hDeff, hcompl⟩ :=
     exists_admissibleBlowup_effectiveCartierCover_of_genericPoints X Z hZ hinj η hη
@@ -341,29 +341,29 @@ theorem exists_isCompact_isAdmissibleBlowup_isAmpleFamily_of_genericPoints (X : 
   have := hLinv
   refine ⟨U, I, hUc, hηU, hIft, hadm, ?_⟩
   refine Stacks.AmpleFamilyCartier.exists_isAmpleFamily_of_isAmpleOnComplement_cover
-    (fun i => (A i).comap (blowUpToBase I)) (fun _ => L) hDeff
+    (fun i => (A i).comap (AlgebraicGeometry.blowUpToBase I)) (fun _ => L) hDeff
     (fun _ => (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible
       _ _ L).mpr hLinv) ?_ ?_
   · intro x
-    obtain ⟨i, hi⟩ := hWcover ((blowUpToBase I).base x)
+    obtain ⟨i, hi⟩ := hWcover ((AlgebraicGeometry.blowUpToBase I).base x)
     exact ⟨i, by rwa [hcompl i]⟩
   · intro i
     have i1 : AlgebraicGeometry.SheafOfModules.IsInvertible
-        (blowUpToBase I ⁻¹ᵁ W i).toScheme.toRingedSpace.presheaf
-        (structureSheafRing (blowUpToBase I ⁻¹ᵁ W i).toScheme.toRingedSpace).property
-        ((Scheme.Modules.pullback (blowUpToBase I ⁻¹ᵁ W i).ι).obj L) :=
+        (AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ W i).toScheme.toRingedSpace.presheaf
+        (structureSheafRing (AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ W i).toScheme.toRingedSpace).property
+        ((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ W i).ι).obj L) :=
       Stacks.RingedSpace.algebraicGeometryIsInvertible_modulePullback
-        (blowUpToBase I ⁻¹ᵁ W i).ι.toLRSHom.toShHom L
+        (AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ W i).ι.toLRSHom.toShHom L
     have hAmp : AlgebraicGeometry.Scheme.Modules.IsAmple
-        (blowUpToBase I ⁻¹ᵁ W i).toScheme
-        ((Scheme.Modules.pullback (blowUpToBase I ⁻¹ᵁ W i).ι).obj L) :=
+        (AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ W i).toScheme
+        ((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ W i).ι).obj L) :=
       (Stacks.AmpleBridge.isAmple_iff_isAmple _ _).mp
         (hLrel.isAmple_preimage _ _ (W i) (hWaff i))
-    let eres := (Scheme.Modules.restrictFunctorIsoPullback (blowUpToBase I ⁻¹ᵁ W i).ι).app L
+    let eres := (Scheme.Modules.restrictFunctorIsoPullback (AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ W i).ι).app L
     have i2 : AlgebraicGeometry.SheafOfModules.IsInvertible
-        (blowUpToBase I ⁻¹ᵁ W i).toScheme.toRingedSpace.presheaf
-        (structureSheafRing (blowUpToBase I ⁻¹ᵁ W i).toScheme.toRingedSpace).property
-        ((Scheme.Modules.restrictFunctor (blowUpToBase I ⁻¹ᵁ W i).ι).obj L) :=
+        (AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ W i).toScheme.toRingedSpace.presheaf
+        (structureSheafRing (AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ W i).toScheme.toRingedSpace).property
+        ((Scheme.Modules.restrictFunctor (AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ W i).ι).obj L) :=
       Stacks.SheafOfModules.Invertible.isInvertible_of_iso _ _ eres.symm
     exact isAmpleOnComplement_of_support_compl_eq (hcompl i) i2
       (AlgebraicGeometry.Scheme.Modules.isAmple_of_iso eres.symm hAmp)
@@ -382,14 +382,14 @@ is supplied by `Stacks.RelativeProj.Situation.twistTransition`, which removes `h
 `Stacks.DenseOpenAdmissibleBlowup.exists_isCompact_dense_admissibleBlowup_isAmpleFamily`. -/
 theorem exists_isCompact_dense_isAdmissibleBlowup_isAmpleFamily (X : Scheme.{u})
     [CompactSpace X] [QuasiSeparatedSpace X] [Finite (irreducibleComponents X)]
-    (h01NO : ∀ K : X.IdealSheafData, (reesSituation K).TwistTransition 1) :
+    (h01NO : ∀ K : X.IdealSheafData, (AlgebraicGeometry.reesSituation K).TwistTransition 1) :
     ∃ U : X.Opens, IsCompact (U : Set X) ∧ Dense (U : Set X) ∧
       ∃ (X' : Scheme.{u}) (f : X' ⟶ X), Stacks.Blowup.IsAdmissibleBlowup U f ∧
-        ∃ (J : Type u) (N : J → X'.Modules), X'.IsAmpleFamily N := by
+        ∃ (J : Type u) (N : J → X'.Modules), (AlgebraicGeometry.Scheme.IsAmpleFamily X' N) := by
   obtain ⟨n, Z, hZ, hinj, η, hη, hdense⟩ := exists_genericPoints_forall_mem_dense X
   obtain ⟨U, I, hUc, hηU, -, hadm, hfam⟩ :=
     exists_isCompact_isAdmissibleBlowup_isAmpleFamily_of_genericPoints X Z hZ hinj η hη h01NO
-  exact ⟨U, hUc, hdense U hηU, blowUp I, blowUpToBase I, hadm, hfam⟩
+  exact ⟨U, hUc, hdense U hηU, AlgebraicGeometry.blowUp I, AlgebraicGeometry.blowUpToBase I, hadm, hfam⟩
 
 end Stacks.DenseOpenAdmissibleBlowup
 

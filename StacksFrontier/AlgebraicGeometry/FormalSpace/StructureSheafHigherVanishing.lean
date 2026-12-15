@@ -68,15 +68,17 @@ sections over every affine object of `X_étale`.
 * [Stacks Project, Tag 03FJ](https://stacks.math.columbia.edu/tag/03FJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe x u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : FppfSheaf B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : FppfSheaf B S hS}
 
 /-- **The structure sheaf `𝒪_X` of a countably indexed affine formal algebraic space `X`**
 (Stacks 0DEJ), a sheaf of topological rings on the small étale site `X_étale` of Stacks 0DEA read
@@ -96,7 +98,7 @@ noncomputable def CountablePresentation.structureSheafGlobalSectionsIso
     (P : CountablePresentation X) (R : Reduction B S hS X) :
     (P.structureSheaf R).obj.obj
         (Opposite.op (Space.representedTerminalChart (P.reductionIso R))) ≅
-      limit ((P.diagram ⋙ BigAffineFppf.toScheme B S hS).op ⋙ Scheme.Γ ⋙
+      limit ((P.diagram ⋙ BigAffineFppf.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ ⋙
         TopCommRingCat.discreteULiftFunctor.{u + 1}) :=
   Space.towerStructureSheafGlobalSectionsIso (P.reductionIso R) P.tower R.space.property
     P.isAffine_reductionObj
@@ -143,3 +145,4 @@ theorem subsingleton_sheafH_canonicalStructureSheaf (hX : IsAffineFormalAlgebrai
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

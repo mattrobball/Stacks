@@ -598,6 +598,7 @@ appearing nowhere in their statements and instance search reaches them first.
 * [Stacks Project, Tag 0GMW](https://stacks.math.columbia.edu/tag/0GMW)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -607,9 +608,9 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
-open CategoryTheory.Sheaf Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
+open _root_.CategoryTheory.Sheaf Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -661,7 +662,7 @@ def restrictedCommRingSheaf (A : CrystallineThickening S) :
 `...Thickening.ringRestrictionSheaf`, the sheaf of rings over which
 `...IsLocallyQuasiCoherent` states its conclusion. -/
 theorem toRingCat_restrictedCommRingSheaf (A : CrystallineThickening S) :
-    toRingCat (Opens.grothendieckTopology A.obj.thickening.target.scheme)
+    CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology A.obj.thickening.target.scheme)
         (restrictedCommRingSheaf A) =
       Thickening.ringRestrictionSheaf A.obj := rfl
 
@@ -669,7 +670,7 @@ theorem toRingCat_restrictedCommRingSheaf (A : CrystallineThickening S) :
 `restrictedCommRing` is the identity.  The restriction of `𝒪_{X/S}` is already a sheaf, so the
 morphism to its associated sheaf which [Stacks, Tag 0GMW] takes as input is the identity. -/
 theorem toRingCatMap_id_restrictedCommRingSheaf (A : CrystallineThickening S) :
-    toRingCatMap (Opens.grothendieckTopology A.obj.thickening.target.scheme)
+    CategoryTheory.Sheaf.toRingCatMap (Opens.grothendieckTopology A.obj.thickening.target.scheme)
         (𝟙 (restrictedCommRingSheaf A).obj) =
       𝟙 (Thickening.ringRestrictionSheaf A.obj).obj := rfl
 
@@ -679,7 +680,7 @@ sheafification of presheaves of modules of [Stacks, Tag 0GMW] available over the
 structure sheaf.  It is named, and proved by a `change`, because
 `CategoryTheory.Sheaf.toRingCatMap _ (𝟙 _)` is the identity by `rfl` and not syntactically. -/
 instance isIso_toRingCatMap_id_restrictedCommRingSheaf (A : CrystallineThickening S) :
-    IsIso (toRingCatMap (Opens.grothendieckTopology A.obj.thickening.target.scheme)
+    IsIso (CategoryTheory.Sheaf.toRingCatMap (Opens.grothendieckTopology A.obj.thickening.target.scheme)
       (𝟙 (restrictedCommRingSheaf A).obj)) := by
   change IsIso (𝟙 (Thickening.ringRestrictionSheaf A.obj).obj)
   infer_instance
@@ -744,7 +745,7 @@ instance search, so the renaming is paid for here once. -/
 def restrictedCoefficientSheaf (A : CrystallineThickening S)
     (F : SheafOfModules.{u} (structureSheaf S)) :
     SheafOfModules.{u}
-      (toRingCat (Opens.grothendieckTopology A.obj.thickening.target.scheme)
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology A.obj.thickening.target.scheme)
         (restrictedCommRingSheaf A)) :=
   CohomologyRestriction.moduleRestrictionSheaf F A
 
@@ -821,7 +822,7 @@ The only hypothesis carried is `hF`. -/
 theorem isQuasicoherentOnSite_tensorRestrictionSheaf
     {F : SheafOfModules.{u} (structureSheaf S)} (hF : IsLocallyQuasiCoherent F)
     (A : CrystallineThickening S) (i : ℕ) :
-    (tensorRestrictionSheaf A F i).IsQuasicoherentOnSite := by
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (tensorRestrictionSheaf A F i)) := by
   have : SheafOfModules.IsQuasicoherentOnSite (restrictedCoefficientSheaf A F) :=
     (hF A).choose_spec
   have : SheafOfModules.IsQuasicoherentOnSite
@@ -830,9 +831,9 @@ theorem isQuasicoherentOnSite_tensorRestrictionSheaf
         (𝟙 (restrictedCommRingSheaf A).obj)).obj
           (restrictedModule A (crysDifferentialForms S i))) :=
     isQuasicoherentOnSite_crysDifferentialFormsRestriction S A.obj i
-  change ((PresheafOfModules.moduleSheafification
+  change (Stacks.SheafOfModules.IsQuasicoherentOnSite ((PresheafOfModules.moduleSheafification
     (Opens.grothendieckTopology A.obj.thickening.target.scheme)
-    (𝟙 (restrictedCommRingSheaf A).obj)).obj (tensorRestriction A F i)).IsQuasicoherentOnSite
+    (𝟙 (restrictedCommRingSheaf A).obj)).obj (tensorRestriction A F i)))
   rw [tensorRestriction_eq]
   exact Stacks.MonoidalRestrictionTensor.isQuasicoherentOnSite_moduleSheafification_tensorObj
     (Opens.grothendieckTopology A.obj.thickening.target.scheme)
@@ -956,11 +957,12 @@ theorem vanishing07JJ_tensorDifferentialFormsSheaf
     Presheaf.isSheaf_comp_of_isSheaf _ _ AddCommGrpCat.uliftFunctor.{u + 1, u}
       (tensorRestrictionSheaf A F i).isSheaf,
     ?_, ?_, fun g hg p hp ↦ isZero_cechHomology_ulift hF A i g hg p hp⟩
-  · exact Presheaf.isLocallyInjective_whiskerRight_uliftFunctor _ _
-  · exact Presheaf.isLocallySurjective_whiskerRight_uliftFunctor _ _
+  · exact CategoryTheory.Presheaf.isLocallyInjective_whiskerRight_uliftFunctor _ _
+  · exact CategoryTheory.Presheaf.isLocallySurjective_whiskerRight_uliftFunctor _ _
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
 
 end
+end Stacks

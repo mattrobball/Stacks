@@ -51,25 +51,27 @@ Stacks tag 0BG9.
 * [Stacks Project, Tag 05GG](https://stacks.math.columbia.edu/tag/05GG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace IsLocalRing TensorProduct
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.IsLocalRing _root_.TensorProduct
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Kernels of morphisms with reduced source -/
 
 /-- The kernel of the canonical morphism from the spectrum of the residue field at a closed point
 is the vanishing ideal sheaf of that point. -/
-theorem fromSpecResidueField_ker_eq_vanishingIdeal {Y : Scheme.{u}} (y : Y)
+theorem fromSpecResidueField_ker_eq_vanishingIdeal {Y : AlgebraicGeometry.Scheme.{u}} (y : Y)
     (hy : IsClosed ({y} : Set Y)) :
-    (Y.fromSpecResidueField y).ker = Scheme.IdealSheafData.vanishingIdeal ⟨{y}, hy⟩ := by
+    (Y.fromSpecResidueField y).ker = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨{y}, hy⟩ := by
   rw [Scheme.Hom.ker_eq_vanishingIdeal_closure_range]
   congr 1
   apply Closeds.ext
-  rw [Closeds.coe_closure, Scheme.range_fromSpecResidueField]
+  rw [Closeds.coe_closure, AlgebraicGeometry.Scheme.range_fromSpecResidueField]
   exact hy.closure_eq
 
 /-! ### Fibres of a base change to the completion -/
@@ -104,10 +106,10 @@ theorem isIso_fiber_of_flat_quotient_iso
     (hq : Function.Bijective (Ideal.quotientMap (I.map (algebraMap R S))
       (algebraMap R S) Ideal.le_comap_map))
     (x : PrimeSpectrum R) (hx : I ≤ x.asIdeal) :
-    IsIso ((Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberToSpecResidueField x) := by
-  apply ((MorphismProperty.isomorphisms Scheme).arrow_mk_iso_iff
-    (Spec.fiberToSpecResidueFieldIso R S x)).mpr
-  apply isIso_SpecMap_iff.mpr
+    IsIso ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberToSpecResidueField x) := by
+  apply ((MorphismProperty.isomorphisms AlgebraicGeometry.Scheme).arrow_mk_iso_iff
+    (AlgebraicGeometry.Spec.fiberToSpecResidueFieldIso R S x)).mpr
+  apply AlgebraicGeometry.isIso_SpecMap_iff.mpr
   apply tensorProduct_includeLeft_bijective_of_isNilpotent_ideal_map I hflat hq
   have hI : I.map (algebraMap R x.asIdeal.ResidueField) = ⊥ := by
     rw [Ideal.map_eq_bot_iff_le_ker, Ideal.ker_algebraMap_residueField]
@@ -122,15 +124,15 @@ theorem isIso_fiberToSpecResidueField_of_isPullback
     (I : Ideal R) (hflat : Module.Flat R S)
     (hq : Function.Bijective (Ideal.quotientMap (I.map (algebraMap R S))
       (algebraMap R S) Ideal.le_comap_map))
-    {X Y : Scheme.{u}} {f : X ⟶ Spec (.of R)} {p : Y ⟶ X} {q : Y ⟶ Spec (.of S)}
-    (hsq : IsPullback p q f (Spec.map (CommRingCat.ofHom (algebraMap R S))))
+    {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ AlgebraicGeometry.Spec (.of R)} {p : Y ⟶ X} {q : Y ⟶ AlgebraicGeometry.Spec (.of S)}
+    (hsq : IsPullback p q f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))))
     (x : X) (hx : I ≤ (f.base x).asIdeal) :
     IsIso (p.fiberToSpecResidueField x) := by
-  have hiso : MorphismProperty.isomorphisms Scheme
-      ((Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberToSpecResidueField (f.base x)) :=
+  have hiso : MorphismProperty.isomorphisms AlgebraicGeometry.Scheme
+      ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberToSpecResidueField (f.base x)) :=
     isIso_fiber_of_flat_quotient_iso I hflat hq (f.base x) hx
-  exact (MorphismProperty.isomorphisms Scheme).of_isPullback
-    (isPullback_fiberToSpecResidueField_of_isPullback hsq.flip x) hiso
+  exact (MorphismProperty.isomorphisms AlgebraicGeometry.Scheme).of_isPullback
+    (AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback hsq.flip x) hiso
 
 /-- The completion of a Noetherian local ring is flat over it. -/
 private instance flat_adicCompletion (A : Type u) [CommRing A] [IsNoetherianRing A]
@@ -144,9 +146,9 @@ private instance flat_adicCompletion (A : Type u) [CommRing A] [IsNoetherianRing
 the completion of a Noetherian local ring `A` is the spectrum of the residue field. -/
 theorem isIso_fiberToSpecResidueField_of_isPullback_adicCompletion
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
-    {X Y : Scheme.{u}} {f : X ⟶ Spec (.of A)} {p : Y ⟶ X}
-    {q : Y ⟶ Spec (.of (AdicCompletion (maximalIdeal A) A))}
-    (hsq : IsPullback p q f (Spec.map (CommRingCat.ofHom
+    {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ AlgebraicGeometry.Spec (.of A)} {p : Y ⟶ X}
+    {q : Y ⟶ AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A))}
+    (hsq : IsPullback p q f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap A (AdicCompletion (maximalIdeal A) A)))))
     (x : X) (hx : maximalIdeal A ≤ (f.base x).asIdeal) :
     IsIso (p.fiberToSpecResidueField x) :=
@@ -158,13 +160,13 @@ theorem isIso_fiberToSpecResidueField_of_isPullback_adicCompletion
 /-- A fibre which is the spectrum of the residue field at the point consists of a single point,
 so the set-theoretic fibre there is a singleton. -/
 theorem exists_preimage_eq_singleton_of_isIso_fiberToSpecResidueField
-    {X Y : Scheme.{u}} (p : Y ⟶ X) (x : X) (h : IsIso (p.fiberToSpecResidueField x)) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ X) (x : X) (h : IsIso (p.fiberToSpecResidueField x)) :
     ∃ y : Y, p.base ⁻¹' {x} = {y} := by
   have hinj : Function.Injective (p.fiberToSpecResidueField x).base :=
     (p.fiberToSpecResidueField x).isOpenEmbedding.injective
   have hsub : Subsingleton (p.fiber x) :=
     ⟨fun a b => hinj (by
-      rw [Scheme.Hom.fiberToSpecResidueField_apply, Scheme.Hom.fiberToSpecResidueField_apply])⟩
+      rw [AlgebraicGeometry.Scheme.Hom.fiberToSpecResidueField_apply, AlgebraicGeometry.Scheme.Hom.fiberToSpecResidueField_apply])⟩
   obtain ⟨z⟩ : Nonempty (p.fiber x) :=
     ⟨(asIso (p.fiberToSpecResidueField x)).inv.base (closedPoint (X.residueField x))⟩
   refine ⟨(p.fiberι x).base z, ?_⟩
@@ -175,18 +177,18 @@ theorem exists_preimage_eq_singleton_of_isIso_fiberToSpecResidueField
 /-- The fibre of a morphism over a point at which it is the spectrum of the residue field is
 reduced. -/
 theorem isReduced_fiber_of_isIso_fiberToSpecResidueField
-    {X Y : Scheme.{u}} (p : Y ⟶ X) (x : X) (h : IsIso (p.fiberToSpecResidueField x)) :
-    IsReduced (p.fiber x) :=
-  isReduced_of_isOpenImmersion (p.fiberToSpecResidueField x)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ X) (x : X) (h : IsIso (p.fiberToSpecResidueField x)) :
+    AlgebraicGeometry.IsReduced (p.fiber x) :=
+  AlgebraicGeometry.isReduced_of_isOpenImmersion (p.fiberToSpecResidueField x)
 
 /-- A point mapping to `x` is the unique point of the fibre over `x`, if that fibre is `{y}`. -/
-private theorem eq_of_preimage_eq_singleton {X Y : Scheme.{u}} {p : Y ⟶ X} {x : X} {y y' : Y}
+private theorem eq_of_preimage_eq_singleton {X Y : AlgebraicGeometry.Scheme.{u}} {p : Y ⟶ X} {x : X} {y y' : Y}
     (hxy : p.base ⁻¹' {x} = {y}) (h : p.base y' = x) : y' = y :=
   Set.mem_singleton_iff.mp (hxy ▸ h)
 
 /-- If a flat morphism has nonempty fibres over every specialization of a point `x`, and some
 closed point `y` is alone in the fibre over `x`, then `x` is closed. -/
-theorem isClosed_singleton_of_flat {X Y : Scheme.{u}} (p : Y ⟶ X) [Flat p] {x : X} {y : Y}
+theorem isClosed_singleton_of_flat {X Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ X) [AlgebraicGeometry.Flat p] {x : X} {y : Y}
     (hxy : p.base ⁻¹' {x} = {y}) (hy : IsClosed ({y} : Set Y))
     (hfib : ∀ x' ∈ closure ({x} : Set X), (p.base ⁻¹' {x'}).Nonempty) :
     IsClosed ({x} : Set X) := by
@@ -194,7 +196,7 @@ theorem isClosed_singleton_of_flat {X Y : Scheme.{u}} (p : Y ⟶ X) [Flat p] {x 
   refine subset_antisymm (fun x' hx' => ?_) subset_closure
   obtain ⟨y', hy'⟩ := hfib x' hx'
   rw [Set.mem_preimage, Set.mem_singleton_iff] at hy'
-  obtain ⟨y₀, hy₀, hpy₀⟩ := Flat.generalizingMap p (a := y') (b := x)
+  obtain ⟨y₀, hy₀, hpy₀⟩ := AlgebraicGeometry.Flat.generalizingMap p (a := y') (b := x)
     (by rw [hy']; exact specializes_iff_mem_closure.mpr hx')
   have hmem : y' ∈ closure ({y} : Set Y) := by
     rw [← eq_of_preimage_eq_singleton hxy hpy₀]
@@ -206,30 +208,30 @@ theorem isClosed_singleton_of_flat {X Y : Scheme.{u}} (p : Y ⟶ X) [Flat p] {x 
 /-- The inverse image of the reduced point at `x` along a morphism whose fibre over `x` is the
 spectrum of the residue field is the reduced point at the unique preimage of `x`. -/
 theorem comap_vanishingIdeal_singleton_of_isIso_fiberToSpecResidueField
-    {X Y : Scheme.{u}} (p : Y ⟶ X) {x : X} {y : Y}
+    {X Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ X) {x : X} {y : Y}
     (h : IsIso (p.fiberToSpecResidueField x)) (hxy : p.base ⁻¹' {x} = {y})
     (hx : IsClosed ({x} : Set X)) (hy : IsClosed ({y} : Set Y)) :
-    (Scheme.IdealSheafData.vanishingIdeal ⟨{x}, hx⟩).comap p
-      = Scheme.IdealSheafData.vanishingIdeal ⟨{y}, hy⟩ := by
-  have : IsClosedImmersion (X.fromSpecResidueField x) :=
-    isClosed_singleton_iff_isClosedImmersion.mp hx
-  have : IsReduced (p.fiber x) := isReduced_fiber_of_isIso_fiberToSpecResidueField p x h
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨{x}, hx⟩).comap p
+      = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨{y}, hy⟩ := by
+  have : AlgebraicGeometry.IsClosedImmersion (X.fromSpecResidueField x) :=
+    AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hx
+  have : AlgebraicGeometry.IsReduced (p.fiber x) := isReduced_fiber_of_isIso_fiberToSpecResidueField p x h
   have hcl : Closeds.closure (Set.range (p.fiberι x).base) = (⟨{y}, hy⟩ : Closeds Y) :=
     Closeds.ext (by rw [Closeds.coe_closure, p.range_fiberι x, hxy]; exact hy.closure_eq)
   rw [← fromSpecResidueField_ker_eq_vanishingIdeal x hx,
-    ← Scheme.IdealSheafData.ker_fst_of_isClosedImmersion (X.fromSpecResidueField x) p]
+    ← AlgebraicGeometry.Scheme.IdealSheafData.ker_fst_of_isClosedImmersion (X.fromSpecResidueField x) p]
   change (p.fiberι x).ker = _
   rw [Scheme.Hom.ker_eq_vanishingIdeal_closure_range, hcl]
 
 /-- For a flat morphism whose fibres over the closure of the image of a closed point `y` are
 spectra of residue fields, the image `p y` is closed, `y` is alone above it, and the reduced
 point at `y` is the inverse image of the reduced point at `p y`. -/
-theorem isClosed_singleton_and_comap_vanishingIdeal {X Y : Scheme.{u}} (p : Y ⟶ X) [Flat p]
+theorem isClosed_singleton_and_comap_vanishingIdeal {X Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ X) [AlgebraicGeometry.Flat p]
     {y : Y} (hy : IsClosed ({y} : Set Y))
     (hfib : ∀ x' ∈ closure ({p.base y} : Set X), IsIso (p.fiberToSpecResidueField x')) :
     ∃ hx : IsClosed ({p.base y} : Set X), p.base ⁻¹' {p.base y} = {y} ∧
-      (Scheme.IdealSheafData.vanishingIdeal ⟨{p.base y}, hx⟩).comap p
-        = Scheme.IdealSheafData.vanishingIdeal ⟨{y}, hy⟩ := by
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨{p.base y}, hx⟩).comap p
+        = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨{y}, hy⟩ := by
   have hself : p.base y ∈ closure ({p.base y} : Set X) := subset_closure rfl
   obtain ⟨y', hy'⟩ := exists_preimage_eq_singleton_of_isIso_fiberToSpecResidueField p
     (p.base y) (hfib _ hself)
@@ -245,3 +247,4 @@ theorem isClosed_singleton_and_comap_vanishingIdeal {X Y : Scheme.{u}} (p : Y �
 end AlgebraicGeometry
 
 end
+end Stacks

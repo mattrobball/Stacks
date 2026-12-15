@@ -69,16 +69,18 @@ the exchanged square.
 * [Stacks Project, Tag 05UN](https://stacks.math.columbia.edu/tag/05UN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- **The source of a 1-morphism representable by algebraic spaces inherits a representable
 diagonal.** If `j : 𝒳 ⟶ 𝒴` is a 1-morphism of categories fibred in groupoids over the big fppf
@@ -97,7 +99,7 @@ theorem hasRepresentableDiagonal_of_isRepresentableByAlgebraicSpaces (j : 𝒳 �
     (hj : IsRepresentableByAlgebraicSpaces B S hS j.hom)
     (h𝒴 : HasRepresentableDiagonal B S hS 𝒴) :
     HasRepresentableDiagonal B S hS 𝒳 := by
-  have hfromSchemes : ∀ (𝒯 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)),
+  have hfromSchemes : ∀ (𝒯 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)),
       HasRepresentableDiagonal B S hS 𝒯 → IsRepresentableFromSchemes B S hS 𝒯 := fun 𝒯 h =>
     (isAlgebraicSpaceIsomPresheaf_iff_isRepresentableFromSchemes B S hS 𝒯).mp
       ((hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS 𝒯).mp h)
@@ -110,8 +112,8 @@ theorem hasRepresentableDiagonal_of_isRepresentableByAlgebraicSpaces (j : 𝒳 �
   have hya : IsRepresentableByAlgebraicSpaces B S hS ya.hom := hfromSchemes 𝒴 h𝒴 U ya.hom
   -- the 2-fibre product `𝒜 ×_𝒴 𝒳`, with its legs exchanged so that Stacks 0302 speaks about
   -- the projection to `𝒳`
-  let R : TwoCommSq j ya := (twoFibreSquare ya j).swap
-  have hR : IsTwoFibreProduct R := isTwoFibreProduct_swap (isTwoFibreSquare ya j)
+  let R : CategoryTheory.Bicategory.TwoCommSq j ya := (twoFibreSquare ya j).swap
+  have hR : CategoryTheory.Bicategory.IsTwoFibreProduct R := CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreSquare ya j)
   have hRpt : IsRepresentableByAlgebraicSpace B S hS R.pt :=
     isRepresentableByAlgebraicSpace_twoFibreProductSquare_pt B S hS j ya hj
       (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS U)
@@ -121,10 +123,10 @@ theorem hasRepresentableDiagonal_of_isRepresentableByAlgebraicSpaces (j : 𝒳 �
     isAlgebraicStack_of_isRepresentableByAlgebraicSpace.{u, u} B S hS R.pt hRpt
   -- the tautological section of the 2-fibre product over `𝒜`
   let tautological : 𝒜 ⟶ R.pt := Bicategory.InducedBicategory.mkHom
-    ⟨TwoFibreProductOver.lift 𝒜.val.p 𝒳.val.p 𝒴.val.p ya.hom.toFunctor j.hom.toFunctor 𝒜.val.p
+    ⟨CategoryTheory.TwoFibreProductOver.lift 𝒜.val.p 𝒳.val.p 𝒴.val.p ya.hom.toFunctor j.hom.toFunctor 𝒜.val.p
       (𝟭 𝒜.val.obj) xa.hom.toFunctor (Functor.id_comp _) xa.hom.w (Iso.refl _)
       (fun q => IsHomLift.id (ya.hom.w_obj q)),
-      TwoFibreProductOver.lift_comp_structureFunctor ..⟩
+      CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor ..⟩
   exact isRepresentableByAlgebraicSpaces_comp B S hS tautological R.fst
     (hfromSchemes R.pt hdiag U tautological.hom) hπ
 
@@ -147,7 +149,7 @@ theorem isAlgebraicStack_source_of_isRepresentableByAlgebraicSpaces (j : 𝒳 �
     (h𝒴 : IsAlgebraicStack.{u, w} B S hS 𝒴.val) :
     IsAlgebraicStack.{u, w} B S hS 𝒳.val := by
   obtain ⟨_, ⟨h𝒴stk, _⟩, h𝒴diag, U, g, hg, hgprop⟩ := h𝒴
-  have h𝒳stk : 𝒳.val.p.IsStack (BigFppfOver.topology B S hS) :=
+  have h𝒳stk : (CategoryTheory.Functor.IsStack 𝒳.val.p (BigFppfOver.topology B S hS)) :=
     isStack_of_isRepresentableByAlgebraicSpaces B S hS j hj h𝒴stk
   have h𝒳diag : HasRepresentableDiagonal B S hS 𝒳 :=
     hasRepresentableDiagonal_of_isRepresentableByAlgebraicSpaces B S hS j hj h𝒴diag
@@ -160,8 +162,8 @@ theorem isAlgebraicStack_source_of_isRepresentableByAlgebraicSpaces (j : 𝒳 �
       (Space.smoothMorphismProperty B S hS) gCat hgCat :=
     fun V y hy F hF he => (hgprop V y hy F hF he).2
   -- the atlas of `𝒴`, base changed along `j`
-  let R : TwoCommSq j gCat := (twoFibreSquare gCat j).swap
-  have hR : IsTwoFibreProduct R := isTwoFibreProduct_swap (isTwoFibreSquare gCat j)
+  let R : CategoryTheory.Bicategory.TwoCommSq j gCat := (twoFibreSquare gCat j).swap
+  have hR : CategoryTheory.Bicategory.IsTwoFibreProduct R := CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreSquare gCat j)
   have hW : IsRepresentableByAlgebraicSpace B S hS R.pt :=
     isRepresentableByAlgebraicSpace_twoFibreProductSquare_pt B S hS j gCat hj
       (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS U)
@@ -187,8 +189,8 @@ second `AlgebraicGeometry.Stack.isAlgebraicStack_source_of_isRepresentableByAlge
 @[stacks 05UN]
 theorem isStack_and_isAlgebraicStack_of_isRepresentableByAlgebraicSpaces (j : 𝒳 ⟶ 𝒴)
     (hj : IsRepresentableByAlgebraicSpaces B S hS j.hom) :
-    (𝒴.val.p.IsStack (BigFppfOver.topology B S hS) →
-        𝒳.val.p.IsStack (BigFppfOver.topology B S hS)) ∧
+    ((CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology B S hS)) →
+        (CategoryTheory.Functor.IsStack 𝒳.val.p (BigFppfOver.topology B S hS))) ∧
       (IsAlgebraicStack.{u, w} B S hS 𝒴.val → IsAlgebraicStack.{u, w} B S hS 𝒳.val) :=
   ⟨isStack_of_isRepresentableByAlgebraicSpaces B S hS j hj,
     isAlgebraicStack_source_of_isRepresentableByAlgebraicSpaces B S hS j hj⟩
@@ -196,3 +198,4 @@ theorem isStack_and_isAlgebraicStack_of_isRepresentableByAlgebraicSpaces (j : �
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

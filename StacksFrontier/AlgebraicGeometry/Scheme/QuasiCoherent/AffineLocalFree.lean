@@ -95,7 +95,7 @@ noncomputable def freeRestrictIso {Y : Scheme.{u}} (f : Y ⟶ X) [IsOpenImmersio
 
 /-- Finite local freeness of rank `r` only depends on the isomorphism class of the module. -/
 theorem isFiniteLocallyFreeOfRank_of_iso {F G : X.Modules} (e : F ≅ G) (r : ℕ)
-    (h : F.IsFiniteLocallyFreeOfRank r) : G.IsFiniteLocallyFreeOfRank r := fun x ↦
+    (h : (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank F r)) : (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank G r) := fun x ↦
   let ⟨U, hU, hi⟩ := h x
   ⟨U, hU, ⟨(restrictFunctor U.ι).mapIso e.symm ≪≫ hi.some⟩⟩
 
@@ -115,7 +115,7 @@ free of rank `r`, then every point of the image of `g` has an open neighbourhood
 `F` is free of rank `r`, and that neighbourhood is contained in the image of `g`. -/
 theorem exists_restrict_iso_free_of_isOpenImmersion {Y : Scheme.{u}} (g : Y ⟶ X)
     [IsOpenImmersion g] (F : X.Modules) (r : ℕ) (y : Y)
-    (h : (F.restrict g).IsFiniteLocallyFreeOfRank r) :
+    (h : (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank (F.restrict g) r)) :
     ∃ U : X.Opens, g.base y ∈ U ∧ U ≤ g.opensRange ∧
       Nonempty (F.restrict U.ι ≅ SheafOfModules.free.{u} (ULift (Fin r))) := by
   obtain ⟨W, hW, ⟨e⟩⟩ := h y
@@ -167,7 +167,7 @@ transported along `Stacks.Modules.tildeIsoRestrictFromSpec`. -/
 theorem isFiniteLocallyFreeOfRank_restrict_fromSpec (F : X.Modules) [F.IsQuasicoherent]
     {U : X.Opens} (hU : IsAffineOpen U) (r : ℕ)
     (h : Module.IsFiniteLocallyFreeOfRank Γ(X, U) Γ(F, U) r) :
-    (F.restrict hU.fromSpec).IsFiniteLocallyFreeOfRank r :=
+    (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank (F.restrict hU.fromSpec) r) :=
   isFiniteLocallyFreeOfRank_of_iso (tildeIsoRestrictFromSpec F hU) r
     ((tilde_isFiniteLocallyFreeOfRank_iff Γ(X, U) Γ(F, U) r).mpr h)
 
@@ -182,7 +182,7 @@ transported back to an open of `X` by
 theorem isFiniteLocallyFreeOfRank_of_module_affineOpens (F : X.Modules) [F.IsQuasicoherent]
     (r : ℕ) (h : ∀ x : X, ∃ U : X.affineOpens, x ∈ U.val ∧
       Module.IsFiniteLocallyFreeOfRank Γ(X, U.val) Γ(F, U.val) r) :
-    F.IsFiniteLocallyFreeOfRank r := by
+    (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank F r) := by
   intro x
   obtain ⟨U, hxU, hmod⟩ := h x
   have hU : IsAffineOpen U.val := U.property

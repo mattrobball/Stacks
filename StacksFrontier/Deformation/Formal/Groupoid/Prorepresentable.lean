@@ -45,7 +45,8 @@ transports along the isomorphisms.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace Deformation.GroupoidInFunctors
 
@@ -501,15 +502,15 @@ public theorem isProrepresentable_iff_objects_arrows
     (G : GroupoidInFunctors.{_, v, v}
       (ArtinianLocalAlgCat.{u, v, w} Λ k)) :
     GroupoidInFunctors.IsProrepresentable G ↔
-      (_root_.Deformation.IsProrepresentable G.objects ∧
-        _root_.Deformation.IsProrepresentable G.arrows) := by
+      (Deformation.IsProrepresentable G.objects ∧
+        Deformation.IsProrepresentable G.arrows) := by
   constructor
   · rintro ⟨H, hH, ⟨e⟩⟩
     rcases hH with ⟨P, ⟨f⟩⟩
     have key {X : ArtinianLocalAlgCat.{u, v, w} Λ k ⥤ Type v}
         {Y : CompleteLocalAlgCat.{u, v, w} Λ k ⥤ Type v}
         {R : CompleteLocalAlgCat.{u, v, w} Λ k} (i : X ≅ artinianToComplete ⋙ Y)
-        (j : Y ≅ uliftCoyoneda.{v}.obj (op R)) : _root_.Deformation.IsProrepresentable X :=
+        (j : Y ≅ uliftCoyoneda.{v}.obj (op R)) : Deformation.IsProrepresentable X :=
       ⟨R, ⟨i.trans ((whiskerNatIso artinianToComplete j).trans
         (whiskerNatIso artinianToComplete (uliftCoyonedaIso R)))⟩⟩
     exact ⟨key (objectsIso e) (objectsIso f), key (arrowsIso e) (arrowsIso f)⟩
@@ -547,10 +548,11 @@ public theorem isProrepresentable_iff_objectsULift_arrowsULift
     (G : GroupoidInFunctors.{_, v, v}
       (ArtinianLocalAlgCat.{u, v, w} Λ k)) :
     GroupoidInFunctors.IsProrepresentable G ↔
-      (_root_.Deformation.IsProrepresentableULift G.objects ∧
-        _root_.Deformation.IsProrepresentableULift G.arrows) := by
-  rw [_root_.Deformation.isProrepresentableULift_iff,
-    _root_.Deformation.isProrepresentableULift_iff]
+      (IsProrepresentableULift G.objects ∧
+        IsProrepresentableULift G.arrows) := by
+  rw [isProrepresentableULift_iff,
+    isProrepresentableULift_iff]
   exact isProrepresentable_iff_objects_arrows G
 
 end Deformation.GroupoidInFunctors
+end Stacks

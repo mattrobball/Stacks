@@ -61,12 +61,12 @@ variable {C : Type w} [Category.{w} C] {J : GrothendieckTopology C} {O : Sheaf J
   {R : DerivedCategory (SheafOfModules.{w} O) ⥤ DerivedCategory (SheafOfModules.{w} O')}
   (adj : L ⊣ R) [L.CommShift ℤ] [L.IsTriangulated] (eL : L ≅ F.mapDerivedCategory)
   (A : ObjectProperty (SheafOfModules.{w} O)) (A' : ObjectProperty (SheafOfModules.{w} O'))
-  [A.IsWeakSerreClass] [A'.IsWeakSerreClass]
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass A')]
   (hA : ∀ M, A' M → A (F.obj M))
 
 include hA eL in
 omit [L.CommShift ℤ] [L.IsTriangulated] [EnoughInjectives (SheafOfModules.{w} O)]
-  [EnoughInjectives (SheafOfModules.{w} O')] [A'.IsWeakSerreClass] in
+  [EnoughInjectives (SheafOfModules.{w} O')] [(CategoryTheory.ObjectProperty.IsWeakSerreClass A')] in
 /-- `L` carries `D_{𝒜'}` into `D_𝒜`: its cohomology objects are `F` of those of the source. -/
 theorem derivedCategoryB_obj_of_iso_adjunctionUnboundedEquivalence
     (K : DerivedCategory (SheafOfModules.{w} O'))
@@ -81,7 +81,7 @@ variable (hEquiv : (A.lift (A'.ι ⋙ F) (fun N ↦ hA N.obj N.property)).IsEqui
 
 include hA hEquiv hUnit eL in
 omit [L.CommShift ℤ] [L.IsTriangulated] [EnoughInjectives (SheafOfModules.{w} O)]
-  [EnoughInjectives (SheafOfModules.{w} O')] [A.IsWeakSerreClass] [A'.IsWeakSerreClass] in
+  [EnoughInjectives (SheafOfModules.{w} O')] [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass A')] in
 /-- **For `ℱ` in `𝒜` the object `R ℱ` lives in degrees `≤ 0`**: it is the object `ℱ'` of `𝒜'`
 with `F ℱ' ≅ ℱ`, placed in degree zero. -/
 theorem isLE_rightAdjoint_singleFunctor_obj_of_iso_adjunctionUnboundedEquivalence
@@ -148,7 +148,7 @@ include hA hEquiv hUnit eL basisCover vanishing basisCover' vanishing' in
 /-- **The counit `L R K ⟶ K` is invertible for every `K` of `D_𝒜`**, granted that it is on
 `D⁺_𝒜`: truncate, and compare through Tag 0D6U, part (b). -/
 theorem isIso_counit_app_of_derivedCategoryB_of_iso_adjunctionUnboundedEquivalence
-    (hCounitPlus : DerivedCategoryB.derivedCategoryBPlus A ≤ adj.counitIsIso)
+    (hCounitPlus : DerivedCategoryB.derivedCategoryBPlus A ≤ (CategoryTheory.Adjunction.counitIsIso adj))
     (K : DerivedCategory (SheafOfModules.{w} O))
     (hK : DerivedCategoryB.derivedCategoryB A K) :
     IsIso (adj.counit.app K) := by
@@ -160,7 +160,7 @@ theorem isIso_counit_app_of_derivedCategoryB_of_iso_adjunctionUnboundedEquivalen
   rw [DerivedCategory.isIso_iff]
   intro j
   obtain ⟨n, hn⟩ : ∃ n : ℕ, -(n : ℤ) ≤ j := ⟨(-j).toNat, by omega⟩
-  have hπ := DerivedCategory.isIso_homologyMap_truncGEπ_app (-(n : ℤ)) j hn K
+  have hπ := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app (-(n : ℤ)) j hn K
   have hε : IsIso (adj.counit.app ((DerivedCategory.TStructure.t.truncGE (-(n : ℤ))).obj K)) :=
     hCounitPlus _ (Stacks.Cohomology.OlssonLaszlo.truncGETower_obj_mem_plus A K hK n)
   have hRπ : IsIso ((DerivedCategory.homologyFunctor (SheafOfModules.{w} O') j).map
@@ -204,7 +204,7 @@ omit [HasSheafify J AddCommGrpCat] [J.WEqualsLocallyBijective AddCommGrpCat]
   [HasSheafify J' AddCommGrpCat] [J'.WEqualsLocallyBijective AddCommGrpCat]
   [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F] [L.CommShift ℤ]
   [L.IsTriangulated] [EnoughInjectives (SheafOfModules.{w} O)]
-  [EnoughInjectives (SheafOfModules.{w} O')] [A.IsWeakSerreClass] [A'.IsWeakSerreClass] in
+  [EnoughInjectives (SheafOfModules.{w} O')] [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass A')] in
 /-- **`F` reflects isomorphisms between objects of `𝒜'`**, because it induces an equivalence
 `𝒜' ⟶ 𝒜`. -/
 theorem isIso_of_isIso_map_of_isEquivalence_adjunctionUnboundedEquivalence
@@ -221,7 +221,7 @@ include hA hEquiv hUnit eL basisCover vanishing basisCover' vanishing' in
 /-- **The unit `K ⟶ R L K` is invertible for every `K` of `D_{𝒜'}`**: by the triangle identity
 `L` of it is invertible, and `F = H^j ∘ L` reflects isomorphisms between objects of `𝒜'`. -/
 theorem isIso_unit_app_of_derivedCategoryB_of_iso_adjunctionUnboundedEquivalence
-    (hCounitPlus : DerivedCategoryB.derivedCategoryBPlus A ≤ adj.counitIsIso)
+    (hCounitPlus : DerivedCategoryB.derivedCategoryBPlus A ≤ (CategoryTheory.Adjunction.counitIsIso adj))
     (K : DerivedCategory (SheafOfModules.{w} O'))
     (hK : DerivedCategoryB.derivedCategoryB A' K) :
     IsIso (adj.unit.app K) := by
@@ -272,21 +272,21 @@ noncomputable def adjunctionUnboundedOfIsoAdjunctionUnboundedEquivalence :
 /-- **The equivalence `D_{𝒜'} ≌ D_𝒜` for an abstract adjunction**, granted that the counit is
 invertible on `D⁺_𝒜`: both restricted adjoints are then fully faithful. -/
 noncomputable def equivalenceUnboundedOfIsoAdjunctionUnboundedEquivalence
-    (hCounitPlus : DerivedCategoryB.derivedCategoryBPlus A ≤ adj.counitIsIso) :
+    (hCounitPlus : DerivedCategoryB.derivedCategoryBPlus A ≤ (CategoryTheory.Adjunction.counitIsIso adj)) :
     (DerivedCategoryB.derivedCategoryB A').FullSubcategory ≌
       (DerivedCategoryB.derivedCategoryB A).FullSubcategory :=
-  have hUnitB : DerivedCategoryB.derivedCategoryB A' ≤ adj.unitIsIso := fun K hK ↦
+  have hUnitB : DerivedCategoryB.derivedCategoryB A' ≤ (CategoryTheory.Adjunction.unitIsIso adj) := fun K hK ↦
     isIso_unit_app_of_derivedCategoryB_of_iso_adjunctionUnboundedEquivalence F adj eL A A' hA
       hEquiv hUnit
       B basisCover degreeBound coverings vanishing
       B' basisCover' degreeBound' coverings' vanishing' hCounitPlus K hK
-  have hCounitB : DerivedCategoryB.derivedCategoryB A ≤ adj.counitIsIso := fun K hK ↦
+  have hCounitB : DerivedCategoryB.derivedCategoryB A ≤ (CategoryTheory.Adjunction.counitIsIso adj) := fun K hK ↦
     isIso_counit_app_of_derivedCategoryB_of_iso_adjunctionUnboundedEquivalence F adj eL A A' hA
       hEquiv hUnit
       B basisCover degreeBound coverings vanishing
       B' basisCover' degreeBound' coverings' vanishing' hCounitPlus K hK
-  letI hL := adj.fullyFaithfulιCompLeftAdjointOfLE hUnitB
-  letI hR := adj.fullyFaithfulιCompRightAdjointOfLE hCounitB
+  letI hL := (CategoryTheory.Adjunction.fullyFaithfulιCompLeftAdjointOfLE adj hUnitB)
+  letI hR := (CategoryTheory.Adjunction.fullyFaithfulιCompRightAdjointOfLE adj hCounitB)
   letI := hL.full
   letI := hL.faithful
   letI := hR.full
@@ -316,7 +316,7 @@ noncomputable def equivalenceUnboundedAdjunctionUnboundedEquivalence :
 
 end Core
 
-variable {X Y : RingedSite.{w, w, w}}
+variable {X Y : AlgebraicGeometry.RingedSite.{w, w, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [HasSheafify X.J AddCommGrpCat.{w}]
@@ -325,10 +325,10 @@ variable {X Y : RingedSite.{w, w, w}}
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [EnoughInjectives (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
   [EnoughInjectives (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
   (A : ObjectProperty (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
   (A' : ObjectProperty (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
-  [A.IsWeakSerreClass] [A'.IsWeakSerreClass]
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass A')]
 
 section Exact
 

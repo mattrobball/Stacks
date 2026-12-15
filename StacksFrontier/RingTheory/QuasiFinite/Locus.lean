@@ -49,6 +49,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 * `isOpen_quasiFiniteLocus`: the quasi-finite locus of a finite type ring map is open.
 -/
 
+namespace Stacks
 @[expose] public section
 
 
@@ -109,3 +110,4 @@ theorem isOpen_quasiFiniteLocus
     (PrimeSpectrum.mem_basicOpen r q).mpr hrq⟩
 
 end
+end Stacks

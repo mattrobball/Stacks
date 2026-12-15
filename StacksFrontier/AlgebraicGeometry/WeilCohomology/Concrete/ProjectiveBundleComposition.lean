@@ -128,9 +128,9 @@ variable {k : Type u} [Field k] {Z A B : Scheme.{u}}
   (sZ : Z ⟶ (fieldChowSituation k).S) (sA : A ⟶ (fieldChowSituation k).S)
   (sB : B ⟶ (fieldChowSituation k).S) [Smooth sZ] [IsSeparated sZ] [Smooth sA]
   [IsSeparated sA] [Smooth sB] [IsSeparated sB] [IsProper sA] {f d e t : ℕ}
-  (hZ : RelativeDimension sZ f) (hA : RelativeDimension sA d) (hB : RelativeDimension sB e)
+  (hZ : AlgebraicGeometry.RelativeDimension sZ f) (hA : AlgebraicGeometry.RelativeDimension sA d) (hB : AlgebraicGeometry.RelativeDimension sB e)
   (g : B ⟶ A) (hg : g ≫ sA = sB) [Flat g] [LocallyOfFiniteType g]
-  (ht : RelativeDimension g t) (L : B.Modules)
+  (ht : AlgebraicGeometry.RelativeDimension g t) (L : B.Modules)
   [SheafOfModules.IsInvertible B.sheaf.obj B.ringCatSheaf.property L]
 
 local notation "𝒞" => fieldChowSituation k
@@ -151,8 +151,8 @@ omit [Smooth sZ] [IsSeparated sZ] [Smooth sA] [IsSeparated sA] [Smooth sB] [IsSe
 include ht in
 /-- If `g` is flat of relative dimension `t`, then so is `1 × g`. -/
 theorem relativeDimension_prodMapRight :
-    RelativeDimension (prodMapRight sZ sA sB g hg) t :=
-  RelativeDimension.of_isPullback (isPullback_prodMapRight sZ sA sB g hg).flip ht
+    AlgebraicGeometry.RelativeDimension (prodMapRight sZ sA sB g hg) t :=
+  AlgebraicGeometry.RelativeDimension.of_isPullback (isPullback_prodMapRight sZ sA sB g hg).flip ht
 
 omit [Smooth sZ] [IsSeparated sZ] [Smooth sA] [IsSeparated sA] [Smooth sB] [IsSeparated sB]
     [IsProper sA] [Flat g] [LocallyOfFiniteType g] in
@@ -281,7 +281,7 @@ theorem compositionInt_capPow_graph (hdeg : (e : ℤ) = d + t) (r : ℤ) (s : �
       ((e : ℤ) - 0) (fundamentalChowClass 𝒞 (Γ ≫ prodBase sA sB) ((e : ℤ) - 0))
     have h3 := flatPullbackChowOfRelativeDimension_fundamentalChowClass 𝒞 (prodBase sZ sB)
       (Γ ≫ prodBase sA sB) (pullback.snd sZ sB) hsnd f
-      (RelativeDimension.of_isPullback (isPullback_graphSection sZ sA sB g hg).flip
+      (AlgebraicGeometry.RelativeDimension.of_isPullback (isPullback_graphSection sZ sA sB g hg).flip
         (relativeDimension_pr₂₃ k sZ sA sB hZ)) ((e : ℤ) - 0)
       (by rw [schemeDeltaDimension_congr 𝒞 hΓs]
           simpa using schemeDeltaDimension_le_of_relativeDimension sB hB)

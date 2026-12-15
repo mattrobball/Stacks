@@ -56,12 +56,13 @@ vector spaces; that characterization also determines it uniquely.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Objects of the strict fibres of a category of elements and of a quotient -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 /-- An element of a set-valued functor, as an object of the strict fibre of its category of
 elements. This is a section of `Deformation.elementsFiberValue`. -/
@@ -134,7 +135,7 @@ end
 /-! ### The tangent space of the quotient -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
@@ -322,3 +323,4 @@ public noncomputable def quotientTangentEquiv
 end
 
 end Deformation
+end Stacks

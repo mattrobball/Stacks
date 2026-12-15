@@ -61,6 +61,7 @@ Mathlib, so it is introduced here as a local instance.
 * [The Stacks Project, Tag 064K](https://stacks.math.columbia.edu/tag/064K)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
@@ -69,6 +70,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 universe u
 
 namespace CochainComplex.ExtendScalars
+open scoped _root_.CochainComplex
 
 variable {R S : Type u} [CommRing R] [CommRing S]
 
@@ -496,3 +498,4 @@ theorem extendScalarsMonoidalIso_associativity_inv :
 end CochainComplex.ExtendScalars
 
 end
+end Stacks

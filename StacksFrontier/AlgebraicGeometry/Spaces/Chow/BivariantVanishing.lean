@@ -106,13 +106,15 @@ Over the constructed Chow groups that argument is carried out in full, with
 * [Stacks Project, Tag 0ES2](https://stacks.math.columbia.edu/tag/0ES2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -120,7 +122,7 @@ attribute [local instance] pointTopology
 
 section Whole
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- An integral closed subspace `Z`, read as an integral closed subspace of itself: the reduced
@@ -490,3 +492,4 @@ end Vanishing
 end AlgebraicGeometry.Space
 
 end
+end Stacks

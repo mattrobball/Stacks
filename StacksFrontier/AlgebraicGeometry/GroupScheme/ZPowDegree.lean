@@ -78,11 +78,11 @@ variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C] (G : C) [Gr
 
 /-- Inversion precomposed with the `d`-th power of the identity is the `(-d)`-th power of the
 identity. -/
-theorem inv_comp_zpow_id (d : ℤ) : (ι : G ⟶ G) ≫ (𝟙 G) ^ d = (𝟙 G) ^ (-d) := by
+theorem _root_.Stacks.CategoryTheory.GrpObj.inv_comp_zpow_id (d : ℤ) : (ι : G ⟶ G) ≫ (𝟙 G) ^ d = (𝟙 G) ^ (-d) := by
   rw [GrpObj.comp_zpow, Category.comp_id, GrpObj.inv_eq_inv, inv_zpow, ← zpow_neg]
 
 /-- The `(-1)`-st power of the identity of a group object is inversion. -/
-theorem zpow_id_neg_one : (𝟙 G) ^ (-1 : ℤ) = (ι : G ⟶ G) := by
+theorem _root_.Stacks.CategoryTheory.GrpObj.zpow_id_neg_one : (𝟙 G) ^ (-1 : ℤ) = (ι : G ⟶ G) := by
   rw [zpow_neg, zpow_one, GrpObj.inv_eq_inv]
 
 end CategoryTheory.GrpObj
@@ -103,7 +103,7 @@ theorem invIsoLeft_hom : (invIsoLeft A).hom = (ι : A ⟶ A).left := rfl
 by `d`. -/
 theorem zpow_id_left_neg (d : ℤ) :
     ((𝟙 A : A ⟶ A) ^ (-d)).left = (invIsoLeft A).hom ≫ ((𝟙 A : A ⟶ A) ^ d).left := by
-  rw [← GrpObj.inv_comp_zpow_id, Over.comp_left, invIsoLeft_hom]
+  rw [← CategoryTheory.GrpObj.inv_comp_zpow_id, Over.comp_left, invIsoLeft_hom]
 
 /-- Multiplication by `-d` on a group scheme is finite locally free of the same rank as
 multiplication by `d`. -/
@@ -135,7 +135,7 @@ theorem smooth_hom [AlgebraicGeometry.IsAbelianVariety k A] : Smooth A.hom :=
 
 /-- An abelian variety is a smooth variety. -/
 theorem isSmoothVariety_hom [AlgebraicGeometry.IsAbelianVariety k A] :
-    IsSmoothVariety k A.hom :=
+    AlgebraicGeometry.IsSmoothVariety k A.hom :=
   have := smooth_hom A
   .mk
 

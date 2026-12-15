@@ -27,7 +27,7 @@ the bare data `Stacks.Chow.LocalizedChernData`.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory StrictlyPerfect
+open AlgebraicGeometry CategoryTheory _root_.Stacks.StrictlyPerfect
 
 universe u
 

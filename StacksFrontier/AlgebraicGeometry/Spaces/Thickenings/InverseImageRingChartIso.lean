@@ -46,9 +46,10 @@ the proof of [Stacks Project, Tag 0D3X]) is built on.
 * [Stacks Project, Tag 0D3X](https://stacks.math.columbia.edu/tag/0D3X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w w' v v' u u'
 
@@ -79,8 +80,9 @@ theorem isIso_ringAdjunction_unit_app [f.pushforward.IsEquivalence] (O : Sheaf K
 end MorphismOfTopoi
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z T : AlgebraicSpaces B S hS}
 
 /-- **Along a closed immersion surjective on points, the unit `𝒪 ⟶ i_*i⁻¹𝒪` of sheaves of
@@ -88,7 +90,7 @@ commutative rings on the small étale site of the target is an isomorphism.** -/
 theorem isIso_smallEtaleRingAdjunction_unit_app (i : Z ⟶ T)
     (hci : IsClosedImmersion B S hS i.hom)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf i.hom)
     (O : Sheaf (SmallEtale.topology B S hS T.obj) CommRingCat.{u}) :
     IsIso ((smallEtaleRingedToposHom B S hS i).toToposHom.ringAdjunction.unit.app O) :=
@@ -102,7 +104,7 @@ the unit of `i⁻¹ ⊣ i_*` followed by the identification of the direct image 
 representable morphism with restriction along base change of charts (Stacks 03G8). -/
 def inverseImageRingChartIso (i : Z ⟶ T) (hci : IsClosedImmersion B S hS i.hom)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf i.hom)
     (O : Sheaf (SmallEtale.topology B S hS T.obj) CommRingCat.{u}) :
     O.obj ≅ (smallBaseChange B S hS i hci.rep).op ⋙
@@ -121,7 +123,7 @@ morphism with restriction along base change of charts. -/
 theorem inverseImageRingChartIso_hom_comp_fSharpInverseImage (i : Z ⟶ T)
     (hci : IsClosedImmersion B S hS i.hom)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf i.hom) :
     letI := (smallBaseChange_isMorphismOfSites B S hS i hci.rep).toIsContinuous
     (inverseImageRingChartIso B S hS i hci hsurj (smallEtaleRingedTopos B S hS T).O).hom ≫
@@ -157,3 +159,4 @@ theorem inverseImageRingChartIso_hom_comp_fSharpInverseImage (i : Z ⟶ T)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

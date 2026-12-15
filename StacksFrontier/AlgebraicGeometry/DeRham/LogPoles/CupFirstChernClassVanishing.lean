@@ -80,11 +80,13 @@ derived category.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 open Stacks.Cohomology.Leray Stacks.Cohomology.LerayLowDegree
 
@@ -170,7 +172,7 @@ class `b ∈ H^m_{dR}(X/S)` restricts to zero on `Y`, then
 in `H^{2 + m}_{dR}(X/S)`. The restriction of `b` is its image under the pullback map
 `H^m_{dR}(X/S) ⟶ H^m_{dR}(Y/S)` of the closed immersion `Y ⟶ X`. -/
 @[stacks 0FMX "b|_Y is the pullback along the closed immersion Y ⟶ X; 𝒪_X(Y) is the dual of ℐ_Y"]
-theorem deRhamCohomologyCup_firstChernClass_eq_zero (hlog : p.HasLogPolesDeRhamComplex Y)
+theorem deRhamCohomologyCup_firstChernClass_eq_zero (hlog : (HasLogPolesDeRhamComplex p Y))
     (m : ℤ)
     (b : SheafOfModules.deRhamCohomology (deRhamAlgebras p)
       (SheafOfModules.deRhamDifferential (deRhamAlgebras p)) m)
@@ -212,3 +214,4 @@ theorem deRhamCohomologyCup_firstChernClass_eq_zero (hlog : p.HasLogPolesDeRhamC
 end Vanishing
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

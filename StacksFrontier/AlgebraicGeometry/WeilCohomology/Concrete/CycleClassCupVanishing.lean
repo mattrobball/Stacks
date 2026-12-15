@@ -77,7 +77,7 @@ open SmoothProjectiveScheme
 
 variable {k : Type u} [Field k] {F : Type w} [Field F] [CharZero F] {𝔇 : FirstChernClassData k F}
   {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-    VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
+    AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
   (h : 𝔇.IsCohomologicalChernCharacter ch)
 
 /-- **`γ([Z]) ∪ a = 0` for `a|_Z = 0`, granted `b^![Z] = [E] · θ`** (the proof of Lemma 0FII).

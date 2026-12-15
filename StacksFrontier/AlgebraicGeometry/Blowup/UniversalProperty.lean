@@ -117,7 +117,7 @@ same composite to `S` along a separated `b : S' ⟶ S` are equal as soon as they
 scheme-theoretically dense open subscheme of `T`. -/
 theorem eq_of_eq_restrict {S' T : Scheme.{u}} (b : S' ⟶ S) [IsSeparated b] {f : T ⟶ S}
     (g₁ g₂ : T ⟶ S') (h₁ : g₁ ≫ b = f) (h₂ : g₂ ≫ b = f)
-    (U : T.Opens) (hU : Scheme.Opens.IsSchemeTheoreticallyDense U)
+    (U : T.Opens) (hU : AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense U)
     (h : U.ι ≫ g₁ = U.ι ≫ g₂) : g₁ = g₂ := by
   have : IsSeparated (Over.mk b).hom := ‹IsSeparated b›
   exact congrArg CommaMorphism.left (AlgebraicGeometry.eq_of_isSchemeTheoreticallyDense
@@ -166,7 +166,7 @@ of `V` is the complement of an effective Cartier divisor, hence scheme-theoretic
 tag 07ZU. -/
 theorem eq_of_comp_eq {S' T : Scheme.{u}} (b : S' ⟶ S) [IsSeparated b] {V : S.Opens}
     [IsIso (b ∣_ V)] {f : T ⟶ S}
-    (hdense : Scheme.Opens.IsSchemeTheoreticallyDense (f ⁻¹ᵁ V))
+    (hdense : AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense (f ⁻¹ᵁ V))
     (g₁ g₂ : T ⟶ S') (h₁ : g₁ ≫ b = f) (h₂ : g₂ ≫ b = f) : g₁ = g₂ := by
   refine eq_of_eq_restrict b _ _ h₁ h₂ _ hdense ?_
   refine eq_of_isIso_morphismRestrict (b := b) (V := V) _ _ ?_ ?_
@@ -193,7 +193,7 @@ theorem nonempty_isTerminal_of_forall_exists {S' : Scheme.{u}} (I : S.IdealSheaf
     (b : S' ⟶ S) [IsSeparated b] (hb : IsCartierOver I (Over.mk b))
     (V : S.Opens) [IsIso (b ∣_ V)]
     (hdense : ∀ Y : Over S, IsCartierOver I Y →
-      Scheme.Opens.IsSchemeTheoreticallyDense (Y.hom ⁻¹ᵁ V))
+      AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense (Y.hom ⁻¹ᵁ V))
     (hex : ∀ Y : Over S, IsCartierOver I Y → ∃ g : Y.left ⟶ S', g ≫ b = Y.hom) :
     Nonempty (IsTerminal (⟨Over.mk b, hb⟩ : CartierOver I)) := by
   refine ⟨IsTerminal.ofUniqueHom (fun Y => ObjectProperty.homMk
@@ -216,7 +216,7 @@ theorem exists_nonempty_isTerminal {S' : Scheme.{u}} (I : S.IdealSheafData)
     (hiso : IsIso (b ∣_ I.support.compl))
     (hcartierDense : ∀ (T : Scheme.{u}) (J : T.IdealSheafData),
       Stacks.Divisors.IsEffectiveCartierDivisor J →
-        Scheme.Opens.IsSchemeTheoreticallyDense J.support.compl)
+        AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense J.support.compl)
     (hex : ∀ Y : Over S, IsCartierOver I Y → ∃ g : Y.left ⟶ S', g ≫ b = Y.hom) :
     ∃ h : IsCartierOver I (Over.mk b),
       Nonempty (IsTerminal (⟨Over.mk b, h⟩ : CartierOver I)) := by

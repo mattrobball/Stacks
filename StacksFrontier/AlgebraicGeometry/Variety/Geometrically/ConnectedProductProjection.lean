@@ -50,9 +50,11 @@ bijection on connected components [stacks, 0378], is packaged in Mathlib as
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -62,11 +64,12 @@ over `k`, then the projection `X ×_k Y ⟶ Y` induces a bijection between the c
 of `X ×_k Y` and the connected components of `Y`. -/
 @[stacks 0385]
 public theorem pullback_snd_connectedComponentsMap_bijective
-    (k : Type u) [Field k] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
-    [GeometricallyConnected f] :
+    (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.GeometricallyConnected f] :
     Function.Bijective (pullback.snd f g).continuous.connectedComponentsMap := by
   simpa only [Function.Bijective, Function.Injective, Function.Surjective,
-    Scheme.Hom.connectedComponentsHomeomorph_apply] using
+    AlgebraicGeometry.Scheme.Hom.connectedComponentsHomeomorph_apply] using
     ((pullback.snd f g).connectedComponentsHomeomorph (pullback.snd f g).isOpenMap).bijective
 
 end AlgebraicGeometry
+end Stacks

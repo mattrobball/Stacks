@@ -61,9 +61,10 @@ so no site contains the constant group scheme of every group.
 * [Stacks Project, Tag 043O](https://stacks.math.columbia.edu/tag/043O)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped CategoryTheory.MonObj
 
 universe v u
@@ -177,3 +178,4 @@ theorem constantGroupSpacePoints_naturality (B : (BigFppfOver 𝒞 S hS)ᵒᵖ �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

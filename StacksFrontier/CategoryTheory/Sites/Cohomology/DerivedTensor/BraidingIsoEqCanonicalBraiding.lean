@@ -49,7 +49,7 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.SheafOfModules.Strict.monoidalUnderlyingRingSheaf
   Stacks.SheafOfModules.Strict.braidedUnderlyingRingSheaf
 
-variable (X : RingedSite.{u, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]

@@ -59,15 +59,17 @@ target chart is required beyond the sheaf condition on `Y`.
 * [Stacks Project, Tag 04KL](https://stacks.math.columbia.edu/tag/04KL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An étale atlas of a presheaf has a represented kernel pair.** An étale morphism of
 presheaves is relatively representable, so the fibre product of the atlas with itself is
@@ -75,7 +77,7 @@ represented by an object of the site. -/
 theorem exists_kernelPair_of_etale_atlas {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {U : BigFppfOver B S hS} (b : yoneda.obj U ⟶ F)
     (hetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b) :
     ∃ (R : BigFppfOver B S hS) (s t : R ⟶ U),
       IsPullback (yoneda.map s) (yoneda.map t) b b := by
@@ -92,10 +94,10 @@ theorem existsUnique_hom_of_atlas_invariant {F W : (BigFppfOver B S hS)ᵒᵖ �
     (hW : Presheaf.IsSheaf (BigFppfOver.topology B S hS) W)
     {U : BigFppfOver B S hS} (b : yoneda.obj U ⟶ F)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (k : yoneda.obj U ⟶ W)
     (hcompat : ∀ (R : BigFppfOver B S hS) (s t : R ⟶ U),
@@ -115,10 +117,10 @@ theorem hom_ext_of_etale_atlas {F W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hW : Presheaf.IsSheaf (BigFppfOver.topology B S hS) W)
     {U : BigFppfOver B S hS} (b : yoneda.obj U ⟶ F)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     {f g : F ⟶ W} (hfg : b ≫ f = b ≫ g) : f = g := by
   obtain ⟨d, -, hu⟩ := existsUnique_hom_of_atlas_invariant B S hS hF hW b hsurj hetale (b ≫ f)
@@ -152,10 +154,10 @@ theorem existsUnique_hom_of_atlas_square {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ T
     (hY : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y)
     {U R' V R : BigFppfOver B S hS} (p : yoneda.obj U ⟶ X) (q : yoneda.obj V ⟶ Y)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (hetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     {s' t' : R' ⟶ U} (hR' : IsPullback (yoneda.map s') (yoneda.map t') p p)
     {sV tV : R ⟶ V} (hR : IsPullback (yoneda.map sV) (yoneda.map tV) q q)
@@ -169,3 +171,4 @@ theorem existsUnique_hom_of_atlas_square {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ T
 end AlgebraicGeometry.Space
 
 end
+end Stacks

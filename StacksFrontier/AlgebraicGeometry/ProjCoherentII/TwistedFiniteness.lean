@@ -88,7 +88,7 @@ hit from above.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace DirectSum
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistSheafOfModules)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistSheafOfModules)
 open Stacks.AlgebraicGeometry.ProjTwistedSections
 open Stacks.AlgebraicGeometry.ModuleTwistIso (twistSheafIterateSections
   twistSheafIterateSections_homogeneousScalarTwistedSections twistIterateScalarDegree
@@ -347,7 +347,7 @@ are assembled over `S` by
 `Stacks.AlgebraicGeometry.ProjTwistedSections.moduleFinite_gradedActionTruncation_of_residues`. -/
 @[stacks 0B5Q "clause (4)", sga "2 XII 5.3" "clause (a), special case"]
 public theorem moduleFinite_truncation_of_isCoherent [IsNoetherianRing S]
-    (F : (AlgebraicGeometry.Proj 𝒮).Modules) (hF : _root_.SheafOfModules.IsCoherent F) (k : ℤ) :
+    (F : (AlgebraicGeometry.Proj 𝒮).Modules) (hF : Root.SheafOfModules.IsCoherent F) (k : ℤ) :
     letI := (twistedGlobalSectionsModule 𝒮 F).moduleInst
     Module.Finite S ((twistedGlobalSectionsModule 𝒮 F).truncation 𝒮 F k) := by
   classical
@@ -366,11 +366,11 @@ public theorem moduleFinite_truncation_of_isCoherent [IsNoetherianRing S]
     (homogeneousScalarTwistedSections 𝒮 F)
     (twistedGlobalSectionsModule 𝒮 F).smul_homogeneous hdpos k fun q _ => ?_
   -- the coherent sheaf upstairs
-  have hFqcoh : _root_.SheafOfModules.IsCoherent (twistSheafOfModules 𝒮 F (q : ℤ)) :=
+  have hFqcoh : Root.SheafOfModules.IsCoherent (twistSheafOfModules 𝒮 F (q : ℤ)) :=
     AlgebraicGeometry.ProjectiveSpectrum.Proj.isCoherent_twistSheafOfModules_of_isNoetherianRing
       𝒮 F hF (q : ℤ)
   let G' := veronesePushforward 𝒮 d hdpos (twistSheafOfModules 𝒮 F (q : ℤ))
-  have hGqcoh : _root_.SheafOfModules.IsCoherent G' :=
+  have hGqcoh : Root.SheafOfModules.IsCoherent G' :=
     isCoherent_veronesePushforward 𝒮 d hdpos (twistSheafOfModules 𝒮 F (q : ℤ)) hFqcoh
   let E := residueSectionsComparison 𝒮 d hdpos G' F q
     (veronesePushforwardPullbackIso 𝒮 d hdpos (twistSheafOfModules 𝒮 F (q : ℤ))) hratio

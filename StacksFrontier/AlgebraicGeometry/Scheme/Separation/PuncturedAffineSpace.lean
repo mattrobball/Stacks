@@ -35,6 +35,7 @@ of the prime spectrum is expressed by `IsCompact`.
 * [Stacks Project, Tag 01KL](https://stacks.math.columbia.edu/tag/01KL)
 -/
 
+namespace Stacks
 public section
 
 namespace AlgebraicGeometry
@@ -104,3 +105,4 @@ public theorem puncturedSpectrum_not_isCompact (k : Type*) [Field k] :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -226,26 +226,26 @@ lemma tensorPowerAlg_hom_ext {T : CommAlgCat.{u} R} :
 coprojection. -/
 noncomputable def tensorPowerCechHom (n : ℕ) :
     tensorPowerAlg R A n ⟶ (algebraArrow R A).cechConerve.obj (.mk n) :=
-  tensorSlotDesc R A n fun j => cechι (f := algebraArrow R A) (.mk n) j
+  tensorSlotDesc R A n fun j => CategoryTheory.Arrow.cechι (f := algebraArrow R A) (.mk n) j
 
 /-- `tensorPowerCechHom` sends the `j`-th tensor slot to the `j`-th Čech coprojection. -/
 @[simp]
 lemma tensorSlot_comp_tensorPowerCechHom (n : ℕ) (j : Fin (n + 1)) :
-    tensorSlot R A n j ≫ tensorPowerCechHom R A n = cechι (f := algebraArrow R A) (.mk n) j :=
+    tensorSlot R A n j ≫ tensorPowerCechHom R A n = CategoryTheory.Arrow.cechι (f := algebraArrow R A) (.mk n) j :=
   tensorSlot_comp_tensorSlotDesc R A n _ j
 
 /-- The comparison `(A/R)ₙ ⟶ A^{⊗(n + 1)}` sending the `j`-th Čech coprojection to the `j`-th
 tensor slot. -/
 noncomputable def cechTensorPowerHom (n : ℕ) :
     (algebraArrow R A).cechConerve.obj (.mk n) ⟶ tensorPowerAlg R A n :=
-  WidePushout.desc (arrows := cechLegs (algebraArrow R A) (.mk n))
+  WidePushout.desc (arrows := CategoryTheory.Arrow.cechLegs (algebraArrow R A) (.mk n))
     (ConcreteCategory.ofHom (Algebra.ofId R _)) (fun j => tensorSlot R A n j)
     fun _ => algebraArrow_left_hom_ext R A _ _
 
 /-- `cechTensorPowerHom` sends the `j`-th Čech coprojection to the `j`-th tensor slot. -/
 @[simp]
 lemma cechι_comp_cechTensorPowerHom (n : ℕ) (j : Fin (n + 1)) :
-    cechι (f := algebraArrow R A) (.mk n) j ≫ cechTensorPowerHom R A n = tensorSlot R A n j :=
+    CategoryTheory.Arrow.cechι (f := algebraArrow R A) (.mk n) j ≫ cechTensorPowerHom R A n = tensorSlot R A n j :=
   WidePushout.ι_desc _ _ _ _ j
 
 /-- **The degree-`n` part of the Čech conerve of `R → A` is the `(n + 1)`-fold tensor power of
@@ -259,7 +259,7 @@ noncomputable def tensorPowerCechIso (n : ℕ) :
     rw [← Category.assoc, tensorSlot_comp_tensorPowerCechHom, cechι_comp_cechTensorPowerHom,
       Category.comp_id]
   inv_hom_id := by
-    refine cech_hom_ext (f := algebraArrow R A) fun j => ?_
+    refine CategoryTheory.Arrow.cech_hom_ext (f := algebraArrow R A) fun j => ?_
     rw [← Category.assoc, cechι_comp_cechTensorPowerHom, tensorSlot_comp_tensorPowerCechHom,
       Category.comp_id]
 
@@ -349,7 +349,7 @@ theorem tensorPowerCechIso_hom_comp_map_delta (n : ℕ) (i : Fin (n + 2)) :
   rw [← Category.assoc, ← Category.assoc]
   change tensorSlot R A n j ≫ tensorPowerCechHom R A n ≫ _ =
     (tensorSlot R A n j ≫ tensorInsertOne R A n i) ≫ tensorPowerCechHom R A (n + 1)
-  rw [← Category.assoc, tensorSlot_comp_tensorPowerCechHom, cechι_comp_map, hδ,
+  rw [← Category.assoc, tensorSlot_comp_tensorPowerCechHom, CategoryTheory.Arrow.cechι_comp_map, hδ,
     tensorSlot_comp_tensorInsertOne, tensorSlot_comp_tensorPowerCechHom]
 
 variable (M : Type (max u v)) [AddCommGroup M] [Module R M]
@@ -358,7 +358,7 @@ variable (M : Type (max u v)) [AddCommGroup M] [Module R M]
 `R → A`, augmented by `R` and tensored with the coefficient module. -/
 noncomputable def augmentedAmitsurCosimplicial :
     CosimplicialObject.Augmented (ModuleCat.{max u v} R) :=
-  (CosimplicialObject.Augmented.whiskeringObj _ _ (tensorModuleFunctor R M)).obj
+  (CosimplicialObject.Augmented.whiskeringObj _ _ (AlgebraicTopology.tensorModuleFunctor R M)).obj
     (algebraArrow R A).augmentedCechConerve
 
 /-- **Equation 023K: the augmented descent complex** `0 → M → A ⊗[R] M → A ⊗[R] A ⊗[R] M → ⋯`
@@ -366,7 +366,7 @@ of the ring map `R → A` with coefficients in `M`. It is the alternating coface
 `(A/R)• ⊗[R] M`, augmented by `M` along `m ↦ 1 ⊗ₜ m`. -/
 @[stacks 023K "the augmented complex 0 → M → A ⊗ M → A ⊗ A ⊗ M → ⋯"]
 noncomputable def augmentedDescentComplex : CochainComplex (ModuleCat.{max u v} R) ℕ :=
-  extendedAlternatingCofaceMapComplex (augmentedAmitsurCosimplicial R A M) (ModuleCat.of R M)
+  AlgebraicTopology.extendedAlternatingCofaceMapComplex (augmentedAmitsurCosimplicial R A M) (ModuleCat.of R M)
     (ModuleCat.ofHom (TensorProduct.lid R M).symm.toLinearMap)
 
 /-- The degree-zero term of the augmented descent complex is the coefficient module. -/
@@ -387,7 +387,7 @@ lemma augmentedDescentComplex_X_succ (n : ℕ) :
 noncomputable def augmentedDescentComplexXIso (n : ℕ) :
     ModuleCat.of R ((tensorPowerAlg R A n : Type u) ⊗[R] M) ≅
       (augmentedDescentComplex R A M).X (n + 1) :=
-  (tensorModuleFunctor R M).mapIso (tensorPowerCechIso R A n)
+  (AlgebraicTopology.tensorModuleFunctor R M).mapIso (tensorPowerCechIso R A n)
 
 /-- `augmentedDescentComplexXIso` acts on a pure tensor through the comparison of `A^{⊗(n + 1)}`
 with the degree-`n` part of the Čech conerve. -/
@@ -400,7 +400,7 @@ lemma augmentedDescentComplexXIso_hom_tmul (n : ℕ) (x : (tensorPowerAlg R A n 
 lemma augmentedDescentComplex_d_zero_one_apply (m : M) :
     (augmentedDescentComplex R A M).d 0 1 m =
       (1 : ((algebraArrow R A).cechConerve.obj (.mk 0) : Type u)) ⊗ₜ[R] m := by
-  change (cechHead (f := algebraArrow R A) (.mk 0)).hom 1 ⊗ₜ[R] m = _
+  change (CategoryTheory.Arrow.cechHead (f := algebraArrow R A) (.mk 0)).hom 1 ⊗ₜ[R] m = _
   rw [map_one]
 
 /-- The identification of the degree-`(n + 1)` term with `A^{⊗(n + 1)} ⊗[R] M` matches the
@@ -424,29 +424,29 @@ alternating sum of the coface maps of `(A/R)• ⊗[R] M`. -/
 lemma augmentedDescentComplex_d_succ_succ (n : ℕ) :
     (augmentedDescentComplex R A M).d (n + 1) (n + 2) =
       AlternatingCofaceMapComplex.objD (amitsurCosimplicial R A M) n :=
-  extendedAlternatingCofaceMapComplex_d_succ_succ _ _ _ n
+  AlgebraicTopology.extendedAlternatingCofaceMapComplex_d_succ_succ _ _ _ n
 
 /-- The identification of the terms with tensor powers carries the `i`-th coface map of
 `(A/R)• ⊗[R] M` to the insertion of a `1` into the `i`-th tensor slot. -/
 lemma tensorModuleFunctor_map_comp_delta (n : ℕ) (i : Fin (n + 2)) :
-    (tensorModuleFunctor R M).map (tensorPowerCechHom R A n) ≫
+    (AlgebraicTopology.tensorModuleFunctor R M).map (tensorPowerCechHom R A n) ≫
         (amitsurCosimplicial R A M).δ i =
-      (tensorModuleFunctor R M).map (tensorInsertOne R A n i) ≫
-        (tensorModuleFunctor R M).map (tensorPowerCechHom R A (n + 1)) := by
+      (AlgebraicTopology.tensorModuleFunctor R M).map (tensorInsertOne R A n i) ≫
+        (AlgebraicTopology.tensorModuleFunctor R M).map (tensorPowerCechHom R A (n + 1)) := by
   have hδ : (amitsurCosimplicial R A M).δ i =
-      (tensorModuleFunctor R M).map ((algebraArrow R A).cechConerve.map (SimplexCategory.δ i)) :=
+      (AlgebraicTopology.tensorModuleFunctor R M).map ((algebraArrow R A).cechConerve.map (SimplexCategory.δ i)) :=
     rfl
   rw [hδ, ← Functor.map_comp, ← Functor.map_comp]
-  exact congrArg (tensorModuleFunctor R M).map (tensorPowerCechIso_hom_comp_map_delta R A n i)
+  exact congrArg (AlgebraicTopology.tensorModuleFunctor R M).map (tensorPowerCechIso_hom_comp_map_delta R A n i)
 
 /-- The identification of the terms with tensor powers carries the alternating sum of the coface
 maps of `(A/R)• ⊗[R] M` to the alternating sum of the slot insertions. -/
 lemma tensorModuleFunctor_map_comp_objD (n : ℕ) :
-    (tensorModuleFunctor R M).map (tensorPowerCechHom R A n) ≫
+    (AlgebraicTopology.tensorModuleFunctor R M).map (tensorPowerCechHom R A n) ≫
         AlternatingCofaceMapComplex.objD (amitsurCosimplicial R A M) n =
       (∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) •
-          (tensorModuleFunctor R M).map (tensorInsertOne R A n i)) ≫
-        (tensorModuleFunctor R M).map (tensorPowerCechHom R A (n + 1)) := by
+          (AlgebraicTopology.tensorModuleFunctor R M).map (tensorInsertOne R A n i)) ≫
+        (AlgebraicTopology.tensorModuleFunctor R M).map (tensorPowerCechHom R A (n + 1)) := by
   rw [AlternatingCofaceMapComplex.objD, Preadditive.comp_sum, Preadditive.sum_comp]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Preadditive.comp_zsmul, Preadditive.zsmul_comp, tensorModuleFunctor_map_comp_delta]
@@ -457,7 +457,7 @@ insertions.** In degree `n + 1` it is, under the identification of the terms wit
 theorem augmentedDescentComplexXIso_d (n : ℕ) :
     (augmentedDescentComplexXIso R A M n).hom ≫ (augmentedDescentComplex R A M).d (n + 1) (n + 2) =
       (∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) •
-          (tensorModuleFunctor R M).map (tensorInsertOne R A n i)) ≫
+          (AlgebraicTopology.tensorModuleFunctor R M).map (tensorInsertOne R A n i)) ≫
         (augmentedDescentComplexXIso R A M (n + 1)).hom :=
   (congrArg ((augmentedDescentComplexXIso R A M n).hom ≫ ·)
     (augmentedDescentComplex_d_succ_succ R A M n)).trans
@@ -468,8 +468,8 @@ identification of the terms with tensor powers, the map `A ⊗[R] M → A ⊗[R]
 difference of the two slot insertions, `x ⊗ₜ m ↦ 1 ⊗ₜ x ⊗ₜ m - x ⊗ₜ 1 ⊗ₜ m`. -/
 lemma augmentedDescentComplexXIso_zero_d :
     (augmentedDescentComplexXIso R A M 0).hom ≫ (augmentedDescentComplex R A M).d 1 2 =
-      ((tensorModuleFunctor R M).map (tensorInsertOne R A 0 0) -
-          (tensorModuleFunctor R M).map (tensorInsertOne R A 0 1)) ≫
+      ((AlgebraicTopology.tensorModuleFunctor R M).map (tensorInsertOne R A 0 0) -
+          (AlgebraicTopology.tensorModuleFunctor R M).map (tensorInsertOne R A 0 1)) ≫
         (augmentedDescentComplexXIso R A M 1).hom := by
   refine (augmentedDescentComplexXIso_d R A M 0).trans ?_
   congr 1

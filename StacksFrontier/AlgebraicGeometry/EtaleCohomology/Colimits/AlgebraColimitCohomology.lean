@@ -33,7 +33,7 @@ open Stacks.EtaleCohomology.BaseChangeAlgebraSystem
 /-- Sheafification of abelian groups at the object universe of the small étale site. -/
 local instance hasSheafify_smallEtale_objectUniverse''' (Y : Scheme.{u}) :
     HasSheafify Y.smallEtaleTopology AddCommGrpCat.{u + 1} :=
-  Scheme.hasSheafify_smallEtaleTopology.{u, u + 1} Y
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, u + 1} Y
 
 variable {I : Type u} [Preorder I] (A : CommRingCat.{u}) (B : I ⥤ Under A)
 
@@ -71,8 +71,8 @@ def specCone : Cone (specDiagram A B) where
 def isLimitSpecCone [Nonempty I] [IsDirected I (· ≤ ·)] (hcB : IsColimit cB) :
     IsLimit (specCone A B cB) := by
   haveI : IsFiltered I := inferInstance
-  haveI : IsConnected I := IsFiltered.isConnected I
-  haveI : IsConnected Iᵒᵖ := isConnected_op
+  haveI : CategoryTheory.IsConnected I := IsFiltered.isConnected I
+  haveI : CategoryTheory.IsConnected Iᵒᵖ := isConnected_op
   have h1 : IsColimit ((Under.forget A).mapCocone cB) := isColimitOfPreserves (Under.forget A) hcB
   have h2 := isLimitOfPreserves Scheme.Spec h1.op
   have h3 : IsLimit ((Over.forget (Spec A)).mapCone (specCone A B cB)) := h2
@@ -96,10 +96,10 @@ abbrev algebraLimitSheaf : Sheaf (algebraLimit A B cB f).smallEtaleTopology Ab.{
 
 /-- The transition `Y_j ⟶ Y_i` for `i ⟶ j`, the base change of `Spec B_j ⟶ Spec B_i`. -/
 abbrev algebraTransition {i j : I} (g : i ⟶ j) : algebraLevel A B f j ⟶ algebraLevel A B f i :=
-  (baseChange (Spec A) (Over.mk f) (specDiagram A B)).map g.op
+  (BaseChangeAlgebraSystem.baseChange (Spec A) (Over.mk f) (specDiagram A B)).map g.op
 
 /-- The cone of the `Y ⟶ Y_i`, the base change of `specCone`. -/
-abbrev algebraLimitCone : Cone (baseChange (Spec A) (Over.mk f) (specDiagram A B)) :=
+abbrev algebraLimitCone : Cone (BaseChangeAlgebraSystem.baseChange (Spec A) (Over.mk f) (specDiagram A B)) :=
   baseChangeCone (Spec A) (Over.mk f) (specDiagram A B) (specCone A B cB)
 
 /-- The leg `Y ⟶ Y_i`. -/
@@ -159,7 +159,7 @@ theorem isIso_colimitDesc_algebraCohomologyCocone [Nonempty I] [IsDirected I (·
     (hcB : IsColimit cB) [QuasiCompact f] [QuasiSeparated f] (n : ℕ) :
     IsIso (colimit.desc (algebraCohomologyDiagram A B f F n)
       (algebraCohomologyCocone A B cB f F n)) := by
-  have : IsConnected Iᵒᵖ := IsCofiltered.isConnected Iᵒᵖ
+  have : CategoryTheory.IsConnected Iᵒᵖ := IsCofiltered.isConnected Iᵒᵖ
   have hcY : IsLimit (algebraLimitCone A B cB f) :=
     isLimitOfPreserves (Over.forget X)
       (isLimitOfPreserves (Over.pullback f) (isLimitSpecCone A B cB hcB))

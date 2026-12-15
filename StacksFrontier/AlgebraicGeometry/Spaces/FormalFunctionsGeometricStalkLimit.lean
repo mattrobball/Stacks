@@ -239,103 +239,103 @@ end Stacks.AdicTowerComparison
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance] hasInjectiveResolutions_modules
+attribute [local instance] Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
-  (f : X ⟶ Y) (y : GeometricPoint B S hS Y.obj)
-  (hY : HasEtaleLocalProperty B S hS Y.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+  (f : X ⟶ Y) (y : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS Y.obj)
+  (hY : Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS Y.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
 
 /-! ### The ring of functions on `Spec 𝒪_{Y, ȳ}` -/
 
 /-- The ring `R = Γ(Spec 𝒪_{Y, ȳ}, 𝒪)` is local, being isomorphic to the étale local ring
 `𝒪_{Y, ȳ}`. -/
-instance isLocalRing_etaleLocalRingSpecFunctions :
-    IsLocalRing Γ((BigFppfOver.toScheme B S hS).obj (etaleLocalRingSpecObject (y := y) hY), ⊤) :=
-  have := isLocalRing_etaleLocalRing B S hS Y.obj Y.property y
-  have : Nontrivial Γ((BigFppfOver.toScheme B S hS).obj
-      (etaleLocalRingSpecObject (y := y) hY), ⊤) :=
-    (etaleLocalRingSpecFunctionsEquiv y hY).toEquiv.nontrivial
-  IsLocalRing.of_surjective' (etaleLocalRingSpecFunctionsEquiv y hY).symm.toRingHom
-    (etaleLocalRingSpecFunctionsEquiv y hY).symm.surjective
+instance _root_.Stacks.AlgebraicGeometry.Space.isLocalRing_etaleLocalRingSpecFunctions :
+    IsLocalRing Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecObject (y := y) hY), ⊤) :=
+  have := Stacks.AlgebraicGeometry.Space.isLocalRing_etaleLocalRing B S hS Y.obj Y.property y
+  have : Nontrivial Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+      (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecObject (y := y) hY), ⊤) :=
+    (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecFunctionsEquiv y hY).toEquiv.nontrivial
+  IsLocalRing.of_surjective' (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecFunctionsEquiv y hY).symm.toRingHom
+    (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecFunctionsEquiv y hY).symm.surjective
 
 /-- The ring `R = Γ(Spec 𝒪_{Y, ȳ}, 𝒪)` is Noetherian, being isomorphic to the étale local ring
 `𝒪_{Y, ȳ}` of the locally Noetherian `Y`. -/
-theorem isNoetherianRing_etaleLocalRingSpecFunctions :
-    IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj
-      (etaleLocalRingSpecObject (y := y) hY), ⊤) :=
-  have := isNoetherianRing_etaleLocalRing_of_isLocallyNoetherian B S hS Y.obj Y.property hY y
-  isNoetherianRing_of_ringEquiv _ (etaleLocalRingSpecFunctionsEquiv y hY).symm
+theorem _root_.Stacks.AlgebraicGeometry.Space.isNoetherianRing_etaleLocalRingSpecFunctions :
+    IsNoetherianRing Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+      (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecObject (y := y) hY), ⊤) :=
+  have := Stacks.AlgebraicGeometry.Space.isNoetherianRing_etaleLocalRing_of_isLocallyNoetherian B S hS Y.obj Y.property hY y
+  isNoetherianRing_of_ringEquiv _ (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecFunctionsEquiv y hY).symm
 
 /-! ### The base change `X' = Spec 𝒪_{Y, ȳ} ×_Y X` -/
 
 /-- The projection `X' = Spec 𝒪_{Y, ȳ} ×_Y X ⟶ Spec 𝒪_{Y, ȳ}`. -/
-abbrev geometricBaseChangeFst :
-    geometricBaseChange f y hY ⟶ schemeSpace (etaleLocalRingSpecObject (y := y) hY) :=
-  pullback.fst (schemeSpaceMap (etaleLocalRingSpecToChart (y := y) hY))
-    (geometricChartProjection f y)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.geometricBaseChangeFst :
+    Stacks.AlgebraicGeometry.Space.geometricBaseChange f y hY ⟶ Stacks.AlgebraicGeometry.schemeSpace (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecObject (y := y) hY) :=
+  pullback.fst (Stacks.AlgebraicGeometry.schemeSpaceMap (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecToChart (y := y) hY))
+    (Stacks.AlgebraicGeometry.Space.geometricChartProjection f y)
 
 variable {f}
 
 /-- The projection `U₀ ×_Y X ⟶ U₀` over the chosen affine neighbourhood `U₀` of `ȳ` is proper, as
 a base change of `f`. -/
-theorem isProper_geometricChartProjection (hf : IsProper B S hS f.hom) :
-    IsProper B S hS (geometricChartProjection f y).hom :=
-  isProper_of_isPullback B S hS
-    (chartBaseChangeSpace B S hS f (affineEtaleNeighborhood Y y).chart).property
-    X.property (isAlgebraicSpace_yoneda B S hS _) Y.property
-    (isPullback_chartBaseChangeProjection B S hS f (affineEtaleNeighborhood Y y).chart).flip hf
+theorem _root_.Stacks.AlgebraicGeometry.Space.isProper_geometricChartProjection (hf : Stacks.AlgebraicGeometry.Space.IsProper B S hS f.hom) :
+    Stacks.AlgebraicGeometry.Space.IsProper B S hS (Stacks.AlgebraicGeometry.Space.geometricChartProjection f y).hom :=
+  Stacks.AlgebraicGeometry.Space.isProper_of_isPullback B S hS
+    (Stacks.AlgebraicGeometry.Space.chartBaseChangeSpace B S hS f (Stacks.AlgebraicGeometry.Space.affineEtaleNeighborhood Y y).chart).property
+    X.property (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS _) Y.property
+    (Stacks.AlgebraicGeometry.Space.isPullback_chartBaseChangeProjection B S hS f (Stacks.AlgebraicGeometry.Space.affineEtaleNeighborhood Y y).chart).flip hf
 
 /-- `X' ⟶ Spec 𝒪_{Y, ȳ}` is proper, as a base change of `f`. -/
-theorem isProper_geometricBaseChangeFst (hf : IsProper B S hS f.hom) :
-    IsProper B S hS (geometricBaseChangeFst f y hY).hom :=
-  isProper_of_isPullback B S hS (geometricBaseChange f y hY).property
-    (chartBaseChangeSpace B S hS f (affineEtaleNeighborhood Y y).chart).property
-    (isAlgebraicSpace_yoneda B S hS _) (isAlgebraicSpace_yoneda B S hS _)
-    (AlgebraicSpaces.isPullback_hom _ _ _ (IsPullback.of_hasPullback
-      (schemeSpaceMap (etaleLocalRingSpecToChart (y := y) hY)) (geometricChartProjection f y))).flip
-    (isProper_geometricChartProjection y hf)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isProper_geometricBaseChangeFst (hf : Stacks.AlgebraicGeometry.Space.IsProper B S hS f.hom) :
+    Stacks.AlgebraicGeometry.Space.IsProper B S hS (Stacks.AlgebraicGeometry.Space.geometricBaseChangeFst f y hY).hom :=
+  Stacks.AlgebraicGeometry.Space.isProper_of_isPullback B S hS (Stacks.AlgebraicGeometry.Space.geometricBaseChange f y hY).property
+    (Stacks.AlgebraicGeometry.Space.chartBaseChangeSpace B S hS f (Stacks.AlgebraicGeometry.Space.affineEtaleNeighborhood Y y).chart).property
+    (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS _) (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS _)
+    (Stacks.AlgebraicGeometry.AlgebraicSpaces.isPullback_hom _ _ _ (IsPullback.of_hasPullback
+      (Stacks.AlgebraicGeometry.schemeSpaceMap (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecToChart (y := y) hY)) (Stacks.AlgebraicGeometry.Space.geometricChartProjection f y))).flip
+    (Stacks.AlgebraicGeometry.Space.isProper_geometricChartProjection y hf)
 
 /-- The source of a morphism locally of finite type to a locally Noetherian scheme has the
 locally Noetherian étale local property, as a `Fact` for the pullback of coherent modules. -/
-private theorem fact_hasEtaleLocalProperty_isLocallyNoetherian {Z : AlgebraicSpaces B S hS}
-    {W : BigFppfOver B S hS} [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W)]
-    (g : Z ⟶ schemeSpace W) (hg : IsLocallyOfFiniteType B S hS g.hom) :
-    Fact (HasEtaleLocalProperty B S hS Z.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T)) :=
-  ⟨isLocallyNoetherian_of_isLocallyOfFiniteType B S hS Z.property (isAlgebraicSpace_yoneda B S hS W)
-    g.hom hg (hasEtaleLocalProperty_of_representable B S hS _ _ _ (Iso.refl _) inferInstance)⟩
+private theorem _root_.Stacks.AlgebraicGeometry.Space.fact_hasEtaleLocalProperty_isLocallyNoetherian {Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    {W : Stacks.AlgebraicGeometry.BigFppfOver B S hS} [IsLocallyNoetherian ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W)]
+    (g : Z ⟶ Stacks.AlgebraicGeometry.schemeSpace W) (hg : Stacks.AlgebraicGeometry.Space.IsLocallyOfFiniteType B S hS g.hom) :
+    Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS Z.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T)) :=
+  ⟨Stacks.AlgebraicGeometry.Space.isLocallyNoetherian_of_isLocallyOfFiniteType B S hS Z.property (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS W)
+    g.hom hg (Stacks.AlgebraicGeometry.Space.hasEtaleLocalProperty_of_representable B S hS _ _ _ (Iso.refl _) inferInstance)⟩
 
 /-- The pullback `F'` of a coherent module to `X' = Spec 𝒪_{Y, ȳ} ×_Y X` is coherent. -/
-theorem isCoherent_geometricBaseChangeModule (hf : IsProper B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F) :
-    IsCoherent B S hS _ _ (geometricBaseChangeModule f y hY F) := by
-  let V := (affineEtaleNeighborhood Y y).chart
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj
-      ((SmallEtale.toOver B S hS Y.obj).obj V)) := isLocallyNoetherian_chart B S hS hY V
-  have := fact_hasEtaleLocalProperty_isLocallyNoetherian
-    (W := (SmallEtale.toOver B S hS Y.obj).obj V) (chartBaseChangeProjection B S hS f V)
-    (isProper_geometricChartProjection y hf).2.1.1
-  have hG : IsCoherent B S hS _ _ ((chartBaseChangeModulePullback B S hS f V).obj F) :=
-    isCoherent_of_iso B S hS _
-      ((modulePullbackIsoEtaleModulePullback B S hS (chartBaseChangeInclusion B S hS f V)
-        (isEtale_chartBaseChangeInclusion B S hS f V)).app F)
-      (isCoherent_modulePullback B S hS (chartBaseChangeInclusion B S hS f V) F hF)
-  have := isNoetherianRing_etaleLocalRingModel (y := y) hY
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj
-      (etaleLocalRingSpecObject (y := y) hY)) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCoherent_geometricBaseChangeModule (hf : Stacks.AlgebraicGeometry.Space.IsProper B S hS f.hom)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (hF : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj X.property F) :
+    Stacks.AlgebraicGeometry.Space.IsCoherent B S hS _ _ (Stacks.AlgebraicGeometry.Space.geometricBaseChangeModule f y hY F) := by
+  let V := (Stacks.AlgebraicGeometry.Space.affineEtaleNeighborhood Y y).chart
+  have : IsLocallyNoetherian ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj).obj V)) := Stacks.AlgebraicGeometry.Space.isLocallyNoetherian_chart B S hS hY V
+  have := Stacks.AlgebraicGeometry.Space.fact_hasEtaleLocalProperty_isLocallyNoetherian
+    (W := (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj).obj V) (Stacks.AlgebraicGeometry.Space.chartBaseChangeProjection B S hS f V)
+    (Stacks.AlgebraicGeometry.Space.isProper_geometricChartProjection y hf).2.1.1
+  have hG : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS _ _ ((Stacks.AlgebraicGeometry.Space.chartBaseChangeModulePullback B S hS f V).obj F) :=
+    Stacks.AlgebraicGeometry.Space.isCoherent_of_iso B S hS _
+      ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS (Stacks.AlgebraicGeometry.Space.chartBaseChangeInclusion B S hS f V)
+        (Stacks.AlgebraicGeometry.Space.isEtale_chartBaseChangeInclusion B S hS f V)).app F)
+      (Stacks.AlgebraicGeometry.Space.isCoherent_modulePullback B S hS (Stacks.AlgebraicGeometry.Space.chartBaseChangeInclusion B S hS f V) F hF)
+  have := Stacks.AlgebraicGeometry.Space.isNoetherianRing_etaleLocalRingModel (y := y) hY
+  have : IsLocallyNoetherian ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+      (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecObject (y := y) hY)) :=
     inferInstanceAs (IsLocallyNoetherian (Spec _))
-  have := fact_hasEtaleLocalProperty_isLocallyNoetherian (geometricBaseChangeFst f y hY)
-    (isProper_geometricBaseChangeFst y hY hf).2.1.1
-  exact isCoherent_modulePullback B S hS _ _ hG
+  have := Stacks.AlgebraicGeometry.Space.fact_hasEtaleLocalProperty_isLocallyNoetherian (Stacks.AlgebraicGeometry.Space.geometricBaseChangeFst f y hY)
+    (Stacks.AlgebraicGeometry.Space.isProper_geometricBaseChangeFst y hY hf).2.1.1
+  exact Stacks.AlgebraicGeometry.Space.isCoherent_modulePullback B S hS _ _ hG
 
 /-- The pullback `F'` of a quasi-coherent module to `X' = Spec 𝒪_{Y, ȳ} ×_Y X` is
 quasi-coherent. -/
-theorem isQuasicoherentOnSite_geometricBaseChangeModule (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) :
-    (geometricBaseChangeModule f y hY F).IsQuasicoherentOnSite :=
-  isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ _
-    (isQuasicoherentOnSite_etaleModulePullback B S hS
-      (chartBaseChangeInclusion B S hS f (affineEtaleNeighborhood Y y).chart)
-      (isEtale_chartBaseChangeInclusion B S hS f (affineEtaleNeighborhood Y y).chart) F hF)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_geometricBaseChangeModule (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.Space.geometricBaseChangeModule f y hY F)) :=
+  Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ _
+    (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_etaleModulePullback B S hS
+      (Stacks.AlgebraicGeometry.Space.chartBaseChangeInclusion B S hS f (Stacks.AlgebraicGeometry.Space.affineEtaleNeighborhood Y y).chart)
+      (Stacks.AlgebraicGeometry.Space.isEtale_chartBaseChangeInclusion B S hS f (Stacks.AlgebraicGeometry.Space.affineEtaleNeighborhood Y y).chart) F hF)
 
 /-! ### The infinitesimal neighbourhoods `X_n` -/
 
@@ -343,83 +343,83 @@ variable (f)
 
 /-- **The `n`-th infinitesimal neighbourhood `X_n = Spec (𝒪_{Y, ȳ} / 𝔪 ⁿ) ×_Y X`** of the
 geometric fibre, formed as `Spec (R / 𝔪 ⁿ) ×_{Spec R} X'` with `R = Γ(Spec 𝒪_{Y, ȳ}, 𝒪)`. -/
-abbrev geometricInfinitesimalNeighbourhood (n : ℕ) : AlgebraicSpaces B S hS :=
-  idealQuotientBaseChange B S hS (maximalIdeal Γ((BigFppfOver.toScheme B S hS).obj
-    (etaleLocalRingSpecObject (y := y) hY), ⊤) ^ n) (geometricBaseChangeFst f y hY)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhood (n : ℕ) : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS :=
+  Stacks.AlgebraicGeometry.Space.idealQuotientBaseChange B S hS (maximalIdeal Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+    (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecObject (y := y) hY), ⊤) ^ n) (Stacks.AlgebraicGeometry.Space.geometricBaseChangeFst f y hY)
 
 /-- The pullback `F_n` of `F` to the infinitesimal neighbourhood `X_n`. -/
-abbrev geometricInfinitesimalNeighbourhoodModule (F : Modules.{u, u} B S hS X.obj
+abbrev _root_.Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhoodModule (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj
     X.property) (n : ℕ) :
-    Modules.{u, u} B S hS (geometricInfinitesimalNeighbourhood f y hY n).obj
-      (geometricInfinitesimalNeighbourhood f y hY n).property :=
-  idealQuotientBaseChangeModule B S hS _ (geometricBaseChangeFst f y hY)
-    (geometricBaseChangeModule f y hY F)
+    Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhood f y hY n).obj
+      (Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhood f y hY n).property :=
+  Stacks.AlgebraicGeometry.Space.idealQuotientBaseChangeModule B S hS _ (Stacks.AlgebraicGeometry.Space.geometricBaseChangeFst f y hY)
+    (Stacks.AlgebraicGeometry.Space.geometricBaseChangeModule f y hY F)
 
 /-- **`X_n` is the fibre product `Spec (𝒪_{Y, ȳ} / 𝔪 ⁿ) ×_Y X`**: the square formed by
 `X_n ⟶ X`, `X_n ⟶ Spec (R / 𝔪 ⁿ)`, `f` and the composite `c_n : Spec (R / 𝔪 ⁿ) ⟶ Spec R ⟶ U₀ ⟶ Y`
 is cartesian. -/
-theorem isPullback_geometricInfinitesimalNeighbourhood (n : ℕ) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.isPullback_geometricInfinitesimalNeighbourhood (n : ℕ) :
     IsPullback
-      (pullback.snd (schemeSpaceMap (idealQuotientSpecMap B S hS
-          (maximalIdeal Γ((BigFppfOver.toScheme B S hS).obj
-            (etaleLocalRingSpecObject (y := y) hY), ⊤) ^ n))) (geometricBaseChangeFst f y hY) ≫
-        pullback.snd (schemeSpaceMap (etaleLocalRingSpecToChart (y := y) hY))
-          (geometricChartProjection f y) ≫
-        chartBaseChangeInclusion B S hS f (affineEtaleNeighborhood Y y).chart)
-      (pullback.fst (schemeSpaceMap (idealQuotientSpecMap B S hS
-          (maximalIdeal Γ((BigFppfOver.toScheme B S hS).obj
-            (etaleLocalRingSpecObject (y := y) hY), ⊤) ^ n))) (geometricBaseChangeFst f y hY))
+      (pullback.snd (Stacks.AlgebraicGeometry.schemeSpaceMap (Stacks.AlgebraicGeometry.Space.idealQuotientSpecMap B S hS
+          (maximalIdeal Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+            (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecObject (y := y) hY), ⊤) ^ n))) (Stacks.AlgebraicGeometry.Space.geometricBaseChangeFst f y hY) ≫
+        pullback.snd (Stacks.AlgebraicGeometry.schemeSpaceMap (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecToChart (y := y) hY))
+          (Stacks.AlgebraicGeometry.Space.geometricChartProjection f y) ≫
+        Stacks.AlgebraicGeometry.Space.chartBaseChangeInclusion B S hS f (Stacks.AlgebraicGeometry.Space.affineEtaleNeighborhood Y y).chart)
+      (pullback.fst (Stacks.AlgebraicGeometry.schemeSpaceMap (Stacks.AlgebraicGeometry.Space.idealQuotientSpecMap B S hS
+          (maximalIdeal Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+            (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecObject (y := y) hY), ⊤) ^ n))) (Stacks.AlgebraicGeometry.Space.geometricBaseChangeFst f y hY))
       f
-      (schemeSpaceMap (idealQuotientSpecMap B S hS (maximalIdeal Γ((BigFppfOver.toScheme
-          B S hS).obj (etaleLocalRingSpecObject (y := y) hY), ⊤) ^ n)) ≫
-        schemeSpaceMap (etaleLocalRingSpecToChart (y := y) hY) ≫
-        chartToSpace B S hS Y (affineEtaleNeighborhood Y y).chart) :=
+      (Stacks.AlgebraicGeometry.schemeSpaceMap (Stacks.AlgebraicGeometry.Space.idealQuotientSpecMap B S hS (maximalIdeal Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme
+          B S hS).obj (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecObject (y := y) hY), ⊤) ^ n)) ≫
+        Stacks.AlgebraicGeometry.schemeSpaceMap (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecToChart (y := y) hY) ≫
+        Stacks.AlgebraicGeometry.Space.chartToSpace B S hS Y (Stacks.AlgebraicGeometry.Space.affineEtaleNeighborhood Y y).chart) :=
   (IsPullback.of_hasPullback _ _).flip.paste_horiz ((IsPullback.of_hasPullback _ _).flip.paste_horiz
-    (isPullback_chartBaseChangeInclusion B S hS f (affineEtaleNeighborhood Y y).chart))
+    (Stacks.AlgebraicGeometry.Space.isPullback_chartBaseChangeInclusion B S hS f (Stacks.AlgebraicGeometry.Space.affineEtaleNeighborhood Y y).chart))
 
 /-- `H ᵖ (X_n, F_n)`, as a module over `R = Γ(Spec 𝒪_{Y, ȳ}, 𝒪)` acting through
 `X_n ⟶ Spec (R / 𝔪 ⁿ)`. -/
-abbrev geometricInfinitesimalNeighbourhoodCohomology (F : Modules.{u, u} B S hS X.obj
+abbrev _root_.Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhoodCohomology (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj
     X.property) (p n : ℕ) :
-    ModuleCat.{u + 1} Γ((BigFppfOver.toScheme B S hS).obj
-      (etaleLocalRingSpecObject (y := y) hY), ⊤) :=
-  cohomologyRes (idealQuotientBaseChangeRingHom B S hS _ (geometricBaseChangeFst f y hY)) p
-    (geometricInfinitesimalNeighbourhoodModule f y hY F n)
+    ModuleCat.{u + 1} Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+      (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecObject (y := y) hY), ⊤) :=
+  Stacks.AlgebraicGeometry.Space.cohomologyRes (Stacks.AlgebraicGeometry.Space.idealQuotientBaseChangeRingHom B S hS _ (Stacks.AlgebraicGeometry.Space.geometricBaseChangeFst f y hY)) p
+    (Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhoodModule f y hY F n)
 
 /-- `H ᵖ (X', F' / 𝔪 ⁿ F') ≅ H ᵖ (X_n, F_n)`. -/
-def geometricInfinitesimalNeighbourhoodCohomologyEquiv (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (p n : ℕ) :
-    C1573.cohomologyIdealQuotient
-        (baseFunctionsToGlobalSections B S hS (geometricBaseChangeFst f y hY))
-        (geometricBaseChangeModule f y hY F) (maximalIdeal _) p n ≃ₗ[Γ((BigFppfOver.toScheme
-          B S hS).obj (etaleLocalRingSpecObject (y := y) hY), ⊤)]
-      geometricInfinitesimalNeighbourhoodCohomology f y hY F p n :=
-  cohomologyIdealQuotientBaseChangeEquiv B S hS _ (geometricBaseChangeFst f y hY)
-    (geometricBaseChangeModule f y hY F) (isQuasicoherentOnSite_geometricBaseChangeModule y hY F hF)
+def _root_.Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhoodCohomologyEquiv (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (p n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.C1573.cohomologyIdealQuotient
+        (Stacks.AlgebraicGeometry.Space.baseFunctionsToGlobalSections B S hS (Stacks.AlgebraicGeometry.Space.geometricBaseChangeFst f y hY))
+        (Stacks.AlgebraicGeometry.Space.geometricBaseChangeModule f y hY F) (maximalIdeal _) p n ≃ₗ[Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme
+          B S hS).obj (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecObject (y := y) hY), ⊤)]
+      Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhoodCohomology f y hY F p n :=
+  Stacks.AlgebraicGeometry.Space.cohomologyIdealQuotientBaseChangeEquiv B S hS _ (Stacks.AlgebraicGeometry.Space.geometricBaseChangeFst f y hY)
+    (Stacks.AlgebraicGeometry.Space.geometricBaseChangeModule f y hY F) (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_geometricBaseChangeModule y hY F hF)
     p
 
 /-- The transition map `H ᵖ (X_n, F_n) ⟶ H ᵖ (X_m, F_m)` for `m ≤ n`, induced by
 `F' / 𝔪 ⁿ F' ⟶ F' / 𝔪 ᵐ F'`. -/
-def geometricInfinitesimalNeighbourhoodTransition (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (p : ℕ) (m n : ℕ) (h : m ≤ n) :
-    geometricInfinitesimalNeighbourhoodCohomology f y hY F p n →ₗ[Γ((BigFppfOver.toScheme
-      B S hS).obj (etaleLocalRingSpecObject (y := y) hY), ⊤)]
-      geometricInfinitesimalNeighbourhoodCohomology f y hY F p m :=
-  (geometricInfinitesimalNeighbourhoodCohomologyEquiv f y hY F hF p m).toLinearMap ∘ₗ
-    C1573.cohomologyIdealQuotientTr _ _ _ p h ∘ₗ
-    (geometricInfinitesimalNeighbourhoodCohomologyEquiv f y hY F hF p n).symm.toLinearMap
+def _root_.Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhoodTransition (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (p : ℕ) (m n : ℕ) (h : m ≤ n) :
+    Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhoodCohomology f y hY F p n →ₗ[Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme
+      B S hS).obj (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecObject (y := y) hY), ⊤)]
+      Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhoodCohomology f y hY F p m :=
+  (Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhoodCohomologyEquiv f y hY F hF p m).toLinearMap ∘ₗ
+    Stacks.AlgebraicGeometry.Space.C1573.cohomologyIdealQuotientTr _ _ _ p h ∘ₗ
+    (Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhoodCohomologyEquiv f y hY F hF p n).symm.toLinearMap
 
 /-- The map `(R ᵖ f_* F)_ȳ ⟶ H ᵖ (X_n, F_n)`. -/
-def geometricInfinitesimalNeighbourhoodProj (hf : IsProper B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) (p n : ℕ) :
-    (ModuleCat.restrictScalars (etaleLocalRingSpecFunctionsEquiv y hY).toRingHom).obj
-      (geometricModuleStalk B S hS Y y (moduleHigherPushforward B S hS f F p)) →ₗ[Γ(
-      (BigFppfOver.toScheme B S hS).obj (etaleLocalRingSpecObject (y := y) hY), ⊤)]
-      geometricInfinitesimalNeighbourhoodCohomology f y hY F p n :=
+def _root_.Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhoodProj (hf : Stacks.AlgebraicGeometry.Space.IsProper B S hS f.hom)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (p n : ℕ) :
+    (ModuleCat.restrictScalars (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecFunctionsEquiv y hY).toRingHom).obj
+      (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS Y y (Stacks.AlgebraicGeometry.Space.moduleHigherPushforward B S hS f F p)) →ₗ[Γ(
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecObject (y := y) hY), ⊤)]
+      Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhoodCohomology f y hY F p n :=
   haveI := hF
-  (geometricInfinitesimalNeighbourhoodCohomologyEquiv f y hY F hF p n).toLinearMap ∘ₗ
-    C1573.cohomologyIdealQuotientProj _ _ _ p n ∘ₗ
-    (geometricStalkCohomologyLinearEquiv y hY hf.2.1.2 (isQuasiSeparated_of_isSeparated B S hS hf.1)
+  (Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhoodCohomologyEquiv f y hY F hF p n).toLinearMap ∘ₗ
+    Stacks.AlgebraicGeometry.Space.C1573.cohomologyIdealQuotientProj _ _ _ p n ∘ₗ
+    (Stacks.AlgebraicGeometry.Space.geometricStalkCohomologyLinearEquiv y hY hf.2.1.2 (Stacks.AlgebraicGeometry.Space.isQuasiSeparated_of_isSeparated B S hS hf.1)
       F p).symm.toLinearMap
 
 /-- **The theorem on formal functions at a geometric point**, as a property of the tower: the
@@ -436,38 +436,38 @@ isomorphism
 
 of modules over `R = Γ(Spec 𝒪_{Y, ȳ}, 𝒪) ≅ 𝒪_{Y, ȳ}`, the completion being taken with respect
 to the maximal ideal. -/
-theorem completionIsoLimitOfQuotients_geometricStalk (hf : IsProper B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property
+theorem _root_.Stacks.AlgebraicGeometry.Space.completionIsoLimitOfQuotients_geometricStalk (hf : Stacks.AlgebraicGeometry.Space.IsProper B S hS f.hom)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (hF : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj X.property
         F) (p : ℕ) :
-    CompletionIsoLimitOfQuotients (maximalIdeal Γ((BigFppfOver.toScheme B S hS).obj
-        (etaleLocalRingSpecObject (y := y) hY), ⊤))
-      ((ModuleCat.restrictScalars (etaleLocalRingSpecFunctionsEquiv y hY).toRingHom).obj
-        (geometricModuleStalk B S hS Y y (moduleHigherPushforward B S hS f F p)))
-      (fun n => geometricInfinitesimalNeighbourhoodCohomology f y hY F p n)
-      (geometricInfinitesimalNeighbourhoodTransition f y hY F hF.toIsQuasicoherentOnSite p)
-      (geometricInfinitesimalNeighbourhoodProj f y hY hf F hF.toIsQuasicoherentOnSite p) := by
-  have := isNoetherianRing_etaleLocalRingSpecFunctions y hY
-  have : IsCoherent B S hS _ _ (geometricBaseChangeModule f y hY F) :=
-    isCoherent_geometricBaseChangeModule y hY hf F hF
+    CompletionIsoLimitOfQuotients (maximalIdeal Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+        (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecObject (y := y) hY), ⊤))
+      ((ModuleCat.restrictScalars (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecFunctionsEquiv y hY).toRingHom).obj
+        (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS Y y (Stacks.AlgebraicGeometry.Space.moduleHigherPushforward B S hS f F p)))
+      (fun n => Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhoodCohomology f y hY F p n)
+      (Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhoodTransition f y hY F hF.toIsQuasicoherentOnSite p)
+      (Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhoodProj f y hY hf F hF.toIsQuasicoherentOnSite p) := by
+  have := Stacks.AlgebraicGeometry.Space.isNoetherianRing_etaleLocalRingSpecFunctions y hY
+  have : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS _ _ (Stacks.AlgebraicGeometry.Space.geometricBaseChangeModule f y hY F) :=
+    Stacks.AlgebraicGeometry.Space.isCoherent_geometricBaseChangeModule y hY hf F hF
   have h08AZ : CompletionIsoLimitOfQuotients _ _ _ _
-      (C1573.cohomologyIdealQuotientProj (baseFunctionsToGlobalSections B S hS
-        (geometricBaseChangeFst f y hY)) (geometricBaseChangeModule f y hY F) (maximalIdeal _) p) :=
-    ⟨C1573.formalFunctionsEquivOfIsAffine (RingEquiv.refl _) (geometricBaseChangeFst f y hY)
-      (isProper_geometricBaseChangeFst y hY hf) _ (fun _ => rfl) _ _ p, fun _ _ => rfl⟩
-  exact h08AZ.of_linearEquiv_of_towerEquiv (geometricStalkCohomologyLinearEquiv y hY hf.2.1.2
-      (isQuasiSeparated_of_isSeparated B S hS hf.1) F p)
-    (geometricInfinitesimalNeighbourhoodCohomologyEquiv f y hY F hF.toIsQuasicoherentOnSite p)
+      (Stacks.AlgebraicGeometry.Space.C1573.cohomologyIdealQuotientProj (Stacks.AlgebraicGeometry.Space.baseFunctionsToGlobalSections B S hS
+        (Stacks.AlgebraicGeometry.Space.geometricBaseChangeFst f y hY)) (Stacks.AlgebraicGeometry.Space.geometricBaseChangeModule f y hY F) (maximalIdeal _) p) :=
+    ⟨Stacks.AlgebraicGeometry.Space.C1573.formalFunctionsEquivOfIsAffine (RingEquiv.refl _) (Stacks.AlgebraicGeometry.Space.geometricBaseChangeFst f y hY)
+      (Stacks.AlgebraicGeometry.Space.isProper_geometricBaseChangeFst y hY hf) _ (fun _ => rfl) _ _ p, fun _ _ => rfl⟩
+  exact h08AZ.of_linearEquiv_of_towerEquiv (Stacks.AlgebraicGeometry.Space.geometricStalkCohomologyLinearEquiv y hY hf.2.1.2
+      (Stacks.AlgebraicGeometry.Space.isQuasiSeparated_of_isSeparated B S hS hf.1) F p)
+    (Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhoodCohomologyEquiv f y hY F hF.toIsQuasicoherentOnSite p)
 
 /-- **`𝔪 ⁿ` kills `H ᵖ (X_n, F_n)`**, `X_n` living over `Spec (R / 𝔪 ⁿ)`. -/
-theorem geometricInfinitesimalNeighbourhoodCohomology_smul_eq_zero
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) (p n : ℕ)
-    (a : Γ((BigFppfOver.toScheme B S hS).obj (etaleLocalRingSpecObject (y := y) hY), ⊤))
-    (ha : a ∈ maximalIdeal _ ^ n) (x : geometricInfinitesimalNeighbourhoodCohomology f y hY F p n) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhoodCohomology_smul_eq_zero
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (p n : ℕ)
+    (a : Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecObject (y := y) hY), ⊤))
+    (ha : a ∈ maximalIdeal _ ^ n) (x : Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhoodCohomology f y hY F p n) :
     a • x = 0 := by
-  rw [← (geometricInfinitesimalNeighbourhoodCohomologyEquiv f y hY F hF p n).apply_symm_apply x,
+  rw [← (Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhoodCohomologyEquiv f y hY F hF p n).apply_symm_apply x,
     ← map_smul]
-  have h := C1573.pow_smul_top_cohomologyIdealQuotient (baseFunctionsToGlobalSections B S hS
-    (geometricBaseChangeFst f y hY)) (geometricBaseChangeModule f y hY F) (maximalIdeal _) p n
+  have h := Stacks.AlgebraicGeometry.Space.C1573.pow_smul_top_cohomologyIdealQuotient (Stacks.AlgebraicGeometry.Space.baseFunctionsToGlobalSections B S hS
+    (Stacks.AlgebraicGeometry.Space.geometricBaseChangeFst f y hY)) (Stacks.AlgebraicGeometry.Space.geometricBaseChangeModule f y hY F) (maximalIdeal _) p n
   rw [(Submodule.eq_bot_iff _).1 h _ (Submodule.smul_mem_smul ha Submodule.mem_top), map_zero]
 
 /-- **The theorem on formal functions at a geometric point, [Stacks, Tag 08B1].**
@@ -488,29 +488,29 @@ which is linear over the completion `R ^∧`, acting on `lim_n H ᵖ (X_n, F_n)`
 @[stacks 08B1 "Y locally Noetherian, f proper, F coherent: the restriction maps assemble into \
 an isomorphism (R^p f_* F)_ȳ^∧ ≅ lim_n H^p(X_n, F_n) of modules over the completion of 𝒪_{Y,ȳ}, \
 deduced from Tag 08AZ by flat base change to Spec 𝒪_{Y,ȳ}"]
-theorem completionIsoLimitOfQuotientsOverCompletion_geometricStalk (hf : IsProper B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property
+theorem _root_.Stacks.AlgebraicGeometry.Space.completionIsoLimitOfQuotientsOverCompletion_geometricStalk (hf : Stacks.AlgebraicGeometry.Space.IsProper B S hS f.hom)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (hF : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj X.property
         F) (p : ℕ) :
-    CompletionIsoLimitOfQuotientsOverCompletion (maximalIdeal Γ((BigFppfOver.toScheme B S hS).obj
-        (etaleLocalRingSpecObject (y := y) hY), ⊤))
-      ((ModuleCat.restrictScalars (etaleLocalRingSpecFunctionsEquiv y hY).toRingHom).obj
-        (geometricModuleStalk B S hS Y y (moduleHigherPushforward B S hS f F p)))
-      (fun n => geometricInfinitesimalNeighbourhoodCohomology f y hY F p n)
-      (geometricInfinitesimalNeighbourhoodTransition f y hY F hF.toIsQuasicoherentOnSite p)
-      (geometricInfinitesimalNeighbourhoodProj f y hY hf F hF.toIsQuasicoherentOnSite p)
-      (geometricInfinitesimalNeighbourhoodCohomology_smul_eq_zero f y hY F
+    CompletionIsoLimitOfQuotientsOverCompletion (maximalIdeal Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+        (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecObject (y := y) hY), ⊤))
+      ((ModuleCat.restrictScalars (Stacks.AlgebraicGeometry.Space.etaleLocalRingSpecFunctionsEquiv y hY).toRingHom).obj
+        (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS Y y (Stacks.AlgebraicGeometry.Space.moduleHigherPushforward B S hS f F p)))
+      (fun n => Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhoodCohomology f y hY F p n)
+      (Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhoodTransition f y hY F hF.toIsQuasicoherentOnSite p)
+      (Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhoodProj f y hY hf F hF.toIsQuasicoherentOnSite p)
+      (Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhoodCohomology_smul_eq_zero f y hY F
         hF.toIsQuasicoherentOnSite p) := by
-  have := isNoetherianRing_etaleLocalRingSpecFunctions y hY
-  have : IsCoherent B S hS _ _ (geometricBaseChangeModule f y hY F) :=
-    isCoherent_geometricBaseChangeModule y hY hf F hF
-  have : F.IsQuasicoherentOnSite := hF.toIsQuasicoherentOnSite
+  have := Stacks.AlgebraicGeometry.Space.isNoetherianRing_etaleLocalRingSpecFunctions y hY
+  have : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS _ _ (Stacks.AlgebraicGeometry.Space.geometricBaseChangeModule f y hY F) :=
+    Stacks.AlgebraicGeometry.Space.isCoherent_geometricBaseChangeModule y hY hf F hF
+  have : (Stacks.SheafOfModules.IsQuasicoherentOnSite F) := hF.toIsQuasicoherentOnSite
   exact completionIsoLimitOfQuotientsOverCompletion_of_linearEquiv _ _ _
-    (C1573.formalFunctionsEquivOfIsAffine_apply (RingEquiv.refl _) (geometricBaseChangeFst f y hY)
-      (isProper_geometricBaseChangeFst y hY hf) _ (fun _ => rfl)
-      (geometricBaseChangeModule f y hY F) (maximalIdeal _) p)
-    (geometricStalkCohomologyLinearEquiv y hY hf.2.1.2
-      (isQuasiSeparated_of_isSeparated B S hS hf.1) F p)
-    (geometricInfinitesimalNeighbourhoodCohomologyEquiv f y hY F hF.toIsQuasicoherentOnSite p) _
+    (Stacks.AlgebraicGeometry.Space.C1573.formalFunctionsEquivOfIsAffine_apply (RingEquiv.refl _) (Stacks.AlgebraicGeometry.Space.geometricBaseChangeFst f y hY)
+      (Stacks.AlgebraicGeometry.Space.isProper_geometricBaseChangeFst y hY hf) _ (fun _ => rfl)
+      (Stacks.AlgebraicGeometry.Space.geometricBaseChangeModule f y hY F) (maximalIdeal _) p)
+    (Stacks.AlgebraicGeometry.Space.geometricStalkCohomologyLinearEquiv y hY hf.2.1.2
+      (Stacks.AlgebraicGeometry.Space.isQuasiSeparated_of_isSeparated B S hS hf.1) F p)
+    (Stacks.AlgebraicGeometry.Space.geometricInfinitesimalNeighbourhoodCohomologyEquiv f y hY F hF.toIsQuasicoherentOnSite p) _
 
 end AlgebraicGeometry.Space
 
@@ -522,16 +522,16 @@ of `StacksFrontier/AlgebraicGeometry/Spaces/GrothendieckExistence/HomBijection/`
 `AlgebraicGeometry.Space.C1573`), on which the geometric-point form above rests. -/
 
 add_to_stacks 08AY "clause (1)"
-  AlgebraicGeometry.Space.C1573.exists_ker_cohomologyIdealQuotientProj_le
+  Stacks.AlgebraicGeometry.Space.C1573.exists_ker_cohomologyIdealQuotientProj_le
 add_to_stacks 08AY "clause (3)"
-  AlgebraicGeometry.Space.C1573.exists_range_cohomologyIdealQuotientTr_eq
+  Stacks.AlgebraicGeometry.Space.C1573.exists_range_cohomologyIdealQuotientTr_eq
 add_to_stacks 08AY "clause (2)"
-  AlgebraicGeometry.Space.C1573.isMittagLefflerCategorical_cohomologyIdealQuotientTower
-add_to_stacks 08AZ "the isomorphism of limits" AlgebraicGeometry.Space.C1573.formalFunctionsEquiv
+  Stacks.AlgebraicGeometry.Space.C1573.isMittagLefflerCategorical_cohomologyIdealQuotientTower
+add_to_stacks 08AZ "the isomorphism of limits" Stacks.AlgebraicGeometry.Space.C1573.formalFunctionsEquiv
 add_to_stacks 08AZ "the isomorphism is the one defined by the system of maps"
-  AlgebraicGeometry.Space.C1573.formalFunctionsEquiv_apply
+  Stacks.AlgebraicGeometry.Space.C1573.formalFunctionsEquiv_apply
 add_to_stacks 08AZ "the isomorphism is a homeomorphism for the limit topologies"
-  AlgebraicGeometry.Space.C1573.isHomeomorph_formalFunctionsEquiv
-add_to_stacks 08B0 AlgebraicGeometry.Space.C1573.bijective_cohomologyToIdealQuotientLimit
+  Stacks.AlgebraicGeometry.Space.C1573.isHomeomorph_formalFunctionsEquiv
+add_to_stacks 08B0 Stacks.AlgebraicGeometry.Space.C1573.bijective_cohomologyToIdealQuotientLimit
 
 end

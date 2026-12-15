@@ -33,6 +33,7 @@ The identification of a morphism `T ×_S Z ⟶ X` over `S` with a morphism `T ×
 * [Stacks Project, Tag 0BL2](https://stacks.math.columbia.edu/tag/0BL2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -40,8 +41,9 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The relative morphism functor `Mor_S(Z, X)` of two schemes `Z` and `X` over `S`: it sends a
 scheme `T` over `S` to the set of morphisms `T ×_S Z ⟶ X` over `S`, and a morphism `T' ⟶ T` over
@@ -85,3 +87,4 @@ lemma relativeHomObjEquivOverBase_symm_apply (Z X T : Over S)
 end AlgebraicGeometry
 
 end
+end Stacks

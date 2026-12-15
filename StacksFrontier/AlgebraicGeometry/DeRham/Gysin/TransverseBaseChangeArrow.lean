@@ -79,14 +79,14 @@ have no stalks, since `i_*R𝓗_Z` is supported on `Z`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Category Opposite TopologicalSpace AlgebraicGeometry
 open AlgebraicGeometry.Scheme.Hom
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Perfect.SupportedFraction (supportPush supportCohomologySheaf
@@ -94,7 +94,7 @@ open Stacks.Perfect.SupportedFraction (supportPush supportCohomologySheaf
 open Stacks.Perfect.SupportedQuasicoherent (derivedSupportedPushforward)
 open Stacks.Perfect.SupportedDerivedBaseChange (supportedPullbackRoute
   supportedPullbackRoute_comp_counit)
-open AlgebraicGeometry.RingedSpaceThickening (derivedPullbackSingleObj)
+open _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening (derivedPullbackSingleObj)
 open Stacks.DeRham.GysinCohomologyBaseChange (ambientLocalCohomology)
 open Stacks.Perfect.SupportCounitComparison
   (derivedSupportedSectionsToId_eq_derivedPushforwardAdjunction_counit)
@@ -137,19 +137,19 @@ variable {X X' S S' : Scheme.{u}} (g : X' ⟶ X) (π : X ⟶ S) (π' : X' ⟶ S'
 derived-to-ordinary comparison followed by functoriality of relative differential forms. -/
 def formsBaseChangeDerived (n : ℤ) :
     (derivedPullback g.toLRSHom.toShHom).obj
-        ((DerivedCategory.singleFunctor X.Modules 0).obj (relativeDifferentialForms π n)) ⟶
-      (DerivedCategory.singleFunctor X'.Modules 0).obj (relativeDifferentialForms π' n) :=
-  derivedPullbackSingleObj g.toLRSHom.toShHom (relativeDifferentialForms π n) ≫
+        ((DerivedCategory.singleFunctor X.Modules 0).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n)) ⟶
+      (DerivedCategory.singleFunctor X'.Modules 0).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π' n) :=
+  derivedPullbackSingleObj g.toLRSHom.toShHom (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n) ≫
     (DerivedCategory.singleFunctor X'.Modules 0).map
-      (relativeDifferentialFormsMap g π π' t hcomm n)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap g π π' t hcomm n)
 
 /-- **The ambient arrow** `Ω^n_{X/S} ⟶ g_*Ω^n_{X'/S'}`: the transpose along `g^* ⊣ g_*` of
 functoriality of relative differential forms. -/
 def formsBaseChangeHom (n : ℤ) :
-    relativeDifferentialForms π n ⟶
-      (modulePushforward g.toLRSHom.toShHom).obj (relativeDifferentialForms π' n) :=
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n ⟶
+      (modulePushforward g.toLRSHom.toShHom).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π' n) :=
   (modulePullbackPushforwardAdjunction g.toLRSHom.toShHom).homEquiv _ _
-    (relativeDifferentialFormsMap g π π' t hcomm n)
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap g π π' t hcomm n)
 
 end Coefficients
 
@@ -383,7 +383,7 @@ theorem isLE_supportPush_range_of_conormalRank {c : ℕ} (hE : ConormalRank i c)
       (isClosed_range_base i).preimage W.ι.continuous
     rw [DerivedCategory.isLE_iff]
     intro n hn
-    refine isZero_of_forall_isZero_stalk _ fun x => ?_
+    refine AlgebraicGeometry.isZero_of_forall_isZero_stalk _ fun x => ?_
     by_cases hx : x ∈ Set.range i.base
     · refine Stacks.AlgebraicGeometry.SchemeHigherDirectImage.isZero_stalk_of_isZero_restrict
         W _ x hx ?_
@@ -408,7 +408,7 @@ variable {Z X S Z' X' S' : Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X') (h : Z' �
 /-- **`Z' = g⁻¹(Z)`**, as closed subsets, for a cartesian left square. -/
 theorem range_base_eq_closedSubsetPreimage (hcart : IsPullback h i' i g) :
     Set.range i'.base = closedSubsetPreimage g.toLRSHom.toShHom (Set.range i.base) :=
-  range_eq_preimage_range_of_isPullback hcart.flip
+  AlgebraicGeometry.range_eq_preimage_range_of_isPullback hcart.flip
 
 /-- `i_*ℋ^c_T(ℱ)` depends only on the closed subset `T`. -/
 theorem homology_supportPush_congr {Y : Scheme.{u}} {T T' : Set Y} (hTT' : T = T')
@@ -425,8 +425,8 @@ variable [IsClosedImmersion i] [LocallyOfFinitePresentation i] [IsClosedImmersio
 def gysinBaseChangePull (hcart : IsPullback h i' i g) (right_comm : g ≫ π = π' ≫ t) {c : ℕ}
     (p : ℕ) (hE : Stacks.AlgebraicGeometry.ConormalEquations.ConormalRank i c) :
     (Scheme.Modules.pullback g).obj (gysinTarget i π c p) ⟶ gysinTarget i' π' c p :=
-  haveI : (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))).IsQuasicoherent :=
-    isQuasicoherent_relativeDifferentialForms_natCast_add π p c
+  haveI : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))).IsQuasicoherent :=
+    AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms_natCast_add π p c
   supportedBaseChangePull g.toLRSHom.toShHom (Set.range i.base) (isClosed_range_base i) (c : ℤ)
       (formsBaseChangeDerived g π π' t right_comm ((p : ℤ) + (c : ℤ)))
       (isLE_supportPush_range_of_conormalRank i hE _) ≫
@@ -439,13 +439,13 @@ top-degree comparison `H^c(Lg^* K) ≅ g^* H^c(K)` followed by `H^c(θ)`, for
 two spellings `g⁻¹(Z)` and `Z'` of the closed subset. -/
 theorem gysinBaseChangePull_eq (hcart : IsPullback h i' i g) (right_comm : g ≫ π = π' ≫ t)
     {c : ℕ} (p : ℕ) (hE : Stacks.AlgebraicGeometry.ConormalEquations.ConormalRank i c) :
-    haveI : (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))).IsQuasicoherent :=
-      isQuasicoherent_relativeDifferentialForms_natCast_add π p c
+    haveI : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))).IsQuasicoherent :=
+      AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms_natCast_add π p c
     gysinBaseChangePull i i' h g π π' t hcart right_comm p hE =
       (Stacks.AlgebraicGeometry.TopDegreeBaseChange.derivedPullbackTopDegreeIsoPullback
           g.toLRSHom.toShHom ((supportPush (isClosed_range_base i)).obj
             ((DerivedCategory.singleFunctor X.Modules 0).obj
-              (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))) (c : ℤ)
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))) (c : ℤ)
           (isLE_supportPush_range_of_conormalRank i hE _)).inv ≫
         (DerivedCategory.homologyFunctor X'.Modules (c : ℤ)).map
           (supportedBaseChangeDerived g.toLRSHom.toShHom (Set.range i.base) (isClosed_range_base i)
@@ -478,7 +478,7 @@ def gysinBaseChangeSourceHom (left_comm : h ≫ i = i' ≫ g) (right_comm : g �
       (modulePushforward g.toLRSHom.toShHom).obj (pushforwardRelativeForms i' π' n) :=
   (Scheme.Modules.pushforward i).map
       ((Scheme.Modules.pullbackPushforwardAdjunction h).homEquiv _ _
-        (relativeDifferentialFormsMap h (i ≫ π) (i' ≫ π') t (outer_comm left_comm right_comm) n)) ≫
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap h (i ≫ π) (i' ≫ π') t (outer_comm left_comm right_comm) n)) ≫
     (Scheme.Modules.pushforwardComp h i).hom.app _ ≫
     (Scheme.Modules.pushforwardCongr left_comm).hom.app _ ≫
     (Scheme.Modules.pushforwardComp i' g).inv.app _

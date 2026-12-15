@@ -51,15 +51,17 @@ hypothesis appears.
 * [Stacks Project, Tag 04XW](https://stacks.math.columbia.edu/tag/04XW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Properness on the represented base changes -/
 
@@ -72,12 +74,12 @@ theorem presheaf_isProper_iff {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f :
     (hf : yoneda.relativelyRepresentable f) :
     IsProper B S hS f ↔
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f := by
   have hsep := isSeparated_iff_presheaf B S hS f hX hY hf
   have hlft := holdsOnEveryEtaleChart_iff_relative B S hS
-    (@_root_.AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
-    _root_.AlgebraicGeometry.LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget hX hY f hf
+    (@_root_.AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget hX hY f hf
   have huc := (presheaf_universallyClosed_iff B S hS hX hY hf).symm
   constructor
   · intro hp
@@ -110,7 +112,7 @@ theorem isProper_yoneda_map {U V : BigFppfOver B S hS} (f : U ⟶ V)
     IsProper B S hS (yoneda.map f) := by
   have : HasPullbacks (BigFppfOver B S hS) := inferInstance
   have hstab : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
     ⟨fun hsq hg ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (P := @_root_.AlgebraicGeometry.IsProper)
@@ -120,7 +122,7 @@ theorem isProper_yoneda_map {U V : BigFppfOver B S hS} (f : U ⟶ V)
     (Functor.relativelyRepresentable.map yoneda f)).mpr ?_
   exact (MorphismProperty.relative_map_iff (F := yoneda)
     (P := MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).mpr hf
 
 /-! ### Finite is affine and proper -/
@@ -154,3 +156,4 @@ theorem isFinite_iff_isAffineHom_and_isProper {X Y : (BigFppfOver B S hS)ᵒᵖ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

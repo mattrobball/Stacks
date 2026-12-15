@@ -74,6 +74,7 @@ principle enters a statement.
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_containsZero
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_isClosedUnderCokernels
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_isClosedUnderIsomorphisms
@@ -83,13 +84,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **[Stacks, Tag 07UC].** The kernel of a map of coherent modules on an algebraic space is
@@ -183,3 +185,4 @@ theorem nonempty_abelian_coherentModules :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

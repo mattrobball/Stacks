@@ -47,17 +47,19 @@ algebraic space.
 * [Stacks Project, Tag 04WX](https://stacks.math.columbia.edu/tag/04WX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 section Small
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable (X : AlgebraicSpaces B S hS) (W : BigFppfOver B S hS)
 
@@ -167,7 +169,7 @@ end Small
 
 section Change
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S) (X : AlgebraicSpaces B S hS) (W : BigFppfOver B S hS)
 
 /-- The product stays cartesian after enlarging the big fppf site. -/
@@ -207,8 +209,8 @@ theorem changeBigSite_sectionGraph_comm :
       (yoneda.map χ ≫ changeBigSiteYonedaHom B B' h S hS W) ≫
         ((changeBigSite B B' h S hS).map (sectionGraph B S hS X W γ₂)).hom := by
   refine (isPullback_changeBigSite_pointSpaceSquare B B' h S hS X W).hom_ext ?_ ?_
-  · refine Eq.trans (yoneda_map_comp_assoc _ _ _ _) (Eq.trans ?_
-      (yoneda_map_comp_assoc _ _ _ _).symm)
+  · refine Eq.trans (CategoryTheory.yoneda_map_comp_assoc _ _ _ _) (Eq.trans ?_
+      (CategoryTheory.yoneda_map_comp_assoc _ _ _ _).symm)
     refine congrArg (fun g => (yoneda.map χ ≫ changeBigSiteYonedaHom B B' h S hS W) ≫ g) ?_
     refine Eq.trans (changeBigSite_map_comp_hom B B' h S hS _ _) (Eq.trans ?_
       (changeBigSite_map_comp_hom B B' h S hS _ _).symm)
@@ -222,14 +224,14 @@ theorem changeBigSite_sectionGraph_comm :
         yonedaEquiv.symm (((changeBigSite B B' h S hS).obj X).obj.map χ.op
           (changeBigSiteSectionEquiv B B' h S hS X W γ)) := by
       intro γ
-      refine Eq.trans (yoneda_map_comp_assoc _ _ _ _) ?_
+      refine Eq.trans (CategoryTheory.yoneda_map_comp_assoc _ _ _ _) ?_
       refine Eq.trans (congrArg
         (fun g => (yoneda.map χ ≫ changeBigSiteYonedaHom B B' h S hS W) ≫ g)
         ((changeBigSite_map_comp_hom B B' h S hS _ _).trans
           (congrArg (fun k : (schemeSpaceFunctor B S hS).obj W ⟶ X =>
             ((changeBigSite B B' h S hS).map k).hom) (sectionGraph_snd B S hS X W γ)))) ?_
       refine yonedaEquiv.injective ?_
-      refine Eq.trans (yonedaEquiv_restrict_comp χ _ _) ?_
+      refine Eq.trans (CategoryTheory.yonedaEquiv_restrict_comp χ _ _) ?_
       exact (changeBigSite_map_point_changeBigSiteYonedaHom B B' h S hS X W γ V χ).trans
         (Equiv.apply_symm_apply yonedaEquiv _).symm
     exact (key γ₁).trans ((congrArg yonedaEquiv.symm hγ).trans (key γ₂).symm)
@@ -283,7 +285,7 @@ theorem exists_covering_equalLocus_restrict :
       (changeBigSiteYonedaHom B B' h S hS W).app (op V) χ :=
     ((yonedaEquiv_comp _ _).symm.trans (congrArg yonedaEquiv
       (equalLocusSection_fst B B' h S hS X W γ₁ γ₂ V χ hγ))).trans
-      (yonedaEquiv_restrict χ (changeBigSiteYonedaHom B B' h S hS W))
+      (CategoryTheory.yonedaEquiv_restrict χ (changeBigSiteYonedaHom B B' h S hS W))
   have e2 : ((changeBigSite B B' h S hS).map (equalLocusFst B S hS X W γ₁ γ₂)).hom.app
         (op ((inclusionOver h S hS).obj W₂))
         (changeBigSiteSectionEquiv B B' h S hS (equalLocus B S hS X W γ₁ γ₂) W₂ w) =
@@ -297,16 +299,17 @@ theorem exists_covering_equalLocus_restrict :
       NatIso.isIso_app_of_isIso (changeBigSiteYonedaHom B B' h S hS W) (op V')
     exact (ConcreteCategory.bijective_of_isIso _).injective
   refine hinj ?_
-  refine Eq.trans (yoneda_naturality_restrict _ ((inclusionOver h S hS).map
+  refine Eq.trans (CategoryTheory.yoneda_naturality_restrict _ ((inclusionOver h S hS).map
     ((equalLocusFst B S hS X W γ₁ γ₂).hom.app (op W₂) w)) φ) ?_
   refine Eq.trans (congrArg (fun z => (((changeBigSite B B' h S hS).obj
     ((schemeSpaceFunctor B S hS).obj W)).obj.map φ.op) z)
     (changeBigSiteYonedaHom_app_map B B' h S hS W W₂
       ((equalLocusFst B S hS X W γ₁ γ₂).hom.app (op W₂) w))) ?_
-  exact h1.symm.trans (yoneda_naturality_restrict _ χ β).symm
+  exact h1.symm.trans (CategoryTheory.yoneda_naturality_restrict _ χ β).symm
 
 end Change
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

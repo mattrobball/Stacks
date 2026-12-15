@@ -67,9 +67,10 @@ point as dominating the other.
 * [Stacks Project, Tag 046V](https://stacks.math.columbia.edu/tag/046V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 
 universe u
@@ -101,6 +102,7 @@ theorem Algebra.nonempty_algHom_of_card_lt {k L K : Type u} [Field k] [Field L] 
       (Algebra.TensorProduct.includeRight : L →ₐ[k] K ⊗[k] L))⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Lifting a point of a scheme over a large algebraically closed field -/
 
@@ -112,15 +114,15 @@ The lift is `x` together with the embedding of `κ(x)` into `K` over `κ(f x)` s
 `Algebra.nonempty_algHom_of_card_lt`, read as a morphism from `Spec K` through
 `AlgebraicGeometry.Scheme.SpecToEquivOfField`. -/
 theorem exists_spec_lift_of_large_field
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X)
     (K : Type u) [Field K] [IsAlgClosed K]
-    (g : Spec (.of K) ⟶ Y)
+    (g : AlgebraicGeometry.Spec (.of K) ⟶ Y)
     (hpoint : f x = g (IsLocalRing.closedPoint K))
     (hcard : Cardinal.mk (X.residueField x) < Cardinal.mk K) :
-    ∃ l : Spec (.of K) ⟶ X,
+    ∃ l : AlgebraicGeometry.Spec (.of K) ⟶ X,
       l (IsLocalRing.closedPoint K) = x ∧ l ≫ f = g := by
   classical
-  let gp := Scheme.SpecToEquivOfField K Y g
+  let gp := AlgebraicGeometry.Scheme.SpecToEquivOfField K Y g
   have hgp : gp.1 = f x := hpoint.symm
   let base := Y.residueField gp.1
   let srcMap : base →+* X.residueField x :=
@@ -130,32 +132,32 @@ theorem exists_spec_lift_of_large_field
   let : Algebra base K := tgtMap.toAlgebra
   obtain ⟨φ⟩ := Algebra.nonempty_algHom_of_card_lt
     (k := base) (L := X.residueField x) (K := K) hcard
-  let l : Spec (.of K) ⟶ X :=
-    (Scheme.SpecToEquivOfField K X).symm ⟨x, CommRingCat.ofHom φ.toRingHom⟩
-  have hl_repr : Scheme.SpecToEquivOfField K X l =
+  let l : AlgebraicGeometry.Spec (.of K) ⟶ X :=
+    (AlgebraicGeometry.Scheme.SpecToEquivOfField K X).symm ⟨x, CommRingCat.ofHom φ.toRingHom⟩
+  have hl_repr : AlgebraicGeometry.Scheme.SpecToEquivOfField K X l =
       ⟨x, CommRingCat.ofHom φ.toRingHom⟩ := Equiv.apply_symm_apply _ _
   have hlpoint : l (IsLocalRing.closedPoint K) = x := by
-    simpa only [Scheme.SpecToEquivOfField_apply_fst] using
+    simpa only [AlgebraicGeometry.Scheme.SpecToEquivOfField_apply_fst] using
       congrArg (fun z => z.1) hl_repr
   refine ⟨l, hlpoint, ?_⟩
   have hpoint' : f (l (IsLocalRing.closedPoint K)) = g (IsLocalRing.closedPoint K) := by
     rw [hlpoint, hpoint]
-  apply (Scheme.SpecToEquivOfField K Y).injective
-  rw [Scheme.SpecToEquivOfField_eq_iff]
+  apply (AlgebraicGeometry.Scheme.SpecToEquivOfField K Y).injective
+  rw [AlgebraicGeometry.Scheme.SpecToEquivOfField_eq_iff]
   refine ⟨hpoint', ?_⟩
-  rw [Scheme.SpecToEquivOfField_apply_snd, Scheme.SpecToEquivOfField_apply_snd]
-  have hcomp := Scheme.descResidueField_stalkClosedPointTo_comp (f := f) (g := l)
-  change Scheme.descResidueField (Scheme.stalkClosedPointTo (l ≫ f)) =
+  rw [AlgebraicGeometry.Scheme.SpecToEquivOfField_apply_snd, AlgebraicGeometry.Scheme.SpecToEquivOfField_apply_snd]
+  have hcomp := AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_comp (f := f) (g := l)
+  change AlgebraicGeometry.Scheme.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo (l ≫ f)) =
     f.residueFieldMap (l (IsLocalRing.closedPoint ↑(CommRingCat.of K))) ≫
-      Scheme.descResidueField (Scheme.stalkClosedPointTo l) at hcomp
-  have hlsnd : Scheme.descResidueField (Scheme.stalkClosedPointTo l) =
-      (Scheme.residueFieldCongr hlpoint).hom ≫ CommRingCat.ofHom φ.toRingHom := by
-    obtain ⟨hfst, hsnd⟩ := Scheme.SpecToEquivOfField_eq_iff.mp hl_repr
+      AlgebraicGeometry.Scheme.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo l) at hcomp
+  have hlsnd : AlgebraicGeometry.Scheme.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo l) =
+      (AlgebraicGeometry.Scheme.residueFieldCongr hlpoint).hom ≫ CommRingCat.ofHom φ.toRingHom := by
+    obtain ⟨hfst, hsnd⟩ := AlgebraicGeometry.Scheme.SpecToEquivOfField_eq_iff.mp hl_repr
     change l (IsLocalRing.closedPoint K) = x at hfst
     rw [Subsingleton.elim hfst hlpoint] at hsnd
     convert hsnd using 1
     · exact (congrArg (fun z : X => X.residueField z ⟶ CommRingCat.of K)
-        (Scheme.SpecToEquivOfField_apply_fst K X l)).symm
+        (AlgebraicGeometry.Scheme.SpecToEquivOfField_apply_fst K X l)).symm
     · rfl
     · exact HEq.rfl
   have hφ₀ : (Y.residueFieldCongr hgp).hom ≫ f.residueFieldMap x ≫
@@ -172,45 +174,45 @@ theorem exists_spec_lift_of_large_field
       _ = (Y.residueFieldCongr hgp).inv ≫ gp.2 := by rw [hφ₀]
       _ = (Y.residueFieldCongr hpoint).hom ≫ gp.2 := rfl
   rw [hcomp, hlsnd,
-    Scheme.Hom.residueFieldMap_congr'_assoc hlpoint (CommRingCat.ofHom φ.toRingHom),
-    hφ, ← Scheme.SpecToEquivOfField_apply_snd K Y g]
-  exact Scheme.residueFieldCongr_trans_hom_assoc Y (congrArg f hlpoint) hpoint gp.2
+    AlgebraicGeometry.Scheme.Hom.residueFieldMap_congr'_assoc hlpoint (CommRingCat.ofHom φ.toRingHom),
+    hφ, ← AlgebraicGeometry.Scheme.SpecToEquivOfField_apply_snd K Y g]
+  exact AlgebraicGeometry.Scheme.residueFieldCongr_trans_hom_assoc Y (congrArg f hlpoint) hpoint gp.2
 
 namespace Space
 
 /-! ### Field-valued points of a representable presheaf -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A field-valued point of a presheaf represented by an object of the big fppf site of `S`,
 read as a field-valued point of the underlying scheme. -/
 noncomputable def schemeFieldPoint {T : BigFppfOver B S hS}
     (p : FieldValuedPoint B S hS (yoneda.obj T)) :
-    _root_.AlgebraicGeometry.FieldValuedPoint ((BigFppfOver.toScheme B S hS).obj T) where
+    AlgebraicGeometry.FieldValuedPoint ((BigFppfOver.toScheme B S hS).obj T) where
   carrier := p.carrier
   map := B.inclusion.map p.value.left
 
 /-- The canonical morphism from the spectrum of a residue field is quasi-compact, its source
 being a one-point scheme. -/
 @[ega "IV 3.2.9" "partial"]
-private instance fromSpecResidueField_quasiCompact {Y : Scheme.{u}} (y : Y) :
-    QuasiCompact (Y.fromSpecResidueField y) := by
-  rw [quasiCompact_iff_forall_isAffineOpen]
+private instance fromSpecResidueField_quasiCompact {Y : AlgebraicGeometry.Scheme.{u}} (y : Y) :
+    AlgebraicGeometry.QuasiCompact (Y.fromSpecResidueField y) := by
+  rw [AlgebraicGeometry.quasiCompact_iff_forall_isAffineOpen]
   exact fun V _ => (Set.toFinite (Y.fromSpecResidueField y ⁻¹' (V : Set Y))).isCompact
 
 /-- The morphism of the big fppf site of `S` underlying a morphism of schemes from the spectrum
 of a field in the site to the scheme underlying an object `U` of the site. -/
 noncomputable def siteMapOfSchemeMap (U : BigFppfOver B S hS) {K : Type u} [Field K]
-    (hK : B.Contains (Spec (.of K)))
-    (ρ : Spec (.of K) ⟶ (BigFppfOver.toScheme B S hS).obj U) :
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+    (ρ : AlgebraicGeometry.Spec (.of K) ⟶ (BigFppfOver.toScheme B S hS).obj U) :
     B.obj hK ⟶ U.left :=
   B.inclusion.preimage ρ
 
 /-- The morphism of schemes underlying `AlgebraicGeometry.Space.siteMapOfSchemeMap` is the
 given one. -/
 theorem map_siteMapOfSchemeMap (U : BigFppfOver B S hS) {K : Type u} [Field K]
-    (hK : B.Contains (Spec (.of K)))
-    (ρ : Spec (.of K) ⟶ (BigFppfOver.toScheme B S hS).obj U) :
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+    (ρ : AlgebraicGeometry.Spec (.of K) ⟶ (BigFppfOver.toScheme B S hS).obj U) :
     B.inclusion.map (siteMapOfSchemeMap B S hS U hK ρ) = ρ :=
   B.inclusion.map_preimage _
 
@@ -218,8 +220,8 @@ theorem map_siteMapOfSchemeMap (U : BigFppfOver B S hS) {K : Type u} [Field K]
 `S` given by a morphism of schemes from the spectrum of a field in the site to the scheme
 underlying `U`. -/
 noncomputable def siteFieldPointOfSchemeMap (U : BigFppfOver B S hS) {K : Type u} [Field K]
-    (hK : B.Contains (Spec (.of K)))
-    (ρ : Spec (.of K) ⟶ (BigFppfOver.toScheme B S hS).obj U) :
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+    (ρ : AlgebraicGeometry.Spec (.of K) ⟶ (BigFppfOver.toScheme B S hS).obj U) :
     FieldValuedPoint B S hS (yoneda.obj U) :=
   ⟨K, hK, B.inclusion.map (siteMapOfSchemeMap B S hS U hK ρ ≫ U.hom),
     Over.homMk (siteMapOfSchemeMap B S hS U hK ρ)⟩
@@ -227,8 +229,8 @@ noncomputable def siteFieldPointOfSchemeMap (U : BigFppfOver B S hS) {K : Type u
 /-- The section of `AlgebraicGeometry.Space.siteFieldPointOfSchemeMap`, read as a morphism of
 schemes, is the morphism it was built from. -/
 theorem map_siteFieldPointOfSchemeMap_value_left (U : BigFppfOver B S hS) {K : Type u} [Field K]
-    (hK : B.Contains (Spec (.of K)))
-    (ρ : Spec (.of K) ⟶ (BigFppfOver.toScheme B S hS).obj U) :
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+    (ρ : AlgebraicGeometry.Spec (.of K) ⟶ (BigFppfOver.toScheme B S hS).obj U) :
     B.inclusion.map (siteFieldPointOfSchemeMap B S hS U hK ρ).value.left = ρ :=
   map_siteMapOfSchemeMap B S hS U hK ρ
 
@@ -250,7 +252,7 @@ theorem canonicalSiteFieldPoint_point (U : BigFppfOver B S hS)
     map_siteFieldPointOfSchemeMap_value_left B S hS U _ _
   change (schemeFieldPoint B S hS (canonicalSiteFieldPoint B S hS U x)).map _ = x
   rw [h]
-  exact Scheme.fromSpecResidueField_apply x _
+  exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply x _
 
 /-- A morphism of field spectra compatible with the sections of two field-valued points of a
 presheaf represented by an object of the big fppf site of `S` exhibits the first point as
@@ -260,7 +262,7 @@ Compatibility with the sections forces compatibility with the structure morphism
 the morphism of field spectra is a morphism of the two objects of the site. -/
 theorem dominates_of_scheme_map (U : BigFppfOver B S hS)
     (p q : FieldValuedPoint B S hS (yoneda.obj U))
-    (c : Spec (.of p.carrier) ⟶ Spec (.of q.carrier))
+    (c : AlgebraicGeometry.Spec (.of p.carrier) ⟶ AlgebraicGeometry.Spec (.of q.carrier))
     (hc : c ≫ B.inclusion.map q.value.left = B.inclusion.map p.value.left) :
     FieldValuedPoint.Dominates B S hS (yoneda.obj U) p q := by
   have hq : B.inclusion.map q.value.left ≫ B.inclusion.map U.hom = q.toBase := by
@@ -303,8 +305,8 @@ theorem canonicalSiteFieldPoint_class_eq (U : BigFppfOver B S hS)
     (canonicalSiteFieldPoint B S hS U x).class B S hS (yoneda.obj U) =
       p.class B S hS (yoneda.obj U) := by
   classical
-  obtain ⟨e, he, -⟩ := _root_.AlgebraicGeometry.FieldValuedPoint.canonical_isSmallest x
-    (schemeFieldPoint B S hS p) (hx.trans (Scheme.fromSpecResidueField_apply x _).symm)
+  obtain ⟨e, he, -⟩ := AlgebraicGeometry.FieldValuedPoint.canonical_isSmallest x
+    (schemeFieldPoint B S hS p) (hx.trans (AlgebraicGeometry.Scheme.fromSpecResidueField_apply x _).symm)
   refine FieldValuedPoint.class_eq_class_of_hasCommonExtension B S hS (yoneda.obj U)
     (FieldValuedPoint.hasCommonExtension_symm B S hS (yoneda.obj U)
       ⟨p, FieldValuedPoint.dominates_refl B S hS (yoneda.obj U) p,
@@ -320,3 +322,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

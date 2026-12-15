@@ -28,16 +28,18 @@ are the disjoint union of the fixed sections of the `φ_i`; and an automorphism 
   component sent into itself by `φ` into itself.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.EtaleCohomology
+open _root_.CategoryTheory Stacks.EtaleCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k)) [IsProper f]
-  [SmoothOfRelativeDimension 1 f] (φ : Y ⟶ Y)
+variable {k : Type u} [Field k] {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
+  [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] (φ : Y ⟶ Y)
 
 /-- The `i`-th component is sent into itself by `φ`. -/
 def IsSelfComponent (i : Fin (componentCount Y)) : Prop :=
@@ -46,17 +48,17 @@ def IsSelfComponent (i : Fin (componentCount Y)) : Prop :=
 /-- The restriction of `φ` to a component sent into itself. -/
 def componentSelfMap (i : Fin (componentCount Y)) (h : IsSelfComponent f φ i) :
     (componentOpens f i).toScheme ⟶ (componentOpens f i).toScheme :=
-  IsOpenImmersion.lift (componentι f i) (componentι f i ≫ φ) h
+  AlgebraicGeometry.IsOpenImmersion.lift (componentι f i) (componentι f i ≫ φ) h
 
-omit [SmoothOfRelativeDimension 1 f] in
+omit [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] in
 /-- The restriction of `φ` to a component, followed by the inclusion, is the inclusion followed
 by `φ`. -/
 @[reassoc (attr := simp)]
 theorem componentSelfMap_comp (i : Fin (componentCount Y)) (h : IsSelfComponent f φ i) :
     componentSelfMap f φ i h ≫ componentι f i = componentι f i ≫ φ :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
-omit [SmoothOfRelativeDimension 1 f] in
+omit [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] in
 /-- A point lies in the `i`-th component iff its connected component is that of the base point
 of the `i`-th component. -/
 theorem mem_range_componentι_iff (y : Y) (i : Fin (componentCount Y)) :
@@ -66,14 +68,14 @@ theorem mem_range_componentι_iff (y : Y) (i : Fin (componentCount Y)) :
   exact ⟨fun h => (connectedComponent_eq h).symm,
     fun h => h ▸ mem_connectedComponent⟩
 
-omit [SmoothOfRelativeDimension 1 f] in
+omit [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] in
 /-- Every point lies in some component. -/
 theorem exists_mem_range_componentι (y : Y) : ∃ i, y ∈ Set.range (componentι f i).base := by
   have hy : y ∈ ⋃ i, Set.range (componentι f i).base := by
     rw [iUnion_range_componentι]; trivial
   exact Set.mem_iUnion.mp hy
 
-omit [SmoothOfRelativeDimension 1 f] in
+omit [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] in
 /-- A point lies in at most one component. -/
 theorem eq_of_mem_range_componentι {y : Y} {i i' : Fin (componentCount Y)}
     (h : y ∈ Set.range (componentι f i).base) (h' : y ∈ Set.range (componentι f i').base) :
@@ -81,7 +83,7 @@ theorem eq_of_mem_range_componentι {y : Y} {i i' : Fin (componentCount Y)}
   by_contra hne
   exact Set.disjoint_left.mp (pairwise_disjoint_range_componentι f hne) h h'
 
-omit [SmoothOfRelativeDimension 1 f] in
+omit [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] in
 /-- **A component not sent into itself is sent into another component.** -/
 theorem exists_componentMove (i : Fin (componentCount Y)) (h : ¬ IsSelfComponent f φ i) :
     ∃ m, m ≠ i ∧ ∃ ψ : (componentOpens f i).toScheme ⟶ (componentOpens f m).toScheme,
@@ -90,13 +92,13 @@ theorem exists_componentMove (i : Fin (componentCount Y)) (h : ¬ IsSelfComponen
   obtain ⟨m, hm⟩ := exists_mem_range_componentι f (φ.base (componentPoint f i))
   have hsub : Set.range (componentι f i ≫ φ).base ⊆ Set.range (componentι f m).base := by
     rw [mem_range_componentι_iff] at hm
-    rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, range_componentι,
+    rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, range_componentι,
       range_componentι, ← hm]
     exact φ.base.hom.continuous.image_connectedComponent_subset _
-  refine ⟨m, fun hmi => h (hmi ▸ hsub), IsOpenImmersion.lift _ _ hsub,
-    IsOpenImmersion.lift_fac _ _ _⟩
+  refine ⟨m, fun hmi => h (hmi ▸ hsub), AlgebraicGeometry.IsOpenImmersion.lift _ _ hsub,
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
 
-omit [SmoothOfRelativeDimension 1 f] in
+omit [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] in
 /-- **An inverse of `φ` on points preserves the components sent into themselves.** -/
 theorem range_comp_subset_of_isSelfComponent (Ψ : Y ⟶ Y) (hΨ : ∀ y, Ψ.base (φ.base y) = y)
     (i : Fin (componentCount Y)) (h : IsSelfComponent f φ i) :
@@ -113,7 +115,7 @@ theorem range_comp_subset_of_isSelfComponent (Ψ : Y ⟶ Y) (hΨ : ∀ y, Ψ.bas
     rw [← range_componentι, ← hz]
     exact ⟨z, rfl⟩
   have hc := Ψ.base.hom.continuous.image_connectedComponent_subset _ hmem
-  rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, range_componentι]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, range_componentι]
   exact (Ψ.base.hom.continuous.image_connectedComponent_subset _).trans
     (connectedComponent_eq hc).subset
 
@@ -126,7 +128,7 @@ def sigmaToFixedSections :
     rw [Category.assoc, ← componentSelfMap_comp f φ z.1.val z.1.property, ← Category.assoc,
         z.2.property.2]⟩
 
-omit [SmoothOfRelativeDimension 1 f] in
+omit [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] in
 /-- `sigmaToFixedSections` is a bijection. -/
 theorem sigmaToFixedSections_bijective : Function.Bijective (sigmaToFixedSections f φ) := by
   constructor
@@ -141,14 +143,14 @@ theorem sigmaToFixedSections_bijective : Function.Bijective (sigmaToFixedSection
     have hself : IsSelfComponent f φ i := by
       refine (range_comp_subset_or_disjoint f φ i).resolve_right fun hd => ?_
       refine Set.disjoint_left.mp hd ⟨t, ?_⟩ ⟨t, ht⟩
-      rw [Scheme.Hom.comp_base, TopCat.comp_app, ht]
-      exact congrArg (fun z : Spec (.of k) ⟶ Y => z.base default) x.property.2
+      rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app, ht]
+      exact congrArg (fun z : AlgebraicGeometry.Spec (.of k) ⟶ Y => z.base default) x.property.2
     have hrange : Set.range x.val.base ⊆ Set.range (componentι f i).base := by
       rintro _ ⟨s, rfl⟩
       exact ⟨t, ht.trans (congrArg x.val.base (Subsingleton.elim _ _))⟩
-    have hg : IsOpenImmersion.lift (componentι f i) x.val hrange ≫ componentι f i = x.val :=
-      IsOpenImmersion.lift_fac _ _ _
-    refine ⟨⟨⟨i, hself⟩, ⟨IsOpenImmersion.lift (componentι f i) x.val hrange,
+    have hg : AlgebraicGeometry.IsOpenImmersion.lift (componentι f i) x.val hrange ≫ componentι f i = x.val :=
+      AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+    refine ⟨⟨⟨i, hself⟩, ⟨AlgebraicGeometry.IsOpenImmersion.lift (componentι f i) x.val hrange,
       by rw [← Category.assoc, hg]; exact x.property.1, ?_⟩⟩, Subtype.ext hg⟩
     apply (cancel_mono (componentι f i)).1
     rw [Category.assoc, componentSelfMap_comp, ← Category.assoc, hg, x.property.2]
@@ -164,12 +166,12 @@ section Frobenius
 open Stacks.Frobenius
 
 /-- The `n`-fold absolute Frobenius is the identity on points. -/
-theorem absoluteFrobeniusPow_base_apply (X : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+theorem absoluteFrobeniusPow_base_apply (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hX : IsInCharacteristic X p) (e : ℕ) (x : X) : (absoluteFrobeniusPow X p hX e).base x = x := by
   induction e with
   | zero => rw [absoluteFrobeniusPow_zero]; rfl
   | succ e ih =>
-    rw [absoluteFrobeniusPow_succ_eq_comp, Scheme.Hom.comp_base, TopCat.comp_app]
+    rw [absoluteFrobeniusPow_succ_eq_comp, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app]
     exact ih
 
 variable (p : ℕ) [Fact p.Prime] (hY : IsInCharacteristic Y p) (e : ℕ) (Ψ : Y ≅ Y)
@@ -179,26 +181,26 @@ include hΨ' in
 /-- `Ψ` is a left inverse of `φ` on points. -/
 theorem psi_base_phi_base (y : Y) : Ψ.hom.base (φ.base y) = y := by
   have := congrArg (fun g : Y ⟶ Y => g.base y) hΨ'
-  simp only [Scheme.Hom.comp_base, TopCat.comp_app] at this
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app] at this
   rw [this, absoluteFrobeniusPow_base_apply]
 
 include hΨ' in
 /-- The inverse of `Ψ` agrees with `φ` on points. -/
 theorem psi_inv_base (y : Y) : Ψ.inv.base y = φ.base y := by
   have h1 := congrArg (fun g : Y ⟶ Y => g.base (φ.base y)) Ψ.hom_inv_id
-  simp only [Scheme.Hom.comp_base, TopCat.comp_app, psi_base_phi_base φ p hY e Ψ hΨ'] at h1
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app, psi_base_phi_base φ p hY e Ψ hΨ'] at h1
   exact h1
 
 include hΨ' in
 /-- **The restriction of `Ψ` to a component sent into itself by `φ`**, an automorphism. -/
 def componentPsi (i : Fin (componentCount Y)) (h : IsSelfComponent f φ i) :
     (componentOpens f i).toScheme ≅ (componentOpens f i).toScheme where
-  hom := IsOpenImmersion.lift (componentι f i) (componentι f i ≫ Ψ.hom)
+  hom := AlgebraicGeometry.IsOpenImmersion.lift (componentι f i) (componentι f i ≫ Ψ.hom)
     (range_comp_subset_of_isSelfComponent f φ Ψ.hom (psi_base_phi_base φ p hY e Ψ hΨ') i h)
-  inv := IsOpenImmersion.lift (componentι f i) (componentι f i ≫ Ψ.inv) (by
+  inv := AlgebraicGeometry.IsOpenImmersion.lift (componentι f i) (componentι f i ≫ Ψ.inv) (by
     have : Set.range (componentι f i ≫ Ψ.inv).base = Set.range (componentι f i ≫ φ).base := by
       ext y
-      simp only [Scheme.Hom.comp_base, TopCat.comp_app, Set.mem_range,
+      simp only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app, Set.mem_range,
         psi_inv_base φ p hY e Ψ hΨ']
     exact this ▸ h)
   hom_inv_id := by
@@ -208,15 +210,15 @@ def componentPsi (i : Fin (componentCount Y)) (h : IsSelfComponent f φ i) :
     apply (cancel_mono (componentι f i)).1
     simp
 
-omit [SmoothOfRelativeDimension 1 f] in
+omit [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] in
 /-- The restriction of `Ψ` to a component, followed by the inclusion, is the inclusion followed
 by `Ψ`. -/
 @[reassoc (attr := simp)]
 theorem componentPsi_hom_comp (i : Fin (componentCount Y)) (h : IsSelfComponent f φ i) :
     (componentPsi f φ p hY e Ψ hΨ' i h).hom ≫ componentι f i = componentι f i ≫ Ψ.hom :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
-omit [SmoothOfRelativeDimension 1 f] in
+omit [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] in
 include hΨ in
 /-- **On a component sent into itself, `Ψ_i ≫ φ_i` is the absolute Frobenius power.** -/
 theorem componentPsi_comp_componentSelfMap (i : Fin (componentCount Y))
@@ -237,3 +239,4 @@ end Frobenius
 end AlgebraicGeometry
 
 end
+end Stacks

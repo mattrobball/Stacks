@@ -50,38 +50,38 @@ nonempty set of coordinates and `p` homogeneous of degree `k`, the restriction o
 public theorem coe_chartSectionsAddEquiv_degreeSection (k : ℕ) (s : Finset (Fin (n + 1)))
     (hs : s.Nonempty) (p : 𝒯 k) :
     ((chartSectionsAddEquiv R n (k : ℤ) s hs
-        (((twistingSheaf 𝒯 (k : ℤ)).val.map
+        (((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒯 (k : ℤ)).val.map
           (homOfLE (le_top : ProjectiveSpectrum.basicOpen 𝒯 (chartDenom R n s) ≤ ⊤)).op).hom
-          (degreeSection 𝒯 k p)) :
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒯 k p)) :
         LocalizedModule.Away (chartDenom R n s) (MvPolynomial (Fin (n + 1)) R)))
       = LocalizedModule.mk (p : MvPolynomial (Fin (n + 1)) R) 1 := by
   have hf := chartDenom_mem_homogeneousSubmodule (R := R) n s
   have hk : 0 < s.card := Finset.card_pos.2 hs
   have hp : (p : MvPolynomial (Fin (n + 1)) R) ∈
-      twistGrading (S := MvPolynomial (Fin (n + 1)) R) 𝒯 (k : ℤ) (0 • (s.card : ℤ)) := by
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := MvPolynomial (Fin (n + 1)) R) 𝒯 (k : ℤ) (0 • (s.card : ℤ)) := by
     rw [zero_smul]
     exact mem_twistGrading_zero 𝒯 p
-  let z := degreeZeroFraction 𝒯 (twistGrading (S := MvPolynomial (Fin (n + 1)) R) 𝒯 (k : ℤ))
+  let z := AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction 𝒯 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := MvPolynomial (Fin (n + 1)) R) 𝒯 (k : ℤ))
     hf 0 (p : MvPolynomial (Fin (n + 1)) R) hp
-  have hres : ((twistingSheaf 𝒯 (k : ℤ)).val.map
+  have hres : ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒯 (k : ℤ)).val.map
       (homOfLE (le_top : ProjectiveSpectrum.basicOpen 𝒯 (chartDenom R n s) ≤ ⊤)).op).hom
-        (degreeSection 𝒯 k p) =
-      degreeZeroToSection 𝒯 (twistGrading (S := MvPolynomial (Fin (n + 1)) R) 𝒯 (k : ℤ))
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒯 k p) =
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroToSection 𝒯 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := MvPolynomial (Fin (n + 1)) R) 𝒯 (k : ℤ))
         (chartDenom R n s) z := by
     refine Subtype.ext (funext fun x => ?_)
     refine (degreeSection_apply 𝒯 k p ⟨x.val, trivial⟩).trans ?_
-    refine Eq.trans ?_ (degreeZeroToSection_fraction 𝒯 _ hf 0 _ hp x).symm
+    refine Eq.trans ?_ (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroToSection_fraction 𝒯 _ hf 0 _ hp x).symm
     congr 1
-  have h2 : associatedModuleSheafStandardOpenEquiv 𝒯
-      (twistGrading (S := MvPolynomial (Fin (n + 1)) R) 𝒯 (k : ℤ)) hf hk
-      (((twistingSheaf 𝒯 (k : ℤ)).val.map
+  have h2 : AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒯
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := MvPolynomial (Fin (n + 1)) R) 𝒯 (k : ℤ)) hf hk
+      (((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒯 (k : ℤ)).val.map
         (homOfLE (le_top : ProjectiveSpectrum.basicOpen 𝒯 (chartDenom R n s) ≤ ⊤)).op).hom
-          (degreeSection 𝒯 k p)) = z :=
-    (congrArg (associatedModuleSheafStandardOpenEquiv 𝒯
-      (twistGrading (S := MvPolynomial (Fin (n + 1)) R) 𝒯 (k : ℤ)) hf hk) hres).trans
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒯 k p)) = z :=
+    (congrArg (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒯
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := MvPolynomial (Fin (n + 1)) R) 𝒯 (k : ℤ)) hf hk) hres).trans
       (LinearEquiv.ofBijective_symm_apply_apply _ z)
   refine (congrArg (fun y : GradedModuleDegreeZeroLocalization 𝒯
-      (twistGrading (S := MvPolynomial (Fin (n + 1)) R) 𝒯 (k : ℤ)) (chartDenom R n s) =>
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := MvPolynomial (Fin (n + 1)) R) 𝒯 (k : ℤ)) (chartDenom R n s) =>
     (y : LocalizedModule.Away (chartDenom R n s) (MvPolynomial (Fin (n + 1)) R))) h2).trans ?_
   change LocalizedModule.mk _ _ = _
   congr 1
@@ -176,8 +176,8 @@ public def chartPoly {k : ℕ} (w : twistChart R n (k : ℤ) (∅ : Set (Fin (n 
 
 /-- The restriction of a section of `𝒪(d)` to the standard open `D₊(∏_{i ∈ s} Tᵢ)`. -/
 public abbrev resChart (d : ℤ) (s : Finset (Fin (n + 1)))
-    (σ : (twistingSheaf 𝒯 d).val.obj (op ⊤)) : chartSheafSections R n d s :=
-  ((twistingSheaf 𝒯 d).val.map
+    (σ : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒯 d).val.obj (op ⊤)) : chartSheafSections R n d s :=
+  ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒯 d).val.map
     (homOfLE (le_top : ProjectiveSpectrum.basicOpen 𝒯 (chartDenom R n s) ≤ ⊤)).op).hom σ
 
 /-- **On a chart, the canonical section of a polynomial is that polynomial.** For `w` in the
@@ -186,12 +186,12 @@ attached to the corresponding polynomial is `w` itself, read in the chart of `s`
 public theorem chartSectionsAddEquivTwistChart_degreeSection (k : ℕ) (s : Finset (Fin (n + 1)))
     (hs : s.Nonempty) (w : twistChart R n (k : ℤ) (∅ : Set (Fin (n + 1)))) :
     chartSectionsAddEquivTwistChart R n (k : ℤ) s hs
-        (resChart (k : ℤ) s (degreeSection 𝒯 k (chartPoly w))) =
+        (resChart (k : ℤ) s (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒯 k (chartPoly w))) =
       Submodule.inclusion (twistChart_mono (R := R) (d := (k : ℤ))
         (Set.empty_subset (↑s : Set (Fin (n + 1))))) w := by
   change (twistChartEquivTwistSections R n (k : ℤ) s).symm
     (chartSectionsAddEquiv R n (k : ℤ) s hs
-      (resChart (k : ℤ) s (degreeSection 𝒯 k (chartPoly w)))) = _
+      (resChart (k : ℤ) s (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒯 k (chartPoly w)))) = _
   rw [LinearEquiv.symm_apply_eq]
   refine Subtype.ext ?_
   exact (coe_chartSectionsAddEquiv_degreeSection k s hs (chartPoly w)).trans
@@ -200,18 +200,18 @@ public theorem chartSectionsAddEquivTwistChart_degreeSection (k : ℕ) (s : Fins
 /-- Restricting from `⊤` to a chart and then to a smaller chart is restricting to the smaller
 chart. -/
 public theorem map_resChart (d : ℤ) (s t : Finset (Fin (n + 1))) (_ : s.Nonempty) (hst : s ⊆ t)
-    (σ : (twistingSheaf 𝒯 d).val.obj (op ⊤)) :
-    ((twistingSheaf 𝒯 d).val.map
+    (σ : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒯 d).val.obj (op ⊤)) :
+    ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒯 d).val.map
         (homOfLE (basicOpen_chartDenom_le R n s t hst)).op).hom (resChart d s σ) =
       resChart d t σ := by
-  refine (PresheafOfModules.map_comp_apply (twistingSheaf 𝒯 d).val
+  refine (PresheafOfModules.map_comp_apply (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒯 d).val
     (homOfLE (le_top : ProjectiveSpectrum.basicOpen 𝒯 (chartDenom R n s) ≤ ⊤)).op
     (homOfLE (basicOpen_chartDenom_le R n s t hst)).op σ).symm.trans ?_
   exact PresheafOfModules.congr_map_apply _ (Subsingleton.elim _ _) σ
 
 /-- The charts of the single coordinates read a global section as one Laurent polynomial. -/
 public theorem coe_chartSectionsAddEquivTwistChart_resChart_singleton_eq (d : ℤ)
-    (σ : (twistingSheaf 𝒯 d).val.obj (op ⊤)) (i j : Fin (n + 1)) :
+    (σ : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒯 d).val.obj (op ⊤)) (i j : Fin (n + 1)) :
     ((chartSectionsAddEquivTwistChart R n d {i} (Finset.singleton_nonempty i)
         (resChart d {i} σ) : twistChart R n d (↑({i} : Finset (Fin (n + 1))))) :
         (Fin (n + 1) → ℤ) →₀ R) =
@@ -240,21 +240,21 @@ public theorem exists_mem_basicOpen_chartDenom_singleton (x : ProjectiveSpectrum
   rwa [hX]
 
 /-- **Two global sections of `𝒪(d)` agreeing on every coordinate chart are equal.** -/
-public theorem eq_of_resChart_singleton_eq (d : ℤ) {σ τ : (twistingSheaf 𝒯 d).val.obj (op ⊤)}
+public theorem eq_of_resChart_singleton_eq (d : ℤ) {σ τ : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒯 d).val.obj (op ⊤)}
     (h : ∀ i : Fin (n + 1), resChart d {i} σ = resChart d {i} τ) : σ = τ := by
   refine Subtype.ext (funext fun x => ?_)
   obtain ⟨i, hi⟩ := exists_mem_basicOpen_chartDenom_singleton x.val
   exact congrArg (fun z : chartSheafSections R n d {i} => z.val ⟨x.val, hi⟩) (h i)
 
 /-- The Laurent polynomial of a global section of `𝒪(d)`, read in the chart of `T₀`. -/
-public def globalChart (d : ℤ) (σ : (twistingSheaf 𝒯 d).val.obj (op ⊤)) :
+public def globalChart (d : ℤ) (σ : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒯 d).val.obj (op ⊤)) :
     (Fin (n + 1) → ℤ) →₀ R :=
   (chartSectionsAddEquivTwistChart R n d {0} (Finset.singleton_nonempty 0)
     (resChart d {0} σ) : twistChart R n d (↑({0} : Finset (Fin (n + 1)))))
 
 /-- The chart of a single coordinate reads a global section of `𝒪(d)` as `globalChart`. -/
 public theorem coe_chartSectionsAddEquivTwistChart_resChart_singleton (d : ℤ)
-    (σ : (twistingSheaf 𝒯 d).val.obj (op ⊤)) (i : Fin (n + 1)) :
+    (σ : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒯 d).val.obj (op ⊤)) (i : Fin (n + 1)) :
     ((chartSectionsAddEquivTwistChart R n d {i} (Finset.singleton_nonempty i)
         (resChart d {i} σ) : twistChart R n d (↑({i} : Finset (Fin (n + 1))))) :
         (Fin (n + 1) → ℤ) →₀ R) = globalChart d σ :=
@@ -262,7 +262,7 @@ public theorem coe_chartSectionsAddEquivTwistChart_resChart_singleton (d : ℤ)
 
 /-- **A global section of `𝒪(d)` is a polynomial**: its Laurent polynomial lies in the polynomial
 chart, a Laurent monomial allowed in the chart of every single coordinate being a monomial. -/
-public theorem globalChart_mem (hn : 0 < n) (d : ℤ) (σ : (twistingSheaf 𝒯 d).val.obj (op ⊤)) :
+public theorem globalChart_mem (hn : 0 < n) (d : ℤ) (σ : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒯 d).val.obj (op ⊤)) :
     globalChart d σ ∈ twistChart R n d (∅ : Set (Fin (n + 1))) := by
   rw [mem_twistChart, ← iInter_laurentMonomials_singleton n hn d]
   refine Set.subset_iInter fun i => ?_
@@ -284,12 +284,12 @@ public theorem chartPoly_polyChart {k : ℕ} (p : 𝒯 k) : chartPoly (polyChart
 the chart of `s`. -/
 public theorem chartSectionsAddEquivTwistChart_degreeSection' (k : ℕ) (s : Finset (Fin (n + 1)))
     (hs : s.Nonempty) (p : 𝒯 k) :
-    chartSectionsAddEquivTwistChart R n (k : ℤ) s hs (resChart (k : ℤ) s (degreeSection 𝒯 k p)) =
+    chartSectionsAddEquivTwistChart R n (k : ℤ) s hs (resChart (k : ℤ) s (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒯 k p)) =
       Submodule.inclusion (twistChart_mono (R := R) (d := (k : ℤ))
         (Set.empty_subset (↑s : Set (Fin (n + 1))))) (polyChart p) := by
   have h := chartSectionsAddEquivTwistChart_degreeSection k s hs (polyChart p)
-  have e : degreeSection 𝒯 k (chartPoly (polyChart p)) = degreeSection 𝒯 k p :=
-    congrArg (degreeSection 𝒯 k) (chartPoly_polyChart p)
+  have e : AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒯 k (chartPoly (polyChart p)) = AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒯 k p :=
+    congrArg (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒯 k) (chartPoly_polyChart p)
   exact (congrArg (fun σ => chartSectionsAddEquivTwistChart R n (k : ℤ) s hs
     (resChart (k : ℤ) s σ)) e).symm.trans h
 
@@ -297,7 +297,7 @@ public theorem chartSectionsAddEquivTwistChart_degreeSection' (k : ℕ) (s : Fin
 for `n ≥ 1` and every `k ≥ 0`, the map sending a homogeneous polynomial `p` of degree `k` to the
 section of `𝒪(k)` with value `p / 1` everywhere is bijective. -/
 public theorem bijective_degreeSection_polynomial (hn : 0 < n) (k : ℕ) :
-    Function.Bijective (degreeSection 𝒯 k) := by
+    Function.Bijective (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒯 k) := by
   refine ⟨fun p q hpq => ?_, fun σ => ?_⟩
   · have h := (chartSectionsAddEquivTwistChart_degreeSection' k {0}
       (Finset.singleton_nonempty 0) p).symm.trans ((congrArg (fun σ =>
@@ -317,13 +317,13 @@ public theorem bijective_degreeSection_polynomial (hn : 0 < n) (k : ℕ) :
 
 /-- For `n ≥ 1` and `d < 0`, the Laurent polynomial of a global section of `𝒪(d)` is zero. -/
 public theorem globalChart_eq_zero_of_neg (hn : 0 < n) {d : ℤ} (hd : d < 0)
-    (σ : (twistingSheaf 𝒯 d).val.obj (op ⊤)) : globalChart d σ = 0 := by
+    (σ : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒯 d).val.obj (op ⊤)) : globalChart d σ = 0 := by
   have := globalChart_mem hn d σ
   rwa [twistChart_eq_bot_of_neg n hd, Submodule.mem_bot] at this
 
 /-- **`Γ(ℙⁿ_R, 𝒪(d)) = 0` for `d < 0`**, for `n ≥ 1`: any two global sections agree. -/
 public theorem eq_of_neg (hn : 0 < n) {d : ℤ} (hd : d < 0)
-    (σ τ : (twistingSheaf 𝒯 d).val.obj (op ⊤)) : σ = τ :=
+    (σ τ : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒯 d).val.obj (op ⊤)) : σ = τ :=
   eq_of_resChart_singleton_eq d fun i =>
     (chartSectionsAddEquivTwistChart R n d {i} (Finset.singleton_nonempty i)).injective
       (Subtype.ext ((coe_chartSectionsAddEquivTwistChart_resChart_singleton d σ i).trans

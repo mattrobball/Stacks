@@ -36,32 +36,33 @@ descent along an fppf covering is carried out on charts of `𝒳`.
 * [Stacks Project, Tag 0DNS](https://stacks.math.columbia.edu/tag/0DNS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Functor Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor Opposite
 
 namespace Deformation.Artin.LiftClassSheaf
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {U' : BigAffineFppf B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {U' : AlgebraicGeometry.BigAffineFppf B S hS}
 
 /-- The finite families of `Over U'` whose underlying morphisms of affine schemes form a standard
 fppf covering. -/
 def standardCoverage : Coverage (Over U') where
   coverings W := {R | ∃ (n : ℕ) (Y : Fin n → Over U') (g : ∀ k, Y k ⟶ W),
     R = Presieve.ofArrows Y g ∧
-      IsStandardFppfCovering (fun k ↦ (BigAffineFppf.toScheme B S hS).obj (Y k).left)
-        (fun k ↦ (BigAffineFppf.toScheme B S hS).map (g k).left)}
+      AlgebraicGeometry.IsStandardFppfCovering (fun k ↦ (AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj (Y k).left)
+        (fun k ↦ (AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (g k).left)}
   pullback := by
     rintro W Z f _ ⟨n, Yf, g, rfl, hg⟩
     refine ⟨Presieve.ofArrows (fun k ↦ pbObj f (g k)) (fun k ↦ pbFst f (g k)),
       ⟨n, _, _, rfl, ?_⟩, ?_⟩
-    · have hsq : ∀ k, IsPullback ((BigAffineFppf.toScheme B S hS).map (pbFst f (g k)).left)
-          ((BigAffineFppf.toScheme B S hS).map (pbSnd f (g k)).left)
-          ((BigAffineFppf.toScheme B S hS).map f.left)
-          ((BigAffineFppf.toScheme B S hS).map (g k).left) := fun k ↦
-        IsPullback.map (BigAffineFppf.toScheme B S hS) (IsPullback.of_hasPullback f.left (g k).left)
+    · have hsq : ∀ k, IsPullback ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (pbFst f (g k)).left)
+          ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (pbSnd f (g k)).left)
+          ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map f.left)
+          ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (g k).left) := fun k ↦
+        IsPullback.map (AlgebraicGeometry.BigAffineFppf.toScheme B S hS) (IsPullback.of_hasPullback f.left (g k).left)
       refine ⟨inferInstance, inferInstance, fun k ↦ inferInstance,
         fun k ↦ MorphismProperty.of_isPullback (P := @Flat) (hsq k).flip (hg.flat k),
         fun k ↦ ⟨MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) (hsq k).flip
@@ -71,8 +72,8 @@ def standardCoverage : Coverage (Over U') where
           MorphismProperty.of_isPullback (P := @QuasiSeparated) (hsq k).flip
           (hg.finite_presentation k).2.2⟩, ?_⟩
       refine Set.eq_univ_of_forall fun z ↦ ?_
-      have hz : (BigAffineFppf.toScheme B S hS).map f.left z ∈
-          ⋃ k, Set.range ((BigAffineFppf.toScheme B S hS).map (g k).left) := by
+      have hz : (AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map f.left z ∈
+          ⋃ k, Set.range ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (g k).left) := by
         rw [hg.jointly_surjective]
         trivial
       obtain ⟨k, y, hy⟩ := Set.mem_iUnion.1 hz
@@ -83,21 +84,21 @@ def standardCoverage : Coverage (Over U') where
       exact ⟨Yf k, pbSnd f (g k), g k, ⟨k⟩, (pb_comm f (g k)).symm⟩
 
 /-- Every covering sieve of the big affine fppf site contains a finite standard fppf family. -/
-theorem exists_standard_of_mem_topology {X : BigAffineFppf B S hS} {R : Sieve X}
-    (hR : R ∈ BigAffineFppf.topology B S hS X) :
-    ∃ (n : ℕ) (Xk : Fin n → BigAffineFppf B S hS) (v : ∀ k, Xk k ⟶ X), (∀ k, R (v k)) ∧
-      IsStandardFppfCovering (fun k ↦ (BigAffineFppf.toScheme B S hS).obj (Xk k))
-        (fun k ↦ (BigAffineFppf.toScheme B S hS).map (v k)) := by
+theorem exists_standard_of_mem_topology {X : AlgebraicGeometry.BigAffineFppf B S hS} {R : Sieve X}
+    (hR : R ∈ AlgebraicGeometry.BigAffineFppf.topology B S hS X) :
+    ∃ (n : ℕ) (Xk : Fin n → AlgebraicGeometry.BigAffineFppf B S hS) (v : ∀ k, Xk k ⟶ X), (∀ k, R (v k)) ∧
+      AlgebraicGeometry.IsStandardFppfCovering (fun k ↦ (AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj (Xk k))
+        (fun k ↦ (AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (v k)) := by
   have hR' := (Functor.IsDenseSubsite.functorPushforward_mem_iff
-    (G := BigAffineFppf.inclusion B S hS) (J := BigAffineFppf.topology B S hS)
-    (K := BigFppfOver.topology B S hS)).2 hR
-  rw [BigFppfOver.topology, GrothendieckTopology.mem_over_iff] at hR'
-  have : IsAffine (B.inclusion.obj ((BigAffineFppf.inclusion B S hS).obj X).left) := X.property
-  obtain ⟨Q, -, hQ, hQle⟩ := exists_standardFppf_refinement B hR'
+    (G := AlgebraicGeometry.BigAffineFppf.inclusion B S hS) (J := AlgebraicGeometry.BigAffineFppf.topology B S hS)
+    (K := AlgebraicGeometry.BigFppfOver.topology B S hS)).2 hR
+  rw [AlgebraicGeometry.BigFppfOver.topology, GrothendieckTopology.mem_over_iff] at hR'
+  have : IsAffine (B.inclusion.obj ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj X).left) := X.property
+  obtain ⟨Q, -, hQ, hQle⟩ := AlgebraicGeometry.exists_standardFppf_refinement B hR'
   have := hQ.finite_index
   obtain ⟨n, ⟨σ⟩⟩ := Finite.exists_equiv_fin Q.I₀
-  let Xk : Fin n → BigAffineFppf B S hS := fun k ↦
-    ⟨Over.mk (Q.f (σ.symm k) ≫ ((BigAffineFppf.inclusion B S hS).obj X).hom),
+  let Xk : Fin n → AlgebraicGeometry.BigAffineFppf B S hS := fun k ↦
+    ⟨Over.mk (Q.f (σ.symm k) ≫ ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj X).hom),
       hQ.affine_source (σ.symm k)⟩
   let v : ∀ k, Xk k ⟶ X := fun k ↦ ObjectProperty.homMk (Over.homMk (Q.f (σ.symm k)))
   refine ⟨n, Xk, v, fun k ↦ ?_, ⟨inferInstance, hQ.affine_target, fun k ↦ hQ.affine_source _,
@@ -106,7 +107,7 @@ theorem exists_standard_of_mem_topology {X : BigAffineFppf B S hS} {R : Sieve X}
     rw [Sieve.overEquiv_iff] at hk
     obtain ⟨Z, g, h, hg, he⟩ := hk
     have : v k = ObjectProperty.homMk h ≫ g :=
-      (BigAffineFppf.inclusion B S hS).map_injective he
+      (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map_injective he
     rw [this]
     exact R.downward_closed hg _
   · exact (σ.symm.surjective.iUnion_comp
@@ -115,7 +116,7 @@ theorem exists_standard_of_mem_topology {X : BigAffineFppf B S hS} {R : Sieve X}
 /-- **Every covering sieve of the localized big affine fppf topology contains a finite standard
 fppf family.** -/
 theorem over_topology_le_toGrothendieck :
-    (BigAffineFppf.topology B S hS).over U' ≤ (standardCoverage (U' := U')).toGrothendieck := by
+    (AlgebraicGeometry.BigAffineFppf.topology B S hS).over U' ≤ (standardCoverage (U' := U')).toGrothendieck := by
   intro W R hR
   rw [GrothendieckTopology.mem_over_iff] at hR
   obtain ⟨n, Xk, v, hv, hstd⟩ := exists_standard_of_mem_topology hR
@@ -126,15 +127,15 @@ theorem over_topology_le_toGrothendieck :
   rintro _ _ ⟨k⟩
   exact (Sieve.overEquiv_iff R (v k)).1 (hv k)
 
-variable {U : BigAffineFppf B S hS} {𝒳 : Stack.AlgebraicStacks.{u, w} B S hS} {i : U ⟶ U'}
-  {x : 𝒳.val.val.obj} {hx : 𝒳.val.val.p.obj x = (BigAffineFppf.inclusion B S hS).obj U}
+variable {U : AlgebraicGeometry.BigAffineFppf B S hS} {𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS} {i : U ⟶ U'}
+  {x : 𝒳.val.val.obj} {hx : 𝒳.val.val.p.obj x = (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj U}
 
 /-- The functor of lift classes is a sheaf as soon as the spaces of arrows of charts of `𝒳` are
 locally of finite presentation. -/
 theorem LiftClassPresheaf.isSheaf_of_arrSpace (P : LiftClassPresheaf B S hS 𝒳 i x hx)
-    (harr : Stack.GroupoidLift.ArrowSpacesLocallyOfFinitePresentation B S hS 𝒳.val)
+    (harr : AlgebraicGeometry.Stack.GroupoidLift.ArrowSpacesLocallyOfFinitePresentation B S hS 𝒳.val)
     (hi : IsDeformationSituation (ringMap B S hS i).hom) :
-    Presheaf.IsSheaf ((BigAffineFppf.topology B S hS).over U') P.presheaf := by
+    Presheaf.IsSheaf ((AlgebraicGeometry.BigAffineFppf.topology B S hS).over U') P.presheaf := by
   rw [isSheaf_iff_isSheaf_of_type]
   refine Presieve.isSheaf_of_le _ over_topology_le_toGrothendieck ?_
   rw [Presieve.isSheaf_coverage]
@@ -147,13 +148,14 @@ presentation, and a deformation situation `(A' → A, x)`, the functor sending a
 the big affine fppf site of `Spec A'`. -/
 @[stacks 0DNS]
 theorem isSheaf_liftClassPresheaf
-    (hI : Stack.AlgebraicStacks.IsLocallyOfFinitePresentation B S hS
-      (Stack.relativeInertiaProjection B S hS (Stack.structureMorphism B S hS 𝒳)))
+    (hI : AlgebraicGeometry.Stack.AlgebraicStacks.IsLocallyOfFinitePresentation B S hS
+      (AlgebraicGeometry.Stack.relativeInertiaProjection B S hS (AlgebraicGeometry.Stack.structureMorphism B S hS 𝒳)))
     (hi : IsDeformationSituation (ringMap B S hS i).hom) (P : LiftClassPresheaf B S hS 𝒳 i x hx) :
-    Presheaf.IsSheaf ((BigAffineFppf.topology B S hS).over U') P.presheaf :=
+    Presheaf.IsSheaf ((AlgebraicGeometry.BigAffineFppf.topology B S hS).over U') P.presheaf :=
   P.isSheaf_of_arrSpace
-    (Stack.GroupoidLift.arrowSpacesLocallyOfFinitePresentation_of_inertia 𝒳.property hI) hi
+    (AlgebraicGeometry.Stack.GroupoidLift.arrowSpacesLocallyOfFinitePresentation_of_inertia 𝒳.property hI) hi
 
 end Deformation.Artin.LiftClassSheaf
 
 end
+end Stacks

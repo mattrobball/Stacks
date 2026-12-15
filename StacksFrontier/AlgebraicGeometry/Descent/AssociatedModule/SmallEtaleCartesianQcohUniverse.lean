@@ -143,12 +143,12 @@ namespace AlgebraicGeometry.SmallEtale
 
 open Stacks.PresheafOfModules
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The underlying presheaf of sets of the structure sheaf of `S_étale` is a sheaf. -/
-theorem isSheaf_forget_structureSheaf :
-    Presheaf.IsSheaf (topology B S hS) ((structureSheaf B S hS).obj ⋙ forget RingCat.{u}) :=
-  (isSheaf_iff_isSheaf_of_type _ _).2 (isSheaf_globalSections B S hS)
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isSheaf_forget_structureSheaf :
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) ((Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS).obj ⋙ forget RingCat.{u}) :=
+  (isSheaf_iff_isSheaf_of_type _ _).2 (Stacks.AlgebraicGeometry.SmallEtale.isSheaf_globalSections B S hS)
 
 /-- **A sheaf of modules on `S_étale` with sections in `Type (u + 1)` which is cartesian between
 affine objects is quasi-coherent**: the converse half of Descent, Proposition 03DX (2) at
@@ -162,84 +162,84 @@ an isomorphism by hypothesis, read across the lift of the rings by
 `Stacks.PresheafOfModules.bijective_restrictionBaseChange_presheafRingULiftUp_iff`, and that is
 condition (1) of Stacks 0GZX, which gives quasi-coherence by
 `Stacks.SheafOfModules.isQuasicoherentOnSite_of_canonicalMap_isIso`. -/
-theorem isQuasicoherentOnSite_of_bijective_restrictionBaseChange_succ
-    (G : SheafOfModules.{u + 1} (structureSheaf B S hS))
-    (hG : ∀ {T T' : SmallEtale B S hS} (g : T ⟶ T'),
-      AlgebraicGeometry.IsAffine ((toScheme B S hS).obj T) →
-      AlgebraicGeometry.IsAffine ((toScheme B S hS).obj T') →
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_of_bijective_restrictionBaseChange_succ
+    (G : SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS))
+    (hG : ∀ {T T' : Stacks.AlgebraicGeometry.SmallEtale B S hS} (g : T ⟶ T'),
+      AlgebraicGeometry.IsAffine ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).obj T) →
+      AlgebraicGeometry.IsAffine ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).obj T') →
         Function.Bijective
-          (restrictionBaseChange.{u + 1, u, u, u + 1} (R := commStructurePresheaf B S hS)
+          (restrictionBaseChange.{u + 1, u, u, u + 1} (R := Stacks.AlgebraicGeometry.SmallEtale.commStructurePresheaf B S hS)
             G.val g.op)) :
-    G.IsQuasicoherentOnSite := by
-  have h𝒪 : Presheaf.IsSheaf (topology B S hS)
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite G) := by
+  have h𝒪 : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS)
       (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf
-        (commStructurePresheaf B S hS)) := (structureSheaf B S hS).property
-  have hset : Presheaf.IsSheaf (topology B S hS)
+        (Stacks.AlgebraicGeometry.SmallEtale.commStructurePresheaf B S hS)) := (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS).property
+  have hset : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS)
       (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf
-        (commStructurePresheaf B S hS) ⋙ forget RingCat.{u}) :=
-    isSheaf_forget_structureSheaf B S hS
+        (Stacks.AlgebraicGeometry.SmallEtale.commStructurePresheaf B S hS) ⋙ forget RingCat.{u}) :=
+    Stacks.AlgebraicGeometry.SmallEtale.isSheaf_forget_structureSheaf B S hS
   let up := Stacks.Modules.sheafRingULiftUp.{u + 1, u, u, 0, u + 1} h𝒪 hset
-  suffices hup : (up.obj G).IsQuasicoherentOnSite by
+  suffices hup : (Stacks.SheafOfModules.IsQuasicoherentOnSite (up.obj G)) by
     exact Stacks.Modules.isQuasicoherentOnSite_sheafRingULiftDown.{u + 1, u, u, 0} h𝒪 hset
       (up.obj G)
-  have hO' : Presheaf.IsSheaf (topology B S hS)
-      (Stacks.Modules.ringULift.{u + 1, u, u, 0} (commStructurePresheaf B S hS)) := by
+  have hO' : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS)
+      (Stacks.Modules.ringULift.{u + 1, u, u, 0} (Stacks.AlgebraicGeometry.SmallEtale.commStructurePresheaf B S hS)) := by
     have : HasLimitsOfSize.{u, u + 1} CommRingCat.{u + 1} :=
       hasLimitsOfSizeShrink.{u, u + 1, u + 1, u + 1} _
     refine (Presheaf.isSheaf_iff_isSheaf_comp _ _ (forget CommRingCat.{u + 1})).mpr ?_
     exact Presheaf.isSheaf_comp_of_isSheaf _ _ CategoryTheory.uliftFunctor.{u + 1, u} hset
-  let O' : Sheaf (topology B S hS) CommRingCat.{u + 1} := ⟨_, hO'⟩
-  have hds : (SmallAffineEtale.inclusion B S hS).IsDenseSubsite
-      (SmallAffineEtale.topology B S hS) (topology B S hS) :=
-    (SmallAffineEtale.inclusion_isSpecialCocontinuous B S hS).2
-  have hcc : (SmallAffineEtale.inclusion B S hS).IsCocontinuous
-      (SmallAffineEtale.topology B S hS) (topology B S hS) :=
-    (SmallAffineEtale.inclusion_isSpecialCocontinuous B S hS).1
+  let O' : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) CommRingCat.{u + 1} := ⟨_, hO'⟩
+  have hds : (Stacks.AlgebraicGeometry.SmallAffineEtale.inclusion B S hS).IsDenseSubsite
+      (Stacks.AlgebraicGeometry.SmallAffineEtale.topology B S hS) (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) :=
+    (Stacks.AlgebraicGeometry.SmallAffineEtale.inclusion_isSpecialCocontinuous B S hS).2
+  have hcc : (Stacks.AlgebraicGeometry.SmallAffineEtale.inclusion B S hS).IsCocontinuous
+      (Stacks.AlgebraicGeometry.SmallAffineEtale.topology B S hS) (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) :=
+    (Stacks.AlgebraicGeometry.SmallAffineEtale.inclusion_isSpecialCocontinuous B S hS).1
   have : HasLimitsOfSize.{u, u + 1} AddCommGrpCat.{u + 1} :=
     hasLimitsOfSizeShrink.{u, u + 1, u + 1, u + 1} _
-  have : ∀ V : SmallEtale B S hS,
-      HasWeakSheafify ((topology B S hS).over V) AddCommGrpCat.{u + 1} := fun V =>
-    (GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1}
-      ((topology B S hS).over V)).isRightAdjoint
-  have : ∀ V : SmallEtale B S hS,
-      ((topology B S hS).over V).WEqualsLocallyBijective AddCommGrpCat.{u + 1} := fun V =>
-    AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u}
-      ((topology B S hS).over V)
-  have : ∀ V : SmallAffineEtale B S hS,
-      HasWeakSheafify ((SmallAffineEtale.topology B S hS).over V) AddCommGrpCat.{u + 1} :=
-    fun V => (GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1}
-      ((SmallAffineEtale.topology B S hS).over V)).isRightAdjoint
-  have : ∀ V : SmallAffineEtale B S hS,
-      ((SmallAffineEtale.topology B S hS).over V).WEqualsLocallyBijective
+  have : ∀ V : Stacks.AlgebraicGeometry.SmallEtale B S hS,
+      HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B S hS).over V) AddCommGrpCat.{u + 1} := fun V =>
+    (Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1}
+      ((Stacks.AlgebraicGeometry.SmallEtale.topology B S hS).over V)).isRightAdjoint
+  have : ∀ V : Stacks.AlgebraicGeometry.SmallEtale B S hS,
+      ((Stacks.AlgebraicGeometry.SmallEtale.topology B S hS).over V).WEqualsLocallyBijective AddCommGrpCat.{u + 1} := fun V =>
+    Stacks.AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u}
+      ((Stacks.AlgebraicGeometry.SmallEtale.topology B S hS).over V)
+  have : ∀ V : Stacks.AlgebraicGeometry.SmallAffineEtale B S hS,
+      HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallAffineEtale.topology B S hS).over V) AddCommGrpCat.{u + 1} :=
+    fun V => (Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1}
+      ((Stacks.AlgebraicGeometry.SmallAffineEtale.topology B S hS).over V)).isRightAdjoint
+  have : ∀ V : Stacks.AlgebraicGeometry.SmallAffineEtale B S hS,
+      ((Stacks.AlgebraicGeometry.SmallAffineEtale.topology B S hS).over V).WEqualsLocallyBijective
         AddCommGrpCat.{u + 1} := fun V =>
-    AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u}
-      ((SmallAffineEtale.topology B S hS).over V)
+    Stacks.AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u}
+      ((Stacks.AlgebraicGeometry.SmallAffineEtale.topology B S hS).over V)
   refine (Stacks.Sheaves.SpecialCocontinuous.isQuasicoherentOnSite_iff
-    (SmallAffineEtale.topology B S hS) (topology B S hS) (SmallAffineEtale.inclusion B S hS)
+    (Stacks.AlgebraicGeometry.SmallAffineEtale.topology B S hS) (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) (Stacks.AlgebraicGeometry.SmallAffineEtale.inclusion B S hS)
     (Stacks.Modules.structureSheafRingULift.{u + 1, u, u, 0} hset) (up.obj G)).2 ?_
   refine Stacks.SheafOfModules.isQuasicoherentOnSite_of_canonicalMap_isIso
-    (affineRingedSite (SmallAffineEtale.topology B S hS) (topology B S hS)
-      (SmallAffineEtale.inclusion B S hS) O') _ (fun U V f => ?_)
+    (Stacks.AlgebraicGeometry.affineRingedSite (Stacks.AlgebraicGeometry.SmallAffineEtale.topology B S hS) (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS)
+      (Stacks.AlgebraicGeometry.SmallAffineEtale.inclusion B S hS) O') _ (fun U V f => ?_)
   refine (ConcreteCategory.isIso_iff_bijective _).2 ?_
   exact (Stacks.PresheafOfModules.bijective_restrictionBaseChange_presheafRingULiftUp_iff.{u + 1,
-    u, u, 0, u + 1} (commStructurePresheaf B S hS) G.val
-      ((SmallAffineEtale.inclusion B S hS).map f).op).2
-    (hG ((SmallAffineEtale.inclusion B S hS).map f) U.property V.property)
+    u, u, 0, u + 1} (Stacks.AlgebraicGeometry.SmallEtale.commStructurePresheaf B S hS) G.val
+      ((Stacks.AlgebraicGeometry.SmallAffineEtale.inclusion B S hS).map f).op).2
+    (hG ((Stacks.AlgebraicGeometry.SmallAffineEtale.inclusion B S hS).map f) U.property V.property)
 
 /-- **Descent, Proposition 03DX (2) at `τ = étale`, at section universe `u + 1`.**  A sheaf of
 modules on the small étale site of a scheme, with sections in `Type (u + 1)`, is quasi-coherent
 exactly when it is cartesian between affine objects. -/
-theorem isQuasicoherentOnSite_iff_bijective_restrictionBaseChange_succ
-    (G : SheafOfModules.{u + 1} (structureSheaf B S hS)) :
-    G.IsQuasicoherentOnSite ↔ ∀ {T T' : SmallEtale B S hS} (g : T ⟶ T'),
-      AlgebraicGeometry.IsAffine ((toScheme B S hS).obj T) →
-      AlgebraicGeometry.IsAffine ((toScheme B S hS).obj T') →
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_iff_bijective_restrictionBaseChange_succ
+    (G : SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite G) ↔ ∀ {T T' : Stacks.AlgebraicGeometry.SmallEtale B S hS} (g : T ⟶ T'),
+      AlgebraicGeometry.IsAffine ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).obj T) →
+      AlgebraicGeometry.IsAffine ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).obj T') →
         Function.Bijective
-          (restrictionBaseChange.{u + 1, u, u, u + 1} (R := commStructurePresheaf B S hS)
+          (restrictionBaseChange.{u + 1, u, u, u + 1} (R := Stacks.AlgebraicGeometry.SmallEtale.commStructurePresheaf B S hS)
             G.val g.op) :=
   ⟨fun hG _ _ g hT hT' =>
-    bijective_restrictionBaseChange_of_isQuasicoherentOnSite_univ.{u, u + 1} B S hS G hG hT hT' g,
-    isQuasicoherentOnSite_of_bijective_restrictionBaseChange_succ B S hS G⟩
+    Stacks.AlgebraicGeometry.SmallEtale.bijective_restrictionBaseChange_of_isQuasicoherentOnSite_univ.{u, u + 1} B S hS G hG hT hT' g,
+    Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_of_bijective_restrictionBaseChange_succ B S hS G⟩
 
 end AlgebraicGeometry.SmallEtale
 

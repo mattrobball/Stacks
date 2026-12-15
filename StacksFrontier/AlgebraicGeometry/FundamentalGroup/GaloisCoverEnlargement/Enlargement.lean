@@ -34,13 +34,15 @@ structure extending that over `U` (`AlgebraicGeometry.Abhyankar.galoisExtendsOve
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Algebraization (IsInfinitesimalSectionsComplete
   CompletionFullyFaithfulOnFiniteLocallyFree)
 
 universe v u
 
 namespace AlgebraicGeometry.Abhyankar
+open scoped _root_.AlgebraicGeometry
 
 /-- **The inductive step of the proof of [Stacks, Tag 0EYJ].** Let `S` be a normal integral
 Noetherian scheme, `f : X ⟶ S` quasi-compact and smooth with geometrically connected fibres and a
@@ -54,21 +56,21 @@ theorem exists_galoisExtendsOver_gt
       Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne S.U.ι S.f →
       Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne (pullback.fst S.g S.U.ι)
         S.pulledBackCover)
-    {S X : Scheme.{u}} (f : X ⟶ S) [IsNoetherian S] [IsIntegral S] [IsNormal S]
-    [QuasiCompact f] [Smooth f] [GeometricallyConnected f]
+    {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsIntegral S] [IsNormal S]
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f]
     (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 S)
     (G : Type v) [Group G] [Finite G]
     (hG : ∀ s : S, IsUnit (Nat.card G : S.residueField s))
     (Z : FiniteEtaleGaloisCover (f.fiber (genericPoint S)) G)
-    (z : Spec (S.residueField (genericPoint S)) ⟶ Z.obj.left)
+    (z : AlgebraicGeometry.Spec (S.residueField (genericPoint S)) ⟶ Z.obj.left)
     (hz : z ≫ Z.obj.hom = genericFiberSection f σ hσ)
     (U : S.Opens) : GaloisExtendsOver f Z U → U ≠ ⊤ →
       ∃ U' : S.Opens, U < U' ∧ GaloisExtendsOver f Z U' := by
   rintro ⟨hη, Y, e, he⟩ hU
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have : IsNormal X := isNormal_of_smooth f
   obtain ⟨s, hs, hP⟩ := exists_point_with_punctured_local_open S U hU
-  have hP' (p : Spec (S.presheaf.stalk s)) :
+  have hP' (p : AlgebraicGeometry.Spec (S.presheaf.stalk s)) :
       S.fromSpecStalk s p ∈ U ↔ p ≠ IsLocalRing.closedPoint (S.presheaf.stalk s) := by
     change p ∈ S.fromSpecStalk s ⁻¹ᵁ U ↔ _
     rw [hP]
@@ -82,3 +84,4 @@ theorem exists_galoisExtendsOver_gt
   exact (le_sup_right : W ≤ U ⊔ W) hsW
 
 end AlgebraicGeometry.Abhyankar
+end Stacks

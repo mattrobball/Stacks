@@ -90,14 +90,14 @@ universe u v v₁ w
 /-! ### The rank along a morphism -/
 
 /-- Constant rank of a pullback along `g` passes to the pullback along `f ≫ g`. -/
-private theorem isFiniteLocallyFreeOfRank_pullback_comp {X Y Z : Scheme.{u}} (E : Z.Modules)
+private theorem _root_.Stacks.isFiniteLocallyFreeOfRank_pullback_comp {X Y Z : Scheme.{u}} (E : Z.Modules)
     (f : X ⟶ Y) (g : Y ⟶ Z) (r : ℕ)
-    (hg : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    (hg : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback g).obj E) r) :
-    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback (f ≫ g)).obj E) r :=
-  AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso
-    ((Scheme.Modules.pullbackComp f g).app E) (AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback
+  Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso
+    ((Scheme.Modules.pullbackComp f g).app E) (Stacks.AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback
       f ((Scheme.Modules.pullback g).obj E) r)
 
 /-- **A morphism along which `ℰ` acquires constant rank `r` carries every point into the rank-`r`

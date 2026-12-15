@@ -38,7 +38,7 @@ For the chosen fibre product `X ×_S S'` this is
 universe u
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AmpleLocallyClosed (pullbackModule)
 
 namespace Stacks.AmpleBridge

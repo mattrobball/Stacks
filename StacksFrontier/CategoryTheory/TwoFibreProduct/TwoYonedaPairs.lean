@@ -63,9 +63,10 @@ the same thing as a pair of morphisms of `𝒳` out of one object lying over `T`
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -74,7 +75,7 @@ attribute [local implicit_reducible] Functor.Fiber
 universe v₁ v₂ u₁ u₂
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳] {p : 𝒳 ⥤ 𝒞}
-  (hp : p.IsFiberedInGroupoids) {U U' : 𝒞} (x : p.Fiber U) (x' : p.Fiber U')
+  (hp : (Functor.IsFiberedInGroupoids p)) {U U' : 𝒞} (x : p.Fiber U) (x' : p.Fiber U')
 
 include hp
 
@@ -252,3 +253,4 @@ end TwoYonedaPair
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

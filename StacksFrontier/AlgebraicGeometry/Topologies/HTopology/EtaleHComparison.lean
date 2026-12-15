@@ -45,9 +45,10 @@ homomorphism property as a metavariable, so instance search does not find it.
 * [Stacks Project, Tag 0ETV](https://stacks.math.columbia.edu/tag/0ETV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.AlgebraicGeometry
 
 universe u v
 
@@ -166,3 +167,4 @@ public theorem isHCoveringInCutoff_of_isEtaleCovering {κ : Cardinal.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

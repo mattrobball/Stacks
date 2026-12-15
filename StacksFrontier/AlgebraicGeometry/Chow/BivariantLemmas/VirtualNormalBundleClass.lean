@@ -161,7 +161,7 @@ variable {Z X N : Scheme.{u}} (i : Z ⟶ X) (q : N ⟶ Z)
 scheme `g : T ⟶ X`, taken at the chosen pullbacks that `Stacks.Chow.BivariantClass` uses: it is
 `q` on the first factor and the identity on the second. This is the morphism whose flat pullback
 is the map `p^*` of the construction preceding Stacks 0FBK. -/
-def bundleTestBaseChange {T : Scheme.{u}} (g : T ⟶ X) : pullback (q ≫ i) g ⟶ pullback i g :=
+def bundleTestBaseChange {T : Scheme.{u}} (g : T ⟶ X) : Limits.pullback (q ≫ i) g ⟶ Limits.pullback i g :=
   pullback.lift (pullback.fst (q ≫ i) g ≫ q) (pullback.snd (q ≫ i) g) <| by
     rw [Category.assoc]; exact pullback.condition
 
@@ -319,7 +319,7 @@ cartesian square, Stacks 02RG, for the abstract family `π`. It mentions neither
 cap operation nor any bivariant class for `Z ⟶ X`. -/
 def PiProperNaturality : Prop :=
   ∀ {T T' : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteType g] (h : T' ⟶ T) [IsProper h]
-      (h' : pullback i (h ≫ g) ⟶ pullback i g)
+      (h' : Limits.pullback i (h ≫ g) ⟶ Limits.pullback i g)
       (sq : IsPullback (pullback.snd i (h ≫ g)) h' h (pullback.snd i g))
       (hfst : h' ≫ pullback.fst i g = pullback.fst i (h ≫ g)) (k : ℤ),
       letI : IsProper h' := MorphismProperty.of_isPullback sq (P := @IsProper) inferInstance
@@ -354,7 +354,7 @@ def TransportFlatNaturality
       Function.Bijective (π g k)) : Prop :=
   ∀ {T T' : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteType g] (h : T' ⟶ T)
       [LocallyOfFiniteType h] [Flat h] (m : ℕ) (hm : AlgebraicGeometry.RelativeDimension h m)
-      (h' : pullback i (h ≫ g) ⟶ pullback i g)
+      (h' : Limits.pullback i (h ≫ g) ⟶ Limits.pullback i g)
       (sq : IsPullback (pullback.snd i (h ≫ g)) h' h (pullback.snd i g))
       (hfst : h' ≫ pullback.fst i g = pullback.fst i (h ≫ g)) (k : ℤ),
       letI : LocallyOfFiniteType h' :=
@@ -391,15 +391,15 @@ def TransportGysinNaturality
       Function.Bijective (π g k)) : Prop :=
   ∀ {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteType g] (L : T.Modules)
       [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
-      [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback i g).sheaf.obj
-        (pullback i g).ringCatSheaf.property
+      [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback i g).sheaf.obj
+        (Limits.pullback i g).ringCatSheaf.property
         ((Scheme.Modules.pullback (pullback.snd i g)).obj L)]
       (s : Γ(L, ⊤)) (k : ℤ),
       let D := Stacks.Divisors.zeroScheme T L s
       let L' := (Scheme.Modules.pullback (pullback.snd i g)).obj L
       let s' := AlgebraicGeometry.pullbackGlobalSections (pullback.snd i g) L s
-      let Ezero := Stacks.Divisors.zeroScheme (pullback i g) L' s'
-      ∀ (ε : pullback i (D.subschemeι ≫ g) ≅ Ezero.subscheme)
+      let Ezero := Stacks.Divisors.zeroScheme (Limits.pullback i g) L' s'
+      ∀ (ε : Limits.pullback i (D.subschemeι ≫ g) ≅ Ezero.subscheme)
         (_hε : ε.hom ≫ Ezero.subschemeι = bivariantBaseChangeMap i g D.subschemeι)
         (hbase : ε.hom ≫ (Ezero.subschemeι ≫ pullback.fst i g ≫ sZ) =
           pullback.fst i (D.subschemeι ≫ g) ≫ sZ)

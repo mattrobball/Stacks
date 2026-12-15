@@ -44,9 +44,9 @@ Tag 03SC.** For a proper morphism `f`, cohomology commutes with base change, gra
 topological invariance. -/
 theorem cohomologyCommutesWithBaseChange_of_isProper_of_algClosed
     (h03Q9 : ∀ ⦃X Y : Scheme.{u}⦄ (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f]
-      (s : GeometricPoint Y) (G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}),
-      IsIso ((derivedPushforwardStalkToStrictHenselizationSections (BigEtaleSite.containing Y)
-        (BigEtaleSite.contains_containing Y) f s).app ((DerivedCategory.singleFunctor _ 0).obj G)))
+      (s : AlgebraicGeometry.GeometricPoint Y) (G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}),
+      IsIso ((AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections (AlgebraicGeometry.BigEtaleSite.containing Y)
+        (AlgebraicGeometry.BigEtaleSite.contains_containing Y) f s).app ((DerivedCategory.singleFunctor _ 0).obj G)))
     (habc : ProperBaseChangeOverAlgClosed.{u, 0})
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] :
     CohomologyCommutesWithBaseChange.{u, 0} f :=
@@ -63,9 +63,9 @@ closed fields (`hcurve`): the proper base change theorem is
 `properDirectImageVanishingStatement_of_curve`. -/
 theorem properDirectImageVanishingStatement_of_algClosed
     (h03Q9 : ∀ ⦃X Y : Scheme.{u}⦄ (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f]
-      (s : GeometricPoint Y) (G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}),
-      IsIso ((derivedPushforwardStalkToStrictHenselizationSections (BigEtaleSite.containing Y)
-        (BigEtaleSite.contains_containing Y) f s).app ((DerivedCategory.singleFunctor _ 0).obj G)))
+      (s : AlgebraicGeometry.GeometricPoint Y) (G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}),
+      IsIso ((AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections (AlgebraicGeometry.BigEtaleSite.containing Y)
+        (AlgebraicGeometry.BigEtaleSite.contains_containing Y) f s).app ((DerivedCategory.singleFunctor _ 0).obj G)))
     (habc : ProperBaseChangeOverAlgClosed.{u, 0})
     (hcurve : ∀ (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u})
       (π : X ⟶ Spec (.of k)) [IsProper π], topologicalKrullDim X ≤ ((1 : ℕ) : WithBot ℕ∞) →

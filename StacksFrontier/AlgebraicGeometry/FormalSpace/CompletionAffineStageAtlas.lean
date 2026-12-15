@@ -45,9 +45,10 @@ for the quotient systems of Stacks 0AIF, run for the index of Stacks 0AIY.
 * [Stacks Project, Tag 0AIS](https://stacks.math.columbia.edu/tag/0AIS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
@@ -77,7 +78,7 @@ theorem hasStageAtlas : HasStageAtlas B S hS hA f I := by
   let X : SupportIdeal I → BigFppfOver B S hS := fun K ↦
     (BigAffineFppf.inclusion B S hS).obj (supportStage B S hS hA f I K)
   have hAc : #A < B.cutoff := by
-    have h : (Spec (.of A)).size < B.cutoff := hA
+    have h : (AlgebraicGeometry.Scheme.size (Spec (.of A))) < B.cutoff := hA
     rw [Scheme.size_Spec] at h
     exact (le_max_right _ _).trans_lt h
   set μ : Cardinal.{u} := max ℵ₀ (2 ^ #A)
@@ -88,8 +89,8 @@ theorem hasStageAtlas : HasStageAtlas B S hS hA f I := by
           SetLike.coe_injective
       _ = 2 ^ #A := mk_set
       _ ≤ μ := le_max_right _ _
-  have hX : ∀ K, ((BigFppfOver.toScheme B S hS).obj (X K)).size ≤ μ := fun K ↦ by
-    change (Spec (.of (A ⧸ K.val))).size ≤ μ
+  have hX : ∀ K, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (X K))) ≤ μ := fun K ↦ by
+    change (AlgebraicGeometry.Scheme.size (Spec (.of (A ⧸ K.val)))) ≤ μ
     rw [Scheme.size_Spec]
     exact max_le (le_max_left _ _)
       (mk_quotient_le.trans ((Cardinal.cantor _).le.trans (le_max_right _ _)))
@@ -97,13 +98,13 @@ theorem hasStageAtlas : HasStageAtlas B S hS hA f I := by
     BigFppfOver.exists_isColimitUliftYoneda_of_size_le B S hS X hμ hι hX
   refine ⟨V, J.uliftYoneda.{u + 1}.obj V, ⟨J.uliftYonedaCompSheafToPresheaf.{u + 1}.app V⟩, ?_⟩
   let eSmall : J.uliftYoneda.{u + 1}.obj V ≅
-      ∐ fun K : SupportIdeal I ↦ (Sheaf.sheafifiedYoneda J).obj (X K) :=
+      ∐ fun K : SupportIdeal I ↦ (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (X K) :=
     IsColimit.coconePointsIsoOfNatIso hV (coproductIsCoproduct _)
       (Discrete.natIso fun K ↦
-        (Sheaf.sheafifiedYonedaIsoUliftYoneda' J).symm.app (X K.as))
+        (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J).symm.app (X K.as))
   exact ⟨eSmall ≪≫ Sigma.whiskerEquiv
-    (f := fun K : SupportIdeal I ↦ (Sheaf.sheafifiedYoneda J).obj (X K))
-    (g := fun K : SupportIndex I ↦ (Sheaf.sheafifiedYoneda J).obj
+    (f := fun K : SupportIdeal I ↦ (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (X K))
+    (g := fun K : SupportIndex I ↦ (CategoryTheory.Sheaf.sheafifiedYoneda J).obj
       ((BigAffineFppf.inclusion B S hS).obj ((supportDiagram B S hS hA f I).obj K)))
     (supportIdealEquivIndex I) fun _ ↦ Iso.refl _⟩
 
@@ -126,3 +127,4 @@ theorem hasSomeSurjectivePresentation_completionSheaf_of_isClosed
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

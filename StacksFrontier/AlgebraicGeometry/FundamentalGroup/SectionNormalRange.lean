@@ -28,16 +28,18 @@ Two facts on étale fundamental groups used in the lattice comparison of Laumon'
 * `AlgebraicGeometry.normal_range_etaleFundamentalGroupMap_of_isPullback`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Frobenius
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A morphism with a section is surjective on étale fundamental groups.** -/
-theorem surjective_etaleFundamentalGroupMap_of_section {X Y : Scheme.{u}} [ConnectedSpace X]
+theorem surjective_etaleFundamentalGroupMap_of_section {X Y : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X]
     [ConnectedSpace Y] (p : Y ⟶ X) (s : X ⟶ Y) (hs : s ≫ p = 𝟙 X) (y : GeometricPoint Y) :
     Function.Surjective (etaleFundamentalGroupMap p y) := by
   obtain ⟨t⟩ := nonempty_finiteEtaleFiberFunctorIso (x := y) (x' := (y.map p).map s)
@@ -56,20 +58,20 @@ theorem surjective_etaleFundamentalGroupMap_of_section {X Y : Scheme.{u}} [Conne
 /-- **The image of `π₁(X ×_k L) → π₁(X)` is normal**, for a finite extension `L` of a finite
 field `k`. -/
 theorem normal_range_etaleFundamentalGroupMap_of_isPullback {k : Type u} [Field k] [Finite k]
-    {L : Type u} [Field L] [Algebra k L] [Module.Finite k L] {X Y : Scheme.{u}} [ConnectedSpace X]
-    [ConnectedSpace Y] (f : X ⟶ Spec (.of k)) (h : Y ⟶ X) (g : Y ⟶ Spec (.of L))
+    {L : Type u} [Field L] [Algebra k L] [Module.Finite k L] {X Y : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X]
+    [ConnectedSpace Y] (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (h : Y ⟶ X) (g : Y ⟶ AlgebraicGeometry.Spec (.of L))
     (hpb : IsPullback h g f (specAlgebraMap k L)) (y : GeometricPoint Y) :
     (etaleFundamentalGroupMap h y).toMonoidHom.range.Normal := by
   let s := specAlgebraMap k L
-  have : IsFinite s := (IsFinite.SpecMap_iff _).2 ((RingHom.finite_algebraMap).2 inferInstance)
-  have : Etale s := etale_specMap_algebraMap_of_finite_separable k L
+  have : AlgebraicGeometry.IsFinite s := (AlgebraicGeometry.IsFinite.SpecMap_iff _).2 ((RingHom.finite_algebraMap).2 inferInstance)
+  have : AlgebraicGeometry.Etale s := etale_specMap_algebraMap_of_finite_separable k L
   have hs : finiteEtale s := ⟨inferInstance, inferInstance⟩
   have hh : finiteEtale h := MorphismProperty.of_isPullback hpb.flip hs
   have hker : (etaleFundamentalGroupMap f (y.map h)).toMonoidHom.ker ≤
       (etaleFundamentalGroupMap h y).toMonoidHom.range := by
     intro σ hσ
     rw [range_etaleFundamentalGroupMap_eq_stabilizer hh y, MulAction.mem_stabilizer_iff]
-    let SL : FiniteEtaleOver (Spec (.of k)) := finiteEtaleOverSource hs
+    let SL : FiniteEtaleOver (AlgebraicGeometry.Spec (.of k)) := finiteEtaleOverSource hs
     let c : finiteEtaleOverSource hh ≅ (finiteEtaleBaseChange f).obj SL :=
       MorphismProperty.Over.isoMk (hpb.isoPullback ≪≫ pullbackSymmetry f s) (by
         change (hpb.isoPullback.hom ≫ (pullbackSymmetry f s).hom) ≫ pullback.snd s f = h
@@ -83,3 +85,4 @@ theorem normal_range_etaleFundamentalGroupMap_of_isPullback {k : Type u} [Field 
 end AlgebraicGeometry
 
 end
+end Stacks

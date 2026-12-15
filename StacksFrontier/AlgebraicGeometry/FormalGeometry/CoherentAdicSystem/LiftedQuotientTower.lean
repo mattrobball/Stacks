@@ -81,7 +81,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -306,7 +306,7 @@ composites are identities because completion is faithful there. -/
 public theorem nonempty_idealPowerQuotient_iso_of_completion_iso [IsLocallyNoetherian X]
     (I K : X.IdealSheafData) (e : ℕ)
     (h : letI : IsLocallyNoetherian (K ^ (e + 1)).subscheme :=
-        isLocallyNoetherian_of_isClosedImmersion (K ^ (e + 1)).subschemeι
+        AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion (K ^ (e + 1)).subschemeι
       (completionFunctor (K ^ (e + 1)).subscheme
         (I.comap (K ^ (e + 1)).subschemeι)).IsEquivalence)
     (A B : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
@@ -351,7 +351,7 @@ back from the completions, which is the step of the proof of Tag 088A that makes
 public theorem idealPowerMultiple_eq_bot_of_completion [IsLocallyNoetherian X]
     (I K : X.IdealSheafData) (e n : ℕ)
     (h : letI : IsLocallyNoetherian (K ^ (e + 1)).subscheme :=
-        isLocallyNoetherian_of_isClosedImmersion (K ^ (e + 1)).subschemeι
+        AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion (K ^ (e + 1)).subschemeι
       (completionFunctor (K ^ (e + 1)).subscheme
         (I.comap (K ^ (e + 1)).subschemeι)).IsEquivalence)
     (M : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)

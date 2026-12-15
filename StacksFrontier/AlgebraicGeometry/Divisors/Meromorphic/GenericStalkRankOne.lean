@@ -36,19 +36,21 @@ rank one and the structure sheaf.
 * [Stacks Project, Tag 01C6](https://stacks.math.columbia.edu/tag/01C6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.GenericPointDecomposition (genericPointStalkModuleOf)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An invertible sheaf of modules on a scheme is finite locally free of rank one at every point:
 the two notions agree on a space whose structure-sheaf stalks are local rings, and the pointwise
 form of finite local freeness agrees with the single-datum form. -/
-theorem Scheme.Modules.isFiniteLocallyFreeOfRank_one_of_isInvertible {X : Scheme.{u}}
+theorem Scheme.Modules.isFiniteLocallyFreeOfRank_one_of_isInvertible {X : AlgebraicGeometry.Scheme.{u}}
     (L : X.Modules)
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] :
     Scheme.Modules.IsFiniteLocallyFreeOfRank L 1 :=
@@ -59,9 +61,9 @@ theorem Scheme.Modules.isFiniteLocallyFreeOfRank_one_of_isInvertible {X : Scheme
 
 /-- The structure sheaf of a scheme, read as a module over itself, is finite locally free of
 rank one at every point. -/
-theorem Scheme.Modules.isFiniteLocallyFreeOfRank_one_unit (X : Scheme.{u}) :
+theorem Scheme.Modules.isFiniteLocallyFreeOfRank_one_unit (X : AlgebraicGeometry.Scheme.{u}) :
     Scheme.Modules.IsFiniteLocallyFreeOfRank (SheafOfModules.unit X.ringCatSheaf) 1 := fun _ =>
-  ⟨⊤, trivial, ⟨Scheme.Modules.restrictUnitIso (⊤ : X.Opens).ι ≪≫
+  ⟨⊤, trivial, ⟨AlgebraicGeometry.Scheme.Modules.restrictUnitIso (⊤ : X.Opens).ι ≪≫
     (Stacks.SheafOfModules.Invertible.freeUniqueIso (ULift.{u, 0} (Fin 1))).symm⟩⟩
 
 /-- **A module of rank one becomes the structure sheaf on the spectrum of a local ring of the
@@ -69,38 +71,38 @@ scheme.** The spectrum of the local ring at `x` maps to `X` through every open n
 `x`, because the only open subset of that spectrum containing its closed point is the whole of
 it; so a trivialization of `M` near `x` pulls back to a trivialization over the whole
 spectrum. -/
-theorem nonempty_pullback_fromSpecStalk_iso_unit {X : Scheme.{u}} (M : X.Modules)
+theorem nonempty_pullback_fromSpecStalk_iso_unit {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
     (hM : Scheme.Modules.IsFiniteLocallyFreeOfRank M 1) (x : X) :
-    Nonempty ((Scheme.Modules.pullback (X.fromSpecStalk x)).obj M ≅
-      SheafOfModules.unit (Spec (X.presheaf.stalk x)).ringCatSheaf) := by
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback (X.fromSpecStalk x)).obj M ≅
+      SheafOfModules.unit (AlgebraicGeometry.Spec (X.presheaf.stalk x)).ringCatSheaf) := by
   obtain ⟨U, hxU, ⟨e⟩⟩ := hM x
   have hpre : (Opens.map (X.fromSpecStalk x).base).obj U = ⊤ := by
     refine (IsLocalRing.closedPoint_mem_iff _).mp ?_
     change (X.fromSpecStalk x).base (IsLocalRing.closedPoint (X.presheaf.stalk x)) ∈ U
-    rw [Scheme.fromSpecStalk_closedPoint]
+    rw [AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
     exact hxU
   have hrange : Set.range (X.fromSpecStalk x).base ⊆ Set.range U.ι.base := by
     rintro _ ⟨z, rfl⟩
     exact ⟨⟨_, (by simp [hpre] : z ∈ (Opens.map (X.fromSpecStalk x).base).obj U)⟩, rfl⟩
-  let g : Spec (X.presheaf.stalk x) ⟶ U.toScheme :=
-    IsOpenImmersion.lift U.ι (X.fromSpecStalk x) hrange
-  have hgf : g ≫ U.ι = X.fromSpecStalk x := IsOpenImmersion.lift_fac U.ι _ hrange
+  let g : AlgebraicGeometry.Spec (X.presheaf.stalk x) ⟶ U.toScheme :=
+    AlgebraicGeometry.IsOpenImmersion.lift U.ι (X.fromSpecStalk x) hrange
+  have hgf : g ≫ U.ι = X.fromSpecStalk x := AlgebraicGeometry.IsOpenImmersion.lift_fac U.ι _ hrange
   let I := ULift.{u, 0} (Fin 1)
-  exact ⟨(Scheme.Modules.pullbackCongr hgf.symm).app M ≪≫
-    ((Scheme.Modules.pullbackComp g U.ι).app M).symm ≪≫
-    (Scheme.Modules.pullback g).mapIso
-      (((Scheme.Modules.restrictFunctorIsoPullback U.ι).app M).symm ≪≫ e) ≪≫
+  exact ⟨(AlgebraicGeometry.Scheme.Modules.pullbackCongr hgf.symm).app M ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp g U.ι).app M).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback g).mapIso
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).app M).symm ≪≫ e) ≪≫
     Stacks.AlgebraicGeometry.ProjTwistMono.pullbackObjFreeIso g I ≪≫
     Stacks.SheafOfModules.Invertible.freeUniqueIso I⟩
 
 /-- **The generic-point contribution of a module of rank one is that of the structure sheaf.**
 Both are the direct image along `Spec 𝒪_{X, η} → X` of the unit module, by
 `AlgebraicGeometry.nonempty_pullback_fromSpecStalk_iso_unit`. -/
-theorem nonempty_genericPointStalkModuleOf_iso_unit {X : Scheme.{u}} (M : X.Modules)
+theorem nonempty_genericPointStalkModuleOf_iso_unit {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
     (hM : Scheme.Modules.IsFiniteLocallyFreeOfRank M 1) (η : genericPoints X) :
     Nonempty (genericPointStalkModuleOf X M η ≅
       genericPointStalkModuleOf X (SheafOfModules.unit X.ringCatSheaf) η) :=
-  ⟨(Scheme.Modules.pushforward (X.fromSpecStalk η.val)).mapIso
+  ⟨(AlgebraicGeometry.Scheme.Modules.pushforward (X.fromSpecStalk η.val)).mapIso
     ((nonempty_pullback_fromSpecStalk_iso_unit M hM η.val).some ≪≫
       (nonempty_pullback_fromSpecStalk_iso_unit (SheafOfModules.unit X.ringCatSheaf)
         (Scheme.Modules.isFiniteLocallyFreeOfRank_one_unit X) η.val).some.symm)⟩
@@ -108,3 +110,4 @@ theorem nonempty_genericPointStalkModuleOf_iso_unit {X : Scheme.{u}} (M : X.Modu
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -70,14 +70,14 @@ theorem nonempty_etaleModuleDerivedGlobalSectionsIso_of_injective (X : Scheme.{u
     exact isIso_of_reflects_iso _ DerivedCategory.Plus.ι
   have : IsIso (Γ.rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.quotient _).obj I)) := inferInstance
-  have : IsIso (Γ.mapHomologicalComplexDerivedUnit I.property) :=
-    inferInstanceAs (IsIso ((Γ.mapHomologicalComplexQhIso I.property).inv ≫
+  have : IsIso ((CategoryTheory.Functor.mapHomologicalComplexDerivedUnit Γ I.property)) :=
+    inferInstanceAs (IsIso (((CategoryTheory.Functor.mapHomologicalComplexQhIso Γ I.property)).inv ≫
       DerivedCategory.Plus.ι.map (Γ.rightDerivedFunctorPlusUnith.app
         ((HomotopyCategory.Plus.quotient _).obj I))))
   exact ⟨DerivedCategory.Plus.ι.mapIso (Γ.rightDerivedFunctorPlus.mapIso
       (asIso (DerivedCategory.Plus.Q.map φ) ≪≫
         ((DerivedCategory.Plus.quotientCompQhIso _).app I).symm)) ≪≫
-    (asIso (Γ.mapHomologicalComplexDerivedUnit I.property)).symm⟩
+    (asIso ((CategoryTheory.Functor.mapHomologicalComplexDerivedUnit Γ I.property))).symm⟩
 
 /-- A bounded below complex of injectives is K-injective. -/
 private theorem isKInjective_of_forall_injective_plus {C : Type*} [Category C] [Abelian C]
@@ -100,7 +100,7 @@ extension by zero**: for a compactification `j` of `f : V ⟶ Spec k` and a boun
 `E` on `V`, `RΓ_c(V, E) = RΓ(Spec k, Rf̄_* Rj_! E) ≅ RΓ(V̄, j_! E)`. -/
 theorem nonempty_compactlySupportedCohomologyUnboundedIso (k : Type u) [Field k] {V : Scheme.{u}}
     (f : V ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-    (j : CompactificationOf (Over.mk f)) (E : CochainComplex.Plus (EtaleModules.{u, 0} Λ V)) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (E : CochainComplex.Plus (EtaleModules.{u, 0} Λ V)) :
     Nonempty ((compactlySupportedCohomologyUnbounded.{u, 0} k f j Λ).obj
         (DerivedCategory.Q.obj E.obj) ≅
       DerivedCategory.Plus.ι.obj ((etaleModuleDerivedGlobalSections.{u, 0} Λ j.space).obj
@@ -109,7 +109,7 @@ theorem nonempty_compactlySupportedCohomologyUnboundedIso (k : Type u) [Field k]
   have : EnoughInjectives (EtaleModules.{u, 0} Λ j.space) :=
     etaleModules_enoughInjectives.{u, 0} Λ j.space
   let D := (etaleModuleExtensionByZero.{u, 0} Λ j.immersion).mapCochainComplexPlus.obj E
-  obtain ⟨I, φ, hφ, hI, -, -⟩ := Functor.exists_twist_lift_of_injectiveResolution
+  obtain ⟨I, φ, hφ, hI, -, -⟩ := CategoryTheory.Functor.exists_twist_lift_of_injectiveResolution
     (𝟭 (EtaleModules.{u, 0} Λ j.space)) D (𝟙 _)
   have := hI
   have : I.obj.IsKInjective := isKInjective_of_forall_injective_plus I hI
@@ -148,7 +148,7 @@ theorem nonempty_compactlySupportedCohomologyUnboundedIso (k : Type u) [Field k]
 derived category of the base, for any compactification `j` of `f : V ⟶ Y`. This is the
 computation of `Rf_! = Rf̄_* ∘ Rj_!` on a bounded below complex. -/
 theorem nonempty_derivedLowerShriekUnboundedIsoDirectImage_of_injective {V Y : Scheme.{u}}
-    {f : V ⟶ Y} (j : CompactificationOf (Over.mk f))
+    {f : V ⟶ Y} (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ V))
     (I : CochainComplex.Plus (EtaleModules.{u, 0} Λ j.space))
     (ψ : (etaleModuleExtensionByZero.{u, 0} Λ j.immersion).mapCochainComplexPlus.obj K ⟶ I)
@@ -170,30 +170,30 @@ theorem nonempty_derivedLowerShriekUnboundedIsoDirectImage_of_injective {V Y : S
 /-- The spectrum of an algebraic closure of a residue field of a scheme of a big étale site lies
 in the site: `Spec κ(y)` does, being a quasi-compact monomorphism into the scheme, and the
 algebraic closure is no larger than `max ℵ₀ #κ(y)`. -/
-theorem contains_spec_algebraicClosure_residueField (B : BigEtaleSite.{u}) (Y : B.Scheme)
+theorem contains_spec_algebraicClosure_residueField (B : AlgebraicGeometry.BigEtaleSite.{u}) (Y : B.Scheme)
     (y : Y.obj) : B.Contains (Spec (.of (AlgebraicClosure (Y.obj.residueField y)))) := by
   have : QuasiCompact (Y.obj.fromSpecResidueField y) := by
     rw [quasiCompact_iff_forall_isAffineOpen]
     exact fun W _ => (Set.toFinite (Y.obj.fromSpecResidueField y ⁻¹' (W : Set Y.obj))).isCompact
   have hκ : B.Contains (Spec (Y.obj.residueField y)) :=
-    Scheme.size_lt_of_mono_quasiCompact (Y.obj.fromSpecResidueField y) Y.property
+    AlgebraicGeometry.Scheme.size_lt_of_mono_quasiCompact (Y.obj.fromSpecResidueField y) Y.property
   have hK : Cardinal.mk (AlgebraicClosure (Y.obj.residueField y)) ≤
-      (Spec (Y.obj.residueField y)).size ^ Cardinal.aleph0 :=
+      (AlgebraicGeometry.Scheme.size (Spec (Y.obj.residueField y))) ^ Cardinal.aleph0 :=
     (Algebra.IsAlgebraic.cardinalMk_le_max (Y.obj.residueField y) _).trans
-      ((max_le (mk_le_size_of_nonempty (𝟙 (Spec (Y.obj.residueField y))))
-        (Spec (Y.obj.residueField y)).aleph0_le_size).trans
+      ((max_le (AlgebraicGeometry.mk_le_size_of_nonempty (𝟙 (Spec (Y.obj.residueField y))))
+        (AlgebraicGeometry.Scheme.aleph0_le_size (Spec (Y.obj.residueField y)))).trans
           (Cardinal.self_le_power _ Cardinal.one_le_aleph0))
-  exact Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit _ hκ hK
+  exact AlgebraicGeometry.Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit _ hκ hK
 
 /-- The compactification `j_U : U ⟶ X` of `j_U ≫ h` over `Y`, for `h : X ⟶ Y` proper. -/
 def compactificationOfOpenImmersionProper {U X Y : Scheme.{u}} (jU : U ⟶ X) [IsOpenImmersion jU]
-    (h : X ⟶ Y) [IsProper h] : CompactificationOf (Over.mk (jU ≫ h)) :=
+    (h : X ⟶ Y) [IsProper h] : AlgebraicGeometry.CompactificationOf (Over.mk (jU ≫ h)) :=
   ⟨StructuredArrow.mk (Y := Over.mk h) (Over.homMk jU rfl : Over.mk (jU ≫ h) ⟶ Over.mk h),
     ⟨inferInstanceAs (IsOpenImmersion jU), inferInstanceAs (IsProper h)⟩⟩
 
 /-- **Extension by zero along a quasi-compact open immersion into a quasi-compact and
 quasi-separated scheme preserves `D_ctf`**, on complexes. -/
-theorem IsCtf.extensionByZero_of_isOpenImmersion (B : BigEtaleSite.{u}) {U X : B.Scheme}
+theorem IsCtf.extensionByZero_of_isOpenImmersion (B : AlgebraicGeometry.BigEtaleSite.{u}) {U X : B.Scheme}
     [CompactSpace U.obj] [CompactSpace X.obj] [QuasiSeparatedSpace X.obj] (j : U ⟶ X)
     [IsOpenImmersion (B.inclusion.map j)] {C : CochainComplex (EtaleModules.{u, 0} Λ U.obj) ℤ}
     (hC : IsCtf B U Λ (DerivedCategory.Q.obj C)) :
@@ -203,11 +203,11 @@ theorem IsCtf.extensionByZero_of_isOpenImmersion (B : BigEtaleSite.{u}) {U X : B
   let Cl : TopologicalSpace.Closeds X.obj :=
     ⟨(Set.range j.hom.base)ᶜ, (B.inclusion.map j).isOpenEmbedding.isOpen_range.isClosed_compl⟩
   let i := (Scheme.IdealSheafData.vanishingIdeal Cl).subschemeι
-  let ii : (⟨_, Scheme.size_lt_of_isClosedImmersion i X.property⟩ : B.Scheme) ⟶ X :=
+  let ii : (⟨_, AlgebraicGeometry.Scheme.size_lt_of_isClosedImmersion i X.property⟩ : B.Scheme) ⟶ X :=
     ObjectProperty.homMk i
   have : IsClosedImmersion (B.inclusion.map ii) := inferInstanceAs (IsClosedImmersion i)
   have hrange : Set.range i.base = (Set.range j.hom.base)ᶜ :=
-    Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _
+    AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _
   refine IsCtf.extensionByZero B Λ j ii ?_ hC
   change Set.range j.hom.base = (Set.range i.base)ᶜ
   rw [hrange, compl_compl]
@@ -216,18 +216,18 @@ theorem IsCtf.extensionByZero_of_isOpenImmersion (B : BigEtaleSite.{u}) {U X : B
 residue field an algebraic closure of `κ(y)` has the dimension of the fibre over `y`. -/
 theorem topologicalKrullDim_pullback_geometricPointOfPoint {U Y : Scheme.{u}} (f : U ⟶ Y)
     [LocallyOfFiniteType f] (y : Y) :
-    topologicalKrullDim (pullback f (GeometricPoint.ofPoint Y y).hom : Scheme.{u}) =
+    topologicalKrullDim (Limits.pullback f (AlgebraicGeometry.GeometricPoint.ofPoint Y y).hom : Scheme.{u}) =
       topologicalKrullDim (f.fiber y) := by
-  let φ : Y.residueField y ⟶ CommRingCat.of (GeometricPoint.ofPoint Y y).residueField :=
+  let φ : Y.residueField y ⟶ CommRingCat.of (AlgebraicGeometry.GeometricPoint.ofPoint Y y).residueField :=
     CommRingCat.ofHom (algebraMap (Y.residueField y) (AlgebraicClosure (Y.residueField y)))
-  have hs : (GeometricPoint.ofPoint Y y).hom = Spec.map φ ≫ Y.fromSpecResidueField y :=
+  have hs : (AlgebraicGeometry.GeometricPoint.ofPoint Y y).hom = Spec.map φ ≫ Y.fromSpecResidueField y :=
     Scheme.SpecToEquivOfField_symm_apply _ _ _
-  let e : pullback f (GeometricPoint.ofPoint Y y).hom ≅
-      pullback (pullback.snd f (Y.fromSpecResidueField y)) (Spec.map φ) :=
+  let e : Limits.pullback f (AlgebraicGeometry.GeometricPoint.ofPoint Y y).hom ≅
+      Limits.pullback (pullback.snd f (Y.fromSpecResidueField y)) (Spec.map φ) :=
     pullback.congrHom rfl hs ≪≫
       (pullbackLeftPullbackSndIso f (Y.fromSpecResidueField y) (Spec.map φ)).symm
   rw [IsHomeomorph.topologicalKrullDim_eq _ e.hom.homeomorph.isHomeomorph]
-  exact topologicalKrullDim_pullback_spec_algebraMap (Y.residueField y)
+  exact AlgebraicGeometry.topologicalKrullDim_pullback_spec_algebraMap (Y.residueField y)
     (AlgebraicClosure (Y.residueField y)) (pullback.snd f (Y.fromSpecResidueField y))
 
 /-- **Compactly supported cohomology of a curve is the cohomology of a proper curve.** Let `V` be
@@ -237,10 +237,10 @@ and `E` a complex on `V` concentrated in degrees `[a, b]` lying in `D_ctf(V, Λ)
 is `RΓ(Z, D)` for a scheme `Z` of the site, proper of dimension at most one over `k`, and a
 complex `D` on `Z` concentrated in degrees `[a, b]` lying in `D_ctf(Z, Λ)`. -/
 theorem exists_compactlySupportedCohomologyUnboundedIso_of_topologicalKrullDim_le_one
-    (B : BigEtaleSite.{u}) [Finite Λ] (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) [Finite Λ] (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
     (V : Scheme.{u}) (hV : B.Contains V) (f : V ⟶ Spec (.of k)) [LocallyOfFiniteType f]
     [QuasiCompact f] [IsSeparated f] (hdim : topologicalKrullDim V ≤ 1)
-    (j : CompactificationOf (Over.mk f)) (E : CochainComplex (EtaleModules.{u, 0} Λ V) ℤ)
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (E : CochainComplex (EtaleModules.{u, 0} Λ V) ℤ)
     (a b : ℤ) [E.IsStrictlyGE a] [E.IsStrictlyLE b]
     (hE : IsCtf B ⟨V, hV⟩ Λ (DerivedCategory.Q.obj E)) :
     ∃ (Z : B.Scheme) (q : Z.obj ⟶ Spec (.of k)) (_ : IsProper q), topologicalKrullDim Z.obj ≤ 1 ∧
@@ -256,13 +256,13 @@ theorem exists_compactlySupportedCohomologyUnboundedIso_of_topologicalKrullDim_l
         AmpleNoetherianDimensionOne.exists_isAmple_of_isNoetherian_of_topologicalKrullDim_le_one
           W hdimW) k f hdim
   have := hjZ'
-  have hqP : IsProper q := isProper_of_isProjectiveMorphism q hproj
-  let jZ : CompactificationOf (Over.mk f) :=
+  have hqP : IsProper q := AlgebraicGeometry.isProper_of_isProjectiveMorphism q hproj
+  let jZ : AlgebraicGeometry.CompactificationOf (Over.mk f) :=
     ⟨StructuredArrow.mk (Y := Over.mk q) (Over.homMk jZ' hcomm : Over.mk f ⟶ Over.mk q),
       ⟨hjZ', hqP⟩⟩
   have : (DerivedCategory.Q.obj E).IsGE a := (DerivedCategory.isGE_Q_obj_iff _ _).2 inferInstance
   obtain ⟨e⟩ := nonempty_compactlySupportedCohomologyUnboundedIso Λ k f jZ ⟨E, ⟨a, inferInstance⟩⟩
-  let Z : B.Scheme := ⟨Zs, Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact q hk⟩
+  let Z : B.Scheme := ⟨Zs, AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact q hk⟩
   let D := ((etaleModuleExtensionByZero.{u, 0} Λ jZ').mapHomologicalComplex
     (ComplexShape.up ℤ)).obj E
   have : CochainComplex.IsStrictlyGE D a := inferInstanceAs (CochainComplex.IsStrictlyGE
@@ -290,7 +290,7 @@ resolution of `j_{U!} C` by injectives. For every point `y` of `Y` the stalk of 
 geometric point `ȳ` over `y` (with residue field an algebraic closure of `κ(y)`) is
 `RΓ(Z, D)` for a scheme `Z` of the big étale site, proper of dimension at most one over `κ(ȳ)`,
 and a complex `D` on `Z` concentrated in degrees `[a, b]` lying in `D_ctf(Z, Λ)`. -/
-theorem exists_derivedEtaleModuleStalk_directImage_iso (B : BigEtaleSite.{u}) [Finite Λ]
+theorem exists_derivedEtaleModuleStalk_directImage_iso (B : AlgebraicGeometry.BigEtaleSite.{u}) [Finite Λ]
     (X Y U : B.Scheme) (h : X.obj ⟶ Y.obj) [IsProper h] (jU : U.obj ⟶ X.obj) [IsOpenImmersion jU]
     [QuasiCompact jU] (hfib : ∀ y : Y.obj, topologicalKrullDim ((jU ≫ h).fiber y) ≤ 1)
     (C : CochainComplex (EtaleModules.{u, 0} Λ U.obj) ℤ) (a b : ℤ) [C.IsStrictlyGE a]
@@ -298,11 +298,11 @@ theorem exists_derivedEtaleModuleStalk_directImage_iso (B : BigEtaleSite.{u}) [F
     (I : CochainComplex.Plus (EtaleModules.{u, 0} Λ X.obj))
     (ψ : (etaleModuleExtensionByZero.{u, 0} Λ jU).mapCochainComplexPlus.obj ⟨C, ⟨a, inferInstance⟩⟩
       ⟶ I) [QuasiIso ψ.hom] (hI : ∀ n, Injective (I.obj.X n)) (y : Y.obj) :
-    ∃ (Z : B.Scheme) (fZ : Z.obj ⟶ Spec (.of (GeometricPoint.ofPoint Y.obj y).residueField))
+    ∃ (Z : B.Scheme) (fZ : Z.obj ⟶ Spec (.of (AlgebraicGeometry.GeometricPoint.ofPoint Y.obj y).residueField))
       (_ : IsProper fZ), topologicalKrullDim Z.obj ≤ 1 ∧
       ∃ (D : CochainComplex (EtaleModules.{u, 0} Λ Z.obj) ℤ) (_ : D.IsStrictlyGE a)
         (_ : D.IsStrictlyLE b), IsCtf B Z Λ (DerivedCategory.Q.obj D) ∧
-        Nonempty ((derivedEtaleModuleStalk.{u, 0} B Y Λ (GeometricPoint.ofPoint Y.obj y)).obj
+        Nonempty ((derivedEtaleModuleStalk.{u, 0} B Y Λ (AlgebraicGeometry.GeometricPoint.ofPoint Y.obj y)).obj
           (DerivedCategory.Q.obj ((etaleModuleDirectImage.{u, 0} Λ h).mapCochainComplexPlus.obj
             I).obj) ≅
           DerivedCategory.Plus.ι.obj ((etaleModuleDerivedGlobalSections.{u, 0} Λ Z.obj).obj
@@ -313,7 +313,7 @@ theorem exists_derivedEtaleModuleStalk_directImage_iso (B : BigEtaleSite.{u}) [F
     @locallyOfFiniteType_comp _ _ _ jU h (locallyOfFiniteType_of_isOpenImmersion jU)
       IsProper.toLocallyOfFiniteType
   let jX := compactificationOfOpenImmersionProper jU h
-  let s := GeometricPoint.ofPoint Y.obj y
+  let s := AlgebraicGeometry.GeometricPoint.ofPoint Y.obj y
   let Ω := s.residueField
   let K : CochainComplex.Plus (EtaleModules.{u, 0} Λ U.obj) := ⟨C, ⟨a, inferInstance⟩⟩
   obtain ⟨eA⟩ := nonempty_derivedEtaleModuleStalkIsoGlobalSectionsInverseImage B Y Λ s
@@ -325,7 +325,7 @@ theorem exists_derivedEtaleModuleStalk_directImage_iso (B : BigEtaleSite.{u}) [F
   let eF := derivedLowerShriekUnboundedGeometricFibreIso.{u, 0} Λ f jX s
     (fun _ _ p _ ↦ cohomologyCommutesWithBaseChange_of_isProper p) (DerivedCategory.Q.obj C) a
     (torsionCohomologyProperty_etaleModuleForgetDerived_of_finite Λ _)
-  let V := pullback f s.hom
+  let V := Limits.pullback f s.hom
   let fs : V ⟶ Spec (.of Ω) := pullback.snd f s.hom
   let pV : V ⟶ U.obj := pullback.fst f s.hom
   let jXs := jX.baseChange (IsPullback.of_hasPullback f s.hom)
@@ -338,7 +338,7 @@ theorem exists_derivedEtaleModuleStalk_directImage_iso (B : BigEtaleSite.{u}) [F
   have : CochainComplex.IsStrictlyLE E b := inferInstanceAs (CochainComplex.IsStrictlyLE
     (((etaleModuleInverseImage.{u, 0} Λ pV).mapHomologicalComplex (ComplexShape.up ℤ)).obj C) b)
   have hΩ : B.Contains (Spec (.of Ω)) := contains_spec_algebraicClosure_residueField B Y y
-  have hVB : B.Contains V := Scheme.size_pullback_lt f s.hom U.property hΩ
+  have hVB : B.Contains V := AlgebraicGeometry.Scheme.size_pullback_lt f s.hom U.property hΩ
   have hE : IsCtf B ⟨V, hVB⟩ Λ (DerivedCategory.Q.obj E) :=
     (IsCtf.pullback B Λ (ObjectProperty.homMk pV : (⟨V, hVB⟩ : B.Scheme) ⟶ U) hC).of_iso B _ Λ eL
   obtain ⟨Z, q, hqP, hdimZ, D, hDa, hDb, hD, ⟨e⟩⟩ :=

@@ -72,13 +72,13 @@ universe u v w
 
 /-- A faithfully flat extension reflects the zero ideal: its structure map is injective, so an
 ideal whose extension vanishes vanishes. -/
-private lemma eq_bot_of_map_eq_bot {R : Type u} [CommRing R] (S : Type w) [CommRing S]
+private lemma _root_.Stacks.eq_bot_of_map_eq_bot {R : Type u} [CommRing R] (S : Type w) [CommRing S]
     [Algebra R S] [Module.FaithfullyFlat R S] {I : Ideal R}
     (h : Ideal.map (algebraMap R S) I = ⊥) : I = ⊥ :=
   (Ideal.map_eq_bot_iff_of_injective (FaithfulSMul.algebraMap_injective R S)).mp h
 
 /-- A faithfully flat extension reflects the unit ideal. -/
-private lemma eq_top_of_map_eq_top {R : Type u} [CommRing R] (S : Type w) [CommRing S]
+private lemma _root_.Stacks.eq_top_of_map_eq_top {R : Type u} [CommRing R] (S : Type w) [CommRing S]
     [Algebra R S] [Module.FaithfullyFlat R S] {I : Ideal R}
     (h : Ideal.map (algebraMap R S) I = ⊤) : I = ⊤ := by
   have key := IsBaseChange.map_smul_top_ne_top_iff_of_faithfullyFlat R R
@@ -93,53 +93,53 @@ private lemma eq_top_of_map_eq_top {R : Type u} [CommRing R] (S : Type w) [CommR
 @[ega "IV 2.5.2" "(iv), special case",
   sga "1 VIII 1.11" "special case",
   sga "4½ Arcata 1.4.2" "more general"]
-theorem Module.IsFiniteLocallyFreeOfRank.of_baseChange {R : Type u} [CommRing R]
+theorem _root_.Stacks.Module.IsFiniteLocallyFreeOfRank.of_baseChange {R : Type u} [CommRing R]
     {M : Type v} [AddCommGroup M] [Module R M] (S : Type w) [CommRing S] [Algebra R S]
     [Module.FaithfullyFlat R S] {d : ℕ}
-    (h : Module.IsFiniteLocallyFreeOfRank S (TensorProduct R S M) d) :
-    Module.IsFiniteLocallyFreeOfRank R M d := by
+    (h : Stacks.Module.IsFiniteLocallyFreeOfRank S (TensorProduct R S M) d) :
+    Stacks.Module.IsFiniteLocallyFreeOfRank R M d := by
   have hfinS : Module.Finite S (TensorProduct R S M) := h.finite
   have hfin : Module.Finite R M := Module.Finite.of_finite_tensorProduct_of_faithfullyFlat S
-  obtain ⟨hprev, htop⟩ := (finiteLocallyFreeOfRank_fittingIdeal_tfae
+  obtain ⟨hprev, htop⟩ := (Stacks.finiteLocallyFreeOfRank_fittingIdeal_tfae
     (R := S) (M := TensorProduct R S M) d).out 1 2 |>.mp h
-  have hbc (k : ℕ) : fittingIdeal (R := S) (M := TensorProduct R S M) (k : ℤ) =
-      Ideal.map (algebraMap R S) (fittingIdeal (R := R) (M := M) (k : ℤ)) :=
-    (fittingIdeal_basic_properties.{u, v, v, w} (R := R) (M := M)).2.2.1 S k
-  refine ((finiteLocallyFreeOfRank_fittingIdeal_tfae (R := R) (M := M) d).out 2 1).mp
-    (And.intro ?_ (eq_top_of_map_eq_top S (by rwa [hbc d] at htop)))
+  have hbc (k : ℕ) : Stacks.fittingIdeal (R := S) (M := TensorProduct R S M) (k : ℤ) =
+      Ideal.map (algebraMap R S) (Stacks.fittingIdeal (R := R) (M := M) (k : ℤ)) :=
+    (Stacks.fittingIdeal_basic_properties.{u, v, v, w} (R := R) (M := M)).2.2.1 S k
+  refine ((Stacks.finiteLocallyFreeOfRank_fittingIdeal_tfae (R := R) (M := M) d).out 2 1).mp
+    (And.intro ?_ (Stacks.eq_top_of_map_eq_top S (by rwa [hbc d] at htop)))
   rcases Nat.eq_zero_or_pos d with rfl | hd
-  · simp [fittingIdeal]
+  · simp [Stacks.fittingIdeal]
   · have hindex : (d : ℤ) - 1 = ((d - 1 : ℕ) : ℤ) := by omega
     rw [hindex] at hprev ⊢
-    exact eq_bot_of_map_eq_bot S (by rwa [hbc (d - 1)] at hprev)
+    exact Stacks.eq_bot_of_map_eq_bot S (by rwa [hbc (d - 1)] at hprev)
 
 /-! ### The ring-homomorphism property -/
 
 /-- A ring homomorphism `φ : R →+* S` is *finite locally free of rank `d`* if `S` is a finite
 locally free module of rank `d` over `R` for the algebra structure given by `φ`. -/
-def RingHom.FiniteLocallyFreeOfRank (d : ℕ) {R S : Type u} [CommRing R] [CommRing S]
+def _root_.Stacks.RingHom.FiniteLocallyFreeOfRank (d : ℕ) {R S : Type u} [CommRing R] [CommRing S]
     (φ : R →+* S) : Prop :=
   letI : Algebra R S := φ.toAlgebra
-  Module.IsFiniteLocallyFreeOfRank R S d
+  Stacks.Module.IsFiniteLocallyFreeOfRank R S d
 
 /-- For the structure map of an algebra, being finite locally free of rank `d` as a ring
 homomorphism is being finite locally free of rank `d` as a module. -/
-theorem RingHom.finiteLocallyFreeOfRank_algebraMap_iff (d : ℕ) {R S : Type u} [CommRing R]
+theorem _root_.Stacks.RingHom.finiteLocallyFreeOfRank_algebraMap_iff (d : ℕ) {R S : Type u} [CommRing R]
     [CommRing S] [Algebra R S] :
-    RingHom.FiniteLocallyFreeOfRank d (algebraMap R S) ↔
-      Module.IsFiniteLocallyFreeOfRank R S d := by
-  rw [RingHom.FiniteLocallyFreeOfRank, toAlgebra_algebraMap]
+    Stacks.RingHom.FiniteLocallyFreeOfRank d (algebraMap R S) ↔
+      Stacks.Module.IsFiniteLocallyFreeOfRank R S d := by
+  rw [Stacks.RingHom.FiniteLocallyFreeOfRank, toAlgebra_algebraMap]
 
 /-- Being finite locally free of rank `d` codescends along faithfully flat ring homomorphisms. -/
-theorem RingHom.FiniteLocallyFreeOfRank.codescendsAlong_faithfullyFlat (d : ℕ) :
-    RingHom.CodescendsAlong (RingHom.FiniteLocallyFreeOfRank.{u} d) RingHom.FaithfullyFlat := by
+theorem _root_.Stacks.RingHom.FiniteLocallyFreeOfRank.codescendsAlong_faithfullyFlat (d : ℕ) :
+    RingHom.CodescendsAlong (Stacks.RingHom.FiniteLocallyFreeOfRank.{u} d) RingHom.FaithfullyFlat := by
   intro R S R' S' _ _ _ _ _ _ _ _ _ _ _ _ hff hP
   have _ : Module.FaithfullyFlat R R' := RingHom.faithfullyFlat_algebraMap_iff.mp hff
-  exact (RingHom.finiteLocallyFreeOfRank_algebraMap_iff d).mpr
-    (Module.IsFiniteLocallyFreeOfRank.of_baseChange R'
+  exact (Stacks.RingHom.finiteLocallyFreeOfRank_algebraMap_iff d).mpr
+    (Stacks.Module.IsFiniteLocallyFreeOfRank.of_baseChange R'
       (.of_linearEquiv
         (Algebra.IsPushout.symm ‹Algebra.IsPushout R S R' S'›).equiv.symm.toLinearEquiv
-        ((RingHom.finiteLocallyFreeOfRank_algebraMap_iff d).mp hP)))
+        ((Stacks.RingHom.finiteLocallyFreeOfRank_algebraMap_iff d).mp hP)))
 
 namespace Stacks.Morphisms
 

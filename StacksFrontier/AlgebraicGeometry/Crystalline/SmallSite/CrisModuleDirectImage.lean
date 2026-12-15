@@ -105,6 +105,7 @@ does on the module over the lift.
 * [Stacks Project, Tag 03FD](https://stacks.math.columbia.edu/tag/03FD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -117,7 +118,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 noncomputable section
 
@@ -557,7 +558,7 @@ universe, asserted of `R^i f_{cris, *}F` itself, and for every degree `i`, as in
 def Quasicoherence07MP : Prop :=
   QuasiCompact fS.hom → QuasiSeparated fS.hom →
     QuasiCompact S.toClosedFiber → QuasiSeparated S.toClosedFiber →
-      ∀ F : ModuleSheaf S, F.IsQuasicoherentOnSite → ∀ i : ℕ,
+      ∀ F : ModuleSheaf S, (Stacks.SheafOfModules.IsQuasicoherentOnSite F) → ∀ i : ℕ,
         ModuleSheaf.IsLocallyQuasiCoherent
           ((higherCrisModuleDirectImage S S' fS fX hf i).obj F)
 
@@ -581,7 +582,7 @@ def Boundedness07MQ : Prop :=
   QuasiCompact fS.hom → QuasiSeparated fS.hom →
     LocallyOfFiniteType S.toClosedFiber → QuasiCompact S.toClosedFiber →
       QuasiSeparated S.toClosedFiber →
-        ∃ i₀ : ℕ, ∀ F : ModuleSheaf S, F.IsQuasicoherentOnSite → ∀ i : ℕ, i₀ < i →
+        ∃ i₀ : ℕ, ∀ F : ModuleSheaf S, (Stacks.SheafOfModules.IsQuasicoherentOnSite F) → ∀ i : ℕ, i₀ < i →
           IsZero ((higherCrisModuleDirectImage S S' fS fX hf i).obj F)
 
 /-- **[Stacks, Tag 07MP] reaches the modules at the universe of the chapter's other statements.**
@@ -593,7 +594,7 @@ theorem Quasicoherence07MP.isLocallyQuasiCoherent_moduleULift
     (h : Quasicoherence07MP S S' fS fX hf) (hc : QuasiCompact fS.hom)
     (hs : QuasiSeparated fS.hom) (hc' : QuasiCompact S.toClosedFiber)
     (hs' : QuasiSeparated S.toClosedFiber) {F : SheafOfModules.{u} (structureSheaf S)}
-    (hF : F.IsQuasicoherentOnSite) (i : ℕ) :
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (i : ℕ) :
     ModuleSheaf.IsLocallyQuasiCoherent
       ((higherCrisModuleDirectImage S S' fS fX hf i).obj ((moduleULift S).obj F)) :=
   h hc hs hc' hs' _ (isQuasicoherentOnSite_moduleULift hF) i
@@ -606,7 +607,7 @@ theorem Boundedness07MQ.isZero_moduleULift (h : Boundedness07MQ S S' fS fX hf)
     (hc : QuasiCompact fS.hom) (hs : QuasiSeparated fS.hom)
     (hft : LocallyOfFiniteType S.toClosedFiber) (hc' : QuasiCompact S.toClosedFiber)
     (hs' : QuasiSeparated S.toClosedFiber) :
-    ∃ i₀ : ℕ, ∀ F : SheafOfModules.{u} (structureSheaf S), F.IsQuasicoherentOnSite →
+    ∃ i₀ : ℕ, ∀ F : SheafOfModules.{u} (structureSheaf S), (Stacks.SheafOfModules.IsQuasicoherentOnSite F) →
       ∀ i : ℕ, i₀ < i →
         IsZero ((higherCrisModuleDirectImage S S' fS fX hf i).obj ((moduleULift S).obj F)) := by
   obtain ⟨i₀, hi₀⟩ := h hc hs hft hc' hs'
@@ -619,3 +620,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

@@ -28,21 +28,23 @@ slices at a covering family is jointly conservative
 (`Stacks.SheafOfModules.isIso_of_isIso_overFunctor_map`).
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of `𝒪_Y`-modules is an isomorphism as soon as its restrictions to a family of
 étale scheme charts covering `Y` are. -/
@@ -92,7 +94,7 @@ theorem isIso_of_isIso_smallEtaleDerivedModulePullback_chartToSpace {Y : Algebra
       (show DerivedCategory (Modules.{u, u} B S hS Y.obj Y.property) from L) := φ
   have h₂ : IsIso ((etaleModulePullback.{u, u} B S hS a ha).map
       ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS Y.obj Y.property) n).map φ')) :=
-    (Functor.isIso_homologyFunctor_map_mapDerivedCategory_map_iff
+    (CategoryTheory.Functor.isIso_homologyFunctor_map_mapDerivedCategory_map_iff
       (C₁ := Modules.{u, u} B S hS Y.obj Y.property)
       (C₂ := Modules.{u, u} B S hS (chartSpace B S hS Y (V i)).obj
           (chartSpace B S hS Y (V i)).property)
@@ -144,7 +146,7 @@ theorem isLE_of_isLE_smallEtaleDerivedModulePullback_chartToSpace {Y : Algebraic
         ((smallEtaleDerivedModulePullbackIsoEtale B S hS a ha).app K).symm)
   have h₃ : IsZero ((etaleModulePullback.{u, u} B S hS a ha).obj
       ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS Y.obj Y.property) m).obj K')) :=
-    h₂.of_iso (((etaleModulePullback.{u, u} B S hS a ha).mapDerivedCategoryHomologyIso m).app
+    h₂.of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS a ha) m)).app
       K').symm
   exact h₃.of_iso ((modulePullbackIsoEtaleModulePullback B S hS a ha).app _)
 
@@ -177,10 +179,11 @@ theorem isGE_of_isGE_smallEtaleDerivedModulePullback_chartToSpace {Y : Algebraic
         ((smallEtaleDerivedModulePullbackIsoEtale B S hS a ha).app K).symm)
   have h₃ : IsZero ((etaleModulePullback.{u, u} B S hS a ha).obj
       ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS Y.obj Y.property) m).obj K')) :=
-    h₂.of_iso (((etaleModulePullback.{u, u} B S hS a ha).mapDerivedCategoryHomologyIso m).app
+    h₂.of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS a ha) m)).app
       K').symm
   exact h₃.of_iso ((modulePullbackIsoEtaleModulePullback B S hS a ha).app _)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

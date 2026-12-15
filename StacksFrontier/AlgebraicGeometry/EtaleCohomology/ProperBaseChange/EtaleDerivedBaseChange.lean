@@ -23,8 +23,8 @@ as the underived comparison is.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -40,12 +40,12 @@ namespace Stacks.EtaleCohomology
 /-- **The degreewise direct image computes `Rf_*` at a K-injective complex.** -/
 theorem isIso_etaleAbelianDerivedDirectImageUnit_app_of_isKInjective {X Y : Scheme.{u}}
     (f : X ⟶ Y) (I : CochainComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) ℤ)
-    (hI : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hI : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       I.IsKInjective) :
     IsIso ((etaleAbelianDerivedDirectImageUnit.{u, v} f).app
       ((HomotopyCategory.quotient (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
         (ComplexShape.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     (etaleAbelianPushforwardToDerivedCategory.{u, v} f)
     Stacks.DerivedFunctor.exists_quasiIso_isKInjective).2
     DerivedCategory.Qh _ (etaleAbelianDerivedDirectImageUnit.{u, v} f) I hI

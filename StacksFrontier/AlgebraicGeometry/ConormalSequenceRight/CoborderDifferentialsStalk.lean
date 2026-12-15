@@ -137,10 +137,10 @@ immersion.** The canonical map `ι^*Ω_{X/S} ⟶ Ω_{W/S}` is an isomorphism; pu
 `j` and using `j^*ι^* ≅ (j ≫ ι)^* = i^*` gives the identification. -/
 noncomputable def facPullbackDifferentialsIso (j : Z ⟶ W) (ι : W ⟶ X) [IsOpenImmersion ι]
     (i : Z ⟶ X) (hi : j ≫ ι = i) (p : X ⟶ S) :
-    (Scheme.Modules.pullback j).obj (Scheme.Hom.relativeDifferentials (ι ≫ p)) ≅
-      (Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p) :=
+    (Scheme.Modules.pullback j).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (ι ≫ p)) ≅
+      (Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) :=
   (Scheme.Modules.pullback j).mapIso
-      (asIso (Scheme.Hom.relativeDifferentialsMap ι p (ι ≫ p) (𝟙 S) (by simp))).symm ≪≫
+      (asIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap ι p (ι ≫ p) (𝟙 S) (by simp))).symm ≪≫
     (Scheme.Modules.pullbackComp j ι).app _ ≪≫
     (Scheme.Modules.pullbackCongr hi).app _
 
@@ -156,9 +156,9 @@ theorem facPullbackDifferentialsIso_hom (j : Z ⟶ W) (ι : W ⟶ X) [IsOpenImme
     (i : Z ⟶ X) (hi : j ≫ ι = i) (p : X ⟶ S) :
     (facPullbackDifferentialsIso j ι i hi p).hom =
       (Scheme.Modules.pullback j).map
-          (inv (Scheme.Hom.relativeDifferentialsMap ι p (ι ≫ p) (𝟙 S) (by simp))) ≫
-        (Scheme.Modules.pullbackComp j ι).hom.app (Scheme.Hom.relativeDifferentials p) ≫
-          (Scheme.Modules.pullbackCongr hi).hom.app (Scheme.Hom.relativeDifferentials p) := by
+          (inv (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap ι p (ι ≫ p) (𝟙 S) (by simp))) ≫
+        (Scheme.Modules.pullbackComp j ι).hom.app (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) ≫
+          (Scheme.Modules.pullbackCongr hi).hom.app (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) := by
   simp [facPullbackDifferentialsIso]
 
 /-- Transporting a pullback along the reflexivity proof does nothing. -/
@@ -175,53 +175,53 @@ theorem facPullbackDifferentialsIso_hom_app_unit (j : Z ⟶ W) (ι : W ⟶ X) [I
     (p : X ⟶ S) (U : X.Opens) (a : Γ(X, U)) :
     (facPullbackDifferentialsIso j ι (j ≫ ι) rfl p).hom.app ((j ≫ ι) ⁻¹ᵁ U)
         (((Scheme.Modules.pullbackPushforwardAdjunction j).unit.app
-            (Scheme.Hom.relativeDifferentials (ι ≫ p))).app (ι ⁻¹ᵁ U)
-          ((Scheme.Hom.universalRelativeDerivation (ι ≫ p)).d ((ι.app U).hom a))) =
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (ι ≫ p))).app (ι ⁻¹ᵁ U)
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (ι ≫ p)).d ((ι.app U).hom a))) =
       ((Scheme.Modules.pullbackPushforwardAdjunction (j ≫ ι)).unit.app
-          (Scheme.Hom.relativeDifferentials p)).app U
-        ((Scheme.Hom.universalRelativeDerivation p).d a) := by
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).app U
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p).d a) := by
   -- the canonical map of the open immersion carries `1 ⊗ d a` to `d (ι^♯ a)`
-  have hA : (Scheme.Hom.relativeDifferentialsMap ι p (ι ≫ p) (𝟙 S) (by simp)).app (ι ⁻¹ᵁ U)
+  have hA : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap ι p (ι ≫ p) (𝟙 S) (by simp)).app (ι ⁻¹ᵁ U)
         (((Scheme.Modules.pullbackPushforwardAdjunction ι).unit.app
-            (Scheme.Hom.relativeDifferentials p)).app U
-          ((Scheme.Hom.universalRelativeDerivation p).d a)) =
-      (Scheme.Hom.universalRelativeDerivation (ι ≫ p)).d ((ι.app U).hom a) := by
-    have h := Scheme.Hom.relativeDifferentialsMap_app_d (f := ι) (p := p) (p' := ι ≫ p) (𝟙 S)
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).app U
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p).d a)) =
+      (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (ι ≫ p)).d ((ι.app U).hom a) := by
+    have h := AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap_app_d (f := ι) (p := p) (p' := ι ≫ p) (𝟙 S)
       (by simp) U a
     rw [Adjunction.homEquiv_unit] at h
     exact h
   -- naturality of the unit of `j^* ⊣ j_*` along that canonical map
   have hB : ∀ x, ((Scheme.Modules.pullbackPushforwardAdjunction j).unit.app
-        (Scheme.Hom.relativeDifferentials (ι ≫ p))).app (ι ⁻¹ᵁ U)
-        ((Scheme.Hom.relativeDifferentialsMap ι p (ι ≫ p) (𝟙 S) (by simp)).app (ι ⁻¹ᵁ U) x) =
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (ι ≫ p))).app (ι ⁻¹ᵁ U)
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap ι p (ι ≫ p) (𝟙 S) (by simp)).app (ι ⁻¹ᵁ U) x) =
       ((Scheme.Modules.pullback j).map
-            (Scheme.Hom.relativeDifferentialsMap ι p (ι ≫ p) (𝟙 S) (by simp))).app
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap ι p (ι ≫ p) (𝟙 S) (by simp))).app
           (j ⁻¹ᵁ ι ⁻¹ᵁ U)
         (((Scheme.Modules.pullbackPushforwardAdjunction j).unit.app
-            ((Scheme.Modules.pullback ι).obj (Scheme.Hom.relativeDifferentials p))).app
+            ((Scheme.Modules.pullback ι).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p))).app
           (ι ⁻¹ᵁ U) x) := by
     intro x
     have h := congrArg (fun ψ => Scheme.Modules.Hom.app ψ (ι ⁻¹ᵁ U))
       ((Scheme.Modules.pullbackPushforwardAdjunction j).unit.naturality
-        (Scheme.Hom.relativeDifferentialsMap ι p (ι ≫ p) (𝟙 S) (by simp)))
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap ι p (ι ≫ p) (𝟙 S) (by simp)))
     simp only [Functor.id_obj, Functor.id_map, Functor.comp_map, Scheme.Modules.Hom.comp_app,
       Scheme.Modules.pushforward_map_app] at h
     exact ConcreteCategory.congr_hom h x
   -- the comparison cancels the pullback of the canonical map
   have hC : ∀ x, (facPullbackDifferentialsIso j ι (j ≫ ι) rfl p).hom.app ((j ≫ ι) ⁻¹ᵁ U)
         (((Scheme.Modules.pullback j).map
-            (Scheme.Hom.relativeDifferentialsMap ι p (ι ≫ p) (𝟙 S) (by simp))).app
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap ι p (ι ≫ p) (𝟙 S) (by simp))).app
           ((j ≫ ι) ⁻¹ᵁ U) x) =
       ((Scheme.Modules.pullbackComp j ι).hom.app
-        (Scheme.Hom.relativeDifferentials p)).app ((j ≫ ι) ⁻¹ᵁ U) x := by
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).app ((j ≫ ι) ⁻¹ᵁ U) x := by
     intro x
     have hmap : (Scheme.Modules.pullback j).map
-          (Scheme.Hom.relativeDifferentialsMap ι p (ι ≫ p) (𝟙 S) (by simp)) ≫
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap ι p (ι ≫ p) (𝟙 S) (by simp)) ≫
         (facPullbackDifferentialsIso j ι (j ≫ ι) rfl p).hom =
-        (Scheme.Modules.pullbackComp j ι).hom.app (Scheme.Hom.relativeDifferentials p) := by
+        (Scheme.Modules.pullbackComp j ι).hom.app (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) := by
       rw [facPullbackDifferentialsIso_hom, pullbackCongr_rfl_hom_app,
         Category.comp_id ((Scheme.Modules.pullbackComp j ι).hom.app
-          (Scheme.Hom.relativeDifferentials p)),
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)),
         ← Category.assoc, ← CategoryTheory.Functor.map_comp, IsIso.hom_inv_id,
         CategoryTheory.Functor.map_id, Category.id_comp]
     have h := congrArg (fun ψ => Scheme.Modules.Hom.app ψ ((j ≫ ι) ⁻¹ᵁ U)) hmap
@@ -230,14 +230,14 @@ theorem facPullbackDifferentialsIso_hom_app_unit (j : Z ⟶ W) (ι : W ⟶ X) [I
   refine Eq.trans (congrArg
     (fun y => (facPullbackDifferentialsIso j ι (j ≫ ι) rfl p).hom.app ((j ≫ ι) ⁻¹ᵁ U)
       (((Scheme.Modules.pullbackPushforwardAdjunction j).unit.app
-          (Scheme.Hom.relativeDifferentials (ι ≫ p))).app (ι ⁻¹ᵁ U) y)) hA.symm) ?_
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (ι ≫ p))).app (ι ⁻¹ᵁ U) y)) hA.symm) ?_
   refine Eq.trans (congrArg
     (fun y => (facPullbackDifferentialsIso j ι (j ≫ ι) rfl p).hom.app ((j ≫ ι) ⁻¹ᵁ U) y)
     (hB (((Scheme.Modules.pullbackPushforwardAdjunction ι).unit.app
-      (Scheme.Hom.relativeDifferentials p)).app U
-        ((Scheme.Hom.universalRelativeDerivation p).d a)))) ?_
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).app U
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p).d a)))) ?_
   exact Eq.trans (hC _) (pullbackComp_hom_app_unit_unit j ι
-    (Scheme.Hom.relativeDifferentials p) U ((Scheme.Hom.universalRelativeDerivation p).d a))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) U ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p).d a))
 
 /-- **The comparison of a factorization on germs.** The germ at `z` of `1 ⊗ d_{W/S}(ι^♯ a)` goes
 to the germ at `z` of `1 ⊗ d_{X/S} a`. The two germs may be taken over different opens of `Z`,
@@ -246,22 +246,22 @@ theorem facPullbackDifferentialsIso_germ (j : Z ⟶ W) (ι : W ⟶ X) [IsOpenImm
     (i : Z ⟶ X) (hi : j ≫ ι = i) (p : X ⟶ S) (U : X.Opens) (a : Γ(X, U)) (z : Z)
     (hz : z ∈ i ⁻¹ᵁ U) (hz' : z ∈ j ⁻¹ᵁ ι ⁻¹ᵁ U) :
     TopCat.Presheaf.germ (C := Ab.{u})
-        ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p)).val.presheaf
+        ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).val.presheaf
         (j ⁻¹ᵁ ι ⁻¹ᵁ U) z hz'
         ((facPullbackDifferentialsIso j ι i hi p).hom.app (j ⁻¹ᵁ ι ⁻¹ᵁ U)
           (((Scheme.Modules.pullbackPushforwardAdjunction j).unit.app
-              (Scheme.Hom.relativeDifferentials (ι ≫ p))).app (ι ⁻¹ᵁ U)
-            ((Scheme.Hom.universalRelativeDerivation (ι ≫ p)).d ((ι.app U).hom a)))) =
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (ι ≫ p))).app (ι ⁻¹ᵁ U)
+            ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (ι ≫ p)).d ((ι.app U).hom a)))) =
       TopCat.Presheaf.germ (C := Ab.{u})
-        ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p)).val.presheaf
+        ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).val.presheaf
         (i ⁻¹ᵁ U) z hz
         (((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
-            (Scheme.Hom.relativeDifferentials p)).app U
-          ((Scheme.Hom.universalRelativeDerivation p).d a)) := by
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).app U
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p).d a)) := by
   subst hi
   exact congrArg
     (TopCat.Presheaf.germ (C := Ab.{u})
-      ((Scheme.Modules.pullback (j ≫ ι)).obj (Scheme.Hom.relativeDifferentials p)).val.presheaf
+      ((Scheme.Modules.pullback (j ≫ ι)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).val.presheaf
       ((j ≫ ι) ⁻¹ᵁ U) z hz)
     (facPullbackDifferentialsIso_hom_app_unit j ι p U a)
 
@@ -273,21 +273,21 @@ theorem coborderPullbackDifferentialsIso_germ {Z X : Scheme.{u}} (i : Z ⟶ X) [
     (p : X ⟶ S) (U : X.Opens) (a : Γ(X, U)) (z : Z) (hz : z ∈ i ⁻¹ᵁ U)
     (hz' : z ∈ i.liftCoborder ⁻¹ᵁ i.coborderRange.ι ⁻¹ᵁ U) :
     TopCat.Presheaf.germ (C := Ab.{u})
-        ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p)).val.presheaf
+        ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).val.presheaf
         (i.liftCoborder ⁻¹ᵁ i.coborderRange.ι ⁻¹ᵁ U) z hz'
         ((coborderPullbackDifferentialsIso i p).hom.app
           (i.liftCoborder ⁻¹ᵁ i.coborderRange.ι ⁻¹ᵁ U)
           (((Scheme.Modules.pullbackPushforwardAdjunction i.liftCoborder).unit.app
-              (Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p))).app
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p))).app
               (i.coborderRange.ι ⁻¹ᵁ U)
-            ((Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d
+            ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d
               ((i.coborderRange.ι.app U).hom a)))) =
       TopCat.Presheaf.germ (C := Ab.{u})
-        ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p)).val.presheaf
+        ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).val.presheaf
         (i ⁻¹ᵁ U) z hz
         (((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
-            (Scheme.Hom.relativeDifferentials p)).app U
-          ((Scheme.Hom.universalRelativeDerivation p).d a)) :=
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).app U
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p).d a)) :=
   facPullbackDifferentialsIso_germ i.liftCoborder i.coborderRange.ι i i.liftCoborder_ι p U a z
     hz hz'
 
@@ -302,19 +302,19 @@ theorem coborderPullbackDifferentialsIso_stalk_germ {Z X : Scheme.{u}} (i : Z �
         (coborderPullbackDifferentialsIso i p).hom.val
         (TopCat.Presheaf.germ (C := Ab.{u})
           ((Scheme.Modules.pullback i.liftCoborder).obj
-            (Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p))).val.presheaf
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p))).val.presheaf
           (i.liftCoborder ⁻¹ᵁ i.coborderRange.ι ⁻¹ᵁ U) z hz'
           (((Scheme.Modules.pullbackPushforwardAdjunction i.liftCoborder).unit.app
-              (Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p))).app
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p))).app
               (i.coborderRange.ι ⁻¹ᵁ U)
-            ((Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d
+            ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d
               ((i.coborderRange.ι.app U).hom a)))) =
       TopCat.Presheaf.germ (C := Ab.{u})
-        ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p)).val.presheaf
+        ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).val.presheaf
         (i ⁻¹ᵁ U) z hz
         (((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
-            (Scheme.Hom.relativeDifferentials p)).app U
-          ((Scheme.Hom.universalRelativeDerivation p).d a)) := by
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).app U
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p).d a)) := by
   refine Eq.trans (TopCat.Presheaf.stalkFunctor_map_germ_apply
     (i.liftCoborder ⁻¹ᵁ i.coborderRange.ι ⁻¹ᵁ U) z hz'
     ((PresheafOfModules.toPresheaf Z.ringCatSheaf.obj).map

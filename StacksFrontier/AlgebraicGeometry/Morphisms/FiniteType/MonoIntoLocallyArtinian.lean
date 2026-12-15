@@ -31,21 +31,23 @@ locally quasi-finite over a field is locally of finite type.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A monomorphism into a one-point locally Artinian scheme is locally of finite type.** The
 target is affine with a local Artinian ring of global sections, and on each affine open of the
 source the map on global sections is an epimorphism out of that ring, hence surjective. -/
-theorem locallyOfFiniteType_of_mono_of_subsingleton {V T : Scheme.{u}} (q : V ⟶ T) [Mono q]
-    [Subsingleton T] [IsLocallyArtinian T] : LocallyOfFiniteType q := by
-  have := HasRingHomProperty.instIsZariskiLocalAtSource (P := @LocallyOfFiniteType.{u})
-  rw [IsZariskiLocalAtSource.iff_of_openCover (P := @LocallyOfFiniteType) V.affineCover]
+theorem locallyOfFiniteType_of_mono_of_subsingleton {V T : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ T) [Mono q]
+    [Subsingleton T] [AlgebraicGeometry.IsLocallyArtinian T] : AlgebraicGeometry.LocallyOfFiniteType q := by
+  have := AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.LocallyOfFiniteType.{u})
+  rw [AlgebraicGeometry.IsZariskiLocalAtSource.iff_of_openCover (P := @AlgebraicGeometry.LocallyOfFiniteType) V.affineCover]
   intro i
-  rw [HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType)]
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFiniteType)]
   set φ := (V.affineCover.f i ≫ q).appTop
   refine RingHom.FiniteType.of_surjective _ ?_
   rcases subsingleton_or_nontrivial Γ(T, ⊤) with hR | hR
@@ -72,16 +74,17 @@ theorem locallyOfFiniteType_of_mono_of_subsingleton {V T : Scheme.{u}} (q : V �
 /-- **A monomorphism into a locally Artinian scheme is locally of finite type.** The target is
 discrete, so it is covered by its one-point open subschemes, and over each of them the
 restriction is a monomorphism into a one-point locally Artinian scheme. -/
-theorem locallyOfFiniteType_of_mono_of_isLocallyArtinian {V W : Scheme.{u}} (p : V ⟶ W)
-    [Mono p] [IsLocallyArtinian W] : LocallyOfFiniteType p := by
-  have := HasRingHomProperty.instIsZariskiLocalAtTarget (P := @LocallyOfFiniteType.{u})
+theorem locallyOfFiniteType_of_mono_of_isLocallyArtinian {V W : AlgebraicGeometry.Scheme.{u}} (p : V ⟶ W)
+    [Mono p] [AlgebraicGeometry.IsLocallyArtinian W] : AlgebraicGeometry.LocallyOfFiniteType p := by
+  have := AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @AlgebraicGeometry.LocallyOfFiniteType.{u})
   let U (w : W) : W.Opens := ⟨{w}, isOpen_discrete _⟩
-  refine IsZariskiLocalAtTarget.of_iSup_eq_top U
+  refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top U
     (eq_top_iff.2 fun w _ ↦ TopologicalSpace.Opens.mem_iSup.2 ⟨w, rfl⟩) fun w ↦ ?_
   have : Subsingleton (U w) := Set.subsingleton_singleton.coe_sort
   have : Mono (p ∣_ U w) := by
-    have : Mono (p ∣_ U w ≫ (U w).ι) := by rw [morphismRestrict_ι]; infer_instance
+    have : Mono (p ∣_ U w ≫ (U w).ι) := by rw [AlgebraicGeometry.morphismRestrict_ι]; infer_instance
     exact mono_of_mono _ (U w).ι
   exact locallyOfFiniteType_of_mono_of_subsingleton _
 
 end AlgebraicGeometry
+end Stacks

@@ -91,7 +91,7 @@ derived category with no cohomology is zero.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology.SupportedComplexes (exactFunctorDerivedHomologyIso)
 open Stacks.Cohomology.PushforwardRestriction (isZero_derived_of_homology_isZero
   isZero_jStar_obj_of_stalk_isZero)
@@ -168,7 +168,7 @@ theorem isZero_stalk_homology_of_isZero_jStar (V : Opens X)
 theorem cohomologySupportedOn_compl_of_isZero_jStar (V : Opens X)
     (E : DerivedCategory (SheafOfModules.{u} O))
     (hE : IsZero ((jStar V O).mapDerivedCategory.obj E)) :
-    CohomologySupportedOn O ((V : Set X)ᶜ) E := fun n _ hy =>
+    AlgebraicGeometry.CohomologySupportedOn O ((V : Set X)ᶜ) E := fun n _ hy =>
   isZero_stalk_homology_of_isZero_jStar O V E hE n (by simpa using hy)
 
 /-- An object restricting to zero on an open `V` is supported on every set whose complement is
@@ -176,7 +176,7 @@ contained in `V`. -/
 theorem cohomologySupportedOn_of_isZero_jStar (T : Set X) (V : Opens X)
     (hTV : Tᶜ ⊆ (V : Set X)) (E : DerivedCategory (SheafOfModules.{u} O))
     (hE : IsZero ((jStar V O).mapDerivedCategory.obj E)) :
-    CohomologySupportedOn O T E := fun n _ hy =>
+    AlgebraicGeometry.CohomologySupportedOn O T E := fun n _ hy =>
   isZero_stalk_homology_of_isZero_jStar O V E hE n (hTV hy)
 
 /-- **The converse.** An object supported on `T` restricts to zero on every open disjoint from
@@ -184,7 +184,7 @@ theorem cohomologySupportedOn_of_isZero_jStar (T : Set X) (V : Opens X)
 without the requirement that the open be the complement of a closed `T`. -/
 theorem isZero_jStar_mapDerivedCategory_of_cohomologySupportedOn (T : Set X) (V : Opens X)
     (hVT : (V : Set X) ⊆ Tᶜ) (E : DerivedCategory (SheafOfModules.{u} O))
-    (hE : CohomologySupportedOn O T E) :
+    (hE : AlgebraicGeometry.CohomologySupportedOn O T E) :
     IsZero ((jStar V O).mapDerivedCategory.obj E) := by
   refine isZero_derived_of_homology_isZero _ fun n => ?_
   refine IsZero.of_iso ?_ ((exactFunctorDerivedHomologyIso (jStar V O) n).app E)
@@ -195,7 +195,7 @@ object of `D(𝒪)` given by `M` in degree `n` has its cohomology supported on `
 non-vanishing cohomology sheaf is `M` itself, in degree `n`. -/
 theorem cohomologySupportedOn_singleFunctor_obj (T : Set X) (n : ℤ) (M : SheafOfModules.{u} O)
     (hM : ∀ y : X, y ∉ T → IsZero (TopCat.Presheaf.stalk (X := X) M.val.presheaf y)) :
-    CohomologySupportedOn O T
+    AlgebraicGeometry.CohomologySupportedOn O T
       ((DerivedCategory.singleFunctor (SheafOfModules.{u} O) n).obj M) := by
   intro i y hy
   rcases lt_trichotomy i n with h | h | h
@@ -278,7 +278,7 @@ contained in `V` vanishes has its cohomology supported on the complement of `V`.
 theorem cohomologySupportedOn_compl_of_isZero_derivedRestrict
     (E : DerivedCategory (StructureSheafModules Rc))
     (hE : IsZero ((derivedRestrict Rc V).obj E)) :
-    CohomologySupportedOn (structureSheaf Rc) ((V : Set X)ᶜ) E :=
+    AlgebraicGeometry.CohomologySupportedOn (structureSheaf Rc) ((V : Set X)ᶜ) E :=
   cohomologySupportedOn_compl_of_isZero_jStar (structureSheaf Rc) V E
     ((isZero_derivedRestrict_iff_isZero_jStar Rc V E).1 hE)
 
@@ -286,7 +286,7 @@ theorem cohomologySupportedOn_compl_of_isZero_derivedRestrict
 the opens contained in an open disjoint from `T`. -/
 theorem isZero_derivedRestrict_of_cohomologySupportedOn (T : Set X)
     (hVT : (V : Set X) ⊆ Tᶜ) (E : DerivedCategory (StructureSheafModules Rc))
-    (hE : CohomologySupportedOn (structureSheaf Rc) T E) :
+    (hE : AlgebraicGeometry.CohomologySupportedOn (structureSheaf Rc) T E) :
     IsZero ((derivedRestrict Rc V).obj E) :=
   (isZero_derivedRestrict_iff_isZero_jStar Rc V E).2
     (isZero_jStar_mapDerivedCategory_of_cohomologySupportedOn (structureSheaf Rc) T V hVT E hE)
@@ -323,11 +323,11 @@ spelling `AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor` declares its do
 ringed site has fields `C`, `J` and `O` only -- there is no `ringSheaf` getter, and
 `StacksFrontier/CategoryTheory/Sites/Modules/RingedSite.lean` records that none is wanted: "No
 ringed-site getter or alternative underlying-ring construction is needed." -/
-theorem isZero_derivedSheafHom_of_isZero (S : RingedSite.{u, u, u})
+theorem isZero_derivedSheafHom_of_isZero (S : AlgebraicGeometry.RingedSite.{u, u, u})
     {K : DerivedCategory (SheafOfModules.{u} (Tensor.ringSheaf S.O))}
     (L : DerivedCategory (SheafOfModules.{u} (Tensor.ringSheaf S.O))) (hK : IsZero K) :
-    IsZero (((RingedSite.derivedSheafHomBifunctor S).obj (op K)).obj L) :=
-  Functor.map_isZero ((RingedSite.derivedSheafHomBifunctor S).flip.obj L) hK.op
+    IsZero (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor S).obj (op K)).obj L) :=
+  Functor.map_isZero ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor S).flip.obj L) hK.op
 
 variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X) (V : Opens X)
 
@@ -339,8 +339,8 @@ bridge then puts the support of `R𝓗om_𝒪(K, L)` outside `V`. No hypothesis 
 theorem cohomologySupportedOn_compl_derivedSheafHom
     (K L : DerivedCategory (StructureSheafModules Rc))
     (hK : IsZero ((derivedRestrict Rc V).obj K)) :
-    CohomologySupportedOn (structureSheaf Rc) ((V : Set X)ᶜ)
-      (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op K)).obj L) :=
+    AlgebraicGeometry.CohomologySupportedOn (structureSheaf Rc) ((V : Set X)ᶜ)
+      (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op K)).obj L) :=
   cohomologySupportedOn_compl_of_isZero_derivedRestrict Rc V _
     ((isZero_derivedSheafHom_of_isZero ((ringedSite Rc).over V)
       ((derivedRestrict Rc V).obj L) hK).of_iso (derivedSheafHomRestrictionIso Rc V K L))
@@ -366,9 +366,9 @@ restriction of `R𝓗om_𝒪(K, L)` to `V` a derived internal Hom out of a zero 
 and an object restricting to zero on `V` is supported on `T`. -/
 theorem cohomologySupportedOn_derivedSheafHom (T : Set X) (hT : IsClosed T)
     (K L : DerivedCategory (StructureSheafModules Rc))
-    (hK : CohomologySupportedOn (structureSheaf Rc) T K) :
-    CohomologySupportedOn (structureSheaf Rc) T
-      (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op K)).obj L) :=
+    (hK : AlgebraicGeometry.CohomologySupportedOn (structureSheaf Rc) T K) :
+    AlgebraicGeometry.CohomologySupportedOn (structureSheaf Rc) T
+      (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op K)).obj L) :=
   fun n y hy => cohomologySupportedOn_compl_derivedSheafHom Rc ⟨Tᶜ, hT.isOpen_compl⟩ K L
     (isZero_derivedRestrict_of_cohomologySupportedOn Rc _ T le_rfl K hK) n y (by simpa using hy)
 
@@ -381,9 +381,9 @@ The hypotheses are: `{x}` is closed in `X`, and the cohomology sheaves of `K` ar
 arbitrary. -/
 theorem cohomologySupportedOn_singleton_derivedSheafHom (x : X)
     (hx : IsClosed ({x} : Set X)) (K L : DerivedCategory (StructureSheafModules Rc))
-    (hK : CohomologySupportedOn (structureSheaf Rc) ({x} : Set X) K) :
-    CohomologySupportedOn (structureSheaf Rc) ({x} : Set X)
-      (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op K)).obj L) :=
+    (hK : AlgebraicGeometry.CohomologySupportedOn (structureSheaf Rc) ({x} : Set X) K) :
+    AlgebraicGeometry.CohomologySupportedOn (structureSheaf Rc) ({x} : Set X)
+      (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op K)).obj L) :=
   cohomologySupportedOn_derivedSheafHom Rc ({x} : Set X) hx K L hK
 
 /-- **The derived dual of a module supported at a closed point is supported at that point.**
@@ -400,8 +400,8 @@ theorem cohomologySupportedOn_singleton_derivedSheafHom_single (x : X)
     (hF : ∀ y : X, y ∉ ({x} : Set X) →
       IsZero (TopCat.Presheaf.stalk (X := X) F.val.presheaf y))
     (L : DerivedCategory (StructureSheafModules Rc)) :
-    CohomologySupportedOn (structureSheaf Rc) ({x} : Set X)
-      (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj
+    AlgebraicGeometry.CohomologySupportedOn (structureSheaf Rc) ({x} : Set X)
+      (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj
         (op ((DerivedCategory.singleFunctor (StructureSheafModules Rc) 0).obj F))).obj L) :=
   cohomologySupportedOn_singleton_derivedSheafHom Rc x hx _ L
     (cohomologySupportedOn_singleFunctor_obj (structureSheaf Rc) ({x} : Set X) 0 F hF)

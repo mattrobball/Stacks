@@ -66,14 +66,14 @@ variable {X : Scheme.{u}} (C : ChowSituation.{u}) (f : X ⟶ C.S) [LocallyOfFini
 
 /-- An object of the dimension layer `Coh_{≤b}(𝒪_X)` from a coherent `𝒪_X`-module and a bound on
 the delta-dimension of its support. -/
-def layerMk (b : ℤ) (M : X.Modules) [hM : M.IsCoherent]
+def layerMk (b : ℤ) (M : X.Modules) [hM : (Root.SheafOfModules.IsCoherent M)]
     (hdim : schemeDeltaDimension C ((reducedSupport M).subschemeι ≫ f) ≤ (b : EInt)) :
     CoherentModulesDimLE C f b :=
   ⟨⟨M, AlgebraicGeometry.CoherentAbelian.stacksIsCoherent_of_isCoherent hM⟩, hdim⟩
 
 /-- The underlying module of `layerMk C f b M hdim` is `M`. -/
 @[simp]
-theorem layerMk_obj_obj (b : ℤ) (M : X.Modules) [M.IsCoherent]
+theorem layerMk_obj_obj (b : ℤ) (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)]
     (hdim : schemeDeltaDimension C ((reducedSupport M).subschemeι ≫ f) ≤ (b : EInt)) :
     (layerMk C f b M hdim).obj.obj = M :=
   rfl
@@ -82,43 +82,43 @@ theorem layerMk_obj_obj (b : ℤ) (M : X.Modules) [M.IsCoherent]
 
 /-- **The support of a tensor product is contained in the support of the first factor.** -/
 theorem supp_tensorModules_subset (M L : X.Modules) :
-    SheafOfModules.supp (tensorModules M L) ⊆ SheafOfModules.supp M := by
+    SheafOfModules.supp (AlgebraicGeometry.tensorModules M L) ⊆ SheafOfModules.supp M := by
   intro y hy
   by_contra h
-  exact notMem_supp_tensorSheaf_of_notMem_supp M L h hy
+  exact AlgebraicGeometry.notMem_supp_tensorSheaf_of_notMem_supp M L h hy
 
 /-- **Tensoring does not raise the delta-dimension of the support.** A bound for `ℱ` is a bound
 for `ℱ ⊗ ℒ`, for an arbitrary `ℒ`. -/
-theorem schemeDeltaDimension_reducedSupport_tensorModules_le (M L : X.Modules) [M.IsCoherent]
-    [(tensorModules M L).IsCoherent] {b : ℤ}
+theorem schemeDeltaDimension_reducedSupport_tensorModules_le (M L : X.Modules) [(Root.SheafOfModules.IsCoherent M)]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.tensorModules M L))] {b : ℤ}
     (hM : schemeDeltaDimension C ((reducedSupport M).subschemeι ≫ f) ≤ (b : EInt)) :
-    schemeDeltaDimension C ((reducedSupport (tensorModules M L)).subschemeι ≫ f) ≤ (b : EInt) :=
+    schemeDeltaDimension C ((reducedSupport (AlgebraicGeometry.tensorModules M L)).subschemeι ≫ f) ≤ (b : EInt) :=
   schemeDeltaDimension_reducedSupport_le C f _ fun _ hx =>
     relativeDimension_le_of_mem_supp C f M hM (supp_tensorModules_subset M L hx)
 
 /-- The tensor product of a coherent module with an invertible module is coherent, at the
 `AlgebraicGeometry.tensorModules` spelling. -/
-theorem isCoherent_tensorModules_of_isInvertible (M L : X.Modules) [M.IsCoherent]
+theorem isCoherent_tensorModules_of_isInvertible (M L : X.Modules) [(Root.SheafOfModules.IsCoherent M)]
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L) :
-    (tensorModules M L).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (AlgebraicGeometry.tensorModules M L)) :=
   have : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L := hL
   AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible X M L
 
 /-- **The tensor product of a layer object with an invertible module, in the same layer.** -/
-def layerMkTensor (b : ℤ) (M : X.Modules) [M.IsCoherent] (L : X.Modules)
+def layerMkTensor (b : ℤ) (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)] (L : X.Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
     (hdim : schemeDeltaDimension C ((reducedSupport M).subschemeι ≫ f) ≤ (b : EInt)) :
     CoherentModulesDimLE C f b :=
   haveI := isCoherent_tensorModules_of_isInvertible M L hL
-  layerMk C f b (tensorModules M L)
+  layerMk C f b (AlgebraicGeometry.tensorModules M L)
     (schemeDeltaDimension_reducedSupport_tensorModules_le C f M L hdim)
 
 /-- The underlying module of `layerMkTensor C f b M L hL hdim` is `tensorModules M L`. -/
 @[simp]
-theorem layerMkTensor_obj_obj (b : ℤ) (M : X.Modules) [M.IsCoherent] (L : X.Modules)
+theorem layerMkTensor_obj_obj (b : ℤ) (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)] (L : X.Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
     (hdim : schemeDeltaDimension C ((reducedSupport M).subschemeι ≫ f) ≤ (b : EInt)) :
-    (layerMkTensor C f b M L hL hdim).obj.obj = tensorModules M L :=
+    (layerMkTensor C f b M L hL hdim).obj.obj = AlgebraicGeometry.tensorModules M L :=
   rfl
 
 end Stacks.Chow

@@ -108,7 +108,8 @@ def sourceCartesianLiftRestrictionAdjunction (U' : S.source) :
       AddCommGrpCat.{max w u₀ u₁ u₂ v₀ v₁ v₂} :=
     Stacks.Cohomology.SiteModules.site_wEqualsLocallyBijective_addCommGrp.{max u₂ v₂, v₂,
       max w u₀ u₁ u₂ v₀ v₁ v₂} (J := S.sourceTopology.over U')
-  ((sourceSliceCartesianSection_adjunction S U').sheafPushforwardAdjunction
+  (Stacks.CategoryTheory.Adjunction.sheafPushforwardAdjunction
+      (adj := sourceSliceCartesianSection_adjunction S U')
       AddCommGrpCat.{max w u₀ u₁ u₂ v₀ v₁ v₂}
       (J := S.sourceTopology.over U') (K := S.base.J.over (S.p.obj (S.u.obj U')))).comp
     ((Over.forget U').sheafAdjunctionContinuous AddCommGrpCat.{max w u₀ u₁ u₂ v₀ v₁ v₂}
@@ -126,12 +127,12 @@ injectives and carries `g^{-1} I` to an injective sheaf (Stacks 08PB,
 (`Stacks.Cohomology.subsingleton_ext_leftAdjoint_obj`) applies. -/
 theorem extAcyclic_extensionByZero_inverseImage (U' : S.source)
     (Z : Sheaf (S.base.J.over (S.p.obj (S.u.obj U'))) AddCommGrpCat.{max w u₀ u₁ u₂ v₀ v₁ v₂}) :
-    S.abelianLowerShriekAdjunction.extAcyclic
+    (CategoryTheory.Adjunction.extAcyclic S.abelianLowerShriekAdjunction
       (((sourceSliceProjection S U').sheafPushforwardContinuous
           AddCommGrpCat.{max w u₀ u₁ u₂ v₀ v₁ v₂} (S.sourceTopology.over U')
           (S.base.J.over (S.p.obj (S.u.obj U'))) ⋙
         (Over.forget U').sheafPullback AddCommGrpCat.{max w u₀ u₁ u₂ v₀ v₁ v₂}
-          (S.sourceTopology.over U') S.sourceTopology).obj Z) := by
+          (S.sourceTopology.over U') S.sourceTopology).obj Z)) := by
   intro I hI n hn
   let A := AddCommGrpCat.{max w u₀ u₁ u₂ v₀ v₁ v₂}
   have : ∀ V : S.base.C, HasSheafify (S.base.J.over V) A := fun V =>
@@ -199,11 +200,11 @@ abelian sheaf `I` on `C` and every `n ≥ 1`: by `toSheafExtensionByZeroUnitIso`
 extension by zero of an inverse image from the base slice, where
 `extAcyclic_extensionByZero_inverseImage` applies. -/
 theorem extAcyclic_toSheaf_extensionByZeroUnit (U' : S.source) :
-    S.abelianLowerShriekAdjunction.extAcyclic
+    (CategoryTheory.Adjunction.extAcyclic S.abelianLowerShriekAdjunction
       ((SheafOfModules.toSheaf.{max w u₀ u₁ u₂ v₀ v₁ v₂} S.sourceModuleRing).obj
-        (Cohomology.DerivedLowerShriek.extensionByZeroUnit S.sourceModuleRing U')) :=
-  S.abelianLowerShriekAdjunction.extAcyclic_of_iso (S.toSheafExtensionByZeroUnitIso U').symm
-    (S.extAcyclic_extensionByZero_inverseImage U' _)
+        (Cohomology.DerivedLowerShriek.extensionByZeroUnit S.sourceModuleRing U'))) :=
+  (CategoryTheory.Adjunction.extAcyclic_of_iso S.abelianLowerShriekAdjunction (S.toSheafExtensionByZeroUnitIso U').symm
+    (S.extAcyclic_extensionByZero_inverseImage U' _))
 
 end ExtensionByZeroUnit
 
@@ -307,7 +308,7 @@ commutes with direct sums (`SheafOfModules.preservesColimitsOfShape_toSheaf`), a
 theorem extAcyclic_toSheaf_of_isSumOfExtensionByZeroUnits
     (M : SheafOfModules.{max w u₀ u₁ u₂ v₀ v₁ v₂} S.sourceModuleRing)
     (hM : Cohomology.DerivedLowerShriek.IsSumOfExtensionByZeroUnits S.sourceModuleRing M) :
-    S.abelianLowerShriekAdjunction.extAcyclic (S.sourceModuleForget.obj M) := by
+    (CategoryTheory.Adjunction.extAcyclic S.abelianLowerShriekAdjunction (S.sourceModuleForget.obj M)) := by
   obtain ⟨ι, U, ⟨eM⟩⟩ := hM
   let A := AddCommGrpCat.{max w u₀ u₁ u₂ v₀ v₁ v₂}
   let Y : ι → SheafOfModules.{max w u₀ u₁ u₂ v₀ v₁ v₂} S.sourceModuleRing := fun i =>
@@ -320,10 +321,10 @@ theorem extAcyclic_toSheaf_of_isSumOfExtensionByZeroUnits
     AddCommGrpCat.hasColimitsOfShape
   have : PreservesColimitsOfShape (Discrete ι) S.sourceModuleForget :=
     SheafOfModules.preservesColimitsOfShape_toSheaf _
-  exact S.abelianLowerShriekAdjunction.extAcyclic_of_iso
+  exact (CategoryTheory.Adjunction.extAcyclic_of_iso S.abelianLowerShriekAdjunction
     ((PreservesCoproduct.iso S.sourceModuleForget Y).symm ≪≫ S.sourceModuleForget.mapIso eM)
-    (S.abelianLowerShriekAdjunction.extAcyclic_coproduct X fun i =>
-      S.extAcyclic_toSheaf_extensionByZeroUnit (U i))
+    ((CategoryTheory.Adjunction.extAcyclic_coproduct S.abelianLowerShriekAdjunction X) fun i =>
+      S.extAcyclic_toSheaf_extensionByZeroUnit (U i)))
 
 /-- **The acyclicity statement of Stacks 07AC for `g_!` on sheaves of modules, in Situation
 08PA.** Lower shriek along the 1-morphism of fibred categories carries every bounded above
@@ -344,7 +345,7 @@ theorem moduleLowerShriekAcyclic : S.ModuleLowerShriekAcyclic := by
     (CochainComplex.isStrictlyLE_mapHomologicalComplex_obj_iff L S.sourceModuleForget a).2 hLE
   have hK : K.Acyclic :=
     (HomologicalComplex.acyclic_map_iff_of_preservesHomology L S.sourceModuleForget).2 hLac
-  have hA := S.abelianLowerShriekAdjunction.map_acyclic_of_extAcyclic K a hK
+  have hA := (CategoryTheory.Adjunction.map_acyclic_of_extAcyclic S.abelianLowerShriekAdjunction K a hK)
     fun n => S.extAcyclic_toSheaf_of_isSumOfExtensionByZeroUnits (L.X n) (hLP n)
   let e := (NatIso.mapHomologicalComplex S.moduleLowerShriekForgetIsoInherited
     (ComplexShape.up ℤ)).app L

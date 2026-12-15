@@ -36,23 +36,23 @@ the situation assembled from all of them is
 @[expose] public section
 
 add_to_stacks 0F0H "`𝒜'_X` is a weak Serre subcategory"
-  AlgebraicGeometry.fppfEtaleWeakSerre_isWeakSerreClass
+  Stacks.AlgebraicGeometry.fppfEtaleWeakSerre_isWeakSerreClass
 
-add_to_stacks 0F0H "property (0EZ4) of Situation 0EZ3" AlgebraicGeometry.fppfEtaleFinite_baseChange
+add_to_stacks 0F0H "property (0EZ4) of Situation 0EZ3" Stacks.AlgebraicGeometry.fppfEtaleFinite_baseChange
 
 add_to_stacks 0F0H "property (0EZ5) of Situation 0EZ3"
-  AlgebraicGeometry.fppfEtaleWeakSerre_overMapPullback
+  Stacks.AlgebraicGeometry.fppfEtaleWeakSerre_overMapPullback
 
 add_to_stacks 0F0H "property (0EZ6) of Situation 0EZ3"
-  AlgebraicGeometry.fppfEtaleWeakSerre_isSheaf_fppf
+  Stacks.AlgebraicGeometry.fppfEtaleWeakSerre_isSheaf_fppf
 
 add_to_stacks 0F0H "property (0EZ7) of Situation 0EZ3"
-  AlgebraicGeometry.fppfEtaleWeakSerre_rightDerived_of_finite
+  Stacks.AlgebraicGeometry.fppfEtaleWeakSerre_rightDerived_of_finite
 
 add_to_stacks 0F0H "property (0EZ8) of Situation 0EZ3"
-  AlgebraicGeometry.fppfCovering_refinement_etale_finite
+  Stacks.AlgebraicGeometry.fppfCovering_refinement_etale_finite
 
 add_to_stacks 0F0H "the full statement: Situation 0EZ3 with properties (0EZ4)-(0EZ8)"
-  AlgebraicGeometry.fppfEtaleCohomologyComparison
+  Stacks.AlgebraicGeometry.fppfEtaleCohomologyComparison
 
 end

@@ -51,15 +51,17 @@ then arithmetic in the ring `K₀(Vect(X))`:
 * [Stacks Project, Tag 0FDK](https://stacks.math.columbia.edu/tag/0FDK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.FiniteLocallyFree TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.FiniteLocallyFree _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.VectorBundleKZero
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- A module finite locally free in the sense of `Stacks.FiniteLocallyFree.IsFiniteLocallyFree`
 is finite locally free in the sense of `AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree`. -/
@@ -142,10 +144,10 @@ theorem classOf_sym_shortExact_of_isFiniteLocallyFree {E F G : X.Modules}
         classOf X (Scheme.Modules.tensorObjRingedSpace X E G) +
           classOf X (secondSymmetricPower X G) := by
   let J := Opens.grothendieckTopology (X : TopCat)
-  have : Mono (C := SheafOfModules.{u} (Sheaf.toRingCat J X.sheaf)) f := hmono
-  have : Epi (C := SheafOfModules.{u} (Sheaf.toRingCat J X.sheaf)) g := hepi
+  have : Mono (C := SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J X.sheaf)) f := hmono
+  have : Epi (C := SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J X.sheaf)) g := hepi
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      (R := Sheaf.toRingCat J X.sheaf) G := isFiniteLocallyFree_toSheaf hG
+      (R := CategoryTheory.Sheaf.toRingCat J X.sheaf) G := isFiniteLocallyFree_toSheaf hG
   let AE := SheafOfModules.algebras J E
   let AF := SheafOfModules.algebras J F
   let AG := SheafOfModules.algebras J G
@@ -240,3 +242,4 @@ theorem SquarePowersData.of_classOf_sym_tensor
 end AlgebraicGeometry.VectorBundleKZero
 
 end
+end Stacks

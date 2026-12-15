@@ -45,15 +45,17 @@ with the quasi-compactness of algebraic spaces.
   algebraic space exactly when it is a quasi-compact algebraic space.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The implication (1) ⇒ (2) -/
 
@@ -88,19 +90,19 @@ theorem hasFiniteFormalAtlas_of_isQuasiCompactSpaceULift_of_isReduction
     (hasPropertyULift_flat_of_isEtale B S hS _ hrep hetale')
     (hasPropertyULift_locallyOfFinitePresentation_of_isEtale B S hS _ hrep hetale')
   refine (hasPropertyULift_isSurjectiveULift_iff
-    (Sigma.desc fun j : {j : I // j ∈ t} ↦ f j.val).hom hrep).mpr fun p ↦ ?_
+    (Limits.Sigma.desc fun j : {j : I // j ∈ t} ↦ f j.val).hom hrep).mpr fun p ↦ ?_
   obtain ⟨j, hjt, z, hz⟩ := ht p
   have hι : (Sigma.ι (fun j : {j : I // j ∈ t} ↦ Xi j.val) ⟨j, hjt⟩).hom ≫
-      (Sigma.desc fun j : {j : I // j ∈ t} ↦ f j.val).hom = (f j).hom := by
+      (Limits.Sigma.desc fun j : {j : I // j ∈ t} ↦ f j.val).hom = (f j).hom := by
     have hcomp : (Sigma.ι (fun j : {j : I // j ∈ t} ↦ Xi j.val) ⟨j, hjt⟩ ≫
-        Sigma.desc fun j : {j : I // j ∈ t} ↦ f j.val).hom = (f j).hom := by
+        Limits.Sigma.desc fun j : {j : I // j ∈ t} ↦ f j.val).hom = (f j).hom := by
       rw [Sigma.ι_comp_desc]
     exact hcomp
   refine ⟨Space.pointsMapULift.{u + 1} B S hS (Xi j).obj
     (Sigma.ι (fun j : {j : I // j ∈ t} ↦ Xi j.val) ⟨j, hjt⟩).hom z, ?_⟩
   refine ((Space.pointsMapULift_comp_apply B S hS
     (Sigma.ι (fun j : {j : I // j ∈ t} ↦ Xi j.val) ⟨j, hjt⟩).hom
-    (Sigma.desc fun j : {j : I // j ∈ t} ↦ f j.val).hom z).symm.trans ?_)
+    (Limits.Sigma.desc fun j : {j : I // j ∈ t} ↦ f j.val).hom z).symm.trans ?_)
   rw [hι]
   exact hz
 
@@ -207,7 +209,7 @@ theorem quasiCompactSpaceAgreesOnAlgebraicSpaces :
     let c : Z ⟶ W := ObjectProperty.homMk a
     have hZaff : IsAffineFormalAlgebraicSpace B S hS Z :=
       isAffineFormalAlgebraicSpace_of_iso B S hS
-        ((Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)).app U)
+        ((CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)).app U)
         (isAffineFormalAlgebraicSpace_sheafifiedYoneda' B S hS U hUaff)
     have hcrep : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS c.hom :=
       SetTheoreticDescent.isRepresentableByAlgebraicSpacesULift_point_of_isAlgebraicSpace
@@ -225,10 +227,10 @@ theorem quasiCompactSpaceAgreesOnAlgebraicSpaces :
       isLocallySurjective_of_surjective_flat B S hS c.hom hcrep hcsurj
         (hasPropertyULift_flat_of_isEtale B S hS c.hom hcrep hcet)
         (hasPropertyULift_locallyOfFinitePresentation_of_isEtale B S hS c.hom hcrep hcet)
-    have hone : Sheaf.IsLocallySurjective (Sigma.desc (fun _ : PUnit.{u + 2} ↦ c)) := by
+    have hone : Sheaf.IsLocallySurjective (Limits.Sigma.desc (fun _ : PUnit.{u + 2} ↦ c)) := by
       have hc : Epi c := (Sheaf.isLocallySurjective_iff_epi c).mp hls
       have hcomp : Epi (Sigma.ι (fun _ : PUnit.{u + 2} ↦ Z) PUnit.unit ≫
-          Sigma.desc (fun _ : PUnit.{u + 2} ↦ c)) := by
+          Limits.Sigma.desc (fun _ : PUnit.{u + 2} ↦ c)) := by
         rw [Sigma.ι_comp_desc]
         exact hc
       exact (Sheaf.isLocallySurjective_iff_epi _).mpr
@@ -249,3 +251,4 @@ conditions (1) and (2), with no hypothesis standing for a step of the proof of S
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

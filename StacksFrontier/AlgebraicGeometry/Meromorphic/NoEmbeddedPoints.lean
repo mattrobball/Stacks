@@ -29,16 +29,18 @@ points, both sets of points are exactly the generic points of the irreducible co
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On a locally Noetherian scheme without embedded points the associated points are exactly the
 generic points of the irreducible components. -/
-theorem schemeAssociatedPoints_eq_genericPoints_of_hasNoEmbeddedPoints (X : Scheme.{u})
-    [IsLocallyNoetherian X] (hX : HasNoEmbeddedPoints X) :
+theorem schemeAssociatedPoints_eq_genericPoints_of_hasNoEmbeddedPoints (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian X] (hX : HasNoEmbeddedPoints X) :
     Stacks.Divisors.schemeAssociatedPoints X = genericPoints X := by
   refine subset_antisymm (fun x hx => ?_) fun x hx =>
     mem_schemeAssociatedPoints_of_isGenericPoint_irreducibleComponent X hx rfl
@@ -53,10 +55,11 @@ theorem schemeAssociatedPoints_eq_genericPoints_of_hasNoEmbeddedPoints (X : Sche
 
 /-- On a locally Noetherian scheme without embedded points the weakly associated points are
 exactly the generic points of the irreducible components. -/
-theorem schemeWeaklyAssociatedPoints_eq_genericPoints_of_hasNoEmbeddedPoints (X : Scheme.{u})
-    [IsLocallyNoetherian X] (hX : HasNoEmbeddedPoints X) :
+theorem schemeWeaklyAssociatedPoints_eq_genericPoints_of_hasNoEmbeddedPoints (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian X] (hX : HasNoEmbeddedPoints X) :
     Stacks.Divisors.schemeWeaklyAssociatedPoints X = genericPoints X :=
   (associatedPoints_eq_weaklyAssociatedPoints X (SheafOfModules.unit X.ringCatSheaf)).symm.trans
     (schemeAssociatedPoints_eq_genericPoints_of_hasNoEmbeddedPoints X hX)
 
 end AlgebraicGeometry
+end Stacks

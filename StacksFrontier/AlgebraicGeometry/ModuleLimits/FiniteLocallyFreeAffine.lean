@@ -199,7 +199,7 @@ end AffineDiagram
 
 section IndexHomUniverse
 
-open CategoryTheory.Functor CategoryTheory.Functor.FullImage
+open _root_.CategoryTheory.Functor CategoryTheory.Functor.FullImage
 
 variable {I : Type u} [Category.{v} I] [IsCofiltered I] (D : I ⥤ Scheme.{u})
   [∀ i, IsAffine (D.obj i)] (c : Cone D)
@@ -214,13 +214,13 @@ theorem exists_isFiniteLocallyFree_pullback_of_isLimit' (hc : IsLimit c) (i : I)
       ((Scheme.Modules.pullback (c.π.app i)).obj Eᵢ)) :
     ∃ (j : I) (e : j ⟶ i), SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       ((Scheme.Modules.pullback (D.map e)).obj Eᵢ) := by
-  have haff : ∀ j : FullImage D, IsAffine ((ι D).obj j) := fun j =>
+  have haff : ∀ j : CategoryTheory.Functor.FullImage D, IsAffine ((ι D).obj j) := fun j =>
     inferInstanceAs (IsAffine (D.obj j.as))
   have hfp2 : SheafOfModules.IsFinitePresentation
-      (R := ((ι D).obj (⟨i⟩ : FullImage D)).ringCatSheaf) Eᵢ := ‹_›
+      (R := ((ι D).obj (⟨i⟩ : CategoryTheory.Functor.FullImage D)).ringCatSheaf) Eᵢ := ‹_›
   obtain ⟨j, gm, hj⟩ := exists_isFiniteLocallyFree_pullback_of_isLimit (ι D) (cone D c)
     (isLimitCone D hc) ⟨i⟩ Eᵢ hflf
-  refine ⟨j.as, hom D gm, ?_⟩
+  refine ⟨j.as, CategoryTheory.Functor.FullImage.hom D gm, ?_⟩
   rwa [map_hom D gm]
 
 end IndexHomUniverse

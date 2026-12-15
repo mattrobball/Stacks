@@ -56,7 +56,8 @@ with a single module universe common to all of them.
 * [The Stacks Project, Lemma 15.85.5 (0DHW)](https://stacks.math.columbia.edu/tag/0DHW)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open scoped TensorProduct
 
 namespace PseudoCoherence
@@ -190,3 +191,4 @@ theorem derivedExtensionScalars_isRelativelyPerfect
       (asIso (cmp.app K)) hbase
 
 end PseudoCoherence
+end Stacks

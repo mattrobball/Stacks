@@ -47,17 +47,19 @@ the dimension of the stack — hold with no finiteness assumption on the value t
 * [Stacks Project, Tag 0DRG](https://stacks.math.columbia.edu/tag/0DRG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **A morphism of algebraic spaces locally of finite type has a natural-number relative
@@ -67,7 +69,7 @@ theorem exists_hasRelativeDimensionAt_natCast (hF : IsAlgebraicSpace B S hS F)
     (x : points B S hS F) :
     ∃ d : ℕ, HasRelativeDimensionAt (d : ℕ∞) B S hS f x := by
   obtain ⟨c⟩ := exists_etaleChartAtPoint B S hS hF hG f x
-  have hft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h) :=
+  have hft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h) :=
     hf c.U c.V c.a c.b c.h c.a_etale c.b_etale c.comm
   obtain ⟨n, hn⟩ := exists_topologicalKrullDimAt_fiber_eq_nat
     ((BigFppfOver.toScheme B S hS).map c.h) (c.sourcePoint B S hS)
@@ -80,7 +82,7 @@ end Space
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The relative dimension of Stacks 0DRG is a natural number.** For a 1-morphism
 `f : T ⟶ 𝒳` locally of finite type from an algebraic space to an algebraic stack and a point
@@ -107,11 +109,11 @@ theorem exists_relativeDimensionAt_eq_natCast
   have hgft : Space.IsLocallyOfFiniteType B S hS
       (representingMap B S hS (fieldFibreSquare B S hS f.hom p).pt
         (schemeFibredCategory B S hS p.base) W (yoneda.obj p.base) eW
-        (PresheafOfCategories.sliceElementsEquivalenceOver p.base)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver p.base)
         (fieldFibreSquare B S hS f.hom p).snd) :=
     isLocallyOfFiniteType_representingMap_fieldFibreSquare_snd.{u, w} B S hS f hf p
       W (yoneda.obj p.base) hW (isAlgebraicSpace_yoneda B S hS p.base) eW
-      (PresheafOfCategories.sliceElementsEquivalenceOver p.base)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver p.base)
   obtain ⟨d, hd⟩ := Space.exists_hasRelativeDimensionAt_natCast B S hS hW
     (isAlgebraicSpace_yoneda B S hS p.base) _ hgft x
   refine ⟨d, ?_⟩
@@ -187,3 +189,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

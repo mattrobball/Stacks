@@ -24,15 +24,17 @@ computation of the map of ideals of a morphism of deformations in the proof of
 * [Stacks Project, Tag 0D1K](https://stacks.math.columbia.edu/tag/0D1K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Deformation Deformation.Artin
+open _root_.CategoryTheory Deformation Deformation.Artin
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Range
 
@@ -44,23 +46,23 @@ theorem ModuleCat.eqToHom_ideal_val {R : Type u} [CommRing R] {I J : Ideal R} (h
 
 variable {T T' : BigFppfOver B S hS} (j : T ⟶ T')
   (hj : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j))
-  (hψ : Function.Surjective (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom)
-  (hsq : RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom ^ 2 = ⊥)
+  (hψ : Function.Surjective (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom)
+  (hsq : RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom ^ 2 = ⊥)
 
 /-- `R ⊗_{R'} I ≅ I` sends `1 ⊗ c` to `c`. -/
 theorem rangeConormalBaseModuleIso_hom_unit
     (c : closedSubspaceBaseIdeal B S hS (rangeSubspace B S hS j hj)) :
-    (show RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom from
+    (show RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom from
       (rangeConormalBaseModuleIso B S hS j hj hψ hsq).hom.hom
         (((ModuleCat.extendRestrictScalarsAdj.{u, u, u}
-          (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).unit.app
+          (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).unit.app
           (ModuleCat.of _ (closedSubspaceBaseIdeal B S hS (rangeSubspace B S hS j hj)))).hom
               c)).val =
       c.val := by
   have : Fact (Function.Surjective
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom) := ⟨hψ⟩
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom) := ⟨hψ⟩
   let adj := ModuleCat.extendRestrictScalarsAdj.{u, u, u}
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom
   let g := (eqToIso (congrArg (fun I : Ideal (baseRing B S hS T') => ModuleCat.of _ I)
         (closedSubspaceBaseIdeal_rangeSubspace B S hS j hj)) ≪≫
       (RingHom.restrictScalarsSquareZeroKerIso _ hψ hsq).symm).hom
@@ -71,25 +73,25 @@ theorem rangeConormalBaseModuleIso_hom_unit
   change (show RingHom.ker _ from (adj.counit.app _).hom
     (((ModuleCat.extendScalars.{u, u, u} _).map g).hom ((adj.unit.app _).hom c))).val = c.val
   refine (congrArg (fun z => (show RingHom.ker
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom from
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom from
       (adj.counit.app (RingHom.squareZeroKer _ hψ hsq)).hom z).val) hn.symm).trans ?_
   refine (congrArg (fun z => (show RingHom.ker
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom from z).val) ht).trans ?_
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom from z).val) ht).trans ?_
   exact ModuleCat.eqToHom_ideal_val (closedSubspaceBaseIdeal_rangeSubspace B S hS j hj) c
 
 /-- `I ≅ R ⊗_{R'} I` sends `c` to `1 ⊗ c`. -/
 theorem rangeConormalBaseModuleIso_inv_apply (b : RingHom.squareZeroKer _ hψ hsq) :
     (rangeConormalBaseModuleIso B S hS j hj hψ hsq).inv.hom b =
       ((ModuleCat.extendRestrictScalarsAdj.{u, u, u}
-          (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).unit.app
+          (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).unit.app
           (ModuleCat.of _ (closedSubspaceBaseIdeal B S hS (rangeSubspace B S hS j hj)))).hom
-        ⟨(b : RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).val,
+        ⟨(b : RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).val,
           by rw [closedSubspaceBaseIdeal_rangeSubspace]; exact b.property⟩ := by
   have h : (rangeConormalBaseModuleIso B S hS j hj hψ hsq).hom.hom
       (((ModuleCat.extendRestrictScalarsAdj.{u, u, u}
-          (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).unit.app
+          (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).unit.app
           (ModuleCat.of _ (closedSubspaceBaseIdeal B S hS (rangeSubspace B S hS j hj)))).hom
-        ⟨(b : RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).val,
+        ⟨(b : RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).val,
           by rw [closedSubspaceBaseIdeal_rangeSubspace]; exact b.property⟩) = b :=
     Subtype.ext (rangeConormalBaseModuleIso_hom_unit B S hS j hj hψ hsq _)
   exact (congrArg (rangeConormalBaseModuleIso B S hS j hj hψ hsq).inv.hom h.symm).trans
@@ -97,10 +99,10 @@ theorem rangeConormalBaseModuleIso_inv_apply (b : RingHom.squareZeroKer _ hψ hs
 
 end Range
 
-variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S}
+variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S}
   {y₀ : CartesianProperFlatSpaces B S hS}
   {hy₀ : (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj y₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
   (x : DeformationObject iΛ (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion) y₀ hy₀)
   (hsq : RingHom.ker (residueMap x.algebra) ^ 2 = ⊥)
 
@@ -158,3 +160,4 @@ theorem baseRingTensorSection_deformationBaseExtensionLinearIdealIso_inv
 end AlgebraicGeometry.Space
 
 end
+end Stacks

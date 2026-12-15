@@ -37,9 +37,10 @@ the deformation category of a fixed scheme over `k` is a deformation category.
 * [Stacks Project, Tag 0DY8](https://stacks.math.columbia.edu/tag/0DY8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -83,8 +84,8 @@ def flatSchemeFamilySpecialFiber (X : Over (Spec (.of k))) :
     have : Subsingleton (baseSpec (residueFieldBase Λ k)) := by
       change Subsingleton (Spec (.of k))
       infer_instance
-    have : IsIntegral (baseSpec (residueFieldBase Λ k)) := by
-      change IsIntegral (Spec (.of k))
+    have : AlgebraicGeometry.IsIntegral (baseSpec (residueFieldBase Λ k)) := by
+      change AlgebraicGeometry.IsIntegral (Spec (.of k))
       infer_instance
     infer_instance
 
@@ -249,3 +250,4 @@ theorem isDeformationCategory_schemeDeformationCategoryProjection
 end Deformation.Examples
 
 end
+end Stacks

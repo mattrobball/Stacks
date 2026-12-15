@@ -413,7 +413,7 @@ private theorem appLE_top_comp_appTop {Z W V : Scheme.{u}} (f : Z ⟶ W) (g : W 
 factors through `Spec 𝒪_{Y,y} ⟶ Y`. -/
 public theorem top_le_preimage_infinitesimalBase (y : Y) (n : ℕ) (U : Y.Opens) (hy : y ∈ U) :
     (⊤ : (Spec (stalkQuotient y n)).Opens) ≤ infinitesimalBase y n ⁻¹ᵁ U :=
-  fun p _ => le_preimage_fromSpecStalk_of_mem y U hy (x := (Spec.map (toStalkQuotient y n)).base p)
+  fun p _ => AlgebraicGeometry.le_preimage_fromSpecStalk_of_mem y U hy (x := (Spec.map (toStalkQuotient y n)).base p)
     trivial
 
 /-- Restricting a function from `f ⁻¹ U` to `f ⁻¹ V` and then to `X_n` is restricting it to `X_n`
@@ -470,8 +470,8 @@ public theorem germ_comp_toStalkQuotient_comp_ΓSpecIso_inv (y : Y) (n : ℕ) (U
         (Scheme.ΓSpecIso (stalkQuotient y n)).inv =
       (infinitesimalBase y n).appLE U ⊤ (top_le_preimage_infinitesimalBase y n U hy) := by
   have hg : Y.presheaf.germ U y hy ≫ (Scheme.ΓSpecIso (Y.presheaf.stalk y)).inv =
-      (Y.fromSpecStalk y).appLE U ⊤ (le_preimage_fromSpecStalk_of_mem y U hy) := by
-    rw [← fromSpecStalk_appLE_germ Y U y hy (le_preimage_fromSpecStalk_of_mem y U hy),
+      (Y.fromSpecStalk y).appLE U ⊤ (AlgebraicGeometry.le_preimage_fromSpecStalk_of_mem y U hy) := by
+    rw [← AlgebraicGeometry.fromSpecStalk_appLE_germ Y U y hy (AlgebraicGeometry.le_preimage_fromSpecStalk_of_mem y U hy),
       Category.assoc, Iso.hom_inv_id, Category.comp_id]
   rw [Scheme.ΓSpecIso_inv_naturality, ← Category.assoc, hg, appLE_top_comp_appTop]
   exact appLE_congr_hom rfl U ⊤ _ _

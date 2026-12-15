@@ -27,9 +27,10 @@ can have nonzero first cohomology on a quasi-compact open.
 * [Stacks Project, Tag 08DB](https://stacks.math.columbia.edu/tag/08DB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -81,3 +82,4 @@ theorem exists_injective_quasicoherentSections_rightDerived_ne_cohomology :
 end AlgebraicGeometry
 
 end
+end Stacks

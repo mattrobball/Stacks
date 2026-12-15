@@ -71,9 +71,10 @@ subfunctors.
 This is part of `StacksFrontier.AlgebraicGeometry.Spaces.OverFields.PurelyTranscendentalDescent`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -84,16 +85,16 @@ namespace PurelyTranscendentalDescent
 private theorem isRepresentable_relocalizeRestrict
     {C : Type v} [Category.{u} C] {S T : C} (f : S ⟶ T)
     [HasPullbacksAlong f] (F : (Over T)ᵒᵖ ⥤ Type u) [F.IsRepresentable] :
-    ((OverShriek.relocalizeRestrict f).obj F).IsRepresentable :=
+    ((CategoryTheory.OverShriek.relocalizeRestrict f).obj F).IsRepresentable :=
   Functor.IsRepresentable.mk'
     (((Over.mapPullbackAdj f).compYonedaIso.app F.reprX) ≪≫
-      (OverShriek.relocalizeRestrict f).mapIso F.reprW)
+      (CategoryTheory.OverShriek.relocalizeRestrict f).mapIso F.reprW)
 
 private noncomputable def relocalizeRestrictCompIso
     {C : Type v} [Category.{u} C] {S T U : C} (f : S ⟶ T) (g : T ⟶ U)
     (F : (Over U)ᵒᵖ ⥤ Type u) :
-    (OverShriek.relocalizeRestrict f).obj ((OverShriek.relocalizeRestrict g).obj F) ≅
-      (OverShriek.relocalizeRestrict (f ≫ g)).obj F :=
+    (CategoryTheory.OverShriek.relocalizeRestrict f).obj ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F) ≅
+      (CategoryTheory.OverShriek.relocalizeRestrict (f ≫ g)).obj F :=
   (Functor.associator (Over.map f).op (Over.map g).op F).symm ≪≫
     Functor.isoWhiskerRight
       ((Functor.opComp (Over.map f) (Over.map g)).symm ≪≫
@@ -103,10 +104,10 @@ private theorem isRepresentable_of_relocalizeRestrict_of_section
     {C : Type v} [Category.{u} C] [HasPullbacks C]
     {S T : C} (f : S ⟶ T) (s : T ⟶ S) (hs : s ≫ f = 𝟙 T)
     (F : (Over T)ᵒᵖ ⥤ Type u)
-    (hF : ((OverShriek.relocalizeRestrict f).obj F).IsRepresentable) :
+    (hF : ((CategoryTheory.OverShriek.relocalizeRestrict f).obj F).IsRepresentable) :
     F.IsRepresentable := by
   have := isRepresentable_relocalizeRestrict s
-    ((OverShriek.relocalizeRestrict f).obj F)
+    ((CategoryTheory.OverShriek.relocalizeRestrict f).obj F)
   have h := isRepresentable_of_natIso _ (relocalizeRestrictCompIso s f F)
   rw [hs] at h
   change ((Over.map (𝟙 T)).op ⋙ F).IsRepresentable at h
@@ -129,7 +130,7 @@ private theorem isRepresentable_of_baseChange_of_algHom
     (B : AlgebraicGeometry.BigFppfSite.{u})
     (hk : B.Contains (Spec (.of k))) (hA : B.Contains (Spec (.of A)))
     (F : (AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
-    (hbase : ((OverShriek.relocalizeRestrict
+    (hbase : ((CategoryTheory.OverShriek.relocalizeRestrict
       (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap k A))) :
         B.obj hA ⟶ B.obj hk)).obj F).IsRepresentable)
     (φ : A →ₐ[k] k) : F.IsRepresentable := by
@@ -151,18 +152,18 @@ private theorem isRepresentable_baseChange_of_algHom
     (hk : B.Contains (Spec (.of k))) (hA : B.Contains (Spec (.of A)))
     (hL : B.Contains (Spec (.of L)))
     (F : (AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
-    (hbase : ((OverShriek.relocalizeRestrict
+    (hbase : ((CategoryTheory.OverShriek.relocalizeRestrict
       (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap k A))) :
         B.obj hA ⟶ B.obj hk)).obj F).IsRepresentable)
     (φ : A →ₐ[k] L) :
-    ((OverShriek.relocalizeRestrict
+    ((CategoryTheory.OverShriek.relocalizeRestrict
       (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap k L))) :
         B.obj hL ⟶ B.obj hk)).obj F).IsRepresentable := by
   let f : B.obj hA ⟶ B.obj hk :=
     ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap k A)))
   let g : B.obj hL ⟶ B.obj hA :=
     ObjectProperty.homMk (Spec.map (CommRingCat.ofHom φ.toRingHom))
-  have := isRepresentable_relocalizeRestrict g ((OverShriek.relocalizeRestrict f).obj F)
+  have := isRepresentable_relocalizeRestrict g ((CategoryTheory.OverShriek.relocalizeRestrict f).obj F)
   have h := isRepresentable_of_natIso _ (relocalizeRestrictCompIso g f F)
   have hgf : g ≫ f = ObjectProperty.homMk
       (Spec.map (CommRingCat.ofHom (algebraMap k L))) := by
@@ -189,15 +190,15 @@ private theorem mapIso_inv_hom_apply
 noncomputable def relocalizeRestrictIsoProduct
     {C : Type (u + 1)} [Category.{u} C] {S S' : C} (f : S ⟶ S')
     (F' : (Over S')ᵒᵖ ⥤ Type u) :
-    (OverShriek.relocalizePresheafFunctor f).obj ((Over.map f).op ⋙ F') ≅
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor f).obj ((Over.map f).op ⋙ F') ≅
       yoneda.obj (Over.mk f) ⨯ F' := by
   classical
   let H := yoneda.obj (Over.mk f)
   let P := FunctorToTypes.prod H F'
-  let e : (OverShriek.relocalizePresheafFunctor f).obj ((Over.map f).op ⋙ F') ≅ P := by
+  let e : (CategoryTheory.OverShriek.relocalizePresheafFunctor f).obj ((Over.map f).op ⋙ F') ≅ P := by
     refine NatIso.ofComponents (fun W => ?_) ?_
     · let eW :
-          ((OverShriek.relocalizePresheafFunctor f).obj ((Over.map f).op ⋙ F')).obj W ≃
+          ((CategoryTheory.OverShriek.relocalizePresheafFunctor f).obj ((Over.map f).op ⋙ F')).obj W ≃
             P.obj W :=
         Equiv.mk (fun p =>
             let ψ := p.val.1
@@ -491,7 +492,7 @@ theorem isRepresentable_of_fg_baseChange_of_infinite
     (B : AlgebraicGeometry.BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
     (A : Subalgebra k K) (hA : A.FG) (hAspec : B.Contains (Spec (.of A)))
     (F : (AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
-    (hbase : ((OverShriek.relocalizeRestrict
+    (hbase : ((CategoryTheory.OverShriek.relocalizeRestrict
       (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap k A))) :
         B.obj hAspec ⟶ B.obj hk)).obj F).IsRepresentable) : F.IsRepresentable := by
   obtain ⟨φ⟩ := exists_algHom_fg_subalgebra_of_infinite A hA
@@ -565,14 +566,14 @@ private theorem exists_finiteGalois_baseChange_of_fg_baseChange
     (B : AlgebraicGeometry.BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
     (A : Subalgebra k K) (hA : A.FG) (hAspec : B.Contains (Spec (.of A)))
     (F : (AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
-    (hbase : ((OverShriek.relocalizeRestrict
+    (hbase : ((CategoryTheory.OverShriek.relocalizeRestrict
       (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap k A))) :
         B.obj hAspec ⟶ B.obj hk)).obj F).IsRepresentable)
     (d : ℕ) (hd : 0 < d) :
     ∃ (L : Type u) (_ : Field L) (_ : Finite L) (_ : Algebra k L)
       (_ : IsGalois k L) (hL : B.Contains (Spec (.of L))),
       Module.finrank k L ≠ 0 ∧ Nat.Coprime (Module.finrank k L) d ∧
-      ((OverShriek.relocalizeRestrict
+      ((CategoryTheory.OverShriek.relocalizeRestrict
         (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap k L))) :
           B.obj hL ⟶ B.obj hk)).obj F).IsRepresentable := by
   obtain ⟨L, hL, hLf, hLa, hLg, hdim, hcop, ⟨φ⟩⟩ :=
@@ -598,13 +599,13 @@ theorem exists_finiteGalois_baseChange_with_isField_tensorProduct
     (B : AlgebraicGeometry.BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
     (A : Subalgebra k K) (hA : A.FG) (hAspec : B.Contains (Spec (.of A)))
     (F : (AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
-    (hbase : ((OverShriek.relocalizeRestrict
+    (hbase : ((CategoryTheory.OverShriek.relocalizeRestrict
       (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap k A))) :
         B.obj hAspec ⟶ B.obj hk)).obj F).IsRepresentable) :
     ∃ (L : Type u) (_ : Field L) (_ : Finite L) (_ : Algebra k L)
       (_ : IsGalois k L) (hL : B.Contains (Spec (.of L))),
       IsField (TensorProduct k κ L) ∧
-      ((OverShriek.relocalizeRestrict
+      ((CategoryTheory.OverShriek.relocalizeRestrict
         (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap k L))) :
           B.obj hL ⟶ B.obj hk)).obj F).IsRepresentable := by
   obtain ⟨L, hL, hLf, hLa, hLg, hLspec, hdim, hcop, hrep⟩ :=
@@ -623,7 +624,7 @@ private lemma over_hom_heq_of_left_eq
 private noncomputable def relocalizedYonedaRepresentableBy
     {C : Type v} [Category.{u} C] {S S' : C}
     (g : S ⟶ S') (U : Over S) :
-    ((OverShriek.relocalizePresheafFunctor g).obj (yoneda.obj U)).RepresentableBy
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj (yoneda.obj U)).RepresentableBy
       (Over.mk (U.hom ≫ g)) := by
   refine ⟨?_, ?_⟩
   · intro W
@@ -665,19 +666,19 @@ private noncomputable def relocalizedYonedaRepresentableBy
 private theorem isRepresentable_relocalizePresheafFunctor
     {C : Type v} [Category.{u} C] {S T : C} (f : S ⟶ T)
     (F : (Over S)ᵒᵖ ⥤ Type u) (hF : F.IsRepresentable) :
-    ((OverShriek.relocalizePresheafFunctor f).obj F).IsRepresentable :=
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor f).obj F).IsRepresentable :=
   Functor.IsRepresentable.mk'
     ((Functor.representableByEquiv (relocalizedYonedaRepresentableBy f F.reprX)) ≪≫
-      (OverShriek.relocalizePresheafFunctor f).mapIso F.reprW)
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor f).mapIso F.reprW)
 
 /-- If the restriction of a presheaf `F` on `Over T` along `f : S ⟶ T` is representable, then
 `F ⨯ yoneda.obj (Over.mk f)` is representable. -/
 theorem isRepresentable_prod_of_relocalizeRestrict
     {C : Type (u + 1)} [Category.{u} C] {S T : C} (f : S ⟶ T)
     (F : (Over T)ᵒᵖ ⥤ Type u)
-    (hF : ((OverShriek.relocalizeRestrict f).obj F).IsRepresentable) :
+    (hF : ((CategoryTheory.OverShriek.relocalizeRestrict f).obj F).IsRepresentable) :
     (F ⨯ yoneda.obj (Over.mk f)).IsRepresentable := by
-  have : ((OverShriek.relocalizePresheafFunctor f).obj
+  have : ((CategoryTheory.OverShriek.relocalizePresheafFunctor f).obj
       ((Over.map f).op ⋙ F)).IsRepresentable :=
     isRepresentable_relocalizePresheafFunctor f _ hF
   exact isRepresentable_of_natIso _
@@ -722,8 +723,8 @@ theorem isRepresentable_relocalizeRestrict_of_prod
     {C : Type (u + 1)} [Category.{u} C] [HasPullbacks C]
     {S T : C} (f : S ⟶ T) (F : (Over T)ᵒᵖ ⥤ Type u)
     (h : (F ⨯ yoneda.obj (Over.mk f)).IsRepresentable) :
-    ((OverShriek.relocalizeRestrict f).obj F).IsRepresentable := by
-  let R := OverShriek.relocalizeRestrict f
+    ((CategoryTheory.OverShriek.relocalizeRestrict f).obj F).IsRepresentable := by
+  let R := CategoryTheory.OverShriek.relocalizeRestrict f
   let G := R.obj (yoneda.obj (Over.mk f))
   let U : Over S := Over.mk (𝟙 S)
   let s : yoneda.obj U ⟶ G := yonedaEquiv.symm
@@ -779,3 +780,4 @@ end PurelyTranscendentalDescent
 end AlgebraicGeometry
 
 end
+end Stacks

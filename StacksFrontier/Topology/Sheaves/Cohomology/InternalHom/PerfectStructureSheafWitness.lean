@@ -90,8 +90,8 @@ ringed-site statement `AlgebraicGeometry.RingedSite.isPerfect_derivedStructureSh
 site of opens of the space; perfectness is the site-level notion of Stacks 08G5, which is the one
 every clause of Stacks 08DQ binds. -/
 theorem isPerfect_derivedStructureSheaf :
-    (ringedSite Rc).IsPerfect (RingedSite.derivedStructureSheaf (ringedSite Rc)) :=
-  RingedSite.isPerfect_derivedStructureSheaf (ringedSite Rc)
+    (ringedSite Rc).IsPerfect (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) :=
+  AlgebraicGeometry.RingedSite.isPerfect_derivedStructureSheaf (ringedSite Rc)
 
 omit [∀ V : Opens X, HasSheafify ((Opens.grothendieckTopology X).over V) AddCommGrpCat.{u}]
   [∀ V : Opens X, ((Opens.grothendieckTopology X).over V).WEqualsLocallyBijective
@@ -104,14 +104,14 @@ out the reading on which every clause of the tag is discharged because the objec
 vanish. -/
 theorem not_isZero_derivedStructureSheaf (W : (Opens X)ᵒᵖ)
     (hW : (1 : ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite Rc).O)).obj.obj W) ≠ 0) :
-    ¬ IsZero (RingedSite.derivedStructureSheaf (ringedSite Rc)) :=
-  RingedSite.not_isZero_derivedStructureSheaf (ringedSite Rc)
+    ¬ IsZero (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) :=
+  AlgebraicGeometry.RingedSite.not_isZero_derivedStructureSheaf (ringedSite Rc)
     (not_isZero_unit_of_one_ne_zero W hW)
 
 /-- **Stacks 08DQ, first assertion, at the structure sheaf**: the dual `(O_X)^∨` is perfect. -/
 theorem isPerfect_derivedDual_derivedStructureSheaf :
     (ringedSite Rc).IsPerfect
-      (derivedDual Rc (RingedSite.derivedStructureSheaf (ringedSite Rc))) :=
+      (derivedDual Rc (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))) :=
   isPerfect_derivedDual Rc _ (isPerfect_derivedStructureSheaf Rc)
 
 section Clauses
@@ -132,18 +132,18 @@ hypothesis at an object that `not_isZero_derivedStructureSheaf` shows is not zer
 theorem isIso_derivedTensorDualToSheafHom_derivedStructureSheaf
     (M : DerivedCategory (StructureSheafModules Rc)) :
     IsIso (derivedTensorDualToSheafHom Rc
-      (RingedSite.derivedStructureSheaf (ringedSite Rc)) M) :=
+      (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M) :=
   isIso_derivedTensorDualToSheafHom_of_isPerfect Rc _ M (isPerfect_derivedStructureSheaf Rc)
 
 /-- **Stacks 08DQ, second assertion, at the structure sheaf**: `((O_X)^∨)^∨ ≅ O_X`. -/
 def derivedBidualIsoDerivedStructureSheaf :
-    RingedSite.derivedStructureSheaf (ringedSite Rc) ≅
-      derivedDual Rc (derivedDual Rc (RingedSite.derivedStructureSheaf (ringedSite Rc))) :=
+    AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc) ≅
+      derivedDual Rc (derivedDual Rc (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))) :=
   derivedBidualIso Rc _ (isPerfect_derivedStructureSheaf Rc)
 
 /-- **Stacks 08DQ, second assertion, at the structure sheaf**, in the canonical-map form. -/
 theorem isIso_derivedBidualMap_derivedStructureSheaf :
-    IsIso (derivedBidualMap Rc (RingedSite.derivedStructureSheaf (ringedSite Rc))) :=
+    IsIso (derivedBidualMap Rc (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))) :=
   isIso_derivedBidualMap Rc _ (isPerfect_derivedStructureSheaf Rc)
 
 /-- **Stacks 08DQ, fourth assertion, at the structure sheaf**:
@@ -154,7 +154,7 @@ is bijective for every `M`. -/
 theorem bijective_derivedTensorDualGlobalSectionsMap_derivedStructureSheaf
     (M : DerivedCategory (StructureSheafModules Rc)) :
     Function.Bijective (derivedTensorDualGlobalSectionsMap Rc
-      (RingedSite.derivedStructureSheaf (ringedSite Rc)) M) :=
+      (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M) :=
   bijective_derivedTensorDualGlobalSectionsMap_of_isPerfect Rc _ M
     (isPerfect_derivedStructureSheaf Rc)
 
@@ -167,7 +167,7 @@ global sections is `ULift ℤ`, in which `1 ≠ 0`, so `O[0]` is a perfect objec
 not a zero object. This is the inhabitant of the perfectness hypothesis of Stacks 08DQ that the
 previous audit of the tag recorded as owed. -/
 theorem not_isZero_derivedStructureSheaf_specULiftInt :
-    ¬ IsZero (RingedSite.derivedStructureSheaf
+    ¬ IsZero (AlgebraicGeometry.RingedSite.derivedStructureSheaf
       (ringedSite (specULiftIntRingedSpace.{u}).sheaf)) :=
   Stacks.SheafOfModules.not_isZero_derivedStructureSheaf
     (specULiftIntRingedSpace.{u}).sheaf (op ⊤) one_ne_zero_specULiftIntRingedSpace
@@ -176,7 +176,7 @@ theorem not_isZero_derivedStructureSheaf_specULiftInt :
 `Spec ℤ` by something `not_isZero_derivedStructureSheaf_specULiftInt` shows is not zero. -/
 theorem isPerfect_derivedStructureSheaf_specULiftInt :
     (ringedSite (specULiftIntRingedSpace.{u}).sheaf).IsPerfect
-      (RingedSite.derivedStructureSheaf
+      (AlgebraicGeometry.RingedSite.derivedStructureSheaf
         (ringedSite (specULiftIntRingedSpace.{u}).sheaf)) :=
   Stacks.SheafOfModules.isPerfect_derivedStructureSheaf
     (specULiftIntRingedSpace.{u}).sheaf

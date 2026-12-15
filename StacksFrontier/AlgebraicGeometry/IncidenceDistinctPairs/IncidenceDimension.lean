@@ -47,9 +47,10 @@ appears.
 * [Stacks Project, Tag 0B2M](https://stacks.math.columbia.edu/tag/0B2M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -122,7 +123,7 @@ public theorem noetherianSpace_prodOfClosedOffSnd :
     @QuasiCompact.compactSpace_of_compactSpace _ _ _ hqc _
   have : IsLocallyNoetherian (prodOfClosed k V Y Z hY hZ) :=
     @LocallyOfFiniteType.isLocallyNoetherian _ _ _ hlft _
-  have : IsNoetherian (prodOfClosed k V Y Z hY hZ) := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian (prodOfClosed k V Y Z hY hZ) := ⟨⟩
   have : NoetherianSpace (prodOfClosed k V Y Z hY hZ) := inferInstance
   exact (((prodOfClosedOffSnd k V Y Z hY hZ).ι.isOpenEmbedding.isEmbedding).isInducing
     ).noetherianSpace
@@ -170,9 +171,9 @@ public theorem topologicalKrullDim_incidenceVariety_le [IsAlgClosed k] :
   set q := incidenceVarietyToBase k V f with hq
   have : LocallyOfFiniteType q := by rw [hq]; infer_instance
   have hrel := relativeDimensionLE_incidenceVarietyToBase k V Y Z hY hZ
-  rw [topologicalKrullDim_eq_iSup_localKrullDim]
+  rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   refine iSup_le fun x => ?_
-  rw [← topologicalKrullDimAt_eq_localKrullDim]
+  rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]
   refine le_trans (topologicalKrullDimAt_le_fiber_add_topologicalKrullDimAt_target k
     (q ≫ pB) pB q rfl x) ?_
   have h1 : topologicalKrullDimAt (q.fiber (q.base x)) (q.asFiber x) ≤ (1 : WithBot ℕ∞) := by
@@ -190,3 +191,4 @@ public theorem topologicalKrullDim_incidenceVariety_le [IsAlgClosed k] :
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

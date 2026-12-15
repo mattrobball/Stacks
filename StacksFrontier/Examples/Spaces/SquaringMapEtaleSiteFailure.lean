@@ -65,16 +65,18 @@ Only `2 ≠ 0` in `k` is used.
 * [Stacks Project, Tag 05Z6](https://stacks.math.columbia.edu/tag/05Z6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Examples Stacks.Examples.AffineOverAlgebraicSpace
 
 universe u
 
 namespace AlgebraicGeometry.AffineLineInvolution
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
 
 /-! ### Sections of the right edge of the square -/
 
@@ -98,9 +100,9 @@ theorem exists_eq_chartTwist_comp_chartPairIncl (hchar : (2 : k) ≠ 0)
       p b ≫ u ≫ chartPairToDoubledLine k B hk := fun b =>
     hc b _ _ (chartPairIncl_comp_chartPairToDoubledLine k B hk b)
   -- the two pieces have disjoint images
-  have hdisj : ∀ x : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj (affineLineChart k B hk),
-      x ∈ Set.range ((BigFppfOver.toScheme B (Spec (.of k)) hk).map (p false)) →
-      x ∉ Set.range ((BigFppfOver.toScheme B (Spec (.of k)) hk).map (p true)) := by
+  have hdisj : ∀ x : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj (affineLineChart k B hk),
+      x ∈ Set.range ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (p false)) →
+      x ∉ Set.range ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (p true)) := by
     rintro x ⟨y, hy⟩ ⟨y', hy'⟩
     have hD : (Limits.pullback.fst (p false) (p true) ≫ c false) ≫
           doubledChartHom k B hk false =
@@ -111,51 +113,51 @@ theorem exists_eq_chartTwist_comp_chartPairIncl (hchar : (2 : k) ≠ 0)
     have hA : (Limits.pullback.fst (p false) (p true) ≫ c false) ≫ chartTwist k B hk false =
         (Limits.pullback.snd (p false) (p true) ≫ c true) ≫ chartTwist k B hk true := by
       rw [Category.assoc, Category.assoc, hcA false, hcA true, Limits.pullback.condition]
-    obtain ⟨z, -, -⟩ := Scheme.exists_preimage_of_isPullback
+    obtain ⟨z, -, -⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback
       ((IsPullback.of_hasPullback (p false) (p true)).map
-        (BigFppfOver.toScheme B (Spec (.of k)) hk)) y y' (by rw [hy, hy'])
+        (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk)) y y' (by rw [hy, hy'])
     exact (isEmpty_of_comp_chartTwist_eq k B hk hchar (by decide) _ _ hD hA).false z
   -- the affine line is irreducible, so one piece is empty
   have _hirr : IrreducibleSpace
-      ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj (affineLineChart k B hk)) := by
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj (affineLineChart k B hk)) := by
     change IrreducibleSpace (affineLine k).left
     exact irreducibleSpace_affineLine k
   have hopen : ∀ b, IsOpen (Set.range
-      ((BigFppfOver.toScheme B (Spec (.of k)) hk).map (p b))) := fun b =>
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (p b))) := fun b =>
     have := hoi b
-    (BigFppfOver.toScheme B (Spec (.of k)) hk).map (p b) |>.isOpenEmbedding.isOpen_range
+    (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (p b) |>.isOpenEmbedding.isOpen_range
   have hsome : (∀ x, x ∉ Set.range
-        ((BigFppfOver.toScheme B (Spec (.of k)) hk).map (p false))) ∨
-      ∀ x, x ∉ Set.range ((BigFppfOver.toScheme B (Spec (.of k)) hk).map (p true)) := by
+        ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (p false))) ∨
+      ∀ x, x ∉ Set.range ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (p true)) := by
     rcases Set.eq_empty_or_nonempty (Set.range
-      ((BigFppfOver.toScheme B (Spec (.of k)) hk).map (p false))) with h0 | ⟨x₀, hx₀⟩
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (p false))) with h0 | ⟨x₀, hx₀⟩
     · exact Or.inl fun x hx => by rw [h0] at hx; exact hx
     rcases Set.eq_empty_or_nonempty (Set.range
-      ((BigFppfOver.toScheme B (Spec (.of k)) hk).map (p true))) with h1 | ⟨x₁, hx₁⟩
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (p true))) with h1 | ⟨x₁, hx₁⟩
     · exact Or.inr fun x hx => by rw [h1] at hx; exact hx
     obtain ⟨z, -, hz₀, hz₁⟩ := (IrreducibleSpace.isIrreducible_univ
-        ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj (affineLineChart k B hk))).2
+        ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj (affineLineChart k B hk))).2
       _ _ (hopen false) (hopen true) ⟨x₀, trivial, hx₀⟩ ⟨x₁, trivial, hx₁⟩
     exact absurd hz₁ (hdisj z hz₀)
   obtain ⟨b₀, hb₀⟩ : ∃ b₀ : Bool, ∀ x, x ∉ Set.range
-      ((BigFppfOver.toScheme B (Spec (.of k)) hk).map (p b₀)) :=
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (p b₀)) :=
     hsome.elim (fun h => ⟨false, h⟩) fun h => ⟨true, h⟩
   -- glue: on the empty piece there is nothing to check, on the other the section is twisted
   refine ⟨!b₀, yoneda.map_injective (Space.hom_ext_of_mem_topology
-    (BigFppfOver.topology B (Spec (.of k)) hk)
-    (BigFppfOver.isSheaf_yoneda_obj B (Spec (.of k)) hk (chartPair k B hk))
+    (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
+    (BigFppfOver.isSheaf_yoneda_obj B (AlgebraicGeometry.Spec (.of k)) hk (chartPair k B hk))
     (Sieve.ofArrows W p)
-    (BigFppfOver.ofArrows_mem_topology_of_isOpenImmersion B (Spec (.of k)) hk p hoi hcov)
+    (BigFppfOver.ofArrows_mem_topology_of_isOpenImmersion B (AlgebraicGeometry.Spec (.of k)) hk p hoi hcov)
     fun {Z} e he => ?_)⟩
   obtain ⟨b, a, rfl⟩ := (Sieve.mem_ofArrows_iff _ _ e).1 he
   rw [← Functor.map_comp, ← Functor.map_comp]
   refine congrArg yoneda.map ?_
   by_cases hb : b = b₀
   · subst hb
-    have hZ : IsEmpty ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj Z) :=
-      ⟨fun z => hb₀ _ ⟨(BigFppfOver.toScheme B (Spec (.of k)) hk).map a z, rfl⟩⟩
-    exact (Over.isInitialOfIsInitialLeft (Y := Z)
-      (isInitial_schemeBelow B (isInitial_iff_isEmpty.mpr hZ).some)).hom_ext _ _
+    have hZ : IsEmpty ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj Z) :=
+      ⟨fun z => hb₀ _ ⟨(BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map a z, rfl⟩⟩
+    exact (CategoryTheory.Over.isInitialOfIsInitialLeft (Y := Z)
+      (isInitial_schemeBelow B (AlgebraicGeometry.isInitial_iff_isEmpty.mpr hZ).some)).hom_ext _ _
   · have hb' : b = !b₀ := by cases b <;> cases b₀ <;> simp_all
     subst hb'
     calc (a ≫ p (!b₀)) ≫ u = a ≫ c (!b₀) ≫ chartPairIncl k B hk (!b₀) := by
@@ -176,7 +178,7 @@ theorem chartNeg_comp_affineLineSquareChart :
   rw [affineLineSquareOver_eq]
   exact affineLineNeg_comp_affineLineSquare k
 
-variable [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)]
+variable [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)]
 
 /-! ### (a): the squaring map is not representable -/
 
@@ -185,20 +187,20 @@ locally separated over `k`. A representable morphism of algebraic spaces is loca
 (Stacks 03KY), and `𝐀¹_k` is locally separated over `k`. -/
 theorem isLocallySeparatedOver_of_relativelyRepresentable_squaringMap (hchar : (2 : k) ≠ 0)
     (hf : yoneda.relativelyRepresentable (squaringMap k B hk)) :
-    Space.IsLocallySeparatedOver B (Spec (.of k)) hk (involutionQuotient k B hk).obj := by
+    Space.IsLocallySeparatedOver B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotient k B hk).obj := by
   have hX := isAlgebraicSpace_involutionQuotient_of_isAffineHom k B hk hchar
   have hA := Space.isAlgebraicSpace_points_affineLine B k hk
   have hterm : IsTerminal (yoneda.obj (Over.mk (𝟙 (B.obj hk)))) :=
     IsTerminal.isTerminalObj yoneda _ Over.mkIdTerminal
-  refine (Space.isLocallySeparatedOver_iff_isLocallySeparated_of_isTerminal B (Spec (.of k)) hk
+  refine (Space.isLocallySeparatedOver_iff_isLocallySeparated_of_isTerminal B (AlgebraicGeometry.Spec (.of k)) hk
     hterm (squaringMap k B hk ≫ (affineLinePointsIso k B hk).hom ≫
       yoneda.map (Over.homMk (affineLineChart k B hk).hom (by simp) :
         affineLineChart k B hk ⟶ Over.mk (𝟙 (B.obj hk))))).2 ?_
-  refine Space.isLocallySeparated_comp B (Spec (.of k)) hk _ _
-    (Space.isLocallySeparated_of_relativelyRepresentable B (Spec (.of k)) hk _ hX hA hf) ?_
-  exact Space.isLocallySeparated_comp B (Spec (.of k)) hk _ _
-    (Space.isLocallySeparated_of_isIso B (Spec (.of k)) hk _)
-    (Space.isLocallySeparated_yoneda_map B (Spec (.of k)) hk _)
+  refine Space.isLocallySeparated_comp B (AlgebraicGeometry.Spec (.of k)) hk _ _
+    (Space.isLocallySeparated_of_relativelyRepresentable B (AlgebraicGeometry.Spec (.of k)) hk _ hX hA hf) ?_
+  exact Space.isLocallySeparated_comp B (AlgebraicGeometry.Spec (.of k)) hk _ _
+    (Space.isLocallySeparated_of_isIso B (AlgebraicGeometry.Spec (.of k)) hk _)
+    (Space.isLocallySeparated_yoneda_map B (AlgebraicGeometry.Spec (.of k)) hk _)
 
 /-- **Stacks 05ZI, (a).** Away from characteristic two the universal homeomorphism `X ⟶ 𝐀¹_k`
 of Stacks 05Z6 is not representable. Otherwise `X` would be locally separated over `k`, and
@@ -218,7 +220,7 @@ change along the squaring map.** Here `W` with projections `fst`, `snd` is a bas
 `π : V ⟶ 𝐀¹_k` along `X ⟶ 𝐀¹_k`, and `ψ` identifies `Y` with `W` over `X`. The proof is
 outlined in the module docstring. -/
 theorem false_of_isPullback_squaringMap_of_iso (hchar : (2 : k) ≠ 0)
-    {V W : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+    {V W : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
     {π : V ⟶ Stacks.Groupoids.points (Over.post (X := B.obj hk) B.inclusion) (affineLine k)}
     {fst : W ⟶ V} {snd : W ⟶ (involutionQuotient k B hk).obj}
     (hpb : IsPullback fst snd π (squaringMap k B hk))
@@ -228,7 +230,7 @@ theorem false_of_isPullback_squaringMap_of_iso (hchar : (2 : k) ≠ 0)
   set g : Bool → (yoneda.obj (affineLineChart k B hk) ⟶ V) :=
     fun b => yoneda.map (doubledChartHom k B hk b) ≫ ψ.hom ≫ fst with hg
   -- a morphism into `Y` is determined by its images in `V` and in `X`
-  have hext : ∀ {Z : BigFppfOver B (Spec (.of k)) hk} (m m' : Z ⟶ doubledLineSite k B hk),
+  have hext : ∀ {Z : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk} (m m' : Z ⟶ doubledLineSite k B hk),
       yoneda.map m ≫ ψ.hom ≫ fst = yoneda.map m' ≫ ψ.hom ≫ fst →
       yoneda.map m ≫ coveringMorphism k B hk = yoneda.map m' ≫ coveringMorphism k B hk →
       m = m' := by
@@ -312,17 +314,17 @@ theorem false_of_isPullback_squaringMap_of_iso (hchar : (2 : k) ≠ 0)
       rw [chartTwist_false, chartTwist_true, chartOrigin_comp_chartNeg, Category.comp_id]
     have hempty := isEmpty_of_comp_chartTwist_eq k B hk hchar (b := false) (b' := true)
       (by decide) _ _ hD hA
-    obtain ⟨x₀⟩ := (inferInstance : Nonempty (Spec (CommRingCat.of k)))
+    obtain ⟨x₀⟩ := (inferInstance : Nonempty (AlgebraicGeometry.Spec (CommRingCat.of k)))
     exact hempty.false x₀
 
 /-- The involution quotient `X` of Stacks 05Z6, as an object of the category of algebraic
 spaces over `k`. -/
 noncomputable abbrev involutionQuotientSpace (hchar : (2 : k) ≠ 0) :
-    AlgebraicSpaces B (Spec (.of k)) hk :=
+    AlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk :=
   ⟨(involutionQuotient k B hk).obj, isAlgebraicSpace_involutionQuotient_of_isAffineHom k B hk hchar⟩
 
 /-- The affine line `𝐀¹_k`, as an object of the category of algebraic spaces over `k`. -/
-noncomputable abbrev affineLineSpace : AlgebraicSpaces B (Spec (.of k)) hk :=
+noncomputable abbrev affineLineSpace : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk :=
   ⟨Stacks.Groupoids.points (Over.post (X := B.obj hk) B.inclusion) (affineLine k),
     Space.isAlgebraicSpace_points_affineLine B k hk⟩
 
@@ -334,11 +336,11 @@ noncomputable abbrev squaringSpaceHom (hchar : (2 : k) ≠ 0) :
 /-- The doubled-origin covering `Y ⟶ X` of Stacks 05ZI, as an object of the spaces-étale site
 of `X`. -/
 noncomputable def doubledLineEtale (hchar : (2 : k) ≠ 0) :
-    Space.SpacesEtale B (Spec (.of k)) hk (involutionQuotientSpace k B hk hchar) :=
+    Space.SpacesEtale B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotientSpace k B hk hchar) :=
   ⟨Over.mk (ObjectProperty.homMk (coveringMorphism k B hk) :
-      Space.representedAlgebraicSpace B (Spec (.of k)) hk (doubledLineSite k B hk) ⟶
+      Space.representedAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk (doubledLineSite k B hk) ⟶
         involutionQuotientSpace k B hk hchar),
-    Space.isEtale_of_presheaf_etale B (Spec (.of k)) hk
+    Space.isEtale_of_presheaf_etale B (AlgebraicGeometry.Spec (.of k)) hk
       (presheaf_etale_coveringMorphism k B hk hchar)⟩
 
 /-- **Stacks 05ZI, (b).** Away from characteristic two, base change `V ↦ V ×_{𝐀¹_k} X` along
@@ -347,14 +349,14 @@ spaces-étale site of `𝐀¹_k` to that of `X`. The functor is the one of Stack
 `AlgebraicGeometry.Space.spacesBaseChange`. The doubled-origin covering `Y ⟶ X` is not in its
 essential image, by `false_of_isPullback_squaringMap_of_iso`. -/
 theorem not_essSurj_spacesBaseChange_squaringMap (hchar : (2 : k) ≠ 0) :
-    ¬ (Space.spacesBaseChange B (Spec (.of k)) hk (squaringSpaceHom k B hk hchar)).functor.EssSurj
+    ¬ (Space.spacesBaseChange B (AlgebraicGeometry.Spec (.of k)) hk (squaringSpaceHom k B hk hchar)).functor.EssSurj
     := by
   intro hes
   obtain ⟨V, ⟨e⟩⟩ := hes.mem_essImage (doubledLineEtale k B hk hchar)
-  set F := Space.spacesBaseChange B (Spec (.of k)) hk (squaringSpaceHom k B hk hchar)
-  have hpb := AlgebraicSpaces.isPullback_hom B (Spec (.of k)) hk (F.isPullback V)
+  set F := Space.spacesBaseChange B (AlgebraicGeometry.Spec (.of k)) hk (squaringSpaceHom k B hk hchar)
+  have hpb := AlgebraicSpaces.isPullback_hom B (AlgebraicGeometry.Spec (.of k)) hk (F.isPullback V)
   let e₁ : (F.functor.obj V).obj ≅ (doubledLineEtale k B hk hchar).obj :=
-    (Space.SpacesEtale.inclusion B (Spec (.of k)) hk _).mapIso e
+    (Space.SpacesEtale.inclusion B (AlgebraicGeometry.Spec (.of k)) hk _).mapIso e
   let e₂ := (Over.forget _).mapIso e₁
   refine false_of_isPullback_squaringMap_of_iso k B hk hchar hpb
     ((ObjectProperty.ι _).mapIso e₂.symm) ?_
@@ -382,14 +384,14 @@ representable, and base change along it is not an equivalence of spaces-étale s
 essentially surjective), so Theorem 05ZH fails for universal homeomorphisms"]
 theorem squaringMap_universalHomeomorphism_not_representable_not_isEquivalence
     [IsAlgClosed k] [CharZero k] :
-    IsAlgebraicSpace B (Spec (.of k)) hk (involutionQuotient k B hk).obj ∧
-      IsAlgebraicSpace B (Spec (.of k)) hk
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotient k B hk).obj ∧
+      IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk
         (Stacks.Groupoids.points (Over.post (X := B.obj hk) B.inclusion) (affineLine k)) ∧
-      Space.UniversalHomeomorphism B (Spec (.of k)) hk (squaringMap k B hk) ∧
+      Space.UniversalHomeomorphism B (AlgebraicGeometry.Spec (.of k)) hk (squaringMap k B hk) ∧
       ¬ yoneda.relativelyRepresentable (squaringMap k B hk) ∧
-      ¬ (Space.spacesBaseChange B (Spec (.of k)) hk
+      ¬ (Space.spacesBaseChange B (AlgebraicGeometry.Spec (.of k)) hk
           (squaringSpaceHom k B hk two_ne_zero)).functor.EssSurj ∧
-      ¬ (Space.spacesBaseChange B (Spec (.of k)) hk
+      ¬ (Space.spacesBaseChange B (AlgebraicGeometry.Spec (.of k)) hk
           (squaringSpaceHom k B hk two_ne_zero)).functor.IsEquivalence := by
   have hchar : (2 : k) ≠ 0 := two_ne_zero
   refine ⟨isAlgebraicSpace_involutionQuotient_of_isAffineHom k B hk hchar,
@@ -402,3 +404,4 @@ theorem squaringMap_universalHomeomorphism_not_representable_not_isEquivalence
 end AlgebraicGeometry.AffineLineInvolution
 
 end
+end Stacks

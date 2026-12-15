@@ -43,15 +43,17 @@ small model can be formed.
 * [Stacks Project, Tag 03YQ](https://stacks.math.columbia.edu/tag/03YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 05UM, for categories whose morphism types are not small.** Let `j : 𝒳 ⟶ 𝒴` be a
 1-morphism of categories fibred in groupoids over the big fppf site of `S`, whose total categories
@@ -63,7 +65,7 @@ Both categories are locally small, so `j` is carried to their small models, wher
 applies; algebraicity returns along the equivalence of `𝒳` with its small model
 (Stacks 03YQ in independent universes). -/
 theorem isAlgebraicStack_source_of_isRepresentableByAlgebraicSpaces_largeHoms
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS)} (j : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS)} (j : 𝒳 ⟶ 𝒴)
     (hj : IsRepresentableByAlgebraicSpaces B S hS j.hom)
     (hdiag : HasRepresentableDiagonal B S hS 𝒳)
     (h𝒴 : IsAlgebraicStack.{u, w} B S hS 𝒴.val) :
@@ -73,15 +75,15 @@ theorem isAlgebraicStack_source_of_isRepresentableByAlgebraicSpaces_largeHoms
     ((hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS 𝒳).mp hdiag)
   have : LocallySmall.{u} 𝒴.val.obj := locallySmall_of_isAlgebraicSpaceIsomPresheaf B S hS 𝒴
     ((hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS 𝒴).mp h𝒴diag)
-  let e𝒳 := BasedCategory.shrinkHomsEquivalenceOver 𝒳.val
-  let e𝒴 := BasedCategory.shrinkHomsEquivalenceOver 𝒴.val
-  let E𝒳 : BasedCategory.Equivalence 𝒳.val 𝒳.val.shrinkHoms := e𝒳.toBasedEquivalence
-  let E𝒴 : BasedCategory.Equivalence 𝒴.val 𝒴.val.shrinkHoms := e𝒴.toBasedEquivalence
-  let 𝒳s : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-    CatFiberedInGroupoids.mk 𝒳.val.shrinkHoms
+  let e𝒳 := CategoryTheory.BasedCategory.shrinkHomsEquivalenceOver 𝒳.val
+  let e𝒴 := CategoryTheory.BasedCategory.shrinkHomsEquivalenceOver 𝒴.val
+  let E𝒳 : CategoryTheory.BasedCategory.Equivalence 𝒳.val (CategoryTheory.BasedCategory.shrinkHoms 𝒳.val) := (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence e𝒳)
+  let E𝒴 : CategoryTheory.BasedCategory.Equivalence 𝒴.val (CategoryTheory.BasedCategory.shrinkHoms 𝒴.val) := (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence e𝒴)
+  let 𝒳s : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids.mk (CategoryTheory.BasedCategory.shrinkHoms 𝒳.val)
       (StacksRepresentableCFG.isFiberedInGroupoids_of_equivalenceOver e𝒳.symm 𝒳.property)
-  let 𝒴s : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-    CatFiberedInGroupoids.mk 𝒴.val.shrinkHoms
+  let 𝒴s : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids.mk (CategoryTheory.BasedCategory.shrinkHoms 𝒴.val)
       (StacksRepresentableCFG.isFiberedInGroupoids_of_equivalenceOver e𝒴.symm 𝒴.property)
   -- `j` carried to the small models
   let js : 𝒳s.val ⥤ᵇ 𝒴s.val :=
@@ -89,7 +91,7 @@ theorem isAlgebraicStack_source_of_isRepresentableByAlgebraicSpaces_largeHoms
   let α : BasedFunctor.comp E𝒳.inverse j.hom ≅ BasedFunctor.comp js E𝒴.inverse :=
     BasedNatIso.mkNatIso
       (Functor.isoWhiskerLeft (BasedFunctor.comp E𝒳.inverse j.hom).toFunctor
-        (BasedFunctor.toFunctorIso E𝒴.functor E𝒴.inverse E𝒴.unitIso).symm)
+        (CategoryTheory.BasedFunctor.toFunctorIso E𝒴.functor E𝒴.inverse E𝒴.unitIso).symm)
       (fun a => E𝒴.unitIso.inv.isHomLift ((BasedFunctor.comp E𝒳.inverse j.hom).w_obj a))
   have : Functor.IsEquivalence E𝒳.inverse.toFunctor := E𝒳.symm.equiv.isEquivalence_functor
   have : Functor.IsEquivalence E𝒴.inverse.toFunctor := E𝒴.symm.equiv.isEquivalence_functor
@@ -106,3 +108,4 @@ theorem isAlgebraicStack_source_of_isRepresentableByAlgebraicSpaces_largeHoms
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

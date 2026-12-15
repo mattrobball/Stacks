@@ -183,7 +183,7 @@ private theorem homologyMap_filtration_ι_factor {C : Type*} [Category* C] [Abel
     HomologicalComplex.homologyMap (L.filtration.ι.app (op p')) n =
       HomologicalComplex.homologyMap (L.filtration.diagram.map (opHomOfLE h)) n ≫
         HomologicalComplex.homologyMap (L.filtration.ι.app (op p)) n := by
-  rw [← HomologicalComplex.homologyMap_comp, L.filtration.diagram_map_comp_ι_app]
+  rw [← HomologicalComplex.homologyMap_comp, (CategoryTheory.Filtration.diagram_map_comp_ι_app L.filtration)]
 
 /-- The `p'`-th step of the filtration induced on cohomology, read as the image subobject of a
 composite ending in the map of the `p`-th step, for `p ≤ p'`. -/
@@ -210,7 +210,7 @@ def extIntoComparison (M : DerivedCategory A) (K : CochainComplex.Filtered A) :
 group the spectral sequence converges to. -/
 def extIntoHomologyExt (M : DerivedCategory A) (K : CochainComplex.Filtered A) (n : ℤ) :
     ((extIntoFilteredHomComplex.{w', w} M K).X.homology n : Type v) ≃+
-      DerivedCategory.Ext M (DerivedCategory.Q.obj K.X) n :=
+      CategoryTheory.DerivedCategory.Ext M (DerivedCategory.Q.obj K.X) n :=
   let e := (HomologicalComplex.homologyFunctor AddCommGrpCat.{v} (ComplexShape.up ℤ) n).mapIso
     (filteredHomComplexRealization (extIntoSetup.{w', w} M K)).underlyingIso
   e.addCommGroupIsoToAddEquiv.trans ((extIntoComparison M K).homComplexIso n)
@@ -220,7 +220,7 @@ def extIntoHomologyExt (M : DerivedCategory A) (K : CochainComplex.Filtered A) (
 def extIntoFiltrationHomologyExt (M : DerivedCategory A) (K : CochainComplex.Filtered A)
     (p n : ℤ) :
     (((extIntoFilteredHomComplex.{w', w} M K).filtration.obj (op p)).homology n : Type v) ≃+
-      DerivedCategory.Ext M (DerivedCategory.Q.obj (K.filtration.obj (op p))) n :=
+      CategoryTheory.DerivedCategory.Ext M (DerivedCategory.Q.obj (K.filtration.obj (op p))) n :=
   let e := (HomologicalComplex.homologyFunctor AddCommGrpCat.{v} (ComplexShape.up ℤ) n).mapIso
     ((filteredHomComplexRealization (extIntoSetup.{w', w} M K)).stepIso p)
   e.addCommGroupIsoToAddEquiv.trans ((extIntoComparison M K).filtrationHomComplexIso p n)
@@ -262,14 +262,14 @@ private theorem extIntoFiltrationMap_factor (n : ℤ) {p p' : ℤ} (h : p ≤ p'
         AddCommGrpCat.ofHom (extPostcomp M n
           (DerivedCategory.Q.map (K.filtration.ι.app (op p)))) := by
   ext x
-  rw [← K.filtration.diagram_map_comp_ι_app (opHomOfLE h), Functor.map_comp]
+  rw [← (CategoryTheory.Filtration.diagram_map_comp_ι_app K.filtration (opHomOfLE h)), Functor.map_comp]
   simp [extPostcomp, Functor.map_comp]
 
 /-- **The filtration of the abutment of Tag 0G1X.** The `p`-th step of the filtration of
 `Ext^n(M, K^•)` is the image of the map `Ext^n(M, F^pK^•) ⟶ Ext^n(M, K^•)` induced by the
 inclusion of the `p`-th filtration step. It is antitone in `p`. -/
 def extIntoFiltration (n p : ℤ) :
-    Subobject (AddCommGrpCat.of (DerivedCategory.Ext M (DerivedCategory.Q.obj K.X) n)) :=
+    Subobject (AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext M (DerivedCategory.Q.obj K.X) n)) :=
   imageSubobject (AddCommGrpCat.ofHom
     (extPostcomp M n (DerivedCategory.Q.map (K.filtration.ι.app (op p)))))
 
@@ -301,17 +301,17 @@ private theorem extIntoFiltration_eq_top (n p : ℤ)
   have : Epi (AddCommGrpCat.ofHom
       (extPostcomp M n (DerivedCategory.Q.map (K.filtration.ι.app (op p))))) :=
     (AddCommGrpCat.epi_iff_surjective _).2 h.2
-  exact Subobject.imageSubobject_eq_top_of_epi _
+  exact CategoryTheory.Subobject.imageSubobject_eq_top_of_epi _
 
 omit [IsGrothendieckAbelian.{w'} A] in
 /-- Where `Ext^n(M, F^pK^•)` vanishes, the `p`-th step of the filtration of `Ext^n(M, K^•)` is
 zero. -/
 private theorem extIntoFiltration_eq_bot (n p : ℤ)
     (h : Subsingleton
-      (DerivedCategory.Ext M (DerivedCategory.Q.obj (K.filtration.obj (op p))) n)) :
+      (CategoryTheory.DerivedCategory.Ext M (DerivedCategory.Q.obj (K.filtration.obj (op p))) n)) :
     extIntoFiltration M K n p = ⊥ := by
   have hz : IsZero (AddCommGrpCat.of
-      (DerivedCategory.Ext M (DerivedCategory.Q.obj (K.filtration.obj (op p))) n)) :=
+      (CategoryTheory.DerivedCategory.Ext M (DerivedCategory.Q.obj (K.filtration.obj (op p))) n)) :=
     AddCommGrpCat.isZero_of_subsingleton _
   have hzero : AddCommGrpCat.ofHom
       (extPostcomp M n (DerivedCategory.Q.map (K.filtration.ι.app (op p)))) = 0 :=
@@ -325,7 +325,7 @@ inclusion of the `p`-th filtration step of the Hom complex is the range of the m
 private theorem map_range_homologyMap (n p : ℤ) :
     AddSubgroup.map ((extIntoHomologyExt.{w', w} M K n :
         ((extIntoFilteredHomComplex.{w', w} M K).X.homology n : Type v) →+
-          DerivedCategory.Ext M (DerivedCategory.Q.obj K.X) n))
+          CategoryTheory.DerivedCategory.Ext M (DerivedCategory.Q.obj K.X) n))
         (AddMonoidHom.range (HomologicalComplex.homologyMap
           ((extIntoFilteredHomComplex.{w', w} M K).filtration.ι.app (op p)) n).hom) =
       AddMonoidHom.range (AddCommGrpCat.ofHom
@@ -348,7 +348,7 @@ written as the composites they are for `p ≤ p'`. -/
 private theorem map_range_homologyMap_factor (n : ℤ) {p p' : ℤ} (h : p ≤ p') :
     AddSubgroup.map ((extIntoHomologyExt.{w', w} M K n :
         ((extIntoFilteredHomComplex.{w', w} M K).X.homology n : Type v) →+
-          DerivedCategory.Ext M (DerivedCategory.Q.obj K.X) n))
+          CategoryTheory.DerivedCategory.Ext M (DerivedCategory.Q.obj K.X) n))
         (AddMonoidHom.range (HomologicalComplex.homologyMap
             ((extIntoFilteredHomComplex.{w', w} M K).filtration.diagram.map
               (opHomOfLE h)) n ≫
@@ -365,7 +365,7 @@ private theorem map_range_homologyMap_factor (n : ℤ) {p p' : ℤ} (h : p ≤ p
 /-- The vanishing hypothesis, transported to the filtered Hom complex. -/
 private theorem isZero_filtrationHomology
     (hzero : ∀ n : ℤ, ∃ p₀ : ℤ, ∀ p : ℤ, p₀ ≤ p →
-      Subsingleton (DerivedCategory.Ext M (DerivedCategory.Q.obj (K.filtration.obj (op p))) n))
+      Subsingleton (CategoryTheory.DerivedCategory.Ext M (DerivedCategory.Q.obj (K.filtration.obj (op p))) n))
     (n : ℤ) : ∃ p₀ : ℤ, ∀ p : ℤ, p₀ ≤ p →
       Limits.IsZero
         (((extIntoFilteredHomComplex.{w', w} M K).filtration.obj (op p)).homology n) := by
@@ -406,7 +406,7 @@ bounded: in each total degree only finitely many terms of its first page are non
 @[stacks 0G1X "ext_spectral_sequence_convergence"]
 theorem extSpectralSequenceInto_isBounded
     (hzero : ∀ n : ℤ, ∃ p₀ : ℤ, ∀ p : ℤ, p₀ ≤ p →
-      Subsingleton (DerivedCategory.Ext M (DerivedCategory.Q.obj (K.filtration.obj (op p))) n))
+      Subsingleton (CategoryTheory.DerivedCategory.Ext M (DerivedCategory.Q.obj (K.filtration.obj (op p))) n))
     (hiso : ∀ n : ℤ, ∃ p₁ : ℤ, ∀ p : ℤ, p ≤ p₁ →
       Function.Bijective
         (extPostcomp M n (DerivedCategory.Q.map (K.filtration.ι.app (op p))))) :
@@ -420,13 +420,13 @@ sequence into `K^•` stabilises at every bidegree. -/
 @[stacks 0G1X "ext_spectral_sequence_convergence"]
 theorem extSpectralSequenceInto_hasPageInfinityAt
     (hzero : ∀ n : ℤ, ∃ p₀ : ℤ, ∀ p : ℤ, p₀ ≤ p →
-      Subsingleton (DerivedCategory.Ext M (DerivedCategory.Q.obj (K.filtration.obj (op p))) n))
+      Subsingleton (CategoryTheory.DerivedCategory.Ext M (DerivedCategory.Q.obj (K.filtration.obj (op p))) n))
     (hiso : ∀ n : ℤ, ∃ p₁ : ℤ, ∀ p : ℤ, p ≤ p₁ →
       Function.Bijective
         (extPostcomp M n (DerivedCategory.Q.map (K.filtration.ι.app (op p)))))
     (pq : ℤ × ℤ) :
-    (extSpectralSequenceInto.{w', w} M K).1.HasPageInfinityAt pq :=
-  SpectralSequence.hasPageInfinityAt_of_finite_page _ 1 le_rfl
+    (CategoryTheory.SpectralSequence.HasPageInfinityAt (extSpectralSequenceInto.{w', w} M K).1 pq) :=
+  CategoryTheory.SpectralSequence.hasPageInfinityAt_of_finite_page _ 1 le_rfl
     (extSpectralSequenceInto_isBounded.{w', w} M K hzero hiso) pq
 
 /-- The infinity page of the spectral sequence of the filtered Hom complex at `(p, q)` is the
@@ -435,13 +435,13 @@ stepping stone to the convergence statement, which reads the same graded piece o
 `Ext^{p + q}(M, K^•)`. -/
 private theorem nonempty_extSpectralSequenceInto_pageInfinityIso
     (hzero : ∀ n : ℤ, ∃ p₀ : ℤ, ∀ p : ℤ, p₀ ≤ p →
-      Subsingleton (DerivedCategory.Ext M (DerivedCategory.Q.obj (K.filtration.obj (op p))) n))
+      Subsingleton (CategoryTheory.DerivedCategory.Ext M (DerivedCategory.Q.obj (K.filtration.obj (op p))) n))
     (hiso : ∀ n : ℤ, ∃ p₁ : ℤ, ∀ p : ℤ, p ≤ p₁ →
       Function.Bijective
         (extPostcomp M n (DerivedCategory.Q.map (K.filtration.ι.app (op p)))))
     (p q : ℤ) :
-    Nonempty ((CochainComplex.Filtered.spectralSequenceFunctor.obj
-        (extIntoFilteredHomComplex.{w', w} M K)).pageInfinity (p, q) ≅
+    Nonempty ((CategoryTheory.SpectralSequence.pageInfinity (CochainComplex.Filtered.spectralSequenceFunctor.obj
+        (extIntoFilteredHomComplex.{w', w} M K)) (p, q)) ≅
       cokernel (Subobject.ofLE
         ((extIntoFilteredHomComplex.{w', w} M K).inducedFiltrationStep (p + q) (p + 1))
         ((extIntoFilteredHomComplex.{w', w} M K).inducedFiltrationStep (p + q) p)
@@ -465,7 +465,7 @@ private def extIntoGradedPieceAddEquiv (p q : ℤ) :
           (extIntoFiltration M K (p + q) p)
           (extIntoFiltration_antitone M K (p + q) (by omega))) : AddCommGrpCat.{w}) : Type w) :=
   have hp : p ≤ p + 1 := by omega
-  ((Subobject.cokernelOfLEIsoOfEq
+  ((CategoryTheory.Subobject.cokernelOfLEIsoOfEq
       ((extIntoFilteredHomComplex.{w', w} M K).inducedFiltrationStep_antitone (p + q) hp)
       (imageSubobject_comp_le _ _)
       (inducedFiltrationStep_eq_imageSubobject_comp (extIntoFilteredHomComplex.{w', w} M K)
@@ -475,7 +475,7 @@ private def extIntoGradedPieceAddEquiv (p q : ℤ) :
           (map_range_homologyMap.{w', w} M K (p + q) p)
           (map_range_homologyMap_factor.{w', w} M K (p + q) hp)).trans
         ((cokernelOfLEImageSubobjectAddEquiv _ _).symm.trans
-          ((Subobject.cokernelOfLEIsoOfEq (imageSubobject_comp_le _ _)
+          ((CategoryTheory.Subobject.cokernelOfLEIsoOfEq (imageSubobject_comp_le _ _)
             (extIntoFiltration_antitone M K (p + q) hp)
             (extIntoFiltration_eq_imageSubobject_comp M K (p + q) hp).symm
             rfl).addCommGroupIsoToAddEquiv))))
@@ -489,7 +489,7 @@ for `p ≫ 0`, the spectral sequence has an infinity page everywhere, and
 @[stacks 0G1X "ext_spectral_sequence_convergence"]
 theorem extSpectralSequenceInto_convergesToExt
     (hzero : ∀ n : ℤ, ∃ p₀ : ℤ, ∀ p : ℤ, p₀ ≤ p →
-      Subsingleton (DerivedCategory.Ext M (DerivedCategory.Q.obj (K.filtration.obj (op p))) n))
+      Subsingleton (CategoryTheory.DerivedCategory.Ext M (DerivedCategory.Q.obj (K.filtration.obj (op p))) n))
     (hiso : ∀ n : ℤ, ∃ p₁ : ℤ, ∀ p : ℤ, p ≤ p₁ →
       Function.Bijective
         (extPostcomp M n (DerivedCategory.Q.map (K.filtration.ι.app (op p))))) :
@@ -497,9 +497,9 @@ theorem extSpectralSequenceInto_convergesToExt
     ∃ hF : ∀ n : ℤ, Antitone (extIntoFiltration M K n),
       (∀ n : ℤ, ∃ a b : ℤ, a ≤ b ∧ extIntoFiltration M K n a = ⊤ ∧
         extIntoFiltration M K n b = ⊥) ∧
-      (∀ p q : ℤ, E.HasPageInfinityAt (p, q)) ∧
+      (∀ p q : ℤ, (CategoryTheory.SpectralSequence.HasPageInfinityAt E (p, q))) ∧
       ∀ p q : ℤ, Nonempty
-        ((E.pageInfinity (p, q) : Type v) ≃+
+        (((CategoryTheory.SpectralSequence.pageInfinity E (p, q) : AddCommGrpCat.{v}) : Type v) ≃+
           ((cokernel (Subobject.ofLE (extIntoFiltration M K (p + q) (p + 1))
               (extIntoFiltration M K (p + q) p)
               (hF (p + q) (by omega))) : AddCommGrpCat.{w}) : Type w)) := by
@@ -512,14 +512,14 @@ theorem extSpectralSequenceInto_convergesToExt
       extIntoFiltration_eq_bot M K n _ (hp₀ _ (le_max_right _ _))⟩
   · exact fun p q ↦ extSpectralSequenceInto_hasPageInfinityAt.{w', w} M K hzero hiso (p, q)
   · intro p q
-    have : (CochainComplex.Filtered.spectralSequenceFunctor.obj
-        (extIntoFilteredHomComplex.{w', w} M K)).HasPageInfinityAt (p, q) :=
+    have : (CategoryTheory.SpectralSequence.HasPageInfinityAt (CochainComplex.Filtered.spectralSequenceFunctor.obj
+        (extIntoFilteredHomComplex.{w', w} M K)) (p, q)) :=
       CochainComplex.Filtered.hasPageInfinityAt_of_eventually
         (extIntoFilteredHomComplex.{w', w} M K)
         (isZero_filtrationHomology.{w', w} M K hzero)
         (isIso_filtrationHomologyMap.{w', w} M K hiso) (p, q)
     obtain ⟨i⟩ := nonempty_extSpectralSequenceInto_pageInfinityIso.{w', w} M K hzero hiso p q
-    exact ⟨(((SpectralSequence.shiftStart_pageInfinityIso
+    exact ⟨(((CategoryTheory.SpectralSequence.shiftStart_pageInfinityIso
         (CochainComplex.Filtered.spectralSequenceFunctor.obj
           (extIntoFilteredHomComplex.{w', w} M K)) (show (0 : ℤ) ≤ 1 by omega)
         (p, q)).trans i).addCommGroupIsoToAddEquiv).trans

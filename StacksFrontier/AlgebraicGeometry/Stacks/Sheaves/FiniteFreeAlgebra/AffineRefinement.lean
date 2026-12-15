@@ -40,15 +40,17 @@ generators.
 * [Stacks Project, Tag 021S](https://stacks.math.columbia.edu/tag/021S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U : BigFppfOver B S hS} (g : Over U)
 
 /-- The covering of an object of the site over `U` by the affine opens of its underlying scheme
@@ -80,9 +82,10 @@ theorem mem_overTopology_of_openSubObj (R : Sieve g)
 `AlgebraicGeometry.BigFppfOver.affineSubordinateCoverSlice` is affine. -/
 instance isAffine_affineSubordinateCoverSlice_obj
     (i : (affineSubordinateCover B S hS g.left).I₀) :
-    IsAffine ((toScheme B S hS).obj ((affineSubordinateCoverSlice B S hS g).X i).left) :=
+    AlgebraicGeometry.IsAffine ((toScheme B S hS).obj ((affineSubordinateCoverSlice B S hS g).X i).left) :=
   i.down.1.property
 
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

@@ -276,10 +276,10 @@ theorem isZero_homology_extendedCechComplex_uliftModule_iff (M : ModuleCat.{u} R
       (HomologicalComplex.ExactAt.of_isZero (isZero_extendedCechComplex_X f
         (ModuleCat.of R (ULift.{v} (M : Type u))) i (Or.inl hneg))).isZero_homology
   · obtain ⟨n, rfl⟩ : ∃ n : ℕ, i = (n : ℤ) := ⟨i.toNat, by omega⟩
-    have eM := HomologicalComplex.extendHomologyIso (Cech.cechComplex f (M : Type u))
+    have eM := HomologicalComplex.extendHomologyIso (Root.Cech.cechComplex f (M : Type u))
       ComplexShape.embeddingUpNat (j := n) (j' := (n : ℤ)) (by simp)
     have eU := HomologicalComplex.extendHomologyIso
-      (Cech.cechComplex f (ULift.{v} (M : Type u)))
+      (Root.Cech.cechComplex f (ULift.{v} (M : Type u)))
       ComplexShape.embeddingUpNat (j := n) (j' := (n : ℤ)) (by simp)
     exact eM.isZero_iff.trans
       ((isZero_homology_cechComplex_uliftModule_iff f n).trans eU.isZero_iff.symm)

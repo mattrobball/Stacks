@@ -78,19 +78,21 @@ base change of the old one.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The first projection out of a fibre product of schemes is flat at a point as soon as the
 base morphism it is pulled back along is flat at the image of that point, since the local ring
 of the fibre product is a localization of the tensor product of the local rings of the other
 three corners. -/
 public lemma isFlatAt_pullback_fst_of_isFlatAt
-    {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (t : (Limits.pullback f g).carrier)
+    {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (t : (Limits.pullback f g).carrier)
     (hg : IsFlatAt g.toLRSHom.toShHom ((Limits.pullback.snd f g).base t)) :
     IsFlatAt (Limits.pullback.fst f g).toLRSHom.toShHom t := by
   let pX : Limits.pullback f g ⟶ X := Limits.pullback.fst f g
@@ -129,7 +131,7 @@ new base at that point. Nothing is assumed of the base morphism, so this holds f
 base change. This is a restatement of `AlgebraicGeometry.modulePullback_isFlatOverAt`. -/
 @[stacks 047C "part (1)"]
 public lemma modulePullback_isFlatOverAt_of_isFlatOverAt
-    {X S S' X' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
+    {X S S' X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
     {g' : X' ⟶ X} {f' : X' ⟶ S'} (h : IsPullback g' f' f g)
     (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) [F.IsQuasicoherent]
     (x' : X') (hF : IsFlatOverAt f.toLRSHom.toShHom F (g' x')) :
@@ -140,7 +142,7 @@ public lemma modulePullback_isFlatOverAt_of_isFlatOverAt
 module along a cartesian square descends at a point at which the base morphism is flat. -/
 @[stacks 047C "part (2)", sga "3 V 7.4" "(i) descent"]
 public lemma isFlatOverAt_of_modulePullback
-    {X S S' X' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
+    {X S S' X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
     {g' : X' ⟶ X} {f' : X' ⟶ S'} (h : IsPullback g' f' f g)
     (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) [F.IsQuasicoherent]
     (x' : X') (hg : IsFlatAt g.toLRSHom.toShHom (f' x'))
@@ -160,7 +162,7 @@ public lemma isFlatOverAt_of_modulePullback
   have hgpflat : IsFlatAt g'.toLRSHom.toShHom x' := by
     change (g'.stalkMap x').hom.Flat
     rw [← show e.hom ≫ Limits.pullback.fst f g = g' by
-      simp [e, h.isoPullback_hom_fst], Scheme.Hom.stalkMap_comp]
+      simp [e, h.isoPullback_hom_fst], AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
     change (e.hom.stalkMap x').hom.comp ((Limits.pullback.fst f g).stalkMap t).hom |>.Flat
     exact RingHom.Flat.comp hpflat
       (.of_bijective (ConcreteCategory.bijective_of_isIso (e.hom.stalkMap x')))
@@ -169,7 +171,7 @@ public lemma isFlatOverAt_of_modulePullback
     ((modulePullback g'.toLRSHom.toShHom).obj F) x'
   rw [← show f'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom =
       g'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom by
-    simpa only [Scheme.Hom.comp_toLRSHom, LocallyRingedSpace.comp_toShHom] using
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_toLRSHom, AlgebraicGeometry.LocallyRingedSpace.comp_toShHom] using
       (congrArg (fun k : X' ⟶ S => k.toLRSHom.toShHom) h.w).symm]
   exact IsFlatOverAt.comp f'.toLRSHom.toShHom g.toLRSHom.toShHom
     ((modulePullback g'.toLRSHom.toShHom).obj F) x' hF hg
@@ -178,10 +180,10 @@ public lemma isFlatOverAt_of_modulePullback
 of a quasi-coherent module is the preimage of the relative flat locus of the module itself. -/
 @[stacks 047C "flat locus"]
 public theorem setOf_isFlatOverAt_modulePullback
-    {X S S' X' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
+    {X S S' X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
     {g' : X' ⟶ X} {f' : X' ⟶ S'} (h : IsPullback g' f' f g)
     (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) [F.IsQuasicoherent]
-    [Flat g] :
+    [AlgebraicGeometry.Flat g] :
     {x' : X' | IsFlatOverAt f'.toLRSHom.toShHom
       ((modulePullback g'.toLRSHom.toShHom).obj F) x'} =
       g' ⁻¹' {x : X | IsFlatOverAt f.toLRSHom.toShHom F x} := by
@@ -190,7 +192,7 @@ public theorem setOf_isFlatOverAt_modulePullback
   constructor
   · intro hF
     exact isFlatOverAt_of_modulePullback h F x'
-      (by change (g.stalkMap (f' x')).hom.Flat; exact Flat.stalkMap g (f' x')) hF
+      (by change (g.stalkMap (f' x')).hom.Flat; exact AlgebraicGeometry.Flat.stalkMap g (f' x')) hF
   · exact modulePullback_isFlatOverAt h F x'
 
 /-- **Stacks Project, Tag 047C (open locus).** The relative flat locus of the pullback of a
@@ -200,26 +202,26 @@ presentation is open. Together with
 [Stacks, Tag 0399] commutes with flat base change. -/
 @[stacks 047C "open locus after base change", ega "IV 11.3.1" "more general"]
 public theorem isOpen_setOf_isFlatOverAt_modulePullback
-    {X S S' X' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
+    {X S S' X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
     {g' : X' ⟶ X} {f' : X' ⟶ S'} (h : IsPullback g' f' f g)
     (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) [F.IsQuasicoherent]
-    [F.IsFinitePresentation] [LocallyOfFinitePresentation f] :
+    [F.IsFinitePresentation] [AlgebraicGeometry.LocallyOfFinitePresentation f] :
     IsOpen {x' : X' | IsFlatOverAt f'.toLRSHom.toShHom
       ((modulePullback g'.toLRSHom.toShHom).obj F) x'} := by
   let F' : X'.Modules := (modulePullback g'.toLRSHom.toShHom).obj F
   let _ : F'.IsQuasicoherent := SheafOfModules.modulePullback_isQuasicoherent _ F
   let _ : F'.IsFinitePresentation :=
     Stacks.SheafOfModules.modulePullback_isFinitePresentation _ F
-  have : LocallyOfFinitePresentation f' := by
-    have : LocallyOfFinitePresentation (Limits.pullback.snd f g) := inferInstance
-    have : LocallyOfFinitePresentation h.isoPullback.hom := inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f' := by
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (Limits.pullback.snd f g) := inferInstance
+    have : AlgebraicGeometry.LocallyOfFinitePresentation h.isoPullback.hom := inferInstance
     rw [show f' = h.isoPullback.hom ≫ Limits.pullback.snd f g by simp]
     infer_instance
   exact isOpen_setOf_flatOverAt f' F'
 
 /-- A module whose stalk at a point is zero is flat over the target at that point, the zero
 module being free. -/
-private lemma isFlatOverAt_of_stalk_eq_zero {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+private lemma isFlatOverAt_of_stalk_eq_zero {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     (F : SheafOfModules.{u} (structureSheafRing X)) (x : X)
     (h0 : ∀ a : TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) F.val.presheaf x, a = 0) :
     IsFlatOverAt f F x := by
@@ -238,27 +240,27 @@ private lemma isFlatOverAt_of_stalk_eq_zero {X Y : RingedSpace.{u, u}} (f : X �
 image in `S` by a cartesian square whose lower edge is flat, being a base change of an extension
 of residue fields. -/
 private lemma exists_isPullback_fiberHom_baseChange
-    {X Y S S' X' Y' : Scheme.{u}} {f : X ⟶ Y} {pY : Y ⟶ S} {g : S' ⟶ S}
+    {X Y S S' X' Y' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {pY : Y ⟶ S} {g : S' ⟶ S}
     {qY : Y' ⟶ Y} {pY' : Y' ⟶ S'} {qX : X' ⟶ X} {f' : X' ⟶ Y'}
     (hY : IsPullback qY pY' pY g) (hX : IsPullback qX f' f qY) (s' : S') :
     ∃ (eX : (f' ≫ pY').fiber s' ⟶ (f ≫ pY).fiber (g s'))
       (eY : pY'.fiber s' ⟶ pY.fiber (g s')),
       IsPullback eX (Stacks.Flatness.fiberHom f' pY' s')
         (Stacks.Flatness.fiberHom f pY (g s')) eY ∧
-      eX ≫ (f ≫ pY).fiberι (g s') = (f' ≫ pY').fiberι s' ≫ qX ∧ Flat eY := by
+      eX ≫ (f ≫ pY).fiberι (g s') = (f' ≫ pY').fiberι s' ≫ qX ∧ AlgebraicGeometry.Flat eY := by
   have hXS : IsPullback qX (f' ≫ pY') (f ≫ pY) g := hX.paste_vert hY
   obtain ⟨eX, hbX, hAX⟩ :
       ∃ eX : (f' ≫ pY').fiber s' ⟶ (f ≫ pY).fiber (g s'),
         IsPullback eX ((f' ≫ pY').fiberToSpecResidueField s')
-          ((f ≫ pY).fiberToSpecResidueField (g s')) (Spec.map (g.residueFieldMap s')) ∧
+          ((f ≫ pY).fiberToSpecResidueField (g s')) (AlgebraicGeometry.Spec.map (g.residueFieldMap s')) ∧
         eX ≫ (f ≫ pY).fiberι (g s') = (f' ≫ pY').fiberι s' ≫ qX :=
-    ⟨_, isPullback_fiberToSpecResidueField_of_isPullback hXS s', Limits.pullback.lift_fst ..⟩
+    ⟨_, AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback hXS s', Limits.pullback.lift_fst ..⟩
   obtain ⟨eY, hbY, hAY⟩ :
       ∃ eY : pY'.fiber s' ⟶ pY.fiber (g s'),
         IsPullback eY (pY'.fiberToSpecResidueField s')
-          (pY.fiberToSpecResidueField (g s')) (Spec.map (g.residueFieldMap s')) ∧
+          (pY.fiberToSpecResidueField (g s')) (AlgebraicGeometry.Spec.map (g.residueFieldMap s')) ∧
         eY ≫ pY.fiberι (g s') = pY'.fiberι s' ≫ qY :=
-    ⟨_, isPullback_fiberToSpecResidueField_of_isPullback hY s', Limits.pullback.lift_fst ..⟩
+    ⟨_, AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback hY s', Limits.pullback.lift_fst ..⟩
   have hcomm : eX ≫ Stacks.Flatness.fiberHom f pY (g s') =
       Stacks.Flatness.fiberHom f' pY' s' ≫ eY := by
     refine Limits.pullback.hom_ext ?_ ?_
@@ -278,9 +280,9 @@ private lemma exists_isPullback_fiberHom_baseChange
       calc eX ≫ Stacks.Flatness.fiberHom f pY (g s') ≫ pY.fiberToSpecResidueField (g s')
           = eX ≫ (f ≫ pY).fiberToSpecResidueField (g s') := by
             rw [Stacks.Flatness.fiberHom_fiberToSpecResidueField]
-        _ = (f' ≫ pY').fiberToSpecResidueField s' ≫ Spec.map (g.residueFieldMap s') := hbX.w
+        _ = (f' ≫ pY').fiberToSpecResidueField s' ≫ AlgebraicGeometry.Spec.map (g.residueFieldMap s') := hbX.w
         _ = (Stacks.Flatness.fiberHom f' pY' s' ≫ pY'.fiberToSpecResidueField s') ≫
-              Spec.map (g.residueFieldMap s') := by
+              AlgebraicGeometry.Spec.map (g.residueFieldMap s') := by
           rw [Stacks.Flatness.fiberHom_fiberToSpecResidueField]
         _ = (Stacks.Flatness.fiberHom f' pY' s' ≫ eY) ≫
               pY.fiberToSpecResidueField (g s') := by
@@ -292,7 +294,7 @@ private lemma exists_isPullback_fiberHom_baseChange
 
 /-- Flatness over the base together with flatness on the fibre, with the point of the base given
 by an equation identifying it with the image of the point of the source. -/
-private lemma isFlatOverBaseAndFiberAt_of_eq {X Y S : Scheme.{u}} (f : X ⟶ Y) (pY : Y ⟶ S)
+private lemma isFlatOverBaseAndFiberAt_of_eq {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (pY : Y ⟶ S)
     (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) (x : X) (s : S)
     (hs : (f ≫ pY) x = s)
     (hbase : IsFlatOverAt (f ≫ pY).toLRSHom.toShHom F x)
@@ -305,7 +307,7 @@ private lemma isFlatOverBaseAndFiberAt_of_eq {X Y S : Scheme.{u}} (f : X ⟶ Y) 
 
 /-- A point of a fibre is the one determined by a point of the source as soon as the inclusion of
 the fibre carries it to that point. -/
-private lemma asFiber_eq_of_fiberι_eq {X S : Scheme.{u}} (f : X ⟶ S) (s : S) (z : f.fiber s)
+private lemma asFiber_eq_of_fiberι_eq {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (s : S) (z : f.fiber s)
     (y : X) (hy : f y = s) (h : y = f.fiberι s z) : hy ▸ f.asFiber y = z := by
   cases hy
   exact (f.fiberι _).isEmbedding.injective (by simpa using h)
@@ -315,12 +317,12 @@ with `X` locally of finite presentation over the base and `Y` locally of finite 
 locus where a finitely presented quasi-coherent `𝒪_X`-module is flat over `Y` is open, because `f`
 is then itself locally of finite presentation. -/
 @[stacks 05VJ "open locus"]
-public theorem isOpen_setOf_isFlatOverAt_of_locallyOfFiniteType {X Y S : Scheme.{u}}
+public theorem isOpen_setOf_isFlatOverAt_of_locallyOfFiniteType {X Y S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (pY : Y ⟶ S)
     (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) [F.IsQuasicoherent]
-    [F.IsFinitePresentation] [LocallyOfFinitePresentation (f ≫ pY)] [LocallyOfFiniteType pY] :
+    [F.IsFinitePresentation] [AlgebraicGeometry.LocallyOfFinitePresentation (f ≫ pY)] [AlgebraicGeometry.LocallyOfFiniteType pY] :
     IsOpen {x : X | IsFlatOverAt f.toLRSHom.toShHom F x} := by
-  have : LocallyOfFinitePresentation f := locallyOfFinitePresentation_of_comp f pY
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := locallyOfFinitePresentation_of_comp f pY
   let F₀ : X.Modules := F
   have : F₀.IsQuasicoherent := ‹F.IsQuasicoherent›
   have : F₀.IsFinitePresentation := ‹F.IsFinitePresentation›
@@ -333,11 +335,11 @@ over `Y` commutes with an arbitrary base change `S' ⟶ S`: the corresponding lo
 preimage of the original one. -/
 @[stacks 05VJ "base change"]
 public theorem setOf_isFlatOverAt_modulePullback_of_isFlatOver
-    {X Y S S' X' Y' : Scheme.{u}} {f : X ⟶ Y} {pY : Y ⟶ S} {g : S' ⟶ S}
+    {X Y S S' X' Y' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {pY : Y ⟶ S} {g : S' ⟶ S}
     {qY : Y' ⟶ Y} {pY' : Y' ⟶ S'} {qX : X' ⟶ X} {f' : X' ⟶ Y'}
     (hY : IsPullback qY pY' pY g) (hX : IsPullback qX f' f qY)
     (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) [F.IsQuasicoherent]
-    [F.IsFinitePresentation] [LocallyOfFinitePresentation (f ≫ pY)] [LocallyOfFiniteType pY]
+    [F.IsFinitePresentation] [AlgebraicGeometry.LocallyOfFinitePresentation (f ≫ pY)] [AlgebraicGeometry.LocallyOfFiniteType pY]
     (hF : IsFlatOver (f ≫ pY).toLRSHom.toShHom F) :
     {x' : X' | IsFlatOverAt f'.toLRSHom.toShHom
         ((modulePullback qX.toLRSHom.toShHom).obj F) x'} =
@@ -363,7 +365,7 @@ public theorem setOf_isFlatOverAt_modulePullback_of_isFlatOver
       modulePullback_isFlatOverAt
         (Stacks.Flatness.isPullback_fiberHom f' pY' ((f' ≫ pY') x')).flip _
         ((f' ≫ pY').asFiber x')
-        (by simpa only [Scheme.Hom.fiberι_asFiber] using hG)
+        (by simpa only [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber] using hG)
     have hmod :
         (modulePullback ((f' ≫ pY').fiberι ((f' ≫ pY') x')).toLRSHom.toShHom).obj
             ((modulePullback qX.toLRSHom.toShHom).obj F) ≅
@@ -381,7 +383,7 @@ public theorem setOf_isFlatOverAt_modulePullback_of_isFlatOver
           ((f ≫ pY).fiberι (g ((f' ≫ pY') x'))).toLRSHom.toShHom).obj F)
         (eX ((f' ≫ pY').asFiber x')) :=
       isFlatOverAt_of_modulePullback hcart _ ((f' ≫ pY').asFiber x')
-        (Flat.stalkMap eY _) (isFlatOverAt_of_moduleIso _ hmod _ hfibG)
+        (AlgebraicGeometry.Flat.stalkMap eY _) (isFlatOverAt_of_moduleIso _ hmod _ hfibG)
     have hbaseEq : (f ≫ pY) (qX x') = g ((f' ≫ pY') x') := by
       simpa using congrArg (fun k : X' ⟶ S => k x') hXS.w
     have hpoint : hbaseEq ▸ (f ≫ pY).asFiber (qX x') = eX ((f' ≫ pY').asFiber x') :=
@@ -391,7 +393,7 @@ public theorem setOf_isFlatOverAt_modulePullback_of_isFlatOver
           have h : ((f' ≫ pY').fiberι ((f' ≫ pY') x') ≫ qX) ((f' ≫ pY').asFiber x') =
               (eX ≫ (f ≫ pY).fiberι (g ((f' ≫ pY') x'))) ((f' ≫ pY').asFiber x') := by
             rw [hAX]
-          simpa only [Scheme.Hom.comp_apply, Scheme.Hom.fiberι_asFiber] using h)
+          simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber] using h)
     exact ((Stacks.Flatness.isFlatOverBaseAndFiberAt_iff f pY F (qX x') hx).mp
       (isFlatOverBaseAndFiberAt_of_eq f pY F (qX x') (g ((f' ≫ pY') x')) hbaseEq
         (hF (qX x')) (hpoint ▸ hfibF))).2
@@ -399,3 +401,4 @@ public theorem setOf_isFlatOverAt_modulePullback_of_isFlatOver
       (by simpa only [not_exists, not_not] using hx)
 
 end AlgebraicGeometry
+end Stacks

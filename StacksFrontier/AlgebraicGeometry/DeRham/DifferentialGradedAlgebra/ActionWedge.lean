@@ -27,17 +27,19 @@ complexes.
 @[expose] public section
 
 
-open CategoryTheory Opposite TopologicalSpace ComplexShape
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
+open scoped _root_.TensorProduct
 open scoped Stacks.Topology.SheafTensorAdditiveOnOpens
 open Stacks.SheafOfModules.Tensor (ringSheaf sheafTensor)
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
@@ -68,7 +70,7 @@ private theorem extendXIso_inv_val_app_heq
 `Tot(Ω^• ⊗_A Ω^•) ⟶ Ω^•` of the regular right differential graded module is the wedge product of
 Tag 0FM2, read on the extensions by zero to `ℤ`-indexed complexes. -/
 theorem dgAction_regular_deRham :
-    dgAction (_root_.SheafOfModules.DifferentialGradedModule.regularModule
+    dgAction (SheafOfModules.DifferentialGradedModule.regularModule
       (deRhamDifferentialGradedAlgebra B D)) = multiplicationInt (wedgeProduct B D) := by
   refine HomologicalComplex.hom_ext _ _ fun k => ?_
   refine HomologicalComplex.mapBifunctor.hom_ext fun i j hij => ?_
@@ -111,10 +113,10 @@ theorem dgAction_regular_deRham :
       (e₂.hom.val.app U y)) ?_ ?_)
     · refine (heq_of_eq (congrArg (fun z => ((deRhamDifferentialGradedAlgebra B D).complex.XIsoOfEq
         hij).hom.val.app U z) (dgActionComponent_unit_apply
-          (_root_.SheafOfModules.DifferentialGradedModule.regularModule
+          (SheafOfModules.DifferentialGradedModule.regularModule
             (deRhamDifferentialGradedAlgebra B D)) p q U x y))).trans ?_
       refine (heq_of_eq (XIsoOfEq_hom_val_app _ hij U _)).trans ?_
-      refine (_root_.SheafOfModules.gradedCast_heq _ _ _).trans ?_
+      refine (SheafOfModules.gradedCast_heq _ _ _).trans ?_
       exact deRhamDifferentialGradedAlgebra_mul B D p q U x y _ _
         (extendXIso_hom_val_app_heq K _ U x) (extendXIso_hom_val_app_heq K _ U y)
     · refine HEq.symm ?_
@@ -130,3 +132,4 @@ theorem dgAction_regular_deRham :
       exact wedgeProduct_summand_unit_apply B D p q U _ _
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

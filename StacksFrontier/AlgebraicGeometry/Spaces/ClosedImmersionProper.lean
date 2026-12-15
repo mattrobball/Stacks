@@ -72,15 +72,17 @@ algebraicity hypotheses that the argument does not use.
 * [Stacks Project, Tag 01W5](https://stacks.math.columbia.edu/tag/01W5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Closed sets of points of a represented presheaf -/
 
@@ -155,7 +157,7 @@ being a closed immersion of schemes is. -/
 theorem isClosedImmersion_isStableUnderBaseChange :
     MorphismProperty.IsStableUnderBaseChange
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) :=
   MorphismProperty.relative_isStableUnderBaseChange _
 
@@ -174,12 +176,12 @@ theorem isQuasiCompactSpace_of_isClosedImmersion
     hf.2 a (hf.1.fst a) (hf.1.snd a) sq
   have hsurj : MorphismProperty.IsStableUnderBaseChange
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hetale : MorphismProperty.IsStableUnderBaseChange
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) :=
     MorphismProperty.relative_isStableUnderBaseChange _
   refine ⟨hf.1.pullback a, hf.1.fst a, hci.isClosedEmbedding.compactSpace,
@@ -243,3 +245,4 @@ theorem isClosedMorphism_of_isClosedImmersion (hX : IsAlgebraicSpace B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

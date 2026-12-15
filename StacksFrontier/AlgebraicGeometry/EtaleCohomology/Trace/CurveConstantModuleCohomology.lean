@@ -147,7 +147,7 @@ end Underlying
 section Trace
 
 variable {K : Type u} [Field K] [IsAlgClosed K] {C : Scheme.{u}} (q : C ⟶ Spec (.of K))
-  [IsCurve K q] [Smooth q] [IsProper q] (Λ : Type) [Ring Λ] [Fintype Λ]
+  [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] (Λ : Type) [Ring Λ] [Fintype Λ]
   (hn : IsUnit ((Fintype.card Λ : ℕ) : K)) {ζ : K} (hζ : IsPrimitiveRoot ζ (Fintype.card Λ))
 
 omit [Fintype Λ] in
@@ -173,7 +173,7 @@ lemma shrink_card_nsmul_eq_zero (E : ModuleCat.{u + 1} Λ) [Finite E] (a : Shrin
 
 /-- **`τ_E` as an isomorphism of abelian groups**: `H²(C, E_C) ≃+ E`. -/
 def curveConstantModuleTraceAddEquiv (E : ModuleCat.{u + 1} Λ) [Finite E] :
-    ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
         ((constantSheaf C.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E) ≃+ E :=
   (etaleModuleCohomologyAddEquivSheafH C _ 2).trans
     ((sheafHAddEquivOfIso (underlyingConstantSheafIso C E Shrink.addEquiv.symm) 2).trans
@@ -202,7 +202,7 @@ private theorem zmodEval_symm_constantSheafMap {E E' : ModuleCat.{u + 1} Λ} [Fi
 
 /-- **`τ_E` is `Λ`-linear.** -/
 theorem curveConstantModuleTraceAddEquiv_smul (E : ModuleCat.{u + 1} Λ) [Finite E] (a : Λ)
-    (x : ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    (x : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
         ((constantSheaf C.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E)) :
     curveConstantModuleTraceAddEquiv q Λ hn hζ E (a • x) =
       a • curveConstantModuleTraceAddEquiv q Λ hn hζ E x := by
@@ -220,10 +220,10 @@ theorem curveConstantModuleTraceAddEquiv_smul (E : ModuleCat.{u + 1} Λ) [Finite
 /-- **`τ_E` is natural in `E`.** -/
 theorem curveConstantModuleTraceAddEquiv_naturality {E E' : ModuleCat.{u + 1} Λ} [Finite E]
     [Finite E'] (g : E ⟶ E')
-    (x : ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    (x : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
         ((constantSheaf C.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E)) :
     curveConstantModuleTraceAddEquiv q Λ hn hζ E'
-        ((((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+        ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
           ((constantSheaf C.smallEtaleTopology (ModuleCat.{u + 1} Λ)).map g)).hom x) =
       g (curveConstantModuleTraceAddEquiv q Λ hn hζ E x) := by
   let c : Shrink.{0} E →+ Shrink.{0} E' := (Shrink.addEquiv.{0} (α := E')).symm.toAddMonoidHom.comp
@@ -241,7 +241,7 @@ theorem curveConstantModuleTraceAddEquiv_naturality {E E' : ModuleCat.{u + 1} Λ
 /-- **`τ_E : H²(C, E_C) ≅ E`**, `Λ`-linearly, for a finite `Λ`-module `E`: the computation
 `H²(C, M) = M` of the proof of Tag 03VK, through the fundamental class of `C` attached to `ζ`. -/
 def curveConstantModuleTrace (E : ModuleCat.{u + 1} Λ) [Finite E] :
-    ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
         ((constantSheaf C.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E) ≃ₗ[Λ] E :=
   { curveConstantModuleTraceAddEquiv q Λ hn hζ E with
     map_smul' := curveConstantModuleTraceAddEquiv_smul q Λ hn hζ E }
@@ -251,7 +251,7 @@ section Boundary
 variable {U : Scheme.{u}} (jC : U ⟶ C) [IsOpenImmersion jC]
   (hfin : ((Set.range jC.base)ᶜ).Finite)
 
-omit [Fintype Λ] [IsCurve K q] [IsProper q] in
+omit [Fintype Λ] [AlgebraicGeometry.IsCurve K q] [IsProper q] in
 include q hfin in
 /-- The closed complement of an open immersion into a curve over an algebraically closed field
 with finite complement is an affine scheme of closed points with separably closed residue
@@ -288,12 +288,12 @@ theorem complement_isAffine_and_isClosed_and_isSepClosed :
     MorphismProperty.comp_mem @LocallyOfFiniteType _ _ ‹_› ‹_›
   exact isAffine_and_isClosed_and_isSepClosed_of_finite (ι ≫ q)
 
-omit [Fintype Λ] [IsCurve K q] [IsProper q] in
+omit [Fintype Λ] [AlgebraicGeometry.IsCurve K q] [IsProper q] in
 include q hfin in
 /-- `H²(C, j_! j^{-1} N) ≅ H²(C, N)` through the counit, for an open `j : U ⟶ C` with finite
 complement. -/
 theorem isIso_rightDerivedPlus_two_counit_of_finite_compl (N : EtaleModules.{u, 0} Λ C) :
-    IsIso (((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus 2).map
+    IsIso (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) 2)).map
       ((etaleModuleExtensionByZeroAdj.{u, 0} Λ jC).counit.app N)) :=
   have h := complement_isAffine_and_isClosed_and_isSepClosed q jC hfin
   have := h.1
@@ -303,16 +303,16 @@ theorem isIso_rightDerivedPlus_two_counit_of_finite_compl (N : EtaleModules.{u, 
 finite `Λ`-module `E`: `j^{-1}` of the constant sheaf is the constant sheaf, the boundary does not
 contribute to `H²`, and `τ_E`. -/
 def curveExtensionByZeroConstantTrace (E : ModuleCat.{u + 1} Λ) [Finite E] :
-    ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
         ((etaleModuleExtensionByZero.{u, 0} Λ jC).obj
           ((constantSheaf U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E)) ≃ₗ[Λ] E :=
   haveI := isIso_rightDerivedPlus_two_counit_of_finite_compl q Λ jC hfin
     ((constantSheaf C.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E)
-  ((((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).mapIso
+  ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).mapIso
       ((etaleModuleExtensionByZero.{u, 0} Λ jC).mapIso
         (((etaleModuleInverseImageConstantIso.{u, 0} Λ jC).app E).symm ≪≫
           (etaleModuleInverseImageRestrictionIso.{u, 0} Λ jC).app _)) ≪≫
-    asIso (((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus 2).map
+    asIso (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) 2)).map
       ((etaleModuleExtensionByZeroAdj.{u, 0} Λ jC).counit.app
         ((constantSheaf C.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E)))).toLinearEquiv).trans
     (curveConstantModuleTrace q Λ hn hζ E)
@@ -320,11 +320,11 @@ def curveExtensionByZeroConstantTrace (E : ModuleCat.{u + 1} Λ) [Finite E] :
 /-- **`H²(C, j_!(E_U)) ≅ E` is natural in `E`.** -/
 theorem curveExtensionByZeroConstantTrace_naturality {E E' : ModuleCat.{u + 1} Λ} [Finite E]
     [Finite E'] (g : E ⟶ E')
-    (x : ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    (x : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
         ((etaleModuleExtensionByZero.{u, 0} Λ jC).obj
           ((constantSheaf U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E))) :
     curveExtensionByZeroConstantTrace q Λ hn hζ jC hfin E'
-        ((((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+        ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
           ((etaleModuleExtensionByZero.{u, 0} Λ jC).map
             ((constantSheaf U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).map g))).hom x) =
       g (curveExtensionByZeroConstantTrace q Λ hn hζ jC hfin E x) := by
@@ -348,7 +348,7 @@ theorem curveExtensionByZeroConstantTrace_naturality {E E' : ModuleCat.{u + 1} �
     exact congrArg (_ ≫ ·)
       ((etaleModuleExtensionByZeroAdj.{u, 0} Λ jC).counit.naturality (cC.map g))
   have hx := congrArg (fun f => f.hom x)
-    (congrArg ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map key)
+    (congrArg ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map key)
   simp only [Functor.map_comp, ModuleCat.hom_comp, LinearMap.comp_apply] at hx
   simp only [curveExtensionByZeroConstantTrace, LinearEquiv.trans_apply]
   refine (congrArg (curveConstantModuleTraceAddEquiv q Λ hn hζ E') ?_).trans

@@ -35,7 +35,7 @@ and deduces from it, through Stacks 06XK, that the induced functor on the quotie
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf)
 open Stacks.AlgebraicGeometry.ProjSheafFunctoriality
 
 namespace Stacks.AlgebraicGeometry.ProjSerreCorrespondence
@@ -67,7 +67,7 @@ public theorem faithful_irrelevantQuotientFunctor
   have := isSerreClass_irrelevantModules 𝒮 hd
   have := preservesFiniteLimits_finiteAssociatedSheafFunctor.{u, w} 𝒮
   have := preservesFiniteColimits_finiteAssociatedSheafFunctor.{u, w} 𝒮
-  exact (ObjectProperty.SerreClassLocalization.faithful_iff
+  exact (CategoryTheory.ObjectProperty.SerreClassLocalization.faithful_iff
     (toIrrelevantQuotient.{u, u, w} 𝒮 hd) (irrelevantModules.{u, u, w} 𝒮 d)
     (irrelevantQuotientFunctor.{u, w} 𝒮 hd)
     (irrelevantQuotientFunctorFac 𝒮 hd)).2

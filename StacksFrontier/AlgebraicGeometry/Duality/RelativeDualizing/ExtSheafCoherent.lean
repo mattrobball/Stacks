@@ -82,12 +82,12 @@ coherent cohomology sheaves. -/
 theorem derivedCategoryBPlus_restrict_of_isDualizingComplex {K : DerivedCategory X.Modules}
     (hK : IsDualizingComplex K) {U : X.Opens} (hU : IsAffineOpen U) :
     DerivedCategoryB.derivedCategoryBPlus
-      (fun M : U.toScheme.Modules => _root_.SheafOfModules.IsCoherent M)
+      (fun M : U.toScheme.Modules => Root.SheafOfModules.IsCoherent M)
       ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj K) := by
   refine ⟨isBoundedBelow_restrict_of_hasDualizingModelOn (hK U hU), fun n => ?_⟩
-  refine isCoherent_of_modulesIso ((DerivedCategoryB.mapDerivedCategoryHomologyIso
+  refine AlgebraicGeometry.isCoherent_of_modulesIso ((DerivedCategoryB.mapDerivedCategoryHomologyIso
     (Scheme.Modules.restrictFunctor U.ι) n).app K).symm ?_
-  exact isCoherent_restrict_of_isOpenImmersion U.ι _
+  exact AlgebraicGeometry.isCoherent_restrict_of_isOpenImmersion U.ι _
     (isCoherent_homology_of_isDualizingComplex hK n)
 
 /-- **The first assertion of [Stacks, Tag 0ECM].** Let `X` be a locally Noetherian scheme, `K` a
@@ -96,13 +96,13 @@ dualizing complex on `X` and `F` a coherent `𝒪_X`-module. Then every Ext shea
 @[stacks 0ECM "the coherence assertion: for F coherent on a locally Noetherian scheme and K a \
 dualizing complex, each Ext sheaf E^i = Ext^{-i}(F, K) is a coherent O_X-module",
   sga "6 I 3.7" "Clause b), special case"]
-theorem isCoherent_extSheafOf (F : X.Modules) [hF : _root_.SheafOfModules.IsCoherent F]
+theorem isCoherent_extSheafOf (F : X.Modules) [hF : Root.SheafOfModules.IsCoherent F]
     {K : DerivedCategory X.Modules} (hK : IsDualizingComplex K) (i : ℤ) :
-    _root_.SheafOfModules.IsCoherent (extSheafOf F K i) := by
+    Root.SheafOfModules.IsCoherent (extSheafOf F K i) := by
   have hE : DerivedCategoryB.derivedCategoryBMinus
-      (fun M : X.Modules => _root_.SheafOfModules.IsCoherent M)
+      (fun M : X.Modules => Root.SheafOfModules.IsCoherent M)
       ((DerivedCategory.singleFunctor X.Modules 0).obj F) :=
-    derivedCategoryBMinus_isCoherent_singleFunctor_obj F hF
+    AlgebraicGeometry.derivedCategoryBMinus_isCoherent_singleFunctor_obj F hF
   refine AlgebraicGeometry.Modules.isCoherent_of_restrict _
     (fun V : X.affineOpens => (V : X.Opens)) (iSup_affineOpens_eq_top X) fun V => ?_
   have _ := Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits
@@ -110,23 +110,23 @@ theorem isCoherent_extSheafOf (F : X.Modules) [hF : _root_.SheafOfModules.IsCohe
   have _ := Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits
     (R := X.ringCatSheaf) (V : X.Opens)
   have _ : IsAffine (V : X.Opens).toScheme := V.property
-  have hE' := derivedCategoryBMinus_isCoherent_restrictFunctor_mapDerivedCategory
+  have hE' := AlgebraicGeometry.derivedCategoryBMinus_isCoherent_restrictFunctor_mapDerivedCategory
     (V : X.Opens).ι ((DerivedCategory.singleFunctor X.Modules 0).obj F) hE
   have hK' := derivedCategoryBPlus_restrict_of_isDualizingComplex hK V.property
-  have hres := isCoherent_homology_derivedSheafHom_of_isAffine (V : X.Opens).toScheme
+  have hres := AlgebraicGeometry.isCoherent_homology_derivedSheafHom_of_isAffine (V : X.Opens).toScheme
     ((Scheme.Modules.restrictFunctor (V : X.Opens).ι).mapDerivedCategory.obj
       ((DerivedCategory.singleFunctor X.Modules 0).obj F))
     ((Scheme.Modules.restrictFunctor (V : X.Opens).ι).mapDerivedCategory.obj K) hE' hK' (-i)
-  refine isCoherent_of_modulesIso ((DerivedCategoryB.mapDerivedCategoryHomologyIso
+  refine AlgebraicGeometry.isCoherent_of_modulesIso ((DerivedCategoryB.mapDerivedCategoryHomologyIso
     (Scheme.Modules.restrictFunctor (V : X.Opens).ι) (-i)).app _) ?_
-  exact isCoherent_of_modulesIso
+  exact AlgebraicGeometry.isCoherent_of_modulesIso
     ((DerivedCategory.homologyFunctor (V : X.Opens).toScheme.Modules (-i)).mapIso
       (Stacks.SheafOfModules.derivedSheafHomSchemeRestrictionIso (V : X.Opens)
         ((DerivedCategory.singleFunctor X.Modules 0).obj F) K)).symm hres
 
 /-- `Stacks.Duality.isCoherent_extSheafOf` for the second coherence predicate of this branch,
 `Stacks.SheafOfModules.IsCoherent`. -/
-theorem stacksIsCoherent_extSheafOf (F : X.Modules) [hF : _root_.SheafOfModules.IsCoherent F]
+theorem stacksIsCoherent_extSheafOf (F : X.Modules) [hF : Root.SheafOfModules.IsCoherent F]
     {K : DerivedCategory X.Modules} (hK : IsDualizingComplex K) (i : ℤ) :
     Stacks.SheafOfModules.IsCoherent (extSheafOf F K i) :=
   Stacks.AlgebraicGeometry.ProperMapping.stacksIsCoherent

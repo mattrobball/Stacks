@@ -102,14 +102,16 @@ as a parameter `κ` rather than fixed at `#B`.
 * [Stacks Project, Tag 08QI](https://stacks.math.columbia.edu/tag/08QI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 open Stacks.CategoryHomology
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -245,3 +247,4 @@ def standardResolutionModuleDerivedColimitNatIso :
 end CommAlgCat
 
 end
+end Stacks

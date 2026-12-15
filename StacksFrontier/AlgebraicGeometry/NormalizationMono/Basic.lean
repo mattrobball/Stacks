@@ -105,7 +105,7 @@ public theorem isDominant_fromNormalization [IsDominant f] :
 
 /-- The morphism from the relative normalization of a dominant morphism with reduced target is
 injective on sections over every open. -/
-public theorem injective_fromNormalization_app [IsReduced Y] [IsDominant f] (U : Y.Opens) :
+public theorem injective_fromNormalization_app [AlgebraicGeometry.IsReduced Y] [IsDominant f] (U : Y.Opens) :
     Function.Injective (f.fromNormalization.app U) := by
   have : IsDominant f.fromNormalization := isDominant_fromNormalization f
   have : IsSchemeTheoreticallyDominant f.fromNormalization :=
@@ -114,7 +114,7 @@ public theorem injective_fromNormalization_app [IsReduced Y] [IsDominant f] (U :
 
 /-- For a dominant qcqs morphism `f` with reduced target `Y`, the structure sheaf of `Y`
 injects into the pushforward of the structure sheaf of the relative normalization. -/
-public theorem mono_toRingCatSheafHom_fromNormalization [IsReduced Y] [IsDominant f] :
+public theorem mono_toRingCatSheafHom_fromNormalization [AlgebraicGeometry.IsReduced Y] [IsDominant f] :
     Mono (Scheme.Hom.toRingCatSheafHom f.fromNormalization) :=
   mono_toRingCatSheafHom_of_app_injective _ (injective_fromNormalization_app f)
 
@@ -124,7 +124,7 @@ pushforward of the structure sheaf of its normalization: the morphism of sheaves
 
 Only reducedness of `X` is used; the finiteness hypothesis on irreducible components serves
 only to form the normalization. -/
-public theorem mono_toRingCatSheafHom_normalization (X : Scheme.{u}) [IsReduced X]
+public theorem mono_toRingCatSheafHom_normalization (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
     Mono (Scheme.Hom.toRingCatSheafHom (normalization X hX)) := by
   let _ := quasiCompact_fromGenericPointResidueFields X hX
@@ -136,7 +136,7 @@ into the pushforward of the structure sheaf of the normalization.
 The source states this for a reduced Nagata scheme *of dimension one*; the dimension hypothesis
 is not needed for this part of the statement. -/
 public theorem mono_toRingCatSheafHom_normalization_of_isNagataScheme (X : Scheme.{u})
-    [IsReduced X] (hX : IsNagataScheme X) :
+    [AlgebraicGeometry.IsReduced X] (hX : IsNagataScheme X) :
     Mono (Scheme.Hom.toRingCatSheafHom
       (normalization X (finite_irreducibleComponents_of_isNagataScheme X hX))) :=
   mono_toRingCatSheafHom_normalization X _

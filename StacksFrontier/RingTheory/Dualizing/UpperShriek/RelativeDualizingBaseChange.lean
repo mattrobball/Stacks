@@ -54,10 +54,11 @@ The module universe is the ring universe, the universe in which `ω^•_{A/R}` i
 * [Stacks Project, Tag 0BZS](https://stacks.math.columbia.edu/tag/0BZS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 open CochainComplex.DerivedExtensionScalars
 open RingTheory.TorIndependence
 
@@ -343,3 +344,4 @@ theorem relativeDualizingComplexBaseChange_of_flatAlgebra [IsNoetherianRing R]
 end Dualizing
 
 end
+end Stacks

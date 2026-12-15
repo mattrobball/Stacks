@@ -20,6 +20,7 @@ What remains is the specialization of the first criterion to the submonoid of no
 @[expose] public section
 
 -- The former @[stacks 05KF] theorem is the Mathlib lemma.
+namespace Stacks
 add_to_stacks 05KF Ideal.isPrime_of_maximally_disjoint
 
 -- The former @[stacks 05KG "(1)"] theorem is Mathlib's Oka criterion applied to `Ideal.FG`,
@@ -79,3 +80,4 @@ theorem isDomain_of_forall_nonzero_prime_containsNonZeroDivisor [Nontrivial R]
     simp [zero_notMem_nonZeroDivisors]
   obtain rfl : p = ⊥ := by_contra (h p hp · hpd)
   exact IsDomain.of_bot_isPrime R
+end Stacks

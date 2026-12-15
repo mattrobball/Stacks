@@ -162,23 +162,23 @@ theorem cechTermMap_eq_cechTermLinearMap {M N : ModuleCat.{max u v} R} (g : M �
 
 /-- The differential of the Čech complex, as a linear map between the Čech terms. -/
 theorem cechComplex_d_hom {N : Type*} [AddCommGroup N] [Module R N] (i : ℕ) :
-    ((Cech.cechComplex f N).d i (i + 1)).hom = Cech.cechD f N i := by
-  simp only [Cech.cechComplex, CochainComplex.of_d, ModuleCat.hom_ofHom]
+    ((Root.Cech.cechComplex f N).d i (i + 1)).hom = Cech.cechD f N i := by
+  simp only [Root.Cech.cechComplex, CochainComplex.of_d, ModuleCat.hom_ofHom]
   rfl
 
 /-- Outside the shape of `ComplexShape.up ℕ` the differential of the Čech complex vanishes. -/
 theorem cechComplex_d_hom_eq_zero {N : Type*} [AddCommGroup N] [Module R N] (i j : ℕ)
     (hij : ¬ (ComplexShape.up ℕ).Rel i j) :
-    ((Cech.cechComplex f N).d i j).hom = 0 := by
+    ((Root.Cech.cechComplex f N).d i j).hom = 0 := by
   rw [HomologicalComplex.shape _ _ _ hij, ModuleCat.hom_zero]
 
 /-- The maps of Čech terms induced by a linear map commute with every differential of the Čech
 complex, including the zero ones outside the shape. -/
 theorem cechTermLinearMap_cechComplex_d {N P : Type*} [AddCommGroup N] [Module R N]
     [AddCommGroup P] [Module R P] (g : N →ₗ[R] P) (i j : ℕ)
-    (x : (Cech.cechComplex f N).X i) :
-    cechTermLinearMap f g j (((Cech.cechComplex f N).d i j).hom x) =
-      ((Cech.cechComplex f P).d i j).hom (cechTermLinearMap f g i x) := by
+    (x : (Root.Cech.cechComplex f N).X i) :
+    cechTermLinearMap f g j (((Root.Cech.cechComplex f N).d i j).hom x) =
+      ((Root.Cech.cechComplex f P).d i j).hom (cechTermLinearMap f g i x) := by
   by_cases hij : (ComplexShape.up ℕ).Rel i j
   · obtain rfl : i + 1 = j := hij
     rw [cechComplex_d_hom, cechComplex_d_hom]

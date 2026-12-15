@@ -176,7 +176,7 @@ in `N`. Restriction of scalars along `a` does not change the underlying sheaves 
 is also a pairing of `A|_R` and `B|_R` with values in `N|_R`, and it is `R`-bilinear: a scalar
 of `R` acts on a restricted module as its image under `a` acts on the module itself. -/
 lemma IsBilinearPairing.restrictScalars
-    {q : Sheaf.moduleSheaf R' A ⨯ Sheaf.moduleSheaf R' B ⟶ Sheaf.moduleSheaf R' N}
+    {q : CategoryTheory.Sheaf.moduleSheaf R' A ⨯ CategoryTheory.Sheaf.moduleSheaf R' B ⟶ CategoryTheory.Sheaf.moduleSheaf R' N}
     (hq : IsBilinearPairing R' q) :
     IsBilinearPairing R (A := (SheafOfModules.restrictScalars a).obj A)
       (B := (SheafOfModules.restrictScalars a).obj B)
@@ -186,14 +186,14 @@ lemma IsBilinearPairing.restrictScalars
     (B := (SheafOfModules.restrictScalars a).obj B)
     (N := (SheafOfModules.restrictScalars a).obj N) q).2 ⟨hadd, hadd', ?_, ?_⟩
   · exact smulLeftSquare_restrict ((sheafCompose J (forget RingCat.{w})).map a)
-      (Sheaf.moduleSMulHom R' A) (Sheaf.moduleSMulHom R' N) q
-      (Sheaf.moduleSMulHom R ((SheafOfModules.restrictScalars a).obj A))
-      (Sheaf.moduleSMulHom R ((SheafOfModules.restrictScalars a).obj N))
+      (CategoryTheory.Sheaf.moduleSMulHom R' A) (CategoryTheory.Sheaf.moduleSMulHom R' N) q
+      (CategoryTheory.Sheaf.moduleSMulHom R ((SheafOfModules.restrictScalars a).obj A))
+      (CategoryTheory.Sheaf.moduleSMulHom R ((SheafOfModules.restrictScalars a).obj N))
       (moduleSMulHom_restrictScalars a A) (moduleSMulHom_restrictScalars a N) hsmul
   · exact smulRightSquare_restrict ((sheafCompose J (forget RingCat.{w})).map a)
-      (Sheaf.moduleSMulHom R' B) (Sheaf.moduleSMulHom R' N) q
-      (Sheaf.moduleSMulHom R ((SheafOfModules.restrictScalars a).obj B))
-      (Sheaf.moduleSMulHom R ((SheafOfModules.restrictScalars a).obj N))
+      (CategoryTheory.Sheaf.moduleSMulHom R' B) (CategoryTheory.Sheaf.moduleSMulHom R' N) q
+      (CategoryTheory.Sheaf.moduleSMulHom R ((SheafOfModules.restrictScalars a).obj B))
+      (CategoryTheory.Sheaf.moduleSMulHom R ((SheafOfModules.restrictScalars a).obj N))
       (moduleSMulHom_restrictScalars a B) (moduleSMulHom_restrictScalars a N) hsmul'
 
 end Bilinear
@@ -216,9 +216,9 @@ It is named because it is the pairing the comparison of two tensor products over
 sheaves of rings is built from, and an unnamed occurrence of it is what makes the elaboration of
 that comparison expensive. -/
 abbrev tensorSheafUniversalPairing :
-    { q : Sheaf.moduleSheaf (commRingSheaf J A hA) F ⨯
-          Sheaf.moduleSheaf (commRingSheaf J A hA) G ⟶
-        Sheaf.moduleSheaf (commRingSheaf J A hA)
+    { q : CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A hA) F ⨯
+          CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A hA) G ⟶
+        CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A hA)
           ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨A, Presheaf.isSheaf_of_isSheaf_comp _ A
             (forget₂ CommRingCat RingCat) hA⟩).obj F).obj G)) //
       IsBilinearPairing (commRingSheaf J A hA) q } :=
@@ -271,9 +271,9 @@ comparison of the two tensor products, is the morphism
 `(F|_{A₁}) ⊗_{A₁} (G|_{A₁}) ⟶ N|_{A₁}` that the *same* pairing `q` determines over `A₁`. -/
 theorem bilinearEquivTensorSheafHom_restrictScalars
     {N : SheafOfModules.{w} (commRingSheaf J A₂ h₂)}
-    (q : { q : Sheaf.moduleSheaf (commRingSheaf J A₂ h₂) F ⨯
-            Sheaf.moduleSheaf (commRingSheaf J A₂ h₂) G ⟶
-          Sheaf.moduleSheaf (commRingSheaf J A₂ h₂) N //
+    (q : { q : CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₂ h₂) F ⨯
+            CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₂ h₂) G ⟶
+          CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₂ h₂) N //
         IsBilinearPairing (commRingSheaf J A₂ h₂) q }) :
     tensorSheafRestrictScalarsHom a F G ≫
         (SheafOfModules.restrictScalars a).map (bilinearEquivTensorSheafHom (hA := h₂) q) =

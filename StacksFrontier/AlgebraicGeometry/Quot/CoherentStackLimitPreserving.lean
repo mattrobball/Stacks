@@ -49,22 +49,24 @@ inverse systems of affine schemes, and a directed set is small; the colimit stat
 * [Stacks Project, Tag 08K2](https://stacks.math.columbia.edu/tag/08K2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : CoherentSituation B S hS)
 
 /-- `Coh_{X/Y}` as a category fibred in groupoids over the big fppf site of `S`: the category of
 Stacks 08KB, projecting an object `(T, g, F)` to the scheme `T`, with the fibred-in-groupoids
 structure of Stacks 08W5. -/
-def coherentCFG : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk (coherentBasedCategory D.categoryData)
+def coherentCFG : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (coherentBasedCategory D.categoryData)
     D.isFiberedInGroupoids_siteProjection
 
 /-- **The comparison functor of Stacks 07XL for `Coh_{X/Y}` is an equivalence**, at a cofiltered
@@ -109,3 +111,4 @@ theorem isLimitPreserving_coherent_of_flatProperSupportDescends
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

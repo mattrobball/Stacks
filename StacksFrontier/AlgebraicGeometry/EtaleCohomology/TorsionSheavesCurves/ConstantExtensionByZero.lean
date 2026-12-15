@@ -56,7 +56,7 @@ theorem extensionByZero_constant_of_dense {X V : Scheme.{u}} (f : X ⟶ Spec (.o
     StrongTorsionCurveAssertions f ((extensionByZero.{u, u + 1} j).obj
       ((forgetZModSheaf V ℓ).obj (constantZMod.{u + 1, u} ℓ V))) := by
   have : NeZero ℓ := ⟨hℓ.ne_zero⟩
-  have : IsNoetherian X := TorsionCurveAssertions.isNoetherian_of_finiteType f
+  have : AlgebraicGeometry.IsNoetherian X := TorsionCurveAssertions.isNoetherian_of_finiteType f
   set F := constantZModAb X ℓ
   have hF : IsConstructibleSmallEtaleSheaf F := isConstructibleEtaleSheaf_constantSheaf X _
   have hℓF : ℓ • 𝟙 F = 0 := nsmul_id_constantSheaf_zmod.{u + 1} ℓ X.smallEtaleTopology
@@ -68,7 +68,7 @@ theorem extensionByZero_constant_of_dense {X V : Scheme.{u}} (f : X ⟶ Spec (.o
   have hij : Set.range j.base = (Set.range I.subschemeι.base)ᶜ := by
     rw [hirange, compl_compl]
   have : IsFinite (I.subschemeι ≫ f) :=
-    isFinite_comp_of_range_eq_compl_of_dense k f hdim j.opensRange (by simpa using hden)
+    AlgebraicGeometry.isFinite_comp_of_range_eq_compl_of_dense k f hdim j.opensRange (by simpa using hden)
       I.subschemeι (by rw [hirange]; rfl)
   have h₁ := TorsionCurveAssertions.of_extensionByZero_sub f I.subschemeι j hij hℓ hF hℓF h
   have hS := openClosedShortComplex_shortExact.{u, u + 1} I.subschemeι j hij F

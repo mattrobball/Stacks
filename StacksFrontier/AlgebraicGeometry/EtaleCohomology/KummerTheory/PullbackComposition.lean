@@ -25,8 +25,8 @@ along `a` and then along `b` is restriction along `b ≫ a`, read through the co
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -52,7 +52,7 @@ theorem _root_.Stacks.ExtFunctorial.mk₀_comp_mapExactFunctor_comp_iso
     (L : C ⥤ E) [L.Additive] [PreservesFiniteLimits L] [PreservesFiniteColimits L]
     (e : L ≅ A ⋙ B) {ZC : C} {ZD : D} {ZE : E} (κA : A.obj ZC ≅ ZD) (κB : B.obj ZD ≅ ZE)
     (κL : L.obj ZC ≅ ZE) (h : B.map κA.hom ≫ κB.hom = e.inv.app ZC ≫ κL.hom)
-    {F : C} {q : ℕ} (x : Ext.{w} ZC F q) :
+    {F : C} {q : ℕ} (x : CategoryTheory.Abelian.Ext.{w} ZC F q) :
     (Ext.mk₀ κB.inv).comp (((Ext.mk₀ κA.inv).comp (x.mapExactFunctor A)
         (zero_add q)).mapExactFunctor B) (zero_add q) =
       ((Ext.mk₀ κL.inv).comp (x.mapExactFunctor L) (zero_add q)).comp
@@ -158,11 +158,11 @@ theorem rootsOfUnityInverseImageComparison_comp (n : ℕ) :
   exact (etaleAbelianInverseImageCompIso'.{u, v} b a ba hba).inv.naturality
     (rootsOfUnityι.{u, v} X n)
 
-variable [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+variable [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
     HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
-  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
+  [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
     HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
-  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Z;
+  [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Z;
     HasExt.{w} (Sheaf Z.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
 
 include hba in
@@ -170,7 +170,7 @@ include hba in
 comparison `(b ≫ a)^{-1} F ≅ b^{-1} a^{-1} F`. -/
 theorem etaleCohomologyRestrictionMap_comp_eq_map_hom
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) (q : ℕ)
-    (x : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (x : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       Sheaf.H.{w} F q) :
     etaleCohomologyRestrictionMap.{u, v, w} b ((etaleAbelianInverseImage.{u, v} a).obj F) q
         (etaleCohomologyRestrictionMap.{u, v, w} a F q x) =
@@ -192,7 +192,7 @@ include hba in
 /-- **Pullback on `H^q(-, μ_n)` is functorial**: `b^* (a^* x) = (b ≫ a)^* x` for
 `Stacks.EtaleCohomology.rootsOfUnityPullbackMap`. -/
 theorem rootsOfUnityPullbackMap_comp (n q : ℕ)
-    (x : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (x : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       Sheaf.H.{w} (rootsOfUnitySheaf.{u, v} X n) q) :
     rootsOfUnityPullbackMap.{u, v, w} b n q (rootsOfUnityPullbackMap.{u, v, w} a n q x) =
       rootsOfUnityPullbackMap.{u, v, w} ba n q x :=

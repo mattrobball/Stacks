@@ -103,7 +103,7 @@ abbrev Sec (X : Scheme.{u}) :
 
 /-- The right derived functors of global sections are additive. -/
 instance additive_derived (X : Scheme.{u}) (p : ℕ) : ((Sec X).rightDerived p).Additive :=
-  Functor.additive_rightDerived _ p
+  CategoryTheory.Functor.additive_rightDerived _ p
 
 /-- The structure ring map of a scheme over `k`. -/
 abbrev baseRingHom : CommRingCat.of k ⟶ X.presheaf.obj (op (⊤ : X.Opens)) :=
@@ -111,9 +111,9 @@ abbrev baseRingHom : CommRingCat.of k ⟶ X.presheaf.obj (op (⊤ : X.Opens)) :=
 
 /-- **`cohomologyOverFieldMap` is additive in the morphism.** -/
 theorem cohomologyOverFieldMap_add (p : ℕ) {A B : X.Modules} (φ ψ : A ⟶ B) :
-    cohomologyOverFieldMap k f (φ + ψ) p =
-      cohomologyOverFieldMap k f φ p + cohomologyOverFieldMap k f ψ p := by
-  unfold cohomologyOverFieldMap
+    AlgebraicGeometry.cohomologyOverFieldMap k f (φ + ψ) p =
+      AlgebraicGeometry.cohomologyOverFieldMap k f φ p + AlgebraicGeometry.cohomologyOverFieldMap k f ψ p := by
+  unfold AlgebraicGeometry.cohomologyOverFieldMap
   exact (congrArg (ModuleCat.restrictScalars (baseRingHom k f).hom).map
     (Functor.map_add ((Sec X).rightDerived p))).trans
     (Functor.map_add (ModuleCat.restrictScalars (baseRingHom k f).hom))
@@ -121,12 +121,12 @@ theorem cohomologyOverFieldMap_add (p : ℕ) {A B : X.Modules} (φ ψ : A ⟶ B)
 /-- Functoriality of `cohomologyOverFieldMap` on a triple composite. -/
 theorem cohomologyOverFieldMap_comp₃ (p : ℕ) {A B D E : X.Modules}
     (φ : A ⟶ B) (ψ : B ⟶ D) (ρ : D ⟶ E) :
-    cohomologyOverFieldMap k f (φ ≫ ψ ≫ ρ) p =
-      cohomologyOverFieldMap k f φ p ≫ cohomologyOverFieldMap k f ψ p ≫
-        cohomologyOverFieldMap k f ρ p :=
-  (cohomologyOverFieldMap_comp k f φ (ψ ≫ ρ) p).trans
-    (congrArg (fun α => cohomologyOverFieldMap k f φ p ≫ α)
-      (cohomologyOverFieldMap_comp k f ψ ρ p))
+    AlgebraicGeometry.cohomologyOverFieldMap k f (φ ≫ ψ ≫ ρ) p =
+      AlgebraicGeometry.cohomologyOverFieldMap k f φ p ≫ AlgebraicGeometry.cohomologyOverFieldMap k f ψ p ≫
+        AlgebraicGeometry.cohomologyOverFieldMap k f ρ p :=
+  (AlgebraicGeometry.cohomologyOverFieldMap_comp k f φ (ψ ≫ ρ) p).trans
+    (congrArg (fun α => AlgebraicGeometry.cohomologyOverFieldMap k f φ p ≫ α)
+      (AlgebraicGeometry.cohomologyOverFieldMap_comp k f ψ ρ p))
 
 /-- The image of a scalar in the global functions, in the `RingCat` spelling. -/
 abbrev baseScalar (c : k) : X.ringCatSheaf.obj.obj (op (⊤ : X.Opens)) := (baseRingHom k f).hom c
@@ -233,7 +233,7 @@ theorem map_scalarSmul_apply (p : ℕ) (c : k) (A : _root_.SheafOfModules.{u} X.
             (congrArg (fun r : X.ringCatSheaf.obj.obj (op (⊤ : X.Opens)) => r • y)
               (baseSection_restrict k f c')))) ?_
         exact LinearMap.map_smul (φ.val.app (op (⊤ : X.Opens))).hom (baseScalar k f c') y }
-  have : Functor.Linear k ((Sec X).rightDerived p) := Functor.linear_rightDerived _ p
+  have : Functor.Linear k ((Sec X).rightDerived p) := CategoryTheory.Functor.linear_rightDerived _ p
   have h2 : (c : k) • (𝟙 A) = scalarSmul k f c A := Category.comp_id _
   have h : ((Sec X).rightDerived p).map (c • (𝟙 A)) = c • ((Sec X).rightDerived p).map (𝟙 A) :=
     Functor.map_smul _ c (𝟙 A)
@@ -257,12 +257,12 @@ abbrev twistSectionSpace (n : ℤ) : ModuleCat.{u} k :=
 `ℒ^{⊗ n}` is additive in that section.** -/
 theorem cohomologyOverFieldMap_actionOf_add (p : ℕ) (n j : ℤ)
     (s s' : twistSectionSpace k f L n) :
-    cohomologyOverFieldMap k f
+    AlgebraicGeometry.cohomologyOverFieldMap k f
         (actionOf (sectionSiteRing X) (sectionSiteSheaf X) L F n j (s + s')) p =
-      cohomologyOverFieldMap k f (actionOf (sectionSiteRing X) (sectionSiteSheaf X) L F n j s) p +
-        cohomologyOverFieldMap k f
+      AlgebraicGeometry.cohomologyOverFieldMap k f (actionOf (sectionSiteRing X) (sectionSiteSheaf X) L F n j s) p +
+        AlgebraicGeometry.cohomologyOverFieldMap k f
           (actionOf (sectionSiteRing X) (sectionSiteSheaf X) L F n j s') p :=
-  (congrArg (fun φ => cohomologyOverFieldMap k f φ p)
+  (congrArg (fun φ => AlgebraicGeometry.cohomologyOverFieldMap k f φ p)
     (actionOf_add (sectionSiteRing X) (sectionSiteSheaf X) L F n j s s')).trans
     (cohomologyOverFieldMap_add k f p _ _)
 
@@ -302,12 +302,12 @@ theorem map_actionOf_smul_apply (p : ℕ) (n j : ℤ) (c : k)
 `ℒ^{⊗ n}` is homogeneous in that section**, read on a cohomology class. -/
 theorem cohomologyOverFieldMap_actionOf_smul_apply (p : ℕ) (n j : ℤ) (c : k)
     (s : twistSectionSpace k f L n)
-    (x : cohomologyOverField k f (TwistedGradedModule.twist X L F j) p) :
-    (cohomologyOverFieldMap k f
+    (x : AlgebraicGeometry.cohomologyOverField k f (TwistedGradedModule.twist X L F j) p) :
+    (AlgebraicGeometry.cohomologyOverFieldMap k f
         (actionOf (sectionSiteRing X) (sectionSiteSheaf X) L F n j (c • s)) p).hom x =
-      c • (cohomologyOverFieldMap k f
+      c • (AlgebraicGeometry.cohomologyOverFieldMap k f
         (actionOf (sectionSiteRing X) (sectionSiteSheaf X) L F n j s) p).hom x := by
-  unfold cohomologyOverFieldMap
+  unfold AlgebraicGeometry.cohomologyOverFieldMap
   simp only [ModuleCat.restrictScalars.smul_def]
   exact map_actionOf_smul_apply k f L F p n j c s x
 
@@ -315,18 +315,18 @@ theorem cohomologyOverFieldMap_actionOf_smul_apply (p : ℕ) (n j : ℤ) (c : k)
 `ℒ^{⊗ n}` is homogeneous in that section.** -/
 theorem cohomologyOverFieldMap_actionOf_smul (p : ℕ) (n j : ℤ) (c : k)
     (s : twistSectionSpace k f L n) :
-    (cohomologyOverFieldMap k f
+    (AlgebraicGeometry.cohomologyOverFieldMap k f
         (actionOf (sectionSiteRing X) (sectionSiteSheaf X) L F n j (c • s)) p).hom =
-      c • (cohomologyOverFieldMap k f
+      c • (AlgebraicGeometry.cohomologyOverFieldMap k f
         (actionOf (sectionSiteRing X) (sectionSiteSheaf X) L F n j s) p).hom :=
   LinearMap.ext fun x => cohomologyOverFieldMap_actionOf_smul_apply k f L F p n j c s x
 
 /-- **The `k`-linear action of the global sections of `L^{⊗ n}` on cohomology.** -/
 def twistCohomologyAction (p : ℕ) (n j : ℤ) :
     twistSectionSpace k f L n →ₗ[k]
-      (cohomologyOverField k f (TwistedGradedModule.twist X L F j) p →ₗ[k]
-        cohomologyOverField k f (TwistedGradedModule.twist X L F (n + j)) p) where
-  toFun s := (cohomologyOverFieldMap k f
+      (AlgebraicGeometry.cohomologyOverField k f (TwistedGradedModule.twist X L F j) p →ₗ[k]
+        AlgebraicGeometry.cohomologyOverField k f (TwistedGradedModule.twist X L F (n + j)) p) where
+  toFun s := (AlgebraicGeometry.cohomologyOverFieldMap k f
     (actionOf (sectionSiteRing X) (sectionSiteSheaf X) L F n j s) p).hom
   map_add' s s' :=
     congrArg ModuleCat.Hom.hom (cohomologyOverFieldMap_actionOf_add k f L F p n j s s')
@@ -337,16 +337,16 @@ def twistCohomologyAction (p : ℕ) (n j : ℤ) :
 theorem cohomologyOverFieldMap_actionOf_comm (p : ℕ) (n m j : ℤ)
     (s : twistSectionSpace k f L n) (t : twistSectionSpace k f L m)
     (h₁ : n + (m + j) = m + n + j) (h₂ : m + (n + j) = m + n + j) :
-    cohomologyOverFieldMap k f (actionOf (sectionSiteRing X) (sectionSiteSheaf X) L F m j t) p ≫
-        cohomologyOverFieldMap k f
+    AlgebraicGeometry.cohomologyOverFieldMap k f (actionOf (sectionSiteRing X) (sectionSiteSheaf X) L F m j t) p ≫
+        AlgebraicGeometry.cohomologyOverFieldMap k f
             (actionOf (sectionSiteRing X) (sectionSiteSheaf X) L F n (m + j) s) p ≫
-          cohomologyOverFieldMap k f (TwistedGradedModule.reindexTwist X L F h₁) p =
-      cohomologyOverFieldMap k f (actionOf (sectionSiteRing X) (sectionSiteSheaf X) L F n j s) p ≫
-        cohomologyOverFieldMap k f
+          AlgebraicGeometry.cohomologyOverFieldMap k f (TwistedGradedModule.reindexTwist X L F h₁) p =
+      AlgebraicGeometry.cohomologyOverFieldMap k f (actionOf (sectionSiteRing X) (sectionSiteSheaf X) L F n j s) p ≫
+        AlgebraicGeometry.cohomologyOverFieldMap k f
             (actionOf (sectionSiteRing X) (sectionSiteSheaf X) L F m (n + j) t) p ≫
-          cohomologyOverFieldMap k f (TwistedGradedModule.reindexTwist X L F h₂) p :=
+          AlgebraicGeometry.cohomologyOverFieldMap k f (TwistedGradedModule.reindexTwist X L F h₂) p :=
   (cohomologyOverFieldMap_comp₃ k f p _ _ _).symm.trans
-    ((congrArg (fun φ => cohomologyOverFieldMap k f φ p)
+    ((congrArg (fun φ => AlgebraicGeometry.cohomologyOverFieldMap k f φ p)
       (actionOf_comm (sectionSiteRing X) (sectionSiteSheaf X) L F n m j s t h₁ h₂)).trans
       (cohomologyOverFieldMap_comp₃ k f p _ _ _))
 

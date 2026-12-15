@@ -36,7 +36,7 @@ rigidified Picard functor `Pic_{X/S,σ}` and the inclusion is representable by o
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
+open _root_.Stacks.AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
 
 universe u
 
@@ -71,7 +71,7 @@ of [Stacks, Tag 01JI]: for every `S`-scheme `T` and every `ℒ ∈ Pic_{X/S,σ}(
 exactly when `g` maps `T'` into `U`. -/
 @[stacks 0B9V "the inclusion is representable by open immersions, for f flat, proper and locally \
 of finite presentation with a section"]
-theorem isOpenSubfunctor_cohomologyLocus : IsOpenSubfunctor (cohomologyLocus f σ hσ) :=
+theorem isOpenSubfunctor_cohomologyLocus : AlgebraicGeometry.IsOpenSubfunctor (cohomologyLocus f σ hσ) :=
   isOpenSubfunctor_cohomologySubfunctor f σ hσ
     (perfectDerivedPushforward_of_baseChange baseChangeDerivedPushforward)
     baseChangeDerivedPushforward 0

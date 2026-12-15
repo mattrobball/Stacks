@@ -65,7 +65,7 @@ variable {X : Scheme.{u}}
 the germ of a local section. -/
 theorem stalkLinearMap_smulPowHom_one_germ (F : X.Modules) (a : Γ(X, ⊤)) (x : X) (U : X.Opens)
     (hx : x ∈ U) (m₀ : Γ(F, U)) :
-    AlgebraicGeometry.stalkLinearMap F F (smulPowHom F a 1) x
+    Root.AlgebraicGeometry.stalkLinearMap F F (smulPowHom F a 1) x
         (F.presheaf.germ U x hx m₀) =
       (X.presheaf.Γgerm x).hom a • F.presheaf.germ U x hx m₀ := by
   have h : (smulPowHom F a 1).val.app (op U) m₀ = restrictTop a U • m₀ := by
@@ -83,7 +83,7 @@ theorem stalkLinearMap_smulPowHom_one_germ (F : X.Modules) (a : Γ(X, ⊤)) (x :
 /-- The stalk map of multiplication by a global section is multiplication by its germ. -/
 theorem stalkLinearMap_smulPowHom_one (F : X.Modules) (a : Γ(X, ⊤)) (x : X)
     (m : F.presheaf.stalk x) :
-    AlgebraicGeometry.stalkLinearMap F F (smulPowHom F a 1) x m =
+    Root.AlgebraicGeometry.stalkLinearMap F F (smulPowHom F a 1) x m =
       (X.presheaf.Γgerm x).hom a • m := by
   obtain ⟨U, hx, m₀, hm⟩ := F.presheaf.exists_germ_eq m
   subst hm
@@ -92,7 +92,7 @@ theorem stalkLinearMap_smulPowHom_one (F : X.Modules) (a : Γ(X, ⊤)) (x : X)
 /-- The range of the stalk map of multiplication by a global section `a` is the submodule
 `(a) · F_x` of the stalk. -/
 theorem range_stalkLinearMap_smulPowHom_one (F : X.Modules) (a : Γ(X, ⊤)) (x : X) :
-    LinearMap.range (AlgebraicGeometry.stalkLinearMap F F (smulPowHom F a 1) x) =
+    LinearMap.range (Root.AlgebraicGeometry.stalkLinearMap F F (smulPowHom F a 1) x) =
       Ideal.span {(X.presheaf.Γgerm x).hom a} •
         (⊤ : Submodule (X.presheaf.stalk x) (F.presheaf.stalk x)) := by
   refine le_antisymm ?_ ?_

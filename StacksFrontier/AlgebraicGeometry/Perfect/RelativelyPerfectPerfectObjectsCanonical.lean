@@ -28,18 +28,21 @@ the derived tensor product of each open subspace of `(X, f⁻¹𝒪_S)`.
 * [Stacks Project, Tag 0DI4](https://stacks.math.columbia.edu/tag/0DI4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.TopologicalSpace
   StrictlyPerfect
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 section Faithful
 
@@ -68,7 +71,7 @@ attribute [local instance] commRing_stalk_structure_at
 /-- For `f` flat, if the derived stalk of `E` at `y` has Tor amplitude in `[a, b]` over the stalk
 ring of `𝒪_X`, then its restriction of scalars along `𝒪_{S, f y} ⟶ 𝒪_{X, y}` has Tor amplitude in
 `[a, b]` over `𝒪_{S, f y}`. -/
-theorem hasTorAmplitudeCanonical_derivedStalk_base_of_flat [Flat f]
+theorem hasTorAmplitudeCanonical_derivedStalk_base_of_flat [AlgebraicGeometry.Flat f]
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) (y : X) (a b : ℤ)
     (h : StacksDraft.TorAmplitude.HasTorAmplitudeCanonical
       (ToType (TopCat.Presheaf.stalk (C := RingCat.{u})
@@ -83,7 +86,7 @@ theorem hasTorAmplitudeCanonical_derivedStalk_base_of_flat [Flat f]
           (structureSheafOfRings.{u} X.toRingedSpace) y).mapDerivedCategory.obj E)) a b := by
   have hφ : ((SemilinearStalk.commStalkRingEquiv X.presheaf y).symm.toRingHom.comp
       (f.stalkMap y).hom).Flat :=
-    RingHom.Flat.comp (Flat.stalkMap f y)
+    RingHom.Flat.comp (AlgebraicGeometry.Flat.stalkMap f y)
       (RingHom.Flat.of_bijective (SemilinearStalk.commStalkRingEquiv X.presheaf y).symm.bijective)
   have key : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.Flat →
       ∀ M : ModuleCat.{u} B, Module.Flat B M →
@@ -100,11 +103,11 @@ theorem hasTorAmplitudeCanonical_derivedStalk_base_of_flat [Flat f]
 /-- Let `f : X ⟶ S` be a morphism of schemes which is flat and locally of finite presentation. A
 perfect object of `D(𝒪_X)` is `S`-perfect, relative perfectness being read at the derived tensor
 product of Stacks 06YU on each open subspace of `(X, f⁻¹𝒪_S)`. -/
-theorem isPerfectRelativeTo_canonical_of_isPerfect [Flat f] [LocallyOfFinitePresentation f]
+theorem isPerfectRelativeTo_canonical_of_isPerfect [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E) :
-    f.IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-      (RingedSpace.inverseImage S.toRingedSpace f.base)) E := by
+    (IsPerfectRelativeTo f (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+      (RingedSpace.inverseImage S.toRingedSpace f.base)) E) := by
   refine ⟨hE.isPseudoCoherent, ?_⟩
   obtain ⟨I, U, hU, h⟩ :=
     Stacks.Cohomology.TorAmplitude.locallyHasFiniteTorDimension_of_isPerfect E hE
@@ -120,15 +123,15 @@ theorem isPerfectRelativeTo_canonical_of_isPerfect [Flat f] [LocallyOfFinitePres
 and let `K, M ∈ D(𝒪_X)`. If `K` is perfect and `M` is `S`-perfect, then `K ⊗^{L}_{𝒪_X} M` is
 `S`-perfect. The derived tensor product is the one of Stacks 06YU, and relative perfectness is
 read at the derived tensor product of Stacks 06YU on each open subspace of `(X, f⁻¹𝒪_S)`. -/
-theorem isPerfectRelativeTo_canonical_derivedTensor [Flat f] [LocallyOfFinitePresentation f]
+theorem isPerfectRelativeTo_canonical_derivedTensor [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (K M : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (hK : RingedSpace.IsPerfect (X := X.toRingedSpace) K)
-    (hM : f.IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-      (RingedSpace.inverseImage S.toRingedSpace f.base)) M) :
-    f.IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+    (hM : (IsPerfectRelativeTo f (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+      (RingedSpace.inverseImage S.toRingedSpace f.base)) M)) :
+    (IsPerfectRelativeTo f (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
       (RingedSpace.inverseImage S.toRingedSpace f.base))
       (((Stacks.Cohomology.PseudoCoherentTensor.derivedTensorProduct
-        X.toRingedSpace).tensor.obj K).obj M) := by
+        X.toRingedSpace).tensor.obj K).obj M)) := by
   refine ⟨RingedSpace.isPseudoCoherent_derivedTensorProduct X.toRingedSpace
     (Stacks.Cohomology.PseudoCoherentTensor.derivedTensorProduct X.toRingedSpace) K M
     hK.isPseudoCoherent hM.1, ?_⟩
@@ -162,3 +165,4 @@ end Scheme.Hom
 end AlgebraicGeometry
 
 end
+end Stacks

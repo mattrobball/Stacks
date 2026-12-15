@@ -33,16 +33,18 @@ of the strict components and `X_{spaces,étale}` have equivalent topoi.
   its target covers.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CategoryTheory.Limits CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits _root_.CategoryTheory.Pseudofunctor
   CategoryTheory.Bicategory
 
 universe u
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : SimplicialObject (AlgebraicSpaces B S hS)}
 
 /-! ### The projection of `u_φ(y)` to `y` -/
@@ -50,8 +52,8 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 /-- The projection `V ×_{X_k} X_n ⟶ V ×_{X_k} X_m` from the realization of `u_φ(y)` to that of
 `y`, a morphism over `X(φ)`. -/
 abbrev StrictObj.transitionProj {m n : SimplexCategory} (φ : m ⟶ n) (y : StrictObj X m) :
-    pullback y.obj.obj.hom (X.map (y.simplex ≫ φ).op) ⟶
-      pullback y.obj.obj.hom (X.map y.simplex.op) :=
+    Limits.pullback y.obj.obj.hom (X.map (y.simplex ≫ φ).op) ⟶
+      Limits.pullback y.obj.obj.hom (X.map y.simplex.op) :=
   StrictObj.transitionRealizeHom φ y ≫
     pullback.fst (pullback.snd y.obj.obj.hom (X.map y.simplex.op)) (X.map φ.op)
 
@@ -69,7 +71,7 @@ theorem StrictObj.transitionProj_snd {m n : SimplexCategory} (φ : m ⟶ n) (y :
 
 /-- The projection of `u_𝟙(y) = y` to `y` is the identity. -/
 theorem StrictObj.transitionProj_id {n : SimplexCategory} (y : StrictObj X n) :
-    StrictObj.transitionProj (𝟙 n) y = 𝟙 (pullback y.obj.obj.hom (X.map y.simplex.op)) :=
+    StrictObj.transitionProj (𝟙 n) y = 𝟙 (Limits.pullback y.obj.obj.hom (X.map y.simplex.op)) :=
   StrictObj.transitionRealizeHom_id_fst y
 
 /-- The projections compose: `u_{φ ≫ φ'}(y) ⟶ u_φ(y) ⟶ y`. -/
@@ -162,8 +164,9 @@ theorem mem_totalTopology_iff_simplicialSmallEtaleStrictTotal (C : SimplicialSit
 end CategoryTheory.SimplicialSite
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : SimplicialObject (AlgebraicSpaces B S hS)}
 
 variable (X) in
@@ -387,3 +390,4 @@ instance strictTotalComparison_isDenseSubsite :
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

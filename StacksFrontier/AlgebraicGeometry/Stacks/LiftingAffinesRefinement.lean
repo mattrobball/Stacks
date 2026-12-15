@@ -32,13 +32,15 @@ to `U` lies in the sieve. Being étale and quasi-compact over `T₀`, `A_τ` has
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {W : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {W : AlgebraicSpaces B S hS}
 
 /-- **One member of the refinement.** Given an étale chart `t₀ : T₀ ⟶ U` and a pointwise
 covering sieve `R` of `U`, through the image of every point of `T₀` there is an affine scheme
@@ -49,8 +51,8 @@ theorem exists_affine_member (U : SpacesEtale B S hS W) (T₀ : BigFppfOver B S 
     (hR : SievePointwiseCover B S hS W R) (q : points B S hS (yoneda.obj T₀)) :
     ∃ (A : BigFppfOver B S hS) (a : yoneda.obj A ⟶ W.obj) (ha : IsEtale B S hS a)
       (g : ofRepresentable B S hS W A a ha ⟶ U), R g ∧
-        IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
-        ((BigFppfOver.toScheme B S hS).obj A).size ≤ ((BigFppfOver.toScheme B S hS).obj T₀).size ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj A)) ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T₀)) ∧
         ∃ z : points B S hS (yoneda.obj A),
           pointsMap B S hS _ g.hom.left.hom z = pointsMap B S hS _ t₀ q := by
   let T := ofRepresentable B S hS W T₀ (t₀ ≫ U.obj.hom.hom) (isEtale_comp B S hS ht₀ U.property)
@@ -60,10 +62,10 @@ theorem exists_affine_member (U : SpacesEtale B S hS W) (T₀ : BigFppfOver B S 
   obtain ⟨y', hy'₁, -⟩ := exists_point_of_isPullback_toSpaces (IsPullback.of_hasPullback g tU)
     y q hy
   obtain ⟨A, a, hAaff, haet, z, hz⟩ := exists_affine_etale_chart_at_point B S hS
-    (pullback g tU).obj.left.obj (pullback g tU).obj.left.property y'
-  have haW : IsEtale B S hS (a ≫ (pullback g tU).obj.hom.hom) :=
-    isEtale_comp B S hS (isEtale_of_presheaf_etale B S hS haet) (pullback g tU).property
-  let nV : ofRepresentable B S hS W A _ haW ⟶ pullback g tU :=
+    (Limits.pullback g tU).obj.left.obj (Limits.pullback g tU).obj.left.property y'
+  have haW : IsEtale B S hS (a ≫ (Limits.pullback g tU).obj.hom.hom) :=
+    isEtale_comp B S hS (isEtale_of_presheaf_etale B S hS haet) (Limits.pullback g tU).property
+  let nV : ofRepresentable B S hS W A _ haW ⟶ Limits.pullback g tU :=
     ObjectProperty.homMk (Over.homMk (ObjectProperty.homMk a) (ObjectProperty.hom_ext _ rfl))
   refine ⟨A, _, haW, nV ≫ pullback.fst g tU ≫ g, ?_, hAaff, ?_, z, ?_⟩
   · simpa only [Category.assoc] using R.downward_closed hg (nV ≫ pullback.fst g tU)
@@ -71,7 +73,7 @@ theorem exists_affine_member (U : SpacesEtale B S hS W) (T₀ : BigFppfOver B S 
     have hs : IsEtale B S hS ((toSpaces B S hS W).map s).hom := isEtale_toSpaces_map B S hS W s
     let s₀ : A ⟶ T₀ := yoneda.preimage ((toSpaces B S hS W).map s).hom
     have hs₀ : yoneda.map s₀ = ((toSpaces B S hS W).map s).hom := yoneda.map_preimage _
-    have : Etale ((BigFppfOver.toScheme B S hS).map s₀) :=
+    have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map s₀) :=
       (presheaf_yoneda_map_etale_iff B S hS s₀).1
         ((isEtale_iff_presheaf_of_yoneda B S hS _).1 (hs₀ ▸ hs))
     have := hAaff
@@ -88,9 +90,9 @@ theorem exists_affine_refinement (U : SpacesEtale B S hS W) (R : Sieve U)
       (nN : (BigFppfOver.toScheme B S hS).obj T₀ → BigFppfOver B S hS)
       (N : (BigFppfOver.toScheme B S hS).obj T₀ → SpacesEtale B S hS W)
       (_ : ∀ τ, yoneda.obj (nN τ) ≅ (N τ).obj.left.obj) (f : ∀ τ, N τ ⟶ U),
-      (∀ τ, R (f τ)) ∧ (∀ τ, IsAffine ((BigFppfOver.toScheme B S hS).obj (nN τ))) ∧
-      (∀ τ, ((BigFppfOver.toScheme B S hS).obj (nN τ)).size ≤
-        ((BigFppfOver.toScheme B S hS).obj T₀).size) ∧
+      (∀ τ, R (f τ)) ∧ (∀ τ, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (nN τ))) ∧
+      (∀ τ, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (nN τ))) ≤
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T₀))) ∧
       ∀ p : points B S hS U.obj.left.obj, ∃ (τ : (BigFppfOver.toScheme B S hS).obj T₀)
         (z : points B S hS (N τ).obj.left.obj), pointsMap B S hS _ (f τ).hom.left.hom z = p := by
   obtain ⟨T₀, t₀, hsurj, het⟩ := U.obj.left.property.exists_atlas
@@ -106,3 +108,4 @@ theorem exists_affine_refinement (U : SpacesEtale B S hS W) (R : Sieve U)
   rw [hz, Equiv.symm_apply_apply]
 
 end AlgebraicGeometry.Space.SpacesEtale
+end Stacks

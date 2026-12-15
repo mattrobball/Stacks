@@ -41,15 +41,17 @@ chart scheme.
 * [Stacks Project, Tag 0EQL](https://stacks.math.columbia.edu/tag/0EQL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An invertible module has a free generator over the chart cut out by an affine open
 neighbourhood of any prescribed point of any chart.**  Let `ℒ` be an invertible `𝒪_X`-module, let
@@ -72,30 +74,30 @@ theorem exists_affineOpen_bijective_smul_of_isInvertible (X : AlgebraicSpaces B 
   classical
   have hLc : IsCartesianOnAffineCharts L := isCartesianOnAffineCharts_of_isInvertible B S hS X L hL
   obtain ⟨O₁, hO₁, hvO₁, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := chartScheme V) (x := v) (U := ⊤) trivial
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := chartScheme V) (x := v) (U := ⊤) trivial
   set C₁ : SmallEtale B S hS X.obj := openChart B S hS X.obj V O₁
-  have hC₁aff : IsAffine (chartScheme C₁) :=
+  have hC₁aff : AlgebraicGeometry.IsAffine (chartScheme C₁) :=
     isAffine_chartScheme_openChart B S hS X.obj V ⟨O₁, hO₁⟩
   set pt : chartScheme C₁ := (⟨v, hvO₁⟩ : O₁.toScheme)
   set p : Ideal (chartRing B S hS X.obj X.property C₁) :=
-    ((isAffineOpen_top (chartScheme C₁)).primeIdealOf ⟨pt, trivial⟩).asIdeal
-  have : p.IsPrime := ((isAffineOpen_top (chartScheme C₁)).primeIdealOf ⟨pt, trivial⟩).isPrime
+    ((AlgebraicGeometry.isAffineOpen_top (chartScheme C₁)).primeIdealOf ⟨pt, trivial⟩).asIdeal
+  have : p.IsPrime := ((AlgebraicGeometry.isAffineOpen_top (chartScheme C₁)).primeIdealOf ⟨pt, trivial⟩).isPrime
   obtain ⟨f, hf, m, hm⟩ := (isFiniteLocallyFreeOfRank_one_sections (hF := X.property) L hLc
     (isFiniteLocallyFreeOfRank_one_of_isInvertible B S hS X L hL) C₁
       hC₁aff).exists_isFreeGeneratorAway p
   set Q : (chartScheme C₁).Opens := (chartScheme C₁).basicOpen f with hQ
   set Cg : SmallEtale B S hS X.obj := openChart B S hS X.obj C₁ Q
-  have hCgaff : IsAffine (chartScheme Cg) :=
+  have hCgaff : AlgebraicGeometry.IsAffine (chartScheme Cg) :=
     isAffine_chartScheme_openChart_basicOpen B S hS X.obj C₁ hC₁aff f
   have hptQ : pt ∈ Q := by
     let : Algebra (chartRing B S hS X.obj X.property C₁) ((chartScheme C₁).presheaf.stalk pt) :=
       ((chartScheme C₁).presheaf.germ ⊤ pt trivial).hom.toAlgebra
     have : IsLocalization.AtPrime ((chartScheme C₁).presheaf.stalk pt) p :=
-      (isAffineOpen_top (chartScheme C₁)).isLocalization_stalk ⟨pt, trivial⟩
+      (AlgebraicGeometry.isAffineOpen_top (chartScheme C₁)).isLocalization_stalk ⟨pt, trivial⟩
     rw [hQ, (chartScheme C₁).mem_basicOpen f pt trivial]
     exact (IsLocalization.AtPrime.isUnit_to_map_iff
       ((chartScheme C₁).presheaf.stalk pt) p f).mpr hf
-  obtain ⟨O, hO, hvO, hOsub⟩ := exists_isAffineOpen_mem_and_subset (X := chartScheme V) (x := v)
+  obtain ⟨O, hO, hvO, hOsub⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := chartScheme V) (x := v)
     (U := O₁.ι ''ᵁ Q) ⟨pt, hptQ, rfl⟩
   have hOO₁ : O ≤ O₁ := fun z hz => by
     obtain ⟨q, -, hq⟩ := hOsub hz
@@ -108,8 +110,8 @@ theorem exists_affineOpen_bijective_smul_of_isInvertible (X : AlgebraicSpaces B 
     obtain ⟨q, hqQ, hq⟩ := hOsub z'.property
     change (chartSchemeMap κ₀).base z ∈ Q
     rwa [show (chartSchemeMap κ₀).base z = q from
-      Subtype.ext ((Scheme.homOfLE_apply hOO₁ z').trans hq.symm)]
-  have hOaff : IsAffine (chartScheme (openChart B S hS X.obj V O)) :=
+      Subtype.ext ((AlgebraicGeometry.Scheme.homOfLE_apply hOO₁ z').trans hq.symm)]
+  have hOaff : AlgebraicGeometry.IsAffine (chartScheme (openChart B S hS X.obj V O)) :=
     isAffine_chartScheme_openChart B S hS X.obj V ⟨O, hO⟩
   let := chartAlgebra (hF := X.property) (openChartInclusion B S hS X.obj C₁ Q)
   let := chartSectionsModule L (openChartInclusion B S hS X.obj C₁ Q)
@@ -141,7 +143,7 @@ theorem exists_affineOpen_isTrivialisingChart_of_isInvertible (X : AlgebraicSpac
           (fun r : chartRing B S hS X.obj X.property (openChart B S hS X.obj V O.val) ↦ r • t) ∧
         IsTrivialisingChart B S hS L (openChart B S hS X.obj V O.val) := by
   obtain ⟨O, hvO, t, ht⟩ := exists_affineOpen_bijective_smul_of_isInvertible B S hS X L hL V v
-  have hOaff : IsAffine (chartScheme (openChart B S hS X.obj V O.val)) :=
+  have hOaff : AlgebraicGeometry.IsAffine (chartScheme (openChart B S hS X.obj V O.val)) :=
     isAffine_chartScheme_openChart B S hS X.obj V O
   exact ⟨O, hvO, t, ht,
     isTrivialisingChart_of_bijective_smul_of_isInvertible B S hS L hL
@@ -171,3 +173,4 @@ theorem exists_affineOpen_isRegular_ideal_ker_closedSubspaceBaseChangeChartProj_
 end AlgebraicGeometry.Space
 
 end
+end Stacks

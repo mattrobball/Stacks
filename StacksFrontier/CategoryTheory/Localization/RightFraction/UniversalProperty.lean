@@ -26,7 +26,8 @@ the opposite of Mathlib's lift for `(Cᵒᵖ, W.op)`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.MorphismProperty
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.MorphismProperty
 
 namespace CategoryTheory.MorphismProperty.RightLocalization
 
@@ -196,3 +197,4 @@ theorem existsUnique_lift (G : C ⥤ D) (hG : W.IsInvertedBy G) :
     exact eq_lift H⟩
 
 end CategoryTheory.MorphismProperty.RightLocalization
+end Stacks

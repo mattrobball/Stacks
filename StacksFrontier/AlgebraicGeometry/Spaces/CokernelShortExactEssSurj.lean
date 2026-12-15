@@ -35,19 +35,21 @@ of [Stacks, Tag 03M1], from two hypotheses in which no particular module or morp
 * [Stacks Project, Tag 03M1](https://stacks.math.columbia.edu/tag/03M1)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.Space.SmallEtale
+open _root_.Stacks.AlgebraicGeometry.Space.SmallEtale
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-! ### The cokernel half of clause (3) -/
@@ -58,9 +60,9 @@ epimorphism with kernel cartesian on affine charts. Then the cokernel of a morph
 quasi-coherent `𝒪_F`-modules on an algebraic space is quasi-coherent. -/
 theorem isQuasicoherentOnSite_cokernel_of_essSurj_of_h03DW
     {M N : Modules.{u, u} B S hS F hF}
-    [M.IsQuasicoherentOnSite] [N.IsQuasicoherentOnSite] (f : M ⟶ N)
-    (hEss : ∀ Y : SmallEtale B S hS F, IsAffine (chartScheme Y) →
-      ∀ P : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), P.IsQuasicoherentOnSite →
+    [(SheafOfModules.IsQuasicoherentOnSite M)] [(SheafOfModules.IsQuasicoherentOnSite N)] (f : M ⟶ N)
+    (hEss : ∀ Y : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme Y) →
+      ∀ P : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), (SheafOfModules.IsQuasicoherentOnSite P) →
         ∃ (M₀ : (chartScheme Y).Modules) (_ : M₀.IsQuasicoherent)
           (hM₀ : Presheaf.IsSheaf ((topology B S hS F).over Y)
             (Stacks.Sites.associatedPresheaf (chartScheme Y) M₀
@@ -68,12 +70,12 @@ theorem isQuasicoherentOnSite_cokernel_of_essSurj_of_h03DW
           Nonempty (P ≅ sliceAssociatedModule B S hS F hF Y M₀ hM₀))
     (h03DW : ∀ {P Q : Modules.{u, u} B S hS F hF} (q : P ⟶ Q), Epi q →
       IsCartesianOnAffineCharts (kernel q) → ∀ W : SmallEtale B S hS F,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
           Function.Surjective (q.val.app (op W))) :
-    (cokernel f).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (cokernel f)) :=
   have h03DX := isCartesianOnAffineCharts_of_isQuasicoherentOnSite_of_essSurj B S hS F hF hEss
   isQuasicoherentOnSite_cokernel_of_h03DW f h03DW
-    (h03DX M ‹M.IsQuasicoherentOnSite›) (h03DX N ‹N.IsQuasicoherentOnSite›)
+    (h03DX M ‹(SheafOfModules.IsQuasicoherentOnSite M)›) (h03DX N ‹(SheafOfModules.IsQuasicoherentOnSite N)›)
 
 /-! ### Clause (4), the two-out-of-three property -/
 
@@ -82,15 +84,15 @@ slice at every affine chart. Then the left term of a short exact sequence of `�
 algebraic space is quasi-coherent if the other two terms are. -/
 theorem isQuasicoherent_left_of_shortExact_of_essSurj
     (T : ShortComplex (Modules.{u, u} B S hS F hF)) (hT : T.ShortExact)
-    (hEss : ∀ Y : SmallEtale B S hS F, IsAffine (chartScheme Y) →
-      ∀ P : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), P.IsQuasicoherentOnSite →
+    (hEss : ∀ Y : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme Y) →
+      ∀ P : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), (SheafOfModules.IsQuasicoherentOnSite P) →
         ∃ (M₀ : (chartScheme Y).Modules) (_ : M₀.IsQuasicoherent)
           (hM₀ : Presheaf.IsSheaf ((topology B S hS F).over Y)
             (Stacks.Sites.associatedPresheaf (chartScheme Y) M₀
               (sliceToOver B S hS F Y))),
           Nonempty (P ≅ sliceAssociatedModule B S hS F hF Y M₀ hM₀))
-    [T.X₂.IsQuasicoherentOnSite] [T.X₃.IsQuasicoherentOnSite] :
-    T.X₁.IsQuasicoherentOnSite :=
+    [(SheafOfModules.IsQuasicoherentOnSite T.X₂)] [(SheafOfModules.IsQuasicoherentOnSite T.X₃)] :
+    (SheafOfModules.IsQuasicoherentOnSite T.X₁) :=
   isQuasicoherent_left_of_shortExact T hT
     (isCartesianOnAffineCharts_of_isQuasicoherentOnSite_of_essSurj B S hS F hF hEss)
 
@@ -100,8 +102,8 @@ epimorphism with kernel cartesian on affine charts. Then an extension of quasi-c
 `𝒪_F`-modules on an algebraic space is quasi-coherent. -/
 theorem isQuasicoherent_middle_of_shortExact_of_essSurj_of_h03DW
     (T : ShortComplex (Modules.{u, u} B S hS F hF)) (hT : T.ShortExact)
-    (hEss : ∀ Y : SmallEtale B S hS F, IsAffine (chartScheme Y) →
-      ∀ P : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), P.IsQuasicoherentOnSite →
+    (hEss : ∀ Y : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme Y) →
+      ∀ P : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), (SheafOfModules.IsQuasicoherentOnSite P) →
         ∃ (M₀ : (chartScheme Y).Modules) (_ : M₀.IsQuasicoherent)
           (hM₀ : Presheaf.IsSheaf ((topology B S hS F).over Y)
             (Stacks.Sites.associatedPresheaf (chartScheme Y) M₀
@@ -109,14 +111,14 @@ theorem isQuasicoherent_middle_of_shortExact_of_essSurj_of_h03DW
           Nonempty (P ≅ sliceAssociatedModule B S hS F hF Y M₀ hM₀))
     (h03DW : ∀ {P Q : Modules.{u, u} B S hS F hF} (q : P ⟶ Q), Epi q →
       IsCartesianOnAffineCharts (kernel q) → ∀ W : SmallEtale B S hS F,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
           Function.Surjective (q.val.app (op W)))
-    [T.X₁.IsQuasicoherentOnSite] [T.X₃.IsQuasicoherentOnSite] :
-    T.X₂.IsQuasicoherentOnSite :=
+    [(SheafOfModules.IsQuasicoherentOnSite T.X₁)] [(SheafOfModules.IsQuasicoherentOnSite T.X₃)] :
+    (SheafOfModules.IsQuasicoherentOnSite T.X₂) :=
   have h03DX := isCartesianOnAffineCharts_of_isQuasicoherentOnSite_of_essSurj B S hS F hF hEss
   isQuasicoherent_middle_of_shortExact T hT h03DX
     (fun U hU => surjective_g_val_app_of_shortExact_of_h03DW T hT h03DW
-      (h03DX T.X₁ ‹T.X₁.IsQuasicoherentOnSite›) U hU)
+      (h03DX T.X₁ ‹(SheafOfModules.IsQuasicoherentOnSite T.X₁)›) U hU)
 
 /-- Assume `hEss`, essential surjectivity of `M ↦ Mᵃ` onto the quasi-coherent modules on the
 slice at every affine chart, and `h03DW`, surjectivity on sections over affine charts of every
@@ -124,8 +126,8 @@ epimorphism with kernel cartesian on affine charts. Then the right term of a sho
 of `𝒪_F`-modules on an algebraic space is quasi-coherent if the other two terms are. -/
 theorem isQuasicoherent_right_of_shortExact_of_essSurj_of_h03DW
     (T : ShortComplex (Modules.{u, u} B S hS F hF)) (hT : T.ShortExact)
-    (hEss : ∀ Y : SmallEtale B S hS F, IsAffine (chartScheme Y) →
-      ∀ P : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), P.IsQuasicoherentOnSite →
+    (hEss : ∀ Y : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme Y) →
+      ∀ P : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), (SheafOfModules.IsQuasicoherentOnSite P) →
         ∃ (M₀ : (chartScheme Y).Modules) (_ : M₀.IsQuasicoherent)
           (hM₀ : Presheaf.IsSheaf ((topology B S hS F).over Y)
             (Stacks.Sites.associatedPresheaf (chartScheme Y) M₀
@@ -133,15 +135,16 @@ theorem isQuasicoherent_right_of_shortExact_of_essSurj_of_h03DW
           Nonempty (P ≅ sliceAssociatedModule B S hS F hF Y M₀ hM₀))
     (h03DW : ∀ {P Q : Modules.{u, u} B S hS F hF} (q : P ⟶ Q), Epi q →
       IsCartesianOnAffineCharts (kernel q) → ∀ W : SmallEtale B S hS F,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
           Function.Surjective (q.val.app (op W)))
-    [T.X₁.IsQuasicoherentOnSite] [T.X₂.IsQuasicoherentOnSite] :
-    T.X₃.IsQuasicoherentOnSite :=
+    [(SheafOfModules.IsQuasicoherentOnSite T.X₁)] [(SheafOfModules.IsQuasicoherentOnSite T.X₂)] :
+    (SheafOfModules.IsQuasicoherentOnSite T.X₃) :=
   have h03DX := isCartesianOnAffineCharts_of_isQuasicoherentOnSite_of_essSurj B S hS F hF hEss
   isQuasicoherent_right_of_shortExact T hT h03DX
     (fun U hU => surjective_g_val_app_of_shortExact_of_h03DW T hT h03DW
-      (h03DX T.X₁ ‹T.X₁.IsQuasicoherentOnSite›) U hU)
+      (h03DX T.X₁ ‹(SheafOfModules.IsQuasicoherentOnSite T.X₁)›) U hU)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

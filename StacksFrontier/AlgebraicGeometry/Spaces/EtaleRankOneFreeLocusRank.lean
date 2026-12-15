@@ -66,15 +66,17 @@ states on its own.
 * [Stacks Project, Tag 0CZT](https://stacks.math.columbia.edu/tag/0CZT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The rank-one étale free locus being everything makes the module finite locally free of
 rank one.**  If every point of `|Z|` admits an étale neighbourhood along which the inverse image
@@ -118,3 +120,4 @@ theorem isFiniteLocallyFreeOfRank_one_of_forall_mem_etaleRankOneFreeLocus
 end AlgebraicGeometry.Space
 
 end
+end Stacks

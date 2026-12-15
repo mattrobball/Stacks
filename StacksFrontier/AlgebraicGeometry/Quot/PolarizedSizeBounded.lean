@@ -50,39 +50,41 @@ the source's section on polarized schemes.
 * [Stacks Project, Tag 0G0W](https://stacks.math.columbia.edu/tag/0G0W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace PolarizedSizeBounded
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains (Spec (CommRingCat.of (ULift.{u} ℤ)))}
+variable {B : BigFppfSite.{u}} {hZ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)))}
 
 /-- A code for a polarized family over `K`: the isomorphism class of its total space among the
 schemes of finite type over `K`, and the isomorphism class of a coherent module on the chosen
 representative of that class. -/
-abbrev Code (K : Scheme.{u}) :=
-  Σ c : Quotient (isIsomorphicSetoid (ObjectProperty.FullSubcategory
-      (fun X : Over K => LocallyOfFiniteType X.hom ∧ QuasiCompact X.hom))),
+abbrev Code (K : AlgebraicGeometry.Scheme.{u}) :=
+  Σ c : _root_.Quotient (isIsomorphicSetoid (ObjectProperty.FullSubcategory
+      (fun X : Over K => AlgebraicGeometry.LocallyOfFiniteType X.hom ∧ AlgebraicGeometry.QuasiCompact X.hom))),
     Skeleton (SheafOfModules.CoherentModules c.out.obj.left.ringCatSheaf)
 
 /-- Over the spectrum of a countable field there are countably many codes: countably many
 isomorphism classes of schemes of finite type (Stacks 0G0U) and, on each of them, countably many
 isomorphism classes of coherent modules (Stacks 0G0W). -/
-theorem countable_code {K : Scheme.{u}} {k : Type u} [Field k] [Countable k]
-    (h : K = Spec (.of k)) : Countable (Code K) := by
+theorem countable_code {K : AlgebraicGeometry.Scheme.{u}} {k : Type u} [Field k] [Countable k]
+    (h : K = AlgebraicGeometry.Spec (.of k)) : Countable (Code K) := by
   subst h
   have := countable_isomorphismClasses_of_finiteType k
-  have : ∀ c : Quotient (isIsomorphicSetoid (ObjectProperty.FullSubcategory
-      (fun X : Over (Spec (.of k)) => LocallyOfFiniteType X.hom ∧ QuasiCompact X.hom))),
+  have : ∀ c : _root_.Quotient (isIsomorphicSetoid (ObjectProperty.FullSubcategory
+      (fun X : Over (AlgebraicGeometry.Spec (.of k)) => AlgebraicGeometry.LocallyOfFiniteType X.hom ∧ AlgebraicGeometry.QuasiCompact X.hom))),
       Countable (Skeleton (SheafOfModules.CoherentModules c.out.obj.left.ringCatSheaf)) := by
     intro c
-    have : LocallyOfFiniteType c.out.obj.hom := c.out.property.1
-    have : QuasiCompact c.out.obj.hom := c.out.property.2
+    have : AlgebraicGeometry.LocallyOfFiniteType c.out.obj.hom := c.out.property.1
+    have : AlgebraicGeometry.QuasiCompact c.out.obj.hom := c.out.property.2
     have := essentiallyCountable_coherentModules_of_finiteType (R := k) c.out.obj.hom
     infer_instance
   infer_instance
@@ -96,24 +98,24 @@ def Presents (U : BigFppfOver B _ hZ) (x : PolarizedFamily B) (hx : x.base = U.l
     (c : Code (B.inclusion.obj U.left)) : Prop :=
   ∃ e : c.1.out.obj.left ≅ x.total,
     e.hom ≫ x.toBase ≫ eqToHom (congrArg B.inclusion.obj hx) = c.1.out.obj.hom ∧
-      Nonempty ((Scheme.Modules.pullback e.hom).obj x.lineBundle ≅
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback e.hom).obj x.lineBundle ≅
         ((fromSkeleton _).obj c.2).obj)
 
 /-- Every polarized family over an object of the site whose underlying scheme is Noetherian is
 presented by some code. -/
-theorem exists_presents (U : BigFppfOver B _ hZ) [IsNoetherian (B.inclusion.obj U.left)]
+theorem exists_presents (U : BigFppfOver B _ hZ) [AlgebraicGeometry.IsNoetherian (B.inclusion.obj U.left)]
     (x : PolarizedFamily B) (hx : x.base = U.left) : ∃ c, Presents B hZ U x hx c := by
   classical
   let K := B.inclusion.obj U.left
   let q : x.total ⟶ K := x.toBase ≫ eqToHom (congrArg B.inclusion.obj hx)
-  have : IsProper x.toBase := x.proper
-  have hqft : LocallyOfFiniteType q := inferInstance
-  have hqqc : QuasiCompact q := inferInstance
+  have : AlgebraicGeometry.IsProper x.toBase := x.proper
+  have hqft : AlgebraicGeometry.LocallyOfFiniteType q := inferInstance
+  have hqqc : AlgebraicGeometry.QuasiCompact q := inferInstance
   let Xo : ObjectProperty.FullSubcategory
-      (fun X : Over K => LocallyOfFiniteType X.hom ∧ QuasiCompact X.hom) :=
+      (fun X : Over K => AlgebraicGeometry.LocallyOfFiniteType X.hom ∧ AlgebraicGeometry.QuasiCompact X.hom) :=
     ⟨Over.mk q, hqft, hqqc⟩
-  let c₁ : Quotient (isIsomorphicSetoid (ObjectProperty.FullSubcategory
-      (fun X : Over K => LocallyOfFiniteType X.hom ∧ QuasiCompact X.hom))) :=
+  let c₁ : _root_.Quotient (isIsomorphicSetoid (ObjectProperty.FullSubcategory
+      (fun X : Over K => AlgebraicGeometry.LocallyOfFiniteType X.hom ∧ AlgebraicGeometry.QuasiCompact X.hom))) :=
     Quotient.mk (isIsomorphicSetoid _) Xo
   obtain ⟨E⟩ : Nonempty (c₁.out ≅ Xo) := Quotient.mk_out (s := isIsomorphicSetoid _) Xo
   let e : c₁.out.obj.left ≅ x.total :=
@@ -122,18 +124,18 @@ theorem exists_presents (U : BigFppfOver B _ hZ) [IsNoetherian (B.inclusion.obj 
     Over.w ((ObjectProperty.ι _).map E.hom)
   -- the transported polarization is coherent
   have hinv : SheafOfModules.IsInvertible c₁.out.obj.left.presheaf
-      c₁.out.obj.left.ringCatSheaf.property ((Scheme.Modules.pullback e.hom).obj x.lineBundle) :=
+      c₁.out.obj.left.ringCatSheaf.property ((AlgebraicGeometry.Scheme.Modules.pullback e.hom).obj x.lineBundle) :=
     have := x.invertible
     Stacks.RingedSpace.algebraicGeometryIsInvertible_modulePullback e.hom.toLRSHom.toShHom
       x.lineBundle
-  have : LocallyOfFiniteType c₁.out.obj.hom := c₁.out.property.1
-  have : QuasiCompact c₁.out.obj.hom := c₁.out.property.2
-  have : IsNoetherian c₁.out.obj.left := isNoetherian_of_locallyOfFiniteType c₁.out.obj.hom
+  have : AlgebraicGeometry.LocallyOfFiniteType c₁.out.obj.hom := c₁.out.property.1
+  have : AlgebraicGeometry.QuasiCompact c₁.out.obj.hom := c₁.out.property.2
+  have : AlgebraicGeometry.IsNoetherian c₁.out.obj.left := isNoetherian_of_locallyOfFiniteType c₁.out.obj.hom
   have hfp := Stacks.ModuleDescent.isFinitePresentation_of_isInvertible _ _ hinv
   have hcoh := (Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_iff_isFinitePresentation
-    ((Scheme.Modules.pullback e.hom).obj x.lineBundle)).mpr hfp
+    ((AlgebraicGeometry.Scheme.Modules.pullback e.hom).obj x.lineBundle)).mpr hfp
   let M : SheafOfModules.CoherentModules c₁.out.obj.left.ringCatSheaf :=
-    ⟨(Scheme.Modules.pullback e.hom).obj x.lineBundle, hcoh⟩
+    ⟨(AlgebraicGeometry.Scheme.Modules.pullback e.hom).obj x.lineBundle, hcoh⟩
   refine ⟨⟨c₁, toSkeleton M⟩, e, he, ⟨?_⟩⟩
   exact ((ObjectProperty.ι _).mapIso (fromSkeletonToSkeletonIso M)).symm
 
@@ -153,47 +155,47 @@ theorem exists_iso_of_presents (U : BigFppfOver B _ hZ) {x x' : PolarizedFamily 
       rw [he', ← he, Iso.inv_hom_id_assoc]
     have h₂ := congrArg (· ≫ eqToHom (congrArg B.inclusion.obj hx'.symm)) h₁
     simpa only [Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id] using h₂
-  let ψ : (Scheme.Modules.pullback e'.hom).obj x'.lineBundle ≅
-      (Scheme.Modules.pullback e.hom).obj x.lineBundle := eM' ≪≫ eM.symm
+  let ψ : (AlgebraicGeometry.Scheme.Modules.pullback e'.hom).obj x'.lineBundle ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback e.hom).obj x.lineBundle := eM' ≪≫ eM.symm
   refine ⟨{ baseMap := eqToHom (hx.trans hx'.symm)
             totalMap := e.inv ≫ e'.hom
             cartesian := IsPullback.of_horiz_isIso ⟨hcomm⟩
             lineBundleIso :=
-              (Scheme.Modules.pullbackComp e.inv e'.hom).symm.app x'.lineBundle ≪≫
-                (Scheme.Modules.pullback e.inv).mapIso ψ ≪≫
-                (Scheme.Modules.pullbackComp e.inv e.hom).app x.lineBundle ≪≫
-                (Scheme.Modules.pullbackCongr e.inv_hom_id).app x.lineBundle ≪≫
-                (Scheme.Modules.pullbackId x.total).app x.lineBundle }, rfl⟩
+              (AlgebraicGeometry.Scheme.Modules.pullbackComp e.inv e'.hom).symm.app x'.lineBundle ≪≫
+                (AlgebraicGeometry.Scheme.Modules.pullback e.inv).mapIso ψ ≪≫
+                (AlgebraicGeometry.Scheme.Modules.pullbackComp e.inv e.hom).app x.lineBundle ≪≫
+                (AlgebraicGeometry.Scheme.Modules.pullbackCongr e.inv_hom_id).app x.lineBundle ≪≫
+                (AlgebraicGeometry.Scheme.Modules.pullbackId x.total).app x.lineBundle }, rfl⟩
 
 end PolarizedSizeBounded
 
 open PolarizedSizeBounded
 
-variable (B : BigFppfSite.{u}) (hZ : B.Contains (Spec (CommRingCat.of (ULift.{u} ℤ))))
+variable (B : BigFppfSite.{u}) (hZ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))))
 
 /-- **Countably many polarized proper schemes over a finite type field.** If `U` is an object of
 the big fppf site of `Spec(ℤ)` whose underlying scheme is the spectrum of a field `k` of finite
 type over `Spec(ℤ)`, the fibre of `𝒫olarized` over `U` has countably many isomorphism
 classes. -/
 theorem countable_isoClasses_polarizedFiber (U : BigFppfOver B _ hZ) (k : Type u) [Field k]
-    (hU : U.left.obj = Spec (.of k)) (hft : Deformation.Artin.IsFiniteTypeOver B _ hZ U) :
-    Countable (Quotient (isIsomorphicSetoid
+    (hU : U.left.obj = AlgebraicGeometry.Spec (.of k)) (hft : Deformation.Artin.IsFiniteTypeOver B _ hZ U) :
+    Countable (_root_.Quotient (isIsomorphicSetoid
       ((polarizedSliceProjection B hZ (isTerminal_obj_specULiftZ B hZ)).Fiber U))) := by
   classical
   obtain ⟨h₁, h₂⟩ := hft
-  have hK : B.inclusion.obj U.left = Spec (.of k) := hU
-  have hUaff : IsAffine (B.inclusion.obj U.left) := by
+  have hK : B.inclusion.obj U.left = AlgebraicGeometry.Spec (.of k) := hU
+  have hUaff : AlgebraicGeometry.IsAffine (B.inclusion.obj U.left) := by
     rw [hK]
     infer_instance
   have hΓ : Countable Γ(B.inclusion.obj U.left, ⊤) :=
     countable_sections_of_finiteType (R := ULift.{u} ℤ) (B.inclusion.map U.hom)
-      (isAffineOpen_top (B.inclusion.obj U.left))
+      (AlgebraicGeometry.isAffineOpen_top (B.inclusion.obj U.left))
   have : Countable k := by
     revert hΓ
     rw [hK]
     exact fun hΓ =>
-      (Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.toEquiv.symm.injective.countable
-  have : IsNoetherian (B.inclusion.obj U.left) := by
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.toEquiv.symm.injective.countable
+  have : AlgebraicGeometry.IsNoetherian (B.inclusion.obj U.left) := by
     rw [hK]
     infer_instance
   have := countable_code hK
@@ -203,7 +205,7 @@ theorem countable_isoClasses_polarizedFiber (U : BigFppfOver B _ hZ) (k : Type u
     fun x => exists_presents U x.val (hbase x)
   choose code hcode using hpres
   have hgrp : IsGroupoid (p.Fiber U) :=
-    Functor.IsFiberedInGroupoids.fiber_isGroupoid
+    CategoryTheory.Functor.IsFiberedInGroupoids.fiber_isGroupoid
       (polarizedProjection_isFiberedInGroupoids_unconditional.sliceAtTerminal
         (isTerminal_obj_specULiftZ B hZ)) U
   refine Function.Injective.countable (f := fun q => code q.out) ?_
@@ -232,10 +234,11 @@ theorem isSizeBounded_polarizedStackUnconditional :
   refine ⟨Over.mk (𝟙 (B.obj hZ)), fun U k _ hU hft => ?_⟩
   have := countable_isoClasses_polarizedFiber B hZ U k hU hft
   refine le_trans ?_ (Cardinal.aleph0_le_lift.mpr (Scheme.aleph0_le_size _))
-  exact Cardinal.lift_le_aleph0.mpr (Cardinal.mk_le_aleph0 (α := Quotient
+  exact Cardinal.lift_le_aleph0.mpr (Cardinal.mk_le_aleph0 (α := _root_.Quotient
     (isIsomorphicSetoid ((polarizedSliceProjection B hZ (isTerminal_obj_specULiftZ B hZ)).Fiber
       U))))
 
 end AlgebraicGeometry
 
 end
+end Stacks

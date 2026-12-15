@@ -47,7 +47,8 @@ stronger than the source's.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u d d'
 
@@ -61,7 +62,7 @@ class of that sheaf placed in degree `0`. -/
   sga "6 IV 1.5" "(1.5.3), special case"]
 theorem exists_addEquiv_coherentKZero_K0_bounded (X : Scheme.{u})
     [HasDerivedCategory.{d} (Stacks.SheafOfModules.CoherentModules X.ringCatSheaf)] :
-    ∃ e : CoherentKZero X ≃+ Pretriangulated.K0
+    ∃ e : CoherentKZero X ≃+ CategoryTheory.Pretriangulated.K0
         (DerivedCategory.Bounded (Stacks.SheafOfModules.CoherentModules X.ringCatSheaf)),
       ∀ F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf,
         e (KZero.mk _ F) = QuotientAddGroup.mk (FreeAddCommGroup.of
@@ -82,9 +83,9 @@ outer groups"]
 theorem exists_addEquiv_K0_bounded_K0_boundedCoherent (X : Scheme.{u})
     [HasDerivedCategory.{d} (SheafOfModules.{u} X.ringCatSheaf)]
     [HasDerivedCategory.{d'} (Stacks.SheafOfModules.CoherentModules X.ringCatSheaf)] :
-    ∃ e : Pretriangulated.K0
+    ∃ e : CategoryTheory.Pretriangulated.K0
         (DerivedCategory.Bounded (Stacks.SheafOfModules.CoherentModules X.ringCatSheaf)) ≃+
-      Pretriangulated.K0 (DerivedCategoryB.derivedCategoryBBounded
+      CategoryTheory.Pretriangulated.K0 (DerivedCategoryB.derivedCategoryBBounded
         (Stacks.SheafOfModules.coherentModules X.ringCatSheaf)).FullSubcategory,
       ∀ (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf)
         (K : (DerivedCategoryB.derivedCategoryBBounded
@@ -104,3 +105,4 @@ theorem exists_addEquiv_K0_bounded_K0_boundedCoherent (X : Scheme.{u})
         (congrArg e₂ (e₁.symm_apply_eq.mpr (h₁ F).symm)).trans (h₂.2 F K hK)⟩
 
 end AlgebraicGeometry
+end Stacks

@@ -66,6 +66,7 @@ whichever `a` [Stacks, Tag 0E55] provides. The product `∏_{n ≥ 0} 𝒪_Y` is
 * [Stacks Project, Tag 0GEU](https://stacks.math.columbia.edu/tag/0GEU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.instEssentiallySmallSmallEtaleRingedSite
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance]
@@ -76,18 +77,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.UncoheratedTrace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] spaceModulesHasDerivedCategory
 attribute [local instance] enoughInjectives_modules_ringUniverse
 attribute [local instance] isGrothendieckAbelian_modules_ringUniverse
 attribute [local instance 5000] modulePushforward_additive
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The derived internal Hom `R𝓗om_{𝒪_Z}(-, -)` of an algebraic space `Z`**, on its small étale
 ringed site. -/
@@ -111,7 +113,7 @@ theorem structureSheafDerived_mem (Z : AlgebraicSpaces B S hS) :
   · subst hi
     exact (SheafOfModules.isQuasicoherentOnSite _).prop_of_iso
       ((DerivedCategory.singleFunctorCompHomologyFunctorIso _ 0).app _).symm
-      (SheafOfModules.isQuasicoherentOnSite_unit _)
+      (Root.SheafOfModules.isQuasicoherentOnSite_unit _)
   · refine SheafOfModules.IsQuasicoherentOnSite.of_isZero ?_
     rcases lt_or_gt_of_ne hi with h | h
     · exact DerivedCategory.isZero_of_isGE _ 0 i h
@@ -123,7 +125,7 @@ theorem modulePushforward_affineLineMap_additive :
     (modulePushforward B S hS (affineLineMap B S hS)).Additive :=
   modulePushforward_additive B S hS _
 
-variable [IsAffine S]
+variable [AlgebraicGeometry.IsAffine S]
 
 attribute [local instance]
   AlgebraicGeometry.Space.UncoheratedTrace.modulePushforward_affineLineMap_additive
@@ -186,7 +188,7 @@ degree zero, `f` being affine. -/
 def derivedPushforwardSingleIso
     (M : Modules.{u, u} B S hS (affineLineAlgebraicSpace B S hS).obj
       (affineLineAlgebraicSpace B S hS).property)
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     Rf.obj ((DerivedCategory.singleFunctor _ 0).obj M) ≅
       (DerivedCategory.singleFunctor _ 0).obj
         ((modulePushforward B S hS (affineLineMap B S hS)).obj M) :=
@@ -218,7 +220,7 @@ theorem nonempty_derivedPushforward_structureSheaf_iso :
               (affineBaseSpace B S hS).property).O)
             (ULift.{u} ℕ))) := by
   obtain ⟨e⟩ := nonempty_affineLineDirectImageFreeIso B S hS
-  exact ⟨derivedPushforwardSingleIso B S hS Rf α _ (SheafOfModules.isQuasicoherentOnSite_unit _) ≪≫
+  exact ⟨derivedPushforwardSingleIso B S hS Rf α _ (Root.SheafOfModules.isQuasicoherentOnSite_unit _) ≪≫
     (DerivedCategory.singleFunctor _ 0).mapIso e⟩
 
 include α in
@@ -237,7 +239,7 @@ theorem nonempty_homology_traceTarget_iso :
 `t^j = t^{j+1} b`. -/
 theorem not_isQuasicoherentOnSite_piUnit_affineBase (t : Γ(S, ⊤))
     (ht : ∀ (j : ℕ) (b : Γ(S, ⊤)), t ^ j ≠ t ^ (j + 1) * b) :
-    ¬ (piUnit (affineBaseSpace B S hS).property).IsQuasicoherentOnSite :=
+    ¬ (SheafOfModules.IsQuasicoherentOnSite (piUnit (affineBaseSpace B S hS).property)) :=
   not_isQuasicoherentOnSite_piUnit (affineBaseSpace B S hS).property (affineBaseChart B S hS)
     (isAffineChart_affineBaseChart B S hS) t ht
 
@@ -297,7 +299,7 @@ affine scheme of the big fppf site with a regular function `t` admitting no equa
 carrying t with no t^j = t^(j+1) b (S = Spec Z, t = 2), L = O_X, K = O_Y, the left side of the \
 0E57 map lies in D_QCoh, the right side has H^0 the non-quasi-coherent product of copies of O_Y, \
 and no map between them is an isomorphism, for every right adjoint a"]
-theorem coherator_cannot_be_dropped (hZ : B.Contains (⊤_ Scheme.{u})) (t : Γ(S, ⊤))
+theorem coherator_cannot_be_dropped (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (t : Γ(S, ⊤))
     (ht : ∀ (j : ℕ) (b : Γ(S, ⊤)), t ^ j ≠ t ^ (j + 1) * b) :
     (IsQuasiCompactSpace B S hS (affineLineAlgebraicSpace B S hS).obj ∧
       IsAbsolutelyQuasiSeparated B S hS hZ (affineLineAlgebraicSpace B S hS).obj ∧
@@ -314,7 +316,7 @@ theorem coherator_cannot_be_dropped (hZ : B.Contains (⊤_ Scheme.{u})) (t : Γ(
         quasicoherentDerivedProperty (affineBaseSpace B S hS) (traceSource B S hS Rf M)) ∧
     Nonempty ((DerivedCategory.homologyFunctor _ 0).obj (traceTarget B S hS Rf) ≅
       piUnit (affineBaseSpace B S hS).property) ∧
-    ¬ (piUnit (affineBaseSpace B S hS).property).IsQuasicoherentOnSite ∧
+    ¬ (SheafOfModules.IsQuasicoherentOnSite (piUnit (affineBaseSpace B S hS).property)) ∧
     ¬ quasicoherentDerivedProperty (affineBaseSpace B S hS) (traceTarget B S hS Rf) ∧
     ∀ (a : QuasicoherentDerivedCategoryOfModel (affineBaseSpace B S hS) ⥤
       QuasicoherentDerivedCategoryOfModel (affineLineAlgebraicSpace B S hS))
@@ -340,13 +342,13 @@ theorem coherator_cannot_be_dropped (hZ : B.Contains (⊤_ Scheme.{u})) (t : Γ(
     fun _ adj φ => not_isIso_of_adjunction B S hS Rf α t ht adj φ⟩
 
 /-- In `Γ(Spec ℤ, 𝒪) ≅ ℤ` the element `2` admits no equation `2^j = 2^{j+1} b`. -/
-theorem two_pow_ne_two_pow_succ_mul_int (j : ℕ) (b : Γ(Spec (CommRingCat.of ℤ), ⊤)) :
-    ((Scheme.ΓSpecIso (CommRingCat.of ℤ)).inv 2) ^ j ≠
-      ((Scheme.ΓSpecIso (CommRingCat.of ℤ)).inv 2) ^ (j + 1) * b := by
+theorem two_pow_ne_two_pow_succ_mul_int (j : ℕ) (b : Γ(AlgebraicGeometry.Spec (CommRingCat.of ℤ), ⊤)) :
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ℤ)).inv 2) ^ j ≠
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ℤ)).inv 2) ^ (j + 1) * b := by
   intro h
-  have h' := congrArg (Scheme.ΓSpecIso (CommRingCat.of ℤ)).hom h
+  have h' := congrArg (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ℤ)).hom h
   simp only [map_pow, map_mul, Iso.inv_hom_id_apply] at h'
-  set c : ℤ := (Scheme.ΓSpecIso (CommRingCat.of ℤ)).hom b
+  set c : ℤ := (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ℤ)).hom b
   have h2 : (2 : ℤ) ^ j * (1 - 2 * c) = 0 := by
     rw [pow_succ] at h'
     change (2 : ℤ) ^ j = 2 ^ j * 2 * c at h'
@@ -360,7 +362,7 @@ product `∏_{n ≥ 0} 𝒪_Y` is not quasi-coherent, and for every right adjoin
 `Rf_* : D_QCoh(𝒪_X) ⥤ D_QCoh(𝒪_Y)` no morphism
 `Rf_*R𝓗om_{𝒪_X}(𝒪_X, a(𝒪_Y)) ⟶ R𝓗om_{𝒪_Y}(Rf_*𝒪_X, 𝒪_Y)` is an isomorphism. -/
 theorem coherator_cannot_be_dropped_int {B : BigFppfSite.{0}}
-    (hZ : B.Contains (Spec (CommRingCat.of ℤ)))
+    (hZ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of ℤ)))
     (Rf : DerivedCategory (Modules.{0, 0} B _ hZ (affineLineAlgebraicSpace B _ hZ).obj
         (affineLineAlgebraicSpace B _ hZ).property) ⥤
       DerivedCategory (Modules.{0, 0} B _ hZ (affineBaseSpace B _ hZ).obj
@@ -370,7 +372,7 @@ theorem coherator_cannot_be_dropped_int {B : BigFppfSite.{0}}
     [Rf.IsRightDerivedFunctor α (HomotopyCategory.quasiIso (Modules.{0, 0} B _ hZ
       (affineLineAlgebraicSpace B _ hZ).obj (affineLineAlgebraicSpace B _ hZ).property)
         (ComplexShape.up ℤ))] :
-    ¬ (piUnit (affineBaseSpace B _ hZ).property).IsQuasicoherentOnSite ∧
+    ¬ (SheafOfModules.IsQuasicoherentOnSite (piUnit (affineBaseSpace B _ hZ).property)) ∧
     ∀ (a : QuasicoherentDerivedCategoryOfModel (affineBaseSpace B _ hZ) ⥤
         QuasicoherentDerivedCategoryOfModel (affineLineAlgebraicSpace B _ hZ))
       (_ : liftQuasicoherentDerived Rf (preservesQuasicoherentDerived B _ hZ Rf α) ⊣ a)
@@ -385,3 +387,4 @@ theorem coherator_cannot_be_dropped_int {B : BigFppfSite.{0}}
 end AlgebraicGeometry.Space.UncoheratedTrace
 
 end
+end Stacks

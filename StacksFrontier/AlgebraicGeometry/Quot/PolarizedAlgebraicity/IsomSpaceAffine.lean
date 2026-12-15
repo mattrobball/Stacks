@@ -55,19 +55,21 @@ All in the namespace `AlgebraicGeometry.PolarizedAlgebraicity`.
 * [Stacks Project, Tag 01S5](https://stacks.math.columbia.edu/tag/01S5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.PolarizedAlgebraicity
+open scoped _root_.AlgebraicGeometry
 
 open BigFppfOver
 
 section Site
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism into the object of the site given by an open `V` of `S` is unique: the open
 immersion of `V` is a monomorphism. -/
@@ -86,24 +88,24 @@ on affine test objects.** Let `R` be an object of the big fppf site of `S` and `
 morphism `T ⟶ R` and a morphism `T ⟶ V`. Then the preimage of `V` in `R` is affine: it is
 isomorphic to `X`. -/
 theorem isAffine_preimage_of_bijective (R X : BigFppfOver B S hS) (V : S.Opens)
-    (hX : IsAffine ((toScheme B S hS).obj X)) (π : X ⟶ R) (q : X ⟶ opensObj B S hS V)
-    (hbij : ∀ T : BigFppfOver B S hS, IsAffine ((toScheme B S hS).obj T) →
+    (hX : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X)) (π : X ⟶ R) (q : X ⟶ opensObj B S hS V)
+    (hbij : ∀ T : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((toScheme B S hS).obj T) →
       Function.Bijective (fun f : T ⟶ X => (f ≫ π, f ≫ q))) :
-    IsAffine (R.hom.hom ⁻¹ᵁ V) := by
+    AlgebraicGeometry.IsAffine (R.hom.hom ⁻¹ᵁ V) := by
   let W := R.hom.hom ⁻¹ᵁ V
   let O := opensRestrictObj B S hS R W
   let ι : O ⟶ R := opensRestrictHom B S hS R W
   -- every object of the site with a morphism to `V` lands in `W` under any map to `R`
   have hXV : Set.range ⇑(π.left.hom) ⊆ Set.range ⇑W.ι := by
     rintro _ ⟨z, rfl⟩
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     change R.hom.hom (π.left.hom z) ∈ V
     have hπ : π.left.hom ≫ R.hom.hom = X.hom.hom := congrArg InducedCategory.Hom.hom (Over.w π)
     have hq : q.left.hom ≫ V.ι = X.hom.hom := congrArg InducedCategory.Hom.hom (Over.w q)
-    rw [← Scheme.Hom.comp_apply, hπ, ← hq, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hπ, ← hq, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact (q.left.hom z).property
-  let m₀ := IsOpenImmersion.lift W.ι π.left.hom hXV
-  have hm₀ : m₀ ≫ W.ι = π.left.hom := IsOpenImmersion.lift_fac W.ι π.left.hom hXV
+  let m₀ := AlgebraicGeometry.IsOpenImmersion.lift W.ι π.left.hom hXV
+  have hm₀ : m₀ ≫ W.ι = π.left.hom := AlgebraicGeometry.IsOpenImmersion.lift_fac W.ι π.left.hom hXV
   let m : X ⟶ O := Over.homMk (ObjectProperty.homMk (X := X.left) (Y := O.left) m₀) (by
     apply ObjectProperty.hom_ext
     change m₀ ≫ (W.ι ≫ R.hom.hom) = X.hom.hom
@@ -131,7 +133,7 @@ theorem isAffine_preimage_of_bijective (R X : BigFppfOver B S hS) (V : S.Opens)
         rintro _ ⟨t, rfl⟩
         have hg : (g ≫ ι).left.hom ≫ R.hom.hom = T.hom.hom :=
           congrArg InducedCategory.Hom.hom (Over.w (g ≫ ι))
-        rw [← hg, Scheme.Hom.comp_apply]
+        rw [← hg, AlgebraicGeometry.Scheme.Hom.comp_apply]
         exact (g.left.hom t).property
       obtain ⟨f, hf⟩ := (hbij T hT).2 (g ≫ ι, homOfRangeLe B S hS V hT')
       refine ⟨f, ?_⟩
@@ -141,11 +143,11 @@ theorem isAffine_preimage_of_bijective (R X : BigFppfOver B S hS) (V : S.Opens)
       exact congrArg Prod.fst hf
   have : IsIso m := Yoneda.fullyFaithful.isIso_of_isIso_map m
   let em := (toScheme B S hS).mapIso (asIso m)
-  exact @IsAffine.of_isIso _ _ em.inv em.isIso_inv hX
+  exact @AlgebraicGeometry.IsAffine.of_isIso _ _ em.inv em.isIso_inv hX
 
 end Site
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S) (hT : IsTerminal (B.obj hS))
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (hT : IsTerminal (B.obj hS))
 
 /-- **`Isom(x, y)` is represented by an object affine over `U`.** For two objects `x`, `y` of
 `𝒫olarized` over `U`, the isomorphism presheaf `Isom(x, y)` on the big fppf site of `U` is
@@ -156,7 +158,7 @@ theorem exists_iso_yoneda_isAffineHom_polarizedIsomSpace (U : BigFppfOver B S hS
     (x y : (polarizedStackUnconditional B hS hT).val.p.Fiber U) :
     ∃ (R : BigFppfOver B U.left.obj U.left.property)
       (_ : Stack.isomSpace B S hS (polarizedStackUnconditional B hS hT) U x y ≅ yoneda.obj R),
-      IsAffineHom R.hom.hom := by
+      AlgebraicGeometry.IsAffineHom R.hom.hom := by
   have hrep := isRepresentable_isomPresheaf_of_corepresented B hS hT U x y
     (isSheaf_polarizedIsomPresheaf B hS hT U x y) fun a b hab _ =>
       PolarizedFamily.exists_corepresentation_isoOverBase_of_sectionBijection
@@ -165,7 +167,7 @@ theorem exists_iso_yoneda_isAffineHom_polarizedIsomSpace (U : BigFppfOver B S hS
   let R := F.reprX
   let e : yoneda.obj R ≅ F := F.reprW
   refine ⟨R, e.symm, ⟨fun V hV => ?_⟩⟩
-  have hV' : IsAffine (B.inclusion.obj ((polarizedRestriction B hS hT U x
+  have hV' : AlgebraicGeometry.IsAffine (B.inclusion.obj ((polarizedRestriction B hS hT U x
       (BigFppfOver.opensObj B U.left.obj U.left.property V)).val).base) :=
     isAffine_polarizedRestriction_base B hS hT U x _ hV
   obtain ⟨H, _, ι, hcard, hcorep⟩ :=
@@ -173,10 +175,10 @@ theorem exists_iso_yoneda_isAffineHom_polarizedIsomSpace (U : BigFppfOver B S hS
       Stacks.AlgebraicGeometry.ProjectiveDeformation.polarizedIsoSectionBijection _ _
       (polarizedRestriction_base_eq_base B hS hT U x y
         (BigFppfOver.opensObj B U.left.obj U.left.property V))
-  have hsize : (Spec (CommRingCat.of H)).size ≤ U.left.obj.size := by
+  have hsize : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of H))) ≤ (AlgebraicGeometry.Scheme.size U.left.obj) := by
     rw [Scheme.size_Spec]
-    refine max_le U.left.obj.aleph0_le_size (hcard.trans (max_le U.left.obj.aleph0_le_size ?_))
-    refine ((B.inclusion.obj _).mk_sections_le_size ⟨⊤, isAffineOpen_top _⟩).trans ?_
+    refine max_le (AlgebraicGeometry.Scheme.aleph0_le_size U.left.obj) (hcard.trans (max_le (AlgebraicGeometry.Scheme.aleph0_le_size U.left.obj) ?_))
+    refine ((AlgebraicGeometry.Scheme.mk_sections_le_size (B.inclusion.obj _) ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩)).trans ?_
     exact (Scheme.size_congr (eqToIso (congrArg B.inclusion.obj
       (polarizedRestriction_base B hS hT U x _)))).le.trans
         (Scheme.size_le_of_isOpenImmersion V.ι)
@@ -189,8 +191,8 @@ theorem exists_iso_yoneda_isAffineHom_polarizedIsomSpace (U : BigFppfOver B S hS
   have hπ : ∀ (T : BigFppfOver B U.left.obj U.left.property) (f : T ⟶ X),
       f ≫ π = e.inv.app (op T) (p.app (op T) f) := fun T f =>
     congrArg (fun k => k.app (op T) f) (Yoneda.fullyFaithful.map_preimage (p ≫ e.inv))
-  have hXaff : IsAffine ((BigFppfOver.toScheme B U.left.obj U.left.property).obj X) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of H)))
+  have hXaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B U.left.obj U.left.property).obj X) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of H)))
   refine isAffine_preimage_of_bijective B U.left.obj U.left.property R X V hXaff π
     (BigFppfOver.specAlgebraHom B U.left.property _ ι (hsize.trans_lt U.left.property))
     fun T hTa => ?_
@@ -208,7 +210,7 @@ private theorem relocalizeToYoneda_of_iso_yoneda
     (U : BigFppfOver B S hS) (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (R : BigFppfOver B U.left.obj U.left.property) (e : F ≅ yoneda.obj R)
     (h : P (yoneda.map (Over.homMk R.hom rfl : (Over.map U.hom).obj R ⟶ Over.mk U.hom))) :
-    P (OverShriek.relocalizeToYoneda U.hom F) := by
+    P (CategoryTheory.OverShriek.relocalizeToYoneda U.hom F) := by
   rw [← Stack.relocalizeToYoneda_comp_map U.hom e.hom]
   refine (MorphismProperty.cancel_left_of_respectsIso P _ _).2 ?_
   rw [← Stack.relocalizeToYoneda_yoneda U.hom R]
@@ -221,12 +223,12 @@ structure morphism of the isomorphism space `Isom(x, y)`, read over the terminal
 schemes is separated (Stacks 01S7). -/
 theorem isSeparated_relocalizeToYoneda_polarizedIsomSpace (U : BigFppfOver B S hS)
     (x y : (polarizedStackUnconditional B hS hT).val.p.Fiber U) :
-    Space.IsSeparated B S hS (OverShriek.relocalizeToYoneda U.hom
+    Space.IsSeparated B S hS (CategoryTheory.OverShriek.relocalizeToYoneda U.hom
       (Stack.isomSpace B S hS (polarizedStackUnconditional B hS hT) U x y)) := by
   obtain ⟨R, e, hR⟩ := exists_iso_yoneda_isAffineHom_polarizedIsomSpace B hS hT U x y
   have := Space.isSeparated_respectsIso B S hS
   refine relocalizeToYoneda_of_iso_yoneda B hS (@Space.IsSeparated B S hS) U _ R e ?_
-  exact (Space.isSeparated_yoneda_map_iff B S hS _).2 (inferInstanceAs (IsSeparated R.hom.hom))
+  exact (Space.isSeparated_yoneda_map_iff B S hS _).2 (inferInstanceAs (AlgebraicGeometry.IsSeparated R.hom.hom))
 
 /-- **`Isom(x, y) ⟶ U` is quasi-compact.** For two objects `x`, `y` of `𝒫olarized` over `U`, the
 structure morphism of the isomorphism space `Isom(x, y)`, read over the terminal scheme (Stacks
@@ -235,7 +237,7 @@ structure morphism of the isomorphism space `Isom(x, y)`, read over the terminal
 schemes is quasi-compact (Stacks 01S7). -/
 theorem isQuasiCompact_relocalizeToYoneda_polarizedIsomSpace (U : BigFppfOver B S hS)
     (x y : (polarizedStackUnconditional B hS hT).val.p.Fiber U) :
-    Space.IsQuasiCompact B S hS (OverShriek.relocalizeToYoneda U.hom
+    Space.IsQuasiCompact B S hS (CategoryTheory.OverShriek.relocalizeToYoneda U.hom
       (Stack.isomSpace B S hS (polarizedStackUnconditional B hS hT) U x y)) := by
   obtain ⟨R, e, hR⟩ := exists_iso_yoneda_isAffineHom_polarizedIsomSpace B hS hT U x y
   have : MorphismProperty.RespectsIso (@Space.IsQuasiCompact B S hS) :=
@@ -248,3 +250,4 @@ theorem isQuasiCompact_relocalizeToYoneda_polarizedIsomSpace (U : BigFppfOver B 
 end AlgebraicGeometry.PolarizedAlgebraicity
 
 end
+end Stacks

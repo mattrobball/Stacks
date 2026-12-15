@@ -22,9 +22,10 @@ functors of `B`-modules, so cohomology commutes with both, and on a module the u
   extension of scalars at the derived base change along `p` of any object of `D(B)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 open scoped ChangeOfRings
 
 universe u
@@ -117,22 +118,22 @@ complex of `B`-modules is an epimorphism on every cohomology module. -/
 theorem epi_homologyMap_unit_extendScalars (hp : p.Flat) (hi : Function.Surjective i)
     (hp' : (i.comp p).Flat) (X : CochainComplex (ModuleCat.{u} B) ℤ) (n : ℤ) :
     Epi (HomologicalComplex.homologyMap
-      (((ModuleCat.extendRestrictScalarsAdj.{u} i).mapHomologicalComplex
-        (ComplexShape.up ℤ)).unit.app
+      (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u} i)
+        (ComplexShape.up ℤ))).unit.app
           (((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex (ComplexShape.up ℤ)).obj
             X)) n) := by
   have := extendScalars_preservesFiniteLimits_of_flat'.{u, u} p hp
   have := extendScalars_preservesFiniteColimits p
   have := preservesFiniteLimits_extendExtendRestrict hp'
   have := preservesFiniteColimits_extendExtendRestrict (p := p) (i := i)
-  have h := Functor.mapHomologicalComplexCompHomologyFunctorIso_hom_naturality
+  have h := CategoryTheory.Functor.mapHomologicalComplexCompHomologyFunctorIso_hom_naturality
     (extendUnit p i) n X
   have hα : Epi ((extendUnit p i).app
       ((HomologicalComplex.homologyFunctor (ModuleCat.{u} B) (ComplexShape.up ℤ) n).obj X)) :=
     (ModuleCat.epi_iff_surjective _).2 (surjective_extendRestrictScalarsAdj_unit_app i hi _)
   have : Epi ((HomologicalComplex.homologyFunctor (ModuleCat.{u} C) (ComplexShape.up ℤ) n).map
         ((NatTrans.mapHomologicalComplex (extendUnit p i) (ComplexShape.up ℤ)).app X) ≫
-      ((extendExtendRestrict p i).mapHomologicalComplexCompHomologyFunctorIso n).hom.app X) := by
+      ((CategoryTheory.Functor.mapHomologicalComplexCompHomologyFunctorIso (extendExtendRestrict p i) n)).hom.app X) := by
     rw [h]
     infer_instance
   have h2 := (epi_comp_iff_of_isIso _ _).1 this
@@ -150,7 +151,7 @@ theorem epi_homologyFunctor_map_derivedUnit_of_flat (hp : p.Flat) (hi : Function
         DerivedCategory.Q)
     [F.IsLeftDerivedFunctor comparison
       (HomologicalComplex.quasiIso (ModuleCat.{u} C) (ComplexShape.up ℤ))]
-    (P : CochainComplex (ModuleCat.{u} B) ℤ) (hP : P.KFlat) (W : DerivedCategory (ModuleCat.{u} C))
+    (P : CochainComplex (ModuleCat.{u} B) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) (W : DerivedCategory (ModuleCat.{u} C))
     (e : DerivedCategory.Q.obj
       (((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≅
         W)
@@ -159,7 +160,7 @@ theorem epi_homologyFunctor_map_derivedUnit_of_flat (hp : p.Flat) (hi : Function
       ((CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction.{u, u, u} i F
         comparison).unit.app W)) := by
   let Y := ((ModuleCat.extendScalars.{u, u, u} p).mapHomologicalComplex (ComplexShape.up ℤ)).obj P
-  have hY : CochainComplex.KFlat.{u, u} Y := _root_.kFlat_baseChange p P hP
+  have hY : CochainComplex.KFlat.{u, u} Y := kFlat_baseChange p P hP
   let adjE := CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction.{u, u, u}
     i F comparison
   let H := DerivedCategory.homologyFunctor (ModuleCat.{u} C) n
@@ -173,16 +174,16 @@ theorem epi_homologyFunctor_map_derivedUnit_of_flat (hp : p.Flat) (hi : Function
       i F comparison Y hY
   have hu := epi_homologyMap_unit_extendScalars hp hi hp' P n
   have hHQ : Epi (H.map (DerivedCategory.Q.map
-      (((ModuleCat.extendRestrictScalarsAdj.{u} i).mapHomologicalComplex
-        (ComplexShape.up ℤ)).unit.app Y))) := by
+      (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u} i)
+        (ComplexShape.up ℤ))).unit.app Y))) := by
     have h := DerivedCategory.homologyFunctorFactors_hom_naturality
-      (((ModuleCat.extendRestrictScalarsAdj.{u} i).mapHomologicalComplex
-        (ComplexShape.up ℤ)).unit.app Y) n
+      (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u} i)
+        (ComplexShape.up ℤ))).unit.app Y) n
     have h2 : Epi ((DerivedCategory.homologyFunctorFactors (ModuleCat.{u} C) n).hom.app
         ((𝟭 (HomologicalComplex (ModuleCat.{u} C) (ComplexShape.up ℤ))).obj Y) ≫
         HomologicalComplex.homologyMap
-          (((ModuleCat.extendRestrictScalarsAdj.{u} i).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app Y) n) :=
+          (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u} i)
+            (ComplexShape.up ℤ))).unit.app Y) n) :=
       @epi_comp _ _ _ _ _ _ inferInstance _ hu
     rw [← h] at h2
     exact (@epi_comp_iff_of_isIso _ _ _ _ _ _ _
@@ -202,3 +203,4 @@ end
 end Dualizing
 
 end
+end Stacks

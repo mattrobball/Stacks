@@ -30,6 +30,7 @@ pseudo-coherence of the derived pushforward along a flat proper morphism of fini
 * `DerivedCategory.isZero_of_subsingleton`: a complex of modules over the zero ring is zero.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -40,7 +41,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading projToSpecCoeff)
 open AlgebraicGeometry.Space.DerivedChow
 
@@ -49,13 +50,14 @@ universe u
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
   SmallEtale.instHasSheafifyOver SmallEtale.instWEqualsLocallyBijectiveOver
 
 /-- A complex of modules over the zero ring is zero. -/
-theorem _root_.DerivedCategory.isZero_of_subsingleton {R : Type u} [Ring R] [Subsingleton R]
+theorem _root_.Stacks.DerivedCategory.isZero_of_subsingleton {R : Type u} [Ring R] [Subsingleton R]
     (K : DerivedCategory (ModuleCat.{u} R)) : IsZero K := by
   refine (DerivedCategory.Q.map_isZero ?_).of_iso (DerivedCategory.Q.objObjPreimageIso K).symm
   refine ⟨fun Y => ⟨⟨0⟩, fun f => ?_⟩, fun Y => ⟨⟨0⟩, fun f => ?_⟩⟩ <;>
@@ -63,20 +65,20 @@ theorem _root_.DerivedCategory.isZero_of_subsingleton {R : Type u} [Ring R] [Sub
     exact @Subsingleton.elim _ (Module.subsingleton R _) _ _
 
 /-- Global sections of a composite of schemes are computed by composing the maps. -/
-private theorem appTop_comp_apply {X Y Z : Scheme} (f : X ⟶ Y) (g : Y ⟶ Z) {h : X ⟶ Z}
+private theorem appTop_comp_apply {X Y Z : AlgebraicGeometry.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z) {h : X ⟶ Z}
     (hh : f ≫ g = h) (r : Γ(Z, ⊤)) : h.appTop r = f.appTop (g.appTop r) := by
   subst hh
-  rw [Scheme.Hom.comp_appTop]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop]
   rfl
 
-variable (B : BigFppfSite.{u}) {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
+variable (B : BigFppfSite.{u}) {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
 
 /-- **Stacks 0CTT.** Let `X` be an algebraic space separated and of finite presentation over `A`
 and `K ∈ D_QCoh(𝒪_X)` with `RΓ(X, E ⊗^𝐋 K)` pseudo-coherent over `A` for every pseudo-coherent
 `E`. Then `K` is pseudo-coherent relative to `A`. -/
 @[stacks 0CTT]
 theorem isRelativelyPseudoCoherent_of_isPseudoCoherent_derivedSections_tensor
-    {X : AlgebraicSpaces B (Spec (CommRingCat.of A)) hA}
+    {X : AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of A)) hA}
     (hsep : IsSeparated B _ hA (toBase B _ hA X).hom)
     (hfp : IsFinitePresentation B _ hA (toBase B _ hA X).hom)
     (K : DerivedCategory (Modules.{u, u} B _ hA X.obj X.property)) (hK : QcohDerived B _ hA X K)
@@ -89,22 +91,22 @@ theorem isRelativelyPseudoCoherent_of_isPseudoCoherent_derivedSections_tensor
     IsRelativelyPseudoCoherent B _ hA X.obj X.property (toBase B _ hA X).hom
       (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B _ hA hfp.1) ⟨K, hK⟩ := by
   intro m U V g hc hU hV
-  let Q := BigFppfOver.toScheme B (Spec (CommRingCat.of A)) hA
+  let Q := BigFppfOver.toScheme B (AlgebraicGeometry.Spec (CommRingCat.of A)) hA
   let U₀ := (SmallEtale.toOver B _ hA X.obj).obj U
   let V₁ := (SmallEtale.toOver B _ hA _).obj V
   let RU := (structurePresheaf B _ hA X.obj).obj (op U)
   let RV := (structurePresheaf B _ hA (yoneda.obj (Over.mk (𝟙 (B.obj hA))))).obj (op V)
   let RA := Γ(Q.obj (baseSiteObj B _ hA), ⊤)
-  have : IsAffine (Q.obj U₀) := hU
-  have : IsAffine (Q.obj V₁) := hV
+  have : AlgebraicGeometry.IsAffine (Q.obj U₀) := hU
+  have : AlgebraicGeometry.IsAffine (Q.obj V₁) := hV
   let : Algebra RV RU := ((Q.map g).appTop.hom).toAlgebra
-  have : LocallyOfFiniteType (Q.map g) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType (Q.map g) :=
     (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B _ hA hfp.1) _ _ U.obj.hom
       V.obj.hom g U.property V.property hc
   have : Algebra.FiniteType RV RU :=
-    HasRingHomProperty.appTop (@LocallyOfFiniteType) (Q.map g) inferInstance
+    AlgebraicGeometry.HasRingHomProperty.appTop (@AlgebraicGeometry.LocallyOfFiniteType) (Q.map g) inferInstance
   let M := chartDerivedSections B _ hA X.obj X.property U ⟨K, hK⟩
-  change _root_.PseudoCoherence.IsRelativelyPseudoCoherentFrom (R := RV) M m
+  change PseudoCoherence.IsRelativelyPseudoCoherentFrom (R := RV) M m
   by_cases hE : IsEmpty (Q.obj U₀)
   · have : Subsingleton RU := inferInstanceAs (Subsingleton Γ(Q.obj U₀, ⊤))
     intro n f _
@@ -128,7 +130,7 @@ theorem isRelativelyPseudoCoherent_of_isPseudoCoherent_derivedSections_tensor
   let e : M ≅ _ := e₁ ≪≫ e₂.symm
   -- Relative pseudo-coherence over `A` through `Γ(V₀) ↠ Γ(U₀)`.
   let P := Γ(Q.obj V₀, ⊤)
-  let base := baseSiteObj B (Spec (CommRingCat.of A)) hA
+  let base := baseSiteObj B (AlgebraicGeometry.Spec (CommRingCat.of A)) hA
   let tV₀ : V₀ ⟶ base := Over.mkIdTerminal.from V₀
   let tV : V₁ ⟶ base := Over.mkIdTerminal.from V₁
   let : Algebra P RU := ((Q.map gU).appTop.hom).toAlgebra
@@ -142,13 +144,13 @@ theorem isRelativelyPseudoCoherent_of_isPseudoCoherent_derivedSections_tensor
   have htV₀ : Q.map tV₀ = B.inclusion.map V₀.hom := by
     have h₁ : tV₀.left = V₀.hom := by simpa [base, baseSiteObj] using Over.w tV₀
     exact congrArg B.inclusion.map h₁
-  have : Flat (Q.map tV₀) := htV₀ ▸ hflat
-  have : LocallyOfFinitePresentation (Q.map tV₀) := htV₀ ▸ hlfp
-  have : Module.Flat RA P := HasRingHomProperty.appTop @Flat (Q.map tV₀) inferInstance
+  have : AlgebraicGeometry.Flat (Q.map tV₀) := htV₀ ▸ hflat
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (Q.map tV₀) := htV₀ ▸ hlfp
+  have : Module.Flat RA P := AlgebraicGeometry.HasRingHomProperty.appTop @AlgebraicGeometry.Flat (Q.map tV₀) inferInstance
   have : Algebra.FinitePresentation RA P :=
-    HasRingHomProperty.appTop @LocallyOfFinitePresentation (Q.map tV₀) inferInstance
+    AlgebraicGeometry.HasRingHomProperty.appTop @AlgebraicGeometry.LocallyOfFinitePresentation (Q.map tV₀) inferInstance
   have : _root_.AlgebraicGeometry.IsClosedImmersion (Q.map gU) := hcl
-  have : IsAffine (Q.obj V₀) := hV₀
+  have : AlgebraicGeometry.IsAffine (Q.obj V₀) := hV₀
   have hs : Function.Surjective (algebraMap P RU) :=
     (_root_.AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine (Q.map gU)).2
   have hres : StacksDraft.PseudoCoherence.IsPseudoCoherentFrom
@@ -156,25 +158,26 @@ theorem isRelativelyPseudoCoherent_of_isPseudoCoherent_derivedSections_tensor
     (StacksDraft.PseudoCoherence.pseudoCoherent_iff_all _).1
       (hpc.ofIso ((ModuleCat.restrictScalars.{u} (algebraMap P RU)).mapDerivedCategory.mapIso
         e.symm)) m
-  have h₆ := _root_.PseudoCoherence.isRelativelyPseudoCoherentFrom_of_surjective
+  have h₆ := PseudoCoherence.isRelativelyPseudoCoherentFrom_of_surjective
     (R := RA) (P := P) (B := RU) hs M m hres
   -- From `A` to `Γ(V)`, étale over `A` (Stacks 067D).
-  have hVe : Etale (Q.map tV) := by
+  have hVe : AlgebraicGeometry.Etale (Q.map tV) := by
     have hV' : V.obj.hom = yoneda.map tV :=
       (isTerminal_yoneda_obj_base B _ hA).hom_ext _ _
-    have : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B (Spec (CommRingCat.of A)) hA)).presheaf V.obj.hom := V.property
+    have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+        (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (CommRingCat.of A)) hA)).presheaf V.obj.hom := V.property
     rw [hV'] at this
     exact (presheaf_yoneda_map_etale_iff B _ hA tV).1 this
-  have : Module.Flat RA RV := HasRingHomProperty.appTop @Flat (Q.map tV) inferInstance
+  have : Module.Flat RA RV := AlgebraicGeometry.HasRingHomProperty.appTop @AlgebraicGeometry.Flat (Q.map tV) inferInstance
   have : Algebra.FinitePresentation RA RV :=
-    HasRingHomProperty.appTop @LocallyOfFinitePresentation (Q.map tV) inferInstance
+    AlgebraicGeometry.HasRingHomProperty.appTop @AlgebraicGeometry.LocallyOfFinitePresentation (Q.map tV) inferInstance
   obtain ⟨hft, hAV⟩ :=
     Algebra.pseudoCoherent_iff_exists_isModuleRelativelyPseudoCoherent.mp
       (Algebra.PseudoCoherent.of_flat_of_finitePresentation RA RV)
-  exact ((_root_.PseudoCoherence.relativelyPseudoCoherent_iff_of_comp (R := RA) (A := RV)
+  exact ((PseudoCoherence.relativelyPseudoCoherent_iff_of_comp (R := RA) (A := RV)
     (B := RU) hAV M m).1).2 h₆
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

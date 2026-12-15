@@ -30,9 +30,10 @@ of `D`, and such a ring is universally catenary.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u
 
-open Polynomial
+open _root_.Polynomial
 
 namespace NagataRing
 
@@ -40,13 +41,13 @@ variable (k : Type u) [Field k]
 
 /-- **`N⟨X⟩` has infinite Krull dimension.** -/
 theorem ringKrullDim_monicLocalization_eq_top :
-    ringKrullDim (MonicLocalization (NagataRing k)) = ⊤ :=
+    ringKrullDim (Polynomial.MonicLocalization (NagataRing k)) = ⊤ :=
   top_le_iff.mp (ringKrullDim_eq_top (k := k) ▸
-    ringKrullDim_le_of_isLocalization_monicSubmonoid (NagataRing k) _)
+    Polynomial.ringKrullDim_le_of_isLocalization_monicSubmonoid (NagataRing k) _)
 
 /-- Every local ring of `N⟨X⟩` is essentially of finite type over a field. -/
 theorem exists_field_essFiniteType_monicLocalization
-    (Q : Ideal (MonicLocalization (NagataRing k))) [Q.IsPrime] :
+    (Q : Ideal (Polynomial.MonicLocalization (NagataRing k))) [Q.IsPrime] :
     ∃ (K : Type u) (_ : Field K) (_ : Algebra K (Localization.AtPrime Q)),
       Algebra.EssFiniteType K (Localization.AtPrime Q) :=
   Algebra.EssFiniteType.exists_field_essFiniteType_localization (R := NagataRing k)
@@ -54,8 +55,9 @@ theorem exists_field_essFiniteType_monicLocalization
 
 /-- **`N⟨X⟩` is universally catenary.** -/
 theorem isUniversallyCatenary_monicLocalization :
-    Ring.IsUniversallyCatenary (MonicLocalization (NagataRing k)) :=
+    Ring.IsUniversallyCatenary (Polynomial.MonicLocalization (NagataRing k)) :=
   Ring.IsUniversallyCatenary.of_forall_essFiniteType_field fun Q _ =>
     exists_field_essFiniteType_monicLocalization k Q
 
 end NagataRing
+end Stacks

@@ -121,9 +121,11 @@ two together give the two-sided classification for every component count from fi
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Coefficient tables -/
 
@@ -561,3 +563,4 @@ public lemma isMinimal_and_genus_eq_one_iff_of_componentCount_eq_two (T : Numeri
     isMinimal_and_genus_eq_one_of_isGenusOneConfiguration T⟩
 
 end AlgebraicGeometry.NumericalType
+end Stacks

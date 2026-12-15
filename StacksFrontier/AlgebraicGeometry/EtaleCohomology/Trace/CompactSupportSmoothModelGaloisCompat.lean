@@ -75,12 +75,12 @@ is the identification `S(M[0]) ≅ (S M)[0]` followed by the comparison
 `(S M)[0] ≅ RS(M[0])`. -/
 theorem mapCochainComplexPlusDerivedUnit_app_singlePlus [EnoughInjectives A] (S : A ⥤ B)
     [S.Additive] [PreservesFiniteLimits S] [PreservesFiniteColimits S] (M : A) :
-    (Functor.mapCochainComplexPlusDerivedUnit S).app
+    (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit S).app
         ((Stacks.DerivedIndexing.singlePlusFunctor A 0).obj M) =
       DerivedCategory.Plus.Q.map (mapCochainComplexPlusSinglePlusIso S M).hom ≫
         (Stacks.DerivedFunctor.exactSingleFunctorRightDerivedPlusIso S 0).hom.app M := by
   have h1 : DerivedCategory.Plus.Q.map ((Stacks.DerivedIndexing.mapSinglePlus S 0).app M) ≫
-      (Functor.mapCochainComplexPlusDerivedUnit S).app
+      (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit S).app
         ((Stacks.DerivedIndexing.singlePlusFunctor A 0).obj M) =
       (Stacks.DerivedFunctor.exactSingleFunctorRightDerivedPlusIso S 0).hom.app M := by
     have h := Stacks.DerivedIndexing.singleDerivedUnit_zero S M
@@ -111,14 +111,14 @@ theorem twist_comp_mapCochainComplexPlusDerivedUnit_singlePlus [EnoughInjectives
           ((Stacks.DerivedIndexing.singlePlusFunctor A 0).obj M)))
         ((NatTrans.mapHomologicalComplex τ (ComplexShape.up ℤ)).app
           ((Stacks.DerivedIndexing.singlePlusFunctor A 0).obj M).obj)) ≫
-        (Functor.mapCochainComplexPlusDerivedUnit S).app
+        (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit S).app
           (P.mapCochainComplexPlus.obj ((Stacks.DerivedIndexing.singlePlusFunctor A 0).obj M)) ≫
         S.rightDerivedFunctorPlus.map
           (DerivedCategory.Plus.Q.map (mapCochainComplexPlusSinglePlusIso P M).hom) =
       DerivedCategory.Plus.Q.map (mapCochainComplexPlusSinglePlusIso P M).hom ≫
         (DerivedCategory.Plus.singleFunctor B 0).map (τ.app M) ≫
         (Stacks.DerivedFunctor.exactSingleFunctorRightDerivedPlusIso S 0).hom.app (P.obj M) := by
-  have hn := (Functor.mapCochainComplexPlusDerivedUnit S).naturality
+  have hn := (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit S).naturality
     (mapCochainComplexPlusSinglePlusIso P M).hom
   dsimp only [Functor.comp_map] at hn
   have hs := mapHomologicalComplex_singlePlus_comp P S τ M
@@ -143,7 +143,7 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance high] etaleModules_hasSheafify
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   [IsAlgClosed kbar] (Λ : Type) [Ring Λ] (σ : kbar ≃ₐ[k] kbar)
 
 /-- `Stacks.EtaleCohomology.integralSelfMapCohomologyEndo` written through the derived global
@@ -288,8 +288,8 @@ section SmoothModel
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance high] etaleModules_hasSheafify
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-  [GeometricallyConnected f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f]
+  [GeometricallyConnected f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] (Λ : Type) [Ring Λ] (σ : kbar ≃ₐ[k] kbar)
 
 /-- **The restriction map to the smooth model intertwines the two twists**: the self-map twist
@@ -332,12 +332,12 @@ theorem integralSelfMapCohomologyEndo_comp_geometricSmoothModelRestriction
           (galoisBaseChange (Over.mk j.toBase) kbar σ)
           (galoisBaseChange_comp_fst (Over.mk j.toBase) kbar σ)).app
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F)) i ≫
-      ((etaleModuleGlobalSections.{u, 0} Λ
-          (pullback j.toBase (specAlgebraMap k kbar))).rightDerivedPlus
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ
+          (Limits.pullback j.toBase (specAlgebraMap k kbar))))
           i).map (geometricSmoothModelRestriction f j kbar Λ F) ≫
         (integralDirectImageCohomologyIso Λ (geometricSmoothModel f j kbar).fb _ i).hom =
-    ((etaleModuleGlobalSections.{u, 0} Λ
-          (pullback j.toBase (specAlgebraMap k kbar))).rightDerivedPlus
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ
+          (Limits.pullback j.toBase (specAlgebraMap k kbar))))
           i).map (geometricSmoothModelRestriction f j kbar Λ F) ≫
         (integralDirectImageCohomologyIso Λ (geometricSmoothModel f j kbar).fb _ i).hom ≫
       integralSelfMapCohomologyEndo Λ (geometricSmoothModelGaloisAut f j kbar σ) _
@@ -365,13 +365,13 @@ theorem galoisCompactSupportSmoothModelIso_hom_eq_restriction (F : EtaleModules.
     (i : ℤ) :
     (galoisCompactSupportSmoothModelIso f j kbar Λ F i).hom =
       (galoisCompactSupportSingleIso f j kbar Λ F i).hom ≫
-        ((etaleModuleGlobalSections.{u, 0} Λ (pullback j.toBase (specAlgebraMap k
-            kbar))).rightDerivedPlus i).map (geometricSmoothModelRestriction f j kbar Λ F) ≫
+        ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (Limits.pullback j.toBase (specAlgebraMap k
+            kbar))) i)).map (geometricSmoothModelRestriction f j kbar Λ F) ≫
         (integralDirectImageCohomologyIso Λ (geometricSmoothModel f j kbar).fb _ i).hom ≫
-        ((etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb).rightDerivedPlus
-          i).map (geometricSmoothModelInverseImageIso f j kbar Λ F).hom := by
-  let R := (etaleModuleGlobalSections.{u, 0} Λ (pullback j.toBase (specAlgebraMap k
-    kbar))).rightDerivedPlus i
+        ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb)
+          i)).map (geometricSmoothModelInverseImageIso f j kbar Λ F).hom := by
+  let R := (CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (Limits.pullback j.toBase (specAlgebraMap k
+    kbar))) i)
   have h1 : R.map ((compactificationFieldBaseChangeExtensionByZeroIso Λ f j kbar).inv.app F) ≫
       R.map (extensionByZeroGeometricSmoothModelIso f j kbar Λ
         ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).obj F)).hom =
@@ -392,18 +392,18 @@ theorem galoisCompactSupportSmoothModelIso_hom_eq_restriction (F : EtaleModules.
 /-- `geometricSmoothModelGaloisAction` read through `q^{-1}(j_! F) ≅ j_{C!}(F|_{X_k̄})`. -/
 theorem inverseImageIso_comp_geometricSmoothModelGaloisAction (F : EtaleModules.{u, 0} Λ X)
     (i : ℤ) :
-    ((etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb).rightDerivedPlus
-          i).map (geometricSmoothModelInverseImageIso f j kbar Λ F).hom ≫
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb)
+          i)).map (geometricSmoothModelInverseImageIso f j kbar Λ F).hom ≫
         geometricSmoothModelGaloisAction f j kbar Λ σ F i =
       integralSelfMapCohomologyEndo Λ (geometricSmoothModelGaloisAut f j kbar σ) _
           ((selfMapTwist.{u, 0} Λ (geometricSmoothModelProj f j kbar)
             (geometricSmoothModelGaloisAut f j kbar σ)
             (geometricSmoothModelGaloisAut_comp_proj f j kbar σ)).app
               ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F)) i ≫
-        ((etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb).rightDerivedPlus
-          i).map (geometricSmoothModelInverseImageIso f j kbar Λ F).hom := by
-  let R := (etaleModuleGlobalSections.{u, 0} Λ
-    (geometricSmoothModel f j kbar).Vb).rightDerivedPlus i
+        ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb)
+          i)).map (geometricSmoothModelInverseImageIso f j kbar Λ F).hom := by
+  let R := (CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ
+    (geometricSmoothModel f j kbar).Vb) i)
   exact (R.mapIso (geometricSmoothModelInverseImageIso f j kbar Λ F)).hom_inv_id_assoc _
 
 /-- **The Galois action on `H^i_c(X_k̄, F)` is the pullback action of `s̃_σ` on the smooth model**:
@@ -430,12 +430,12 @@ theorem galoisCompactSupportSmoothModelIso_hom_galoisAction (F : EtaleModules.{u
 theorem geometricSmoothModelGaloisAction_naturality {F F' : EtaleModules.{u, 0} Λ X} (g : F ⟶ F')
     (i : ℤ) :
     geometricSmoothModelGaloisAction f j kbar Λ σ F i ≫
-        ((etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb).rightDerivedPlus
-            i).map
+        ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb)
+            i)).map
           ((etaleModuleExtensionByZero.{u, 0} Λ (geometricSmoothModel f j kbar).j).map
             ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).map g)) =
-      ((etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb).rightDerivedPlus
-            i).map
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb)
+            i)).map
           ((etaleModuleExtensionByZero.{u, 0} Λ (geometricSmoothModel f j kbar).j).map
             ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).map g)) ≫
         geometricSmoothModelGaloisAction f j kbar Λ σ F' i :=

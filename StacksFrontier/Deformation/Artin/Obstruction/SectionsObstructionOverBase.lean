@@ -37,9 +37,10 @@ restricted along `A' → A`, and so places the obstruction element in `𝒪_x(I)
 * [Stacks Project, Tag 01EX](https://stacks.math.columbia.edu/tag/01EX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 open Stacks.Cohomology.AffineBase
 
 universe u
@@ -66,7 +67,7 @@ theorem baseHomCompat :
 /-- Restricting scalars to `A'` through `Γ(W_{A'}, 𝒪)` and then along the immersion is
 restricting them through `A`. -/
 theorem restrictScalars_baseHom_compat
-    (N : ModuleCat.{u} ↑Γ(pullback (quotOver φ t).hom q, ⊤)) :
+    (N : ModuleCat.{u} ↑Γ(Limits.pullback (quotOver φ t).hom q, ⊤)) :
     (ModuleCat.restrictScalars (baseHom (pullback.fst (Over.mk t).hom q))).obj
         ((ModuleCat.restrictScalars
           (baseChangeMap q (quotHom φ t)).appTop.hom).obj N) =
@@ -122,7 +123,7 @@ def obstructionBaseChangeIso
   letI := hi
   (cohomologyRestrictIso (pullback.fst (Over.mk t).hom q) n).symm.app _ ≪≫
     (ModuleCat.restrictScalars (baseHom (pullback.fst (Over.mk t).hom q))).mapIso
-      (((moduleGlobalSections (pullback (Over.mk t).hom q)).rightDerived n).mapIso
+      (((moduleGlobalSections (Limits.pullback (Over.mk t).hom q)).rightDerived n).mapIso
           (Stacks.AffineProjectionFormula.closedImmersionProjectionFormulaIso φ t q 𝓕 hi M) ≪≫
         baseChangeCohomologyObjIso q (quotHom φ t) hi
           ((tensorSheafFunctor (pullback.fst (quotOver φ t).hom q)
@@ -180,3 +181,4 @@ end Cohomology
 end Deformation.Artin.SectionsSheaf
 
 end
+end Stacks

@@ -85,17 +85,19 @@ neither copy is public.
 * [Stacks Project, Tag 03JI](https://stacks.math.columbia.edu/tag/03JI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Discreteness of a coproduct of spectra of zero-dimensional local rings -/
 
@@ -109,17 +111,17 @@ theorem subsingleton_primeSpectrum_of_ringKrullDim_eq_zero (A : Type u) [CommRin
 /-- A scheme isomorphic to a coproduct of spectra of zero-dimensional local rings is discrete:
 each summand is a one-point space and a coproduct of schemes carries the disjoint-union
 topology. -/
-theorem discreteTopology_of_iso_coproduct_spec_zeroDimensional {Z : Scheme.{u}} {I : Type u}
+theorem discreteTopology_of_iso_coproduct_spec_zeroDimensional {Z : AlgebraicGeometry.Scheme.{u}} {I : Type u}
     (A : I → CommRingCat.{u}) (hlocal : ∀ i, IsLocalRing (A i))
     (hdim : ∀ i, ringKrullDim (A i) = 0)
-    (e : Z ≅ ∐ fun i : I ↦ Spec (A i)) : DiscreteTopology Z := by
+    (e : Z ≅ ∐ fun i : I ↦ AlgebraicGeometry.Spec (A i)) : DiscreteTopology Z := by
   have hloc (i : I) : IsLocalRing (A i) := hlocal i
-  have hsub (i : I) : Subsingleton (Spec (A i)) :=
+  have hsub (i : I) : Subsingleton (AlgebraicGeometry.Spec (A i)) :=
     subsingleton_primeSpectrum_of_ringKrullDim_eq_zero (A i) (hdim i)
-  have hdisc (i : I) : DiscreteTopology (Spec (A i)) := inferInstance
-  have hcoprod : DiscreteTopology (∐ fun i : I ↦ Spec (A i) : Scheme.{u}) :=
-    (AlgebraicGeometry.sigmaMk fun i : I ↦ Spec (A i)).discreteTopology_iff.mp inferInstance
-  exact (TopCat.homeoOfIso (Scheme.forgetToTop.mapIso e)).discreteTopology_iff.mpr hcoprod
+  have hdisc (i : I) : DiscreteTopology (AlgebraicGeometry.Spec (A i)) := inferInstance
+  have hcoprod : DiscreteTopology (∐ fun i : I ↦ AlgebraicGeometry.Spec (A i) : AlgebraicGeometry.Scheme.{u}) :=
+    (AlgebraicGeometry.sigmaMk fun i : I ↦ AlgebraicGeometry.Spec (A i)).discreteTopology_iff.mp inferInstance
+  exact (TopCat.homeoOfIso (AlgebraicGeometry.Scheme.forgetToTop.mapIso e)).discreteTopology_iff.mpr hcoprod
 
 /-! ### Representability from a discrete point space -/
 
@@ -159,7 +161,7 @@ theorem isRepresentable_of_mono_to_coproduct_spec_zeroDimensional
     [Mono f] (Y : BigFppfOver B S hS) (eG : G ≅ yoneda.obj Y) (I : Type u)
     (A : I → CommRingCat.{u}) (hlocal : ∀ i, IsLocalRing (A i))
     (hdim : ∀ i, ringKrullDim (A i) = 0)
-    (eY : (BigFppfOver.toScheme B S hS).obj Y ≅ ∐ fun i : I ↦ Spec (A i)) :
+    (eY : (BigFppfOver.toScheme B S hS).obj Y ≅ ∐ fun i : I ↦ AlgebraicGeometry.Spec (A i)) :
     F.IsRepresentable := by
   have hZ := BigFppfSite.contains_terminal B
   set g : F ⟶ yoneda.obj Y := f ≫ eG.hom with hg
@@ -210,7 +212,7 @@ theorem relativelyRepresentable_of_mono_to_coproduct_spec_zeroDimensional
     [Mono f] (Y : BigFppfOver B S hS) (eG : G ≅ yoneda.obj Y) (I : Type u)
     (A : I → CommRingCat.{u}) (hlocal : ∀ i, IsLocalRing (A i))
     (hdim : ∀ i, ringKrullDim (A i) = 0)
-    (eY : (BigFppfOver.toScheme B S hS).obj Y ≅ ∐ fun i : I ↦ Spec (A i)) :
+    (eY : (BigFppfOver.toScheme B S hS).obj Y ≅ ∐ fun i : I ↦ AlgebraicGeometry.Spec (A i)) :
     yoneda.relativelyRepresentable f := by
   have _ : HasPullbacks (BigFppfOver B S hS) := inferInstance
   have _ : F.IsRepresentable :=
@@ -235,7 +237,7 @@ dichotomy is then the scheme-level one. -/
 theorem isEmpty_points_or_isIso_of_mono_to_spec_field
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F) (f : F ⟶ G)
     [Mono f] (Y : BigFppfOver B S hS) (eG : G ≅ yoneda.obj Y) (k : Type u) [Field k]
-    (eY : (BigFppfOver.toScheme B S hS).obj Y ≅ Spec (.of k)) :
+    (eY : (BigFppfOver.toScheme B S hS).obj Y ≅ AlgebraicGeometry.Spec (.of k)) :
     IsEmpty (points B S hS F) ∨ IsIso f := by
   have hrep : F.IsRepresentable :=
     isRepresentable_of_mono_to_coproduct_spec_zeroDimensional B S hS hF f Y eG
@@ -243,7 +245,7 @@ theorem isEmpty_points_or_isIso_of_mono_to_spec_field
       (by intro i; infer_instance)
       (by intro i; exact ringKrullDim_eq_zero_of_field k)
       (by
-        let e₀ : (∐ fun _ : PUnit.{u + 1} => Spec (.of k)) ≅ Spec (.of k) :=
+        let e₀ : (∐ fun _ : PUnit.{u + 1} => AlgebraicGeometry.Spec (.of k)) ≅ AlgebraicGeometry.Spec (.of k) :=
           coproductUniqueIso _
         exact eY.trans e₀.symm)
   have := hrep
@@ -274,3 +276,4 @@ theorem isEmpty_points_or_isIso_of_mono_to_spec_field
 end AlgebraicGeometry.Space
 
 end
+end Stacks

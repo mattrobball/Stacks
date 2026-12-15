@@ -32,7 +32,7 @@ the derived pullback `Lj^*`
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open TopologicalSpace
 
 universe u
@@ -165,7 +165,7 @@ theorem isBoundedFlatOver_restrictComplex (hG : IsBoundedFlatOver f.toLRSHom.toS
     · exact Functor.map_isZero _ ((CochainComplex.isStrictlyGE_iff G a).1 ha i hi)
     · exact Functor.map_isZero _ ((CochainComplex.isStrictlyLE_iff G b).1 hb i hi)
   isFlatOver q x :=
-    (isFlatOverAt_iff_modulePullback_isFlatOverAt j f (G.X q) x
+    (AlgebraicGeometry.isFlatOverAt_iff_modulePullback_isFlatOverAt j f (G.X q) x
       (Flat.stalkMap j x)).mp (hG.isFlatOver q (j.base x))
 
 omit [IsOpenImmersion j] in
@@ -179,7 +179,7 @@ theorem isStrictlyGE_restrictComplex (b : ℤ) (hb : G.IsStrictlyGE b) :
       ((CochainComplex.isStrictlyGE_iff G b).1 hb i hi)
 
 /-- Conjugating a composite of shifted morphisms by isomorphisms. -/
-theorem _root_.CategoryTheory.ShiftedHom.comp_conj' {C : Type*} [Category C] [HasShift C ℤ]
+theorem _root_.Stacks.CategoryTheory.ShiftedHom.comp_conj' {C : Type*} [Category C] [HasShift C ℤ]
     {W Y₃ Y₁ Z₃ Z₁ : C} {n m : ℤ} (x : ShiftedHom W Y₃ n) (δ : ShiftedHom Y₃ Y₁ (1 : ℤ))
     (δ' : ShiftedHom Z₃ Z₁ (1 : ℤ)) (e₃ : Y₃ ≅ Z₃) (e₁ : Y₁ ≅ Z₁)
     (hδ : δ' ≫ e₁.inv⟦(1 : ℤ)⟧' = e₃.inv ≫ δ) (h : 1 + n = m) :
@@ -215,7 +215,7 @@ theorem restrictRelativeExt_boundary (hG : IsBoundedFlatOver f.toLRSHom.toShHom 
         (relativeExtBoundary (isBoundedFlatOver_restrictComplex hG) hA) h := by
   refine (congrArg (· ≫ ((restrictTargetDerivedIso f j G A.X₁).hom)⟦m⟧')
     (ShiftedHom.map_comp _ _ h (restrictDerived j))).trans ?_
-  refine ShiftedHom.comp_conj' _ _ _ (restrictTargetDerivedIso f j G A.X₃)
+  refine CategoryTheory.ShiftedHom.comp_conj' _ _ _ (restrictTargetDerivedIso f j G A.X₃)
     (restrictTargetDerivedIso f j G A.X₁) ?_ h
   let ρ := restrictTargetIso j.toLRSHom.toShHom f.toLRSHom.toShHom G
   have hS := shortExact_relativeExtTarget _ G hG.isFlatOver hA

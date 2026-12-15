@@ -83,13 +83,15 @@ here is a part of either statement.
 * [Stacks Project, Tag 0CZ5](https://stacks.math.columbia.edu/tag/0CZ5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Tensoring a bijection -/
 
@@ -117,7 +119,7 @@ private theorem bijective_of_comp_eq_comp {α β γ δ : Type*} {x : β → δ} 
     (hq : Function.Bijective q) (hr : Function.Bijective r) : Function.Bijective x :=
   (Function.Bijective.of_comp_iff x hp).1 (h ▸ hq.comp hr)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-! ### Restriction of sections along a chart morphism -/
@@ -348,3 +350,4 @@ theorem bijective_sectionsBaseChange_comp (G : Modules.{u, m} B S hS F hF)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

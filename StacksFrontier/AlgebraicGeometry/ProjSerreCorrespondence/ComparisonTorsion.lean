@@ -130,7 +130,7 @@ theorem exists_irrelevant_pow_smul_eq_zero_of_degreeNToGlobalSections_eq_zero
     ∃ N : ℕ, ∀ a ∈ (HomogeneousIdeal.irrelevant 𝒮).toIdeal ^ N, a • (m : M) = 0 := by
   have hrad : (HomogeneousIdeal.irrelevant 𝒮).toIdeal ≤
       (Submodule.span S {(m : M)}).annihilator.radical := by
-    rw [← span_degreeOne_eq_irrelevant 𝒮 hgen, Ideal.span_le]
+    rw [← ProjectiveSpectrum.Proj.span_degreeOne_eq_irrelevant 𝒮 hgen, Ideal.span_le]
     intro g hg
     obtain ⟨k, hk⟩ := exists_pow_smul_eq_zero_of_degreeNToGlobalSections_eq_zero 𝒮 𝒨 i m hm
       (SetLike.mem_coe.mp hg)
@@ -147,7 +147,7 @@ theorem degreeNToGlobalSections_eq_zero_of_forall_exists_pow_smul_eq_zero
     degreeNToGlobalSections 𝒮 𝒨 i m = 0 := by
   have hcover : ⨆ f : 𝒮 1, ProjectiveSpectrum.basicOpen 𝒮 (f : S) = ⊤ :=
     Stacks.AlgebraicGeometry.ProjDegreeOne.iSup_basicOpen_degreeOne_eq_top 𝒮 hgen
-  apply (associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading 𝒨 i) ⊤).injective
+  apply (ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading 𝒨 i) ⊤).injective
   apply Subtype.ext
   funext x
   have hxcover : x.val ∈ ⨆ f : 𝒮 1, ProjectiveSpectrum.basicOpen 𝒮 (f : S) := by
@@ -193,14 +193,14 @@ theorem exists_pow_smul_eq_zero_of_forall_fiber_eq_zero {d : ℕ} (hd : 0 < d) {
     ∃ c : ℕ, h ^ c • w = 0 := by
   have hw0 : w ∈ shiftedGrading 𝒨 p (0 • (d : ℤ)) := by
     simpa only [shiftedGrading, zero_smul, zero_add] using hw
-  have hsec : degreeZeroToSection 𝒮 (shiftedGrading 𝒨 p) h
-      (degreeZeroFraction 𝒮 (shiftedGrading 𝒨 p) hh 0 w hw0) = 0 := by
+  have hsec : ProjectiveSpectrum.Proj.degreeZeroToSection 𝒮 (shiftedGrading 𝒨 p) h
+      (ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 (shiftedGrading 𝒨 p) hh 0 w hw0) = 0 := by
     refine Subtype.ext (funext fun x => ?_)
     obtain ⟨u, hu⟩ := hvanish x
-    rw [degreeZeroToSection_fraction]
+    rw [ProjectiveSpectrum.Proj.degreeZeroToSection_fraction]
     exact mk_eq_zero_of_smul_eq_zero u _ hu
-  have hzero : degreeZeroFraction 𝒮 (shiftedGrading 𝒨 p) hh 0 w hw0 = 0 :=
-    degreeZeroToSection_injective 𝒮 (shiftedGrading 𝒨 p) hh hd
+  have hzero : ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 (shiftedGrading 𝒨 p) hh 0 w hw0 = 0 :=
+    ProjectiveSpectrum.Proj.degreeZeroToSection_injective 𝒮 (shiftedGrading 𝒨 p) hh hd
       (hsec.trans (map_zero _).symm)
   exact (Stacks.SheafOfModules.eq_zero_iff_exists_pow_smul_eq_zero 𝒮 (shiftedGrading 𝒨 p)
     _ 0 w rfl).mp hzero
@@ -211,20 +211,20 @@ theorem exists_fraction_of_shiftedSectionsComponent {h : S} (hh : h ∈ 𝒮 1) 
     (s : shiftedSectionsComponent 𝒮 𝒨 n) :
     ∃ (l : ℕ) (v : M), v ∈ 𝒨 ((l : ℤ) + n) ∧
       ∀ x : ProjectiveSpectrum.basicOpen 𝒮 h,
-        ((associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading 𝒨 n) ⊤).toFun s).val
+        ((ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading 𝒨 n) ⊤).toFun s).val
             ⟨x.val, trivial⟩ =
           LocalizedModule.mk v
             ⟨h ^ l, x.val.asHomogeneousIdeal.toIdeal.primeCompl.pow_mem x.property l⟩ := by
   let ι : ProjectiveSpectrum.basicOpen 𝒮 h ⟶ (⊤ : Opens (ProjectiveSpectrum.top 𝒮)) :=
     homOfLE le_top
-  obtain ⟨z, hz⟩ := degreeZeroToSection_surjective 𝒮 (shiftedGrading 𝒨 n) hh Nat.one_pos
-    ((associatedModuleSheaf 𝒮 (shiftedGrading 𝒨 n)).val.map ι.op s)
-  obtain ⟨l, v, hv, hfrac⟩ := degreeZeroFraction_surjective 𝒮 (shiftedGrading 𝒨 n) hh z
+  obtain ⟨z, hz⟩ := ProjectiveSpectrum.Proj.degreeZeroToSection_surjective 𝒮 (shiftedGrading 𝒨 n) hh Nat.one_pos
+    ((ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (shiftedGrading 𝒨 n)).val.map ι.op s)
+  obtain ⟨l, v, hv, hfrac⟩ := ProjectiveSpectrum.Proj.degreeZeroFraction_surjective 𝒮 (shiftedGrading 𝒨 n) hh z
   refine ⟨l, v, by simpa using hv, fun x => ?_⟩
-  have h1 := associatedModuleSheaf_restrict_apply (𝒜 := 𝒮) (𝒨 := shiftedGrading 𝒨 n) ι s x
+  have h1 := ProjectiveSpectrum.Proj.associatedModuleSheaf_restrict_apply (𝒜 := 𝒮) (𝒨 := shiftedGrading 𝒨 n) ι s x
   refine h1.symm.trans ?_
   rw [← hz, ← hfrac]
-  exact degreeZeroToSection_fraction 𝒮 (shiftedGrading 𝒨 n) hh l v hv x
+  exact ProjectiveSpectrum.Proj.degreeZeroToSection_fraction 𝒮 (shiftedGrading 𝒨 n) hh l v hv x
 
 /-- Two sections of `M(i + n)~` agree once the scalar multiple `a • s` has the fraction `m / 1`
 as its value in every module fiber. -/
@@ -233,17 +233,17 @@ private theorem homogeneousScalarGlobalSections_eq_of_forall {M' τ' : Type*} [A
     [SetLike.GradedSMul 𝒮 ℬ] (i : ℕ) (n : ℤ) (a : 𝒮 i) (s : shiftedSectionsComponent 𝒮 ℬ n)
     (m : ℬ ((i : ℤ) + n))
     (hval : ∀ x : ProjectiveSpectrum.top 𝒮,
-      (a : S) • (((associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading ℬ n) ⊤).toFun s).val
+      (a : S) • (((ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading ℬ n) ⊤).toFun s).val
           ⟨x, trivial⟩) =
         LocalizedModule.mk (m : M') (1 : x.asHomogeneousIdeal.toIdeal.primeCompl)) :
     homogeneousScalarGlobalSections 𝒮 ℬ i n a s =
       degreeNToGlobalSections 𝒮 ℬ ((i : ℤ) + n) m := by
-  apply (associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading ℬ ((i : ℤ) + n)) ⊤).injective
+  apply (ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading ℬ ((i : ℤ) + n)) ⊤).injective
   apply Subtype.ext
   funext x
-  change ((associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading ℬ ((i : ℤ) + n)) ⊤).toFun
+  change ((ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading ℬ ((i : ℤ) + n)) ⊤).toFun
       (homogeneousScalarGlobalSections 𝒮 ℬ i n a s)).val x =
-    ((associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading ℬ ((i : ℤ) + n)) ⊤).toFun
+    ((ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading ℬ ((i : ℤ) + n)) ⊤).toFun
       (degreeNToGlobalSections 𝒮 ℬ ((i : ℤ) + n) m)).val x
   rw [homogeneousScalarGlobalSections_apply, degreeNToGlobalSections_apply]
   exact hval x.val
@@ -303,9 +303,9 @@ theorem exists_pow_smul_mem_range_degreeNToGlobalSections
     rw [hcov]; exact Set.mem_univ _
   obtain ⟨i, hxi⟩ := TopologicalSpace.Opens.mem_iSup.mp hxcover
   change f ^ (B + j) •
-      (((associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading 𝒨 n) ⊤).toFun s).val ⟨x, trivial⟩) =
+      (((ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading 𝒨 n) ⊤).toFun s).val ⟨x, trivial⟩) =
       LocalizedModule.mk (f ^ B • m₀) (1 : x.asHomogeneousIdeal.toIdeal.primeCompl)
-  rw [show (((associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading 𝒨 n) ⊤).toFun s).val
+  rw [show (((ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading 𝒨 n) ⊤).toFun s).val
       ⟨x, trivial⟩) = LocalizedModule.mk (v i)
         ⟨g i ^ l i, x.asHomogeneousIdeal.toIdeal.primeCompl.pow_mem hxi (l i)⟩ from
       hvval i ⟨x, hxi⟩, LocalizedModule.smul'_mk, LocalizedModule.mk_eq]
@@ -325,7 +325,7 @@ theorem homogeneousScalarGlobalSections_eq_degreeNToGlobalSections_iff (i : ℕ)
     homogeneousScalarGlobalSections 𝒮 𝒨 i n a s =
         degreeNToGlobalSections 𝒮 𝒨 ((i : ℤ) + n) m ↔
       ∀ x : ProjectiveSpectrum.top 𝒮,
-        (a : S) • (((associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading 𝒨 n) ⊤).toFun s).val
+        (a : S) • (((ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading 𝒨 n) ⊤).toFun s).val
             ⟨x, trivial⟩) =
           LocalizedModule.mk (m : M) (1 : x.asHomogeneousIdeal.toIdeal.primeCompl) := by
   refine ⟨fun heq x => ?_, fun hval => ?_⟩
@@ -348,8 +348,8 @@ theorem exists_irrelevant_pow_smul_mem_range_degreeNToGlobalSections [IsNoetheri
           homogeneousScalarGlobalSections 𝒮 𝒨 i n a s
             = degreeNToGlobalSections 𝒮 𝒨 ((i : ℤ) + n) m := by
   classical
-  set σs : ∀ x : (⊤ : Opens (ProjectiveSpectrum.top 𝒮)), ModuleFiber (M := M) 𝒮 x.val :=
-    ((associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading 𝒨 n) ⊤).toFun s).val
+  set σs : ∀ x : (⊤ : Opens (ProjectiveSpectrum.top 𝒮)), ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒮 x.val :=
+    ((ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading 𝒨 n) ⊤).toFun s).val
   set W : Set S := {b : S | ∃ (p : ℕ) (hb : b ∈ 𝒮 p) (m : 𝒨 ((p : ℤ) + n)),
     ∀ x : ProjectiveSpectrum.top 𝒮,
       b • σs ⟨x, trivial⟩ =
@@ -385,7 +385,7 @@ theorem exists_irrelevant_pow_smul_mem_range_degreeNToGlobalSections [IsNoetheri
     exact (map_sum (LocalizedModule.mkLinearMap
       x.asHomogeneousIdeal.toIdeal.primeCompl M) (fun t => ((y t : M))) Finset.univ).symm
   have hrad : (HomogeneousIdeal.irrelevant 𝒮).toIdeal ≤ (Ideal.span W).radical := by
-    rw [← span_degreeOne_eq_irrelevant 𝒮 hgen, Ideal.span_le]
+    rw [← ProjectiveSpectrum.Proj.span_degreeOne_eq_irrelevant 𝒮 hgen, Ideal.span_le]
     intro h hh
     obtain ⟨k, m, hkm⟩ := exists_pow_smul_mem_range_degreeNToGlobalSections 𝒮 𝒨 g hg hcover
       (SetLike.mem_coe.mp hh) n s

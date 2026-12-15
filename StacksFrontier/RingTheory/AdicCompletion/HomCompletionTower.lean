@@ -21,9 +21,11 @@ same as compatible families of maps `M ⟶ Qₙ` into any tower `(Qₙ)` present
   compatible families of maps into the truncations.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 universe u
 
@@ -36,20 +38,20 @@ variable {A M N : Type u} [CommRing A] [IsNoetherianRing A]
 theorem homCompletionEquiv_apply_val (I : Ideal A) (s : AdicCompletion I (M →ₗ[A] N)) (n : ℕ)
     (f : M →ₗ[A] N) (hf : s.val n = Submodule.Quotient.mk f) (m : M) :
     ((homCompletionEquiv I s) m).val n = Submodule.Quotient.mk (f m) := by
-  have hd : s - of I (M →ₗ[A] N) f ∈ I ^ n • (⊤ : Submodule A (AdicCompletion I (M →ₗ[A] N))) := by
-    rw [pow_smul_top_eq_ker_eval I.fg_of_isNoetherianRing, LinearMap.mem_ker, map_sub, eval_of]
+  have hd : s - _root_.AdicCompletion.of I (M →ₗ[A] N) f ∈ I ^ n • (⊤ : Submodule A (AdicCompletion I (M →ₗ[A] N))) := by
+    rw [_root_.AdicCompletion.pow_smul_top_eq_ker_eval I.fg_of_isNoetherianRing, LinearMap.mem_ker, map_sub, _root_.AdicCompletion.eval_of]
     change s.val n - _ = 0
     rw [hf, Submodule.mkQ_apply, sub_self]
-  have hd' : (homCompletionEquiv I (s - of I (M →ₗ[A] N) f)) m ∈
+  have hd' : (homCompletionEquiv I (s - _root_.AdicCompletion.of I (M →ₗ[A] N) f)) m ∈
       I ^ n • (⊤ : Submodule A (AdicCompletion I N)) := by
     have h1 := Submodule.mem_map_of_mem (f := ((LinearMap.applyₗ m).comp
       (homCompletionEquiv I).toLinearMap)) hd
     rw [Submodule.map_smul''] at h1
     exact Submodule.smul_mono le_rfl le_top h1
-  have h0 : ((homCompletionEquiv I (s - of I (M →ₗ[A] N) f)) m).val n = 0 :=
-    pow_smul_top_le_ker_eval (I := I) (M := N) n hd'
+  have h0 : ((homCompletionEquiv I (s - _root_.AdicCompletion.of I (M →ₗ[A] N) f)) m).val n = 0 :=
+    _root_.AdicCompletion.pow_smul_top_le_ker_eval (I := I) (M := N) n hd'
   rw [map_sub, LinearMap.sub_apply, homCompletionEquiv_of_apply] at h0
-  exact (sub_eq_zero.1 h0).trans (eval_of I N n (f m))
+  exact (sub_eq_zero.1 h0).trans (_root_.AdicCompletion.eval_of I N n (f m))
 
 section Tower
 
@@ -207,11 +209,11 @@ theorem surjective_homTowerFamilyMap :
   have hρ : ∀ (n : ℕ) (x : M), Submodule.factorPow I N (Nat.le_add_right (n + 1) 1)
       ((ρ (n + 1)).symm (t.val (n + 1) x)) = (ρ n).symm (t.val n x) := fun n x => by
     rw [← t.property n, LinearMap.comp_apply, towerQuotEquiv_symm_τ I π hπ hker τ hτ]
-  have hstep : ∀ n, transitionMap I N (Nat.le_add_right n 1) ∘ₗ u (n + 1) = u n := by
+  have hstep : ∀ n, _root_.AdicCompletion.transitionMap I N (Nat.le_add_right n 1) ∘ₗ u (n + 1) = u n := by
     intro n
     ext x
     exact congrArg (Submodule.factorPow I N (Nat.le_add_right n 1)) (hρ n x)
-  have hu : ∀ {m n : ℕ} (hle : m ≤ n), transitionMap I N hle ∘ₗ u n = u m := by
+  have hu : ∀ {m n : ℕ} (hle : m ≤ n), _root_.AdicCompletion.transitionMap I N hle ∘ₗ u n = u m := by
     intro m n hle
     induction n, hle using Nat.le_induction with
     | base =>
@@ -222,9 +224,9 @@ theorem surjective_homTowerFamilyMap :
       ext x
       simp only [LinearMap.comp_apply]
       exact (factorPow_factorPow_apply I N hmn (Nat.le_add_right n 1) _).symm
-  let g := lift I u hu
+  let g := _root_.AdicCompletion.lift I u hu
   let sh := (homCompletionEquiv I).symm g
-  refine ⟨⟨fun k => sh.val (k + 1), fun k => transitionMap_comp_eval_apply I _ _ sh⟩, ?_⟩
+  refine ⟨⟨fun k => sh.val (k + 1), fun k => _root_.AdicCompletion.transitionMap_comp_eval_apply I _ _ sh⟩, ?_⟩
   refine Subtype.ext (funext fun k => ?_)
   obtain ⟨f, hf⟩ := Submodule.Quotient.mk_surjective _ (sh.val (k + 1))
   change homTowerMap I π hker k (sh.val (k + 1)) = t.val k
@@ -249,3 +251,4 @@ end Tower
 end AdicCompletion
 
 end
+end Stacks

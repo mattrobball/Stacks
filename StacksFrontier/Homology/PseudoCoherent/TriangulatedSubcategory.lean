@@ -15,6 +15,7 @@ triangle ([Stacks, Tag 064R]).
 * `StacksDraft.PseudoCoherence.isPseudoCoherentObject`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -51,3 +52,4 @@ instance : (isPseudoCoherentObject.{u, v} R).IsTriangulated where
 end StacksDraft.PseudoCoherence
 
 end
+end Stacks

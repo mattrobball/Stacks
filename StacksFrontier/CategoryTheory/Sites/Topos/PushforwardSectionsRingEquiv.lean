@@ -56,10 +56,11 @@ homomorphism carries a relation to its image.
 * [Stacks Project, Tag 03D2](https://stacks.math.columbia.edu/tag/03D2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
-open Stacks.Sheaves.ToposPullback
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
+open _root_.Stacks.Sheaves.ToposPullback
 
 universe w v u u'
 
@@ -77,17 +78,17 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 Yoneda lemma, written as the composite of the two maps whose ring-homomorphism property is
 already known: applying `f_*` to a generalized element, and evaluating the result on `𝟙_V`. -/
 def inverseImageYonedaRingHom :
-    (f.inverseImage.obj (K.yoneda.obj V) ⟶ ringSheaf R) →+*
-      (sectionsFunctor K (op V)).obj (ringSheaf (pullbackRingSheaf K f.pushforward R)) :=
-  (sectionsEvalRingHom (op V) (𝟙 V)).comp
+    (f.inverseImage.obj (K.yoneda.obj V) ⟶ CategoryTheory.Sheaf.ringSheaf R) →+*
+      (CategoryTheory.Sheaf.sectionsFunctor K (op V)).obj (CategoryTheory.Sheaf.ringSheaf (pullbackRingSheaf K f.pushforward R)) :=
+  (CategoryTheory.Sheaf.sectionsEvalRingHom (op V) (𝟙 V)).comp
     (inverseImageRingEltRingHom K f.pushforward (f.adj.unit.app (K.yoneda.obj V)))
 
 /-- The ring homomorphism of `MorphismOfTopoi.inverseImageYonedaRingHom` is, as a function, the
 composite of the adjunction bijection and the Yoneda bijection. -/
 theorem inverseImageYonedaRingHom_apply
-    (a : f.inverseImage.obj (K.yoneda.obj V) ⟶ ringSheaf R) :
+    (a : f.inverseImage.obj (K.yoneda.obj V) ⟶ CategoryTheory.Sheaf.ringSheaf R) :
     inverseImageYonedaRingHom f R V a =
-      K.yonedaEquiv (f.adj.homEquiv (K.yoneda.obj V) (ringSheaf R) a) := by
+      K.yonedaEquiv (f.adj.homEquiv (K.yoneda.obj V) (CategoryTheory.Sheaf.ringSheaf R) a) := by
   rw [Adjunction.homEquiv_unit]
   rfl
 
@@ -96,26 +97,26 @@ adjunction bijection followed by the Yoneda bijection. -/
 theorem inverseImageYonedaRingHom_bijective :
     Function.Bijective (inverseImageYonedaRingHom f R V) := by
   have h : (inverseImageYonedaRingHom f R V : _ → _) =
-      K.yonedaEquiv ∘ f.adj.homEquiv (K.yoneda.obj V) (ringSheaf R) :=
+      K.yonedaEquiv ∘ f.adj.homEquiv (K.yoneda.obj V) (CategoryTheory.Sheaf.ringSheaf R) :=
     funext (inverseImageYonedaRingHom_apply f R V)
   rw [h]
   exact K.yonedaEquiv.bijective.comp
-    (f.adj.homEquiv (K.yoneda.obj V) (ringSheaf R)).bijective
+    (f.adj.homEquiv (K.yoneda.obj V) (CategoryTheory.Sheaf.ringSheaf R)).bijective
 
 /-- **Maps out of `f⁻¹h_V` into a sheaf of rings `R` form a ring isomorphic to the sections of
 `f_*R` over `V`.**  The underlying bijection is the adjunction `f⁻¹ ⊣ f_*` followed by the Yoneda
 lemma; the ring structure on the left is the pointwise one on generalized elements of `R` of
 shape `f⁻¹h_V`, and the one on the right is the transported ring structure of the direct image. -/
 def inverseImageYonedaRingEquiv :
-    (f.inverseImage.obj (K.yoneda.obj V) ⟶ ringSheaf R) ≃+*
-      (sectionsFunctor K (op V)).obj (ringSheaf (pullbackRingSheaf K f.pushforward R)) :=
+    (f.inverseImage.obj (K.yoneda.obj V) ⟶ CategoryTheory.Sheaf.ringSheaf R) ≃+*
+      (CategoryTheory.Sheaf.sectionsFunctor K (op V)).obj (CategoryTheory.Sheaf.ringSheaf (pullbackRingSheaf K f.pushforward R)) :=
   RingEquiv.ofBijective _ (inverseImageYonedaRingHom_bijective f R V)
 
 /-- The ring isomorphism `MorphismOfTopoi.inverseImageYonedaRingEquiv` agrees, as a function, with
 the ring homomorphism `MorphismOfTopoi.inverseImageYonedaRingHom`. -/
 @[simp]
 theorem inverseImageYonedaRingEquiv_apply
-    (a : f.inverseImage.obj (K.yoneda.obj V) ⟶ ringSheaf R) :
+    (a : f.inverseImage.obj (K.yoneda.obj V) ⟶ CategoryTheory.Sheaf.ringSheaf R) :
     inverseImageYonedaRingEquiv f R V a = inverseImageYonedaRingHom f R V a :=
   rfl
 
@@ -127,9 +128,9 @@ Both halves of the identification are natural: the adjunction bijection in its l
 (`CategoryTheory.Adjunction.homEquiv_naturality_left`) and the Yoneda bijection
 (`CategoryTheory.GrothendieckTopology.yonedaEquiv_naturality`). -/
 theorem inverseImageYonedaRingEquiv_naturality (V' : D) (k : V ⟶ V')
-    (a : f.inverseImage.obj (K.yoneda.obj V') ⟶ ringSheaf R) :
+    (a : f.inverseImage.obj (K.yoneda.obj V') ⟶ CategoryTheory.Sheaf.ringSheaf R) :
     inverseImageYonedaRingEquiv f R V (f.inverseImage.map (K.yoneda.map k) ≫ a) =
-      (ringSheaf (pullbackRingSheaf K f.pushforward R)).obj.map k.op
+      (CategoryTheory.Sheaf.ringSheaf (pullbackRingSheaf K f.pushforward R)).obj.map k.op
         (inverseImageYonedaRingEquiv f R V' a) := by
   rw [inverseImageYonedaRingEquiv_apply, inverseImageYonedaRingEquiv_apply,
     inverseImageYonedaRingHom_apply, inverseImageYonedaRingHom_apply,
@@ -141,17 +142,18 @@ of the proof of [Stacks Project, Tag 04I6] uses it: a section of `f_*R` over `V'
 `V` and read as a map out of `f⁻¹h_V`, is the map out of `f⁻¹h_{V'}` precomposed with
 `f⁻¹h_k`. -/
 theorem inverseImageYonedaRingEquiv_symm_naturality (V' : D) (k : V ⟶ V')
-    (z : (sectionsFunctor K (op V')).obj
-      (ringSheaf (pullbackRingSheaf K f.pushforward R))) :
+    (z : (CategoryTheory.Sheaf.sectionsFunctor K (op V')).obj
+      (CategoryTheory.Sheaf.ringSheaf (pullbackRingSheaf K f.pushforward R))) :
     (inverseImageYonedaRingEquiv f R V).symm
-        ((ringSheaf (pullbackRingSheaf K f.pushforward R)).obj.map k.op z) =
+        ((CategoryTheory.Sheaf.ringSheaf (pullbackRingSheaf K f.pushforward R)).obj.map k.op z) =
       f.inverseImage.map (K.yoneda.map k) ≫ (inverseImageYonedaRingEquiv f R V').symm z :=
   (inverseImageYonedaRingEquiv f R V).symm_apply_eq.2
     (((inverseImageYonedaRingEquiv_naturality f R V V' k
         ((inverseImageYonedaRingEquiv f R V').symm z)).trans
-      (congrArg (fun w => (ringSheaf (pullbackRingSheaf K f.pushforward R)).obj.map k.op w)
+      (congrArg (fun w => (CategoryTheory.Sheaf.ringSheaf (pullbackRingSheaf K f.pushforward R)).obj.map k.op w)
         ((inverseImageYonedaRingEquiv f R V').apply_symm_apply z))).symm)
 
 end MorphismOfTopoi
 
 end
+end Stacks

@@ -38,15 +38,17 @@ extension is small, as in the proof of Stacks 0D3X.
 * [Stacks Project, Tag 000Q](https://stacks.math.columbia.edu/tag/000Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Cardinal
+open _root_.CategoryTheory Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space.SquareZeroExtension
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
 
 /-- **An affine open of an étale chart `U` is an affine open of the chart thickening `U'`**: the
@@ -54,13 +56,13 @@ restriction of the first-order thickening `U ⟶ U'` over it is a thickening of 
 (Stacks 06AD). -/
 theorem isAffineOpen_chartThickening (U : SmallEtale B S hS X.obj)
     (V : (chartScheme U).affineOpens) :
-    @IsAffineOpen (chartThickening B S hS E U) V.val := by
+    @AlgebraicGeometry.IsAffineOpen (chartThickening B S hS E U) V.val := by
   have hι := isFirstOrderThickening_chartImmersion B S hS E U
-  have : IsAffine ((chartImmersion B S hS E U ⁻¹ᵁ V.val : (chartScheme U).Opens) :
-      Scheme.{u}) := V.property
+  have : AlgebraicGeometry.IsAffine ((chartImmersion B S hS E U ⁻¹ᵁ V.val : (chartScheme U).Opens) :
+      AlgebraicGeometry.Scheme.{u}) := V.property
   exact Stacks.Thickenings.isAffine_of_isThickening (i := chartImmersion B S hS E U ∣_ V.val)
-    ⟨IsZariskiLocalAtTarget.restrict (P := @_root_.AlgebraicGeometry.IsClosedImmersion) hι.1 V.val,
-      (IsZariskiLocalAtTarget.restrict (P := @_root_.AlgebraicGeometry.Surjective)
+    ⟨AlgebraicGeometry.IsZariskiLocalAtTarget.restrict (P := @_root_.AlgebraicGeometry.IsClosedImmersion) hι.1 V.val,
+      (AlgebraicGeometry.IsZariskiLocalAtTarget.restrict (P := @_root_.AlgebraicGeometry.Surjective)
         ⟨hι.isThickening.2⟩ V.val).surj⟩
 
 /-- **The size bound for a chart thickening.** If the sections of `𝒜` over the affine opens of an
@@ -71,15 +73,15 @@ theorem contains_chartThickening_of_mk_le (U : SmallEtale B S hS X.obj) {κ : Ca
     (h : ∀ V : (chartScheme U).affineOpens,
       #(E.A.obj.obj (op ((chartOpens B S hS U).obj V.val))) ≤ κ) :
     B.Contains (chartThickening B S hS E U) := by
-  have hne : Nonempty (chartScheme U).affineOpens := ⟨⟨⊥, isAffineOpen_bot _⟩⟩
+  have hne : Nonempty (chartScheme U).affineOpens := ⟨⟨⊥, AlgebraicGeometry.isAffineOpen_bot _⟩⟩
   have h' : ∀ V : (chartScheme U).affineOpens,
       #(E.A.obj.obj (op ((openChartFunctor B S hS X.obj U).obj V.val))) ≤ κ := fun V =>
     chartOpens_obj_eq_openChartFunctor_obj B S hS U V.val ▸ h V
   let O : (chartScheme U).affineOpens → (chartThickening B S hS E U).Opens := fun V => V.val
   have hle := Scheme.size_le_of_iSup_eq_top (X := chartThickening B S hS E U) O
-    (iSup_affineOpens_eq_top (chartScheme U))
-  have hV : ∀ V, Scheme.size (O V : Scheme.{u}) ≤ max ℵ₀ κ := fun V => by
-    have : IsAffine (O V : Scheme.{u}) := isAffineOpen_chartThickening E U V
+    (AlgebraicGeometry.iSup_affineOpens_eq_top (chartScheme U))
+  have hV : ∀ V, Scheme.size (O V : AlgebraicGeometry.Scheme.{u}) ≤ max ℵ₀ κ := fun V => by
+    have : AlgebraicGeometry.IsAffine (O V : AlgebraicGeometry.Scheme.{u}) := isAffineOpen_chartThickening E U V
     rw [Scheme.size_of_isAffine]
     exact max_le_max le_rfl
       ((Cardinal.mk_congr (O V).topIso.commRingCatIsoToRingEquiv.toEquiv).trans_le (h' V))
@@ -111,3 +113,4 @@ theorem mk_A_le_mk_mul (W : (SmallEtale B S hS X.obj)ᵒᵖ) :
 end AlgebraicGeometry.Space.SquareZeroExtension
 
 end
+end Stacks

@@ -166,8 +166,8 @@ theorem modificationMapBaseChange_toRelativeLine :
 /-- The morphism of base-changed fibres at infinity induced by `g`: the comparison of the two
 spellings of `W'_∞ ⟶ X` followed by the base change of `g_∞` of Stacks 0EPK. -/
 abbrev modificationInfinityMapBaseChange :
-    pullback (modificationProjectionAtInfinity f (g ≫ b)) t ⟶
-      pullback (modificationProjectionAtInfinity f b) t :=
+    Limits.pullback (modificationProjectionAtInfinity f (g ≫ b)) t ⟶
+      Limits.pullback (modificationProjectionAtInfinity f b) t :=
   (pullback.congrHom (modificationProjectionAtInfinity_comp_eq f b g) rfl).hom ≫
     bivariantPushforwardBaseChange (modificationFibreAtInfinityMap f b g)
       (modificationProjectionAtInfinity f b) t

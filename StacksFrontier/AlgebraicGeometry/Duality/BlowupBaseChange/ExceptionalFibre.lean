@@ -140,7 +140,7 @@ theorem exceptionalGradedInv_comp_exceptionalGradedHom :
 /-- `Proj` of the base-changed Rees algebra is `𝐏¹_{A/I}`. -/
 instance isIso_projMap_exceptionalGradedInv :
     IsIso (Proj.map (exceptionalGradedInv k) (irrelevant_le_map_exceptionalGradedInv k)) :=
-  Proj.isIso_map _
+  AlgebraicGeometry.Proj.isIso_map _
     (Stacks.Blowup.irrelevant_le_map_exceptionalGradedHom _ _ _ rfl (bijective_polyGradedHom_X k))
     (exceptionalGradedHom_comp_exceptionalGradedInv k)
     (exceptionalGradedInv_comp_exceptionalGradedHom k)
@@ -226,7 +226,7 @@ theorem commSq_exceptionalGradedInv :
             (A k ⧸ origin k) 0))))
       (𝟙 _) := by
   constructor
-  rw [Proj.map_toSpecZero_assoc, projToSpecCoeff, Category.comp_id, ← Spec.map_comp]
+  rw [AlgebraicGeometry.Proj.map_toSpecZero_assoc, projToSpecCoeff, Category.comp_id, ← Spec.map_comp]
   congr 2
   rw [Stacks.ProjBaseChange.projZeroRingHom'_comp_algebraMap]
   exact CommRingCat.hom_ext (RingHom.ext fun r => Subtype.ext (exceptionalGradedInv_algebraMap k r))

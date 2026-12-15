@@ -20,9 +20,10 @@ over `𝒞_{Λ,l}` to `B'|_{𝒞_{Λ,l}}`. Then `2 dim A - dim B = 2 dim A' - di
   field.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u uF vF uL vL uV vV
 
@@ -50,7 +51,7 @@ public theorem twoMul_ringKrullDim_sub_eq_of_smoothChart (T : ChangeOfFieldsSitu
     (hsm : IsSmooth (⟨g, hg⟩ : BasedFunctor (BasedCategory.ofFunctor pV)
       (BasedCategory.ofFunctor pL)))
     (eB : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.structureFunctor pV pV pL g g)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor pV pV pL g g)
       (Functor.Elements.π (restrictedCoyoneda B'))) :
     ∃ a b a' b' : ℕ, ringKrullDim ξ.base = a ∧ ringKrullDim B = b ∧ ringKrullDim A' = a' ∧
       ringKrullDim B' = b' ∧ 2 * a + b' = 2 * a' + b := by
@@ -63,3 +64,4 @@ public theorem twoMul_ringKrullDim_sub_eq_of_smoothChart (T : ChangeOfFieldsSitu
 end Deformation
 
 end
+end Stacks

@@ -8,6 +8,7 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Functor
 
 add_to_stacks 04E7 "either colimit exists iff the other does" Final.isColimitWhiskerEquiv
@@ -33,20 +34,20 @@ class CategoryTheory.Functor.SurjectiveOnArrows {C D : Type*} [Category* C] [Cat
   mem_strictMap_top {X Y : D} (f : X ⟶ Y) : MorphismProperty.strictMap ⊤ F f
 
 lemma CategoryTheory.Functor.mem_strictMap_top {C D : Type*} [Category* C] [Category* D]
-    (F : C ⥤ D) [F.SurjectiveOnArrows] {X Y : D} (f : X ⟶ Y) : MorphismProperty.strictMap ⊤ F f :=
+    (F : C ⥤ D) [(SurjectiveOnArrows F)] {X Y : D} (f : X ⟶ Y) : MorphismProperty.strictMap ⊤ F f :=
   SurjectiveOnArrows.mem_strictMap_top f
 
 lemma CategoryTheory.Functor.exists_isHomLift {C D : Type*} [Category* C] [Category* D]
-    (F : C ⥤ D) [F.SurjectiveOnArrows] {X Y : D} (f : X ⟶ Y) :
+    (F : C ⥤ D) [(SurjectiveOnArrows F)] {X Y : D} (f : X ⟶ Y) :
     ∃ (X' Y' : C) (f' : X' ⟶ Y'), IsHomLift F f f' := by
-  obtain @⟨X', Y', f'⟩ := F.mem_strictMap_top f
+  obtain @⟨X', Y', f'⟩ := (Functor.mem_strictMap_top F f)
   exact ⟨X', Y', f', .map f'⟩
 
 /-- Any functor `F : I ⥤ I'` whose fibre categories are all connected and which is surjective on
 arrows is final. -/
 @[stacks 05US "implies the lemma via `04E7`"]
 lemma CategoryTheory.Functor.final_of_isConnected_fiber {I I' : Type*} [Category* I] [Category* I']
-    (F : I ⥤ I') [∀ i, IsConnected (F.Fiber i)] [F.SurjectiveOnArrows] :
+    (F : I ⥤ I') [∀ i, IsConnected (F.Fiber i)] [(SurjectiveOnArrows F)] :
     F.Final := by
   refine ⟨fun X ↦ ?_⟩
   let ι {Y : I'} (f : X ⟶ Y) : F.Fiber Y ⥤ StructuredArrow X F := {
@@ -64,7 +65,7 @@ lemma CategoryTheory.Functor.final_of_isConnected_fiber {I I' : Type*} [Category
     refine (hY.trans ?_).trans hZ.symm
     simpa [ι] using zigzag_obj_of_zigzag (ι (𝟙 X)) <| isPreconnected_zigzag Y Z
   intro ⟨_, Y, (f : X ⟶ _)⟩
-  obtain ⟨X', Y', f', hf'⟩ := F.exists_isHomLift f
+  obtain ⟨X', Y', f', hf'⟩ := (exists_isHomLift F f)
   refine ⟨⟨X', IsHomLift.domain_eq F f f'⟩, ?_⟩
   change Zigzag (StructuredArrow.mk f) _
   have := zigzag_obj_of_zigzag (ι f) <| isPreconnected_zigzag
@@ -77,3 +78,4 @@ add_to_stacks 0A2B "variant for the first projection; implies the lemma via `04E
   CategoryTheory.final_fst
 add_to_stacks 0A2B "variant for the second projection; implies the lemma via `04E7`"
   CategoryTheory.final_snd
+end Stacks

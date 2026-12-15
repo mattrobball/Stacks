@@ -66,8 +66,8 @@ out by `𝔪𝒪_X`, and `Z` is any closed subset of `X`; the source takes `Z �
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace Topology
-open TopologicalSpace.IrreducibleCloseds (closureSingleton)
-open IrreducibleClosedsCodim (topCodim)
+open _root_.Stacks.TopologicalSpace.IrreducibleCloseds (closureSingleton)
+open _root_.Stacks.IrreducibleClosedsCodim (topCodim)
 open Stacks.AlgebraicGeometry.CoherentDevissage (isCoherent_of_iso)
 open Stacks.LocalCohomologySequence
   (forall_lt_depth_add_topCodim_iff_forall_isCoherent_rightDerived)
@@ -82,7 +82,7 @@ namespace Stacks.Algebraization
 neighbourhood of every point. -/
 theorem hasDualizingComplexOnAffineCover_of_locallyOfFiniteType (k : Type u) [Field k]
     {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k)) [LocallyOfFiniteType f] [IsLocallyNoetherian Y] :
-    HasDualizingComplexOnAffineCover Y := by
+    AlgebraicGeometry.HasDualizingComplexOnAffineCover Y := by
   intro y
   obtain ⟨U, hU, hyU, -⟩ :=
     AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := y) (U := ⊤) trivial
@@ -136,11 +136,11 @@ private lemma two_lt_add_toNat_sub {a D dZ : WithBot ℕ∞} {δy δz : ℕ} {e 
 the transcendence degree of its residue field. -/
 theorem dimClosureAt_eq_natTrdegResidueField (k : Type u) [Field k] {Y : Scheme.{u}}
     (f : Y ⟶ Spec (.of k)) [LocallyOfFiniteType f] (y : Y) :
-    dimClosureAt Y y = ((natTrdegResidueField k Y f y : ℕ) : WithBot ℕ∞) := by
+    dimClosureAt Y y = ((AlgebraicGeometry.natTrdegResidueField k Y f y : ℕ) : WithBot ℕ∞) := by
   let : Algebra k (Y.residueField y) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ Y.Γevaluation y).hom.toAlgebra
-  have := residueField_finTrdeg k f y
-  rw [dimClosureAt, topologicalKrullDim_closure_singleton_eq_trdeg k Y f y]
+  have := AlgebraicGeometry.residueField_finTrdeg k f y
+  rw [dimClosureAt, AlgebraicGeometry.topologicalKrullDim_closure_singleton_eq_trdeg k Y f y]
   congr 1
   exact Cardinal.toENat_eq_natCast.mpr
     (Cardinal.cast_toNat_of_lt_aleph0 (trdeg_lt_aleph0 k (Y.residueField y))).symm
@@ -151,29 +151,29 @@ locally of finite type over a field, `j : V ⟶ Y` an open immersion whose compl
 every `z ∉ j(V)` specializing from `j(x)`, `depth(G_x) + codim({z}‾, {j(x)}‾) > 2`. -/
 theorem two_lt_depth_add_topCodim_of_hasPropertySk_two (k : Type u) [Field k]
     {Y V : Scheme.{u}} (f : Y ⟶ Spec (.of k)) [LocallyOfFiniteType f] [IsLocallyNoetherian Y]
-    [IrreducibleSpace Y] (j : V ⟶ Y) [IsOpenImmersion j] (hS₂ : HasPropertySk Y 2)
+    [IrreducibleSpace Y] (j : V ⟶ Y) [IsOpenImmersion j] (hS₂ : AlgebraicGeometry.HasPropertySk Y 2)
     (T : Set Y) (hT : (Set.range j.base)ᶜ ⊆ T)
     (hdim : topologicalKrullDim T + 3 ≤ topologicalKrullDim Y)
-    (G : V.Modules) (hG : Scheme.Modules.IsFiniteLocallyFree G) (x : V) (z : Y)
+    (G : V.Modules) (hG : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree G) (x : V) (z : Y)
     (hz : z ∉ Set.range j.base) (hzx : z ∈ closure ({j.base x} : Set Y)) :
     ((2 : ℕ) : ℕ∞) <
       Module.depth (V.presheaf.stalk x) (IsLocalRing.maximalIdeal (V.presheaf.stalk x))
           (G.presheaf.stalk x) +
         topCodim (closureSingleton z) (closureSingleton (j.base x)) := by
   have : IsLocallyNoetherian V := isLocallyNoetherian_of_isOpenImmersion j
-  have := (Scheme.Modules.isFiniteLocallyFree_iff G).mp hG
+  have := (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff G).mp hG
   have hyz : j.base x ⤳ z := specializes_iff_mem_closure.mpr hzx
-  let δ := residueFieldTrdegDimensionFunction k Y f
+  let δ := AlgebraicGeometry.residueFieldTrdegDimensionFunction k Y f
   rw [(isCatenarySpace_and_topCodim_eq_of_isDimensionFunction Y δ
     δ.isDimensionFunctionForCatenary).2 _ _ hyz]
-  have hlt : natTrdegResidueField k Y f z < natTrdegResidueField k Y f (j.base x) :=
-    natTrdegResidueField_lt_of_specializes k Y f hyz fun h => hz ⟨x, h⟩
+  have hlt : AlgebraicGeometry.natTrdegResidueField k Y f z < AlgebraicGeometry.natTrdegResidueField k Y f (j.base x) :=
+    AlgebraicGeometry.natTrdegResidueField_lt_of_specializes k Y f hyz fun h => hz ⟨x, h⟩
   have hsum := ringKrullDim_stalk_add_dimClosureAt k Y f (j.base x)
   rw [dimClosureAt_eq_natTrdegResidueField k f] at hsum
   have hclz : closure ({z} : Set Y) ⊆ T :=
     (closure_minimal (Set.singleton_subset_iff.mpr hz)
       j.isOpenEmbedding.isOpen_range.isClosed_compl).trans hT
-  have hzT : ((natTrdegResidueField k Y f z : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDim T := by
+  have hzT : ((AlgebraicGeometry.natTrdegResidueField k Y f z : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDim T := by
     rw [← dimClosureAt_eq_natTrdegResidueField k f, dimClosureAt]
     exact (Topology.IsEmbedding.inclusion hclz).isInducing.topologicalKrullDim_le
   have hdepth : Module.depth (Y.presheaf.stalk (j.base x))
@@ -197,24 +197,24 @@ point, so it is universally catenary and its formal fibres are `(S₂)`, and the
 `Stacks.Algebraization.two_lt_depth_add_topCodim_of_hasPropertySk_two`. -/
 theorem isCoherent_pushforward_and_rightDerived_one_of_hasPropertySk_two (k : Type u) [Field k]
     {Y V : Scheme.{u}} (f : Y ⟶ Spec (.of k)) [LocallyOfFiniteType f] [IsLocallyNoetherian Y]
-    [IrreducibleSpace Y] (j : V ⟶ Y) [IsOpenImmersion j] (hS₂ : HasPropertySk Y 2)
+    [IrreducibleSpace Y] (j : V ⟶ Y) [IsOpenImmersion j] (hS₂ : AlgebraicGeometry.HasPropertySk Y 2)
     (T : Set Y) (hT : (Set.range j.base)ᶜ ⊆ T)
     (hdim : topologicalKrullDim T + 3 ≤ topologicalKrullDim Y)
-    (G : V.Modules) (hG : Scheme.Modules.IsFiniteLocallyFree G) :
-    ((Scheme.Modules.pushforward j).obj G).IsCoherent ∧
-      (((Scheme.Modules.pushforward j).rightDerived 1).obj G).IsCoherent := by
+    (G : V.Modules) (hG : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree G) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj G)) ∧
+      (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward j).rightDerived 1).obj G)) := by
   have : IsLocallyNoetherian V := isLocallyNoetherian_of_isOpenImmersion j
-  have := (Scheme.Modules.isFiniteLocallyFree_iff G).mp hG
-  have : G.IsCoherent :=
+  have := (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff G).mp hG
+  have : (Root.SheafOfModules.IsCoherent G) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isFiniteLocallyFree V G
   have hD := hasDualizingComplexOnAffineCover_of_locallyOfFiniteType k f
   have key := (forall_lt_depth_add_topCodim_iff_forall_isCoherent_rightDerived j G 2
-    (isUniversallyCatenary_of_hasDualizingComplexOnAffineCover Y hD)
+    (AlgebraicGeometry.isUniversallyCatenary_of_hasDualizingComplexOnAffineCover Y hD)
     (fun z _ =>
-      formalFibersHavePropertySk_stalk_of_hasDualizingComplexOnAffineCover Y hD z 2)).mp
+      AlgebraicGeometry.formalFibersHavePropertySk_stalk_of_hasDualizingComplexOnAffineCover Y hD z 2)).mp
     (fun x _ z hz hzx =>
       two_lt_depth_add_topCodim_of_hasPropertySk_two k f j hS₂ T hT hdim G hG x z hz hzx)
-  have : (((Scheme.Modules.pushforward j).rightDerived 0).obj G).IsCoherent := key 0 two_pos
+  have : (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward j).rightDerived 0).obj G)) := key 0 two_pos
   exact ⟨isCoherent_of_iso
     ((Scheme.Modules.pushforward j).rightDerivedZeroIsoSelf.app G).symm, key 1 one_lt_two⟩
 
@@ -257,21 +257,21 @@ theorem isCoherent_specialFibre_directImages_of_hasPropertySk_two
     [IrreducibleSpace (baseIdealSheaf R (IsLocalRing.maximalIdeal R) p).subscheme]
     (hS₂ : letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
       letI : IsLocallyNoetherian (baseIdealSheaf R (IsLocalRing.maximalIdeal R) p).subscheme :=
-        isLocallyNoetherian_of_isClosedImmersion
+        AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion
           (baseIdealSheaf R (IsLocalRing.maximalIdeal R) p).subschemeι
-      HasPropertySk (baseIdealSheaf R (IsLocalRing.maximalIdeal R) p).subscheme 2)
+      AlgebraicGeometry.HasPropertySk (baseIdealSheaf R (IsLocalRing.maximalIdeal R) p).subscheme 2)
     (hdim : topologicalKrullDim (Z : Set X) + 3 ≤
       topologicalKrullDim (baseIdealSheaf R (IsLocalRing.maximalIdeal R) p).subscheme)
     (G : ((baseIdealSheaf R (IsLocalRing.maximalIdeal R) p).comap U.ι).subscheme.Modules)
-    (hG : Scheme.Modules.IsFiniteLocallyFree G) :
-    ((Scheme.Modules.pushforward
-        (specialFibreMap (baseIdealSheaf R (IsLocalRing.maximalIdeal R) p) U)).obj G).IsCoherent ∧
-      (((Scheme.Modules.pushforward
+    (hG : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree G) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward
+        (specialFibreMap (baseIdealSheaf R (IsLocalRing.maximalIdeal R) p) U)).obj G)) ∧
+      (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward
         (specialFibreMap (baseIdealSheaf R (IsLocalRing.maximalIdeal R) p) U)).rightDerived
-          1).obj G).IsCoherent := by
+          1).obj G)) := by
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
   let I := baseIdealSheaf R (IsLocalRing.maximalIdeal R) p
-  let : IsLocallyNoetherian I.subscheme := isLocallyNoetherian_of_isClosedImmersion I.subschemeι
+  let : IsLocallyNoetherian I.subscheme := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion I.subschemeι
   have : IsOpenImmersion (specialFibreMap I U) :=
     Stacks.AlgebraicGeometry.isOpenImmersion_subschemeMap_comap I U
   let κ := R ⧸ IsLocalRing.maximalIdeal R

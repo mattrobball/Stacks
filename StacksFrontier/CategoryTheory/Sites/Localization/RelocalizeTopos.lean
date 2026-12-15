@@ -50,21 +50,23 @@ Tags covered: 04IS.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.OverShriek
+open scoped _root_.CategoryTheory
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 -- As in Stacks 04IR: the slice `Sh(C)/h_U^#` has binary products because `Sh(C)` has pullbacks,
 -- and that is what makes `Over.star` available on it.
-attribute [local instance] Over.ConstructProducts.over_binaryProduct_of_pullback
+attribute [local instance] CategoryTheory.Over.ConstructProducts.over_binaryProduct_of_pullback
 
-variable {C : Type u} [Category.{v} C] {U V : C} (f : V ⟶ U) (J : GrothendieckTopology C)
-  [HasWeakSheafify J (Type v)] [J.WEqualsLocallyBijective (Type v)]
-  [HasWeakSheafify (J.over U) (Type v)] [HasWeakSheafify (J.over V) (Type v)]
-  [((Over.forget U).sheafPushforwardContinuous (Type v) (J.over U) J).IsRightAdjoint]
-  [((Over.map f).sheafPushforwardContinuous (Type v) (J.over V) (J.over U)).IsRightAdjoint]
+variable {C : Type u} [CategoryTheory.Category.{v} C] {U V : C} (f : V ⟶ U) (J : CategoryTheory.GrothendieckTopology C)
+  [CategoryTheory.HasWeakSheafify J (Type v)] [J.WEqualsLocallyBijective (Type v)]
+  [CategoryTheory.HasWeakSheafify (J.over U) (Type v)] [CategoryTheory.HasWeakSheafify (J.over V) (Type v)]
+  [((CategoryTheory.Over.forget U).sheafPushforwardContinuous (Type v) (J.over U) J).IsRightAdjoint]
+  [((CategoryTheory.Over.map f).sheafPushforwardContinuous (Type v) (J.over V) (J.over U)).IsRightAdjoint]
 
 noncomputable section
 
@@ -78,15 +80,15 @@ This is Stacks' proof: by Stacks 04IL the left-hand side is base change along `h
 Stacks 04IR so is the right-hand side. -/
 @[stacks 04IS "the inverse images of the two relocalizations agree, via 00Y1"]
 def relocalizeToposInverseImageIso :
-    (Over.map f).sheafPushforwardContinuous (Type v) (J.over V) (J.over U) ⋙
+    (CategoryTheory.Over.map f).sheafPushforwardContinuous (Type v) (J.over V) (J.over U) ⋙
         sheafFunctorToOver (U := V) J ≅
       sheafFunctorToOver (U := U) J ⋙
-        Over.star (Over.mk ((presheafToSheaf J (Type v)).map (yoneda.map f))) ⋙
-          (Over.mk ((presheafToSheaf J (Type v)).map (yoneda.map f))).iteratedSliceForward :=
+        CategoryTheory.Over.star (CategoryTheory.Over.mk ((CategoryTheory.presheafToSheaf J (Type v)).map (CategoryTheory.yoneda.map f))) ⋙
+          (CategoryTheory.Over.mk ((CategoryTheory.presheafToSheaf J (Type v)).map (CategoryTheory.yoneda.map f))).iteratedSliceForward :=
   inverseImageCompSheafFunctorToOverIso f J ≪≫
-    Functor.isoWhiskerLeft (sheafFunctorToOver (U := U) J)
+    CategoryTheory.Functor.isoWhiskerLeft (sheafFunctorToOver (U := U) J)
       (starIteratedSliceForwardIsoPullback
-        ((presheafToSheaf J (Type v)).map (yoneda.map f))).symm
+        ((CategoryTheory.presheafToSheaf J (Type v)).map (CategoryTheory.yoneda.map f))).symm
 
 /-- **Stacks 04IS**, on lower shrieks.  Under the identification of Stacks 00Y1, used in the
 forward direction `Φ_U = sheafFunctorToOver J`, the lower shriek `j_!` of the relocalization
@@ -99,15 +101,16 @@ By Stacks 04IL the left-hand side is postcomposition with `h_f^#`, and by
 so is the right-hand side. -/
 @[stacks 04IS "the lower shrieks of the two relocalizations agree, via 00Y1"]
 def relocalizeToposShriekIso :
-    (Over.map f).sheafPullback (Type v) (J.over V) (J.over U) ⋙ sheafFunctorToOver (U := U) J ≅
+    (CategoryTheory.Over.map f).sheafPullback (Type v) (J.over V) (J.over U) ⋙ sheafFunctorToOver (U := U) J ≅
       sheafFunctorToOver (U := V) J ⋙
-        (Over.mk ((presheafToSheaf J (Type v)).map (yoneda.map f))).iteratedSliceBackward ⋙
-          Over.forget (Over.mk ((presheafToSheaf J (Type v)).map (yoneda.map f))) :=
+        (CategoryTheory.Over.mk ((CategoryTheory.presheafToSheaf J (Type v)).map (CategoryTheory.yoneda.map f))).iteratedSliceBackward ⋙
+          CategoryTheory.Over.forget (CategoryTheory.Over.mk ((CategoryTheory.presheafToSheaf J (Type v)).map (CategoryTheory.yoneda.map f))) :=
   shriekCompSheafFunctorToOverIso f J ≪≫
-    Functor.isoWhiskerLeft (sheafFunctorToOver (U := V) J)
-      (eqToIso (Over.iteratedSliceBackward_forget
-        (Over.mk ((presheafToSheaf J (Type v)).map (yoneda.map f)))).symm)
+    CategoryTheory.Functor.isoWhiskerLeft (sheafFunctorToOver (U := V) J)
+      (CategoryTheory.eqToIso (CategoryTheory.Over.iteratedSliceBackward_forget
+        (CategoryTheory.Over.mk ((CategoryTheory.presheafToSheaf J (Type v)).map (CategoryTheory.yoneda.map f)))).symm)
 
 end
 
 end CategoryTheory.OverShriek
+end Stacks

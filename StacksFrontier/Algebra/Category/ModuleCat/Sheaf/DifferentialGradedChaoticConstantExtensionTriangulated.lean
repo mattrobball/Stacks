@@ -46,19 +46,19 @@ universe u
 
 namespace Stacks.ChaoticSite
 
-open _root_.SheafOfModules _root_.SheafOfModules.DifferentialGradedModule
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules.DifferentialGradedModule
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.SheafOfModules.botWEqualsLocallyBijective
 
 variable {C : Type u} [SmallCategory C] {R : Type u} [CommRing R]
-  (B : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u} (constRingSheaf (C := C) R))
+  (B : SheafOfModules.DifferentialGradedAlgebra.{u, u} (constRingSheaf (C := C) R))
 
 /-! ### The global sections on the homotopy categories -/
 
 /-- Forgetting the action, `K(B, d) ⥤ K(Mod(O))`, over the constant sheaf of rings. -/
 def constHomotopyForget :
-    _root_.SheafOfModules.DifferentialGradedModule.HomotopyCategory.{u, u, u} B ⥤
+    SheafOfModules.DifferentialGradedModule.HomotopyCategory.{u, u, u} B ⥤
     _root_.HomotopyCategory (_root_.SheafOfModules.{u} (constRingSheaf (C := C) R))
       (ComplexShape.up ℤ) :=
   homotopyForgetComplex.{u, u, u} (X := constRingedSite C R) B
@@ -80,7 +80,7 @@ def homotopyGlobalSectionsIso :
       homotopyGlobalSections R B :=
   NatIso.ofComponents (fun _ => Iso.refl _) (by
     rintro ⟨M⟩ ⟨N⟩ f
-    obtain ⟨g, rfl⟩ := (DifferentialGradedModule.HomotopyCategory.quotient B).map_surjective f
+    obtain ⟨g, rfl⟩ := (SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient B).map_surjective f
     exact (Category.comp_id _).trans (Category.id_comp _).symm)
 
 /-- **The global sections on the homotopy categories commute with the translations.** -/
@@ -172,7 +172,7 @@ theorem globalSections_map_scalar (r : R)
   rw [hs, lim_map_smul_id]
 
 /-- The global sections of `r • f` are `r` times the global sections of `f`. -/
-theorem dgGlobalSections_map_smul (r : R) {M N : DifferentialGradedModule.{u, u, u} B}
+theorem dgGlobalSections_map_smul (r : R) {M N : SheafOfModules.DifferentialGradedModule.{u, u, u} B}
     (f : M ⟶ N) :
     (dgGlobalSections R B).map (r • f) = r • (dgGlobalSections R B).map f := by
   rw [smul_eq_scalarEnd_comp, Functor.map_comp]
@@ -188,16 +188,16 @@ instance dgGlobalSections_linear : (dgGlobalSections R B).Linear R :=
 
 /-- **The global sections on the homotopy categories are `R`-linear.** -/
 instance homotopyGlobalSections_linear : (homotopyGlobalSections R B).Linear R := by
-  have : (DifferentialGradedModule.HomotopyCategory.quotient B ⋙
+  have : (SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient B ⋙
       homotopyGlobalSections R B).Linear R :=
     Functor.linear_of_iso _ (eqToIso (quotient_comp_homotopyGlobalSections R B)).symm
-  have : (DifferentialGradedModule.HomotopyCategory.quotient B).EssSurj :=
+  have : (SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient B).EssSurj :=
     ⟨fun Z => ⟨Z.as, ⟨Iso.refl _⟩⟩⟩
-  exact Functor.linear_of_full_essSurj_comp (DifferentialGradedModule.HomotopyCategory.quotient B)
+  exact Functor.linear_of_full_essSurj_comp (SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient B)
     (homotopyGlobalSections R B)
 
 /-- A left adjoint of an `R`-linear functor is `R`-linear. -/
-theorem _root_.CategoryTheory.Adjunction.linear_leftAdjoint {R' : Type*} [Semiring R']
+theorem _root_.Stacks.CategoryTheory.Adjunction.linear_leftAdjoint {R' : Type*} [Semiring R']
     {D₁ D₂ : Type*} [Category* D₁] [Category* D₂] [Preadditive D₁] [Preadditive D₂]
     [CategoryTheory.Linear R' D₁] [CategoryTheory.Linear R' D₂] {F : D₁ ⥤ D₂} {G : D₂ ⥤ D₁}
     (adj : F ⊣ G) [G.Linear R'] : F.Linear R' where
@@ -208,7 +208,7 @@ theorem _root_.CategoryTheory.Adjunction.linear_leftAdjoint {R' : Type*} [Semiri
 
 /-- **Extension of scalars on the homotopy categories is `R`-linear.** -/
 instance homotopyExtend'_linear : (homotopyExtend' B).Linear R :=
-  (homotopyExtendAdjunction B).linear_leftAdjoint
+  (CategoryTheory.Adjunction.linear_leftAdjoint (homotopyExtendAdjunction B))
 
 variable {B}
 

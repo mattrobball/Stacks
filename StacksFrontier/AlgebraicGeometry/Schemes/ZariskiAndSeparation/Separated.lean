@@ -49,12 +49,14 @@ the two proofs small enough to elaborate without raising any limit.
 * [Stacks Project, Tag 01KP](https://stacks.math.columbia.edu/tag/01KP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 open scoped TensorProduct
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -64,7 +66,7 @@ add_to_ega "I 5.5.6" "necessity" AlgebraicGeometry.isAffineHom_diagonal_iff
 add_to_ega "III 6.6.4" "binary intersections" AlgebraicGeometry.isAffineHom_diagonal_iff
 
 /-- The canonical multiplication map on sections of an intersection. -/
-public abbrev sectionTensorMap (X : Scheme.{u}) (U V : X.Opens) :
+public abbrev sectionTensorMap (X : AlgebraicGeometry.Scheme.{u}) (U V : X.Opens) :
     Γ(X, U) ⊗[ℤ] Γ(X, V) →ₐ[ℤ] Γ(X, U ⊓ V) :=
   Algebra.TensorProduct.lift
     ((X.presheaf.map (homOfLE inf_le_left).op).hom.toIntAlgHom)
@@ -73,41 +75,41 @@ public abbrev sectionTensorMap (X : Scheme.{u}) (U V : X.Opens) :
 
 /-- The chart of the diagonal of `f` cut out by two opens of the source: the canonical map from
 the fibre product of `U` and `V` over the source to their fibre product over the base. -/
-private noncomputable def diagonalChart {X S : Scheme.{u}} (f : X ⟶ S) (U V : X.Opens) :
+private noncomputable def diagonalChart {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U V : X.Opens) :
     pullback U.ι V.ι ⟶ pullback (U.ι ≫ f) (V.ι ≫ f) :=
   pullback.map U.ι V.ι (U.ι ≫ f) (V.ι ≫ f) (𝟙 U.toScheme) (𝟙 V.toScheme) f
     (by simp) (by simp)
 
-private lemma diagonalChart_comp_fst {X S : Scheme.{u}} (f : X ⟶ S) (U V : X.Opens) :
+private lemma diagonalChart_comp_fst {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U V : X.Opens) :
     diagonalChart f U V ≫ pullback.fst (U.ι ≫ f) (V.ι ≫ f) = pullback.fst U.ι V.ι := by
   dsimp [diagonalChart, pullback.map]
   exact pullback.lift_fst _ _ _
 
-private lemma diagonalChart_comp_snd {X S : Scheme.{u}} (f : X ⟶ S) (U V : X.Opens) :
+private lemma diagonalChart_comp_snd {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U V : X.Opens) :
     diagonalChart f U V ≫ pullback.snd (U.ι ≫ f) (V.ι ≫ f) = pullback.snd U.ι V.ι := by
   dsimp [diagonalChart, pullback.map]
   exact pullback.lift_snd _ _ _
 
 /-- The intersection of two opens is their fibre product over the ambient scheme. -/
-private noncomputable def opensInfIsoPullback {X : Scheme.{u}} (U V : X.Opens) :
+private noncomputable def opensInfIsoPullback {X : AlgebraicGeometry.Scheme.{u}} (U V : X.Opens) :
     (U ⊓ V : X.Opens).toScheme ≅ pullback U.ι V.ι :=
-  (isPullback_opens_inf U V).isoPullback
+  (AlgebraicGeometry.isPullback_opens_inf U V).isoPullback
 
 /-- Global sections of the chart of the diagonal, transported to sections over `U ⊓ V`. -/
-private noncomputable def intersectionSectionMap {X S : Scheme.{u}} (f : X ⟶ S)
+private noncomputable def intersectionSectionMap {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (U V : X.Opens) :
     Γ(pullback (U.ι ≫ f) (V.ι ≫ f), ⊤) ⟶ Γ(X, U ⊓ V) :=
   (diagonalChart f U V).appTop ≫ (opensInfIsoPullback U V).hom.appTop ≫
     (U ⊓ V : X.Opens).topIso.hom
 
-private lemma isIso_appTop_of_isIso {X Y : Scheme.{u}} (e : X ≅ Y) : IsIso e.hom.appTop :=
-  ⟨⟨e.inv.appTop, by rw [← Scheme.Hom.comp_appTop]; simp,
-    by rw [← Scheme.Hom.comp_appTop]; simp⟩⟩
+private lemma isIso_appTop_of_isIso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) : IsIso e.hom.appTop :=
+  ⟨⟨e.inv.appTop, by rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop]; simp,
+    by rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop]; simp⟩⟩
 
 /-- The comparison between the fibre product of two opens over an affine open of the base and
 their fibre product over the base itself; it is an isomorphism because the diagonal of an open
 immersion is. -/
-private noncomputable def affineChartIso {X S : Scheme.{u}} (f : X ⟶ S) (U V : X.Opens)
+private noncomputable def affineChartIso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U V : X.Opens)
     (W : S.Opens) (hUW : U ≤ f ⁻¹ᵁ W) (hVW : V ≤ f ⁻¹ᵁ W) :
     pullback (f.resLE W U hUW) (f.resLE W V hVW) ≅ pullback (U.ι ≫ f) (V.ι ≫ f) :=
   let m := pullback.map (f.resLE W U hUW) (f.resLE W V hVW)
@@ -115,9 +117,9 @@ private noncomputable def affineChartIso {X S : Scheme.{u}} (f : X ⟶ S) (U V :
   haveI : IsIso m :=
     (pullback_map_diagonal_isPullback (f.resLE W U hUW) (f.resLE W V hVW) W.ι).isIso_snd_of_isIso
   asIso m ≪≫
-    pullback.congrHom (Scheme.Hom.resLE_comp_ι f hUW) (Scheme.Hom.resLE_comp_ι f hVW)
+    pullback.congrHom (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hUW) (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hVW)
 
-private lemma affineChartIso_inv_comp_fst {X S : Scheme.{u}} (f : X ⟶ S) (U V : X.Opens)
+private lemma affineChartIso_inv_comp_fst {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U V : X.Opens)
     (W : S.Opens) (hUW : U ≤ f ⁻¹ᵁ W) (hVW : V ≤ f ⁻¹ᵁ W) :
     (affineChartIso f U V W hUW hVW).inv ≫ pullback.fst (f.resLE W U hUW) (f.resLE W V hVW) =
       pullback.fst (U.ι ≫ f) (V.ι ≫ f) := by
@@ -129,7 +131,7 @@ private lemma affineChartIso_inv_comp_fst {X S : Scheme.{u}} (f : X ⟶ S) (U V 
   rw [← hhom]
   simp
 
-private lemma affineChartIso_inv_comp_snd {X S : Scheme.{u}} (f : X ⟶ S) (U V : X.Opens)
+private lemma affineChartIso_inv_comp_snd {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U V : X.Opens)
     (W : S.Opens) (hUW : U ≤ f ⁻¹ᵁ W) (hVW : V ≤ f ⁻¹ᵁ W) :
     (affineChartIso f U V W hUW hVW).inv ≫ pullback.snd (f.resLE W U hUW) (f.resLE W V hVW) =
       pullback.snd (U.ι ≫ f) (V.ι ≫ f) := by
@@ -143,7 +145,7 @@ private lemma affineChartIso_inv_comp_snd {X S : Scheme.{u}} (f : X ⟶ S) (U V 
 
 /-- The multiplication map into sections of the fibre product of two opens over an affine open
 of the base. -/
-private noncomputable def affineChartSectionMap {X S : Scheme.{u}} (f : X ⟶ S) (U V : X.Opens)
+private noncomputable def affineChartSectionMap {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U V : X.Opens)
     (W : S.Opens) (hUW : U ≤ f ⁻¹ᵁ W) (hVW : V ≤ f ⁻¹ᵁ W) :
     Γ(X, U) ⊗[ℤ] Γ(X, V) →ₐ[ℤ] Γ(pullback (f.resLE W U hUW) (f.resLE W V hVW), ⊤) :=
   Algebra.TensorProduct.lift
@@ -155,7 +157,7 @@ private noncomputable def affineChartSectionMap {X S : Scheme.{u}} (f : X ⟶ S)
 
 /-- The multiplication map into sections of the fibre product of two opens over the base,
 obtained from `affineChartSectionMap` through `affineChartIso`. -/
-private noncomputable def chartSectionMap {X S : Scheme.{u}} (f : X ⟶ S) (U V : X.Opens)
+private noncomputable def chartSectionMap {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U V : X.Opens)
     (W : S.Opens) (hUW : U ≤ f ⁻¹ᵁ W) (hVW : V ≤ f ⁻¹ᵁ W) :
     Γ(X, U) ⊗[ℤ] Γ(X, V) →ₐ[ℤ] Γ(pullback (U.ι ≫ f) (V.ι ≫ f), ⊤) :=
   ((affineChartIso f U V W hUW hVW).inv.appTop.hom.toIntAlgHom).comp
@@ -164,7 +166,7 @@ private noncomputable def chartSectionMap {X S : Scheme.{u}} (f : X ⟶ S) (U V 
 /-- Restriction from `U` to `U ⊓ V` factors through the chart of the diagonal, for either of the
 two projections. The statement is given once, with the projection supplied as data. -/
 private lemma topIso_inv_comp_proj_comp_intersectionSectionMap
-    {X S : Scheme.{u}} (f : X ⟶ S) (U V : X.Opens) (W : S.Opens)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U V : X.Opens) (W : S.Opens)
     (hUW : U ≤ f ⁻¹ᵁ W) (hVW : V ≤ f ⁻¹ᵁ W)
     {T : X.Opens} (hT : (U ⊓ V : X.Opens) ≤ T)
     (p : pullback (f.resLE W U hUW) (f.resLE W V hVW) ⟶ T.toScheme)
@@ -177,25 +179,25 @@ private lemma topIso_inv_comp_proj_comp_intersectionSectionMap
   have hres : T.topIso.inv ≫ (X.homOfLE hT).appTop ≫ (U ⊓ V : X.Opens).topIso.hom =
       X.presheaf.map (homOfLE hT).op := by
     have hle : (U ⊓ V : X.Opens) ≤ (𝟙 X) ⁻¹ᵁ T := hT
-    have hrL : Scheme.Hom.resLE (𝟙 X) T (U ⊓ V) hle = X.homOfLE hT := by
-      rw [show hle = hT from Subsingleton.elim _ _, Scheme.Hom.resLE_id]
-    have hw := Arrow.w (arrowResLEAppIso (𝟙 X) T (U ⊓ V) hle).hom
-    change T.topIso.hom ≫ Scheme.Hom.appLE (𝟙 X) T (U ⊓ V) hle =
-      (Scheme.Hom.resLE (𝟙 X) T (U ⊓ V) hle).appTop ≫ (U ⊓ V : X.Opens).topIso.hom at hw
-    have happ : Scheme.Hom.appLE (𝟙 X) T (U ⊓ V) hle =
+    have hrL : AlgebraicGeometry.Scheme.Hom.resLE (𝟙 X) T (U ⊓ V) hle = X.homOfLE hT := by
+      rw [show hle = hT from Subsingleton.elim _ _, AlgebraicGeometry.Scheme.Hom.resLE_id]
+    have hw := Arrow.w (AlgebraicGeometry.arrowResLEAppIso (𝟙 X) T (U ⊓ V) hle).hom
+    change T.topIso.hom ≫ AlgebraicGeometry.Scheme.Hom.appLE (𝟙 X) T (U ⊓ V) hle =
+      (AlgebraicGeometry.Scheme.Hom.resLE (𝟙 X) T (U ⊓ V) hle).appTop ≫ (U ⊓ V : X.Opens).topIso.hom at hw
+    have happ : AlgebraicGeometry.Scheme.Hom.appLE (𝟙 X) T (U ⊓ V) hle =
         X.presheaf.map (homOfLE hT).op := by
-      simp only [Scheme.Hom.appLE, Scheme.Hom.id_app]
+      simp only [AlgebraicGeometry.Scheme.Hom.appLE, AlgebraicGeometry.Scheme.Hom.id_app]
       congr 1
     rw [← hrL, ← hw, ← happ]
     rw [← Category.assoc, T.topIso.inv_hom_id, Category.id_comp]
   rw [← hres, ← hpath]
-  rw [Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   simp only [Category.assoc]
 
 /-- **The factorization.** Transporting the multiplication map on the chart of the diagonal
 along the canonical isomorphisms gives exactly `sectionTensorMap`. -/
 private lemma comp_chartSectionMap_eq_sectionTensorMap
-    {X S : Scheme.{u}} (f : X ⟶ S) (U V : X.Opens) (W : S.Opens)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U V : X.Opens) (W : S.Opens)
     (hUW : U ≤ f ⁻¹ᵁ W) (hVW : V ≤ f ⁻¹ᵁ W) :
     ((intersectionSectionMap f U V).hom.toIntAlgHom).comp
         (chartSectionMap f U V W hUW hVW) = sectionTensorMap X U V := by
@@ -204,13 +206,13 @@ private lemma comp_chartSectionMap_eq_sectionTensorMap
         pullback.fst (f.resLE W U hUW) (f.resLE W V hVW) =
       X.homOfLE (inf_le_left : (U ⊓ V : X.Opens) ≤ U) := by
     rw [affineChartIso_inv_comp_fst, diagonalChart_comp_fst]
-    exact (isPullback_opens_inf U V).isoPullback_hom_fst
+    exact (AlgebraicGeometry.isPullback_opens_inf U V).isoPullback_hom_fst
   have hpathR : (opensInfIsoPullback U V).hom ≫ diagonalChart f U V ≫
       (affineChartIso f U V W hUW hVW).inv ≫
         pullback.snd (f.resLE W U hUW) (f.resLE W V hVW) =
       X.homOfLE (inf_le_right : (U ⊓ V : X.Opens) ≤ V) := by
     rw [affineChartIso_inv_comp_snd, diagonalChart_comp_snd]
-    exact (isPullback_opens_inf U V).isoPullback_hom_snd
+    exact (AlgebraicGeometry.isPullback_opens_inf U V).isoPullback_hom_snd
   have hLmap := topIso_inv_comp_proj_comp_intersectionSectionMap f U V W hUW hVW
     (inf_le_left : (U ⊓ V : X.Opens) ≤ U) _ hpathL
   have hRmap := topIso_inv_comp_proj_comp_intersectionSectionMap f U V W hUW hVW
@@ -224,12 +226,12 @@ private lemma comp_chartSectionMap_eq_sectionTensorMap
     have hra := congrArg (fun k : Γ(X, V) ⟶ Γ(X, U ⊓ V) => k.hom b) hRmap
     simp only [ConcreteCategory.comp_apply] at hla hra
     simp [chartSectionMap, affineChartSectionMap, intersectionSectionMap, hla, hra,
-      -Scheme.Opens.topIso_hom, -Scheme.Opens.topIso_inv]
+      -AlgebraicGeometry.Scheme.Opens.topIso_hom, -AlgebraicGeometry.Scheme.Opens.topIso_inv]
 
 /-- Surjectivity of the map on sections of the chart of the diagonal, deduced from surjectivity
 of `sectionTensorMap`. -/
 private lemma surjective_diagonalChart_appTop_of_sectionTensorMap_surjective
-    {X S : Scheme.{u}} (f : X ⟶ S) (U V : X.Opens) (W : S.Opens)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U V : X.Opens) (W : S.Opens)
     (hUW : U ≤ f ⁻¹ᵁ W) (hVW : V ≤ f ⁻¹ᵁ W)
     (hsec : Function.Surjective (sectionTensorMap X U V)) :
     Function.Surjective (diagonalChart f U V).appTop := by
@@ -255,16 +257,16 @@ private lemma surjective_diagonalChart_appTop_of_sectionTensorMap_surjective
 open of the base is surjective, because that fibre product is the spectrum of a tensor
 product. -/
 private lemma surjective_affineChartSectionMap
-    {X S : Scheme.{u}} (f : X ⟶ S) (U V : X.Opens) (W : S.Opens)
-    (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hW : IsAffineOpen W)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U V : X.Opens) (W : S.Opens)
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (hW : AlgebraicGeometry.IsAffineOpen W)
     (hUW : U ≤ f ⁻¹ᵁ W) (hVW : V ≤ f ⁻¹ᵁ W) :
     Function.Surjective (affineChartSectionMap f U V W hUW hVW) := by
   let u : U.toScheme ⟶ W.toScheme := f.resLE W U hUW
   let v : V.toScheme ⟶ W.toScheme := f.resLE W V hVW
-  let : IsAffine U.toScheme := hU
-  let : IsAffine V.toScheme := hV
-  let : IsAffine W.toScheme := hW
-  let : IsAffine (pullback u v) := Scheme.Pullback.isAffine_of_isAffine_isAffine_isAffine u v
+  let : AlgebraicGeometry.IsAffine U.toScheme := hU
+  let : AlgebraicGeometry.IsAffine V.toScheme := hV
+  let : AlgebraicGeometry.IsAffine W.toScheme := hW
+  let : AlgebraicGeometry.IsAffine (pullback u v) := AlgebraicGeometry.Scheme.Pullback.isAffine_of_isAffine_isAffine_isAffine u v
   let A := (Γ(U.toScheme, ⊤)).carrier
   let B := (Γ(V.toScheme, ⊤)).carrier
   let R := (Γ(W.toScheme, ⊤)).carrier
@@ -273,14 +275,14 @@ private lemma surjective_affineChartSectionMap
     (pullback.fst u v).appTop.hom, (pullback.snd u v).appTop.hom]
   have hcat : u.appTop ≫ (pullback.fst u v).appTop =
       v.appTop ≫ (pullback.snd u v).appTop := by
-    simpa only [Scheme.Hom.comp_appTop] using
-      congrArg Scheme.Hom.appTop (pullback.condition (f := u) (g := v))
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop] using
+      congrArg AlgebraicGeometry.Scheme.Hom.appTop (pullback.condition (f := u) (g := v))
   let : Algebra R C := ((pullback.fst u v).appTop.hom.comp u.appTop.hom).toAlgebra
   let : IsScalarTower R A C := IsScalarTower.of_algebraMap_eq' (by ext r; rfl)
   let : IsScalarTower R B C := IsScalarTower.of_algebraMap_eq' (by
     ext r
     have hh := congrArg (fun k : Γ(W.toScheme, ⊤) ⟶ Γ(pullback u v, ⊤) => k.hom r) hcat
-    simpa [Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply,
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply,
       RingHom.algebraMap_toAlgebra] using hh)
   let : IsScalarTower ℤ R A :=
     IsScalarTower.of_algebraMap_eq' (by ext z; simp [RingHom.algebraMap_toAlgebra])
@@ -290,7 +292,7 @@ private lemma surjective_affineChartSectionMap
     IsScalarTower.of_algebraMap_eq' (by ext z; simp [RingHom.algebraMap_toAlgebra])
   have hpo : IsPushout u.appTop v.appTop (pullback.fst u v).appTop
       (pullback.snd u v).appTop :=
-    isPushout_appTop_of_isPullback (IsPullback.of_hasPullback u v)
+    AlgebraicGeometry.isPushout_appTop_of_isPullback (IsPullback.of_hasPullback u v)
   let : Algebra.IsPushout R A B C := (CommRingCat.isPushout_iff_isPushout).mp hpo
   let ePush := Algebra.IsPushout.equiv R A B C
   let ψ : A ⊗[ℤ] B →ₐ[ℤ] C := Algebra.TensorProduct.lift
@@ -338,23 +340,23 @@ private lemma surjective_affineChartSectionMap
 
 /-- The fibre product of two affine opens over the base is affine when both lie over one affine
 open of the base. -/
-private lemma isAffine_pullback_comp_ι {X S : Scheme.{u}} (f : X ⟶ S) (U V : X.Opens)
-    (W : S.Opens) (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hW : IsAffineOpen W)
-    (hUW : U ≤ f ⁻¹ᵁ W) (hVW : V ≤ f ⁻¹ᵁ W) : IsAffine (pullback (U.ι ≫ f) (V.ι ≫ f)) := by
-  let : IsAffine U.toScheme := hU
-  let : IsAffine V.toScheme := hV
-  let : IsAffine W.toScheme := hW
-  let : IsAffine (pullback (f.resLE W U hUW) (f.resLE W V hVW)) :=
-    Scheme.Pullback.isAffine_of_isAffine_isAffine_isAffine _ _
-  exact IsAffine.of_isIso (affineChartIso f U V W hUW hVW).inv
+private lemma isAffine_pullback_comp_ι {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U V : X.Opens)
+    (W : S.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (hW : AlgebraicGeometry.IsAffineOpen W)
+    (hUW : U ≤ f ⁻¹ᵁ W) (hVW : V ≤ f ⁻¹ᵁ W) : AlgebraicGeometry.IsAffine (pullback (U.ι ≫ f) (V.ι ≫ f)) := by
+  let : AlgebraicGeometry.IsAffine U.toScheme := hU
+  let : AlgebraicGeometry.IsAffine V.toScheme := hV
+  let : AlgebraicGeometry.IsAffine W.toScheme := hW
+  let : AlgebraicGeometry.IsAffine (pullback (f.resLE W U hUW) (f.resLE W V hVW)) :=
+    AlgebraicGeometry.Scheme.Pullback.isAffine_of_isAffine_isAffine_isAffine _ _
+  exact AlgebraicGeometry.IsAffine.of_isIso (affineChartIso f U V W hUW hVW).inv
 
 /-- For a separated morphism, the tensor product of sections surjects onto
 sections of the intersection of compatible affine opens. -/
 @[stacks 01KP "part (1)(b)", ega "I 5.5.6" "necessity of generation"]
-public theorem sectionTensorMap_surjective_of_isSeparated {X S : Scheme.{u}}
-    (f : X ⟶ S) [IsSeparated f] (U V : X.Opens)
-    (hU : IsAffineOpen U) (hV : IsAffineOpen V)
-    (W : S.Opens) (hW : IsAffineOpen W)
+public theorem sectionTensorMap_surjective_of_isSeparated {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.IsSeparated f] (U V : X.Opens)
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
+    (W : S.Opens) (hW : AlgebraicGeometry.IsAffineOpen W)
     (hUW : U ≤ f ⁻¹ᵁ W) (hVW : V ≤ f ⁻¹ᵁ W) :
     Function.Surjective (sectionTensorMap X U V) := by
   have hfac := comp_chartSectionMap_eq_sectionTensorMap f U V W hUW hVW
@@ -365,40 +367,40 @@ public theorem sectionTensorMap_surjective_of_isSeparated {X S : Scheme.{u}}
     (ConcreteCategory.bijective_of_isIso
       ((affineChartIso f U V W hUW hVW).inv.appTop)).surjective.comp
       (surjective_affineChartSectionMap f U V W hU hV hW hUW hVW)
-  have : IsClosedImmersion (diagonalChart f U V) :=
+  have : AlgebraicGeometry.IsClosedImmersion (diagonalChart f U V) :=
     MorphismProperty.of_isPullback (pullback_map_diagonal_isPullback U.ι V.ι f)
-      (show IsClosedImmersion (pullback.diagonal f) from inferInstance)
-  let : IsAffine (pullback U.ι V.ι) := isAffine_of_isAffineHom (diagonalChart f U V)
+      (show AlgebraicGeometry.IsClosedImmersion (pullback.diagonal f) from inferInstance)
+  let : AlgebraicGeometry.IsAffine (pullback U.ι V.ι) := AlgebraicGeometry.isAffine_of_isAffineHom (diagonalChart f U V)
   have hInf : IsIso (opensInfIsoPullback U V).hom.appTop :=
     isIso_appTop_of_isIso (opensInfIsoPullback U V)
   have hκ : Function.Surjective (intersectionSectionMap f U V).hom :=
     (ConcreteCategory.bijective_of_isIso (U ⊓ V : X.Opens).topIso.hom).surjective.comp
       (((ConcreteCategory.bijective_of_isIso
           ((opensInfIsoPullback U V).hom.appTop)).surjective).comp
-        (IsClosedImmersion.isAffine_surjective_of_isAffine
+        (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
           (diagonalChart f U V) |>.2))
   exact hfac ▸ hκ.comp hChart
 
 /-- Affine neighborhoods of every pair of points in a fiber, with affine
 intersection and surjective tensor map on sections, imply separatedness. -/
 @[stacks 01KP "part (2)", ega "I 5.5.6" "sufficiency"]
-public theorem isSeparated_of_affine_intersections {X S : Scheme.{u}}
+public theorem isSeparated_of_affine_intersections {X S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S)
     (h : ∀ x₁ x₂ : X, f.base x₁ = f.base x₂ →
       ∃ (U V : X.Opens) (W : S.Opens),
-        x₁ ∈ U ∧ x₂ ∈ V ∧ IsAffineOpen U ∧ IsAffineOpen V ∧
-        IsAffineOpen W ∧ U ≤ f ⁻¹ᵁ W ∧ V ≤ f ⁻¹ᵁ W ∧
-        IsAffineOpen (U ⊓ V) ∧ Function.Surjective (sectionTensorMap X U V)) :
-    IsSeparated f := by
-  let T : Scheme.{u} := pullback f f
+        x₁ ∈ U ∧ x₂ ∈ V ∧ AlgebraicGeometry.IsAffineOpen U ∧ AlgebraicGeometry.IsAffineOpen V ∧
+        AlgebraicGeometry.IsAffineOpen W ∧ U ≤ f ⁻¹ᵁ W ∧ V ≤ f ⁻¹ᵁ W ∧
+        AlgebraicGeometry.IsAffineOpen (U ⊓ V) ∧ Function.Surjective (sectionTensorMap X U V)) :
+    AlgebraicGeometry.IsSeparated f := by
+  let T : AlgebraicGeometry.Scheme.{u} := pullback f f
   have hex : ∀ z : T, ∃ (U V : X.Opens) (W : S.Opens),
       (pullback.fst f f) z ∈ U ∧ (pullback.snd f f) z ∈ V ∧
-      IsAffineOpen U ∧ IsAffineOpen V ∧ IsAffineOpen W ∧
-      U ≤ f ⁻¹ᵁ W ∧ V ≤ f ⁻¹ᵁ W ∧ IsAffineOpen (U ⊓ V) ∧
+      AlgebraicGeometry.IsAffineOpen U ∧ AlgebraicGeometry.IsAffineOpen V ∧ AlgebraicGeometry.IsAffineOpen W ∧
+      U ≤ f ⁻¹ᵁ W ∧ V ≤ f ⁻¹ᵁ W ∧ AlgebraicGeometry.IsAffineOpen (U ⊓ V) ∧
       Function.Surjective (sectionTensorMap X U V) := by
     intro z
     refine h _ _ ?_
-    simpa [Scheme.Hom.comp_base, TopCat.coe_comp, ContinuousMap.comp_apply] using
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, ContinuousMap.comp_apply] using
       congrArg (fun k : T ⟶ S => k.base z) (pullback.condition (f := f) (g := f))
   choose U V W hUpt hVpt hU hV hW hUW hVW hUV hsec using hex
   let q (z : T) :
@@ -412,24 +414,24 @@ public theorem isSeparated_of_affine_intersections {X S : Scheme.{u}}
     simp only [Opens.mem_iSup]
     refine ⟨z, ?_⟩
     change z ∈ Set.range (q z).base
-    rw [Scheme.Pullback.range_map]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_map]
     exact ⟨⟨⟨(pullback.fst f f) z, hUpt z⟩, rfl⟩,
       ⟨⟨(pullback.snd f f) z, hVpt z⟩, rfl⟩⟩
-  refine ⟨IsClosedImmersion.isZariskiLocalAtTarget.of_iSup_eq_top O hO fun z => ?_⟩
+  refine ⟨AlgebraicGeometry.IsClosedImmersion.isZariskiLocalAtTarget.of_iSup_eq_top O hO fun z => ?_⟩
   have hjSurj := surjective_diagonalChart_appTop_of_sectionTensorMap_surjective
     f (U z) (V z) (W z) (hUW z) (hVW z) (hsec z)
-  let : IsAffine ((U z ⊓ V z : X.Opens)).toScheme := hUV z
-  let : IsAffine (pullback (U z).ι (V z).ι) :=
-    IsAffine.of_isIso (opensInfIsoPullback (U z) (V z)).inv
+  let : AlgebraicGeometry.IsAffine ((U z ⊓ V z : X.Opens)).toScheme := hUV z
+  let : AlgebraicGeometry.IsAffine (pullback (U z).ι (V z).ι) :=
+    AlgebraicGeometry.IsAffine.of_isIso (opensInfIsoPullback (U z) (V z)).inv
   have := isAffine_pullback_comp_ι f (U z) (V z) (W z) (hU z) (hV z) (hW z) (hUW z) (hVW z)
-  have hj : IsClosedImmersion (diagonalChart f (U z) (V z)) :=
-    IsClosedImmersion.of_surjective_of_isAffine (diagonalChart f (U z) (V z)) hjSurj
+  have hj : AlgebraicGeometry.IsClosedImmersion (diagonalChart f (U z) (V z)) :=
+    AlgebraicGeometry.IsClosedImmersion.of_surjective_of_isAffine (diagonalChart f (U z) (V z)) hjSurj
   let ePull := (pullback_map_diagonal_isPullback (U z).ι (V z).ι f).isoPullback
   let eArrow : Arrow.mk (diagonalChart f (U z) (V z)) ≅
       Arrow.mk (pullback.snd (pullback.diagonal f) (q z)) :=
     Arrow.isoMk ePull (Iso.refl _) (by simp [ePull, diagonalChart, q])
-  exact (MorphismProperty.arrow_mk_iso_iff (P := @IsClosedImmersion)
-    ((morphismRestrictOpensRange (pullback.diagonal f) (q z)).trans eArrow.symm)).mpr hj
+  exact (MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.IsClosedImmersion)
+    ((AlgebraicGeometry.morphismRestrictOpensRange (pullback.diagonal f) (q z)).trans eArrow.symm)).mpr hj
 
 /-! ### Intersections of affine opens over a separated base -/
 
@@ -437,9 +439,9 @@ public theorem isSeparated_of_affine_intersections {X S : Scheme.{u}}
 intersection of two affine opens of `X` is affine. The hypotheses make `X` separated over the
 terminal scheme, so its absolute diagonal is affine. -/
 @[stacks 01KW "the intersection is affine", ega "III 6.6.4" "binary intersections"]
-public theorem isAffineOpen_inf_of_isSeparated {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsSeparated f] [S.IsSeparated] {U V : X.Opens}
-    (hU : IsAffineOpen U) (hV : IsAffineOpen V) : IsAffineOpen (U ⊓ V) := by
+public theorem isAffineOpen_inf_of_isSeparated {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsSeparated f] [S.IsSeparated] {U V : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) : AlgebraicGeometry.IsAffineOpen (U ⊓ V) := by
   have : X.IsSeparated := (isSeparated_iff_scheme_isSeparated f).1 ‹_›
   exact hU.inf hV
 
@@ -452,24 +454,25 @@ The map exhibiting it is the canonical `prod.lift` of the two inclusions `U ⊓ 
 separated scheme, by transporting along `(isPullback_opens_inf U V).isoPullback` on the source
 and `prodIsoPullback` on the target. -/
 @[stacks 01KW "closed subscheme of the absolute product"]
-public theorem isClosedImmersion_prodLift_of_isSeparated {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsSeparated f] [S.IsSeparated] (U V : X.Opens) :
-    IsClosedImmersion (prod.lift (X.homOfLE (inf_le_left : U ⊓ V ≤ U))
+public theorem isClosedImmersion_prodLift_of_isSeparated {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsSeparated f] [S.IsSeparated] (U V : X.Opens) :
+    AlgebraicGeometry.IsClosedImmersion (prod.lift (X.homOfLE (inf_le_left : U ⊓ V ≤ U))
       (X.homOfLE (inf_le_right : U ⊓ V ≤ V))) := by
   have : X.IsSeparated := (isSeparated_iff_scheme_isSeparated f).1 ‹_›
   rw [show prod.lift (X.homOfLE (inf_le_left : U ⊓ V ≤ U))
         (X.homOfLE (inf_le_right : U ⊓ V ≤ V))
-      = (isPullback_opens_inf U V).isoPullback.hom ≫
+      = (AlgebraicGeometry.isPullback_opens_inf U V).isoPullback.hom ≫
         pullback.mapDesc U.ι V.ι (terminal.from X) ≫
         (prodIsoPullback U.toScheme V.toScheme ≪≫
           (pullback.congrHom (terminal.comp_from U.ι) (terminal.comp_from V.ι)).symm).inv from
     prod.hom_ext
       (by simp [pullback.mapDesc, pullback.map, pullback.congrHom])
       (by simp [pullback.mapDesc, pullback.map, pullback.congrHom])]
-  rw [MorphismProperty.cancel_left_of_respectsIso @IsClosedImmersion,
-    MorphismProperty.cancel_right_of_respectsIso @IsClosedImmersion]
+  rw [MorphismProperty.cancel_left_of_respectsIso @AlgebraicGeometry.IsClosedImmersion,
+    MorphismProperty.cancel_right_of_respectsIso @AlgebraicGeometry.IsClosedImmersion]
   infer_instance
 
 end AlgebraicGeometry
 
 end
+end Stacks

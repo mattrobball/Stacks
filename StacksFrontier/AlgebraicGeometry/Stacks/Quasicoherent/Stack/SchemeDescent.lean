@@ -58,7 +58,7 @@ private noncomputable def sitePullback
   let a := (schemeFunctor (B := B) (S := S) (hS := hS)).map f
   let b := (schemeFunctor (B := B) (S := S) (hS := hS)).map g
   let P : B.Schemes := ⟨pullback a b,
-    Scheme.size_pullback_lt a b X.left.property Y.left.property⟩
+    AlgebraicGeometry.Scheme.size_pullback_lt a b X.left.property Y.left.property⟩
   let Q : AlgebraicGeometry.BigFppfOver B S hS :=
     Over.mk (Y := P) (ObjectProperty.homMk (pullback.fst a b ≫ X.hom.hom))
   let p₁ : Q ⟶ X := Over.homMk (ObjectProperty.homMk (pullback.fst a b))
@@ -514,7 +514,7 @@ private noncomputable def canonicalComparisonIso (M : modulesOn U) :
       ((schemeDescentRestriction f).obj
         ((AlgebraicGeometry.canonicalDescentFunctor
           (fun i => schemeFunctor.map (f i))).obj M)) ≅
-      ((Functor.IsFibered.pullbackPseudofunctor rawProjection).toDescentData f).obj
+      ((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor rawProjection).toDescentData f).obj
         (ofModule M) := by
   refine descentDataIsoMk (fun i => modulePullbackComparison (f i) M) ?_
   intro Y q i j a b ha hb
@@ -522,13 +522,13 @@ private noncomputable def canonicalComparisonIso (M : modulesOn U) :
   -- comparison is the contraction of one iterated chosen pullback followed by the expansion of
   -- the other; both identifications are library lemmas, so no definitional unfolding of
   -- `Pseudofunctor.toDescentData` is needed here.
-  have hd : (((Functor.IsFibered.pullbackPseudofunctor rawProjection).toDescentData f).obj
+  have hd : (((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor rawProjection).toDescentData f).obj
         (ofModule M)).hom q a b ha hb =
-      (Functor.pullbackFiberCompIso' (ofModule M) (f i) a q ha).hom ≫
-        (Functor.pullbackFiberCompIso' (ofModule M) (f j) b q hb).inv :=
-    (Functor.toDescentData_obj_hom rawProjection f (ofModule M) q a b ha hb
+      (CategoryTheory.Functor.pullbackFiberCompIso' (ofModule M) (f i) a q ha).hom ≫
+        (CategoryTheory.Functor.pullbackFiberCompIso' (ofModule M) (f j) b q hb).inv :=
+    (CategoryTheory.Functor.toDescentData_obj_hom rawProjection f (ofModule M) q a b ha hb
         (by rw [ha, hb])).trans
-      (Functor.pullbackFiberCompIso'_hom_comp_inv rawProjection (ofModule M) (f i) (f j) a b q
+      (CategoryTheory.Functor.pullbackFiberCompIso'_hom_comp_inv rawProjection (ofModule M) (f i) (f j) a b q
         ha hb (by rw [ha, hb])).symm
   -- The two transition morphisms are replaced by `simp only` and not by `rw`: the goal carries
   -- the quasi-coherence property of the components of a descent datum spelled through
@@ -542,7 +542,7 @@ private noncomputable def canonicalComparisonNatIso :
     (AlgebraicGeometry.canonicalDescentFunctor (fun i => schemeFunctor.map (f i))).op ⋙
         (schemeDescentRestriction f).op ⋙ moduleDescentFunctor f ≅
       modulesToFiber U ⋙
-        (Functor.IsFibered.pullbackPseudofunctor rawProjection).toDescentData f :=
+        (CategoryTheory.Functor.IsFibered.pullbackPseudofunctor rawProjection).toDescentData f :=
   NatIso.ofComponents (fun M => canonicalComparisonIso f M.unop) (by
     intro M N φ
     ext i
@@ -568,15 +568,15 @@ private noncomputable def cutoffCreatesPullbacks
     (B : AlgebraicGeometry.BigFppfSite.{u}) :
     CreatesLimitsOfShape Limits.WalkingCospan B.inclusion := by
   letI : ObjectProperty.IsClosedUnderIsomorphisms
-      (fun X : Scheme.{u} => X.size < B.cutoff) := ⟨by
+      (fun X : Scheme.{u} => (AlgebraicGeometry.Scheme.size X) < B.cutoff) := ⟨by
         intro X Y e h
-        rwa [← Scheme.size_congr e]⟩
+        rwa [← AlgebraicGeometry.Scheme.size_congr e]⟩
   letI : ObjectProperty.IsClosedUnderLimitsOfShape
-      (fun X : Scheme.{u} => X.size < B.cutoff) Limits.WalkingCospan :=
+      (fun X : Scheme.{u} => (AlgebraicGeometry.Scheme.size X) < B.cutoff) Limits.WalkingCospan :=
     .mk' (by
       rintro _ ⟨F, hF⟩
-      rw [Scheme.size_congr (Limits.HasLimit.isoOfNatIso (Limits.diagramIsoCospan F))]
-      exact Scheme.size_pullback_lt _ _ (hF .left) (hF .right))
+      rw [AlgebraicGeometry.Scheme.size_congr (Limits.HasLimit.isoOfNatIso (Limits.diagramIsoCospan F))]
+      exact AlgebraicGeometry.Scheme.size_pullback_lt _ _ (hF .left) (hF .right))
   infer_instance
 
 private lemma bigFppfOver_topology_eq_fppf
@@ -631,7 +631,7 @@ private lemma fiberDescent_isEquivalence_of_fpqc
     (f : ∀ i, X i ⟶ U)
     (hf : Presieve.ofArrows (fun i => schemeFunctor.obj (X i))
       (fun i => schemeFunctor.map (f i)) ∈ Scheme.fpqcPrecoverage (schemeFunctor.obj U)) :
-    ((Functor.IsFibered.pullbackPseudofunctor rawProjection).toDescentData f).IsEquivalence := by
+    ((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor rawProjection).toDescentData f).IsEquivalence := by
   let := fpqcDescentFunctor_isEquivalence (fun i => schemeFunctor.map (f i)) hf
   let := schemeDescentRestriction_isEquivalence f
   let := moduleDescentFunctor_isEquivalence f
@@ -640,10 +640,10 @@ private lemma fiberDescent_isEquivalence_of_fpqc
       (fun i => schemeFunctor.map (f i))).op ⋙
       (schemeDescentRestriction f).op ⋙ moduleDescentFunctor f).IsEquivalence := inferInstance
   have h₁ : (modulesToFiber U ⋙
-      (Functor.IsFibered.pullbackPseudofunctor rawProjection).toDescentData f).IsEquivalence :=
+      (CategoryTheory.Functor.IsFibered.pullbackPseudofunctor rawProjection).toDescentData f).IsEquivalence :=
     (Functor.isEquivalence_iff_of_iso (canonicalComparisonNatIso f)).mp h₀
   exact Functor.isEquivalence_of_comp_left (modulesToFiber U)
-    ((Functor.IsFibered.pullbackPseudofunctor rawProjection).toDescentData f)
+    ((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor rawProjection).toDescentData f)
 
 /-- Mathlib's stack condition for the pullback pseudofunctor of `rawProjection`, which is
 conditions (2) and (3) of Stacks 026F by `isStack_pullbackPseudofunctor_iff`.
@@ -653,7 +653,7 @@ sieves to one over the covering families of the comparison of Mathlib's fppf pre
 functor to schemes, whose index types lie in `Type (u + 1)`. -/
 private lemma qcohPullbackPseudofunctor_isStack
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
-    (Functor.IsFibered.pullbackPseudofunctor
+    (CategoryTheory.Functor.IsFibered.pullbackPseudofunctor
       (rawProjection (B := B) (S := S) (hS := hS))).IsStack
       ((Scheme.fppfPrecoverage.comap
         (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).toGrothendieck) := by
@@ -702,12 +702,12 @@ an arbitrary fpqc covering family, fppf coverings being fpqc coverings. -/
 @[stacks 03YM, sga "1 VIII 1.1" "special case", sga "1 VIII 1.3" "special case"]
 public theorem projection_isStack (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) :
-    Functor.IsStack (projection (B := B) (S := S) (hS := hS))
+    CategoryTheory.Functor.IsStack (projection (B := B) (S := S) (hS := hS))
       (AlgebraicGeometry.BigFppfOver.topology B S hS) := by
   have hp := qcohPullbackPseudofunctor_isStack B S hS
   rw [← bigFppfOver_topology_eq_fppf B S hS] at hp
   rw [← rawProjection_eq_projection]
-  exact (Functor.isStack_pullbackPseudofunctor_iff
+  exact (CategoryTheory.Functor.isStack_pullbackPseudofunctor_iff
     (rawProjection (B := B) (S := S) (hS := hS))
     (AlgebraicGeometry.BigFppfOver.topology B S hS)).1 hp
 

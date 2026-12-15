@@ -47,17 +47,19 @@ the `u`-small values of `F`), and from that space to a solution.
 * [Stacks Project, Tag 0GIB](https://stacks.math.columbia.edu/tag/0GIB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (c : ContractionSituation B S hS)
 
 /-- **From a representing algebraic space to a solution.** Let `X` be an algebraic space over
@@ -123,3 +125,4 @@ theorem exists_solution_of_satisfiesArtinAxioms
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

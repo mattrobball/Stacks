@@ -37,20 +37,22 @@ proof of Stacks 08BG: once the system `(𝒪_{Z_n})` has been algebraized to a q
 * [Stacks Project, Tag 08BG](https://stacks.math.columbia.edu/tag/08BG)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (Y : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (Y : AlgebraicSpaces B S hS)
 
 /-- A morphism vanishing on the kernel submodule of `p` vanishes on its inclusion. -/
 theorem ker_ι_comp_eq_zero_of_ker_eq {M N N' : Modules.{u, u} B S hS Y.obj Y.property} (p : M ⟶ N)
@@ -104,15 +106,15 @@ theorem comp_isoOfEpiOfKerEq_hom {M N N' : Modules.{u, u} B S hS Y.obj Y.propert
 /-- **A quasi-coherent quotient of `𝒪_Y` is the direct image of the structure sheaf of a closed
 subspace**, compatibly with the maps out of `𝒪_Y` (Stacks 03MB). -/
 theorem exists_closedSubspace_of_epi {M : Modules.{u, u} B S hS Y.obj Y.property}
-    (hM : M.IsQuasicoherentOnSite) (s : SheafOfModules.unit (structureRingSheaf B S hS Y) ⟶ M)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (s : SheafOfModules.unit (structureRingSheaf B S hS Y) ⟶ M)
     (hs : Epi s) :
     ∃ (Z : ClosedSubspaces B S hS Y.obj)
       (e : structureSheafPushforward B S hS (closedSubspaceInclusion B S hS Y Z) ≅ M),
       pushforwardStructureProjection B S hS (closedSubspaceInclusion B S hS Y Z) ≫ e.hom = s := by
-  have hJ : (SheafOfModules.Submodule.ker s).toSheafOfModules.IsQuasicoherentOnSite :=
+  have hJ : (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.Submodule.ker s).toSheafOfModules) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso (SheafOfModules.Submodule.kerIsoKernel s).symm
       (@isQuasicoherentOnSite_kernel_of_quasicoherent B S hS Y.obj Y.property _ _ s
-        (SheafOfModules.isQuasicoherentOnSite_unit _) hM)
+        (Root.SheafOfModules.isQuasicoherentOnSite_unit _) hM)
   obtain ⟨Z, hZ⟩ := exists_definingIdealSheaf_eq_of_isQuasicoherentOnSite B S hS Y
     (SheafOfModules.Submodule.ker s) hJ
   have hci : IsClosedImmersion B S hS (closedSubspaceInclusion B S hS Y Z).hom := Z.property.2
@@ -168,3 +170,4 @@ theorem isProper_ι_comp_of_hasProperSupport {T : (BigFppfOver B S hS)ᵒᵖ ⥤
 end AlgebraicGeometry.Space
 
 end
+end Stacks

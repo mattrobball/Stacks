@@ -47,15 +47,17 @@ statement names, since instance search does not find that family in its quantifi
 * [Stacks Project, Tag 03S0](https://stacks.math.columbia.edu/tag/03S0)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -100,7 +102,7 @@ public theorem isConstructible_sheafifiedYoneda_and_abelianShriekConstant_and_mo
     [CompactSpace U.obj.left.obj] [QuasiSeparatedSpace U.obj.left.obj] :
     haveI := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, 0} B
     IsConstructibleSetSheaf B X
-        ((Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj U) ∧
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj U) ∧
       (∀ (M : AddCommGrpCat.{u + 1}) [Finite M],
         IsConstructibleAbelianSheaf B X
           ((abelianExtensionByZero B X.obj X.property U).obj
@@ -116,3 +118,4 @@ public theorem isConstructible_sheafifiedYoneda_and_abelianShriekConstant_and_mo
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -47,9 +47,11 @@ what the incidence variety of Tag 0B1S still owes.
 * [Stacks Project, Tag 0B1S](https://stacks.math.columbia.edu/tag/0B1S)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -114,3 +116,4 @@ public theorem finrank_quotient_transitionSubmodule [FiniteDimensional k V]
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

@@ -43,16 +43,17 @@ structure morphism to `S`.
 * [Stacks Project, Tag 0G45](https://stacks.math.columbia.edu/tag/0G45)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopCat
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopCat
 
 universe v u w m
 
 namespace DiffOp
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
-variable {O₀ O₁ O₂ : Sheaf J RingCat.{w}}
+variable {O₀ O₁ O₂ : CategoryTheory.Sheaf J RingCat.{w}}
 
 /-- A differential operator of order at most `k` relative to `φ : O₁ ⟶ O₂` is a differential
 operator of order at most `k` relative to `χ ≫ φ`, for any `χ : O₀ ⟶ O₁`. -/
@@ -65,12 +66,13 @@ theorem isGlobalDiffOpOfOrder_ringMapComp (χ : O₀ ⟶ O₁) (φ : O₁ ⟶ O�
 end DiffOp
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The inverse image along `f : X ⟶ Y` of the relative structure sheaf map of `g : Y ⟶ Z`:
 a morphism of sheaves of rings `(f ≫ g)⁻¹𝒪_Z ⟶ f⁻¹𝒪_Y` on `X`. It is described by the
 adjoint morphism `𝒪_Z ⟶ (f ≫ g)_*f⁻¹𝒪_Y`, namely the morphism `𝒪_Z ⟶ g_*𝒪_Y` attached to
 `g` followed by the unit of the inverse image–direct image adjunction for `f`. -/
-noncomputable abbrev Scheme.Hom.relativeStructureSheafCompMap {X Y Z : Scheme.{u}}
+noncomputable abbrev Scheme.Hom.relativeStructureSheafCompMap {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z) :
     (Sheaf.pullback RingCat.{u} (f ≫ g).base).obj Z.ringCatSheaf ⟶
       (Sheaf.pullback RingCat.{u} f.base).obj Y.ringCatSheaf :=
@@ -81,21 +83,21 @@ noncomputable abbrev Scheme.Hom.relativeStructureSheafCompMap {X Y Z : Scheme.{u
 /-- The relative structure sheaf map of a composite `f ≫ g` of morphisms of schemes factors
 through the relative structure sheaf map of `f`. -/
 @[ega "I 2.2.2" "partial"]
-theorem Scheme.Hom.relativeStructureSheafMap_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y)
+theorem Scheme.Hom.relativeStructureSheafMap_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (g : Y ⟶ Z) :
-    (f ≫ g).relativeStructureSheafMap
-      = f.relativeStructureSheafCompMap g ≫ f.relativeStructureSheafMap := by
+    (Hom.relativeStructureSheafMap (f ≫ g))
+      = (relativeStructureSheafCompMap f g) ≫ (Hom.relativeStructureSheafMap f) := by
   have hf : (Sheaf.pullbackPushforwardAdjunction RingCat.{u} f.base).unit.app Y.ringCatSheaf ≫
-      (Sheaf.pushforward RingCat.{u} f.base).map f.relativeStructureSheafMap
+      (Sheaf.pushforward RingCat.{u} f.base).map (Hom.relativeStructureSheafMap f)
         = f.toRingCatSheafHom :=
     (Adjunction.homEquiv_unit _ _ _ _).symm.trans (Equiv.apply_symm_apply _ _)
   have key : ((Sheaf.pullbackPushforwardAdjunction RingCat.{u} (f ≫ g).base).homEquiv _ _)
-        (f.relativeStructureSheafCompMap g ≫ f.relativeStructureSheafMap)
+        ((relativeStructureSheafCompMap f g) ≫ (Hom.relativeStructureSheafMap f))
       = g.toRingCatSheafHom ≫ (Sheaf.pushforward RingCat.{u} g.base).map
           f.toRingCatSheafHom :=
     (Adjunction.homEquiv_naturality_right _ _ _).trans <|
       (congrArg (· ≫ (Sheaf.pushforward RingCat.{u} (f ≫ g).base).map
-          f.relativeStructureSheafMap) (Equiv.apply_symm_apply _ _)).trans <|
+          (Hom.relativeStructureSheafMap f)) (Equiv.apply_symm_apply _ _)).trans <|
         (Category.assoc _ _ _).trans <|
           congrArg (g.toRingCatSheafHom ≫ ·)
             ((((Sheaf.pushforward RingCat.{u} g.base).map_comp _ _).symm).trans
@@ -104,20 +106,20 @@ theorem Scheme.Hom.relativeStructureSheafMap_comp {X Y Z : Scheme.{u}} (f : X �
 
 /-- A differential operator of order at most `k` on `X/Y` is a differential operator of
 order at most `k` on `X/Z`, for morphisms of schemes `f : X ⟶ Y` and `g : Y ⟶ Z`. -/
-theorem isGlobalDiffOpOfOrder_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (k : ℕ)
+theorem isGlobalDiffOpOfOrder_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (k : ℕ)
     {F G : X.Modules} (D : DiffOp.GlobalOp F G)
-    (h : DiffOp.IsGlobalDiffOpOfOrder f.relativeStructureSheafMap k D) :
-    DiffOp.IsGlobalDiffOpOfOrder (f ≫ g).relativeStructureSheafMap k D :=
+    (h : DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap f) k D) :
+    DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (f ≫ g)) k D :=
   Scheme.Hom.relativeStructureSheafMap_comp f g ▸
     DiffOp.isGlobalDiffOpOfOrder_ringMapComp.{u, u, u, u}
-      (f.relativeStructureSheafCompMap g) f.relativeStructureSheafMap k D h
+      ((AlgebraicGeometry.Scheme.Hom.relativeStructureSheafCompMap f g)) (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap f) k D h
 
 /-- A differential operator of order at most `k` on `X ×_S Y / Y`, taken relative to the
 second projection, is a differential operator of order at most `k` on `X ×_S Y / S`. -/
-theorem isGlobalDiffOpOfOrder_pullbackSnd {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
+theorem isGlobalDiffOpOfOrder_pullbackSnd {X Y S : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
     (k : ℕ) {F G : (pullback a b).Modules} (D : DiffOp.GlobalOp F G)
-    (h : DiffOp.IsGlobalDiffOpOfOrder (pullback.snd a b).relativeStructureSheafMap k D) :
-    DiffOp.IsGlobalDiffOpOfOrder (pullback.fst a b ≫ a).relativeStructureSheafMap k D :=
+    (h : DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.snd a b)) k D) :
+    DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.fst a b ≫ a)) k D :=
   (pullback.condition (f := a) (g := b)).symm ▸
     isGlobalDiffOpOfOrder_comp (pullback.snd a b) b k D h
 
@@ -125,13 +127,14 @@ theorem isGlobalDiffOpOfOrder_pullbackSnd {X Y S : Scheme.{u}} (a : X ⟶ S) (b 
 `X ×_S Y / Y`, taken relative to the second projection, is a morphism of the category of
 finite-order differential operators on `X ×_S Y / S`. -/
 noncomputable def FiniteOrderDifferentialOperatorCategory.homOfPullbackSnd
-    {X Y S : Scheme.{u}} {a : X ⟶ S} {b : Y ⟶ S}
+    {X Y S : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S} {b : Y ⟶ S}
     (F G : FiniteOrderDifferentialOperatorCategory (pullback.fst a b ≫ a))
     (D : DiffOp.GlobalOp F.module G.module)
     (h : ∃ k, DiffOp.IsGlobalDiffOpOfOrder
-      (pullback.snd a b).relativeStructureSheafMap k D) : F ⟶ G :=
+      (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.snd a b)) k D) : F ⟶ G :=
   ⟨D, h.imp fun k hk ↦ isGlobalDiffOpOfOrder_pullbackSnd a b k D hk⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -173,7 +173,7 @@ restriction of `T` to `U₀` is the inverse image of `𝐆_m` under `φ`. -/
 theorem exists_isPullback_punctured_of_mem_range {U U₀ T : Scheme.{u}} (j : U₀ ⟶ U)
     [IsOpenImmersion j] (e : T ⟶ U) (φ : T ⟶ affineLine k)
     (h : ∀ t, φ.base t ∈ (punctured k : Set (affineLine k)) ↔ e.base t ∈ Set.range j.base) :
-    ∃ φ₀ : pullback j e ⟶ (punctured k).toScheme,
+    ∃ φ₀ : Limits.pullback j e ⟶ (punctured k).toScheme,
       IsPullback (pullback.snd j e) φ₀ φ (punctured k).ι := by
   have H' : φ ⁻¹ᵁ (punctured k).ι.opensRange = (pullback.snd j e).opensRange := by
     ext t
@@ -197,7 +197,7 @@ theorem exists_etale_isZero_inverseImage_rightDerived_of_mem_range (k : Type u) 
     (i : Z ⟶ U) [IsClosedImmersion i] [Etale (i ≫ g)] (j : U₀ ⟶ U) [IsOpenImmersion j]
     (hj : Set.range j.base = (Set.range i.base)ᶜ) (H : EtaleModules.{u, 0} (ZMod N) U)
     (hH : lccModules U N H) (q : ℕ) (hq : 2 ≤ q)
-    (htors : ∀ (t : GeometricPoint U₀) (a : (smallEtaleStalkAb t.hom).obj
+    (htors : ∀ (t : AlgebraicGeometry.GeometricPoint U₀) (a : (smallEtaleStalkAb t.hom).obj
         ((etaleModuleForgetAb.{u, 0} (ZMod N) U₀).obj
           ((etaleModuleRestriction.{u, 0} (ZMod N) j).obj H))),
       ∃ n : ℕ, 0 < n ∧ IsUnit ((n : ℤ) : Γ(U, ⊤)) ∧ n • a = 0) (z : Z) :
@@ -268,7 +268,7 @@ theorem purityHigherDirectImageVanishing_of_affineLine (k : Type u) [Field k] (N
   set Fa := (etaleModuleForgetAb.{u, 0} (ZMod N) U₀).obj F
   have hunit : IsUnit ((N : ℤ) : Γ(U, ⊤)) := by
     exact_mod_cast isUnit_natCast_globalSections_of_over (ℓ := N) (g ≫ pW) hN
-  have htors : ∀ (t : GeometricPoint U₀) (a : (smallEtaleStalkAb t.hom).obj Fa),
+  have htors : ∀ (t : AlgebraicGeometry.GeometricPoint U₀) (a : (smallEtaleStalkAb t.hom).obj Fa),
       ∃ n : ℕ, 0 < n ∧ IsUnit ((n : ℤ) : Γ(U, ⊤)) ∧ n • a = 0 := fun t a =>
     ⟨N, hN0, hunit, nsmul_eq_zero_stalk_of_nsmul_id (nsmul_id_etaleModuleForgetUniv_zmod F) t a⟩
   have hloc : ∀ x : U, ∃ (T : Scheme.{u}) (e : T ⟶ U), x ∈ Set.range e.base ∧

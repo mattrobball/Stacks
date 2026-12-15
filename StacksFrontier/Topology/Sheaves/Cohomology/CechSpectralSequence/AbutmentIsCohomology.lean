@@ -149,7 +149,7 @@ Stated in the `HomologicalComplex.extend` spelling throughout, with no project d
 sight, which is the point: applied to a column of the Čech double complex the conclusion is
 accepted across the `cechDoubleFunctor` spelling by `exact`, whereas rewriting inside that
 spelling is refused -- the goal is then not type-correct at `instances` transparency. -/
-theorem _root_.HomologicalComplex.extend_d_comp_extendXIso_comp
+theorem _root_.Stacks.HomologicalComplex.extend_d_comp_extendXIso_comp
     {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'} {C : Type uC} [Category.{vC} C]
     [Preadditive C] [HasZeroObject C] (e : c.Embedding c') [e.IsRelIff]
     (Z W : HomologicalComplex C c) (θ : Z ≅ W)
@@ -290,8 +290,8 @@ noncomputable def rowZeroIsoApp (Y : CochainComplex (SheafOfModules.{max u r v w
       (ComplexShape.embeddingUpNat.extendFunctor
           (ModuleCat.{max u r v w} (O.obj.obj (op 𝒰.U)))).obj
         ((rowZeroNatFunctor.{u, r, v, w} O 𝒰).obj Y) :=
-  (rowZeroEvalFunctor.{u, r, v, w} O 𝒰).mapExtendIso
-      ((cechDoubleNatFunctor.{u, r, v, w} O 𝒰).obj Y) ComplexShape.embeddingUpNat ≪≫
+  (CategoryTheory.Functor.mapExtendIso (rowZeroEvalFunctor.{u, r, v, w} O 𝒰)
+      ((cechDoubleNatFunctor.{u, r, v, w} O 𝒰).obj Y) ComplexShape.embeddingUpNat) ≪≫
     (ComplexShape.embeddingUpNat.extendFunctor
         (ModuleCat.{max u r v w} (O.obj.obj (op 𝒰.U)))).mapIso
       ((rowZeroEvalNatIso.{u, r, v, w} O 𝒰).app ((cechDoubleNatFunctor.{u, r, v, w} O 𝒰).obj Y))
@@ -304,7 +304,7 @@ noncomputable def rowZeroIso :
         ComplexShape.embeddingUpNat.extendFunctor
           (ModuleCat.{max u r v w} (O.obj.obj (op 𝒰.U))) :=
   Functor.isoWhiskerLeft (cechDoubleNatFunctor.{u, r, v, w} O 𝒰)
-    ((rowZeroEvalFunctor.{u, r, v, w} O 𝒰).mapExtendNatIso ComplexShape.embeddingUpNat ≪≫
+    ((CategoryTheory.Functor.mapExtendNatIso (rowZeroEvalFunctor.{u, r, v, w} O 𝒰) ComplexShape.embeddingUpNat) ≪≫
       Functor.isoWhiskerRight (rowZeroEvalNatIso.{u, r, v, w} O 𝒰)
         (ComplexShape.embeddingUpNat.extendFunctor
           (ModuleCat.{max u r v w} (O.obj.obj (op 𝒰.U)))))
@@ -338,10 +338,10 @@ theorem rowZeroIsoApp_hom_f_comp (Y : CochainComplex (SheafOfModules.{max u r v 
           ComplexShape.embeddingUpNat hi).hom =
       (cechDoubleFunctorXIso.{u, r, v, w} O 𝒰 Y i 0 i' 0 hi rfl).hom :=
   Eq.trans
-    ((rowZeroEvalFunctor.{u, r, v, w} O 𝒰).mapExtendIso_hom_comp_extendFunctor_map_f
+    ((CategoryTheory.Functor.mapExtendIso_hom_comp_extendFunctor_map_f (rowZeroEvalFunctor.{u, r, v, w} O 𝒰)
       ((cechDoubleNatFunctor.{u, r, v, w} O 𝒰).obj Y) ComplexShape.embeddingUpNat
       ((rowZeroEvalNatIso.{u, r, v, w} O 𝒰).app
-        ((cechDoubleNatFunctor.{u, r, v, w} O 𝒰).obj Y)).hom hi)
+        ((cechDoubleNatFunctor.{u, r, v, w} O 𝒰).obj Y)).hom hi))
     (HomologicalComplex.extendMap_f_comp_extendXIso
       (((cechDoubleNatFunctor.{u, r, v, w} O 𝒰).obj Y).extendXIso
         ComplexShape.embeddingUpNat hi).hom
@@ -553,8 +553,8 @@ def gammaResZHomologyFunctor (n : ℕ) :
 def gammaResExtendIso (n : ℕ) (F : SheafOfModules.{max u r v w} O) :
     (gammaResZ.{u, r, v, w} O 𝒰 F).homology (n : ℤ) ≅
       (gammaRes.{u, r, v, w} O 𝒰 F).homology n :=
-  (ComplexShape.embeddingUpNat.extendFunctorHomologyIso
-    (ModuleCat.{max u r v w} (O.obj.obj (op 𝒰.U))) n (n : ℤ) rfl).app
+  ((Stacks.ComplexShape.Embedding.extendFunctorHomologyIso ComplexShape.embeddingUpNat
+    (ModuleCat.{max u r v w} (O.obj.obj (op 𝒰.U))) n (n : ℤ) rfl)).app
       (gammaRes.{u, r, v, w} O 𝒰 F)
 
 /-- Piece (b) of the comparison: the right derived functor of evaluation computed by the chosen
@@ -579,8 +579,8 @@ lemma gammaResExtendIso_hom_naturality (n : ℕ) {F G : SheafOfModules.{max u r 
         (gammaResExtendIso.{u, r, v, w} O 𝒰 n G).hom =
       (gammaResExtendIso.{u, r, v, w} O 𝒰 n F).hom ≫
         gammaResHomologyMap.{u, r, v, w} O 𝒰 n f :=
-  (ComplexShape.embeddingUpNat.extendFunctorHomologyIso
-    (ModuleCat.{max u r v w} (O.obj.obj (op 𝒰.U))) n (n : ℤ) rfl).hom.naturality
+  ((Stacks.ComplexShape.Embedding.extendFunctorHomologyIso ComplexShape.embeddingUpNat
+    (ModuleCat.{max u r v w} (O.obj.obj (op 𝒰.U))) n (n : ℤ) rfl)).hom.naturality
       (gammaResMap.{u, r, v, w} O 𝒰 f)
 
 /-- `gammaResRightDerivedIso` is natural: this is

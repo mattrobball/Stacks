@@ -65,7 +65,7 @@ coprime, a Bézout relation writes the function as a power of that constant time
 power. -/
 theorem exists_eq_zpow_mul_units_map_of_geometricallyConnected (k : Type u) [Field k]
     {Y : Scheme.{u}} (g : Y ⟶ Spec (.of k)) [IsProper g] [GeometricallyConnected g]
-    [IsReduced Y] {h : ℤ} (hh : (h : k) ≠ 0) (u : Γ(Y, ⊤)ˣ) :
+    [AlgebraicGeometry.IsReduced Y] {h : ℤ} (hh : (h : k) ≠ 0) (u : Γ(Y, ⊤)ˣ) :
     ∃ (v : Γ(Y, ⊤)ˣ) (c : kˣ),
       u = v ^ h * Units.map ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toMonoidHom c := by
   let alg : Algebra k Γ(Y, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
@@ -109,11 +109,11 @@ instance geometricallyConnected_specialFiberRedToBase :
     GeometricallyConnected S.specialFiberRedToBase := by
   refine ⟨geometrically_iff_of_isClosedUnderIsomorphisms.mpr fun K _ x ↦ ?_⟩
   refine (pullbackRightPullbackFstIso S.specialFiberToSpec x
-    S.specialFiber.reductionι).hom.homeomorph.connectedSpace_iff.mp ?_
+    (AlgebraicGeometry.Scheme.reductionι S.specialFiber)).hom.homeomorph.connectedSpace_iff.mp ?_
   exact (Stacks.Thickenings.isThickening_of_isPullback
-    (IsPullback.of_hasPullback S.specialFiber.reductionι
+    (IsPullback.of_hasPullback (AlgebraicGeometry.Scheme.reductionι S.specialFiber)
       (pullback.fst S.specialFiberToSpec x)).flip
-    S.specialFiber.isThickening_reductionι).isHomeomorph.homeomorph.connectedSpace_iff.mpr
+    (AlgebraicGeometry.Scheme.isThickening_reductionι S.specialFiber)).isHomeomorph.homeomorph.connectedSpace_iff.mpr
     (GeometricallyConnected.geometrically_connectedSpace _ _ _ (.of_hasPullback _ _))
 
 /-- The square `(X_k)_red ⟶ X_n ⟶ Spec(R)` and `(X_k)_red ⟶ Spec(k) ⟶ Spec(R)` commutes. -/

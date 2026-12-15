@@ -26,7 +26,9 @@ Let `p : 𝒳 ⥤ 𝒞` and `q : 𝒴 ⥤ 𝒞` be fibred categories over `𝒞`
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -34,14 +36,14 @@ universe v₁ v₂ v₃ u₁ u₂ u₃
 
 section FullyFaithful
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-  {𝒴 : Type u₃} [Category.{v₃} 𝒴]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
+  {𝒴 : Type u₃} [CategoryTheory.Category.{v₃} 𝒴]
 variable {p : 𝒳 ⥤ 𝒞} {q : 𝒴 ⥤ 𝒞} {F : 𝒳 ⥤ 𝒴} (hF : F ⋙ q = p)
 
 /-- The functor induced on the fibre over `U` by a faithful functor over `𝒞` is faithful. -/
 lemma Fiber.faithful_mapOfComp [F.Faithful] (U : 𝒞) : (Fiber.mapOfComp p q F hF U).Faithful where
   map_injective {a b} φ ψ h := by
-    exact Fiber.hom_ext (F.map_injective (congrArg Fiber.fiberInclusion.map h))
+    exact CategoryTheory.Functor.Fiber.hom_ext (F.map_injective (congrArg CategoryTheory.Functor.Fiber.fiberInclusion.map h))
 
 -- The chosen pullbacks and the inclusion of a fibre are semireducible, so the endpoints of the
 -- composites below agree only once they unfold.
@@ -49,12 +51,12 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The functor induced on the fibre over `U` by a full functor over `𝒞` is full. -/
 lemma Fiber.full_mapOfComp [F.Full] (U : 𝒞) : (Fiber.mapOfComp p q F hF U).Full where
   map_surjective {a b} ψ := by
-    obtain ⟨χ, hχ⟩ := F.map_surjective (Fiber.fiberInclusion.map ψ)
+    obtain ⟨χ, hχ⟩ := F.map_surjective (CategoryTheory.Functor.Fiber.fiberInclusion.map ψ)
     have hlift : p.IsHomLift (𝟙 U) χ := by
-      refine IsHomLift.of_fac' p (𝟙 U) χ a.property b.property ?_
-      rw [map_eq_of_comp_eq p q F hF χ, hχ, IsHomLift.fac' q (𝟙 U) (Fiber.fiberInclusion.map ψ)]
+      refine CategoryTheory.IsHomLift.of_fac' p (𝟙 U) χ a.property b.property ?_
+      rw [map_eq_of_comp_eq p q F hF χ, hχ, CategoryTheory.IsHomLift.fac' q (𝟙 U) (CategoryTheory.Functor.Fiber.fiberInclusion.map ψ)]
       simp
-    exact ⟨⟨χ, hlift⟩, Fiber.hom_ext hχ⟩
+    exact ⟨⟨χ, hlift⟩, CategoryTheory.Functor.Fiber.hom_ext hχ⟩
 
 end FullyFaithful
 
@@ -62,8 +64,8 @@ end FullyFaithful
 
 section MapPullbackFiber
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-  {𝒴 : Type u₃} [Category.{v₃} 𝒴]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
+  {𝒴 : Type u₃} [CategoryTheory.Category.{v₃} 𝒴]
 variable {p : 𝒳 ⥤ 𝒞} {q : 𝒴 ⥤ 𝒞} [p.IsFibered] [q.IsFibered] {F : 𝒳 ⥤ 𝒴}
 variable (hF : IsFibredOneMorphism p q F)
 
@@ -71,9 +73,9 @@ variable (hF : IsFibredOneMorphism p q F)
 `F`-image of the chosen cartesian lift to the chosen cartesian lift of the `F`-image. -/
 @[reassoc (attr := simp)]
 lemma mapPullbackFiberIso'_hom_fac {U : 𝒞} (y : p.Fiber U) {V : 𝒞} (f : V ⟶ U) :
-    Fiber.fiberInclusion.map (mapPullbackFiberIso' hF y f).hom ≫
-        F.map (IsPreFibered.pullbackMap y.property f) =
-      IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF.comp_eq U).obj y).property f :=
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (mapPullbackFiberIso' hF y f).hom ≫
+        F.map (CategoryTheory.Functor.IsPreFibered.pullbackMap y.property f) =
+      CategoryTheory.Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF.comp_eq U).obj y).property f :=
   fiberIsoOfCartesian_hom_fac _ _ _ _ _
 
 -- The chosen pullbacks and the inclusion of a fibre are semireducible, so the endpoints of the
@@ -82,9 +84,9 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The factorization of the inverse of `CategoryTheory.Functor.mapPullbackFiberIso'`. -/
 @[reassoc (attr := simp)]
 lemma mapPullbackFiberIso'_inv_fac {U : 𝒞} (y : p.Fiber U) {V : 𝒞} (f : V ⟶ U) :
-    Fiber.fiberInclusion.map (mapPullbackFiberIso' hF y f).inv ≫
-        IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF.comp_eq U).obj y).property f =
-      F.map (IsPreFibered.pullbackMap y.property f) :=
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (mapPullbackFiberIso' hF y f).inv ≫
+        CategoryTheory.Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF.comp_eq U).obj y).property f =
+      F.map (CategoryTheory.Functor.IsPreFibered.pullbackMap y.property f) :=
   fiberIsoOfCartesian_inv_fac _ _ _ _ _
 
 -- The chosen pullbacks and the inclusion of a fibre are semireducible, so the endpoints of the
@@ -101,12 +103,12 @@ lemma mapOfComp_map_pullbackFiberCompIso' {T V Z : 𝒞} (z : p.Fiber T) (f : V 
         pullbackFiberHom (mapPullbackFiberIso' hF z f).inv ε ≫
         (pullbackFiberCompIso' ((Fiber.mapOfComp p q F hF.comp_eq T).obj z) f ε b hb).hom := by
   refine fiber_hom_ext_of_cartesian b
-    (IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF.comp_eq T).obj z).property b)
-    (IsPreFibered.pullbackMap.IsCartesian _ _) _ _ ?_
-  have hleft : Fiber.fiberInclusion.map
+    (CategoryTheory.Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF.comp_eq T).obj z).property b)
+    (CategoryTheory.Functor.IsPreFibered.pullbackMap.IsCartesian _ _) _ _ ?_
+  have hleft : CategoryTheory.Functor.Fiber.fiberInclusion.map
         ((Fiber.mapOfComp p q F hF.comp_eq Z).map (pullbackFiberCompIso' z f ε b hb).hom) =
-      F.map (Fiber.fiberInclusion.map (pullbackFiberCompIso' z f ε b hb).hom) := rfl
-  simp only [Functor.map_comp, Category.assoc, hleft, mapPullbackFiberIso'_inv_fac,
+      F.map (CategoryTheory.Functor.Fiber.fiberInclusion.map (pullbackFiberCompIso' z f ε b hb).hom) := rfl
+  simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc, hleft, mapPullbackFiberIso'_inv_fac,
     pullbackFiberCompIso'_hom_fac, pullbackFiberHom_fac_assoc,
     mapPullbackFiberIso'_inv_fac_assoc]
   rw [← F.map_comp, pullbackFiberCompIso'_hom_fac, F.map_comp]
@@ -114,3 +116,4 @@ lemma mapOfComp_map_pullbackFiberCompIso' {T V Z : 𝒞} (z : p.Fiber T) (f : V 
 end MapPullbackFiber
 
 end CategoryTheory.Functor
+end Stacks

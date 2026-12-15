@@ -33,7 +33,7 @@ proper case are in
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry
 
 namespace Stacks.Cohomology.Localization
 

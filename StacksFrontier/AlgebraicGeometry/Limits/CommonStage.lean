@@ -98,14 +98,16 @@ repository proves, so nothing is assumed.
 * [Stacks Project, Tag 07RN](https://stacks.math.columbia.edu/tag/07RN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open scoped Stacks.AlgebraicGeometry.AmpleLimit
 
 universe v u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 open Stacks.SheafOfModules Stacks.SheafOfModules.Invertible
 
@@ -212,6 +214,7 @@ theorem exists_affine_nonvanishingOpen_factorsThrough_of_isLimit
 end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 open Stacks.SheafOfModules Stacks.SheafOfModules.Invertible
 
@@ -260,7 +263,7 @@ theorem exists_affine_nonvanishingOpen_factorsThrough_of_isOneAffineOpenStep
   obtain ⟨J, hpre, hne, hdir, Q, hQ, hQFT⟩ :=
     Scheme.FiniteTypeApproximation.exists_limitNoetherianSituation_of_isOneAffineOpenStep hstep X
   subst hQ
-  have hnoeth : ∀ i : Jᵒᵖ, IsNoetherian (Q.system.obj i) := fun i ↦ Q.noetherian i.unop
+  have hnoeth : ∀ i : Jᵒᵖ, AlgebraicGeometry.IsNoetherian (Q.system.obj i) := fun i ↦ Q.noetherian i.unop
   have : ∀ i : Jᵒᵖ, CompactSpace (Q.system.obj i) := fun i ↦ inferInstance
   have : ∀ i : Jᵒᵖ, QuasiSeparatedSpace (Q.system.obj i) := fun i ↦ inferInstance
   have hFT : ∀ i : Jᵒᵖ, LocallyOfFiniteType (terminal.from (Q.system.obj i)) :=
@@ -304,3 +307,4 @@ theorem exists_affine_nonvanishingOpen_factorsThrough
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

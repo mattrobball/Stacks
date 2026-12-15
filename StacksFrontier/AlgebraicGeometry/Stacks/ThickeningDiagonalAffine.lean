@@ -30,13 +30,15 @@ closedness cancels against any surjection.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -72,7 +74,7 @@ theorem isAffineHom_of_comp_of_isClosedImmersion_of_isSurjective
         (presheafSurjective_of_isSurjective B S hS a ha.1 has))
   have hW₁ : IsAffineSpace B S hS (yoneda.obj ((BigAffineFppf.inclusion B S hS).obj W₁)) :=
     isAffineSpace_yoneda B S hS _ (BigAffineFppf.isAffine_toScheme_obj B S hS W₁)
-  have hCZ : IsAlgebraicSpace B S hS (pullback b g) :=
+  have hCZ : IsAlgebraicSpace B S hS (Limits.pullback b g) :=
     isAlgebraicSpace_pullback B S hS b g hC (isAlgebraicSpace_yoneda B S hS _) hD
   obtain ⟨T, hT, ⟨e⟩⟩ :=
     isAffineSpace_of_isClosedImmersion_of_isSurjective_of_isAffineSpace B S hS φ
@@ -101,8 +103,9 @@ theorem isIntegralHom_of_comp_of_isClosedImmersion_of_isSurjective
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {𝒳 𝒳' 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS}
   {i : 𝒳 ⟶ 𝒳'} {j : 𝒴 ⟶ 𝒴'} {hi : IsThickening i} {hj : IsThickening j}
@@ -149,3 +152,4 @@ theorem isIntegralHom_relativeDiagonal_inner_iff_outer :
       (isThickening_selfProductDiagonalMap B S hS m))
 
 end AlgebraicGeometry.Stack
+end Stacks

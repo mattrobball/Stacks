@@ -153,14 +153,14 @@ and the passage from `p ^ n` to the constant degree `q`, which is
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance high]
-  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
-  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
-  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
-  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
 
 @[expose] public section
 
@@ -205,7 +205,7 @@ end Stacks.Sites
 
 namespace Crystalline.GlobalCrystallineSituation
 
-variable {S₂ S₁ S₀ : GlobalCrystallineSituation.{u}}
+variable {S₂ S₁ S₀ : Stacks.Crystalline.GlobalCrystallineSituation.{u}}
   {f₁S : S₂.S ⟶ S₁.S} {f₁X : S₂.X ⟶ S₁.X}
   {f₂S : S₁.S ⟶ S₀.S} {f₂X : S₁.X ⟶ S₀.X}
 
@@ -213,25 +213,25 @@ variable {S₂ S₁ S₀ : GlobalCrystallineSituation.{u}}
 morphisms of global crystalline situations then so is their composite: the compatibility of the
 structure morphisms to the closed fibres is the pasting of the two squares, the closed fibre
 being functorial (`Crystalline.DividedPowerScheme.closedFiberMap_comp`). -/
-theorem comp_closedFiber_compat
-    (h₁ : S₂.toClosedFiber ≫ DividedPowerScheme.closedFiberMap f₁S = f₁X ≫ S₁.toClosedFiber)
-    (h₂ : S₁.toClosedFiber ≫ DividedPowerScheme.closedFiberMap f₂S = f₂X ≫ S₀.toClosedFiber) :
-    S₂.toClosedFiber ≫ DividedPowerScheme.closedFiberMap (f₁S ≫ f₂S) =
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.comp_closedFiber_compat
+    (h₁ : S₂.toClosedFiber ≫ Stacks.Crystalline.DividedPowerScheme.closedFiberMap f₁S = f₁X ≫ S₁.toClosedFiber)
+    (h₂ : S₁.toClosedFiber ≫ Stacks.Crystalline.DividedPowerScheme.closedFiberMap f₂S = f₂X ≫ S₀.toClosedFiber) :
+    S₂.toClosedFiber ≫ Stacks.Crystalline.DividedPowerScheme.closedFiberMap (f₁S ≫ f₂S) =
       (f₁X ≫ f₂X) ≫ S₀.toClosedFiber := by
-  rw [DividedPowerScheme.closedFiberMap_comp, ← Category.assoc, h₁, Category.assoc, h₂,
+  rw [Stacks.Crystalline.DividedPowerScheme.closedFiberMap_comp, ← Category.assoc, h₁, Category.assoc, h₂,
     Category.assoc]
 
 variable
-  (h₁ : S₂.toClosedFiber ≫ DividedPowerScheme.closedFiberMap f₁S = f₁X ≫ S₁.toClosedFiber)
-  (h₂ : S₁.toClosedFiber ≫ DividedPowerScheme.closedFiberMap f₂S = f₂X ≫ S₀.toClosedFiber)
+  (h₁ : S₂.toClosedFiber ≫ Stacks.Crystalline.DividedPowerScheme.closedFiberMap f₁S = f₁X ≫ S₁.toClosedFiber)
+  (h₂ : S₁.toClosedFiber ≫ Stacks.Crystalline.DividedPowerScheme.closedFiberMap f₂S = f₂X ≫ S₀.toClosedFiber)
 
 /-- The comparison morphism of the two readings of a rebased object: rebasing along `f₁` and then
 along `f₂` leaves the divided power thickening alone and composes the structure morphisms, which
 is what rebasing along `f₁ ≫ f₂` does, so the identity of the underlying thickening is a
 morphism of `CRIS(X₀/S₀)` between them. -/
-def changeBaseCompHom (A : Thickening S₂) :
-    (changeBase S₂ S₁ f₁S f₁X h₁ ⋙ changeBase S₁ S₀ f₂S f₂X h₂).obj A ⟶
-      (changeBase S₂ S₀ (f₁S ≫ f₂S) (f₁X ≫ f₂X) (comp_closedFiber_compat h₁ h₂)).obj A where
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.changeBaseCompHom (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S₂) :
+    (Stacks.Crystalline.GlobalCrystallineSituation.changeBase S₂ S₁ f₁S f₁X h₁ ⋙ Stacks.Crystalline.GlobalCrystallineSituation.changeBase S₁ S₀ f₂S f₂X h₂).obj A ⟶
+      (Stacks.Crystalline.GlobalCrystallineSituation.changeBase S₂ S₀ (f₁S ≫ f₂S) (f₁X ≫ f₂X) (Stacks.Crystalline.GlobalCrystallineSituation.comp_closedFiber_compat h₁ h₂)).obj A where
   sourceHom := 𝟙 _
   targetHom := 𝟙 _
   immersion_naturality := by simp
@@ -239,9 +239,9 @@ def changeBaseCompHom (A : Thickening S₂) :
   toX_naturality := by simp
 
 /-- The inverse of `changeBaseCompHom`, again the identity of the underlying thickening. -/
-def changeBaseCompInv (A : Thickening S₂) :
-    (changeBase S₂ S₀ (f₁S ≫ f₂S) (f₁X ≫ f₂X) (comp_closedFiber_compat h₁ h₂)).obj A ⟶
-      (changeBase S₂ S₁ f₁S f₁X h₁ ⋙ changeBase S₁ S₀ f₂S f₂X h₂).obj A where
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.changeBaseCompInv (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S₂) :
+    (Stacks.Crystalline.GlobalCrystallineSituation.changeBase S₂ S₀ (f₁S ≫ f₂S) (f₁X ≫ f₂X) (Stacks.Crystalline.GlobalCrystallineSituation.comp_closedFiber_compat h₁ h₂)).obj A ⟶
+      (Stacks.Crystalline.GlobalCrystallineSituation.changeBase S₂ S₁ f₁S f₁X h₁ ⋙ Stacks.Crystalline.GlobalCrystallineSituation.changeBase S₁ S₀ f₂S f₂X h₂).obj A where
   sourceHom := 𝟙 _
   targetHom := 𝟙 _
   immersion_naturality := by simp
@@ -252,16 +252,16 @@ def changeBaseCompInv (A : Thickening S₂) :
 then along `f₂` is rebasing along `f₁ ≫ f₂`.  The isomorphism is the identity on the underlying
 divided power thickenings; it is not an equality of functors only because the structure morphisms
 of an object are composed in the two possible bracketings. -/
-def changeBaseComp :
-    changeBase S₂ S₁ f₁S f₁X h₁ ⋙ changeBase S₁ S₀ f₂S f₂X h₂ ≅
-      changeBase S₂ S₀ (f₁S ≫ f₂S) (f₁X ≫ f₂X) (comp_closedFiber_compat h₁ h₂) :=
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.changeBaseComp :
+    Stacks.Crystalline.GlobalCrystallineSituation.changeBase S₂ S₁ f₁S f₁X h₁ ⋙ Stacks.Crystalline.GlobalCrystallineSituation.changeBase S₁ S₀ f₂S f₂X h₂ ≅
+      Stacks.Crystalline.GlobalCrystallineSituation.changeBase S₂ S₀ (f₁S ≫ f₂S) (f₁X ≫ f₂X) (Stacks.Crystalline.GlobalCrystallineSituation.comp_closedFiber_compat h₁ h₂) :=
   NatIso.ofComponents
     (fun A ↦
-      { hom := changeBaseCompHom h₁ h₂ A
-        inv := changeBaseCompInv h₁ h₂ A
-        hom_inv_id := by apply Thickening.Hom.ext <;> simp [changeBaseCompHom, changeBaseCompInv]
-        inv_hom_id := by apply Thickening.Hom.ext <;> simp [changeBaseCompHom, changeBaseCompInv] })
-    (fun k ↦ by apply Thickening.Hom.ext <;> simp [changeBaseCompHom])
+      { hom := Stacks.Crystalline.GlobalCrystallineSituation.changeBaseCompHom h₁ h₂ A
+        inv := Stacks.Crystalline.GlobalCrystallineSituation.changeBaseCompInv h₁ h₂ A
+        hom_inv_id := by apply Stacks.Crystalline.GlobalCrystallineSituation.Thickening.Hom.ext <;> simp [Stacks.Crystalline.GlobalCrystallineSituation.changeBaseCompHom, Stacks.Crystalline.GlobalCrystallineSituation.changeBaseCompInv]
+        inv_hom_id := by apply Stacks.Crystalline.GlobalCrystallineSituation.Thickening.Hom.ext <;> simp [Stacks.Crystalline.GlobalCrystallineSituation.changeBaseCompHom, Stacks.Crystalline.GlobalCrystallineSituation.changeBaseCompInv] })
+    (fun k ↦ by apply Stacks.Crystalline.GlobalCrystallineSituation.Thickening.Hom.ext <;> simp [Stacks.Crystalline.GlobalCrystallineSituation.changeBaseCompHom])
 
 namespace SmallSite
 
@@ -270,33 +270,33 @@ sheaves of the big crystalline sites along `f₁` followed by that along `f₂` 
 `f₁ ≫ f₂`.  Unconditional, and no limit is computed: `changeBaseDirectImage` is the cocontinuous
 pushforward, `changeBaseComp` is the composition of the functors of sites, and
 `Stacks.Sites.sheafPushforwardCocontinuousComp` turns the one into the other. -/
-def changeBaseDirectImageComp :
-    changeBaseDirectImage S₂ S₁ f₁S f₁X h₁ ⋙ changeBaseDirectImage S₁ S₀ f₂S f₂X h₂ ≅
-      changeBaseDirectImage S₂ S₀ (f₁S ≫ f₂S) (f₁X ≫ f₂X) (comp_closedFiber_compat h₁ h₂) :=
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.changeBaseDirectImageComp :
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.changeBaseDirectImage S₂ S₁ f₁S f₁X h₁ ⋙ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.changeBaseDirectImage S₁ S₀ f₂S f₂X h₂ ≅
+      Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.changeBaseDirectImage S₂ S₀ (f₁S ≫ f₂S) (f₁X ≫ f₂X) (Stacks.Crystalline.GlobalCrystallineSituation.comp_closedFiber_compat h₁ h₂) :=
   Stacks.Sites.sheafPushforwardCocontinuousComp (A := AddCommGrpCat.{u + 1})
-    (changeBaseComp h₁ h₂) (topology S₂) (topology S₁) (topology S₀)
+    (Stacks.Crystalline.GlobalCrystallineSituation.changeBaseComp h₁ h₂) (Stacks.Crystalline.GlobalCrystallineSituation.topology S₂) (Stacks.Crystalline.GlobalCrystallineSituation.topology S₁) (Stacks.Crystalline.GlobalCrystallineSituation.topology S₀)
 
 /-- The composite functor of sites `Cris(X₂/S₂) ⥤ CRIS(X₁/S₁)` is continuous, both factors
 being so. -/
-instance isContinuous_ι_comp_changeBase :
-    (CrystallineThickening.ι S₂ ⋙ changeBase S₂ S₁ f₁S f₁X h₁).IsContinuous
-      (smallTopology S₂) (topology S₁) :=
-  Functor.isContinuous_comp _ _ _ (topology S₂) _
+instance _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.isContinuous_ι_comp_changeBase :
+    (Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening.ι S₂ ⋙ Stacks.Crystalline.GlobalCrystallineSituation.changeBase S₂ S₁ f₁S f₁X h₁).IsContinuous
+      (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S₂) (Stacks.Crystalline.GlobalCrystallineSituation.topology S₁) :=
+  Functor.isContinuous_comp _ _ _ (Stacks.Crystalline.GlobalCrystallineSituation.topology S₂) _
 
 /-- The composite functor of sites `Cris(X₂/S₂) ⥤ CRIS(X₁/S₁)` is cocontinuous, both factors
 being so. -/
-instance isCocontinuous_ι_comp_changeBase :
-    (CrystallineThickening.ι S₂ ⋙ changeBase S₂ S₁ f₁S f₁X h₁).IsCocontinuous
-      (smallTopology S₂) (topology S₁) :=
-  isCocontinuous_comp (CrystallineThickening.ι S₂) (changeBase S₂ S₁ f₁S f₁X h₁)
-    (smallTopology S₂) (topology S₂)
+instance _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.isCocontinuous_ι_comp_changeBase :
+    (Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening.ι S₂ ⋙ Stacks.Crystalline.GlobalCrystallineSituation.changeBase S₂ S₁ f₁S f₁X h₁).IsCocontinuous
+      (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S₂) (Stacks.Crystalline.GlobalCrystallineSituation.topology S₁) :=
+  isCocontinuous_comp (Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening.ι S₂) (Stacks.Crystalline.GlobalCrystallineSituation.changeBase S₂ S₁ f₁S f₁X h₁)
+    (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S₂) (Stacks.Crystalline.GlobalCrystallineSituation.topology S₂)
 
 /-- The right Kan extension along the composite functor of sites is computed by limits that
 exist, exactly as for each factor: the index categories have objects in `Type (u + 1)` and
 morphisms in `Type u`. -/
-instance hasPointwiseRightKanExtension_ι_comp_changeBase
-    (P : (CrystallineThickening S₂)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) :
-    (CrystallineThickening.ι S₂ ⋙ changeBase S₂ S₁ f₁S f₁X h₁).op.HasPointwiseRightKanExtension
+instance _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.hasPointwiseRightKanExtension_ι_comp_changeBase
+    (P : (Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening S₂)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) :
+    (Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening.ι S₂ ⋙ Stacks.Crystalline.GlobalCrystallineSituation.changeBase S₂ S₁ f₁S f₁X h₁).op.HasPointwiseRightKanExtension
       P :=
   fun _ ↦ inferInstance
 
@@ -308,13 +308,13 @@ by `f₁_{CRIS, *}` is the cocontinuous pushforward along the one functor of sit
 
 This is what makes `HasCrisDirectImageComp` a concrete limit comparison; see the module
 documentation. -/
-def bigDirectImageChangeBaseIso :
-    bigDirectImage S₂ ⋙ changeBaseDirectImage S₂ S₁ f₁S f₁X h₁ ≅
-      (CrystallineThickening.ι S₂ ⋙ changeBase S₂ S₁ f₁S f₁X h₁).sheafPushforwardCocontinuous
-        AddCommGrpCat.{u + 1} (smallTopology S₂) (topology S₁) :=
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.bigDirectImageChangeBaseIso :
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.bigDirectImage S₂ ⋙ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.changeBaseDirectImage S₂ S₁ f₁S f₁X h₁ ≅
+      (Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening.ι S₂ ⋙ Stacks.Crystalline.GlobalCrystallineSituation.changeBase S₂ S₁ f₁S f₁X h₁).sheafPushforwardCocontinuous
+        AddCommGrpCat.{u + 1} (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S₂) (Stacks.Crystalline.GlobalCrystallineSituation.topology S₁) :=
   Stacks.Sites.sheafPushforwardCocontinuousComp (A := AddCommGrpCat.{u + 1})
-    (Iso.refl (CrystallineThickening.ι S₂ ⋙ changeBase S₂ S₁ f₁S f₁X h₁))
-    (smallTopology S₂) (topology S₂) (topology S₁)
+    (Iso.refl (Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening.ι S₂ ⋙ Stacks.Crystalline.GlobalCrystallineSituation.changeBase S₂ S₁ f₁S f₁X h₁))
+    (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S₂) (Stacks.Crystalline.GlobalCrystallineSituation.topology S₂) (Stacks.Crystalline.GlobalCrystallineSituation.topology S₁)
 
 /-- **The canonical comparison `f_{cris, *} ⟶ f₁_{cris, *} ∘ f₂_{cris, *}` for a composite
 morphism of global crystalline situations**, where `f = f₁ ≫ f₂`.
@@ -328,27 +328,27 @@ the other.
 
 `HasCrisDirectImageComp` below is the assertion that it is an isomorphism, proved in
 `SmallSite/CrisDirectImageCompositionIso.lean`. -/
-def crisDirectImageCompCell :
-    crisDirectImage S₂ S₀ (f₁S ≫ f₂S) (f₁X ≫ f₂X) (comp_closedFiber_compat h₁ h₂) ⟶
-      crisDirectImage S₂ S₁ f₁S f₁X h₁ ⋙ crisDirectImage S₁ S₀ f₂S f₂X h₂ :=
-  Functor.whiskerLeft (bigDirectImage S₂)
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImageCompCell :
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImage S₂ S₀ (f₁S ≫ f₂S) (f₁X ≫ f₂X) (Stacks.Crystalline.GlobalCrystallineSituation.comp_closedFiber_compat h₁ h₂) ⟶
+      Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImage S₂ S₁ f₁S f₁X h₁ ⋙ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImage S₁ S₀ f₂S f₂X h₂ :=
+  Functor.whiskerLeft (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.bigDirectImage S₂)
     (Functor.whiskerRight
-      ((changeBaseDirectImageComp h₁ h₂).inv ≫
-        Functor.whiskerLeft (changeBaseDirectImage S₂ S₁ f₁S f₁X h₁)
-          (Functor.whiskerRight (bigDirectImageAdjunction S₁).unit
-            (changeBaseDirectImage S₁ S₀ f₂S f₂X h₂)))
-      (smallRestriction S₀))
+      ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.changeBaseDirectImageComp h₁ h₂).inv ≫
+        Functor.whiskerLeft (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.changeBaseDirectImage S₂ S₁ f₁S f₁X h₁)
+          (Functor.whiskerRight (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.bigDirectImageAdjunction S₁).unit
+            (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.changeBaseDirectImage S₁ S₀ f₂S f₂X h₂)))
+      (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.smallRestriction S₀))
 
 /-- The comparison of `crisDirectImageCompCell`, read on a sheaf: it is `π_{X₀, *}` of the
 composition isomorphism of the big direct images followed by `f₂_{CRIS, *}` of the unit
 `H ⟶ i_{X₁, *}π_{X₁, *}H` at `H = f₁_{CRIS, *}i_{X₂, *}ℱ`. -/
-theorem crisDirectImageCompCell_app (F : Sheaf (smallTopology S₂) AddCommGrpCat.{u + 1}) :
-    (crisDirectImageCompCell h₁ h₂).app F =
-      (smallRestriction S₀).map
-        ((changeBaseDirectImageComp h₁ h₂).inv.app ((bigDirectImage S₂).obj F) ≫
-          (changeBaseDirectImage S₁ S₀ f₂S f₂X h₂).map
-            ((bigDirectImageAdjunction S₁).unit.app
-              ((changeBaseDirectImage S₂ S₁ f₁S f₁X h₁).obj ((bigDirectImage S₂).obj F)))) :=
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImageCompCell_app (F : Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S₂) AddCommGrpCat.{u + 1}) :
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImageCompCell h₁ h₂).app F =
+      (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.smallRestriction S₀).map
+        ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.changeBaseDirectImageComp h₁ h₂).inv.app ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.bigDirectImage S₂).obj F) ≫
+          (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.changeBaseDirectImage S₁ S₀ f₂S f₂X h₂).map
+            ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.bigDirectImageAdjunction S₁).unit.app
+              ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.changeBaseDirectImage S₂ S₁ f₁S f₁X h₁).obj ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.bigDirectImage S₂).obj F)))) :=
   rfl
 
 /-- **The assertion that `f_{cris, *}` is functorial in the morphism of situations**, for the
@@ -359,8 +359,8 @@ It is one of the three inputs the composition functoriality of the comparison ma
 `SmallSite/CrisDirectImageCompositionIso.lean` proves it as
 `...SmallSite.hasCrisDirectImageComp`.  `hasCrisDirectImageComp_of_isIso_unit` below is one
 sufficient condition for it, stronger than needed; see the module documentation. -/
-def HasCrisDirectImageComp : Prop :=
-  IsIso (crisDirectImageCompCell h₁ h₂)
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.HasCrisDirectImageComp : Prop :=
+  IsIso (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImageCompCell h₁ h₂)
 
 /-- **One sufficient condition for the composition functoriality of `f_{cris, *}`.**  If the unit
 `H ⟶ i_{X₁, *}π_{X₁, *}H` of `bigDirectImageAdjunction` is invertible — as a map of sheaves on the
@@ -374,24 +374,24 @@ This asks more of the unit than `crisDirectImageCompCell` uses — there the uni
 `π_{X₀, *}f₂_{CRIS, *}`, which reads it at the objects of the small site `Cris(X₀/S₀)` alone — and
 it is at that sharper measure that `...SmallSite.hasCrisDirectImageComp` of
 `SmallSite/CrisDirectImageCompositionIso.lean` proves `HasCrisDirectImageComp`. -/
-theorem hasCrisDirectImageComp_of_isIso_unit
-    (hu : ∀ F : Sheaf (smallTopology S₂) AddCommGrpCat.{u + 1},
-      IsIso ((bigDirectImageAdjunction S₁).unit.app
-        ((changeBaseDirectImage S₂ S₁ f₁S f₁X h₁).obj ((bigDirectImage S₂).obj F)))) :
-    HasCrisDirectImageComp h₁ h₂ := by
-  have : ∀ F : Sheaf (smallTopology S₂) AddCommGrpCat.{u + 1},
-      IsIso ((crisDirectImageCompCell h₁ h₂).app F) := by
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.hasCrisDirectImageComp_of_isIso_unit
+    (hu : ∀ F : Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S₂) AddCommGrpCat.{u + 1},
+      IsIso ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.bigDirectImageAdjunction S₁).unit.app
+        ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.changeBaseDirectImage S₂ S₁ f₁S f₁X h₁).obj ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.bigDirectImage S₂).obj F)))) :
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.HasCrisDirectImageComp h₁ h₂ := by
+  have : ∀ F : Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S₂) AddCommGrpCat.{u + 1},
+      IsIso ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImageCompCell h₁ h₂).app F) := by
     intro F
     have := hu F
-    rw [crisDirectImageCompCell_app]
+    rw [Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImageCompCell_app]
     exact Functor.map_isIso _ _
   exact NatIso.isIso_of_isIso_app _
 
 section Derived
 
-variable [HasDerivedCategory.{w} (Sheaf (smallTopology S₂) AddCommGrpCat.{u + 1})]
-  [HasDerivedCategory.{w} (Sheaf (smallTopology S₁) AddCommGrpCat.{u + 1})]
-  [HasDerivedCategory.{w} (Sheaf (smallTopology S₀) AddCommGrpCat.{u + 1})]
+variable [HasDerivedCategory.{w} (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S₂) AddCommGrpCat.{u + 1})]
+  [HasDerivedCategory.{w} (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S₁) AddCommGrpCat.{u + 1})]
+  [HasDerivedCategory.{w} (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S₀) AddCommGrpCat.{u + 1})]
 
 /-- **`Rf_{cris, *}` is functorial in the morphism of situations**, from
 `HasCrisDirectImageComp`.  The underived composition isomorphism is transported through the
@@ -401,16 +401,16 @@ abelian sheaves (`preservesInjectiveObjects_crisDirectImage`, unconditional).
 `...SmallSite.derivedCrisDirectImageCompIso` of
 `SmallSite/CrisDirectImageCompositionIso.lean` is this isomorphism with its argument supplied by
 `...SmallSite.hasCrisDirectImageComp`. -/
-def derivedCrisDirectImageComp (hcomp : HasCrisDirectImageComp h₁ h₂) :
-    derivedCrisDirectImageFunctor S₂ S₀ (f₁S ≫ f₂S) (f₁X ≫ f₂X)
-        (comp_closedFiber_compat h₁ h₂) ≅
-      derivedCrisDirectImageFunctor S₂ S₁ f₁S f₁X h₁ ⋙
-        derivedCrisDirectImageFunctor S₁ S₀ f₂S f₂X h₂ :=
-  haveI : IsIso (crisDirectImageCompCell h₁ h₂) := hcomp
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedCrisDirectImageComp (hcomp : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.HasCrisDirectImageComp h₁ h₂) :
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedCrisDirectImageFunctor S₂ S₀ (f₁S ≫ f₂S) (f₁X ≫ f₂X)
+        (Stacks.Crystalline.GlobalCrystallineSituation.comp_closedFiber_compat h₁ h₂) ≅
+      Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedCrisDirectImageFunctor S₂ S₁ f₁S f₁X h₁ ⋙
+        Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedCrisDirectImageFunctor S₁ S₀ f₂S f₂X h₂ :=
+  haveI : IsIso (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImageCompCell h₁ h₂) := hcomp
   Stacks.EtaleCohomology.rightDerivedFunctorPlusCompIsoOfIso
-    (crisDirectImage S₂ S₁ f₁S f₁X h₁) (crisDirectImage S₁ S₀ f₂S f₂X h₂)
-    (crisDirectImage S₂ S₀ (f₁S ≫ f₂S) (f₁X ≫ f₂X) (comp_closedFiber_compat h₁ h₂))
-    (asIso (crisDirectImageCompCell h₁ h₂)).symm
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImage S₂ S₁ f₁S f₁X h₁) (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImage S₁ S₀ f₂S f₂X h₂)
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImage S₂ S₀ (f₁S ≫ f₂S) (f₁X ≫ f₂X) (Stacks.Crystalline.GlobalCrystallineSituation.comp_closedFiber_compat h₁ h₂))
+    (asIso (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImageCompCell h₁ h₂)).symm
 
 end Derived
 
@@ -420,37 +420,37 @@ end Derived
 Zariski sites induced by `f₁ ≫ f₂` is pushforward along `f₁` followed by pushforward along `f₂`.
 Unconditional: both sides are restriction along a continuous functor of sites and
 `TopologicalSpace.Opens.mapComp` identifies the two functors. -/
-def zariskiPushforwardComp :
-    zariskiPushforward S₂ S₁ f₁X ⋙ zariskiPushforward S₁ S₀ f₂X ≅
-      zariskiPushforward S₂ S₀ (f₁X ≫ f₂X) :=
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.zariskiPushforwardComp :
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.zariskiPushforward S₂ S₁ f₁X ⋙ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.zariskiPushforward S₁ S₀ f₂X ≅
+      Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.zariskiPushforward S₂ S₀ (f₁X ≫ f₂X) :=
   Functor.sheafPushforwardContinuousComp' (A := AddCommGrpCat.{u + 1})
     (F := Opens.map f₂X.base) (G := Opens.map f₁X.base)
     (FG := Opens.map (f₁X ≫ f₂X).base)
     (Opens.mapComp f₁X.base f₂X.base).symm
-    (opensTopology S₀) (opensTopology S₁) (opensTopology S₂)
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S₀) (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S₁) (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S₂)
 
 section DerivedZariski
 
-variable [haveI := instHasSheafifyOpensAddCommGrpCat S₂;
-    HasDerivedCategory.{w'} (Sheaf (opensTopology S₂) AddCommGrpCat.{u + 1})]
-  [haveI := instHasSheafifyOpensAddCommGrpCat S₁;
-    HasDerivedCategory.{w'} (Sheaf (opensTopology S₁) AddCommGrpCat.{u + 1})]
-  [haveI := instHasSheafifyOpensAddCommGrpCat S₀;
-    HasDerivedCategory.{w'} (Sheaf (opensTopology S₀) AddCommGrpCat.{u + 1})]
+variable [haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S₂;
+    HasDerivedCategory.{w'} (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S₂) AddCommGrpCat.{u + 1})]
+  [haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S₁;
+    HasDerivedCategory.{w'} (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S₁) AddCommGrpCat.{u + 1})]
+  [haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S₀;
+    HasDerivedCategory.{w'} (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S₀) AddCommGrpCat.{u + 1})]
 
 /-- **`Rf_{Zar, *}` is functorial in `f`**, `R(f₁ ≫ f₂)_{Zar, *} ≅ Rf₁_{Zar, *} ⋙ Rf₂_{Zar, *}`.
 Unconditional: the underived statement is `zariskiPushforwardComp` and the comparison of
 [Stacks, Tag 05T2] is invertible because `f₁_{Zar, *}` preserves injective abelian sheaves
 (`preservesInjectiveObjects_zariskiPushforward`). -/
-def derivedZariskiPushforwardComp :
-    derivedZariskiPushforwardFunctor S₂ S₀ (f₁X ≫ f₂X) ≅
-      derivedZariskiPushforwardFunctor S₂ S₁ f₁X ⋙ derivedZariskiPushforwardFunctor S₁ S₀ f₂X :=
-  haveI := instHasSheafifyOpensAddCommGrpCat S₀
-  haveI := instHasSheafifyOpensAddCommGrpCat S₁
-  haveI := instHasSheafifyOpensAddCommGrpCat S₂
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiPushforwardComp :
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiPushforwardFunctor S₂ S₀ (f₁X ≫ f₂X) ≅
+      Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiPushforwardFunctor S₂ S₁ f₁X ⋙ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiPushforwardFunctor S₁ S₀ f₂X :=
+  haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S₀
+  haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S₁
+  haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S₂
   Stacks.EtaleCohomology.rightDerivedFunctorPlusCompIsoOfIso
-    (zariskiPushforward S₂ S₁ f₁X) (zariskiPushforward S₁ S₀ f₂X)
-    (zariskiPushforward S₂ S₀ (f₁X ≫ f₂X)) (zariskiPushforwardComp)
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.zariskiPushforward S₂ S₁ f₁X) (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.zariskiPushforward S₁ S₀ f₂X)
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.zariskiPushforward S₂ S₀ (f₁X ≫ f₂X)) (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.zariskiPushforwardComp)
 
 end DerivedZariski
 
@@ -459,8 +459,8 @@ end DerivedZariski
 section Annihilation
 
 variable (S₀)
-variable [haveI := instHasSheafifyOpensAddCommGrpCat S₀;
-    HasDerivedCategory.{w'} (Sheaf (opensTopology S₀) AddCommGrpCat.{u + 1})]
+variable [haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S₀;
+    HasDerivedCategory.{w'} (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S₀) AddCommGrpCat.{u + 1})]
 
 /-- **The annihilators of [Stacks, Tag 07Q9] multiply along a composition.**  If `a` is an
 annihilator of the cohomology sheaves of the cone of `α` in the sense of `Annihilation07Q9`, and
@@ -480,12 +480,12 @@ named in the module documentation are settled: `HasCrisDirectImageComp` above,
 topoi, `...SmallSite.CrisZariskiCellComp` of `SmallSite/CrisZariskiSquareComposition.lean`, which
 `SmallSite/CrisZariskiCellCompositionProof.lean` proves and from which that module derives the
 composition functoriality of the underived comparison map. -/
-theorem annihilation07Q9_comp (a b : ℕ)
-    {A B₁ B₂ : haveI := instHasSheafifyOpensAddCommGrpCat S₀;
-      DerivedCategory.Plus (Sheaf (opensTopology S₀) AddCommGrpCat.{u + 1})}
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.annihilation07Q9_comp (a b : ℕ)
+    {A B₁ B₂ : haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S₀;
+      DerivedCategory.Plus (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S₀) AddCommGrpCat.{u + 1})}
     (α : A ⟶ B₁) (β : B₁ ⟶ B₂)
-    (hα : Annihilation07Q9 S₀ a α) (hβ : Annihilation07Q9 S₀ b β) :
-    Annihilation07Q9 S₀ (a * b) (α ≫ β) := by
+    (hα : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.Annihilation07Q9 S₀ a α) (hβ : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.Annihilation07Q9 S₀ b β) :
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.Annihilation07Q9 S₀ (a * b) (α ≫ β) := by
   intro E v wE hT j
   have h := Stacks.Triangulated.mul_smul_id_homologyFunctor_eq_zero_of_comp α β (a : ℤ) (b : ℤ)
     (fun W v' w' hW j' ↦ hα W v' w' hW j') (fun W v' w' hW j' ↦ hβ W v' w' hW j') v wE hT j

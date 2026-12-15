@@ -50,7 +50,7 @@ quotient, because that is how Stacks tag 063D is stated.
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open AlgebraicGeometry
 open RingTheory.Sequence
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.RingTheory.QuasiRegular
 open Stacks.AlgebraicGeometry.QuasiRegular
 
@@ -141,7 +141,7 @@ theorem exists_isRegular_generating_ker_stalkMap_of_generators
     (hreg : IsRegularSequenceOn X.toRingedSpace U g)
     (hgen : IsGeneratedByOn X.toRingedSpace (definingIdealOfHom j) U g) :
     ∃ rs : List (X.presheaf.stalk (j.base z)),
-      IsRegular (X.presheaf.stalk (j.base z)) rs ∧
+      RingTheory.Sequence.IsRegular (X.presheaf.stalk (j.base z)) rs ∧
         Ideal.ofList rs = RingHom.ker (j.stalkMap z).hom := by
   obtain ⟨rs, hr, hspan⟩ := exists_isRegular_generating_stalkIdeal_of_generators
     (X := X.toLocallyRingedSpace) (definingIdealOfHom j) U g hreg hgen (j.base z) hzU
@@ -156,7 +156,7 @@ theorem exists_isRegular_generating_ker_stalkMap {Z X : Scheme.{u}} (j : Z ⟶ X
     (h : IsRegularIdealSheaf X.toRingedSpace (definingIdealOfHom j)) (z : Z)
     (hz : j.base z ∈ idealQuotientSupport X.toRingedSpace (definingIdealOfHom j)) :
     ∃ rs : List (X.presheaf.stalk (j.base z)),
-      IsRegular (X.presheaf.stalk (j.base z)) rs ∧
+      RingTheory.Sequence.IsRegular (X.presheaf.stalk (j.base z)) rs ∧
         Ideal.ofList rs = RingHom.ker (j.stalkMap z).hom := by
   obtain ⟨U, hzU, s, g, hreg, hgen⟩ := h (j.base z) hz
   exact exists_isRegular_generating_ker_stalkMap_of_generators j z U hzU g hreg hgen

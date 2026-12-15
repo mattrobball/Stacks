@@ -31,20 +31,22 @@ at a geometric point of `X'`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A geometric point lifts to an affine étale chart.** For a geometric point `x̄` of an
 algebraic space `F` there is an étale morphism `a : U ⟶ F` from an affine scheme of the site and
 a geometric point of `U` over `x̄`. -/
 theorem exists_affine_etale_geometricPoint_lift (X : AlgebraicSpaces B S hS)
     (x : GeometricPoint B S hS X.obj) :
-    ∃ (U : BigFppfOver B S hS) (_ : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    ∃ (U : BigFppfOver B S hS) (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
       (a : yoneda.obj U ⟶ X.obj) (_ : IsEtale B S hS a) (u : GeometricPoint B S hS (yoneda.obj U)),
       geometricPointMap a u = x := by
   have := isCofiltered_smallEtaleNeighborhood B S hS X.obj X.property x
@@ -94,7 +96,7 @@ local instance (priority := high) hasPullback_bigFppfOver_AffineQuadrupleGeometr
 private theorem representedSpaceMap_comp_eq_homMk_comp {V U : BigFppfOver B S hS}
     {X Y : AlgebraicSpaces B S hS}
     (b : (⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ : AlgebraicSpaces B S hS) ⟶ Y)
-    (f : X ⟶ Y) (m : yoneda.obj U ⟶ (pullback b f).obj) (f₀ : U ⟶ V)
+    (f : X ⟶ Y) (m : yoneda.obj U ⟶ (Limits.pullback b f).obj) (f₀ : U ⟶ V)
     (hf₀ : yoneda.map f₀ = m ≫ (pullback.fst b f).hom) :
     representedSpaceMap B S hS f₀ ≫ b = ObjectProperty.homMk (m ≫ (pullback.snd b f).hom) ≫ f := by
   refine ObjectProperty.hom_ext _ ?_
@@ -122,7 +124,7 @@ private theorem exists_geometricPoint_map_lift_eq {X Y X' Y' : AlgebraicSpaces B
     {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'} {g' : X' ⟶ X} (sq : IsPullback g' f' f g)
     {V U V' : BigFppfOver B S hS}
     (b : (⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ : AlgebraicSpaces B S hS) ⟶ Y)
-    (m : yoneda.obj U ⟶ (pullback b f).obj) (n : yoneda.obj V' ⟶ (pullback b g).obj)
+    (m : yoneda.obj U ⟶ (Limits.pullback b f).obj) (n : yoneda.obj V' ⟶ (Limits.pullback b g).obj)
     (f₀ : U ⟶ V) (g₀ : V' ⟶ V) (hf₀ : yoneda.map f₀ = m ≫ (pullback.fst b f).hom)
     (hg₀ : yoneda.map g₀ = n ≫ (pullback.fst b g).hom)
     (a : (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS) ⟶ X)
@@ -132,14 +134,14 @@ private theorem exists_geometricPoint_map_lift_eq {X Y X' Y' : AlgebraicSpaces B
     (hlift : (representedSpaceMap B S hS (pullback.fst f₀ g₀) ≫ a) ≫ f =
       (representedSpaceMap B S hS (pullback.snd f₀ g₀) ≫ c) ≫ g)
     (x' : GeometricPoint B S hS X'.obj) {v₀ : GeometricPoint B S hS (yoneda.obj V)}
-    {p₀ : GeometricPoint B S hS (pullback b f).obj} {r₀ : GeometricPoint B S hS (pullback b g).obj}
+    {p₀ : GeometricPoint B S hS (Limits.pullback b f).obj} {r₀ : GeometricPoint B S hS (Limits.pullback b g).obj}
     {u₀ : GeometricPoint B S hS (yoneda.obj U)} {v'₀ : GeometricPoint B S hS (yoneda.obj V')}
     (hu₀ : geometricPointMap m u₀ = p₀) (hv'₀ : geometricPointMap n v'₀ = r₀)
     (hp₁ : geometricPointMap (pullback.fst b f).hom p₀ = v₀)
     (hp₂ : geometricPointMap (pullback.snd b f).hom p₀ = geometricPointMap g'.hom x')
     (hr₁ : geometricPointMap (pullback.fst b g).hom r₀ = v₀)
     (hr₂ : geometricPointMap (pullback.snd b g).hom r₀ = geometricPointMap f'.hom x') :
-    ∃ x'' : GeometricPoint B S hS (yoneda.obj (pullback f₀ g₀)),
+    ∃ x'' : GeometricPoint B S hS (yoneda.obj (Limits.pullback f₀ g₀)),
       geometricPointMap (sq.lift _ _ hlift).hom x'' = x' := by
   subst ha hc
   obtain ⟨x'', hx₁, hx₂⟩ := exists_geometricPoint_of_isPullback B S hS
@@ -167,10 +169,10 @@ point of `U'` over `x̄'`. -/
 theorem exists_affineQuadruple_geometricPoint {X Y X' Y' : AlgebraicSpaces B S hS}
     {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'} {g' : X' ⟶ X} (sq : IsPullback g' f' f g)
     (x' : GeometricPoint B S hS X'.obj) :
-    ∃ (U V V' U' : BigFppfOver B S hS) (_ : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-      (_ : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-      (_ : IsAffine ((BigFppfOver.toScheme B S hS).obj V'))
-      (_ : IsAffine ((BigFppfOver.toScheme B S hS).obj U'))
+    ∃ (U V V' U' : BigFppfOver B S hS) (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+      (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+      (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V'))
+      (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'))
       (a : (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS) ⟶ X)
       (b : (⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ : AlgebraicSpaces B S hS) ⟶ Y)
       (c : (⟨yoneda.obj V', isAlgebraicSpace_yoneda B S hS V'⟩ : AlgebraicSpaces B S hS) ⟶ Y')
@@ -192,7 +194,7 @@ theorem exists_affineQuadruple_geometricPoint {X Y X' Y' : AlgebraicSpaces B S h
   obtain ⟨p₀, hp₁, hp₂⟩ := exists_geometricPoint_of_isPullback B S hS
     (AlgebraicSpaces.isPullback_hom B S hS (IsPullback.of_hasPullback b f)) v₀ x hv₀
   obtain ⟨U, hU, m, hm, u₀, hu₀⟩ :=
-    exists_affine_etale_geometricPoint_lift B S hS (pullback b f) p₀
+    exists_affine_etale_geometricPoint_lift B S hS (Limits.pullback b f) p₀
   let a : (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS) ⟶ X :=
     ObjectProperty.homMk (m ≫ (pullback.snd b f).hom)
   let f₀ : U ⟶ V := Yoneda.fullyFaithful.preimage (m ≫ (pullback.fst b f).hom)
@@ -201,7 +203,7 @@ theorem exists_affineQuadruple_geometricPoint {X Y X' Y' : AlgebraicSpaces B S h
     (AlgebraicSpaces.isPullback_hom B S hS (IsPullback.of_hasPullback b g)) v₀ y'
     (hv₀.trans (congrArg (fun k : X' ⟶ Y => geometricPointMap k.hom x') sq.w))
   obtain ⟨V', hV', n, hn, v'₀, hv'₀⟩ :=
-    exists_affine_etale_geometricPoint_lift B S hS (pullback b g) r₀
+    exists_affine_etale_geometricPoint_lift B S hS (Limits.pullback b g) r₀
   let c : (⟨yoneda.obj V', isAlgebraicSpace_yoneda B S hS V'⟩ : AlgebraicSpaces B S hS) ⟶ Y' :=
     ObjectProperty.homMk (n ≫ (pullback.snd b g).hom)
   let g₀ : V' ⟶ V := Yoneda.fullyFaithful.preimage (n ≫ (pullback.fst b g).hom)
@@ -209,7 +211,7 @@ theorem exists_affineQuadruple_geometricPoint {X Y X' Y' : AlgebraicSpaces B S h
   have hfa := representedSpaceMap_comp_eq_homMk_comp b f m f₀ hf₀
   have hgc := representedSpaceMap_comp_eq_homMk_comp b g n g₀ hg₀
   have hlift := comp_eq_comp_of_pullback_charts hfa hgc
-  refine ⟨U, V, V', pullback f₀ g₀, hU, hV, hV', isAffine_toScheme_pullback B S hS f₀ g₀, a, b, c,
+  refine ⟨U, V, V', Limits.pullback f₀ g₀, hU, hV, hV', isAffine_toScheme_pullback B S hS f₀ g₀, a, b, c,
     sq.lift _ _ hlift, f₀, g₀, pullback.snd f₀ g₀, pullback.fst f₀ g₀,
     isEtale_comp B S hS hm (isEtale_of_isPullback B S hS _ _ b f (.of_hasPullback b f) hbp), hbp,
     isEtale_comp B S hS hn (isEtale_of_isPullback B S hS _ _ b g (.of_hasPullback b g) hbp),
@@ -261,12 +263,12 @@ theorem exists_etaleDiagram_isSurjective {X Y X' Y' : AlgebraicSpaces B S hS}
   obtain ⟨V, bp, hbp, hbs⟩ := exists_isEtale_isSurjective_atlas Y
   let b : (⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ : AlgebraicSpaces B S hS) ⟶ Y :=
     ObjectProperty.homMk bp
-  obtain ⟨U, m, hm, hms⟩ := exists_isEtale_isSurjective_atlas (pullback b f)
+  obtain ⟨U, m, hm, hms⟩ := exists_isEtale_isSurjective_atlas (Limits.pullback b f)
   let a : (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS) ⟶ X :=
     ObjectProperty.homMk (m ≫ (pullback.snd b f).hom)
   let f₀ : U ⟶ V := Yoneda.fullyFaithful.preimage (m ≫ (pullback.fst b f).hom)
   have hf₀ : yoneda.map f₀ = m ≫ (pullback.fst b f).hom := Yoneda.fullyFaithful.map_preimage _
-  obtain ⟨V', n, hn, hns⟩ := exists_isEtale_isSurjective_atlas (pullback b g)
+  obtain ⟨V', n, hn, hns⟩ := exists_isEtale_isSurjective_atlas (Limits.pullback b g)
   let c : (⟨yoneda.obj V', isAlgebraicSpace_yoneda B S hS V'⟩ : AlgebraicSpaces B S hS) ⟶ Y' :=
     ObjectProperty.homMk (n ≫ (pullback.snd b g).hom)
   let g₀ : V' ⟶ V := Yoneda.fullyFaithful.preimage (n ≫ (pullback.fst b g).hom)
@@ -274,7 +276,7 @@ theorem exists_etaleDiagram_isSurjective {X Y X' Y' : AlgebraicSpaces B S hS}
   have hfa := representedSpaceMap_comp_eq_homMk_comp b f m f₀ hf₀
   have hgc := representedSpaceMap_comp_eq_homMk_comp b g n g₀ hg₀
   have hlift := comp_eq_comp_of_pullback_charts hfa hgc
-  refine ⟨U, V, V', pullback f₀ g₀, a, b, c, sq.lift _ _ hlift, f₀, g₀, pullback.snd f₀ g₀,
+  refine ⟨U, V, V', Limits.pullback f₀ g₀, a, b, c, sq.lift _ _ hlift, f₀, g₀, pullback.snd f₀ g₀,
     pullback.fst f₀ g₀,
     isEtale_comp B S hS hm (isEtale_of_isPullback B S hS _ _ b f (.of_hasPullback b f) hbp), hbp,
     isEtale_comp B S hS hn (isEtale_of_isPullback B S hS _ _ b g (.of_hasPullback b g) hbp),
@@ -299,3 +301,4 @@ theorem exists_etaleDiagram_isSurjective {X Y X' Y' : AlgebraicSpaces B S hS}
 end Quadruple
 
 end AlgebraicGeometry.Space
+end Stacks

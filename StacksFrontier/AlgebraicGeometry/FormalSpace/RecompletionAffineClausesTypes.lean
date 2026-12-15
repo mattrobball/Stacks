@@ -53,15 +53,17 @@ Quasi-compactness of `|X_red| \ T` is stated as compactness of `Tᶜ` for the po
 * [Stacks Project, Tag 0GXX](https://stacks.math.columbia.edu/tag/0GXX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Transport along an isomorphism -/
 
@@ -162,8 +164,8 @@ abbrev CompletionOfAdicStarIsCompletionAlongFGIdeal : Prop :=
     ∀ V : Set (Space.pointsULift.{u + 1} B S hS Yred.obj),
       @IsClosed _ (Space.pointTopologyULift.{u + 1} B S hS Yred.obj) V →
       @IsCompact _ (Space.pointTopologyULift.{u + 1} B S hS Yred.obj) Vᶜ →
-      ∃ (A : Type u) (_ : CommRing A) (str : Spec (.of A) ⟶ S)
-        (hA : B.Contains (Spec (.of A))) (J : Ideal A), J.FG ∧
+      ∃ (A : Type u) (_ : CommRing A) (str : AlgebraicGeometry.Spec (.of A) ⟶ S)
+        (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (J : Ideal A), J.FG ∧
         Nonempty (completionAlong j V ≅ completionAlongIdeal B S hS str hA J)
 
 /-- Let `S` be a scheme, let `X` be an affine formal algebraic space over `S`, let
@@ -212,8 +214,8 @@ abbrev CompletionOfNoetherianIsCompletionAlongNoetherianIdeal : Prop :=
     IsNoetherian B S hS Y →
     ∀ V : Set (Space.pointsULift.{u + 1} B S hS Yred.obj),
       @IsClosed _ (Space.pointTopologyULift.{u + 1} B S hS Yred.obj) V →
-      ∃ (A : Type u) (_ : CommRing A) (_ : IsNoetherianRing A) (str : Spec (.of A) ⟶ S)
-        (hA : B.Contains (Spec (.of A))) (J : Ideal A),
+      ∃ (A : Type u) (_ : CommRing A) (_ : IsNoetherianRing A) (str : AlgebraicGeometry.Spec (.of A) ⟶ S)
+        (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (J : Ideal A),
         Nonempty (completionAlong j V ≅ completionAlongIdeal B S hS str hA J)
 
 /-- Let `S` be a scheme, let `X` be an affine formal algebraic space over `S`, let
@@ -252,3 +254,4 @@ theorem isNoetherian_completionAlong {X Xred : FppfSheaf B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

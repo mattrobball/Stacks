@@ -53,11 +53,13 @@ and the transposes along the two composite adjunctions.
 * [Stacks Project, Tag 08SX](https://stacks.math.columbia.edu/tag/08SX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicTopology Simplicial
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w
 
@@ -260,7 +262,7 @@ theorem towerCotangentBaseChange_f_eq_homEquiv_symm (j : ℤ) :
       refine congrArg (fun k => _ ≫ k) ?_
       refine (Category.assoc _ _ _).trans ?_
       refine ((Category.id_comp _).trans (HomologicalComplex.extendXIso _ _ hn).inv_hom_id).trans ?_
-      exact ((Functor.map_id _ _).symm.trans
+      exact ((CategoryTheory.Functor.map_id _ _).symm.trans
         (congrArg (towerExtendScalars.{u, v, w} J h).map
           (HomologicalComplex.extendXIso _ _ hn).inv_hom_id).symm).trans (Functor.map_comp _ _ _)
     rw [towerCotangentBaseChange_f, squareCotangentComplexMap_f,
@@ -478,3 +480,4 @@ theorem sheafification_map_sectionwiseTowerChangeOfBaseMap :
 end CategoryTheory.Sheaf
 
 end
+end Stacks

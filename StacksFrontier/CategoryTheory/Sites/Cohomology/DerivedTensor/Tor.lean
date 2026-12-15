@@ -147,7 +147,7 @@ product in degree `0`.
 
 namespace Stacks.DerivedTensor.RingedSite
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 section Resolution
 

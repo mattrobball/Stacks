@@ -35,9 +35,10 @@ functor of the module; in particular an isomorphism of `𝒪_X`-modules restrict
 * [Stacks Project, Tag 03ED](https://stacks.math.columbia.edu/tag/03ED)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
@@ -83,3 +84,4 @@ noncomputable def restrictToChartIso {G G' : Modules.{u, m} B S hS X hX} (e : G 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

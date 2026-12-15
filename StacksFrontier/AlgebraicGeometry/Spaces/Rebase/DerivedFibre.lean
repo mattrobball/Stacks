@@ -46,6 +46,7 @@ perfect `G` and of `Ψ G` agree under the bijection of points of Stacks 03I5.
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.relocalizeModulesEquivalenceSE_functor_additive
@@ -58,7 +59,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
@@ -115,15 +116,16 @@ theorem finrank_restrictScalars_eq {k R R' : Type u} [Field k] [Ring R] [Ring R'
 end SemilinearEquivalent
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 variable {C : Type*} [Category* C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
 
 /-- An isomorphism of sheaves of modules is a linear isomorphism of the modules of sections. -/
 theorem semilinearEquivalent_of_iso {N N' : SheafOfModules.{u} R} (e : N ≅ N') (U : Cᵒᵖ) :
     SemilinearEquivalent (R.obj.obj U) (R.obj.obj U) (N.val.obj U) (N'.val.obj U) :=
-  SemilinearEquivalent.of_linearEquiv ((SheafOfModules.evaluation R U).mapIso e).toLinearEquiv
+  SemilinearEquivalent.of_linearEquiv ((_root_.SheafOfModules.evaluation R U).mapIso e).toLinearEquiv
 
 /-- Restriction along an isomorphism of the site is semilinear along the restriction of
 scalars. -/
@@ -146,8 +148,9 @@ theorem semilinearEquivalent_map (N : SheafOfModules.{u} R) {U U' : Cᵒᵖ} (a 
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (W S : Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (W S : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
   (h : B.obj hW ⟶ B.obj hS)
 
 /-- The morphism of a relocalized field-valued point is the extension of the morphism of the
@@ -246,7 +249,7 @@ theorem bijective_smallBaseChangeSharp_app_of_iso (c : SmallEtale B S hS X.obj) 
   have : IsIso (yoneda.map (hrep.snd c.obj.hom)) := hpb.isIso_snd_of_isIso
   have : IsIso (hrep.snd c.obj.hom) := isIso_of_fully_faithful yoneda _
   change Function.Bijective ((forget₂ CommRingCat.{u} RingCat.{u}).map
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hrep.snd c.obj.hom)).op))
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hrep.snd c.obj.hom)).op))
   exact (ConcreteCategory.bijective_of_isIso _)
 
 /-- **Sections of the cohomology of a derived pullback along an isomorphism**: over a chart `c` of
@@ -321,11 +324,11 @@ def rebaseIdChartIso (V : BigFppfOver B W hW) :
 
 /-- The map from the field of definition of a field-valued point to the sections of the structure
 sheaf of `Spec(k)` over its identity chart is bijective. -/
-theorem FieldValuedPoint.bijective_fieldToSections {T : Scheme.{u}} {hT : B.Contains T}
+theorem FieldValuedPoint.bijective_fieldToSections {T : AlgebraicGeometry.Scheme.{u}} {hT : B.Contains T}
     {Z : AlgebraicSpaces B T hT} (q : FieldValuedPoint B T hT Z.obj) :
     Function.Bijective q.fieldToSections.hom :=
   ConcreteCategory.bijective_of_isIso
-    ((forget₂ CommRingCat RingCat).map (Scheme.ΓSpecIso (.of q.carrier)).inv)
+    ((forget₂ CommRingCat RingCat).map (AlgebraicGeometry.Scheme.ΓSpecIso (.of q.carrier)).inv)
 
 /-- **The derived-fibre Betti numbers along the change of base scheme**: for an object `G` of
 `D(𝒪_{Λ_h Y})` and a field-valued point `p` of `Y` over `W`, the Betti numbers of `Ψ G` at `p`
@@ -402,3 +405,4 @@ end Betti
 end AlgebraicGeometry.Space
 
 end
+end Stacks

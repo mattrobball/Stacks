@@ -38,11 +38,13 @@ base change of the sections over the base is bijective.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
 
 namespace Module.Descent
+open scoped _root_.Module
 
 /-! ### Base change across a pushout square of rings -/
 
@@ -239,3 +241,4 @@ theorem bijective_of_flat_descent
 end Module.Descent
 
 end
+end Stacks

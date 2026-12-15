@@ -32,6 +32,7 @@ finitely many such charts suffice, so a locally bounded below object is bounded 
 * [Stacks Project, Tag 0GFK](https://stacks.math.columbia.edu/tag/0GFK)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
   AlgebraicGeometry.Space.preservesFiniteColimits_representedAffineAssociated
@@ -41,15 +42,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Locally bounded below.** An object `E` of `D(𝒪_X)` is locally bounded below when every point
 of `|X|` lies in the image of an étale chart `V` of `X` and an integer `N` such that the
@@ -176,7 +178,7 @@ theorem exists_chart_lift_mem_range_of_isEtale {X Y : AlgebraicSpaces B S hS} (f
         y ∈ Set.range (pointsMap B S hS _ V.obj.hom) := by
   have sq := IsPullback.of_hasPullback U.obj.hom f.hom
   obtain ⟨q, -, hq2⟩ := exists_point_of_isPullback_presheaf B S hS sq u y hy
-  have hQ : IsAlgebraicSpace B S hS (pullback U.obj.hom f.hom) :=
+  have hQ : IsAlgebraicSpace B S hS (Limits.pullback U.obj.hom f.hom) :=
     isAlgebraicSpace_pullback B S hS _ _ (isAlgebraicSpace_yoneda B S hS _) Y.property X.property
   have hU : IsEtale B S hS U.obj.hom := (isEtale_iff_presheaf_of_yoneda B S hS _).2 U.property
   have hfst : IsEtale B S hS (pullback.fst U.obj.hom f.hom) := by
@@ -222,13 +224,13 @@ theorem isLocallyBoundedBelow_smallEtaleDerivedModulePullback {X X' : AlgebraicS
 
 /-- The algebraic space represented by an étale chart with affine scheme is quasi-compact. -/
 theorem isQuasiCompactSpace_chartSpace (X : AlgebraicSpaces B S hS) (W : SmallEtale B S hS X.obj)
-    (hW : IsAffine (chartScheme W)) : IsQuasiCompactSpace B S hS (chartSpace B S hS X W).obj :=
+    (hW : AlgebraicGeometry.IsAffine (chartScheme W)) : IsQuasiCompactSpace B S hS (chartSpace B S hS X W).obj :=
   isQuasiCompactSpace_yoneda_of_isAffine B S hS W.obj.left hW
 
 /-- **A locally bounded below object is bounded below on an affine chart.** -/
 theorem exists_isZero_homology_chartToSpace_of_isLocallyBoundedBelow (X : AlgebraicSpaces B S hS)
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)) (hE : IsLocallyBoundedBelow X E)
-    (W : SmallEtale B S hS X.obj) (hW : IsAffine (chartScheme W)) :
+    (W : SmallEtale B S hS X.obj) (hW : AlgebraicGeometry.IsAffine (chartScheme W)) :
     ∃ N : ℤ, ∀ j : ℤ, j < N → IsZero ((DerivedCategory.homologyFunctor
       (Modules.{u, u} B S hS (chartSpace B S hS X W).obj (chartSpace B S hS X W).property) j).obj
         ((smallEtaleDerivedModulePullback B S hS (chartToSpace B S hS X W)).obj E)) :=
@@ -237,7 +239,7 @@ theorem exists_isZero_homology_chartToSpace_of_isLocallyBoundedBelow (X : Algebr
 
 section Affine
 
-variable (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 /-- On an affine represented algebraic space, the `i`-th cohomology sheaf of `E ∈ D_QCoh` vanishes
 exactly when the `i`-th cohomology module of `RΓ(E)` does: `E` is the associated object of
@@ -254,7 +256,7 @@ theorem isZero_homology_iff_representedAffineDerivedSections
       ((representedAffineDerivedSections B S hS U).obj E) ≅ E :=
     asIso ((representedAffineDerivedAdjunction B S hS U).counit.app E)
   refine (Iso.isZero_iff ((DerivedCategory.homologyFunctor _ i).mapIso c.symm ≪≫
-    ((representedAffineAssociated B S hS U).mapDerivedCategoryHomologyIso i).app _)).trans ?_
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (representedAffineAssociated B S hS U) i)).app _)).trans ?_
   exact isZero_representedAffineAssociated_obj_iff B S hS U _
 
 /-- **On an affine represented algebraic space, local boundedness below is boundedness below of
@@ -278,3 +280,4 @@ end Affine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

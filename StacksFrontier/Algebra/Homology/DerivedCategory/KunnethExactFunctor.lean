@@ -52,8 +52,8 @@ open scoped DirectSum TensorProduct
 
 universe u v w
 
-attribute [local instance] CategoryTheory.Functor.commShiftRightDerivedFunctorPlus
-  CategoryTheory.Functor.isTriangulated_rightDerivedFunctorPlus
+attribute [local instance] Stacks.DerivedIndexing.commShiftRightDerivedFunctorPlus
+  Stacks.DerivedIndexing.isTriangulated_rightDerivedFunctorPlus
 
 namespace Stacks.KunnethOverField
 
@@ -157,8 +157,8 @@ variable {k : Type u} [Field k] {B : Type v} [Category.{u} B] [Abelian B] [Enoug
   (E : B ⥤ ModuleCat.{u} k) [E.Additive]
 
 /-- The right derived functor `Rᵇ E` is additive. -/
-instance (b : ℤ) : (E.rightDerivedPlus b).Additive := by
-  unfold Functor.rightDerivedPlus
+instance (b : ℤ) : ((CategoryTheory.Functor.rightDerivedPlus E b)).Additive := by
+  unfold CategoryTheory.Functor.rightDerivedPlus
   infer_instance
 
 /-- Every vector space over a field is a projective module. -/
@@ -171,7 +171,7 @@ abbrev Ξ : DerivedCategory.Plus (ModuleCat.{u} k) ⥤ DerivedCategory.Plus (Mod
 
 /-- The coefficient module `M_b = Rᵇ E(T k)`. -/
 abbrev coeff (b : ℤ) : ModuleCat.{u} k :=
-  (E.rightDerivedPlus b).obj (T.obj (ModuleCat.of k k))
+  ((CategoryTheory.Functor.rightDerivedPlus E b)).obj (T.obj (ModuleCat.of k k))
 
 /-! ### Classes as morphisms out of `k[-a]` -/
 
@@ -252,7 +252,7 @@ theorem pairingHom_add (x y : (DerivedCategory.Plus.homologyFunctor (ModuleCat.{
     Preadditive.comp_add]
 
 variable (hlin : ∀ (b : ℤ) (c : k),
-  (E.rightDerivedPlus b).map (T.map (c • 𝟙 (ModuleCat.of k k))) = c • 𝟙 _)
+  ((CategoryTheory.Functor.rightDerivedPlus E b)).map (T.map (c • 𝟙 (ModuleCat.of k k))) = c • 𝟙 _)
 
 include hlin in
 /-- `pairingHom` is `k`-linear in the class when `Rᵇ E ∘ T` is `k`-linear on scalars. -/
@@ -366,7 +366,7 @@ instance : (kunnethSource T E n).Additive where
     rfl
 
 variable (hlin : ∀ (b : ℤ) (c : k),
-  (E.rightDerivedPlus b).map (T.map (c • 𝟙 (ModuleCat.of k k))) = c • 𝟙 _)
+  ((CategoryTheory.Functor.rightDerivedPlus E b)).map (T.map (c • 𝟙 (ModuleCat.of k k))) = c • 𝟙 _)
 
 /-- The Künneth map on modules. -/
 def kunnethLinearMap (K : DerivedCategory.Plus (ModuleCat.{u} k)) :
@@ -407,13 +407,13 @@ end Map
 section Coefficients
 
 variable (b : ℤ) (hlin : ∀ (b : ℤ) (c : k),
-  (E.rightDerivedPlus b).map (T.map (c • 𝟙 (ModuleCat.of k k))) = c • 𝟙 _)
+  ((CategoryTheory.Functor.rightDerivedPlus E b)).map (T.map (c • 𝟙 (ModuleCat.of k k))) = c • 𝟙 _)
 
 /-- The canonical map `V ⊗_k M_b ⟶ Rᵇ E(T V)`, `v ⊗ y ↦ Rᵇ E(T(v̂))(y)` for `v̂ : k ⟶ V`. -/
 def coeffLinearMap (V : ModuleCat.{u} k) :
-    V ⊗[k] coeff T E b →ₗ[k] (E.rightDerivedPlus b).obj (T.obj V) :=
+    V ⊗[k] coeff T E b →ₗ[k] ((CategoryTheory.Functor.rightDerivedPlus E b)).obj (T.obj V) :=
   TensorProduct.lift (LinearMap.mk₂ k
-    (fun v y ↦ (E.rightDerivedPlus b).map (T.map (elementHom v)) y)
+    (fun v y ↦ ((CategoryTheory.Functor.rightDerivedPlus E b)).map (T.map (elementHom v)) y)
     (fun v v' y ↦ by rw [elementHom_add, T.map_add, Functor.map_add]; rfl)
     (fun c v y ↦ by
       rw [elementHom_smul, T.map_comp, Functor.map_comp, hlin b c]
@@ -424,17 +424,17 @@ def coeffLinearMap (V : ModuleCat.{u} k) :
 omit [PreservesFiniteLimits T] [PreservesFiniteColimits T] in
 /-- `coeffLinearMap` sends `v ⊗ y` to `Rᵇ E(T(v̂))(y)`. -/
 theorem coeffLinearMap_tmul (V : ModuleCat.{u} k) (v : V) (y : coeff T E b) :
-    coeffLinearMap T E b hlin V (v ⊗ₜ y) = (E.rightDerivedPlus b).map (T.map (elementHom v)) y :=
+    coeffLinearMap T E b hlin V (v ⊗ₜ y) = ((CategoryTheory.Functor.rightDerivedPlus E b)).map (T.map (elementHom v)) y :=
   rfl
 
 /-- **The canonical map `V ⊗_k M_b ⟶ Rᵇ E(T V)`**, natural in `V`. -/
-def coeffNatTrans : tensorRight (coeff T E b) ⟶ T ⋙ E.rightDerivedPlus b where
+def coeffNatTrans : tensorRight (coeff T E b) ⟶ T ⋙ (CategoryTheory.Functor.rightDerivedPlus E b) where
   app V := ModuleCat.ofHom (coeffLinearMap T E b hlin V)
   naturality {V V'} g := by
     ext1
     refine TensorProduct.ext' fun v y ↦ ?_
     change coeffLinearMap T E b hlin V' (g v ⊗ₜ y) =
-      (E.rightDerivedPlus b).map (T.map g) (coeffLinearMap T E b hlin V (v ⊗ₜ y))
+      ((CategoryTheory.Functor.rightDerivedPlus E b)).map (T.map g) (coeffLinearMap T E b hlin V (v ⊗ₜ y))
     rw [coeffLinearMap_tmul, coeffLinearMap_tmul, ← elementHom_comp, T.map_comp, Functor.map_comp]
     rfl
 
@@ -451,7 +451,7 @@ instance isIso_coeffNatTrans_app_self :
   exact (TensorProduct.lid k (coeff T E b)).toModuleIso.isIso_hom
 
 variable (hsum : ∀ (b : ℕ) (J : Type u),
-  PreservesColimitsOfShape (Finset (Discrete J)) (T ⋙ E.rightDerivedPlus (b : ℤ)))
+  PreservesColimitsOfShape (Finset (Discrete J)) (T ⋙ (CategoryTheory.Functor.rightDerivedPlus E (b : ℤ))))
 
 omit [PreservesFiniteLimits T] in
 include hsum in
@@ -462,11 +462,11 @@ theorem isIso_coeffNatTrans_app (V : ModuleCat.{u} k) :
   rcases lt_or_ge b 0 with hb | hb
   · have h₁ : IsZero ((tensorRight (coeff T E b)).obj V) := by
       have := ModuleCat.isZero_iff_subsingleton.mp
-        (Functor.isZero_rightDerivedPlus_of_neg E (T.obj (ModuleCat.of k k)) b hb)
+        (CategoryTheory.Functor.isZero_rightDerivedPlus_of_neg E (T.obj (ModuleCat.of k k)) b hb)
       exact ModuleCat.isZero_iff_subsingleton.mpr
         (inferInstanceAs (Subsingleton (V ⊗[k] coeff T E b)))
     exact ⟨⟨0, h₁.eq_of_src _ _,
-      (Functor.isZero_rightDerivedPlus_of_neg E (T.obj V) b hb).eq_of_src _ _⟩⟩
+      (CategoryTheory.Functor.isZero_rightDerivedPlus_of_neg E (T.obj V) b hb).eq_of_src _ _⟩⟩
   obtain ⟨b, rfl⟩ := Int.eq_ofNat_of_zero_le hb
   let J := Module.Free.ChooseBasisIndex k V
   have := hsum b J
@@ -495,9 +495,9 @@ end Coefficients
 section Iso
 
 variable (hlin : ∀ (b : ℤ) (c : k),
-  (E.rightDerivedPlus b).map (T.map (c • 𝟙 (ModuleCat.of k k))) = c • 𝟙 _)
+  ((CategoryTheory.Functor.rightDerivedPlus E b)).map (T.map (c • 𝟙 (ModuleCat.of k k))) = c • 𝟙 _)
   (hsum : ∀ (b : ℕ) (J : Type u),
-    PreservesColimitsOfShape (Finset (Discrete J)) (T ⋙ E.rightDerivedPlus (b : ℤ)))
+    PreservesColimitsOfShape (Finset (Discrete J)) (T ⋙ (CategoryTheory.Functor.rightDerivedPlus E (b : ℤ))))
 
 /-- The class of `v ∈ V = Hᵃ(V[-a])` is `v̂[-a]`. -/
 theorem homologyClass_single (a : ℤ) (V : ModuleCat.{u} k) (v : V) :

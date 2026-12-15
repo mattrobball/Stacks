@@ -32,7 +32,7 @@ open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Etale
 
 universe u r
 
-attribute [local instance] AlgebraicGeometry.Etale.isStableUnderComposition
+attribute [local instance] Stacks.AlgebraicGeometry.Etale.isStableUnderComposition
   AlgebraicGeometry.Etale.instIsMultiplicativeScheme
 
 namespace Stacks.EtaleCohomology

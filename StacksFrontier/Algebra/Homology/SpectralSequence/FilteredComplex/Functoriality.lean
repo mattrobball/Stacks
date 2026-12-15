@@ -19,9 +19,10 @@ homotopic through a homotopy compatible with the filtrations induce the same map
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
-open CategoryTheory Limits Opposite Subobject
+open _root_.CategoryTheory Limits Opposite Subobject
 
 namespace FilteredComplexSpectralSequence
 
@@ -32,7 +33,7 @@ variable {A : Type u} [Category.{v} A] [Abelian A]
 /-- If `P ≤ R` and `f` carries `R` into `Q`, then `P.arrow ≫ f` factors through `Q`. -/
 private lemma factors_arrow_comp_of_le {X Y : A} {P R : Subobject X} {Q : Subobject Y} (f : X ⟶ Y)
     (hP : P ≤ R) (hf : («exists» f).obj R ≤ Q) : Q.Factors (P.arrow ≫ f) :=
-  factors_arrow_comp_of_exists_le _ (((Subobject.exists _).monotone hP).trans hf)
+  CategoryTheory.Subobject.factors_arrow_comp_of_exists_le _ (((Subobject.exists _).monotone hP).trans hf)
 
 section Map
 
@@ -43,7 +44,7 @@ include hφ
 /-- The image under `φ` of `Z_r^{p,q}(K)` is contained in `Z_r^{p,q}(L)`. -/
 lemma exists_cycles_le_cycles_map (r p n : ℤ) :
     («exists» (φ.f n)).obj (cycles K FK r p n) ≤ cycles L FL r p n := by
-  rw [exists_le_iff_le_pullback, le_pullback_iff]
+  rw [CategoryTheory.Subobject.exists_le_iff_le_pullback, CategoryTheory.Subobject.le_pullback_iff]
   refine cycles_factors L FL _ (factors_arrow_comp_of_le _ (cycles_le_F K FK r p n) (hφ p n)) ?_
   rw [Category.assoc, φ.comm, ← Category.assoc, ← deltaCycles_arrow K FK r p n, Category.assoc]
   exact factors_of_factors_right _
@@ -52,11 +53,11 @@ lemma exists_cycles_le_cycles_map (r p n : ℤ) :
 /-- The image under `φ` of `D_r^{p,q}(K)` is contained in `D_r^{p,q}(L)`. -/
 lemma exists_boundaries_le_boundaries_map (r p n : ℤ) :
     («exists» (φ.f n)).obj (boundaries K FK r p n) ≤ boundaries L FL r p n := by
-  rw [exists_le_iff_le_pullback, boundaries]
+  rw [CategoryTheory.Subobject.exists_le_iff_le_pullback, boundaries]
   refine sup_le ?_ ?_
-  · rw [← exists_le_iff_le_pullback, boundaries]
+  · rw [← CategoryTheory.Subobject.exists_le_iff_le_pullback, boundaries]
     exact (exists_cycles_le_cycles_map φ hφ _ _ _).trans le_sup_left
-  · rw [← exists_le_iff_le_pullback, ← Subobject.exists_comp, ← φ.comm, Subobject.exists_comp,
+  · rw [← CategoryTheory.Subobject.exists_le_iff_le_pullback, ← Subobject.exists_comp, ← φ.comm, Subobject.exists_comp,
       boundaries]
     exact ((Subobject.exists _).monotone (exists_cycles_le_cycles_map φ hφ _ _ _)).trans
       le_sup_right
@@ -66,15 +67,15 @@ lemma exists_boundaries_le_boundaries_map (r p n : ℤ) :
 lemma exists_den_le_den_map (r p n : ℤ) :
     («exists» (φ.f n)).obj (boundaries K FK r p n ⊓ cycles K FK r p n) ≤
       boundaries L FL r p n ⊓ cycles L FL r p n :=
-  le_inf (((Subobject.exists _).monotone inf_le_left).trans
+  _root_.le_inf (((Subobject.exists _).monotone _root_.inf_le_left).trans
       (exists_boundaries_le_boundaries_map φ hφ r p n))
-    (((Subobject.exists _).monotone inf_le_right).trans (exists_cycles_le_cycles_map φ hφ r p n))
+    (((Subobject.exists _).monotone _root_.inf_le_right).trans (exists_cycles_le_cycles_map φ hφ r p n))
 
 /-- The map `Z_r^{p,q}(K) ⟶ Z_r^{p,q}(L)` induced by `φ`. -/
 noncomputable def cyclesMap (r p n : ℤ) :
     ((cycles K FK r p n : Subobject (K.X n)) : A) ⟶ ((cycles L FL r p n : Subobject (L.X n)) : A) :=
   factorThru _ ((cycles K FK r p n).arrow ≫ φ.f n)
-    (factors_arrow_comp_of_exists_le _ (exists_cycles_le_cycles_map φ hφ r p n))
+    (CategoryTheory.Subobject.factors_arrow_comp_of_exists_le _ (exists_cycles_le_cycles_map φ hφ r p n))
 
 /-- The map `cyclesMap φ hφ r p n` is the restriction of `φ.f n` to `Z_r^{p,q}`. -/
 @[reassoc (attr := simp)]
@@ -85,9 +86,9 @@ lemma cyclesMap_arrow (r p n : ℤ) :
 /-- The map `E_r^{p,q}(K) ⟶ E_r^{p,q}(L)` induced by `φ`. -/
 noncomputable def pageObjMap (r p n : ℤ) : pageObj K FK r p n ⟶ pageObj L FL r p n :=
   cokernel.desc _ (cyclesMap φ hφ r p n ≫ cokernel.π (den L FL r p n)) (by
-    rw [← Category.assoc, comp_cokernel_π_eq_zero_iff _ (den_arrow L FL r p n), Category.assoc,
+    rw [← Category.assoc, CategoryTheory.Subobject.comp_cokernel_π_eq_zero_iff _ (den_arrow L FL r p n), Category.assoc,
       cyclesMap_arrow, ← Category.assoc, den_arrow]
-    exact factors_arrow_comp_of_exists_le _ (exists_den_le_den_map φ hφ r p n))
+    exact CategoryTheory.Subobject.factors_arrow_comp_of_exists_le _ (exists_den_le_den_map φ hφ r p n))
 
 /-- The map `pageObjMap φ hφ r p n` is induced by `cyclesMap φ hφ r p n` on cokernels. -/
 @[reassoc (attr := simp)]
@@ -221,7 +222,7 @@ section Laws
 
 /-- The image of a subobject `P` of `X` under `𝟙 X` is contained in `P`. -/
 lemma exists_id_le (X : A) (P : Subobject X) : («exists» (𝟙 X)).obj P ≤ P := by
-  rw [exists_le_iff_le_pullback, pullback_id]
+  rw [CategoryTheory.Subobject.exists_le_iff_le_pullback, pullback_id]
 
 /-- The identity of `K` carries each `F^p K^n` into itself. -/
 lemma exists_id_f_le (p n : ℤ) : («exists» ((𝟙 K : K ⟶ K).f n)).obj (FK p n) ≤ FK p n := by
@@ -315,7 +316,7 @@ homotopy compatible with the filtrations induce the same maps on the pages `E_r`
 lemma pageObjMap_eq_of_homotopy {r : ℤ} (hr : 1 ≤ r) (p n : ℤ) :
     pageObjMap φ hφ r p n = pageObjMap ψ hψ r p n := by
   rw [← cancel_epi (cokernel.π (den K FK r p n)), π_pageObjMap, π_pageObjMap, ← sub_eq_zero,
-    ← Preadditive.sub_comp, comp_cokernel_π_eq_zero_iff _ (den_arrow L FL r p n),
+    ← Preadditive.sub_comp, CategoryTheory.Subobject.comp_cokernel_π_eq_zero_iff _ (den_arrow L FL r p n),
     Preadditive.sub_comp, cyclesMap_arrow, cyclesMap_arrow, ← Preadditive.comp_sub]
   set Z := cycles K FK r p n
   have hZ : Z ≤ FK p n := cycles_le_F K FK r p n
@@ -351,7 +352,7 @@ lemma pageObjMap_eq_of_homotopy {r : ℤ} (hr : 1 ≤ r) (p n : ℤ) :
       rw [Category.assoc, hom_comp_d_eq h (by ring), Preadditive.comp_sub]
       exact factors_sub' _ _ (hdiff _ _ _ hZ) (hδ p (by omega))
     rw [← Category.assoc, ← factorThru_arrow _ _ hg, Category.assoc]
-    exact factors_of_factors_right _ (factors_arrow_comp _ _)
+    exact factors_of_factors_right _ (CategoryTheory.Subobject.factors_arrow_comp _ _)
   refine (inf_factors _).2 ⟨?_, ?_⟩
   · rw [homotopy_sub h n, Preadditive.comp_add, boundaries]
     exact factors_add _ _ (sup_factors_of_factors_left h₁) (sup_factors_of_factors_right h₂)
@@ -373,6 +374,7 @@ end Homotopy
 end FilteredComplexSpectralSequence
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 open FilteredComplexSpectralSequence Subobject
 
@@ -407,30 +409,30 @@ theorem exists_iso_spectralSequence_page
       (Subobject.«exists» (K.X.d (n - 1) n)).obj (Z (r - 1) (p - r + 1) (n - 1))) :
     ∃ (e : ∀ (r p q n : ℤ) (hr : 0 ≤ r) (_ : n = p + q),
         ((spectralSequenceOf K F hF).page r hr).X (p, q) ≅
-        cokernel (Subobject.ofLE _ _ (inf_le_right : D r p n ⊓ Z r p n ≤ Z r p n)))
+        cokernel (Subobject.ofLE _ _ (_root_.inf_le_right : D r p n ⊓ Z r p n ≤ Z r p n)))
       (α : ∀ (p q n : ℤ), n = p + q → (((spectralSequenceOf K F hF).page 0 le_rfl).X (p, q) ≅
-        ((FilteredObject.gr p).obj K).X n)),
+        ((CategoryTheory.FilteredObject.gr p).obj K).X n)),
       (∀ (r p q n : ℤ) (hr : 0 ≤ r) (hn : n = p + q),
         ∃ δ : (Z r p n : A) ⟶ (Z r (p + r) (n + 1) : A),
           δ ≫ (Z r (p + r) (n + 1)).arrow = (Z r p n).arrow ≫ K.X.d n (n + 1) ∧
-          cokernel.π (Subobject.ofLE _ _ (inf_le_right : D r p n ⊓ Z r p n ≤ Z r p n)) ≫
+          cokernel.π (Subobject.ofLE _ _ (_root_.inf_le_right : D r p n ⊓ Z r p n ≤ Z r p n)) ≫
               (e r p q n hr hn).inv ≫
                   ((spectralSequenceOf K F hF).page r hr).d (p, q) (p + r, q - r + 1) =
-            δ ≫ cokernel.π (Subobject.ofLE _ _ (inf_le_right :
+            δ ≫ cokernel.π (Subobject.ofLE _ _ (_root_.inf_le_right :
                 D r (p + r) (n + 1) ⊓ Z r (p + r) (n + 1) ≤ Z r (p + r) (n + 1))) ≫
               (e r (p + r) (q - r + 1) (n + 1) hr (by omega)).inv) ∧
       (∀ (p q n : ℤ) (hn : n = p + q) (u : (Z 0 p n : A) ⟶ (K.filtration.obj (op p)).X n),
         u ≫ (K.filtration.ι.app (op p)).f n = (Z 0 p n).arrow →
-        cokernel.π (Subobject.ofLE _ _ (inf_le_right : D 0 p n ⊓ Z 0 p n ≤ Z 0 p n)) ≫
+        cokernel.π (Subobject.ofLE _ _ (_root_.inf_le_right : D 0 p n ⊓ Z 0 p n ≤ Z 0 p n)) ≫
             (e 0 p q n le_rfl hn).inv ≫ (α p q n hn).hom =
-          u ≫ (FilteredObject.grMapπ (FilteredObject.succHom p) K).f n) ∧
+          u ≫ (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom p) K).f n) ∧
       (∀ (p q n : ℤ) (hn : n = p + q),
         ((spectralSequenceOf K F hF).page 0 le_rfl).d (p, q) (p, q + 1) ≫
             (α p (q + 1) (n + 1) (by omega)).hom =
           (α p q n hn).hom ≫
-            ((FilteredObject.gr p).obj K).d n (n + 1)) ∧
+            ((CategoryTheory.FilteredObject.gr p).obj K).d n (n + 1)) ∧
       (∀ p q n : ℤ, n = p + q → Nonempty (((spectralSequenceOf K F hF).page 1).X (p, q) ≅
-        ((FilteredObject.gr p).obj K).homology n)) := by
+        ((CategoryTheory.FilteredObject.gr p).obj K).homology n)) := by
   have hZ' : Z = FilteredComplexSpectralSequence.cycles K.X F := by
     funext r p n; rw [hZ, FilteredComplexSpectralSequence.cycles]
   subst hZ'
@@ -523,3 +525,4 @@ lemma filteredSpectralSequenceMap_hom_eq_of_filteredHomotopic
 end FilteredMaps
 
 end CochainComplex
+end Stacks

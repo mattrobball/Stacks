@@ -41,6 +41,7 @@ from the bundle, i.e. that the structure really packages the definition.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe v u
@@ -91,3 +92,4 @@ theorem algebraicStructureType_properties (A : AlgebraicStructureType.{v, u}) :
         A.F.ReflectsIsomorphisms :=
   ⟨inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance⟩
 
+end Stacks

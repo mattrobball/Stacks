@@ -32,13 +32,14 @@ same comparison for `A` in any universe, obtained from
 * [Stacks Project, Tag 09LK](https://stacks.math.columbia.edu/tag/09LK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace DGCategory.RightModule
 
 universe w v
 
-open CategoryTheory CochainComplex
+open _root_.CategoryTheory _root_.CochainComplex
 
 variable (A : Type) [Category.{0} A] [Abelian A] [HasDerivedCategory.{v} A]
   (K : CochainComplex A ℤ) [HasDerivedCategory.{w} (ModuleCat.{0} ℤ)]
@@ -51,12 +52,13 @@ abelian-group-valued `Hom(K, -)` and the identification
 `CochainComplex.homDerivedLiftForgetIso` of that lift with `Hom(K, -)`; the only datum left is
 the unit `η` that steps 1 and 2 of the replacement proof produce. -/
 def derivedHomForgetUnitAtReflector
-    (η : homDerivedLift A K ⟶ DerivedCategory.Qh ⋙ Rt) :
+    (η : CochainComplex.homDerivedLift A K ⟶ DerivedCategory.Qh ⋙ Rt) :
     CochainComplex.homToDerivedCategoryForget A K ⟶
       DerivedCategory.Qh ⋙ Rt ⋙ endDerivedForget (CochainComplex.dgCategory A) K :=
   derivedHomForgetUnitOfLiftInterface A K (CochainComplex.dgCategory A) K Rt
-    (homDerivedLift A K) (homDerivedLiftForgetIso A K) η
+    (CochainComplex.homDerivedLift A K) (CochainComplex.homDerivedLiftForgetIso A K) η
 
 end DGCategory.RightModule
 
 end
+end Stacks

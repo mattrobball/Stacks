@@ -28,13 +28,15 @@ Tag 08R2.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u v
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-- **The cotangent complex vanishes along a tower whose two steps have vanishing cotangent
 complexes.** For ring maps `A → B → C`, the fundamental triangle of Proposition 08QX has first
@@ -66,3 +68,4 @@ theorem isZero_cotangentComplexDerived_henselization_localization (A : Type u) [
     (IsLocalRing.IsHenselization.isZero_cotangentComplexDerived_unconditional L)
 
 end CommAlgCat
+end Stacks

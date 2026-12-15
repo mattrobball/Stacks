@@ -84,14 +84,16 @@ proves and claims no tag for; what is added here is its reading on the sections 
   comparison is an input of.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u uu vv
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### An isomorphism of sheaves of rings is bijective on sections -/
 
@@ -107,7 +109,7 @@ private theorem bijective_app_of_isIso {Cc : Type uu} [Category.{vv} Cc]
     ringSheafHom_congr_app_apply (IsIso.inv_hom_id a) V
   exact ⟨Function.LeftInverse.injective hleft, fun y => ⟨_, hright y⟩⟩
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
 
 /-! ### The unit on the sections over a chart -/
@@ -227,7 +229,7 @@ theorem app_structureSharpRingInverseImage_ringUnit_app_eq_zero_iff_appTop
         (structureSharpRingInverseImage B S hS (subspaceInclusion B S hS X Z))).hom.app (op V)
         ((ringUnit (smallToposMorphismTypeU B S hS (subspaceInclusion B S hS X Z))
           (structureRingSheaf B S hS X)).hom.app (op V) x) = 0 ↔
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (Z.property.2.rep.snd V.obj.hom)).op).hom x = 0 := by
   refine (app_structureSharpRingInverseImage_ringUnit_app_eq_zero_iff B S hS Z (op V) x).trans ?_
   rw [definingIdealAt_eq_ker B S hS X Z V]
@@ -254,3 +256,4 @@ theorem app_structureSharpRingInverseImage_ringUnit_app_firstOrderConormalModule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

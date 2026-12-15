@@ -26,6 +26,7 @@ Continuation of `StacksFrontier/AlgebraicGeometry/Crystalline/BigSite/TrivialBas
   `...CechEnvelope.trivialCechDeRhamDoubleComplex` of the trivial thickenings of a cover.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -38,8 +39,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.TensorProduct
 
 universe w u
 
@@ -126,7 +127,7 @@ private theorem isScalarTower_restrict :
     ((restrictSheafOfModules N).val.obj (op ((openTrivialThickening T).obj W)))
   exact IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
 
-variable (hN : (restrictSheafOfModules N).IsQuasicoherentOnSite)
+variable (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite (restrictSheafOfModules N)))
 
 include hN in
 /-- **The sections of a crystal in quasi-coherent modules over the trivial thickening of an affine
@@ -182,7 +183,7 @@ quasi-coherent modules: for `D(g) ⊆ V` with `V` affine, `N(D(g)) = N(V)_g` by 
 and exterior powers and tensor products of localizations are localizations
 (`Crystalline.DeRhamPair.isLocalizedModule_tensorMap`). -/
 theorem isLocalizing_trivialColumnModule
-    (hN : (restrictSheafOfModules N).IsQuasicoherentOnSite) :
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite (restrictSheafOfModules N))) :
     AffineOpens.IsLocalizing (trivialColumnModule N a) := by
   rintro V hV g _ rfl hWV
   let := DeRhamPair.algebraOf (ringMap hWV)
@@ -292,7 +293,7 @@ include hU in
 at least the size of the cover**, for a crystal in quasi-coherent modules on a separated `X` over
 an affine base. -/
 theorem isZero_homology_trivialColumnPresheaf [IsAffine T.S.scheme]
-    (hN : (restrictSheafOfModules N).IsQuasicoherentOnSite) (r : ℕ) (hr : Nat.card ι ≤ r) :
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite (restrictSheafOfModules N))) (r : ℕ) (hr : Nat.card ι ≤ r) :
     IsZero (((Stacks.CechSite.FinalCover.complexFunctor U (ModuleCat.{u} Γ(T.S.scheme, ⊤))).obj
       (trivialColumnPresheaf N a)).homology r) :=
   IsZero.of_iso (AffineOpens.isZero_homology_presheafSections (sourceToBase T) U hU
@@ -326,7 +327,7 @@ theorem exists_subsingleton_term [IsAffine T.S.scheme] [LocallyOfFiniteType (sou
   have := exteriorPower.subsingleton_of_span_eq_top_of_card_lt v hv a (by simpa using ha)
   infer_instance
 
-variable (hN : (restrictSheafOfModules N).IsQuasicoherentOnSite)
+variable (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite (restrictSheafOfModules N)))
 
 include hN in
 /-- If the column vanishes on an affine open, it vanishes on its basic opens, being a
@@ -404,7 +405,7 @@ column vanishes on `W_j` above `d_j`, and then on the basic opens of the `W_j`; 
 is covered by opens which are basic both in it and in some `W_j`, and the column localizes. -/
 theorem exists_isZero_trivialColumnPresheaf [IsAffine T.S.scheme] [CompactSpace T.X]
     [LocallyOfFiniteType (sourceToBase T)]
-    (hN : (restrictSheafOfModules N).IsQuasicoherentOnSite) :
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite (restrictSheafOfModules N))) :
     ∃ D : ℕ, ∀ a, D < a → ∀ V : AffineOpens T.X,
       IsZero ((trivialColumnPresheaf N a).obj (op V)) := by
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover
@@ -428,7 +429,7 @@ theorem exists_isZero_trivialColumnPresheaf [IsAffine T.S.scheme] [CompactSpace 
 
 /-- **The column presheaf is the degree-`a` part of the presheaf of de Rham complexes of `N`**
 along the trivial thickenings of the affine opens, on the nose. -/
-theorem trivialColumnPresheaf_eq [IsAffine T.S.scheme] (hN : N.IsQuasicoherentOnSite) (a : ℕ) :
+theorem trivialColumnPresheaf_eq [IsAffine T.S.scheme] (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) (a : ℕ) :
     (trivialThickeningFunctor T).op ⋙ bigCrystalDeRhamPresheaf hN ⋙
         HomologicalComplex.eval _ _ a = trivialColumnPresheaf N a :=
   rfl
@@ -437,7 +438,7 @@ theorem trivialColumnPresheaf_eq [IsAffine T.S.scheme] (hN : N.IsQuasicoherentOn
 
 section DoubleComplex
 
-open AlgebraicTopology
+open _root_.AlgebraicTopology
 
 variable {ι : Type} [Finite ι] {U : ι → T.X.Opens} [∀ i, IsAffine (U i)]
 
@@ -449,7 +450,7 @@ degree-`a` column is the Čech complex of `trivialColumnPresheaf N a`
 theorem moduleFinite_homology_trivialCechDeRhamDoubleComplex_X [IsAffine T.S.scheme]
     [IsNoetherianRing Γ(T.S.scheme, ⊤)] [IsProper (sourceToBase T)] [T.X.IsSeparated]
     (hU : ∀ x, ∃ i, x ∈ U i) (hN : IsFiniteLocallyFreeQuasicoherentCrystal N)
-    (hN' : N.IsQuasicoherentOnSite) (a j : ℕ) :
+    (hN' : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) (a j : ℕ) :
     Module.Finite Γ(T.S.scheme, ⊤)
       (((alternatingCofaceMapComplex _).obj
         ((CechEnvelope.trivialCechDeRhamDoubleComplex U N hN').X a)).homology j) :=
@@ -462,7 +463,7 @@ de Rham degrees above some `D`**, for `X` quasi-compact and locally of finite ty
 base and `N` quasi-coherent (`exists_isZero_trivialColumnPresheaf`). -/
 theorem exists_isZero_trivialCechDeRhamDoubleComplex_X [IsAffine T.S.scheme] [CompactSpace T.X]
     [LocallyOfFiniteType (sourceToBase T)] [T.X.IsSeparated] (U : ι → T.X.Opens)
-    [∀ i, IsAffine (U i)] (hN : N.IsQuasicoherentOnSite) :
+    [∀ i, IsAffine (U i)] (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
     ∃ D : ℕ, ∀ a, D < a → IsZero ((CechEnvelope.trivialCechDeRhamDoubleComplex U N hN).X a) := by
   obtain ⟨D, hD⟩ := exists_isZero_trivialColumnPresheaf N
     (isQuasicoherentOnSite_restrictSheafOfModules hN)
@@ -472,3 +473,5 @@ theorem exists_isZero_trivialCechDeRhamDoubleComplex_X [IsAffine T.S.scheme] [Co
 end DoubleComplex
 
 end Crystalline.GlobalCrystallineSituation
+end
+end Stacks

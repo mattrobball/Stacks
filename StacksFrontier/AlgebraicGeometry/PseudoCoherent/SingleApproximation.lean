@@ -61,9 +61,10 @@ monomorphism `Z^p(𝒦) ⟶ 𝒦^p`, where both sides reduce to the given map by
 * [Stacks Project, Definition 20.46.4 (Tag 08CB)](https://stacks.math.columbia.edu/tag/08CB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 
 universe v u d
 
@@ -88,6 +89,7 @@ public theorem epi_homologyMap_of_epi_cyclesMap_comp_homologyπ {C : Type u} [Ca
 end CategoryTheory
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasZeroObject C]
 
@@ -136,8 +138,9 @@ public theorem epi_homologyMap_homFromSingleOfCycles (L : CochainComplex C ℤ) 
 end CochainComplex
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- **A complex with no cohomology above `p` which locally admits a map to its degree-`p` cycles
 from a direct summand of a finite free module, epimorphic onto the degree-`p` cohomology, is
@@ -185,3 +188,4 @@ public theorem isPseudoCoherentFrom_Q_of_local_epi_homologyπ
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

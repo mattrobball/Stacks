@@ -90,16 +90,16 @@ is a quasi-isomorphism on the Moore complexes indexed in cohomological degrees, 
 The reindexing along `ComplexShape.embeddingUpIntLE 0` changes no homology group
 (`HomologicalComplex.quasiIso_extendMap_iff`), so this is
 `AlgebraicTopology.quasiIso_alternatingFaceMapComplex_map_of_homotopyEquivalences_forget`. -/
-theorem quasiIso_alternatingFaceMapCochainComplex_map_of_homotopyEquivalences_forget
+theorem _root_.Stacks.AlgebraicTopology.quasiIso_alternatingFaceMapCochainComplex_map_of_homotopyEquivalences_forget
     {X Y : SimplicialObject AddCommGrpCat.{u}} (f : X ⟶ Y)
-    (hf : SimplicialObject.homotopyEquivalences (Type u)
+    (hf : Stacks.CategoryTheory.SimplicialObject.homotopyEquivalences (Type u)
       (Functor.whiskerRight f (forget AddCommGrpCat.{u}))) :
-    QuasiIso ((alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map f) := by
-  have h : QuasiIso ((alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map f) ↔
+    QuasiIso ((Stacks.AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map f) := by
+  have h : QuasiIso ((Stacks.AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map f) ↔
       QuasiIso ((alternatingFaceMapComplex AddCommGrpCat.{u}).map f) :=
     HomologicalComplex.quasiIso_extendMap_iff
       ((alternatingFaceMapComplex AddCommGrpCat.{u}).map f) (ComplexShape.embeddingUpIntLE (0 : ℤ))
-  exact h.2 (quasiIso_alternatingFaceMapComplex_map_of_homotopyEquivalences_forget f hf)
+  exact h.2 (Stacks.AlgebraicTopology.quasiIso_alternatingFaceMapComplex_map_of_homotopyEquivalences_forget f hf)
 
 end AlgebraicTopology
 
@@ -137,9 +137,9 @@ variable {C : Type u} [SmallCategory C] (J : GrothendieckTopology C)
 a homotopy equivalence. -/
 private theorem homotopyEquivalences_of_eq_iso_comp_iso {A : Type*} [Category* A]
     {X Y X' Y' : SimplicialObject A} (e : X' ≅ X) {a : X ⟶ Y} (e' : Y ≅ Y')
-    (ha : SimplicialObject.homotopyEquivalences A a) {g : X' ⟶ Y'}
-    (hg : g = e.hom ≫ a ≫ e'.hom) : SimplicialObject.homotopyEquivalences A g :=
-  hg ▸ SimplicialObject.homotopyEquivalences_iso_comp_iso e a e' ha
+    (ha : CategoryTheory.SimplicialObject.homotopyEquivalences A a) {g : X' ⟶ Y'}
+    (hg : g = e.hom ≫ a ≫ e'.hom) : CategoryTheory.SimplicialObject.homotopyEquivalences A g :=
+  hg ▸ CategoryTheory.SimplicialObject.homotopyEquivalences_iso_comp_iso e a e' ha
 
 /-! ### Reading the question about `s(-)` as one about sections over each object -/
 
@@ -151,8 +151,8 @@ question is one about each object of `C` separately
 (`Stacks.SimplicialModules.quasiIso_mooreAbPresheafCochain_map_of_forall_whiskerLeft`), and over
 an object it is [Stacks, Tag 08P2]. -/
 theorem quasiIso_mooreAbSheafCochain_unitMap_of_forall_homotopyEquivalences
-    (h : ∀ V : C, SimplicialObject.homotopyEquivalences (Type u)
-      (Functor.whiskerRight (Functor.whiskerLeft (Functor.prodSectionFst V).op θ)
+    (h : ∀ V : C, CategoryTheory.SimplicialObject.homotopyEquivalences (Type u)
+      (Functor.whiskerRight (Functor.whiskerLeft (CategoryTheory.Functor.prodSectionFst V).op θ)
         (forget CommRingCat.{u}))) :
     QuasiIso ((mooreAbSheafCochain J).map (unitMap'.{u, u} θ)) :=
   quasiIso_mapHomologicalComplex_presheafToSheaf J _
@@ -167,20 +167,20 @@ commutative rings to the slice `Δ × {V}` gives the simplicial sheaf's sections
 are `n ↦ A_n(V)`; the two differ only in that the uncurried presheaf inserts the identity
 restriction map of the `C` direction, so the comparison is the identity in each degree. -/
 def associatedCommRingPresheafSliceIso (A : SimplicialObject (Sheaf J CommRingCat.{u})) (V : C) :
-    (Functor.prodSectionFst V).op ⋙ associatedCommRingPresheaf J A ≅
+    (CategoryTheory.Functor.prodSectionFst V).op ⋙ associatedCommRingPresheaf J A ≅
       A ⋙ sheafToPresheaf J CommRingCat.{u} ⋙
         (evaluation Cᵒᵖ CommRingCat.{u}).obj (op V) where
   hom :=
     { app := fun _ => 𝟙 _
       naturality := by
         intro X Y g
-        dsimp [associatedCommRingPresheaf, Functor.prodSectionFst]
+        dsimp [associatedCommRingPresheaf, CategoryTheory.Functor.prodSectionFst]
         simp }
   inv :=
     { app := fun _ => 𝟙 _
       naturality := by
         intro X Y g
-        dsimp [associatedCommRingPresheaf, Functor.prodSectionFst]
+        dsimp [associatedCommRingPresheaf, CategoryTheory.Functor.prodSectionFst]
         simp }
 
 /-- The comparison `Stacks.SimplicialModules.associatedCommRingPresheafSliceIso` is natural in the
@@ -188,7 +188,7 @@ simplicial sheaf of commutative rings. Both sides are the sections of the homomo
 in each simplicial degree. -/
 theorem whiskerRight_whiskerLeft_simplicialCommRingSheafMap_hom
     {A A' : SimplicialObject (Sheaf J CommRingCat.{u})} (τ : A ⟶ A') (V : C) :
-    Functor.whiskerRight (Functor.whiskerLeft (Functor.prodSectionFst V).op
+    Functor.whiskerRight (Functor.whiskerLeft (CategoryTheory.Functor.prodSectionFst V).op
           (simplicialCommRingSheafMap J τ).hom) (forget CommRingCat.{u}) =
       (Functor.isoWhiskerRight (associatedCommRingPresheafSliceIso J A V)
           (forget CommRingCat.{u})).hom ≫
@@ -206,7 +206,7 @@ of `C` are a homotopy equivalence of simplicial sets is a quasi-isomorphism on t
 read through `Stacks.SimplicialModules.associatedCommRingPresheafSliceIso`. -/
 theorem quasiIso_mooreAbSheafCochain_unitMap_simplicialCommRingSheafMap
     {A A' : SimplicialObject (Sheaf J CommRingCat.{u})} (τ : A ⟶ A')
-    (h : ∀ V : C, SimplicialObject.homotopyEquivalences (Type u)
+    (h : ∀ V : C, CategoryTheory.SimplicialObject.homotopyEquivalences (Type u)
       (Functor.whiskerRight τ ((sheafSections J CommRingCat.{u}).obj (op V) ⋙
         forget CommRingCat.{u}))) :
     QuasiIso ((mooreAbSheafCochain J).map (unitMap' (simplicialCommRingSheafMap J τ).hom)) := by
@@ -237,64 +237,64 @@ The homotopy inverse in degree `n` is the `(n + 1)`-fold inclusion of the variab
 `b ↦ [⋯[b]⋯]`, which is a map of sheaves of sets and not a homomorphism of sheaves of rings; a
 simplicial homotopy in sheaves of sets is a diagram of morphisms, so it survives evaluation
 at `V`. -/
-theorem homotopyEquivalences_standardResolution_hom_sections (V : C) :
-    SimplicialObject.homotopyEquivalences (Type u)
-      (Functor.whiskerRight (standardResolution.{u, u, u} J f).hom
+theorem _root_.Stacks.CategoryTheory.Sheaf.homotopyEquivalences_standardResolution_hom_sections (V : C) :
+    Stacks.CategoryTheory.SimplicialObject.homotopyEquivalences (Type u)
+      (Functor.whiskerRight (Stacks.CategoryTheory.Sheaf.standardResolution.{u, u, u} J f).hom
         (Under.forget A ⋙ (sheafSections J CommRingCat.{u}).obj (op V) ⋙
           forget CommRingCat.{u})) := by
   classical
-  have hND := CategoryTheory.Adjunction.exists_homotopyInverse_whiskered_standardResolution
-    (freeAlgebraSheafAdjunction.{u, u, u} J A)
-    (fun n => ((freeAlgebraSheafAdjunction.{u, u, u} J A).toComonad : Under A ⥤ Under A).iterate n)
+  have hND := Stacks.CategoryTheory.Adjunction.exists_homotopyInverse_whiskered_standardResolution
+    (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafAdjunction.{u, u, u} J A)
+    (fun n => (Stacks.CategoryTheory.Functor.iterate ((Stacks.CategoryTheory.Sheaf.freeAlgebraSheafAdjunction.{u, u, u} J A).toComonad : Under A ⥤ Under A) n))
     (fun _ => rfl)
-    (fun n j => Godement.face (freeAlgebraSheafAdjunction.{u, u, u} J A).toComonad.ε n j)
-    (fun n j => Godement.degeneracy (freeAlgebraSheafAdjunction.{u, u, u} J A).toComonad.δ n j)
+    (fun n j => Stacks.CategoryTheory.Godement.face (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafAdjunction.{u, u, u} J A).toComonad.ε n j)
+    (fun n j => Stacks.CategoryTheory.Godement.degeneracy (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafAdjunction.{u, u, u} J A).toComonad.δ n j)
     rfl
     (fun n =>
-      (Godement.Prep.face_zero
-        (freeAlgebraSheafAdjunction.{u, u, u} J A).toComonad.ε n).trans
+      (Stacks.CategoryTheory.Godement.Prep.face_zero
+        (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafAdjunction.{u, u, u} J A).toComonad.ε n).trans
           (Category.id_comp _).symm)
     (fun n j =>
-      (Godement.Prep.face_succ
-        (freeAlgebraSheafAdjunction.{u, u, u} J A).toComonad.ε n j).trans (by simp))
+      (Stacks.CategoryTheory.Godement.Prep.face_succ
+        (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafAdjunction.{u, u, u} J A).toComonad.ε n j).trans (by simp))
     (fun n =>
-      (Godement.Prep.degeneracy_zero
-        (freeAlgebraSheafAdjunction.{u, u, u} J A).toComonad.δ n).trans
-      (CommAlgCat.eq_id_comp_comp_whiskerRight_id'
-        (K := ((freeAlgebraSheafAdjunction.{u, u, u} J A).toComonad :
-          Under A ⥤ Under A).iterate (n + 1))
-        ((freeAlgebraSheafAdjunction.{u, u, u} J A).toComonad : Under A ⥤ Under A)
+      (Stacks.CategoryTheory.Godement.Prep.degeneracy_zero
+        (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafAdjunction.{u, u, u} J A).toComonad.δ n).trans
+      (Stacks.CommAlgCat.eq_id_comp_comp_whiskerRight_id'
+        (K := (Stacks.CategoryTheory.Functor.iterate ((Stacks.CategoryTheory.Sheaf.freeAlgebraSheafAdjunction.{u, u, u} J A).toComonad :
+          Under A ⥤ Under A) (n + 1)))
+        ((Stacks.CategoryTheory.Sheaf.freeAlgebraSheafAdjunction.{u, u, u} J A).toComonad : Under A ⥤ Under A)
         (Functor.whiskerLeft
-          (((freeAlgebraSheafAdjunction.{u, u, u} J A).toComonad :
-            Under A ⥤ Under A).iterate n)
-          (freeAlgebraSheafAdjunction.{u, u, u} J A).toComonad.δ)))
+          ((Stacks.CategoryTheory.Functor.iterate ((Stacks.CategoryTheory.Sheaf.freeAlgebraSheafAdjunction.{u, u, u} J A).toComonad :
+            Under A ⥤ Under A) n))
+          (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafAdjunction.{u, u, u} J A).toComonad.δ)))
     (fun n j =>
-      (Godement.Prep.degeneracy_succ
-        (freeAlgebraSheafAdjunction.{u, u, u} J A).toComonad.δ n j).trans (by simp))
-    (standardResolutionFunctor.{u, u, u} J A)
-    (standardResolutionFunctor_obj.{u, u, u} J A)
-    (standardResolutionFunctor_point.{u, u, u} J A)
-    (fun n j => standardResolutionFunctor_face.{u, u, u} J A n j)
-    (fun n j => standardResolutionFunctor_degeneracy.{u, u, u} J A n j)
-    (standardResolutionFunctor_augmentation.{u, u, u} J A)
-    (Functor.whiskerRight (standardResolutionFunctor.{u, u, u} J A).hom
+      (Stacks.CategoryTheory.Godement.Prep.degeneracy_succ
+        (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafAdjunction.{u, u, u} J A).toComonad.δ n j).trans (by simp))
+    (Stacks.CategoryTheory.Sheaf.standardResolutionFunctor.{u, u, u} J A)
+    (Stacks.CategoryTheory.Sheaf.standardResolutionFunctor_obj.{u, u, u} J A)
+    (Stacks.CategoryTheory.Sheaf.standardResolutionFunctor_point.{u, u, u} J A)
+    (fun n j => Stacks.CategoryTheory.Sheaf.standardResolutionFunctor_face.{u, u, u} J A n j)
+    (fun n j => Stacks.CategoryTheory.Sheaf.standardResolutionFunctor_degeneracy.{u, u, u} J A n j)
+    (Stacks.CategoryTheory.Sheaf.standardResolutionFunctor_augmentation.{u, u, u} J A)
+    (Functor.whiskerRight (Stacks.CategoryTheory.Sheaf.standardResolutionFunctor.{u, u, u} J A).hom
       ((Functor.whiskeringRight _ _ _).obj
-        (forgetAlgebraSheaf.{u, u, u} J A)))
+        (Stacks.CategoryTheory.Sheaf.forgetAlgebraSheaf.{u, u, u} J A)))
     (fun _ => rfl)
-    (Functor.whiskerRight (standardResolutionFunctor.{u, u, u} J A).hom
+    (Functor.whiskerRight (Stacks.CategoryTheory.Sheaf.standardResolutionFunctor.{u, u, u} J A).hom
       ((Functor.whiskeringLeft _ _ _).obj
-        (freeAlgebraSheaf.{u, u, u} J A)))
+        (Stacks.CategoryTheory.Sheaf.freeAlgebraSheaf.{u, u, u} J A)))
     (fun _ => rfl)
-  have ha : SimplicialObject.homotopyEquivalences (Under A ⥤ Sheaf J (Type u))
-      (Functor.whiskerRight (standardResolutionFunctor.{u, u, u} J A).hom
+  have ha : Stacks.CategoryTheory.SimplicialObject.homotopyEquivalences (Under A ⥤ Sheaf J (Type u))
+      (Functor.whiskerRight (Stacks.CategoryTheory.Sheaf.standardResolutionFunctor.{u, u, u} J A).hom
         ((Functor.whiskeringRight _ _ _).obj
-          (forgetAlgebraSheaf.{u, u, u} J A))) :=
+          (Stacks.CategoryTheory.Sheaf.forgetAlgebraSheaf.{u, u, u} J A))) :=
     ⟨hND.1.choose, hND.1.choose_spec.1, hND.1.choose_spec.2⟩
-  have hEval := SimplicialObject.homotopyEquivalences_whiskering_map
+  have hEval := Stacks.CategoryTheory.SimplicialObject.homotopyEquivalences_whiskering_map
     ((evaluation (Under A) (Sheaf J (Type u))).obj (Under.mk f) ⋙
       sheafToPresheaf J (Type u) ⋙ (evaluation Cᵒᵖ (Type u)).obj (op V)) ha
-  have hB : (standardResolutionFunctor.{u, u, u} J A).right.obj (Under.mk f) = Under.mk f :=
-    Functor.congr_obj (standardResolutionFunctor_point.{u, u, u} J A) (Under.mk f)
+  have hB : (Stacks.CategoryTheory.Sheaf.standardResolutionFunctor.{u, u, u} J A).right.obj (Under.mk f) = Under.mk f :=
+    Functor.congr_obj (Stacks.CategoryTheory.Sheaf.standardResolutionFunctor_point.{u, u, u} J A) (Under.mk f)
   exact homotopyEquivalences_of_eq_iso_comp_iso (Iso.refl _)
     ((SimplicialObject.const (Type u)).mapIso
       ((Under.forget A ⋙ (sheafSections J CommRingCat.{u}).obj (op V) ⋙
@@ -306,25 +306,25 @@ simplicial sets.** This is
 `CategoryTheory.Sheaf.homotopyEquivalences_standardResolution_hom_sections`, the two differing
 only by the identification `(const ℬ) ⋙ Under.forget 𝒜 ≅ const (Under.forget 𝒜 ℬ)` which
 `CategoryTheory.Sheaf.resolutionCommAugmentation` composes with. -/
-theorem homotopyEquivalences_resolutionCommAugmentation_sections (V : C) :
-    SimplicialObject.homotopyEquivalences (Type u)
-      (Functor.whiskerRight (resolutionCommAugmentation J f)
+theorem _root_.Stacks.CategoryTheory.Sheaf.homotopyEquivalences_resolutionCommAugmentation_sections (V : C) :
+    Stacks.CategoryTheory.SimplicialObject.homotopyEquivalences (Type u)
+      (Functor.whiskerRight (Stacks.CategoryTheory.Sheaf.resolutionCommAugmentation J f)
         ((sheafSections J CommRingCat.{u}).obj (op V) ⋙ forget CommRingCat.{u})) := by
   exact homotopyEquivalences_of_eq_iso_comp_iso (Iso.refl _)
     (Functor.isoWhiskerRight (Functor.constComp SimplexCategoryᵒᵖ (Under.mk f) (Under.forget A))
       ((sheafSections J CommRingCat.{u}).obj (op V) ⋙ forget CommRingCat.{u}))
-    (homotopyEquivalences_standardResolution_hom_sections J f V) (by ext n x; rfl)
+    (Stacks.CategoryTheory.Sheaf.homotopyEquivalences_standardResolution_hom_sections J f V) (by ext n x; rfl)
 
 /-! ### The augmentation on the simplicial site is a quasi-isomorphism of Moore complexes -/
 
 /-- **`s(𝒫) ⟶ s(ℬ_•)` is a quasi-isomorphism**, where `𝒫` is the sheaf of commutative rings on
 `Δ × C` of the standard resolution of `ℬ` over `𝒜` and `ℬ_•` the one of the constant simplicial
 sheaf `ℬ`. -/
-theorem quasiIso_mooreAbSheafCochain_unitMap_simplicialCommRingSheafMap_resolution :
+theorem _root_.Stacks.CategoryTheory.Sheaf.quasiIso_mooreAbSheafCochain_unitMap_simplicialCommRingSheafMap_resolution :
     QuasiIso ((mooreAbSheafCochain J).map (unitMap'
-      (simplicialCommRingSheafMap J (resolutionCommAugmentation J f)).hom)) :=
+      (simplicialCommRingSheafMap J (Stacks.CategoryTheory.Sheaf.resolutionCommAugmentation J f)).hom)) :=
   quasiIso_mooreAbSheafCochain_unitMap_simplicialCommRingSheafMap J _
-    (homotopyEquivalences_resolutionCommAugmentation_sections J f)
+    (Stacks.CategoryTheory.Sheaf.homotopyEquivalences_resolutionCommAugmentation_sections J f)
 
 /-- **The parenthetical of §92.19: `𝒫_• ⟶ ℬ` is a resolution.** The augmentation of the standard
 resolution, read as the homomorphism `𝒫 ⟶ π^{-1}ℬ` of sheaves of commutative rings on `Δ × C`
@@ -340,16 +340,16 @@ The sheaf of commutative rings on `Δ × C` of the constant simplicial sheaf `�
 (`Stacks.SimplicialModules.constantSimplicialCommRingIso`), an isomorphism, so this is
 `CategoryTheory.Sheaf`'s
 `quasiIso_mooreAbSheafCochain_unitMap_simplicialCommRingSheafMap_resolution`. -/
-theorem quasiIso_mooreAbSheafCochain_unitMap_augmentationCommRingMap :
+theorem _root_.Stacks.CategoryTheory.Sheaf.quasiIso_mooreAbSheafCochain_unitMap_augmentationCommRingMap :
     QuasiIso ((mooreAbSheafCochain J).map (unitMap'
-      (augmentationCommRingMap J (resolutionCommAugmentation J f)).hom)) := by
-  have hcomp : (augmentationCommRingMap J (resolutionCommAugmentation J f)).hom =
-      (simplicialCommRingSheafMap J (resolutionCommAugmentation J f)).hom ≫
+      (augmentationCommRingMap J (Stacks.CategoryTheory.Sheaf.resolutionCommAugmentation J f)).hom)) := by
+  have hcomp : (augmentationCommRingMap J (Stacks.CategoryTheory.Sheaf.resolutionCommAugmentation J f)).hom =
+      (simplicialCommRingSheafMap J (Stacks.CategoryTheory.Sheaf.resolutionCommAugmentation J f)).hom ≫
         (constantSimplicialCommRingIso J B).hom.hom := rfl
   have : IsIso ((constantSimplicialCommRingIso J B).hom.hom) :=
     inferInstanceAs (IsIso ((sheafToPresheaf (Stacks.SimplicialModules.projectionTopology C J)
       CommRingCat.{u}).map (constantSimplicialCommRingIso J B).hom))
-  have := quasiIso_mooreAbSheafCochain_unitMap_simplicialCommRingSheafMap_resolution J f
+  have := Stacks.CategoryTheory.Sheaf.quasiIso_mooreAbSheafCochain_unitMap_simplicialCommRingSheafMap_resolution J f
   rw [hcomp, unitMap_comp, Functor.map_comp]
   exact quasiIso_comp _ _
 
@@ -360,17 +360,17 @@ This is `Stacks.SimplicialModules.quasiIso_mooreSheafBaseChange_app_of_flat` wit
 `hθ` filled by
 `CategoryTheory.Sheaf.quasiIso_mooreAbSheafCochain_unitMap_augmentationCommRingMap`, which is
 what the prose of §92.19 means by "here we use that `𝒫_• ⟶ 𝒜` is a resolution". -/
-theorem quasiIso_mooreSheafBaseChange_app_augmentationCommRingMap_of_flat
+theorem _root_.Stacks.CategoryTheory.Sheaf.quasiIso_mooreSheafBaseChange_app_augmentationCommRingMap_of_flat
     (F : PresheafOfModules.{u}
-      (Stacks.ringPresheaf (associatedCommRingPresheaf J (resolutionCommRing J f))))
+      (Stacks.ringPresheaf (associatedCommRingPresheaf J (Stacks.CategoryTheory.Sheaf.resolutionCommRing J f))))
     (hF : ∀ X : (SimplexCategory × C)ᵒᵖ,
       Module.Flat
         ↥((Stacks.ringPresheaf
-          (associatedCommRingPresheaf J (resolutionCommRing J f))).obj X) ↥(F.obj X)) :
+          (associatedCommRingPresheaf J (Stacks.CategoryTheory.Sheaf.resolutionCommRing J f))).obj X) ↥(F.obj X)) :
     QuasiIso ((Stacks.SimplicialModules.mooreSheafBaseChange J
-      (augmentationCommRingMap J (resolutionCommAugmentation J f)).hom).app F) :=
+      (augmentationCommRingMap J (Stacks.CategoryTheory.Sheaf.resolutionCommAugmentation J f)).hom).app F) :=
   Stacks.SimplicialModules.quasiIso_mooreSheafBaseChange_app_of_flat J _ F hF
-    (quasiIso_mooreAbSheafCochain_unitMap_augmentationCommRingMap J f)
+    (Stacks.CategoryTheory.Sheaf.quasiIso_mooreAbSheafCochain_unitMap_augmentationCommRingMap J f)
 
 end CategoryTheory.Sheaf
 

@@ -115,8 +115,8 @@ variable [IsClosedImmersion i]
 /-- Every point of the exceptional divisor `X' ×_X Z` of the blowing up along a regular closed
 immersion has an open neighbourhood smooth over the centre `Z`. -/
 theorem exists_mem_opens_smooth_pullbackSnd_blowUpToBase (hi : IsRegularImmersion i)
-    (x : (pullback (blowUpToBase i.ker) i : Scheme.{u})) :
-    ∃ W : (pullback (blowUpToBase i.ker) i : Scheme.{u}).Opens,
+    (x : (Limits.pullback (blowUpToBase i.ker) i : Scheme.{u})) :
+    ∃ W : (Limits.pullback (blowUpToBase i.ker) i : Scheme.{u}).Opens,
       x ∈ W ∧ Smooth (W.ι ≫ pullback.snd (blowUpToBase i.ker) i) := by
   set x' := (pullback.fst (blowUpToBase i.ker) i).base x
   obtain ⟨U, hsU, r, f, hker, hf⟩ :=
@@ -176,7 +176,7 @@ it is the inclusion of the exceptional divisor, an effective Cartier divisor (St
 effective Cartier divisor is a regular immersion. -/
 theorem isRegularImmersion_pullbackFst_blowUpToBase :
     IsRegularImmersion (pullback.fst (blowUpToBase i.ker) i) := by
-  let e₁ : pullback (blowUpToBase i.ker) i ≅ pullback (blowUpToBase i.ker) i.imageι :=
+  let e₁ : Limits.pullback (blowUpToBase i.ker) i ≅ Limits.pullback (blowUpToBase i.ker) i.imageι :=
     asIso (pullback.map (blowUpToBase i.ker) i (blowUpToBase i.ker) i.imageι (𝟙 _) i.toImage (𝟙 _)
       (by simp) (by simp))
   have he : e₁.hom ≫ (i.ker.comapIso (blowUpToBase i.ker)).inv ≫

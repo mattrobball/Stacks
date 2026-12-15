@@ -83,9 +83,10 @@ agree on the nose.
 * [Stacks Project, Tag 01F4](https://stacks.math.columbia.edu/tag/01F4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -120,7 +121,7 @@ instance isQuasicoherent_tensorSheafFunctor_obj {R : CommRingCat.{u}} {X : Schem
 the fibre product `T ×_S W`, as it is for a module on the source of the projection `W_T → W`. -/
 instance isQuasicoherent_tensorSheafFunctor_obj_pullback {S W : Scheme.{u}} {A : CommRingCat.{u}}
     (t : Spec A ⟶ S) (q : W ⟶ S) (𝓕 : W.Modules) [𝓕.IsQuasicoherent] (M : ModuleCat.{u} A) :
-    SheafOfModules.IsQuasicoherent (R := (pullback (Over.mk t).hom q).ringCatSheaf)
+    SheafOfModules.IsQuasicoherent (R := (Limits.pullback (Over.mk t).hom q).ringCatSheaf)
       ((tensorSheafFunctor (topProj t q) (topSheaf t q 𝓕)).obj M) :=
   isQuasicoherent_tensorSheafFunctor_obj _ _ M
 
@@ -138,7 +139,7 @@ instance additive_tensorSheafFunctor_specOf' {R : Type u} [CommRing R] {X : Sche
 
 end Instances
 
-variable {Λ : Type u} [CommRing Λ] (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of Λ)))
+variable {Λ : Type u} [CommRing Λ] (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of Λ)))
   {W : Scheme.{u}} (g : W ⟶ Spec (.of Λ)) (F : W.Modules) [F.IsQuasicoherent]
 
 /-! ### The comparison with the cohomology of `W` -/
@@ -176,7 +177,7 @@ def wComparisonApp (n : ℕ) (M : ModuleCat.{u} A) :
         ((tensorSheafFunctor (topProj t g) (topSheaf t g F)).obj M) ≅
       ((abCohomology g).functor n).obj
         ((tensorSheafFunctor g F).obj ((ModuleCat.restrictScalars (Spec.preimage t).hom).obj M)) :=
-  (DeltaFunctor.isoApp (spellingIso (topProj t g) (pullback.snd (Over.mk t).hom g ≫ g)) n).app
+  (CategoryTheory.DeltaFunctor.isoApp (spellingIso (topProj t g) (pullback.snd (Over.mk t).hom g ≫ g)) n).app
       ((tensorSheafFunctor (topProj t g) (topSheaf t g F)).obj M) ≪≫
     (edgeIso (pullback.snd (Over.mk t).hom g) g
       ((tensorSheafFunctor (topProj t g) (topSheaf t g F)).obj M) n).symm ≪≫
@@ -297,15 +298,15 @@ theorem thickeningIso_hom_app_comp_spellingIso_hom_app {R R' R₀ R₀' : CommRi
       ((spellingIso π σ).hom.app n).app ((modulesPushforward i).obj G) ≫
         ((thickeningIso σ i σ₀).hom.app n).app G := by
   have key : (thickeningIso π i π₀).hom ≫ (spellingIso π₀ σ₀).hom =
-      DeltaFunctor.precompHom (modulesPushforward i) (spellingIso π σ).hom ≫
+      CategoryTheory.DeltaFunctor.precompHom (modulesPushforward i) (spellingIso π σ).hom ≫
         (thickeningIso σ i σ₀).hom := by
-    refine DeltaFunctor.IsUniversal.hom_ext_zero _ ?_
-    rw [DeltaFunctor.comp_app, DeltaFunctor.comp_app
-      (DeltaFunctor.precompHom (modulesPushforward i) (spellingIso π σ).hom)
+    refine CategoryTheory.DeltaFunctor.IsUniversal.hom_ext_zero _ ?_
+    rw [CategoryTheory.DeltaFunctor.comp_app, CategoryTheory.DeltaFunctor.comp_app
+      (CategoryTheory.DeltaFunctor.precompHom (modulesPushforward i) (spellingIso π σ).hom)
       (thickeningIso σ i σ₀).hom]
     ext G : 2
     simp only [thickeningIso_hom_app_zero, spellingIso_hom_app_zero,
-      DeltaFunctor.precompHom_app, NatTrans.comp_app, thickeningZeroIso_hom_app]
+      CategoryTheory.DeltaFunctor.precompHom_app, NatTrans.comp_app, thickeningZeroIso_hom_app]
     change _ = ((abCohomologyZeroIso π).hom.app ((modulesPushforward i).obj G) ≫
         (abCohomologyZeroIso σ).inv.app ((modulesPushforward i).obj G)) ≫
       (thickeningZeroIso σ i σ₀).hom.app G
@@ -387,7 +388,7 @@ theorem wComparison_thickening (n : ℕ) (M : ModuleCat.{u} A) :
           (preimage_hom_eq_comp α φ hα) M).inv) := by
   rw [wComparison_hom_app, wComparisonApp_hom, wComparison_hom_app, wComparisonApp_hom]
   exact wComparison_thickening_aux ((abCohomology g).functor n)
-    (thickeningIso_hom_app_comp_spellingIso_hom_app (X := pullback (Over.mk t₁).hom g)
+    (thickeningIso_hom_app_comp_spellingIso_hom_app (X := Limits.pullback (Over.mk t₁).hom g)
       (topProj t₁ g) (pullback.snd (Over.mk t₁).hom g ≫ g) (baseChangeMap g α) (topProj t g)
       (pullback.snd (Over.mk t).hom g ≫ g) n
       ((tensorSheafFunctor (topProj t g) (topSheaf t g F)).obj M))
@@ -438,7 +439,7 @@ variable {R : Type u} [CommRing R] (t : Spec (.of R) ⟶ Spec (.of Λ))
 /-- **`p_*(𝓕_A ⊗_A K) ≅ 𝓕 ⊗_Λ K` for a short complex `K` of `A`-modules**: `tensorBaseChangeIso`
 termwise. -/
 def tensorBaseChangeShortComplexIso (K : ShortComplex (ModuleCat.{u} R)) :
-    ShortComplex.map (C := SheafOfModules.{u} (pullback (Over.mk t).hom g).ringCatSheaf)
+    ShortComplex.map (C := SheafOfModules.{u} (Limits.pullback (Over.mk t).hom g).ringCatSheaf)
         ((K : ShortComplex (ModuleCat.{u} (CommRingCat.of R))).map
             (tensorSheafFunctor (topProj t g) (topSheaf t g F)) :
           ShortComplex (SheafOfModules.{u} (topScheme t g).ringCatSheaf))
@@ -453,7 +454,7 @@ def tensorBaseChangeShortComplexIso (K : ShortComplex (ModuleCat.{u} R)) :
 theorem shortExact_map_modulesPushforward
     (hF : AlgebraicGeometry.IsFlatOver g.toLRSHom.toShHom F) {K : ShortComplex (ModuleCat.{u} R)}
     (hK : K.ShortExact) :
-    (ShortComplex.map (C := SheafOfModules.{u} (pullback (Over.mk t).hom g).ringCatSheaf)
+    (ShortComplex.map (C := SheafOfModules.{u} (Limits.pullback (Over.mk t).hom g).ringCatSheaf)
         ((K : ShortComplex (ModuleCat.{u} (CommRingCat.of R))).map
             (tensorSheafFunctor (topProj t g) (topSheaf t g F)) :
           ShortComplex (SheafOfModules.{u} (topScheme t g).ringCatSheaf))
@@ -533,7 +534,7 @@ section Obstruction
 abbrev affineObjectSection
     (P : AffineObject B (Spec (.of Λ)) hS (sectionsFibredCategory g F B hS)) :
     Γ(topSheaf P.alg.toScheme g F, ⊤) :=
-  PresheafOfCategories.discreteFiberEquiv (sectionsPresheaf g F B hS) P.alg.over P.obj
+  CategoryTheory.PresheafOfCategories.discreteFiberEquiv (sectionsPresheaf g F B hS) P.alg.over P.obj
 
 /-- **The restriction maps of a presheaf on the big fppf site obtained from a presheaf `G` on
 schemes over `S`**, between the spectra of two site algebras, are those of `G`, with the spectra
@@ -552,10 +553,10 @@ the category of elements lying over `Spec B → Spec A`. -/
 theorem discreteFiberEquiv_sectionsPresheaf_hom
     {P Q : AffineObject B (Spec (.of Λ)) hS (sectionsFibredCategory g F B hS)}
     (h : AffineObject.Hom P Q) :
-    PresheafOfCategories.discreteFiberEquiv (sectionsPresheaf g F B hS) Q.alg.over Q.obj =
+    CategoryTheory.PresheafOfCategories.discreteFiberEquiv (sectionsPresheaf g F B hS) Q.alg.over Q.obj =
       (sectionsPresheaf g F B hS).map h.alg.specMap.op
-        (PresheafOfCategories.discreteFiberEquiv (sectionsPresheaf g F B hS) P.alg.over P.obj) :=
-  PresheafOfCategories.discreteFiberEquiv_eq_map_of_isHomLift (sectionsPresheaf g F B hS)
+        (CategoryTheory.PresheafOfCategories.discreteFiberEquiv (sectionsPresheaf g F B hS) P.alg.over P.obj) :=
+  CategoryTheory.PresheafOfCategories.discreteFiberEquiv_eq_map_of_isHomLift (sectionsPresheaf g F B hS)
       h.alg.specMap P.obj Q.obj h.objMap h.objMap_isHomLift
 
 /-- The base-change immersion `W_A → W_{A'}` of a deformation situation is a closed
@@ -911,19 +912,19 @@ theorem wComparison_naturality_section
     (tensorBaseChangeSection_restriction g F P.alg.toScheme Q.alg.toScheme
       ((siteToOver B hS).map h.alg.specMap) (CommRingCat.ofHom h.alg.ringMap)
       h.alg.specMap_spec
-      (PresheafOfCategories.discreteFiberEquiv (sectionsPresheaf g F B hS) P.alg.over P.obj))
+      (CategoryTheory.PresheafOfCategories.discreteFiberEquiv (sectionsPresheaf g F B hS) P.alg.over P.obj))
   rw [show affineObjectSection B hS g F Q =
-      PresheafOfCategories.discreteFiberEquiv (sectionsPresheaf g F B hS) Q.alg.over Q.obj
+      CategoryTheory.PresheafOfCategories.discreteFiberEquiv (sectionsPresheaf g F B hS) Q.alg.over Q.obj
       from rfl,
     show affineObjectSection B hS g F P =
-      PresheafOfCategories.discreteFiberEquiv (sectionsPresheaf g F B hS) P.alg.over P.obj
+      CategoryTheory.PresheafOfCategories.discreteFiberEquiv (sectionsPresheaf g F B hS) P.alg.over P.obj
       from rfl, e₂]
   exact ConcreteCategory.congr_hom ((abCohomologyZeroIso g).inv.naturality
     ((tensorSheafFunctor g F).map (restrictScalarsHomOfComp (CommRingCat.ofHom h.alg.ringMap)
       (preimage_comp_eq_of_over (t := P.alg.toScheme) (t' := Q.alg.toScheme)
         ((Over.post B.inclusion).map h.alg.specMap) _ h.alg.specMap_spec))))
     (tensorBaseChangeSection g F P.alg.toScheme
-      (PresheafOfCategories.discreteFiberEquiv (sectionsPresheaf g F B hS) P.alg.over P.obj))
+      (CategoryTheory.PresheafOfCategories.discreteFiberEquiv (sectionsPresheaf g F B hS) P.alg.over P.obj))
 
 
 end Crux
@@ -931,3 +932,4 @@ end Crux
 end Deformation.Artin.SectionsSheaf
 
 end
+end Stacks

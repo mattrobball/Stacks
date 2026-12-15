@@ -28,13 +28,15 @@ endomorphism of `F` agreeing with the identity modulo the nil ideal `I F`, hence
   reduction modulo a nil ideal of the base is bijective is bijective.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Function
+open _root_.Function
 
 universe u v w
 
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {C : Type w} [CommRing C]
 
@@ -52,23 +54,24 @@ theorem isNilpotent_span_of_subset_of_le_nilradical {I : Ideal C} (hI : I ≤ ni
 end Ideal
 
 namespace Algebra
+open scoped _root_.Algebra
 
 variable {E : Type u} {F : Type v} [CommRing E] [CommRing F] [Algebra E F]
 variable {C : Type w} [CommRing C] [Algebra E C]
 
 /-- **Uniqueness of lifts along a nil ideal.** Two maps out of a formally unramified algebra of
 finite type which agree modulo an ideal contained in the nilradical are equal. -/
-theorem FormallyUnramified.ext_of_le_nilradical [FormallyUnramified E F] [FiniteType E F]
+theorem FormallyUnramified.ext_of_le_nilradical [Algebra.FormallyUnramified E F] [Algebra.FiniteType E F]
     (I : Ideal C) (hI : I ≤ nilradical C) {g₁ g₂ : F →ₐ[E] C}
     (H : ∀ x, Ideal.Quotient.mk I (g₁ x) = Ideal.Quotient.mk I (g₂ x)) : g₁ = g₂ := by
   classical
-  obtain ⟨s, hs⟩ := FiniteType.out (R := E) (A := F)
+  obtain ⟨s, hs⟩ := Algebra.FiniteType.out (R := E) (A := F)
   let I₀ : Ideal C := Ideal.span ((fun x => g₁ x - g₂ x) '' (s : Set F))
   have hI₀ : IsNilpotent I₀ := by
     refine Ideal.isNilpotent_span_of_subset_of_le_nilradical hI (s.finite_toSet.image _) ?_
     rintro _ ⟨x, -, rfl⟩
     exact Ideal.Quotient.eq.mp (H x)
-  refine FormallyUnramified.ext I₀ hI₀ (g₁ := g₁) (g₂ := g₂) fun x => ?_
+  refine Algebra.FormallyUnramified.ext I₀ hI₀ (g₁ := g₁) (g₂ := g₂) fun x => ?_
   have key : (Ideal.Quotient.mkₐ E I₀).comp g₁ = (Ideal.Quotient.mkₐ E I₀).comp g₂ := by
     refine AlgHom.ext_of_adjoin_eq_top hs fun y hy => ?_
     simp only [AlgHom.coe_comp, comp_apply, Ideal.Quotient.mkₐ_eq_mk]
@@ -85,7 +88,7 @@ theorem map_le_nilradical_of_le_nilradical {I : Ideal E} (hI : I ≤ nilradical 
 /-- **An étale algebra which is bijective modulo a nil ideal of the base is bijective.** If
 `E → F` is étale, `I` is an ideal of `E` contained in the nilradical and the induced map
 `E ⧸ I → F ⧸ I F` is bijective, then `E → F` is bijective. -/
-theorem Etale.bijective_algebraMap_of_bijective_quotientMap [Etale E F] (I : Ideal E)
+theorem Etale.bijective_algebraMap_of_bijective_quotientMap [Algebra.Etale E F] (I : Ideal E)
     (hI : I ≤ nilradical E)
     (h : Bijective (Ideal.quotientMap (I.map (algebraMap E F)) (algebraMap E F)
       Ideal.le_comap_map)) :
@@ -119,3 +122,4 @@ theorem Etale.bijective_algebraMap_of_bijective_quotientMap [Etale E F] (I : Ide
 end Algebra
 
 end
+end Stacks

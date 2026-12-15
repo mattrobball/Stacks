@@ -29,23 +29,25 @@ maximal ideal of `𝒪_{Y, y}` generates the first step `I₁` of the filtration
 * [Stacks Project, Tag 07NV](https://stacks.math.columbia.edu/tag/07NV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X Y : Scheme.{u}} [IsNoetherian X] {D : X.IdealSheafData} {k : Type u} [Field k]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {D : X.IdealSheafData} {k : Type u} [Field k]
 
 /-- **The local ring at the image point is regular if the formal neighbourhood is**: its
 completion is the ring `A` of compatible functions on the thickenings of the curve, and a
 Noetherian local ring is regular if its completion is ([Stacks, Tag 07NY]). -/
 public theorem isRegularLocalRing_stalk_of_steinSetup
     (e : projectiveLineProj k ≅ D.subscheme) (f : X ⟶ Y) (y : Y)
-    (hsetup : D.IsSteinContractionSetup f y)
+    (hsetup : (IsSteinContractionSetup D f y))
     (hmaps : ∀ x ∈ (D.support : Set X), f.base x = y)
     (hfib : f.base ⁻¹' {y} ⊆ (D.support : Set X))
-    (hA : IsRegularLocalRing D.formalNeighborhoodRing) :
+    (hA : IsRegularLocalRing (formalNeighborhoodRing D)) :
     IsRegularLocalRing (Y.presheaf.stalk y) := by
   have := hsetup.isNoetherian
   obtain ⟨ψ, -⟩ := exists_ringEquiv_adicCompletion_formalNeighborhoodRing e f y hsetup hmaps hfib
@@ -58,10 +60,10 @@ completion is the ring `A`, and a Noetherian local ring has the dimension of its
 ([Stacks, Tag 07NV]). -/
 public theorem ringKrullDim_stalk_eq_of_steinSetup
     (e : projectiveLineProj k ≅ D.subscheme) (f : X ⟶ Y) (y : Y)
-    (hsetup : D.IsSteinContractionSetup f y)
+    (hsetup : (IsSteinContractionSetup D f y))
     (hmaps : ∀ x ∈ (D.support : Set X), f.base x = y)
     (hfib : f.base ⁻¹' {y} ⊆ (D.support : Set X)) :
-    ringKrullDim (Y.presheaf.stalk y) = ringKrullDim D.formalNeighborhoodRing := by
+    ringKrullDim (Y.presheaf.stalk y) = ringKrullDim (formalNeighborhoodRing D) := by
   have := hsetup.isNoetherian
   obtain ⟨ψ, -⟩ := exists_ringEquiv_adicCompletion_formalNeighborhoodRing e f y hsetup hmaps hfib
   exact ringKrullDim_adicCompletion_maximalIdeal.trans (ringKrullDim_eq_of_ringEquiv ψ)
@@ -71,25 +73,25 @@ public theorem ringKrullDim_stalk_eq_of_steinSetup
 completion onto `𝔪_y A`, which is therefore maximal; it lies in `I₁` because germs vanishing at `y`
 vanish on the reduced curve, and `I₁` is a proper ideal because `A / I₁` is a field. -/
 public theorem formalNeighborhoodFiltration_one_eq_map_maximalIdeal_of_steinSetup
-    {e : projectiveLineProj k ≅ D.subscheme} (hE : D.IsExceptionalCurveOfFirstKind k e)
-    (f : X ⟶ Y) (y : Y) (hsetup : D.IsSteinContractionSetup f y)
+    {e : projectiveLineProj k ≅ D.subscheme} (hE : (IsExceptionalCurveOfFirstKind D k e))
+    (f : X ⟶ Y) (y : Y) (hsetup : (IsSteinContractionSetup D f y))
     (hmaps : ∀ x ∈ (D.support : Set X), f.base x = y)
     (hfib : f.base ⁻¹' {y} ⊆ (D.support : Set X)) :
-    D.formalNeighborhoodFiltration 1 =
-      Ideal.map (D.stalkToFormalNeighborhood f y hmaps)
+    (formalNeighborhoodFiltration D 1) =
+      Ideal.map ((stalkToFormalNeighborhood D f y hmaps))
         (IsLocalRing.maximalIdeal (Y.presheaf.stalk y)) := by
   have := hsetup.isNoetherian
   have := isReduced_subscheme_of_projectiveLineProj_iso k e
   obtain ⟨ψ, hψ⟩ := exists_ringEquiv_adicCompletion_formalNeighborhoodRing e f y hsetup hmaps hfib
-  have hcomp : D.stalkToFormalNeighborhood f y hmaps = ψ.toRingHom.comp
+  have hcomp : (stalkToFormalNeighborhood D f y hmaps) = ψ.toRingHom.comp
       (algebraMap (Y.presheaf.stalk y)
         (AdicCompletion (IsLocalRing.maximalIdeal (Y.presheaf.stalk y)) (Y.presheaf.stalk y))) :=
     RingHom.ext fun a ↦ (hψ a).symm
-  have hJ : (Ideal.map (D.stalkToFormalNeighborhood f y hmaps)
+  have hJ : (Ideal.map ((stalkToFormalNeighborhood D f y hmaps))
       (IsLocalRing.maximalIdeal (Y.presheaf.stalk y))).IsMaximal := by
     rw [hcomp, ← Ideal.map_map, ← AdicCompletion.maximalIdeal_eq_map]
     exact Ideal.map_isMaximal_of_equiv ψ
-  have hI : (D.formalNeighborhoodFiltration 1).IsMaximal :=
+  have hI : ((formalNeighborhoodFiltration D 1)).IsMaximal :=
     Ideal.Quotient.maximal_of_isField _ hE.isField_quotient_formalNeighborhoodFiltration_one
   refine (hJ.eq_of_le hI.ne_top ?_).symm
   rw [Ideal.map_le_iff_le_comap]
@@ -98,3 +100,4 @@ public theorem formalNeighborhoodFiltration_one_eq_map_maximalIdeal_of_steinSetu
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

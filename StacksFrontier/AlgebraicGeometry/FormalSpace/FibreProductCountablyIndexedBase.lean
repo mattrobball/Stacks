@@ -64,11 +64,13 @@ where both are the stagewise restriction of `t`.
 * [Stacks Project, Tag 0GBB](https://stacks.math.columbia.edu/tag/0GBB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -118,7 +120,7 @@ private theorem exists_comp_colimit_pre_eq_of_factor {C : Type*} [Category C] {�
     colimit.hom_ext fun n ↦ by rw [colimit.ι_desc_assoc]; exact hai n
   exact ⟨e.hom ≫ colimit.desc FX c, by rw [Category.assoc, hd, Iso.hom_inv_id_assoc]⟩
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The transition morphisms of an affine presentation along thickenings are monomorphisms of
 fppf sheaves: a thickening of schemes is a closed immersion, hence a monomorphism of schemes,
@@ -130,10 +132,10 @@ theorem mono_sheafifiedYoneda_map_presentation {Λ : Type*} [Category Λ]
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D.map f)))
     {a b : Λ} (f : a ⟶ b) :
     Mono ((D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map f) := by
-  have : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map f) := by
+  have : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map
       ((BigAffineFppf.inclusion B S hS).map (D.map f))) := (hD f).1
-  exact Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying (BigFppfOver.topology B S hS)
+  exact CategoryTheory.Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying (BigFppfOver.topology B S hS)
     (BigFppfOver.toScheme B S hS) ((BigAffineFppf.inclusion B S hS).map (D.map f)) inferInstance
 
 /-- **The base of a fibre product of countably indexed affine formal algebraic spaces may be
@@ -160,7 +162,7 @@ theorem exists_isCountablyIndexed_base {U V W : FppfSheaf B S hS} (t : U ⟶ V) 
   let : Preorder Λ := pre
   let : Nonempty Λ := hΛne
   let : IsDirected Λ (· ≤ ·) := hΛdir
-  let Gy := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let Gy := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let FV := DV ⋙ BigAffineFppf.inclusion B S hS ⋙ Gy
   -- Stacks 0AIA: a stage of a sequential presentation maps into a single stage of `V`
   have hfac : ∀ (D : ℕ ⥤ BigAffineFppf B S hS) (X : FppfSheaf B S hS)
@@ -181,7 +183,7 @@ theorem exists_isCountablyIndexed_base {U V W : FppfSheaf B S hS} (t : U ⟶ V) 
   have hDV' : ∀ ⦃a b : ULift.{u + 1, 0} ℕ⦄ (f : a ⟶ b),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (DV'.map f)) :=
     fun {_ _} f ↦ hDV (hν.functor.map f)
-  have : Mono (colimit.pre FV hν.functor) := Sheaf.mono_colimit_pre_of_mono_transition FV
+  have : Mono (colimit.pre FV hν.functor) := CategoryTheory.Sheaf.mono_colimit_pre_of_mono_transition FV
     (fun _ _ f ↦ mono_sheafifiedYoneda_map_presentation B S hS DV hDV f) hν.functor
   obtain ⟨t', ht'⟩ := exists_comp_colimit_pre_eq_of_factor hν eV eU t hνU gU hgU
   obtain ⟨s', hs'⟩ := exists_comp_colimit_pre_eq_of_factor hν eV eW s hνW gW hgW
@@ -207,8 +209,9 @@ theorem exists_isCountablyIndexed_base_pullback {U V W : FppfSheaf B S hS} (t : 
   obtain ⟨V', i, t', s', hV'aff, hV'c, _, rfl, rfl⟩ :=
     exists_isCountablyIndexed_base B S hS t s hU hV hW
   exact ⟨V', t', s', hV'aff, hV'c,
-    ⟨(isPullback_comp_mono (IsPullback.of_hasPullback t' s') i).isoPullback⟩⟩
+    ⟨(CategoryTheory.isPullback_comp_mono (IsPullback.of_hasPullback t' s') i).isoPullback⟩⟩
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

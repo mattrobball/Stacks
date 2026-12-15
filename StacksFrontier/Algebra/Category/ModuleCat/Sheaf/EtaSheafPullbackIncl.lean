@@ -76,7 +76,7 @@ open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace MonoidalCategory
 
 open scoped TensorProduct
 
-open RingedSpaceModuleAdjunction (opensMap modulePullbackObjUnitIso)
+open _root_.Stacks.RingedSpaceModuleAdjunction (opensMap modulePullbackObjUnitIso)
 
 open Stacks.RingedSpace (pullbackFunctor comparisonBifunctorIso pullbackUnit pullbackUnit_smul
   pullbackUnit_naturality sharp structureRingSheaf)

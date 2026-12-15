@@ -34,6 +34,7 @@ injective, then every morphism `O ⟶ P (G I)` factors through the unit `I ⟶ P
   the right half of an adjoint triple, at an injective object.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -41,6 +42,7 @@ open CategoryTheory
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 section Composite
 
@@ -65,11 +67,11 @@ theorem unit_app_eq_comp_compUnitComparisonIso (X : C) :
       (compUnitComparisonIso adjg adjf adjk e).hom.app X := by
   have h := unit_conjugateEquiv (adjg.comp adjf) adjk e.inv X
   have hn := (conjugateEquiv (adjg.comp adjf) adjk e.inv).naturality (e.hom.app X)
-  simp only [comp_unit_app, Functor.comp_obj, Functor.comp_map, Category.assoc] at h hn
+  simp only [Adjunction.comp_unit_app, Functor.comp_obj, Functor.comp_map, Category.assoc] at h hn
   simp only [compUnitComparisonIso, Iso.trans_hom, Functor.isoWhiskerRight_hom,
     Functor.isoWhiskerLeft_hom, NatTrans.comp_app, Functor.whiskerRight_app,
     Functor.whiskerLeft_app, conjugateIsoEquiv_apply_hom, Iso.symm_hom, Functor.comp_map]
-  rw [hn, reassoc_of% h, ← Functor.map_comp, e.inv_hom_id_app, Functor.map_id,
+  rw [hn, reassoc_of% h, ← Functor.map_comp, e.inv_hom_id_app, CategoryTheory.Functor.map_id,
     Category.comp_id]
 
 end Composite
@@ -108,10 +110,10 @@ theorem exists_comp_unit_app_eq_of_mono_counit (adjR : G ⊣ P) (adjL : L ⊣ G)
     (adjL.counit.app O), ?_⟩
   apply (adjR.homEquiv _ _).symm.injective
   apply (adjL.homEquiv _ _).symm.injective
-  rw [homEquiv_naturality_left_symm,
-    (by simp [homEquiv_counit] : (adjR.homEquiv I (G.obj I)).symm (adjR.unit.app I) = 𝟙 _),
+  rw [Adjunction.homEquiv_naturality_left_symm,
+    (by simp [Adjunction.homEquiv_counit] : (adjR.homEquiv I (G.obj I)).symm (adjR.unit.app I) = 𝟙 _),
     Category.comp_id]
-  conv_lhs => rw [homEquiv_counit, counit_naturality]
+  conv_lhs => rw [Adjunction.homEquiv_counit, Adjunction.counit_naturality]
   exact Injective.comp_factorThru _ _
 
 end Triple
@@ -119,3 +121,4 @@ end Triple
 end CategoryTheory.Adjunction
 
 end
+end Stacks

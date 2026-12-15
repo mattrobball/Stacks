@@ -55,11 +55,12 @@ restriction datum is not needed for them.
 * [Stacks Project, Tag 01NX](https://stacks.math.columbia.edu/tag/01NX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
-open AlgebraicGeometry Stacks.RingedSpace
+open _root_.AlgebraicGeometry Stacks.RingedSpace
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 
 universe u
@@ -251,3 +252,4 @@ end GradedAlgebraRestriction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -72,14 +72,16 @@ comes in.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {K : Type u} [Preorder K] {Dw : Kᵒᵈ ⥤ Scheme.{u}} {R B : CommRingCat.{u}}
-  (τ₀ : Dw.op ⋙ Scheme.Γ ⟶ (Functor.const (Kᵒᵈ)ᵒᵖ).obj R) (s : B ⟶ R)
+variable {K : Type u} [Preorder K] {Dw : Kᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u}} {R B : CommRingCat.{u}}
+  (τ₀ : Dw.op ⋙ AlgebraicGeometry.Scheme.Γ ⟶ (Functor.const (Kᵒᵈ)ᵒᵖ).obj R) (s : B ⟶ R)
 
 /-- **The charting morphism is compatible with the transition morphisms.**  This is the
 hypothesis `hγ` of `Stacks.StageSubalgebra.specLeg`: the first factor by Mathlib's
@@ -88,22 +90,22 @@ hypothesis `hγ` of `Stacks.StageSubalgebra.specLeg`: the first factor by Mathli
 lemma toSpecΓ_comp_SpecMap_snd_naturality {k k' : K} (h : k ≤ k') :
     Dw.map (homOfLE (OrderDual.toDual_le_toDual.mpr h)) ≫
         ((Dw.obj (OrderDual.toDual k)).toSpecΓ ≫
-          Spec.map (Stacks.FibreProduct.snd s (τ₀.app (op (OrderDual.toDual k))))) =
+          AlgebraicGeometry.Spec.map (Stacks.FibreProduct.snd s (τ₀.app (op (OrderDual.toDual k))))) =
       ((Dw.obj (OrderDual.toDual k')).toSpecΓ ≫
-          Spec.map (Stacks.FibreProduct.snd s (τ₀.app (op (OrderDual.toDual k'))))) ≫
-        Spec.map (Stacks.FibreProduct.diagramMap (Dw.op ⋙ Scheme.Γ) τ₀ s
+          AlgebraicGeometry.Spec.map (Stacks.FibreProduct.snd s (τ₀.app (op (OrderDual.toDual k'))))) ≫
+        AlgebraicGeometry.Spec.map (Stacks.FibreProduct.diagramMap (Dw.op ⋙ AlgebraicGeometry.Scheme.Γ) τ₀ s
           ((homOfLE (OrderDual.toDual_le_toDual.mpr h)).op)) := by
-  have hring : Stacks.FibreProduct.diagramMap (Dw.op ⋙ Scheme.Γ) τ₀ s
+  have hring : Stacks.FibreProduct.diagramMap (Dw.op ⋙ AlgebraicGeometry.Scheme.Γ) τ₀ s
         ((homOfLE (OrderDual.toDual_le_toDual.mpr h)).op) ≫
           Stacks.FibreProduct.snd s (τ₀.app (op (OrderDual.toDual k'))) =
       Stacks.FibreProduct.snd s (τ₀.app (op (OrderDual.toDual k))) ≫
         (Dw.map (homOfLE (OrderDual.toDual_le_toDual.mpr h))).appTop :=
     CommRingCat.hom_ext <| RingHom.ext fun x ↦
-      Stacks.FibreProduct.snd_diagramMap (Dw.op ⋙ Scheme.Γ) τ₀ s
+      Stacks.FibreProduct.snd_diagramMap (Dw.op ⋙ AlgebraicGeometry.Scheme.Γ) τ₀ s
         ((homOfLE (OrderDual.toDual_le_toDual.mpr h)).op) x
-  rw [← Category.assoc, Scheme.toSpecΓ_naturality, Category.assoc, Category.assoc]
+  rw [← Category.assoc, AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc, Category.assoc]
   exact congrArg (fun m ↦ (Dw.obj (OrderDual.toDual k')).toSpecΓ ≫ m)
-    (((Spec.map_comp _ _).symm.trans (congrArg Spec.map hring).symm).trans (Spec.map_comp _ _))
+    (((AlgebraicGeometry.Spec.map_comp _ _).symm.trans (congrArg AlgebraicGeometry.Spec.map hring).symm).trans (AlgebraicGeometry.Spec.map_comp _ _))
 
 /-- **The localizations of the fibre-product rings at the charting family are of finite type over
 the integers.**  This is what the cofinality of the charted subalgebras runs on, and hence what
@@ -113,15 +115,16 @@ The models of the overlap are opens of the stages, so their finite type over the
 is `AlgebraicGeometry.locallyOfFiniteType_terminal_from_opens`; with that, this is
 `AlgebraicGeometry.finiteType_localization_away_of_basicOpen_le` at the charting morphism. -/
 lemma finiteType_localization_away_charting
-    [∀ a : Kᵒᵈ, LocallyOfFiniteType (terminal.from (Dw.obj a))]
+    [∀ a : Kᵒᵈ, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (Dw.obj a))]
     (A : K → Type u) [∀ k, CommRing (A k)]
-    (γ : ∀ k : K, Dw.obj (OrderDual.toDual k) ⟶ Spec (.of (A k)))
-    (hoi : ∀ k : K, IsOpenImmersion (γ k)) {n : ℕ} (b : ∀ k : K, Fin n → A k)
+    (γ : ∀ k : K, Dw.obj (OrderDual.toDual k) ⟶ AlgebraicGeometry.Spec (.of (A k)))
+    (hoi : ∀ k : K, AlgebraicGeometry.IsOpenImmersion (γ k)) {n : ℕ} (b : ∀ k : K, Fin n → A k)
     (hrU : ∀ (k : K) (l : Fin n),
-      (PrimeSpectrum.basicOpen (b k l) : (Spec (.of (A k))).Opens) ≤ (γ k).opensRange)
+      (PrimeSpectrum.basicOpen (b k l) : (AlgebraicGeometry.Spec (.of (A k))).Opens) ≤ (γ k).opensRange)
     (k : K) (l : Fin n) :
     Algebra.FiniteType ℤ (Localization.Away (b k l)) :=
   have := hoi k
   finiteType_localization_away_of_basicOpen_le (γ k) (b k l) (hrU k l)
 
 end AlgebraicGeometry
+end Stacks

@@ -25,8 +25,8 @@ degree `n`, where it is `M`.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -50,7 +50,7 @@ abbrev Gsingle (M : ModuleCat.{u} R) : DerivedCategory (P R n).Modules :=
 /-- The cohomology of `RΓ(ℙⁿ_R, (𝒪(-n-1) ⊗ p^*M~)[0])` is that of the module, as `R`-modules. -/
 def homologyRΓIso (M : ModuleCat.{u} R) (q : ℕ) :
     (DerivedCategory.homologyFunctor (ModuleCat.{u} R) (q : ℤ)).obj
-        ((derivedGlobalSectionsOver (projToSpecCoeff R n)).obj (Gsingle R n M)) ≅
+        ((AlgebraicGeometry.derivedGlobalSectionsOver (projToSpecCoeff R n)).obj (Gsingle R n M)) ≅
       (ModuleCat.restrictScalars.{u} (Stacks.ProjectiveSpace.Cohomology.coeffScalar R n)).obj
         ((H R n q).obj ((T R n (-(n : ℤ) - 1)).obj M)) :=
   ((Stacks.Duality.rightDerivedGlobalSectionsIsoDerivedCohomology
@@ -67,7 +67,7 @@ def homologyRΓIso (M : ModuleCat.{u} R) (q : ℕ) :
 /-- For `q ≠ n`, the `q`-th cohomology of `RΓ(ℙⁿ_R, (𝒪(-n-1) ⊗ p^*M~)[0])` vanishes. -/
 theorem isZero_homology_RΓ_Gsingle (M : ModuleCat.{u} R) (q : ℤ) (hq : q ≠ (n : ℤ)) :
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) q).obj
-      ((derivedGlobalSectionsOver (projToSpecCoeff R n)).obj (Gsingle R n M))) := by
+      ((AlgebraicGeometry.derivedGlobalSectionsOver (projToSpecCoeff R n)).obj (Gsingle R n M))) := by
   rcases lt_or_ge q 0 with h | h
   · have := Stacks.ProjectiveSpace.Cohomology.isGE_singleFunctor_obj (P R n)
       ((T R n (-(n : ℤ) - 1)).obj M)
@@ -86,7 +86,7 @@ theorem isZero_homology_RΓ_Gsingle (M : ModuleCat.{u} R) (q : ℤ) (hq : q ≠ 
 /-- `Hⁿ(RΓ(ℙⁿ_R, (𝒪(-n-1) ⊗ p^*M~)[0])) ≅ M`. -/
 def homologyRΓTopIso (M : ModuleCat.{u} R) :
     (DerivedCategory.homologyFunctor (ModuleCat.{u} R) (n : ℤ)).obj
-        ((derivedGlobalSectionsOver (projToSpecCoeff R n)).obj (Gsingle R n M)) ≅ M :=
+        ((AlgebraicGeometry.derivedGlobalSectionsOver (projToSpecCoeff R n)).obj (Gsingle R n M)) ≅ M :=
   homologyRΓIso R n M n ≪≫ topFunctorObjIso R n M
 
 end Stacks.Duality.ProjCoeff

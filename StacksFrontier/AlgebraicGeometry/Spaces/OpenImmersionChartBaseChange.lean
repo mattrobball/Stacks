@@ -44,15 +44,17 @@ whose base change along `j` is isomorphic to `W`.
 * [Stacks Project, Tag 04FV](https://stacks.math.columbia.edu/tag/04FV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U X : AlgebraicSpaces B S hS} (j : U ⟶ X) (hj : IsOpenImmersion B S hS j.hom)
 
 /-! ### Charts of an open subspace as charts of the ambient space -/
@@ -219,3 +221,4 @@ def fullyFaithfulSmallEtalePushforwardOfIsOpenImmersion :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

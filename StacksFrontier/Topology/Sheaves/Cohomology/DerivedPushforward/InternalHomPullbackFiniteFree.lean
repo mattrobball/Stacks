@@ -262,9 +262,9 @@ private theorem isIso_derivedPullbackSheafHomMap_of_splitSum
     (Stacks.SheafOfModules.derivedSheafHom Y.sheaf)
     (Stacks.SheafOfModules.derivedSheafHom X.sheaf) (internalHomTensorUncurried Y)
     (internalHomTensorUncurried X)
-    (fun A B C => (RingedSite.derivedCurryHomEquiv
+    (fun A B C => (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
       (Stacks.SheafOfModules.ringedSite Y.sheaf) A B C).toEquiv)
-    (fun A B C => (RingedSite.derivedCurryHomEquiv
+    (fun A B C => (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
       (Stacks.SheafOfModules.ringedSite X.sheaf) A B C).toEquiv)
     (pullbackTensorIso h)
     (tensorHomEquivNaturalLeft_ringedSpace Y) (tensorHomEquivDinatural_ringedSpace Y)

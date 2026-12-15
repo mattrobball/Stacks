@@ -27,24 +27,26 @@ arbitrary module in place of `𝒪^{⊕ r}` and an arbitrary identification `e`.
 * [Stacks Project, Tag 09TR](https://stacks.math.columbia.edu/tag/09TR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.ProjectiveQuotOverSpace
+open scoped _root_.AlgebraicGeometry
 
 open ProjectiveQuot
 
 universe u
 
-variable {n : ℕ} {T' T : Scheme.{u}} (g : T' ⟶ T) {G : (projectiveSpaceOver n T).Modules}
+variable {n : ℕ} {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) {G : (projectiveSpaceOver n T).Modules}
   {G' : (projectiveSpaceOver n T').Modules}
-  (e : G' ≅ (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj G) (K : Subobject G)
+  (e : G' ≅ (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj G) (K : Subobject G)
 
 /-- The pulled-back quotient map `G' ≅ g^* G ⟶ g^*(G / K)`. -/
 abbrev subobjectPullbackProjection :
-    G' ⟶ (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj (cokernel K.arrow) :=
-  e.hom ≫ (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map (cokernel.π K.arrow)
+    G' ⟶ (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj (cokernel K.arrow) :=
+  e.hom ≫ (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map (cokernel.π K.arrow)
 
 /-- The pulled-back quotient map `G' ⟶ g^*(G / K)` is an epimorphism. -/
 instance epi_subobjectPullbackProjection : Epi (subobjectPullbackProjection g e K) := by
@@ -54,35 +56,36 @@ instance epi_subobjectPullbackProjection : Epi (subobjectPullbackProjection g e 
 /-- **The base change of a submodule `K ⊆ G` along `ℙⁿ_{T'} ⟶ ℙⁿ_T`, read on `G' ≅ g^* G`**: the
 kernel of `G' ≅ g^* G ⟶ g^*(G / K)`. -/
 def subobjectPullback : Subobject G' :=
-  kernelSubobject (e.hom ≫ (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map
+  kernelSubobject (e.hom ≫ (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map
     (cokernel.π K.arrow))
 
 /-- **The quotient by the base change is the inverse image of the quotient**:
 `G' / K' ≅ g^*(G/K)`. -/
 def subobjectPullbackCokernelIso :
     cokernel (subobjectPullback g e K).arrow ≅
-      (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj (cokernel K.arrow) :=
-  Abelian.cokernelKernelSubobjectIso (subobjectPullbackProjection g e K)
+      (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj (cokernel K.arrow) :=
+  CategoryTheory.Abelian.cokernelKernelSubobjectIso (subobjectPullbackProjection g e K)
 
 /-- The projection onto the quotient by the base change is the pulled-back quotient map, read
 through `AlgebraicGeometry.ProjectiveQuotOverSpace.subobjectPullbackCokernelIso`. -/
 @[reassoc (attr := simp)]
 theorem cokernel_π_comp_subobjectPullbackCokernelIso_hom :
     cokernel.π (subobjectPullback g e K).arrow ≫ (subobjectPullbackCokernelIso g e K).hom =
-      e.hom ≫ (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map (cokernel.π K.arrow) := by
+      e.hom ≫ (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map (cokernel.π K.arrow) := by
   dsimp only [subobjectPullbackCokernelIso, subobjectPullback]
-  rw [← Abelian.cokernelKernelSubobjectIso_inv_comp (subobjectPullbackProjection g e K)]
+  rw [← CategoryTheory.Abelian.cokernelKernelSubobjectIso_inv_comp (subobjectPullbackProjection g e K)]
   simp
 
 /-- The base change does not depend on the identification beyond its value: equal maps
 `G' ⟶ g^*(G / K)` give equal kernels. -/
 theorem subobjectPullback_eq_kernelSubobject {Q : (projectiveSpaceOver n T').Modules}
     (p : G' ⟶ Q)
-    (i : (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj (cokernel K.arrow) ⟶ Q)
+    (i : (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj (cokernel K.arrow) ⟶ Q)
     [Mono i] (h : subobjectPullbackProjection g e K ≫ i = p) :
     subobjectPullback g e K = kernelSubobject p :=
-  (kernelSubobject_eq_of_comp_mono _ p i h).symm
+  (CategoryTheory.Limits.kernelSubobject_eq_of_comp_mono _ p i h).symm
 
 end AlgebraicGeometry.ProjectiveQuotOverSpace
 
 end
+end Stacks

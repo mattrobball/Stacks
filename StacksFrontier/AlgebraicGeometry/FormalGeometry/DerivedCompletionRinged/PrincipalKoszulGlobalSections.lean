@@ -87,15 +87,17 @@ shape an additive functor between categories linear over different rings present
 * [Stacks Project, Tag 079P](https://stacks.math.columbia.edu/tag/079P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-open CategoryTheory.Preadditive CategoryTheory.Linear
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
+open CategoryTheory.Preadditive _root_.CategoryTheory.Linear
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-- Multiplication by `r ^ (k + 1)` factors as multiplication by `r` followed by multiplication
 by `r ^ k`. -/
@@ -115,8 +117,8 @@ variable {R : Type*} [CommRing R] {𝒜 : Type*} [Category* 𝒜] [Preadditive �
 cones of multiplication by `f ^ (n + 1)`, with transition maps induced by multiplication by `f`
 on the source of the cone and the identity on its target. -/
 abbrev koszulConeTower (f : R) (C : CochainComplex 𝒜 ℤ) : ℕᵒᵖ ⥤ CochainComplex 𝒜 ℤ :=
-  Functor.ofOpSequence (X := fun n ↦ mappingCone (f ^ (n + 1) • 𝟙 C))
-    (fun n ↦ mappingCone.map _ _ (f • 𝟙 C) (𝟙 C) (by
+  Functor.ofOpSequence (X := fun n ↦ _root_.CochainComplex.mappingCone (f ^ (n + 1) • 𝟙 C))
+    (fun n ↦ _root_.CochainComplex.mappingCone.map _ _ (f • 𝟙 C) (𝟙 C) (by
       simp [comp_smul, smul_smul, pow_succ', mul_comm]))
 
 /-- **A map of complexes induces a map of `f`-power Koszul towers**: on the `n`-th term it is the
@@ -124,7 +126,7 @@ cone map of the square expressing that the map commutes with multiplication by `
 def koszulConeTowerMap (f : R) {C D : CochainComplex 𝒜 ℤ} (g : C ⟶ D) :
     koszulConeTower f C ⟶ koszulConeTower f D :=
   NatTrans.ofOpSequence
-    (fun n ↦ mappingCone.map _ _ g g (by simp [smul_comp, comp_smul])) (by
+    (fun n ↦ _root_.CochainComplex.mappingCone.map _ _ g g (by simp [smul_comp, comp_smul])) (by
     intro n
     simp only [koszulConeTower, Functor.ofOpSequence_map_homOfLE_succ]
     exact mappingCone.map_comp_map_eq _ _ _ _ _ _ _ _
@@ -153,7 +155,7 @@ instance isIso_whiskerRight_koszulConeTowerMap (f : R) {C D : CochainComplex �
   have hi (n : ℕᵒᵖ) :
       IsIso ((Functor.whiskerRight (koszulConeTowerMap f g) DerivedCategory.Q).app n) := by
     refine isIso₃_of_isIso₁₂ (DerivedCategory.Q.mapTriangle.map
-        (mappingCone.triangleMap
+        (_root_.CochainComplex.mappingCone.triangleMap
           (f ^ (n.unop + 1) • 𝟙 C) (f ^ (n.unop + 1) • 𝟙 D) g g (by simp [smul_comp, comp_smul])))
       (DerivedCategory.mappingCone_triangle_distinguished _)
       (DerivedCategory.mappingCone_triangle_distinguished _) ?_ ?_
@@ -205,7 +207,7 @@ multiplication by `r ^ (n + 1)` is the cone of multiplication by `s ^ (n + 1)`. 
 def koszulConeTowerSemilinearObjIso (C : CochainComplex 𝒜 ℤ) (n : ℕ) :
     (koszulConeTower r C ⋙ H.mapHomologicalComplex (ComplexShape.up ℤ)).obj ⟨n⟩ ≅
       (koszulConeTower s ((H.mapHomologicalComplex (ComplexShape.up ℤ)).obj C)).obj ⟨n⟩ :=
-  mappingCone.mapHomologicalComplexIso _ H ≪≫
+  _root_.CochainComplex.mappingCone.mapHomologicalComplexIso _ H ≪≫
     mappingCone.isoOfEq (mapHomologicalComplex_map_pow_smul_id H hrs (n + 1) C)
 
 /-- The forward map of `koszulConeTowerSemilinearObjIso` is the comparison of the image of a
@@ -214,7 +216,7 @@ cones of equal morphisms. -/
 @[simp]
 theorem koszulConeTowerSemilinearObjIso_hom (C : CochainComplex 𝒜 ℤ) (n : ℕ) :
     (koszulConeTowerSemilinearObjIso H hrs C n).hom =
-      (mappingCone.mapHomologicalComplexIso (r ^ (n + 1) • 𝟙 C) H).hom ≫
+      (_root_.CochainComplex.mappingCone.mapHomologicalComplexIso (r ^ (n + 1) • 𝟙 C) H).hom ≫
         (mappingCone.isoOfEq
           (mapHomologicalComplex_map_pow_smul_id H hrs (n + 1) C)).hom := rfl
 
@@ -228,7 +230,7 @@ def koszulConeTowerSemilinearMap (C : CochainComplex 𝒜 ℤ) :
     simp only [koszulConeTowerSemilinearObjIso_hom, mappingCone.isoOfEq_hom, Functor.comp_map,
       koszulConeTower, Functor.ofOpSequence_map_homOfLE_succ]
     refine Eq.trans (mappingCone.mapHomologicalComplexIso_hom_map_assoc H _ _ _ _ _ _) ?_
-    exact Eq.trans (congrArg (fun t ↦ (mappingCone.mapHomologicalComplexIso
+    exact Eq.trans (congrArg (fun t ↦ (_root_.CochainComplex.mappingCone.mapHomologicalComplexIso
           (r ^ (n + 1 + 1) • 𝟙 C) H).hom ≫ t)
         (mappingCone.map_comp_map_eq _ _ _ _ _ _ _ _
           (by rw [Category.comp_id, Category.id_comp,
@@ -258,6 +260,7 @@ end CochainComplex
 /-! ### The base ring acting on sheaves of modules on a ringed site -/
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -339,7 +342,7 @@ theorem isIso_globalSectionsComplexUnit_app
   Stacks.Injectives.isIso_complexUnit_app _ _ _ I
 
 /-- An isomorphism in `D(A)` into a K-injective complex is realised by a morphism of complexes. -/
-private theorem _root_.CochainComplex.exists_isIso_Q_map_of_isKInjective
+private theorem _root_.Stacks.CochainComplex.exists_isIso_Q_map_of_isKInjective
     {C I : CochainComplex (ModuleCat.{u} A) ℤ} [I.IsKInjective]
     (e : DerivedCategory.Q.obj C ≅ DerivedCategory.Q.obj I) :
     ∃ ψ : C ⟶ I, IsIso (DerivedCategory.Q.map ψ) := by
@@ -430,3 +433,4 @@ theorem nonempty_iso_koszulConeTower_derivedGlobalSections (f : A)
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -37,13 +37,15 @@ depend on the geometric point above `ξ`, by Stacks 0EE1
 * [Stacks Project, Tag 0EE6](https://stacks.math.columbia.edu/tag/0EE6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u})
     {X : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u}
@@ -108,3 +110,4 @@ theorem exists_associatedCycle_apply_eq_and_hasLengthAt (sX : X ⟶ D.space) (hX
 end AlgebraicGeometry.Space
 
 end
+end Stacks

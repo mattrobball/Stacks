@@ -30,7 +30,7 @@ the dimension of the closure of its image in `P`.
 
 namespace Stacks.DegreeOneUnitAway
 
-open HomogeneousLocalization IsLocalRing
+open _root_.HomogeneousLocalization _root_.IsLocalRing
 
 universe u v
 

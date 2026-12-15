@@ -29,6 +29,7 @@ rig-smooth objects over `(A, I)` present the same algebra after a small enough p
 * [Stacks Project, Tag 0GAT](https://stacks.math.columbia.edu/tag/0GAT)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -305,3 +306,4 @@ public theorem exists_finiteType_adicCompletion_algEquiv_of_isRigSmooth'
 end Rig
 
 end
+end Stacks

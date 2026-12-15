@@ -47,9 +47,10 @@ to be algebraic spaces on the same site.
 * [Stacks Project, Tag 03KH](https://stacks.math.columbia.edu/tag/03KH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 open CategoryTheory.Limits
 
 universe u
@@ -625,3 +626,4 @@ public theorem valuativeCriterion_existence_iff_finiteSeparable
 end AlgebraicGeometry.Space
 
 end
+end Stacks

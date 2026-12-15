@@ -52,14 +52,14 @@ variable (Λ : Type) [Ring Λ] {X : Scheme.{u}}
 theorem bijective_comp_mk₀_of_isIso_restriction (W : X.Opens) (H : EtaleModules.{u, 0} Λ W)
     {Z Z' : EtaleModules.{u, 0} Λ X} (φ : Z ⟶ Z')
     [IsIso ((etaleModuleRestriction.{u, 0} Λ W.ι).map φ)] (n : ℕ) :
-    Function.Bijective (fun w : Ext ((etaleModuleExtensionByZero.{u, 0} Λ W.ι).obj H) Z n =>
+    Function.Bijective (fun w : Abelian.Ext ((etaleModuleExtensionByZero.{u, 0} Λ W.ι).obj H) Z n =>
       w.comp (Ext.mk₀ φ) (add_zero n)) := by
   let adj := etaleModuleExtensionByZeroAdj.{u, 0} Λ W.ι
   have hZ := Stacks.ExtAdjunction.extMap_bijective adj H Z n
   have hZ' := Stacks.ExtAdjunction.extMap_bijective adj H Z' n
   have hpost := Stacks.ExtAdjunction.postcomp_mk₀_bijective_of_isIso (X := H)
     ((etaleModuleRestriction.{u, 0} Λ W.ι).map φ) n
-  have e : (fun w : Ext ((etaleModuleExtensionByZero.{u, 0} Λ W.ι).obj H) Z n =>
+  have e : (fun w : Abelian.Ext ((etaleModuleExtensionByZero.{u, 0} Λ W.ι).obj H) Z n =>
       w.comp (Ext.mk₀ φ) (add_zero n)) ∘ Stacks.ExtAdjunction.extMap adj H Z n =
       Stacks.ExtAdjunction.extMap adj H Z' n ∘
         (Ext.mk₀ ((etaleModuleRestriction.{u, 0} Λ W.ι).map φ)).postcomp H (add_zero n) := by
@@ -191,7 +191,7 @@ abbrev localUnit (O : T.Opens) : EtaleModules.{u, 0} (ZMod N) T :=
 /-- **A local purity class over `O`**: a class `a ∈ Ext^c_Y(i_* Λ_O^!, Λ_Y)` which is good, for
 the functor `i_*`, at every sheaf `j_{O!} H` supported on `O`. -/
 def IsLocalPurityClass (O : T.Opens) {c : ℕ}
-    (a : Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) O))
+    (a : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) O))
       (unitSheaf (X := Y) N) c) : Prop :=
   ∀ H : EtaleModules.{u, 0} (ZMod N) O,
     IsGoodAt (etaleModuleDirectImage.{u, 0} (ZMod N) i) a
@@ -200,7 +200,7 @@ def IsLocalPurityClass (O : T.Opens) {c : ℕ}
 /-- **Local purity classes restrict to smaller opens**, along the comparison
 `Λ_{O'}^! ⟶ Λ_O^!`. -/
 theorem IsLocalPurityClass.restrict {O O' : T.Opens} (h : O' ≤ O) {c : ℕ}
-    {a : Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) O))
+    {a : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) O))
       (unitSheaf (X := Y) N) c} (ha : IsLocalPurityClass i O a) :
     IsLocalPurityClass i O' ((Ext.mk₀ ((etaleModuleDirectImage.{u, 0} (ZMod N) i).map
       ((openComparison (ZMod N) h).app (unitSheaf (X := T) N)))).comp a (zero_add c)) := by
@@ -212,9 +212,9 @@ theorem IsLocalPurityClass.restrict {O O' : T.Opens} (h : O' ≤ O) {c : ℕ}
 
 /-- **Two local purity classes agreeing on `O₁ ∩ O₂` glue to one over `O₁ ∪ O₂`.** -/
 theorem IsLocalPurityClass.glue {O₁ O₂ : T.Opens} {c : ℕ}
-    {a₁ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) O₁))
+    {a₁ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) O₁))
       (unitSheaf (X := Y) N) c}
-    {a₂ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) O₂))
+    {a₂ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) O₂))
       (unitSheaf (X := Y) N) c}
     (h₁ : IsLocalPurityClass i O₁ a₁) (h₂ : IsLocalPurityClass i O₂ a₂)
     (hcomp : (Ext.mk₀ ((etaleModuleDirectImage.{u, 0} (ZMod N) i).map
@@ -223,7 +223,7 @@ theorem IsLocalPurityClass.glue {O₁ O₂ : T.Opens} {c : ℕ}
       (Ext.mk₀ ((etaleModuleDirectImage.{u, 0} (ZMod N) i).map
         ((openComparison (ZMod N) (inf_le_right : O₁ ⊓ O₂ ≤ O₂)).app (unitSheaf (X := T) N)))).comp
           a₂ (zero_add c)) :
-    ∃ γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) (O₁ ⊔ O₂)))
+    ∃ γ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) (O₁ ⊔ O₂)))
       (unitSheaf (X := Y) N) c, IsLocalPurityClass i (O₁ ⊔ O₂) γ := by
   let P := etaleModuleDirectImage.{u, 0} (ZMod N) i
   let Λ := unitSheaf (X := T) N
@@ -302,12 +302,12 @@ variable [NeZero N] in
 second by a unit of `ℤ/N`**, when `O₁ ∩ O₂` is irreducible. -/
 theorem IsLocalPurityClass.exists_glue {O₁ O₂ : T.Opens} [IrreducibleSpace (O₁ ⊓ O₂ : T.Opens)]
     {c : ℕ}
-    {a₁ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) O₁))
+    {a₁ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) O₁))
       (unitSheaf (X := Y) N) c}
-    {a₂ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) O₂))
+    {a₂ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) O₂))
       (unitSheaf (X := Y) N) c}
     (h₁ : IsLocalPurityClass i O₁ a₁) (h₂ : IsLocalPurityClass i O₂ a₂) :
-    ∃ γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) (O₁ ⊔ O₂)))
+    ∃ γ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) (O₁ ⊔ O₂)))
       (unitSheaf (X := Y) N) c, IsLocalPurityClass i (O₁ ⊔ O₂) γ := by
   let P := etaleModuleDirectImage.{u, 0} (ZMod N) i
   let Λ := unitSheaf (X := T) N

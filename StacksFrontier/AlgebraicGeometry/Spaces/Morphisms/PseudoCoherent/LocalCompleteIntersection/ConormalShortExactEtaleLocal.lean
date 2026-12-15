@@ -96,20 +96,22 @@ budget, and an abstract functor leaves the kernel nothing to unfold.
   schemes.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Exactness of a short complex of modules is étale local -/
 
@@ -122,10 +124,10 @@ public theorem exact_map_modulePullback_schemeChart_iff {X : AlgebraicSpaces B S
     (T : ShortComplex (Modules.{u, u} B S hS X.obj X.property)) (U : BigFppfOver B S hS)
     (a : yoneda.obj U ⟶ X.obj)
     (haEtale : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (haSurj : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     (T.map (modulePullback B S hS
         (ObjectProperty.homMk a : schemeSpace U ⟶ X))).Exact ↔ T.Exact := by
@@ -164,10 +166,10 @@ public theorem exact_universalThickeningCompConormalSequence_of_chart
     (U : BigFppfOver B S hS)
     (a : yoneda.obj U ⟶ (universalThickeningCompConormalBase B S hS i hZ hY hfac).obj)
     (haEtale : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (haSurj : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hex : (((ShortComplex.mk _ _
             (universalThickeningCompConormalSequence_comp_eq_zero B S hS i hZ hY hfac) :
@@ -188,3 +190,4 @@ public theorem exact_universalThickeningCompConormalSequence_of_chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

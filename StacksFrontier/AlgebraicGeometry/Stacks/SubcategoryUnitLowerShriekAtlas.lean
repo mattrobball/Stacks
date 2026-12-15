@@ -158,7 +158,7 @@ universe u v w t
 /-- **Bijectivity of a functor on the morphisms between two objects only depends on the functor
 up to isomorphism**: if `F ≅ G` and `G` is bijective on `X ⟶ Y`, so is `F`, the two maps
 differing by composition with the components of the isomorphism. -/
-theorem _root_.CategoryTheory.NatIso.bijective_map_of_bijective {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.NatIso.bijective_map_of_bijective {C : Type*} [Category C]
     {D : Type*} [Category D] {F G : C ⥤ D} (e : F ≅ G) (X Y : C)
     (h : Function.Bijective (G.map : (X ⟶ Y) → (G.obj X ⟶ G.obj Y))) :
     Function.Bijective (F.map : (X ⟶ Y) → (F.obj X ⟶ F.obj Y)) := by
@@ -174,13 +174,13 @@ theorem _root_.CategoryTheory.NatIso.bijective_map_of_bijective {C : Type*} [Cat
 
 section Subsite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X : Type v} [Category.{w} X] (p : X ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology) (P : ObjectProperty X)
   [EssentiallySmall.{u} X]
-  [P.ι.IsContinuous (subsiteTopology B S hS p τ P) (associatedTopology B S hS p τ)]
-  [P.ι.IsCocontinuous (subsiteTopology B S hS p τ P) (associatedTopology B S hS p τ)]
+  [P.ι.IsContinuous (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS p τ P) (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p τ)]
+  [P.ι.IsCocontinuous (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS p τ P) (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p τ)]
 
 /-- **`g_!O_{𝒳'} = O_𝒳` from the comparison of global sections.** For a continuous and
 cocontinuous full subsite of the site of **Stacks 06TP**, the canonical map
@@ -193,51 +193,51 @@ morphisms out of `O_𝒳` is, up to composition with isomorphisms and an equival
 global sections of the underlying sheaf of sets (`SheafOfModules.pushforwardSections_unitHomEquiv`
 at the identity structure map). This discharges the hypothesis of
 `AlgebraicGeometry.Stack.isIso_subsiteUnitLowerShriekMap`. -/
-theorem isIso_subsiteUnitLowerShriekMap_of_bijective_sectionsPrecomp
-    (hsec : ∀ F : Xᵒᵖ ⥤ Type u, Presieve.IsSheaf (associatedTopology B S hS p τ) F →
+theorem _root_.Stacks.AlgebraicGeometry.Stack.isIso_subsiteUnitLowerShriekMap_of_bijective_sectionsPrecomp
+    (hsec : ∀ F : Xᵒᵖ ⥤ Type u, Presieve.IsSheaf (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p τ) F →
       Function.Bijective (P.ι.op.sectionsPrecomp (P := F))) :
-    IsIso (subsiteUnitLowerShriekMap B S hS p hp τ hτ P) := by
-  refine isIso_subsiteUnitLowerShriekMap B S hS p hp τ hτ P fun T ↦ ?_
-  let f := subsiteRingedToposHom B S hS p hp τ hτ P
-  let O := Stacks.SheafOfModules.Tensor.ringSheaf (associatedRingedTopos B S hS p hp τ hτ).O
-  have := isIso_fSharpInverseImage_subsiteRingedToposHom B S hS p hp τ hτ P
-  have : IsIso f.toModulesHom.fSharpInverseImage := RingedToposHom.isIso_fSharpInverseImageRing f
+    IsIso (Stacks.AlgebraicGeometry.Stack.subsiteUnitLowerShriekMap B S hS p hp τ hτ P) := by
+  refine Stacks.AlgebraicGeometry.Stack.isIso_subsiteUnitLowerShriekMap B S hS p hp τ hτ P fun T ↦ ?_
+  let f := Stacks.AlgebraicGeometry.Stack.subsiteRingedToposHom B S hS p hp τ hτ P
+  let O := Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Stack.associatedRingedTopos B S hS p hp τ hτ).O
+  have := Stacks.AlgebraicGeometry.Stack.isIso_fSharpInverseImage_subsiteRingedToposHom B S hS p hp τ hτ P
+  have : IsIso f.toModulesHom.fSharpInverseImage := Stacks.AlgebraicGeometry.RingedToposHom.isIso_fSharpInverseImageRing f
   -- `g^*` is restriction followed by two restrictions of scalars along isomorphisms
   let ρ := Functor.isoWhiskerRight
-      (Stacks.Sheaves.ToposPullback.restrictionModuleIso (subsiteTopology B S hS p τ P)
-        (associatedTopology B S hS p τ) P.ι O)
+      (Stacks.Sheaves.ToposPullback.restrictionModuleIso (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS p τ P)
+        (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p τ) P.ι O)
       (extendScalarsFSharp f.toModulesHom) ≪≫
     Functor.isoWhiskerLeft _
       f.toModulesHom.extendScalarsFSharpIsoRestrictScalarsOfIsIso
-  let R₀ := Stacks.Sheaves.ToposPullback.restrictionModules (subsiteTopology B S hS p τ P)
-    (associatedTopology B S hS p τ) P.ι O
+  let R₀ := Stacks.Sheaves.ToposPullback.restrictionModules (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS p τ P)
+    (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p τ) P.ι O
   let e₁ := Stacks.Sheaves.RingedPoint.restrictScalarsEquivalenceOfIso
-    (Stacks.Sheaves.ToposPullback.restrictionRingIso (subsiteTopology B S hS p τ P)
-      (associatedTopology B S hS p τ) P.ι O).symm
+    (Stacks.Sheaves.ToposPullback.restrictionRingIso (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS p τ P)
+      (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p τ) P.ι O).symm
   let e₂ := Stacks.Sheaves.RingedPoint.restrictScalarsEquivalenceOfIso
     (asIso f.toModulesHom.fSharpInverseImage)
   let Λ := e₁.functor ⋙ e₂.functor
   have hΛ : Λ.FullyFaithful := e₁.fullyFaithfulFunctor.comp e₂.fullyFaithfulFunctor
   let i₀ := SheafOfModules.unitToPushforwardObjUnit
-    (𝟙 ((P.ι.sheafPushforwardContinuous RingCat.{u} (subsiteTopology B S hS p τ P)
-      (associatedTopology B S hS p τ)).obj O))
+    (𝟙 ((P.ι.sheafPushforwardContinuous RingCat.{u} (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS p τ P)
+      (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p τ)).obj O))
   have : IsIso i₀ := Stacks.SheafOfModules.isIso_unitToPushforwardObjUnit _
   -- precomposition with an isomorphism is bijective
   have hpre : ∀ {A A' A'' : SheafOfModules.{u}
-      ((P.ι.sheafPushforwardContinuous RingCat.{u} (subsiteTopology B S hS p τ P)
-        (associatedTopology B S hS p τ)).obj O)} (i : A ⟶ A') [IsIso i],
+      ((P.ι.sheafPushforwardContinuous RingCat.{u} (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS p τ P)
+        (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p τ)).obj O)} (i : A ⟶ A') [IsIso i],
       Function.Bijective fun y : A' ⟶ A'' ↦ i ≫ y := fun i _ ↦
     ⟨fun _ _ h ↦ (cancel_epi i).1 h, fun z ↦ ⟨inv i ≫ z, by simp⟩⟩
   -- restriction of morphisms out of `O_𝒳` along the inclusion is bijective
   have hR₀ : Function.Bijective fun x : SheafOfModules.unit O ⟶ T ↦ R₀.map x := by
-    have hT : Presieve.IsSheaf (associatedTopology B S hS p τ)
+    have hT : Presieve.IsSheaf (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p τ)
         (T.val.presheaf ⋙ forget AddCommGrpCat) :=
       (isSheaf_iff_isSheaf_of_type _ _).1
-        ((sheafCompose (associatedTopology B S hS p τ) (forget AddCommGrpCat.{u})).obj
+        ((sheafCompose (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p τ) (forget AddCommGrpCat.{u})).obj
           ⟨T.val.presheaf, T.isSheaf⟩).property
     have hps : Function.Bijective (SheafOfModules.pushforwardSections
-        (𝟙 ((P.ι.sheafPushforwardContinuous RingCat.{u} (subsiteTopology B S hS p τ P)
-          (associatedTopology B S hS p τ)).obj O)) (M := T)) :=
+        (𝟙 ((P.ι.sheafPushforwardContinuous RingCat.{u} (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS p τ P)
+          (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p τ)).obj O)) (M := T)) :=
       hsec _ hT
     have hcomm : ((R₀.obj T).unitHomEquiv ∘ fun x : SheafOfModules.unit O ⟶ T ↦
         i₀ ≫ R₀.map x) = SheafOfModules.pushforwardSections _ ∘ T.unitHomEquiv :=
@@ -247,7 +247,7 @@ theorem isIso_subsiteUnitLowerShriekMap_of_bijective_sectionsPrecomp
         (hcomm ▸ hps.comp T.unitHomEquiv.bijective)
     exact ((hpre i₀).of_comp_iff' _).1 h₀
   -- transport along `g^* ≅ Λ ∘ R₀`
-  exact NatIso.bijective_map_of_bijective (F := subsiteModulePullback B S hS p hp τ hτ P)
+  exact Stacks.CategoryTheory.NatIso.bijective_map_of_bijective (F := Stacks.AlgebraicGeometry.Stack.subsiteModulePullback B S hS p hp τ hτ P)
     (G := R₀ ⋙ Λ) ρ _ _ ((hΛ.map_bijective _ _).comp (f := R₀.map) hR₀)
 
 end Subsite
@@ -256,12 +256,12 @@ end Subsite
 
 section Atlas
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : AlgebraicStacks.{u, t} B S hS} {U₀ : BigFppfOver B S hS}
-  (a : schemeStack.{u, t} B S hS U₀ ⟶ 𝒳) {τ : SiteKind} {P : ObjectProperty 𝒳.val.val.obj}
-  (hcl : IsClosedUnderSitePullback B S hS 𝒳.val.val.p P τ)
-  (hasm : AlgebraicStacks.IsSmooth B S hS a) (hasurj : IsSurjective B S hS a)
-  (hx : P ((CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk (𝟙 U₀))))
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, t} B S hS} {U₀ : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+  (a : Stacks.AlgebraicGeometry.Stack.schemeStack.{u, t} B S hS U₀ ⟶ 𝒳) {τ : Stacks.AlgebraicGeometry.SiteKind} {P : ObjectProperty 𝒳.val.val.obj}
+  (hcl : Stacks.AlgebraicGeometry.Stack.IsClosedUnderSitePullback B S hS 𝒳.val.val.p P τ)
+  (hasm : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsSmooth B S hS a) (hasurj : Stacks.AlgebraicGeometry.Stack.IsSurjective B S hS a)
+  (hx : P ((Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk (𝟙 U₀))))
 
 include hcl hasm hasurj hx
 
@@ -281,13 +281,13 @@ Global sections are morphisms out of the final presheaf `Ψ(𝟭)`, which belong
 by objects of `𝒳'` (`AlgebraicGeometry.Stack.isClosedUnderRepresentableCovers_smoothOverAtlas`),
 and on a member of such a class restriction of morphisms into a sheaf is bijective
 (`Stacks.Sites.CoverDescent.restrictHom_bijective_of_mem`). -/
-theorem bijective_sectionsPrecomp_of_atlas (F : 𝒳.val.val.objᵒᵖ ⥤ Type (u + 1))
-    (hF : Presieve.IsSheaf (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ) F) :
+theorem _root_.Stacks.AlgebraicGeometry.Stack.bijective_sectionsPrecomp_of_atlas (F : 𝒳.val.val.objᵒᵖ ⥤ Type (u + 1))
+    (hF : Presieve.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ) F) :
     Function.Bijective (P.ι.op.sectionsPrecomp (P := F)) := by
-  have := isContinuous_ι_associatedTopology_of_isClosedUnderSitePullback B S hS
+  have := Stacks.AlgebraicGeometry.Stack.isContinuous_ι_associatedTopology_of_isClosedUnderSitePullback B S hS
     𝒳.val.val.p P τ 𝒳.val.isFiberedInGroupoids hcl
-  have h𝔎 := isClosedUnderRepresentableCovers_smoothOverAtlas a τ P hcl hasm hasurj hx
-  have hF₀ : SmoothOverAtlas 𝒳 a (componentPresheaf (𝟭 𝒳.val.val.obj)) := Or.inl rfl
+  have h𝔎 := Stacks.AlgebraicGeometry.Stack.isClosedUnderRepresentableCovers_smoothOverAtlas a τ P hcl hasm hasurj hx
+  have hF₀ : Stacks.AlgebraicGeometry.Stack.SmoothOverAtlas 𝒳 a (componentPresheaf (𝟭 𝒳.val.val.obj)) := Or.inl rfl
   exact bijective_sectionsPrecomp_of_bijective_restrictHom P.ι _ F componentPresheafIdUnique
     (restrictHom_bijective_of_mem _ h𝔎 hF₀ F hF)
 
@@ -296,11 +296,11 @@ universe of the schemes.** The form of
 `AlgebraicGeometry.Stack.bijective_sectionsPrecomp_of_atlas` for sheaves of sets with values in
 `Type u`, the universe in which the sections of the structure sheaf and of sheaves of modules on
 `𝒳` live; it follows by lifting the sheaf to `Type (u + 1)`. -/
-theorem bijective_sectionsPrecomp_of_atlas_ulift (F : 𝒳.val.val.objᵒᵖ ⥤ Type u)
-    (hF : Presieve.IsSheaf (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ) F) :
+theorem _root_.Stacks.AlgebraicGeometry.Stack.bijective_sectionsPrecomp_of_atlas_ulift (F : 𝒳.val.val.objᵒᵖ ⥤ Type u)
+    (hF : Presieve.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ) F) :
     Function.Bijective (P.ι.op.sectionsPrecomp (P := F)) :=
   bijective_sectionsPrecomp_of_uliftFunctor.{u, u + 1} P.ι.op F
-    (bijective_sectionsPrecomp_of_atlas a hcl hasm hasurj hx _
+    (Stacks.AlgebraicGeometry.Stack.bijective_sectionsPrecomp_of_atlas a hcl hasm hasurj hx _
       ((Presieve.isSheaf_comp_uliftFunctor_iff _).2 hF))
 
 end Atlas
@@ -309,23 +309,23 @@ end Atlas
 
 namespace LisseEtale
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : AlgebraicStacks.{u, t} B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, t} B S hS)
 
-attribute [local instance] isContinuous_inclusion' isCocontinuous_inclusion'
+attribute [local instance] Stacks.AlgebraicGeometry.Stack.LisseEtale.isContinuous_inclusion' Stacks.AlgebraicGeometry.Stack.LisseEtale.isCocontinuous_inclusion'
 
 /-- **Restriction of global sections to the lisse-étale site is bijective.** For every sheaf of
 sets `ℱ` on `𝒳_étale` of an algebraic stack, `Γ(𝒳_étale, ℱ) = Γ(𝒳_{lisse,étale}, g⁻¹ℱ)`: the
 smooth objects are closed under the morphisms lying over smooth morphisms of schemes, and they
 contain the distinguished object of any smooth surjective presentation of `𝒳`. -/
-theorem bijective_sectionsPrecomp_inclusion (F : 𝒳.val.val.objᵒᵖ ⥤ Type u)
-    (hF : Presieve.IsSheaf (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)) F) :
+theorem _root_.Stacks.AlgebraicGeometry.Stack.LisseEtale.bijective_sectionsPrecomp_inclusion (F : 𝒳.val.val.objᵒᵖ ⥤ Type u)
+    (hF : Presieve.IsSheaf (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒳.val.val.p (Stacks.AlgebraicGeometry.etaleTopology B)) F) :
     Function.Bijective
-      ((smoothObject.{u, t} B S hS 𝒳).ι.op.sectionsPrecomp (P := F)) := by
-  obtain ⟨U₀, a, hasm, hasurj⟩ := exists_smooth_surjective_schemeStack.{u, t} B S hS 𝒳
-  exact bijective_sectionsPrecomp_of_atlas_ulift a
-    (Or.inl ⟨rfl, fun f hf hy ↦ closedUnderSmoothMorphisms.{u, t} B S hS 𝒳 f hf hy⟩) hasm hasurj
-    (smoothObject_map.{u, t} B S hS a hasm ⟨_, smoothObject_schemeStack_id.{u, t} B S hS U₀⟩)
+      ((Stacks.AlgebraicGeometry.Stack.smoothObject.{u, t} B S hS 𝒳).ι.op.sectionsPrecomp (P := F)) := by
+  obtain ⟨U₀, a, hasm, hasurj⟩ := Stacks.AlgebraicGeometry.Stack.exists_smooth_surjective_schemeStack.{u, t} B S hS 𝒳
+  exact Stacks.AlgebraicGeometry.Stack.bijective_sectionsPrecomp_of_atlas_ulift a
+    (Or.inl ⟨rfl, fun f hf hy ↦ Stacks.AlgebraicGeometry.Stack.LisseEtale.closedUnderSmoothMorphisms.{u, t} B S hS 𝒳 f hf hy⟩) hasm hasurj
+    (Stacks.AlgebraicGeometry.Stack.LisseEtale.smoothObject_map.{u, t} B S hS a hasm ⟨_, Stacks.AlgebraicGeometry.Stack.smoothObject_schemeStack_id.{u, t} B S hS U₀⟩)
     F hF
 
 /-- **Stacks 078A (1)**: `g_!O_{𝒳_{lisse,étale}} = O_𝒳` for every algebraic stack `𝒳`. The
@@ -335,10 +335,10 @@ the structure sheaf of the lisse-étale site to the structure sheaf of `𝒳` �
 the adjunction `g_! ⊣ g^*` of **Stacks 0789** (1) of the identification
 `O_{𝒳_{lisse,étale}} = g^{-1}O_𝒳` — is an isomorphism. -/
 @[stacks 078A "part (1): `g_!O_{𝒳_{lisse,étale}} = O_𝒳` for every algebraic stack `𝒳`"]
-theorem isIso_unitLowerShriekMap_algebraicStack : IsIso (unitLowerShriekMap.{u, t} B S hS 𝒳) :=
-  isIso_subsiteUnitLowerShriekMap_of_bijective_sectionsPrecomp B S hS 𝒳.val.val.p
-    𝒳.val.isFiberedInGroupoids (etaleTopology B) (etaleTopology_le_topology B)
-    (smoothObject.{u, t} B S hS 𝒳) (bijective_sectionsPrecomp_inclusion B S hS 𝒳)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.LisseEtale.isIso_unitLowerShriekMap_algebraicStack : IsIso (Stacks.AlgebraicGeometry.Stack.LisseEtale.unitLowerShriekMap.{u, t} B S hS 𝒳) :=
+  Stacks.AlgebraicGeometry.Stack.isIso_subsiteUnitLowerShriekMap_of_bijective_sectionsPrecomp B S hS 𝒳.val.val.p
+    𝒳.val.isFiberedInGroupoids (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)
+    (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, t} B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.LisseEtale.bijective_sectionsPrecomp_inclusion B S hS 𝒳)
 
 end LisseEtale
 
@@ -346,25 +346,25 @@ end LisseEtale
 
 namespace FlatFppf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : AlgebraicStacks.{u, t} B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, t} B S hS)
 
-attribute [local instance] isContinuous_inclusion' isCocontinuous_inclusion'
+attribute [local instance] Stacks.AlgebraicGeometry.Stack.FlatFppf.isContinuous_inclusion' Stacks.AlgebraicGeometry.Stack.FlatFppf.isCocontinuous_inclusion'
 
 /-- **Restriction of global sections to the flat-fppf site is bijective.** For every sheaf of
 sets `ℱ` on `𝒳_fppf` of an algebraic stack, `Γ(𝒳_fppf, ℱ) = Γ(𝒳_{flat,fppf}, g⁻¹ℱ)`: the flat
 objects are closed under the morphisms lying over flat, locally finitely presented morphisms of
 schemes, and they contain the distinguished object of any smooth surjective presentation of
 `𝒳`. -/
-theorem bijective_sectionsPrecomp_inclusion (F : 𝒳.val.val.objᵒᵖ ⥤ Type u)
-    (hF : Presieve.IsSheaf (associatedTopology B S hS 𝒳.val.val.p B.topology) F) :
-    Function.Bijective ((objectProperty B S hS 𝒳).ι.op.sectionsPrecomp (P := F)) := by
-  obtain ⟨U₀, a, hasm, hasurj⟩ := exists_smooth_surjective_schemeStack.{u, t} B S hS 𝒳
-  exact bijective_sectionsPrecomp_of_atlas_ulift a
-    (Or.inr ⟨rfl, fun f hf hlfp hy ↦ closedUnderFlatMorphisms B S hS 𝒳 f hf hlfp hy⟩) hasm hasurj
-    (flatObject_map B S hS a (AlgebraicStacks.isFlat_of_isSmooth B S hS a hasm)
-      ⟨_, AlgebraicStacks.isFlat_of_isSmooth B S hS _
-        (smoothObject_schemeStack_id.{u, t} B S hS U₀)⟩)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.FlatFppf.bijective_sectionsPrecomp_inclusion (F : 𝒳.val.val.objᵒᵖ ⥤ Type u)
+    (hF : Presieve.IsSheaf (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒳.val.val.p B.topology) F) :
+    Function.Bijective ((Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒳).ι.op.sectionsPrecomp (P := F)) := by
+  obtain ⟨U₀, a, hasm, hasurj⟩ := Stacks.AlgebraicGeometry.Stack.exists_smooth_surjective_schemeStack.{u, t} B S hS 𝒳
+  exact Stacks.AlgebraicGeometry.Stack.bijective_sectionsPrecomp_of_atlas_ulift a
+    (Or.inr ⟨rfl, fun f hf hlfp hy ↦ Stacks.AlgebraicGeometry.Stack.FlatFppf.closedUnderFlatMorphisms B S hS 𝒳 f hf hlfp hy⟩) hasm hasurj
+    (Stacks.AlgebraicGeometry.Stack.FlatFppf.flatObject_map B S hS a (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isFlat_of_isSmooth B S hS a hasm)
+      ⟨_, Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isFlat_of_isSmooth B S hS _
+        (Stacks.AlgebraicGeometry.Stack.smoothObject_schemeStack_id.{u, t} B S hS U₀)⟩)
     F hF
 
 /-- **Stacks 078A (2)**: `g_!O_{𝒳_{flat,fppf}} = O_𝒳` for every algebraic stack `𝒳`. The
@@ -374,10 +374,10 @@ structure sheaf of the flat-fppf site to the structure sheaf of `𝒳` — the t
 adjunction `g_! ⊣ g^*` of **Stacks 0789** (2) of the identification
 `O_{𝒳_{flat,fppf}} = g^{-1}O_𝒳` — is an isomorphism. -/
 @[stacks 078A "part (2): `g_!O_{𝒳_{flat,fppf}} = O_𝒳` for every algebraic stack `𝒳`"]
-theorem isIso_unitLowerShriekMap_algebraicStack : IsIso (unitLowerShriekMap B S hS 𝒳) :=
-  isIso_subsiteUnitLowerShriekMap_of_bijective_sectionsPrecomp B S hS 𝒳.val.val.p
-    𝒳.val.isFiberedInGroupoids B.topology le_rfl (objectProperty B S hS 𝒳)
-    (bijective_sectionsPrecomp_inclusion B S hS 𝒳)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.FlatFppf.isIso_unitLowerShriekMap_algebraicStack : IsIso (Stacks.AlgebraicGeometry.Stack.FlatFppf.unitLowerShriekMap B S hS 𝒳) :=
+  Stacks.AlgebraicGeometry.Stack.isIso_subsiteUnitLowerShriekMap_of_bijective_sectionsPrecomp B S hS 𝒳.val.val.p
+    𝒳.val.isFiberedInGroupoids B.topology le_rfl (Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒳)
+    (Stacks.AlgebraicGeometry.Stack.FlatFppf.bijective_sectionsPrecomp_inclusion B S hS 𝒳)
 
 end FlatFppf
 

@@ -28,6 +28,7 @@ The forms for monomorphisms and epimorphisms of sheaves with values in any categ
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite
 
 universe w v₁ v₂ u₁ u₂
@@ -81,3 +82,4 @@ theorem isLocallySurjective_of_isLocallySurjective_sheafPushforwardContinuous_ma
   refine (NatTrans.naturality_apply α.hom k.op x).trans ?_
   rw [hx]
   simp only [op_comp, Functor.map_comp_apply]
+end Stacks

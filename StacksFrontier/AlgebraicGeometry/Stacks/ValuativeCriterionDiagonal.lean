@@ -78,9 +78,10 @@ different structure of the same name in the root namespace shadows it under `ope
 * [Stacks Project, Tag 0H18](https://stacks.math.columbia.edu/tag/0H18)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Bicategory
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 attribute [local implicit_reducible] CategoryTheory.Bicategory.InducedBicategory
   CategoryTheory.BasedCategory.ofFunctor
@@ -128,14 +129,14 @@ theorem relativeDiagonal_whiskerLeft_twoFibreProductCell (f : 𝒳 ⟶ 𝒴) :
 /-- **The comparison of a point of the form `Δ_f ∘ a` is the identity**, the previous statement
 precomposed with a 1-morphism `a`. -/
 theorem whiskerLeft_relativeDiagonal_whiskerLeft_twoFibreProductCell (f : 𝒳 ⟶ 𝒴)
-    {A : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (a : A ⟶ 𝒳.val) :
+    {A : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (a : A ⟶ 𝒳.val) :
     (a ≫ (relativeDiagonal B S hS f).hom) ◁ twoFibreProductCell B S hS f = 𝟙 _ :=
   (congrArg (fun t => a ◁ t)
     (relativeDiagonal_whiskerLeft_twoFibreProductCell B S hS f)).trans (whiskerLeft_id a _)
 
 /-- **Whiskering a 2-morphism into the relative diagonal is undone by the first projection.** -/
 theorem whiskerRight_relativeDiagonal_whiskerRight_fst {f : 𝒳 ⟶ 𝒴}
-    {A : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} {a b : A ⟶ 𝒳.val}
+    {A : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} {a b : A ⟶ 𝒳.val}
     (η : a ⟶ b) :
     (η ▷ (relativeDiagonal B S hS f).hom) ▷ (twoFibreProductSquare B S hS f f).fst.hom = η := by
   refine Bicategory.InducedBicategory.hom₂_ext (BasedNatTrans.ext _ _ (NatTrans.ext ?_))
@@ -144,7 +145,7 @@ theorem whiskerRight_relativeDiagonal_whiskerRight_fst {f : 𝒳 ⟶ 𝒴}
 
 /-- **Whiskering a 2-morphism into the relative diagonal is undone by the second projection.** -/
 theorem whiskerRight_relativeDiagonal_whiskerRight_snd {f : 𝒳 ⟶ 𝒴}
-    {A : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} {a b : A ⟶ 𝒳.val}
+    {A : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} {a b : A ⟶ 𝒳.val}
     (η : a ⟶ b) :
     (η ▷ (relativeDiagonal B S hS f).hom) ▷ (twoFibreProductSquare B S hS f f).snd.hom = η := by
   refine Bicategory.InducedBicategory.hom₂_ext (BasedNatTrans.ext _ _ (NatTrans.ext ?_))
@@ -360,7 +361,7 @@ def dottedArrowOfProjections
   compat := by
     refine Bicategory.InducedBicategory.hom₂_ext (BasedNatTrans.ext _ _ (NatTrans.ext ?_))
     funext z
-    refine TwoFibreProductOver.Hom.ext' ?_ ?_
+    refine CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ ?_
     · have h := congrArg (fun η => η.hom.app z) h₁
       change (D.γ.hom.app z).a = (β.hom.app (D.j.hom.obj z)).a ≫ α.hom.app z at h
       change (D.γ.hom.app z).a = (β.hom.app (D.j.hom.obj z)).a ≫ 𝟙 _ ≫ α.hom.app z
@@ -400,7 +401,7 @@ theorem beta_eq_of_fillers (θ : d₁.a ⟶ d₂.a)
     (h₁ : diagonalFillerFst B S hS D d₂ = diagonalFillerFst B S hS D d₁ ≫ θ)
     (h₂ : diagonalFillerSnd B S hS D d₂ = diagonalFillerSnd B S hS D d₁ ≫ θ) :
     d₂.β = d₁.β ≫ (θ ▷ (relativeDiagonal B S hS f).hom) := by
-  refine CatFiberedInGroupoids.hom₂_ext_of_whiskerRight_twoFibreProductSquare.{u, u, u + 1,
+  refine CategoryTheory.CatFiberedInGroupoids.hom₂_ext_of_whiskerRight_twoFibreProductSquare.{u, u, u + 1,
     u + 1} ?_ ?_
   · change diagonalFillerFst B S hS D d₂
       = (d₁.β ≫ (θ ▷ (relativeDiagonal B S hS f).hom))
@@ -455,12 +456,12 @@ of the two projections of the 2-fibre product on invertible 2-cells. -/
 theorem exists_diagonalDottedArrowHom_eq
     (m : diagonalDottedArrowFst B S hS D ⟶ diagonalDottedArrowSnd B S hS D) :
     ∃ e, diagonalDottedArrowHom B S hS D e = m := by
-  have hP : Bicategory.IsTwoFibreProduct
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom f.hom) :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have hP : CategoryTheory.Bicategory.IsTwoFibreProduct
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom f.hom) :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       f.hom f.hom
-  have hmiso : IsIso m.θ := (CatFiberedInGroupoids.homGroupoid _ _).all_isIso _
-  have hex := Bicategory.twoFibreProduct_jointlyFaithful hP D.y
+  have hmiso : IsIso m.θ := (CategoryTheory.CatFiberedInGroupoids.homGroupoid _ _).all_isIso _
+  have hex := CategoryTheory.Bicategory.twoFibreProduct_jointlyFaithful hP D.y
     ((D.y ≫ (twoFibreProductSquare B S hS f f).snd.hom) ≫ (relativeDiagonal B S hS f).hom)
     (@asIso _ _ _ _ m.θ hmiso) (Iso.refl _) (by
       refine Bicategory.InducedBicategory.hom₂_ext (BasedNatTrans.ext _ _ (NatTrans.ext ?_))
@@ -500,7 +501,7 @@ valuative diagram for the relative diagonal of `f` correspond bijectively to the
 `(a₁, α₁, id) ⟶ (a₂, α₂, φ)` of dotted arrows for `f`, by `d ↦ (β ⋆ pr₁) ∘ (β ⋆ pr₂)⁻¹`. -/
 @[stacks 0E8L "part (2): isomorphism classes are the morphisms between the two dotted arrows"]
 noncomputable def diagonalDottedArrowClassesEquiv :
-    Quotient (isIsomorphicSetoid
+    _root_.Quotient (isIsomorphicSetoid
         (CategoryTheory.DottedArrow D.x D.j (relativeDiagonal B S hS f).hom D.y D.γ)) ≃
       (diagonalDottedArrowFst B S hS D ⟶ diagonalDottedArrowSnd B S hS D) := by
   refine Equiv.ofBijective (Quotient.lift (diagonalDottedArrowHom B S hS D)
@@ -525,3 +526,4 @@ end Compare
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

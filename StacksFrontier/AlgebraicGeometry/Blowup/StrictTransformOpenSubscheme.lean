@@ -58,18 +58,20 @@ supported away from `U`, and the base change is an isomorphism over `U'` because
 * [Stacks Project, Tag 07ZU](https://stacks.math.columbia.edu/tag/07ZU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A centre supported on exactly the complement of `U` has the inverse image of `U` as the
 complement of its exceptional divisor.** The exceptional ideal is the inverse-image ideal sheaf of
 the centre, so the support of the one is the inverse image of the support of the other. -/
-theorem preimage_eq_compl_support_exceptionalIdeal {S : Scheme.{u}} (ℐ : S.IdealSheafData)
+theorem preimage_eq_compl_support_exceptionalIdeal {S : AlgebraicGeometry.Scheme.{u}} (ℐ : S.IdealSheafData)
     (U : S.Opens) (h : (ℐ.support : Set S) = (U : Set S)ᶜ) :
     (blowUpToBase ℐ ⁻¹ᵁ U : (blowUp ℐ).Opens) = (exceptionalIdeal ℐ).support.compl := by
   have hs : ∀ y : blowUp ℐ, y ∈ ((exceptionalIdeal ℐ).support : Set (blowUp ℐ)) ↔
@@ -81,7 +83,7 @@ theorem preimage_eq_compl_support_exceptionalIdeal {S : Scheme.{u}} (ℐ : S.Ide
   rw [hs x, h]
   simp
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **Stacks Project, Tag 081S**, with the flatness clause of [Stacks, Tag 081R] carried as a
 hypothesis. Let `S` be a quasi-compact and quasi-separated scheme, let `f : X ⟶ S` be separated and
@@ -89,10 +91,10 @@ of finite type and let `U ⊆ S` be a quasi-compact open over which `f` is an is
 `U`-admissible centre whose strict transform is flat, there is a `U`-admissible centre along whose
 blowup the strict transform of `X` is an open subscheme. -/
 theorem strictTransformOpenImmersion_of_flatteningCentre [CompactSpace S] [QuasiSeparatedSpace S]
-    [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] (U : S.Opens)
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (U : S.Opens)
     (hU : IsCompact (U : Set S)) [IsIso (f ∣_ U)]
     (hflat : ∃ I : S.IdealSheafData, FinitePresentation I.subschemeι ∧
-      Disjoint (U : Set S) (I.support : Set S) ∧ Flat (strictTransformToBlowUp f I)) :
+      Disjoint (U : Set S) (I.support : Set S) ∧ AlgebraicGeometry.Flat (strictTransformToBlowUp f I)) :
     StrictTransformOpenImmersion f U := by
   obtain ⟨ℐ, hfp, hsupp, -, hflat', hfpst⟩ :=
     exists_isAdmissibleBlowup_flat_finitePresentation_support_eq_compl_of_flatteningCentre f U hU
@@ -107,14 +109,14 @@ theorem strictTransformOpenImmersion_of_flatteningCentre [CompactSpace S] [Quasi
     exact Stacks.Divisors.isSchemeTheoreticallyDense_compl_of_isEffectiveCartierDivisor
       (exceptionalIdeal ℐ) inferInstance
   have hretro : IsRetrocompact ((blowUpToBase ℐ ⁻¹ᵁ U : (blowUp ℐ).Opens) : Set (blowUp ℐ)) := by
-    have hqc : QuasiCompact (blowUpToBase ℐ ⁻¹ᵁ U).ι := by
+    have hqc : AlgebraicGeometry.QuasiCompact (blowUpToBase ℐ ⁻¹ᵁ U).ι := by
       rw [hEV]
       infer_instance
     rw [IsRetrocompact_iff_isSpectralMap_subtypeVal]
-    exact quasiCompact_iff_isSpectralMap.mp hqc
-  have _ : Flat (strictTransformToBlowUp f ℐ) := hflat'
-  have _ : IsSeparated (pullback.snd f (blowUpToBase ℐ)) := inferInstance
-  have _ : IsSeparated (strictTransformToBlowUp f ℐ) := inferInstance
+    exact AlgebraicGeometry.quasiCompact_iff_isSpectralMap.mp hqc
+  have _ : AlgebraicGeometry.Flat (strictTransformToBlowUp f ℐ) := hflat'
+  have _ : AlgebraicGeometry.IsSeparated (pullback.snd f (blowUpToBase ℐ)) := inferInstance
+  have _ : AlgebraicGeometry.IsSeparated (strictTransformToBlowUp f ℐ) := inferInstance
   have _ : IsIso (strictTransformToBlowUp f ℐ ∣_ (blowUpToBase ℐ ⁻¹ᵁ U)) :=
     isIso_strictTransformToBlowUp_morphismRestrict f ℐ U hdisj
   exact ⟨ℐ, hfp, hdisj,
@@ -132,9 +134,9 @@ through `AlgebraicGeometry.exists_isAdmissibleBlowup_flat_strictTransform`. No t
 because that hypothesis, which omits the hypotheses (2)-(5) of [Stacks, Tag 0815], is false in
 general. -/
 theorem strictTransformOpenImmersion_of_affineCharts [CompactSpace S] [QuasiSeparatedSpace S]
-    [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] (U : S.Opens)
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (U : S.Opens)
     (hU : IsCompact (U : Set S)) [IsIso (f ∣_ U)]
-    (H : AffineChartFlatteningCentre f X.unitModule U) :
+    (H : AffineChartFlatteningCentre f (AlgebraicGeometry.Scheme.unitModule X) U) :
     StrictTransformOpenImmersion f U :=
   strictTransformOpenImmersion_of_flatteningCentre f U hU
     (let ⟨I, hIfp, hIdisj, _, hIflat⟩ := exists_isAdmissibleBlowup_flat_strictTransform f U hU H
@@ -143,3 +145,4 @@ theorem strictTransformOpenImmersion_of_affineCharts [CompactSpace S] [QuasiSepa
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -52,15 +52,17 @@ proof of **Stacks 0775** (2) which identifies the cohomology of the 2-fibre prod
 * [Stacks Project, Tag 06PX](https://stacks.math.columbia.edu/tag/06PX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Sites.CoverDescent
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Sites.CoverDescent
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The presheaves represented by flat 1-morphisms.** The class of presheaves of sets on `𝒳`
 consisting of the presheaves of components `Ψ(z)` of the flat 1-morphisms `z : 𝒯 ⟶ 𝒳` of
@@ -68,15 +70,15 @@ algebraic stacks whose underlying functor is faithful. -/
 def FlatOverStack (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (F : 𝒳.val.val.objᵒᵖ ⥤ Type (u + 1)) : Prop :=
   ∃ (𝒯 : AlgebraicStacks.{u, w} B S hS) (z : 𝒯 ⟶ 𝒳),
-    (CatFiberedInGroupoids.homFunctor z.hom).Faithful ∧ AlgebraicStacks.IsFlat B S hS z ∧
-      F = componentPresheaf (CatFiberedInGroupoids.homFunctor z.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor z.hom).Faithful ∧ AlgebraicStacks.IsFlat B S hS z ∧
+      F = componentPresheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor z.hom)
 
 /-- **The image of the identity of `D` under a flat 1-morphism out of `(Sch/D)` is a flat
 object.** -/
 lemma flatObject_atlasObj {𝒳 : AlgebraicStacks.{u, w} B S hS} {D : BigFppfOver B S hS}
     (g : schemeStack.{u, w} B S hS D ⟶ 𝒳) (hg : AlgebraicStacks.IsFlat B S hS g) :
     flatObject B S hS 𝒳.val
-      ((CatFiberedInGroupoids.homFunctor g.hom).obj (Over.mk (𝟙 D))) :=
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj (Over.mk (𝟙 D))) :=
   FlatFppf.flatObject_map B S hS g hg ⟨Over.mk (𝟙 D), flatObject_schemeStack_id.{u, w} B S hS D⟩
 
 /-- **The presheaves represented by flat 1-morphisms are closed under representable covers by
@@ -93,8 +95,8 @@ theorem isClosedUnderRepresentableCovers_flatOverStack (𝒳 : AlgebraicStacks.{
       (isClosedUnderSitePullback_flatObject 𝒳 (τ := .fppf) (Or.inr rfl))
     IsClosedUnderRepresentableCovers.{u + 1}
       (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf)
-      ((FlatFppf.objectProperty B S hS 𝒳).ι.inheritedTopology
-        (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf))
+      ((CategoryTheory.Functor.inheritedTopology (FlatFppf.objectProperty B S hS 𝒳).ι
+        (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf)))
       (FlatFppf.objectProperty B S hS 𝒳).ι (FlatOverStack 𝒳) := by
   have hcl := isClosedUnderSitePullback_flatObject 𝒳 (τ := .fppf) (Or.inr rfl)
   let P := FlatFppf.objectProperty B S hS 𝒳
@@ -107,33 +109,33 @@ theorem isClosedUnderRepresentableCovers_flatOverStack (𝒳 : AlgebraicStacks.{
     fun D => inferInstanceAs (Over.forget D).Faithful
   intro F hF
   obtain ⟨𝒯, q, hfaith, hq, rfl⟩ := hF
-  have hz : CatFiberedInGroupoids.homFunctor q.hom ⋙ 𝒳.val.val.p = 𝒯.val.val.p := q.hom.hom.w
+  have hz : CategoryTheory.CatFiberedInGroupoids.homFunctor q.hom ⋙ 𝒳.val.val.p = 𝒯.val.val.p := q.hom.hom.w
   obtain ⟨D, e, hesm, hesurj⟩ := exists_smooth_surjective_schemeStack.{u, w} B S hS 𝒯
   have := hfaithD D
-  have hy : P ((CatFiberedInGroupoids.homFunctor e.hom ⋙
-      CatFiberedInGroupoids.homFunctor q.hom).obj (Over.mk (𝟙 D))) :=
+  have hy : P ((CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom ⋙
+      CategoryTheory.CatFiberedInGroupoids.homFunctor q.hom).obj (Over.mk (𝟙 D))) :=
     flatObject_atlasObj (e ≫ q) (AlgebraicStacks.isFlat_comp B S hS e q
       (AlgebraicStacks.isFlat_of_isSmooth B S hS e hesm) hq)
   let E₀ := componentPresheafIsoOfIsTerminal
-    (CatFiberedInGroupoids.homFunctor e.hom ⋙ CatFiberedInGroupoids.homFunctor q.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor q.hom)
     (Over.mkIdTerminal (X := D))
   have := isLocallySurjective_componentPresheafMap_atlas .fppf hgen
-    (CatFiberedInGroupoids.homFunctor q.hom) hz e hesm hesurj
-  let t := E₀.inv ≫ componentPresheafMap (CatFiberedInGroupoids.homFunctor q.hom)
-    (CatFiberedInGroupoids.homFunctor e.hom) ≫ (Iso.refl _).hom
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor q.hom) hz e hesm hesurj
+  let t := E₀.inv ≫ componentPresheafMap (CategoryTheory.CatFiberedInGroupoids.homFunctor q.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom) ≫ (Iso.refl _).hom
   have ht : Presheaf.IsLocallySurjective
       (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf) t := inferInstance
   refine ⟨⟨_, hy⟩, t, ht, Presheaf.isLocallySurjective_whisker
-    (P.ι.inheritedTopology (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf))
+    ((CategoryTheory.Functor.inheritedTopology P.ι (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf)))
     (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf) P.ι t, fun r => ?_⟩
-  obtain ⟨E, -⟩ := exists_tuplePresheaf_iso_cechTower (CatFiberedInGroupoids.homFunctor q.hom)
+  obtain ⟨E, -⟩ := exists_tuplePresheaf_iso_cechTower (CategoryTheory.CatFiberedInGroupoids.homFunctor q.hom)
     hz e (r + 1)
   have := faithful_cechTower e (r + 1)
-  have : (CatFiberedInGroupoids.homFunctor (cechTower B S hS e (r + 1)).2.hom).Faithful :=
+  have : (CategoryTheory.CatFiberedInGroupoids.homFunctor (cechTower B S hS e (r + 1)).2.hom).Faithful :=
     Functor.Faithful.of_comp_eq (cechTower B S hS e (r + 1)).2.hom.hom.w
   refine ⟨_, ⟨(cechTower B S hS e (r + 1)).1, (cechTower B S hS e (r + 1)).2 ≫ q,
-    inferInstanceAs (CatFiberedInGroupoids.homFunctor (cechTower B S hS e (r + 1)).2.hom ⋙
-      CatFiberedInGroupoids.homFunctor q.hom).Faithful,
+    inferInstanceAs (CategoryTheory.CatFiberedInGroupoids.homFunctor (cechTower B S hS e (r + 1)).2.hom ⋙
+      CategoryTheory.CatFiberedInGroupoids.homFunctor q.hom).Faithful,
     AlgebraicStacks.isFlat_comp B S hS _ q
       (AlgebraicStacks.isFlat_of_isSmooth B S hS _ (isSmooth_cechTower e hesm (r + 1))) hq,
     rfl⟩, ⟨tuplePresheafCompIso E₀.symm _ (Iso.refl _) (r + 1) ≪≫ E⟩⟩
@@ -141,3 +143,4 @@ theorem isClosedUnderRepresentableCovers_flatOverStack (𝒳 : AlgebraicStacks.{
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

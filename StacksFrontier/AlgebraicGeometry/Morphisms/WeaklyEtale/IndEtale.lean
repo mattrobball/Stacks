@@ -27,9 +27,11 @@ uses Mathlib's class `Algebra.WeaklyEtale`.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- The universe-monomorphic form of `Algebra.weaklyEtale_of_ind_etale`: it is obtained by
 transporting the two rings into a common universe along the canonical `ULift` equivalences. -/
@@ -53,3 +55,4 @@ theorem weaklyEtale_of_ind_etale {A B : Type*} [CommRing A] [CommRing B]
     Algebra.WeaklyEtale A B := weaklyEtale_of_indEtale h
 
 end Algebra
+end Stacks

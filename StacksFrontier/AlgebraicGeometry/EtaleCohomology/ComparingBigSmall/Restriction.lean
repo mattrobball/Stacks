@@ -64,11 +64,13 @@ small, so the results need no sheafification hypothesis.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Abelian sheaves on an essentially small site admit sheafification.
 
@@ -79,14 +81,14 @@ elaborated form; use it by name only where a term is wanted. -/
 private theorem hasSheafifyAbSite
     {C : Type (u + 1)} [Category.{u + 1} C] (J : GrothendieckTopology C) :
     HasSheafify J Ab.{u + 1} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u + 1, u + 1, u + 1} J
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u + 1, u + 1, u + 1} J
 
 variable (B : BigEtaleSite.{u})
 
 /-- The inclusion of the small étale category of `S` into the big étale category over `S`
 preserves fibre products. -/
 private instance smallEtaleInclusion_preservesPullbacks
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     PreservesLimitsOfShape WalkingCospan (SmallEtale.inclusion B S hS) := by
   have hforget : PreservesLimitsOfShape WalkingCospan
       (SmallEtale.inclusion B S hS ⋙ Over.forget (B.obj S hS)) := by
@@ -104,13 +106,13 @@ private instance smallEtaleInclusion_preservesPullbacks
     (SmallEtale.inclusion B S hS) (Over.forget (B.obj S hS))
 
 /-- The small étale category of `S` has finite limits. -/
-private instance smallEtale_hasFiniteLimits (S : Scheme.{u}) (hS : B.Contains S) :
+private instance smallEtale_hasFiniteLimits (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasFiniteLimits (SmallEtale B S hS) :=
   hasFiniteLimits_of_hasTerminal_and_pullbacks
 
 /-- The inclusion of the small étale category of `S` preserves equalizers. -/
 private instance smallEtaleInclusion_preservesEqualizers
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     PreservesLimitsOfShape WalkingParallelPair (SmallEtale.inclusion B S hS) := by
   let : PreservesLimitsOfShape (Discrete PEmpty.{1}) (SmallEtale.inclusion B S hS) :=
     preservesLimitsOfShape_pempty_of_preservesTerminal _
@@ -120,14 +122,14 @@ private instance smallEtaleInclusion_preservesEqualizers
 
 /-- The inclusion of the small étale category of `S` into the big étale category over `S` is a
 continuous functor of sites. -/
-private instance smallEtaleInclusion_isContinuous (S : Scheme.{u}) (hS : B.Contains S) :
+private instance smallEtaleInclusion_isContinuous (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (SmallEtale.inclusion B S hS).IsContinuous
       (SmallEtale.topology B S hS) (BigEtaleOver.topology B S hS) :=
   (smallEtaleInclusion_isMorphismOfSites B S hS).toIsContinuous
 
 /-- The inclusion of the small étale category of `S` preserves finite limits. -/
 private instance smallEtaleInclusion_preservesFiniteLimits
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     PreservesFiniteLimits (SmallEtale.inclusion B S hS) := by
   let : PreservesLimit (Functor.empty.{0} (SmallEtale B S hS))
       (SmallEtale.inclusion B S hS) := smallEtaleInclusion_preservesTerminal B S hS
@@ -145,7 +147,7 @@ imports it: that copy is `private`, so it is not exported and does not take part
 search here. Deleting this one leaves `PreservesLimitsOfShape WalkingCospan` unsynthesizable
 at the two `Over.map` sites below. -/
 private instance overMap_preservesLimitsOfConnectedShape
-    (T S : B.Scheme) (f : T ⟶ S) (I : Type*) [SmallCategory I] [IsConnected I]
+    (T S : B.Scheme) (f : T ⟶ S) (I : Type*) [SmallCategory I] [CategoryTheory.IsConnected I]
     [HasLimitsOfShape I (Over (B.obj T.obj T.property))]
     [HasLimitsOfShape I (Over (B.obj S.obj S.property))] :
     PreservesLimitsOfShape I (Over.map f) := by
@@ -209,7 +211,7 @@ from the big étale site over `S` to the small étale site of `S` is injective. 
 @[stacks 0758 "part (1)(b): restriction to the small étale site preserves injective abelian \
 sheaves"]
 public theorem injective_smallEtaleRestriction
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (I : Sheaf (BigEtaleOver.topology B S hS) Ab.{u + 1})
     [Injective I] :
     Injective (((SmallEtale.inclusion B S hS).sheafPushforwardContinuous
@@ -236,7 +238,7 @@ abelian sheaves from the big étale site to the small étale site is K-injective
 @[stacks 0758 "part (2)(b): restriction to the small étale site preserves K-injective \
 complexes of abelian sheaves"]
 public theorem isKInjective_smallEtaleRestriction
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (I : CochainComplex (Sheaf (BigEtaleOver.topology B S hS) Ab.{u + 1}) ℤ)
     [I.IsKInjective] :
     CochainComplex.IsKInjective
@@ -262,3 +264,4 @@ public theorem isKInjective_smallEtaleRestrictionAlong
   isKInjective_mapHomologicalComplex_sheafPushforwardContinuous _ _ _ I
 
 end AlgebraicGeometry
+end Stacks

@@ -91,11 +91,12 @@ mathematical object.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w₁ w₂ w₃ u
 
@@ -203,6 +204,7 @@ theorem schemeModulesComparison_functor_map_singleFunctor_map (X : AlgebraicGeom
 end StacksDraft.DerivedModel
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open StacksDraft.DerivedModel
 
@@ -229,18 +231,18 @@ end Bifunctor
 
 section DerivedExternalTensor
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- The map `u ⊠ v : K ⊠ L ⟶ K' ⊠ L'` of derived external tensor products, with the three models
 of the derived categories as binders, like `AlgebraicGeometry.derivedExternalTensor`. At the
 locally small model it is `AlgebraicGeometry.derivedExternalTensorMap`
 (`AlgebraicGeometry.derivedExternalTensorMapAt_eq`). -/
 def derivedExternalTensorMapAt [HasDerivedCategory.{w₁} X.Modules]
-    [HasDerivedCategory.{w₂} Y.Modules] [HasDerivedCategory.{w₃} (pullback f g).Modules]
+    [HasDerivedCategory.{w₂} Y.Modules] [HasDerivedCategory.{w₃} (Limits.pullback f g).Modules]
     {K K' : DerivedCategory X.Modules} {L L' : DerivedCategory Y.Modules}
     (u : K ⟶ K') (v : L ⟶ L') :
     derivedExternalTensorAt f g K L ⟶ derivedExternalTensorAt f g K' L' :=
-  bifunctorMap (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor (pullback f g).sheaf)
+  bifunctorMap (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor (Limits.pullback f g).sheaf)
     ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
       (pullback.fst f g).toLRSHom.toShHom).map u)
     ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
@@ -256,7 +258,7 @@ theorem derivedExternalTensorMapAt_eq {K K' : DerivedCategory X.Modules}
 abbrev derivedExternalTensorStd
     (K : @DerivedCategory X.Modules _ _ (HasDerivedCategory.standard _))
     (L : @DerivedCategory Y.Modules _ _ (HasDerivedCategory.standard _)) :
-    @DerivedCategory (pullback f g).Modules _ _ (HasDerivedCategory.standard _) :=
+    @DerivedCategory (Limits.pullback f g).Modules _ _ (HasDerivedCategory.standard _) :=
   @derivedExternalTensorAt X Y S f g (HasDerivedCategory.standard _) (HasDerivedCategory.standard _)
     (HasDerivedCategory.standard _) K L
 
@@ -276,17 +278,17 @@ derived pullbacks by `StacksDraft.DerivedModel.derivedPullbackModelIso`. -/
 def derivedExternalTensorModelIso
     (K : @DerivedCategory X.Modules _ _ (HasDerivedCategory.standard _))
     (L : @DerivedCategory Y.Modules _ _ (HasDerivedCategory.standard _)) :
-    (schemeModulesComparison (pullback f g)).functor.obj (derivedExternalTensorStd f g K L) ≅
+    (schemeModulesComparison (Limits.pullback f g)).functor.obj (derivedExternalTensorStd f g K L) ≅
       derivedExternalTensor f g ((schemeModulesComparison X).functor.obj K)
         ((schemeModulesComparison Y).functor.obj L) :=
-  derivedTensorModelIsoApp (pullback f g).sheaf (HasDerivedCategory.standard _)
+  derivedTensorModelIsoApp (Limits.pullback f g).sheaf (HasDerivedCategory.standard _)
       (Stacks.Injectives.hasDerivedCategory_of_isGrothendieckAbelian.{u} _)
-      (schemeModulesComparison (pullback f g)).functor (Iso.refl _)
+      (schemeModulesComparison (Limits.pullback f g)).functor (Iso.refl _)
       (@Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct _ _ _ _ _ _
         (HasDerivedCategory.standard _) _ _ _)
       (Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct _) _ _ ≪≫
-    Functor.bifunctorMapIso
-      (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor (pullback f g).sheaf)
+    CategoryTheory.Functor.bifunctorMapIso
+      (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor (Limits.pullback f g).sheaf)
       ((derivedPullbackModelIso (pullback.fst f g).toLRSHom.toShHom).app K)
       ((derivedPullbackModelIso (pullback.snd f g).toLRSHom.toShHom).app L)
 
@@ -295,9 +297,9 @@ theorem derivedExternalTensorModelIso_hom
     (K : @DerivedCategory X.Modules _ _ (HasDerivedCategory.standard _))
     (L : @DerivedCategory Y.Modules _ _ (HasDerivedCategory.standard _)) :
     (derivedExternalTensorModelIso f g K L).hom =
-      (derivedTensorModelIsoApp (pullback f g).sheaf (HasDerivedCategory.standard _)
+      (derivedTensorModelIsoApp (Limits.pullback f g).sheaf (HasDerivedCategory.standard _)
         (Stacks.Injectives.hasDerivedCategory_of_isGrothendieckAbelian.{u} _)
-        (schemeModulesComparison (pullback f g)).functor (Iso.refl _)
+        (schemeModulesComparison (Limits.pullback f g)).functor (Iso.refl _)
         (@Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct _ _ _ _ _ _
           (HasDerivedCategory.standard _) _ _ _)
         (Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct _) _ _).hom ≫
@@ -313,15 +315,15 @@ theorem derivedExternalTensorModelIso_naturality
     {K K' : @DerivedCategory X.Modules _ _ (HasDerivedCategory.standard _)}
     {L L' : @DerivedCategory Y.Modules _ _ (HasDerivedCategory.standard _)}
     (u : K ⟶ K') (v : L ⟶ L') :
-    (schemeModulesComparison (pullback f g)).functor.map (derivedExternalTensorMapStd f g u v) ≫
+    (schemeModulesComparison (Limits.pullback f g)).functor.map (derivedExternalTensorMapStd f g u v) ≫
         (derivedExternalTensorModelIso f g K' L').hom =
       (derivedExternalTensorModelIso f g K L).hom ≫
         derivedExternalTensorMap f g ((schemeModulesComparison X).functor.map u)
           ((schemeModulesComparison Y).functor.map v) := by
-  have hT := derivedTensorModelIsoApp_naturality (pullback f g).sheaf
+  have hT := derivedTensorModelIsoApp_naturality (Limits.pullback f g).sheaf
     (HasDerivedCategory.standard _)
     (Stacks.Injectives.hasDerivedCategory_of_isGrothendieckAbelian.{u} _)
-    (schemeModulesComparison (pullback f g)).functor (Iso.refl _)
+    (schemeModulesComparison (Limits.pullback f g)).functor (Iso.refl _)
     (@Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct _ _ _ _ _ _
       (HasDerivedCategory.standard _) _ _ _)
     (Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct _)
@@ -334,7 +336,7 @@ theorem derivedExternalTensorModelIso_naturality
   have hp := (derivedPullbackModelIso (pullback.fst f g).toLRSHom.toShHom).hom.naturality u
   have hq := (derivedPullbackModelIso (pullback.snd f g).toLRSHom.toShHom).hom.naturality v
   exact bifunctorMap_comparison_naturality
-    (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor (pullback f g).sheaf) _ _ _ _ _ _ _
+    (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor (Limits.pullback f g).sheaf) _ _ _ _ _ _ _
     _ _ _ _ hT hp hq
 
 /-- **The Hom groups between derived external tensor products, read at the two models.** For
@@ -350,13 +352,13 @@ def derivedExternalTensorHomModelEquiv
         derivedExternalTensor f g ((schemeModulesComparison X).functor.obj K')
           ((schemeModulesComparison Y).functor.obj L')) where
   toFun φ := (derivedExternalTensorModelIso f g K L).inv ≫
-    (schemeModulesComparison (pullback f g)).functor.map φ ≫
+    (schemeModulesComparison (Limits.pullback f g)).functor.map φ ≫
       (derivedExternalTensorModelIso f g K' L').hom
-  invFun ψ := (schemeModulesComparison (pullback f g)).fullyFaithfulFunctor.preimage
+  invFun ψ := (schemeModulesComparison (Limits.pullback f g)).fullyFaithfulFunctor.preimage
     ((derivedExternalTensorModelIso f g K L).hom ≫ ψ ≫
       (derivedExternalTensorModelIso f g K' L').inv)
   left_inv φ := by
-    apply (schemeModulesComparison (pullback f g)).functor.map_injective
+    apply (schemeModulesComparison (Limits.pullback f g)).functor.map_injective
     rw [Functor.FullyFaithful.map_preimage]
     simp
   right_inv ψ := by
@@ -429,9 +431,9 @@ attribute [local instance] CategoryTheory.Linear.fullSubcategory
 
 namespace DiagonalResolution
 
-variable {k : Type u} [CommRing k] {X Y : Scheme.{u}} {f : X ⟶ Spec (.of k)}
+variable {k : Type u} [CommRing k] {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ AlgebraicGeometry.Spec (.of k)}
   [Linear k X.Modules] [Linear k Y.Modules]
-  (R : DiagonalResolution f) (g : Y ⟶ Spec (.of k)) (F : perfectDerived X ⥤ perfectDerived Y)
+  (R : DiagonalResolution f) (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (F : perfectDerived X ⥤ perfectDerived Y)
 
 /-- The image `F(𝒢ᵢ)` of the `i`-th second factor, as an object of the *standard* model of
 `D(𝒪_Y)`. It is the same object as `(F.obj (R.secondFactor i)).obj`, the inverse comparison being
@@ -545,3 +547,4 @@ end DiagonalResolution
 end AlgebraicGeometry
 
 end
+end Stacks

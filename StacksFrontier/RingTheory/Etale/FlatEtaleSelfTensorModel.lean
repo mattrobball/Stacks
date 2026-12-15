@@ -54,6 +54,7 @@ the flat algebra `C` uses exactness of `C ⊗_B -` (`Module.Flat.lTensor_exact`)
 * [Stacks Project, Tag 00U2](https://stacks.math.columbia.edu/tag/00U2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -61,6 +62,7 @@ open TensorProduct
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 variable {A P Q : Type u} [CommRing A] [CommRing P] [CommRing Q] [Algebra A P] [Algebra A Q]
 
@@ -867,3 +869,4 @@ end Model
 end Algebra
 
 end
+end Stacks

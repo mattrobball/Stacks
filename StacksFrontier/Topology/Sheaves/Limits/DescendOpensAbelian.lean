@@ -338,7 +338,7 @@ namespace SpectralDiagram
 
 open Stacks.Cohomology.AbelianSpectral
 
-variable {J : Type u} [SmallCategory J] [IsCofiltered J] (D : SpectralDiagram.{u, u} J)
+variable {J : Type u} [SmallCategory J] [IsCofiltered J] (D : Stacks.SpectralDiagram.{u, u} J)
 
 /-- **The abelian analogue of the first step of Stacks 0A33.**  For `V` a quasi-compact open of
 the stage `X_i` and `𝒜` a filtered system of abelian sheaves on the limit `X = limⱼ Xⱼ`, the
@@ -348,7 +348,7 @@ The open `pᵢ⁻¹V` is quasi-compact because the projections are spectral maps
 the limit is a spectral space, so `isIso_colimit_post_sheafSections_of_isCompact` applies with no
 hypothesis left over.  For sheaves of sets the corresponding statement is
 `SpectralSheafSystem.bijective_colimitCanonicalMap`. -/
-theorem isIso_colimit_post_sheafSections_comapProj {I : Type u} [SmallCategory I] [IsFiltered I]
+theorem _root_.Stacks.SpectralDiagram.isIso_colimit_post_sheafSections_comapProj {I : Type u} [SmallCategory I] [IsFiltered I]
     (i : J) (V : Opens (D.F.obj i)) (hV : IsCompact (V : Set (D.F.obj i)))
     (𝒜 : I ⥤ Sheaf (Opens.grothendieckTopology (D.invLimit : Type u)) AddCommGrpCat.{u}) :
     IsIso (colimit.post 𝒜
@@ -364,7 +364,7 @@ abelian sheaves on the limit and every degree `q`, the canonical map
 This is the all-degrees form of `isIso_colimit_post_sheafSections_comapProj`, and the shape the
 two colimit-comparison clauses of Stacks 0A37 need on the limit space once the comparison has
 been based-changed there. -/
-theorem isIso_colimit_post_H'functor_comapProj {I : Type u} [SmallCategory I] [IsFiltered I]
+theorem _root_.Stacks.SpectralDiagram.isIso_colimit_post_H'functor_comapProj {I : Type u} [SmallCategory I] [IsFiltered I]
     (i : J) (V : Opens (D.F.obj i)) (hV : IsCompact (V : Set (D.F.obj i)))
     (𝒜 : I ⥤ Sheaf (Opens.grothendieckTopology (D.invLimit : Type u)) AddCommGrpCat.{u})
     (q : ℕ) :
@@ -376,9 +376,9 @@ end SpectralDiagram
 
 namespace SpectralDiagram
 
-open GermPullback
+open _root_.Stacks.GermPullback
 
-variable {J : Type u} [SmallCategory J] [IsCofiltered J] (D : SpectralDiagram.{u, u} J) {i : J}
+variable {J : Type u} [SmallCategory J] [IsCofiltered J] (D : Stacks.SpectralDiagram.{u, u} J) {i : J}
   (U : Opens (D.F.obj i)) (ℱ : (D.F.obj i).Sheaf AddCommGrpCat.{u})
 
 /-- **The slice diagram of Stacks 0A32 with abelian coefficients**: the object `a : j ⟶ i` is sent
@@ -389,57 +389,57 @@ the slice to pullback of sections along the corresponding transition map, which 
 Its image under `forget AddCommGrpCat` is `SpectralDiagram.sliceFunctor` for the underlying sheaf
 of types: the underlying function of each transition map is `GermPullback.comap`, exactly as
 there. -/
-def abelianSliceFunctor : (Over i)ᵒᵖ ⥤ AddCommGrpCat.{u} where
+def _root_.Stacks.SpectralDiagram.abelianSliceFunctor : (Over i)ᵒᵖ ⥤ AddCommGrpCat.{u} where
   obj A := AddCommGrpCat.of
-    ((GermPullback.sheaf (D.mapFun A.unop.hom)
+    ((sheaf (D.mapFun A.unop.hom)
       (typePresheaf ℱ.presheaf)).presheaf.obj (op (D.slicePre U A.unop)))
-  map {_ _} f := AddCommGrpCat.ofHom (GermPullback.comapAddHom ℱ.presheaf
+  map {_ _} f := AddCommGrpCat.ofHom (comapAddHom ℱ.presheaf
     (D.mapFun_continuous f.unop.left) (fun z ↦ D.slice_comp f.unop z)
     (fun z ↦ D.slice_mem U f.unop z))
   map_id A := by
     refine ConcreteCategory.hom_ext _ _ fun σ ↦ ?_
-    refine GermPullback.ext fun z ↦ ?_
+    refine ext fun z ↦ ?_
     exact congrArg σ.val (Subtype.ext (D.mapFun_id z.val))
   map_comp {_ _ _} f g := by
     refine ConcreteCategory.hom_ext _ _ fun σ ↦ ?_
-    refine GermPullback.ext fun z ↦ ?_
+    refine ext fun z ↦ ?_
     exact congrArg σ.val (Subtype.ext (D.mapFun_comp g.unop.left f.unop.left z.val))
 
 /-- The value of the abelian slice diagram at `a : j ⟶ i` is the group of sections of the abelian
 germ model `GermPullback.abelianSheaf` of `ℱ` along `f_a`, over `f_a⁻¹(U)`. -/
-lemma abelianSliceFunctor_obj (A : (Over i)ᵒᵖ) :
+lemma _root_.Stacks.SpectralDiagram.abelianSliceFunctor_obj (A : (Over i)ᵒᵖ) :
     (D.abelianSliceFunctor U ℱ).obj A =
-      (GermPullback.abelianSheaf (D.mapFun A.unop.hom) ℱ.presheaf).presheaf.obj
+      (abelianSheaf (D.mapFun A.unop.hom) ℱ.presheaf).presheaf.obj
         (op (D.slicePre U A.unop)) := rfl
 
 /-- Pullback of sections along a morphism of the slice is computed pointwise, as in the
 set-level `SpectralDiagram.sliceFunctor_map_val`. -/
 @[simp]
-lemma abelianSliceFunctor_map_val {A A' : (Over i)ᵒᵖ} (f : A ⟶ A')
+lemma _root_.Stacks.SpectralDiagram.abelianSliceFunctor_map_val {A A' : (Over i)ᵒᵖ} (f : A ⟶ A')
     (σ : (D.abelianSliceFunctor U ℱ).obj A) (z : D.slicePre U A'.unop) :
     (((D.abelianSliceFunctor U ℱ).map f) σ).val z =
       σ.val ⟨D.mapFun f.unop.left z.val, D.slice_mem U f.unop z⟩ := rfl
 
 /-- **The comparison cocone of Stacks 0A32 with abelian coefficients**: pulling sections back to
 the limit `X` along the projections, which is additive by `GermPullback.comap_add`. -/
-def abelianSliceCocone : Cocone (D.abelianSliceFunctor U ℱ) where
+def _root_.Stacks.SpectralDiagram.abelianSliceCocone : Cocone (D.abelianSliceFunctor U ℱ) where
   pt := AddCommGrpCat.of
-    ((GermPullback.sheaf (D.projFun i) (typePresheaf ℱ.presheaf)).presheaf.obj (op (D.limPre U)))
+    ((sheaf (D.projFun i) (typePresheaf ℱ.presheaf)).presheaf.obj (op (D.limPre U)))
   ι :=
-    { app A := AddCommGrpCat.ofHom (GermPullback.comapAddHom ℱ.presheaf
+    { app A := AddCommGrpCat.ofHom (comapAddHom ℱ.presheaf
         (D.projFun_continuous A.unop.left) (fun x ↦ D.projFun_eq_mapFun A.unop.hom x)
         (fun x ↦ D.proj_mem U x))
       naturality := by
         intro A A' f
         refine ConcreteCategory.hom_ext _ _ fun σ ↦ ?_
-        refine GermPullback.ext fun x ↦ ?_
+        refine ext fun x ↦ ?_
         exact congrArg σ.val (Subtype.ext (D.projFun_eq_mapFun f.unop.left x.val).symm) }
 
 /-- The vertex of the abelian comparison cocone is the group of sections of the abelian germ model
 of `ℱ` along `p_i`, over `p_i⁻¹(U)`. -/
-lemma abelianSliceCocone_pt :
+lemma _root_.Stacks.SpectralDiagram.abelianSliceCocone_pt :
     (D.abelianSliceCocone U ℱ).pt =
-      (GermPullback.abelianSheaf (D.projFun i) ℱ.presheaf).presheaf.obj (op (D.limPre U)) := rfl
+      (abelianSheaf (D.projFun i) ℱ.presheaf).presheaf.obj (op (D.limPre U)) := rfl
 
 /-- **Stacks 0A32 with abelian coefficients.**  For `J` a cofiltered index category, `D` a
 cofiltered diagram of spectral spaces with spectral transition maps, `U` a quasi-compact open of
@@ -452,11 +452,11 @@ The proof is `SpectralDiagram.bijective_canonicalMap` (Stacks 0A32 for sheaves o
 is filtered, `forget AddCommGrpCat` therefore preserves and reflects its colimits, and the image
 of `abelianSliceCocone` under the forgetful functor is the set-level `sliceCocone`.  This is an
 `IsColimit`, which is data, hence a `def`. -/
-def isColimitAbelianSliceCocone (hU : IsCompact (U : Set (D.F.obj i))) :
+def _root_.Stacks.SpectralDiagram.isColimitAbelianSliceCocone (hU : IsCompact (U : Set (D.F.obj i))) :
     IsColimit (D.abelianSliceCocone U ℱ) :=
   Stacks.Cohomology.AbelianSpectral.isColimit_of_bijective_desc _
-    (colimit.isColimit (D.sliceFunctor U (GermPullback.typeSheaf ℱ)))
-    (D.bijective_canonicalMap U (GermPullback.typeSheaf ℱ) hU)
+    (colimit.isColimit (D.sliceFunctor U (typeSheaf ℱ)))
+    (D.bijective_canonicalMap U (typeSheaf ℱ) hU)
 
 end SpectralDiagram
 
@@ -548,17 +548,17 @@ lemma pushSection_add {j i : J} (a : j ⟶ i) {V : Opens (S.E.obj i)}
 target spelled as stalks of `typePresheaf`.  This is the map out of which the transition maps of
 the pullback system of Stacks 0A33 are built, through `SpectralSheafSystem.pushGerm`. -/
 def pushStalk {j i : J} (a : j ⟶ i) (y : S.E.obj j) :
-    (typePresheaf (S.stagePresheaf i)).stalkOfSize (S.stageMapFun a y) →
-      (typePresheaf (S.stagePresheaf j)).stalkOfSize y :=
+    (TopCat.Presheaf.stalkOfSize.{u, u} (typePresheaf (S.stagePresheaf i)) (S.stageMapFun a y)) →
+      (TopCat.Presheaf.stalkOfSize.{u, u} (typePresheaf (S.stagePresheaf j)) y) :=
   ConcreteCategory.hom ((S.typeSystem.E.map a).stalkMap y)
 
 /-- The stalk map of `φ_a` carries the germ at `f_a(y)` of `s ∈ 𝒜_i(V)` to the germ at `y` of
 `φ_a s`.  This is `AlgebraicGeometry.PresheafedSpace.stalkMap_germ_apply`. -/
 lemma pushStalk_germ {j i : J} (a : j ⟶ i) (y : S.E.obj j) (V : Opens (S.E.obj i))
     (hy : S.stageMapFun a y ∈ V) (s : (S.stagePresheaf i).obj (op V)) :
-    S.pushStalk a y ((typePresheaf (S.stagePresheaf i)).germOfSize V _ hy s) =
-      (typePresheaf (S.stagePresheaf j)).germOfSize
-        ((Opens.map (S.E.map a).hom.base).obj V) y hy (S.pushSection a s) :=
+    S.pushStalk a y ((TopCat.Presheaf.germOfSize.{u, u} (typePresheaf (S.stagePresheaf i)) V _ hy s)) =
+      (TopCat.Presheaf.germOfSize.{u, u} (typePresheaf (S.stagePresheaf j))
+        ((Opens.map (S.E.map a).hom.base).obj V) y hy (S.pushSection a s)) :=
   PresheafedSpace.stalkMap_germ_apply (S.typeSystem.E.map a) V y hy s
 
 /-- **The stalk map of the `f_a`-map is additive.**  This is *not* the shape of
@@ -569,7 +569,7 @@ at a point are germs of sections over one common open, the germ maps are additiv
 (`GermPullback.germ_add`) and `pushSection` is additive — which is
 `GermPullback.add_of_germ_spec`. -/
 lemma pushStalk_add {j i : J} (a : j ⟶ i) (y : S.E.obj j)
-    (ξ ζ : (typePresheaf (S.stagePresheaf i)).stalkOfSize (S.stageMapFun a y)) :
+    (ξ ζ : (TopCat.Presheaf.stalkOfSize.{u, u} (typePresheaf (S.stagePresheaf i)) (S.stageMapFun a y))) :
     S.pushStalk a y (ξ + ζ) = S.pushStalk a y ξ + S.pushStalk a y ζ :=
   GermPullback.add_of_germ_spec (S.stagePresheaf i) (Opens.map (S.E.map a).hom.base).obj
     (fun _ s ↦ S.pushSection a s) (S.pushStalk a y) (fun _ hV ↦ hV)
@@ -577,8 +577,8 @@ lemma pushStalk_add {j i : J} (a : j ⟶ i) (y : S.E.obj j)
 
 /-- The stalk map of the `f_a`-map, as a morphism of abelian groups. -/
 def pushStalkAddHom {j i : J} (a : j ⟶ i) (y : S.E.obj j) :
-    (typePresheaf (S.stagePresheaf i)).stalkOfSize (S.stageMapFun a y) →+
-      (typePresheaf (S.stagePresheaf j)).stalkOfSize y :=
+    (TopCat.Presheaf.stalkOfSize.{u, u} (typePresheaf (S.stagePresheaf i)) (S.stageMapFun a y)) →+
+      (TopCat.Presheaf.stalkOfSize.{u, u} (typePresheaf (S.stagePresheaf j)) y) :=
   AddMonoidHom.mk' (S.pushStalk a y) (S.pushStalk_add a y)
 
 /-- The stalk map of the `f_a`-map sends zero to zero. -/

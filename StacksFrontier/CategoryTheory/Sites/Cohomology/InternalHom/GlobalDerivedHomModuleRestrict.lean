@@ -92,21 +92,24 @@ own universe `o` is independent of them.
 * [Stacks Project, Tag 0A8Z](https://stacks.math.columbia.edu/tag/0A8Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.SiteModules
 open scoped IsMulCommutative
 
 universe v
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 end ModuleCat
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
-open CochainComplex.HomComplex
+open _root_.CochainComplex.HomComplex
 
 universe u
 
@@ -375,3 +378,4 @@ theorem homComplexToGlobalDerivedHomModulesOver_forget
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

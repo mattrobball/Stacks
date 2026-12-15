@@ -47,9 +47,10 @@ adjoint is the descended algebra structure `f⁻¹𝒪_S ⟶ ℛ`.
 * [Stacks Project, Tag 08U7](https://stacks.math.columbia.edu/tag/08U7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
@@ -382,3 +383,4 @@ end AlgebraicGeometry.RingedSpaceThickening
 
 
 end
+end Stacks

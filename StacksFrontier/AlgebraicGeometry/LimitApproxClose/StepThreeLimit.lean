@@ -60,44 +60,46 @@ requires; it also supplies the stage at which the covering condition is checked.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe v w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The restricted cone over a cut-out subdiagram is limiting as soon as the corresponding
 cone over the source diagram is.**  The two cones have the same vertex, so the comparison is at
 the identity isomorphism and its one hypothesis is the leg equation. -/
 noncomputable def isLimitCompatibleOpensConeOfIso {J : Type w} [Category.{v} J]
-    {D E : J ⥤ Scheme.{u}} (ν : E ⟶ D) [∀ j, IsOpenImmersion (ν.app j)]
+    {D E : J ⥤ AlgebraicGeometry.Scheme.{u}} (ν : E ⟶ D) [∀ j, AlgebraicGeometry.IsOpenImmersion (ν.app j)]
     (V : ∀ j, (D.obj j).Opens) (hV : ∀ ⦃j k : J⦄ (u : j ⟶ k), D.map u ⁻¹ᵁ V k = V j)
     (hνV : ∀ j, (ν.app j).opensRange = V j) {c : Cone D} (U : c.pt.Opens)
     (hU : ∀ j, c.π.app j ⁻¹ᵁ V j = U)
-    (p : (Functor.const J).obj (U : Scheme.{u}) ⟶ E)
+    (p : (Functor.const J).obj (U : AlgebraicGeometry.Scheme.{u}) ⟶ E)
     (hp : ∀ j, U.ι ≫ c.π.app j = p.app j ≫ ν.app j)
-    (hlim : IsLimit (Cone.mk (U : Scheme.{u}) p)) :
+    (hlim : IsLimit (Cone.mk (U : AlgebraicGeometry.Scheme.{u}) p)) :
     IsLimit (compatibleOpensCone D c V hV U hU) :=
   IsLimit.ofIsoLimit
     ((IsLimit.postcomposeHomEquiv (compatibleOpensDiagramIso ν V hV hνV)
-      (Cone.mk (U : Scheme.{u}) p)).symm hlim)
+      (Cone.mk (U : AlgebraicGeometry.Scheme.{u}) p)).symm hlim)
     (Cone.ext (Iso.refl _) fun j ↦ by
       change p.app j ≫ (compatibleOpensDiagramIso ν V hV hνV).hom.app j =
         𝟙 _ ≫ (c.π.app j).resLE (V j) U (hU j).ge
       rw [Category.id_comp]
-      refine (cancel_mono (Scheme.Opens.ι (V j))).mp ?_
-      rw [Category.assoc, Scheme.Hom.resLE_comp_ι, hp j]
+      refine (cancel_mono (AlgebraicGeometry.Scheme.Opens.ι (V j))).mp ?_
+      rw [Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, hp j]
       exact congrArg (fun m ↦ p.app j ≫ m)
         (compatibleOpensDiagramIso_hom_app_ι ν V hV hνV j))
 
 section Limit
 
-variable {J : Type w} [Category.{v} J] {Dw Dx Dy : J ⥤ Scheme.{u}} (α : Dw ⟶ Dx) (β : Dw ⟶ Dy)
-  [∀ j, IsOpenImmersion (α.app j)] [∀ j, IsOpenImmersion (β.app j)]
-  {S : Scheme.{u}} (U₁ U₂ : S.Opens)
-  (pX : (Functor.const J).obj (U₁ : Scheme.{u}) ⟶ Dx)
-  (pY : (Functor.const J).obj (U₂ : Scheme.{u}) ⟶ Dy)
-  (pW : (Functor.const J).obj ((U₁ ⊓ U₂ : S.Opens) : Scheme.{u}) ⟶ Dw)
+variable {J : Type w} [Category.{v} J] {Dw Dx Dy : J ⥤ AlgebraicGeometry.Scheme.{u}} (α : Dw ⟶ Dx) (β : Dw ⟶ Dy)
+  [∀ j, AlgebraicGeometry.IsOpenImmersion (α.app j)] [∀ j, AlgebraicGeometry.IsOpenImmersion (β.app j)]
+  {S : AlgebraicGeometry.Scheme.{u}} (U₁ U₂ : S.Opens)
+  (pX : (Functor.const J).obj (U₁ : AlgebraicGeometry.Scheme.{u}) ⟶ Dx)
+  (pY : (Functor.const J).obj (U₂ : AlgebraicGeometry.Scheme.{u}) ⟶ Dy)
+  (pW : (Functor.const J).obj ((U₁ ⊓ U₂ : S.Opens) : AlgebraicGeometry.Scheme.{u}) ⟶ Dw)
   (hXW : ∀ j, S.homOfLE (inf_le_left : U₁ ⊓ U₂ ≤ U₁) ≫ pX.app j = pW.app j ≫ α.app j)
   (hYW : ∀ j, S.homOfLE (inf_le_right : U₁ ⊓ U₂ ≤ U₂) ≫ pY.app j = pW.app j ≫ β.app j)
   (hS : U₁ ⊔ U₂ = ⊤)
@@ -110,7 +112,7 @@ of the intersection into the first open. -/
 lemma ι_gluePairFunctorCone_app_inter (j : J) :
     (U₁ ⊓ U₂ : S.Opens).ι ≫ (gluePairFunctorCone α β U₁ U₂ pX pY pW hXW hYW hS).app j =
       pW.app j ≫ α.app j ≫ Scheme.gluePairInl (α.app j) (β.app j) := by
-  rw [← Scheme.homOfLE_ι_assoc S (inf_le_left : U₁ ⊓ U₂ ≤ U₁), ι_gluePairFunctorCone_app_left]
+  rw [← AlgebraicGeometry.Scheme.homOfLE_ι_assoc S (inf_le_left : U₁ ⊓ U₂ ≤ U₁), ι_gluePairFunctorCone_app_left]
   exact (reassoc_of% (hXW j)) _
 
 include hXW hYW hS hα hβ in
@@ -120,9 +122,9 @@ along the identifications of `AlgebraicGeometry.compatibleOpensDiagramIso`. -/
 noncomputable def isLimitGluePairFunctorCone [IsCofiltered J]
     (hXr : ∀ j, pX.app j ⁻¹ᵁ (α.app j).opensRange = U₁.ι ⁻¹ᵁ U₂)
     (hYr : ∀ j, pY.app j ⁻¹ᵁ (β.app j).opensRange = U₂.ι ⁻¹ᵁ U₁)
-    (hX : IsLimit (Cone.mk (U₁ : Scheme.{u}) pX))
-    (hY : IsLimit (Cone.mk (U₂ : Scheme.{u}) pY))
-    (hW : IsLimit (Cone.mk ((U₁ ⊓ U₂ : S.Opens) : Scheme.{u}) pW)) :
+    (hX : IsLimit (Cone.mk (U₁ : AlgebraicGeometry.Scheme.{u}) pX))
+    (hY : IsLimit (Cone.mk (U₂ : AlgebraicGeometry.Scheme.{u}) pY))
+    (hW : IsLimit (Cone.mk ((U₁ ⊓ U₂ : S.Opens) : AlgebraicGeometry.Scheme.{u}) pW)) :
     IsLimit (Cone.mk S (gluePairFunctorCone α β U₁ U₂ pX pY pW hXW hYW hS)) := by
   have j₀ : J := (IsCofiltered.nonempty (C := J)).some
   refine isLimitOfCompatibleOpensPair (compatibleOpens_gluePairFunctorInl α β hβ)
@@ -152,3 +154,4 @@ noncomputable def isLimitGluePairFunctorCone [IsCofiltered J]
 end Limit
 
 end AlgebraicGeometry
+end Stacks

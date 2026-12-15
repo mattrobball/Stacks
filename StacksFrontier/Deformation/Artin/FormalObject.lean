@@ -63,13 +63,14 @@ local base.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace Deformation.Artin
 
 /-! ### Formal objects and their morphisms -/
 
 section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 open IsLocalRing
 
 universe u v w
@@ -89,10 +90,10 @@ public structure FormalBase (S : Scheme.{u}) where
   toS : Spec (.of R) ⟶ S
   /-- The residue-field morphism is locally of finite type. -/
   residueLocallyFiniteType :
-    LocallyOfFiniteType (adicThickeningι R (maximalIdeal R) 0 ≫ toS)
+    LocallyOfFiniteType (AlgebraicGeometry.adicThickeningι R (maximalIdeal R) 0 ≫ toS)
   /-- The residue-field morphism is quasi-compact. -/
   residueQuasiCompact :
-    QuasiCompact (adicThickeningι R (maximalIdeal R) 0 ≫ toS)
+    QuasiCompact (AlgebraicGeometry.adicThickeningι R (maximalIdeal R) 0 ≫ toS)
 
 attribute [instance] FormalBase.commRing FormalBase.localRing
 
@@ -100,35 +101,35 @@ namespace FormalBase
 
 /-- The spectrum of the quotient by the `(n + 1)`-st power of the maximal ideal. -/
 public abbrev truncation {S : Scheme.{u}} (A : FormalBase S) (n : ℕ) : Scheme.{u} :=
-  adicThickening A.R (maximalIdeal A.R) n
+  AlgebraicGeometry.adicThickening A.R (maximalIdeal A.R) n
 
 /-- The structure morphism of an infinitesimal thickening to `S`. -/
 public def truncationToS {S : Scheme.{u}} (A : FormalBase S) (n : ℕ) :
     A.truncation n ⟶ S :=
-  adicThickeningι A.R (maximalIdeal A.R) n ≫ A.toS
+  AlgebraicGeometry.adicThickeningι A.R (maximalIdeal A.R) n ≫ A.toS
 
 /-- The inclusion of one infinitesimal thickening in the next. -/
 public def truncationSucc {S : Scheme.{u}} (A : FormalBase S) (n : ℕ) :
     A.truncation n ⟶ A.truncation (n + 1) :=
-  adicThickeningSucc A.R (maximalIdeal A.R) n
+  AlgebraicGeometry.adicThickeningSucc A.R (maximalIdeal A.R) n
 
 /-- The inclusions of successive infinitesimal thickenings are maps over `S`. -/
 @[reassoc (attr := simp)]
 public theorem truncationSucc_toS {S : Scheme.{u}} (A : FormalBase S) (n : ℕ) :
     A.truncationSucc n ≫ A.truncationToS (n + 1) = A.truncationToS n := by
-  change adicThickeningSucc A.R (maximalIdeal A.R) n ≫
-      (adicThickeningι A.R (maximalIdeal A.R) (n + 1) ≫ A.toS) =
-    adicThickeningι A.R (maximalIdeal A.R) n ≫ A.toS
-  rw [← Category.assoc, adicThickeningSucc_ι]
+  change AlgebraicGeometry.adicThickeningSucc A.R (maximalIdeal A.R) n ≫
+      (AlgebraicGeometry.adicThickeningι A.R (maximalIdeal A.R) (n + 1) ≫ A.toS) =
+    AlgebraicGeometry.adicThickeningι A.R (maximalIdeal A.R) n ≫ A.toS
+  rw [← Category.assoc, AlgebraicGeometry.adicThickeningSucc_ι]
 
 end FormalBase
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- An infinitesimal thickening regarded as an object of the chosen big fppf site. -/
 public def truncationOver (A : FormalBase S)
     (contains : ∀ n, B.Contains (A.truncation n)) (n : ℕ) :
-    BigFppfOver B S hS :=
+    AlgebraicGeometry.BigFppfOver B S hS :=
   Over.mk (ObjectProperty.homMk (X := ⟨A.truncation n, contains n⟩)
     (Y := B.obj hS) (A.truncationToS n))
 
@@ -145,7 +146,7 @@ public def truncationOverSucc (A : FormalBase S)
 /-- A formal object of a category over the big fppf site of `S`. -/
 @[stacks 07X4 "formal objects"]
 public structure FormalObject {F : Type v} [Category.{w} F]
-    (p : F ⥤ BigFppfOver B S hS) where
+    (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS) where
   /-- The complete local algebra underlying the formal object. -/
   base : FormalBase S
   /-- Each infinitesimal thickening belongs to the chosen big fppf site. -/
@@ -163,7 +164,7 @@ public structure FormalObject {F : Type v} [Category.{w} F]
 namespace FormalObject
 
 variable {B S hS} {F : Type v} [Category.{w} F]
-    {p : F ⥤ BigFppfOver B S hS}
+    {p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 /-- A compatible family of morphisms between formal objects. -/
 @[stacks 07X4 "morphisms"]
@@ -206,8 +207,8 @@ public def Hom.IsBaseMap {X Y : FormalObject B S hS p} (f : Hom X Y)
     ∀ n,
       (eqToHom (X.level_eq n).symm ≫ p.map (f.app n) ≫
         eqToHom (Y.level_eq n)).left.hom ≫
-        adicThickeningι Y.base.R (maximalIdeal Y.base.R) n =
-        adicThickeningι X.base.R (maximalIdeal X.base.R) n ≫ a
+        AlgebraicGeometry.adicThickeningι Y.base.R (maximalIdeal Y.base.R) n =
+        AlgebraicGeometry.adicThickeningι X.base.R (maximalIdeal X.base.R) n ≫ a
 
 /-- A compatible family induces a unique map between its complete local bases. -/
 @[stacks 07X4 "the induced map of complete bases"]
@@ -242,7 +243,7 @@ public noncomputable def Hom.baseMapData {X Y : FormalObject B S hS p} (f : Hom 
       rw [hX, hY]
       simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
       simp only [← Category.assoc, ← Functor.map_comp, f.naturality n]
-    have h' := congrArg (fun g ↦ (BigFppfOver.toScheme B S hS).map g) h
+    have h' := congrArg (fun g ↦ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g) h
     change X.base.truncationSucc n ≫ tmap (n + 1) =
       tmap n ≫ Y.base.truncationSucc n at h'
     exact h'
@@ -257,10 +258,10 @@ public noncomputable def Hom.baseMapData {X Y : FormalObject B S hS p} (f : Hom 
     apply RingHom.ext; intro x
     have hx := congrArg (fun φ ↦ φ.hom
       ((Ideal.Quotient.mk (maximalIdeal Y.base.R ^ (n + 2))) x)) h
-    simpa [rmap, FormalBase.truncationSucc, adicThickeningSucc] using hx
+    simpa [rmap, FormalBase.truncationSucc, AlgebraicGeometry.adicThickeningSucc] using hx
   have ext_scheme : ∀ {T : Scheme.{u}} (a b : Spec (.of R) ⟶ T),
-      (∀ n, adicThickeningι R (maximalIdeal R) n ≫ a =
-        adicThickeningι R (maximalIdeal R) n ≫ b) → a = b := by
+      (∀ n, AlgebraicGeometry.adicThickeningι R (maximalIdeal R) n ≫ a =
+        AlgebraicGeometry.adicThickeningι R (maximalIdeal R) n ≫ b) → a = b := by
     intro T a b h
     let : IsAdicComplete (maximalIdeal R) R := X.base.complete
     have : Nontrivial (R ⧸ maximalIdeal R ^ (0 + 1)) :=
@@ -268,16 +269,16 @@ public noncomputable def Hom.baseMapData {X Y : FormalObject B S hS p} (f : Hom 
         (maximalIdeal.isMaximal R).ne_top)
     have : IsLocalRing (R ⧸ maximalIdeal R ^ (0 + 1)) :=
       IsLocalRing.of_surjective' _ Ideal.Quotient.mk_surjective
-    have hcp : adicThickeningι R (maximalIdeal R) 0
+    have hcp : AlgebraicGeometry.adicThickeningι R (maximalIdeal R) 0
         (closedPoint (R ⧸ maximalIdeal R ^ (0 + 1))) = closedPoint R := by
       let : IsLocalHom (Ideal.Quotient.mk (maximalIdeal R ^ (0 + 1))) :=
         IsLocalHom.of_surjective _ Ideal.Quotient.mk_surjective
       exact Spec_closedPoint
     have hab : a (closedPoint R) = b (closedPoint R) := by
       have h0 := congrArg (fun e ↦ e (closedPoint (R ⧸ maximalIdeal R ^ (0 + 1)))) (h 0)
-      change a ((adicThickeningι R (maximalIdeal R) 0)
+      change a ((AlgebraicGeometry.adicThickeningι R (maximalIdeal R) 0)
         (closedPoint (R ⧸ maximalIdeal R ^ (0 + 1)))) =
-        b ((adicThickeningι R (maximalIdeal R) 0)
+        b ((AlgebraicGeometry.adicThickeningι R (maximalIdeal R) 0)
         (closedPoint (R ⧸ maximalIdeal R ^ (0 + 1)))) at h0
       simpa only [hcp] using h0
     obtain ⟨_, ⟨U, hU, rfl⟩, haU, -⟩ := T.isBasis_affineOpens.exists_subset_of_mem_open
@@ -295,8 +296,8 @@ public noncomputable def Hom.baseMapData {X Y : FormalObject B S hS p} (f : Hom 
     have hb : bU ≫ hU.fromSpec = b := by
       dsimp [bU]; rw [Category.assoc, hU.SpecMap_appLE_fromSpec b (isAffineOpen_top _) ib]
       simp [IsAffineOpen.fromSpec_top]
-    have habU : ∀ n, adicThickeningι R (maximalIdeal R) n ≫ aU =
-        adicThickeningι R (maximalIdeal R) n ≫ bU := by
+    have habU : ∀ n, AlgebraicGeometry.adicThickeningι R (maximalIdeal R) n ≫ aU =
+        AlgebraicGeometry.adicThickeningι R (maximalIdeal R) n ≫ bU := by
       intro n; apply (cancel_mono hU.fromSpec).mp
       simpa [Category.assoc, ha, hb] using h n
     obtain ⟨φ, hφ⟩ := Spec.map_surjective aU
@@ -311,7 +312,7 @@ public noncomputable def Hom.baseMapData {X Y : FormalObject B S hS p} (f : Hom 
       rw [← hφ, ← hψ] at hn
       have hr := congrArg Spec.preimage hn
       have hr' := congrArg (fun k ↦ k.hom x) hr
-      simpa [Spec.preimage_comp, adicThickeningι] using hr'
+      simpa [Spec.preimage_comp, AlgebraicGeometry.adicThickeningι] using hr'
     rw [← ha, ← hb, ← hφ, ← hψ, heq]
   letI : IsAdicComplete (maximalIdeal R) R := X.base.complete
   have hs : StrictMono (fun n : ℕ ↦ n + 1) := fun _ _ hij ↦ Nat.add_lt_add_right hij 1
@@ -324,10 +325,10 @@ public noncomputable def Hom.baseMapData {X Y : FormalObject B S hS p} (f : Hom 
       (I := maximalIdeal R) (ha := hs) (f := rmap) (hf := rmap_compat _) (n := n))
   let a : Spec (.of R) ⟶ Spec (.of Y.base.R) := Spec.map (CommRingCat.ofHom ringMap)
   have a_trunc (n : ℕ) :
-      tmap n ≫ adicThickeningι Y.base.R (maximalIdeal Y.base.R) n =
-        adicThickeningι R (maximalIdeal R) n ≫ a := by
+      tmap n ≫ AlgebraicGeometry.adicThickeningι Y.base.R (maximalIdeal Y.base.R) n =
+        AlgebraicGeometry.adicThickeningι R (maximalIdeal R) n ≫ a := by
     dsimp [a]
-    rw [adicThickeningι, adicThickeningι, ← Spec.map_comp,
+    rw [AlgebraicGeometry.adicThickeningι, AlgebraicGeometry.adicThickeningι, ← Spec.map_comp,
       ← Spec.map_preimage (tmap n), ← Spec.map_comp, Spec.map_inj]
     apply CommRingCat.hom_ext
     simpa [rmap] using (ringMap_mod n).symm
@@ -336,13 +337,13 @@ public noncomputable def Hom.baseMapData {X Y : FormalObject B S hS p} (f : Hom 
     · apply ext_scheme
       intro n
       calc
-        adicThickeningι X.base.R (maximalIdeal X.base.R) n ≫
+        AlgebraicGeometry.adicThickeningι X.base.R (maximalIdeal X.base.R) n ≫
             (a ≫ Y.base.toS) =
           tmap n ≫ Y.base.truncationToS n := by
             rw [← Category.assoc, ← a_trunc n]
             rfl
         _ = X.base.truncationToS n := tmap_toS n
-        _ = adicThickeningι X.base.R (maximalIdeal X.base.R) n ≫
+        _ = AlgebraicGeometry.adicThickeningι X.base.R (maximalIdeal X.base.R) n ≫
             X.base.toS := rfl
     · exact a_trunc
   · intro b hb; apply ext_scheme; intro n
@@ -369,17 +370,17 @@ end
 
 section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory IsLocalRing
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) {F : Type v} [Category.{w} F]
-    (p : F ⥤ BigFppfOver B S hS)
+    (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- A complete local spectrum, regarded as an object of the big fppf site over `S`. -/
 public def baseOver (A : FormalBase S)
-    (hA : B.Contains (Spec (.of A.R))) : BigFppfOver B S hS :=
+    (hA : B.Contains (Spec (.of A.R))) : AlgebraicGeometry.BigFppfOver B S hS :=
   Over.mk (ObjectProperty.homMk (X := B.obj hA) (Y := B.obj hS) A.toS)
 
 /-- The property defining the full subcategory on objects over suitable complete
@@ -415,7 +416,7 @@ public theorem chosenBase_eq
 public def baseMap {x y : CompleteLocalObjectsFull B S hS p} (f : x ⟶ y) :
     Spec (.of (chosenBase B S hS p x).R) ⟶
       Spec (.of (chosenBase B S hS p y).R) :=
-  (BigFppfOver.toScheme B S hS).map
+  (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
     (eqToHom (chosenBase_eq B S hS p x).symm ≫ p.map f.hom ≫
       eqToHom (chosenBase_eq B S hS p y))
 
@@ -428,7 +429,7 @@ public def IsLocalBaseMap {x y : CompleteLocalObjectsFull B S hS p}
 /-- The identity induces the identity of complete local bases. -/
 public theorem baseMap_id (x : CompleteLocalObjectsFull B S hS p) :
     baseMap B S hS p (𝟙 x) = 𝟙 _ := by
-  change (BigFppfOver.toScheme B S hS).map
+  change (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
     (eqToHom (chosenBase_eq B S hS p x).symm ≫
       p.map (𝟙 x.obj) ≫ eqToHom (chosenBase_eq B S hS p x)) = 𝟙 _
   simp
@@ -438,13 +439,13 @@ public theorem baseMap_comp {x y z : CompleteLocalObjectsFull B S hS p}
     (f : x ⟶ y) (g : y ⟶ z) :
     baseMap B S hS p (f ≫ g) =
       baseMap B S hS p f ≫ baseMap B S hS p g := by
-  change (BigFppfOver.toScheme B S hS).map
+  change (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
       (eqToHom (chosenBase_eq B S hS p x).symm ≫
         p.map (f.hom ≫ g.hom) ≫ eqToHom (chosenBase_eq B S hS p z)) =
-    (BigFppfOver.toScheme B S hS).map
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
       (eqToHom (chosenBase_eq B S hS p x).symm ≫ p.map f.hom ≫
         eqToHom (chosenBase_eq B S hS p y)) ≫
-    (BigFppfOver.toScheme B S hS).map
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
       (eqToHom (chosenBase_eq B S hS p y).symm ≫ p.map g.hom ≫
         eqToHom (chosenBase_eq B S hS p z))
   simp only [← Functor.map_comp]
@@ -484,10 +485,10 @@ public def IsApproximationFunctor
     (∀ (x y : CompleteLocalObjects B S hS p) (f : x ⟶ y) (n : ℕ),
       (G.map f).app n ≫ r y n = r x n ≫ f.hom.hom) ∧
     (∀ x n,
-      (BigFppfOver.toScheme B S hS).map
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
           (eqToHom ((G.obj x).level_eq n).symm ≫ p.map (r x n) ≫
             eqToHom (chosenBase_eq B S hS p x.obj)) =
-        adicThickeningι (G.obj x).base.R
+        AlgebraicGeometry.adicThickeningι (G.obj x).base.R
           (maximalIdeal (G.obj x).base.R) n ≫
           eqToHom (congrArg (fun A : FormalBase S ↦ Spec (.of A.R))
           (hbase x)))
@@ -495,7 +496,7 @@ public def IsApproximationFunctor
 /-- The `n`-th infinitesimal thickening of a complete local base, in the site. -/
 public abbrev restrictionBase (A : FormalBase S)
     (contains : ∀ n, B.Contains (A.truncation n)) (n : ℕ) :
-    BigFppfOver B S hS :=
+    AlgebraicGeometry.BigFppfOver B S hS :=
   truncationOver B S hS A contains n
 
 /-- The canonical map from an infinitesimal thickening to the complete local base,
@@ -506,9 +507,9 @@ public noncomputable def restrictionToBase (A : FormalBase S)
   change truncationOver B S hS A contains n ⟶ baseOver B S hS A hA
   refine Over.homMk (ObjectProperty.homMk
     (X := ⟨A.truncation n, contains n⟩) (Y := B.obj hA)
-    (adicThickeningι A.R (maximalIdeal A.R) n)) ?_
+    (AlgebraicGeometry.adicThickeningι A.R (maximalIdeal A.R) n)) ?_
   apply ObjectProperty.hom_ext
-  change adicThickeningι A.R (maximalIdeal A.R) n ≫ A.toS = _
+  change AlgebraicGeometry.adicThickeningι A.R (maximalIdeal A.R) n ≫ A.toS = _
   rfl
 
 /-- The map induced by a local homomorphism on the quotients by the `(n + 1)`-st powers
@@ -557,7 +558,7 @@ public theorem localQuotientMap_comp
 does each of its infinitesimal thickenings. -/
 public theorem truncationContains (A : FormalBase S)
     (hA : B.Contains (Spec (.of A.R))) (n : ℕ) : B.Contains (A.truncation n) :=
-  Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
+  AlgebraicGeometry.Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
     (R := A.R) (A := A.R ⧸ maximalIdeal A.R ^ (n + 1)) hA
     ((Cardinal.mk_le_of_surjective (Ideal.Quotient.mk_surjective :
       Function.Surjective (Ideal.Quotient.mk (maximalIdeal A.R ^ (n + 1))))).trans
@@ -565,9 +566,9 @@ public theorem truncationContains (A : FormalBase S)
 
 /-- The restriction of a complete local object to the `n`-th infinitesimal thickening. -/
 public noncomputable def restrictionLevel
-    (hp : p.IsFiberedInGroupoids) (x : CompleteLocalObjectsFull B S hS p) (n : ℕ) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : CompleteLocalObjectsFull B S hS p) (n : ℕ) :
     F := by
-  letI : p.IsFibered := Functor.IsFiberedInGroupoids.isFibered hp
+  letI : p.IsFibered := CategoryTheory.Functor.IsFiberedInGroupoids.isFibered hp
   exact Functor.IsPreFibered.pullbackObj
     (chosenBase_eq B S hS p x)
     (restrictionToBase B S hS (chosenBase B S hS p x)
@@ -577,9 +578,9 @@ public noncomputable def restrictionLevel
 
 /-- The cartesian map from a restriction to the original complete local object. -/
 public noncomputable def restrictionMap
-    (hp : p.IsFiberedInGroupoids) (x : CompleteLocalObjectsFull B S hS p) (n : ℕ) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : CompleteLocalObjectsFull B S hS p) (n : ℕ) :
     restrictionLevel B S hS p hp x n ⟶ x.obj := by
-  letI : p.IsFibered := Functor.IsFiberedInGroupoids.isFibered hp
+  letI : p.IsFibered := CategoryTheory.Functor.IsFiberedInGroupoids.isFibered hp
   exact Functor.IsPreFibered.pullbackMap
     (chosenBase_eq B S hS p x)
     (restrictionToBase B S hS (chosenBase B S hS p x)
@@ -589,12 +590,12 @@ public noncomputable def restrictionMap
 
 /-- The restriction lies over the `n`-th infinitesimal thickening. -/
 public theorem restrictionLevel_eq
-    (hp : p.IsFiberedInGroupoids) (x : CompleteLocalObjectsFull B S hS p) (n : ℕ) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : CompleteLocalObjectsFull B S hS p) (n : ℕ) :
     p.obj (restrictionLevel B S hS p hp x n) =
       truncationOver B S hS (chosenBase B S hS p x)
         (fun k ↦ truncationContains B S (chosenBase B S hS p x)
           (chosenContains B S hS p x) k) n := by
-  let : p.IsFibered := Functor.IsFiberedInGroupoids.isFibered hp
+  let : p.IsFibered := CategoryTheory.Functor.IsFiberedInGroupoids.isFibered hp
   exact Functor.IsPreFibered.pullbackObj_proj
     (chosenBase_eq B S hS p x)
     (restrictionToBase B S hS (chosenBase B S hS p x)
@@ -614,15 +615,15 @@ public theorem restrictionToBase_succ (A : FormalBase S)
   apply ObjectProperty.hom_ext
   dsimp only [restrictionToBase, truncationOverSucc,
     truncationOver, baseOver, Over.homMk, ObjectProperty.homMk]
-  change adicThickeningSucc A.R (maximalIdeal A.R) n ≫
-      adicThickeningι A.R (maximalIdeal A.R) (n + 1) =
-    adicThickeningι A.R (maximalIdeal A.R) n
-  rw [adicThickeningSucc_ι]
+  change AlgebraicGeometry.adicThickeningSucc A.R (maximalIdeal A.R) n ≫
+      AlgebraicGeometry.adicThickeningι A.R (maximalIdeal A.R) (n + 1) =
+    AlgebraicGeometry.adicThickeningι A.R (maximalIdeal A.R) n
+  rw [AlgebraicGeometry.adicThickeningSucc_ι]
 
 /-- The transition morphism between successive restrictions, together with the facts that
 it lies over the canonical inclusion and commutes with the cartesian maps. -/
 public noncomputable def restrictionTransitionData
-    (hp : p.IsFiberedInGroupoids) (x : CompleteLocalObjectsFull B S hS p) (n : ℕ) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : CompleteLocalObjectsFull B S hS p) (n : ℕ) :
     {t : restrictionLevel B S hS p hp x n ⟶
       restrictionLevel B S hS p hp x (n + 1) //
       p.IsHomLift (truncationOverSucc B S hS
@@ -646,7 +647,7 @@ public noncomputable def restrictionTransitionData
   have hbase : s ≫ fs = fn := by
     simpa [A, ha, contains, fs, fn, s] using
       restrictionToBase_succ B S hS A ha contains n
-  letI : p.IsFibered := Functor.IsFiberedInGroupoids.isFibered hp
+  letI : p.IsFibered := CategoryTheory.Functor.IsFiberedInGroupoids.isFibered hp
   haveI : p.IsHomLift fn r := by
     change p.IsHomLift fn (Functor.IsPreFibered.pullbackMap hb fn)
     infer_instance
@@ -674,7 +675,7 @@ public noncomputable def restrictionTransitionData
 
 /-- The transition morphism between successive restrictions. -/
 public noncomputable def restrictionTransition
-    (hp : p.IsFiberedInGroupoids) (x : CompleteLocalObjectsFull B S hS p) (n : ℕ) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : CompleteLocalObjectsFull B S hS p) (n : ℕ) :
     restrictionLevel B S hS p hp x n ⟶ restrictionLevel B S hS p hp x (n + 1) :=
   (restrictionTransitionData B S hS p hp x n).val
 
@@ -686,8 +687,8 @@ public theorem baseMap_toS {x y : CompleteLocalObjectsFull B S hS p}
   let e := eqToHom (chosenBase_eq B S hS p x).symm ≫
       p.map f.hom ≫ eqToHom (chosenBase_eq B S hS p y)
   have he := congrArg (fun g ↦ B.inclusion.map g) (Over.w e)
-  simpa [e, baseMap, BigFppfOver.toScheme,
-    BigFppfOver.forget, baseOver] using he
+  simpa [e, baseMap, AlgebraicGeometry.BigFppfOver.toScheme,
+    AlgebraicGeometry.BigFppfOver.forget, baseOver] using he
 
 /-- The ring homomorphism underlying the induced map of complete local bases. -/
 public noncomputable def baseRingMap {x y : CompleteLocalObjectsFull B S hS p}
@@ -752,8 +753,8 @@ public noncomputable def restrictionBaseMap
     (Spec.map (CommRingCat.ofHom q))) ?_
   apply ObjectProperty.hom_ext
   change (Spec.map (CommRingCat.ofHom q) ≫
-      adicThickeningι Ay.R (maximalIdeal Ay.R) n) ≫ Ay.toS =
-    adicThickeningι Ax.R (maximalIdeal Ax.R) n ≫ Ax.toS
+      AlgebraicGeometry.adicThickeningι Ay.R (maximalIdeal Ay.R) n) ≫ Ay.toS =
+    AlgebraicGeometry.adicThickeningι Ax.R (maximalIdeal Ax.R) n ≫ Ax.toS
   have hq : q.comp (Ideal.Quotient.mk (maximalIdeal Ay.R ^ (n + 1))) =
       (Ideal.Quotient.mk (maximalIdeal Ax.R ^ (n + 1))).comp fm := by
     simpa [q] using localQuotientMap_comp_mk fm n
@@ -762,19 +763,19 @@ public noncomputable def restrictionBaseMap
       CommRingCat.ofHom ((Ideal.Quotient.mk (maximalIdeal Ax.R ^ (n + 1))).comp fm) :=
     congrArg CommRingCat.ofHom hq
   have hspec : Spec.map (CommRingCat.ofHom q) ≫
-      adicThickeningι Ay.R (maximalIdeal Ay.R) n =
-    adicThickeningι Ax.R (maximalIdeal Ax.R) n ≫
+      AlgebraicGeometry.adicThickeningι Ay.R (maximalIdeal Ay.R) n =
+    AlgebraicGeometry.adicThickeningι Ax.R (maximalIdeal Ax.R) n ≫
       baseMap B S hS p f := by
     rw [← baseMap_eq_SpecMap B S hS p f]
-    simp only [adicThickeningι]
+    simp only [AlgebraicGeometry.adicThickeningι]
     rw [← Spec.map_comp, ← Spec.map_comp]
     exact congrArg Spec.map hqCat
   calc
     (Spec.map (CommRingCat.ofHom q) ≫
-        adicThickeningι Ay.R (maximalIdeal Ay.R) n) ≫ Ay.toS =
-        (adicThickeningι Ax.R (maximalIdeal Ax.R) n ≫
+        AlgebraicGeometry.adicThickeningι Ay.R (maximalIdeal Ay.R) n) ≫ Ay.toS =
+        (AlgebraicGeometry.adicThickeningι Ax.R (maximalIdeal Ax.R) n ≫
           baseMap B S hS p f) ≫ Ay.toS := by rw [hspec]
-    _ = adicThickeningι Ax.R (maximalIdeal Ax.R) n ≫ Ax.toS := by
+    _ = AlgebraicGeometry.adicThickeningι Ax.R (maximalIdeal Ax.R) n ≫ Ax.toS := by
       rw [Category.assoc, baseMap_toS]
 
 /-- The induced map of thickenings is the spectrum of `localQuotientMap`. -/
@@ -782,7 +783,7 @@ public theorem restrictionBaseMap_toScheme
     {x y : CompleteLocalObjectsFull B S hS p} (f : x ⟶ y)
     (hf : IsLocalBaseMap B S hS p f) (n : ℕ)
     [IsLocalHom (baseRingMap B S hS p f)] :
-    (BigFppfOver.toScheme B S hS).map
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (restrictionBaseMap B S hS p f hf n) =
       Spec.map (CommRingCat.ofHom
         (localQuotientMap (baseRingMap B S hS p f) n)) :=
@@ -792,9 +793,9 @@ public theorem restrictionBaseMap_toScheme
 public theorem restrictionToBase_toScheme (A : FormalBase S)
     (hA : B.Contains (Spec (.of A.R))) (contains : ∀ n, B.Contains (A.truncation n))
     (n : ℕ) :
-    (BigFppfOver.toScheme B S hS).map
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (restrictionToBase B S hS A hA contains n) =
-      adicThickeningι A.R (maximalIdeal A.R) n :=
+      AlgebraicGeometry.adicThickeningι A.R (maximalIdeal A.R) n :=
   rfl
 
 /-- The identity induces the identity of infinitesimal thickenings. -/
@@ -813,7 +814,7 @@ public theorem restrictionBaseMap_id (x : CompleteLocalObjectsFull B S hS p)
     baseRingMap_isLocal B S hS p (𝟙 x) hid
   apply Over.OverMorphism.ext
   apply B.inclusion.map_injective
-  change (BigFppfOver.toScheme B S hS).map
+  change (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
       (restrictionBaseMap B S hS p (𝟙 x) hid n) = _
   rw [restrictionBaseMap_toScheme]
   simp only [baseRingMap_id, localQuotientMap_id, CommRingCat.ofHom_id, Spec.map_id]
@@ -840,11 +841,11 @@ public theorem restrictionBaseMap_comp
     baseRingMap_isLocal B S hS p (f ≫ g) hfg
   apply Over.OverMorphism.ext
   apply B.inclusion.map_injective
-  change (BigFppfOver.toScheme B S hS).map
+  change (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
       (restrictionBaseMap B S hS p f hf n) ≫
-      (BigFppfOver.toScheme B S hS).map
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (restrictionBaseMap B S hS p g hg n) =
-      (BigFppfOver.toScheme B S hS).map
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (restrictionBaseMap B S hS p (f ≫ g)
           (by
             change localBaseMaps B S hS p f at hf
@@ -924,29 +925,29 @@ public theorem restrictionBaseMap_comm
   let Ay := chosenBase B S hS p y
   let fm := baseRingMap B S hS p f
   let : IsLocalHom fm := baseRingMap_isLocal B S hS p f hf
-  change (BigFppfOver.toScheme B S hS).map
+  change (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
       (restrictionBaseMap B S hS p f hf n) ≫
-      (BigFppfOver.toScheme B S hS).map
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (restrictionToBase B S hS (chosenBase B S hS p y)
           (chosenContains B S hS p y)
           (fun k ↦ truncationContains B S (chosenBase B S hS p y)
             (chosenContains B S hS p y) k) n) =
-    (BigFppfOver.toScheme B S hS).map
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
       (restrictionToBase B S hS (chosenBase B S hS p x)
         (chosenContains B S hS p x)
         (fun k ↦ truncationContains B S (chosenBase B S hS p x)
           (chosenContains B S hS p x) k) n) ≫
-      (BigFppfOver.toScheme B S hS).map
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (eqToHom (chosenBase_eq B S hS p x).symm ≫ p.map f.hom ≫
           eqToHom (chosenBase_eq B S hS p y))
   rw [restrictionBaseMap_toScheme, restrictionToBase_toScheme,
     restrictionToBase_toScheme]
   change Spec.map (CommRingCat.ofHom (localQuotientMap fm n)) ≫
-      adicThickeningι Ay.R (maximalIdeal Ay.R) n =
-    adicThickeningι Ax.R (maximalIdeal Ax.R) n ≫
+      AlgebraicGeometry.adicThickeningι Ay.R (maximalIdeal Ay.R) n =
+    AlgebraicGeometry.adicThickeningι Ax.R (maximalIdeal Ax.R) n ≫
       baseMap B S hS p f
   rw [← baseMap_eq_SpecMap B S hS p f]
-  simp only [adicThickeningι]
+  simp only [AlgebraicGeometry.adicThickeningι]
   rw [← Spec.map_comp, ← Spec.map_comp]
   exact congrArg Spec.map (congrArg CommRingCat.ofHom
     (localQuotientMap_comp_mk fm n))
@@ -954,7 +955,7 @@ public theorem restrictionBaseMap_comm
 /-- The morphism of restrictions induced by a morphism of complete local objects,
 together with its base and its compatibility with the cartesian maps. -/
 public noncomputable def restrictionArrowData
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {x y : CompleteLocalObjectsFull B S hS p} (f : x ⟶ y)
     (hf : IsLocalBaseMap B S hS p f) (n : ℕ) :
     {g : restrictionLevel B S hS p hp x n ⟶ restrictionLevel B S hS p hp y n //
@@ -981,7 +982,7 @@ public noncomputable def restrictionArrowData
     (fun k ↦ truncationContains B S (chosenBase B S hS p y)
       (chosenContains B S hS p y) k) n
   have hbase := restrictionBaseMap_comm B S hS p f hf n
-  letI : p.IsFibered := Functor.IsFiberedInGroupoids.isFibered hp
+  letI : p.IsFibered := CategoryTheory.Functor.IsFiberedInGroupoids.isFibered hp
   haveI : p.IsHomLift (restrictionToBase B S hS (chosenBase B S hS p x)
       (chosenContains B S hS p x)
       (fun k ↦ truncationContains B S (chosenBase B S hS p x)
@@ -1017,7 +1018,7 @@ public noncomputable def restrictionArrowData
 /-- Two morphisms of restrictions with the same base and the same compatibility with the
 cartesian maps agree. -/
 public theorem restrictionArrow_ext
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {x y : CompleteLocalObjectsFull B S hS p} (f : x ⟶ y)
     (hf : IsLocalBaseMap B S hS p f) (n : ℕ)
     (g₁ g₂ : restrictionLevel B S hS p hp x n ⟶
@@ -1047,11 +1048,11 @@ public theorem restrictionArrow_ext
 compatible system of restrictions to the infinitesimal thickenings. -/
 @[stacks 07X6]
 public noncomputable def approximationFunctorData
-    (hp : p.IsFiberedInGroupoids) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     {G : CompleteLocalObjects B S hS p ⥤ FormalObject B S hS p //
       IsApproximationFunctor B S hS p G} := by
   classical
-  letI : p.IsFibered := Functor.IsFiberedInGroupoids.isFibered hp
+  letI : p.IsFibered := CategoryTheory.Functor.IsFiberedInGroupoids.isFibered hp
   let G : CompleteLocalObjects B S hS p ⥤ FormalObject B S hS p := {
     obj := fun x ↦
       { base := chosenBase B S hS p x.obj
@@ -1200,7 +1201,7 @@ public noncomputable def approximationFunctorData
     let : CategoryTheory.Functor.IsStronglyCartesian p
         (p.map (restrictionMap B S hS p hp x.obj n))
         (restrictionMap B S hS p hp x.obj n) :=
-      Functor.IsFiberedInGroupoids.isStronglyCartesian hp
+      CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian hp
         (restrictionMap B S hS p hp x.obj n)
     infer_instance
   · intro x n
@@ -1209,7 +1210,7 @@ public noncomputable def approximationFunctorData
   · intro x y f n
     simpa [G] using (restrictionArrowData B S hS p hp f.hom f.property n).property.2
   · intro x n
-    change (BigFppfOver.toScheme B S hS).map
+    change (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (eqToHom ((G.obj x).level_eq n).symm ≫
           p.map (restrictionMap B S hS p hp x.obj n) ≫
             eqToHom (chosenBase_eq B S hS p x.obj)) = _
@@ -1217,7 +1218,7 @@ public noncomputable def approximationFunctorData
     let ha := chosenContains B S hS p x.obj
     let contains : ∀ k, B.Contains (A.truncation k) :=
       fun k ↦ truncationContains B S A ha k
-    let : p.IsFibered := Functor.IsFiberedInGroupoids.isFibered hp
+    let : p.IsFibered := CategoryTheory.Functor.IsFiberedInGroupoids.isFibered hp
     have : p.IsHomLift
         (restrictionToBase B S hS A ha contains n)
         (restrictionMap B S hS p hp x.obj n) := by
@@ -1231,7 +1232,7 @@ public noncomputable def approximationFunctorData
     simpa [G] using restrictionToBase_toScheme B S hS A ha contains n
 
 /-- The functor underlying the canonical complete-local-to-formal construction. -/
-public noncomputable abbrev approximationFunctor (hp : p.IsFiberedInGroupoids) :
+public noncomputable abbrev approximationFunctor (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     CompleteLocalObjects B S hS p ⥤ FormalObject B S hS p :=
   (approximationFunctorData B S hS p hp).val
 
@@ -1241,7 +1242,7 @@ end
 
 section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -1250,10 +1251,10 @@ namespace FormalObject
 /-- A formal object is effective if it comes, up to isomorphism, from an
 object over its complete local base by approximation. -/
 @[stacks 07X7]
-public abbrev IsEffective (B : BigFppfSite.{u}) (S : Scheme.{u})
+public abbrev IsEffective (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) {F : Type v} [Category.{w} F]
-    (p : F ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (ξ : FormalObject B S hS p) : Prop :=
   (approximationFunctor B S hS p hp).essImage ξ
 
@@ -1262,3 +1263,4 @@ end FormalObject
 end
 
 end Deformation.Artin
+end Stacks

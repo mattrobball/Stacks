@@ -20,11 +20,13 @@ statements off on elements, which is the form in which they are checked on Čech
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {R : Type u} [CommRing R] {ι : Type*} {c : ComplexShape ι}
   {K L : HomologicalComplex (ModuleCat.{u} R) c} (φ : K ⟶ L)
@@ -42,10 +44,10 @@ private lemma comp_toSpanSingleton_apply {A M : ModuleCat.{u} R} (π : A ⟶ Mod
 /-- **Injectivity of `Hʲ(φ)` on elements.** `Hʲ(φ)` is injective exactly when every cocycle of
 `K` whose image is a coboundary of `L` is a coboundary of `K`. -/
 theorem mono_homologyMap_iff_elementwise (i j k : ι) (hi : c.prev j = i) (hk : c.next j = k) :
-    Mono (homologyMap φ j) ↔
+    Mono (_root_.HomologicalComplex.homologyMap φ j) ↔
       ∀ x : K.X j, K.d j k x = 0 → ∀ y : L.X i, φ.f j x = L.d i j y →
         ∃ w : K.X i, K.d i j w = x := by
-  rw [mono_homologyMap_iff_up_to_refinements φ i j k hi hk]
+  rw [_root_.HomologicalComplex.mono_homologyMap_iff_up_to_refinements φ i j k hi hk]
   constructor
   · intro h x hx y hy
     obtain ⟨A', π, hπ, x₁, hx₁⟩ := h (ModuleCat.ofHom (LinearMap.toSpanSingleton R _ x))
@@ -65,10 +67,10 @@ theorem mono_homologyMap_iff_elementwise (i j k : ι) (hi : c.prev j = i) (hk : 
 /-- **Surjectivity of `Hʲ(φ)` on elements.** `Hʲ(φ)` is surjective exactly when every cocycle
 of `L` is the image of a cocycle of `K` up to a coboundary. -/
 theorem epi_homologyMap_iff_elementwise (i j k : ι) (hi : c.prev j = i) (hk : c.next j = k) :
-    Epi (homologyMap φ j) ↔
+    Epi (_root_.HomologicalComplex.homologyMap φ j) ↔
       ∀ y : L.X j, L.d j k y = 0 → ∃ x : K.X j, K.d j k x = 0 ∧
         ∃ y₁ : L.X i, y = φ.f j x + L.d i j y₁ := by
-  rw [epi_homologyMap_iff_up_to_refinements φ i j k hi hk]
+  rw [_root_.HomologicalComplex.epi_homologyMap_iff_up_to_refinements φ i j k hi hk]
   constructor
   · intro h y hy
     obtain ⟨A', π, hπ, x₂, hx₂, y₁, hy₁⟩ := h (ModuleCat.ofHom (LinearMap.toSpanSingleton R _ y))
@@ -88,3 +90,4 @@ theorem epi_homologyMap_iff_elementwise (i j k : ι) (hi : c.prev j = i) (hk : c
       simp [hy₁]
 
 end HomologicalComplex
+end Stacks

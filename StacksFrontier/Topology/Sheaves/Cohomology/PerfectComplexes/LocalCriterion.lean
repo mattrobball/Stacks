@@ -41,11 +41,13 @@ every point (Stacks 08C8). All universes of the ringed space coincide, as they m
 * [Stacks Project, Tag 08CM](https://stacks.math.columbia.edu/tag/08CM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u d d'
 
@@ -56,7 +58,7 @@ The hypothesis fixes a complex `F` representing the object, and asks the local s
 models to be isomorphic, in the derived categories of the members of the covering, to the
 restrictions of `F`. -/
 @[stacks 08CN "local_criterion"]
-theorem isPerfect_of_strictlyPerfect_local_models (X : RingedSpace.{u, u})
+theorem isPerfect_of_strictlyPerfect_local_models (X : AlgebraicGeometry.RingedSpace.{u, u})
     [HasDerivedCategory.{d} (OXMod.{u, u} X)]
     [∀ U : Opens X.carrier, HasDerivedCategory.{d'} (OXMod.{u, u} (X.restrict U.isOpenEmbedding))]
     (K : DerivedCategory (OXMod.{u, u} X))
@@ -78,3 +80,4 @@ theorem isPerfect_of_strictlyPerfect_local_models (X : RingedSpace.{u, u})
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

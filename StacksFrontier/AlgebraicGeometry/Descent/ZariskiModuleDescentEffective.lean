@@ -34,10 +34,11 @@ assemble into an isomorphism of descent data by `AlgebraicGeometry.gluedDescentD
 * [Stacks Project, Tag 00AM](https://stacks.math.columbia.edu/tag/00AM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe v u
 
@@ -66,11 +67,12 @@ hypothesis is discharged by `AlgebraicGeometry.zariskiEssSurjToDescentDataOpens`
 -- `QuasiCoherent/ZariskiGluing.lean`): those declarations and the ones here are pure
 -- duplicates with neither subsuming, and that file is kept because it
 -- registers the two prestack instances. One tag has one covering set.
-public theorem isEffective_zariski {S : Scheme.{u}} {I : Type v} {X : I → Scheme.{u}}
-    {f : ∀ i, X i ⟶ S} (hf : Presieve.ofArrows X f ∈ Scheme.zariskiPrecoverage.{u} S)
+public theorem isEffective_zariski {S : AlgebraicGeometry.Scheme.{u}} {I : Type v} {X : I → AlgebraicGeometry.Scheme.{u}}
+    {f : ∀ i, X i ⟶ S} (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage.{u} S)
     (D : QuasicoherentDescentData f) : D.IsEffective :=
   isEffective_of_zariskiEssSurjToDescentDataOpens zariskiEssSurjToDescentDataOpens hf D
 
 end AlgebraicGeometry
 
 end
+end Stacks

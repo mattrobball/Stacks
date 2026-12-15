@@ -51,7 +51,7 @@ not fire at the other.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open StrictlyPerfect Stacks.Cohomology.TorAmplitude
+open _root_.Stacks.StrictlyPerfect Stacks.Cohomology.TorAmplitude
 
 namespace Stacks.Cohomology
 

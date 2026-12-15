@@ -248,10 +248,10 @@ end UnitalCentralSeries
 /-! ### Extending a rule from the generators to `K₀(Vect(X))` -/
 
 /-- Induction on `K₀(Vect(X))` over the generators `[ℰ]`, their negatives, `0` and sums. -/
-private theorem kZero_induction {X : Scheme.{u}} {P : VectorBundleKZero X → Prop} (h0 : P 0)
-    (hof : ∀ M : X.Modules, P (VectorBundleKZero.classOf X M))
-    (hneg : ∀ M : X.Modules, P (-VectorBundleKZero.classOf X M))
-    (hadd : ∀ a b, P a → P b → P (a + b)) (a : VectorBundleKZero X) : P a := by
+private theorem kZero_induction {X : Scheme.{u}} {P : AlgebraicGeometry.VectorBundleKZero X → Prop} (h0 : P 0)
+    (hof : ∀ M : X.Modules, P (AlgebraicGeometry.VectorBundleKZero.classOf X M))
+    (hneg : ∀ M : X.Modules, P (-AlgebraicGeometry.VectorBundleKZero.classOf X M))
+    (hadd : ∀ a b, P a → P b → P (a + b)) (a : AlgebraicGeometry.VectorBundleKZero X) : P a := by
   induction a using QuotientAddGroup.induction_on with
   | H z =>
     induction z using FreeAddCommGroup.induction_on with
@@ -279,26 +279,26 @@ descends to the Grothendieck group, by its universal property
 `AlgebraicGeometry.VectorBundleKZero.liftAddHom`; the target is written additively, which is what
 turns "multiplicative in short exact sequences" into "additive", and what makes the value on
 `−[ℰ]` the formal inverse of the value on `[ℰ]`. -/
-def kZeroSeriesHom : VectorBundleKZero X →+ Additive (UnitalCentralSeries R) :=
-  VectorBundleKZero.liftAddHom (fun M => Additive.ofMul (ch M))
+def kZeroSeriesHom : AlgebraicGeometry.VectorBundleKZero X →+ Additive (UnitalCentralSeries R) :=
+  AlgebraicGeometry.VectorBundleKZero.liftAddHom (fun M => Additive.ofMul (ch M))
     (fun M hM => congrArg Additive.ofMul (hzero M hM))
     (fun f g w hE hF hG hmono hepi hex => by
       rw [← ofMul_mul]
       exact congrArg Additive.ofMul (hmul f g w hE hF hG hmono hepi hex))
 
 /-- **The rule on `K₀(Vect(X))` of Tag 0FI5**: the extension of `ch` to the Grothendieck group. -/
-def kZeroSeries : VectorBundleKZero X → UnitalCentralSeries R :=
+def kZeroSeries : AlgebraicGeometry.VectorBundleKZero X → UnitalCentralSeries R :=
   fun a => Additive.toMul (kZeroSeriesHom ch hzero hmul a)
 
 /-- The rule takes the prescribed value on the class of a module. -/
 @[simp] theorem kZeroSeries_classOf (M : X.Modules) :
-    kZeroSeries ch hzero hmul (VectorBundleKZero.classOf X M) = ch M := by
-  rw [kZeroSeries, kZeroSeriesHom, VectorBundleKZero.liftAddHom_classOf]
+    kZeroSeries ch hzero hmul (AlgebraicGeometry.VectorBundleKZero.classOf X M) = ch M := by
+  rw [kZeroSeries, kZeroSeriesHom, AlgebraicGeometry.VectorBundleKZero.liftAddHom_classOf]
   rfl
 
 /-- **Property (1) of Tag 0FI5 for the extension**: a sum in `K₀(Vect(X))` goes to the
 convolution product. -/
-theorem kZeroSeries_add (a b : VectorBundleKZero X) :
+theorem kZeroSeries_add (a b : AlgebraicGeometry.VectorBundleKZero X) :
     kZeroSeries ch hzero hmul (a + b) =
       kZeroSeries ch hzero hmul a * kZeroSeries ch hzero hmul b := by
   rw [kZeroSeries, map_add, toMul_add]
@@ -310,7 +310,7 @@ theorem kZeroSeries_zero : kZeroSeries ch hzero hmul 0 = 1 := by
   rfl
 
 /-- A negative in `K₀(Vect(X))` goes to the formal inverse. -/
-theorem kZeroSeries_neg (a : VectorBundleKZero X) :
+theorem kZeroSeries_neg (a : AlgebraicGeometry.VectorBundleKZero X) :
     kZeroSeries ch hzero hmul (-a) = (kZeroSeries ch hzero hmul a)⁻¹ := by
   rw [kZeroSeries, map_neg, toMul_neg]
   rfl
@@ -323,7 +323,7 @@ in it by `Stacks.WeilCohomology.UnitalCentralSeries.coeff_inv_mem`. This is what
 theorem coeff_kZeroSeries_mem (G : ℕ → AddSubgroup R) (hone : (1 : R) ∈ G 0)
     (hmulG : ∀ (i j : ℕ) {x y : R}, x ∈ G i → y ∈ G j → x * y ∈ G (i + j))
     (hG : ∀ (M : X.Modules) (n : ℕ), (ch M).coeff n ∈ G n)
-    (a : VectorBundleKZero X) (n : ℕ) : (kZeroSeries ch hzero hmul a).coeff n ∈ G n := by
+    (a : AlgebraicGeometry.VectorBundleKZero X) (n : ℕ) : (kZeroSeries ch hzero hmul a).coeff n ∈ G n := by
   have hunit : ∀ k : ℕ, (1 : UnitalCentralSeries R).coeff k ∈ G k := by
     intro k
     rw [UnitalCentralSeries.coeff_one]
@@ -350,26 +350,26 @@ end Lift
 variable {X : Scheme.{u}}
 
 /-- The power series whose components are the values of a rule at one class. -/
-def seriesAt {R : Type v} [Ring R] (c : VectorBundleKZero X → ℕ → R)
-    (a : VectorBundleKZero X) : PowerSeries R :=
+def seriesAt {R : Type v} [Ring R] (c : AlgebraicGeometry.VectorBundleKZero X → ℕ → R)
+    (a : AlgebraicGeometry.VectorBundleKZero X) : PowerSeries R :=
   PowerSeries.mk (c a)
 
 /-- The components of `seriesAt c a` are the values of `c` at `a`. -/
-private theorem coeff_seriesAt {R : Type v} [Ring R] (c : VectorBundleKZero X → ℕ → R)
-    (a : VectorBundleKZero X) (n : ℕ) : PowerSeries.coeff n (seriesAt c a) = c a n :=
+private theorem coeff_seriesAt {R : Type v} [Ring R] (c : AlgebraicGeometry.VectorBundleKZero X → ℕ → R)
+    (a : AlgebraicGeometry.VectorBundleKZero X) (n : ℕ) : PowerSeries.coeff n (seriesAt c a) = c a n :=
   PowerSeries.coeff_mk _ _
 
 /-- Property (1) of Tag 0FI5, read as multiplicativity of `Stacks.WeilCohomology.seriesAt`. -/
-theorem seriesAt_add {R : Type v} [Ring R] {c : VectorBundleKZero X → ℕ → R}
-    (hadd : ∀ (a b : VectorBundleKZero X) (n : ℕ),
+theorem seriesAt_add {R : Type v} [Ring R] {c : AlgebraicGeometry.VectorBundleKZero X → ℕ → R}
+    (hadd : ∀ (a b : AlgebraicGeometry.VectorBundleKZero X) (n : ℕ),
       c (a + b) n = ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, c a p.1 * c b p.2)
-    (a b : VectorBundleKZero X) : seriesAt c (a + b) = seriesAt c a * seriesAt c b :=
+    (a b : AlgebraicGeometry.VectorBundleKZero X) : seriesAt c (a + b) = seriesAt c a * seriesAt c b :=
   PowerSeries.ext fun n => by
     rw [coeff_seriesAt, PowerSeries.coeff_mul, hadd]
     simp only [coeff_seriesAt]
 
 /-- The unit clause of property (1), read on `Stacks.WeilCohomology.seriesAt`. -/
-theorem seriesAt_zero {R : Type v} [Ring R] {c : VectorBundleKZero X → ℕ → R}
+theorem seriesAt_zero {R : Type v} [Ring R] {c : AlgebraicGeometry.VectorBundleKZero X → ℕ → R}
     (hzero : ∀ n : ℕ, c 0 n = if n = 0 then 1 else 0) : seriesAt c 0 = 1 :=
   PowerSeries.ext fun n => by
     rw [coeff_seriesAt, hzero, PowerSeries.coeff_one]
@@ -383,21 +383,21 @@ monoid of power series, so the only generator of the presentation of `K₀(Vect(
 argument is `−[ℰ]`; and there the value is forced, being a two-sided inverse of the value at
 `[ℰ]`, of which a monoid has at most one. -/
 theorem eq_of_convolutive_of_eq_classOf {R : Type v} [Ring R]
-    {c c' : VectorBundleKZero X → ℕ → R}
-    (hadd : ∀ (a b : VectorBundleKZero X) (n : ℕ),
+    {c c' : AlgebraicGeometry.VectorBundleKZero X → ℕ → R}
+    (hadd : ∀ (a b : AlgebraicGeometry.VectorBundleKZero X) (n : ℕ),
       c (a + b) n = ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, c a p.1 * c b p.2)
     (hzero : ∀ n : ℕ, c 0 n = if n = 0 then 1 else 0)
-    (hadd' : ∀ (a b : VectorBundleKZero X) (n : ℕ),
+    (hadd' : ∀ (a b : AlgebraicGeometry.VectorBundleKZero X) (n : ℕ),
       c' (a + b) n = ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, c' a p.1 * c' b p.2)
     (hzero' : ∀ n : ℕ, c' 0 n = if n = 0 then 1 else 0)
     (hgen : ∀ (M : X.Modules) (n : ℕ),
-      c (VectorBundleKZero.classOf X M) n = c' (VectorBundleKZero.classOf X M) n)
-    (a : VectorBundleKZero X) (n : ℕ) : c a n = c' a n := by
-  suffices h : ∀ a : VectorBundleKZero X, seriesAt c a = seriesAt c' a by
+      c (AlgebraicGeometry.VectorBundleKZero.classOf X M) n = c' (AlgebraicGeometry.VectorBundleKZero.classOf X M) n)
+    (a : AlgebraicGeometry.VectorBundleKZero X) (n : ℕ) : c a n = c' a n := by
+  suffices h : ∀ a : AlgebraicGeometry.VectorBundleKZero X, seriesAt c a = seriesAt c' a by
     have hn := congrArg (PowerSeries.coeff n) (h a)
     rwa [coeff_seriesAt, coeff_seriesAt] at hn
-  have hgenser : ∀ M : X.Modules, seriesAt c (VectorBundleKZero.classOf X M) =
-      seriesAt c' (VectorBundleKZero.classOf X M) := fun M =>
+  have hgenser : ∀ M : X.Modules, seriesAt c (AlgebraicGeometry.VectorBundleKZero.classOf X M) =
+      seriesAt c' (AlgebraicGeometry.VectorBundleKZero.classOf X M) := fun M =>
     PowerSeries.ext fun k => by rw [coeff_seriesAt, coeff_seriesAt]; exact hgen M k
   intro a
   induction a using kZero_induction with
@@ -406,11 +406,11 @@ theorem eq_of_convolutive_of_eq_classOf {R : Type v} [Ring R]
   | hneg M =>
       -- the value at `−[ℰ]` is a two-sided inverse of the value at `[ℰ]`, and a monoid has at
       -- most one of those
-      have hleft : seriesAt c (-VectorBundleKZero.classOf X M) *
-          seriesAt c' (VectorBundleKZero.classOf X M) = 1 := by
+      have hleft : seriesAt c (-AlgebraicGeometry.VectorBundleKZero.classOf X M) *
+          seriesAt c' (AlgebraicGeometry.VectorBundleKZero.classOf X M) = 1 := by
         rw [← hgenser M, ← seriesAt_add hadd, neg_add_cancel, seriesAt_zero hzero]
-      have hright : seriesAt c' (VectorBundleKZero.classOf X M) *
-          seriesAt c' (-VectorBundleKZero.classOf X M) = 1 := by
+      have hright : seriesAt c' (AlgebraicGeometry.VectorBundleKZero.classOf X M) *
+          seriesAt c' (-AlgebraicGeometry.VectorBundleKZero.classOf X M) = 1 := by
         rw [← seriesAt_add hadd', add_neg_cancel, seriesAt_zero hzero']
       exact left_inv_eq_right_inv hleft hright
   | hadd z w hz hw => rw [seriesAt_add hadd, seriesAt_add hadd', hz, hw]

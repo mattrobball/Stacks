@@ -45,7 +45,8 @@ no role in composition.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -147,3 +148,4 @@ public theorem bigFppfMorphism_comp_adjunction
   simp [b, Adjunction.ofNatIsoRight_unit]
 
 end AlgebraicGeometry
+end Stacks

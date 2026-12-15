@@ -44,10 +44,10 @@ def mapHomogeneous {k : ℕ} (a : 𝒜 k) : ℬ k := ⟨φ a, φ.map_mem a.prope
 /-- The pointwise comparison intertwines multiplication by `a` with multiplication by `φ a`. -/
 theorem pushforwardTwistMap_twistMulLeftIntOf {k : ℕ} (a : 𝒜 k) (d e : ℤ)
     (he : (k : ℤ) + d = e) :
-    twistMulLeftIntOf 𝒜 a d e he ≫ pushforwardTwistMap φ hφ e =
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftIntOf 𝒜 a d e he ≫ pushforwardTwistMap φ hφ e =
       pushforwardTwistMap φ hφ d ≫
         (Scheme.Modules.pushforward (AlgebraicGeometry.Proj.map φ hφ)).map
-          (twistMulLeftIntOf ℬ (mapHomogeneous φ a) d e he) := by
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftIntOf ℬ (mapHomogeneous φ a) d e he) := by
   apply SheafOfModules.hom_ext
   apply PresheafOfModules.hom_ext
   intro U
@@ -71,8 +71,8 @@ theorem pushforwardTwistMap_twistMulLeftIntOf {k : ℕ} (a : 𝒜 k) (d e : ℤ)
 /-- **The twist comparison intertwines multiplication by `a` with multiplication by `φ a`.** -/
 theorem twistMap_twistMulLeftIntOf {k : ℕ} (a : 𝒜 k) (d e : ℤ) (he : (k : ℤ) + d = e) :
     (Scheme.Modules.pullback (AlgebraicGeometry.Proj.map φ hφ)).map
-        (twistMulLeftIntOf 𝒜 a d e he) ≫ twistMap φ hφ e =
-      twistMap φ hφ d ≫ twistMulLeftIntOf ℬ (mapHomogeneous φ a) d e he := by
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftIntOf 𝒜 a d e he) ≫ twistMap φ hφ e =
+      twistMap φ hφ d ≫ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftIntOf ℬ (mapHomogeneous φ a) d e he := by
   let adj := Scheme.Modules.pullbackPushforwardAdjunction (AlgebraicGeometry.Proj.map φ hφ)
   apply (adj.homEquiv _ _).injective
   refine (adj.homEquiv_naturality_left _ _).trans ?_
@@ -98,11 +98,11 @@ variable {A B : Type u} {σ τ : Type u}
 /-- The comparison of the cohomology of the twists of `Proj 𝒜` with that of the twists of
 `Proj ℬ`, along a graded ring isomorphism `ψ : 𝒜 ≅ ℬ`. -/
 abbrev twistHgroupHom (q : ℕ) (t : ℤ) :
-    Hgroup (AlgebraicGeometry.Proj 𝒜).ringCatSheaf ⊤ q (twistingSheaf 𝒜 t) ⟶
-      Hgroup (AlgebraicGeometry.Proj ℬ).ringCatSheaf ⊤ q (twistingSheaf ℬ t) :=
+    Hgroup (AlgebraicGeometry.Proj 𝒜).ringCatSheaf ⊤ q (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 t) ⟶
+      Hgroup (AlgebraicGeometry.Proj ℬ).ringCatSheaf ⊤ q (ProjectiveSpectrum.Proj.twistingSheaf ℬ t) :=
   haveI := isIso_projMap_of_inverse ψ χ hψχ hχψ
   (hfunctorPullbackIso (asIso (AlgebraicGeometry.Proj.map ψ
-      (irrelevant_le_map_of_inverse ψ χ hψχ))) q).inv.app (twistingSheaf 𝒜 t) ≫
+      (irrelevant_le_map_of_inverse ψ χ hψχ))) q).inv.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 t) ≫
     (Hfunctor (AlgebraicGeometry.Proj ℬ).ringCatSheaf ⊤ q).map
       (twistMap ψ (irrelevant_le_map_of_inverse ψ χ hψχ) t)
 
@@ -131,11 +131,11 @@ theorem natTrans_comp_map_naturality {C D E : Type*} [Category C] [Category D] [
 by `ψ a`.** -/
 theorem twistHgroupHom_naturality (q : ℕ) {k : ℕ} (a : 𝒜 k) (d e : ℤ)
     (he : (k : ℤ) + d = e) :
-    (Hfunctor (AlgebraicGeometry.Proj 𝒜).ringCatSheaf ⊤ q).map (twistMulLeftIntOf 𝒜 a d e he) ≫
+    (Hfunctor (AlgebraicGeometry.Proj 𝒜).ringCatSheaf ⊤ q).map (ProjectiveSpectrum.Proj.twistMulLeftIntOf 𝒜 a d e he) ≫
         twistHgroupHom ψ χ hψχ hχψ q e =
       twistHgroupHom ψ χ hψχ hχψ q d ≫
         (Hfunctor (AlgebraicGeometry.Proj ℬ).ringCatSheaf ⊤ q).map
-          (twistMulLeftIntOf ℬ (mapHomogeneous ψ a) d e he) :=
+          (ProjectiveSpectrum.Proj.twistMulLeftIntOf ℬ (mapHomogeneous ψ a) d e he) :=
   have := isIso_projMap_of_inverse ψ χ hψχ hχψ
   natTrans_comp_map_naturality _ _ _ _ _ _ _ _
     (twistMap_twistMulLeftIntOf ψ (irrelevant_le_map_of_inverse ψ χ hψχ) a d e he)
@@ -158,11 +158,11 @@ the scheme `ℙⁿ_A`. -/
 def monomialPairing' (k : ℕ) (d : ℤ) (hd : (k : ℤ) + d = -((m + 1 : ℕ) : ℤ) - 1)
     (c : Hgroup (AlgebraicGeometry.Proj
       (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading A (m + 1))).ringCatSheaf ⊤ (m + 1)
-      (twistingSheaf (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading A (m + 1)) d)) :
+      (ProjectiveSpectrum.Proj.twistingSheaf (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading A (m + 1)) d)) :
     Monomials m k →
       Hgroup (AlgebraicGeometry.Proj
         (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading A (m + 1))).ringCatSheaf ⊤ (m + 1)
-        (twistingSheaf (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading A (m + 1))
+        (ProjectiveSpectrum.Proj.twistingSheaf (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading A (m + 1))
           (-((m + 1 : ℕ) : ℤ) - 1)) :=
   monomialPairing A m k d hd c
 
@@ -174,18 +174,18 @@ theorem bijective_monomialPairing' (k : ℕ) (d : ℤ) (hd : (k : ℤ) + d = -((
 /-- **The multiplication pairing on the top cohomology of `Proj 𝒮`**, for `𝒮` isomorphic to
 `A[X₀, …, Xₙ]` as a graded ring, against the monomials in the preimages of the coordinates. -/
 def monomialPairingOf (k : ℕ) (d : ℤ) (hd : (k : ℤ) + d = -((m + 1 : ℕ) : ℤ) - 1)
-    (c : Hgroup (AlgebraicGeometry.Proj 𝒮).ringCatSheaf ⊤ (m + 1) (twistingSheaf 𝒮 d)) :
+    (c : Hgroup (AlgebraicGeometry.Proj 𝒮).ringCatSheaf ⊤ (m + 1) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d)) :
     Monomials m k →
       Hgroup (AlgebraicGeometry.Proj 𝒮).ringCatSheaf ⊤ (m + 1)
-        (twistingSheaf 𝒮 (-((m + 1 : ℕ) : ℤ) - 1)) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (-((m + 1 : ℕ) : ℤ) - 1)) :=
   fun α => ((Hfunctor (AlgebraicGeometry.Proj 𝒮).ringCatSheaf ⊤ (m + 1)).map
-    (twistMulLeftIntOf 𝒮 (mapHomogeneous χ (monomialElt (A := A) α)) d _ hd)).hom c
+    (ProjectiveSpectrum.Proj.twistMulLeftIntOf 𝒮 (mapHomogeneous χ (monomialElt (A := A) α)) d _ hd)).hom c
 
 /-- The comparison `twistHgroupHom` carries the pairing `monomialPairingOf` on `Proj 𝒮` to the
 pairing `monomialPairing'` on `ℙⁿ_A`. -/
 theorem twistHgroupHom_monomialPairingOf (k : ℕ) (d : ℤ)
     (hd : (k : ℤ) + d = -((m + 1 : ℕ) : ℤ) - 1)
-    (c : Hgroup (AlgebraicGeometry.Proj 𝒮).ringCatSheaf ⊤ (m + 1) (twistingSheaf 𝒮 d))
+    (c : Hgroup (AlgebraicGeometry.Proj 𝒮).ringCatSheaf ⊤ (m + 1) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d))
     (α : Monomials m k) :
     (twistHgroupHom ψ χ hψχ hχψ (m + 1) _).hom (monomialPairingOf χ k d hd c α) =
       monomialPairing' k d hd ((twistHgroupHom ψ χ hψχ hχψ (m + 1) d).hom c) α := by
@@ -195,7 +195,7 @@ theorem twistHgroupHom_monomialPairingOf (k : ℕ) (d : ℤ)
     Subtype.ext (hψχ _)
   exact congrArg (fun x => ((Hfunctor (AlgebraicGeometry.Proj
       (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading A (m + 1))).ringCatSheaf ⊤ (m + 1)).map
-      (twistMulLeftIntOf _ x d _ hd)).hom ((twistHgroupHom ψ χ hψχ hχψ (m + 1) d).hom c)) hx
+      (ProjectiveSpectrum.Proj.twistMulLeftIntOf _ x d _ hd)).hom ((twistHgroupHom ψ χ hψχ hχψ (m + 1) d).hom c)) hx
 
 include ψ hψχ hχψ in
 /-- **The multiplication pairing on the top cohomology of `Proj 𝒮` is bijective**, for `𝒮`

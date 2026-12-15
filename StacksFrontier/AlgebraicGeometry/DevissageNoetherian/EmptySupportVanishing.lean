@@ -47,6 +47,7 @@ The two restriction maps it supplies are forced to be the inclusion by `Subsingl
 there being at most one morphism between two opens.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
@@ -54,6 +55,7 @@ open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-- **A sheaf of modules with empty support is a zero object.** Every stalk is subsingleton,
 hence so is every module of sections, hence the identity morphism is the zero morphism. -/
@@ -77,9 +79,10 @@ theorem isZero_of_supp_eq_empty {X : TopCat.{u}}
     exact ⟨W, leOfHom iU, hxW, by
       rw [Subsingleton.elim (homOfLE (leOfHom iU)) iU, he, Subsingleton.elim iV iU]⟩
   rw [IsZero.iff_id_eq_zero]
-  refine hom_ext (PresheafOfModules.hom_ext fun U => ?_)
+  refine _root_.SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U => ?_)
   exact ConcreteCategory.hom_ext _ _ fun _ => (hsec U.unop).elim _ _
 
 end SheafOfModules
 
 end
+end Stacks

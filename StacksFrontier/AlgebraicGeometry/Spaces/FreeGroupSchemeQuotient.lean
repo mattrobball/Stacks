@@ -124,16 +124,16 @@ namespace AlgebraicGeometry
 
 /-- Every finite set of points contained in a single fibre of `f : X ⟶ S` is contained in an
 affine open of `X`. -/
-def HasAffineFinitePointsInFibres {X S : Scheme.{u}} (f : X ⟶ S) : Prop :=
+def _root_.Stacks.AlgebraicGeometry.HasAffineFinitePointsInFibres {X S : Scheme.{u}} (f : X ⟶ S) : Prop :=
   ∀ (s : S) (E : Set X), E.Finite → (∀ x ∈ E, f.base x = s) →
     ∃ U : X.Opens, IsAffineOpen U ∧ E ⊆ (U : Set X)
 
 /-- A scheme admitting an immersion into an affine scheme. -/
-def HasImmersionToAffine (X : Scheme.{u}) : Prop :=
+def _root_.Stacks.AlgebraicGeometry.HasImmersionToAffine (X : Scheme.{u}) : Prop :=
   ∃ (Y : Scheme.{u}) (_ : IsAffine Y) (i : X ⟶ Y), IsImmersion i
 
 /-- A scheme admitting an immersion into the homogeneous spectrum of a graded ring. -/
-def HasImmersionToProj (X : Scheme.{u}) : Prop :=
+def _root_.Stacks.AlgebraicGeometry.HasImmersionToProj (X : Scheme.{u}) : Prop :=
   ∃ (R : Type u) (hR : CommRing R),
     letI : CommRing R := hR
     ∃ (𝒮 : ℕ → AddSubgroup R) (h𝒮 : GradedRing 𝒮),
@@ -146,10 +146,10 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 
 /-- The fibrewise affineness condition holds as soon as, over every affine open `V` of the base,
 every finite set of points of `f ⁻¹ᵁ V` lies in an affine open of `f ⁻¹ᵁ V`. -/
-theorem hasAffineFinitePointsInFibres_of_forall_isAffineOpen
+theorem _root_.Stacks.AlgebraicGeometry.hasAffineFinitePointsInFibres_of_forall_isAffineOpen
     (h : ∀ V : S.Opens, IsAffineOpen V → ∀ E : Set (f ⁻¹ᵁ V).toScheme, E.Finite →
       ∃ U : (f ⁻¹ᵁ V).toScheme.Opens, IsAffineOpen U ∧ E ⊆ (U : Set (f ⁻¹ᵁ V).toScheme)) :
-    HasAffineFinitePointsInFibres f := by
+    Stacks.AlgebraicGeometry.HasAffineFinitePointsInFibres f := by
   intro s E hE hEs
   obtain ⟨V, hV, hsV, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (Set.mem_univ s)
   have hEV : ∀ x ∈ E, x ∈ f ⁻¹ᵁ V := fun x hx => show f.base x ∈ V from hEs x hx ▸ hsV
@@ -158,50 +158,50 @@ theorem hasAffineFinitePointsInFibres_of_forall_isAffineOpen
   exact (Scheme.Opens.mem_ι_image_iff _).mpr (hEU (show (⟨x, hEV x hx⟩ : _) ∈ _ from hx))
 
 /-- An affine morphism satisfies the fibrewise affineness condition. -/
-theorem hasAffineFinitePointsInFibres_of_isAffineHom [IsAffineHom f] :
-    HasAffineFinitePointsInFibres f := by
-  refine hasAffineFinitePointsInFibres_of_forall_isAffineOpen f fun V hV E _ => ?_
+theorem _root_.Stacks.AlgebraicGeometry.hasAffineFinitePointsInFibres_of_isAffineHom [IsAffineHom f] :
+    Stacks.AlgebraicGeometry.HasAffineFinitePointsInFibres f := by
+  refine Stacks.AlgebraicGeometry.hasAffineFinitePointsInFibres_of_forall_isAffineOpen f fun V hV E _ => ?_
   have : IsAffine (f ⁻¹ᵁ V).toScheme := hV.preimage f
   exact ⟨⊤, isAffineOpen_top _, fun x _ => trivial⟩
 
 /-- A quasi-affine morphism satisfies the fibrewise affineness condition. -/
-theorem hasAffineFinitePointsInFibres_of_isQuasiAffineHom [IsQuasiAffineHom f] :
-    HasAffineFinitePointsInFibres f := by
-  refine hasAffineFinitePointsInFibres_of_forall_isAffineOpen f fun V hV E hE => ?_
+theorem _root_.Stacks.AlgebraicGeometry.hasAffineFinitePointsInFibres_of_isQuasiAffineHom [Stacks.AlgebraicGeometry.IsQuasiAffineHom f] :
+    Stacks.AlgebraicGeometry.HasAffineFinitePointsInFibres f := by
+  refine Stacks.AlgebraicGeometry.hasAffineFinitePointsInFibres_of_forall_isAffineOpen f fun V hV E hE => ?_
   have : Scheme.IsQuasiAffine (f ⁻¹ᵁ V).toScheme :=
-    IsQuasiAffineHom.isQuasiAffine_preimage V hV
+    Stacks.AlgebraicGeometry.IsQuasiAffineHom.isQuasiAffine_preimage V hV
   exact Stacks.AmpleCluster.exists_affineOpen_containing_finite_of_isQuasiAffine hE
 
 /-- A scheme immersed in an affine scheme satisfies the fibrewise affineness condition for every
 morphism out of it. -/
-theorem hasAffineFinitePointsInFibres_of_hasImmersionToAffine (hX : HasImmersionToAffine X) :
-    HasAffineFinitePointsInFibres f := by
+theorem _root_.Stacks.AlgebraicGeometry.hasAffineFinitePointsInFibres_of_hasImmersionToAffine (hX : Stacks.AlgebraicGeometry.HasImmersionToAffine X) :
+    Stacks.AlgebraicGeometry.HasAffineFinitePointsInFibres f := by
   obtain ⟨Y, hY, i, hi⟩ := hX
   exact fun _ E hE _ =>
     Stacks.AmpleCluster.exists_affineOpen_containing_finite_of_immersion_affine i hE
 
 /-- A scheme immersed in the homogeneous spectrum of a graded ring satisfies the fibrewise
 affineness condition for every morphism out of it. -/
-theorem hasAffineFinitePointsInFibres_of_hasImmersionToProj (hX : HasImmersionToProj X) :
-    HasAffineFinitePointsInFibres f := by
+theorem _root_.Stacks.AlgebraicGeometry.hasAffineFinitePointsInFibres_of_hasImmersionToProj (hX : Stacks.AlgebraicGeometry.HasImmersionToProj X) :
+    Stacks.AlgebraicGeometry.HasAffineFinitePointsInFibres f := by
   obtain ⟨R, hR, 𝒮, h𝒮, i, hi⟩ := hX
   exact fun _ E hE _ =>
     Stacks.AmpleCluster.exists_affineOpen_containing_finite_of_immersion_proj 𝒮 i hE
 
 /-- A quasi-projective morphism satisfies the fibrewise affineness condition. -/
 @[sga "4 XIII 3.1" "(ii), special case"]
-theorem hasAffineFinitePointsInFibres_of_isQuasiProjective (hf : IsQuasiProjective f) :
-    HasAffineFinitePointsInFibres f := by
+theorem _root_.Stacks.AlgebraicGeometry.hasAffineFinitePointsInFibres_of_isQuasiProjective (hf : Stacks.AlgebraicGeometry.IsQuasiProjective f) :
+    Stacks.AlgebraicGeometry.HasAffineFinitePointsInFibres f := by
   obtain ⟨-, L, hL, hample⟩ := hf
-  refine hasAffineFinitePointsInFibres_of_forall_isAffineOpen f fun V hV E hE => ?_
+  refine Stacks.AlgebraicGeometry.hasAffineFinitePointsInFibres_of_forall_isAffineOpen f fun V hV E hE => ?_
   exact Stacks.AmpleAffineAvoidance.exists_affineOpen_containing_finite_of_ample _
     (hample.isAmple_preimage _ _ V hV) hE
 
 /-- A projective morphism satisfies the fibrewise affineness condition. -/
-theorem hasAffineFinitePointsInFibres_of_isProjective (hf : IsProjective f) :
-    HasAffineFinitePointsInFibres f := by
+theorem _root_.Stacks.AlgebraicGeometry.hasAffineFinitePointsInFibres_of_isProjective (hf : Stacks.AlgebraicGeometry.IsProjective f) :
+    Stacks.AlgebraicGeometry.HasAffineFinitePointsInFibres f := by
   obtain ⟨M, -, -, hqc, i, hi, hfi⟩ := hf
-  refine hasAffineFinitePointsInFibres_of_forall_isAffineOpen f fun V hV E hE => ?_
+  refine Stacks.AlgebraicGeometry.hasAffineFinitePointsInFibres_of_forall_isAffineOpen f fun V hV E hE => ?_
   have hpb := Stacks.SymGraded.schemeProjectiveBundle_isPullback M hqc V hV
   have hw : ((f ⁻¹ᵁ V).ι ≫ i) ≫ Stacks.SymGraded.schemeProjectiveBundleToBase M hqc =
       (f ∣_ V) ≫ V.ι := by
@@ -222,54 +222,54 @@ variable {S : Scheme.{u}} (G X : Over S) [GrpObj G] [ModObj G X]
 
 /-- The inverse of the action groupoid, which sends `(g, x)` to `(g⁻¹, g · x)`, followed by the
 projection is the action. -/
-theorem actionGroupoidInverse_comp_snd :
-    actionInverse (Over.mk (𝟙 S)) G X ≫ snd G X = γ[G, X] :=
+theorem _root_.Stacks.AlgebraicGeometry.actionGroupoidInverse_comp_snd :
+    Stacks.AlgebraicGeometry.actionInverse (Over.mk (𝟙 S)) G X ≫ snd G X = γ[G, X] :=
   Stacks.Groupoids.ActionGroupoid.inverse_source G X
 
 /-- Composing the inverse of the action groupoid with the action returns the projection. -/
-theorem actionGroupoidInverse_comp_act :
-    actionInverse (Over.mk (𝟙 S)) G X ≫ γ[G, X] = snd G X :=
+theorem _root_.Stacks.AlgebraicGeometry.actionGroupoidInverse_comp_act :
+    Stacks.AlgebraicGeometry.actionInverse (Over.mk (𝟙 S)) G X ≫ γ[G, X] = snd G X :=
   Stacks.Groupoids.ActionGroupoid.inverse_target G X
 
 /-- The inverse of the action groupoid is an involution. -/
-theorem actionGroupoidInverse_involutive :
-    actionInverse (Over.mk (𝟙 S)) G X ≫ actionInverse (Over.mk (𝟙 S)) G X = 𝟙 (G ⊗ X) :=
+theorem _root_.Stacks.AlgebraicGeometry.actionGroupoidInverse_involutive :
+    Stacks.AlgebraicGeometry.actionInverse (Over.mk (𝟙 S)) G X ≫ Stacks.AlgebraicGeometry.actionInverse (Over.mk (𝟙 S)) G X = 𝟙 (G ⊗ X) :=
   Stacks.Groupoids.ActionGroupoid.inverse_comp_inverse G X
 
 /-- The inverse of the action groupoid is an isomorphism. -/
-instance isIso_actionGroupoidInverse : IsIso (actionInverse (Over.mk (𝟙 S)) G X) :=
-  ⟨actionInverse (Over.mk (𝟙 S)) G X, actionGroupoidInverse_involutive G X,
-    actionGroupoidInverse_involutive G X⟩
+instance _root_.Stacks.AlgebraicGeometry.isIso_actionGroupoidInverse : IsIso (Stacks.AlgebraicGeometry.actionInverse (Over.mk (𝟙 S)) G X) :=
+  ⟨Stacks.AlgebraicGeometry.actionInverse (Over.mk (𝟙 S)) G X, Stacks.AlgebraicGeometry.actionGroupoidInverse_involutive G X,
+    Stacks.AlgebraicGeometry.actionGroupoidInverse_involutive G X⟩
 
 /-- The source of the action groupoid of a finite locally free group scheme is finite locally
 free. -/
-instance isFiniteLocallyFree_actionGroupoid_source [IsFiniteLocallyFree G.hom] :
-    IsFiniteLocallyFree (actionGroupoid (Over.mk (𝟙 S)) G X).source.left :=
+instance _root_.Stacks.AlgebraicGeometry.isFiniteLocallyFree_actionGroupoid_source [IsFiniteLocallyFree G.hom] :
+    IsFiniteLocallyFree (Stacks.AlgebraicGeometry.actionGroupoid (Over.mk (𝟙 S)) G X).source.left :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (IsPullback.of_hasPullback G.hom X.hom) inferInstance
 
 /-- The target of the action groupoid of a finite locally free group scheme is finite locally
 free. -/
-instance isFiniteLocallyFree_actionGroupoid_target [IsFiniteLocallyFree G.hom] :
-    IsFiniteLocallyFree (actionGroupoid (Over.mk (𝟙 S)) G X).target.left := by
-  have hL : (actionInverse (Over.mk (𝟙 S)) G X).left ≫ (snd G X).left = (γ[G, X]).left :=
-    congrArg Over.Hom.left (actionGroupoidInverse_comp_snd G X)
-  have : IsIso (actionInverse (Over.mk (𝟙 S)) G X).left := by
-    refine ⟨(actionInverse (Over.mk (𝟙 S)) G X).left, ?_, ?_⟩ <;>
-      simpa using congrArg Over.Hom.left (actionGroupoidInverse_involutive G X)
+instance _root_.Stacks.AlgebraicGeometry.isFiniteLocallyFree_actionGroupoid_target [IsFiniteLocallyFree G.hom] :
+    IsFiniteLocallyFree (Stacks.AlgebraicGeometry.actionGroupoid (Over.mk (𝟙 S)) G X).target.left := by
+  have hL : (Stacks.AlgebraicGeometry.actionInverse (Over.mk (𝟙 S)) G X).left ≫ (snd G X).left = (γ[G, X]).left :=
+    congrArg Over.Hom.left (Stacks.AlgebraicGeometry.actionGroupoidInverse_comp_snd G X)
+  have : IsIso (Stacks.AlgebraicGeometry.actionInverse (Over.mk (𝟙 S)) G X).left := by
+    refine ⟨(Stacks.AlgebraicGeometry.actionInverse (Over.mk (𝟙 S)) G X).left, ?_, ?_⟩ <;>
+      simpa using congrArg Over.Hom.left (Stacks.AlgebraicGeometry.actionGroupoidInverse_involutive G X)
   change IsFiniteLocallyFree (γ[G, X]).left
   rw [← hL]
   exact MorphismProperty.RespectsIso.precomp (@IsFiniteLocallyFree)
-    (actionInverse (Over.mk (𝟙 S)) G X).left _
-    (isFiniteLocallyFree_actionGroupoid_source G X)
+    (Stacks.AlgebraicGeometry.actionInverse (Over.mk (𝟙 S)) G X).left _
+    (Stacks.AlgebraicGeometry.isFiniteLocallyFree_actionGroupoid_source G X)
 
 /-- For a free action the target and the source of the action groupoid are jointly monic. -/
-theorem jointlyMono₂_actionGroupoid (hfree : IsFreeAction G X) :
-    JointlyMono₂ (actionGroupoid (Over.mk (𝟙 S)) G X).target
-      (actionGroupoid (Over.mk (𝟙 S)) G X).source := by
-  have hmono : Mono (ModObj.leftSMul G X) := (isFreeAction_iff_mono_leftSMul G X).mp hfree
+theorem _root_.Stacks.AlgebraicGeometry.jointlyMono₂_actionGroupoid (hfree : Stacks.AlgebraicGeometry.IsFreeAction G X) :
+    JointlyMono₂ (Stacks.AlgebraicGeometry.actionGroupoid (Over.mk (𝟙 S)) G X).target
+      (Stacks.AlgebraicGeometry.actionGroupoid (Over.mk (𝟙 S)) G X).source := by
+  have hmono : Mono (ModObj.leftSMul G X) := (Stacks.AlgebraicGeometry.isFreeAction_iff_mono_leftSMul G X).mp hfree
   refine ⟨fun T f g h₁ h₂ => ?_⟩
-  have hbase : ∀ k : T ⟶ (actionGroupoid (Over.mk (𝟙 S)) G X).arrows,
+  have hbase : ∀ k : T ⟶ (Stacks.AlgebraicGeometry.actionGroupoid (Over.mk (𝟙 S)) G X).arrows,
       k.left ≫ (G ⊗ X).hom = T.hom := by
     intro k
     calc k.left ≫ (G ⊗ X).hom = k.left ≫ ((G ⊗ X).hom ≫ 𝟙 S) :=
@@ -291,15 +291,15 @@ theorem jointlyMono₂_actionGroupoid (hfree : IsFreeAction G X) :
 
 /-- The orbit of a point of `X` under the action of a finite locally free group scheme is
 finite. -/
-theorem finite_actionOrbit [IsFiniteLocallyFree G.hom] (u : X.left) :
+theorem _root_.Stacks.AlgebraicGeometry.finite_actionOrbit [IsFiniteLocallyFree G.hom] (u : X.left) :
     ((γ[G, X]).left.base '' ((snd G X).left.base ⁻¹' {u})).Finite := by
   have hfin : IsFinite (snd G X).left :=
     (isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
-      (snd G X).left).mp (isFiniteLocallyFree_actionGroupoid_source G X) |>.1
+      (snd G X).left).mp (Stacks.AlgebraicGeometry.isFiniteLocallyFree_actionGroupoid_source G X) |>.1
   exact Set.Finite.image _ ((snd G X).left.finite_preimage_singleton u)
 
 /-- A point of `X` and its image under the action lie in the same fibre of `X ⟶ S`. -/
-theorem hom_base_act_eq (r : (G ⊗ X).left) :
+theorem _root_.Stacks.AlgebraicGeometry.hom_base_act_eq (r : (G ⊗ X).left) :
     X.hom.base ((γ[G, X]).left.base r) = X.hom.base ((snd G X).left.base r) := by
   have key : ∀ k : G ⊗ X ⟶ X, X.hom.base (k.left.base r) = (G ⊗ X).hom.base r := fun k => by
     rw [← Over.w k]; rfl
@@ -307,25 +307,25 @@ theorem hom_base_act_eq (r : (G ⊗ X).left) :
 
 /-- Under the fibrewise affineness hypothesis, every orbit of the action of a finite locally free
 group scheme lies in an affine open of `X`. -/
-theorem exists_isAffineOpen_orbit_subset [IsFiniteLocallyFree G.hom]
-    (hfib : HasAffineFinitePointsInFibres X.hom) (u : X.left) :
+theorem _root_.Stacks.AlgebraicGeometry.exists_isAffineOpen_orbit_subset [IsFiniteLocallyFree G.hom]
+    (hfib : Stacks.AlgebraicGeometry.HasAffineFinitePointsInFibres X.hom) (u : X.left) :
     ∃ W : X.left.Opens, IsAffineOpen W ∧
       (γ[G, X]).left.base '' ((snd G X).left.base ⁻¹' {u}) ⊆ (W : Set X.left) :=
-  hfib (X.hom.base u) _ (finite_actionOrbit G X u) <| by
+  hfib (X.hom.base u) _ (Stacks.AlgebraicGeometry.finite_actionOrbit G X u) <| by
     rintro x ⟨r, hr, rfl⟩
-    rw [hom_base_act_eq G X r]
+    rw [Stacks.AlgebraicGeometry.hom_base_act_eq G X r]
     exact congrArg X.hom.base hr
 
 /-- A free action of a finite locally free group scheme all of whose orbits lie in affine opens
 has a finite flat quotient. -/
-private theorem nonempty_finiteFlatQuotient_of_forall_orbit [IsFiniteLocallyFree G.hom]
-    (hfree : IsFreeAction G X)
+private theorem _root_.Stacks.AlgebraicGeometry.nonempty_finiteFlatQuotient_of_forall_orbit [IsFiniteLocallyFree G.hom]
+    (hfree : Stacks.AlgebraicGeometry.IsFreeAction G X)
     (horb : ∀ u : X.left, ∃ W : X.left.Opens, IsAffineOpen W ∧
       (γ[G, X]).left.base '' ((snd G X).left.base ⁻¹' {u}) ⊆ (W : Set X.left)) :
-    Nonempty (FiniteFlatQuotient (actionGroupoid (Over.mk (𝟙 S)) G X)) := by
-  have := jointlyMono₂_actionGroupoid G X hfree
-  have := (actionGroupoid (Over.mk (𝟙 S)) G X).isEquivalenceRelation
-  refine AlgebraicGeometry.Space.nonempty_finiteFlatQuotient_of_affineOrbits _ fun Z _ hZne => ?_
+    Nonempty (FiniteFlatQuotient (Stacks.AlgebraicGeometry.actionGroupoid (Over.mk (𝟙 S)) G X)) := by
+  have := Stacks.AlgebraicGeometry.jointlyMono₂_actionGroupoid G X hfree
+  have := (Stacks.AlgebraicGeometry.actionGroupoid (Over.mk (𝟙 S)) G X).isEquivalenceRelation
+  refine Stacks.AlgebraicGeometry.Space.nonempty_finiteFlatQuotient_of_affineOrbits _ fun Z _ hZne => ?_
   obtain ⟨u, hu⟩ := hZne
   obtain ⟨W, hW, hWsub⟩ := horb u
   exact ⟨u, hu, W, hW, hWsub⟩
@@ -338,48 +338,48 @@ and finite locally free and with kernel pair `G ×_S X`. -/
   sga "3 V 4.1" "special case",
   sga "3 XVI 1.1" "more general",
   sga "3 XXV 4.2" "special case"]
-theorem nonempty_finiteFlatQuotient_actionGroupoid [IsFiniteLocallyFree G.hom]
-    (hfree : IsFreeAction G X) (hfib : HasAffineFinitePointsInFibres X.hom) :
-    Nonempty (FiniteFlatQuotient (actionGroupoid (Over.mk (𝟙 S)) G X)) :=
-  nonempty_finiteFlatQuotient_of_forall_orbit G X hfree
-    (exists_isAffineOpen_orbit_subset G X hfib)
+theorem _root_.Stacks.AlgebraicGeometry.nonempty_finiteFlatQuotient_actionGroupoid [IsFiniteLocallyFree G.hom]
+    (hfree : Stacks.AlgebraicGeometry.IsFreeAction G X) (hfib : Stacks.AlgebraicGeometry.HasAffineFinitePointsInFibres X.hom) :
+    Nonempty (FiniteFlatQuotient (Stacks.AlgebraicGeometry.actionGroupoid (Over.mk (𝟙 S)) G X)) :=
+  Stacks.AlgebraicGeometry.nonempty_finiteFlatQuotient_of_forall_orbit G X hfree
+    (Stacks.AlgebraicGeometry.exists_isAffineOpen_orbit_subset G X hfib)
 
 /-- When `G ⟶ S` is radicial the orbit of a point of `X` is that point alone. -/
-theorem orbit_subset_singleton_of_universallyInjective [UniversallyInjective G.hom]
+theorem _root_.Stacks.AlgebraicGeometry.orbit_subset_singleton_of_universallyInjective [UniversallyInjective G.hom]
     (u : X.left) :
     (γ[G, X]).left.base '' ((snd G X).left.base ⁻¹' {u}) ⊆ {u} := by
   have hbc : UniversallyInjective (snd G X).left :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback G.hom X.hom) inferInstance
   have hinj : Function.Injective (snd G X).left.base := Scheme.Hom.injective (snd G X).left
-  have hse : (snd G X).left.base ((actionGroupoid (Over.mk (𝟙 S)) G X).identity.left.base u) =
+  have hse : (snd G X).left.base ((Stacks.AlgebraicGeometry.actionGroupoid (Over.mk (𝟙 S)) G X).identity.left.base u) =
       u :=
     congrArg (fun k => k.base u) (Stacks.Groupoids.identity_left_comp_source_left
-      (actionGroupoid (Over.mk (𝟙 S)) G X))
-  have hte : (γ[G, X]).left.base ((actionGroupoid (Over.mk (𝟙 S)) G X).identity.left.base u) =
+      (Stacks.AlgebraicGeometry.actionGroupoid (Over.mk (𝟙 S)) G X))
+  have hte : (γ[G, X]).left.base ((Stacks.AlgebraicGeometry.actionGroupoid (Over.mk (𝟙 S)) G X).identity.left.base u) =
       u :=
     congrArg (fun k => k.base u) (Stacks.Groupoids.identity_left_comp_target_left
-      (actionGroupoid (Over.mk (𝟙 S)) G X))
+      (Stacks.AlgebraicGeometry.actionGroupoid (Over.mk (𝟙 S)) G X))
   rintro x ⟨r, hr, rfl⟩
   rw [hinj (hr.trans hse.symm)]
   exact hte
 
 /-- When `G ⟶ S` is radicial every orbit of the action lies in an affine open of `X`. -/
-theorem exists_isAffineOpen_orbit_subset_of_universallyInjective [UniversallyInjective G.hom]
+theorem _root_.Stacks.AlgebraicGeometry.exists_isAffineOpen_orbit_subset_of_universallyInjective [UniversallyInjective G.hom]
     (u : X.left) :
     ∃ W : X.left.Opens, IsAffineOpen W ∧
       (γ[G, X]).left.base '' ((snd G X).left.base ⁻¹' {u}) ⊆ (W : Set X.left) := by
   obtain ⟨W, hW, huW, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (Set.mem_univ u)
-  exact ⟨W, hW, (orbit_subset_singleton_of_universallyInjective G X u).trans
+  exact ⟨W, hW, (Stacks.AlgebraicGeometry.orbit_subset_singleton_of_universallyInjective G X u).trans
     (Set.singleton_subset_iff.mpr huW)⟩
 
 /-- A free action of a finite locally free radicial group scheme has a finite flat quotient. -/
 @[sga "3 IX 2.3" "2.3(a)", sga "3 V 4.1" "special case"]
-theorem nonempty_finiteFlatQuotient_actionGroupoid_of_universallyInjective
-    [IsFiniteLocallyFree G.hom] [UniversallyInjective G.hom] (hfree : IsFreeAction G X) :
-    Nonempty (FiniteFlatQuotient (actionGroupoid (Over.mk (𝟙 S)) G X)) :=
-  nonempty_finiteFlatQuotient_of_forall_orbit G X hfree
-    (exists_isAffineOpen_orbit_subset_of_universallyInjective G X)
+theorem _root_.Stacks.AlgebraicGeometry.nonempty_finiteFlatQuotient_actionGroupoid_of_universallyInjective
+    [IsFiniteLocallyFree G.hom] [UniversallyInjective G.hom] (hfree : Stacks.AlgebraicGeometry.IsFreeAction G X) :
+    Nonempty (FiniteFlatQuotient (Stacks.AlgebraicGeometry.actionGroupoid (Over.mk (𝟙 S)) G X)) :=
+  Stacks.AlgebraicGeometry.nonempty_finiteFlatQuotient_of_forall_orbit G X hfree
+    (Stacks.AlgebraicGeometry.exists_isAffineOpen_orbit_subset_of_universallyInjective G X)
 
 /-- Let `S` be a scheme, `G ⟶ S` a group scheme, `X ⟶ S` a
 morphism of schemes and `a : G ×_S X ⟶ X` an action. Assume that `G ⟶ S` is finite locally
@@ -396,31 +396,31 @@ with kernel pair `G ×_S X`. -/
   sga "3 VIB 9.3" "Case 2° of Remark 9.3 b)",
   sga "3 XVI 1.1" "more general",
   sga "3 XXV 4.2" "special case"]
-theorem nonempty_finiteFlatQuotient_actionGroupoid_of_geometry [IsFiniteLocallyFree G.hom]
-    (hfree : IsFreeAction G X)
-    (hgeom : IsAffineHom X.hom ∨ IsQuasiAffineHom X.hom ∨ IsProjective X.hom ∨
-      IsQuasiProjective X.hom ∨ HasImmersionToAffine X.left ∨ HasImmersionToProj X.left ∨
+theorem _root_.Stacks.AlgebraicGeometry.nonempty_finiteFlatQuotient_actionGroupoid_of_geometry [IsFiniteLocallyFree G.hom]
+    (hfree : Stacks.AlgebraicGeometry.IsFreeAction G X)
+    (hgeom : IsAffineHom X.hom ∨ Stacks.AlgebraicGeometry.IsQuasiAffineHom X.hom ∨ Stacks.AlgebraicGeometry.IsProjective X.hom ∨
+      Stacks.AlgebraicGeometry.IsQuasiProjective X.hom ∨ Stacks.AlgebraicGeometry.HasImmersionToAffine X.left ∨ Stacks.AlgebraicGeometry.HasImmersionToProj X.left ∨
       UniversallyInjective G.hom) :
-    Nonempty (FiniteFlatQuotient (actionGroupoid (Over.mk (𝟙 S)) G X)) := by
-  have key : HasAffineFinitePointsInFibres X.hom ∨ UniversallyInjective G.hom := by
+    Nonempty (FiniteFlatQuotient (Stacks.AlgebraicGeometry.actionGroupoid (Over.mk (𝟙 S)) G X)) := by
+  have key : Stacks.AlgebraicGeometry.HasAffineFinitePointsInFibres X.hom ∨ UniversallyInjective G.hom := by
     rcases hgeom with h | h | h | h | h | h | h
-    · exact .inl (hasAffineFinitePointsInFibres_of_isAffineHom X.hom)
-    · exact .inl (hasAffineFinitePointsInFibres_of_isQuasiAffineHom X.hom)
-    · exact .inl (hasAffineFinitePointsInFibres_of_isProjective X.hom h)
-    · exact .inl (hasAffineFinitePointsInFibres_of_isQuasiProjective X.hom h)
-    · exact .inl (hasAffineFinitePointsInFibres_of_hasImmersionToAffine X.hom h)
-    · exact .inl (hasAffineFinitePointsInFibres_of_hasImmersionToProj X.hom h)
+    · exact .inl (Stacks.AlgebraicGeometry.hasAffineFinitePointsInFibres_of_isAffineHom X.hom)
+    · exact .inl (Stacks.AlgebraicGeometry.hasAffineFinitePointsInFibres_of_isQuasiAffineHom X.hom)
+    · exact .inl (Stacks.AlgebraicGeometry.hasAffineFinitePointsInFibres_of_isProjective X.hom h)
+    · exact .inl (Stacks.AlgebraicGeometry.hasAffineFinitePointsInFibres_of_isQuasiProjective X.hom h)
+    · exact .inl (Stacks.AlgebraicGeometry.hasAffineFinitePointsInFibres_of_hasImmersionToAffine X.hom h)
+    · exact .inl (Stacks.AlgebraicGeometry.hasAffineFinitePointsInFibres_of_hasImmersionToProj X.hom h)
     · exact .inr h
-  exact key.elim (nonempty_finiteFlatQuotient_actionGroupoid G X hfree)
-    (fun _ => nonempty_finiteFlatQuotient_actionGroupoid_of_universallyInjective G X hfree)
+  exact key.elim (Stacks.AlgebraicGeometry.nonempty_finiteFlatQuotient_actionGroupoid G X hfree)
+    (fun _ => Stacks.AlgebraicGeometry.nonempty_finiteFlatQuotient_actionGroupoid_of_universallyInjective G X hfree)
 
 /-- For a finite flat quotient `M = X/G` of the action groupoid, the morphism
 `G ×_S X ⟶ X ×_M X` sending `(g, x)` to `(g · x, x)` is an isomorphism, and `X ⟶ M` is itself an
 fppf covering of `M` over which `X ⟶ M` has a section, namely the diagonal. These are the two
 conditions for `X ⟶ X/G` to be an fppf `G`-torsor. -/
 @[stacks 07S7 "the fppf torsor clause: shear isomorphism and fppf-local sections"]
-theorem isFppfTorsor_quotientMap [IsFiniteLocallyFree G.hom]
-    (Q : FiniteFlatQuotient (actionGroupoid (Over.mk (𝟙 S)) G X)) :
+theorem _root_.Stacks.AlgebraicGeometry.isFppfTorsor_quotientMap [IsFiniteLocallyFree G.hom]
+    (Q : FiniteFlatQuotient (Stacks.AlgebraicGeometry.actionGroupoid (Over.mk (𝟙 S)) G X)) :
     (∃ e : (G ⊗ X).left ≅ pullback Q.quotientMap.left Q.quotientMap.left,
         e.hom ≫ pullback.fst Q.quotientMap.left Q.quotientMap.left = (γ[G, X]).left ∧
           e.hom ≫ pullback.snd Q.quotientMap.left Q.quotientMap.left = (snd G X).left) ∧

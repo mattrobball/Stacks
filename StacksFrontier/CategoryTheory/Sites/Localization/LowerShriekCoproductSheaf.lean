@@ -39,9 +39,10 @@ section of `G` over `A`; they are the pointwise form of
 * [Stacks Project, Tag 03I4](https://stacks.math.columbia.edu/tag/03I4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v u
 
@@ -134,3 +135,4 @@ lemma isSheaf_presheaf (J : GrothendieckTopology C) (G : (Over U)ᵒᵖ ⥤ Type
 end CategoryTheory.OverShriek
 
 end
+end Stacks

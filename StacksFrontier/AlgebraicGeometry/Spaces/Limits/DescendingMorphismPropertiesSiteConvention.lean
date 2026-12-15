@@ -98,7 +98,7 @@ attribute [local instance] MorphismProperty.relative_isStableUnderBaseChange
 
 section Transfer
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 end Transfer
 
@@ -106,7 +106,7 @@ end Transfer
 
 section SurjectiveTransfer
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 end SurjectiveTransfer
 
@@ -122,7 +122,7 @@ convention by `AlgebraicGeometry.Space.IsSiteSmall.siteContainsBaseChangeLimits`
 
 section SituationChartData
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
 
 namespace BridgedSituationChartSquare
@@ -137,7 +137,7 @@ namespace MorphismDescentSituation
 
 add_to_stacks 08K0 "flatness of a module, under the convention of Section 70.2 (tag 07SD) and \
   with no condition on the index"
-  C1573.exists_isFlatOver_mapAt_of_siteContainsBaseChangeLimits
+  Stacks.AlgebraicGeometry.Space.MorphismDescentSituation.C1573.exists_isFlatOver_mapAt_of_siteContainsBaseChangeLimits
 
 /-! ### The covariant indexing of Stacks 07SK
 
@@ -162,7 +162,7 @@ end SituationChartData
 
 section ChartData
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
 
 namespace ChartSquare

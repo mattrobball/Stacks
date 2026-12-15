@@ -81,24 +81,26 @@ the dimension theory of Tag 0A21.
 
 @[expose] public section
 
-open CategoryTheory Polynomial
+namespace Stacks
+open _root_.CategoryTheory _root_.Polynomial
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- At every point `x` of a scheme `X` locally of finite type over a field `k`, the
 transcendence degree of `κ(x)` over `k` is at most `dim(X)`: by the dimension formula of
 [Stacks, Tag 0A21] it is at most `dim_x(X)`, which is at most `dim(X)`. -/
 theorem toENat_trdeg_residueField_le_topologicalKrullDim
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f]
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f]
     (x : X) :
     letI : Algebra k (X.residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
     (Cardinal.toENat (Algebra.trdeg k (X.residueField x)) : WithBot ℕ∞) ≤
       topologicalKrullDim X := by
   let : Algebra k (X.residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
   refine le_trans ?_ (topologicalKrullDimAt_le_topologicalKrullDim x)
   rw [topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k X f x]
   exact le_add_of_nonneg_right ringKrullDim_nonneg_of_nontrivial
@@ -107,22 +109,23 @@ theorem toENat_trdeg_residueField_le_topologicalKrullDim
 dimension at most `n`, then every point of `X` lies in `E_n`, the set of points whose residue
 field has transcendence degree at most `n` over `k`. -/
 theorem toENat_trdeg_residueField_le_of_topologicalKrullDim_le
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f]
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f]
     {n : ℕ} (hX : topologicalKrullDim X ≤ n) (x : X) :
     letI : Algebra k (X.residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
     Cardinal.toENat (Algebra.trdeg k (X.residueField x)) ≤ n := by
   let : Algebra k (X.residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
   have h := (toENat_trdeg_residueField_le_topologicalKrullDim k X f x).trans hX
   exact_mod_cast h
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **`E_n = X` when `dim(X) ≤ n`**, for the set `E_n = Scheme.trdegLESet K f n` of points whose
 residue field has transcendence degree at most `n` over `K`. -/
-theorem trdegLESet_eq_univ_of_topologicalKrullDim_le (K : Type u) [Field K] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of K)) [LocallyOfFiniteType f] {n : ℕ} (hX : topologicalKrullDim X ≤ n) :
+theorem trdegLESet_eq_univ_of_topologicalKrullDim_le (K : Type u) [Field K] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.LocallyOfFiniteType f] {n : ℕ} (hX : topologicalKrullDim X ≤ n) :
     trdegLESet K f n = Set.univ :=
   Set.eq_univ_of_forall fun x =>
     Cardinal.toENat_le_natCast.1 (toENat_trdeg_residueField_le_of_topologicalKrullDim_le K X f hX x)
@@ -140,9 +143,9 @@ etaleCohomologicalDimension_le_topologicalKrullDim_add",
   sga "4 X 5.2" "special case",
   sga "4 XIV 3.2" "more general"]
 theorem etaleCohomologicalDimension_le_add_of_topologicalKrullDim_le
-    (K : Type u) [Field K] (X : Scheme.{u}) (f : X ⟶ Spec (.of K)) [LocallyOfFiniteType f]
-    [IsAffine X] (n : ℕ) (hX : topologicalKrullDim X ≤ n) :
-    etaleCohomologicalDimension X ≤ n + etaleCohomologicalDimension (Spec (.of K)) := by
+    (K : Type u) [Field K] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.IsAffine X] (n : ℕ) (hX : topologicalKrullDim X ≤ n) :
+    etaleCohomologicalDimension X ≤ n + etaleCohomologicalDimension (AlgebraicGeometry.Spec (.of K)) := by
   induction n using Nat.strong_induction_on generalizing K X with
   | _ n ih =>
   rcases Nat.lt_or_ge n 2 with hn | hn
@@ -175,10 +178,10 @@ theorem etaleCohomologicalDimension_le_add_of_topologicalKrullDim_le
           rw [this]
     refine (etaleCohomologicalDimension_le_affineSpace f (n' + 1) hd).trans ?_
     -- `𝔸^{n'+1}_K ≅ Spec K[t₁, …, t_{n'}][X]`
-    let e₁ := AffineSpace.SpecIso (ULift (Fin (n' + 1))) (.of K)
+    let e₁ := AlgebraicGeometry.AffineSpace.SpecIso (ULift (Fin (n' + 1))) (.of K)
     let e₂ : MvPolynomial (ULift (Fin (n' + 1))) K ≃+* (MvPolynomial (Fin n') K)[X] :=
       ((MvPolynomial.renameEquiv K Equiv.ulift).trans (MvPolynomial.finSuccEquiv K n')).toRingEquiv
-    let e := e₁ ≪≫ (Scheme.Spec.mapIso e₂.toCommRingCatIso.op).symm
+    let e := e₁ ≪≫ (AlgebraicGeometry.Scheme.Spec.mapIso e₂.toCommRingCatIso.op).symm
     refine (etaleCohomologicalDimension_le_of_isIntegralHom e.hom).trans ?_
     exact etaleCohomologicalDimension_spec_polynomial_le n'
       (fun m hm E _ Z _ g _ hZ => ih m (by omega) E Z g hZ) K
@@ -195,10 +198,10 @@ etaleCohomologicalDimension_le_add_of_topologicalKrullDim_le covers every X",
   sga "4 X 5.2" "special case",
   sga "5 VII 7.1.1" "a), special case"]
 theorem etaleCohomologicalDimension_le_topologicalKrullDim_add
-    (K : Type u) [Field K] (X : Scheme.{u}) (f : X ⟶ Spec (.of K)) [LocallyOfFiniteType f]
-    [IsAffine X] [Nonempty X] :
+    (K : Type u) [Field K] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.IsAffine X] [Nonempty X] :
     (etaleCohomologicalDimension X : WithBot ℕ∞) ≤
-      topologicalKrullDim X + (etaleCohomologicalDimension (Spec (.of K)) : WithBot ℕ∞) := by
+      topologicalKrullDim X + (etaleCohomologicalDimension (AlgebraicGeometry.Spec (.of K)) : WithBot ℕ∞) := by
   have hbot : topologicalKrullDim X ≠ ⊥ := fun h ↦
     not_isEmpty_of_nonempty X ((topologicalKrullDim_eq_bot_iff_isEmpty X).mp h)
   obtain ⟨e, he⟩ := WithBot.ne_bot_iff_exists.mp hbot
@@ -218,8 +221,8 @@ cohomological dimension.** Its dimension is finite
 (`AlgebraicGeometry.topologicalKrullDim_ne_top_of_locallyOfFiniteType`), and Stacks 0F0V bounds
 `cd(X)` by `dim(X) + cd(K)`. -/
 theorem etaleCohomologicalDimension_lt_top_of_isAffine
-    (K : Type u) [Field K] (X : Scheme.{u}) (f : X ⟶ Spec (.of K)) [LocallyOfFiniteType f]
-    [IsAffine X] (hK : etaleCohomologicalDimension (Spec (.of K)) < ⊤) :
+    (K : Type u) [Field K] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.IsAffine X] (hK : etaleCohomologicalDimension (AlgebraicGeometry.Spec (.of K)) < ⊤) :
     etaleCohomologicalDimension X < ⊤ := by
   have htop := topologicalKrullDim_ne_top_of_locallyOfFiniteType K f
   obtain ⟨n, hn⟩ : ∃ n : ℕ, topologicalKrullDim X ≤ n := by
@@ -238,3 +241,4 @@ theorem etaleCohomologicalDimension_lt_top_of_isAffine
 end Scheme
 
 end AlgebraicGeometry
+end Stacks

@@ -76,13 +76,15 @@ lemma rather than reached by rewriting with the definition.
 * [Stacks Project, Tag 0B2U](https://stacks.math.columbia.edu/tag/0B2U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Rearrangements of composites, stated over an abstract category -/
 
@@ -118,7 +120,7 @@ private theorem conjugate_rearrange {C : Type*} [Category* C] {P A Y : C}
   rw [h1, hnat, hfa, Category.comp_id, ← Category.assoc b d n, hbd, Category.id_comp]
 
 variable (k : Type u) [Field k] (B : BigFppfSite.{u})
-  (hk : B.Contains (Spec (CommRingCat.of k))) (m : ℕ)
+  (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k))) (m : ℕ)
 
 /-! ### The transport -/
 
@@ -126,9 +128,9 @@ variable (k : Type u) [Field k] (B : BigFppfSite.{u})
 of `ℙ¹_k` as a scheme over `Spec k`**, by the Yoneda lemma on the big fppf site over `Spec k`. -/
 def projectiveLineSlicePointEquiv :
     (baseFunctor k B hk ⟶ projectiveLineFunctor k B hk) ≃
-      (Over.mk (𝟙 (Spec (CommRingCat.of k))) ⟶
-        (projectiveSpaceOverRing 1 (CommRingCat.of k)).asOver (Spec (CommRingCat.of k))) :=
-  bigFppfRestrictedRationalPointEquiv B (Spec (CommRingCat.of k)) hk _
+      (Over.mk (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k))) ⟶
+        (projectiveSpaceOverRing 1 (CommRingCat.of k)).asOver (AlgebraicGeometry.Spec (CommRingCat.of k))) :=
+  bigFppfRestrictedRationalPointEquiv B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _
 
 /-- **The rational points of `AlgebraicGeometry.Space.projectiveLinePower` are the rational
 points of the `m`-fold self-product of `ℙ¹_k` over `Spec k`, read in the slice category.** The
@@ -141,10 +143,10 @@ This is the bijection that lets the exercise of [Stacks, Tag 0AEM], proved in th
 be applied to the rational points the induction and the density statements provide. -/
 def projectiveLinePowerSlicePointEquiv :
     (baseFunctor k B hk ⟶ projectiveLinePower k B hk (Fin m)) ≃
-      (Over.mk (𝟙 (Spec (CommRingCat.of k))) ⟶ projectiveSpacePowerOver k 1 m) :=
+      (Over.mk (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k))) ⟶ projectiveSpacePowerOver k 1 m) :=
   ((projectiveSpacePowerRestrictedYonedaIso k B hk m).symm.homToEquiv
       (Z := baseFunctor k B hk)).trans
-    (bigFppfRestrictedRationalPointEquiv B (Spec (CommRingCat.of k)) hk
+    (bigFppfRestrictedRationalPointEquiv B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
       (projectiveSpacePowerOver k 1 m))
 
 /-- The transport of a rational point of `AlgebraicGeometry.Space.projectiveLinePower`, unfolded:
@@ -153,7 +155,7 @@ bijection. -/
 theorem projectiveLinePowerSlicePointEquiv_apply
     (ξ : baseFunctor k B hk ⟶ projectiveLinePower k B hk (Fin m)) :
     projectiveLinePowerSlicePointEquiv k B hk m ξ =
-      bigFppfRestrictedRationalPointEquiv B (Spec (CommRingCat.of k)) hk
+      bigFppfRestrictedRationalPointEquiv B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
         (projectiveSpacePowerOver k 1 m)
         (ξ ≫ (projectiveSpacePowerRestrictedYonedaIso k B hk m).inv) :=
   rfl
@@ -166,16 +168,16 @@ of a functor preserving the product. -/
 private theorem restrictedYonedaIso_hom_comp_pi (i : Fin m) :
     (projectiveSpacePowerRestrictedYonedaIso k B hk m).hom ≫
         Pi.π (fun _ : Fin m => projectiveLineFunctor k B hk) i =
-      (bigFppfRestrictedYoneda B (Spec (CommRingCat.of k)) hk).map
+      (bigFppfRestrictedYoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).map
         (Pi.π (fun _ : Fin m =>
-          (projectiveSpaceOverRing 1 (CommRingCat.of k)).asOver (Spec (CommRingCat.of k))) i) :=
+          (projectiveSpaceOverRing 1 (CommRingCat.of k)).asOver (AlgebraicGeometry.Spec (CommRingCat.of k))) i) :=
   piComparison_comp_π _ _ i
 
 /-- The forward morphism of `AlgebraicGeometry.Space.projectiveSpacePowerYonedaIso` factors
 through the restricted functor of points of the self-product. -/
 private theorem yonedaIso_hom_eq :
     (projectiveSpacePowerYonedaIso k B hk m).hom =
-      (bigFppfOverRestrictedYonedaIso B (Spec (CommRingCat.of k)) hk
+      (bigFppfOverRestrictedYonedaIso B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
           (projectiveSpacePowerSiteObject k B hk m)).inv ≫
         (projectiveSpacePowerRestrictedYonedaIso k B hk m).hom :=
   rfl
@@ -185,7 +187,7 @@ through the restricted functor of points of the self-product. -/
 private theorem yonedaIso_inv_eq :
     (projectiveSpacePowerYonedaIso k B hk m).inv =
       (projectiveSpacePowerRestrictedYonedaIso k B hk m).inv ≫
-        (bigFppfOverRestrictedYonedaIso B (Spec (CommRingCat.of k)) hk
+        (bigFppfOverRestrictedYonedaIso B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
           (projectiveSpacePowerSiteObject k B hk m)).hom :=
   rfl
 
@@ -224,13 +226,13 @@ theorem projectiveLinePowerSlicePointEquiv_comp_pi
     (ξ : baseFunctor k B hk ⟶ projectiveLinePower k B hk (Fin m)) (i : Fin m) :
     projectiveLinePowerSlicePointEquiv k B hk m ξ ≫
         Pi.π (fun _ : Fin m =>
-          (projectiveSpaceOverRing 1 (CommRingCat.of k)).asOver (Spec (CommRingCat.of k))) i =
+          (projectiveSpaceOverRing 1 (CommRingCat.of k)).asOver (AlgebraicGeometry.Spec (CommRingCat.of k))) i =
       projectiveLineSlicePointEquiv k B hk
         (ξ ≫ Pi.π (fun _ : Fin m => projectiveLineFunctor k B hk) i) := by
   have harg : (ξ ≫ (projectiveSpacePowerRestrictedYonedaIso k B hk m).inv) ≫
-      (bigFppfRestrictedYoneda B (Spec (CommRingCat.of k)) hk).map
+      (bigFppfRestrictedYoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).map
         (Pi.π (fun _ : Fin m =>
-          (projectiveSpaceOverRing 1 (CommRingCat.of k)).asOver (Spec (CommRingCat.of k))) i) =
+          (projectiveSpaceOverRing 1 (CommRingCat.of k)).asOver (AlgebraicGeometry.Spec (CommRingCat.of k))) i) =
     ξ ≫ Pi.π (fun _ : Fin m => projectiveLineFunctor k B hk) i := by
     rw [← restrictedYonedaIso_hom_comp_pi k B hk m i]
     exact comp_inv_comp_hom_comp ξ _
@@ -258,18 +260,18 @@ theorem projectiveLinePowerSlicePointEquiv_comp_matrixAut
   have hkey : (projectiveLinePowerFunctorMatrixAut k B hk m M).hom ≫
         (projectiveSpacePowerRestrictedYonedaIso k B hk m).inv =
       (projectiveSpacePowerRestrictedYonedaIso k B hk m).inv ≫
-        (bigFppfRestrictedYoneda B (Spec (CommRingCat.of k)) hk).map
+        (bigFppfRestrictedYoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).map
           (projectiveSpacePowerMatrixAut k 1 m M).asIso.hom := by
     rw [matrixAut_hom_eq, yonedaIso_inv_eq, yonedaIso_hom_eq]
     refine conjugate_rearrange _ _ _ _ _ _ ?_ ?_ ?_
     · rw [← post_map_siteMatrixAut k B hk m M]
-      exact yoneda_map_comp_bigFppfOverRestrictedYonedaIso_inv B (Spec (CommRingCat.of k)) hk _
-    · exact (bigFppfOverRestrictedYonedaIso B (Spec (CommRingCat.of k)) hk
+      exact yoneda_map_comp_bigFppfOverRestrictedYonedaIso_inv B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _
+    · exact (bigFppfOverRestrictedYonedaIso B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
         (projectiveSpacePowerSiteObject k B hk m)).hom_inv_id
     · exact (projectiveSpacePowerRestrictedYonedaIso k B hk m).hom_inv_id
   rw [projectiveLinePowerSlicePointEquiv_apply, projectiveLinePowerSlicePointEquiv_apply,
     comp_comp_eq_comp_comp ξ hkey]
-  exact bigFppfRestrictedRationalPointEquiv_comp B (Spec (CommRingCat.of k)) hk _ _
+  exact bigFppfRestrictedRationalPointEquiv_comp B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _ _
 
 /-! ### Agreement after a coordinate projection -/
 
@@ -287,7 +289,7 @@ hypothesis stated with `AlgebraicGeometry.Space.coordinateProjection`, the shape
 products of the contraction step of [Stacks, Tag 0AEM] are formed with, into the coordinatewise
 coincidence pattern that the orbit statement consumes. -/
 theorem comp_coordinateProjection_eq_iff (n : ℕ) (I : Finset (Fin n))
-    {W : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
+    {W : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
     (ξ η : W ⟶ projectiveLinePower k B hk (Fin n)) :
     ξ ≫ coordinateProjection k B hk n I = η ≫ coordinateProjection k B hk n I ↔
       ∀ i ∈ I, ξ ≫ Pi.π (fun _ : Fin n => projectiveLineFunctor k B hk) i =
@@ -316,7 +318,7 @@ It is the form the induction of [Stacks, Tag 0AEM] needs, the automorphism being
 conclusion is stated with. -/
 theorem exists_comp_projectiveLinePowerFunctorMatrixAut_hom_eq_and_eq
     (K : Type u) [Field K] [IsAlgClosed K] (B : BigFppfSite.{u})
-    (hK : B.Contains (Spec (CommRingCat.of K))) (m : ℕ)
+    (hK : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of K))) (m : ℕ)
     (x y p q : baseFunctor K B hK ⟶ projectiveLinePower K B hK (Fin m)) (hxy : x ≠ y)
     (hpat : ∀ i : Fin m,
       x ≫ Pi.π (fun _ : Fin m => projectiveLineFunctor K B hK) i =
@@ -343,3 +345,4 @@ theorem exists_comp_projectiveLinePowerFunctorMatrixAut_hom_eq_and_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

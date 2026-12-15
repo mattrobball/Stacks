@@ -65,9 +65,9 @@ rings**: if lowering the coefficient universe of `M` gives a module presented ov
 is presented over `Z`. -/
 theorem hasGlobalPresentation_over_of_sheafRingULiftDown_spacesEtaleAffineVanishing
     (M : SheafOfModules.{max u v r z} (structureSheafRingULift.{u, v, r, z} hset)) (Z : C)
-    (h : (((sheafRingULiftDown.{u, v, r, z, max u v r z} h𝒪 hset).obj M).over
-      Z).HasGlobalPresentation) :
-    (M.over Z).HasGlobalPresentation :=
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (((sheafRingULiftDown.{u, v, r, z, max u v r z} h𝒪 hset).obj M).over
+      Z))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation (M.over Z)) :=
   hasGlobalPresentation_sheafRingULiftUp.{max u v, v, r, z} (J := J.over Z)
     (𝒪 := (Over.forget Z).op ⋙ 𝒪) (Sheaf.over (⟨_, h𝒪⟩ : Sheaf J RingCat.{r}) Z).property
     (Sheaf.over (⟨_, hset⟩ : Sheaf J (Type r)) Z).property _ h
@@ -81,7 +81,7 @@ universe w v₀ u₀ r₁ r₂
 /-- **Vanishing of a right derived functor of module-valued functors can be read on underlying
 abelian groups**: if `E₁` and `E₂` agree after forgetting the module structures, then
 `RⁿE₂(X) = 0` forces `RⁿE₁(X) = 0`. -/
-theorem isZero_rightDerived_of_iso_comp_forget₂_spacesEtaleAffineVanishing {A : Type u₀}
+theorem _root_.Stacks.CategoryTheory.Functor.isZero_rightDerived_of_iso_comp_forget₂_spacesEtaleAffineVanishing {A : Type u₀}
     [Category.{v₀} A] [Abelian A] [HasInjectiveResolutions A] {R₁ : Type r₁} {R₂ : Type r₂}
     [Ring R₁] [Ring R₂]
     (E₁ : A ⥤ ModuleCat.{w} R₁) (E₂ : A ⥤ ModuleCat.{w} R₂) [E₁.Additive] [E₂.Additive]
@@ -96,7 +96,7 @@ theorem isZero_rightDerived_of_iso_comp_forget₂_spacesEtaleAffineVanishing {A 
   have h₁ :
       IsZero ((forget₂ (ModuleCat.{w} R₁) AddCommGrpCat.{w}).obj ((E₁.rightDerived n).obj X)) :=
     ((forget₂ (ModuleCat.{w} R₂) AddCommGrpCat.{w}).map_isZero h).of_iso
-      (e₁ ≪≫ (Functor.rightDerivedIsoOfIso e n).app X ≪≫ e₂.symm)
+      (e₁ ≪≫ (Stacks.CategoryTheory.Functor.rightDerivedIsoOfIso e n).app X ≪≫ e₂.symm)
   rw [ModuleCat.isZero_iff_subsingleton]
   exact AddCommGrpCat.subsingleton_of_isZero h₁
 
@@ -106,23 +106,23 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 
 namespace SpacesEtale
 
 /-- **An object of `X_{spaces,étale}` represented by an affine scheme maps to the image of an
 affine étale chart** under the comparison functor of Stacks 03G1. -/
-theorem exists_hom_comparisonFunctor_obj_of_isAffineScheme_spacesEtaleAffineVanishing
-    (V : SpacesEtale B S hS X) (hV : IsAffineScheme B S hS X V) :
-    ∃ A : SmallEtale B S hS X.obj, IsAffineChart B S hS X.obj A ∧
-      Nonempty (V ⟶ (comparisonFunctor B S hS X).obj A) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.SpacesEtale.exists_hom_comparisonFunctor_obj_of_isAffineScheme_spacesEtaleAffineVanishing
+    (V : Stacks.AlgebraicGeometry.Space.SpacesEtale B S hS X) (hV : Stacks.AlgebraicGeometry.Space.SpacesEtale.IsAffineScheme B S hS X V) :
+    ∃ A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj, Stacks.AlgebraicGeometry.Space.IsAffineChart B S hS X.obj A ∧
+      Nonempty (V ⟶ (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).obj A) := by
   obtain ⟨W, hW, ⟨e⟩⟩ := hV
-  have he : IsEtale B S hS e.hom.hom := by
-    have h := isEtale_comp_iso B S hS (𝟙 (yoneda.obj W))
-      ((ObjectProperty.ι _).mapIso e) (isEtale_id B S hS _)
+  have he : Stacks.AlgebraicGeometry.Space.IsEtale B S hS e.hom.hom := by
+    have h := Stacks.AlgebraicGeometry.Space.isEtale_comp_iso B S hS (𝟙 (yoneda.obj W))
+      ((ObjectProperty.ι _).mapIso e) (Stacks.AlgebraicGeometry.Space.isEtale_id B S hS _)
     rwa [Category.id_comp] at h
-  have hA : IsEtaleChart B S hS X.obj (CostructuredArrow.mk (e.hom.hom ≫ V.obj.hom.hom)) :=
-    V.property W e.hom.hom ((isEtale_iff_presheaf_of_yoneda B S hS _).mp he)
+  have hA : Stacks.AlgebraicGeometry.Space.IsEtaleChart B S hS X.obj (CostructuredArrow.mk (e.hom.hom ≫ V.obj.hom.hom)) :=
+    V.property W e.hom.hom ((Stacks.AlgebraicGeometry.Space.isEtale_iff_presheaf_of_yoneda B S hS _).mp he)
   refine ⟨⟨CostructuredArrow.mk (e.hom.hom ≫ V.obj.hom.hom), hA⟩, hW, ⟨?_⟩⟩
   refine ObjectProperty.homMk (Over.homMk e.inv ?_)
   apply ObjectProperty.hom_ext
@@ -134,28 +134,28 @@ end SpacesEtale
 
 /-- **A quasi-coherent module on `X_{spaces,étale}` is globally presented over every object
 represented by an affine scheme.** -/
-theorem hasGlobalPresentation_over_of_isAffineScheme_spacesEtaleAffineVanishing
+theorem _root_.Stacks.AlgebraicGeometry.Space.hasGlobalPresentation_over_of_isAffineScheme_spacesEtaleAffineVanishing
     (F : SheafOfModules.{u + 1}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedSite B S hS X).O))
-    [hF : F.IsQuasicoherentOnSite] (V : SpacesEtale B S hS X)
-    (hV : SpacesEtale.IsAffineScheme B S hS X V) :
-    (F.over V).HasGlobalPresentation := by
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite B S hS X).O))
+    [hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)] (V : Stacks.AlgebraicGeometry.Space.SpacesEtale B S hS X)
+    (hV : Stacks.AlgebraicGeometry.Space.SpacesEtale.IsAffineScheme B S hS X V) :
+    (Stacks.SheafOfModules.HasGlobalPresentation (F.over V)) := by
   obtain ⟨A, hA, ⟨g⟩⟩ :=
-    SpacesEtale.exists_hom_comparisonFunctor_obj_of_isAffineScheme_spacesEtaleAffineVanishing
+    Stacks.AlgebraicGeometry.Space.SpacesEtale.exists_hom_comparisonFunctor_obj_of_isAffineScheme_spacesEtaleAffineVanishing
       B S hS X V hV
-  refine SheafOfModules.HasGlobalPresentation.overMap.{u + 1, u + 1, u + 1} F g ?_
-  rw [hasGlobalPresentation_over_comparisonFunctor_obj_iff_spacesEtaleQuasicoherentWeakSerre]
+  refine Stacks.SheafOfModules.HasGlobalPresentation.overMap.{u + 1, u + 1, u + 1} F g ?_
+  rw [Stacks.AlgebraicGeometry.Space.hasGlobalPresentation_over_comparisonFunctor_obj_iff_spacesEtaleQuasicoherentWeakSerre]
   have hq :=
-    (isQuasicoherentOnSite_iff_spacesEtaleToSmallEtaleModules_obj_spacesEtaleQuasicoherentWeakSerre
+    (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_iff_spacesEtaleToSmallEtaleModules_obj_spacesEtaleQuasicoherentWeakSerre
       B S hS X F).mp hF
   have hgp :=
-    hasGlobalPresentation_over_of_isCartesianOnAffineCharts.{0, u} B S hS X.obj X.property _
-      (isCartesianOnAffineCharts_of_isQuasicoherentOnSite_anyUniverse B S hS X.obj X.property
+    Stacks.AlgebraicGeometry.Space.hasGlobalPresentation_over_of_isCartesianOnAffineCharts.{0, u} B S hS X.obj X.property _
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_of_isQuasicoherentOnSite_anyUniverse B S hS X.obj X.property
           _ hq) A hA
   exact Stacks.Modules.hasGlobalPresentation_over_of_sheafRingULiftDown_spacesEtaleAffineVanishing.{
     u + 1, u, u, 0}
-    (isSheaf_structureRingPresheaf_smallEtaleRingedSite_spacesEtaleQuasicoherentWeakSerre B S hS X)
-    (isSheaf_structureRingPresheaf_forget B S hS X.obj X.property) _ A hgp
+    (Stacks.AlgebraicGeometry.Space.isSheaf_structureRingPresheaf_smallEtaleRingedSite_spacesEtaleQuasicoherentWeakSerre B S hS X)
+    (Stacks.AlgebraicGeometry.Space.isSheaf_structureRingPresheaf_forget B S hS X.obj X.property) _ A hgp
 
 end AlgebraicGeometry.Space
 
@@ -163,157 +163,157 @@ namespace AlgebraicGeometry.BigFppfSpaceSite
 
 open Opposite
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) (X : T.Spaces)
+variable {S : Scheme.{u}} (T : Stacks.AlgebraicGeometry.BigFppfSpaceSite S) (X : T.Spaces)
 
 /-- Sheaves of modules on `X_{spaces,étale}` form an abelian category. -/
-noncomputable local instance abelian_spacesEtaleModules_spacesEtaleAffineVanishing :
+noncomputable local instance _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.abelian_spacesEtaleModules_spacesEtaleAffineVanishing :
     Abelian (SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O)) :=
+        (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O)) :=
   inferInstance
 
 /-- Sheaves of modules on `(Spaces/X)_fppf` form an abelian category. -/
-noncomputable local instance abelian_bigFppfModules_spacesEtaleAffineVanishing :
+noncomputable local instance _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.abelian_bigFppfModules_spacesEtaleAffineVanishing :
     Abelian (SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (bigFppfRingedSite T X)).O)) :=
+      (Stacks.AlgebraicGeometry.RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (Stacks.AlgebraicGeometry.BigFppfSpaceSite.bigFppfRingedSite T X)).O)) :=
   inferInstance
 
 /-- Sheaves of modules on `X_{spaces,étale}` have enough injectives. -/
-local instance enoughInjectives_spacesEtaleModules_spacesEtaleAffineVanishing :
+local instance _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.enoughInjectives_spacesEtaleModules_spacesEtaleAffineVanishing :
     EnoughInjectives (SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O)) :=
+        (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O)) :=
   IsGrothendieckAbelian.enoughInjectives.{u + 1}
 
 /-- Abelian sheaves on `X_{spaces,étale}` have enough injectives. -/
-local instance enoughInjectives_spacesEtaleSheaf_spacesEtaleAffineVanishing :
-    EnoughInjectives (Sheaf (Space.SpacesEtale.topology T.schemeSite S T.scheme_mem X)
+local instance _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.enoughInjectives_spacesEtaleSheaf_spacesEtaleAffineVanishing :
+    EnoughInjectives (Sheaf (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.schemeSite S T.scheme_mem X)
       AddCommGrpCat.{u + 1}) :=
   IsGrothendieckAbelian.enoughInjectives.{u + 1}
 
 /-- Sheaves of modules on `(Spaces/X)_fppf` have enough injectives. -/
-local instance enoughInjectives_bigFppfRingedToposModules_spacesEtaleAffineVanishing :
+local instance _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.enoughInjectives_bigFppfRingedToposModules_spacesEtaleAffineVanishing :
     EnoughInjectives (SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (bigFppfRingedSite T X)).O)) :=
+      (Stacks.AlgebraicGeometry.RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (Stacks.AlgebraicGeometry.BigFppfSpaceSite.bigFppfRingedSite T X)).O)) :=
   IsGrothendieckAbelian.enoughInjectives.{u + 1}
 
 /-- Abelian sheaves on the spaces-étale site of `X` have `Ext` groups in the universe of its
 morphisms. -/
-local instance hasExt_spacesEtaleSheaf_spacesEtaleAffineVanishing :
-    HasExt.{u + 1} (Sheaf (Space.SpacesEtale.topology T.schemeSite S T.scheme_mem X)
+local instance _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.hasExt_spacesEtaleSheaf_spacesEtaleAffineVanishing :
+    HasExt.{u + 1} (Sheaf (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.schemeSite S T.scheme_mem X)
       AddCommGrpCat.{u + 1}) :=
   Stacks.Cohomology.ModuleDirectImageOnACover.hasExt_morphismUniverse _
 
 /-- Sheaves of modules on the spaces-étale site of `X` have `Ext` groups in the universe of its
 morphisms. -/
-local instance hasExt_spacesEtaleModules_spacesEtaleAffineVanishing :
+local instance _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.hasExt_spacesEtaleModules_spacesEtaleAffineVanishing :
     HasExt.{u + 1} (SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O)) :=
+        (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O)) :=
   Stacks.Cohomology.ModuleDirectImageOnACover.hasExt_morphismUniverse _
 
 /-- **The direct image along `a_X : (Spaces/X)_fppf ⟶ X_{spaces,étale}` of an injective module
 has no higher cohomology over any object of `X_{spaces,étale}`.** -/
-theorem isZero_rightDerived_evaluation_pushforward_of_injective_spacesEtaleAffineVanishing
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.isZero_rightDerived_evaluation_pushforward_of_injective_spacesEtaleAffineVanishing
     (Z : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (bigFppfRingedSite T X)).O)) [Injective Z]
-    (V : Space.SpacesEtale T.schemeSite S T.scheme_mem X) (n : ℕ) (hn : 0 < n) :
+      (Stacks.AlgebraicGeometry.RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (Stacks.AlgebraicGeometry.BigFppfSpaceSite.bigFppfRingedSite T X)).O)) [Injective Z]
+    (V : Stacks.AlgebraicGeometry.Space.SpacesEtale T.schemeSite S T.scheme_mem X) (n : ℕ) (hn : 0 < n) :
     IsZero (((SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
-      (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O) (op V)).rightDerived n).obj
-        ((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pushforwardTopos.obj Z)) := by
+      (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O) (op V)).rightDerived n).obj
+        ((Stacks.AlgebraicGeometry.BigFppfSpaceSite.fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pushforwardTopos.obj Z)) := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
   -- The ringed site is at its diagonal universe, where Mathlib's plus construction applies: its
   -- two hypotheses are named here, so that the `HasExt` argument below is found in one step.
-  have := GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-    (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).J
-  have := GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
-    (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).J
+  have := Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+    (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).J
+  have := Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+    (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).J
   refine
     Stacks.Cohomology.ModuleDirectImageOnACover.isZero_rightDerived_evaluation_of_isZero_H'_chgUniv
       _ _ _ m _ (?_ : IsZero (Sheaf.H'.{u + 1} _ _ _))
   rw [AddCommGrpCat.isZero_iff_subsingleton]
   have h := Stacks.CechSite.injective_module_subsingleton_ext_of_continuous.{u + 1, 0, u + 1, u + 1,
     u + 1, u + 1, u + 1}
-    (bigFppfRingedSite T X) (Space.SpacesEtale.topology T.schemeSite S T.scheme_mem X)
-    (Space.SpacesEtale.inclusion T.schemeSite S T.scheme_mem X) Z V (m + 1) (Nat.succ_pos m)
+    (Stacks.AlgebraicGeometry.BigFppfSpaceSite.bigFppfRingedSite T X) (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.schemeSite S T.scheme_mem X)
+    (Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion T.schemeSite S T.scheme_mem X) Z V (m + 1) (Nat.succ_pos m)
   exact Stacks.CohomologyVanishing.subsingleton_ext_of_iso_source
     ((presheafToSheaf _ _).mapIso (Functor.isoWhiskerRight
       (uliftYonedaIsoYoneda.{u + 1, u + 1}.app V) AddCommGrpCat.free)) (m + 1) h
 
 /-- **Stacks 03DW/01XB on `X_{spaces,étale}`: a quasi-coherent module has no higher cohomology
 over an object represented by an affine scheme.** -/
-theorem isZero_rightDerived_evaluation_of_isAffineScheme_spacesEtaleAffineVanishing
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.isZero_rightDerived_evaluation_of_isAffineScheme_spacesEtaleAffineVanishing
     (F : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O))
-    [F.IsQuasicoherentOnSite] (V : Space.SpacesEtale T.schemeSite S T.scheme_mem X)
-    (hV : Space.SpacesEtale.IsAffineScheme T.schemeSite S T.scheme_mem X V) (n : ℕ) (hn : 0 < n) :
+        (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O))
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite F)] (V : Stacks.AlgebraicGeometry.Space.SpacesEtale T.schemeSite S T.scheme_mem X)
+    (hV : Stacks.AlgebraicGeometry.Space.SpacesEtale.IsAffineScheme T.schemeSite S T.scheme_mem X V) (n : ℕ) (hn : 0 < n) :
     IsZero (((SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
-      (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O) (op V)).rightDerived
+      (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O) (op V)).rightDerived
         n).obj F) := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-  have := RingedToposSiteHom.pushforwardTopos_additive.{u + 1}
-    (fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom
+  have := Stacks.AlgebraicGeometry.RingedToposSiteHom.pushforwardTopos_additive.{u + 1}
+    (Stacks.AlgebraicGeometry.BigFppfSpaceSite.fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom
   have :
-      (fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pushforwardTopos.IsRightAdjoint :=
-    (RingedToposSiteHom.pullbackPushforwardAdjunctionTopos
-      (fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom).isRightAdjoint
-  have := isIso_unit_app_of_isQuasicoherentOnSite F
-  have hgp := hasGlobalPresentation_over_pullback F V
-    (Space.hasGlobalPresentation_over_of_isAffineScheme_spacesEtaleAffineVanishing T.schemeSite S
+      (Stacks.AlgebraicGeometry.BigFppfSpaceSite.fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pushforwardTopos.IsRightAdjoint :=
+    (Stacks.AlgebraicGeometry.RingedToposSiteHom.pullbackPushforwardAdjunctionTopos
+      (Stacks.AlgebraicGeometry.BigFppfSpaceSite.fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom).isRightAdjoint
+  have := Stacks.AlgebraicGeometry.BigFppfSpaceSite.isIso_unit_app_of_isQuasicoherentOnSite F
+  have hgp := Stacks.AlgebraicGeometry.BigFppfSpaceSite.hasGlobalPresentation_over_pullback F V
+    (Stacks.AlgebraicGeometry.Space.hasGlobalPresentation_over_of_isAffineScheme_spacesEtaleAffineVanishing T.schemeSite S
       T.scheme_mem X F V hV)
   -- The big fppf ringed site is at its diagonal universe: as above, the two hypotheses of
   -- Mathlib's plus construction are named, for the `HasExt` argument of `hfppf`.
-  have := GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal (bigFppfRingedSite T X).J
-  have := GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
-    (bigFppfRingedSite T X).J
-  have hfppf : IsZero (((SheafOfModules.evaluation (bigFppfRingSheaf T X)
-      (op ((Space.SpacesEtale.inclusion T.schemeSite S T.scheme_mem X).obj V))).rightDerived
+  have := Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal (Stacks.AlgebraicGeometry.BigFppfSpaceSite.bigFppfRingedSite T X).J
+  have := Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+    (Stacks.AlgebraicGeometry.BigFppfSpaceSite.bigFppfRingedSite T X).J
+  have hfppf : IsZero (((SheafOfModules.evaluation (Stacks.AlgebraicGeometry.BigFppfSpaceSite.bigFppfRingSheaf T X)
+      (op ((Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion T.schemeSite S T.scheme_mem X).obj V))).rightDerived
         (m + 1)).obj
-        ((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos.obj F)) :=
+        ((Stacks.AlgebraicGeometry.BigFppfSpaceSite.fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos.obj F)) :=
     Stacks.Cohomology.ModuleDirectImageOnACover.isZero_rightDerived_evaluation_of_isZero_H'_chgUniv
-      _ _ _ m _ (@isZero_H'_of_hasGlobalPresentation _ _ _ _ _ hV hgp (m + 1) (Nat.succ_pos m))
+      _ _ _ m _ (@Stacks.AlgebraicGeometry.BigFppfSpaceSite.isZero_H'_of_hasGlobalPresentation _ _ _ _ _ hV hgp (m + 1) (Nat.succ_pos m))
   have hcomp := Stacks.RightDerivedComp.objIsoOfAcyclicImage
-    (fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pushforwardTopos
+    (Stacks.AlgebraicGeometry.BigFppfSpaceSite.fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pushforwardTopos
     (SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
-      (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O) (op V))
-    (isZero_rightDerived_pushforward_pullback F)
+      (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O) (op V))
+    (Stacks.AlgebraicGeometry.BigFppfSpaceSite.isZero_rightDerived_pushforward_pullback F)
     (fun Z _ ↦
-      isZero_rightDerived_evaluation_pushforward_of_injective_spacesEtaleAffineVanishing T X Z V)
+      Stacks.AlgebraicGeometry.BigFppfSpaceSite.isZero_rightDerived_evaluation_pushforward_of_injective_spacesEtaleAffineVanishing T X Z V)
     (m + 1)
-  refine (Functor.isZero_rightDerived_of_iso_comp_forget₂_spacesEtaleAffineVanishing _ _
+  refine (Stacks.CategoryTheory.Functor.isZero_rightDerived_of_iso_comp_forget₂_spacesEtaleAffineVanishing _ _
     (Iso.refl _) (m + 1) _ hfppf).of_iso
     ((((SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
-      (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O) (op V)).rightDerived
+      (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O) (op V)).rightDerived
         (m + 1)).mapIso
-        (asIso ((RingedToposSiteHom.pullbackPushforwardAdjunctionTopos
-          (fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom).unit.app F))) ≪≫ hcomp.symm)
+        (asIso ((Stacks.AlgebraicGeometry.RingedToposSiteHom.pullbackPushforwardAdjunctionTopos
+          (Stacks.AlgebraicGeometry.BigFppfSpaceSite.fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom).unit.app F))) ≪≫ hcomp.symm)
 
 /-- **Every object of `X_{spaces,étale}` has a covering family by objects represented by affine
 schemes.** -/
-theorem exists_preZeroHypercover_isAffineScheme_spacesEtaleAffineVanishing
-    (V : Space.SpacesEtale T.schemeSite S T.scheme_mem X) :
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.exists_preZeroHypercover_isAffineScheme_spacesEtaleAffineVanishing
+    (V : Stacks.AlgebraicGeometry.Space.SpacesEtale T.schemeSite S T.scheme_mem X) :
     ∃ 𝒰 : PreZeroHypercover.{u + 1} V,
-      𝒰.sieve₀ ∈ Space.SpacesEtale.topology T.schemeSite S T.scheme_mem X V ∧
-        ∀ i, Space.SpacesEtale.IsAffineScheme T.schemeSite S T.scheme_mem X (𝒰.X i) := by
+      𝒰.sieve₀ ∈ Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.schemeSite S T.scheme_mem X V ∧
+        ∀ i, Stacks.AlgebraicGeometry.Space.SpacesEtale.IsAffineScheme T.schemeSite S T.scheme_mem X (𝒰.X i) := by
   obtain ⟨E, hcovE, hE⟩ :=
-    Space.SpacesEtale.exists_isCovering_isAffineScheme_spacesAffineCovering T.schemeSite S
+    Stacks.AlgebraicGeometry.Space.SpacesEtale.exists_isCovering_isAffineScheme_spacesAffineCovering T.schemeSite S
       T.scheme_mem X V
   exact ⟨E, Precoverage.generate_mem_toGrothendieck (R := E.presieve₀) ⟨E, rfl, hcovE⟩, hE⟩
 
 /-- **The Olsson--Laszlo vanishing on `X_{spaces,étale}`** (Stacks 0D6R with `B` the objects
 represented by affine schemes and `d_V = 0`): `Hᵖ(V, 𝓕) = 0` for `p > 0`, `V` represented by an
 affine scheme and `𝓕` quasi-coherent. -/
-theorem isZero_moduleCohomology_of_isAffineScheme_spacesEtaleAffineVanishing
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSpaceSite.isZero_moduleCohomology_of_isAffineScheme_spacesEtaleAffineVanishing
     (F : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O))
-    (hF : F.IsQuasicoherentOnSite) (V : Space.SpacesEtale T.schemeSite S T.scheme_mem X)
-    (hV : Space.SpacesEtale.IsAffineScheme T.schemeSite S T.scheme_mem X V) (p : ℕ) (hp : 0 < p) :
+        (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O))
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (V : Stacks.AlgebraicGeometry.Space.SpacesEtale T.schemeSite S T.scheme_mem X)
+    (hV : Stacks.AlgebraicGeometry.Space.SpacesEtale.IsAffineScheme T.schemeSite S T.scheme_mem X V) (p : ℕ) (hp : 0 < p) :
     IsZero (Stacks.Cohomology.moduleCohomology.{u + 1, u + 1, u + 1, u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O) V p F) :=
-  isZero_rightDerived_evaluation_of_isAffineScheme_spacesEtaleAffineVanishing T X F V hV p hp
+        (Stacks.AlgebraicGeometry.Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O) V p F) :=
+  Stacks.AlgebraicGeometry.BigFppfSpaceSite.isZero_rightDerived_evaluation_of_isAffineScheme_spacesEtaleAffineVanishing T X F V hV p hp
 
 end AlgebraicGeometry.BigFppfSpaceSite
 

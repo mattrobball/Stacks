@@ -58,9 +58,10 @@ quotient lifts, so the comparison is lifted once more by
   [Tag 0BZE](https://stacks.math.columbia.edu/tag/0BZE), where this identification is used.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGraded DifferentialGradedModule
+open _root_.CategoryTheory DifferentialGraded DifferentialGradedModule
 
 universe u
 
@@ -174,3 +175,4 @@ end DGAResolution
 end Dualizing
 
 end
+end Stacks

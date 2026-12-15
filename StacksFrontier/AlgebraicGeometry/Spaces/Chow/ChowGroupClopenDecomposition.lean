@@ -60,11 +60,13 @@ finite family in the injectivity half has to live.
 
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -266,3 +268,4 @@ theorem isClopenSubspaceDecomposition_rankSubspace_preimage
 end Rank
 
 end AlgebraicGeometry.Space
+end Stacks

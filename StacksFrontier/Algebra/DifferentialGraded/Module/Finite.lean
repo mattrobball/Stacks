@@ -32,6 +32,7 @@ Mathlib's finite-module API without an unfolding lemma.
 * [Stacks Project, Tag 09R1](https://stacks.math.columbia.edu/tag/09R1)
 -/
 
+namespace Stacks
 universe u
 
 namespace DifferentialGradedModule
@@ -43,3 +44,4 @@ public abbrev IsFinite {R : Type u} [CommRing R] {A : DifferentialGradedAlgebra 
     (M : DifferentialGradedModule A) : Prop := Module.Finite (MulOpposite A.A) M.M
 
 end DifferentialGradedModule
+end Stacks

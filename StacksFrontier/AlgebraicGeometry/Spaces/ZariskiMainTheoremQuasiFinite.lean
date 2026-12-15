@@ -161,15 +161,17 @@ adding one.
 * [Stacks Project, Tag 02LR](https://stacks.math.columbia.edu/tag/02LR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
 
 attribute [local instance] pointTopology
@@ -214,11 +216,11 @@ to be stable under the base changes of the site. -/
 theorem relative_isIntegralHom_yoneda_map {W' W : BigFppfOver B S hS} (q : W' ⟶ W)
     (hq : _root_.AlgebraicGeometry.IsIntegralHom ((BigFppfOver.toScheme B S hS).map q)) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative yoneda (yoneda.map q) :=
   let P : MorphismProperty (BigFppfOver B S hS) :=
     MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)
   have _ : P.IsStableUnderBaseChange := ⟨by
     intro A C C' Z a b a' b' hsq hb
@@ -249,10 +251,10 @@ theorem isIntegralHom_fromNorm_of_isQuasiCompact_isQuasiSeparated
     IsIntegralHom B S hS N.fromNorm := by
   obtain ⟨W, w, hwsurj, hwet⟩ := hY.exists_atlas
   have hsq : IsPullback (hrep.fst w) (yoneda.map (hrep.snd w)) f w := hrep.isPullback w
-  have hgqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map (hrep.snd w)) :=
+  have hgqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map (hrep.snd w)) :=
     ((presheaf_quasiCompact_iff_isQuasiCompact B S hS hrep).2 hqc).property w (hrep.fst w)
       (hrep.snd w) hsq
-  have hgqs : QuasiSeparated ((BigFppfOver.toScheme B S hS).map (hrep.snd w)) :=
+  have hgqs : AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map (hrep.snd w)) :=
     ((isQuasiSeparated_iff_presheaf B S hS f hX hY hrep).1 hqs).property w (hrep.fst w)
       (hrep.snd w) hsq
   obtain ⟨W', q, b, r, e, hbq, hrb, hre, heq⟩ :=
@@ -262,10 +264,10 @@ theorem isIntegralHom_fromNorm_of_isQuasiCompact_isQuasiSeparated
     rw [← heq]
     infer_instance
   have hrelq : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd N.fromNorm w) := by
     refine (((MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative yoneda).cancel_left_of_respectsIso
       hbq.isoPullback.hom (pullback.snd N.fromNorm w)).mp ?_
     rw [hbq.isoPullback_hom_snd]
@@ -378,11 +380,12 @@ theorem isQuasiAffineHom_of_isQuasiFinite_isSeparated
     (IsLocallyQuasiFinite.of_isPullback B S hS sq.flip hX hY hqf.1)
   have _ : _root_.AlgebraicGeometry.IsSeparated
       ((BigFppfOver.toScheme B S hS).map snd) := hsepp.property g fst snd sq
-  have _ : QuasiCompact ((BigFppfOver.toScheme B S hS).map snd) := hqcp.property g fst snd sq
-  have _ : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map snd) := hft
-  have _ : LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map snd) := hlqf
-  exact _root_.AlgebraicGeometry.isQuasiAffineHom_of_locallyQuasiFinite _
+  have _ : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map snd) := hqcp.property g fst snd sq
+  have _ : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map snd) := hft
+  have _ : AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map snd) := hlqf
+  exact isQuasiAffineHom_of_locallyQuasiFinite _
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -33,13 +33,15 @@ of every local ring is a regular sequence is flat.
 * `Module.flat_of_forall_isWeaklyRegular_localization`: the global criterion.
 -/
 
-open IsLocalRing RingTheory.Sequence
+namespace Stacks
+open _root_.IsLocalRing _root_.RingTheory.Sequence
 
 open scoped Pointwise
 
 universe u v
 
 namespace Module
+open scoped _root_.Module
 
 variable {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M]
 
@@ -67,7 +69,7 @@ theorem flat_localizedModule_powers_of_flat_localizedModule (x : R)
 
 /-- The image of the complement of the contraction of a prime `Q'` of `R ⧸ I` is the complement
 of `Q'`. -/
-theorem _root_.Ideal.algebraMapSubmonoid_primeCompl_comap {I : Ideal R} (Q' : Ideal (R ⧸ I))
+theorem _root_.Stacks.Ideal.algebraMapSubmonoid_primeCompl_comap {I : Ideal R} (Q' : Ideal (R ⧸ I))
     [Q'.IsPrime] :
     Algebra.algebraMapSubmonoid (R ⧸ I) (Q'.comap (Ideal.Quotient.mk I)).primeCompl =
       Q'.primeCompl := by
@@ -124,7 +126,7 @@ an `R`-regular sequence `xs`, and let `M` be an `R`-module on which `xs` is weak
 localization `M_Q` is flat for every prime `Q` other than the maximal ideal, then `M` is flat. -/
 theorem flat_of_isWeaklyRegular_of_flat_localizedModule (d : ℕ) :
     ∀ (R : Type u) [CommRing R] [IsLocalRing R] (xs : List R), xs.length = d →
-      Ideal.ofList xs = maximalIdeal R → IsRegular R xs →
+      Ideal.ofList xs = maximalIdeal R → RingTheory.Sequence.IsRegular R xs →
       ∀ (M : Type v) [AddCommGroup M] [Module R M], IsWeaklyRegular M xs →
         (∀ (Q : Ideal R) [Q.IsPrime], Q ≠ maximalIdeal R →
           Module.Flat R (LocalizedModule Q.primeCompl M)) → Module.Flat R M := by
@@ -160,7 +162,7 @@ theorem flat_of_isWeaklyRegular_of_flat_localizedModule (d : ℕ) :
       rw [← Submodule.ideal_span_singleton_smul, smul_eq_mul, Ideal.mul_top]
     have e : QuotSMulTop x R ≃ₗ[R'] R' :=
       (Submodule.quotEquivOfEq _ _ hsm).extendScalarsOfSurjective Ideal.Quotient.mk_surjective
-    have hreg' : IsRegular R' (xs'.map (Ideal.Quotient.mk (Ideal.span {x}))) :=
+    have hreg' : RingTheory.Sequence.IsRegular R' (xs'.map (Ideal.Quotient.mk (Ideal.span {x}))) :=
       (LinearEquiv.isRegular_congr e _).mp hregq
     have h2 : Module.Flat R' (QuotSMulTop x M) := by
       refine ih R' (xs'.map (Ideal.Quotient.mk (Ideal.span {x}))) (by simpa using hlen) hxs'
@@ -178,7 +180,7 @@ theorem flat_of_forall_isWeaklyRegular_localization (A : Type u) [CommRing A] [I
     (M : Type v) [AddCommGroup M] [Module A M]
     (h : ∀ (Q : Ideal A) [Q.IsPrime], ∃ xs : List (Localization.AtPrime Q),
       Ideal.ofList xs = maximalIdeal (Localization.AtPrime Q) ∧
-        IsRegular (Localization.AtPrime Q) xs ∧
+        RingTheory.Sequence.IsRegular (Localization.AtPrime Q) xs ∧
         IsWeaklyRegular (LocalizedModule Q.primeCompl M) xs) :
     Module.Flat A M := by
   have key : ∀ (n : ℕ) (Q : Ideal A) [Q.IsPrime], Q.height ≤ n →
@@ -219,3 +221,4 @@ theorem flat_of_forall_isWeaklyRegular_localization (A : Type u) [CommRing A] [I
   exact key m P hm.symm.le
 
 end Module
+end Stacks

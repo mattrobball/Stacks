@@ -112,13 +112,14 @@ for exactly the `CategoryTheory.Functor.commShiftOfLocalization` structure this 
 * [Stacks Project, Tag 09LK](https://stacks.math.columbia.edu/tag/09LK)
 * [Stacks Project, Tag 09P6](https://stacks.math.columbia.edu/tag/09P6), axiom (B)
 -/
+namespace Stacks
 @[expose] public section
 
 namespace DGCategory
 
 universe w v u r
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 /-! ### The coherence isomorphisms of a strict translation -/
 
@@ -569,7 +570,7 @@ instance cochainComplexToDerived_isTriangulated :
 instance derivedEvaluationForget_isTriangulated :
     (derivedEvaluationForget C X).IsTriangulated :=
   haveI := Localization.essSurj_mapArrow (derivedQ C) (acyclicProperty C).trW
-  Functor.isTriangulated_of_localization (derivedQ C) (acyclicProperty C).trW
+  CategoryTheory.Functor.isTriangulated_of_localization (derivedQ C) (acyclicProperty C).trW
     (cochainComplexToDerived C X) (derivedEvaluationForget C X)
 
 end Derived
@@ -644,3 +645,4 @@ end PhiForget
 end DGCategory
 
 end
+end Stacks

@@ -76,7 +76,7 @@ namespace AlgebraicGeometry
 morphism `g : X ⟶ Y` of schemes locally of finite type over `K` is surjective on `K`-rational
 points. -/
 @[ega "IV 1.3.7" "special case"]
-theorem exists_comp_eq_of_surjective_of_isAlgClosed {K : Type u} [Field K] [IsAlgClosed K]
+theorem _root_.Stacks.AlgebraicGeometry.exists_comp_eq_of_surjective_of_isAlgClosed {K : Type u} [Field K] [IsAlgClosed K]
     {X Y : Scheme.{u}} (p : X ⟶ Spec (.of K)) (q : Y ⟶ Spec (.of K)) [LocallyOfFiniteType p]
     [LocallyOfFiniteType q] (g : X ⟶ Y) (hg : g ≫ q = p) [Surjective g]
     (y : Spec (.of K) ⟶ Y) (hy : y ≫ q = 𝟙 _) :
@@ -98,7 +98,7 @@ theorem exists_comp_eq_of_surjective_of_isAlgClosed {K : Type u} [Field K] [IsAl
 /-- Over an algebraically closed field `K`, a `K`-rational point of a scheme locally of finite
 type over `K` is determined by its image point, so there are at most as many rational points as
 points. -/
-theorem cardinalMk_sections_le_of_isAlgClosed {K : Type u} [Field K] [IsAlgClosed K]
+theorem _root_.Stacks.AlgebraicGeometry.cardinalMk_sections_le_of_isAlgClosed {K : Type u} [Field K] [IsAlgClosed K]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [LocallyOfFiniteType f] :
     Cardinal.mk {σ : Spec (.of K) ⟶ X // σ ≫ f = 𝟙 _} ≤ Cardinal.mk X :=
   Cardinal.mk_le_of_injective (f := fun σ => ((pointEquivClosedPoint f σ : closedPoints X) : X))

@@ -80,16 +80,18 @@ adjunction avoids it: every comparison used is 03G2 (3) for the pushforward, whi
 * [Stacks Project, Tag 04AM](https://stacks.math.columbia.edu/tag/04AM), the consumer.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X U P : AlgebraicSpaces B S hS}
 
 /-- The comparison `g_*(f_* O) ⟶ (f ≫ g)_* O` of iterated direct images of sheaves of rings,
@@ -169,3 +171,4 @@ theorem ringUnit_comp_map_structureRingInverseImageRestrict
 end AlgebraicGeometry.Space
 
 end
+end Stacks

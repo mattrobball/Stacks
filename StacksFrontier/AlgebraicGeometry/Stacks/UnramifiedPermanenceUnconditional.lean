@@ -37,15 +37,17 @@ Deligne–Mumford condition is read over lies in every big fppf site,
 * [Stacks Project, Tag 0CIZ](https://stacks.math.columbia.edu/tag/0CIZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CIZ.** Let `f : 𝒳 ⟶ 𝒴` and `g : 𝒴 ⟶ 𝒵` be 1-morphisms of algebraic stacks over
 `S`. If `f ≫ g` is unramified and `g` is Deligne–Mumford, then `f` is unramified.
@@ -66,3 +68,4 @@ theorem isUnramified_of_comp_of_isDM {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

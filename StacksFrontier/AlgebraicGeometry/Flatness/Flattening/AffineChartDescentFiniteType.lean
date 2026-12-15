@@ -121,9 +121,10 @@ exactly what the affine-chart predicate asks for, the source of a chart being af
 * [Stacks Project, Tag 0FLM](https://stacks.math.columbia.edu/tag/0FLM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u
 
@@ -284,7 +285,7 @@ chart. -/
 theorem AffineChartFlatteningCentre.of_affineCase {S X : Scheme.{u}} [QuasiSeparatedSpace S]
     (f : X ⟶ S) [LocallyOfFiniteType f] (U : S.Opens) (hU : IsCompact (U : Set S))
     (hflat : Flat (f ∣_ U)) (hfp : LocallyOfFinitePresentation (f ∣_ U)) :
-    AffineChartFlatteningCentre f X.unitModule U := by
+    AffineChartFlatteningCentre f (AlgebraicGeometry.Scheme.unitModule X) U := by
   intro V W hVW
   have _ : IsAffine V.val.toScheme := V.property
   have _ : IsAffine W.val.toScheme := W.property
@@ -298,33 +299,33 @@ theorem AffineChartFlatteningCentre.of_affineCase {S X : Scheme.{u}} [QuasiSepar
     morphismRestrict_resLE_of_morphismRestrict
       isZariskiLocalAtSource_locallyOfFinitePresentation
       (hasOfPostcompProperty_monomorphisms @LocallyOfFinitePresentation.{u}) f hVW hfp
-  have _ : (W.val.toScheme.unitModule).IsFiniteType :=
+  have _ : ((AlgebraicGeometry.Scheme.unitModule W.val.toScheme)).IsFiniteType :=
     inferInstanceAs (SheafOfModules.unit W.val.toScheme.ringCatSheaf).IsFiniteType
-  have hiso : (Scheme.Modules.pullback W.val.ι).obj X.unitModule ≅ W.val.toScheme.unitModule :=
-    ((Scheme.Modules.restrictFunctorIsoPullback W.val.ι).app X.unitModule).symm ≪≫
+  have hiso : (Scheme.Modules.pullback W.val.ι).obj (AlgebraicGeometry.Scheme.unitModule X) ≅ (AlgebraicGeometry.Scheme.unitModule W.val.toScheme) :=
+    ((Scheme.Modules.restrictFunctorIsoPullback W.val.ι).app (AlgebraicGeometry.Scheme.unitModule X)).symm ≪≫
       Scheme.Modules.restrictUnitIso W.val.ι
-  have _ : ((Scheme.Modules.pullback W.val.ι).obj X.unitModule).IsQuasicoherent :=
-    Stacks.Modules.isQuasicoherent_pullback W.val.ι X.unitModule inferInstance
-  have _ : ((Scheme.Modules.pullback W.val.ι).obj X.unitModule).IsFiniteType :=
+  have _ : ((Scheme.Modules.pullback W.val.ι).obj (AlgebraicGeometry.Scheme.unitModule X)).IsQuasicoherent :=
+    Stacks.Modules.isQuasicoherent_pullback W.val.ι (AlgebraicGeometry.Scheme.unitModule X) inferInstance
+  have _ : ((Scheme.Modules.pullback W.val.ι).obj (AlgebraicGeometry.Scheme.unitModule X)).IsFiniteType :=
     Stacks.SheafOfModules.isFiniteType_of_iso.{u} hiso.symm
-  have hisoD : ((Scheme.Modules.pullback W.val.ι).obj X.unitModule).restrict
+  have hisoD : ((Scheme.Modules.pullback W.val.ι).obj (AlgebraicGeometry.Scheme.unitModule X)).restrict
         (f.resLE V.val W.val hVW ⁻¹ᵁ V.val.ι ⁻¹ᵁ U).ι ≅
-      (f.resLE V.val W.val hVW ⁻¹ᵁ V.val.ι ⁻¹ᵁ U).toScheme.unitModule :=
+      (AlgebraicGeometry.Scheme.unitModule (f.resLE V.val W.val hVW ⁻¹ᵁ V.val.ι ⁻¹ᵁ U).toScheme) :=
     (Scheme.Modules.restrictFunctor _).mapIso hiso ≪≫ Scheme.Modules.restrictUnitIso _
-  have hMfp : (((Scheme.Modules.pullback W.val.ι).obj X.unitModule).restrict
+  have hMfp : (((Scheme.Modules.pullback W.val.ι).obj (AlgebraicGeometry.Scheme.unitModule X)).restrict
       (f.resLE V.val W.val hVW ⁻¹ᵁ V.val.ι ⁻¹ᵁ U).ι).IsFinitePresentation :=
     Stacks.SheafOfModules.Intrinsic.isFinitePresentation_of_iso.{u, u, u} hisoD.symm
       (Scheme.unitModule_isFinitePresentation _)
   have hMflat : IsFlatOver ((f.resLE V.val W.val hVW).resLE (V.val.ι ⁻¹ᵁ U)
         (f.resLE V.val W.val hVW ⁻¹ᵁ V.val.ι ⁻¹ᵁ U) le_rfl).toLRSHom.toShHom
-      (((Scheme.Modules.pullback W.val.ι).obj X.unitModule).restrict
+      (((Scheme.Modules.pullback W.val.ι).obj (AlgebraicGeometry.Scheme.unitModule X)).restrict
         (f.resLE V.val W.val hVW ⁻¹ᵁ V.val.ι ⁻¹ᵁ U).ι) := by
     rw [Scheme.Hom.resLE_eq_morphismRestrict]
     exact (isFlatOver_iff_of_moduleIso _ hisoD).mpr fun z ↦
       (isFlatOverAt_unit_iff_isFlatAt _ z).mpr ((Flat.iff_flat_stalkMap _).mp hgflat z)
   obtain ⟨I, hIfp, hIdisj, -, hIflat⟩ :=
     exists_isAdmissibleBlowup_isFlatOver_strictTransformSheaf_of_isQuasiAffine
-      (f.resLE V.val W.val hVW) ((Scheme.Modules.pullback W.val.ι).obj X.unitModule)
+      (f.resLE V.val W.val hVW) ((Scheme.Modules.pullback W.val.ι).obj (AlgebraicGeometry.Scheme.unitModule X))
       (V.val.ι ⁻¹ᵁ U) hAc hgfp hMfp hMflat
   exact ⟨I, hIfp, hIdisj, hIflat⟩
 
@@ -360,3 +361,4 @@ theorem exists_isAdmissibleBlowup_flat_strictTransform_of_affineCase {S X : Sche
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -58,7 +58,7 @@ universe. Everything else in the statement is as in the source.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry
 
 namespace Stacks.Cohomology
 

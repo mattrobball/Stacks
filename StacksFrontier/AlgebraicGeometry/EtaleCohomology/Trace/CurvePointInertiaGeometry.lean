@@ -69,7 +69,7 @@ theorem specMap_comp_inv_fst_eq_of_ringHom [Mono jW] {c : W}
     (hc : jW.base (genericPoint V) ⤳ c) {H : Type u} [CommRing H]
     (φ : W.presheaf.stalk c →+* H) (π : Spec (.of H) ⟶ W)
     (hπ : π = Spec.map (CommRingCat.ofHom φ) ≫ W.fromSpecStalk c)
-    {Ksh : Type u} [CommRing Ksh] [Algebra H Ksh] (e : pullback jW π ≅ Spec (.of Ksh))
+    {Ksh : Type u} [CommRing Ksh] [Algebra H Ksh] (e : Limits.pullback jW π ≅ Spec (.of Ksh))
     (he : e.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap H Ksh)) = pullback.snd jW π)
     {Ω : Type u} [CommRing Ω] (ι' : Ksh →+* Ω)
     (κ : V.residueField (genericPoint V) ⟶ CommRingCat.of Ω)
@@ -124,17 +124,17 @@ theorem exists_ringHom_specMap_eq_conj {X : Scheme.{u}} {H Ksh : Type u} [CommRi
 /-- **The residue map of the endomorphism of the étale local ring induced by an endomorphism `a`
 of the geometric point** is read off the action of `a` on the field of the geometric point: if
 that action is inverse to the `Q`-th power map, so is the residue map. -/
-theorem residue_etaleLocalRingEndomorphism_pow (B : BigEtaleSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) {s : GeometricPoint S} (a : GeometricPoint.Hom s s) (Q : ℕ)
+theorem residue_etaleLocalRingEndomorphism_pow (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) {s : AlgebraicGeometry.GeometricPoint S} (a : AlgebraicGeometry.GeometricPoint.Hom s s) (Q : ℕ)
     (hQ : ∀ z : s.residueField, (Spec.preimage a.hom).hom z ^ Q = z)
-    (h : etaleLocalRing B S hS s) :
-    residue _ ((etaleLocalRingEndomorphism B S hS a).hom h) ^ Q = residue _ h := by
+    (h : AlgebraicGeometry.etaleLocalRing B S hS s) :
+    residue _ ((AlgebraicGeometry.etaleLocalRingEndomorphism B S hS a).hom h) ^ Q = residue _ h := by
   rw [← map_pow, ← sub_eq_zero, ← map_sub, residue_eq_zero_iff]
   by_contra hm
   apply ((IsLocalRing.notMem_maximalIdeal.mp hm).map
-    (structureSheafStalkToGeometricField B S hS s)).ne_zero
+    (AlgebraicGeometry.structureSheafStalkToGeometricField B S hS s)).ne_zero
   have h1 := RingHom.congr_fun
-    (structureSheafStalkToGeometricField_comp_etaleLocalRingEndomorphism B S hS a) h
+    (AlgebraicGeometry.structureSheafStalkToGeometricField_comp_etaleLocalRingEndomorphism B S hS a) h
   rw [RingHom.comp_apply, RingHom.comp_apply] at h1
   rw [map_sub, map_pow, h1, hQ, sub_self]
 
@@ -152,7 +152,7 @@ theorem frobeniusPointHom_preimage_pow (X : Scheme.{u}) (x : X) [Finite (X.resid
 
 /-- The element of an automorphism of the source depends only on its underlying morphism. -/
 theorem GeometricPoint.sourceAutElement_congr {S : Scheme.{u}} [ConnectedSpace S]
-    (z : GeometricPoint S) {α α' : z.source ≅ z.source} (h : α.hom = α'.hom)
+    (z : AlgebraicGeometry.GeometricPoint S) {α α' : z.source ≅ z.source} (h : α.hom = α'.hom)
     (hα : α.hom ≫ z.hom = z.hom) :
     z.sourceAutElement α hα = z.sourceAutElement α' (h ▸ hα) := by
   obtain rfl : α = α' := Iso.ext h
@@ -161,7 +161,7 @@ theorem GeometricPoint.sourceAutElement_congr {S : Scheme.{u}} [ConnectedSpace S
 /-- **The elements given by automorphisms of the source are multiplicative**: the composite
 `α ≫ β` gives the product of the elements of `α` and of `β`. -/
 theorem GeometricPoint.sourceAutElement_trans {S : Scheme.{u}} [ConnectedSpace S]
-    (z : GeometricPoint S) (α β : z.source ≅ z.source) (hα : α.hom ≫ z.hom = z.hom)
+    (z : AlgebraicGeometry.GeometricPoint S) (α β : z.source ≅ z.source) (hα : α.hom ≫ z.hom = z.hom)
     (hβ : β.hom ≫ z.hom = z.hom) :
     z.sourceAutElement (α ≪≫ β) (by rw [Iso.trans_hom, Category.assoc, hβ, hα]) =
       z.sourceAutElement α hα * z.sourceAutElement β hβ := by
@@ -176,34 +176,34 @@ points.** -/
 theorem etaleFundamentalGroupMulEquiv_eqToIso_sourceAutElement {S : Scheme.{u}} [ConnectedSpace S]
     {Ω : Type u} [Field Ω] [IsAlgClosed Ω] {f f' : Spec (.of Ω) ⟶ S} (h : f = f')
     (α : Spec (.of Ω) ≅ Spec (.of Ω)) (hα : α.hom ≫ f = f) :
-    etaleFundamentalGroupMulEquiv (eqToIso (congrArg (fun f =>
-        finiteEtaleFiberFunctor (⟨Ω, f⟩ : GeometricPoint S)) h))
-      ((⟨Ω, f⟩ : GeometricPoint S).sourceAutElement α hα) =
-      (⟨Ω, f'⟩ : GeometricPoint S).sourceAutElement α (h ▸ hα) := by
+    AlgebraicGeometry.etaleFundamentalGroupMulEquiv (eqToIso (congrArg (fun f =>
+        AlgebraicGeometry.finiteEtaleFiberFunctor (⟨Ω, f⟩ : AlgebraicGeometry.GeometricPoint S)) h))
+      ((⟨Ω, f⟩ : AlgebraicGeometry.GeometricPoint S).sourceAutElement α hα) =
+      (⟨Ω, f'⟩ : AlgebraicGeometry.GeometricPoint S).sourceAutElement α (h ▸ hα) := by
   subst h
   exact Aut.ext (Iso.ext (NatTrans.ext (funext fun _ => rfl)))
 
 /-! ### Algebraicity of a geometric point of the spectrum of a field -/
 
-attribute [local instance] GeometricPoint.residueFieldAlgebra in
+attribute [local instance] AlgebraicGeometry.GeometricPoint.residueFieldAlgebra in
 /-- **The geometric point `Spec Ω → Spec K` given by an algebraic field extension is
 algebraic.** -/
 theorem isAlgebraic_specMap_geometricPoint {K Ω : Type u} [Field K] [Field Ω] [IsAlgClosed Ω]
     (ι : K →+* Ω) (halg : letI := ι.toAlgebra; Algebra.IsAlgebraic K Ω) :
-    (⟨Ω, Spec.map (CommRingCat.ofHom ι)⟩ : GeometricPoint (Spec (.of K))).IsAlgebraic := by
-  let t : GeometricPoint (Spec (.of K)) := ⟨Ω, Spec.map (CommRingCat.ofHom ι)⟩
+    (⟨Ω, Spec.map (CommRingCat.ofHom ι)⟩ : AlgebraicGeometry.GeometricPoint (Spec (.of K))).IsAlgebraic := by
+  let t : AlgebraicGeometry.GeometricPoint (Spec (.of K)) := ⟨Ω, Spec.map (CommRingCat.ofHom ι)⟩
   let ζ : K →+* (Spec (.of K)).residueField (t.hom default) :=
     (Spec.preimage ((Spec (.of K)).fromSpecResidueField (t.hom default))).hom
-  have hζ : (GeometricPoint.residueFieldHom t).comp ζ = ι := by
-    have h' : Spec.map (CommRingCat.ofHom ζ ≫ CommRingCat.ofHom (GeometricPoint.residueFieldHom t))
+  have hζ : (AlgebraicGeometry.GeometricPoint.residueFieldHom t).comp ζ = ι := by
+    have h' : Spec.map (CommRingCat.ofHom ζ ≫ CommRingCat.ofHom (AlgebraicGeometry.GeometricPoint.residueFieldHom t))
         = Spec.map (CommRingCat.ofHom ι) := by
       rw [Spec.map_comp, CommRingCat.ofHom_hom, Spec.map_preimage]
-      exact GeometricPoint.specMap_residueFieldHom_comp_fromSpecResidueField t
+      exact AlgebraicGeometry.GeometricPoint.specMap_residueFieldHom_comp_fromSpecResidueField t
     exact congrArg CommRingCat.Hom.hom (Spec.map_injective h')
   let : Algebra K Ω := ι.toAlgebra
   let : Algebra K ((Spec (.of K)).residueField (t.hom default)) := ζ.toAlgebra
   let : Algebra ((Spec (.of K)).residueField (t.hom default)) Ω :=
-    GeometricPoint.residueFieldAlgebra t
+    AlgebraicGeometry.GeometricPoint.residueFieldAlgebra t
   have : IsScalarTower K ((Spec (.of K)).residueField (t.hom default)) Ω :=
     IsScalarTower.of_algebraMap_eq fun x => (RingHom.congr_fun hζ x).symm
   have := halg

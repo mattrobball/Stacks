@@ -89,7 +89,7 @@ universe u r
 namespace Stacks.EtaleCohomology
 
 variable {Λ : Type r} [CommRing Λ] {X Y : Scheme.{u}} (f : X ⟶ Y)
-  (j : CompactificationOf (Over.mk f))
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 section LeftAdjoint
 

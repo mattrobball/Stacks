@@ -59,12 +59,12 @@ attribute [local implicit_reducible] CategoryTheory.SimplicialSite.totalPseudofu
   CategoryTheory.Functor.toPseudofunctor' CategoryTheory.pseudofunctorOfIsLocallyDiscrete
   Quiver.Hom.toLoc CategoryTheory.Pseudofunctor.CoGrothendieck.ι
 
-variable {Cs : SimplicialSite.{u}} {m n : SimplexCategory} {W : Cs.underlying.obj m}
+variable {Cs : CategoryTheory.SimplicialSite.{u}} {m n : SimplexCategory} {W : Cs.underlying.obj m}
 
 /-- In case (A) of Stacks 09WE the inclusion of the degree-`n` component into the total category
 is the fibre inclusion of the contravariant Grothendieck construction. -/
-theorem componentFunctor_inl_eq (Cs : SimplicialSite.{u}) (n : SimplexCategory) :
-    SimplicialSiteSituation.componentFunctor (⟨Sum.inl Cs⟩ : SimplicialSiteSituation.{u}) n =
+theorem componentFunctor_inl_eq (Cs : CategoryTheory.SimplicialSite.{u}) (n : SimplexCategory) :
+    CategoryTheory.SimplicialSiteSituation.componentFunctor (⟨Sum.inl Cs⟩ : CategoryTheory.SimplicialSiteSituation.{u}) n =
       CoGrothendieck.ι Cs.totalPseudofunctor (op n) :=
   rfl
 
@@ -83,7 +83,7 @@ theorem summandInclusion_w_iff (ψ : n ⟶ m)
       x.hom ≫ (Cs.underlying.map ψ).toFunctor.map f = y.hom := by
   rw [CoGrothendieck.Hom.ext_iff]
   dsimp
-  simp only [SimplicialSite.totalPseudofunctor, CoGrothendieck.categoryStruct_comp_fiber,
+  simp only [CategoryTheory.SimplicialSite.totalPseudofunctor, CoGrothendieck.categoryStruct_comp_fiber,
     CoGrothendieck.ι_map_fiber, Functor.toPseudofunctor'_mapId,
     Functor.toPseudofunctor'_mapComp, eqToIso.inv, Cat.eqToHom_app,
     CategoryTheory.Functor.map_comp, eqToHom_map, Category.assoc, eqToHom_trans]

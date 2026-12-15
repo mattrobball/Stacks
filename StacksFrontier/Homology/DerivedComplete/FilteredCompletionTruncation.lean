@@ -56,9 +56,10 @@ graded objects. The isomorphisms `reindex` identify page `r` of the reindexed se
 * [Bhatt--Scholze, *Projectivity of the Witt vector affine Grassmannian*][BS]
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
@@ -171,7 +172,7 @@ theorem isIso_ιTruncLE_f (complex : CochainComplex (ModuleCat.{v} A) ℤ) {m n 
 /-- The Postnikov filtration is finite in each degree: `F^p C^n = C^n` for `p < -n` and
 `F^p C^n = 0` for `p > -n`. No boundedness of `C` is needed. -/
 theorem postnikovFinite (complex : CochainComplex (ModuleCat.{v} A) ℤ) :
-    (postnikovFiltered complex).filtration.IsDegreewiseFinite := by
+    (CategoryTheory.Filtration.IsDegreewiseFinite (postnikovFiltered complex).filtration) := by
   intro n
   refine ⟨-(n + 1), -(n - 1), ?_, ?_⟩
   · rw [postnikovFiltered_ι_app]
@@ -260,7 +261,7 @@ def truncLEQuotientHomologyIso (complex : CochainComplex (ModuleCat.{v} A) ℤ)
 the quasi-isomorphisms computing its homology, to `H^(-p)(C)[p]`. -/
 theorem postnikovGraded (complex : CochainComplex (ModuleCat.{v} A) ℤ) (index : ℤ) :
     Nonempty (DerivedCategory.Q.obj
-        ((FilteredObject.gr index).obj (postnikovFiltered complex)) ≅
+        ((CategoryTheory.FilteredObject.gr index).obj (postnikovFiltered complex)) ≅
       ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj
         (complex.homology (-index)))⟦index⟧) := by
   let G := cokernel (truncLEInclusion complex
@@ -350,7 +351,7 @@ private theorem exists_completion (I : Ideal A) (hI : I.FG) :
 private def postnikovGradedIso (C : CochainComplex (ModuleCat.{v} A) ℤ)
     (K : DerivedCategory (ModuleCat.{v} A)) (eK : DerivedCategory.Q.obj C ≅ K)
     (p : ℤ) : DerivedCategory.Q.obj
-      ((FilteredObject.gr p).obj (postnikovFiltered C)) ≅
+      ((CategoryTheory.FilteredObject.gr p).obj (postnikovFiltered C)) ≅
       ((DerivedCategory.singleFunctor _ 0).obj
         ((DerivedCategory.homologyFunctor _ (-p)).obj K))⟦p⟧ :=
   (postnikovGraded C p).some ≪≫ (shiftFunctor _ p).mapIso
@@ -369,7 +370,7 @@ private def completionShiftIso (I : Ideal A) :
   intro P L adj K p
   let Q : ObjectProperty (ModuleCat.{v} A) := fun M => IsDerivedCompleteModule I M
   have h := AdicWeakSerre.derivedCompleteModules_isWeakSerreClass_and_homology_iff A I
-  have : Q.IsWeakSerreClass := h.1
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass Q) := h.1
   have : P.IsStableUnderShift ℤ := ⟨fun a => ⟨fun X hX => (h.2 _).1 fun n => Q.prop_of_iso
     (((DerivedCategory.homologyFunctor _ 0).shiftIso a n (a + n) rfl).app X).symm
     ((h.2 _).2 hX (a + n))⟩⟩
@@ -451,7 +452,7 @@ end Reindex
 
 section Convergence
 
-open CochainComplex FilteredComplexSpectralSequence
+open _root_.CochainComplex FilteredComplexSpectralSequence
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -465,14 +466,14 @@ private theorem le_of_isZero_cokernel {X : C} {U V : Subobject X}
   change inv j ≫ (j ≫ V.arrow) = V.arrow
   simp
 
-private theorem cycles_le_boundaries_of_isZero (M : Filtered C)
+private theorem cycles_le_boundaries_of_isZero (M : Stacks.CochainComplex.Filtered C)
     (r p n : ℤ) (hr : 0 ≤ r)
-    (h : IsZero ((Filtered.spectralSequenceFunctor.obj M).page r hr |>.X (p, n - p))) :
-    cycles M.X (filtrationSubobject M) r p n ≤
-      boundaries M.X (filtrationSubobject M) r p n := by
+    (h : IsZero ((Stacks.CochainComplex.Filtered.spectralSequenceFunctor.obj M).page r hr |>.X (p, n - p))) :
+    cycles M.X (Stacks.CochainComplex.filtrationSubobject M) r p n ≤
+      boundaries M.X (Stacks.CochainComplex.filtrationSubobject M) r p n := by
   generalize hq : n - p = q at h
   obtain rfl : n = p + q := by omega
-  have hz := h.of_iso (Filtered.pageIso M r p q hr).symm
+  have hz := h.of_iso (Stacks.CochainComplex.Filtered.pageIso M r p q hr).symm
   exact (le_of_isZero_cokernel inf_le_right hz).trans inf_le_left
 
 private theorem exists_inf_pullback {X Y : C} (f : X ⟶ Y) (U : Subobject X) (V : Subobject Y) :
@@ -480,14 +481,14 @@ private theorem exists_inf_pullback {X Y : C} (f : X ⟶ Y) (U : Subobject X) (V
       (Subobject.exists f).obj U ⊓ V := by
   apply le_antisymm
   · exact le_inf ((Subobject.exists f).monotone inf_le_left)
-      ((Subobject.exists_le_iff_le_pullback f _ _).2 inf_le_right)
+      ((CategoryTheory.Subobject.exists_le_iff_le_pullback f _ _).2 inf_le_right)
   · let W := (Subobject.exists f).obj U ⊓ V
-    obtain ⟨T, e, he, b, hb⟩ := (Subobject.exists_factors_iff f U W.arrow).1
+    obtain ⟨T, e, he, b, hb⟩ := (CategoryTheory.Subobject.exists_factors_iff f U W.arrow).1
       (Subobject.inf_arrow_factors_left _ _)
     apply Subobject.le_of_factors
-    apply Subobject.factors_of_epi_comp e
+    apply CategoryTheory.Subobject.factors_of_epi_comp e
     rw [hb, ← Category.assoc]
-    apply (Subobject.exists_factors_iff f _ _).2
+    apply (CategoryTheory.Subobject.exists_factors_iff f _ _).2
     have hv : V.Factors (b ≫ U.arrow ≫ f) := by
       rw [← hb]
       exact Subobject.factors_of_factors_right _ (Subobject.inf_arrow_factors_right _ _)
@@ -499,50 +500,50 @@ private theorem exists_inf_pullback {X Y : C} (f : X ⟶ Y) (U : Subobject X) (V
         simp [Category.assoc]⟩
 
 /-- The image under `d` of the `s`-th cycles of `F^k` is `F^p ⊓ d (F^k)` when `k + s = p`. -/
-private theorem exists_cycles_eq_inf (M : Filtered C) (n s k p : ℤ) (hk : k + s = p) :
-    (Subobject.exists (M.X.d (n - 1) n)).obj (cycles M.X (filtrationSubobject M) s k (n - 1)) =
-      filtrationSubobject M p n ⊓
-        (Subobject.exists (M.X.d (n - 1) n)).obj (filtrationSubobject M k (n - 1)) := by
+private theorem exists_cycles_eq_inf (M : Stacks.CochainComplex.Filtered C) (n s k p : ℤ) (hk : k + s = p) :
+    (Subobject.exists (M.X.d (n - 1) n)).obj (cycles M.X (Stacks.CochainComplex.filtrationSubobject M) s k (n - 1)) =
+      Stacks.CochainComplex.filtrationSubobject M p n ⊓
+        (Subobject.exists (M.X.d (n - 1) n)).obj (Stacks.CochainComplex.filtrationSubobject M k (n - 1)) := by
   unfold cycles
   rw [show n - 1 + 1 = n by omega, hk, exists_inf_pullback, inf_comm]
 
-private theorem cycleNumerator_eq_succ_of_isZero (M : Filtered C)
+private theorem cycleNumerator_eq_succ_of_isZero (M : Stacks.CochainComplex.Filtered C)
     (r p n : ℤ) (hr : 1 ≤ r)
-    (h : IsZero ((Filtered.spectralSequenceFunctor.obj M).page r
+    (h : IsZero ((Stacks.CochainComplex.Filtered.spectralSequenceFunctor.obj M).page r
       (by omega) |>.X (p + r, n + 1 - (p + r)))) :
-    cycles M.X (filtrationSubobject M) r p n ⊔ filtrationSubobject M (p + 1) n =
-      cycles M.X (filtrationSubobject M) (r + 1) p n ⊔ filtrationSubobject M (p + 1) n := by
-  let F := filtrationSubobject M
+    cycles M.X (Stacks.CochainComplex.filtrationSubobject M) r p n ⊔ Stacks.CochainComplex.filtrationSubobject M (p + 1) n =
+      cycles M.X (Stacks.CochainComplex.filtrationSubobject M) (r + 1) p n ⊔ Stacks.CochainComplex.filtrationSubobject M (p + 1) n := by
+  let F := Stacks.CochainComplex.filtrationSubobject M
   let Z := cycles M.X F
   let D := boundaries M.X F
   have hz : Z r (p + r) (n + 1) ≤ D r (p + r) (n + 1) :=
     cycles_le_boundaries_of_isZero M r (p + r) (n + 1) (by omega) h
   have hk : Z r p n ≤ kernelNumerator M.X F r p n :=
-    le_inf le_rfl <| (Subobject.exists_le_iff_le_pullback _ _ _).1 <|
+    le_inf le_rfl <| (CategoryTheory.Subobject.exists_le_iff_le_pullback _ _ _).1 <|
       le_inf ((exists_cycles_le M.X F r p n).trans hz) (exists_cycles_le M.X F r p n)
   rw [kernelNumerator_eq M.X F
-    (filtrationSubobject_antitone M)] at hk
+    (Stacks.CochainComplex.filtrationSubobject_antitone M)] at hk
   have hd : D r p n ≤ Z (r + 1) p n ⊔ F (p + 1) n := by
     refine sup_le ((cycles_le_F M.X F (r - 1) (p + 1) n).trans le_sup_right) ?_
     apply le_trans _ le_sup_left
     apply le_inf
-    · apply (Subobject.exists_le_iff_le_pullback _ _ _).2
+    · apply (CategoryTheory.Subobject.exists_le_iff_le_pullback _ _ _).2
       change F _ _ ⊓ _ ≤ _
       rw [show n - 1 + 1 = n by omega, show p - r + 1 + (r - 1) = p by omega]
       exact inf_le_right
-    · exact Subobject.exists_le_pullback_of_comp_eq_zero (M.X.d_comp_d _ _ _) _ _
+    · exact CategoryTheory.Subobject.exists_le_pullback_of_comp_eq_zero (M.X.d_comp_d _ _ _) _ _
   exact le_antisymm (sup_le (hk.trans (sup_le le_sup_left (inf_le_left.trans hd))) le_sup_right)
-    (sup_le_sup_right (cycles_succ_le M.X F (filtrationSubobject_antitone M) r p n) _)
+    (sup_le_sup_right (cycles_succ_le M.X F (Stacks.CochainComplex.filtrationSubobject_antitone M) r p n) _)
 
-private theorem boundaryNumerator_eq_pred_of_isZero (M : Filtered C)
+private theorem boundaryNumerator_eq_pred_of_isZero (M : Stacks.CochainComplex.Filtered C)
     (r p n : ℤ) (hr : 1 ≤ r)
-    (h : IsZero ((Filtered.spectralSequenceFunctor.obj M).page r
+    (h : IsZero ((Stacks.CochainComplex.Filtered.spectralSequenceFunctor.obj M).page r
       (by omega) |>.X (p - r, n - 1 - (p - r)))) :
-    filtrationSubobject M p n ⊓ (Subobject.exists (M.X.d (n - 1) n)).obj
-        (filtrationSubobject M (p - r) (n - 1)) ⊔ filtrationSubobject M (p + 1) n =
-      filtrationSubobject M p n ⊓ (Subobject.exists (M.X.d (n - 1) n)).obj
-        (filtrationSubobject M (p - (r - 1)) (n - 1)) ⊔ filtrationSubobject M (p + 1) n := by
-  let F := filtrationSubobject M
+    Stacks.CochainComplex.filtrationSubobject M p n ⊓ (Subobject.exists (M.X.d (n - 1) n)).obj
+        (Stacks.CochainComplex.filtrationSubobject M (p - r) (n - 1)) ⊔ Stacks.CochainComplex.filtrationSubobject M (p + 1) n =
+      Stacks.CochainComplex.filtrationSubobject M p n ⊓ (Subobject.exists (M.X.d (n - 1) n)).obj
+        (Stacks.CochainComplex.filtrationSubobject M (p - (r - 1)) (n - 1)) ⊔ Stacks.CochainComplex.filtrationSubobject M (p + 1) n := by
+  let F := Stacks.CochainComplex.filtrationSubobject M
   let Z := cycles M.X F
   let D := boundaries M.X F
   have hz : Z r (p - r) (n - 1) ≤ D r (p - r) (n - 1) :=
@@ -557,10 +558,10 @@ private theorem boundaryNumerator_eq_pred_of_isZero (M : Filtered C)
     · rw [exists_cycles_eq_inf M n (r - 1) (p - r + 1) p (by omega),
         show p - r + 1 = p - (r - 1) by omega]
       exact le_sup_left
-    · apply (Subobject.exists_le_iff_le_pullback _ _ _).2
-      exact Subobject.exists_le_pullback_of_comp_eq_zero (M.X.d_comp_d _ _ _) _ _
+    · apply (CategoryTheory.Subobject.exists_le_iff_le_pullback _ _ _).2
+      exact CategoryTheory.Subobject.exists_le_pullback_of_comp_eq_zero (M.X.d_comp_d _ _ _) _ _
   · exact sup_le_sup_right (inf_le_inf_left _ ((Subobject.exists _).monotone
-      (filtrationSubobject_antitone M _ _ _ (by omega)))) _
+      (Stacks.CochainComplex.filtrationSubobject_antitone M _ _ _ (by omega)))) _
 
 private theorem exists_cokernelIso_sup {X : C} (D U W : Subobject X)
     (hD : D ≤ U) (hW : W ⊓ U ≤ D) :
@@ -574,10 +575,10 @@ private theorem exists_cokernelIso_sup {X : C} (D U W : Subobject X)
     rw [hv]
     infer_instance
   have : Epi (v ≫ cokernel.π j') :=
-    Subobject.epi_comp_cokernel_π (Y := W) j' (Subobject.ofLE_arrow _) v
+    CategoryTheory.Subobject.epi_comp_cokernel_π (Y := W) j' (Subobject.ofLE_arrow _) v
       (by simp only [hv, Subobject.mk_arrow]; exact le_rfl) le_sup_right
   have hi : (D ⊔ W) ⊓ U = D := (sup_inf_assoc_of_le _ hD).trans (sup_eq_left.2 hW)
-  obtain ⟨e, _⟩ := Subobject.exists_iso_cokernel_of_factors_iff j
+  obtain ⟨e, _⟩ := CategoryTheory.Subobject.exists_iso_cokernel_of_factors_iff j
     (Subobject.ofLE_arrow _) j' (Subobject.ofLE_arrow _) (𝟙 _) v
     (fun {T} g => by
       simp only [Category.id_comp, hv]
@@ -593,31 +594,31 @@ private def cokernelOfLEIso {X : C} {D U D' U' : Subobject X}
   subst U'
   exact Iso.refl _
 
-private theorem pageObject_iso_normalized (M : Filtered C)
+private theorem pageObject_iso_normalized (M : Stacks.CochainComplex.Filtered C)
     (r p n : ℤ) :
-    Nonempty (pageObj M.X (filtrationSubobject M) r p n ≅
+    Nonempty (pageObj M.X (Stacks.CochainComplex.filtrationSubobject M) r p n ≅
       cokernel (Subobject.ofLE
-        ((filtrationSubobject M p n ⊓ (Subobject.exists (M.X.d (n - 1) n)).obj
-          (filtrationSubobject M (p - r + 1) (n - 1)) ⊔ filtrationSubobject M (p + 1) n) ⊓
-          (cycles M.X (filtrationSubobject M) r p n ⊔ filtrationSubobject M (p + 1) n))
-        (cycles M.X (filtrationSubobject M) r p n ⊔ filtrationSubobject M (p + 1) n)
+        ((Stacks.CochainComplex.filtrationSubobject M p n ⊓ (Subobject.exists (M.X.d (n - 1) n)).obj
+          (Stacks.CochainComplex.filtrationSubobject M (p - r + 1) (n - 1)) ⊔ Stacks.CochainComplex.filtrationSubobject M (p + 1) n) ⊓
+          (cycles M.X (Stacks.CochainComplex.filtrationSubobject M) r p n ⊔ Stacks.CochainComplex.filtrationSubobject M (p + 1) n))
+        (cycles M.X (Stacks.CochainComplex.filtrationSubobject M) r p n ⊔ Stacks.CochainComplex.filtrationSubobject M (p + 1) n)
         inf_le_right)) := by
-  let F := filtrationSubobject M
+  let F := Stacks.CochainComplex.filtrationSubobject M
   let Z := cycles M.X F r p n
   let D := boundaries M.X F r p n
   let W := F (p + 1) n
   have he := exists_cycles_eq_inf M n (r - 1) (p - r + 1) p (by omega)
   have hD : D ≤ Z := by
     refine sup_le (cycles_pred_succ_le M.X F
-      (filtrationSubobject_antitone M) r p n) ?_
+      (Stacks.CochainComplex.filtrationSubobject_antitone M) r p n) ?_
     refine le_inf ?_ ?_
     · rw [he]
       exact inf_le_left
-    · exact Subobject.exists_le_pullback_of_comp_eq_zero (M.X.d_comp_d _ _ _) _ _
+    · exact CategoryTheory.Subobject.exists_le_pullback_of_comp_eq_zero (M.X.d_comp_d _ _ _) _ _
   have hW : W ⊓ Z ≤ D := by
     apply le_trans _ le_sup_left
     change F (p + 1) n ⊓ (F p n ⊓ _) ≤ F (p + 1) n ⊓ _
-    rw [← inf_assoc, inf_eq_left.2 (filtrationSubobject_antitone M _ _ n (by omega)),
+    rw [← inf_assoc, inf_eq_left.2 (Stacks.CochainComplex.filtrationSubobject_antitone M _ _ n (by omega)),
       show p + 1 + (r - 1) = p + r by omega]
   have hDW : D ⊔ W =
       F p n ⊓ (Subobject.exists (M.X.d (n - 1) n)).obj (F (p - r + 1) (n - 1)) ⊔ W := by
@@ -658,62 +659,62 @@ private theorem eq_of_ge_of_eq_succ {α : Type*} (f : ℤ → α) (k : ℤ)
   | base => rfl
   | succ m hm ih => exact (h m hm).trans ih
 
-private theorem exists_stable_page (M : Filtered C)
+private theorem exists_stable_page (M : Stacks.CochainComplex.Filtered C)
     (hfinite : ∀ n : ℤ, {p : ℤ | ¬ IsZero
-      ((Filtered.spectralSequenceFunctor.obj M).page 1 |>.X (p, n - p))}.Finite)
+      ((Stacks.CochainComplex.Filtered.spectralSequenceFunctor.obj M).page 1 |>.X (p, n - p))}.Finite)
     (hbounds : ∀ p n : ℤ,
-      IsGLB (Set.range fun r : ℕ => filtrationSubobject M p n ⊓
-        (Subobject.pullback (M.X.d n (n + 1))).obj (filtrationSubobject M (p + r) (n + 1)) ⊔
-          filtrationSubobject M (p + 1) n)
-        (kernelSubobject (M.X.d n (n + 1)) ⊓ filtrationSubobject M p n ⊔
-          filtrationSubobject M (p + 1) n) ∧
-      IsLUB (Set.range fun r : ℕ => filtrationSubobject M p n ⊓
-        (Subobject.exists (M.X.d (n - 1) n)).obj (filtrationSubobject M (p - r) (n - 1)) ⊔
-          filtrationSubobject M (p + 1) n)
-        (imageSubobject (M.X.d (n - 1) n) ⊓ filtrationSubobject M p n ⊔
-          filtrationSubobject M (p + 1) n)) :
+      IsGLB (Set.range fun r : ℕ => Stacks.CochainComplex.filtrationSubobject M p n ⊓
+        (Subobject.pullback (M.X.d n (n + 1))).obj (Stacks.CochainComplex.filtrationSubobject M (p + r) (n + 1)) ⊔
+          Stacks.CochainComplex.filtrationSubobject M (p + 1) n)
+        (kernelSubobject (M.X.d n (n + 1)) ⊓ Stacks.CochainComplex.filtrationSubobject M p n ⊔
+          Stacks.CochainComplex.filtrationSubobject M (p + 1) n) ∧
+      IsLUB (Set.range fun r : ℕ => Stacks.CochainComplex.filtrationSubobject M p n ⊓
+        (Subobject.exists (M.X.d (n - 1) n)).obj (Stacks.CochainComplex.filtrationSubobject M (p - r) (n - 1)) ⊔
+          Stacks.CochainComplex.filtrationSubobject M (p + 1) n)
+        (imageSubobject (M.X.d (n - 1) n) ⊓ Stacks.CochainComplex.filtrationSubobject M p n ⊔
+          Stacks.CochainComplex.filtrationSubobject M (p + 1) n)) :
     ∀ p q : ℤ, ∃ (r₀ : ℤ) (hr₀ : 1 ≤ r₀), ∀ r : ℤ, ∀ hr : r₀ ≤ r,
-      ((Filtered.spectralSequenceFunctor.obj M).page r (by omega)).d
+      ((Stacks.CochainComplex.Filtered.spectralSequenceFunctor.obj M).page r (by omega)).d
         (p, q) (p + r, q - r + 1) = 0 ∧
-      ((Filtered.spectralSequenceFunctor.obj M).page r (by omega)).d
+      ((Stacks.CochainComplex.Filtered.spectralSequenceFunctor.obj M).page r (by omega)).d
         (p - r, q + r - 1) (p, q) = 0 ∧
-      Nonempty (((Filtered.spectralSequenceFunctor.obj M).page r
+      Nonempty (((Stacks.CochainComplex.Filtered.spectralSequenceFunctor.obj M).page r
         (by omega)).X (p, q) ≅
         cokernel (Subobject.ofLE
-          ((imageSubobject (M.X.d (p + q - 1) (p + q)) ⊓ filtrationSubobject M p (p + q) ⊔
-            filtrationSubobject M (p + 1) (p + q)) ⊓
-            (kernelSubobject (M.X.d (p + q) (p + q + 1)) ⊓ filtrationSubobject M p (p + q) ⊔
-              filtrationSubobject M (p + 1) (p + q)))
-          (kernelSubobject (M.X.d (p + q) (p + q + 1)) ⊓ filtrationSubobject M p (p + q) ⊔
-            filtrationSubobject M (p + 1) (p + q)) inf_le_right)) := by
+          ((imageSubobject (M.X.d (p + q - 1) (p + q)) ⊓ Stacks.CochainComplex.filtrationSubobject M p (p + q) ⊔
+            Stacks.CochainComplex.filtrationSubobject M (p + 1) (p + q)) ⊓
+            (kernelSubobject (M.X.d (p + q) (p + q + 1)) ⊓ Stacks.CochainComplex.filtrationSubobject M p (p + q) ⊔
+              Stacks.CochainComplex.filtrationSubobject M (p + 1) (p + q)))
+          (kernelSubobject (M.X.d (p + q) (p + q + 1)) ⊓ Stacks.CochainComplex.filtrationSubobject M p (p + q) ⊔
+            Stacks.CochainComplex.filtrationSubobject M (p + 1) (p + q)) inf_le_right)) := by
   intro p q
-  let S := Filtered.spectralSequenceFunctor.obj M
+  let S := Stacks.CochainComplex.Filtered.spectralSequenceFunctor.obj M
   let n := p + q
   obtain ⟨a, ha⟩ := (hfinite (n - 1)).bddBelow
   obtain ⟨b, hb⟩ := (hfinite (n + 1)).bddAbove
   let R := max 1 (max (b - p + 1) (p - a + 1))
   have hR : 1 ≤ R := le_max_left _ _
   have hout (r : ℤ) (hr : R ≤ r) : IsZero ((S.page r (by omega)).X (p + r, n + 1 - (p + r))) := by
-    apply S.isZero_page_of_le (r := 1) (by omega) _ _ r (by omega)
+    apply (CategoryTheory.SpectralSequence.isZero_page_of_le S (r := 1) (by omega) _ _ r (by omega))
     by_contra hz
     have hh := hb hz
     dsimp [R] at hr
     omega
   have hin (r : ℤ) (hr : R ≤ r) : IsZero ((S.page r (by omega)).X (p - r, n - 1 - (p - r))) := by
-    apply S.isZero_page_of_le (r := 1) (by omega) _ _ r (by omega)
+    apply (CategoryTheory.SpectralSequence.isZero_page_of_le S (r := 1) (by omega) _ _ r (by omega))
     by_contra hz
     have hh := ha hz
     dsimp [R] at hr
     omega
-  let N (r : ℤ) := cycles M.X (filtrationSubobject M) r p n ⊔ filtrationSubobject M (p + 1) n
-  let B (r : ℤ) := filtrationSubobject M p n ⊓ (Subobject.exists (M.X.d (n - 1) n)).obj
-    (filtrationSubobject M (p - r) (n - 1)) ⊔ filtrationSubobject M (p + 1) n
+  let N (r : ℤ) := cycles M.X (Stacks.CochainComplex.filtrationSubobject M) r p n ⊔ Stacks.CochainComplex.filtrationSubobject M (p + 1) n
+  let B (r : ℤ) := Stacks.CochainComplex.filtrationSubobject M p n ⊓ (Subobject.exists (M.X.d (n - 1) n)).obj
+    (Stacks.CochainComplex.filtrationSubobject M (p - r) (n - 1)) ⊔ Stacks.CochainComplex.filtrationSubobject M (p + 1) n
   have hNanti : Antitone N := fun i j hij =>
-    sup_le_sup_right (cycles_mono M.X (filtrationSubobject M)
-      (filtrationSubobject_antitone M) n le_rfl (by omega)) _
+    sup_le_sup_right (cycles_mono M.X (Stacks.CochainComplex.filtrationSubobject M)
+      (Stacks.CochainComplex.filtrationSubobject_antitone M) n le_rfl (by omega)) _
   have hBmono : Monotone B := fun i j hij =>
     sup_le_sup_right (inf_le_inf_left _ ((Subobject.exists _).monotone
-      (filtrationSubobject_antitone M _ _ _ (by omega)))) _
+      (Stacks.CochainComplex.filtrationSubobject_antitone M _ _ _ (by omega)))) _
   have hNs (m : ℤ) (hm : R ≤ m) : N m = N R :=
     eq_of_ge_of_eq_succ N R (fun r hr =>
       (cycleNumerator_eq_succ_of_isZero M r p n (by omega) (hout r hr)).symm) m hm
@@ -722,11 +723,11 @@ private theorem exists_stable_page (M : Filtered C)
     intro r hr
     simpa only [show r + 1 - 1 = r by omega] using
       boundaryNumerator_eq_pred_of_isZero M (r + 1) p n (by omega) (hin (r + 1) (by omega))
-  have hNeq : N R = kernelSubobject (M.X.d n (n + 1)) ⊓ filtrationSubobject M p n ⊔
-      filtrationSubobject M (p + 1) n :=
+  have hNeq : N R = kernelSubobject (M.X.d n (n + 1)) ⊓ Stacks.CochainComplex.filtrationSubobject M p n ⊔
+      Stacks.CochainComplex.filtrationSubobject M (p + 1) n :=
     eq_of_isGLB_of_eventually_eq N hNanti _ (hbounds p n).1 R (by omega) hNs
-  have hBeq : B R = imageSubobject (M.X.d (n - 1) n) ⊓ filtrationSubobject M p n ⊔
-      filtrationSubobject M (p + 1) n :=
+  have hBeq : B R = imageSubobject (M.X.d (n - 1) n) ⊓ Stacks.CochainComplex.filtrationSubobject M p n ⊔
+      Stacks.CochainComplex.filtrationSubobject M (p + 1) n :=
     eq_of_isLUB_of_eventually_eq B hBmono _ (hbounds p n).2 R (by omega) hBs
   refine ⟨R + 1, by omega, fun r hr => ?_⟩
   have ho : IsZero ((S.page r (by omega)).X (p + r, q - r + 1)) := by
@@ -743,7 +744,7 @@ private theorem exists_stable_page (M : Filtered C)
   have hn : N r = _ := (hNs r (by omega)).trans hNeq
   have hb : B (r - 1) = _ := (hBs (r - 1) (by omega)).trans hBeq
   obtain ⟨e⟩ := pageObject_iso_normalized M r p n
-  refine ⟨Filtered.pageIso M r p q (by omega) ≪≫
+  refine ⟨Stacks.CochainComplex.Filtered.pageIso M r p q (by omega) ≪≫
     e ≪≫ cokernelOfLEIso inf_le_right inf_le_right ?_ hn⟩
   rw [show p - r + 1 = p - (r - 1) by omega]
   change (B (r - 1) ⊓ N r) = _
@@ -772,7 +773,7 @@ theorem exists_spectralSequence_derivedCompletion_homology
       (_ : ∀ p : ℤ,
         (eStep p).hom ≫ C.ιTruncLE (-p) =
           T.filtration.ι.app (op p) ≫ eUnderlying.hom)
-      (_ : T.filtration.IsDegreewiseFinite)
+      (_ : (CategoryTheory.Filtration.IsDegreewiseFinite T.filtration))
       (M : CochainComplex.Filtered (ModuleCat.{v} A))
       (_ : DerivedCategory.Q.obj M.X ≅ (completion ⋙ P.ι).obj K)
       (_ : ∀ n : ℤ, M.X.homology n ≅
@@ -781,13 +782,13 @@ theorem exists_spectralSequence_derivedCompletion_homology
       let S := CochainComplex.Filtered.spectralSequenceFunctor.obj M
       ∃ (E : E₂CohomologicalSpectralSequence (ModuleCat.{v} A))
       (_ : ∀ p : ℤ,
-        DerivedCategory.Q.obj ((FilteredObject.gr p).obj T) ≅
+        DerivedCategory.Q.obj ((CategoryTheory.FilteredObject.gr p).obj T) ≅
           ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj
             ((DerivedCategory.homologyFunctor (ModuleCat.{v} A) (-p)).obj K))⟦p⟧)
       (_ : ∀ p q : ℤ, (S.page 1 (by omega)).X (p, q) ≅
         (DerivedCategory.homologyFunctor (ModuleCat.{v} A) (p + q)).obj
           ((completion ⋙ P.ι).obj
-            (DerivedCategory.Q.obj ((FilteredObject.gr p).obj T))))
+            (DerivedCategory.Q.obj ((CategoryTheory.FilteredObject.gr p).obj T))))
       (_ : ∀ p q : ℤ, (S.page 1 (by omega)).X (p, q) ≅
         (DerivedCategory.homologyFunctor (ModuleCat.{v} A) (2 * p + q)).obj
           ((completion ⋙ P.ι).obj
@@ -902,3 +903,4 @@ theorem exists_spectralSequence_derivedCompletion_homology
 end AdicFilteredCompletion
 
 end
+end Stacks

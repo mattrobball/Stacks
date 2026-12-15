@@ -75,6 +75,7 @@ generation of a module that is quasi-coherent over a sheaf of algebras.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
@@ -82,11 +83,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
     {A : Sheaf (smallEtaleRingedSite B S hS F hF).J RingCat.{u}}
     (α : Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O ⟶ A)
@@ -97,9 +99,9 @@ algebras.  The index type is the module `M(V)` of sections over the chart and th
 sections is `Stacks.SheafOfModules.mkOver`, as in
 `AlgebraicGeometry.Space.chartGeneratingSections`. -/
 noncomputable def algebraChartGeneratingSections (M : SheafOfModules.{u} A)
-    (hM : ((SheafOfModules.restrictScalars.{u} α).obj M).IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictScalars.{u} α).obj M)))
     (V : (smallEtaleRingedSite B S hS F hF).C)
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V)) :
     (SheafOfModules.over M V).GeneratingSections :=
   Stacks.AlgebraicGeometry.QcohOverAlgebra.generatingSectionsOfRestrictScalars
     ((GrothendieckTopology.overPullback (smallEtaleRingedSite B S hS F hF).J RingCat.{u} V).map α)
@@ -110,9 +112,9 @@ noncomputable def algebraChartGeneratingSections (M : SheafOfModules.{u} A)
 from the free `A|_V`-module on the sections of `M` over an affine étale chart `V` to the
 restriction `M|_V` is an epimorphism. -/
 theorem epi_freeHomEquiv_symm_mkOver_algebra (M : SheafOfModules.{u} A)
-    (hM : ((SheafOfModules.restrictScalars.{u} α).obj M).IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictScalars.{u} α).obj M)))
     (V : (smallEtaleRingedSite B S hS F hF).C)
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V)) :
     Epi ((SheafOfModules.over M V).freeHomEquiv.symm
       (fun x : M.val.obj (op V) => Stacks.SheafOfModules.mkOver x)) :=
   (algebraChartGeneratingSections B S hS α M hM V hV).epi
@@ -120,3 +122,4 @@ theorem epi_freeHomEquiv_symm_mkOver_algebra (M : SheafOfModules.{u} A)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

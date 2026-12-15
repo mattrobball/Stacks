@@ -29,7 +29,8 @@ projections makes it natural with respect to the reindexing maps between such pr
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Topology
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.Topology
 
 universe u w
 
@@ -162,3 +163,4 @@ def prodHomeomorph [IsAffine (∏ᶜ fun a ↦ Over.mk (f a)).left.left]
 end GeomPt
 
 end AlgebraicGeometry.GaloisSheaf
+end Stacks

@@ -40,13 +40,15 @@ invariant can be driven to zero.
 * [Stacks Project, Tag 0G1G](https://stacks.math.columbia.edu/tag/0G1G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Lowering the nonfinite-generator invariant when there is no quotient to be compatible with:
 an étale `k`-algebra map from a polynomial ring in positive characteristic can be replaced by
@@ -81,34 +83,34 @@ private theorem exists_etalePresentation_nonfiniteGeneratorNumber_eq_zero_of_eta
 @[stacks 0G1G]
 theorem exists_finiteEtale_to_affineSpace
     (k : Type u) [Field k] (p : ℕ) [CharP k p] (hp : 0 < p) (n : ℕ)
-    {X : Scheme.{u}} [IsAffine X]
-    (f : X ⟶ AffineSpace (ULift.{u} (Fin n)) (Spec (.of k))) [Etale f] :
-    ∃ g : X ⟶ AffineSpace (ULift.{u} (Fin n)) (Spec (.of k)),
-      IsFinite g ∧ Etale g := by
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    (f : X ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.Etale f] :
+    ∃ g : X ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) (AlgebraicGeometry.Spec (.of k)),
+      AlgebraicGeometry.IsFinite g ∧ AlgebraicGeometry.Etale g := by
   classical
   let P := MvPolynomial (Fin n) k
   let Q := MvPolynomial (ULift.{u} (Fin n)) k
-  let specIso := AffineSpace.SpecIso (ULift.{u} (Fin n)) (.of k)
+  let specIso := AlgebraicGeometry.AffineSpace.SpecIso (ULift.{u} (Fin n)) (.of k)
   let polyEquiv : Q ≃ₐ[k] P :=
     MvPolynomial.renameEquiv k (Equiv.ulift : ULift.{u} (Fin n) ≃ Fin n)
   let polyIso : CommRingCat.of Q ≅ CommRingCat.of P :=
     polyEquiv.toRingEquiv.toCommRingCatIso
-  let specPolyIso : Spec (.of Q) ≅ Spec (.of P) :=
-    (Scheme.Spec.mapIso polyIso.op).symm
-  let hP : X ⟶ Spec (.of P) := f ≫ specIso.hom ≫ specPolyIso.hom
-  have hP_etale : Etale hP := by
+  let specPolyIso : AlgebraicGeometry.Spec (.of Q) ≅ AlgebraicGeometry.Spec (.of P) :=
+    (AlgebraicGeometry.Scheme.Spec.mapIso polyIso.op).symm
+  let hP : X ⟶ AlgebraicGeometry.Spec (.of P) := f ≫ specIso.hom ≫ specPolyIso.hom
+  have hP_etale : AlgebraicGeometry.Etale hP := by
     dsimp [hP]
     infer_instance
   have hAppEtale : (hP.appTop).hom.Etale := by
-    simpa [Scheme.Hom.appTop, Scheme.Hom.app_eq_appLE] using
-      hP.etale_appLE (isAffineOpen_top _) (isAffineOpen_top _) (by simp)
+    simpa [AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.app_eq_appLE] using
+      hP.etale_appLE (AlgebraicGeometry.isAffineOpen_top _) (AlgebraicGeometry.isAffineOpen_top _) (by simp)
   let ψRing : P →+* Γ(X, ⊤) :=
-    ((Scheme.ΓSpecIso (.of P)).inv ≫ hP.appTop).hom
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of P)).inv ≫ hP.appTop).hom
   have hψRing : ψRing.Etale := by
     dsimp only [ψRing]
     rw [CommRingCat.hom_comp]
     exact RingHom.Etale.respectsIso.2 (hP.appTop).hom
-      ((Scheme.ΓSpecIso (.of P)).symm.commRingCatIsoToRingEquiv) hAppEtale
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of P)).symm.commRingCatIsoToRingEquiv) hAppEtale
   let : Algebra k Γ(X, ⊤) := (ψRing.comp MvPolynomial.C).toAlgebra
   obtain ⟨ψ, hψ, hNF⟩ :=
     exists_etalePresentation_nonfiniteGeneratorNumber_eq_zero_of_etale k p hp n
@@ -117,12 +119,13 @@ theorem exists_finiteEtale_to_affineSpace
     let : Algebra P Γ(X, ⊤) := ψ.toRingHom.toAlgebra
     have : Algebra.Etale P Γ(X, ⊤) := hψ.toAlgebra
     exact RingHom.finiteType_algebraMap.mpr inferInstance
-  have : IsFinite (Spec.map (CommRingCat.ofHom ψ.toRingHom)) := (IsFinite.SpecMap_iff _).mpr
+  have : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.toRingHom)) := (AlgebraicGeometry.IsFinite.SpecMap_iff _).mpr
     (Stacks.Etale.finite_of_nonfiniteGeneratorNumber_eq_zero ψ.toRingHom hψft hNF)
-  have : Etale (Spec.map (CommRingCat.ofHom ψ.toRingHom)) := HasRingHomProperty.Spec_iff.mpr hψ
-  exact ⟨X.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ specPolyIso.inv ≫
+  have : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.toRingHom)) := AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr hψ
+  exact ⟨X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ specPolyIso.inv ≫
     specIso.inv, inferInstance, inferInstance⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

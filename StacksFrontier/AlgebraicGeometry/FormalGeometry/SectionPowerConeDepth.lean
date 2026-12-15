@@ -80,7 +80,7 @@ open Stacks.Algebraization (degreeOneSection)
 
 universe u
 
-attribute [local instance] instVAddNatIntGradedLocalizedModule
+attribute [local instance] Stacks.instVAddNatIntGradedLocalizedModule
 
 /-! ### The relative dimension over a field -/
 
@@ -145,7 +145,7 @@ variable {X : Scheme.{u}} (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
 
 omit [Stacks.Ample.IsInvertibleModule X L] in
 /-- The image of a global function under `Γ(X, 𝒪_X) → Γ_*(X, L)` has degree zero. -/
-theorem sectionRingZeroHom_mem (t : Γ(X, ⊤)) : sectionRingZeroHom X L t ∈ grading L 0 :=
+theorem sectionRingZeroHom_mem (t : Γ(X, ⊤)) : sectionRingZeroHom X L t ∈ AmpleFiniteAvoidance.grading L 0 :=
   Stacks.ExternalGrading.of_mem_summand 0 _
 
 /-- **The degree-zero comparison undoes the degree-zero inclusion.** -/
@@ -177,7 +177,7 @@ variable {X : Scheme.{u}} (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
 
 /-- **The chart ring isomorphism `Γ_*(X, L)₍s₎ ≅ Γ(X_s, 𝒪_X)`** of Stacks Tag 01PW. -/
 def chartRingEquiv :
-    HomogeneousLocalization.Away (grading L) (sectionElt L s) ≃+*
+    HomogeneousLocalization.Away (AmpleFiniteAvoidance.grading L) (sectionElt L s) ≃+*
       Γ(X, nvOpen L (degreeOneSection L s)) :=
   RingEquiv.ofBijective _ (Stacks.SectionRingChartBijective.chartRingMap_bijective L hL (le_refl 1)
     (degreeOneSection L s))
@@ -188,7 +188,7 @@ variable (hU : IsAffineOpen (nvOpen L (degreeOneSection L s)))
 
 /-- The prime of `Γ(X_s, 𝒪_X)` under a point `𝔭` of the punctured cone. -/
 abbrev conePrime : PrimeSpectrum Γ(X, nvOpen L (degreeOneSection L s)) :=
-  ⟨(baseIdeal (grading L) p.asIdeal hp).comap
+  ⟨(baseIdeal (AmpleFiniteAvoidance.grading L) p.asIdeal hp).comap
     ((chartRingEquiv L hL s).symm : Γ(X, nvOpen L (degreeOneSection L s)) →+* _), inferInstance⟩
 
 /-- **The point of `X` under a point `𝔭` of the punctured cone**, the projection of the cone. -/
@@ -217,14 +217,14 @@ theorem localizedDepth_eq_sheafDepthAt_add (F : X.Modules) [F.IsQuasicoherent]
       Stacks.Algebraization.sheafDepthAt F (conePoint L hL s hU p hp) +
         Module.depth (Localization.AtPrime p.asIdeal) (maximalIdeal _)
           (Localization.AtPrime p.asIdeal ⧸
-            (baseIdeal (grading L) p.asIdeal hp).map
-              (awayDegreeZeroToAtPrime (grading L) p.asIdeal hp) •
+            (baseIdeal (AmpleFiniteAvoidance.grading L) p.asIdeal hp).map
+              (awayDegreeZeroToAtPrime (AmpleFiniteAvoidance.grading L) p.asIdeal hp) •
             (⊤ : Submodule (Localization.AtPrime p.asIdeal) (Localization.AtPrime p.asIdeal))) := by
   unfold Stacks.Algebraization.localizedDepth
-  rw [Stacks.GradedLocalization.depth_localizedModule_eq_add (grading L)
+  rw [Stacks.GradedLocalization.depth_localizedModule_eq_add (AmpleFiniteAvoidance.grading L)
     (Stacks.TwistedSections.moduleGrading F L) p.asIdeal hp (sectionElt_mem L s)]
   congr 1
-  set Q := baseIdeal (grading L) p.asIdeal hp
+  set Q := baseIdeal (AmpleFiniteAvoidance.grading L) p.asIdeal hp
   set c := chartRingEquiv L hL s
   set D := Stacks.SectionRingChartCech.divisionEquiv L hL F one_pos
     (degreeOneSection L s)
@@ -247,7 +247,7 @@ section Field
 variable (k : Type u) [Field k] (π : X ⟶ Spec (.of k))
 
 /-- The structure map `k → Γ_*(X, L)₀` through the global functions. -/
-def zeroGradeHom : k →+* grading L 0 where
+def zeroGradeHom : k →+* AmpleFiniteAvoidance.grading L 0 where
   toFun a := ⟨sectionRingZeroHom X L (specAlgebraRingHom k π a), sectionRingZeroHom_mem L _⟩
   map_one' := Subtype.ext (by simp only [map_one]; rfl)
   map_mul' a b := Subtype.ext (by simp only [map_mul]; rfl)
@@ -255,8 +255,8 @@ def zeroGradeHom : k →+* grading L 0 where
   map_add' a b := Subtype.ext (by simp only [map_add]; rfl)
 
 /-- The `k`-algebra structure on the degree-zero localization `Γ_*(X, L)₍s₎`. -/
-abbrev awayAlgebra : Algebra k (HomogeneousLocalization.Away (grading L) (sectionElt L s)) :=
-  ((HomogeneousLocalization.fromZeroRingHom (grading L) _).comp (zeroGradeHom L k π)).toAlgebra
+abbrev awayAlgebra : Algebra k (HomogeneousLocalization.Away (AmpleFiniteAvoidance.grading L) (sectionElt L s)) :=
+  ((HomogeneousLocalization.fromZeroRingHom (AmpleFiniteAvoidance.grading L) _).comp (zeroGradeHom L k π)).toAlgebra
 
 /-- The chart ring isomorphism sends the image of `a ∈ k` to the restriction to `X_s` of the global
 function `a`. -/
@@ -266,12 +266,12 @@ theorem chartRingEquiv_algebraMap (a : k) :
       X.presheaf.map (homOfLE (le_top : nvOpen L (degreeOneSection L s) ≤ ⊤)).op
         (specAlgebraRingHom k π a) := by
   change Stacks.SectionRingChartMap.chartRingMap L _ (le_refl _)
-    (HomogeneousLocalization.fromZeroRingHom (grading L) _ (zeroGradeHom L k π a)) = _
+    (HomogeneousLocalization.fromZeroRingHom (AmpleFiniteAvoidance.grading L) _ (zeroGradeHom L k π a)) = _
   rw [Stacks.SectionRingProjMorphism.ToSpecZero.chartRingMap_fromZero]
   exact congrArg _ (degZeroRingHom_sectionRingZeroHom L _)
 
 /-- The open immersion `Spec Γ_*(X, L)₍s₎ ≅ X_s ⊆ X`. -/
-def chartImmersion : Spec (.of (HomogeneousLocalization.Away (grading L) (sectionElt L s))) ⟶ X :=
+def chartImmersion : Spec (.of (HomogeneousLocalization.Away (AmpleFiniteAvoidance.grading L) (sectionElt L s))) ⟶ X :=
   Spec.map (chartRingEquiv L hL s).symm.toCommRingCatIso.hom ≫ hU.fromSpec
 
 /-- The chart `Spec Γ_*(X, L)₍s₎ → X` is an open immersion. -/
@@ -282,7 +282,7 @@ instance : IsOpenImmersion (chartImmersion L hL s hU) := by
 
 /-- The chart sends the prime of `Γ_*(X, L)₍s₎` under `𝔭` to the point under `𝔭`. -/
 theorem chartImmersion_apply :
-    chartImmersion L hL s hU ⟨baseIdeal (grading L) p.asIdeal hp, inferInstance⟩ =
+    chartImmersion L hL s hU ⟨baseIdeal (AmpleFiniteAvoidance.grading L) p.asIdeal hp, inferInstance⟩ =
       conePoint L hL s hU p hp := rfl
 
 /-- The chart composed with the structure map `X → Spec k` is the structure map of
@@ -293,7 +293,7 @@ theorem chartImmersion_comp :
   let := awayAlgebra L s k π
   refine ext_of_isAffine ?_
   rw [← cancel_epi (Scheme.ΓSpecIso (.of k)).inv,
-    ← cancel_mono (Scheme.ΓSpecIso (.of (HomogeneousLocalization.Away (grading L)
+    ← cancel_mono (Scheme.ΓSpecIso (.of (HomogeneousLocalization.Away (AmpleFiniteAvoidance.grading L)
       (sectionElt L s)))).hom, Category.assoc, Category.assoc, Scheme.ΓSpecIso_naturality,
     Iso.inv_hom_id_assoc]
   unfold chartImmersion
@@ -320,21 +320,21 @@ residue field of the prime of the base under `𝔭`. -/
 theorem dimClosureAt_conePoint [LocallyOfFiniteType π] :
     letI := awayAlgebra L s k π
     Stacks.Algebraization.dimClosureAt X (conePoint L hL s hU p hp) =
-      (Cardinal.toENat (Algebra.trdeg k (baseIdeal (grading L) p.asIdeal hp).ResidueField) :
+      (Cardinal.toENat (Algebra.trdeg k (baseIdeal (AmpleFiniteAvoidance.grading L) p.asIdeal hp).ResidueField) :
         WithBot ℕ∞) := by
   let := awayAlgebra L s k π
   unfold Stacks.Algebraization.dimClosureAt
-  rw [topologicalKrullDim_closure_singleton_eq_trdeg k X π]
+  rw [AlgebraicGeometry.topologicalKrullDim_closure_singleton_eq_trdeg k X π]
   have h1 := Stacks.CurveProjectiveCompletion.trdeg_residueField_of_isOpenImmersion k
     (chartImmersion L hL s hU)
     (Spec.map (CommRingCat.ofHom (algebraMap k _))) π (chartImmersion_comp L hL s hU k π)
-    (⟨baseIdeal (grading L) p.asIdeal hp, inferInstance⟩ :
-      Spec (.of (HomogeneousLocalization.Away (grading L) (sectionElt L s))))
+    (⟨baseIdeal (AmpleFiniteAvoidance.grading L) p.asIdeal hp, inferInstance⟩ :
+      Spec (.of (HomogeneousLocalization.Away (AmpleFiniteAvoidance.grading L) (sectionElt L s))))
   rw [chartImmersion_apply] at h1
-  rw [← h1, trdeg_spec_residueField k
-    (HomogeneousLocalization.Away (grading L) (sectionElt L s))
-    (⟨baseIdeal (grading L) p.asIdeal hp, inferInstance⟩ :
-      Spec (.of (HomogeneousLocalization.Away (grading L) (sectionElt L s))))]
+  rw [← h1, AlgebraicGeometry.trdeg_spec_residueField k
+    (HomogeneousLocalization.Away (AmpleFiniteAvoidance.grading L) (sectionElt L s))
+    (⟨baseIdeal (AmpleFiniteAvoidance.grading L) p.asIdeal hp, inferInstance⟩ :
+      Spec (.of (HomogeneousLocalization.Away (AmpleFiniteAvoidance.grading L) (sectionElt L s))))]
 
 /-- The `k`-algebra structure on the section ring through the global functions. -/
 abbrev sectionRingAlgebra : Algebra k (sectionRing L) :=
@@ -344,7 +344,7 @@ abbrev sectionRingAlgebra : Algebra k (sectionRing L) :=
 theorem awayDegreeZeroToAtPrime_algebraMap (a : k) :
     letI := awayAlgebra L s k π
     letI := sectionRingAlgebra L k π
-    awayDegreeZeroToAtPrime (grading L) p.asIdeal hp (algebraMap k _ a) =
+    awayDegreeZeroToAtPrime (AmpleFiniteAvoidance.grading L) p.asIdeal hp (algebraMap k _ a) =
       algebraMap k (Localization.AtPrime p.asIdeal) a := by
   let := awayAlgebra L s k π
   let := sectionRingAlgebra L k π
@@ -358,10 +358,10 @@ end Field
 /-- **The point under `𝔭` is off the zero scheme of `s`**: it lies in `X_s`, over which the ideal
 of `Z(s)` is the unit ideal. -/
 theorem conePoint_notMem_support :
-    conePoint L hL s hU p hp ∉ ((zeroScheme X L s).support : Set X) := by
+    conePoint L hL s hU p hp ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) := by
   intro hmem
   have hx := conePoint_mem L hL s hU p hp
-  have h := (Scheme.IdealSheafData.mem_supportSet_iff_of_mem (I := zeroScheme X L s)
+  have h := (Scheme.IdealSheafData.mem_supportSet_iff_of_mem (I := AlgebraicGeometry.zeroScheme X L s)
     (U := ⟨nvOpen L (degreeOneSection L s), hU⟩) hx).1 hmem
   have hideal := Stacks.SectionRingChartTower.zeroScheme_pow_ideal_chart L hL s (le_refl 1)
     (degreeOneSection L s) hU 1
@@ -382,7 +382,7 @@ variable (k : Type u) [Field k] (π : X ⟶ Spec (.of k))
 /-- **A prime of the section ring containing the irrelevant ideal is maximal**, for `X` proper
 over `k`: the quotient is generated by the image of `Γ(X, 𝒪_X)`, which is integral over `k`. -/
 theorem isMaximal_of_irrelevant_le [UniversallyClosed π] (q : Ideal (sectionRing L)) [q.IsPrime]
-    (hq : (HomogeneousIdeal.irrelevant (grading L)).toIdeal ≤ q) : q.IsMaximal := by
+    (hq : (HomogeneousIdeal.irrelevant (AmpleFiniteAvoidance.grading L)).toIdeal ≤ q) : q.IsMaximal := by
   let := sectionRingAlgebra L k π
   let : Algebra k Γ(X, ⊤) := (specAlgebraRingHom k π).toAlgebra
   have hint : (specAlgebraRingHom k π).IsIntegral := by
@@ -403,7 +403,7 @@ theorem isMaximal_of_irrelevant_le [UniversallyClosed π] (q : Ideal (sectionRin
     have heq : Ideal.Quotient.mk q a = ψ (Stacks.SectionRingGeometric.unitScalarAddEquiv X (a 0)) :=
       Ideal.Quotient.eq.2 hmem
     rw [heq]
-    exact (show IsIntegral k _ from hint _).map ψ⟩
+    exact (show _root_.IsIntegral k _ from hint _).map ψ⟩
   exact Ideal.Quotient.maximal_of_isField q
     (isField_of_isIntegral_of_isField' (R := k) (Field.toIsField k))
 
@@ -439,13 +439,13 @@ include hL hU hp in
 /-- **The Faltings bound on the cone over `X_s`.** If `depth(𝓕_x) + dim({x}‾) > σ` at every `x`
 off the zero scheme of `s`, then `depth(M_𝔭) + dim((A/𝔭)_𝔮) > σ + 1` for every prime `𝔭 ∌ f` of the
 section ring and every prime `𝔮 ⊇ 𝔭` containing the irrelevant ideal. -/
-theorem depthAddRelativeDim_gt [IsProper π] (F : X.Modules) [F.IsCoherent] (σ : ℕ)
-    (hdepth : ∀ x : X, x ∉ ((zeroScheme X L s).support : Set X) →
+theorem depthAddRelativeDim_gt [IsProper π] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (σ : ℕ)
+    (hdepth : ∀ x : X, x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) →
       Stacks.Algebraization.enatToEInt (Stacks.Algebraization.sheafDepthAt F x) +
         Stacks.Algebraization.krullDimToEInt (Stacks.Algebraization.dimClosureAt X x) >
           ((σ : ℤ) : EInt))
     (q : PrimeSpectrum (sectionRing L))
-    (hq : (HomogeneousIdeal.irrelevant (grading L)).toIdeal ≤ q.asIdeal)
+    (hq : (HomogeneousIdeal.irrelevant (AmpleFiniteAvoidance.grading L)).toIdeal ≤ q.asIdeal)
     (hpq : p.asIdeal ≤ q.asIdeal) :
     Stacks.Algebraization.depthAddRelativeDim (sectionRing L) (twistModule F L) p q >
       (((σ + 1 : ℕ) : ℤ) : EInt) := by
@@ -460,7 +460,7 @@ theorem depthAddRelativeDim_gt [IsProper π] (F : X.Modules) [F.IsCoherent] (σ 
   have hqmax : q.asIdeal.IsMaximal := isMaximal_of_irrelevant_le L k π q.asIdeal hq
   have hx := hdepth _ (conePoint_notMem_support L hL s hU p hp)
   rw [dimClosureAt_conePoint L hL s hU p hp k π, Stacks.Algebraization.krullDimToEInt_coe] at hx
-  have hkey := Stacks.GradedLocalization.toENat_trdeg_add_one_le (grading L) p.asIdeal hp
+  have hkey := Stacks.GradedLocalization.toENat_trdeg_add_one_le (AmpleFiniteAvoidance.grading L) p.asIdeal hp
     (sectionElt_mem L s) k (awayDegreeZeroToAtPrime_algebraMap L s p hp k π)
   unfold Stacks.Algebraization.depthAddRelativeDim
   rw [localizedDepth_eq_sheafDepthAt_add L hL s hU p hp F,
@@ -468,11 +468,11 @@ theorem depthAddRelativeDim_gt [IsProper π] (F : X.Modules) [F.IsCoherent] (σ 
     Stacks.Algebraization.krullDimToEInt_coe]
   rw [← enatToEInt_add, gt_iff_lt, natCast_lt_enatToEInt_iff] at hx ⊢
   set d := Stacks.Algebraization.sheafDepthAt F (conePoint L hL s hU p hp)
-  set q0 := Cardinal.toENat (Algebra.trdeg k (baseIdeal (grading L) p.asIdeal hp).ResidueField)
+  set q0 := Cardinal.toENat (Algebra.trdeg k (baseIdeal (AmpleFiniteAvoidance.grading L) p.asIdeal hp).ResidueField)
   set e := Module.depth (Localization.AtPrime p.asIdeal)
     (maximalIdeal (Localization.AtPrime p.asIdeal))
-    (Localization.AtPrime p.asIdeal ⧸ (baseIdeal (grading L) p.asIdeal hp).map
-      (awayDegreeZeroToAtPrime (grading L) p.asIdeal hp) •
+    (Localization.AtPrime p.asIdeal ⧸ (baseIdeal (AmpleFiniteAvoidance.grading L) p.asIdeal hp).map
+      (awayDegreeZeroToAtPrime (AmpleFiniteAvoidance.grading L) p.asIdeal hp) •
         (⊤ : Submodule (Localization.AtPrime p.asIdeal) (Localization.AtPrime p.asIdeal)))
   set t := Cardinal.toENat (Algebra.trdeg k p.asIdeal.ResidueField)
   have h1 : ((σ : ℕ∞) + 1) + 1 ≤ d + (q0 + 1) := by
@@ -504,10 +504,10 @@ their nonvanishing opens cover `X`. -/
 theorem exists_charts [IsNoetherianRing (sectionRing L)] :
     ∃ (r : ℕ) (d : Fin r → ℕ) (α : ∀ i, powSections L (d i)), (∀ i, 0 < d i) ∧
       Ideal.span (Set.range (Stacks.SectionRingChartCech.gen L α)) =
-        (HomogeneousIdeal.irrelevant (grading L)).toIdeal ∧
+        (HomogeneousIdeal.irrelevant (AmpleFiniteAvoidance.grading L)).toIdeal ∧
       ⨆ i, nvOpen L (α i) = ⊤ := by
   classical
-  obtain ⟨r, g, c, hg, hspan⟩ := Stacks.GradedLocalization.exists_fin_homogeneous_span (grading L)
+  obtain ⟨r, g, c, hg, hspan⟩ := Stacks.GradedLocalization.exists_fin_homogeneous_span (AmpleFiniteAvoidance.grading L)
     (HomogeneousIdeal.isHomogeneous _) (IsNoetherian.noetherian _)
   let d : Fin r → ℕ := fun i => if c i = 0 then 1 else c i
   let α : ∀ i, powSections L (d i) := fun i => (g i : sectionRing L) (d i)
@@ -515,10 +515,10 @@ theorem exists_charts [IsNoetherianRing (sectionRing L)] :
     intro i
     change DirectSum.of (powSections L) (d i) ((g i) (d i)) = g i
     by_cases hc : c i = 0
-    · have hgi : g i ∈ (HomogeneousIdeal.irrelevant (grading L)).toIdeal := by
+    · have hgi : g i ∈ (HomogeneousIdeal.irrelevant (AmpleFiniteAvoidance.grading L)).toIdeal := by
         rw [← hspan]
         exact Ideal.subset_span ⟨i, rfl⟩
-      have h0 : g i ∈ grading L 0 := hc ▸ hg i
+      have h0 : g i ∈ AmpleFiniteAvoidance.grading L 0 := hc ▸ hg i
       obtain ⟨a, ha⟩ := (Stacks.ExternalGrading.mem_summand_iff).1 h0
       have hz : g i = 0 := by
         rw [HomogeneousIdeal.mem_iff,
@@ -543,14 +543,14 @@ theorem exists_charts [IsNoetherianRing (sectionRing L)] :
     · simp only [d, ite_eq_right hc]
       exact Nat.pos_of_ne_zero hc
   have hspan' : Ideal.span (Set.range (Stacks.SectionRingChartCech.gen L α)) =
-      (HomogeneousIdeal.irrelevant (grading L)).toIdeal := by
+      (HomogeneousIdeal.irrelevant (AmpleFiniteAvoidance.grading L)).toIdeal := by
     rw [← hspan]
     exact congrArg (fun g' => Ideal.span (Set.range g')) (funext hgen)
   refine ⟨r, d, α, hpos, hspan', top_le_iff.1 fun x _ => ?_⟩
   rw [TopologicalSpace.Opens.mem_iSup]
   obtain ⟨e, b, he, hxb, -⟩ := Stacks.SectionExtension.exists_pos_affine_nvOpen L hL x
   have hy : Stacks.SectionRingProjMorphism.projHomOfIsAmple L hL x ∈
-      Proj.basicOpen (grading L) (DirectSum.of (powSections L) e b) := by
+      Proj.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) e b) := by
     rwa [← Stacks.SectionRingProjMorphism.projHomOfIsAmple_preimage_projBasicOpen L hL b he] at hxb
   by_contra hall
   push Not at hall
@@ -562,7 +562,7 @@ theorem exists_charts [IsNoetherianRing (sectionRing L)] :
       (hpos i)] at hxi
     change ¬ (_ ∈ Proj.basicOpen _ _) at hxi
     rwa [Proj.mem_basicOpen, not_not] at hxi
-  have hle : (HomogeneousIdeal.irrelevant (grading L)).toIdeal ≤
+  have hle : (HomogeneousIdeal.irrelevant (AmpleFiniteAvoidance.grading L)).toIdeal ≤
       (Stacks.SectionRingProjMorphism.projHomOfIsAmple L hL x).asHomogeneousIdeal.toIdeal := by
     rw [← hspan', Ideal.span_le]
     rintro _ ⟨i, rfl⟩
@@ -581,7 +581,7 @@ theorem isAffineOpen_nvOpen [IsProper π] {e : ℕ} (β : powSections L e) (he :
     IsAffineOpen (nvOpen L β) := by
   have := Stacks.SectionRingProjIso.isIso_projHomOfIsAmple_of_isProper L hL π
   rw [← Stacks.SectionRingProjMorphism.projHomOfIsAmple_preimage_projBasicOpen L hL β he]
-  exact (Proj.isAffineOpen_basicOpen (grading L) _ (Stacks.ExternalGrading.of_mem_summand e β)
+  exact (Proj.isAffineOpen_basicOpen (AmpleFiniteAvoidance.grading L) _ (Stacks.ExternalGrading.of_mem_summand e β)
     he).preimage _
 
 end Proper

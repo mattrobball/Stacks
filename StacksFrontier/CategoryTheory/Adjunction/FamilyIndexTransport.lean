@@ -45,6 +45,7 @@ instantiate that;
 `StacksFrontier/Algebra/Category/ModuleCat/Sheaf/RingedToposModulesHomEq.lean` is such a statement.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -52,6 +53,7 @@ open CategoryTheory
 universe w v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] {T : Type w}
   {L : T → C ⥤ D} {R : T → D ⥤ C}
@@ -96,3 +98,4 @@ theorem homEquiv_eqToIso_inv_app_comp_of_eq (A : (t : T) → L t ⊣ R t) {t t' 
 end CategoryTheory.Adjunction
 
 end
+end Stacks

@@ -78,13 +78,14 @@ nothing, the two sides being natural in that object.
 * [Stacks Project, Lemma 36.5.1 (Tag 0D5S)](https://stacks.math.columbia.edu/tag/0D5S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (isPerfect_derivedPullback)
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (isPerfect_derivedPullback)
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -288,3 +289,4 @@ theorem perfectTransitionComp_coherence {i j k l : I} (h : i ≤ j) (h' : j ≤ 
 end AlgebraicGeometry.DescentSituation
 
 end
+end Stacks

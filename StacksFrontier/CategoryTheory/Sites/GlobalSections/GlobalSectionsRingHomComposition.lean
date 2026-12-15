@@ -32,7 +32,7 @@ underlying natural transformation `τ₀` of direct images of sheaves of sets,
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
-open AlgebraicGeometry (RingedSite)
+open _root_.Stacks.AlgebraicGeometry (RingedSite)
 open Stacks.Sheaves.RingedToposModules
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
@@ -45,7 +45,7 @@ namespace CategoryTheory.Functor.CorepresentableBy
 morphism out of `A'` with it and reading the result through `e` is reading the morphism through
 `e'`. -/
 @[ega "0 8.1.11" "partial"]
-theorem homEquiv_uniqueUpToIso_hom_comp {C : Type u} [Category.{v} C] {F : C ⥤ Type v}
+theorem _root_.Stacks.CategoryTheory.Functor.CorepresentableBy.homEquiv_uniqueUpToIso_hom_comp {C : Type u} [Category.{v} C] {F : C ⥤ Type v}
     {A A' : C} (e : F.CorepresentableBy A) (e' : F.CorepresentableBy A')
     {Z : C} (h : A' ⟶ Z) :
     e.homEquiv ((e.uniqueUpToIso e').hom ≫ h) = e'.homEquiv h := by
@@ -75,12 +75,12 @@ section through the adjunction `f^* ⊣ f_*`. -/
 theorem pullbackModulesObjUnitIso_hom_comp (N : SheafOfModules.{w} (ringSheaf X.O))
     (h : (f.pullbackModules).obj (SheafOfModules.unit (ringSheaf Y.O)) ⟶ N) :
     (pullbackModulesObjUnitIso f).hom ≫ h =
-      (unitTerminalHomEquiv (ringSheaf X.O) N).symm
+      (CategoryTheory.Sheaf.unitTerminalHomEquiv (ringSheaf X.O) N).symm
         (pushforwardModulesUnitHomEquiv f N
           ((pullbackAdjPushforwardModules f).homEquiv _ N h)) :=
-  (Functor.CorepresentableBy.coyoneda
-    (Opposite.op (SheafOfModules.unit (ringSheaf X.O)))).homEquiv_uniqueUpToIso_hom_comp
-      (pullbackModulesObjUnitCorepresentableBy f) h
+  (CategoryTheory.Functor.CorepresentableBy.homEquiv_uniqueUpToIso_hom_comp (Functor.CorepresentableBy.coyoneda
+    (Opposite.op (SheafOfModules.unit (ringSheaf X.O))))
+      (pullbackModulesObjUnitCorepresentableBy f) h)
 
 /-- Reading morphisms out of the free module of rank one as global sections of the underlying
 sheaf of sets, the bijection `Stacks.Cohomology.SiteModules.pushforwardUnitHomEquiv` becomes
@@ -88,7 +88,7 @@ sheaf of sets, the bijection `Stacks.Cohomology.SiteModules.pushforwardUnitHomEq
 theorem unitTerminalHomEquiv_pushforwardUnitHomEquiv
     (N : SheafOfModules.{w} (ringSheaf X.O))
     (b : SheafOfModules.unit (ringSheaf Y.O) ⟶ (pushforwardModules f).obj N) :
-    unitTerminalHomEquiv (ringSheaf X.O) N (pushforwardUnitHomEquiv f N b) =
+    CategoryTheory.Sheaf.unitTerminalHomEquiv (ringSheaf X.O) N (pushforwardUnitHomEquiv f N b) =
       pushforwardModulesUnitHomEquiv f N b := by
   rw [pushforwardUnitHomEquiv_apply, pullbackModulesObjUnitIso_hom_comp f N
     (((pullbackAdjPushforwardModules f).homEquiv _ N).symm b), Equiv.apply_symm_apply,
@@ -122,8 +122,8 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   (τ₀ : φ.toToposHom.pushforward ⋙ ψ.toToposHom.pushforward ⟶ χ.toToposHom.pushforward)
   (τ : pushforwardModules φ ⋙ pushforwardModules ψ ⟶ pushforwardModules χ)
   (hτ : ∀ N : SheafOfModules.{w} (ringSheaf X.O),
-    (Sheaf.moduleSheafFunctor (ringSheaf Z.O)).map (τ.app N) =
-      τ₀.app (Sheaf.moduleSheaf (ringSheaf X.O) N))
+    (CategoryTheory.Sheaf.moduleSheafFunctor (ringSheaf Z.O)).map (τ.app N) =
+      τ₀.app (CategoryTheory.Sheaf.moduleSheaf (ringSheaf X.O) N))
 
 include hτ
 
@@ -135,27 +135,27 @@ theorem pushforwardUnitHomEquiv_natTrans (N : SheafOfModules.{w} (ringSheaf X.O)
     pushforwardUnitHomEquiv χ N (b ≫ τ.app N) =
       pushforwardUnitHomEquiv φ N
         (pushforwardUnitHomEquiv ψ ((pushforwardModules φ).obj N) b) := by
-  refine (unitTerminalHomEquiv (ringSheaf X.O) N).injective ?_
+  refine (CategoryTheory.Sheaf.unitTerminalHomEquiv (ringSheaf X.O) N).injective ?_
   rw [unitTerminalHomEquiv_pushforwardUnitHomEquiv,
     unitTerminalHomEquiv_pushforwardUnitHomEquiv]
   have hL : pushforwardModulesUnitHomEquiv χ N (b ≫ τ.app N) =
-      χ.toToposHom.pushforwardTerminalHomEquiv (Sheaf.moduleSheaf (ringSheaf X.O) N)
-        (unitTerminalHomEquiv (ringSheaf Z.O) ((pushforwardModules χ).obj N)
+      χ.toToposHom.pushforwardTerminalHomEquiv (CategoryTheory.Sheaf.moduleSheaf (ringSheaf X.O) N)
+        (CategoryTheory.Sheaf.unitTerminalHomEquiv (ringSheaf Z.O) ((pushforwardModules χ).obj N)
           (b ≫ τ.app N)) := rfl
   have hR : pushforwardModulesUnitHomEquiv φ N
         (pushforwardUnitHomEquiv ψ ((pushforwardModules φ).obj N) b) =
-      φ.toToposHom.pushforwardTerminalHomEquiv (Sheaf.moduleSheaf (ringSheaf X.O) N)
-        (unitTerminalHomEquiv (ringSheaf Y.O) ((pushforwardModules φ).obj N)
+      φ.toToposHom.pushforwardTerminalHomEquiv (CategoryTheory.Sheaf.moduleSheaf (ringSheaf X.O) N)
+        (CategoryTheory.Sheaf.unitTerminalHomEquiv (ringSheaf Y.O) ((pushforwardModules φ).obj N)
           (pushforwardUnitHomEquiv ψ ((pushforwardModules φ).obj N) b)) := rfl
   rw [hL, hR, unitTerminalHomEquiv_pushforwardUnitHomEquiv]
   have hI : pushforwardModulesUnitHomEquiv ψ ((pushforwardModules φ).obj N) b =
       ψ.toToposHom.pushforwardTerminalHomEquiv
-          (Sheaf.moduleSheaf (ringSheaf Y.O) ((pushforwardModules φ).obj N))
-        (unitTerminalHomEquiv (ringSheaf Z.O)
+          (CategoryTheory.Sheaf.moduleSheaf (ringSheaf Y.O) ((pushforwardModules φ).obj N))
+        (CategoryTheory.Sheaf.unitTerminalHomEquiv (ringSheaf Z.O)
           ((pushforwardModules ψ).obj ((pushforwardModules φ).obj N)) b) := rfl
-  rw [hI, unitTerminalHomEquiv_comp, hτ N]
+  rw [hI, CategoryTheory.Sheaf.unitTerminalHomEquiv_comp, hτ N]
   exact MorphismOfTopoi.pushforwardTerminalHomEquiv_natTrans φ.toToposHom ψ.toToposHom
-    χ.toToposHom τ₀ (Sheaf.moduleSheaf (ringSheaf X.O) N) _
+    χ.toToposHom τ₀ (CategoryTheory.Sheaf.moduleSheaf (ringSheaf X.O) N) _
 
 /-- The canonical morphisms `1_{O_D} ⟶ f_*1_{O_C}` of
 `Stacks.Cohomology.SiteModules.pushforwardUnitSection` are compatible with a composite: the one

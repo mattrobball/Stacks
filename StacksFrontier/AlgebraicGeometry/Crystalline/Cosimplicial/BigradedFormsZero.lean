@@ -43,6 +43,7 @@ statement of a tag.
 * [Stacks Project, Equation 60.17.3, Tag 07JF](https://stacks.math.columbia.edu/tag/07JF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -52,7 +53,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory DividedPowers
+open _root_.CategoryTheory _root_.DividedPowers
 
 universe u v w
 
@@ -75,8 +76,8 @@ bigraded family `Ω^a_{D(b)}` is the cosimplicial ring `D(*)` and nothing else. 
 public theorem formsZeroEquiv_formsMap_of {m n : SimplexCategory} (phi : m ⟶ n)
     (omega : dividedPowerDifferentialForms (A := A) (E.dividedPowers m.len) 0) :
     E.formsZeroEquiv p n.len (E.formsMap p phi 0
-        (AdicCompletion.of (pAdicIdeal (A := E.carrier m.len) p) _ omega)) =
-      AdicCompletion.of (pAdicIdeal (A := E.carrier n.len) p) _
+        (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.carrier m.len) p) _ omega)) =
+      AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.carrier n.len) p) _
         (E.map phi (exteriorPower.zeroEquiv (E.carrier m.len)
           (dividedPowerDifferentials (A := A) (E.dividedPowers m.len)) omega)) :=
   completedDividedPowerFormsZeroEquiv_completedMap_of p A (E.dividedPowers m.len)
@@ -105,8 +106,8 @@ public theorem envelopeFormsZeroEquiv_formsMap_of {m n : SimplexCategory} (phi :
       ((envelopeDPAlgebra s f).dividedPowers m.len) 0) :
     envelopeFormsZeroEquiv s f n.len (envelopeFormsMap s f phi 0
         (AdicCompletion.of
-          (pAdicIdeal (A := (envelopeDPAlgebra s f).carrier m.len) s.p) _ omega)) =
-      AdicCompletion.of (pAdicIdeal (A := (envelopeDPAlgebra s f).carrier n.len) s.p) _
+          (DividedPowers.pAdicIdeal (A := (envelopeDPAlgebra s f).carrier m.len) s.p) _ omega)) =
+      AdicCompletion.of (DividedPowers.pAdicIdeal (A := (envelopeDPAlgebra s f).carrier n.len) s.p) _
         ((envelopeDPAlgebra s f).map phi
           (exteriorPower.zeroEquiv ((envelopeDPAlgebra s f).carrier m.len)
             (dividedPowerDifferentials (A := (s.A : Type u))
@@ -118,3 +119,4 @@ end Envelope
 end Crystalline
 
 end
+end Stacks

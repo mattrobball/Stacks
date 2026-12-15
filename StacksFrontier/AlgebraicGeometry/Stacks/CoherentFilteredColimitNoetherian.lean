@@ -74,26 +74,28 @@ This file also checks these assumptions (the last paragraph of the source's proo
 * [Stacks Project, Tag 0GPS](https://stacks.math.columbia.edu/tag/0GPS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w w'
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 namespace SelfIntersection
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {𝒰 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+variable {𝒰 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 variable {F : 𝒰 ⟶ 𝒳}
 variable {U R : AlgebraicSpaces B S hS}
 variable
   (eU : StacksRepresentableCFG.EquivalenceOver
-    𝒰.val.p (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    𝒰.val.p (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
   (eR : StacksRepresentableCFG.EquivalenceOver
     (relation B S hS 𝒰 𝒳 F.hom).val.p
-    (presheafOfCategories (R.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p)
 
 /-- **The source projection of the groupoid of a presentation has every relative property of the
 presentation** (Stacks 04XC read at the leg exchange of the canonical 2-fibre product square),
@@ -108,16 +110,16 @@ theorem prop_selfIntersectionPresentation_source
     P (selfIntersectionPresentation eU eR h𝒳).groupoid.source :=
   (hasRelativeProperty_iff_forall_space_baseChange.{u, u} B S hS P F hF).mp
     hP 𝒰 ⟨U.obj, U.property, ⟨eU⟩⟩ F
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} F F).swap
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} F F))
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} F F).swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} F F))
     R.obj U.obj R.property U.property eR eU
 
 end SelfIntersection
 
 open SelfIntersection
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- **The site contains the terminal scheme**: it is isomorphic to `Spec(ULift ℤ)`, which lies in
@@ -147,7 +149,7 @@ theorem exists_flatPresentation_isNoetherian (h𝒳 : IsNoetherianStack.{u, w, w
   -- an affine scheme `U` with a surjective smooth 1-morphism to `𝒳` (Stacks 04YC)
   obtain ⟨U, hU, g, hgSurj, hgSmooth⟩ :=
     (isQuasiCompactStack_iff_hasAffineSmoothPresentation.{u, w} B S hS 𝒳).1 h𝒳.1
-  let _ : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  let _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
   let F := yoneda.obj U
   have hF : IsAlgebraicSpace B S hS F := isAlgebraicSpace_yoneda B S hS U
   -- read as a 1-morphism from the algebraic space `U`
@@ -188,11 +190,11 @@ theorem exists_flatPresentation_isNoetherian (h𝒳 : IsNoetherianStack.{u, w, w
   -- `U` is Noetherian
   have hUaff : Space.IsAffineSpace B S hS F := ⟨U, hU, ⟨Iso.refl _⟩⟩
   have hFqc : Space.IsQuasiCompactSpace B S hS F := hUaff.isQuasiCompactSpace
-  let : ObjectProperty.IsLocal (fun T : Scheme.{u} => IsLocallyNoetherian T)
-      (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})) :=
+  let : ObjectProperty.IsLocal (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     ObjectProperty.IsLocal.of_le Scheme.smoothPrecoverage_le_fppfPrecoverage
   have hFnoeth : Space.HasEtaleLocalProperty B S hS F
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     (exists_space_atlas_iff_forall_space.{u, w} B S hS _ 𝒳).1
       ((exists_scheme_atlas_iff_exists_space_atlas.{u, w} B S hS _ 𝒳).1 h𝒳.2.2) F hF f hsmooth
   have hUnoeth : Space.IsNoetherian B S hS hZ F :=
@@ -361,3 +363,4 @@ theorem ind_coherentQuasicoherent (h𝒳 : IsNoetherianStack.{u, w, w'} B S hS �
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

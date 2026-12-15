@@ -43,9 +43,10 @@ derived coextension of scalars of [Stacks, Tag 0A70].
 * [Stacks Project, Tag 0BZI](https://stacks.math.columbia.edu/tag/0BZI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -144,3 +145,4 @@ theorem nonempty_polynomialPresentation (f : R →+* A) (hf : f.FiniteType) :
 end Dualizing
 
 end
+end Stacks

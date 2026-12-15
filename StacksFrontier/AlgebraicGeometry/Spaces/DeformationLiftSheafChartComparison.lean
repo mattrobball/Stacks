@@ -51,13 +51,15 @@ algebraic space; the two agree with the morphism into `Y'` taken to be
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- An equation between the two legs of one cartesian square holds on the corner of any other
 cartesian square over the same cospan. -/
@@ -68,7 +70,7 @@ private theorem comp_eq_comp_of_isPullback {𝒞 : Type*} [Category 𝒞] {P P' 
     u' ≫ r = v' ≫ s := by
   rw [← h.lift_fst u' v' h'.w, Category.assoc, hrs, ← Category.assoc, h.lift_snd]
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
   {X' Y' T : AlgebraicSpaces C S hS} {G : Subfunctor X'.obj} {H : Subfunctor Y'.obj}
   (hG : IsThickening C S hS X' G) (hH : IsThickening C S hS Y' H)
   (pX' : X' ⟶ T) (pY' : Y' ⟶ T)
@@ -87,7 +89,7 @@ theorem isLiftOver_comparisonFunctor_iff_isChartLift (U' : SmallEtale C S hS X'.
   have hsq1 := AlgebraicSpaces.isPullback_hom C S hS
     ((spacesBaseChange C S hS (IsThickening.inclusion C S hS hG)).isPullback
       ((comparisonFunctor C S hS X').obj U'))
-  have hsq2 := (Subfunctor.isPullback_preimage U'.obj.hom G).flip
+  have hsq2 := (CategoryTheory.Subfunctor.isPullback_preimage U'.obj.hom G).flip
   refine Iff.trans ?_ (isChartLift_iff_restrict C S hS pX' pY' (X := G)
     (a ≫ IsThickening.inclusion C S hS hH).hom U' a'.hom).symm
   constructor
@@ -124,3 +126,4 @@ theorem existsUnique_hom_of_isLiftOver_family
 end AlgebraicGeometry.Space
 
 end
+end Stacks

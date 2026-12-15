@@ -60,6 +60,7 @@ preserves limits, `CategoryTheory.Over.pullback f` is a right adjoint, and
 * [Stacks Project, Tag 00FV](https://stacks.math.columbia.edu/tag/00FV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -67,6 +68,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe u
 
 namespace AlgebraicGeometry.FieldExtensionDescent
+open scoped _root_.AlgebraicGeometry
 
 /-- The finitely generated `k`-subalgebras of a field extension `K/k`, ordered by inclusion. These
 are exactly the `k`-subalgebras of finite type, by `Subalgebra.fg_iff_finiteType`. -/
@@ -164,42 +166,42 @@ public noncomputable def isColimitSubalgebraCocone : IsColimit (subalgebraCocone
 
 /-- The cofiltered diagram of the spectra of the finitely generated `k`-subalgebras of `K`, as
 schemes over `Spec k`. -/
-public noncomputable def specDiagram : (FGSubalgebra k K)ᵒᵖ ⥤ Over (Spec (.of k)) :=
-  (subalgebraDiagram k K).op ⋙ algSpec (CommRingCat.of k)
+public noncomputable def specDiagram : (FGSubalgebra k K)ᵒᵖ ⥤ Over (AlgebraicGeometry.Spec (.of k)) :=
+  (subalgebraDiagram k K).op ⋙ AlgebraicGeometry.algSpec (CommRingCat.of k)
 
 /-- `Spec K` is the limit of the spectra of the finitely generated `k`-subalgebras of `K`, over
 `Spec k`. -/
 public noncomputable def specLimitCone : LimitCone (specDiagram k K) where
-  cone := (algSpec (CommRingCat.of k)).mapCone (subalgebraCocone k K).op
+  cone := (AlgebraicGeometry.algSpec (CommRingCat.of k)).mapCone (subalgebraCocone k K).op
   isLimit :=
-    haveI : PreservesLimitsOfSize.{u, u} (algSpec (CommRingCat.of k)) :=
-      preservesLimitsOfSize_algSpec
+    haveI : PreservesLimitsOfSize.{u, u} (AlgebraicGeometry.algSpec (CommRingCat.of k)) :=
+      AlgebraicGeometry.preservesLimitsOfSize_algSpec
     isLimitOfPreserves _ (isColimitSubalgebraCocone k K).op
 
 /-- The structure morphism of a stage of the spectral diagram is the morphism of spectra induced by
 the inclusion of the subalgebra. -/
 public theorem specDiagram_obj_hom (i : (FGSubalgebra k K)ᵒᵖ) :
     ((specDiagram k K).obj i).hom =
-      Spec.map (CommRingCat.ofHom (algebraMap k (i.unop : Subalgebra k K))) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (i.unop : Subalgebra k K))) :=
   rfl
 
 /-- The structure morphism of a stage of the spectral diagram is affine. -/
 public instance isAffineHom_specDiagram_hom (i : (FGSubalgebra k K)ᵒᵖ) :
-    IsAffineHom ((specDiagram k K).obj i).hom := by
-  change IsAffineHom (Spec.map _)
+    AlgebraicGeometry.IsAffineHom ((specDiagram k K).obj i).hom := by
+  change AlgebraicGeometry.IsAffineHom (AlgebraicGeometry.Spec.map _)
   infer_instance
 
 /-- The structure morphism of a stage of the spectral diagram is quasi-separated. -/
 public instance quasiSeparated_specDiagram_hom (i : (FGSubalgebra k K)ᵒᵖ) :
-    QuasiSeparated ((specDiagram k K).obj i).hom := by
-  change QuasiSeparated (Spec.map _)
+    AlgebraicGeometry.QuasiSeparated ((specDiagram k K).obj i).hom := by
+  change AlgebraicGeometry.QuasiSeparated (AlgebraicGeometry.Spec.map _)
   infer_instance
 
-variable {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The diagram of base changes `i ↦ X ×_{Spec k} Spec Aᵢ` of `X` to the finitely generated
 `k`-subalgebras of `K`. -/
-public noncomputable def baseChangeDiagram : (FGSubalgebra k K)ᵒᵖ ⥤ Scheme.{u} :=
+public noncomputable def baseChangeDiagram : (FGSubalgebra k K)ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} :=
   specDiagram k K ⋙ Over.pullback f ⋙ Over.forget X
 
 /-- `X_K` is the limit of the base changes of `X` to the finitely generated `k`-subalgebras of
@@ -211,7 +213,7 @@ public noncomputable def baseChangeLimitCone : LimitCone (baseChangeDiagram k K 
 /-- The apex of `baseChangeLimitCone` is, definitionally, the base change
 `pullback (Spec.map (algebraMap k K)) f` of `X` to `K`. -/
 public theorem baseChangeLimitCone_pt : (baseChangeLimitCone k K f).cone.pt =
-    pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) f :=
+    pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f :=
   rfl
 
 /-- A stage of the base-changed diagram is the fibre product of `X` with the spectrum of the
@@ -223,39 +225,39 @@ public theorem baseChangeDiagram_obj (i : (FGSubalgebra k K)ᵒᵖ) :
 
 /-- The transition morphisms of the base-changed diagram are affine. -/
 public instance isAffineHom_baseChangeDiagram_map {i j : (FGSubalgebra k K)ᵒᵖ} (g : i ⟶ j) :
-    IsAffineHom ((baseChangeDiagram k K f).map g) := by
-  refine MorphismProperty.overPullbackMap (P := @IsAffineHom) f ((specDiagram k K).map g) ?_
-  change IsAffineHom (Spec.map _)
+    AlgebraicGeometry.IsAffineHom ((baseChangeDiagram k K f).map g) := by
+  refine MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.IsAffineHom) f ((specDiagram k K).map g) ?_
+  change AlgebraicGeometry.IsAffineHom (AlgebraicGeometry.Spec.map _)
   infer_instance
 
 /-- Each stage of the base-changed diagram is affine over `X`. -/
 public instance isAffineHom_baseChangeStage (i : (FGSubalgebra k K)ᵒᵖ) :
-    IsAffineHom (pullback.snd ((specDiagram k K).obj i).hom f) :=
-  letI : MorphismProperty.IsStableUnderBaseChangeAlong (@IsAffineHom) f :=
-    ⟨fun sq H => isAffineHom_isStableUnderBaseChange.of_isPullback sq H⟩
+    AlgebraicGeometry.IsAffineHom (pullback.snd ((specDiagram k K).obj i).hom f) :=
+  letI : MorphismProperty.IsStableUnderBaseChangeAlong (@AlgebraicGeometry.IsAffineHom) f :=
+    ⟨fun sq H => AlgebraicGeometry.isAffineHom_isStableUnderBaseChange.of_isPullback sq H⟩
   MorphismProperty.pullback_snd _ _ inferInstance
 
 /-- Each stage of the base-changed diagram is quasi-separated over `X`. -/
 public instance quasiSeparated_baseChangeStage (i : (FGSubalgebra k K)ᵒᵖ) :
-    QuasiSeparated (pullback.snd ((specDiagram k K).obj i).hom f) :=
-  letI : MorphismProperty.IsStableUnderBaseChangeAlong (@QuasiSeparated) f :=
-    ⟨fun sq H => quasiSeparated_isStableUnderBaseChange.of_isPullback sq H⟩
+    AlgebraicGeometry.QuasiSeparated (pullback.snd ((specDiagram k K).obj i).hom f) :=
+  letI : MorphismProperty.IsStableUnderBaseChangeAlong (@AlgebraicGeometry.QuasiSeparated) f :=
+    ⟨fun sq H => AlgebraicGeometry.quasiSeparated_isStableUnderBaseChange.of_isPullback sq H⟩
   MorphismProperty.pullback_snd _ _ inferInstance
 
 /-- Each stage of the base-changed diagram has quasi-compact underlying space as soon as `X`
 does. -/
 public instance compactSpace_baseChangeDiagram_obj [CompactSpace X] (i : (FGSubalgebra k K)ᵒᵖ) :
     CompactSpace ((baseChangeDiagram k K f).obj i) :=
-  inferInstanceAs (CompactSpace (pullback ((specDiagram k K).obj i).hom f : Scheme.{u}))
+  inferInstanceAs (CompactSpace (pullback ((specDiagram k K).obj i).hom f : AlgebraicGeometry.Scheme.{u}))
 
 /-- Each stage of the base-changed diagram has quasi-separated underlying space as soon as `X`
 does. -/
 public instance quasiSeparatedSpace_baseChangeDiagram_obj [QuasiSeparatedSpace X]
     (i : (FGSubalgebra k K)ᵒᵖ) : QuasiSeparatedSpace ((baseChangeDiagram k K f).obj i) :=
-  letI : QuasiSeparatedSpace (pullback ((specDiagram k K).obj i).hom f : Scheme.{u}) :=
-    quasiSeparatedSpace_of_quasiSeparated (pullback.snd ((specDiagram k K).obj i).hom f)
+  letI : QuasiSeparatedSpace (pullback ((specDiagram k K).obj i).hom f : AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.snd ((specDiagram k K).obj i).hom f)
   inferInstanceAs
-    (QuasiSeparatedSpace (pullback ((specDiagram k K).obj i).hom f : Scheme.{u}))
+    (QuasiSeparatedSpace (pullback ((specDiagram k K).obj i).hom f : AlgebraicGeometry.Scheme.{u}))
 
 /-- A finitely generated `k`-subalgebra of `K` is of finite type over `k`. -/
 public instance finiteType_coe (i : FGSubalgebra k K) :
@@ -275,3 +277,4 @@ public theorem finite_quotient_of_isMaximal (i : FGSubalgebra k K)
 end AlgebraicGeometry.FieldExtensionDescent
 
 end
+end Stacks

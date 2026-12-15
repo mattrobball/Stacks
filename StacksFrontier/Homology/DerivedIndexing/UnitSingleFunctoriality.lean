@@ -97,7 +97,7 @@ theorem rightDerivedPlusUnitSingle_natTrans_app {F G : C ⥤ D} [F.Additive] [G.
         (rightDerivedFunctorPlusNatTrans τ).app
           ((DerivedCategory.Plus.singleFunctor C 0).obj X) :=
   Stacks.Cohomology.singleRightDerivedUnit_fac_app F G τ
-    (Functor.mapHomotopyCategoryPlusNatTrans τ) (rightDerivedFunctorPlusNatTrans τ) rfl
+    (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans τ) (rightDerivedFunctorPlusNatTrans τ) rfl
     (rightDerivedFunctorPlusNatTrans_app τ) X
 
 /-- **The canonical map `(Pℱ)[0] ⟶ RP(ℱ[0])` of a composite is the two canonical maps.** For

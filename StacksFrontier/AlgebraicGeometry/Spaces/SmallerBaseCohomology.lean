@@ -57,15 +57,17 @@ over `Spec k`: the alternating sum that `AlgebraicGeometry.Space.eulerCharacteri
 * [Stacks Project, Tag 0DN1](https://stacks.math.columbia.edu/tag/0DN1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (W S : Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (W S : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
   (h : B.obj hW ⟶ B.obj hS) (Y : AlgebraicSpaces B S hS) (φ : Y.obj ⟶ yoneda.obj (Over.mk h))
 
 /-! ### The space over the smaller base -/
@@ -80,7 +82,7 @@ def spaceOverSmallerBase : AlgebraicSpaces B W hW :=
 the counit of the equivalence of Stacks 04SG, read through the identification of its functor
 with the lower-shriek extension. -/
 def relocalizeSpaceOverSmallerBaseIso :
-    (OverShriek.relocalizePresheafFunctor h).obj (spaceOverSmallerBase B W S hW hS h Y φ).obj ≅
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj (spaceOverSmallerBase B W S hW hS h Y φ).obj ≅
       Y.obj :=
   ((smallerBasePresheafForgetIso B W S hW hS h).app
       (spaceOverSmallerBase B W S hW hS h Y φ).obj).symm ≪≫
@@ -91,7 +93,7 @@ def relocalizeSpaceOverSmallerBaseIso :
 morphism of the lower-shriek extension, which reads off the factorization through `W`. -/
 theorem relocalizeSpaceOverSmallerBaseIso_hom_comp :
     (relocalizeSpaceOverSmallerBaseIso B W S hW hS h Y φ).hom ≫ φ =
-      OverShriek.relocalizeToYoneda h (spaceOverSmallerBase B W S hW hS h Y φ).obj := by
+      CategoryTheory.OverShriek.relocalizeToYoneda h (spaceOverSmallerBase B W S hW hS h Y φ).obj := by
   have hw := Over.w ((ObjectProperty.ι _).map
       ((spacesOverSmallerBaseEquivalence B W S hW hS h).counitIso.hom.app ⟨Over.mk φ, Y.property⟩))
   rw [← relocalizeToYoneda_eq B W S hW hS h (spaceOverSmallerBase B W S hW hS h Y φ)]
@@ -119,7 +121,7 @@ instance smallerBaseSmallEtaleEquivalence_functor_isContinuous :
     (relocalizeSpaceOverSmallerBaseIso B W S hW hS h Y φ)
   Functor.isContinuous_comp _ _ _
     (SmallEtale.topology B S hS
-      ((OverShriek.relocalizePresheafFunctor h).obj (spaceOverSmallerBase B W S hW hS h Y φ).obj)) _
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj (spaceOverSmallerBase B W S hW hS h Y φ).obj)) _
 
 /-- The inverse of `AlgebraicGeometry.Space.smallerBaseSmallEtaleEquivalence` is continuous for
 the étale topologies on the small étale sites of `Y` and of `Y'`. -/
@@ -131,12 +133,12 @@ instance smallerBaseSmallEtaleEquivalence_inverse_isContinuous :
       (relocalizeSpaceOverSmallerBaseIso B W S hW hS h Y φ)).inverse.IsContinuous
       (SmallEtale.topology B S hS Y.obj)
       (SmallEtale.topology B S hS
-        ((OverShriek.relocalizePresheafFunctor h).obj
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj
           (spaceOverSmallerBase B W S hW hS h Y φ).obj)) :=
     Functor.isContinuous_iff_coverPreserving.2 (SmallEtale.congr_inverse_coverPreserving B S hS _)
   Functor.isContinuous_comp _ _ _
     (SmallEtale.topology B S hS
-      ((OverShriek.relocalizePresheafFunctor h).obj (spaceOverSmallerBase B W S hW hS h Y φ).obj)) _
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj (spaceOverSmallerBase B W S hW hS h Y φ).obj)) _
 
 /-- **The modules on `Y` and on `Y'` are the same**: transport along the equivalence of small
 étale sites `AlgebraicGeometry.Space.smallerBaseSmallEtaleEquivalence`, which carries the
@@ -215,7 +217,7 @@ def smallerBaseGlobalModuleCohomologyIso (M : Modules.{u, max (u + 1) m} B S hS 
 
 section Affine
 
-variable (A : Type u) [CommRing A] (hA : B.Contains (Spec (.of A))) (g : B.obj hA ⟶ B.obj hS)
+variable (A : Type u) [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (g : B.obj hA ⟶ B.obj hS)
   (φA : Y.obj ⟶ yoneda.obj (Over.mk g))
 
 /-- The ring map `A ⟶ Γ(Y, 𝒪_Y)` that a morphism `φ : Y ⟶ Spec A` induces on global functions,
@@ -223,7 +225,7 @@ variable (A : Type u) [CommRing A] (hA : B.Contains (Spec (.of A))) (g : B.obj h
 abbrev smallerBaseRingHom :
     A →+* Stacks.Cohomology.SiteModules.GlobalSectionRing
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)) :=
-  (globalSectionsRingHom B S hS Y.obj Y.property φA).comp (Scheme.ΓSpecIso (.of A)).inv.hom
+  (globalSectionsRingHom B S hS Y.obj Y.property φA).comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom
 
 /-- **The `A`-module structure that `φ : Y ⟶ Spec A` puts on global functions of `Y` is the one
 the structure morphism of `Y'` puts on those of `Y'`**: restricting along the equivalence of
@@ -235,14 +237,14 @@ theorem reindexGlobalSectionRingHom_comp_smallerBaseRingHom :
     baseRingHom A B hA (spaceOverSmallerBase B _ S hA hS g Y φA).obj
       (spaceOverSmallerBase B _ S hA hS g Y φA).property := by
   ext a U
-  change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartToScheme B S hS Y.obj φA
+  change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartToScheme B S hS Y.obj φA
       ((smallerBaseSmallEtaleEquivalence B _ S hA hS g Y φA).functor.obj U.unop))).op).hom
-        ((Scheme.ΓSpecIso (.of A)).inv.hom a) = _
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom a) = _
   refine (congrArg (fun (k : _ ⟶ Over.mk g) =>
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom
-        ((Scheme.ΓSpecIso (.of A)).inv.hom a))
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom a))
     (chartToScheme_smallerBaseSmallEtaleEquivalence_functor_obj B _ S hA hS g Y φA
-      (U.unop : SmallEtale B (Spec (.of A)) hA
+      (U.unop : SmallEtale B (AlgebraicGeometry.Spec (.of A)) hA
         (spaceOverSmallerBase B _ S hA hS g Y φA).obj))).trans ?_
   rfl
 
@@ -269,7 +271,7 @@ end Affine
 
 section Field
 
-variable (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (g : B.obj hk ⟶ B.obj hS)
+variable (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (g : B.obj hk ⟶ B.obj hS)
   (φk : Y.obj ⟶ yoneda.obj (Over.mk g))
 
 /-- **The Euler characteristic of a module on `Y` along `φ : Y ⟶ Spec k` is computed on the
@@ -295,3 +297,4 @@ end Field
 end AlgebraicGeometry.Space
 
 end
+end Stacks

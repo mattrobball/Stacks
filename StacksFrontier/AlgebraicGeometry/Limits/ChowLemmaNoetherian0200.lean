@@ -111,11 +111,13 @@ itself, which keeps the recursion total; the lemmas about it all carry `l ≠ []
 * [Stacks Project, Tag 01ZX](https://stacks.math.columbia.edu/tag/01ZX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -123,11 +125,11 @@ universe u
 `f : X ⟶ S`: a proper surjective morphism `toX : scheme ⟶ X` and an immersion of `scheme` into
 a projective space over `S` making the triangle over `S` commute, together with a dense open of
 `X` over which `toX` is an isomorphism. -/
-structure ChowModification {X S : Scheme.{u}} (f : X ⟶ S) where
+structure ChowModification {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) where
   /-- The dimension of the projective space the modification immerses into. -/
   n : ℕ
   /-- The underlying scheme of the modification. -/
-  scheme : Scheme.{u}
+  scheme : AlgebraicGeometry.Scheme.{u}
   /-- The modification itself, a proper surjection onto `X`. -/
   toX : scheme ⟶ X
   /-- The immersion of the modification into a projective space over `S`. -/
@@ -135,11 +137,11 @@ structure ChowModification {X S : Scheme.{u}} (f : X ⟶ S) where
   /-- The dense open of `X` over which the modification is an isomorphism. -/
   denseOpen : X.Opens
   /-- The morphism `toX` is proper. -/
-  isProper : IsProper toX
+  isProper : AlgebraicGeometry.IsProper toX
   /-- The morphism `toX` is surjective. -/
-  surjective : Surjective toX
+  surjective : AlgebraicGeometry.Surjective toX
   /-- The morphism `toProjectiveSpace` is an immersion. -/
-  isImmersion : IsImmersion toProjectiveSpace
+  isImmersion : AlgebraicGeometry.IsImmersion toProjectiveSpace
   /-- The maps of `scheme` to `S` through `X` and through the projective space agree. -/
   commutes : toX ≫ f = toProjectiveSpace ≫ (ProjectiveSpace n S ↘ S)
   /-- The open `denseOpen` is dense in `X`. -/
@@ -155,18 +157,18 @@ Over a general base this is Stacks 01QE (an affine, hence quasi-affine, scheme h
 structure sheaf) together with Stacks 01VS (a sufficiently high power of an ample invertible
 sheaf embeds the scheme in a projective space over the base). Over an affine base it is proved
 below as `AlgebraicGeometry.hasAffineProjectiveImmersions_of_isAffine`. -/
-def HasAffineProjectiveImmersions (S : Scheme.{u}) : Prop :=
-  ∀ (Y : Scheme.{u}) (g : Y ⟶ S), IsAffine Y → LocallyOfFiniteType g →
+def HasAffineProjectiveImmersions (S : AlgebraicGeometry.Scheme.{u}) : Prop :=
+  ∀ (Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ S), AlgebraicGeometry.IsAffine Y → AlgebraicGeometry.LocallyOfFiniteType g →
     ∃ (n : ℕ) (i : Y ⟶ ProjectiveSpace n S),
-      IsImmersion i ∧ i ≫ (ProjectiveSpace n S ↘ S) = g
+      AlgebraicGeometry.IsImmersion i ∧ i ≫ (ProjectiveSpace n S ↘ S) = g
 
 /-- **The second input of Chow's lemma over a Noetherian base**: the fibre product over `S` of
 two projective spaces over `S` admits a closed immersion over `S` into a projective space over
 `S`. This is Stacks 01WD, the Segre embedding, except that only the existence of a receiving
 projective space is asked for, not that its dimension is `n * m + n + m`. -/
-def HasSegreEmbeddings (S : Scheme.{u}) : Prop :=
+def HasSegreEmbeddings (S : AlgebraicGeometry.Scheme.{u}) : Prop :=
   ∀ n m : ℕ, ∃ (N : ℕ) (e : pullback (ProjectiveSpace n S ↘ S) (ProjectiveSpace m S ↘ S) ⟶
-      ProjectiveSpace N S), IsClosedImmersion e ∧
+      ProjectiveSpace N S), AlgebraicGeometry.IsClosedImmersion e ∧
     e ≫ (ProjectiveSpace N S ↘ S) =
       pullback.fst (ProjectiveSpace n S ↘ S) (ProjectiveSpace m S ↘ S) ≫
         (ProjectiveSpace n S ↘ S)
@@ -180,13 +182,13 @@ is an immersion.
 This is the affine case of Stacks 01VS, proved without any ampleness: the morphism to
 projective space is built from a finite algebra generating family rather than from sections of
 an invertible sheaf. -/
-theorem hasAffineProjectiveImmersions_of_isAffine (S : Scheme.{u}) [IsAffine S] :
+theorem hasAffineProjectiveImmersions_of_isAffine (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] :
     HasAffineProjectiveImmersions S := by
   intro Y g hY hg
-  have : IsAffine Y := hY
-  have : LocallyOfFiniteType g := hg
+  have : AlgebraicGeometry.IsAffine Y := hY
+  have : AlgebraicGeometry.LocallyOfFiniteType g := hg
   obtain ⟨m, i, hi, hcomm⟩ := exists_isClosedImmersion_affineSpace g
-  have : IsClosedImmersion i := hi
+  have : AlgebraicGeometry.IsClosedImmersion i := hi
   refine ⟨m, i ≫ ProjectiveSpace.affineChart m S, inferInstance, ?_⟩
   rw [Category.assoc, ProjectiveSpace.affineChart_over]
   exact hcomm
@@ -194,46 +196,46 @@ theorem hasAffineProjectiveImmersions_of_isAffine (S : Scheme.{u}) [IsAffine S] 
 /-- **A proper morphism whose image contains a dense open is surjective.** If `π` is proper and
 some section over a dense open `U` of the target factors `U.ι` through `π`, then `π` is
 dominant, and a dominant proper morphism is surjective because its image is closed. -/
-theorem surjective_of_isProper_of_dense {X Y : Scheme.{u}} (π : Y ⟶ X) [IsProper π]
+theorem surjective_of_isProper_of_dense {X Y : AlgebraicGeometry.Scheme.{u}} (π : Y ⟶ X) [AlgebraicGeometry.IsProper π]
     (U : X.Opens) (s : U.toScheme ⟶ Y) (hs : s ≫ π = U.ι) (hU : Dense (U : Set X)) :
-    Surjective π := by
-  have hdom : IsDominant (s ≫ π) := by
+    AlgebraicGeometry.Surjective π := by
+  have hdom : AlgebraicGeometry.IsDominant (s ≫ π) := by
     rw [hs]
-    exact Opens.isDominant_ι hU
-  have : IsDominant π := IsDominant.of_comp s π
+    exact AlgebraicGeometry.Opens.isDominant_ι hU
+  have : AlgebraicGeometry.IsDominant π := AlgebraicGeometry.IsDominant.of_comp s π
   infer_instance
 
 /-- **Scheme-theoretic dominance descends through an open immersion.** If `a ≫ b` is
 scheme-theoretically dominant and quasi-compact with `b` an open immersion, then `a` is
 scheme-theoretically dominant: `a` is the base change of `a ≫ b` along `b`. -/
-theorem isSchemeTheoreticallyDominant_of_comp_isOpenImmersion {U V Z : Scheme.{u}} (a : U ⟶ V)
-    (b : V ⟶ Z) [IsOpenImmersion b] [QuasiCompact (a ≫ b)]
-    [IsSchemeTheoreticallyDominant (a ≫ b)] : IsSchemeTheoreticallyDominant a := by
+theorem isSchemeTheoreticallyDominant_of_comp_isOpenImmersion {U V Z : AlgebraicGeometry.Scheme.{u}} (a : U ⟶ V)
+    (b : V ⟶ Z) [AlgebraicGeometry.IsOpenImmersion b] [AlgebraicGeometry.QuasiCompact (a ≫ b)]
+    [AlgebraicGeometry.IsSchemeTheoreticallyDominant (a ≫ b)] : AlgebraicGeometry.IsSchemeTheoreticallyDominant a := by
   have H : Set.range (a ≫ b) ⊆ Set.range b := by
     rintro _ ⟨x, rfl⟩
     exact ⟨a x, rfl⟩
-  have ht : IsOpenImmersion.lift b (a ≫ b) H = a := (cancel_mono b).mp (by simp)
-  have hp := (IsOpenImmersion.isPullback_lift_id (a ≫ b) b H).flip
+  have ht : AlgebraicGeometry.IsOpenImmersion.lift b (a ≫ b) H = a := (cancel_mono b).mp (by simp)
+  have hp := (AlgebraicGeometry.IsOpenImmersion.isPullback_lift_id (a ≫ b) b H).flip
   rw [ht] at hp
-  exact IsSchemeTheoreticallyDominant.of_isPullback hp
+  exact AlgebraicGeometry.IsSchemeTheoreticallyDominant.of_isPullback hp
 
 /-- **A proper morphism that is an isomorphism over a dense open of an open subscheme is an
 isomorphism over the whole of that open subscheme.** Concretely: if `a : V ⟶ Y` is a dominant
 open immersion, `b : V ⟶ U` is proper, `i : U ⟶ X` is an open immersion, `p : Y ⟶ X` is
 separated and `a ≫ p = b ≫ i`, then the induced morphism `V ⟶ Y ×_X U` is an isomorphism. It is
 an open immersion and proper, hence a surjective open immersion, hence an isomorphism. -/
-theorem isIso_pullbackLift_of_isProper_of_dense {V Y U X : Scheme.{u}} (a : V ⟶ Y) (b : V ⟶ U)
-    (i : U ⟶ X) (p : Y ⟶ X) [IsOpenImmersion a] [IsDominant a] [IsOpenImmersion i]
-    [IsProper b] [IsSeparated p] (h : a ≫ p = b ≫ i) : IsIso (pullback.lift a b h) := by
+theorem isIso_pullbackLift_of_isProper_of_dense {V Y U X : AlgebraicGeometry.Scheme.{u}} (a : V ⟶ Y) (b : V ⟶ U)
+    (i : U ⟶ X) (p : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion a] [AlgebraicGeometry.IsDominant a] [AlgebraicGeometry.IsOpenImmersion i]
+    [AlgebraicGeometry.IsProper b] [AlgebraicGeometry.IsSeparated p] (h : a ≫ p = b ≫ i) : IsIso (pullback.lift a b h) := by
   set t := pullback.lift a b h with htdef
   have ht : t ≫ pullback.fst p i = a := pullback.lift_fst _ _ _
-  have : IsOpenImmersion (t ≫ pullback.fst p i) := ht ▸ inferInstance
-  have : IsOpenImmersion t := IsOpenImmersion.of_comp t (pullback.fst p i)
-  have : IsProper (t ≫ pullback.snd p i) := by
+  have : AlgebraicGeometry.IsOpenImmersion (t ≫ pullback.fst p i) := ht ▸ inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion t := AlgebraicGeometry.IsOpenImmersion.of_comp t (pullback.fst p i)
+  have : AlgebraicGeometry.IsProper (t ≫ pullback.snd p i) := by
     rw [htdef, pullback.lift_snd]
     infer_instance
-  have : IsProper t := IsProper.of_comp t (pullback.snd p i)
-  have : IsDominant t := by
+  have : AlgebraicGeometry.IsProper t := AlgebraicGeometry.IsProper.of_comp t (pullback.snd p i)
+  have : AlgebraicGeometry.IsDominant t := by
     constructor
     rw [denseRange_iff_closure_range,
       (pullback.fst p i).isEmbedding.closure_eq_preimage_closure_image]
@@ -242,33 +244,33 @@ theorem isIso_pullbackLift_of_isProper_of_dense {V Y U X : Scheme.{u}} (a : V �
       change Set.range (t ≫ pullback.fst p i) = Set.range a
       rw [ht]
     rw [he, a.denseRange.closure_range, Set.preimage_univ]
-  have : Surjective t := inferInstance
-  apply isIso_of_isOpenImmersion_of_opensRange_eq_top
+  have : AlgebraicGeometry.Surjective t := inferInstance
+  apply AlgebraicGeometry.isIso_of_isOpenImmersion_of_opensRange_eq_top
   ext x
   simp
 
 /-- One of the projective factors of the product used in the proof of Stacks 0200: an immersion
 of `X` into a projective space over `S`, over `S`. -/
-structure ProjectiveFactor {X S : Scheme.{u}} (f : X ⟶ S) where
+structure ProjectiveFactor {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) where
   /-- The dimension of the projective space. -/
   n : ℕ
   /-- The immersion into it. -/
   map : X ⟶ ProjectiveSpace n S
-  isImmersion : IsImmersion map
+  isImmersion : AlgebraicGeometry.IsImmersion map
   commutes : map ≫ (ProjectiveSpace n S ↘ S) = f
 
 /-- A scheme over `S`, used as the value of the recursion building the finite fibre product of a
 list of projective spaces over `S`. -/
-structure RelativeProjectiveProductData (S : Scheme.{u}) where
+structure RelativeProjectiveProductData (S : AlgebraicGeometry.Scheme.{u}) where
   /-- The product scheme. -/
-  space : Scheme.{u}
+  space : AlgebraicGeometry.Scheme.{u}
   /-- Its structure morphism to the base. -/
   toBase : space ⟶ S
 
 /-- The finite fibre product over `S` of the projective spaces of a list of factors, built by
 recursion. The empty list is sent to `S` itself, which keeps the recursion total; every lemma
 below about the product carries `l ≠ []`. -/
-noncomputable def relativeProjectiveProductData {X S : Scheme.{u}} (f : X ⟶ S) :
+noncomputable def relativeProjectiveProductData {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
     List (ProjectiveFactor f) → RelativeProjectiveProductData S
   | [] => ⟨S, 𝟙 S⟩
   | [a] => ⟨ProjectiveSpace a.n S, ProjectiveSpace a.n S ↘ S⟩
@@ -278,18 +280,18 @@ noncomputable def relativeProjectiveProductData {X S : Scheme.{u}} (f : X ⟶ S)
       ⟨pullback p d.toBase, pullback.fst p d.toBase ≫ p⟩
 
 /-- The finite fibre product over `S` of a list of projective spaces over `S`. -/
-noncomputable abbrev relativeProjectiveProduct {X S : Scheme.{u}} {f : X ⟶ S}
-    (l : List (ProjectiveFactor f)) : Scheme.{u} :=
+noncomputable abbrev relativeProjectiveProduct {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    (l : List (ProjectiveFactor f)) : AlgebraicGeometry.Scheme.{u} :=
   (relativeProjectiveProductData f l).space
 
 /-- The structure morphism of the finite fibre product to its base. -/
-noncomputable abbrev relativeProjectiveProductBase {X S : Scheme.{u}} {f : X ⟶ S}
+noncomputable abbrev relativeProjectiveProductBase {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     (l : List (ProjectiveFactor f)) : relativeProjectiveProduct l ⟶ S :=
   (relativeProjectiveProductData f l).toBase
 
 /-- **The diagonal morphism into the finite fibre product**, together with the fact that it is a
 morphism over `S`. Its components are the immersions carried by the factors. -/
-noncomputable def relativeProjectiveProductMap {X S : Scheme.{u}} (f : X ⟶ S) :
+noncomputable def relativeProjectiveProductMap {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
     (l : List (ProjectiveFactor f)) →
       {g : X ⟶ relativeProjectiveProduct (f := f) l //
         g ≫ relativeProjectiveProductBase (f := f) l = f}
@@ -315,31 +317,31 @@ product is then a single term application, which is checked at default transpare
 same argument out at the product itself does not elaborate, because
 `AlgebraicGeometry.relativeProjectiveProduct` of a two-or-more-element list is only
 definitionally, not reducibly, a `pullback`. -/
-theorem exists_isClosedImmersion_pullback_projectiveSpace {S : Scheme.{u}}
-    (hsegre : HasSegreEmbeddings S) (n m : ℕ) {Z : Scheme.{u}} (q : Z ⟶ S)
-    (i : Z ⟶ ProjectiveSpace m S) (hi : IsClosedImmersion i)
+theorem exists_isClosedImmersion_pullback_projectiveSpace {S : AlgebraicGeometry.Scheme.{u}}
+    (hsegre : HasSegreEmbeddings S) (n m : ℕ) {Z : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ S)
+    (i : Z ⟶ ProjectiveSpace m S) (hi : AlgebraicGeometry.IsClosedImmersion i)
     (hcomm : i ≫ (ProjectiveSpace m S ↘ S) = q) :
     ∃ (N : ℕ) (j : pullback (ProjectiveSpace n S ↘ S) q ⟶ ProjectiveSpace N S),
-      IsClosedImmersion j ∧ j ≫ (ProjectiveSpace N S ↘ S) =
+      AlgebraicGeometry.IsClosedImmersion j ∧ j ≫ (ProjectiveSpace N S ↘ S) =
         pullback.fst (ProjectiveSpace n S ↘ S) q ≫ (ProjectiveSpace n S ↘ S) := by
-  have hcomp : MorphismProperty.IsStableUnderComposition @IsClosedImmersion :=
+  have hcomp : MorphismProperty.IsStableUnderComposition @AlgebraicGeometry.IsClosedImmersion :=
     (inferInstance :
-      MorphismProperty.IsMultiplicative @IsClosedImmersion).toIsStableUnderComposition
+      MorphismProperty.IsMultiplicative @AlgebraicGeometry.IsClosedImmersion).toIsStableUnderComposition
   obtain ⟨N, e, he, hbase⟩ := hsegre n m
   refine ⟨N, pullback.map (ProjectiveSpace n S ↘ S) q (ProjectiveSpace n S ↘ S)
     (ProjectiveSpace m S ↘ S) (𝟙 _) i (𝟙 _) (by simp) (by simp [hcomm]) ≫ e, ?_, ?_⟩
   · exact hcomp.comp_mem _ _
-      (MorphismProperty.pullbackMap (P := @IsClosedImmersion) inferInstance hi rfl hcomm.symm) he
+      (MorphismProperty.pullbackMap (P := @AlgebraicGeometry.IsClosedImmersion) inferInstance hi rfl hcomm.symm) he
   · rw [Category.assoc, hbase, ← Category.assoc, pullback.lift_fst, Category.comp_id]
 
 /-- **The finite fibre product of projective spaces closed-immerses into a single projective
 space**, granted the Segre embedding. The induction peels off one factor at a time: the product
 of the remaining factors is already closed-immersed in a projective space, so the whole product
 is closed-immersed in a product of two projective spaces, and Segre finishes. -/
-theorem exists_isClosedImmersion_relativeProjectiveProduct {X S : Scheme.{u}} {f : X ⟶ S}
+theorem exists_isClosedImmersion_relativeProjectiveProduct {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     (hsegre : HasSegreEmbeddings S) (l : List (ProjectiveFactor f)) (hne : l ≠ []) :
     ∃ (n : ℕ) (i : relativeProjectiveProduct l ⟶ ProjectiveSpace n S),
-      IsClosedImmersion i ∧
+      AlgebraicGeometry.IsClosedImmersion i ∧
         i ≫ (ProjectiveSpace n S ↘ S) = relativeProjectiveProductBase l := by
   induction l with
   | nil => simp at hne
@@ -347,7 +349,7 @@ theorem exists_isClosedImmersion_relativeProjectiveProduct {X S : Scheme.{u}} {f
       cases rest with
       | nil =>
           exact ⟨a.n, 𝟙 (ProjectiveSpace a.n S),
-            (inferInstance : IsClosedImmersion (𝟙 (ProjectiveSpace a.n S))),
+            (inferInstance : AlgebraicGeometry.IsClosedImmersion (𝟙 (ProjectiveSpace a.n S))),
             Category.id_comp _⟩
       | cons b tail =>
           obtain ⟨m, i, hi, hcomm⟩ := ih (by simp)
@@ -357,9 +359,9 @@ theorem exists_isClosedImmersion_relativeProjectiveProduct {X S : Scheme.{u}} {f
 /-- **The diagonal morphism into a nonempty finite fibre product of projective spaces is an
 immersion**, because its first component already is and immersions descend along a
 precomposition whose composite is an immersion. -/
-theorem isImmersion_relativeProjectiveProductMap {X S : Scheme.{u}} (f : X ⟶ S)
+theorem isImmersion_relativeProjectiveProductMap {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (l : List (ProjectiveFactor f)) (hne : l ≠ []) :
-    IsImmersion (relativeProjectiveProductMap f l).val := by
+    AlgebraicGeometry.IsImmersion (relativeProjectiveProductMap f l).val := by
   cases l with
   | nil => simp at hne
   | cons a rest =>
@@ -372,14 +374,14 @@ theorem isImmersion_relativeProjectiveProductMap {X S : Scheme.{u}} (f : X ⟶ S
           have hfst : (relativeProjectiveProductMap f (a :: b :: tail)).val ≫
               pullback.fst p q = a.map := pullback.lift_fst _ _ _
           set g := (relativeProjectiveProductMap f (a :: b :: tail)).val with hg
-          have : IsImmersion (g ≫ pullback.fst p q) := by
+          have : AlgebraicGeometry.IsImmersion (g ≫ pullback.fst p q) := by
             rw [hg, hfst]
             exact a.isImmersion
-          exact IsImmersion.of_comp g (pullback.fst p q)
+          exact AlgebraicGeometry.IsImmersion.of_comp g (pullback.fst p q)
 
 /-- **Each factor of a finite fibre product of projective spaces is a quotient of it**, by a
 projection over `S` through which the diagonal morphism recovers that factor's immersion. -/
-theorem exists_relativeProjectiveProductProjection {X S : Scheme.{u}} (f : X ⟶ S)
+theorem exists_relativeProjectiveProductProjection {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (l : List (ProjectiveFactor f)) (b : ProjectiveFactor f) (hb : b ∈ l) :
     ∃ r : relativeProjectiveProduct l ⟶ ProjectiveSpace b.n S,
       r ≫ (ProjectiveSpace b.n S ↘ S) = relativeProjectiveProductBase l ∧
@@ -437,29 +439,29 @@ where this is applied in the proof of Stacks 0200, which is what makes `a.toImag
 immersion there, but that fact is not needed here. Dropping it is the only difference from
 `AlgebraicGeometry.exists_chart_of_image`, which asks for `IsImmersion a` as well; hence the
 prime. -/
-theorem exists_chart_of_image' {X S P : Scheme.{u}} (f : X ⟶ S) (q : P ⟶ S) [IsProper q]
-    (U V : X.Opens) (hUV : U ≤ V) (a : U.toScheme ⟶ P) [QuasiCompact a]
-    (n : ℕ) (j : V.toScheme ⟶ ProjectiveSpace n S) [IsImmersion j] [QuasiCompact j]
+theorem exists_chart_of_image' {X S P : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (q : P ⟶ S) [AlgebraicGeometry.IsProper q]
+    (U V : X.Opens) (hUV : U ≤ V) (a : U.toScheme ⟶ P) [AlgebraicGeometry.QuasiCompact a]
+    (n : ℕ) (j : V.toScheme ⟶ ProjectiveSpace n S) [AlgebraicGeometry.IsImmersion j] [AlgebraicGeometry.QuasiCompact j]
     (hj : j ≫ (ProjectiveSpace n S ↘ S) = V.ι ≫ f) (r : P ⟶ ProjectiveSpace n S)
     (hr : r ≫ (ProjectiveSpace n S ↘ S) = q) (har : a ≫ r = X.homOfLE hUV ≫ j) :
-    ∃ (W : Scheme.{u}) (e : W ⟶ a.image) (p : W ⟶ V.toScheme) (s : U.toScheme ⟶ W),
-      IsOpenImmersion e ∧ IsProper p ∧ s ≫ e = a.toImage ∧ s ≫ p = X.homOfLE hUV ∧
+    ∃ (W : AlgebraicGeometry.Scheme.{u}) (e : W ⟶ a.image) (p : W ⟶ V.toScheme) (s : U.toScheme ⟶ W),
+      AlgebraicGeometry.IsOpenImmersion e ∧ AlgebraicGeometry.IsProper p ∧ s ≫ e = a.toImage ∧ s ≫ p = X.homOfLE hUV ∧
         e ≫ a.imageι ≫ q = p ≫ V.ι ≫ f := by
-  have hadom : IsSchemeTheoreticallyDominant a.toImage :=
+  have hadom : AlgebraicGeometry.IsSchemeTheoreticallyDominant a.toImage :=
     isSchemeTheoreticallyDominant_toImage_of_quasiCompact a
   have hk : j.imageι.ker ≤ (a.imageι ≫ r).ker := by
-    rw [Scheme.Hom.imageι, Scheme.IdealSheafData.ker_subschemeι]
+    rw [AlgebraicGeometry.Scheme.Hom.imageι, AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]
     have H : (a.toImage ≫ (a.imageι ≫ r)).ker = (a.imageι ≫ r).ker := by
-      rw [Scheme.Hom.ker_comp, a.toImage.ker_eq_bot, Scheme.IdealSheafData.map_bot]
+      rw [AlgebraicGeometry.Scheme.Hom.ker_comp, a.toImage.ker_eq_bot, AlgebraicGeometry.Scheme.IdealSheafData.map_bot]
     rw [← H, ← Category.assoc, a.toImage_imageι, har]
-    exact Scheme.Hom.le_ker_comp _ _
-  let r' : a.image ⟶ j.image := IsClosedImmersion.lift j.imageι (a.imageι ≫ r) hk
-  have hr' : r' ≫ j.imageι = a.imageι ≫ r := IsClosedImmersion.lift_fac _ _ _
+    exact AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
+  let r' : a.image ⟶ j.image := AlgebraicGeometry.IsClosedImmersion.lift j.imageι (a.imageι ≫ r) hk
+  have hr' : r' ≫ j.imageι = a.imageι ≫ r := AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
   have hr'base : r' ≫ (j.imageι ≫ (ProjectiveSpace n S ↘ S)) = a.imageι ≫ q := by
     rw [← Category.assoc, hr', Category.assoc, hr]
-  have : IsProper (r' ≫ (j.imageι ≫ (ProjectiveSpace n S ↘ S))) := by
+  have : AlgebraicGeometry.IsProper (r' ≫ (j.imageι ≫ (ProjectiveSpace n S ↘ S))) := by
     rw [hr'base]; infer_instance
-  have : IsProper r' := IsProper.of_comp r' (j.imageι ≫ (ProjectiveSpace n S ↘ S))
+  have : AlgebraicGeometry.IsProper r' := AlgebraicGeometry.IsProper.of_comp r' (j.imageι ≫ (ProjectiveSpace n S ↘ S))
   have ha : a.toImage ≫ r' = X.homOfLE hUV ≫ j.toImage := by
     apply (cancel_mono j.imageι).mp
     rw [Category.assoc, hr', ← Category.assoc, a.toImage_imageι, Category.assoc,
@@ -468,7 +470,7 @@ theorem exists_chart_of_image' {X S P : Scheme.{u}} (f : X ⟶ S) (q : P ⟶ S) 
     pullback.lift a.toImage (X.homOfLE hUV) ha, inferInstance, inferInstance,
     pullback.lift_fst _ _ _, pullback.lift_snd _ _ _, ?_⟩
   rw [← hr'base, pullback.condition_assoc]
-  simp only [Scheme.Hom.toImage_imageι_assoc]
+  simp only [AlgebraicGeometry.Scheme.Hom.toImage_imageι_assoc]
   rw [hj]
 
 /-- **Stacks Project, Tag 0200: Chow's lemma over a Noetherian base**, granted the two inputs
@@ -486,33 +488,33 @@ surjective because it is proper and dominates the dense `U`.
 This statement carries no Stacks 0200 attribute: it assumes Stacks 01VS and Stacks 01WD, neither
 of which this development proves, so tagging it would assert 0200 on the strength of unproved
 hypotheses. -/
-theorem nonempty_chowModification {X S : Scheme.{u}} (hemb : HasAffineProjectiveImmersions S)
-    (hsegre : HasSegreEmbeddings S) (f : X ⟶ S) [IsNoetherian S] [IsSeparated f]
-    [LocallyOfFiniteType f] [QuasiCompact f] : Nonempty (ChowModification f) := by
+theorem nonempty_chowModification {X S : AlgebraicGeometry.Scheme.{u}} (hemb : HasAffineProjectiveImmersions S)
+    (hsegre : HasSegreEmbeddings S) (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsSeparated f]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] : Nonempty (ChowModification f) := by
   classical
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X := (quasiCompact_iff_compactSpace f).mp inferInstance
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := (AlgebraicGeometry.quasiCompact_iff_compactSpace f).mp inferInstance
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   obtain ⟨F, U, hAffine, hcover, hSubset, hdense⟩ :=
     exists_finite_dense_affine_open_cover (X := X)
-  have : NoetherianSpace (U : Scheme.{u}) := U.ι.isOpenEmbedding.isInducing.noetherianSpace
+  have : NoetherianSpace (U : AlgebraicGeometry.Scheme.{u}) := U.ι.isOpenEmbedding.isInducing.noetherianSpace
   by_cases hF : F.Nonempty
   · let I := {V : X.Opens // V ∈ F}
     have : Nonempty I := by
       obtain ⟨V, hV⟩ := hF
       exact ⟨⟨V, hV⟩⟩
-    have hnoeth : ∀ V : I, NoetherianSpace (V.val : Scheme.{u}) :=
+    have hnoeth : ∀ V : I, NoetherianSpace (V.val : AlgebraicGeometry.Scheme.{u}) :=
       fun V => V.val.ι.isOpenEmbedding.isInducing.noetherianSpace
-    have hcharts (V : I) : ∃ (n : ℕ) (i : (V.val : Scheme.{u}) ⟶ ProjectiveSpace n S),
-        IsImmersion i ∧ i ≫ (ProjectiveSpace n S ↘ S) = V.val.ι ≫ f :=
+    have hcharts (V : I) : ∃ (n : ℕ) (i : (V.val : AlgebraicGeometry.Scheme.{u}) ⟶ ProjectiveSpace n S),
+        AlgebraicGeometry.IsImmersion i ∧ i ≫ (ProjectiveSpace n S ↘ S) = V.val.ι ≫ f :=
       hemb _ (V.val.ι ≫ f) (hAffine V.val V.property) inferInstance
     choose n j hj hcomm using hcharts
-    have hjI : ∀ V, IsImmersion (j V) := hj
+    have hjI : ∀ V, AlgebraicGeometry.IsImmersion (j V) := hj
     let A (V : I) : ProjectiveFactor (U.ι ≫ f) :=
       { n := n V
         map := X.homOfLE (hSubset V.val V.property) ≫ j V
         isImmersion := inferInstance
-        commutes := by rw [Category.assoc, hcomm, Scheme.homOfLE_ι_assoc] }
+        commutes := by rw [Category.assoc, hcomm, AlgebraicGeometry.Scheme.homOfLE_ι_assoc] }
     let l := F.attach.toList.map A
     have hmem (V : I) : A V ∈ l :=
       List.mem_map.mpr ⟨V, Finset.mem_toList.mpr (F.mem_attach V), rfl⟩
@@ -523,11 +525,11 @@ theorem nonempty_chowModification {X S : Scheme.{u}} (hemb : HasAffineProjective
     let P := relativeProjectiveProduct l
     let q : P ⟶ S := relativeProjectiveProductBase l
     let a : U.toScheme ⟶ P := (relativeProjectiveProductMap (U.ι ≫ f) l).val
-    have : IsImmersion a := isImmersion_relativeProjectiveProductMap _ l hl
-    have : IsOpenImmersion a.toImage := isOpenImmersion_toImage a (.inl inferInstance)
+    have : AlgebraicGeometry.IsImmersion a := isImmersion_relativeProjectiveProductMap _ l hl
+    have : AlgebraicGeometry.IsOpenImmersion a.toImage := isOpenImmersion_toImage a (.inl inferInstance)
     obtain ⟨N, e, he, heq⟩ := exists_isClosedImmersion_relativeProjectiveProduct hsegre l hl
-    have : IsClosedImmersion e := he
-    have hqproper : IsProper q := by
+    have : AlgebraicGeometry.IsClosedImmersion e := he
+    have hqproper : AlgebraicGeometry.IsProper q := by
       have : q = e ≫ (ProjectiveSpace N S ↘ S) := heq.symm
       rw [this]
       infer_instance
@@ -537,9 +539,9 @@ theorem nonempty_chowModification {X S : Scheme.{u}} (hemb : HasAffineProjective
         V.property) a (n V) (j V)
       (hcomm V) (r V) (hrbase V) (hramap V)
     choose W k p s hk hp hsk hsp hkbase using hlocal
-    have hkI : ∀ V, IsOpenImmersion (k V) := hk
-    have hpI : ∀ V, IsProper (p V) := hp
-    have : IsSchemeTheoreticallyDominant a.toImage :=
+    have hkI : ∀ V, AlgebraicGeometry.IsOpenImmersion (k V) := hk
+    have hpI : ∀ V, AlgebraicGeometry.IsProper (p V) := hp
+    have : AlgebraicGeometry.IsSchemeTheoreticallyDominant a.toImage :=
       isSchemeTheoreticallyDominant_toImage_of_quasiCompact a
     obtain ⟨Y, i, π, t, hi, hπ, hiq, hti, htπ, hiso⟩ :=
       exists_modification_of_dense_charts f (a.imageι ≫ q) U a.toImage
@@ -547,8 +549,8 @@ theorem nonempty_chowModification {X S : Scheme.{u}} (hemb : HasAffineProjective
           obtain ⟨V, hV, hxV⟩ := hcover x
           exact ⟨⟨V, hV⟩, hxV⟩)
         (fun V => hSubset V.val V.property) W k p s hsk hsp hkbase
-    have : IsOpenImmersion i := hi
-    have : IsProper π := hπ
+    have : AlgebraicGeometry.IsOpenImmersion i := hi
+    have : AlgebraicGeometry.IsProper π := hπ
     refine ⟨{ n := N
               scheme := Y
               toX := π
@@ -566,9 +568,9 @@ theorem nonempty_chowModification {X S : Scheme.{u}} (hemb : HasAffineProjective
   · have : IsEmpty X := ⟨fun x => by
       obtain ⟨V, hV, -⟩ := hcover x
       exact hF ⟨V, hV⟩⟩
-    have : IsAffine X := inferInstance
+    have : AlgebraicGeometry.IsAffine X := inferInstance
     obtain ⟨m, i, hi, hcomm⟩ := hemb X f inferInstance inferInstance
-    have : IsImmersion i := hi
+    have : AlgebraicGeometry.IsImmersion i := hi
     exact ⟨{ n := m
              scheme := X
              toX := 𝟙 X
@@ -586,26 +588,27 @@ else.** Over an affine base the first input of
 `AlgebraicGeometry.nonempty_chowModification` is discharged by
 `AlgebraicGeometry.hasAffineProjectiveImmersions_of_isAffine`, so Stacks 0200 over such a base
 rests on Stacks 01WD alone. -/
-theorem nonempty_chowModification_of_isAffine_base {X S : Scheme.{u}} [IsAffine S]
-    (hsegre : HasSegreEmbeddings S) (f : X ⟶ S) [IsNoetherian S] [IsSeparated f]
-    [LocallyOfFiniteType f] [QuasiCompact f] : Nonempty (ChowModification f) :=
+theorem nonempty_chowModification_of_isAffine_base {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S]
+    (hsegre : HasSegreEmbeddings S) (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsSeparated f]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] : Nonempty (ChowModification f) :=
   nonempty_chowModification (hasAffineProjectiveImmersions_of_isAffine S) hsegre f
 
 /-- A `AlgebraicGeometry.ChowModification` witnesses
 `AlgebraicGeometry.HasChowModification`, forgetting the dense open. -/
-theorem HasChowModification.of_chowModification {X S : Scheme.{u}} {f : X ⟶ S}
+theorem HasChowModification.of_chowModification {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     (m : ChowModification f) : HasChowModification f :=
   ⟨m.n, m.scheme, m.toX, m.toProjectiveSpace, m.isProper, m.surjective, m.isImmersion,
     m.commutes⟩
 
 /-- **Chow's lemma over an affine Noetherian base in the form the rest of this development
 consumes it**, granted the Segre embedding. -/
-theorem hasChowModification_of_hasSegreEmbeddings {X S : Scheme.{u}} [IsAffine S]
-    (hsegre : HasSegreEmbeddings S) (f : X ⟶ S) [IsNoetherian S] [IsSeparated f]
-    [LocallyOfFiniteType f] [QuasiCompact f] : HasChowModification f :=
+theorem hasChowModification_of_hasSegreEmbeddings {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S]
+    (hsegre : HasSegreEmbeddings S) (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsSeparated f]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] : HasChowModification f :=
   HasChowModification.of_chowModification
     (nonempty_chowModification_of_isAffine_base hsegre f).some
 
 end AlgebraicGeometry
 
 end
+end Stacks

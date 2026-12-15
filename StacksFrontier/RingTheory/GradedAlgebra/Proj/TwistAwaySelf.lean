@@ -25,7 +25,7 @@ localization of `A(d)` at `f`, viewed inside the ordinary localization `A[1/f]`,
 
 namespace Stacks.ProjStandardOpenBaseChange
 
-open HomogeneousLocalization
+open _root_.HomogeneousLocalization
 
 universe u v
 

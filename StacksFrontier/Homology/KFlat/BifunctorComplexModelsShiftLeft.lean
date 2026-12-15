@@ -45,13 +45,15 @@ composite is the bridge.
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 noncomputable section
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A B D : Type*} [Category A] [Category B] [Category D]
   [Abelian A] [Abelian B] [Abelian D]
@@ -109,10 +111,11 @@ theorem kFlatQuotientCompQIsoLeft_commShift :
     unfold kFlatQuotientCompQIsoAssocLeft
     dsimp only [Iso.trans_hom, Functor.isoWhiskerRight_hom, Functor.isoWhiskerLeft_hom]
     infer_instance
-  exact NatTrans.commShift_of_eq (congrArg Iso.hom (kFlatQuotientCompQIsoAssocLeft_eq F).symm)
+  exact CategoryTheory.NatTrans.commShift_of_eq (congrArg Iso.hom (kFlatQuotientCompQIsoAssocLeft_eq F).symm)
 
 end CochainComplex.KFlatBifunctor
 
 end
 
 end
+end Stacks

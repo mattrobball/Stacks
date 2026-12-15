@@ -77,14 +77,14 @@ input it needs.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory AdequateFunctor
+open AlgebraicGeometry CategoryTheory _root_.Stacks.AdequateFunctor
 open scoped TensorProduct
 
 universe u m
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
 
 /-! ### The base algebra as an object of `Alg_R` -/
 
@@ -121,37 +121,37 @@ public theorem baseAlgebraHom_comp {R : Type*} [CommRing R]
 /-- The ring `A` itself, as an object of the category of `A`-algebras whose spectra belong to
 the site: `Stacks.Adequate.baseAlgebra` for the size condition of the site. -/
 public abbrev baseAlgebraInSite (B : BigSite τ S) (A : CommRingCat.{u})
-    (hA : schemeSizeBelow B.cutoff (Spec A)) :
-    AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff) :=
-  baseAlgebra (schemeSizeBelow B.cutoff) hA
+    (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A)) :
+    AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff) :=
+  baseAlgebra (AlgebraicGeometry.schemeSizeBelow B.cutoff) hA
 
 /-- The structure morphism from `A` to an `A`-algebra whose spectrum belongs to the site:
 `Stacks.Adequate.baseAlgebraHom` for the size condition of the site. -/
 public abbrev baseAlgebraInSiteHom (B : BigSite τ S) (A : CommRingCat.{u})
-    (hA : schemeSizeBelow B.cutoff (Spec A))
-    (C : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)) :
+    (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A))
+    (C : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     baseAlgebraInSite B A hA ⟶ C :=
-  baseAlgebraHom (schemeSizeBelow B.cutoff) hA C
+  baseAlgebraHom (AlgebraicGeometry.schemeSizeBelow B.cutoff) hA C
 
 /-- The ring map underlying the structure morphism out of `A` is the algebra map of `C`. -/
 public theorem algebraMap_baseAlgebraInSiteHom (B : BigSite τ S) (A : CommRingCat.{u})
-    (hA : schemeSizeBelow B.cutoff (Spec A))
-    (C : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)) :
-    ((AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)).map
+    (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A))
+    (C : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
+    ((AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).map
         (baseAlgebraInSiteHom B A hA C)).hom.toRingHom = algebraMap A C.obj :=
-  algebraMap_baseAlgebraHom (schemeSizeBelow B.cutoff) hA C
+  algebraMap_baseAlgebraHom (AlgebraicGeometry.schemeSizeBelow B.cutoff) hA C
 
 /-- The sections of `F` over `Spec A`, as an `A`-module. -/
 public noncomputable def baseSections (B : BigSite τ S)
     (F : SheafOfModules.{max u m} B.structureSheaf)
     (A : CommRingCat.{u}) (f : Spec A ⟶ S)
-    (hA : schemeSizeBelow B.cutoff (Spec A)) :
+    (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A)) :
     ModuleCat.{max u m} A :=
-  letI X : (AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))ᵒᵖᵒᵖ :=
+  letI X : (AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖᵒᵖ :=
     Opposite.op (Opposite.op (baseAlgebraInSite B A hA))
   letI : Module A ((affineSectionFunctor B F A f).obj X) :=
     inferInstanceAs (Module ((AdequateFunctor.algebraRingDiagramOn
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))).obj X)
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))).obj X)
       ((affineSectionFunctor B F A f).obj X))
   ModuleCat.of A ((affineSectionFunctor B F A f).obj X)
 
@@ -160,7 +160,7 @@ algebra. -/
 public theorem baseSections_eq (B : BigSite τ S)
     (F : SheafOfModules.{max u m} B.structureSheaf)
     (A : CommRingCat.{u}) (f : Spec A ⟶ S)
-    (hA : schemeSizeBelow B.cutoff (Spec A)) :
+    (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A)) :
     (baseSections B F A f hA : Type (max u m)) =
       ((affineSectionFunctor B F A f).obj
         (Opposite.op (Opposite.op (baseAlgebraInSite B A hA))) : Type (max u m)) :=
@@ -185,7 +185,7 @@ extended Čech complex of the covering, by
 public theorem acyclic_amitsurExtendedCochainComplex_baseSections (B : BigSite τ S)
     (F : SheafOfModules.{max u m} B.structureSheaf)
     (A A' : CommRingCat.{u}) (φ : A ⟶ A') (f : Spec A ⟶ S)
-    (hA : schemeSizeBelow B.cutoff (Spec A))
+    (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A))
     (hflat : RingHom.Flat φ.hom) (hsurj : Function.Surjective (Spec.map φ).base) :
     letI : Algebra A A' := φ.hom.toAlgebra
     (AlgebraicTopology.amitsurExtendedCochainComplex A A'

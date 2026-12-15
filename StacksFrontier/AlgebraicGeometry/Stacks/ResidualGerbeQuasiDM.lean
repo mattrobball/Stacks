@@ -101,15 +101,17 @@ registered against Stacks 06UI.
 * [Stacks Project, Tag 06UI](https://stacks.math.columbia.edu/tag/06UI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06S1, as a statement.** A monomorphism of algebraic spaces into an algebraic space
 locally quasi-finite over the spectrum of a field has source locally quasi-finite over that
@@ -142,17 +144,17 @@ theorem isLocallyQuasiFinite_relationTarget_of_mono
     (eR : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS (schemeFibredCategory B S hS F.base) 𝒳.val
         (schemeStackMap.{u, w} B S hS ι ≫ f).hom.hom).val.p
-      (presheafOfCategories (R.obj ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p) :
     Space.IsLocallyQuasiFinite B S hS
       (SelfIntersection.relationTarget (U := fieldSpectrumSpace B S hS F)
-        (PresheafOfCategories.sliceElementsEquivalenceOver F.base) eR).hom := by
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver F.base) eR).hom := by
   let k := schemeFibredCategory B S hS F.base
   let Wc := schemeFibredCategory B S hS W
   let ι' : k ⟶ Wc := schemeFibredCategoryMap B S hS ι
   let fc : Wc ⟶ 𝒳.val := f.hom
   let g : k ⟶ 𝒳.val := ι' ≫ fc
-  let eU := PresheafOfCategories.sliceElementsEquivalenceOver F.base
-  let eW := PresheafOfCategories.sliceElementsEquivalenceOver W
+  let eU := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver F.base
+  let eW := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W
   have hfrep : IsRepresentableByAlgebraicSpaces B S hS fc.hom :=
     isRepresentableByAlgebraicSpaces_of_isAlgebraicStack B S hS 𝒳.property
       (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS W) fc
@@ -181,15 +183,15 @@ theorem isLocallyQuasiFinite_relationTarget_of_mono
   have hmonoT : Mono (representingMap B S hS Tsq.pt Qsq.pt Ts Qs eT eQ Tsq.fst) :=
     hpb.mono_fst_of_mono
   -- the pasted rectangle is a 2-fibre product of `(g, g)`, as is the self-intersection
-  let P : Bicategory.TwoCommSq g g := Qsq.paste Tsq
-  have hP : Bicategory.IsTwoFibreProduct P :=
-    Bicategory.isTwoFibreProduct_paste hQ (isTwoFibreSquare Qsq.snd ι')
+  let P : CategoryTheory.Bicategory.TwoCommSq g g := Qsq.paste Tsq
+  have hP : CategoryTheory.Bicategory.IsTwoFibreProduct P :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_paste hQ (isTwoFibreSquare Qsq.snd ι')
   let C := twoFibreSquare g g
   have hC := isTwoFibreSquare g g
-  let A := Bicategory.twoFibreProductPreHom hP C
-  let D := Bicategory.twoFibreProductPreHom hC P
-  obtain ⟨θ, -, -⟩ := Bicategory.twoFibreProductPreHom_rel hC (A.comp D)
-    (Bicategory.TwoCommSq.PreHom.id C)
+  let A := CategoryTheory.Bicategory.twoFibreProductPreHom hP C
+  let D := CategoryTheory.Bicategory.twoFibreProductPreHom hC P
+  obtain ⟨θ, -, -⟩ := CategoryTheory.Bicategory.twoFibreProductPreHom_rel hC (A.comp D)
+    (CategoryTheory.Bicategory.TwoCommSq.PreHom.id C)
   have hsplit : representingMap B S hS C.pt Tsq.pt R.obj Ts eR eT A.hom ≫
       representingMap B S hS Tsq.pt C.pt Ts R.obj eT eR D.hom = 𝟙 R.obj := by
     refine (representingMap_comp B S hS R.obj Ts R.obj eR eT eR A.hom D.hom).symm.trans ?_
@@ -229,10 +231,10 @@ theorem isLocallyOfFinitePresentation_relationTarget_of_mono
     (eR : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS (schemeFibredCategory B S hS F.base) 𝒳.val
         (schemeStackMap.{u, w} B S hS ι ≫ f).hom.hom).val.p
-      (presheafOfCategories (R.obj ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p) :
     Space.IsLocallyOfFinitePresentation B S hS
       (SelfIntersection.relationTarget (U := fieldSpectrumSpace B S hS F)
-        (PresheafOfCategories.sliceElementsEquivalenceOver F.base) eR).hom :=
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver F.base) eR).hom :=
   Space.isLocallyOfFinitePresentation_of_isLocallyOfFiniteType B S hS R.property
     (isAlgebraicSpace_yoneda B S hS F.base) _
     (hasEtaleLocalProperty_isLocallyNoetherian_fieldSpectrum B S hS F)
@@ -255,14 +257,14 @@ abbrev HasFullyFaithfulFieldPointPresentationsOfRelation : Prop :=
     (eR : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS (schemeFibredCategory B S hS F.base) 𝒳.val
         g.hom.hom).val.p
-      (presheafOfCategories (R.obj ⋙ typeToCat)).p),
+      (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p),
     Space.IsLocallyOfFinitePresentation B S hS
         (SelfIntersection.relationTarget (U := fieldSpectrumSpace B S hS F)
-          (PresheafOfCategories.sliceElementsEquivalenceOver F.base) eR).hom →
+          (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver F.base) eR).hom →
       ∃ (𝒵 : AlgebraicStacks.{u, w} B S hS) (i : 𝒵 ⟶ 𝒳)
         (z : schemeStack.{u, w} B S hS F.base ⟶ 𝒵),
-        (CatFiberedInGroupoids.homFunctor i.hom).Full ∧
-          (CatFiberedInGroupoids.homFunctor i.hom).Faithful ∧
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).Full ∧
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).Faithful ∧
             AlgebraicStacks.IsLocallyOfFinitePresentation B S hS z ∧
               IsSurjective B S hS z ∧ AlgebraicStacks.IsFlat B S hS z ∧ Nonempty (z ≫ i ≅ g)
 
@@ -278,13 +280,13 @@ theorem hasFullyFaithfulFieldPointPresentationsOfRelation :
     HasFullyFaithfulFieldPointPresentationsOfRelation.{u, w} B S hS := by
   intro 𝒳 F g R eR hlfp
   have hrep := isRepresentableByAlgebraicSpaces_of_isRepresentableByAlgebraicSpace B S hS
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom g.hom).fst
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom g.hom).fst
     ⟨R.obj, R.property, ⟨eR⟩⟩ (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS F.base)
   obtain ⟨hP, z, hz, hzlfp, hzsurj, hzflat⟩ :=
     exists_isAlgebraicStack_locallyLifts_of_fieldSpectrum 𝒳 F g
       ⟨hrep, (hasRelativeProperty_iff_prop_representingMap.{u, u} B S hS _ _ hrep R.obj
         (yoneda.obj F.base) R.property (isAlgebraicSpace_yoneda B S hS F.base) eR
-        (PresheafOfCategories.sliceElementsEquivalenceOver F.base)).2 hlfp⟩
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver F.base)).2 hlfp⟩
   exact ⟨_, fullSubcategoryInclusion 𝒳 _ hP, z, ObjectProperty.full_ι _,
     ObjectProperty.faithful_ι _, hzlfp, hzsurj, hzflat, ⟨eqToIso hz⟩⟩
 
@@ -316,15 +318,15 @@ as `z : Spec κ(w) ⟶ 𝒵` followed by a fully faithful `i : 𝒵 ⟶ 𝒳`. T
 the one point of `Spec κ(w)`, and that point maps to `q` in `|W|`, by the naturality of the
 identification of the points of a represented stack with those of its scheme, hence to `x`. -/
 theorem exists_fullyFaithful_fieldSpectrumCover_of_isAbsolutelyQuasiDM_of
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hpresentation : ExistsQuasiDMPresentationOfIsAbsolutelyQuasiDM.{u, w} B S hS hZ)
     (hmono : MonoLocallyQuasiFiniteOverField B S hS)
     (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (h𝒳 : AlgebraicStacks.IsAbsolutelyQuasiDM B S hS hZ 𝒳)
     (x : AlgebraicStacks.points B S hS 𝒳) :
     ∃ (𝒵 : AlgebraicStacks.{u, w} B S hS) (i : 𝒵 ⟶ 𝒳),
-      (CatFiberedInGroupoids.homFunctor i.hom).Full ∧
-        (CatFiberedInGroupoids.homFunctor i.hom).Faithful ∧
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).Full ∧
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).Faithful ∧
           HasLocallyOfFinitePresentationFlatFieldSpectrumCover B S hS 𝒵 ∧
             Set.range (AlgebraicStacks.pointsMap B S hS i) = {x} := by
   obtain ⟨W, f, hsurj, -, -, hlqf⟩ := hpresentation 𝒳 h𝒳
@@ -354,7 +356,7 @@ theorem exists_fullyFaithful_fieldSpectrumCover_of_isAbsolutelyQuasiDM_of
         ((BigFppfOver.toScheme B S hS).obj W).fromSpecResidueField w :=
       B.inclusion.map_preimage _
     exact (congrArg (fun φ => φ (pointsHomeomorphScheme B S hS F.base p₀)) hmap).trans
-      (Scheme.fromSpecResidueField_apply _ _)
+      (AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _)
   have hx : AlgebraicStacks.pointsMap B S hS i (AlgebraicStacks.pointsMap B S hS z p₀) = x :=
     calc AlgebraicStacks.pointsMap B S hS i (AlgebraicStacks.pointsMap B S hS z p₀)
         = AlgebraicStacks.pointsMap B S hS (z ≫ i) p₀ :=
@@ -377,7 +379,7 @@ from two inputs of the source's argument.** The fully faithful 1-morphism of
 monomorphism by the implication (2) ⟹ (1) of **Stacks 04ZZ**, and its source has one point, lying
 over `x`. -/
 theorem hasSingletonPointMonomorphism_of_isAbsolutelyQuasiDM_of
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hpresentation : ExistsQuasiDMPresentationOfIsAbsolutelyQuasiDM.{u, w} B S hS hZ)
     (hmono : MonoLocallyQuasiFiniteOverField B S hS)
     (𝒳 : AlgebraicStacks.{u, w} B S hS)
@@ -408,7 +410,7 @@ is reduced and locally Noetherian with one point (**Stacks 06MP**), and its esse
 is the residual gerbe at `x` (**Stacks 06MX**,
 `AlgebraicGeometry.Stack.exists_isResidualGerbeAt_of_full_of_faithful`). -/
 theorem exists_isResidualGerbeAt_of_isAbsolutelyQuasiDM_of
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hpresentation : ExistsQuasiDMPresentationOfIsAbsolutelyQuasiDM.{u, w} B S hS hZ)
     (hmono : MonoLocallyQuasiFiniteOverField B S hS)
     (𝒳 : AlgebraicStacks.{u, w} B S hS)
@@ -425,3 +427,4 @@ theorem exists_isResidualGerbeAt_of_isAbsolutelyQuasiDM_of
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

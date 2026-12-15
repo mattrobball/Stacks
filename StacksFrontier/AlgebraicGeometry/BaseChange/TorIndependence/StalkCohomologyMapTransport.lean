@@ -83,9 +83,10 @@ statement proved for one model says nothing about another.
 * [Stacks Project, Tag 0DJ8](https://stacks.math.columbia.edu/tag/0DJ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 open RingTheory.TorIndependence
 open scoped TensorProduct
 open scoped ChangeOfRings
@@ -93,6 +94,7 @@ open scoped ChangeOfRings
 universe u w w'
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 variable {R A R' : Type u} [CommRing R] [CommRing A] [CommRing R']
   [Algebra R A] [Algebra R R']
@@ -233,6 +235,7 @@ theorem isIso_baseChangeCohomologyMapHom {K₁ K₂ : DerivedCategory (ModuleCat
 end RingTheory.TorIndependence
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
@@ -244,7 +247,7 @@ attribute [local implicit_reducible] structureSheafRing
 `θ : K₁ ⟶ K₂` in `D(𝒪_X)`, the map at `(K₁, K', L(g')^*θ ≫ φ)` is the extension of scalars of
 `RingTheory.TorIndependence.baseChangeCohomologyMapHom` of the stalk of `θ`, followed by the map
 at `(K₂, K', φ)`. Nothing is assumed of the square beyond commutativity, and nothing of `θ`. -/
-theorem baseChangeCohomologyMap_comp_source {X X' S S' : Scheme.{u}}
+theorem baseChangeCohomologyMap_comp_source {X X' S S' : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X) (w : g' ≫ f = f' ≫ g)
     [HasDerivedCategory.{w'} X.Modules] [HasDerivedCategory.{w'} X'.Modules]
     (K₁ K₂ : DerivedCategory X.Modules) (K' : DerivedCategory X'.Modules)
@@ -354,8 +357,8 @@ theorem baseChangeCohomologyMap_comp_source {X X' S S' : Scheme.{u}}
           (IsScalarTower.toAlgHom R R' A')
           (fun _ _ ↦ Commute.all _ _)).toRingHom] m₁)
   rw [h₁ m₀, h₂ m₁]
-  exact congrArg (fun z => (((ModuleCat.restrictScalars iR).mapDerivedCategoryHomologyIso
-    n).app Kx').hom.hom z) (congrArg (fun l => l.hom m) hnat)
+  exact congrArg (fun z => (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars iR)
+    n)).app Kx').hom.hom z) (congrArg (fun l => l.hom m) hnat)
 
 /-- **The pointwise base-change map of Stacks 0DJ7 transports along an isomorphism of the
 source.** For an isomorphism `θ : K₁ ⟶ K₂` in `D(𝒪_X)` the map at
@@ -367,7 +370,7 @@ nothing of `K₁`, `K₂`, `K'` or `φ`.
 This is the invariance of condition (1) of Stacks 0DJ8 under replacing `K` by an isomorphic
 complex, which is what lets a proof of that condition replace the stalk of the source by a
 convenient model. -/
-theorem isIso_baseChangeCohomologyMap_iff_of_isIso_source {X X' S S' : Scheme.{u}}
+theorem isIso_baseChangeCohomologyMap_iff_of_isIso_source {X X' S S' : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X) (w : g' ≫ f = f' ≫ g)
     [HasDerivedCategory.{w'} X.Modules] [HasDerivedCategory.{w'} X'.Modules]
     (K₁ K₂ : DerivedCategory X.Modules) (K' : DerivedCategory X'.Modules)
@@ -407,7 +410,7 @@ target.** For an isomorphism `ψ : K' ⟶ K''` in `D(𝒪_{X'})` the map at `(K,
 from the map at `(K, K', φ)` by the stalkwise cohomology of `ψ`, so the two are invertible
 together. This is the invariance of condition (1) of Stacks 0DJ8 under replacing `K'` by an
 isomorphic complex. -/
-theorem isIso_baseChangeCohomologyMap_iff_of_isIso_target {X X' S S' : Scheme.{u}}
+theorem isIso_baseChangeCohomologyMap_iff_of_isIso_target {X X' S S' : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X) (w : g' ≫ f = f' ≫ g)
     [HasDerivedCategory.{w'} X.Modules] [HasDerivedCategory.{w'} X'.Modules]
     (K : DerivedCategory X.Modules) (K' K'' : DerivedCategory X'.Modules)
@@ -430,3 +433,4 @@ theorem isIso_baseChangeCohomologyMap_iff_of_isIso_target {X X' S S' : Scheme.{u
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -92,19 +92,21 @@ needs of them.
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 section Chart
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A point-set covering by representable open subfunctors is locally surjective -/
 
@@ -205,23 +207,23 @@ theorem presheafIsOpenMap_of_isPullback_of_etale
     {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {a c : BigFppfOver B S hS}
     {π : G ⟶ yoneda.obj a} {q : c ⟶ a} {V : BigFppfOver B S hS} {g : yoneda.obj V ⟶ G}
     {ρ : yoneda.obj V ⟶ yoneda.obj c} (sq : IsPullback g ρ π (yoneda.map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S hS).map q)) :
-    (MorphismProperty.inverseImage (topologically @IsOpenMap : MorphismProperty Scheme.{u})
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q)) :
+    (MorphismProperty.inverseImage (AlgebraicGeometry.topologically @IsOpenMap : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g := by
-  obtain ⟨hflat, -, hlfp⟩ := Etale.iff_flat_and_formallyUnramified.1 hqe
-  have _ : Flat ((BigFppfOver.toScheme B S hS).map q) := hflat
-  have _ : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) := hlfp
+  obtain ⟨hflat, -, hlfp⟩ := AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified.1 hqe
+  have _ : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map q) := hflat
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) := hlfp
   have hqo : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.UniversallyOpen.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.UniversallyOpen.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map q) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ q).2
-      (UniversallyOpen.of_flat _)
+      (AlgebraicGeometry.UniversallyOpen.of_flat _)
   have _ := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.UniversallyOpen.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.UniversallyOpen.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
-  have hle : (@_root_.AlgebraicGeometry.UniversallyOpen.{u} : MorphismProperty Scheme.{u}) ≤
-      (topologically @IsOpenMap : MorphismProperty Scheme.{u}) := fun _ _ k hk =>
+  have hle : (@_root_.AlgebraicGeometry.UniversallyOpen.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤
+      (AlgebraicGeometry.topologically @IsOpenMap : MorphismProperty AlgebraicGeometry.Scheme.{u}) := fun _ _ k hk =>
     have := hk
     k.isOpenMap
   exact MorphismProperty.relative_monotone
@@ -241,13 +243,13 @@ theorem surjective_pointsMap_of_isPullback_of_surjective
     {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {a c : BigFppfOver B S hS}
     {π : G ⟶ yoneda.obj a} {q : c ⟶ a} {V : BigFppfOver B S hS} {g : yoneda.obj V ⟶ G}
     {ρ : yoneda.obj V ⟶ yoneda.obj c} (sq : IsPullback g ρ π (yoneda.map q))
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q)) :
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q)) :
     Function.Surjective (pointsMap B S hS (yoneda.obj V) g) := by
-  have hqs' : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have hqs' : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map q) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ q).2 hqs
   have _ := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   exact isSurjective_of_presheafSurjective B S hS g
     (MorphismProperty.of_isPullback sq.flip hqs')
@@ -274,7 +276,7 @@ of the point-set covering to local surjectivity is
 `AlgebraicGeometry.Space.isLocallySurjective_sigmaDesc_of_range_eq_openSubspaceOfPoints`. -/
 theorem exists_zariskiCover_affineOpens_of_chart
     {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V : BigFppfOver B S hS} (g : yoneda.obj V ⟶ G)
-    (hg : (MorphismProperty.inverseImage (topologically @IsOpenMap : MorphismProperty Scheme.{u})
+    (hg : (MorphismProperty.inverseImage (AlgebraicGeometry.topologically @IsOpenMap : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g)
     (hsurj : Function.Surjective (pointsMap B S hS (yoneda.obj V) g))
     (hrep : ∀ T : ((BigFppfOver.toScheme B S hS).obj V).affineOpens,
@@ -293,7 +295,7 @@ theorem exists_zariskiCover_affineOpens_of_chart
     isOpen_image_pointsMap_of_isOpen B S hS g hg T.val.isOpen
   have hAcov : ⋃ T, A T = Set.univ := by
     refine iUnion_image_pointsMap_eq_univ B S hS g hsurj _ ?_
-    rw [← TopologicalSpace.Opens.coe_iSup, iSup_affineOpens_eq_top]
+    rw [← TopologicalSpace.Opens.coe_iSup, AlgebraicGeometry.iSup_affineOpens_eq_top]
     rfl
   have hex : ∀ T, ∃ (Wt : BigFppfOver B S hS) (kt : yoneda.obj Wt ⟶ G),
       IsOpenImmersion B S hS kt ∧
@@ -314,7 +316,7 @@ end Chart
 
 /-! ### Step 5 of Stacks 02W8, consuming step 2 -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Step 5 of Stacks 02W8 consuming the output of step 2.** Effective descent along the
 surjective étale morphisms of the big fppf site of `S` holds for a morphism property `P` as soon
@@ -346,14 +348,14 @@ representable over the representable `yoneda.obj c`; its two properties are
 `AlgebraicGeometry.Space.presheafIsOpenMap_of_isPullback_of_etale`, which is Stacks 01UA, and
 `AlgebraicGeometry.Space.surjective_pointsMap_of_isPullback_of_surjective`. -/
 theorem isEffectiveDescentAlongSurjectiveEtale_of_representable_openSubspaces
-    {P : MorphismProperty Scheme.{u}}
-    [P.RespectsIso] [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [P.RespectsIso] [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
     (H : ∀ ⦃X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y),
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
       ∀ ⦃a c : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (q : c ⟶ a),
-        Surjective ((BigFppfOver.toScheme B S hS).map q) →
-        Etale ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) →
         ∀ ⦃A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (m : A ⟶ X) (r : A ⟶ yoneda.obj c),
           IsPullback m r f (yoneda.map q ≫ h) →
           (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf r →
@@ -370,7 +372,7 @@ theorem isEffectiveDescentAlongSurjectiveEtale_of_representable_openSubspaces
   intro X Y f hX hY a c h q hqs hqe A m r sq hr
   -- the datum's total space is representable, by Tag 03KC; it is the chart
   have _ : A.IsRepresentable :=
-    Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable r hr.rep
+    CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable r hr.rep
   have sq₂ := sq.of_right' (IsPullback.of_hasPullback f h)
   have sq₃ : IsPullback
       (A.reprW.hom ≫ (IsPullback.of_hasPullback f h).lift m (r ≫ yoneda.map q)
@@ -401,14 +403,14 @@ the part of the chart lying over the open subfunctor. All of it comes from
 `AlgebraicGeometry.Space.exists_isPullback_ι_openSubspaceOfPoints_image` and
 `AlgebraicGeometry.Space.isCompact_preimage_image_pointsMap`. -/
 theorem isEffectiveDescentAlongSurjectiveEtale_of_representable_of_quasiCompact
-    {P : MorphismProperty Scheme.{u}}
-    [P.RespectsIso] [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [P.RespectsIso] [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
     (hqc : ∀ ⦃X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y),
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
       ∀ ⦃a c : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (q : c ⟶ a),
-        Surjective ((BigFppfOver.toScheme B S hS).map q) →
-        Etale ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) →
         ∀ ⦃A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (m : A ⟶ X) (r : A ⟶ yoneda.obj c),
           IsPullback m r f (yoneda.map q ≫ h) →
           (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf r →
@@ -417,13 +419,13 @@ theorem isEffectiveDescentAlongSurjectiveEtale_of_representable_of_quasiCompact
             IsPullback g ρ (pullback.snd f h) (yoneda.map q) →
             ∃ (D : BigFppfOver B S hS) (π₁ π₂ : D ⟶ U),
               IsPullback (yoneda.map π₁) (yoneda.map π₂) g g ∧
-                QuasiCompact ((BigFppfOver.toScheme B S hS).map π₁))
+                AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map π₁))
     (H : ∀ ⦃X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y),
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
       ∀ ⦃a c : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (q : c ⟶ a),
-        Surjective ((BigFppfOver.toScheme B S hS).map q) →
-        Etale ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) →
         ∀ ⦃A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (m : A ⟶ X) (r : A ⟶ yoneda.obj c),
           IsPullback m r f (yoneda.map q ≫ h) →
           (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf r →
@@ -472,3 +474,4 @@ theorem isEffectiveDescentAlongSurjectiveEtale_of_representable_of_quasiCompact
 end AlgebraicGeometry.Space
 
 end
+end Stacks

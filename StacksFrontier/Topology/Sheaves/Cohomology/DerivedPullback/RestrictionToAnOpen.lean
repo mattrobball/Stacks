@@ -70,10 +70,10 @@ All universes of the ringed space coincide, as they must for
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
 open Stacks.Cohomology.DerivedPullbackTensor
 open Stacks.Cohomology.HigherDirectImage
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.RestrictionTensor
 
@@ -124,7 +124,7 @@ of ringed spaces carries the total tensor complex to the total tensor complex
 complex level assembled from the degreewise comparison of Tag 01CD).  No hypothesis on `K` or
 `L`. -/
 def restrictComplexTensorIso
-    (K L : CochainComplex (RingedSpace.KFlatDerivedPullback.Modules X) ℤ) :
+    (K L : CochainComplex (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X) ℤ) :
     AlgebraicGeometry.RingedSpace.restrictComplex
         (((Stacks.SheafOfModules.Tensor.tensorComplex X.sheaf).obj K).obj L) U ≅
       ((Stacks.SheafOfModules.Tensor.tensorComplex
@@ -145,7 +145,7 @@ def restrictComplexTensorIso
 total tensor complex of two K-flat complexes is K-flat (Tag 079R) and restriction to an open
 subspace preserves K-flatness (Tag 06YC at `j_U`). -/
 theorem kFlat_restrictComplex_tensorComplex
-    (K L : CochainComplex (RingedSpace.KFlatDerivedPullback.Modules X) ℤ)
+    (K L : CochainComplex (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X) ℤ)
     (hK : KFlat X K) (hL : KFlat X L) :
     KFlat (restrictToOpen X U)
       (AlgebraicGeometry.RingedSpace.restrictComplex
@@ -177,7 +177,7 @@ category of `X` occurs: both sides are objects of `D(𝒪_X|_U)`. -/
 def derivedTensorRestrictIsoOfKFlat
     (T : Stacks.DerivedTensor.RingedSite.DerivedTensorProduct
       (X.restrict U.isOpenEmbedding).sheaf)
-    (K L : CochainComplex (RingedSpace.KFlatDerivedPullback.Modules X) ℤ)
+    (K L : CochainComplex (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X) ℤ)
     (hK : KFlat X K) (hL : KFlat X L) :
     DerivedCategory.Q.obj
         (AlgebraicGeometry.RingedSpace.restrictComplex

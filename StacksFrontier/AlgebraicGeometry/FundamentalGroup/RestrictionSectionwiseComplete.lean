@@ -78,10 +78,10 @@ of [Stacks, Tag 0EKP], case (3) gives full faithfulness of completion on finite 
 modules by `(3) ⇒ (4)` of the same tag, and [Stacks, Tag 0EL8] concludes. -/
 @[stacks 0EJZ]
 public theorem fullyFaithful_finiteEtaleBaseChange_of_sectionsComplete_of_or
-    {X Y : Scheme.{u}} (i : Y ⟶ X) [IsNoetherian X] [IsClosedImmersion i]
+    {X Y : Scheme.{u}} (i : Y ⟶ X) [AlgebraicGeometry.IsNoetherian X] [IsClosedImmersion i]
     (h : SectionsCompleteQuasiAffine i ∨ SectionsCompleteAmplePowers i ∨
       SectionsCompleteFiniteLocallyFree i) :
-    Nonempty (finiteEtaleBaseChange i).FullyFaithful := by
+    Nonempty (AlgebraicGeometry.finiteEtaleBaseChange i).FullyFaithful := by
   obtain ⟨h12, h23, h34, -⟩ := Stacks.Algebraization.sectionsComplete_chain i
   have h3 : SectionsCompleteFiniteLocallyFree i := by
     rcases h with h1 | h2 | h3
@@ -103,12 +103,12 @@ faithfulness is recorded as `Nonempty _.FullyFaithful`;
 sets. -/
 @[stacks 0EJZ "restated as bijectivity on hom sets", sga "2 X 2.5" "special case"]
 public theorem bijective_map_finiteEtaleBaseChange_of_sectionsComplete_of_or
-    {X Y : Scheme.{u}} (i : Y ⟶ X) [IsNoetherian X] [IsClosedImmersion i]
+    {X Y : Scheme.{u}} (i : Y ⟶ X) [AlgebraicGeometry.IsNoetherian X] [IsClosedImmersion i]
     (h : SectionsCompleteQuasiAffine i ∨ SectionsCompleteAmplePowers i ∨
       SectionsCompleteFiniteLocallyFree i)
-    (A B : FiniteEtaleOver X) :
-    Function.Bijective (fun φ : A ⟶ B => (finiteEtaleBaseChange i).map φ) :=
-  (Functor.FullyFaithful.nonempty_iff_map_bijective (finiteEtaleBaseChange i)).mp
+    (A B : AlgebraicGeometry.FiniteEtaleOver X) :
+    Function.Bijective (fun φ : A ⟶ B => (AlgebraicGeometry.finiteEtaleBaseChange i).map φ) :=
+  (Functor.FullyFaithful.nonempty_iff_map_bijective (AlgebraicGeometry.finiteEtaleBaseChange i)).mp
     (fullyFaithful_finiteEtaleBaseChange_of_sectionsComplete_of_or i h) A B
 
 end Stacks.FundamentalGroup

@@ -128,7 +128,7 @@ lemma isIso_colimit_post_globalSections_abelian (S : Set (Sheaf J (Type u)))
         ∃ K' ∈ S, ∃ g : K' ⟶ G, Sheaf.IsLocallySurjective (g ≫ f))
     (h_product : ∀ K ∈ S, ∀ K' ∈ S,
       ∃ K'' ∈ S, ∃ f : K'' ⟶ K ⨯ K', Sheaf.IsLocallySurjective f)
-    (h_quasiCompact : ∀ K ∈ S, Sheaf.IsQuasiCompact K)
+    (h_quasiCompact : ∀ K ∈ S, CategoryTheory.Sheaf.IsQuasiCompact K)
     {I : Type u} [SmallCategory I] [IsFiltered I] (F : I ⥤ Sheaf J (Ab.{u})) :
     IsIso (colimit.post F (Sheaf.Γ J (Ab.{u}))) := by
   have := preservesColimit_sheafForget J F
@@ -159,7 +159,7 @@ lemma isIso_colimit_post_globalSections_abelian (S : Set (Sheaf J (Type u)))
       _ = (forget AddCommGrpCat).map (colimit.post F G) ≫ β.hom.app (colimit F) := by
             rw [← Category.assoc, heS]
   have : IsIso (colimit.post (F ⋙ U) GT) := (ConcreteCategory.isIso_iff_bijective _).2 (by
-    simpa using Sheaf.bijective_colimit_post_globalSections_of_coveringSet (F ⋙ U)
+    simpa using CategoryTheory.Sheaf.bijective_colimit_post_globalSections_of_coveringSet (F ⋙ U)
       h_terminal h_lift h_product h_quasiCompact)
   have hright : IsIso
       ((forget AddCommGrpCat).map (colimit.post F G) ≫ β.hom.app (colimit F)) := by
@@ -179,7 +179,7 @@ lemma isIso_colimit_post_rightDerived_globalSections_zero (S : Set (Sheaf J (Typ
         ∃ K' ∈ S, ∃ g : K' ⟶ G, Sheaf.IsLocallySurjective (g ≫ f))
     (h_product : ∀ K ∈ S, ∀ K' ∈ S,
       ∃ K'' ∈ S, ∃ f : K'' ⟶ K ⨯ K', Sheaf.IsLocallySurjective f)
-    (h_quasiCompact : ∀ K ∈ S, Sheaf.IsQuasiCompact K)
+    (h_quasiCompact : ∀ K ∈ S, CategoryTheory.Sheaf.IsQuasiCompact K)
     {I : Type u} [SmallCategory I] [IsFiltered I] (F : I ⥤ Sheaf J (Ab.{u})) :
     IsIso (colimit.post F ((Sheaf.Γ J (Ab.{u})).rightDerived 0)) := by
   let G := Sheaf.Γ J (Ab.{u})

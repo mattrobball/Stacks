@@ -64,7 +64,7 @@ namespace Stacks.Chow
 scheme locally of finite type over the base has delta-dimension at most one less than that of the
 ambient scheme: every irreducible component of it drops the delta-dimension by exactly one. -/
 theorem schemeDeltaDimension_isEffectiveCartierDivisor_le (C : ChowSituation.{u})
-    {Y : Scheme.{u}} (p : Y ⟶ C.S) [LocallyOfFiniteType p] [IsIntegral Y]
+    {Y : Scheme.{u}} (p : Y ⟶ C.S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral Y]
     (D : Y.IdealSheafData) (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) :
     schemeDeltaDimension C (D.subschemeι ≫ p) ≤ schemeDeltaDimension C p + (-1 : ℤ) := by
   rw [schemeDeltaDimension_eq_iSup]
@@ -173,7 +173,7 @@ theorem coe_add_neg_one (k : ℤ) : ((k + 1 : ℤ) : EInt) + (-1 : ℤ) = (k : E
 
 /-- A closed subscheme with the same delta-dimension as an effective Cartier divisor on `W` has
 delta-dimension at most `k`, when `W` has relative dimension `k + 1`. -/
-private theorem schemeDeltaDimension_le_of_eq_cartierDivisor [IsIntegral W.subscheme] {k : ℤ}
+private theorem schemeDeltaDimension_le_of_eq_cartierDivisor [AlgebraicGeometry.IsIntegral W.subscheme] {k : ℤ}
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase f W) ξ.val = k + 1)
     (D : W.subscheme.IdealSheafData) (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
@@ -191,7 +191,7 @@ the zero section, the zero fibre of `W` has delta-dimension at most `k`.
 The zero divisor of `W` is an effective Cartier divisor on `W` by Stacks 02S4 part (1), so it has
 delta-dimension at most `dim_δ(W) - 1 = k` by Stacks 02RK, and the zero fibre has the same
 delta-dimension because it has the same image in `X ×_S 𝐏¹_S`. -/
-theorem schemeDeltaDimension_zeroFiber_le [IsIntegral W.subscheme] {k : ℤ}
+theorem schemeDeltaDimension_zeroFiber_le [AlgebraicGeometry.IsIntegral W.subscheme] {k : ℤ}
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase f W) ξ.val = k + 1)
     (h₀ : ¬ Set.range W.subschemeι ⊆ Set.range (zeroSection f)) :
@@ -202,7 +202,7 @@ theorem schemeDeltaDimension_zeroFiber_le [IsIntegral W.subscheme] {k : ℤ}
 
 /-- **The delta-dimension bound on the infinity fibre.** The infinity-section twin of
 `Stacks.Chow.schemeDeltaDimension_zeroFiber_le`. -/
-theorem schemeDeltaDimension_infinityFiber_le [IsIntegral W.subscheme] {k : ℤ}
+theorem schemeDeltaDimension_infinityFiber_le [AlgebraicGeometry.IsIntegral W.subscheme] {k : ℤ}
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase f W) ξ.val = k + 1)
     (hInf : ¬ Set.range W.subschemeι ⊆ Set.range (infinitySection f)) :

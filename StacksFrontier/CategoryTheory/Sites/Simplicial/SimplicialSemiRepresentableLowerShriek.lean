@@ -96,9 +96,10 @@ shriek needs, is then available because a small site is essentially small.
 * [Stacks Project, Tag 04BG](https://stacks.math.columbia.edu/tag/04BG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -130,8 +131,8 @@ def augmentationSheafLowerShriekAdjunction :
     augmentationSheafLowerShriek J K ⊣
       (CocontinuousSimplicialSite.Augmentation.totalMorphismOfTopoi
         (augmentation J K)).inverseImage :=
-  ((totalForget K).sheafAdjunctionLowerShriek (Type u)
-    ((situation J K).totalTopology) J).ofNatIsoRight (totalInverseImageIso J K).symm
+  ((Functor.sheafAdjunctionLowerShriek (totalForget K) (Type u)
+    ((situation J K).totalTopology) J)).ofNatIsoRight (totalInverseImageIso J K).symm
 
 /-! ### The lower shriek on abelian sheaves -/
 
@@ -150,7 +151,7 @@ def augmentationAbelianLowerShriekAdjunction :
     augmentationAbelianLowerShriek J K ⊣
       (totalForget K).sheafPushforwardContinuous AddCommGrpCat.{u}
         ((situation J K).totalTopology) J :=
-  (totalForget K).sheafAdjunctionLowerShriek AddCommGrpCat.{u}
+  (Functor.sheafAdjunctionLowerShriek (totalForget K) AddCommGrpCat.{u})
     ((situation J K).totalTopology) J
 
 /-! ### The inverse image in a simplicial degree -/
@@ -236,3 +237,4 @@ end SimplicialSemiRepresentable
 end CategoryTheory
 
 end
+end Stacks

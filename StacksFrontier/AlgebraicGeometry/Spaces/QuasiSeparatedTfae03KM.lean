@@ -81,9 +81,10 @@ The two étale helpers come from
 * [Stacks Project, Tag 03E3](https://stacks.math.columbia.edu/tag/03E3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -158,8 +159,9 @@ theorem isPullback_diagonal_pullback_snd {C : Type*} [Category C] [HasPullbacks 
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Relative properties of isomorphisms and of étale charts -/
 
@@ -180,12 +182,12 @@ theorem presheaf_id_of_isIso (P : MorphismProperty (BigFppfOver B S hS))
 /-- Every represented base change of the identity of a representable presheaf is surjective. -/
 theorem presheaf_surjective_id (U : BigFppfOver B S hS) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (𝟙 (yoneda.obj U)) := by
   refine presheaf_id_of_isIso B S hS _ ?_ U
   intro V W h hh
   have := hh
-  change Surjective ((BigFppfOver.toScheme B S hS).map h)
+  change AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map h)
   infer_instance
 
 /-! ### Quasi-compactness of a representable presheaf and of a quotient -/
@@ -203,16 +205,16 @@ a compact surjective étale chart of the source, composed with the morphism, is 
 target. -/
 theorem isQuasiCompactSpace_of_surjective_etale (f : F ⟶ G)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f)
     (hetale : IsEtale B S hS f) (hF : IsQuasiCompactSpace B S hS F) :
     IsQuasiCompactSpace B S hS G := by
   obtain ⟨U, c, hU, hcsurj, hcetale⟩ := hF
   refine ⟨U, c ≫ f, hU, ?_, isEtale_comp B S hS hcetale hetale⟩
-  let P := MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  let P := MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   let _ : MorphismProperty.IsStableUnderComposition
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     ⟨fun _ _ hf hg ↦ ⟨hg.surj.comp hf.surj⟩⟩
   let _ : P.IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage
@@ -246,10 +248,10 @@ theorem isQuasiCompact_of_forall_isQuasiCompactSpace_pullback (f : F ⟶ G)
     rw [hmsnd]
     exact (IsPullback.of_hasPullback (c ≫ k) f).flip
   have hmsurj := (MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isPullback hsq.flip hcsurj
   have hmetale := (MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isPullback hsq.flip
       (presheaf_etale_of_isEtale B S hS hcetale)
   exact isQuasiCompactSpace_of_surjective_etale B S hS m hmsurj
@@ -261,16 +263,16 @@ schemes is a quasi-compact morphism of algebraic spaces: its base change along a
 representable presheaf with compact total scheme is representable with compact total scheme. -/
 theorem isQuasiCompact_of_presheaf (f : F ⟶ G)
     (hf : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@QuasiCompact.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f) :
     IsQuasiCompact B S hS f := by
   refine isQuasiCompact_of_forall_isQuasiCompactSpace_pullback B S hS f (fun U hU p ↦ ?_)
   have _ : CompactSpace ((BigFppfOver.toScheme B S hS).obj U) := hU
-  have _ : QuasiCompact ((BigFppfOver.toScheme B S hS).map (hf.rep.snd p)) :=
+  have _ : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map (hf.rep.snd p)) :=
     hf.property_snd p
   have hcompact : CompactSpace
       ((BigFppfOver.toScheme B S hS).obj (hf.rep.pullback p)) :=
-    QuasiCompact.compactSpace_of_compactSpace
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
       ((BigFppfOver.toScheme B S hS).map (hf.rep.snd p))
   exact isQuasiCompactSpace_of_iso B S hS (hf.rep.isPullback p).flip.isoPullback
     (isQuasiCompactSpace_yoneda B S hS _ hcompact)
@@ -303,7 +305,7 @@ theorem isQuasiSeparated_of_forall_isQuasiSeparated_pullback_snd (f : X ⟶ Y)
         pullback.lift_fst_assoc, pullback.lift_snd_assoc, h₁, h₂]
   have hpaste := (IsPullback.of_hasPullback σ
     (pullback.diagonal (pullback.snd f g))).flip.paste_horiz
-      (isPullback_diagonal_pullback_snd f g)
+      (CategoryTheory.Limits.isPullback_diagonal_pullback_snd f g)
   rw [hq] at hpaste
   exact isQuasiCompactSpace_of_iso B S hS hpaste.flip.isoPullback
     (hf U g (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)
@@ -312,3 +314,4 @@ theorem isQuasiSeparated_of_forall_isQuasiSeparated_pullback_snd (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

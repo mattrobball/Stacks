@@ -37,7 +37,7 @@ an ℓ-adic sheaf. There is an ℓ-adic sheaf `H` whose underlying tower present
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u u₁ u₂ v₁
 
@@ -146,18 +146,18 @@ public theorem cofinalIndex_monotone (N : ℕ → ℕ) : Monotone (cofinalIndex 
 
 end CofinalIndex
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-  ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+  ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 attribute [local instance] underlyingLevelFunctor_additive
@@ -167,7 +167,7 @@ attribute [local instance] underlyingLevelFunctor_additive
 /-- Extension of scalars from the coefficients of level `n` to those of level `k`, on
 sheaves. -/
 public abbrev levelScalarChange (n k : ℕ) (r : ZMod (ℓ ^ (n + 1)) →+* ZMod (ℓ ^ (k + 1))) :=
-  Sheaf.composeAndSheafify (SmallEtale.topology B X.obj X.property)
+  Sheaf.composeAndSheafify (topology B X.obj X.property)
     (ModuleCat.extendScalars.{0, 0, u + 1} r)
 
 /-- The unit of the scalar-change adjunction, read on underlying abelian sheaves. -/
@@ -176,15 +176,15 @@ public def levelScalarChangeUnit (n k : ℕ) (r : ZMod (ℓ ^ (n + 1)) →+* ZMo
     (underlyingLevelFunctor B X ℓ n).obj P ⟶
       (underlyingLevelFunctor B X ℓ k).obj ((levelScalarChange B X ℓ n k r).obj P) :=
   (underlyingLevelFunctor B X ℓ n).map
-    ((zmodSheafAdjunction.{u + 1, u + 1, u} (SmallEtale.topology B X.obj X.property) r).unit.app P)
+    ((zmodSheafAdjunction.{u + 1, u + 1, u} (topology B X.obj X.property) r).unit.app P)
 
 omit [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-  ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+  ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] in
 /-- That unit kills `ℓᵏ⁺¹`. -/
 public theorem levelScalarChangeUnit_condition (n k : ℕ)
@@ -192,24 +192,24 @@ public theorem levelScalarChangeUnit_condition (n k : ℕ)
     ((ℓ ^ (k + 1)) • (𝟙 ((underlyingLevelFunctor B X ℓ n).obj P))) ≫
       levelScalarChangeUnit B X ℓ n k r P = 0 :=
   map_nsmul_comp_eq_zero (underlyingLevelFunctor B X ℓ n) (ℓ ^ (k + 1)) _
-    (zmodSheafUnit_condition.{u + 1, u + 1, u} (SmallEtale.topology B X.obj X.property) r P)
+    (zmodSheafUnit_condition.{u + 1, u + 1, u} (topology B X.obj X.property) r P)
 
 /-- That unit exhibits the scalar change as the quotient by `ℓᵏ⁺¹`. -/
 public def levelScalarChangeUnit_isCokernel (n k : ℕ)
     (r : ZMod (ℓ ^ (n + 1)) →+* ZMod (ℓ ^ (k + 1))) (P : FiniteLevelSheaf.{u, u + 1} B X ℓ n) :
     IsColimit (CokernelCofork.ofπ (levelScalarChangeUnit B X ℓ n k r P)
       (levelScalarChangeUnit_condition B X ℓ n k r P)) :=
-  mapNsmulCokernel (underlyingLevelFunctor B X ℓ n) (ℓ ^ (k + 1)) _
-    (zmodSheafUnit_condition.{u + 1, u + 1, u} (SmallEtale.topology B X.obj X.property) r P)
-    (zmodSheafUnit_isCokernel.{u + 1, u + 1, u} (SmallEtale.topology B X.obj X.property) r P)
+  CategoryTheory.mapNsmulCokernel (underlyingLevelFunctor B X ℓ n) (ℓ ^ (k + 1)) _
+    (zmodSheafUnit_condition.{u + 1, u + 1, u} (topology B X.obj X.property) r P)
+    (zmodSheafUnit_isCokernel.{u + 1, u + 1, u} (topology B X.obj X.property) r P)
 
 omit [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-  ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+  ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] in
 /-- The unit of the scalar-change adjunction is natural. -/
 public theorem levelScalarChangeUnit_naturality (n k : ℕ)
@@ -218,32 +218,32 @@ public theorem levelScalarChangeUnit_naturality (n k : ℕ)
     levelScalarChangeUnit B X ℓ n k r P ≫
         (underlyingLevelFunctor B X ℓ k).map ((levelScalarChange B X ℓ n k r).map a) =
       (underlyingLevelFunctor B X ℓ n).map a ≫ levelScalarChangeUnit B X ℓ n k r Q := by
-  let adj := zmodSheafAdjunction.{u + 1, u + 1, u} (SmallEtale.topology B X.obj X.property) r
+  let adj := zmodSheafAdjunction.{u + 1, u + 1, u} (topology B X.obj X.property) r
   change (underlyingLevelFunctor B X ℓ n).map (adj.unit.app P) ≫
       (underlyingLevelFunctor B X ℓ n).map (((levelScalarChange B X ℓ n k r) ⋙
-        sheafCompose (SmallEtale.topology B X.obj X.property)
+        sheafCompose (topology B X.obj X.property)
           (ModuleCat.restrictScalars.{u + 1, 0, 0} r)).map a) =
     (underlyingLevelFunctor B X ℓ n).map a ≫ (underlyingLevelFunctor B X ℓ n).map (adj.unit.app Q)
   rw [← Functor.map_comp, ← Functor.map_comp]
   exact (underlyingLevelFunctor B X ℓ n).congr_map (adj.unit.naturality a).symm
 
 omit [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-  ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+  ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] in
 /-- A morphism which is an isomorphism on the quotients by `ℓᵏ⁺¹` becomes an isomorphism after
 scalar change to level `k`. -/
 public theorem levelScalarChange_map_isIso (n k : ℕ)
     (r : ZMod (ℓ ^ (n + 1)) →+* ZMod (ℓ ^ (k + 1)))
     {P Q : FiniteLevelSheaf.{u, u + 1} B X ℓ n} (a : P ⟶ Q)
-    [IsIso (scalarCokernelMap (ℓ ^ (k + 1)) ((underlyingLevelFunctor B X ℓ n).map a))] :
+    [IsIso (CategoryTheory.scalarCokernelMap (ℓ ^ (k + 1)) ((underlyingLevelFunctor B X ℓ n).map a))] :
     IsIso ((levelScalarChange B X ℓ n k r).map a) := by
   have : IsIso ((underlyingLevelFunctor B X ℓ k).map ((levelScalarChange B X ℓ n k r).map a)) :=
-    scalarQuotientMap_isIso (ℓ ^ (k + 1)) ((underlyingLevelFunctor B X ℓ n).map a)
+    CategoryTheory.scalarQuotientMap_isIso (ℓ ^ (k + 1)) ((underlyingLevelFunctor B X ℓ n).map a)
       (levelScalarChangeUnit B X ℓ n k r P) (levelScalarChangeUnit B X ℓ n k r Q)
       (levelScalarChangeUnit_condition B X ℓ n k r P)
       (levelScalarChangeUnit_condition B X ℓ n k r Q)
@@ -252,7 +252,7 @@ public theorem levelScalarChange_map_isIso (n k : ℕ)
       _ (levelScalarChangeUnit_naturality B X ℓ n k r a)
   exact isIso_of_reflects_iso _ (underlyingLevelFunctor B X ℓ k)
 
-variable [Fact ℓ.Prime] [IsNoetherian X.obj]
+variable [Fact ℓ.Prime] [AlgebraicGeometry.IsNoetherian X.obj]
 
 namespace LAdicSheaf
 
@@ -265,7 +265,7 @@ level the transition map of the levelwise kernels is an isomorphism on the quoti
 public theorem epiKernel_eventually_constant_quotients {F G : LAdicSheaf.{u, u + 1} B X ℓ}
     (f : F ⟶ G) [Epi f] :
     ∀ k : ℕ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
-      IsIso (scalarCokernelMap (ℓ ^ (k + 1)) (underlyingRawKernelTransition B X ℓ f n)) := by
+      IsIso (CategoryTheory.scalarCokernelMap (ℓ ^ (k + 1)) (underlyingRawKernelTransition B X ℓ f n)) := by
   obtain ⟨c, hc⟩ := underlyingLAdic_torsion_divisibility B X ℓ G
   intro k
   refine ⟨c + k, fun n hn => ?_⟩
@@ -279,8 +279,8 @@ public theorem epiKernel_eventually_constant_quotients {F G : LAdicSheaf.{u, u +
     omega
   have := (epi_iff_app_epi f).1 inferInstance (n + 1)
   have := underlyingRawKernelTransition_epi B X ℓ f n
-  apply scalarCokernelMap_isIso
-  apply kernelTransition_scalar_quotient_zero
+  apply CategoryTheory.scalarCokernelMap_isIso
+  apply CategoryTheory.kernelTransition_scalar_quotient_zero
     ((underlyingLevelFunctor B X ℓ (n + 1)).map (f.app (n + 1)))
     (underlyingLAdicTransition B X ℓ F n)
     (ℓ ^ (n + 1)) (ℓ ^ (k + 1)) (ℓ ^ (n - k)) (ℓ ^ (n - k + 1)) ha
@@ -300,14 +300,14 @@ public theorem epiKernel_eventually_constant_quotients {F G : LAdicSheaf.{u, u +
 public theorem epiKernel_eventually_constant_reductions {F G : LAdicSheaf.{u, u + 1} B X ℓ}
     (f : F ⟶ G) [Epi f] :
     ∀ k : ℕ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n → (h : k ≤ n) →
-      IsIso ((Sheaf.composeAndSheafify (SmallEtale.topology B X.obj X.property)
+      IsIso ((Sheaf.composeAndSheafify (topology B X.obj X.property)
         (ModuleCat.extendScalars.{0, 0, u + 1}
           (ZMod.castHom (pow_dvd_pow ℓ (by omega : k + 1 ≤ n + 2)) _ :
             ZMod (ℓ ^ (n + 2)) →+* ZMod (ℓ ^ (k + 1))))).map (rawKernelTransition f n)) := by
   intro k
   obtain ⟨N, hN⟩ := epiKernel_eventually_constant_quotients B X ℓ f k
   refine ⟨N, fun n hn _ => ?_⟩
-  have : IsIso (scalarCokernelMap (ℓ ^ (k + 1))
+  have : IsIso (CategoryTheory.scalarCokernelMap (ℓ ^ (k + 1))
       ((underlyingLevelFunctor B X ℓ (n + 1)).map (rawKernelTransition f n))) := hN n hn
   exact levelScalarChange_map_isIso B X ℓ (n + 1) k _ (rawKernelTransition f n)
 
@@ -350,8 +350,8 @@ private theorem underlyingRawKernelTower_map_succ {F G : LAdicSheaf.{u, u + 1} B
 /-- For an epimorphism, every transition map of the tower of underlying levelwise kernels is an
 epimorphism. -/
 public theorem underlyingRawKernelTower_epi {F G : LAdicSheaf.{u, u + 1} B X ℓ} (f : F ⟶ G)
-    [Epi f] {n m : ℕ} (h : n ≤ m) : Epi (towerMap (underlyingRawKernelTower B X ℓ f) h) := by
-  apply inverseSystem_map_epi_of_succ
+    [Epi f] {n m : ℕ} (h : n ≤ m) : Epi (CategoryTheory.towerMap (underlyingRawKernelTower B X ℓ f) h) := by
+  apply CategoryTheory.inverseSystem_map_epi_of_succ
   intro k
   rw [underlyingRawKernelTower_map_succ]
   exact underlyingRawKernelTransition_epi B X ℓ f k
@@ -361,7 +361,7 @@ presented objects are the levels of an ℓ-adic sheaf. -/
 public theorem epiKernel_has_presentation {F G : LAdicSheaf.{u, u + 1} B X ℓ} (f : F ⟶ G)
     [Epi f] :
     ∃ H : LAdicSheaf.{u, u + 1} B X ℓ,
-      Nonempty {P : QuotientPresentation (underlyingRawKernelTower B X ℓ f) ℓ //
+      Nonempty {P : CategoryTheory.QuotientPresentation (underlyingRawKernelTower B X ℓ f) ℓ //
         P.obj = fun n => underlyingLAdicLevel B X ℓ H n} := by
   classical
   obtain ⟨H, N, ⟨e⟩⟩ := epiKernel_stable_level_representatives B X ℓ f
@@ -393,21 +393,21 @@ public theorem epiKernel_has_presentation {F G : LAdicSheaf.{u, u + 1} B X ℓ} 
       (levelScalarChangeUnit_isCokernel B X ℓ (M n) n (r n) (kernel (f.app (M n))))
     exact Cofork.ext (E n).symm (by rfl)
   · intro n m h
-    apply inverseSystem_map_isIso_of_succ
-      (underlyingRawKernelTower B X ℓ f ⋙ scalarCokernelFunctor _ (ℓ ^ (n + 1))) h
+    apply CategoryTheory.inverseSystem_map_isIso_of_succ
+      (underlyingRawKernelTower B X ℓ f ⋙ CategoryTheory.scalarCokernelFunctor _ (ℓ ^ (n + 1))) h
     intro k hk
-    change IsIso (scalarCokernelMap (ℓ ^ (n + 1))
+    change IsIso (CategoryTheory.scalarCokernelMap (ℓ ^ (n + 1))
       ((underlyingRawKernelTower B X ℓ f).map (homOfLE (Nat.le_succ k)).op))
     rw [underlyingRawKernelTower_map_succ]
     exact hJ n k ((hJ' n).trans hk)
 
 omit [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-  ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+  ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [Fact ℓ.Prime] [AlgebraicGeometry.IsNoetherian X.obj] in
 /-- A candidate transition map whose underlying map exhibits the lower level as the quotient by
@@ -426,7 +426,7 @@ public theorem reduction_isIso_of_underlying_cokernel (n : ℕ)
     simpa only [Functor.map_comp, Functor.map_nsmul, U.map_id, Functor.map_zero]
       using U.congr_map (scalarAdjunction_unit_condition B X ℓ n A)
   have hqc : IsColimit (CokernelCofork.ofπ q hq) :=
-    mapNsmulCokernel U _ _ (scalarAdjunction_unit_condition B X ℓ n A)
+    CategoryTheory.mapNsmulCokernel U _ _ (scalarAdjunction_unit_condition B X ℓ n A)
       (scalarAdjunction_unit_isCokernel B X ℓ n A)
   have ha : q ≫ (underlyingLevelFunctor B X ℓ n).map a = 𝟙 (U.obj A) ≫ U.map t := by
     rw [Category.id_comp]
@@ -436,24 +436,24 @@ public theorem reduction_isIso_of_underlying_cokernel (n : ℕ)
     apply U.congr_map
     exact ((scalarAdjunction B X ℓ n).homEquiv_unit A D a).symm.trans
       (FiniteLevelSheaf.scalarReductionMap_comp B X ℓ n A D t)
-  have : IsIso (scalarCokernelMap (ℓ ^ (n + 1)) (𝟙 (U.obj A))) := by
-    change IsIso ((scalarCokernelFunctor _ (ℓ ^ (n + 1))).map (𝟙 (U.obj A)))
+  have : IsIso (CategoryTheory.scalarCokernelMap (ℓ ^ (n + 1)) (𝟙 (U.obj A))) := by
+    change IsIso ((CategoryTheory.scalarCokernelFunctor _ (ℓ ^ (n + 1))).map (𝟙 (U.obj A)))
     infer_instance
   have : IsIso ((underlyingLevelFunctor B X ℓ n).map a) :=
-    scalarQuotientMap_isIso (ℓ ^ (n + 1)) (𝟙 (U.obj A)) q (U.map t) hq ht hqc htc _ ha
+    CategoryTheory.scalarQuotientMap_isIso (ℓ ^ (n + 1)) (𝟙 (U.obj A)) q (U.map t) hq ht hqc htc _ ha
   exact isIso_of_reflects_iso a (underlyingLevelFunctor B X ℓ n)
 
 /-- The ℓ-adic sheaf whose levels are those of `H` and whose transition maps are those of the
 presented tower, pulled back through the full and faithful forgetful functor. -/
 public abbrev sheafOfPresentation
-    {S : ℕᵒᵖ ⥤ Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}}
-    (H : LAdicSheaf.{u, u + 1} B X ℓ) (P : QuotientPresentation S ℓ)
+    {S : ℕᵒᵖ ⥤ Sheaf (topology B X.obj X.property) AddCommGrpCat.{u + 1}}
+    (H : LAdicSheaf.{u, u + 1} B X ℓ) (P : CategoryTheory.QuotientPresentation S ℓ)
     (hP : P.obj = fun n => underlyingLAdicLevel B X ℓ H n) : LAdicSheaf.{u, u + 1} B X ℓ := by
   let e n : P.obj n ≅ underlyingLAdicLevel B X ℓ H n := eqToIso (congrFun hP n)
   let t n : (underlyingLevelFunctor B X ℓ (n + 1)).obj (H.level (n + 1)) ⟶
       (underlyingLevelFunctor B X ℓ (n + 1)).obj
         ((restrictScalarsFunctor B X ℓ n).obj (H.level n)) :=
-    (e (n + 1)).inv ≫ presentationTransition P n ≫
+    (e (n + 1)).inv ≫ CategoryTheory.presentationTransition P n ≫
       ((e n).hom : P.obj n ⟶ (underlyingLevelFunctor B X ℓ (n + 1)).obj
         ((restrictScalarsFunctor B X ℓ n).obj (H.level n)))
   let T n : H.level (n + 1) ⟶ (restrictScalarsFunctor B X ℓ n).obj (H.level n) :=
@@ -465,19 +465,19 @@ public abbrev sheafOfPresentation
     reduction_isIso := ?_ }
   intro n
   have ht : ((ℓ ^ (n + 1)) • (𝟙 (underlyingLAdicLevel B X ℓ H (n + 1)))) ≫ t n = 0 :=
-    nsmul_hom_eq_zero _ _ (underlyingLAdicLevel_annihilated B X ℓ H n)
+    CategoryTheory.nsmul_hom_eq_zero _ _ (underlyingLAdicLevel_annihilated B X ℓ H n)
   have ht' : ((ℓ ^ (n + 1)) • (𝟙 (underlyingLAdicLevel B X ℓ H (n + 1)))) ≫
       (underlyingLevelFunctor B X ℓ (n + 1)).map (T n) = 0 := by
     simpa only [T, Functor.map_preimage] using ht
   apply reduction_isIso_of_underlying_cokernel B X ℓ n _ _ (T n) ht'
-  haveI : IsIso (scalarCokernelMap (ℓ ^ (n + 1)) (e (n + 1)).inv) := by
-    change IsIso ((scalarCokernelFunctor _ (ℓ ^ (n + 1))).map (e (n + 1)).inv)
+  haveI : IsIso (CategoryTheory.scalarCokernelMap (ℓ ^ (n + 1)) (e (n + 1)).inv) := by
+    change IsIso ((CategoryTheory.scalarCokernelFunctor _ (ℓ ^ (n + 1))).map (e (n + 1)).inv)
     infer_instance
-  let h := scalarQuotient_comp_isCokernel _ (e (n + 1)).inv
-    (presentationTransition P n) _ (presentationTransition_isCokernel P n)
+  let h := CategoryTheory.scalarQuotient_comp_isCokernel _ (e (n + 1)).inv
+    (CategoryTheory.presentationTransition P n) _ (CategoryTheory.presentationTransition_isCokernel P n)
   apply IsColimit.ofIsoColimit h
   refine Cofork.ext (e n) ?_
-  change ((e (n + 1)).inv ≫ presentationTransition P n) ≫ (e n).hom = _
+  change ((e (n + 1)).inv ≫ CategoryTheory.presentationTransition P n) ≫ (e n).hom = _
   rw [Category.assoc]
   exact ((underlyingLevelFunctor B X ℓ (n + 1)).map_preimage
     (X := H.level (n + 1)) (Y := (restrictScalarsFunctor B X ℓ n).obj (H.level n)) (t n)).symm
@@ -485,18 +485,18 @@ public abbrev sheafOfPresentation
 /-- The underlying tower of `Stacks.EtaleCohomology.LAdicSheaf.sheafOfPresentation` is the
 presented tower. -/
 public def sheafOfPresentationIso
-    {S : ℕᵒᵖ ⥤ Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}}
-    (H : LAdicSheaf.{u, u + 1} B X ℓ) (P : QuotientPresentation S ℓ)
+    {S : ℕᵒᵖ ⥤ Sheaf (topology B X.obj X.property) AddCommGrpCat.{u + 1}}
+    (H : LAdicSheaf.{u, u + 1} B X ℓ) (P : CategoryTheory.QuotientPresentation S ℓ)
     (hP : P.obj = fun n => underlyingLAdicLevel B X ℓ H n) :
-    underlyingLAdicTower B X ℓ (sheafOfPresentation B X ℓ H P hP) ≅ presentationTower P := by
+    underlyingLAdicTower B X ℓ (sheafOfPresentation B X ℓ H P hP) ≅ CategoryTheory.presentationTower P := by
   let e n : P.obj n ≅ underlyingLAdicLevel B X ℓ H n := eqToIso (congrFun hP n)
-  let a : underlyingLAdicTower B X ℓ (sheafOfPresentation B X ℓ H P hP) ⟶ presentationTower P :=
+  let a : underlyingLAdicTower B X ℓ (sheafOfPresentation B X ℓ H P hP) ⟶ CategoryTheory.presentationTower P :=
     NatTrans.ofOpSequence (fun n => (e n).inv) (fun n => by
       have key : underlyingLAdicTransition B X ℓ (sheafOfPresentation B X ℓ H P hP) n =
-          (e (n + 1)).inv ≫ presentationTransition P n ≫ (e n).hom :=
+          (e (n + 1)).inv ≫ CategoryTheory.presentationTransition P n ≫ (e n).hom :=
         (underlyingLevelFunctor B X ℓ (n + 1)).map_preimage _
-      have hcancel : ((e (n + 1)).inv ≫ presentationTransition P n ≫ (e n).hom) ≫ (e n).inv =
-          (e (n + 1)).inv ≫ presentationTransition P n := by
+      have hcancel : ((e (n + 1)).inv ≫ CategoryTheory.presentationTransition P n ≫ (e n).hom) ≫ (e n).inv =
+          (e (n + 1)).inv ≫ CategoryTheory.presentationTransition P n := by
         rw [Category.assoc, Category.assoc, Iso.hom_inv_id, Category.comp_id]
       simp only [underlyingLAdicTower, Functor.ofOpSequence_map_homOfLE_succ]
       exact (congrArg (fun z => z ≫ (e n).inv) key).trans hcancel)

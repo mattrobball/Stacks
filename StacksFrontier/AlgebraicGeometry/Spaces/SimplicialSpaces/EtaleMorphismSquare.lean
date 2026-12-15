@@ -51,16 +51,18 @@ that is a 2-isomorphism of morphisms of ringed topoi (Stacks 04IC).
 * [Stacks Project, Tag 04IC](https://stacks.math.columbia.edu/tag/04IC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The morphism of ringed spaces-étale topoi of a morphism of algebraic spaces -/
 
@@ -102,7 +104,7 @@ end BaseChange
 
 variable {A A' : SimplicialObject.Augmented (AlgebraicSpaces B S hS)}
 
-open EtaleComponent SimplicialSiteSituation.Augmentation
+open EtaleComponent _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation
 
 namespace EtaleComponent
 
@@ -164,9 +166,9 @@ cartesian arrow over `φ` at the image of `W ×_{Y₋₁} X₋₁`. -/
 theorem totalFunctor_map_ιNatTrans_baseObj (h : A ⟶ A') {m n : SimplexCategory} (φ : m ⟶ n)
     (W : SpacesEtale B S hS A'.right) :
     (etaleSimplicialSiteMorphism h).totalFunctor.map
-        ((Pseudofunctor.CoGrothendieck.ιNatTrans (etaleSimplicialSite A').totalPseudofunctor
+        ((CategoryTheory.Pseudofunctor.CoGrothendieck.ιNatTrans (etaleSimplicialSite A').totalPseudofunctor
           φ.op).app (Sum.inl W : Index A' m)) =
-      (Pseudofunctor.CoGrothendieck.ιNatTrans (etaleSimplicialSite A).totalPseudofunctor
+      (CategoryTheory.Pseudofunctor.CoGrothendieck.ιNatTrans (etaleSimplicialSite A).totalPseudofunctor
           φ.op).app (Sum.inl ((spacesBaseChange B S hS h.right).functor.obj W) : Index A m) := by
   refine Pseudofunctor.CoGrothendieck.Hom.ext _ _ rfl ?_
   change (mapFunctor h n).map (𝟙 _) ≫ eqToHom _ = 𝟙 _ ≫ eqToHom _
@@ -427,13 +429,13 @@ theorem etalePushforwardProjection_zero_injective
 /-- The direct image along `h₋₁` of the projection of `a_*F` to a degree, on a section. -/
 theorem spacesBaseChange_pushforward_map_projection_apply (h : A ⟶ A')
     (F : Sheaf (etaleSimplicialSite A).totalTopology (Type (u + 1))) (n : SimplexCategory)
-    (α : (pushforward (etaleSituation A) (Cat.of (SpacesEtale B S hS A.right))
+    (α : (CategoryTheory.SimplicialSiteSituation.Augmentation.pushforward (etaleSituation A) (Cat.of (SpacesEtale B S hS A.right))
         (SpacesEtale.topology B S hS A.right) (etaleAugmentation A)).obj F ⟶
       (componentPushforward (etaleSituation A) (Cat.of (SpacesEtale B S hS A.right))
         (SpacesEtale.topology B S hS A.right) (etaleAugmentation A) n).obj F)
     (W : SpacesEtale B S hS A'.right)
     (s : ((spacesBaseChange_isMorphismOfSites B S hS h.right).morphismOfTopoi.pushforward.obj
-      ((pushforward (etaleSituation A) (Cat.of (SpacesEtale B S hS A.right))
+      ((CategoryTheory.SimplicialSiteSituation.Augmentation.pushforward (etaleSituation A) (Cat.of (SpacesEtale B S hS A.right))
         (SpacesEtale.topology B S hS A.right) (etaleAugmentation A)).obj F)).obj.obj (op W)) :
     ((spacesBaseChange_isMorphismOfSites B S hS h.right).morphismOfTopoi.pushforward.map
         α).hom.app (op W) s = α.hom.app (op ((spacesBaseChange B S hS h.right).functor.obj W)) s :=
@@ -445,7 +447,7 @@ theorem etaleSquare_hom_ext (h : A ⟶ A')
     (F : Sheaf (etaleSimplicialSite A).totalTopology (Type (u + 1)))
     {P : Sheaf (SpacesEtale.topology B S hS A'.right) (Type (u + 1))}
     (f g : P ⟶ (spacesBaseChange_isMorphismOfSites B S hS h.right).morphismOfTopoi.pushforward.obj
-      ((pushforward (etaleSituation A) (Cat.of (SpacesEtale B S hS A.right))
+      ((CategoryTheory.SimplicialSiteSituation.Augmentation.pushforward (etaleSituation A) (Cat.of (SpacesEtale B S hS A.right))
         (SpacesEtale.topology B S hS A.right) (etaleAugmentation A)).obj F))
     (hfg : ∀ W x,
       ((spacesBaseChange_isMorphismOfSites B S hS h.right).morphismOfTopoi.pushforward.map
@@ -665,3 +667,4 @@ def etaleSquareTwoIso (h : A ⟶ A') :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

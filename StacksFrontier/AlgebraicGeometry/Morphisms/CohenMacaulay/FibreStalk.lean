@@ -69,7 +69,7 @@ universe u
 namespace AlgebraicGeometry
 
 /-- A flat morphism of locally Noetherian schemes with Cohen–Macaulay source. -/
-public structure FlatMorphismWithCohenMacaulaySource where
+public structure _root_.Stacks.AlgebraicGeometry.FlatMorphismWithCohenMacaulaySource where
   /-- The source scheme. -/
   X : Scheme.{u}
   /-- The target scheme. -/
@@ -83,16 +83,16 @@ public structure FlatMorphismWithCohenMacaulaySource where
   /-- The morphism is flat. -/
   [flat : Flat f]
   /-- The source is Cohen–Macaulay. -/
-  sourceCohenMacaulay : IsCohenMacaulay X
+  sourceCohenMacaulay : Stacks.AlgebraicGeometry.IsCohenMacaulay X
 
 attribute [instance]
-  FlatMorphismWithCohenMacaulaySource.sourceLocallyNoetherian
-  FlatMorphismWithCohenMacaulaySource.targetLocallyNoetherian
-  FlatMorphismWithCohenMacaulaySource.flat
+  Stacks.AlgebraicGeometry.FlatMorphismWithCohenMacaulaySource.sourceLocallyNoetherian
+  Stacks.AlgebraicGeometry.FlatMorphismWithCohenMacaulaySource.targetLocallyNoetherian
+  Stacks.AlgebraicGeometry.FlatMorphismWithCohenMacaulaySource.flat
 
 /-- A localization of a local ring at a submonoid of units is the ring itself, as an
 algebra. -/
-private noncomputable def localizationEquivOfSurjective
+private noncomputable def _root_.Stacks.AlgebraicGeometry.localizationEquivOfSurjective
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     [IsLocalRing R] [IsLocalRing S] (M : Submonoid R) [IsLocalization M S]
     (h : Function.Surjective (algebraMap R S)) : R ≃ₐ[R] S := by
@@ -105,7 +105,7 @@ private noncomputable def localizationEquivOfSurjective
 /-- **The local ring of a fibre, presented at the canonical fibre point.** The quotient of the
 local ring of `X` at `f.fiberι _ (f.asFiber x)` by the extension of the maximal ideal of the
 local ring of `Y` is the local ring of the fibre, compatibly with the canonical stalk map. -/
-public theorem quotientStalk_bridge {X Y : Scheme.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.quotientStalk_bridge {X Y : Scheme.{u}}
     (f : X ⟶ Y) (x : X) :
     ∃ e :
       ((X.presheaf.stalk (f.fiberι (f x) (f.asFiber x))) ⧸
@@ -165,7 +165,7 @@ public theorem quotientStalk_bridge {X Y : Scheme.{u}}
   let _ : IsLocalRing Q :=
     IsLocalRing.of_surjective' (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective
   let _ := eQT.toRingEquiv.isLocalRing
-  obtain ⟨φ, hleft, _, hLoc⟩ := BaseChangeStalk.pullback_stalk_isLocalization f g z
+  obtain ⟨φ, hleft, _, hLoc⟩ := Stacks.AlgebraicGeometry.BaseChangeStalk.pullback_stalk_isLocalization f g z
   let T := TensorProduct R A B
   let _ : Algebra T C := φ.toAlgebra
   obtain ⟨M, hM⟩ := hLoc
@@ -175,7 +175,7 @@ public theorem quotientStalk_bridge {X Y : Scheme.{u}}
     obtain ⟨a, ha⟩ := pX.stalkMap_surjective z c
     exact ⟨Algebra.TensorProduct.includeLeft (R := R) (S := A) (A := A) (B := B) a,
       (DFunLike.congr_fun hleft a).trans ha⟩
-  let eLoc : T ≃ₐ[T] C := localizationEquivOfSurjective M hφsurj
+  let eLoc : T ≃ₐ[T] C := Stacks.AlgebraicGeometry.localizationEquivOfSurjective M hφsurj
   refine ⟨eQT.toRingEquiv.trans eLoc.toRingEquiv, fun b => ?_⟩
   change A at b
   have hmk : eQT (Ideal.Quotient.mk I b) =
@@ -185,7 +185,7 @@ public theorem quotientStalk_bridge {X Y : Scheme.{u}}
   have heLoc (t : T) : eLoc t = φ t := by
     calc
       eLoc t = algebraMap T C t := by
-        simpa [eLoc, localizationEquivOfSurjective] using eLoc.commutes t
+        simpa [eLoc, Stacks.AlgebraicGeometry.localizationEquivOfSurjective] using eLoc.commutes t
       _ = φ t := rfl
   change eLoc (eQT (Ideal.Quotient.mk I b)) = _
   rw [hmk, heLoc]
@@ -194,7 +194,7 @@ public theorem quotientStalk_bridge {X Y : Scheme.{u}}
 /-- **The fibre of a morphism of spectra is the spectrum of the fibre ring**, Mathlib's
 `AlgebraicGeometry.Spec.fiberToSpecResidueFieldIso` read as an isomorphism of the fibres rather
 than of the arrows down to `Spec κ(𝔭)`. -/
-public noncomputable def specMapFiberIsoSpecFiberRing {R S : Type u} [CommRing R] [CommRing S]
+public noncomputable def _root_.Stacks.AlgebraicGeometry.specMapFiberIsoSpecFiberRing {R S : Type u} [CommRing R] [CommRing S]
     [Algebra R S] (p : PrimeSpectrum R) :
     (Spec.map (CommRingCat.ofHom (algebraMap R S))).fiber p ≅
       Spec (CommRingCat.of (p.asIdeal.Fiber S)) :=
@@ -204,7 +204,7 @@ public noncomputable def specMapFiberIsoSpecFiberRing {R S : Type u} [CommRing R
 Both `f` and the inclusion of the residue field are transported along `Y.isoSpec`, which is a
 monomorphism, so the two pullback squares have isomorphic vertices
 (`pullbackMap_of_comp_mono_isIso`), and the source is then transported along `X.isoSpec`. -/
-public noncomputable def fiberIsoSpecMapFiberAppTop {X Y : Scheme.{u}} (f : X ⟶ Y)
+public noncomputable def _root_.Stacks.AlgebraicGeometry.fiberIsoSpecMapFiberAppTop {X Y : Scheme.{u}} (f : X ⟶ Y)
     [IsAffine X] [IsAffine Y] (y : Y) :
     f.fiber y ≅ (Spec.map f.appTop).fiber (Y.isoSpec.hom y) := by
   let p : Spec Γ(Y, ⊤) := Y.isoSpec.hom y
@@ -223,7 +223,7 @@ public noncomputable def fiberIsoSpecMapFiberAppTop {X Y : Scheme.{u}} (f : X �
     pullback.map f (Y.fromSpecResidueField y) (f ≫ Y.isoSpec.hom)
       (Y.fromSpecResidueField y ≫ Y.isoSpec.hom) (𝟙 X)
       (𝟙 (Spec (Y.residueField y))) Y.isoSpec.hom (by simp) (by simp)
-  have hm₀ : IsIso m₀ := pullbackMap_of_comp_mono_isIso f
+  have hm₀ : IsIso m₀ := Stacks.AlgebraicGeometry.pullbackMap_of_comp_mono_isIso f
     (Y.fromSpecResidueField y) Y.isoSpec.hom
   let m₁ : pullback (f ≫ Y.isoSpec.hom)
       (Y.fromSpecResidueField y ≫ Y.isoSpec.hom) ⟶
@@ -248,17 +248,17 @@ syntactically a `PrimeSpectrum` and `p.asIdeal.IsPrime` fails to synthesize.
 This is the affine chart description of a scheme-theoretic fibre. It was already present in this
 file as a chain of local `let`s inside the Noetherianity proofs below, where no search for it
 could find it; the proofs now call it. -/
-public noncomputable def fiberIsoSpecFiberRing {X Y : Scheme.{u}} (f : X ⟶ Y)
+public noncomputable def _root_.Stacks.AlgebraicGeometry.fiberIsoSpecFiberRing {X Y : Scheme.{u}} (f : X ⟶ Y)
     [IsAffine X] [IsAffine Y] (y : Y) (p : PrimeSpectrum ↑Γ(Y, ⊤))
     (hp : Y.isoSpec.hom y = p) :
     letI : Algebra ↑Γ(Y, ⊤) ↑Γ(X, ⊤) := f.appTop.hom.toAlgebra
     f.fiber y ≅ Spec (CommRingCat.of (p.asIdeal.Fiber ↑Γ(X, ⊤))) :=
   letI : Algebra ↑Γ(Y, ⊤) ↑Γ(X, ⊤) := f.appTop.hom.toAlgebra
-  hp ▸ (fiberIsoSpecMapFiberAppTop f y).trans
-    (specMapFiberIsoSpecFiberRing (S := ↑Γ(X, ⊤)) (Y.isoSpec.hom y))
+  hp ▸ (Stacks.AlgebraicGeometry.fiberIsoSpecMapFiberAppTop f y).trans
+    (Stacks.AlgebraicGeometry.specMapFiberIsoSpecFiberRing (S := ↑Γ(X, ⊤)) (Y.isoSpec.hom y))
 
 /-- Every fibre of a morphism from the spectrum of a Noetherian ring is locally Noetherian. -/
-private theorem isLocallyNoetherian_affine_fiber {R S : Type u}
+private theorem _root_.Stacks.AlgebraicGeometry.isLocallyNoetherian_affine_fiber {R S : Type u}
     [CommRing R] [CommRing S] (φ : R →+* S) [IsNoetherianRing S]
     (p : PrimeSpectrum R) :
     IsLocallyNoetherian ((Spec.map (CommRingCat.ofHom φ)).fiber p) := by
@@ -269,7 +269,7 @@ private theorem isLocallyNoetherian_affine_fiber {R S : Type u}
     let e := Ideal.Fiber.algEquivQuotient (R := R) (S := S) p.asIdeal
     exact isNoetherianRing_of_ringEquiv _ e.symm.toRingEquiv
   let W := p.asIdeal.Fiber S
-  let i : (f.fiber p) ≅ Spec (.of W) := specMapFiberIsoSpecFiberRing (R := R) (S := S) p
+  let i : (f.fiber p) ≅ Spec (.of W) := Stacks.AlgebraicGeometry.specMapFiberIsoSpecFiberRing (R := R) (S := S) p
   have : IsAffine (f.fiber p) := IsAffine.of_isIso i.hom
   have hΓ : IsNoetherianRing Γ(f.fiber p, ⊤) := isNoetherianRing_of_ringEquiv W
     ((Scheme.Γ.mapIso i.op).symm.trans (Scheme.ΓSpecIso (.of W))).commRingCatIsoToRingEquiv.symm
@@ -280,20 +280,20 @@ private theorem isLocallyNoetherian_affine_fiber {R S : Type u}
 
 /-- Every fibre of a morphism of affine schemes with locally Noetherian source is locally
 Noetherian. -/
-private lemma isLocallyNoetherian_affineSource_affineTarget_fiber {X Y : Scheme.{u}}
+private lemma _root_.Stacks.AlgebraicGeometry.isLocallyNoetherian_affineSource_affineTarget_fiber {X Y : Scheme.{u}}
     (f : X ⟶ Y) [IsAffine X] [IsAffine Y] [IsLocallyNoetherian X] (y : Y) :
     IsLocallyNoetherian (f.fiber y) := by
   let p : Spec Γ(Y, ⊤) := Y.isoSpec.hom y
-  let e : f.fiber y ≅ (Spec.map f.appTop).fiber p := fiberIsoSpecMapFiberAppTop f y
+  let e : f.fiber y ≅ (Spec.map f.appTop).fiber p := Stacks.AlgebraicGeometry.fiberIsoSpecMapFiberAppTop f y
   have : IsNoetherianRing Γ(X, ⊤) :=
     IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top X⟩
   have : IsLocallyNoetherian ((Spec.map f.appTop).fiber p) :=
-    isLocallyNoetherian_affine_fiber f.appTop.hom p
+    Stacks.AlgebraicGeometry.isLocallyNoetherian_affine_fiber f.appTop.hom p
   exact isLocallyNoetherian_of_isOpenImmersion e.hom
 
 /-- Every fibre of a morphism to an affine scheme with locally Noetherian source is locally
 Noetherian. -/
-private lemma isLocallyNoetherian_affineTarget_fiber {X Y : Scheme.{u}}
+private lemma _root_.Stacks.AlgebraicGeometry.isLocallyNoetherian_affineTarget_fiber {X Y : Scheme.{u}}
     (f : X ⟶ Y) [IsLocallyNoetherian X] [IsAffine Y] (y : Y) :
     IsLocallyNoetherian (f.fiber y) := by
   let 𝒰 := X.affineCover
@@ -304,11 +304,11 @@ private lemma isLocallyNoetherian_affineTarget_fiber {X Y : Scheme.{u}}
   have : IsOpenImmersion (𝒰.f i) := 𝒰.map_prop i
   have : IsLocallyNoetherian (𝒰.X i) :=
     isLocallyNoetherian_of_isOpenImmersion (𝒰.f i)
-  exact isLocallyNoetherian_affineSource_affineTarget_fiber (𝒰.f i ≫ f) y
+  exact Stacks.AlgebraicGeometry.isLocallyNoetherian_affineSource_affineTarget_fiber (𝒰.f i ≫ f) y
 
 /-- Every scheme-theoretic fibre of a morphism with locally Noetherian source is locally
 Noetherian. -/
-public theorem isLocallyNoetherian_fiber {X Y : Scheme.{u}}
+public theorem _root_.Stacks.Root.AlgebraicGeometry.isLocallyNoetherian_fiber {X Y : Scheme.{u}}
     (f : X ⟶ Y) [IsLocallyNoetherian X] (y : Y) :
     IsLocallyNoetherian (f.fiber y) := by
   let U := (Y.affineCover.f (Y.affineCover.idx y)).opensRange
@@ -319,7 +319,7 @@ public theorem isLocallyNoetherian_fiber {X Y : Scheme.{u}}
   let yU : U.toScheme := ⟨y, hy⟩
   have : IsAffine U.toScheme := hU
   have hUfiber : IsLocallyNoetherian (fU.fiber yU) :=
-    isLocallyNoetherian_affineTarget_fiber fU yU
+    Stacks.AlgebraicGeometry.isLocallyNoetherian_affineTarget_fiber fU yU
   let hPull := (isPullback_morphismRestrict f U).flip
   let hFib := isPullback_fiberToSpecResidueField_of_isPullback hPull yU
   let m := pullback.map fU (U.toScheme.fromSpecResidueField yU) f
@@ -331,16 +331,16 @@ public theorem isLocallyNoetherian_fiber {X Y : Scheme.{u}}
 
 /-- Every local ring of a Cohen–Macaulay scheme is Cohen–Macaulay. -/
 @[ega "IV 5.7.1" "forward implication"]
-public theorem isCohenMacaulayLocalRing_stalk (X : Scheme.{u})
-    [IsLocallyNoetherian X] (hX : IsCohenMacaulay X) (x : X) :
-    IsCohenMacaulayLocalRing (X.presheaf.stalk x) := by
+public theorem _root_.Stacks.AlgebraicGeometry.isCohenMacaulayLocalRing_stalk (X : Scheme.{u})
+    [IsLocallyNoetherian X] (hX : Stacks.AlgebraicGeometry.IsCohenMacaulay X) (x : X) :
+    Stacks.IsCohenMacaulayLocalRing (X.presheaf.stalk x) := by
   obtain ⟨_, hx⟩ :=
-    (((isCohenMacaulay_tfae_stalk X).out 1 2 rfl rfl).mp hX).2 x
+    (((Stacks.AlgebraicGeometry.isCohenMacaulay_tfae_stalk X).out 1 2 rfl rfl).mp hX).2 x
   exact hx
 
 /-- The local ring of the fibre at `x` is canonically the quotient of the source local ring by
 the extended maximal ideal of the target local ring. -/
-public noncomputable def quotientStalkEquivFiberStalk {X Y : Scheme.{u}}
+public noncomputable def _root_.Stacks.AlgebraicGeometry.quotientStalkEquivFiberStalk {X Y : Scheme.{u}}
     (f : X ⟶ Y) (x : X) :
     ((X.presheaf.stalk x) ⧸
       Ideal.map (f.stalkMap x).hom
@@ -353,14 +353,14 @@ public noncomputable def quotientStalkEquivFiberStalk {X Y : Scheme.{u}}
       (IsLocalRing.maximalIdeal (Y.presheaf.stalk (f a)))
   let P : X → Type _ := fun a => Q a ≃+* F
   have h : f.fiberι (f x) (f.asFiber x) = x := f.fiberι_asFiber x
-  have e : P (f.fiberι (f x) (f.asFiber x)) := Classical.choose (quotientStalk_bridge f x)
+  have e : P (f.fiberι (f x) (f.asFiber x)) := Classical.choose (Stacks.AlgebraicGeometry.quotientStalk_bridge f x)
   change P x
   exact h ▸ e
 
 /-- The quotient-to-fibre equivalence is induced by the canonical map on stalks. -/
-public theorem quotientStalkEquivFiberStalk_mk {X Y : Scheme.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.quotientStalkEquivFiberStalk_mk {X Y : Scheme.{u}}
     (f : X ⟶ Y) (x : X) (b : X.presheaf.stalk x) :
-    quotientStalkEquivFiberStalk f x
+    Stacks.AlgebraicGeometry.quotientStalkEquivFiberStalk f x
       (Ideal.Quotient.mk
         (Ideal.map (f.stalkMap x).hom
           (IsLocalRing.maximalIdeal (Y.presheaf.stalk (f x)))) b) =
@@ -375,7 +375,7 @@ public theorem quotientStalkEquivFiberStalk_mk {X Y : Scheme.{u}}
   let P : X → Type _ := fun a => Q a ≃+* F
   let y₀ := f.fiberι (f x) (f.asFiber x)
   let h : y₀ = x := f.fiberι_asFiber x
-  let ex := quotientStalk_bridge f x
+  let ex := Stacks.AlgebraicGeometry.quotientStalk_bridge f x
   have he := Classical.choose_spec ex
   let e : P y₀ := Classical.choose ex
   let J : ∀ a : X, Ideal (X.presheaf.stalk a) := fun a =>

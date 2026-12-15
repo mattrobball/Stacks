@@ -29,9 +29,10 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.BigAff
   modules on `CRIS_aff(X/S)` is that sheaf of modules.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -140,3 +141,4 @@ noncomputable def moduleEquivalenceInverseObjRestrictionIso
 end Crystalline.GlobalCrystallineSituation.BigAffine
 
 end
+end Stacks

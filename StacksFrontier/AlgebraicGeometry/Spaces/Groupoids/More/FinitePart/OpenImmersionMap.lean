@@ -45,9 +45,10 @@ together with uniqueness of base changes of a fixed pair along a fixed morphism.
 * [Stacks Project, Tag 04PD](https://stacks.math.columbia.edu/tag/04PD)
 -/
 
+namespace Stacks
 public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -464,3 +465,4 @@ public noncomputable def finiteOpenSubspaceMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

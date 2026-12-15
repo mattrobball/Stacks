@@ -54,9 +54,10 @@ corepresenting object is built from the hom-types of the site.
 * [Stacks: Tag 071H](https://stacks.math.columbia.edu/tag/071H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.SiteModules
 
 namespace ModuleSheafCohomology
@@ -115,3 +116,4 @@ lemma toRightDerivedZero_comp_globalSectionsComparisonIsoAmbient :
 end ModuleSheafCohomology
 
 end
+end Stacks

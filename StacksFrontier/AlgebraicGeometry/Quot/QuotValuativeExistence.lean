@@ -81,17 +81,19 @@ hypotheses.
 * [Stacks Project, Tag 09TU](https://stacks.math.columbia.edu/tag/09TU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotSitePresheafModel
 
@@ -106,7 +108,7 @@ valuative criterion, with no extension of the valuation ring needed. -/
 theorem valuativeCriterionExistence_toBase_of_forall_exists_baseChange_eq
     (hext : ∀ (q : ValuativeSquare N.toBase)
       (x : QuotFamilyOver D (siteObject B S hS q.field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))),
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))),
       x.toBase = (schemeSpaceFunctor B S hS).map q.fracHom ≫ ObjectProperty.homMk q.special →
       ∃ y : QuotFamilyOver D (siteObject B S hS q.ring_mem q.base),
         y.toBase = ObjectProperty.homMk q.special ∧ y.baseChange q.fracHom = x) :
@@ -152,20 +154,21 @@ end QuotSitePresheafModel
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotSituation
 
 variable (D : QuotSituation B S hS) (R K : Type u) [CommRing R] [Field K] [Algebra R K]
-  (hR : B.Contains (Spec (.of R))) (hK : B.Contains (Spec (.of K))) (b : Spec (.of R) ⟶ S)
+  (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (b : AlgebraicGeometry.Spec (.of R) ⟶ S)
 
 /-- The morphism `Spec K ⟶ Spec R` of the big fppf site of a valuation ring and its fraction
 field. -/
 abbrev genericPoint :
-    siteObject B S hS hK (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ b) ⟶
+    siteObject B S hS hK (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ b) ⟶
       siteObject B S hS hR b :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R K))) :
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))) :
     B.obj hK ⟶ B.obj hR)
 
 variable {R K hR b}
@@ -191,9 +194,9 @@ private theorem isAffineHom_relativeMap_genericPointRestrict :
 private theorem isQuasicoherentOnSite_extensionKernel_genericPointRestrict
     (K' : Subobject (D.baseChangeModule (CostructuredArrow.mk
       ((schemeSpaceFunctor B S hS).map (genericPoint R K hR hK b) ≫ a))))
-    (hQ : (D.quotientModule _ K').IsQuasicoherentOnSite) :
-    (D.quotientModule _
-      (D.extensionKernel (D.genericPointRestrict hK a) K')).IsQuasicoherentOnSite :=
+    (hQ : (SheafOfModules.IsQuasicoherentOnSite (D.quotientModule _ K'))) :
+    (SheafOfModules.IsQuasicoherentOnSite (D.quotientModule _
+      (D.extensionKernel (D.genericPointRestrict hK a) K'))) :=
   D.isQuasicoherentOnSite_quotientModule_extensionKernel _ K'
     (isQuasicoherentOnSite_modulePushforward_isAffineHom B S hS _
       (D.isAffineHom_relativeMap_genericPointRestrict hK a) _ hQ)
@@ -225,10 +228,10 @@ theorem isUnit_chartDiagramPullback_genericPoint (U : SmallEtale B S hS (D.space
     (hc : W.obj.hom ≫ (D.relativeMap (D.genericPointRestrict hK a)).hom = yoneda.map c ≫ U.obj.hom)
     {r : R} (hr : r ≠ 0) :
     IsUnit (chartDiagramPullback B S hS (D.relativeMap (D.genericPointRestrict hK a))
-      ⟨W, U, c, hc⟩ (((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
+      ⟨W, U, c, hc⟩ (((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
         ((BigFppfOver.toScheme B S hS).map α).appTop).hom r)) := by
   obtain ⟨αW, hαW⟩ : ∃ αW : (SmallEtale.toOver B S hS _).obj W ⟶ siteObject B S hS hK
-      (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ b),
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ b),
       W.obj.hom ≫ (D.projection _).hom = yoneda.map αW :=
     ⟨Yoneda.fullyFaithful.preimage (W.obj.hom ≫ (D.projection _).hom),
       (Yoneda.fullyFaithful.map_preimage _).symm⟩
@@ -255,20 +258,20 @@ theorem isUnit_chartDiagramPullback_genericPoint (U : SmallEtale B S hS (D.space
     exact ((Functor.map_comp _ _ _).trans (e1.trans (e2.trans e3))).trans
       (Functor.map_comp _ _ _).symm
   have hsch : (BigFppfOver.toScheme B S hS).map c ≫ (BigFppfOver.toScheme B S hS).map α =
-      (BigFppfOver.toScheme B S hS).map αW ≫ Spec.map (CommRingCat.ofHom (algebraMap R K)) := by
+      (BigFppfOver.toScheme B S hS).map αW ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) := by
     rw [← Functor.map_comp, heq, Functor.map_comp]
     rfl
-  have hring : (Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
+  have hring : (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
       ((BigFppfOver.toScheme B S hS).map α).appTop ≫
         ((BigFppfOver.toScheme B S hS).map c).appTop =
-      CommRingCat.ofHom (algebraMap R K) ≫ (Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫
+      CommRingCat.ofHom (algebraMap R K) ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫
         ((BigFppfOver.toScheme B S hS).map αW).appTop := by
-    rw [← Scheme.Hom.comp_appTop, hsch, Scheme.Hom.comp_appTop, ← Category.assoc,
-      ← Scheme.ΓSpecIso_inv_naturality, Category.assoc]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, hsch, AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Category.assoc,
+      ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, Category.assoc]
   have key : chartDiagramPullback B S hS (D.relativeMap (D.genericPointRestrict hK a))
-      ⟨W, U, c, hc⟩ (((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
+      ⟨W, U, c, hc⟩ (((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
         ((BigFppfOver.toScheme B S hS).map α).appTop).hom r) =
-      ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫
         ((BigFppfOver.toScheme B S hS).map αW).appTop).hom (algebraMap R K r) :=
     congrArg (fun f => f.hom r) hring
   rw [key]
@@ -283,14 +286,14 @@ quasi-coherent quotient over the fraction field `K`, its extension over `Spec R`
 theorem isFlatOver_quotientModule_extensionKernel (hqc : IsQuasiCompact B S hS D.f.hom)
     (K' : Subobject (D.baseChangeModule (CostructuredArrow.mk
       ((schemeSpaceFunctor B S hS).map (genericPoint R K hR hK b) ≫ a))))
-    (hQ : (D.quotientModule _ K').IsQuasicoherentOnSite) :
+    (hQ : (SheafOfModules.IsQuasicoherentOnSite (D.quotientModule _ K'))) :
     IsFlatOver B S hS (D.space (CostructuredArrow.mk a)).property
       (D.projection (CostructuredArrow.mk a)).hom
       (D.quotientModule _ (D.extensionKernel (D.genericPointRestrict hK a) K')) := by
   have haff := D.isAffineHom_relativeMap_genericPointRestrict hK a
   have := D.isQuasicoherentOnSite_extensionKernel_genericPointRestrict hK a K' hQ
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (CostructuredArrow.mk a).left) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of R)))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (CostructuredArrow.mk a).left) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of R)))
   obtain ⟨U, hUa, hUs⟩ := exists_isAffine_isSurjective_chart_baseChangeSpace B S hS D.f hqc
     (CostructuredArrow.mk a) inferInstance
   have := hUa
@@ -300,7 +303,7 @@ theorem isFlatOver_quotientModule_extensionKernel (hqc : IsQuasiCompact B S hS D
     (Yoneda.fullyFaithful.map_preimage _).symm
   refine isFlatOver_of_flat_sections_of_isSurjective (R := CommRingCat.of R)
     (D.projection (CostructuredArrow.mk a)) _ U hUs α hα ?_
-  let ρ := ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
+  let ρ := ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
     ((BigFppfOver.toScheme B S hS).map α).appTop).hom
   let : Module R ((D.quotientModule _
     (D.extensionKernel (D.genericPointRestrict hK a) K')).val.obj (op U)) := Module.compHom _ ρ
@@ -331,7 +334,7 @@ theorem exists_mem_properlySupportedQuotients_quotientPullback_eq
     (hK' : K' ∈ D.properlySupportedQuotients _) :
     ∃ L ∈ D.properlySupportedQuotients (CostructuredArrow.mk a),
       D.quotientPullback (D.genericPointRestrict hK a) L = K' := by
-  have hQ : (D.quotientModule _ K').IsQuasicoherentOnSite := hK'.1.1.1
+  have hQ : (SheafOfModules.IsQuasicoherentOnSite (D.quotientModule _ K')) := hK'.1.1.1
   have : Mono (D.relativeMap (D.genericPointRestrict hK a)) :=
     mono_baseChangeMap_of_isHomLift (hR := hR) (hA := hK) (b := b) D.f R K _
       (D.isHomLift_genericPointRestrict hK a)
@@ -362,17 +365,18 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance]
   QuotSituation.preservesMonomorphisms_modulePullback_relativeMap_genericPointRestrict
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotSituation
 
 variable (D : QuotSituation B S hS) {R K : Type u} [CommRing R] [IsDomain R] [ValuationRing R]
-  [Field K] [Algebra R K] [IsFractionRing R K] {hR : B.Contains (Spec (.of R))}
-  (hK : B.Contains (Spec (.of K))) {b : Spec (.of R) ⟶ S}
+  [Field K] [Algebra R K] [IsFractionRing R K] {hR : B.Contains (AlgebraicGeometry.Spec (.of R))}
+  (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) {b : AlgebraicGeometry.Spec (.of R) ⟶ S}
   (a : (schemeSpaceFunctor B S hS).obj (siteObject B S hS hR b) ⟶ D.Y)
 
 /-- **Quotients over the fraction field of a valuation ring extend over the valuation ring.**
@@ -382,7 +386,7 @@ given morphism `Spec R ⟶ B`. -/
 theorem exists_quotFamilyOver_baseChange_eq (hproper : IsProper B S hS D.f.hom)
     (hF : SheafOfModules.IsFiniteTypeOnSite D.F)
     (x : QuotFamilyOver D (siteObject B S hS hK
-      (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ b)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ b)))
     (hx : x.toBase = (schemeSpaceFunctor B S hS).map (genericPoint R K hR hK b) ≫ a) :
     ∃ y : QuotFamilyOver D (siteObject B S hS hR b),
       y.toBase = a ∧ y.baseChange (genericPoint R K hR hK b) = x := by
@@ -411,3 +415,4 @@ theorem QuotSitePresheafModel.valuativeCriterionExistence_toBase (D : QuotSituat
 end AlgebraicGeometry.Space
 
 end
+end Stacks

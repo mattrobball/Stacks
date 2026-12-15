@@ -73,9 +73,10 @@ product with the connecting map vanishes.  Composition of `Ext` classes is
 * [Stacks Project, Tag 06YJ](https://stacks.math.columbia.edu/tag/06YJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Sheaves.RingedSpaceDifferentials (sheafAdjunction structureSheafMap
@@ -191,7 +192,7 @@ public def obstructionExtClass {f : X ⟶ S} {t : S ⟶ S'}
     {G : SheafOfModules.{u} (structureSheafRing X)}
     (w : relativeNaiveCotangentObj f ⟶ (derivedPullbackNaiveCotangent f t)⟦(1 : ℤ)⟧)
     (η : extOnePulledNaiveCotangent f t G) :
-    DerivedCategory.Ext (relativeNaiveCotangentObj f)
+    CategoryTheory.DerivedCategory.Ext (relativeNaiveCotangentObj f)
       ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0).obj G) 2 :=
   ShiftedHom.comp w η (show (1 : ℤ) + 1 = 2 by omega)
 
@@ -214,16 +215,16 @@ of **Stacks 0GQ3** between isomorphism classes of solutions and the fibre over t
 `ξ`. -/
 @[stacks 0GQ4 "the conditional: given the triangle, ξ's image in Ext² obstructs 08U7"]
 public theorem nonempty_deformationSolution_iff_obstruction_eq_zero
-    (E : Quotient r ≃ extOneNaiveCotangent (f ≫ t) G)
+    (E : _root_.Quotient r ≃ extOneNaiveCotangent (f ≫ t) G)
     (q : derivedPullbackNaiveCotangent f t ⟶ relativeNaiveCotangentObj (f ≫ t))
     (xi : extOneNaiveCotangent t (baseIdealOnReduction t))
     (P : NaiveCotangentTwoTerm
       (DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0))
     (hP : P.obj = derivedPullbackNaiveCotangent f t)
-    (δ : Quotient r → (P.conormal ⟶ G))
-    (e : ∀ p : Quotient r, SolutionInClass ht c r p ≃
+    (δ : _root_.Quotient r → (P.conormal ⟶ G))
+    (e : ∀ p : _root_.Quotient r, SolutionInClass ht c r p ≃
       {θ : P.base ⟶ G // P.d ≫ θ = δ p})
-    (hcompat : ∀ p : Quotient r, eqToHom hP ≫
+    (hcompat : ∀ p : _root_.Quotient r, eqToHom hP ≫
       (pullbackExtClass f t c xi - restrictDerivedExtClass q (E p)) =
         P.conormalExtClass G (δ p))
     (w : relativeNaiveCotangentObj f ⟶ (derivedPullbackNaiveCotangent f t)⟦(1 : ℤ)⟧)
@@ -244,3 +245,4 @@ end Conditional
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

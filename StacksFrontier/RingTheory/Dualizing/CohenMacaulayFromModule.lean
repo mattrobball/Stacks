@@ -54,9 +54,10 @@ from the dualizing condition, whose second clause is finiteness of every cohomol
 * [Stacks Project, Tag 0B5A](https://stacks.math.columbia.edu/tag/0B5A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -97,7 +98,7 @@ identity; combined with the `Ext`--cohomology comparison this reads `Ext^i_A(A, 
 hypothesis on `ω` is needed. -/
 def extULiftRingLinearEquiv (A : Type u) [CommRing A]
     (omega : DerivedCategory (ModuleCat.{max u v} A)) (i : ℤ) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} A) 0).obj
           (ModuleCat.of A (ULift.{v} A))) omega i ≃ₗ[A]
       ((DerivedCategory.homologyFunctor (ModuleCat.{max u v} A) i).obj omega) :=
@@ -127,7 +128,7 @@ theorem isCohenMacaulayAtMaximalIdeal_self_of_homology_concentrated
     exact (hconc (-m + i) (by omega)).of_iso
       (((DerivedCategory.homologyFunctor (ModuleCat.{max u v} A) 0).shiftIso
         (-m) i (-m + i) rfl).app K)
-  have hunique : ∀ k : ℤ, Nontrivial (DerivedCategory.Ext
+  have hunique : ∀ k : ℤ, Nontrivial (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max u v} A) 0).obj
         (ModuleCat.of A (ULift.{v} A))) (K⟦-m⟧) k) → k = d + m := by
     intro k hk
@@ -197,3 +198,4 @@ theorem isCohenMacaulayRing_of_dualizingModule {A : Type u} [CommRing A] [IsNoet
 end Dualizing
 
 end
+end Stacks

@@ -313,7 +313,7 @@ theorem inverseImage_zmodSheafHom_comp_additiveInverseImageComparison {p : ℕ}
   rw [← Iso.inv_comp_eq, hiso, Iso.app_inv]
   apply ((constantSheafAdj Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} hGT).homEquiv
     _ _).injective
-  refine (Adjunction.homEquiv_leftAdjointUniq_inv_app_comp
+  refine (CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_inv_app_comp
     ((constantSheafAdj _ _ hT).comp adj) (constantSheafAdj _ _ hGT) _ _).trans ?_
   rw [Adjunction.comp_homEquiv, Equiv.trans_apply]
   change (constantSheafAdj _ _ hT).homEquiv _ _ (adj.homEquiv _ _ _) = _

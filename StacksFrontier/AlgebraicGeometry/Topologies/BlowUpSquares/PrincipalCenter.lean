@@ -78,7 +78,7 @@ namespace IsLocalization.Away
 
 /-- An element of a ring dies in a localization away from `a` exactly when it is annihilated by a
 power of `a`. -/
-public theorem algebraMap_eq_zero_iff {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] (a : R)
+public theorem _root_.Stacks.IsLocalization.Away.algebraMap_eq_zero_iff {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] (a : R)
     [IsLocalization.Away a S] (x : R) :
     algebraMap R S x = 0 ↔ ∃ n : ℕ, a ^ n * x = 0 := by
   rw [IsLocalization.map_eq_zero_iff (Submonoid.powers a)]
@@ -88,14 +88,14 @@ end IsLocalization.Away
 
 /-- For a ring map whose kernel is annihilated by a power of `a`, localizing away from `a` before
 or after that map gives the same kernel over the source. -/
-public theorem RingHom.ker_comp_algebraMap_away {R S A B : Type*} [CommRing R] [CommRing S]
+public theorem _root_.Stacks.RingHom.ker_comp_algebraMap_away {R S A B : Type*} [CommRing R] [CommRing S]
     [CommRing A] [CommRing B] [Algebra R A] [Algebra S B] (φ : R →+* S) (a : R)
     [IsLocalization.Away a A] [IsLocalization.Away (φ a) B] (N : ℕ)
     (hker : ∀ x ∈ RingHom.ker φ, a ^ N * x = 0) :
     RingHom.ker ((algebraMap S B).comp φ) = RingHom.ker (algebraMap R A) := by
   ext x
   rw [RingHom.mem_ker, RingHom.mem_ker, RingHom.comp_apply,
-    IsLocalization.Away.algebraMap_eq_zero_iff (φ a), IsLocalization.Away.algebraMap_eq_zero_iff a]
+    Stacks.IsLocalization.Away.algebraMap_eq_zero_iff (φ a), Stacks.IsLocalization.Away.algebraMap_eq_zero_iff a]
   constructor
   · rintro ⟨n, hn⟩
     refine ⟨n + N, ?_⟩
@@ -108,8 +108,8 @@ public theorem RingHom.ker_comp_algebraMap_away {R S A B : Type*} [CommRing R] [
 /-- The affine blowup algebra of a principal ideal at its generator is the image of the ring in
 the localization away from that generator: every fraction `y/a` with `y ∈ (a)` is already
 there. -/
-public theorem affineBlowupAlgebra_span_singleton_eq_range {R : Type u} [CommRing R] (a : R) :
-    affineBlowupAlgebra (Ideal.span {a}) a (Localization.Away a) =
+public theorem _root_.Stacks.affineBlowupAlgebra_span_singleton_eq_range {R : Type u} [CommRing R] (a : R) :
+    Stacks.affineBlowupAlgebra (Ideal.span {a}) a (Localization.Away a) =
       (Algebra.ofId R (Localization.Away a)).range := by
   refine le_antisymm (Algebra.adjoin_le ?_) fun z hz ↦ ?_
   · rintro z ⟨y, hy, rfl⟩
@@ -118,17 +118,17 @@ public theorem affineBlowupAlgebra_span_singleton_eq_range {R : Type u} [CommRin
     rw [Algebra.ofId_apply, Algebra.algebraMap_eq_smul_one, ← Algebra.algebraMap_eq_smul_one,
       eq_comm, IsLocalization.mk'_eq_iff_eq_mul, map_mul]
   · obtain ⟨r, rfl⟩ := (AlgHom.mem_range (Algebra.ofId R (Localization.Away a))).1 hz
-    exact (affineBlowupAlgebra (Ideal.span {a}) a (Localization.Away a)).algebraMap_mem r
+    exact (Stacks.affineBlowupAlgebra (Ideal.span {a}) a (Localization.Away a)).algebraMap_mem r
 
 /-- For a principal ideal, the structure map into its affine blowup algebra at a generator is
 surjective. -/
-public theorem affineBlowupAlgebra_map_surjective {R : Type u} [CommRing R] (I : Ideal R) (a : R)
+public theorem _root_.Stacks.affineBlowupAlgebra_map_surjective {R : Type u} [CommRing R] (I : Ideal R) (a : R)
     (hI : I = Ideal.span {a}) :
-    Function.Surjective (algebraMap R (affineBlowupAlgebra I a (Localization.Away a))) := by
+    Function.Surjective (algebraMap R (Stacks.affineBlowupAlgebra I a (Localization.Away a))) := by
   subst hI
   intro z
   have hz : (z : Localization.Away a) ∈ (Algebra.ofId R (Localization.Away a)).range :=
-    (affineBlowupAlgebra_span_singleton_eq_range a).le z.property
+    (Stacks.affineBlowupAlgebra_span_singleton_eq_range a).le z.property
   obtain ⟨r, hr⟩ := (AlgHom.mem_range (Algebra.ofId R (Localization.Away a))).mp hz
   refine ⟨r, Subtype.ext ?_⟩
   change algebraMap R (Localization.Away a) r = (z : Localization.Away a)
@@ -136,15 +136,15 @@ public theorem affineBlowupAlgebra_map_surjective {R : Type u} [CommRing R] (I :
 
 /-- For a principal ideal, the structure map into its affine blowup algebra at a generator has the
 same kernel as the localization away from that generator. -/
-public theorem affineBlowupAlgebra_map_ker {R : Type u} [CommRing R] (I : Ideal R) (a : R)
+public theorem _root_.Stacks.affineBlowupAlgebra_map_ker {R : Type u} [CommRing R] (I : Ideal R) (a : R)
     (hI : I = Ideal.span {a}) :
-    RingHom.ker (algebraMap R (affineBlowupAlgebra I a (Localization.Away a))) =
+    RingHom.ker (algebraMap R (Stacks.affineBlowupAlgebra I a (Localization.Away a))) =
       RingHom.ker (algebraMap R (Localization.Away a)) := by
   subst hI
   ext x
   rw [RingHom.mem_ker, RingHom.mem_ker,
-    show (algebraMap R (affineBlowupAlgebra (Ideal.span {a}) a (Localization.Away a))) x = 0 ↔
-      ((algebraMap R (affineBlowupAlgebra (Ideal.span {a}) a (Localization.Away a))) x :
+    show (algebraMap R (Stacks.affineBlowupAlgebra (Ideal.span {a}) a (Localization.Away a))) x = 0 ↔
+      ((algebraMap R (Stacks.affineBlowupAlgebra (Ideal.span {a}) a (Localization.Away a))) x :
         Localization.Away a) = 0 from ⟨fun h ↦ congrArg Subtype.val h, fun h ↦ Subtype.ext h⟩]
   rfl
 
@@ -152,32 +152,32 @@ namespace AlgebraicGeometry
 
 /-- In the Rees algebra of local sections, the degree-one element attached to a generator of a
 principal ideal divides the degree-one element attached to any member of that ideal. -/
-public theorem reesDegreeOne_dvd_of_mem_span_singleton {X : Scheme.{u}} (I : X.IdealSheafData)
+public theorem _root_.Stacks.AlgebraicGeometry.reesDegreeOne_dvd_of_mem_span_singleton {X : Scheme.{u}} (I : X.IdealSheafData)
     (U : X.affineOpens) (a x : I.ideal U)
     (hx : (x : Γ(X, U.val)) ∈ Ideal.span {(a : Γ(X, U.val))}) :
-    (reesDegreeOne I U a).val ∣ (reesDegreeOne I U x).val := by
+    (Stacks.AlgebraicGeometry.reesDegreeOne I U a).val ∣ (Stacks.AlgebraicGeometry.reesDegreeOne I U x).val := by
   obtain ⟨r, hr⟩ := Ideal.mem_span_singleton'.mp hx
-  refine ⟨(reesSituation I).sectionRingBaseMap U.val r, ?_⟩
-  dsimp only [reesDegreeOne]
+  refine ⟨(Stacks.AlgebraicGeometry.reesSituation I).sectionRingBaseMap U.val r, ?_⟩
+  dsimp only [Stacks.AlgebraicGeometry.reesDegreeOne]
   rw [mul_comm]
   refine Eq.trans ?_ (Stacks.RelativeProj.Situation.sectionRingBaseMap_mul_of
-    (reesSituation I) U.val 1
-    (show (reesSituation I).base.ringCatSheaf.obj.obj (op U.val) from r) _).symm
-  refine congrArg (DirectSum.of ((reesSituation I).sectionPieces U.val) 1) ?_
-  apply ((reesAlgebraData I).pieceEquiv 1 (by omega) U).injective
+    (Stacks.AlgebraicGeometry.reesSituation I) U.val 1
+    (show (Stacks.AlgebraicGeometry.reesSituation I).base.ringCatSheaf.obj.obj (op U.val) from r) _).symm
+  refine congrArg (DirectSum.of ((Stacks.AlgebraicGeometry.reesSituation I).sectionPieces U.val) 1) ?_
+  apply ((Stacks.AlgebraicGeometry.reesAlgebraData I).pieceEquiv 1 (by omega) U).injective
   apply Subtype.ext
-  rw [(reesAlgebraData I).pieceEquiv_smul,
-    ((reesAlgebraData I).pieceEquiv 1 (by omega) U).apply_symm_apply,
-    ((reesAlgebraData I).pieceEquiv 1 (by omega) U).apply_symm_apply]
+  rw [(Stacks.AlgebraicGeometry.reesAlgebraData I).pieceEquiv_smul,
+    ((Stacks.AlgebraicGeometry.reesAlgebraData I).pieceEquiv 1 (by omega) U).apply_symm_apply,
+    ((Stacks.AlgebraicGeometry.reesAlgebraData I).pieceEquiv 1 (by omega) U).apply_symm_apply]
   exact hr.symm
 
 /-- On an affine scheme whose ideal sheaf is generated over the whole space by `t`, the ideal of
 global sections supported on the closed subscheme is the kernel of the localization away
 from `t`. -/
-public theorem supportedSectionsIdeal_ideal_top_eq_ker {Y : Scheme.{u}} [IsAffine Y]
+public theorem _root_.Stacks.AlgebraicGeometry.supportedSectionsIdeal_ideal_top_eq_ker {Y : Scheme.{u}} [IsAffine Y]
     (K : Y.IdealSheafData) (t : Γ(Y, ⊤))
     (ht : K.ideal ⟨⊤, isAffineOpen_top Y⟩ = Ideal.span {t}) :
-    (supportedSectionsIdeal (K.support : Set Y)).ideal ⟨⊤, isAffineOpen_top Y⟩ =
+    (Stacks.AlgebraicGeometry.supportedSectionsIdeal (K.support : Set Y)).ideal ⟨⊤, isAffineOpen_top Y⟩ =
       RingHom.ker (algebraMap Γ(Y, ⊤) (Localization.Away t)) := by
   let U : Y.affineOpens := ⟨⊤, isAffineOpen_top Y⟩
   let F : Y.Modules := SheafOfModules.unit Y.ringCatSheaf
@@ -194,12 +194,12 @@ public theorem supportedSectionsIdeal_ideal_top_eq_ker {Y : Scheme.{u}} [IsAffin
     exact isRetrocompact_basicOpen t
   have hloc : IsLocalization.Away t Γ(Y, W) := (isAffineOpen_top Y).isLocalization_basicOpen t
   ext s
-  rw [supportedSectionsIdeal_ideal (K.support : Set Y) K.support.isClosed hZc U, RingHom.mem_ker,
-    IsLocalization.Away.algebraMap_eq_zero_iff t s]
+  rw [Stacks.AlgebraicGeometry.supportedSectionsIdeal_ideal (K.support : Set Y) K.support.isClosed hZc U, RingHom.mem_ker,
+    Stacks.IsLocalization.Away.algebraMap_eq_zero_iff t s]
   have hgerm : (∀ (x : Y) (hx : x ∈ U.val), x ∉ (K.support : Set Y) →
         TopCat.Presheaf.germ F.presheaf U.val x hx s = 0) ↔
       F.presheaf.map (homOfLE hWU).op s = 0 := by
-    rw [section_map_eq_zero_iff_germs F U.val W hWU s]
+    rw [Stacks.AlgebraicGeometry.section_map_eq_zero_iff_germs F U.val W hWU s]
     constructor
     · intro hs x hx
       exact hs x (hWU hx) fun hmem ↦ (hZeq x (hWU hx)).1 (SetLike.mem_coe.mp hmem) hx
@@ -207,8 +207,8 @@ public theorem supportedSectionsIdeal_ideal_top_eq_ker {Y : Scheme.{u}} [IsAffin
       refine hs x ?_
       by_contra hn
       exact hxZ (SetLike.mem_coe.mpr ((hZeq x hx).2 hn))
-  exact (Scheme.Modules.mem_supportedSectionsSubmodule_iff (K.support : Set Y) F U.val s).trans
-    (hgerm.trans (IsLocalization.Away.algebraMap_eq_zero_iff (S := Γ(Y, W)) t s))
+  exact (Stacks.AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_iff (K.support : Set Y) F U.val s).trans
+    (hgerm.trans (Stacks.IsLocalization.Away.algebraMap_eq_zero_iff (S := Γ(Y, W)) t s))
 
 end AlgebraicGeometry
 
@@ -217,7 +217,7 @@ namespace AlgebraicGeometry
 /-- On an affine scheme, taking global sections of `Spec` of a ring map `ψ` out of the global
 sections, composed with the identification of the scheme with the spectrum of its global
 sections, returns `ψ`. -/
-public theorem ΓSpecIso_hom_comp_appTop_fromSpec {X : Scheme.{u}} (hU : IsAffineOpen (⊤ : X.Opens))
+public theorem _root_.Stacks.AlgebraicGeometry.ΓSpecIso_hom_comp_appTop_fromSpec {X : Scheme.{u}} (hU : IsAffineOpen (⊤ : X.Opens))
     {C : Type u} [CommRing C] (ψ : Γ(X, ⊤) →+* C) :
     (Scheme.ΓSpecIso (CommRingCat.of C)).hom.hom.comp
       ((Spec.map (CommRingCat.ofHom ψ) ≫ hU.fromSpec).appTop).hom = ψ := by
@@ -244,7 +244,7 @@ public theorem ΓSpecIso_hom_comp_appTop_fromSpec {X : Scheme.{u}} (hU : IsAffin
   rw [hright, RingHom.comp_id]
 
 /-- A scheme isomorphic to the spectrum of a ring is affine. -/
-public theorem isAffine_of_chart_isIso {W : Scheme.{u}} {C : Type u} [CommRing C]
+public theorem _root_.Stacks.AlgebraicGeometry.isAffine_of_chart_isIso {W : Scheme.{u}} {C : Type u} [CommRing C]
     (c : Spec (CommRingCat.of C) ⟶ W) [IsIso c] : IsAffine W := IsAffine.of_isIso (inv c)
 
 section Chart
@@ -258,59 +258,59 @@ variable {X W : Scheme.{u}} [IsAffine X] (hU : IsAffineOpen (⊤ : X.Opens))
 omit [IsAffine X] [IsIso c] in
 include hc in
 /-- The global-sections map of a morphism with an affine chart, read through the chart. -/
-public theorem appTop_comp_eq_of_chart :
+public theorem _root_.Stacks.AlgebraicGeometry.appTop_comp_eq_of_chart :
     (c.appTop).hom.comp (p.appTop).hom =
       ((Spec.map (CommRingCat.ofHom ψ) ≫ hU.fromSpec).appTop).hom := by
   rw [← CommRingCat.hom_comp, ← Scheme.Hom.comp_appTop, hc]
 
 omit [IsAffine X] in
 /-- The global-sections map of an affine chart is injective. -/
-public theorem injective_appTop_of_chart_isIso : Function.Injective (c.appTop).hom := by
+public theorem _root_.Stacks.AlgebraicGeometry.injective_appTop_of_chart_isIso : Function.Injective (c.appTop).hom := by
   have : IsIso c.appTop := by
     change IsIso (c.app ⊤)
     infer_instance
   exact (ConcreteCategory.bijective_of_isIso c.appTop).1
 
 /-- Reading a global section through the chart returns the ring map defining the chart. -/
-private theorem ΓSpecIso_appTop_comp_apply_of_chart {X W : Scheme.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.ΓSpecIso_appTop_comp_apply_of_chart {X W : Scheme.{u}}
     (hU : IsAffineOpen (⊤ : X.Opens)) {C : Type u} [CommRing C] (ψ : Γ(X, ⊤) →+* C) (p : W ⟶ X)
     (c : Spec (CommRingCat.of C) ⟶ W) (hc : c ≫ p = Spec.map (CommRingCat.ofHom ψ) ≫ hU.fromSpec)
     (x : Γ(X, ⊤)) :
     (Scheme.ΓSpecIso (CommRingCat.of C)).hom.hom ((c.appTop).hom ((p.appTop).hom x)) = ψ x := by
   rw [← RingHom.comp_apply, ← RingHom.comp_apply, RingHom.comp_assoc,
-    appTop_comp_eq_of_chart hU ψ p c hc, ΓSpecIso_hom_comp_appTop_fromSpec hU ψ]
+    Stacks.AlgebraicGeometry.appTop_comp_eq_of_chart hU ψ p c hc, Stacks.AlgebraicGeometry.ΓSpecIso_hom_comp_appTop_fromSpec hU ψ]
 
 omit [IsAffine X] in
 include hc in
 /-- The kernel of the global-sections map of a morphism with an affine chart given by `Spec` of a
 ring map is the kernel of that ring map. -/
-public theorem ker_appTop_eq_of_chart : RingHom.ker (p.appTop).hom = RingHom.ker ψ := by
+public theorem _root_.Stacks.AlgebraicGeometry.ker_appTop_eq_of_chart : RingHom.ker (p.appTop).hom = RingHom.ker ψ := by
   ext x
-  rw [RingHom.mem_ker, RingHom.mem_ker, ← ΓSpecIso_appTop_comp_apply_of_chart hU ψ p c hc,
+  rw [RingHom.mem_ker, RingHom.mem_ker, ← Stacks.AlgebraicGeometry.ΓSpecIso_appTop_comp_apply_of_chart hU ψ p c hc,
     map_eq_zero_iff _ (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso _).hom).1,
-    map_eq_zero_iff _ (injective_appTop_of_chart_isIso c)]
+    map_eq_zero_iff _ (Stacks.AlgebraicGeometry.injective_appTop_of_chart_isIso c)]
 
 include hc in
 /-- If the chart is `Spec` of a surjective ring map, the morphism is a closed immersion. -/
-public theorem isClosedImmersion_of_chart (hψ : Function.Surjective ψ) : IsClosedImmersion p := by
-  have hW : IsAffine W := isAffine_of_chart_isIso c
+public theorem _root_.Stacks.AlgebraicGeometry.isClosedImmersion_of_chart (hψ : Function.Surjective ψ) : IsClosedImmersion p := by
+  have hW : IsAffine W := Stacks.AlgebraicGeometry.isAffine_of_chart_isIso c
   refine IsClosedImmersion.of_surjective_of_isAffine _ fun y ↦ ?_
   obtain ⟨x, hx⟩ := hψ ((Scheme.ΓSpecIso (CommRingCat.of C)).hom.hom ((c.appTop).hom y))
-  refine ⟨x, injective_appTop_of_chart_isIso c ?_⟩
+  refine ⟨x, Stacks.AlgebraicGeometry.injective_appTop_of_chart_isIso c ?_⟩
   apply (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of C)).hom).1
-  rw [ΓSpecIso_appTop_comp_apply_of_chart hU ψ p c hc]
+  rw [Stacks.AlgebraicGeometry.ΓSpecIso_appTop_comp_apply_of_chart hU ψ p c hc]
   exact hx
 
 include hc in
 /-- The kernel of a morphism with an affine chart over an affine base is the ideal sheaf
 associated to the kernel of the ring map defining the chart. -/
-public theorem ker_eq_ofIdealTop_of_chart [IsClosedImmersion p] :
+public theorem _root_.Stacks.AlgebraicGeometry.ker_eq_ofIdealTop_of_chart [IsClosedImmersion p] :
     p.ker = Scheme.IdealSheafData.ofIdealTop (RingHom.ker ψ) := by
   apply Scheme.IdealSheafData.ext_of_isAffine
   rw [Scheme.Hom.ker_apply p ⟨⊤, hU⟩, Scheme.IdealSheafData.ofIdealTop_ideal]
   simp only [homOfLE_refl, op_id, CategoryTheory.Functor.map_id, CommRingCat.hom_id,
     Ideal.map_id]
-  exact ker_appTop_eq_of_chart hU ψ p c hc
+  exact Stacks.AlgebraicGeometry.ker_appTop_eq_of_chart hU ψ p c hc
 
 end Chart
 
@@ -318,9 +318,9 @@ end Chart
 of `f`, the closed immersion `Spec (A ⧸ J) ⟶ Spec A` is the modification of an almost blowup
 square whose centre is the closed subscheme cut out by `f`. -/
 @[stacks 0EVG]
-public theorem isAlmostBlowUpSquare_quotient_of_pow_mul_eq_zero (A : Type u) [CommRing A]
+public theorem _root_.Stacks.AlgebraicGeometry.isAlmostBlowUpSquare_quotient_of_pow_mul_eq_zero (A : Type u) [CommRing A]
     (f : A) (J : Ideal A) (hJ : J.FG) (h : ∃ n : ℕ, ∀ x ∈ J, f ^ n * x = 0) :
-    IsAlmostBlowUpSquare
+    Stacks.AlgebraicGeometry.IsAlmostBlowUpSquare
       (Scheme.IdealSheafData.ofIdealTop
         (Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom (Ideal.span {f})))
       (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) := by
@@ -328,7 +328,7 @@ public theorem isAlmostBlowUpSquare_quotient_of_pow_mul_eq_zero (A : Type u) [Co
   let b := Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))
   have hbimm : IsClosedImmersion b :=
     IsClosedImmersion.spec_of_quotient_mk (R := CommRingCat.of A) J
-  have hb : FinitePresentation b := by
+  have hb : Stacks.AlgebraicGeometry.FinitePresentation b := by
     refine ⟨?_, inferInstance, inferInstance⟩
     rw [LocallyOfFinitePresentation.SpecMap_iff]
     exact RingHom.FinitePresentation.of_surjective _ Ideal.Quotient.mk_surjective
@@ -359,39 +359,39 @@ public theorem isAlmostBlowUpSquare_quotient_of_pow_mul_eq_zero (A : Type u) [Co
     have hIideal : I.ideal U = Ideal.span {(a : Γ(X, U.val))} := by
       ext x
       simp [I, a, U, Scheme.IdealSheafData.ofIdealTop_ideal, Ideal.map_span]
-    let grading := (reesSituation I).sectionRingGrading U.val
-    let := (reesSituation I).sectionRingGradedRing U.val
-    let := (reesSituation I).sectionRingGradingGradedRing U.val
-    let d (x : I.ideal U) := reesDegreeOne I U x
+    let grading := (Stacks.AlgebraicGeometry.reesSituation I).sectionRingGrading U.val
+    let := (Stacks.AlgebraicGeometry.reesSituation I).sectionRingGradedRing U.val
+    let := (Stacks.AlgebraicGeometry.reesSituation I).sectionRingGradingGradedRing U.val
+    let d (x : I.ideal U) := Stacks.AlgebraicGeometry.reesDegreeOne I U x
     let chartAt (x : I.ideal U) :=
       (Proj.basicOpen grading (d x).val).ι ≫
-        Stacks.RelativeProj.Situation.relativeProjChart (reesSituation I) U
-    let chart := (affineBlowupStandardOpenIso I U a).hom ≫ chartAt a
+        Stacks.RelativeProj.Situation.relativeProjChart (Stacks.AlgebraicGeometry.reesSituation I) U
+    let chart := (Stacks.AlgebraicGeometry.affineBlowupStandardOpenIso I U a).hom ≫ chartAt a
     have hfactor (x : I.ideal U) :
         chartAt x = (Proj grading).homOfLE
           (Proj.basicOpen_mono grading (d a).val (d x).val
-            (reesDegreeOne_dvd_of_mem_span_singleton I U a x (by
+            (Stacks.AlgebraicGeometry.reesDegreeOne_dvd_of_mem_span_singleton I U a x (by
               rw [← hIideal]
               exact x.property))) ≫ chartAt a := by
       dsimp only [chartAt, d]
       rw [← Category.assoc, Scheme.homOfLE_ι]
     have hchartAt : Set.range (chartAt a) ⊆ Set.range chart := by
       rintro z ⟨y, rfl⟩
-      refine ⟨(affineBlowupStandardOpenIso I U a).inv.base y, ?_⟩
+      refine ⟨(Stacks.AlgebraicGeometry.affineBlowupStandardOpenIso I U a).inv.base y, ?_⟩
       change (chartAt a).base
-          ((affineBlowupStandardOpenIso I U a).hom.base
-            ((affineBlowupStandardOpenIso I U a).inv.base y)) = (chartAt a).base y
+          ((Stacks.AlgebraicGeometry.affineBlowupStandardOpenIso I U a).hom.base
+            ((Stacks.AlgebraicGeometry.affineBlowupStandardOpenIso I U a).inv.base y)) = (chartAt a).base y
       simp
     have hsub (x : I.ideal U) : Set.range (chartAt x) ⊆ Set.range chart := by
       rw [hfactor]
       rintro z ⟨y, rfl⟩
       exact hchartAt ⟨_, rfl⟩
-    have hcover := blownUpAffine_chart_cover I U
+    have hcover := Stacks.AlgebraicGeometry.blownUpAffine_chart_cover I U
     have hsurj : Function.Surjective chart := by
       intro z
       have hz : z ∈ ⋃ x : I.ideal U, Set.range (chartAt x) := by
         rw [hcover]
-        exact show z ∈ (blowUpToBase I ⁻¹ᵁ U.val).carrier by simp [U]
+        exact show z ∈ (Stacks.AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ U.val).carrier by simp [U]
       obtain ⟨x, y, rfl⟩ := Set.mem_iUnion.mp hz
       exact hsub x ⟨y, rfl⟩
     have hchartOpen : IsOpenImmersion chart := by
@@ -400,10 +400,10 @@ public theorem isAlmostBlowUpSquare_quotient_of_pow_mul_eq_zero (A : Type u) [Co
         infer_instance
       dsimp only [chart, chartAt]
       have : IsOpenImmersion
-          (Stacks.RelativeProj.Situation.relativeProjChart (reesSituation I) U) :=
+          (Stacks.RelativeProj.Situation.relativeProjChart (Stacks.AlgebraicGeometry.reesSituation I) U) :=
         MorphismProperty.of_isPullback
           (Stacks.RelativeProj.Situation.relativeProjChart_isPullback
-            (reesSituation I) U).flip hUimm
+            (Stacks.AlgebraicGeometry.reesSituation I) U).flip hUimm
       infer_instance
     have hchartIso : IsIso chart :=
       (isIso_iff_isOpenImmersion_and_surjective chart).2 ⟨hchartOpen, ⟨hsurj⟩⟩
@@ -417,9 +417,9 @@ public theorem isAlmostBlowUpSquare_quotient_of_pow_mul_eq_zero (A : Type u) [Co
       rw [Stacks.IdealSheaf.ideal_comap_top_of_isAffine I b, hIideal, Ideal.map_span]
       simp only [Set.image_singleton]
       rfl
-    let L : Y.IdealSheafData := supportedSectionsIdeal (K.support : Set Y)
+    let L : Y.IdealSheafData := Stacks.AlgebraicGeometry.supportedSectionsIdeal (K.support : Set Y)
     have hLker : L.ideal V = RingHom.ker (algebraMap Γ(Y, ⊤) (Localization.Away t)) :=
-      supportedSectionsIdeal_ideal_top_eq_ker K t hKideal
+      Stacks.AlgebraicGeometry.supportedSectionsIdeal_ideal_top_eq_ker K t hKideal
     let φ : Γ(X, ⊤) →+* Γ(Y, ⊤) := b.appTop.hom
     have hφ : Function.Surjective φ :=
       (IsClosedImmersion.isAffine_surjective_of_isAffine b).2
@@ -442,7 +442,7 @@ public theorem isAlmostBlowUpSquare_quotient_of_pow_mul_eq_zero (A : Type u) [Co
       rw [map_mul, map_pow, ha, hN _ hxJ, map_zero]
     have hkerAway : RingHom.ker ((algebraMap Γ(Y, ⊤) (Localization.Away (φ a0))).comp φ) =
         RingHom.ker (algebraMap Γ(X, ⊤) (Localization.Away a0)) :=
-      RingHom.ker_comp_algebraMap_away φ a0 N hnilpotent
+      Stacks.RingHom.ker_comp_algebraMap_away φ a0 N hnilpotent
     have hLmapIdeal : (L.map b).ideal U =
         RingHom.ker (algebraMap Γ(X, ⊤) (Localization.Away a0)) := by
       rw [Scheme.IdealSheafData.ideal_map_of_isAffineHom]
@@ -454,40 +454,40 @@ public theorem isAlmostBlowUpSquare_quotient_of_pow_mul_eq_zero (A : Type u) [Co
     have hLmap : L.map b = T := by
       apply Scheme.IdealSheafData.ext_of_isAffine
       simpa [T, Scheme.IdealSheafData.ofIdealTop_ideal] using hLmapIdeal
-    let C := affineBlowupAlgebra (I.ideal U) (a : Γ(X, U.val))
+    let C := Stacks.affineBlowupAlgebra (I.ideal U) (a : Γ(X, U.val))
       (Localization.Away (a : Γ(X, U.val)))
     let ψ : Γ(X, ⊤) →+* C := algebraMap _ _
     have hUaff : IsAffineOpen (⊤ : X.Opens) := isAffineOpen_top X
-    have hbase : chart ≫ blowUpToBase I =
+    have hbase : chart ≫ Stacks.AlgebraicGeometry.blowUpToBase I =
         Spec.map (CommRingCat.ofHom ψ) ≫ hUaff.fromSpec := by
-      let e := affineBlowupStandardOpenIso I U a
+      let e := Stacks.AlgebraicGeometry.affineBlowupStandardOpenIso I U a
       let p := (Proj.basicOpen grading (d a).val).ι
-      let c := Stacks.RelativeProj.Situation.relativeProjChart (reesSituation I) U
-      let q := Stacks.RelativeProj.Situation.projInclusionToOpen (reesSituation I) U.val U.property
-      change ((e.hom ≫ p) ≫ c) ≫ blowUpToBase I = _
-      have hpull : c ≫ blowUpToBase I = q ≫ U.val.ι :=
-        (Stacks.RelativeProj.Situation.relativeProjChart_isPullback (reesSituation I) U).w
-      have hover := affineBlowupStandardOpenIso_over I U a
+      let c := Stacks.RelativeProj.Situation.relativeProjChart (Stacks.AlgebraicGeometry.reesSituation I) U
+      let q := Stacks.RelativeProj.Situation.projInclusionToOpen (Stacks.AlgebraicGeometry.reesSituation I) U.val U.property
+      change ((e.hom ≫ p) ≫ c) ≫ Stacks.AlgebraicGeometry.blowUpToBase I = _
+      have hpull : c ≫ Stacks.AlgebraicGeometry.blowUpToBase I = q ≫ U.val.ι :=
+        (Stacks.RelativeProj.Situation.relativeProjChart_isPullback (Stacks.AlgebraicGeometry.reesSituation I) U).w
+      have hover := Stacks.AlgebraicGeometry.affineBlowupStandardOpenIso_over I U a
       have hover' : (e.hom ≫ p) ≫ q =
           Spec.map (CommRingCat.ofHom (algebraMap (Γ(X, U.val)) C)) ≫ U.property.isoSpec.inv := by
         simpa only [e, p, q, Category.assoc, C] using hover
       calc
-        ((e.hom ≫ p) ≫ c) ≫ blowUpToBase I =
-            (e.hom ≫ p) ≫ (c ≫ blowUpToBase I) := Category.assoc _ _ _
+        ((e.hom ≫ p) ≫ c) ≫ Stacks.AlgebraicGeometry.blowUpToBase I =
+            (e.hom ≫ p) ≫ (c ≫ Stacks.AlgebraicGeometry.blowUpToBase I) := Category.assoc _ _ _
         _ = (e.hom ≫ p) ≫ (q ≫ U.val.ι) := by rw [hpull]
         _ = ((e.hom ≫ p) ≫ q) ≫ U.val.ι := (Category.assoc _ _ _).symm
         _ = (Spec.map (CommRingCat.ofHom ψ) ≫ U.property.isoSpec.inv) ≫ U.val.ι := by rw [hover']
         _ = Spec.map (CommRingCat.ofHom
             ψ) ≫ U.property.isoSpec.inv ≫ U.val.ι := Category.assoc _ _ _
     have hψsurj : Function.Surjective ψ :=
-      affineBlowupAlgebra_map_surjective (I.ideal U) (a : Γ(X, U.val)) hIideal
+      Stacks.affineBlowupAlgebra_map_surjective (I.ideal U) (a : Γ(X, U.val)) hIideal
     have hciso : IsIso chart := hchartIso
-    have hbaseImm : IsClosedImmersion (blowUpToBase I) :=
-      isClosedImmersion_of_chart hUaff ψ (blowUpToBase I) chart hbase hψsurj
-    have hi2ker : (blowUpToBase I).ker = T := by
-      rw [ker_eq_ofIdealTop_of_chart hUaff ψ (blowUpToBase I) chart hbase]
+    have hbaseImm : IsClosedImmersion (Stacks.AlgebraicGeometry.blowUpToBase I) :=
+      Stacks.AlgebraicGeometry.isClosedImmersion_of_chart hUaff ψ (Stacks.AlgebraicGeometry.blowUpToBase I) chart hbase hψsurj
+    have hi2ker : (Stacks.AlgebraicGeometry.blowUpToBase I).ker = T := by
+      rw [Stacks.AlgebraicGeometry.ker_eq_ofIdealTop_of_chart hUaff ψ (Stacks.AlgebraicGeometry.blowUpToBase I) chart hbase]
       exact congrArg Scheme.IdealSheafData.ofIdealTop
-        (affineBlowupAlgebra_map_ker (I.ideal U) (a : Γ(X, U.val)) hIideal)
+        (Stacks.affineBlowupAlgebra_map_ker (I.ideal U) (a : Γ(X, U.val)) hIideal)
     let i1 : L.subscheme ⟶ X := L.subschemeι ≫ b
     have hi1ker : i1.ker = T := by
       change (L.subschemeι ≫ b).ker = T
@@ -495,12 +495,12 @@ public theorem isAlmostBlowUpSquare_quotient_of_pow_mul_eq_zero (A : Type u) [Co
     have hi1imm : IsClosedImmersion i1 := by
       change IsClosedImmersion (L.subschemeι ≫ b)
       infer_instance
-    let isoSub : L.subscheme ⟶ blowUp I :=
-      IsClosedImmersion.lift (blowUpToBase I) i1 (hi2ker.le.trans hi1ker.symm.le)
+    let isoSub : L.subscheme ⟶ Stacks.AlgebraicGeometry.blowUp I :=
+      IsClosedImmersion.lift (Stacks.AlgebraicGeometry.blowUpToBase I) i1 (hi2ker.le.trans hi1ker.symm.le)
     have hisoSub : IsIso isoSub :=
-      IsClosedImmersion.isIso_of_ker_eq i1 (blowUpToBase I) isoSub
+      IsClosedImmersion.isIso_of_ker_eq i1 (Stacks.AlgebraicGeometry.blowUpToBase I) isoSub
         (IsClosedImmersion.lift_fac _ _ _) (hi1ker.trans hi2ker.symm)
-    have hfac : isoSub ≫ blowUpToBase I = i1 := IsClosedImmersion.lift_fac _ _ _
+    have hfac : isoSub ≫ Stacks.AlgebraicGeometry.blowUpToBase I = i1 := IsClosedImmersion.lift_fac _ _ _
     exact ⟨Over.isoMk (asIso isoSub) hfac⟩
 
 end AlgebraicGeometry

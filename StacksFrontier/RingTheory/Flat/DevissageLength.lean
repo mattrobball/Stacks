@@ -42,6 +42,7 @@ relates complete dévissages of different lengths:
 * [Stacks Project, Tag 05I4](https://stacks.math.columbia.edu/tag/05I4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open AlgebraicGeometry
@@ -49,6 +50,7 @@ open AlgebraicGeometry
 universe u v w
 
 namespace Module
+open scoped _root_.Module
 
 /-- The data of a single stage of a complete dévissage of `N/S/R` over a prime `r` of `R`.
 
@@ -461,3 +463,4 @@ end Existence
 end Module
 
 end
+end Stacks

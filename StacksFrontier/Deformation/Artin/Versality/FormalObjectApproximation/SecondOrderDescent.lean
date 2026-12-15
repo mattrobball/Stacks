@@ -13,9 +13,10 @@ object at a finite type point
 (`Deformation.Artin.exists_completeLocalObject_of_isFiniteTypePoint`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
@@ -101,7 +102,7 @@ together with the ring isomorphism of residue quotients it induces on bases. -/
 theorem exists_level_zero_iso_of_level_one_iso
     {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
     {F : Type v} [Category.{w} F] {p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS}
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (X Y : Deformation.Artin.FormalObject B S hS p)
     (e₁ : X.level 1 ≅ Y.level 1) :
     ∃ (γ₀ : (Y.base.R ⧸ maximalIdeal Y.base.R ^ 1) ≃+*
@@ -333,7 +334,7 @@ noncomputable def siteObjectIsoOfSpecIso
     (hR : B.Contains (Spec (.of R))) (hT : B.Contains (Spec (.of T)))
     (f : Spec (.of R) ⟶ S) (g : Spec (.of T) ⟶ S)
     (e : Spec (.of R) ≅ Spec (.of T)) (he : e.hom ≫ g = f) :
-    siteObject B S hS hR f ≅ siteObject B S hS hT g :=
+    AlgebraicGeometry.siteObject B S hS hR f ≅ AlgebraicGeometry.siteObject B S hS hT g :=
   Over.isoMk (ObjectProperty.isoMk _ e) (by
     apply ObjectProperty.hom_ext
     exact he)
@@ -541,7 +542,7 @@ theorem isVersalAt_of_formalObject_isVersal
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F]
     (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (U : Over S) (x : F)
     (hx : (p ⋙ Over.post B.inclusion).obj x = U)
     (u₀ : U.left)
@@ -604,7 +605,7 @@ public theorem exists_completeLocalObject_of_isFiniteTypePoint
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F]
     (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (U : Over S) (x : F)
     (hx : (p ⋙ Over.post B.inclusion).obj x = U)
     (u₀ : U.left)
@@ -706,3 +707,4 @@ public theorem exists_completeLocalObject_of_isFiniteTypePoint
 end Deformation.Artin
 
 end
+end Stacks

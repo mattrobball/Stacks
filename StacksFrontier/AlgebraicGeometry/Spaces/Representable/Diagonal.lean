@@ -22,9 +22,10 @@ representable relative diagonal.
 * [Stacks Project, Tag 05L9](https://stacks.math.columbia.edu/tag/05L9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -38,7 +39,7 @@ public theorem relativelyRepresentable_diagonal
     {F G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (a : F ⟶ G) (ha : yoneda.relativelyRepresentable a) :
     yoneda.relativelyRepresentable (pullback.diagonal a) := by
-  rw [yoneda_relativelyRepresentable_iff_pullback_representable]
+  rw [CategoryTheory.yoneda_relativelyRepresentable_iff_pullback_representable]
   intro U ξ
   let η : yoneda.obj U ⟶ pullback a a := yonedaEquiv.symm ξ
   let α : yoneda.obj U ⟶ F := η ≫ pullback.fst a a
@@ -161,3 +162,4 @@ public theorem relativelyRepresentable_diagonal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -34,28 +34,28 @@ universe u
 
 namespace AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {hZ : B.Contains Stacks.AlgebraicGeometry.integerBase}
 
-local notation "𝒯" => BigFppfOver.toScheme B integerBase hZ
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase hZ
 
 /-- A morphism of schemes of the site over the integers lifts to a morphism of the site. -/
-def BigFppfOver.liftOfIntegers {V W : BigFppfOver B integerBase hZ} (g : (𝒯).obj V ⟶ (𝒯).obj W) :
+def _root_.Stacks.AlgebraicGeometry.BigFppfOver.liftOfIntegers {V W : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ} (g : (𝒯).obj V ⟶ (𝒯).obj W) :
     V ⟶ W :=
   Over.homMk (ObjectProperty.homMk g) (by
     apply B.inclusion.map_injective
     exact specULiftZIsTerminal.hom_ext _ _)
 
 /-- The underlying morphism of schemes of `BigFppfOver.liftOfIntegers g` is `g`. -/
-theorem BigFppfOver.toScheme_map_liftOfIntegers {V W : BigFppfOver B integerBase hZ}
-    (g : (𝒯).obj V ⟶ (𝒯).obj W) : (𝒯).map (BigFppfOver.liftOfIntegers g) = g := rfl
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.toScheme_map_liftOfIntegers {V W : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ}
+    (g : (𝒯).obj V ⟶ (𝒯).obj W) : (𝒯).map (Stacks.AlgebraicGeometry.BigFppfOver.liftOfIntegers g) = g := rfl
 
 /-- A morphism of schemes of the site over the integers is an isomorphism when its underlying
 morphism of schemes is. -/
-theorem BigFppfOver.isIso_of_isIso_toScheme_map {V W : BigFppfOver B integerBase hZ}
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isIso_of_isIso_toScheme_map {V W : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ}
     (a : V ⟶ W) [IsIso ((𝒯).map a)] : IsIso a := by
-  refine ⟨BigFppfOver.liftOfIntegers (inv ((𝒯).map a)), ?_, ?_⟩ <;>
+  refine ⟨Stacks.AlgebraicGeometry.BigFppfOver.liftOfIntegers (inv ((𝒯).map a)), ?_, ?_⟩ <;>
     apply (𝒯).map_injective <;>
-    rw [Functor.map_comp, BigFppfOver.toScheme_map_liftOfIntegers,
+    rw [Functor.map_comp, Stacks.AlgebraicGeometry.BigFppfOver.toScheme_map_liftOfIntegers,
       CategoryTheory.Functor.map_id] <;> simp
 
 namespace CurveFamily
@@ -66,44 +66,44 @@ it, whose fibres over the field-valued points of the base are contractions to st
 (Stacks 0E7Q; condition (2) of Stacks 0E8A). If a smooth proper curve `C` over a field `k` with
 `H⁰ = k` and genus at least two is the fibre of `X` over `Spec k ⟶ S`, given by a morphism of
 families of curves `φ`, then `C` is the fibre of `Y` over the same point. -/
-theorem exists_hom_of_stableContractionFibres {k : Type u} [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.CurveFamily.exists_hom_of_stableContractionFibres {k : Type u} [Field k]
     (hk : B.Contains (Spec (.of k))) {C : Scheme.{u}} (f : C ⟶ Spec (.of k)) [IsProper f]
     [Smooth f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
-    (hdim : topologicalKrullDim C = 1) (hg : 2 ≤ genus f)
-    {X Y : CurveFamily B hZ} (hb : Y.base = X.base) (c : X.total ⟶ Y.total)
-    (hc : c ≫ Y.toBase ≫ eqToHom (congrArg schemeSpace hb) = X.toBase)
-    (hY : IsStableCurveFamily B hZ Y)
-    (h2 : ∀ (p : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj)
-      (VX VY : BigFppfOver B integerBase hZ) (vX : VX ⟶ p.siteObject) (vY : VY ⟶ p.siteObject)
+    (hdim : topologicalKrullDim C = 1) (hg : 2 ≤ Stacks.AlgebraicGeometry.genus f)
+    {X Y : Stacks.AlgebraicGeometry.CurveFamily B hZ} (hb : Y.base = X.base) (c : X.total ⟶ Y.total)
+    (hc : c ≫ Y.toBase ≫ eqToHom (congrArg Stacks.AlgebraicGeometry.schemeSpace hb) = X.toBase)
+    (hY : Stacks.AlgebraicGeometry.IsStableCurveFamily B hZ Y)
+    (h2 : ∀ (p : Stacks.AlgebraicGeometry.Space.FieldValuedPoint B Stacks.AlgebraicGeometry.integerBase hZ (Stacks.AlgebraicGeometry.schemeSpace X.base).obj)
+      (VX VY : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ) (vX : VX ⟶ p.siteObject) (vY : VY ⟶ p.siteObject)
       (qX : yoneda.obj VX ⟶ X.total.obj) (qY : yoneda.obj VY ⟶ Y.total.obj) (a : VX ⟶ VY),
       IsPullback qX (yoneda.map vX) X.toBase.hom (yonedaEquiv.symm p.value) →
-      IsPullback qY (yoneda.map vY) (Y.toBase ≫ eqToHom (congrArg schemeSpace hb)).hom
+      IsPullback qY (yoneda.map vY) (Y.toBase ≫ eqToHom (congrArg Stacks.AlgebraicGeometry.schemeSpace hb)).hom
         (yonedaEquiv.symm p.value) →
       a ≫ vY = vX → qX ≫ c.hom = yoneda.map a ≫ qY →
       Stacks.Curves.StableModel.IsStableContraction ((𝒯).map vX) ((𝒯).map vY) ((𝒯).map a))
-    (φ : @curveFamilyOfScheme k _ (Over.mk f) ‹IsProper f› B hZ hk hdim.le ⟶ X) :
-    ∃ φ' : @curveFamilyOfScheme k _ (Over.mk f) ‹IsProper f› B hZ hk hdim.le ⟶ Y,
+    (φ : @Stacks.AlgebraicGeometry.curveFamilyOfScheme k _ (Over.mk f) ‹IsProper f› B hZ hk hdim.le ⟶ X) :
+    ∃ φ' : @Stacks.AlgebraicGeometry.curveFamilyOfScheme k _ (Over.mk f) ‹IsProper f› B hZ hk hdim.le ⟶ Y,
       φ'.baseMap = φ.baseMap ≫ eqToHom hb.symm := by
   obtain ⟨Ybase, Ytotal, YtoBase, Yflat, Yproper, Yfp, Yrel⟩ := Y
   change Ybase = X.base at hb
   subst hb
   simp only [eqToHom_refl, Category.comp_id] at hc h2 ⊢
-  have hC : B.Contains C := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact f hk
-  let p : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj :=
+  have hC : B.Contains C := Stacks.AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact f hk
+  let p : Stacks.AlgebraicGeometry.Space.FieldValuedPoint B Stacks.AlgebraicGeometry.integerBase hZ (Stacks.AlgebraicGeometry.schemeSpace X.base).obj :=
     { carrier := k
       contained := hk
       toBase := specULiftZIsTerminal.from _
       value := φ.baseMap }
-  let vX : integerSiteObject B hZ hC ⟶ p.siteObject := integerSiteMap B hZ hC hk f
+  let vX : Stacks.AlgebraicGeometry.integerSiteObject B hZ hC ⟶ p.siteObject := Stacks.AlgebraicGeometry.integerSiteMap B hZ hC hk f
   let pv : p.siteObject ⟶ X.base := @id (p.siteObject ⟶ X.base) p.value
-  let ypv : yoneda.obj p.siteObject ⟶ (schemeSpace X.base).obj :=
-    @id (yoneda.obj p.siteObject ⟶ (schemeSpace X.base).obj) (yoneda.map pv)
-  let qX : yoneda.obj (integerSiteObject B hZ hC) ⟶ X.total.obj :=
-    @id (yoneda.obj (integerSiteObject B hZ hC) ⟶ X.total.obj) φ.totalMap.hom
+  let ypv : yoneda.obj p.siteObject ⟶ (Stacks.AlgebraicGeometry.schemeSpace X.base).obj :=
+    @id (yoneda.obj p.siteObject ⟶ (Stacks.AlgebraicGeometry.schemeSpace X.base).obj) (yoneda.map pv)
+  let qX : yoneda.obj (Stacks.AlgebraicGeometry.integerSiteObject B hZ hC) ⟶ X.total.obj :=
+    @id (yoneda.obj (Stacks.AlgebraicGeometry.integerSiteObject B hZ hC) ⟶ X.total.obj) φ.totalMap.hom
   have hval : yonedaEquiv.symm p.value = ypv :=
     yonedaEquiv.symm_apply_eq.mpr (yonedaEquiv_yoneda_map _).symm
   have hqX : IsPullback qX (yoneda.map vX) X.toBase.hom ypv :=
-    AlgebraicSpaces.isPullback_hom B integerBase hZ φ.cartesian
+    Stacks.AlgebraicGeometry.AlgebraicSpaces.isPullback_hom B Stacks.AlgebraicGeometry.integerBase hZ φ.cartesian
   obtain ⟨VY, vY, qY, hqY, -⟩ := hY.2 p
   rw [hval] at hqY
   have hqY' : IsPullback qY (yoneda.map vY) YtoBase.hom ypv := hqY
@@ -120,7 +120,7 @@ theorem exists_hom_of_stableContractionFibres {k : Type u} [Field k]
     hav haq
   have : IsIso ((𝒯).map a) :=
     Stacks.Curves.StableModel.isIso_of_isStableContraction_of_smooth f hdim hg hst
-  have : IsIso a := BigFppfOver.isIso_of_isIso_toScheme_map a
+  have : IsIso a := Stacks.AlgebraicGeometry.BigFppfOver.isIso_of_isIso_toScheme_map a
   have h₁ : IsPullback (yoneda.map a) (yoneda.map vX) (yoneda.map vY) (𝟙 _) :=
     IsPullback.of_horiz_isIso ⟨by rw [← Functor.map_comp, hav, Category.comp_id]⟩
   have hbig := h₁.paste_horiz hqY'

@@ -41,13 +41,15 @@ decency hypotheses are discharged from the situation: for `X` by
 * [Stacks Project, Tag 0EDX](https://stacks.math.columbia.edu/tag/0EDX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -99,3 +101,4 @@ theorem isGenericPoint_of_deltaDimensionClosed_le (f : X ⟶ D.space) (hf : D.Is
 end AlgebraicGeometry.Space
 
 end
+end Stacks

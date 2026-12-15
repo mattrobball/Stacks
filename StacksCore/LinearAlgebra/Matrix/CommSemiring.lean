@@ -13,6 +13,7 @@ signed-part determinant lemmas that Mathlib does not carry, plus
 
 @[expose] public section
 
+namespace Stacks
 open Module Matrix Finset Equiv Perm
 
 attribute [simp] isRegular_one
@@ -244,7 +245,7 @@ theorem adjp_eq_detp_updateRow (M : Matrix n n R) (s : ℤˣ) (i j : n) :
 /-- Cofactor expansion of `detp s` along the zeroth row. -/
 theorem detp_fin_succ_row_zero {n : ℕ} (M : Matrix (Fin n.succ) (Fin n.succ) R) (s : ℤˣ) :
     M.detp s = ∑ j, M 0 j * (M.submatrix Fin.succ j.succAbove).detp (s * (-1) ^ j.val) := by
-  rw [detp, ← sum_map_equiv (decomposeFinSucc n), map_decomposeFinSucc_ofSign,
+  rw [detp, ← sum_map_equiv (Equiv.Perm.decomposeFinSucc n), Equiv.Perm.map_decomposeFinSucc_ofSign,
     ← filter_univ_mem (filter _ _), sum_filter, Fintype.sum_prod_type]
   simp_rw +singlePass [detp, mul_sum, ← filter_univ_mem (ofSign _), sum_filter]
   simp [Fin.prod_univ_succ]
@@ -253,7 +254,7 @@ theorem detp_fin_succ_row_zero {n : ℕ} (M : Matrix (Fin n.succ) (Fin n.succ) R
 theorem detp_fin_succ_row {n : ℕ} (M : Matrix (Fin n.succ) (Fin n.succ) R)
     (i : Fin n.succ) (s : ℤˣ) : M.detp s =
       ∑ j, M i j * (M.submatrix i.succAbove j.succAbove).detp (s * (-1) ^ (i.val + j.val)) := by
-  rw [← M.detp_reindex' i.cycleRange (.refl _), detp_fin_succ_row_zero]
+  rw [← (Stacks.Matrix.detp_reindex' M i.cycleRange (.refl _)), detp_fin_succ_row_zero]
   simp [pow_add, Function.comp_def, mul_assoc]
 
 /-- Computation of the `(i, j)`-entry of `adjp s` as the signed-part determinant of the
@@ -272,3 +273,4 @@ theorem nonsingular_iff_subRegular [Fintype n] [DecidableEq n] (M : Matrix n n R
   ⟨fun h _ _ hab ↦ h _ _ hab, fun h _ _ hab ↦ h hab⟩
 
 end Matrix
+end Stacks

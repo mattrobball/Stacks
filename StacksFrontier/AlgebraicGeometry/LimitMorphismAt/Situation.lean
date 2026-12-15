@@ -45,18 +45,20 @@ lives in a universe independent of the scheme universe `u`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LimitNoetherianSituation
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
 
 /-- The scheme `S_i` at a stage of the system. -/
-abbrev stage (D : LimitNoetherianSituation.{v, u} I) (i : I) : Scheme.{u} :=
+abbrev stage (D : LimitNoetherianSituation.{v, u} I) (i : I) : AlgebraicGeometry.Scheme.{u} :=
   D.system.obj (op i)
 
 /-- The projection `S ⟶ S_i` from the limit to a stage. -/
@@ -65,7 +67,7 @@ abbrev proj (D : LimitNoetherianSituation.{v, u} I) (i : I) : D.limitScheme ⟶ 
 
 namespace GoodDiagram
 
-variable {D : LimitNoetherianSituation.{v, u} I} {X : Scheme.{u}} {f : X ⟶ D.limitScheme}
+variable {D : LimitNoetherianSituation.{v, u} I} {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ D.limitScheme}
 
 attribute [instance] GoodDiagram.locallyOfFiniteType GoodDiagram.quasiCompact
   GoodDiagram.isClosedImmersion
@@ -86,3 +88,4 @@ end GoodDiagram
 end LimitNoetherianSituation
 
 end AlgebraicGeometry
+end Stacks

@@ -199,7 +199,7 @@ def IsTorsionHomAdapted (F : ModuleCat.{u + 1} (ZMod (ℓ ^ M)) ⥤ ModuleCat.{u
     [F.Additive] [∀ X : Scheme.{u}, X.smallEtaleTopology.HasSheafCompose F] : Prop :=
   ∀ X : Scheme.{u},
     (∀ S : ShortComplex (EtaleModules.{u, 0} (ZMod (ℓ ^ M)) X), S.ShortExact →
-      PowExact ℓ M S.X₁ → (S.map (sheafCompose X.smallEtaleTopology F)).ShortExact) ∧
+      CategoryTheory.Abelian.PowExact ℓ M S.X₁ → (S.map (sheafCompose X.smallEtaleTopology F)).ShortExact) ∧
     ∀ I : EtaleModules.{u, 0} (ZMod (ℓ ^ M)) X, Injective I →
       IsAcyclicEverywhere ((sheafCompose X.smallEtaleTopology F).obj I)
 
@@ -242,9 +242,9 @@ lemma IsTorsionHomAdapted.of_biprod (i₁ : F₁ ⟶ F) (i₂ : F₂ ⟶ F) (p�
   have etot : sheafCompose_map J p₁ ≫ sheafCompose_map J i₁ +
       sheafCompose_map J p₂ ≫ sheafCompose_map J i₂ = 𝟙 _ := by
     rw [← sheafCompose_comp, ← sheafCompose_comp, ← sheafCompose_map_add, htot, sheafCompose_id]
-  let e : sheafCompose J F ≅ Functor.pointwiseBiprod (sheafCompose J F₁) (sheafCompose J F₂) :=
-    { hom := Functor.pointwiseBiprod.lift _ _ (sheafCompose_map J p₁) (sheafCompose_map J p₂)
-      inv := Functor.pointwiseBiprod.desc _ _ (sheafCompose_map J i₁) (sheafCompose_map J i₂)
+  let e : sheafCompose J F ≅ CategoryTheory.Functor.pointwiseBiprod (sheafCompose J F₁) (sheafCompose J F₂) :=
+    { hom := CategoryTheory.Functor.pointwiseBiprod.lift _ _ (sheafCompose_map J p₁) (sheafCompose_map J p₂)
+      inv := CategoryTheory.Functor.pointwiseBiprod.desc _ _ (sheafCompose_map J i₁) (sheafCompose_map J i₂)
       hom_inv_id := by
         ext A : 2
         change biprod.lift _ _ ≫ biprod.desc _ _ = 𝟙 _
@@ -262,7 +262,7 @@ lemma IsTorsionHomAdapted.of_biprod (i₁ : F₁ ⟶ F) (i₂ : F₂ ⟶ F) (p�
           congrArg (·.app A) (congrArg (sheafCompose_map J) h₂₁),
           congrArg (·.app A) (congrArg (sheafCompose_map J) h₂₂)] }
   exact ⟨fun S hS h => ShortComplex.shortExact_of_iso (S.mapNatIso e).symm
-      (ShortComplex.shortExact_biprod_map ((hF₁ X).1 S hS h) ((hF₂ X).1 S hS h)),
+      (CategoryTheory.ShortComplex.shortExact_biprod_map ((hF₁ X).1 S hS h) ((hF₂ X).1 S hS h)),
     fun I hI U => Stacks.RightAcyclicProduct.rightAcyclic_of_iso _ (e.app I).symm
       (Stacks.RightAcyclicProduct.rightAcyclic_biprod _ ((hF₁ X).2 I hI U) ((hF₂ X).2 I hI U))⟩
 

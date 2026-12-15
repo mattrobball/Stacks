@@ -47,13 +47,15 @@ projection `g' : X' ⟶ X` are an arbitrary cartesian square; the chosen fibre p
 * [Stacks Project, Tag 0EPP](https://stacks.math.columbia.edu/tag/0EPP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The scheme case of base change of a relative effective Cartier divisor, on an arbitrary
 cartesian square.**  If `I` is an effective Cartier ideal sheaf on `X` whose closed subscheme is
@@ -62,21 +64,21 @@ flat over `Y`, then its inverse image along the projection `p : W ⟶ X` of any 
 cartesian square instead of on `pullback g f`. -/
 @[ega "IV 21.15.9" "partial"]
 theorem isEffectiveCartierDivisor_comap_of_isPullback
-    {X Y Z W : Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y) {p : W ⟶ X} {q : W ⟶ Z}
+    {X Y Z W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y) {p : W ⟶ X} {q : W ⟶ Z}
     (hsq : IsPullback q p g f) (I : X.IdealSheafData)
     (hI : Stacks.Divisors.IsEffectiveCartierDivisor I)
-    [Flat (I.subschemeι ≫ f)] :
+    [AlgebraicGeometry.Flat (I.subschemeι ≫ f)] :
     Stacks.Divisors.IsEffectiveCartierDivisor (I.comap p) := by
   have hJ : Stacks.Divisors.IsEffectiveCartierDivisor (I.comap (pullback.snd g f)) :=
     isEffectiveCartierDivisor_comap_pullback f g I hI
   have hcomap : (I.comap (pullback.snd g f)).comap hsq.isoPullback.hom = I.comap p := by
-    rw [← Scheme.IdealSheafData.comap_comp, hsq.isoPullback_hom_snd]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, hsq.isoPullback_hom_snd]
   rw [← hcomap]
   exact Stacks.Divisors.isPullbackDefined_of_flat hsq.isoPullback.hom _ hJ
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Flatness of a closed subspace over the base, read on an étale chart.**  If `D ⟶ Y` is
 flat and the ideal sheaf `I` on an étale chart `U` of `X` cuts out the inverse image of `D`,
@@ -84,22 +86,22 @@ then the closed subscheme of `I` is flat over the chart `V` of `Y` below `U`. -/
 private theorem flat_chart_of_isFlat {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (D : ClosedSubspaces B S hS X.obj) (hflat : IsFlat B S hS (D.val.ι ≫ f.hom))
     {U V : BigFppfOver B S hS} {b : yoneda.obj V ⟶ Y.obj} {α : U ⟶ V}
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (I : ((BigFppfOver.toScheme B S hS).obj U).IdealSheafData)
     {R : BigFppfOver B S hS} {j : R ⟶ U}
     (e : (BigFppfOver.toScheme B S hS).obj R ≅ I.subscheme)
     (hsub : (BigFppfOver.toScheme B S hS).map j = e.hom ≫ I.subschemeι)
     {d : yoneda.obj R ⟶ D.val.toFunctor} (hd : d ≫ D.val.ι ≫ f.hom = yoneda.map (j ≫ α) ≫ b)
-    (hdEtale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hdEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf d) :
-    Flat (I.subschemeι ≫ (BigFppfOver.toScheme B S hS).map α) := by
-  have hRflat : Flat ((BigFppfOver.toScheme B S hS).map (j ≫ α)) :=
+    AlgebraicGeometry.Flat (I.subschemeι ≫ (BigFppfOver.toScheme B S hS).map α) := by
+  have hRflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (j ≫ α)) :=
     hflat R V d b (j ≫ α) hdEtale hb hd.symm
   rw [Functor.map_comp, hsub, Category.assoc] at hRflat
-  have _ : Flat e.inv := inferInstance
-  have _ : Flat (e.hom ≫ I.subschemeι ≫ (BigFppfOver.toScheme B S hS).map α) := hRflat
-  have hfinal : Flat (e.inv ≫ e.hom ≫ I.subschemeι ≫
+  have _ : AlgebraicGeometry.Flat e.inv := inferInstance
+  have _ : AlgebraicGeometry.Flat (e.hom ≫ I.subschemeι ≫ (BigFppfOver.toScheme B S hS).map α) := hRflat
+  have hfinal : AlgebraicGeometry.Flat (e.inv ≫ e.hom ≫ I.subschemeι ≫
       (BigFppfOver.toScheme B S hS).map α) := inferInstance
   rwa [Iso.inv_hom_id_assoc] at hfinal
 
@@ -125,18 +127,18 @@ chart is itself an étale chart of the subspace.**  If `j : R ⟶ U` has range t
 of `D` on an étale chart `a : U ⟶ X`, the induced morphism `R ⟶ D` is étale. -/
 private theorem presheafEtale_toClosedSubspace {X : AlgebraicSpaces B S hS}
     (D : ClosedSubspaces B S hS X.obj) {U : BigFppfOver B S hS} (a : yoneda.obj U ⟶ X.obj)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     {R : BigFppfOver B S hS} (j : R ⟶ U) [Mono (yoneda.map j)]
     (hpre : D.val.preimage a = Subfunctor.range (yoneda.map j)) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
         (Subfunctor.lift (yoneda.map j) (G := D.val.preimage a) (by rw [hpre]) ≫
           D.val.fromPreimage a) := by
   set T := BigFppfOver.toScheme B S hS with hT
-  set Q := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T with hQ
+  set Q := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T with hQ
   have _ : Q.IsStableUnderBaseChange :=
-    inverseImage_isStableUnderBaseChange B S hS Etale.etale_isStableUnderBaseChange
+    inverseImage_isStableUnderBaseChange B S hS AlgebraicGeometry.Etale.etale_isStableUnderBaseChange
   have _ : Q.IsStableUnderComposition :=
     inverseImage_isStableUnderComposition B S hS etale_isStableUnderComposition
   have _ : Q.presheaf.IsStableUnderBaseChange :=
@@ -152,14 +154,14 @@ private theorem presheafEtale_toClosedSubspace {X : AlgebraicSpaces B S hS}
       subfunctor_eqToHom_ι hpre.symm, Subfunctor.toRange_ι]
   have hbase : Q.presheaf (D.val.fromPreimage a) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (Subfunctor.isPullback_preimage a D.val).flip ha
+      (CategoryTheory.Subfunctor.isPullback_preimage a D.val).flip ha
   have hiso : Q.presheaf eR.hom := by
     refine ⟨Functor.relativelyRepresentable.of_isIso yoneda eR.hom, ?_⟩
     intro A C _ fst snd sq
     have _ : IsIso (yoneda.map snd) := sq.isIso_snd_of_isIso
     have _ : IsIso snd := Yoneda.fullyFaithful.isIso_of_isIso_map _
     have _ : IsIso (T.map snd) := inferInstance
-    exact (inferInstance : Etale (T.map snd))
+    exact (inferInstance : AlgebraicGeometry.Etale (T.map snd))
   have hlift : eR.hom = Subfunctor.lift (yoneda.map j) hle :=
     (cancel_mono (D.val.preimage a).ι).mp (by rw [hrange, Subfunctor.lift_ι])
   rw [← hlift]
@@ -181,12 +183,12 @@ theorem isPullbackDefined_of_isPullback_of_isFlat {X Y Y' X' : AlgebraicSpaces B
     IsPullbackDefined B S hS g' D := by
   classical
   set T := BigFppfOver.toScheme B S hS with hT
-  set QEtale := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T
+  set QEtale := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
     with hQE
-  set QSurj := MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u}) T
+  set QSurj := MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
     with hQS
   have _ : QEtale.IsStableUnderBaseChange :=
-    inverseImage_isStableUnderBaseChange B S hS Etale.etale_isStableUnderBaseChange
+    inverseImage_isStableUnderBaseChange B S hS AlgebraicGeometry.Etale.etale_isStableUnderBaseChange
   have _ : QSurj.IsStableUnderBaseChange :=
     inverseImage_isStableUnderBaseChange B S hS inferInstance
   have _ : QEtale.IsStableUnderComposition :=
@@ -214,7 +216,7 @@ theorem isPullbackDefined_of_isPullback_of_isFlat {X Y Y' X' : AlgebraicSpaces B
       Subfunctor.lift_ι]
   have hd : d ≫ D.val.ι ≫ f.hom = yoneda.map (j ≫ α) ≫ b := by
     rw [← Category.assoc, hdι, Functor.map_comp, Category.assoc, Category.assoc, hcomm]
-  have hflatChart : Flat (I.subschemeι ≫ T.map α) :=
+  have hflatChart : AlgebraicGeometry.Flat (I.subschemeι ≫ T.map α) :=
     flat_chart_of_isFlat B S hS f D hflat hbEtale I e hsub hd hdEtale
   set Vsp : AlgebraicSpaces B S hS := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ with hVsp
   set bsp : Vsp ⟶ Y := ObjectProperty.homMk b with hbsp
@@ -239,7 +241,7 @@ theorem isPullbackDefined_of_isPullback_of_isFlat {X Y Y' X' : AlgebraicSpaces B
   set q := pullback.fst β α with hq
   have hsqSite : IsPullback q p β α := IsPullback.of_hasPullback β α
   have hWcartier : Stacks.Divisors.IsEffectiveCartierDivisor (I.comap (T.map p)) := by
-    have _ : Flat (I.subschemeι ≫ T.map α) := hflatChart
+    have _ : AlgebraicGeometry.Flat (I.subschemeι ≫ T.map α) := hflatChart
     exact isEffectiveCartierDivisor_comap_of_isPullback (T.map α) (T.map β)
       (hsqSite.map T) I hI
   set Usp : AlgebraicSpaces B S hS := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ with hUsp
@@ -336,7 +338,7 @@ theorem isPullbackDefined_of_isPullback_of_isFlat {X Y Y' X' : AlgebraicSpaces B
   have hsubW : T.map (pullback.snd j p) = eW.hom ≫ (I.comap (T.map p)).subschemeι := by
     rw [heW]
     simp only [Iso.trans_hom, Iso.symm_hom, Category.assoc,
-      Scheme.IdealSheafData.comapIso_inv_subschemeι, pullbackSymmetry_hom_comp_fst]
+      AlgebraicGeometry.Scheme.IdealSheafData.comapIso_inv_subschemeι, pullbackSymmetry_hom_comp_fst]
     exact hRpb.isoPullback_hom_snd.symm
   have htX : t ≫ g'.hom = yoneda.map p ≫ a := by
     have h0 : (wP ≫ m) ≫ g' = psp ≫ aSp := by
@@ -369,3 +371,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

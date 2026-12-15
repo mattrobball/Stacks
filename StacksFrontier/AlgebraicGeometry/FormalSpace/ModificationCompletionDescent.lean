@@ -48,17 +48,19 @@ change of the atlas.
 * [Stacks Project, Tag 0GI1](https://stacks.math.columbia.edu/tag/0GI1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -197,14 +199,14 @@ theorem solution_of_factors_openSubspaceOfPoints_compl
 
 /-- A morphism of site objects whose underlying morphism of schemes has a property stable under
 base change has that property after every representable base change. -/
-theorem presheaf_yoneda_map (Q : MorphismProperty Scheme.{u}) [Q.IsStableUnderBaseChange]
+theorem presheaf_yoneda_map (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) [Q.IsStableUnderBaseChange]
     {V V' : BigFppfOver B S hS} (r : V ⟶ V') (hr : Q ((BigFppfOver.toScheme B S hS).map r)) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage Q
       (BigFppfOver.toScheme B S hS))) (yoneda.map r) := by
   have _ := preservesLimitsOfShape_walkingCospan_toScheme B S hS
   have _ :
       (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
-    MorphismProperty.inverseImage_isStableUnderBaseChange _ _
+    CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange _ _
   exact MorphismProperty.relative_map hr
 
 /-- **Solutions are unique** (Stacks 0GI1). Over a site object `V` with a morphism `q` to `X`
@@ -215,7 +217,7 @@ theorem eq_of_solution {X' X W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : X' ⟶ X) [IsIso (pullback.snd f (openSubspaceOfPoints B S hS X Tᶜ).ι)]
     (w' : X' ⟶ W)
     (ŵ : (completionSubfunctor B S hS X T).toFunctor ⟶ W ⋙ uliftFunctor.{u + 1})
-    {V : BigFppfOver B S hS} [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
+    {V : BigFppfOver B S hS} [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
     (q : yoneda.obj V ⟶ X) (a b : yoneda.obj V ⟶ W)
     (ha₁ : pullback.snd f q ≫ a = pullback.fst f q ≫ w')
     (ha₂ : (completionSubfunctor B S hS (yoneda.obj V)
@@ -227,12 +229,12 @@ theorem eq_of_solution {X' X W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
         Functor.whiskerRight b uliftFunctor.{u + 1} = completionMap B S hS q T ≫ ŵ) :
     a = b := by
   have hVnoeth : HasEtaleLocalProperty B S hS (yoneda.obj V)
-      (fun V : Scheme.{u} => IsLocallyNoetherian V) := by
-    have h1 := presheaf_yoneda_map B S hS (@Surjective.{u}) (𝟙 V)
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V) := by
+    have h1 := presheaf_yoneda_map B S hS (@AlgebraicGeometry.Surjective.{u}) (𝟙 V)
       (by
         rw [CategoryTheory.Functor.map_id]
         infer_instance)
-    have h2 := presheaf_yoneda_map B S hS (@Etale.{u}) (𝟙 V)
+    have h2 := presheaf_yoneda_map B S hS (@AlgebraicGeometry.Etale.{u}) (𝟙 V)
       (by
         rw [CategoryTheory.Functor.map_id]
         infer_instance)
@@ -370,10 +372,10 @@ theorem morToModificationCompletion_eq_of_solution_atlas {X' X W : (BigFppfOver 
     (ŵ : (completionSubfunctor B S hS X T).toFunctor ⟶ W ⋙ uliftFunctor.{u + 1})
     {Va : BigFppfOver B S hS} (p : yoneda.obj Va ⟶ X)
     (hpsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (hpet : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (w : X ⟶ W) (h₁ : pullback.snd f p ≫ p ≫ w = pullback.fst f p ≫ w')
     (h₂ : (completionSubfunctor B S hS (yoneda.obj Va) (pointsMap B S hS _ p ⁻¹' T)).ι ≫
@@ -381,11 +383,11 @@ theorem morToModificationCompletion_eq_of_solution_atlas {X' X W : (BigFppfOver 
     morToModificationCompletion B S hS f T W w = (w', ŵ) := by
   have _ := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
     (P := MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   have _ := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
     (P := MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   refine Prod.ext ?_ ?_
   · -- the comparison with `w'`, on an atlas of `X' ×_X V`
@@ -410,8 +412,8 @@ theorem morToModificationCompletion_eq_of_solution_atlas {X' X W : (BigFppfOver 
     set r := hrep.snd g
     set s := hrep.fst' g
     have hw : yoneda.map s ≫ p = yoneda.map r ≫ g := (hrep.isPullback' g).w
-    have hrs : Surjective ((BigFppfOver.toScheme B S hS).map r) := hpsurj.property_snd g
-    have hre : Etale ((BigFppfOver.toScheme B S hS).map r) := hpet.property_snd g
+    have hrs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map r) := hpsurj.property_snd g
+    have hre : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map r) := hpet.property_snd g
     have hxT : Set.range (pointsMap B S hS _ g) ⊆ T := by
       rwa [hg, ← hasImageIn_iff_range_subset]
     have hmem : HasImageIn B S hS (yoneda.obj Va) (pointsMap B S hS _ p ⁻¹' T)
@@ -467,7 +469,7 @@ private theorem comp_eq_comp_of_solution {X' X W : (BigFppfOver B S hS)ᵒᵖ �
     (hW : IsAlgebraicSpace B S hS W) {T : Set (points B S hS X)} (hT : IsClosed T)
     (f : X' ⟶ X) [IsIso (pullback.snd f (openSubspaceOfPoints B S hS X Tᶜ).ι)]
     (w' : X' ⟶ W) (ŵ : (completionSubfunctor B S hS X T).toFunctor ⟶ W ⋙ uliftFunctor.{u + 1})
-    {V₁ V₂ Q : BigFppfOver B S hS} [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj Q)]
+    {V₁ V₂ Q : BigFppfOver B S hS} [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj Q)]
     (q₁ : yoneda.obj V₁ ⟶ X) (q₂ : yoneda.obj V₂ ⟶ X) (v₁ : yoneda.obj V₁ ⟶ W)
     (v₂ : yoneda.obj V₂ ⟶ W) (s : Q ⟶ V₁) (t : Q ⟶ V₂)
     (hq : yoneda.map t ≫ q₂ = yoneda.map s ≫ q₁)
@@ -496,7 +498,7 @@ theorem exists_morToModificationCompletion_eq_of_etale_local
     {X' X W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hX' : IsAlgebraicSpace B S hS X')
     (hW : IsAlgebraicSpace B S hS W)
-    (hXnoeth : HasEtaleLocalProperty B S hS X (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hXnoeth : HasEtaleLocalProperty B S hS X (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     {T : Set (points B S hS X)} (hT : IsClosed T)
     (f : X' ⟶ X) (hfU : IsIso (pullback.snd f (openSubspaceOfPoints B S hS X Tᶜ).ι))
     (w' : X' ⟶ W)
@@ -506,13 +508,13 @@ theorem exists_morToModificationCompletion_eq_of_etale_local
         Functor.whiskerRight w' uliftFunctor.{u + 1})
     {Va : BigFppfOver B S hS} (p : yoneda.obj Va ⟶ X)
     (hpsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (hpet : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (hloc : ∀ v : points B S hS (yoneda.obj Va), pointsMap B S hS _ p v ∈ T →
-      ∃ (P : BigFppfOver B S hS) (r : P ⟶ Va), Etale ((BigFppfOver.toScheme B S hS).map r) ∧
+      ∃ (P : BigFppfOver B S hS) (r : P ⟶ Va), AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map r) ∧
         pointsToScheme B S hS Va v ∈ Set.range ((BigFppfOver.toScheme B S hS).map r).base ∧
         ∃ wP : yoneda.obj P ⟶ W,
           pullback.snd f (yoneda.map r ≫ p) ≫ wP = pullback.fst f (yoneda.map r ≫ p) ≫ w' ∧
@@ -523,14 +525,14 @@ theorem exists_morToModificationCompletion_eq_of_etale_local
     ∃ w : X ⟶ W, morToModificationCompletion B S hS f T W w = (w', ŵ) := by
   have _ := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
     (P := MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   set j := (openSubspaceOfPoints B S hS X Tᶜ).ι
   have hnoeth := (exists_atlas_iff_forall_etale B S hS X
-    (fun V : Scheme.{u} => IsLocallyNoetherian V) hX).mp hXnoeth
+    (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V) hX).mp hXnoeth
   have hetcomp : ∀ {P : BigFppfOver B S hS} (r : P ⟶ Va),
-      Etale ((BigFppfOver.toScheme B S hS).map r) →
-      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map r) →
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map r ≫ p) :=
     fun r hr => MorphismProperty.comp_mem _ _ _ (presheaf_yoneda_map B S hS _ r hr) hpet
   -- the scheme points of the atlas over `T`
@@ -551,8 +553,8 @@ theorem exists_morToModificationCompletion_eq_of_etale_local
   let Uo : ((BigFppfOver.toScheme B S hS).obj Va).Opens := ⟨Wsᶜ, hWsclosed.isOpen_compl⟩
   let PU := monoSiteObj B S hS Uo.ι
   let rU : PU ⟶ Va := monoSiteHom B S hS Uo.ι
-  have hrUet : Etale ((BigFppfOver.toScheme B S hS).map rU) := by
-    change Etale Uo.ι
+  have hrUet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map rU) := by
+    change AlgebraicGeometry.Etale Uo.ι
     infer_instance
   have hUle : Subfunctor.range (yoneda.map rU ≫ p) ≤ openSubspaceOfPoints B S hS X Tᶜ := by
     refine range_le_openSubspaceOfPoints_of_range_subset B S hS _ _ ?_
@@ -563,7 +565,7 @@ theorem exists_morToModificationCompletion_eq_of_etale_local
     have hmemU : ((BigFppfOver.toScheme B S hS).map rU) (pointsToScheme B S hS PU z) ∈
         (Uo : Set ((BigFppfOver.toScheme B S hS).obj Va)) := by
       have key : ∀ y : Uo.toScheme, Uo.ι y ∈ (Uo : Set _) := fun y => by
-        rw [← Scheme.Opens.range_ι]
+        rw [← AlgebraicGeometry.Scheme.Opens.range_ι]
         exact ⟨y, rfl⟩
       exact key (pointsToScheme B S hS PU z)
     exact hmemU hzT
@@ -582,7 +584,7 @@ theorem exists_morToModificationCompletion_eq_of_etale_local
   let wf : ∀ i, yoneda.obj (Pf i) ⟶ W := fun i => match i with
     | none => gU ≫ inv (pullback.snd f j) ≫ pullback.fst f j ≫ w'
     | some v => wP v.val v.property
-  have hrf : ∀ i, Etale ((BigFppfOver.toScheme B S hS).map (rf i)) := by
+  have hrf : ∀ i, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (rf i)) := by
     rintro (_ | v)
     exacts [hrUet, hr v.val v.property]
   have hwf : ∀ i, (pullback.snd f (yoneda.map (rf i) ≫ p) ≫ wf i =
@@ -595,13 +597,13 @@ theorem exists_morToModificationCompletion_eq_of_etale_local
     · exact ⟨hU₁, hU₂⟩
     · exact ⟨hw₁ v.val v.property, hw₂ v.val v.property⟩
   have hcov : Sieve.generate (Presieve.ofArrows Pf rf) ∈ BigFppfOver.topology B S hS Va := by
-    have hflat : ∀ i, Flat (B.inclusion.map (rf i).left) := fun i => by
+    have hflat : ∀ i, AlgebraicGeometry.Flat (B.inclusion.map (rf i).left) := fun i => by
       have := hrf i
-      change Flat ((BigFppfOver.toScheme B S hS).map (rf i))
+      change AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (rf i))
       infer_instance
-    have hlfp : ∀ i, LocallyOfFinitePresentation (B.inclusion.map (rf i).left) := fun i => by
+    have hlfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (rf i).left) := fun i => by
       have := hrf i
-      change LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (rf i))
+      change AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (rf i))
       infer_instance
     have hsurj : ∀ x : (B.inclusion.obj Va.left),
         ∃ i, x ∈ Set.range (B.inclusion.map (rf i).left) := by
@@ -627,7 +629,7 @@ theorem exists_morToModificationCompletion_eq_of_etale_local
       yoneda.map (pullback.snd (rf i) (rf i')) ≫ wf i' := by
     intro i i'
     set Q := pullback (rf i) (rf i')
-    have hfst : Etale ((BigFppfOver.toScheme B S hS).map (pullback.fst (rf i) (rf i'))) :=
+    have hfst : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (pullback.fst (rf i) (rf i'))) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
         ((IsPullback.of_hasPullback (rf i) (rf i')).map (BigFppfOver.toScheme B S hS)).flip
         (hrf i')
@@ -635,9 +637,9 @@ theorem exists_morToModificationCompletion_eq_of_etale_local
         yoneda.map (pullback.fst (rf i) (rf i')) ≫ yoneda.map (rf i) ≫ p := by
       rw [← Category.assoc, ← Category.assoc, ← Functor.map_comp, ← Functor.map_comp,
         pullback.condition]
-    have hQnoeth : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj Q) := by
+    have hQnoeth : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj Q) := by
       refine hnoeth Q (yoneda.map (pullback.fst (rf i) (rf i')) ≫ yoneda.map (rf i) ≫ p) ?_
-      have := hetcomp _ (show Etale ((BigFppfOver.toScheme B S hS).map
+      have := hetcomp _ (show AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
         (pullback.fst (rf i) (rf i') ≫ rf i)) by
           rw [Functor.map_comp]; have := hrf i; infer_instance)
       rwa [Functor.map_comp, Category.assoc] at this
@@ -670,7 +672,7 @@ theorem exists_morToModificationCompletion_eq_of_etale_local
     hpsurj hpet wVa (by
       intro R s t hR
       have hs := MorphismProperty.IsStableUnderBaseChange.of_isPullback hR.flip hpet
-      have hRnoeth : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj R) :=
+      have hRnoeth : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj R) :=
         hnoeth R _ (MorphismProperty.comp_mem _ _ _ hs hpet)
       exact comp_eq_comp_of_solution B S hS hW hT f w' ŵ _ _ _ _ _ _ hR.w.symm
         ⟨hV₁, hV₂⟩ ⟨hV₁, hV₂⟩)
@@ -682,3 +684,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

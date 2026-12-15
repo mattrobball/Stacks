@@ -67,15 +67,17 @@ Tag 04G8 are `AlgebraicGeometry.Space.formallyUnramified_iff_etaleCharts` and
 * [Stacks Project, Tag 04G8](https://stacks.math.columbia.edu/tag/04G8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open Algebra
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Algebra
+open scoped _root_.TensorProduct _root_.Algebra.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 
 private abbrev CotangentSections (R A : Type u) [CommRing R] [CommRing A]
@@ -158,30 +160,30 @@ of schemes: the kernel ideal sheaf of the induced closed immersion of affine sch
 comap of the kernel ideal along the canonical isomorphism of global sections. -/
 lemma specMap_isFirstOrderThickening {R T : CommRingCat.{u}} (φ : R ⟶ T)
     (hsurj : Function.Surjective φ) (hker : RingHom.ker φ.hom ^ 2 = ⊥) :
-    Stacks.Thickenings.IsFirstOrderThickening (Spec.map φ) := by
-  refine ⟨IsClosedImmersion.spec_of_surjective φ hsurj, ?_⟩
-  apply Scheme.IdealSheafData.ext_of_isAffine
-  have hkerApp : RingHom.ker (Spec.map φ).appTop.hom =
-      (RingHom.ker φ.hom).comap (Scheme.ΓSpecIso R).hom.hom := by
+    Stacks.Thickenings.IsFirstOrderThickening (AlgebraicGeometry.Spec.map φ) := by
+  refine ⟨AlgebraicGeometry.IsClosedImmersion.spec_of_surjective φ hsurj, ?_⟩
+  apply AlgebraicGeometry.Scheme.IdealSheafData.ext_of_isAffine
+  have hkerApp : RingHom.ker (AlgebraicGeometry.Spec.map φ).appTop.hom =
+      (RingHom.ker φ.hom).comap (AlgebraicGeometry.Scheme.ΓSpecIso R).hom.hom := by
     ext x
     simp only [RingHom.mem_ker, Ideal.mem_comap]
     have hn := congrArg (fun k : CommRingCat.Hom _ _ => k.hom x)
       (AlgebraicGeometry.Scheme.ΓSpecIso_naturality φ)
-    change (Scheme.ΓSpecIso T).hom.hom ((Spec.map φ).appTop.hom x) =
-      φ.hom ((Scheme.ΓSpecIso R).hom.hom x) at hn
+    change (AlgebraicGeometry.Scheme.ΓSpecIso T).hom.hom ((AlgebraicGeometry.Spec.map φ).appTop.hom x) =
+      φ.hom ((AlgebraicGeometry.Scheme.ΓSpecIso R).hom.hom x) at hn
     refine ⟨fun hx => by rw [← hn, hx]; simp, fun hx => ?_⟩
-    apply (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso T).hom).1
+    apply (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso T).hom).1
     rw [hn, hx]
     simp
-  have hcomapBot : (⊥ : Ideal R).comap (Scheme.ΓSpecIso R).hom.hom = ⊥ := by
-    change RingHom.ker (Scheme.ΓSpecIso R).hom.hom = ⊥
+  have hcomapBot : (⊥ : Ideal R).comap (AlgebraicGeometry.Scheme.ΓSpecIso R).hom.hom = ⊥ := by
+    change RingHom.ker (AlgebraicGeometry.Scheme.ΓSpecIso R).hom.hom = ⊥
     rw [← RingHom.injective_iff_ker_eq_bot]
-    exact (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso R).hom).1
-  have htop : RingHom.ker (Spec.map φ).appTop.hom ^ 2 = ⊥ := by
+    exact (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso R).hom).1
+  have htop : RingHom.ker (AlgebraicGeometry.Spec.map φ).appTop.hom ^ 2 = ⊥ := by
     rw [hkerApp]
     refine le_antisymm ?_ bot_le
     have hle := Ideal.le_comap_pow (K := RingHom.ker φ.hom)
-      (f := (Scheme.ΓSpecIso R).hom.hom) 2
+      (f := (AlgebraicGeometry.Scheme.ΓSpecIso R).hom.hom) 2
     rw [hker, hcomapBot] at hle
     exact hle
   simpa [AlgebraicGeometry.Scheme.ker_of_isAffine] using htop
@@ -189,13 +191,13 @@ lemma specMap_isFirstOrderThickening {R T : CommRingCat.{u}} (φ : R ⟶ T)
 /-- Two algebra maps out of `A` agree as soon as the two morphisms they induce on `Spec A`
 agree after composition with a fixed monomorphism: `Spec` is faithful. -/
 lemma algHom_eq_of_specMap_comp_eq {R A C : Type u} [CommRing R] [CommRing A]
-    [CommRing C] [Algebra R A] [Algebra R C] {P₀ : Scheme.{u}}
-    (eP : Spec (CommRingCat.of A) ≅ P₀) {g₁ g₂ : A →ₐ[R] C}
-    (h : Spec.map (CommRingCat.ofHom g₁.toRingHom) ≫ eP.hom =
-      Spec.map (CommRingCat.ofHom g₂.toRingHom) ≫ eP.hom) :
+    [CommRing C] [Algebra R A] [Algebra R C] {P₀ : AlgebraicGeometry.Scheme.{u}}
+    (eP : AlgebraicGeometry.Spec (CommRingCat.of A) ≅ P₀) {g₁ g₂ : A →ₐ[R] C}
+    (h : AlgebraicGeometry.Spec.map (CommRingCat.ofHom g₁.toRingHom) ≫ eP.hom =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom g₂.toRingHom) ≫ eP.hom) :
     g₁ = g₂ := by
   have hRing : CommRingCat.ofHom g₁.toRingHom = CommRingCat.ofHom g₂.toRingHom :=
-    congrArg Opposite.unop (Scheme.Spec.map_injective ((cancel_mono eP.hom).1 h))
+    congrArg Opposite.unop (AlgebraicGeometry.Scheme.Spec.map_injective ((cancel_mono eP.hom).1 h))
   exact AlgHom.ext fun a =>
     congrArg (fun f : A →+* C => f a) (congrArg CommRingCat.Hom.hom hRing)
 
@@ -204,11 +206,11 @@ presheaves is formally unramified admits at most one lift of schemes against a f
 thickening between affine objects of the site: the two candidate lifts are morphisms of the
 site over `S`, so the uniqueness clause applies to them. -/
 lemma eq_of_formallyUnramified_yonedaMap
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {P Q : BigFppfOver B S hS} (ψ : P ⟶ Q)
     (hψ : FormallyUnramified (yoneda.map ψ))
     {A₀ C₀ : B.Schemes}
-    (hA₀ : IsAffine (B.inclusion.obj A₀)) (hC₀ : IsAffine (B.inclusion.obj C₀))
+    (hA₀ : AlgebraicGeometry.IsAffine (B.inclusion.obj A₀)) (hC₀ : AlgebraicGeometry.IsAffine (B.inclusion.obj C₀))
     (x₀ : B.inclusion.obj A₀ ⟶ B.inclusion.obj P.left)
     (y₀ : B.inclusion.obj C₀ ⟶ B.inclusion.obj Q.left)
     (i₀ : B.inclusion.obj A₀ ⟶ B.inclusion.obj C₀)
@@ -296,10 +298,10 @@ lemma eq_of_formallyUnramified_yonedaMap
     _ = z₂ := hzBleft z₂ hz₂ψ
 
 private theorem uniqueCotangentSection_of_affineSiteMap
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P Q : BigFppfOver B S hS)
-    (hP : IsAffine ((BigFppfOver.toScheme B S hS).obj P))
-    (hQ : IsAffine ((BigFppfOver.toScheme B S hS).obj Q))
+    (hP : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P))
+    (hQ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Q))
     (ψ : P ⟶ Q)
     [Algebra Γ(((BigFppfOver.toScheme B S hS).obj Q), ⊤)
       Γ(((BigFppfOver.toScheme B S hS).obj P), ⊤)]
@@ -324,34 +326,34 @@ private theorem uniqueCotangentSection_of_affineSiteMap
   let C : Type u := (A ⊗[R] A) ⧸ J ^ 2
   let m : C →ₐ[R] A := (TensorProduct.lmul' R (S := A)).kerSquareLift
   let c : CotangentSections R A := canonicalCotangentSection R A
-  have hPsize : P₀.size < B.cutoff := P.left.property
-  have hQsize : Q₀.size < B.cutoff := Q.left.property
-  have hAcard : Cardinal.mk A ≤ P₀.size := Scheme.mk_sections_le_size _ ⟨⊤, isAffineOpen_top _⟩
-  have hRcard : Cardinal.mk R ≤ Q₀.size := Scheme.mk_sections_le_size _ ⟨⊤, isAffineOpen_top _⟩
+  have hPsize : (AlgebraicGeometry.Scheme.size P₀) < B.cutoff := P.left.property
+  have hQsize : (AlgebraicGeometry.Scheme.size Q₀) < B.cutoff := Q.left.property
+  have hAcard : Cardinal.mk A ≤ (AlgebraicGeometry.Scheme.size P₀) := Scheme.mk_sections_le_size _ ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
+  have hRcard : Cardinal.mk R ≤ (AlgebraicGeometry.Scheme.size Q₀) := Scheme.mk_sections_le_size _ ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
   have hSpecSize (T : Type u) [CommRing T] (h : Cardinal.mk T < B.cutoff) :
-      (Spec (.of T)).size < B.cutoff := by
+      (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of T))) < B.cutoff := by
     rw [Scheme.size_Spec]
     exact max_lt B.aleph0_lt_cutoff h
-  have hASpec : (Spec (.of A)).size < B.cutoff := hSpecSize A (hAcard.trans_lt hPsize)
+  have hASpec : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of A))) < B.cutoff := hSpecSize A (hAcard.trans_lt hPsize)
   let K := max (max (Cardinal.mk A) (Cardinal.mk R)) Cardinal.aleph0
   have hKlt : K < B.cutoff :=
     max_lt (max_lt (hAcard.trans_lt hPsize) (hRcard.trans_lt hQsize)) B.aleph0_lt_cutoff
   have hCcard : Cardinal.mk C ≤ K := by
     simpa [C, J, K] using cotangentSquareQuotient_cardinal_le R A
-  have hCsize : (Spec (.of C)).size < B.cutoff := hSpecSize C (hCcard.trans_lt hKlt)
+  have hCsize : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of C))) < B.cutoff := hSpecSize C (hCcard.trans_lt hKlt)
   let A₀ : B.Schemes := B.obj hASpec
   let C₀ : B.Schemes := B.obj hCsize
-  let : IsAffine P₀ := hP
-  let : IsAffine Q₀ := hQ
-  let eP : Spec (.of A) ≅ P₀ := P₀.isoSpec.symm
-  let eQ : Spec (.of R) ≅ Q₀ := Q₀.isoSpec.symm
-  let x₀ : Spec (.of A) ⟶ P₀ := eP.hom
+  let : AlgebraicGeometry.IsAffine P₀ := hP
+  let : AlgebraicGeometry.IsAffine Q₀ := hQ
+  let eP : AlgebraicGeometry.Spec (.of A) ≅ P₀ := P₀.isoSpec.symm
+  let eQ : AlgebraicGeometry.Spec (.of R) ≅ Q₀ := Q₀.isoSpec.symm
+  let x₀ : AlgebraicGeometry.Spec (.of A) ⟶ P₀ := eP.hom
   let f₀ : P₀ ⟶ Q₀ := G.map ψ
-  let y₀ : Spec (.of C) ⟶ Q₀ :=
-    Spec.map (CommRingCat.ofHom (algebraMap R C)) ≫ eQ.hom
-  let i₀ : Spec (.of A) ⟶ Spec (.of C) := Spec.map (CommRingCat.ofHom m.toRingHom)
-  let z₀ (g : A →ₐ[R] C) : Spec (.of C) ⟶ P₀ :=
-    Spec.map (CommRingCat.ofHom g.toRingHom) ≫ eP.hom
+  let y₀ : AlgebraicGeometry.Spec (.of C) ⟶ Q₀ :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R C)) ≫ eQ.hom
+  let i₀ : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of C) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom m.toRingHom)
+  let z₀ (g : A →ₐ[R] C) : AlgebraicGeometry.Spec (.of C) ⟶ P₀ :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom g.toRingHom) ≫ eP.hom
   have htop : f₀ ≫ B.inclusion.map Q.hom = B.inclusion.map P.hom := by
     change B.inclusion.map (Over.Hom.left ψ) ≫ B.inclusion.map Q.hom = _
     rw [← Functor.map_comp, Over.w ψ]
@@ -361,34 +363,34 @@ private theorem uniqueCotangentSection_of_affineSiteMap
     rw [← hAlg]
     exact g.commutes r
   have hnat : x₀ ≫ f₀ ≫ Q₀.isoSpec.hom =
-      Spec.map (CommRingCat.ofHom f₀.appTop.hom) := by
-    rw [← Scheme.isoSpec_hom_naturality f₀]
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom f₀.appTop.hom) := by
+    rw [← AlgebraicGeometry.Scheme.isoSpec_hom_naturality f₀]
     simp [x₀, eP]
   have hIsoMap : x₀ ≫ f₀ =
-      Spec.map (CommRingCat.ofHom f₀.appTop.hom) ≫ eQ.hom := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom f₀.appTop.hom) ≫ eQ.hom := by
     calc
       x₀ ≫ f₀ = x₀ ≫ f₀ ≫ Q₀.isoSpec.hom ≫ eQ.hom := by simp [eQ]
-      _ = Spec.map (CommRingCat.ofHom f₀.appTop.hom) ≫ eQ.hom := by
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom f₀.appTop.hom) ≫ eQ.hom := by
         simpa only [Category.assoc] using congrArg (fun k => k ≫ eQ.hom) hnat
   have hzψ (g : A →ₐ[R] C) : z₀ g ≫ f₀ = y₀ := by
     calc
-      z₀ g ≫ f₀ = Spec.map (CommRingCat.ofHom g.toRingHom) ≫ (x₀ ≫ f₀) := by
+      z₀ g ≫ f₀ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom g.toRingHom) ≫ (x₀ ≫ f₀) := by
         simp [z₀, x₀]
-      _ = Spec.map (CommRingCat.ofHom (g.toRingHom.comp f₀.appTop.hom)) ≫ eQ.hom := by
-        rw [hIsoMap, CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc]
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (g.toRingHom.comp f₀.appTop.hom)) ≫ eQ.hom := by
+        rw [hIsoMap, CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, Category.assoc]
       _ = y₀ := by rw [hRingMap g]
   have hiz (t : CotangentSections R A) : i₀ ≫ z₀ t.val = x₀ := by
     have hcomp : CommRingCat.ofHom t.val.toRingHom ≫
         CommRingCat.ofHom m.toRingHom = 𝟙 (CommRingCat.of A) :=
       CommRingCat.hom_ext (congrArg AlgHom.toRingHom t.property)
-    change Spec.map (CommRingCat.ofHom m.toRingHom) ≫
-        Spec.map (CommRingCat.ofHom t.val.toRingHom) ≫ eP.hom = eP.hom
-    rw [← Category.assoc, ← Spec.map_comp, hcomp, Spec.map_id, Category.id_comp]
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom m.toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom t.val.toRingHom) ≫ eP.hom = eP.hom
+    rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, hcomp, AlgebraicGeometry.Spec.map_id, Category.id_comp]
   have hiy : i₀ ≫ y₀ = x₀ ≫ f₀ := by rw [← hzψ c.val, ← Category.assoc, hiz c]
-  have hA₀ : IsAffine (B.inclusion.obj A₀) := by
-    change IsAffine (Spec (.of A)); infer_instance
-  have hC₀ : IsAffine (B.inclusion.obj C₀) := by
-    change IsAffine (Spec (.of C)); infer_instance
+  have hA₀ : AlgebraicGeometry.IsAffine (B.inclusion.obj A₀) := by
+    change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of A)); infer_instance
+  have hC₀ : AlgebraicGeometry.IsAffine (B.inclusion.obj C₀) := by
+    change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of C)); infer_instance
   have hi₀ : Stacks.Thickenings.IsFirstOrderThickening i₀ := by
     have hmsurj : Function.Surjective (CommRingCat.ofHom m.toRingHom) := by
       intro a
@@ -410,10 +412,10 @@ private theorem uniqueCotangentSection_of_affineSiteMap
 
 @[ega "IV 17.1.2" "(i)"]
 private theorem ringFormallyUnramified_of_affineSiteMap
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P Q : BigFppfOver B S hS)
-    (hP : IsAffine ((BigFppfOver.toScheme B S hS).obj P))
-    (hQ : IsAffine ((BigFppfOver.toScheme B S hS).obj Q))
+    (hP : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P))
+    (hQ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Q))
     (ψ : P ⟶ Q)
     [Algebra Γ(((BigFppfOver.toScheme B S hS).obj Q), ⊤)
       Γ(((BigFppfOver.toScheme B S hS).obj P), ⊤)]
@@ -438,3 +440,4 @@ private theorem ringFormallyUnramified_of_affineSiteMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -58,7 +58,7 @@ namespace Stacks.Groupoids.GroupoidScheme
 /-- The relation on points of the object scheme of a groupoid scheme cut out by its source and
 target maps is an equivalence relation. -/
 theorem equivalence_sourceTargetRel {S : Scheme.{u}} (G : GroupoidScheme S) :
-    Equivalence (Function.SourceTargetRel G.source.left.base G.target.left.base) := by
+    _root_.Equivalence (Function.SourceTargetRel G.source.left.base G.target.left.base) := by
   simpa [AlgebraicGeometry.groupoidPreRelation, PreRelation.target, PreRelation.source] using
     AlgebraicGeometry.PreRelation.equivalence_sourceTargetRel
       (AlgebraicGeometry.groupoidPreRelation G)
@@ -93,7 +93,7 @@ end Stacks.Groupoids.GroupoidScheme
 namespace AlgebraicGeometry
 
 /-- A global section of an affine scheme whose basic open is the whole space is a unit. -/
-theorem isUnit_of_basicOpen_eq_top {X : Scheme.{u}} [IsAffine X] (s : Γ(X, ⊤))
+theorem _root_.Stacks.AlgebraicGeometry.isUnit_of_basicOpen_eq_top {X : Scheme.{u}} [IsAffine X] (s : Γ(X, ⊤))
     (hs : X.basicOpen s = ⊤) : IsUnit s := by
   have hs' : PrimeSpectrum.basicOpen s = ⊤ := by
     have h := congrArg (fun V : X.Opens => (isAffineOpen_top X).fromSpec ⁻¹ᵁ V) hs
@@ -105,7 +105,7 @@ theorem isUnit_of_basicOpen_eq_top {X : Scheme.{u}} [IsAffine X] (s : Γ(X, ⊤)
 
 /-- A finite subset of an open subset of an affine scheme lies in a basic open which is still
 contained in that open subset. -/
-theorem exists_basicOpen_of_finite_subset {X : Scheme.{u}} [IsAffine X] {K : Set X}
+theorem _root_.Stacks.AlgebraicGeometry.exists_basicOpen_of_finite_subset {X : Scheme.{u}} [IsAffine X] {K : Set X}
     (hK : K.Finite) (V : X.Opens) (hKV : K ⊆ V) :
     ∃ r : Γ(X, ⊤), K ⊆ X.basicOpen r ∧ X.basicOpen r ≤ V := by
   classical
@@ -115,7 +115,7 @@ theorem exists_basicOpen_of_finite_subset {X : Scheme.{u}} [IsAffine X] {K : Set
   let I : Ideal Γ(X, ⊤) := Ideal.span (F '' K)
   let P : X → Ideal Γ(X, ⊤) := fun x => RingHom.ker (X.evaluation ⊤ x (by simp)).hom
   obtain ⟨r, hrI, hrAvoid⟩ :=
-    exists_mem_forall_notMem_of_forall_not_le (I := I) (hK.image P)
+    Stacks.exists_mem_forall_notMem_of_forall_not_le (I := I) (hK.image P)
       (by rintro q ⟨x, -, rfl⟩; exact RingHom.ker_isPrime _)
       (by
         rintro q ⟨x, hxK, rfl⟩ hsub
@@ -137,7 +137,7 @@ theorem exists_basicOpen_of_finite_subset {X : Scheme.{u}} [IsAffine X] {K : Set
       ((RingHom.mem_ker).mpr (hIker hrI))
 
 /-- A section over an affine open whose basic open is that whole open is a unit. -/
-private theorem isUnit_of_le_basicOpen {X : Scheme.{u}} (A : X.Opens) [IsAffine A.toScheme]
+private theorem _root_.Stacks.AlgebraicGeometry.isUnit_of_le_basicOpen {X : Scheme.{u}} (A : X.Opens) [IsAffine A.toScheme]
     (s : Γ(X, A)) (hs : A ≤ X.basicOpen s) : IsUnit s := by
   have hbasic : A.toScheme.basicOpen (A.topIso.inv s) = ⊤ := by
     refine le_antisymm le_top fun z _ => ?_
@@ -146,11 +146,11 @@ private theorem isUnit_of_le_basicOpen {X : Scheme.{u}} (A : X.Opens) [IsAffine 
       exact hs z.property
     rwa [Scheme.Hom.apply_mem_image_iff] at this
   exact (MulEquiv.isUnit_map A.topIso.commRingCatIsoToRingEquiv.symm (x := s)).mp
-    (isUnit_of_basicOpen_eq_top _ hbasic)
+    (Stacks.AlgebraicGeometry.isUnit_of_basicOpen_eq_top _ hbasic)
 
 /-- A section pulled back along a morphism is nonzero at a point exactly when the section is
 nonzero at the image of that point. -/
-theorem evaluation_appTop_ne_zero_iff {X Y : Scheme.{u}} (f : X ⟶ Y) (s : Γ(Y, ⊤)) (x : X) :
+theorem _root_.Stacks.AlgebraicGeometry.evaluation_appTop_ne_zero_iff {X Y : Scheme.{u}} (f : X ⟶ Y) (s : Γ(Y, ⊤)) (x : X) :
     X.evaluation ⊤ x (by simp) ((ConcreteCategory.hom (Scheme.Hom.app f ⊤)) s) ≠ 0 ↔
       Y.evaluation ⊤ (f x) (by simp) s ≠ 0 := by
   have hEval : (f.residueFieldMap x).hom (Y.evaluation ⊤ (f x) (by simp) s) =
@@ -161,17 +161,17 @@ theorem evaluation_appTop_ne_zero_iff {X Y : Scheme.{u}} (f : X ⟶ Y) (s : Γ(Y
 
 /-- A global section of an open subscheme pulled back along a morphism is nonzero at a point
 exactly when the image of that point lies in the image of the basic open of the section. -/
-private theorem evaluation_appTop_ne_zero_iff_mem_image {X Z : Scheme.{u}} (W : X.Opens)
+private theorem _root_.Stacks.AlgebraicGeometry.evaluation_appTop_ne_zero_iff_mem_image {X Z : Scheme.{u}} (W : X.Opens)
     (g : Z ⟶ W.toScheme) (f : Γ(W.toScheme, ⊤)) (b : Z) :
     Z.evaluation ⊤ b (by simp) ((ConcreteCategory.hom (Scheme.Hom.app g ⊤)) f) ≠ 0 ↔
       W.ι (g b) ∈ W.ι ''ᵁ W.toScheme.basicOpen f := by
-  refine (evaluation_appTop_ne_zero_iff g f b).trans <|
+  refine (Stacks.AlgebraicGeometry.evaluation_appTop_ne_zero_iff g f b).trans <|
     (W.toScheme.evaluation_ne_zero_iff_mem_basicOpen (g b) (by simp) f).trans
       (Scheme.Hom.apply_mem_image_iff W.ι).symm
 
 /-- A section over an open is nonzero at a point of that open exactly when the point lies in the
 basic open of the section restricted to the open subscheme. -/
-private theorem evaluation_ι_ne_zero_iff {X : Scheme.{u}} (T : X.Opens) (s : Γ(X, T))
+private theorem _root_.Stacks.AlgebraicGeometry.evaluation_ι_ne_zero_iff {X : Scheme.{u}} (T : X.Opens) (s : Γ(X, T))
     (z : T.toScheme) :
     X.evaluation T (T.ι z) z.property s ≠ 0 ↔ z ∈ T.toScheme.basicOpen (T.ι.app T s) := by
   have hEval : (T.ι.residueFieldMap z).hom (X.evaluation T (T.ι z) z.property s) =
@@ -182,7 +182,7 @@ private theorem evaluation_ι_ne_zero_iff {X : Scheme.{u}} (T : X.Opens) (s : Γ
 
 /-- For a finite morphism carrying a norm, the norm of a section is nonzero at a point of the
 target exactly when the section is nonzero at every point of the fibre over it. -/
-theorem norm_evaluation_ne_zero_iff {X Y : Scheme.{u}} (p : X ⟶ Y) [IsFinite p]
+theorem _root_.Stacks.AlgebraicGeometry.norm_evaluation_ne_zero_iff {X Y : Scheme.{u}} (p : X ⟶ Y) [IsFinite p]
     (N : Stacks.Norm.MorphismNormMap p) (U : Y.Opens) (s : Γ(X, p ⁻¹ᵁ U)) (y : Y)
     (hy : y ∈ U) :
     Y.evaluation U y hy (N.app U s) ≠ 0 ↔
@@ -206,7 +206,7 @@ theorem norm_evaluation_ne_zero_iff {X Y : Scheme.{u}} (p : X ⟶ Y) [IsFinite p
       rintro ⟨z, hzC, hzq⟩
       have hxy : p.base z.val = y := by
         simpa [q, Scheme.Hom.comp_apply] using congrArg Subtype.val hzq
-      exact absurd ((evaluation_ι_ne_zero_iff T s z).mp (h (T.ι z) hxy)) hzC
+      exact absurd ((Stacks.AlgebraicGeometry.evaluation_ι_ne_zero_iff T s z).mp (h (T.ι z) hxy)) hzC
     obtain ⟨_, ⟨V, hVaff, rfl⟩, hyV, hVO⟩ :=
       Y.isBasis_affineOpens.exists_subset_of_mem_open hyO O.is_open'
     have hVle : V ≤ U := by
@@ -218,7 +218,7 @@ theorem norm_evaluation_ne_zero_iff {X Y : Scheme.{u}} (p : X ⟶ Y) [IsFinite p
     have hAT : p ⁻¹ᵁ V ≤ T := fun _ hz => hVle hz
     have hUnit : IsUnit sV := by
       have : IsAffine (p ⁻¹ᵁ V).toScheme := (show IsAffineOpen V from hVaff).preimage p
-      refine isUnit_of_le_basicOpen (p ⁻¹ᵁ V) (X.presheaf.map (homOfLE hAT).op s) fun z hz => ?_
+      refine Stacks.AlgebraicGeometry.isUnit_of_le_basicOpen (p ⁻¹ᵁ V) (X.presheaf.map (homOfLE hAT).op s) fun z hz => ?_
       rw [Scheme.basicOpen_res]
       refine ⟨hz, ?_⟩
       let zT : T.toScheme := ⟨z, hAT hz⟩
@@ -230,7 +230,7 @@ theorem norm_evaluation_ne_zero_iff {X Y : Scheme.{u}} (p : X ⟶ Y) [IsFinite p
         by_contra hzC
         exact hqO ⟨zT, by simpa [C] using hzC, rfl⟩
       simpa [zT] using (X.evaluation_ne_zero_iff_mem_basicOpen (T.ι zT) zT.property s).mp
-        ((evaluation_ι_ne_zero_iff T s zT).mpr hzT)
+        ((Stacks.AlgebraicGeometry.evaluation_ι_ne_zero_iff T s zT).mpr hzT)
     have hEvalV : Y.evaluation V y hyV (N.app V sV) = Y.evaluation U y hy (N.app U s) := by
       rw [N.naturality i s]
       simp [Scheme.evaluation]
@@ -250,7 +250,7 @@ private theorem _root_.Stacks.Groupoids.IsInvariantOpen.source_mem {S : Scheme.{
 
 /-- An open consisting of the points all of whose incoming arrows have their source in a fixed
 open is invariant. -/
-private theorem isInvariantOpen_of_forall_source_mem {S : Scheme.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.isInvariantOpen_of_forall_source_mem {S : Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S) (V U : G.objects.left.Opens)
     (hV : ∀ y, y ∈ V ↔
       ∀ b : G.arrows.left, G.target.left.base b = y → G.source.left.base b ∈ U) :
@@ -264,7 +264,7 @@ private theorem isInvariantOpen_of_forall_source_mem {S : Scheme.{u}}
 
 /-- If every arrow leaving `x` lands in an open `W`, and the target map is universally closed,
 then `W` contains an invariant open which still contains the target of every such arrow. -/
-private theorem exists_isInvariantOpen_le_of_orbit_subset {S : Scheme.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.exists_isInvariantOpen_le_of_orbit_subset {S : Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S) [UniversallyClosed G.target.left]
     (x : G.objects.left) (W : G.objects.left.Opens)
     (hOrbit : ∀ r : G.arrows.left, G.source.left.base r = x → G.target.left.base r ∈ W) :
@@ -291,7 +291,7 @@ private theorem exists_isInvariantOpen_le_of_orbit_subset {S : Scheme.{u}}
 open `W` such that every arrow whose target lies in the basic open of `f` has its source in `W`.
 Then the points all of whose incoming arrows have their source in that basic open form an
 affine open. -/
-private theorem exists_affineOpen_forall_source_mem {S : Scheme.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.exists_affineOpen_forall_source_mem {S : Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S) [Stacks.Morphisms.IsFiniteLocallyFree G.target.left]
     (W : G.objects.left.Opens) (hWaff : IsAffineOpen W) (f : Γ(W.toScheme, ⊤))
     (hsource : ∀ r : G.arrows.left,
@@ -326,7 +326,7 @@ private theorem exists_affineOpen_forall_source_mem {S : Scheme.{u}}
   have hkey (b : T.toScheme) :
       T.toScheme.evaluation ⊤ b (by simp) s ≠ 0 ↔ G.source.left.base (T.ι b) ∈ U := by
     rw [← hgbase b]
-    exact evaluation_appTop_ne_zero_iff_mem_image W g f b
+    exact Stacks.AlgebraicGeometry.evaluation_appTop_ne_zero_iff_mem_image W g f b
   refine ⟨U.ι ''ᵁ U.toScheme.basicOpen n,
     ((isAffineOpen_top U.toScheme).basicOpen n).image_of_isOpenImmersion U.ι, fun y => ⟨?_, ?_⟩⟩
   · rintro ⟨yu, hyn, rfl⟩ b hb
@@ -334,7 +334,7 @@ private theorem exists_affineOpen_forall_source_mem {S : Scheme.{u}}
       rw [hb]
       exact yu.property
     have hq : q ⟨b, hbT⟩ = yu := Subtype.ext ((hqbase _).trans (hb.trans (U.ι_apply yu)))
-    exact (hkey _).1 ((norm_evaluation_ne_zero_iff q N ⊤ s yu (by simp)).1
+    exact (hkey _).1 ((Stacks.AlgebraicGeometry.norm_evaluation_ne_zero_iff q N ⊤ s yu (by simp)).1
       ((U.toScheme.evaluation_ne_zero_iff_mem_basicOpen yu (by simp) n).2 hyn) _ hq)
   · intro hy
     have hyU : y ∈ U := by
@@ -342,14 +342,14 @@ private theorem exists_affineOpen_forall_source_mem {S : Scheme.{u}}
         hy _ (G.target_identity_base y)
     let yu : U.toScheme := ⟨y, hyU⟩
     refine ⟨yu, (U.toScheme.evaluation_ne_zero_iff_mem_basicOpen yu (by simp) n).1 ?_, rfl⟩
-    exact (norm_evaluation_ne_zero_iff q N ⊤ s yu (by simp)).2 fun b hb =>
+    exact (Stacks.AlgebraicGeometry.norm_evaluation_ne_zero_iff q N ⊤ s yu (by simp)).2 fun b hb =>
       (hkey b).2 (hy _ ((hqbase b).symm.trans (congrArg Subtype.val hb)))
 
 /-- **Stacks Project, Tag 03JE.** In a groupoid scheme with finite locally free source and
 target maps, a point whose orbit is contained in an affine open has an invariant affine open
 neighbourhood. -/
 @[stacks 03JE, sga "1 V 1.8" "orbit⊂affine⇒inv affine"]
-theorem exists_invariant_affine_open_of_orbit_subset_affine {S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.exists_invariant_affine_open_of_orbit_subset_affine {S : Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S)
     [Stacks.Morphisms.IsFiniteLocallyFree G.source.left]
     [Stacks.Morphisms.IsFiniteLocallyFree G.target.left] (x : G.objects.left)
@@ -363,11 +363,11 @@ theorem exists_invariant_affine_open_of_orbit_subset_affine {S : Scheme.{u}}
   let K : Set G.objects.left := G.target.left.base '' (G.source.left.base ⁻¹' {x})
   have hKfinite : K.Finite :=
     (G.source.left.finite_preimage_singleton x).image G.target.left.base
-  obtain ⟨W', hW'le, hW'inv, hW'orbit⟩ := exists_isInvariantOpen_le_of_orbit_subset G x W hOrbit
+  obtain ⟨W', hW'le, hW'inv, hW'orbit⟩ := Stacks.AlgebraicGeometry.GroupoidScheme.exists_isInvariantOpen_le_of_orbit_subset G x W hOrbit
   have hKW' : K ⊆ W' := Set.image_subset_iff.2 fun r hr => hW'orbit r hr
   have : IsAffine W.toScheme := hWaff
   let Kaff : Set W.toScheme := {y | y.val ∈ K}
-  obtain ⟨f, hKf, hfW⟩ := exists_basicOpen_of_finite_subset
+  obtain ⟨f, hKf, hfW⟩ := Stacks.AlgebraicGeometry.exists_basicOpen_of_finite_subset
     (Set.Finite.preimage (Set.injOn_of_injective Subtype.val_injective) hKfinite : Kaff.Finite)
     (W.ι ⁻¹ᵁ W') fun y hy => hKW' hy
   have hKU : K ⊆ W.ι ''ᵁ W.toScheme.basicOpen f := by
@@ -376,9 +376,9 @@ theorem exists_invariant_affine_open_of_orbit_subset_affine {S : Scheme.{u}}
   have hUW' : W.ι ''ᵁ W.toScheme.basicOpen f ≤ W' := by
     rintro y ⟨z, hz, rfl⟩
     exact hfW hz
-  obtain ⟨V, hVaff, hV⟩ := exists_affineOpen_forall_source_mem G W hWaff f fun r hr =>
+  obtain ⟨V, hVaff, hV⟩ := Stacks.AlgebraicGeometry.GroupoidScheme.exists_affineOpen_forall_source_mem G W hWaff f fun r hr =>
     hW'le (IsInvariantOpen.source_mem hW'inv (r := r) (hUW' hr))
-  refine ⟨V, hVaff, (hV x).2 fun b hb => ?_, isInvariantOpen_of_forall_source_mem G V _ hV⟩
+  refine ⟨V, hVaff, (hV x).2 fun b hb => ?_, Stacks.AlgebraicGeometry.GroupoidScheme.isInvariantOpen_of_forall_source_mem G V _ hV⟩
   obtain ⟨r, hrb, hrx⟩ := G.equivalence_sourceTargetRel.symm ⟨b, hb, rfl⟩
   exact hKU ⟨r, hrx, hrb⟩
 

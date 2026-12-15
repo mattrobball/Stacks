@@ -49,7 +49,7 @@ variable {R : Type u} [CommRing R] (I : Ideal R)
 variable {M : Type u} [AddCommGroup M] [Module R M]
 
 set_option backward.isDefEq.respectTransparency false in
-open Tor1VanishesAux CategoryTheory.Limits in
+open _root_.Stacks.Tor1VanishesAux CategoryTheory.Limits in
 /-- If, for a projective resolution `Pr` of `M`, the map induced on degree-`0` homology by
 `P ↪ Fr` after tensoring with `Pr` is a monomorphism, then `rTensor M P.subtype` is injective. -/
 theorem Stacks.Flatness.TorCriterion.rTensor_subtype_injective_of_tor0_homologyMap_mono
@@ -112,11 +112,11 @@ theorem Stacks.Flatness.TorCriterion.rTensor_subtype_injective_of_tor0_homologyM
     exact (mono_comp_iff_of_isIso _ _).mp this
   exact (ModuleCat.mono_iff_injective (ModuleCat.ofHom (LinearMap.rTensor M P.subtype))).mp hrt_mono
 
-open Tor1VanishesAux CategoryTheory.Limits in
+open _root_.Stacks.Tor1VanishesAux CategoryTheory.Limits in
 /-- If `Tor₁^R(Fr ⧸ P, M) = 0`, then `rTensor M P.subtype : P ⊗_R M → Fr ⊗_R M` is injective. -/
-public theorem rTensor_subtype_injective_of_tor1_vanishes
+public theorem _root_.Stacks.rTensor_subtype_injective_of_tor1_vanishes
     {Fr : Type u} [AddCommGroup Fr] [Module R Fr] (P : Submodule R Fr)
-    (hQ : Tor1Vanishes R (Fr ⧸ P) M) :
+    (hQ : Stacks.Tor1Vanishes R (Fr ⧸ P) M) :
     Function.Injective (LinearMap.rTensor M P.subtype) := by
   let Pr : ProjectiveResolution (ModuleCat.of R M) := ProjectiveResolution.of (ModuleCat.of R M)
   set S := (shortCx P).map (torPhi Pr.complex) with hSdef
@@ -131,7 +131,7 @@ public theorem rTensor_subtype_injective_of_tor1_vanishes
 
 /-- For `R ⧸ J`-modules `X, Y` and an `R ⧸ J`-linear map `f : X → Y`, if
 `rTensor M (f.restrictScalars R)` is injective then so is `rTensor ((R ⧸ J) ⊗_R M) f`. -/
-private theorem rTensor_restrictScalars_injective'
+private theorem _root_.Stacks.rTensor_restrictScalars_injective'
     (J : Ideal R)
     {X Y : Type u} [AddCommGroup X] [Module R X] [Module (R ⧸ J) X] [IsScalarTower R (R ⧸ J) X]
     [AddCommGroup Y] [Module R Y] [Module (R ⧸ J) Y] [IsScalarTower R (R ⧸ J) Y]
@@ -167,15 +167,15 @@ flat over `R ⧸ J`. -/
   sga "1 IV 5.2" "(i), special case",
   sga "1 IV 5.3" "(iii)",
   sga "1 IV 5.4"]
-theorem flat_quotient_of_tor1_vanishes
+theorem _root_.Stacks.flat_quotient_of_tor1_vanishes
     {J : Ideal R}
     (hKill : ∀ N : Type u, ∀ _ : AddCommGroup N, ∀ _ : Module R N,
-        J • (⊤ : Submodule R N) = ⊥ → Tor1Vanishes R N M) :
+        J • (⊤ : Submodule R N) = ⊥ → Stacks.Tor1Vanishes R N M) :
     Module.Flat (R ⧸ J) (M ⧸ (J • (⊤ : Submodule R M))) := by
   have hflat : Module.Flat (R ⧸ J) ((R ⧸ J) ⊗[R] M) := by
     rw [Module.Flat.iff_rTensor_injective']
     intro K
-    apply rTensor_restrictScalars_injective' J K.subtype
+    apply Stacks.rTensor_restrictScalars_injective' J K.subtype
     set P : Submodule R (R ⧸ J) := K.restrictScalars R with hPdef
     change Function.Injective (LinearMap.rTensor M (P.subtype))
     have hkill : J • (⊤ : Submodule R ((R ⧸ J) ⧸ P)) = ⊥ := by
@@ -190,9 +190,9 @@ theorem flat_quotient_of_tor1_vanishes
           rw [← map_mul]; rfl]
         rw [Ideal.Quotient.eq_zero_iff_mem.mpr hr, zero_mul]
       rw [this, Submodule.Quotient.mk_zero]
-    have hQ : Tor1Vanishes R ((R ⧸ J) ⧸ P) M := hKill ((R ⧸ J) ⧸ P) _ _ hkill
-    exact rTensor_subtype_injective_of_tor1_vanishes P hQ
-  exact Module.Flat.of_linearEquiv (quotTensorRIEquiv J).symm
+    have hQ : Stacks.Tor1Vanishes R ((R ⧸ J) ⧸ P) M := hKill ((R ⧸ J) ⧸ P) _ _ hkill
+    exact Stacks.rTensor_subtype_injective_of_tor1_vanishes P hQ
+  exact Module.Flat.of_linearEquiv (Stacks.quotTensorRIEquiv J).symm
 
 end BaseChangeFlat
 
@@ -204,12 +204,12 @@ variable {M : Type u} [AddCommGroup M] [Module R M]
   sga "1 IV 5.2" "B = A: (i) ⇒ (ii)",
   sga "4 XVII 4.1.9" "special case",
   sga "6 I 5.1.1" "special case"]
-theorem flat_of_tor1_quotient_vanishes
-    (h : ∀ J : Ideal R, Tor1Vanishes R (R ⧸ J) M) :
+theorem _root_.Stacks.flat_of_tor1_quotient_vanishes
+    (h : ∀ J : Ideal R, Stacks.Tor1Vanishes R (R ⧸ J) M) :
     Module.Flat R M := by
   rw [Module.Flat.iff_rTensor_injective']
   intro J
-  exact rTensor_subtype_injective_of_tor1_vanishes (R := R) (M := M) (Fr := R) J (h J)
+  exact Stacks.rTensor_subtype_injective_of_tor1_vanishes (R := R) (M := M) (Fr := R) J (h J)
 
 /-- If `M/IM` is flat over `R/I` and `Tor₁^R(R/I, M) = 0`, then `Tor₁^R(N, M) = 0` for every
 `R`-module `N` annihilated by `Iᵐ` for some `m`. -/
@@ -217,12 +217,12 @@ theorem flat_of_tor1_quotient_vanishes
   sga "1 IV 5.3" "=> (iii)",
   sga "1 IV 5.2" "(ii) ⇒ (i), special case",
   sga "3 VIB 12.7" "partial"]
-theorem tor1_vanishes_of_annihilated
+theorem _root_.Stacks.tor1_vanishes_of_annihilated
     (H1 : Module.Flat (R ⧸ I) (M ⧸ (I • (⊤ : Submodule R M))))
-    (H2 : Tor1Vanishes R (R ⧸ I) M)
+    (H2 : Stacks.Tor1Vanishes R (R ⧸ I) M)
     (N : Type u) [AddCommGroup N] [Module R N]
     (m : ℕ) (hN : (I ^ m) • (⊤ : Submodule R N) = ⊥) :
-    Tor1Vanishes R N M := by
+    Stacks.Tor1Vanishes R N M := by
   induction m generalizing N with
   | zero =>
     rw [pow_zero, Ideal.one_eq_top, Submodule.top_smul] at hN
@@ -231,7 +231,7 @@ theorem tor1_vanishes_of_annihilated
       have hb : b ∈ (⊤ : Submodule R N) := Submodule.mem_top
       rw [hN, Submodule.mem_bot] at ha hb
       rw [ha, hb]⟩
-    exact tor1_isZero_of_subsingleton N
+    exact Stacks.tor1_isZero_of_subsingleton N
   | succ k ih =>
     set P : Submodule R N := I • (⊤ : Submodule R N) with hPdef
     have hkP : I ^ k • P = ⊥ := by
@@ -244,13 +244,13 @@ theorem tor1_vanishes_of_annihilated
         Submodule.map_injective_of_injective Subtype.coe_injective
       apply hinj
       rw [Submodule.map_bot, hmap, hkP]
-    have ha : Tor1Vanishes R P M := ih P hPtop
+    have ha : Stacks.Tor1Vanishes R P M := ih P hPtop
     have hQkill : I • (⊤ : Submodule R (N ⧸ P)) = ⊥ := by
       have hmap : I • (⊤ : Submodule R (N ⧸ P)) = (I • (⊤ : Submodule R N)).map P.mkQ := by
         rw [Submodule.map_smul'', Submodule.map_top, Submodule.range_mkQ]
       rw [hmap, ← hPdef, Submodule.mkQ_map_self]
-    have hb : Tor1Vanishes R (N ⧸ P) M := tor1_vanishes_of_smul_eq_bot I H1 H2 (N ⧸ P) hQkill
-    exact tor1_vanishes_of_submodule N P ha hb
+    have hb : Stacks.Tor1Vanishes R (N ⧸ P) M := Stacks.tor1_vanishes_of_smul_eq_bot I H1 H2 (N ⧸ P) hQkill
+    exact Stacks.tor1_vanishes_of_submodule N P ha hb
 
 /-- If `M/IM` is flat over `R/I` and `Tor₁^R(R/I, M) = 0`, then for every `n ≥ 1` the
 `R/Iⁿ`-module `M/IⁿM` is flat over `R/Iⁿ`. -/
@@ -260,14 +260,14 @@ theorem tor1_vanishes_of_annihilated
   sga "1 IV 5.5" "more general",
   sga "1 IV 5.6" "(ii)⇒(iv)",
   sga "3 VIB 12.7" "more general"]
-theorem flat_quotient_pow
+theorem _root_.Stacks.flat_quotient_pow
     (H1 : Module.Flat (R ⧸ I) (M ⧸ (I • (⊤ : Submodule R M))))
-    (H2 : Tor1Vanishes R (R ⧸ I) M) :
+    (H2 : Stacks.Tor1Vanishes R (R ⧸ I) M) :
     ∀ n : ℕ, 1 ≤ n →
       Module.Flat (R ⧸ I ^ n) (M ⧸ ((I ^ n) • (⊤ : Submodule R M))) := by
   intro n hn
-  exact flat_quotient_of_tor1_vanishes
-    (fun N _ _ hN => tor1_vanishes_of_annihilated I H1 H2 N n hN)
+  exact Stacks.flat_quotient_of_tor1_vanishes
+    (fun N _ _ hN => Stacks.tor1_vanishes_of_annihilated I H1 H2 N n hN)
 
 /-- If `M/IM` is flat over `R/I`, `Tor₁^R(R/I, M) = 0` and `I` is nilpotent, then `M` is flat
 over `R`. -/
@@ -278,14 +278,14 @@ over `R`. -/
   ega "0 10.2.2" "special case",
   ega "IV 11.2.5" "special case",
   ega "IV 11.3.12" "b⇒a when J is nilpotent", sga "1 IV 5.6" "(ii)⇒(i), special case"]
-theorem flat_of_nilpotent
+theorem _root_.Stacks.flat_of_nilpotent
     (H1 : Module.Flat (R ⧸ I) (M ⧸ (I • (⊤ : Submodule R M))))
-    (H2 : Tor1Vanishes R (R ⧸ I) M)
+    (H2 : Stacks.Tor1Vanishes R (R ⧸ I) M)
     (hI : ∃ n : ℕ, 1 ≤ n ∧ I ^ n = ⊥) :
     Module.Flat R M := by
   obtain ⟨n, _, hn⟩ := hI
-  apply flat_of_tor1_quotient_vanishes
+  apply Stacks.flat_of_tor1_quotient_vanishes
   intro J
-  apply tor1_vanishes_of_annihilated I H1 H2 (R ⧸ J) n
+  apply Stacks.tor1_vanishes_of_annihilated I H1 H2 (R ⧸ J) n
   rw [hn]
   simp

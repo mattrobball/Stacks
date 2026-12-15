@@ -34,30 +34,31 @@ The same holds for a standard `τ`-covering `{U_i → U}`, with `A = Γ((∐ U_i
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicTopology Stacks.CechSite Stacks.Descent
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicTopology Stacks.CechSite Stacks.Descent
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry
 
-variable {S : Scheme.{u}} (U : Over S) [IsAffine U.left]
+variable {S : AlgebraicGeometry.Scheme.{u}} (U : Over S) [AlgebraicGeometry.IsAffine U.left]
 
 /-! ### The isomorphism of complexes for a one-member covering by an affine object -/
 
 /-- The Čech cosimplicial object of `Fᵃ` on the one-member covering of `U` by the relative
 spectrum of `A = Γ(W.left, 𝒪)` is `(A/R)_• ⊗_R M`, where `R = Γ(U.left, 𝒪)` and `M = Fᵃ(U)`. -/
 public def sliceCechCosimplicialObjectIsoAmitsurQuasiCoherent (F : S.Modules)
-    [F.IsQuasicoherent] {W : Over S} (f : W ⟶ U) [IsAffine W.left] :
+    [F.IsQuasicoherent] {W : Over S} (f : W ⟶ U) [AlgebraicGeometry.IsAffine W.left] :
     letI := overAffineSliceAlgebra U f
     sliceCechCosimplicialObject
         (PreZeroHypercover.singleton.{u} ((overAffineAlgSpec U).obj
           (op (overAffineAlgObj U (Γ(W.left, ⊤) : Type u)))).hom)
         (Stacks.Sites.sliceAssociatedModuleCat F U) ≅
-      (amitsurAugmentation (Γ(U.left, ⊤) : Type u) (Γ(W.left, ⊤) : Type u)
+      (AlgebraicTopology.amitsurAugmentation (Γ(U.left, ⊤) : Type u) (Γ(W.left, ⊤) : Type u)
         (Stacks.Sites.coeffModule S F (𝟭 (Over S)) U)).right :=
   letI := overAffineSliceAlgebra U f
   sliceCechCosimplicialObjectIsoAmitsurOfAdjunction
@@ -72,7 +73,7 @@ public def sliceCechCosimplicialObjectIsoAmitsurQuasiCoherent (F : S.Modules)
 /-- The isomorphism `Č^•({Spec A → U}, Fᵃ) ≅ s((A/R)_• ⊗_R M)` of complexes of
 `R = Γ(U.left, 𝒪)`-modules, where `A = Γ(W.left, 𝒪)` and `M = Fᵃ(U)`. -/
 public def sliceCechComplexIsoAmitsurQuasiCoherent (F : S.Modules) [F.IsQuasicoherent]
-    {W : Over S} (f : W ⟶ U) [IsAffine W.left] :
+    {W : Over S} (f : W ⟶ U) [AlgebraicGeometry.IsAffine W.left] :
     letI := overAffineSliceAlgebra U f
     sliceCechComplex
         (PreZeroHypercover.singleton.{u} ((overAffineAlgSpec U).obj
@@ -95,7 +96,7 @@ the Čech complex of the presheaf `Fᵃ` on the one-member covering `{W → U}` 
 `R`-module structure forgotten. -/
 @[stacks 03FJ "the isomorphism of complexes, for the one-member covering 03FI reduces to"]
 public def cechComplexIsoAmitsurQuasiCoherent (F : S.Modules) [F.IsQuasicoherent]
-    {W : Over S} (f : W ⟶ U) [IsAffine W.left] :
+    {W : Over S} (f : W ⟶ U) [AlgebraicGeometry.IsAffine W.left] :
     letI := overAffineSliceAlgebra U f
     cechComplex (PreZeroHypercover.singleton.{u} f) (quasiCoherentPresheafFunctor S F) ≅
       ((forget₂ (ModuleCat.{u} (Γ(U.left, ⊤) : Type u)) AddCommGrpCat.{u}).mapHomologicalComplex
@@ -130,16 +131,16 @@ public def cechComplexIsoAmitsurStandardCovering (τ : CoveringTopology) (F : S.
     [F.IsQuasicoherent] (𝒱 : PreZeroHypercover.{u} U)
     (h : IsStandardCovering τ (fun i ↦ (𝒱.X i).left) (fun i ↦ (𝒱.f i).left)) :
     letI : Finite 𝒱.I₀ := h.finite_index
-    letI : IsAffine (∐ 𝒱.X).left := h.isAffine_left_sigmaObj τ S 𝒱
-    letI := overAffineSliceAlgebra U (Sigma.desc 𝒱.f)
+    letI : AlgebraicGeometry.IsAffine (∐ 𝒱.X).left := h.isAffine_left_sigmaObj τ S 𝒱
+    letI := overAffineSliceAlgebra U (Limits.Sigma.desc 𝒱.f)
     cechComplex 𝒱 (quasiCoherentPresheafFunctor S F) ≅
       ((forget₂ (ModuleCat.{u} (Γ(U.left, ⊤) : Type u))
             AddCommGrpCat.{u}).mapHomologicalComplex (ComplexShape.up ℕ)).obj
         (amitsurCochainComplex (Γ(U.left, ⊤) : Type u) (Γ((∐ 𝒱.X).left, ⊤) : Type u)
           (Stacks.Sites.coeffModule S F (𝟭 (Over S)) U)) :=
   letI : Finite 𝒱.I₀ := h.finite_index
-  letI : IsAffine (∐ 𝒱.X).left := h.isAffine_left_sigmaObj τ S 𝒱
-  letI := overAffineSliceAlgebra U (Sigma.desc 𝒱.f)
+  letI : AlgebraicGeometry.IsAffine (∐ 𝒱.X).left := h.isAffine_left_sigmaObj τ S 𝒱
+  letI := overAffineSliceAlgebra U (Limits.Sigma.desc 𝒱.f)
   haveI : PreservesFiniteProducts (quasiCoherentPresheafFunctor S F) :=
     (Presheaf.isSheaf_iff_preservesFiniteProducts _).mp
       (Presheaf.IsSheaf.of_le
@@ -150,10 +151,11 @@ public def cechComplexIsoAmitsurStandardCovering (τ : CoveringTopology) (F : S.
         (isSheaf_over_quasiCoherentPresheafFunctor τ S F))
   haveI := isIso_cechComplexMap_of_preservesFiniteProducts 𝒱
     (quasiCoherentPresheafFunctor S F)
-  (asIso (cechComplexMap 𝒱 (PreZeroHypercover.singleton.{u} (Sigma.desc 𝒱.f))
+  (asIso (cechComplexMap 𝒱 (PreZeroHypercover.singleton.{u} (Limits.Sigma.desc 𝒱.f))
       (coproductRefinement 𝒱) (quasiCoherentPresheafFunctor S F))).symm ≪≫
-    cechComplexIsoAmitsurQuasiCoherent U F (Sigma.desc 𝒱.f)
+    cechComplexIsoAmitsurQuasiCoherent U F (Limits.Sigma.desc 𝒱.f)
 
 end AlgebraicGeometry
 
 end
+end Stacks

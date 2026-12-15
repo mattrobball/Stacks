@@ -63,21 +63,23 @@ amounts to without naming a ring; the first holds for `S = Spec A` at the closed
 * [Stacks Project, Tag 05KS](https://stacks.math.columbia.edu/tag/05KS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+open CategoryTheory CategoryTheory.Limits Opposite _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A section of a formally unramified morphism locally of finite type is an open immersion.**
 The section `s` is the base change of the diagonal of `e` along `s` itself, and the diagonal of a
 formally unramified morphism locally of finite type is an open immersion. -/
 @[sga "3 VIB 2.7.1" "necessity, special case"]
 theorem isOpenImmersion_of_section_formallyUnramified
-    {X Y : Scheme.{u}} (e : X ⟶ Y) (s : Y ⟶ X) (hse : s ≫ e = 𝟙 Y)
-    [FormallyUnramified e] [LocallyOfFiniteType e] : IsOpenImmersion s := by
+    {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ⟶ Y) (s : Y ⟶ X) (hse : s ≫ e = 𝟙 Y)
+    [AlgebraicGeometry.FormallyUnramified e] [AlgebraicGeometry.LocallyOfFiniteType e] : AlgebraicGeometry.IsOpenImmersion s := by
   let k : X ⟶ pullback e e := pullback.lift (𝟙 X) (e ≫ s) (by simp [Category.assoc, hse])
   have hpb : IsPullback s s (pullback.diagonal e) k := by
     apply IsPullback.mk'
@@ -109,14 +111,14 @@ neighbourhood is the identity, so the free sections 05MF produces are already se
 given scheme. -/
 @[ega "IV 18.5.11" "a ⇒ b"]
 theorem isIso_fromSpecStalk_comp_of_henselian
-    {X S : Scheme.{u}} (f : X ⟶ S) [Etale f] (x : X)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Etale f] (x : X)
     [HenselianLocalRing (S.presheaf.stalk (f x))]
     [IsIso (S.fromSpecStalk (f x))] [IsIso (f.residueFieldMap x)] :
     IsIso (X.fromSpecStalk x ≫ f) := by
   classical
   let R := S.presheaf.stalk (f x)
-  have : IsHenselization R (ResidueField R) R :=
-    IsHenselization.of_ind_etale.{u, u, 0} inferInstance
+  have : IsLocalRing.IsHenselization R (ResidueField R) R :=
+    IsLocalRing.IsHenselization.of_ind_etale.{u, u, 0} inferInstance
       (ObjectProperty.le_ind (CommAlgCat.etale R) (CommAlgCat.of R R)
         (inferInstanceAs (Algebra.Etale R R))) ⟨RingEquiv.refl _, fun _ => rfl⟩
   let U : ElementaryEtaleNeighborhood S (f x) :=
@@ -130,35 +132,35 @@ theorem isIso_fromSpecStalk_comp_of_henselian
   have hring : g.comp (f.stalkMap x).hom = RingHom.id (S.presheaf.stalk (f x) : Type u) := by
     simpa [stalkMap, U, R] using hgf
   have hcomp : f.stalkMap x ≫ ρ = 𝟙 R := CommRingCat.hom_ext hring
-  let β : Spec R ⟶ X := Spec.map ρ ≫ X.fromSpecStalk x
+  let β : AlgebraicGeometry.Spec R ⟶ X := AlgebraicGeometry.Spec.map ρ ≫ X.fromSpecStalk x
   have hfac : β ≫ f = S.fromSpecStalk (f x) := by
     dsimp only [β]
-    rw [Category.assoc, ← Scheme.SpecMap_stalkMap_fromSpecStalk,
-      ← Spec.map_comp_assoc, hcomp, Spec.map_id, Category.id_comp]
+    rw [Category.assoc, ← AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk,
+      ← AlgebraicGeometry.Spec.map_comp_assoc, hcomp, AlgebraicGeometry.Spec.map_id, Category.id_comp]
   let σ : S ⟶ X := inv (S.fromSpecStalk (f x)) ≫ β
-  have : IsOpenImmersion σ :=
+  have : AlgebraicGeometry.IsOpenImmersion σ :=
     isOpenImmersion_of_section_formallyUnramified f σ (by simp [σ, hfac])
-  have : IsOpenImmersion β := by
+  have : AlgebraicGeometry.IsOpenImmersion β := by
     rw [show β = S.fromSpecStalk (f x) ≫ σ by simp [σ]]
     infer_instance
   -- The closed point of `Spec R`, named at the type of a *point of the scheme*. Elaborated in
   -- place, `closedPoint R` has type `PrimeSpectrum R`, and the identification of that with
   -- `↥(Spec R)` is not available at the transparency at which `rw` checks type-correctness.
-  let z : ↥(Spec R) := closedPoint R
+  let z : ↥(AlgebraicGeometry.Spec R) := closedPoint R
   have hβx : β z = x := by
     change X.fromSpecStalk x (PrimeSpectrum.comap g (closedPoint R)) = x
-    rw [IsLocalRing.comap_closedPoint g, Scheme.fromSpecStalk_closedPoint]
+    rw [IsLocalRing.comap_closedPoint g, AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
   have : IsIso (β.stalkMap z) :=
-    (IsOpenImmersion.iff_isIso_stalkMap.mp inferInstance).2 z
+    (AlgebraicGeometry.IsOpenImmersion.iff_isIso_stalkMap.mp inferInstance).2 z
   have hz : IsIso ((β ≫ f).stalkMap z) := by
     rw [hfac]
     infer_instance
   have hi : IsIso (f.stalkMap (β z) ≫ β.stalkMap z) := by
-    rw [← Scheme.Hom.stalkMap_comp]
+    rw [← AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
     exact hz
   have : IsIso (f.stalkMap (β z)) := (isIso_comp_right_iff _ _).mp hi
   have : IsIso (f.stalkMap x) := by rwa [hβx] at this
-  rw [← Scheme.SpecMap_stalkMap_fromSpecStalk]
+  rw [← AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk]
   infer_instance
 
 /-- **The collapse, for an elementary étale neighbourhood.** If the local ring of `S` at `s` is
@@ -171,7 +173,7 @@ This is the form in which the hypothesis arises from
 conclusion is phrased in terms of `N.scheme.fromSpecStalk N.point ≫ N.toBase`. -/
 @[sga "3 XI 1.11" "special case"]
 theorem EtaleNeighborhood.isIso_fromSpecStalk_comp_toBase_of_henselian
-    {S : Scheme.{u}} {s : S} (N : EtaleNeighborhood S s) (hN : N.IsElementary)
+    {S : AlgebraicGeometry.Scheme.{u}} {s : S} (N : EtaleNeighborhood S s) (hN : N.IsElementary)
     [HenselianLocalRing (S.presheaf.stalk s)] [IsIso (S.fromSpecStalk s)] :
     IsIso (N.scheme.fromSpecStalk N.point ≫ N.toBase) := by
   have hpt : N.toBase N.point = s := N.map_point
@@ -187,3 +189,4 @@ theorem EtaleNeighborhood.isIso_fromSpecStalk_comp_toBase_of_henselian
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -81,11 +81,13 @@ families of formal algebraic spaces, as
 * [Stacks Project, Tag 0AQV](https://stacks.math.columbia.edu/tag/0AQV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -95,7 +97,7 @@ discrete valuation ring `R` lifts to some member of the family along the formal 
 extension `R ⊂ R'` of complete discrete valuation rings, by an adic morphism. For a single
 morphism this is Definition 0AQQ; for a family it is Definition 0AQQ for `∐ v j` together with
 the factorization of an adic point of the coproduct through one summand. -/
-abbrev IsJointlyRigSurjective (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsJointlyRigSurjective (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V : FppfSheaf B S hS} {J : Type v} (Vj : J → FppfSheaf B S hS)
     (v : ∀ j, Vj j ⟶ V) : Prop :=
   ∀ (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [TopologicalSpace R]
@@ -122,7 +124,7 @@ algebraic spaces being surjectivity on points. It is
 `AlgebraicGeometry.Space.IsJointlySurjective` for presheaves taking values in `Type (u + 1)`,
 and stands to it as `AlgebraicGeometry.FormalSpace.IsSurjective` stands to
 `AlgebraicGeometry.Space.IsSurjective`. -/
-abbrev IsJointlySurjective (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsJointlySurjective (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V : FppfSheaf B S hS} {J : Type v} (Vj : J → FppfSheaf B S hS)
     (v : ∀ j, Vj j ⟶ V) : Prop :=
   ∀ q : Space.pointsULift.{u + 1} B S hS V.obj,
@@ -148,7 +150,7 @@ Both inputs are proved in the library
 `isJointlyRigSurjective_of_isRepresentableEtale_of_isJointlySurjective`);
 **Stacks 0AQV** with them discharged is
 `AlgebraicGeometry.FormalSpace.isRigSurjective_iff_forall_pullback_snd_of_isRepresentableEtale`. -/
-theorem isRigSurjective_iff_forall_pullback_snd (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isRigSurjective_iff_forall_pullback_snd (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {I : Type v} {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (Yi : I → FppfSheaf B S hS) (g : ∀ i, Yi i ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f)
@@ -213,3 +215,4 @@ theorem isRigSurjective_iff_forall_pullback_snd (B : BigFppfSite.{u}) (S : Schem
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

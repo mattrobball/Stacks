@@ -51,6 +51,7 @@ chart the direct image is computed by a base change of `X ×_Y A ⟶ A` (Stacks 
 * [Stacks Project, Tag 08GW](https://stacks.math.columbia.edu/tag/08GW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_qcohDerived
 attribute [local instance] AlgebraicGeometry.Space.isRightDerivedFunctor_derivedModulePushforward
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
@@ -59,12 +60,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Pretriangulated
 open CategoryTheory.PushforwardMayerVietoris
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -74,14 +76,14 @@ attribute [local instance] etaleModulePullback_additive
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
   enoughInjectives_modules_ringUniverse isGrothendieckAbelian_modules_ringUniverse
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The direct image of modules along `g` carries every K-injective complex of `𝒪_W`-modules with
 quasi-coherent cohomology sheaves vanishing above `c` to a complex whose cohomology sheaves
 vanish above `c + N`. -/
 def PushforwardRaisesBoundBy {W Y : AlgebraicSpaces B S hS} (g : W ⟶ Y) (N : ℤ) : Prop :=
   ∀ I : CochainComplex (Modules.{u, u} B S hS W.obj W.property) ℤ, I.IsKInjective →
-    (∀ q : ℤ, (I.homology q).IsQuasicoherentOnSite) → ∀ c : ℤ,
+    (∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite (I.homology q))) → ∀ c : ℤ,
       (DerivedCategory.Q.obj I).IsLE c →
       (DerivedCategory.Q.obj (((modulePushforward B S hS g).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj I)).IsLE (c + N)
@@ -282,7 +284,7 @@ theorem pushforwardRaisesBoundBy_baseChange_of_isElementaryDistinguishedSquare (
       (edsOpenHom B S hS hsq') (edsOpenHom B S hS hsq) i :=
     IsPullback.of_map_of_faithful
       (F := ObjectProperty.ι (fun F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
-        IsAlgebraicSpace B S hS F)) (Subfunctor.isPullback_preimage i.hom Uo)
+        IsAlgebraicSpace B S hS F)) (CategoryTheory.Subfunctor.isPullback_preimage i.hom Uo)
   have S₂ : IsPullback (ObjectProperty.homMk (pullback.fst fV i.hom) :
         edsEtale B S hS hsq' ⟶ edsEtale B S hS hsq)
       (edsEtaleHom B S hS hsq') (edsEtaleHom B S hS hsq) i :=
@@ -310,7 +312,7 @@ This is the induction principle of Stacks 08GP: for an affine source the morphis
 changes are affine, and the bound passes across elementary distinguished squares by the
 Mayer–Vietoris step. -/
 theorem exists_pushforwardRaisesBoundBy_baseChange_of_isAffineSpace
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X₀ Y₀ : AlgebraicSpaces B S hS} (f₀ : X₀ ⟶ Y₀)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X₀ Y₀ : AlgebraicSpaces B S hS} (f₀ : X₀ ⟶ Y₀)
     (hY₀ : IsAffineSpace B S hS Y₀.obj) (hqc : IsQuasiCompactSpace B S hS X₀.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X₀.obj) :
     ∃ N : ℤ, ∀ (T X' : AlgebraicSpaces B S hS) (h : T ⟶ Y₀) (i : X' ⟶ X₀) (f' : X' ⟶ T),
@@ -438,9 +440,9 @@ theorem exists_pushforwardRaisesBoundBy_baseChange {X Y : AlgebraicSpaces B S hS
   let γ := V.unop.obj.hom ≫ g.hom
   let r := hsurj.rep
   have sqr := r.isPullback' γ
-  have hqE : Etale ((BigFppfOver.toScheme B S hS).map (r.snd γ)) :=
+  have hqE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (r.snd γ)) :=
     hE.property γ (yoneda.map (r.fst' γ)) (r.snd γ) sqr
-  have hqS : Surjective ((BigFppfOver.toScheme B S hS).map (r.snd γ)) :=
+  have hqS : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (r.snd γ)) :=
     hsurj.property γ (yoneda.map (r.fst' γ)) (r.snd γ) sqr
   let W₀ : SmallEtale B S hS (chartSpace B S hS Y' V.unop).obj :=
     ⟨CostructuredArrow.mk (yoneda.map (r.snd γ)), (presheaf_yoneda_map_etale_iff B S hS _).2 hqE⟩
@@ -501,7 +503,7 @@ theorem exists_isZero_homology_derivedModulePushforward_baseChange {X Y : Algebr
   obtain ⟨N, hN⟩ := exists_pushforwardRaisesBoundBy_baseChange B S hS f hfqc hfqs hY
   refine ⟨N + 1, fun Y' X' g g' f' sq E hE hE0 m hm => ?_⟩
   obtain ⟨I, hI, ⟨e⟩⟩ := exists_isKInjective_iso_modules B S hS E
-  have hqc : ∀ q : ℤ, (I.homology q).IsQuasicoherentOnSite := by
+  have hqc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite (I.homology q)) := by
     rw [← qcohDerived_Q_obj_iff]
     exact (QcohDerived B S hS X').prop_of_iso e hE
   have : E.IsLE 0 := (DerivedCategory.isLE_iff E 0).2 hE0
@@ -532,3 +534,4 @@ theorem exists_isZero_homology_derivedModulePushforward {X Y : AlgebraicSpaces B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -48,6 +48,7 @@ The two-step base change comparison along `k → E → K` is
 * [Stacks Project, Tag 04KZ](https://stacks.math.columbia.edu/tag/04KZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -56,27 +57,28 @@ open scoped TensorProduct
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Comparison
 
 variable (R S T : Type u) [CommRing R] [CommRing S] [CommRing T]
   [Algebra R S] [Algebra S T] [Algebra R T] [IsScalarTower R S T]
-  (X : Scheme.{u}) (f : X ⟶ Spec (.of R))
+  (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of R))
 
 /-- The comparison of base changes along a tower lies over `X`. -/
 public theorem baseChangeComparison_fst :
     baseChangeComparison R S T X f ≫
-        pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap R S))) =
-      pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap R T))) :=
+        pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))) =
+      pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R T))) :=
   pullback.lift_fst _ _ _
 
 /-- On the second factor, the comparison of base changes along a tower is the extension of
 scalars. -/
 public theorem baseChangeComparison_snd :
     baseChangeComparison R S T X f ≫
-        pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R S))) =
-      pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R T))) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap S T)) :=
+        pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))) =
+      pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R T))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap S T)) :=
   pullback.lift_snd _ _ _
 
 end Comparison
@@ -86,7 +88,7 @@ end Comparison
 /-- The Galois action on geometric irreducible components is the pointwise image under the
 Galois self-map of the base change. -/
 public theorem galoisActionOnGeometricIrreducibleComponents_coe
-    (k K : Type u) [Field k] [Field K] [Algebra k K] (X : Over (Spec (.of k)))
+    (k K : Type u) [Field k] [Field K] [Algebra k K] (X : Over (AlgebraicGeometry.Spec (.of k)))
     (σ : MulOpposite (K ≃ₐ[k] K))
     (Z : (galoisActionOnGeometricIrreducibleComponents k K X).V) :
     (ConcreteCategory.hom
@@ -96,3 +98,4 @@ public theorem galoisActionOnGeometricIrreducibleComponents_coe
 end AlgebraicGeometry
 
 end
+end Stacks

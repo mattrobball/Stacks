@@ -81,7 +81,8 @@ degree `n + 1`, the induction runs twice: `mono_homologyMap_total_map` first, th
 
 @[expose] public section
 
-open CategoryTheory Limits HomologicalComplex
+namespace Stacks
+open _root_.CategoryTheory Limits _root_.HomologicalComplex
 
 namespace StacksDraft.TotalComplexQuasiIso
 
@@ -1083,7 +1084,7 @@ vanishing for `q < 0`, column exactness, and isomorphism with the column
 kernels), the induced map `K^• → Tot(A^{•,•})` is a quasi-isomorphism.
 -/
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.HomologicalComplex
 
 universe v u
 
@@ -1572,7 +1573,7 @@ Let `M^•` be a cochain complex of an abelian category and let
 Then the induced map `α : M^• ⟶ Tot(A^{•,•})` is a homotopy equivalence.
 -/
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.HomologicalComplex
 
 /-- View a complex `M` as a complex of complexes by placing it in (outer)
 degree `0`. -/
@@ -1609,7 +1610,7 @@ lemma totalAlphaF_comm_aux
   have ha : (a.f 0).f i ≫ (A.d 0 (0 + 1)).f i = 0 := by
     rw [← HomologicalComplex.comp_f, a.comm, single_obj_d, zero_comp, zero_f]
   dsimp [totalAlphaF]
-  rw [Category.assoc, Category.assoc, A.ιTotal_d_up_ℤ 0 i i (by simp)]
+  rw [Category.assoc, Category.assoc, (Stacks.HomologicalComplex₂.ιTotal_d_up_ℤ A 0 i i (by simp))]
   simp only [Int.negOnePow_zero, one_smul, Preadditive.comp_add,
     ← Category.assoc, ha, zero_comp, zero_add]
   simp only [Category.assoc]
@@ -1746,3 +1747,4 @@ theorem isHomotopyEquiv_total_of_isHomotopyEquiv
   exact ⟨⟨⟨totalAlpha M A a.hom, β, Homotopy.ofEq hβ, h⟩, rfl⟩⟩
 
 end
+end Stacks

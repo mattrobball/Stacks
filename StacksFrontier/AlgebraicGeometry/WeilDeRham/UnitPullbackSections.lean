@@ -66,13 +66,13 @@ Both sides are the unit `K ⟶ Rg_*Lg^*K` followed by a Leray identification:
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.GlobalKunneth (baseRing baseSections sectionsOverBase
   pullbackSingleComparison)
 open Stacks.Cohomology.KunnethCupWithClass (pullbackSections)
@@ -155,49 +155,49 @@ theorem homologyForgetIso_hom_comp_sectionsOverBaseHomologyIso_inv
           (sectionsOverBaseHomologyIso c K m).inv =
       (DerivedCategory.homologyFunctor AddCommGrpCat.{u} m).map
           ((derivedGlobalSectionsOverBaseIso c).hom.app K) ≫
-        ((forget₂ (ModuleCat.{u} (baseRing S))
-          AddCommGrpCat.{u}).mapDerivedCategoryHomologyFunctorIso
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (forget₂ (ModuleCat.{u} (baseRing S))
+          AddCommGrpCat.{u}))
           m).hom.app ((sectionsOverBase c).obj K) := by
-  have hc := Functor.mapDerivedCategoryHomologyFunctorIso_comp_app (restrictGlobal c)
+  have hc := CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso_comp_app (restrictGlobal c)
     (forget₂ (ModuleCat.{u} (baseRing S)) AddCommGrpCat.{u}) m ((baseSections V).obj K)
-  have hn := ((forget₂ (ModuleCat.{u} (baseRing S))
-    AddCommGrpCat.{u}).mapDerivedCategoryHomologyFunctorIso
+  have hn := ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (forget₂ (ModuleCat.{u} (baseRing S))
+    AddCommGrpCat.{u}))
     m).hom.naturality ((preimageSectionsIso c).hom.app K)
   simp only [Functor.comp_map] at hn
   have hc' : (DerivedCategory.homologyFunctor AddCommGrpCat.{u} m).map
         ((mapDerivedCategoryCompIso (restrictGlobal c)
           (forget₂ (ModuleCat.{u} (baseRing S))
             AddCommGrpCat.{u})).hom.app ((baseSections V).obj K)) ≫
-        ((forget₂ (ModuleCat.{u} (baseRing S))
-          AddCommGrpCat.{u}).mapDerivedCategoryHomologyFunctorIso
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (forget₂ (ModuleCat.{u} (baseRing S))
+          AddCommGrpCat.{u}))
           m).hom.app ((restrictGlobal c).mapDerivedCategory.obj ((baseSections V).obj K)) =
-      ((restrictGlobal c ⋙ forget₂ (ModuleCat.{u} (baseRing S))
-        AddCommGrpCat.{u}).mapDerivedCategoryHomologyFunctorIso
-          m).hom.app ((baseSections V).obj K) ≫
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (restrictGlobal c ⋙ forget₂ (ModuleCat.{u} (baseRing S))
+        AddCommGrpCat.{u})
+          m)).hom.app ((baseSections V).obj K) ≫
         (forget₂ (ModuleCat.{u} (baseRing S)) AddCommGrpCat.{u}).map
-          (((restrictGlobal c).mapDerivedCategoryHomologyFunctorIso m).inv.app
+          (((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (restrictGlobal c) m)).inv.app
             ((baseSections V).obj K)) :=
     iso_square_swap ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} m).mapIso
         ((mapDerivedCategoryCompIso (restrictGlobal c)
           (forget₂ (ModuleCat.{u} (baseRing S)) AddCommGrpCat.{u})).app ((baseSections V).obj K)))
       ((forget₂ (ModuleCat.{u} (baseRing S)) AddCommGrpCat.{u}).mapIso
-        (((restrictGlobal c).mapDerivedCategoryHomologyFunctorIso m).app ((baseSections V).obj K)))
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (restrictGlobal c) m)).app ((baseSections V).obj K)))
       _ _ hc
   have hk : (forget₂ (ModuleCat.{u} (baseRing S)) AddCommGrpCat.{u}).map
         (sectionsOverBaseHomologyIso c K m).inv =
       (forget₂ (ModuleCat.{u} (baseRing S)) AddCommGrpCat.{u}).map
-          (((restrictGlobal c).mapDerivedCategoryHomologyFunctorIso m).inv.app
+          (((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (restrictGlobal c) m)).inv.app
             ((baseSections V).obj K)) ≫
         (forget₂ (ModuleCat.{u} (baseRing S)) AddCommGrpCat.{u}).map
           ((DerivedCategory.homologyFunctor _ m).map ((preimageSectionsIso c).hom.app K)) := by
     simp only [sectionsOverBaseHomologyIso, Iso.trans_inv, Functor.mapIso_inv, Iso.app_inv,
       Iso.symm_inv, Functor.map_comp]
-  have hbi : ((forget₂ (ModuleCat.{u} (baseRing V)) AddCommGrpCat.{u}).mapDerivedCategoryHomologyIso
-        m).hom.app ((baseSections V).obj K) ≫ (forgetRestrictGlobalIso c _).hom =
-      ((restrictGlobal c ⋙ forget₂ (ModuleCat.{u} (baseRing S))
-        AddCommGrpCat.{u}).mapDerivedCategoryHomologyFunctorIso
-          m).hom.app ((baseSections V).obj K) := by
-    rw [Functor.mapDerivedCategoryHomologyIso_eq_mapDerivedCategoryHomologyFunctorIso]
+  have hbi : ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (forget₂ (ModuleCat.{u} (baseRing V)) AddCommGrpCat.{u})
+        m)).hom.app ((baseSections V).obj K) ≫ (forgetRestrictGlobalIso c _).hom =
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (restrictGlobal c ⋙ forget₂ (ModuleCat.{u} (baseRing S))
+        AddCommGrpCat.{u})
+          m)).hom.app ((baseSections V).obj K) := by
+    rw [CategoryTheory.Functor.mapDerivedCategoryHomologyIso_eq_mapDerivedCategoryHomologyFunctorIso]
     exact Category.comp_id _
   have ht : (DerivedCategory.homologyFunctor AddCommGrpCat.{u} m).map
         ((derivedGlobalSectionsOverBaseIso c).hom.app K) =
@@ -225,8 +225,8 @@ theorem hgroupSectionsOverBaseIso_hom_eq (A : SheafOfModules.{u} (structureSheaf
         (DerivedCategory.homologyFunctor AddCommGrpCat.{u} m).map
           ((derivedGlobalSectionsOverBaseIso c).hom.app
             ((DerivedCategory.singleFunctor _ (k : ℤ)).obj A)) ≫
-        ((forget₂ (ModuleCat.{u} (baseRing S))
-          AddCommGrpCat.{u}).mapDerivedCategoryHomologyFunctorIso
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (forget₂ (ModuleCat.{u} (baseRing S))
+          AddCommGrpCat.{u}))
           m).hom.app
             ((sectionsOverBase c).obj ((DerivedCategory.singleFunctor _ (k : ℤ)).obj A)) := by
   simp only [hgroupSectionsOverBaseIso, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom]
@@ -507,7 +507,7 @@ theorem singleDegreePullbackComparison_eq (F : SheafOfModules.{u} (structureShea
       (derivedPullback f).map ((DerivedCategory.singleFunctorIsoCompQh _ k).hom.app F) ≫
         (derivedPullbackComparison f).app
           ((HomotopyCategory.singleFunctor _ k).obj F) ≫
-        DerivedCategory.Qh.map (((modulePullback f).mapHomotopyCategorySingleFunctor k).hom.app F) ≫
+        DerivedCategory.Qh.map (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback f) k)).hom.app F) ≫
         (DerivedCategory.singleFunctorIsoCompQh _ k).inv.app ((modulePullback f).obj F) := by
   have hσY : (DerivedCategory.singleFunctorIsoCompQh
         (SheafOfModules.{u} (structureSheafRing Y)) k).hom.app F ≫
@@ -547,7 +547,7 @@ theorem singleDegreePullbackComparison_eq (F : SheafOfModules.{u} (structureShea
           (ComplexShape.up ℤ) k).hom.app F) ≫
       (HomotopyCategory.singleFunctorPostcompQuotientIso
           (SheafOfModules.{u} (structureSheafRing X)) k).inv.app ((modulePullback f).obj F) =
-      ((modulePullback f).mapHomotopyCategorySingleFunctor k).hom.app F :=
+      ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback f) k)).hom.app F :=
     (id_id_comp_id_eq _ _ _ _ (CategoryTheory.Functor.map_id _ _) rfl rfl).trans
       (mapHomotopyCategorySingleFunctor_hom_app_eq
         (modulePullback f) k F).symm
@@ -565,7 +565,7 @@ theorem singleDegreePullbackComparison_eq (F : SheafOfModules.{u} (structureShea
     (derivedPullbackComparison f)
     ((modulePullback f).mapHomotopyCategoryFactors (ComplexShape.up ℤ))
     (HomologicalComplex.singleMapHomologicalComplex (modulePullback f) (ComplexShape.up ℤ) k)
-    ((modulePullback f).mapHomotopyCategorySingleFunctor k) F _
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback f) k)) F _
     (eq_id_comp_of _ _ (CategoryTheory.Functor.map_id DerivedCategory.Qh _)) hσY hσX hhs
 
 /-- **The comparison of [Stacks, Tag 01F8] at the unit is the derived unit followed by the
@@ -590,10 +590,10 @@ theorem singleFunctor_map_unit_comp_singleToDerivedPushforward
     (derivedPullbackComparison f)
     (derivedPushforwardUnit f)
     (DerivedCategory.singleFunctorIsoCompQh _ k) (DerivedCategory.singleFunctorIsoCompQh _ k)
-    ((modulePullback f).mapHomotopyCategorySingleFunctor k)
-    ((modulePushforward f).mapHomotopyCategorySingleFunctor k) F
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback f) k))
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePushforward f) k)) F
     (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedAdjunction_unit_fac f _)
-    ((Iso.comp_inv_eq (((modulePushforward f).mapHomotopyCategorySingleFunctor k).app
+    ((Iso.comp_inv_eq (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePushforward f) k)).app
       ((modulePullback f).obj F))).2
         ((mapHomotopyCategoryAdjunction_unit_app_singleFunctor
           (modulePullbackPushforwardAdjunction f) k F).symm.trans
@@ -725,8 +725,8 @@ theorem pullbackHgroup_comp_hgroupSectionsOverBaseIso_hom
         ((DerivedCategory.homologyFunctor _ m).map
           ((sectionsOverBase (g ≫ c)).map (singleDegreePullbackComparison g F k))) := by
   have hD := derivedGlobalSections_map_derivedPushforwardMap_comp c g F (k : ℤ)
-  have hε := ((forget₂ (ModuleCat.{u} (baseRing S))
-    AddCommGrpCat.{u}).mapDerivedCategoryHomologyFunctorIso
+  have hε := ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (forget₂ (ModuleCat.{u} (baseRing S))
+    AddCommGrpCat.{u}))
     m).hom.naturality
       (pullbackSections c g (g ≫ c) rfl ((DerivedCategory.singleFunctor _ (k : ℤ)).obj F) ≫
           (sectionsOverBase (g ≫ c)).map (singleDegreePullbackComparison g F k))

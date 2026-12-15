@@ -54,22 +54,24 @@ geometric-stalk form of 05VV is already carried by the criterion this composes.
 * [Stacks Project, Tag 04NG](https://stacks.math.columbia.edu/tag/04NG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The stalk criterion for flatness of a module over its own algebraic space.**  A
 quasi-coherent `𝒪_X`-module is flat over `X` in the chartwise sense of Stacks 05VV, read along
 the identity of `X`, exactly when its geometric stalk at every geometric point `x̄` is a flat
 module over the étale local ring `𝒪_{X, x̄}`. -/
 theorem isFlatOver_id_iff_forall_flat_geometricModuleStalk {X : AlgebraicSpaces B S hS}
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] :
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] :
     IsFlatOver B S hS X.property (𝟙 X : X ⟶ X).hom F ↔
       ∀ xbar : GeometricPoint B S hS X.obj,
         Module.Flat (etaleLocalRing B S hS X.obj xbar)
@@ -79,7 +81,7 @@ theorem isFlatOver_id_iff_forall_flat_geometricModuleStalk {X : AlgebraicSpaces 
 
 /-- A quasi-coherent `𝒪_X`-module whose geometric stalks are all free is flat over `X`. -/
 theorem isFlatOver_id_of_forall_free_geometricModuleStalk {X : AlgebraicSpaces B S hS}
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (hfree : ∀ xbar : GeometricPoint B S hS X.obj,
       Module.Free (etaleLocalRing B S hS X.obj xbar)
         (geometricModuleStalk B S hS X xbar F)) :
@@ -91,3 +93,4 @@ theorem isFlatOver_id_of_forall_free_geometricModuleStalk {X : AlgebraicSpaces B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

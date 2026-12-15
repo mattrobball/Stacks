@@ -61,15 +61,17 @@ replaced by the countable bound for empty schemes.
 * [Stacks Project, Tag 02Z2](https://stacks.math.columbia.edu/tag/02Z2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Stacks.Groupoids
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (U : Over S) (G : Type v) [Group G] [Small.{u} G]
+variable {S : AlgebraicGeometry.Scheme.{u}} (U : Over S) (G : Type v) [Group G] [Small.{u} G]
 
 /-- The action of a group on a scheme over `S` *acts nontrivially on fixed residue fields*
 when every nonidentity element fixing a point acts nontrivially on the residue field at that
@@ -128,36 +130,36 @@ private theorem actionRelation_target_eq (a : G →* Aut U) :
 omit [Group G] in
 /-- A morphism out of the relation scheme is étale if its restriction to each copy of `U` is. -/
 private theorem etale_of_forget_ι_comp (f : actionRelationScheme U G ⟶ U)
-    (hf : ∀ g : G, Etale ((Over.forget S).map (Sigma.ι (fun _ : G ↦ U) g) ≫ f.left)) :
-    Etale f.left := by
-  let : IsZariskiLocalAtSource @Etale :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale) (Q := RingHom.Etale)
+    (hf : ∀ g : G, AlgebraicGeometry.Etale ((Over.forget S).map (Sigma.ι (fun _ : G ↦ U) g) ≫ f.left)) :
+    AlgebraicGeometry.Etale f.left := by
+  let : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.Etale :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale) (Q := RingHom.Etale)
   let e := actionRelationUnderlyingIso U G
-  have hsum : Etale (e.inv ≫ f.left) := by
+  have hsum : AlgebraicGeometry.Etale (e.inv ≫ f.left) := by
     have h : e.inv ≫ f.left = Sigma.desc fun g : G ↦
         (Over.forget S).map (Sigma.ι (fun _ : G ↦ U) g) ≫ f.left := by
       apply Sigma.hom_ext
       intro g
       rw [← Category.assoc, actionRelationUnderlyingIso_inv_ι, Sigma.ι_comp_desc]
     rw [h]
-    exact IsZariskiLocalAtSource.sigmaDesc hf
-  have h : Etale ((e.hom ≫ e.inv) ≫ f.left) := Etale.etale_comp e.hom (e.inv ≫ f.left)
+    exact AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc hf
+  have h : AlgebraicGeometry.Etale ((e.hom ≫ e.inv) ≫ f.left) := AlgebraicGeometry.Etale.etale_comp e.hom (e.inv ≫ f.left)
   simpa [Category.assoc] using h
 
 private theorem actionRelationSource_etale (a : G →* Aut U) :
-    Etale (actionRelation U G a).source.left :=
+    AlgebraicGeometry.Etale (actionRelation U G a).source.left :=
   (actionRelation_source_eq U G a).symm ▸ etale_of_forget_ι_comp U G _ fun g ↦ by
-    change Etale ((Over.forget S).map _ ≫ (Over.forget S).map _)
+    change AlgebraicGeometry.Etale ((Over.forget S).map _ ≫ (Over.forget S).map _)
     rw [← (Over.forget S).map_comp]
-    simpa [actionRelationSource] using inferInstanceAs (Etale (𝟙 U.left))
+    simpa [actionRelationSource] using inferInstanceAs (AlgebraicGeometry.Etale (𝟙 U.left))
 
 private theorem actionRelationTarget_etale (a : G →* Aut U) :
-    Etale (actionRelation U G a).target.left :=
+    AlgebraicGeometry.Etale (actionRelation U G a).target.left :=
   (actionRelation_target_eq U G a).symm ▸ etale_of_forget_ι_comp U G _ fun g ↦ by
-    change Etale ((Over.forget S).map _ ≫ (Over.forget S).map _)
+    change AlgebraicGeometry.Etale ((Over.forget S).map _ ≫ (Over.forget S).map _)
     rw [← (Over.forget S).map_comp]
     have : IsIso ((a g).asIso.hom.left) := ((Over.forget S).mapIso (a g).asIso).isIso_hom
-    simpa [actionRelationTarget] using inferInstanceAs (Etale (a g).asIso.hom.left)
+    simpa [actionRelationTarget] using inferInstanceAs (AlgebraicGeometry.Etale (a g).asIso.hom.left)
 
 private def actionRelationIdentity : U ⟶ actionRelationScheme U G :=
   Sigma.ι (fun _ : G ↦ U) 1
@@ -308,19 +310,19 @@ private theorem actionRelationComposition_exists (a : G →* Aut U) :
 
 omit [Group G] in
 private theorem actionRelationFieldPoint_factors {k : Type u} [Field k]
-    (z : Spec (.of k) ⟶ (actionRelationScheme U G).left) :
-    ∃ g : G, ∃ z' : Spec (.of k) ⟶ U.left,
+    (z : AlgebraicGeometry.Spec (.of k) ⟶ (actionRelationScheme U G).left) :
+    ∃ g : G, ∃ z' : AlgebraicGeometry.Spec (.of k) ⟶ U.left,
       z ≫ (actionRelationUnderlyingIso U G).hom =
         z' ≫ Sigma.ι (fun _ : G ↦ U.left) g := by
   let z'' := z ≫ (actionRelationUnderlyingIso U G).hom
-  let q := z'' (default : Spec (.of k))
+  let q := z'' (default : AlgebraicGeometry.Spec (.of k))
   obtain ⟨g, x, hx⟩ := (AlgebraicGeometry.sigmaOpenCover (fun _ : G ↦ U.left)).exists_eq q
   have hrange : Set.range z'' ⊆ Set.range (Sigma.ι (fun _ : G ↦ U.left) g) := by
     rintro y ⟨t, rfl⟩
-    obtain rfl : t = (default : Spec (.of k)) := Subsingleton.elim _ _
+    obtain rfl : t = (default : AlgebraicGeometry.Spec (.of k)) := Subsingleton.elim _ _
     exact ⟨x, hx⟩
-  let z' := IsOpenImmersion.lift (Sigma.ι (fun _ : G ↦ U.left) g) z'' hrange
-  exact ⟨g, z', (IsOpenImmersion.lift_fac _ _ _).symm⟩
+  let z' := AlgebraicGeometry.IsOpenImmersion.lift (Sigma.ι (fun _ : G ↦ U.left) g) z'' hrange
+  exact ⟨g, z', (AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _).symm⟩
 
 private def actionRelationUnderlyingInclusion (g : G) :
     U.left ⟶ (actionRelationScheme U G).left :=
@@ -346,14 +348,14 @@ private theorem actionRelationUnderlyingInclusion_target (a : G →* Aut U) (g :
 omit [Small.{u} G] in
 private theorem actionRelation_fixedPoint_forces_identity (a : G →* Aut U)
     (ha : ActsNontriviallyOnFixedResidueFields U G a)
-    {k : Type u} [Field k] (z : Spec (.of k) ⟶ U.left) (g : G)
+    {k : Type u} [Field k] (z : AlgebraicGeometry.Spec (.of k) ⟶ U.left) (g : G)
     (hfix : z ≫ (a g).asIso.hom.left = z) : g = 1 := by
-  let E := Scheme.SpecToEquivOfField k U.left
+  let E := AlgebraicGeometry.Scheme.SpecToEquivOfField k U.left
   let x := z (IsLocalRing.closedPoint k)
-  obtain ⟨hx, hres⟩ := Scheme.SpecToEquivOfField_eq_iff.mp (congrArg E hfix)
-  simp only [Scheme.SpecToEquivOfField, Equiv.coe_fn_mk, Scheme.Hom.comp_base,
+  obtain ⟨hx, hres⟩ := AlgebraicGeometry.Scheme.SpecToEquivOfField_eq_iff.mp (congrArg E hfix)
+  simp only [AlgebraicGeometry.Scheme.SpecToEquivOfField, Equiv.coe_fn_mk, AlgebraicGeometry.Scheme.Hom.comp_base,
     TopCat.hom_comp, ContinuousMap.coe_comp,
-    Scheme.descResidueField_stalkClosedPointTo_comp, E] at hx hres
+    AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_comp, E] at hx hres
   have hres' : (a g).asIso.hom.left.residueFieldMap x =
       (U.left.residueFieldCongr hx).hom := by
     let lam := (E z).2
@@ -367,7 +369,7 @@ private theorem actionRelation_fixedPoint_forces_identity (a : G →* Aut U)
 omit [Small.{u} G] in
 private theorem actionRelation_eq_of_comp_eq (a : G →* Aut U)
     (ha : ActsNontriviallyOnFixedResidueFields U G a)
-    {k : Type u} [Field k] (z : Spec (.of k) ⟶ U.left) {g h : G}
+    {k : Type u} [Field k] (z : AlgebraicGeometry.Spec (.of k) ⟶ U.left) {g h : G}
     (hgh : z ≫ (a g).asIso.hom.left = z ≫ (a h).asIso.hom.left) : g = h := by
   have hmul : (a (h⁻¹ * g)).asIso.hom.left = (a g).asIso.hom.left ≫ (a h⁻¹).asIso.hom.left := by
     rw [a.map_mul, Aut.mul_asIso]
@@ -384,11 +386,11 @@ private theorem actionRelation_eq_of_comp_eq (a : G →* Aut U)
 private theorem actionRelationFieldPoint_injective (a : G →* Aut U)
     (ha : ActsNontriviallyOnFixedResidueFields U G a)
     {k : Type u} [Field k] [IsAlgClosed k]
-    (p : Spec (.of k) ⟶ S)
+    (p : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (r s : Over.mk p ⟶ actionRelationScheme U G)
     (h : r ≫ actionRelation U G a = s ≫ actionRelation U G a) : r = s := by
   have hfac (t : Over.mk p ⟶ actionRelationScheme U G) :
-      ∃ g : G, ∃ z : Spec (.of k) ⟶ U.left,
+      ∃ g : G, ∃ z : AlgebraicGeometry.Spec (.of k) ⟶ U.left,
         t.left = z ≫ actionRelationUnderlyingInclusion U G g := by
     obtain ⟨g, z, hfac⟩ := actionRelationFieldPoint_factors U G t.left
     refine ⟨g, z, ?_⟩
@@ -428,7 +430,7 @@ private theorem actionRelationFieldPoint_injective (a : G →* Aut U)
   rw [hr, hs, hz, hidx_eq]
 
 private theorem actionRelation_rel_equivalence (a : G →* Aut U) (T : Over S) :
-    Equivalence ((actionRelation U G a).Rel (T := T)) := by
+    _root_.Equivalence ((actionRelation U G a).Rel (T := T)) := by
   have hs := actionRelation_source_eq U G a
   have ht := actionRelation_target_eq U G a
   refine ⟨?_, ?_, ?_⟩
@@ -477,14 +479,14 @@ theorem actionRelation_isEtaleEquivalenceRelation (a : G →* Aut U)
     IsEtaleEquivalenceRelation (actionRelation U G a) := by
   have hs := actionRelation_source_eq U G a
   have ht := actionRelation_target_eq U G a
-  let : Etale (actionRelation U G a).source.left := actionRelationSource_etale U G a
-  let : Etale (actionRelation U G a).target.left := actionRelationTarget_etale U G a
-  have hpoints (k : Type u) [Field k] [IsAlgClosed k] (p : Spec (.of k) ⟶ S) :
+  let : AlgebraicGeometry.Etale (actionRelation U G a).source.left := actionRelationSource_etale U G a
+  let : AlgebraicGeometry.Etale (actionRelation U G a).target.left := actionRelationTarget_etale U G a
+  have hpoints (k : Type u) [Field k] [IsAlgClosed k] (p : AlgebraicGeometry.Spec (.of k) ⟶ S) :
       Function.Injective (fun r : Over.mk p ⟶ actionRelationScheme U G ↦
         r ≫ actionRelation U G a) ∧
-      Equivalence ((actionRelation U G a).Rel (T := Over.mk p)) :=
+      _root_.Equivalence ((actionRelation U G a).Rel (T := Over.mk p)) :=
     ⟨actionRelationFieldPoint_injective U G a ha p, actionRelation_rel_equivalence U G a _⟩
-  have unram (f : actionRelationScheme U G ⟶ U) [Etale f.left] :
+  have unram (f : actionRelationScheme U G ⟶ U) [AlgebraicGeometry.Etale f.left] :
       AlgebraicGeometry.Unramified f.left :=
     ⟨fun x ↦ ((etaleAt_iff_smoothAt_and_unramifiedAt f.left x).mp
       ((etale_iff_forall_etaleAt f.left).mp inferInstance x)).2⟩
@@ -553,16 +555,16 @@ end SiteRelation
 /-! ### The relation scheme stays inside the site -/
 
 private theorem schemeSize_coproduct_le_aleph0_of_isEmpty {I : Type u}
-    (Y : I → Scheme.{u}) (hY : ∀ i, IsEmpty (Y i : Type u)) :
-    (∐ Y).size ≤ ℵ₀ := by
+    (Y : I → AlgebraicGeometry.Scheme.{u}) (hY : ∀ i, IsEmpty (Y i : Type u)) :
+    (AlgebraicGeometry.Scheme.size (∐ Y)) ≤ ℵ₀ := by
   refine size_le_aleph0_of_isEmpty (∐ Y) ⟨fun x ↦ ?_⟩
   have hSigma : IsEmpty (Σ i, (Y i : Type u)) := ⟨fun z ↦ (hY z.1).false z.2⟩
   exact hSigma.false ((AlgebraicGeometry.sigmaMk Y).symm x)
 
-private theorem card_residueField_hom_le (X : Scheme.{u}) {k : Type u} [Field k]
-    (hk : Cardinal.mk k ≤ X.size) (y : X) :
-    Cardinal.mk (X.residueField y ⟶ CommRingCat.of k) ≤ 2 ^ X.size := by
-  have hκ := X.aleph0_le_size
+private theorem card_residueField_hom_le (X : AlgebraicGeometry.Scheme.{u}) {k : Type u} [Field k]
+    (hk : Cardinal.mk k ≤ (AlgebraicGeometry.Scheme.size X)) (y : X) :
+    Cardinal.mk (X.residueField y ⟶ CommRingCat.of k) ≤ 2 ^ (AlgebraicGeometry.Scheme.size X) := by
+  have hκ := (AlgebraicGeometry.Scheme.aleph0_le_size X)
   calc
     Cardinal.mk (X.residueField y ⟶ CommRingCat.of k) ≤ Cardinal.mk (X.residueField y → k) := by
       let fwd : (X.residueField y ⟶ CommRingCat.of k) → (X.residueField y → k) := fun f r ↦ f r
@@ -571,34 +573,34 @@ private theorem card_residueField_hom_le (X : Scheme.{u}) {k : Type u} [Field k]
       exact CommRingCat.hom_ext (RingHom.ext (fun r ↦ congrFun h r))
     _ = Cardinal.mk k ^ Cardinal.mk (X.residueField y) :=
       (Cardinal.power_def k (X.residueField y)).symm
-    _ ≤ X.size ^ X.size := by
+    _ ≤ (AlgebraicGeometry.Scheme.size X) ^ (AlgebraicGeometry.Scheme.size X) := by
       apply le_trans (Cardinal.power_le_power_right hk)
       exact Cardinal.power_le_power_left
-        (ne_of_gt (lt_of_lt_of_le Cardinal.aleph0_pos hκ)) (X.residueField_size_le y)
-    _ = 2 ^ X.size := Cardinal.power_self_eq hκ
+        (ne_of_gt (lt_of_lt_of_le Cardinal.aleph0_pos hκ)) ((AlgebraicGeometry.Scheme.residueField_size_le X y))
+    _ = 2 ^ (AlgebraicGeometry.Scheme.size X) := Cardinal.power_self_eq hκ
 
 private theorem actionGroup_card_le_power (a : G →* Aut U)
     (ha : ActsNontriviallyOnFixedResidueFields U G a) (hne : Nonempty U.left) :
-    Cardinal.mk (Shrink.{u} G) ≤ 2 ^ U.left.size := by
+    Cardinal.mk (Shrink.{u} G) ≤ 2 ^ (AlgebraicGeometry.Scheme.size U.left) := by
   classical
   let x : U.left := Classical.choice hne
   let k := U.left.residueField x
-  let z : Spec (.of k) ⟶ U.left := U.left.fromSpecResidueField x
+  let z : AlgebraicGeometry.Spec (.of k) ⟶ U.left := U.left.fromSpecResidueField x
   let eG : G ≃ Shrink.{u} G := equivShrink.{u} G
-  let φ : Shrink.{u} G → (Spec (.of k) ⟶ U.left) :=
+  let φ : Shrink.{u} G → (AlgebraicGeometry.Spec (.of k) ⟶ U.left) :=
     fun g ↦ z ≫ (a (eG.symm g)).asIso.hom.left
   have hφ : Function.Injective φ := fun g h hgh ↦
     eG.symm.injective (actionRelation_eq_of_comp_eq U G a ha z hgh)
   have hGroupMaps : Cardinal.mk (Shrink.{u} G) ≤
       Cardinal.mk (Σ y : U.left, U.left.residueField y ⟶ CommRingCat.of k) := by
     calc
-      Cardinal.mk (Shrink.{u} G) ≤ Cardinal.mk (Spec (.of k) ⟶ U.left) :=
+      Cardinal.mk (Shrink.{u} G) ≤ Cardinal.mk (AlgebraicGeometry.Spec (.of k) ⟶ U.left) :=
         Cardinal.mk_le_of_injective (f := φ) hφ
       _ = Cardinal.mk (Σ y : U.left, U.left.residueField y ⟶ CommRingCat.of k) :=
-        Cardinal.mk_congr (Scheme.SpecToEquivOfField k U.left)
-  let κ : Cardinal.{u} := U.left.size
-  have hκ : Cardinal.aleph0 ≤ κ := U.left.aleph0_le_size
-  have hk : Cardinal.mk k ≤ κ := U.left.residueField_size_le x
+        Cardinal.mk_congr (AlgebraicGeometry.Scheme.SpecToEquivOfField k U.left)
+  let κ : Cardinal.{u} := (AlgebraicGeometry.Scheme.size U.left)
+  have hκ : Cardinal.aleph0 ≤ κ := (AlgebraicGeometry.Scheme.aleph0_le_size U.left)
+  have hk : Cardinal.mk k ≤ κ := (AlgebraicGeometry.Scheme.residueField_size_le U.left x)
   have hMaps : Cardinal.mk (Σ y : U.left, U.left.residueField y ⟶ CommRingCat.of k) ≤
       2 ^ κ := by
     rw [Cardinal.mk_sigma]
@@ -623,23 +625,23 @@ theorem contains_actionRelationScheme (a : G →* Aut (underlyingOver B hS V))
   classical
   let W : Over S := underlyingOver B hS V
   let eG : G ≃ Shrink.{u} G := equivShrink.{u} G
-  let Y : Shrink.{u} G → Scheme.{u} := fun _ ↦ W.left
+  let Y : Shrink.{u} G → AlgebraicGeometry.Scheme.{u} := fun _ ↦ W.left
   have hcongr := Scheme.size_congr (actionRelationUnderlyingIso W G)
-  have hreindex : (∐ fun _ : G ↦ W.left).size = (∐ Y).size :=
+  have hreindex : (AlgebraicGeometry.Scheme.size (∐ fun _ : G ↦ W.left)) = (AlgebraicGeometry.Scheme.size (∐ Y)) :=
     Scheme.size_congr (Sigma.reindex eG Y)
-  change (actionRelationScheme W G).left.size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (actionRelationScheme W G).left) < B.cutoff
   rw [hcongr, hreindex]
   by_cases hne : Nonempty W.left
-  · let κ : Cardinal.{u} := W.left.size
+  · let κ : Cardinal.{u} := (AlgebraicGeometry.Scheme.size W.left)
     have hindex : Cardinal.mk (Shrink.{u} G) ≤ 2 ^ κ :=
       actionGroup_card_le_power W G a ha hne
-    have hκ : Cardinal.aleph0 ≤ κ := W.left.aleph0_le_size
+    have hκ : Cardinal.aleph0 ≤ κ := (AlgebraicGeometry.Scheme.aleph0_le_size W.left)
     have hpow : κ ≤ 2 ^ κ := by
       rw [← Cardinal.power_self_eq hκ]
       exact Cardinal.self_le_power κ (Cardinal.one_le_aleph0.trans hκ)
-    have hcoprod : (∐ Y).size ≤ 2 ^ κ :=
+    have hcoprod : (AlgebraicGeometry.Scheme.size (∐ Y)) ≤ 2 ^ κ :=
       schemeSize_coproduct_le Y (2 ^ κ) (hκ.trans hpow) hindex (fun _ ↦ hpow)
-    have hWsize : W.left.size < B.cutoff := V.left.property
+    have hWsize : (AlgebraicGeometry.Scheme.size W.left) < B.cutoff := V.left.property
     exact hcoprod.trans_lt (B.cutoff_isStrongPrelimit hWsize)
   · exact (schemeSize_coproduct_le_aleph0_of_isEmpty Y fun _ ↦ ⟨fun x ↦ hne ⟨x⟩⟩).trans_lt
       B.aleph0_lt_cutoff
@@ -647,3 +649,4 @@ theorem contains_actionRelationScheme (a : G →* Aut (underlyingOver B hS V))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

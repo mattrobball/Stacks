@@ -130,25 +130,25 @@ obtained by transporting the δ-functor structure of `Ext` naturally has. -/
 @[sga "3 I 5.2.1" "special case"]
 def cechDeltaIsoRightDerivedOfIso [EnoughInjectives (Modules R)]
     [(cechDeltaFunctor R 𝒰).Effaceable]
-    (G : DeltaFunctor (Modules R) (SectionModules R 𝒰))
+    (G : CategoryTheory.DeltaFunctor (Modules R) (SectionModules R 𝒰))
     (e₀ : cechCohomologyFunctor R 𝒰 0 ≅ G.functor 0)
     (e : ∀ n : ℕ, G.functor (n + 1) ≅ (G.functor 0).rightDerived (n + 1)) :
     cechDeltaFunctor R 𝒰 ≅ G :=
   letI := CechEffaceable.cechDeltaFunctor_isUniversal R 𝒰
-  letI := DeltaFunctor.isUniversal_of_functor_iso_rightDerived G e
-  DeltaFunctor.IsUniversal.isoOfIso (F := cechDeltaFunctor R 𝒰) (G := G) e₀
+  letI := CategoryTheory.DeltaFunctor.isUniversal_of_functor_iso_rightDerived G e
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso (F := cechDeltaFunctor R 𝒰) (G := G) e₀
 
 /-- The comparison of `cechDeltaIsoRightDerivedOfIso` induces the given isomorphism in degree
 zero; this is the normalization that makes it unique. -/
 theorem cechDeltaIsoRightDerivedOfIso_app_zero [EnoughInjectives (Modules R)]
     [(cechDeltaFunctor R 𝒰).Effaceable]
-    (G : DeltaFunctor (Modules R) (SectionModules R 𝒰))
+    (G : CategoryTheory.DeltaFunctor (Modules R) (SectionModules R 𝒰))
     (e₀ : cechCohomologyFunctor R 𝒰 0 ≅ G.functor 0)
     (e : ∀ n : ℕ, G.functor (n + 1) ≅ (G.functor 0).rightDerived (n + 1)) :
     (cechDeltaIsoRightDerivedOfIso R 𝒰 G e₀ e).hom.app 0 = e₀.hom :=
   let := CechEffaceable.cechDeltaFunctor_isUniversal R 𝒰
-  let := DeltaFunctor.isUniversal_of_functor_iso_rightDerived G e
-  DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero (F := cechDeltaFunctor R 𝒰) (G := G) e₀
+  let := CategoryTheory.DeltaFunctor.isUniversal_of_functor_iso_rightDerived G e
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero (F := cechDeltaFunctor R 𝒰) (G := G) e₀
 
 /-- **The degreewise form of Stacks 01EN.** Given the three inputs of 01EN, degree-`n` Čech
 cohomology of the covering is isomorphic to the `n`-th right derived functor of degree-zero
@@ -157,7 +157,7 @@ cohomology of the covering is isomorphic to the `n`-th right derived functor of 
 the hypotheses identifying the components of `G`. -/
 def cechCohomologyIsoRightDerived [EnoughInjectives (Modules R)]
     [(cechDeltaFunctor R 𝒰).Effaceable]
-    (G : DeltaFunctor (Modules R) (SectionModules R 𝒰))
+    (G : CategoryTheory.DeltaFunctor (Modules R) (SectionModules R 𝒰))
     (hG0 : G.functor 0 = cechCohomologyFunctor R 𝒰 0)
     (hG : ∀ n, G.functor n = (G.functor 0).rightDerived n) (n : ℕ) :
     cechCohomologyFunctor R 𝒰 n ≅ (cechCohomologyFunctor R 𝒰 0).rightDerived n :=
@@ -176,7 +176,7 @@ instance search (Mathlib's `CategoryTheory.IsGrothendieckAbelian.enoughInjective
 exhibits exactly what 01EN still needs: effaceability of the Čech δ-functor, and a δ-functor `G`
 realizing the right derived functors of degree-zero Čech cohomology. -/
 def cechDeltaIsoRightDerivedOfIso₀ [(cechDeltaFunctor R 𝒰).Effaceable]
-    (G : DeltaFunctor (Modules R) (SectionModules R 𝒰))
+    (G : CategoryTheory.DeltaFunctor (Modules R) (SectionModules R 𝒰))
     (e₀ : cechCohomologyFunctor R 𝒰 0 ≅ G.functor 0)
     (e : ∀ n : ℕ, G.functor (n + 1) ≅ (G.functor 0).rightDerived (n + 1)) :
     cechDeltaFunctor R 𝒰 ≅ G :=

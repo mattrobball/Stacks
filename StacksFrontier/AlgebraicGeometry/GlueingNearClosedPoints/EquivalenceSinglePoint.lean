@@ -54,13 +54,15 @@ undertaking, carried out in `EquivalenceGeneral.lean`.
 * [Stacks Project, Lemma 32.14.1 (0BPA)](https://stacks.math.columbia.edu/tag/0BPA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory CategoryTheory.Limits Topology
 
 universe v₁ v₂ v₃ u₁ u₂ u₃ u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Generalities -/
 
@@ -93,7 +95,7 @@ theorem piUniqueHom_default {I : Type u₁} [Unique I] {C : I → Type u₂}
 
 /-! ### Gluing data near a one-element family of closed points -/
 
-variable {S : Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
+variable {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
   (hs : ∀ i, s i ∈ closedPoints S)
 
 /-- Evaluation of gluing data near a family of closed points at a unique index: the component
@@ -149,7 +151,7 @@ to be *equal* to the open complement of the closed point: restriction to it and 
 scheme at the point is an equivalence onto the category of gluing data. -/
 theorem restrictionFunctorAtPoint_isEquivalence_of_eq {t : S} (V : S.Opens)
     (ht : IsClosed ({t} : Set S)) (hV : V = GlueingNearPoint.puncturedOpen ht)
-    (hqc : QuasiCompact V.ι) :
+    (hqc : AlgebraicGeometry.QuasiCompact V.ι) :
     (GlueingNearPoint.restrictionFunctorAtPoint S V t).IsEquivalence := by
   subst hV
   exact GlueingNearPoint.restrictionFunctorAtPoint_isEquivalence S t ht hqc
@@ -162,7 +164,7 @@ The family is a single closed point whose open complement has quasi-compact incl
 [Stacks, Tag 0BPA] after evaluating the one-index gluing data at its unique index. -/
 @[stacks 0E8Q "equivalence, special case of a one-element family of points"]
 theorem canonicalRestrictionFunctor_isEquivalence_of_unique [Unique I]
-    (hqc : QuasiCompact (complementOfClosedPoints s hs).ι) :
+    (hqc : AlgebraicGeometry.QuasiCompact (complementOfClosedPoints s hs).ι) :
     (canonicalRestrictionFunctor s hs).IsEquivalence := by
   have h : (canonicalRestrictionFunctor s hs ⋙ glueingDataEval s hs).IsEquivalence := by
     rw [canonicalRestrictionFunctor_comp_glueingDataEval]
@@ -173,3 +175,4 @@ theorem canonicalRestrictionFunctor_isEquivalence_of_unique [Unique I]
 end AlgebraicGeometry
 
 end
+end Stacks

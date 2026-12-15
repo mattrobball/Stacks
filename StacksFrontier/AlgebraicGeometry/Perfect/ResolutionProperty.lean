@@ -33,8 +33,9 @@ the characterizing equivalence allows it to be used propositionally as well.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -63,3 +64,4 @@ theorem hasResolutionProperty_iff (X : Scheme.{u}) :
           (f : E ⟶ F), Epi f := ⟨fun h F ↦ h.exists_finiteLocallyFree_quotient F, fun h ↦ ⟨h⟩⟩
 
 end AlgebraicGeometry
+end Stacks

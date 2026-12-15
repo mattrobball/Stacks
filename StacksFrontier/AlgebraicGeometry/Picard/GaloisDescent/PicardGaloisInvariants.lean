@@ -107,7 +107,7 @@ variable (R S : Type u) [CommRing R] [CommRing S] [Algebra R S] (X : Over (Spec 
 /-- **The Galois-fixed Picard classes of a base change, as a subgroup.** Pullback along a twist
 `id_X × Spec(σ)` is a homomorphism of abelian groups, so the classes it fixes form a subgroup of
 `Pic(X_S)`; its carrier is `Stacks.Picard.galoisFixedClasses`. -/
-def galoisFixedSubgroup : AddSubgroup (ofScheme (SchemeOver.baseChange R S X)) where
+def galoisFixedSubgroup : AddSubgroup (ofScheme (AlgebraicGeometry.SchemeOver.baseChange R S X)) where
   carrier := galoisFixedClasses R S X
   add_mem' {x y} hx hy σ := by
     rw [schemePullbackClass_add, hx σ, hy σ]
@@ -124,14 +124,14 @@ def galoisFixedSubgroup : AddSubgroup (ofScheme (SchemeOver.baseChange R S X)) w
 /-- The carrier of `Stacks.Picard.galoisFixedSubgroup` is `Stacks.Picard.galoisFixedClasses`. -/
 @[simp]
 theorem coe_galoisFixedSubgroup :
-    (galoisFixedSubgroup R S X : Set (ofScheme (SchemeOver.baseChange R S X))) =
+    (galoisFixedSubgroup R S X : Set (ofScheme (AlgebraicGeometry.SchemeOver.baseChange R S X))) =
       galoisFixedClasses R S X :=
   rfl
 
 /-- A class of `Pic(X_S)` lies in `Stacks.Picard.galoisFixedSubgroup` if and only if pullback
 along the twist `id_X × Spec(σ)` fixes it for every `σ ∈ Aut_R(S)`. -/
 @[simp]
-theorem mem_galoisFixedSubgroup {x : ofScheme (SchemeOver.baseChange R S X)} :
+theorem mem_galoisFixedSubgroup {x : ofScheme (AlgebraicGeometry.SchemeOver.baseChange R S X)} :
     x ∈ galoisFixedSubgroup R S X ↔
       ∀ σ : S ≃ₐ[R] S, schemePullbackClass (galoisTwist R S X σ) x = x :=
   Iff.rfl

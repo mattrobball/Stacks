@@ -79,7 +79,7 @@ the two spellings of the same category quickly enough inside the final compariso
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
 open scoped CategoryTheory.Prod
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedProjectionFormula
 open Stacks.Cohomology.DerivedInternalHomPullback
@@ -200,7 +200,7 @@ theorem tensorHomEquiv_naturalLeft (W : RingedSpace.{u, u}) :
       (internalHomTensorUncurried W)
       (Stacks.Cohomology.DerivedInternalHomPullback.tensorHomEquiv W) := by
   have h : Stacks.Cohomology.DerivedInternalHomPullback.tensorHomEquiv W =
-      fun A B C => (RingedSite.derivedCurryHomEquiv
+      fun A B C => (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
         (Stacks.SheafOfModules.ringedSite W.sheaf) A B C).toEquiv := rfl
   rw [h]
   exact Stacks.Cohomology.DerivedInternalHomPullback.tensorHomEquivNaturalLeft_ringedSpace W

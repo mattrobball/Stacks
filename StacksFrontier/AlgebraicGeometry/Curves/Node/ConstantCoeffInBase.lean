@@ -56,26 +56,26 @@ variable {k : Type u} {K : Type v} [Field k] [Field K] [Algebra k K]
 
 /-- A power series with vanishing constant coefficient has its constant coefficient in the base
 field. -/
-theorem mem_constantCoeffInBase_of_constantCoeff_eq_zero {f : PowerSeries K}
-    (hf : constantCoeff f = 0) : f ∈ constantCoeffInBase k K :=
+theorem _root_.Stacks.PowerSeries.mem_constantCoeffInBase_of_constantCoeff_eq_zero {f : PowerSeries K}
+    (hf : constantCoeff f = 0) : f ∈ Stacks.PowerSeries.constantCoeffInBase k K :=
   ⟨0, by simp [hf]⟩
 
 /-- The coefficientwise base change `k⟦s⟧ ⟶ K⟦s⟧`, as a ring map into the power series over `K`
 with constant coefficient in `k`. -/
-def baseHom (k : Type u) (K : Type v) [Field k] [Field K] [Algebra k K] :
-    PowerSeries k →+* ↥(constantCoeffInBase k K) :=
-  RingHom.codRestrict (PowerSeries.map (algebraMap k K)) (constantCoeffInBase k K)
+def _root_.Stacks.PowerSeries.baseHom (k : Type u) (K : Type v) [Field k] [Field K] [Algebra k K] :
+    PowerSeries k →+* ↥(Stacks.PowerSeries.constantCoeffInBase k K) :=
+  RingHom.codRestrict (PowerSeries.map (algebraMap k K)) (Stacks.PowerSeries.constantCoeffInBase k K)
     fun g => ⟨constantCoeff g, rfl⟩
 
 /-- `PowerSeries.baseHom` is the coefficientwise base change. -/
 @[simp]
-theorem coe_baseHom (g : PowerSeries k) :
-    ((baseHom k K g : ↥(constantCoeffInBase k K)) : PowerSeries K) =
+theorem _root_.Stacks.PowerSeries.coe_baseHom (g : PowerSeries k) :
+    ((Stacks.PowerSeries.baseHom k K g : ↥(Stacks.PowerSeries.constantCoeffInBase k K)) : PowerSeries K) =
       PowerSeries.map (algebraMap k K) g := rfl
 
 /-- An element of `{f ∈ K⟦s⟧ : f(0) ∈ k}` is invertible there exactly when its constant
 coefficient is nonzero. -/
-theorem isUnit_iff_constantCoeff_ne_zero (f : ↥(constantCoeffInBase k K)) :
+theorem _root_.Stacks.PowerSeries.isUnit_iff_constantCoeff_ne_zero (f : ↥(Stacks.PowerSeries.constantCoeffInBase k K)) :
     IsUnit f ↔ constantCoeff (f : PowerSeries K) ≠ 0 := by
   refine ⟨fun hu => (isUnit_iff_constantCoeff.mp (hu.map (Subring.subtype _))).ne_zero,
     fun hne => ?_⟩
@@ -85,16 +85,16 @@ theorem isUnit_iff_constantCoeff_ne_zero (f : ↥(constantCoeffInBase k K)) :
   · exact PowerSeries.mul_inv_cancel _ hne
 
 /-- `{f ∈ K⟦s⟧ : f(0) ∈ k}` contains `0` and `1`, which are distinct. -/
-instance nontrivial_constantCoeffInBase :
-    Nontrivial ↥(constantCoeffInBase k K) :=
+instance _root_.Stacks.PowerSeries.nontrivial_constantCoeffInBase :
+    Nontrivial ↥(Stacks.PowerSeries.constantCoeffInBase k K) :=
   ⟨⟨0, 1, fun h => zero_ne_one (congrArg Subtype.val h)⟩⟩
 
 /-- `{f ∈ K⟦s⟧ : f(0) ∈ k}` is a local ring. -/
-instance isLocalRing_constantCoeffInBase :
-    IsLocalRing ↥(constantCoeffInBase k K) := by
+instance _root_.Stacks.PowerSeries.isLocalRing_constantCoeffInBase :
+    IsLocalRing ↥(Stacks.PowerSeries.constantCoeffInBase k K) := by
   refine IsLocalRing.of_isUnit_or_isUnit_of_isUnit_add fun a b hab => ?_
-  rw [isUnit_iff_constantCoeff_ne_zero] at hab
-  rw [isUnit_iff_constantCoeff_ne_zero, isUnit_iff_constantCoeff_ne_zero]
+  rw [Stacks.PowerSeries.isUnit_iff_constantCoeff_ne_zero] at hab
+  rw [Stacks.PowerSeries.isUnit_iff_constantCoeff_ne_zero, Stacks.PowerSeries.isUnit_iff_constantCoeff_ne_zero]
   by_cases ha : constantCoeff (a : PowerSeries K) = 0
   · refine Or.inr fun hb => hab ?_
     change constantCoeff ((a : PowerSeries K) + (b : PowerSeries K)) = 0
@@ -103,45 +103,45 @@ instance isLocalRing_constantCoeffInBase :
 
 /-- The maximal ideal of `{f ∈ K⟦s⟧ : f(0) ∈ k}` consists of the power series with vanishing
 constant coefficient, that is of all of `sK⟦s⟧`. -/
-theorem mem_maximalIdeal_iff (f : ↥(constantCoeffInBase k K)) :
-    f ∈ maximalIdeal ↥(constantCoeffInBase k K) ↔ constantCoeff (f : PowerSeries K) = 0 := by
-  rw [mem_maximalIdeal, mem_nonunits_iff, isUnit_iff_constantCoeff_ne_zero, not_not]
+theorem _root_.Stacks.PowerSeries.mem_maximalIdeal_iff (f : ↥(Stacks.PowerSeries.constantCoeffInBase k K)) :
+    f ∈ maximalIdeal ↥(Stacks.PowerSeries.constantCoeffInBase k K) ↔ constantCoeff (f : PowerSeries K) = 0 := by
+  rw [mem_maximalIdeal, mem_nonunits_iff, Stacks.PowerSeries.isUnit_iff_constantCoeff_ne_zero, not_not]
 
 /-- `{f ∈ K⟦s⟧ : f(0) ∈ k}` is reduced. -/
-instance isReduced_constantCoeffInBase : IsReduced ↥(constantCoeffInBase k K) :=
-  isReduced_of_injective (Subring.subtype (constantCoeffInBase k K)) Subtype.val_injective
+instance _root_.Stacks.PowerSeries.isReduced_constantCoeffInBase : IsReduced ↥(Stacks.PowerSeries.constantCoeffInBase k K) :=
+  isReduced_of_injective (Subring.subtype (Stacks.PowerSeries.constantCoeffInBase k K)) Subtype.val_injective
 
 /-- The variable `s`, as an element of `{f ∈ K⟦s⟧ : f(0) ∈ k}`. -/
-def genX (k : Type u) (K : Type v) [Field k] [Field K] [Algebra k K] :
-    ↥(constantCoeffInBase k K) :=
-  ⟨X, mem_constantCoeffInBase_of_constantCoeff_eq_zero (by simp)⟩
+def _root_.Stacks.PowerSeries.genX (k : Type u) (K : Type v) [Field k] [Field K] [Algebra k K] :
+    ↥(Stacks.PowerSeries.constantCoeffInBase k K) :=
+  ⟨X, Stacks.PowerSeries.mem_constantCoeffInBase_of_constantCoeff_eq_zero (by simp)⟩
 
 /-- The element `αs` of `{f ∈ K⟦s⟧ : f(0) ∈ k}`, for `α ∈ K`. -/
-def genY (k : Type u) {K : Type v} [Field k] [Field K] [Algebra k K] (alpha : K) :
-    ↥(constantCoeffInBase k K) :=
-  ⟨C alpha * X, mem_constantCoeffInBase_of_constantCoeff_eq_zero (by simp)⟩
+def _root_.Stacks.PowerSeries.genY (k : Type u) {K : Type v} [Field k] [Field K] [Algebra k K] (alpha : K) :
+    ↥(Stacks.PowerSeries.constantCoeffInBase k K) :=
+  ⟨C alpha * X, Stacks.PowerSeries.mem_constantCoeffInBase_of_constantCoeff_eq_zero (by simp)⟩
 
 /-- `PowerSeries.genX` is the variable. -/
-@[simp] theorem coe_genX :
-    ((genX k K : ↥(constantCoeffInBase k K)) : PowerSeries K) = X := rfl
+@[simp] theorem _root_.Stacks.PowerSeries.coe_genX :
+    ((Stacks.PowerSeries.genX k K : ↥(Stacks.PowerSeries.constantCoeffInBase k K)) : PowerSeries K) = X := rfl
 
 /-- `PowerSeries.genY` is `α` times the variable. -/
-@[simp] theorem coe_genY (alpha : K) :
-    ((genY k alpha : ↥(constantCoeffInBase k K)) : PowerSeries K) = C alpha * X := rfl
+@[simp] theorem _root_.Stacks.PowerSeries.coe_genY (alpha : K) :
+    ((Stacks.PowerSeries.genY k alpha : ↥(Stacks.PowerSeries.constantCoeffInBase k K)) : PowerSeries K) = C alpha * X := rfl
 
 /-- `PowerSeries.genX` lies in the maximal ideal. -/
-private theorem genX_mem_maximalIdeal :
-    genX k K ∈ maximalIdeal ↥(constantCoeffInBase k K) :=
-  (mem_maximalIdeal_iff _).mpr (by simp)
+private theorem _root_.Stacks.PowerSeries.genX_mem_maximalIdeal :
+    Stacks.PowerSeries.genX k K ∈ maximalIdeal ↥(Stacks.PowerSeries.constantCoeffInBase k K) :=
+  (Stacks.PowerSeries.mem_maximalIdeal_iff _).mpr (by simp)
 
 /-- `PowerSeries.genY` lies in the maximal ideal. -/
-private theorem genY_mem_maximalIdeal (alpha : K) :
-    genY k alpha ∈ maximalIdeal ↥(constantCoeffInBase k K) :=
-  (mem_maximalIdeal_iff _).mpr (by simp)
+private theorem _root_.Stacks.PowerSeries.genY_mem_maximalIdeal (alpha : K) :
+    Stacks.PowerSeries.genY k alpha ∈ maximalIdeal ↥(Stacks.PowerSeries.constantCoeffInBase k K) :=
+  (Stacks.PowerSeries.mem_maximalIdeal_iff _).mpr (by simp)
 
 /-- A power series over `K` splits as `g₁ + αg₂` with `g₁` and `g₂` over `k`, whenever `1, α`
 spans `K` over `k`. -/
-theorem exists_decomposition {alpha : K}
+theorem _root_.Stacks.PowerSeries.exists_decomposition {alpha : K}
     (hspan : ∀ x : K, ∃ p q : k, x = algebraMap k K p + algebraMap k K q * alpha)
     (g : PowerSeries K) :
     ∃ g₁ g₂ : PowerSeries k,
@@ -155,54 +155,54 @@ theorem exists_decomposition {alpha : K}
 
 /-- The maximal ideal of `{f ∈ K⟦s⟧ : f(0) ∈ k}` is generated by `s` and `αs`, when `1, α` spans
 `K` over `k`. -/
-theorem span_pair_eq_maximalIdeal {alpha : K}
+theorem _root_.Stacks.PowerSeries.span_pair_eq_maximalIdeal {alpha : K}
     (hspan : ∀ x : K, ∃ p q : k, x = algebraMap k K p + algebraMap k K q * alpha) :
-    Ideal.span {genX k K, genY k alpha} = maximalIdeal ↥(constantCoeffInBase k K) := by
+    Ideal.span {Stacks.PowerSeries.genX k K, Stacks.PowerSeries.genY k alpha} = maximalIdeal ↥(Stacks.PowerSeries.constantCoeffInBase k K) := by
   apply le_antisymm
   · rw [Ideal.span_le]
     rintro z (rfl | rfl)
-    exacts [genX_mem_maximalIdeal, genY_mem_maximalIdeal _]
+    exacts [Stacks.PowerSeries.genX_mem_maximalIdeal, Stacks.PowerSeries.genY_mem_maximalIdeal _]
   · intro f hf
-    have h0 : constantCoeff (f : PowerSeries K) = 0 := (mem_maximalIdeal_iff f).mp hf
+    have h0 : constantCoeff (f : PowerSeries K) = 0 := (Stacks.PowerSeries.mem_maximalIdeal_iff f).mp hf
     obtain ⟨g, hg⟩ := (PowerSeries.X_dvd_iff).mpr h0
-    obtain ⟨g₁, g₂, hgd⟩ := exists_decomposition hspan g
-    refine Ideal.mem_span_pair.mpr ⟨baseHom k K g₁, baseHom k K g₂, Subtype.ext ?_⟩
-    simp only [Subring.coe_add, Subring.coe_mul, coe_baseHom, coe_genX, coe_genY, hg, hgd]
+    obtain ⟨g₁, g₂, hgd⟩ := Stacks.PowerSeries.exists_decomposition hspan g
+    refine Ideal.mem_span_pair.mpr ⟨Stacks.PowerSeries.baseHom k K g₁, Stacks.PowerSeries.baseHom k K g₂, Subtype.ext ?_⟩
+    simp only [Subring.coe_add, Subring.coe_mul, Stacks.PowerSeries.coe_baseHom, Stacks.PowerSeries.coe_genX, Stacks.PowerSeries.coe_genY, hg, hgd]
     ring
 
 /-- The constants of `k`, as elements of `{f ∈ K⟦s⟧ : f(0) ∈ k}`. -/
-def baseC (k : Type u) (K : Type v) [Field k] [Field K] [Algebra k K] :
-    k →+* ↥(constantCoeffInBase k K) :=
-  (baseHom k K).comp PowerSeries.C
+def _root_.Stacks.PowerSeries.baseC (k : Type u) (K : Type v) [Field k] [Field K] [Algebra k K] :
+    k →+* ↥(Stacks.PowerSeries.constantCoeffInBase k K) :=
+  (Stacks.PowerSeries.baseHom k K).comp PowerSeries.C
 
 /-- `PowerSeries.baseC` is the constant power series. -/
-@[simp] theorem coe_baseC (a : k) :
-    ((baseC k K a : ↥(constantCoeffInBase k K)) : PowerSeries K) = C (algebraMap k K a) := by
-  simp [baseC]
+@[simp] theorem _root_.Stacks.PowerSeries.coe_baseC (a : k) :
+    ((Stacks.PowerSeries.baseC k K a : ↥(Stacks.PowerSeries.constantCoeffInBase k K)) : PowerSeries K) = C (algebraMap k K a) := by
+  simp [Stacks.PowerSeries.baseC]
 
 /-- The maximal ideal of `{f ∈ K⟦s⟧ : f(0) ∈ k}` is not principal as soon as some `α ∈ K` is not
 in `k`. -/
-theorem not_isPrincipal_maximalIdeal {alpha : K}
+theorem _root_.Stacks.PowerSeries.not_isPrincipal_maximalIdeal {alpha : K}
     (hnot : alpha ∉ Set.range (algebraMap k K)) :
-    ¬ (maximalIdeal ↥(constantCoeffInBase k K)).IsPrincipal := by
+    ¬ (maximalIdeal ↥(Stacks.PowerSeries.constantCoeffInBase k K)).IsPrincipal := by
   rintro ⟨t, ht⟩
-  have htm : t ∈ maximalIdeal ↥(constantCoeffInBase k K) := by
+  have htm : t ∈ maximalIdeal ↥(Stacks.PowerSeries.constantCoeffInBase k K) := by
     rw [ht]; exact Ideal.mem_span_singleton_self t
-  have ht0 : constantCoeff (t : PowerSeries K) = 0 := (mem_maximalIdeal_iff t).mp htm
+  have ht0 : constantCoeff (t : PowerSeries K) = 0 := (Stacks.PowerSeries.mem_maximalIdeal_iff t).mp htm
   obtain ⟨u, hu⟩ := (PowerSeries.X_dvd_iff).mpr ht0
-  have hX := genX_mem_maximalIdeal (k := k) (K := K)
-  have hY := genY_mem_maximalIdeal (k := k) alpha
+  have hX := Stacks.PowerSeries.genX_mem_maximalIdeal (k := k) (K := K)
+  have hY := Stacks.PowerSeries.genY_mem_maximalIdeal (k := k) alpha
   rw [ht] at hX hY
   obtain ⟨r₁, hr₁⟩ := Ideal.mem_span_singleton'.mp hX
   obtain ⟨r₂, hr₂⟩ := Ideal.mem_span_singleton'.mp hY
   have hXne : (X : PowerSeries K) ≠ 0 := PowerSeries.X_ne_zero
   have e₁ : (r₁ : PowerSeries K) * u = 1 := by
     have h := congrArg Subtype.val hr₁
-    simp only [Subring.coe_mul, coe_genX, hu] at h
+    simp only [Subring.coe_mul, Stacks.PowerSeries.coe_genX, hu] at h
     exact mul_left_cancel₀ hXne (by linear_combination h)
   have e₂ : (r₂ : PowerSeries K) * u = C alpha := by
     have h := congrArg Subtype.val hr₂
-    simp only [Subring.coe_mul, coe_genY, hu] at h
+    simp only [Subring.coe_mul, Stacks.PowerSeries.coe_genY, hu] at h
     exact mul_left_cancel₀ hXne (by linear_combination h)
   obtain ⟨a₁, ha₁⟩ := r₁.property
   obtain ⟨a₂, ha₂⟩ := r₂.property
@@ -220,57 +220,57 @@ theorem not_isPrincipal_maximalIdeal {alpha : K}
 
 /-- The embedding dimension of the Noetherian ring `{f ∈ K⟦s⟧ : f(0) ∈ k}` is two when `1, α`
 spans `K` over `k` and `α ∉ k`. -/
-theorem finrank_cotangentSpace_eq_two [IsNoetherianRing ↥(constantCoeffInBase k K)]
+theorem _root_.Stacks.PowerSeries.finrank_cotangentSpace_eq_two [IsNoetherianRing ↥(Stacks.PowerSeries.constantCoeffInBase k K)]
     {alpha : K}
     (hspan : ∀ x : K, ∃ p q : k, x = algebraMap k K p + algebraMap k K q * alpha)
     (hnot : alpha ∉ Set.range (algebraMap k K)) :
-    Module.finrank (ResidueField ↥(constantCoeffInBase k K))
-      (CotangentSpace ↥(constantCoeffInBase k K)) = 2 := by
-  have hle : Module.finrank (ResidueField ↥(constantCoeffInBase k K))
-      (CotangentSpace ↥(constantCoeffInBase k K)) ≤ 2 := by
+    Module.finrank (ResidueField ↥(Stacks.PowerSeries.constantCoeffInBase k K))
+      (CotangentSpace ↥(Stacks.PowerSeries.constantCoeffInBase k K)) = 2 := by
+  have hle : Module.finrank (ResidueField ↥(Stacks.PowerSeries.constantCoeffInBase k K))
+      (CotangentSpace ↥(Stacks.PowerSeries.constantCoeffInBase k K)) ≤ 2 := by
     rw [← spanFinrank_maximalIdeal_eq_finrank_cotangentSpace,
-      ← span_pair_eq_maximalIdeal hspan]
+      ← Stacks.PowerSeries.span_pair_eq_maximalIdeal hspan]
     refine (Submodule.spanFinrank_span_le_ncard_of_finite (Set.toFinite _)).trans ?_
     exact (Set.ncard_insert_le _ _).trans (by simp)
-  have hne1 : Module.finrank (ResidueField ↥(constantCoeffInBase k K))
-      (CotangentSpace ↥(constantCoeffInBase k K)) ≠ 1 := fun h =>
-    not_isPrincipal_maximalIdeal hnot
+  have hne1 : Module.finrank (ResidueField ↥(Stacks.PowerSeries.constantCoeffInBase k K))
+      (CotangentSpace ↥(Stacks.PowerSeries.constantCoeffInBase k K)) ≠ 1 := fun h =>
+    Stacks.PowerSeries.not_isPrincipal_maximalIdeal hnot
       (finrank_cotangentSpace_le_one_iff.mp (le_of_eq h))
-  have hne0 : Module.finrank (ResidueField ↥(constantCoeffInBase k K))
-      (CotangentSpace ↥(constantCoeffInBase k K)) ≠ 0 := fun h => by
-    have hXne : genX k K ≠ 0 := fun hz => X_ne_zero (R := K) (congrArg Subtype.val hz)
+  have hne0 : Module.finrank (ResidueField ↥(Stacks.PowerSeries.constantCoeffInBase k K))
+      (CotangentSpace ↥(Stacks.PowerSeries.constantCoeffInBase k K)) ≠ 0 := fun h => by
+    have hXne : Stacks.PowerSeries.genX k K ≠ 0 := fun hz => X_ne_zero (R := K) (congrArg Subtype.val hz)
     obtain ⟨y, hy⟩ := (finrank_cotangentSpace_eq_zero_iff.mp h).mul_inv_cancel hXne
-    exact (isUnit_iff_constantCoeff_ne_zero _).mp (.of_mul_eq_one y hy) (by simp)
+    exact (Stacks.PowerSeries.isUnit_iff_constantCoeff_ne_zero _).mp (.of_mul_eq_one y hy) (by simp)
   omega
 
 /-- The Noetherian ring `{f ∈ K⟦s⟧ : f(0) ∈ k}` carries a nodal quadratic relation, when `1, α`
 spans `K` over `k`, `α ∉ k`, and `α² = a₁ + a₂α` with nonzero discriminant `a₂² + 4a₁`. -/
-theorem hasNodalQuadraticRelation_constantCoeffInBase
-    [IsNoetherianRing ↥(constantCoeffInBase k K)]
+theorem _root_.Stacks.PowerSeries.hasNodalQuadraticRelation_constantCoeffInBase
+    [IsNoetherianRing ↥(Stacks.PowerSeries.constantCoeffInBase k K)]
     {alpha : K} {a₁ a₂ : k}
     (hspan : ∀ x : K, ∃ p q : k, x = algebraMap k K p + algebraMap k K q * alpha)
     (hnot : alpha ∉ Set.range (algebraMap k K))
     (halpha : alpha ^ 2 = algebraMap k K a₁ + algebraMap k K a₂ * alpha)
     (hdisc : a₂ ^ 2 + 4 * a₁ ≠ 0) :
-    Stacks.Curves.HasNodalQuadraticRelation ↥(constantCoeffInBase k K) := by
+    Stacks.Curves.HasNodalQuadraticRelation ↥(Stacks.PowerSeries.constantCoeffInBase k K) := by
   refine (Stacks.Curves.hasNodalQuadraticRelation_iff_exists_generating_pair _).mpr
-    ⟨genX k K, genY k alpha, baseC k K (-a₁), baseC k K (-a₂), 1,
-      genX_mem_maximalIdeal, genY_mem_maximalIdeal _, span_pair_eq_maximalIdeal hspan,
-      finrank_cotangentSpace_eq_two hspan hnot, ?_, ?_⟩
-  · have hcomb : (4 : ↥(constantCoeffInBase k K)) * baseC k K (-a₁) * 1 -
-        baseC k K (-a₂) ^ 2 = baseC k K (4 * (-a₁) * 1 - (-a₂) ^ 2) := by
+    ⟨Stacks.PowerSeries.genX k K, Stacks.PowerSeries.genY k alpha, Stacks.PowerSeries.baseC k K (-a₁), Stacks.PowerSeries.baseC k K (-a₂), 1,
+      Stacks.PowerSeries.genX_mem_maximalIdeal, Stacks.PowerSeries.genY_mem_maximalIdeal _, Stacks.PowerSeries.span_pair_eq_maximalIdeal hspan,
+      Stacks.PowerSeries.finrank_cotangentSpace_eq_two hspan hnot, ?_, ?_⟩
+  · have hcomb : (4 : ↥(Stacks.PowerSeries.constantCoeffInBase k K)) * Stacks.PowerSeries.baseC k K (-a₁) * 1 -
+        Stacks.PowerSeries.baseC k K (-a₂) ^ 2 = Stacks.PowerSeries.baseC k K (4 * (-a₁) * 1 - (-a₂) ^ 2) := by
       rw [map_sub, map_mul, map_mul, map_pow, map_one, map_ofNat]
-    rw [hcomb, Ne, residue_eq_zero_iff, mem_maximalIdeal_iff, coe_baseC, constantCoeff_C]
+    rw [hcomb, Ne, residue_eq_zero_iff, Stacks.PowerSeries.mem_maximalIdeal_iff, Stacks.PowerSeries.coe_baseC, constantCoeff_C]
     exact fun h => hdisc
       (by linear_combination -(algebraMap k K).injective (h.trans (map_zero _).symm))
-  · have hzero : baseC k K (-a₁) * genX k K ^ 2 +
-        baseC k K (-a₂) * genX k K * genY k alpha +
-        (1 : ↥(constantCoeffInBase k K)) * genY k alpha ^ 2 = 0 := by
+  · have hzero : Stacks.PowerSeries.baseC k K (-a₁) * Stacks.PowerSeries.genX k K ^ 2 +
+        Stacks.PowerSeries.baseC k K (-a₂) * Stacks.PowerSeries.genX k K * Stacks.PowerSeries.genY k alpha +
+        (1 : ↥(Stacks.PowerSeries.constantCoeffInBase k K)) * Stacks.PowerSeries.genY k alpha ^ 2 = 0 := by
       refine Subtype.ext ?_
       have h := congrArg (C (R := K)) halpha
       simp only [map_add, map_mul, map_pow] at h
       push_cast
-      simp only [Subring.coe_neg, coe_baseC, coe_genX, coe_genY, map_neg]
+      simp only [Subring.coe_neg, Stacks.PowerSeries.coe_baseC, Stacks.PowerSeries.coe_genX, Stacks.PowerSeries.coe_genY, map_neg]
       linear_combination (X : PowerSeries K) ^ 2 * h
     exact Set.mem_of_eq_of_mem hzero (Ideal.zero_mem _)
 

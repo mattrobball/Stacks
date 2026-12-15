@@ -47,9 +47,10 @@ and `C` is topologically of finite type over `A`. That is part (4) of **Stacks 0
 * [Stacks Project, Tag 0ANT](https://stacks.math.columbia.edu/tag/0ANT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -93,3 +94,4 @@ first arrow. Part (4) closes by observing that questions (1) and (2) are then in
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

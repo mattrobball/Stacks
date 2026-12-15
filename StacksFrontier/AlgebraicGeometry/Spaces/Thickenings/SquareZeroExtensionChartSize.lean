@@ -25,15 +25,17 @@ charts over `U`, in particular that of the relation `R`.
 * [Stacks Project, Tag 04T7](https://stacks.math.columbia.edu/tag/04T7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space.SquareZeroExtension
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
 
 /-- The chart thickening `W'` has the underlying space of `W`: the inclusion `W ⟶ W'` is a
@@ -50,7 +52,7 @@ theorem isHomeomorph_chartImmersion (W : SmallEtale B S hS X.obj) :
 theorem contains_chartThickening_of_hom {U W : SmallEtale B S hS X.obj} (g : W ⟶ U)
     (hU : B.Contains (chartThickening B S hS E U)) :
     B.Contains (chartThickening B S hS E W) := by
-  have : Etale (chartThickeningMap B S hS E g) := etale_chartThickeningMap B S hS E g
+  have : AlgebraicGeometry.Etale (chartThickeningMap B S hS E g) := etale_chartThickeningMap B S hS E g
   have hle := Scheme.size_le_max_of_locallyOfFiniteType_of_isHomeomorph
     (U := chartScheme W) (chartThickeningMap B S hS E g)
     ((isHomeomorph_chartImmersion E W).homeomorph _).symm
@@ -60,3 +62,4 @@ theorem contains_chartThickening_of_hom {U W : SmallEtale B S hS X.obj} (g : W �
 end AlgebraicGeometry.Space.SquareZeroExtension
 
 end
+end Stacks

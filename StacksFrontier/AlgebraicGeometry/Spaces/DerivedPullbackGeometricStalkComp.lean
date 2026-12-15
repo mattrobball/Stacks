@@ -33,6 +33,7 @@ statements are kept small: heavy terms enter the chase through the types of sepa
 lemmas, and the naturality step is stated as the type of the generic lemma it instantiates.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_smallEtaleRingedToposHomComp
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
@@ -40,7 +41,7 @@ attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_ad
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -48,11 +49,12 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 
 variable {B S hS} in
@@ -812,7 +814,7 @@ theorem derivedPullbackGeometricStalkMap_comp (g₁ : X'' ⟶ X') (g₂ : X' ⟶
             ((derivedPullbackGeometricStalkMap g₂ (geometricPointMap g₁.hom x)).app K) ≫
           (derivedPullbackGeometricStalkMap g₁ x).app
             ((smallEtaleDerivedModulePullback B S hS g₂).obj K) :=
-  (Functor.leftDerived_ext_comp_inv_app (W := smallEtaleModuleQuasiIso B S hS X)
+  (CategoryTheory.Functor.leftDerived_ext_comp_inv_app (W := smallEtaleModuleQuasiIso B S hS X)
     (derivedPullbackGeometricStalkCounit (g₁ ≫ g₂) x) (derivedPullbackGeometricStalkMap (g₁ ≫ g₂) x)
         (eqToHom (congrArg (fun φ => (geometricDerivedStalk B S hS
                 (geometricPointMap g₂.hom (geometricPointMap g₁.hom x))) ⋙
@@ -837,3 +839,5 @@ theorem derivedPullbackGeometricStalkMap_comp (g₁ : X'' ⟶ X') (g₂ : X' ⟶
       (congrArg (· ≫ _) (eqToHom_app _ K)))
 
 end AlgebraicGeometry.Space
+end
+end Stacks

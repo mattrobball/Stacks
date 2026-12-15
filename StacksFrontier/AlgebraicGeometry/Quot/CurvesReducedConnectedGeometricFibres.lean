@@ -71,19 +71,21 @@ registered here.
 * [Stacks Project, Tag 06LR](https://stacks.math.columbia.edu/tag/06LR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The fibre of a cartesian square.** For a cartesian square of algebraic spaces with
 `f' : X' ⟶ Y'` the base change of `f : X ⟶ Y` along `g : Y' ⟶ Y`, the fibre of `f'` over a
@@ -95,7 +97,7 @@ theorem nonempty_fibreOverFieldValuedPoint_iso_of_isPullback {X X' Y Y' : Algebr
       fibreOverFieldValuedPoint B S hS f.hom (p.map B S hS Y'.obj g.hom)) := by
   have hf' : f'.hom = h.isoPullback.hom.hom ≫ (pullback.snd f g).hom :=
     (congrArg (fun k => k.hom) h.isoPullback_hom_snd).symm
-  let e : X'.obj ≅ (pullback f g).obj :=
+  let e : X'.obj ≅ (Limits.pullback f g).obj :=
     { hom := h.isoPullback.hom.hom
       inv := h.isoPullback.inv.hom
       hom_inv_id := congrArg (fun k => k.hom) h.isoPullback.hom_inv_id
@@ -110,12 +112,12 @@ theorem exists_dominates_isAlgClosed (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (p : FieldValuedPoint B S hS F) :
     ∃ q : FieldValuedPoint B S hS F, IsAlgClosed q.carrier ∧
       FieldValuedPoint.Dominates B S hS F q p := by
-  have hkbar : B.Contains (Spec (.of (AlgebraicClosure p.carrier))) :=
+  have hkbar : B.Contains (AlgebraicGeometry.Spec (.of (AlgebraicClosure p.carrier))) :=
     Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit p.contained
       ((Algebra.IsAlgebraic.cardinalMk_le_max p.carrier (AlgebraicClosure p.carrier)).trans_eq
         (max_comm _ _))
-  let φ : Spec (.of (AlgebraicClosure p.carrier)) ⟶ Spec (.of p.carrier) :=
-    Spec.map (CommRingCat.ofHom (algebraMap p.carrier (AlgebraicClosure p.carrier)))
+  let φ : AlgebraicGeometry.Spec (.of (AlgebraicClosure p.carrier)) ⟶ AlgebraicGeometry.Spec (.of p.carrier) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap p.carrier (AlgebraicClosure p.carrier)))
   let m : (Over.mk (⟨φ ≫ p.toBase⟩ : B.obj hkbar ⟶ B.obj hS) : BigFppfOver B S hS) ⟶
       p.siteObject := Over.homMk (⟨φ⟩ : B.obj hkbar ⟶ B.obj p.contained) (by ext; rfl)
   exact ⟨{ carrier := AlgebraicClosure p.carrier
@@ -132,9 +134,9 @@ representable presheaf of the fibre product of schemes, and none of these steps 
 space of points. -/
 theorem connectedPoints_fibreOverFieldValuedPoint_yoneda_map_iff {T W : BigFppfOver B S hS}
     (g : T ⟶ W) (q : FieldValuedPoint B S hS (yoneda.obj W)) :
-    ConnectedPoints B (Spec (.of q.carrier)) q.contained
+    ConnectedPoints B (AlgebraicGeometry.Spec (.of q.carrier)) q.contained
         (fibreOverFieldValuedPoint B S hS (yoneda.map g) q) ↔
-      ConnectedSpace ↥(pullback ((BigFppfOver.toScheme B S hS).map g)
+      ConnectedSpace ↥(Limits.pullback ((BigFppfOver.toScheme B S hS).map g)
         ((BigFppfOver.toScheme B S hS).map q.value)) := by
   have hσ : yonedaEquiv.symm q.value = yoneda.map q.value :=
     yonedaEquiv.symm_apply_eq.mpr (yonedaEquiv_yoneda_map _).symm
@@ -143,11 +145,11 @@ theorem connectedPoints_fibreOverFieldValuedPoint_yoneda_map_iff {T W : BigFppfO
     rw [hσ]
     exact (IsPullback.of_hasPullback g q.value).map yoneda
   have hsch := (IsPullback.of_hasPullback g q.value).map (BigFppfOver.toScheme B S hS)
-  let h : points B (Spec (.of q.carrier)) q.contained
+  let h : points B (AlgebraicGeometry.Spec (.of q.carrier)) q.contained
         (fibreOverFieldValuedPoint B S hS (yoneda.map g) q) ≃ₜ
-      ↥(pullback ((BigFppfOver.toScheme B S hS).map g)
+      ↥(Limits.pullback ((BigFppfOver.toScheme B S hS).map g)
         ((BigFppfOver.toScheme B S hS).map q.value)) :=
-    (relocalizedPointsHomeo B (Spec (.of q.carrier)) S q.contained hS q.siteObject.hom
+    (relocalizedPointsHomeo B (AlgebraicGeometry.Spec (.of q.carrier)) S q.contained hS q.siteObject.hom
         (fiberOverField B S hS (yoneda.map g) q)
         (fiberOverField_isAlgebraicSpace B S hS (isAlgebraicSpace_yoneda B S hS T)
           (isAlgebraicSpace_yoneda B S hS W) (yoneda.map g) q)).trans
@@ -167,11 +169,11 @@ dimension `1` (Stacks 06LR (2)), that is, the fibres have dimension `1` at each 
 points. -/
 def IsGrcDimOneFamily : ObjectProperty (CurveFamily B hZ) := fun X =>
   (∀ y : Space.GeometricPoint B integerBase hZ (schemeSpace X.base).obj,
-      Space.HasEtaleLocalProperty B (Spec (.of y.val.carrier)) y.val.contained
+      Space.HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of y.val.carrier)) y.val.contained
         (Space.fibreOverFieldValuedPoint B integerBase hZ X.toBase.hom y.val)
-        (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T)) ∧
+        (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T)) ∧
     (∀ y : Space.GeometricPoint B integerBase hZ (schemeSpace X.base).obj,
-      Space.ConnectedPoints B (Spec (.of y.val.carrier)) y.val.contained
+      Space.ConnectedPoints B (AlgebraicGeometry.Spec (.of y.val.carrier)) y.val.contained
         (Space.fibreOverFieldValuedPoint B integerBase hZ X.toBase.hom y.val)) ∧
     Space.HasRelativeDimension 1 B integerBase hZ X.toBase.hom
 
@@ -184,9 +186,9 @@ geometric reducedness. -/
 theorem isGeometricallyReducedFamily_iff_forall_geometricPoint (X : CurveFamily B hZ) :
     IsGeometricallyReducedFamily B hZ X ↔
       ∀ y : Space.GeometricPoint B integerBase hZ (schemeSpace X.base).obj,
-        Space.HasEtaleLocalProperty B (Spec (.of y.val.carrier)) y.val.contained
+        Space.HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of y.val.carrier)) y.val.contained
           (Space.fibreOverFieldValuedPoint B integerBase hZ X.toBase.hom y.val)
-          (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T) := by
+          (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T) := by
   refine ⟨fun h y => (Space.isGeometricallyReducedFibreAt_iff_forall_isReduced B integerBase hZ
     X.toBase.hom X.total.property (schemeSpace X.base).property _).mp (h _) y.val rfl,
     fun h x => ?_⟩
@@ -220,10 +222,10 @@ theorem isGrcDimOneFamily_of_hom {F G : CurveFamily B hZ} (a : F ⟶ G)
   obtain ⟨hred, hconn, hdim⟩ := hG
   refine ⟨fun y => ?_, fun y => ?_, fun x => ?_⟩
   · obtain ⟨e⟩ := nonempty_fibreOverFieldValuedPoint_iso_of_hom a y.val
-    exact Space.hasEtaleLocalProperty_of_iso B (Spec (.of y.val.carrier)) y.val.contained _ e.symm
+    exact Space.hasEtaleLocalProperty_of_iso B (AlgebraicGeometry.Spec (.of y.val.carrier)) y.val.contained _ e.symm
       (hred (Space.geometricPointMap (schemeSpaceMap a.baseMap).hom y))
   · obtain ⟨e⟩ := nonempty_fibreOverFieldValuedPoint_iso_of_hom a y.val
-    exact Space.connectedSpace_of_presheafIso B (Spec (.of y.val.carrier)) y.val.contained e.symm
+    exact Space.connectedSpace_of_presheafIso B (AlgebraicGeometry.Spec (.of y.val.carrier)) y.val.contained e.symm
       (hconn (Space.geometricPointMap (schemeSpaceMap a.baseMap).hom y))
   · exact (CurveFamily.hasRelativeDimensionAt_iff_hom B hZ a _ x).mpr (hdim _)
 
@@ -232,7 +234,7 @@ geometric fibres are reduced and connected (Stacks 0E0S). -/
 theorem bijective_algebraMap_fibre_of_isGrcDimOneFamily {X : CurveFamily B hZ}
     (hX : IsGrcDimOneFamily B hZ X)
     (p : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj) :
-    Function.Bijective (algebraMap p.carrier (Space.globalFunctions B (Spec (.of p.carrier))
+    Function.Bijective (algebraMap p.carrier (Space.globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier))
       p.contained (Space.fibreOverFieldValuedPoint B integerBase hZ X.toBase.hom p))) :=
   X.bijective_algebraMap_fibre_of_geometricFibres hX.1 hX.2.1 p
 
@@ -242,8 +244,8 @@ end CurveFamily
 
 section OverField
 
-variable {k : Type u} [Field k] (hk : B.Contains (Spec (.of k))) (X : Over (Spec (.of k)))
-  [IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1)
+variable {k : Type u} [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (X : Over (AlgebraicGeometry.Spec (.of k)))
+  [AlgebraicGeometry.IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1)
 
 /-- **Geometric connectedness is read on one geometric fibre.** For a proper scheme `X` of
 dimension at most one over a field `k` and a geometric point `ȳ : Spec K ⟶ Spec k` of the base
@@ -255,19 +257,19 @@ the algebraically closed field `K` is geometrically connected exactly when it is
 theorem connectedPoints_fibre_curveFamilyOfScheme_iff
     (y : Space.GeometricPoint B integerBase hZ
       (schemeSpace (curveFamilyOfScheme X B hZ hk hdim).base).obj) :
-    Space.ConnectedPoints B (Spec (.of y.val.carrier)) y.val.contained
+    Space.ConnectedPoints B (AlgebraicGeometry.Spec (.of y.val.carrier)) y.val.contained
         (Space.fibreOverFieldValuedPoint B integerBase hZ
           (curveFamilyOfScheme X B hZ hk hdim).toBase.hom y.val) ↔
-      GeometricallyConnected X.hom := by
+      AlgebraicGeometry.GeometricallyConnected X.hom := by
   have : IsAlgClosed y.val.carrier := y.property
   refine (Space.connectedPoints_fibreOverFieldValuedPoint_yoneda_map_iff _ y.val).trans ?_
-  obtain ⟨φ, hφ⟩ := Spec.map_surjective
+  obtain ⟨φ, hφ⟩ := AlgebraicGeometry.Spec.map_surjective
     ((BigFppfOver.toScheme B integerBase hZ).map y.val.value :
-      Spec (.of y.val.carrier) ⟶ Spec (.of k))
+      AlgebraicGeometry.Spec (.of y.val.carrier) ⟶ AlgebraicGeometry.Spec (.of k))
   let : Algebra k y.val.carrier := φ.hom.toAlgebra
   have hφ' : (BigFppfOver.toScheme B integerBase hZ).map y.val.value =
-      Spec.map (CommRingCat.ofHom (algebraMap k y.val.carrier)) := hφ.symm
-  change ConnectedSpace ↥(pullback X.hom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k y.val.carrier)) := hφ.symm
+  change ConnectedSpace ↥(Limits.pullback X.hom
     ((BigFppfOver.toScheme B integerBase hZ).map y.val.value)) ↔ _
   rw [hφ', geometricallyConnected_iff_baseChange_fieldExtension k y.val.carrier X.hom,
     geometricallyConnected_iff_connectedSpace y.val.carrier]
@@ -286,20 +288,20 @@ connected scheme over `k` has `k = H⁰(X, 𝒪_X)` (Stacks 0FD2), so being of d
 equidimensional. -/
 theorem isGrcDimOneFamily_curveFamilyOfScheme_iff :
     IsGrcDimOneFamily B hZ (curveFamilyOfScheme X B hZ hk hdim) ↔
-      IsGeometricallyReducedOver X.hom ∧ GeometricallyConnected X.hom ∧
+      IsGeometricallyReducedOver X.hom ∧ AlgebraicGeometry.GeometricallyConnected X.hom ∧
         topologicalKrullDim X.left = 1 := by
   have hX : B.Contains X.left :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact X.hom hk
   -- a geometric point of the base, over an algebraic closure of `k`
   let p₀ : Space.FieldValuedPoint B integerBase hZ
       (schemeSpace (curveFamilyOfScheme X B hZ hk hdim).base).obj :=
-    ⟨k, hk, specULiftZIsTerminal.from _, 𝟙 _⟩
+    ⟨k, hk, AlgebraicGeometry.specULiftZIsTerminal.from _, 𝟙 _⟩
   obtain ⟨q₀, hq₀, -⟩ := Space.exists_dominates_isAlgClosed _ p₀
   have hconn : (∀ y : Space.GeometricPoint B integerBase hZ
       (schemeSpace (curveFamilyOfScheme X B hZ hk hdim).base).obj,
-      Space.ConnectedPoints B (Spec (.of y.val.carrier)) y.val.contained
+      Space.ConnectedPoints B (AlgebraicGeometry.Spec (.of y.val.carrier)) y.val.contained
         (Space.fibreOverFieldValuedPoint B integerBase hZ
-          (curveFamilyOfScheme X B hZ hk hdim).toBase.hom y.val)) ↔ GeometricallyConnected X.hom :=
+          (curveFamilyOfScheme X B hZ hk hdim).toBase.hom y.val)) ↔ AlgebraicGeometry.GeometricallyConnected X.hom :=
     ⟨fun h => (connectedPoints_fibre_curveFamilyOfScheme_iff hk X hdim ⟨q₀, hq₀⟩).mp
       (h ⟨q₀, hq₀⟩), fun h y => (connectedPoints_fibre_curveFamilyOfScheme_iff hk X hdim y).mpr h⟩
   have hred := (isGeometricallyReducedFamily_iff_forall_geometricPoint
@@ -310,15 +312,15 @@ theorem isGrcDimOneFamily_curveFamilyOfScheme_iff :
           (curveFamilyOfScheme X B hZ hk hdim).toBase.hom ↔
         TopologicalSpace.Equidimensional X.left ∧ topologicalKrullDim X.left = (1 : ℕ)) :=
     fun hne => hasRelativeDimension_schemeSpaceMap_iff_equidimensional B hZ 1
-      (integerSiteMap B hZ hX hk X.hom) k rfl (inferInstanceAs (LocallyOfFiniteType X.hom)) hne
+      (integerSiteMap B hZ hX hk X.hom) k rfl (inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType X.hom)) hne
   unfold IsGrcDimOneFamily
   rw [hred, hconn]
   refine and_congr_right fun hr => and_congr_right fun hc => ?_
   have : ConnectedSpace X.left :=
-    GeometricallyConnected.connectedSpace_of_subsingleton (f := X.hom)
-  have : GeometricallyReduced X.hom :=
+    AlgebraicGeometry.GeometricallyConnected.connectedSpace_of_subsingleton (f := X.hom)
+  have : AlgebraicGeometry.GeometricallyReduced X.hom :=
     (geometricallyReduced_iff_forall_isGeometricallyReducedAt X.hom).mpr hr
-  have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) :=
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) :=
     (isIso_globalSections_iff_geometricallyConnected k X.hom).mpr hc
   rw [hreldim inferInstance]
   exact ⟨fun hd => by exact_mod_cast hd.2, fun hd =>
@@ -332,9 +334,10 @@ geometric fibres are reduced, connected and of dimension `1`, as a category fibr
 over the big fppf site of `Spec(ℤ)` (Stacks 0E0E): the condition is inherited along morphisms of
 families. -/
 def curvesGrcDimOne :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
   curvesSubstack B hZ (IsGrcDimOneFamily B hZ) CurveFamily.isGrcDimOneFamily_of_hom
 
 end AlgebraicGeometry
 
 end
+end Stacks

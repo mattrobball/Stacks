@@ -60,7 +60,7 @@ complexes, so that the statement applies to any chosen representatives instead o
 
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace ExtensionByZeroModules
+open CategoryTheory TopologicalSpace _root_.Stacks.ExtensionByZeroModules
 
 universe u
 

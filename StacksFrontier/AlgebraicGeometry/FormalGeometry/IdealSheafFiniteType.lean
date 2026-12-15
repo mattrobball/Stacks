@@ -49,7 +49,7 @@ open CategoryTheory Opposite
 open AlgebraicGeometry
 open scoped AlgebraicGeometry
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -103,7 +103,7 @@ public lemma affineIdealFG {X : Scheme.{u}} (I : X.IdealSheafData)
     [(idealModule I).IsFiniteType] (U : X.affineOpens) :
     (I.ideal U).FG := by
   have hfinite : Module.Finite Γ(X, U) Γ(idealModule I, U.val) :=
-    moduleFinite_sections_on_affine (idealModule I) U.val U.property
+    AlgebraicGeometry.moduleFinite_sections_on_affine (idealModule I) U.val U.property
   have hsub := idealModule_obj_affine I U
   let e : Γ(idealModule I, U.val) →ₗ[Γ(X, U)] I.ideal U :=
     { toFun := fun x => ⟨x.val, by rw [← hsub]; exact x.property⟩

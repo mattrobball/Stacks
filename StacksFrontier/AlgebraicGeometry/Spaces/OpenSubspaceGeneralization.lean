@@ -20,17 +20,19 @@ Let `X` be an algebraic space over `S` and `Z ⊆ X` an open subspace. If a sche
 * `AlgebraicGeometry.Space.exists_factor_openSubspace_of_specializes`: the statement above.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The points of a scheme-valued point landing in an open subspace form an open set.** Let
 `Z ⊆ X` be an open subspace and `s : T ⟶ X` a scheme-valued point sending the point of a
@@ -92,3 +94,4 @@ theorem exists_factor_openSubspace_of_specializes
 end AlgebraicGeometry.Space
 
 end
+end Stacks

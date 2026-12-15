@@ -51,17 +51,17 @@ end Character
 
 attribute [local instance] Sheaf.monoidalCategory isMonoidal_W_etaleModules
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   (Λ : Type) [CommRing Λ] [Finite Λ]
-  {χ₁ χ₂ χ : EtaleFundamentalGroup X.obj x →* Λˣ}
-  (h₁ : IsOpen (χ₁.ker : Set (EtaleFundamentalGroup X.obj x)))
-  (h₂ : IsOpen (χ₂.ker : Set (EtaleFundamentalGroup X.obj x)))
-  (h : IsOpen (χ.ker : Set (EtaleFundamentalGroup X.obj x)))
+  {χ₁ χ₂ χ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* Λˣ}
+  (h₁ : IsOpen (χ₁.ker : Set (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)))
+  (h₂ : IsOpen (χ₂.ker : Set (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)))
+  (h : IsOpen (χ.ker : Set (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)))
 
 omit [Finite Λ] in
 include h₁ h₂ h in
 /-- The multiplication is equivariant from `Λ_{χ₁} × Λ_{χ₂}` to `Λ_{χ₁χ₂}`. -/
-theorem characterMulBilinear_equivariant (hχ : χ = χ₁ * χ₂) (g : EtaleFundamentalGroup X.obj x)
+theorem characterMulBilinear_equivariant (hχ : χ = χ₁ * χ₂) (g : AlgebraicGeometry.EtaleFundamentalGroup X.obj x)
     (a : (characterContinuousModule Λ χ₁ h₁).obj.obj.obj.V)
     (b : (characterContinuousModule Λ χ₂ h₂).obj.obj.obj.V) :
     characterMulBilinear Λ (((characterContinuousModule Λ χ₁ h₁).obj.obj.obj.ρ g).asHom.hom a)
@@ -104,15 +104,15 @@ attribute [local instance] Sheaf.monoidalCategory isMonoidal_W_etaleModules
 
 variable (k : Type u) [Field k] [Fintype k] (A : Type u) [CommRing A] [Algebra k A] (g₁ g₂ : A)
   [ConnectedSpace (Spec (.of A))] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u}) (hX : schemeSizeBelow B.cutoff (Spec (.of A)))
+  (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of A)))
 
 /-- **`L_ψ(g₁) ⊗ L_ψ(g₂) ≅ L_ψ(g₁ + g₂)`** for the Artin–Schreier sheaves with coefficients in the
 finite ring `Λ`, for any choices of points of the fibres of the three Artin–Schreier covers: the
 character of `g₁ + g₂` is the product of those of `g₁` and `g₂`. -/
-def artinSchreierLevelSheafTensorIso (x : GeometricPoint (Spec (.of A)))
-    (p₁ : (finiteEtaleFiberFunctor x).obj (cover k A g₁))
-    (p₂ : (finiteEtaleFiberFunctor x).obj (cover k A g₂))
-    (p₁₂ : (finiteEtaleFiberFunctor x).obj (cover k A (g₁ + g₂))) :
+def artinSchreierLevelSheafTensorIso (x : AlgebraicGeometry.GeometricPoint (Spec (.of A)))
+    (p₁ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g₁))
+    (p₂ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g₂))
+    (p₁₂ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A (g₁ + g₂))) :
     artinSchreierLevelSheaf k A g₁ Λ ψ B hX x p₁ ⊗ artinSchreierLevelSheaf k A g₂ Λ ψ B hX x p₂ ≅
       artinSchreierLevelSheaf k A (g₁ + g₂) Λ ψ B hX x p₁₂ :=
   lisseEtaleSheafCharacterTensorIso B (specObject A B hX) x Λ

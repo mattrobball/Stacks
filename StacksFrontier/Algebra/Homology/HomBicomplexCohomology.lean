@@ -67,13 +67,15 @@ universe of the `Hom` groups of the derived category. No universe is identified 
 * [Stacks, Tag 0136](https://stacks.math.columbia.edu/tag/0136)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 namespace HomBicomplex
 
@@ -116,7 +118,7 @@ def coyonedaHomologyAddEquivZExt [HasDerivedCategory C] (M F : C) (I : CochainCo
     {f : (CochainComplex.singleFunctor C 0).obj F ⟶ I}
     (hf : ExtByResolutions.IsInjectiveResolution f) (i : ℤ) :
     (((preadditiveCoyoneda.obj (op M)).mapHomologicalComplex
-        (ComplexShape.up ℤ)).obj I).homology i ≃+ Abelian.zExt M F i :=
+        (ComplexShape.up ℤ)).obj I).homology i ≃+ CategoryTheory.Abelian.zExt M F i :=
   (HomologicalComplex.homologyMapIso (homComplexSingleIso M I).symm
       i).addCommGroupIsoToAddEquiv.trans
     ((CochainComplex.HomComplex.homologyAddEquiv _ I i).trans
@@ -142,7 +144,7 @@ spectral sequence of [Stacks 07AA]. -/
 def rowHomologyAddEquivZExt [HasDerivedCategory C] (K I : CochainComplex C ℤ) (F : C)
     {f : (CochainComplex.singleFunctor C 0).obj F ⟶ I}
     (hf : ExtByResolutions.IsInjectiveResolution f) (p q : ℤ) :
-    ((homBicomplex K I).X p).homology q ≃+ Abelian.zExt (K.X (-p)) F q :=
+    ((homBicomplex K I).X p).homology q ≃+ CategoryTheory.Abelian.zExt (K.X (-p)) F q :=
   (HomologicalComplex.homologyMapIso (rowIso K I p) q).addCommGroupIsoToAddEquiv.trans
     (coyonedaHomologyAddEquivZExt (K.X (-p)) F I hf q)
 
@@ -204,7 +206,7 @@ hyper-Ext spectral sequence of [Stacks 07AA]. -/
 def homologyHomologyAddEquivZExt [HasDerivedCategory C] (K I : CochainComplex C ℤ) (F : C)
     {f : (CochainComplex.singleFunctor C 0).obj F ⟶ I}
     (hf : ExtByResolutions.IsInjectiveResolution f) (i j : ℤ) :
-    ((homBicomplex K I).homology j).homology i ≃+ Abelian.zExt (K.homology (-j)) F i :=
+    ((homBicomplex K I).homology j).homology i ≃+ CategoryTheory.Abelian.zExt (K.homology (-j)) F i :=
   (HomologicalComplex.homologyMapIso (homologyIsoRow K I hf.injective j)
       i).addCommGroupIsoToAddEquiv.trans
     (coyonedaHomologyAddEquivZExt (K.homology (-j)) F I hf i)
@@ -214,3 +216,4 @@ end HomBicomplex
 end CochainComplex
 
 end
+end Stacks

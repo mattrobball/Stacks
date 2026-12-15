@@ -37,6 +37,7 @@ of `f`; it is finitely generated over `k` and it is compatible with extending `K
   Bull. SMF 104 (1976), 1.3.1.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -457,3 +458,4 @@ theorem fieldOfDefinition_map [IsDomain (L ⊗[k] K₀)] (a : K →ₐ[k] L)
 end TensorProduct
 
 end
+end Stacks

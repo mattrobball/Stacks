@@ -41,11 +41,12 @@ is folded only at the end, through `…RelativeProjSituation.fibreToSpaceTwistMo
 * [Stacks Project, Tag 03M3](https://stacks.math.columbia.edu/tag/03M3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u m
 
-open CategoryTheory MonoidalCategory AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
 
@@ -335,3 +336,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

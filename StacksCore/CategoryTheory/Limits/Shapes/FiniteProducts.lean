@@ -18,26 +18,29 @@ remark after Stacks 012Z. Its graded-object and total-complex readings are
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 variable {C : Type*} [Category* C]
 
 /-- A family that is zero outside a finite set of indices has a coproduct when finite coproducts
 exist. -/
-theorem hasCoproduct_of_finite_not_isZero {J : Type*} [HasFiniteCoproducts C] (f : J → C)
-    (hf : {j | ¬ IsZero (f j)}.Finite) : HasCoproduct f :=
-  HasColimit.mk
-    { cocone := Cofan.mk (∐ fun j : hf.toFinset => f j) fun j =>
+theorem hasCoproduct_of_finite_not_isZero {J : Type*} [CategoryTheory.Limits.HasFiniteCoproducts C] (f : J → C)
+    (hf : {j | ¬ CategoryTheory.Limits.IsZero (f j)}.Finite) : CategoryTheory.Limits.HasCoproduct f :=
+  CategoryTheory.Limits.HasColimit.mk
+    { cocone := CategoryTheory.Limits.Cofan.mk (∐ fun j : hf.toFinset => f j) fun j =>
         open scoped Classical in
-        if h : IsZero (f j) then h.to_ _
-        else Sigma.ι (fun j : hf.toFinset => f j) ⟨j, hf.mem_toFinset.2 h⟩
-      isColimit := Cofan.IsColimit.mk _ (fun t => Sigma.desc fun j : hf.toFinset => t.inj j)
+        if h : CategoryTheory.Limits.IsZero (f j) then h.to_ _
+        else CategoryTheory.Limits.Sigma.ι (fun j : hf.toFinset => f j) ⟨j, hf.mem_toFinset.2 h⟩
+      isColimit := CategoryTheory.Limits.Cofan.IsColimit.mk _ (fun t => CategoryTheory.Limits.Sigma.desc fun j : hf.toFinset => t.inj j)
         (fun t j => by
-          by_cases h : IsZero (f j)
+          by_cases h : CategoryTheory.Limits.IsZero (f j)
           · exact h.eq_of_src _ _
           · simp [h])
-        (fun t m hm => Sigma.hom_ext (f := fun j : hf.toFinset => f j) _ _ fun j => by
-          have hj : ¬ IsZero (f j) := hf.mem_toFinset.1 j.property
+        (fun t m hm => CategoryTheory.Limits.Sigma.hom_ext (f := fun j : hf.toFinset => f j) _ _ fun j => by
+          have hj : ¬ CategoryTheory.Limits.IsZero (f j) := hf.mem_toFinset.1 j.property
           simpa [hj] using hm j) }
 
 end CategoryTheory.Limits
+end Stacks

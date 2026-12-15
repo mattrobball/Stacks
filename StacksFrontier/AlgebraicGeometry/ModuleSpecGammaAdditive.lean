@@ -21,6 +21,7 @@ those modules reaches it without gaining anything else: their import closures ra
 854 modules and all of them already have `Mathlib.AlgebraicGeometry.Modules.Tilde`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -28,12 +29,14 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Global sections of `𝒪_{Spec R}`-modules is an additive functor. -/
 public instance moduleSpecΓFunctor_additive (R : CommRingCat.{u}) :
-    (moduleSpecΓFunctor (R := R)).Additive where
+    (AlgebraicGeometry.moduleSpecΓFunctor (R := R)).Additive where
   map_add := rfl
 
 end AlgebraicGeometry
 
 end
+end Stacks

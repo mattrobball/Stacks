@@ -51,6 +51,7 @@ derived adjunction are formed; the model is introduced locally where a statement
 * [Stacks Project, Tag 0FPI](https://stacks.math.columbia.edu/tag/0FPI)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePushforward_openSubspaceHom
 attribute [local instance] AlgebraicGeometry.Space.additive_openSubspaceRestriction_hV
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -58,7 +59,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -75,6 +76,7 @@ theorem isIPowerTorsion_of_le {R : Type*} [CommRing R] {M : Type*} [AddCommGroup
 end IPowerTorsion
 
 namespace CochainComplex.DerivedExtensionScalars
+open scoped _root_.CochainComplex
 
 variable {R S : Type u} [CommRing R] [CommRing S]
 
@@ -108,10 +110,11 @@ theorem quasiIso_extendRestrictScalarsAdj_counit_of_isZero (f : R →+* S)
 end CochainComplex.DerivedExtensionScalars
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] additive_smallEtalePullbackModules additive_smallEtalePushforwardModules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The degree-zero comparison on modules supported on `|f⁻¹Z|` -/
 
@@ -138,7 +141,7 @@ theorem isIso_directImageFiberMap_of_supportOfSheaf_preimage (y : GeometricPoint
       (ObjectProperty.homMk Z.ι : (⟨Z.toFunctor, hZ.1⟩ : AlgebraicSpaces B S hS) ⟶ X) f :=
     IsPullback.of_map_of_faithful
       (F := ObjectProperty.ι (fun T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
-        IsAlgebraicSpace B S hS T)) (Subfunctor.isPullback_preimage f.hom Z)
+        IsAlgebraicSpace B S hS T)) (CategoryTheory.Subfunctor.isPullback_preimage f.hom Z)
   exact isIso_directImageFiberMap_of_supportOfSheaf B S hS f _ hZ.2 _ hP.2 _
     (isIntegralHom_of_isIso B S hS (Z.fromPreimage f.hom))
     (universallyInjective_of_isIso B S hS (Z.fromPreimage f.hom)) sq y M hM
@@ -272,9 +275,9 @@ theorem isIso_geometricDerivedStalk_map_Qh_map_ringedToposCounit (y : GeometricP
         (smallEtaleRingedToposHom B S hS f)).counit.app
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj J)))) := by
   rw [pullbackAdjPushforwardMapHomotopy_counit_app_quotient]
-  exact ((Stacks.sheafModuleFiberOfCommRing (etaleSitePoint B S hS Y.obj y Y.property)
-    (smallEtaleRingedTopos B S hS Y).O).isIso_mapDerivedCategory_map_Qh_map_quotient_map_iff
-      _).2
+  exact ((CategoryTheory.Functor.isIso_mapDerivedCategory_map_Qh_map_quotient_map_iff (Stacks.sheafModuleFiberOfCommRing (etaleSitePoint B S hS Y.obj y Y.property)
+    (smallEtaleRingedTopos B S hS Y).O)
+      _)).2
     (quasiIso_sheafModuleFiber_ringedToposCounit B S hS f y J hθ hc)
 
 attribute [local instance] isGrothendieckAbelian_ringedToposModules in
@@ -457,3 +460,4 @@ theorem supportedDerivedCounitIsIso_of_derivedPullbackStalkComparison
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -48,32 +48,34 @@ with finiteness of the set-theoretic fibres through
 * [Stacks Project, Tag 03X4](https://stacks.math.columbia.edu/tag/03X4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 036W.** Being an étale morphism of schemes is local on the source for
 the étale topology. -/
 @[stacks 036W]
 instance etale_isLocalAtSource :
-    MorphismProperty.IsLocalAtSource (@Etale.{u}) Scheme.etalePrecoverage := by
-  have : MorphismProperty.RespectsLeft (@Etale.{u}) (@Etale.{u}) :=
+    MorphismProperty.IsLocalAtSource (@AlgebraicGeometry.Etale.{u}) AlgebraicGeometry.Scheme.etalePrecoverage := by
+  have : MorphismProperty.RespectsLeft (@AlgebraicGeometry.Etale.{u}) (@AlgebraicGeometry.Etale.{u}) :=
     ⟨fun g hg f hf ↦ by
-      have : Etale g := hg
-      have : Etale f := hf
+      have : AlgebraicGeometry.Etale g := hg
+      have : AlgebraicGeometry.Etale f := hf
       exact inferInstance⟩
-  have : IsZariskiLocalAtSource (@Etale.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
-  have : IsZariskiLocalAtTarget (@Etale.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Etale.{u}) (Q := RingHom.Etale)
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.Etale.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @AlgebraicGeometry.Etale.{u}) (Q := RingHom.Etale)
   refine isLocalAtSource_etale_of_affine_descent _ fun g f hg hge hcomp ↦ ?_
-  have : Surjective g := hg
-  have : Etale g := hge
-  have : Etale (g ≫ f) := hcomp
+  have : AlgebraicGeometry.Surjective g := hg
+  have : AlgebraicGeometry.Etale g := hge
+  have : AlgebraicGeometry.Etale (g ≫ f) := hcomp
   exact Stacks.Etale.etale_of_comp_surjective_etale g f
 
 /-- **Stacks Project, Tag 03X4.** Being locally quasi-finite is local on the source for the
@@ -81,54 +83,55 @@ instance etale_isLocalAtSource :
 @[stacks 03X4]
 instance locallyQuasiFinite_isLocalAtSource_etale :
     MorphismProperty.IsLocalAtSource
-      ((@LocallyOfFiniteType.{u} ⊓ @LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
-      Scheme.etalePrecoverage := by
-  have : IsZariskiLocalAtSource (@LocallyOfFiniteType.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
-  have : IsZariskiLocalAtTarget (@LocallyOfFiniteType.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @LocallyOfFiniteType.{u})
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+      AlgebraicGeometry.Scheme.etalePrecoverage := by
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @AlgebraicGeometry.LocallyOfFiniteType.{u})
       (Q := RingHom.FiniteType)
-  have : IsZariskiLocalAtSource (@LocallyQuasiFinite.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.QuasiFinite)
-  have : IsZariskiLocalAtTarget (@LocallyQuasiFinite.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @LocallyQuasiFinite.{u})
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyQuasiFinite.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.QuasiFinite)
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyQuasiFinite.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @AlgebraicGeometry.LocallyQuasiFinite.{u})
       (Q := RingHom.QuasiFinite)
-  have : IsZariskiLocalAtSource
-      (@LocallyOfFiniteType.{u} ⊓ @LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}) :=
+  have : AlgebraicGeometry.IsZariskiLocalAtSource
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsLocalAtSource.inf _ _
-  have : IsZariskiLocalAtTarget
-      (@LocallyOfFiniteType.{u} ⊓ @LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}) :=
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsLocalAtTarget.inf _ _
   have : MorphismProperty.RespectsLeft
-      (@LocallyOfFiniteType.{u} ⊓ @LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u})
-      (@Etale.{u}) :=
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u}) :=
     ⟨fun g hg f hf ↦ by
-      have : Etale g := hg
+      have : AlgebraicGeometry.Etale g := hg
       exact ⟨MorphismProperty.comp_mem _ g f inferInstance hf.1,
         MorphismProperty.comp_mem _ g f inferInstance hf.2⟩⟩
   refine isLocalAtSource_etale_of_affine_descent _ ?_
   intro X' X Y _ _ _ g f hsurj hetale hcomp
-  have : Surjective g := hsurj
-  have : Etale g := hetale
-  have : LocallyOfFiniteType (g ≫ f) := hcomp.1
-  have : LocallyQuasiFinite (g ≫ f) := hcomp.2
-  have hfFT : LocallyOfFiniteType f :=
-    (HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType)).mpr
+  have : AlgebraicGeometry.Surjective g := hsurj
+  have : AlgebraicGeometry.Etale g := hetale
+  have : AlgebraicGeometry.LocallyOfFiniteType (g ≫ f) := hcomp.1
+  have : AlgebraicGeometry.LocallyQuasiFinite (g ≫ f) := hcomp.2
+  have hfFT : AlgebraicGeometry.LocallyOfFiniteType f :=
+    (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFiniteType)).mpr
       (RingHom.finiteType_of_comp_of_faithfullyFlat_of_finitePresentation
-        (HasRingHomProperty.appTop (P := @LocallyOfFiniteType) (g ≫ f) inferInstance)
-        ((Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp
+        (AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.LocallyOfFiniteType) (g ≫ f) inferInstance)
+        ((AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp
           ⟨inferInstance, inferInstance⟩)
-        ((HasRingHomProperty.appTop (P := @Etale) g inferInstance :
+        ((AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Etale) g inferInstance :
           g.appTop.hom.Etale).finitePresentation))
   have hfFibre (y : Y) : (f ⁻¹' {y}).Finite := by
     have hcompFibre :=
-      (locallyQuasiFinite_iff_finite_preimage_singleton (f := g ≫ f)).mp inferInstance y
+      (AlgebraicGeometry.locallyQuasiFinite_iff_finite_preimage_singleton (f := g ≫ f)).mp inferInstance y
     have himage := hcompFibre.image g
     have hsurjImage : g '' (g ⁻¹' (f ⁻¹' {y})) = f ⁻¹' {y} :=
       Set.image_preimage_eq (f ⁻¹' {y}) hsurj.surj
     rwa [show ((g ≫ f) ⁻¹' {y}) = g ⁻¹' (f ⁻¹' {y}) from rfl, hsurjImage] at himage
-  exact ⟨hfFT, (locallyQuasiFinite_iff_finite_preimage_singleton (f := f)).mpr hfFibre⟩
+  exact ⟨hfFT, (AlgebraicGeometry.locallyQuasiFinite_iff_finite_preimage_singleton (f := f)).mpr hfFibre⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

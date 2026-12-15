@@ -74,31 +74,33 @@ global-units functor, so its multiplication is the canonical multiplication of u
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits MonoidalCategory MonObj
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 022U.** The underlying scheme of the multiplicative group over the
 integers is the spectrum of the Laurent polynomial ring `ℤ[T, T⁻¹]`. -/
 @[stacks 022U "multiplicative_group_scheme_underlying_scheme", sga "3 I 4.3.2"]
-noncomputable abbrev multiplicativeGroup := Spec (.of (LaurentPolynomial ℤ))
+noncomputable abbrev multiplicativeGroup := AlgebraicGeometry.Spec (.of (LaurentPolynomial ℤ))
 
 /-- The canonical structure morphism from the multiplicative group scheme to `Spec ℤ`. -/
 @[stacks 022U "multiplicative_group_scheme_underlying_scheme"]
 noncomputable instance multiplicativeGroupCanonicallyOver :
-    multiplicativeGroup.CanonicallyOver (Spec (.of ℤ)) where
-  hom := Spec.map (CommRingCat.ofHom LaurentPolynomial.C)
+    multiplicativeGroup.CanonicallyOver (AlgebraicGeometry.Spec (.of ℤ)) where
+  hom := AlgebraicGeometry.Spec.map (CommRingCat.ofHom LaurentPolynomial.C)
 
 /-- A universe-polymorphic copy of the integral multiplicative group, used for base change. -/
-noncomputable abbrev multiplicativeGroupULift : Scheme.{u} :=
-  Spec (.of (LaurentPolynomial (ULift.{u} ℤ)))
+noncomputable abbrev multiplicativeGroupULift : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Spec (.of (LaurentPolynomial (ULift.{u} ℤ)))
 
 /-- The structure morphism of the lifted copy of the integral multiplicative group. -/
 noncomputable instance multiplicativeGroupULiftCanonicallyOver :
-    multiplicativeGroupULift.CanonicallyOver (Spec (.of (ULift.{u} ℤ))) where
-  hom := Spec.map (CommRingCat.ofHom LaurentPolynomial.C)
+    multiplicativeGroupULift.CanonicallyOver (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) where
+  hom := AlgebraicGeometry.Spec.map (CommRingCat.ofHom LaurentPolynomial.C)
 
 /-- The homomorphism on coordinate rings which sends the Laurent variable to the product of its
 images in the two tensor factors, that is, to `T ⊗ T`. -/
@@ -122,10 +124,10 @@ morphism induced by `T ↦ T ⊗ T` on coordinate rings, after the canonical ide
 fibre product with the spectrum of the tensor product. -/
 @[stacks 022U "multiplication"]
 noncomputable def multiplicativeGroupMultiplication :
-    pullback (multiplicativeGroup ↘ Spec (.of ℤ))
-      (multiplicativeGroup ↘ Spec (.of ℤ)) ⟶ multiplicativeGroup :=
-  (pullbackSpecIso ℤ (LaurentPolynomial ℤ) (LaurentPolynomial ℤ)).hom ≫
-    Spec.map (CommRingCat.ofHom multiplicativeGroupMultiplicationRingHom)
+    pullback (multiplicativeGroup ↘ AlgebraicGeometry.Spec (.of ℤ))
+      (multiplicativeGroup ↘ AlgebraicGeometry.Spec (.of ℤ)) ⟶ multiplicativeGroup :=
+  (AlgebraicGeometry.pullbackSpecIso ℤ (LaurentPolynomial ℤ) (LaurentPolynomial ℤ)).hom ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom multiplicativeGroupMultiplicationRingHom)
 
 /-- Homomorphisms from the universe-lifted infinite cyclic group into a commutative group are
 its elements. -/
@@ -144,7 +146,7 @@ noncomputable def unitsHomEquiv (H : Type u) [CommGroup H] :
 for the functor of units in global sections. -/
 @[ega "IV 20.2.8" "The bijection"]
 noncomputable def unitsOfGlobalSectionsCanonicalRepresentation :
-    (Scheme.Γ ⋙ forget₂ CommRingCat CommMonCat ⋙ CommMonCat.units ⋙
+    (AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat CommMonCat ⋙ CommMonCat.units ⋙
       forget CommGrpCat).RepresentableBy multiplicativeGroupULift := by
   let R : CommRingCat.{u} := CommRingCat.of (ULift.{u} ℤ)
   let G : CommGrpCat.{u} := CommGrpCat.of (Multiplicative (ULift.{u} ℤ))
@@ -166,17 +168,17 @@ noncomputable def unitsOfGlobalSectionsCanonicalRepresentation :
            exact congrArg (fun z : Additive (Multiplicative (ULift.{u} ℤ)) =>
              z.toMul.toAdd.down) (ofMul_mul x.toMul y.toMul) } :
         Additive (Multiplicative (ULift.{u} ℤ)) ≃+ ℤ))).toRingEquiv
-  let base : ((Scheme.Γ ⋙ forget₂ CommRingCat CommMonCat ⋙ CommMonCat.units ⋙
-      forget CommGrpCat).RepresentableBy (Scheme.Spec.obj (Opposite.op B))) := by
+  let base : ((AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat CommMonCat ⋙ CommMonCat.units ⋙
+      forget CommGrpCat).RepresentableBy (AlgebraicGeometry.Scheme.Spec.obj (Opposite.op B))) := by
     refine { homEquiv := ?_, homEquiv_comp := ?_ }
     · intro X
-      let S := (Scheme.Γ.rightOp.obj X).unop
+      let S := (AlgebraicGeometry.Scheme.Γ.rightOp.obj X).unop
       let H : Type u :=
         (CommMonCat.units.obj ((forget₂ CommRingCat CommMonCat).obj S) : Type u)
       let e := _root_.AlgebraicGeometry.ΓSpec.adjunction.homEquiv X (Opposite.op B)
       let eA : (B ⟶ S) ≃ (G ⟶ CommMonCat.units.obj
           ((forget₂ CommRingCat CommMonCat).obj S)) := A.homEquiv G S
-      change (X ⟶ Scheme.Spec.obj (Opposite.op B)) ≃ H
+      change (X ⟶ AlgebraicGeometry.Scheme.Spec.obj (Opposite.op B)) ≃ H
       exact
         { toFun := fun f =>
             let h := (e.symm f).unop
@@ -211,15 +213,15 @@ noncomputable def unitsOfGlobalSectionsCanonicalRepresentation :
             exact (unitsHomEquiv H).apply_symm_apply x }
     · intro X Y f g
       rfl
-  exact base.equivOfIsoObj (Scheme.Spec.mapIso (E.toCommRingCatIso.op))
+  exact base.equivOfIsoObj (AlgebraicGeometry.Scheme.Spec.mapIso (E.toCommRingCatIso.op))
 
 /-- **Stacks Project, Tag 022U.** The functor assigning to a scheme the units in its ring of
 global sections is represented by the multiplicative group scheme `Spec (ℤ[T, T⁻¹])`. -/
 @[stacks 022U "represents_units", ega "IV 20.2.8" "Morphisms V → Spec Z[T", sga "3 I 4.3.2"]
 theorem unitsOfGlobalSections_representableBy_multiplicativeGroup :
     Nonempty
-      ((Scheme.Γ ⋙ forget₂ CommRingCat CommMonCat ⋙ CommMonCat.units ⋙
-          forget CommGrpCat).RepresentableBy (multiplicativeGroupULift : Scheme.{u})) :=
+      ((AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat CommMonCat ⋙ CommMonCat.units ⋙
+          forget CommGrpCat).RepresentableBy (multiplicativeGroupULift : AlgebraicGeometry.Scheme.{u})) :=
   ⟨unitsOfGlobalSectionsCanonicalRepresentation⟩
 
 add_to_stacks 022U "group_scheme" LaurentPolynomial.instHopfAlgebra
@@ -261,46 +263,46 @@ private theorem multiplicativeGroupComul_eq_multiplicationRingHom :
 morphism induced by `T ↦ T ⊗ T` on Laurent polynomial coordinate rings. -/
 @[stacks 022U "group_scheme"]
 theorem multiplicativeGroupGrpObj_mul :
-    μ[multiplicativeGroup.asOver (Spec (.of ℤ))].left =
+    μ[multiplicativeGroup.asOver (AlgebraicGeometry.Spec (.of ℤ))].left =
       multiplicativeGroupMultiplication := by
   rw [AlgebraicGeometry.mul_spec_asOver_spec_left, multiplicativeGroupMultiplication]
   congr 1
-  exact congrArg (fun f : LaurentPolynomial ℤ →+* _ => Spec.map (CommRingCat.ofHom f))
+  exact congrArg (fun f : LaurentPolynomial ℤ →+* _ => AlgebraicGeometry.Spec.map (CommRingCat.ofHom f))
     multiplicativeGroupComul_eq_multiplicationRingHom
 
 /-- **Stacks Project, Tag 022U.** The multiplicative group over `S` is the base change of
 `Spec (ℤ[T, T⁻¹])` along the unique morphism from `S` to `Spec ℤ`. -/
 @[stacks 022U "base_change"]
-noncomputable abbrev multiplicativeGroupBaseChange (S : Scheme.{u}) : Scheme.{u} :=
-  pullback (multiplicativeGroupULift ↘ Spec (.of (ULift.{u} ℤ)))
-    (specULiftZIsTerminal.from S)
+noncomputable abbrev multiplicativeGroupBaseChange (S : AlgebraicGeometry.Scheme.{u}) : AlgebraicGeometry.Scheme.{u} :=
+  pullback (multiplicativeGroupULift ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+    (AlgebraicGeometry.specULiftZIsTerminal.from S)
 
 /-- The group-valued functor on `S`-schemes whose value is the group of units in the ring of
 global sections of the underlying scheme. -/
 @[sga "3 I 4.3.2"]
-noncomputable def globalUnits (S : Scheme.{u}) : (Over S)ᵒᵖ ⥤ GrpCat.{u} :=
-  (Over.forget S).op ⋙ Scheme.Γ ⋙ forget₂ CommRingCat CommMonCat ⋙ CommMonCat.units ⋙
+noncomputable def globalUnits (S : AlgebraicGeometry.Scheme.{u}) : (Over S)ᵒᵖ ⥤ GrpCat.{u} :=
+  (Over.forget S).op ⋙ AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat CommMonCat ⋙ CommMonCat.units ⋙
     forget₂ CommGrpCat GrpCat
 
 /-- The Laurent coordinate `T`, regarded as an invertible global section of the integral
 multiplicative group. -/
 noncomputable def multiplicativeCoordinate :
-    (Scheme.Γ.obj (Opposite.op (multiplicativeGroupULift : Scheme.{u})))ˣ :=
+    (AlgebraicGeometry.Scheme.Γ.obj (Opposite.op (multiplicativeGroupULift : AlgebraicGeometry.Scheme.{u})))ˣ :=
   ((LaurentPolynomial.isUnit_T (R := ULift.{u} ℤ) 1).map
-    (Scheme.ΓSpecIso (CommRingCat.of (LaurentPolynomial (ULift.{u} ℤ)))).inv.hom).unit
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (LaurentPolynomial (ULift.{u} ℤ)))).inv.hom).unit
 
 /-- The unit obtained by pulling the Laurent coordinate back along a point of the integral
 multiplicative group. -/
-noncomputable def multiplicativeGroupPointUnit {T : Scheme.{u}}
-    (g : T ⟶ multiplicativeGroupULift) : (Scheme.Γ.obj (Opposite.op T))ˣ :=
-  Units.map (Scheme.Γ.map g.op).hom multiplicativeCoordinate
+noncomputable def multiplicativeGroupPointUnit {T : AlgebraicGeometry.Scheme.{u}}
+    (g : T ⟶ multiplicativeGroupULift) : (AlgebraicGeometry.Scheme.Γ.obj (Opposite.op T))ˣ :=
+  Units.map (AlgebraicGeometry.Scheme.Γ.map g.op).hom multiplicativeCoordinate
 
 @[sga "3 I 4.3.2" "partial"]
-private theorem canonicalRepresentation_homEquiv_eq_coordinate {T : Scheme.{u}}
+private theorem canonicalRepresentation_homEquiv_eq_coordinate {T : AlgebraicGeometry.Scheme.{u}}
     (g : T ⟶ multiplicativeGroupULift) :
     unitsOfGlobalSectionsCanonicalRepresentation.homEquiv g =
       multiplicativeGroupPointUnit g := by
-  let F := Scheme.Γ ⋙ forget₂ CommRingCat CommMonCat ⋙ CommMonCat.units ⋙ forget CommGrpCat
+  let F := AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat CommMonCat ⋙ CommMonCat.units ⋙ forget CommGrpCat
   let h : F.RepresentableBy multiplicativeGroupULift :=
     unitsOfGlobalSectionsCanonicalRepresentation
   let coord : F.obj (Opposite.op multiplicativeGroupULift) := multiplicativeCoordinate
@@ -324,32 +326,32 @@ private theorem canonicalRepresentation_homEquiv_eq_coordinate {T : Scheme.{u}}
     let E := ((MonoidAlgebra.toAdditiveAlgEquiv (ULift.{u} ℤ) (ULift.{u} ℤ)
         (Multiplicative (ULift.{u} ℤ))).trans
       (AddMonoidAlgebra.domCongr (ULift.{u} ℤ) (ULift.{u} ℤ) d)).toRingEquiv
-    let iso := Scheme.Spec.mapIso (E.toCommRingCatIso.op)
-    let X : Scheme.{u} := Scheme.Spec.obj
+    let iso := AlgebraicGeometry.Scheme.Spec.mapIso (E.toCommRingCatIso.op)
+    let X : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Scheme.Spec.obj
       (Opposite.op (CommRingCat.of (AddMonoidAlgebra (ULift.{u} ℤ) ℤ)))
-    let S := (Scheme.Γ.rightOp.obj X).unop
+    let S := (AlgebraicGeometry.Scheme.Γ.rightOp.obj X).unop
     let H : Type u := (CommMonCat.units.obj ((forget₂ CommRingCat CommMonCat).obj S) : Type u)
     let e := AlgebraicGeometry.ΓSpec.adjunction.homEquiv X (Opposite.op B)
     let eA : (B ⟶ S) ≃ (G ⟶ CommMonCat.units.obj
         ((forget₂ CommRingCat CommMonCat).obj S)) := A.homEquiv G S
     let φ : B ⟶ S := (e.symm iso.hom).unop
     have hphi : (e.symm iso.hom).unop =
-        E.toCommRingCatIso.hom ≫ (Scheme.ΓSpecIso
+        E.toCommRingCatIso.hom ≫ (AlgebraicGeometry.Scheme.ΓSpecIso
           (CommRingCat.of (AddMonoidAlgebra (ULift.{u} ℤ) ℤ))).inv := by
       apply Quiver.Hom.op_inj
       apply e.injective
       change e (e.symm iso.hom) = _
       calc
         e (e.symm iso.hom) = iso.hom := e.apply_symm_apply _
-        _ = e ((E.toCommRingCatIso.hom ≫ (Scheme.ΓSpecIso
+        _ = e ((E.toCommRingCatIso.hom ≫ (AlgebraicGeometry.Scheme.ΓSpecIso
             (CommRingCat.of (AddMonoidAlgebra (ULift.{u} ℤ) ℤ))).inv).op) := by
-          change Spec.map E.toCommRingCatIso.hom =
-            (Spec (CommRingCat.of (AddMonoidAlgebra (ULift.{u} ℤ) ℤ))).toSpecΓ ≫
-              Spec.map (E.toCommRingCatIso.hom ≫
-              (Scheme.ΓSpecIso (CommRingCat.of (AddMonoidAlgebra (ULift.{u} ℤ) ℤ))).inv)
+          change AlgebraicGeometry.Spec.map E.toCommRingCatIso.hom =
+            (AlgebraicGeometry.Spec (CommRingCat.of (AddMonoidAlgebra (ULift.{u} ℤ) ℤ))).toSpecΓ ≫
+              AlgebraicGeometry.Spec.map (E.toCommRingCatIso.hom ≫
+              (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (AddMonoidAlgebra (ULift.{u} ℤ) ℤ))).inv)
           have hspec := (AlgebraicGeometry.SpecMap_ΓSpecIso_hom
             (CommRingCat.of (AddMonoidAlgebra (ULift.{u} ℤ) ℤ))).symm
-          rw [hspec, ← Spec.map_comp]
+          rw [hspec, ← AlgebraicGeometry.Spec.map_comp]
           simp [Category.assoc]
     let gen : Multiplicative (ULift.{u} ℤ) := Multiplicative.ofAdd (ULift.up 1)
     have hgen (φ : B ⟶ S) :
@@ -375,7 +377,7 @@ private theorem canonicalRepresentation_homEquiv_eq_coordinate {T : Scheme.{u}}
       rfl
     apply Units.ext
     change (unitsHomEquiv H (eA φ).hom).val =
-      (Scheme.ΓSpecIso
+      (AlgebraicGeometry.Scheme.ΓSpecIso
         (CommRingCat.of (AddMonoidAlgebra (ULift.{u} ℤ) ℤ))).inv.hom
           (AddMonoidAlgebra.single (1 : ℤ) (1 : ULift.{u} ℤ))
     rw [hunit]
@@ -384,10 +386,10 @@ private theorem canonicalRepresentation_homEquiv_eq_coordinate {T : Scheme.{u}}
     change (CommRingCat.Hom.hom ((e.symm iso.hom).unop))
       (MonoidAlgebra.single gen (1 : ULift.{u} ℤ)) = _
     rw [hphi]
-    change (Scheme.ΓSpecIso
+    change (AlgebraicGeometry.Scheme.ΓSpecIso
       (CommRingCat.of (AddMonoidAlgebra (ULift.{u} ℤ) ℤ))).inv.hom
         (E (MonoidAlgebra.single gen (1 : ULift.{u} ℤ))) =
-      (Scheme.ΓSpecIso
+      (AlgebraicGeometry.Scheme.ΓSpecIso
       (CommRingCat.of (AddMonoidAlgebra (ULift.{u} ℤ) ℤ))).inv.hom
         (AddMonoidAlgebra.single (1 : ℤ) (1 : ULift.{u} ℤ))
     rw [hE]
@@ -400,19 +402,19 @@ private theorem canonicalRepresentation_homEquiv_eq_coordinate {T : Scheme.{u}}
 used to give it its canonical group-object structure; its canonical orientation is specified by
 `AlgebraicGeometry.baseChangePointsIsoGlobalUnits_hom_app`. -/
 @[ega "IV 20.2.8" "partial"]
-noncomputable def multiplicativeGroupBaseChangeRepresentsGlobalUnits (S : Scheme.{u}) :
+noncomputable def multiplicativeGroupBaseChangeRepresentsGlobalUnits (S : AlgebraicGeometry.Scheme.{u}) :
     (globalUnits S ⋙ forget GrpCat).RepresentableBy
-      (Scheme.asOver (multiplicativeGroupBaseChange S) S) := by
+      (AlgebraicGeometry.Scheme.asOver (multiplicativeGroupBaseChange S) S) := by
   let h := unitsOfGlobalSectionsCanonicalRepresentation
   refine ⟨?_, ?_⟩
   · intro X
     refine
       { toFun := fun f => h.homEquiv (f.left ≫ pullback.fst
-          (multiplicativeGroupULift ↘ Spec (.of (ULift.{u} ℤ)))
-          (specULiftZIsTerminal.from S))
+          (multiplicativeGroupULift ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+          (AlgebraicGeometry.specULiftZIsTerminal.from S))
         invFun := fun x => Over.homMk
           (pullback.lift (h.homEquiv.symm x) X.hom (by
-            apply specULiftZIsTerminal.hom_ext))
+            apply AlgebraicGeometry.specULiftZIsTerminal.hom_ext))
           (by
             change pullback.lift (h.homEquiv.symm x) X.hom _ ≫ pullback.snd _ _ = X.hom
             exact pullback.lift_snd _ _ _)
@@ -421,21 +423,21 @@ noncomputable def multiplicativeGroupBaseChangeRepresentsGlobalUnits (S : Scheme
           change pullback.lift
             (h.homEquiv.symm (h.homEquiv
               (f.left ≫ pullback.fst (multiplicativeGroupULift ↘
-                Spec (.of (ULift.{u} ℤ))) (specULiftZIsTerminal.from S)))) X.hom _ = f.left
+                AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (AlgebraicGeometry.specULiftZIsTerminal.from S)))) X.hom _ = f.left
           apply pullback.hom_ext
           · rw [pullback.lift_fst, Equiv.symm_apply_apply]
             rfl
           · rw [pullback.lift_snd]
             exact (Over.w f).symm
         right_inv := fun x => by
-          change (Scheme.Γ ⋙ forget₂ CommRingCat CommMonCat ⋙ CommMonCat.units ⋙
+          change (AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat CommMonCat ⋙ CommMonCat.units ⋙
             forget CommGrpCat).obj (Opposite.op X.left) at x
           change h.homEquiv
             (pullback.lift (h.homEquiv.symm x) X.hom _ ≫ pullback.fst _ _) = x
           rw [pullback.lift_fst, Equiv.apply_symm_apply] }
   · intro X Y f g
     change h.homEquiv (f.left ≫ g.left ≫ pullback.fst _ _) =
-      ((Scheme.Γ ⋙ forget₂ CommRingCat CommMonCat ⋙ CommMonCat.units ⋙
+      ((AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat CommMonCat ⋙ CommMonCat.units ⋙
         forget CommGrpCat).map f.left.op) (h.homEquiv (g.left ≫ pullback.fst _ _))
     rw [h.homEquiv_comp]
 
@@ -443,8 +445,8 @@ noncomputable def multiplicativeGroupBaseChangeRepresentsGlobalUnits (S : Scheme
 is a group scheme over `S`. Its structure is induced by the specified representation of the
 group-valued global-units functor, and hence is not an arbitrary transported group law. -/
 @[stacks 022U "base_change", sga "3 I 4.3.2"]
-noncomputable instance multiplicativeGroupBaseChangeGrpObj (S : Scheme.{u}) :
-    GrpObj (Scheme.asOver (multiplicativeGroupBaseChange S) S) :=
+noncomputable instance multiplicativeGroupBaseChangeGrpObj (S : AlgebraicGeometry.Scheme.{u}) :
+    GrpObj (AlgebraicGeometry.Scheme.asOver (multiplicativeGroupBaseChange S) S) :=
   GrpObj.ofRepresentableBy _ (globalUnits S)
     (multiplicativeGroupBaseChangeRepresentsGlobalUnits S)
 
@@ -453,16 +455,16 @@ canonically identifies `S`-morphisms from `T` to the multiplicative group over `
 morphisms from `T` to the integral multiplicative group. The natural isomorphism records
 compatibility with every morphism of `S`-schemes. -/
 @[stacks 022U "base_change"]
-noncomputable def baseChangePointsIsoMultiplicativeGroupPoints (S : Scheme.{u}) :
-    yoneda.obj (Scheme.asOver (multiplicativeGroupBaseChange S) S) ≅
+noncomputable def baseChangePointsIsoMultiplicativeGroupPoints (S : AlgebraicGeometry.Scheme.{u}) :
+    yoneda.obj (AlgebraicGeometry.Scheme.asOver (multiplicativeGroupBaseChange S) S) ≅
       (Over.forget S).op ⋙ yoneda.obj multiplicativeGroupULift := by
   refine NatIso.ofComponents (fun T => Equiv.toIso ?_) ?_
   · exact
       { toFun := fun f => f.left ≫ pullback.fst
-          (multiplicativeGroupULift ↘ Spec (.of (ULift.{u} ℤ)))
-          (specULiftZIsTerminal.from S)
+          (multiplicativeGroupULift ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+          (AlgebraicGeometry.specULiftZIsTerminal.from S)
         invFun := fun g => Over.homMk
-          (pullback.lift g T.unop.hom (by apply specULiftZIsTerminal.hom_ext))
+          (pullback.lift g T.unop.hom (by apply AlgebraicGeometry.specULiftZIsTerminal.hom_ext))
           (by
             change pullback.lift g T.unop.hom _ ≫ pullback.snd _ _ = T.unop.hom
             exact pullback.lift_snd _ _ _)
@@ -470,7 +472,7 @@ noncomputable def baseChangePointsIsoMultiplicativeGroupPoints (S : Scheme.{u}) 
           apply Over.OverMorphism.ext
           change pullback.lift
             (f.left ≫ pullback.fst (multiplicativeGroupULift ↘
-              Spec (.of (ULift.{u} ℤ))) (specULiftZIsTerminal.from S)) T.unop.hom _ = f.left
+              AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (AlgebraicGeometry.specULiftZIsTerminal.from S)) T.unop.hom _ = f.left
           apply pullback.hom_ext
           · rw [pullback.lift_fst]
             rfl
@@ -488,19 +490,19 @@ composition with the first pullback projection. This characterizes the isomorphi
 canonical orientation. -/
 @[stacks 022U "base_change"]
 theorem baseChangePointsIsoMultiplicativeGroupPoints_hom_app
-    (S : Scheme.{u}) (T : (Over S)ᵒᵖ)
-    (f : T.unop ⟶ Scheme.asOver (multiplicativeGroupBaseChange S) S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (T : (Over S)ᵒᵖ)
+    (f : T.unop ⟶ AlgebraicGeometry.Scheme.asOver (multiplicativeGroupBaseChange S) S) :
     (baseChangePointsIsoMultiplicativeGroupPoints S).hom.app T f =
       f.left ≫ pullback.fst
-        (multiplicativeGroupULift ↘ Spec (.of (ULift.{u} ℤ)))
-        (specULiftZIsTerminal.from S) :=
+        (multiplicativeGroupULift ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+        (AlgebraicGeometry.specULiftZIsTerminal.from S) :=
   rfl
 
 /-- **Stacks Project, Tag 022U.** The group of `T`-points of the multiplicative group over `S` is
 canonically the unit group `Γ(T, 𝒪_T)ˣ`, naturally in the `S`-scheme `T`. -/
 @[stacks 022U "base_change", sga "3 I 4.3.2" "G_{m,S}(T)=Γ(T,O_T)^*"]
-noncomputable def baseChangePointsIsoGlobalUnits (S : Scheme.{u}) :
-    yonedaGrpObj (Scheme.asOver (multiplicativeGroupBaseChange S) S) ≅ globalUnits S :=
+noncomputable def baseChangePointsIsoGlobalUnits (S : AlgebraicGeometry.Scheme.{u}) :
+    yonedaGrpObj (AlgebraicGeometry.Scheme.asOver (multiplicativeGroupBaseChange S) S) ≅ globalUnits S :=
   yonedaGrpObjIsoOfRepresentableBy _ _
     (multiplicativeGroupBaseChangeRepresentsGlobalUnits S)
 
@@ -510,15 +512,16 @@ Besides characterizing the natural isomorphism, this pins down the multiplicatio
 scheme as multiplication of global units. -/
 @[stacks 022U "base_change"]
 theorem baseChangePointsIsoGlobalUnits_hom_app
-    (S : Scheme.{u}) (T : (Over S)ᵒᵖ)
-    (f : T.unop ⟶ Scheme.asOver (multiplicativeGroupBaseChange S) S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (T : (Over S)ᵒᵖ)
+    (f : T.unop ⟶ AlgebraicGeometry.Scheme.asOver (multiplicativeGroupBaseChange S) S) :
     (baseChangePointsIsoGlobalUnits S).hom.app T f =
     multiplicativeGroupPointUnit
         (f.left ≫ pullback.fst
-          (multiplicativeGroupULift ↘ Spec (.of (ULift.{u} ℤ)))
-          (specULiftZIsTerminal.from S)) := by
+          (multiplicativeGroupULift ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+          (AlgebraicGeometry.specULiftZIsTerminal.from S)) := by
   change (multiplicativeGroupBaseChangeRepresentsGlobalUnits S).homEquiv f = _
   dsimp [multiplicativeGroupBaseChangeRepresentsGlobalUnits]
   exact canonicalRepresentation_homEquiv_eq_coordinate _
 
 end AlgebraicGeometry
+end Stacks

@@ -143,8 +143,8 @@ theorem isCoherentOnSite_of_bijective_pi :
       (π : ∀ i, H ⟶ G i),
       (∀ U : Cᵒᵖ, Function.Bijective
         (fun x : H.val.obj U ↦ fun i ↦ (π i).val.app U x)) →
-      (∀ i, _root_.SheafOfModules.IsCoherentOnSite (G i)) →
-      _root_.SheafOfModules.IsCoherentOnSite H := by
+      (∀ i, IsCoherentOnSite (G i)) →
+      IsCoherentOnSite H := by
   intro n
   induction n with
   | zero =>
@@ -157,15 +157,15 @@ theorem isCoherentOnSite_of_bijective_pi :
     intro H G π hπ hG
     classical
     refine isCoherentOnSite_middle
-      (_root_.SheafOfModules.kerIota_comp (π 0)) (_root_.SheafOfModules.kerIsLimit (π 0))
+      (kerIota_comp (π 0)) (kerIsLimit (π 0))
       ?_ ?_ (hG 0)
-    · refine _root_.SheafOfModules.isLocallySurjective_of_sections (π 0)
+    · refine isLocallySurjective_of_sections (π 0)
         fun V y ↦ ⟨⊤, J.top_mem V, fun {Bo} g _ ↦ ?_⟩
       obtain ⟨x, hx⟩ := (hπ (op Bo)).2
         (fun i ↦ Fin.cases ((G 0).val.map g.op y) (fun _ ↦ 0) i)
       exact ⟨x, congrFun hx 0⟩
     · refine ih (G := fun i : Fin n ↦ G i.succ)
-        (fun i ↦ _root_.SheafOfModules.kerIota (π 0) ≫ π i.succ) (fun U ↦ ⟨?_, ?_⟩) fun i ↦ hG _
+        (fun i ↦ kerIota (π 0) ≫ π i.succ) (fun U ↦ ⟨?_, ?_⟩) fun i ↦ hG _
       · intro z z' h
         have hz : (π 0).val.app U z.val = 0 := z.property
         have hz' : (π 0).val.app U z'.val = 0 := z'.property
@@ -176,7 +176,7 @@ theorem isCoherentOnSite_of_bijective_pi :
       · intro y
         obtain ⟨x, hx⟩ := (hπ U).2 (fun i ↦ Fin.cases 0 y i)
         refine ⟨⟨x, ?_⟩, funext fun j ↦ congrFun hx j.succ⟩
-        exact (_root_.SheafOfModules.mem_kerSubmodule (π 0) U x).2 (congrFun hx 0)
+        exact (mem_kerSubmodule (π 0) U x).2 (congrFun hx 0)
 
 /-- Coherence transfers along a sectionwise additive equivalence over the identity of the rings. -/
 private theorem isCoherentOnSite_of_sectionwiseAddEquiv {M : _root_.SheafOfModules.{m} R}
@@ -184,7 +184,7 @@ private theorem isCoherentOnSite_of_sectionwiseAddEquiv {M : _root_.SheafOfModul
     (he : ∀ U (a : R.obj.obj U) (x : M.val.obj U), e U (a • x) = a • e U x)
     (hn : ∀ {V W} (f : V ⟶ W) (x : M.val.obj V),
       e W (M.val.restrictₛₗ f x) = N.val.restrictₛₗ f (e V x))
-    (h : _root_.SheafOfModules.IsCoherentOnSite M) : _root_.SheafOfModules.IsCoherentOnSite N := by
+    (h : IsCoherentOnSite M) : IsCoherentOnSite N := by
   refine ⟨?_, fun U n s ↦ ?_⟩
   · exact isFiniteType_of_sectionwiseEquiv (fun _ ↦ RingEquiv.refl _) e he hn h.isFiniteType
   · exact CoherentLift.relations_isFiniteType_of_sectionwiseEquiv (fun _ ↦ RingEquiv.refl _)
@@ -196,9 +196,9 @@ is `Stacks.SheafOfModules.isCoherentOnSite_liftModule_iff` for the lift
 the sheaf of rings alone; that is the lift in which
 `SheafOfModules.HasFiniteGlobalPresentation` writes its presentations. -/
 theorem isCoherentOnSite_uliftForPresentation {M : _root_.SheafOfModules.{m} R}
-    (hM : _root_.SheafOfModules.IsCoherentOnSite M) :
-    _root_.SheafOfModules.IsCoherentOnSite
-      (_root_.SheafOfModules.uliftForPresentation.{u, v, w, m, t} M) :=
+    (hM : IsCoherentOnSite M) :
+    IsCoherentOnSite
+      (uliftForPresentation.{u, v, w, m, t} M) :=
   isCoherentOnSite_of_sectionwiseAddEquiv (fun _ ↦ AddEquiv.ulift.symm)
     (fun _ _ _ ↦ rfl) (fun _ _ ↦ rfl) hM
 
@@ -207,8 +207,8 @@ is the converse direction of `Stacks.SheafOfModules.isCoherentOnSite_uliftForPre
 the lift `Stacks.SheafOfModules.moduleULift`; it is what carries coherence from the internal Hom
 of a ringed site to its `m`-small model on an essentially `m`-small site. -/
 theorem isCoherentOnSite_of_moduleULift {A : _root_.SheafOfModules.{m} R}
-    (h : _root_.SheafOfModules.IsCoherentOnSite ((moduleULift.{t} R).obj A)) :
-    _root_.SheafOfModules.IsCoherentOnSite A :=
+    (h : IsCoherentOnSite ((moduleULift.{t} R).obj A)) :
+    IsCoherentOnSite A :=
   isCoherentOnSite_of_sectionwiseAddEquiv (fun _ ↦ AddEquiv.ulift)
     (fun _ _ _ ↦ rfl) (fun _ _ ↦ rfl) h
 
@@ -216,7 +216,7 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.RingedSite
 
-variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}}
 
 /-- **Over every object, the sections of the internal Hom out of a coproduct are the product of
 the sections of the internal Homs out of the summands.**  The comparison is the family of
@@ -231,15 +231,15 @@ that coproduct.  Finiteness of the index is not used.
 
 `AlgebraicGeometry.RingedSite.isLimitInternalHomSheafFan` is this fact as a limit cone; see the
 implementation notes for why it is not a substitute. -/
-theorem bijective_internalHomPre_pi_app {n : ℕ}
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.bijective_internalHomPre_pi_app {n : ℕ}
     {P : SheafOfModules.{max u v w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
-    (ι : Fin n → (SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w}
+    (ι : Fin n → (Stacks.SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w}
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⟶ P))
     (hP : IsColimit (Cofan.mk P ι))
     (N : SheafOfModules.{max u v w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (U : X.C) :
-    Function.Bijective (fun α : (internalHomSheaf X P N).val.obj (op U) =>
-      fun i => (internalHomPre X (ι i)).val.app (op U) α) := by
+    Function.Bijective (fun α : (Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf X P N).val.obj (op U) =>
+      fun i => (Stacks.AlgebraicGeometry.RingedSite.internalHomPre X (ι i)).val.app (op U) α) := by
   have hpc : PreservesColimitsOfSize.{max u v w, max u v w}
       (SheafOfModules.overFunctor.{max u v w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U) :=
     Stacks.SheafOfModules.overFunctor_preservesColimits.{u, v, w, w}
@@ -253,14 +253,14 @@ theorem bijective_internalHomPre_pi_app {n : ℕ}
       (fun i => (SheafOfModules.overFunctor.{max u v w}
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).map (ι i))) :=
     Cofan.isColimitMapCoconeEquiv _ _ (Cofan.mk P ι) (isColimitOfPreserves _ hP)
-  have hcofan := CategoryTheory.Limits.bijective_cofanInj_comp
+  have hcofan := Stacks.CategoryTheory.Limits.bijective_cofanInj_comp
     (fun i => (SheafOfModules.overFunctor.{max u v w}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).map (ι i)) hcol (N.over U)
   have hv : ∀ A : SheafOfModules.{max u v w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O),
       Function.Bijective (fun β : A.over U ⟶ N.over U => β.val) :=
     fun _ => ⟨fun _ _ h => SheafOfModules.Hom.ext h, fun γ => ⟨⟨γ⟩, rfl⟩⟩
   have hw := (Equiv.piCongrRight fun _ : Fin n => Equiv.ofBijective _
-    (hv (SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w}
+    (hv (Stacks.SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w}
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))))).bijective
   refine (Function.Bijective.of_comp_iff _ (hv _)).1 ?_
   exact hw.comp hcofan
@@ -274,29 +274,29 @@ modules on sections is coherent by
 `Stacks.SheafOfModules.isCoherentOnSite_of_bijective_pi`.
 
 This is where the *finiteness* of the presentation enters. -/
-theorem isCoherentOnSite_internalHomSheaf_cofan {n : ℕ}
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isCoherentOnSite_internalHomSheaf_cofan {n : ℕ}
     {P : SheafOfModules.{max u v w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
-    (ι : Fin n → (SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w}
+    (ι : Fin n → (Stacks.SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w}
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⟶ P))
     (hP : IsColimit (Cofan.mk P ι))
     {N : SheafOfModules.{max u v w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
-    (hN : SheafOfModules.IsCoherentOnSite N) :
-    SheafOfModules.IsCoherentOnSite (internalHomSheaf X P N) := by
+    (hN : Stacks.SheafOfModules.IsCoherentOnSite N) :
+    Stacks.SheafOfModules.IsCoherentOnSite (Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf X P N) := by
   refine Stacks.SheafOfModules.isCoherentOnSite_of_bijective_pi n
     (G := fun _ : Fin n => N)
-    (fun i => internalHomPre X (ι i) ≫ (internalHomSheafULiftUnitIso X N).hom)
+    (fun i => Stacks.AlgebraicGeometry.RingedSite.internalHomPre X (ι i) ≫ (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafULiftUnitIso X N).hom)
     (fun Y => ?_) (fun _ => hN)
-  have h := bijective_internalHomPre_pi_app.{u, v, w} ι hP N Y.unop
+  have h := Stacks.AlgebraicGeometry.RingedSite.bijective_internalHomPre_pi_app.{u, v, w} ι hP N Y.unop
   have hiso : Function.Bijective
-      (fun y : (internalHomSheaf X (SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w}
+      (fun y : (Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf X (Stacks.SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w}
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) N).val.obj Y =>
-        (internalHomSheafULiftUnitIso X N).hom.val.app Y y) :=
+        (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafULiftUnitIso X N).hom.val.app Y y) :=
     Function.bijective_iff_has_inverse.2
-      ⟨fun x => (internalHomSheafULiftUnitIso X N).inv.val.app Y x,
+      ⟨fun x => (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafULiftUnitIso X N).inv.val.app Y x,
         fun y => congrFun (congrArg (fun f : _ ⟶ _ => (f.val.app Y).hom)
-          (internalHomSheafULiftUnitIso X N).hom_inv_id) y,
+          (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafULiftUnitIso X N).hom_inv_id) y,
         fun x => congrFun (congrArg (fun f : _ ⟶ _ => (f.val.app Y).hom)
-          (internalHomSheafULiftUnitIso X N).inv_hom_id) x⟩
+          (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafULiftUnitIso X N).inv_hom_id) x⟩
   have hw := (Equiv.piCongrRight fun _ : Fin n => Equiv.ofBijective _ hiso).bijective
   exact hw.comp h
 
@@ -307,26 +307,26 @@ of the two presenting modules
 (`AlgebraicGeometry.RingedSite.isLimitInternalHomSheafKernelFork`), those are coherent by
 `AlgebraicGeometry.RingedSite.isCoherentOnSite_internalHomSheaf_cofan`, and the kernel of a map
 of coherent sheaves of modules on a site is coherent (Stacks 01BY(3)). -/
-theorem isCoherentOnSite_internalHomSheaf_of_presentation {n k : ℕ}
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isCoherentOnSite_internalHomSheaf_of_presentation {n k : ℕ}
     {P Q M : SheafOfModules.{max u v w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
-    (ι : Fin n → (SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w}
+    (ι : Fin n → (Stacks.SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w}
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⟶ P))
     (hP : IsColimit (Cofan.mk P ι))
-    (κ : Fin k → (SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w}
+    (κ : Fin k → (Stacks.SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w}
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⟶ Q))
     (hQ : IsColimit (Cofan.mk Q κ))
     (a : Q ⟶ P) (b : P ⟶ M) (hab : a ≫ b = 0)
     (hb : IsColimit (CokernelCofork.ofπ b hab))
     {N : SheafOfModules.{max u v w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
-    (hN : SheafOfModules.IsCoherentOnSite N) :
-    SheafOfModules.IsCoherentOnSite (internalHomSheaf X M N) :=
+    (hN : Stacks.SheafOfModules.IsCoherentOnSite N) :
+    Stacks.SheafOfModules.IsCoherentOnSite (Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf X M N) :=
   Stacks.SheafOfModules.isCoherentOnSite_of_iso
-    ((isLimitInternalHomSheafKernelFork.{u, v, w, w} X N a b hab hb).conePointUniqueUpToIso
+    ((Stacks.AlgebraicGeometry.RingedSite.isLimitInternalHomSheafKernelFork.{u, v, w, w} X N a b hab hb).conePointUniqueUpToIso
       (limit.isLimit _)).symm
     (Stacks.SheafOfModules.isCoherentOnSite_kernel
-      (isCoherentOnSite_internalHomSheaf_cofan.{u, v, w} ι hP hN)
-      (isCoherentOnSite_internalHomSheaf_cofan.{u, v, w} κ hQ hN)
-      (internalHomPre X a))
+      (Stacks.AlgebraicGeometry.RingedSite.isCoherentOnSite_internalHomSheaf_cofan.{u, v, w} ι hP hN)
+      (Stacks.AlgebraicGeometry.RingedSite.isCoherentOnSite_internalHomSheaf_cofan.{u, v, w} κ hQ hN)
+      (Stacks.AlgebraicGeometry.RingedSite.internalHomPre X a))
 
 /-- **Stacks 01CQ(2) on a ringed site, from a finite global presentation.**  The internal Hom
 out of a sheaf of modules admitting a finite global presentation, into a coherent sheaf of
@@ -335,14 +335,14 @@ modules, is coherent.
 The presentation presents the universe *lift* of the module, which
 `AlgebraicGeometry.RingedSite.internalHomSheafULiftIso` undoes, and coherence of the target
 survives the lift by `Stacks.SheafOfModules.isCoherentOnSite_uliftForPresentation`. -/
-theorem isCoherentOnSite_internalHomSheaf_of_hasFiniteGlobalPresentation
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isCoherentOnSite_internalHomSheaf_of_hasFiniteGlobalPresentation
     (F G : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (hF : F.HasFiniteGlobalPresentation)
-    (hG : SheafOfModules.IsCoherentOnSite G) :
-    SheafOfModules.IsCoherentOnSite (internalHomSheaf X F G) := by
+    (hF : (Stacks.SheafOfModules.HasFiniteGlobalPresentation F))
+    (hG : Stacks.SheafOfModules.IsCoherentOnSite G) :
+    Stacks.SheafOfModules.IsCoherentOnSite (Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf X F G) := by
   obtain ⟨n, k, P, Q, ι, κ, hP, hQ, a, b, hab, hb⟩ := hF
-  exact Stacks.SheafOfModules.isCoherentOnSite_of_iso (internalHomSheafULiftIso X F G)
-    (isCoherentOnSite_internalHomSheaf_of_presentation.{u, v, w}
+  exact Stacks.SheafOfModules.isCoherentOnSite_of_iso (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafULiftIso X F G)
+    (Stacks.AlgebraicGeometry.RingedSite.isCoherentOnSite_internalHomSheaf_of_presentation.{u, v, w}
       ι hP.some κ hQ.some a b hab hb.some
       (Stacks.SheafOfModules.isCoherentOnSite_uliftForPresentation.{u, v, w, w, max u v w} hG))
 
@@ -364,18 +364,18 @@ for a ringed space.  The module universe is that of the coefficient rings, which
 `SheafOfModules.exists_coversTop_hasFiniteGlobalPresentation` lives; the internal Hom of two
 such modules has its sections in `max u v w`. -/
 @[ega "0 5.3.5" "more general", ega "I 9.1.1" "more general"]
-theorem isCoherentOnSite_internalHomSheaf
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isCoherentOnSite_internalHomSheaf
     (F G : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (hF : SheafOfModules.IsCoherentOnSite F) (hG : SheafOfModules.IsCoherentOnSite G) :
-    SheafOfModules.IsCoherentOnSite (internalHomSheaf X F G) := by
+    (hF : Stacks.SheafOfModules.IsCoherentOnSite F) (hG : Stacks.SheafOfModules.IsCoherentOnSite G) :
+    Stacks.SheafOfModules.IsCoherentOnSite (Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf X F G) := by
   let := hF
   obtain ⟨K, Z, hZ, hpres⟩ :=
-    SheafOfModules.exists_coversTop_hasFiniteGlobalPresentation F
+    Stacks.SheafOfModules.exists_coversTop_hasFiniteGlobalPresentation F
   refine Stacks.SheafOfModules.isCoherentOnSite_of_coversTop
-    (internalHomSheaf X F G) Z hZ fun j ↦ ?_
+    (Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf X F G) Z hZ fun j ↦ ?_
   refine Stacks.SheafOfModules.isCoherentOnSite_of_iso
-    (internalHomSheafOverIso.{u, v, w, w} X (Z j) F G).symm ?_
-  exact isCoherentOnSite_internalHomSheaf_of_hasFiniteGlobalPresentation.{max u v, v, w}
+    (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafOverIso.{u, v, w, w} X (Z j) F G).symm ?_
+  exact Stacks.AlgebraicGeometry.RingedSite.isCoherentOnSite_internalHomSheaf_of_hasFiniteGlobalPresentation.{max u v, v, w}
     (X := X.over (Z j)) (F.over (Z j)) (G.over (Z j)) (hpres j)
     (Stacks.SheafOfModules.isCoherentOnSite_over G hG (Z j))
 

@@ -84,9 +84,10 @@ both sides of `g⁻¹(T) = {𝔪}` are subsets of the former.
 * [Stacks Project, Tag 0AQ1](https://stacks.math.columbia.edu/tag/0AQ1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -175,7 +176,7 @@ private theorem range_pointsMap_stage_subset
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (T : Set (Space.points B S hS X))
     {P : formalSpectrum D ⟶ Space.completionSheaf B S hS X T}
-    {g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    {g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         ((BigAffineFppf.inclusion B S hS).obj (specOver hRS q)) ⟶ upliftedSheaf X hX}
     (hg : formalSpectrumToSpec D hRS q hq ≫ g = P ≫ completionToUpliftedSheaf X hX T)
     (J : { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I }) :
@@ -183,38 +184,38 @@ private theorem range_pointsMap_stage_subset
         (yoneda.obj ((BigAffineFppf.inclusion B S hS).obj (D.stage J)))
         (yoneda.map ((BigAffineFppf.inclusion B S hS).map (stageToSpec D hRS q J (hq J))) ≫
           yonedaEquiv.symm
-            (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down)) ⊆ T := by
+            (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down)) ⊆ T := by
   refine Space.range_pointsMap_subset_of_whiskerRight_eq B S hS T
     (upliftedSheaf X hX).property
     ((uliftYonedaEquiv.{u + 1}
         (X := (BigAffineFppf.inclusion B S hS).obj (D.stage J))
         (F := (Space.completionSheaf B S hS X T).obj)).symm
-      (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+      (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
         (formalSpectrumInclusion D (OrderDual.toDual J) ≫ P))) ?_
-  have hα : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+  have hα : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map (stageToSpec D hRS q J (hq J))) ≫ g =
       (formalSpectrumInclusion D (OrderDual.toDual J) ≫ P) ≫
         completionToUpliftedSheaf X hX T :=
     (comp_eq_comp_of_comp_eq _ _ (formalSpectrumToSpec_spec D hRS q hq J) hg).trans
       (Category.assoc _ _ _).symm
-  have hsec : Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+  have hsec : CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map (stageToSpec D hRS q J (hq J))) ≫ g) =
       ULift.up (X.map ((BigAffineFppf.inclusion B S hS).map
         (stageToSpec D hRS q J (hq J))).op
-          (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down) :=
-    Sheaf.sectionEquiv_map_comp (BigFppfOver.topology B S hS) _ g
+          (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down) :=
+    CategoryTheory.Sheaf.sectionEquiv_map_comp (BigFppfOver.topology B S hS) _ g
   have hstep : Functor.whiskerRight
         (yoneda.map ((BigAffineFppf.inclusion B S hS).map
             (stageToSpec D hRS q J (hq J))) ≫
-          yonedaEquiv.symm (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down)
+          yonedaEquiv.symm (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down)
         uliftFunctor.{u + 1} =
       (uliftYonedaEquiv.{u + 1}
           (X := (BigAffineFppf.inclusion B S hS).obj (D.stage J))
           (F := X ⋙ uliftFunctor.{u + 1})).symm
         (ULift.up (X.map ((BigAffineFppf.inclusion B S hS).map
           (stageToSpec D hRS q J (hq J))).op
-            (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down)) := by
+            (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down)) := by
     rw [yonedaEquiv_symm_naturality_left]
     exact whiskerRight_yonedaEquiv_symm _
   rw [hstep, uliftYonedaEquiv_symm_comp]
@@ -222,7 +223,7 @@ private theorem range_pointsMap_stage_subset
     (X := (BigAffineFppf.inclusion B S hS).obj (D.stage J))
     (F := X ⋙ uliftFunctor.{u + 1})).symm ?_
   rw [← hsec, hα]
-  exact Sheaf.sectionEquiv_comp (BigFppfOver.topology B S hS) _
+  exact CategoryTheory.Sheaf.sectionEquiv_comp (BigFppfOver.topology B S hS) _
     (completionToUpliftedSheaf X hX T)
 
 /-- The closed point of `Spec R` is the image of a point of the quotient stage of a weak ideal
@@ -283,7 +284,7 @@ public theorem pointsMap_mem_of_pointsToScheme_eq_closedPoint
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (T : Set (Space.points B S hS X))
     {P : formalSpectrum D ⟶ Space.completionSheaf B S hS X T}
-    {g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    {g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         ((BigAffineFppf.inclusion B S hS).obj (specOver hRS q)) ⟶ upliftedSheaf X hX}
     (hg : formalSpectrumToSpec D hRS q hq ≫ g = P ≫ completionToUpliftedSheaf X hX T)
     (w : Space.points B S hS
@@ -293,7 +294,7 @@ public theorem pointsMap_mem_of_pointsToScheme_eq_closedPoint
       @IsLocalRing.closedPoint R _ hR.isLocal) :
     Space.pointsMap B S hS
         (yoneda.obj ((BigAffineFppf.inclusion B S hS).obj (specOver hRS q)))
-        (yonedaEquiv.symm (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down) w ∈ T := by
+        (yonedaEquiv.symm (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down) w ∈ T := by
   have : IsLocalRing R := hR.isLocal
   obtain ⟨J, hJm⟩ := hD 1
   rw [pow_one] at hJm
@@ -306,7 +307,7 @@ public theorem pointsMap_mem_of_pointsToScheme_eq_closedPoint
     Space.injective_pointsToScheme B S hS _ (hw.trans hy.symm)
   have hcomp : Space.pointsMap B S hS
         (yoneda.obj ((BigAffineFppf.inclusion B S hS).obj (specOver hRS q)))
-        (yonedaEquiv.symm (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down)
+        (yonedaEquiv.symm (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down)
         (Space.pointsMap B S hS
           (yoneda.obj ((BigAffineFppf.inclusion B S hS).obj (D.stage J)))
           (yoneda.map ((BigAffineFppf.inclusion B S hS).map
@@ -315,7 +316,7 @@ public theorem pointsMap_mem_of_pointsToScheme_eq_closedPoint
         (yoneda.obj ((BigAffineFppf.inclusion B S hS).obj (D.stage J)))
         (yoneda.map ((BigAffineFppf.inclusion B S hS).map
             (stageToSpec D hRS q J (hq J))) ≫
-          yonedaEquiv.symm (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down) y := by
+          yonedaEquiv.symm (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down) y := by
     rw [Space.pointsMap_comp]
     rfl
   rw [hwy, hcomp]
@@ -343,11 +344,11 @@ public theorem preimageSubsetClosedPoint_of_comp_eq
     (hT : @IsClosed _ (Space.pointTopology B S hS X) T)
     {P : formalSpectrum D ⟶ Space.completionSheaf B S hS X T}
     (hPadic : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS P.hom)
-    {g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    {g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         ((BigAffineFppf.inclusion B S hS).obj (specOver hRS q)) ⟶ upliftedSheaf X hX}
     (hg : formalSpectrumToSpec D hRS q hq ≫ g = P ≫ completionToUpliftedSheaf X hX T) :
     PreimageSubsetClosedPoint hR T hRS q
-      (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down := fun v hv =>
+      (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down := fun v hv =>
   pointsToScheme_eq_closedPoint_of_pointsMap_mem hR D hD₁ hD hRS q hq hX T hT hPadic hg v hv
 
 /-- **Stacks 0GBU.** Let `S` be a scheme, `X` an algebraic space over `S` and `T` a closed
@@ -385,11 +386,11 @@ public theorem existsUnique_algebraization_of_adic_into_completion
         ((Space.openSubspacesOrderIso B S hS X hX).symm ⟨Tᶜ, hT.isOpen_compl⟩).val.ι)
     (P : formalSpectrum D ⟶ Space.completionSheaf B S hS X T)
     (hPadic : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS P.hom) :
-    ∃! g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    ∃! g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         ((BigAffineFppf.inclusion B S hS).obj (specOver hRS q)) ⟶ upliftedSheaf X hX,
       formalSpectrumToSpec D hRS q hq ≫ g = P ≫ completionToUpliftedSheaf X hX T ∧
         PreimageEqClosedPoint hR T hRS q
-          (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down := by
+          (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down := by
   obtain ⟨g, hg⟩ := surjective_map_into_algebraicSpace hR D hD₁ hD hRS q hq X hX
     (P ≫ completionToUpliftedSheaf X hX T)
   refine ⟨g, ⟨hg, Set.Subset.antisymm
@@ -401,3 +402,4 @@ public theorem existsUnique_algebraization_of_adic_into_completion
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

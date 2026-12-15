@@ -79,7 +79,7 @@ quasi-compact quasi-separated base, the input of Stacks Project, Tag 05YU. -/
 @[stacks 05YX "assuming essential surjectivity of etale pullback (the content of Stacks 04DZ)
 and Stacks 09YZ over a qcqs base"]
 theorem affineEtalePullback_isEquivalence_of_essSurj_of_h09YZ
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [UniversalHomeomorphism f]
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f]
     (hessSurj :
       letI : MorphismProperty.HasPullbacksAlong
           (@Etale : MorphismProperty Scheme.{u}) f := ⟨fun _ _ ↦ inferInstance⟩
@@ -89,7 +89,7 @@ theorem affineEtalePullback_isEquivalence_of_essSurj_of_h09YZ
       (show Y.Etale ⥤ X.Etale from
         MorphismProperty.Over.pullback
           (@Etale : MorphismProperty Scheme.{u}) ⊤ f).EssSurj)
-    (h09YZ : IntegralHasFinitePresentationLimit.{u}) :
+    (h09YZ : AlgebraicGeometry.IntegralHasFinitePresentationLimit.{u}) :
     letI : MorphismProperty.HasPullbacksAlong
         (@Etale : MorphismProperty Scheme.{u}) f :=
       ⟨fun _ _ ↦ inferInstance⟩
@@ -106,15 +106,15 @@ theorem affineEtalePullback_isEquivalence_of_essSurj_of_h09YZ
       (PX.lift (PY.ι ⋙ F) h).IsEquivalence := by
   classical
   intro F PY PX
-  rcases (universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp
+  rcases (AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp
     ‹_› with ⟨hInt, _, hSurj⟩
   have : IsAffineHom f :=
     (IsIntegralHom.iff_universallyClosed_and_isAffineHom).mp hInt |>.2
   have hAff (V : Y.Etale) (hV : IsAffine V.left) : IsAffine (F.obj V).left := by
-    change IsAffine (pullback V.hom f)
+    change IsAffine (Limits.pullback V.hom f)
     exact isAffine_of_isAffineHom (f := pullback.fst V.hom f) (Y := V.left)
   have hAffReflect (V : Y.Etale) (hV : IsAffine (F.obj V).left) : IsAffine V.left := by
-    have : IsAffine (pullback V.hom f) := hV
+    have : IsAffine (Limits.pullback V.hom f) := hV
     exact AffineFromUniversallyClosed.isAffine_of_surjective_universallyClosed_of_h09YZ
       (pullback.fst V.hom f) h09YZ
   have : F.IsEquivalence :=

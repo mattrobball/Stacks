@@ -80,13 +80,13 @@ over its degree-zero part by finitely many homogeneous elements of positive degr
 theorem exists_homogeneous_generators (k : Type u) [Field k] (f : X ⟶ Spec (.of k))
     [IsProper f] (hample : IsAmple X L) :
     ∃ (r : ℕ) (g : Fin r → sectionRing L) (deg : Fin r → ℕ), (∀ i, 1 ≤ deg i) ∧
-      (∀ i, g i ∈ grading L (deg i)) ∧
-        Algebra.adjoin (Stacks.Veronese.gradeZero (grading L)) (Set.range g) = ⊤ := by
+      (∀ i, g i ∈ AmpleFiniteAvoidance.grading L (deg i)) ∧
+        Algebra.adjoin (Stacks.Veronese.gradeZero (AmpleFiniteAvoidance.grading L)) (Set.range g) = ⊤ := by
   classical
   have := Stacks.LefschetzCone.isNoetherianRing_sectionRing f L hample
-  have := Stacks.AlgebraicGeometry.Proj.finiteType_of_isNoetherianRing (grading L)
+  have := Stacks.AlgebraicGeometry.Proj.finiteType_of_isNoetherianRing (AmpleFiniteAvoidance.grading L)
   obtain ⟨t, ht, hthom⟩ :=
-    GradedAlgebra.exists_finset_adjoin_eq_top_and_homogeneous_ne_zero (grading L)
+    GradedAlgebra.exists_finset_adjoin_eq_top_and_homogeneous_ne_zero (AmpleFiniteAvoidance.grading L)
   choose deg' hdeg' using hthom
   let e := t.equivFin
   refine ⟨t.card, fun i => (e.symm i : sectionRing L),
@@ -99,11 +99,11 @@ theorem exists_homogeneous_generators (k : Type u) [Field k] (f : X ⟶ Spec (.o
     exact (e.symm i).property
   rw [hrange, eq_top_iff]
   rintro x -
-  have hx : x ∈ Algebra.adjoin (grading L 0) (t : Set (sectionRing L)) := ht ▸ Algebra.mem_top
+  have hx : x ∈ Algebra.adjoin (AmpleFiniteAvoidance.grading L 0) (t : Set (sectionRing L)) := ht ▸ Algebra.mem_top
   induction hx using Algebra.adjoin_induction with
   | mem x hx => exact Algebra.subset_adjoin hx
   | algebraMap r =>
-    exact Subalgebra.algebraMap_mem _ (⟨r.val, r.property⟩ : Stacks.Veronese.gradeZero (grading L))
+    exact Subalgebra.algebraMap_mem _ (⟨r.val, r.property⟩ : Stacks.Veronese.gradeZero (AmpleFiniteAvoidance.grading L))
   | add x y _ _ hx hy => exact Subalgebra.add_mem _ hx hy
   | mul x y _ _ hx hy => exact Subalgebra.mul_mem _ hx hy
 
@@ -114,8 +114,8 @@ theorem exists_homogeneous_generators (k : Type u) [Field k] (f : X ⟶ Spec (.o
 theorem isRelativelyVeryAmple_tensorPowModule_two (k : Type u) [Field k]
     (f : X ⟶ Spec (.of k)) [IsProper f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     (hdim : topologicalKrullDim X = 1)
-    (hgg : _root_.SheafOfModules.IsGeneratedByGlobalSections L)
-    (hH1 : IsZero (cohomologyOverField k f L 1)) (hample : IsAmple X L) :
+    (hgg : SheafOfModules.IsGeneratedByGlobalSections L)
+    (hH1 : IsZero (AlgebraicGeometry.cohomologyOverField k f L 1)) (hample : IsAmple X L) :
     Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple f (tensorPowModule X L 2) := by
   obtain ⟨r, g, deg, hdeg1, hg, hgen⟩ := exists_homogeneous_generators L k f hample
   exact Stacks.VeroneseVeryAmple.isRelativelyVeryAmple_tensorPowModule_of_generators L k f hample

@@ -36,9 +36,10 @@ mention the choice.
 * [Stacks Project, Tag 01TA](https://stacks.math.columbia.edu/tag/01TA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -49,9 +50,9 @@ type point of `X`: by Stacks 01TA it is closed in an affine open of `X`, and the
 point of a point closed in an affine open is of finite type by Stacks 01TA again. -/
 theorem isFiniteTypePoint_of_locallyOfFiniteType_fieldPoint {l : Type u} [Field l]
     {X : Scheme.{u}} (g : Spec (.of l) ⟶ X) (hg : LocallyOfFiniteType g) :
-    IsFiniteTypePoint ((Scheme.SpecToEquivOfField l X) g).1 := by
+    AlgebraicGeometry.IsFiniteTypePoint ((Scheme.SpecToEquivOfField l X) g).1 := by
   set x := ((Scheme.SpecToEquivOfField l X) g).1 with hxdef
-  obtain ⟨W, -, w, hw, hwc, -⟩ := ((finiteType_specField_tfae g).out 2 4).mp hg
+  obtain ⟨W, -, w, hw, hwc, -⟩ := ((AlgebraicGeometry.finiteType_specField_tfae g).out 2 4).mp hg
   let k' : Type u := IsLocalRing.ResidueField (X.presheaf.stalk x)
   let g' : Spec (.of k') ⟶ X := X.fromSpecResidueField x
   have hres : (Scheme.SpecToEquivOfField k' X) g' = ⟨x, CommRingCat.ofHom (RingHom.id k')⟩ := by
@@ -60,7 +61,7 @@ theorem isFiniteTypePoint_of_locallyOfFiniteType_fieldPoint {l : Type u} [Field 
     change g' = Spec.map (𝟙 (.of k')) ≫ X.fromSpecResidueField x
     rw [Spec.map_id]
     exact (Category.id_comp _).symm
-  refine ((finiteType_specField_tfae g').out 4 1).mp ?_
+  refine ((AlgebraicGeometry.finiteType_specField_tfae g').out 4 1).mp ?_
   refine ⟨W, ?_, w, ?_, hwc, ?_⟩
   · intro y _
     have h : g' y = x := Scheme.fromSpecResidueField_apply x y
@@ -85,7 +86,7 @@ over the big fppf site of `S` satisfying (RS), `U` a scheme locally of finite ty
 `x` an object of `𝒳` over `U` which is versal at every finite type point of `U`. Then
 `x : (Sch/U)_{fppf} ⟶ 𝒳` satisfies the condition of Stacks 07XS. -/
 theorem isSmoothOnPredeformationCategories_objectMorphism_of_isVersalAt [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (x : 𝒳.val.obj)
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (x : 𝒳.val.obj)
     (hU : LocallyOfFiniteType ((𝒳.val.p ⋙ Over.post B.inclusion).obj x).hom)
     (hversal : ∀ u₀ : ((𝒳.val.p ⋙ Over.post B.inclusion).obj x).left,
       IsFiniteTypePoint u₀ →
@@ -94,9 +95,9 @@ theorem isSmoothOnPredeformationCategories_objectMorphism_of_isVersalAt [IsLocal
     (hRS : Deformation.Artin.SatisfiesRS B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids) :
     Deformation.Artin.IsSmoothOnPredeformationCategories B S hS
       (schemeFibredCategory B S hS (𝒳.val.p.obj x)).val.p 𝒳.val.p
-      (CatFiberedInGroupoids.homFunctor
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor
         (objectMorphism B S hS 𝒳 (Functor.Fiber.mk (a := x) rfl)))
-      (CatFiberedInGroupoids.homFunctor_comp_p _) := by
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p _) := by
   intro Λ l _ _ _ iΛ x₀ hx₀ hlft _ _
   let p := 𝒳.val.p
   let U := (p ⋙ Over.post B.inclusion).obj x
@@ -122,10 +123,11 @@ theorem isSmoothOnPredeformationCategories_objectMorphism_of_isVersalAt [IsLocal
     iΛ x₀ hx₀ 𝒳.isFiberedInGroupoids hU u₀ hu₀ hfield (hversal u₀ hu₀) hRS
   exact (Deformation.Artin.isSmooth_mapPredeformationCategory_iff_liftsAtResiduePoint
     B S hS p x iΛ x₀ hx₀ 𝒳.isFiberedInGroupoids
-    (Functor.TwoYoneda.choiceOfPullbacks p 𝒳.isFiberedInGroupoids)).mpr
+    (CategoryTheory.Functor.TwoYoneda.choiceOfPullbacks p 𝒳.isFiberedInGroupoids)).mpr
     ((Deformation.Artin.isSmooth_mapPredeformationCategory_iff_liftsAtResiduePoint
-      B S hS p x iΛ x₀ hx₀ 𝒳.isFiberedInGroupoids p.chosenPullbacks).mp h07XG)
+      B S hS p x iΛ x₀ hx₀ 𝒳.isFiberedInGroupoids (CategoryTheory.Functor.chosenPullbacks p)).mp h07XG)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

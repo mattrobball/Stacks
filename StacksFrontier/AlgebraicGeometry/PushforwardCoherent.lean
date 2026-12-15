@@ -163,9 +163,9 @@ The source states two assertions — `R^p f_* F = 0` for `p > 0`, and `f_* F` co
 `Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isZero_higherDirectImage_of_isFinite`; this
 instance is the same coherence statement, kept for its many consumers but not tagged. -/
 instance pushforward_isCoherent_of_isFinite (f : X ⟶ Y) [IsFinite f] [IsLocallyNoetherian Y]
-    (F : X.Modules) [F.IsQuasicoherent] [hF : _root_.SheafOfModules.IsCoherent F] :
-    _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F) :=
-  have : F.IsFiniteType := @_root_.SheafOfModules.IsCoherent.isFiniteType _ _ _ F hF
+    (F : X.Modules) [F.IsQuasicoherent] [hF : Root.SheafOfModules.IsCoherent F] :
+    Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F) :=
+  have : F.IsFiniteType := @Root.SheafOfModules.IsCoherent.isFiniteType _ _ _ F hF
   have : ((Scheme.Modules.pushforward f).obj F).IsFiniteType :=
     isFiniteType_pushforward_of_isFinite f F
   CoherentOfFiniteType.isCoherent_of_isQuasicoherent_of_isFiniteType _
@@ -175,7 +175,7 @@ the library, through the bridge
 `Stacks.AlgebraicGeometry.ProperMapping.stacksIsCoherent`. -/
 theorem stacksPushforward_isCoherent_of_isFinite [IsLocallyNoetherian Y] (f : X ⟶ Y)
     [IsFinite f] (F : X.Modules) [F.IsQuasicoherent]
-    (hF : _root_.SheafOfModules.IsCoherent F) :
+    (hF : Root.SheafOfModules.IsCoherent F) :
     Stacks.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F) :=
   ProperMapping.stacksIsCoherent (pushforward_isCoherent_of_isFinite f F)
 
@@ -188,11 +188,11 @@ discharged: a finite morphism is affine, and the direct image of a coherent modu
 quasi-coherent and of finite type. -/
 theorem isCoherent_higherDirectImage_of_isFinite [IsLocallyNoetherian Y] (f : X ⟶ Y)
     [IsFinite f] (F : X.Modules) [F.IsQuasicoherent]
-    (hF : _root_.SheafOfModules.IsCoherent F) (p : ℤ) :
-    _root_.SheafOfModules.IsCoherent
-      (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F) :=
+    (hF : Root.SheafOfModules.IsCoherent F) (p : ℤ) :
+    Root.SheafOfModules.IsCoherent
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F) :=
   have : ((Scheme.Modules.pushforward f).obj F).IsFiniteType :=
-    @_root_.SheafOfModules.IsCoherent.isFiniteType _ _ _ _ (pushforward_isCoherent_of_isFinite f F)
+    @Root.SheafOfModules.IsCoherent.isFiniteType _ _ _ _ (pushforward_isCoherent_of_isFinite f F)
   CoherentOfFiniteType.isCoherent_higherDirectImage_of_isAffineHom f F hF p
 
 end Stacks.AlgebraicGeometry.PushforwardCoherent

@@ -74,15 +74,17 @@ parts.
 * [Stacks Project, Tag 03VE](https://stacks.math.columbia.edu/tag/03VE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {T S : Scheme.{u}} {f : T ⟶ S}
+variable {T S : AlgebraicGeometry.Scheme.{u}} {f : T ⟶ S}
 
 /-- Composition with a finite étale morphism `f : T ⟶ S`, as a functor `FÉt_T ⥤ FÉt_S`: a
 scheme finite étale over `T` is finite étale over `S`. -/
@@ -167,7 +169,7 @@ variable [ConnectedSpace S] (hf : finiteEtale f) (t : GeometricPoint T)
 
 /-- A natural automorphism of a fibre functor commutes with the maps induced by morphisms of
 covers. -/
-private theorem app_map_apply {X : Scheme.{u}} [ConnectedSpace X] {x : GeometricPoint X}
+private theorem app_map_apply {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] {x : GeometricPoint X}
     (σ : EtaleFundamentalGroup X x) {V W : FiniteEtaleOver X} (φ : V ⟶ W)
     (g : (finiteEtaleFiberFunctor x).obj V) :
     ConcreteCategory.hom (σ.asIso.hom.app W)
@@ -385,3 +387,4 @@ end Stabilizer
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -37,21 +37,23 @@ the structure morphism of the extension of `Y`; by Stacks 04SG
 * [Stacks Project, Tag 0F4D](https://stacks.math.columbia.edu/tag/0F4D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S S' : Scheme.{u}} {hS : B.Contains S} {hS' : B.Contains S'}
+variable {B : BigFppfSite.{u}} {S S' : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {hS' : B.Contains S'}
 
 /-- **Being an open immersion is unchanged by the lower-shriek extension** along a morphism
 `g : S ⟶ S'` of the site, being a property tested on representable base changes. -/
 theorem isOpenImmersion_relocalize_iff (g : B.obj hS ⟶ B.obj hS')
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) :
-    IsOpenImmersion B S' hS' ((OverShriek.relocalizePresheafFunctor g).map f) ↔
+    IsOpenImmersion B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f) ↔
       IsOpenImmersion B S hS f :=
   ⟨presheaf_relocalizeMap_of B S S' hS hS' g _ f, presheaf_relocalizeMap B S S' hS hS' g _ f⟩
 
@@ -65,9 +67,9 @@ compactification over `Y` exactly when it has one after viewing `X` and `Y` as a
 over `Spec ℤ`. -/
 theorem hasCompactification_relocalize_iff (g : B.obj hS ⟶ B.obj hS')
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
-    HasCompactification B S' hS' ((OverShriek.relocalizePresheafFunctor g).map f) ↔
+    HasCompactification B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f) ↔
       HasCompactification B S hS f := by
-  set Φ := OverShriek.relocalizePresheafFunctor g
+  set Φ := CategoryTheory.OverShriek.relocalizePresheafFunctor g
   constructor
   · rintro ⟨X'', j', p', hX'', hj', hj'qc, hp', hjp'⟩
     have _ := relocalizePresheaf_faithful g
@@ -128,3 +130,4 @@ theorem hasCompactification_relocalize_iff (g : B.obj hS ⟶ B.obj hS')
 end AlgebraicGeometry.Space
 
 end
+end Stacks

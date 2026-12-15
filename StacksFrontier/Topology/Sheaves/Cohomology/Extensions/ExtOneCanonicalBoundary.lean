@@ -71,7 +71,7 @@ variable {X : Type u} [TopologicalSpace X]
 derived functors of global sections with the connecting maps of their long exact sequence,
 composed with `ULift` into abelian groups one universe up. -/
 def liftedCohomologyDeltaFunctor :
-    DeltaFunctor (SheafOfModules.{u} R) AddCommGrpCat.{u + 1} :=
+    CategoryTheory.DeltaFunctor (SheafOfModules.{u} R) AddCommGrpCat.{u + 1} :=
   (DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives (secF R ⊤)).mapExact
     AddCommGrpCat.uliftFunctor.{u + 1, u}
 
@@ -79,7 +79,7 @@ def liftedCohomologyDeltaFunctor :
 universal. -/
 theorem liftedCohomologyDeltaFunctor_isUniversal :
     (liftedCohomologyDeltaFunctor R).IsUniversal := by
-  apply DeltaFunctor.isUniversal_of_isZero_injective
+  apply CategoryTheory.DeltaFunctor.isUniversal_of_isZero_injective
   intro n I hI
   exact Functor.map_isZero AddCommGrpCat.uliftFunctor.{u + 1, u}
     (Functor.isZero_rightDerived_obj_injective_succ (secF R ⊤) n I)
@@ -117,7 +117,7 @@ def extLiftedCohomologyDeltaIso :
     SiteModules.extDeltaFunctorForUnit R ≅ liftedCohomologyDeltaFunctor R := by
   have := SiteModules.extDeltaFunctorForUnit_isUniversal R
   have := liftedCohomologyDeltaFunctor_isUniversal R
-  exact DeltaFunctor.IsUniversal.isoOfIso (extLiftedCohomologyZeroIso R)
+  exact CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso (extLiftedCohomologyZeroIso R)
 
 /-- **Stacks 0B3A.** For a ringed space `(X, O_X)` and a sheaf of `O_X`-modules `F`, the
 canonical bijection `Ext^1_{Mod(O_X)}(O_X, F) → H^1(X, F)`, an isomorphism of abelian groups. -/
@@ -144,7 +144,7 @@ theorem extLiftedCohomologyDeltaIso_hom_app_zero_mk₀_id :
   have := SiteModules.extDeltaFunctorForUnit_isUniversal R
   have := liftedCohomologyDeltaFunctor_isUniversal R
   have h0 : (extLiftedCohomologyDeltaIso R).hom.app 0 = (extLiftedCohomologyZeroIso R).hom :=
-    DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero _
+    CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero _
   have hExt : Ext.addEquiv₀ (Ext.mk₀ (𝟙 (SheafOfModules.unit R))) =
       𝟙 (SheafOfModules.unit R) := by
     apply (Ext.mk₀_bijective _ _).injective
@@ -196,7 +196,7 @@ theorem extOneEquivFirstCohomologyCanonical_unique (M : SheafOfModules.{u} R)
     e = extOneEquivFirstCohomologyCanonical R M := by
   ext ξ
   obtain ⟨E, f, g, w, hS, hξ⟩ :=
-    (Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
+    (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
       (SheafOfModules.{u} R) (SheafOfModules.unit R) M).1 ξ
   rw [← hξ]
   exact (he E f g w hS).trans (extOneEquivFirstCohomologyCanonical_extClass R M E f g w hS).symm

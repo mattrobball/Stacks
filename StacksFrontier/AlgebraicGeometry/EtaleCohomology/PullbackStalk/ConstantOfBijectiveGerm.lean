@@ -33,15 +33,17 @@ bijective, so the restriction of `F` to `U` is a constant sheaf with value `A`.
 * [Stacks Project, Tag 093Q](https://stacks.math.columbia.edu/tag/093Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : Sheaf (SmallEtale.topology B S hS) (Type (u + 1))) (U : SmallEtale B S hS)
   {A : Type (u + 1)} (z : A → F.obj.obj (op U))
 
@@ -168,3 +170,4 @@ public theorem isConstant_overPullback_of_bijective_germ
 end AlgebraicGeometry
 
 end
+end Stacks

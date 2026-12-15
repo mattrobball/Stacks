@@ -24,13 +24,15 @@ field-valued point `Spec κ(s) ⟶ S` of the base.
 * [Stacks Project, Tag 0E97](https://stacks.math.columbia.edu/tag/0E97)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -38,21 +40,21 @@ variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 curves `p : X ⟶ S` and `s ∈ S` there is a cartesian square `V ⟶ X`, `g : V ⟶ Spec κ(s)` over
 `p` and `Spec κ(s) ⟶ S` such that `g` has genus at least two, no rational tail and no rational
 bridge, and `H⁰(V, 𝒪_V) = κ(s)`. -/
-theorem IsStableFamilyOfSchemes.exists_isPullback_fiber {X S : Scheme.{u}} {p : X ⟶ S}
+theorem IsStableFamilyOfSchemes.exists_isPullback_fiber {X S : AlgebraicGeometry.Scheme.{u}} {p : X ⟶ S}
     {hS : B.Contains S} (h : IsStableFamilyOfSchemes B hZ p hS) (s : S) :
-    ∃ (V : Scheme.{u}) (j : V ⟶ X) (g : V ⟶ Spec (.of (S.residueField s))),
+    ∃ (V : AlgebraicGeometry.Scheme.{u}) (j : V ⟶ X) (g : V ⟶ AlgebraicGeometry.Spec (.of (S.residueField s))),
       IsPullback j g p (S.fromSpecResidueField s) ∧
       HasGenusTwoNoRationalTailNoRationalBridge (S.residueField s) g ∧
-      IsIso ((Scheme.ΓSpecIso (.of (S.residueField s))).inv ≫ g.appTop) := by
+      IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (S.residueField s))).inv ≫ g.appTop) := by
   obtain ⟨hflat, hproper, hlfp, hfib, hstab⟩ := h
-  have hκ : B.Contains (Spec (.of (S.residueField s))) := B.residueField_spec_contains hS s
+  have hκ : B.Contains (AlgebraicGeometry.Spec (.of (S.residueField s))) := B.residueField_spec_contains hS s
   let F := curveFamilyOfFiberDimensionLE B hZ
     (integerSiteMap B hZ (Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact p hS) hS p)
     hflat hproper hlfp hfib
   let pt : Space.FieldValuedPoint B integerBase hZ (schemeSpace F.base).obj :=
     { carrier := S.residueField s
       contained := hκ
-      toBase := specULiftZIsTerminal.from _
+      toBase := AlgebraicGeometry.specULiftZIsTerminal.from _
       value := integerSiteMap B hZ hκ hS (S.fromSpecResidueField s) }
   obtain ⟨V, v, q, hq, hgen⟩ := hstab.2 pt
   have hval : yonedaEquiv.symm pt.value = yoneda.map pt.value :=
@@ -78,3 +80,4 @@ theorem IsStableFamilyOfSchemes.exists_isPullback_fiber {X S : Scheme.{u}} {p : 
 end AlgebraicGeometry
 
 end
+end Stacks

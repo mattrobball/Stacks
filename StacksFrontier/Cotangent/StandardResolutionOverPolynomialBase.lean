@@ -164,14 +164,16 @@ is the identity on pure tensors.
 * [Stacks Project, Tag 08QI](https://stacks.math.columbia.edu/tag/08QI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Simplicial
+open _root_.CategoryTheory Opposite Simplicial
 open scoped ChangeOfRings TensorProduct
 
 universe u v w
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- A polynomial algebra over a polynomial algebra is a polynomial algebra: if `B = A[κ]` and
 `P = B[ι]`, then `P = A[ι ⊕ κ]`. -/
@@ -187,13 +189,14 @@ public theorem IsPolynomialAlgebra.trans {A : Type u} {B P : Type w} [CommRing A
 /-- A polynomial algebra is formally smooth. -/
 @[ega "0 19.10.3", ega "0 19.3.3"]
 public theorem IsPolynomialAlgebra.formallySmooth {A : Type u} {P : Type w} [CommRing A]
-    [CommRing P] [Algebra A P] (hP : IsPolynomialAlgebra A P) : FormallySmooth A P := by
+    [CommRing P] [Algebra A P] (hP : IsPolynomialAlgebra A P) : _root_.Algebra.FormallySmooth A P := by
   obtain ⟨ι, ⟨e⟩⟩ := hP
-  exact FormallySmooth.of_equiv e
+  exact _root_.Algebra.FormallySmooth.of_equiv e
 
 end Algebra
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-- If `B` is a polynomial algebra over `A`, then every term of the standard resolution of a
 `B`-algebra `C` over `B` is a polynomial algebra over `A`; this is condition (1) of Tag 08QI for
@@ -244,6 +247,7 @@ public theorem standardResolution_isResolution_restrictScalars (A : Type u) [Com
 end CommAlgCat
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 /-- **Stacks Project, Tag 031K** at a tower whose upper step is a polynomial algebra. For
 `A → B → P` with `P` a polynomial algebra over `B`, the canonical injection
@@ -265,18 +269,19 @@ end KaehlerDifferential
 
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory.Pretriangulated
 
 /-- A triangle whose three objects are isomorphic to those of a distinguished triangle is, for a
 suitable choice of its three morphisms, itself distinguished. -/
 public theorem exists_distinguished_of_objIso {D : Type*} [Category* D] [Limits.HasZeroObject D]
     [HasShift D ℤ] [Preadditive D] [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
-    (T : Triangle D) (hT : T ∈ distinguishedTriangles) (X Y Z : D) (a : X ≅ T.obj₁)
+    (T : Pretriangulated.Triangle D) (hT : T ∈ Pretriangulated.distinguishedTriangles) (X Y Z : D) (a : X ≅ T.obj₁)
     (b : Y ≅ T.obj₂) (c : Z ≅ T.obj₃) :
     ∃ (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ X⟦(1 : ℤ)⟧),
-      Triangle.mk f g h ∈ distinguishedTriangles := by
+      Pretriangulated.Triangle.mk f g h ∈ Pretriangulated.distinguishedTriangles := by
   refine ⟨a.hom ≫ T.mor₁ ≫ b.inv, b.hom ≫ T.mor₂ ≫ c.inv,
     c.hom ≫ T.mor₃ ≫ a.inv⟦(1 : ℤ)⟧', ?_⟩
-  refine isomorphic_distinguished _ hT _ (Triangle.isoMk _ T a b c ?_ ?_ ?_)
+  refine Pretriangulated.isomorphic_distinguished _ hT _ (Pretriangulated.Triangle.isoMk _ T a b c ?_ ?_ ?_)
   · simp
   · simp
   · simp [← Functor.map_comp]
@@ -284,6 +289,7 @@ public theorem exists_distinguished_of_objIso {D : Type*} [Category* D] [Limits.
 end CategoryTheory.Pretriangulated
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-- The standard resolution of `C` over `B`, for a `B`-algebra `C` presented by an `Algebra`
 instance. -/
@@ -742,7 +748,7 @@ public theorem exists_distTriang_kaehlerDifferential_of_iso
         Pretriangulated.distinguishedTriangles (C := DerivedCategory (ModuleCat.{max u v} C)) := by
   obtain ⟨b⟩ := h08PU
   obtain ⟨a⟩ := nonempty_restrictedCotangentComplexShortComplex_X₁_iso.{u, v} A B C
-  exact Pretriangulated.exists_distinguished_of_objIso _
+  exact CategoryTheory.Pretriangulated.exists_distinguished_of_objIso _
     (DerivedCategory.triangleOfSES_distinguished
       (restrictedCotangentComplexShortComplex_shortExact.{u, v} A B C))
     _ _ _ a.symm b.symm (Iso.refl _)
@@ -782,7 +788,7 @@ public theorem exists_distTriang_derivedExtensionScalars_of_iso
   obtain ⟨e⟩ := hbaseChange
   obtain ⟨f, g, h, hT⟩ :=
     exists_distTriang_kaehlerDifferential_of_iso.{u, v} A B C h08PU
-  exact Pretriangulated.exists_distinguished_of_objIso _ hT _ _ _ e (Iso.refl _) (Iso.refl _)
+  exact CategoryTheory.Pretriangulated.exists_distinguished_of_objIso _ hT _ _ _ e (Iso.refl _) (Iso.refl _)
 
 end
 
@@ -968,7 +974,7 @@ degree `n` term is `B[ι_n]`, hence `A[ι_n ⊕ ι_B]`, and `ι_n ⊕ ι_B` inje
 union. -/
 public theorem restrictedResolution_isPolynomialAlgebraBelow {ιB : Type u}
     (eB : MvPolynomial ιB A ≃ₐ[A] B) (κ : Cardinal.{u})
-    (hκ : Cardinal.mk ((Σ m : ℕ, (((polynomialComonad.{u, u} B).toFunctor.iterate m).obj
+    (hκ : Cardinal.mk ((Σ m : ℕ, (((CategoryTheory.Functor.iterate (polynomialComonad.{u, u} B).toFunctor m)).obj
       (CommAlgCat.of B C) : Type u)) ⊕ ιB) ≤ κ) (n : SimplexCategoryᵒᵖ) :
     IsPolynomialAlgebraBelow A κ ((restrictedResolution A B C).obj n) := by
   obtain ⟨ι, hι, ⟨eP⟩⟩ :=
@@ -1026,7 +1032,7 @@ public theorem nonempty_q_restrictedCotangentComplex_iso_cotangentComplex_restri
   obtain ⟨ιB, ⟨eB⟩⟩ := hB
   refine ⟨restrictedCotangentDerivedLowerShriekIso A B C
       (max (standardResolutionVarCardinal A (restrictedBase A B C))
-        (Cardinal.mk ((Σ m : ℕ, (((polynomialComonad.{u, u} B).toFunctor.iterate m).obj
+        (Cardinal.mk ((Σ m : ℕ, (((CategoryTheory.Functor.iterate (polynomialComonad.{u, u} B).toFunctor m)).obj
           (CommAlgCat.of B C) : Type u)) ⊕ ιB)))
       (restrictedResolution_isPolynomialAlgebraBelow A B C eB _ (le_max_right _ _)) ≪≫
     (standardResolutionCotangentDerivedLowerShriekIsoOfLE A (restrictedBase A B C) _
@@ -1109,3 +1115,4 @@ end RestrictedTower
 end CommAlgCat
 
 end
+end Stacks

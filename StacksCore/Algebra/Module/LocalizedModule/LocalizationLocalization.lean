@@ -19,6 +19,7 @@ The equivalence is obtained by showing that the composite of the two canonical m
 
 @[expose] public section
 
+namespace Stacks
 suppress_compilation
 
 universe u v
@@ -27,34 +28,35 @@ variable {R : Type u} [CommSemiring R] (S S' : Submonoid R)
 variable {M : Type v} [AddCommMonoid M] [Module R M]
 
 namespace LocalizedModule
+open scoped _root_.LocalizedModule
 
 variable (M) in
 /-- The canonical map `M → S⁻¹(S'⁻¹M)`, the composite of the two localization maps. -/
 noncomputable def doubleMkLinearMap : M →ₗ[R] LocalizedModule S (LocalizedModule S' M) :=
-  mkLinearMap S (LocalizedModule S' M) ∘ₗ mkLinearMap S' M
+  LocalizedModule.mkLinearMap S (LocalizedModule S' M) ∘ₗ LocalizedModule.mkLinearMap S' M
 
 @[simp, grind =]
 theorem doubleMkLinearMap_apply (m : M) :
-    doubleMkLinearMap S S' M m = mk (mk m 1) 1 := by
+    doubleMkLinearMap S S' M m = LocalizedModule.mk (LocalizedModule.mk m 1) 1 := by
   simp [doubleMkLinearMap]
 
 instance : IsLocalizedModule (S ⊔ S') (doubleMkLinearMap S S' M) where
   map_units x := by
     obtain ⟨t, ht, t', ht', hx⟩ := Submonoid.mem_sup.mp x.property
     rw [← hx, map_mul]
-    exact (IsLocalizedModule.map_units (mkLinearMap S (LocalizedModule S' M)) ⟨t, ht⟩).mul <|
-      isUnit_algebraMap_end_of_isUnit S <| IsLocalizedModule.map_units (mkLinearMap S' M) ⟨t', ht'⟩
+    exact (IsLocalizedModule.map_units (LocalizedModule.mkLinearMap S (LocalizedModule S' M)) ⟨t, ht⟩).mul <|
+      isUnit_algebraMap_end_of_isUnit S <| IsLocalizedModule.map_units (LocalizedModule.mkLinearMap S' M) ⟨t', ht'⟩
   surj z := by
     induction z with | h y s => induction y with | h m s' =>
     refine ⟨(m, ⟨(s : R) * (s' : R), mul_mem (Submonoid.mem_sup_left s.property)
       (Submonoid.mem_sup_right s'.property)⟩), ?_⟩
-    rw [Submonoid.mk_smul, mul_smul, smul'_mk, smul'_mk, smul'_mk, mk_cancel', mk_cancel',
+    rw [Submonoid.mk_smul, mul_smul, LocalizedModule.smul'_mk, LocalizedModule.smul'_mk, LocalizedModule.smul'_mk, mk_cancel', mk_cancel',
       doubleMkLinearMap_apply]
   exists_of_eq {m m'} h := by
     simp only [doubleMkLinearMap_apply] at h
-    obtain ⟨u, hu⟩ := mk_eq.mp h
-    simp only [one_smul, Submonoid.smul_def, smul'_mk] at hu
-    obtain ⟨u', hu'⟩ := mk_eq.mp hu
+    obtain ⟨u, hu⟩ := LocalizedModule.mk_eq.mp h
+    simp only [one_smul, Submonoid.smul_def, LocalizedModule.smul'_mk] at hu
+    obtain ⟨u', hu'⟩ := LocalizedModule.mk_eq.mp hu
     refine ⟨⟨(u' : R) * (u : R),
       mul_mem (Submonoid.mem_sup_right u'.property) (Submonoid.mem_sup_left u.property)⟩, ?_⟩
     simpa [Submonoid.smul_def, mul_smul] using hu'
@@ -69,3 +71,4 @@ noncomputable def equivLocalizedModuleLocalizedModule :
   IsLocalizedModule.iso (S ⊔ S') (doubleMkLinearMap S S' M)
 
 end LocalizedModule
+end Stacks

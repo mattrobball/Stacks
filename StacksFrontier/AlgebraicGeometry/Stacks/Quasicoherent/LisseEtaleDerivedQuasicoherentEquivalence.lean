@@ -42,7 +42,8 @@ the source of `g^*`, which is `AlgebraicGeometry.Stack.etaleModules` up to unfol
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open DerivedCategory.KernelColocalization
 
 universe u w
@@ -79,7 +80,7 @@ def etaleQuotientDerivedQuasicoherentEquivalence :
     @DerivedCategoryB.isClosedUnderIsomorphisms_derivedCategoryB _ _ _ _ _
       (isWeakSerre_lisseAmbientModules B E h S hS 𝒳).isClosedUnderIsomorphisms
   haveI := isIso_derivedModuleLowerShriekAdjunction_unit B S hS 𝒳
-  Pretriangulated.quotientEquivalenceOfLeftAdjoint (derivedModuleRestriction B S hS 𝒳)
+  CategoryTheory.Pretriangulated.quotientEquivalenceOfLeftAdjoint (derivedModuleRestriction B S hS 𝒳)
     (derivedModuleLowerShriekAdjunction B S hS 𝒳)
     (DerivedCategoryB.derivedCategoryB (A := SheafOfModules.{u} (lisseAmbientRing B S hS 𝒳))
       (locallyQuasicoherentSheafFlatBaseChangeEtaleModules B E h S hS 𝒳))
@@ -134,7 +135,7 @@ def derivedQuasicoherentEquivalenceInverseIso :
     letI := HasDerivedCategory.standard (etaleModules B S hS 𝒳)
     letI := HasDerivedCategory.standard (SheafOfModules.{u} (lisseEtaleModuleRing B S hS 𝒳))
     (derivedQuasicoherentEquivalence B E h S hS 𝒳).inverse ≅
-      Pretriangulated.leftAdjointOfClass
+      CategoryTheory.Pretriangulated.leftAdjointOfClass
           (DerivedCategoryB.derivedCategoryB
             (locallyQuasicoherentSheafFlatBaseChangeEtaleModules B E h S hS 𝒳))
           (DerivedCategoryB.derivedCategoryB (lisseQuasicoherentModules B S hS 𝒳))
@@ -150,3 +151,4 @@ def derivedQuasicoherentEquivalenceInverseIso :
       B E h S hS 𝒳)
 
 end AlgebraicGeometry.Stack.LisseEtale
+end Stacks

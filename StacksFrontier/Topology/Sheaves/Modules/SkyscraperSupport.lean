@@ -57,13 +57,15 @@ clauses of a tagged result.
 * [Stacks Project, Tag 0G0R](https://stacks.math.columbia.edu/tag/0G0R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 variable {X : TopCat.{u}}
   (O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (x : X)
@@ -141,3 +143,4 @@ end Derived
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

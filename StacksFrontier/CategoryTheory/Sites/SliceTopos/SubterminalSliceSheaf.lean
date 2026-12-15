@@ -42,20 +42,22 @@ covering sieves correspond.
 * [Stacks Project, Tag 00Y1](https://stacks.math.columbia.edu/tag/00Y1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 namespace Stacks.Topos.Subterminal
 
 open Opposite
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
   {F : Cᵒᵖ ⥤ Type w} {j : D ⥤ C} [j.Full] [j.Faithful]
   [∀ X : Cᵒᵖ, Subsingleton (F.obj X)]
-  {J : GrothendieckTopology C} {K : GrothendieckTopology D}
+  {J : CategoryTheory.GrothendieckTopology C} {K : CategoryTheory.GrothendieckTopology D}
   (hsupp : ∀ U : C, Nonempty (F.obj (op U)) → j.essImage U)
   (hmem : ∀ B : D, Nonempty (F.obj (op (j.obj B))))
 
@@ -66,7 +68,7 @@ theorem restrictExtendIso_hom_naturality (H : Dᵒᵖ ⥤ Type w) {B B' : D} (k 
     (restrictExtendIso hsupp hmem H).hom.app (op B')
         ((extend F j hsupp H).map (j.map k).op p) =
       H.map k.op ((restrictExtendIso hsupp hmem H).hom.app (op B) p) :=
-  NatTrans.naturality_apply (restrictExtendIso hsupp hmem H).hom k.op p
+  CategoryTheory.NatTrans.naturality_apply (restrictExtendIso hsupp hmem H).hom k.op p
 
 include hsupp hmem in
 /-- Transporting a section of the extension over `j B` back to `B` along the morphism of `D`
@@ -84,11 +86,11 @@ support of `F` the extension is empty, and no covering sieve of such an object c
 family of elements, `F` itself being a sheaf with subsingleton values.  Over an object inside
 the support the extension is, after transport to the chosen object `A` of `D` above it, the
 sheaf `H`, and the covering sieves of `A` are exactly the pullbacks of those below. -/
-theorem isSheaf_extend (hF : Presheaf.IsSheaf J F)
-    (hcover : ∀ (A : D) (T : Sieve A), T ∈ K A ↔ T.functorPushforward j ∈ J (j.obj A))
-    {H : Dᵒᵖ ⥤ Type w} (hH : Presheaf.IsSheaf K H) :
-    Presheaf.IsSheaf J (extend F j hsupp H) := by
-  rw [isSheaf_iff_isSheaf_of_type]
+theorem isSheaf_extend (hF : CategoryTheory.Presheaf.IsSheaf J F)
+    (hcover : ∀ (A : D) (T : CategoryTheory.Sieve A), T ∈ K A ↔ T.functorPushforward j ∈ J (j.obj A))
+    {H : Dᵒᵖ ⥤ Type w} (hH : CategoryTheory.Presheaf.IsSheaf K H) :
+    CategoryTheory.Presheaf.IsSheaf J (extend F j hsupp H) := by
+  rw [CategoryTheory.isSheaf_iff_isSheaf_of_type]
   intro U S hS x hx
   by_cases hU : Nonempty (F.obj (op U))
   swap
@@ -101,7 +103,7 @@ theorem isSheaf_extend (hF : Presheaf.IsSheaf J F)
   have hTK : (S.pullback (srcIso hsupp s₀).hom).functorPullback j ∈ K (srcObj hsupp s₀) := by
     rw [hcover, functorPushforward_functorPullback_of_essImage hmem hsupp]
     exact J.pullback_stable _ hS
-  obtain ⟨t, ht, htu⟩ := (isSheaf_iff_isSheaf_of_type K H).mp hH _ hTK
+  obtain ⟨t, ht, htu⟩ := (CategoryTheory.isSheaf_iff_isSheaf_of_type K H).mp hH _ hTK
     (fun B g hg ↦ (restrictExtendIso hsupp hmem H).hom.app (op B)
       (x (j.map g ≫ (srcIso hsupp s₀).hom) (harr g hg)))
     (by
@@ -109,7 +111,7 @@ theorem isSheaf_extend (hF : Presheaf.IsSheaf J F)
       rw [← restrictExtendIso_hom_naturality, ← restrictExtendIso_hom_naturality]
       congr 1
       exact hx (j.map k₁) (j.map k₂) (harr g₁ h₁) (harr g₂ h₂)
-        (by rw [← Category.assoc, ← j.map_comp, hk, j.map_comp, Category.assoc]))
+        (by rw [← CategoryTheory.Category.assoc, ← j.map_comp, hk, j.map_comp, CategoryTheory.Category.assoc]))
   refine ⟨⟨s₀, t⟩, ?_, ?_⟩
   · intro V f hf
     have hgT : ((S.pullback (srcIso hsupp s₀).hom).functorPullback j).arrows
@@ -150,22 +152,22 @@ theorem isSheaf_extend (hF : Presheaf.IsSheaf J F)
           (srcIso hsupp (F.map (j.map g ≫ (srcIso hsupp s₀).hom).op q.1)).hom ≫
             (j.map g ≫ (srcIso hsupp s₀).hom) ≫ (srcIso hsupp s₀).inv = j.map g
       simp
-    rw [← Functor.map_comp_apply, ← op_comp, hkey]
+    rw [← CategoryTheory.Functor.map_comp_apply, ← CategoryTheory.op_comp, hkey]
 
 section Equivalence
 
-variable [j.IsContinuous K J] (hF : Presheaf.IsSheaf J F)
-  (hcover : ∀ (A : D) (T : Sieve A), T ∈ K A ↔ T.functorPushforward j ∈ J (j.obj A))
+variable [j.IsContinuous K J] (hF : CategoryTheory.Presheaf.IsSheaf J F)
+  (hcover : ∀ (A : D) (T : CategoryTheory.Sieve A), T ∈ K A ↔ T.functorPushforward j ∈ J (j.obj A))
 
 include hsupp hmem hcover in
 /-- **Every sheaf on `D` is the restriction of one over `F`**, namely of its extension by the
 empty set, whose structure map to `F` is the projection. -/
 theorem essSurj_sliceRestriction : (sliceRestriction (j := j) (K := K) hF).EssSurj where
   mem_essImage H :=
-    ⟨Over.mk (Y := (⟨extend F j hsupp H.obj,
-        isSheaf_extend hsupp hmem hF hcover H.property⟩ : Sheaf J (Type w)))
-      (ObjectProperty.homMk (extendπ F j hsupp H.obj)),
-      ⟨ObjectProperty.isoMk _ (restrictExtendIso hsupp hmem H.obj)⟩⟩
+    ⟨CategoryTheory.Over.mk (Y := (⟨extend F j hsupp H.obj,
+        isSheaf_extend hsupp hmem hF hcover H.property⟩ : CategoryTheory.Sheaf J (Type w)))
+      (CategoryTheory.ObjectProperty.homMk (extendπ F j hsupp H.obj)),
+      ⟨CategoryTheory.ObjectProperty.isoMk _ (restrictExtendIso hsupp hmem H.obj)⟩⟩
 
 include hsupp hmem hcover in
 /-- **[Stacks, Tag 0791] for a subterminal sheaf, in an arbitrary coefficient universe.**  Let
@@ -180,7 +182,7 @@ plain restriction and Mathlib's `OverPresheafAux`, which exists only at the hom 
 needed. -/
 @[sga "4 III 5.4" "special case", sga "4 VI 7.3.2" "special case"]
 noncomputable def sliceEquivalence :
-    Sheaf K (Type w) ≌ Over (⟨F, hF⟩ : Sheaf J (Type w)) :=
+    CategoryTheory.Sheaf K (Type w) ≌ CategoryTheory.Over (⟨F, hF⟩ : CategoryTheory.Sheaf J (Type w)) :=
   haveI : (sliceRestriction (j := j) (K := K) hF).IsEquivalence :=
     ⟨faithful_sliceRestriction hsupp hF, full_sliceRestriction hsupp hF,
       essSurj_sliceRestriction hsupp hmem hF hcover⟩
@@ -199,3 +201,4 @@ end Stacks.Topos.Subterminal
 end CategoryTheory
 
 end
+end Stacks

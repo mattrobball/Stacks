@@ -56,9 +56,10 @@ No `@[stacks]` attribute is placed here: the theorem is conditional on the unit 
 * [Stacks Project, Tag 0E2A](https://stacks.math.columbia.edu/tag/0E2A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
 open scoped ChangeOfRings
 
@@ -275,3 +276,4 @@ theorem derivedBaseChangeSquareIso_mate_eq
 end Dualizing
 
 end
+end Stacks

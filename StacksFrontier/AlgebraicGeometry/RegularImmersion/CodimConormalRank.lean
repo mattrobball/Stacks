@@ -47,7 +47,7 @@ of rank `c`.** -/
 theorem IsRegularClosedImmersionOfCodim.isFiniteLocallyFreeOfRank_conormalModule
     {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] {c : ℕ}
     (h : IsRegularClosedImmersionOfCodim i c) :
-    _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (Stacks.Chow.conormalModule i) c := by
   have := Stacks.Chow.isFiniteLocallyFree_conormalModule i h.isRegularImmersion
   refine Scheme.Modules.isFiniteLocallyFreeOfRank_of_forall_fiberRank_eq _ c fun z => ?_

@@ -46,17 +46,19 @@ the sections functor `CategoryTheory.sheafSections` at `V`.
 * [Stacks Project, Tag 0BKZ](https://stacks.math.columbia.edu/tag/0BKZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] SmallEtale.isGrothendieckAbelian_sheaf_succ
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
   (V : SmallEtale B X hX)
 
 /-- Restriction of abelian étale sheaves to an object of the small étale site preserves injective
@@ -128,12 +130,12 @@ public def etaleStalkAbelianRestrictionIso (p : GeometricPoint V.obj.left.obj)
 sheaf on `X` whose support consists of closed points. Then the support of the restriction of `F`
 to an object `V` of the small étale site consists of closed points. -/
 public theorem supportSheaf_abelianRestriction_subset_closedPoints
-    (K : Type u) [Field K] [IsSepClosed K] (f : X ⟶ Spec (.of K)) [LocallyOfFiniteType f]
+    (K : Type u) [Field K] [IsSepClosed K] (f : X ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.LocallyOfFiniteType f]
     (F : Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u + 1})
     (hF : supportSheaf B X hX F ⊆ {x : X | IsClosed ({x} : Set X)}) :
     supportSheaf B V.obj.left.obj V.obj.left.property ((abelianRestriction B X hX V).obj F) ⊆
       {v : V.obj.left.obj | IsClosed ({v} : Set V.obj.left.obj)} := by
-  have : Etale (B.inclusion.map V.obj.hom) := V.property
+  have : AlgebraicGeometry.Etale (B.inclusion.map V.obj.hom) := V.property
   rintro v ⟨p, hp, hne⟩
   have h1 : ¬ IsZero (etaleStalk B V.obj.left.obj V.obj.left.property p
       ((abelianRestriction B X hX V).obj F).obj) := fun hz =>
@@ -154,13 +156,13 @@ object of the small étale site.** Let `K` be separably closed, `X` locally of f
 and `V` an object of that site whose underlying scheme is quasi-compact. Then the right derived
 functors of sections over `V` vanish on `F` in positive degrees. -/
 public theorem isZero_rightDerived_sections_of_supportSheaf_subset_closedPoints
-    (K : Type u) [Field K] [IsSepClosed K] (f : X ⟶ Spec (.of K)) [LocallyOfFiniteType f]
+    (K : Type u) [Field K] [IsSepClosed K] (f : X ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.LocallyOfFiniteType f]
     (F : Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u + 1})
     (hF : supportSheaf B X hX F ⊆ {x : X | IsClosed ({x} : Set X)})
     (hV : CompactSpace V.obj.left.obj) (p : ℕ) (hp : 0 < p) :
     IsZero ((((sheafSections (SmallEtale.topology B X hX)
       AddCommGrpCat.{u + 1}).obj (op V)).rightDerived p).obj F) := by
-  have : Etale (B.inclusion.map V.obj.hom) := V.property
+  have : AlgebraicGeometry.Etale (B.inclusion.map V.obj.hom) := V.property
   have := hV
   exact isZero_rightDerived_sections_of_subsingleton_sheafH_abelianRestriction B X hX V F p
     ((subsingleton_sheafH_and_epi_counit_of_supportSheaf_subset_closedPoints B K
@@ -170,3 +172,4 @@ public theorem isZero_rightDerived_sections_of_supportSheaf_subset_closedPoints
 end AlgebraicGeometry
 
 end
+end Stacks

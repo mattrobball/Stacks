@@ -36,6 +36,7 @@ stage to the ring-level statement of Stacks 09RE.
 * [Stacks Project, Tag 071Q](https://stacks.math.columbia.edu/tag/071Q)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedTildeOfIso
 attribute [local instance] AlgebraicGeometry.Space.additive_spacesEtaleModelModulesEquiv_functor
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -44,11 +45,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 𝒟 𝒟' 𝒜 : Type*} [Category 𝒞] [Category 𝒟] [Category 𝒟'] [Category 𝒜]
   {F : 𝒞 ⥤ 𝒟} {G : 𝒟 ⥤ 𝒟'} {Q : 𝒞 ⥤ 𝒜} {Φ : 𝒜 ⥤ 𝒟'}
@@ -79,15 +81,16 @@ theorem exists_map_eq_of_isoComp (e : F ⋙ G ≅ Q ⋙ Φ) [G.Full] [G.Faithful
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] RingedSite.hasSheafCompose_forget₂_ringCat
-  _root_.AlgebraicGeometry.SmallEtale.preservesFiniteLimits_associatedModule
+  SmallEtale.preservesFiniteLimits_associatedModule
 
 attribute [local instance high] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
-  (p : Spec (CommRingCat.of A) ⟶ S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
+  (p : AlgebraicGeometry.Spec (CommRingCat.of A) ⟶ S)
 
 /-- **The derived functor of `M ↦ ε^*(M̃)` is fully faithful on `D(A)`**: it is the derived
 functor of `~`, fully faithful into `D_QCoh(𝒪_{Spec A})` (Stacks 06Z0), followed by `ε^*`,
@@ -95,12 +98,12 @@ fully faithful on `D_QCoh(𝒪_{Spec A})` (Stacks 071Q). -/
 def representedTildeMapDerivedCategoryFullyFaithful :
     (representedTilde B S hS hA p).mapDerivedCategory.FullyFaithful := by
   let T := BigFppfOver.mk B S hS hA p
-  haveI : (tilde.functor (CommRingCat.of A)).Additive := ⟨tilde.map_add _ _⟩
-  haveI : PreservesFiniteColimits (tilde.functor (CommRingCat.of A)) :=
+  haveI : (AlgebraicGeometry.tilde.functor (CommRingCat.of A)).Additive := ⟨AlgebraicGeometry.tilde.map_add _ _⟩
+  haveI : PreservesFiniteColimits (AlgebraicGeometry.tilde.functor (CommRingCat.of A)) :=
     Stacks.AffineTilde.preservesFiniteColimits_tildeFunctor (CommRingCat.of A)
-  haveI : PreservesFiniteLimits (tilde.functor (CommRingCat.of A)) :=
+  haveI : PreservesFiniteLimits (AlgebraicGeometry.tilde.functor (CommRingCat.of A)) :=
     AlgebraicGeometry.tilde.preservesFiniteLimits _
-  let Fd := (tilde.functor (CommRingCat.of A)).mapDerivedCategory
+  let Fd := (AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapDerivedCategory
   let L : DerivedCategory (ModuleCat.{u} A) ⥤
       (representedSchemeDerivedQcoh B S hS T).FullSubcategory :=
     ObjectProperty.lift _ Fd fun M => representedSchemeDerivedQcoh_tilde B S hS hA p M
@@ -225,7 +228,7 @@ theorem pointTensor_Q_map_eq_iff {C C' : CochainComplex (ModuleCat.{u} A) ℤ} (
   have : eg.functor.mapDerivedCategory.Faithful := DE.faithful_functor
   have : ((representedTilde B S hS hA p).mapDerivedCategory ⋙
       eg.functor.mapDerivedCategory).Faithful := Functor.Faithful.comp _ _
-  exact Functor.map_eq_iff_of_isoComp (pointTensorQCompIso B S hS hA p g) u u'
+  exact CategoryTheory.Functor.map_eq_iff_of_isoComp (pointTensorQCompIso B S hS hA p g) u u'
 
 /-- **Every morphism `T_ψ(C) ⟶ T_ψ(C')` in `D(𝒪_X)` is induced by a map of complexes**, for
 `X ≅ h_{Spec A}`, the ring isomorphism `ψ` of
@@ -256,7 +259,7 @@ theorem exists_pointTensor_Q_map_eq {C C' : CochainComplex (ModuleCat.{u} A) ℤ
   have : eg.functor.mapDerivedCategory.Full := DE.full_functor
   have : ((representedTilde B S hS hA p).mapDerivedCategory ⋙
       eg.functor.mapDerivedCategory).Full := Functor.Full.comp _ _
-  refine Functor.exists_map_eq_of_isoComp (pointTensorQCompIso B S hS hA p g) (fun ψ => ?_) φ
+  refine CategoryTheory.Functor.exists_map_eq_of_isoComp (pointTensorQCompIso B S hS hA p g) (fun ψ => ?_) φ
   let ι := DerivedCategory.quotientCompQhIso (ModuleCat.{u} A)
   obtain ⟨v, hv⟩ := (CochainComplex.IsKProjective.Qh_map_bijective C
     ((HomotopyCategory.quotient _ _).obj C')).surjective (ι.hom.app C ≫ ψ ≫ ι.inv.app C')
@@ -270,3 +273,4 @@ theorem exists_pointTensor_Q_map_eq {C C' : CochainComplex (ModuleCat.{u} A) ℤ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

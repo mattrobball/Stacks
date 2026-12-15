@@ -23,9 +23,10 @@ modules concentrated in degrees `[a, b]`.
 * [Stacks Project, Tag 064K](https://stacks.math.columbia.edu/tag/064K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 universe u
 
@@ -42,10 +43,10 @@ resolution `F → M[0]` (Stacks 064K) computes `P ⊗^L M` as `P ⊗ F`, so `P` 
 `[a, b]` (Stacks 0654). -/
 @[sga "6 I 5.4" "Necessity direction"]
 theorem hasFlatRepresentative_of_isZero_homology_tensor {R : Type u} [CommRing R]
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat) (a b : ℤ)
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) (a b : ℤ)
     (h : ∀ (M : ModuleCat.{u} R) (F : CochainComplex (ModuleCat.{u} R) ℤ)
       (f : F ⟶ (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj M), QuasiIso f →
-        F.KFlat → F.IsStrictlyLE 0 → (∀ n : ℤ, Module.Free R (F.X n)) → ∀ i : ℤ,
+        (Stacks.CochainComplex.KFlat F) → F.IsStrictlyLE 0 → (∀ n : ℤ, Module.Free R (F.X n)) → ∀ i : ℤ,
           i ∉ Set.Icc a b → IsZero ((P ⊗ F).homology i)) :
     HasFlatRepresentative (DerivedCategory.Q.obj P) a b := by
   refine (hasTorAmplitude_iff_hasFlatRepresentative (canonicalTensorComparison R)
@@ -62,3 +63,4 @@ theorem hasFlatRepresentative_of_isZero_homology_tensor {R : Type u} [CommRing R
 end StacksDraft.TorAmplitude
 
 end
+end Stacks

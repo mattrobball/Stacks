@@ -83,7 +83,7 @@ nothing here identifies the two.
 @[expose] public noncomputable section
 
 open CategoryTheory MonoidalCategory Opposite AlgebraicGeometry
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 universe v u w
 

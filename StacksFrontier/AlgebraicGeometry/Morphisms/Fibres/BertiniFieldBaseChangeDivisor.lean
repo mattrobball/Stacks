@@ -151,9 +151,9 @@ omit [Algebra D.k M] [IsScalarTower D.k K M] in
 global section of `L` to its one-step pullback. -/
 theorem pullbackCompModuleIso_hom_app (s : Γ(D.L, ⊤)) :
     Scheme.Modules.Hom.app (D.pullbackCompModuleIso K M).hom ⊤
-        (pullbackGlobalSections ((D.baseChangeFamily K).baseChangeToX M)
-          (D.baseChangeFamily K).L (pullbackGlobalSections (D.baseChangeToX K) D.L s)) =
-      pullbackGlobalSections (D.baseChangeToXTwice K M) D.L s :=
+        (AlgebraicGeometry.pullbackGlobalSections ((D.baseChangeFamily K).baseChangeToX M)
+          (D.baseChangeFamily K).L (AlgebraicGeometry.pullbackGlobalSections (D.baseChangeToX K) D.L s)) =
+      AlgebraicGeometry.pullbackGlobalSections (D.baseChangeToXTwice K M) D.L s :=
   AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_comp
     ((D.baseChangeFamily K).baseChangeToX M) (D.baseChangeToX K) D.L s
 
@@ -164,14 +164,14 @@ the indices corresponding under `dim_K (K ⊗_k V) = dim_k V`. -/
 theorem pullbackCompModuleIso_hom_app_sectionOf_basis
     (j : Fin (Module.finrank (D.baseChangeFamily K).k (D.baseChangeFamily K).V)) :
     Scheme.Modules.Hom.app (D.pullbackCompModuleIso K M).hom ⊤
-        (pullbackGlobalSections ((D.baseChangeFamily K).baseChangeToX M)
+        (AlgebraicGeometry.pullbackGlobalSections ((D.baseChangeFamily K).baseChangeToX M)
           (D.baseChangeFamily K).L
           ((D.baseChangeFamily K).sectionOf ((D.baseChangeFamily K).basis j))) =
-      pullbackGlobalSections (D.baseChangeToXTwice K M) D.L
+      AlgebraicGeometry.pullbackGlobalSections (D.baseChangeToXTwice K M) D.L
         (D.sectionOf (D.basis (finCongr (D.finrank_baseChangeFamily K) j))) := by
   rw [show ((D.baseChangeFamily K).sectionOf ((D.baseChangeFamily K).basis j) :
         Γ((D.baseChangeFamily K).L, ⊤)) =
-      pullbackGlobalSections (D.baseChangeToX K) D.L
+      AlgebraicGeometry.pullbackGlobalSections (D.baseChangeToX K) D.L
         (D.sectionOf (D.basis (finCongr (D.finrank_baseChangeFamily K) j))) from
     D.sectionOf_baseChangeFamily_basis K j]
   exact D.pullbackCompModuleIso_hom_app K M _
@@ -193,10 +193,10 @@ theorem specializedDivisor_baseChangeFamily_eq_comap
     (D.baseChangeFamily K).specializedDivisor M a' =
       (D.specializedDivisor F a).comap (D.baseChangeComparison K F M) := by
   have hcomap : (D.specializedDivisor F a).comap (D.baseChangeComparison K F M) =
-      zeroScheme ((D.baseChangeFamily K).baseChange M)
+      AlgebraicGeometry.zeroScheme ((D.baseChangeFamily K).baseChange M)
         ((Scheme.Modules.pullback (D.baseChangeToXTwice K M)).obj D.L)
         (∑ i, (D.baseChangeFamily K).baseChangeScalar M (algebraMap F M (a i)) •
-          pullbackGlobalSections (D.baseChangeToXTwice K M) D.L (D.sectionOf (D.basis i))) :=
+          AlgebraicGeometry.pullbackGlobalSections (D.baseChangeToXTwice K M) D.L (D.sectionOf (D.basis i))) :=
     (zeroScheme_sum_smul_comap D.L (D.baseChangeToX F) (D.baseChangeComparison K F M)
       (D.baseChangeToXTwice K M) (D.baseChangeComparison_comp_baseChangeToX K F M)
       (fun i => D.baseChangeScalar F (a i))
@@ -204,7 +204,7 @@ theorem specializedDivisor_baseChangeFamily_eq_comap
       (fun i => D.appTop_baseChangeComparison_baseChangeScalar K F M (a i))
       (fun i => D.sectionOf (D.basis i))).symm
   rw [hcomap]
-  refine zeroScheme_eq_of_iso (D.pullbackCompModuleIso K M) ?_
+  refine AlgebraicGeometry.zeroScheme_eq_of_iso (D.pullbackCompModuleIso K M) ?_
   show Scheme.Modules.Hom.app (D.pullbackCompModuleIso K M).hom ⊤
       ((D.baseChangeFamily K).specializedSection M a') = _
   rw [specializedSection]
@@ -212,7 +212,7 @@ theorem specializedDivisor_baseChangeFamily_eq_comap
   refine Eq.trans (Finset.sum_congr rfl fun j _ => ?_)
     (Equiv.sum_comp (finCongr (D.finrank_baseChangeFamily K))
       (fun i => (D.baseChangeFamily K).baseChangeScalar M (algebraMap F M (a i)) •
-        pullbackGlobalSections (D.baseChangeToXTwice K M) D.L (D.sectionOf (D.basis i))))
+        AlgebraicGeometry.pullbackGlobalSections (D.baseChangeToXTwice K M) D.L (D.sectionOf (D.basis i))))
   rw [ha' j, Scheme.Modules.Hom.app_smul]
   exact congrArg
     (fun z => (D.baseChangeFamily K).baseChangeScalar M

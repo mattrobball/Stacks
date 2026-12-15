@@ -219,7 +219,7 @@ comparison morphisms of presentations `P → R'[S']` and `R'[S'] → P''` is the
 comparison morphism `P → P''` of the outer square. Hence the canonical maps of naive cotangent
 complexes `NL_{S/R} → NL_{S'/R'} → NL_{S''/R''}` compose to the canonical map
 `NL_{S/R} → NL_{S''/R''}`. -/
-public theorem defaultHom_comp_defaultHom (P : Generators R S ι) (P'' : Generators R'' S'' ι'') :
+public theorem _root_.Stacks.Algebra.Generators.defaultHom_comp_defaultHom (P : Generators R S ι) (P'' : Generators R'' S'' ι'') :
     (defaultHom (self R' S') P'').comp (defaultHom P (self R' S')) = defaultHom P P'' :=
     by apply Stacks.NaiveCotangent.Functoriality.solution
 
@@ -350,7 +350,7 @@ Moreover:
 @[stacks 06RQ "The functoriality of the naive cotangent complex in the square: kernels, the
 maps of complexes `NL(α) → NL(α')` and `NL(α) ⊗_S S' → NL(α')`, the canonical map of the
 canonical presentations, and its compatibility with composition."]
-theorem naiveCotangentComplex_functorial (P : Generators R S ι) (P' : Generators R' S' ι') :
+theorem _root_.Stacks.Algebra.Generators.naiveCotangentComplex_functorial (P : Generators R S ι) (P' : Generators R' S' ι') :
     (∀ f : P.Hom P', P.ker.map f.toAlgHom ≤ P'.ker) ∧
     (∀ f : P.Hom P',
       Extension.CotangentSpace.map f.toExtensionHom ∘ₗ P.toExtension.cotangentComplex =
@@ -368,7 +368,7 @@ theorem naiveCotangentComplex_functorial (P : Generators R S ι) (P' : Generator
       (defaultHom (self R' S') (self R'' S'')).comp (defaultHom (self R S) (self R' S')) =
         defaultHom (self R S) (self R'' S'')) := by
   refine ⟨fun f ↦ ?_, fun f ↦ Extension.CotangentSpace.map_comp_cotangentComplex _, fun f ↦ ?_,
-    fun s ↦ by simp, fun R'' S'' _ _ _ _ _ _ _ _ _ _ ↦ defaultHom_comp_defaultHom _ _⟩
+    fun s ↦ by simp, fun R'' S'' _ _ _ _ _ _ _ _ _ _ ↦ Stacks.Algebra.Generators.defaultHom_comp_defaultHom _ _⟩
   · rw [Ideal.map_le_iff_le_comap]
     intro x hx
     rw [ker_eq_ker_aeval_val, RingHom.mem_ker] at hx

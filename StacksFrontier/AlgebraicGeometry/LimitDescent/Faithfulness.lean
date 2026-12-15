@@ -49,11 +49,13 @@ finiteness hypotheses are carried for uniformity with the other parts of the tag
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.LimitDescent
+open scoped _root_.AlgebraicGeometry
 
 /-- **Faithfulness in Stacks Tag 0EY1**, under the extra hypothesis `Small.{u} I`.
 
@@ -66,14 +68,14 @@ The index type is assumed `u`-small, where `u` is the universe of the schemes; s
 implementation notes. -/
 theorem eventually_eq_of_baseChange_eq_of_small
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)] [Small.{u} I]
-    (D : Iᵒᵖ ⥤ Scheme.{u})
-    [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)]
+    (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)]
     (c : Cone D) (hc : IsLimit c) (i : I)
     (Xᵢ Yᵢ : Over (D.obj (.op i)))
     (hXqc : CompactSpace Xᵢ.left) (hXqs : QuasiSeparatedSpace Xᵢ.left)
     (hYqc : CompactSpace Yᵢ.left) (hYqs : QuasiSeparatedSpace Yᵢ.left)
-    (hX : LocallyOfFinitePresentation Xᵢ.hom)
-    (hY : LocallyOfFinitePresentation Yᵢ.hom)
+    (hX : AlgebraicGeometry.LocallyOfFinitePresentation Xᵢ.hom)
+    (hY : AlgebraicGeometry.LocallyOfFinitePresentation Yᵢ.hom)
     (f g : Xᵢ ⟶ Yᵢ)
     (hfg : (Over.pullback (c.π.app (.op i))).map f =
       (Over.pullback (c.π.app (.op i))).map g) :
@@ -120,3 +122,4 @@ theorem eventually_eq_of_baseChange_eq_of_small
   · simp only [Over.pullback_map_left, pullback.lift_snd]
 
 end AlgebraicGeometry.LimitDescent
+end Stacks

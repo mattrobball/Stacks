@@ -21,6 +21,7 @@ variable, and `Tor'`, which derives the first.
 * [The Stacks Project, Tag 00M1](https://stacks.math.columbia.edu/tag/00M1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -47,3 +48,4 @@ public theorem isZero_Tor'_one_of_field {k : Type u} [Field k] (M N : ModuleCat.
   isZero_Tor'_succ_of_field M N 0
 
 end
+end Stacks

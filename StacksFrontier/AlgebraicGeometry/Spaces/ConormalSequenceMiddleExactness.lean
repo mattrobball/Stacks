@@ -248,18 +248,20 @@ it, through `AlgebraicGeometry.Space.exact_conormalSequence_universalThickening`
 * [Stacks Project, Tag 01UZ](https://stacks.math.columbia.edu/tag/01UZ), the scheme case.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Bb : AlgebraicSpaces B S hS}
 
 section Middle
@@ -388,3 +390,4 @@ end Middle
 end AlgebraicGeometry.Space
 
 end
+end Stacks

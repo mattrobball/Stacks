@@ -19,6 +19,7 @@ an `R`-algebra `B`.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 section Semiring
@@ -32,9 +33,9 @@ Taking `A = S⁻¹R` gives compatibility with localization. -/
 @[stacks 0C6F "(1)"]
 theorem TensorAlgebra.exists_algEquiv_baseChange :
     ∃ e : TensorAlgebra A (A ⊗[R] M) ≃ₐ[A] A ⊗[R] TensorAlgebra R M,
-      ∀ m : M, e (ι A (1 ⊗ₜ[R] m)) = 1 ⊗ₜ[R] ι R m :=
-  ⟨.ofAlgHom (lift A ((ι R).baseChange A))
-      (AlgHom.liftEquiv R A _ _ (lift R ((ι A).restrictScalars R ∘ₗ TensorProduct.mk R A M 1)))
+      ∀ m : M, e (TensorAlgebra.ι A (1 ⊗ₜ[R] m)) = 1 ⊗ₜ[R] TensorAlgebra.ι R m :=
+  ⟨.ofAlgHom (TensorAlgebra.lift A ((TensorAlgebra.ι R).baseChange A))
+      (AlgHom.liftEquiv R A _ _ (TensorAlgebra.lift R ((TensorAlgebra.ι A).restrictScalars R ∘ₗ TensorProduct.mk R A M 1)))
       (by ext; simp) (by ext; simp), fun m => by simp⟩
 
 /-- The symmetric algebra of a base change is isomorphic to the base change of the symmetric
@@ -43,10 +44,10 @@ Taking `A = S⁻¹R` gives compatibility with localization. -/
 @[stacks 0C6F "(2)"]
 theorem SymmetricAlgebra.exists_algEquiv_baseChange :
     ∃ e : SymmetricAlgebra A (A ⊗[R] M) ≃ₐ[A] A ⊗[R] SymmetricAlgebra R M,
-      ∀ m : M, e (ι A (A ⊗[R] M) (1 ⊗ₜ[R] m)) = 1 ⊗ₜ[R] ι R M m :=
-  ⟨.ofAlgHom (lift ((ι R M).baseChange A))
+      ∀ m : M, e (SymmetricAlgebra.ι A (A ⊗[R] M) (1 ⊗ₜ[R] m)) = 1 ⊗ₜ[R] SymmetricAlgebra.ι R M m :=
+  ⟨.ofAlgHom (SymmetricAlgebra.lift ((SymmetricAlgebra.ι R M).baseChange A))
       (AlgHom.liftEquiv R A _ _
-        (lift ((ι A (A ⊗[R] M)).restrictScalars R ∘ₗ TensorProduct.mk R A M 1)))
+        (SymmetricAlgebra.lift ((SymmetricAlgebra.ι A (A ⊗[R] M)).restrictScalars R ∘ₗ TensorProduct.mk R A M 1)))
       (by ext; simp) (by ext; simp), fun m => by simp⟩
 
 end Semiring
@@ -89,7 +90,8 @@ Taking `A = S⁻¹R` gives compatibility with localization. -/
 @[stacks 0C6F "(3)"]
 theorem ExteriorAlgebra.exists_algEquiv_baseChange :
     ∃ e : ExteriorAlgebra A (A ⊗[R] M) ≃ₐ[A] A ⊗[R] ExteriorAlgebra R M,
-      ∀ m : M, e (ι A (1 ⊗ₜ[R] m)) = 1 ⊗ₜ[R] ι R m :=
-  ⟨(baseChangeEquiv R M A).symm, baseChangeEquiv_symm_apply R M A 1⟩
+      ∀ m : M, e (ExteriorAlgebra.ι A (1 ⊗ₜ[R] m)) = 1 ⊗ₜ[R] ExteriorAlgebra.ι R m :=
+  ⟨(ExteriorAlgebra.baseChangeEquiv R M A).symm, ExteriorAlgebra.baseChangeEquiv_symm_apply R M A 1⟩
 
 end Ring
+end Stacks

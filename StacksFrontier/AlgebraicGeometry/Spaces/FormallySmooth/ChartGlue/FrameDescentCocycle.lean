@@ -48,7 +48,7 @@ def F₃Action : B ⊗[A] (B ⊗[A] B) →ₐ[A] Module.End A (F₃ (A' := A') R
   Algebra.TensorProduct.lift
     ((Module.End.rTensorAlgHom A B (E₂ (A' := A') R A B)).comp (Algebra.lsmul A A B))
     ((Module.End.lTensorAlgHom A (E₂ (A' := A') R A B) B).comp
-      (targetTensorAction A B (frameModuleCat (A' := A') R B)))
+      (ModuleCat.targetTensorAction A B (frameModuleCat (A' := A') R B)))
     fun _ _ ↦ by ext; rfl
 
 /-- The `B ⊗ (B ⊗ B)`-module structure on the triple pullback given by `F₃Action`. -/
@@ -112,7 +112,7 @@ abbrev e₁₃ : C₂ A B hC₂ ⟶ C₃ hC₃ := ObjectProperty.homMk (CommAlgC
 /-- `id ⊗ σ : B ⊗ M → B ⊗ (B ⊗ M)`, semilinear along `e₁₂`. -/
 def Lσ : E₂ (A' := A') R A B →ₛₗ[((e₁₂ₐ (A' := A') A B : B ⊗[A] B →ₐ[A'] B ⊗[A] (B ⊗[A] B)) :
     B ⊗[A] B →+* B ⊗[A] (B ⊗[A] B))] F₃ (A' := A') R (A := A) (B := B) where
-  toFun := LinearMap.lTensor B (unitTransition A B (frameModuleCat (A' := A') R B)
+  toFun := LinearMap.lTensor B (ModuleCat.unitTransition A B (frameModuleCat (A' := A') R B)
     (transition R Φ hC₂ hpt hE₁ hE₂))
   map_add' := map_add _
   map_smul' c x := by
@@ -122,13 +122,13 @@ def Lσ : E₂ (A' := A') R A B →ₛₗ[((e₁₂ₐ (A' := A') A B : B ⊗[A]
       induction x using TensorProduct.inductionOn with
       | add x y hx hy => rw [smul_add, map_add, hx, hy, map_add, smul_add]
       | tmul b m =>
-        rw [targetTensor_smul_tmul, LinearMap.lTensor_tmul, LinearMap.lTensor_tmul,
-          unitTransition_restrictedScalarAction]
+        rw [ModuleCat.targetTensor_smul_tmul, LinearMap.lTensor_tmul, LinearMap.lTensor_tmul,
+          ModuleCat.unitTransition_restrictedScalarAction]
         change _ = (x' ⊗ₜ[A] (y' ⊗ₜ[A] (1 : B))) • _
         rw [F₃_smul_tmul]
 
 /-- `Lσ (b ⊗ m) = b ⊗ σ m`. -/
-lemma Lσ_tmul (b : B) (m : restrictModule A B (frameModuleCat (A' := A') R B)) :
+lemma Lσ_tmul (b : B) (m : ModuleCat.restrictModule A B (frameModuleCat (A' := A') R B)) :
     Lσ R Φ hC₂ hpt hE₁ hE₂ (b ⊗ₜ[A] m) =
       b ⊗ₜ[A] σ R Φ hC₂ hpt hE₂ (fromRM R A m) := by
   change b ⊗ₜ[A] transition R Φ hC₂ hpt hE₁ hE₂ (m ⊗ₜ[A] (1 : B)) = _
@@ -150,7 +150,7 @@ def Lι : E₂ (A' := A') R A B →ₛₗ[((e₂₃ₐ (A' := A') A B : B ⊗[A]
 def Lμ : E₂ (A' := A') R A B →ₛₗ[((e₁₃ₐ (A' := A') A B : B ⊗[A] B →ₐ[A'] B ⊗[A] (B ⊗[A] B)) :
     B ⊗[A] B →+* B ⊗[A] (B ⊗[A] B))] F₃ (A' := A') R (A := A) (B := B) where
   toFun := LinearMap.lTensor B (TensorProduct.mk A B
-    (restrictModule A B (frameModuleCat (A' := A') R B)) 1)
+    (ModuleCat.restrictModule A B (frameModuleCat (A' := A') R B)) 1)
   map_add' := map_add _
   map_smul' c x := by
     induction c using TensorProduct.inductionOn with
@@ -159,9 +159,9 @@ def Lμ : E₂ (A' := A') R A B →ₛₗ[((e₁₃ₐ (A' := A') A B : B ⊗[A]
       induction x using TensorProduct.inductionOn with
       | add x y hx hy => rw [smul_add, map_add, hx, hy, map_add, smul_add]
       | tmul b m =>
-        rw [targetTensor_smul_tmul, LinearMap.lTensor_tmul, LinearMap.lTensor_tmul]
+        rw [ModuleCat.targetTensor_smul_tmul, LinearMap.lTensor_tmul, LinearMap.lTensor_tmul]
         change _ = (x' ⊗ₜ[A] ((1 : B) ⊗ₜ[A] y')) • _
-        rw [F₃_smul_tmul, TensorProduct.mk_apply, TensorProduct.mk_apply, targetTensor_smul_tmul,
+        rw [F₃_smul_tmul, TensorProduct.mk_apply, TensorProduct.mk_apply, ModuleCat.targetTensor_smul_tmul,
           mul_one]
 
 include hC₃ hF₃ in
@@ -222,10 +222,10 @@ lemma coassoc (n : FrameModule (A' := A') R B) :
 include hC₃ hF₃ in
 /-- **The cocycle condition** for the transition of the frame module. -/
 theorem transition_cocycle :
-    (transition12 A B (frameModuleCat (A' := A') R B) (transition R Φ hC₂ hpt hE₁ hE₂)).comp
-        (transition01 A B (frameModuleCat (A' := A') R B) (transition R Φ hC₂ hpt hE₁ hE₂)) =
-      transition02 A B (frameModuleCat (A' := A') R B) (transition R Φ hC₂ hpt hE₁ hE₂) := by
-  refine cocycle_of_unitTransition A B _ _ fun n ↦ ?_
+    (ModuleCat.transition12 A B (frameModuleCat (A' := A') R B) (transition R Φ hC₂ hpt hE₁ hE₂)).comp
+        (ModuleCat.transition01 A B (frameModuleCat (A' := A') R B) (transition R Φ hC₂ hpt hE₁ hE₂)) =
+      ModuleCat.transition02 A B (frameModuleCat (A' := A') R B) (transition R Φ hC₂ hpt hE₁ hE₂) := by
+  refine ModuleCat.cocycle_of_unitTransition A B _ _ fun n ↦ ?_
   have h := coassoc R Φ hC₂ hpt hE₁ hE₂ hC₃ hF₃ (fromRM R A n)
   rwa [← transition_ι₁ R Φ hC₂ hpt hE₁ hE₂] at h
 

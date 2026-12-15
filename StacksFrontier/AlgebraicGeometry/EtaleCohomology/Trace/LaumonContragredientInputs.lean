@@ -93,8 +93,8 @@ end Irreducible
 /-- **`σ^∨` stays absolutely irreducible over every finite extension** when `σ` does: the
 pullback of `σ^∨` to `π₁(𝔸¹_{k'})` is the contragredient of the pullback of `σ`. -/
 public theorem laumonStablyAbsIrr_contragredient {X : Scheme.{u}} [ConnectedSpace X]
-    {k : Type u} [Field k] {e : X ⟶ Spec (.of (Polynomial k))} [IsIso e] {x : GeometricPoint X}
-    {E : Type} [Field E] {m : ℕ} {σ : EtaleFundamentalGroup X x →* GL (Fin m) E}
+    {k : Type u} [Field k] {e : X ⟶ Spec (.of (Polynomial k))} [IsIso e] {x : AlgebraicGeometry.GeometricPoint X}
+    {E : Type} [Field E] {m : ℕ} {σ : AlgebraicGeometry.EtaleFundamentalGroup X x →* GL (Fin m) E}
     (hst : LaumonStablyAbsIrr k e x σ) : LaumonStablyAbsIrr k e x (contragredient σ) :=
   fun k' _ _ _ x' hx' K _ _ _ W hW =>
     forall_eq_bot_or_eq_top_contragredient _ K (hst k' x' hx' K) W hW

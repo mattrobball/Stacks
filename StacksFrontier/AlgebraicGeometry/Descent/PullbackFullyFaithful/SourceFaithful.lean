@@ -35,16 +35,18 @@ evaluation, which is itself faithful because the index type is a singleton.
 
 noncomputable section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace DescentData
 
 /-- Evaluation at the unique member of a singleton family is faithful. -/
-lemma evaluation_unit_faithful {S X : Scheme.{u}} (a : X ⟶ S) :
+lemma evaluation_unit_faithful {S X : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S) :
     (DescentData.evaluation () :
       DescentData (S := S) (X := fun _ : Unit ↦ X) (fun _ ↦ a) ⥤ Over X).Faithful := by
   constructor
@@ -55,7 +57,7 @@ lemma evaluation_unit_faithful {S X : Scheme.{u}} (a : X ⟶ S) :
 
 /-- A pullback functor commutes with evaluation, up to base change of the underlying
 objects. -/
-def PullbackFunctor.evaluationIso {S S' X X' : Scheme.{u}} {a : X ⟶ S} {a' : X' ⟶ S'}
+def PullbackFunctor.evaluationIso {S S' X X' : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S} {a' : X' ⟶ S'}
     {h : S' ⟶ S} {f : X' ⟶ X} {comm : f ≫ a = a' ≫ h}
     (P : PullbackFunctor a a' h f comm) :
     P.functor ⋙ DescentData.evaluation () ≅
@@ -68,8 +70,8 @@ end DescentData
 surjective and flat over the base is faithful. -/
 @[stacks 040J]
 theorem pullbackFunctor_faithful_of_source_surjective_flat
-    {S X X' : Scheme.{u}} (a : X ⟶ S) (a' : X' ⟶ S) (f : X ⟶ X') (comm : f ≫ a' = a)
-    [Surjective a] [Flat a] :
+    {S X X' : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S) (a' : X' ⟶ S) (f : X ⟶ X') (comm : f ≫ a' = a)
+    [AlgebraicGeometry.Surjective a] [AlgebraicGeometry.Flat a] :
     (DescentData.pullbackFunctor a' a (𝟙 S) f (by simpa using comm)).functor.Faithful := by
   let Y := pullback a a'
   let p₁ : Y ⟶ X := pullback.fst a a'
@@ -82,12 +84,12 @@ theorem pullbackFunctor_faithful_of_source_surjective_flat
   have hjb : j ≫ b = a := by
     dsimp only [b]
     rw [← Category.assoc, hj₁, Category.id_comp]
-  have : Surjective p₂ :=
+  have : AlgebraicGeometry.Surjective p₂ :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (IsPullback.of_hasPullback a a') ‹Surjective a›
-  have : Flat p₂ :=
+      (IsPullback.of_hasPullback a a') ‹AlgebraicGeometry.Surjective a›
+  have : AlgebraicGeometry.Flat p₂ :=
     AlgebraicGeometry.Flat.isStableUnderBaseChange.of_isPullback
-      (IsPullback.of_hasPullback a a') ‹Flat a›
+      (IsPullback.of_hasPullback a a') ‹AlgebraicGeometry.Flat a›
   let P₂ := DescentData.pullbackFunctor a' b (𝟙 S) p₂ (by simpa using hp₂a')
   let Pⱼ := DescentData.pullbackFunctor b a (𝟙 S) j (by simpa using hjb)
   let P₀ := DescentData.pullbackFunctor a' a (𝟙 S) f (by simpa using comm)
@@ -119,3 +121,4 @@ theorem pullbackFunctor_faithful_of_source_surjective_flat
   exact Functor.Faithful.of_comp P₀.functor evX
 
 end AlgebraicGeometry
+end Stacks

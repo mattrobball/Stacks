@@ -43,15 +43,15 @@ expensive: each candidate subterm is unfolded while matching.
 -/
 
 attribute [local instance]
-  AlgebraicGeometry.Space.additive_smallEtaleRingedToposHom_pushforwardModules
-attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+  Stacks.AlgebraicGeometry.Space.additive_smallEtaleRingedToposHom_pushforwardModules
+attribute [local instance] Stacks.AlgebraicGeometry.Space.modulePushforward_additive
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -181,79 +181,79 @@ namespace AlgebraicGeometry.Space
 
 universe u
 
-attribute [-instance] SheafOfModules.hasDerivedCategory
+attribute [-instance] Stacks.SheafOfModules.hasDerivedCategory
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X X₁ X₀ : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X X₁ X₀ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **The canonical maps `(f_*F)[0] ⟶ Rf_*(F[0])` are compatible with composition.** For
 morphisms `t : X₀ ⟶ X₁`, `i₁ : X₁ ⟶ X` and `i₀ = t ≫ i₁` of algebraic spaces and a module `F` on
 `X₀`, the composition isomorphism `i₁,*t_*F ≅ i₀,*F` placed in degree `0`, followed by the map of
 `i₀`, is the map of `i₁` at `t_*F`, then `Ri₁,*` of the map of `t` at `F`, then the composition
 map `Ri₁,*Rt_* ⟶ Ri₀,*` conjugate to the inverse of `Li₁^* ⋙ Lt^* ≅ Li₀^*` (Stacks 0D6D). -/
-theorem modulePushforwardSingleToDerived_comp (t : X₀ ⟶ X₁) (i₁ : X₁ ⟶ X) (i₀ : X₀ ⟶ X)
-    (hi : t ≫ i₁ = i₀) (F : Modules.{u, u} B S hS X₀.obj X₀.property) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardSingleToDerived_comp (t : X₀ ⟶ X₁) (i₁ : X₁ ⟶ X) (i₀ : X₀ ⟶ X)
+    (hi : t ≫ i₁ = i₀) (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X₀.obj X₀.property) :
     (DerivedCategory.singleFunctor _ 0).map
-        ((modulePushforwardCompIso B S hS t i₁).app F ≪≫
-          eqToIso (congrArg (fun φ => (modulePushforward B S hS φ).obj F) hi)).hom ≫
-        (modulePushforwardSingleToDerived B S hS i₀).app F =
-      (modulePushforwardSingleToDerived B S hS i₁).app ((modulePushforward B S hS t).obj F) ≫
-        (derivedModulePushforward B S hS i₁).map
-          ((modulePushforwardSingleToDerived B S hS t).app F) ≫
-        (conjugateEquiv ((smallEtaleDerivedModuleAdjunction B S hS i₁).comp
-            (smallEtaleDerivedModuleAdjunction B S hS t))
-          (smallEtaleDerivedModuleAdjunction B S hS i₀)
-          (smallEtaleDerivedModulePullbackCompIso B S hS t i₁ ≪≫
-            smallEtaleDerivedModulePullbackCongr B S hS hi).inv).app
+        ((Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS t i₁).app F ≪≫
+          eqToIso (congrArg (fun φ => (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS φ).obj F) hi)).hom ≫
+        (Stacks.AlgebraicGeometry.Space.modulePushforwardSingleToDerived B S hS i₀).app F =
+      (Stacks.AlgebraicGeometry.Space.modulePushforwardSingleToDerived B S hS i₁).app ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS t).obj F) ≫
+        (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS i₁).map
+          ((Stacks.AlgebraicGeometry.Space.modulePushforwardSingleToDerived B S hS t).app F) ≫
+        (conjugateEquiv ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS i₁).comp
+            (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS t))
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS i₀)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS t i₁ ≪≫
+            Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr B S hS hi).inv).app
           ((DerivedCategory.singleFunctor _ 0).obj F) := by
   subst hi
   have hU' :=
     Stacks.Cohomology.DerivedPushforwardCompositionOfToposHom.compUnit_comp_conjugateEquiv_app
-      (X := smallEtaleRingedTopos B S hS X₀) (Y := smallEtaleRingedTopos B S hS X₁)
-      (Z := smallEtaleRingedTopos B S hS X) (smallEtaleRingedToposHom B S hS t)
-      (smallEtaleRingedToposHom B S hS i₁) (smallEtaleRingedToposHom B S hS (t ≫ i₁))
-      (pushforwardModulesCompTransport B S hS t i₁) (pullbackModulesCompTransport B S hS t i₁)
+      (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X₀) (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X₁)
+      (Z := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS t)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS i₁) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (t ≫ i₁))
+      (Stacks.AlgebraicGeometry.Space.pushforwardModulesCompTransport B S hS t i₁) (Stacks.AlgebraicGeometry.Space.pullbackModulesCompTransport B S hS t i₁)
       rfl
   have key := Stacks.DerivedFunctor.singleDerivedUnit_comp_of_eq.{u + 1, u + 1, u + 1, u + 1, u + 1,
-      u + 1, u + 1, u + 1, u + 1} (A := Modules.{u, u} B S hS X₀.obj X₀.property)
-    (B := Modules.{u, u} B S hS X₁.obj X₁.property) (C := Modules.{u, u} B S hS X.obj X.property)
-    (hFa := modulePushforward_additive B S hS t) (hGa := modulePushforward_additive B S hS i₁)
-    (hHa := modulePushforward_additive B S hS (t ≫ i₁))
-    (hF'a := additive_smallEtaleRingedToposHom_pushforwardModules B S hS t)
-    (hG'a := additive_smallEtaleRingedToposHom_pushforwardModules B S hS i₁)
-    (hH'a := additive_smallEtaleRingedToposHom_pushforwardModules B S hS (t ≫ i₁))
-    (pushforwardModules_eq_modulePushforward B S hS t)
-    (pushforwardModules_eq_modulePushforward B S hS i₁)
-    (pushforwardModules_eq_modulePushforward B S hS (t ≫ i₁))
-    ((RingedToposHom.pushforwardModulesCompIso (smallEtaleRingedToposHom B S hS t)
-      (smallEtaleRingedToposHom B S hS i₁)).symm ≪≫ pushforwardModulesCompTransport B S hS t i₁)
-    (modulePushforwardCompIso B S hS t i₁) (modulePushforward_comp_eq B S hS t i₁)
-    (congrArg (eqToIso (modulePushforward_comp_eq B S hS t i₁) ≪≫ ·)
+      u + 1, u + 1, u + 1, u + 1} (A := Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X₀.obj X₀.property)
+    (B := Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X₁.obj X₁.property) (C := Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (hFa := Stacks.AlgebraicGeometry.Space.modulePushforward_additive B S hS t) (hGa := Stacks.AlgebraicGeometry.Space.modulePushforward_additive B S hS i₁)
+    (hHa := Stacks.AlgebraicGeometry.Space.modulePushforward_additive B S hS (t ≫ i₁))
+    (hF'a := Stacks.AlgebraicGeometry.Space.additive_smallEtaleRingedToposHom_pushforwardModules B S hS t)
+    (hG'a := Stacks.AlgebraicGeometry.Space.additive_smallEtaleRingedToposHom_pushforwardModules B S hS i₁)
+    (hH'a := Stacks.AlgebraicGeometry.Space.additive_smallEtaleRingedToposHom_pushforwardModules B S hS (t ≫ i₁))
+    (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS t)
+    (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS i₁)
+    (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS (t ≫ i₁))
+    ((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesCompIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS t)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS i₁)).symm ≪≫ Stacks.AlgebraicGeometry.Space.pushforwardModulesCompTransport B S hS t i₁)
+    (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS t i₁) (Stacks.AlgebraicGeometry.Space.modulePushforward_comp_eq B S hS t i₁)
+    (congrArg (eqToIso (Stacks.AlgebraicGeometry.Space.modulePushforward_comp_eq B S hS t i₁) ≪≫ ·)
       (Iso.trans_assoc _ _ _).symm)
-    ((conjugateIsoEquiv (smallEtaleDerivedModuleAdjunction B S hS (t ≫ i₁))
-      ((smallEtaleDerivedModuleAdjunction B S hS i₁).comp
-        (smallEtaleDerivedModuleAdjunction B S hS t))
-      (smallEtaleDerivedModulePullbackCompIso B S hS t i₁)).symm)
-    _ _ _ (derivedModulePushforwardUnit B S hS t) (derivedModulePushforwardUnit B S hS i₁)
-    (derivedModulePushforwardUnit B S hS (t ≫ i₁))
-    (mapHomotopyCategory_modulePushforward_comp_Qh_eq B S hS t)
-    (mapHomotopyCategory_modulePushforward_comp_Qh_eq B S hS i₁)
-    (mapHomotopyCategory_modulePushforward_comp_Qh_eq B S hS (t ≫ i₁)) rfl rfl rfl hU' F
-  have hσ : ∀ {Y₁ Y₂ : AlgebraicSpaces B S hS} (f : Y₁ ⟶
-      Y₂) (M : Modules.{u, u} B S hS Y₁.obj Y₁.property),
-      (modulePushforwardSingleToDerived B S hS f).app M =
-        Stacks.DerivedFunctor.singleDerivedUnit (modulePushforward B S hS f)
-          (derivedModulePushforward B S hS f) (derivedModulePushforwardUnit B S hS f) M :=
+    ((conjugateIsoEquiv (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS (t ≫ i₁))
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS i₁).comp
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS t))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS t i₁)).symm)
+    _ _ _ (Stacks.AlgebraicGeometry.Space.derivedModulePushforwardUnit B S hS t) (Stacks.AlgebraicGeometry.Space.derivedModulePushforwardUnit B S hS i₁)
+    (Stacks.AlgebraicGeometry.Space.derivedModulePushforwardUnit B S hS (t ≫ i₁))
+    (Stacks.AlgebraicGeometry.Space.mapHomotopyCategory_modulePushforward_comp_Qh_eq B S hS t)
+    (Stacks.AlgebraicGeometry.Space.mapHomotopyCategory_modulePushforward_comp_Qh_eq B S hS i₁)
+    (Stacks.AlgebraicGeometry.Space.mapHomotopyCategory_modulePushforward_comp_Qh_eq B S hS (t ≫ i₁)) rfl rfl rfl hU' F
+  have hσ : ∀ {Y₁ Y₂ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : Y₁ ⟶
+      Y₂) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y₁.obj Y₁.property),
+      (Stacks.AlgebraicGeometry.Space.modulePushforwardSingleToDerived B S hS f).app M =
+        Stacks.DerivedFunctor.singleDerivedUnit (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f)
+          (Stacks.AlgebraicGeometry.Space.derivedModulePushforward B S hS f) (Stacks.AlgebraicGeometry.Space.derivedModulePushforwardUnit B S hS f) M :=
     fun f M => (NatTrans.congr_app
-      (modulePushforwardSingleToRightDerived_eq_singleUnit B S hS f _ _) M).trans
+      (Stacks.AlgebraicGeometry.Space.modulePushforwardSingleToRightDerived_eq_singleUnit B S hS f _ _) M).trans
         (Stacks.DerivedFunctor.singleUnit_app _ _ _ M)
-  have hcongr : smallEtaleDerivedModulePullbackCompIso B S hS t i₁ ≪≫
-      smallEtaleDerivedModulePullbackCongr B S hS (rfl : t ≫ i₁ = t ≫ i₁) =
-        smallEtaleDerivedModulePullbackCompIso B S hS t i₁ := by
-    rw [smallEtaleDerivedModulePullbackCongr, eqToIso_refl, Iso.trans_refl]
+  have hcongr : Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS t i₁ ≪≫
+      Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr B S hS (rfl : t ≫ i₁ = t ≫ i₁) =
+        Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS t i₁ := by
+    rw [Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr, eqToIso_refl, Iso.trans_refl]
   rw [hσ (t ≫ i₁) F, hσ i₁, hσ t F, hcongr]
   exact Stacks.DerivedFunctor.map_trans_eqToIso_hom_comp_of_inv_comp
-    (DerivedCategory.singleFunctor _ 0) ((modulePushforwardCompIso B S hS t i₁).app F) _ _ _ key
+    (DerivedCategory.singleFunctor _ 0) ((Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS t i₁).app F) _ _ _ key
 
 end AlgebraicGeometry.Space

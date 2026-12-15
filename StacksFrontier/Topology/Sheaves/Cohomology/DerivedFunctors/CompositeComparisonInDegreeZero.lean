@@ -170,7 +170,7 @@ theorem toRightDerivedZero'_comp_mapCyclesIso_inv {M : A} (I : InjectiveResoluti
                 ((Functor.mapHomologicalComplexCompIso e (ComplexShape.up ℕ)).hom.app
                   I.cocomplex) 0))).trans
           ((whisker_eq _
-                (ShortComplex.mapCyclesIso_inv_comp_iCycles_assoc _ G _)).trans
+                (CategoryTheory.ShortComplex.mapCyclesIso_inv_comp_iCycles_assoc _ G _)).trans
             ((Category.assoc _ _ _).symm.trans
               ((eq_whisker (((G.map_comp _ _).symm).trans
                     (congrArg G.map (I.toRightDerivedZero'_comp_iCycles F))) _).trans
@@ -197,7 +197,7 @@ theorem toRightDerivedZero'_comp_mapComplexHomologyIso {M : A} (I : InjectiveRes
   (whisker_eq _ (whisker_eq _
         (mapComplexHomologyIso_hom_app_zero F G H e I.cocomplex))).trans
     ((reassoc_mid _ _ _ _).trans
-      ((whisker_eq _ (eq_whisker (ShortComplex.π_comp_mapHomologyIso_inv _ G) _)).trans
+      ((whisker_eq _ (eq_whisker (CategoryTheory.ShortComplex.π_comp_mapHomologyIso_inv _ G) _)).trans
         ((whisker_eq _ (Category.assoc _ _ _)).trans
           ((whisker_eq _ (whisker_eq _
                 (HomologicalComplex.homologyπ_naturality

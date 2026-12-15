@@ -56,11 +56,11 @@ section Cover
 attribute [local instance] HasDerivedCategory.standard
 
 variable {k : Type u} [Field k] [Fintype k] {U V : Scheme.{u}} (fU : U ⟶ Spec (.of k))
-  [LocallyOfFiniteType fU] [QuasiCompact fU] [IsSeparated fU] (j : CompactificationOf (Over.mk fU))
+  [LocallyOfFiniteType fU] [QuasiCompact fU] [IsSeparated fU] (j : AlgebraicGeometry.CompactificationOf (Over.mk fU))
   (kbar : Type u) [Field kbar] [Algebra k kbar] [IsAlgClosed kbar] (m : ℕ) [NeZero m]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
   {g : V ⟶ U} [IsFinite g] [Etale g] [ConnectedSpace V]
-  (C : CoverCompactification k j.toBase j.immersion g)
+  (C : AlgebraicGeometry.CoverCompactification k j.toBase j.immersion g)
 
 omit [LocallyOfFiniteType fU] [QuasiCompact fU] [IsSeparated fU] [IsFinite g] [Etale g] in
 include hcard in
@@ -68,14 +68,14 @@ include hcard in
 projective compactification `V̄` over `Ū`, `V` geometrically irreducible over `k` and `m`
 invertible in `k̄`. -/
 theorem nonempty_linearEquiv_compactSupportSheafCohomology_two_directImage_constant
-    (hm : IsUnit (m : kbar)) (hgi : GeometricallyIrreducible (C.j ≫ C.q)) :
+    (hm : IsUnit (m : kbar)) (hgi : AlgebraicGeometry.GeometricallyIrreducible (C.j ≫ C.q)) :
     Nonempty ((compactSupportSheafCohomology (ZMod m) fU j kbar 2).obj
         ((etaleModuleDirectImage.{u, 0} (ZMod m) g).obj
           (etaleModuleConstantSheaf (ZMod m) (ModuleCat.of (ZMod m) (ULift.{u + 1} (ZMod m)))
             V)) ≃ₗ[ZMod m] ZMod m) := by
   let Λ := ZMod m
   let M := ModuleCat.of Λ (ULift.{u + 1} Λ)
-  let jO := (CompactificationOf.ofProper C.q).restrictOpen C.j
+  let jO := (AlgebraicGeometry.CompactificationOf.ofProper C.q).restrictOpen C.j
   have : IsIntegralHom (show jO.space ⟶ j.space from C.fb) :=
     ((IsFinite.iff_isIntegralHom_and_locallyOfFiniteType C.fb).1 C.isFinite).1
   have sq : IsPullback g jO.immersion j.immersion C.fb := by
@@ -83,22 +83,22 @@ theorem nonempty_linearEquiv_compactSupportSheafCohomology_two_directImage_const
     rw [Category.comp_id]
     exact C.isPullback.flip
   let α := compactSupportSheafCohomologyIntegralIso Λ fU j (C.j ≫ C.q) jO g C.fb C.hq sq kbar 2
-  let β := compactSupportSheafCohomologyRestrictOpenIso Λ C.q (CompactificationOf.ofProper C.q)
+  let β := compactSupportSheafCohomologyRestrictOpenIso Λ C.q (AlgebraicGeometry.CompactificationOf.ofProper C.q)
     kbar 2 C.j
   let Lb := etaleModuleConstantSheaf Λ M C.Vb
   let G := (etaleModuleRestriction.{u, 0} Λ C.j).obj Lb
   let γ : G ≅ etaleModuleConstantSheaf Λ M V := restrictionConstantIso Λ M C.j
   have hc := bijective_compactSupportSheafCohomology_two_extensionByZero_counit C.q
-    (CompactificationOf.ofProper C.q) kbar m C.boundaryι C.j C.range_j_eq_compl
+    (AlgebraicGeometry.CompactificationOf.ofProper C.q) kbar m C.boundaryι C.j C.range_j_eq_compl
     (topologicalKrullDim_le_zero_of_isFinite (C.boundaryι ≫ C.q)) Lb
   let e₁ : (compactSupportSheafCohomology Λ fU j kbar 2).obj
         ((etaleModuleDirectImage.{u, 0} Λ g).obj (etaleModuleConstantSheaf Λ M V)) ≅
-      (compactSupportSheafCohomology Λ C.q (CompactificationOf.ofProper C.q) kbar 2).obj
+      (compactSupportSheafCohomology Λ C.q (AlgebraicGeometry.CompactificationOf.ofProper C.q) kbar 2).obj
         ((etaleModuleExtensionByZero.{u, 0} Λ C.j).obj G) :=
     (compactSupportSheafCohomology Λ fU j kbar 2).mapIso
         ((etaleModuleDirectImage.{u, 0} Λ g).mapIso γ.symm) ≪≫ (α.app G).symm ≪≫ β.app G
   let e₂ := LinearEquiv.ofBijective
-    ((compactSupportSheafCohomology Λ C.q (CompactificationOf.ofProper C.q) kbar 2).map
+    ((compactSupportSheafCohomology Λ C.q (AlgebraicGeometry.CompactificationOf.ofProper C.q) kbar 2).map
       ((etaleModuleExtensionByZeroAdj.{u, 0} Λ C.j).counit.app Lb)).hom hc
   have := C.isCurve_fieldBaseChange kbar hgi
   have := C.smooth_fieldBaseChange kbar

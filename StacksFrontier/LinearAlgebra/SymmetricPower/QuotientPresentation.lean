@@ -59,9 +59,11 @@ then not found, whereas instantiating this statement derives every instance from
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace SymmetricAlgebra
+open scoped _root_.SymmetricAlgebra
 
 open MvPolynomial
 
@@ -188,7 +190,7 @@ private lemma quotientAlgebraToSym_mk (p : MvPolynomial (Fin n) A) :
 private lemma lift_symGenerator (i : Fin n) :
     SymmetricAlgebra.lift (toQuotientAlgebra A v) (symGenerator A v i) =
       Ideal.Quotient.mk (Ideal.span {relationForm A v}) (X i) := by
-  rw [symGenerator, symGenMap, LinearMap.comp_apply, lift_ι_apply, toQuotientAlgebra_mkQ,
+  rw [symGenerator, symGenMap, LinearMap.comp_apply, _root_.SymmetricAlgebra.lift_ι_apply, toQuotientAlgebra_mkQ,
     freeToQuotientAlgebra_apply, linearCombination_pi_single]
 
 private lemma lift_comp_quotientAlgebraToSym (z : quotientAlgebra A v) :
@@ -212,7 +214,7 @@ private lemma quotientAlgebraToSym_comp_lift (x : SymmetricAlgebra A (quotientMo
     obtain ⟨w, rfl⟩ := (Submodule.span A {v}).mkQ_surjective m
     change quotientAlgebraToSym A v (SymmetricAlgebra.lift (toQuotientAlgebra A v)
       (SymmetricAlgebra.ι A _ ((Submodule.span A {v}).mkQ w))) = symGenMap A v w
-    rw [lift_ι_apply, toQuotientAlgebra_mkQ, freeToQuotientAlgebra_apply,
+    rw [_root_.SymmetricAlgebra.lift_ι_apply, toQuotientAlgebra_mkQ, freeToQuotientAlgebra_apply,
       quotientAlgebraToSym_mk, aeval_linearCombination_X]
   exact congr($key x)
 
@@ -232,3 +234,4 @@ public def quotientAlgebraEquiv :
 end SymmetricAlgebra
 
 end
+end Stacks

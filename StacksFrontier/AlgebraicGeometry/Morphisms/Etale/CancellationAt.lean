@@ -18,11 +18,13 @@ first factor `f` is étale at `x`. This is the pointwise form of the cancellatio
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The cancellation law for étaleness at a point.** If a composite `f ≫ q` is étale at `x`
 and the second factor `q` is étale at `f x`, then the first factor `f` is étale at `x`.
@@ -34,7 +36,7 @@ as étaleness of restrictions to open neighbourhoods; the neighbourhood of `x` i
 part over the neighbourhood of `f x`, exactly as in `AlgebraicGeometry.etaleAt_comp`, which makes
 the first factor a morphism between the two restrictions and the global cancellation law
 applicable to it. -/
-theorem etaleAt_of_comp_right {X Y S : Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ S) {x : X}
+theorem etaleAt_of_comp_right {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ S) {x : X}
     (hcomp : EtaleAt (f ≫ q) x) (hq : EtaleAt q (f.base x)) : EtaleAt f x := by
   obtain ⟨U, hxU, hU⟩ := (etaleAt_iff_exists_open (f ≫ q) x).mp hcomp
   obtain ⟨W, hfxW, hW⟩ := (etaleAt_iff_exists_open q (f.base x)).mp hq
@@ -43,15 +45,15 @@ theorem etaleAt_of_comp_right {X Y S : Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ S) {
   set A : U.toScheme.Opens := (U.ι ≫ f) ⁻¹ᵁ W with hAdef
   have hxA : (⟨x, hxU⟩ : U.toScheme) ∈ A := hfxW
   have hres : (U.ι ≫ f).resLE W A le_rfl ≫ W.ι = A.ι ≫ U.ι ≫ f :=
-    Scheme.Hom.resLE_comp_ι (U.ι ≫ f) (le_rfl : A ≤ (U.ι ≫ f) ⁻¹ᵁ W)
+    AlgebraicGeometry.Scheme.Hom.resLE_comp_ι (U.ι ≫ f) (le_rfl : A ≤ (U.ι ≫ f) ⁻¹ᵁ W)
   have heq : (U.ι ≫ f).resLE W A le_rfl ≫ W.ι ≫ q = A.ι ≫ U.ι ≫ (f ≫ q) := by
     rw [← Category.assoc, hres]
     simp only [Category.assoc]
-  have : Etale ((U.ι ≫ f).resLE W A le_rfl ≫ W.ι ≫ q) := by
+  have : AlgebraicGeometry.Etale ((U.ι ≫ f).resLE W A le_rfl ≫ W.ι ≫ q) := by
     rw [heq]
     infer_instance
-  have : Etale ((U.ι ≫ f).resLE W A le_rfl) := Etale.of_comp_right _ (W.ι ≫ q)
-  have : Etale ((A.ι ≫ U.ι) ≫ f) := by
+  have : AlgebraicGeometry.Etale ((U.ι ≫ f).resLE W A le_rfl) := Etale.of_comp_right _ (W.ι ≫ q)
+  have : AlgebraicGeometry.Etale ((A.ι ≫ U.ι) ≫ f) := by
     rw [Category.assoc, ← hres]
     infer_instance
   have hpt : EtaleAt ((A.ι ≫ U.ι) ≫ f) (⟨⟨x, hxU⟩, hxA⟩ : A.toScheme) :=
@@ -61,3 +63,4 @@ theorem etaleAt_of_comp_right {X Y S : Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ S) {
   rwa [hbase] at h
 
 end AlgebraicGeometry
+end Stacks

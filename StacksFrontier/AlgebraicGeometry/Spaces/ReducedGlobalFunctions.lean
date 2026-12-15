@@ -67,24 +67,26 @@ chart.  They differ only in whether the points are read on `F` or on its charts,
 * [Stacks Project, Tag 0BGS](https://stacks.math.columbia.edu/tag/0BGS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A section of the structure sheaf of a scheme over an open set vanishes at every point of
 the scheme exactly when its basic open set is empty. -/
-theorem Scheme.zeroLocus_singleton_eq_univ_iff {X : Scheme.{u}} {W : X.Opens} (r : Γ(X, W)) :
+theorem Scheme.zeroLocus_singleton_eq_univ_iff {X : AlgebraicGeometry.Scheme.{u}} {W : X.Opens} (r : Γ(X, W)) :
     X.zeroLocus {r} = Set.univ ↔ X.basicOpen r = ⊥ := by
-  rw [Scheme.zeroLocus_singleton, Set.compl_univ_iff, ← TopologicalSpace.Opens.coe_inj,
+  rw [AlgebraicGeometry.Scheme.zeroLocus_singleton, Set.compl_univ_iff, ← TopologicalSpace.Opens.coe_inj,
     TopologicalSpace.Opens.coe_bot]
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-! ### Restriction of global functions to a surjective étale chart -/
@@ -117,7 +119,7 @@ underlying scheme; `injective_globalFunctions_val_of_isSurjective` makes restric
 injective. -/
 theorem exists_isReduced_chart_injective_globalFunctions (hF : IsAlgebraicSpace B S hS F)
     (hred : HasEtaleLocalProperty B S hS F
-      (fun X : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced X)) :
+      (fun X : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced X)) :
     ∃ V : SmallEtale B S hS F,
       _root_.AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS F).obj V)) ∧
@@ -171,7 +173,7 @@ regular functions of a reduced scheme. -/
 @[stacks 0BGS "global_sections_reduced"]
 theorem isReduced_globalFunctions (hF : IsAlgebraicSpace B S hS F)
     (hred : HasEtaleLocalProperty B S hS F
-      (fun X : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced X)) :
+      (fun X : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced X)) :
     _root_.IsReduced (globalFunctions B S hS F) := by
   obtain ⟨V, hVred, hinj⟩ := exists_isReduced_chart_injective_globalFunctions B S hS F hF hred
   have : _root_.AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj
@@ -187,7 +189,7 @@ vanishes on a reduced surjective étale chart, hence is zero there by
 @[stacks 0BGS "zero_of_full_vanishing_locus"]
 theorem eq_zero_of_forall_zeroLocus_eq_univ (hF : IsAlgebraicSpace B S hS F)
     (hred : HasEtaleLocalProperty B S hS F
-      (fun X : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced X))
+      (fun X : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced X))
     (f : globalFunctions B S hS F)
     (hf : ∀ U : SmallEtale B S hS F,
       ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)).zeroLocus
@@ -210,7 +212,7 @@ function with empty support on a reduced algebraic space is zero.  This is
 `eq_zero_of_forall_zeroLocus_eq_univ` across `sectionSupport_eq_empty_iff`. -/
 theorem eq_zero_of_sectionSupport_eq_empty (hF : IsAlgebraicSpace B S hS F)
     (hred : HasEtaleLocalProperty B S hS F
-      (fun X : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced X))
+      (fun X : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced X))
     (f : globalFunctions B S hS F) (hf : sectionSupport B S hS F f = ∅) :
     f = 0 :=
   eq_zero_of_forall_zeroLocus_eq_univ B S hS F hF hred f
@@ -221,3 +223,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

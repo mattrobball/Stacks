@@ -57,7 +57,7 @@ abelian sheaf `F` is annihilated, along the arrows of some covering sieve, by in
 `P`, then every element of the fibre of `F` at a point of the site is annihilated by an integer
 satisfying `P`: the element is the image of a section over some object, the point lifts along an
 arrow of the covering sieve, and the element is the image of the restricted section. -/
-theorem exists_nsmul_eq_zero_sheafFiber_of_locallyAnnihilated {P : ℕ → Prop}
+theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.Point.exists_nsmul_eq_zero_sheafFiber_of_locallyAnnihilated {P : ℕ → Prop}
     {F : Sheaf J AddCommGrpCat.{w'}} (hF : Stacks.EtaleCohomology.LocallyAnnihilated J P F)
     (a : ↑(Φ.sheafFiber.obj F)) : ∃ n : ℕ, P n ∧ n • a = 0 := by
   obtain ⟨X, x, z, rfl⟩ := Φ.toPresheafFiber_jointly_surjective (P := F.obj) a
@@ -80,13 +80,13 @@ positive integer which is a unit in `Γ(S, 𝒪_S)`, then so is every element of
 every geometric point of `X`. -/
 theorem HasTorsionOrdersInvertibleOn.exists_nsmul_eq_zero_smallEtaleStalkAb
     {S X : Scheme.{u}} {F : Sheaf (smallEtaleTopology X) Ab.{u + 1}}
-    (hF : HasTorsionOrdersInvertibleOn S F) (t : GeometricPoint X)
+    (hF : HasTorsionOrdersInvertibleOn S F) (t : AlgebraicGeometry.GeometricPoint X)
     (a : ↑((smallEtaleStalkAb t.hom).obj F)) :
     ∃ n : ℕ, 0 < n ∧ IsUnit ((n : ℤ) : Γ(S, ⊤)) ∧ n • a = 0 := by
-  have : PreservesFilteredColimitsOfSize.{u, u} (forget AddCommGrpCat.{u + 1}) :=
+  have : PreservesFilteredColimitsOfSize.{u, u} (CategoryTheory.forget AddCommGrpCat.{u + 1}) :=
     preservesFilteredColimitsOfSize_shrink.{u, u + 1, u, u + 1} _
   obtain ⟨n, ⟨hn, hu⟩, ha⟩ :=
-    (pointSmallEtale t.hom).exists_nsmul_eq_zero_sheafFiber_of_locallyAnnihilated hF a
+    (CategoryTheory.GrothendieckTopology.Point.exists_nsmul_eq_zero_sheafFiber_of_locallyAnnihilated (pointSmallEtale t.hom) hF a)
   exact ⟨n, hn, by rwa [Int.cast_natCast], ha⟩
 
 /-- **Smooth base change along a limit of smooth schemes holds** ([Stacks, Tag 0F09], with the

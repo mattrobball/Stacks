@@ -121,7 +121,7 @@ and nothing is rewritten.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedBaseChange
 open Stacks.DerivedPullback.Composition
@@ -161,7 +161,7 @@ theorem derivedToOrdinaryPullbackSingle_eq_comp
         (derivedPullbackComparison k).app
             ((HomotopyCategory.singleFunctor
               (SheafOfModules.{u} (structureSheafRing B)) d).obj M) ≫
-          (Qh.map ((Functor.mapHomotopyCategorySingleFunctor (modulePullback k) d).hom.app M) ≫
+          (Qh.map ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback k) d).hom.app M) ≫
             (singleFunctorIsoCompQh (SheafOfModules.{u} (structureSheafRing A)) d).inv.app
               ((modulePullback k).obj M)) :=
   rfl
@@ -188,7 +188,7 @@ theorem isZero_homologyFunctor_pushforwardToDerivedCategory_singleFunctor (k : A
       ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing B)) 0).obj
         ((modulePushforward k).obj M)) 0 d hd)
     ((homologyFunctor (SheafOfModules.{u} (structureSheafRing B)) d).mapIso
-      (Qh.mapIso ((Functor.mapHomotopyCategorySingleFunctor (modulePushforward k) 0).app M) ≪≫
+      (Qh.mapIso ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePushforward k) 0).app M) ≪≫
         ((singleFunctorIsoCompQh (SheafOfModules.{u} (structureSheafRing B)) 0).app
           ((modulePushforward k).obj M)).symm))
 
@@ -321,7 +321,7 @@ theorem derivedPushforwardUnit_comp_homEquiv_baseChange_fac :
               ((HomotopyCategory.singleFunctor S.X'.Modules 0).obj F'))) ≫
         (derivedPushforward h.toLRSHom.toShHom).map
           ((derivedPushforward f''.toLRSHom.toShHom).map
-            (Qh.map ((Functor.mapHomotopyCategorySingleFunctor
+            (Qh.map ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor
                 (modulePullback h'.toLRSHom.toShHom) 0).hom.app F') ≫
               (singleFunctorIsoCompQh X''.Modules 0).inv.app
                 ((modulePullback h'.toLRSHom.toShHom).obj F'))) :=
@@ -329,7 +329,7 @@ theorem derivedPushforwardUnit_comp_homEquiv_baseChange_fac :
     f''.toLRSHom.toShHom S.f'.toLRSHom.toShHom h.toLRSHom.toShHom sq
     ((HomotopyCategory.singleFunctor S.X'.Modules 0).obj F')
     ((singleFunctorIsoCompQh S.X'.Modules 0).app F').symm
-    (Qh.map ((Functor.mapHomotopyCategorySingleFunctor
+    (Qh.map ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor
         (modulePullback h'.toLRSHom.toShHom) 0).hom.app F') ≫
       (singleFunctorIsoCompQh X''.Modules 0).inv.app
         ((modulePullback h'.toLRSHom.toShHom).obj F'))
@@ -386,7 +386,7 @@ theorem homEquiv_topDirectImageBaseChangeMapPlus_eq_ordinary :
                   ((HomotopyCategory.singleFunctor S.X'.Modules 0).obj F'))) ≫
             (derivedPushforward h.toLRSHom.toShHom).map
               ((derivedPushforward f''.toLRSHom.toShHom).map
-                (Qh.map ((Functor.mapHomotopyCategorySingleFunctor
+                (Qh.map ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor
                     (modulePullback h'.toLRSHom.toShHom) 0).hom.app F') ≫
                   (singleFunctorIsoCompQh X''.Modules 0).inv.app
                     ((modulePullback h'.toLRSHom.toShHom).obj F')))) ≫

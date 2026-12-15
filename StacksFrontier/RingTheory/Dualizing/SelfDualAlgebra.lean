@@ -46,6 +46,7 @@ are universe polymorphic.
 * [Stacks Project, Tag 0BZE](https://stacks.math.columbia.edu/tag/0BZE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Module
@@ -188,3 +189,4 @@ theorem IsSelfDualAlgebra.trans {R A B : Type*} [CommRing R] [CommRing A] [CommR
 end Dualizing
 
 end
+end Stacks

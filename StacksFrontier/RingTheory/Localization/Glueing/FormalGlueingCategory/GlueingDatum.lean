@@ -43,13 +43,14 @@ localization universal property.
 
 /-! ### The category of module glueing data -/
 
+namespace Stacks
 @[expose] public section
 
 namespace FormalGlueing
 
 universe u v w
 
-open CategoryTheory Cech TensorProduct
+open CategoryTheory Cech _root_.Stacks.Root.Cech TensorProduct
 
 variable {R : Type u} [CommRing R] (S : Type v) [CommRing S] [Algebra R S]
 variable {r : ℕ} (f : Fin r → R)
@@ -737,3 +738,4 @@ public noncomputable def canonicalSectionsUnit :
 end FormalGlueing
 
 end
+end Stacks

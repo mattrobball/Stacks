@@ -14,6 +14,7 @@ open is the point itself, transported along `Scheme.ΓSpecIso`.
   with `PrimeSpectrum.comap (Scheme.ΓSpecIso R).hom.hom`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -21,25 +22,27 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On the top open of `Spec R`, the prime of the sections attached to a point is that point,
 read through `Scheme.ΓSpecIso`. -/
-theorem primeIdealOf_top_spec (R : CommRingCat.{u}) (x : Spec R) :
-    (isAffineOpen_top (Spec R)).primeIdealOf ⟨x, trivial⟩
-      = PrimeSpectrum.comap (Scheme.ΓSpecIso R).hom.hom x := by
-  have key : ∀ P : PrimeSpectrum Γ(Spec R, ⊤),
-      PrimeSpectrum.comap (Scheme.ΓSpecIso R).hom.hom
-        (PrimeSpectrum.comap (Scheme.ΓSpecIso R).inv.hom P) = P := by
+theorem primeIdealOf_top_spec (R : CommRingCat.{u}) (x : AlgebraicGeometry.Spec R) :
+    (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec R)).primeIdealOf ⟨x, trivial⟩
+      = PrimeSpectrum.comap (AlgebraicGeometry.Scheme.ΓSpecIso R).hom.hom x := by
+  have key : ∀ P : PrimeSpectrum Γ(AlgebraicGeometry.Spec R, ⊤),
+      PrimeSpectrum.comap (AlgebraicGeometry.Scheme.ΓSpecIso R).hom.hom
+        (PrimeSpectrum.comap (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom P) = P := by
     intro P
     rw [← PrimeSpectrum.comap_comp_apply, ← CommRingCat.hom_comp,
       Iso.hom_inv_id, CommRingCat.hom_id, PrimeSpectrum.comap_id]
-  have h : PrimeSpectrum.comap (Scheme.ΓSpecIso R).inv.hom
-      ((isAffineOpen_top (Spec R)).primeIdealOf ⟨x, trivial⟩) = x := by
-    have h0 := (isAffineOpen_top (Spec R)).fromSpec_primeIdealOf ⟨x, trivial⟩
-    rw [IsAffineOpen.fromSpec_top, Scheme.isoSpec_Spec_inv] at h0
+  have h : PrimeSpectrum.comap (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom
+      ((AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec R)).primeIdealOf ⟨x, trivial⟩) = x := by
+    have h0 := (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec R)).fromSpec_primeIdealOf ⟨x, trivial⟩
+    rw [AlgebraicGeometry.IsAffineOpen.fromSpec_top, AlgebraicGeometry.Scheme.isoSpec_Spec_inv] at h0
     exact h0
-  exact (key _).symm.trans (congrArg (PrimeSpectrum.comap (Scheme.ΓSpecIso R).hom.hom) h)
+  exact (key _).symm.trans (congrArg (PrimeSpectrum.comap (AlgebraicGeometry.Scheme.ΓSpecIso R).hom.hom) h)
 
 end AlgebraicGeometry
 
 end
+end Stacks

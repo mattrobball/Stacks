@@ -52,6 +52,7 @@ The inverse direction factors through `…pullbackCompMid`, the morphism
 step below a single application of `…lift_fst` or `…lift_snd`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -59,6 +60,7 @@ open CategoryTheory
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Functor.relativelyRepresentable
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.relativelyRepresentable
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] {F : C ⥤ D}
   [instFull : F.Full] [instFaithful : F.Faithful] {X Y Z : D} {f : X ⟶ Y} {g : Y ⟶ Z}
@@ -246,3 +248,4 @@ end Map
 end CategoryTheory.Functor.relativelyRepresentable
 
 end
+end Stacks

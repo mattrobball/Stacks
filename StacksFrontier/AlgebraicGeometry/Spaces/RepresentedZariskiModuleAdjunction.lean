@@ -28,14 +28,16 @@ is an equivalence on quasi-coherent modules.
   that restriction followed by `AlgebraicGeometry.SmallEtale.restrictModule`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.SmallEtale.hasWeakSheafify_ringedTopos_J
 attribute [local instance] AlgebraicGeometry.SmallEtale.wEqualsLocallyBijective_ringedTopos_J
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C D : Type*} [Category C] [Category D] {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R)
 
@@ -50,7 +52,7 @@ theorem isIso_unit_app_of_bijective_representedZariskiModuleAdjunction (P : Obje
   have ht := adj.left_triangle_components X
   refine ⟨g, (hP hX hX).1 ?_, ?_⟩
   · change L.map (adj.unit.app X ≫ g) = L.map (𝟙 X)
-    rw [Functor.map_comp, hg', ht, Functor.map_id]
+    rw [Functor.map_comp, hg', ht, CategoryTheory.Functor.map_id]
   · apply (adj.homEquiv _ _).symm.injective
     rw [Adjunction.homEquiv_counit, Adjunction.homEquiv_counit, Functor.map_comp, Category.assoc,
       ht, hg']
@@ -74,6 +76,7 @@ theorem isIso_counit_app_of_isIso_unit_app_representedZariskiModuleAdjunction {X
 end CategoryTheory.Adjunction
 
 namespace CategoryTheory.NatIso
+open scoped _root_.CategoryTheory.NatIso
 
 variable {C D : Type*} [Category C] [Category D] {F G : C ⥤ D}
 
@@ -97,15 +100,16 @@ end CategoryTheory.NatIso
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- The equivalence of small étale sites of Stacks 04M0 as a morphism of ringed sites
 `(X_étale, 𝒪_X) ⟶ (X_{0,étale}, 𝒪)`, presented by the inverse of the comparison. -/
 def representedSmallEtaleRingedSiteHomRepresentedZariskiModuleAdjunction :
     RingedSite.HomGeneral (smallEtaleRingedSite B S hS (yoneda.obj U)
         (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+      (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
         (representedSchemeRepresentedZariskiRingedToposHom B S hS U) U.left.property) where
   u := (representedSmallEtaleEquivalence B S hS U).inverse
   isMorphismOfSites := isMorphismOfSites_representedSmallEtaleEquivalence_inverse B S hS U
@@ -125,16 +129,16 @@ the Zariski opens of `X_0`**, `AlgebraicGeometry.SmallEtale.restrictModule`. -/
 def representedZariskiModulePushforwardIsoRepresentedZariskiModuleAdjunction :
     representedZariskiModulePushforwardRepresentedZariskiPullbackExact B S hS U ≅
       representedModuleRestriction B S hS U ⋙
-        _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+        SmallEtale.restrictModule (associatedBigEtaleSite B)
           (representedSchemeRepresentedZariskiRingedToposHom B S hS U) U.left.property :=
   RingedToposHom.pushforwardModulesCompIso
       (representedSmallEtaleRingedToposHomRepresentedZariskiRingedToposHom B S hS U)
-      (_root_.AlgebraicGeometry.SmallEtale.toZariskiAbstractRingedToposHom
+      (SmallEtale.toZariskiAbstractRingedToposHom
         (associatedBigEtaleSite B) (representedSchemeRepresentedZariskiRingedToposHom B S hS U)
         U.left.property) ≪≫
     Functor.isoWhiskerRight
       (representedSmallEtalePushforwardModulesIsoRepresentedZariskiModuleAdjunction B S hS U) _ ≪≫
-    Functor.isoWhiskerLeft _ (_root_.AlgebraicGeometry.SmallEtale.toZariskiRingedSiteHom
+    Functor.isoWhiskerLeft _ (SmallEtale.toZariskiRingedSiteHom
       (associatedBigEtaleSite B) (representedSchemeRepresentedZariskiRingedToposHom B S hS U)
       U.left.property).pushforwardToposIsoGeneral
 
@@ -145,15 +149,15 @@ def representedZariskiModulePullbackAssociatedModuleIsoRepresentedZariskiModuleA
       representedAssociatedModule B S hS U (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U) :=
   RingedToposHom.pullbackModulesCompIso
       (representedSmallEtaleRingedToposHomRepresentedZariskiRingedToposHom B S hS U)
-      (_root_.AlgebraicGeometry.SmallEtale.toZariskiAbstractRingedToposHom
+      (SmallEtale.toZariskiAbstractRingedToposHom
         (associatedBigEtaleSite B) (representedSchemeRepresentedZariskiRingedToposHom B S hS U)
         U.left.property) ≪≫
     Functor.isoWhiskerRight
       (eqToIso (RingedToposHom.pullbackModules_eq_pullbackModules_toRingedToposModulesHom
-        (_root_.AlgebraicGeometry.SmallEtale.toZariskiAbstractRingedToposHom
+        (SmallEtale.toZariskiAbstractRingedToposHom
           (associatedBigEtaleSite B) (representedSchemeRepresentedZariskiRingedToposHom B S hS U)
           U.left.property)) ≪≫
-      _root_.AlgebraicGeometry.SmallEtale.assocIso (associatedBigEtaleSite B)
+      SmallEtale.assocIso (associatedBigEtaleSite B)
         (representedSchemeRepresentedZariskiRingedToposHom B S hS U) U.left.property) _ ≪≫
     Functor.isoWhiskerLeft _ (((RingedToposHom.pullbackAdjPushforwardModules
       (representedSmallEtaleRingedToposHomRepresentedZariskiRingedToposHom B S hS U)).ofNatIsoRight
@@ -165,8 +169,8 @@ def representedZariskiModulePullbackAssociatedModuleIsoRepresentedZariskiModuleA
 quasi-coherent modules. -/
 theorem isQuasicoherentOnSite_representedModuleRestriction_obj_representedZariskiModuleAdjunction
     (H : SheafOfModules.{u} (ringStructureSheaf B S hS (yoneda.obj U)))
-    (hH : H.IsQuasicoherentOnSite) :
-    ((representedModuleRestriction B S hS U).obj H).IsQuasicoherentOnSite := by
+    (hH : (SheafOfModules.IsQuasicoherentOnSite H)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((representedModuleRestriction B S hS U).obj H)) := by
   rw [← isQuasicoherentOnSite_representedSmallEtaleModule_iff]
   exact SheafOfModules.IsQuasicoherentOnSite.of_iso
     ((representedModuleEquivalence.{u, u} B S hS U).counitIso.app H).symm hH
@@ -174,13 +178,13 @@ theorem isQuasicoherentOnSite_representedModuleRestriction_obj_representedZarisk
 /-- **`ε_*` carries quasi-coherent modules to quasi-coherent modules.** -/
 theorem isQuasicoherent_representedZariskiModulePushforward_obj_representedZariskiModuleAdjunction
     (H : SheafOfModules.{u} (ringStructureSheaf B S hS (yoneda.obj U)))
-    (hH : H.IsQuasicoherentOnSite) :
+    (hH : (SheafOfModules.IsQuasicoherentOnSite H)) :
     SheafOfModules.IsQuasicoherent
       (R := (representedSchemeRepresentedZariskiRingedToposHom B S hS U).ringCatSheaf)
       ((representedZariskiModulePushforwardRepresentedZariskiPullbackExact B S hS U).obj H) :=
   ObjectProperty.prop_of_iso (SheafOfModules.isQuasicoherent _)
     ((representedZariskiModulePushforwardIsoRepresentedZariskiModuleAdjunction B S hS U).app H).symm
-    (_root_.AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule (associatedBigEtaleSite B)
+    (SmallEtale.isQuasicoherent_restrictModule (associatedBigEtaleSite B)
       (representedSchemeRepresentedZariskiRingedToposHom B S hS U) U.left.property _
       (isQuasicoherentOnSite_representedModuleRestriction_obj_representedZariskiModuleAdjunction
         B S hS U H hH))
@@ -190,8 +194,8 @@ theorem
     isQuasicoherentOnSite_representedZariskiModulePullback_obj_representedZariskiModuleAdjunction
     (F : (representedSchemeRepresentedZariskiRingedToposHom B S hS U).Modules)
     (hF : F.IsQuasicoherent) :
-    ((representedZariskiModulePullbackRepresentedZariskiPullbackExact B S hS U).obj
-      F).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((representedZariskiModulePullbackRepresentedZariskiPullbackExact B S hS U).obj
+      F)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     ((representedZariskiModulePullbackAssociatedModuleIsoRepresentedZariskiModuleAdjunction
       B S hS U).app F).symm
@@ -204,7 +208,7 @@ theorem bijective_representedZariskiModulePullback_map_representedZariskiModuleA
     Function.Bijective (fun g : F ⟶ F' =>
       (representedZariskiModulePullbackRepresentedZariskiPullbackExact B S hS U).map g) := by
   let ff := fullyFaithfulRepresentedAssociatedModuleQcoh B S hS U
-  refine NatIso.bijective_map_of_iso_representedZariskiModuleAdjunction
+  refine CategoryTheory.NatIso.bijective_map_of_iso_representedZariskiModuleAdjunction
     (representedZariskiModulePullbackAssociatedModuleIsoRepresentedZariskiModuleAdjunction
       B S hS U) ?_
   refine ⟨fun g₁ g₂ h => ?_, fun k => ?_⟩
@@ -228,7 +232,7 @@ theorem isIso_representedZariskiModuleAdjunction_unit_app_representedZariskiModu
     (hF : F.IsQuasicoherent) :
     IsIso ((representedZariskiModuleAdjunctionRepresentedZariskiModuleAdjunction
       B S hS U).unit.app F) :=
-  Adjunction.isIso_unit_app_of_bijective_representedZariskiModuleAdjunction
+  CategoryTheory.Adjunction.isIso_unit_app_of_bijective_representedZariskiModuleAdjunction
     (representedZariskiModuleAdjunctionRepresentedZariskiModuleAdjunction B S hS U)
     (SheafOfModules.isQuasicoherent
       (representedSchemeRepresentedZariskiRingedToposHom B S hS U).ringCatSheaf)
@@ -244,13 +248,13 @@ theorem isIso_representedZariskiModuleAdjunction_unit_app_representedZariskiModu
 quasi-coherent `𝒪_{X_0}`-module `F`. -/
 theorem exists_iso_representedZariskiModulePullback_obj_representedZariskiModuleAdjunction
     (H : SheafOfModules.{u} (ringStructureSheaf B S hS (yoneda.obj U)))
-    (hH : H.IsQuasicoherentOnSite) :
+    (hH : (SheafOfModules.IsQuasicoherentOnSite H)) :
     ∃ (F : (representedSchemeRepresentedZariskiRingedToposHom B S hS U).Modules)
       (_ : F.IsQuasicoherent),
       Nonempty ((representedZariskiModulePullbackRepresentedZariskiPullbackExact B S hS U).obj F ≅
         H) := by
   obtain ⟨⟨F, hF⟩, ⟨e⟩⟩ :=
-    _root_.AlgebraicGeometry.SmallEtale.quasicoherentIsEssImageAssociatedModule
+    SmallEtale.quasicoherentIsEssImageAssociatedModule
       (associatedBigEtaleSite B) (representedSchemeRepresentedZariskiRingedToposHom B S hS U)
       U.left.property _
       (isQuasicoherentOnSite_representedModuleRestriction_obj_representedZariskiModuleAdjunction
@@ -264,7 +268,7 @@ theorem exists_iso_representedZariskiModulePullback_obj_representedZariskiModule
 /-- **The counit `ε^* ε_* H ⟶ H` is an isomorphism for a quasi-coherent `𝒪_X`-module `H`.** -/
 theorem isIso_representedZariskiModuleAdjunction_counit_app_representedZariskiModuleAdjunction
     (H : SheafOfModules.{u} (ringStructureSheaf B S hS (yoneda.obj U)))
-    (hH : H.IsQuasicoherentOnSite) :
+    (hH : (SheafOfModules.IsQuasicoherentOnSite H)) :
     IsIso ((representedZariskiModuleAdjunctionRepresentedZariskiModuleAdjunction
       B S hS U).counit.app H) := by
   obtain ⟨F, hF, ⟨e⟩⟩ :=
@@ -273,7 +277,9 @@ theorem isIso_representedZariskiModuleAdjunction_counit_app_representedZariskiMo
   have :=
     isIso_representedZariskiModuleAdjunction_unit_app_representedZariskiModuleAdjunction
       B S hS U F hF
-  exact Adjunction.isIso_counit_app_of_isIso_unit_app_representedZariskiModuleAdjunction
+  exact CategoryTheory.Adjunction.isIso_counit_app_of_isIso_unit_app_representedZariskiModuleAdjunction
     (representedZariskiModuleAdjunctionRepresentedZariskiModuleAdjunction B S hS U) e
 
 end AlgebraicGeometry.Space
+end
+end Stacks

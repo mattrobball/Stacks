@@ -74,7 +74,7 @@ theorem isFiniteLocallyFree_pullback_of_isFiniteLocallyFree (E : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       ((Scheme.Modules.pullback f).obj E) :=
-  VectorBundleKZero.isFiniteLocallyFree_pullback f E inferInstance
+  AlgebraicGeometry.VectorBundleKZero.isFiniteLocallyFree_pullback f E inferInstance
 
 omit [LocallyOfFiniteType f] in
 /-- The pullback of `ℰ` along a rank-locus inclusion of `f^*ℰ` composed with `f` has the rank of
@@ -164,8 +164,8 @@ theorem modulePowerSumOrZero_of_isFiniteLocallyFree (p : ℕ) (M : X.Modules)
 
 /-- **The power sum `P_p` on `K_0(Vect(X))`**: the additive map sending `[ℰ]` to `P_p(ℰ)`, well
 defined by Stacks 0F9C. -/
-def modulePowerSumKGroupHom (p : ℕ) : VectorBundleKZero X →+ TotalChowClass C sX :=
-  VectorBundleKZero.liftAddHom (modulePowerSumOrZero C sX p)
+def modulePowerSumKGroupHom (p : ℕ) : AlgebraicGeometry.VectorBundleKZero X →+ TotalChowClass C sX :=
+  AlgebraicGeometry.VectorBundleKZero.liftAddHom (modulePowerSumOrZero C sX p)
     (fun M hM ↦ by rw [modulePowerSumOrZero, dite_eq_right hM])
     (fun {E F G} f g w hE hF hG _ _ hex ↦ by
       rw [modulePowerSumOrZero_of_isFiniteLocallyFree, modulePowerSumOrZero_of_isFiniteLocallyFree,
@@ -177,14 +177,14 @@ def modulePowerSumKGroupHom (p : ℕ) : VectorBundleKZero X →+ TotalChowClass 
 to `P_p(ℰ)`. -/
 theorem modulePowerSumKGroupHom_classOf (p : ℕ) (E : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] :
-    modulePowerSumKGroupHom C sX p (VectorBundleKZero.classOf X E) =
+    modulePowerSumKGroupHom C sX p (AlgebraicGeometry.VectorBundleKZero.classOf X E) =
       modulePowerSumArbitraryRank C sX E p :=
-  (VectorBundleKZero.liftAddHom_classOf _ _ _ E).trans
+  (AlgebraicGeometry.VectorBundleKZero.liftAddHom_classOf _ _ _ E).trans
     (modulePowerSumOrZero_of_isFiniteLocallyFree C sX p E)
 
 /-- The components of the Chern character map are the power sums divided by `p!`:
 `ch_p(α) = P_p(α)/p!` for every `α ∈ K_0(Vect(X))`. -/
-theorem chernCharacterRingHom_apply (α : VectorBundleKZero X) (p : ℕ) :
+theorem chernCharacterRingHom_apply (α : AlgebraicGeometry.VectorBundleKZero X) (p : ℕ) :
     chernCharacterRingHom C sX α p =
       ((Nat.factorial p : ℚ)⁻¹) ⊗ₜ[ℤ] modulePowerSumKGroupHom C sX p α p := by
   have h : (Pi.evalAddMonoidHom (fun q : ℕ ↦
@@ -194,10 +194,10 @@ theorem chernCharacterRingHom_apply (α : VectorBundleKZero X) (p : ℕ) :
         (Pi.evalAddMonoidHom (fun q : ℕ ↦
           chowCohomologyComponent C (gysinSystemOfInvertible C) sX (q : ℤ)) p)).comp
         (modulePowerSumKGroupHom C sX p) := by
-    refine VectorBundleKZero.addHom_ext fun M hM ↦ ?_
-    change chernCharacterRingHom C sX (VectorBundleKZero.classOf X M) p =
+    refine AlgebraicGeometry.VectorBundleKZero.addHom_ext fun M hM ↦ ?_
+    change chernCharacterRingHom C sX (AlgebraicGeometry.VectorBundleKZero.classOf X M) p =
       ((Nat.factorial p : ℚ)⁻¹) ⊗ₜ[ℤ]
-        modulePowerSumKGroupHom C sX p (VectorBundleKZero.classOf X M) p
+        modulePowerSumKGroupHom C sX p (AlgebraicGeometry.VectorBundleKZero.classOf X M) p
     rw [chernCharacterRingHom_classOf, modulePowerSumKGroupHom_classOf]
     rfl
   exact DFunLike.congr_fun h α
@@ -208,56 +208,56 @@ variable {Y : Scheme.{u}} {sY : Y ⟶ C.S} [LocallyOfFiniteType sY] (f : Y ⟶ X
   [LocallyOfFiniteType f] (hs : f ≫ sX = sY)
 
 /-- **The power sums on `K_0(Vect(-))` commute with pullback**: `f^* P_p(α) = P_p(f^* α)`. -/
-theorem modulePowerSumKGroupHom_pullback (p : ℕ) (α : VectorBundleKZero X) :
+theorem modulePowerSumKGroupHom_pullback (p : ℕ) (α : AlgebraicGeometry.VectorBundleKZero X) :
     TotalChowClass.res f hs (modulePowerSumKGroupHom C sX p α) =
-      modulePowerSumKGroupHom C sY p (VectorBundleKZero.pullbackRingHom f α) := by
+      modulePowerSumKGroupHom C sY p (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom f α) := by
   have h : (TotalChowClass.res f hs).toAddMonoidHom.comp (modulePowerSumKGroupHom C sX p) =
       (modulePowerSumKGroupHom C sY p).comp
-        (VectorBundleKZero.pullbackRingHom f).toAddMonoidHom := by
-    refine VectorBundleKZero.addHom_ext fun M hM ↦ ?_
+        (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom f).toAddMonoidHom := by
+    refine AlgebraicGeometry.VectorBundleKZero.addHom_ext fun M hM ↦ ?_
     have := isFiniteLocallyFree_pullback_of_isFiniteLocallyFree f M
     change TotalChowClass.res f hs
-        (modulePowerSumKGroupHom C sX p (VectorBundleKZero.classOf X M)) =
+        (modulePowerSumKGroupHom C sX p (AlgebraicGeometry.VectorBundleKZero.classOf X M)) =
       modulePowerSumKGroupHom C sY p
-        (VectorBundleKZero.pullbackRingHom f (VectorBundleKZero.classOf X M))
-    rw [VectorBundleKZero.pullbackRingHom_classOf f M hM, modulePowerSumKGroupHom_classOf,
+        (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom f (AlgebraicGeometry.VectorBundleKZero.classOf X M))
+    rw [AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf f M hM, modulePowerSumKGroupHom_classOf,
       modulePowerSumKGroupHom_classOf, res_modulePowerSumArbitraryRank]
   exact DFunLike.congr_fun h α
 
 /-- Two homomorphisms from `K_0(Vect(X))` into the units of a monoid, written additively, agree
 when the values on the classes of finite locally free modules do. -/
 theorem addHom_units_ext {R : Type*} [Monoid R]
-    {φ ψ : VectorBundleKZero X →+ Additive Rˣ}
+    {φ ψ : AlgebraicGeometry.VectorBundleKZero X →+ Additive Rˣ}
     (h : ∀ M : X.Modules, Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u}
       (R := X.ringCatSheaf) M →
-      ((Additive.toMul (φ (VectorBundleKZero.classOf X M)) : Rˣ) : R) =
-        ((Additive.toMul (ψ (VectorBundleKZero.classOf X M)) : Rˣ) : R)) : φ = ψ := by
+      ((Additive.toMul (φ (AlgebraicGeometry.VectorBundleKZero.classOf X M)) : Rˣ) : R) =
+        ((Additive.toMul (ψ (AlgebraicGeometry.VectorBundleKZero.classOf X M)) : Rˣ) : R)) : φ = ψ := by
   refine AddMonoidHom.ext fun α ↦ ?_
   induction α using QuotientAddGroup.induction_on with
   | H x =>
     induction x using FreeAddCommGroup.induction_on with
     | zero => exact (map_zero φ).trans (map_zero ψ).symm
     | of M =>
-      change φ (VectorBundleKZero.classOf X M) = ψ (VectorBundleKZero.classOf X M)
+      change φ (AlgebraicGeometry.VectorBundleKZero.classOf X M) = ψ (AlgebraicGeometry.VectorBundleKZero.classOf X M)
       by_cases hM : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M
       · exact Additive.toMul.injective (Units.ext (h M hM))
-      · rw [VectorBundleKZero.classOf_eq_zero_of_not_isFiniteLocallyFree M hM, map_zero, map_zero]
+      · rw [AlgebraicGeometry.VectorBundleKZero.classOf_eq_zero_of_not_isFiniteLocallyFree M hM, map_zero, map_zero]
     | neg x ih => rw [QuotientAddGroup.mk_neg, map_neg, map_neg, ih]
     | add x y ihx ihy => rw [QuotientAddGroup.mk_add, map_add, map_add, ihx, ihy]
 
 /-- **The Chern class map commutes with pullback**: `f^* c(α) = c(f^* α)`. -/
-theorem totalChernKGroupMap_pullback (α : VectorBundleKZero X) :
+theorem totalChernKGroupMap_pullback (α : AlgebraicGeometry.VectorBundleKZero X) :
     TotalChowClass.res f hs (totalChernKGroupMap C sX α) =
-      totalChernKGroupMap C sY (VectorBundleKZero.pullbackRingHom f α) := by
+      totalChernKGroupMap C sY (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom f α) := by
   have h : (MonoidHom.toAdditive (Units.map (TotalChowClass.res f hs).toMonoidHom)).comp
         (totalChernKGroupHom C sX) =
-      (totalChernKGroupHom C sY).comp (VectorBundleKZero.pullbackRingHom f).toAddMonoidHom := by
+      (totalChernKGroupHom C sY).comp (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom f).toAddMonoidHom := by
     refine addHom_units_ext fun M hM ↦ ?_
     have := isFiniteLocallyFree_pullback_of_isFiniteLocallyFree f M
-    change TotalChowClass.res f hs (totalChernKGroupMap C sX (VectorBundleKZero.classOf X M)) =
+    change TotalChowClass.res f hs (totalChernKGroupMap C sX (AlgebraicGeometry.VectorBundleKZero.classOf X M)) =
       totalChernKGroupMap C sY
-        (VectorBundleKZero.pullbackRingHom f (VectorBundleKZero.classOf X M))
-    rw [VectorBundleKZero.pullbackRingHom_classOf f M hM, totalChernKGroupMap_classOf,
+        (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom f (AlgebraicGeometry.VectorBundleKZero.classOf X M))
+    rw [AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf f M hM, totalChernKGroupMap_classOf,
       totalChernKGroupMap_classOf, res_totalChernClassOfModule]
   exact congrArg (fun u : Additive (TotalChowClass C sY)ˣ ↦
     ((Additive.toMul u : (TotalChowClass C sY)ˣ) : TotalChowClass C sY)) (DFunLike.congr_fun h α)
@@ -276,7 +276,7 @@ theorem isFiniteLocallyFree_of_hasInvertibleFiltration {P : Scheme.{u}} {E : P.M
   cases h with
   | nil E hE =>
     exact @Stacks.FiniteLocallyFree.IsFiniteLocallyFree.of_iso.{u, u, u} _ _ _ _ _ _ _ _
-      hE.isoZero.symm (VectorBundleKZero.isFiniteLocallyFree_zero P)
+      hE.isoZero.symm (AlgebraicGeometry.VectorBundleKZero.isFiniteLocallyFree_zero P)
   | step f g w hS hL hE hF => exact hE
 
 /-- **A filtration with invertible successive quotients `ℒ_j` gives `[ℰ] = ∑_j [ℒ_j]`** in
@@ -285,15 +285,15 @@ theorem exists_classOf_eq_sum_of_hasInvertibleFiltration {P : Scheme.{u}} {E : P
     (h : Stacks.WeilCohomology.HasInvertibleFiltration P E r) :
     ∃ l : List P.Modules,
       (∀ L ∈ l, Stacks.SheafOfModules.IsInvertible P.sheaf.obj P.ringCatSheaf.property L) ∧
-        VectorBundleKZero.classOf P E = (l.map (VectorBundleKZero.classOf P)).sum := by
+        AlgebraicGeometry.VectorBundleKZero.classOf P E = (l.map (AlgebraicGeometry.VectorBundleKZero.classOf P)).sum := by
   induction h with
   | nil E hE =>
     refine ⟨[], by simp, ?_⟩
     rw [List.map_nil, List.sum_nil,
-      VectorBundleKZero.classOf_eq_of_iso hE.isoZero (by
+      AlgebraicGeometry.VectorBundleKZero.classOf_eq_of_iso hE.isoZero (by
         exact @Stacks.FiniteLocallyFree.IsFiniteLocallyFree.of_iso.{u, u, u} _ _ _ _ _ _ _ _
-          hE.isoZero.symm (VectorBundleKZero.isFiniteLocallyFree_zero P)),
-      VectorBundleKZero.classOf_zero]
+          hE.isoZero.symm (AlgebraicGeometry.VectorBundleKZero.isFiniteLocallyFree_zero P)),
+      AlgebraicGeometry.VectorBundleKZero.classOf_zero]
   | @step E F L r f g w hS hL hE hF ih =>
     obtain ⟨l, hl, hsum⟩ := ih
     have := hS.mono_f
@@ -303,10 +303,10 @@ theorem exists_classOf_eq_sum_of_hasInvertibleFiltration {P : Scheme.{u}} {E : P
     · rcases List.mem_cons.mp hL' with rfl | hL'
       · exact hL
       · exact hl L' hL'
-    · rw [VectorBundleKZero.classOf_shortExact f g w
+    · rw [AlgebraicGeometry.VectorBundleKZero.classOf_shortExact f g w
         (isFiniteLocallyFree_of_hasInvertibleFiltration hF)
         hE
-        (VectorBundleKZero.isFiniteLocallyFree_of_isInvertible L) hS.exact, hsum,
+        (AlgebraicGeometry.VectorBundleKZero.isFiniteLocallyFree_of_isInvertible L) hS.exact, hsum,
         List.map_cons, List.sum_cons, add_comm]
 
 end Filtration
@@ -331,14 +331,14 @@ private theorem isFiniteLocallyFree_of_isInvertible {P : Scheme.{u}} (L : P.Modu
 theorem totalChernKGroupMap_secondAdams_classOf_isInvertible (L : P.Modules)
     [Stacks.SheafOfModules.IsInvertible P.sheaf.obj P.ringCatSheaf.property L] :
     totalChernKGroupMap C sP
-        (VectorBundleKZero.secondAdamsRingHom (VectorBundleKZero.squarePowersData P)
-          (VectorBundleKZero.classOf P L)) =
-      TotalChowClass.powScale 2 (totalChernKGroupMap C sP (VectorBundleKZero.classOf P L)) := by
+        (AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (AlgebraicGeometry.VectorBundleKZero.squarePowersData P)
+          (AlgebraicGeometry.VectorBundleKZero.classOf P L)) =
+      TotalChowClass.powScale 2 (totalChernKGroupMap C sP (AlgebraicGeometry.VectorBundleKZero.classOf P L)) := by
   have := isFiniteLocallyFree_of_isInvertible L
-  have := isFiniteLocallyFree_of_isInvertible (Scheme.Modules.tensorObj L L)
-  rw [VectorBundleKZero.secondAdamsRingHom_apply,
-    VectorBundleKZero.secondAdamsAddHom_classOf_isInvertible]
-  change totalChernKGroupMap C sP (VectorBundleKZero.classOf P (Scheme.Modules.tensorObj L L)) = _
+  have := isFiniteLocallyFree_of_isInvertible (AlgebraicGeometry.Scheme.Modules.tensorObj L L)
+  rw [AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom_apply,
+    AlgebraicGeometry.VectorBundleKZero.secondAdamsAddHom_classOf_isInvertible]
+  change totalChernKGroupMap C sP (AlgebraicGeometry.VectorBundleKZero.classOf P (AlgebraicGeometry.Scheme.Modules.tensorObj L L)) = _
   rw [totalChernKGroupMap_classOf, totalChernKGroupMap_classOf,
     totalChernClassOfModule_eq_one_add_firstChernTotal,
     totalChernClassOfModule_eq_one_add_firstChernTotal,
@@ -350,15 +350,15 @@ theorem totalChernKGroupMap_secondAdams_classOf_isInvertible (L : P.Modules)
 theorem modulePowerSumKGroupHom_secondAdams_classOf_isInvertible (p : ℕ) (L : P.Modules)
     [Stacks.SheafOfModules.IsInvertible P.sheaf.obj P.ringCatSheaf.property L] :
     modulePowerSumKGroupHom C sP p
-        (VectorBundleKZero.secondAdamsRingHom (VectorBundleKZero.squarePowersData P)
-          (VectorBundleKZero.classOf P L)) =
-      (2 ^ p : ℤ) • modulePowerSumKGroupHom C sP p (VectorBundleKZero.classOf P L) := by
+        (AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (AlgebraicGeometry.VectorBundleKZero.squarePowersData P)
+          (AlgebraicGeometry.VectorBundleKZero.classOf P L)) =
+      (2 ^ p : ℤ) • modulePowerSumKGroupHom C sP p (AlgebraicGeometry.VectorBundleKZero.classOf P L) := by
   have := isFiniteLocallyFree_of_isInvertible L
-  have := isFiniteLocallyFree_of_isInvertible (Scheme.Modules.tensorObj L L)
-  rw [VectorBundleKZero.secondAdamsRingHom_apply,
-    VectorBundleKZero.secondAdamsAddHom_classOf_isInvertible]
+  have := isFiniteLocallyFree_of_isInvertible (AlgebraicGeometry.Scheme.Modules.tensorObj L L)
+  rw [AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom_apply,
+    AlgebraicGeometry.VectorBundleKZero.secondAdamsAddHom_classOf_isInvertible]
   change modulePowerSumKGroupHom C sP p
-    (VectorBundleKZero.classOf P (Scheme.Modules.tensorObj L L)) = _
+    (AlgebraicGeometry.VectorBundleKZero.classOf P (AlgebraicGeometry.Scheme.Modules.tensorObj L L)) = _
   rw [modulePowerSumKGroupHom_classOf, modulePowerSumKGroupHom_classOf,
     modulePowerSumArbitraryRank_eq_pow,
     modulePowerSumArbitraryRank_eq_pow, TotalChowClass.firstChernTotal_tensorObj, ← two_smul ℤ,
@@ -368,10 +368,10 @@ theorem modulePowerSumKGroupHom_secondAdams_classOf_isInvertible (p : ℕ) (L : 
 theorem totalChernKGroupMap_secondAdams_sum (l : List P.Modules)
     (hl : ∀ L ∈ l, Stacks.SheafOfModules.IsInvertible P.sheaf.obj P.ringCatSheaf.property L) :
     totalChernKGroupMap C sP
-        (VectorBundleKZero.secondAdamsRingHom (VectorBundleKZero.squarePowersData P)
-          (l.map (VectorBundleKZero.classOf P)).sum) =
+        (AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (AlgebraicGeometry.VectorBundleKZero.squarePowersData P)
+          (l.map (AlgebraicGeometry.VectorBundleKZero.classOf P)).sum) =
       TotalChowClass.powScale 2
-        (totalChernKGroupMap C sP (l.map (VectorBundleKZero.classOf P)).sum) := by
+        (totalChernKGroupMap C sP (l.map (AlgebraicGeometry.VectorBundleKZero.classOf P)).sum) := by
   induction l with
   | nil =>
     rw [List.map_nil, List.sum_nil, map_zero, totalChernKGroupMap_zero,
@@ -386,9 +386,9 @@ theorem totalChernKGroupMap_secondAdams_sum (l : List P.Modules)
 theorem modulePowerSumKGroupHom_secondAdams_sum (p : ℕ) (l : List P.Modules)
     (hl : ∀ L ∈ l, Stacks.SheafOfModules.IsInvertible P.sheaf.obj P.ringCatSheaf.property L) :
     modulePowerSumKGroupHom C sP p
-        (VectorBundleKZero.secondAdamsRingHom (VectorBundleKZero.squarePowersData P)
-          (l.map (VectorBundleKZero.classOf P)).sum) =
-      (2 ^ p : ℤ) • modulePowerSumKGroupHom C sP p (l.map (VectorBundleKZero.classOf P)).sum := by
+        (AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (AlgebraicGeometry.VectorBundleKZero.squarePowersData P)
+          (l.map (AlgebraicGeometry.VectorBundleKZero.classOf P)).sum) =
+      (2 ^ p : ℤ) • modulePowerSumKGroupHom C sP p (l.map (AlgebraicGeometry.VectorBundleKZero.classOf P)).sum := by
   induction l with
   | nil => rw [List.map_nil, List.sum_nil, map_zero, map_zero, smul_zero]
   | cons L l ih =>
@@ -416,8 +416,8 @@ theorem exists_splitting (E : X.Modules)
       Function.Injective (TotalChowClass.res π hπ) ∧
       ∃ l : List P.Modules,
         (∀ L ∈ l, Stacks.SheafOfModules.IsInvertible P.sheaf.obj P.ringCatSheaf.property L) ∧
-          VectorBundleKZero.pullbackRingHom (π ≫ (rankLociFamily E r).ι)
-              (VectorBundleKZero.classOf X E) = (l.map (VectorBundleKZero.classOf P)).sum := by
+          AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (π ≫ (rankLociFamily E r).ι)
+              (AlgebraicGeometry.VectorBundleKZero.classOf X E) = (l.map (AlgebraicGeometry.VectorBundleKZero.classOf P)).sum := by
   have hr := isFiniteLocallyFreeOfRank_pullback_rankLociFamily E r
   obtain ⟨T, -, -, -, huniv, hfilt, -⟩ := exists_splittingMorphism_isProjective C
     ((rankLociFamily E r).ι ≫ sX) Unit
@@ -426,39 +426,39 @@ theorem exists_splitting (E : X.Modules)
   obtain ⟨l, hl, hsum⟩ := exists_classOf_eq_sum_of_hasInvertibleFiltration (hfilt ())
   refine ⟨T.P, T.sP, inferInstance, T.π, inferInstance, T.hsP,
     TotalChowClass.res_injective_of_universallyChowInjective T.π T.hsP _ T.relDim huniv, l, hl, ?_⟩
-  rw [VectorBundleKZero.pullbackRingHom_classOf _ E inferInstance, ← hsum]
-  exact VectorBundleKZero.classOf_eq_of_iso ((Scheme.Modules.pullbackComp _ _).app E).symm
-    (VectorBundleKZero.isFiniteLocallyFree_pullback _ E inferInstance)
+  rw [AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf _ E inferInstance, ← hsum]
+  exact AlgebraicGeometry.VectorBundleKZero.classOf_eq_of_iso ((Scheme.Modules.pullbackComp _ _).app E).symm
+    (AlgebraicGeometry.VectorBundleKZero.isFiniteLocallyFree_pullback _ E inferInstance)
 
 /-- **`c(ψ²[ℰ])` is the scaling of `c(ℰ)`** for a finite locally free `ℰ` of any rank. -/
 theorem totalChernKGroupMap_secondAdams_classOf (E : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] :
     totalChernKGroupMap C sX
-        (VectorBundleKZero.secondAdamsRingHom (VectorBundleKZero.squarePowersData X)
-          (VectorBundleKZero.classOf X E)) =
-      TotalChowClass.powScale 2 (totalChernKGroupMap C sX (VectorBundleKZero.classOf X E)) := by
+        (AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (AlgebraicGeometry.VectorBundleKZero.squarePowersData X)
+          (AlgebraicGeometry.VectorBundleKZero.classOf X E)) =
+      TotalChowClass.powScale 2 (totalChernKGroupMap C sX (AlgebraicGeometry.VectorBundleKZero.classOf X E)) := by
   refine TotalChowClass.eq_of_res_eq (isClopenDecomposition_rankLociFamily E) fun r ↦ ?_
   obtain ⟨P, sP, _, π, _, hπ, hinj, l, hl, hsum⟩ := exists_splitting C sX E r
   refine hinj ?_
   rw [TotalChowClass.res_res, TotalChowClass.res_res, TotalChowClass.res_powScale,
     totalChernKGroupMap_pullback,
     totalChernKGroupMap_pullback, ← RingHom.comp_apply,
-    ← VectorBundleKZero.secondAdamsRingHom_comp_pullbackRingHom, RingHom.comp_apply, hsum]
+    ← AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom_comp_pullbackRingHom, RingHom.comp_apply, hsum]
   exact totalChernKGroupMap_secondAdams_sum C sP l hl
 
 /-- **`P_p(ψ²[ℰ]) = 2^p P_p(ℰ)`** for a finite locally free `ℰ` of any rank. -/
 theorem modulePowerSumKGroupHom_secondAdams_classOf (p : ℕ) (E : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] :
     modulePowerSumKGroupHom C sX p
-        (VectorBundleKZero.secondAdamsRingHom (VectorBundleKZero.squarePowersData X)
-          (VectorBundleKZero.classOf X E)) =
-      (2 ^ p : ℤ) • modulePowerSumKGroupHom C sX p (VectorBundleKZero.classOf X E) := by
+        (AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (AlgebraicGeometry.VectorBundleKZero.squarePowersData X)
+          (AlgebraicGeometry.VectorBundleKZero.classOf X E)) =
+      (2 ^ p : ℤ) • modulePowerSumKGroupHom C sX p (AlgebraicGeometry.VectorBundleKZero.classOf X E) := by
   refine TotalChowClass.eq_of_res_eq (isClopenDecomposition_rankLociFamily E) fun r ↦ ?_
   obtain ⟨P, sP, _, π, _, hπ, hinj, l, hl, hsum⟩ := exists_splitting C sX E r
   refine hinj ?_
   rw [TotalChowClass.res_res, TotalChowClass.res_res, map_zsmul,
     modulePowerSumKGroupHom_pullback, modulePowerSumKGroupHom_pullback,
-    ← RingHom.comp_apply, ← VectorBundleKZero.secondAdamsRingHom_comp_pullbackRingHom,
+    ← RingHom.comp_apply, ← AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom_comp_pullbackRingHom,
     RingHom.comp_apply, hsum]
   exact modulePowerSumKGroupHom_secondAdams_sum C sP p l hl
 
@@ -473,13 +473,13 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFin
 /-- **`c(ψ²(α))` is the `2^i`-scaling of `c(α)`** for every `α ∈ K_0(Vect(X))`: both sides are
 homomorphisms from `K_0(Vect(X))` to the units of `∏_{i ≥ 0} A^i(X)`, the scaling being a ring
 map, and they agree on the generators. -/
-theorem totalChernKGroupMap_secondAdams (α : VectorBundleKZero X) :
+theorem totalChernKGroupMap_secondAdams (α : AlgebraicGeometry.VectorBundleKZero X) :
     totalChernKGroupMap C sX
-        (VectorBundleKZero.secondAdamsRingHom (VectorBundleKZero.squarePowersData X) α) =
+        (AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (AlgebraicGeometry.VectorBundleKZero.squarePowersData X) α) =
       TotalChowClass.powScale 2 (totalChernKGroupMap C sX α) := by
   have h : (totalChernKGroupHom C sX).comp
-        (VectorBundleKZero.secondAdamsRingHom
-          (VectorBundleKZero.squarePowersData X)).toAddMonoidHom =
+        (AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom
+          (AlgebraicGeometry.VectorBundleKZero.squarePowersData X)).toAddMonoidHom =
       (MonoidHom.toAdditive (Units.map (TotalChowClass.powScaleRingHom (C := C) (sY := sX)
         2).toMonoidHom)).comp (totalChernKGroupHom C sX) := by
     refine addHom_units_ext fun M hM ↦ ?_
@@ -488,15 +488,15 @@ theorem totalChernKGroupMap_secondAdams (α : VectorBundleKZero X) :
     ((Additive.toMul u : (TotalChowClass C sX)ˣ) : TotalChowClass C sX)) (DFunLike.congr_fun h α)
 
 /-- **`P_p(ψ²(α)) = 2^p P_p(α)`** for every `α ∈ K_0(Vect(X))`. -/
-theorem modulePowerSumKGroupHom_secondAdams (p : ℕ) (α : VectorBundleKZero X) :
+theorem modulePowerSumKGroupHom_secondAdams (p : ℕ) (α : AlgebraicGeometry.VectorBundleKZero X) :
     modulePowerSumKGroupHom C sX p
-        (VectorBundleKZero.secondAdamsRingHom (VectorBundleKZero.squarePowersData X) α) =
+        (AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (AlgebraicGeometry.VectorBundleKZero.squarePowersData X) α) =
       (2 ^ p : ℤ) • modulePowerSumKGroupHom C sX p α := by
   have h : (modulePowerSumKGroupHom C sX p).comp
-        (VectorBundleKZero.secondAdamsRingHom
-          (VectorBundleKZero.squarePowersData X)).toAddMonoidHom =
+        (AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom
+          (AlgebraicGeometry.VectorBundleKZero.squarePowersData X)).toAddMonoidHom =
       (2 ^ p : ℤ) • modulePowerSumKGroupHom C sX p := by
-    refine VectorBundleKZero.addHom_ext fun M hM ↦ ?_
+    refine AlgebraicGeometry.VectorBundleKZero.addHom_ext fun M hM ↦ ?_
     exact modulePowerSumKGroupHom_secondAdams_classOf C sX p M
   exact DFunLike.congr_fun h α
 
@@ -523,12 +523,12 @@ of `ℰ` (`Stacks.Chow.moduleChernCharacter_zero`, `Stacks.Chow.modulePowerSum_z
 hypothesis: ψ² is AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (Stacks 0FEJ), c is \
 Stacks.Chow.totalChernKGroupMap (Remark 0FEL) and ch is the ring map \
 Stacks.Chow.chernCharacterRingHom (Remark 0FEM), whose degree-0 component is the rank"]
-theorem chernClass_chernCharacter_secondAdams (α : VectorBundleKZero X) (i : ℕ) :
+theorem chernClass_chernCharacter_secondAdams (α : AlgebraicGeometry.VectorBundleKZero X) (i : ℕ) :
     totalChernKGroupMap C sX
-        (VectorBundleKZero.secondAdamsRingHom (VectorBundleKZero.squarePowersData X) α) i =
+        (AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (AlgebraicGeometry.VectorBundleKZero.squarePowersData X) α) i =
       (2 ^ i : ℤ) • totalChernKGroupMap C sX α i ∧
     chernCharacterRingHom C sX
-        (VectorBundleKZero.secondAdamsRingHom (VectorBundleKZero.squarePowersData X) α) i =
+        (AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (AlgebraicGeometry.VectorBundleKZero.squarePowersData X) α) i =
       (2 ^ i : ℤ) • chernCharacterRingHom C sX α i := by
   refine ⟨?_, ?_⟩
   · rw [totalChernKGroupMap_secondAdams, TotalChowClass.powScale_apply]

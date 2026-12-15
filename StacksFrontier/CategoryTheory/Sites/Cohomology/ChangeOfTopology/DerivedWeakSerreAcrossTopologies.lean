@@ -105,7 +105,7 @@ sections share one universe, which is the size at which Stacks 0D7W is available
 -/
 
 attribute [local instance]
-  AlgebraicGeometry.RingedSite.preservesFiniteColimits_pullbackTopos_coarseningHom
+  Stacks.AlgebraicGeometry.RingedSite.preservesFiniteColimits_pullbackTopos_coarseningHom
 
 @[expose] public noncomputable section
 
@@ -159,9 +159,9 @@ end Coverings
 
 section Derived
 
-variable (S : RingedSite.{u, u, u}) {J' : GrothendieckTopology S.C} (h : J' ≤ S.J)
+variable (S : AlgebraicGeometry.RingedSite.{u, u, u}) {J' : GrothendieckTopology S.C} (h : J' ≤ S.J)
   (A : ObjectProperty (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.O)))
-  [A.IsWeakSerreClass]
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)]
   (B : Set S.C)
   (hB : ∀ U : S.C, ∃ 𝒰 : PreZeroHypercover.{u} U, 𝒰.sieve₀ ∈ J' U ∧ ∀ i, 𝒰.X i ∈ B)
   (hvan : ∀ U : S.C, U ∈ B → ∀ p : ℕ, 0 < p →
@@ -191,7 +191,7 @@ def derivedEquivalenceImageOfLE :
       (DerivedCategoryB.derivedCategoryB
         (imageOfLE.{u, u, u, u} h (Stacks.SheafOfModules.Tensor.ringSheaf S.O)
           A)).FullSubcategory := by
-  haveI : ObjectProperty.IsWeakSerreClass
+  haveI : CategoryTheory.ObjectProperty.IsWeakSerreClass
       (show ObjectProperty
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (S.ofLe h).O)) from
         imageOfLE.{u, u, u, u} h (Stacks.SheafOfModules.Tensor.ringSheaf S.O) A) :=

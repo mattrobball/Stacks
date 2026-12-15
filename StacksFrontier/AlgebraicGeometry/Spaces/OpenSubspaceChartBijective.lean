@@ -41,15 +41,17 @@ stalks becomes bijective after inverting the germ of any regular function whose 
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An isomorphism of sheaves of modules is bijective on the sections over every object. -/
 theorem bijective_val_app_of_isIso {X : AlgebraicSpaces B S hS}
@@ -147,7 +149,7 @@ theorem range_pointsMap_basicOpenChartOver_subset {M : SmallEtaleNeighborhood x}
         (openChart B S hS X.obj N₀.chart ((chartScheme N₀.chart).basicOpen g)).obj.hom) := by
   have hO : chartSchemeMap d.hom ⁻¹ᵁ (chartScheme N₀.chart).basicOpen g =
       (chartScheme M.chart).basicOpen (chartRestrict (hF := X.property) d.hom g) :=
-    Scheme.preimage_basicOpen_top _ g
+    AlgebraicGeometry.Scheme.preimage_basicOpen_top _ g
   have m : basicOpenChartOver B S hS X x N₀ g d ⟶
       openChart B S hS X.obj N₀.chart ((chartScheme N₀.chart).basicOpen g) := by
     unfold basicOpenChartOver
@@ -162,7 +164,7 @@ let `g` be a regular function on the chart of a neighbourhood `N₀` of `x̄` wh
 in `W`.  Then `K_x̄ → K'_x̄` is bijective after inverting the germ of `g`. -/
 theorem bijective_localizedMap_of_isIso_modulePullback (W : Subfunctor X.obj)
     (hW : IsOpenSubspace B S hS W) {K K' : Modules.{u, u} B S hS X.obj X.property}
-    (hK : K.IsQuasicoherentOnSite) (hK' : K'.IsQuasicoherentOnSite) (φ : K ⟶ K')
+    (hK : (SheafOfModules.IsQuasicoherentOnSite K)) (hK' : (SheafOfModules.IsQuasicoherentOnSite K')) (φ : K ⟶ K')
     (hφ : IsIso ((modulePullback B S hS
       (ObjectProperty.homMk W.ι : (⟨W.toFunctor, hW.1⟩ : AlgebraicSpaces B S hS) ⟶ X)).map φ))
     (hg : Set.range (pointsMap B S hS _
@@ -172,7 +174,7 @@ theorem bijective_localizedMap_of_isIso_modulePullback (W : Subfunctor X.obj)
       (Submonoid.powers (etaleLocalRingGerm B S hS X.obj x (op N₀) g))
       (geometricModuleStalkLinearMap B S hS X x φ)) := by
   have hι : IsEtale B S hS W.ι := isEtale_of_isOpenImmersion B S hS hW.2
-  have key : ∀ (M : SmallEtaleNeighborhood x) (d : M ⟶ N₀), IsAffine (chartScheme M.chart) →
+  have key : ∀ (M : SmallEtaleNeighborhood x) (d : M ⟶ N₀), AlgebraicGeometry.IsAffine (chartScheme M.chart) →
       Function.Bijective (φ.val.app (op (basicOpenChartOver B S hS X x N₀ g d))) := by
     intro M d _
     have hpts := (range_pointsMap_basicOpenChartOver_subset B S hS N₀ g d).trans hg
@@ -192,7 +194,7 @@ theorem bijective_localizedMap_of_isIso_modulePullback_of_heq (W : Subfunctor X.
     (hU : U = ⟨W.toFunctor, hW.1⟩)
     (hj : HEq j (ObjectProperty.homMk W.ι : (⟨W.toFunctor, hW.1⟩ : AlgebraicSpaces B S hS) ⟶ X))
     {K K' : Modules.{u, u} B S hS X.obj X.property}
-    (hK : K.IsQuasicoherentOnSite) (hK' : K'.IsQuasicoherentOnSite) (φ : K ⟶ K')
+    (hK : (SheafOfModules.IsQuasicoherentOnSite K)) (hK' : (SheafOfModules.IsQuasicoherentOnSite K')) (φ : K ⟶ K')
     (hφ : IsIso ((modulePullback B S hS j).map φ))
     (hg : Set.range (pointsMap B S hS _
         (openChart B S hS X.obj N₀.chart ((chartScheme N₀.chart).basicOpen g)).obj.hom) ⊆
@@ -209,3 +211,4 @@ end Neighborhoods
 end AlgebraicGeometry.Space
 
 end
+end Stacks

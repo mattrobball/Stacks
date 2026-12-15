@@ -61,15 +61,17 @@ colimits, so nothing is lost.
 * [Stacks Project, Tag 0GE3](https://stacks.math.columbia.edu/tag/0GE3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.ExtendingFunctors
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
 
 /-! ### The big fppf site as a full subcategory of `Sch/S` -/
 
@@ -80,7 +82,7 @@ def IsContainedOver : ObjectProperty (Over S) := fun Y => B.Contains Y.left
 /-- The objects of `Sch/S` whose underlying scheme is contained in the big fppf site `B` and is
 locally Noetherian. -/
 def IsContainedLocallyNoetherianOver : ObjectProperty (Over S) :=
-  fun Y => B.Contains Y.left ∧ IsLocallyNoetherian Y.left
+  fun Y => B.Contains Y.left ∧ AlgebraicGeometry.IsLocallyNoetherian Y.left
 
 /-- Every locally Noetherian object of `Sch/S` contained in `B` is an object contained in `B`. -/
 lemma isContainedLocallyNoetherianOver_le :
@@ -144,19 +146,19 @@ def locallyNoetherianOverEquivalence :
 include hS in
 /-- An affine scheme of finite presentation over an affine open of a scheme contained in `B` is
 contained in `B`. -/
-theorem contains_of_finitePresentation {U : S.affineOpens} {V : Scheme.{u}}
-    (g : V ⟶ U.val.toScheme) [IsAffine V] (hg : FinitePresentation g) : B.Contains V := by
-  have hU : IsAffine U.val.toScheme := U.property
-  have : LocallyOfFinitePresentation g := hg.1
-  have hft : LocallyOfFiniteType g := inferInstance
+theorem contains_of_finitePresentation {U : S.affineOpens} {V : AlgebraicGeometry.Scheme.{u}}
+    (g : V ⟶ U.val.toScheme) [AlgebraicGeometry.IsAffine V] (hg : FinitePresentation g) : B.Contains V := by
+  have hU : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
+  have : AlgebraicGeometry.LocallyOfFinitePresentation g := hg.1
+  have hft : AlgebraicGeometry.LocallyOfFiniteType g := inferInstance
   have hrft : (g.appTop).hom.FiniteType :=
-    (HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType)).mp hft
+    (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFiniteType)).mp hft
   let : Algebra Γ(U.val.toScheme, ⊤) Γ(V, ⊤) := (g.appTop).hom.toAlgebra
   have : Algebra.FiniteType Γ(U.val.toScheme, ⊤) Γ(V, ⊤) := hrft
-  have hR : (Spec (CommRingCat.of Γ(U.val.toScheme, ⊤))).size < B.cutoff :=
-    calc (Spec (CommRingCat.of Γ(U.val.toScheme, ⊤))).size = U.val.toScheme.size :=
+  have hR : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of Γ(U.val.toScheme, ⊤)))) < B.cutoff :=
+    calc (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of Γ(U.val.toScheme, ⊤)))) = (AlgebraicGeometry.Scheme.size U.val.toScheme) :=
           Scheme.size_congr U.val.toScheme.isoSpec.symm
-      _ ≤ S.size := Scheme.size_coe_opens_le S U.val
+      _ ≤ (AlgebraicGeometry.Scheme.size S) := Scheme.size_coe_opens_le S U.val
       _ < B.cutoff := hS
   have hV := Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
     Γ(U.val.toScheme, ⊤) Γ(V, ⊤) hR
@@ -172,28 +174,28 @@ include hS in
 theorem hasFinitePresentationAffines_isContainedOver :
     HasFinitePresentationAffines (IsContainedOver B (S := S)) :=
   fun U V g hV hg => ⟨Over.mk (g ≫ U.val.ι),
-    have : IsAffine V := hV
+    have : AlgebraicGeometry.IsAffine V := hV
     contains_of_finitePresentation B hS (V := V) g hg, ⟨Iso.refl _⟩⟩
 
 /-- **Condition (1) of Stacks 0EUW for the locally Noetherian objects contained in `B`.** -/
 theorem hasAffineOpens_isContainedLocallyNoetherianOver :
     HasAffineOpens (IsContainedLocallyNoetherianOver B (S := S)) :=
   fun X hX V =>
-    have : IsLocallyNoetherian X.left := hX.2
+    have : AlgebraicGeometry.IsLocallyNoetherian X.left := hX.2
     ⟨overOpen X V.val, ⟨(Scheme.size_coe_opens_le X.left V.val).trans_lt hX.1,
-      isLocallyNoetherian_of_isOpenImmersion V.val.ι⟩, ⟨Iso.refl _⟩⟩
+      AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion V.val.ι⟩, ⟨Iso.refl _⟩⟩
 
 include hS in
 /-- **Condition (2) of Stacks 0EUW for the locally Noetherian objects contained in `B`**, over a
 locally Noetherian base. -/
-theorem hasFinitePresentationAffines_isContainedLocallyNoetherianOver [IsLocallyNoetherian S] :
+theorem hasFinitePresentationAffines_isContainedLocallyNoetherianOver [AlgebraicGeometry.IsLocallyNoetherian S] :
     HasFinitePresentationAffines (IsContainedLocallyNoetherianOver B (S := S)) :=
   fun U V g hV hg =>
-    have : IsAffine V := hV
-    have : IsLocallyNoetherian U.val.toScheme := isLocallyNoetherian_of_isOpenImmersion U.val.ι
-    have : LocallyOfFinitePresentation g := hg.1
+    have : AlgebraicGeometry.IsAffine V := hV
+    have : AlgebraicGeometry.IsLocallyNoetherian U.val.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion U.val.ι
+    have : AlgebraicGeometry.LocallyOfFinitePresentation g := hg.1
     ⟨Over.mk (g ≫ U.val.ι), ⟨contains_of_finitePresentation B hS (V := V) g hg,
-      LocallyOfFiniteType.isLocallyNoetherian (g ≫ U.val.ι)⟩, ⟨Iso.refl _⟩⟩
+      AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (g ≫ U.val.ι)⟩, ⟨Iso.refl _⟩⟩
 
 /-! ### Conditions (a) and (b) of Stacks 0EUW -/
 
@@ -244,9 +246,9 @@ theorem preservesAffineLimitsOnSubcategory_of_limitPreserving
   have hlim : IsLimit ((BigFppfOver.toScheme B S hS).mapCone
       ((toBigFppfOver B hS).mapCone c)) :=
     isLimitOfPreserves (Over.forget S) hc
-  have : ∀ i : Λᵒᵖ, IsAffine (((D ⋙ (IsContainedOver B).ι) ⋙ Over.forget S).obj i) := haff
-  have hpt : IsAffine ((BigFppfOver.toScheme B S hS).obj ((toBigFppfOver B hS).mapCone c).pt) :=
-    Scheme.isAffine_of_isLimit _ (isLimitOfPreserves (Over.forget S) hc)
+  have : ∀ i : Λᵒᵖ, AlgebraicGeometry.IsAffine (((D ⋙ (IsContainedOver B).ι) ⋙ Over.forget S).obj i) := haff
+  have hpt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((toBigFppfOver B hS).mapCone c).pt) :=
+    AlgebraicGeometry.Scheme.isAffine_of_isLimit _ (isLimitOfPreserves (Over.forget S) hc)
   obtain ⟨hcol⟩ := hF Λᵒᵖ (D ⋙ toBigFppfOver B hS) ((toBigFppfOver B hS).mapCone c) hlim
     haff hpt
   exact ⟨isColimitOfPreserves uliftFunctor.{u + 1} hcol⟩
@@ -288,25 +290,25 @@ Noetherian scheme contained in a big fppf site `B`, and let `F` and `G` be fppf 
 fppf site of `S` which are limit preserving in the sense of Stacks 049J. Every transformation
 between the restrictions of `F` and `G` to the locally Noetherian objects of the site is the
 restriction of exactly one transformation `F ⟶ G`. -/
-theorem existsUnique_hom_whiskerLeft_eq_bigFppfOver [IsLocallyNoetherian S]
+theorem existsUnique_hom_whiskerLeft_eq_bigFppfOver [AlgebraicGeometry.IsLocallyNoetherian S]
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type w}
     (hFs : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     (hFl : LimitPreserving.{u, w, u, u, u + 1, u} (BigFppfOver.toScheme B S hS) F)
     (hGs : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G)
     (hGl : LimitPreserving.{u, w, u, u, u + 1, u} (BigFppfOver.toScheme B S hS) G)
     (σ : (ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-        IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙ F ⟶
+        AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙ F ⟶
       (ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-        IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙ G) :
+        AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙ G) :
     ∃! θ : F ⟶ G, Functor.whiskerLeft (ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-        IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op θ = σ := by
+        AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op θ = σ := by
   let R := liftToContainedOver.{w} B hS
   let hR := fullyFaithfulLiftToContainedOver.{w} B hS
   let R₂ := liftToContainedLocallyNoetherianOver.{w} B hS
   let hR₂ := fullyFaithfulLiftToContainedLocallyNoetherianOver.{w} B hS
   let h := isContainedLocallyNoetherianOver_le B (S := S)
   let ιN := ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-    IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))
+    AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))
   -- restriction to locally Noetherian objects commutes with the identifications
   have hcomm : ∀ {F' G' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type w} (θ : F' ⟶ G'),
       R₂.map (Functor.whiskerLeft ιN.op θ) =
@@ -341,18 +343,18 @@ Noetherian scheme contained in a big fppf site `B`, and let `F` and `G` be fppf 
 fppf site of `S` which are limit preserving in the sense of Stacks 049J. Every isomorphism between
 the restrictions of `F` and `G` to the locally Noetherian objects of the site is the restriction
 of exactly one isomorphism `F ≅ G`. -/
-theorem existsUnique_iso_isoWhiskerLeft_eq_bigFppfOver [IsLocallyNoetherian S]
+theorem existsUnique_iso_isoWhiskerLeft_eq_bigFppfOver [AlgebraicGeometry.IsLocallyNoetherian S]
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type w}
     (hFs : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     (hFl : LimitPreserving.{u, w, u, u, u + 1, u} (BigFppfOver.toScheme B S hS) F)
     (hGs : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G)
     (hGl : LimitPreserving.{u, w, u, u, u + 1, u} (BigFppfOver.toScheme B S hS) G)
     (e : (ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-        IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙ F ≅
+        AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙ F ≅
       (ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-        IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙ G) :
+        AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙ G) :
     ∃! e' : F ≅ G, Functor.isoWhiskerLeft (ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-        IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op e' = e := by
+        AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op e' = e := by
   obtain ⟨θ, hθ, huθ⟩ := existsUnique_hom_whiskerLeft_eq_bigFppfOver B hS hFs hFl hGs hGl e.hom
   obtain ⟨θ', hθ', _⟩ := existsUnique_hom_whiskerLeft_eq_bigFppfOver B hS hGs hGl hFs hFl e.inv
   have h₁ := comp_eq_id_of_existsUnique_whiskerLeft
@@ -367,3 +369,4 @@ theorem existsUnique_iso_isoWhiskerLeft_eq_bigFppfOver [IsLocallyNoetherian S]
 end AlgebraicGeometry.ExtendingFunctors
 
 end
+end Stacks

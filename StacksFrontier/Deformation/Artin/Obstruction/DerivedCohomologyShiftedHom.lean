@@ -51,9 +51,10 @@ commutation with the shifts is a chosen one.
 * [Stacks Project, Tag 064M](https://stacks.math.columbia.edu/tag/064M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CochainComplex.DerivedTensor StacksDraft.DerivedHom
 
 universe u
@@ -241,3 +242,4 @@ theorem exists_isPerfect_derivedCohomology_addEquiv_shiftedHom
 end Deformation.Artin
 
 end
+end Stacks

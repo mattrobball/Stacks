@@ -118,14 +118,14 @@ def ofOverlapIso
     (he : ∀ (i j k : ι) (V : S.Opens) (hi : V ≤ (f i).opensRange)
       (hj : V ≤ (f j).opensRange) (hk : V ≤ (f k).opensRange)
       (s : ToType (openSections (f i) (mod i) V)),
-        localAppFun (e j k).hom V (le_inf hj hk)
-            (localAppFun (e i j).hom V (le_inf hi hj) s) =
-          localAppFun (e i k).hom V (le_inf hi hk) s) :
+        AlgebraicGeometry.localAppFun (e j k).hom V (le_inf hj hk)
+            (AlgebraicGeometry.localAppFun (e i j).hom V (le_inf hi hj) s) =
+          AlgebraicGeometry.localAppFun (e i k).hom V (le_inf hi hk) s) :
     ModulesGlueData S f where
   mod := mod
-  trans := fun i j {V} hi hj => localAppEquiv (e i j) V (le_inf hi hj)
+  trans := fun i j {V} hi hj => AlgebraicGeometry.localAppEquiv (e i j) V (le_inf hi hj)
   trans_map := fun i j {_V _W} hi hj hWV s =>
-    (localAppFun_naturality (e i j).hom (le_inf hi hj)
+    (AlgebraicGeometry.localAppFun_naturality (e i j).hom (le_inf hi hj)
       (le_inf (hWV.trans hi) (hWV.trans hj)) (homOfLE hWV) s).symm
   trans_trans := fun i j k {V} hi hj hk s => he i j k V hi hj hk s
 
@@ -137,13 +137,13 @@ the given isomorphism. -/
     (he : ∀ (i j k : ι) (V : S.Opens) (hi : V ≤ (f i).opensRange)
       (hj : V ≤ (f j).opensRange) (hk : V ≤ (f k).opensRange)
       (s : ToType (openSections (f i) (mod i) V)),
-        localAppFun (e j k).hom V (le_inf hj hk)
-            (localAppFun (e i j).hom V (le_inf hi hj) s) =
-          localAppFun (e i k).hom V (le_inf hi hk) s)
+        AlgebraicGeometry.localAppFun (e j k).hom V (le_inf hj hk)
+            (AlgebraicGeometry.localAppFun (e i j).hom V (le_inf hi hj) s) =
+          AlgebraicGeometry.localAppFun (e i k).hom V (le_inf hi hk) s)
     (i j : ι) {V : S.Opens} (hi : V ≤ (f i).opensRange) (hj : V ≤ (f j).opensRange)
     (s : ToType (openSections (f i) (mod i) V)) :
     (ofOverlapIso f mod e he).trans i j hi hj s =
-      localAppFun (e i j).hom V (le_inf hi hj) s := rfl
+      AlgebraicGeometry.localAppFun (e i j).hom V (le_inf hi hj) s := rfl
 
 /-- The charts of `Stacks.SheafOfModules.ModulesGlueData.ofOverlapIso` are the given modules. -/
 @[simp] theorem ofOverlapIso_mod
@@ -152,9 +152,9 @@ the given isomorphism. -/
     (he : ∀ (i j k : ι) (V : S.Opens) (hi : V ≤ (f i).opensRange)
       (hj : V ≤ (f j).opensRange) (hk : V ≤ (f k).opensRange)
       (s : ToType (openSections (f i) (mod i) V)),
-        localAppFun (e j k).hom V (le_inf hj hk)
-            (localAppFun (e i j).hom V (le_inf hi hj) s) =
-          localAppFun (e i k).hom V (le_inf hi hk) s) :
+        AlgebraicGeometry.localAppFun (e j k).hom V (le_inf hj hk)
+            (AlgebraicGeometry.localAppFun (e i j).hom V (le_inf hi hj) s) =
+          AlgebraicGeometry.localAppFun (e i k).hom V (le_inf hi hk) s) :
     (ofOverlapIso f mod e he).mod = mod := rfl
 
 /-- **The cocycle hypothesis of `Stacks.SheafOfModules.ModulesGlueData.ofOverlapIso` is
@@ -165,13 +165,13 @@ Only the unit law of the sections map, `AlgebraicGeometry.localAppFun_id`, is us
 theorem ofOverlapIso_cocycle_of_id (M : S.Modules) (i j k : ι) (V : S.Opens)
     (hi : V ≤ (f i).opensRange) (hj : V ≤ (f j).opensRange) (hk : V ≤ (f k).opensRange)
     (s : ToType (M.val.obj (op V))) :
-    localAppFun (𝟙 (Scheme.Modules.restrict M (chartOverlap f j k).ι)) V (le_inf hj hk)
-        (localAppFun (𝟙 (Scheme.Modules.restrict M (chartOverlap f i j).ι)) V
+    AlgebraicGeometry.localAppFun (𝟙 (Scheme.Modules.restrict M (chartOverlap f j k).ι)) V (le_inf hj hk)
+        (AlgebraicGeometry.localAppFun (𝟙 (Scheme.Modules.restrict M (chartOverlap f i j).ι)) V
           (le_inf hi hj) s) =
-      localAppFun (𝟙 (Scheme.Modules.restrict M (chartOverlap f i k).ι)) V (le_inf hi hk) s :=
-  (localAppFun_id M V (le_inf hj hk) _).trans
-    ((localAppFun_id M V (le_inf hi hj) s).trans
-      (localAppFun_id M V (le_inf hi hk) s).symm)
+      AlgebraicGeometry.localAppFun (𝟙 (Scheme.Modules.restrict M (chartOverlap f i k).ι)) V (le_inf hi hk) s :=
+  (AlgebraicGeometry.localAppFun_id M V (le_inf hj hk) _).trans
+    ((AlgebraicGeometry.localAppFun_id M V (le_inf hi hj) s).trans
+      (AlgebraicGeometry.localAppFun_id M V (le_inf hi hk) s).symm)
 
 end ModulesGlueData
 

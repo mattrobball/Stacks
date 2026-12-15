@@ -151,13 +151,14 @@ unit and comparison maps applies, which is how Stacks 0CRS consumes the abstract
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits Pretriangulated
+open _root_.CategoryTheory Category Limits Pretriangulated
 
 universe w w' v v' u u'
 
@@ -181,8 +182,8 @@ private lemma map_lift_desc_comp {D E : Type*} [Category D] [Category E] [Preadd
     {X Y₁ Y₂ Z : D} (a : X ⟶ Y₁) (b : X ⟶ Y₂) (c : Y₁ ⟶ Z) (d : Y₂ ⟶ Z) :
     F.map (biprod.lift a b ≫ biprod.desc c (-d)) =
       biprod.lift (F.map a) (F.map b) ≫ biprod.desc (F.map c) (-F.map d) := by
-  rw [← F.map_neg, ← F.biprodIsoOfAdditive_hom_map_lift Y₁ Y₂ a b,
-    ← F.biprodIsoOfAdditive_inv_map_desc Y₁ Y₂ c (-d), assoc, Iso.hom_inv_id_assoc,
+  rw [← F.map_neg, ← (Functor.biprodIsoOfAdditive_hom_map_lift F Y₁ Y₂ a b),
+    ← (Functor.biprodIsoOfAdditive_inv_map_desc F Y₁ Y₂ c (-d)), assoc, Iso.hom_inv_id_assoc,
     F.map_comp]
 
 /-- The image under an additive functor of a Mayer–Vietoris short complex is isomorphic, by the
@@ -193,10 +194,10 @@ private def mapLiftDescIso {D E : Type*} [Category D] [Category E] [Preadditive 
     (h : biprod.lift a b ≫ biprod.desc c (-d) = 0) :
     (ShortComplex.mk _ _ h).map F ≅ ShortComplex.mk (biprod.lift (F.map a) (F.map b))
       (biprod.desc (F.map c) (-F.map d)) (by rw [← map_lift_desc_comp, h, F.map_zero]) :=
-  ShortComplex.isoMk (Iso.refl _) (F.biprodIsoOfAdditive Y₁ Y₂) (Iso.refl _)
-    (by simpa using (F.biprodIsoOfAdditive_hom_map_lift Y₁ Y₂ a b).symm)
+  ShortComplex.isoMk (Iso.refl _) ((Functor.biprodIsoOfAdditive F Y₁ Y₂)) (Iso.refl _)
+    (by simpa using ((Functor.biprodIsoOfAdditive_hom_map_lift F Y₁ Y₂ a b)).symm)
     (by simpa using ((Iso.inv_comp_eq _).1
-      (F.biprodIsoOfAdditive_inv_map_desc Y₁ Y₂ c (-d))).symm)
+      ((Functor.biprodIsoOfAdditive_inv_map_desc F Y₁ Y₂ c (-d)))).symm)
 
 omit [ΦU.Additive] [ΦV.Additive] [ΦP.Additive] [G.Additive] in
 include hzero in
@@ -304,7 +305,7 @@ theorem mem_distTriang_mapMayerVietoris_of_degreewise_shortExact (K : CochainCom
     refine HomologicalComplex.shortExact_of_degreewise_shortExact _ (fun n => ?_)
     exact ShortComplex.shortExact_of_iso (mapLiftDescIso _ hz').symm (hex n)
   have comm1 : biprod.lift (DerivedCategory.Q.map fU) (DerivedCategory.Q.map fV) ≫
-      (DerivedCategory.Q.biprodIsoOfAdditive AU AV).symm.hom =
+      ((Functor.biprodIsoOfAdditive DerivedCategory.Q AU AV)).symm.hom =
       (Iso.refl (DerivedCategory.Q.obj
         ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj K))).hom ≫
         DerivedCategory.Q.map (biprod.lift fU fV) :=
@@ -312,7 +313,7 @@ theorem mem_distTriang_mapMayerVietoris_of_degreewise_shortExact (K : CochainCom
   have comm2 : biprod.desc (DerivedCategory.Q.map gU) (-(DerivedCategory.Q.map gV)) ≫
       (Iso.refl (DerivedCategory.Q.obj
         (((ΦP ⋙ G).mapHomologicalComplex (ComplexShape.up ℤ)).obj K))).hom =
-      (DerivedCategory.Q.biprodIsoOfAdditive AU AV).symm.hom ≫
+      ((Functor.biprodIsoOfAdditive DerivedCategory.Q AU AV)).symm.hom ≫
         DerivedCategory.Q.map (biprod.desc gU (-gV)) :=
     (mapLiftDescIso DerivedCategory.Q hz').symm.hom.comm₂₃.symm
   have comm3 : DerivedCategory.triangleOfSESδ hS ≫
@@ -326,7 +327,7 @@ theorem mem_distTriang_mapMayerVietoris_of_degreewise_shortExact (K : CochainCom
   exact ⟨DerivedCategory.triangleOfSESδ hS,
     isomorphic_distinguished _ (DerivedCategory.triangleOfSES_distinguished hS) _
       (Triangle.isoMk _ _ (Iso.refl _)
-        (DerivedCategory.Q.biprodIsoOfAdditive AU AV).symm (Iso.refl _) comm1 comm2 comm3)⟩
+        ((Functor.biprodIsoOfAdditive DerivedCategory.Q AU AV)).symm (Iso.refl _) comm1 comm2 comm3)⟩
 
 end MapMayerVietoris
 
@@ -641,10 +642,11 @@ end Satisfiable
 end CategoryTheory.PushforwardMayerVietoris
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory.PushforwardMayerVietoris
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
@@ -685,7 +687,7 @@ theorem hasRightDerivedFunctor_mapMayerVietorisFunctor_modules
     (Φ.mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh).HasRightDerivedFunctor
       (HomotopyCategory.quasiIso (Modules.{u, u} B S hS X.obj X.property) (ComplexShape.up ℤ)) :=
-  have := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  have := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
     (Φ.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
     (exists_quasiIso_isKInjective_modules B S hS X.obj X.property)).1
@@ -1042,3 +1044,4 @@ end Unconditional
 end AlgebraicGeometry.Space
 
 end
+end Stacks

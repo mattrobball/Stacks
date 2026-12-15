@@ -61,21 +61,23 @@ followed by the counit, and both the comparison and that identification are inve
 * [Stacks Project, Tag 0D7M](https://stacks.math.columbia.edu/tag/0D7M)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.SimplicialScheme.isIso_componentStructureHom_opens
 attribute [local instance]
   AlgebraicGeometry.SimplicialScheme.sliceComponentModule_preservesColimitsOfSize
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Topology.Simplicial
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
-variable (X : SimplicialObject Scheme.{u}) (a : SimplexCategoryᵒᵖ)
+variable (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) (a : SimplexCategoryᵒᵖ)
   (W : Opens ↥(X.obj a))
 
 /-- **The pullback to a slice of the total Zariski site.** The left adjoint of the degree-`a`
@@ -141,3 +143,4 @@ public theorem isIso_sliceCounit_of_presentation
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

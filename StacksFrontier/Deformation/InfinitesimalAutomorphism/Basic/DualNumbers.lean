@@ -15,6 +15,7 @@ morphisms of `𝒞_Λ` between objects whose carriers are fields.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### The ring isomorphism underlying an isomorphism of the base category -/
@@ -289,3 +290,4 @@ theorem artinianLocalAlgHom_bijective_of_isField {Λ : Type u} {k : Type w} [Com
 end
 
 end Deformation
+end Stacks

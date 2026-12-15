@@ -115,7 +115,7 @@ open Stacks.Coherent
 section Restatement
 
 variable (B : Type u) [CommRing B] [IsNoetherianRing B] (Jid : Ideal B)
-  {X' : Scheme.{u}} [IsNoetherian X'] (π : X' ⟶ Spec (.of B)) [IsProper π]
+  {X' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] (π : X' ⟶ Spec (.of B)) [IsProper π]
   (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
 
 /-- **[Stacks, Tag 088B] over an affine base — the characterization and the annihilation — stated
@@ -187,8 +187,8 @@ end IdealSheaf
 
 section IsoComparison
 
-variable {X X₂ Y Y₂ : Scheme.{u}} [IsNoetherian X] [IsNoetherian X₂] [IsNoetherian Y]
-  [IsNoetherian Y₂] (f : X ⟶ Y) [IsProper f] (g : Y₂ ⟶ Y) [IsIso g] (f₂ : X₂ ⟶ Y₂)
+variable {X X₂ Y Y₂ : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian X₂] [AlgebraicGeometry.IsNoetherian Y]
+  [AlgebraicGeometry.IsNoetherian Y₂] (f : X ⟶ Y) [IsProper f] (g : Y₂ ⟶ Y) [IsIso g] (f₂ : X₂ ⟶ Y₂)
   [IsProper f₂] (g' : X₂ ⟶ X) [IsIso g'] (w : g' ≫ f = f₂ ≫ g) (K : Y.IdealSheafData)
   (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
 
@@ -220,7 +220,7 @@ end IsoComparison
 
 section Route2
 
-variable {X' X : Scheme.{u}} [IsNoetherian X'] [IsNoetherian X] (π : X' ⟶ X) [IsProper π]
+variable {X' X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsNoetherian X] (π : X' ⟶ X) [IsProper π]
   (J K : X.IdealSheafData) (G : CoherentAdicSystems J)
   (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
   (β : (coherentAdicPullback π J).obj G ≅ (completionFunctor X' (J.comap π)).obj 𝓕)
@@ -378,7 +378,7 @@ asked for at all.
 
 No `stacks` attribute is attached: this is a hypothesis, not a statement of the source. -/
 public def HasAdicBaseChangeUnitCondition : Prop :=
-  ∀ {X' X : Scheme.{u}} [IsNoetherian X'] [IsNoetherian X] (π : X' ⟶ X) [IsProper π]
+  ∀ {X' X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsNoetherian X] (π : X' ⟶ X) [IsProper π]
     (J K : X.IdealSheafData) (G : CoherentAdicSystems J)
     (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf),
     ((coherentAdicPullback π J).obj G ≅ (completionFunctor X' (J.comap π)).obj 𝓕) →

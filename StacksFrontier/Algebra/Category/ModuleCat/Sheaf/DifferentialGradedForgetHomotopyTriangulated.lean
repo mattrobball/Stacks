@@ -42,14 +42,16 @@ whose underlying complexes and maps are Mathlib's mapping cone and its triangle.
 * [Stacks Project, Tag 09QU](https://stacks.math.columbia.edu/tag/09QU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open CochainComplex.HomComplex
 
 universe u v w
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 /-! ### Transports of maps of complexes in the homotopy category -/
 
@@ -586,7 +588,7 @@ theorem homotopyForgetComplex_commShiftIso_hom_app (n : ℤ)
 
 /-- The third arrow of the triangle of a mapping cone is the negative of the morphism of the
 first projection. -/
-theorem _root_.CochainComplex.mappingCone.triangle_mor₃_eq {C : Type*} [Category* C]
+theorem _root_.Stacks.CochainComplex.mappingCone.triangle_mor₃_eq {C : Type*} [Category* C]
     [Preadditive C] [HasBinaryBiproducts C] {K L : CochainComplex C ℤ} (φ : K ⟶ L) :
     (CochainComplex.mappingCone.triangle φ).mor₃ =
       -Cocycle.homOf ((CochainComplex.mappingCone.fst φ).rightShift 1 0 (zero_add 1)) := by
@@ -659,3 +661,4 @@ end Homotopy
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

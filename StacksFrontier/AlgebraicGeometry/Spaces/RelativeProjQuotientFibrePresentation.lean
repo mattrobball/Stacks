@@ -59,38 +59,38 @@ theorem surjectiveOnAffineSections_of_epi {S : _root_.AlgebraicGeometry.Scheme.{
     (h : ∀ n : ℕ, Epi (ψ.app (n : ℤ))) :
     ProjBundleSurjection.SurjectiveOnAffineSections ψ := fun _ hU n =>
   have := h n
-  _root_.AlgebraicGeometry.surjective_app_of_epi_of_isAffineOpen (ψ.app (n : ℤ)) hU
+  surjective_app_of_epi_of_isAffineOpen (ψ.app (n : ℤ)) hU
 
 end Stacks.AlgebraicGeometry.RelativeProjGradedIdeal
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **Two closed subschemes of an object of the big fppf category with one ideal sheaf have the
 same range as subfunctors.**  Let `j₁ : Y₁ ⟶ P` and `j₂ : Y₂ ⟶ P` be morphisms over `S` and
 `e : P ⟶ E` an isomorphism of schemes with `j₁ ≫ e`, `j₂ ≫ e` closed immersions of the same ideal
 sheaf.  The isomorphism `Y₁ ≅ Y₂` over `E` of `…KerChart.isoOfKerEq` lies over `S`, so it is an
 isomorphism of the big fppf category over `P`, and the two ranges agree. -/
-theorem range_yoneda_map_eq_of_ker_eq {Y₁ Y₂ P : BigFppfOver B S hS} (j₁ : Y₁ ⟶ P)
-    (j₂ : Y₂ ⟶ P) {E : Scheme.{u}} (e : (BigFppfOver.toScheme B S hS).obj P ⟶ E) [IsIso e]
-    [_root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j₁ ≫ e)]
-    [_root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j₂ ≫ e)]
-    (h : ((BigFppfOver.toScheme B S hS).map j₁ ≫ e).ker =
-      ((BigFppfOver.toScheme B S hS).map j₂ ≫ e).ker) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.range_yoneda_map_eq_of_ker_eq {Y₁ Y₂ P : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (j₁ : Y₁ ⟶ P)
+    (j₂ : Y₂ ⟶ P) {E : Scheme.{u}} (e : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj P ⟶ E) [IsIso e]
+    [_root_.AlgebraicGeometry.IsClosedImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j₁ ≫ e)]
+    [_root_.AlgebraicGeometry.IsClosedImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j₂ ≫ e)]
+    (h : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j₁ ≫ e).ker =
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j₂ ≫ e).ker) :
     Subfunctor.range (yoneda.map j₁) = Subfunctor.range (yoneda.map j₂) := by
   let I := Stacks.AlgebraicGeometry.KerChart.isoOfKerEq _ _ h
-  have hI : I.hom ≫ (BigFppfOver.toScheme B S hS).map j₁ =
-      (BigFppfOver.toScheme B S hS).map j₂ :=
+  have hI : I.hom ≫ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j₁ =
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j₂ :=
     (cancel_mono e).1 ((Category.assoc _ _ _).trans
       (Stacks.AlgebraicGeometry.KerChart.isoOfKerEq_hom_comp _ _ h))
-  have hI' : I.inv ≫ (BigFppfOver.toScheme B S hS).map j₂ =
-      (BigFppfOver.toScheme B S hS).map j₁ := by
+  have hI' : I.inv ≫ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j₂ =
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j₁ := by
     rw [← hI, Iso.inv_hom_id_assoc]
   -- a scheme morphism over `P` lifts to the big fppf category over `S`, giving a range inclusion
-  have key : ∀ {Z₁ Z₂ : BigFppfOver B S hS} (k₁ : Z₁ ⟶ P) (k₂ : Z₂ ⟶ P)
-      (a : (BigFppfOver.toScheme B S hS).obj Z₂ ⟶ (BigFppfOver.toScheme B S hS).obj Z₁),
-      a ≫ (BigFppfOver.toScheme B S hS).map k₁ = (BigFppfOver.toScheme B S hS).map k₂ →
+  have key : ∀ {Z₁ Z₂ : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (k₁ : Z₁ ⟶ P) (k₂ : Z₂ ⟶ P)
+      (a : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z₂ ⟶ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z₁),
+      a ≫ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map k₁ = (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map k₂ →
       Subfunctor.range (yoneda.map k₂) ≤ Subfunctor.range (yoneda.map k₁) := by
     intro Z₁ Z₂ k₁ k₂ a ha
     have hw : (ObjectProperty.homMk a : Z₂.left ⟶ Z₁.left) ≫ Z₁.hom = Z₂.hom := by
@@ -113,13 +113,13 @@ theorem range_yoneda_map_eq_of_ker_eq {Y₁ Y₂ P : BigFppfOver B S hS} (j₁ :
 
 namespace RelativeProjSituation
 
-variable (s : RelativeProjSituation.{u, u}) (ℐ : s.MulStableGradedSubmodule)
-  (hℐ : ∀ n : ℤ, (ℐ.piece n).toSheafOfModules.IsQuasicoherentOnSite)
+variable (s : Stacks.AlgebraicGeometry.Space.RelativeProjSituation.{u, u}) (ℐ : s.MulStableGradedSubmodule)
+  (hℐ : ∀ n : ℤ, (Stacks.SheafOfModules.IsQuasicoherentOnSite (ℐ.piece n).toSheafOfModules))
 
 /-- The restriction `f^*𝒜 ⟶ f^*(𝒜/ℐ)` of the quotient homomorphism is surjective on homogeneous
 sections over the affine opens of `T`. -/
-theorem surjectiveOnAffineSections_quotientHomPoints_hom
-    (T : BigFppfOver s.site s.base s.containsBase) (f : yoneda.obj T ⟶ s.space.obj) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.surjectiveOnAffineSections_quotientHomPoints_hom
+    (T : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase) (f : yoneda.obj T ⟶ s.space.obj) :
     Stacks.AlgebraicGeometry.ProjBundleSurjection.SurjectiveOnAffineSections
       ((s.quotientHomPoints ℐ hℐ).hom T f) :=
   Stacks.AlgebraicGeometry.RelativeProjGradedIdeal.surjectiveOnAffineSections_of_epi _
@@ -138,18 +138,18 @@ Stacks 084B (2) is presented, by `p`, as `Proj_T(f^*𝒜/𝒢(f^*𝒜))` for a q
 Both readings in `Proj_T(f^*𝒜)` are closed immersions with the ideal sheaf of `r_ψ`
 (`…RelativeProjGradedIdeal.DegreeQuotientPresentation.ker_eq_ker_relativeMapHom`), the fibre by
 `AlgebraicGeometry.Space.RelativeProjSituation.isPullback_quotientFibreMap`. -/
-theorem range_eq_range_quotientFibreMap (T : BigFppfOver s.site s.base s.containsBase)
-    (f : yoneda.obj T ⟶ s.space.obj) {Y : BigFppfOver s.site s.base s.containsBase}
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.range_eq_range_quotientFibreMap (T : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase)
+    (f : yoneda.obj T ⟶ s.space.obj) {Y : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase}
     (j : Y ⟶ s.relativeProjPoints.fibre T f)
     [_root_.AlgebraicGeometry.IsClosedImmersion
-      ((BigFppfOver.toScheme s.site s.base s.containsBase).map j ≫
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map j ≫
         (s.relativeProjPoints.fibreIso T f).hom)]
     {d : ℕ} {𝒢 : ((s.shrink.pointAlgebra T f).piece (d : ℤ)).Submodule}
-    (h𝒢 : ((𝒢.toSheafOfModules : ((BigFppfOver.toScheme s.site s.base s.containsBase).obj
+    (h𝒢 : ((𝒢.toSheafOfModules : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).obj
       T).Modules)).IsQuasicoherent)
     (p : Stacks.AlgebraicGeometry.RelativeProjGradedIdeal.DegreeQuotientPresentation
       (s.shrink.pointAlgebra T f)
-      ((BigFppfOver.toScheme s.site s.base s.containsBase).map j ≫
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map j ≫
         (s.relativeProjPoints.fibreIso T f).hom) 𝒢)
     (hk : Stacks.AlgebraicGeometry.RelativeProjGradedIdeal.IsQuotientByDegreeSubmodule
       (s.shrink.pointAlgebra T f) 𝒢 ((s.quotientHomPoints ℐ hℐ).hom T f)) :
@@ -162,7 +162,7 @@ theorem range_eq_range_quotientFibreMap (T : BigFppfOver s.site s.base s.contain
     infer_instance
   have : _root_.AlgebraicGeometry.IsClosedImmersion
       (relativeMapHom ((s.quotientHomPoints ℐ hℐ).hom T f)) := hci
-  have hq : (BigFppfOver.toScheme s.site s.base s.containsBase).map
+  have hq : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map
         (s.quotientFibreMap ℐ hℐ T f) ≫ (s.relativeProjPoints.fibreIso T f).hom =
       inv (((s.quotientHomPoints ℐ hℐ).hom T f).relativeMapDomain.ι ≫
           ((s.quotient ℐ hℐ).relativeProjPoints.fibreIso T f).inv) ≫
@@ -170,13 +170,13 @@ theorem range_eq_range_quotientFibreMap (T : BigFppfOver s.site s.base s.contain
     rw [IsIso.eq_inv_comp]
     exact (Category.assoc _ _ _).trans hrel
   have : _root_.AlgebraicGeometry.IsClosedImmersion
-      ((BigFppfOver.toScheme s.site s.base s.containsBase).map
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map
         (s.quotientFibreMap ℐ hℐ T f) ≫ (s.relativeProjPoints.fibreIso T f).hom) := by
     rw [hq]
     infer_instance
-  refine range_yoneda_map_eq_of_ker_eq j (s.quotientFibreMap ℐ hℐ T f)
+  refine Stacks.AlgebraicGeometry.Space.range_yoneda_map_eq_of_ker_eq j (s.quotientFibreMap ℐ hℐ T f)
     (s.relativeProjPoints.fibreIso T f).hom ?_
-  have h1 : ((BigFppfOver.toScheme s.site s.base s.containsBase).map
+  have h1 : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map
         (s.quotientFibreMap ℐ hℐ T f) ≫ (s.relativeProjPoints.fibreIso T f).hom).ker =
       (relativeMapHom ((s.quotientHomPoints ℐ hℐ).hom T f)).ker := by
     rw [hq]

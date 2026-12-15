@@ -90,15 +90,17 @@ documentation of the subalgebra section for what a subobject-level form would re
 * [Stacks Project, Tag 086Z](https://stacks.math.columbia.edu/tag/086Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F)
 
@@ -212,28 +214,28 @@ abbrev IsQuasicoherent (A : AlgebraSheaf.{u, m} B S hS F hF) : Prop :=
 étale chart. -/
 def IsFinite (A : AlgebraSheaf.{u, m} B S hS F hF) : Prop :=
   ∀ U : SmallEtale B S hS F,
-    IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
       RingHom.Finite (A.algebraMap (.op U))
 
 /-- An algebra sheaf is *integral* when its structure-algebra map is integral on every affine
 étale chart. -/
 def IsIntegral (A : AlgebraSheaf.{u, m} B S hS F hF) : Prop :=
   ∀ U : SmallEtale B S hS F,
-    IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
       RingHom.IsIntegral (A.algebraMap (.op U))
 
 /-- An algebra sheaf is *of finite type* when its structure-algebra map is of finite type on
 every affine étale chart. -/
 def IsFiniteType (A : AlgebraSheaf.{u, m} B S hS F hF) : Prop :=
   ∀ U : SmallEtale B S hS F,
-    IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
       RingHom.FiniteType (A.algebraMap (.op U))
 
 /-- An algebra sheaf is *of finite presentation* when its structure-algebra map is of finite
 presentation on every affine étale chart. -/
 def IsFinitePresentation (A : AlgebraSheaf.{u, m} B S hS F hF) : Prop :=
   ∀ U : SmallEtale B S hS F,
-    IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
       RingHom.FinitePresentation (A.algebraMap (.op U))
 
 /-- An algebra sheaf is finite if and only if it is integral and of finite type. -/
@@ -419,3 +421,4 @@ theorem isColimit_finiteSubalgebraCocone_of_isColimit_finiteTypeSubalgebraCocone
 end AlgebraicGeometry.Space
 
 end
+end Stacks

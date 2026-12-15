@@ -137,7 +137,7 @@ all of `X`; on a reduced scheme an ideal sheaf with full support is `⊥`
 This is what makes the statements of `Stacks.ClosedCoverKer` *subsume* their reduced
 counterparts rather than merely parallel them: reducedness is not traded for an extra
 hypothesis, it is traded for a consequence of itself. -/
-theorem iInf_ker_eq_bot_of_isReduced {ι : Type v} [Finite ι] {X : Scheme.{u}} [IsReduced X]
+theorem iInf_ker_eq_bot_of_isReduced {ι : Type v} [Finite ι] {X : Scheme.{u}} [AlgebraicGeometry.IsReduced X]
     {Z : ι → Scheme.{u}} (f : ∀ i, Z i ⟶ X) [∀ i, QuasiCompact (f i)]
     (hcover : ∀ x : X, ∃ i z, f i z = x) : (⨅ i, Scheme.Hom.ker (f i)) = ⊥ := by
   rw [← Scheme.IdealSheafData.support_eq_top_iff]
@@ -151,7 +151,7 @@ end Stacks.IdealSheafData
 namespace Stacks.ClosedCoverKer
 
 open AlgebraicGeometry.Scheme.IdealSheafData
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.IdealSheafData
 
@@ -208,7 +208,7 @@ member `i` every other member has empty preimage, so
 theorem isIso_sigmaDesc_of_disjointClosedCover_of_iInf_ker {ι : Type v} [Finite ι]
     {X : Scheme.{u}} (Z : ι → Scheme.{u}) (f : ∀ i, Z i ⟶ X)
     [∀ i, IsClosedImmersion (f i)]
-    (hdisjoint : Pairwise (Function.onFun Disjoint (fun i ↦ Set.range ⇑(f i))))
+    (hdisjoint : _root_.Pairwise (Function.onFun Disjoint (fun i ↦ Set.range ⇑(f i))))
     (hcover : ∀ x : X, ∃ i z, f i z = x)
     (hker : (⨅ i, Scheme.Hom.ker (f i)) = ⊥) : IsIso (Limits.Sigma.desc f) := by
   have hclosed : ∀ i, IsClosed (Set.range ⇑(f i)) := fun i ↦
@@ -250,7 +250,7 @@ theorem isIso_sigmaDesc_restrict_complement_overlap_of_iInf_ker {ι : Type v} [F
   let U : X.Opens :=
     ⟨(StacksTag09NE.overlapLocus X Z f)ᶜ,
       (StacksTag09NE.overlapLocus_closed X Z f).isOpen_compl⟩
-  have hdisjoint : Pairwise
+  have hdisjoint : _root_.Pairwise
       (Function.onFun Disjoint (fun i ↦ Set.range ⇑(f i ∣_ U))) := by
     intro i j hij
     change Disjoint (Set.range ⇑(f i ∣_ U)) (Set.range ⇑(f j ∣_ U))
@@ -304,7 +304,7 @@ theorem isIso_morphismRestrict_sigmaDesc_of_isIso_sigmaDesc_morphismRestrict {ι
     IsOpenImmersion.lift W.ι ((f i ⁻¹ᵁ U).ι ≫ Limits.Sigma.ι Z i) (hsub i)
   have hfac (i : ι) : kf i ≫ W.ι = (f i ⁻¹ᵁ U).ι ≫ Limits.Sigma.ι Z i :=
     IsOpenImmersion.lift_fac W.ι _ (hsub i)
-  have hdisjoint : Pairwise
+  have hdisjoint : _root_.Pairwise
       (Function.onFun Disjoint (fun i ↦ Set.range ⇑(kf i))) := by
     intro i j hij
     refine Set.disjoint_left.mpr ?_

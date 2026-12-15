@@ -91,7 +91,7 @@ case is `r = p₁ + p₃`, and the case `p₁ = p₃ = r = 1` is the multiplicat
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
@@ -180,7 +180,7 @@ complexes of finite locally free modules `P₁`, `P₃` on `Y` and `φ : P₃ �
 theorem exists_envelope_mappingCone_presentation (a : E₁ ⟶ E₂) (b : E₂ ⟶ E₃)
     (c : E₃ ⟶ E₁⟦(1 : ℤ)⟧) (hT : Triangle.mk a b c ∈ distTriang _)
     (h : HasEnvelopeMapPresentation c) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (_ : IsEnvelope f) (P₁ P₃ : CochainComplex Y.Modules ℤ)
+    ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (_ : AlgebraicGeometry.IsEnvelope f) (P₁ P₃ : CochainComplex Y.Modules ℤ)
       (φ : P₃ ⟶ P₁) (i₁ : DerivedCategory.Q.obj P₁ ≅ (derivedPullback f.toLRSHom.toShHom).obj E₁)
       (i₂ : DerivedCategory.Q.obj (CochainComplex.mappingCone φ) ≅
         (derivedPullback f.toLRSHom.toShHom).obj E₂),
@@ -580,7 +580,7 @@ which is the class of Remark 0GUK there
 (`Stacks.Chow.LocalizedSituation.localizedPowerSum_toLocalizedChernData`). -/
 theorem supportedRestriction_localizedPowerSum_of_isEnvelope (D : LocalizedChernData.{u})
     (hE : HasDefinedChernClasses D.E) {Y : Scheme.{u}} (g : Y ⟶ D.X) [LocallyOfFiniteType g]
-    (hg : IsEnvelope g)
+    (hg : AlgebraicGeometry.IsEnvelope g)
     (hc : ∃ P : CochainComplex (OXMod.{u, u, u} (D.pullback g).X.toRingedSpace) ℤ,
       IsLocallyBoundedFiniteLocallyFree P ∧ Nonempty (DerivedCategory.Q.obj P ≅ (D.pullback g).E))
     (h : D.IsZeroOnComplement) (p : ℕ) :
@@ -625,9 +625,9 @@ private theorem perfect_finiteness_iso_biprod_graphObject
     (exists_isLocallyBoundedFiniteLocallyFree_graphObject D.a E₁ h₁ c₁)
     (exists_isLocallyBoundedFiniteLocallyFree_graphObject D.a E₃ h₃ c₃)
   exact ⟨isPerfect_of_iso_biprod (Iso.refl _)
-      (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _
+      (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _
         (isPerfect_graphObject D.base D.a E₁ h₁))
-      (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _
+      (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _
         (isPerfect_graphObject D.base D.a E₃ h₃)),
     Or.inr (Or.inr (Or.inl ⟨P, hP, ⟨eP.symm⟩⟩)),
     nonempty_derivedPullback_biprod_iso E₁ E₃ _ _ _ _
@@ -908,11 +908,11 @@ theorem totalLocalizedChern_triangle_eq_cutoffMul {r : ℕ} (hr : p₁ + p₃ �
   let D' := D.pullback f
   let F := schemeDerivedPullback f
   have hY₁ : Cohomology.PerfectComplexes.IsPerfect (X := D'.X.toRingedSpace) (F.obj E₁) :=
-    RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ h₁
+    AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ h₁
   have hY₂ : Cohomology.PerfectComplexes.IsPerfect (X := D'.X.toRingedSpace) (F.obj E₂) :=
-    RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ h₂
+    AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ h₂
   have hY₃ : Cohomology.PerfectComplexes.IsPerfect (X := D'.X.toRingedSpace) (F.obj E₃) :=
-    RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ h₃
+    AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ h₃
   have rY₁ : (∃ M : OXMod.{u, u, u} (D'.X.toRingedSpace.restrict (⟨(Set.range D'.i.base)ᶜ,
       D'.i.isClosedEmbedding.isClosed_range.isOpen_compl⟩ : D'.X.Opens).isOpenEmbedding),
       IsFiniteLocallyFreeOfRankLT M p₁ ∧
@@ -1081,11 +1081,11 @@ theorem localizedPowerSum_triangle
   let D' := D.pullback f
   let F := schemeDerivedPullback f
   have hY₁ : Cohomology.PerfectComplexes.IsPerfect (X := D'.X.toRingedSpace) (F.obj E₁) :=
-    RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ h₁
+    AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ h₁
   have hY₂ : Cohomology.PerfectComplexes.IsPerfect (X := D'.X.toRingedSpace) (F.obj E₂) :=
-    RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ h₂
+    AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ h₂
   have hY₃ : Cohomology.PerfectComplexes.IsPerfect (X := D'.X.toRingedSpace) (F.obj E₃) :=
-    RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ h₃
+    AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ h₃
   have zY₁ : IsZero ((derivedPullback (D'.X.toRingedSpace.ofRestrict (⟨(Set.range D'.i.base)ᶜ,
       D'.i.isClosedEmbedding.isClosed_range.isOpen_compl⟩ : D'.X.Opens).isOpenEmbedding)).obj
         (F.obj E₁)) :=

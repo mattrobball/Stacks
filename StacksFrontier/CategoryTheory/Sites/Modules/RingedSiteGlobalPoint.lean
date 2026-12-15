@@ -36,9 +36,10 @@ whose direct image on modules is `F ↦ Γ(C, F) = F(T)`.
   morphism is `Φ` after evaluation at the point.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 open Stacks.Sheaves.RingedPoint
 
 universe u
@@ -94,9 +95,9 @@ theorem representablyFlat_globalPointFunctor (hT : IsTerminal T) :
 
 /-- **When `T` is final, `pt ↦ T` defines a morphism of sites `(C, J) ⟶ pt`** (Stacks 00X5). -/
 theorem globalPointFunctor_isMorphismOfSites (hT : IsTerminal T) :
-    (globalPointFunctor X T).IsMorphismOfSites (⊥ : GrothendieckTopology PointSite.{u, u}) X.J :=
+    (CategoryTheory.Functor.IsMorphismOfSites (globalPointFunctor X T) (⊥ : GrothendieckTopology PointSite.{u, u}) X.J) :=
   have := representablyFlat_globalPointFunctor hT
-  Functor.isMorphismOfSites_of_representablyFlat _ _ _
+  CategoryTheory.Functor.isMorphismOfSites_of_representablyFlat _ _ _
 
 variable (X T)
 
@@ -263,3 +264,4 @@ end Pullback
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

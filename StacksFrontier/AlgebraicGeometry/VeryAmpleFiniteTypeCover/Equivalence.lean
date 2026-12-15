@@ -67,7 +67,7 @@ route of Tag 01VR's (2) implies (1) through `f_* L` and the morphism `r_{L, ψ} 
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open Stacks.AmpleProjectiveImmersion
 
@@ -140,40 +140,40 @@ theorem hasImmersionTwistOver_morphismRestrict_of_le (f : X ⟶ S) (L : X.Module
     HasImmersionTwistOver (f ∣_ W) ((modulePullback (f ⁻¹ᵁ W).ι.toLRSHom.toShHom).obj L) := by
   obtain ⟨n, i, him, hover, ⟨e⟩⟩ := h
   set k : (f ⁻¹ᵁ W).toScheme ⟶ (f ⁻¹ᵁ V).toScheme := X.homOfLE (f.preimage_mono hWV) with hk
-  refine ⟨n, liftOver (f ∣_ W) (k ≫ i ≫ projectiveSpaceOver.toIntegralAtUniverse n V.toScheme),
+  refine ⟨n, liftOver (f ∣_ W) (k ≫ i ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n V.toScheme),
     ?_, liftOver_fst _ _, ⟨?_⟩⟩
   · have key : liftOver (f ∣_ W)
-          (k ≫ i ≫ projectiveSpaceOver.toIntegralAtUniverse n V.toScheme) ≫
+          (k ≫ i ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n V.toScheme) ≫
           liftOver (pullback.fst (terminal.from W.toScheme)
-              (terminal.from (projectiveSpaceAtUniverse.{u} n)) ≫ S.homOfLE hWV)
-            (projectiveSpaceOver.toIntegralAtUniverse n W.toScheme) = k ≫ i := by
+              (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) ≫ S.homOfLE hWV)
+            (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n W.toScheme) = k ≫ i := by
       refine pullback.hom_ext ?_ ?_
       · simp only [liftOver, Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc,
           morphismRestrict_homOfLE, hk, hover]
       · simp only [liftOver, Category.assoc, pullback.lift_snd]
     have hI : IsImmersion (liftOver (f ∣_ W)
-        (k ≫ i ≫ projectiveSpaceOver.toIntegralAtUniverse n V.toScheme) ≫
+        (k ≫ i ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n V.toScheme) ≫
         liftOver (pullback.fst (terminal.from W.toScheme)
-            (terminal.from (projectiveSpaceAtUniverse.{u} n)) ≫ S.homOfLE hWV)
-          (projectiveSpaceOver.toIntegralAtUniverse n W.toScheme)) := by
+            (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) ≫ S.homOfLE hWV)
+          (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n W.toScheme)) := by
       rw [key]
       infer_instance
     exact IsImmersion.of_comp _
       (liftOver (pullback.fst (terminal.from W.toScheme)
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) ≫ S.homOfLE hWV)
-        (projectiveSpaceOver.toIntegralAtUniverse n W.toScheme))
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) ≫ S.homOfLE hWV)
+        (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n W.toScheme))
   · exact (Scheme.Modules.pullbackCongr (X.homOfLE_ι (f.preimage_mono hWV)).symm).app L ≪≫
       ((Scheme.Modules.pullbackComp k (f ⁻¹ᵁ V).ι).app L).symm ≪≫
       (Scheme.Modules.pullback k).mapIso e ≪≫
       (Scheme.Modules.pullback k).mapIso
         ((Scheme.Modules.pullbackComp i
-          (projectiveSpaceOver.toIntegralAtUniverse n V.toScheme)).app
+          (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n V.toScheme)).app
             (twistingSheafAtUniverse n)) ≪≫
       (Scheme.Modules.pullbackComp k
-          (i ≫ projectiveSpaceOver.toIntegralAtUniverse n V.toScheme)).app
+          (i ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n V.toScheme)).app
         (twistingSheafAtUniverse n) ≪≫
       (liftOverTwistIso (f ∣_ W)
-        (k ≫ i ≫ projectiveSpaceOver.toIntegralAtUniverse n V.toScheme)).symm
+        (k ≫ i ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n V.toScheme)).symm
 
 /-! ### Stacks Tag 02NQ, (2) implies (1) -/
 

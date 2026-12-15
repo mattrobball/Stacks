@@ -53,13 +53,15 @@ compatibility of the derived pullback with the derived tensor product
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -67,18 +69,18 @@ attribute [local instance 100000] HasDerivedCategory.standard
 
 section Twist
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **Twisting the kernel by `L pr_1^*L` twists the argument by `L`**:
 `Φ_{L pr_1^*L ⊗ M}(E) ≅ Φ_M(E ⊗ L)`, by associativity of the derived tensor product and the
 compatibility of the derived pullback with it. -/
-def fourierMukaiTwistIso (M : DerivedCategory (pullback f g).Modules)
+def fourierMukaiTwistIso (M : DerivedCategory (Limits.pullback f g).Modules)
     (L E : DerivedCategory X.Modules) :
     (fourierMukai f g ((dtenR _ M).obj ((fourierMukaiPullback f g).obj L))).obj E ≅
       (fourierMukai f g M).obj ((dtenR X L).obj E) :=
   (fourierMukaiPushforward f g).mapIso
     ((@MonoidalCategoryStruct.associator _ _
-        (Scheme.Modules.canonicalDerivedMonoidal (pullback f g)).toMonoidalCategoryStruct
+        (Scheme.Modules.canonicalDerivedMonoidal (Limits.pullback f g)).toMonoidalCategoryStruct
         ((fourierMukaiPullback f g).obj E) ((fourierMukaiPullback f g).obj L) M).symm ≪≫
       (dtenR _ M).mapIso
         ((Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackTensorIso
@@ -87,11 +89,11 @@ def fourierMukaiTwistIso (M : DerivedCategory (pullback f g).Modules)
 /-- **Twisting the kernel by `L pr_1^*L` twists the argument by `L`, naturally**:
 `(- ⊗^𝐋 L) ⋙ Φ_M ≅ Φ_{L pr_1^*L ⊗ M}` as functors `D(𝒪_X) ⥤ D(𝒪_Y)`, by the monoidality of the
 derived pullback ([Stacks, Tag 079U]) and the associativity of the derived tensor product. -/
-def fourierMukaiTwistNatIso (M : DerivedCategory (pullback f g).Modules)
+def fourierMukaiTwistNatIso (M : DerivedCategory (Limits.pullback f g).Modules)
     (L : DerivedCategory X.Modules) :
     dtenR X L ⋙ fourierMukai f g M ≅
       fourierMukai f g ((dtenR _ M).obj ((fourierMukaiPullback f g).obj L)) :=
-  letI := Scheme.Modules.canonicalDerivedMonoidal (pullback f g)
+  letI := Scheme.Modules.canonicalDerivedMonoidal (Limits.pullback f g)
   (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (dpullTensorIso (pullback.fst f g) L)
       (fourierMukaiTensor f g M ⋙ fourierMukaiPushforward f g) ≪≫
@@ -107,7 +109,7 @@ end Twist
 
 section Automorphism
 
-variable {U V W : Scheme.{u}}
+variable {U V W : AlgebraicGeometry.Scheme.{u}}
 
 /-- `L r^* ⋙ L p^* ≅ 𝟭` when `p ≫ r = 𝟙`, by [Stacks, Tag 0D5S] and `L(𝟙)^* ≅ 𝟭`. -/
 def dpullCompIsoIdOfCompEqId (p : U ⟶ V) (r : V ⟶ U) (h : p ≫ r = 𝟙 U) :
@@ -143,11 +145,11 @@ def dpullCompDpushIsoOfIso (e : U ≅ U) (p : U ⟶ W) (h : e.hom ≫ p = p) :
   Functor.isoWhiskerLeft (dpull e.hom) c.symm ≪≫ (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (asIso adj.unit).symm (dpush p) ≪≫ Functor.leftUnitor _
 
-variable {S X Y : Scheme.{u}} {f : X ⟶ S}
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 /-- The automorphism `a × 𝟙` of `X ×_S Y` induced by an automorphism `a` of `X` over `S`. -/
 def pullbackMapIsoOfIso (g : Y ⟶ S) (a : X ≅ X) (ha : a.hom ≫ f = f) :
-    pullback f g ≅ pullback f g where
+    Limits.pullback f g ≅ Limits.pullback f g where
   hom := pullback.map f g f g a.hom (𝟙 Y) (𝟙 S) (by rw [Category.comp_id, ha])
     (by rw [Category.comp_id, Category.id_comp])
   inv := pullback.map f g f g a.inv (𝟙 Y) (𝟙 S)
@@ -162,7 +164,7 @@ induced automorphism of `X ×_S Y`**: `L a^{-1,*} ⋙ Φ_Q ≅ Φ_{L(a × 𝟙)^
 product with the kernel moves past `L(a^{-1} × 𝟙)^*` by [Stacks, Tag 079U], and the derived
 direct image along `pr_2` absorbs `L(a^{-1} × 𝟙)^*` (`dpullCompDpushIsoOfIso`). -/
 def fourierMukaiDpullIso (g : Y ⟶ S) (a : X ≅ X) (ha : a.hom ≫ f = f)
-    (Q : DerivedCategory (pullback f g).Modules) :
+    (Q : DerivedCategory (Limits.pullback f g).Modules) :
     dpull a.inv ⋙ fourierMukai f g Q ≅
       fourierMukai f g ((dpull (pullbackMapIsoOfIso g a ha).hom).obj Q) := by
   let k := (pullbackMapIsoOfIso g a ha).symm
@@ -179,7 +181,7 @@ def fourierMukaiDpullIso (g : Y ⟶ S) (a : X ≅ X) (ha : a.hom ≫ f = f)
         Functor.isoWhiskerRight
           (Functor.isoWhiskerLeft (dpull k.hom)
               ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
-                (pullback f g).toRingedSpace.sheaf).flip.mapIso
+                (Limits.pullback f g).toRingedSpace.sheaf).flip.mapIso
                 eQ.symm) ≪≫
             (dpullTensorIso k.hom Q₁).symm) (fourierMukaiPushforward f g) ≪≫
         Functor.associator _ _ _ ≪≫
@@ -195,15 +197,15 @@ end Automorphism
 there is a perfect kernel `P` on `X ×_K Y` whose Fourier-Mukai functor agrees with `F` on every
 coherent `𝒪_X`-module with zero-dimensional support. -/
 def FourierMukaiAgreesOnZeroDimensional (K : Type u) [Field K] : Prop :=
-  ∀ A B : Over (Spec (CommRingCat.of K)),
-    Smooth A.hom → IsProper A.hom → Smooth B.hom → IsProper B.hom →
+  ∀ A B : Over (AlgebraicGeometry.Spec (CommRingCat.of K)),
+    AlgebraicGeometry.Smooth A.hom → AlgebraicGeometry.IsProper A.hom → AlgebraicGeometry.Smooth B.hom → AlgebraicGeometry.IsProper B.hom →
       letI : Linear K A.left.Modules := modulesLinear K A
       letI : Linear K B.left.Modules := modulesLinear K B
       ∀ F : PerfectDerivedCategory A.left ⥤ PerfectDerivedCategory B.left, F.Linear K →
         ∀ h : F.CommShift ℤ, (letI := h; F.IsTriangulated) → Nonempty F.FullyFaithful →
-          ∃ P : DerivedCategory (pullback A.hom B.hom).Modules,
-            IsPerfect (X := (pullback A.hom B.hom).toRingedSpace) P ∧
-              ∀ (𝓕 : A.left.Modules), 𝓕.IsCoherent →
+          ∃ P : DerivedCategory (Limits.pullback A.hom B.hom).Modules,
+            IsPerfect (X := (Limits.pullback A.hom B.hom).toRingedSpace) P ∧
+              ∀ (𝓕 : A.left.Modules), (Root.SheafOfModules.IsCoherent 𝓕) →
                 topologicalKrullDim (SheafOfModules.supp 𝓕) = 0 →
                 ∀ h𝓕 : IsPerfect (X := A.left.toRingedSpace)
                     ((DerivedCategory.singleFunctor A.left.Modules 0).obj 𝓕),
@@ -218,11 +220,11 @@ object `L` of `D_perf(𝒪_X)` (with inverse `L'`). Over an algebraically closed
 automorphism of [Stacks, Tag 0G27] is the identity ([Stacks, Tag 0G05]), and `L` is an
 invertible module placed in degree zero. -/
 def TwistOfFixingZeroDimensional (K : Type u) [Field K] : Prop :=
-  ∀ A : Over (Spec (CommRingCat.of K)), Smooth A.hom → IsProper A.hom →
+  ∀ A : Over (AlgebraicGeometry.Spec (CommRingCat.of K)), AlgebraicGeometry.Smooth A.hom → AlgebraicGeometry.IsProper A.hom →
     letI : Linear K A.left.Modules := modulesLinear K A
     ∀ H : PerfectDerivedCategory A.left ⥤ PerfectDerivedCategory A.left, H.Linear K →
       ∀ h : H.CommShift ℤ, (letI := h; H.IsTriangulated) →
-        (∀ (𝓕 : A.left.Modules), 𝓕.IsCoherent →
+        (∀ (𝓕 : A.left.Modules), (Root.SheafOfModules.IsCoherent 𝓕) →
           topologicalKrullDim (SheafOfModules.supp 𝓕) = 0 →
           ∀ h𝓕 : IsPerfect (X := A.left.toRingedSpace)
               ((DerivedCategory.singleFunctor A.left.Modules 0).obj 𝓕),
@@ -239,7 +241,7 @@ def TwistOfFixingZeroDimensional (K : Type u) [Field K] : Prop :=
 /-! ### The reduction -/
 
 /-- An isomorphism in `D(𝒪_X)` between two perfect objects is an isomorphism in `D_perf(𝒪_X)`. -/
-def perfectIsoMk {X : Scheme.{u}} {E E' : PerfectDerivedCategory X} (e : E.obj ≅ E'.obj) :
+def perfectIsoMk {X : AlgebraicGeometry.Scheme.{u}} {E E' : PerfectDerivedCategory X} (e : E.obj ≅ E'.obj) :
     E ≅ E' :=
   (ObjectProperty.fullyFaithfulι _).preimageIso e
 
@@ -260,15 +262,15 @@ theorem objectwiseFourierMukaiOfEquivalence_of_parts {K : Type u} [Field K]
   have : e.CommShift ℤ := e.commShift_of_functor ℤ
   have : e.IsTriangulated := Equivalence.IsTriangulated.mk' e htri
   have : e.functor.Linear K := hlin
-  have : IsNoetherian B.left := isNoetherian_of_locallyOfFiniteType B.hom
-  have : IsNoetherian A.left := isNoetherian_of_locallyOfFiniteType A.hom
+  have : AlgebraicGeometry.IsNoetherian B.left := isNoetherian_of_locallyOfFiniteType B.hom
+  have : AlgebraicGeometry.IsNoetherian A.left := isNoetherian_of_locallyOfFiniteType A.hom
   obtain ⟨P, hP, hPF⟩ := hA A B hAs hAp hBs hBp e.functor hlin hcs htri
     ⟨e.fullyFaithfulFunctor⟩
   let Φ := perfectFourierMukaiOver K A B hP
   have : Φ.Linear K := perfectFourierMukaiOver_linear K A B hP
   let H := Φ ⋙ e.inverse
   have : H.Linear K := inferInstance
-  have hfix : ∀ (𝓕 : A.left.Modules), 𝓕.IsCoherent →
+  have hfix : ∀ (𝓕 : A.left.Modules), (Root.SheafOfModules.IsCoherent 𝓕) →
       topologicalKrullDim (SheafOfModules.supp 𝓕) = 0 →
       ∀ h𝓕 : IsPerfect (X := A.left.toRingedSpace)
           ((DerivedCategory.singleFunctor A.left.Modules 0).obj 𝓕),
@@ -303,15 +305,15 @@ theorem exists_countable_relativeEquivalenceKernels_of_parts (K : Type u) [Field
     [IsAlgClosed K] (hA : FourierMukaiAgreesOnZeroDimensional K)
     (hB : TwistOfFixingZeroDimensional K) :
     ∃ (I : Type (u + 1)) (_ : Countable I)
-      (S : I → Over (Spec (.of K)))
+      (S : I → Over (AlgebraicGeometry.Spec (.of K)))
       (X Y : (i : I) → Over (S i).left)
-      (M : (i : I) → DerivedCategory (pullback (X i).hom (Y i).hom).Modules)
-      (_ : ∀ i, LocallyOfFiniteType (S i).hom ∧ QuasiCompact (S i).hom)
-      (_ : ∀ i, Smooth (X i).hom ∧ IsProper (X i).hom)
-      (_ : ∀ i, Smooth (Y i).hom ∧ IsProper (Y i).hom)
+      (M : (i : I) → DerivedCategory (Limits.pullback (X i).hom (Y i).hom).Modules)
+      (_ : ∀ i, AlgebraicGeometry.LocallyOfFiniteType (S i).hom ∧ AlgebraicGeometry.QuasiCompact (S i).hom)
+      (_ : ∀ i, AlgebraicGeometry.Smooth (X i).hom ∧ AlgebraicGeometry.IsProper (X i).hom)
+      (_ : ∀ i, AlgebraicGeometry.Smooth (Y i).hom ∧ AlgebraicGeometry.IsProper (Y i).hom)
       (_ : ∀ i, IsRelativeEquivalenceKernel (X i).hom (Y i).hom (M i)),
-      ∀ (A B : Over (Spec (.of K))),
-        Smooth A.hom → IsProper A.hom → Smooth B.hom → IsProper B.hom →
+      ∀ (A B : Over (AlgebraicGeometry.Spec (.of K))),
+        AlgebraicGeometry.Smooth A.hom → AlgebraicGeometry.IsProper A.hom → AlgebraicGeometry.Smooth B.hom → AlgebraicGeometry.IsProper B.hom →
           (letI : Linear K A.left.Modules := modulesLinear K A
            letI : Linear K B.left.Modules := modulesLinear K B
            ∃ e : PerfectDerivedCategory A.left ≌ PerfectDerivedCategory B.left,
@@ -319,7 +321,7 @@ theorem exists_countable_relativeEquivalenceKernels_of_parts (K : Type u) [Field
                ∃ h : e.functor.CommShift ℤ,
                  letI := h
                  e.functor.IsTriangulated) →
-            ∃ (i : I) (s : Over.mk (𝟙 (Spec (.of K))) ⟶ S i),
+            ∃ (i : I) (s : Over.mk (𝟙 (AlgebraicGeometry.Spec (.of K))) ⟶ S i),
               Nonempty (A ≅ (Over.pullback s.left).obj (X i)) ∧
                 Nonempty (B ≅ (Over.pullback s.left).obj (Y i)) :=
   exists_countable_relativeEquivalenceKernels_of_derivedEquivalenceHasRelativeKernel K
@@ -327,3 +329,4 @@ theorem exists_countable_relativeEquivalenceKernels_of_parts (K : Type u) [Field
       (objectwiseFourierMukaiOfEquivalence_of_parts hA hB))
 
 end AlgebraicGeometry
+end Stacks

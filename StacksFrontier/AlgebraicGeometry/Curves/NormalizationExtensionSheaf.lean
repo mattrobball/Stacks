@@ -114,19 +114,19 @@ morphism is integral (`AlgebraicGeometry.Scheme.isIntegralHom_normalization`), h
 public theorem isAffineOpen_preimage_normalization
     (hfin : ∀ W : X.Opens, IsCompact (W : Set X) → (irreducibleComponents W).Finite)
     {U : X.Opens} (hU : IsAffineOpen U) :
-    IsAffineOpen (Scheme.normalization X hfin ⁻¹ᵁ U) := by
-  have := Scheme.isIntegralHom_normalization (X := X) hfin
-  exact hU.preimage (Scheme.normalization X hfin)
+    IsAffineOpen (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U) := by
+  have := AlgebraicGeometry.Scheme.isIntegralHom_normalization (X := X) hfin
+  exact hU.preimage (AlgebraicGeometry.Scheme.normalization X hfin)
 
 /-- **Every point of the preimage of an open `U` of `X` lies in the preimage of an affine open of
 `X` contained in `U`**: the affine opens form a basis of the topology
 (`AlgebraicGeometry.Scheme.isBasis_affineOpens`). -/
 public theorem exists_affineOpen_le_mem_preimage
     (hfin : ∀ W : X.Opens, IsCompact (W : Set X) → (irreducibleComponents W).Finite)
-    {U : X.Opens} {q : Scheme.normalizationScheme X hfin}
-    (hq : q ∈ Scheme.normalization X hfin ⁻¹ᵁ U) :
+    {U : X.Opens} {q : AlgebraicGeometry.Scheme.normalizationScheme X hfin}
+    (hq : q ∈ AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U) :
     ∃ V : X.affineOpens, (V : X.Opens) ≤ U ∧
-      q ∈ Scheme.normalization X hfin ⁻¹ᵁ (V : X.Opens) := by
+      q ∈ AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ (V : X.Opens) := by
   obtain ⟨V, hV, hqV, hVU⟩ := Opens.isBasis_iff_nbhd.1 X.isBasis_affineOpens hq
   exact ⟨⟨V, hV⟩, hVU, hqV⟩
 
@@ -134,13 +134,13 @@ public theorem exists_affineOpen_le_mem_preimage
 `Stacks.Curves.exists_affineOpen_le_mem_preimage` for the open `⊤`. -/
 public theorem exists_mem_preimage_affineOpen
     (hfin : ∀ W : X.Opens, IsCompact (W : Set X) → (irreducibleComponents W).Finite)
-    (p : Scheme.normalizationScheme X hfin) :
-    ∃ i : X.affineOpens, p ∈ Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens) := by
+    (p : AlgebraicGeometry.Scheme.normalizationScheme X hfin) :
+    ∃ i : X.affineOpens, p ∈ AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens) := by
   obtain ⟨V, -, hpV⟩ := exists_affineOpen_le_mem_preimage hfin
-    (show p ∈ Scheme.normalization X hfin ⁻¹ᵁ (⊤ : X.Opens) from Opens.mem_top p)
+    (show p ∈ AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ (⊤ : X.Opens) from Opens.mem_top p)
   exact ⟨V, hpV⟩
 
-variable [IsAlgClosed k] [IsReduced X] [X.Over (Spec (.of k))]
+variable [IsAlgClosed k] [AlgebraicGeometry.IsReduced X] [X.Over (Spec (.of k))]
   [LocallyOfFiniteType (X ↘ Spec (.of k))]
 
 /-- **Over the preimage of an affine open a vector field is the value at the top of a raw
@@ -160,18 +160,18 @@ public theorem exists_rawOp_normalization_preimage
     (hnodal : HasAtWorstNodalSingularities k X)
     (D : SheafDerivationOf (X ↘ Spec (.of k))) (i : X.affineOpens) :
     ∃ d : DiffOp.RawOp
-      (SheafOfModules.unit (Scheme.normalizationScheme X hfin).ringCatSheaf)
-      (SheafOfModules.unit (Scheme.normalizationScheme X hfin).ringCatSheaf)
-      (Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens)),
+      (SheafOfModules.unit (AlgebraicGeometry.Scheme.normalizationScheme X hfin).ringCatSheaf)
+      (SheafOfModules.unit (AlgebraicGeometry.Scheme.normalizationScheme X hfin).ringCatSheaf)
+      (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens)),
       d.IsNatural ∧
-      (∀ (W : Over (Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens)))
-        (a b : (Scheme.normalizationScheme X hfin).ringCatSheaf.obj.obj (op W.left)),
+      (∀ (W : Over (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens)))
+        (a b : (AlgebraicGeometry.Scheme.normalizationScheme X hfin).ringCatSheaf.obj.obj (op W.left)),
         d.unitOp W (a * b) = a * d.unitOp W b + b * d.unitOp W a) ∧
       (∀ r : Γ(X, (i : X.Opens)),
         d.unitOp (Over.mk (CategoryStruct.id
-            (Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens))))
-            (((Scheme.normalization X hfin).app (i : X.Opens)).hom r)
-          = ((Scheme.normalization X hfin).app (i : X.Opens)).hom (D.onSections r)) := by
+            (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens))))
+            (((AlgebraicGeometry.Scheme.normalization X hfin).app (i : X.Opens)).hom r)
+          = ((AlgebraicGeometry.Scheme.normalization X hfin).app (i : X.Opens)).hom (D.onSections r)) := by
   obtain ⟨E, hEmul, hEext⟩ :=
     exists_leibniz_extension_normalizationSections k X hfin hdim hnodal D i.property
   obtain ⟨d, hnat, hmul, hext⟩ :=
@@ -179,8 +179,8 @@ public theorem exists_rawOp_normalization_preimage
       (isAffineOpen_preimage_normalization hfin i.property) E hEmul
   refine ⟨d, hnat, hmul, fun r => ?_⟩
   have h := hext (Over.mk (CategoryStruct.id
-      (Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens))))
-    (((Scheme.normalization X hfin).app (i : X.Opens)).hom r)
+      (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens))))
+    (((AlgebraicGeometry.Scheme.normalization X hfin).app (i : X.Opens)).hom r)
   rw [hEext r] at h
   simpa only [presheaf_map_self] using h
 
@@ -196,23 +196,23 @@ public theorem agreeOnCover_normalizationRawOps
     (hfin : ∀ W : X.Opens, IsCompact (W : Set X) → (irreducibleComponents W).Finite)
     (D : SheafDerivationOf (X ↘ Spec (.of k)))
     (d : ∀ i : X.affineOpens, DiffOp.RawOp
-      (SheafOfModules.unit (Scheme.normalizationScheme X hfin).ringCatSheaf)
-      (SheafOfModules.unit (Scheme.normalizationScheme X hfin).ringCatSheaf)
-      (Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens)))
+      (SheafOfModules.unit (AlgebraicGeometry.Scheme.normalizationScheme X hfin).ringCatSheaf)
+      (SheafOfModules.unit (AlgebraicGeometry.Scheme.normalizationScheme X hfin).ringCatSheaf)
+      (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens)))
     (hnat : ∀ i, (d i).IsNatural)
-    (hmul : ∀ (i : X.affineOpens) (W : Over (Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens)))
-      (a b : (Scheme.normalizationScheme X hfin).ringCatSheaf.obj.obj (op W.left)),
+    (hmul : ∀ (i : X.affineOpens) (W : Over (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens)))
+      (a b : (AlgebraicGeometry.Scheme.normalizationScheme X hfin).ringCatSheaf.obj.obj (op W.left)),
       (d i).unitOp W (a * b) = a * (d i).unitOp W b + b * (d i).unitOp W a)
     (hdext : ∀ (i : X.affineOpens) (r : Γ(X, (i : X.Opens))),
       (d i).unitOp (Over.mk (CategoryStruct.id
-          (Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens))))
-          (((Scheme.normalization X hfin).app (i : X.Opens)).hom r)
-        = ((Scheme.normalization X hfin).app (i : X.Opens)).hom (D.onSections r)) :
+          (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens))))
+          (((AlgebraicGeometry.Scheme.normalization X hfin).app (i : X.Opens)).hom r)
+        = ((AlgebraicGeometry.Scheme.normalization X hfin).app (i : X.Opens)).hom (D.onSections r)) :
     DiffOp.AgreeOnCover
-      (fun i : X.affineOpens => Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens)) d := by
+      (fun i : X.affineOpens => AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens)) d := by
   refine DiffOp.agreeOnCover_of_slice_eq _ d fun i j => ?_
-  have haff : IsAffineOpen (Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens) ⊓
-      Scheme.normalization X hfin ⁻¹ᵁ (j : X.Opens)) := by
+  have haff : IsAffineOpen (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens) ⊓
+      AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ (j : X.Opens)) := by
     rw [← Scheme.Hom.preimage_inf]
     exact isAffineOpen_preimage_normalization hfin (IsAffineOpen.inf i.property j.property)
   refine Stacks.AlgebraicGeometry.DifferentialsAffine.rawOp_ext haff _ _
@@ -224,7 +224,7 @@ public theorem agreeOnCover_normalizationRawOps
     (d j) (hnat j) (hmul j) (hdext j) inf_le_left inf_le_right
     (normalization_preimage_le hfin inf_le_left) (normalization_preimage_le hfin inf_le_right)
 
-omit [IsAlgClosed k] [IsReduced X] [LocallyOfFiniteType (X ↘ Spec (.of k))] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsReduced X] [LocallyOfFiniteType (X ↘ Spec (.of k))] in
 /-- **The raw operator annihilates the structural image of a global section of the base.** The
 structural map of `X^ν/Spec k` over `ν⁻¹i` factors as the structural map of `X/Spec k` over the
 affine open `i` followed by `ν^♯`, so the value of the operator at the top turns it into `ν^♯` of
@@ -233,30 +233,30 @@ public theorem unitOp_appLE_eq_zero
     (hfin : ∀ W : X.Opens, IsCompact (W : Set X) → (irreducibleComponents W).Finite)
     (D : SheafDerivationOf (X ↘ Spec (.of k))) (i : X.affineOpens)
     (d : DiffOp.RawOp
-      (SheafOfModules.unit (Scheme.normalizationScheme X hfin).ringCatSheaf)
-      (SheafOfModules.unit (Scheme.normalizationScheme X hfin).ringCatSheaf)
-      (Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens)))
+      (SheafOfModules.unit (AlgebraicGeometry.Scheme.normalizationScheme X hfin).ringCatSheaf)
+      (SheafOfModules.unit (AlgebraicGeometry.Scheme.normalizationScheme X hfin).ringCatSheaf)
+      (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens)))
     (hdext : ∀ r : Γ(X, (i : X.Opens)),
       d.unitOp (Over.mk (CategoryStruct.id
-          (Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens))))
-          (((Scheme.normalization X hfin).app (i : X.Opens)).hom r)
-        = ((Scheme.normalization X hfin).app (i : X.Opens)).hom (D.onSections r))
+          (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens))))
+          (((AlgebraicGeometry.Scheme.normalization X hfin).app (i : X.Opens)).hom r)
+        = ((AlgebraicGeometry.Scheme.normalization X hfin).app (i : X.Opens)).hom (D.onSections r))
     (r : Γ(Spec (.of k), ⊤)) :
-    d.unitOp (Over.mk (homOfLE (le_refl (Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens)))))
-        (((Scheme.normalization X hfin ≫ (X ↘ Spec (.of k))).appLE ⊤
-          (Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens)) le_top).hom r) = 0 := by
+    d.unitOp (Over.mk (homOfLE (le_refl (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens)))))
+        (((AlgebraicGeometry.Scheme.normalization X hfin ≫ (X ↘ Spec (.of k))).appLE ⊤
+          (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens)) le_top).hom r) = 0 := by
   have hle : (i : X.Opens) ≤ (X ↘ Spec (.of k)) ⁻¹ᵁ (⊤ : (Spec (.of k)).Opens) := le_top
-  have harg := app_map_restrict (Scheme.normalization X hfin)
+  have harg := app_map_restrict (AlgebraicGeometry.Scheme.normalization X hfin)
     (U := (X ↘ Spec (.of k)) ⁻¹ᵁ (⊤ : (Spec (.of k)).Opens)) (V := (i : X.Opens))
     hle le_top (((X ↘ Spec (.of k)).app ⊤).hom r)
   have hzero : D.onSections ((X.presheaf.map (homOfLE hle).op).hom
       (((X ↘ Spec (.of k)).app ⊤).hom r)) = 0 := by
     rw [D.onSections_restrict hle, D.onSections_app, map_zero]
   refine (congrArg (d.unitOp (Over.mk (homOfLE (le_refl
-    (Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens)))))) harg).trans ?_
+    (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens)))))) harg).trans ?_
   refine (hdext _).trans ?_
   rw [hzero]
-  exact map_zero ((Scheme.normalization X hfin).app (i : X.Opens)).hom
+  exact map_zero ((AlgebraicGeometry.Scheme.normalization X hfin).app (i : X.Opens)).hom
 
 /-- **A vector field on an at-worst-nodal curve extends uniquely to the normalization.** Let `k`
 be algebraically closed and `X` a reduced one-dimensional `k`-scheme, locally of finite type,
@@ -276,7 +276,7 @@ That the extension fixes the points over the nodes, so that it lies in the right
 the tag's equality, is
 `Stacks.Curves.existsUnique_extend_fixing_normalization_of_hasAtWorstNodalSingularities`. -/
 public theorem existsUnique_extend_normalization_of_hasAtWorstNodalSingularities
-    (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [IsReduced X]
+    (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     [X.Over (Spec (.of k))] [LocallyOfFiniteType (X ↘ Spec (.of k))]
     [IsAffineHom (CategoryTheory.Limits.pullback.diagonal
       (CategoryTheory.Limits.terminal.from X))]
@@ -284,48 +284,48 @@ public theorem existsUnique_extend_normalization_of_hasAtWorstNodalSingularities
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
     (D : SheafDerivationOf (X ↘ Spec (.of k))) :
-    ∃! D' : SheafDerivationOf (Scheme.normalization X hfin ≫ (X ↘ Spec (.of k))),
+    ∃! D' : SheafDerivationOf (AlgebraicGeometry.Scheme.normalization X hfin ≫ (X ↘ Spec (.of k))),
       ∀ (U : X.Opens) (s : Γ(X, U)),
-        D'.onSections (((Scheme.normalization X hfin).app U).hom s)
-          = ((Scheme.normalization X hfin).app U).hom (D.onSections s) := by
+        D'.onSections (((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom s)
+          = ((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom (D.onSections s) := by
   choose d hnat hmul hdext using
     exists_rawOp_normalization_preimage (k := k) (X := X) hfin hdim hnodal D
   obtain ⟨D', hD', -⟩ := existsUnique_sheafDerivationOf_of_affineCover
-    (Scheme.normalization X hfin ≫ (X ↘ Spec (.of k)))
-    (fun i : X.affineOpens => Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens))
+    (AlgebraicGeometry.Scheme.normalization X hfin ≫ (X ↘ Spec (.of k)))
+    (fun i : X.affineOpens => AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens))
     (exists_mem_preimage_affineOpen hfin) d hnat
     (agreeOnCover_normalizationRawOps hfin D d hnat hmul hdext) hmul
     fun i r => unitOp_appLE_eq_zero hfin D i (d i) (hdext i) r
   have haffine : ∀ (i : X.affineOpens) (s : Γ(X, (i : X.Opens))),
-      D'.onSections (((Scheme.normalization X hfin).app (i : X.Opens)).hom s)
-        = ((Scheme.normalization X hfin).app (i : X.Opens)).hom (D.onSections s) := by
+      D'.onSections (((AlgebraicGeometry.Scheme.normalization X hfin).app (i : X.Opens)).hom s)
+        = ((AlgebraicGeometry.Scheme.normalization X hfin).app (i : X.Opens)).hom (D.onSections s) := by
     intro i s
-    rw [hD' i (Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens)) le_rfl]
+    rw [hD' i (AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens)) le_rfl]
     exact hdext i s
-  have key : ∀ (D₁ : SheafDerivationOf (Scheme.normalization X hfin ≫ (X ↘ Spec (.of k)))),
+  have key : ∀ (D₁ : SheafDerivationOf (AlgebraicGeometry.Scheme.normalization X hfin ≫ (X ↘ Spec (.of k)))),
       (∀ (i : X.affineOpens) (s : Γ(X, (i : X.Opens))),
-        D₁.onSections (((Scheme.normalization X hfin).app (i : X.Opens)).hom s)
-          = ((Scheme.normalization X hfin).app (i : X.Opens)).hom (D.onSections s)) →
+        D₁.onSections (((AlgebraicGeometry.Scheme.normalization X hfin).app (i : X.Opens)).hom s)
+          = ((AlgebraicGeometry.Scheme.normalization X hfin).app (i : X.Opens)).hom (D.onSections s)) →
       ∀ (U : X.Opens) (s : Γ(X, U)),
-        D₁.onSections (((Scheme.normalization X hfin).app U).hom s)
-          = ((Scheme.normalization X hfin).app U).hom (D.onSections s) := by
+        D₁.onSections (((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom s)
+          = ((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom (D.onSections s) := by
     intro D₁ h₁ U s
     refine TopCat.Presheaf.IsSheaf.section_ext
-      (Scheme.normalizationScheme X hfin).sheaf.property fun q hq => ?_
+      (AlgebraicGeometry.Scheme.normalizationScheme X hfin).sheaf.property fun q hq => ?_
     obtain ⟨V, hVU, hqV⟩ := exists_affineOpen_le_mem_preimage hfin hq
     have hle := normalization_preimage_le hfin hVU
-    refine ⟨Scheme.normalization X hfin ⁻¹ᵁ (V : X.Opens), hle, hqV, ?_⟩
-    change ((Scheme.normalizationScheme X hfin).presheaf.map (homOfLE hle).op).hom
-          (D₁.onSections (((Scheme.normalization X hfin).app U).hom s))
-        = ((Scheme.normalizationScheme X hfin).presheaf.map (homOfLE hle).op).hom
-          (((Scheme.normalization X hfin).app U).hom (D.onSections s))
+    refine ⟨AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ (V : X.Opens), hle, hqV, ?_⟩
+    change ((AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf.map (homOfLE hle).op).hom
+          (D₁.onSections (((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom s))
+        = ((AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf.map (homOfLE hle).op).hom
+          (((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom (D.onSections s))
     rw [← D₁.onSections_restrict hle, app_map_restrict _ hVU hle, app_map_restrict _ hVU hle,
       ← D.onSections_restrict hVU]
     exact h₁ V _
   refine ⟨D', key D' haffine, fun D₂ h₂ => ?_⟩
   have hsec : ∀ (i : X.affineOpens)
-      (z : Γ(Scheme.normalizationScheme X hfin,
-        Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens))),
+      (z : Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin,
+        AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ (i : X.Opens))),
       D₂.onSections z = D'.onSections z := by
     intro i z
     refine section_eq_of_germ_eq hfin _ _ fun p hp => ?_
@@ -336,18 +336,18 @@ public theorem existsUnique_extend_normalization_of_hasAtWorstNodalSingularities
       (fun a b => D'.onSections_mul a b) (fun r => haffine i r) hp hp z z rfl
   refine SheafDerivationOf.ext' fun V z => ?_
   refine TopCat.Presheaf.IsSheaf.section_ext
-    (Scheme.normalizationScheme X hfin).sheaf.property (U := op V) fun q hq => ?_
+    (AlgebraicGeometry.Scheme.normalizationScheme X hfin).sheaf.property (U := op V) fun q hq => ?_
   obtain ⟨i, hqi⟩ := exists_mem_preimage_affineOpen hfin q
   have hstalk := eq_ownStalkFun_of_leibniz_of_germ D'
     (isAffineOpen_preimage_normalization hfin i.property) hqi (ownStalkAddHom D₂ q)
     (fun a b => ownStalkFun_mul D₂ a b) fun w => by
       rw [ownStalkAddHom_apply, ownStalkFun_germ, hsec i w]
-  have hgerm : (Scheme.normalizationScheme X hfin).presheaf.germ V q hq (D₂.onSections z)
-      = (Scheme.normalizationScheme X hfin).presheaf.germ V q hq (D'.onSections z) := by
+  have hgerm : (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf.germ V q hq (D₂.onSections z)
+      = (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf.germ V q hq (D'.onSections z) := by
     rw [← ownStalkFun_germ D₂ V hq z, ← ownStalkFun_germ D' V hq z]
     exact hstalk _
   obtain ⟨W, hqW, iV, iV', heq⟩ :=
-    (Scheme.normalizationScheme X hfin).presheaf.germ_eq q hq hq
+    (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf.germ_eq q hq hq
       (D₂.onSections z) (D'.onSections z) hgerm
   exact ⟨W, iV.le, hqW, heq⟩
 

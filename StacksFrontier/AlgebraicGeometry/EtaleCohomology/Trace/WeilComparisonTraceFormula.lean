@@ -30,15 +30,15 @@ geometric Frobenius `π̄ = π_X × id` of `X_k̄`: `#X(k) = V(π̄) = 1 - Tr(π
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) {k : Type u} [Field k] [Fintype k] {p q : ℕ} [Fact p.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {k : Type u} [Field k] [Fintype k] {p q : ℕ} [Fact p.Prime]
   [CharP k p] (hcard : Fintype.card k = p ^ q) {X : B.Scheme} (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [IsProper f] (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
+  [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f] (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
   [Algebra k kbar] [Algebra.IsAlgebraic k kbar] (ℓ n : ℕ) [Fact ℓ.Prime]
 
 omit [Smooth f] in
@@ -46,7 +46,7 @@ omit [Smooth f] in
 through the compactification `id : X ⟶ X`. -/
 theorem canonicalTraceFormula_constantCoefficients (hℓ : ℓ ≠ p) :
     haveI : CharP kbar p := charP_of_injective_algebraMap (algebraMap k kbar).injective p
-    CanonicalTraceFormula (ZMod (ℓ ^ n)) kbar p q hcard f (CompactificationOf.ofProper f)
+    CanonicalTraceFormula (ZMod (ℓ ^ n)) kbar p q hcard f (AlgebraicGeometry.CompactificationOf.ofProper f)
       (constantCoefficients (ZMod (ℓ ^ n)) X.obj) := by
   have : CharP kbar p := charP_of_injective_algebraMap (algebraMap k kbar).injective p
   have : NeZero (ℓ ^ n) := ⟨pow_ne_zero n (Fact.out : ℓ.Prime).ne_zero⟩
@@ -54,10 +54,10 @@ theorem canonicalTraceFormula_constantCoefficients (hℓ : ℓ ≠ p) :
     rw [Nat.card_zmod, hcard]
     exact Nat.Coprime.pow n q ((Nat.coprime_primes Fact.out Fact.out).2 hℓ)
   have hdim : topologicalKrullDim X.obj ≤ ((1 : ℕ) : WithBot ℕ∞) := by
-    rw [IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)]
+    rw [AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)]
     rfl
   exact traceFormulaUpToDim_one B (ZMod (ℓ ^ n)) kbar p q hcard hcop X f hdim
-    (CompactificationOf.ofProper f) _ (isCtf_constantCoefficients B (ZMod (ℓ ^ n)) X)
+    (AlgebraicGeometry.CompactificationOf.ofProper f) _ (isCtf_constantCoefficients B (ZMod (ℓ ^ n)) X)
 
 /-- **[Stacks, Tag 03UJ]: the trace formula with constant coefficients recovers Weil's
 formula.** Let `X` be a smooth projective curve over a finite field `k` with `#k = p ^ q`, which
@@ -72,13 +72,13 @@ and let `ℓ ≠ p` be a prime. Let `π̄ = π_X × id` be the geometric Frobeni
 So both formulas count the same number `#X(k)`. -/
 @[stacks 03UJ, sga "4½ Rapport 3.2" "special case"]
 theorem traceFormula_constantCoefficients_eq_weil
-    [IsCurve kbar (pullback.snd f (specAlgebraMap k kbar))] (hℓ : ℓ ≠ p) :
-    canonicalCompactSupportLefschetzNumber.{u, 0} (ZMod (ℓ ^ n)) f (CompactificationOf.ofProper f)
+    [AlgebraicGeometry.IsCurve kbar (pullback.snd f (specAlgebraMap k kbar))] (hℓ : ℓ ≠ p) :
+    canonicalCompactSupportLefschetzNumber.{u, 0} (ZMod (ℓ ^ n)) f (AlgebraicGeometry.CompactificationOf.ofProper f)
         kbar p q hcard (constantCoefficients (ZMod (ℓ ^ n)) X.obj)
         (isPerfect_compactSupportFrobeniusCohomology_constantCoefficients B (ZMod (ℓ ^ n)) f
           (isProjective_of_isProper_of_isCurve f) kbar) =
       (Nat.card (rationalPoints f) : ℤ) • additiveCommutatorQuotientMk (ZMod (ℓ ^ n)) 1 ∧
-    canonicalCompactSupportLefschetzNumber.{u, 0} (ZMod (ℓ ^ n)) f (CompactificationOf.ofProper f)
+    canonicalCompactSupportLefschetzNumber.{u, 0} (ZMod (ℓ ^ n)) f (AlgebraicGeometry.CompactificationOf.ofProper f)
         kbar p q hcard (constantCoefficients (ZMod (ℓ ^ n)) X.obj)
         (isPerfect_compactSupportFrobeniusCohomology_constantCoefficients B (ZMod (ℓ ^ n)) f
           (isProjective_of_isProper_of_isCurve f) kbar) =
@@ -88,14 +88,14 @@ theorem traceFormula_constantCoefficients_eq_weil
             (geometricFrobeniusBaseChange (Over.mk f) kbar p q hcard)
             (ZMod (ℓ ^ n)) i).toZModLinearMap (ℓ ^ n))) ∧
     AlgebraicGeometry.CurveGraph.fixedPointIntersection (pullback.snd f (specAlgebraMap k kbar))
-        (IsCurve.topologicalKrullDim_eq_one (k := kbar)
+        (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := kbar)
           (f := pullback.snd f (specAlgebraMap k kbar))).le
         (geometricFrobeniusBaseChange (Over.mk f) kbar p q hcard)
           (geometricFrobeniusBaseChange_comp_toBase (Over.mk f) kbar p q hcard) =
       Nat.card (rationalPoints f) ∧
     (((Nat.card (rationalPoints f) : ℤ)) : ℤ_[ℓ]) =
       1 - AlgebraicGeometry.CurveGraph.jacobianTateTrace (pullback.snd f (specAlgebraMap k kbar))
-        (IsCurve.topologicalKrullDim_eq_one (k := kbar)
+        (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := kbar)
           (f := pullback.snd f (specAlgebraMap k kbar))).le
         (geometricFrobeniusBaseChange (Over.mk f) kbar p q hcard)
           (geometricFrobeniusBaseChange_comp_toBase (Over.mk f) kbar p q hcard) ℓ +

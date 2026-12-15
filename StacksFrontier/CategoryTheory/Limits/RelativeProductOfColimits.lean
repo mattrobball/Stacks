@@ -62,6 +62,7 @@ or cocone under construction carries the type of a field of that structure, and 
 rewriting nor simplification sees through such a type.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -598,7 +599,7 @@ def isColimit_relativeProductCocone (h₁ : IsUniversalColimit c₁) (h₂ : IsU
 two-variable diagram of fibre products**, reindexed along any functor into the product of the
 two index categories. -/
 def isoUncurryRelativeProductDiagram {J : Type*} [Category J] (Ψ : J ⥤ I₁ × I₂) {K : J ⥤ Q}
-    (u : K ⟶ Ψ ⋙ Prod.fst I₁ I₂ ⋙ F₁) (v : K ⟶ Ψ ⋙ Prod.snd I₁ I₂ ⋙ F₂)
+    (u : K ⟶ Ψ ⋙ CategoryTheory.Prod.fst I₁ I₂ ⋙ F₁) (v : K ⟶ Ψ ⋙ CategoryTheory.Prod.snd I₁ I₂ ⋙ F₂)
     (h : ∀ j : J, IsPullback (u.app j) (v.app j)
       (c₁.ι.app (Ψ.obj j).1 ≫ a) (c₂.ι.app (Ψ.obj j).2 ≫ b)) :
     K ≅ Ψ ⋙ Functor.uncurry.obj (relativeProductDiagram c₁ c₂ a b) :=
@@ -694,3 +695,4 @@ end FibreProductDiagram
 end CategoryTheory.Limits
 
 end
+end Stacks

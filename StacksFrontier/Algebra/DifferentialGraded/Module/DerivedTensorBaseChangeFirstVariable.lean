@@ -40,10 +40,11 @@ induction of `DifferentialGradedModule.propertyPFiltration_induction` applies to
 * [Stacks Project, Tag 09KK](https://stacks.math.columbia.edu/tag/09KK), property (P).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped DirectSum
+open _root_.CategoryTheory
+open scoped _root_.DirectSum
 
 universe u
 
@@ -111,3 +112,4 @@ theorem isIso_derivedTensorFunctorCounit_app_rightModule_of_propertyP (N' : Bimo
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

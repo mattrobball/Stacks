@@ -59,9 +59,10 @@ definitionally equal but their rings are reached by different unfoldings, so ins
 * [Stacks Project, Tag 0A8Z](https://stacks.math.columbia.edu/tag/0A8Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
@@ -70,7 +71,7 @@ namespace RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 variable (S : ClosedQuotientMorphismOfRingedSpaces.{u})
 
 /-- The ambient ringed space `X`, read as a ringed site. -/
-abbrev ringedSiteX : RingedSite.{u, u, u} := Stacks.SheafOfModules.ringedSite S.X.sheaf
+abbrev ringedSiteX : AlgebraicGeometry.RingedSite.{u, u, u} := Stacks.SheafOfModules.ringedSite S.X.sheaf
 
 /-- `i_* 𝒪_Z`, as a sheaf of `𝒪_X`-modules. -/
 abbrev pushforwardStructureModule : SheafOfModules.{u} (structureSheafRing S.X) :=
@@ -196,10 +197,11 @@ theorem internalHomComparison_naturality {F G : SheafOfModules.{u} (structureShe
     S.homSheafFromPushforwardStructureSheaf.map g ≫ internalHomComparison S G =
       internalHomComparison S F ≫
         AlgebraicGeometry.RingedSite.internalHomPost (ringedSiteX S) g := by
-  refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U =>
+  refine _root_.SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U =>
     ModuleCat.hom_ext (LinearMap.ext fun ψ => ?_))
   rfl
 
 end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 
 end
+end Stacks

@@ -101,16 +101,18 @@ unit constraints are stated there.
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.AlgebraicGeometry
 open StacksDraft.BrutalPostnikov
 open scoped Simplicial
 
 universe u
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 /-- A bifunctor-valued double complex functor with its *second* complex fixed preserves colimits
 of shape `J` as soon as each `F(-, Y)` does: colimits of double complexes are computed in each
@@ -128,10 +130,10 @@ theorem preservesColimitsOfShape_mapBifunctorFlipObj
     (hF : ∀ Y : B, PreservesColimitsOfShape J (F.flip.obj Y)) :
     PreservesColimitsOfShape J ((F.mapBifunctorHomologicalComplex c₁ c₂).flip.obj L) where
   preservesColimit :=
-    { preserves := fun {_s} hs => ⟨isColimitOfEval _ _ (fun p =>
-        isColimitOfEval _ _ (fun q => by
+    { preserves := fun {_s} hs => ⟨HomologicalComplex.isColimitOfEval _ _ (fun p =>
+        HomologicalComplex.isColimitOfEval _ _ (fun q => by
           have := hF (L.X q)
-          exact isColimitOfPreserves (eval A c₁ p ⋙ F.flip.obj (L.X q)) hs))⟩ }
+          exact isColimitOfPreserves (HomologicalComplex.eval A c₁ p ⋙ F.flip.obj (L.X q)) hs))⟩ }
 
 end HomologicalComplex
 
@@ -185,7 +187,7 @@ theorem tensorTotFunctor_map
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u} R) (ComplexShape.up ℤ) := by
   dsimp only [HomologicalComplex.mapBifunctorMap, tensorTotFunctor, Functor.comp_map,
     HomologicalComplex₂.totalFunctor_map, Functor.flip_obj_map]
-  rw [Functor.map_id, Category.comp_id]
+  rw [CategoryTheory.Functor.map_id, Category.comp_id]
   rfl
 
 omit [∀ (K₁ K₂ : CochainComplex
@@ -358,7 +360,7 @@ exact and commutes with countable direct sums, so it carries that derived colimi
 colimit of the images, and it sends `O` to `K` by `derivedTensorRightUnitIso`. -/
 @[stacks 0D9Q "part (2), the homotopy colimit, K = hocolim Yₙ[n] for Yₙ = (…)[-n] ⊗^L_O K"]
 theorem isHomotopyColimit_moduleResolutionTensorSystem :
-    IsHomotopyColimit (moduleResolutionSystem D ⋙ derivedTensorRight R T K) K :=
+    Pretriangulated.IsHomotopyColimit (moduleResolutionSystem D ⋙ derivedTensorRight R T K) K :=
   have := isTriangulated_derivedTensorRight R T K
   have := preservesColimitsOfShape_nat_derivedTensorRight R T K
   StacksDraft.BrutalPostnikov.isHomotopyColimit_of_iso
@@ -370,3 +372,4 @@ end
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

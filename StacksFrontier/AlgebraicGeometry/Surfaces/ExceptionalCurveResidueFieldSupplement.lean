@@ -21,15 +21,17 @@ those of that module.
   of the formal neighbourhood ring of `D` by the first filtration step is a field.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
 
 /-- **The residue ring of the formal neighbourhood of an exceptional curve of the first kind is a
 field**: the quotient of `formalNeighborhoodRing D` by `formalNeighborhoodFiltration D 1` is a
@@ -50,3 +52,4 @@ public theorem isField_quotient_of_isExceptionalCurveOfFirstKind_unconditional
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

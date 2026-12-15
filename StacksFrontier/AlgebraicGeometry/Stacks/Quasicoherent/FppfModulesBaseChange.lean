@@ -29,33 +29,35 @@ its sections over an object `y` of `𝒴` for which `CostructuredArrow f y` has 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
 
 /-- Right Kan extensions along the functor underlying a 1-morphism of algebraic stacks exist for
 presheaves valued in a category with `u`-small limits. -/
 instance hasPointwiseRightKanExtension_homFunctor_of_hasLimitsOfSize (C : Type*) [Category C]
     [HasLimitsOfSize.{u, u} C] (G : 𝒳.val.val.objᵒᵖ ⥤ C) :
-    (CatFiberedInGroupoids.homFunctor f.hom).op.HasPointwiseRightKanExtension G := fun Y => by
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).op.HasPointwiseRightKanExtension G := fun Y => by
   have := hasLimitsOfShape_of_essentiallySmall.{u}
-    (StructuredArrow Y (CatFiberedInGroupoids.homFunctor f.hom).op) C
+    (StructuredArrow Y (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).op) C
   infer_instance
 
 /-- The functor underlying a 1-morphism of algebraic stacks is cocontinuous for the associated
 topologies (Stacks 06NW). -/
 instance isCocontinuous_homFunctor (τ : GrothendieckTopology B.Schemes) :
-    (CatFiberedInGroupoids.homFunctor f.hom).IsCocontinuous
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).IsCocontinuous
       (associatedTopology B S hS 𝒳.val.val.p τ) (associatedTopology B S hS 𝒴.val.val.p τ) :=
   letI : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
   letI : 𝒴.val.val.p.IsFibered := 𝒴.val.isFiberedInGroupoids.isFibered
   let h := 𝒴.val.isFiberedInGroupoids.isFibredOneMorphism
-    (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
   (h.isContinuous_and_isCocontinuous_inheritedTopology (τ.over (B.obj hS))).2
 
 /-- The fppf direct image of modules at module universe `u` is the canonical direct image
@@ -64,19 +66,19 @@ def fppfModulesPushforwardIsoModuleDirectImage :
     fppfModulesPushforward B S hS f ≅
       moduleDirectImage.{u, u + 1, u, u + 1, u, u} B S hS 𝒳.val.val.p 𝒴.val.val.p
         𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-        (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
         B.topology le_rfl :=
   (fppfModulesPullbackPushforwardAdjunction B S hS f).rightAdjointUniq
     (moduleDirectImageAdjunction.{u, u + 1, u, u + 1, u, u} B S hS 𝒳.val.val.p 𝒴.val.val.p
       𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
       B.topology le_rfl)
 
 /-- Sections of the fppf direct image over an object with a terminal arrow: if `(x₀, f x₀ ⟶ y)`
 is terminal in `CostructuredArrow f y`, then `Γ(y, f_* M) ≅ Γ(x₀, M)` as abelian groups,
 naturally in the module `M`. -/
 def fppfModulesPushforwardSectionsIsoOfIsTerminal {y : 𝒴.val.val.obj}
-    {t : CostructuredArrow (CatFiberedInGroupoids.homFunctor f.hom) y} (ht : IsTerminal t) :
+    {t : CostructuredArrow (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y} (ht : IsTerminal t) :
     fppfModulesPushforward B S hS f ⋙
         Stacks.SheafOfModules.toAbelianPresheaf.{u} _ ⋙
           (evaluation 𝒴.val.val.objᵒᵖ AddCommGrpCat.{u}).obj (op y) ≅
@@ -92,16 +94,16 @@ def isTerminalRepresentingArrowStack (U : BigFppfOver B S hS)
         Over.map U.hom)
     {W : BigFppfOver B U.left.obj U.left.property}
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
-        (CatFiberedInGroupoids.homFunctor f.hom))
-      (presheafOfCategories (yoneda.obj W ⋙ typeToCat)).p) :
-    IsTerminal (TwoFibreProductOver.TerminalArrow.toCostructuredArrow (𝒞 := B.Schemes)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
+      (CategoryTheory.presheafOfCategories (yoneda.obj W ⋙ typeToCat)).p) :
+    IsTerminal (CategoryTheory.TwoFibreProductOver.TerminalArrow.toCostructuredArrow (𝒞 := B.Schemes)
       (X := B.obj hS) (A := U.left) U.hom 𝒳.val.val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) y
-      (TwoFibreProductOver.TerminalArrow.representingObject U.hom 𝒳.val.val.p 𝒴.val.val.p
-        (CatFiberedInGroupoids.homFunctor f.hom) y e)) :=
-  TwoFibreProductOver.TerminalArrow.isTerminalRepresentingArrow U.hom 𝒳.val.val.p 𝒴.val.val.p
-    (CatFiberedInGroupoids.homFunctor f.hom) y e (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y
+      (CategoryTheory.TwoFibreProductOver.TerminalArrow.representingObject U.hom 𝒳.val.val.p 𝒴.val.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y e)) :=
+  CategoryTheory.TwoFibreProductOver.TerminalArrow.isTerminalRepresentingArrow U.hom 𝒳.val.val.p 𝒴.val.val.p
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y e (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
     hy 𝒴.val.isFiberedInGroupoids
 
 /-- Sections of the fppf direct image over a scheme-valued point at which the base change is
@@ -115,20 +117,21 @@ def fppfModulesPushforwardSectionsIsoOfRepresentable (U : BigFppfOver B S hS)
         Over.map U.hom)
     {W : BigFppfOver B U.left.obj U.left.property}
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
-        (CatFiberedInGroupoids.homFunctor f.hom))
-      (presheafOfCategories (yoneda.obj W ⋙ typeToCat)).p) :
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
+      (CategoryTheory.presheafOfCategories (yoneda.obj W ⋙ typeToCat)).p) :
     fppfModulesPushforward B S hS f ⋙
         Stacks.SheafOfModules.toAbelianPresheaf.{u} _ ⋙
           (evaluation 𝒴.val.val.objᵒᵖ AddCommGrpCat.{u}).obj (op (y.obj (Over.mk (𝟙 U.left)))) ≅
       Stacks.SheafOfModules.toAbelianPresheaf.{u} _ ⋙
         (evaluation 𝒳.val.val.objᵒᵖ AddCommGrpCat.{u}).obj
-          (op (TwoFibreProductOver.TerminalArrow.toCostructuredArrow (𝒞 := B.Schemes)
+          (op (CategoryTheory.TwoFibreProductOver.TerminalArrow.toCostructuredArrow (𝒞 := B.Schemes)
             (X := B.obj hS) (A := U.left) U.hom 𝒳.val.val.p 𝒴.val.val.p
-            (CatFiberedInGroupoids.homFunctor f.hom) y
-            (TwoFibreProductOver.TerminalArrow.representingObject U.hom 𝒳.val.val.p 𝒴.val.val.p
-              (CatFiberedInGroupoids.homFunctor f.hom) y e)).left) :=
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y
+            (CategoryTheory.TwoFibreProductOver.TerminalArrow.representingObject U.hom 𝒳.val.val.p 𝒴.val.val.p
+              (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y e)).left) :=
   fppfModulesPushforwardSectionsIsoOfIsTerminal B S hS f
     (isTerminalRepresentingArrowStack B S hS f U y hy e)
 
 end AlgebraicGeometry.Stack
+end Stacks

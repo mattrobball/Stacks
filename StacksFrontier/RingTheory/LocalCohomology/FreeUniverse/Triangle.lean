@@ -260,7 +260,7 @@ theorem cechLocalizationTriangleShrink_distinguished (M : ModuleCat.{v} R) :
         ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj M))
       ((cechRestrictionShrink.{v} f).app M)
       ((cechBoundaryShrink.{v} f I hI hIf).app M) ∈ distTriang _ := by
-  refine isomorphic_distinguished _
+  refine Pretriangulated.isomorphic_distinguished _
     (DerivedCategory.mappingCone_triangle_distinguished
       (extendedCechAugmentationShrink.{v} f M)) _ ?_
   refine Triangle.isoMk _ _ (cechComparisonIsoShrink.{v} f I hI hIf M)

@@ -42,13 +42,15 @@ algebraic-space and scheme covers it produces.
 * [Stacks Project, Tag 0CQM](https://stacks.math.columbia.edu/tag/0CQM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A valuation ring is maximal for domination, read through a field homomorphism.** Let
 `A ⊂ K` be a valuation ring with fraction field `K`, let `ψ : A ⟶ R'` be a local homomorphism to
@@ -94,48 +96,48 @@ and let `sq` be a commutative square with upper arrow `Spec κ(η) ⟶ Z` and lo
 field `K'`, `χ : κ(η) ⟶ K'` extends it, and `l' : Spec R' ⟶ Z` fills the induced square, then
 `sq` has a dotted arrow. -/
 theorem exists_liftStruct_fromSpecResidueField_of_dominating
-    {Z V : Scheme.{u}} (b : Z ⟶ V) (η : Z) (A : Subring (Z.residueField η))
+    {Z V : AlgebraicGeometry.Scheme.{u}} (b : Z ⟶ V) (η : Z) (A : Subring (Z.residueField η))
     [ValuationRing A] [IsFractionRing A (Z.residueField η)]
-    (i₂ : Spec (.of A) ⟶ V)
-    (sq : CommSq (Z.fromSpecResidueField η) (Spec.map (CommRingCat.ofHom A.subtype)) b i₂)
+    (i₂ : AlgebraicGeometry.Spec (.of A) ⟶ V)
+    (sq : CommSq (Z.fromSpecResidueField η) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom A.subtype)) b i₂)
     {R' K' : Type u} [CommRing R'] [IsDomain R'] [ValuationRing R'] [Field K'] [Algebra R' K']
     [IsFractionRing R' K'] (ψ : A →+* R') [IsLocalHom ψ] (χ : Z.residueField η →+* K')
     (hcomm : (algebraMap R' K').comp ψ = χ.comp A.subtype)
-    (l' : Spec (.of R') ⟶ Z)
-    (h₁ : Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫ l' =
-      Spec.map (CommRingCat.ofHom χ) ≫ Z.fromSpecResidueField η)
-    (h₂ : l' ≫ b = Spec.map (CommRingCat.ofHom ψ) ≫ i₂) :
+    (l' : AlgebraicGeometry.Spec (.of R') ⟶ Z)
+    (h₁ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫ l' =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom χ) ≫ Z.fromSpecResidueField η)
+    (h₂ : l' ≫ b = AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ i₂) :
     Nonempty sq.LiftStruct := by
   -- the generic point of `Spec R'` maps to `η`, so `η` specializes to the image `z` of the
   -- closed point
-  have hgen : ∀ p : Spec (.of K'),
-      l' (Spec.map (CommRingCat.ofHom (algebraMap R' K')) p) = η := by
+  have hgen : ∀ p : AlgebraicGeometry.Spec (.of K'),
+      l' (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R' K')) p) = η := by
     intro p
-    rw [← Scheme.Hom.comp_apply, h₁, Scheme.Hom.comp_apply, Scheme.fromSpecResidueField_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h₁, AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.fromSpecResidueField_apply]
   have hsp : η ⤳ l' (closedPoint (CommRingCat.of R')) := by
     rw [← hgen (closedPoint K')]
     exact (specializes_closedPoint _).map l'.continuous
   let σ : Z.presheaf.stalk (l' (closedPoint (CommRingCat.of R'))) ⟶ Z.residueField η :=
     Z.presheaf.stalkSpecializes hsp ≫ Z.residue η
-  let τ := Scheme.stalkClosedPointTo l'
+  let τ := AlgebraicGeometry.Scheme.stalkClosedPointTo l'
   -- the two maps from the stalk to `K'` agree
-  have hσ : Spec.map σ ≫ Z.fromSpecStalk (l' (closedPoint (CommRingCat.of R'))) =
+  have hσ : AlgebraicGeometry.Spec.map σ ≫ Z.fromSpecStalk (l' (closedPoint (CommRingCat.of R'))) =
       Z.fromSpecResidueField η := by
-    refine (congrArg (· ≫ Z.fromSpecStalk _) (Spec.map_comp _ _)).trans ?_
+    refine (congrArg (· ≫ Z.fromSpecStalk _) (AlgebraicGeometry.Spec.map_comp _ _)).trans ?_
     refine (Category.assoc _ _ _).trans ?_
-    exact congrArg (Spec.map (Z.residue η) ≫ ·)
-      (Scheme.SpecMap_stalkSpecializes_fromSpecStalk hsp)
+    exact congrArg (AlgebraicGeometry.Spec.map (Z.residue η) ≫ ·)
+      (AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk hsp)
   have hKI : τ ≫ CommRingCat.ofHom (algebraMap R' K') = σ ≫ CommRingCat.ofHom χ := by
-    apply Spec.map_injective
+    apply AlgebraicGeometry.Spec.map_injective
     apply (cancel_mono (Z.fromSpecStalk (l' (closedPoint (CommRingCat.of R'))))).mp
-    refine ((congrArg (· ≫ Z.fromSpecStalk _) (Spec.map_comp τ _)).trans ?_).trans
-      (congrArg (· ≫ Z.fromSpecStalk _) (Spec.map_comp σ (CommRingCat.ofHom χ))).symm
+    refine ((congrArg (· ≫ Z.fromSpecStalk _) (AlgebraicGeometry.Spec.map_comp τ _)).trans ?_).trans
+      (congrArg (· ≫ Z.fromSpecStalk _) (AlgebraicGeometry.Spec.map_comp σ (CommRingCat.ofHom χ))).symm
     refine (Category.assoc _ _ _).trans ?_
-    refine (congrArg (Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫ ·)
-      (Scheme.Spec_stalkClosedPointTo_fromSpecStalk l')).trans ?_
+    refine (congrArg (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫ ·)
+      (AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk l')).trans ?_
     refine h₁.trans ?_
     refine Eq.trans ?_ (Category.assoc _ _ _).symm
-    exact congrArg (Spec.map (CommRingCat.ofHom χ) ≫ ·) hσ.symm
+    exact congrArg (AlgebraicGeometry.Spec.map (CommRingCat.ofHom χ) ≫ ·) hσ.symm
   have hKI' : ∀ s, algebraMap R' K' (τ.hom s) = χ (σ.hom s) := fun s =>
     congrArg (fun k => k.hom s) hKI
   have hmem : ∀ s, σ.hom s ∈ A := fun s =>
@@ -148,30 +150,31 @@ theorem exists_liftStruct_fromSpecResidueField_of_dominating
     exact RingHom.congr_fun hcomm (θ s)
   have hθloc : IsLocalHom θ :=
     ⟨fun s hs => (isUnit_map_iff τ.hom s).mp (hψθ s ▸ hs.map ψ)⟩
-  let l : Spec (.of A) ⟶ Z := Spec.map (CommRingCat.ofHom θ) ≫ Z.fromSpecStalk _
+  let l : AlgebraicGeometry.Spec (.of A) ⟶ Z := AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ) ≫ Z.fromSpecStalk _
   have hθσ : CommRingCat.ofHom θ ≫ CommRingCat.ofHom A.subtype = σ := by
     ext s
     rfl
-  have hleft : Spec.map (CommRingCat.ofHom A.subtype) ≫ l = Z.fromSpecResidueField η := by
-    change Spec.map (CommRingCat.ofHom A.subtype) ≫ Spec.map (CommRingCat.ofHom θ) ≫ _ = _
-    rw [← Category.assoc, ← Spec.map_comp, hθσ, Spec.map_comp, Category.assoc,
-      Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
+  have hleft : AlgebraicGeometry.Spec.map (CommRingCat.ofHom A.subtype) ≫ l = Z.fromSpecResidueField η := by
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom A.subtype) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ) ≫ _ = _
+    rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, hθσ, AlgebraicGeometry.Spec.map_comp, Category.assoc,
+      AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
     rfl
   refine ⟨⟨l, hleft, ?_⟩⟩
   refine hom_ext_of_closedPoint_eq_of_specMap_comp_eq (K := Z.residueField η) (l ≫ b) i₂ ?_ ?_
   · have hl : l (closedPoint A) = l' (closedPoint (CommRingCat.of R')) := by
-      change Z.fromSpecStalk _ (Spec.map (CommRingCat.ofHom θ) (closedPoint A)) = _
-      rw [Spec_closedPoint, Scheme.fromSpecStalk_closedPoint]
+      change Z.fromSpecStalk _ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ) (closedPoint A)) = _
+      rw [AlgebraicGeometry.Spec_closedPoint, AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
     change b (l (closedPoint A)) = i₂ (closedPoint A)
     rw [hl]
     have h3 := congrArg (fun k => k (closedPoint (CommRingCat.of R'))) h₂
-    change b (l' _) = i₂ (Spec.map (CommRingCat.ofHom ψ) _) at h3
-    rw [h3, Spec_closedPoint]
-  · change Spec.map (CommRingCat.ofHom A.subtype) ≫ l ≫ b =
-      Spec.map (CommRingCat.ofHom A.subtype) ≫ i₂
+    change b (l' _) = i₂ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) _) at h3
+    rw [h3, AlgebraicGeometry.Spec_closedPoint]
+  · change AlgebraicGeometry.Spec.map (CommRingCat.ofHom A.subtype) ≫ l ≫ b =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom A.subtype) ≫ i₂
     rw [← Category.assoc, hleft, sq.w]
     rfl
 
 end AlgebraicGeometry
 
 end
+end Stacks

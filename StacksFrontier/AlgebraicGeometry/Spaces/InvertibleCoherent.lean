@@ -176,8 +176,8 @@ tag is not claimed, the five numbered conditions not being proved here.
 -/
 
 attribute [local instance]
-  AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+  Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
@@ -381,8 +381,8 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F}
 
 /-! ### The base change comparison of a module which is a retract on a slice -/
 
@@ -395,76 +395,76 @@ This is the retract form of
 free model is Mathlib's `TensorProduct.finsuppScalarRight`, and the two commuting squares — one
 for the section map, one for the retraction — exhibit the comparison of `M` as a retract of it in
 the category of `𝒪_F(V)`-linear maps, whence bijectivity. -/
-theorem bijective_sectionsBaseChange_of_finsuppRetract {M : Modules.{u, m} B S hS F hF}
-    {n : ℕ} {U V : SmallEtale B S hS F} (f : V ⟶ U)
-    (σU : (M.val.obj (op U)) →ₗ[chartRing B S hS F hF U] (Fin n →₀ chartRing B S hS F hF U))
-    (ρU : (Fin n →₀ chartRing B S hS F hF U) →ₗ[chartRing B S hS F hF U] (M.val.obj (op U)))
-    (σV : (M.val.obj (op V)) →ₗ[chartRing B S hS F hF V] (Fin n →₀ chartRing B S hS F hF V))
-    (ρV : (Fin n →₀ chartRing B S hS F hF V) →ₗ[chartRing B S hS F hF V] (M.val.obj (op V)))
+theorem _root_.Stacks.AlgebraicGeometry.Space.bijective_sectionsBaseChange_of_finsuppRetract {M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF}
+    {n : ℕ} {U V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F} (f : V ⟶ U)
+    (σU : (M.val.obj (op U)) →ₗ[Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U] (Fin n →₀ Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U))
+    (ρU : (Fin n →₀ Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U) →ₗ[Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U] (M.val.obj (op U)))
+    (σV : (M.val.obj (op V)) →ₗ[Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V] (Fin n →₀ Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V))
+    (ρV : (Fin n →₀ Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) →ₗ[Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V] (M.val.obj (op V)))
     (hU : ∀ x, ρU (σU x) = x) (hV : ∀ x, ρV (σV x) = x)
     (hσ : ∀ (x : M.val.obj (op U)) (i : Fin n),
-      σV (chartRestrictLinear M f x) i = chartRestrict (hF := hF) f (σU x i))
-    (hρ : ∀ y : Fin n →₀ chartRing B S hS F hF U,
-      ρV (Finsupp.mapRange (chartRestrict (hF := hF) f) (map_zero _) y)
-        = chartRestrictLinear M f (ρU y)) :
-    Function.Bijective (sectionsBaseChange M f) := by
+      σV (Stacks.AlgebraicGeometry.Space.chartRestrictLinear M f x) i = Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) f (σU x i))
+    (hρ : ∀ y : Fin n →₀ Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U,
+      ρV (Finsupp.mapRange (Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) f) (map_zero _) y)
+        = Stacks.AlgebraicGeometry.Space.chartRestrictLinear M f (ρU y)) :
+    Function.Bijective (Stacks.AlgebraicGeometry.Space.sectionsBaseChange M f) := by
   classical
-  let _ := chartAlgebra (hF := hF) f
-  let _ := chartSectionsModule M f
-  have _ := chartSections_isScalarTower M f
+  let _ := Stacks.AlgebraicGeometry.Space.chartAlgebra (hF := hF) f
+  let _ := Stacks.AlgebraicGeometry.Space.chartSectionsModule M f
+  have _ := Stacks.AlgebraicGeometry.Space.chartSections_isScalarTower M f
   have hrestrict : ∀ x : M.val.obj (op U),
-      σV (chartRestrictLinear M f x)
-        = Finsupp.mapRange (chartRestrict (hF := hF) f) (map_zero _) (σU x) :=
+      σV (Stacks.AlgebraicGeometry.Space.chartRestrictLinear M f x)
+        = Finsupp.mapRange (Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) f) (map_zero _) (σU x) :=
     fun x => Finsupp.ext fun i => (hσ x i).trans (Finsupp.mapRange_apply ..).symm
-  have hsq1 : ∀ z : TensorProduct (chartRing B S hS F hF U) (chartRing B S hS F hF V)
+  have hsq1 : ∀ z : TensorProduct (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U) (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V)
         (M.val.obj (op U)),
-      σV (sectionsBaseChange M f z)
-        = TensorProduct.finsuppScalarRight (chartRing B S hS F hF U)
-            (chartRing B S hS F hF V) (chartRing B S hS F hF V) (Fin n)
-            (LinearMap.lTensor (chartRing B S hS F hF V) σU z) := by
+      σV (Stacks.AlgebraicGeometry.Space.sectionsBaseChange M f z)
+        = TensorProduct.finsuppScalarRight (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U)
+            (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) (Fin n)
+            (LinearMap.lTensor (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) σU z) := by
     intro z
     induction z using TensorProduct.inductionOn with
     | tmul b y =>
-        rw [chartBaseChange_tmul M f b y, map_smul, hrestrict y, LinearMap.lTensor_tmul]
-        exact smul_mapRange_eq_finsuppScalarRight (chartRestrict (hF := hF) f) (Fin n) b (σU y)
+        rw [Stacks.AlgebraicGeometry.Space.chartBaseChange_tmul M f b y, map_smul, hrestrict y, LinearMap.lTensor_tmul]
+        exact Stacks.AlgebraicGeometry.Space.smul_mapRange_eq_finsuppScalarRight (Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) f) (Fin n) b (σU y)
     | add z w hz hw => simp only [map_add]; rw [hz, hw]
-  have hsq2 : ∀ w : TensorProduct (chartRing B S hS F hF U) (chartRing B S hS F hF V)
-        (Fin n →₀ chartRing B S hS F hF U),
-      sectionsBaseChange M f (LinearMap.lTensor (chartRing B S hS F hF V) ρU w)
-        = ρV (TensorProduct.finsuppScalarRight (chartRing B S hS F hF U)
-            (chartRing B S hS F hF V) (chartRing B S hS F hF V) (Fin n) w) := by
+  have hsq2 : ∀ w : TensorProduct (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U) (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V)
+        (Fin n →₀ Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U),
+      Stacks.AlgebraicGeometry.Space.sectionsBaseChange M f (LinearMap.lTensor (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) ρU w)
+        = ρV (TensorProduct.finsuppScalarRight (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U)
+            (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) (Fin n) w) := by
     intro w
     induction w using TensorProduct.inductionOn with
     | tmul b p =>
-        rw [LinearMap.lTensor_tmul, chartBaseChange_tmul M f b (ρU p), ← hρ p, ← map_smul]
+        rw [LinearMap.lTensor_tmul, Stacks.AlgebraicGeometry.Space.chartBaseChange_tmul M f b (ρU p), ← hρ p, ← map_smul]
         exact congrArg ρV
-          (smul_mapRange_eq_finsuppScalarRight (chartRestrict (hF := hF) f) (Fin n) b p)
+          (Stacks.AlgebraicGeometry.Space.smul_mapRange_eq_finsuppScalarRight (Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) f) (Fin n) b p)
     | add z w hz hw => simp only [map_add]; rw [hz, hw]
-  have hΦ : Function.Bijective (TensorProduct.finsuppScalarRight (chartRing B S hS F hF U)
-      (chartRing B S hS F hF V) (chartRing B S hS F hF V) (Fin n)) :=
-    (TensorProduct.finsuppScalarRight (chartRing B S hS F hF U) (chartRing B S hS F hF V)
-      (chartRing B S hS F hF V) (Fin n)).bijective
-  have hlt : ∀ z, LinearMap.lTensor (chartRing B S hS F hF V) ρU
-      (LinearMap.lTensor (chartRing B S hS F hF V) σU z) = z := by
+  have hΦ : Function.Bijective (TensorProduct.finsuppScalarRight (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U)
+      (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) (Fin n)) :=
+    (TensorProduct.finsuppScalarRight (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U) (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V)
+      (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) (Fin n)).bijective
+  have hlt : ∀ z, LinearMap.lTensor (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) ρU
+      (LinearMap.lTensor (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) σU z) = z := by
     have hcomp : ρU.comp σU = LinearMap.id := LinearMap.ext hU
-    have hid : (LinearMap.lTensor (chartRing B S hS F hF V) ρU).comp
-        (LinearMap.lTensor (chartRing B S hS F hF V) σU) = LinearMap.id := by
+    have hid : (LinearMap.lTensor (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) ρU).comp
+        (LinearMap.lTensor (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) σU) = LinearMap.id := by
       rw [← LinearMap.lTensor_comp, hcomp, LinearMap.lTensor_id]
     exact fun z => congrArg (fun l => l z) hid
-  refine ⟨(injective_iff_map_eq_zero (sectionsBaseChange M f)).2 ?_, ?_⟩
+  refine ⟨(injective_iff_map_eq_zero (Stacks.AlgebraicGeometry.Space.sectionsBaseChange M f)).2 ?_, ?_⟩
   · intro z hz
-    have h1 : TensorProduct.finsuppScalarRight (chartRing B S hS F hF U)
-        (chartRing B S hS F hF V) (chartRing B S hS F hF V) (Fin n)
-        (LinearMap.lTensor (chartRing B S hS F hF V) σU z) = 0 := by
+    have h1 : TensorProduct.finsuppScalarRight (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U)
+        (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) (Fin n)
+        (LinearMap.lTensor (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) σU z) = 0 := by
       rw [← hsq1 z, hz, map_zero]
-    have h2 : LinearMap.lTensor (chartRing B S hS F hF V) σU z = 0 :=
+    have h2 : LinearMap.lTensor (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) σU z = 0 :=
       hΦ.injective (h1.trans (map_zero _).symm)
     have h3 := hlt z
     rw [h2, map_zero] at h3
     exact h3.symm
   · intro y
     obtain ⟨w, hw⟩ := hΦ.surjective (σV y)
-    exact ⟨LinearMap.lTensor (chartRing B S hS F hF V) ρU w,
+    exact ⟨LinearMap.lTensor (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) ρU w,
       (hsq2 w).trans ((congrArg ρV hw).trans (hV y))⟩
 
 /-- **The base change comparison of a module is bijective over every morphism of charts lying
@@ -474,15 +474,15 @@ This is the transport to the slice site at `A` of
 `AlgebraicGeometry.Space.bijective_sectionsBaseChange_of_finsuppRetract`: the two objects of the
 slice are `Over.mk (𝟙 A)` and `Over.mk f`, and the restriction between them is the opposite of
 `CategoryTheory.Over.homMk f`. -/
-theorem bijective_sectionsBaseChange_of_isRetractOfFiniteFree_over
-    {M : Modules.{u, m} B S hS F hF} {A A' : (smallEtaleRingedSite B S hS F hF).C}
+theorem _root_.Stacks.AlgebraicGeometry.Space.bijective_sectionsBaseChange_of_isRetractOfFiniteFree_over
+    {M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF} {A A' : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C}
     (hA : Stacks.SheafOfModules.IsRetractOfFiniteFree
       (((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS F hF).O)).over A) (M.over A))
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over A) (M.over A))
     (f : A' ⟶ A) :
-    Function.Bijective (sectionsBaseChange M f) := by
+    Function.Bijective (Stacks.AlgebraicGeometry.Space.sectionsBaseChange M f) := by
   obtain ⟨n, σ, ρ, hsr, hσ, hρ⟩ := hA
-  refine bijective_sectionsBaseChange_of_finsuppRetract f
+  refine Stacks.AlgebraicGeometry.Space.bijective_sectionsBaseChange_of_finsuppRetract f
     (σ (op (Over.mk (𝟙 A)))) (ρ (op (Over.mk (𝟙 A))))
     (σ (op (Over.mk f))) (ρ (op (Over.mk f)))
     (fun x => hsr (op (Over.mk (𝟙 A))) x) (fun x => hsr (op (Over.mk f)) x)
@@ -503,12 +503,12 @@ This is the `Good` predicate with which the general coherence results of
 Noetherian components are `AlgebraicGeometry.Space.IsNoetherianAffineChart`, so the covering
 produced by `AlgebraicGeometry.Space.exists_covering_through_noetherianAffine` is accepted with
 no transport. -/
-abbrev IsNoetherianAffineRetractChart (M : Modules.{u, m} B S hS F hF)
-    (A : (smallEtaleRingedSite B S hS F hF).C) : Prop :=
-  IsNoetherianAffineChart B S hS F A ∧
+abbrev _root_.Stacks.AlgebraicGeometry.Space.IsNoetherianAffineRetractChart (M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF)
+    (A : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C) : Prop :=
+  Stacks.AlgebraicGeometry.Space.IsNoetherianAffineChart B S hS F A ∧
     Stacks.SheafOfModules.IsRetractOfFiniteFree
       (((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS F hF).O)).over A) (M.over A)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over A) (M.over A)
 
 /-- **Stacks 0B8N (b) on the small étale site of an algebraic space.**  Every étale chart of `F`
 has a covering family on whose members an invertible `𝒪_F`-module is a finite free retract.
@@ -519,23 +519,23 @@ needs are instances on the small étale ringed site and on each of its slices, b
 `AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify`,
 `AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective` and
 `AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over`. -/
-theorem exists_cover_isRetractOfFiniteFree_of_isInvertible (M : Modules.{u, u} B S hS F hF)
-    (hinv : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS F)
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).property M)
-    (U : (smallEtaleRingedSite B S hS F hF).C) :
-    ∃ (I : Type (u + 1)) (V : I → (smallEtaleRingedSite B S hS F hF).C)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_cover_isRetractOfFiniteFree_of_isInvertible (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)
+    (hinv : Stacks.SheafOfModules.IsInvertible (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS F)
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).property M)
+    (U : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C) :
+    ∃ (I : Type (u + 1)) (V : I → (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C)
       (f : ∀ i, V i ⟶ U),
-      Sieve.ofArrows V f ∈ (smallEtaleRingedSite B S hS F hF).J U ∧
+      Sieve.ofArrows V f ∈ (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J U ∧
         ∀ i : I, Stacks.SheafOfModules.IsRetractOfFiniteFree
           (((Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS F hF).O)).over (V i))
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over (V i))
           (M.over (V i)) := by
   obtain ⟨I, V, f, hcov, hsum⟩ :=
     @Stacks.SheafOfModules.exists_cover_isDirectSummand_finiteFree.{u, u + 1, u}
-      ((smallEtaleRingedSite B S hS F hF).C) _ ((smallEtaleRingedSite B S hS F hF).J)
-      (structurePresheaf B S hS F) _ _
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C) _ ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J)
+      (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS F) _ _
       (((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS F hF).O)).property) M hinv U
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).property) M hinv U
   refine ⟨I, V, f, hcov, fun i => ?_⟩
   obtain ⟨n, s, hs⟩ := hsum i
   exact Stacks.SheafOfModules.isRetractOfFiniteFree_of_isSplitMono_pi s hs
@@ -550,30 +550,30 @@ The chart is first covered by charts over which `M` is a finite free retract, wh
 over a retract chart is itself a retract chart, by
 `Stacks.SheafOfModules.isRetractOfFiniteFree_over_of_le`.  The two steps are combined by
 transitivity of the topology. -/
-theorem exists_covering_through_noetherianAffineRetract
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (M : Modules.{u, u} B S hS F hF)
-    (hinv : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS F)
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).property M)
-    (W : (smallEtaleRingedSite B S hS F hF).C) :
-    ∃ Sv : Sieve W, Sv ∈ (smallEtaleRingedSite B S hS F hF).J W ∧
-      ∀ ⦃Y : (smallEtaleRingedSite B S hS F hF).C⦄ (h : Y ⟶ W), Sv h →
-        ∃ (A : (smallEtaleRingedSite B S hS F hF).C) (l : Y ⟶ A) (mm : A ⟶ W),
-          IsNoetherianAffineRetractChart M A ∧ h = l ≫ mm := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_covering_through_noetherianAffineRetract
+    [Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)
+    (hinv : Stacks.SheafOfModules.IsInvertible (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS F)
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).property M)
+    (W : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C) :
+    ∃ Sv : Sieve W, Sv ∈ (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J W ∧
+      ∀ ⦃Y : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C⦄ (h : Y ⟶ W), Sv h →
+        ∃ (A : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C) (l : Y ⟶ A) (mm : A ⟶ W),
+          Stacks.AlgebraicGeometry.Space.IsNoetherianAffineRetractChart M A ∧ h = l ≫ mm := by
   classical
   let Sv : Sieve W :=
-    { arrows := fun Y h => ∃ (A : (smallEtaleRingedSite B S hS F hF).C) (l : Y ⟶ A) (mm : A ⟶ W),
-        IsNoetherianAffineRetractChart M A ∧ h = l ≫ mm
+    { arrows := fun Y h => ∃ (A : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C) (l : Y ⟶ A) (mm : A ⟶ W),
+        Stacks.AlgebraicGeometry.Space.IsNoetherianAffineRetractChart M A ∧ h = l ≫ mm
       downward_closed := by
         rintro Y Z h ⟨A, l, mm, hA, rfl⟩ gg
         exact ⟨A, gg ≫ l, mm, hA, by simp⟩ }
   refine ⟨Sv, ?_, fun Y h hh => hh⟩
-  obtain ⟨I, V, f, hcov, hret⟩ := exists_cover_isRetractOfFiniteFree_of_isInvertible M hinv W
-  refine (smallEtaleRingedSite B S hS F hF).J.transitive hcov Sv ?_
+  obtain ⟨I, V, f, hcov, hret⟩ := Stacks.AlgebraicGeometry.Space.exists_cover_isRetractOfFiniteFree_of_isInvertible M hinv W
+  refine (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J.transitive hcov Sv ?_
   intro Z gz hgz
   obtain ⟨i, az, rfl⟩ := (Sieve.mem_ofArrows_iff _ _ _).1 hgz
-  obtain ⟨Sz, hSz, hfac⟩ := exists_covering_through_noetherianAffine B S hS F hF Fact.out Z
-  refine (smallEtaleRingedSite B S hS F hF).J.superset_covering ?_ hSz
+  obtain ⟨Sz, hSz, hfac⟩ := Stacks.AlgebraicGeometry.Space.exists_covering_through_noetherianAffine B S hS F hF Fact.out Z
+  refine (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J.superset_covering ?_ hSz
   intro Y k hk
   obtain ⟨A, l, mm, hA, hleft⟩ := hfac k hk
   refine ⟨A, l, mm ≫ (az ≫ f i),
@@ -592,18 +592,18 @@ sections only between the charts of the covering, and the covering produced by
 which `M` is a finite free retract, where
 `AlgebraicGeometry.Space.bijective_sectionsBaseChange_of_isRetractOfFiniteFree_over` supplies
 it. -/
-theorem isCoherentOnSite_of_isInvertible
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (M : Modules.{u, u} B S hS F hF)
-    (hinv : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS F)
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).property M) :
-    SheafOfModules.IsCoherentOnSite M :=
-  isCoherentOnSite_of_isCartesian B S hS F hF M (IsNoetherianAffineRetractChart M)
-    (exists_covering_through_noetherianAffineRetract M hinv)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCoherentOnSite_of_isInvertible
+    [Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)
+    (hinv : Stacks.SheafOfModules.IsInvertible (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS F)
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).property M) :
+    Stacks.SheafOfModules.IsCoherentOnSite M :=
+  Stacks.AlgebraicGeometry.Space.isCoherentOnSite_of_isCartesian B S hS F hF M (Stacks.AlgebraicGeometry.Space.IsNoetherianAffineRetractChart M)
+    (Stacks.AlgebraicGeometry.Space.exists_covering_through_noetherianAffineRetract M hinv)
     (fun _ hA => hA.1.1) (fun _ hA => hA.1.2)
-    (fun _ _ hA _ ff => bijective_sectionsBaseChange_of_isRetractOfFiniteFree_over hA.2 ff)
+    (fun _ _ hA _ ff => Stacks.AlgebraicGeometry.Space.bijective_sectionsBaseChange_of_isRetractOfFiniteFree_over hA.2 ff)
     (Stacks.SheafOfModules.isFiniteType_of_cover_isRetractOfFiniteFree M
-      (exists_cover_isRetractOfFiniteFree_of_isInvertible M hinv))
+      (Stacks.AlgebraicGeometry.Space.exists_cover_isRetractOfFiniteFree_of_isInvertible M hinv))
 
 /-- **An invertible module on a locally Noetherian algebraic space is coherent.**  This is the
 invertibility conclusion of Stacks 07UB.
@@ -611,14 +611,14 @@ invertibility conclusion of Stacks 07UB.
 `AlgebraicGeometry.Space.IsCoherent` is quasi-coherence together with coherence on the site, and
 at this module universe the first follows from the second by
 `AlgebraicGeometry.Space.isCoherent_of_isCoherentOnSite`. -/
-theorem isCoherent_of_isInvertible
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (M : Modules.{u, u} B S hS F hF)
-    (hinv : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS F)
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).property M) :
-    IsCoherent B S hS F hF M :=
-  have : SheafOfModules.IsCoherentOnSite M := isCoherentOnSite_of_isInvertible M hinv
-  isCoherent_of_isCoherentOnSite B S hS F hF M
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCoherent_of_isInvertible
+    [Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)
+    (hinv : Stacks.SheafOfModules.IsInvertible (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS F)
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).property M) :
+    Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF M :=
+  have : Stacks.SheafOfModules.IsCoherentOnSite M := Stacks.AlgebraicGeometry.Space.isCoherentOnSite_of_isInvertible M hinv
+  Stacks.AlgebraicGeometry.Space.isCoherent_of_isCoherentOnSite B S hS F hF M
 
 /-- **Stacks 07UB, invertible modules.**  An invertible module on a locally Noetherian algebraic
 space is coherent, as an instance.
@@ -635,13 +635,13 @@ free: the branch it adds to the search for `AlgebraicGeometry.Space.IsCoherent` 
 invertibility subgoal unless the caller has already put invertibility in its context, which is
 the only situation the instance is for. -/
 @[stacks 07UB "invertible modules"]
-instance isCoherent_of_isInvertible_instance
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (M : Modules.{u, u} B S hS F hF)
-    [Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS F)
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).property M] :
-    IsCoherent B S hS F hF M :=
-  isCoherent_of_isInvertible M inferInstance
+instance _root_.Stacks.AlgebraicGeometry.Space.isCoherent_of_isInvertible_instance
+    [Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)
+    [Stacks.SheafOfModules.IsInvertible (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS F)
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).property M] :
+    Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF M :=
+  Stacks.AlgebraicGeometry.Space.isCoherent_of_isInvertible M inferInstance
 
 end AlgebraicGeometry.Space
 

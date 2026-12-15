@@ -44,15 +44,17 @@ neighbourhood to an isomorphism.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -227,3 +229,4 @@ theorem IsNormalizationOfBlowupAtClosedPoint.exists_iso {T W₁ W₂ : Algebraic
   rw [reassoc_of% hm.w, ← ObjectProperty.FullSubcategory.comp_hom, hε]
 
 end AlgebraicGeometry.Space
+end Stacks

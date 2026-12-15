@@ -101,13 +101,15 @@ Two notes on the comparison into the kernel.
 * [Stacks Project, Tag 0GMY](https://stacks.math.columbia.edu/tag/0GMY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v r m
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
 
@@ -139,8 +141,9 @@ theorem bijective_kernelLift_val_app {K M N : SheafOfModules.{m} R} (g : M ⟶ N
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 section Presentation
@@ -212,10 +215,10 @@ Stacks 03M1, which is unconditional and at the right module universe
 theorem isQuasicoherentOnSite_smallEtaleInternalHom_of_isCartesian' (hab : a ≫ b = 0)
     (hb : IsColimit (CokernelCofork.ofπ b hab))
     (N : Modules.{u, max (u + 1) m} B S hS F hF)
-    (hP : (smallEtaleInternalHom B S hS F hF P N).IsQuasicoherentOnSite)
-    (hQ : (smallEtaleInternalHom B S hS F hF Q N).IsQuasicoherentOnSite) :
-    (smallEtaleInternalHom B S hS F hF M N).IsQuasicoherentOnSite :=
-  (_root_.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, max (u + 1) m}
+    (hP : (Stacks.SheafOfModules.IsQuasicoherentOnSite (smallEtaleInternalHom B S hS F hF P N)))
+    (hQ : (Stacks.SheafOfModules.IsQuasicoherentOnSite (smallEtaleInternalHom B S hS F hF Q N))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (smallEtaleInternalHom B S hS F hF M N)) :=
+  (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, max (u + 1) m}
     ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).prop_of_iso
       (smallEtaleInternalHomKernelIso hab hb N).symm
       (kernel_isQuasicoherentOnSite B S hS F hF
@@ -243,8 +246,8 @@ theorem isQuasicoherentOnSite_smallEtaleInternalHom_of_presentation' {p q : ℕ}
     (ιQ : ∀ _ : Fin q, smallEtaleUliftUnit.{u, m} B S hS F hF ⟶ Q)
     (hιQ : IsColimit (Cofan.mk Q ιQ))
     (hab : a ≫ b = 0) (hb : IsColimit (CokernelCofork.ofπ b hab))
-    (hN : N.IsQuasicoherentOnSite) :
-    (smallEtaleInternalHom B S hS F hF M N).IsQuasicoherentOnSite :=
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (smallEtaleInternalHom B S hS F hF M N)) :=
   isQuasicoherentOnSite_smallEtaleInternalHom_of_isCartesian' hab hb N
     (isQuasicoherentOnSite_smallEtaleInternalHom_free ιP hιP hN)
     (isQuasicoherentOnSite_smallEtaleInternalHom_free ιQ hιQ hN)
@@ -254,3 +257,4 @@ end Presentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -161,7 +161,7 @@ theorem chernUnitGroupElem_congr {F F' : T.Modules} {r r' : ℕ}
 
 section KTheory
 
-variable [IsIntegral T]
+variable [AlgebraicGeometry.IsIntegral T]
 
 /-- On an integral scheme a finite locally free module has a constant rank, its fibre rank at
 any point. -/
@@ -172,7 +172,7 @@ theorem exists_isFiniteLocallyFreeOfRank_of_isIntegral (M : T.Modules)
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.mk.{u, u, u}
       hM.exists_isFiniteLocallyFreeData
   obtain ⟨x⟩ : Nonempty T := inferInstance
-  exact ⟨_, Scheme.Modules.isFiniteLocallyFreeOfRank_of_fiberRank_eq M _ x rfl⟩
+  exact ⟨_, AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_fiberRank_eq M _ x rfl⟩
 
 open Classical in
 /-- The function `ℰ ↦ c(ℰ)` on modules, with value `1` off the modules of constant rank, written
@@ -194,7 +194,7 @@ theorem chernKFun_eq (M : T.Modules) (r : ℕ)
   obtain ⟨x⟩ : Nonempty T := inferInstance
   have := h.choose_spec
   exact congrArg Additive.ofMul (chernUnitGroupElem_congr C q (Iso.refl M)
-    (Scheme.Modules.isFiniteLocallyFreeOfRank_unique M h.choose_spec ‹_› x))
+    (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_unique M h.choose_spec ‹_› x))
 
 /-- A module which is finite locally free of rank `r` is finite locally free, for the class
 `Stacks.FiniteLocallyFree.IsFiniteLocallyFree` that `K_0(Vect(T))` is defined with. -/
@@ -203,7 +203,7 @@ theorem isFiniteLocallyFree_of_isFiniteLocallyFreeOfRank {X : Scheme.{u}} (M : X
     Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M :=
   AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree.{u, u, u} M r
 
-omit [IsIntegral T] in
+omit [AlgebraicGeometry.IsIntegral T] in
 /-- Off the finite locally free modules the function `ℰ ↦ c(ℰ)` takes the value `1`. -/
 theorem chernKFun_eq_zero (M : T.Modules)
     (hM : ¬ Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := T.ringCatSheaf) M) :

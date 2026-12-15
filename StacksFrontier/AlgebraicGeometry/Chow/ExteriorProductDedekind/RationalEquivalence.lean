@@ -60,12 +60,12 @@ namespace Stacks.Chow
 /-- The ideal sheaf on `X ×_S Y` cutting out `Z ×_S Y` for a closed subset `Z ⊆ X`: the inverse
 image under the first projection of the vanishing ideal of `Z`, the reduced structure on `Z`. -/
 abbrev closedSubsetFibre {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (Z : Closeds X) :
-    (pullback f g : Scheme.{u}).IdealSheafData :=
+    (Limits.pullback f g : Scheme.{u}).IdealSheafData :=
   (Scheme.IdealSheafData.vanishingIdeal Z).comap (pullback.fst f g)
 
 /-- The ideal sheaf on `X ×_S Y` cutting out `closure {x} ×_S Y`. -/
 abbrev dedekindPointFibre {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (x : X) :
-    (pullback f g : Scheme.{u}).IdealSheafData :=
+    (Limits.pullback f g : Scheme.{u}).IdealSheafData :=
   closedSubsetFibre f g (Closeds.closure ({x} : Set X))
 
 /-- A morphism `i : Z ⟶ Q` whose kernel contains that of a closed immersion `j : W ⟶ Q` factors
@@ -98,7 +98,7 @@ theorem comap_exteriorProductIdeal_dedekindPointFibre {S X Y : Scheme.{u}} (f : 
     (exteriorProductIdeal f g x y).comap (dedekindPointFibre f g x).subschemeι =
       (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({y} : Set Y))).comap
         ((dedekindPointFibre f g x).subschemeι ≫ pullback.snd f g) := by
-  set K : (pullback f g : Scheme.{u}).IdealSheafData := dedekindPointFibre f g x with hK
+  set K : (Limits.pullback f g : Scheme.{u}).IdealSheafData := dedekindPointFibre f g x with hK
   have hkill : K.comap K.subschemeι = ⊥ := by
     have h := Scheme.IdealSheafData.ker_fst_of_isClosedImmersion K.subschemeι K.subschemeι
     rw [K.ker_subschemeι] at h
@@ -114,8 +114,8 @@ theorem ker_dedekindPointFibre_le {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ 
 
 /-- A point lies over `closure {x}` exactly when it lies in `closure {x} ×_S Y`. -/
 private theorem mem_support_dedekindPointFibre_iff {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
-    (x : X) (w : (pullback f g : Scheme.{u})) :
-    w ∈ ((dedekindPointFibre f g x).support : Set (pullback f g : Scheme.{u})) ↔
+    (x : X) (w : (Limits.pullback f g : Scheme.{u})) :
+    w ∈ ((dedekindPointFibre f g x).support : Set (Limits.pullback f g : Scheme.{u})) ↔
       (pullback.fst f g).base w ∈ closure ({x} : Set X) := by
   simp [Scheme.IdealSheafData.support_comap, Scheme.IdealSheafData.coe_support_vanishingIdeal]
 
@@ -124,7 +124,7 @@ projection form a locally finite family. -/
 theorem locallyFinite_dedekindPointFibre {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
     (c : AlgebraicCycle X ℤ) :
     LocallyFinite fun x : c.support ↦
-      ((dedekindPointFibre f g x.val).support : Set (pullback f g : Scheme.{u})) := by
+      ((dedekindPointFibre f g x.val).support : Set (Limits.pullback f g : Scheme.{u})) := by
   classical
   intro z
   obtain ⟨t, ht, hfin⟩ := c.supportLocallyFiniteWithinDomain' ((pullback.fst f g).base z) trivial
@@ -159,13 +159,13 @@ theorem closedSubschemeCycleCoeff_comap_integralComponentAt_eq_zero (C : ChowSit
     closedSubschemeCycleCoeff C sQ ((integralComponentAt y).comap v).subschemeι k w = 0 := by
   classical
   set I := integralComponentAt y with hI
-  have hint : IsIntegral I.subscheme := isIntegral_integralComponentAt y
+  have hint : AlgebraicGeometry.IsIntegral I.subscheme := isIntegral_integralComponentAt y
   unfold closedSubschemeCycleCoeff
   refine dite_eq_right fun ⟨ξ, hξw, hdim⟩ ↦ absurd ?_ hk
   rw [← hdim]
   set e := I.comapIso v with he
-  set ξ' : genericPoints (pullback v I.subschemeι : Scheme.{u}) := genericPointsIso e ξ with hξ'
-  set W' : irreducibleComponents (pullback v I.subschemeι : Scheme.{u}) :=
+  set ξ' : genericPoints (Limits.pullback v I.subschemeι : Scheme.{u}) := genericPointsIso e ξ with hξ'
+  set W' : irreducibleComponents (Limits.pullback v I.subschemeι : Scheme.{u}) :=
     genericPoints.component ξ' with hW'
   have hgen : W'.property.1.genericPoint = ξ'.val :=
     (W'.property.1.isGenericPoint_genericPoint
@@ -176,7 +176,7 @@ theorem closedSubschemeCycleCoeff_comap_integralComponentAt_eq_zero (C : ChowSit
     deltaDimension_eq_of_isGenericPoint C _ _ (genericPoint I.subscheme) (genericPoint_spec _),
     relativeDimension_comp_closedImmersion _ I.subschemeι g,
     show I.subschemeι (genericPoint I.subscheme) = y from
-      Scheme.IdealSheafData.subschemeι_genericPoint_vanishingIdeal_closure y, hy] at hδ
+      AlgebraicGeometry.Scheme.IdealSheafData.subschemeι_genericPoint_vanishingIdeal_closure y, hy] at hδ
   have hcond : pullback.snd v I.subschemeι ≫ I.subschemeι ≫ g =
       pullback.fst v I.subschemeι ≫ sQ := by
     rw [← Category.assoc, ← pullback.condition, Category.assoc, hbase]
@@ -196,7 +196,7 @@ variable (C : ChowSituation.{u}) {X Y : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFi
 
 /-- The terms of the exterior product attached to a point `x` vanish off `closure {x} ×_S Y`. -/
 theorem exteriorProductDedekindTerm_eq_zero_of_notMem_range (α : CycleGroup C f n)
-    (β : CycleGroup C g m) (x : X) (y : Y) {z : (pullback f g : Scheme.{u})}
+    (β : CycleGroup C g m) (x : X) (y : Y) {z : (Limits.pullback f g : Scheme.{u})}
     (hz : z ∉ Set.range (dedekindPointFibre f g x).subschemeι.base) :
     exteriorProductDedekindTerm C f g n m α β z (x, y) = 0 := by
   by_contra hne
@@ -207,7 +207,7 @@ theorem exteriorProductDedekindTerm_eq_zero_of_notMem_range (α : CycleGroup C f
 
 /-- The sum over `y` of the terms attached to `x` vanishes off `closure {x} ×_S Y`. -/
 private theorem finsum_exteriorProductDedekindTerm_eq_zero_of_notMem_range (α : CycleGroup C f n)
-    (β : CycleGroup C g m) (x : X) {z : (pullback f g : Scheme.{u})}
+    (β : CycleGroup C g m) (x : X) {z : (Limits.pullback f g : Scheme.{u})}
     (hz : z ∉ Set.range (dedekindPointFibre f g x).subschemeι.base) :
     ∑ᶠ y : Y, exteriorProductDedekindTerm C f g n m α β z (x, y) = 0 :=
   finsum_eq_zero_of_forall_eq_zero fun y ↦
@@ -324,10 +324,10 @@ theorem exists_relativeDimension_dedekindPointFibre (hC : IsDedekindChowBase C)
         ((dedekindPointFibre f g x).subschemeι ≫ pullback.snd f g) r ∧
       relativeDimension C.dimensionFunction f x = C.dimensionFunction (f.base x) + r := by
   set I := Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X)) with hI
-  have hint : IsIntegral I.subscheme :=
-    Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
+  have hint : AlgebraicGeometry.IsIntegral I.subscheme :=
+    AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
   have hη : I.subschemeι.base (genericPoint I.subscheme) = x :=
-    Scheme.IdealSheafData.subschemeι_genericPoint_vanishingIdeal_closure x
+    AlgebraicGeometry.Scheme.IdealSheafData.subschemeι_genericPoint_vanishingIdeal_closure x
   have hqη : (I.subschemeι ≫ f).base (genericPoint I.subscheme) = f.base x := by
     rw [Scheme.Hom.comp_apply, hη]
   have hflat : Flat (I.subschemeι ≫ f) :=
@@ -336,7 +336,7 @@ theorem exists_relativeDimension_dedekindPointFibre (hC : IsDedekindChowBase C)
     (fun _ ↦ ⟨inferInstance, hC.ringKrullDim_stalk_le_one _⟩)
   have hsq := isPullback_dedekindPointFibre f g x
   refine ⟨Flat.isStableUnderBaseChange.of_isPullback hsq hflat, _,
-    RelativeDimension.of_isPullback hsq hrel, ?_⟩
+    AlgebraicGeometry.RelativeDimension.of_isPullback hsq hrel, ?_⟩
   have h1 : relativeDimension C.dimensionFunction (I.subschemeι ≫ f) (genericPoint I.subscheme) =
       relativeDimension C.dimensionFunction f x := by
     rw [relativeDimension_comp_closedImmersion, hη]
@@ -359,7 +359,7 @@ theorem properPushforward_flatPullback_of_dominates (α : CycleGroup C f n)
     (ha : a.val = (flatPullback C ((dedekindPointFibre f g x).subschemeι ≫ (pullback.fst f g ≫ f))
       g ((dedekindPointFibre f g x).subschemeι ≫ pullback.snd f g)
       (by rw [Category.assoc, ← pullback.condition]) r hr m (α.val x • β)).val)
-    (z : (pullback f g : Scheme.{u})) :
+    (z : (Limits.pullback f g : Scheme.{u})) :
     (properPushforward C ((dedekindPointFibre f g x).subschemeι ≫ (pullback.fst f g ≫ f))
         (pullback.fst f g ≫ f) (dedekindPointFibre f g x).subschemeι rfl (n + m - 1) a).val z =
       ∑ᶠ y : Y, exteriorProductDedekindTerm C f g n m α β z (x, y) := by
@@ -387,7 +387,7 @@ theorem exists_dedekindSummand_of_dominates (hC : IsDedekindChowBase C) (α : Cy
         (n + m - 1),
       a ∈ rationalEquivalences C
           ((dedekindPointFibre f g x).subschemeι ≫ (pullback.fst f g ≫ f)) (n + m - 1) ∧
-        ∀ z : (pullback f g : Scheme.{u}),
+        ∀ z : (Limits.pullback f g : Scheme.{u}),
           (properPushforward C ((dedekindPointFibre f g x).subschemeι ≫ (pullback.fst f g ≫ f))
             (pullback.fst f g ≫ f) (dedekindPointFibre f g x).subschemeι rfl (n + m - 1) a).val z =
             ∑ᶠ y : Y, exteriorProductDedekindTerm C f g n m α β z (x, y) := by
@@ -421,16 +421,16 @@ theorem isField_stalk_of_eq_vanishingIdeal_singleton {T : Scheme.{u}} {s : T}
     IsField (I.subscheme.presheaf.stalk t) := by
   subst hI
   have hsub : Subsingleton (Scheme.IdealSheafData.vanishingIdeal
-      (⟨{s}, hs⟩ : Closeds T)).subscheme := subsingleton_subscheme_vanishingIdeal hs
+      (⟨{s}, hs⟩ : Closeds T)).subscheme := AlgebraicGeometry.subsingleton_subscheme_vanishingIdeal hs
   have hne : Nonempty (Scheme.IdealSheafData.vanishingIdeal
-      (⟨{s}, hs⟩ : Closeds T)).subscheme := nonempty_subscheme_vanishingIdeal hs
+      (⟨{s}, hs⟩ : Closeds T)).subscheme := AlgebraicGeometry.nonempty_subscheme_vanishingIdeal hs
   have : IrreducibleSpace (Scheme.IdealSheafData.vanishingIdeal
       (⟨{s}, hs⟩ : Closeds T)).subscheme :=
     { isPreirreducible_univ := Set.subsingleton_of_subsingleton.isPreirreducible
       toNonempty := hne }
-  have : IsReduced (Scheme.IdealSheafData.vanishingIdeal (⟨{s}, hs⟩ : Closeds T)).subscheme :=
-    Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
-  have : IsIntegral (Scheme.IdealSheafData.vanishingIdeal (⟨{s}, hs⟩ : Closeds T)).subscheme :=
+  have : AlgebraicGeometry.IsReduced (Scheme.IdealSheafData.vanishingIdeal (⟨{s}, hs⟩ : Closeds T)).subscheme :=
+    AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+  have : AlgebraicGeometry.IsIntegral (Scheme.IdealSheafData.vanishingIdeal (⟨{s}, hs⟩ : Closeds T)).subscheme :=
     isIntegral_of_irreducibleSpace_of_isReduced _
   obtain rfl : t = genericPoint _ := Subsingleton.elim _ _
   exact (inferInstance : Field (Scheme.IdealSheafData.vanishingIdeal
@@ -503,13 +503,13 @@ theorem exists_flat_dedekindPointFibre_fibre (hC : IsDedekindChowBase C)
     rw [hσ, Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl
   set I := Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X)) with hI
-  have hint : IsIntegral I.subscheme :=
-    Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
+  have hint : AlgebraicGeometry.IsIntegral I.subscheme :=
+    AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
   have hη : I.subschemeι.base (genericPoint I.subscheme) = x :=
-    Scheme.IdealSheafData.subschemeι_genericPoint_vanishingIdeal_closure x
+    AlgebraicGeometry.Scheme.IdealSheafData.subschemeι_genericPoint_vanishingIdeal_closure x
   have hker : DS.subschemeι.ker ≤ (I.subschemeι ≫ f).ker := by
     rw [Scheme.IdealSheafData.ker_subschemeι, hσ,
-      Scheme.Hom.ker_eq_vanishingIdeal_closure_range]
+      AlgebraicGeometry.Scheme.Hom.ker_eq_vanishingIdeal_closure_range]
     refine Scheme.IdealSheafData.vanishingIdeal_antimono ?_
     change closure (Set.range (I.subschemeι ≫ f).base) ⊆ {f.base x}
     refine closure_minimal ?_ hscl
@@ -553,7 +553,7 @@ theorem exists_flat_dedekindPointFibre_fibre (hC : IsDedekindChowBase C)
   have hleft : IsPullback w e (πD) a :=
     IsPullback.of_right (by rw [hw1, ha]; exact hsq.flip) hw2 tsq
   have hwflat : Flat w := Flat.isStableUnderBaseChange.of_isPullback hleft.flip haflat
-  have hwrel := RelativeDimension.of_isPullback hleft.flip harel
+  have hwrel := AlgebraicGeometry.RelativeDimension.of_isPullback hleft.flip harel
   have hwlft : LocallyOfFiniteType w := MorphismProperty.of_isPullback hleft.flip inferInstance
   exact ⟨w, hwlft, hwflat, r, hw1, hwrel, hrn⟩
 
@@ -589,7 +589,7 @@ theorem properPushforward_flatPullback_gysin_of_not_dominates (hC : IsDedekindCh
       ((Stacks.Divisors.zeroScheme Y LY σY).subschemeι ≫ g) w
       (by rw [← Category.assoc, hw, Category.assoc, ← pullback.condition]) r hwrel (m - 1)
       (α.val x • gysinCycleMap C g (m - 1) LY σY htrivY β')).val)
-    (z : (pullback f g : Scheme.{u})) :
+    (z : (Limits.pullback f g : Scheme.{u})) :
     (properPushforward C ((dedekindPointFibre f g x).subschemeι ≫ (pullback.fst f g ≫ f))
         (pullback.fst f g ≫ f) (dedekindPointFibre f g x).subschemeι rfl (n + m - 1) a).val z =
       ∑ᶠ y : Y, exteriorProductDedekindTerm C f g n m α β z (x, y) := by
@@ -729,7 +729,7 @@ theorem exists_dedekindSummand_of_not_dominates (hC : IsDedekindChowBase C)
         (n + m - 1),
       a ∈ rationalEquivalences C
           ((dedekindPointFibre f g x).subschemeι ≫ (pullback.fst f g ≫ f)) (n + m - 1) ∧
-        ∀ z : (pullback f g : Scheme.{u}),
+        ∀ z : (Limits.pullback f g : Scheme.{u}),
           (properPushforward C ((dedekindPointFibre f g x).subschemeι ≫ (pullback.fst f g ≫ f))
             (pullback.fst f g ≫ f) (dedekindPointFibre f g x).subschemeι rfl (n + m - 1) a).val z =
             ∑ᶠ y : Y, exteriorProductDedekindTerm C f g n m α β z (x, y) := by
@@ -771,12 +771,12 @@ pushforwards. -/
 theorem exteriorProductDedekindCycles_apply_eq_finsum (α : CycleGroup C f n)
     (β : CycleGroup C g m) (a : ∀ x : α.val.support, CycleGroup C
       ((dedekindPointFibre f g x.val).subschemeι ≫ (pullback.fst f g ≫ f)) (n + m - 1))
-    (ha : ∀ (x : α.val.support) (z : (pullback f g : Scheme.{u})),
+    (ha : ∀ (x : α.val.support) (z : (Limits.pullback f g : Scheme.{u})),
       (properPushforward C ((dedekindPointFibre f g x.val).subschemeι ≫ (pullback.fst f g ≫ f))
         (pullback.fst f g ≫ f) (dedekindPointFibre f g x.val).subschemeι rfl (n + m - 1)
           (a x)).val z =
         ∑ᶠ y : Y, exteriorProductDedekindTerm C f g n m α β z (x.val, y))
-    (z : (pullback f g : Scheme.{u})) :
+    (z : (Limits.pullback f g : Scheme.{u})) :
     (exteriorProductDedekindCycles C f g n m α β).val z =
       ∑ᶠ x : α.val.support, (properPushforward C
         ((dedekindPointFibre f g x.val).subschemeι ≫ (pullback.fst f g ≫ f))
@@ -810,7 +810,7 @@ theorem exteriorProductDedekindCycles_mem_rationalEquivalences_right
       ((dedekindPointFibre f g x.val).subschemeι ≫ (pullback.fst f g ≫ f)) (n + m - 1),
       a ∈ rationalEquivalences C
           ((dedekindPointFibre f g x.val).subschemeι ≫ (pullback.fst f g ≫ f)) (n + m - 1) ∧
-        ∀ z : (pullback f g : Scheme.{u}),
+        ∀ z : (Limits.pullback f g : Scheme.{u}),
           (properPushforward C ((dedekindPointFibre f g x.val).subschemeι ≫
             (pullback.fst f g ≫ f)) (pullback.fst f g ≫ f) (dedekindPointFibre f g x.val).subschemeι
             rfl (n + m - 1) a).val z =
@@ -832,11 +832,11 @@ private alias closedSubschemeCycleCoeff_comap_of_isIso' :=
 /-- **Symmetry of the exterior product over a Dedekind base.** The coefficient of `α × β` at a
 point of `X ×_S Y` is the coefficient of `β × α` at the corresponding point of `Y ×_S X`. -/
 theorem exteriorProductDedekindCycles_pullbackSymmetry (α : CycleGroup C f n)
-    (β : CycleGroup C g m) (w : (pullback g f : Scheme.{u})) :
+    (β : CycleGroup C g m) (w : (Limits.pullback g f : Scheme.{u})) :
     (exteriorProductDedekindCycles C f g n m α β).val ((pullbackSymmetry f g).inv.base w) =
       (exteriorProductDedekindCycles C g f m n β α).val w := by
   classical
-  set e : (pullback f g : Scheme.{u}) ≅ (pullback g f : Scheme.{u}) := pullbackSymmetry f g
+  set e : (Limits.pullback f g : Scheme.{u}) ≅ (Limits.pullback g f : Scheme.{u}) := pullbackSymmetry f g
     with he
   have hbase : e.inv ≫ (pullback.fst f g ≫ f) = pullback.fst g f ≫ g := by
     rw [← Category.assoc, pullbackSymmetry_inv_comp_fst, pullback.condition]
@@ -870,7 +870,7 @@ theorem exteriorProductDedekindCycles_mem_rationalEquivalences_left (hC : IsDede
     {α : CycleGroup C f n} (hα : α ∈ rationalEquivalences C f n) (β : CycleGroup C g m) :
     exteriorProductDedekindCycles C f g n m α β ∈
       rationalEquivalences C (pullback.fst f g ≫ f) (n + m - 1) := by
-  set e : (pullback f g : Scheme.{u}) ≅ (pullback g f : Scheme.{u}) := pullbackSymmetry f g
+  set e : (Limits.pullback f g : Scheme.{u}) ≅ (Limits.pullback g f : Scheme.{u}) := pullbackSymmetry f g
     with he
   have hbase : e.inv ≫ (pullback.fst f g ≫ f) = pullback.fst g f ≫ g := by
     rw [← Category.assoc, pullbackSymmetry_inv_comp_fst, pullback.condition]

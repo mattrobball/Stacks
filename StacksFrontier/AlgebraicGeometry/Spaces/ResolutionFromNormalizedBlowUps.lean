@@ -69,17 +69,19 @@ implication (2) `⇒` (1).
 * [Stacks Project, Tag 0BHW](https://stacks.math.columbia.edu/tag/0BHW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace NormalizationData
 
@@ -212,7 +214,7 @@ Decency of `Y`, which Stacks 0BHW asks for in order to speak of birationality, i
 an integral space (Stacks 0AD4); the conclusion is stated in the shape consumed by
 `AlgebraicGeometry.Space.exists_regular_alteration_of_exists_resolutionOfSingularities`. -/
 theorem exists_resolutionOfSingularities_of_hasResolutionByNormalizedBlowUps
-    (hZ : B.Contains (⊤_ Scheme.{u})) (Y : AlgebraicSpaces B S hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (Y : AlgebraicSpaces B S hS)
     (hYdim : dimension B S hS Y.obj Y.property = 2) (hYnoeth : IsNoetherian B S hS hZ Y.obj)
     (hYint : IsIntegralSpace B S hS Y.obj)
     (h : HasResolutionByNormalizedBlowUps B S hS hZ Y hYdim hYnoeth hYint) :
@@ -228,3 +230,4 @@ theorem exists_resolutionOfSingularities_of_hasResolutionByNormalizedBlowUps
 end AlgebraicGeometry.Space
 
 end
+end Stacks

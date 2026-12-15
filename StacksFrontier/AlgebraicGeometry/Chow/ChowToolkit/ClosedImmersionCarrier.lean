@@ -96,7 +96,7 @@ theorem properPushforward_isRationallyEquivalentToZeroWithin_of_killsPrincipalDi
   classical
   obtain ⟨J, W, hW, hDim, hLocal, hsub, g, hg⟩ := hα
   -- the index set of the new family: those `j` whose pushforward is again a principal divisor
-  set P : J → Prop := fun j ↦ ∃ hT : IsIntegral ((W j).map p).subscheme,
+  set P : J → Prop := fun j ↦ ∃ hT : AlgebraicGeometry.IsIntegral ((W j).map p).subscheme,
     schemeDeltaDimension C (((W j).map p).subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt) ∧
       ∃ h : (rationalFunctions ((W j).map p).subscheme)ˣ,
         properPushforwardPrincipalDivisor C sX sY p (W j) (hW j) (g j) =

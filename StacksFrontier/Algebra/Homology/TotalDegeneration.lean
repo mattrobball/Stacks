@@ -55,11 +55,12 @@ themselves the content of a tag.
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe v u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace StacksDraft.TotalDegeneration
 
@@ -196,3 +197,4 @@ end Row
 end StacksDraft.TotalDegeneration
 
 end
+end Stacks

@@ -34,12 +34,13 @@ the face `i₂ ≫ φ = g ≫ i₁` is the compatibility with the reductions, th
 * [Stacks Project, Tag 08U8](https://stacks.math.columbia.edu/tag/08U8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 open Deformation.ToposThickening
-open AlgebraicGeometry.SheafOfModules (inverseImageModule)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (inverseImageModule)
 
 universe u
 
@@ -263,7 +264,7 @@ transposed along the homeomorphism underlying `i₁`. -/
 def liftTranspose (c : D.cube.X₁'.presheaf ⟶
       (TopCat.Presheaf.pushforward CommRingCat.{u} D.liftBase).obj D.cube.X₂'.presheaf) :
     thickenedRing D.cube.i₁ D.i₁_firstOrder.isThickening ⟶
-      (ringPushforward D.cube.g.hom.base).obj
+      (Deformation.ToposThickening.ringPushforward D.cube.g.hom.base).obj
         (thickenedRing D.cube.i₂ D.i₂_firstOrder.isThickening) :=
   ObjectProperty.homMk (homeoTranspose D.cube.i₁ D.i₁_firstOrder.isThickening _ c)
 
@@ -335,10 +336,10 @@ theorem reduction_comm_iff_face (c : D.cube.X₁'.presheaf ⟶
   let r₁ := thickeningReduction D.cube.i₁ D.i₁_firstOrder.isThickening
   have key1 : (ringAdjunction D.cube.g.hom.base).homEquiv _ _
       (D.liftHomEquiv.symm c ≫ D.toFirstOrderLiftDiagram.back.reduction) =
-      D.liftTranspose c ≫ (ringPushforward D.cube.g.hom.base).map r₂ :=
+      D.liftTranspose c ≫ (Deformation.ToposThickening.ringPushforward D.cube.g.hom.base).map r₂ :=
     ((ringAdjunction D.cube.g.hom.base).homEquiv_naturality_right
       (D.liftHomEquiv.symm c : (ringPullback D.cube.g.hom.base).obj D.frontLayer.O' ⟶ _) r₂).trans
-      (congrArg (fun k => k ≫ (ringPushforward D.cube.g.hom.base).map r₂)
+      (congrArg (fun k => k ≫ (Deformation.ToposThickening.ringPushforward D.cube.g.hom.base).map r₂)
         (D.homEquiv_liftHomEquiv_symm c))
   have key2 : (ringAdjunction D.cube.g.hom.base).homEquiv _ _
       (D.toFirstOrderLiftDiagram.front.reduction ≫ D.toFirstOrderLiftDiagram.g) =
@@ -348,12 +349,12 @@ theorem reduction_comm_iff_face (c : D.cube.X₁'.presheaf ⟶
     rw [Adjunction.homEquiv_naturality_left, homEquiv_structureMap]
   have hiff : D.liftHomEquiv.symm c ≫ D.toFirstOrderLiftDiagram.back.reduction =
         D.toFirstOrderLiftDiagram.front.reduction ≫ D.toFirstOrderLiftDiagram.g ↔
-      D.liftTranspose c ≫ (ringPushforward D.cube.g.hom.base).map r₂ = r₁ ≫ comorphism D.cube.g :=
+      D.liftTranspose c ≫ (Deformation.ToposThickening.ringPushforward D.cube.g.hom.base).map r₂ = r₁ ≫ comorphism D.cube.g :=
     ⟨fun h => key1.symm.trans ((congrArg _ h).trans key2),
       fun h => ((ringAdjunction D.cube.g.hom.base).homEquiv _ _).injective
         (key1.trans (h.trans key2.symm))⟩
   have hl : ∀ (V : Opens D.cube.X₁.carrier) x,
-      (D.liftTranspose c ≫ (ringPushforward D.cube.g.hom.base).map r₂).hom.app (op V) x =
+      (D.liftTranspose c ≫ (Deformation.ToposThickening.ringPushforward D.cube.g.hom.base).map r₂).hom.app (op V) x =
       D.cube.X₂.presheaf.map (homOfLE (D.face_le₁ V)).op
         (D.cube.i₂.hom.c.app _ (c.app _ x)) := by
     intro V x
@@ -526,15 +527,15 @@ theorem base_comm_iff_face (c : D.cube.X₁'.presheaf ⟶
   have key2 : (ringAdjunction D.cube.f₁.hom.base).homEquiv _ _ (str₁ ≫ D.liftTranspose c) =
       thickeningStructure D.cube.i₁ D.cube.t₁ D.cube.f₁ D.cube.f₁' D.cube.front_comm
         D.i₁_firstOrder.isThickening D.t₁_firstOrder.isThickening ≫
-      (ringPushforward D.cube.f₁.hom.base).map (D.liftTranspose c) := by
+      (Deformation.ToposThickening.ringPushforward D.cube.f₁.hom.base).map (D.liftTranspose c) := by
     rw [Adjunction.homEquiv_naturality_right]
-    exact congrArg (fun k => k ≫ (ringPushforward D.cube.f₁.hom.base).map (D.liftTranspose c))
+    exact congrArg (fun k => k ≫ (Deformation.ToposThickening.ringPushforward D.cube.f₁.hom.base).map (D.liftTranspose c))
       (Equiv.apply_symm_apply _ _)
   have hiff : D.toFirstOrderLiftDiagram.front.f' ≫ D.liftHomEquiv.symm c =
         D.toFirstOrderLiftDiagram.gB' ≫ D.toFirstOrderLiftDiagram.back.f' ↔
       thickeningStructure D.cube.i₁ D.cube.t₁ D.cube.f₁ D.cube.f₁' D.cube.front_comm
         D.i₁_firstOrder.isThickening D.t₁_firstOrder.isThickening ≫
-      (ringPushforward D.cube.f₁.hom.base).map (D.liftTranspose c) = D.frontBaseToBack :=
+      (Deformation.ToposThickening.ringPushforward D.cube.f₁.hom.base).map (D.liftTranspose c) = D.frontBaseToBack :=
     ⟨fun h => key2.symm.trans ((congrArg _ (key1.symm.trans (congrArg _ h))).trans
         D.homEquiv_frontBaseToBack'),
       fun h => ((ringAdjunction D.cube.g.hom.base).homEquiv _ _).injective
@@ -543,7 +544,7 @@ theorem base_comm_iff_face (c : D.cube.X₁'.presheaf ⟶
   have hl : ∀ (V : Opens D.cube.S₁.carrier) w,
       (thickeningStructure D.cube.i₁ D.cube.t₁ D.cube.f₁ D.cube.f₁' D.cube.front_comm
         D.i₁_firstOrder.isThickening D.t₁_firstOrder.isThickening ≫
-      (ringPushforward D.cube.f₁.hom.base).map (D.liftTranspose c)).hom.app (op V) w =
+      (Deformation.ToposThickening.ringPushforward D.cube.f₁.hom.base).map (D.liftTranspose c)).hom.app (op V) w =
       D.cube.X₂'.presheaf.map (homOfLE (D.baseFace_le₁ V)).op
         (c.app _ (D.cube.f₁'.hom.c.app _ w)) := by
     intro V w
@@ -847,3 +848,4 @@ end DeformationIdealDiagram
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

@@ -62,31 +62,33 @@ of `R` at `e`.  Both are the reason no `@[stacks 06E4]` attribute appears in thi
 * [Stacks Project, Tag 06DQ](https://stacks.math.columbia.edu/tag/06DQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (C : BigFppfSite.{u}) (hS : C.Contains S)
-  {k : Type u} [Field k] (hk : C.Contains (Spec (.of k)))
-  (structureMap : Spec (.of k) ⟶ S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (C : BigFppfSite.{u}) (hS : C.Contains S)
+  {k : Type u} [Field k] (hk : C.Contains (AlgebraicGeometry.Spec (.of k)))
+  (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S)
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
   (hU : G.objects = Space.fieldSpace C hS hk structureMap)
 
 /-- The spectrum of an extension field `k'` of `k`, as an object of the big fppf site over the
 base, with the structure morphism inherited from that of `Spec k`. -/
 noncomputable abbrev extensionSiteObject {k' : Type u} [Field k']
-    (hk' : C.Contains (Spec (.of k'))) (i : k →+* k') : BigFppfOver C S hS :=
-  Over.mk (⟨Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap⟩ :
+    (hk' : C.Contains (AlgebraicGeometry.Spec (.of k'))) (i : k →+* k') : BigFppfOver C S hS :=
+  Over.mk (⟨AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap⟩ :
     C.obj hk' ⟶ C.obj hS)
 
 /-- The point of `|R'|` determined by an arrow of the restriction of `G` along an extension
 field, read as a section of the restricted arrow space over the spectrum of that field. -/
 noncomputable def restrictionArrowPoint {k' : Type u} [Field k']
-    (hk' : C.Contains (Spec (.of k'))) (i : k →+* k')
+    (hk' : C.Contains (AlgebraicGeometry.Spec (.of k'))) (i : k →+* k')
     (r : (restrictionArrows G
       (Space.restrictionObjectMap C hS hk hk' structureMap i G hU)).obj.obj
         (Opposite.op (extensionSiteObject C hS structureMap hk' i))) :
@@ -95,7 +97,7 @@ noncomputable def restrictionArrowPoint {k' : Type u} [Field k']
   Space.FieldValuedPoint.class C S hS _
     { carrier := k'
       contained := hk'
-      toBase := Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap
+      toBase := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap
       value := r }
 
 /-- **The first reduction of Stacks 06E4.** Let `G` be a groupoid in algebraic spaces whose
@@ -110,7 +112,7 @@ morphism from the arrows of the restriction to `R` is flat by Tag 06E1, and geom
 unibranchness descends along a flat morphism by Tag 06DQ. -/
 theorem isGeometricallyUnibranch_arrows_of_restrictions
     (hres : ∀ (k' : Type u) (_ : Field k') (_ : IsAlgClosed k') (i : k →+* k')
-      (hk' : C.Contains (Spec (.of k')))
+      (hk' : C.Contains (AlgebraicGeometry.Spec (.of k')))
       (r : (restrictionArrows G
         (Space.restrictionObjectMap C hS hk hk' structureMap i G hU)).obj.obj
           (Opposite.op (extensionSiteObject C hS structureMap hk' i))),
@@ -144,3 +146,4 @@ theorem isGeometricallyUnibranch_arrows_of_restrictions
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

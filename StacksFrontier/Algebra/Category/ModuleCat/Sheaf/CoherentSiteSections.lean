@@ -98,7 +98,7 @@ namespace Stacks.SheafOfModules
 -- assuming only slice depth one. They are not global instances because their conclusion
 -- `P ((J.over Y).over Z)` matches every level of the tower above the first, so globally they
 -- would be tried on the way to resolving themselves.
-attribute [local instance] hasSheafify_over_over wEqualsLocallyBijective_over_over
+attribute [local instance] CategoryTheory.hasSheafify_over_over CategoryTheory.wEqualsLocallyBijective_over_over
 
 /-! ### Reindexing the presheaf of relations -/
 

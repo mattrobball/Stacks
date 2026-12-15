@@ -105,14 +105,14 @@ degreewise.** Both sides lift the degreewise action along the localization of th
 homotopy category, the right derived functor because its unit is invertible for an exact
 functor. -/
 public def exactMapDerivedCategoryPlusIso :
-    F.mapDerivedCategoryPlus ≅ F.rightDerivedFunctorPlus :=
+    (CategoryTheory.Functor.mapDerivedCategoryPlus F) ≅ F.rightDerivedFunctorPlus :=
   letI : IsIso F.rightDerivedFunctorPlusUnith :=
-    F.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology
+    (CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology F)
   Localization.liftNatIso DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso C)
-    (DerivedCategory.Plus.Qh ⋙ F.mapDerivedCategoryPlus)
+    (DerivedCategory.Plus.Qh ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus F))
     (DerivedCategory.Plus.Qh ⋙ F.rightDerivedFunctorPlus)
-    F.mapDerivedCategoryPlus F.rightDerivedFunctorPlus
-    (F.mapDerivedCategoryPlusFactorsh ≪≫ asIso F.rightDerivedFunctorPlusUnith)
+    (CategoryTheory.Functor.mapDerivedCategoryPlus F) F.rightDerivedFunctorPlus
+    ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh F) ≪≫ asIso F.rightDerivedFunctorPlusUnith)
 
 /-- **The right derived functor of an exact functor commutes with cohomology.** The comparison
 `H^n(RF(K)) ≅ F(H^n(K))` on the bounded below derived category, obtained from the unbounded
@@ -130,7 +130,7 @@ category.** The restriction to bounded below derived categories of Mathlib's unb
 comparison `Functor.mapDerivedCategorySingleFunctor`, which exists because the inclusion of the
 bounded below subcategory is fully faithful. -/
 public def exactMapDerivedCategoryPlusSingle (n : ℤ) :
-    DerivedCategory.Plus.singleFunctor C n ⋙ F.mapDerivedCategoryPlus ≅
+    DerivedCategory.Plus.singleFunctor C n ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus F) ≅
       F ⋙ DerivedCategory.Plus.singleFunctor D n :=
   (DerivedCategory.TStructure.t.plus.fullyFaithfulι.whiskeringRight _).preimageIso
     (F.mapDerivedCategorySingleFunctor n)

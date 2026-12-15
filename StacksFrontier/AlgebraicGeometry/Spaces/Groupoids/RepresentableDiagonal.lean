@@ -41,9 +41,10 @@ its fibre products, so they need not be assumed separately.
 * [Stacks Project, Tag 05LA](https://stacks.math.columbia.edu/tag/05LA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -88,7 +89,7 @@ theorem isRepresentableByAlgebraicSpaces_diagonal
   let Q := pullback p dV
   have hQ : Q.IsRepresentable := by
     simpa [Q] using
-      (yoneda_relativelyRepresentable_iff_pullback_representable dV).mp
+      (CategoryTheory.yoneda_relativelyRepresentable_iff_pullback_representable dV).mp
         hV.diagonal_representable U (yonedaEquiv p)
   let P := pullback (pullback.diagonal a) η
   have hP (π : pullback a a ⟶ F) (hπ : pullback.diagonal a ≫ π = 𝟙 F) :
@@ -150,3 +151,4 @@ theorem isRepresentableByAlgebraicSpaces_diagonal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

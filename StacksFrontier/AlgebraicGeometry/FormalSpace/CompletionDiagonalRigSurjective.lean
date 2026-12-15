@@ -54,15 +54,17 @@ them, as `AlgebraicGeometry.FormalSpace.isRigSurjective_completionSheafMap` is.
 * [Stacks Project, Tag 04XZ](https://stacks.math.columbia.edu/tag/04XZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -85,10 +87,10 @@ image in `U`, hence `a = b`, and `(a, b) = Δ_f(a)`. -/
 theorem isSurjective_fromPreimage_diagonal {X' X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : X' ⟶ X) (T : Set (points B S hS X))
     (hmono : Mono ((openSubspaceOfPoints B S hS X Tᶜ).fromPreimage f)) :
-    IsSurjective B S hS ((openSubspaceOfPoints B S hS (pullback f f)
+    IsSurjective B S hS ((openSubspaceOfPoints B S hS (Limits.pullback f f)
       (pullbackPoints B S hS f f T)ᶜ).fromPreimage (pullback.diagonal f)) := by
   let U := openSubspaceOfPoints B S hS X Tᶜ
-  let U'' := openSubspaceOfPoints B S hS (pullback f f) (pullbackPoints B S hS f f T)ᶜ
+  let U'' := openSubspaceOfPoints B S hS (Limits.pullback f f) (pullbackPoints B S hS f f T)ᶜ
   have hpre₁ : U.preimage (pullback.fst f f ≫ f) = U'' := by
     rw [preimage_openSubspaceOfPoints, Set.preimage_compl]
     rfl
@@ -173,9 +175,9 @@ theorem isRigSurjective_diagonal_completionSheafMap {X' X : (BigFppfOver B S hS)
     (hT : @IsClosed _ (Space.pointTopology B S hS X) T) (hf : Space.IsSeparated B S hS f)
     (hmono : Mono ((Space.openSubspaceOfPoints B S hS X Tᶜ).fromPreimage f)) :
     IsRigSurjective B S hS (pullback.diagonal (Space.completionSheafMap B S hS f T)) := by
-  have hX'' : IsAlgebraicSpace B S hS (pullback f f) :=
+  have hX'' : IsAlgebraicSpace B S hS (Limits.pullback f f) :=
     isAlgebraicSpace_pullback B S hS f f hX' hX' hX
-  have hT'' : @IsClosed _ (Space.pointTopology B S hS (pullback f f))
+  have hT'' : @IsClosed _ (Space.pointTopology B S hS (Limits.pullback f f))
       (Space.pullbackPoints B S hS f f T) :=
     @IsClosed.preimage _ _ (Space.pointTopology B S hS _) (Space.pointTopology B S hS X) _
       (Space.continuous_pointsMap B S hS _) T hT
@@ -193,3 +195,4 @@ end FormalSpace
 end AlgebraicGeometry
 
 end
+end Stacks

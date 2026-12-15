@@ -68,9 +68,10 @@ functor, which preserves limits.
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace Deformation.Artin
 
@@ -189,17 +190,17 @@ end Subalgebras
 
 /-- A compatible morphism of affine spectra, read as a morphism of the big fppf category
 over `S`. -/
-public def specSiteHom (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+public def specSiteHom (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {R A : Type u} [CommRing R] [CommRing A]
     (hR : B.Contains (Spec (.of R))) (hA : B.Contains (Spec (.of A)))
     (fR : Spec (.of R) ⟶ S) (fA : Spec (.of A) ⟶ S)
     (g : Spec (.of R) ⟶ Spec (.of A)) (hg : g ≫ fA = fR) :
-    siteObject B S hS hR fR ⟶ siteObject B S hS hA fA :=
+    AlgebraicGeometry.siteObject B S hS hR fR ⟶ AlgebraicGeometry.siteObject B S hS hA fA :=
   Over.homMk (ObjectProperty.homMk (X := B.obj hR) (Y := B.obj hA) g)
     (ObjectProperty.hom_ext _ hg)
 
 /-- The underlying morphism of schemes of `specSiteHom` is the given morphism of spectra. -/
-public theorem toScheme_specSiteHom (B : BigFppfSite.{u}) (S : Scheme.{u})
+public theorem toScheme_specSiteHom (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) {R A : Type u} [CommRing R] [CommRing A]
     (hR : B.Contains (Spec (.of R))) (hA : B.Contains (Spec (.of A)))
     (fR : Spec (.of R) ⟶ S) (fA : Spec (.of A) ⟶ S)
@@ -218,11 +219,11 @@ public abbrev stageBase {Λ R : Type u} [CommRing Λ] [CommRing R] [Algebra Λ R
   Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ uΛ
 
 /-- A finite type subalgebra of a ring in the site has its spectrum in the site. -/
-public theorem contains_stage (B : BigFppfSite.{u}) {Λ R : Type u} [CommRing Λ]
+public theorem contains_stage (B : AlgebraicGeometry.BigFppfSite.{u}) {Λ R : Type u} [CommRing Λ]
     [CommRing R] [Algebra Λ R] (hΛ : B.Contains (Spec (.of Λ)))
     (A : Subalgebra Λ R) (hA : A.FG) : B.Contains (Spec (.of A)) := by
   have : Algebra.FiniteType Λ A := (Subalgebra.fg_iff_finiteType A).1 hA
-  exact Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
+  exact AlgebraicGeometry.Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
     Λ A hΛ
 
 /-- A `Λ`-algebra map is compatible with the structure maps to the base. -/
@@ -246,13 +247,13 @@ public theorem stageBase_inclusion {Λ R : Type u} [CommRing Λ] [CommRing R] [A
         stageBase uΛ A = stageBase uΛ A' := by
   exact spec_map_comp_stageBase uΛ _
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {Λ R : Type u} [CommRing Λ] [CommRing R] [Algebra Λ R]
   (uΛ : Spec (.of Λ) ⟶ S) (hΛ : B.Contains (Spec (.of Λ))) (I : Ideal R)
 
 /-- A stage of the inverse system, as an affine object of the site over `S`. -/
 public def stage (A : FiniteTypeCover Λ I) : AlgebraicGeometry.BigAffineFppf B S hS :=
-  ⟨siteObject B S hS (contains_stage B hΛ A.val A.property.1) (stageBase uΛ A.val),
+  ⟨AlgebraicGeometry.siteObject B S hS (contains_stage B hΛ A.val A.property.1) (stageBase uΛ A.val),
     inferInstanceAs (IsAffine (Spec (.of A.val)))⟩
 
 /-- The transition morphism of the inverse system attached to an inclusion of stages. -/
@@ -298,7 +299,7 @@ variable (hR : B.Contains (Spec (.of R)))
 
 /-- The cone over the diagram of stages with vertex `Spec R`. -/
 public def stageCone : Cone (stageDiagram B S hS uΛ hΛ I) where
-  pt := ⟨siteObject B S hS hR (Spec.map (CommRingCat.ofHom (algebraMap Λ R)) ≫ uΛ),
+  pt := ⟨AlgebraicGeometry.siteObject B S hS hR (Spec.map (CommRingCat.ofHom (algebraMap Λ R)) ≫ uΛ),
     inferInstanceAs (IsAffine (Spec (.of R)))⟩
   π :=
     { app := fun i =>
@@ -373,18 +374,18 @@ site, and let `I ⊆ R` be an ideal with `R ⧸ I` of finite type over `Λ`. The
 `𝒳` over `Spec R` is the restriction of an object over `Spec A` for some finite type
 `Λ`-subalgebra `A ⊆ R` which surjects onto `R ⧸ I`. -/
 public theorem exists_finiteTypeCover_descent
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, vX, u + 1, uX} (AlgebraicGeometry.BigFppfOver B S hS))
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX} (AlgebraicGeometry.BigFppfOver B S hS))
     (hlim : IsLimitPreserving.{u, u, u, uX, vX} B S hS 𝒳)
     {Λ R : Type u} [CommRing Λ] [CommRing R] [Algebra Λ R]
     (uΛ : Spec (.of Λ) ⟶ S) (hΛ : B.Contains (Spec (.of Λ)))
     (hR : B.Contains (Spec (.of R)))
     (I : Ideal R) [Algebra.FiniteType Λ (R ⧸ I)]
-    (y : 𝒳.val.p.Fiber (siteObject B S hS hR
+    (y : 𝒳.val.p.Fiber (AlgebraicGeometry.siteObject B S hS hR
       (Spec.map (CommRingCat.ofHom (algebraMap Λ R)) ≫ uΛ))) :
     ∃ (A : FiniteTypeCover Λ I)
       (x' : 𝒳.val.p.Fiber
-        (siteObject B S hS (contains_stage B hΛ A.val A.property.1) (stageBase uΛ A.val)))
+        (AlgebraicGeometry.siteObject B S hS (contains_stage B hΛ A.val A.property.1) (stageBase uΛ A.val)))
       (δ : y.val ⟶ x'.val),
       𝒳.val.p.IsHomLift
         (specSiteHom B S hS hR (contains_stage B hΛ A.val A.property.1)
@@ -409,18 +410,18 @@ public theorem exists_finiteTypeCover_descent
 `Deformation.Artin.exists_finiteTypeCover_descent`, if moreover `I ^ 2 = ⊥` then
 `Spec (R ⧸ I) ⟶ Spec A` is a first order thickening. -/
 public theorem exists_finiteTypeCover_thickening_descent
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, vX, u + 1, uX} (AlgebraicGeometry.BigFppfOver B S hS))
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX} (AlgebraicGeometry.BigFppfOver B S hS))
     (hlim : IsLimitPreserving.{u, u, u, uX, vX} B S hS 𝒳)
     {Λ R : Type u} [CommRing Λ] [CommRing R] [Algebra Λ R]
     (uΛ : Spec (.of Λ) ⟶ S) (hΛ : B.Contains (Spec (.of Λ)))
     (hR : B.Contains (Spec (.of R)))
     (I : Ideal R) (hI : I ^ 2 = ⊥) [Algebra.FiniteType Λ (R ⧸ I)]
-    (y : 𝒳.val.p.Fiber (siteObject B S hS hR
+    (y : 𝒳.val.p.Fiber (AlgebraicGeometry.siteObject B S hS hR
       (Spec.map (CommRingCat.ofHom (algebraMap Λ R)) ≫ uΛ))) :
     ∃ (A : FiniteTypeCover Λ I)
       (x' : 𝒳.val.p.Fiber
-        (siteObject B S hS (contains_stage B hΛ A.val A.property.1) (stageBase uΛ A.val)))
+        (AlgebraicGeometry.siteObject B S hS (contains_stage B hΛ A.val A.property.1) (stageBase uΛ A.val)))
       (δ : y.val ⟶ x'.val),
       𝒳.val.p.IsHomLift
         (specSiteHom B S hS hR (contains_stage B hΛ A.val A.property.1)
@@ -436,3 +437,4 @@ public theorem exists_finiteTypeCover_thickening_descent
 end Deformation.Artin
 
 end
+end Stacks

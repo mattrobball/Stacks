@@ -43,15 +43,17 @@ concentrated in degree zero.
 * [Stacks Project, Tag 01FB](https://stacks.math.columbia.edu/tag/01FB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Category _root_.CategoryTheory.Limits Opposite
 
 universe v v' v'' w w' w'' u u' u''
 
 namespace CategoryTheory
 
 namespace InjectiveResolution
+open scoped _root_.CategoryTheory.InjectiveResolution
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
@@ -92,6 +94,7 @@ lemma mono_ι'_f (Z : A) (J : InjectiveResolution Z) (n : ℤ) : Mono (J.ι'.f n
 end InjectiveResolution
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
   {B : Type u'} [Category.{v'} B] [Abelian B] [HasDerivedCategory.{w'} B] [EnoughInjectives A]
@@ -201,11 +204,11 @@ followed by the image under `RR` of the unit of `RT` at `K`. -/
 lemma mapCochainComplexPlusDerivedUnit_comp (T : A ⥤ B) (R : B ⥤ C) [T.Additive] [R.Additive]
     (t : (T ⋙ R).rightDerivedFunctorPlus ⟶
       T.rightDerivedFunctorPlus ⋙ R.rightDerivedFunctorPlus)
-    (ht : (T ⋙ R).rightDerivedFunctorPlusUnith ≫ whiskerLeft DerivedCategory.Plus.Qh t =
-      whiskerRight (mapHomotopyCategoryPlusCompIso (Iso.refl (T ⋙ R))).inv
+    (ht : (T ⋙ R).rightDerivedFunctorPlusUnith ≫ Functor.whiskerLeft DerivedCategory.Plus.Qh t =
+      Functor.whiskerRight (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (T ⋙ R))).inv
           DerivedCategory.Plus.Qh ≫
-        whiskerLeft T.mapHomotopyCategoryPlus R.rightDerivedFunctorPlusUnith ≫
-        whiskerRight T.rightDerivedFunctorPlusUnith R.rightDerivedFunctorPlus)
+        Functor.whiskerLeft T.mapHomotopyCategoryPlus R.rightDerivedFunctorPlusUnith ≫
+        Functor.whiskerRight T.rightDerivedFunctorPlusUnith R.rightDerivedFunctorPlus)
     (K : CochainComplex.Plus A) :
     (mapCochainComplexPlusDerivedUnit (T ⋙ R)).app K ≫ t.app (DerivedCategory.Plus.Q.obj K) =
       (mapCochainComplexPlusDerivedUnit R).app (T.mapCochainComplexPlus.obj K) ≫
@@ -216,8 +219,8 @@ lemma mapCochainComplexPlusDerivedUnit_comp (T : A ⥤ B) (R : B ⥤ C) [T.Addit
       t.app (DerivedCategory.Plus.Qh.obj H) ≫
         R.rightDerivedFunctorPlus.map (T.rightDerivedFunctorPlus.map e) := t.naturality e
   have hone : DerivedCategory.Plus.Qh.map
-      ((mapHomotopyCategoryPlusCompIso (Iso.refl (T ⋙ R))).inv.app H) = 𝟙 _ := by
-    rw [show (mapHomotopyCategoryPlusCompIso (Iso.refl (T ⋙ R))).inv.app H = 𝟙 _ from
+      ((Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (T ⋙ R))).inv.app H) = 𝟙 _ := by
+    rw [show (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (T ⋙ R))).inv.app H = 𝟙 _ from
       ObjectProperty.hom_ext _ rfl]
     exact DerivedCategory.Plus.Qh.map_id _
   have hfac := congrArg (fun η : (T ⋙ R).mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh ⟶
@@ -261,3 +264,4 @@ end Functor
 end CategoryTheory
 
 end
+end Stacks

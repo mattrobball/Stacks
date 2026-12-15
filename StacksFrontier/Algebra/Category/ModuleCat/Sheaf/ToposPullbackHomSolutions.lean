@@ -156,7 +156,7 @@ namespace CategoryTheory.Sheaf
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget RingCat.{w})] {R : Sheaf J RingCat.{w}}
   {Z Z' : Sheaf J (Type w)}
-  (hc : ∀ (X : Cᵒᵖ) (x y : (sectionsFunctor J X).obj (ringSheaf R)), x * y = y * x)
+  (hc : ∀ (X : Cᵒᵖ) (x y : (Stacks.CategoryTheory.Sheaf.sectionsFunctor J X).obj (Stacks.CategoryTheory.Sheaf.ringSheaf R)), x * y = y * x)
   {Λ : Type*} [CommRing Λ] {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Λ}
 
 /-- **A polynomial system solved by generalized elements is solved by their sections.**
@@ -169,16 +169,16 @@ by evaluation at `z`.
 This is the step that makes the solution condition checkable on a sheaf about whose sections
 nothing is known: the condition is established as an identity of morphisms of sheaves and then
 read off on each section. -/
-theorem isSolution_sectionsEvalRingHom (X : Cᵒᵖ) (z : (sectionsFunctor J X).obj Z) :
-    letI := homCommRing hc Z
-    letI := ringSectionsCommRing hc X
-    ∀ (γ : Λ →+* (Z ⟶ ringSheaf R)) {a : Fin n → (Z ⟶ ringSheaf R)},
-      MvPolynomial.IsSolution P γ a →
-        MvPolynomial.IsSolution P ((sectionsEvalRingHom X z).comp γ)
+theorem _root_.Stacks.CategoryTheory.Sheaf.isSolution_sectionsEvalRingHom (X : Cᵒᵖ) (z : (Stacks.CategoryTheory.Sheaf.sectionsFunctor J X).obj Z) :
+    letI := Stacks.CategoryTheory.Sheaf.homCommRing hc Z
+    letI := Stacks.CategoryTheory.Sheaf.ringSectionsCommRing hc X
+    ∀ (γ : Λ →+* (Z ⟶ Stacks.CategoryTheory.Sheaf.ringSheaf R)) {a : Fin n → (Z ⟶ Stacks.CategoryTheory.Sheaf.ringSheaf R)},
+      Stacks.MvPolynomial.IsSolution P γ a →
+        Stacks.MvPolynomial.IsSolution P ((Stacks.CategoryTheory.Sheaf.sectionsEvalRingHom X z).comp γ)
           (fun i => (a i).hom.app X z) := by
-  let := homCommRing hc Z
-  let := ringSectionsCommRing hc X
-  exact fun γ _ ha => MvPolynomial.isSolution_comp γ (sectionsEvalRingHom X z) ha
+  let := Stacks.CategoryTheory.Sheaf.homCommRing hc Z
+  let := Stacks.CategoryTheory.Sheaf.ringSectionsCommRing hc X
+  exact fun γ _ ha => Stacks.MvPolynomial.isSolution_comp γ (Stacks.CategoryTheory.Sheaf.sectionsEvalRingHom X z) ha
 
 /-- **Polynomial evaluation of generalized elements is natural in the shape.**
 
@@ -186,15 +186,15 @@ The evaluation `MvPolynomial.eval₂ γ a p : Z ⟶ ringSheaf R` is a morphism o
 the ring-operation morphisms of `R`; restricting it along `g : Z' ⟶ Z` is the evaluation of the
 restricted coefficients and coordinates.  This is what lets the evaluation be treated as a
 morphism of sheaves rather than as a family of maps on sections. -/
-theorem eval₂_hom_comp (g : Z' ⟶ Z) (p : MvPolynomial (Fin n) Λ) :
-    letI := homCommRing hc Z
-    letI := homCommRing hc Z'
-    ∀ (γ : Λ →+* (Z ⟶ ringSheaf R)) (a : Fin n → (Z ⟶ ringSheaf R)),
+theorem _root_.Stacks.CategoryTheory.Sheaf.eval₂_hom_comp (g : Z' ⟶ Z) (p : MvPolynomial (Fin n) Λ) :
+    letI := Stacks.CategoryTheory.Sheaf.homCommRing hc Z
+    letI := Stacks.CategoryTheory.Sheaf.homCommRing hc Z'
+    ∀ (γ : Λ →+* (Z ⟶ Stacks.CategoryTheory.Sheaf.ringSheaf R)) (a : Fin n → (Z ⟶ Stacks.CategoryTheory.Sheaf.ringSheaf R)),
       g ≫ MvPolynomial.eval₂ γ a p =
-        MvPolynomial.eval₂ ((compRingHom g).comp γ) (fun i => g ≫ a i) p := by
-  let := homCommRing hc Z
-  let := homCommRing hc Z'
-  exact fun γ a => MvPolynomial.eval₂_comp_left (compRingHom g) γ a p
+        MvPolynomial.eval₂ ((Stacks.CategoryTheory.Sheaf.compRingHom g).comp γ) (fun i => g ≫ a i) p := by
+  let := Stacks.CategoryTheory.Sheaf.homCommRing hc Z
+  let := Stacks.CategoryTheory.Sheaf.homCommRing hc Z'
+  exact fun γ a => MvPolynomial.eval₂_comp_left (Stacks.CategoryTheory.Sheaf.compRingHom g) γ a p
 
 /-! ### Establishing the solution condition as an equation of morphisms of sheaves
 
@@ -218,29 +218,29 @@ variable {T : C}
 This is what makes the solution condition a condition on *morphisms of sheaves*: the equation
 `MvPolynomial.eval₂ γ a (Pⱼ) = 0` may be checked on sections over any objects of the site at all,
 and conversely holds as an equation of morphisms once it holds on sections. -/
-lemma hom_eq_zero_iff_forall_sectionsEval (a : Z ⟶ ringSheaf R) :
-    a = 0 ↔ ∀ (X : Cᵒᵖ) (z : (sectionsFunctor J X).obj Z), sectionsEvalRingHom X z a = 0 := by
-  refine ⟨fun h X z => ?_, fun h => hom_ext_sections fun X z => ?_⟩
-  · exact h ▸ sectionsFunctor_map_hom_ringZero X z
-  · exact (h X z).trans (sectionsFunctor_map_hom_ringZero X z).symm
+lemma _root_.Stacks.CategoryTheory.Sheaf.hom_eq_zero_iff_forall_sectionsEval (a : Z ⟶ Stacks.CategoryTheory.Sheaf.ringSheaf R) :
+    a = 0 ↔ ∀ (X : Cᵒᵖ) (z : (Stacks.CategoryTheory.Sheaf.sectionsFunctor J X).obj Z), Stacks.CategoryTheory.Sheaf.sectionsEvalRingHom X z a = 0 := by
+  refine ⟨fun h X z => ?_, fun h => Stacks.CategoryTheory.Sheaf.hom_ext_sections fun X z => ?_⟩
+  · exact h ▸ Stacks.CategoryTheory.Sheaf.sectionsFunctor_map_hom_ringZero X z
+  · exact (h X z).trans (Stacks.CategoryTheory.Sheaf.sectionsFunctor_map_hom_ringZero X z).symm
 
 /-- The constant generalized element of shape `Z` named by a section of a sheaf of rings over a
 terminal object of the site: the morphism `Z ⟶ ⊤ ⟶ R` whose value on any section is the
 restriction of the given global one. -/
-def constElt (hT : IsTerminal T) (Z : Sheaf J (Type w))
-    (x : (sectionsFunctor J (op T)).obj (ringSheaf R)) : Z ⟶ ringSheaf R :=
-  Limits.terminal.from Z ≫ terminalObjHomEquiv hT (ringSheaf R) x
+def _root_.Stacks.CategoryTheory.Sheaf.constElt (hT : IsTerminal T) (Z : Sheaf J (Type w))
+    (x : (Stacks.CategoryTheory.Sheaf.sectionsFunctor J (op T)).obj (Stacks.CategoryTheory.Sheaf.ringSheaf R)) : Z ⟶ Stacks.CategoryTheory.Sheaf.ringSheaf R :=
+  Limits.terminal.from Z ≫ Stacks.CategoryTheory.Sheaf.terminalObjHomEquiv hT (Stacks.CategoryTheory.Sheaf.ringSheaf R) x
 
 /-- The value of `CategoryTheory.Sheaf.constElt hT Z x` on any section of `Z` over `X` is the
 restriction of `x` along the unique morphism `X ⟶ T`. -/
 @[simp]
-lemma sectionsFunctor_map_constElt (hT : IsTerminal T) (Z : Sheaf J (Type w))
-    (x : (sectionsFunctor J (op T)).obj (ringSheaf R)) (X : Cᵒᵖ)
-    (z : (sectionsFunctor J X).obj Z) :
-    (sectionsFunctor J X).map (constElt hT Z x) z =
-      (ringSheaf R).obj.map (hT.from X.unop).op x := by
-  rw [constElt, (sectionsFunctor J X).map_comp_apply]
-  exact sectionsFunctor_map_terminalObjHomEquiv (E := ringSheaf R) hT x X _
+lemma _root_.Stacks.CategoryTheory.Sheaf.sectionsFunctor_map_constElt (hT : IsTerminal T) (Z : Sheaf J (Type w))
+    (x : (Stacks.CategoryTheory.Sheaf.sectionsFunctor J (op T)).obj (Stacks.CategoryTheory.Sheaf.ringSheaf R)) (X : Cᵒᵖ)
+    (z : (Stacks.CategoryTheory.Sheaf.sectionsFunctor J X).obj Z) :
+    (Stacks.CategoryTheory.Sheaf.sectionsFunctor J X).map (Stacks.CategoryTheory.Sheaf.constElt hT Z x) z =
+      (Stacks.CategoryTheory.Sheaf.ringSheaf R).obj.map (hT.from X.unop).op x := by
+  rw [Stacks.CategoryTheory.Sheaf.constElt, (Stacks.CategoryTheory.Sheaf.sectionsFunctor J X).map_comp_apply]
+  exact Stacks.CategoryTheory.Sheaf.sectionsFunctor_map_terminalObjHomEquiv (E := Stacks.CategoryTheory.Sheaf.ringSheaf R) hT x X _
 
 /-- **A global function of a sheaf of rings, read as a constant generalized element, is a ring
 homomorphism.**
@@ -261,40 +261,40 @@ precomposition by `Z ⟶ ⊤`, which is a ring homomorphism by
 `CategoryTheory.Sheaf.compRingHom`, gives this map.  Checking the four axioms directly instead
 would ask the kernel to see restriction of sections as a ring homomorphism through
 `CategoryTheory.sheafCompose`, which does not terminate. -/
-noncomputable def terminalSheafHomRingEquiv (hT : IsTerminal T) :
-    (⊤_ (Sheaf J (Type w)) ⟶ ringSheaf R) ≃+* (sectionsFunctor J (op T)).obj (ringSheaf R) :=
-  { (terminalObjHomEquiv hT (ringSheaf R)).symm with
-    map_mul' := fun a b => sectionsFunctor_map_hom_mul (Z := ⊤_ (Sheaf J (Type w))) (op T) a b
-      (terminalSheafSection J (op T))
-    map_add' := fun a b => sectionsFunctor_map_hom_add (Z := ⊤_ (Sheaf J (Type w))) (op T) a b
-      (terminalSheafSection J (op T)) }
+noncomputable def _root_.Stacks.CategoryTheory.Sheaf.terminalSheafHomRingEquiv (hT : IsTerminal T) :
+    (⊤_ (Sheaf J (Type w)) ⟶ Stacks.CategoryTheory.Sheaf.ringSheaf R) ≃+* (Stacks.CategoryTheory.Sheaf.sectionsFunctor J (op T)).obj (Stacks.CategoryTheory.Sheaf.ringSheaf R) :=
+  { (Stacks.CategoryTheory.Sheaf.terminalObjHomEquiv hT (Stacks.CategoryTheory.Sheaf.ringSheaf R)).symm with
+    map_mul' := fun a b => Stacks.CategoryTheory.Sheaf.sectionsFunctor_map_hom_mul (Z := ⊤_ (Sheaf J (Type w))) (op T) a b
+      (Stacks.CategoryTheory.Sheaf.terminalSheafSection J (op T))
+    map_add' := fun a b => Stacks.CategoryTheory.Sheaf.sectionsFunctor_map_hom_add (Z := ⊤_ (Sheaf J (Type w))) (op T) a b
+      (Stacks.CategoryTheory.Sheaf.terminalSheafSection J (op T)) }
 
 /-- **A global function of a sheaf of rings, read as a constant generalized element, is a ring
 homomorphism.**  See `CategoryTheory.Sheaf.terminalSheafHomRingEquiv` for how the four axioms are
 obtained. -/
-noncomputable def constRingHom (hT : IsTerminal T) (Z : Sheaf J (Type w)) :
-    (sectionsFunctor J (op T)).obj (ringSheaf R) →+* (Z ⟶ ringSheaf R) :=
-  (compRingHom (Limits.terminal.from Z)).comp
-    (terminalSheafHomRingEquiv (R := R) hT).symm.toRingHom
+noncomputable def _root_.Stacks.CategoryTheory.Sheaf.constRingHom (hT : IsTerminal T) (Z : Sheaf J (Type w)) :
+    (Stacks.CategoryTheory.Sheaf.sectionsFunctor J (op T)).obj (Stacks.CategoryTheory.Sheaf.ringSheaf R) →+* (Z ⟶ Stacks.CategoryTheory.Sheaf.ringSheaf R) :=
+  (Stacks.CategoryTheory.Sheaf.compRingHom (Limits.terminal.from Z)).comp
+    (Stacks.CategoryTheory.Sheaf.terminalSheafHomRingEquiv (R := R) hT).symm.toRingHom
 
 /-- `CategoryTheory.Sheaf.constRingHom hT Z` sends a global section `x` to the constant
 generalized element `CategoryTheory.Sheaf.constElt hT Z x`. -/
 @[simp]
-lemma constRingHom_apply (hT : IsTerminal T) (Z : Sheaf J (Type w))
-    (x : (sectionsFunctor J (op T)).obj (ringSheaf R)) :
-    constRingHom hT Z x = constElt hT Z x :=
+lemma _root_.Stacks.CategoryTheory.Sheaf.constRingHom_apply (hT : IsTerminal T) (Z : Sheaf J (Type w))
+    (x : (Stacks.CategoryTheory.Sheaf.sectionsFunctor J (op T)).obj (Stacks.CategoryTheory.Sheaf.ringSheaf R)) :
+    Stacks.CategoryTheory.Sheaf.constRingHom hT Z x = Stacks.CategoryTheory.Sheaf.constElt hT Z x :=
   rfl
 
 /-- **Evaluating a constant generalized element on a section is restriction of the global
 function.**  Read with `Λ` the coefficient ring of a polynomial system, this says that the
 coefficient homomorphism of the system over generalized elements of shape `Z` evaluates, over
 each object of the site, to the coefficient homomorphism of the system over that object. -/
-lemma sectionsEvalRingHom_constRingHom (hT : IsTerminal T) (Z : Sheaf J (Type w)) (X : Cᵒᵖ)
-    (z : (sectionsFunctor J X).obj Z)
-    (x : (sectionsFunctor J (op T)).obj (ringSheaf R)) :
-    sectionsEvalRingHom X z (constRingHom hT Z x) =
-      (ringSheaf R).obj.map (hT.from X.unop).op x :=
-  sectionsFunctor_map_constElt hT Z x X z
+lemma _root_.Stacks.CategoryTheory.Sheaf.sectionsEvalRingHom_constRingHom (hT : IsTerminal T) (Z : Sheaf J (Type w)) (X : Cᵒᵖ)
+    (z : (Stacks.CategoryTheory.Sheaf.sectionsFunctor J X).obj Z)
+    (x : (Stacks.CategoryTheory.Sheaf.sectionsFunctor J (op T)).obj (Stacks.CategoryTheory.Sheaf.ringSheaf R)) :
+    Stacks.CategoryTheory.Sheaf.sectionsEvalRingHom X z (Stacks.CategoryTheory.Sheaf.constRingHom hT Z x) =
+      (Stacks.CategoryTheory.Sheaf.ringSheaf R).obj.map (hT.from X.unop).op x :=
+  Stacks.CategoryTheory.Sheaf.sectionsFunctor_map_constElt hT Z x X z
 
 /-- **The solution condition for generalized elements follows from the sectionwise one.**
 
@@ -311,15 +311,15 @@ chart at a time; what can be done is to establish the condition over the *target
 sections are visible, promote it there to the equation `MvPolynomial.eval₂ γ a (Pⱼ) = 0` between
 morphisms of sheaves, and then transport that equation along the inverse image and the structure
 map by `Stacks.Sheaves.ToposPullback.isSolution_sections_postcomp_inverseImageRingHom`. -/
-theorem isSolution_of_forall_sectionsEval_eval₂ :
-    letI := homCommRing hc Z
-    ∀ (γ : Λ →+* (Z ⟶ ringSheaf R)) (a : Fin n → (Z ⟶ ringSheaf R)),
-      (∀ (j : Fin n) (X : Cᵒᵖ) (z : (sectionsFunctor J X).obj Z),
-          sectionsEvalRingHom X z (MvPolynomial.eval₂ γ a (P j)) = 0) →
-        MvPolynomial.IsSolution P γ a := by
-  let := homCommRing hc Z
-  exact fun γ a h => (MvPolynomial.isSolution_iff_forall_eval₂ P γ a).2 fun j =>
-    (hom_eq_zero_iff_forall_sectionsEval _).2 (h j)
+theorem _root_.Stacks.CategoryTheory.Sheaf.isSolution_of_forall_sectionsEval_eval₂ :
+    letI := Stacks.CategoryTheory.Sheaf.homCommRing hc Z
+    ∀ (γ : Λ →+* (Z ⟶ Stacks.CategoryTheory.Sheaf.ringSheaf R)) (a : Fin n → (Z ⟶ Stacks.CategoryTheory.Sheaf.ringSheaf R)),
+      (∀ (j : Fin n) (X : Cᵒᵖ) (z : (Stacks.CategoryTheory.Sheaf.sectionsFunctor J X).obj Z),
+          Stacks.CategoryTheory.Sheaf.sectionsEvalRingHom X z (MvPolynomial.eval₂ γ a (P j)) = 0) →
+        Stacks.MvPolynomial.IsSolution P γ a := by
+  let := Stacks.CategoryTheory.Sheaf.homCommRing hc Z
+  exact fun γ a h => (Stacks.MvPolynomial.isSolution_iff_forall_eval₂ P γ a).2 fun j =>
+    (Stacks.CategoryTheory.Sheaf.hom_eq_zero_iff_forall_sectionsEval _).2 (h j)
 
 /-- **Polynomial evaluation of generalized elements commutes with evaluation on a section.**
 
@@ -328,17 +328,17 @@ This is the computation that identifies the two sides of
 read through this, is exactly the chartwise solution condition, so the condition on generalized
 elements and the sectionwise condition are equivalent — the converse implication being
 `CategoryTheory.Sheaf.isSolution_sectionsEvalRingHom`. -/
-lemma sectionsEvalRingHom_eval₂ (X : Cᵒᵖ) (z : (sectionsFunctor J X).obj Z)
+lemma _root_.Stacks.CategoryTheory.Sheaf.sectionsEvalRingHom_eval₂ (X : Cᵒᵖ) (z : (Stacks.CategoryTheory.Sheaf.sectionsFunctor J X).obj Z)
     (p : MvPolynomial (Fin n) Λ) :
-    letI := homCommRing hc Z
-    letI := ringSectionsCommRing hc X
-    ∀ (γ : Λ →+* (Z ⟶ ringSheaf R)) (a : Fin n → (Z ⟶ ringSheaf R)),
-      sectionsEvalRingHom X z (MvPolynomial.eval₂ γ a p) =
-        MvPolynomial.eval₂ ((sectionsEvalRingHom X z).comp γ)
-          (fun i => sectionsEvalRingHom X z (a i)) p := by
-  let := homCommRing hc Z
-  let := ringSectionsCommRing hc X
-  exact fun γ a => MvPolynomial.eval₂_comp_left (sectionsEvalRingHom X z) γ a p
+    letI := Stacks.CategoryTheory.Sheaf.homCommRing hc Z
+    letI := Stacks.CategoryTheory.Sheaf.ringSectionsCommRing hc X
+    ∀ (γ : Λ →+* (Z ⟶ Stacks.CategoryTheory.Sheaf.ringSheaf R)) (a : Fin n → (Z ⟶ Stacks.CategoryTheory.Sheaf.ringSheaf R)),
+      Stacks.CategoryTheory.Sheaf.sectionsEvalRingHom X z (MvPolynomial.eval₂ γ a p) =
+        MvPolynomial.eval₂ ((Stacks.CategoryTheory.Sheaf.sectionsEvalRingHom X z).comp γ)
+          (fun i => Stacks.CategoryTheory.Sheaf.sectionsEvalRingHom X z (a i)) p := by
+  let := Stacks.CategoryTheory.Sheaf.homCommRing hc Z
+  let := Stacks.CategoryTheory.Sheaf.ringSectionsCommRing hc X
+  exact fun γ a => MvPolynomial.eval₂_comp_left (Stacks.CategoryTheory.Sheaf.sectionsEvalRingHom X z) γ a p
 
 end Morphisms
 
@@ -351,31 +351,31 @@ variable {R' : Sheaf J RingCat.{w}} (m : R ⟶ R')
 /-- Postcomposition with a morphism of sheaves of rings, as a ring homomorphism of generalized
 elements.  This is `CategoryTheory.Sheaf.ringObjMap` at `Q = coyoneda.obj (op Z)`, whose two
 transported ring structures are `CategoryTheory.Sheaf.homRing` on the nose. -/
-def postcompRingHomOfSheaf (T : Sheaf J (Type w)) : (T ⟶ ringSheaf R) →+* (T ⟶ ringSheaf R') :=
-  ringObjMap m (coyoneda.obj (op T))
+def _root_.Stacks.CategoryTheory.Sheaf.postcompRingHomOfSheaf (T : Sheaf J (Type w)) : (T ⟶ Stacks.CategoryTheory.Sheaf.ringSheaf R) →+* (T ⟶ Stacks.CategoryTheory.Sheaf.ringSheaf R') :=
+  Stacks.CategoryTheory.Sheaf.ringObjMap m (coyoneda.obj (op T))
 
 /-- `CategoryTheory.Sheaf.postcompRingHomOfSheaf m T` sends a generalized element `x` to its
 composite with the morphism of underlying sheaves of sets of `m`. -/
 @[simp]
-lemma postcompRingHomOfSheaf_apply (T : Sheaf J (Type w)) (x : T ⟶ ringSheaf R) :
-    postcompRingHomOfSheaf m T x = x ≫ (sheafCompose J (forget RingCat.{w})).map m := rfl
+lemma _root_.Stacks.CategoryTheory.Sheaf.postcompRingHomOfSheaf_apply (T : Sheaf J (Type w)) (x : T ⟶ Stacks.CategoryTheory.Sheaf.ringSheaf R) :
+    Stacks.CategoryTheory.Sheaf.postcompRingHomOfSheaf m T x = x ≫ (sheafCompose J (forget RingCat.{w})).map m := rfl
 
 /-- **A polynomial system solved by generalized elements of `R` is solved by their images in
 `R'`.**  The structure map of a morphism of ringed topoi is such an `m`, which is how the
 solution condition crosses from the inverse-image sheaf of rings to the structure sheaf of the
 source. -/
-theorem isSolution_postcompRingHom
-    (hc' : ∀ (X : Cᵒᵖ) (x y : (sectionsFunctor J X).obj (ringSheaf R')), x * y = y * x)
+theorem _root_.Stacks.CategoryTheory.Sheaf.isSolution_postcompRingHom
+    (hc' : ∀ (X : Cᵒᵖ) (x y : (Stacks.CategoryTheory.Sheaf.sectionsFunctor J X).obj (Stacks.CategoryTheory.Sheaf.ringSheaf R')), x * y = y * x)
     (T : Sheaf J (Type w)) :
-    letI := homCommRing hc T
-    letI := homCommRing hc' T
-    ∀ (γ : Λ →+* (T ⟶ ringSheaf R)) {a : Fin n → (T ⟶ ringSheaf R)},
-      MvPolynomial.IsSolution P γ a →
-        MvPolynomial.IsSolution P ((postcompRingHomOfSheaf m T).comp γ)
+    letI := Stacks.CategoryTheory.Sheaf.homCommRing hc T
+    letI := Stacks.CategoryTheory.Sheaf.homCommRing hc' T
+    ∀ (γ : Λ →+* (T ⟶ Stacks.CategoryTheory.Sheaf.ringSheaf R)) {a : Fin n → (T ⟶ Stacks.CategoryTheory.Sheaf.ringSheaf R)},
+      Stacks.MvPolynomial.IsSolution P γ a →
+        Stacks.MvPolynomial.IsSolution P ((Stacks.CategoryTheory.Sheaf.postcompRingHomOfSheaf m T).comp γ)
           (fun i => a i ≫ (sheafCompose J (forget RingCat.{w})).map m) := by
-  let := homCommRing hc T
-  let := homCommRing hc' T
-  exact fun γ _ ha => MvPolynomial.isSolution_comp γ (postcompRingHomOfSheaf m T) ha
+  let := Stacks.CategoryTheory.Sheaf.homCommRing hc T
+  let := Stacks.CategoryTheory.Sheaf.homCommRing hc' T
+  exact fun γ _ ha => Stacks.MvPolynomial.isSolution_comp γ (Stacks.CategoryTheory.Sheaf.postcompRingHomOfSheaf m T) ha
 
 end Postcomposition
 
@@ -385,7 +385,7 @@ end CategoryTheory.Sheaf
 
 namespace Stacks.Sheaves.ToposPullback
 
-open CategoryTheory Limits Sheaf Functor Opposite
+open _root_.CategoryTheory Limits Sheaf Functor Opposite
 
 universe ww ww' vv uu vv' uu'
 
@@ -394,7 +394,7 @@ variable {C : Type uu} [Category.{vv} C] {D : Type uu'} [Category.{vv'} D]
   [J.HasSheafCompose (forget RingCat.{ww})] [K.HasSheafCompose (forget RingCat.{ww'})]
   (Φ : Sheaf K (Type ww') ⥤ Sheaf J (Type ww)) [PreservesFiniteProducts Φ]
   {R : Sheaf K RingCat.{ww'}} {Z : Sheaf K (Type ww')} {W : Sheaf J (Type ww)}
-  (hc : ∀ (Y : Dᵒᵖ) (x y : (sectionsFunctor K Y).obj (Sheaf.ringSheaf R)), x * y = y * x)
+  (hc : ∀ (Y : Dᵒᵖ) (x y : (CategoryTheory.Sheaf.sectionsFunctor K Y).obj (CategoryTheory.Sheaf.ringSheaf R)), x * y = y * x)
   {Λ : Type*} [CommRing Λ] {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Λ}
 
 /-- **A polynomial system solved by generalized elements is solved by their inverse images.**
@@ -408,14 +408,14 @@ The inverse image of generalized elements is a ring homomorphism
 (`Stacks.Sheaves.ToposPullback.inverseImageRingEltRingHom`), which is exactly what a polynomial
 — as opposed to linear — condition needs. -/
 theorem isSolution_inverseImageRingHom (c : W ⟶ Φ.obj Z) :
-    letI := homCommRing hc Z
-    letI := homCommRing (pullback_sections_mul_comm J Φ hc) W
-    ∀ (γ : Λ →+* (Z ⟶ Sheaf.ringSheaf R)) {a : Fin n → (Z ⟶ Sheaf.ringSheaf R)},
+    letI := CategoryTheory.Sheaf.homCommRing hc Z
+    letI := CategoryTheory.Sheaf.homCommRing (pullback_sections_mul_comm J Φ hc) W
+    ∀ (γ : Λ →+* (Z ⟶ CategoryTheory.Sheaf.ringSheaf R)) {a : Fin n → (Z ⟶ CategoryTheory.Sheaf.ringSheaf R)},
       MvPolynomial.IsSolution P γ a →
         MvPolynomial.IsSolution P ((inverseImageRingEltRingHom J Φ c).comp γ)
           (fun i => c ≫ Φ.map (a i)) := by
-  let := homCommRing hc Z
-  let := homCommRing (pullback_sections_mul_comm J Φ hc) W
+  let := CategoryTheory.Sheaf.homCommRing hc Z
+  let := CategoryTheory.Sheaf.homCommRing (pullback_sections_mul_comm J Φ hc) W
   exact fun γ _ ha => MvPolynomial.isSolution_comp γ (inverseImageRingEltRingHom J Φ c) ha
 
 /-- **The form step (3) of the proof of [Stacks Project, Tag 04I6] consumes.**
@@ -430,19 +430,19 @@ such as `AlgebraicGeometry.SolutionPresentation.homOfIsSolution` asks for: the s
 over each chart, for a sheaf — an inverse image along an abstract left adjoint — whose sections
 admit no description. -/
 theorem isSolution_sections_inverseImageRingHom (c : W ⟶ Φ.obj Z) (X : Cᵒᵖ)
-    (z : (sectionsFunctor J X).obj W) :
-    letI := homCommRing hc Z
-    letI := ringSectionsCommRing (pullback_sections_mul_comm J Φ hc) X
-    ∀ (γ : Λ →+* (Z ⟶ Sheaf.ringSheaf R)) {a : Fin n → (Z ⟶ Sheaf.ringSheaf R)},
+    (z : (CategoryTheory.Sheaf.sectionsFunctor J X).obj W) :
+    letI := CategoryTheory.Sheaf.homCommRing hc Z
+    letI := CategoryTheory.Sheaf.ringSectionsCommRing (pullback_sections_mul_comm J Φ hc) X
+    ∀ (γ : Λ →+* (Z ⟶ CategoryTheory.Sheaf.ringSheaf R)) {a : Fin n → (Z ⟶ CategoryTheory.Sheaf.ringSheaf R)},
       MvPolynomial.IsSolution P γ a →
         MvPolynomial.IsSolution P
-          (((sectionsEvalRingHom X z).comp (inverseImageRingEltRingHom J Φ c)).comp γ)
+          (((CategoryTheory.Sheaf.sectionsEvalRingHom X z).comp (inverseImageRingEltRingHom J Φ c)).comp γ)
           (fun i => (c ≫ Φ.map (a i)).hom.app X z) := by
-  let := homCommRing hc Z
-  let := homCommRing (pullback_sections_mul_comm J Φ hc) W
-  let := ringSectionsCommRing (pullback_sections_mul_comm J Φ hc) X
+  let := CategoryTheory.Sheaf.homCommRing hc Z
+  let := CategoryTheory.Sheaf.homCommRing (pullback_sections_mul_comm J Φ hc) W
+  let := CategoryTheory.Sheaf.ringSectionsCommRing (pullback_sections_mul_comm J Φ hc) X
   exact fun γ _ ha => MvPolynomial.isSolution_comp γ
-    ((sectionsEvalRingHom X z).comp (inverseImageRingEltRingHom J Φ c)) ha
+    ((CategoryTheory.Sheaf.sectionsEvalRingHom X z).comp (inverseImageRingEltRingHom J Φ c)) ha
 
 /-- **The transport of equations needed by step (3) of the proof of
 [Stacks Project, Tag 04I6], in full.**
@@ -461,24 +461,24 @@ established as an identity of morphisms of sheaves and only then evaluated on se
 the form `AlgebraicGeometry.SolutionPresentation.homOfIsSolution` asks for. -/
 theorem isSolution_sections_postcomp_inverseImageRingHom (c : W ⟶ Φ.obj Z)
     {O : Sheaf J RingCat.{ww}} (m : pullbackRingSheaf J Φ R ⟶ O)
-    (hcO : ∀ (X : Cᵒᵖ) (x y : (sectionsFunctor J X).obj (Sheaf.ringSheaf O)), x * y = y * x)
-    (X : Cᵒᵖ) (z : (sectionsFunctor J X).obj W) :
-    letI := homCommRing hc Z
-    letI := ringSectionsCommRing hcO X
-    ∀ (γ : Λ →+* (Z ⟶ Sheaf.ringSheaf R)) {a : Fin n → (Z ⟶ Sheaf.ringSheaf R)},
+    (hcO : ∀ (X : Cᵒᵖ) (x y : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.ringSheaf O)), x * y = y * x)
+    (X : Cᵒᵖ) (z : (CategoryTheory.Sheaf.sectionsFunctor J X).obj W) :
+    letI := CategoryTheory.Sheaf.homCommRing hc Z
+    letI := CategoryTheory.Sheaf.ringSectionsCommRing hcO X
+    ∀ (γ : Λ →+* (Z ⟶ CategoryTheory.Sheaf.ringSheaf R)) {a : Fin n → (Z ⟶ CategoryTheory.Sheaf.ringSheaf R)},
       MvPolynomial.IsSolution P γ a →
         MvPolynomial.IsSolution P
-          (((sectionsEvalRingHom X z).comp
-            ((postcompRingHomOfSheaf m W).comp (inverseImageRingEltRingHom J Φ c))).comp γ)
+          (((CategoryTheory.Sheaf.sectionsEvalRingHom X z).comp
+            ((CategoryTheory.Sheaf.postcompRingHomOfSheaf m W).comp (inverseImageRingEltRingHom J Φ c))).comp γ)
           (fun i => ((c ≫ Φ.map (a i)) ≫
             (sheafCompose J (forget RingCat.{ww})).map m).hom.app X z) := by
-  let := homCommRing hc Z
-  let := homCommRing (pullback_sections_mul_comm J Φ hc) W
-  let := homCommRing hcO W
-  let := ringSectionsCommRing hcO X
+  let := CategoryTheory.Sheaf.homCommRing hc Z
+  let := CategoryTheory.Sheaf.homCommRing (pullback_sections_mul_comm J Φ hc) W
+  let := CategoryTheory.Sheaf.homCommRing hcO W
+  let := CategoryTheory.Sheaf.ringSectionsCommRing hcO X
   exact fun γ _ ha => MvPolynomial.isSolution_comp γ
-    ((sectionsEvalRingHom X z).comp
-      ((postcompRingHomOfSheaf m W).comp (inverseImageRingEltRingHom J Φ c))) ha
+    ((CategoryTheory.Sheaf.sectionsEvalRingHom X z).comp
+      ((CategoryTheory.Sheaf.postcompRingHomOfSheaf m W).comp (inverseImageRingEltRingHom J Φ c))) ha
 
 end Stacks.Sheaves.ToposPullback
 

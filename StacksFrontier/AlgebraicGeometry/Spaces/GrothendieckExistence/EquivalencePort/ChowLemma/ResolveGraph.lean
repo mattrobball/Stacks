@@ -6,9 +6,12 @@ public import StacksFrontier.AlgebraicGeometry.C1573Port.SectionsToProjectiveSpa
 public import StacksFrontier.AlgebraicGeometry.ProjGlobalSectionsAppTop.Consumers
 public import StacksFrontier.AlgebraicGeometry.Spaces.SpaceRationalFunctionChart
 
+namespace Stacks
 namespace Ideal.C1573
+open scoped _root_.Ideal
 end Ideal.C1573
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -28,18 +31,18 @@ defined by sections on a dense open `U' ⊆ D`, and the blowup of `X` in its cen
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace AlgebraicGeometry _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Space
 
-open _root_.AlgebraicGeometry.C1573 _root_.AlgebraicGeometry.Space.C1573
-  _root_.CategoryTheory.Limits.C1573
+open _root_.Stacks.AlgebraicGeometry.C1573 _root_.Stacks.AlgebraicGeometry.Space.C1573
+  _root_.Stacks.CategoryTheory.Limits.C1573
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- The image of a family generating the unit ideal under a ring map generates the unit ideal. -/
-theorem _root_.Ideal.C1573.span_range_comp_eq_top {R R' : Type*} [CommRing R] [CommRing R']
+theorem _root_.Stacks.Ideal.C1573.span_range_comp_eq_top {R R' : Type*} [CommRing R] [CommRing R']
     (f : R →+* R') {ι : Type*} (a : ι → R) (h : Ideal.span (Set.range a) = ⊤) :
     Ideal.span (Set.range fun i => f (a i)) = ⊤ := by
   rw [show (Set.range fun i => f (a i)) = f '' Set.range a from (Set.range_comp f a),
@@ -67,7 +70,7 @@ theorem C1573.exists_isBlowupAlong_resolution (X : AlgebraicSpaces B S hS)
     [_root_.AlgebraicGeometry.IsClosedImmersion i]
     (hi : i ≫ pullback.fst _ _ = B.inclusion.map Z₂.hom)
     (cS : (BigFppfOver.toScheme B S hS).obj TV ⟶
-      pullback (B.inclusion.map V.hom) (B.inclusion.map Z₂.hom))
+      Limits.pullback (B.inclusion.map V.hom) (B.inclusion.map Z₂.hom))
     [_root_.AlgebraicGeometry.IsClosedImmersion cS]
     (hc1 : cS ≫ pullback.fst _ _ = (BigFppfOver.toScheme B S hS).map tV)
     (hc2 : cS ≫ pullback.snd _ _ = (BigFppfOver.toScheme B S hS).map (pT ≫ o)) :
@@ -132,8 +135,8 @@ theorem C1573.exists_isBlowupAlong_resolution (X : AlgebraicSpaces B S hS)
     NoetherianSpace.isCompact _
   have hU' : _root_.IsQuasiSeparated (U₀ : Set ((BigFppfOver.toScheme B S hS).obj V)) :=
     fun _ _ _ _ _ _ _ _ => NoetherianSpace.isCompact _
-  set L : pullback (B.inclusion.map V.hom) (B.inclusion.map Z₂.hom) ⟶
-      pullback (terminal.from ((BigFppfOver.toScheme B S hS).obj V))
+  set L : Limits.pullback (B.inclusion.map V.hom) (B.inclusion.map Z₂.hom) ⟶
+      Limits.pullback (terminal.from ((BigFppfOver.toScheme B S hS).obj V))
         (terminal.from (projectiveSpaceAtUniverse.{u} m)) :=
     pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ e₂) (terminal.hom_ext _ _) with hL
   have : _root_.AlgebraicGeometry.IsClosedImmersion L :=
@@ -179,3 +182,4 @@ theorem C1573.exists_isBlowupAlong_resolution (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

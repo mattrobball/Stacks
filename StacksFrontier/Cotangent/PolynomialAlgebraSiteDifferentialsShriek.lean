@@ -145,17 +145,17 @@ lemma quasiIso_extendScalars_of_projective_sections
       (ComplexShape.up ℤ)).map f) := by
   have := hle
   have := hf
-  rw [_root_.PresheafOfModules.quasiIso_iff_evaluation]
+  rw [PresheafOfModules.quasiIso_iff_evaluation]
   intro V
   let EV := _root_.PresheafOfModules.evaluation.{u}
     (O ⋙ forget₂ CommRingCat.{u} RingCat.{u}) V
   have hfV : QuasiIso ((EV.mapHomologicalComplex (ComplexShape.up ℤ)).map f) :=
-    (_root_.PresheafOfModules.quasiIso_iff_evaluation f).1 inferInstance V
+    (PresheafOfModules.quasiIso_iff_evaluation f).1 inferInstance V
   have hsrc : CochainComplex.IsKProjective
       ((EV.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) :=
     isKProjective_mapHC EV K fun i => by
       have := hK i
-      exact _root_.PresheafOfModules.categoricalProjective_obj (K.X i) V
+      exact PresheafOfModules.categoricalProjective_obj (K.X i) V
   have htgt : CochainComplex.IsKProjective
       ((EV.mapHomologicalComplex (ComplexShape.up ℤ)).obj
         ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj F)) :=
@@ -191,14 +191,14 @@ identifies the sections of Mathlib's `relativeDifferentials'`, formed for the al
 `(algebraMap A P).toAlgebra` that a ring map induces, with `Ω[P⁄A]` for the algebra structure
 instance resolution finds: the two structures have the same `algebraMap`, hence are equal by
 `Algebra.algebra_ext`, and the comparison is then the identity. -/
-def congrAlgebraIso (i₁ i₂ : Algebra A P) (h : i₁ = i₂) :
+def _root_.Stacks.KaehlerDifferential.congrAlgebraIso (i₁ i₂ : Algebra A P) (h : i₁ = i₂) :
     (letI := i₁; ModuleCat.of P (KaehlerDifferential A P)) ≅
       (letI := i₂; ModuleCat.of P (KaehlerDifferential A P)) := by
   subst h; exact Iso.refl _
 
 /-- The comparison of `KaehlerDifferential.congrAlgebraIso` matches the universal derivations. -/
-lemma congrAlgebraIso_hom_D (i₁ i₂ : Algebra A P) (h : i₁ = i₂) (b : P) :
-    (congrAlgebraIso i₁ i₂ h).hom (letI := i₁; KaehlerDifferential.D A P b) =
+lemma _root_.Stacks.KaehlerDifferential.congrAlgebraIso_hom_D (i₁ i₂ : Algebra A P) (h : i₁ = i₂) (b : P) :
+    (Stacks.KaehlerDifferential.congrAlgebraIso i₁ i₂ h).hom (letI := i₁; KaehlerDifferential.D A P b) =
       (letI := i₂; KaehlerDifferential.D A P b) := by
   subst h; rfl
 
@@ -213,56 +213,56 @@ variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A) (κ : Cardinal.{u})
 /-- **The tautological presheaf of commutative rings `𝒪` on the small model of `C_{B/A}`.** It is
 `CommAlgCat.smallPolynomialStructurePresheaf` before the forgetful functor to `RingCat`, which is
 the shape Mathlib's presheaf of relative differentials is stated for. -/
-abbrev smallPolynomialStructureCommPresheaf :
-    (smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ CommRingCat.{u} :=
-  smallSiteToOver A B κ ⋙ Over.forget B ⋙ forget₂ (CommAlgCat.{u} A) CommRingCat.{u}
+abbrev _root_.Stacks.CommAlgCat.smallPolynomialStructureCommPresheaf :
+    (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ CommRingCat.{u} :=
+  Stacks.CommAlgCat.smallSiteToOver A B κ ⋙ Over.forget B ⋙ forget₂ (CommAlgCat.{u} A) CommRingCat.{u}
 
 /-- The structure presheaf of rings of the small model is the one above, read in `RingCat`. -/
-lemma smallPolynomialStructureCommPresheaf_comp :
-    smallPolynomialStructureCommPresheaf A B κ ⋙ forget₂ CommRingCat.{u} RingCat.{u} =
-      smallPolynomialStructurePresheaf A B κ :=
+lemma _root_.Stacks.CommAlgCat.smallPolynomialStructureCommPresheaf_comp :
+    Stacks.CommAlgCat.smallPolynomialStructureCommPresheaf A B κ ⋙ forget₂ CommRingCat.{u} RingCat.{u} =
+      Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ :=
   rfl
 
 /-- **The constant presheaf of commutative rings `A̲` on the small model of `C_{B/A}`.** -/
-abbrev smallPolynomialBaseCommPresheaf :
-    (smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ CommRingCat.{u} :=
-  (Functor.const (smallBoundedPolynomialSite A B κ)ᵒᵖ).obj (CommRingCat.of A)
+abbrev _root_.Stacks.CommAlgCat.smallPolynomialBaseCommPresheaf :
+    (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ CommRingCat.{u} :=
+  (Functor.const (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ).obj (CommRingCat.of A)
 
 /-- **The map of presheaves of commutative rings `A̲ ⟶ 𝒪`**, given by the `A`-algebra structures
 of the objects of the site. -/
-def smallPolynomialBaseHom :
-    smallPolynomialBaseCommPresheaf A B κ ⟶ smallPolynomialStructureCommPresheaf A B κ where
-  app V := CommRingCat.ofHom (algebraMap A (((smallSiteToOver A B κ).obj V).left : Type u))
+def _root_.Stacks.CommAlgCat.smallPolynomialBaseHom :
+    Stacks.CommAlgCat.smallPolynomialBaseCommPresheaf A B κ ⟶ Stacks.CommAlgCat.smallPolynomialStructureCommPresheaf A B κ where
+  app V := CommRingCat.ofHom (algebraMap A (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj V).left : Type u))
   naturality V W f := by
     refine CommRingCat.hom_ext (RingHom.ext fun a => ?_)
-    exact (((smallSiteToOver A B κ).map f).left.hom.commutes a).symm
+    exact (((Stacks.CommAlgCat.smallSiteToOver A B κ).map f).left.hom.commutes a).symm
 
 /-- **The constant presheaf of commutative rings `B̲` on the small model of `C_{B/A}`.** -/
-abbrev smallPolynomialConstantCommPresheaf :
-    (smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ CommRingCat.{u} :=
-  (Functor.const (smallBoundedPolynomialSite A B κ)ᵒᵖ).obj (CommRingCat.of (B : Type u))
+abbrev _root_.Stacks.CommAlgCat.smallPolynomialConstantCommPresheaf :
+    (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ CommRingCat.{u} :=
+  (Functor.const (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ).obj (CommRingCat.of (B : Type u))
 
 /-- The constant presheaf of rings of the small model is the one above, read in `RingCat`. -/
-lemma smallPolynomialConstantCommPresheaf_comp :
-    smallPolynomialConstantCommPresheaf A B κ ⋙ forget₂ CommRingCat.{u} RingCat.{u} =
-      smallPolynomialConstantPresheaf A B κ :=
+lemma _root_.Stacks.CommAlgCat.smallPolynomialConstantCommPresheaf_comp :
+    Stacks.CommAlgCat.smallPolynomialConstantCommPresheaf A B κ ⋙ forget₂ CommRingCat.{u} RingCat.{u} =
+      Stacks.CommAlgCat.smallPolynomialConstantPresheaf A B κ :=
   rfl
 
 /-- **The augmentation `𝒪 ⟶ B̲` as a map of presheaves of commutative rings.** -/
-def smallPolynomialAugmentationComm :
-    smallPolynomialStructureCommPresheaf A B κ ⟶ smallPolynomialConstantCommPresheaf A B κ where
-  app V := (forget₂ (CommAlgCat.{u} A) CommRingCat.{u}).map ((smallSiteToOver A B κ).obj V).hom
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationComm :
+    Stacks.CommAlgCat.smallPolynomialStructureCommPresheaf A B κ ⟶ Stacks.CommAlgCat.smallPolynomialConstantCommPresheaf A B κ where
+  app V := (forget₂ (CommAlgCat.{u} A) CommRingCat.{u}).map ((Stacks.CommAlgCat.smallSiteToOver A B κ).obj V).hom
   naturality V W f := by
     have hw := congrArg
-      (fun g : ((smallSiteToOver A B κ).obj V).left ⟶ B =>
+      (fun g : ((Stacks.CommAlgCat.smallSiteToOver A B κ).obj V).left ⟶ B =>
         (forget₂ (CommAlgCat.{u} A) CommRingCat.{u}).map g)
-      (Over.w ((smallSiteToOver A B κ).map f))
+      (Over.w ((Stacks.CommAlgCat.smallSiteToOver A B κ).map f))
     exact hw.trans (Category.comp_id _).symm
 
 /-- The augmentation of presheaves of commutative rings is the `RingCat`-valued one, on the nose. -/
-lemma toRingCat_smallPolynomialAugmentationComm :
-    Stacks.PullbackModel.toRingCat (smallPolynomialAugmentationComm A B κ) =
-      smallPolynomialAugmentation A B κ :=
+lemma _root_.Stacks.CommAlgCat.toRingCat_smallPolynomialAugmentationComm :
+    Stacks.PullbackModel.toRingCat (Stacks.CommAlgCat.smallPolynomialAugmentationComm A B κ) =
+      Stacks.CommAlgCat.smallPolynomialAugmentation A B κ :=
   rfl
 
 /-! ### `Ω_{𝒪/A}` on the small model -/
@@ -278,114 +278,114 @@ This is the `Type u` model of the sheaf `CommAlgCat.polynomialRelativeDifferenti
 is formed at a coefficient universe at least `u + 1`; the relation between the two is the same as
 between `CommAlgCat.smallPolynomialCotangentModulePresheaf` and
 `CommAlgCat.polynomialRelativeDifferentialsBaseChange`. -/
-def smallPolynomialDifferentials :
-    PresheafOfModules.{u} (smallPolynomialStructurePresheaf A B κ) :=
+def _root_.Stacks.CommAlgCat.smallPolynomialDifferentials :
+    PresheafOfModules.{u} (Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ) :=
   PresheafOfModulesOfCommRing.DifferentialsConstruction.relativeDifferentials'
-    (smallPolynomialBaseHom A B κ)
+    (Stacks.CommAlgCat.smallPolynomialBaseHom A B κ)
 
 /-- The algebra structure induced by the structure map of an `A`-algebra is the one instance
 resolution finds: both have `algebraMap a = algebraMap a`. -/
-lemma algebraMap_toAlgebra_eq (P : CommAlgCat.{u} A) :
+lemma _root_.Stacks.CommAlgCat.algebraMap_toAlgebra_eq (P : CommAlgCat.{u} A) :
     (CommRingCat.ofHom (algebraMap A (P : Type u))).hom.toAlgebra =
       (inferInstance : Algebra A (P : Type u)) :=
   Algebra.algebra_ext _ _ fun _ => rfl
 
 /-- **The sections of `Ω_{𝒪/A}` over `(P, α)` are `Ω[P⁄A]`**, by the comparison of the two
 `A`-algebra structures on `P`. -/
-def kaehlerDifferentialSectionsIso (P : CommAlgCat.{u} A) :
+def _root_.Stacks.CommAlgCat.kaehlerDifferentialSectionsIso (P : CommAlgCat.{u} A) :
     CommRingCat.KaehlerDifferential (CommRingCat.ofHom (algebraMap A (P : Type u))) ≅
       ModuleCat.of (P : Type u) (KaehlerDifferential A (P : Type u)) :=
-  KaehlerDifferential.congrAlgebraIso _ _ (algebraMap_toAlgebra_eq A P)
+  Stacks.KaehlerDifferential.congrAlgebraIso _ _ (Stacks.CommAlgCat.algebraMap_toAlgebra_eq A P)
 
 /-- The identification of the sections of `Ω_{𝒪/A}` matches the universal derivations. -/
-lemma kaehlerDifferentialSectionsIso_hom_d (P : CommAlgCat.{u} A) (b : (P : Type u)) :
-    (kaehlerDifferentialSectionsIso A P).hom (CommRingCat.KaehlerDifferential.d b) =
+lemma _root_.Stacks.CommAlgCat.kaehlerDifferentialSectionsIso_hom_d (P : CommAlgCat.{u} A) (b : (P : Type u)) :
+    (Stacks.CommAlgCat.kaehlerDifferentialSectionsIso A P).hom (CommRingCat.KaehlerDifferential.d b) =
       KaehlerDifferential.D A (P : Type u) b :=
-  KaehlerDifferential.congrAlgebraIso_hom_D _ _ (algebraMap_toAlgebra_eq A P) b
+  Stacks.KaehlerDifferential.congrAlgebraIso_hom_D _ _ (Stacks.CommAlgCat.algebraMap_toAlgebra_eq A P) b
 
 /-- **The differentials of each object of the small model of `C_{B/A}` are free over it**: the
 object is a polynomial algebra over `A`, so its differentials are free on the variables. This is
 the `Type u` form of `CommAlgCat.free_kaehlerDifferential_polynomialSite`. -/
-lemma free_smallPolynomialDifferentials_obj
-    (V : (smallBoundedPolynomialSite A B κ)ᵒᵖ) :
-    Module.Free (((smallSiteToOver A B κ).obj V).left : Type u)
-      (KaehlerDifferential A (((smallSiteToOver A B κ).obj V).left : Type u)) :=
-  free_kaehlerDifferential_polynomialSite A B
-    ((smallBoundedPolynomialSiteToPolynomialSite A B κ).obj V.unop)
+lemma _root_.Stacks.CommAlgCat.free_smallPolynomialDifferentials_obj
+    (V : (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ) :
+    Module.Free (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj V).left : Type u)
+      (KaehlerDifferential A (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj V).left : Type u)) :=
+  Stacks.CommAlgCat.free_kaehlerDifferential_polynomialSite A B
+    ((Stacks.CommAlgCat.smallBoundedPolynomialSiteToPolynomialSite A B κ).obj V.unop)
 
 /-- **The sections of `Ω_{𝒪/A}` are projective**, being free. This is the hypothesis under which
 `Stacks.PullbackModel.quasiIso_extendScalars_of_projective_sections` identifies the derived base
 change of `Ω_{𝒪/A}` with the underived one, which is the step `Li^*Ω_{𝒪/A} = i^*Ω_{𝒪/A}` of
 [Stacks, Tag 08PU]. -/
-lemma projective_smallPolynomialDifferentials_obj
-    (V : (smallBoundedPolynomialSite A B κ)ᵒᵖ) :
-    Projective ((smallPolynomialDifferentials A B κ).obj V) := by
-  have := free_smallPolynomialDifferentials_obj A B κ V
+lemma _root_.Stacks.CommAlgCat.projective_smallPolynomialDifferentials_obj
+    (V : (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ) :
+    Projective ((Stacks.CommAlgCat.smallPolynomialDifferentials A B κ).obj V) := by
+  have := Stacks.CommAlgCat.free_smallPolynomialDifferentials_obj A B κ V
   exact Projective.of_iso
-    (kaehlerDifferentialSectionsIso A ((smallSiteToOver A B κ).obj V).left).symm
+    (Stacks.CommAlgCat.kaehlerDifferentialSectionsIso A ((Stacks.CommAlgCat.smallSiteToOver A B κ).obj V).left).symm
     (ModuleCat.projective_of_free
-      (Module.Free.chooseBasis (((smallSiteToOver A B κ).obj V).left : Type u)
-        (KaehlerDifferential A (((smallSiteToOver A B κ).obj V).left : Type u))))
+      (Module.Free.chooseBasis (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj V).left : Type u)
+        (KaehlerDifferential A (((Stacks.CommAlgCat.smallSiteToOver A B κ).obj V).left : Type u))))
 
 /-- The identification of the sections of `Ω_{𝒪/A}`, read in the other direction. -/
-lemma kaehlerDifferentialSectionsIso_inv_D (P : CommAlgCat.{u} A) (b : (P : Type u)) :
-    (kaehlerDifferentialSectionsIso A P).inv (KaehlerDifferential.D A (P : Type u) b) =
+lemma _root_.Stacks.CommAlgCat.kaehlerDifferentialSectionsIso_inv_D (P : CommAlgCat.{u} A) (b : (P : Type u)) :
+    (Stacks.CommAlgCat.kaehlerDifferentialSectionsIso A P).inv (KaehlerDifferential.D A (P : Type u) b) =
       CommRingCat.KaehlerDifferential.d b := by
-  conv_lhs => rw [← kaehlerDifferentialSectionsIso_hom_d A P b]
-  exact ConcreteCategory.congr_hom (kaehlerDifferentialSectionsIso A P).hom_inv_id _
+  conv_lhs => rw [← Stacks.CommAlgCat.kaehlerDifferentialSectionsIso_hom_d A P b]
+  exact ConcreteCategory.congr_hom (Stacks.CommAlgCat.kaehlerDifferentialSectionsIso A P).hom_inv_id _
 
 /-! ### `Ω_{𝒪/A} ⊗_𝒪 B̲ = i^*Ω_{𝒪/A}` -/
 
 /-- `i^*Ω_{𝒪/A}` on the small model, spelled through `CommAlgCat.smallSiteToOver` rather than
 through the unrestricted site. The two spellings are the same functor on the nose; this is the
 one whose restriction maps are `CommAlgCat.overDifferentialsPush` of a morphism of the model. -/
-lemma smallPolynomialCotangentModulePresheaf_eq :
-    smallPolynomialCotangentModulePresheaf A B κ =
-      smallSiteToOver A B κ ⋙ overDifferentialsFunctor :=
+lemma _root_.Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf_eq :
+    Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B κ =
+      Stacks.CommAlgCat.smallSiteToOver A B κ ⋙ Stacks.CommAlgCat.overDifferentialsFunctor :=
   rfl
 
 /-- **The base change of `Ω_{𝒪/A}` along the augmentation has sections `B ⊗_P Ω[P⁄A]`**, which is
 `CommAlgCat.overDifferentials`, the sections of `i^*Ω_{𝒪/A}`. -/
-def extendScalarsDifferentialsObjIso (V : (smallBoundedPolynomialSite A B κ)ᵒᵖ) :
-    ((Stacks.PullbackModel.extendScalars (smallPolynomialAugmentationComm A B κ)).obj
-        (smallPolynomialDifferentials A B κ)).obj V ≅
-      overDifferentials ((smallSiteToOver A B κ).obj V) :=
-  (ModuleCat.extendScalars ((smallPolynomialAugmentationComm A B κ).app V).hom).mapIso
-    (kaehlerDifferentialSectionsIso A ((smallSiteToOver A B κ).obj V).left)
+def _root_.Stacks.CommAlgCat.extendScalarsDifferentialsObjIso (V : (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ) :
+    ((Stacks.PullbackModel.extendScalars (Stacks.CommAlgCat.smallPolynomialAugmentationComm A B κ)).obj
+        (Stacks.CommAlgCat.smallPolynomialDifferentials A B κ)).obj V ≅
+      Stacks.CommAlgCat.overDifferentials ((Stacks.CommAlgCat.smallSiteToOver A B κ).obj V) :=
+  (ModuleCat.extendScalars ((Stacks.CommAlgCat.smallPolynomialAugmentationComm A B κ).app V).hom).mapIso
+    (Stacks.CommAlgCat.kaehlerDifferentialSectionsIso A ((Stacks.CommAlgCat.smallSiteToOver A B κ).obj V).left)
 
 /-- The identification of sections is compatible with the restriction maps, in the form in which
 it is checked: both composites send the pure differential `1 ⊗ d p` to `1 ⊗ d (g p)`. -/
-lemma extendScalarsDifferentialsObjIso_inv_naturality
-    {V W : (smallBoundedPolynomialSite A B κ)ᵒᵖ} (g : V ⟶ W) :
-    (extendScalarsDifferentialsObjIso A B κ V).inv ≫
-        ((Stacks.PullbackModel.extendScalars (smallPolynomialAugmentationComm A B κ)).obj
-            (smallPolynomialDifferentials A B κ)).map g ≫
-          (extendScalarsDifferentialsObjIso A B κ W).hom =
-      overDifferentialsFunctor.map ((smallSiteToOver A B κ).map g) := by
-  refine overDifferentials_hom_ext _ _ fun p => ?_
-  refine Eq.trans ?_ (overDifferentialsPush_mk ((smallSiteToOver A B κ).map g).left
-    (augmentationRingHom_comp ((smallSiteToOver A B κ).map g)) p).symm
+lemma _root_.Stacks.CommAlgCat.extendScalarsDifferentialsObjIso_inv_naturality
+    {V W : (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ} (g : V ⟶ W) :
+    (Stacks.CommAlgCat.extendScalarsDifferentialsObjIso A B κ V).inv ≫
+        ((Stacks.PullbackModel.extendScalars (Stacks.CommAlgCat.smallPolynomialAugmentationComm A B κ)).obj
+            (Stacks.CommAlgCat.smallPolynomialDifferentials A B κ)).map g ≫
+          (Stacks.CommAlgCat.extendScalarsDifferentialsObjIso A B κ W).hom =
+      Stacks.CommAlgCat.overDifferentialsFunctor.map ((Stacks.CommAlgCat.smallSiteToOver A B κ).map g) := by
+  refine Stacks.CommAlgCat.overDifferentials_hom_ext _ _ fun p => ?_
+  refine Eq.trans ?_ (Stacks.CommAlgCat.overDifferentialsPush_mk ((Stacks.CommAlgCat.smallSiteToOver A B κ).map g).left
+    (Stacks.CommAlgCat.augmentationRingHom_comp ((Stacks.CommAlgCat.smallSiteToOver A B κ).map g)) p).symm
   exact congrArg
-    (Stacks.PullbackModel.tmul ((smallPolynomialAugmentationComm A B κ).app W).hom 1)
+    (Stacks.PullbackModel.tmul ((Stacks.CommAlgCat.smallPolynomialAugmentationComm A B κ).app W).hom 1)
     ((congrArg
-        (fun y => (kaehlerDifferentialSectionsIso A
-          ((smallSiteToOver A B κ).obj W).left).hom y)
-        ((congrArg (fun y => (smallPolynomialDifferentials A B κ).map g y)
-            (kaehlerDifferentialSectionsIso_inv_D A
-              ((smallSiteToOver A B κ).obj V).left p)).trans
+        (fun y => (Stacks.CommAlgCat.kaehlerDifferentialSectionsIso A
+          ((Stacks.CommAlgCat.smallSiteToOver A B κ).obj W).left).hom y)
+        ((congrArg (fun y => (Stacks.CommAlgCat.smallPolynomialDifferentials A B κ).map g y)
+            (Stacks.CommAlgCat.kaehlerDifferentialSectionsIso_inv_D A
+              ((Stacks.CommAlgCat.smallSiteToOver A B κ).obj V).left p)).trans
           (PresheafOfModulesOfCommRing.DifferentialsConstruction.relativeDifferentials'_map_d
-            (smallPolynomialBaseHom A B κ) g p))).trans
-      (kaehlerDifferentialSectionsIso_hom_d A ((smallSiteToOver A B κ).obj W).left _))
+            (Stacks.CommAlgCat.smallPolynomialBaseHom A B κ) g p))).trans
+      (Stacks.CommAlgCat.kaehlerDifferentialSectionsIso_hom_d A ((Stacks.CommAlgCat.smallSiteToOver A B κ).obj W).left _))
 
 /-- The identification of sections is natural in the object of the site. -/
-lemma extendScalarsDifferentialsObjIso_naturality
-    {V W : (smallBoundedPolynomialSite A B κ)ᵒᵖ} (g : V ⟶ W) :
-    ((Stacks.PullbackModel.extendScalars (smallPolynomialAugmentationComm A B κ)).obj
-          (smallPolynomialDifferentials A B κ)).map g ≫
-        (extendScalarsDifferentialsObjIso A B κ W).hom =
-      (extendScalarsDifferentialsObjIso A B κ V).hom ≫
-        overDifferentialsFunctor.map ((smallSiteToOver A B κ).map g) :=
-  (Iso.inv_comp_eq _).1 (extendScalarsDifferentialsObjIso_inv_naturality A B κ g)
+lemma _root_.Stacks.CommAlgCat.extendScalarsDifferentialsObjIso_naturality
+    {V W : (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ} (g : V ⟶ W) :
+    ((Stacks.PullbackModel.extendScalars (Stacks.CommAlgCat.smallPolynomialAugmentationComm A B κ)).obj
+          (Stacks.CommAlgCat.smallPolynomialDifferentials A B κ)).map g ≫
+        (Stacks.CommAlgCat.extendScalarsDifferentialsObjIso A B κ W).hom =
+      (Stacks.CommAlgCat.extendScalarsDifferentialsObjIso A B κ V).hom ≫
+        Stacks.CommAlgCat.overDifferentialsFunctor.map ((Stacks.CommAlgCat.smallSiteToOver A B κ).map g) :=
+  (Iso.inv_comp_eq _).1 (Stacks.CommAlgCat.extendScalarsDifferentialsObjIso_inv_naturality A B κ g)
 
 /-- **`Ω_{𝒪/A} ⊗_𝒪 B̲ = i^*Ω_{𝒪/A}` on underlying abelian presheaves.** The base change of
 `Ω_{𝒪/A}` along the augmentation `𝒪 ⟶ B̲` is the sheaf
@@ -393,17 +393,17 @@ lemma extendScalarsDifferentialsObjIso_naturality
 `StacksFrontier/Cotangent/PolynomialAlgebraSiteCotangentComplex.lean`, whose derived lower shriek
 [Stacks, Tag 08PU] computes: both assign to `(P, α)` the module `B ⊗_{P,α} Ω[P⁄A]` and both send
 the pure differential `1 ⊗ d p` to `1 ⊗ d (g p)`. -/
-def extendScalarsDifferentialsIso :
-    (PresheafOfModules.toPresheaf (smallPolynomialConstantPresheaf A B κ)).obj
-        ((Stacks.PullbackModel.extendScalars (smallPolynomialAugmentationComm A B κ)).obj
-          (smallPolynomialDifferentials A B κ)) ≅
-      smallPolynomialCotangentModulePresheaf A B κ ⋙
+def _root_.Stacks.CommAlgCat.extendScalarsDifferentialsIso :
+    (PresheafOfModules.toPresheaf (Stacks.CommAlgCat.smallPolynomialConstantPresheaf A B κ)).obj
+        ((Stacks.PullbackModel.extendScalars (Stacks.CommAlgCat.smallPolynomialAugmentationComm A B κ)).obj
+          (Stacks.CommAlgCat.smallPolynomialDifferentials A B κ)) ≅
+      Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B κ ⋙
         forget₂ (ModuleCat.{u} (B : Type u)) AddCommGrpCat.{u} :=
   NatIso.ofComponents
     (fun V => (forget₂ (ModuleCat.{u} (B : Type u)) AddCommGrpCat.{u}).mapIso
-      (extendScalarsDifferentialsObjIso A B κ V))
+      (Stacks.CommAlgCat.extendScalarsDifferentialsObjIso A B κ V))
     (fun g => congrArg (forget₂ (ModuleCat.{u} (B : Type u)) AddCommGrpCat.{u}).map
-      (extendScalarsDifferentialsObjIso_naturality A B κ g))
+      (Stacks.CommAlgCat.extendScalarsDifferentialsObjIso_naturality A B κ g))
 
 end CommAlgCat
 

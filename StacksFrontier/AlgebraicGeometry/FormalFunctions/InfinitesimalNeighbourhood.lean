@@ -258,7 +258,7 @@ public theorem baseTransition_comp (y : Y) {n m k : ℕ} (h₁ : n ≤ m) (h₂ 
   y is the limit of the H^p(X_n, ℱ_n) -- is NOT asserted here: see the implementation notes \
   for its three inputs and which of them are now available"]
 public abbrev infinitesimalNeighbourhood (f : X ⟶ Y) (y : Y) (n : ℕ) : Scheme.{u} :=
-  pullback f (infinitesimalBase y n)
+  Limits.pullback f (infinitesimalBase y n)
 
 /-- The projection `i_n : X_n ⟶ X`. -/
 public abbrev infinitesimalι (f : X ⟶ Y) (y : Y) (n : ℕ) :
@@ -290,9 +290,9 @@ public instance isQuasicoherent_infinitesimalModule (f : X ⟶ Y) (F : X.Modules
 /-- `ℱ_n` is coherent when `ℱ` is and `Y` is locally Noetherian, by [Stacks, Tag 0EBF] applied
 to the locally Noetherian scheme `X_n`. -/
 public instance isCoherent_infinitesimalModule (f : X ⟶ Y) [IsLocallyNoetherian Y]
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent] (y : Y) (n : ℕ) :
-    (infinitesimalModule f F y n).IsCoherent :=
-  isCoherent_pullback _ F
+    [LocallyOfFiniteType f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (y : Y) (n : ℕ) :
+    (Root.SheafOfModules.IsCoherent (infinitesimalModule f F y n)) :=
+  AlgebraicGeometry.isCoherent_pullback _ F
 
 /-! ### The transition morphisms -/
 
@@ -342,7 +342,7 @@ public theorem infinitesimalTransition_comp (f : X ⟶ Y) (y : Y) {n m k : ℕ} 
 of `f` along `g`, given any comparison map `t` into that pullback. -/
 private theorem isPullback_of_lift_pullback {B B' P : Scheme.{u}} (f : X ⟶ Y) (g : B ⟶ Y)
     (b : B' ⟶ B) (i : P ⟶ X) (s : P ⟶ B') (hP : IsPullback i s f (b ≫ g))
-    (t : P ⟶ pullback f g) (ht₁ : t ≫ pullback.fst f g = i) (ht₂ : t ≫ pullback.snd f g = s ≫ b) :
+    (t : P ⟶ Limits.pullback f g) (ht₁ : t ≫ pullback.fst f g = i) (ht₂ : t ≫ pullback.snd f g = s ≫ b) :
     IsPullback t s (pullback.snd f g) b :=
   IsPullback.of_right (by rwa [ht₁]) ht₂ (IsPullback.of_hasPullback f g)
 

@@ -98,14 +98,14 @@ one and this is
 public theorem isCoherent_rightDerived_opens_of_structureSheaf {A : CommRingCat.{u}}
     [IsNoetherianRing A] (W : (Spec A).Opens) (n : ℕ)
     (hO : ∀ p : ℕ, p < n →
-      (((Scheme.Modules.pushforward W.ι).rightDerived p).obj
-        (SheafOfModules.unit W.toScheme.ringCatSheaf)).IsCoherent)
-    (F : W.toScheme.Modules) (hF : Scheme.Modules.IsFiniteLocallyFree F) :
+      (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward W.ι).rightDerived p).obj
+        (SheafOfModules.unit W.toScheme.ringCatSheaf))))
+    (F : W.toScheme.Modules) (hF : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree F) :
     ∀ p : ℕ, p < n →
-      (((Scheme.Modules.pushforward W.ι).rightDerived p).obj F).IsCoherent := by
+      (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward W.ι).rightDerived p).obj F)) := by
   obtain ⟨I, hI⟩ := (PrimeSpectrum.isClosed_iff_zeroLocus_ideal ((W : Set (Spec A)))ᶜ).mp
     W.isOpen.isClosed_compl
-  obtain rfl : zeroLocusCompl I = W := Opens.ext (compl_eq_comm.mpr hI)
+  obtain rfl : AlgebraicGeometry.zeroLocusCompl I = W := Opens.ext (compl_eq_comm.mpr hI)
   exact isCoherent_rightDerived_zeroLocusCompl_of_structureSheaf I n hO F hF
 
 /-! ### An open immersion into an affine scheme -/
@@ -126,10 +126,10 @@ along its inverse. -/
 public theorem isCoherent_rightDerived_of_isFiniteLocallyFree_affine {W T : Scheme.{u}}
     [IsAffine T] [IsLocallyNoetherian T] (g : W ⟶ T) [IsOpenImmersion g] (n : ℕ)
     (hO : ∀ p : ℕ, p < n →
-      (((Scheme.Modules.pushforward g).rightDerived p).obj
-        (SheafOfModules.unit W.ringCatSheaf)).IsCoherent)
-    (F : W.Modules) (hF : Scheme.Modules.IsFiniteLocallyFree F) :
-    ∀ p : ℕ, p < n → (((Scheme.Modules.pushforward g).rightDerived p).obj F).IsCoherent := by
+      (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward g).rightDerived p).obj
+        (SheafOfModules.unit W.ringCatSheaf))))
+    (F : W.Modules) (hF : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree F) :
+    ∀ p : ℕ, p < n → (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward g).rightDerived p).obj F)) := by
   have hNoeth : IsNoetherianRing Γ(T, (⊤ : T.Opens)) :=
     IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top T⟩
   intro p hp
@@ -147,9 +147,9 @@ public theorem isCoherent_rightDerived_of_isFiniteLocallyFree_affine {W T : Sche
             (Scheme.Hom.isoOpensRange (g ≫ T.isoSpec.hom)).inv).symm ≪≫
           (restrictInvIsoPushforward (Scheme.Hom.isoOpensRange (g ≫ T.isoSpec.hom))).app
             (SheafOfModules.unit W.ringCatSheaf)))
-  · exact Scheme.Modules.IsFiniteLocallyFree.of_iso
+  · exact AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree.of_iso
       ((restrictInvIsoPushforward (Scheme.Hom.isoOpensRange (g ≫ T.isoSpec.hom))).app F)
-      (Scheme.Modules.IsFiniteLocallyFree.restrict
+      (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree.restrict
         (Scheme.Hom.isoOpensRange (g ≫ T.isoSpec.hom)).inv hF)
 
 /-! ### Tag 0BLT -/
@@ -158,8 +158,8 @@ public theorem isCoherent_rightDerived_of_isFiniteLocallyFree_affine {W T : Sche
 coherence at a module. -/
 private theorem isCoherent_rightDerived_iff_rightDerivedPlus {X Y : Scheme.{u}} (f : X ⟶ Y)
     (n : ℕ) (F : X.Modules) :
-    (((Scheme.Modules.pushforward f).rightDerived n).obj F).IsCoherent ↔
-      (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward f).rightDerived n).obj F)) ↔
+      (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F)) :=
   ⟨fun _ => isCoherent_of_iso
       ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward f) n).app F).symm,
    fun _ => isCoherent_of_iso
@@ -183,20 +183,20 @@ Noetherian; its hypothesis on the structure sheaf is the tag's hypothesis restri
 public theorem isCoherent_rightDerived_of_isFiniteLocallyFree {U X : Scheme.{u}}
     [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j] (n : ℕ)
     (hO : ∀ p : ℕ, p < n →
-      (((Scheme.Modules.pushforward j).rightDerived p).obj
-        (SheafOfModules.unit U.ringCatSheaf)).IsCoherent)
-    (F : U.Modules) (hF : Scheme.Modules.IsFiniteLocallyFree F) :
+      (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward j).rightDerived p).obj
+        (SheafOfModules.unit U.ringCatSheaf))))
+    (F : U.Modules) (hF : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree F) :
     ∀ p : ℕ, p < n →
-      (((Scheme.Modules.pushforward j).rightDerived p).obj F).IsCoherent := by
+      (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward j).rightDerived p).obj F)) := by
   have hUN : IsLocallyNoetherian U := isLocallyNoetherian_of_isOpenImmersion j
   have hFclass : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F :=
-    (Scheme.Modules.isFiniteLocallyFree_iff F).mp hF
-  have hFcoh : F.IsCoherent :=
+    (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff F).mp hF
+  have hFcoh : (Root.SheafOfModules.IsCoherent F) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isFiniteLocallyFree _ F
   obtain ⟨_, -⟩ :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F
   intro p hp
-  have key : (((Scheme.Modules.pushforward j).rightDerivedPlus (p : ℤ)).obj F).IsCoherent := by
+  have key : (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward j) (p : ℤ))).obj F)) := by
     refine isCoherent_rightDerivedPlus_of_forall_isAffineOpen j F p (fun V => ?_)
     have hVaff : IsAffine (V : X.Opens).toScheme := V.property
     refine isCoherent_rightDerived_of_isFiniteLocallyFree_affine (j ∣_ (V : X.Opens)) n
@@ -210,7 +210,7 @@ public theorem isCoherent_rightDerived_of_isFiniteLocallyFree {U X : Scheme.{u}}
       exact isCoherent_of_iso
         (((Scheme.Modules.pushforward (j ∣_ (V : X.Opens))).rightDerived p').mapIso
           (Scheme.Modules.restrictUnitIso (j ⁻¹ᵁ (V : X.Opens)).ι).symm)
-    · exact Scheme.Modules.IsFiniteLocallyFree.restrict (j ⁻¹ᵁ (V : X.Opens)).ι hF
+    · exact AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree.restrict (j ⁻¹ᵁ (V : X.Opens)).ι hF
   exact (isCoherent_rightDerived_iff_rightDerivedPlus j p F).mpr key
 
 end Stacks.LocalCohomologySequence

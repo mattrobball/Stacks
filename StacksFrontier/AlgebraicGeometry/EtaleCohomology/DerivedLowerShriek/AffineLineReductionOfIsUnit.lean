@@ -27,13 +27,13 @@ reduction to the affine line.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.CompactificationOf
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.CompactificationOf
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -67,13 +67,13 @@ theorem lowerShriekConstructibleOnSheaves_affineSpace_of_isUnit
     have hf : LowerShriekConstructibleOnSheaves Λ f :=
       lowerShriekConstructibleOnSheaves_iso_comp Λ (Stacks.Chow.affineSpaceSuccIso Y (d + 1))
         (ih A (Stacks.Kummer.isUnit_natCast_of_hom g hnY))
-    obtain ⟨jg, -⟩ := exists_quasiCompact_compactificationOf_of_isQuasiAffine g
+    obtain ⟨jg, -⟩ := AlgebraicGeometry.exists_quasiCompact_compactificationOf_of_isQuasiAffine g
     obtain ⟨_, _⟩ : IsSeparated ((f ≫ jg.immersion) ≫ jg.toBase) ∧
         LocallyOfFiniteType ((f ≫ jg.immersion) ≫ jg.toBase) := by
       rw [Category.assoc, jg.immersion_toBase]; exact ⟨inferInstance, inferInstance⟩
     have := IsSeparated.of_comp (f ≫ jg.immersion) jg.toBase
     have := locallyOfFiniteType_of_comp (f ≫ jg.immersion) jg.toBase
-    obtain ⟨J, -⟩ := exists_quasiCompact_compactificationOf_of_isQuasiAffine (f ≫ jg.immersion)
+    obtain ⟨J, -⟩ := AlgebraicGeometry.exists_quasiCompact_compactificationOf_of_isQuasiAffine (f ≫ jg.immersion)
     have hfg := lowerShriekConstructibleOnSheaves_comp Λ h095T jg J hf (hA1 Y hnY)
     refine lowerShriekConstructibleOnSheaves_congr Λ ?_ hfg
     simpa [f, g, Category.assoc] using Stacks.Chow.affineSpaceSuccIso_hom_over Y (d + 1)
@@ -93,8 +93,8 @@ theorem lowerShriekConstructibleOnSheaves_of_isAffine_of_isUnit
   obtain ⟨d, i, hi, hif⟩ := exists_isClosedImmersion_affineSpace_succ f
   let p := AffineSpace (ULift.{u} (Fin (d + 1))) Y ↘ Y
   have : LocallyOfFinitePresentation (i ≫ p) := by rw [hif]; infer_instance
-  have : LocallyOfFinitePresentation i := locallyOfFinitePresentation_of_comp i p
-  obtain ⟨J, -⟩ := exists_quasiCompact_compactificationOf_of_isQuasiAffine p
+  have : LocallyOfFinitePresentation i := AlgebraicGeometry.locallyOfFinitePresentation_of_comp i p
+  obtain ⟨J, -⟩ := AlgebraicGeometry.exists_quasiCompact_compactificationOf_of_isQuasiAffine p
   have h := lowerShriekConstructibleOnSheaves_closedImmersion_comp Λ h095T i
     (AlgebraicGeometry.isCompact_compl_range_of_isClosedImmersion i) J
     (lowerShriekConstructibleOnSheaves_affineSpace_of_isUnit Λ h095T hA1 d Y hnY)
@@ -115,7 +115,7 @@ theorem isTorsionConstructibleEtaleComplexPlus_derivedLowerShriekUnbounded_of_af
       LowerShriekConstructibleOnSheaves Λ (AffineSpace (ULift.{u} (Fin 1)) S ↘ S))
     {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFinitePresentation f] [QuasiCompact f]
     [CompactSpace X] [QuasiSeparatedSpace X] [QuasiSeparatedSpace Y]
-    (j : CompactificationOf (Over.mk f)) (K : DerivedCategory (EtaleModules.{u, r} Λ X))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (K : DerivedCategory (EtaleModules.{u, r} Λ X))
     (hK : IsTorsionConstructibleEtaleComplexPlus Λ K) (hnY : IsUnit ((n : ℕ) : Γ(Y, ⊤))) :
     IsTorsionConstructibleEtaleComplexPlus Λ
       ((derivedLowerShriekUnbounded.{u, r} f j Λ).obj K) := by
@@ -150,11 +150,11 @@ theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_of_affineLine_of
       LowerShriekConstructibleOnSheaves Λ (AffineSpace (ULift.{u} (Fin 1)) S ↘ S))
     (hΛ : IsAddTorsion Λ) {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFinitePresentation f]
     [QuasiCompact f] [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
-    [QuasiSeparatedSpace Y] (j : CompactificationOf (Over.mk f))
+    [QuasiSeparatedSpace Y] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (K : DerivedCategory (EtaleModules.{u, r} Λ X)) (hK : IsConstructibleEtaleComplex Λ K)
     (hnY : IsUnit ((n : ℕ) : Γ(Y, ⊤))) :
     IsConstructibleEtaleComplex Λ ((derivedLowerShriekUnbounded.{u, r} f j Λ).obj K) := by
-  obtain ⟨d, hd⟩ := exists_topologicalKrullDim_fiber_le j.toBase
+  obtain ⟨d, hd⟩ := AlgebraicGeometry.exists_topologicalKrullDim_fiber_le j.toBase
   intro i
   let K' := (DerivedCategory.TStructure.t.truncGE (i - 2 * d)).obj K
   have hK' : IsTorsionConstructibleEtaleComplexPlus Λ K' :=

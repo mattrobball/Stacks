@@ -47,9 +47,10 @@ and then read at the plain `HomotopyCategory` and `DerivedCategory` spellings.
   product as a monoidal structure.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits MonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory
 open CochainComplex.KFlatMonoidal CochainComplex.KFlatBifunctor
 
 universe w w' v₁ u₁ v₂ u₂
@@ -193,7 +194,7 @@ def Functor.mapDerivedCategoryLifting :
           (kFlatQuasiIso (curriedTensor B))
           (Iso.refl ((kFlatQ (curriedTensor B)).obj (𝟙_ _))))
       (Functor.mapDerivedCategoryLocalized F hresA hresB) :=
-  ⟨isoWhiskerLeft (kFlatObjects (curriedTensor A)).ι F.mapDerivedCategoryFactorsh⟩
+  ⟨Functor.isoWhiskerLeft (kFlatObjects (curriedTensor A)).ι F.mapDerivedCategoryFactorsh⟩
 
 /-- **`F.mapDerivedCategory` is a monoidal functor**, stated at the type synonyms carrying the
 localized monoidal structures. -/
@@ -234,3 +235,4 @@ end Derived
 end CategoryTheory
 
 end
+end Stacks

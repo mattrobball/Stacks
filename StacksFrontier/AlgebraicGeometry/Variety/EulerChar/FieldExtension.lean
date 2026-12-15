@@ -38,11 +38,13 @@ change of [Stacks, Tag 02KH] part (2), taken as a hypothesis.
 * [Stacks Project, Tag 0EBF](https://stacks.math.columbia.edu/tag/0EBF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits TensorProduct
+open _root_.CategoryTheory Limits TensorProduct
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -50,9 +52,9 @@ universe u
 schemes proper over two fields whose cohomology groups have the same dimension in every degree
 have the same Euler characteristic. -/
 public theorem eulerCharacteristic_eq_of_finrank_cohomologyOverField_eq (k K : Type u) [Field k]
-    [Field K] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (F : X.Modules)
-    [F.IsCoherent] {X' : Scheme.{u}} (f' : X' ⟶ Spec (.of K)) [IsProper f'] (F' : X'.Modules)
-    [F'.IsCoherent]
+    [Field K] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (F : X.Modules)
+    [(Root.SheafOfModules.IsCoherent F)] {X' : AlgebraicGeometry.Scheme.{u}} (f' : X' ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsProper f'] (F' : X'.Modules)
+    [(Root.SheafOfModules.IsCoherent F')]
     (h : ∀ n : ℕ, Module.finrank K (cohomologyOverField K f' F' n) =
       Module.finrank k (cohomologyOverField k f F n)) :
     eulerCharacteristic K f' F' = eulerCharacteristic k f F := by
@@ -62,8 +64,8 @@ public theorem eulerCharacteristic_eq_of_finrank_cohomologyOverField_eq (k K : T
 the larger field is `K ⊗_k Hⁿ(X, ℱ)`, its dimension over `K` is the dimension of `Hⁿ(X, ℱ)`
 over `k`. -/
 public theorem finrank_cohomologyOverField_eq_of_tensorEquiv (k K : Type u) [Field k] [Field K]
-    [Algebra k K] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (F : X.Modules) {X' : Scheme.{u}}
-    (f' : X' ⟶ Spec (.of K)) (F' : X'.Modules) (n : ℕ)
+    [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (F : X.Modules) {X' : AlgebraicGeometry.Scheme.{u}}
+    (f' : X' ⟶ AlgebraicGeometry.Spec (.of K)) (F' : X'.Modules) (n : ℕ)
     (e : cohomologyOverField K f' F' n ≃ₗ[K] (K ⊗[k] cohomologyOverField k f F n)) :
     Module.finrank K (cohomologyOverField K f' F' n) =
       Module.finrank k (cohomologyOverField k f F n) :=
@@ -74,17 +76,17 @@ Let `K/k` be an extension of fields, `f : X ⟶ Spec k` proper and `ℱ` a coher
 If in every degree the cohomology of the base-changed sheaf on the base-changed scheme is
 `K ⊗_k Hⁿ(X, ℱ)`, then the Euler characteristic is unchanged by the base change. -/
 public theorem eulerCharacteristic_baseChange_field_of_cohomologyBaseChange (k K : Type u)
-    [Field k] [Field K] [Algebra k K] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
-    (F : X.Modules) [F.IsCoherent]
+    [Field k] [Field K] [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (e : ∀ n : ℕ, Nonempty (cohomologyOverField K (pullback.snd f (specMapAlgebraMap k K))
-      ((Scheme.Modules.pullback (pullback.fst f (specMapAlgebraMap k K))).obj F) n ≃ₗ[K]
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (specMapAlgebraMap k K))).obj F) n ≃ₗ[K]
         (K ⊗[k] cohomologyOverField k f F n))) :
-    @eulerCharacteristic K _ (pullback f (specMapAlgebraMap k K))
+    @eulerCharacteristic K _ (Limits.pullback f (specMapAlgebraMap k K))
         (pullback.snd f (specMapAlgebraMap k K)) inferInstance
-        ((Scheme.Modules.pullback (pullback.fst f (specMapAlgebraMap k K))).obj F)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (specMapAlgebraMap k K))).obj F)
         (isCoherent_pullback (pullback.fst f (specMapAlgebraMap k K)) F) =
       eulerCharacteristic k f F :=
-  have : ((Scheme.Modules.pullback (pullback.fst f (specMapAlgebraMap k K))).obj F).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (specMapAlgebraMap k K))).obj F)) :=
     isCoherent_pullback (pullback.fst f (specMapAlgebraMap k K)) F
   eulerCharacteristic_eq_of_finrank_cohomologyOverField_eq k K f F
     (pullback.snd f (specMapAlgebraMap k K)) _
@@ -93,3 +95,4 @@ public theorem eulerCharacteristic_baseChange_field_of_cohomologyBaseChange (k K
 end AlgebraicGeometry
 
 end
+end Stacks

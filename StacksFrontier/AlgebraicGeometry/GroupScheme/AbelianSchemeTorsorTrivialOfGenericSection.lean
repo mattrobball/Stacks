@@ -56,9 +56,10 @@ choice of limits is used.
 * [Stacks Project, Tag 0AF9](https://stacks.math.columbia.edu/tag/0AF9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Topology
 open scoped CategoryTheory.MonObj
 
 universe u
@@ -88,62 +89,63 @@ public theorem PseudoTorsor.injective_presheaf_map_of_injective {𝒢 : SheafOfG
 end Torsor
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Scheme-theoretic facts -/
 
 /-- **An abelian scheme is smooth**: it is flat and locally of finite presentation, and its
 fibres are abelian varieties, which are smooth. -/
-public theorem smooth_of_isAbelianScheme {W : Scheme.{u}} (G : Over W) [GrpObj G]
-    [IsAbelianScheme G] : Smooth G.hom := by
-  refine Smooth.of_smooth_fiberToSpecResidueField G.hom fun x => ?_
+public theorem smooth_of_isAbelianScheme {W : AlgebraicGeometry.Scheme.{u}} (G : Over W) [GrpObj G]
+    [IsAbelianScheme G] : AlgebraicGeometry.Smooth G.hom := by
+  refine AlgebraicGeometry.Smooth.of_smooth_fiberToSpecResidueField G.hom fun x => ?_
   let M := (Over.pullback (W.fromSpecResidueField x)).mapGrp.obj (.mk G)
   have h := IsAbelianScheme.fibre_isAbelianVariety (G := G) x
   exact @smooth_of_isAbelianVariety (W.residueField x) _ M.X M.grp h
 
 /-- A flat morphism of irreducible schemes sends the generic point to the generic point: it is
 generalizing, and the generic point has no proper generalization. -/
-public theorem map_genericPoint_eq_of_flat {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
+public theorem map_genericPoint_eq_of_flat {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f]
     [IrreducibleSpace X] [IrreducibleSpace Y] : f (genericPoint X) = genericPoint Y := by
-  obtain ⟨x', hx', he⟩ := Flat.generalizingMap f (genericPoint_specializes (f (genericPoint X)))
+  obtain ⟨x', hx', he⟩ := AlgebraicGeometry.Flat.generalizingMap f (genericPoint_specializes (f (genericPoint X)))
   rw [← he, Inseparable.eq (Specializes.antisymm (genericPoint_specializes x') hx')]
 
 /-- A morphism sending `x` to `y` induces a morphism of the spectra of the local rings compatible
 with the canonical morphisms to the two schemes. -/
-public theorem exists_comp_fromSpecStalk_eq_fromSpecStalk_comp {X Y : Scheme.{u}} (f : X ⟶ Y)
-    {x : X} {y : Y} (h : f x = y) : ∃ a : Spec (X.presheaf.stalk x) ⟶ Spec (Y.presheaf.stalk y),
+public theorem exists_comp_fromSpecStalk_eq_fromSpecStalk_comp {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    {x : X} {y : Y} (h : f x = y) : ∃ a : AlgebraicGeometry.Spec (X.presheaf.stalk x) ⟶ AlgebraicGeometry.Spec (Y.presheaf.stalk y),
       a ≫ Y.fromSpecStalk y = X.fromSpecStalk x ≫ f := by
   subst h
-  exact ⟨_, Scheme.SpecMap_stalkMap_fromSpecStalk f⟩
+  exact ⟨_, AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk f⟩
 
 /-- The base change of a flat morphism to the generic point of an irreducible target is
 dominant: every point of the source generalizes to a point over the generic point. -/
-public theorem isDominant_pullback_fst_fromSpecStalk_genericPoint {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [Flat f] [IrreducibleSpace Y] :
-    IsDominant (pullback.fst f (Y.fromSpecStalk (genericPoint Y))) := by
+public theorem isDominant_pullback_fst_fromSpecStalk_genericPoint {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.Flat f] [IrreducibleSpace Y] :
+    AlgebraicGeometry.IsDominant (pullback.fst f (Y.fromSpecStalk (genericPoint Y))) := by
   refine ⟨fun x => ?_⟩
-  obtain ⟨x', hx', he⟩ := Flat.generalizingMap f (genericPoint_specializes (f x))
+  obtain ⟨x', hx', he⟩ := AlgebraicGeometry.Flat.generalizingMap f (genericPoint_specializes (f x))
   have hmem : x' ∈ Set.range (pullback.fst f (Y.fromSpecStalk (genericPoint Y))) := by
-    rw [Scheme.Pullback.range_fst, Set.mem_preimage, he, Scheme.range_fromSpecStalk]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_fst, Set.mem_preimage, he, AlgebraicGeometry.Scheme.range_fromSpecStalk]
     exact specializes_rfl
   exact hx'.mem_closed isClosed_closure (subset_closure hmem)
 
 /-- A morphism whose composite with a preimmersion is dominant is dominant: a preimmersion is a
 topological embedding, and closures in its source are preimages of closures in its target. -/
-public theorem isDominant_of_isDominant_comp_of_isPreimmersion {X Y Z : Scheme.{u}}
-    (j : X ⟶ Y) (p : Y ⟶ Z) [IsPreimmersion p] [IsDominant (j ≫ p)] : IsDominant j := by
+public theorem isDominant_of_isDominant_comp_of_isPreimmersion {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (j : X ⟶ Y) (p : Y ⟶ Z) [AlgebraicGeometry.IsPreimmersion p] [AlgebraicGeometry.IsDominant (j ≫ p)] : AlgebraicGeometry.IsDominant j := by
   refine ⟨fun y => ?_⟩
-  rw [(IsPreimmersion.isEmbedding p).isInducing.closure_eq_preimage_closure_image,
+  rw [(AlgebraicGeometry.IsPreimmersion.isEmbedding p).isInducing.closure_eq_preimage_closure_image,
     Set.mem_preimage, ← Set.range_comp]
-  have h := (inferInstance : IsDominant (j ≫ p)).denseRange (p y)
-  simpa only [Scheme.Hom.comp_base, TopCat.coe_comp] using h
+  have h := (inferInstance : AlgebraicGeometry.IsDominant (j ≫ p)).denseRange (p y)
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp] using h
 
 /-! ### Objects of the big fppf site over `W` -/
 
-variable {B : BigFppfSite.{u}} {W : Scheme.{u}} {hW : B.Contains W}
+variable {B : BigFppfSite.{u}} {W : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W}
 
 /-- The base change `X ×_W Spec K` of an object of the big fppf site over an irreducible `W` to
 the generic point of `W`, as an object of the site. -/
-public def genericFibre [IrreducibleSpace W] (hK : B.Contains (Spec W.functionField))
+public def genericFibre [IrreducibleSpace W] (hK : B.Contains (AlgebraicGeometry.Spec W.functionField))
     (X : BigFppfOver B W hW) : BigFppfOver B W hW :=
   siteObject B W hW
     (Scheme.size_pullback_lt X.hom.hom (W.fromSpecStalk (genericPoint W)) X.left.property hK)
@@ -151,7 +153,7 @@ public def genericFibre [IrreducibleSpace W] (hK : B.Contains (Spec W.functionFi
       W.fromSpecStalk (genericPoint W))
 
 /-- The projection `X ×_W Spec K ⟶ X`. -/
-public def genericFibreFst [IrreducibleSpace W] (hK : B.Contains (Spec W.functionField))
+public def genericFibreFst [IrreducibleSpace W] (hK : B.Contains (AlgebraicGeometry.Spec W.functionField))
     (X : BigFppfOver B W hW) : genericFibre hK X ⟶ X :=
   Over.homMk (ObjectProperty.homMk
     (pullback.fst X.hom.hom (W.fromSpecStalk (genericPoint W)))) (by
@@ -159,7 +161,7 @@ public def genericFibreFst [IrreducibleSpace W] (hK : B.Contains (Spec W.functio
     exact pullback.condition)
 
 /-- The projection `X ×_W Spec K ⟶ Spec K`. -/
-public def genericFibreSnd [IrreducibleSpace W] (hK : B.Contains (Spec W.functionField))
+public def genericFibreSnd [IrreducibleSpace W] (hK : B.Contains (AlgebraicGeometry.Spec W.functionField))
     (X : BigFppfOver B W hW) : genericFibre hK X ⟶ genericPointObj B W hW hK :=
   Over.homMk (ObjectProperty.homMk
     (pullback.snd X.hom.hom (W.fromSpecStalk (genericPoint W)))) (by
@@ -167,7 +169,7 @@ public def genericFibreSnd [IrreducibleSpace W] (hK : B.Contains (Spec W.functio
     rfl)
 
 /-- The base change to the generic point of a morphism of the big fppf site over `W`. -/
-public def genericFibreMap [IrreducibleSpace W] (hK : B.Contains (Spec W.functionField))
+public def genericFibreMap [IrreducibleSpace W] (hK : B.Contains (AlgebraicGeometry.Spec W.functionField))
     {X Y : BigFppfOver B W hW} (f : X ⟶ Y) : genericFibre hK X ⟶ genericFibre hK Y :=
   Over.homMk (ObjectProperty.homMk (pullback.lift (pullback.fst _ _ ≫ f.left.hom)
     (pullback.snd _ _) (by
@@ -183,7 +185,7 @@ public def genericFibreMap [IrreducibleSpace W] (hK : B.Contains (Spec W.functio
 
 /-- The base change of `f` to the generic point commutes with the projections to `X` and `Y`. -/
 @[reassoc]
-public theorem genericFibreMap_fst [IrreducibleSpace W] (hK : B.Contains (Spec W.functionField))
+public theorem genericFibreMap_fst [IrreducibleSpace W] (hK : B.Contains (AlgebraicGeometry.Spec W.functionField))
     {X Y : BigFppfOver B W hW} (f : X ⟶ Y) :
     genericFibreMap hK f ≫ genericFibreFst hK Y = genericFibreFst hK X ≫ f := by
   apply Over.OverMorphism.ext
@@ -191,7 +193,7 @@ public theorem genericFibreMap_fst [IrreducibleSpace W] (hK : B.Contains (Spec W
   exact pullback.lift_fst _ _ _
 
 /-- The base change of `f` to the generic point commutes with the projections to `Spec K`. -/
-public theorem genericFibreMap_snd [IrreducibleSpace W] (hK : B.Contains (Spec W.functionField))
+public theorem genericFibreMap_snd [IrreducibleSpace W] (hK : B.Contains (AlgebraicGeometry.Spec W.functionField))
     {X Y : BigFppfOver B W hW} (f : X ⟶ Y) :
     genericFibreMap hK f ≫ genericFibreSnd hK Y = genericFibreSnd hK X := by
   apply Over.OverMorphism.ext
@@ -247,8 +249,8 @@ public theorem fibreProductLift_snd {X Y Z : BigFppfOver B W hW} (a : Z ⟶ X) (
 /-- **Restriction of points of a separated group scheme along a dominant morphism to a reduced
 object is injective.** -/
 public theorem injective_pointsSheaf_map_of_isDominant (G : Over W) [GrpObj G] [IsCommMonObj G]
-    [IsSeparated G.hom] (hG : B.Contains G.left) {X Y : BigFppfOver B W hW} (f : X ⟶ Y)
-    [IsReduced Y.left.obj] [IsDominant f.left.hom] :
+    [AlgebraicGeometry.IsSeparated G.hom] (hG : B.Contains G.left) {X Y : BigFppfOver B W hW} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsReduced Y.left.obj] [AlgebraicGeometry.IsDominant f.left.hom] :
     Function.Injective
       ((Stacks.Cohomology.Torsors.abelianSheafAsGroupSheaf (pointsSheaf B W hW G hG)).presheaf.map
         f.op) := by
@@ -259,45 +261,45 @@ public theorem injective_pointsSheaf_map_of_isDominant (G : Over W) [GrpObj G] [
       (Over.post (X := B.obj hW) B.inclusion).map f ≫ b' := hab
   have hleft := congrArg Over.Hom.left key
   rw [Over.comp_left, Over.comp_left] at hleft
-  have : IsReduced (unop ((Over.post (X := B.obj hW) B.inclusion).op.obj (op Y))).left :=
-    inferInstanceAs (IsReduced Y.left.obj)
-  have : IsDominant ((Over.post (X := B.obj hW) B.inclusion).map f).left :=
-    inferInstanceAs (IsDominant f.left.hom)
-  exact Over.OverMorphism.ext (ext_of_isDominant_of_isSeparated G.hom
+  have : AlgebraicGeometry.IsReduced (unop ((Over.post (X := B.obj hW) B.inclusion).op.obj (op Y))).left :=
+    inferInstanceAs (AlgebraicGeometry.IsReduced Y.left.obj)
+  have : AlgebraicGeometry.IsDominant ((Over.post (X := B.obj hW) B.inclusion).map f).left :=
+    inferInstanceAs (AlgebraicGeometry.IsDominant f.left.hom)
+  exact Over.OverMorphism.ext (AlgebraicGeometry.ext_of_isDominant_of_isSeparated G.hom
     ((Over.w a').trans (Over.w b').symm) _ hleft)
 
 /-- **A point of `G` over `V ×_W Spec K` extends to `V`**, for `V` integral, Noetherian, regular,
 of dimension at most `n` and étale over `W`, granted the extension property `hext` of rational
 sections of proper group schemes over such bases. -/
-public theorem exists_comp_genericFibreFst_eq [IsIntegral W]
-    (hK : B.Contains (Spec W.functionField)) {n : WithBot ℕ∞}
-    (hext : ∀ (X : Scheme.{u}) [IsIntegral X] [IsNoetherian X], IsRegular X →
+public theorem exists_comp_genericFibreFst_eq [AlgebraicGeometry.IsIntegral W]
+    (hK : B.Contains (AlgebraicGeometry.Spec W.functionField)) {n : WithBot ℕ∞}
+    (hext : ∀ (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNoetherian X], IsRegular X →
       topologicalKrullDim X ≤ n →
-      ∀ (H : Over X) [GrpObj H] [IsProper H.hom] (σ : Spec X.functionField ⟶ H.left),
+      ∀ (H : Over X) [GrpObj H] [AlgebraicGeometry.IsProper H.hom] (σ : AlgebraicGeometry.Spec X.functionField ⟶ H.left),
         σ ≫ H.hom = X.fromSpecStalk (genericPoint X) →
         ∃ g : X ⟶ H.left, g ≫ H.hom = 𝟙 X ∧ X.fromSpecStalk (genericPoint X) ≫ g = σ)
-    (G : Over W) [GrpObj G] [IsProper G.hom]
-    (V : BigFppfOver B W hW) [IsIntegral V.left.obj] [IsNoetherian V.left.obj]
+    (G : Over W) [GrpObj G] [AlgebraicGeometry.IsProper G.hom]
+    (V : BigFppfOver B W hW) [AlgebraicGeometry.IsIntegral V.left.obj] [AlgebraicGeometry.IsNoetherian V.left.obj]
     (hVreg : IsRegular V.left.obj) (hVdim : topologicalKrullDim V.left.obj ≤ n)
-    [Etale V.hom.hom]
+    [AlgebraicGeometry.Etale V.hom.hom]
     (δ : (Over.post (X := B.obj hW) B.inclusion).obj (genericFibre hK V) ⟶ G) :
     ∃ g : (Over.post (X := B.obj hW) B.inclusion).obj V ⟶ G,
       (Over.post (X := B.obj hW) B.inclusion).map (genericFibreFst hK V) ≫ g = δ := by
   let f : V.left.obj ⟶ W := V.hom.hom
   have hgen : f (genericPoint V.left.obj) = genericPoint W := map_genericPoint_eq_of_flat f
   obtain ⟨a, ha⟩ := exists_comp_fromSpecStalk_eq_fromSpecStalk_comp f hgen
-  let j : Spec V.left.obj.functionField ⟶ pullback f (W.fromSpecStalk (genericPoint W)) :=
+  let j : AlgebraicGeometry.Spec V.left.obj.functionField ⟶ Limits.pullback f (W.fromSpecStalk (genericPoint W)) :=
     pullback.lift (V.left.obj.fromSpecStalk (genericPoint V.left.obj)) a ha.symm
   have hjfst : j ≫ pullback.fst _ _ = V.left.obj.fromSpecStalk (genericPoint V.left.obj) :=
     pullback.lift_fst _ _ _
-  have : IsDominant (j ≫ pullback.fst f (W.fromSpecStalk (genericPoint W))) := by
+  have : AlgebraicGeometry.IsDominant (j ≫ pullback.fst f (W.fromSpecStalk (genericPoint W))) := by
     rw [hjfst]; exact isDominant_fromSpecStalk_genericPoint _
-  have hjdom : IsDominant j := isDominant_of_isDominant_comp_of_isPreimmersion j (pullback.fst _ _)
-  have hred : IsReduced (pullback f (W.fromSpecStalk (genericPoint W))) :=
+  have hjdom : AlgebraicGeometry.IsDominant j := isDominant_of_isDominant_comp_of_isPreimmersion j (pullback.fst _ _)
+  have hred : AlgebraicGeometry.IsReduced (Limits.pullback f (W.fromSpecStalk (genericPoint W))) :=
     isReduced_of_etale (pullback.snd f (W.fromSpecStalk (genericPoint W)))
   let M := (Over.pullback f).mapGrp.obj (.mk G)
-  have : IsProper M.X.hom := inferInstanceAs (IsProper (pullback.snd G.hom f))
-  let δl : pullback f (W.fromSpecStalk (genericPoint W)) ⟶ G.left := δ.left
+  have : AlgebraicGeometry.IsProper M.X.hom := inferInstanceAs (AlgebraicGeometry.IsProper (pullback.snd G.hom f))
+  let δl : Limits.pullback f (W.fromSpecStalk (genericPoint W)) ⟶ G.left := δ.left
   have hδ : δl ≫ G.hom = pullback.snd f (W.fromSpecStalk (genericPoint W)) ≫
       W.fromSpecStalk (genericPoint W) := Over.w δ
   let fstG : M.X.left ⟶ G.left := pullback.fst G.hom f
@@ -305,7 +307,7 @@ public theorem exists_comp_genericFibreFst_eq [IsIntegral W]
   have hcond : fstG ≫ G.hom = sndG ≫ f := pullback.condition
   have hσc : (j ≫ δl) ≫ G.hom = V.left.obj.fromSpecStalk (genericPoint V.left.obj) ≫ f := by
     rw [Category.assoc, hδ, ← Category.assoc, pullback.lift_snd, ha]
-  let σ : Spec V.left.obj.functionField ⟶ M.X.left :=
+  let σ : AlgebraicGeometry.Spec V.left.obj.functionField ⟶ M.X.left :=
     pullback.lift (j ≫ δl) (V.left.obj.fromSpecStalk (genericPoint V.left.obj)) hσc
   have hσ₁ : σ ≫ fstG = j ≫ δl := pullback.lift_fst _ _ _
   have hσ₂ : σ ≫ M.X.hom = V.left.obj.fromSpecStalk (genericPoint V.left.obj) :=
@@ -317,7 +319,7 @@ public theorem exists_comp_genericFibreFst_eq [IsIntegral W]
   refine ⟨Over.homMk (g₀ ≫ fstG) hgw, ?_⟩
   apply Over.OverMorphism.ext
   change pullback.fst f (W.fromSpecStalk (genericPoint W)) ≫ g₀ ≫ fstG = δl
-  refine ext_of_isDominant_of_isSeparated (X := pullback f (W.fromSpecStalk (genericPoint W)))
+  refine AlgebraicGeometry.ext_of_isDominant_of_isSeparated (X := Limits.pullback f (W.fromSpecStalk (genericPoint W)))
     G.hom ?_ j ?_
   · rw [hδ, Category.assoc, hgw]
     exact pullback.condition
@@ -327,35 +329,35 @@ public theorem exists_comp_genericFibreFst_eq [IsIntegral W]
 subschemes**: being regular it is normal and Noetherian, hence a finite disjoint union of normal
 integral schemes (Stacks 033M), and the component through the given point is open. -/
 public theorem exists_isIntegral_isNoetherian_of_etale (hreg : IsRegular W)
-    (U : BigFppfOver B W hW) (hUet : Etale U.hom.hom) (hUaff : IsAffine U.left.obj)
+    (U : BigFppfOver B W hW) (hUet : AlgebraicGeometry.Etale U.hom.hom) (hUaff : AlgebraicGeometry.IsAffine U.left.obj)
     (u : U.left.obj) :
-    ∃ (V : BigFppfOver B W hW) (_ : V ⟶ U) (v : V.left.obj), IsIntegral V.left.obj ∧
-      IsNoetherian V.left.obj ∧ Etale V.hom.hom ∧ V.hom.hom v = U.hom.hom u := by
+    ∃ (V : BigFppfOver B W hW) (_ : V ⟶ U) (v : V.left.obj), AlgebraicGeometry.IsIntegral V.left.obj ∧
+      AlgebraicGeometry.IsNoetherian V.left.obj ∧ AlgebraicGeometry.Etale V.hom.hom ∧ V.hom.hom v = U.hom.hom u := by
   have hUreg : IsRegular U.left.obj := isRegular_of_etale U.hom.hom hreg
-  have : IsLocallyNoetherian U.left.obj := isLocallyNoetherian_of_isRegular hUreg
-  have : IsNoetherian U.left.obj := {}
+  have : AlgebraicGeometry.IsLocallyNoetherian U.left.obj := isLocallyNoetherian_of_isRegular hUreg
+  have : AlgebraicGeometry.IsNoetherian U.left.obj := {}
   obtain ⟨I, _, Y, -, hYi, ⟨eU⟩⟩ :=
     (isNormal_iff_exists_iso_finite_coproduct_integral_normal U.left.obj).mp
       (isNormal_of_isRegular _ hUreg)
-  obtain ⟨i, y, hy⟩ := (sigmaOpenCover Y).exists_eq (eU.hom u)
+  obtain ⟨i, y, hy⟩ := (AlgebraicGeometry.sigmaOpenCover Y).exists_eq (eU.hom u)
   let k : Y i ⟶ U.left.obj := Sigma.ι Y i ≫ eU.inv
-  have hk : IsOpenImmersion k := inferInstance
+  have hk : AlgebraicGeometry.IsOpenImmersion k := inferInstance
   have hYc : B.Contains (Y i) := B.contains_of_isOpenImmersion k U.left.property
   have hku : k y = u := by
     change eU.inv (Sigma.ι Y i y) = u
     have hy' : Sigma.ι Y i y = eU.hom u := hy
-    rw [hy', ← Scheme.Hom.comp_apply, eU.hom_inv_id]
+    rw [hy', ← AlgebraicGeometry.Scheme.Hom.comp_apply, eU.hom_inv_id]
     rfl
-  have : Etale (k ≫ U.hom.hom) := inferInstance
-  have : IsLocallyNoetherian (Y i) :=
+  have : AlgebraicGeometry.Etale (k ≫ U.hom.hom) := inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian (Y i) :=
     isLocallyNoetherian_of_isRegular (isRegular_of_etale (k ≫ U.hom.hom) hreg)
   have : CompactSpace (Y i) := by
     have hc : IsCompact (⇑k '' Set.univ) := TopologicalSpace.NoetherianSpace.isCompact _
-    exact isCompact_univ_iff.mp ((Scheme.Hom.isOpenEmbedding k).isInducing.isCompact_iff.mpr hc)
-  have hYn : IsNoetherian (Y i) := {}
+    exact isCompact_univ_iff.mp ((AlgebraicGeometry.Scheme.Hom.isOpenEmbedding k).isInducing.isCompact_iff.mpr hc)
+  have hYn : AlgebraicGeometry.IsNoetherian (Y i) := {}
   refine ⟨siteObject B W hW hYc (k ≫ U.hom.hom),
     Over.homMk (ObjectProperty.homMk k) (by apply ObjectProperty.hom_ext; rfl), y, hYi i, hYn,
-    inferInstanceAs (Etale (k ≫ U.hom.hom)), ?_⟩
+    inferInstanceAs (AlgebraicGeometry.Etale (k ≫ U.hom.hom)), ?_⟩
   change U.hom.hom (k y) = _
   rw [hku]
 
@@ -374,26 +376,26 @@ The conclusion is the hypothesis `htrivial` of
 `AlgebraicGeometry.fppfH1_restriction_genericPoint_injective`. See the module docstring for the
 gluing argument. -/
 public theorem isTrivial_of_nonempty_genericPoint_of_extend_of_local
-    (B : BigFppfSite.{u}) (W : Scheme.{u}) (hW : B.Contains W)
-    [IsIntegral W] [AlgebraicGeometry.IsNoetherian W] (hreg : IsRegular W)
+    (B : BigFppfSite.{u}) (W : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W)
+    [AlgebraicGeometry.IsIntegral W] [AlgebraicGeometry.IsNoetherian W] (hreg : IsRegular W)
     {n : WithBot ℕ∞} (hdim : topologicalKrullDim (W : Type u) ≤ n)
-    (hK : B.Contains (Spec W.functionField))
+    (hK : B.Contains (AlgebraicGeometry.Spec W.functionField))
     (G : Over W) [GrpObj G] [IsAbelianScheme G] (hG : B.Contains G.left)
-    (hext : ∀ (X : Scheme.{u}) [IsIntegral X] [IsNoetherian X], IsRegular X →
+    (hext : ∀ (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNoetherian X], IsRegular X →
       topologicalKrullDim X ≤ n →
-      ∀ (H : Over X) [GrpObj H] [IsProper H.hom] (σ : Spec X.functionField ⟶ H.left),
+      ∀ (H : Over X) [GrpObj H] [AlgebraicGeometry.IsProper H.hom] (σ : AlgebraicGeometry.Spec X.functionField ⟶ H.left),
         σ ≫ H.hom = X.fromSpecStalk (genericPoint X) →
         ∃ g : X ⟶ H.left, g ≫ H.hom = 𝟙 X ∧ X.fromSpecStalk (genericPoint X) ≫ g = σ)
-    (hloc : ∀ (G' : Over W) [GrpObj G'] [IsCommMonObj G'] [Smooth G'.hom]
+    (hloc : ∀ (G' : Over W) [GrpObj G'] [IsCommMonObj G'] [AlgebraicGeometry.Smooth G'.hom]
       (hG' : B.Contains G'.left)
       (F : Stacks.Cohomology.Torsors.AbelianTorsor (pointsSheaf B W hW G' hG')) (w : W),
-      ∃ (U : BigFppfOver B W hW) (u : U.left.obj), Etale (B.inclusion.map U.hom) ∧
-        IsAffine U.left.obj ∧ (B.inclusion.map U.hom).base u = w ∧
+      ∃ (U : BigFppfOver B W hW) (u : U.left.obj), AlgebraicGeometry.Etale (B.inclusion.map U.hom) ∧
+        AlgebraicGeometry.IsAffine U.left.obj ∧ (B.inclusion.map U.hom).base u = w ∧
         Nonempty (F.val.presheaf.obj (op U))) :
     ∀ F : Stacks.Cohomology.Torsors.AbelianTorsor (pointsSheaf B W hW G hG),
       Nonempty (F.val.presheaf.obj (op (genericPointObj B W hW hK))) → F.val.IsTrivial := by
   intro F ⟨s⟩
-  have : Smooth G.hom := smooth_of_isAbelianScheme G
+  have : AlgebraicGeometry.Smooth G.hom := smooth_of_isAbelianScheme G
   let P := F.val
   have hmap : ∀ {X Y Z : BigFppfOver B W hW} (a : X ⟶ Y) (b : Y ⟶ Z) (z : P.presheaf.obj (op Z)),
       P.presheaf.map (a ≫ b).op z = P.presheaf.map a.op (P.presheaf.map b.op z) := by
@@ -429,9 +431,9 @@ public theorem isTrivial_of_nonempty_genericPoint_of_extend_of_local
     refine FormalSpace.fppf_ofArrows_mem B W hW V π (fun w => ?_) (fun w => ?_)
       (fun w => ⟨w, v w, ?_⟩)
     · have := hVet w
-      exact inferInstanceAs (Flat (V w).hom.hom)
+      exact inferInstanceAs (AlgebraicGeometry.Flat (V w).hom.hom)
     · have := hVet w
-      exact inferInstanceAs (LocallyOfFinitePresentation (V w).hom.hom)
+      exact inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (V w).hom.hom)
     · change (V w).hom.hom (v w) = w
       rw [hVv w]
       exact hUu w
@@ -447,15 +449,15 @@ public theorem isTrivial_of_nonempty_genericPoint_of_extend_of_local
     have := hVet w₂
     let Q := fibreProductObj (V w₁) (V w₂)
     have := hVi w₂
-    have hQred' : IsReduced (pullback (V w₁).hom.hom (V w₂).hom.hom) :=
+    have hQred' : AlgebraicGeometry.IsReduced (Limits.pullback (V w₁).hom.hom (V w₂).hom.hom) :=
       isReduced_of_etale (pullback.snd (V w₁).hom.hom (V w₂).hom.hom)
-    have hQred : IsReduced Q.left.obj := hQred'
-    have : Etale Q.hom.hom := by
-      have h : Etale (pullback.snd (V w₁).hom.hom (V w₂).hom.hom ≫ (V w₂).hom.hom) :=
+    have hQred : AlgebraicGeometry.IsReduced Q.left.obj := hQred'
+    have : AlgebraicGeometry.Etale Q.hom.hom := by
+      have h : AlgebraicGeometry.Etale (pullback.snd (V w₁).hom.hom (V w₂).hom.hom ≫ (V w₂).hom.hom) :=
         inferInstance
       rw [← pullback.condition] at h
       exact h
-    have : IsDominant (genericFibreFst hK Q).left.hom :=
+    have : AlgebraicGeometry.IsDominant (genericFibreFst hK Q).left.hom :=
       isDominant_pullback_fst_fromSpecStalk_genericPoint (Y := W) (X := Q.left.obj) Q.hom.hom
     have hQ : P.presheaf.map (fibreProductFst (V w₁) (V w₂)).op (x w₁) =
         P.presheaf.map (fibreProductSnd (V w₁) (V w₂)).op (x w₂) := by
@@ -475,3 +477,4 @@ public theorem isTrivial_of_nonempty_genericPoint_of_extend_of_local
 end AlgebraicGeometry
 
 end
+end Stacks

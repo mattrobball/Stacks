@@ -124,7 +124,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
 
 attribute [local implicit_reducible] structureSheafRing
   StacksDraft.KFlat.modulePullback
@@ -294,7 +294,7 @@ theorem commShift_flipApp_of_kFlat :
   have := sourceFirstIso_commShift Z P
   have := targetFirstIso_commShift Z P
   have := thetaFirst_commShift Z P
-  exact NatTrans.commShift_of_eq_conj (sourceFirstIso Z P) (targetFirstIso Z P)
+  exact CategoryTheory.NatTrans.commShift_of_eq_conj (sourceFirstIso Z P) (targetFirstIso Z P)
     (thetaFirst Z P) (thetaFirst_eq Z P)
 
 /-- **The two one-variable conditions over the K-flat cochain complexes hold**, which is the

@@ -120,16 +120,18 @@ than introduce a new device.
 * [Stacks Project, Tag 03A0](https://stacks.math.columbia.edu/tag/03A0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : SmallEtale B S hS)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : SmallEtale B S hS)
 
 /-- **The sheaf on the small étale site of `S` represented by an object `U` of that site.** The
 presheaf `T ↦ Mor_S(T, U)` is a sheaf because the small étale topology is subcanonical
@@ -209,8 +211,8 @@ theorem functorPushforward_mem_elementTopology_iff (Y : Over U) (T : Sieve Y) :
       T ∈ (SmallEtale.topology B S hS).over U Y := by
   rw [GrothendieckTopology.mem_over_iff]
   simp only [RingedSite.elementTopology, RingedSite.elementProjection]
-  rw [Stacks.Topos.Localized.restrictedTopology_eq_topology,
-    Stacks.Topos.Localized.mem_topology_iff, ← Sieve.functorPushforward_comp]
+  rw [CategoryTheory.Stacks.Topos.Localized.restrictedTopology_eq_topology,
+    CategoryTheory.Stacks.Topos.Localized.mem_topology_iff, ← Sieve.functorPushforward_comp]
   rfl
 
 /-- The slice of the small étale site of `S` at `U` is a **dense subsite** of the site of
@@ -417,3 +419,4 @@ def localizedRingedToposHom :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

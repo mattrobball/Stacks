@@ -24,11 +24,13 @@ over `X₀` is equivalent over the site to its counterpart for
 * [Stacks Project, Tag 0DQ0](https://stacks.math.columbia.edu/tag/0DQ0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -51,3 +53,4 @@ def polarizedOverProperFlatUliftHoms :
 end AlgebraicGeometry
 
 end
+end Stacks

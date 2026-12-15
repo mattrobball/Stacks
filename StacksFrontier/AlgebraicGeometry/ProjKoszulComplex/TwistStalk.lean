@@ -117,24 +117,24 @@ variable {S : Type u} [CommRing S] {σ : Type w} [SetLike σ S] [AddSubgroupClas
 `𝒪_{Proj 𝒮}(d) ⟶ 𝒪_{Proj 𝒮}(e)` of twisting sheaves, where `e` is any integer equal to
 `k + d`. Naming the target degree rather than computing it lets composites be stated with no
 transport along an equality of degrees. -/
-def twistMulLeftIntOf {k : ℕ} (a : 𝒮 k) (d e : ℤ) (he : (k : ℤ) + d = e) :
-    twistingSheaf 𝒮 d ⟶ twistingSheaf 𝒮 e :=
+def _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftIntOf {k : ℕ} (a : 𝒮 k) (d e : ℤ) (he : (k : ℤ) + d = e) :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d ⟶ Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e :=
   Stacks.AlgebraicGeometry.ProjSheafFunctoriality.associatedModuleSheafMap 𝒮
-    (twistGrading (S := S) 𝒮 d) (twistGrading (S := S) 𝒮 e)
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 e)
     (LinearMap.mulLeft S (a : S)) <| by
       intro j y hy
-      have h := mul_mem_integerGrading 𝒮 a.property (j := j + d) hy
+      have h := Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.mul_mem_integerGrading 𝒮 a.property (j := j + d) hy
       rwa [show (k : ℤ) + (j + d) = j + e by omega] at h
 
 /-- At the target degree spelled `k + d`, multiplication by `a` with a named target degree is
 `AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftInt`. -/
-theorem twistMulLeftIntOf_self {k : ℕ} (a : 𝒮 k) (d : ℤ) :
-    twistMulLeftIntOf 𝒮 a d ((k : ℤ) + d) rfl = twistMulLeftInt 𝒮 a d :=
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftIntOf_self {k : ℕ} (a : 𝒮 k) (d : ℤ) :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftIntOf 𝒮 a d ((k : ℤ) + d) rfl = Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftInt 𝒮 a d :=
   rfl
 
 /-- Localized multiplication by two ring elements in turn is localized multiplication by their
 product. -/
-private theorem map_mulLeft_map_mulLeft {P : Submonoid S} (u v : S)
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.map_mulLeft_map_mulLeft {P : Submonoid S} (u v : S)
     (z : LocalizedModule P S) :
     LocalizedModule.map P (LinearMap.mulLeft S u)
         (LocalizedModule.map P (LinearMap.mulLeft S v) z) =
@@ -147,37 +147,37 @@ private theorem map_mulLeft_map_mulLeft {P : Submonoid S} (u v : S)
 /-- **Multiplication maps compose by multiplying the elements.** Multiplication by `a` of
 degree `k` followed by multiplication by `b` of degree `l` is multiplication by `b * a`, which
 has degree `l + k`. -/
-theorem twistMulLeftIntOf_comp {k l : ℕ} (a : 𝒮 k) (b : 𝒮 l) (d e g : ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftIntOf_comp {k l : ℕ} (a : 𝒮 k) (b : 𝒮 l) (d e g : ℤ)
     (he : (k : ℤ) + d = e) (hg : (l : ℤ) + e = g) :
-    twistMulLeftIntOf 𝒮 a d e he ≫ twistMulLeftIntOf 𝒮 b e g hg =
-      twistMulLeftIntOf 𝒮 ⟨(b : S) * (a : S), SetLike.mul_mem_graded b.property a.property⟩ d g
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftIntOf 𝒮 a d e he ≫ Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftIntOf 𝒮 b e g hg =
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftIntOf 𝒮 ⟨(b : S) * (a : S), SetLike.mul_mem_graded b.property a.property⟩ d g
         (by push_cast; omega) := by
   refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U => ModuleCat.hom_ext ?_)
   ext y
-  exact Subtype.ext (funext fun p => map_mulLeft_map_mulLeft (b : S) (a : S) (y.val p))
+  exact Subtype.ext (funext fun p => Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.map_mulLeft_map_mulLeft (b : S) (a : S) (y.val p))
 
 /-- **Multiplication maps compose by multiplying the elements**, read on the value of a section
 at a point: `b · (a · z) = (b * a) · z` in every fibre. The two sides of the composition
 identity lie in the same fibre, so this spelling needs no comparison of the target degrees
 `l + (k + d)` and `(l + k) + d`. -/
-theorem twistMulLeftInt_comp_apply {k l : ℕ} (a : 𝒮 k) (b : 𝒮 l) (d : ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftInt_comp_apply {k l : ℕ} (a : 𝒮 k) (b : 𝒮 l) (d : ℤ)
     (U : (TopologicalSpace.Opens (ProjectiveSpectrum.top 𝒮))ᵒᵖ)
-    (s : (twistingSheaf 𝒮 d).val.obj U) (p : U.unop) :
-    ((twistMulLeftInt 𝒮 b ((k : ℤ) + d)).val.app U
-        ((twistMulLeftInt 𝒮 a d).val.app U s)).val p =
-      ((twistMulLeftInt 𝒮 ⟨(b : S) * (a : S), SetLike.mul_mem_graded b.property a.property⟩
+    (s : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d).val.obj U) (p : U.unop) :
+    ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftInt 𝒮 b ((k : ℤ) + d)).val.app U
+        ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftInt 𝒮 a d).val.app U s)).val p =
+      ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftInt 𝒮 ⟨(b : S) * (a : S), SetLike.mul_mem_graded b.property a.property⟩
           d).val.app U
         s).val p :=
-  map_mulLeft_map_mulLeft (b : S) (a : S) (s.val p)
+  Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.map_mulLeft_map_mulLeft (b : S) (a : S) (s.val p)
 
 /-- **Multiplication maps compose by multiplying the elements**, in the spelling where the
 intermediate degree is `k + d`: the target of the composite is `l + (k + d)`, which is the
 degree `(l + k) + d` of multiplication by `b * a`. -/
-theorem twistMulLeftInt_comp {k l : ℕ} (a : 𝒮 k) (b : 𝒮 l) (d : ℤ) :
-    twistMulLeftInt 𝒮 a d ≫ twistMulLeftInt 𝒮 b ((k : ℤ) + d) =
-      twistMulLeftIntOf 𝒮 ⟨(b : S) * (a : S), SetLike.mul_mem_graded b.property a.property⟩ d
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftInt_comp {k l : ℕ} (a : 𝒮 k) (b : 𝒮 l) (d : ℤ) :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftInt 𝒮 a d ≫ Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftInt 𝒮 b ((k : ℤ) + d) =
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftIntOf 𝒮 ⟨(b : S) * (a : S), SetLike.mul_mem_graded b.property a.property⟩ d
         ((l : ℤ) + ((k : ℤ) + d)) (by push_cast; ring) :=
-  twistMulLeftIntOf_comp 𝒮 a b d ((k : ℤ) + d) ((l : ℤ) + ((k : ℤ) + d)) rfl rfl
+  Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftIntOf_comp 𝒮 a b d ((k : ℤ) + d) ((l : ℤ) + ((k : ℤ) + d)) rfl rfl
 
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
@@ -260,9 +260,9 @@ denominator moves by exactly `m`. -/
 theorem zpowFiber_smul_mem_degreeZeroModuleAt (hf : f ∈ 𝒮 1)
     {x : ProjectiveSpectrum.top 𝒮} (hx : f ∉ x.asHomogeneousIdeal) (d m : ℤ)
     {z : ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒮 x}
-    (hz : z ∈ degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 d) x) :
+    (hz : z ∈ degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) x) :
     mulFiber 𝒮 x (zpowFiber 𝒮 f hx m) z ∈
-      degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 (d + m)) x := by
+      degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (d + m)) x := by
   obtain ⟨k, rfl | rfl⟩ := Int.eq_nat_or_neg m
   · rw [zpowFiber_natCast]
     exact powFiber_smul_mem_degreeZeroModuleAt 𝒮 hf k d x hz
@@ -278,9 +278,9 @@ for every integer `m`. This is the integer-indexed form of
 `Stacks.AlgebraicGeometry.ProjStalkGlobalSections.mulPowTwistEquiv`. -/
 def mulZPowTwistEquiv (hf : f ∈ 𝒮 1) {x : ProjectiveSpectrum.top 𝒮}
     (hx : f ∉ x.asHomogeneousIdeal) (d m : ℤ) :
-    degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 d) x
+    degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) x
       ≃ₗ[HomogeneousLocalization.AtPrime 𝒮 x.asHomogeneousIdeal.toIdeal]
-        degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 (d + m)) x :=
+        degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (d + m)) x :=
   LinearEquiv.ofLinearMap
     ((mulFiber 𝒮 x (zpowFiber 𝒮 f hx m)).restrict
       (fun _ hz => zpowFiber_smul_mem_degreeZeroModuleAt 𝒮 hf hx d m hz))
@@ -302,7 +302,7 @@ identified by multiplication by `f ^ (-d)` for a degree-one element `f` outside 
 prime of `x`. -/
 def twistTrivEquiv (hf : f ∈ 𝒮 1) {x : ProjectiveSpectrum.top 𝒮}
     (hx : f ∉ x.asHomogeneousIdeal) (d : ℤ) :
-    degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 d) x
+    degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) x
       ≃ₗ[HomogeneousLocalization.AtPrime 𝒮 x.asHomogeneousIdeal.toIdeal]
         HomogeneousLocalization.AtPrime 𝒮 x.asHomogeneousIdeal.toIdeal :=
   ((mulZPowTwistEquiv 𝒮 hf hx d (-d)).trans
@@ -314,7 +314,7 @@ is sent to the degree-zero fraction `f ^ (-d) m / s`. -/
 theorem val_twistTrivEquiv_mk (hf : f ∈ 𝒮 1) {x : ProjectiveSpectrum.top 𝒮}
     (hx : f ∉ x.asHomogeneousIdeal) (d : ℤ) {m : S}
     {s : x.asHomogeneousIdeal.toIdeal.primeCompl}
-    (hz : LocalizedModule.mk m s ∈ degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 d) x) :
+    (hz : LocalizedModule.mk m s ∈ degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) x) :
     HomogeneousLocalization.val
         (twistTrivEquiv 𝒮 hf hx d ⟨LocalizedModule.mk m s, hz⟩) =
       zpowFiber 𝒮 f hx (-d) * Localization.mk m s := by
@@ -328,7 +328,7 @@ theorem val_twistTrivEquiv_mk (hf : f ∈ 𝒮 1) {x : ProjectiveSpectrum.top �
 `S(d)` whose fraction is `m / s` is sent to the degree-zero fraction `f ^ (-d) m / s`. -/
 theorem val_twistTrivEquiv (hf : f ∈ 𝒮 1) {x : ProjectiveSpectrum.top 𝒮}
     (hx : f ∉ x.asHomogeneousIdeal) (d : ℤ)
-    (w : degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 d) x) {m : S}
+    (w : degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) x) {m : S}
     {s : x.asHomogeneousIdeal.toIdeal.primeCompl}
     (hw : (w : ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒮 x) =
       LocalizedModule.mk m s) :
@@ -342,7 +342,7 @@ theorem val_twistTrivEquiv (hf : f ∈ 𝒮 1) {x : ProjectiveSpectrum.top 𝒮}
 stalk: the stalk acts on both sides through `AlgebraicGeometry.Proj.stalkIso'`. -/
 def twistStalkLinearEquiv (hf : f ∈ 𝒮 1) {x : ProjectiveSpectrum.top 𝒮}
     (hx : f ∉ x.asHomogeneousIdeal) (d : ℤ) :
-    degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 d) x
+    degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) x
       ≃ₗ[(ProjectiveSpectrum.Proj.structureSheaf 𝒮).presheaf.stalk x]
         (ProjectiveSpectrum.Proj.structureSheaf 𝒮).presheaf.stalk x where
   toFun z := (Proj.stalkIso' 𝒮 x).symm (twistTrivEquiv 𝒮 hf hx d z)
@@ -365,10 +365,10 @@ homogeneous prime of `x`, which is a unit of the local ring there and lowers the
 to `0`. -/
 def twistingSheafStalkEquiv (hf : f ∈ 𝒮 1) {x : ProjectiveSpectrum.top 𝒮}
     (hx : f ∉ x.asHomogeneousIdeal) (d : ℤ) :
-    associatedModuleSheafStalk 𝒮 (twistGrading (S := S) 𝒮 d) x
+    associatedModuleSheafStalk 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) x
       ≃ₗ[(ProjectiveSpectrum.Proj.structureSheaf 𝒮).presheaf.stalk x]
         (ProjectiveSpectrum.Proj.structureSheaf 𝒮).presheaf.stalk x :=
-  (associatedModuleSheafStalkLinearEquiv 𝒮 (twistGrading (S := S) 𝒮 d) x).trans
+  (associatedModuleSheafStalkLinearEquiv 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) x).trans
     (twistStalkLinearEquiv 𝒮 hf hx d)
 
 /-- **The computation rule at a stalk**: if a section `a` of `𝒪(d)` over a neighbourhood of `x`
@@ -377,22 +377,22 @@ theorem val_twistingSheafStalkEquiv_germ (hf : f ∈ 𝒮 1)
     {x : ProjectiveSpectrum.top 𝒮} (hx : f ∉ x.asHomogeneousIdeal) (d : ℤ)
     (U : Opens (ProjectiveSpectrum.top 𝒮)) (hxU : x ∈ U)
     (a : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮
-      (twistGrading (S := S) 𝒮 d)).val.obj (op U))
+      (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d)).val.obj (op U))
     {m : S} {s : x.asHomogeneousIdeal.toIdeal.primeCompl}
     (ha : ((ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮
-        (twistGrading (S := S) 𝒮 d) U).toFun a).val ⟨x, hxU⟩ = LocalizedModule.mk m s) :
+        (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) U).toFun a).val ⟨x, hxU⟩ = LocalizedModule.mk m s) :
     HomogeneousLocalization.val (Proj.stalkIso' 𝒮 x
         (twistingSheafStalkEquiv 𝒮 hf hx d
-          (associatedModuleSheafGerm 𝒮 (twistGrading (S := S) 𝒮 d) x U hxU a))) =
+          (associatedModuleSheafGerm 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) x U hxU a))) =
       zpowFiber 𝒮 f hx (-d) * Localization.mk m s := by
   have h : twistingSheafStalkEquiv 𝒮 hf hx d
-      (associatedModuleSheafGerm 𝒮 (twistGrading (S := S) 𝒮 d) x U hxU a) =
+      (associatedModuleSheafGerm 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) x U hxU a) =
       (Proj.stalkIso' 𝒮 x).symm (twistTrivEquiv 𝒮 hf hx d
-        (associatedModuleSheafStalkEquiv 𝒮 (twistGrading (S := S) 𝒮 d) x
-          (associatedModuleSheafGerm 𝒮 (twistGrading (S := S) 𝒮 d) x U hxU a))) := rfl
+        (associatedModuleSheafStalkEquiv 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) x
+          (associatedModuleSheafGerm 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) x U hxU a))) := rfl
   rw [h, RingEquiv.apply_symm_apply]
   exact val_twistTrivEquiv 𝒮 hf hx d _
-    ((associatedModuleSheafStalkEquiv_germ 𝒮 (twistGrading (S := S) 𝒮 d) x U hxU a).trans ha)
+    ((associatedModuleSheafStalkEquiv_germ 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) x U hxU a).trans ha)
 
 /-! ### Multiplication at a stalk -/
 
@@ -431,34 +431,34 @@ fraction `m / s`, the left-hand side is `f ^ (-k-d) a m / s` and the right-hand 
 theorem twistingSheafStalkEquiv_stalkMap_twistMulLeftInt (hf : f ∈ 𝒮 1)
     {x : ProjectiveSpectrum.top 𝒮} (hx : f ∉ x.asHomogeneousIdeal) (d : ℤ) {k : ℕ}
     (a : 𝒮 k)
-    (z : ↥(_root_.AlgebraicGeometry.SheafOfModules.stalkObj
-      (ProjTrivialization.projRingSheaf 𝒮) x (twistingSheaf 𝒮 d))) :
+    (z : ↥(SheafOfModules.stalkObj
+      (ProjTrivialization.projRingSheaf 𝒮) x (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d))) :
     twistingSheafStalkEquiv 𝒮 hf hx ((k : ℤ) + d)
-        ((_root_.AlgebraicGeometry.SheafOfModules.stalkMap
-          (ProjTrivialization.projRingSheaf 𝒮) x (twistMulLeftInt 𝒮 a d)).hom z) =
+        ((SheafOfModules.stalkMap
+          (ProjTrivialization.projRingSheaf 𝒮) x (ProjectiveSpectrum.Proj.twistMulLeftInt 𝒮 a d)).hom z) =
       (Proj.stalkIso' 𝒮 x).symm (twistRatio 𝒮 hf hx a) *
         twistingSheafStalkEquiv 𝒮 hf hx d z := by
   obtain ⟨U, hxU, b, hb⟩ := associatedModuleSheafStalk_exists_germ 𝒮
-    (twistGrading (S := S) 𝒮 d) x z
+    (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) x z
   subst hb
   obtain ⟨V, hxV, iV, j, m, t, hm, ht, hn, hfrac⟩ := b.property ⟨x, hxU⟩
   have htx : t ∈ x.asHomogeneousIdeal.toIdeal.primeCompl := hn ⟨x, hxV⟩
   have hbx : b.val ⟨x, hxU⟩ = LocalizedModule.mk m ⟨t, htx⟩ := by
     simpa using hfrac ⟨x, hxV⟩
-  have hgerm : (_root_.AlgebraicGeometry.SheafOfModules.stalkMap
-        (ProjTrivialization.projRingSheaf 𝒮) x (twistMulLeftInt 𝒮 a d)).hom
-      (associatedModuleSheafGerm 𝒮 (twistGrading (S := S) 𝒮 d) x U hxU b) =
-      associatedModuleSheafGerm 𝒮 (twistGrading (S := S) 𝒮 ((k : ℤ) + d)) x U hxU
-        ((twistMulLeftInt 𝒮 a d).val.app (op U) b) :=
-    _root_.AlgebraicGeometry.SheafOfModules.stalkMap_germ
-      (ProjTrivialization.projRingSheaf 𝒮) x (twistMulLeftInt 𝒮 a d) U hxU b
-  have hval : ((twistMulLeftInt 𝒮 a d).val.app (op U) b).val ⟨x, hxU⟩ =
+  have hgerm : (SheafOfModules.stalkMap
+        (ProjTrivialization.projRingSheaf 𝒮) x (ProjectiveSpectrum.Proj.twistMulLeftInt 𝒮 a d)).hom
+      (associatedModuleSheafGerm 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) x U hxU b) =
+      associatedModuleSheafGerm 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((k : ℤ) + d)) x U hxU
+        ((ProjectiveSpectrum.Proj.twistMulLeftInt 𝒮 a d).val.app (op U) b) :=
+    SheafOfModules.stalkMap_germ
+      (ProjTrivialization.projRingSheaf 𝒮) x (ProjectiveSpectrum.Proj.twistMulLeftInt 𝒮 a d) U hxU b
+  have hval : ((ProjectiveSpectrum.Proj.twistMulLeftInt 𝒮 a d).val.app (op U) b).val ⟨x, hxU⟩ =
       LocalizedModule.mk ((a : S) * m) ⟨t, htx⟩ := by
-    rw [twistMulLeftInt_apply, hbx, LocalizedModule.map_mk]
+    rw [ProjectiveSpectrum.Proj.twistMulLeftInt_apply, hbx, LocalizedModule.map_mk]
     rfl
   refine (Proj.stalkIso' 𝒮 x).injective (HomogeneousLocalization.val_injective _ ?_)
   rw [hgerm, val_twistingSheafStalkEquiv_germ 𝒮 hf hx _ U hxU
-      ((twistMulLeftInt 𝒮 a d).val.app (op U) b) hval, map_mul,
+      ((ProjectiveSpectrum.Proj.twistMulLeftInt 𝒮 a d).val.app (op U) b) hval, map_mul,
     HomogeneousLocalization.val_mul, RingEquiv.apply_symm_apply, val_twistRatio_eq_mul,
     val_twistingSheafStalkEquiv_germ 𝒮 hf hx d U hxU b hbx,
     show -((k : ℤ) + d) = -(k : ℤ) + -d by ring, zpowFiber_add,

@@ -29,6 +29,7 @@ soon as it is locally of finite presentation.
 * [Stacks Project, Tag 0HB1](https://stacks.math.columbia.edu/tag/0HB1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -36,6 +37,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Unramified
 
@@ -44,8 +46,8 @@ namespace Unramified
   ega "IV 17.4.2" "a) ⇒ b)",
   sga "3 XI 1.3" "(a) => (b)",
   ega "IV 17.4.1" "a) => b)", sga "1 I 3.4" "diagonal case (g = id)", sga "1 I 3.1" "(ii) => (iii)"]
-public instance isOpenImmersion_diagonal {X S : Scheme.{u}} (f : X ⟶ S) [Unramified f] :
-    IsOpenImmersion (pullback.diagonal f) := by
+public instance isOpenImmersion_diagonal {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [Unramified f] :
+    AlgebraicGeometry.IsOpenImmersion (pullback.diagonal f) := by
   let h := (unramified_iff_locallyOfFiniteType_and_formallyUnramified f).mp inferInstance
   have := h.1; have := h.2; infer_instance
 
@@ -56,8 +58,8 @@ public instance isOpenImmersion_diagonal {X S : Scheme.{u}} (f : X ⟶ S) [Unram
   ega "IV 17.4.1.2" "diagonal => unramified",
   ega "IV 17.4.1" "b) => a)",
   sga "1 I 3.1" "(iii) => (ii)"]
-public instance of_isOpenImmersion_diagonal {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] [IsOpenImmersion (pullback.diagonal f)] :
+public instance of_isOpenImmersion_diagonal {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsOpenImmersion (pullback.diagonal f)] :
     Unramified f :=
   (unramified_iff_locallyOfFiniteType_and_formallyUnramified f).mpr
     ⟨inferInstance, inferInstance⟩
@@ -72,8 +74,8 @@ G-unramified. -/
   ega "IV 17.4.2" "b) ⇒ a)",
   ega "IV 17.4.1" "b) => a)",
   sga "3 XI 1.3" "(b) => (a)", sga "1 I 3.1" "(iii)=>(ii), fin pres"]
-public instance of_isOpenImmersion_diagonal {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFinitePresentation f] [IsOpenImmersion (pullback.diagonal f)] :
+public instance of_isOpenImmersion_diagonal {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.IsOpenImmersion (pullback.diagonal f)] :
     GUnramified f :=
   (gUnramified_iff_locallyOfFinitePresentation_and_formallyUnramified f).mpr
     ⟨inferInstance, inferInstance⟩
@@ -86,12 +88,13 @@ through the graph `X ⟶ X ×_S Y`, a base change of the diagonal of `g`, which 
 immersion since `g` is unramified (Tag 02GE). -/
 @[stacks 0HB1 "Lemma 29.37.18 (lemma-etale-permanence-better): with `g : Y ⟶ S` unramified and
   `f ≫ g : X ⟶ S` étale, the morphism `f` is étale."]
-theorem Etale.of_comp_of_unramified {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
-    [Etale (f ≫ g)] [Unramified g] : Etale f :=
+theorem Etale.of_comp_of_unramified {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+    [AlgebraicGeometry.Etale (f ≫ g)] [Unramified g] : AlgebraicGeometry.Etale f :=
   let h := (unramified_iff_locallyOfFiniteType_and_formallyUnramified g).mp inferInstance
   have := h.1; have := h.2
-  Etale.of_comp f g
+  AlgebraicGeometry.Etale.of_comp f g
 
 end AlgebraicGeometry
 
 end
+end Stacks

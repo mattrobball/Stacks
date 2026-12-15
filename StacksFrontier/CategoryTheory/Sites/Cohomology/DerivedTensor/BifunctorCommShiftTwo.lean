@@ -112,7 +112,7 @@ instance kFlatTensorToDerived_commShift₂Int : (kFlatTensorToDerived X).CommShi
 variables, with Mathlib's sign coherence. -/
 instance derivedTensorBifunctor_commShift₂Int :
     (derivedTensorBifunctor X).CommShift₂Int :=
-  Functor.CommShift₂.ofLocalizationInt (kFlatComplexQ X) DerivedCategory.Q
+  CategoryTheory.Functor.CommShift₂.ofLocalizationInt (kFlatComplexQ X) DerivedCategory.Q
     (kFlatComplexQuasiIso X)
     (HomologicalComplex.quasiIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{c, u, u} X.O))
@@ -124,7 +124,7 @@ instance derivedTensorBifunctor_commShift₂Int :
 /-- The quotient from K-flat complexes to K-flat objects of the homotopy category commutes
 with the shifts. -/
 instance complexSubcategoryQuotient_commShift :
-    (ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O)).CommShift ℤ :=
+    (CategoryTheory.ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O)).CommShift ℤ :=
   Functor.CommShift.ofComp (ObjectProperty.liftCompιIso (kFlatObjects.{c, u, u} X.O)
     ((kFlatComplexes X).ι ⋙
       HomotopyCategory.quotient
@@ -144,8 +144,8 @@ instance complexSubcategoryQuotient_liftCompιIso_commShift :
 /-- The comparison of the two factorisations of `Pc.ι ⋙ Q` is compatible with the shifts. -/
 instance complexSubcategoryQuotientCompIso_commShift :
     NatTrans.CommShift
-      (ObjectProperty.complexSubcategoryQuotientCompIso (kFlatObjects.{c, u, u} X.O)).hom ℤ := by
-  have h : (ObjectProperty.complexSubcategoryQuotientCompIso (kFlatObjects.{c, u, u} X.O)).hom =
+      (CategoryTheory.ObjectProperty.complexSubcategoryQuotientCompIso (kFlatObjects.{c, u, u} X.O)).hom ℤ := by
+  have h : (CategoryTheory.ObjectProperty.complexSubcategoryQuotientCompIso (kFlatObjects.{c, u, u} X.O)).hom =
       (Functor.associator _ _ _).inv ≫
         Functor.whiskerRight (ObjectProperty.liftCompιIso (kFlatObjects.{c, u, u} X.O)
           ((kFlatComplexes X).ι ⋙
@@ -167,7 +167,7 @@ instance derivedTensorBifunctor_isTriangulated_obj
     (N : DerivedCategory
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{c, u, u} X.O))) :
     ((derivedTensorBifunctor X).obj N).IsTriangulated :=
-  Localization.isTriangulated_objCommShift (kFlatComplexQ X) DerivedCategory.Q
+  CategoryTheory.Localization.isTriangulated_objCommShift (kFlatComplexQ X) DerivedCategory.Q
     (kFlatComplexQuasiIso X)
     (HomologicalComplex.quasiIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{c, u, u} X.O))
@@ -287,7 +287,7 @@ instance derivedTensorBifunctor_isTriangulated_obj
             (Stacks.SheafOfModules.Tensor.Reduction.bifunctorPhi
               (Stacks.SheafOfModules.Tensor.sheafTensor X.O) Â.obj ⋙ DerivedCategory.Qh)
             (Iso.refl _)).hom ℤ := by
-        refine Localization.natTrans_commShift_of_whiskerLeft
+        refine CategoryTheory.Localization.natTrans_commShift_of_whiskerLeft
           (HomotopyCategory.quotient
             (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{c, u, u} X.O))
             (ComplexShape.up ℤ))
@@ -364,7 +364,7 @@ instance derivedTensorBifunctor_isTriangulated_flipObj
     (M : DerivedCategory
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{c, u, u} X.O))) :
     ((derivedTensorBifunctor X).flip.obj M).IsTriangulated :=
-  Localization.isTriangulated_objCommShift DerivedCategory.Q (kFlatComplexQ X)
+  CategoryTheory.Localization.isTriangulated_objCommShift DerivedCategory.Q (kFlatComplexQ X)
     (HomologicalComplex.quasiIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{c, u, u} X.O))
       (ComplexShape.up ℤ))
@@ -390,7 +390,7 @@ instance derivedTensorBifunctor_isTriangulated_flipObj
           ((kFlatTensorToDerived X).flip.obj B)
           ((derivedTensorBifunctor X).flip.obj (DerivedCategory.Q.obj B))
       let : Localization.Lifting
-          (ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
+          (CategoryTheory.ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
           ((HomologicalComplex.homotopyEquivalences
             (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{c, u, u} X.O))
             (ComplexShape.up ℤ)).inverseImage (kFlatComplexes X).ι)
@@ -399,13 +399,13 @@ instance derivedTensorBifunctor_isTriangulated_flipObj
             (derivedTensorBifunctor X).flip.obj (DerivedCategory.Q.obj B)) :=
         ⟨(Functor.associator _ _ _).symm ≪≫
           Functor.isoWhiskerRight
-            (ObjectProperty.complexSubcategoryQuotientCompIso (kFlatObjects.{c, u, u} X.O))
+            (CategoryTheory.ObjectProperty.complexSubcategoryQuotientCompIso (kFlatObjects.{c, u, u} X.O))
             ((derivedTensorBifunctor X).flip.obj (DerivedCategory.Q.obj B)) ≪≫
           Localization.Lifting.iso (kFlatComplexQ X) (kFlatComplexQuasiIso X)
             ((kFlatTensorToDerived X).flip.obj B)
             ((derivedTensorBifunctor X).flip.obj (DerivedCategory.Q.obj B))⟩
       let : Localization.Lifting
-          (ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
+          (CategoryTheory.ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
           ((HomologicalComplex.homotopyEquivalences
             (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{c, u, u} X.O))
             (ComplexShape.up ℤ)).inverseImage (kFlatComplexes X).ι)
@@ -433,7 +433,7 @@ instance derivedTensorBifunctor_isTriangulated_flipObj
                 ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).flip.obj B)
                 (DerivedCategory.quotientCompQhIso _))⟩
       have e1 : (Localization.Lifting.iso
-            (ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
+            (CategoryTheory.ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
             ((HomologicalComplex.homotopyEquivalences
               (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{c, u, u} X.O))
               (ComplexShape.up ℤ)).inverseImage (kFlatComplexes X).ι)
@@ -442,7 +442,7 @@ instance derivedTensorBifunctor_isTriangulated_flipObj
               (derivedTensorBifunctor X).flip.obj (DerivedCategory.Q.obj B))).hom =
           (Functor.associator _ _ _).inv ≫
             Functor.whiskerRight
-              (ObjectProperty.complexSubcategoryQuotientCompIso
+              (CategoryTheory.ObjectProperty.complexSubcategoryQuotientCompIso
                 (kFlatObjects.{c, u, u} X.O)).hom
               ((derivedTensorBifunctor X).flip.obj (DerivedCategory.Q.obj B)) ≫
             (Localization.Lifting.iso (kFlatComplexQ X) (kFlatComplexQuasiIso X)
@@ -450,7 +450,7 @@ instance derivedTensorBifunctor_isTriangulated_flipObj
               ((derivedTensorBifunctor X).flip.obj (DerivedCategory.Q.obj B))).hom :=
         rfl
       have e2 : (Localization.Lifting.iso
-            (ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
+            (CategoryTheory.ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
             ((HomologicalComplex.homotopyEquivalences
               (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{c, u, u} X.O))
               (ComplexShape.up ℤ)).inverseImage (kFlatComplexes X).ι)
@@ -483,7 +483,7 @@ instance derivedTensorBifunctor_isTriangulated_flipObj
         rfl
       have : NatTrans.CommShift
           (Localization.liftNatIso
-            (ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
+            (CategoryTheory.ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
             ((HomologicalComplex.homotopyEquivalences
               (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{c, u, u} X.O))
               (ComplexShape.up ℤ)).inverseImage (kFlatComplexes X).ι)
@@ -495,15 +495,15 @@ instance derivedTensorBifunctor_isTriangulated_flipObj
               Stacks.SheafOfModules.Tensor.Reduction.bifunctorPhiR
                 (Stacks.SheafOfModules.Tensor.sheafTensor X.O) B ⋙ DerivedCategory.Qh)
             (Iso.refl _)).hom ℤ := by
-        refine Localization.natTrans_commShift_of_whiskerLeft
-          (ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
+        refine CategoryTheory.Localization.natTrans_commShift_of_whiskerLeft
+          (CategoryTheory.ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
           ((HomologicalComplex.homotopyEquivalences
             (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{c, u, u} X.O))
             (ComplexShape.up ℤ)).inverseImage (kFlatComplexes X).ι) _ ?_
         have heq : Functor.whiskerLeft
-              (ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
+              (CategoryTheory.ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
               (Localization.liftNatIso
-                (ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
+                (CategoryTheory.ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
                 ((HomologicalComplex.homotopyEquivalences
                   (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{c, u, u} X.O))
                   (ComplexShape.up ℤ)).inverseImage (kFlatComplexes X).ι)
@@ -517,7 +517,7 @@ instance derivedTensorBifunctor_isTriangulated_flipObj
                       DerivedCategory.Qh)
                 (Iso.refl _)).hom =
             (Localization.Lifting.iso
-              (ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
+              (CategoryTheory.ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
               ((HomologicalComplex.homotopyEquivalences
                 (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{c, u, u} X.O))
                 (ComplexShape.up ℤ)).inverseImage (kFlatComplexes X).ι)
@@ -525,7 +525,7 @@ instance derivedTensorBifunctor_isTriangulated_flipObj
               (kFlatQ.{c, u, d} X ⋙
                 (derivedTensorBifunctor X).flip.obj (DerivedCategory.Q.obj B))).hom ≫
             (Localization.Lifting.iso
-              (ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
+              (CategoryTheory.ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
               ((HomologicalComplex.homotopyEquivalences
                 (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{c, u, u} X.O))
                 (ComplexShape.up ℤ)).inverseImage (kFlatComplexes X).ι)
@@ -540,7 +540,7 @@ instance derivedTensorBifunctor_isTriangulated_flipObj
         infer_instance
       exact Functor.isTriangulated_of_precomp_iso
         (Localization.liftNatIso
-          (ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
+          (CategoryTheory.ObjectProperty.complexSubcategoryQuotient (kFlatObjects.{c, u, u} X.O))
           ((HomologicalComplex.homotopyEquivalences
             (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{c, u, u} X.O))
             (ComplexShape.up ℤ)).inverseImage (kFlatComplexes X).ι)

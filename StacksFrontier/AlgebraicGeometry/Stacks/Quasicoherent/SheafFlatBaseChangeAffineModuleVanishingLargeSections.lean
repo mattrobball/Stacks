@@ -42,15 +42,17 @@ the sections nor the cohomology
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ isGrothendieckAbelian_fppfAbelianSheavesSucc
@@ -71,9 +73,9 @@ theorem isZero_rightDerived_evaluation_of_sheafFlatBaseChange_succ
     (F : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS p hp B.topology le_rfl))
     (hF : IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, u + 1, u, u + 1}
       B E h S hS p hp F.val)
-    (x : 𝒳) (hx : IsAffine ((toScheme B S hS p).obj x)) (n : ℕ) (hn : 0 < n) :
+    (x : 𝒳) (hx : AlgebraicGeometry.IsAffine ((toScheme B S hS p).obj x)) (n : ℕ) (hn : 0 < n) :
     letI := enoughInjectives_moduleSheaves.{u, u + 1, u, u + 1} B S hS p hp B.topology le_rfl
-    IsZero (((SheafOfModules.evaluation (ringStructureSheafCore B S hS p hp B.topology le_rfl)
+    IsZero (((_root_.SheafOfModules.evaluation (ringStructureSheafCore B S hS p hp B.topology le_rfl)
       (op x)).rightDerived n).obj F) := by
   let := enoughInjectives_moduleSheaves.{u, u + 1, u, u + 1} B S hS p hp B.topology le_rfl
   let T := Stacks.UniverseLift.uliftRingTransport.{u + 1}
@@ -93,3 +95,4 @@ theorem isZero_rightDerived_evaluation_of_sheafFlatBaseChange_succ
     (isZero_rightDerived_sheafSections_of_sheafFlatBaseChange_succ B E h S hS p hp F hF x hx n hn)
 
 end AlgebraicGeometry.Stack
+end Stacks

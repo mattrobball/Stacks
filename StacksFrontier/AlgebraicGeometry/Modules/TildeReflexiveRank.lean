@@ -51,9 +51,10 @@ a condition on the stalks.
 * [Stacks Project, Tag 01I8](https://stacks.math.columbia.edu/tag/01I8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
 
 universe u
 
@@ -125,7 +126,7 @@ theorem isReflexive_tilde {R : CommRingCat.{u}} [IsDomain R] [IsNoetherianRing R
     Stacks.AlgebraicGeometry.ReflexiveModules.IsReflexive (tilde M) := by
   let : Module.FinitePresentation R M := Module.finitePresentation_of_finite R M
   let : (tilde M).IsFinitePresentation := (tilde_isFinitePresentation_iff M).2 inferInstance
-  let : (tilde M).IsCoherent := tilde_isCoherent_of_finite M
+  let : (Root.SheafOfModules.IsCoherent (tilde M)) := tilde_isCoherent_of_finite M
   let : (Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf
       (tilde M)).IsFinitePresentation :=
     Stacks.AlgebraicGeometry.ReflexiveModules.isFinitePresentation_dualSheaf (tilde M)
@@ -177,3 +178,4 @@ theorem fiberRank_tilde_genericPoint_eq_one {R : CommRingCat.{u}} [IsDomain R]
 end AlgebraicGeometry
 
 end
+end Stacks

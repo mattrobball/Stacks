@@ -25,9 +25,10 @@ pulled-back triple, with its functor-valued input discharged by
 * [Stacks Project, Tag 0GTY](https://stacks.math.columbia.edu/tag/0GTY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open StrictlyPerfect
 
 universe u d
@@ -56,3 +57,4 @@ theorem isPerfect_etaDerivedPullbackObject_of_isGoodOver_of_chartDecalage
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

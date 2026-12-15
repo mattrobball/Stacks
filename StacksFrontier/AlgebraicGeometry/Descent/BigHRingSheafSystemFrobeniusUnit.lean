@@ -37,19 +37,21 @@ bijective on sections.
 * [Stacks Project, Tag 0EXE](https://stacks.math.columbia.edu/tag/0EXE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Frobenius
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- **The unit of extension of scalars along the inclusion of an open is bijective on the
 sections over every smaller open**, for the Frobenius colimit `colim_F 𝒪_X` of a scheme in
 characteristic `p`. -/
-theorem bijective_frobeniusColimit_unit_app (X : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+theorem bijective_frobeniusColimit_unit_app (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hX : IsInCharacteristic X p) (V : X.Opens) (hV : IsInCharacteristic V.toScheme p)
     (M : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX)) (T : X.Opens)
     (hT : T ≤ V) :
@@ -63,20 +65,20 @@ theorem bijective_frobeniusColimit_unit_app (X : Scheme.{u}) (p : ℕ) [Fact p.P
   rw [← h, BigHOver.RingSheafSystem.coe_app_comp]
   refine Function.Bijective.comp (BigHOver.RingSheafSystem.bijective_app_of_isIso _ _) ?_
   -- the unit of the restriction adjunction is a restriction map of `M`
-  have hT' : (Scheme.Hom.isOpenEmbedding V.ι).isOpenMap.functor.obj
+  have hT' : (AlgebraicGeometry.Scheme.Hom.isOpenEmbedding V.ι).isOpenMap.functor.obj
       ((Opens.map V.ι.base).obj T) = T := by
-    refine le_antisymm ((Scheme.Hom.isOpenEmbedding V.ι).isOpenMap.adjunction.counit.app T).le ?_
+    refine le_antisymm ((AlgebraicGeometry.Scheme.Hom.isOpenEmbedding V.ι).isOpenMap.adjunction.counit.app T).le ?_
     intro x hx
     refine ⟨⟨x, hT hx⟩, hx, rfl⟩
   have hb := BigHOver.RingSheafSystem.bijective_map_of_eq M.val
-    ((Scheme.Hom.isOpenEmbedding V.ι).isOpenMap.adjunction.counit.app T).op
+    ((AlgebraicGeometry.Scheme.Hom.isOpenEmbedding V.ι).isOpenMap.adjunction.counit.app T).op
     (congrArg op hT').symm
   exact hb
 
 /-- **The Frobenius system of sheaves of rings of Stacks Tag 0EXE has the restriction
 property**: along the inclusion of every open `V` of every object of the big h category over `S`,
 the unit of extension of scalars is bijective on the sections over the opens contained in `V`. -/
-theorem frobeniusRingSheafSystem_unitBijective (B : BigHSite.{u}) (S : Scheme.{u})
+theorem frobeniusRingSheafSystem_unitBijective (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (p : ℕ) [Fact p.Prime] (hpS : IsInCharacteristic S p) :
     (frobeniusRingSheafSystem B S hS p hpS).UnitBijective := by
   intro U V M T hT
@@ -87,3 +89,4 @@ theorem frobeniusRingSheafSystem_unitBijective (B : BigHSite.{u}) (S : Scheme.{u
 end AlgebraicGeometry
 
 end
+end Stacks

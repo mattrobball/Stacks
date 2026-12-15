@@ -44,22 +44,24 @@ so the statement about the integers is about schemes there.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- A scheme locally of finite type over the spectrum of a Noetherian J-2 ring is J-2. -/
 private theorem isJ2_of_locallyOfFiniteType_of_isJ2 (R : Type u) [CommRing R] [IsNoetherianRing R]
-    (hR : _root_.IsJ2 R) {X : Scheme.{u}} [IsLocallyNoetherian X] (f : X ⟶ Spec (.of R))
-    [LocallyOfFiniteType f] : IsJ2 X :=
+    (hR : Stacks.IsJ2 R) {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (f : X ⟶ AlgebraicGeometry.Spec (.of R))
+    [AlgebraicGeometry.LocallyOfFiniteType f] : IsJ2 X :=
   isJ2_of_locallyOfFiniteType_of_isLocallyNoetherian ((isJ2_Spec_iff R).mpr hR) f
 
 /-- **Stacks Project, Tag 07R5.** A scheme locally of finite type over a field is J-2. -/
 @[stacks 07R5 "field_case", ega "IV 6.12.6" "(ii), field base", sga "5 I 3.1.1" "field base"]
-public theorem isJ2_of_locallyOfFiniteType_over_field (k : Type u) [Field k] {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] : IsJ2 X :=
+public theorem isJ2_of_locallyOfFiniteType_over_field (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] : IsJ2 X :=
   isJ2_of_locallyOfFiniteType_of_isJ2 k ((isJ2_of_standard_classes_and_finiteType.{u, u}).1 k) f
 
 /-- **Stacks Project, Tag 07R5.** A scheme locally of finite type over a Noetherian complete
@@ -67,22 +69,22 @@ local ring is J-2. -/
 @[stacks 07R5 "complete_local_case", ega "IV 6.12.8", sga "5 I 3.1.1" "complete local base"]
 public theorem isJ2_of_locallyOfFiniteType_over_completeLocalRing (R : Type u) [CommRing R]
     [IsNoetherianRing R] [IsLocalRing R] [IsPrecomplete (IsLocalRing.maximalIdeal R) R]
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (f : X ⟶ Spec (.of R)) [LocallyOfFiniteType f] :
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.LocallyOfFiniteType f] :
     IsJ2 X :=
   isJ2_of_locallyOfFiniteType_of_isJ2 R ((isJ2_of_standard_classes_and_finiteType.{u, u}).2.1 R) f
 
 /-- **Stacks Project, Tag 07R5.** A scheme locally of finite type over the integers is J-2. -/
 @[stacks 07R5 "integers_case"]
-public theorem isJ2_of_locallyOfFiniteType_over_int {X : Scheme.{0}} [IsLocallyNoetherian X]
-    (f : X ⟶ Spec (.of ℤ)) [LocallyOfFiniteType f] : IsJ2 X :=
+public theorem isJ2_of_locallyOfFiniteType_over_int {X : AlgebraicGeometry.Scheme.{0}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    (f : X ⟶ AlgebraicGeometry.Spec (.of ℤ)) [AlgebraicGeometry.LocallyOfFiniteType f] : IsJ2 X :=
   isJ2_of_locallyOfFiniteType_of_isJ2 ℤ (isJ2_of_standard_classes_and_finiteType.{0, 0}).2.2.1 f
 
 /-- **Stacks Project, Tag 07R5.** A scheme locally of finite type over a Noetherian local ring
 of dimension one is J-2. -/
 @[stacks 07R5 "local_dimension_one_case"]
 public theorem isJ2_of_locallyOfFiniteType_over_localRing_of_dim_one (R : Type u) [CommRing R]
-    [IsNoetherianRing R] [IsLocalRing R] (hR : ringKrullDim R = 1) {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (f : X ⟶ Spec (.of R)) [LocallyOfFiniteType f] : IsJ2 X :=
+    [IsNoetherianRing R] [IsLocalRing R] (hR : ringKrullDim R = 1) {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.LocallyOfFiniteType f] : IsJ2 X :=
   isJ2_of_locallyOfFiniteType_of_isJ2 R
     ((isJ2_of_standard_classes_and_finiteType.{u, u}).2.2.2.1 R hR) f
 
@@ -90,8 +92,8 @@ public theorem isJ2_of_locallyOfFiniteType_over_localRing_of_dim_one (R : Type u
 dimension one is J-2. -/
 @[stacks 07R5 "nagata_dimension_one_case"]
 public theorem isJ2_of_locallyOfFiniteType_over_nagataRing_of_dim_one (R : Type u) [CommRing R]
-    [IsNagataRing R] (hR : ringKrullDim R = 1) {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (f : X ⟶ Spec (.of R)) [LocallyOfFiniteType f] : IsJ2 X :=
+    [IsNagataRing R] (hR : ringKrullDim R = 1) {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.LocallyOfFiniteType f] : IsJ2 X :=
   isJ2_of_locallyOfFiniteType_of_isJ2 R
     ((isJ2_of_standard_classes_and_finiteType.{u, u}).2.2.2.2.1 R inferInstance hR) f
 
@@ -101,9 +103,10 @@ characteristic zero is J-2. -/
   ega "IV 6.12.6" "(i)",
   sga "5 I 3.1.1" "Dedekind char 0 base"]
 public theorem isJ2_of_locallyOfFiniteType_over_dedekindDomain (R : Type u) [CommRing R]
-    [IsDedekindDomain R] [CharZero R] {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (f : X ⟶ Spec (.of R)) [LocallyOfFiniteType f] : IsJ2 X :=
+    [IsDedekindDomain R] [CharZero R] {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.LocallyOfFiniteType f] : IsJ2 X :=
   isJ2_of_locallyOfFiniteType_of_isJ2 R
     ((isJ2_of_standard_classes_and_finiteType.{u, u}).2.2.2.2.2.1 R) f
 
 end AlgebraicGeometry.Scheme
+end Stacks

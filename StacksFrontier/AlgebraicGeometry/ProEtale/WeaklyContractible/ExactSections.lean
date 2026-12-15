@@ -145,7 +145,7 @@ theorem exact_iff_exact_sections_of_weaklyContractibleObjectsSituation
       change ((S.toCycles ≫ S.iCycles).val.app (op U)) x = S.iCycles.val.app (op U) z
       rwa [S.toCycles_i]
     have : Epi φ := (Sheaf.isLocallySurjective_iff_epi' AddCommGrpCat φ).mp
-      (Presheaf.isLocallySurjective_of_hasEnoughObjects_surjective
+      (CategoryTheory.Presheaf.isLocallySurjective_of_hasEnoughObjects_surjective
         (φ := φ.hom) J h.hasEnoughObjects hsurj)
     exact (inferInstance : (SheafOfModules.toSheaf h.O).ReflectsEpimorphisms).reflects
       S.toCycles this

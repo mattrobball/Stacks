@@ -43,6 +43,7 @@ closed subscheme cut out by the vanishing ideal sheaf of the whole space.
 * [Stacks Project, Tag 0F2S](https://stacks.math.columbia.edu/tag/0F2S)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -51,6 +52,7 @@ open Stacks.ZariskiAndSeparation.ReducedInducedLocallyClosed
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The canonical inclusion of the reduced induced scheme on a locally closed subset `T` has
 image exactly `T`.
@@ -60,33 +62,33 @@ alias range_reducedInducedInclusion :=
   Stacks.ZariskiAndSeparation.ReducedInducedLocallyClosed.range_inclusion
 
 /-- If `g ≫ h = f`, then `h (g y) = f y` on points. -/
-private theorem apply_eq_of_comp_eq {X Y Z : Scheme.{u}} {g : X ⟶ Y} {h : Y ⟶ Z} {f : X ⟶ Z}
+private theorem apply_eq_of_comp_eq {X Y Z : AlgebraicGeometry.Scheme.{u}} {g : X ⟶ Y} {h : Y ⟶ Z} {f : X ⟶ Z}
     (hg : g ≫ h = f) (y : X) : h (g y) = f y := by
   rw [← hg]
   rfl
 
 /-- The subscheme of an affine scheme cut out by the vanishing ideal of a closed subset is
 affine. -/
-private theorem isAffine_subscheme_vanishingIdeal {X : Scheme.{u}} [IsAffine X] (C : Closeds X) :
-    IsAffine (Scheme.IdealSheafData.vanishingIdeal C).subscheme :=
-  isAffine_of_isAffineHom (Scheme.IdealSheafData.vanishingIdeal C).subschemeι
+private theorem isAffine_subscheme_vanishingIdeal {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] (C : Closeds X) :
+    AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C).subscheme :=
+  AlgebraicGeometry.isAffine_of_isAffineHom (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C).subschemeι
 
 /-- A morphism from a reduced scheme whose image lies in a locally closed subset `T` factors
 through the reduced induced scheme on `T`.
 
 See [Stacks, Tag 0F2L]. -/
-theorem exists_lift_reducedInduced {X Y : Scheme.{u}} (T : Set X)
-    (hT : IsLocallyClosed T) [IsReduced Y] (f : Y ⟶ X)
+theorem exists_lift_reducedInduced {X Y : AlgebraicGeometry.Scheme.{u}} (T : Set X)
+    (hT : IsLocallyClosed T) [AlgebraicGeometry.IsReduced Y] (f : Y ⟶ X)
     (hf : Set.range f ⊆ T) :
     ∃ g : Y ⟶ reducedInducedScheme T hT, g ≫ reducedInducedInclusion T hT = f := by
   let O := reducedInducedOpen T hT
   let C := reducedInducedClosed T hT
-  let J := Scheme.IdealSheafData.vanishingIdeal C
+  let J := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C
   have hsub : Set.range f ⊆ Set.range O.ι := by
     rintro x ⟨y, rfl⟩
     exact ⟨⟨f y, subset_coborder (hf ⟨y, rfl⟩)⟩, rfl⟩
-  let fO : Y ⟶ O.toScheme := IsOpenImmersion.lift O.ι f hsub
-  have hfac : fO ≫ O.ι = f := IsOpenImmersion.lift_fac _ _ _
+  let fO : Y ⟶ O.toScheme := AlgebraicGeometry.IsOpenImmersion.lift O.ι f hsub
+  have hfac : fO ≫ O.ι = f := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have hsupport : Set.range fO ⊆ (J.support : Set O.toScheme) := by
     change Set.range fO ⊆ Set.preimage Subtype.val T
     rintro x ⟨y, rfl⟩
@@ -99,38 +101,38 @@ theorem exists_lift_reducedInduced {X Y : Scheme.{u}} (T : Set X)
   change g ≫ J.subschemeι ≫ O.ι = f
   rw [← Category.assoc, hg, hfac]
 
-private lemma isAffine_reducedInduced_of_range_eq_of_isReduced {X Y : Scheme.{u}}
-    (T : Set X) (hT : IsLocallyClosed T) [IsAffine Y] [IsReduced Y]
-    (f : Y ⟶ X) [IsImmersion f] [IsAffineHom f] (hrange : Set.range f = T) :
-    IsAffine (reducedInducedScheme T hT) ∧ IsAffineHom (reducedInducedInclusion T hT) := by
+private lemma isAffine_reducedInduced_of_range_eq_of_isReduced {X Y : AlgebraicGeometry.Scheme.{u}}
+    (T : Set X) (hT : IsLocallyClosed T) [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsReduced Y]
+    (f : Y ⟶ X) [AlgebraicGeometry.IsImmersion f] [AlgebraicGeometry.IsAffineHom f] (hrange : Set.range f = T) :
+    AlgebraicGeometry.IsAffine (reducedInducedScheme T hT) ∧ AlgebraicGeometry.IsAffineHom (reducedInducedInclusion T hT) := by
   let incl := reducedInducedInclusion T hT
-  have : IsImmersion incl := by
+  have : AlgebraicGeometry.IsImmersion incl := by
     dsimp [incl, reducedInducedInclusion]
     infer_instance
-  have : IsReduced (reducedInducedScheme T hT) := by
-    change IsReduced (Scheme.IdealSheafData.vanishingIdeal (reducedInducedClosed T hT)).subscheme
+  have : AlgebraicGeometry.IsReduced (reducedInducedScheme T hT) := by
+    change AlgebraicGeometry.IsReduced (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (reducedInducedClosed T hT)).subscheme
     infer_instance
   obtain ⟨g, hg⟩ := exists_lift_reducedInduced T hT f hrange.le
-  have hgPre : IsPreimmersion g := by
-    have : IsPreimmersion (g ≫ incl) := by
+  have hgPre : AlgebraicGeometry.IsPreimmersion g := by
+    have : AlgebraicGeometry.IsPreimmersion (g ≫ incl) := by
       rw [hg]
       infer_instance
-    exact IsPreimmersion.of_comp g incl
+    exact AlgebraicGeometry.IsPreimmersion.of_comp g incl
   have hgsurj : Function.Surjective g := by
     intro z
     obtain ⟨y, hy⟩ := hrange.ge ((range_reducedInducedInclusion T hT).le ⟨z, rfl⟩)
     refine ⟨y, incl.isEmbedding.injective ?_⟩
     exact (apply_eq_of_comp_eq hg y).trans hy
-  have : IsClosedImmersion g :=
-    IsClosedImmersion.of_isPreimmersion g (Set.range_eq_univ.mpr hgsurj ▸ isClosed_univ)
-  have : Surjective g := ⟨hgsurj⟩
-  have : IsIso g := isIso_of_isClosedImmersion_of_surjective g
+  have : AlgebraicGeometry.IsClosedImmersion g :=
+    AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion g (Set.range_eq_univ.mpr hgsurj ▸ isClosed_univ)
+  have : AlgebraicGeometry.Surjective g := ⟨hgsurj⟩
+  have : IsIso g := AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective g
   let e : Y ≅ reducedInducedScheme T hT := asIso g
   have hcomp : e.inv ≫ f = incl := by
     rw [← hg]
     simp [e, incl]
-  refine ⟨IsAffine.of_isIso e.inv, ?_⟩
-  change IsAffineHom incl
+  refine ⟨AlgebraicGeometry.IsAffine.of_isIso e.inv, ?_⟩
+  change AlgebraicGeometry.IsAffineHom incl
   rw [← hcomp]
   infer_instance
 
@@ -139,11 +141,11 @@ scheme maps to `X` by an affine immersion whose image is the locally closed subs
 the reduced induced scheme on `T` is affine and its canonical inclusion into `X` is affine.
 
 See [Stacks, Tag 0F2S]. -/
-theorem isAffine_reducedInduced_of_range_eq {X Y : Scheme.{u}}
-    (T : Set X) (hT : IsLocallyClosed T) [IsAffine Y]
-    (f : Y ⟶ X) [IsImmersion f] [IsAffineHom f] (hrange : Set.range f = T) :
-    IsAffine (reducedInducedScheme T hT) ∧ IsAffineHom (reducedInducedInclusion T hT) := by
-  let J := Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds Y)
+theorem isAffine_reducedInduced_of_range_eq {X Y : AlgebraicGeometry.Scheme.{u}}
+    (T : Set X) (hT : IsLocallyClosed T) [AlgebraicGeometry.IsAffine Y]
+    (f : Y ⟶ X) [AlgebraicGeometry.IsImmersion f] [AlgebraicGeometry.IsAffineHom f] (hrange : Set.range f = T) :
+    AlgebraicGeometry.IsAffine (reducedInducedScheme T hT) ∧ AlgebraicGeometry.IsAffineHom (reducedInducedInclusion T hT) := by
+  let J := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds Y)
   have := isAffine_subscheme_vanishingIdeal (⊤ : Closeds Y)
   have hJrange : Set.range (J.subschemeι ≫ f) = T := by
     change Set.range (f.base ∘ J.subschemeι.base) = T
@@ -155,10 +157,10 @@ theorem isAffine_reducedInduced_of_range_eq {X Y : Scheme.{u}}
 canonical inclusion is an affine morphism.
 
 See [Stacks, Tag 0F2S]. -/
-theorem isAffine_reducedInduced_of_isClosed {X : Scheme.{u}} [IsAffine X] (C : Closeds X) :
-    IsAffine (reducedInducedScheme (C : Set X) C.isClosed'.isLocallyClosed) ∧
-      IsAffineHom (reducedInducedInclusion (C : Set X) C.isClosed'.isLocallyClosed) := by
-  let J := Scheme.IdealSheafData.vanishingIdeal C
+theorem isAffine_reducedInduced_of_isClosed {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] (C : Closeds X) :
+    AlgebraicGeometry.IsAffine (reducedInducedScheme (C : Set X) C.isClosed'.isLocallyClosed) ∧
+      AlgebraicGeometry.IsAffineHom (reducedInducedInclusion (C : Set X) C.isClosed'.isLocallyClosed) := by
+  let J := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C
   have := isAffine_subscheme_vanishingIdeal C
   exact isAffine_reducedInduced_of_range_eq (C : Set X) C.isClosed'.isLocallyClosed J.subschemeι
     (Scheme.IdealSheafData.range_subschemeι_vanishingIdeal C)
@@ -167,13 +169,14 @@ theorem isAffine_reducedInduced_of_isClosed {X : Scheme.{u}} [IsAffine X] (C : C
 affine, and its canonical inclusion is an affine morphism.
 
 See [Stacks, Tag 0F2S]. -/
-theorem isAffine_reducedInduced_of_isAffineOpen {X : Scheme.{u}} (U : X.Opens)
-    (hU : IsAffineOpen U) [IsAffineHom U.ι] :
-    IsAffine (reducedInducedScheme (U : Set X) U.isOpen.isLocallyClosed) ∧
-      IsAffineHom (reducedInducedInclusion (U : Set X) U.isOpen.isLocallyClosed) := by
-  have : IsAffine U.toScheme := hU
+theorem isAffine_reducedInduced_of_isAffineOpen {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
+    (hU : AlgebraicGeometry.IsAffineOpen U) [AlgebraicGeometry.IsAffineHom U.ι] :
+    AlgebraicGeometry.IsAffine (reducedInducedScheme (U : Set X) U.isOpen.isLocallyClosed) ∧
+      AlgebraicGeometry.IsAffineHom (reducedInducedInclusion (U : Set X) U.isOpen.isLocallyClosed) := by
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
   exact isAffine_reducedInduced_of_range_eq _ _ U.ι (by simp)
 
 end AlgebraicGeometry
 
 end
+end Stacks

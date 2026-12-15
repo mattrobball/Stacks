@@ -92,9 +92,10 @@ would add no coverage.
 * [Stacks Project, Tag 085Q](https://stacks.math.columbia.edu/tag/085Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -413,3 +414,4 @@ theorem symmetry_post_reesProj
 end AlgebraicGeometry.Space
 
 end
+end Stacks

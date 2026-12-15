@@ -92,7 +92,7 @@ public structure RegularModelSituation where
   /-- The structure morphism of the curve. -/
   C_to_K : C ⟶ Spec (.of K)
   /-- The curve has dimension one and is a variety over `K`. -/
-  [isCurve : IsCurve K C_to_K]
+  [isCurve : AlgebraicGeometry.IsCurve K C_to_K]
   /-- The curve is smooth over `K`. -/
   [smooth : Smooth C_to_K]
   /-- The total space of the model. -/
@@ -106,7 +106,7 @@ public structure RegularModelSituation where
   /-- The model morphism is quasi-compact, completing the finite type hypothesis. -/
   [quasiCompact : QuasiCompact X_to_R]
   /-- The total space is regular. -/
-  regular : IsRegular X
+  regular : AlgebraicGeometry.IsRegular X
   /-- The given curve is the generic fibre of the model. -/
   genericFiberIso : C ≅ pullback X_to_R (Spec.map (CommRingCat.ofHom (algebraMap R K)))
   /-- The generic-fibre isomorphism respects the structure morphisms to `Spec(K)`. -/

@@ -51,17 +51,19 @@ underlying abelian (pre)sheaves on `X`.
 * [Stacks Project, Lemma 20.34.8 (Tag 0G74)](https://stacks.math.columbia.edu/tag/0G74)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Perfect.AbelianFraction (abelianSheaf abHom)
 open Stacks.Perfect.CechDerivedSupport (equationsClosedSet isClosed_equationsClosedSet)
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Z S : Scheme.{u}}
+variable {X Z S : AlgebraicGeometry.Scheme.{u}}
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -73,10 +75,10 @@ attribute [local instance] isQuasicoherent_relativeDifferentialForms
 along `i`, as a morphism of the underlying abelian presheaves of `i_*Ω^p_{Z/S}` and
 `i_*Ω^{p+1}_{Z/S}` on `X`. -/
 public def pushforwardDeRhamDifferentialPresheafHom (i : Z ⟶ X) (π : X ⟶ S) (p : ℕ) :
-    Scheme.Modules.presheaf
-        ((Scheme.Modules.pushforward i).obj (relativeDifferentialForms (i ≫ π) (p : ℤ))) ⟶
-      Scheme.Modules.presheaf
-        ((Scheme.Modules.pushforward i).obj
+    AlgebraicGeometry.Scheme.Modules.presheaf
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (relativeDifferentialForms (i ≫ π) (p : ℤ))) ⟶
+      AlgebraicGeometry.Scheme.Modules.presheaf
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj
           (relativeDifferentialForms (i ≫ π) ((p + 1 : ℕ) : ℤ))) :=
   (TopCat.Presheaf.pushforward Ab i.base).map (deRhamDifferentialPresheafHom (i ≫ π) p)
 
@@ -93,9 +95,9 @@ underlying abelian sheaves on `X`, through the forgetful functor
 `Stacks.Perfect.AbelianFraction.abelianSheaf`. -/
 public def pushforwardDeRhamDifferentialAbHom (i : Z ⟶ X) (π : X ⟶ S) (p : ℕ) :
     (abelianSheaf X).obj
-        ((Scheme.Modules.pushforward i).obj (relativeDifferentialForms (i ≫ π) (p : ℤ))) ⟶
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (relativeDifferentialForms (i ≫ π) (p : ℤ))) ⟶
       (abelianSheaf X).obj
-        ((Scheme.Modules.pushforward i).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj
           (relativeDifferentialForms (i ≫ π) ((p + 1 : ℕ) : ℤ))) :=
   abHom (pushforwardDeRhamDifferentialPresheafHom i π p)
 
@@ -117,10 +119,10 @@ with `AlgebraicGeometry.Scheme.Hom.formRestriction` as horizontal arrows and the
 differentials, read on the underlying abelian presheaves, as vertical arrows. -/
 public theorem formRestriction_comm_deRhamDifferentialPresheafHom (i : Z ⟶ X) (π : X ⟶ S)
     (p : ℕ) :
-    Scheme.Modules.Hom.mapPresheaf (formRestriction i π (p : ℤ)) ≫
+    AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf (formRestriction i π (p : ℤ)) ≫
         pushforwardDeRhamDifferentialPresheafHom i π p =
       deRhamDifferentialPresheafHom π p ≫
-        Scheme.Modules.Hom.mapPresheaf (formRestriction i π ((p + 1 : ℕ) : ℤ)) := by
+        AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf (formRestriction i π ((p + 1 : ℕ) : ℤ)) := by
   refine NatTrans.ext (funext fun U => AddCommGrpCat.hom_ext (AddMonoidHom.ext fun ω => ?_))
   exact deRhamComplex_d_relativeDifferentialFormsMap i π (i ≫ π) (𝟙 S) (by simp) p U.unop ω
 
@@ -135,7 +137,7 @@ public theorem formRestriction_comm_deRhamDifferentialAbHom (i : Z ⟶ X) (π : 
 
 /-- Restriction of relative `p`-forms to `Z` stays an epimorphism after forgetting the module
 structure. -/
-public theorem epi_abelianSheaf_formRestriction (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S)
+public theorem epi_abelianSheaf_formRestriction (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (π : X ⟶ S)
     (p : ℕ) : Epi ((abelianSheaf X).map (formRestriction i π (p : ℤ))) :=
   have := epi_formRestriction i π p
   inferInstance
@@ -170,7 +172,7 @@ sheaves, and whose right vertical arrow is
 differential of `X/S` supplied by [Stacks, Tag 0G74] part (2) — commutes.  The degree transport
 `AlgebraicGeometry.Scheme.Hom.gysinTargetReindex` identifies the two spellings `p + 1 + c` and
 `p + c + 1` of the target degree. -/
-public def GysinMapCommutesWithDeRham (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {c : ℕ}
+public def GysinMapCommutesWithDeRham (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (π : X ⟶ S) {c : ℕ}
     (f : Fin (c + 1) → Γ(X, ⊤)) (p : ℕ) (hcut : Stacks.Gysin.IsCutOutByEquations i f) : Prop :=
   (abelianSheaf X).map (gysinMap i π f p hcut) ≫ gysinTargetDeRhamMap π f (p + (c + 1)) =
     pushforwardDeRhamDifferentialAbHom i π p ≫
@@ -182,16 +184,16 @@ public def GysinMapCommutesWithDeRham (i : Z ⟶ X) [IsClosedImmersion i] (π : 
 /-- Passing to underlying abelian presheaves with `Scheme.Modules.Hom.mapPresheaf` is
 functorial. -/
 public theorem mapPresheaf_comp {A B C : X.Modules} (a : A ⟶ B) (b : B ⟶ C) :
-    Scheme.Modules.Hom.mapPresheaf (a ≫ b) =
-      Scheme.Modules.Hom.mapPresheaf a ≫ Scheme.Modules.Hom.mapPresheaf b :=
-  (Scheme.Modules.toPresheaf X).map_comp a b
+    AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf (a ≫ b) =
+      AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf a ≫ AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf b :=
+  (AlgebraicGeometry.Scheme.Modules.toPresheaf X).map_comp a b
 
 /-- The degree reindexing of `AlgebraicGeometry.Scheme.Hom.deRhamReindexPresheafHom` is the
 underlying morphism of abelian presheaves of the canonical identification of the two terms of the
 de Rham complex as `𝒪_X`-modules. -/
 public theorem deRhamReindexPresheafHom_eq_mapPresheaf (π : X ⟶ S) {m n : ℕ} (h : m = n) :
     deRhamReindexPresheafHom π h =
-      Scheme.Modules.Hom.mapPresheaf
+      AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf
         (eqToHom (congrArg (relativeDifferentialForms π) (congrArg Nat.cast h))) := by
   subst h
   simp only [deRhamReindexPresheafHom, HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom,
@@ -213,7 +215,7 @@ public theorem formFractionClass_comm_eqToHom (π : X ⟶ S) {c : ℕ} (f : Fin 
 
 /-- Precomposing the left-hand composite of the square of [Stacks, Tag 0G85] for the Gysin map
 with restriction of forms to `Z` turns the Gysin map into the Gysin formula. -/
-public theorem precomp_gysinMap_left (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {c : ℕ}
+public theorem precomp_gysinMap_left (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (π : X ⟶ S) {c : ℕ}
     (f : Fin (c + 1) → Γ(X, ⊤)) (p : ℕ) (hcut : Stacks.Gysin.IsCutOutByEquations i f) :
     (abelianSheaf X).map (formRestriction i π (p : ℤ)) ≫
         (abelianSheaf X).map (gysinMap i π f p hcut) ≫
@@ -225,7 +227,7 @@ public theorem precomp_gysinMap_left (i : Z ⟶ X) [IsClosedImmersion i] (π : X
 /-- Precomposing the right-hand composite of the square of [Stacks, Tag 0G85] for the Gysin map
 with restriction of forms to `Z` gives the de Rham differential of `X/S` followed by the Gysin
 formula. -/
-public theorem precomp_gysinMap_right (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {c : ℕ}
+public theorem precomp_gysinMap_right (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (π : X ⟶ S) {c : ℕ}
     (f : Fin (c + 1) → Γ(X, ⊤)) (p : ℕ) (hcut : Stacks.Gysin.IsCutOutByEquations i f)
     (hdeg : ((p + 1 : ℕ) : ℤ) + ((c + 1 : ℕ) : ℤ) = ((p + (c + 1) + 1 : ℕ) : ℤ)) :
     (abelianSheaf X).map (formRestriction i π (p : ℤ)) ≫
@@ -269,9 +271,9 @@ and `p + c + 1`, read on the underlying abelian presheaves, is
 `AlgebraicGeometry.Scheme.Hom.deRhamReindexPresheafHom` for the natural numbers `p + 1 + c` and
 `p + c + 1`. -/
 public theorem mapPresheaf_eqToHom_eq_deRhamReindexPresheafHom (π : X ⟶ S) (c p : ℕ) :
-    (show Scheme.Modules.presheaf (relativeDifferentialForms π ((p + 1 + (c + 1) : ℕ) : ℤ)) ⟶
-          Scheme.Modules.presheaf (relativeDifferentialForms π ((p + (c + 1) + 1 : ℕ) : ℤ)) from
-        Scheme.Modules.Hom.mapPresheaf
+    (show AlgebraicGeometry.Scheme.Modules.presheaf (relativeDifferentialForms π ((p + 1 + (c + 1) : ℕ) : ℤ)) ⟶
+          AlgebraicGeometry.Scheme.Modules.presheaf (relativeDifferentialForms π ((p + (c + 1) + 1 : ℕ) : ℤ)) from
+        AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf
           (eqToHom (congrArg (relativeDifferentialForms π) (gysinTargetDegree_eq (c := c) p)))) =
       deRhamReindexPresheafHom π (show p + 1 + (c + 1) = p + (c + 1) + 1 by omega) :=
   (deRhamReindexPresheafHom_eq_mapPresheaf π _).symm
@@ -281,9 +283,9 @@ presheaves, is the wedge factor followed by
 `AlgebraicGeometry.Scheme.Hom.deRhamReindexPresheafHom`. -/
 public theorem mapPresheaf_gysinWedgeHom_comp_eqToHom (π : X ⟶ S) {c : ℕ}
     (f : Fin (c + 1) → Γ(X, ⊤)) (p : ℕ) :
-    Scheme.Modules.Hom.mapPresheaf (gysinWedgeHom π f ((p + 1 : ℕ) : ℤ) ≫
+    AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf (gysinWedgeHom π f ((p + 1 : ℕ) : ℤ) ≫
         eqToHom (congrArg (relativeDifferentialForms π) (gysinTargetDegree_eq (c := c) p))) =
-      Scheme.Modules.Hom.mapPresheaf (gysinWedgeHom π f ((p + 1 : ℕ) : ℤ)) ≫
+      AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf (gysinWedgeHom π f ((p + 1 : ℕ) : ℤ)) ≫
         deRhamReindexPresheafHom π (show p + 1 + (c + 1) = p + (c + 1) + 1 by omega) :=
   (mapPresheaf_comp _ _).trans
     (whisker_eq _ (mapPresheaf_eqToHom_eq_deRhamReindexPresheafHom π c p))
@@ -295,7 +297,7 @@ public theorem abelianSheaf_map_gysinWedgeHom_comp_eqToHom (π : X ⟶ S) {c : �
     (f : Fin (c + 1) → Γ(X, ⊤)) (p : ℕ) :
     (abelianSheaf X).map (gysinWedgeHom π f ((p + 1 : ℕ) : ℤ) ≫
         eqToHom (congrArg (relativeDifferentialForms π) (gysinTargetDegree_eq (c := c) p))) =
-      abHom (Scheme.Modules.Hom.mapPresheaf (gysinWedgeHom π f ((p + 1 : ℕ) : ℤ)) ≫
+      abHom (AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf (gysinWedgeHom π f ((p + 1 : ℕ) : ℤ)) ≫
         deRhamReindexPresheafHom π (show p + 1 + (c + 1) = p + (c + 1) + 1 by omega)) :=
   (Stacks.Perfect.AbelianFraction.abelianSheaf_map _).trans
     (congrArg abHom (mapPresheaf_gysinWedgeHom_comp_eqToHom π f p))
@@ -306,7 +308,7 @@ public theorem abelianSheaf_map_gysinFormulaHom_reindex_eq (π : X ⟶ S) {c : �
     (f : Fin (c + 1) → Γ(X, ⊤)) (p : ℕ) :
     (abelianSheaf X).map (gysinFormulaHom π f ((p + 1 : ℕ) : ℤ) ≫
         gysinTargetReindex π f (gysinTargetDegree_eq (c := c) p)) =
-      abHom (Scheme.Modules.Hom.mapPresheaf (gysinWedgeHom π f ((p + 1 : ℕ) : ℤ)) ≫
+      abHom (AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf (gysinWedgeHom π f ((p + 1 : ℕ) : ℤ)) ≫
           deRhamReindexPresheafHom π (show p + 1 + (c + 1) = p + (c + 1) + 1 by omega)) ≫
         (abelianSheaf X).map (formFractionClass π f ((p + (c + 1) + 1 : ℕ) : ℤ)) :=
   (abelianSheaf_map_gysinFormulaHom_comp_gysinTargetReindex π f (p + 1) (p + (c + 1) + 1)
@@ -323,7 +325,7 @@ public theorem abelianSheaf_map_gysinFormulaHom_reindex_eq (π : X ⟶ S) {c : �
 
 of `AlgebraicGeometry.Scheme.Hom.GysinMapCommutesWithDeRham` commutes. -/
 @[stacks 0G85]
-public theorem gysinMapCommutesWithDeRham (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {c : ℕ}
+public theorem gysinMapCommutesWithDeRham (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (π : X ⟶ S) {c : ℕ}
     (f : Fin (c + 1) → Γ(X, ⊤)) (p : ℕ) (hcut : Stacks.Gysin.IsCutOutByEquations i f) :
     GysinMapCommutesWithDeRham i π f p hcut := by
   have hepi := epi_abelianSheaf_formRestriction i π p
@@ -336,3 +338,4 @@ public theorem gysinMapCommutesWithDeRham (i : Z ⟶ X) [IsClosedImmersion i] (�
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

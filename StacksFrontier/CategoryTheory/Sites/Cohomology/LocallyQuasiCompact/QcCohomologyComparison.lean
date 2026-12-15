@@ -411,7 +411,7 @@ theorem qcTopologicalAbelianDirectImage_comp_spaceGlobalSections :
 `RΓ(X, -) ⟶ ā_X^{-1} ⋙ RΓ_{qc}(X, -)` for the adjunction `a_X^{-1} ⊣ a_{X,*}`. -/
 def qcDerivedGlobalSectionsPullback :
     (spaceGlobalSections.{u, w, v} S X).rightDerivedFunctorPlus ⟶
-      (qcTopologicalAbelianInverseImage.{u, w, v} S X).mapDerivedCategoryPlus ⋙
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (qcTopologicalAbelianInverseImage.{u, w, v} S X)) ⋙
         (qcGlobalSections.{u, w, v} S X).rightDerivedFunctorPlus :=
   Stacks.LerayPullbackComparison.lerayPullback
     (qcTopologicalAbelianComparisonAdjunction.{u, w, v} S X)
@@ -441,7 +441,7 @@ naturally in `K`. -/
 hypercohomology read as the cohomology of the right derived functor of global sections on D^+"]
 def qcHypercohomologyComparisonIso (n : ℤ) :
     spaceHypercohomology.{u, w, v} S X n ≅
-      (qcTopologicalAbelianInverseImage.{u, w, v} S X).mapDerivedCategoryPlus ⋙
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (qcTopologicalAbelianInverseImage.{u, w, v} S X)) ⋙
         qcHypercohomology.{u, w, v} S X n :=
   have : ∀ K, IsIso ((qcDerivedGlobalSectionsPullback.{u, w, v} S X).app K) := fun K =>
     have := isIso_qcTopologicalDerivedUnit_app.{u, w, v} S X K

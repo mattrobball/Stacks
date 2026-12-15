@@ -73,6 +73,7 @@ may live in two different universes.
 * [Stacks Project, Tag 01NY](https://stacks.math.columbia.edu/tag/01NY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite
@@ -80,8 +81,9 @@ open CategoryTheory TopologicalSpace Opposite
 universe u v
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {T T' T'' W W' : Scheme.{u}}
+variable {T T' T'' W W' : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Factoring a morphism out of a quasi-compact scheme -/
 
@@ -99,16 +101,16 @@ theorem exists_factorization_of_directed {ι : Type*} [Nonempty ι] {U : ι → 
   have hcov : Set.range g ⊆ ⋃ i, ((U i : T.Opens) : Set T) := by
     rw [hU.iSup_set_eq_univ]
     exact Set.subset_univ _
-  obtain ⟨t, ht⟩ := (isCompact_range (Scheme.Hom.continuous g)).elim_finite_subcover
+  obtain ⟨t, ht⟩ := (isCompact_range (AlgebraicGeometry.Scheme.Hom.continuous g)).elim_finite_subcover
     (fun i => ((U i : T.Opens) : Set T)) (fun i => (U i).is_open') hcov
   obtain ⟨i, hi⟩ := hdir.finset_le t
   have hsub : Set.range g ⊆ Set.range (U i).ι := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact ht.trans (Set.iUnion₂_subset fun j hj => hi j hj)
-  exact ⟨i, IsOpenImmersion.lift _ g hsub, IsOpenImmersion.lift_fac _ _ _⟩
+  exact ⟨i, AlgebraicGeometry.IsOpenImmersion.lift _ g hsub, AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
 
 /-- The empty open is quasi-compact, so a scheme has at least one quasi-compact open. -/
-instance nonempty_compactOpens : Nonempty T.CompactOpens :=
+instance nonempty_compactOpens : Nonempty (CompactOpens T) :=
   ⟨⟨⊥, by rw [Opens.coe_bot]; exact isCompact_empty⟩⟩
 
 /-- **A morphism out of a quasi-compact scheme factors through a quasi-compact open of its
@@ -120,7 +122,7 @@ The factorization is unique for a given open, `V.ι` being a monomorphism; see
 theorem exists_compactOpen_factorization [CompactSpace W] (g : W ⟶ T) :
     ∃ (V : T.Opens) (_ : IsCompact (V : Set T)) (h : W ⟶ V.toScheme), h ≫ V.ι = g := by
   obtain ⟨V, h, hfac⟩ := exists_factorization_of_directed
-    (U := fun V : T.CompactOpens => (V : T.Opens)) (isOpenCover_compactOpens T)
+    (U := fun V : (CompactOpens T) => (V : T.Opens)) (isOpenCover_compactOpens T)
     (fun V V' => ⟨⟨V ⊔ V', by rw [Opens.coe_sup]; exact V.property.union V'.property⟩,
       le_sup_left, le_sup_right⟩) g
   exact ⟨V.val, V.property, h, hfac⟩
@@ -152,7 +154,7 @@ def compactOpenFactorization (hW : CompactSpace W) (g : W ⟶ T) : CompactOpenFa
 
 /-! ### The two forms of the extension -/
 
-variable (Φ : Scheme.{u}ᵒᵖ ⥤ Type v)
+variable (Φ : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type v)
 
 /-- **The extension of a functor `Φ : Sch^{opp} ⟶ Sets` to an arbitrary test scheme `T`**: the
 limit of the sets `Φ(W)` over the morphisms `g : W ⟶ T` out of a quasi-compact scheme `W`.
@@ -161,18 +163,18 @@ An element is a rule assigning to each such `g` an element of `Φ(W)`, compatibl
 precomposition. Restricted to the inclusions of the quasi-compact opens of `T` this is the limit
 `lim_{V ⊆ T quasi-compact open} Φ(V)` the Stacks Project writes, by `QcExtension.equivQcOpen`;
 indexing by all quasi-compact test objects instead makes the functoriality in `T` a reindexing. -/
-structure QcExtension (T : Scheme.{u}) : Type (max (u + 1) v) where
+structure QcExtension (T : AlgebraicGeometry.Scheme.{u}) : Type (max (u + 1) v) where
   /-- The element of `Φ(W)` recorded at a morphism `g : W ⟶ T` out of a quasi-compact `W`. -/
-  val : ∀ W : Scheme.{u}, CompactSpace W → (W ⟶ T) → Φ.obj (op W)
+  val : ∀ W : AlgebraicGeometry.Scheme.{u}, CompactSpace W → (W ⟶ T) → Φ.obj (op W)
   /-- The recorded elements are compatible with precomposition. -/
-  compat : ∀ (W W' : Scheme.{u}) (hW : CompactSpace W) (hW' : CompactSpace W') (h : W' ⟶ W)
+  compat : ∀ (W W' : AlgebraicGeometry.Scheme.{u}) (hW : CompactSpace W) (hW' : CompactSpace W') (h : W' ⟶ W)
     (g : W ⟶ T), Φ.map h.op (val W hW g) = val W' hW' (h ≫ g)
 
 attribute [ext] QcExtension
 
 /-- **The Stacks Project's own form of the extension**: the limit of the sets `Φ(V)` over the
 quasi-compact *opens* `V` of `T`, a family compatible with the inclusions between them. -/
-structure QcOpenExtension (T : Scheme.{u}) : Type (max u v) where
+structure QcOpenExtension (T : AlgebraicGeometry.Scheme.{u}) : Type (max u v) where
   /-- The element of `Φ(V)` recorded at a quasi-compact open `V ⊆ T`. -/
   val : ∀ V : T.Opens, IsCompact (V : Set T) → Φ.obj (op V.toScheme)
   /-- The recorded elements are compatible with the inclusions. -/
@@ -210,7 +212,7 @@ theorem QcExtension.pullback_comp (f : T' ⟶ T) (f' : T'' ⟶ T') (s : QcExtens
 
 /-- **The extension as a functor `Sch^{opp} ⟶ Sets`.** The two functor laws are
 `QcExtension.pullback_id` and `QcExtension.pullback_comp`. -/
-def QcExtension.functor : Scheme.{u}ᵒᵖ ⥤ Type (max (u + 1) v) where
+def QcExtension.functor : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type (max (u + 1) v) where
   obj T := QcExtension Φ T.unop
   map φ := TypeCat.ofHom (QcExtension.pullback Φ φ.unop)
   map_id _ := TypeCat.homEquiv.injective (funext fun s => QcExtension.pullback_id Φ s)
@@ -218,17 +220,17 @@ def QcExtension.functor : Scheme.{u}ᵒᵖ ⥤ Type (max (u + 1) v) where
     TypeCat.homEquiv.injective (funext fun s => QcExtension.pullback_comp Φ φ.unop χ.unop s)
 
 /-- The extension functor sends `T` to `QcExtension Φ T.unop`. -/
-@[simp] theorem QcExtension.functor_obj (T : Scheme.{u}ᵒᵖ) :
+@[simp] theorem QcExtension.functor_obj (T : AlgebraicGeometry.Scheme.{u}ᵒᵖ) :
     (QcExtension.functor Φ).obj T = QcExtension Φ T.unop := rfl
 
 /-- The extension functor acts on a morphism `φ` by `QcExtension.pullback Φ φ.unop`. -/
-@[simp] theorem QcExtension.functor_map {S T : Scheme.{u}ᵒᵖ} (φ : S ⟶ T)
+@[simp] theorem QcExtension.functor_map {S T : AlgebraicGeometry.Scheme.{u}ᵒᵖ} (φ : S ⟶ T)
     (s : QcExtension Φ S.unop) :
     (QcExtension.functor Φ).map φ s = QcExtension.pullback Φ φ.unop s := rfl
 
 /-- **On a quasi-compact test scheme the extension is `Φ` itself.** The identity of `T` is a
 terminal object of the index of the limit, so a compatible family is its value there. -/
-def QcExtension.equivObj (T : Scheme.{u}) (hT : CompactSpace T) :
+def QcExtension.equivObj (T : AlgebraicGeometry.Scheme.{u}) (hT : CompactSpace T) :
     QcExtension Φ T ≃ Φ.obj (op T) where
   toFun s := s.val T hT (𝟙 T)
   invFun x :=
@@ -262,7 +264,7 @@ theorem QcOpenExtension.map_val_eq (r : QcOpenExtension Φ T) {g : W ⟶ T}
   have hhom : c.hom ≫ T.homOfLE (le_sup_left : c.opens ≤ c.opens ⊔ c'.opens)
       = c'.hom ≫ T.homOfLE (le_sup_right : c'.opens ≤ c.opens ⊔ c'.opens) := by
     rw [← cancel_mono (f := (c.opens ⊔ c'.opens : T.Opens).ι), Category.assoc, Category.assoc,
-      Scheme.homOfLE_ι, Scheme.homOfLE_ι, c.fac, c'.fac]
+      AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.Scheme.homOfLE_ι, c.fac, c'.fac]
   rw [← key c le_sup_left, ← key c' le_sup_right, hhom]
 
 /-- **The element of `Φ(W)` that a family indexed by the quasi-compact opens assigns to a
@@ -286,7 +288,7 @@ def QcExtension.toQcOpen (s : QcExtension Φ T) : QcOpenExtension Φ T where
   val V hV := s.val V.toScheme (isCompact_iff_compactSpace.mp hV) V.ι
   compat V V' hV hV' h := by
     rw [s.compat V.toScheme V'.toScheme (isCompact_iff_compactSpace.mp hV)
-      (isCompact_iff_compactSpace.mp hV') (T.homOfLE h) V.ι, Scheme.homOfLE_ι]
+      (isCompact_iff_compactSpace.mp hV') (T.homOfLE h) V.ι, AlgebraicGeometry.Scheme.homOfLE_ι]
 
 /-- Extending a family indexed by the quasi-compact opens to all quasi-compact test objects. -/
 def QcOpenExtension.toQcExtension (r : QcOpenExtension Φ T) : QcExtension Φ T where
@@ -308,7 +310,7 @@ monomorphism.
 So the extension constructed here *is* the inverse limit
 `lim_{V ⊆ T quasi-compact open} Φ(V)` of the Stacks Project; the index is enlarged only to make
 the functoriality in `T` a reindexing. -/
-def QcExtension.equivQcOpen (T : Scheme.{u}) : QcExtension Φ T ≃ QcOpenExtension Φ T where
+def QcExtension.equivQcOpen (T : AlgebraicGeometry.Scheme.{u}) : QcExtension Φ T ≃ QcOpenExtension Φ T where
   toFun := QcExtension.toQcOpen Φ
   invFun := QcOpenExtension.toQcExtension Φ
   left_inv s := by
@@ -334,18 +336,18 @@ def QcExtension.equivQcOpen (T : Scheme.{u}) : QcExtension Φ T ≃ QcOpenExtens
 This is exactly what a representability statement for `Φ` restricted to quasi-compact test
 schemes supplies, and `QcClassifying.representableBy` turns it into a representation of the
 extension of `Φ` by `X` on *all* test schemes. -/
-structure QcClassifying (X : Scheme.{u}) where
+structure QcClassifying (X : AlgebraicGeometry.Scheme.{u}) where
   /-- The morphism `W ⟶ X` classifying an element of `Φ(W)`, for `W` quasi-compact. -/
-  hom : ∀ W : Scheme.{u}, CompactSpace W → Φ.obj (op W) → (W ⟶ X)
+  hom : ∀ W : AlgebraicGeometry.Scheme.{u}, CompactSpace W → Φ.obj (op W) → (W ⟶ X)
   /-- Naturality: the morphism classifying a restricted element is the restricted morphism. -/
-  hom_map : ∀ (W W' : Scheme.{u}) (hW : CompactSpace W) (hW' : CompactSpace W') (h : W' ⟶ W)
+  hom_map : ∀ (W W' : AlgebraicGeometry.Scheme.{u}) (hW : CompactSpace W) (hW' : CompactSpace W') (h : W' ⟶ W)
     (x : Φ.obj (op W)), hom W' hW' (Φ.map h.op x) = h ≫ hom W hW x
   /-- Every morphism out of a quasi-compact scheme is classified by exactly one element. -/
-  bijective : ∀ (W : Scheme.{u}) (hW : CompactSpace W), Function.Bijective (hom W hW)
+  bijective : ∀ (W : AlgebraicGeometry.Scheme.{u}) (hW : CompactSpace W), Function.Bijective (hom W hW)
 
 section Representability
 
-variable {Φ} {X : Scheme.{u}} (c : QcClassifying Φ X)
+variable {Φ} {X : AlgebraicGeometry.Scheme.{u}} (c : QcClassifying Φ X)
 
 /-- The bijection `Φ(W) ≃ Mor(W, X)` of a classifying datum, at a quasi-compact `W`. -/
 def QcClassifying.equiv (hW : CompactSpace W) : Φ.obj (op W) ≃ (W ⟶ X) :=
@@ -386,7 +388,7 @@ theorem QcClassifying.existsUnique_hom (s : QcExtension Φ T) :
   refine existsUnique_hom_of_compatible_compactOpens T _ ?_
   intro V V' hV hV' hVV'
   rw [c.hom_val_comp s (isCompact_iff_compactSpace.mp hV')
-    (isCompact_iff_compactSpace.mp hV) (T.homOfLE hVV') V'.ι, Scheme.homOfLE_ι]
+    (isCompact_iff_compactSpace.mp hV) (T.homOfLE hVV') V'.ι, AlgebraicGeometry.Scheme.homOfLE_ι]
 
 /-- **The morphism `T ⟶ X` that a compatible family glues to.** -/
 def QcClassifying.toHom (s : QcExtension Φ T) : T ⟶ X := (c.existsUnique_hom s).choose
@@ -458,7 +460,7 @@ theorem QcClassifying.ofHom_toHom (s : QcExtension Φ T) : c.ofHom (c.toHom s) =
 
 /-- **The bijection `Φ^{qc}(T) ≃ Mor(T, X)`** for an arbitrary scheme `T`, attached to a
 representation of `Φ` on the quasi-compact test schemes. -/
-def QcClassifying.classifyingEquiv (T : Scheme.{u}) : QcExtension Φ T ≃ (T ⟶ X) where
+def QcClassifying.classifyingEquiv (T : AlgebraicGeometry.Scheme.{u}) : QcExtension Φ T ≃ (T ⟶ X) where
   toFun := c.toHom
   invFun := c.ofHom
   left_inv := c.ofHom_toHom
@@ -491,3 +493,4 @@ end Representability
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

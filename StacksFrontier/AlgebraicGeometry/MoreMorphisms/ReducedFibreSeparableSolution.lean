@@ -61,17 +61,19 @@ alongside, which is why it appears as a separate conjunct.
 * [Stacks Project, Tag 032U](https://stacks.math.columbia.edu/tag/032U)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A] [IsDedekindDomain A]
   (K : Type u) [Field K] [Algebra A K] [IsFractionRing A K]
-  {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [Flat f] [LocallyOfFiniteType f] [IsNormal X]
+  {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFiniteType f] [IsNormal X]
 
 /-- **`K₁` is a separable solution for the extension of discrete valuation rings at `x`.** For
 `x` a generic point of an irreducible component of its own fibre, that fibre not the generic one,
@@ -237,3 +239,4 @@ theorem exists_finite_extension_forall_isSeparableSolution_stalk (hA : IsNagataR
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -188,7 +188,7 @@ def complexIdMonoidal :
       (Discrete ↥(ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ)
         (ComplexShape.up ℤ) ⁻¹' {n})) (idStrictToSheafTensor R) := fun _ =>
     inferInstanceAs (PreservesColimitsOfShape _ (𝟭 (ModSS.{u, u} R)))
-  exact Functor.mapHomologicalComplexMonoidal (c := ComplexShape.up ℤ) (idStrictToSheafTensor R)
+  exact CategoryTheory.Functor.mapHomologicalComplexMonoidal (c := ComplexShape.up ℤ) (idStrictToSheafTensor R)
 
 /-- **An exact pairing of complexes for the tensor product of Stacks 01CA is one for the re-seated
 tensor product**, by `complexIdMonoidal`. -/
@@ -196,7 +196,7 @@ tensor product**, by `complexIdMonoidal`. -/
 def exactPairingSheafTensorOfStrict {K L : CochainComplex (Mod.{u, u} R) ℤ}
     (p : @ExactPairing _ _ (monoidalCategoryCochainComplex R) K L) :
     @ExactPairing _ _ (sheafTensorComplexMonoidal R) K L :=
-  @ExactPairing.map _ _ _ _ (monoidalCategoryCochainComplex R) (sheafTensorComplexMonoidal R)
+  @CategoryTheory.ExactPairing.map _ _ _ _ (monoidalCategoryCochainComplex R) (sheafTensorComplexMonoidal R)
     ((idStrictToSheafTensor R).mapHomologicalComplex (ComplexShape.up ℤ))
     (complexIdMonoidal R) K L p
 

@@ -38,9 +38,10 @@ in question is the change-of-fields morphism along `l/κ(u₀)` of the morphism 
 categories at the residue field itself, and change of fields preserves smoothness.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -341,7 +342,7 @@ private theorem isSmooth_induced_of_deformation_lifting
 
 
 private theorem isSmooth_slice_of_deformation_lifting
-    (c : p.ChoiceOfPullbacks)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     (G : InducedPredeformationFunctor iΛ
       (Over.forget (p.obj x) ⋙ Over.post B.inclusion) (p ⋙ Over.post B.inclusion)
       (c.sliceFunctor (⟨x, rfl⟩ : p.Fiber (p.obj x)))
@@ -423,7 +424,7 @@ private theorem isSmooth_slice_of_deformation_lifting
       arrow_base := by
         have hmap := IsHomLift.fac' p (𝟙 (p.obj b.point)) α
         simp only [Over.mk_left, ObjectProperty.ι_obj, Functor.comp_obj, Functor.comp_map, hmap,
-          Functor.ChoiceOfPullbacks.sliceFunctor_obj, eqToHom_refl, Category.id_comp, Over.post_map,
+          CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor_obj, eqToHom_refl, Category.id_comp, Over.post_map,
           ObjectProperty.ι_map, Over.eqToHom_left, ObjectProperty.eqToHom_hom, Over.homMk_left,
           eqToHom_trans, ArtinianLocalAlgCat.id_hom, AlgHom.toRingHom_eq_coe]
         change 𝟙 _ = Spec.map (𝟙 _)
@@ -466,7 +467,7 @@ private theorem isSmooth_slice_of_deformation_lifting
   exact c.sliceFunctor_map_fac _ hm.arrow
 
 private theorem deformation_lifting_of_isSmooth_slice
-    (c : p.ChoiceOfPullbacks)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     (G : InducedPredeformationFunctor iΛ
       (Over.forget (p.obj x) ⋙ Over.post B.inclusion) (p ⋙ Over.post B.inclusion)
       (c.sliceFunctor (⟨x, rfl⟩ : p.Fiber (p.obj x)))
@@ -538,7 +539,7 @@ private theorem deformation_lifting_of_isSmooth_slice
   exact c.sliceFunctor_map_fac _ _
 
 private theorem isSmooth_slice_of_isSmooth_stalk
-    (c : p.ChoiceOfPullbacks)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     (s : S) [Algebra (S.presheaf.stalk s) l]
     (iR : Spec (.of (S.presheaf.stalk s : Type u)) ⟶ S) (hiR : iR = S.fromSpecStalk s)
     (hpoint : Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s) l)) ≫ iR =
@@ -782,7 +783,7 @@ restricting, read off over the base of the `k`-level deformation. The other half
 base-compatibility input of `basedIso_changeOfFieldFunctor`. -/
 private theorem basedIso_changeOfFieldFunctor_baseTarget
     (T : Deformation.ChangeOfFieldsSituation.{u, u, u}) (iT : Spec (.of T.Λ) ⟶ S)
-    (c : p.ChoiceOfPullbacks)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     (uκ uₗ : Over (p.obj x))
     (huκ : (Over.forget (p.obj x) ⋙ Over.post B.inclusion).obj uκ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.k)) ≫ iT))
@@ -860,7 +861,7 @@ two structure morphisms to `x` agree once that identification is made. This is t
 base-compatibility input of `basedIso_of_deformation_maps` for `basedIso_changeOfFieldFunctor`. -/
 private theorem basedIso_changeOfFieldFunctor_base
     (T : Deformation.ChangeOfFieldsSituation.{u, u, u}) (iT : Spec (.of T.Λ) ⟶ S)
-    (c : p.ChoiceOfPullbacks)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     (uκ uₗ : Over (p.obj x))
     (huκ : (Over.forget (p.obj x) ⋙ Over.post B.inclusion).obj uκ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.k)) ≫ iT))
@@ -927,7 +928,7 @@ restrict the slice first and then map to `𝒳`, or map first and then restrict 
 canonical isomorphism over `𝒞_{Λ,l}`. -/
 private theorem basedIso_changeOfFieldFunctor
     (T : Deformation.ChangeOfFieldsSituation.{u, u, u}) (iT : Spec (.of T.Λ) ⟶ S)
-    (hp : p.IsFiberedInGroupoids) (c : p.ChoiceOfPullbacks)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     (uκ uₗ : Over (p.obj x))
     (huκ : (Over.forget (p.obj x) ⋙ Over.post B.inclusion).obj uκ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.k)) ≫ iT))
@@ -1109,7 +1110,7 @@ field (Stacks 07WD) preserves smoothness, so smoothness of the morphism of prede
 categories at a `k`-valued point of `U` transfers to the `l`-valued point above it. -/
 private theorem isSmooth_slice_of_isSmooth_residueField [IsLocallyNoetherian S]
     (T : Deformation.ChangeOfFieldsSituation.{u, u, u}) (iT : Spec (.of T.Λ) ⟶ S)
-    (hp : p.IsFiberedInGroupoids) (c : p.ChoiceOfPullbacks)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     (uκ uₗ : Over (p.obj x))
     (huκ : (Over.forget (p.obj x) ⋙ Over.post B.inclusion).obj uκ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.k)) ≫ iT))
@@ -1141,7 +1142,7 @@ private theorem isSmooth_slice_of_isSmooth_residueField [IsLocallyNoetherian S]
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.l)) ≫ iT) :=
     imageBasePoint iT (Over.forget (p.obj x) ⋙ Over.post B.inclusion) q F
       (sliceFunctor_comp_post B S hS p c x) uₗ huₗ
-  let hps := Functor.IsFiberedInGroupoids.over_forget (p.obj x)
+  let hps := CategoryTheory.Functor.IsFiberedInGroupoids.over_forget (p.obj x)
   have hδcart : (Over.forget (p.obj x)).IsCartesian
       ((Over.forget (p.obj x)).map δ) δ := by
     let := hps.isStronglyCartesian δ
@@ -1227,7 +1228,7 @@ If `𝒳` satisfies (RS) and `x` is versal at `u₀`, then the morphism of prede
 categories `𝓕_{(Sch/U)_fppf, l, u_{l,0}} ⟶ 𝓕_{𝒳, l, x_{l,0}}` is smooth. -/
 @[stacks 07XG]
 public theorem isSmooth_mapPredeformationCategory_of_isVersalAt
-    [IsLocallyNoetherian S] (hp : p.IsFiberedInGroupoids)
+    [IsLocallyNoetherian S] (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hU : LocallyOfFiniteType ((p ⋙ Over.post B.inclusion).obj x).hom)
     (u₀ : ((p ⋙ Over.post B.inclusion).obj x).left)
     (hu₀ : AlgebraicGeometry.IsFiniteTypePoint u₀)
@@ -1245,8 +1246,8 @@ public theorem isSmooth_mapPredeformationCategory_of_isVersalAt
     (mapPredeformationCategory iΛ
       (Over.forget (p.obj x) ⋙ Over.post B.inclusion)
       (p ⋙ Over.post B.inclusion)
-      (p.chosenPullbacks.sliceFunctor (⟨x, rfl⟩ : p.Fiber (p.obj x)))
-      (sliceFunctor_comp_post B S hS p p.chosenPullbacks x) uₗ₀ huₗ₀).toBasedFunctor := by
+      ((CategoryTheory.Functor.chosenPullbacks p).sliceFunctor (⟨x, rfl⟩ : p.Fiber (p.obj x)))
+      (sliceFunctor_comp_post B S hS p (CategoryTheory.Functor.chosenPullbacks p) x) uₗ₀ huₗ₀).toBasedFunctor := by
   let : p.IsFibered := hp.isFibered
   let q := p ⋙ Over.post B.inclusion
   let U := q.obj x
@@ -1264,35 +1265,35 @@ public theorem isSmooth_mapPredeformationCategory_of_isVersalAt
   have huκ : (Over.forget (p.obj x) ⋙ Over.post B.inclusion).obj uκ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap R k)) ≫ iR) :=
     residueFieldSlicePoint_base_eq_stalk B S hS p x u₀ hκ
-  let F := p.chosenPullbacks.sliceFunctor (⟨x, rfl⟩ : p.Fiber (p.obj x))
+  let F := (CategoryTheory.Functor.chosenPullbacks p).sliceFunctor (⟨x, rfl⟩ : p.Fiber (p.obj x))
   let xκ := F.obj uκ
-  let aκ : xκ ⟶ x := p.chosenPullbacks.map uκ.hom (⟨x, rfl⟩ : p.Fiber (p.obj x))
+  let aκ : xκ ⟶ x := (CategoryTheory.Functor.chosenPullbacks p).map uκ.hom (⟨x, rfl⟩ : p.Fiber (p.obj x))
   have hxκ : q.obj xκ = Over.mk (Spec.map (CommRingCat.ofHom (algebraMap R k)) ≫ iR) :=
     imageBasePoint iR (Over.forget (p.obj x) ⋙ Over.post B.inclusion) q F
-      (sliceFunctor_comp_post B S hS p p.chosenPullbacks x) uκ huκ
+      (sliceFunctor_comp_post B S hS p (CategoryTheory.Functor.chosenPullbacks p) x) uκ huκ
   have haκ : eqToHom (congrArg Over.left hxκ).symm ≫ (q.map aκ).left ≫
       eqToHom (congrArg Over.left (show q.obj x = U from rfl)) =
         U.left.fromSpecResidueField u₀ := by
     simp only [eqToHom_refl, Category.comp_id]
     exact
-      (chosenPullback_fieldPointMap B S hS p x iR uκ huκ p.chosenPullbacks hxκ).trans
+      (chosenPullback_fieldPointMap B S hS p x iR uκ huκ (CategoryTheory.Functor.chosenPullbacks p) hxκ).trans
         (residueFieldSlicePoint_fieldPointMap B S hS p x iR u₀ hκ huκ)
   let Gκs := mapPredeformationCategory iR
     (Over.forget (p.obj x) ⋙ Over.post B.inclusion) q F
-    (sliceFunctor_comp_post B S hS p p.chosenPullbacks x) uκ huκ
+    (sliceFunctor_comp_post B S hS p (CategoryTheory.Functor.chosenPullbacks p) x) uκ huκ
   have hGκs : Deformation.IsSmooth Gκs.toBasedFunctor := by
     apply isSmooth_slice_of_deformation_lifting B S hS p x iR uκ huκ
-      p.chosenPullbacks Gκs
+      (CategoryTheory.Functor.chosenPullbacks p) Gκs
     intro a b g hg
     let ma := mapDeformationObject S
       (Over.forget (p.obj x) ⋙ Over.post B.inclusion) q F
-      (sliceFunctor_comp_post B S hS p p.chosenPullbacks x) iR uκ huκ a
+      (sliceFunctor_comp_post B S hS p (CategoryTheory.Functor.chosenPullbacks p) x) iR uκ huκ a
     apply isVersalAt_lift_of_base_eq S q U x rfl u₀ hversal iR hiR
       a.algebra b.algebra g.ringHom hg (F.obj a.point) b.point ma.base b.base
-      g.arrow g.arrow_base (p.chosenPullbacks.map a.point.hom ⟨x, rfl⟩)
+      g.arrow g.arrow_base ((CategoryTheory.Functor.chosenPullbacks p).map a.point.hom ⟨x, rfl⟩)
     calc
       _ = eqToHom (congrArg Over.left hxκ).symm ≫
-          (q.map (ma.arrow ≫ p.chosenPullbacks.map a.point.hom ⟨x, rfl⟩)).left := by
+          (q.map (ma.arrow ≫ (CategoryTheory.Functor.chosenPullbacks p).map a.point.hom ⟨x, rfl⟩)).left := by
         have hab := ma.arrow_base
         change eqToHom (congrArg Over.left hxκ).symm ≫ (q.map ma.arrow).left ≫
           eqToHom (congrArg Over.left ma.base) =
@@ -1301,8 +1302,8 @@ public theorem isSmooth_mapPredeformationCategory_of_isVersalAt
         simp [Category.assoc]
       _ = U.left.fromSpecResidueField u₀ := by
         change eqToHom (congrArg Over.left hxκ).symm ≫
-          (q.map (F.map a.arrow ≫ p.chosenPullbacks.map a.point.hom ⟨x, rfl⟩)).left = _
-        rw [p.chosenPullbacks.sliceFunctor_map_fac]
+          (q.map (F.map a.arrow ≫ (CategoryTheory.Functor.chosenPullbacks p).map a.point.hom ⟨x, rfl⟩)).left = _
+        rw [(CategoryTheory.Functor.chosenPullbacks p).sliceFunctor_map_fac]
         simpa only [eqToHom_refl, Category.comp_id] using haκ
   let T := stalkChangeOfFieldsSituation B S hS p x (l := l) hU u₀ hu₀
   have hchangedS := Deformation.isSmooth_changeOfFields T Gκs.toBasedFunctor hGκs
@@ -1337,9 +1338,9 @@ public theorem isSmooth_mapPredeformationCategory_of_isVersalAt
       exact hfieldPoint)
   have hGₗ : Deformation.IsSmooth (mapPredeformationCategory iR
       (Over.forget (p.obj x) ⋙ Over.post B.inclusion) q F
-      (sliceFunctor_comp_post B S hS p p.chosenPullbacks x) uₗ₀ huₗR).toBasedFunctor :=
+      (sliceFunctor_comp_post B S hS p (CategoryTheory.Functor.chosenPullbacks p) x) uₗ₀ huₗR).toBasedFunctor :=
     isSmooth_slice_of_isSmooth_residueField B S hS p x T iR hp
-      p.chosenPullbacks uκ uₗ₀ huκ huₗR δ hδ hfinite hRS hGκs
+      (CategoryTheory.Functor.chosenPullbacks p) uκ uₗ₀ huκ huₗR δ hδ hfinite hRS hGκs
   have hc : Spec.map (CommRingCat.ofHom (algebraMap k l))
       (IsLocalRing.closedPoint l) = IsLocalRing.closedPoint k :=
     AlgebraicGeometry.Spec_closedPoint (f := CommRingCat.ofHom (algebraMap k l))
@@ -1353,8 +1354,9 @@ public theorem isSmooth_mapPredeformationCategory_of_isVersalAt
       (Spec.map (CommRingCat.ofHom (algebraMap k l)) (IsLocalRing.closedPoint l)) = _
     rw [hc]
   exact isSmooth_slice_of_isSmooth_stalk B S hS p x iΛ uₗ₀ huₗ₀
-    p.chosenPullbacks (basePoint U u₀) iR rfl hlR hclosed huₗR hGₗ
+    (CategoryTheory.Functor.chosenPullbacks p) (basePoint U u₀) iR rfl hlR hclosed huₗR hGₗ
 
 end Deformation.Artin
 
 end
+end Stacks

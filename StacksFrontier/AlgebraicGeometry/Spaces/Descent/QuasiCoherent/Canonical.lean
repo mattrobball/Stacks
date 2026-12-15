@@ -60,11 +60,13 @@ The module universe is the universe of the structure rings, because
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Iso
+open scoped _root_.CategoryTheory.Iso
 
 universe v u
 
@@ -88,8 +90,9 @@ end CategoryTheory.Iso
 universe u v
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {I : Type v} {X : AlgebraicSpaces B S hS}
 
 /-- The two projections of the pairwise fibre product `Y i ×_X Y j` have equal composites to
@@ -108,7 +111,7 @@ theorem canonicalComparison_trans {A P Q R T : AlgebraicSpaces B S hS}
       canonicalComparison a c fi fk (h.trans h') M := by
   rw [canonicalComparison_eq, canonicalComparison_eq, canonicalComparison_eq]
   simp only [Iso.trans_assoc, Iso.symm_self_id_assoc]
-  rw [Iso.subst_trans₂ (eqToIso_trans _ _)]
+  rw [CategoryTheory.Iso.subst_trans₂ (eqToIso_trans _ _)]
 
 /-- The canonical comparison of two inverse images of a module, pulled back along a further
 morphism `v` and read through the comparisons of iterated inverse images, is the canonical
@@ -128,7 +131,7 @@ theorem pair_coherence
     modulePullback_mapIso_compIso (modulePullbackCompIsoAssoc B S hS),
     Iso.trans_assoc, Iso.symm_self_id_assoc, Iso.trans_symm, Iso.symm_symm_eq,
     Iso.symm_self_id, Iso.trans_refl]
-  rw [Iso.subst_trans₃ (modulePullbackCompIso_eqToIso v h M)]
+  rw [CategoryTheory.Iso.subst_trans₃ (modulePullbackCompIso_eqToIso v h M)]
 
 /-- The inverse image along `w` of the comparison of an inverse image along `v` with the
 iterated inverse image along a factorization `v = g ≫ p`, read through the comparisons for
@@ -174,7 +177,7 @@ theorem transitionOn_comp
   simp only [Functor.mapIso_trans, Functor.mapIso_symm,
     mapIso_pullbackComparison B S hS w v, Iso.trans_symm, Iso.symm_symm_eq,
     Iso.trans_assoc]
-  rw [Iso.subst_trans₂ (modulePullbackCompIso_mapIso B S hS w v (φ i j))]
+  rw [CategoryTheory.Iso.subst_trans₂ (modulePullbackCompIso_mapIso B S hS w v (φ i j))]
   simp only [Iso.trans_assoc, Iso.symm_self_id_assoc]
   rfl
 
@@ -199,3 +202,4 @@ theorem transitionOn_canonicalComparison
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

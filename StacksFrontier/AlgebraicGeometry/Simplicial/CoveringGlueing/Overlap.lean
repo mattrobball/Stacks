@@ -35,13 +35,15 @@ identity and that the isomorphisms attached to `(a, b)` and `(b, a)` are mutuall
   attached isomorphism is `ρ_{ij}`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite.CoveringGlueing
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -60,7 +62,7 @@ def overlapIso {i j : ι} {W : X.C} (a : W ⟶ U i) (b : W ⟶ U j) (hab : a ≫
 
 /-- The triple fibre product `U_{ijk} = U_i ×_X U_j ×_X U_k`, presented as `U_{ij} ×_X U_k`. -/
 abbrev tripleOverlap (i j k : ι) : X.C :=
-  pullback (pullback.fst (f i) (f j) ≫ f i) (f k)
+  Limits.pullback (pullback.fst (f i) (f j) ≫ f i) (f k)
 
 /-- The projection `U_{ijk} ⟶ U_i`. -/
 abbrev tripleFst (i j k : ι) : tripleOverlap f i j k ⟶ U i :=
@@ -211,6 +213,7 @@ end AlgebraicGeometry.RingedSite.CoveringGlueing
 
 
 namespace AlgebraicGeometry.RingedSite.CoveringGlueing
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -318,11 +321,11 @@ omit [HasPullbacks X.C] in
 comparison of restrictions of sheaves of modules. -/
 theorem derivedOverMapComp_inv_isInducedBy {U' V W : X.C} {g : V ⟶ U'} {h : W ⟶ V} {k : W ⟶ U'}
     (e : h ≫ g = k) :
-    NatTrans.IsInducedBy
-      (Functor.compFactorization (X.derivedOverMapFactors g) (X.derivedOverMapFactors h))
+    CategoryTheory.NatTrans.IsInducedBy
+      (CategoryTheory.Functor.compFactorization (X.derivedOverMapFactors g) (X.derivedOverMapFactors h))
       (X.derivedOverMapFactors k) (derivedOverMapComp.{0} X e).inv
       (Functor.mapHomologicalComplexCompIso (X.overMapCompInv e).symm (ComplexShape.up ℤ)).hom :=
-  NatTrans.IsInducedBy.inv (γ := derivedOverMapComp.{0} X e)
+  CategoryTheory.NatTrans.IsInducedBy.inv (γ := derivedOverMapComp.{0} X e)
     (γ₀ := (Functor.mapHomologicalComplexCompIso (X.overMapCompInv e).symm
       (ComplexShape.up ℤ)).symm)
     (X.derivedOverMapComp_hom_isInducedBy e)
@@ -332,10 +335,10 @@ omit [HasPullbacks X.C] in
 of modules. -/
 theorem canonicalRestrictionComparison_isInducedBy {i j : ι} {W W' : X.C} (a : W ⟶ U i)
     (k : W' ⟶ W) (b : W' ⟶ U j) (hab : (k ≫ a) ≫ f i = b ≫ f j) :
-    NatTrans.IsInducedBy
-      (Functor.compFactorization (X.derivedOverMapFactors (f i))
-        (Functor.compFactorization (X.derivedOverMapFactors a) (X.derivedOverMapFactors k)))
-      (Functor.compFactorization (X.derivedOverMapFactors (f j)) (X.derivedOverMapFactors b))
+    CategoryTheory.NatTrans.IsInducedBy
+      (CategoryTheory.Functor.compFactorization (X.derivedOverMapFactors (f i))
+        (CategoryTheory.Functor.compFactorization (X.derivedOverMapFactors a) (X.derivedOverMapFactors k)))
+      (CategoryTheory.Functor.compFactorization (X.derivedOverMapFactors (f j)) (X.derivedOverMapFactors b))
       (canonicalRestrictionComparison f a k b hab)
       (Functor.whiskerLeft ((X.overMapModules (f i)).mapHomologicalComplex (ComplexShape.up ℤ))
           (Functor.mapHomologicalComplexCompIso (X.overMapCompInv (rfl : k ≫ a = k ≫ a)).symm
@@ -345,7 +348,7 @@ theorem canonicalRestrictionComparison_isInducedBy {i j : ι} {W W' : X.C} (a : 
             (ComplexShape.up ℤ)).hom ≫
         (Functor.mapHomologicalComplexCompIso (X.overMapCompInv hab.symm).symm
           (ComplexShape.up ℤ)).inv) := by
-  have h1 := NatTrans.IsInducedBy.whiskerLeft (X.derivedOverMapFactors (f i))
+  have h1 := CategoryTheory.NatTrans.IsInducedBy.whiskerLeft (X.derivedOverMapFactors (f i))
     (derivedOverMapComp_inv_isInducedBy (X := X) (rfl : k ≫ a = k ≫ a))
   have h2 := derivedOverMapComp_inv_isInducedBy (X := X)
     (rfl : (k ≫ a) ≫ f i = (k ≫ a) ≫ f i)
@@ -355,3 +358,4 @@ theorem canonicalRestrictionComparison_isInducedBy {i j : ι} {W W' : X.C} (a : 
 end AlgebraicGeometry.RingedSite.CoveringGlueing
 
 end
+end Stacks

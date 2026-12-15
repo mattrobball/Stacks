@@ -51,14 +51,16 @@ and locally of finite presentation; quasi-separatedness follows from separatedne
 * [Stacks Project, Tag 09IS](https://stacks.math.columbia.edu/tag/09IS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Cohomology.ModuleSections
 open Stacks.SheafOfModules
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -67,10 +69,10 @@ attribute [local instance] Stacks.Cohomology.ProjectionFormulaPerfect.hasSheafif
   Stacks.Cohomology.ProjectionFormulaPerfect.wEqualsLocallyBijectiveOpens
   Stacks.AssociatedSheaf.abelianModulesRingSheaf
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}}
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- An object of `D(𝒪_X)` in `D⁺` is locally bounded below. -/
-theorem isLocallyBoundedBelow_of_plus {Y : Scheme.{u}} (E : DerivedCategory Y.Modules)
+theorem isLocallyBoundedBelow_of_plus {Y : AlgebraicGeometry.Scheme.{u}} (E : DerivedCategory Y.Modules)
     (h : (DerivedCategory.TStructure.t (C := Y.Modules)).plus E) :
     RingedSpace.IsLocallyBoundedBelow Y.toRingedSpace E := by
   obtain ⟨d, hd⟩ := h
@@ -93,8 +95,8 @@ separatedness implies. -/
 object `K` of `D_QCoh(𝒪_X)` with `RΓ(X, E ⊗^L K)` perfect in `D(A)` for every perfect `E` is \
 `Spec(A)`-perfect (Stacks 0DI0)."]
 theorem Scheme.Hom.isRelativelyPerfect_of_isPerfect_derivedGlobalSectionsOver_tensor
-    (f : X ⟶ Spec (CommRingCat.of A)) [IsSeparated f] [QuasiCompact f]
-    [LocallyOfFinitePresentation f] [Flat f]
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.Flat f]
     (K : DerivedCategory (StructureSheafModules X.sheaf))
     (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
       (StructureSheafModules X.sheaf) i).obj K).IsQuasicoherent)
@@ -102,9 +104,9 @@ theorem Scheme.Hom.isRelativelyPerfect_of_isPerfect_derivedGlobalSectionsOver_te
       Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E →
         StacksDraft.Perfect.IsPerfect
           ((derivedGlobalSectionsOver f).obj (((derivedTensor X.sheaf).obj E).obj K))) :
-    f.IsRelativelyPerfect K := by
-  have hqc : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have hqs : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
+    (IsRelativelyPerfect f K) := by
+  have hqc : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have hqs : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   have hperf' : ∀ E : DerivedCategory (StructureSheafModules X.sheaf),
       (ringedSite X.sheaf).IsPerfect E → StacksDraft.Perfect.IsPerfect
         ((derivedGlobalSectionsOver f).obj (((derivedTensor X.sheaf).obj K).obj E)) := by
@@ -132,3 +134,4 @@ theorem Scheme.Hom.isRelativelyPerfect_of_isPerfect_derivedGlobalSectionsOver_te
 end AlgebraicGeometry
 
 end
+end Stacks

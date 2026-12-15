@@ -44,15 +44,17 @@ The identifications at the stages use the cocycle identities
 * [Stacks Project, Tag 083K](https://stacks.math.columbia.edu/tag/083K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Generic
 
@@ -81,7 +83,7 @@ theorem chartPullbackSectionMap_zero :
     chartPullbackSectionMap B S hS f M N ψ d 0 = 0 := by
   have h := chartPullbackSectionMap_add f M N ψ d 0 0
   rw [add_zero] at h
-  exact (add_eq_left.mp h.symm)
+  exact (_root_.add_eq_left.mp h.symm)
 
 /-- **The chart section map of a comparison of inverse images, read through the base-change
 comparisons.**  Let `g : X ⟶ Y`, `fY : Y ⟶ Z` and `fX : X ⟶ Z`, let `ψ : g^*(fY^*M) ⟶ fX^*M`, and
@@ -131,9 +133,10 @@ end Generic
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.LimitSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (A : LimitSituation B S hS hZ X)
   {V₀ : BigAffineFppf B S hS}
   {e₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj V₀) ⟶ A.system.obj (op A.base)}
@@ -217,7 +220,7 @@ theorem chartLimitInclusion_limitChartBaseChange (LE : AffineChartSystem.LimitBr
 
 /-- The base-change comparison at a stage is bijective for a quasi-coherent module: the charts
 are affine. -/
-theorem bijective_stageChartBaseChange (hF₀ : F₀.IsQuasicoherentOnSite) (i : A.Stages) :
+theorem bijective_stageChartBaseChange (hF₀ : (SheafOfModules.IsQuasicoherentOnSite F₀)) (i : A.Stages) :
     Function.Bijective (A.stageChartBaseChange E he₀ F₀ i) :=
   bijective_modulePullbackChartBaseChange_of_isQuasicoherentOnSite B S hS (A.transition
       i.property) F₀
@@ -226,7 +229,7 @@ theorem bijective_stageChartBaseChange (hF₀ : F₀.IsQuasicoherentOnSite) (i :
 
 /-- The base-change comparison at the limit is bijective for a quasi-coherent module: the limit
 chart is affine. -/
-theorem bijective_limitChartBaseChange (hF₀ : F₀.IsQuasicoherentOnSite)
+theorem bijective_limitChartBaseChange (hF₀ : (SheafOfModules.IsQuasicoherentOnSite F₀))
     (LE : AffineChartSystem.LimitBridge E) (hX : IsAlgebraicSpace B S hS X) :
     Function.Bijective (A.limitChartBaseChange E he₀ F₀ LE hX) :=
   bijective_modulePullbackChartBaseChange_of_isQuasicoherentOnSite B S hS (A.projection hX A.base)
@@ -243,7 +246,7 @@ private theorem symm_ofBijective_comm {α β γ δ : Type*} {f : α → β} {g :
 
 /-- **The sections of a quasi-coherent module over an affine chart system are a filtered
 colimit.** -/
-theorem isStagesColimit_chartSections_of_isQuasicoherent (hF₀ : F₀.IsQuasicoherentOnSite)
+theorem isStagesColimit_chartSections_of_isQuasicoherent (hF₀ : (SheafOfModules.IsQuasicoherentOnSite F₀))
     (LE : AffineChartSystem.LimitBridge E) (hX : IsAlgebraicSpace B S hS X) :
     Stacks.IsStagesColimit
       (fun i j h => A.chartStageTransition E he₀ F₀ (i := i) (j := j) h)
@@ -265,7 +268,7 @@ omit E he₀ in
 filtered colimit of its global sections at the stages** (the assertion of Stacks 07SI), given
 that the limit is an algebraic space and the index set is below the cofinality of the cutoff. -/
 theorem isSectionsColimit_of_isQuasicoherent (hX : IsAlgebraicSpace B S hS X)
-    (hI : #A.I < B.cutoff.ord.cof) (hF₀ : F₀.IsQuasicoherentOnSite) :
+    (hI : #A.I < B.cutoff.ord.cof) (hF₀ : (SheafOfModules.IsQuasicoherentOnSite F₀)) :
     A.IsSectionsColimit F₀ hX :=
   A.isSectionsColimit_of_chartSystemColimits F₀ hX hI fun {V₀ e₀} he₀ =>
     A.isStagesColimit_chartSections_of_isQuasicoherent (A.chartSystem V₀ e₀) he₀ F₀ hF₀
@@ -274,3 +277,4 @@ theorem isSectionsColimit_of_isQuasicoherent (hX : IsAlgebraicSpace B S hS X)
 end AlgebraicGeometry.Space.LimitSituation
 
 end
+end Stacks

@@ -24,7 +24,7 @@ cohomology of a disjoint union of curves.
 
 @[expose] public noncomputable section
 
-open CategoryTheory.FilteredDerived
+open _root_.Stacks.CategoryTheory.FilteredDerived
 
 namespace LinearMap
 
@@ -35,7 +35,7 @@ variable {R : Type*} [CommRing R] {ι : Type*} [Fintype ι] [DecidableEq ι] {M 
 /-- **The trace of an endomorphism of a finite product is the sum of the traces of its diagonal
 blocks.** -/
 @[sga "6 I 8.1.1" "special case"]
-theorem trace_pi_eq_sum_trace_proj_comp_single (f : (∀ k, M k) →ₗ[R] (∀ k, M k)) :
+theorem _root_.Stacks.LinearMap.trace_pi_eq_sum_trace_proj_comp_single (f : (∀ k, M k) →ₗ[R] (∀ k, M k)) :
     trace R (∀ k, M k) f = ∑ k, trace R (M k) ((proj k).comp (f.comp (single R M k))) := by
   have hf : f = ∑ k, (f.comp (single R M k)).comp (proj k) := by
     refine LinearMap.ext fun x => ?_
@@ -56,7 +56,7 @@ namespace AddMonoidHom
 /-- **The trace over `ℤ/n` of an additive endomorphism is invariant under conjugation by an
 additive equivalence**: additive maps of `ℤ/n`-modules are `ℤ/n`-linear. -/
 @[sga "6 I 8.4" "special case"]
-theorem trace_toZModLinearMap_eq_of_addEquiv {n : ℕ} {A B : Type*} [AddCommGroup A]
+theorem _root_.Stacks.AddMonoidHom.trace_toZModLinearMap_eq_of_addEquiv {n : ℕ} {A B : Type*} [AddCommGroup A]
     [AddCommGroup B] [Module (ZMod n) A] [Module (ZMod n) B] [Module.Free (ZMod n) A]
     [Module.Finite (ZMod n) A] (e : A ≃+ B) (f : A →+ A) (g : B →+ B)
     (h : ∀ x, e (f x) = g (e x)) :

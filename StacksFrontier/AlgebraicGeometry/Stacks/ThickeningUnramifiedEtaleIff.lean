@@ -23,15 +23,17 @@ Stacks 0CIY on `f'`. That test now follows from unramifiedness, resp. étaleness
 * `AlgebraicGeometry.Stack.isEtale_iff_isEtale_ambient`: **Stacks 0CJC**, item (9).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {ℬ ℬ' 𝒴' 𝒳' : AlgebraicStacks.{u, w} B S hS}
 
 /-- **Stacks 0CJC, unramified.** Under the hypotheses of
@@ -40,10 +42,10 @@ variable {ℬ ℬ' 𝒴' 𝒳' : AlgebraicStacks.{u, w} B S hS}
 @[stacks 0CJC "unramified"]
 theorem isUnramified_iff_isUnramified_ambient
     {iB : ℬ ⟶ ℬ'} {pX' : 𝒳' ⟶ ℬ'} {pY' : 𝒴' ⟶ ℬ'}
-    {PX : Bicategory.TwoCommSq pX' iB} {PY : Bicategory.TwoCommSq pY' iB}
+    {PX : CategoryTheory.Bicategory.TwoCommSq pX' iB} {PY : CategoryTheory.Bicategory.TwoCommSq pY' iB}
     {f : PX.pt ⟶ PY.pt} {f' : 𝒳' ⟶ 𝒴'}
     (hiB : IsThickening iB)
-    (hcartX : Bicategory.IsTwoFibreProduct PX) (hcartY : Bicategory.IsTwoFibreProduct PY)
+    (hcartX : CategoryTheory.Bicategory.IsTwoFibreProduct PX) (hcartY : CategoryTheory.Bicategory.IsTwoFibreProduct PY)
     (houter : f' ≫ pY' ≅ pX')
     (hrestrict : f ≫ PY.fst ≅ PX.fst ≫ f')
     (hinner : f ≫ PY.snd ≅ PX.snd)
@@ -65,10 +67,10 @@ theorem isUnramified_iff_isUnramified_ambient
 @[stacks 0CJC "etale"]
 theorem isEtale_iff_isEtale_ambient
     {iB : ℬ ⟶ ℬ'} {pX' : 𝒳' ⟶ ℬ'} {pY' : 𝒴' ⟶ ℬ'}
-    {PX : Bicategory.TwoCommSq pX' iB} {PY : Bicategory.TwoCommSq pY' iB}
+    {PX : CategoryTheory.Bicategory.TwoCommSq pX' iB} {PY : CategoryTheory.Bicategory.TwoCommSq pY' iB}
     {f : PX.pt ⟶ PY.pt} {f' : 𝒳' ⟶ 𝒴'}
     (hiB : IsThickening iB)
-    (hcartX : Bicategory.IsTwoFibreProduct PX) (hcartY : Bicategory.IsTwoFibreProduct PY)
+    (hcartX : CategoryTheory.Bicategory.IsTwoFibreProduct PX) (hcartY : CategoryTheory.Bicategory.IsTwoFibreProduct PY)
     (houter : f' ≫ pY' ≅ pX')
     (hrestrict : f ≫ PY.fst ≅ PX.fst ≫ f')
     (hinner : f ≫ PY.snd ≅ PX.snd)
@@ -87,3 +89,4 @@ theorem isEtale_iff_isEtale_ambient
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -100,15 +100,17 @@ body once a longhand form of Stacks 045C is promoted into
 * [Stacks Project, Tag 0BPR](https://stacks.math.columbia.edu/tag/0BPR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The level bridge: comparisons of squares of algebraic stacks -/
 
@@ -139,15 +141,15 @@ the one available here. The two terminality relations used are both relations of
 algebraic stacks, so nothing of the argument changes. -/
 theorem isEquivalence_of_isTwoFibreProductAlgebraicStacks
     {𝒵 𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴}
-    {P Q : Bicategory.TwoCommSq g f} (hP : Bicategory.IsTwoFibreProduct P)
-    (hQ : Bicategory.IsTwoFibreProduct Q) (a : Bicategory.TwoCommSq.PreHom P Q) :
+    {P Q : CategoryTheory.Bicategory.TwoCommSq g f} (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q) (a : CategoryTheory.Bicategory.TwoCommSq.PreHom P Q) :
     a.hom.hom.hom.toFunctor.IsEquivalence := by
   let b := Quotient.out (hP.from Q)
   obtain ⟨e₁, -, -⟩ := Quotient.exact (hP.hom_ext (Quotient.mk _ (a.comp b)) (𝟙 P))
   obtain ⟨e₂, -, -⟩ := Quotient.exact (hQ.hom_ext (Quotient.mk _ (b.comp a)) (𝟙 Q))
   exact (CategoryTheory.Equivalence.mk a.hom.hom.hom.toFunctor b.hom.hom.hom.toFunctor
-    (CatFiberedInGroupoids.underlyingIso (algebraicStacksTwoIsoHom B S hS e₁)).symm
-    (CatFiberedInGroupoids.underlyingIso
+    (CategoryTheory.CatFiberedInGroupoids.underlyingIso (algebraicStacksTwoIsoHom B S hS e₁)).symm
+    (CategoryTheory.CatFiberedInGroupoids.underlyingIso
       (algebraicStacksTwoIsoHom B S hS e₂))).isEquivalence_functor
 
 /-! ### Base change of the closed-immersion property of Stacks 04XB -/
@@ -164,10 +166,10 @@ morphism is tested at a point `z` of `𝒵` is one of those tested at the transp
 `AlgebraicGeometry.Stack.HasRelativeProperty`, whose instance arguments are not available for
 this property. -/
 theorem isClosedImmersion_baseChange
-    (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+    (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
       (BigFppfOver B S hS))
     (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴)
-    (R : Bicategory.TwoCommSq g f) (hR : Bicategory.IsTwoFibreProduct R)
+    (R : CategoryTheory.Bicategory.TwoCommSq g f) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hf : Stack.IsClosedImmersion B S hS f) :
     Stack.IsClosedImmersion B S hS R.fst := by
   intro U z hz F hF he
@@ -186,18 +188,18 @@ scheme-valued point of their common target `𝒳`, by
 `AlgebraicGeometry.Stack.nonempty_equivalenceOver_twoFibreProductSnd`, and the relative property
 transports along such a family with no hypothesis on the property. -/
 theorem isClosedImmersion_twoFibreProductSnd
-    {𝒵 𝒴 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒵 𝒴 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (g : 𝒵 ⟶ 𝒴) (f : 𝒳 ⟶ 𝒴) (hg : Stack.IsClosedImmersion B S hS g) :
     Stack.IsClosedImmersion B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).snd :=
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).snd :=
   relativeProperty_of_forall_nonempty_equivalenceOver_fst B S hS
     (Space.closedImmersionProperty B S hS)
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).snd
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).snd
     (nonempty_equivalenceOver_twoFibreProductSnd B S hS g f)
     (isClosedImmersion_baseChange.{u, u, u + 1} B S hS 𝒵 𝒴 𝒳 g f
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f g) hg)
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f g) hg)
 
 /-! ### Base change along a 2-fibre product square of algebraic stacks -/
 
@@ -207,8 +209,8 @@ variable {𝒵 𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} {g : 𝒵 ⟶ 𝒴} {f
 
 /-- A 2-fibre product of algebraic stacks maps to the canonical one by an equivalence. -/
 private theorem exists_preHom_isEquivalence_canonical
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P) :
-    ∃ d : Bicategory.TwoCommSq.PreHom P (twoFibreProductSquareAlgebraicStacks B S hS g f),
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) :
+    ∃ d : CategoryTheory.Bicategory.TwoCommSq.PreHom P (twoFibreProductSquareAlgebraicStacks B S hS g f),
       Functor.IsEquivalence d.hom.hom.hom.toFunctor ∧
         Functor.IsEquivalence (BasedFunctor.id 𝒳.val.val).toFunctor := by
   classical
@@ -227,7 +229,7 @@ in groupoids, which is strictly stronger than the hypothesis here, so the statem
 at the canonical square and transported to `P` along the comparison 1-morphism using Stacks 0457.
 It is left untagged: Stacks 0302's own sentence already has its site. -/
 theorem isRepresentableByAlgebraicSpaces_snd_of_isTwoFibreProduct
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hg : IsRepresentableByAlgebraicSpaces B S hS g.hom.hom) :
     IsRepresentableByAlgebraicSpaces B S hS P.snd.hom.hom := by
   obtain ⟨d, hd, hb⟩ := exists_preHom_isEquivalence_canonical B S hS P hP
@@ -246,7 +248,7 @@ As for representability, the statement is obtained at the canonical square — w
 terminality hypothesis of Stacks 045C holds unconditionally — and transported to `P` along the
 comparison 1-morphism by Stacks 0457 for the relative property. -/
 theorem isClosedImmersion_snd_of_isTwoFibreProduct
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hg : Stack.IsClosedImmersion B S hS g.hom) :
     Stack.IsClosedImmersion B S hS P.snd.hom := by
   obtain ⟨d, hd, hb⟩ := exists_preHom_isEquivalence_canonical B S hS P hP
@@ -273,7 +275,7 @@ closed-immersion property of Stacks 04XB by Stacks 045C, and surjectivity on poi
 Stacks 04ZU. -/
 @[stacks 0BPR "base-changed thickening"]
 theorem isThickening_baseChange (i : 𝒴 ⟶ 𝒴') (f : 𝒳' ⟶ 𝒴')
-    (P : Bicategory.TwoCommSq i f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq i f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hi : IsThickening i) :
     IsThickening P.snd :=
   ⟨⟨isRepresentableByAlgebraicSpaces_snd_of_isTwoFibreProduct B S hS P hP hi.1.1,
@@ -287,7 +289,7 @@ along a 1-morphism `f : 𝒳' ⟶ 𝒴'` *is* a morphism of thickenings from the
 `P.fst`. -/
 @[stacks 0BPR "morphism of thickenings"]
 def baseChangeThickeningMorphism (i : 𝒴 ⟶ 𝒴') (f : 𝒳' ⟶ 𝒴')
-    (P : Bicategory.TwoCommSq i f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq i f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hi : IsThickening i) :
     ThickeningMorphism P.snd i (isThickening_baseChange B S hS i f P hP hi) hi where
   outer := f
@@ -310,9 +312,9 @@ This is `AlgebraicGeometry.Stack.isSurjective_of_isTwoFibreProduct` read on the 
 square, whose second projection is the first projection of the given one. -/
 theorem isSurjective_fst_of_isTwoFibreProduct
     {𝒵 𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴}
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hf : IsSurjective B S hS f) : IsSurjective B S hS P.fst :=
-  isSurjective_of_isTwoFibreProduct B S hS P.swap (Bicategory.isTwoFibreProduct_swap hP) hf
+  isSurjective_of_isTwoFibreProduct B S hS P.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hf
 
 namespace AlgebraicStacks
 
@@ -325,13 +327,13 @@ Both halves — representability by algebraic spaces and the closed-immersion pr
 Stacks 04XB — are read off the exchanged square, whose second projection is `P.fst`. -/
 theorem isClosedImmersion_baseChange {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS}
     {f : 𝒳 ⟶ 𝒴} {g : 𝒵 ⟶ 𝒴}
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hf : IsClosedImmersion B S hS f) :
     IsClosedImmersion B S hS P.fst :=
   ⟨isRepresentableByAlgebraicSpaces_snd_of_isTwoFibreProduct B S hS P.swap
-      (Bicategory.isTwoFibreProduct_swap hP) hf.1,
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hf.1,
     isClosedImmersion_snd_of_isTwoFibreProduct B S hS P.swap
-      (Bicategory.isTwoFibreProduct_swap hP) hf.2⟩
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hf.2⟩
 
 end AlgebraicStacks
 
@@ -343,10 +345,11 @@ This is `AlgebraicGeometry.Stack.isThickening_baseChange` read on the exchanged 
 theorem isThickening_fst_of_isTwoFibreProduct
     {𝒴 𝒴' 𝒳' : AlgebraicStacks.{u, w} B S hS} {j : 𝒴 ⟶ 𝒴'} {g : 𝒳' ⟶ 𝒴'}
     (hj : IsThickening j)
-    (P : Bicategory.TwoCommSq g j) (hP : Bicategory.IsTwoFibreProduct P) :
+    (P : CategoryTheory.Bicategory.TwoCommSq g j) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) :
     IsThickening P.fst :=
-  isThickening_baseChange B S hS j g P.swap (Bicategory.isTwoFibreProduct_swap hP) hj
+  isThickening_baseChange B S hS j g P.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hj
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -33,6 +33,7 @@ the required eventual polynomial exists and `d` is at least the dimension of the
 
 @[expose] public section
 
+namespace Stacks
 open Filter Polynomial
 
 /-- The generalized Hilbert–Samuel multiplicity `e_I(M, d)`: `d !` times the coefficient of
@@ -51,3 +52,4 @@ noncomputable def Ideal.generalizedHilbertSamuelMultiplicity {R : Type*} [CommRi
             P.eval (n : ℚ) = (p : ℚ) then
         h.choose
       else 0).coeff d
+end Stacks

@@ -42,19 +42,21 @@ the hypothesis that the open contains every maximal point, i.e. every point with
 generization; on an irreducible scheme this is nonemptiness.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Zero divisors in the local rings of a group scheme over a field of characteristic zero are
 nilpotent** (Perrin, II 1.2).  This is `AlgebraicGeometry.zeroDivisorsNilpotent_stalk` with its
 input supplied by `TensorProduct.isNilpotent_of_not_mem_nonZeroDivisors_localization`. -/
 theorem zeroDivisorsNilpotent_stalk_of_charZero (k : Type u) [Field k] [CharZero k]
-    (G : Grp (Over (Spec (CommRingCat.of k)))) (x : G.X.left) :
+    (G : Grp (Over (AlgebraicGeometry.Spec (CommRingCat.of k)))) (x : G.X.left) :
     ZeroDivisorsNilpotent (G.X.left.presheaf.stalk x) :=
   zeroDivisorsNilpotent_stalk k (fun K L _ _ _ _ _ _ _ _ P _ r hr =>
     TensorProduct.isNilpotent_of_not_mem_nonZeroDivisors_localization k K L P r hr) G x
@@ -65,7 +67,7 @@ theorem zeroDivisorsNilpotent_stalk_of_charZero (k : Type u) [Field k] [CharZero
 all of whose local rings have nilpotent zero divisors.  If `a ≠ 0`, it survives in some local
 ring `A_𝔭`; below `𝔭` lies a minimal prime `𝔮`, and an element `g ∉ 𝔮` with `g ^ n a = 0` is a
 zero divisor of `A_𝔭`, hence nilpotent there, hence in `𝔮`. -/
-theorem _root_.ZeroDivisorsNilpotent.eq_zero_of_forall_minimalPrimes {A : Type*} [CommRing A]
+theorem _root_.Stacks.ZeroDivisorsNilpotent.eq_zero_of_forall_minimalPrimes {A : Type*} [CommRing A]
     (hA : ∀ (p : Ideal A) [p.IsPrime], ZeroDivisorsNilpotent (Localization.AtPrime p)) (a : A)
     (h : ∀ q ∈ minimalPrimes A, ∃ g ∉ q, ∃ n : ℕ, g ^ n * a = 0) : a = 0 := by
   by_contra ha
@@ -94,7 +96,7 @@ theorem _root_.ZeroDivisorsNilpotent.eq_zero_of_forall_minimalPrimes {A : Type*}
   · exact hg (hqprime.mem_of_pow_mem _ (by rw [← pow_mul] at h1; exact h1))
 
 /-- `ZeroDivisorsNilpotent` transports along a ring isomorphism. -/
-theorem _root_.ZeroDivisorsNilpotent.of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
+theorem _root_.Stacks.ZeroDivisorsNilpotent.of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
     (e : R ≃+* S)
     (hS : ZeroDivisorsNilpotent S) : ZeroDivisorsNilpotent R :=
   ZeroDivisorsNilpotent.of_injective e.toRingHom e.injective hS
@@ -104,16 +106,16 @@ theorem _root_.ZeroDivisorsNilpotent.of_ringEquiv {R S : Type*} [CommRing R] [Co
 /-- **On a scheme whose local rings have nilpotent zero divisors, an open containing every
 maximal point is scheme-theoretically dominant**: restriction of sections to it is injective on
 every affine open. -/
-theorem isSchemeTheoreticallyDominant_ι_of_zeroDivisorsNilpotent {Y : Scheme.{u}}
+theorem isSchemeTheoreticallyDominant_ι_of_zeroDivisorsNilpotent {Y : AlgebraicGeometry.Scheme.{u}}
     (hY : ∀ y : Y, ZeroDivisorsNilpotent (Y.presheaf.stalk y)) (U : Y.Opens)
     (hU : ∀ η : Y, (∀ y : Y, y ⤳ η → y = η) → η ∈ U) :
-    IsSchemeTheoreticallyDominant U.ι := by
+    AlgebraicGeometry.IsSchemeTheoreticallyDominant U.ι := by
   refine ⟨le_bot_iff.1 fun W => ?_⟩
   refine (U.ι.ideal_ker_le W).trans ?_
-  rw [Scheme.IdealSheafData.ideal_bot, Pi.bot_apply, le_bot_iff, ← RingHom.injective_iff_ker_eq_bot,
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_bot, Pi.bot_apply, le_bot_iff, ← RingHom.injective_iff_ker_eq_bot,
     injective_iff_map_eq_zero]
   intro s hs
-  have hW : IsAffineOpen (W : Y.Opens) := W.property
+  have hW : AlgebraicGeometry.IsAffineOpen (W : Y.Opens) := W.property
   refine ZeroDivisorsNilpotent.eq_zero_of_forall_minimalPrimes (A := Γ(Y, (W : Y.Opens)))
     (fun p _ => ?_) s ?_
   · let y := hW.fromSpec ⟨p, inferInstance⟩
@@ -149,7 +151,7 @@ theorem isSchemeTheoreticallyDominant_ι_of_zeroDivisorsNilpotent {Y : Scheme.{u
       exact h
     refine ⟨g, hgq, ?_⟩
     have hsub : Y.basicOpen g ≤ U.ι ''ᵁ U.ι ⁻¹ᵁ (W : Y.Opens) := by
-      rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
+      rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
       exact hgle
     have hres : Y.presheaf.map (homOfLE (Y.basicOpen_le g)).op s = 0 := by
       have h2 : Y.presheaf.map (homOfLE (Y.basicOpen_le g)).op =
@@ -157,7 +159,7 @@ theorem isSchemeTheoreticallyDominant_ι_of_zeroDivisorsNilpotent {Y : Scheme.{u
             (Set.image_preimage_subset _ _)).op ≫ Y.presheaf.map (homOfLE hsub).op := by
         rw [← Functor.map_comp]; rfl
       rw [h2, CommRingCat.comp_apply]
-      rw [Scheme.Opens.ι_app] at hs
+      rw [AlgebraicGeometry.Scheme.Opens.ι_app] at hs
       exact (congrArg (Y.presheaf.map (homOfLE hsub).op) hs).trans (map_zero _)
     have := hW.isLocalization_basicOpen g
     have h0 : algebraMap Γ(Y, (W : Y.Opens)) Γ(Y, Y.basicOpen g) s = 0 := hres
@@ -169,10 +171,10 @@ theorem isSchemeTheoreticallyDominant_ι_of_zeroDivisorsNilpotent {Y : Scheme.{u
 maximal point is scheme-theoretically dense** (Perrin, I 1.9, in the form valid without
 irreducibility): for every open `V`, the trace of `U` on `V` contains every maximal point of `V`,
 and the local rings of `V` are those of `X`. -/
-theorem Scheme.Opens.isSchemeTheoreticallyDense_of_zeroDivisorsNilpotent {X : Scheme.{u}}
+theorem Scheme.Opens.isSchemeTheoreticallyDense_of_zeroDivisorsNilpotent {X : AlgebraicGeometry.Scheme.{u}}
     (hX : ∀ x : X, ZeroDivisorsNilpotent (X.presheaf.stalk x)) (U : X.Opens)
     (hU : ∀ η : X, (∀ y : X, y ⤳ η → y = η) → η ∈ U) :
-    U.IsSchemeTheoreticallyDense := by
+    (IsSchemeTheoreticallyDense U) := by
   intro V
   refine isSchemeTheoreticallyDominant_ι_of_zeroDivisorsNilpotent (fun y => ?_) _ (fun η hη => ?_)
   · exact ZeroDivisorsNilpotent.of_ringEquiv
@@ -187,9 +189,9 @@ theorem Scheme.Opens.isSchemeTheoreticallyDense_of_zeroDivisorsNilpotent {X : Sc
 /-- **On an irreducible scheme whose local rings have nilpotent zero divisors, every nonempty
 open is scheme-theoretically dense** (Perrin, I 1.9): the only maximal point is the generic
 point, which lies in every nonempty open. -/
-theorem Scheme.Opens.isSchemeTheoreticallyDense_of_irreducibleSpace {X : Scheme.{u}}
+theorem Scheme.Opens.isSchemeTheoreticallyDense_of_irreducibleSpace {X : AlgebraicGeometry.Scheme.{u}}
     [IrreducibleSpace X] (hX : ∀ x : X, ZeroDivisorsNilpotent (X.presheaf.stalk x))
-    (U : X.Opens) (hU : (U : Set X).Nonempty) : U.IsSchemeTheoreticallyDense := by
+    (U : X.Opens) (hU : (U : Set X).Nonempty) : (IsSchemeTheoreticallyDense U) := by
   refine isSchemeTheoreticallyDense_of_zeroDivisorsNilpotent hX U fun η hη => ?_
   have hgen : genericPoint X = η := hη _ ((genericPoint_spec X).specializes (Set.mem_univ η))
   rw [← hgen]
@@ -198,12 +200,13 @@ theorem Scheme.Opens.isSchemeTheoreticallyDense_of_irreducibleSpace {X : Scheme.
 /-- **On a group scheme over a field of characteristic zero, an open containing every maximal
 point is scheme-theoretically dense** (Perrin, II 2.9 in characteristic zero). -/
 theorem Scheme.Opens.isSchemeTheoreticallyDense_of_charZero (k : Type u) [Field k] [CharZero k]
-    (G : Grp (Over (Spec (CommRingCat.of k)))) (U : G.X.left.Opens)
+    (G : Grp (Over (AlgebraicGeometry.Spec (CommRingCat.of k)))) (U : G.X.left.Opens)
     (hU : ∀ η : G.X.left, (∀ y : G.X.left, y ⤳ η → y = η) → η ∈ U) :
-    U.IsSchemeTheoreticallyDense :=
+    (IsSchemeTheoreticallyDense U) :=
   isSchemeTheoreticallyDense_of_zeroDivisorsNilpotent
     (zeroDivisorsNilpotent_stalk_of_charZero k G) U hU
 
 end AlgebraicGeometry
 
 end
+end Stacks

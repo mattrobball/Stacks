@@ -76,9 +76,10 @@ second slot is then obtained from the first by conjugating with
 * [Stacks Project, Tag 0457](https://stacks.math.columbia.edu/tag/0457)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.CatFiberedInGroupoids
 
@@ -232,25 +233,26 @@ end Comparisons
 end CategoryTheory.CatFiberedInGroupoids
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory.CatFiberedInGroupoids
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Cancel
 
-variable {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+variable {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
 
 /-- The second projection of the product `𝒵 × 𝒴`, as a 1-morphism of categories over the big
 fppf site of `S`. It is a `CategoryTheory.BasedFunctor` rather than a 1-morphism of the
 2-category, because the product has a larger morphism and object universe than its factors. -/
-def productSnd (𝒵 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) :
+def productSnd (𝒵 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) :
     (product 𝒵 𝒴).val ⥤ᵇ 𝒴.val where
-  toFunctor := TwoFibreProductOver.snd 𝒵.val.p 𝒴.val.p (𝟭 (BigFppfOver B S hS))
+  toFunctor := CategoryTheory.TwoFibreProductOver.snd 𝒵.val.p 𝒴.val.p (𝟭 (BigFppfOver B S hS))
     𝒵.val.p 𝒴.val.p
-  w := TwoFibreProductOver.snd_comp_eq
+  w := CategoryTheory.TwoFibreProductOver.snd_comp_eq
 
 /-- The identity functor of a based category is an equivalence. -/
 private instance isEquivalence_basedFunctor_id (X : BasedCategory.{v, w} (BigFppfOver B S hS)) :
@@ -259,12 +261,12 @@ private instance isEquivalence_basedFunctor_id (X : BasedCategory.{v, w} (BigFpp
 
 /-- The 2-cell identifying `f ⋙ p𝒴` with `p𝒳` for a 1-morphism `f` of categories over the site
 is vertical: it is an `eqToHom` of the base. -/
-theorem isHomLift_eqToIso_hom_app {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+theorem isHomLift_eqToIso_hom_app {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
     (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) (x : 𝒳.val.obj) :
     (𝟭 (BigFppfOver B S hS)).IsHomLift (𝟙 (𝒳.val.p.obj x))
       ((eqToIso f.hom.w).hom.app x) := by
   rw [show (eqToIso f.hom.w).hom.app x = eqToHom (Functor.congr_obj f.hom.w x) by simp]
-  exact TwoFibreProductOver.isHomLift_id_eqToHom (Functor.congr_obj f.hom.w x) rfl
+  exact CategoryTheory.TwoFibreProductOver.isHomLift_id_eqToHom (Functor.congr_obj f.hom.w x) rfl
     (Functor.congr_obj f.hom.w x)
 
 /-- **Cancelling the middle factor, for the base change of a product along its own second
@@ -276,15 +278,15 @@ def productCancel (f : 𝒳 ⟶ 𝒴) :
     (twoFibreProduct B S hS 𝒴 (product 𝒵 𝒴) 𝒳 (productSnd B S hS 𝒵 𝒴) f.hom).val ⥤ᵇ
       (product 𝒵 𝒳).val where
   toFunctor :=
-    TwoFibreProductOver.cancelSnd 𝒵.val.p 𝒴.val.p (𝟭 (BigFppfOver B S hS)) 𝒳.val.p
+    CategoryTheory.TwoFibreProductOver.cancelSnd 𝒵.val.p 𝒴.val.p (𝟭 (BigFppfOver B S hS)) 𝒳.val.p
       𝒵.val.p 𝒴.val.p f.hom.toFunctor 𝒳.val.p (Functor.comp_id _)
       (eqToIso f.hom.w) (isHomLift_eqToIso_hom_app B S hS f)
-  w := TwoFibreProductOver.cancelSnd_comp_structureFunctor ..
+  w := CategoryTheory.TwoFibreProductOver.cancelSnd_comp_structureFunctor ..
 
 /-- The cancellation is an equivalence of the underlying categories (Stacks 02XD). -/
 instance isEquivalence_productCancel (f : 𝒳 ⟶ 𝒴) :
     Functor.IsEquivalence (productCancel B S hS (𝒵 := 𝒵) f).toFunctor :=
-  TwoFibreProductOver.isEquivalence_cancelSnd 𝒵.val.p 𝒴.val.p (𝟭 (BigFppfOver B S hS))
+  CategoryTheory.TwoFibreProductOver.isEquivalence_cancelSnd 𝒵.val.p 𝒴.val.p (𝟭 (BigFppfOver B S hS))
     𝒳.val.p 𝒵.val.p 𝒴.val.p f.hom.toFunctor 𝒳.val.p (Functor.comp_id _) f.hom.w
     (eqToIso f.hom.w) (isHomLift_eqToIso_hom_app B S hS f)
 
@@ -299,22 +301,22 @@ noncomputable def productCancelIso (f : 𝒳 ⟶ 𝒴) :
         (BasedFunctor.id (product 𝒵 𝒴).val) := by
   refine productNatIso _ _ ?_ ?_ ?_ ?_
   · exact Iso.refl _
-  · exact (TwoFibreProductOver.psiIso (product 𝒵 𝒴).val.p 𝒳.val.p 𝒴.val.p
+  · exact (CategoryTheory.TwoFibreProductOver.psiIso (product 𝒵 𝒴).val.p 𝒳.val.p 𝒴.val.p
       (productSnd B S hS 𝒵 𝒴).toFunctor f.hom.toFunctor).symm
   · intro x
     exact IsHomLift.id (BasedFunctor.w_obj (BasedFunctor.comp
       (BasedFunctor.comp (productCancel B S hS (𝒵 := 𝒵) f) (productMap (𝟙 𝒵) f).hom)
-      ⟨TwoFibreProductOver.fst 𝒵.val.p 𝒴.val.p (𝟭 (BigFppfOver B S hS)) 𝒵.val.p 𝒴.val.p,
-        TwoFibreProductOver.fst_comp_eq⟩) x)
+      ⟨CategoryTheory.TwoFibreProductOver.fst 𝒵.val.p 𝒴.val.p (𝟭 (BigFppfOver B S hS)) 𝒵.val.p 𝒴.val.p,
+        CategoryTheory.TwoFibreProductOver.fst_comp_eq⟩) x)
   · intro x
     have hv : 𝒴.val.p.IsHomLift
         (𝟙 ((twoFibreProduct B S hS 𝒴 (product 𝒵 𝒴) 𝒳
           (productSnd B S hS 𝒵 𝒴) f.hom).val.p.obj x))
-        ((TwoFibreProductOver.psiIso (product 𝒵 𝒴).val.p 𝒳.val.p 𝒴.val.p
+        ((CategoryTheory.TwoFibreProductOver.psiIso (product 𝒵 𝒴).val.p 𝒳.val.p 𝒴.val.p
           (productSnd B S hS 𝒵 𝒴).toFunctor f.hom.toFunctor).app x).hom :=
-      TwoFibreProductOver.psiIso_hom_vertical x
+      CategoryTheory.TwoFibreProductOver.psiIso_hom_vertical x
     exact IsHomLift.lift_id_inv 𝒴.val.p _
-      ((TwoFibreProductOver.psiIso (product 𝒵 𝒴).val.p 𝒳.val.p 𝒴.val.p
+      ((CategoryTheory.TwoFibreProductOver.psiIso (product 𝒵 𝒴).val.p 𝒳.val.p 𝒴.val.p
         (productSnd B S hS 𝒵 𝒴).toFunctor f.hom.toFunctor).app x)
 
 /-- **Stacks 0303 when the first factor is an identity.** `id_𝒵 × f` is a base change of `f`
@@ -347,7 +349,7 @@ end Cancel
 
 section Product
 
-variable {𝒳₁ 𝒳₂ 𝒴₁ 𝒴₂ : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+variable {𝒳₁ 𝒳₂ 𝒴₁ 𝒴₂ : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
 
 /-- **Stacks 0303.** The product `f₁ × f₂` of two 1-morphisms of categories fibred in groupoids
 over the big fppf site of `S`, each representable by algebraic spaces, is representable by
@@ -378,3 +380,4 @@ end Product
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

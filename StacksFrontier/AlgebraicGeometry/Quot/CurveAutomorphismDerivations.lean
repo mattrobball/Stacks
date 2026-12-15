@@ -50,13 +50,15 @@ and `hIsomSep`, the separation step of Stacks 0DSQ (Stacks 0DPN, 0DPP).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (W S : Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (W S : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
   (h : B.obj hW ⟶ B.obj hS)
 
 /-- **Separatedness of an algebraic space is read off its structure morphism over a larger
@@ -66,7 +68,7 @@ terminal presheaf over `W`: that structural morphism is the extension of `F ⟶ 
 isomorphism, and separatedness of an extended morphism descends (Stacks 03HL). -/
 theorem isSeparated_toYonedaId_of_isSeparated_relocalizeToYoneda
     (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u)
-    (hF : IsSeparated B S hS (OverShriek.relocalizeToYoneda h F)) :
+    (hF : IsSeparated B S hS (CategoryTheory.OverShriek.relocalizeToYoneda h F)) :
     IsSeparated B W hW (toYonedaId B W hW F) := by
   have _ := isIso_relocalizeToYoneda_yonedaId B W S hW hS h
   have := isSeparated_respectsIso B S hS
@@ -77,12 +79,13 @@ theorem isSeparated_toYonedaId_of_isSeparated_relocalizeToYoneda
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.curvesSmall
+open scoped _root_.AlgebraicGeometry
 
 open Deformation Deformation.Examples
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
-variable {k : Type u} [Field k] (X : Over (Spec (.of k))) [IsProper X.hom]
-  (hk : B.Contains (Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1)
+variable {k : Type u} [Field k] (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom]
+  (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1)
 
 /-- **`Aut(X)` is separated over `k`.** For a proper scheme `X` of dimension at most one over a
 field `k`, the automorphism functor `Isom(X, X)` of the point of `Curves` classifying `X` is
@@ -94,12 +97,12 @@ separation step of the proof of Stacks 0DSQ, from Moduli Stacks, Lemmas 0DPN and
 0DPP. -/
 theorem isSeparatedOver_autIsomSpace_of
     (hIsomSep : ∀ {U : BigFppfOver B integerBase hZ} (y₁ y₂ : (curvesSmall B hZ).val.p.Fiber U),
-      Space.IsSeparated B integerBase hZ (OverShriek.relocalizeToYoneda U.hom
+      Space.IsSeparated B integerBase hZ (CategoryTheory.OverShriek.relocalizeToYoneda U.hom
         (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y₁ y₂))) :
-    Space.IsSeparatedOver B (Spec (.of k)) hk (autIsomSpace (hZ := hZ) X hk hdim) :=
-  (Space.isSeparatedOver_iff_isSeparated_of_isTerminal B (Spec (.of k)) hk
-    (Space.isTerminal_yoneda_obj_base B (Spec (.of k)) hk) _).2
-    (Space.isSeparated_toYonedaId_of_isSeparated_relocalizeToYoneda B (Spec (.of k)) integerBase hk
+    Space.IsSeparatedOver B (AlgebraicGeometry.Spec (.of k)) hk (autIsomSpace (hZ := hZ) X hk hdim) :=
+  (Space.isSeparatedOver_iff_isSeparated_of_isTerminal B (AlgebraicGeometry.Spec (.of k)) hk
+    (Space.isTerminal_yoneda_obj_base B (AlgebraicGeometry.Spec (.of k)) hk) _).2
+    (Space.isSeparated_toYonedaId_of_isSeparated_relocalizeToYoneda B (AlgebraicGeometry.Spec (.of k)) integerBase hk
       hZ (integerSiteObject B hZ hk).hom (autIsomSpace (hZ := hZ) X hk hdim)
       (hIsomSep (curveFiber (hZ := hZ) X hk hdim) (curveFiber (hZ := hZ) X hk hdim)))
 
@@ -112,7 +115,7 @@ one over a field `k` and the algebraic stack of curves, the automorphism group a
 the point `Spec k → Curves` classifying `X` is locally of finite type over `k`: the isomorphism
 sheaves of an algebraic stack are locally of finite type (Stacks 04XR). -/
 theorem isLocallyOfFiniteType_automorphismGroupSpace_curveFieldPoint :
-    Space.IsLocallyOfFiniteType B (Spec (.of k)) hk
+    Space.IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of k)) hk
       (Stack.automorphismGroupSpace B integerBase hZ (curvesAlgebraicStack B hZ h).val
         (curvesAlgebraicStack B hZ h).property (curveFieldPoint X hk hdim h).base
         ⟨(curveFieldPoint X hk hdim h).obj, (curveFieldPoint X hk hdim h).over⟩).obj.X.hom :=
@@ -141,7 +144,7 @@ Not registered: `h` is Stacks 0D5A, and `hIsomSep` is
 `AlgebraicGeometry.curvesSmall.isSeparated_relocalizeToYoneda_isomSpace`. -/
 theorem tfae_dmLocus_curveFieldPoint_subsingleton_derivations_of_isAlgebraicStack
     (hIsomSep : ∀ {U : BigFppfOver B integerBase hZ} (y₁ y₂ : (curvesSmall B hZ).val.p.Fiber U),
-      Space.IsSeparated B integerBase hZ (OverShriek.relocalizeToYoneda U.hom
+      Space.IsSeparated B integerBase hZ (CategoryTheory.OverShriek.relocalizeToYoneda U.hom
         (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y₁ y₂))) :
     List.TFAE
       [Stack.dmLocus B integerBase hZ B.contains_terminal (curvesAlgebraicStack B hZ h)
@@ -150,7 +153,7 @@ theorem tfae_dmLocus_curveFieldPoint_subsingleton_derivations_of_isAlgebraicStac
             (Stack.automorphismGroupSpaceOverField B integerBase hZ _ (curveFieldPoint X hk hdim h))
             (Stack.isAlgebraicSpace_automorphismGroupSpaceOverField B integerBase hZ _
               (curveFieldPoint X hk hdim h)) ∧
-          Space.dimension B (Spec (.of k)) hk
+          Space.dimension B (AlgebraicGeometry.Spec (.of k)) hk
             (Stack.automorphismGroupSpaceOverField B integerBase hZ _ (curveFieldPoint X hk hdim h))
             (Stack.isAlgebraicSpace_automorphismGroupSpaceOverField B integerBase hZ _
               (curveFieldPoint X hk hdim h)) = 0,
@@ -164,3 +167,4 @@ theorem tfae_dmLocus_curveFieldPoint_subsingleton_derivations_of_isAlgebraicStac
 end Stack
 
 end AlgebraicGeometry.curvesSmall
+end Stacks

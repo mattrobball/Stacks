@@ -52,15 +52,17 @@ algebraic space, since both are the quotient topology of one and the same atlas.
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A morphism of presheaves on the big fppf site of `S` each of whose represented base
@@ -68,13 +70,13 @@ changes is étale has all of its represented base changes open, because an étal
 schemes is flat and locally of finite presentation, hence universally open. -/
 @[sga "3 X 4.7" "more general"]
 theorem presheafIsOpenMap_of_presheafEtale (f : F ⟶ G)
-    (hf : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hf : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
-    (MorphismProperty.inverseImage (topologically @IsOpenMap : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (AlgebraicGeometry.topologically @IsOpenMap : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f :=
   ⟨hf.rep, fun _ _ g fst snd sq ↦ by
-    have : Etale ((BigFppfOver.toScheme B S hS).map snd) := hf.property g fst snd sq
-    exact Scheme.Hom.isOpenMap ((BigFppfOver.toScheme B S hS).map snd)⟩
+    have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map snd) := hf.property g fst snd sq
+    exact AlgebraicGeometry.Scheme.Hom.isOpenMap ((BigFppfOver.toScheme B S hS).map snd)⟩
 
 /-- **Stacks 03BX, clause (3).** A morphism of presheaves on the big fppf site of `S` each of
 whose represented base changes is an étale morphism of schemes is open on the point sets of
@@ -83,7 +85,7 @@ Tag 03BU.
 Clause (3) of Tag 03BX is the case of a representable source and an algebraic space as
 target; neither hypothesis is used. -/
 theorem isOpenMap_pointsMap_of_presheafEtale (f : F ⟶ G)
-    (hf : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hf : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     @IsOpenMap _ _ (pointTopology B S hS F) (pointTopology B S hS G)
       (pointsMap B S hS F f) :=
@@ -95,7 +97,7 @@ points: it is open and continuous, so the point topology of the target is the qu
 topology. -/
 @[sga "1 IX 2.2" "special case"]
 theorem isQuotientMap_pointsMap_of_presheafEtale (f : F ⟶ G)
-    (hf : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hf : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f)
     (hsurj : Function.Surjective (pointsMap B S hS F f)) :
     @Topology.IsQuotientMap _ _ (pointTopology B S hS F) (pointTopology B S hS G)
@@ -107,7 +109,7 @@ theorem isQuotientMap_pointsMap_of_presheafEtale (f : F ⟶ G)
 /-- The point topology of a presheaf which receives an étale morphism, surjective on points,
 is the quotient topology of the point topology of the source. -/
 theorem pointTopology_eq_coinduced_of_presheafEtale (f : F ⟶ G)
-    (hf : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hf : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f)
     (hsurj : Function.Surjective (pointsMap B S hS F f)) :
     pointTopology B S hS G =
@@ -119,3 +121,4 @@ theorem pointTopology_eq_coinduced_of_presheafEtale (f : F ⟶ G)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

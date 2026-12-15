@@ -67,45 +67,45 @@ variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
 /-- **A linear equivalence of modules induces a ring equivalence of their symmetric algebras.**
 This is `SymmetricAlgebra.mapₛₗ` along the identity of the base ring, made into an equivalence by
 the map of the inverse. -/
-public def mapEquiv (e : M ≃ₗ[R] N) : SymmetricAlgebra R M ≃+* SymmetricAlgebra R N where
-  toFun := mapₛₗ (RingHom.id R) (e : M →ₗ[R] N)
-  invFun := mapₛₗ (RingHom.id R) (e.symm : N →ₗ[R] M)
+public def _root_.Stacks.SymmetricAlgebra.mapEquiv (e : M ≃ₗ[R] N) : SymmetricAlgebra R M ≃+* SymmetricAlgebra R N where
+  toFun := Stacks.SymmetricAlgebra.mapₛₗ (RingHom.id R) (e : M →ₗ[R] N)
+  invFun := Stacks.SymmetricAlgebra.mapₛₗ (RingHom.id R) (e.symm : N →ₗ[R] M)
   left_inv x :=
-    (mapₛₗ_eq_comp (φ := RingHom.id R) (ψ := RingHom.id R) (χ := RingHom.id R)
+    (Stacks.SymmetricAlgebra.mapₛₗ_eq_comp (φ := RingHom.id R) (ψ := RingHom.id R) (χ := RingHom.id R)
       (e : M →ₗ[R] N) (e.symm : N →ₗ[R] M) (LinearMap.id (R := R) (M := M))
       (fun _ => rfl) (fun m => (e.symm_apply_apply m).symm) x).symm.trans
-    (mapₛₗ_eq_self (φ := RingHom.id R) (LinearMap.id (R := R) (M := M))
+    (Stacks.SymmetricAlgebra.mapₛₗ_eq_self (φ := RingHom.id R) (LinearMap.id (R := R) (M := M))
       (fun _ => rfl) (fun _ => rfl) x)
   right_inv x :=
-    (mapₛₗ_eq_comp (φ := RingHom.id R) (ψ := RingHom.id R) (χ := RingHom.id R)
+    (Stacks.SymmetricAlgebra.mapₛₗ_eq_comp (φ := RingHom.id R) (ψ := RingHom.id R) (χ := RingHom.id R)
       (e.symm : N →ₗ[R] M) (e : M →ₗ[R] N) (LinearMap.id (R := R) (M := N))
       (fun _ => rfl) (fun m => (e.apply_symm_apply m).symm) x).symm.trans
-    (mapₛₗ_eq_self (φ := RingHom.id R) (LinearMap.id (R := R) (M := N))
+    (Stacks.SymmetricAlgebra.mapₛₗ_eq_self (φ := RingHom.id R) (LinearMap.id (R := R) (M := N))
       (fun _ => rfl) (fun _ => rfl) x)
   map_mul' := map_mul _
   map_add' := map_add _
 
 /-- The ring equivalence `mapEquiv e` sends the generator `ι R M m` to `ι R N (e m)`. -/
 @[simp]
-public theorem mapEquiv_ι (e : M ≃ₗ[R] N) (m : M) :
-    mapEquiv e (SymmetricAlgebra.ι R M m) = SymmetricAlgebra.ι R N (e m) :=
-  mapₛₗ_ι _ _ m
+public theorem _root_.Stacks.SymmetricAlgebra.mapEquiv_ι (e : M ≃ₗ[R] N) (m : M) :
+    Stacks.SymmetricAlgebra.mapEquiv e (SymmetricAlgebra.ι R M m) = SymmetricAlgebra.ι R N (e m) :=
+  Stacks.SymmetricAlgebra.mapₛₗ_ι _ _ m
 
 /-- The ring equivalence `mapEquiv e` fixes the image of the base ring `R`. -/
 @[simp]
-public theorem mapEquiv_algebraMap (e : M ≃ₗ[R] N) (r : R) :
-    mapEquiv e (algebraMap R (SymmetricAlgebra R M) r) =
+public theorem _root_.Stacks.SymmetricAlgebra.mapEquiv_algebraMap (e : M ≃ₗ[R] N) (r : R) :
+    Stacks.SymmetricAlgebra.mapEquiv e (algebraMap R (SymmetricAlgebra R M) r) =
       algebraMap R (SymmetricAlgebra R N) r :=
-  mapₛₗ_algebraMap _ _ r
+  Stacks.SymmetricAlgebra.mapₛₗ_algebraMap _ _ r
 
 /-- **The equivalence carries the `n`-th symmetric power onto the `n`-th symmetric power.** -/
-public theorem mapEquiv_mem_symmetricPower (e : M ≃ₗ[R] N) (n : ℕ)
+public theorem _root_.Stacks.SymmetricAlgebra.mapEquiv_mem_symmetricPower (e : M ≃ₗ[R] N) (n : ℕ)
     (x : SymmetricAlgebra R M) :
-    mapEquiv e x ∈ SymPow.symmetricPower n R N ↔ x ∈ SymPow.symmetricPower n R M := by
-  refine ⟨fun h => ?_, fun h => mapₛₗ_mem_symmetricPower _ _ n h⟩
-  have h' := mapₛₗ_mem_symmetricPower (RingHom.id R) (e.symm : N →ₗ[R] M) n h
-  rwa [show mapₛₗ (RingHom.id R) (e.symm : N →ₗ[R] M) (mapEquiv e x) = x from
-    (mapEquiv e).left_inv x] at h'
+    Stacks.SymmetricAlgebra.mapEquiv e x ∈ Stacks.SymPow.symmetricPower n R N ↔ x ∈ Stacks.SymPow.symmetricPower n R M := by
+  refine ⟨fun h => ?_, fun h => Stacks.SymmetricAlgebra.mapₛₗ_mem_symmetricPower _ _ n h⟩
+  have h' := Stacks.SymmetricAlgebra.mapₛₗ_mem_symmetricPower (RingHom.id R) (e.symm : N →ₗ[R] M) n h
+  rwa [show Stacks.SymmetricAlgebra.mapₛₗ (RingHom.id R) (e.symm : N →ₗ[R] M) (Stacks.SymmetricAlgebra.mapEquiv e x) = x from
+    (Stacks.SymmetricAlgebra.mapEquiv e).left_inv x] at h'
 
 end SymmetricAlgebra
 

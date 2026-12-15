@@ -57,15 +57,17 @@ available in one step.
 * [Stacks Project, Tag 03ZS](https://stacks.math.columbia.edu/tag/03ZS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -91,7 +93,7 @@ theorem isRepresentable_pullback_of_isIntegralHom (f : X ⟶ Y) (g : Y ⟶ Z)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hZ : IsAlgebraicSpace B S hS Z) (hg : IsIntegralHom B S hS g)
     (hXrep : X.IsRepresentable) :
-    (pullback (f ≫ g) g).IsRepresentable :=
+    (Limits.pullback (f ≫ g) g).IsRepresentable :=
   isRepresentable_of_isIntegralHom B S hS
     (isAlgebraicSpace_pullback B S hS (f ≫ g) g hX hY hZ)
     (pullback.fst (f ≫ g) g)
@@ -106,7 +108,7 @@ This is the representability of the piece `W` of `U ×_X Y = U ⨿ W`. -/
 theorem isRepresentable_graphComplement (f : X ⟶ Y) (g : Y ⟶ Z)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hZ : IsAlgebraicSpace B S hS Z) (hg : IsIntegralHom B S hS g)
-    (hXrep : X.IsRepresentable) (C : Subfunctor (pullback (f ≫ g) g))
+    (hXrep : X.IsRepresentable) (C : Subfunctor (Limits.pullback (f ≫ g) g))
     (hC : IsClosedSubspace B S hS C) :
     C.toFunctor.IsRepresentable :=
   isRepresentable_of_isClosedSubspace B S hS hC
@@ -117,3 +119,4 @@ end Graph
 end AlgebraicGeometry.Space
 
 end
+end Stacks

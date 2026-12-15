@@ -83,11 +83,13 @@ need no rebuilding, being the bindings the goal itself introduces.
 * [Stacks Project, Tag 0GNB](https://stacks.math.columbia.edu/tag/0GNB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 namespace Module.BaseChange
+open scoped _root_.Module
 
 /-- An injection onto the kernel of a linear map, with image exactly that kernel, is an
 identification with `LinearMap.ker`. -/
@@ -145,6 +147,7 @@ theorem bijective_liftBaseChange_of_kernelData
 end Module.BaseChange
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 universe w v r m t
 
@@ -173,8 +176,9 @@ end SheafOfModules
 universe m u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 namespace SmallEtale
@@ -223,9 +227,9 @@ every morphism of the small étale site being étale
 the kernel of the sections, so this is
 `Module.BaseChange.bijective_liftBaseChange_of_kernelData`. -/
 theorem hasSectionBaseChangeOn_kernel {V : (smallEtaleRingedSite B S hS F hF).C}
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)))
     {M N : Modules.{u, max (u + 1) m} B S hS F hF} (f : M ⟶ N) {Q : Over V → Prop}
-    (hQ : ∀ W : Over V, Q W → IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hQ : ∀ W : Over V, Q W → AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj W.left)))
     (hM : HasSectionBaseChangeOn B S hS F hF
       (SheafOfModules.uliftForPresentation.{u + 1, u, u, max (u + 1) m, u + 1} (M.over V)) Q)
@@ -310,10 +314,10 @@ The base-change condition for the two modules holds over one common covering fam
 `AlgebraicGeometry.Space.SmallEtale.hasSectionBaseChangeOn_kernel`, and a module whose sections
 are base changes over such a family is globally presented. -/
 theorem hasGlobalPresentation_over_kernel {M N : Modules.{u, max (u + 1) m} B S hS F hF}
-    (f : M ⟶ N) (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
+    (f : M ⟶ N) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
     (V : (smallEtaleRingedSite B S hS F hF).C)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V))) :
-    ((kernel f).over V).HasGlobalPresentation := by
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation ((kernel f).over V)) := by
   obtain ⟨k, Z, gZ, hcov, hZaff, hbcM, hbcN⟩ :=
     SmallEtale.exists_hasSectionBaseChangeOn_pair_of_isQuasicoherentOnSite B S hS F hF M N
       hM hN V hV
@@ -329,8 +333,8 @@ the kernel is globally presented on each of them by
 `AlgebraicGeometry.Space.hasGlobalPresentation_over_kernel`, and a module globally presented on a
 covering family of the final object is quasi-coherent. -/
 theorem kernel_isQuasicoherentOnSite {M N : Modules.{u, max (u + 1) m} B S hS F hF} (f : M ⟶ N)
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) :
-    (kernel f).IsQuasicoherentOnSite :=
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (kernel f)) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_coversTop_hasGlobalPresentation (kernel f)
     (SmallEtale.coversTop_affineCharts B S hS F)
     fun V => hasGlobalPresentation_over_kernel B S hS F hF f hM hN V.val V.property
@@ -361,10 +365,10 @@ with its kernel hypothesis discharged by
 `AlgebraicGeometry.Space.isClosedUnderKernels`. -/
 @[stacks 04CK]
 theorem existsUnique_largestQuasicoherentSubobject (M : Modules.{u, m} B S hS F hF)
-    [M.IsQuasicoherentOnSite] (G : Subobject M) :
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite M)] (G : Subobject M) :
     ∃! G' : { G' : Subobject (G : Modules.{u, m} B S hS F hF) //
-        (G' : Modules.{u, m} B S hS F hF).IsQuasicoherentOnSite },
-      ∀ (H : Modules.{u, m} B S hS F hF) [H.IsQuasicoherentOnSite],
+        (Stacks.SheafOfModules.IsQuasicoherentOnSite (G' : Modules.{u, m} B S hS F hF)) },
+      ∀ (H : Modules.{u, m} B S hS F hF) [(Stacks.SheafOfModules.IsQuasicoherentOnSite H)],
         Function.Bijective
           (fun f : H ⟶ (G'.val : Modules.{u, m} B S hS F hF) ↦ f ≫ G'.val.arrow) :=
   have _ := isClosedUnderKernels B S hS F hF
@@ -379,14 +383,15 @@ with its kernel hypothesis discharged by
 `AlgebraicGeometry.Space.isClosedUnderKernels`. -/
 @[stacks 04CK]
 theorem exists_greatest_quasicoherentSubobject (M : Modules.{u, m} B S hS F hF)
-    [M.IsQuasicoherentOnSite] (G : Subobject M) :
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite M)] (G : Subobject M) :
     ∃ G' : Subobject (G : Modules.{u, m} B S hS F hF),
-      (G' : Modules.{u, m} B S hS F hF).IsQuasicoherentOnSite ∧
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite (G' : Modules.{u, m} B S hS F hF)) ∧
         ∀ K : Subobject (G : Modules.{u, m} B S hS F hF),
-          (K : Modules.{u, m} B S hS F hF).IsQuasicoherentOnSite → K ≤ G' :=
+          (Stacks.SheafOfModules.IsQuasicoherentOnSite (K : Modules.{u, m} B S hS F hF)) → K ≤ G' :=
   have _ := isClosedUnderKernels B S hS F hF
   exists_greatest_quasicoherentSubobject_of_isClosedUnderKernels B S hS F hF M G
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

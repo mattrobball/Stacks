@@ -44,9 +44,10 @@ the restricted functor of points of `F.obj X` is the presheaf represented by `X`
 * [Stacks Project, Tag 045Z](https://stacks.math.columbia.edu/tag/045Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
@@ -125,3 +126,4 @@ theorem isLocallySurjective_whiskerLeft_yoneda_map_of_flat {X Y : BigFppfOver B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

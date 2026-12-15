@@ -67,7 +67,7 @@ theorem surjective_appTop_subschemeι
     (S := ShortComplex.mk (kernel.ι (SheafOfModules.unitToPushforwardObjUnit
         D.subschemeι.toRingCatSheafHom))
       (SheafOfModules.unitToPushforwardObjUnit D.subschemeι.toRingCatSheafHom)
-      (kernel.condition _)) (ShortComplex.shortExact_mk_kernel_ι _) hzero
+      (kernel.condition _)) (CategoryTheory.ShortComplex.shortExact_mk_kernel_ι _) hzero
 
 /-- **A scheme covered by two disjoint opens carries the indicator section of the first**: a
 global section which restricts to `1` on `A` and to `0` on `B`. -/

@@ -121,7 +121,7 @@ statement below is therefore taken over the arbitrary family of categories `𝒟
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -234,7 +234,7 @@ def relativeDualMapIso {ω ω' : DerivedCategory X.Modules} (e : ω ≅ ω') :
 /-- **`D_X` for a twisted complex**: `R𝓗om(−, ω ⊗ ℒ) ≅ R𝓗om(−, ω) ⊗ ℒ` for an invertible `ℒ`,
 as an isomorphism of functors on `D(𝒪_X)ᵒᵖ`. -/
 def relativeDualTwistTargetIso (ω : DerivedCategory X.Modules)
-    {L : DerivedCategory X.Modules} (h : HasInverse L) :
+    {L : DerivedCategory X.Modules} (h : CategoryTheory.MonoidalCategory.HasInverse L) :
     relativeDual (ω ⊗ L) ≅ relativeDual ω ⋙ tensorRight L :=
   NatIso.ofComponents (fun K => ((ihomTensorRightCommBifunctor h).app K).app ω)
     (fun φ => NatTrans.congr_app ((ihomTensorRightCommBifunctor h).hom.naturality φ) ω)
@@ -251,7 +251,7 @@ variable [BraidedCategory (DerivedCategory X.Modules)]
 /-- **The cancellation of a twist against itself**: `R𝓗om(− ⊗ ℒ, ω ⊗ ℒ) ≅ R𝓗om(−, ω)` for an
 invertible `ℒ`, as an isomorphism of functors on `D(𝒪_X)ᵒᵖ`. -/
 def relativeDualTwistCancelIso (ω : DerivedCategory X.Modules)
-    {L : DerivedCategory X.Modules} (h : HasInverse L) :
+    {L : DerivedCategory X.Modules} (h : CategoryTheory.MonoidalCategory.HasInverse L) :
     (tensorRight L).op ⋙ relativeDual (ω ⊗ L) ≅ relativeDual ω :=
   Functor.isoWhiskerLeft (tensorRight L).op (relativeDualTwistTargetIso ω h) ≪≫
     (Functor.associator _ _ _).symm ≪≫
@@ -303,8 +303,8 @@ of the twisted normalized complexes, and the compatibility of the derived pullba
 twist are hypotheses"]
 def fNewShriekTwistIso (f : X ⟶ Y)
     {ωX ωX' : DerivedCategory X.Modules} {ωY ωY' : DerivedCategory Y.Modules}
-    {LX : DerivedCategory X.Modules} (hX : HasInverse LX)
-    {LY : DerivedCategory Y.Modules} (hY : HasInverse LY)
+    {LX : DerivedCategory X.Modules} (hX : CategoryTheory.MonoidalCategory.HasInverse LX)
+    {LY : DerivedCategory Y.Modules} (hY : CategoryTheory.MonoidalCategory.HasInverse LY)
     (eX : ωX' ≅ ωX ⊗ LX) (eY : ωY' ≅ ωY ⊗ LY)
     (tw : tensorRight LY ⋙ derivedPullback f ≅ derivedPullback f ⋙ tensorRight LX) :
     fNewShriek f ωX' ωY' ≅ fNewShriek f ωX ωY :=
@@ -359,7 +359,7 @@ No `@[stacks 0BV3]` attribute is repeated here: the tag sits on
 `Stacks.Duality.fNewShriekTwistIso`, of which this is the specialization. -/
 def fNewShriekBaseTwistIso (f : X ⟶ Y) (b : Y ⟶ S) (a : X ⟶ S) (hfb : f ≫ b = a)
     {ωX ωX' : DerivedCategory X.Modules} {ωY ωY' : DerivedCategory Y.Modules}
-    {L : DerivedCategory S.Modules} (hL : HasInverse L)
+    {L : DerivedCategory S.Modules} (hL : CategoryTheory.MonoidalCategory.HasInverse L)
     (ta : ∀ A B : DerivedCategory S.Modules, (derivedPullback a).obj (A ⊗ B) ≅
       (derivedPullback a).obj A ⊗ (derivedPullback a).obj B)
     (ea : (derivedPullback a).obj (𝟙_ (DerivedCategory S.Modules)) ≅

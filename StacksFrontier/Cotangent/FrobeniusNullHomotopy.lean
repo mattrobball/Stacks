@@ -34,9 +34,10 @@ is homotopic to zero.
 * [Stacks Project, Tag 0G5Y](https://stacks.math.columbia.edu/tag/0G5Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 open scoped ChangeOfRings TensorProduct
 
 universe u v w
@@ -48,6 +49,7 @@ public theorem KaehlerDifferential.D_pow_eq_zero {A P : Type*} [CommRing A] [Com
   rw [Derivation.leibniz_pow, ← Nat.cast_smul_eq_nsmul P p, hP, zero_smul]
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 section Push
 
@@ -236,7 +238,7 @@ private theorem nonempty_homotopy_simplicial
       (0 : (cotangentSimplicialModule.{u, max u v} A B).object ⟶
         frobeniusCotangentSimplicialModule.{u, v} p hp A B hA)
       (squareCotangentSimplicialMap.{u, v, u} (frobeniusSquare.{u, v} p hp A B hA))) := by
-  refine ⟨Godement.Prep.homotopyOfRel _ _
+  refine ⟨CategoryTheory.Godement.Prep.homotopyOfRel _ _
     (fun n i => cylinderCotangentMap p hp A B hA C n (SimplexCategory.toMk₁ i))
     ?_ ?_ ?_ ?_ ?_ ?_⟩
   · intro n
@@ -304,3 +306,4 @@ end Homotopy
 end CommAlgCat
 
 end
+end Stacks

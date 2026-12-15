@@ -55,16 +55,18 @@ isomorphism by the adjunction, which is what statements about `f^!` are proved f
 * [Stacks Project, Tag 0793](https://stacks.math.columbia.edu/tag/0793)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- The direct image with compact support of a locally quasi-finite morphism preserves all
 colimits of abelian étale sheaves: it is exact and commutes with arbitrary direct sums, which is
@@ -120,3 +122,4 @@ public def fShriekAdjunction :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -109,7 +109,7 @@ two projections of `C × C`, and `L`, `L'` the derived lower shrieks to the poin
 [Stacks, Tag 07A4], `eL` is [Stacks, Tag 08QA] for the diagonal, and `eP` is
 [Stacks, Tag 08QB].  Nothing of the monoidal structures themselves is used: the three inputs
 are isomorphisms of functors and the conclusion is obtained by whiskering them together. -/
-def tensorIsoOfDiagonal (L : D ⥤ P) (L' : E ⥤ P) (d : E ⥤ D) (r₁ r₂ : D ⥤ E)
+def _root_.Stacks.CategoryTheory.Functor.tensorIsoOfDiagonal (L : D ⥤ P) (L' : E ⥤ P) (d : E ⥤ D) (r₁ r₂ : D ⥤ E)
     (T : D × D ⥤ D) (T' : E × E ⥤ E) (S : P × P ⥤ P)
     (e₁ : r₁ ⋙ d ≅ 𝟭 D) (e₂ : r₂ ⋙ d ≅ 𝟭 D) (eT : T' ⋙ d ≅ d.prod d ⋙ T)
     (eL : d ⋙ L ≅ L') (eP : r₁.prod r₂ ⋙ T' ⋙ L' ≅ L.prod L ⋙ S) :
@@ -126,7 +126,7 @@ end Diagonal
 
 /-- The tensor bifunctor of a monoidal category is the uncurried form of `curriedTensor`. -/
 @[simps!]
-def tensorIsoUncurry (D : Type*) [Category D] [MonoidalCategory D] :
+def _root_.Stacks.CategoryTheory.Functor.tensorIsoUncurry (D : Type*) [Category D] [MonoidalCategory D] :
     MonoidalCategory.tensor D ≅ Functor.uncurry.obj (curriedTensor D) :=
   NatIso.ofComponents (fun _ => Iso.refl _) (fun f => by
     simp [MonoidalCategory.tensorHom_def])
@@ -174,7 +174,7 @@ def inverseImageAlongAFunctorDerivedMonoidal :
         (ComplexShape.up ℤ) ⁻¹' {n})) (inverseImageAlongAFunctor C C' f R) := fun _ =>
     inferInstanceAs (PreservesColimitsOfShape _
       ((Functor.whiskeringLeft C'ᵒᵖ Cᵒᵖ (ModuleCat.{u} R)).obj f.op))
-  Functor.mapDerivedCategoryMonoidal (inverseImageAlongAFunctor C C' f R)
+  CategoryTheory.Functor.mapDerivedCategoryMonoidal (inverseImageAlongAFunctor C C' f R)
     (fun K hK => kFlat_whiskeringLeftMapHomologicalComplex f.op K hK)
     (exists_kFlat_quasiIso_diagrams (J := Cᵒᵖ)) (exists_kFlat_quasiIso_diagrams (J := C'ᵒᵖ))
 
@@ -191,14 +191,14 @@ def projFstDerivedDiagIso :
     (projFstInverseImage C C R).mapDerivedCategory ⋙
         (inverseImageAlongAFunctor (C × C) C (Functor.diag C) R).mapDerivedCategory ≅
       𝟭 (DerivedCategory (Cᵒᵖ ⥤ ModuleCat.{u} R)) :=
-  Functor.mapDerivedCategoryCompIsoId _ _ rfl
+  CategoryTheory.Functor.mapDerivedCategoryCompIsoId _ _ rfl
 
 /-- The derived diagonal restriction of the second external image is the identity. -/
 def projSndDerivedDiagIso :
     (projSndInverseImage C C R).mapDerivedCategory ⋙
         (inverseImageAlongAFunctor (C × C) C (Functor.diag C) R).mapDerivedCategory ≅
       𝟭 (DerivedCategory (Cᵒᵖ ⥤ ModuleCat.{u} R)) :=
-  Functor.mapDerivedCategoryCompIsoId _ _ rfl
+  CategoryTheory.Functor.mapDerivedCategoryCompIsoId _ _ rfl
 
 /-- **The reduction of [Stacks, Tag 08QC] to [Stacks, Tag 08QB].**  On the chaotic site of a
 category carrying a cosimplicial point resolution `U_•`, any identification `eP` of
@@ -235,7 +235,7 @@ def totalDerivedColimitTensorIsoOfExternal
   letI := derivedMonoidal ((C × C)ᵒᵖ ⥤ ModuleCat.{u} R)
     (exists_kFlat_quasiIso_diagrams (J := (C × C)ᵒᵖ))
   letI := inverseImageAlongAFunctorDerivedMonoidal (C × C) C (Functor.diag C) R
-  fun eP => Functor.tensorIsoOfDiagonal (totalDerivedColimit C (ModuleCat.{u} R))
+  fun eP => CategoryTheory.Functor.tensorIsoOfDiagonal (totalDerivedColimit C (ModuleCat.{u} R))
     (totalDerivedColimit (C × C) (ModuleCat.{u} R))
     (inverseImageAlongAFunctor (C × C) C (Functor.diag C) R).mapDerivedCategory
     (projFstInverseImage C C R).mapDerivedCategory
@@ -266,10 +266,10 @@ def derivedExternalTensorIsoOfIsIso
     (CochainComplex.DerivedTensor.OneSided.exists_kFlat_quasiIso R)
   letI := derivedMonoidal ((C × C)ᵒᵖ ⥤ ModuleCat.{u} R)
     (exists_kFlat_quasiIso_diagrams (J := (C × C)ᵒᵖ))
-  Functor.isoWhiskerLeft _ (Functor.isoWhiskerRight (Functor.tensorIsoUncurry _) _) ≪≫
+  Functor.isoWhiskerLeft _ (Functor.isoWhiskerRight (CategoryTheory.Functor.tensorIsoUncurry _) _) ≪≫
     asIso (derivedExternalTensorComparisonNatTrans C C R
       (exists_kFlat_quasiIso_diagrams (J := (C × C)ᵒᵖ))) ≪≫
-    Functor.isoWhiskerLeft _ (Functor.tensorIsoUncurry _).symm
+    Functor.isoWhiskerLeft _ (CategoryTheory.Functor.tensorIsoUncurry _).symm
 
 /-- **[Stacks, Tag 08QC].**  Let `C` be a small category with the chaotic topology and `R` a
 commutative ring, as in Example 08PF, and suppose `C` carries a cosimplicial object `U_•` to which

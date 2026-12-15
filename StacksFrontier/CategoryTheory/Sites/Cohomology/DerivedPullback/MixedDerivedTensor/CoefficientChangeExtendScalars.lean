@@ -86,8 +86,8 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 instance `AlgebraicGeometry.RingedToposSiteHom.pullbackTopos_additive` is not found by search
 at this spelling, so it is named here. -/
 theorem additive_pullbackTopos_coefficientChange (α : O ⟶ O') :
-    (RingedToposSiteHom.coefficientChange.{u, u, u} J α).pullbackTopos.Additive :=
-  RingedToposSiteHom.pullbackTopos_additive _
+    (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J α).pullbackTopos.Additive :=
+  AlgebraicGeometry.RingedToposSiteHom.pullbackTopos_additive _
 
 attribute [local instance]
   Stacks.Cohomology.CoefficientChange.additive_pullbackTopos_coefficientChange
@@ -97,11 +97,11 @@ scalars.** The pushforward along a coefficient change is restriction of scalars 
 `Stacks.Cohomology.pushforwardTopos_toposHom`, and extension of scalars is the other left
 adjoint of that functor, by `Stacks.FlatChangeOfRings.extendScalarsAdjunction`. -/
 def pullbackToposIsoExtendScalars (α : O ⟶ O') :
-    (RingedToposSiteHom.coefficientChange.{u, u, u} J α).pullbackTopos ≅
+    (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J α).pullbackTopos ≅
       Stacks.FlatChangeOfRings.extendScalars α :=
   Adjunction.leftAdjointUniq
-    (RingedToposSiteHom.pullbackPushforwardAdjunctionTopos
-      (RingedToposSiteHom.coefficientChange.{u, u, u} J α))
+    (AlgebraicGeometry.RingedToposSiteHom.pullbackPushforwardAdjunctionTopos
+      (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J α))
     (Stacks.FlatChangeOfRings.extendScalarsAdjunction α)
 
 /-- Degreewise extension of scalars on cochain complexes of sheaves of modules. -/
@@ -117,7 +117,7 @@ scalars. -/
 def pullbackComplexIsoExtendScalars (α : O ⟶ O') :
     pullbackComplex (X := Stacks.Cohomology.ringedTopos J O')
         (Y := Stacks.Cohomology.ringedTopos J O)
-        (RingedToposSiteHom.coefficientChange.{u, u, u} J α) ≅
+        (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J α) ≅
       extendScalarsComplex α :=
   NatIso.mapHomologicalComplex (pullbackToposIsoExtendScalars α) (ComplexShape.up ℤ)
 
@@ -133,10 +133,10 @@ theorem kFlat_extendScalarsComplex (α : O ⟶ O')
       ((extendScalarsComplex α).obj P) :=
   CochainComplex.KFlatBifunctor.KFlat.of_iso
     (F := Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} O')
-    (K := (pullbackComplex (RingedToposSiteHom.coefficientChange.{u, u, u} J α)).obj P)
+    (K := (pullbackComplex (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J α)).obj P)
     (K' := (extendScalarsComplex α).obj P)
-    (kFlat_pullbackComplex' (RingedToposSiteHom.coefficientChange.{u, u, u} J α)
-      (Functor.isMorphismOfSites_id J) P hP hflat)
+    (kFlat_pullbackComplex' (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J α)
+      (CategoryTheory.Functor.isMorphismOfSites_id J) P hP hflat)
     ((pullbackComplexIsoExtendScalars α).app P)
 
 /-- **Stacks 06YY at a change of coefficient rings**: the derived change of coefficients of the
@@ -149,8 +149,8 @@ def derivedCoefficientChangeFlatIso (α : O ⟶ O')
     (hflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := O) (P.X i)) :
     (Stacks.Cohomology.derivedCoefficientChange α).obj (DerivedCategory.Q.obj P) ≅
       DerivedCategory.Q.obj ((extendScalarsComplex α).obj P) :=
-  flatPullbackIso (RingedToposSiteHom.coefficientChange.{u, u, u} J α)
-      (Functor.isMorphismOfSites_id J) P hP hflat ≪≫
+  flatPullbackIso (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J α)
+      (CategoryTheory.Functor.isMorphismOfSites_id J) P hP hflat ≪≫
     DerivedCategory.Q.mapIso ((pullbackComplexIsoExtendScalars α).app P)
 
 end Stacks.Cohomology.CoefficientChange

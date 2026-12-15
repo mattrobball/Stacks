@@ -231,7 +231,7 @@ local instance isMonoidal_localIso : (localIso 𝒪 h𝒪).IsMonoidal where
 /-- Sheafification of presheaves of modules is a localization functor at the local isomorphisms.
 Mathlib knows this; the `inferInstanceAs` unfolds the `def`
   `Stacks.SheafOfModules.TensorSheafification.sheafify`. -/
-local instance isLocalization_sheafify : (sheafify 𝒪 h𝒪).IsLocalization (localIso 𝒪 h𝒪) :=
+local instance isLocalization_sheafify : (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).IsLocalization (localIso 𝒪 h𝒪) :=
   inferInstanceAs ((PresheafOfModules.sheafification
     (𝟙 (structureSheaf 𝒪 h𝒪).obj)).IsLocalization _)
 
@@ -245,7 +245,7 @@ sites it would conflict with a monoidal structure deduced from chosen finite pro
 noncomputable def monoidalCategory :
     MonoidalCategory (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) :=
   inferInstanceAs (MonoidalCategory
-    (LocalizedMonoidal (sheafify 𝒪 h𝒪) (localIso 𝒪 h𝒪) (Iso.refl _)))
+    (LocalizedMonoidal (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) (localIso 𝒪 h𝒪) (Iso.refl _)))
 
 attribute [local instance] monoidalCategory
 
@@ -253,9 +253,9 @@ attribute [local instance] monoidalCategory
 tensor product of presheaves of modules is the tensor product of the sheafifications, coherently;
 its structure isomorphism is `tensorSheafifyIso`. -/
 @[instance_reducible]
-noncomputable def sheafifyMonoidal : (sheafify 𝒪 h𝒪).Monoidal :=
+noncomputable def sheafifyMonoidal : (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).Monoidal :=
   inferInstanceAs (Localization.Monoidal.toMonoidalCategory
-    (sheafify 𝒪 h𝒪) (localIso 𝒪 h𝒪) (Iso.refl _)).Monoidal
+    (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) (localIso 𝒪 h𝒪) (Iso.refl _)).Monoidal
 
 attribute [local instance] sheafifyMonoidal
 
@@ -264,7 +264,7 @@ attribute [local instance] sheafifyMonoidal
 noncomputable def braidedCategory :
     BraidedCategory (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) :=
   inferInstanceAs (BraidedCategory
-    (LocalizedMonoidal (sheafify 𝒪 h𝒪) (localIso 𝒪 h𝒪) (Iso.refl _)))
+    (LocalizedMonoidal (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) (localIso 𝒪 h𝒪) (Iso.refl _)))
 
 /-- The monoidal structure of `monoidalCategory` is symmetric, the structure sheaf of rings being
 commutative. -/
@@ -272,7 +272,7 @@ commutative. -/
 noncomputable def symmetricCategory :
     SymmetricCategory (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) :=
   inferInstanceAs (SymmetricCategory
-    (LocalizedMonoidal (sheafify 𝒪 h𝒪) (localIso 𝒪 h𝒪) (Iso.refl _)))
+    (LocalizedMonoidal (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) (localIso 𝒪 h𝒪) (Iso.refl _)))
 
 /-- **The comparison isomorphism: tensoring commutes with sheafification.** For a fixed presheaf
 of modules `M`, the sheafification of the objectwise tensor product `M ⊗ -`
@@ -280,17 +280,17 @@ of modules `M`, the sheafification of the objectwise tensor product `M ⊗ -`
 with the sheafification of `-`, naturally. This is the monoidality isomorphism of
 `sheafifyMonoidal`, read as a natural isomorphism of functors. -/
 noncomputable def tensorSheafifyIso (M : PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj) :
-    sheafify 𝒪 h𝒪 ⋙ tensorLeft ((sheafify 𝒪 h𝒪).obj M) ≅
-      (PresheafOfModules.tensorBifunctor.{v, u, w, w, w} 𝒪).obj M ⋙ sheafify 𝒪 h𝒪 :=
-  NatIso.ofComponents (fun N ↦ Functor.Monoidal.μIso (sheafify 𝒪 h𝒪) M N)
-    (fun f ↦ Functor.LaxMonoidal.μ_natural_right (sheafify 𝒪 h𝒪) M f)
+    Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪 ⋙ tensorLeft ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj M) ≅
+      (PresheafOfModules.tensorBifunctor.{v, u, w, w, w} 𝒪).obj M ⋙ Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪 :=
+  NatIso.ofComponents (fun N ↦ Functor.Monoidal.μIso (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) M N)
+    (fun f ↦ Functor.LaxMonoidal.μ_natural_right (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) M f)
 
 /-- Sheafifying the underlying presheaf of a sheaf of modules returns it: the counit of the
 sheafification adjunction is an isomorphism, sheaves of modules being reflective. -/
 noncomputable def sheafifyCounitIso :
     (SheafOfModules.forget (structureSheaf 𝒪 h𝒪) ⋙
       PresheafOfModules.restrictScalars (𝟙 (structureSheaf 𝒪 h𝒪).obj)) ⋙
-        sheafify 𝒪 h𝒪 ≅ 𝟭 _ :=
+        Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪 ≅ 𝟭 _ :=
   asIso (sheafifyAdjunction 𝒪 h𝒪).counit
 
 /-- **The monoidal `tensorLeft` on sheaves of modules is the sheafified objectwise tensor
@@ -350,7 +350,7 @@ their underlying presheaves of modules.** True by `rfl`: the right adjoint produ
 reflection argument is literally `forget ⋙ ihom ⋙ sheafify`. By `isSheaf_ihom` the
 sheafification here is an isomorphism, so the sheaf internal hom is the presheaf internal hom. -/
 theorem ihom_obj (M N : SheafOfModules.{u} (structureSheaf 𝒪 h𝒪)) :
-    (ihom M).obj N = (sheafify 𝒪 h𝒪).obj ((ihom
+    (ihom M).obj N = (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj ((ihom
       ((SheafOfModules.forget (structureSheaf 𝒪 h𝒪) ⋙
         PresheafOfModules.restrictScalars (𝟙 (structureSheaf 𝒪 h𝒪).obj)).obj M)).obj
       ((SheafOfModules.forget (structureSheaf 𝒪 h𝒪) ⋙
@@ -372,7 +372,7 @@ theorem isSheaf_ihom (M : PresheafOfModules.{u} (structureSheaf 𝒪 h𝒪).obj)
     inferInstance
   refine (Presheaf.isSheaf_of_iso_iff
     ((PresheafOfModules.toPresheaf _).mapIso (asIso ((sheafifyAdjunction 𝒪 h𝒪).unit.app _)))).2 ?_
-  exact ((sheafify 𝒪 h𝒪).obj _).isSheaf
+  exact ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj _).isSheaf
 
 /-- Tensoring on the left in `SheafOfModules` preserves colimits of every size, being a left
 adjoint once the internal hom exists. -/
@@ -399,7 +399,7 @@ end MonoidalClosedStructure
 
 section Scheme
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- The underlying presheaf of rings of the structure sheaf of a scheme is a sheaf. -/
 theorem isSheaf_structureRingPresheaf (X : Scheme.{u}) :

@@ -54,13 +54,15 @@ scheme in the site is a parameter.
 * [Stacks Project, Tag 07SD](https://stacks.math.columbia.edu/tag/07SD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0CP6.** A directed inverse system `(B_i)_{i ∈ I}` of Noetherian algebraic spaces
 over a scheme `S` with affine transition morphisms `B_{i'} ⟶ B_i` for `i ≤ i'`. Its limit
@@ -70,8 +72,8 @@ over a scheme `S` with affine transition morphisms `B_{i'} ⟶ B_i` for `i ≤ i
 The field `indexSize` is the chapter's standing convention (Stacks 07SD) that the rings it
 considers have their spectra in the site, stated for the fixed size cutoff of the site. -/
 @[stacks 0CP6]
-structure NoetherianSpaceSystem (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (I : Type u) [Preorder I] [Nonempty I]
+structure NoetherianSpaceSystem (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (I : Type u) [Preorder I] [Nonempty I]
     [IsDirected I (· ≤ ·)] where
   /-- The inverse system `(B_i)` of presheaves on the big fppf site over `S`. -/
   system : Iᵒᵖ ⥤ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
@@ -87,8 +89,8 @@ structure NoetherianSpaceSystem (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.C
 
 namespace NoetherianSpaceSystem
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
   [IsDirected I (· ≤ ·)] (D : NoetherianSpaceSystem B S hS hZ I)
 
 /-- The limit `B = lim_i B_i` of the system, formed in presheaves on the big fppf site
@@ -144,3 +146,4 @@ end NoetherianSpaceSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

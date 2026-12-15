@@ -31,8 +31,8 @@ universe u
 namespace Stacks.AdicTower
 
 variable {A : Type u} [CommRing A] {I : Ideal A} {Xn : ℕ → Scheme.{u}}
-  (q : ∀ n, Xn n ⟶ adicThickening A I n) (t : ∀ n, Xn n ⟶ Xn (n + 1))
-  (hcart : ∀ n, IsPullback (t n) (q n) (q (n + 1)) (adicThickeningSucc A I n))
+  (q : ∀ n, Xn n ⟶ AlgebraicGeometry.adicThickening A I n) (t : ∀ n, Xn n ⟶ Xn (n + 1))
+  (hcart : ∀ n, IsPullback (t n) (q n) (q (n + 1)) (AlgebraicGeometry.adicThickeningSucc A I n))
   [hci : ∀ k, IsClosedImmersion (incl t k)] [hct : ∀ k, IsClosedImmersion (t k)]
 
 omit [∀ k, IsClosedImmersion (incl t k)] [∀ k, IsClosedImmersion (t k)] in
@@ -43,7 +43,7 @@ lemma pow_ideal_towerIdealPow_one_le (m : ℕ) (U : (Xn m).affineOpens) :
   | 0, h => by
     rw [pow_zero, Ideal.one_eq_top, ideal_towerIdealPow]
     intro x _
-    have h1 : (1 : Γ(adicThickening A I m, ⊤)) ∈
+    have h1 : (1 : Γ(AlgebraicGeometry.adicThickening A I m, ⊤)) ∈
         RingHom.ker (Spec.map (basePowHom A I m 0 h)).appTop.hom := by
       rw [mem_ker_appTop_iff]
       simp only [CommRingCat.hom_ofHom, Ideal.Quotient.factor_ker, pow_zero, Ideal.one_eq_top,
@@ -58,7 +58,7 @@ lemma pow_ideal_towerIdealPow_one_le (m : ℕ) (U : (Xn m).affineOpens) :
 /-- On a chart of `Xₙ₊₁` the ideal of `X₀` is the first ideal power of the tower. -/
 private lemma chartIdeal_eq_towerIdealPow_one (t : ∀ n, Xn n ⟶ Xn (n + 1))
     [∀ k, IsClosedImmersion (incl t k)]
-    (hc : ∀ n, IsPullback (t n) (q n) (q (n + 1)) (adicThickeningSucc A I n))
+    (hc : ∀ n, IsPullback (t n) (q n) (q (n + 1)) (AlgebraicGeometry.adicThickeningSucc A I n))
     (n : ℕ) (V : (Xn (n + 1)).affineOpens) :
     Stacks.Conormal.chartIdeal (incl t (n + 1)) V =
       (towerIdealPow q (n + 1) 1 (by omega)).ideal V := by

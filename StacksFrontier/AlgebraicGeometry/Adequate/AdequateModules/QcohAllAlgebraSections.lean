@@ -68,7 +68,7 @@ public theorem isIso_natTrans_app_of_iso {C D : Type*} [Category* C] [Category* 
   infer_instance
 
 /-- The functor of sections over the base affine is additive. -/
-public instance additive_affineBaseSectionsFunctor {τ : CoveringTopology} {A : CommRingCat.{u}}
+public instance additive_affineBaseSectionsFunctor {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}}
     (B : BigSite τ (Spec A)) : (affineBaseSectionsFunctor B).Additive where
   map_add {F G} u v := by
     change ((affineSectionsFunctor.{u, u} B A (𝟙 (Spec A))).map (u + v)).app
@@ -78,7 +78,7 @@ public instance additive_affineBaseSectionsFunctor {τ : CoveringTopology} {A : 
 
 section Sections
 
-variable {A : CommRingCat.{u}} (B : BigFppfSite.{u}) (hS : B.Contains (Spec A))
+variable {A : CommRingCat.{u}} (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec A))
 
 /-! ### The pullback-sections sheaf is an associated module -/
 
@@ -149,7 +149,7 @@ public noncomputable def BigSite.qcohAllAlgebraSectionsRestrictionIso :
     BigSite.qcohAllAlgebraSections B hS ⋙
         PresheafOfModules.pushforward₀
           (AdequateFunctor.siteAlgebraInclusion ↥A
-            (schemeSizeBelow (BigSite.ofBigFppfSite B (Spec A) hS).cutoff)).op
+            (AlgebraicGeometry.schemeSizeBelow (BigSite.ofBigFppfSite B (Spec A) hS).cutoff)).op
           (AdequateFunctor.algebraRingDiagram.{u} ↥A) ≅
       BigSite.pullbackSectionsSheafFunctor B hS ⋙
         affineSectionsFunctor.{u, u} (BigSite.ofBigFppfSite B (Spec A) hS) A (𝟙 (Spec A)) :=

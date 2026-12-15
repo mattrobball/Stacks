@@ -62,9 +62,10 @@ across the resulting isomorphism of fibre products by `CategoryTheory.mono_comp`
 * [Stacks Project, Tag 0APL](https://stacks.math.columbia.edu/tag/0APL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
@@ -118,8 +119,9 @@ private theorem mono_of_mono_pullback_snd_ofArrows {C : Type v} [Category.{u, v}
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 042D.** Monomorphy of morphisms of algebraic spaces over `S` is local on the base for
 the fpqc topology: a morphism is a monomorphism exactly when its base change to every member of
@@ -145,13 +147,13 @@ instance mono_isLocalAtTarget_fpqc :
   have hmem' : Presieve.ofArrows
       (fun j ↦ (BigAffineFppf.inclusion B S hS).obj (U.X j))
       (fun j ↦ (BigAffineFppf.inclusion B S hS).map (U.f j)) ∈
-      (Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).coverings Z := by
+      (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).coverings Z := by
     rw [PreZeroHypercover.presieve₀, Presieve.map_ofArrows] at hmem
     rwa [Precoverage.mem_comap_iff, Presieve.map_ofArrows]
   have hcoverZ : Sieve.ofArrows
       (fun j ↦ (BigAffineFppf.inclusion B S hS).obj (U.X j))
       (fun j ↦ (BigAffineFppf.inclusion B S hS).map (U.f j)) ∈
-      (Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck Z :=
+      (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck Z :=
     Precoverage.generate_mem_toGrothendieck hmem'
   -- Over each member of that family the base change of `f` is a monomorphism.
   have hmono : ∀ j, Mono (pullback.snd (pullback.snd f.hom g)
@@ -172,8 +174,8 @@ instance mono_isLocalAtTarget_fpqc :
     rw [← hfac] at sq1
     rw [← sq1.isoIsPullback_hom_snd _ _ sq2]
     infer_instance
-  exact mono_of_mono_pullback_snd_ofArrows
-    (Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck
+  exact CategoryTheory.mono_of_mono_pullback_snd_ofArrows
+    (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck
     (pullback.snd f.hom g)
     (BigFppfOver.isSheaf_fpqc_pullback_yoneda_obj f.hom g X.property.isSheaf_fpqc
       Y.property.isSheaf_fpqc)
@@ -192,3 +194,4 @@ instance mono_isLocalAtTarget_fppf :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

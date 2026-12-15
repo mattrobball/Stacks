@@ -77,7 +77,8 @@ construction is stated with the morphism universe free.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe d d₀ v' u u'
 
@@ -340,3 +341,4 @@ theorem squareZeroObstructionMinus_eq_zero_iff
 end Unconditional
 
 end Deformation.ComplexLift
+end Stacks

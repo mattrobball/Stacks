@@ -93,6 +93,7 @@ is the categorical one, and it is the one that applies to a map which was *defin
 transpose of something.
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -102,6 +103,7 @@ universe v v₁ v₂ u₁ u₂ u
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **An additive functor commutes with finite copowers**: for a finite index type `ι` and an
 object `X`, an additive functor `G` carries the copower `⨁ (i : ι), X` to `⨁ (i : ι), G.obj X`.
@@ -119,6 +121,7 @@ def mapBiproductConst {C : Type u₁} [Category.{v₁} C] [Preadditive C] [HasFi
 end CategoryTheory.Functor
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 section ExtendScalars
 
@@ -131,8 +134,8 @@ variable {A Bring : Type u} [CommRing A] [CommRing Bring] (φ : A →+* Bring)
 The two functors are definitionally equal, so this is `Iso.refl`; it is given a name because
 that definitional equality is not something to rely on at the point of use. -/
 def extendRestrictScalarsIsoTensorLeft :
-    extendScalars.{u, u, u} φ ⋙ restrictScalars.{u, u, u} φ ≅
-      tensorLeft ((restrictScalars φ).obj (ModuleCat.of Bring Bring)) :=
+    _root_.ModuleCat.extendScalars.{u, u, u} φ ⋙ _root_.ModuleCat.restrictScalars.{u, u, u} φ ≅
+      tensorLeft ((_root_.ModuleCat.restrictScalars φ).obj (ModuleCat.of Bring Bring)) :=
   Iso.refl _
 
 /-- **Extension of scalars along a colimit presentation of the target ring.**  If the
@@ -146,9 +149,9 @@ colimit; see the implementation notes of this file. -/
 @[ega "IV 8.5.2.1"]
 def extendScalarsObjIsoColimit {J : Type u} [Category.{u} J] {D : J ⥤ ModuleCat.{u} A}
     {c : Cocone D} (hc : IsColimit c)
-    (e : c.pt ≅ (restrictScalars φ).obj (ModuleCat.of Bring Bring)) (H : ModuleCat.{u} A)
+    (e : c.pt ≅ (_root_.ModuleCat.restrictScalars φ).obj (ModuleCat.of Bring Bring)) (H : ModuleCat.{u} A)
     [HasColimit (D ⋙ tensorRight H)] :
-    (restrictScalars φ).obj ((extendScalars φ).obj H) ≅ colimit (D ⋙ tensorRight H) :=
+    (_root_.ModuleCat.restrictScalars φ).obj ((_root_.ModuleCat.extendScalars φ).obj H) ≅ colimit (D ⋙ tensorRight H) :=
   (extendRestrictScalarsIsoTensorLeft φ).app H ≪≫ ((tensorRight H).mapIso e).symm ≪≫
     (isColimitOfPreserves (tensorRight H) hc).coconePointUniqueUpToIso (colimit.isColimit _)
 
@@ -169,7 +172,7 @@ def tensorIsoBiproductOfBasis {ι : Type} [Fintype ι] {M : ModuleCat.{u} A}
   exact (((TensorProduct.congr b.equivFun (LinearEquiv.refl A H)).trans
       ((TensorProduct.comm A (ι → A) H).trans
         (TensorProduct.piScalarRight A A H ι))).toModuleIso) ≪≫
-    (biproductIsoPi fun _ : ι ↦ H).symm
+    (_root_.ModuleCat.biproductIsoPi fun _ : ι ↦ H).symm
 
 /-- **A finite free module, tensored with `H`, is a finite copower of `H`.**  For `M` free of
 finite rank over `A`, the module `M ⊗_A H` is the biproduct of `Fintype.card
@@ -201,20 +204,20 @@ is *defined* as a transpose, and
 `AlgebraicGeometry.Space.BaseChangeDiagram.affineCohomologyBaseChangeMap_adjoint` names its
 image under this bijection, so any other map with the same image is it. -/
 theorem extendScalars_hom_ext {H : ModuleCat.{max v u₂} A} {N : ModuleCat.{max v u₂} Bring}
-    (α β : (extendScalars φ).obj H ⟶ N)
-    (h : (extendRestrictScalarsAdj φ).homEquiv H N α =
-      (extendRestrictScalarsAdj φ).homEquiv H N β) :
+    (α β : (_root_.ModuleCat.extendScalars φ).obj H ⟶ N)
+    (h : (_root_.ModuleCat.extendRestrictScalarsAdj φ).homEquiv H N α =
+      (_root_.ModuleCat.extendRestrictScalarsAdj φ).homEquiv H N β) :
     α = β :=
-  ((extendRestrictScalarsAdj φ).homEquiv H N).injective h
+  ((_root_.ModuleCat.extendRestrictScalarsAdj φ).homEquiv H N).injective h
 
 /-- **Two maps out of an extension of scalars are equal as soon as they agree after the
 adjunction unit.**  The transpose of `α : (extendScalars φ).obj H ⟶ N` is the composite of the
 unit `H ⟶ (restrictScalars φ).obj ((extendScalars φ).obj H)` with the restriction of `α`, so
 `ModuleCat.extendScalars_hom_ext` can be read entirely inside `ModuleCat A`. -/
 theorem extendScalars_hom_ext_unit {H : ModuleCat.{max v u₂} A} {N : ModuleCat.{max v u₂} Bring}
-    (α β : (extendScalars φ).obj H ⟶ N)
-    (h : (extendRestrictScalarsAdj φ).unit.app H ≫ (restrictScalars φ).map α =
-      (extendRestrictScalarsAdj φ).unit.app H ≫ (restrictScalars φ).map β) :
+    (α β : (_root_.ModuleCat.extendScalars φ).obj H ⟶ N)
+    (h : (_root_.ModuleCat.extendRestrictScalarsAdj φ).unit.app H ≫ (_root_.ModuleCat.restrictScalars φ).map α =
+      (_root_.ModuleCat.extendRestrictScalarsAdj φ).unit.app H ≫ (_root_.ModuleCat.restrictScalars φ).map β) :
     α = β :=
   extendScalars_hom_ext φ α β <| by
     rw [Adjunction.homEquiv_unit, Adjunction.homEquiv_unit]
@@ -227,3 +230,4 @@ end ModuleCat
 end
 
 end
+end Stacks

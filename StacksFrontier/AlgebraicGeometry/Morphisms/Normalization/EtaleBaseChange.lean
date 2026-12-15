@@ -39,17 +39,19 @@ cartesian: `X^ν` is the base change `X ×_Y Y^ν`.
 * [Stacks Project, Tag 0BAH](https://stacks.math.columbia.edu/tag/0BAH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A point of the source of an étale morphism which lies over a generic point of an irreducible
 component of the target is a generic point of an irreducible component of the source. -/
-theorem mem_genericPoints_of_etale {X Y : Scheme.{u}} (φ : X ⟶ Y) [Etale φ]
+theorem mem_genericPoints_of_etale {X Y : AlgebraicGeometry.Scheme.{u}} (φ : X ⟶ Y) [AlgebraicGeometry.Etale φ]
     {x : X} (hx : φ x ∈ genericPoints Y) : x ∈ genericPoints X := by
   have hsub : ⇑φ ⁻¹' {φ x} ⊆ genericPoints X :=
     ((quasiFiniteAt_over_genericPoint_tfae φ (φ x) hx).out 2 1).mp fun z _ ↦
@@ -58,52 +60,52 @@ theorem mem_genericPoints_of_etale {X Y : Scheme.{u}} (φ : X ⟶ Y) [Etale φ]
 
 section
 
-variable {X Y : Scheme.{u}} (φ : X ⟶ Y) [Etale φ]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (φ : X ⟶ Y) [AlgebraicGeometry.Etale φ]
   (hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite)
 
 /-- The projection of the base change of the normalization morphism of `Y` along an étale morphism
 `φ : X ⟶ Y` onto the normalization of `Y` is étale. -/
 private theorem etale_pullback_fst_normalization :
-    Etale (pullback.fst (Y.normalization hY) φ) :=
-  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Etale)
-    (IsPullback.of_hasPullback (Y.normalization hY) φ).flip inferInstance
+    AlgebraicGeometry.Etale (pullback.fst ((AlgebraicGeometry.Scheme.normalization Y hY)) φ) :=
+  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Etale)
+    (IsPullback.of_hasPullback ((AlgebraicGeometry.Scheme.normalization Y hY)) φ).flip inferInstance
 
 /-- The base change `X ×_Y Y^ν` of the normalization morphism of `Y` along an étale morphism
 `φ : X ⟶ Y` is a normal scheme. -/
 private theorem isNormal_pullback_normalization :
-    IsNormal (pullback (Y.normalization hY) φ) := by
+    IsNormal (pullback ((AlgebraicGeometry.Scheme.normalization Y hY)) φ) := by
   have := Scheme.isNormal_normalizationScheme Y hY
   have := etale_pullback_fst_normalization φ hY
-  exact isNormal_of_etale (pullback.fst (Y.normalization hY) φ)
+  exact isNormal_of_etale (pullback.fst ((AlgebraicGeometry.Scheme.normalization Y hY)) φ)
 
 /-- A generic point of an irreducible component of `X ×_Y Y^ν` is carried to a generic point of
 an irreducible component of `Y^ν` by the first projection. -/
 private theorem mem_genericPoints_pullback_fst
-    {z : ↥(pullback (Y.normalization hY) φ)}
-    (hz : z ∈ genericPoints ↥(pullback (Y.normalization hY) φ)) :
-    pullback.fst (Y.normalization hY) φ z ∈ genericPoints (Y.normalizationScheme hY) := by
+    {z : ↥(pullback ((AlgebraicGeometry.Scheme.normalization Y hY)) φ)}
+    (hz : z ∈ genericPoints ↥(pullback ((AlgebraicGeometry.Scheme.normalization Y hY)) φ)) :
+    pullback.fst ((AlgebraicGeometry.Scheme.normalization Y hY)) φ z ∈ genericPoints ((AlgebraicGeometry.Scheme.normalizationScheme Y hY)) := by
   have := etale_pullback_fst_normalization φ hY
-  exact (pullback.fst (Y.normalization hY) φ).mem_genericPoints_of_flat hz
+  exact (AlgebraicGeometry.Scheme.Hom.mem_genericPoints_of_flat (pullback.fst ((AlgebraicGeometry.Scheme.normalization Y hY)) φ) hz)
 
 /-- A generic point of an irreducible component of `X ×_Y Y^ν` is carried to a generic point of
 an irreducible component of `Y` by the composite of the first projection with the normalization
 morphism of `Y`. -/
 private theorem mem_genericPoints_pullback_fst_normalization
-    {z : ↥(pullback (Y.normalization hY) φ)}
-    (hz : z ∈ genericPoints ↥(pullback (Y.normalization hY) φ)) :
-    (pullback.fst (Y.normalization hY) φ ≫ Y.normalization hY) z ∈ genericPoints Y := by
-  rw [Scheme.Hom.comp_apply]
+    {z : ↥(pullback ((AlgebraicGeometry.Scheme.normalization Y hY)) φ)}
+    (hz : z ∈ genericPoints ↥(pullback ((AlgebraicGeometry.Scheme.normalization Y hY)) φ)) :
+    (pullback.fst ((AlgebraicGeometry.Scheme.normalization Y hY)) φ ≫ (AlgebraicGeometry.Scheme.normalization Y hY)) z ∈ genericPoints Y := by
+  rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact Scheme.normalization_mem_genericPoints Y hY (mem_genericPoints_pullback_fst φ hY hz)
 
 /-- A generic point of an irreducible component of `X ×_Y Y^ν` is carried to a generic point of an
 irreducible component of `X` by the second projection. -/
 private theorem mem_genericPoints_pullback_snd
-    {z : ↥(pullback (Y.normalization hY) φ)}
-    (hz : z ∈ genericPoints ↥(pullback (Y.normalization hY) φ)) :
-    pullback.snd (Y.normalization hY) φ z ∈ genericPoints X := by
+    {z : ↥(pullback ((AlgebraicGeometry.Scheme.normalization Y hY)) φ)}
+    (hz : z ∈ genericPoints ↥(pullback ((AlgebraicGeometry.Scheme.normalization Y hY)) φ)) :
+    pullback.snd ((AlgebraicGeometry.Scheme.normalization Y hY)) φ z ∈ genericPoints X := by
   refine mem_genericPoints_of_etale φ ?_
   have h := mem_genericPoints_pullback_fst_normalization φ hY hz
-  rwa [pullback.condition, Scheme.Hom.comp_apply] at h
+  rwa [pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply] at h
 
 /-- Let `φ : X ⟶ Y` be an étale morphism of schemes and assume every quasi-compact open of `Y` has
 finitely many irreducible components. Then the square formed by the normalization morphisms of `X`
@@ -113,32 +115,32 @@ statement is `AlgebraicGeometry.existsUnique_normalizationScheme_iso_pullback_of
 theorem isPullback_normalizationSchemeMap_of_etale :
     IsPullback
       (normalizationSchemeMap φ (finite_irreducibleComponents_of_smooth φ hY) hY)
-      (X.normalization (finite_irreducibleComponents_of_smooth φ hY))
-      (Y.normalization hY) φ := by
+      ((AlgebraicGeometry.Scheme.normalization X (finite_irreducibleComponents_of_smooth φ hY)))
+      ((AlgebraicGeometry.Scheme.normalization Y hY)) φ := by
   set hX := finite_irreducibleComponents_of_smooth φ hY
-  have hsq : normalizationSchemeMap φ hX hY ≫ Y.normalization hY
-      = X.normalization hX ≫ φ := normalizationSchemeMap_normalization φ hX hY
-  have hNnormal : IsNormal (pullback (Y.normalization hY) φ) :=
+  have hsq : normalizationSchemeMap φ hX hY ≫ (AlgebraicGeometry.Scheme.normalization Y hY)
+      = (AlgebraicGeometry.Scheme.normalization X hX) ≫ φ := normalizationSchemeMap_normalization φ hX hY
+  have hNnormal : IsNormal (pullback ((AlgebraicGeometry.Scheme.normalization Y hY)) φ) :=
     isNormal_pullback_normalization φ hY
-  have hXνnormal : IsNormal (X.normalizationScheme hX) :=
+  have hXνnormal : IsNormal ((AlgebraicGeometry.Scheme.normalizationScheme X hX)) :=
     Scheme.isNormal_normalizationScheme X hX
-  set lift : X.normalizationScheme hX ⟶ pullback (Y.normalization hY) φ :=
-    pullback.lift (normalizationSchemeMap φ hX hY) (X.normalization hX) hsq with hliftdef
+  set lift : (AlgebraicGeometry.Scheme.normalizationScheme X hX) ⟶ pullback ((AlgebraicGeometry.Scheme.normalization Y hY)) φ :=
+    pullback.lift (normalizationSchemeMap φ hX hY) ((AlgebraicGeometry.Scheme.normalization X hX)) hsq with hliftdef
   obtain ⟨u, hu, -⟩ := Scheme.existsUnique_lift_normalization hX
-    (pullback.snd (Y.normalization hY) φ)
+    (pullback.snd ((AlgebraicGeometry.Scheme.normalization Y hY)) φ)
     (fun η ↦ mem_genericPoints_pullback_snd φ hY η.property)
-  have hunique := Scheme.existsUnique_lift_normalization hX (X.normalization hX)
+  have hunique := Scheme.existsUnique_lift_normalization hX ((AlgebraicGeometry.Scheme.normalization X hX))
     (fun η ↦ Scheme.normalization_mem_genericPoints X hX η.property)
-  have hliftu : lift ≫ u = 𝟙 (X.normalizationScheme hX) :=
+  have hliftu : lift ≫ u = 𝟙 ((AlgebraicGeometry.Scheme.normalizationScheme X hX)) :=
     hunique.unique (by rw [Category.assoc, hu, hliftdef, pullback.lift_snd])
       (Category.id_comp _)
   have huniqueY := Scheme.existsUnique_lift_normalization hY
-    (pullback.fst (Y.normalization hY) φ ≫ Y.normalization hY)
+    (pullback.fst ((AlgebraicGeometry.Scheme.normalization Y hY)) φ ≫ (AlgebraicGeometry.Scheme.normalization Y hY))
     (fun η ↦ mem_genericPoints_pullback_fst_normalization φ hY η.property)
-  have hfst : u ≫ normalizationSchemeMap φ hX hY = pullback.fst (Y.normalization hY) φ :=
+  have hfst : u ≫ normalizationSchemeMap φ hX hY = pullback.fst ((AlgebraicGeometry.Scheme.normalization Y hY)) φ :=
     huniqueY.unique
       (by rw [Category.assoc, hsq, ← Category.assoc, hu, pullback.condition]) rfl
-  have hulift : u ≫ lift = 𝟙 (pullback (Y.normalization hY) φ) := pullback.hom_ext
+  have hulift : u ≫ lift = 𝟙 (pullback ((AlgebraicGeometry.Scheme.normalization Y hY)) φ) := pullback.hom_ext
     (by rw [Category.assoc, hliftdef, pullback.lift_fst, hfst, Category.id_comp])
     (by rw [Category.assoc, hliftdef, pullback.lift_snd, hu, Category.id_comp])
   have : IsIso lift := ⟨u, hliftu, hulift⟩
@@ -151,3 +153,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

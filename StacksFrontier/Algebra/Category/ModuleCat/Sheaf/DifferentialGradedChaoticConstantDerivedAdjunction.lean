@@ -41,13 +41,13 @@ universe u
 
 namespace Stacks.ChaoticSite
 
-open _root_.SheafOfModules _root_.SheafOfModules.DifferentialGradedModule
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules.DifferentialGradedModule
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.SheafOfModules.botWEqualsLocallyBijective
 
 variable {C : Type u} [SmallCategory C] {R : Type u} [CommRing R]
-  (B : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u} (constRingSheaf (C := C) R))
+  (B : SheafOfModules.DifferentialGradedAlgebra.{u, u} (constRingSheaf (C := C) R))
 
 /-- The hypothesis that extension of scalars inverts the quasi-isomorphisms of the homotopy
 category of complexes of `R`-modules, after localization. -/
@@ -104,7 +104,7 @@ instance (hB : ExtendInvertsQuasiIso B) :
     (derivedGlobalSections R B ⋙ derivedExtend hB).IsRightDerivedFunctor
       (Functor.whiskerRight (globalUnit B) (derivedExtend hB) ≫ (Functor.associator _ _ _).hom)
       (quasiIsomorphisms.{u, u, u} B) := by
-  refine Functor.isRightDerivedFunctor_of_coresolutions
+  refine CategoryTheory.Functor.isRightDerivedFunctor_of_coresolutions
     (L := toDerivedCategory.{u, u, u} B) (quasiIsomorphisms.{u, u, u} B) _
     (fun Z => IsKInjective Z.as ∧ GradedInjective Z.as)
     (exists_quasiIso_isDGInjective (X := constRingedSite C R) B)

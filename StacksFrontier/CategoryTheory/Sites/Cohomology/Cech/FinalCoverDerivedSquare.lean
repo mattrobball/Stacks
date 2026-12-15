@@ -45,7 +45,7 @@ bounded below homotopy category.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite ComplexShape
-open Stacks.Cohomology.SiteModules StacksDraft.TotalComplexQuasiIso
+open Stacks.Cohomology.SiteModules _root_.Stacks.StacksDraft.TotalComplexQuasiIso
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
@@ -63,22 +63,22 @@ variable {𝒞 : Type*} [Category* 𝒞] [Abelian 𝒞] [HasDerivedCategory 𝒞
 category. -/
 abbrev resolutionHom {X : 𝒞} (I : InjectiveResolution X) :
     (HomotopyCategory.Plus.singleFunctor 𝒞 0).obj X ⟶
-      (HomotopyCategory.Plus.quotient 𝒞).obj I.plusObj :=
+      (HomotopyCategory.Plus.quotient 𝒞).obj (CategoryTheory.InjectiveResolution.plusObj I) :=
   ObjectProperty.homMk ((HomotopyCategory.quotient _ _).map I.ι')
 
 /-- The augmentation of an injective resolution becomes invertible in `D⁺`. -/
 lemma isIso_Qh_map_resolutionHom {X : 𝒞} (I : InjectiveResolution X) :
     IsIso (DerivedCategory.Plus.Qh.map (resolutionHom I)) :=
-  Functor.isIso_Qh_map_of_mem_quasiIso _
-    (Functor.quasiIso_singleHomPlusOfIsStrictlyGE 0 I.ι')
+  CategoryTheory.Functor.isIso_Qh_map_of_mem_quasiIso _
+    (CategoryTheory.Functor.quasiIso_singleHomPlusOfIsStrictlyGE 0 I.ι')
 
 /-- The two identifications of `X[0]` with an injective resolution in `D⁺` agree. -/
 lemma singleFunctorPlusIsoCompQh_inv_app_comp_plusQIso_hom {X : 𝒞}
     (I : InjectiveResolution X) :
-    (Functor.singleFunctorPlusIsoCompQh (A := 𝒞) 0).inv.app X ≫ I.plusQIso.hom =
+    (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := 𝒞) 0).inv.app X ≫ (CategoryTheory.InjectiveResolution.plusQIso I).hom =
       DerivedCategory.Plus.Qh.map (resolutionHom I) ≫
-        (DerivedCategory.Plus.qhQIso I.plusObj).hom := by
-  have e₁ : ((Functor.singleFunctorPlusIsoCompQh (A := 𝒞) 0).inv.app X).hom = _ :=
+        (DerivedCategory.Plus.qhQIso (CategoryTheory.InjectiveResolution.plusObj I)).hom := by
+  have e₁ : ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := 𝒞) 0).inv.app X).hom = _ :=
     Stacks.DerivedIndexing.ι_map_singleFunctorPlusIsoCompQh_inv_app X
   apply ObjectProperty.hom_ext
   rw [ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.FullSubcategory.comp_hom, e₁]
@@ -98,21 +98,21 @@ variable {ℳ : Type*} [Category* ℳ] [Abelian ℳ] [HasDerivedCategory ℳ] [E
 `CategoryTheory.Functor.rightDerivedFunctorPlusObjSingleIsoOfResolution` is the inverse of
 `CategoryTheory.InjectiveResolution.toRightDerivedPlus`**, for an injective resolution. -/
 lemma rightDerivedFunctorPlusObjSingleIsoOfResolution_inv {X : 𝒞} (I : InjectiveResolution X)
-    (hJ : ∀ n : ℤ, Γ.rightAcyclic
-      (((HomotopyCategory.Plus.quotient 𝒞).obj I.plusObj).obj.as.X n)) :
-    (Functor.rightDerivedFunctorPlusObjSingleIsoOfResolution Γ (resolutionHom I)
-      (isIso_Qh_map_resolutionHom I) hJ).inv = I.toRightDerivedPlus Γ := by
+    (hJ : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic Γ
+      (((HomotopyCategory.Plus.quotient 𝒞).obj (CategoryTheory.InjectiveResolution.plusObj I)).obj.as.X n))) :
+    (CategoryTheory.Functor.rightDerivedFunctorPlusObjSingleIsoOfResolution Γ (resolutionHom I)
+      (isIso_Qh_map_resolutionHom I) hJ).inv = (CategoryTheory.InjectiveResolution.toRightDerivedPlus (J := I) Γ) := by
   have h0 := singleFunctorPlusIsoCompQh_inv_app_comp_plusQIso_hom I
   have := isIso_Qh_map_resolutionHom I
   have h : inv (DerivedCategory.Plus.Qh.map (resolutionHom I)) ≫
-      (Functor.singleFunctorPlusIsoCompQh (A := 𝒞) 0).inv.app X =
-        (DerivedCategory.Plus.qhQIso I.plusObj).hom ≫ I.plusQIso.inv := by
+      (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := 𝒞) 0).inv.app X =
+        (DerivedCategory.Plus.qhQIso (CategoryTheory.InjectiveResolution.plusObj I)).hom ≫ (CategoryTheory.InjectiveResolution.plusQIso I).inv := by
     rw [IsIso.inv_comp_eq, ← Category.assoc, ← h0, Category.assoc, Iso.hom_inv_id,
       Category.comp_id]
-  simp only [Functor.rightDerivedFunctorPlusObjSingleIsoOfResolution,
-    Functor.singleFunctorPlusObjIsoQhOfIsIso, Iso.trans_inv, Iso.symm_inv, asIso_hom,
+  simp only [CategoryTheory.Functor.rightDerivedFunctorPlusObjSingleIsoOfResolution,
+    CategoryTheory.Functor.singleFunctorPlusObjIsoQhOfIsIso, Iso.trans_inv, Iso.symm_inv, asIso_hom,
     Functor.mapIso_inv, asIso_inv, Iso.app_inv, Functor.map_comp, h,
-    InjectiveResolution.toRightDerivedPlus]
+    CategoryTheory.InjectiveResolution.toRightDerivedPlus]
 
 omit [HasDerivedCategory 𝒞] [EnoughInjectives 𝒞] in
 /-- **Homotopic maps out of a complex concentrated in degree zero into a complex vanishing in
@@ -140,24 +140,24 @@ lemma exists_lift_resolution {X : 𝒞₀} (I : InjectiveResolution X)
     ∃ τ : (P.mapHomologicalComplex (up ℤ)).obj I.cochainComplex ⟶ I'.cochainComplex,
       P.mapHomotopyCategoryPlus.map (resolutionHom I) ≫
           (ObjectProperty.homMk ((HomotopyCategory.quotient _ _).map τ) :
-            P.mapHomotopyCategoryPlus.obj ((HomotopyCategory.Plus.quotient 𝒞₀).obj I.plusObj) ⟶
-              (HomotopyCategory.Plus.quotient 𝒞).obj I'.plusObj) =
-        (P.mapHomotopyCategoryPlusObjSingleIso 0 X).hom ≫ resolutionHom I' ∧
-      P.map I.inclusionZero ≫ τ.f 0 = I'.inclusionZero := by
-  let J := (HomotopyCategory.Plus.quotient 𝒞₀).obj I.plusObj
-  let J' := (HomotopyCategory.Plus.quotient 𝒞).obj I'.plusObj
+            P.mapHomotopyCategoryPlus.obj ((HomotopyCategory.Plus.quotient 𝒞₀).obj (CategoryTheory.InjectiveResolution.plusObj I)) ⟶
+              (HomotopyCategory.Plus.quotient 𝒞).obj (CategoryTheory.InjectiveResolution.plusObj I')) =
+        ((CategoryTheory.Functor.mapHomotopyCategoryPlusObjSingleIso P 0 X)).hom ≫ resolutionHom I' ∧
+      P.map (CategoryTheory.InjectiveResolution.inclusionZero I) ≫ τ.f 0 = (CategoryTheory.InjectiveResolution.inclusionZero I') := by
+  let J := (HomotopyCategory.Plus.quotient 𝒞₀).obj (CategoryTheory.InjectiveResolution.plusObj I)
+  let J' := (HomotopyCategory.Plus.quotient 𝒞).obj (CategoryTheory.InjectiveResolution.plusObj I')
   have hK : CochainComplex.IsKInjective J'.obj.as :=
     CochainComplex.isKInjective_of_injective I'.cochainComplex 0
-  have hs : IsIso (DerivedCategory.Plus.Qh.map ((P.mapHomotopyCategoryPlusObjSingleIso 0 X).inv ≫
+  have hs : IsIso (DerivedCategory.Plus.Qh.map (((CategoryTheory.Functor.mapHomotopyCategoryPlusObjSingleIso P 0 X)).inv ≫
       P.mapHomotopyCategoryPlus.map (resolutionHom I))) :=
-    Functor.isIso_Qh_map_mapHomotopyCategoryPlusResolution (P := P) (resolutionHom I)
+    CategoryTheory.Functor.isIso_Qh_map_mapHomotopyCategoryPlusResolution (P := P) (resolutionHom I)
       (isIso_Qh_map_resolutionHom I)
   obtain ⟨τh, hτh⟩ := (DerivedCategory.Plus.Qh_map_bijective_of_isKInjective
     (P.mapHomotopyCategoryPlus.obj J) J' hK).2
-      (inv (DerivedCategory.Plus.Qh.map ((P.mapHomotopyCategoryPlusObjSingleIso 0 X).inv ≫
+      (inv (DerivedCategory.Plus.Qh.map (((CategoryTheory.Functor.mapHomotopyCategoryPlusObjSingleIso P 0 X)).inv ≫
         P.mapHomotopyCategoryPlus.map (resolutionHom I))) ≫
         DerivedCategory.Plus.Qh.map (resolutionHom I'))
-  have hsτ : ((P.mapHomotopyCategoryPlusObjSingleIso 0 X).inv ≫
+  have hsτ : (((CategoryTheory.Functor.mapHomotopyCategoryPlusObjSingleIso P 0 X)).inv ≫
       P.mapHomotopyCategoryPlus.map (resolutionHom I)) ≫ τh = resolutionHom I' := by
     refine (DerivedCategory.Plus.Qh_map_bijective_of_isKInjective _ J' hK).1 ?_
     rw [Functor.map_comp, hτh, IsIso.hom_inv_id_assoc]
@@ -165,7 +165,7 @@ lemma exists_lift_resolution {X : 𝒞₀} (I : InjectiveResolution X)
   have hτ' : (ObjectProperty.homMk ((HomotopyCategory.quotient _ _).map τ) :
       P.mapHomotopyCategoryPlus.obj J ⟶ J') = τh := ObjectProperty.hom_ext _ hτ
   have hcomm : P.mapHomotopyCategoryPlus.map (resolutionHom I) ≫ τh =
-      (P.mapHomotopyCategoryPlusObjSingleIso 0 X).hom ≫ resolutionHom I' := by
+      ((CategoryTheory.Functor.mapHomotopyCategoryPlusObjSingleIso P 0 X)).hom ≫ resolutionHom I' := by
     rw [← hsτ, Category.assoc, Iso.hom_inv_id_assoc]
   refine ⟨τ, by rw [hτ']; exact hcomm, ?_⟩
   -- the degree zero component, from the homotopy
@@ -175,7 +175,7 @@ lemma exists_lift_resolution {X : 𝒞₀} (I : InjectiveResolution X)
         ((HomologicalComplex.singleMapHomologicalComplex P (up ℤ) 0).hom.app X ≫ I'.ι') := by
     have := congrArg (fun f ↦ f.hom) hcomm
     simp only [ObjectProperty.FullSubcategory.comp_hom] at this
-    have e1 : (P.mapHomotopyCategoryPlusObjSingleIso 0 X).hom.hom =
+    have e1 : ((CategoryTheory.Functor.mapHomotopyCategoryPlusObjSingleIso P 0 X)).hom.hom =
         (HomotopyCategory.quotient 𝒞 (up ℤ)).map
           ((HomologicalComplex.singleMapHomologicalComplex P (up ℤ) 0).hom.app X) :=
       (HomotopyCategory.Plus.ι 𝒞).map_preimage _
@@ -189,7 +189,7 @@ lemma exists_lift_resolution {X : 𝒞₀} (I : InjectiveResolution X)
   simp only [HomologicalComplex.comp_f,
     HomologicalComplex.singleMapHomologicalComplex_hom_app_self,
     Category.assoc] at h0
-  dsimp only [InjectiveResolution.inclusionZero]
+  dsimp only [CategoryTheory.InjectiveResolution.inclusionZero]
   rw [Functor.map_comp, Category.assoc, show P.map (I.ι'.f 0) ≫ τ.f 0 = _ from h0,
     ← Category.assoc, ← Functor.map_comp, Iso.inv_hom_id, CategoryTheory.Functor.map_id,
     Category.id_comp]
@@ -312,7 +312,7 @@ homotopy category. -/
 lemma isIso_Qh_map_quotient_map {𝒞 : Type*} [Category* 𝒞] [Abelian 𝒞] [HasDerivedCategory 𝒞]
     {L L' : CochainComplex.Plus 𝒞} (f : L ⟶ L') (hf : QuasiIso f.hom) :
     IsIso (DerivedCategory.Plus.Qh.map ((HomotopyCategory.Plus.quotient 𝒞).map f)) := by
-  refine Functor.isIso_Qh_map_of_mem_quasiIso _ ?_
+  refine CategoryTheory.Functor.isIso_Qh_map_of_mem_quasiIso _ ?_
   rw [HomotopyCategory.Plus.quasiIso_iff]
   exact (HomotopyCategory.quotient_map_mem_quasiIso_iff f.hom).2
     ((HomologicalComplex.mem_quasiIso_iff f.hom).2 hf)
@@ -464,23 +464,23 @@ zero, compatible with the inclusions on the nose. -/
 lemma cechToTotal_comp_totalCechMap {N : SheafOfModules.{max u v w} R}
     (I : InjectiveResolution N) (I' : InjectiveResolution (P.obj N))
     (τ : (P.mapHomologicalComplex (up ℤ)).obj I.cochainComplex ⟶ I'.cochainComplex)
-    (hτ : P.map I.inclusionZero ≫ τ.f 0 = I'.inclusionZero) :
+    (hτ : P.map (CategoryTheory.InjectiveResolution.inclusionZero I) ≫ τ.f 0 = (CategoryTheory.InjectiveResolution.inclusionZero I')) :
     cechToTotal R φ D I ≫ totalCechMap R φ D R' φ' D' P ρ c τ =
       c.app N ≫ ((ModuleCat.restrictScalars.{max u v w} ρ).mapHomologicalComplex (up ℤ)).map
         (cechToTotal R' φ' D' I') := by
   refine HomologicalComplex.hom_ext _ _ fun p ↦ ?_
-  have hn : ((cechIntFunctor R φ D).map I.inclusionZero).f p ≫
+  have hn : ((cechIntFunctor R φ D).map (CategoryTheory.InjectiveResolution.inclusionZero I)).f p ≫
       (c.app (I.cochainComplex.X 0)).f p =
         (c.app N).f p ≫ (ModuleCat.restrictScalars ρ).map
-          (((cechIntFunctor R' φ' D').map (P.map I.inclusionZero)).f p) :=
-    congrArg (fun f ↦ HomologicalComplex.Hom.f f p) (c.naturality I.inclusionZero)
+          (((cechIntFunctor R' φ' D').map (P.map (CategoryTheory.InjectiveResolution.inclusionZero I))).f p) :=
+    congrArg (fun f ↦ HomologicalComplex.Hom.f f p) (c.naturality (CategoryTheory.InjectiveResolution.inclusionZero I))
   rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f]
   dsimp only [cechToTotal]
   rw [Category.assoc, ιTotal_totalCechMap_f]
   refine ((reassoc_of% hn) _).trans ?_
   congr 1
   change _ = (ModuleCat.restrictScalars ρ).map
-    (((cechIntFunctor R' φ' D').map I'.inclusionZero).f p ≫ _)
+    (((cechIntFunctor R' φ' D').map (CategoryTheory.InjectiveResolution.inclusionZero I')).f p ≫ _)
   rw [← Functor.map_comp, ← Category.assoc, ← HomologicalComplex.comp_f]
   congr 3
   exact ((cechIntFunctor R' φ' D').map_comp _ _).symm.trans (congrArg _ hτ)
@@ -512,25 +512,25 @@ theorem cechToDerivedGlobalSections_comp_derivedSquareMap (hD : J.CoversTop D)
     (hc : ∀ N, augmentationInt R φ D N ≫ (c.app N).f 0 =
       α.app N ≫ (ModuleCat.restrictScalars ρ).map (augmentationInt R' φ' D' (P.obj N)))
     (N : SheafOfModules.{max u v w} R) :
-    (cechToDerivedGlobalSections R φ D hD).app N ≫ Functor.derivedSquareMap α N =
+    (cechToDerivedGlobalSections R φ D hD).app N ≫ CategoryTheory.Functor.derivedSquareMap α N =
       (DerivedCategory.Plus.qhQIso ((cechPlusFunctor R φ D).obj N)).inv ≫
         DerivedCategory.Plus.Qh.map (cechMapPlus R φ D R' φ' D' P ρ c N) ≫
-        (ModuleCat.restrictScalars.{max u v w} ρ).mapDerivedCategoryPlusFactorsh.inv.app _ ≫
-        (ModuleCat.restrictScalars.{max u v w} ρ).mapDerivedCategoryPlus.map
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (ModuleCat.restrictScalars.{max u v w} ρ)).inv.app _ ≫
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{max u v w} ρ)).map
           ((DerivedCategory.Plus.qhQIso ((cechPlusFunctor R' φ' D').obj (P.obj N))).hom ≫
             (cechToDerivedGlobalSections R' φ' D' hD').app (P.obj N)) := by
   let I := InjectiveResolution.of N
   let I' := InjectiveResolution.of (P.obj N)
   obtain ⟨τ, hτ, hτ0⟩ := exists_lift_resolution P I I'
-  have hJ : ∀ n : ℤ, (baseGlobalSections R φ).rightAcyclic
-      (((HomotopyCategory.Plus.quotient _).obj I.plusObj).obj.as.X n) := fun n ↦
-    Functor.rightAcyclic_of_injective _ (I.cochainComplex.X n)
-  have hJ' : ∀ n : ℤ, (baseGlobalSections R' φ').rightAcyclic
-      (((HomotopyCategory.Plus.quotient _).obj I'.plusObj).obj.as.X n) := fun n ↦
-    Functor.rightAcyclic_of_injective _ (I'.cochainComplex.X n)
+  have hJ : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (baseGlobalSections R φ)
+      (((HomotopyCategory.Plus.quotient _).obj (CategoryTheory.InjectiveResolution.plusObj I)).obj.as.X n)) := fun n ↦
+    CategoryTheory.Functor.rightAcyclic_of_injective _ (I.cochainComplex.X n)
+  have hJ' : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (baseGlobalSections R' φ')
+      (((HomotopyCategory.Plus.quotient _).obj (CategoryTheory.InjectiveResolution.plusObj I')).obj.as.X n)) := fun n ↦
+    CategoryTheory.Functor.rightAcyclic_of_injective _ (I'.cochainComplex.X n)
   rw [cechToDerivedGlobalSections_app R φ D hD N I,
     cechToDerivedGlobalSections_app R' φ' D' hD' (P.obj N) I',
-    Functor.derivedSquareMap_eq_of_resolutions α (resolutionHom I) (isIso_Qh_map_resolutionHom I)
+    CategoryTheory.Functor.derivedSquareMap_eq_of_resolutions α (resolutionHom I) (isIso_Qh_map_resolutionHom I)
       hJ (resolutionHom I') (isIso_Qh_map_resolutionHom I') hJ' _ hτ,
     rightDerivedFunctorPlusObjSingleIsoOfResolution_inv _ I' hJ']
   -- the facts
@@ -538,19 +538,19 @@ theorem cechToDerivedGlobalSections_comp_derivedSquareMap (hD : J.CoversTop D)
   let TP : totalPlus R φ D I ⟶ r.mapCochainComplexPlus.obj (totalPlus R' φ' D' I') :=
     ObjectProperty.homMk (totalCechMap R φ D R' φ' D' P ρ c τ)
   have f1 := (rightDerivedFunctorPlusObjSingleIsoOfResolution_inv _ I hJ).symm ▸
-    (Functor.rightDerivedFunctorPlusObjSingleIsoOfResolution (baseGlobalSections R φ)
+    (CategoryTheory.Functor.rightDerivedFunctorPlusObjSingleIsoOfResolution (baseGlobalSections R φ)
       (resolutionHom I) (isIso_Qh_map_resolutionHom I) hJ).inv_hom_id
   have f3 := cechZigzag_eq_Qh R φ D hD I
   have f4 := cechZigzag_eq_Qh R' φ' D' hD' I'
   have f5 : DerivedCategory.Plus.Qh.map
         ((HomotopyCategory.Plus.quotient _).map (totalAugmentationPlus R φ D hD I)) ≫
       DerivedCategory.Plus.Qh.map ((HomotopyCategory.Plus.quotient _).map TP) =
-      DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusNatTrans α).app
-          ((HomotopyCategory.Plus.quotient _).obj I.plusObj) ≫
+      DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans α).app
+          ((HomotopyCategory.Plus.quotient _).obj (CategoryTheory.InjectiveResolution.plusObj I)) ≫
         r.mapHomotopyCategoryPlus.map ((baseGlobalSections R' φ').mapHomotopyCategoryPlus.map
           (ObjectProperty.homMk ((HomotopyCategory.quotient _ _).map τ) :
-            P.mapHomotopyCategoryPlus.obj ((HomotopyCategory.Plus.quotient _).obj I.plusObj) ⟶
-              (HomotopyCategory.Plus.quotient _).obj I'.plusObj))) ≫
+            P.mapHomotopyCategoryPlus.obj ((HomotopyCategory.Plus.quotient _).obj (CategoryTheory.InjectiveResolution.plusObj I)) ⟶
+              (HomotopyCategory.Plus.quotient _).obj (CategoryTheory.InjectiveResolution.plusObj I')))) ≫
       DerivedCategory.Plus.Qh.map (r.mapHomotopyCategoryPlus.map
         ((HomotopyCategory.Plus.quotient _).map (totalAugmentationPlus R' φ' D' hD' I'))) := by
     refine Qh_map_comp_eq_of_hom_eq _ _ _ _ ?_
@@ -570,14 +570,14 @@ theorem cechToDerivedGlobalSections_comp_derivedSquareMap (hD : J.CoversTop D)
       ((congrArg (HomotopyCategory.quotient _ _).map
         (cechToTotal_comp_totalCechMap R φ D R' φ' D' P ρ c I I' τ hτ0)).trans
         ((HomotopyCategory.quotient _ _).map_comp _ _))
-  have f7 := r.mapDerivedCategoryPlusFactorsh.inv.naturality
+  have f7 := (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh r).inv.naturality
     ((HomotopyCategory.Plus.quotient _).map (cechToTotalPlus R' φ' D' I'))
-  have f8 := r.mapDerivedCategoryPlusFactorsh.inv.naturality
+  have f8 := (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh r).inv.naturality
     ((HomotopyCategory.Plus.quotient _).map (totalAugmentationPlus R' φ' D' hD' I'))
   have := isIso_Q_map_totalAugmentationPlus R φ D hD I
   have := isIso_Q_map_totalAugmentationPlus R' φ' D' hD' I'
   dsimp only [cechComparison]
-  exact derivedSquare_bookkeeping r.mapDerivedCategoryPlus _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  exact derivedSquare_bookkeeping (CategoryTheory.Functor.mapDerivedCategoryPlus r) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (isIso_Qh_map_quotient_map (totalAugmentationPlus R φ D hD I)
       (quasiIso_totalAugmentation R φ D hD I.cochainComplex)) _ _ _ _ _ _
     (isIso_Qh_map_quotient_map (totalAugmentationPlus R' φ' D' hD' I')

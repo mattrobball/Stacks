@@ -49,11 +49,13 @@ coherence route needs no comparison of indexings.
 * [Stacks Project, Tag 01XZ](https://stacks.math.columbia.edu/tag/01XZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -68,22 +70,23 @@ are `Γ(V, ⊤)` with scalars restricted along `g.appTop`. -/
 theorem finiteGlobalSectionsOfProper : FiniteGlobalSectionsOfProper.{u} := by
   intro A _ hA V g hg
   have : IsNoetherianRing A := hA
-  have : IsProper g := hg
-  have : IsNoetherian V := ProperCoherentImage.isNoetherian_of_isProper_of_isAffine g
-  have : IsLocallyNoetherian V := inferInstance
+  have : AlgebraicGeometry.IsProper g := hg
+  have : AlgebraicGeometry.IsNoetherian V := ProperCoherentImage.isNoetherian_of_isProper_of_isAffine g
+  have : AlgebraicGeometry.IsLocallyNoetherian V := inferInstance
   have hcoh :
-      ((Scheme.Modules.pushforward g).obj (SheafOfModules.unit V.ringCatSheaf)).IsCoherent :=
+      (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward g).obj (SheafOfModules.unit V.ringCatSheaf))) :=
     ProperCoherenceWitness.isCoherent_pushforward g (SheafOfModules.unit V.ringCatSheaf)
   have hqc :
-      ((Scheme.Modules.pushforward g).obj (SheafOfModules.unit V.ringCatSheaf)).IsQuasicoherent :=
+      ((AlgebraicGeometry.Scheme.Modules.pushforward g).obj (SheafOfModules.unit V.ringCatSheaf)).IsQuasicoherent :=
     isQuasicoherent_of_isCoherent _
   have hft :
-      ((Scheme.Modules.pushforward g).obj (SheafOfModules.unit V.ringCatSheaf)).IsFiniteType :=
-    SheafOfModules.IsCoherent.isFiniteType
+      ((AlgebraicGeometry.Scheme.Modules.pushforward g).obj (SheafOfModules.unit V.ringCatSheaf)).IsFiniteType :=
+    Root.SheafOfModules.IsCoherent.isFiniteType
   exact Stacks.AlgebraicGeometry.CoherentFinite.finite_sections
-    ((Scheme.Modules.pushforward g).obj (SheafOfModules.unit V.ringCatSheaf))
-    (isAffineOpen_top (Spec (.of A)))
+    ((AlgebraicGeometry.Scheme.Modules.pushforward g).obj (SheafOfModules.unit V.ringCatSheaf))
+    (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of A)))
 
 end AlgebraicGeometry
 
 end
+end Stacks

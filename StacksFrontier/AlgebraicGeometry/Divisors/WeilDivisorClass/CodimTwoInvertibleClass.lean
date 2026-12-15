@@ -32,18 +32,20 @@ vanishing.
 * [Stacks Project, Tag 0BE8](https://stacks.math.columbia.edu/tag/0BE8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Order TopologicalSpace
+open _root_.CategoryTheory _root_.Order _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] schemePicardGroupAddCommGroup
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] (U : X.Opens)
-  (hU : ∀ x : X, x ∉ U → (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] (U : X.Opens)
+  (hU : ∀ x : X, x ∉ U → (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
 
 include hU
 
@@ -54,18 +56,18 @@ def weilClassOfCodimTwoInvertible (L : U.toScheme.Modules)
     (hL : SheafOfModules.IsInvertible U.toScheme.sheaf.obj
       U.toScheme.ringCatSheaf.property L) :
     weilDivisorClassGroup X :=
-  haveI : IsIntegral U.toScheme := isIntegral_of_two_le_codimension_compl U hU
-  haveI : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
-  haveI : IsDominant U.ι := isDominant_opensι (U := U)
+  haveI : AlgebraicGeometry.IsIntegral U.toScheme := isIntegral_of_two_le_codimension_compl U hU
+  haveI : AlgebraicGeometry.IsLocallyNoetherian U.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion U.ι
+  haveI : AlgebraicGeometry.IsDominant U.ι := isDominant_opensι (U := U)
   haveI := hL
   (weilDivisorClassRestrictEquiv U hU).symm (weilDivisorClassOfInvertibleSheaf U.toScheme L)
 
 /-- The class of an invertible module depends only on its isomorphism class. -/
 theorem weilClassOfCodimTwoInvertible_congr {L M : U.toScheme.Modules} (hL) (hM) (e : L ≅ M) :
     weilClassOfCodimTwoInvertible U hU L hL = weilClassOfCodimTwoInvertible U hU M hM := by
-  have : IsIntegral U.toScheme := isIntegral_of_two_le_codimension_compl U hU
-  have : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
-  have : IsDominant U.ι := isDominant_opensι (U := U)
+  have : AlgebraicGeometry.IsIntegral U.toScheme := isIntegral_of_two_le_codimension_compl U hU
+  have : AlgebraicGeometry.IsLocallyNoetherian U.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion U.ι
+  have : AlgebraicGeometry.IsDominant U.ι := isDominant_opensι (U := U)
   have := hL
   have := hM
   exact congrArg _ (weilDivisorClassOfInvertibleSheaf_congr L M e)
@@ -75,9 +77,9 @@ first Chern class of `U` is injective by [Stacks, Tag 0BE8]. -/
 theorem weilClassOfCodimTwoInvertible_eq_iff [IsNormal X] (L M : U.toScheme.Modules) (hL) (hM) :
     weilClassOfCodimTwoInvertible U hU L hL = weilClassOfCodimTwoInvertible U hU M hM ↔
       Nonempty (L ≅ M) := by
-  have : IsIntegral U.toScheme := isIntegral_of_two_le_codimension_compl U hU
-  have : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
-  have : IsDominant U.ι := isDominant_opensι (U := U)
+  have : AlgebraicGeometry.IsIntegral U.toScheme := isIntegral_of_two_le_codimension_compl U hU
+  have : AlgebraicGeometry.IsLocallyNoetherian U.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion U.ι
+  have : AlgebraicGeometry.IsDominant U.ι := isDominant_opensι (U := U)
   have : IsNormal U.toScheme := isNormal_of_isOpenImmersion U.ι
   have := hL
   have := hM
@@ -102,11 +104,11 @@ theorem weilClassOfCodimTwoInvertible_eq_iff [IsNormal X] (L M : U.toScheme.Modu
 omit hU in
 /-- An open immersion between integral schemes is dominant: its image is a nonempty open subset
 of an irreducible space, hence dense. -/
-theorem isDominant_of_isOpenImmersion_of_isIntegral {Y Z : Scheme.{u}} (j : Y ⟶ Z)
-    [IsOpenImmersion j] [IsIntegral Y] [IsIntegral Z] : IsDominant j :=
+theorem isDominant_of_isOpenImmersion_of_isIntegral {Y Z : AlgebraicGeometry.Scheme.{u}} (j : Y ⟶ Z)
+    [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsIntegral Z] : AlgebraicGeometry.IsDominant j :=
   ⟨(j.isOpenEmbedding.isOpen_range).dense (Set.range_nonempty _)⟩
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- The value of the inverse of the restriction isomorphism `Div(X) ≅ Div(U)`. -/
 theorem weilDivisorRestrictEquiv_symm_apply_val (E : WeilDivisor U.toScheme) (Z : PrimeDivisor X) :
     ((weilDivisorRestrictEquiv U hU).symm E).val Z = E.val (primeDivisorRestrictEquiv U hU Z) := by
@@ -117,8 +119,8 @@ theorem weilDivisorRestrictEquiv_symm_apply_val (E : WeilDivisor U.toScheme) (Z 
 
 /-- The inverse restriction isomorphism sends the class of an invertible module to the class of
 the Weil divisor of any regular meromorphic section. -/
-private theorem symm_weilDivisorClassOfInvertibleSheaf [IsIntegral U.toScheme]
-    [IsLocallyNoetherian U.toScheme] [IsDominant U.ι] (L : U.toScheme.Modules)
+private theorem symm_weilDivisorClassOfInvertibleSheaf [AlgebraicGeometry.IsIntegral U.toScheme]
+    [AlgebraicGeometry.IsLocallyNoetherian U.toScheme] [AlgebraicGeometry.IsDominant U.ι] (L : U.toScheme.Modules)
     [SheafOfModules.IsInvertible U.toScheme.sheaf.obj U.toScheme.ringCatSheaf.property L]
     (s : MeromorphicSection U.toScheme.sheaf L)
     (hs : IsRegularMeromorphicSection U.toScheme.sheaf L s) :
@@ -132,19 +134,19 @@ private theorem symm_weilDivisorClassOfInvertibleSheaf [IsIntegral U.toScheme]
 restricts to a regular meromorphic section of the restriction with the same orders of vanishing,
 and the two restriction isomorphisms of `Div` agree on the prime divisors of `X`. -/
 theorem weilClassOfCodimTwoInvertible_restrict {V : X.Opens}
-    (hV : ∀ x : X, x ∉ V → (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
+    (hV : ∀ x : X, x ∉ V → (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
     (hUV : U ≤ V) (L : V.toScheme.Modules) (hL) (hLU) :
     weilClassOfCodimTwoInvertible U hU (L.restrict (X.homOfLE hUV)) hLU =
       weilClassOfCodimTwoInvertible V hV L hL := by
-  have : IsIntegral U.toScheme := isIntegral_of_two_le_codimension_compl U hU
-  have : IsIntegral V.toScheme := isIntegral_of_two_le_codimension_compl V hV
-  have : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
-  have : IsLocallyNoetherian V.toScheme := isLocallyNoetherian_of_isOpenImmersion V.ι
-  have : IsDominant U.ι := isDominant_opensι (U := U)
-  have : IsDominant V.ι := isDominant_opensι (U := V)
+  have : AlgebraicGeometry.IsIntegral U.toScheme := isIntegral_of_two_le_codimension_compl U hU
+  have : AlgebraicGeometry.IsIntegral V.toScheme := isIntegral_of_two_le_codimension_compl V hV
+  have : AlgebraicGeometry.IsLocallyNoetherian U.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion U.ι
+  have : AlgebraicGeometry.IsLocallyNoetherian V.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion V.ι
+  have : AlgebraicGeometry.IsDominant U.ι := isDominant_opensι (U := U)
+  have : AlgebraicGeometry.IsDominant V.ι := isDominant_opensι (U := V)
   have := hL
   set ρ : U.toScheme ⟶ V.toScheme := X.homOfLE hUV with hρ
-  have : IsDominant ρ := isDominant_of_isOpenImmersion_of_isIntegral ρ
+  have : AlgebraicGeometry.IsDominant ρ := isDominant_of_isOpenImmersion_of_isIntegral ρ
   have hLU : SheafOfModules.IsInvertible U.toScheme.sheaf.obj U.toScheme.ringCatSheaf.property
       (L.restrict ρ) := Stacks.UFDExtensionGlobal.isInvertible_restrict ρ L hL
   have hρι : ρ ≫ V.ι = U.ι := by simp [hρ]
@@ -174,3 +176,4 @@ theorem weilClassOfCodimTwoInvertible_restrict {V : X.Opens}
 end AlgebraicGeometry
 
 end
+end Stacks

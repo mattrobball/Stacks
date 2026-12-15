@@ -61,9 +61,10 @@ presheaf on the total site is a sheaf as soon as it is one on every component.
 * [Stacks Project, Tag 0D9B](https://stacks.math.columbia.edu/tag/0D9B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pseudofunctor
 open scoped Simplicial ZeroObject
 
 universe u
@@ -493,3 +494,4 @@ theorem moduleBarComplex_exactAt (n : ℕ) (hn : 0 < n) : (moduleBarComplex M).E
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

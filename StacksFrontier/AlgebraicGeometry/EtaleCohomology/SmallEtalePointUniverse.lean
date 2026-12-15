@@ -53,11 +53,13 @@ the essential smallness hypothesis rather than guessed, is what proves the first
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe v u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- On the small étale site of `S : Scheme.{u}`, a morphism of presheaves of
 `Type (max (u + 1) v)` becomes an isomorphism after sheafification if and only if it is locally
@@ -66,9 +68,9 @@ injective and locally surjective.
 Mathlib has this only for coefficient categories whose hom types lie in `Type u`, so in particular
 for `Type (u + 1)` but not for `Type (max (u + 1) v)` with `v` unconstrained; it is what blocks
 `ObjectProperty.IsConservativeFamilyOfPoints.mk'` at the latter universe. -/
-theorem wEqualsLocallyBijective_smallEtaleTopology_type (S : Scheme.{u}) :
+theorem wEqualsLocallyBijective_smallEtaleTopology_type (S : AlgebraicGeometry.Scheme.{u}) :
     S.smallEtaleTopology.WEqualsLocallyBijective (Type (max (u + 1) v)) :=
-  GrothendieckTopology.wEqualsLocallyBijective_type _
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_type _
 
 /-- A family of points of the small étale site of `S`, given by morphisms `s i` from spectra of
 separably closed fields whose images cover `S` and indexed by a `u`-small type, remains
@@ -79,12 +81,12 @@ This is `AlgebraicGeometry.Scheme.isConservative_pointSmallEtale` pushed along
 `CategoryTheory.GrothendieckTopology.Point.ulift`. The smallness of the index type is what
 Mathlib's sieve criterion for conservativity needs; it is automatic for the families used in
 practice, which are indexed by the points of `S`. -/
-theorem isConservative_pointSmallEtale_ulift {ι : Type*} [Small.{u} ι] {S : Scheme.{u}}
+theorem isConservative_pointSmallEtale_ulift {ι : Type*} [Small.{u} ι] {S : AlgebraicGeometry.Scheme.{u}}
     {Ω : ι → Type u} [∀ i, Field (Ω i)] [∀ i, IsSepClosed (Ω i)]
-    (s : ∀ i, Spec (.of (Ω i)) ⟶ S) (hs : ⋃ i, Set.range (s i) = .univ) :
+    (s : ∀ i, AlgebraicGeometry.Spec (.of (Ω i)) ⟶ S) (hs : ⋃ i, Set.range (s i) = .univ) :
     (ObjectProperty.ofObj
-        (fun i ↦ (pointSmallEtale (s i)).ulift.{max (u + 1) v})).IsConservativeFamilyOfPoints := by
-  exact (isConservative_pointSmallEtale s hs).ofObj_ulift.{max (u + 1) v}
+        (fun i ↦ (CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) v} (AlgebraicGeometry.Scheme.pointSmallEtale (s i))))).IsConservativeFamilyOfPoints := by
+  exact (CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.ofObj_ulift.{max (u + 1) v} (AlgebraicGeometry.Scheme.isConservative_pointSmallEtale s hs))
 
 /-- The small étale site of `S : Scheme.{u}` has enough points relative to `max (u + 1) v`: there
 is a `max (u + 1) v`-small family of points relative to that universe which jointly reflects
@@ -92,8 +94,9 @@ isomorphisms of sheaves of `Type (max (u + 1) v)`.
 
 Mathlib provides this for the universe `u` only, the fibre functors of
 `AlgebraicGeometry.Scheme.pointSmallEtale` taking values in `Type u`. -/
-theorem hasEnoughPoints_smallEtaleTopology (S : Scheme.{u}) :
+theorem hasEnoughPoints_smallEtaleTopology (S : AlgebraicGeometry.Scheme.{u}) :
     GrothendieckTopology.HasEnoughPoints.{max (u + 1) v} S.smallEtaleTopology :=
-  GrothendieckTopology.hasEnoughPoints_ulift.{max (u + 1) v} _
+  CategoryTheory.GrothendieckTopology.hasEnoughPoints_ulift.{max (u + 1) v} _
 
 end AlgebraicGeometry.Scheme
+end Stacks

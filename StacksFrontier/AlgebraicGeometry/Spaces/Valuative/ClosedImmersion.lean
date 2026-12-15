@@ -76,9 +76,10 @@ projection, is the dotted arrow.
 * [Stacks Project, Tag 03IX](https://stacks.math.columbia.edu/tag/03IX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -253,13 +254,13 @@ private noncomputable def relocalizeSquare
           (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ b ≫ U.hom.hom)).hom)
     (hspec : overFactorization B S hS U hR b ≫ U.hom =
       (siteObject B S hS hR (b ≫ U.hom.hom)).hom) :
-    ValuativeSquare (OverShriek.relocalizeToYoneda U.hom F') where
+    ValuativeSquare (CategoryTheory.OverShriek.relocalizeToYoneda U.hom F') where
   R := R
   K := K
   ring_mem := hR
   field_mem := hK
   base := b ≫ U.hom.hom
-  generic := yonedaEquiv.symm (OverShriek.relocalizeMk U.hom F'
+  generic := yonedaEquiv.symm (CategoryTheory.OverShriek.relocalizeMk U.hom F'
     (overFactorization B S hS U hK (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ b)) s hgen)
   special := yoneda.map (Over.homMk (overFactorization B S hS U hR b) hspec :
     siteObject B S hS hR (b ≫ U.hom.hom) ⟶ Over.mk U.hom)
@@ -277,18 +278,18 @@ private theorem relocalizeMk_map_genericInclusion
           (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ b) ≫ U.hom =
         (siteObject B S hS hK
           (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ b ≫ U.hom.hom)).hom) :
-    ((OverShriek.relocalizePresheafFunctor U.hom).obj F').map
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj F').map
         (Opposite.op (Over.homMk (ObjectProperty.homMk
           (Spec.map (CommRingCat.ofHom (algebraMap R K))) : B.obj hK ⟶ B.obj hR) :
           siteObject B S hS hK
               (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ b ≫ U.hom.hom) ⟶
             siteObject B S hS hR (b ≫ U.hom.hom)))
-        (OverShriek.relocalizeMk U.hom F' (overFactorization B S hS U hR b) t h₀) =
-      OverShriek.relocalizeMk U.hom F'
+        (CategoryTheory.OverShriek.relocalizeMk U.hom F' (overFactorization B S hS U hR b) t h₀) =
+      CategoryTheory.OverShriek.relocalizeMk U.hom F'
         (overFactorization B S hS U hK
           (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ b))
         (F'.map (genericInclusion B S hS U hR hK b).op t) hgen :=
-  Subtype.ext (OverShriek.sigmaMk_eq F' t
+  Subtype.ext (CategoryTheory.OverShriek.sigmaMk_eq F' t
     (Over.homMk (ObjectProperty.homMk
       (Spec.map (CommRingCat.ofHom (algebraMap R K))) : B.obj hK ⟶ B.obj hR) rfl)
     (genericInclusion B S hS U hR hK b) rfl)
@@ -307,7 +308,7 @@ through `U`. The lift is a section of `Λ_U F'` over the spectrum of `R`, and it
 prescribes its factorization to be that very morphism, so the section of `F'` it carries lives
 over the spectrum of `R` read over `U`; the top triangle is the extension property. -/
 theorem exists_extension_of_isClosedImmersion_relocalizeToYoneda
-    (hci : IsClosedImmersion B S hS (OverShriek.relocalizeToYoneda U.hom F'))
+    (hci : IsClosedImmersion B S hS (CategoryTheory.OverShriek.relocalizeToYoneda U.hom F'))
     (s : F'.obj (Opposite.op (siteObject B U.left.obj U.left.property hK
       (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ b)))) :
     ∃ t : F'.obj (Opposite.op (siteObject B U.left.obj U.left.property hR b)),
@@ -321,18 +322,18 @@ theorem exists_extension_of_isClosedImmersion_relocalizeToYoneda
       (siteObject B S hS hR (b ≫ U.hom.hom)).hom :=
     ObjectProperty.hom_ext _ rfl
   obtain ⟨L⟩ := nonempty_valuativeSquareLift_of_isClosedImmersion B S hS
-    (OverShriek.relocalizeToYoneda U.hom F') hci
+    (CategoryTheory.OverShriek.relocalizeToYoneda U.hom F') hci
     (relocalizeSquare B S hS U F' hR hK b s hgen hspec)
   -- read off the factorization through `U` and the section of `F'` that the lift carries
   obtain ⟨ψ₀, t₀, h₀, hL⟩ :
       ∃ (ψ₀ : (siteObject B S hS hR (b ≫ U.hom.hom)).left ⟶ B.obj U.left.property)
         (t₀ : F'.obj (Opposite.op (Over.mk ψ₀)))
         (h₀ : ψ₀ ≫ U.hom = (siteObject B S hS hR (b ≫ U.hom.hom)).hom),
-        yonedaEquiv L.map = OverShriek.relocalizeMk U.hom F' ψ₀ t₀ h₀ :=
+        yonedaEquiv L.map = CategoryTheory.OverShriek.relocalizeMk U.hom F' ψ₀ t₀ h₀ :=
     ⟨(yonedaEquiv L.map).val.1, (yonedaEquiv L.map).val.2, (yonedaEquiv L.map).property, rfl⟩
   -- the bottom triangle prescribes that factorization to be the one of the spectrum of `R`
   have hfac : ψ₀ = overFactorization B S hS U hR b := by
-    have hsp := (yonedaEquiv_comp L.map (OverShriek.relocalizeToYoneda U.hom F')).symm.trans
+    have hsp := (yonedaEquiv_comp L.map (CategoryTheory.OverShriek.relocalizeToYoneda U.hom F')).symm.trans
       (congrArg yonedaEquiv L.special_comm)
     rw [hL] at hsp
     have hspecial : yonedaEquiv (relocalizeSquare B S hS U F' hR hK b s hgen hspec).special =
@@ -347,7 +348,7 @@ theorem exists_extension_of_isClosedImmersion_relocalizeToYoneda
   have h := (yonedaEquiv_naturality L.map _).trans (congrArg yonedaEquiv L.generic_comm)
   rw [hL] at h
   have hgeneric : yonedaEquiv (relocalizeSquare B S hS U F' hR hK b s hgen hspec).generic =
-      OverShriek.relocalizeMk U.hom F'
+      CategoryTheory.OverShriek.relocalizeMk U.hom F'
         (overFactorization B S hS U hK
           (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ b)) s hgen :=
     Equiv.apply_symm_apply yonedaEquiv _
@@ -368,7 +369,7 @@ algebraic stacks: there the morphism tested is an arbitrary morphism from the pr
 representing a base change to the terminal presheaf, while the closed immersion hypothesis of
 Stacks 04YL is imposed on the structural morphism of the relocalization. -/
 theorem valuativeCriterionExistence_of_isClosedImmersion_relocalizeToYoneda
-    (hci : IsClosedImmersion B S hS (OverShriek.relocalizeToYoneda U.hom F'))
+    (hci : IsClosedImmersion B S hS (CategoryTheory.OverShriek.relocalizeToYoneda U.hom F'))
     (p : F' ⟶ yoneda.obj (Over.mk (𝟙 (B.obj U.left.property)))) :
     ValuativeCriterion.Existence p := by
   refine valuativeCriterionExistence_of_forall_nonempty_lift p fun q => ?_
@@ -383,3 +384,4 @@ end Relocalize
 end AlgebraicGeometry.Space
 
 end
+end Stacks

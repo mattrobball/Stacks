@@ -44,7 +44,7 @@ projection: `0^*π^*ω = ω` for every form `ω` on `P`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DeRham.BlowupTriangle (unit compIso)
 
 universe u
@@ -72,7 +72,7 @@ def homologyZeroDerivedPushforwardSingleIso :
   Functor.isoWhiskerLeft (DerivedCategory.Plus.singleFunctor _ 0)
       (Functor.isoWhiskerRight (boundedDerivedPushforwardIso f).symm
         (DerivedCategory.homologyFunctor _ 0)) ≪≫
-    ((modulePushforward f).isoRightDerivedPlusSingle 0).symm
+    ((CategoryTheory.Functor.isoRightDerivedPlusSingle (modulePushforward f) 0)).symm
 
 /-- **`H⁰(Rf_*(-[0]))` carries a map whose direct image is an epimorphism to an epimorphism.** -/
 theorem epi_homology_zero_derivedPushforward_map
@@ -115,20 +115,20 @@ namespace AlgebraicGeometry.Scheme.Hom
 /-- **Restricting forms along a section is onto global sections.** If `g : W ⟶ X` is a section
 of `p : X ⟶ W`, then every global form `ω` on `W` is the restriction along `g` of the global
 form `p^*ω` on `X`. -/
-theorem surjective_formsDirectImageComparison_app_top {X W S : Scheme.{u}} (g : W ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.surjective_formsDirectImageComparison_app_top {X W S : Scheme.{u}} (g : W ⟶ X)
     (p : X ⟶ W) (hgp : g ≫ p = 𝟙 W) (π : X ⟶ S) (hp : p ≫ (g ≫ π) = π ≫ 𝟙 S) (d : ℤ) :
-    Function.Surjective (Scheme.Modules.Hom.app (formsDirectImageComparison g π d) ⊤) :=
-  fun t => ⟨relativeDifferentialFormsPullback p (g ≫ π) π (𝟙 S) hp d ⊤ t,
-    (formsDirectImageComparison_app_apply g π d ⊤ _).trans
-      (relativeDifferentialFormsPullback_comp_eq_id_top p g (g ≫ π) π hp (by simp) hgp d t)⟩
+    Function.Surjective (Scheme.Modules.Hom.app (Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison g π d) ⊤) :=
+  fun t => ⟨Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback p (g ≫ π) π (𝟙 S) hp d ⊤ t,
+    (Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison_app_apply g π d ⊤ _).trans
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_comp_eq_id_top p g (g ≫ π) π hp (by simp) hgp d t)⟩
 
 /-- **Over an affine base, a direct image of a map onto global sections is an epimorphism**, when
 the direct image of its target is quasi-coherent. -/
-theorem epi_pushforward_map_of_surjective_app_top {X Y : Scheme.{u}} [IsAffine X] (f : Y ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.epi_pushforward_map_of_surjective_app_top {X Y : Scheme.{u}} [IsAffine X] (f : Y ⟶ X)
     {M N : Y.Modules} (φ : M ⟶ N) [((Scheme.Modules.pushforward f).obj N).IsQuasicoherent]
     (h : Function.Surjective (Scheme.Modules.Hom.app φ ⊤)) :
     Epi ((Scheme.Modules.pushforward f).map φ) :=
-  AlgebraicGeometry.epi_of_forall_exists_surjective_app_affineOpen _
+  Stacks.AlgebraicGeometry.epi_of_forall_exists_surjective_app_affineOpen _
     fun _ => ⟨⊤, isAffineOpen_top _, trivial, fun t => h t⟩
 
 end AlgebraicGeometry.Scheme.Hom
@@ -217,7 +217,7 @@ theorem isZero_homology_derivedPushforward_kernel_of_isIso {N : L.Modules} (r : 
   have hS : (ShortComplex.mk (kernel.ι r) r (kernel.condition r)).ShortExact :=
     ShortComplex.ShortExact.mk' (ShortComplex.kernelSequence_exact r)
       (inferInstanceAs (Mono (kernel.ι _))) inferInstance
-  exact hS.isZero_homologyFunctor_obj_X₁_of_isIso (derivedPushforward b') h h₀ q hq
+  exact (CategoryTheory.ShortComplex.ShortExact.isZero_homologyFunctor_obj_X₁_of_isIso (hS := hS) (derivedPushforward b') h h₀ q hq)
 
 /-- **The comparison invertible on `H^q` in positive degrees kills the higher direct images of
 the kernel**: for `j` a closed immersion and `r : F ⟶ j_*G` an epimorphism with `b_*r` an
@@ -256,15 +256,15 @@ open Stacks.AlgebraicGeometry.ProjAndSpecTruncation (truncationConeData)
 theorem epi_coneFormsRestriction (a : ℕ) : Epi (coneFormsRestriction R m n (a : ℤ)) := by
   have := isClosedImmersion_zeroSection (truncationConeData (yGrading R m n))
   have h₁ := Stacks.ClosedImmersion.epi_unit_app (zeroSection (truncationConeData (yGrading R m n)))
-    (Scheme.Hom.relativeDifferentialForms (coneToBase R m n) (a : ℤ))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coneToBase R m n) (a : ℤ))
   have : PreservesFiniteColimits
       (Scheme.Modules.pushforward (zeroSection (truncationConeData (yGrading R m n)))) :=
     Stacks.ClosedImmersion.preservesFiniteColimits_modulePushforward
       (zeroSection (truncationConeData (yGrading R m n))).toLRSHom.toShHom
       (zeroSection (truncationConeData (yGrading R m n))).isClosedEmbedding
-  have h₂ := Scheme.Hom.epi_relativeDifferentialFormsMap
+  have h₂ := AlgebraicGeometry.Scheme.Hom.epi_relativeDifferentialFormsMap
     (zeroSection (truncationConeData (yGrading R m n))) (coneToBase R m n) (by simp) a
-  rw [coneFormsRestriction, Scheme.Hom.formsDirectImageComparison]
+  rw [coneFormsRestriction, AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison]
   infer_instance
 
 /-- **`𝒦^a_L`**, the kernel of the restriction of forms `Ω^a_{L/S} ⟶ 0_*Ω^a_{P/S}`: the sheaf of
@@ -282,7 +282,7 @@ theorem shortExact_coneFormsKernel (a : ℕ) :
 
 /-- The cone projection lies over the base: `π ≫ 0 ≫ (L ⟶ S) = (L ⟶ S)`. -/
 theorem coneProjection_comp_coneZeroSection_comp_coneToBase :
-    pi (truncationConeData (yGrading R m n)) ≫
+    AlgebraicGeometry.ProjAndSpec.pi (truncationConeData (yGrading R m n)) ≫
         (zeroSection (truncationConeData (yGrading R m n)) ≫ coneToBase R m n) =
       coneToBase R m n ≫ 𝟙 _ := by
   have h0 : zeroSection (truncationConeData (yGrading R m n)) ≫ coneToBase R m n =
@@ -310,10 +310,10 @@ theorem epi_pushforward_coneFormsRestriction (a : ℕ) :
     (coneToAmbient R m n) _
     (AlgebraicGeometry.ProperCoherentFiniteType.isQuasicoherent_pushforward
       (zeroSection (truncationConeData (yGrading R m n))) _
-      (Scheme.Hom.isQuasicoherent_relativeDifferentialForms
+      (AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms
         (zeroSection (truncationConeData (yGrading R m n)) ≫ coneToBase R m n) a))
-  have h₁ := epi_pushforward_map_of_surjective_app_top (coneToAmbient R m n) _
-    (surjective_formsDirectImageComparison_app_top _ _ (zeroSection_comp_pi _) _
+  have h₁ := AlgebraicGeometry.Scheme.Hom.epi_pushforward_map_of_surjective_app_top (coneToAmbient R m n) _
+    (AlgebraicGeometry.Scheme.Hom.surjective_formsDirectImageComparison_app_top _ _ (zeroSection_comp_pi _) _
       (coneProjection_comp_coneZeroSection_comp_coneToBase R m n) (a : ℤ))
   rw [coneFormsRestriction, Functor.map_comp]
   infer_instance

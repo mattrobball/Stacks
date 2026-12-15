@@ -17,6 +17,7 @@ Declarations supplementing `StacksFrontier.AlgebraicGeometry.Spaces.Perfect.Perf
 own module.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -27,21 +28,22 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- **The support of `Hⁱ(E ⊗^L 𝒢^•)` lies in the union of the supports of the `𝒢ⁿ`.** -/
 theorem supportOfSheaf_homology_tensor_subset
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V))
     (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
     (hE : RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.obj X.property) E)
     (G : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ)
@@ -114,7 +116,7 @@ theorem supportOfSheaf_homology_tensor_subset
 `𝒢^•` do, on a locally Noetherian algebraic space, for `E` perfect and `𝒢^•` a bounded complex
 of coherent modules. -/
 theorem hasProperSupport_homology_tensor
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V))
     (f : X ⟶ Y) (hft : IsLocallyOfFiniteType B S hS f.hom)
     (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
     (hE : RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.obj X.property) E)
@@ -143,3 +145,4 @@ theorem hasProperSupport_homology_tensor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

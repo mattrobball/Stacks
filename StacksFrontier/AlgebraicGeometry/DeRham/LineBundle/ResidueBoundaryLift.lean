@@ -46,13 +46,13 @@ This file carries this out.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory ComplexShape Opposite TopologicalSpace AlgebraicGeometry
-open AlgebraicGeometry.SheafOfModules _root_.SheafOfModules.DifferentialGradedModule
+open CategoryTheory ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite TopologicalSpace AlgebraicGeometry
+open AlgebraicGeometry.SheafOfModules _root_.Stacks.SheafOfModules.DifferentialGradedModule
 
 universe u
 
@@ -73,9 +73,9 @@ theorem Situation.weightZeroDifferentialGradedAlgebraInclusion_preservesOne :
 the differential graded algebra `Ω^•_{L^⋆/S,0}`, read over `Ω^•_{X/S}` through the pullback of
 forms, so that a form `α` of `X` acts by `x ↦ x ∧ π^*α`. -/
 def Situation.weightZeroDifferentialGradedModule :
-    _root_.SheafOfModules.DifferentialGradedModule.{u, u, u}
-      (deRhamDifferentialGradedAlgebra (Scheme.Hom.deRhamAlgebras D.f)
-        (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))) :=
+    SheafOfModules.DifferentialGradedModule.{u, u, u}
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))) :=
   restrictionObj D.weightZeroDifferentialGradedAlgebraInclusion
     D.weightZeroDifferentialGradedAlgebraInclusion_preservesOne
     (regularModule D.weightZeroDifferentialGradedAlgebra)
@@ -89,8 +89,8 @@ theorem Situation.weightZeroDifferentialGradedModule_complex :
 /-- **The pullback of forms `Ω^•_{X/S} ⟶ Ω^•_{L^⋆/S,0}` as a map of right differential graded
 `Ω^•_{X/S}`-modules.** -/
 def Situation.inclusionDifferentialGradedModuleHom :
-    regularModule (deRhamDifferentialGradedAlgebra (Scheme.Hom.deRhamAlgebras D.f)
-        (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))) ⟶
+    regularModule (AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))) ⟶
       D.weightZeroDifferentialGradedModule where
   toHomologicalComplex := D.residueBaseSequence.incl
   map_mul n i U x y := D.weightZeroDifferentialGradedAlgebraInclusion.map_mul n i U x y
@@ -101,12 +101,12 @@ def Situation.inclusionDifferentialGradedModuleHom :
 the residue map of Tag 0FUF followed by the identification `Ω^•_{X/S}[-1][1] ≅ Ω^•_{X/S}`. -/
 def Situation.residueShiftF (k : ℤ) :
     D.residueBaseSequence.middle.X (k + 1) ⟶
-      (deRhamComplexInt.{u} (Scheme.Hom.deRhamAlgebras D.f)
-        (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))).X k :=
+      (AlgebraicGeometry.SheafOfModules.deRhamComplexInt.{u} (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))).X k :=
   D.residueBaseSequence.res.f (k + 1) ≫
-    ((Stacks.ShiftedBoundary.Sequence.unshiftIso (deRhamComplexInt.{u}
-      (Scheme.Hom.deRhamAlgebras D.f)
-      (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)))).hom).f k
+    ((Stacks.ShiftedBoundary.Sequence.unshiftIso (AlgebraicGeometry.SheafOfModules.deRhamComplexInt.{u}
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)))).hom).f k
 
 /-- A morphism conjugated by transports along equalities of objects is heterogeneously the
 morphism. -/
@@ -141,12 +141,12 @@ theorem Situation.residueBaseSequence_res_f_natCast (p : ℕ) :
     D.residueBaseSequence.res.f ((p + 1 : ℕ) : ℤ) =
       (HomologicalComplex.extendXIso D.weightZeroBaseComplex embeddingUpNat
           (i := p + 1) rfl).hom ≫
-        (Scheme.Hom.toBaseModules D.f).map (D.residueHom p) ≫
-        (HomologicalComplex.extendXIso (Scheme.Hom.deRhamComplex D.f) embeddingUpNat (i := p)
+        (AlgebraicGeometry.Scheme.Hom.toBaseModules D.f).map (D.residueHom p) ≫
+        (HomologicalComplex.extendXIso (AlgebraicGeometry.Scheme.Hom.deRhamComplex D.f) embeddingUpNat (i := p)
           (show embeddingUpNat.f p = ((p + 1 : ℕ) : ℤ) + -1 by
             simp only [embeddingUpNat_f]; omega)).inv := by
   change (HomologicalComplex.extendMap D.residueBaseMap embeddingUpNat).f ((p + 1 : ℕ) : ℤ) ≫
-      (CochainComplex.desuspendExtendIso (Scheme.Hom.deRhamComplex D.f)).hom.f
+      (CochainComplex.desuspendExtendIso (AlgebraicGeometry.Scheme.Hom.deRhamComplex D.f)).hom.f
         ((p + 1 : ℕ) : ℤ) = _
   refine (congrArg (· ≫ _) (HomologicalComplex.extendMap_f D.residueBaseMap embeddingUpNat
     (i := p + 1) (i' := ((p + 1 : ℕ) : ℤ)) rfl)).trans ?_
@@ -158,11 +158,11 @@ theorem Situation.residueBaseSequence_res_f_natCast (p : ℕ) :
 /-- **In degree `p` the residue of the shifted residue sequence is `Res : Ω^{p+1}_{L^⋆/S,0} ⟶
 Ω^p_{X/S}`.** -/
 theorem Situation.residueShiftF_natCast_heq (p : ℕ) :
-    HEq (D.residueShiftF (p : ℤ)) ((Scheme.Hom.toBaseModules D.f).map (D.residueHom p)) := by
+    HEq (D.residueShiftF (p : ℤ)) ((AlgebraicGeometry.Scheme.Hom.toBaseModules D.f).map (D.residueHom p)) := by
   have h : D.residueShiftF (p : ℤ) = D.residueBaseSequence.res.f ((p + 1 : ℕ) : ℤ) ≫
-      ((Stacks.ShiftedBoundary.Sequence.unshiftIso (deRhamComplexInt.{u}
-        (Scheme.Hom.deRhamAlgebras D.f)
-        (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)))).hom).f (p : ℤ) := rfl
+      ((Stacks.ShiftedBoundary.Sequence.unshiftIso (AlgebraicGeometry.SheafOfModules.deRhamComplexInt.{u}
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)))).hom).f (p : ℤ) := rfl
   rw [h, D.residueBaseSequence_res_f_natCast]
   simp only [Stacks.ShiftedBoundary.Sequence.unshiftIso, Iso.app_hom, shiftFunctorCompIsoId,
     Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app, HomologicalComplex.comp_f,
@@ -181,34 +181,34 @@ private theorem zero_heq_of_eq {R : Sheaf (Opens.grothendieckTopology D.X.carrie
 theorem Situation.residueShiftF_mul_of_nonneg (m i : ℤ) (hm : 0 ≤ m) (hi : 0 ≤ i)
     (U : D.X.Opensᵒᵖ)
     (y : (D.weightZeroDifferentialGradedAlgebra.complex.X (m + 1)).val.obj U)
-    (a : ((deRhamDifferentialGradedAlgebra (Scheme.Hom.deRhamAlgebras D.f)
-      (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))).complex.X i).val.obj U) :
+    (a : ((AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))).complex.X i).val.obj U) :
     (D.residueShiftF (m + i)).val.app U
-        (_root_.SheafOfModules.castHom D.weightZeroDifferentialGradedAlgebra.complex.X
+        (SheafOfModules.castHom D.weightZeroDifferentialGradedAlgebra.complex.X
           (add_right_comm m 1 i) U
           ((D.weightZeroDifferentialGradedAlgebra.mul (m + 1) i).app U y
             ((D.weightZeroDifferentialGradedAlgebraInclusion.toHomologicalComplex.f i).val.app U
               a))) =
-      ((deRhamDifferentialGradedAlgebra (Scheme.Hom.deRhamAlgebras D.f)
-        (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))).mul m i).app U
+      ((AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))).mul m i).app U
           ((D.residueShiftF m).val.app U y) a := by
   obtain ⟨p, rfl⟩ := Int.eq_ofNat_of_zero_le hm
   obtain ⟨q, rfl⟩ := Int.eq_ofNat_of_zero_le hi
   obtain ⟨b, hb, y', hy⟩ := D.exists_heq_weightZero ((p : ℤ) + 1) (by omega) U y
   obtain rfl : b = p + 1 := by omega
-  obtain ⟨a', ha⟩ := Scheme.Hom.exists_heq_deRhamPiece D.f (q : ℤ) hi U a
+  obtain ⟨a', ha⟩ := AlgebraicGeometry.Scheme.Hom.exists_heq_deRhamPiece D.f (q : ℤ) hi U a
   have hφa := D.residueBaseSequence_incl_f_app_heq (q : ℤ) q rfl U a a' ha
   have hmul := D.weightZeroMul_app_heq ((p : ℤ) + 1) (q : ℤ) (p + 1) q hb rfl U y _ y' _ hy hφa
-  have hcast := (_root_.SheafOfModules.heq_castHom _ (add_right_comm (p : ℤ) 1 q) U _).trans
+  have hcast := (SheafOfModules.heq_castHom _ (add_right_comm (p : ℤ) 1 q) U _).trans
     (hmul.trans (D.weightZeroCast_heq (Nat.add_right_comm p 1 q) _).symm)
   have hL := D.sheafHom_app_heq (D.weightZeroBaseComplexInt_X_natCast (p + q + 1))
-    (Scheme.Hom.deRhamComplexInt_X_natCast D.f (p + q)) _ _
+    (AlgebraicGeometry.Scheme.Hom.deRhamComplexInt_X_natCast D.f (p + q)) _ _
     (D.residueShiftF_natCast_heq (p + q)) U _ _ hcast
   have hρ := D.sheafHom_app_heq (D.weightZeroBaseComplexInt_X_natCast (p + 1))
-    (Scheme.Hom.deRhamComplexInt_X_natCast D.f p) _ _
+    (AlgebraicGeometry.Scheme.Hom.deRhamComplexInt_X_natCast D.f p) _ _
     (D.residueShiftF_natCast_heq p) U _ _ hy
-  have hR := deRhamDifferentialGradedAlgebra_mul (Scheme.Hom.deRhamAlgebras D.f)
-    (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)) p q U _ a _ a' hρ.symm ha
+  have hR := AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra_mul (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)) p q U _ a _ a' hρ.symm ha
   refine eq_of_heq (hL.symm.trans ((heq_of_eq (D.residueHom_weightZeroWedge p q U.unop y'
     a')).trans hR.symm))
 
@@ -216,21 +216,21 @@ theorem Situation.residueShiftF_mul_of_nonneg (m i : ℤ) (hm : 0 ≤ m) (hi : 0
 sequence commutes with the right action of `Ω^•_{X/S}`. -/
 theorem Situation.residueShiftF_mul (m i : ℤ) (U : D.X.Opensᵒᵖ)
     (y : (D.weightZeroDifferentialGradedAlgebra.complex.X (m + 1)).val.obj U)
-    (a : ((deRhamDifferentialGradedAlgebra (Scheme.Hom.deRhamAlgebras D.f)
-      (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))).complex.X i).val.obj U) :
+    (a : ((AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))).complex.X i).val.obj U) :
     (D.residueShiftF (m + i)).val.app U
-        (_root_.SheafOfModules.castHom D.weightZeroDifferentialGradedAlgebra.complex.X
+        (SheafOfModules.castHom D.weightZeroDifferentialGradedAlgebra.complex.X
           (add_right_comm m 1 i) U
           ((D.weightZeroDifferentialGradedAlgebra.mul (m + 1) i).app U y
             ((D.weightZeroDifferentialGradedAlgebraInclusion.toHomologicalComplex.f i).val.app U
               a))) =
-      ((deRhamDifferentialGradedAlgebra (Scheme.Hom.deRhamAlgebras D.f)
-        (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))).mul m i).app U
+      ((AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))).mul m i).app U
           ((D.residueShiftF m).val.app U y) a := by
   by_cases hm : 0 ≤ m
   · by_cases hi : 0 ≤ i
     · exact D.residueShiftF_mul_of_nonneg m i hm hi U y a
-    · have ha0 := Scheme.Hom.deRhamComplexInt_section_eq_zero' D.f i (by omega) U a
+    · have ha0 := AlgebraicGeometry.Scheme.Hom.deRhamComplexInt_section_eq_zero' D.f i (by omega) U a
       have h0 : (D.weightZeroDifferentialGradedAlgebraInclusion.toHomologicalComplex.f i).val.app U
           a = 0 := by rw [ha0]; exact map_zero _
       refine Eq.trans ?_ (D.bilinearMap_app_eq_zero_right _ U _ ha0).symm
@@ -239,43 +239,43 @@ theorem Situation.residueShiftF_mul (m i : ℤ) (U : D.X.Opensᵒᵖ)
       exact map_zero _
   · by_cases hm1 : m = -1
     · subst hm1
-      have hR : ((deRhamDifferentialGradedAlgebra (Scheme.Hom.deRhamAlgebras D.f)
-          (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))).mul (-1) i).app U
+      have hR : ((AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))).mul (-1) i).app U
             ((D.residueShiftF (-1)).val.app U y) a = 0 :=
         D.bilinearMap_app_eq_zero_left _ U a
-          (Scheme.Hom.deRhamComplexInt_section_eq_zero' D.f (-1) (by omega) U _)
+          (AlgebraicGeometry.Scheme.Hom.deRhamComplexInt_section_eq_zero' D.f (-1) (by omega) U _)
       rw [hR]
       by_cases hi : 1 ≤ i
       · obtain ⟨q, rfl⟩ : ∃ q : ℕ, i = ((q + 1 : ℕ) : ℤ) := ⟨(i - 1).toNat, by omega⟩
         obtain ⟨b, hb, y', hy⟩ := D.exists_heq_weightZero ((-1 : ℤ) + 1) (by omega) U y
         obtain rfl : b = 0 := by omega
-        obtain ⟨a', ha⟩ := Scheme.Hom.exists_heq_deRhamPiece D.f ((q + 1 : ℕ) : ℤ) (by omega) U a
+        obtain ⟨a', ha⟩ := AlgebraicGeometry.Scheme.Hom.exists_heq_deRhamPiece D.f ((q + 1 : ℕ) : ℤ) (by omega) U a
         have hφa := D.residueBaseSequence_incl_f_app_heq _ (q + 1) rfl U a a' ha
         have hmul := D.weightZeroMul_app_heq ((-1 : ℤ) + 1) ((q + 1 : ℕ) : ℤ) 0 (q + 1) hb rfl U
           y _ y' _ hy hφa
-        have hcast := (_root_.SheafOfModules.heq_castHom _
+        have hcast := (SheafOfModules.heq_castHom _
           (add_right_comm (-1 : ℤ) 1 ((q + 1 : ℕ) : ℤ)) U _).trans
             (hmul.trans (D.weightZeroCast_heq (Nat.zero_add (q + 1)) _).symm)
         have hk : (-1 : ℤ) + ((q + 1 : ℕ) : ℤ) = (q : ℤ) := by push_cast; ring
         have hρ : HEq (D.residueShiftF ((-1 : ℤ) + ((q + 1 : ℕ) : ℤ)))
-            ((Scheme.Hom.toBaseModules D.f).map (D.residueHom q)) := by
+            ((AlgebraicGeometry.Scheme.Hom.toBaseModules D.f).map (D.residueHom q)) := by
           rw [hk]
           exact D.residueShiftF_natCast_heq q
         have hX₁ : D.residueBaseSequence.middle.X ((-1 : ℤ) + ((q + 1 : ℕ) : ℤ) + 1) =
-            (Scheme.Hom.toBaseModules D.f).obj (D.weightZero (q + 1)) := by
+            (AlgebraicGeometry.Scheme.Hom.toBaseModules D.f).obj (D.weightZero (q + 1)) := by
           rw [hk]
           exact D.weightZeroBaseComplexInt_X_natCast (q + 1)
-        have hX₂ : (deRhamComplexInt.{u} (Scheme.Hom.deRhamAlgebras D.f)
-            (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))).X
+        have hX₂ : (AlgebraicGeometry.SheafOfModules.deRhamComplexInt.{u} (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))).X
               ((-1 : ℤ) + ((q + 1 : ℕ) : ℤ)) =
-            (Scheme.Hom.toBaseModules D.f).obj
-              (Scheme.Hom.relativeDifferentialForms D.f (q : ℤ)) := by
+            (AlgebraicGeometry.Scheme.Hom.toBaseModules D.f).obj
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (q : ℤ)) := by
           rw [hk]
-          exact Scheme.Hom.deRhamComplexInt_X_natCast D.f q
+          exact AlgebraicGeometry.Scheme.Hom.deRhamComplexInt_X_natCast D.f q
         have hL := D.sheafHom_app_heq hX₁ hX₂ _ _ hρ U _ _ hcast
         exact eq_of_heq (hL.symm.trans ((heq_of_eq (D.residueHom_weightZeroWedge_zero q U.unop y'
           a')).trans (zero_heq_of_eq D hX₂.symm U)))
-      · exact Scheme.Hom.deRhamComplexInt_section_eq_zero' D.f _ (by omega) U _
+      · exact AlgebraicGeometry.Scheme.Hom.deRhamComplexInt_section_eq_zero' D.f _ (by omega) U _
     · have hy0 := D.weightZeroBaseComplexInt_section_eq_zero (m + 1) (by omega) U y
       have h1 : (D.residueShiftF m).val.app U y = 0 := by rw [hy0]; exact map_zero _
       refine Eq.trans ?_ (D.bilinearMap_app_eq_zero_left _ U a h1).symm
@@ -288,19 +288,19 @@ theorem Situation.residueShiftF_mul (m i : ℤ) (U : D.X.Opensᵒᵖ)
 because `Res(x ∧ π^*α) = Res(x) ∧ α` (`Stacks.LineBundle.Situation.residueShiftF_mul`). -/
 def Situation.residueDifferentialGradedModuleHom :
     shift D.weightZeroDifferentialGradedModule ⟶
-      regularModule (deRhamDifferentialGradedAlgebra (Scheme.Hom.deRhamAlgebras D.f)
-        (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))) where
+      regularModule (AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))) where
   toHomologicalComplex :=
     eqToHom (shiftPackage D.weightZeroDifferentialGradedModule).shifted_complex ≫
       D.residueBaseSequence.res⟦(1 : ℤ)⟧' ≫
-      (Stacks.ShiftedBoundary.Sequence.unshiftIso (deRhamComplexInt.{u}
-        (Scheme.Hom.deRhamAlgebras D.f) (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)))).hom
+      (Stacks.ShiftedBoundary.Sequence.unshiftIso (AlgebraicGeometry.SheafOfModules.deRhamComplexInt.{u}
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f) (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)))).hom
   map_mul n i U x a := by
     change (D.residueShiftF (n + i)).val.app U
         (((shiftPackage D.weightZeroDifferentialGradedModule).xIso (n + i)).hom.val.app U
           (((shift D.weightZeroDifferentialGradedModule).mul n i).app U x a)) =
-      ((deRhamDifferentialGradedAlgebra (Scheme.Hom.deRhamAlgebras D.f)
-        (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))).mul n i).app U
+      ((AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))).mul n i).app U
           ((D.residueShiftF n).val.app U
             (((shiftPackage D.weightZeroDifferentialGradedModule).xIso n).hom.val.app U x)) a
     rw [(shiftPackage D.weightZeroDifferentialGradedModule).xIso_mul n i U x a]
@@ -320,9 +320,9 @@ complexes, the shift of the first map of the residue sequence, up to the identif
 shifted complexes. -/
 theorem Situation.coneShiftHom_inclusionDifferentialGradedModuleHom :
     (coneShiftHom D.inclusionDifferentialGradedModuleHom).toHomologicalComplex =
-      eqToHom (shiftPackage (regularModule (deRhamDifferentialGradedAlgebra
-          (Scheme.Hom.deRhamAlgebras D.f)
-          (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))))).shifted_complex ≫
+      eqToHom (shiftPackage (regularModule (AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))))).shifted_complex ≫
         D.residueBaseSequence.incl⟦(1 : ℤ)⟧' ≫
         eqToHom (shiftPackage D.weightZeroDifferentialGradedModule).shifted_complex.symm :=
   rfl
@@ -335,16 +335,16 @@ theorem Situation.coneShiftHom_comp_residueDifferentialGradedModuleHom :
   refine Hom.ext fun n => ?_
   have h : (coneShiftHom D.inclusionDifferentialGradedModuleHom).toHomologicalComplex ≫
       D.residueDifferentialGradedModuleHom.toHomologicalComplex = 0 := by
-    change (eqToHom (shiftPackage (regularModule (deRhamDifferentialGradedAlgebra
-          (Scheme.Hom.deRhamAlgebras D.f)
-          (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))))).shifted_complex ≫
+    change (eqToHom (shiftPackage (regularModule (AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))))).shifted_complex ≫
         D.residueBaseSequence.incl⟦(1 : ℤ)⟧' ≫
         eqToHom (shiftPackage D.weightZeroDifferentialGradedModule).shifted_complex.symm) ≫
       (eqToHom (shiftPackage D.weightZeroDifferentialGradedModule).shifted_complex ≫
         D.residueBaseSequence.res⟦(1 : ℤ)⟧' ≫
-        (Stacks.ShiftedBoundary.Sequence.unshiftIso (deRhamComplexInt.{u}
-          (Scheme.Hom.deRhamAlgebras D.f)
-          (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)))).hom) = 0
+        (Stacks.ShiftedBoundary.Sequence.unshiftIso (AlgebraicGeometry.SheafOfModules.deRhamComplexInt.{u}
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)))).hom) = 0
     exact comp_eq_zero_of_conj _ _ _ _ _ _ ((Functor.map_comp _ _ _).symm.trans
       ((congrArg _ D.residueBaseSequence.incl_comp_res).trans (Functor.map_zero _ _ _)))
   exact congrArg (fun φ => φ.f n) h
@@ -353,9 +353,9 @@ theorem Situation.coneShiftHom_comp_residueDifferentialGradedModuleHom :
 `Ω^•_{X/S}`-modules**: `0 → Ω^•_{X/S}[1] → Ω^•_{L^⋆/S,0}[1] → Ω^•_{X/S} → 0`, the pullback of
 forms and the residue. -/
 def Situation.residueDifferentialGradedSequence :
-    ShortComplex (_root_.SheafOfModules.DifferentialGradedModule.{u, u, u}
-      (deRhamDifferentialGradedAlgebra (Scheme.Hom.deRhamAlgebras D.f)
-        (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)))) :=
+    ShortComplex (SheafOfModules.DifferentialGradedModule.{u, u, u}
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)))) :=
   ShortComplex.mk (coneShiftHom D.inclusionDifferentialGradedModuleHom)
     D.residueDifferentialGradedModuleHom D.coneShiftHom_comp_residueDifferentialGradedModuleHom
 
@@ -378,30 +378,30 @@ of the shifted residue sequence of right differential graded modules. -/
 def Situation.residueShiftedSequenceIso :
     D.residueShiftedSequence.shortComplex ≅
       D.residueDifferentialGradedSequence.map
-        (_root_.SheafOfModules.toCochainComplex (deRhamDifferentialGradedAlgebra
-          (Scheme.Hom.deRhamAlgebras D.f)
-          (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)))) :=
+        (SheafOfModules.toCochainComplex (AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)))) :=
   ShortComplex.isoMk
-    (eqToIso (shiftPackage (regularModule (deRhamDifferentialGradedAlgebra
-      (Scheme.Hom.deRhamAlgebras D.f)
-      (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))))).shifted_complex.symm)
+    (eqToIso (shiftPackage (regularModule (AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))))).shifted_complex.symm)
     (eqToIso (shiftPackage D.weightZeroDifferentialGradedModule).shifted_complex.symm)
     (Iso.refl _)
-    (eqToHom_comp_eqToHom_comp (shiftPackage (regularModule (deRhamDifferentialGradedAlgebra
-      (Scheme.Hom.deRhamAlgebras D.f)
-      (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))))).shifted_complex.symm
-      (shiftPackage (regularModule (deRhamDifferentialGradedAlgebra
-      (Scheme.Hom.deRhamAlgebras D.f)
-      (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))))).shifted_complex
+    (eqToHom_comp_eqToHom_comp (shiftPackage (regularModule (AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))))).shifted_complex.symm
+      (shiftPackage (regularModule (AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))))).shifted_complex
       (D.residueBaseSequence.incl⟦(1 : ℤ)⟧')
       (shiftPackage D.weightZeroDifferentialGradedModule).shifted_complex.symm)
     (eqToHom_comp_eqToHom_comp'
       (shiftPackage D.weightZeroDifferentialGradedModule).shifted_complex.symm
       (shiftPackage D.weightZeroDifferentialGradedModule).shifted_complex
       (D.residueBaseSequence.res⟦(1 : ℤ)⟧' ≫
-        (Stacks.ShiftedBoundary.Sequence.unshiftIso (deRhamComplexInt.{u}
-          (Scheme.Hom.deRhamAlgebras D.f)
-          (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)))).hom))
+        (Stacks.ShiftedBoundary.Sequence.unshiftIso (AlgebraicGeometry.SheafOfModules.deRhamComplexInt.{u}
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)))).hom))
 
 /-- **The shifted residue sequence of right differential graded modules is short exact**: its
 underlying sequence of complexes is the shifted residue sequence of Tag 0FUF, and forgetting the
@@ -409,9 +409,9 @@ action is faithful and exact. -/
 theorem Situation.residueDifferentialGradedSequence_shortExact :
     D.residueDifferentialGradedSequence.ShortExact :=
   CategoryTheory.ShortExact.reflects_shortExact_of_faithful
-    (_root_.SheafOfModules.toCochainComplex (deRhamDifferentialGradedAlgebra
-      (Scheme.Hom.deRhamAlgebras D.f)
-      (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))))
+    (SheafOfModules.toCochainComplex (AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))))
     (ShortComplex.shortExact_of_iso D.residueShiftedSequenceIso D.residueShiftedSequence.shortExact)
 
 /-! ### The boundary map lifts -/
@@ -423,21 +423,21 @@ of Stacks Tag 0FUG. The morphism is the connecting morphism of Tag 0FTB of the s
 sequence of right differential graded `Ω^•_{X/S}`-modules, followed by the identification
 `Ω^•_{X/S}[1][1] ≅ Ω^•_{X/S}[2]`; forgetting the action commutes with connecting morphisms. -/
 theorem Situation.exists_deRhamForgetHom_eq_residueShiftedSequence_boundary :
-    ∃ g : deRhamDerivedRegular (Scheme.Hom.deRhamAlgebras D.f)
-        (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)) ⟶
-        (deRhamDerivedRegular (Scheme.Hom.deRhamAlgebras D.f)
-          (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)))⟦(2 : ℤ)⟧,
-      deRhamForgetHom _ _ 2 g = D.residueShiftedSequence.boundary := by
+    ∃ g : AlgebraicGeometry.SheafOfModules.deRhamDerivedRegular (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)) ⟶
+        (AlgebraicGeometry.SheafOfModules.deRhamDerivedRegular (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)))⟦(2 : ℤ)⟧,
+      AlgebraicGeometry.SheafOfModules.deRhamForgetHom _ _ 2 g = D.residueShiftedSequence.boundary := by
   have hS := D.residueDifferentialGradedSequence_shortExact
-  have hX := (HomotopyCategory.shiftFunctor_obj (X := baseSite _) _
-    (regularModule (deRhamDifferentialGradedAlgebra (Scheme.Hom.deRhamAlgebras D.f)
-      (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))))).symm
-  refine ⟨shortExactδTwo (X := baseSite _) _ hS _ hX, ?_⟩
-  have h7 := derivedForget_map_shortExactδTwo (X := baseSite _) _ hS
-    (regularModule (deRhamDifferentialGradedAlgebra (Scheme.Hom.deRhamAlgebras D.f)
-      (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)))) hX
-    (shiftPackage (regularModule (deRhamDifferentialGradedAlgebra (Scheme.Hom.deRhamAlgebras D.f)
-      (deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))))).shifted_complex
+  have hX := (HomotopyCategory.shiftFunctor_obj (X := AlgebraicGeometry.SheafOfModules.baseSite _) _
+    (regularModule (AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))))).symm
+  refine ⟨shortExactδTwo (X := AlgebraicGeometry.SheafOfModules.baseSite _) _ hS _ hX, ?_⟩
+  have h7 := derivedForget_map_shortExactδTwo (X := AlgebraicGeometry.SheafOfModules.baseSite _) _ hS
+    (regularModule (AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)))) hX
+    (shiftPackage (regularModule (AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))))).shifted_complex
   have hnat := DerivedCategory.triangleOfSESδ_naturality
     (toCochainComplex_shortExact _ _ hS) D.residueShiftedSequence.shortExact
     D.residueShiftedSequenceIso.inv

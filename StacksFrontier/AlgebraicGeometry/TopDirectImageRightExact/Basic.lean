@@ -114,8 +114,8 @@ theorem epi_rightDerived_map_g {S : ShortComplex C} (hS : S.ShortExact) (d : ℕ
 higher-direct-image theory is written in. The two indexings are compared by
 `Stacks.DerivedIndexing.rightDerivedIso`. -/
 theorem epi_rightDerivedPlus_map_g {S : ShortComplex C} (hS : S.ShortExact) (d : ℕ)
-    (h : IsZero ((F.rightDerivedPlus ((d : ℤ) + 1)).obj S.X₁)) :
-    Epi ((F.rightDerivedPlus (d : ℤ)).map S.g) :=
+    (h : IsZero (((CategoryTheory.Functor.rightDerivedPlus F ((d : ℤ) + 1))).obj S.X₁)) :
+    Epi (((CategoryTheory.Functor.rightDerivedPlus F (d : ℤ))).map S.g) :=
   (StacksDraft.PseudoCoherence.epi_map_iff_of_natIso
       (Stacks.DerivedIndexing.rightDerivedIso F d) S.g).1
     (epi_rightDerived_map_g F hS d
@@ -132,7 +132,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) (d : ℕ)
   (hvan : ∀ i : ℤ, (d : ℤ) < i → ∀ G : X.Modules, G.IsQuasicoherent →
-    IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj G))
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj G))
 
 include hvan
 
@@ -145,7 +145,7 @@ The vanishing hypothesis is in the shape [Stacks, Tag 0EX3] states it, quantifie
 degree `i > d` and every quasi-coherent module; only the instance `i = d + 1` at `A` is used. -/
 theorem epi_pushforward_rightDerivedPlus_map_g {S : ShortComplex X.Modules} (hS : S.ShortExact)
     (h₁ : S.X₁.IsQuasicoherent) :
-    Epi (((Scheme.Modules.pushforward f).rightDerivedPlus (d : ℤ)).map S.g) :=
+    Epi (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (d : ℤ))).map S.g) :=
   epi_rightDerivedPlus_map_g _ hS d (hvan ((d : ℤ) + 1) (by omega) S.X₁ h₁)
 
 /-- **Right exactness of the top higher direct image, at one epimorphism.** Let `φ : B ⟶ C` be an
@@ -168,7 +168,7 @@ seconds. -/
 theorem epi_pushforward_rightDerivedPlus_map_of_exact {A B C : X.Modules} (ι : A ⟶ B) (φ : B ⟶ C)
     (hzero : ι ≫ φ = 0) [Mono ι] [Epi φ] (hex : (ShortComplex.mk ι φ hzero).Exact)
     (hA : A.IsQuasicoherent) :
-    Epi (((Scheme.Modules.pushforward f).rightDerivedPlus (d : ℤ)).map φ) :=
+    Epi (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (d : ℤ))).map φ) :=
   epi_pushforward_rightDerivedPlus_map_g f d hvan (S := ShortComplex.mk ι φ hzero)
     { exact := hex, mono_f := ‹Mono ι›, epi_g := ‹Epi φ› } hA
 

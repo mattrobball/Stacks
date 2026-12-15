@@ -104,8 +104,9 @@ propositions rather than through an auxiliary definition.
 * [Stacks Project, Tag 0FXM](https://stacks.math.columbia.edu/tag/0FXM)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Preadditive
-  CategoryTheory.Pretriangulated CategoryTheory.Abelian
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Preadditive
+  _root_.CategoryTheory.Pretriangulated _root_.CategoryTheory.Abelian
 
 namespace StrongGeneration
 
@@ -501,7 +502,7 @@ private lemma IsGhostComposite.exists_composableArrows {n : ℕ}
         simp only [Functor.map_comp, ha j, zero_comp]
       | succ i => exact hF i (by omega) j
 
-private lemma homology_map_ext_one (M N : C) [HasExt.{w} C] (e : Ext M N 1) (i : ℤ) :
+private lemma homology_map_ext_one (M N : C) [HasExt.{w} C] (e : CategoryTheory.Abelian.Ext M N 1) (i : ℤ) :
     (DerivedCategory.homologyFunctor C i).map e.hom = 0 := by
   by_cases hi : i = 0
   · subst i
@@ -513,7 +514,7 @@ private lemma homology_map_ext_one (M N : C) [HasExt.{w} C] (e : Ext M N 1) (i :
     · exact (DerivedCategory.isZero_of_isLE _ 0 i hi).eq_zero_of_src _
 
 private lemma isGhostComposite_ext [HasExt.{w} C] [EnoughProjectives C]
-    {M N : C} {n : ℕ} (e : Ext M N n) : IsGhostComposite n e.hom := by
+    {M N : C} {n : ℕ} (e : CategoryTheory.Abelian.Ext M N n) : IsGhostComposite n e.hom := by
   induction n generalizing M N with
   | zero => trivial
   | succ n ih =>
@@ -666,7 +667,7 @@ end Modules
 
 section Regular
 
-open CategoryTheory.Triangulated
+open _root_.CategoryTheory.Triangulated
 
 variable {R : Type u} [CommRing R]
 
@@ -1330,7 +1331,7 @@ theorem isRegularRing_and_ringKrullDim_ne_top_iff_hasStrongGenerator_iff_regular
         obtain rfl := (ObjectProperty.singleton_iff E X).1 hX
         exact hm
       exact (ObjectProperty.monotone_triangEnvelopeIter hle n).trans
-        (ObjectProperty.triangEnvelopeIter_triangEnvelopeIter_le P m n)
+        (CategoryTheory.ObjectProperty.triangEnvelopeIter_triangEnvelopeIter_le P m n)
   have regularToR0 : IsRegularRing R ∧ ringKrullDim R ≠ ⊤ →
       ∃ n, P.triangEnvelopeIter n = perfect := by
     rintro ⟨_, hdim⟩
@@ -1346,3 +1347,4 @@ theorem isRegularRing_and_ringKrullDim_ne_top_iff_hasStrongGenerator_iff_regular
 end StrongGeneratorCharacterization
 
 end StrongGeneration
+end Stacks

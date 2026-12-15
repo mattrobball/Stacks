@@ -180,7 +180,7 @@ theorem isQuasicoherent_image {A B : AlgebraSheaf X} (φ : A ⟶ B)
   have := hB
   ObjectProperty.prop_of_iso (SheafOfModules.isQuasicoherent X.ringCatSheaf)
     (underlyingModuleImageIso φ)
-    (_root_.AlgebraicGeometry.isQuasicoherent_image (AlgebraSheaf.underlyingModuleMap φ))
+    (AlgebraicGeometry.isQuasicoherent_image (AlgebraSheaf.underlyingModuleMap φ))
 
 /-! ### Input 1, and what the two discharged inputs leave -/
 

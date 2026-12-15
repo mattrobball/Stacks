@@ -80,7 +80,7 @@ order of `D` at the generic point of `Cᵢ`, i.e. the coefficient of `Cᵢ` in t
 `D`. -/
 public def specialFiberDivisorCoeff (D : S.X.IdealSheafData)
     (Z : irreducibleComponents S.specialFiber) : ℕ :=
-  (effectiveCartierMultiplicity D (S.specialFiberComponentPrimeDivisor Z)).toNat
+  (AlgebraicGeometry.effectiveCartierMultiplicity D (S.specialFiberComponentPrimeDivisor Z)).toNat
 
 /-- **An effective Cartier divisor contained in the special fibre is the sum of the components
 with its coefficients**, `D = ∑ᵢ bᵢCᵢ` with `bᵢ` the order of `D` along `Cᵢ`; divisor sums are
@@ -91,7 +91,7 @@ public theorem eq_prod_specialFiberDivisorCoeff (D : S.X.IdealSheafData)
     (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) (hk : S.specialFiberIdeal ≤ D) :
     D = ∏ Z, S.specialFiberComponentIdeal Z ^ S.specialFiberDivisorCoeff D Z := by
   classical
-  obtain ⟨a, ha⟩ := exists_finsupp_eq_prod_of_support_cover D hD
+  obtain ⟨a, ha⟩ := AlgebraicGeometry.exists_finsupp_eq_prod_of_support_cover D hD
     (fun Z => S.specialFiberComponentIdeal Z)
     (fun Z => ⟨inferInstance, S.isEffectiveCartierDivisor_specialFiberComponent Z⟩)
     (by
@@ -136,20 +136,20 @@ public instance isLocallyNoetherian_specialFiber : IsLocallyNoetherian S.special
 coherent. -/
 public instance isCoherent_pushforward_fibreSubschemeι_unit {E : S.X.IdealSheafData}
     (h : S.specialFiberIdeal ≤ E) :
-    ((Scheme.Modules.pushforward (S.fibreSubschemeι E h)).obj
-      (SheafOfModules.unit E.subscheme.ringCatSheaf)).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (S.fibreSubschemeι E h)).obj
+      (SheafOfModules.unit E.subscheme.ringCatSheaf))) :=
   haveI : IsLocallyNoetherian E.subscheme :=
-    isLocallyNoetherian_of_isClosedImmersion (S.fibreSubschemeι E h)
+    AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion (S.fibreSubschemeι E h)
   haveI := Stacks.AlgebraicGeometry.CoherentKernel.structureSheaf_isCoherent E.subscheme
-  isCoherent_pushforward_of_isClosedImmersion _ _
+  AlgebraicGeometry.isCoherent_pushforward_of_isClosedImmersion _ _
 
 /-- The restriction `𝒪_X(-D)|_{Cᵢ}` of the ideal sheaf of an effective Cartier divisor to a
 component of the special fibre is coherent on the component. -/
 public instance isCoherent_pullback_negativeTwist_specialFiberComponent
     (Z : irreducibleComponents S.specialFiber) (D : S.X.IdealSheafData)
     [Stacks.Divisors.IsEffectiveCartierDivisor D] :
-    ((Scheme.Modules.pullback (S.specialFiberComponentIdeal Z).subschemeι).obj
-      (Stacks.Divisors.negativeTwist D)).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (S.specialFiberComponentIdeal Z).subschemeι).obj
+      (Stacks.Divisors.negativeTwist D))) :=
   haveI := isInvertible_restrict (S.specialFiberComponentIdeal Z) _
     (Stacks.Divisors.isTensorInvertible_negativeTwist D)
   Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_of_isFiniteLocallyFreeOfRank S.k
@@ -159,23 +159,23 @@ public instance isCoherent_pullback_negativeTwist_specialFiberComponent
 public instance isCoherent_pushforward_pullback_negativeTwist_specialFiberComponent
     (Z : irreducibleComponents S.specialFiber) (D : S.X.IdealSheafData)
     [Stacks.Divisors.IsEffectiveCartierDivisor D] :
-    ((Scheme.Modules.pushforward (S.specialFiberComponentι Z)).obj
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (S.specialFiberComponentι Z)).obj
       ((Scheme.Modules.pullback (S.specialFiberComponentIdeal Z).subschemeι).obj
-        (Stacks.Divisors.negativeTwist D))).IsCoherent :=
-  isCoherent_pushforward_of_isClosedImmersion _ _
+        (Stacks.Divisors.negativeTwist D)))) :=
+  AlgebraicGeometry.isCoherent_pushforward_of_isClosedImmersion _ _
 
 /-- The Euler characteristic on `X_k` of `𝒪_X(-D)|_{Cᵢ}` is its Euler characteristic on `Cᵢ`. -/
 private theorem eulerCharacteristic_pushforward_pullback_negativeTwist
     (Z : irreducibleComponents S.specialFiber) (D : S.X.IdealSheafData)
     [Stacks.Divisors.IsEffectiveCartierDivisor D] :
-    eulerCharacteristic S.k S.specialFiberToSpec
+    AlgebraicGeometry.eulerCharacteristic S.k S.specialFiberToSpec
         ((Scheme.Modules.pushforward (S.specialFiberComponentι Z)).obj
           ((Scheme.Modules.pullback (S.specialFiberComponentIdeal Z).subschemeι).obj
             (Stacks.Divisors.negativeTwist D))) =
-      eulerCharacteristic S.k (S.specialFiberComponentToSpec Z)
+      AlgebraicGeometry.eulerCharacteristic S.k (S.specialFiberComponentToSpec Z)
         ((Scheme.Modules.pullback (S.specialFiberComponentIdeal Z).subschemeι).obj
           (Stacks.Divisors.negativeTwist D)) :=
-  eulerCharacteristic_pushforward_of_isClosedImmersion S.k (S.specialFiberComponentι Z)
+  AlgebraicGeometry.eulerCharacteristic_pushforward_of_isClosedImmersion S.k (S.specialFiberComponentι Z)
     S.specialFiberToSpec _ inferInstance inferInstance
 
 /-- **The first equality of [Stacks, Tag 0CA2]**,
@@ -186,31 +186,31 @@ public theorem eulerCharacteristic_sub_eq_eulerCharacteristic_restrict
     (Z : irreducibleComponents S.specialFiber) (D D' : S.X.IdealSheafData)
     [hD : Stacks.Divisors.IsEffectiveCartierDivisor D]
     (hsum : D' = D * S.specialFiberComponentIdeal Z) (hk : S.specialFiberIdeal ≤ D') :
-    eulerCharacteristic S.k S.specialFiberToSpec
+    AlgebraicGeometry.eulerCharacteristic S.k S.specialFiberToSpec
         ((Scheme.Modules.pushforward (S.fibreSubschemeι D' hk)).obj
           (SheafOfModules.unit D'.subscheme.ringCatSheaf)) -
-      eulerCharacteristic S.k S.specialFiberToSpec
+      AlgebraicGeometry.eulerCharacteristic S.k S.specialFiberToSpec
         ((Scheme.Modules.pushforward (S.fibreSubschemeι D
-          (hk.trans (hsum ▸ Scheme.IdealSheafData.mul_le_left D _)))).obj
+          (hk.trans (hsum ▸ AlgebraicGeometry.Scheme.IdealSheafData.mul_le_left D _)))).obj
           (SheafOfModules.unit D.subscheme.ringCatSheaf)) =
-      eulerCharacteristic S.k S.specialFiberToSpec
+      AlgebraicGeometry.eulerCharacteristic S.k S.specialFiberToSpec
         ((Scheme.Modules.pushforward (S.specialFiberComponentι Z)).obj
           ((Scheme.Modules.pullback (S.specialFiberComponentIdeal Z).subschemeι).obj
             (Stacks.Divisors.negativeTwist D))) := by
-  have hsub : D' ≤ D := hsum ▸ Scheme.IdealSheafData.mul_le_left D _
+  have hsub : D' ≤ D := hsum ▸ AlgebraicGeometry.Scheme.IdealSheafData.mul_le_left D _
   have hZ := S.specialFiberIdeal_le_specialFiberComponentIdeal Z
   obtain ⟨f, zero, hex⟩ := Stacks.Divisors.addEffectiveCartierDivisor_shortExact D D'
     (S.specialFiberComponentIdeal Z) hD hsub hsum
   have hcE : ∀ (E : S.X.IdealSheafData) (h : S.specialFiberIdeal ≤ E),
-      (SheafOfModules.unit E.subscheme.ringCatSheaf).IsCoherent := fun E h =>
+      (Root.SheafOfModules.IsCoherent (SheafOfModules.unit E.subscheme.ringCatSheaf)) := fun E h =>
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit S.k (S.fibreSubschemeToSpec E h)
   have hE : ∀ (E : S.X.IdealSheafData) (h : S.specialFiberIdeal ≤ E),
-      eulerCharacteristic S.k S.specialFiberToSpec
+      AlgebraicGeometry.eulerCharacteristic S.k S.specialFiberToSpec
         ((Scheme.Modules.pushforward (S.fibreSubschemeι E h)).obj
           (SheafOfModules.unit E.subscheme.ringCatSheaf)) =
-      @eulerCharacteristic S.k _ _ (S.fibreSubschemeToSpec E h) _
+      @AlgebraicGeometry.eulerCharacteristic S.k _ _ (S.fibreSubschemeToSpec E h) _
         (SheafOfModules.unit E.subscheme.ringCatSheaf) (hcE E h) := fun E h =>
-    eulerCharacteristic_pushforward_of_isClosedImmersion S.k (S.fibreSubschemeι E h)
+    AlgebraicGeometry.eulerCharacteristic_pushforward_of_isClosedImmersion S.k (S.fibreSubschemeι E h)
       S.specialFiberToSpec _ (hcE E h) inferInstance
   have key := eulerCharacteristic_add_of_shortExact_pushforward S hZ hk (hk.trans hsub) hex
     (Iso.refl _) (Iso.refl _) (Iso.refl _) inferInstance (hcE D' hk) (hcE D (hk.trans hsub))
@@ -222,7 +222,7 @@ public theorem eulerCharacteristic_sub_eq_eulerCharacteristic_restrict
 
 /-- The structure sheaf of a component of the special fibre is coherent. -/
 public instance isCoherent_unit_specialFiberComponent (Z : irreducibleComponents S.specialFiber) :
-    (SheafOfModules.unit (S.specialFiberComponentIdeal Z).subscheme.ringCatSheaf).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (SheafOfModules.unit (S.specialFiberComponentIdeal Z).subscheme.ringCatSheaf)) :=
   Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit S.k (S.specialFiberComponentToSpec Z)
 
 /-- **`χ(X_k, 𝒪_X(-D)|_{Cᵢ}) = -deg(𝒪_X(D)|_{Cᵢ}) + χ(Cᵢ, 𝒪_{Cᵢ})`** for an effective Cartier
@@ -232,13 +232,13 @@ the degree of `𝒪_X(-D)` is minus that of `𝒪_X(D)`. -/
 public theorem eulerCharacteristic_restrict_negativeTwist_eq
     (Z : irreducibleComponents S.specialFiber) (D : S.X.IdealSheafData)
     [hD : Stacks.Divisors.IsEffectiveCartierDivisor D] :
-    eulerCharacteristic S.k S.specialFiberToSpec
+    AlgebraicGeometry.eulerCharacteristic S.k S.specialFiberToSpec
         ((Scheme.Modules.pushforward (S.specialFiberComponentι Z)).obj
           ((Scheme.Modules.pullback (S.specialFiberComponentIdeal Z).subschemeι).obj
             (Stacks.Divisors.negativeTwist D))) =
       -S.specialFiberComponentDegree Z (Stacks.Divisors.invertibleSheaf' D)
           (Stacks.Divisors.isTensorInvertible_invertibleSheaf D) +
-        eulerCharacteristic S.k (S.specialFiberComponentToSpec Z)
+        AlgebraicGeometry.eulerCharacteristic S.k (S.specialFiberComponentToSpec Z)
           (SheafOfModules.unit (S.specialFiberComponentIdeal Z).subscheme.ringCatSheaf) := by
   have h1 := componentDegree_eq_eulerCharacteristic_restrict_sub S.k
     (S.specialFiberComponentIdeal Z) (S.specialFiberComponentToSpec Z)
@@ -337,18 +337,18 @@ public theorem eulerCharacteristic_addComponent
     (Z : irreducibleComponents S.specialFiber) (D D' : S.X.IdealSheafData)
     [hD : Stacks.Divisors.IsEffectiveCartierDivisor D]
     (hsum : D' = D * S.specialFiberComponentIdeal Z) (hk : S.specialFiberIdeal ≤ D') :
-    eulerCharacteristic S.k S.specialFiberToSpec
+    AlgebraicGeometry.eulerCharacteristic S.k S.specialFiberToSpec
           ((Scheme.Modules.pushforward (S.fibreSubschemeι D' hk)).obj
             (SheafOfModules.unit D'.subscheme.ringCatSheaf)) -
-        eulerCharacteristic S.k S.specialFiberToSpec
+        AlgebraicGeometry.eulerCharacteristic S.k S.specialFiberToSpec
           ((Scheme.Modules.pushforward (S.fibreSubschemeι D
-            (hk.trans (hsum ▸ Scheme.IdealSheafData.mul_le_left D _)))).obj
+            (hk.trans (hsum ▸ AlgebraicGeometry.Scheme.IdealSheafData.mul_le_left D _)))).obj
             (SheafOfModules.unit D.subscheme.ringCatSheaf)) =
-      eulerCharacteristic S.k S.specialFiberToSpec
+      AlgebraicGeometry.eulerCharacteristic S.k S.specialFiberToSpec
           ((Scheme.Modules.pushforward (S.specialFiberComponentι Z)).obj
             ((Scheme.Modules.pullback (S.specialFiberComponentIdeal Z).subschemeι).obj
               (Stacks.Divisors.negativeTwist D))) ∧
-    eulerCharacteristic S.k S.specialFiberToSpec
+    AlgebraicGeometry.eulerCharacteristic S.k S.specialFiberToSpec
           ((Scheme.Modules.pushforward (S.specialFiberComponentι Z)).obj
             ((Scheme.Modules.pullback (S.specialFiberComponentIdeal Z).subschemeι).obj
               (Stacks.Divisors.negativeTwist D))) =
@@ -358,10 +358,10 @@ public theorem eulerCharacteristic_addComponent
           (fun Y => S.toRegularModelSituation.topologicalKrullDim_specialFiberComponent Y)
           (fun Y => (S.specialFiberDivisorCoeff D Y : ℤ)) (Pi.single Z 1)
           (fun Y _ => S.isEffectiveCartierDivisor_specialFiberComponent Y) +
-        eulerCharacteristic S.k (S.specialFiberComponentToSpec Z)
+        AlgebraicGeometry.eulerCharacteristic S.k (S.specialFiberComponentToSpec Z)
           (SheafOfModules.unit (S.specialFiberComponentIdeal Z).subscheme.ringCatSheaf) := by
   have hDk : S.specialFiberIdeal ≤ D :=
-    hk.trans (hsum ▸ Scheme.IdealSheafData.mul_le_left D _)
+    hk.trans (hsum ▸ AlgebraicGeometry.Scheme.IdealSheafData.mul_le_left D _)
   refine ⟨S.eulerCharacteristic_sub_eq_eulerCharacteristic_restrict Z D D' hsum hk, ?_⟩
   rw [S.eulerCharacteristic_restrict_negativeTwist_eq Z D, S.intersectionProduct_single_right,
     S.specialFiberComponentDegree_invertibleSheaf_eq_sum Z D hDk]

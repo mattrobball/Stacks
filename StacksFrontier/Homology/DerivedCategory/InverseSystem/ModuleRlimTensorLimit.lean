@@ -42,14 +42,15 @@ triangle.
 * [The Stacks Project, Tag 091K](https://stacks.math.columbia.edu/tag/091K)
 -/
 
+namespace Stacks
 namespace ModuleSystemRlimTensor
 
 section Construction
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Functor
 open CategoryTheory.MonoidalCategory
 open scoped TensorProduct
 
@@ -190,8 +191,8 @@ public theorem isDerivedLimit_map_of_iso
     [PreservesLimitsOfShape (Discrete ℕ) U]
     (F : ℕᵒᵖ ⥤ C) (G : ℕᵒᵖ ⥤ D) (e : F ⋙ U ≅ G)
     [HasProduct fun n : ℕ => F.obj ⟨n⟩]
-    (X : C) (hX : IsDerivedLimit F X) :
-    ∃ _ : HasProduct fun n : ℕ => G.obj ⟨n⟩, IsDerivedLimit G (U.obj X) := by
+    (X : C) (hX : CategoryTheory.Pretriangulated.IsDerivedLimit F X) :
+    ∃ _ : HasProduct fun n : ℕ => G.obj ⟨n⟩, CategoryTheory.Pretriangulated.IsDerivedLimit G (U.obj X) := by
   obtain ⟨f, δ, hT⟩ := hX
   let P := ∏ᶜ fun n : ℕ => F.obj ⟨n⟩
   let p (n : ℕ) := U.map (Pi.π (fun n : ℕ => F.obj ⟨n⟩) n)
@@ -563,7 +564,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- Tensoring with a K-flat complex sends quasi-isomorphisms to isomorphisms in the derived
 category. -/
 public theorem tensorComplex_inverts (A : Type u) [CommRing A]
-    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) :
+    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     (HomologicalComplex.quasiIso (ModuleCat.{u} A) (ComplexShape.up ℤ)).IsInvertedBy
       (TleftCochain P ⋙ DerivedCategory.Q) := by
   let := (TotalTensorComplex.cochainComplex_symmetricMonoidalCategory A).choose
@@ -587,7 +588,7 @@ public theorem tensorComplex_inverts (A : Type u) [CommRing A]
 
 /-- Tensoring with a K-flat complex `P`, as an endofunctor of `D(A)`. -/
 public def tensorComplexDerived (A : Type u) [CommRing A]
-    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) :
+    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     DerivedCategory (ModuleCat.{u} A) ⥤ DerivedCategory (ModuleCat.{u} A) :=
   Localization.lift (TleftCochain P ⋙ DerivedCategory.Q)
     (tensorComplex_inverts A P hP) DerivedCategory.Q
@@ -595,7 +596,7 @@ public def tensorComplexDerived (A : Type u) [CommRing A]
 /-- `tensorComplexDerived A P hP` composed with the localization functor is tensoring with `P`
 followed by localization. -/
 public def tensorComplexDerivedFactors (A : Type u) [CommRing A]
-    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) :
+    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     DerivedCategory.Q ⋙ tensorComplexDerived A P hP ≅ TleftCochain P ⋙ DerivedCategory.Q :=
   Localization.fac _ (tensorComplex_inverts A P hP) _
 
@@ -604,9 +605,9 @@ set_option backward.isDefEq.respectTransparency false in
 `tensorComplexDerived A P hP`. -/
 public def derivedTensorComplexIso (A : Type u) [CommRing A]
     (T : CochainComplex.DerivedTensor.DerivedTensorProduct A)
-    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) :
+    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     T.tensor.obj (DerivedCategory.Q.obj P) ≅ tensorComplexDerived A P hP := by
-  apply natIsoOfResolutions (B := ModuleCat.{u} A) (fun K => K.KFlat)
+  apply natIsoOfResolutions (B := ModuleCat.{u} A) (fun K => (Stacks.CochainComplex.KFlat K))
     (fun K => by
       obtain ⟨L, f, hL, _, hf, _⟩ := CochainComplex.KFlat.exists_kFlat_resolution K
       exact ⟨L, f, hL, hf⟩)
@@ -628,7 +629,7 @@ public def derivedTensorComplexIso (A : Type u) [CommRing A]
 by localization. -/
 public def derivedTensorComplexComparison (A : Type u) [CommRing A]
     (T : CochainComplex.DerivedTensor.DerivedTensorProduct A)
-    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) :
+    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     DerivedCategory.Q ⋙ T.tensor.obj (DerivedCategory.Q.obj P) ≅
       TleftCochain P ⋙ DerivedCategory.Q :=
   isoWhiskerLeft DerivedCategory.Q (derivedTensorComplexIso A T P hP) ≪≫
@@ -961,7 +962,7 @@ public theorem exists_exactFunctor_isDerivedLimit_tensor
         RF.IsTriangulated ∧
         (∀ X : DN, ∃ _ : HasProduct fun n : ℕ ↦
             (ModuleRightDerivedLimit.derivedModuleDiagram R X).obj ⟨n⟩,
-          IsDerivedLimit (ModuleRightDerivedLimit.derivedModuleDiagram R X) (RF.obj X)) ∧
+          CategoryTheory.Pretriangulated.IsDerivedLimit (ModuleRightDerivedLimit.derivedModuleDiagram R X) (RF.obj X)) ∧
         let tensorE := S.tensor.flip.obj Etilde
         ∃ (_ : ∀ n : ℕᵒᵖ,
           tensorE ⋙ (PresheafOfModules.evaluation R n).mapDerivedCategory ≅
@@ -976,7 +977,7 @@ public theorem exists_exactFunctor_isDerivedLimit_tensor
           F.IsTriangulated ∧
             ∀ K, ∃ (_ : HasProduct fun n : ℕ ↦
               (E ⋙ T.tensor.obj K).obj ⟨n⟩),
-              IsDerivedLimit (E ⋙ T.tensor.obj K) (F.obj K) := by
+              CategoryTheory.Pretriangulated.IsDerivedLimit (E ⋙ T.tensor.obj K) (F.obj K) := by
   classical
   refine ⟨limit.isoLimitCone
     ⟨constCone ℕᵒᵖ (RingCat.of A), isLimitConstCone ℕᵒᵖ (RingCat.of A)⟩, ?_⟩
@@ -1044,7 +1045,7 @@ section Exactness
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -1110,3 +1111,4 @@ end
 end Exactness
 
 end ModuleSystemRlimTensor
+end Stacks

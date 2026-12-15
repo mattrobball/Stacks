@@ -39,18 +39,20 @@ coherent `𝓘`-adic systems.
 * [Stacks Project, Tag 07UD](https://stacks.math.columbia.edu/tag/07UD)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
@@ -313,8 +315,8 @@ def adicQuotientFunctor :
 /-- On a locally Noetherian algebraic space, the completion of a coherent module along a
 quasi-coherent sheaf of ideals `𝓘` is a coherent `𝓘`-adic system. -/
 theorem isCoherentAdicSystem_adicQuotientSystem
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite) (M : Modules.{u, u} B S hS F hF)
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules)) (M : Modules.{u, u} B S hS F hF)
     (hM : IsCoherent B S hS F hF M) :
     IsCoherentAdicSystem B S hS F hF 𝓘 (adicQuotientSystem B S hS F hF 𝓘 M) :=
   ⟨fun n => isCoherent_idealPowerQuotient B S hS F hF 𝓘 hI M hM (n + 1),
@@ -327,8 +329,8 @@ quasi-coherent sheaf of ideals `𝓘`, sending a coherent `𝒪_F`-module `𝓖`
 system `𝓖^∧ = (𝓖 / 𝓘 ^ (n + 1) 𝓖)_n`. -/
 @[stacks 08B4]
 def completionFunctor
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite) :
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules)) :
     CoherentModules.{u, u} B S hS F hF ⥤ CoherentAdicSystems B S hS F hF 𝓘 :=
   ObjectProperty.lift (IsCoherentAdicSystem B S hS F hF 𝓘 :
       ObjectProperty (ℕᵒᵖ ⥤ Modules.{u, u} B S hS F hF))
@@ -339,3 +341,4 @@ def completionFunctor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -79,9 +79,10 @@ structure on `O(U)` to be chosen. The commutativity recorded in the data `D` is 
 * [Stacks Project, Section 24.33 (Tag 0GZ8)](https://stacks.math.columbia.edu/tag/0GZ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w u
 
@@ -111,12 +112,13 @@ theorem derivedRestrictionEquivalence_functor (φ : A.Hom B) (ψ : B.Hom A)
 end DifferentialGradedModule
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
 namespace DegreeZero
 
-open _root_.DifferentialGradedAlgebra
+open _root_.Stacks.DifferentialGradedAlgebra
 
 attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
   GradedAlgebra.sectionsGRing
@@ -141,7 +143,7 @@ variable {C : Type u} [Category.{u} C] {R : Sheaf (⊥ : GrothendieckTopology C)
 /-- The sections `O(U)`, as a differential graded algebra over the lifted integers concentrated
 in degree zero: the opposite ring of `O(U)`, whose right modules are the `O(U)`-modules. -/
 abbrev zeroAlgebra (O : Cᵒᵖ ⥤ RingCat.{u}) (U : Cᵒᵖ) :
-    _root_.DifferentialGradedAlgebra.{u, u} (ULift.{u, 0} ℤ) :=
+    Stacks.DifferentialGradedAlgebra.{u, u} (ULift.{u, 0} ℤ) :=
   degreeZero (ULift.{u, 0} ℤ) (O.obj U)ᵐᵒᵖ
 
 /-- The ring homomorphism `O(U)ᵐᵒᵖ ⟶ A(U)`, `b ↦ ψ b` placed in degree zero. -/
@@ -289,7 +291,7 @@ def sectionAlgebraInv (U : Cᵒᵖ) : (A.sectionAlgebra U).Hom (zeroAlgebra O U)
 /-- Homomorphisms of differential graded algebras are equal when their underlying algebra
 homomorphisms are. -/
 private theorem hom_eq_of_toAlgebraHom_eq {R : Type u} [CommRing R]
-    {A B : _root_.DifferentialGradedAlgebra.{u, u} R} {φ ψ : A.Hom B}
+    {A B : Stacks.DifferentialGradedAlgebra.{u, u} R} {φ ψ : A.Hom B}
     (h : φ.toAlgebraHom = ψ.toAlgebraHom) : φ = ψ := by
   cases φ
   cases ψ
@@ -321,12 +323,12 @@ variable [hD : ∀ U : Cᵒᵖ, HasDerivedCategory.{w} (ModuleCat.{u} (O.obj U))
 identification of differential graded modules over a ring in degree zero with complexes of
 modules over it. -/
 def sectionDerivedEquivalence (U : Cᵒᵖ) :
-    _root_.DifferentialGradedModule.derivedCategory' (A.sectionAlgebra U) ≌
+    Stacks.DifferentialGradedModule.derivedCategory' (A.sectionAlgebra U) ≌
       DerivedCategory (ModuleCat.{u} (O.obj U)) :=
-  (_root_.DifferentialGradedModule.derivedRestrictionEquivalence (sectionAlgebraHom D U)
+  (Stacks.DifferentialGradedModule.derivedRestrictionEquivalence (sectionAlgebraHom D U)
       (sectionAlgebraInv D U) (sectionAlgebraInv_comp_hom D U)
       (sectionAlgebraHom_comp_inv D U)).trans
-    (_root_.DifferentialGradedModule.degreeZeroDerivedEquivalence (R := ULift.{u, 0} ℤ)
+    (Stacks.DifferentialGradedModule.degreeZeroDerivedEquivalence (R := ULift.{u, 0} ℤ)
       (A := O.obj U))
 
 end Derived
@@ -334,10 +336,10 @@ end Derived
 /-- The chain-level functor underlying `sectionDerivedEquivalence`: restriction of scalars along
 `O(U)ᵐᵒᵖ ≅ A(U)`, followed by taking homogeneous components. -/
 abbrev sectionComplexFunctor (U : Cᵒᵖ) :
-    _root_.DifferentialGradedModule (A.sectionAlgebra U) ⥤
+    Stacks.DifferentialGradedModule (A.sectionAlgebra U) ⥤
       CochainComplex (ModuleCat.{u} (O.obj U)) ℤ :=
-  _root_.DifferentialGradedModule.restrictScalarsFunctor (sectionAlgebraHom D U) ⋙
-    _root_.DifferentialGradedModule.degreeZeroComponentFunctor (ULift.{u, 0} ℤ) (O.obj U)
+  Stacks.DifferentialGradedModule.restrictScalarsFunctor (sectionAlgebraHom D U) ⋙
+    Stacks.DifferentialGradedModule.degreeZeroComponentFunctor (ULift.{u, 0} ℤ) (O.obj U)
 
 section Derived
 
@@ -346,31 +348,31 @@ variable [hD : ∀ U : Cᵒᵖ, HasDerivedCategory.{w} (ModuleCat.{u} (O.obj U))
 /-- `sectionDerivedEquivalence` read through the localizations: the class of a differential
 graded `A(U)`-module goes to the class of its complex of homogeneous components. -/
 def sectionDerivedFac (U : Cᵒᵖ) :
-    (_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U) ⋙
-        (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q) ⋙
+    (Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U) ⋙
+        (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q) ⋙
       (sectionDerivedEquivalence D U).functor ≅
     sectionComplexFunctor D U ⋙ DerivedCategory.Q :=
   Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft
-      (_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U))
+      (Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U))
       ((Functor.associator _ _ _).symm ≪≫
         Functor.isoWhiskerRight
-          (_root_.DifferentialGradedModule.derivedRestrictionFactorization
+          (Stacks.DifferentialGradedModule.derivedRestrictionFactorization
             (sectionAlgebraHom D U))
-          (_root_.DifferentialGradedModule.degreeZeroDerivedEquivalence (R := ULift.{u, 0} ℤ)
+          (Stacks.DifferentialGradedModule.degreeZeroDerivedEquivalence (R := ULift.{u, 0} ℤ)
             (A := O.obj U)).functor ≪≫
         Functor.associator _ _ _) ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
-      (_root_.DifferentialGradedModule.restrictScalarsHomotopyFunctorIso (sectionAlgebraHom D U))
-      ((_root_.DifferentialGradedModule.quasiIsomorphisms' (zeroAlgebra O U)).Q ⋙
-        (_root_.DifferentialGradedModule.degreeZeroDerivedEquivalence (R := ULift.{u, 0} ℤ)
+      (Stacks.DifferentialGradedModule.restrictScalarsHomotopyFunctorIso (sectionAlgebraHom D U))
+      ((Stacks.DifferentialGradedModule.quasiIsomorphisms' (zeroAlgebra O U)).Q ⋙
+        (Stacks.DifferentialGradedModule.degreeZeroDerivedEquivalence (R := ULift.{u, 0} ℤ)
           (A := O.obj U)).functor) ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft
-      (_root_.DifferentialGradedModule.restrictScalarsFunctor (sectionAlgebraHom D U))
+      (Stacks.DifferentialGradedModule.restrictScalarsFunctor (sectionAlgebraHom D U))
       ((Functor.associator _ _ _).symm ≪≫
-        _root_.DifferentialGradedModule.degreeZeroDerivedComponentIso (R := ULift.{u, 0} ℤ)
+        Stacks.DifferentialGradedModule.degreeZeroDerivedComponentIso (R := ULift.{u, 0} ℤ)
           (A := O.obj U)) ≪≫
     (Functor.associator _ _ _).symm
 
@@ -459,8 +461,8 @@ def sectionComplexIso :
     (by
       rintro i _ rfl
       rw [show ((sectionComplexFunctor D U).obj (M.sectionModule U)).d i (i + 1) =
-          _root_.DifferentialGradedModule.degreeZeroComplexDiff _ i from
-        _root_.DifferentialGradedModule.degreeZeroComplex_d_self _ i]
+          Stacks.DifferentialGradedModule.degreeZeroComplexDiff _ i from
+        Stacks.DifferentialGradedModule.degreeZeroComplex_d_self _ i]
       ext y
       exact sectionComponent_ext D M U (M.sectionModule_d_of U i y))
 
@@ -482,20 +484,20 @@ theorem sectionRestriction_sectionAlgHom (a : V ⟶ U) (x : (zeroAlgebra O V).A)
   rfl
 
 /-- An element of a homogeneous component of `(sectionComplexFunctor D U).obj N`, read in `N`. -/
-def componentVal (N : _root_.DifferentialGradedModule (A.sectionAlgebra U)) {n : ℤ}
+def componentVal (N : Stacks.DifferentialGradedModule (A.sectionAlgebra U)) {n : ℤ}
     (x : ((sectionComplexFunctor D U).obj N).X n) : N.M :=
   x.val
 
 /-- Elements of a homogeneous component of `(sectionComplexFunctor D U).obj N` are equal when
 they are equal in `N`. -/
-theorem componentVal_ext (N : _root_.DifferentialGradedModule (A.sectionAlgebra U)) {n : ℤ}
+theorem componentVal_ext (N : Stacks.DifferentialGradedModule (A.sectionAlgebra U)) {n : ℤ}
     {x y : ((sectionComplexFunctor D U).obj N).X n}
     (h : componentVal D N x = componentVal D N y) : x = y :=
   Subtype.ext h
 
 /-- Scalar multiplication by `b : O(U)` on a homogeneous component of
 `(sectionComplexFunctor D U).obj N` is the right action of `sectionAlgHom D U (op b)` on `N`. -/
-theorem componentVal_smul (N : _root_.DifferentialGradedModule (A.sectionAlgebra U)) {n : ℤ}
+theorem componentVal_smul (N : Stacks.DifferentialGradedModule (A.sectionAlgebra U)) {n : ℤ}
     (b : O.obj U) (x : ((sectionComplexFunctor D U).obj N).X n) :
     componentVal D N (b • x) =
       MulOpposite.op (sectionAlgHom D U (MulOpposite.op b)) • componentVal D N x :=
@@ -504,20 +506,20 @@ theorem componentVal_smul (N : _root_.DifferentialGradedModule (A.sectionAlgebra
 /-- The differential of the complex of homogeneous components of a differential graded module
 over `Tᵐᵒᵖ` in degree zero is the differential of the module. -/
 theorem degreeZeroComplex_d_val {T : Type u} [Ring T] [Algebra (ULift.{u, 0} ℤ) T]
-    (N : _root_.DifferentialGradedModule (degreeZero (ULift.{u, 0} ℤ) Tᵐᵒᵖ)) (i : ℤ)
-    (x : (_root_.DifferentialGradedModule.degreeZeroComplex (A := T) N).X i) :
-    ((_root_.DifferentialGradedModule.degreeZeroComplex (A := T) N).d i (i + 1) x).val =
+    (N : Stacks.DifferentialGradedModule (degreeZero (ULift.{u, 0} ℤ) Tᵐᵒᵖ)) (i : ℤ)
+    (x : (Stacks.DifferentialGradedModule.degreeZeroComplex (A := T) N).X i) :
+    ((Stacks.DifferentialGradedModule.degreeZeroComplex (A := T) N).d i (i + 1) x).val =
         N.d x.val := by
-  rw [_root_.DifferentialGradedModule.degreeZeroComplex_d_self]
+  rw [Stacks.DifferentialGradedModule.degreeZeroComplex_d_self]
   rfl
 
 /-- The square of restrictions of scalars on homogeneous components, in one degree: restricting
 along `A(V) ⟶ A(U)` and reading over `O(V)` is reading over `O(U)` and restricting along
 `O(V) ⟶ O(U)`. -/
-def componentRestrictEquiv (a : V ⟶ U) (N : _root_.DifferentialGradedModule (A.sectionAlgebra U))
+def componentRestrictEquiv (a : V ⟶ U) (N : Stacks.DifferentialGradedModule (A.sectionAlgebra U))
     (n : ℤ) :
     ((sectionComplexFunctor D V).obj
-        ((_root_.DifferentialGradedModule.restrictScalarsFunctor (A.sectionRestriction a)).obj
+        ((Stacks.DifferentialGradedModule.restrictScalarsFunctor (A.sectionRestriction a)).obj
           N)).X n ≃ₗ[O.obj V]
       (((ModuleCat.restrictScalars (O.map a).hom).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj ((sectionComplexFunctor D U).obj N)).X n where
@@ -533,7 +535,7 @@ def componentRestrictEquiv (a : V ⟶ U) (N : _root_.DifferentialGradedModule (A
 
 /-- **The square of restrictions of scalars**, on complexes of homogeneous components. -/
 def sectionComplexSquare (a : V ⟶ U) :
-    _root_.DifferentialGradedModule.restrictScalarsFunctor (A.sectionRestriction a) ⋙
+    Stacks.DifferentialGradedModule.restrictScalarsFunctor (A.sectionRestriction a) ⋙
         sectionComplexFunctor D V ≅
       sectionComplexFunctor D U ⋙
         (ModuleCat.restrictScalars (O.map a).hom).mapHomologicalComplex (ComplexShape.up ℤ) :=
@@ -545,11 +547,11 @@ def sectionComplexSquare (a : V ⟶ U) :
         ext x
         refine componentVal_ext D N (n := i + 1) ?_
         exact (degreeZeroComplex_d_val
-          ((_root_.DifferentialGradedModule.restrictScalarsFunctor (sectionAlgebraHom D U)).obj N)
+          ((Stacks.DifferentialGradedModule.restrictScalarsFunctor (sectionAlgebraHom D U)).obj N)
             i x).trans
           (degreeZeroComplex_d_val
-            ((_root_.DifferentialGradedModule.restrictScalarsFunctor (sectionAlgebraHom D V)).obj
-              ((_root_.DifferentialGradedModule.restrictScalarsFunctor
+            ((Stacks.DifferentialGradedModule.restrictScalarsFunctor (sectionAlgebraHom D V)).obj
+              ((Stacks.DifferentialGradedModule.restrictScalarsFunctor
                 (A.sectionRestriction a)).obj N)) i x).symm))
     (fun f => by
       ext n x
@@ -561,29 +563,29 @@ variable [hD : ∀ U : Cᵒᵖ, HasDerivedCategory.{w} (ModuleCat.{u} (O.obj U))
 
 /-- Derived restriction of scalars along `A(V) ⟶ A(U)`, read through the localizations. -/
 def derivedRestrictionSectionFac (a : V ⟶ U) :
-    _root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U) ⋙
-        (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q ⋙
-          _root_.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a) ≅
-      _root_.DifferentialGradedModule.restrictScalarsFunctor (A.sectionRestriction a) ⋙
-        _root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V) ⋙
-          (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q :=
+    Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U) ⋙
+        (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q ⋙
+          Stacks.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a) ≅
+      Stacks.DifferentialGradedModule.restrictScalarsFunctor (A.sectionRestriction a) ⋙
+        Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V) ⋙
+          (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q :=
   Functor.isoWhiskerLeft _
-      (_root_.DifferentialGradedModule.derivedRestrictionFactorization (A.sectionRestriction a)) ≪≫
+      (Stacks.DifferentialGradedModule.derivedRestrictionFactorization (A.sectionRestriction a)) ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
-      (_root_.DifferentialGradedModule.restrictScalarsHomotopyFunctorIso (A.sectionRestriction a))
+      (Stacks.DifferentialGradedModule.restrictScalarsHomotopyFunctorIso (A.sectionRestriction a))
       _ ≪≫
     Functor.associator _ _ _
 
 /-- The square of derived categories attached to `a : V ⟶ U`, on the image of a differential
 graded `A(U)`-module. -/
 def sectionDerivedSquareAux (a : V ⟶ U) :
-    _root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U) ⋙
-        (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q ⋙
-          _root_.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a) ⋙
+    Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U) ⋙
+        (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q ⋙
+          Stacks.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a) ⋙
             (sectionDerivedEquivalence D V).functor ≅
-      _root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U) ⋙
-        (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q ⋙
+      Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U) ⋙
+        (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q ⋙
           (sectionDerivedEquivalence D U).functor ⋙
             (ModuleCat.restrictScalars (O.map a).hom).mapDerivedCategory :=
   Functor.isoWhiskerRight (derivedRestrictionSectionFac a)
@@ -601,23 +603,23 @@ def sectionDerivedSquareAux (a : V ⟶ U) :
 /-- **The square of derived categories attached to `a : V ⟶ U`**: derived restriction of scalars
 along `A(V) ⟶ A(U)` corresponds to derived restriction of scalars along `O(V) ⟶ O(U)`. -/
 def sectionDerivedSquare (a : V ⟶ U) :
-    _root_.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a) ⋙
+    Stacks.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a) ⋙
         (sectionDerivedEquivalence D V).functor ≅
       (sectionDerivedEquivalence D U).functor ⋙
         (ModuleCat.restrictScalars (O.map a).hom).mapDerivedCategory :=
   Localization.liftNatIso
-    (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q
-    (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)) _ _ _ _
+    (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q
+    (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)) _ _ _ _
     (h₁ := Localization.Lifting.compLeft _ _ _) (h₂ := Localization.Lifting.compLeft _ _ _)
     (CategoryTheory.Quotient.natIsoLift _ (sectionDerivedSquareAux D a))
 
 /-- On the class of a differential graded `A(U)`-module `N`, `sectionDerivedSquare D a` is
 `sectionDerivedSquareAux D a` at `N`. -/
 theorem sectionDerivedSquare_hom_app (a : V ⟶ U)
-    (N : _root_.DifferentialGradedModule (A.sectionAlgebra U)) :
+    (N : Stacks.DifferentialGradedModule (A.sectionAlgebra U)) :
     (sectionDerivedSquare D a).hom.app
-        ((_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q.obj
-          ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj N)) =
+        ((Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q.obj
+          ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj N)) =
       (sectionDerivedSquareAux D a).hom.app N := by
   simp [sectionDerivedSquare]
 
@@ -631,13 +633,13 @@ variable [hD : ∀ U : Cᵒᵖ, HasDerivedCategory.{w} (ModuleCat.{u} (O.obj U))
 factorization of derived restriction of scalars and the restriction of scalars on homotopy
 categories. -/
 theorem derivedRestrictionSectionFac_hom_app (a : V ⟶ U)
-    (N : _root_.DifferentialGradedModule (A.sectionAlgebra U)) :
+    (N : Stacks.DifferentialGradedModule (A.sectionAlgebra U)) :
     (derivedRestrictionSectionFac a).hom.app N =
-      (_root_.DifferentialGradedModule.derivedRestrictionFactorization
+      (Stacks.DifferentialGradedModule.derivedRestrictionFactorization
           (A.sectionRestriction a)).hom.app
-        ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj N) ≫
-      (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
-        ((_root_.DifferentialGradedModule.restrictScalarsHomotopyFunctorIso
+        ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj N) ≫
+      (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
+        ((Stacks.DifferentialGradedModule.restrictScalarsHomotopyFunctorIso
           (A.sectionRestriction a)).hom.app N) := by
   simp [derivedRestrictionSectionFac]
 
@@ -645,11 +647,11 @@ theorem derivedRestrictionSectionFac_hom_app (a : V ⟶ U)
 `derivedRestrictionSectionFac a`, `sectionDerivedFac D V`, `sectionComplexSquare D a`, the
 factorization of derived restriction of scalars along `O(V) ⟶ O(U)` and `sectionDerivedFac D U`. -/
 theorem sectionDerivedSquareAux_hom_app (a : V ⟶ U)
-    (N : _root_.DifferentialGradedModule (A.sectionAlgebra U)) :
+    (N : Stacks.DifferentialGradedModule (A.sectionAlgebra U)) :
     (sectionDerivedSquareAux D a).hom.app N =
       (sectionDerivedEquivalence D V).functor.map ((derivedRestrictionSectionFac a).hom.app N) ≫
         (sectionDerivedFac D V).hom.app
-          ((_root_.DifferentialGradedModule.restrictScalarsFunctor (A.sectionRestriction a)).obj
+          ((Stacks.DifferentialGradedModule.restrictScalarsFunctor (A.sectionRestriction a)).obj
             N) ≫
         DerivedCategory.Q.map ((sectionComplexSquare D a).hom.app N) ≫
         (ModuleCat.restrictScalars (O.map a).hom).mapDerivedCategoryFactors.inv.app
@@ -759,16 +761,16 @@ theorem sectionClassIso_restriction (a : V ⟶ U) :
       (ModuleCat.restrictScalars (O.map a).hom).mapDerivedCategory.map
         ((PresheafOfModules.evaluation O U).mapDerivedCategoryFactors.inv.app (toComplex D M)) := by
   rw [sectionDerivedSquare_hom_app, sectionDerivedSquareAux_hom_app]
-  have h₁ : (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
-      ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
+  have h₁ : (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
+      ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
         (M.sectionModuleRestriction a)) =
       Chaotic.derivedSectionRestriction M a ≫
         (derivedRestrictionSectionFac a).hom.app (M.sectionModule U) := by
     simp only [Chaotic.derivedSectionRestriction, derivedRestrictionSectionFac_hom_app,
       Category.assoc, Iso.inv_hom_id_app_assoc]
     exact (map_comp_map_comp_map_eq_of_comp_eq_id
-      (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q
-      (Iso.inv_hom_id_app (_root_.DifferentialGradedModule.restrictScalarsHomotopyFunctorIso
+      (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q
+      (Iso.inv_hom_id_app (Stacks.DifferentialGradedModule.restrictScalarsHomotopyFunctorIso
         (A.sectionRestriction a)) (M.sectionModule U))).symm
   have h₄ := map_comp_three_eq DerivedCategory.Q (sectionComplexIso_restriction D M a)
   refine restriction_chase (r₂ := (ModuleCat.restrictScalars (O.map a).hom).mapDerivedCategory.map
@@ -807,11 +809,11 @@ theorem isIso_sectionComparison_iff (M : DifferentialGradedModule.{u, u, u} A) {
   let : ∀ U : Cᵒᵖ, HasDerivedCategory (ModuleCat.{u} (O.obj U)) :=
     fun U => HasDerivedCategory.standard _
   rw [isIso_comparison_iff_isUniversalArrow, restrictionMap_Q]
-  refine (Functor.isUniversalArrow_iff_isIso (Chaotic.sectionBaseChangeAdj A a)
+  refine (CategoryTheory.Functor.isUniversalArrow_iff_isIso (Chaotic.sectionBaseChangeAdj A a)
     (Chaotic.derivedSectionRestriction M a)).symm.trans ?_
-  refine (Functor.isUniversalArrow_iff_of_iso (sectionDerivedSquare D a)
+  refine (CategoryTheory.Functor.isUniversalArrow_iff_of_iso (sectionDerivedSquare D a)
     (Chaotic.derivedSectionRestriction M a)).trans ?_
-  exact Functor.IsUniversalArrow.iff_of_iso (sectionClassIso D M V) (sectionClassIso D M U)
+  exact CategoryTheory.Functor.IsUniversalArrow.iff_of_iso (sectionClassIso D M V) (sectionClassIso D M U)
     (sectionClassIso_restriction D M a)
 
 /-- **A differential graded module satisfies the quasi-coherence condition of Differential Graded
@@ -876,3 +878,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

@@ -227,14 +227,14 @@ open Stacks.Sites
 
 /-- Being an open immersion on the underlying schemes respects isomorphisms of schemes over
 `S`. -/
-theorem isOpenImmersion_over_respectsIso (S : Scheme.{u}) :
+theorem _root_.Stacks.AlgebraicGeometry.isOpenImmersion_over_respectsIso (S : Scheme.{u}) :
     (IsOpenImmersion.over (X := S)).RespectsIso := by
   rw [MorphismProperty.over_eq_inverseImage]
   infer_instance
 
 /-- A morphism over `S` factors through an open immersion over `S` exactly when its underlying
 morphism lands in the range of the open immersion. -/
-private theorem exists_comp_eq_iff_range_subset {S : Scheme.{u}} {V T T' : Over S} (j : V ⟶ T)
+private theorem _root_.Stacks.AlgebraicGeometry.exists_comp_eq_iff_range_subset {S : Scheme.{u}} {V T T' : Over S} (j : V ⟶ T)
     [IsOpenImmersion j.left] (g : T' ⟶ T) :
     (∃ l : T' ⟶ V, l ≫ j = g) ↔ Set.range g.left ⊆ Set.range j.left := by
   constructor
@@ -251,18 +251,18 @@ private theorem exists_comp_eq_iff_range_subset {S : Scheme.{u}} {V T T' : Over 
 the schemes over `S`. Suppose that for every section `s` of `F` over `T` there is an open `U` of
 `T` such that the restriction of `s` along `g : T' ⟶ T` lies in `G` exactly when `g` lands in
 `U`. Then the inclusion of `G` into `F` is representable by open immersions. -/
-theorem isOpenImmersion_over_presheaf_subfunctor_ι_of_openLocus {S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isOpenImmersion_over_presheaf_subfunctor_ι_of_openLocus {S : Scheme.{u}}
     {F : (Over S)ᵒᵖ ⥤ Type u} (G : Subfunctor F)
     (h : ∀ (T : Over S) (s : F.obj (op T)), ∃ U : T.left.Opens, ∀ (T' : Over S) (g : T' ⟶ T),
       F.map g.op s ∈ G.obj (op T') ↔ Set.range g.left ⊆ U) :
     (IsOpenImmersion.over (X := S)).presheaf G.ι := by
-  have := isOpenImmersion_over_respectsIso S
+  have := Stacks.AlgebraicGeometry.isOpenImmersion_over_respectsIso S
   refine presheaf_subfunctor_ι_of_factor _ G fun T s => ?_
   obtain ⟨U, hU⟩ := h T s
   let j : Over.mk (U.ι ≫ T.hom) ⟶ T := Over.homMk U.ι rfl
   have : IsOpenImmersion j.left := inferInstanceAs (IsOpenImmersion U.ι)
   refine ⟨_, j, Over.mono_of_mono_left _, this, fun T' e => (hU T' e).trans ?_⟩
-  refine Iff.trans ?_ (exists_comp_eq_iff_range_subset j e).symm
+  refine Iff.trans ?_ (Stacks.AlgebraicGeometry.exists_comp_eq_iff_range_subset j e).symm
   change _ ↔ Set.range e.left ⊆ Set.range U.ι
   rw [Scheme.Opens.range_ι]
 
@@ -270,7 +270,7 @@ theorem isOpenImmersion_over_presheaf_subfunctor_ι_of_openLocus {S : Scheme.{u}
 `F` on the schemes over `S` is representable by open immersions, then for every section `s` of `F`
 over `T` there is an open `U` of `T` such that the restriction of `s` along `g : T' ⟶ T` lies in
 `G` exactly when `g` lands in `U`. -/
-theorem exists_openLocus_of_isOpenImmersion_over_presheaf {S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.exists_openLocus_of_isOpenImmersion_over_presheaf {S : Scheme.{u}}
     {F : (Over S)ᵒᵖ ⥤ Type u} {G : Subfunctor F}
     (hG : (IsOpenImmersion.over (X := S)).presheaf G.ι) (T : Over S) (s : F.obj (op T)) :
     ∃ U : T.left.Opens, ∀ (T' : Over S) (g : T' ⟶ T),
@@ -278,12 +278,12 @@ theorem exists_openLocus_of_isOpenImmersion_over_presheaf {S : Scheme.{u}}
   obtain ⟨V, j, hj, hV⟩ := exists_factor_of_presheaf_subfunctor_ι hG T s
   have : IsOpenImmersion j.left := hj
   exact ⟨j.left.opensRange, fun T' g =>
-    (hV T' g).trans (exists_comp_eq_iff_range_subset j g)⟩
+    (hV T' g).trans (Stacks.AlgebraicGeometry.exists_comp_eq_iff_range_subset j g)⟩
 
 /-- **The total subfunctor of an open subfunctor is an open subfunctor.** If the inclusion of a
 subfunctor `G` of a presheaf on the schemes over `S` is representable by open immersions, so is
 the inclusion of its total subfunctor into the total presheaf on all schemes. -/
-theorem isOpenImmersion_presheaf_totalSubfunctor_ι {S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isOpenImmersion_presheaf_totalSubfunctor_ι {S : Scheme.{u}}
     {F : (Over S)ᵒᵖ ⥤ Type u} {G : Subfunctor F}
     (hG : (IsOpenImmersion.over (X := S)).presheaf G.ι) :
     IsOpenImmersion.presheaf (totalSubfunctor G).ι := by
@@ -310,7 +310,7 @@ a field.
 
 This is Mathlib's `AlgebraicGeometry.Scheme.LocalRepresentability.isRepresentable` applied to the
 total presheaf `Stacks.Sites.totalPresheaf F` on all schemes. -/
-theorem isRepresentable_of_isOpenImmersion_subfunctors {S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isRepresentable_of_isOpenImmersion_subfunctors {S : Scheme.{u}}
     (F : (Over S)ᵒᵖ ⥤ Type u) (hF : Presheaf.IsSheaf (Scheme.zariskiTopology.over S) F)
     {ι : Type u} (G : ι → Subfunctor F) (hrep : ∀ i, (G i).toFunctor.IsRepresentable)
     (hopen : ∀ i, (IsOpenImmersion.over (X := S)).presheaf (G i).ι)
@@ -318,7 +318,7 @@ theorem isRepresentable_of_isOpenImmersion_subfunctors {S : Scheme.{u}}
       (s : F.obj (op (Over.mk x))), ∃ i, s ∈ (G i).obj (op (Over.mk x))) :
     F.IsRepresentable := by
   have htot (i : ι) : IsOpenImmersion.presheaf (totalSubfunctor (G i)).ι :=
-    isOpenImmersion_presheaf_totalSubfunctor_ι (hopen i)
+    Stacks.AlgebraicGeometry.isOpenImmersion_presheaf_totalSubfunctor_ι (hopen i)
   let Yr (i : ι) : Over S := (hrep i).has_representation.choose
   let R (i : ι) : (G i).toFunctor.RepresentableBy (Yr i) :=
     (hrep i).has_representation.choose_spec.some

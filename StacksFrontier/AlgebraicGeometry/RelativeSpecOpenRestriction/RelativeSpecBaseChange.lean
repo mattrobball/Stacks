@@ -78,7 +78,7 @@ public noncomputable def relativeSpecOverIso {S : Scheme.{u}}
     [Stacks.RelativeSpec.AlgebraSheaf.IsQuasicoherent A]
     [Stacks.RelativeSpec.AlgebraSheaf.IsQuasicoherent A'] (e : A ≅ A') :
     (Over.mk (relativeSpecToBase A) : Over S) ≅ Over.mk (relativeSpecToBase A') :=
-  (IsAffineHomOver S).ι.mapIso (relativeSpecAffineOverIso e)
+  (AlgebraicGeometry.IsAffineHomOver S).ι.mapIso (relativeSpecAffineOverIso e)
 
 /-! ### The base change of a relative spectrum -/
 

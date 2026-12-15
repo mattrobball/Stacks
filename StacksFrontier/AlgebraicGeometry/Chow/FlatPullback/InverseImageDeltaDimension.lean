@@ -130,13 +130,13 @@ every point is the dimension of the whole scheme: by Stacks 0A21 the local dimen
 is attained by an irreducible component through it, and all components have the same dimension. -/
 private theorem dimensionAt_eq_of_equidimensional {k : Type u} [Field k]
     (T : Scheme.{u}) (q : T ⟶ Spec (.of k)) (hq : LocallyOfFiniteType q)
-    (n : ℕ) (heq : Equidimensional T)
+    (n : ℕ) (heq : TopologicalSpace.Equidimensional T)
     (hdim : topologicalKrullDim T = (n : WithBot ℕ∞)) (x : T) :
     topologicalKrullDimAt T x = (n : WithBot ℕ∞) := by
   let _ : LocallyOfFiniteType q := hq
   have attained (y : T) : ∃ W ∈ irreducibleComponents T,
       y ∈ W ∧ topologicalKrullDim W = topologicalKrullDimAt T y :=
-    exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k T q y
+    AlgebraicGeometry.exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k T q y
   obtain ⟨Z, hZ, _, hZdim⟩ := attained x
   have hconstant (y : T) : topologicalKrullDimAt T y = topologicalKrullDim Z := by
     obtain ⟨W, hW, _, hWdim⟩ := attained y
@@ -345,7 +345,7 @@ theorem schemeDeltaDimension_pullback_le
     (hZ : schemeDeltaDimension C (i ≫ sY) ≤ (k : EInt)) :
     schemeDeltaDimension C (pullback.fst f i ≫ sX) ≤ ((k + (r : ℤ) : ℤ) : EInt) := by
   classical
-  let P := pullback f i
+  let P := Limits.pullback f i
   let p : P ⟶ Z := pullback.snd f i
   let q : Z ⟶ C.S := i ≫ sY
   let _ : Flat p :=
@@ -405,7 +405,7 @@ theorem schemeDeltaDimension_support_pullback_le
     (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
     (f : X ⟶ Y) [LocallyOfFiniteType f] [Flat f]
     (hbase : f ≫ sY = sX) (r : ℕ) (hf : AlgebraicGeometry.RelativeDimension f r)
-    (F : Y.Modules) [hF : F.IsCoherent] (k : ℤ)
+    (F : Y.Modules) [hF : (Root.SheafOfModules.IsCoherent F)] (k : ℤ)
     (hFk : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ sY) ≤ (k : EInt)) :
     schemeDeltaDimension C
         ((@reducedSupport X ((Scheme.Modules.pullback f).obj F)
@@ -414,7 +414,7 @@ theorem schemeDeltaDimension_support_pullback_le
       ((k + (r : ℤ) : ℤ) : EInt) := by
   let I := reducedSupport F
   let _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
-  let _ : ((Scheme.Modules.pullback f).obj F).IsCoherent :=
+  let _ : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback f).obj F)) :=
     AlgebraicGeometry.isCoherent_pullback f F
   let F' := (Scheme.Modules.pullback f).obj F
   let J := reducedSupport F'

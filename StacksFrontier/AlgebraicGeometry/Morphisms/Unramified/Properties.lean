@@ -87,19 +87,21 @@ separately, with the algebra structure on `κ(x)` induced by the canonical resid
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- An unramified morphism of schemes is locally of finite type. -/
 @[stacks 02V5 "local finite-type part of the global consequence"]
 public instance locallyOfFiniteType_of_unramified (f : X ⟶ S) [Unramified f] :
-    LocallyOfFiniteType f := by
-  rw [HasRingHomProperty.iff_exists_appLE (P := @LocallyOfFiniteType)
+    AlgebraicGeometry.LocallyOfFiniteType f := by
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_exists_appLE (P := @AlgebraicGeometry.LocallyOfFiniteType)
     (RingHom.finiteType_stableUnderComposition.stableUnderCompositionWithLocalizationAway
       RingHom.finiteType_holdsForLocalizationAway).left]
   intro x
@@ -109,8 +111,8 @@ public instance locallyOfFiniteType_of_unramified (f : X ⟶ S) [Unramified f] :
 
 /-- An unramified morphism of schemes is formally unramified. -/
 public lemma formallyUnramified_of_unramified (f : X ⟶ S) [Unramified f] :
-    FormallyUnramified f := by
-  rw [HasRingHomProperty.iff_exists_appLE (P := @FormallyUnramified)
+    AlgebraicGeometry.FormallyUnramified f := by
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_exists_appLE (P := @AlgebraicGeometry.FormallyUnramified)
     (RingHom.FormallyUnramified.stableUnderComposition.stableUnderCompositionWithLocalizationAway
       RingHom.FormallyUnramified.holdsForLocalizationAway).left]
   intro x
@@ -134,8 +136,8 @@ public theorem quasiFiniteAt_of_unramifiedAt (f : X ⟶ S) {x : X} (h : Unramifi
   refine ⟨⟨⟨V, hV⟩, ⟨U, hU⟩, hxU, e, hft⟩, ?_⟩
   have hcomap : (hV.primeIdealOf ⟨f x, e hxU⟩).asIdeal =
       Ideal.comap (f.appLE V U e).hom (hU.primeIdealOf ⟨x, hxU⟩).asIdeal :=
-    congr($(IsAffineOpen.comap_primeIdealOf_appLE V hV U hU e hxU).asIdeal).symm
-  have hiso := IsAffineOpen.arrowStalkMapIso f V hV U hU e hxU
+    congr($(AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE V hV U hU e hxU).asIdeal).symm
+  have hiso := AlgebraicGeometry.IsAffineOpen.arrowStalkMapIso f V hV U hU e hxU
   have hess : (f.stalkMap x).hom.EssFiniteType :=
     (RingHom.EssFiniteType.respectsIso.arrow_mk_iso_iff hiso).mpr <|
       RingHom.EssFiniteType.holdsForLocalization.localRingHom
@@ -158,8 +160,8 @@ public theorem quasiFiniteAt_of_unramifiedAt (f : X ⟶ S) {x : X} (h : Unramifi
 /-- The fibers of an unramified morphism are locally discrete. -/
 @[stacks 02V5 "fiber-isolation part of the global consequence", ega "IV 17.4.3"]
 public instance locallyQuasiFinite_of_unramified (f : X ⟶ S) [Unramified f] :
-    LocallyQuasiFinite f := by
-  rw [HasRingHomProperty.iff_exists_appLE (P := @LocallyQuasiFinite)
+    AlgebraicGeometry.LocallyQuasiFinite f := by
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_exists_appLE (P := @AlgebraicGeometry.LocallyQuasiFinite)
     (RingHom.QuasiFinite.stableUnderComposition.stableUnderCompositionWithLocalizationAway
       RingHom.QuasiFinite.holdsForLocalizationAway).left]
   intro x
@@ -197,11 +199,11 @@ private lemma forall_appLE_iff_and
     (h : ∀ {R T : Type u} [CommRing R] [CommRing T] (g : R →+* T),
       A g ↔ (B g ∧ g.FormallyUnramified))
     (f : X ⟶ S) :
-    (∀ (U : X.Opens), IsAffineOpen U → ∀ (V : S.Opens), IsAffineOpen V → ∀ (e : U ≤ f ⁻¹ᵁ V),
+    (∀ (U : X.Opens), AlgebraicGeometry.IsAffineOpen U → ∀ (V : S.Opens), AlgebraicGeometry.IsAffineOpen V → ∀ (e : U ≤ f ⁻¹ᵁ V),
       A (f.appLE V U e).hom) ↔
-    ((∀ {V : S.Opens}, IsAffineOpen V → ∀ {U : X.Opens}, IsAffineOpen U → ∀ (e : U ≤ f ⁻¹ᵁ V),
+    ((∀ {V : S.Opens}, AlgebraicGeometry.IsAffineOpen V → ∀ {U : X.Opens}, AlgebraicGeometry.IsAffineOpen U → ∀ (e : U ≤ f ⁻¹ᵁ V),
       B (f.appLE V U e).hom) ∧
-    (∀ {V : S.Opens}, IsAffineOpen V → ∀ {U : X.Opens}, IsAffineOpen U → ∀ (e : U ≤ f ⁻¹ᵁ V),
+    (∀ {V : S.Opens}, AlgebraicGeometry.IsAffineOpen V → ∀ {U : X.Opens}, AlgebraicGeometry.IsAffineOpen U → ∀ (e : U ≤ f ⁻¹ᵁ V),
       (f.appLE V U e).hom.FormallyUnramified)) := by
   refine ⟨fun H => ⟨fun {V} hV {U} hU e => ((h _).mp (H U hU V hV e)).1,
     fun {V} hV {U} hU e => ((h _).mp (H U hU V hV e)).2⟩, ?_⟩
@@ -214,9 +216,9 @@ unramified. -/
   ega "IV 17.4.1.2" "a) formally unramified",
   ega "IV 17.4.2" "a) ⇔ e)", ega "IV 17.4.1" "a) <=> e)"]
 public theorem unramified_iff_locallyOfFiniteType_and_formallyUnramified (f : X ⟶ S) :
-    Unramified f ↔ (LocallyOfFiniteType f ∧ FormallyUnramified f) := by
+    Unramified f ↔ (AlgebraicGeometry.LocallyOfFiniteType f ∧ AlgebraicGeometry.FormallyUnramified f) := by
   refine ((unramified_tfae f).out 1 2).trans ?_
-  rw [locallyOfFiniteType_iff, formallyUnramified_iff]
+  rw [AlgebraicGeometry.locallyOfFiniteType_iff, AlgebraicGeometry.formallyUnramified_iff]
   exact forall_appLE_iff_and algebraUnramified_iff_ringHom f
 
 /-- A morphism of schemes is G-unramified if and only if it is locally of finite presentation and
@@ -226,16 +228,16 @@ formally unramified. -/
   ega "IV 17.4.2" "a) ⇔ e)",
   ega "IV 17.4.1" "a) <=> e)", ega "IV 17.3.1" "unramified (net)"]
 public theorem gUnramified_iff_locallyOfFinitePresentation_and_formallyUnramified (f : X ⟶ S) :
-    GUnramified f ↔ (LocallyOfFinitePresentation f ∧ FormallyUnramified f) := by
+    GUnramified f ↔ (AlgebraicGeometry.LocallyOfFinitePresentation f ∧ AlgebraicGeometry.FormallyUnramified f) := by
   refine ((gUnramified_tfae f).out 1 2).trans ?_
-  rw [locallyOfFinitePresentation_iff, formallyUnramified_iff]
+  rw [AlgebraicGeometry.locallyOfFinitePresentation_iff, AlgebraicGeometry.formallyUnramified_iff]
   exact forall_appLE_iff_and algebraGUnramified_iff_ringHom f
 
 /-- Unramified morphisms of schemes are stable under composition. -/
 @[stacks 02G9 "unramified", ega "IV 17.3.3" "(ii), special case", sga "1 I 3.5" "more general"]
 public instance unramified_isStableUnderComposition :
     MorphismProperty.IsStableUnderComposition (@Unramified.{u}) :=
-  HasRingHomProperty.stableUnderComposition
+  AlgebraicGeometry.HasRingHomProperty.stableUnderComposition
     (RingHom.FormallyUnramified.stableUnderComposition.and
       RingHom.finiteType_stableUnderComposition)
 
@@ -243,7 +245,7 @@ public instance unramified_isStableUnderComposition :
 @[stacks 02G9 "G-unramified", ega "IV 17.3.3" "(ii)", sga "1 I 3.5" "more general"]
 public instance gUnramified_isStableUnderComposition :
     MorphismProperty.IsStableUnderComposition (@GUnramified.{u}) :=
-  HasRingHomProperty.stableUnderComposition
+  AlgebraicGeometry.HasRingHomProperty.stableUnderComposition
     (RingHom.FormallyUnramified.stableUnderComposition.and
       RingHom.finitePresentation_stableUnderComposition)
 
@@ -251,8 +253,8 @@ public instance gUnramified_isStableUnderComposition :
 @[stacks 02GA "unramified", sga "1 I 3.5" "(iii)"]
 public instance unramified_isStableUnderBaseChange :
     MorphismProperty.IsStableUnderBaseChange
-      (fun {X S : Scheme.{u}} (f : X ⟶ S) ↦ Unramified f) :=
-  HasRingHomProperty.isStableUnderBaseChange
+      (fun {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) ↦ Unramified f) :=
+  AlgebraicGeometry.HasRingHomProperty.isStableUnderBaseChange
     (RingHom.FormallyUnramified.isStableUnderBaseChange.and
       RingHom.finiteType_isStableUnderBaseChange)
 
@@ -260,33 +262,33 @@ public instance unramified_isStableUnderBaseChange :
 @[stacks 02GA "G-unramified", sga "1 I 3.5" "(iii)"]
 public instance gUnramified_isStableUnderBaseChange :
     MorphismProperty.IsStableUnderBaseChange
-      (fun {X S : Scheme.{u}} (f : X ⟶ S) ↦ GUnramified f) :=
-  HasRingHomProperty.isStableUnderBaseChange
+      (fun {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) ↦ GUnramified f) :=
+  AlgebraicGeometry.HasRingHomProperty.isStableUnderBaseChange
     (RingHom.FormallyUnramified.isStableUnderBaseChange.and
       RingHom.finitePresentation_isStableUnderBaseChange)
 
 /-- If the composite `X ⟶ Y ⟶ S` is unramified, then `X ⟶ Y` is unramified. -/
 @[stacks 02GG "part (1)", sga "1 I 3.6" "(v)"]
-public theorem unramified_of_comp {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+public theorem unramified_of_comp {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
     [Unramified (f ≫ g)] : Unramified f := by
   apply (unramified_iff_locallyOfFiniteType_and_formallyUnramified f).mpr
   have h := (unramified_iff_locallyOfFiniteType_and_formallyUnramified
     (f ≫ g)).mp (inferInstance : Unramified (f ≫ g))
   let := h.1
   let := h.2
-  exact ⟨locallyOfFiniteType_of_comp f g, FormallyUnramified.of_comp f g⟩
+  exact ⟨AlgebraicGeometry.locallyOfFiniteType_of_comp f g, AlgebraicGeometry.FormallyUnramified.of_comp f g⟩
 
 /-- If the composite `X ⟶ Y ⟶ S` is G-unramified and `Y ⟶ S` is locally of finite type, then
 `X ⟶ Y` is G-unramified. -/
 @[stacks 02GG "part (2): carries the hypothesis that `g` is locally of finite type"]
-public theorem gUnramified_of_comp {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
-    [GUnramified (f ≫ g)] [LocallyOfFiniteType g] : GUnramified f := by
+public theorem gUnramified_of_comp {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+    [GUnramified (f ≫ g)] [AlgebraicGeometry.LocallyOfFiniteType g] : GUnramified f := by
   apply (gUnramified_iff_locallyOfFinitePresentation_and_formallyUnramified f).mpr
   have h := (gUnramified_iff_locallyOfFinitePresentation_and_formallyUnramified
     (f ≫ g)).mp (inferInstance : GUnramified (f ≫ g))
   let := h.1
   let := h.2
-  exact ⟨locallyOfFinitePresentation_of_comp f g, FormallyUnramified.of_comp f g⟩
+  exact ⟨locallyOfFinitePresentation_of_comp f g, AlgebraicGeometry.FormallyUnramified.of_comp f g⟩
 
 /-- The residue field extension at a point of an unramified morphism is finite. -/
 @[stacks 02G8 "finite_separable_residue",
@@ -295,7 +297,7 @@ public theorem gUnramified_of_comp {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶
 public instance finite_residueField_of_unramified (f : X ⟶ S) [Unramified f] (x : X) :
     letI := (f.residueFieldMap x).hom.toAlgebra
     Module.Finite (S.residueField (f x)) (X.residueField x) := by
-  let : FormallyUnramified f := formallyUnramified_of_unramified f
+  let : AlgebraicGeometry.FormallyUnramified f := formallyUnramified_of_unramified f
   algebraize [(f.stalkMap x).hom]
   have : IsLocalHom (algebraMap (S.presheaf.stalk (f x)) (X.presheaf.stalk x)) :=
     inferInstanceAs <| IsLocalHom (f.stalkMap x).hom
@@ -309,7 +311,7 @@ public instance finite_residueField_of_unramified (f : X ⟶ S) [Unramified f] (
       obtain ⟨y, rfl⟩ := IsLocalRing.residue_surjective y
       rfl)
   have : Algebra.EssFiniteType (S.presheaf.stalk (f x)) (X.presheaf.stalk x) :=
-    RingHom.essFiniteType_algebraMap.mpr (LocallyOfFiniteType.stalkMap f x)
+    RingHom.essFiniteType_algebraMap.mpr (AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x)
   have : Algebra.FormallyUnramified (S.presheaf.stalk (f x)) (X.presheaf.stalk x) :=
     RingHom.formallyUnramified_algebraMap.mpr (AlgebraicGeometry.FormallyUnramified.stalkMap f x)
   infer_instance
@@ -321,7 +323,8 @@ public instance finite_residueField_of_unramified (f : X ⟶ S) [Unramified f] (
 public instance isSeparable_residueField_of_unramified (f : X ⟶ S) [Unramified f] (x : X) :
     letI := (f.residueFieldMap x).hom.toAlgebra
     Algebra.IsSeparable (S.residueField (f x)) (X.residueField x) := by
-  let : FormallyUnramified f := formallyUnramified_of_unramified f
+  let : AlgebraicGeometry.FormallyUnramified f := formallyUnramified_of_unramified f
   infer_instance
 
 end AlgebraicGeometry
+end Stacks

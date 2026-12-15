@@ -186,9 +186,10 @@ are not treated.
 * [Stacks Project, Tag 0E8Z](https://stacks.math.columbia.edu/tag/0E8Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
@@ -281,7 +282,7 @@ theorem isIso_prod_map_of_hom {Z U W V : C} (hZ : IsTerminal Z) (hU : IsSubtermi
     {jU : U ⟶ Z} {jW : W ⟶ Z} {iU : V ⟶ U} {iW : V ⟶ W} (hV : IsPullback iU iW jU jW)
     {X : C} (p : X ⟶ U) : IsIso (prod.map iW (𝟙 X) : V ⨯ X ⟶ W ⨯ X) :=
   haveI := isIso_prod_snd_of_hom hU p
-  (hV.prod_map_snd hZ X).isIso_snd_of_isIso
+  ((CategoryTheory.IsPullback.prod_map_snd hV hZ X)).isIso_snd_of_isIso
 
 /-- The graph of a morphism to a subterminal object is an isomorphism: it is a section of the
 second projection, which is itself a monomorphism. -/
@@ -291,6 +292,7 @@ theorem isIso_prod_lift_id_of_hom {U : C} (hU : IsSubterminal U) {X : C} (p : X 
 
 
 namespace GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable (J : GrothendieckTopology C)
 
@@ -320,11 +322,11 @@ noncomputable def mayerVietorisSquareProd {Z U W V : C} (hZ : IsTerminal Z) {jU 
     {jW : W ⟶ Z} [Mono jU] [Mono jW] {iU : V ⟶ U} {iW : V ⟶ W} (hV : IsPullback iU iW jU jW)
     (hcov : Sieve.ofTwoArrows jU jW ∈ J Z) (X : C) : J.MayerVietorisSquare :=
   haveI : Mono (prodSquare iU iW X).f₂₄ :=
-    (isSubterminal_of_mono_isTerminal hZ jU).mono_prod_snd X
+    (CategoryTheory.IsSubterminal.mono_prod_snd (isSubterminal_of_mono_isTerminal hZ jU) X)
   haveI : Mono (prodSquare iU iW X).f₃₄ :=
-    (isSubterminal_of_mono_isTerminal hZ jW).mono_prod_snd X
-  MayerVietorisSquare.mk_of_isPullback (J := J) (prodSquare iU iW X)
-    (hV.prod_map_snd hZ X) (J.ofTwoArrows_prod_snd_mem hZ hcov X)
+    (CategoryTheory.IsSubterminal.mono_prod_snd (isSubterminal_of_mono_isTerminal hZ jW) X)
+  CategoryTheory.GrothendieckTopology.MayerVietorisSquare.mk_of_isPullback (J := J) (prodSquare iU iW X)
+    ((CategoryTheory.IsPullback.prod_map_snd hV hZ X)) ((CategoryTheory.GrothendieckTopology.ofTwoArrows_prod_snd_mem J hZ hcov X))
 
 /-- The underlying square of `CategoryTheory.GrothendieckTopology.mayerVietorisSquareProd` is
 `CategoryTheory.prodSquare`. -/
@@ -332,7 +334,7 @@ noncomputable def mayerVietorisSquareProd {Z U W V : C} (hZ : IsTerminal Z) {jU 
 theorem mayerVietorisSquareProd_toSquare {Z U W V : C} (hZ : IsTerminal Z) {jU : U ⟶ Z}
     {jW : W ⟶ Z} [Mono jU] [Mono jW] {iU : V ⟶ U} {iW : V ⟶ W} (hV : IsPullback iU iW jU jW)
     (hcov : Sieve.ofTwoArrows jU jW ∈ J Z) (X : C) :
-    (J.mayerVietorisSquareProd hZ hV hcov X).toSquare = prodSquare iU iW X :=
+    ((CategoryTheory.GrothendieckTopology.mayerVietorisSquareProd J hZ hV hcov X)).toSquare = prodSquare iU iW X :=
   rfl
 
 /-- **The sections of a sheaf over `X` are the compatible pairs of sections over `U ⨯ X` and over
@@ -345,8 +347,8 @@ noncomputable def mayerVietorisSectionsEquiv {Z U W V : C} (hZ : IsTerminal Z) {
     F.obj (op X) ≃
       Types.PullbackObj (F.map (prod.map iU (𝟙 X)).op) (F.map (prod.map iW (𝟙 X)).op) :=
   Equiv.ofBijective _
-    (((J.mayerVietorisSquareProd hZ hV hcov X).sheafCondition_iff_bijective_toPullbackObj F).1
-      (MayerVietorisSquare.sheafCondition_of_sheaf _ ⟨F, hF⟩))
+    ((((CategoryTheory.GrothendieckTopology.mayerVietorisSquareProd J hZ hV hcov X)).sheafCondition_iff_bijective_toPullbackObj F).1
+      (CategoryTheory.GrothendieckTopology.MayerVietorisSquare.sheafCondition_of_sheaf _ ⟨F, hF⟩))
 
 end GrothendieckTopology
 
@@ -430,7 +432,7 @@ theorem isPullback_prod_fst_snd_of_isTerminal {Z U : C} (hZ : IsTerminal Z) (j :
     IsPullback (prod.fst : (yoneda.obj U : Cᵒᵖ ⥤ Type v) ⨯ F ⟶ yoneda.obj U) prod.snd
       (yoneda.map j) g := by
   have hT : IsTerminal (yoneda.obj Z : Cᵒᵖ ⥤ Type v) := hZ.isTerminalObj yoneda Z
-  have h := hT.isPullback_prod (yoneda.obj U : Cᵒᵖ ⥤ Type v) F
+  have h := (Limits.IsTerminal.isPullback_prod hT (yoneda.obj U : Cᵒᵖ ⥤ Type v) F)
   rwa [hT.hom_ext (hT.from (yoneda.obj U)) (yoneda.map j), hT.hom_ext (hT.from F) g] at h
 
 /-- The Yoneda image of a commuting square commutes. -/
@@ -444,7 +446,7 @@ theorem yoneda_map_comm {V U W Z : C} {iU : V ⟶ U} {iW : V ⟶ W} {jU : U ⟶ 
 representable presheaf of `U`. -/
 noncomputable def prodIsoPullbackOfIsTerminal {Z U : C} (hZ : IsTerminal Z) (j : U ⟶ Z)
     {F : Cᵒᵖ ⥤ Type v} (g : F ⟶ yoneda.obj Z) :
-    (yoneda.obj U : Cᵒᵖ ⥤ Type v) ⨯ F ≅ pullback g (yoneda.map j) :=
+    (yoneda.obj U : Cᵒᵖ ⥤ Type v) ⨯ F ≅ Limits.pullback g (yoneda.map j) :=
   (isPullback_prod_fst_snd_of_isTerminal hZ j g).flip.isoPullback
 
 
@@ -637,6 +639,7 @@ theorem IsPullback.of_toRange {F G H : Cᵒᵖ ⥤ Type v} {f : F ⟶ H} {p : G 
     (by simp) (by simp) (by simp) (by simp)
 
 namespace Limits.Types
+open scoped _root_.CategoryTheory.Limits.Types
 
 /-- If the second leg of an explicit fibre product of types is bijective, then the first
 projection from the fibre product is bijective: the second coordinate of a compatible pair is
@@ -656,3 +659,4 @@ end Limits.Types
 end CategoryTheory
 
 end
+end Stacks

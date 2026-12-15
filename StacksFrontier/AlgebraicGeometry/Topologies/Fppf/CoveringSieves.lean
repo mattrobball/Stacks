@@ -26,21 +26,23 @@ generates a covering sieve.
 * [Stacks Project, Tag 04XD](https://stacks.math.columbia.edu/tag/04XD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- A flat, locally finitely presented, jointly surjective family of morphisms into `U`
 generates a covering sieve of `U` in the big fppf site over `S`. -/
-theorem mem_topology_of_family (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem mem_topology_of_family (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U : BigFppfOver B S hS} {I : Type (u + 1)} (W : I → B.Schemes)
     (m : ∀ i, W i ⟶ U.left)
-    (hflat : ∀ i, Flat (B.inclusion.map (m i)))
-    (hlfp : ∀ i, LocallyOfFinitePresentation (B.inclusion.map (m i)))
+    (hflat : ∀ i, AlgebraicGeometry.Flat (B.inclusion.map (m i)))
+    (hlfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (m i)))
     (hsurj : ∀ x : (B.inclusion.obj U.left), ∃ i, x ∈ Set.range (B.inclusion.map (m i))) :
     Sieve.ofArrows (fun i => (Over.mk (m i ≫ U.hom) : BigFppfOver B S hS))
         (fun i => (Over.homMk (m i) : Over.mk (m i ≫ U.hom) ⟶ U))
@@ -49,16 +51,16 @@ theorem mem_topology_of_family (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Co
   change Sieve.generate (Presieve.ofArrows W m) ∈ B.topology U.left
   refine Precoverage.generate_mem_toGrothendieck ?_
   rw [bigFppfPrecoverage_eq_comap B, Precoverage.mem_comap_iff, Presieve.map_ofArrows]
-  exact (Scheme.ofArrows_mem_precoverage_iff _).mpr ⟨hsurj, fun i ↦ ⟨hflat i, hlfp i⟩⟩
+  exact (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).mpr ⟨hsurj, fun i ↦ ⟨hflat i, hlfp i⟩⟩
 
 /-- A flat, locally finitely presented, jointly surjective family of morphisms into `U` yields a
 covering sieve of `U` in the big fppf site over `S` each of whose arrows factors through a member
 of the family. -/
-theorem exists_mem_topology_of_family (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem exists_mem_topology_of_family (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U : BigFppfOver B S hS} {I : Type (u + 1)} (W : I → B.Schemes)
     (m : ∀ i, W i ⟶ U.left)
-    (hflat : ∀ i, Flat (B.inclusion.map (m i)))
-    (hlfp : ∀ i, LocallyOfFinitePresentation (B.inclusion.map (m i)))
+    (hflat : ∀ i, AlgebraicGeometry.Flat (B.inclusion.map (m i)))
+    (hlfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (m i)))
     (hsurj : ∀ x : (B.inclusion.obj U.left), ∃ i, x ∈ Set.range (B.inclusion.map (m i))) :
     ∃ R ∈ BigFppfOver.topology B S hS U,
       ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
@@ -71,3 +73,4 @@ theorem exists_mem_topology_of_family (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS
 end AlgebraicGeometry
 
 end
+end Stacks

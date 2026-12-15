@@ -32,11 +32,13 @@ All names are in the namespace `AlgebraicGeometry.AffineEmptyChart`.
 The universe of the empty index type is independent of the universe of `Λ`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.AffineEmptyChart
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -48,13 +50,13 @@ public def emptyEval : MvPolynomial PEmpty Λ →+* Λ :=
 
 /-- The morphism `Spec Λ ⟶ Spec Λ[∅]` inverse to the one induced by the constants. -/
 public def specEmptyEval :
-    Spec (CommRingCat.of Λ) ⟶ Spec (CommRingCat.of (MvPolynomial PEmpty Λ)) :=
-  Scheme.Spec.map (CommRingCat.ofHom (emptyEval Λ)).op
+    AlgebraicGeometry.Spec (CommRingCat.of Λ) ⟶ AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial PEmpty Λ)) :=
+  AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (emptyEval Λ)).op
 
 /-- The structural arrow of the affine space with no variables, `Spec Λ[∅] ⟶ Spec Λ`. -/
 public def specEmptyConstants :
-    Spec (CommRingCat.of (MvPolynomial PEmpty Λ)) ⟶ Spec (CommRingCat.of Λ) :=
-  Scheme.Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial PEmpty Λ)) ⟶ AlgebraicGeometry.Spec (CommRingCat.of Λ) :=
+  AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom
     (MvPolynomial.C : Λ →+* MvPolynomial PEmpty Λ)).op
 
 /-- Evaluation of a constant polynomial in no variables gives back the constant. -/
@@ -70,24 +72,24 @@ private theorem C_emptyEval (p : MvPolynomial PEmpty Λ) :
 
 /-- Evaluation followed by the constants is the identity of `Spec Λ`. -/
 public theorem specEmptyEval_comp_specEmptyConstants :
-    specEmptyEval Λ ≫ specEmptyConstants Λ = 𝟙 (Spec (CommRingCat.of Λ)) := by
+    specEmptyEval Λ ≫ specEmptyConstants Λ = 𝟙 (AlgebraicGeometry.Spec (CommRingCat.of Λ)) := by
   have hring : CommRingCat.ofHom (MvPolynomial.C : Λ →+* MvPolynomial PEmpty Λ) ≫
       CommRingCat.ofHom (emptyEval Λ) = 𝟙 _ := by
     ext x
     exact emptyEval_C Λ x
-  rw [specEmptyEval, specEmptyConstants, ← Scheme.Spec.map_comp, ← op_comp, hring, op_id,
-    Scheme.Spec.map_id]
+  rw [specEmptyEval, specEmptyConstants, ← AlgebraicGeometry.Scheme.Spec.map_comp, ← op_comp, hring, op_id,
+    AlgebraicGeometry.Scheme.Spec.map_id]
   rfl
 
 /-- The constants followed by evaluation is the identity of `Spec Λ[∅]`. -/
 public theorem specEmptyConstants_comp_specEmptyEval :
     specEmptyConstants Λ ≫ specEmptyEval Λ =
-      𝟙 (Spec (CommRingCat.of (MvPolynomial PEmpty Λ))) := by
+      𝟙 (AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial PEmpty Λ))) := by
   have hring : CommRingCat.ofHom (emptyEval Λ) ≫
       CommRingCat.ofHom (MvPolynomial.C : Λ →+* MvPolynomial PEmpty Λ) = 𝟙 _ := by
     exact CommRingCat.hom_ext (RingHom.ext (C_emptyEval Λ))
-  rw [specEmptyConstants, specEmptyEval, ← Scheme.Spec.map_comp, ← op_comp, hring, op_id,
-    Scheme.Spec.map_id]
+  rw [specEmptyConstants, specEmptyEval, ← AlgebraicGeometry.Scheme.Spec.map_comp, ← op_comp, hring, op_id,
+    AlgebraicGeometry.Scheme.Spec.map_id]
   rfl
 
 /-- The arrow `Spec Λ[∅] ⟶ Spec Λ` induced by the constants is a monomorphism. -/
@@ -100,9 +102,9 @@ public def emptyToVariables {σ : Type u} : MvPolynomial PEmpty Λ →+* MvPolyn
 
 /-- The induced morphism `Spec Λ[σ] ⟶ Spec Λ[∅]` of affine spaces. -/
 public def specEmptyToVariables {σ : Type u} :
-    Spec (CommRingCat.of (MvPolynomial σ Λ)) ⟶
-      Spec (CommRingCat.of (MvPolynomial PEmpty Λ)) :=
-  Scheme.Spec.map (CommRingCat.ofHom (emptyToVariables (Λ := Λ) (σ := σ))).op
+    AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial σ Λ)) ⟶
+      AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial PEmpty Λ)) :=
+  AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (emptyToVariables (Λ := Λ) (σ := σ))).op
 
 /-- The constants `Λ →+* Λ[∅]` followed by `Λ[∅] →+* Λ[σ]` are the constants of `Λ[σ]`. -/
 public theorem emptyToVariables_comp_constants (σ : Type u) :
@@ -117,11 +119,12 @@ public theorem emptyToVariables_comp_constants (σ : Type u) :
 constants of `Λ[σ]`. -/
 public theorem specEmptyToVariables_comp_specEmptyConstants (σ : Type u) :
     specEmptyToVariables (Λ := Λ) (σ := σ) ≫ specEmptyConstants Λ =
-      Scheme.Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom
         (MvPolynomial.C : Λ →+* MvPolynomial σ Λ)).op := by
-  rw [specEmptyToVariables, specEmptyConstants, ← Scheme.Spec.map_comp, ← op_comp,
+  rw [specEmptyToVariables, specEmptyConstants, ← AlgebraicGeometry.Scheme.Spec.map_comp, ← op_comp,
     emptyToVariables_comp_constants]
 
 end AlgebraicGeometry.AffineEmptyChart
 
 end
+end Stacks

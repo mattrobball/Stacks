@@ -23,14 +23,16 @@ the small étale spelling.
 * [Stacks Project, Tag 0DIM](https://stacks.math.columbia.edu/tag/0DIM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Functor
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Functor _root_.CategoryTheory.Functor
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -69,3 +71,4 @@ end SeparatedDerivedExistenceSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -51,7 +51,7 @@ universe u d
 
 namespace Stacks.Sites
 
-variable {X : RingedSite.{u, u, u}} [HasWeakSheafify X.J CommRingCat.{u}]
+variable {X : AlgebraicGeometry.RingedSite.{u, u, u}} [HasWeakSheafify X.J CommRingCat.{u}]
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
@@ -61,7 +61,7 @@ variable (I : IdealSubsheaf.{u, u, u} X.O) (n : ℕ)
       (adicQuotient.{u, u, u} I n)))
 
 /-- A sheaf of `O/Iⁿ`-modules read as a sheaf of `O`-modules along `O ⟶ O/Iⁿ`. -/
-abbrev restrictScalarsAdicQuotient : RingedSite.Modules.{u, u, u} X :=
+abbrev restrictScalarsAdicQuotient : AlgebraicGeometry.RingedSite.Modules.{u, u, u} X :=
   (_root_.SheafOfModules.restrictScalars.{u} (adicQuotientRingHom.{u} I n)).obj M
 
 /-- **The `n`-th stage of the adic filtration of a sheaf of `O/Iⁿ`-modules is zero.** Every
@@ -83,20 +83,20 @@ which is the form in which the dévissage of
 theorem isZero_idealPowSmul_top_restrictScalars_adicQuotient :
     IsZero ((idealPowSmul.{u, u, u, u} I n
       (⊤ : (restrictScalarsAdicQuotient I n M).Submodule)).toSheafOfModules) :=
-  _root_.SheafOfModules.Submodule.isZero_toSheafOfModules_of_eq_bot
+  SheafOfModules.Submodule.isZero_toSheafOfModules_of_eq_bot
     (idealPowSmul_top_restrictScalars_adicQuotient_eq_bot I n M)
 
 section Derived
 
 variable [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} X)]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
   [∀ N, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj N).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
   (T : Stacks.SheafOfModules.DerivedTensorProduct.{u, u, u, d} X)
-  (K : RingedSite.DerivedModules.{u, u, u, d} X)
+  (K : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} X)
 
 /-- **The dévissage of Stacks 0942 part (2) at a sheaf of `O/Iⁿ`-modules.** If the cohomology of
 `K ⊗^L_O G[0]` in the degree `i` vanishes for every sheaf of `O`-modules `G` whose sections are
@@ -106,7 +106,7 @@ The source's "`F` has a finite filtration whose successive quotients are sheaves
 `O/I`-modules": the filtration is by the powers `Iᵏ F`, and it reaches zero at the stage `n`
 because `Iⁿ` is the kernel ideal of `O ⟶ O/Iⁿ`. -/
 theorem isZero_homologyTensorSingle_restrictScalars_adicQuotient (i : ℤ)
-    (hG : ∀ G : RingedSite.Modules.{u, u, u} X,
+    (hG : ∀ G : AlgebraicGeometry.RingedSite.Modules.{u, u, u} X,
       (∀ (U : X.Cᵒᵖ) (a : (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U),
         a ∈ I.obj U → ∀ g : G.val.obj U, a • g = 0) →
       IsZero (Stacks.SheafOfModules.DerivedTensorProduct.homologyTensorSingle T K i G)) :

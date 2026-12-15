@@ -45,15 +45,17 @@ The two instances are:
 * [Stacks Project, Tag 07B4](https://stacks.math.columbia.edu/tag/07B4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section HomLift
 
@@ -61,9 +63,9 @@ variable {𝒞 : Type v} [Category.{w} 𝒞] (p : 𝒞 ⥤ BigFppfOver B S hS)
 
 /-- An arrow lying over a morphism of schemes in a class `W`, stable under composition and
 containing the étale morphisms, has a morphism of schemes in `W` under it. -/
-theorem toScheme_map_mem_of_isHomLift (W : MorphismProperty Scheme.{u})
+theorem toScheme_map_mem_of_isHomLift (W : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [W.IsStableUnderComposition]
-    (hWo : ∀ ⦃X Y : Scheme.{u}⦄ (g : X ⟶ Y), Etale g → W g) {U V : BigFppfOver B S hS}
+    (hWo : ∀ ⦃X Y : AlgebraicGeometry.Scheme.{u}⦄ (g : X ⟶ Y), AlgebraicGeometry.Etale g → W g) {U V : BigFppfOver B S hS}
     {k : U ⟶ V} {a b : 𝒞} (φ : a ⟶ b) (hφ : p.IsHomLift k φ)
     (hk : W ((BigFppfOver.toScheme B S hS).map k)) :
     W ((BigFppfOver.toScheme B S hS).map (p.map φ)) := by
@@ -73,8 +75,8 @@ theorem toScheme_map_mem_of_isHomLift (W : MorphismProperty Scheme.{u})
 
 /-- If an arrow of `Over T` lies over a morphism of schemes in `W` and its target is over a member
 of `W`, then so is its source. -/
-private theorem toScheme_map_hom_mem_of_isHomLift (W : MorphismProperty Scheme.{u})
-    [W.IsStableUnderComposition] (hWo : ∀ ⦃X Y : Scheme.{u}⦄ (g : X ⟶ Y), Etale g → W g)
+private theorem toScheme_map_hom_mem_of_isHomLift (W : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [W.IsStableUnderComposition] (hWo : ∀ ⦃X Y : AlgebraicGeometry.Scheme.{u}⦄ (g : X ⟶ Y), AlgebraicGeometry.Etale g → W g)
     {T U V : BigFppfOver B S hS} {k : U ⟶ V} {c d : Over T} (φ : c ⟶ d)
     (hφ : (Over.forget T).IsHomLift k φ) (hk : W ((BigFppfOver.toScheme B S hS).map k))
     (hd : W ((BigFppfOver.toScheme B S hS).map d.hom)) :
@@ -91,20 +93,20 @@ variable {B S hS} {𝒳 : AlgebraicStacks.{u, w} B S hS} {y : 𝒳.val.val.obj}
 
 /-- An object of the 2-fibre product over an affine scheme whose two components lie over members
 of `W`. At `W` = flat this is `AlgebraicGeometry.Stack.IsGoodGraphObj`. -/
-def IsGoodGraphObjOf (W : MorphismProperty Scheme.{u}) (d : GraphObj B S hS 𝒳 y y') : Prop :=
-  IsAffine ((BigFppfOver.toScheme B S hS).obj d.base) ∧
+def IsGoodGraphObjOf (W : MorphismProperty AlgebraicGeometry.Scheme.{u}) (d : GraphObj B S hS 𝒳 y y') : Prop :=
+  AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.base) ∧
     W ((BigFppfOver.toScheme B S hS).map d.x.hom) ∧
     W ((BigFppfOver.toScheme B S hS).map d.y.hom)
 
 /-- The sieve on the graph of `f` of the arrows into good objects of the 2-fibre product. -/
-def goodGraphSieve (W : MorphismProperty Scheme.{u}) (f : y ⟶ y'.obj) :
+def goodGraphSieve (W : MorphismProperty AlgebraicGeometry.Scheme.{u}) (f : y ⟶ y'.obj) :
     Sieve (graphPoint B S hS f) where
   arrows {ζ} _ := ∃ ω : GraphObj B S hS 𝒳 y y', IsGoodGraphObjOf W ω ∧ Nonempty (ζ ⟶ ω)
   downward_closed := fun {_ _} _ ⟨ω, hω, ⟨t⟩⟩ g => ⟨ω, hω, ⟨g ≫ t⟩⟩
 
 /-- The condition on the 2-fibre product `Y' ×_{y', 𝒳} (Sch/Y)`: the distinguished object of every
 smooth atlas has both components over members of `W`. -/
-def AtlasComponentsMem (W : MorphismProperty Scheme.{u}) (y : 𝒳.val.val.obj)
+def AtlasComponentsMem (W : MorphismProperty AlgebraicGeometry.Scheme.{u}) (y : 𝒳.val.val.obj)
     (y' : FlatFppf B S hS 𝒳) : Prop :=
   ∀ (U₀ : BigFppfOver B S hS)
     (a₀ : schemeStack.{u, w} B S hS U₀ ⟶ (ambientSquare B S hS (chart B S hS 𝒳 y) y').pt),
@@ -114,8 +116,8 @@ def AtlasComponentsMem (W : MorphismProperty Scheme.{u}) (y : 𝒳.val.val.obj)
 
 /-- **The graph of `f` is covered, for the étale topology, by arrows into good objects of the
 2-fibre product.** -/
-theorem goodGraphSieve_mem (W : MorphismProperty Scheme.{u}) [W.IsStableUnderComposition]
-    (hWo : ∀ ⦃X Y : Scheme.{u}⦄ (g : X ⟶ Y), Etale g → W g)
+theorem goodGraphSieve_mem (W : MorphismProperty AlgebraicGeometry.Scheme.{u}) [W.IsStableUnderComposition]
+    (hWo : ∀ ⦃X Y : AlgebraicGeometry.Scheme.{u}⦄ (g : X ⟶ Y), AlgebraicGeometry.Etale g → W g)
     (hatlas : AtlasComponentsMem W y y') (f : y ⟶ y'.obj) :
     goodGraphSieve W f ∈ BigFppfOver.associatedTopology B S hS
       (ambientSquare B S hS (chart B S hS 𝒳 y) y').pt.val.val.p .etale (graphPoint B S hS f) := by
@@ -149,10 +151,10 @@ variable {B S hS} {𝒳 : AlgebraicStacks.{u, w} B S hS}
 arrow `f : y ⟶ y'` of `𝒳`, the arrows `q : v ⟶ y` for which there are an object `w` over an affine
 scheme, arrows `a : w ⟶ y` and `b : w ⟶ y'` over members of `W`, and `c : v ⟶ w` with `c ≫ a = q`
 and `c ≫ b = q ≫ f`. At `W` = flat this is `AlgebraicGeometry.Stack.factorizationSieve`. -/
-def factorizationSieveOf (W : MorphismProperty Scheme.{u}) {y y' : 𝒳.val.val.obj} (f : y ⟶ y') :
+def factorizationSieveOf (W : MorphismProperty AlgebraicGeometry.Scheme.{u}) {y y' : 𝒳.val.val.obj} (f : y ⟶ y') :
     Sieve y where
   arrows {v} q := ∃ (w : 𝒳.val.val.obj) (c : v ⟶ w) (a : w ⟶ y) (b : w ⟶ y'),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj w)) ∧
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj w)) ∧
     W ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map a)) ∧
     W ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map b)) ∧
     c ≫ a = q ∧ c ≫ b = q ≫ f
@@ -163,8 +165,8 @@ def factorizationSieveOf (W : MorphismProperty Scheme.{u}) {y y' : 𝒳.val.val.
 
 /-- **An arrow factors étale locally through pairs of arrows over members of `W`**, given the
 condition `AlgebraicGeometry.Stack.AtlasComponentsMem` on the 2-fibre product. -/
-theorem factorizationSieveOf_mem (W : MorphismProperty Scheme.{u}) [W.IsStableUnderComposition]
-    (hWo : ∀ ⦃X Y : Scheme.{u}⦄ (g : X ⟶ Y), Etale g → W g)
+theorem factorizationSieveOf_mem (W : MorphismProperty AlgebraicGeometry.Scheme.{u}) [W.IsStableUnderComposition]
+    (hWo : ∀ ⦃X Y : AlgebraicGeometry.Scheme.{u}⦄ (g : X ⟶ Y), AlgebraicGeometry.Etale g → W g)
     {y : 𝒳.val.val.obj} {y' : FlatFppf B S hS 𝒳} (hatlas : AtlasComponentsMem W y y')
     (f : y ⟶ y'.obj) :
     factorizationSieveOf W f ∈ BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .etale y := by
@@ -212,7 +214,7 @@ projections of `Y' ×_{y', 𝒳} (Sch/Y)` are smooth (**Stacks 075W**), so the d
 of a smooth atlas, a smooth object of the 2-fibre product, has smooth components. -/
 theorem LisseEtale.atlasComponentsMem {y : 𝒳.val.val.obj} {y' : FlatFppf B S hS 𝒳}
     (hy : smoothObject.{u, w} B S hS 𝒳 y) (hy' : smoothObject.{u, w} B S hS 𝒳 y'.obj) :
-    AtlasComponentsMem @Smooth y y' := by
+    AtlasComponentsMem @AlgebraicGeometry.Smooth y y' := by
   intro U₀ a₀ hsm
   let P := ambientSquare B S hS (chart B S hS 𝒳 y) y'
   have hfst : AlgebraicStacks.IsSmooth B S hS P.fst :=
@@ -223,7 +225,7 @@ theorem LisseEtale.atlasComponentsMem {y : 𝒳.val.val.obj} {y' : FlatFppf B S 
   have hsnd : AlgebraicStacks.IsSmooth B S hS P.snd :=
     AlgebraicStacks.isSmooth_baseChange B S hS (ambientSliceMorphism B S hS y')
       (chart B S hS 𝒳 y) P.swap
-      (Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS
           (ambientSliceMorphism B S hS y') (chart B S hS 𝒳 y)))
       (hasPropertyOnSomeSmoothDiagram_of_twoIso B S hS _
@@ -240,16 +242,16 @@ theorem LisseEtale.atlasComponentsMem {y : 𝒳.val.val.obj} {y' : FlatFppf B S 
 theorem LisseEtale.factorizationSieveOf_mem {y : 𝒳.val.val.obj} {y' : FlatFppf B S hS 𝒳}
     (hy : smoothObject.{u, w} B S hS 𝒳 y) (hy' : smoothObject.{u, w} B S hS 𝒳 y'.obj)
     (f : y ⟶ y'.obj) :
-    factorizationSieveOf @Smooth f ∈
+    factorizationSieveOf @AlgebraicGeometry.Smooth f ∈
       BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .etale y :=
-  AlgebraicGeometry.Stack.factorizationSieveOf_mem @Smooth (fun _ _ _ _ => inferInstance)
+  AlgebraicGeometry.Stack.factorizationSieveOf_mem @AlgebraicGeometry.Smooth (fun _ _ _ _ => inferInstance)
     (LisseEtale.atlasComponentsMem hy hy') f
 
 /-- **The atlas condition for flat objects.** If `y` and `y'` are flat objects, the two
 projections of `Y' ×_{y', 𝒳} (Sch/Y)` are flat, so the distinguished object of a smooth atlas, a
 flat object of the 2-fibre product, has flat components. -/
 theorem FlatFppf.atlasComponentsMem {y : 𝒳.val.val.obj} {y' : FlatFppf B S hS 𝒳}
-    (hy : flatObject B S hS 𝒳.val y) : AtlasComponentsMem @Flat y y' := by
+    (hy : flatObject B S hS 𝒳.val y) : AtlasComponentsMem @AlgebraicGeometry.Flat y y' := by
   intro U₀ a₀ hsm
   let P := ambientSquare B S hS (chart B S hS 𝒳 y) y'
   have hfst : AlgebraicStacks.IsFlat B S hS P.fst :=
@@ -271,9 +273,9 @@ flat arrows.** This refines `AlgebraicGeometry.Stack.factorizationSieve_mem` fro
 étale topology. -/
 theorem FlatFppf.factorizationSieveOf_mem {y : 𝒳.val.val.obj} {y' : FlatFppf B S hS 𝒳}
     (hy : flatObject B S hS 𝒳.val y) (f : y ⟶ y'.obj) :
-    factorizationSieveOf @Flat f ∈
+    factorizationSieveOf @AlgebraicGeometry.Flat f ∈
       BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .etale y :=
-  AlgebraicGeometry.Stack.factorizationSieveOf_mem @Flat (fun _ _ _ _ => inferInstance)
+  AlgebraicGeometry.Stack.factorizationSieveOf_mem @AlgebraicGeometry.Flat (fun _ _ _ _ => inferInstance)
     (FlatFppf.atlasComponentsMem hy) f
 
 end Instances
@@ -281,3 +283,4 @@ end Instances
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -54,11 +54,13 @@ ringed topos by `AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat`
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe v u w
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-- Sheaves of abelian groups on the site of a ringed topos in one universe admit
 sheafification. -/
@@ -75,6 +77,7 @@ theorem wEqualsLocallyBijective_addCommGrpCat (X : RingedSite.{u, u, u}) :
 end AlgebraicGeometry.RingedSite
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 open Stacks.Sheaves.RingedToposModules
 
@@ -84,8 +87,8 @@ variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   (f : Stacks.Sheaves.RingedToposModules.RingedToposHom X Y)
-  (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))
-  (B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O))
+  (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
+  (B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O))
   (φ : B ⟶ toposPushforwardAlgebra (toposDirectImageModules f) A) (hφ : φ.IsUnital)
 
 /-- The direct image on homotopy categories followed by the localization `K(B) ⥤ D(B, d)`: the
@@ -127,3 +130,4 @@ theorem isIso_derivedToposPushforwardUnit_app {I : DifferentialGradedModule.{u, 
     (toposPushforwardToDerived f A B φ hφ) hI
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

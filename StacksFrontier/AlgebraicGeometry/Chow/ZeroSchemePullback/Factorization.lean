@@ -105,7 +105,7 @@ public theorem pullbackGlobalSections_unit_appTop {X Y : Scheme.{u}}
     [(SheafOfModules.pushforward f.toRingCatSheafHom).IsRightAdjoint]
     [(TopologicalSpace.Opens.map f.base).Final] :
     ((SheafOfModules.pullbackObjUnitToUnit f.toRingCatSheafHom).val.app (Opposite.op ⊤))
-        (pullbackGlobalSections f (SheafOfModules.unit Y.ringCatSheaf) s) =
+        (AlgebraicGeometry.pullbackGlobalSections f (SheafOfModules.unit Y.ringCatSheaf) s) =
       f.app (⊤ : Y.Opens) s := by
   let adj := SheafOfModules.pullbackPushforwardAdjunction f.toRingCatSheafHom
   let η := SheafOfModules.pullbackObjUnitToUnit f.toRingCatSheafHom
@@ -127,12 +127,12 @@ public theorem pullbackGlobalSections_unit_appTop {X Y : Scheme.{u}}
         ((((adj.unit.app (SheafOfModules.unit Y.ringCatSheaf)).val.app
           (Opposite.op ⊤)).hom) s)) = f.app (⊤ : Y.Opens) s at h'
   have hbridge : (η.val.app (Opposite.op ⊤))
-        (pullbackGlobalSections f (SheafOfModules.unit Y.ringCatSheaf) s) =
+        (AlgebraicGeometry.pullbackGlobalSections f (SheafOfModules.unit Y.ringCatSheaf) s) =
       (η.val.app (Opposite.op ⊤))
         (((adj.unit.app (SheafOfModules.unit Y.ringCatSheaf)).val.app (Opposite.op ⊤)) s) :=
     congrArg (fun z => (η.val.app (Opposite.op ⊤)) z)
       (ConcreteCategory.congr_hom
-        (pullbackGlobalSections_eq_unit f (SheafOfModules.unit Y.ringCatSheaf)) s)
+        (AlgebraicGeometry.pullbackGlobalSections_eq_unit f (SheafOfModules.unit Y.ringCatSheaf)) s)
   refine hbridge.trans ?_
   convert h' using 1
   simp [adj, η, ModuleCat.Hom.hom, ConcreteCategory.hom]
@@ -147,21 +147,21 @@ public theorem pullbackGlobalSections_frame_appTop {X Y : Scheme.{u}}
     ((SheafOfModules.pullbackObjUnitToUnit f.toRingCatSheafHom).val.app
           (Opposite.op (f ⁻¹ᵁ (⊤ : Y.Opens))))
         (((Scheme.Modules.pullback f).map e.hom).app (f ⁻¹ᵁ (⊤ : Y.Opens))
-          (pullbackGlobalSections f M s)) =
+          (AlgebraicGeometry.pullbackGlobalSections f M s)) =
       f.app (⊤ : Y.Opens) (e.hom.app ⊤ s) := by
   have hu' : ((SheafOfModules.pullbackObjUnitToUnit f.toRingCatSheafHom).val.app
         (Opposite.op (f ⁻¹ᵁ (⊤ : Y.Opens))))
-        (pullbackGlobalSections f (SheafOfModules.unit Y.ringCatSheaf) (e.hom.app ⊤ s)) =
+        (AlgebraicGeometry.pullbackGlobalSections f (SheafOfModules.unit Y.ringCatSheaf) (e.hom.app ⊤ s)) =
       f.app (⊤ : Y.Opens) (e.hom.app ⊤ s) :=
     pullbackGlobalSections_unit_appTop f (e.hom.app ⊤ s)
-  have hA : pullbackGlobalSections f M s =
+  have hA : AlgebraicGeometry.pullbackGlobalSections f M s =
       ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M).app ⊤ s :=
-    ConcreteCategory.congr_hom (pullbackGlobalSections_eq_unit f M) s
+    ConcreteCategory.congr_hom (AlgebraicGeometry.pullbackGlobalSections_eq_unit f M) s
   have hB : ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
           (SheafOfModules.unit Y.ringCatSheaf)).app ⊤ (e.hom.app ⊤ s) =
-      pullbackGlobalSections f (SheafOfModules.unit Y.ringCatSheaf) (e.hom.app ⊤ s) :=
+      AlgebraicGeometry.pullbackGlobalSections f (SheafOfModules.unit Y.ringCatSheaf) (e.hom.app ⊤ s) :=
     (ConcreteCategory.congr_hom
-      (pullbackGlobalSections_eq_unit f (SheafOfModules.unit Y.ringCatSheaf)) _).symm
+      (AlgebraicGeometry.pullbackGlobalSections_eq_unit f (SheafOfModules.unit Y.ringCatSheaf)) _).symm
   refine Eq.trans (congrArg (fun z =>
     ((SheafOfModules.pullbackObjUnitToUnit f.toRingCatSheafHom).val.app
         (Opposite.op (f ⁻¹ᵁ (⊤ : Y.Opens))))
@@ -184,7 +184,7 @@ private theorem pullbackGlobalSections_eq_zero_iff_frame_appTop
     [(SheafOfModules.pushforward f.toRingCatSheafHom).IsRightAdjoint]
     [(TopologicalSpace.Opens.map f.base).Final]
     [IsIso (SheafOfModules.pullbackObjUnitToUnit f.toRingCatSheafHom)] :
-    pullbackGlobalSections f M s = 0 ↔ f.app (⊤ : Y.Opens) (e.hom.app ⊤ s) = 0 := by
+    AlgebraicGeometry.pullbackGlobalSections f M s = 0 ↔ f.app (⊤ : Y.Opens) (e.hom.app ⊤ s) = 0 := by
   have h := pullbackGlobalSections_frame_appTop f M e s
   have : IsIso e.hom := e.isIso_hom
   have : IsIso ((Scheme.Modules.pullback f).map e.hom) :=
@@ -207,19 +207,19 @@ read through the comparison of the restriction functor with the pullback functor
 private theorem pullbackGlobalSections_open
     {X Y : Scheme.{u}} (i : Y ⟶ X) [IsOpenImmersion i] (L : X.Modules) (s : Γ(L, ⊤)) :
     ((Scheme.Modules.restrictFunctorIsoPullback i).hom.app L).app ⊤
-        ((L.presheaf.map (homOfLE le_top).op) s) = pullbackGlobalSections i L s := by
+        ((L.presheaf.map (homOfLE le_top).op) s) = AlgebraicGeometry.pullbackGlobalSections i L s := by
   have h := CategoryTheory.Adjunction.unit_leftAdjointUniq_hom_app
     (Scheme.Modules.restrictAdjunction i) (Scheme.Modules.pullbackPushforwardAdjunction i) L
   have h' := congrArg (fun ψ => (Scheme.Modules.Hom.app ψ ⊤) s) h
   simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.pushforward_map_app,
     Scheme.Modules.restrictAdjunction_unit_app_app] at h'
-  exact h'.trans (ConcreteCategory.congr_hom (pullbackGlobalSections_eq_unit i L) s).symm
+  exact h'.trans (ConcreteCategory.congr_hom (AlgebraicGeometry.pullbackGlobalSections_eq_unit i L) s).symm
 
 /-- Along an open immersion, the pulled-back section vanishes exactly when the original section
 restricts to zero on the image. -/
 private theorem pullbackGlobalSections_open_eq_zero_iff
     {X Y : Scheme.{u}} (i : Y ⟶ X) [IsOpenImmersion i] (L : X.Modules) (s : Γ(L, ⊤)) :
-    pullbackGlobalSections i L s = 0 ↔
+    AlgebraicGeometry.pullbackGlobalSections i L s = 0 ↔
       L.presheaf.map (homOfLE (show i ''ᵁ ⊤ ≤ ⊤ from le_top)).op s = 0 := by
   rw [← pullbackGlobalSections_open]
   exact hom_app_eq_zero_iff ((Scheme.Modules.restrictFunctorIsoPullback i).hom.app L) ⊤ _
@@ -228,22 +228,22 @@ private theorem pullbackGlobalSections_open_eq_zero_iff
 section. -/
 private theorem pullbackGlobalSections_comp_eq_zero_iff
     {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (L : Z.Modules) (s : Γ(L, ⊤)) :
-    pullbackGlobalSections (f ≫ g) L s = 0 ↔
-      pullbackGlobalSections f ((Scheme.Modules.pullback g).obj L)
-        (pullbackGlobalSections g L s) = 0 := by
+    AlgebraicGeometry.pullbackGlobalSections (f ≫ g) L s = 0 ↔
+      AlgebraicGeometry.pullbackGlobalSections f ((Scheme.Modules.pullback g).obj L)
+        (AlgebraicGeometry.pullbackGlobalSections g L s) = 0 := by
   rw [← AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_comp]
   exact hom_app_eq_zero_iff ((Scheme.Modules.pullbackComp f g).hom.app L) ⊤ _
 
 /-- Vanishing of a pulled-back section is invariant under an isomorphism of the module. -/
 private theorem pullbackGlobalSections_hom_eq_zero_iff
     {X Y : Scheme.{u}} (f : X ⟶ Y) {M N : Y.Modules} (φ : M ⟶ N) [IsIso φ] (s : Γ(M, ⊤)) :
-    pullbackGlobalSections f N (φ.app ⊤ s) = 0 ↔ pullbackGlobalSections f M s = 0 := by
-  have h' : ((Scheme.Modules.pullback f).map φ).app ⊤ (pullbackGlobalSections f M s) =
-      pullbackGlobalSections f N (φ.app ⊤ s) :=
+    AlgebraicGeometry.pullbackGlobalSections f N (φ.app ⊤ s) = 0 ↔ AlgebraicGeometry.pullbackGlobalSections f M s = 0 := by
+  have h' : ((Scheme.Modules.pullback f).map φ).app ⊤ (AlgebraicGeometry.pullbackGlobalSections f M s) =
+      AlgebraicGeometry.pullbackGlobalSections f N (φ.app ⊤ s) :=
     (congrArg (fun z => ((Scheme.Modules.pullback f).map φ).app ⊤ z)
-        (ConcreteCategory.congr_hom (pullbackGlobalSections_eq_unit f M) s)).trans
+        (ConcreteCategory.congr_hom (AlgebraicGeometry.pullbackGlobalSections_eq_unit f M) s)).trans
       ((pullbackGlobalSections_naturality f φ s).trans
-        (ConcreteCategory.congr_hom (pullbackGlobalSections_eq_unit f N) _).symm)
+        (ConcreteCategory.congr_hom (AlgebraicGeometry.pullbackGlobalSections_eq_unit f N) _).symm)
   rw [← h']
   exact hom_app_eq_zero_iff ((Scheme.Modules.pullback f).map φ) ⊤ _
 
@@ -283,7 +283,7 @@ private theorem pullbackGlobalSections_local_frame_iff
     (e : L.restrict U.ι ≅ SheafOfModules.unit U.toScheme.ringCatSheaf) :
     ((Scheme.Modules.pullback f).obj L).presheaf.map
         (homOfLE (show (f ⁻¹ᵁ U).ι ''ᵁ ⊤ ≤ ⊤ from le_top)).op
-        (pullbackGlobalSections f L s) = 0 ↔
+        (AlgebraicGeometry.pullbackGlobalSections f L s) = 0 ↔
       f.app (U.ι ''ᵁ ⊤) (restrictedFrameSections X L U e
         (L.presheaf.map (homOfLE le_top).op s)) = 0 := by
   let g := f ∣_ U
@@ -326,7 +326,7 @@ private theorem pullbackGlobalSections_local_ideal_iff
     (e : L.restrict U.val.ι ≅ SheafOfModules.unit U.val.toScheme.ringCatSheaf) :
     ((Scheme.Modules.pullback f).obj L).presheaf.map
         (homOfLE (show f ⁻¹ᵁ U.val ≤ ⊤ from le_top)).op
-        (pullbackGlobalSections f L s) = 0 ↔
+        (AlgebraicGeometry.pullbackGlobalSections f L s) = 0 ↔
       (_root_.Stacks.Divisors.zeroScheme X L s).ideal U ≤ RingHom.ker (f.app U.val).hom := by
   let W : X.affineOpens := ⟨U.val.ι ''ᵁ ⊤, by rw [Scheme.Opens.ι_image_top]; exact U.property⟩
   have hW : W = U := Subtype.ext (by simp [W])
@@ -341,7 +341,7 @@ private theorem pullbackGlobalSections_local_ideal_iff
     simp only [Set.singleton_subset_iff, SetLike.mem_coe, RingHom.mem_ker]
   rw [← hspan, hW] at h
   exact (restriction_eq_zero_congr ((Scheme.Modules.pullback f).obj L)
-    (Scheme.Opens.ι_image_top (f ⁻¹ᵁ U.val)).symm (pullbackGlobalSections f L s)).trans h
+    (Scheme.Opens.ι_image_top (f ⁻¹ᵁ U.val)).symm (AlgebraicGeometry.pullbackGlobalSections f L s)).trans h
 
 /-- An ideal sheaf is contained in the kernel of a morphism as soon as that holds locally on the
 source: the sections of the structure sheaf of the source glue. -/
@@ -379,11 +379,11 @@ theorem pullbackSection_eq_zero_iff_factorsThrough_zeroScheme
     (X : Scheme.{u}) (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : Γ(L, ⊤)) {Y : Scheme.{u}} (f : Y ⟶ X) :
-    pullbackGlobalSections f L s = 0 ↔
+    AlgebraicGeometry.pullbackGlobalSections f L s = 0 ↔
       ∃ g : Y ⟶ (_root_.Stacks.Divisors.zeroScheme X L s).subscheme,
         g ≫ (_root_.Stacks.Divisors.zeroScheme X L s).subschemeι = f := by
   classical
-  rw [_root_.AlgebraicGeometry.factorsThrough_ideal_iff_ideal_le_ker]
+  rw [AlgebraicGeometry.factorsThrough_ideal_iff_ideal_le_ker]
   constructor
   · intro hs
     apply ideal_le_ker_of_locally f (_root_.Stacks.Divisors.zeroScheme X L s)

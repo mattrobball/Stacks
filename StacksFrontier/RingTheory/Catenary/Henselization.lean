@@ -9,6 +9,7 @@ public import StacksFrontier.RingTheory.Catenary.Formal
 public import StacksFrontier.RingTheory.Henselian.Henselization.Existence
 public import StacksFrontier.RingTheory.Henselian.StrictHenselization.Existence
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -55,7 +56,7 @@ algebra over the target being shrunk into the source's universe.
 
 universe u v
 
-open IsLocalRing CategoryTheory CategoryTheory.Limits
+open _root_.IsLocalRing _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace StacksDraft.Catenary
 
@@ -147,7 +148,7 @@ there is exactly one local `R`-algebra map from a henselization of `R` to a hens
 private theorem existsUnique_henselization_map
     (R : Type u) (S : Type v) (T : Type*)
     [CommRing R] [IsLocalRing R] [CommRing S] [IsLocalRing S] [Algebra R S]
-    [IsHenselization R (ResidueField R) S]
+    [Stacks.IsLocalRing.IsHenselization R (ResidueField R) S]
     [CommRing T] [HenselianLocalRing T] [Algebra R T] [IsLocalHom (algebraMap R T)] :
     ∃! f : S →ₐ[R] T, IsLocalHom f := by
   let R' := ULift.{v} R
@@ -159,7 +160,7 @@ private theorem existsUnique_henselization_map
   let : IsLocalHom eS.symm.toRingHom := isLocalHom_of_leftInverse eS eS.right_inv
   let : IsLocalRing R' := eR.symm.isLocalRing
   let : IsLocalRing S' := eS.symm.isLocalRing
-  let : IsLocalHom (algebraMap R S) := IsHenselization.isLocalHom (L := ResidueField R)
+  let : IsLocalHom (algebraMap R S) := Stacks.IsLocalRing.IsHenselization.isLocalHom (L := ResidueField R)
   let : IsLocalHom (algebraMap R S') :=
     show IsLocalHom (eS.symm.toRingHom.comp (algebraMap R S)) from RingHom.isLocalHom_comp _ _
   let : Algebra R' S' := Algebra.compHom S' eR.toRingHom
@@ -170,9 +171,9 @@ private theorem existsUnique_henselization_map
     show IsLocalHom ((algebraMap R T).comp eR.toRingHom) from RingHom.isLocalHom_comp _ _
   have hind : (CommAlgCat.etale R').ind.{max u v} (CommAlgCat.of R' S') :=
     ind_etale_restrictScalars eR (CommAlgCat.of R S')
-      (IsHenselization.ind_etale (R := R) (L := ResidueField R) (Rh := S))
+      (Stacks.IsLocalRing.IsHenselization.ind_etale (R := R) (L := ResidueField R) (Rh := S))
   have hres := residueFieldMap_surjective_of_equiv eR eS (fun _ => rfl)
-    (IsHenselization.residueField_map_bijective (R := R) (Rh := S)).2
+    (Stacks.IsLocalRing.IsHenselization.residueField_map_bijective (R := R) (Rh := S)).2
   have hind' := (CommAlgCat.etale R').ind.prop_of_iso
     (CommAlgCat.isoMk (ULift.algEquiv (R := R') (A := S')).symm) hind
   let f : S' →ₐ[R'] T :=
@@ -203,13 +204,13 @@ private theorem existsUnique_henselization_map
 universes. -/
 private theorem nonempty_henselization_algEquiv
     (A R S : Type*) [CommRing A] [IsLocalRing A]
-    [CommRing R] [IsLocalRing R] [Algebra A R] [IsHenselization A (ResidueField A) R]
-    [CommRing S] [IsLocalRing S] [Algebra A S] [IsHenselization A (ResidueField A) S] :
+    [CommRing R] [IsLocalRing R] [Algebra A R] [Stacks.IsLocalRing.IsHenselization A (ResidueField A) R]
+    [CommRing S] [IsLocalRing S] [Algebra A S] [Stacks.IsLocalRing.IsHenselization A (ResidueField A) S] :
     Nonempty (R ≃ₐ[A] S) := by
-  let : HenselianLocalRing R := IsHenselization.henselian (R := A) (L := ResidueField A)
-  let : HenselianLocalRing S := IsHenselization.henselian (R := A) (L := ResidueField A)
-  let : IsLocalHom (algebraMap A R) := IsHenselization.isLocalHom (L := ResidueField A)
-  let : IsLocalHom (algebraMap A S) := IsHenselization.isLocalHom (L := ResidueField A)
+  let : HenselianLocalRing R := Stacks.IsLocalRing.IsHenselization.henselian (R := A) (L := ResidueField A)
+  let : HenselianLocalRing S := Stacks.IsLocalRing.IsHenselization.henselian (R := A) (L := ResidueField A)
+  let : IsLocalHom (algebraMap A R) := Stacks.IsLocalRing.IsHenselization.isLocalHom (L := ResidueField A)
+  let : IsLocalHom (algebraMap A S) := Stacks.IsLocalRing.IsHenselization.isLocalHom (L := ResidueField A)
   obtain ⟨f, hf, -⟩ := existsUnique_henselization_map A R S
   obtain ⟨g, hg, -⟩ := existsUnique_henselization_map A S R
   have hR := existsUnique_henselization_map A R R
@@ -264,12 +265,12 @@ not the completion of `R`. -/
 theorem ringKrullDim_eq_ringKrullDim_of_isHenselization
     (A Ah : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     [CommRing Ah] [IsLocalRing Ah] [Algebra A Ah]
-    [IsHenselization A (ResidueField A) Ah] :
+    [Stacks.IsLocalRing.IsHenselization A (ResidueField A) Ah] :
     ringKrullDim A = ringKrullDim Ah := by
   have : IsNoetherianRing Ah := isNoetherianRing_of_isHenselization A Ah
   obtain ⟨e, -⟩ := exists_ringEquiv_adicCompletion_of_isHenselization A Ah
-  rw [_root_.ringKrullDim_adicCompletion_maximalIdeal (A := A),
-    _root_.ringKrullDim_adicCompletion_maximalIdeal (A := Ah)]
+  rw [ringKrullDim_adicCompletion_maximalIdeal (A := A),
+    ringKrullDim_adicCompletion_maximalIdeal (A := Ah)]
   exact ringKrullDim_eq_of_ringEquiv e
 
 /-! ### Universal catenarity from geometrically normal formal fibres -/
@@ -293,39 +294,39 @@ private theorem equidimensional_quotient_of_radical_isPrime {R : Type*} [CommRin
 residue field the separable closure of that of `R`. -/
 private theorem exists_isHenselization_separableClosure (R Rh : Type u) [CommRing R]
     [IsLocalRing R] [CommRing Rh] [IsLocalRing Rh] [Algebra R Rh]
-    [IsHenselization R (ResidueField R) Rh] :
+    [Stacks.IsLocalRing.IsHenselization R (ResidueField R) Rh] :
     ∃ (S : Type u) (_ : CommRing S) (_ : IsLocalRing S) (_ : Algebra R S) (_ : Algebra Rh S)
       (_ : IsScalarTower R Rh S) (_ : IsLocalHom (algebraMap Rh S)),
-      IsHenselization R (SeparableClosure (ResidueField R)) S := by
-  have : IsLocalHom (algebraMap R Rh) := IsHenselization.isLocalHom (L := ResidueField R)
+      Stacks.IsLocalRing.IsHenselization R (SeparableClosure (ResidueField R)) S := by
+  have : IsLocalHom (algebraMap R Rh) := Stacks.IsLocalRing.IsHenselization.isLocalHom (L := ResidueField R)
   obtain ⟨S, h1, h2, h3, h4, h5, h6, hH, -, hInd, -, e⟩ :=
     IsLocalRing.exists_strictHenselization R Rh
-    (IsHenselization.ind_etale_of_universe_le (R := R) (L := ResidueField R) (Rh := Rh))
-    (IsHenselization.residueField_map_bijective (R := R) (Rh := Rh)).2
+    (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le (R := R) (L := ResidueField R) (Rh := Rh))
+    (Stacks.IsLocalRing.IsHenselization.residueField_map_bijective (R := R) (Rh := Rh)).2
     (SeparableClosure (ResidueField R))
   let : CommRing S := h1
   let : IsLocalRing S := h2
   let : Algebra R S := h3
-  exact ⟨S, h1, h2, h3, h4, h5, h6, IsHenselization.of_ind_etale hH hInd e⟩
+  exact ⟨S, h1, h2, h3, h4, h5, h6, Stacks.IsLocalRing.IsHenselization.of_ind_etale hH hInd e⟩
 
 /-- The case of Stacks 0C2F in which the henselization lives in the universe of the base ring. -/
 private theorem isUniversallyCatenary_henselization_and_of_isUnibranch_sameUniverse
     (A Ah : Type u)
     [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     [CommRing Ah] [IsLocalRing Ah] [Algebra A Ah]
-    [IsHenselization A (ResidueField A) Ah]
+    [Stacks.IsLocalRing.IsHenselization A (ResidueField A) Ah]
     (hformal : ∀ q : PrimeSpectrum A,
       Algebra.IsGeometricallyNormal q.asIdeal.ResidueField
         (q.asIdeal.Fiber (AdicCompletion (maximalIdeal A) A))) :
     Ring.IsUniversallyCatenary Ah ∧ (IsUnibranch A → Ring.IsUniversallyCatenary A) := by
-  have : IsLocalHom (algebraMap A Ah) := IsHenselization.isLocalHom (L := ResidueField A)
+  have : IsLocalHom (algebraMap A Ah) := Stacks.IsLocalRing.IsHenselization.isLocalHom (L := ResidueField A)
   have : IsNoetherianRing Ah := isNoetherianRing_of_isHenselization A Ah
   let κsep := SeparableClosure (ResidueField A)
   obtain ⟨Ash, _, _, _, _, _, _, _⟩ := exists_isHenselization_separableClosure A Ah
   let B := AdicCompletion (maximalIdeal A) A
   let : HenselianLocalRing B :=
     henselianLocalRing_adicCompletion A (maximalIdeal A).fg_of_isNoetherianRing
-  let : IsHenselization B (ResidueField B) B := isHenselization_self B
+  let : Stacks.IsLocalRing.IsHenselization B (ResidueField B) B := isHenselization_self B
   let κBsep := SeparableClosure (ResidueField B)
   obtain ⟨Bsh, _, _, _, -, -, -, _⟩ := exists_isHenselization_separableClosure B B
   have hcount :=
@@ -340,8 +341,8 @@ private theorem isUniversallyCatenary_henselization_and_of_isUnibranch_sameUnive
     { toRingHom := e.symm.toRingHom.comp (algebraMap Ah (AdicCompletion (maximalIdeal Ah) Ah))
       commutes' := fun x => e.injective (by simpa using (he x).symm) }
   have huniq := HenselianLocalRing.indEtaleAlgHom_unique (Sh := B)
-    (IsHenselization.ind_etale (R := A) (L := ResidueField A) (Rh := Ah))
-    (IsHenselization.residueField_map_bijective (R := A) (Rh := Ah)).2
+    (Stacks.IsLocalRing.IsHenselization.ind_etale (R := A) (L := ResidueField A) (Rh := Ah))
+    (Stacks.IsLocalRing.IsHenselization.residueField_map_bijective (R := A) (Rh := Ah)).2
   have hfg : f' = g :=
     (huniq f' ⟨(isLocalHom_of_isHenselization_algHom f').map_nonunit⟩).trans
       (huniq g ⟨(isLocalHom_of_isHenselization_algHom g).map_nonunit⟩).symm
@@ -399,7 +400,7 @@ public lemma isUniversallyCatenary_henselization_and_of_isUnibranch
     (A : Type u) (Ah : Type v)
     [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     [CommRing Ah] [IsLocalRing Ah] [Algebra A Ah]
-    [IsHenselization A (ResidueField A) Ah]
+    [Stacks.IsLocalRing.IsHenselization A (ResidueField A) Ah]
     (hformal : ∀ q : PrimeSpectrum A,
       Algebra.IsGeometricallyNormal q.asIdeal.ResidueField
         (q.asIdeal.Fiber (AdicCompletion (maximalIdeal A) A))) :
@@ -410,7 +411,7 @@ public lemma isUniversallyCatenary_henselization_and_of_isUnibranch
   let : Algebra A Rh := hAlg
   let : IsLocalRing Rh := hLocal
   let : IsLocalHom (algebraMap A Rh) := hMap
-  let : IsHenselization A (ResidueField A) Rh := IsHenselization.of_ind_etale hHenselian hInd
+  let : Stacks.IsLocalRing.IsHenselization A (ResidueField A) Rh := Stacks.IsLocalRing.IsHenselization.of_ind_etale hHenselian hInd
     ⟨RingEquiv.ofBijective (ResidueField.map (algebraMap A Rh)) hRes,
       fun x => ResidueField.map_residue (algebraMap A Rh) x⟩
   obtain ⟨hRh, hA⟩ :=
@@ -421,3 +422,4 @@ public lemma isUniversallyCatenary_henselization_and_of_isUnibranch
 end StacksDraft.Catenary
 
 end
+end Stacks

@@ -63,11 +63,13 @@ proof with `Submonoid.powers g` replaced by an arbitrary submonoid, which costs 
 `IsLocalization.eq_iff_exists` are all available for a general submonoid.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {R : Type u} [CommRing R]
 
@@ -168,3 +170,4 @@ noncomputable def localizedCotangentEquiv (M : Submonoid R) (A : Type v) [CommRi
 end Ideal
 
 end
+end Stacks

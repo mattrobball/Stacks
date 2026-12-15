@@ -65,7 +65,7 @@ theorem cechTermZeroEquiv_lof
   simp [cechTermZeroEquiv]
 
 /-- The identification of the degree-zero term of the Čech complex with the module is natural. -/
-theorem cechTermZeroEquiv_naturality (g : M ⟶ N) (x : Cech.cechTerm f M 0) :
+theorem cechTermZeroEquiv_naturality (g : M ⟶ N) (x : Root.Cech.cechTerm f M 0) :
     cechTermZeroEquiv f N (cechTermMap f g 0 x) = g (cechTermZeroEquiv f M x) := by
   have h : (cechTermZeroEquiv f N).toLinearMap.comp (cechTermMap f g 0) =
       g.hom.comp (cechTermZeroEquiv f M).toLinearMap := by
@@ -80,14 +80,14 @@ theorem cechTermZeroEquiv_naturality (g : M ⟶ N) (x : Cech.cechTerm f M 0) :
 
 /-- The reindexing isomorphism in degree zero. -/
 def extendXZeroIso (M : ModuleCat.{max u v} R) :
-    (extendedCechComplex f M).X 0 ≅ (Cech.cechComplex f M).X 0 :=
-  HomologicalComplex.extendXIso (Cech.cechComplex f M) ComplexShape.embeddingUpNat
+    (extendedCechComplex f M).X 0 ≅ (Root.Cech.cechComplex f M).X 0 :=
+  HomologicalComplex.extendXIso (Root.Cech.cechComplex f M) ComplexShape.embeddingUpNat
     ComplexShape.embeddingUpNat_f_zero
 
 /-- The identification of the degree-zero term of the `ℕ`-indexed Čech complex with the
 module. -/
 def cechZeroIso (M : ModuleCat.{max u v} R) :
-    (Cech.cechComplex f M).X 0 ≅ ModuleCat.of R M :=
+    (Root.Cech.cechComplex f M).X 0 ≅ ModuleCat.of R M :=
   (cechTermZeroEquiv f M).toModuleIso
 
 /-- The degree-zero identification of the integer-indexed Čech complex, split into the

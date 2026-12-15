@@ -50,6 +50,7 @@ found by instance search only after unfolding `ModuleCat.restrictScalars`, which
 arranges with a transparency option that is not available here.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -58,6 +59,7 @@ open scoped ChangeOfRings
 universe u
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- An `S`-linear map out of the regular module, given the image of `1`. -/
 def ofSelfHom {S : Type u} [CommRing S] (N : ModuleCat.{u} S) (y : N) :
@@ -171,3 +173,4 @@ theorem extendScalarsSelfInv_comp :
 end ModuleCat
 
 end
+end Stacks

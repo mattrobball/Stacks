@@ -39,11 +39,13 @@ canonical stalk map induced by `f`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of ringed spaces is flat at `x` if its induced homomorphism from
 the stalk at the image of `x` to the stalk at `x` is flat. -/
@@ -83,3 +85,4 @@ public abbrev IsFlatOver {X Y : AlgebraicGeometry.RingedSpace.{u}} (f : X ⟶ Y)
   ∀ x : X, IsFlatOverAt f F x
 
 end AlgebraicGeometry
+end Stacks

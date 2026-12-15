@@ -17,6 +17,7 @@ becomes a lift up to homotopy of `T α` through `T f`.
   composite of the two factors.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -55,3 +56,4 @@ theorem exists_lift_homotopy_of_natIso_comp {A₁ A₂ A₃ : Type*}
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

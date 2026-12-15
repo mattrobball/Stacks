@@ -50,6 +50,7 @@ universe `u`.
 * [Stacks Project, Tag 0D9W](https://stacks.math.columbia.edu/tag/0D9W)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.RingedSite.LocallyGiven.isEquivalence_pi'_summandRestrictionB
 attribute [local instance] AlgebraicGeometry.RingedSite.LocallyGiven.summandRestrictionB_additive
@@ -62,7 +63,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open CategoryTheory.SimplicialSemiRepresentable
 
 universe u uB vB
@@ -104,9 +105,9 @@ theorem SummandIdentification.compatible_iff
       (G.summandDerivedRestriction L n i).map (((situation X.J (G.image
           L)).derivedComponentModuleRestriction
         (structureSheaf X (G.image L)) n).map ε.hom) ≫ (σ'.iso n i).hom = (σ.iso n i).hom) :=
-  forall_congr' fun n => Functor.eq_comp_inv_iff_pi (G.summandDerivedRestriction L n)
-    ((SimplicialSiteSituation.SimplicialDerivedModuleSystem.evaluation n).mapIso σ.systemIso)
-    ((SimplicialSiteSituation.SimplicialDerivedModuleSystem.evaluation n).mapIso σ'.systemIso)
+  forall_congr' fun n => CategoryTheory.Functor.eq_comp_inv_iff_pi (G.summandDerivedRestriction L n)
+    ((CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem.evaluation n).mapIso σ.systemIso)
+    ((CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem.evaluation n).mapIso σ'.systemIso)
     (σ.iso n) (σ'.iso n) (G.systemObjIso L n) (σ.map_systemIso_hom_app n)
     (σ'.map_systemIso_hom_app n) _
 
@@ -159,14 +160,14 @@ theorem exists_unique_cartesian_summandIdentification
     let e := σ.systemIso ≪≫ σ'.systemIso.symm
     have : ∀ (m n : SimplexCategory) (φ : m ⟶ n),
         (Stacks.Cohomology.DerivedPushforward.pullbackOnHomotopy
-          ((CocontinuousSimplicialSite.situation (simplicialSite X.J (G.image
+          ((CategoryTheory.CocontinuousSimplicialSite.situation (simplicialSite X.J (G.image
               L))).transitionRingedToposHom
             (structureSheaf X (G.image L)) φ)).HasLeftDerivedFunctor
           (Stacks.Cohomology.DerivedPushforward.targetQuasiIso
-            ((CocontinuousSimplicialSite.situation (simplicialSite X.J (G.image
+            ((CategoryTheory.CocontinuousSimplicialSite.situation (simplicialSite X.J (G.image
                 L))).componentRingedTopos
               (structureSheaf X (G.image L)) m)) := fun _ _ φ =>
-      SimplicialSiteSituation.hasLeftDerivedFunctor_transitionPullbackOnHomotopy _ _ φ
+      CategoryTheory.SimplicialSiteSituation.hasLeftDerivedFunctor_transitionPullbackOnHomotopy _ _ φ
     obtain ⟨ε, hε, huniq⟩ :=
       CategoryTheory.CocontinuousSimplicialSite.existsUnique_iso_of_derivedModuleSystem_iso
         (simplicialSite X.J (G.image L)) (structureSheaf X (G.image L)) hflat E E' hE hE' hSelf e
@@ -174,3 +175,5 @@ theorem exists_unique_cartesian_summandIdentification
     exact (σ.compatible_iff σ' ε').2 hε'
 
 end AlgebraicGeometry.RingedSite.LocallyGiven
+end
+end Stacks

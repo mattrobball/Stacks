@@ -43,13 +43,15 @@ isomorphic to `h₀` is expressed by cartesian squares presenting `X₀` and `Y�
 * [Stacks Project, Tag 07QY](https://stacks.math.columbia.edu/tag/07QY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CurveFamily
 
@@ -57,16 +59,16 @@ variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
 /-- **The conclusion of Stacks 0E7C is étale local on the base.** If it holds for the base change
 `F_V` of `F` along an étale `j : V ⟶ S`, at a lift `s_V` of the point, then it holds for `F`. -/
-theorem HasEtaleContraction.comp_etale {V S : Scheme.{u}} {hV : B.Contains V}
-    {hS : B.Contains S} (j : V ⟶ S) [Etale j] {F : CurveFamily B hZ}
+theorem HasEtaleContraction.comp_etale {V S : AlgebraicGeometry.Scheme.{u}} {hV : B.Contains V}
+    {hS : B.Contains S} (j : V ⟶ S) [AlgebraicGeometry.Etale j] {F : CurveFamily B hZ}
     {hF : F.base = integerSiteObject B hZ hS} {K : Type u} [Field K]
-    {hK : B.Contains (Spec (.of K))} (sV : Spec (.of K) ⟶ V) {X₀ : Scheme.{u}}
-    {hX₀ : B.Contains X₀} {pX₀ : X₀ ⟶ Spec (.of K)}
+    {hK : B.Contains (AlgebraicGeometry.Spec (.of K))} (sV : AlgebraicGeometry.Spec (.of K) ⟶ V) {X₀ : AlgebraicGeometry.Scheme.{u}}
+    {hX₀ : B.Contains X₀} {pX₀ : X₀ ⟶ AlgebraicGeometry.Spec (.of K)}
     {ι : yoneda.obj (integerSiteObject B hZ hX₀) ⟶ F.total.obj}
     {ιV : yoneda.obj (integerSiteObject B hZ hX₀) ⟶
       ((F.ofBaseEq hF).pullback (integerSiteMap B hZ hV hS j)).total.obj}
     (hιV : ιV ≫ ((F.ofBaseEq hF).pullbackHom (integerSiteMap B hZ hV hS j)).totalMap.hom = ι)
-    {Y₀ : Scheme.{u}} {hY₀ : B.Contains Y₀} {pY₀ : Y₀ ⟶ Spec (.of K)} {h₀ : X₀ ⟶ Y₀}
+    {Y₀ : AlgebraicGeometry.Scheme.{u}} {hY₀ : B.Contains Y₀} {pY₀ : Y₀ ⟶ AlgebraicGeometry.Spec (.of K)} {h₀ : X₀ ⟶ Y₀}
     (H : HasEtaleContraction hV ((F.ofBaseEq hF).pullback (integerSiteMap B hZ hV hS j)) rfl hK
       sV hX₀ pX₀ ιV hY₀ pY₀ h₀) :
     HasEtaleContraction hS F hF hK (sV ≫ j) hX₀ pX₀ ι hY₀ pY₀ h₀ := by
@@ -79,8 +81,8 @@ theorem HasEtaleContraction.comp_etale {V S : Scheme.{u}} {hV : B.Contains V}
   have sqU0 := FV.isPullback_pullbackHom_yoneda rfl (integerSiteMap B hZ hU hV e)
   have sqU : IsPullback ((FV.ofBaseEq rfl).pullbackHom (integerSiteMap B hZ hU hV e)).totalMap.hom
       ((FV.ofBaseEq rfl).pullback (integerSiteMap B hZ hU hV e)).toBaseYoneda FV.toBaseYoneda
-      (yoneda.map (integerSiteMap B hZ hU hV e)) := sqU0.of_eq rfl rfl eFV rfl
-  have sq2 := (sqU.paste_horiz sqV).of_eq rfl rfl rfl (yoneda_map_integerSiteMap_comp e j)
+      (yoneda.map (integerSiteMap B hZ hU hV e)) := (CategoryTheory.IsPullback.of_eq sqU0 rfl rfl eFV rfl)
+  have sq2 := (CategoryTheory.IsPullback.of_eq (sqU.paste_horiz sqV) rfl rfl rfl (yoneda_map_integerSiteMap_comp e j))
   let iso := sq1.isoIsPullback _ _ sq2
   have hiso1 := sq1.isoIsPullback_hom_fst _ _ sq2
   have hiso2 := sq1.isoIsPullback_hom_snd _ _ sq2
@@ -103,18 +105,18 @@ theorem HasEtaleContraction.comp_etale {V S : Scheme.{u}} {hV : B.Contains V}
 /-- **Stacks 0E7C over an arbitrary scheme of the site**, in the form
 `AlgebraicGeometry.CurveFamily.HasEtaleContraction`, at the canonical point
 `Spec κ(s) ⟶ S` of a point `s`. -/
-theorem hasEtaleContraction_of_scheme {S : Scheme.{u}}
+theorem hasEtaleContraction_of_scheme {S : AlgebraicGeometry.Scheme.{u}}
     (hS : B.Contains S) (F : CurveFamily B hZ) (hF : F.base = integerSiteObject B hZ hS) (s : S)
-    {X₀ : Scheme.{u}} (hX₀ : B.Contains X₀) (pX₀ : X₀ ⟶ Spec (.of (S.residueField s)))
+    {X₀ : AlgebraicGeometry.Scheme.{u}} (hX₀ : B.Contains X₀) (pX₀ : X₀ ⟶ AlgebraicGeometry.Spec (.of (S.residueField s)))
     (ι : yoneda.obj (integerSiteObject B hZ hX₀) ⟶ F.total.obj)
     (hι : IsPullback ι (yoneda.map (integerSiteMap B hZ hX₀
         (BigFppfSite.residueField_spec_contains B hS s) pX₀)) (F.toBaseYonedaOfEq hF)
       (yoneda.map (integerSiteMap B hZ (BigFppfSite.residueField_spec_contains B hS s) hS
         (S.fromSpecResidueField s))))
-    {Y₀ : Scheme.{u}} (hY₀ : B.Contains Y₀) (pY₀ : Y₀ ⟶ Spec (.of (S.residueField s)))
-    [IsProper pY₀] (h₀ : X₀ ⟶ Y₀) (hh₀ : h₀ ≫ pY₀ = pX₀)
+    {Y₀ : AlgebraicGeometry.Scheme.{u}} (hY₀ : B.Contains Y₀) (pY₀ : Y₀ ⟶ AlgebraicGeometry.Spec (.of (S.residueField s)))
+    [AlgebraicGeometry.IsProper pY₀] (h₀ : X₀ ⟶ Y₀) (hh₀ : h₀ ≫ pY₀ = pX₀)
     (h0 : IsIso (C := Y₀.Modules) (Scheme.Modules.unitToPushforwardUnit h₀))
-    (hR1 : IsZero (((Scheme.Modules.pushforward h₀).rightDerived 1).obj
+    (hR1 : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward h₀).rightDerived 1).obj
       (SheafOfModules.unit X₀.ringCatSheaf))) :
     HasEtaleContraction hS F hF (BigFppfSite.residueField_spec_contains B hS s)
       (S.fromSpecResidueField s) hX₀ pX₀ ι hY₀ pY₀ h₀ := by
@@ -126,27 +128,27 @@ theorem hasEtaleContraction_of_scheme {S : Scheme.{u}}
   have hκ := BigFppfSite.residueField_spec_contains B hS s
   let jx := S.affineOpenCover.idx s
   let A := S.affineOpenCover.X jx
-  let j : Spec A ⟶ S := S.affineOpenCover.f jx
-  have : IsOpenImmersion j := S.affineOpenCover.map_prop jx
+  let j : AlgebraicGeometry.Spec A ⟶ S := S.affineOpenCover.f jx
+  have : AlgebraicGeometry.IsOpenImmersion j := S.affineOpenCover.map_prop jx
   obtain ⟨a, ha⟩ := S.affineOpenCover.covers s
-  have hA : B.Contains (Spec (.of A)) := (Scheme.size_le_of_isOpenImmersion j).trans_lt hS
+  have hA : B.Contains (AlgebraicGeometry.Spec (.of A)) := (Scheme.size_le_of_isOpenImmersion j).trans_lt hS
   let ρ : CommRingCat.of a.asIdeal.ResidueField ⟶ S.residueField s :=
-    (Scheme.Spec.residueFieldIso A a).inv ≫ inv (j.residueFieldMap a) ≫ (S.residueFieldCongr ha).hom
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso A a).inv ≫ inv (j.residueFieldMap a) ≫ (S.residueFieldCongr ha).hom
   have : IsIso ρ := by dsimp only [ρ]; infer_instance
-  let k : Spec (.of (S.residueField s)) ⟶ Spec (.of a.asIdeal.ResidueField) := Spec.map ρ
+  let k : AlgebraicGeometry.Spec (.of (S.residueField s)) ⟶ AlgebraicGeometry.Spec (.of a.asIdeal.ResidueField) := AlgebraicGeometry.Spec.map ρ
   have : IsIso k := by dsimp only [k]; infer_instance
-  have hk : (k ≫ Spec.map (CommRingCat.ofHom (algebraMap A a.asIdeal.ResidueField))) ≫ j =
+  have hk : (k ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A a.asIdeal.ResidueField))) ≫ j =
       S.fromSpecResidueField s := by
-    have e1 := Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField A a
-    have e2 := Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField j a
+    have e1 := AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField A a
+    have e2 := AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField j a
     have e3 := S.residueFieldCongr_fromSpecResidueField ha
-    change (Spec.map ((Scheme.Spec.residueFieldIso A a).inv ≫ inv (j.residueFieldMap a) ≫
+    change (AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.Spec.residueFieldIso A a).inv ≫ inv (j.residueFieldMap a) ≫
       (S.residueFieldCongr ha).hom) ≫ _) ≫ j = _
-    rw [Spec.map_comp, Spec.map_comp, Category.assoc, Category.assoc, reassoc_of% e1, ← e2,
-      ← Category.assoc, Category.assoc (Spec.map (S.residueFieldCongr ha).hom),
-      ← Spec.map_comp (j.residueFieldMap a), IsIso.hom_inv_id, Spec.map_id, Category.comp_id,
+    rw [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_comp, Category.assoc, Category.assoc, reassoc_of% e1, ← e2,
+      ← Category.assoc, Category.assoc (AlgebraicGeometry.Spec.map (S.residueFieldCongr ha).hom),
+      ← AlgebraicGeometry.Spec.map_comp (j.residueFieldMap a), IsIso.hom_inv_id, AlgebraicGeometry.Spec.map_id, Category.comp_id,
       e3]
-  have hκp : B.Contains (Spec (.of a.asIdeal.ResidueField)) :=
+  have hκp : B.Contains (AlgebraicGeometry.Spec (.of a.asIdeal.ResidueField)) :=
     BigFppfSite.contains_spec_of_mk_lt_cutoff B ((Cardinal.mk_congr
       (asIso ρ).commRingCatIsoToRingEquiv.toEquiv).trans_lt
         (BigFppfSite.mk_lt_cutoff_of_contains_spec B hκ))
@@ -154,7 +156,7 @@ theorem hasEtaleContraction_of_scheme {S : Scheme.{u}}
   have sqA := F.isPullback_pullbackHom_yoneda hF (integerSiteMap B hZ hA hS j)
   have es : yoneda.map (integerSiteMap B hZ hκ hS (S.fromSpecResidueField s)) =
       yoneda.map (integerSiteMap B hZ hκ hA
-        (k ≫ Spec.map (CommRingCat.ofHom (algebraMap A a.asIdeal.ResidueField)))) ≫
+        (k ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A a.asIdeal.ResidueField)))) ≫
       yoneda.map (integerSiteMap B hZ hA hS j) :=
     ((yoneda_map_integerSiteMap_comp _ _).trans
       (congrArg (fun f => yoneda.map (integerSiteMap B hZ hκ hS f)) hk)).symm
@@ -162,22 +164,22 @@ theorem hasEtaleContraction_of_scheme {S : Scheme.{u}}
       ιA ≫ ((F.ofBaseEq hF).pullbackHom (integerSiteMap B hZ hA hS j)).totalMap.hom = ι ∧
       IsPullback ιA (yoneda.map (integerSiteMap B hZ hX₀ hκ pX₀)) FA.toBaseYoneda
         (yoneda.map (integerSiteMap B hZ hκ hA
-          (k ≫ Spec.map (CommRingCat.ofHom (algebraMap A a.asIdeal.ResidueField))))) :=
-    ⟨_, sqA.lift_fst _ _ _, IsPullback.of_right' (hι.of_eq rfl rfl rfl es) sqA⟩
+          (k ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A a.asIdeal.ResidueField))))) :=
+    ⟨_, sqA.lift_fst _ _ _, IsPullback.of_right' ((CategoryTheory.IsPullback.of_eq hι rfl rfl rfl es)) sqA⟩
   have eFA : FA.toBaseYonedaOfEq (rfl : FA.base = integerSiteObject B hZ hA) = FA.toBaseYoneda :=
     toBaseYonedaOfEq_rfl' FA
   let Ψ := yoneda.mapIso (integerSiteIso (hZ := hZ) hκ hκp (asIso k))
   have hι₁ : IsPullback ιA (yoneda.map (integerSiteMap B hZ hX₀ hκp (pX₀ ≫ k)))
       (FA.toBaseYonedaOfEq rfl) (yoneda.map (integerSiteMap B hZ hκp hA
-        (Spec.map (CommRingCat.ofHom (algebraMap A a.asIdeal.ResidueField))))) :=
-    (hiso hιA Ψ.symm).of_eq rfl (yoneda_map_integerSiteMap_comp _ _) eFA.symm
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A a.asIdeal.ResidueField))))) :=
+    (CategoryTheory.IsPullback.of_eq (hiso hιA Ψ.symm) rfl (yoneda_map_integerSiteMap_comp _ _) eFA.symm
       ((yoneda_map_integerSiteMap_comp _ _).trans (congrArg (fun f =>
-        yoneda.map (integerSiteMap B hZ hκp hA f)) (by simp)))
+        yoneda.map (integerSiteMap B hZ hκp hA f)) (by simp))))
   have H₁ := hasEtaleContraction_of_affine a.asIdeal hA hκp FA rfl hX₀ (pX₀ ≫ k) ιA hι₁ hY₀
     (pY₀ ≫ k) h₀ (by rw [← Category.assoc, hh₀]) h0 hR1
-  have H₂ := HasEtaleContraction.baseChange (𝟙 (Spec (.of A))) (𝟙 FA.total.obj)
+  have H₂ := HasEtaleContraction.baseChange (𝟙 (AlgebraicGeometry.Spec (.of A))) (𝟙 FA.total.obj)
     (by rw [integerSiteMap_id, CategoryTheory.Functor.map_id, Category.comp_id,
-      Category.id_comp]) k (Category.comp_id _) H₁ hX₀ pX₀ ιA (hιA.of_eq rfl rfl eFA.symm rfl)
+      Category.id_comp]) k (Category.comp_id _) H₁ hX₀ pX₀ ιA ((CategoryTheory.IsPullback.of_eq hιA rfl rfl eFA.symm rfl))
     (𝟙 X₀) (Category.id_comp _)
     (by rw [integerSiteMap_id, CategoryTheory.Functor.map_id, Category.comp_id, Category.id_comp])
     hY₀ pY₀ (𝟙 Y₀) (IsPullback.of_horiz_isIso ⟨by simp⟩) h₀ hh₀
@@ -188,21 +190,21 @@ theorem hasEtaleContraction_of_scheme {S : Scheme.{u}}
 /-- A lift `t : Spec κ(s) ⟶ U` of the canonical point `Spec κ(s) ⟶ S` through an étale
 `e : U ⟶ S` makes `(U, t(pt))` an elementary étale neighbourhood of `(S, s)` with structure
 morphism `e`, at whose point `t` takes its value. -/
-theorem exists_elementaryEtaleNeighborhood_of_lift {S U : Scheme.{u}} (s : S) (e : U ⟶ S)
-    [Etale e] (t : Spec (.of (S.residueField s)) ⟶ U) (ht : t ≫ e = S.fromSpecResidueField s) :
+theorem exists_elementaryEtaleNeighborhood_of_lift {S U : AlgebraicGeometry.Scheme.{u}} (s : S) (e : U ⟶ S)
+    [AlgebraicGeometry.Etale e] (t : AlgebraicGeometry.Spec (.of (S.residueField s)) ⟶ U) (ht : t ≫ e = S.fromSpecResidueField s) :
     ∃ V : EtaleNeighborhood S s, V.IsElementary ∧ ∃ hV : V.scheme = U,
       V.toBase = eqToHom hV ≫ e ∧ ∀ x, t x = (eqToHom hV).base V.point := by
-  let pt : Spec (.of (S.residueField s)) := IsLocalRing.closedPoint (S.residueField s)
+  let pt : AlgebraicGeometry.Spec (.of (S.residueField s)) := IsLocalRing.closedPoint (S.residueField s)
   have hpt : e (t pt) = s := by
-    have h1 := congrArg (fun f : Spec (.of (S.residueField s)) ⟶ S => f pt) ht
-    exact h1.trans (Scheme.fromSpecResidueField_apply s pt)
+    have h1 := congrArg (fun f : AlgebraicGeometry.Spec (.of (S.residueField s)) ⟶ S => f pt) ht
+    exact h1.trans (AlgebraicGeometry.Scheme.fromSpecResidueField_apply s pt)
   refine ⟨⟨U, t pt, e, hpt⟩, ?_, rfl, by simp, fun x => ?_⟩
   · rw [EtaleNeighborhood.isElementary_iff]
     change IsIso (e.residueFieldMap (t pt))
     have hω : IsIso ((t ≫ e).residueFieldMap pt) := by
       rw [ht]
       exact isIso_residueFieldMap_fromSpecResidueField S s pt
-    rw [Scheme.residueFieldMap_comp] at hω
+    rw [AlgebraicGeometry.Scheme.residueFieldMap_comp] at hω
     have hab := (ConcreteCategory.isIso_iff_bijective _).mp hω
     change Function.Bijective ((t.residueFieldMap pt).hom ∘ (e.residueFieldMap (t pt)).hom) at hab
     have hb : Function.Bijective (t.residueFieldMap pt).hom :=
@@ -222,21 +224,21 @@ elementary étale neighbourhood `(U, u)` of `(S, s)`, with the lift `t : Spec κ
 to `h₀`: `X₀` and `Y₀` are the fibres of `F_U` and `G` over `t` (the cartesian squares `ιU` and
 `j`, with `ιU` lying over `ι`), and `h` restricts to `h₀`. -/
 @[stacks 0E7C]
-theorem exists_elementaryEtaleNeighborhood_contraction {S : Scheme.{u}} (hS : B.Contains S)
+theorem exists_elementaryEtaleNeighborhood_contraction {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
     (F : CurveFamily B hZ) (hF : F.base = integerSiteObject B hZ hS) (s : S)
-    {X₀ : Scheme.{u}} (hX₀ : B.Contains X₀) (pX₀ : X₀ ⟶ Spec (.of (S.residueField s)))
+    {X₀ : AlgebraicGeometry.Scheme.{u}} (hX₀ : B.Contains X₀) (pX₀ : X₀ ⟶ AlgebraicGeometry.Spec (.of (S.residueField s)))
     (ι : yoneda.obj (integerSiteObject B hZ hX₀) ⟶ F.total.obj)
     (hι : IsPullback ι (yoneda.map (integerSiteMap B hZ hX₀
         (BigFppfSite.residueField_spec_contains B hS s) pX₀)) (F.toBaseYonedaOfEq hF)
       (yoneda.map (integerSiteMap B hZ (BigFppfSite.residueField_spec_contains B hS s) hS
         (S.fromSpecResidueField s))))
-    {Y₀ : Scheme.{u}} (pY₀ : Y₀ ⟶ Spec (.of (S.residueField s))) [IsProper pY₀]
+    {Y₀ : AlgebraicGeometry.Scheme.{u}} (pY₀ : Y₀ ⟶ AlgebraicGeometry.Spec (.of (S.residueField s))) [AlgebraicGeometry.IsProper pY₀]
     (h₀ : X₀ ⟶ Y₀) (hh₀ : h₀ ≫ pY₀ = pX₀)
     (h0 : IsIso (C := Y₀.Modules) (Scheme.Modules.unitToPushforwardUnit h₀))
-    (hR1 : IsZero (((Scheme.Modules.pushforward h₀).rightDerived 1).obj
+    (hR1 : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward h₀).rightDerived 1).obj
       (SheafOfModules.unit X₀.ringCatSheaf))) :
     ∃ U : EtaleNeighborhood S s, U.IsElementary ∧
-      ∃ (hU : B.Contains U.scheme) (t : Spec (.of (S.residueField s)) ⟶ U.scheme),
+      ∃ (hU : B.Contains U.scheme) (t : AlgebraicGeometry.Spec (.of (S.residueField s)) ⟶ U.scheme),
         t ≫ U.toBase = S.fromSpecResidueField s ∧ (∀ x, t x = U.point) ∧
         ∃ (G : CurveFamily B hZ) (hG : G.base = integerSiteObject B hZ hU)
           (h : ((F.ofBaseEq hF).pullback (integerSiteMap B hZ hU hS U.toBase)).total.obj ⟶
@@ -280,3 +282,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

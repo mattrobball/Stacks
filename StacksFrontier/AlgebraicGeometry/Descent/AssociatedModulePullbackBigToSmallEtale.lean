@@ -132,15 +132,17 @@ clause for them.
 * [Stacks Project, Tag 03D8](https://stacks.math.columbia.edu/tag/03D8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### `id_{τ,étale}` is a morphism of sites at each of the four `τ` -/
 
@@ -309,11 +311,11 @@ carried by the chosen big fppf site, is
 `AlgebraicGeometry.BigFppfSite.associatedModuleBigToSmallEtaleRingedSiteHomPullbackIso`; this
 declaration states it for the pullback written out above and carries no `stacks` attribute. -/
 public def associatedModuleSmallEtaleMixedPullbackIso :
-    Scheme.Modules.pullback (SmallEtale.schemeHom B.toBigEtaleSite a) ⋙
+    AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom B.toBigEtaleSite a) ⋙
         baseAssociatedModule B X.obj X.property τ ≅
       SmallEtale.associatedModule B.toBigEtaleSite Y.obj Y.property ⋙
         smallEtaleMixedPullback B a τ :=
-  Functor.isoWhiskerLeft (Scheme.Modules.pullback (SmallEtale.schemeHom B.toBigEtaleSite a))
+  Functor.isoWhiskerLeft (AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom B.toBigEtaleSite a))
       (baseAssociatedModuleIsoSmallEtalePullback B X.obj X.property τ).symm ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (SmallEtale.associatedModuleBaseChangeIso B.toBigEtaleSite a)
@@ -331,7 +333,7 @@ carried by the chosen big fppf site, is
 declaration states it for the pullback written out above and carries no `stacks` attribute. -/
 public def associatedModuleSmallEtaleMixedObjPullbackIso (𝓕 : Y.obj.Modules) :
     (baseAssociatedModule B X.obj X.property τ).obj
-        ((Scheme.Modules.pullback (SmallEtale.schemeHom B.toBigEtaleSite a)).obj 𝓕) ≅
+        ((AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom B.toBigEtaleSite a)).obj 𝓕) ≅
       (smallEtaleMixedPullback B a τ).obj
         ((SmallEtale.associatedModule B.toBigEtaleSite Y.obj Y.property).obj 𝓕) :=
   (associatedModuleSmallEtaleMixedPullbackIso B a τ).app 𝓕
@@ -341,3 +343,4 @@ end Mixed
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

@@ -77,9 +77,10 @@ tag.
 * [Stacks Project, Tag 0795](https://stacks.math.columbia.edu/tag/0795)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open CochainComplex.DerivedTensor
 open CochainComplex.DerivedExtensionScalars
 
@@ -330,3 +331,4 @@ theorem tensorBaseChangeMor_comp_eq_q_obj
 end Dualizing
 
 end
+end Stacks

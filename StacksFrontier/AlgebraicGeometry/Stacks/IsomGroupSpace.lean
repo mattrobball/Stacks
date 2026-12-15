@@ -82,9 +82,10 @@ identities on sections, which is what the `CategoryTheory.GrpObj` fields reduce 
 * [Stacks Project, Tag 04YP](https://stacks.math.columbia.edu/tag/04YP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CartesianMonoidalCategory MonoidalCategory MonObj
 
 universe u v w
@@ -160,13 +161,13 @@ condition (2) of Stacks 045G
 (`AlgebraicGeometry.Stack.IsAlgebraicSpaceIsomPresheaf`). -/
 abbrev isomSpace (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS))
     (U : BigFppfOver B S hS)
     (x y : 𝒳.val.p.Fiber U) :
     (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u :=
   letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
-  (Over.iteratedSliceBackward U).op ⋙ 𝒳.val.p.isomPresheaf x y
+  (Over.iteratedSliceBackward U).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y)
 
 /-- The algebraic space over which the Isom spaces of objects over `U` live: the presheaf
 represented by the terminal object of the big fppf site of `U`, i.e. `U` itself read on its own
@@ -207,7 +208,7 @@ noncomputable def isTerminal_siteTerminalSpace (B : BigFppfSite.{u})
 (`AlgebraicGeometry.Stack.isomSpaceSmul`) is a *left* action. -/
 noncomputable def isomSpaceComp (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS))
     (U : BigFppfOver B S hS)
     (y : 𝒳.val.p.Fiber U)
@@ -222,7 +223,7 @@ noncomputable def isomSpaceComp (B : BigFppfSite.{u})
 `x ⟶ y` by a local automorphism of `y`. -/
 noncomputable def isomSpaceSmul (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS))
     (U : BigFppfOver B S hS)
     (x y : 𝒳.val.p.Fiber U)
@@ -236,7 +237,7 @@ noncomputable def isomSpaceSmul (B : BigFppfSite.{u})
 
 private lemma isIso_isomSpace_coe (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS))
     (U : BigFppfOver B S hS)
     (y : 𝒳.val.p.Fiber U)
@@ -245,19 +246,19 @@ private lemma isIso_isomSpace_coe (B : BigFppfSite.{u})
   let : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   intro a
   have hmem := a.property
-  change a.val ∈ (𝒳.val.p.isomSubpresheaf y y).obj _ at hmem
-  exact (Functor.mem_isomSubpresheaf_obj (p := 𝒳.val.p) (U := U) y y a.val).mp hmem
+  change a.val ∈ ((CategoryTheory.Functor.isomSubpresheaf 𝒳.val.p y y)).obj _ at hmem
+  exact (CategoryTheory.Functor.mem_isomSubpresheaf_obj (p := 𝒳.val.p) (U := U) y y a.val).mp hmem
 
 private def isomSpaceSelfEquivAut (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS))
     [𝒳.val.p.IsPreFibered]
     (U : BigFppfOver B S hS)
     (y : 𝒳.val.p.Fiber U)
     (V : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ) :
     (isomSpace B S hS 𝒳 U y y).obj V ≃
-      Aut (𝒳.val.p.pullbackFiber y ((Over.iteratedSliceBackward U).obj V.unop).hom) := by
+      Aut ((CategoryTheory.Functor.pullbackFiber 𝒳.val.p y ((Over.iteratedSliceBackward U).obj V.unop).hom)) := by
   letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   letI : 𝒳.val.p.IsPreFibered := 𝒳.isFiberedInGroupoids.isFibered.toIsPreFibered
   exact
@@ -267,14 +268,14 @@ private def isomSpaceSelfEquivAut (B : BigFppfSite.{u})
       invFun := fun a => by
         letI : IsIso a.asIso.hom := Iso.isIso_hom a.asIso
         exact ⟨a.asIso.hom,
-          (Functor.mem_isomSubpresheaf_obj (p := 𝒳.val.p) (U := U) y y a.asIso.hom).2
+          (CategoryTheory.Functor.mem_isomSubpresheaf_obj (p := 𝒳.val.p) (U := U) y y a.asIso.hom).2
             (by infer_instance)⟩
       left_inv := fun a => Subtype.ext rfl
       right_inv := fun a => Aut.ext (Iso.ext rfl) }
 
 private abbrev isomSpaceSelfGroup (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS))
     [𝒳.val.p.IsPreFibered]
     (U : BigFppfOver B S hS)
@@ -285,7 +286,7 @@ private abbrev isomSpaceSelfGroup (B : BigFppfSite.{u})
 
 @[instance_reducible] private noncomputable def isomSpaceSelfGroupInstance (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS))
     (U : BigFppfOver B S hS)
     (y : 𝒳.val.p.Fiber U)
@@ -299,7 +300,7 @@ attribute [local instance] isomSpaceSelfGroupInstance
 
 private noncomputable def isomSpaceOne (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS))
     (U : BigFppfOver B S hS)
     (y : 𝒳.val.p.Fiber U)
@@ -307,12 +308,12 @@ private noncomputable def isomSpaceOne (B : BigFppfSite.{u})
     (isomSpace B S hS 𝒳 U y y).obj V := by
   letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   exact ⟨𝟙 _,
-    (Functor.mem_isomSubpresheaf_obj (p := 𝒳.val.p) (U := U) y y (𝟙 _)).2
+    (CategoryTheory.Functor.mem_isomSubpresheaf_obj (p := 𝒳.val.p) (U := U) y y (𝟙 _)).2
       (by infer_instance)⟩
 
 private lemma isomSpaceSelfGroup_mul (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS))
     (U : BigFppfOver B S hS)
     (y : 𝒳.val.p.Fiber U)
@@ -324,7 +325,7 @@ private lemma isomSpaceSelfGroup_mul (B : BigFppfSite.{u})
 
 private lemma isomSpaceComp_eq_mul (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS))
     (U : BigFppfOver B S hS)
     (y : 𝒳.val.p.Fiber U)
@@ -335,7 +336,7 @@ private lemma isomSpaceComp_eq_mul (B : BigFppfSite.{u})
 
 private lemma isomSpaceOne_eq_one (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS))
     (U : BigFppfOver B S hS)
     (y : 𝒳.val.p.Fiber U)
@@ -350,7 +351,7 @@ private lemma isomSpaceOne_eq_one (B : BigFppfSite.{u})
 
 private lemma isomSpace_map_comp (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS))
     (U : BigFppfOver B S hS)
     (y : 𝒳.val.p.Fiber U)
@@ -363,12 +364,12 @@ private lemma isomSpace_map_comp (B : BigFppfSite.{u})
   let : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   apply Subtype.ext
   dsimp [isomSpace, isomSpaceComp]
-  exact Functor.morRestrict_comp_hom (p := 𝒳.val.p) y y y
+  exact CategoryTheory.Functor.morRestrict_comp_hom (p := 𝒳.val.p) y y y
     ((Over.iteratedSliceBackward U).map f.unop) b.val a.val
 
 private lemma isomSpace_map_smul (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS))
     (U : BigFppfOver B S hS)
     (x y : 𝒳.val.p.Fiber U)
@@ -383,12 +384,12 @@ private lemma isomSpace_map_smul (B : BigFppfSite.{u})
   let : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   apply Subtype.ext
   dsimp [isomSpace, isomSpaceSmul]
-  exact Functor.morRestrict_comp_hom (p := 𝒳.val.p) x y y
+  exact CategoryTheory.Functor.morRestrict_comp_hom (p := 𝒳.val.p) x y y
     ((Over.iteratedSliceBackward U).map f.unop) p.val g.val
 
 private lemma isomSpace_map_one (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS))
     (U : BigFppfOver B S hS)
     (y : 𝒳.val.p.Fiber U)
@@ -399,12 +400,12 @@ private lemma isomSpace_map_one (B : BigFppfSite.{u})
   let : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   apply Subtype.ext
   dsimp [isomSpace, isomSpaceOne]
-  exact Functor.morRestrict_id_hom (p := 𝒳.val.p) y
+  exact CategoryTheory.Functor.morRestrict_id_hom (p := 𝒳.val.p) y
     ((Over.iteratedSliceBackward U).map f.unop)
 
 private lemma isomSpace_map_inv (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS))
     (U : BigFppfOver B S hS)
     (y : 𝒳.val.p.Fiber U)
@@ -436,7 +437,7 @@ morphism is the unique one to a final object, so this carries no information bey
 itself. -/
 noncomputable def isomSpaceOver (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS))
     (U : BigFppfOver B S hS)
     (x y : 𝒳.val.p.Fiber U) : Over (siteTerminalSpace B S hS U) :=
@@ -453,7 +454,7 @@ diagonal — the third clause of `AlgebraicGeometry.Stack.IsAlgebraicStack` — 
 input to Stacks 04YP rather than part of its statement. -/
 theorem isAlgebraicSpace_isomSpace
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (U : BigFppfOver B S hS)
@@ -461,7 +462,7 @@ theorem isAlgebraicSpace_isomSpace
     IsAlgebraicSpace B U.left.obj U.left.property
       (isomSpace B S hS 𝒳 U x y) := by
   rcases h𝒳 with ⟨hFib, _hStack, hDiag, _hAtlas⟩
-  let 𝒳' := CatFiberedInGroupoids.mk 𝒳.val hFib
+  let 𝒳' := CategoryTheory.CatFiberedInGroupoids.mk 𝒳.val hFib
   have hRepDiag : HasRepresentableDiagonal B S hS 𝒳' := hDiag
   obtain ⟨F, hF, ⟨e⟩⟩ :=
     (hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS 𝒳').mp hRepDiag U x y
@@ -480,7 +481,7 @@ which exists because a section of `Isom_𝒳(y, y)` is by definition an isomorph
 @[instance_reducible]
 noncomputable def isomSpaceGrpObj (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS))
     [𝒳.val.p.IsPreFibered]
     (U : BigFppfOver B S hS)
@@ -494,7 +495,7 @@ noncomputable def isomSpaceGrpObj (B : BigFppfSite.{u})
             ((BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)).obj V) =>
             letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
             ⟨𝟙 _, by
-              exact (Functor.mem_isomSubpresheaf_obj (p := 𝒳.val.p)
+              exact (CategoryTheory.Functor.mem_isomSubpresheaf_obj (p := 𝒳.val.p)
                 (U := U) y y (𝟙 _)).2 (by infer_instance)⟩
           )
         naturality := by
@@ -525,9 +526,9 @@ noncomputable def isomSpaceGrpObj (B : BigFppfSite.{u})
         app := fun V => TypeCat.ofHom (fun (z : (isomSpace B S hS 𝒳 U y y).obj V) => by
           letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
           have hmem := z.property
-          change z.val ∈ (𝒳.val.p.isomSubpresheaf y y).obj _ at hmem
+          change z.val ∈ ((CategoryTheory.Functor.isomSubpresheaf 𝒳.val.p y y)).obj _ at hmem
           letI : IsIso z.val :=
-            (Functor.mem_isomSubpresheaf_obj (p := 𝒳.val.p) (U := U)
+            (CategoryTheory.Functor.mem_isomSubpresheaf_obj (p := 𝒳.val.p) (U := U)
               y y z.val).mp hmem
           exact ⟨inv z.val, by
             change IsIso (inv z.val)
@@ -574,7 +575,7 @@ of `y` acts on a local isomorphism `x ⟶ y` by postcomposition. -/
 @[instance_reducible]
 noncomputable def isomSpaceModObj
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS))
     [𝒳.val.p.IsPreFibered]
     (U : BigFppfOver B S hS)
@@ -624,7 +625,7 @@ cartesian monoidal. -/
 @[instance_reducible]
 noncomputable def isomSpaceOverGrpObj (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS))
     (U : BigFppfOver B S hS)
     (y : 𝒳.val.p.Fiber U) :
@@ -691,7 +692,7 @@ sections of `Isom_𝒳(y, y)` over a test object `Q`, the multiplication of
 @[stacks 04YP "part (1): the group law is composition of automorphisms"]
 theorem isomSpaceOverGrpObj_mul (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS))
     (U : BigFppfOver B S hS)
     (y : 𝒳.val.p.Fiber U)
@@ -718,7 +719,7 @@ theorem isomSpaceOverGrpObj_mul (B : BigFppfSite.{u})
 @[stacks 04YP "part (2): the action by postcomposition", instance_reducible]
 noncomputable def isomSpaceOverModObj
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS))
     (U : BigFppfOver B S hS)
     (x y : 𝒳.val.p.Fiber U) :
@@ -751,7 +752,7 @@ noncomputable def isomSpaceOverModObj
 @[stacks 04YP "part (2): the action is postcomposition"]
 theorem isomSpaceOverModObj_smul
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS))
     (U : BigFppfOver B S hS)
     (x y : 𝒳.val.p.Fiber U)
@@ -780,7 +781,7 @@ theorem isomSpaceOverModObj_smul
 
 private lemma isomSpaceSmul_existsUnique
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS))
     (U : BigFppfOver B S hS) (x y : 𝒳.val.p.Fiber U)
     (V : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ)
@@ -809,7 +810,7 @@ the shear map `(g, p) ↦ (p ≫ g, p)` is an isomorphism, because for two local
 @[stacks 04YP "part (2): isomorphism pseudo-torsor"]
 theorem isomSpaceOver_isPseudoTorsor
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS))
     (U : BigFppfOver B S hS) (x y : 𝒳.val.p.Fiber U) :
     let G := isomSpaceOver B S hS 𝒳 U y y
@@ -867,7 +868,7 @@ space over `T`: the presheaf `Isom_𝒳(y, y)` is an algebraic space
 @[stacks 04YP "part (1): automorphism group algebraic space"]
 def automorphismGroupSpace (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (U : BigFppfOver B S hS) (y : 𝒳.val.p.Fiber U) :
     Space.GroupAlgebraicSpace B U.left.obj U.left.property (siteTerminalSpace B S hS U)
@@ -883,7 +884,7 @@ def automorphismGroupSpace (B : BigFppfSite.{u})
 @[simp]
 theorem automorphismGroupSpace_obj_X (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (U : BigFppfOver B S hS) (y : 𝒳.val.p.Fiber U) :
     (automorphismGroupSpace B S hS 𝒳 h𝒳 U y).obj.X = isomSpaceOver B S hS 𝒳 U y y :=
@@ -892,3 +893,4 @@ theorem automorphismGroupSpace_obj_X (B : BigFppfSite.{u})
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

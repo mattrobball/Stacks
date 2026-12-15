@@ -47,7 +47,7 @@ standard resolution of a homomorphism `a : A ⟶ B` is the standard resolution o
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite Simplicial
-open AlgebraicGeometry.SheafOfModules (commRingCatULift)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (commRingCatULift)
 
 namespace Stacks.UniverseLift
 
@@ -74,7 +74,7 @@ variable {P Q : Cᵒᵖ ⥤ CommRingCat.{max u v w}} (f : P ⟶ Q)
 
 /-- Raising the universe of the sections of a morphism of presheaves of commutative rings
 preserves local injectivity. -/
-theorem isLocallyInjective_whiskerRight_commRingCatULift
+theorem _root_.Stacks.CategoryTheory.Sheaf.isLocallyInjective_whiskerRight_commRingCatULift
     [Presheaf.IsLocallyInjective J f] :
     Presheaf.IsLocallyInjective J
       (Functor.whiskerRight f commRingCatULift.{max u v w, w'}) where
@@ -89,7 +89,7 @@ theorem isLocallyInjective_whiskerRight_commRingCatULift
 
 /-- Raising the universe of the sections of a morphism of presheaves of commutative rings
 preserves local surjectivity. -/
-theorem isLocallySurjective_whiskerRight_commRingCatULift
+theorem _root_.Stacks.CategoryTheory.Sheaf.isLocallySurjective_whiskerRight_commRingCatULift
     [Presheaf.IsLocallySurjective J f] :
     Presheaf.IsLocallySurjective J
       (Functor.whiskerRight f commRingCatULift.{max u v w, w'}) where
@@ -107,14 +107,14 @@ theorem isLocallySurjective_whiskerRight_commRingCatULift
 /-- **Raising the universe of the sections preserves the morphisms inverted by
 sheafification**, for morphisms of presheaves of commutative rings on a site whose universes are
 contained in that of the sections. -/
-theorem W_whiskerRight_commRingCatULift (hf : J.W f) :
+theorem _root_.Stacks.CategoryTheory.Sheaf.W_whiskerRight_commRingCatULift (hf : J.W f) :
     J.W (Functor.whiskerRight f commRingCatULift.{max u v w, w'}) := by
-  let := wEqualsLocallyBijective_commRingCat.{u, v, w} J
-  let := wEqualsLocallyBijective_commRingCat.{u, v, max w w'} J
+  let := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijective_commRingCat.{u, v, w} J
+  let := Stacks.CategoryTheory.Sheaf.wEqualsLocallyBijective_commRingCat.{u, v, max w w'} J
   have := hf.isLocallyInjective
   have := hf.isLocallySurjective
-  have := isLocallyInjective_whiskerRight_commRingCatULift.{u, v, w, w'} J f
-  have := isLocallySurjective_whiskerRight_commRingCatULift.{u, v, w, w'} J f
+  have := Stacks.CategoryTheory.Sheaf.isLocallyInjective_whiskerRight_commRingCatULift.{u, v, w, w'} J f
+  have := Stacks.CategoryTheory.Sheaf.isLocallySurjective_whiskerRight_commRingCatULift.{u, v, w, w'} J f
   exact J.W_of_isLocallyBijective _
 
 end W
@@ -127,7 +127,7 @@ universe t t'
 
 /-- Ring maps out of the universe lift of a polynomial algebra are maps out of the lift of the
 coefficient ring together with maps out of the lift of the set of variables. -/
-theorem bijective_uliftMvPolynomialHom {R σ : Type t} [CommRing R]
+theorem _root_.Stacks.CategoryTheory.Sheaf.bijective_uliftMvPolynomialHom {R σ : Type t} [CommRing R]
     (T : CommRingCat.{max t t'}) : Function.Bijective
       (fun g : commRingCatULift.{t, t'}.obj (CommRingCat.of (MvPolynomial σ R)) ⟶ T =>
         (commRingCatULift.{t, t'}.map (CommRingCat.ofHom MvPolynomial.C) ≫ g,
@@ -163,53 +163,53 @@ variable (A : Sheaf J CommRingCat.{max u v w})
 /-- The square of forgetful functors and universe lifts commutes: the underlying sheaf of sets of
 the lift of a sheaf of `A`-algebras is the lift of its underlying sheaf of sets. -/
 @[implicit_reducible]
-noncomputable def forgetAlgebraSheafULiftIso :
+noncomputable def _root_.Stacks.CategoryTheory.Sheaf.forgetAlgebraSheafULiftIso :
     Under.post (X := A) (sheafCompose J commRingCatULift.{max u v w, w'}) ⋙
-        forgetAlgebraSheaf.{v, u, max w w'} J
+        Stacks.CategoryTheory.Sheaf.forgetAlgebraSheaf.{v, u, max w w'} J
           ((sheafCompose J commRingCatULift.{max u v w, w'}).obj A) ≅
-      forgetAlgebraSheaf.{v, u, w} J A ⋙ sheafCompose J uliftFunctor.{w', max u v w} :=
+      Stacks.CategoryTheory.Sheaf.forgetAlgebraSheaf.{v, u, w} J A ⋙ sheafCompose J uliftFunctor.{w', max u v w} :=
   NatIso.ofComponents (fun X => Iso.refl ((sheafCompose J uliftFunctor.{w', max u v w}).obj
-    ((forgetAlgebraSheaf.{v, u, w} J A).obj X))) (fun {_ _} _ =>
+    ((Stacks.CategoryTheory.Sheaf.forgetAlgebraSheaf.{v, u, w} J A).obj X))) (fun {_ _} _ =>
     (Category.comp_id _).trans (Category.id_comp _).symm)
 
 /-- The comparison `↑A[↑E] ⟶ ↑(A[E])` of the free algebra sheaves: the mate of the forgetful
 square `forgetAlgebraSheafULiftIso` along the two free–forgetful adjunctions. -/
-noncomputable def freeAlgebraSheafULiftHom :
+noncomputable def _root_.Stacks.CategoryTheory.Sheaf.freeAlgebraSheafULiftHom :
     sheafCompose J uliftFunctor.{w', max u v w} ⋙
-        freeAlgebraSheaf.{v, u, max w w'} J
+        Stacks.CategoryTheory.Sheaf.freeAlgebraSheaf.{v, u, max w w'} J
             ((sheafCompose J commRingCatULift.{max u v w, w'}).obj A) ⟶
-      freeAlgebraSheaf.{v, u, w} J A ⋙
+      Stacks.CategoryTheory.Sheaf.freeAlgebraSheaf.{v, u, w} J A ⋙
         Under.post (X := A) (sheafCompose J commRingCatULift.{max u v w, w'}) :=
-  ((mateEquiv (freeAlgebraSheafAdjunction.{v, u, w} J A)
-    (freeAlgebraSheafAdjunction.{v, u, max w w'} J
+  ((mateEquiv (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafAdjunction.{v, u, w} J A)
+    (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafAdjunction.{v, u, max w w'} J
       ((sheafCompose J commRingCatULift.{max u v w, w'}).obj A))).symm
-        (TwoSquare.mk _ _ _ _ (forgetAlgebraSheafULiftIso.{u, v, w, w'} J A).inv))
+        (TwoSquare.mk _ _ _ _ (Stacks.CategoryTheory.Sheaf.forgetAlgebraSheafULiftIso.{u, v, w, w'} J A).inv))
 
 /-- The comparison of the free algebra sheaves carries the unit of the free–forgetful adjunction
 of `↑A` to the lift of the unit of that of `A`. -/
-theorem freeAlgebraSheafULiftHom_unit (E : Sheaf J (Type (max u v w))) :
+theorem _root_.Stacks.CategoryTheory.Sheaf.freeAlgebraSheafULiftHom_unit (E : Sheaf J (Type (max u v w))) :
     (sheafCompose J uliftFunctor.{w', max u v w}).map
-        ((freeAlgebraSheafAdjunction.{v, u, w} J A).unit.app E) ≫
-      (forgetAlgebraSheafULiftIso.{u, v, w, w'} J A).inv.app
-        ((freeAlgebraSheaf.{v, u, w} J A).obj E) =
-    (freeAlgebraSheafAdjunction.{v, u, max w w'} J
+        ((Stacks.CategoryTheory.Sheaf.freeAlgebraSheafAdjunction.{v, u, w} J A).unit.app E) ≫
+      (Stacks.CategoryTheory.Sheaf.forgetAlgebraSheafULiftIso.{u, v, w, w'} J A).inv.app
+        ((Stacks.CategoryTheory.Sheaf.freeAlgebraSheaf.{v, u, w} J A).obj E) =
+    (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafAdjunction.{v, u, max w w'} J
         ((sheafCompose J commRingCatULift.{max u v w, w'}).obj A)).unit.app
           ((sheafCompose J uliftFunctor.{w', max u v w}).obj E) ≫
-      (forgetAlgebraSheaf.{v, u, max w w'} J
+      (Stacks.CategoryTheory.Sheaf.forgetAlgebraSheaf.{v, u, max w w'} J
         ((sheafCompose J commRingCatULift.{max u v w, w'}).obj A)).map
-          ((freeAlgebraSheafULiftHom.{u, v, w, w'} J A).app E) :=
+          ((Stacks.CategoryTheory.Sheaf.freeAlgebraSheafULiftHom.{u, v, w, w'} J A).app E) :=
   unit_mateEquiv_symm _ _ _ E
 
 /-- **The comparison of the free algebra sheaves is invertible**: `↑A[↑E] ≅ ↑(A[E])`. -/
-instance isIso_freeAlgebraSheafULiftHom_app (E : Sheaf J (Type (max u v w))) :
-    IsIso ((freeAlgebraSheafULiftHom.{u, v, w, w'} J A).app E) := by
+instance _root_.Stacks.CategoryTheory.Sheaf.isIso_freeAlgebraSheafULiftHom_app (E : Sheaf J (Type (max u v w))) :
+    IsIso ((Stacks.CategoryTheory.Sheaf.freeAlgebraSheafULiftHom.{u, v, w, w'} J A).app E) := by
   let A' := (sheafCompose J commRingCatULift.{max u v w, w'}).obj A
   let E' := (sheafCompose J uliftFunctor.{w', max u v w}).obj E
-  let S := (freeAlgebraSheaf.{v, u, w} J A).obj E
-  let S' := (freeAlgebraSheaf.{v, u, max w w'} J A').obj E'
-  let η := (freeAlgebraSheafAdjunction.{v, u, w} J A).unit.app E
-  let η' := (freeAlgebraSheafAdjunction.{v, u, max w w'} J A').unit.app E'
-  let g := ((freeAlgebraSheafULiftHom.{u, v, w, w'} J A).app E).right
+  let S := (Stacks.CategoryTheory.Sheaf.freeAlgebraSheaf.{v, u, w} J A).obj E
+  let S' := (Stacks.CategoryTheory.Sheaf.freeAlgebraSheaf.{v, u, max w w'} J A').obj E'
+  let η := (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafAdjunction.{v, u, w} J A).unit.app E
+  let η' := (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafAdjunction.{v, u, max w w'} J A').unit.app E'
+  let g := ((Stacks.CategoryTheory.Sheaf.freeAlgebraSheafULiftHom.{u, v, w, w'} J A).app E).right
   let Qs := Stacks.Sites.FreeAlgebra.polynomialPresheaf J A E.obj
   let bs := Stacks.Sites.FreeAlgebra.polynomialCoefficientMap J A E.obj
   let xs := Stacks.Sites.FreeAlgebra.polynomialVariable J A E.obj
@@ -221,22 +221,22 @@ instance isIso_freeAlgebraSheafULiftHom_app (E : Sheaf J (Type (max u v w))) :
   have hxs : xs ≫ Functor.whiskerRight cs (forget _) = 𝟙 _ ≫ η.hom := by
     ext U e
     exact MvPolynomial.eval₂_X _ _ _
-  have hcs : J.W cs := W_of_freeAlgebraSheaf.{u, v, w} J A E E.obj (𝟙 _)
+  have hcs : J.W cs := Stacks.CategoryTheory.Sheaf.W_of_freeAlgebraSheaf.{u, v, w} J A E E.obj (𝟙 _)
     (ObjectProperty.isLocal_of_isIso _ _) Qs bs xs cs hbs hxs
-    (bijective_presheafHom_of_sectionwise.{u, v, w} A.obj Qs E.obj bs xs
-      (fun _ T => bijective_mvPolynomialHom T))
+    (Stacks.CategoryTheory.Sheaf.bijective_presheafHom_of_sectionwise.{u, v, w} A.obj Qs E.obj bs xs
+      (fun _ T => Stacks.CategoryTheory.Sheaf.bijective_mvPolynomialHom T))
   let Qb := Qs ⋙ commRingCatULift.{max u v w, w'}
   let bb : A'.obj ⟶ Qb := Functor.whiskerRight bs commRingCatULift.{max u v w, w'}
   let xb : E'.obj ⟶ Qb ⋙ forget _ :=
     Functor.whiskerRight xs uliftFunctor.{w', max u v w}
-  have hQb := bijective_presheafHom_of_sectionwise.{u, v, max w w'} A'.obj Qb E'.obj bb xb
-    (fun _ T => bijective_uliftMvPolynomialHom.{max u v w, w'} T)
+  have hQb := Stacks.CategoryTheory.Sheaf.bijective_presheafHom_of_sectionwise.{u, v, max w w'} A'.obj Qb E'.obj bb xb
+    (fun _ T => Stacks.CategoryTheory.Sheaf.bijective_uliftMvPolynomialHom.{max u v w, w'} T)
   obtain ⟨cb, hcb⟩ := (hQb S'.right.obj).surjective (S'.hom.hom, η'.hom)
   obtain ⟨hcb₁, hcb₂⟩ := Prod.mk.inj hcb
-  have hcbW : J.W cb := W_of_freeAlgebraSheaf.{u, v, max w w'} J A' E' E'.obj (𝟙 _)
+  have hcbW : J.W cb := Stacks.CategoryTheory.Sheaf.W_of_freeAlgebraSheaf.{u, v, max w w'} J A' E' E'.obj (𝟙 _)
     (ObjectProperty.isLocal_of_isIso _ _) Qb bb xb cb hcb₁
     (hcb₂.trans (Category.id_comp _).symm) hQb
-  have hunit := freeAlgebraSheafULiftHom_unit.{u, v, w, w'} J A E
+  have hunit := Stacks.CategoryTheory.Sheaf.freeAlgebraSheafULiftHom_unit.{u, v, w, w'} J A E
   have hsq : cb ≫ g.hom =
       Functor.whiskerRight cs commRingCatULift.{max u v w, w'} := by
     apply (hQb _).injective
@@ -244,7 +244,7 @@ instance isIso_freeAlgebraSheafULiftHom_app (E : Sheaf J (Type (max u v w))) :
     · have e₁ : bb ≫ cb ≫ g.hom = S'.hom.hom ≫ g.hom := by rw [← Category.assoc, hcb₁]
       have e₂ : S'.hom.hom ≫ g.hom =
           Functor.whiskerRight S.hom.hom commRingCatULift.{max u v w, w'} :=
-        congrArg (fun k => k.hom) (Under.w ((freeAlgebraSheafULiftHom.{u, v, w, w'} J A).app E))
+        congrArg (fun k => k.hom) (Under.w ((Stacks.CategoryTheory.Sheaf.freeAlgebraSheafULiftHom.{u, v, w, w'} J A).app E))
       have e₃ : bb ≫ Functor.whiskerRight cs commRingCatULift.{max u v w, w'} =
           Functor.whiskerRight S.hom.hom commRingCatULift.{max u v w, w'} :=
         (Functor.whiskerRight_comp bs cs _).symm.trans
@@ -266,99 +266,99 @@ instance isIso_freeAlgebraSheafULiftHom_app (E : Sheaf J (Type (max u v w))) :
       ext U x
       rfl
   have hW : J.W g.hom := MorphismProperty.of_precomp _ cb g.hom hcbW
-    (hsq ▸ W_whiskerRight_commRingCatULift.{u, v, w, w'} J cs hcs)
-  have : IsIso ((Under.forget _).map ((freeAlgebraSheafULiftHom.{u, v, w, w'} J A).app E)) :=
+    (hsq ▸ Stacks.CategoryTheory.Sheaf.W_whiskerRight_commRingCatULift.{u, v, w, w'} J cs hcs)
+  have : IsIso ((Under.forget _).map ((Stacks.CategoryTheory.Sheaf.freeAlgebraSheafULiftHom.{u, v, w, w'} J A).app E)) :=
     (J.W_sheafToPresheaf_map_iff_isIso g).mp hW
   exact isIso_of_reflects_iso _ (Under.forget _)
 
 /-- **The square of free algebra sheaves**: the lift of the free `A`-algebra sheaf on a sheaf of
 sets `E` is the free `↑A`-algebra sheaf on the lift of `E`, `↑(A[E]) ≅ ↑A[↑E]`. -/
-noncomputable def freeAlgebraSheafULiftIso :
-    freeAlgebraSheaf.{v, u, w} J A ⋙
+noncomputable def _root_.Stacks.CategoryTheory.Sheaf.freeAlgebraSheafULiftIso :
+    Stacks.CategoryTheory.Sheaf.freeAlgebraSheaf.{v, u, w} J A ⋙
         Under.post (X := A) (sheafCompose J commRingCatULift.{max u v w, w'}) ≅
       sheafCompose J uliftFunctor.{w', max u v w} ⋙
-        freeAlgebraSheaf.{v, u, max w w'} J
+        Stacks.CategoryTheory.Sheaf.freeAlgebraSheaf.{v, u, max w w'} J
             ((sheafCompose J commRingCatULift.{max u v w, w'}).obj A) :=
-  (NatIso.ofComponents (fun E => asIso ((freeAlgebraSheafULiftHom.{u, v, w, w'} J A).app E))
-    (fun g => (freeAlgebraSheafULiftHom.{u, v, w, w'} J A).naturality g)).symm
+  (NatIso.ofComponents (fun E => asIso ((Stacks.CategoryTheory.Sheaf.freeAlgebraSheafULiftHom.{u, v, w, w'} J A).app E))
+    (fun g => (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafULiftHom.{u, v, w, w'} J A).naturality g)).symm
 
 /-- The square of free algebra sheaves is compatible with the units of the two free–forgetful
 adjunctions: with `forgetAlgebraSheafULiftIso` it is a commuting square of adjunctions. -/
-theorem freeAlgebraSheafULiftIso_unit (E : Sheaf J (Type (max u v w))) :
+theorem _root_.Stacks.CategoryTheory.Sheaf.freeAlgebraSheafULiftIso_unit (E : Sheaf J (Type (max u v w))) :
     (sheafCompose J uliftFunctor.{w', max u v w}).map
-        ((freeAlgebraSheafAdjunction.{v, u, w} J A).unit.app E) ≫
-      (forgetAlgebraSheafULiftIso.{u, v, w, w'} J A).inv.app
-        ((freeAlgebraSheaf.{v, u, w} J A).obj E) ≫
-      (forgetAlgebraSheaf.{v, u, max w w'} J
+        ((Stacks.CategoryTheory.Sheaf.freeAlgebraSheafAdjunction.{v, u, w} J A).unit.app E) ≫
+      (Stacks.CategoryTheory.Sheaf.forgetAlgebraSheafULiftIso.{u, v, w, w'} J A).inv.app
+        ((Stacks.CategoryTheory.Sheaf.freeAlgebraSheaf.{v, u, w} J A).obj E) ≫
+      (Stacks.CategoryTheory.Sheaf.forgetAlgebraSheaf.{v, u, max w w'} J
         ((sheafCompose J commRingCatULift.{max u v w, w'}).obj A)).map
-          ((freeAlgebraSheafULiftIso.{u, v, w, w'} J A).hom.app E) =
-    (freeAlgebraSheafAdjunction.{v, u, max w w'} J
+          ((Stacks.CategoryTheory.Sheaf.freeAlgebraSheafULiftIso.{u, v, w, w'} J A).hom.app E) =
+    (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafAdjunction.{v, u, max w w'} J
         ((sheafCompose J commRingCatULift.{max u v w, w'}).obj A)).unit.app
           ((sheafCompose J uliftFunctor.{w', max u v w}).obj E) := by
-  have h : (freeAlgebraSheafULiftHom.{u, v, w, w'} J A).app E ≫
-      (freeAlgebraSheafULiftIso.{u, v, w, w'} J A).hom.app E = 𝟙 _ :=
-    (freeAlgebraSheafULiftIso.{u, v, w, w'} J A).inv_hom_id_app E
-  rw [← Category.assoc, freeAlgebraSheafULiftHom_unit, Category.assoc, ← Functor.map_comp, h]
-  exact (congrArg (_ ≫ ·) ((forgetAlgebraSheaf.{v, u, max w w'} J
+  have h : (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafULiftHom.{u, v, w, w'} J A).app E ≫
+      (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafULiftIso.{u, v, w, w'} J A).hom.app E = 𝟙 _ :=
+    (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafULiftIso.{u, v, w, w'} J A).inv_hom_id_app E
+  rw [← Category.assoc, Stacks.CategoryTheory.Sheaf.freeAlgebraSheafULiftHom_unit, Category.assoc, ← Functor.map_comp, h]
+  exact (congrArg (_ ≫ ·) ((Stacks.CategoryTheory.Sheaf.forgetAlgebraSheaf.{v, u, max w w'} J
     ((sheafCompose J commRingCatULift.{max u v w, w'}).obj A)).map_id _)).trans (Category.comp_id _)
 
 /-- The comparison of the two free–forgetful comonads induced by the commuting square of
 adjunctions. -/
-noncomputable def standardResolutionComonadULiftIso :
-    (standardResolutionComonad.{v, u, w} J A : Under A ⥤ Under A) ⋙
+noncomputable def _root_.Stacks.CategoryTheory.Sheaf.standardResolutionComonadULiftIso :
+    (Stacks.CategoryTheory.Sheaf.standardResolutionComonad.{v, u, w} J A : Under A ⥤ Under A) ⋙
         Under.post (X := A) (sheafCompose J commRingCatULift.{max u v w, w'}) ≅
       Under.post (X := A) (sheafCompose J commRingCatULift.{max u v w, w'}) ⋙
-        (standardResolutionComonad.{v, u, max w w'} J
+        (Stacks.CategoryTheory.Sheaf.standardResolutionComonad.{v, u, max w w'} J
             ((sheafCompose J commRingCatULift.{max u v w, w'}).obj A) :
           Under ((sheafCompose J commRingCatULift.{max u v w, w'}).obj A) ⥤
             Under ((sheafCompose J commRingCatULift.{max u v w, w'}).obj A)) :=
-  Adjunction.comonadSquareIso (F := freeAlgebraSheaf.{v, u, w} J A)
-    (U := forgetAlgebraSheaf.{v, u, w} J A)
-    (F' := freeAlgebraSheaf.{v, u, max w w'} J
+  Stacks.CategoryTheory.Adjunction.comonadSquareIso (F := Stacks.CategoryTheory.Sheaf.freeAlgebraSheaf.{v, u, w} J A)
+    (U := Stacks.CategoryTheory.Sheaf.forgetAlgebraSheaf.{v, u, w} J A)
+    (F' := Stacks.CategoryTheory.Sheaf.freeAlgebraSheaf.{v, u, max w w'} J
         ((sheafCompose J commRingCatULift.{max u v w, w'}).obj A))
-    (U' := forgetAlgebraSheaf.{v, u, max w w'} J
+    (U' := Stacks.CategoryTheory.Sheaf.forgetAlgebraSheaf.{v, u, max w w'} J
       ((sheafCompose J commRingCatULift.{max u v w, w'}).obj A))
     (L := sheafCompose J uliftFunctor.{w', max u v w})
     (H := Under.post (X := A) (sheafCompose J commRingCatULift.{max u v w, w'}))
-    (freeAlgebraSheafULiftIso.{u, v, w, w'} J A) (forgetAlgebraSheafULiftIso.{u, v, w, w'} J A)
+    (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafULiftIso.{u, v, w, w'} J A) (Stacks.CategoryTheory.Sheaf.forgetAlgebraSheafULiftIso.{u, v, w, w'} J A)
 
 /-- The comparison of the two free–forgetful comonads commutes with their counits. -/
-lemma standardResolutionComonadULiftIso_counit (X : Under A) :
-    (standardResolutionComonadULiftIso.{u, v, w, w'} J A).hom.app X ≫
-        (standardResolutionComonad.{v, u, max w w'} J
+lemma _root_.Stacks.CategoryTheory.Sheaf.standardResolutionComonadULiftIso_counit (X : Under A) :
+    (Stacks.CategoryTheory.Sheaf.standardResolutionComonadULiftIso.{u, v, w, w'} J A).hom.app X ≫
+        (Stacks.CategoryTheory.Sheaf.standardResolutionComonad.{v, u, max w w'} J
           ((sheafCompose J commRingCatULift.{max u v w, w'}).obj A)).ε.app
           ((Under.post (X := A) (sheafCompose J commRingCatULift.{max u v w, w'})).obj X) =
       (Under.post (X := A) (sheafCompose J commRingCatULift.{max u v w, w'})).map
-        ((standardResolutionComonad.{v, u, w} J A).ε.app X) :=
-  Adjunction.comonadSquareIso_counit
-    (freeAlgebraSheafAdjunction.{v, u, w} J A)
-    (freeAlgebraSheafAdjunction.{v, u, max w w'} J
+        ((Stacks.CategoryTheory.Sheaf.standardResolutionComonad.{v, u, w} J A).ε.app X) :=
+  Stacks.CategoryTheory.Adjunction.comonadSquareIso_counit
+    (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafAdjunction.{v, u, w} J A)
+    (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafAdjunction.{v, u, max w w'} J
       ((sheafCompose J commRingCatULift.{max u v w, w'}).obj A))
-    (freeAlgebraSheafULiftIso.{u, v, w, w'} J A) (forgetAlgebraSheafULiftIso.{u, v, w, w'} J A)
-    (freeAlgebraSheafULiftIso_unit.{u, v, w, w'} J A) X
+    (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafULiftIso.{u, v, w, w'} J A) (Stacks.CategoryTheory.Sheaf.forgetAlgebraSheafULiftIso.{u, v, w, w'} J A)
+    (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafULiftIso_unit.{u, v, w, w'} J A) X
 
 /-- The comparison of the two free–forgetful comonads commutes with their
 comultiplications. -/
-lemma standardResolutionComonadULiftIso_comul (X : Under A) :
+lemma _root_.Stacks.CategoryTheory.Sheaf.standardResolutionComonadULiftIso_comul (X : Under A) :
     (Under.post (X := A) (sheafCompose J commRingCatULift.{max u v w, w'})).map
-          ((standardResolutionComonad.{v, u, w} J A).δ.app X) ≫
-        (standardResolutionComonadULiftIso.{u, v, w, w'} J A).hom.app
-          ((standardResolutionComonad.{v, u, w} J A : Under A ⥤ Under A).obj X) ≫
-        (standardResolutionComonad.{v, u, max w w'} J
+          ((Stacks.CategoryTheory.Sheaf.standardResolutionComonad.{v, u, w} J A).δ.app X) ≫
+        (Stacks.CategoryTheory.Sheaf.standardResolutionComonadULiftIso.{u, v, w, w'} J A).hom.app
+          ((Stacks.CategoryTheory.Sheaf.standardResolutionComonad.{v, u, w} J A : Under A ⥤ Under A).obj X) ≫
+        (Stacks.CategoryTheory.Sheaf.standardResolutionComonad.{v, u, max w w'} J
             ((sheafCompose J commRingCatULift.{max u v w, w'}).obj A) :
             Under ((sheafCompose J commRingCatULift.{max u v w, w'}).obj A) ⥤
               Under ((sheafCompose J commRingCatULift.{max u v w, w'}).obj A)).map
-          ((standardResolutionComonadULiftIso.{u, v, w, w'} J A).hom.app X) =
-      (standardResolutionComonadULiftIso.{u, v, w, w'} J A).hom.app X ≫
-        (standardResolutionComonad.{v, u, max w w'} J
+          ((Stacks.CategoryTheory.Sheaf.standardResolutionComonadULiftIso.{u, v, w, w'} J A).hom.app X) =
+      (Stacks.CategoryTheory.Sheaf.standardResolutionComonadULiftIso.{u, v, w, w'} J A).hom.app X ≫
+        (Stacks.CategoryTheory.Sheaf.standardResolutionComonad.{v, u, max w w'} J
           ((sheafCompose J commRingCatULift.{max u v w, w'}).obj A)).δ.app
           ((Under.post (X := A) (sheafCompose J commRingCatULift.{max u v w, w'})).obj X) :=
-  Adjunction.comonadSquareIso_comul
-    (freeAlgebraSheafAdjunction.{v, u, w} J A)
-    (freeAlgebraSheafAdjunction.{v, u, max w w'} J
+  Stacks.CategoryTheory.Adjunction.comonadSquareIso_comul
+    (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafAdjunction.{v, u, w} J A)
+    (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafAdjunction.{v, u, max w w'} J
       ((sheafCompose J commRingCatULift.{max u v w, w'}).obj A))
-    (freeAlgebraSheafULiftIso.{u, v, w, w'} J A) (forgetAlgebraSheafULiftIso.{u, v, w, w'} J A)
-    (freeAlgebraSheafULiftIso_unit.{u, v, w, w'} J A) X
+    (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafULiftIso.{u, v, w, w'} J A) (Stacks.CategoryTheory.Sheaf.forgetAlgebraSheafULiftIso.{u, v, w, w'} J A)
+    (Stacks.CategoryTheory.Sheaf.freeAlgebraSheafULiftIso_unit.{u, v, w, w'} J A) X
 
 end Free
 
@@ -371,174 +371,174 @@ variable {A B : Sheaf J CommRingCat.{max u v w}} (a : A ⟶ B)
 /-- The lift of the degree-`n` term of the standard resolution of `a` is the degree-`n` term of
 the standard resolution of `↑a`. -/
 @[implicit_reducible]
-noncomputable def standardResolutionULiftTermIso (n : ℕ) :
+noncomputable def _root_.Stacks.CategoryTheory.Sheaf.standardResolutionULiftTermIso (n : ℕ) :
     (Under.post (X := A) (sheafCompose J commRingCatULift.{max u v w, w'})).obj
-        ((standardResolution.{v, u, w} J a).left.obj (op ⦋n⦌)) ≅
-      (standardResolution.{v, u, max w w'} J
+        ((Stacks.CategoryTheory.Sheaf.standardResolution.{v, u, w} J a).left.obj (op ⦋n⦌)) ≅
+      (Stacks.CategoryTheory.Sheaf.standardResolution.{v, u, max w w'} J
           ((sheafCompose J commRingCatULift.{max u v w, w'}).map a)).left.obj (op ⦋n⦌) :=
-  Functor.transportObjIso (Under.post (X := A) (sheafCompose J commRingCatULift.{max u v w, w'}))
-    (standardResolution_obj.{v, u, w} J a n)
-    (standardResolution_obj.{v, u, max w w'} J
+  Stacks.CategoryTheory.Functor.transportObjIso (Under.post (X := A) (sheafCompose J commRingCatULift.{max u v w, w'}))
+    (Stacks.CategoryTheory.Sheaf.standardResolution_obj.{v, u, w} J a n)
+    (Stacks.CategoryTheory.Sheaf.standardResolution_obj.{v, u, max w w'} J
         ((sheafCompose J commRingCatULift.{max u v w, w'}).map a) n)
-    (Functor.iterateCompIsoObj (standardResolutionComonadULiftIso.{u, v, w, w'} J A) (n + 1) rfl)
+    (Stacks.CategoryTheory.Functor.iterateCompIsoObj (Stacks.CategoryTheory.Sheaf.standardResolutionComonadULiftIso.{u, v, w, w'} J A) (n + 1) rfl)
 
 /-- The termwise comparison commutes with the face maps. -/
-lemma standardResolutionULiftTermIso_delta (n : ℕ) (j : Fin (n + 2)) :
+lemma _root_.Stacks.CategoryTheory.Sheaf.standardResolutionULiftTermIso_delta (n : ℕ) (j : Fin (n + 2)) :
     (Under.post (X := A) (sheafCompose J commRingCatULift.{max u v w, w'})).map
-        ((standardResolution.{v, u, w} J a).left.δ j) ≫
-        (standardResolutionULiftTermIso.{u, v, w, w'} J a n).hom =
-      (standardResolutionULiftTermIso.{u, v, w, w'} J a (n + 1)).hom ≫
-        (standardResolution.{v, u, max w w'} J
+        ((Stacks.CategoryTheory.Sheaf.standardResolution.{v, u, w} J a).left.δ j) ≫
+        (Stacks.CategoryTheory.Sheaf.standardResolutionULiftTermIso.{u, v, w, w'} J a n).hom =
+      (Stacks.CategoryTheory.Sheaf.standardResolutionULiftTermIso.{u, v, w, w'} J a (n + 1)).hom ≫
+        (Stacks.CategoryTheory.Sheaf.standardResolution.{v, u, max w w'} J
             ((sheafCompose J commRingCatULift.{max u v w, w'}).map a)).left.δ j :=
-  Functor.transportObjIso_naturality (Under.post (X := A)
+  Stacks.CategoryTheory.Functor.transportObjIso_naturality (Under.post (X := A)
       (sheafCompose J commRingCatULift.{max u v w, w'}))
-    (standardResolution_obj.{v, u, w} J a (n + 1))
-    (standardResolution_obj.{v, u, w} J a n)
-    (standardResolution_obj.{v, u, max w w'} J
+    (Stacks.CategoryTheory.Sheaf.standardResolution_obj.{v, u, w} J a (n + 1))
+    (Stacks.CategoryTheory.Sheaf.standardResolution_obj.{v, u, w} J a n)
+    (Stacks.CategoryTheory.Sheaf.standardResolution_obj.{v, u, max w w'} J
         ((sheafCompose J commRingCatULift.{max u v w, w'}).map a)
         (n + 1))
-    (standardResolution_obj.{v, u, max w w'} J
+    (Stacks.CategoryTheory.Sheaf.standardResolution_obj.{v, u, max w w'} J
         ((sheafCompose J commRingCatULift.{max u v w, w'}).map a) n)
-    (Functor.iterateCompIsoObj (standardResolutionComonadULiftIso.{u, v, w, w'} J A) (n + 2) rfl)
-    (Functor.iterateCompIsoObj (standardResolutionComonadULiftIso.{u, v, w, w'} J A) (n + 1) rfl)
-    (standardResolution_delta.{u, v, w} J a n j)
-    (standardResolution_delta.{u, v, max w w'} J
+    (Stacks.CategoryTheory.Functor.iterateCompIsoObj (Stacks.CategoryTheory.Sheaf.standardResolutionComonadULiftIso.{u, v, w, w'} J A) (n + 2) rfl)
+    (Stacks.CategoryTheory.Functor.iterateCompIsoObj (Stacks.CategoryTheory.Sheaf.standardResolutionComonadULiftIso.{u, v, w, w'} J A) (n + 1) rfl)
+    (Stacks.CategoryTheory.Sheaf.standardResolution_delta.{u, v, w} J a n j)
+    (Stacks.CategoryTheory.Sheaf.standardResolution_delta.{u, v, max w w'} J
         ((sheafCompose J commRingCatULift.{max u v w, w'}).map a) n j)
-    (Functor.iterateCompIsoObj_godementFace
-      (standardResolutionComonadULiftIso.{u, v, w, w'} J A)
-      (standardResolutionComonad.{v, u, w} J A).ε
-      (standardResolutionComonad.{v, u, max w w'} J
+    (Stacks.CategoryTheory.Functor.iterateCompIsoObj_godementFace
+      (Stacks.CategoryTheory.Sheaf.standardResolutionComonadULiftIso.{u, v, w, w'} J A)
+      (Stacks.CategoryTheory.Sheaf.standardResolutionComonad.{v, u, w} J A).ε
+      (Stacks.CategoryTheory.Sheaf.standardResolutionComonad.{v, u, max w w'} J
           ((sheafCompose J commRingCatULift.{max u v w, w'}).obj A)).ε
-      (standardResolutionComonadULiftIso_counit.{u, v, w, w'} J A) (n + 1) j rfl)
+      (Stacks.CategoryTheory.Sheaf.standardResolutionComonadULiftIso_counit.{u, v, w, w'} J A) (n + 1) j rfl)
 
 /-- The termwise comparison commutes with the degeneracy maps. -/
-lemma standardResolutionULiftTermIso_sigma (n : ℕ) (j : Fin (n + 1)) :
+lemma _root_.Stacks.CategoryTheory.Sheaf.standardResolutionULiftTermIso_sigma (n : ℕ) (j : Fin (n + 1)) :
     (Under.post (X := A) (sheafCompose J commRingCatULift.{max u v w, w'})).map
-        ((standardResolution.{v, u, w} J a).left.σ j) ≫
-        (standardResolutionULiftTermIso.{u, v, w, w'} J a (n + 1)).hom =
-      (standardResolutionULiftTermIso.{u, v, w, w'} J a n).hom ≫
-        (standardResolution.{v, u, max w w'} J
+        ((Stacks.CategoryTheory.Sheaf.standardResolution.{v, u, w} J a).left.σ j) ≫
+        (Stacks.CategoryTheory.Sheaf.standardResolutionULiftTermIso.{u, v, w, w'} J a (n + 1)).hom =
+      (Stacks.CategoryTheory.Sheaf.standardResolutionULiftTermIso.{u, v, w, w'} J a n).hom ≫
+        (Stacks.CategoryTheory.Sheaf.standardResolution.{v, u, max w w'} J
             ((sheafCompose J commRingCatULift.{max u v w, w'}).map a)).left.σ j :=
-  Functor.transportObjIso_naturality (Under.post (X := A)
+  Stacks.CategoryTheory.Functor.transportObjIso_naturality (Under.post (X := A)
       (sheafCompose J commRingCatULift.{max u v w, w'}))
-    (standardResolution_obj.{v, u, w} J a n)
-    (standardResolution_obj.{v, u, w} J a (n + 1))
-    (standardResolution_obj.{v, u, max w w'} J
+    (Stacks.CategoryTheory.Sheaf.standardResolution_obj.{v, u, w} J a n)
+    (Stacks.CategoryTheory.Sheaf.standardResolution_obj.{v, u, w} J a (n + 1))
+    (Stacks.CategoryTheory.Sheaf.standardResolution_obj.{v, u, max w w'} J
         ((sheafCompose J commRingCatULift.{max u v w, w'}).map a) n)
-    (standardResolution_obj.{v, u, max w w'} J
+    (Stacks.CategoryTheory.Sheaf.standardResolution_obj.{v, u, max w w'} J
         ((sheafCompose J commRingCatULift.{max u v w, w'}).map a)
         (n + 1))
-    (Functor.iterateCompIsoObj (standardResolutionComonadULiftIso.{u, v, w, w'} J A) (n + 1) rfl)
-    (Functor.iterateCompIsoObj (standardResolutionComonadULiftIso.{u, v, w, w'} J A) (n + 2) rfl)
-    (standardResolution_sigma.{u, v, w} J a n j)
-    (standardResolution_sigma.{u, v, max w w'} J
+    (Stacks.CategoryTheory.Functor.iterateCompIsoObj (Stacks.CategoryTheory.Sheaf.standardResolutionComonadULiftIso.{u, v, w, w'} J A) (n + 1) rfl)
+    (Stacks.CategoryTheory.Functor.iterateCompIsoObj (Stacks.CategoryTheory.Sheaf.standardResolutionComonadULiftIso.{u, v, w, w'} J A) (n + 2) rfl)
+    (Stacks.CategoryTheory.Sheaf.standardResolution_sigma.{u, v, w} J a n j)
+    (Stacks.CategoryTheory.Sheaf.standardResolution_sigma.{u, v, max w w'} J
         ((sheafCompose J commRingCatULift.{max u v w, w'}).map a) n j)
-    (Functor.iterateCompIsoObj_godementDegeneracy
-      (standardResolutionComonadULiftIso.{u, v, w, w'} J A)
-      (standardResolutionComonad.{v, u, w} J A).δ
-      (standardResolutionComonad.{v, u, max w w'} J
+    (Stacks.CategoryTheory.Functor.iterateCompIsoObj_godementDegeneracy
+      (Stacks.CategoryTheory.Sheaf.standardResolutionComonadULiftIso.{u, v, w, w'} J A)
+      (Stacks.CategoryTheory.Sheaf.standardResolutionComonad.{v, u, w} J A).δ
+      (Stacks.CategoryTheory.Sheaf.standardResolutionComonad.{v, u, max w w'} J
           ((sheafCompose J commRingCatULift.{max u v w, w'}).obj A)).δ
-      (standardResolutionComonadULiftIso_comul.{u, v, w, w'} J A) n j rfl)
+      (Stacks.CategoryTheory.Sheaf.standardResolutionComonadULiftIso_comul.{u, v, w, w'} J A) n j rfl)
 
 /-- **The lift of the standard resolution of `a` is the standard resolution of `↑a`**, as
 simplicial sheaves of `↑A`-algebras. -/
-noncomputable def standardResolutionULiftIso :
-    (standardResolution.{v, u, w} J a).left ⋙ Under.post (X := A)
+noncomputable def _root_.Stacks.CategoryTheory.Sheaf.standardResolutionULiftIso :
+    (Stacks.CategoryTheory.Sheaf.standardResolution.{v, u, w} J a).left ⋙ Under.post (X := A)
         (sheafCompose J commRingCatULift.{max u v w, w'}) ≅
-      (standardResolution.{v, u, max w w'} J
+      (Stacks.CategoryTheory.Sheaf.standardResolution.{v, u, max w w'} J
           ((sheafCompose J commRingCatULift.{max u v w, w'}).map a)).left :=
-  SimplicialObject.isoCompOfFacesAndDegeneracies
+  Stacks.CategoryTheory.SimplicialObject.isoCompOfFacesAndDegeneracies
     (Under.post (X := A) (sheafCompose J commRingCatULift.{max u v w, w'}))
-    (standardResolution.{v, u, w} J a).left
-    (standardResolution.{v, u, max w w'} J
+    (Stacks.CategoryTheory.Sheaf.standardResolution.{v, u, w} J a).left
+    (Stacks.CategoryTheory.Sheaf.standardResolution.{v, u, max w w'} J
         ((sheafCompose J commRingCatULift.{max u v w, w'}).map a)).left
-    (standardResolutionULiftTermIso.{u, v, w, w'} J a)
-    (standardResolutionULiftTermIso_delta.{u, v, w, w'} J a)
-    (standardResolutionULiftTermIso_sigma.{u, v, w, w'} J a)
+    (Stacks.CategoryTheory.Sheaf.standardResolutionULiftTermIso.{u, v, w, w'} J a)
+    (Stacks.CategoryTheory.Sheaf.standardResolutionULiftTermIso_delta.{u, v, w, w'} J a)
+    (Stacks.CategoryTheory.Sheaf.standardResolutionULiftTermIso_sigma.{u, v, w, w'} J a)
 
 /-- The components of the simplicial comparison are the termwise comparisons. -/
-lemma standardResolutionULiftIso_hom_app (n : ℕ) :
-    (standardResolutionULiftIso.{u, v, w, w'} J a).hom.app (op ⦋n⦌) =
-      (standardResolutionULiftTermIso.{u, v, w, w'} J a n).hom :=
+lemma _root_.Stacks.CategoryTheory.Sheaf.standardResolutionULiftIso_hom_app (n : ℕ) :
+    (Stacks.CategoryTheory.Sheaf.standardResolutionULiftIso.{u, v, w, w'} J a).hom.app (op ⦋n⦌) =
+      (Stacks.CategoryTheory.Sheaf.standardResolutionULiftTermIso.{u, v, w, w'} J a n).hom :=
   rfl
 
 /-- In degree zero the termwise comparison carries the augmentation of the standard resolution of
 `↑a` to the lift of the augmentation of the standard resolution of `a`. -/
-lemma standardResolutionULiftTermIso_augmentation_zero :
-    (standardResolutionULiftTermIso.{u, v, w, w'} J a 0).hom ≫
-        (standardResolution.{v, u, max w w'} J
+lemma _root_.Stacks.CategoryTheory.Sheaf.standardResolutionULiftTermIso_augmentation_zero :
+    (Stacks.CategoryTheory.Sheaf.standardResolutionULiftTermIso.{u, v, w, w'} J a 0).hom ≫
+        (Stacks.CategoryTheory.Sheaf.standardResolution.{v, u, max w w'} J
             ((sheafCompose J commRingCatULift.{max u v w, w'}).map a)).hom.app (op ⦋0⦌) =
       (Under.post (X := A) (sheafCompose J commRingCatULift.{max u v w, w'})).map
-          ((standardResolution.{v, u, w} J a).hom.app (op ⦋0⦌)) ≫ 𝟙 _ :=
-  Functor.transportObjIso_hom_comp_counit
-    (standardResolutionComonadULiftIso.{u, v, w, w'} J A)
-    (standardResolutionComonad.{v, u, w} J A).ε
-    (standardResolutionComonad.{v, u, max w w'} J
+          ((Stacks.CategoryTheory.Sheaf.standardResolution.{v, u, w} J a).hom.app (op ⦋0⦌)) ≫ 𝟙 _ :=
+  Stacks.CategoryTheory.Functor.transportObjIso_hom_comp_counit
+    (Stacks.CategoryTheory.Sheaf.standardResolutionComonadULiftIso.{u, v, w, w'} J A)
+    (Stacks.CategoryTheory.Sheaf.standardResolutionComonad.{v, u, w} J A).ε
+    (Stacks.CategoryTheory.Sheaf.standardResolutionComonad.{v, u, max w w'} J
         ((sheafCompose J commRingCatULift.{max u v w, w'}).obj A)).ε
-    (standardResolutionComonadULiftIso_counit.{u, v, w, w'} J A)
-    (standardResolution_obj.{v, u, w} J a 0)
-    (standardResolution_obj.{v, u, max w w'} J
+    (Stacks.CategoryTheory.Sheaf.standardResolutionComonadULiftIso_counit.{u, v, w, w'} J A)
+    (Stacks.CategoryTheory.Sheaf.standardResolution_obj.{v, u, w} J a 0)
+    (Stacks.CategoryTheory.Sheaf.standardResolution_obj.{v, u, max w w'} J
         ((sheafCompose J commRingCatULift.{max u v w, w'}).map a) 0) rfl
-    (standardResolution_augmentation_app_zero.{u, v, w} J a)
-    (standardResolution_augmentation_app_zero.{u, v, max w w'} J
+    (Stacks.CategoryTheory.Sheaf.standardResolution_augmentation_app_zero.{u, v, w} J a)
+    (Stacks.CategoryTheory.Sheaf.standardResolution_augmentation_app_zero.{u, v, max w w'} J
         ((sheafCompose J commRingCatULift.{max u v w, w'}).map a)) rfl
 
 /-- The simplicial comparison of the standard resolutions is compatible with their augmentations
 in every degree. -/
-lemma standardResolutionULiftIso_hom_app_comp_augmentation (n : ℕ) :
-    (standardResolutionULiftIso.{u, v, w, w'} J a).hom.app (op ⦋n⦌) ≫
-        (standardResolution.{v, u, max w w'} J
+lemma _root_.Stacks.CategoryTheory.Sheaf.standardResolutionULiftIso_hom_app_comp_augmentation (n : ℕ) :
+    (Stacks.CategoryTheory.Sheaf.standardResolutionULiftIso.{u, v, w, w'} J a).hom.app (op ⦋n⦌) ≫
+        (Stacks.CategoryTheory.Sheaf.standardResolution.{v, u, max w w'} J
             ((sheafCompose J commRingCatULift.{max u v w, w'}).map a)).hom.app (op ⦋n⦌) =
       (Under.post (X := A) (sheafCompose J commRingCatULift.{max u v w, w'})).map
-          ((standardResolution.{v, u, w} J a).hom.app (op ⦋n⦌)) := by
-  refine (SimplicialObject.hom_comp_toConst_of_zero
-    (SimplicialObject.mapToConst (Under.post (X := A)
+          ((Stacks.CategoryTheory.Sheaf.standardResolution.{v, u, w} J a).hom.app (op ⦋n⦌)) := by
+  refine (Stacks.CategoryTheory.SimplicialObject.hom_comp_toConst_of_zero
+    (Stacks.CategoryTheory.SimplicialObject.mapToConst (Under.post (X := A)
         (sheafCompose J commRingCatULift.{max u v w, w'}))
-      (standardResolution.{v, u, w} J a).hom)
-    (standardResolution.{v, u, max w w'} J
+      (Stacks.CategoryTheory.Sheaf.standardResolution.{v, u, w} J a).hom)
+    (Stacks.CategoryTheory.Sheaf.standardResolution.{v, u, max w w'} J
         ((sheafCompose J commRingCatULift.{max u v w, w'}).map a)).hom
-    (standardResolutionULiftIso.{u, v, w, w'} J a) (𝟙 _) ?_ n).trans (Category.comp_id _)
-  rw [standardResolutionULiftIso_hom_app.{u, v, w, w'}]
-  exact standardResolutionULiftTermIso_augmentation_zero.{u, v, w, w'} J a
+    (Stacks.CategoryTheory.Sheaf.standardResolutionULiftIso.{u, v, w, w'} J a) (𝟙 _) ?_ n).trans (Category.comp_id _)
+  rw [Stacks.CategoryTheory.Sheaf.standardResolutionULiftIso_hom_app.{u, v, w, w'}]
+  exact Stacks.CategoryTheory.Sheaf.standardResolutionULiftTermIso_augmentation_zero.{u, v, w, w'} J a
 
 /-- The comparison of the standard resolutions of `a` and of `↑a` in a simplicial degree, as an
 isomorphism of sheaves of commutative rings `↑P_n ≅ P_n(↑a)`. -/
-noncomputable def resolutionULiftIso (n : SimplexCategoryᵒᵖ) :
-    (sheafCompose J commRingCatULift.{max u v w, w'}).obj (resolutionTerm.{u, v, w} J a n) ≅
-        resolutionTerm.{u, v, max w w'} J
+noncomputable def _root_.Stacks.CategoryTheory.Sheaf.resolutionULiftIso (n : SimplexCategoryᵒᵖ) :
+    (sheafCompose J commRingCatULift.{max u v w, w'}).obj (Stacks.CategoryTheory.Sheaf.resolutionTerm.{u, v, w} J a n) ≅
+        Stacks.CategoryTheory.Sheaf.resolutionTerm.{u, v, max w w'} J
             ((sheafCompose J commRingCatULift.{max u v w, w'}).map a) n :=
   (Under.forget ((sheafCompose J commRingCatULift.{max u v w, w'}).obj A)).mapIso
-      ((standardResolutionULiftIso.{u, v, w, w'} J a).app n)
+      ((Stacks.CategoryTheory.Sheaf.standardResolutionULiftIso.{u, v, w, w'} J a).app n)
 
 /-- The degreewise comparison of the standard resolutions is a map of `↑A`-algebras. -/
-lemma resolutionULiftIso_base (n : SimplexCategoryᵒᵖ) :
-    (sheafCompose J commRingCatULift.{max u v w, w'}).map (resolutionBase.{u, v, w} J a n) ≫
-        (resolutionULiftIso.{u, v, w, w'} J a n).hom =
-      resolutionBase.{u, v, max w w'} J
+lemma _root_.Stacks.CategoryTheory.Sheaf.resolutionULiftIso_base (n : SimplexCategoryᵒᵖ) :
+    (sheafCompose J commRingCatULift.{max u v w, w'}).map (Stacks.CategoryTheory.Sheaf.resolutionBase.{u, v, w} J a n) ≫
+        (Stacks.CategoryTheory.Sheaf.resolutionULiftIso.{u, v, w, w'} J a n).hom =
+      Stacks.CategoryTheory.Sheaf.resolutionBase.{u, v, max w w'} J
           ((sheafCompose J commRingCatULift.{max u v w, w'}).map a) n :=
-  Under.w ((standardResolutionULiftIso.{u, v, w, w'} J a).hom.app n)
+  Under.w ((Stacks.CategoryTheory.Sheaf.standardResolutionULiftIso.{u, v, w, w'} J a).hom.app n)
 
 /-- The degreewise comparison of the standard resolutions is compatible with the
 augmentations. -/
-lemma resolutionULiftIso_augmentation (n : SimplexCategoryᵒᵖ) :
-    (resolutionULiftIso.{u, v, w, w'} J a n).hom ≫
-        resolutionAugmentation.{u, v, max w w'} J
+lemma _root_.Stacks.CategoryTheory.Sheaf.resolutionULiftIso_augmentation (n : SimplexCategoryᵒᵖ) :
+    (Stacks.CategoryTheory.Sheaf.resolutionULiftIso.{u, v, w, w'} J a n).hom ≫
+        Stacks.CategoryTheory.Sheaf.resolutionAugmentation.{u, v, max w w'} J
             ((sheafCompose J commRingCatULift.{max u v w, w'}).map a) n =
       (sheafCompose J commRingCatULift.{max u v w, w'}).map
-          (resolutionAugmentation.{u, v, w} J a n) :=
+          (Stacks.CategoryTheory.Sheaf.resolutionAugmentation.{u, v, w} J a n) :=
   congrArg (fun k ↦ k.right)
-    (standardResolutionULiftIso_hom_app_comp_augmentation.{u, v, w, w'} J a n.unop.len)
+    (Stacks.CategoryTheory.Sheaf.standardResolutionULiftIso_hom_app_comp_augmentation.{u, v, w, w'} J a n.unop.len)
 
 /-- The degreewise comparison of the standard resolutions is natural in the simplicial
 variable. -/
-lemma resolutionULiftIso_naturality {i j : SimplexCategoryᵒᵖ} (g : i ⟶ j) :
+lemma _root_.Stacks.CategoryTheory.Sheaf.resolutionULiftIso_naturality {i j : SimplexCategoryᵒᵖ} (g : i ⟶ j) :
     (sheafCompose J commRingCatULift.{max u v w, w'}).map
-        ((standardResolution.{v, u, w} J a).left.map g).right ≫
-        (resolutionULiftIso.{u, v, w, w'} J a j).hom =
-      (resolutionULiftIso.{u, v, w, w'} J a i).hom ≫
-        ((standardResolution.{v, u, max w w'} J
+        ((Stacks.CategoryTheory.Sheaf.standardResolution.{v, u, w} J a).left.map g).right ≫
+        (Stacks.CategoryTheory.Sheaf.resolutionULiftIso.{u, v, w, w'} J a j).hom =
+      (Stacks.CategoryTheory.Sheaf.resolutionULiftIso.{u, v, w, w'} J a i).hom ≫
+        ((Stacks.CategoryTheory.Sheaf.standardResolution.{v, u, max w w'} J
             ((sheafCompose J commRingCatULift.{max u v w, w'}).map a)).left.map g).right :=
-  congrArg (fun k ↦ k.right) ((standardResolutionULiftIso.{u, v, w, w'} J a).hom.naturality g)
+  congrArg (fun k ↦ k.right) ((Stacks.CategoryTheory.Sheaf.standardResolutionULiftIso.{u, v, w, w'} J a).hom.naturality g)
 
 end Resolution
 

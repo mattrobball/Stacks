@@ -45,6 +45,7 @@ is exact, i.e. `α` is injective and `ker β = im α`. For an `R`-module `M`, th
 
 @[expose] public section
 
+namespace Stacks
 /-- For `a ∣ c` and an away-localization `C` of `R` at `c`, the canonical `R`-linear map
 `R_a → C`, induced by the universal property of `Localization.Away a`. -/
 noncomputable def awayLinearMap (R : Type*) [CommRing R] (a : R) {C : Type*} [CommRing C]
@@ -431,3 +432,5 @@ theorem bigLambda_injective_iff_bigPhi_injective
     Function.Injective (bigLambda (M := M) n f) ↔ Function.Injective (bigPhi (M := M) n f) := by
   rw [bigLambda_injective_iff_powerTorsion, bigPhi_injective_iff_commonAnnihilator]
   exact ker_torsion_inter_eq_zero_iff_common_annihilator_eq_zero n f
+end
+end Stacks

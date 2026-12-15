@@ -36,15 +36,17 @@ the index type and no hypothesis on the diagonal is therefore assumed, unlike
 * [Stacks Project, Tag 02WO](https://stacks.math.columbia.edu/tag/02WO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 02WQ.** Let `G` be the coproduct, in fppf sheaves over `S`, of algebraic spaces
 `Fᵢ`, and let `aᵢ : Uᵢ → Fᵢ` be surjective étale charts whose coproduct `∐ Uᵢ` of underlying
@@ -65,10 +67,10 @@ theorem isAlgebraicSpace_of_isColimit_of_contains
     (jj : ∀ i, Fᵢ i ⟶ G) (hcoprod : IsColimit (Cofan.mk G jj))
     (Uᵢ : I → BigFppfOver B S hS) (aᵢ : ∀ i, yoneda.obj (Uᵢ i) ⟶ (Fᵢ i).obj)
     (hsurjᵢ : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (aᵢ i))
     (hetᵢ : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (aᵢ i))
     (hsum : B.Contains (∐ fun i => (BigFppfOver.toScheme B S hS).obj (Uᵢ i))) :
     IsAlgebraicSpace B S hS G.obj := by
@@ -79,3 +81,4 @@ theorem isAlgebraicSpace_of_isColimit_of_contains
 end AlgebraicGeometry.Space
 
 end
+end Stacks

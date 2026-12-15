@@ -94,22 +94,24 @@ source's own argument and not in this development.
   in a Grothendieck abelian category.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w w'' w' u
 
 attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory'
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable (A : Type u) [Category.{0} A] [Abelian A] [HasDerivedCategory.{w'} A]
   (K : CochainComplex A ℤ) [HasDerivedCategory.{w} (ModuleCat.{0} ℤ)]
-  (h : (homToDerivedCategory A K).IsRightDerivable
-    (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))
-  (hf : (homToDerivedCategoryForget A K).IsRightDerivable
-    (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))
+  (h : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategory A K)
+    (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))))
+  (hf : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategoryForget A K)
+    (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))))
 
 /-- **The comparison `β` of Tag 09LK's reduction clause.** The canonical unit
 `Hom(K, -) ⟶ Q ⋙ R Hom(K, -)` of Tag 09LK's `D(E, d)`-valued functor, pushed along the forgetful
@@ -252,3 +254,4 @@ theorem derivedHom_isRightDerivedFunctor_isTriangulated_isIso_of_isGrothendieckA
 end CochainComplex
 
 end
+end Stacks

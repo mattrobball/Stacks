@@ -35,14 +35,14 @@ variable {X : Scheme.{u}} (𝒞 : X.Modules)
 def pullRes {Q : (space 𝒞).Opens} (hQ : Q ≤ proj 𝒞 ⁻¹ᵁ V) (x : Γ(module 𝒞, V)) :
     Γ((Scheme.Modules.pullback (proj 𝒞)).obj (module 𝒞), Q) :=
   ((Scheme.Modules.pullback (proj 𝒞)).obj (module 𝒞)).presheaf.map (homOfLE hQ).op
-    (unitSection (proj 𝒞) (module 𝒞) V x)
+    (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (proj 𝒞) (module 𝒞) V x)
 
 /-- `u(π^*x) = ψ₁(x)` on an open `Q ⊆ π⁻¹V`. -/
 theorem taut_pullRes {Q : (space 𝒞).Opens} (hQ : Q ≤ proj 𝒞 ⁻¹ᵁ V) (x : Γ(module 𝒞, V)) :
     Scheme.Modules.Hom.app (taut 𝒞) Q (pullRes 𝒞 hQ x) =
       (twist 𝒞).presheaf.map (homOfLE hQ).op
         (((twistData 𝒞).ψ 1).val.app (op V)
-          ((Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op V) x)) :=
+          ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op V) x)) :=
   (PresheafOfModules.naturality_apply (taut 𝒞).val (homOfLE hQ).op _).trans
     (congrArg _ (taut_unitSection 𝒞 V x))
 
@@ -55,7 +55,7 @@ theorem sndUnit_pullRes {Q : (space 𝒞).Opens} (hQ : Q ≤ proj 𝒞 ⁻¹ᵁ 
   (PresheafOfModules.naturality_apply (sndUnit 𝒞).val (homOfLE hQ).op _).trans
     (congrArg _ (sndUnit_unitSection 𝒞 V x))
 
-omit [SheafOfModules.IsFiniteLocallyFree 𝒞] in
+omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree 𝒞] in
 /-- The function `snd(T) = 1`. -/
 theorem snd_sectionT :
     Scheme.Modules.Hom.app (snd 𝒞) V
@@ -63,7 +63,7 @@ theorem snd_sectionT :
   rw [sectionT_restrict, ← app_comp, inr_snd]
   rfl
 
-omit [SheafOfModules.IsFiniteLocallyFree 𝒞] in
+omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree 𝒞] in
 /-- The function `snd(m) = 0` for a section `m` of `𝒞`. -/
 theorem snd_inl (m : Γ(𝒞, V)) :
     Scheme.Modules.Hom.app (snd 𝒞) V (Scheme.Modules.Hom.app (inl 𝒞) V m) = 0 := by

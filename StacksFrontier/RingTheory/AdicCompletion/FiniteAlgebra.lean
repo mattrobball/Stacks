@@ -81,7 +81,7 @@ adic completion, local ring, finite module, primes lying over, product decomposi
 
 namespace Stacks.AdicCompletion.LocalFiniteFibre
 
-open IsLocalRing _root_.AdicCompletion
+open IsLocalRing _root_.AdicCompletion _root_.Stacks.AdicCompletion
 
 section Cofinal
 
@@ -254,7 +254,7 @@ of `S`, and the latter is a finite module over `R^∧ = lim R/mᵏ`. -/
 @[stacks 0394 "Stated without the source's finite generation of `n`, which no step needs; the \
 `m`-adic completion of `S` appears as a completion along the ideal `mS` of `S` in the first \
 conjunct and along `m` in the second. See the module docstring.", sga "1 I 2.1" "(i) => (iii)"]
-public theorem AdicCompletion.nonempty_algEquiv_map_and_finite
+public theorem _root_.Stacks.AdicCompletion.nonempty_algEquiv_map_and_finite
     {R S : Type*} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S] [Algebra R S]
     [IsLocalHom (algebraMap R S)] (hm : (maximalIdeal R).FG)
     [Module.Finite R (S ⧸ (maximalIdeal R).map (algebraMap R S))] :
@@ -295,7 +295,7 @@ private theorem nonempty_algEquiv_tensor_tensor {R S : Type*} [CommRing R] [Comm
 
 section AdicCompletionPi
 
-open _root_.AdicCompletion
+open _root_.AdicCompletion _root_.Stacks.AdicCompletion
 
 /-- Any two levels of an element of an adic completion have a common representative. -/
 public theorem exists_evalₐ_eq_mk {R : Type*} [CommRing R] (I : Ideal R) {m n : ℕ} (hmn : m ≤ n)
@@ -977,7 +977,7 @@ local ring of `R` at `p` and, for each of the (finitely many) primes `q` of `S` 
 @[stacks 07N9 "The source's middle term `(S_p)^∧` is Mathlib's \
 `AdicCompletion.ofTensorProductEquivOfFiniteNoetherian` over `Rₚ`; the two outer terms are \
 identified here. See the module docstring."]
-public theorem AdicCompletion.nonempty_algEquiv_pi_primesOver
+public theorem _root_.Stacks.AdicCompletion.nonempty_algEquiv_pi_primesOver
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [IsNoetherianRing R]
     [Module.Finite R S] (p : Ideal R) [p.IsPrime]
     (Rp : Type*) [CommRing Rp] [Algebra R Rp] [IsLocalization.AtPrime Rp p] [IsLocalRing Rp]

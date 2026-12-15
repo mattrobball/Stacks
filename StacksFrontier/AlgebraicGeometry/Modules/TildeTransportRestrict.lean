@@ -45,7 +45,7 @@ that with restriction along `e.inv` by uniqueness of left adjoints.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry StrictlyPerfect TopologicalSpace
+open CategoryTheory AlgebraicGeometry _root_.Stacks.StrictlyPerfect TopologicalSpace
 open Stacks.Cohomology.TransportAlongIso (ringedSpaceIsoOfSchemeIso)
 
 universe u
@@ -58,8 +58,8 @@ along its inverse.**  For `e : W ≅ Z` the equivalence
 isomorphism of ringed spaces has underlying functor the direct image along `e.hom`, which is
 `AlgebraicGeometry.Scheme.Modules.pushforward e.hom`; that functor is left adjoint to the
 direct image along `e.inv`, as is restriction along `e.inv`, so the two agree. -/
-def moduleEquivFunctorIsoRestrictFunctor {W Z : Scheme.{u}} (e : W ≅ Z) :
-    (moduleEquivOfIso (ringedSpaceIsoOfSchemeIso e)).functor ≅
+def _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.moduleEquivFunctorIsoRestrictFunctor {W Z : Scheme.{u}} (e : W ≅ Z) :
+    (Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.moduleEquivOfIso (ringedSpaceIsoOfSchemeIso e)).functor ≅
       Scheme.Modules.restrictFunctor e.inv :=
   (Stacks.AlgebraicGeometry.OpenBaseChange.restrictFunctorIsoPushforwardInv e.symm).symm
 

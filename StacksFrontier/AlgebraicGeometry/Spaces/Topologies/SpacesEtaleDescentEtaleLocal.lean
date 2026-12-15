@@ -44,15 +44,17 @@ the base change `X ×_Y Y i ⟶ Y i` of `f` along each member and for the base c
 * [Stacks Project, Tag 03LR](https://stacks.math.columbia.edu/tag/03LR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pseudofunctor
 
 universe t u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The inverse-image 2-cell of a cartesian square -/
 
@@ -99,7 +101,7 @@ theorem spacesEtalePseudofunctor_isoMapOfCommSq_hom (w : i ≫ f = f' ≫ g) :
           (spacesEtalePseudofunctor B S hS).map k.op.toLoc) w.symm)).toNatTrans) ≫
         ((spacesEtalePseudofunctor B S hS).mapComp f.op.toLoc i.op.toLoc).hom.toNatTrans :=
   (congrArg (fun e => e.hom.toNatTrans)
-    (Pseudofunctor.isoMapOfCommSq_eq_comp (spacesEtalePseudofunctor B S hS) w)).trans
+    (CategoryTheory.Pseudofunctor.isoMapOfCommSq_eq_comp (spacesEtalePseudofunctor B S hS) w)).trans
       (Category.assoc _ _ _).symm
 
 /-- The identification of the `map`s of two equal morphisms, read on the underlying
@@ -153,12 +155,12 @@ theorem spacesToposBaseChangeSquare_eq (sq : IsPullback i f' f g) :
 of Stacks 03LR, part (1).** -/
 theorem mateEquiv_spacesEtalePseudofunctor_isoMapOfCommSq (sq : IsPullback i f' f g) :
     (mateEquiv (spacesEtaleAdjunction B S hS f) (spacesEtaleAdjunction B S hS f')
-        (commSqTwoSquare (spacesEtalePseudofunctor B S hS) sq.w)) =
+        (CategoryTheory.Pseudofunctor.commSqTwoSquare (spacesEtalePseudofunctor B S hS) sq.w)) =
       spacesToposBaseChangeSquare B S hS i f' f g sq := by
   have key := iterated_mateEquiv_conjugateEquiv (spacesEtaleAdjunction B S hS f)
     (spacesEtaleAdjunction B S hS f') (spacesEtaleAdjunction B S hS g)
     (spacesEtaleAdjunction B S hS i)
-    (commSqTwoSquare (spacesEtalePseudofunctor B S hS) sq.w)
+    (CategoryTheory.Pseudofunctor.commSqTwoSquare (spacesEtalePseudofunctor B S hS) sq.w)
   rw [conjugateEquiv_spacesEtalePseudofunctor_isoMapOfCommSq B S hS i f' f g sq.w] at key
   rw [spacesToposBaseChangeSquare_eq B S hS i f' f g sq]
   exact (Equiv.eq_symm_apply (mateEquiv (spacesEtaleAdjunction B S hS i)
@@ -170,7 +172,7 @@ inverse-image comparison is invertible. -/
 theorem isIso_mateEquiv_spacesEtalePseudofunctor_isoMapOfCommSq (sq : IsPullback i f' f g)
     (hg : IsEtale B S hS g.hom) :
     IsIso (mateEquiv (spacesEtaleAdjunction B S hS f) (spacesEtaleAdjunction B S hS f')
-      (commSqTwoSquare (spacesEtalePseudofunctor B S hS) sq.w)) :=
+      (CategoryTheory.Pseudofunctor.commSqTwoSquare (spacesEtalePseudofunctor B S hS) sq.w)) :=
   (congrArg IsIso (mateEquiv_spacesEtalePseudofunctor_isoMapOfCommSq B S hS i f' f g sq)).mpr
     (isIso_spacesToposBaseChangeSquare B S hS i f' f g sq hg)
 
@@ -234,10 +236,10 @@ theorem isIso_mateEquiv_commSqTwoSquare {X' Y' : AlgebraicSpaces B S hS}
     (M : (spacesEtalePseudofunctor B S hS).obj (.mk (.op X))) :
     IsIso ((mateEquiv (spacesEtalePseudofunctorAdjunction B S hS f)
       (spacesEtalePseudofunctorAdjunction B S hS f')
-      (commSqTwoSquare (spacesEtalePseudofunctor B S hS) sq.w)).app M) := by
+      (CategoryTheory.Pseudofunctor.commSqTwoSquare (spacesEtalePseudofunctor B S hS) sq.w)).app M) := by
   have h : IsIso (mateEquiv (spacesEtalePseudofunctorAdjunction B S hS f)
       (spacesEtalePseudofunctorAdjunction B S hS f')
-      (commSqTwoSquare (spacesEtalePseudofunctor B S hS) sq.w)) :=
+      (CategoryTheory.Pseudofunctor.commSqTwoSquare (spacesEtalePseudofunctor B S hS) sq.w)) :=
     isIso_mateEquiv_spacesEtalePseudofunctor_isoMapOfCommSq B S hS i f' f g sq hg
   exact NatIso.isIso_app_of_isIso _ M
 
@@ -251,12 +253,12 @@ theorem isIso_singletonPullFunctor_map_counit_of_isEtale
     [((spacesEtalePseudofunctor B S hS).toDescentData
       (fun _ : Unit => PP.p₂)).IsEquivalence]
     (D : (spacesEtalePseudofunctor B S hS).DescentData (fun _ : Unit => f)) :
-    IsIso ((Pseudofunctor.singletonPullFunctor (spacesEtalePseudofunctor B S hS) f gv PP
+    IsIso ((CategoryTheory.Pseudofunctor.singletonPullFunctor (spacesEtalePseudofunctor B S hS) f gv PP
         PP.isPullback.w).map
-      ((Pseudofunctor.singletonDescentAdjunction (spacesEtalePseudofunctor B S hS) f XX
+      ((CategoryTheory.Pseudofunctor.singletonDescentAdjunction (spacesEtalePseudofunctor B S hS) f XX
         (spacesEtalePseudofunctorAdjunction B S hS f)
         (spacesEtalePseudofunctorAdjunction B S hS XX.p)).counit.app D)) :=
-  Pseudofunctor.isIso_singletonPullFunctor_map_counit
+  CategoryTheory.Pseudofunctor.isIso_singletonPullFunctor_map_counit
     (spacesEtalePseudofunctor B S hS) f gv PP XX QQ PP.isPullback.w j hjp.w hs₁ hs₂
     (spacesEtalePseudofunctorAdjunction B S hS f)
     (spacesEtalePseudofunctorAdjunction B S hS XX.p)
@@ -298,28 +300,28 @@ theorem isIso_singletonDescentAdjunction_counit
     (hY : ∀ i, ((spacesEtalePseudofunctor B S hS).toDescentData
       (fun _ : Unit => (spacesChosenPullback B S hS f (g i)).p₂)).IsEquivalence)
     (D : (spacesEtalePseudofunctor B S hS).DescentData (fun _ : Unit => f)) :
-    IsIso ((Pseudofunctor.singletonDescentAdjunction (spacesEtalePseudofunctor B S hS) f
+    IsIso ((CategoryTheory.Pseudofunctor.singletonDescentAdjunction (spacesEtalePseudofunctor B S hS) f
       (spacesChosenPullback B S hS f f) (spacesEtalePseudofunctorAdjunction B S hS f)
       (spacesEtalePseudofunctorAdjunction B S hS
         (spacesChosenPullback B S hS f f).p)).counit.app D) := by
-  apply Pseudofunctor.descentData_isIso_of_components
+  apply CategoryTheory.Pseudofunctor.descentData_isIso_of_components
   intro ⟨⟩
-  refine Pseudofunctor.isIso_of_descent_components _
+  refine CategoryTheory.Pseudofunctor.isIso_of_descent_components _
     (fun i => (spacesChosenPullback B S hS f (g i)).p₁)
     (isEquivalence_toDescentData_spacesChosenPullback_p₁ B S hS Ycov g hg f) _ fun i ↦ ?_
   have := hY i
   let XX := spacesChosenPullback B S hS f f
   let PP := spacesChosenPullback B S hS f (g i)
   let ZZ := spacesChosenPullback B S hS XX.p (g i)
-  let QQ := ChosenPullback.baseChangedSelf f (g i) PP XX ZZ
-  have hQp : QQ.p = ZZ.p₂ := ChosenPullback.baseChangedSelf_p f (g i) PP XX ZZ
+  let QQ := CategoryTheory.Limits.ChosenPullback.baseChangedSelf f (g i) PP XX ZZ
+  have hQp : QQ.p = ZZ.p₂ := CategoryTheory.Limits.ChosenPullback.baseChangedSelf_p f (g i) PP XX ZZ
   have hZ : IsPullback ZZ.p₁ QQ.p XX.p (g i) := hQp ▸ ZZ.isPullback
   have := isIso_singletonPullFunctor_map_counit_of_isEtale B S hS f (g i) (hg.etale i)
     PP XX QQ ZZ.p₁ hZ
-    (ChosenPullback.baseChangedSelf_p₁_fst f (g i) PP XX ZZ)
-    (ChosenPullback.baseChangedSelf_p₂_fst f (g i) PP XX ZZ) D
+    (CategoryTheory.Limits.ChosenPullback.baseChangedSelf_p₁_fst f (g i) PP XX ZZ)
+    (CategoryTheory.Limits.ChosenPullback.baseChangedSelf_p₂_fst f (g i) PP XX ZZ) D
   exact @Functor.map_isIso _ _ _ _ _ _
-    (Pseudofunctor.DescentData.component (spacesEtalePseudofunctor B S hS)
+    (CategoryTheory.Pseudofunctor.DescentData.component (spacesEtalePseudofunctor B S hS)
       (fun _ : Unit => PP.p₂) ()) _ this
 
 /-- Effective descent along the base change of `f` along `t` makes the pseudofunctor a prestack
@@ -330,7 +332,7 @@ private theorem isPrestackFor_pullback_singleton_of_equivalence {T : AlgebraicSp
       (fun _ : Unit => (spacesChosenPullback B S hS f t).p₂)).IsEquivalence) :
     (spacesEtalePseudofunctor B S hS).IsPrestackFor
       ((Sieve.ofArrows (fun _ : Unit => X) (fun _ => f)).pullback t).arrows :=
-  Pseudofunctor.isPrestackFor_pullback_of_equivalence _ (fun _ : Unit => f) t
+  CategoryTheory.Pseudofunctor.isPrestackFor_pullback_of_equivalence _ (fun _ : Unit => f) t
     (fun _ => (spacesChosenPullback B S hS f t).pullback)
     (fun _ => (spacesChosenPullback B S hS f t).p₂)
     (fun _ => (spacesChosenPullback B S hS f t).p₁)
@@ -347,12 +349,12 @@ theorem isPrestackFor_ofArrows_singleton
         (spacesChosenPullback B S hS (g i) (g j)).p).p₂)).IsEquivalence) :
     (spacesEtalePseudofunctor B S hS).IsPrestackFor
       (Sieve.ofArrows (fun _ : Unit => X) (fun _ => f)).arrows :=
-  Pseudofunctor.isPrestackFor_of_cover (spacesEtalePseudofunctor B S hS) g
+  CategoryTheory.Pseudofunctor.isPrestackFor_of_cover (spacesEtalePseudofunctor B S hS) g
     (fun i j => spacesChosenPullback B S hS (g i) (g j)) _
-    (Pseudofunctor.isPrestackFor_of_equivalence _ g
+    (CategoryTheory.Pseudofunctor.isPrestackFor_of_equivalence _ g
       (SpacesEtale.isEquivalence_toDescentData_spacesEtalePseudofunctor_of_isEtaleCovering
         B S hS Ycov g hg))
-    (fun t => Pseudofunctor.isPrestackFor_pullback_of_equivalence _ g t
+    (fun t => CategoryTheory.Pseudofunctor.isPrestackFor_pullback_of_equivalence _ g t
       (fun i => (spacesChosenPullback B S hS t (g i)).pullback)
       (fun i => (spacesChosenPullback B S hS t (g i)).p₁)
       (fun i => (spacesChosenPullback B S hS t (g i)).p₂)
@@ -386,7 +388,7 @@ theorem isEquivalence_toDescentData_singleton_of_isEtaleCovering
   have : ((spacesEtalePseudofunctor B S hS).toDescentData (fun _ : Unit => f)).EssSurj :=
     ⟨fun D ↦ by
       have := isIso_singletonDescentAdjunction_counit B S hS f Ycov g hg hY D
-      exact ⟨_, ⟨asIso ((Pseudofunctor.singletonDescentAdjunction
+      exact ⟨_, ⟨asIso ((CategoryTheory.Pseudofunctor.singletonDescentAdjunction
         (spacesEtalePseudofunctor B S hS) f (spacesChosenPullback B S hS f f)
         (spacesEtalePseudofunctorAdjunction B S hS f)
         (spacesEtalePseudofunctorAdjunction B S hS
@@ -396,3 +398,4 @@ theorem isEquivalence_toDescentData_singleton_of_isEtaleCovering
 end AlgebraicGeometry.Space
 
 end
+end Stacks

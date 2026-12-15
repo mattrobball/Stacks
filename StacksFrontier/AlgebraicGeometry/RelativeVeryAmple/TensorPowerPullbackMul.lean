@@ -149,7 +149,7 @@ in its implementation notes, and which would in addition make
 @[expose] public noncomputable section
 
 open CategoryTheory MonoidalCategory AlgebraicGeometry TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.RingedSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.GradedSections (powAdd)
 open Stacks.PullbackTensorCoherence

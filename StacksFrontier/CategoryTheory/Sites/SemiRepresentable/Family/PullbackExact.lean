@@ -38,11 +38,13 @@ kept as hypotheses because the statement being realised has them.
 * [Stacks Project, Tag 04JC](https://stacks.math.columbia.edu/tag/04JC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe w v u r
 
@@ -83,3 +85,4 @@ add_to_stacks 0D9U "structure_sheaf_o_k"
 add_to_stacks 0D9U "ringed_site" AlgebraicGeometry.RingedSite.localization
 
 end
+end Stacks

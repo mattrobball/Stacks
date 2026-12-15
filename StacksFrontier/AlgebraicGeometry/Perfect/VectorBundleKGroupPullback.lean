@@ -34,25 +34,27 @@ with `f^*[ℰ] = [f^*ℰ]` is `AlgebraicGeometry.VectorBundleKZero.pullbackRingH
 * [Stacks Project, Tag 0FEM](https://stacks.math.columbia.edu/tag/0FEM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.FiniteLocallyFree
 open Stacks.Cohomology.MixedDerivedTensorOnARingedSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Stacks 0G6R for a morphism of schemes -/
 
 /-- The pullback along a morphism of schemes of a short exact sequence of sheaves of modules
 whose third term is flat is short exact. -/
-theorem Scheme.Modules.shortExact_map_pullback_of_isFlat {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem Scheme.Modules.shortExact_map_pullback_of_isFlat {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (T : ShortComplex Y.Modules) (hT : T.ShortExact)
     (hflat : Stacks.SheafOfModules.IsFlat (C := TopologicalSpace.Opens Y.toTopCat)
       (J := Opens.grothendieckTopology Y.toTopCat) (O := Y.sheaf) T.X₃) :
-    (T.map (Scheme.Modules.pullback f)).ShortExact :=
+    (T.map (AlgebraicGeometry.Scheme.Modules.pullback f)).ShortExact :=
   RingedToposSiteHom.pullbackPreservesShortExact (ringedToposSiteHom f.toLRSHom.toShHom)
     (isMorphismOfSites f.toLRSHom.toShHom) T hT hflat
 
@@ -60,10 +62,10 @@ namespace VectorBundleKZero
 
 /-- `K₀(Vect(-))` admits a ring homomorphism `K₀(Vect(Y)) →+* K₀(Vect(X))` along `f : X ⟶ Y`
 sending `[ℰ]` to `[f^*ℰ]` for every finite locally free `ℰ`. -/
-theorem exists_pullback_ringHom {X Y : Scheme.{u}} (f : X ⟶ Y) :
+theorem exists_pullback_ringHom {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     ∃ κ : VectorBundleKZero Y →+* VectorBundleKZero X,
       ∀ E : Y.Modules, IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) E →
-        κ (classOf Y E) = classOf X ((Scheme.Modules.pullback f).obj E) :=
+        κ (classOf Y E) = classOf X ((AlgebraicGeometry.Scheme.Modules.pullback f).obj E) :=
   ⟨pullbackRingHom f, pullbackRingHom_classOf f⟩
 
 end VectorBundleKZero
@@ -71,3 +73,4 @@ end VectorBundleKZero
 end AlgebraicGeometry
 
 end
+end Stacks

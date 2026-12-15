@@ -56,16 +56,16 @@ public abbrev adequateOn (A : CommRingCat.{u}) (P : ObjectProperty Scheme.{u}) :
 /-- The affine-section construction `𝓕 ↦ F_{𝓕, A}` as a functor on sheaves of modules: forget
 the sheaf condition, then push forward along the affine-spectrum functor of `A` and the scalar
 identification `Stacks.Adequate.affineRingMap`. -/
-public noncomputable def affineSectionsFunctor {τ : CoveringTopology} {S : Scheme.{u}}
+public noncomputable def affineSectionsFunctor {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) (A : CommRingCat.{u}) (f : Spec A ⟶ S) :
     SheafOfModules.{m} B.structureSheaf ⥤
       AdequateFunctor.ModuleValuedFunctorOn.{m}
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) :=
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :=
   SheafOfModules.forget B.structureSheaf ⋙ PresheafOfModules.pushforward (affineRingMap B A f)
 
 /-- The functor `Stacks.Adequate.affineSectionsFunctor` extends the object-level affine-section
 functor `Stacks.Adequate.affineSectionFunctor`. -/
-@[simp] public theorem affineSectionsFunctor_obj {τ : CoveringTopology} {S : Scheme.{u}}
+@[simp] public theorem affineSectionsFunctor_obj {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) (A : CommRingCat.{u}) (f : Spec A ⟶ S)
     (F : SheafOfModules.{m} B.structureSheaf) :
     (affineSectionsFunctor B A f).obj F = affineSectionFunctor B F A f := rfl
@@ -78,10 +78,10 @@ The two sides are definitionally equal after unfolding `Stacks.Adequate.affineSe
 and `PresheafOfModules.pushforward` only. At a *specific* `𝓕`, such as an associated module, the
 same `rfl` also has to reduce that sheaf, down to `Stacks.Sites.associatedPresheaf`, which does
 not fit in the default heartbeat budget; instantiating this lemma avoids that. -/
-@[simp] public theorem affineSectionsFunctor_obj_map {τ : CoveringTopology} {S : Scheme.{u}}
+@[simp] public theorem affineSectionsFunctor_obj_map {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) (A : CommRingCat.{u}) (f : Spec A ⟶ S)
     (F : SheafOfModules.{m} B.structureSheaf)
-    {X Y : ((AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))ᵒᵖ)ᵒᵖ} (g : X ⟶ Y)
+    {X Y : ((AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ)ᵒᵖ} (g : X ⟶ Y)
     (x : ((affineSectionsFunctor B A f).obj F).obj X) :
     ((affineSectionsFunctor B A f).obj F).map g x =
       F.val.map ((affineSpecOver B A f).op.map g) x := rfl

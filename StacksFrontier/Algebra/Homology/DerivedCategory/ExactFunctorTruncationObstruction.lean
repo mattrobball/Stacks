@@ -40,7 +40,7 @@ universe w w₁ w₂ v v₁ v₂ u u₁ u₂
 
 namespace Stacks.TruncationObstruction
 
-open DerivedCategory
+open _root_.DerivedCategory
 
 section One
 
@@ -51,13 +51,13 @@ def obstructionMap (q : ℤ) (K : DerivedCategory C) :
     (TStructure.t.truncLT (q + 1)).obj K ⟶
       (singleFunctor C q).obj ((homologyFunctor C q).obj K) :=
   (TStructure.t.truncGEπ q).app ((TStructure.t.truncLT (q + 1)).obj K) ≫
-    (truncGELTIsoHomologyFunctorCompSingleFunctor q).hom.app K
+    (Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor q).hom.app K
 
 /-- The obstruction map is natural in `K`. -/
 lemma obstructionMap_naturality (q : ℤ) {K L : DerivedCategory C} (f : K ⟶ L) :
     (TStructure.t.truncLT (q + 1)).map f ≫ obstructionMap q L =
       obstructionMap q K ≫ (singleFunctor C q).map ((homologyFunctor C q).map f) := by
-  have h := (truncGELTIsoHomologyFunctorCompSingleFunctor (C := C) q).hom.naturality f
+  have h := (Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor (C := C) q).hom.naturality f
   have h2 := (TStructure.t.truncGEπ q).naturality ((TStructure.t.truncLT (q + 1)).map f)
   dsimp at h h2
   simp only [obstructionMap, Category.assoc]
@@ -109,10 +109,10 @@ lemma homologyFunctor_map_obstructionMap (q : ℤ) (K : DerivedCategory C) :
         (singleFunctorCompHomologyFunctorIso C q).hom.app ((homologyFunctor C q).obj K) =
       (homologyFunctor C q).map ((TStructure.t.truncLTι (q + 1)).app K) := by
   rw [obstructionMap, Functor.map_comp, Category.assoc]
-  dsimp only [truncGELTIsoHomologyFunctorCompSingleFunctor]
+  dsimp only [Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor]
   rw [homologyFunctor_map_essImageLift_hom_app]
-  simp [truncGELTCompHomologyFunctorIso, truncGECompHomologyFunctorIso,
-    truncLTCompHomologyFunctorIso]
+  simp [Stacks.DerivedCategory.truncGELTCompHomologyFunctorIso, Stacks.DerivedCategory.truncGECompHomologyFunctorIso,
+    Stacks.DerivedCategory.truncLTCompHomologyFunctorIso]
 
 /-- **Morphisms from `D^{≤ q}` to an object placed in degree `q` are determined on `H^q`.** -/
 lemma hom_ext_of_isLE {q : ℤ} {X : DerivedCategory C} [X.IsLE q] {B : C}
@@ -131,7 +131,7 @@ lemma hom_ext_of_isLE {q : ℤ} {X : DerivedCategory C} [X.IsLE q] {B : C}
   obtain ⟨M, ⟨e⟩⟩ := exists_iso_singleFunctor_obj_of_isGE_of_isLE T q
   obtain ⟨k, hk⟩ := (singleFunctor C q).map_surjective (e.inv ≫ d')
   have hπ : IsIso ((homologyFunctor C q).map ((t.truncGEπ q).app X)) :=
-    isIso_homologyMap_truncGEπ_app q q le_rfl X
+    Root.DerivedCategory.isIso_homologyMap_truncGEπ_app q q le_rfl X
   have hd' : (homologyFunctor C q).map d' = 0 := by
     rw [← cancel_epi ((homologyFunctor C q).map ((t.truncGEπ q).app X)), ← Functor.map_comp,
       hdd', hd, comp_zero]
@@ -159,7 +159,7 @@ lemma isLE_mapDerivedCategory_obj (X : DerivedCategory C₁) (n : ℤ) [X.IsLE n
   rw [isLE_iff]
   intro i hi
   exact (G.map_isZero (isZero_of_isLE X n i hi)).of_iso
-    ((G.mapDerivedCategoryHomologyIso i).app X)
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G i)).app X)
 
 /-- The image under an exact functor of the truncation `τ^{<q+1}K` lies in `D^{≤ q}`. -/
 instance (q : ℤ) (K : DerivedCategory C₁) :
@@ -192,18 +192,18 @@ theorem liftMap_comp_obstructionMap (q : ℤ) {K : DerivedCategory C₁} {K₂ :
     liftMap G q b ≫ obstructionMap q K₂ =
       G.mapDerivedCategory.map (obstructionMap q K) ≫
         (G.mapDerivedCategorySingleFunctor q).hom.app ((homologyFunctor C₁ q).obj K) ≫
-        (singleFunctor C₂ q).map ((G.mapDerivedCategoryHomologyIso q).inv.app K ≫
+        (singleFunctor C₂ q).map (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G q)).inv.app K ≫
           (homologyFunctor C₂ q).map b) := by
   apply hom_ext_of_isLE
   rw [← cancel_mono ((singleFunctorCompHomologyFunctorIso C₂ q).hom.app
     ((homologyFunctor C₂ q).obj K₂))]
   have hs := (singleFunctorCompHomologyFunctorIso C₂ q).hom.naturality
-    ((G.mapDerivedCategoryHomologyIso q).inv.app K ≫ (homologyFunctor C₂ q).map b)
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G q)).inv.app K ≫ (homologyFunctor C₂ q).map b)
   dsimp at hs
   have hS := Stacks.ExactFunctorSingleHomology.homologyMap_mapDerivedCategorySingleFunctor G q
     ((homologyFunctor C₁ q).obj K)
-  have hn₁ := (G.mapDerivedCategoryHomologyIso q).hom.naturality (obstructionMap q K)
-  have hn₂ := (G.mapDerivedCategoryHomologyIso q).hom.naturality
+  have hn₁ := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G q)).hom.naturality (obstructionMap q K)
+  have hn₂ := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G q)).hom.naturality
     ((TStructure.t.truncLTι (q + 1)).app K)
   dsimp at hn₁ hn₂
   have hE₁ := homologyFunctor_map_obstructionMap q K
@@ -215,9 +215,9 @@ theorem liftMap_comp_obstructionMap (q : ℤ) {K : DerivedCategory C₁} {K₂ :
         rw [Functor.map_comp, Category.assoc, hE₂, ← Functor.map_comp, liftMap_ι,
           Functor.map_comp]
     _ = (homologyFunctor C₂ q).map (G.mapDerivedCategory.map (obstructionMap q K)) ≫
-          (G.mapDerivedCategoryHomologyIso q).hom.app _ ≫
+          ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G q)).hom.app _ ≫
           G.map ((singleFunctorCompHomologyFunctorIso C₁ q).hom.app _) ≫
-          (G.mapDerivedCategoryHomologyIso q).inv.app K ≫ (homologyFunctor C₂ q).map b := by
+          ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G q)).inv.app K ≫ (homologyFunctor C₂ q).map b := by
         rw [reassoc_of% hn₁, ← G.map_comp_assoc, hE₁, ← reassoc_of% hn₂,
           Iso.hom_inv_id_app_assoc]
     _ = _ := by

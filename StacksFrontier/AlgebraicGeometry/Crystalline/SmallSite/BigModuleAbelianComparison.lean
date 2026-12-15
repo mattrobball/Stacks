@@ -41,6 +41,7 @@ All names are in the namespace `Crystalline.GlobalCrystallineSituation.SmallSite
 * [Stacks Project, Tag 03FD](https://stacks.math.columbia.edu/tag/03FD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -52,7 +53,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.Abelian
 
 universe u
 
@@ -69,7 +70,7 @@ universe `u + 1` of the objects of the site. -/
   sga "4 V 0.2.1" "special case"]
 instance instEnoughInjectivesBigAbelianSheaf :
     EnoughInjectives (Sheaf (topology S) AddCommGrpCat.{u + 1}) :=
-  Sheaf.enoughInjectives_of_small.{u + 1, u + 1, u, u + 1, u + 2} (topology S)
+  CategoryTheory.Sheaf.enoughInjectives_of_small.{u + 1, u + 1, u, u + 1, u + 2} (topology S)
     AddCommGrpCat.{u + 1}
 
 /-- **`Ext`-groups of abelian sheaves on the big crystalline site exist in `Type (u + 1)`.** -/
@@ -132,7 +133,7 @@ theorem isTorsionFree_bigConstantIntegerPresheaf (A : (Thickening S)ᵒᵖ) :
 /-- The underlying abelian sheaf of an injective sheaf of `𝒪_{X/S}`-modules on `CRIS(X/S)` has
 vanishing positive-degree `Ext` against the constant sheaf on `ℤ`. -/
 theorem ext_eq_zero_of_injective_bigToAbelianSheaf (M : BigModuleSheaf S) [Injective M] (n : ℕ)
-    (e : Ext.{u + 1} (bigAbelianCorepresentingSheaf S) ((bigToAbelianSheaf S).obj M) (n + 1)) :
+    (e : Abelian.Ext.{u + 1} (bigAbelianCorepresentingSheaf S) ((bigToAbelianSheaf S).obj M) (n + 1)) :
     e = 0 :=
   Stacks.SheafOfModules.ext_eq_zero_of_isTorsionFree.{u + 1, u + 1, u, u, u + 1}
     (topology S) (crystallineStructureSheaf S) M _
@@ -173,3 +174,4 @@ theorem isZero_bigRightDerived_bigToAbelianSheaf_succ (I : BigModuleSheaf S) [In
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

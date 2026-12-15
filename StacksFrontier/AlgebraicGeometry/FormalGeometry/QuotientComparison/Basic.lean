@@ -105,7 +105,7 @@ open scoped AlgebraicGeometry
 
 universe v₁ v₂ u₁ u₂ u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 

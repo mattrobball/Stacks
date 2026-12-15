@@ -53,13 +53,15 @@ surjective.
 * [Stacks Project, Tag 04S6](https://stacks.math.columbia.edu/tag/04S6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The glueing step of [Stacks, Tag 04S6] condition (2).**
 
@@ -69,18 +71,18 @@ of flat, locally finitely presented morphisms to relations whose quotient sheave
 spaces with atlases uniformly bounded by an infinite cardinal `μ` below the cutoff, over an
 index type of cardinality at most `μ`, has algebraic quotient sheaf. -/
 theorem isAlgebraicSpace_quotientSheaf_of_coveringAtlases
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
     {R : Over S} {U : BigFppfOver B S hS}
     (j : PreRelation R ((Over.post (X := B.obj hS) B.inclusion).obj U))
     [CategoryTheory.IsEquivalenceRelation j.target j.source]
-    (hssurj : Surjective j.source.left) (htsurj : Surjective j.target.left)
-    (hsflat : Flat j.source.left) (htflat : Flat j.target.left)
-    (hslfp : LocallyOfFinitePresentation j.source.left)
-    (htlfp : LocallyOfFinitePresentation j.target.left)
+    (hssurj : AlgebraicGeometry.Surjective j.source.left) (htsurj : AlgebraicGeometry.Surjective j.target.left)
+    (hsflat : AlgebraicGeometry.Flat j.source.left) (htflat : AlgebraicGeometry.Flat j.target.left)
+    (hslfp : AlgebraicGeometry.LocallyOfFinitePresentation j.source.left)
+    (htlfp : AlgebraicGeometry.LocallyOfFinitePresentation j.target.left)
     {I : Type u} (Ui : I → BigFppfOver B S hS) (gi : ∀ i, Ui i ⟶ U)
-    (hgflat : ∀ i, Flat ((Over.post (X := B.obj hS) B.inclusion).map (gi i)).left)
-    (hglfp : ∀ i, LocallyOfFinitePresentation
+    (hgflat : ∀ i, AlgebraicGeometry.Flat ((Over.post (X := B.obj hS) B.inclusion).map (gi i)).left)
+    (hglfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation
       ((Over.post (X := B.obj hS) B.inclusion).map (gi i)).left)
     (hcov : Sieve.ofArrows Ui gi ∈ BigFppfOver.topology B S hS U)
     {μ : Cardinal.{u}} (hℵ : ℵ₀ ≤ μ) (hμ : μ < B.cutoff) (hI : #I ≤ μ)
@@ -166,3 +168,4 @@ theorem isAlgebraicSpace_quotientSheaf_of_coveringAtlases
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -70,7 +70,7 @@ universe u v w
 (bilinear on morphisms) in each variable: the tensor product, the whiskerings and the
 addition of morphisms are all computed objectwise in `ModuleCat (R₀.obj X)`, which is
 `MonoidalPreadditive`. -/
-instance presheafOfModules_monoidalPreadditive {C : Type*} [Category C]
+instance _root_.Stacks.presheafOfModules_monoidalPreadditive {C : Type*} [Category C]
     (R₀ : Cᵒᵖ ⥤ CommRingCat) :
     MonoidalPreadditive (PresheafOfModules (R₀ ⋙ forget₂ CommRingCat RingCat)) where
   whiskerLeft_zero := by

@@ -34,15 +34,17 @@ surjectivity of the chart of `g` over the ideal of `C` descend to a finitely gen
 * [Stacks Project, Tag 07RI](https://stacks.math.columbia.edu/tag/07RI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **An étale chart with image the complement of a closed subspace of finite presentation.** -/
@@ -50,7 +52,7 @@ theorem exists_affine_chart_openComplement (hX : IsAlgebraicSpace B S hS X)
     (hXqc : IsQuasiCompactSpace B S hS X) {W' : Subfunctor X} (hW' : IsClosedSubspace B S hS W')
     (hW'fp : IsFinitePresentation B S hS W'.ι) :
     ∃ (V : BigFppfOver B S hS) (q : yoneda.obj V ⟶ X),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧ IsEtale B S hS q ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧ IsEtale B S hS q ∧
         Set.range (pointsMap B S hS _ q) = (subspacePointSet B S hS X W')ᶜ := by
   have hO := isOpenSubspace_openComplement B S hS hX W' hW'
   obtain ⟨V, f, hV, hfs, hfe⟩ :=
@@ -75,15 +77,15 @@ when `Γ(V) ⧸ K_Z ⟶ (Γ(V) ⧸ K_Z) ⊗ Γ(T_q)` is étale, resp. surjective
 ideal of the chart of `Z`. -/
 theorem etale_and_surjective_iff_chart (hX : IsAlgebraicSpace B S hS X) (hq : IsEtale B S hS q)
     (hqr : Set.range (pointsMap B S hS _ q) = (subspacePointSet B S hS X W')ᶜ)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Tq)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Tq)]
     (sqT : IsPullback iT (yoneda.map pT) g q)
     [Algebra Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) Γ((BigFppfOver.toScheme B S hS).obj Tq, ⊤)]
     (hA : algebraMap Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj Tq, ⊤) =
         ((BigFppfOver.toScheme B S hS).map pT).appTop.hom)
     {Z : Subfunctor X} (hZ : IsClosedSubspace B S hS Z) :
-    ((∀ t : points B S hS (pullback Z.ι g),
+    ((∀ t : points B S hS (Limits.pullback Z.ι g),
         pointsMap B S hS _ (pullback.fst Z.ι g ≫ Z.ι) t ∉ subspacePointSet B S hS X W' →
           IsEtaleAt B S hS (pullback.fst Z.ι g) t) ↔
       (algebraMap (Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) ⧸
@@ -107,7 +109,7 @@ theorem etale_and_surjective_iff_chart (hX : IsAlgebraicSpace B S hS X) (hq : Is
   obtain ⟨hK, sqZ, hz, sqPZ, sqk⟩ := hsq
   have hring := etale_and_surjective_toScheme_iff (hz := hz) hA sqPZ
   rw [hK] at hring
-  have hP : IsAlgebraicSpace B S hS (pullback Z.ι g) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback Z.ι g) :=
     isAlgebraicSpace_pullback B S hS _ _ hZ.1 (isAlgebraicSpace_yoneda B S hS T) hX
   have hζ : IsEtale B S hS ζ :=
     isEtale_of_isPullback_of_isAlgebraicSpace B S hS sqZ (isAlgebraicSpace_yoneda B S hS Zq) hZ.1
@@ -158,43 +160,43 @@ end Chart
 kernel of the global functions of the chart of the closed subspace. -/
 theorem chartKer_ideal_top (hX : IsAlgebraicSpace B S hS X) {Z : Subfunctor X}
     (hZ : IsClosedSubspace B S hS Z) {V : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (q : yoneda.obj V ⟶ X) :
-    (chartKer B S hS ⟨X, hX⟩ ⟨Z, hZ⟩ q).ideal ⟨⊤, isAffineOpen_top _⟩ =
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (q : yoneda.obj V ⟶ X) :
+    (chartKer B S hS ⟨X, hX⟩ ⟨Z, hZ⟩ q).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ =
       RingHom.ker ((BigFppfOver.toScheme B S hS).map (hZ.2.1.snd q)).appTop.hom := by
-  rw [chartKer, Scheme.Hom.ker_apply]
+  rw [chartKer, AlgebraicGeometry.Scheme.Hom.ker_apply]
   rfl
 
 /-- The ideal sheaf `ofIdealTop J` lies below the chart ideal sheaf of a closed
 subspace exactly when `J` lies in the kernel of the global functions of its chart. -/
 private theorem ofIdealTop_le_chartKer_iff (hX : IsAlgebraicSpace B S hS X) {Z : Subfunctor X}
     (hZ : IsClosedSubspace B S hS Z) {V : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (q : yoneda.obj V ⟶ X)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (q : yoneda.obj V ⟶ X)
     (J : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) :
-    Scheme.IdealSheafData.ofIdealTop J ≤ chartKer B S hS ⟨X, hX⟩ ⟨Z, hZ⟩ q ↔
+    AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop J ≤ chartKer B S hS ⟨X, hX⟩ ⟨Z, hZ⟩ q ↔
       J ≤ RingHom.ker ((BigFppfOver.toScheme B S hS).map (hZ.2.1.snd q)).appTop.hom := by
   rw [← chartKer_ideal_top hX hZ q]
-  refine ⟨fun h => by simpa using h ⟨⊤, isAffineOpen_top _⟩, fun h => ?_⟩
-  exact Scheme.IdealSheafData.le_of_isAffine (by simpa using h)
+  refine ⟨fun h => by simpa using h ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩, fun h => ?_⟩
+  exact AlgebraicGeometry.Scheme.IdealSheafData.le_of_isAffine (by simpa using h)
 
 /-- **Spreading a finite étale cover of a closed subspace.** Let `X` be quasi-compact and
 quasi-separated, `C ⊆ X` closed, `W' ⊆ X` closed of finite presentation and `g : T ⟶ X` finite of
 finite presentation from a scheme, such that the base change of `g` to `C` is étale over `C ∖ W'`
 and every point of `C ∖ W'` is in the image of `g`. Then there is a closed subspace `W ⊇ C` of
 finite presentation with the same two properties. -/
-theorem exists_isFinitePresentation_spread (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isFinitePresentation_spread (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hX : IsAlgebraicSpace B S hS X) (hXqc : IsQuasiCompactSpace B S hS X)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X) {C₀ W' : Subfunctor X}
     (hC₀ : IsClosedSubspace B S hS C₀) (hW' : IsClosedSubspace B S hS W')
     (hW'fp : IsFinitePresentation B S hS W'.ι) {T : BigFppfOver B S hS}
     {g : yoneda.obj T ⟶ X} (hg : IsFinite B S hS g) (hgfp : IsFinitePresentation B S hS g)
-    (hét : ∀ t : points B S hS (pullback C₀.ι g),
+    (hét : ∀ t : points B S hS (Limits.pullback C₀.ι g),
       pointsMap B S hS _ (pullback.fst C₀.ι g ≫ C₀.ι) t ∉ subspacePointSet B S hS X W' →
         IsEtaleAt B S hS (pullback.fst C₀.ι g) t)
     (hsurj : subspacePointSet B S hS X C₀ \ subspacePointSet B S hS X W' ⊆
       Set.range (pointsMap B S hS _ g)) :
     ∃ W : Subfunctor X, IsClosedSubspace B S hS W ∧ IsFinitePresentation B S hS W.ι ∧
       C₀ ≤ W ∧
-      (∀ t : points B S hS (pullback W.ι g),
+      (∀ t : points B S hS (Limits.pullback W.ι g),
         pointsMap B S hS _ (pullback.fst W.ι g ≫ W.ι) t ∉ subspacePointSet B S hS X W' →
           IsEtaleAt B S hS (pullback.fst W.ι g) t) ∧
       subspacePointSet B S hS X W \ subspacePointSet B S hS X W' ⊆
@@ -212,13 +214,13 @@ theorem exists_isFinitePresentation_spread (hZ : B.Contains (⊤_ Scheme.{u}))
       IsFinitePresentation.of_isPullback B S hS (isAlgebraicSpace_yoneda B S hS Tq)
         (isAlgebraicSpace_yoneda B S hS T) (isAlgebraicSpace_yoneda B S hS V) hX sqT hgfp
     have hid : ∀ W : BigFppfOver B S hS, (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) Tsch).presheaf
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tsch).presheaf
           (𝟙 (yoneda.obj W)) := fun W =>
       (isEtale_iff_presheaf_of_yoneda B S hS (𝟙 (yoneda.obj W))).1 (isEtale_id B S hS _)
-    have hlfp : LocallyOfFinitePresentation (Tsch.map pT) :=
+    have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation (Tsch.map pT) :=
       hfpT.1 Tq V (𝟙 _) (𝟙 _) pT (hid Tq) (hid V) (by simp)
     rw [← RingHom.finitePresentation_algebraMap, hA]
-    exact (HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFinitePresentation)).1 hlfp
+    exact (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFinitePresentation)).1 hlfp
   -- the conditions on `C₀`, read on rings
   have hC := etale_and_surjective_iff_chart hX hq hqr sqT hA hC₀
   obtain ⟨J₁, hJ₁⟩ := Ideal.exists_fg_le_etale_tensor _ hfp (hC.1.1 hét)
@@ -238,3 +240,4 @@ theorem exists_isFinitePresentation_spread (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

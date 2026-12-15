@@ -152,8 +152,8 @@ structure `Stacks.SheafOfModules.monoidalCategory`, and associativity and the un
 equalities of morphisms there; the multiplication of the result is `mul` precomposed with the
 identification `Stacks.SheafOfModules.tensorObjIso` of the tensor product sheaf with the localized
 tensor product, read on local sections by `SheafOfModules.GradedAlgebra.ofMorphismData`. -/
-noncomputable def ofLocalizedMorphismData : GradedAlgebra.{w, w} (Sheaf.toRingCat J Osharp) :=
-  ofMorphismData hO piece
+noncomputable def _root_.Stacks.SheafOfModules.GradedAlgebra.ofLocalizedMorphismData : Stacks.SheafOfModules.GradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) :=
+  Stacks.SheafOfModules.GradedAlgebra.ofMorphismData hO piece
     (fun i j => (Stacks.SheafOfModules.tensorObjIso Osharp.obj hO (piece i) (piece j)).inv ≫
       mul i j) one
     (fun i j k => Stacks.MonoidalGraded.conjMul_assoc
@@ -168,38 +168,38 @@ noncomputable def ofLocalizedMorphismData : GradedAlgebra.{w, w} (Sheaf.toRingCa
       (eqToHom (congrArg piece (add_zero i).symm)) (hone' i))
 
 /-- The homogeneous pieces of `ofLocalizedMorphismData` are the given ones. -/
-theorem ofLocalizedMorphismData_piece (i : ℤ) :
-    (ofLocalizedMorphismData Osharp hO piece mul one hassoc hone hone').piece i = piece i :=
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.ofLocalizedMorphismData_piece (i : ℤ) :
+    (Stacks.SheafOfModules.GradedAlgebra.ofLocalizedMorphismData Osharp hO piece mul one hassoc hone hone').piece i = piece i :=
   rfl
 
 /-- The multiplication of `ofLocalizedMorphismData` on a pure tensor of local sections: the
 given multiplication applied to the image of the pure tensor in the localized tensor product. -/
-theorem ofLocalizedMorphismData_mul_app (i j : ℤ) (U : Cᵒᵖ) (x : (piece i).val.obj U)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.ofLocalizedMorphismData_mul_app (i j : ℤ) (U : Cᵒᵖ) (x : (piece i).val.obj U)
     (y : (piece j).val.obj U) :
-    ((ofLocalizedMorphismData Osharp hO piece mul one hassoc hone hone').mul i j).app U x y =
+    ((Stacks.SheafOfModules.GradedAlgebra.ofLocalizedMorphismData Osharp hO piece mul one hassoc hone hone').mul i j).app U x y =
       ((Stacks.SheafOfModules.tensorObjIso Osharp.obj hO (piece i) (piece j)).inv ≫
         mul i j).val.app U
-        ((PresheafOfModules.tensorSheafUnit (piece i) (piece j)).app U (x ⊗ₜ y)) :=
+        ((Stacks.PresheafOfModules.tensorSheafUnit (piece i) (piece j)).app U (x ⊗ₜ y)) :=
   rfl
 
 /-- The global unit of `ofLocalizedMorphismData` is the global section the given unit morphism
 corresponds to. -/
-theorem ofLocalizedMorphismData_one :
-    (ofLocalizedMorphismData Osharp hO piece mul one hassoc hone hone').one =
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.ofLocalizedMorphismData_one :
+    (Stacks.SheafOfModules.GradedAlgebra.ofLocalizedMorphismData Osharp hO piece mul one hassoc hone hone').one =
       (piece 0).unitHomEquiv one :=
   rfl
 
 /-- **The morphism-level multiplication of `ofLocalizedMorphismData` is the given one**, read out
 of the tensor product sheaf through `Stacks.SheafOfModules.tensorObjIso`. -/
-theorem mulSheaf_ofLocalizedMorphismData (i j : ℤ) :
-    mulSheaf (ofLocalizedMorphismData Osharp hO piece mul one hassoc hone hone') i j =
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.mulSheaf_ofLocalizedMorphismData (i j : ℤ) :
+    Stacks.SheafOfModules.GradedAlgebra.mulSheaf (Stacks.SheafOfModules.GradedAlgebra.ofLocalizedMorphismData Osharp hO piece mul one hassoc hone hone') i j =
       (Stacks.SheafOfModules.tensorObjIso Osharp.obj hO (piece i) (piece j)).inv ≫ mul i j :=
-  mulSheaf_ofMorphismData hO piece _ one _ _ _ i j
+  Stacks.SheafOfModules.GradedAlgebra.mulSheaf_ofMorphismData hO piece _ one _ _ _ i j
 
 /-- **The morphism-level unit of `ofLocalizedMorphismData` is the given one.** -/
-theorem oneHom_ofLocalizedMorphismData :
-    oneHom (ofLocalizedMorphismData Osharp hO piece mul one hassoc hone hone') = one :=
-  oneHom_ofMorphismData hO piece _ one _ _ _
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.oneHom_ofLocalizedMorphismData :
+    Stacks.SheafOfModules.GradedAlgebra.oneHom (Stacks.SheafOfModules.GradedAlgebra.ofLocalizedMorphismData Osharp hO piece mul one hassoc hone hone') = one :=
+  Stacks.SheafOfModules.GradedAlgebra.oneHom_ofMorphismData hO piece _ one _ _ _
 
 section Commutative
 
@@ -212,12 +212,12 @@ braiding of the localized symmetric monoidal structure, then homogeneous local s
 conjugated by `Stacks.SheafOfModules.tensorObjIso` and exchanges the two factors of a local pure
 tensor (`Stacks.SheafOfModules.braiding_tensorSectionsAt`), which is what turns the equation of
 morphisms into the equation on local sections. -/
-theorem ofLocalizedMorphismData_mul_comm
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.ofLocalizedMorphismData_mul_comm
     (hcomm : ∀ i j : ℤ, (β_ (piece i) (piece j)).hom ≫ mul j i =
       mul i j ≫ eqToHom (congrArg piece (add_comm i j)))
     (i j : ℤ) (U : Cᵒᵖ) (x : (piece i).val.obj U) (y : (piece j).val.obj U) :
-    HEq (((ofLocalizedMorphismData Osharp hO piece mul one hassoc hone hone').mul i j).app U x y)
-      (((ofLocalizedMorphismData Osharp hO piece mul one hassoc hone hone').mul j i).app U
+    HEq (((Stacks.SheafOfModules.GradedAlgebra.ofLocalizedMorphismData Osharp hO piece mul one hassoc hone hone').mul i j).app U x y)
+      (((Stacks.SheafOfModules.GradedAlgebra.ofLocalizedMorphismData Osharp hO piece mul one hassoc hone hone').mul j i).app U
         y x) := by
   have key : (Stacks.SheafOfModules.Strict.braiding Osharp.obj hO (piece i) (piece j)).hom ≫
         (Stacks.SheafOfModules.tensorObjIso Osharp.obj hO (piece j) (piece i)).inv ≫ mul j i =
@@ -230,10 +230,10 @@ theorem ofLocalizedMorphismData_mul_comm
         (Stacks.SheafOfModules.tensorSectionsAt Osharp.obj hO U (piece i) (piece j) x y) =
       Stacks.SheafOfModules.tensorSectionsAt Osharp.obj hO U (piece j) (piece i) y x :=
     Stacks.SheafOfModules.braiding_tensorSectionsAt Osharp.obj hO U (piece i) (piece j) x y
-  have hji : ((ofLocalizedMorphismData Osharp hO piece mul one hassoc hone hone').mul j i).app U
+  have hji : ((Stacks.SheafOfModules.GradedAlgebra.ofLocalizedMorphismData Osharp hO piece mul one hassoc hone hone').mul j i).app U
         y x =
       (eqToHom (congrArg piece (add_comm i j))).val.app U
-        (((ofLocalizedMorphismData Osharp hO piece mul one hassoc hone hone').mul i j).app U x
+        (((Stacks.SheafOfModules.GradedAlgebra.ofLocalizedMorphismData Osharp hO piece mul one hassoc hone hone').mul i j).app U x
           y) :=
     (congrArg (((Stacks.SheafOfModules.tensorObjIso Osharp.obj hO (piece j) (piece i)).inv ≫
       mul j i).val.app U) hb).symm.trans

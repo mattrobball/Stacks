@@ -62,6 +62,7 @@ Lifting approximate simple roots of monic polynomials along `m·A` for `A` modul
 henselian local ring `R`, giving that `(A, m·A)` is a henselian pair.
 -/
 
+namespace Stacks
 section
 
 universe u
@@ -864,3 +865,4 @@ theorem henselianPair_mA_quadratic (R : Type) [CommRing R] [HenselianLocalRing R
 
 end
 end
+end Stacks

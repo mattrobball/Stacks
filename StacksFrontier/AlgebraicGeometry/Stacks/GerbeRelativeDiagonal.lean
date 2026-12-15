@@ -95,15 +95,17 @@ statement of **Stacks 0CPL**, part (2), for the same morphism.
 * [Stacks Project, Tag 0CPR](https://stacks.math.columbia.edu/tag/0CPR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CPR, part (2).** If a 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks over `S` makes
 `𝒳` a gerbe over `𝒴`, then its relative diagonal `Δ_f : 𝒳 ⟶ 𝒳 ×_𝒴 𝒳` is surjective, flat and
@@ -141,7 +143,7 @@ theorem isFlat_and_isLocallyOfFinitePresentation_relativeInertiaProjection_of_is
     IsFlat B S hS (Stack.relativeInertiaProjection B S hS f) ∧
       IsLocallyOfFinitePresentation B S hS (Stack.relativeInertiaProjection B S hS f) := by
   obtain ⟨hΔflat, hΔlfp⟩ := isFlat_and_isLocallyOfFinitePresentation_relativeDiagonal B S hS f hf
-  have hequiv : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor
+  have hequiv : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (Bicategory.InducedBicategory.mkHom
         (Stack.relativeInertiaToSecondRelativeDiagonal B S hS f.hom) :
       Stack.relativeInertiaStack B S hS f ⟶
@@ -186,7 +188,7 @@ theorem isSurjective_and_isFlat_and_isLocallyOfFinitePresentation_comparison_of_
       B S hS f hf
   exact ⟨Stack.isSurjective_of_isTwoFibreProduct B S hS
       (comparisonSquareAlgebraicStacks B S hS x₁ x₂ f).swap
-      (Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (isTwoFibreProduct_comparisonSquareAlgebraicStacks B S hS x₁ x₂ f)) hΔsurj,
     isFlat_baseChange B S hS (Stack.relativeDiagonalAlgebraicStacks B S hS f)
       (Stack.comparisonCospanRight B S hS x₁ x₂ f)
@@ -232,11 +234,11 @@ theorem isomMap_isSurjective_and_isFlat_and_isLocallyOfFinitePresentation_of_isG
       (G : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hG : IsAlgebraicSpace B U.left.obj U.left.property G),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
             (HigherDiagonal.isomStack B S hS T hT x₁ x₂).val.p
             (HigherDiagonal.isomStack B S hS T hT (x₁ ≫ f) (x₂ ≫ f)).val.p z
-            (CatFiberedInGroupoids.homFunctor (HigherDiagonal.isomMap B S hS f T hT x₁ x₂)))
-          (presheafOfCategories (G ⋙ typeToCat)).p) →
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor (HigherDiagonal.isomMap B S hS f T hT x₁ x₂)))
+          (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) →
         Space.IsSurjective B S hS (algebraicSpaceMap B S hS U
             ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
                 ⟨G, hG⟩)).hom ∧
@@ -303,3 +305,4 @@ theorem isomMap_isSurjective_and_isFlat_and_isLocallyOfFinitePresentation_of_isG
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

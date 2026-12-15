@@ -76,15 +76,17 @@ Instead the source is shown to be eventually equal to its limit, by the two halv
 * [Stacks Project, Tag 0GV1](https://stacks.math.columbia.edu/tag/0GV1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {I : Type u} [Preorder I] (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (i₀ : I)
 
 /-! ### The inverse images of a subspace of a stage, as a system -/
@@ -130,17 +132,17 @@ variable {D} in
 its inverse images in the stages at or beyond `i₀`.** -/
 def isLimitPreimageConeLimitTail [IsDirected I (· ≤ ·)] {c : Cone D} (hc : IsLimit c)
     (V : Subfunctor (D.obj (op i₀))) :
-    IsLimit (Subfunctor.preimageCone (limitTailToStage D i₀) V
+    IsLimit (CategoryTheory.Subfunctor.preimageCone (limitTailToStage D i₀) V
       (whisker_limitTailForget_π_comp_limitTailToStage i₀ c)) :=
   haveI : Nonempty (LimitTail I i₀)ᵒᵖ := ⟨op ⟨i₀, le_rfl⟩⟩
-  Subfunctor.isLimitPreimageCone _ V _ (isLimitWhiskerLimitTailForget i₀ hc)
+  CategoryTheory.Subfunctor.isLimitPreimageCone _ V _ (isLimitWhiskerLimitTailForget i₀ hc)
 
 /-- **The stages of the system of inverse images of an open complement are open complements.**
 For a subfunctor `T ⊆ D_{i₀}` the inverse image of `D_{i₀} ∖ T` in the stage `D_k` is
 `D_k ∖ (T ×_{D_{i₀}} D_k)`. -/
 theorem preimageDiagram_limitTailToStage_openComplement_obj (T : Subfunctor (D.obj (op i₀)))
     (j : (LimitTail I i₀)ᵒᵖ) :
-    (Subfunctor.preimageDiagram (limitTailToStage D i₀) (openComplement B S hS T)).obj j =
+    (CategoryTheory.Subfunctor.preimageDiagram (limitTailToStage D i₀) (openComplement B S hS T)).obj j =
       (openComplement B S hS (T.preimage (D.map (homOfLE j.unop.property).op))).toFunctor :=
   congrArg Subfunctor.toFunctor (openComplement_preimage B S hS T _)
 
@@ -150,14 +152,14 @@ the inverse image.**  The point of the cone of inverse images of `D_{i₀} ∖ T
 `lim D ∖ (T ×_{D_{i₀}} lim D)`. -/
 theorem preimageCone_limitTailToStage_openComplement_pt (c : Cone D)
     (T : Subfunctor (D.obj (op i₀))) :
-    (Subfunctor.preimageCone (limitTailToStage D i₀) (openComplement B S hS T)
+    (CategoryTheory.Subfunctor.preimageCone (limitTailToStage D i₀) (openComplement B S hS T)
         (whisker_limitTailForget_π_comp_limitTailToStage i₀ c)).pt =
       (openComplement B S hS (T.preimage (c.π.app (op i₀)))).toFunctor :=
   congrArg Subfunctor.toFunctor (openComplement_preimage B S hS T _)
 
 /-! ### Along monomorphisms: the stages eventually agree with the limit -/
 
-variable (B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B S hS) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Stacks 07SQ for the inverse images of a quasi-compact open subspace, along monomorphisms.**
 Let `D` be a directed inverse system of algebraic spaces with affine monomorphic transition
@@ -231,13 +233,13 @@ theorem exists_iso_preimage_of_isLocallyOfFinitePresentation_of_mono
   let G := limitTailForget i₀
   let τ := limitTailToStage D i₀
   let hσ := whisker_limitTailForget_π_comp_limitTailToStage i₀ c
-  let E := Subfunctor.preimageDiagram τ V
-  let cE := Subfunctor.preimageCone τ V hσ
+  let E := CategoryTheory.Subfunctor.preimageDiagram τ V
+  let cE := CategoryTheory.Subfunctor.preimageCone τ V hσ
   have hcE : IsLimit cE := isLimitPreimageConeLimitTail i₀ hc V
   have hpre : ∀ j, IsOpenSubspace B S hS (V.preimage (τ.app j)) := fun j =>
     isOpenSubspace_preimage B S hS (τ.app j) V (hD (op i₀)) (hD (G.obj j)) hV
   have hfrom : ∀ j, IsAffineHom B S hS (V.fromPreimage (τ.app j)) := fun j =>
-    isAffineHom_of_isPullback' B S hS (Subfunctor.isPullback_fromPreimage V (τ.app j)).flip
+    isAffineHom_of_isPullback' B S hS (CategoryTheory.Subfunctor.isPullback_fromPreimage V (τ.app j)).flip
       (hAffine (homOfLE j.unop.property).op)
   have hVqs : IsAbsolutelyQuasiSeparated B S hS hZ V.toFunctor :=
     isAbsolutelyQuasiSeparated_of_isQuasiSeparated B S hS hZ hV.1 (hQs (op i₀))
@@ -253,7 +255,7 @@ theorem exists_iso_preimage_of_isLocallyOfFinitePresentation_of_mono
         (hfrom j))
   have hEaff : ∀ {j k : (LimitTail I i₀)ᵒᵖ} (φ : j ⟶ k), IsAffineHom B S hS (E.map φ) :=
     fun φ => isAffineHom_of_isPullback' B S hS
-      (Subfunctor.isPullback_preimageDiagram_map τ V φ).flip (hAffine (G.map φ))
+      (CategoryTheory.Subfunctor.isPullback_preimageDiagram_map τ V φ).flip (hAffine (G.map φ))
   have hEmono : ∀ {j k : (LimitTail I i₀)ᵒᵖ} (φ : j ⟶ k), Mono (E.map φ) := fun {j k} φ => by
     have := hmono (G.map φ)
     have : Mono (V.preimage (τ.app j)).ι := inferInstanceAs (Mono (Subfunctor.ι _))
@@ -274,7 +276,7 @@ theorem exists_iso_preimage_of_isLocallyOfFinitePresentation_of_mono
       change IsIso (D.map (𝟙 (op i₀)))
       infer_instance
     have : IsIso (V.fromPreimage (τ.app j₀)) :=
-      (Subfunctor.isPullback_fromPreimage V (τ.app j₀)).isIso_fst_of_isIso
+      (CategoryTheory.Subfunctor.isPullback_fromPreimage V (τ.app j₀)).isIso_fst_of_isIso
     have hb' : b = V.fromPreimage (τ.app j₀) ≫ V.ι ≫ p := by
       rw [← Category.assoc, Subfunctor.fromPreimage_ι, Category.assoc]
       rfl
@@ -389,3 +391,4 @@ theorem exists_isAffineSpace_openComplement_preimage_of_mono
 end AlgebraicGeometry.Space
 
 end
+end Stacks

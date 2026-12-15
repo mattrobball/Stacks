@@ -45,9 +45,10 @@ group scheme.
 * [Stacks Project, Tag 043M](https://stacks.math.columbia.edu/tag/043M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped CategoryTheory.MonObj
 
 universe u
@@ -60,10 +61,10 @@ variable (𝒞 : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 𝒞.Contains S) (n : �
 theorem contains_generalLinearScheme :
     𝒞.Contains (generalLinearScheme.{u} n) := by
   have hpoly :
-      (Spec (.of (MvPolynomial (Fin n × Fin n) (ULift.{u} ℤ)))).size < 𝒞.cutoff :=
+      (AlgebraicGeometry.Scheme.size (Spec (.of (MvPolynomial (Fin n × Fin n) (ULift.{u} ℤ))))) < 𝒞.cutoff :=
     Scheme.size_Spec_lt_of_finiteType 𝒞.aleph0_lt_cutoff 𝒞.cutoff_isStrongPrelimit
       (ULift.{u} ℤ) (MvPolynomial (Fin n × Fin n) (ULift.{u} ℤ)) (contains_specULiftZ 𝒞)
-  change (Spec (.of (generalLinearCoordinateRing.{u} n))).size < 𝒞.cutoff
+  change (AlgebraicGeometry.Scheme.size (Spec (.of (generalLinearCoordinateRing.{u} n)))) < 𝒞.cutoff
   exact Scheme.size_Spec_lt_of_isLocalization 𝒞.aleph0_lt_cutoff 𝒞.cutoff_isStrongPrelimit
     (Submonoid.powers (generalLinearDeterminant.{u} n))
     (generalLinearCoordinateRing.{u} n) hpoly
@@ -154,3 +155,4 @@ theorem generalLinearSpacePoints_naturality (B : (BigFppfOver 𝒞 S hS)ᵒᵖ �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -42,7 +42,8 @@ bijectivity reuses the torsion-vanishing comparison already proved for the degre
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits IsLocalRing
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -57,7 +58,7 @@ private lemma extPrecomp_apply_comp {A : Type u} [CommRing A]
     {N N' : Type (max v u)} [AddCommGroup N] [Module A N]
     [AddCommGroup N'] [Module A N'] (f : N →ₗ[A] N')
     (ω : DerivedCategory (ModuleCat.{max v u} A)) (i : ℤ)
-    (x : DerivedCategory.Ext
+    (x : CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
         (ModuleCat.of A N')) ω i) :
     extPrecomp f ω i x =
@@ -74,7 +75,7 @@ private noncomputable def finiteLengthExtMatlisEquiv
       matlisDualFiniteLengthFunctor A (ModuleCat.of A E))
     (N : Type (max v u)) [AddCommGroup N] [Module A N]
     (hN : IsFiniteLength A N) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
         (ModuleCat.of A N)) ω 0 ≃ₗ[A] (N →ₗ[A] E) := by
   let Ncat : FiniteLengthModules.{u, v} A := ⟨ModuleCat.of A N, hN⟩
@@ -166,3 +167,4 @@ public lemma bijective_extComparison_quotientMaximalIdealPowerTorsion
       (isFiniteLength_maximalIdealPowerTorsion A M) (by lia))
 
 end Dualizing
+end Stacks

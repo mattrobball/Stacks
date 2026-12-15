@@ -42,6 +42,7 @@ an existence statement rather than a canonical identification.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation.Examples
 
 universe u v v' w
@@ -260,3 +261,4 @@ public theorem nonempty_dualNumberLift {V : Type w} [AddCommGroup V]
   exact ⟨⟨carrier, ρ, e, fun _ => rfl⟩⟩
 
 end Deformation.Examples
+end Stacks

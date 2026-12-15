@@ -30,12 +30,14 @@ stalk at every point is flat over the stalk of the structure sheaf.
 @[expose] public section
 noncomputable section
 
-open CategoryTheory TopCat TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory TopCat TopologicalSpace
 open CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
@@ -52,7 +54,7 @@ noncomputable local instance (X : TopCat.{u}) :
 `F` preserves monomorphisms. -/
 public theorem sheafTensorRight_exact_iff_preservesMonomorphisms
     {X : TopCat.{u}}
-    (O : Sheaf (Opens.grothendieckTopology X) CommRingCat.{u})
+    (O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) CommRingCat.{u})
     (F : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} O)) :
     IsFlat F ↔
       ((Stacks.SheafOfModules.Tensor.sheafTensor O).flip.obj F).PreservesMonomorphisms := by
@@ -75,7 +77,7 @@ public theorem sheafTensorRight_exact_iff_preservesMonomorphisms
 /-- On the ringed space attached to a sheaf of rings `O`, the flatness `OXModule.Flat` of Tag 05ND
 (stated with Mathlib's sheafification) says that tensoring with `F` preserves monomorphisms. -/
 theorem flat_iff_sheafTensorRight_preservesMonomorphisms {X : TopCat.{u}}
-    (O : Sheaf (Opens.grothendieckTopology X) CommRingCat.{u})
+    (O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) CommRingCat.{u})
     (F : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} O)) :
     OXModule.Flat (X := ringedSpaceOfSheaf O) F ↔
       ((Stacks.SheafOfModules.Tensor.sheafTensor O).flip.obj F).PreservesMonomorphisms :=
@@ -87,7 +89,7 @@ theorem flat_iff_sheafTensorRight_preservesMonomorphisms {X : TopCat.{u}}
 stalks is flat over the corresponding stalk of the structure sheaf. -/
 @[stacks 05NE]
 public theorem isFlat_iff_stalk_flat {X : TopCat.{u}}
-    (O : Sheaf (Opens.grothendieckTopology X) CommRingCat.{u})
+    (O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) CommRingCat.{u})
     (F : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} O)) :
     IsFlat F ↔
       ∀ x : X,
@@ -105,3 +107,4 @@ public theorem isFlat_iff_stalk_flat {X : TopCat.{u}}
       (OXModule.flat_iff_flat_stalk (X := ringedSpaceOfSheaf O) F)
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

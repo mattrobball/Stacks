@@ -61,6 +61,7 @@ against `CategoryTheory.MorphismProperty.epimorphisms` and
 * [Stacks Project, Tag 08CD](https://stacks.math.columbia.edu/tag/08CD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -243,3 +244,4 @@ public theorem epi_homologyMap_mappingCone_of_homotopy
 end CategoryTheory
 
 end
+end Stacks

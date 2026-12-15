@@ -34,38 +34,41 @@ isomorphism produced from an equality of subobjects is determined by that equali
 `image f ≤ image g` underlying all of this is Mathlib's `imageSubobject_comp_le`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-variable {C : Type u} [Category.{v} C] [HasImages C] {A B Y : C}
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Limits.HasImages C] {A B Y : C}
 
 /-- Equal image subobjects give an isomorphism between the chosen image objects whose
 inclusions into the ambient object agree. -/
 public theorem imageIsoOfSubobjectEq (f : A ⟶ Y) (g : B ⟶ Y)
-    (h : imageSubobject f = imageSubobject g) :
-    ∃ e : image f ≅ image g, e.hom ≫ image.ι g = image.ι f := by
-  refine ⟨Subobject.isoOfMkEqMk (image.ι f) (image.ι g) h, ?_⟩
-  simp [Subobject.isoOfMkEqMk]
+    (h : CategoryTheory.Limits.imageSubobject f = CategoryTheory.Limits.imageSubobject g) :
+    ∃ e : CategoryTheory.Limits.image f ≅ CategoryTheory.Limits.image g, e.hom ≫ CategoryTheory.Limits.image.ι g = CategoryTheory.Limits.image.ι f := by
+  refine ⟨CategoryTheory.Subobject.isoOfMkEqMk (CategoryTheory.Limits.image.ι f) (CategoryTheory.Limits.image.ι g) h, ?_⟩
+  simp [CategoryTheory.Subobject.isoOfMkEqMk]
 
 /-- Morphisms into a common object that factor through each other have the same image
 subobject. -/
 public theorem imageSubobject_eq_of_factors (f : A ⟶ Y) (g : B ⟶ Y)
     (hfg : ∃ u : A ⟶ B, u ≫ g = f) (hgf : ∃ v : B ⟶ A, v ≫ f = g) :
-    imageSubobject f = imageSubobject g := by
+    CategoryTheory.Limits.imageSubobject f = CategoryTheory.Limits.imageSubobject g := by
   obtain ⟨u, hu⟩ := hfg
   obtain ⟨v, hv⟩ := hgf
-  exact le_antisymm (hu ▸ imageSubobject_comp_le u g) (hv ▸ imageSubobject_comp_le v f)
+  exact le_antisymm (hu ▸ CategoryTheory.Limits.imageSubobject_comp_le u g) (hv ▸ CategoryTheory.Limits.imageSubobject_comp_le v f)
 
 /-- Mutual factorization identifies the two chosen image objects over their common target,
 compatibly with the image inclusions. -/
 public theorem imageIsoOfMutualFactors (f : A ⟶ Y) (g : B ⟶ Y)
     (hfg : ∃ u : A ⟶ B, u ≫ g = f) (hgf : ∃ v : B ⟶ A, v ≫ f = g) :
-    ∃ e : image f ≅ image g, e.hom ≫ image.ι g = image.ι f :=
+    ∃ e : CategoryTheory.Limits.image f ≅ CategoryTheory.Limits.image g, e.hom ≫ CategoryTheory.Limits.image.ι g = CategoryTheory.Limits.image.ι f :=
   imageIsoOfSubobjectEq f g (imageSubobject_eq_of_factors f g hfg hgf)
 
 end CategoryTheory.Limits
 
 end
+end Stacks

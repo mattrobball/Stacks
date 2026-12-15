@@ -29,14 +29,16 @@ isomorphism between them.
 * [Stacks Project, Tag 04I6](https://stacks.math.columbia.edu/tag/04I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback
 
 universe t w w' v v' u u'
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 attribute [local instance] CategoryTheory.Sheaf.ringObjRing
 
@@ -101,3 +103,4 @@ end Pullback
 end CategoryTheory.Sheaf
 
 end
+end Stacks

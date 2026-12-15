@@ -31,11 +31,13 @@ at `Qh X` is therefore computed by those comparisons alone
   at an object `Qh X`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C₁ C₂ C₃ : Type*} [Category C₁] [Category C₂] [Category C₃]
   [Abelian C₁] [Abelian C₂] [Abelian C₃]
@@ -100,3 +102,4 @@ theorem mapDerivedCategoryCompIsoOfIso_inv_app (e : G ⋙ H ≅ K)
 end CategoryTheory.Functor
 
 end
+end Stacks

@@ -147,7 +147,7 @@ A single universe `u`, as in the tagged statements.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction TensorProduct
+open _root_.Stacks.RingedSpaceModuleAdjunction TensorProduct
 
 universe u
 
@@ -541,7 +541,7 @@ separated, Noetherian or quasi-compact. -/
   sga "7 VI 5.5" "ordinary schemes",
   ega "IV 17.13.5"]
 noncomputable def relativeDifferentialsIsoDiagonalConormal :
-    Scheme.Hom.relativeDifferentials f ≅
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentials f ≅
       Stacks.Conormal.conormalSheaf (pullback.diagonal f) :=
   Stacks.LeibnizDerivation.diagonalConormalIso f
 
@@ -567,7 +567,7 @@ theorem relativeDifferentialsIsoDiagonalConormal_apply
       ((pullback.snd f f).appLE _ _ h₂).hom b - ((pullback.fst f f).appLE _ _ h₁).hom b) :
     ((relativeDifferentialsIsoDiagonalConormal f).hom.val.app
           (.op ((pullback.diagonal f).liftCoborder ⁻¹ᵁ V))).hom
-        ((Scheme.Hom.universalRelativeDerivation f).d b) =
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d b) =
       (Stacks.Conormal.conormalQuotientMap (pullback.diagonal f)
         (pullback.diagonal f).coborderRange (pullback.diagonal f).liftCoborder
         (pullback.diagonal f).liftCoborder_ι).val.app (.op V) x :=

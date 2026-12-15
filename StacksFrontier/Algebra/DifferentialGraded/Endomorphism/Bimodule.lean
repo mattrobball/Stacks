@@ -41,7 +41,8 @@ equivalent action-on-pieces presentation of a left differential graded module.
 
 @[expose] public section
 
-open CategoryTheory CochainComplex CochainComplex.HomComplex
+namespace Stacks
+open CategoryTheory _root_.CochainComplex CochainComplex.HomComplex
 
 namespace DifferentialGradedModule
 
@@ -69,10 +70,10 @@ def BimoduleStructure : Type u :=
 endomorphisms of `M`, represented by its inclusion into all endomorphisms of the underlying
 complex. -/
 def RightLinearEndomorphismHom : Type u :=
-  { φ : A.Hom (endomorphismDGA M.toCochainComplex).algebra //
+  { φ : A.Hom (CochainComplex.endomorphismDGA M.toCochainComplex).algebra //
     ∀ (n : ℤ) (a : A.grading n),
       IsRightLinearCochain B M
-        ((endomorphismDGA M.toCochainComplex).cochainEquiv n
+        ((CochainComplex.endomorphismDGA M.toCochainComplex).cochainEquiv n
           ⟨φ.toAlgebraHom a, φ.map_grading n a a.property⟩) }
 
 /-- Compatible left differential graded actions on a fixed right differential graded `B`-module
@@ -82,7 +83,7 @@ algebra. The specified equation makes the correspondence canonical on every homo
 noncomputable def bimoduleStructureEquivRightLinearEndomorphismHom :
     { e : BimoduleStructure A B M ≃ RightLinearEndomorphismHom A B M //
       ∀ (L : BimoduleStructure A B M) (n : ℤ) (a : A.grading n),
-        (endomorphismDGA M.toCochainComplex).cochainEquiv n
+        (CochainComplex.endomorphismDGA M.toCochainComplex).cochainEquiv n
           ⟨(e L).val.toAlgebraHom a, (e L).val.map_grading n a a.property⟩ =
               L.val.action n a } := by
   let base := (DifferentialGradedAlgebra.leftActionEquivHom A M.toCochainComplex).val
@@ -100,3 +101,4 @@ noncomputable def bimoduleStructureEquivRightLinearEndomorphismHom :
   · exact fun L => base_spec L.val
 
 end DifferentialGradedModule
+end Stacks

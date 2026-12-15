@@ -50,11 +50,11 @@ namespace Stacks.Groupoids
 underlying scheme a proper, geometrically integral variety. -/
 @[stacks 03RO]
 class IsAbelianVariety (k : Type u) [Field k] (A : Over (Spec (.of k))) [GrpObj A] : Prop
-    extends IsProperVariety k A.hom, GeometricallyIntegral A.hom
+    extends AlgebraicGeometry.IsProperVariety k A.hom, GeometricallyIntegral A.hom
 
 /-- Being an abelian variety is being a proper variety and being geometrically integral. -/
 theorem isAbelianVariety_iff (k : Type u) [Field k] (A : Over (Spec (.of k))) [GrpObj A] :
-    IsAbelianVariety k A ↔ IsProperVariety k A.hom ∧ GeometricallyIntegral A.hom :=
+    IsAbelianVariety k A ↔ AlgebraicGeometry.IsProperVariety k A.hom ∧ GeometricallyIntegral A.hom :=
   ⟨fun h ↦ ⟨h.toIsProperVariety, h.toGeometricallyIntegral⟩, fun ⟨h₁, h₂⟩ ↦
     .mk (toIsProperVariety := h₁) (toGeometricallyIntegral := h₂)⟩
 

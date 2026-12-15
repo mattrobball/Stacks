@@ -81,15 +81,17 @@ is the isomorphism of two pullbacks of one cospan.
 * [Stacks Project, Tag 03WU](https://stacks.math.columbia.edu/tag/03WU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-! ### The clopen decomposition of `X ×_Y X` -/
 
@@ -99,46 +101,46 @@ diagonal; it is `T^*` in the decomposition `T' ×_T T' = Δ(T') ⨿ T^*` of Stac
 
 Only separatedness is required, because all the open set asks for is that the range of the
 diagonal be closed. -/
-noncomputable def offDiagonal [IsSeparated f] : (pullback f f).Opens :=
+noncomputable def offDiagonal [AlgebraicGeometry.IsSeparated f] : (pullback f f).Opens :=
   ⟨(Set.range (pullback.diagonal f).base)ᶜ,
     (pullback.diagonal f).isClosedEmbedding.isClosed_range.isOpen_compl⟩
 
 /-- The points of `AlgebraicGeometry.offDiagonal` are exactly those outside the range of the
 relative diagonal. -/
-theorem coe_offDiagonal [IsSeparated f] :
-    (offDiagonal f : Set (pullback f f : Scheme.{u})) =
+theorem coe_offDiagonal [AlgebraicGeometry.IsSeparated f] :
+    (offDiagonal f : Set (pullback f f : AlgebraicGeometry.Scheme.{u})) =
       (Set.range (pullback.diagonal f).base)ᶜ :=
   rfl
 
 /-- The off-diagonal part is disjoint from the range of the relative diagonal. -/
-theorem disjoint_offDiagonal_range_diagonal [IsSeparated f] :
-    Disjoint (offDiagonal f : Set (pullback f f : Scheme.{u}))
+theorem disjoint_offDiagonal_range_diagonal [AlgebraicGeometry.IsSeparated f] :
+    Disjoint (offDiagonal f : Set (pullback f f : AlgebraicGeometry.Scheme.{u}))
       (Set.range (pullback.diagonal f).base) := by
   rw [coe_offDiagonal]
   exact disjoint_compl_left
 
 /-- The range of the relative diagonal together with the off-diagonal part covers `X ×_Y X`. -/
-theorem union_range_diagonal_offDiagonal [IsSeparated f] :
-    Set.range (pullback.diagonal f).base ∪ (offDiagonal f : Set (pullback f f : Scheme.{u})) =
+theorem union_range_diagonal_offDiagonal [AlgebraicGeometry.IsSeparated f] :
+    Set.range (pullback.diagonal f).base ∪ (offDiagonal f : Set (pullback f f : AlgebraicGeometry.Scheme.{u})) =
       Set.univ := by
   rw [coe_offDiagonal, Set.union_compl_self]
 
 /-- For an étale separated morphism the off-diagonal part is closed as well as open, being the
 complement of the open range of the relative diagonal. -/
-theorem isClosed_offDiagonal [Etale f] [IsSeparated f] :
-    IsClosed (offDiagonal f : Set (pullback f f : Scheme.{u})) := by
+theorem isClosed_offDiagonal [AlgebraicGeometry.Etale f] [AlgebraicGeometry.IsSeparated f] :
+    IsClosed (offDiagonal f : Set (pullback f f : AlgebraicGeometry.Scheme.{u})) := by
   rw [coe_offDiagonal, isClosed_compl_iff]
   exact (isClopen_range_diagonal f).isOpen
 
 /-- The off-diagonal part of `X ×_Y X` is affine when `X` and `Y` are: it is a closed subscheme
 of the affine scheme `X ×_Y X`, being an open subscheme whose point set is closed, and a closed
 immersion is affine. -/
-theorem isAffine_offDiagonal [Etale f] [IsAffine X] [IsAffine Y] :
-    IsAffine (offDiagonal f).toScheme := by
-  have hci : IsClosedImmersion (offDiagonal f).ι :=
-    IsClosedImmersion.of_isPreimmersion (offDiagonal f).ι
+theorem isAffine_offDiagonal [AlgebraicGeometry.Etale f] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] :
+    AlgebraicGeometry.IsAffine (offDiagonal f).toScheme := by
+  have hci : AlgebraicGeometry.IsClosedImmersion (offDiagonal f).ι :=
+    AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion (offDiagonal f).ι
       (by simpa using isClosed_offDiagonal f)
-  exact isAffine_of_isAffineHom (offDiagonal f).ι
+  exact AlgebraicGeometry.isAffine_of_isAffineHom (offDiagonal f).ι
 
 /-! ### The drop in fibre degree -/
 
@@ -151,14 +153,14 @@ The point which is in the second fibre and not in the first is the one the diago
 `g` composed with the relative diagonal is a section of the fibre over `g`, and its image lies
 in the range of the diagonal, which `V` avoids. The first fibre injects into the second because
 it is its intersection with `V`, cut out by the open immersion `V.ι`. -/
-private theorem cardinalMk_pullback_succ_le_of_disjoint_range_diagonal [Etale f]
+private theorem cardinalMk_pullback_succ_le_of_disjoint_range_diagonal [AlgebraicGeometry.Etale f]
     (V : (pullback f f).Opens)
-    (hV : Disjoint (V : Set (pullback f f : Scheme.{u}))
+    (hV : Disjoint (V : Set (pullback f f : AlgebraicGeometry.Scheme.{u}))
       (Set.range (pullback.diagonal f).base))
-    (n : ℕ) (k : Type u) [Field k] (g : Spec (.of k) ⟶ X)
-    (hn : Cardinal.mk (pullback g (pullback.fst f f) : Scheme.{u}) ≤
+    (n : ℕ) (k : Type u) [Field k] (g : AlgebraicGeometry.Spec (.of k) ⟶ X)
+    (hn : Cardinal.mk (pullback g (pullback.fst f f) : AlgebraicGeometry.Scheme.{u}) ≤
       ((n + 1 : ℕ) : Cardinal.{u})) :
-    Cardinal.mk (pullback g (V.ι ≫ pullback.fst f f) : Scheme.{u}) ≤ (n : Cardinal.{u}) := by
+    Cardinal.mk (pullback g (V.ι ≫ pullback.fst f f) : AlgebraicGeometry.Scheme.{u}) ≤ (n : Cardinal.{u}) := by
   classical
   set π := pullback.fst f f with hπ
   set b := pullback.snd g π with hb
@@ -166,35 +168,35 @@ private theorem cardinalMk_pullback_succ_le_of_disjoint_range_diagonal [Etale f]
   -- the fibre of `V` over `g` is the fibre of `X ×_Y X` over `g` intersected with `V`
   have sq1 : IsPullback (pullback.fst g π) b g π := IsPullback.of_hasPullback _ _
   have sq2 : IsPullback j (pullback.snd b V.ι) b V.ι := IsPullback.of_hasPullback _ _
-  have e : (pullback b V.ι : Scheme.{u}) ≅ pullback g (V.ι ≫ π) :=
+  have e : (pullback b V.ι : AlgebraicGeometry.Scheme.{u}) ≅ pullback g (V.ι ≫ π) :=
     (sq2.paste_horiz sq1).isoIsPullback _ _ (IsPullback.of_hasPullback g (V.ι ≫ π))
-  have hcard : Cardinal.mk (pullback g (V.ι ≫ π) : Scheme.{u}) =
-      Cardinal.mk (pullback b V.ι : Scheme.{u}) :=
+  have hcard : Cardinal.mk (pullback g (V.ι ≫ π) : AlgebraicGeometry.Scheme.{u}) =
+      Cardinal.mk (pullback b V.ι : AlgebraicGeometry.Scheme.{u}) :=
     (Cardinal.mk_congr e.hom.homeomorph.toEquiv).symm
   rw [hcard]
   -- evaluating a commuting triangle on points
-  have hpt : ∀ {A B C : Scheme.{u}} {p : A ⟶ B} {q : B ⟶ C} {r : A ⟶ C}, p ≫ q = r →
+  have hpt : ∀ {A B C : AlgebraicGeometry.Scheme.{u}} {p : A ⟶ B} {q : B ⟶ C} {r : A ⟶ C}, p ≫ q = r →
       ∀ x, q.base (p.base x) = r.base x := fun h x => by rw [← h]; rfl
   -- the fibre of `V` lands in `V`
-  have hjmem : ∀ y : (pullback b V.ι : Scheme.{u}),
-      b.base (j.base y) ∈ (V : Set (pullback f f : Scheme.{u})) := fun y => by
-    rw [← Scheme.Opens.range_ι V, hpt pullback.condition y]
+  have hjmem : ∀ y : (pullback b V.ι : AlgebraicGeometry.Scheme.{u}),
+      b.base (j.base y) ∈ (V : Set (pullback f f : AlgebraicGeometry.Scheme.{u})) := fun y => by
+    rw [← AlgebraicGeometry.Scheme.Opens.range_ι V, hpt pullback.condition y]
     exact ⟨_, rfl⟩
   -- the diagonal provides a point of the fibre of `X ×_Y X` outside `V`
-  have hcomm : (𝟙 (Spec (.of k))) ≫ g = (g ≫ pullback.diagonal f) ≫ π := by
+  have hcomm : (𝟙 (AlgebraicGeometry.Spec (.of k))) ≫ g = (g ≫ pullback.diagonal f) ≫ π := by
     rw [Category.id_comp, Category.assoc, hπ, pullback.diagonal_fst, Category.comp_id]
-  set s := pullback.lift (𝟙 (Spec (.of k))) (g ≫ pullback.diagonal f) hcomm with hs
-  obtain ⟨x⟩ : Nonempty (Spec (CommRingCat.of k)) := inferInstance
+  set s := pullback.lift (𝟙 (AlgebraicGeometry.Spec (.of k))) (g ≫ pullback.diagonal f) hcomm with hs
+  obtain ⟨x⟩ : Nonempty (AlgebraicGeometry.Spec (CommRingCat.of k)) := inferInstance
   have hsmem : b.base (s.base x) ∈ Set.range (pullback.diagonal f).base := by
     exact ⟨g.base x, (hpt (pullback.lift_snd _ _ hcomm) x).symm⟩
   -- so the fibre of `V` plus one point injects into the fibre of `X ×_Y X`
-  have hjoi : IsOpenImmersion j := by rw [hj]; infer_instance
+  have hjoi : AlgebraicGeometry.IsOpenImmersion j := by rw [hj]; infer_instance
   have hjinj : Function.Injective j.base := j.isOpenEmbedding.injective
   have hinj : Function.Injective
-      (fun o : Option (pullback b V.ι : Scheme.{u}) => o.elim (s.base x) j.base) := by
-    have hout : ∀ y : (pullback b V.ι : Scheme.{u}), s.base x ≠ j.base y := by
+      (fun o : Option (pullback b V.ι : AlgebraicGeometry.Scheme.{u}) => o.elim (s.base x) j.base) := by
+    have hout : ∀ y : (pullback b V.ι : AlgebraicGeometry.Scheme.{u}), s.base x ≠ j.base y := by
       intro y hy
-      have hmem : b.base (s.base x) ∈ (V : Set (pullback f f : Scheme.{u})) := by
+      have hmem : b.base (s.base x) ∈ (V : Set (pullback f f : AlgebraicGeometry.Scheme.{u})) := by
         rw [hy]; exact hjmem y
       exact absurd hmem (Set.disjoint_right.mp hV hsmem)
     rintro (_ | y₁) (_ | y₂) h <;> simp only [Option.elim] at h
@@ -202,13 +204,13 @@ private theorem cardinalMk_pullback_succ_le_of_disjoint_range_diagonal [Etale f]
     · exact absurd h (hout y₂)
     · exact absurd h.symm (hout y₁)
     · exact congrArg some (hjinj h)
-  have hle : Cardinal.mk (Option (pullback b V.ι : Scheme.{u})) ≤
-      Cardinal.mk (pullback g π : Scheme.{u}) := Cardinal.mk_le_of_injective hinj
+  have hle : Cardinal.mk (Option (pullback b V.ι : AlgebraicGeometry.Scheme.{u})) ≤
+      Cardinal.mk (pullback g π : AlgebraicGeometry.Scheme.{u}) := Cardinal.mk_le_of_injective hinj
   rw [Cardinal.mk_option] at hle
   -- and a finite cardinal with `m + 1 ≤ n + 1` is at most `n`
-  have hn' : Cardinal.mk (pullback g π : Scheme.{u}) ≤ (n : Cardinal.{u}) + 1 := by
+  have hn' : Cardinal.mk (pullback g π : AlgebraicGeometry.Scheme.{u}) ≤ (n : Cardinal.{u}) + 1 := by
     push_cast at hn; exact hn
-  have hfin : Cardinal.mk (pullback b V.ι : Scheme.{u}) < Cardinal.aleph0.{u} :=
+  have hfin : Cardinal.mk (pullback b V.ι : AlgebraicGeometry.Scheme.{u}) < Cardinal.aleph0.{u} :=
     lt_of_le_of_lt (le_trans (self_le_add_right _ 1) (hle.trans hn'))
       (by exact_mod_cast Cardinal.natCast_lt_aleph0 (n := n + 1))
   obtain ⟨m, hm⟩ := Cardinal.lt_aleph0.mp hfin
@@ -226,13 +228,13 @@ Both bounds are read through the cardinality criterion of Tag 03WU: the bound fo
 the first projection `X ×_Y X ⟶ X` by base change (Tag 03J7), the counting step
 subtracts the point contributed by the diagonal, and the criterion is applied backwards to the
 first projection of the off-diagonal part, which is étale. -/
-theorem boundsFiberDegrees_offDiagonal_fst [Etale f] [IsSeparated f] (n : ℕ)
+theorem boundsFiberDegrees_offDiagonal_fst [AlgebraicGeometry.Etale f] [AlgebraicGeometry.IsSeparated f] (n : ℕ)
     (h : BoundsFiberDegrees f ((n + 1 : ℕ) : ℤ)) :
     BoundsFiberDegrees ((offDiagonal f).ι ≫ pullback.fst f f) ((n : ℕ) : ℤ) := by
-  have hetale : Etale ((offDiagonal f).ι ≫ pullback.fst f f) := inferInstance
+  have hetale : AlgebraicGeometry.Etale ((offDiagonal f).ι ≫ pullback.fst f f) := inferInstance
   have hπ : BoundsFiberDegrees (pullback.fst f f) ((n + 1 : ℕ) : ℤ) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := fun {_ _ : Scheme.{u}} (p : _ ⟶ _) ↦ BoundsFiberDegrees p ((n + 1 : ℕ) : ℤ))
+      (P := fun {_ _ : AlgebraicGeometry.Scheme.{u}} (p : _ ⟶ _) ↦ BoundsFiberDegrees p ((n + 1 : ℕ) : ℤ))
       (IsPullback.of_hasPullback f f).flip h
   have hcard := ((etale_boundsFiberDegrees_tfae (pullback.fst f f) (n + 1)).out 1 2).mp hπ
   refine ((etale_boundsFiberDegrees_tfae ((offDiagonal f).ι ≫ pullback.fst f f) n).out 2 1).mp ?_
@@ -243,3 +245,4 @@ theorem boundsFiberDegrees_offDiagonal_fst [Etale f] [IsSeparated f] (n : ℕ)
 end AlgebraicGeometry
 
 end
+end Stacks

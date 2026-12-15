@@ -76,50 +76,52 @@ is `Module.IsFiniteLocallyFreeOfRank.finite_and_finrank_eq`, and its scheme-leve
 * [Stacks Project, Tag 03J5](https://stacks.math.columbia.edu/tag/03J5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An étale morphism with finitely many points to the spectrum of a field is finite: it is
 locally quasi-finite because it is étale, and quasi-compact because its source is finite. -/
-theorem isFinite_of_etale_of_finite (k : Type u) [Field k] {Z : Scheme.{u}}
-    (p : Z ⟶ Spec (.of k)) [Etale p] [Finite Z] : IsFinite p := by
-  have : LocallyQuasiFinite p := (locallyQuasiFinite_of_etale p).2
-  exact IsFinite.of_locallyQuasiFinite p
+theorem isFinite_of_etale_of_finite (k : Type u) [Field k] {Z : AlgebraicGeometry.Scheme.{u}}
+    (p : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Etale p] [Finite Z] : AlgebraicGeometry.IsFinite p := by
+  have : AlgebraicGeometry.LocallyQuasiFinite p := (locallyQuasiFinite_of_etale p).2
+  exact AlgebraicGeometry.IsFinite.of_locallyQuasiFinite p
 
 /-- The global sections of an étale affine scheme over a field form an étale algebra. -/
-private theorem algebra_etale_sections_of_etale (k : Type u) [Field k] {Z : Scheme.{u}}
-    (p : Z ⟶ Spec (.of k)) [Etale p] [IsAffine Z] :
-    letI := ((Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop).hom.toAlgebra
+private theorem algebra_etale_sections_of_etale (k : Type u) [Field k] {Z : AlgebraicGeometry.Scheme.{u}}
+    (p : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Etale p] [AlgebraicGeometry.IsAffine Z] :
+    letI := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop).hom.toAlgebra
     Algebra.Etale k Γ(Z, ⊤) := by
-  let := ((Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop).hom.toAlgebra
+  let := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop).hom.toAlgebra
   rw [← RingHom.etale_algebraMap]
-  change RingHom.Etale ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ p.appTop).hom
+  change RingHom.Etale ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ p.appTop).hom
   rw [CommRingCat.hom_comp]
   exact RingHom.Etale.stableUnderComposition _ _
     (RingHom.Etale.of_bijective
-      (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of k)).inv))
-    (HasRingHomProperty.appTop (P := @Etale) p ‹Etale p›)
+      (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv))
+    (AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Etale) p ‹AlgebraicGeometry.Etale p›)
 
 /-- **Stacks Project, Tag 02GL.** The global sections of a finite étale scheme over a field form
 a finite étale algebra over that field. -/
-theorem algebra_etale_and_module_finite_sections (k : Type u) [Field k] {Z : Scheme.{u}}
-    (p : Z ⟶ Spec (.of k)) [Etale p] [IsFinite p] :
-    letI := ((Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop).hom.toAlgebra
+theorem algebra_etale_and_module_finite_sections (k : Type u) [Field k] {Z : AlgebraicGeometry.Scheme.{u}}
+    (p : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Etale p] [AlgebraicGeometry.IsFinite p] :
+    letI := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop).hom.toAlgebra
     Algebra.Etale k Γ(Z, ⊤) ∧ Module.Finite k Γ(Z, ⊤) := by
-  have : IsAffine Z := isAffine_of_isAffineHom p
-  let : Algebra k Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop).hom.toAlgebra
+  have : AlgebraicGeometry.IsAffine Z := AlgebraicGeometry.isAffine_of_isAffineHom p
+  let : Algebra k Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop).hom.toAlgebra
   refine ⟨algebra_etale_sections_of_etale k p, ?_⟩
-  let φ : CommRingCat.of k ⟶ Γ(Z, ⊤) := (Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop
-  have hφ : Spec.map φ = Z.isoSpec.inv ≫ p := by
-    simpa only [φ, Spec.map_comp, ← Scheme.isoSpec_Spec_inv] using Scheme.isoSpec_inv_naturality p
-  have hFi : IsFinite (Spec.map φ) := by rw [hφ]; infer_instance
+  let φ : CommRingCat.of k ⟶ Γ(Z, ⊤) := (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop
+  have hφ : AlgebraicGeometry.Spec.map φ = Z.isoSpec.inv ≫ p := by
+    simpa only [φ, AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Scheme.isoSpec_Spec_inv] using AlgebraicGeometry.Scheme.isoSpec_inv_naturality p
+  have hFi : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map φ) := by rw [hφ]; infer_instance
   exact RingHom.finite_algebraMap.mp (show (algebraMap k Γ(Z, ⊤)).Finite from
-    (IsFinite.SpecMap_iff φ).mp hFi)
+    (AlgebraicGeometry.IsFinite.SpecMap_iff φ).mp hFi)
 
 /-- An étale morphism with finitely many points to the spectrum of a field is finite locally
 free, of rank the dimension of its algebra of global sections.
@@ -127,13 +129,13 @@ free, of rank the dimension of its algebra of global sections.
 The source is locally Artinian because an étale morphism is locally quasi-finite, hence
 discrete; being also finite it is affine, and a basis of its global sections exhibits the rank.
 No descent along a covering of the base is involved. -/
-theorem isFiniteLocallyFreeOfRank_of_etale_of_finite (k : Type u) [Field k] {Z : Scheme.{u}}
-    (p : Z ⟶ Spec (.of k)) [Etale p] [Finite Z] :
-    letI := ((Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop).hom.toAlgebra
+theorem isFiniteLocallyFreeOfRank_of_etale_of_finite (k : Type u) [Field k] {Z : AlgebraicGeometry.Scheme.{u}}
+    (p : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Etale p] [Finite Z] :
+    letI := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop).hom.toAlgebra
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank p (Module.finrank k Γ(Z, ⊤)) := by
-  have : IsFinite p := isFinite_of_etale_of_finite k p
-  have : IsAffine Z := isAffine_of_isAffineHom p
-  let : Algebra k Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop).hom.toAlgebra
+  have : AlgebraicGeometry.IsFinite p := isFinite_of_etale_of_finite k p
+  have : AlgebraicGeometry.IsAffine Z := AlgebraicGeometry.isAffine_of_isAffineHom p
+  let : Algebra k Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop).hom.toAlgebra
   have : Module.Finite k Γ(Z, ⊤) := (algebra_etale_and_module_finite_sections k p).2
   exact Stacks.Morphisms.isFiniteLocallyFreeOfRank_of_basis p _
     ⟨Module.finBasis k Γ(Z, ⊤)⟩
@@ -141,10 +143,10 @@ theorem isFiniteLocallyFreeOfRank_of_etale_of_finite (k : Type u) [Field k] {Z :
 /-- An étale affine scheme over a separably closed field has exactly as many points as its ring
 of global sections has dimensions over that field. -/
 public theorem cardinalMk_eq_finrank_globalSections_of_etale {K : Type u} [Field K]
-    [IsSepClosed K] {Z : Scheme.{u}} (p : Z ⟶ Spec (.of K)) [Etale p] [IsAffine Z] :
-    letI := ((Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
+    [IsSepClosed K] {Z : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.Etale p] [AlgebraicGeometry.IsAffine Z] :
+    letI := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
     Cardinal.mk (Z : Type u) = Module.finrank K ↑Γ(Z, ⊤) := by
-  let _ := ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ p.appTop).hom.toAlgebra
+  let _ := ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ p.appTop).hom.toAlgebra
   have : Algebra.Etale K ↑Γ(Z, ⊤) := algebra_etale_sections_of_etale K p
   rw [← Algebra.IsFiniteSplit.cardinalMk_primeSpectrum_eq_finrank (K := K) (A := ↑Γ(Z, ⊤))]
   exact Cardinal.mk_congr Z.isoSpec.hom.homeomorph.toEquiv
@@ -153,13 +155,13 @@ public theorem cardinalMk_eq_finrank_globalSections_of_etale {K : Type u} [Field
 exactly `r` points: its algebra of global sections is finite étale, hence totally split, so it
 is a product of `r` copies of the field. -/
 theorem cardinalMk_eq_of_etale_over_sepClosed (K : Type u) [Field K] [IsSepClosed K]
-    {Z : Scheme.{u}} (p : Z ⟶ Spec (.of K)) [Etale p] (r : ℕ)
+    {Z : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.Etale p] (r : ℕ)
     [h : Stacks.Morphisms.IsFiniteLocallyFreeOfRank p r] :
     Cardinal.mk Z = r := by
-  have : IsFinite p := ((Stacks.Morphisms.isFiniteLocallyFree_iff_of_specTarget p).mp
+  have : AlgebraicGeometry.IsFinite p := ((Stacks.Morphisms.isFiniteLocallyFree_iff_of_specTarget p).mp
     (Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree p r)).1
-  have : IsAffine Z := isAffine_of_isAffineHom p
-  let : Algebra K Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
+  have : AlgebraicGeometry.IsAffine Z := AlgebraicGeometry.isAffine_of_isAffineHom p
+  let : Algebra K Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
   obtain ⟨-, hrank⟩ := finite_and_finrank_sections_of_isFiniteLocallyFreeOfRank p r
   rw [cardinalMk_eq_finrank_globalSections_of_etale p, hrank]
 
@@ -172,31 +174,31 @@ and over the separably closed field it counts the points of the base change, whi
 bounds it by `n`. -/
 theorem exists_rank_le_of_cardinalMk_baseChange_le (K : Type u) [Field K]
     (ksep : Type u) [Field ksep] [Algebra K ksep] [IsSepClosure K ksep]
-    {Z : Scheme.{u}} (p : Z ⟶ Spec (.of K)) [Etale p] (n : ℕ)
+    {Z : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.Etale p] (n : ℕ)
     (hpts : Cardinal.mk
-      (pullback (Spec.map (CommRingCat.ofHom (algebraMap K ksep))) p : Scheme.{u}) ≤ n) :
+      (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K ksep))) p : AlgebraicGeometry.Scheme.{u}) ≤ n) :
     ∃ r ≤ n, Stacks.Morphisms.IsFiniteLocallyFreeOfRank p r := by
   classical
   have : IsSepClosed ksep := IsSepClosure.sep_closed (k := K)
-  have : Surjective (Spec.map (CommRingCat.ofHom (algebraMap K ksep))) := inferInstance
-  have hsnd : Surjective
-      (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap K ksep))) p) := inferInstance
+  have : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K ksep))) := inferInstance
+  have hsnd : AlgebraicGeometry.Surjective
+      (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K ksep))) p) := inferInstance
   have hle : Cardinal.mk Z ≤ n := le_trans (Cardinal.mk_le_of_surjective hsnd.surj) hpts
   have : Finite Z :=
     Cardinal.lt_aleph0_iff_finite.mp (lt_of_le_of_lt hle Cardinal.natCast_lt_aleph0)
-  let : Algebra K Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
+  let : Algebra K Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
   have hrank : Stacks.Morphisms.IsFiniteLocallyFreeOfRank p (Module.finrank K Γ(Z, ⊤)) :=
     isFiniteLocallyFreeOfRank_of_etale_of_finite K p
   have : Stacks.Morphisms.IsFiniteLocallyFreeOfRank
-      (pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap K ksep))) p)
+      (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K ksep))) p)
       (Module.finrank K Γ(Z, ⊤)) :=
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank.of_isPullback
-      (IsPullback.of_hasPullback (Spec.map (CommRingCat.ofHom (algebraMap K ksep))) p).flip
+      (IsPullback.of_hasPullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K ksep))) p).flip
   have hcount : Cardinal.mk
-      (pullback (Spec.map (CommRingCat.ofHom (algebraMap K ksep))) p : Scheme.{u}) =
+      (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K ksep))) p : AlgebraicGeometry.Scheme.{u}) =
       Module.finrank K Γ(Z, ⊤) :=
     cardinalMk_eq_of_etale_over_sepClosed ksep
-      (pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap K ksep))) p) _
+      (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K ksep))) p) _
   refine ⟨Module.finrank K Γ(Z, ⊤), ?_, hrank⟩
   have hcard : (Module.finrank K Γ(Z, ⊤) : Cardinal.{u}) ≤ (n : Cardinal.{u}) := by
     rwa [← hcount]
@@ -206,17 +208,17 @@ theorem exists_rank_le_of_cardinalMk_baseChange_le (K : Type u) [Field K]
 change, and bounding the points after passage to separable closures of residue fields are
 equivalent. -/
 @[stacks 03WU]
-theorem etale_boundsFiberDegrees_tfae {X Y : Scheme.{u}} (f : X ⟶ Y) [Etale f] (n : ℕ) :
+theorem etale_boundsFiberDegrees_tfae {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Etale f] (n : ℕ) :
     List.TFAE [
       BoundsFiberDegrees f (n : ℤ),
-      ∀ (k : Type u) [Field k] (g : Spec (.of k) ⟶ Y),
-        Cardinal.mk (pullback g f : Scheme.{u}) ≤ n,
+      ∀ (k : Type u) [Field k] (g : AlgebraicGeometry.Spec (.of k) ⟶ Y),
+        Cardinal.mk (pullback g f : AlgebraicGeometry.Scheme.{u}) ≤ n,
       ∀ (y : Y) (ksep : Type u) [Field ksep] [Algebra (Y.residueField y) ksep]
         [IsSepClosure (Y.residueField y) ksep],
         Cardinal.mk
           (pullback
-            (Spec.map (CommRingCat.ofHom (algebraMap (Y.residueField y) ksep)))
-            (f.fiberToSpecResidueField y) : Scheme.{u}) ≤ n] := by
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Y.residueField y) ksep)))
+            (f.fiberToSpecResidueField y) : AlgebraicGeometry.Scheme.{u}) ≤ n] := by
   classical
   tfae_have 1 → 2 := by
     intro h
@@ -225,22 +227,22 @@ theorem etale_boundsFiberDegrees_tfae {X Y : Scheme.{u}} (f : X ⟶ Y) [Etale f]
     exact ⟨r, by exact_mod_cast hr, hrank⟩
   tfae_have 2 → 3 := by
     intro h y ksep _ _ _
-    let q : Spec (.of ksep) ⟶ Spec (.of (Y.residueField y)) :=
-      Spec.map (CommRingCat.ofHom (algebraMap (Y.residueField y) ksep))
-    let g : Spec (.of ksep) ⟶ Y := q ≫ Y.fromSpecResidueField y
+    let q : AlgebraicGeometry.Spec (.of ksep) ⟶ AlgebraicGeometry.Spec (.of (Y.residueField y)) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Y.residueField y) ksep))
+    let g : AlgebraicGeometry.Spec (.of ksep) ⟶ Y := q ≫ Y.fromSpecResidueField y
     let e : pullback q (f.fiberToSpecResidueField y) ≅ pullback g f :=
       pullbackSymmetry q (f.fiberToSpecResidueField y) ≪≫
         pullbackLeftPullbackSndIso f (Y.fromSpecResidueField y) q ≪≫
           pullbackSymmetry f (q ≫ Y.fromSpecResidueField y)
     calc
-      Cardinal.mk (pullback q (f.fiberToSpecResidueField y) : Scheme.{u}) =
-          Cardinal.mk (pullback g f : Scheme.{u}) :=
+      Cardinal.mk (pullback q (f.fiberToSpecResidueField y) : AlgebraicGeometry.Scheme.{u}) =
+          Cardinal.mk (pullback g f : AlgebraicGeometry.Scheme.{u}) :=
         Cardinal.mk_congr e.hom.homeomorph.toEquiv
       _ ≤ n := h ksep g
   tfae_have 3 → 1 := by
     intro h y
-    have : Etale (f.fiberToSpecResidueField y) :=
-      inferInstanceAs (Etale (pullback.snd f (Y.fromSpecResidueField y)))
+    have : AlgebraicGeometry.Etale (f.fiberToSpecResidueField y) :=
+      inferInstanceAs (AlgebraicGeometry.Etale (pullback.snd f (Y.fromSpecResidueField y)))
     obtain ⟨r, hr, hrank⟩ := exists_rank_le_of_cardinalMk_baseChange_le (Y.residueField y)
       (SeparableClosure (Y.residueField y)) (f.fiberToSpecResidueField y) n
       (h y (SeparableClosure (Y.residueField y)))
@@ -250,3 +252,4 @@ theorem etale_boundsFiberDegrees_tfae {X Y : Scheme.{u}} (f : X ⟶ Y) [Etale f]
 end AlgebraicGeometry
 
 end
+end Stacks

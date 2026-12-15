@@ -27,7 +27,7 @@ and `CategoryTheory.Sites.abelianInverseImage_exact`.
 
 namespace Stacks.Topos.AbelianInverseImage
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CategoryTheory.CartesianMonoidalCategory
 
 universe v u v' u' w w'

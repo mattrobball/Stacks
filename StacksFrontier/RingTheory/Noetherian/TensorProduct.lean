@@ -32,6 +32,7 @@ localization of `A ⊗[k] R`, hence Noetherian.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 /-- **Tensor-product cancellation isomorphism.** For a field `k`, a `k`-algebra
@@ -120,3 +121,4 @@ theorem tensorProduct_isNoetherianRing_of_finitelyGenerated_fieldExtension
     tensorTensor_cancelBaseChange_algEquiv k R K A
   -- Transport Noetherianity along the underlying ring equivalence of `hiso`.
   exact isNoetherianRing_of_ringEquiv _ hiso.toRingEquiv
+end Stacks

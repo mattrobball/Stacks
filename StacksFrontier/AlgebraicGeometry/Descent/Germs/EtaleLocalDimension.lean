@@ -41,11 +41,13 @@ fibres, and the lifting of generalisations from flatness.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace Topology
+open scoped _root_.Topology
 
 /-- If `f` is injective on specialisations, then a strict specialisation in the source gives a
 strict inclusion of the singleton closures of the images. -/
@@ -54,8 +56,8 @@ lemma closureSingleton_lt_of_specializes_injective
     (f : X → Y) (hf : Continuous f)
     (hinj : ∀ ⦃x y⦄, x ⤳ y → f x = f y → x = y) {x y : X}
     (hxy : x ⤳ y) (hne : x ≠ y) :
-    IrreducibleCloseds.closureSingleton (f y) <
-      IrreducibleCloseds.closureSingleton (f x) := by
+    TopologicalSpace.IrreducibleCloseds.closureSingleton (f y) <
+      TopologicalSpace.IrreducibleCloseds.closureSingleton (f x) := by
   refine lt_of_le_of_ne ?_ ?_
   · rw [← SetLike.coe_subset_coe]
     exact closure_minimal (Set.singleton_subset_iff.mpr (hxy.map hf).mem_closure)
@@ -85,7 +87,7 @@ lemma topologicalKrullDim_le_of_continuous_of_specializes_injective
     (p.toFun i).isIrreducible'.isGenericPoint_genericPoint (p.toFun i).isClosed'
   refine le_iSup (fun q : LTSeries (IrreducibleCloseds Y) =>
     (q.length : WithBot ℕ∞)) ⟨p.length,
-      fun i => IrreducibleCloseds.closureSingleton (f (x i)), ?_⟩
+      fun i => TopologicalSpace.IrreducibleCloseds.closureSingleton (f (x i)), ?_⟩
   intro i
   have hxne : x i.succ ≠ x i.castSucc := by
     intro h
@@ -142,22 +144,24 @@ theorem topologicalKrullDimAt_eq_of_isOpenMap_of_specializes_injective
 end Topology
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 04N4.** An étale morphism preserves the local Krull dimension at
 corresponding points. -/
 @[stacks 04N4]
 theorem topologicalKrullDimAt_eq_of_etale
-    {U V : Scheme.{u}} (f : U ⟶ V) [Etale f] (u : U) :
+    {U V : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ V) [AlgebraicGeometry.Etale f] (u : U) :
     topologicalKrullDimAt U u = topologicalKrullDimAt V (f u) := by
   have hdiscrete (v : V) : _root_.IsDiscrete (f ⁻¹' {v}) := by
     have hqf := locallyQuasiFinite_of_etale f
-    have : LocallyOfFiniteType f := hqf.1
-    have : LocallyQuasiFinite f := hqf.2
+    have : AlgebraicGeometry.LocallyOfFiniteType f := hqf.1
+    have : AlgebraicGeometry.LocallyQuasiFinite f := hqf.2
     exact f.isDiscrete_preimage_singleton v
   have hinj : ∀ ⦃x y : U⦄, x ⤳ y → f x = f y → x = y := by
     intro x y hxy hEq
     exact (hdiscrete (f x)).eq_of_specializes hxy (by simp) (by simp [hEq])
   exact Topology.topologicalKrullDimAt_eq_of_isOpenMap_of_specializes_injective (f : U → V)
-    f.continuous f.isOpenMap hinj (Flat.generalizingMap f) u
+    f.continuous f.isOpenMap hinj (AlgebraicGeometry.Flat.generalizingMap f) u
 
 end AlgebraicGeometry
+end Stacks

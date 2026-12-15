@@ -67,7 +67,7 @@ namespace Stacks.Discriminant
 ideal sheaf of its sheaf of relative differentials. -/
 theorem kaehlerDifferent_eq_fittingIdeal_relativeDifferentials {Y X : Scheme.{u}} (f : Y ⟶ X)
     [LocallyOfFiniteType f] :
-    kaehlerDifferent f = fittingIdeal (Scheme.Hom.relativeDifferentials f) 0 :=
+    kaehlerDifferent f = AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) 0 :=
   rfl
 
 /-- **Stacks Project, Tag 0BVX.** For a cartesian square of schemes with right edge `f : Y ⟶ X`
@@ -81,13 +81,13 @@ theorem kaehlerDifferent_comap {Y' Y X' X : Scheme.{u}} (g' : Y' ⟶ Y) (f' : Y'
       (kaehlerDifferent f).comap g' := by
   have hf' : LocallyOfFiniteType f' :=
     locallyOfFiniteType_isStableUnderBaseChange.of_isPullback h inferInstance
-  have hiso : IsIso (Scheme.Hom.relativeDifferentialsMap g' f f' g h.w) :=
-    Scheme.Hom.isIso_relativeDifferentialsMap_of_isPullback g' f' f g h
-  change fittingIdeal (Scheme.Hom.relativeDifferentials f') 0 =
-    (fittingIdeal (Scheme.Hom.relativeDifferentials f) 0).comap g'
-  rw [fittingIdeal_comap g' (Scheme.Hom.relativeDifferentials f) 0]
-  exact fittingIdeal_eq_of_iso
-    (asIso (Scheme.Hom.relativeDifferentialsMap g' f f' g h.w)).symm 0
+  have hiso : IsIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap g' f f' g h.w) :=
+    AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialsMap_of_isPullback g' f' f g h
+  change AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f') 0 =
+    (AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) 0).comap g'
+  rw [AlgebraicGeometry.fittingIdeal_comap g' (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) 0]
+  exact AlgebraicGeometry.fittingIdeal_eq_of_iso
+    (asIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap g' f f' g h.w)).symm 0
 
 /-- **Stacks Project, Tag 0BVX.** The isomorphism from the closed subscheme `R'` of `Y'` cut out
 by the Kähler different of the base change `f'` to the fibre product `Y' ×_Y R`, where `R ⊆ Y` is
@@ -98,7 +98,7 @@ noncomputable def kaehlerDifferentSubschemeIsoPullback {Y' Y X' X : Scheme.{u}} 
     [LocallyOfFiniteType f] :
     (@kaehlerDifferent Y' X' f'
         (locallyOfFiniteType_isStableUnderBaseChange.of_isPullback h inferInstance)).subscheme ≅
-      pullback g' (kaehlerDifferent f).subschemeι :=
+      Limits.pullback g' (kaehlerDifferent f).subschemeι :=
   eqToIso (congrArg (fun K : Y'.IdealSheafData => K.subscheme)
       (kaehlerDifferent_comap g' f' f g h)) ≪≫ (kaehlerDifferent f).comapIso g'
 
@@ -114,7 +114,7 @@ theorem kaehlerDifferentSubschemeIsoPullback_hom_fst {Y' Y X' X : Scheme.{u}} (g
         (locallyOfFiniteType_isStableUnderBaseChange.of_isPullback h inferInstance)) := by
   rw [kaehlerDifferentSubschemeIsoPullback, Iso.trans_hom, Category.assoc,
     Scheme.IdealSheafData.comapIso_hom_fst]
-  exact eqToHom_subscheme_comp_subschemeι _ _ (kaehlerDifferent_comap g' f' f g h)
+  exact AlgebraicGeometry.eqToHom_subscheme_comp_subschemeι _ _ (kaehlerDifferent_comap g' f' f g h)
 
 end Stacks.Discriminant
 

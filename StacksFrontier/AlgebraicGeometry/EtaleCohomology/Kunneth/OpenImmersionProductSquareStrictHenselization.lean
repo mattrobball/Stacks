@@ -78,26 +78,26 @@ the base change map `g⁻¹ R^q f_* G ⟶ R^q f'_* (g')⁻¹ G` is invertible.
 `Stacks.EtaleCohomology.isIso_higherBaseChangeMapAb_of_smoothLimit` for that system, with smooth
 base change [Stacks, Tag 0EYU]. -/
 theorem isIso_higherBaseChangeMapAb_of_isPullback_strictHenselizationToBase
-    (B : BigEtaleSite.{u}) {X : Scheme.{u}} (hS : B.Contains X) (s : GeometricPoint X)
-    {S S' : Scheme.{u}} (t : S ⟶ X) (gX : S' ⟶ strictHenselization B X hS s) (g : S' ⟶ S)
-    (sq₀ : IsPullback gX g (strictHenselizationToBase B X hS s) t)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) {X : Scheme.{u}} (hS : B.Contains X) (s : AlgebraicGeometry.GeometricPoint X)
+    {S S' : Scheme.{u}} (t : S ⟶ X) (gX : S' ⟶ AlgebraicGeometry.strictHenselization B X hS s) (g : S' ⟶ S)
+    (sq₀ : IsPullback gX g (AlgebraicGeometry.strictHenselizationToBase B X hS s) t)
     {T T' : Scheme.{u}} (f : T ⟶ S) [QuasiCompact f] [QuasiSeparated f] (f' : T' ⟶ S')
     (g' : T' ⟶ T) (sq : IsPullback f' g' g f) (q : ℕ) (G : Sheaf (smallEtaleTopology T) Ab.{u + 1})
     (hG : HasTorsionOrdersInvertibleOn S G) :
     IsIso ((higherBaseChangeMapAb g f f' g' sq.w q).app G) := by
-  obtain ⟨α, _, _, ⟨a₀⟩, Gα, _⟩ := exists_directed_nbhd B X hS s
-  let N := nbhdSystem B X hS s Gα a₀
-  let E : (nbhdIndex a₀)ᵒᵖ ⥤ Scheme.{u} := N ⋙ Scheme.Etale.forget X ⋙ Over.forget X
-  let c := nbhdCone B X hS s Gα a₀
-  have : IsConnected (nbhdIndex a₀)ᵒᵖ := IsCofiltered.isConnected _
-  let pE : E ⟶ (Functor.const (nbhdIndex a₀)ᵒᵖ).obj X :=
+  obtain ⟨α, _, _, ⟨a₀⟩, Gα, _⟩ := AlgebraicGeometry.exists_directed_nbhd B X hS s
+  let N := AlgebraicGeometry.nbhdSystem B X hS s Gα a₀
+  let E : (AlgebraicGeometry.nbhdIndex a₀)ᵒᵖ ⥤ Scheme.{u} := N ⋙ Scheme.Etale.forget X ⋙ Over.forget X
+  let c := AlgebraicGeometry.nbhdCone B X hS s Gα a₀
+  have : CategoryTheory.IsConnected (AlgebraicGeometry.nbhdIndex a₀)ᵒᵖ := IsCofiltered.isConnected _
+  let pE : E ⟶ (Functor.const (AlgebraicGeometry.nbhdIndex a₀)ᵒᵖ).obj X :=
     { app := fun i => (N.obj i).hom
       naturality := fun i i' a => by
         change (N.map a).left ≫ (N.obj i').hom = (N.obj i).hom ≫ 𝟙 X
         simp }
   have : ∀ i, Etale (pE.app i) := fun i => (N.obj i).prop
-  have hcE : ∀ i, c.π.app i ≫ pE.app i = strictHenselizationToBase B X hS s :=
-    nbhdCone_π_comp_hom B X hS s Gα a₀
+  have hcE : ∀ i, c.π.app i ≫ pE.app i = AlgebraicGeometry.strictHenselizationToBase B X hS s :=
+    AlgebraicGeometry.nbhdCone_π_comp_hom B X hS s Gα a₀
   -- the base changed system `V_i ×_X S` over `S`, with limit `S'`
   let D := baseChangeDiagram E pE t
   have hw : ∀ i, (gX ≫ c.π.app i) ≫ pE.app i = g ≫ t := fun i => by
@@ -105,10 +105,10 @@ theorem isIso_higherBaseChangeMapAb_of_isPullback_strictHenselizationToBase
   have hcD : IsLimit (Cone.mk S' (baseChangeProjection E pE t c.π gX g hw)) :=
     isLimit_of_isPullback_stages (isPullback_baseChangeStage E pE t) sq₀ hcE
       (baseChangeProjection_comp_structureMap E pE t c.π gX g hw)
-      (baseChangeProjection_comp_horizontal E pE t c.π gX g hw) (nbhdConeIsLimit B X hS s Gα a₀)
+      (baseChangeProjection_comp_horizontal E pE t c.π gX g hw) (AlgebraicGeometry.nbhdConeIsLimit B X hS s Gα a₀)
   have hsm : ∀ i, Smooth ((baseChangeStructureMap E pE t).app i) := fun i =>
     inferInstanceAs (Smooth (pullback.snd (pE.app i) t))
-  have haff : ∀ ⦃i i' : (nbhdIndex a₀)ᵒᵖ⦄ (a : i ⟶ i'), IsAffineHom (D.map a) := fun _ _ a =>
+  have haff : ∀ ⦃i i' : (AlgebraicGeometry.nbhdIndex a₀)ᵒᵖ⦄ (a : i ⟶ i'), IsAffineHom (D.map a) := fun _ _ a =>
     have : IsAffineHom (E.map a) := inferInstanceAs (IsAffineHom (N.map a).left)
     isAffineHom_baseChangeDiagram_map E pE t a
   exact isIso_higherBaseChangeMapAb_of_smoothLimit
@@ -166,7 +166,7 @@ theorem isIso_map_higherBaseChangeMapAb_iff_of_isIso_restriction_right (i : ℕ)
       (isPullback_h_rightMap sX sU sY j hj a j' c hU).w i).app
         ((smallEtalePullbackAb (p sU sY)).obj 𝓕)))
     {C : Type*} [Category* C]
-    (Φ : Sheaf (smallEtaleTopology (pullback sY (a ≫ sX))) Ab.{u + 1} ⥤ C) :
+    (Φ : Sheaf (smallEtaleTopology (Limits.pullback sY (a ≫ sX))) Ab.{u + 1} ⥤ C) :
     IsIso (Φ.map ((smallEtalePullbackAb (rightMap sY sX a)).map
         ((higherBaseChangeMapAb (q sX sY) j (h sX sU sY j hj) (p sU sY)
           (h_comp_q sX sU sY j hj) i).app 𝓕))) ↔
@@ -202,7 +202,7 @@ theorem isIso_map_higherBaseChangeMapAb_iff_of_isIso_restriction_left (i : ℕ)
       (h sX sU (b ≫ sY) j hj) (leftMap sY b U sU) (isPullback_h_leftMap sX sU sY j hj b).w i).app
         ((smallEtalePullbackAb (p sU sY)).obj 𝓕)))
     {C : Type*} [Category* C]
-    (Φ : Sheaf (smallEtaleTopology (pullback (b ≫ sY) sX)) Ab.{u + 1} ⥤ C) :
+    (Φ : Sheaf (smallEtaleTopology (Limits.pullback (b ≫ sY) sX)) Ab.{u + 1} ⥤ C) :
     IsIso (Φ.map ((smallEtalePullbackAb (leftMap sY b X sX)).map
         ((higherBaseChangeMapAb (q sX sY) j (h sX sU sY j hj) (p sU sY)
           (h_comp_q sX sU sY j hj) i).app 𝓕))) ↔
@@ -230,22 +230,22 @@ maps of the squares of `x'` and `j`, and of `id_Y × x'` and `h`, are invertible
 the stalk at the lift of the inverse image of the base change map is that of the base change map
 of the square over `X'`. -/
 theorem isIso_stalk_higherBaseChangeMapAb_of_strictHenselization_right [QuasiCompact j]
-    [QuasiSeparated j] (B : BigEtaleSite.{u}) (hS : B.Contains X) (i : ℕ) {n : ℤ}
+    [QuasiSeparated j] (B : AlgebraicGeometry.BigEtaleSite.{u}) (hS : B.Contains X) (i : ℕ) {n : ℤ}
     (hn : IsUnit (n : K)) (𝓕 : Sheaf (smallEtaleTopology U) Ab.{u + 1})
     (h𝓕 : ∀ (V : U.Etale) (x : 𝓕.obj.obj (op V)), n • x = 0)
-    (z : GeometricPoint (pullback sY sX)) {U' : Scheme.{u}}
-    (j' : U' ⟶ strictHenselization B X hS (z.map (q sX sY))) (c : U' ⟶ U)
-    (hU : IsPullback j' c (strictHenselizationToBase B X hS (z.map (q sX sY))) j)
+    (z : AlgebraicGeometry.GeometricPoint (Limits.pullback sY sX)) {U' : Scheme.{u}}
+    (j' : U' ⟶ AlgebraicGeometry.strictHenselization B X hS (z.map (q sX sY))) (c : U' ⟶ U)
+    (hU : IsPullback j' c (AlgebraicGeometry.strictHenselizationToBase B X hS (z.map (q sX sY))) j)
     (H : IsIso ((higherBaseChangeMapAb
-        (q (strictHenselizationToBase B X hS (z.map (q sX sY)) ≫ sX) sY) j'
-        (h (strictHenselizationToBase B X hS (z.map (q sX sY)) ≫ sX) (c ≫ sU) sY j'
+        (q (AlgebraicGeometry.strictHenselizationToBase B X hS (z.map (q sX sY)) ≫ sX) sY) j'
+        (h (AlgebraicGeometry.strictHenselizationToBase B X hS (z.map (q sX sY)) ≫ sX) (c ≫ sU) sY j'
           (comp_comp_eq sX sU j hj _ j' c hU))
-        (p (c ≫ sU) sY) (h_comp_q (strictHenselizationToBase B X hS (z.map (q sX sY)) ≫ sX)
+        (p (c ≫ sU) sY) (h_comp_q (AlgebraicGeometry.strictHenselizationToBase B X hS (z.map (q sX sY)) ≫ sX)
           (c ≫ sU) sY j' (comp_comp_eq sX sU j hj _ j' c hU)) i).app
         ((smallEtalePullbackAb c).obj 𝓕))) :
     IsIso ((smallEtaleStalkAb z.hom).map ((higherBaseChangeMapAb (q sX sY) j
       (h sX sU sY j hj) (p sU sY) (h_comp_q sX sU sY j hj) i).app 𝓕)) := by
-  set x' := strictHenselizationToBase B X hS (z.map (q sX sY))
+  set x' := AlgebraicGeometry.strictHenselizationToBase B X hS (z.map (q sX sY))
   obtain ⟨_, _⟩ := quasiCompact_quasiSeparated_h sX sU sY j hj
   -- the two auxiliary base change maps, by [Stacks, Tag 0F09]
   have hlow : IsIso ((higherBaseChangeMapAb x' j j' c hU.w i).app 𝓕) :=
@@ -261,20 +261,20 @@ theorem isIso_stalk_higherBaseChangeMapAb_of_strictHenselization_right [QuasiCom
     (hasTorsionOrdersInvertibleOn_of_zsmul_eq_zero (q sX sY ≫ sX) hn _
       (SmoothBaseChange.zsmul_pullbackAb_eq_zero (p sU sY) 𝓕 n h𝓕))
   -- the lift of `z̄` to `Y ×_K X'`
-  let z' : Spec (.of z.residueField) ⟶ pullback sY (x' ≫ sX) :=
+  let z' : Spec (.of z.residueField) ⟶ Limits.pullback sY (x' ≫ sX) :=
     pullback.lift (z.hom ≫ pullback.fst sY sX)
-      (geometricPointToStrictHenselization B X hS (z.map (q sX sY))) (by
+      (AlgebraicGeometry.geometricPointToStrictHenselization B X hS (z.map (q sX sY))) (by
         calc (z.hom ≫ pullback.fst sY sX) ≫ sY = (z.map (q sX sY)).hom ≫ sX := by
-              rw [GeometricPoint.map_hom, Category.assoc, Category.assoc, pullback.condition]
+              rw [AlgebraicGeometry.GeometricPoint.map_hom, Category.assoc, Category.assoc, pullback.condition]
           _ = _ := by
-              rw [← geometricPointToStrictHenselization_comp B X hS (z.map (q sX sY)),
+              rw [← AlgebraicGeometry.geometricPointToStrictHenselization_comp B X hS (z.map (q sX sY)),
                 Category.assoc])
   have hz : z' ≫ rightMap sY sX x' = z.hom := by
     refine pullback.hom_ext ?_ ?_
     · simp only [Category.assoc, rightMap, pullback.map, pullback.lift_fst, Category.comp_id, z']
     · simp only [Category.assoc, rightMap, pullback.map, pullback.lift_snd, z',
         pullback.lift_snd_assoc]
-      exact geometricPointToStrictHenselization_comp B X hS (z.map (q sX sY))
+      exact AlgebraicGeometry.geometricPointToStrictHenselization_comp B X hS (z.map (q sX sY))
   exact isIso_stalkAb_map_of_isIso_stalkAb_map_pullbackAb (rightMap sY sX x') z' z.hom hz
     ((higherBaseChangeMapAb (q sX sY) j (h sX sU sY j hj) (p sU sY)
       (h_comp_q sX sU sY j hj) i).app 𝓕)
@@ -289,19 +289,19 @@ henselization of `Y` at the image `ȳ` of `z̄`. If the base change map of the s
 invertible: `z̄` lifts to `Y' ×_K X`, and the base change map of the square of `b × id_X` and `h`
 is invertible by [Stacks, Tag 0F09]. -/
 theorem isIso_stalk_higherBaseChangeMapAb_of_strictHenselization_left [QuasiCompact j]
-    [QuasiSeparated j] (B : BigEtaleSite.{u}) (hS : B.Contains Y) (i : ℕ) {n : ℤ}
+    [QuasiSeparated j] (B : AlgebraicGeometry.BigEtaleSite.{u}) (hS : B.Contains Y) (i : ℕ) {n : ℤ}
     (hn : IsUnit (n : K)) (𝓕 : Sheaf (smallEtaleTopology U) Ab.{u + 1})
     (h𝓕 : ∀ (V : U.Etale) (x : 𝓕.obj.obj (op V)), n • x = 0)
-    (z : GeometricPoint (pullback sY sX))
+    (z : AlgebraicGeometry.GeometricPoint (Limits.pullback sY sX))
     (H : IsIso ((higherBaseChangeMapAb
-        (q sX (strictHenselizationToBase B Y hS (z.map (pullback.fst sY sX)) ≫ sY)) j
-        (h sX sU (strictHenselizationToBase B Y hS (z.map (pullback.fst sY sX)) ≫ sY) j hj)
-        (p sU (strictHenselizationToBase B Y hS (z.map (pullback.fst sY sX)) ≫ sY))
-        (h_comp_q sX sU (strictHenselizationToBase B Y hS (z.map (pullback.fst sY sX)) ≫ sY)
+        (q sX (AlgebraicGeometry.strictHenselizationToBase B Y hS (z.map (pullback.fst sY sX)) ≫ sY)) j
+        (h sX sU (AlgebraicGeometry.strictHenselizationToBase B Y hS (z.map (pullback.fst sY sX)) ≫ sY) j hj)
+        (p sU (AlgebraicGeometry.strictHenselizationToBase B Y hS (z.map (pullback.fst sY sX)) ≫ sY))
+        (h_comp_q sX sU (AlgebraicGeometry.strictHenselizationToBase B Y hS (z.map (pullback.fst sY sX)) ≫ sY)
           j hj) i).app 𝓕)) :
     IsIso ((smallEtaleStalkAb z.hom).map ((higherBaseChangeMapAb (q sX sY) j
       (h sX sU sY j hj) (p sU sY) (h_comp_q sX sU sY j hj) i).app 𝓕)) := by
-  set b := strictHenselizationToBase B Y hS (z.map (pullback.fst sY sX))
+  set b := AlgebraicGeometry.strictHenselizationToBase B Y hS (z.map (pullback.fst sY sX))
   obtain ⟨_, _⟩ := quasiCompact_quasiSeparated_h sX sU sY j hj
   have hup := isIso_higherBaseChangeMapAb_of_isPullback_strictHenselizationToBase B hS
     (z.map (pullback.fst sY sX)) (pullback.fst sY sX) (pullback.fst (b ≫ sY) sX) (leftMap sY b X sX)
@@ -311,19 +311,19 @@ theorem isIso_stalk_higherBaseChangeMapAb_of_strictHenselization_left [QuasiComp
     (hasTorsionOrdersInvertibleOn_of_zsmul_eq_zero (pullback.fst sY sX ≫ sY) hn _
       (SmoothBaseChange.zsmul_pullbackAb_eq_zero (p sU sY) 𝓕 n h𝓕))
   -- the lift of `z̄` to `Y' ×_K X`
-  let z' : Spec (.of z.residueField) ⟶ pullback (b ≫ sY) sX :=
-    pullback.lift (geometricPointToStrictHenselization B Y hS (z.map (pullback.fst sY sX)))
+  let z' : Spec (.of z.residueField) ⟶ Limits.pullback (b ≫ sY) sX :=
+    pullback.lift (AlgebraicGeometry.geometricPointToStrictHenselization B Y hS (z.map (pullback.fst sY sX)))
       (z.hom ≫ pullback.snd sY sX) (by
         calc _ = (z.map (pullback.fst sY sX)).hom ≫ sY := by
-              rw [← geometricPointToStrictHenselization_comp B Y hS (z.map (pullback.fst sY sX)),
+              rw [← AlgebraicGeometry.geometricPointToStrictHenselization_comp B Y hS (z.map (pullback.fst sY sX)),
                 Category.assoc]
           _ = (z.hom ≫ pullback.snd sY sX) ≫ sX := by
-              rw [GeometricPoint.map_hom, Category.assoc, Category.assoc, pullback.condition])
+              rw [AlgebraicGeometry.GeometricPoint.map_hom, Category.assoc, Category.assoc, pullback.condition])
   have hz : z' ≫ leftMap sY b X sX = z.hom := by
     refine pullback.hom_ext ?_ ?_
     · simp only [Category.assoc, leftMap, pullback.map, pullback.lift_fst, z',
         pullback.lift_fst_assoc]
-      exact geometricPointToStrictHenselization_comp B Y hS (z.map (pullback.fst sY sX))
+      exact AlgebraicGeometry.geometricPointToStrictHenselization_comp B Y hS (z.map (pullback.fst sY sX))
     · simp only [Category.assoc, leftMap, pullback.map, pullback.lift_snd, Category.comp_id, z']
   exact isIso_stalkAb_map_of_isIso_stalkAb_map_pullbackAb (leftMap sY b X sX) z' z.hom hz
     ((higherBaseChangeMapAb (q sX sY) j (h sX sU sY j hj) (p sU sY)

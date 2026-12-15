@@ -79,6 +79,7 @@ are compared through `Ideal.map_algebraMap_mvPolynomial_comap_eq` and
 * [Stacks Project, Tag 00R1](https://stacks.math.columbia.edu/tag/00R1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -471,3 +472,4 @@ public theorem Algebra.FiniteType.of_isPushout {k K S T : Type*} [CommRing k] [C
   Algebra.FiniteType.equiv inferInstance (Algebra.IsPushout.equiv k K S T)
 
 end
+end Stacks

@@ -49,10 +49,11 @@ The identification of the sections over an affine open lying over an affine open
 * [Stacks Project, Tag 08RM](https://stacks.math.columbia.edu/tag/08RM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -76,34 +77,34 @@ def dpComorphismDerivation :
 /-- The universal divided power derivation read as a derivation of `𝒪_T` relative to the
 structural map `f⁻¹𝒪_Y → 𝒪_T`. -/
 def dpStructuralDerivation :
-    SheafOfModules.SheafDerivation (inverseImageStructureMap f) (dpDifferentialsSheaf T Y f) :=
+    AlgebraicGeometry.SheafOfModules.SheafDerivation (AlgebraicGeometry.inverseImageStructureMap f) (dpDifferentialsSheaf T Y f) :=
   Stacks.AlgebraicGeometry.AffineDifferentialsIso.toStructuralDerivation f _
     (dpComorphismDerivation T Y f)
 
 /-- **The comparison map `Ω_{T/Y} → Ω_{T/Y,δ}`**, the factorization of the universal divided power
 derivation through the universal relative derivation. -/
-def toDpDifferentials : Scheme.Hom.relativeDifferentials f ⟶ dpDifferentialsSheaf T Y f :=
-  (Scheme.Hom.existsUnique_hom_relativeDifferentials f _ (dpStructuralDerivation T Y f)).choose
+def toDpDifferentials : AlgebraicGeometry.Scheme.Hom.relativeDifferentials f ⟶ dpDifferentialsSheaf T Y f :=
+  (AlgebraicGeometry.Scheme.Hom.existsUnique_hom_relativeDifferentials f _ (dpStructuralDerivation T Y f)).choose
 
 /-- The comparison map carries the universal relative derivation to the universal divided power
 derivation. -/
 @[simp]
 theorem toDpDifferentials_d (W : T.scheme.Opens) (x : Γ(T.scheme, W)) :
     (toDpDifferentials T Y f).val.app (op W)
-        ((Scheme.Hom.universalRelativeDerivation f).d x) = sheafApp T Y f W x :=
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d x) = sheafApp T Y f W x :=
   PresheafOfModulesOfCommRing.Derivation.congr_d
-    (Scheme.Hom.existsUnique_hom_relativeDifferentials f _
+    (AlgebraicGeometry.Scheme.Hom.existsUnique_hom_relativeDifferentials f _
       (dpStructuralDerivation T Y f)).choose_spec.1 x
 
 /-- **The comparison map is the only one** carrying the universal relative derivation to the
 universal divided power derivation. -/
 theorem toDpDifferentials_unique
-    (α : Scheme.Hom.relativeDifferentials f ⟶ dpDifferentialsSheaf T Y f)
+    (α : AlgebraicGeometry.Scheme.Hom.relativeDifferentials f ⟶ dpDifferentialsSheaf T Y f)
     (hα : ∀ (W : T.scheme.Opens) (x : Γ(T.scheme, W)),
-      α.val.app (op W) ((Scheme.Hom.universalRelativeDerivation f).d x) =
+      α.val.app (op W) ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d x) =
         sheafApp T Y f W x) :
     α = toDpDifferentials T Y f :=
-  (Scheme.Hom.existsUnique_hom_relativeDifferentials f _
+  (AlgebraicGeometry.Scheme.Hom.existsUnique_hom_relativeDifferentials f _
       (dpStructuralDerivation T Y f)).choose_spec.2 α
     (by
       ext W a
@@ -116,42 +117,42 @@ sections of `𝒪_T` there; the two rings are the same, but the scalars of a pre
 spelled through the `RingCat`-valued structure sheaf, so the instance is supplied by name. -/
 instance relDiffObjModule (W : T.scheme.Opens) :
     Module ↑(T.scheme.sheaf.obj.obj (op W))
-      ↥((Scheme.Hom.relativeDifferentials f).val.obj (op W)) :=
-  ((Scheme.Hom.relativeDifferentials f).val.obj (op W)).isModule
+      ↥((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.obj (op W)) :=
+  ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.obj (op W)).isModule
 
 /-- **The divided power relation** `d (δ_{n+1} x) - δ_n x · d x` of a section `x` of the divided
 power ideal over an open, as a section of the relative differentials there. -/
 def dpRelationSection (W : T.scheme.Opens)
     (x : ↥(sectionIdeal T.scheme.sheaf T.ideal (op W))) (n : ℕ) :
-    ↥((Scheme.Hom.relativeDifferentials f).val.obj (op W)) :=
+    ↥((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.obj (op W)) :=
   dpRelation (T.dividedPowers.dividedPowers (op W))
-    (Scheme.Hom.universalRelativeDerivation f).d (x : ↑(T.scheme.sheaf.obj.obj (op W))) n
+    (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d (x : ↑(T.scheme.sheaf.obj.obj (op W))) n
 
 /-- The relation section, unfolded. -/
 theorem dpRelationSection_eq (W : T.scheme.Opens)
     (x : ↥(sectionIdeal T.scheme.sheaf T.ideal (op W))) (n : ℕ) :
     dpRelationSection T Y f W x n = dpRelation (T.dividedPowers.dividedPowers (op W))
-      (Scheme.Hom.universalRelativeDerivation f).d
+      (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d
       (x : ↑(T.scheme.sheaf.obj.obj (op W))) n := rfl
 
 /-- A section of `𝒪_T` acts on the relative differentials through the `RingCat`-valued structure
 sheaf in the same way. -/
 private theorem smul_eq_ringCatSheaf_smul (W : T.scheme.Opens)
     (c : ↑(T.scheme.sheaf.obj.obj (op W)))
-    (z : ↥((Scheme.Hom.relativeDifferentials f).val.obj (op W))) :
+    (z : ↥((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.obj (op W))) :
     c • z = (show ↑(T.scheme.ringCatSheaf.obj.obj (op W)) from c) • z := rfl
 
 /-- **The relation sections are stable under restriction**: the restriction maps of `𝒪_T` commute
 with the divided powers and the universal relative derivation is natural. -/
 theorem map_dpRelationSection {W W' : T.scheme.Opens} (i : op W ⟶ op W')
     (x : ↥(sectionIdeal T.scheme.sheaf T.ideal (op W))) (n : ℕ) :
-    (Scheme.Hom.relativeDifferentials f).val.map i (dpRelationSection T Y f W x n) =
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.map i (dpRelationSection T Y f W x n) =
       dpRelationSection T Y f W' (DividedPowerStructure.restrict T.ideal i x) n := by
   have hd (a : ↑(T.scheme.sheaf.obj.obj (op W))) :
-      (Scheme.Hom.relativeDifferentials f).val.map i
-          ((Scheme.Hom.universalRelativeDerivation f).d a) =
-        (Scheme.Hom.universalRelativeDerivation f).d (T.scheme.sheaf.obj.map i a) :=
-    ((Scheme.Hom.universalRelativeDerivation f).d_map i a).symm
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.map i
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d a) =
+        (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d (T.scheme.sheaf.obj.map i a) :=
+    ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d_map i a).symm
   have hdp (m : ℕ) :
       T.scheme.sheaf.obj.map i ((T.dividedPowers.dividedPowers (op W)).dpow m x) =
         (T.dividedPowers.dividedPowers (op W')).dpow m (T.scheme.sheaf.obj.map i x) :=
@@ -171,7 +172,7 @@ theorem toDpDifferentials_dpRelationSection (W : T.scheme.Opens)
     (x : ↥(sectionIdeal T.scheme.sheaf T.ideal (op W))) (n : ℕ) :
     (toDpDifferentials T Y f).val.app (op W) (dpRelationSection T Y f W x n) = 0 := by
   have hsmul (c : ↑(T.scheme.sheaf.obj.obj (op W)))
-      (z : ↥((Scheme.Hom.relativeDifferentials f).val.obj (op W))) :
+      (z : ↥((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.obj (op W))) :
       (toDpDifferentials T Y f).val.app (op W) ((show
           ↑(T.scheme.ringCatSheaf.obj.obj (op W)) from c) • z) =
         (show ↑(T.scheme.ringCatSheaf.obj.obj (op W)) from c) •
@@ -179,7 +180,7 @@ theorem toDpDifferentials_dpRelationSection (W : T.scheme.Opens)
     map_smul ((toDpDifferentials T Y f).val.app (op W)).hom _ z
   have hd (a : ↑(T.scheme.sheaf.obj.obj (op W))) :
       (toDpDifferentials T Y f).val.app (op W)
-          ((Scheme.Hom.universalRelativeDerivation f).d a) = sheafApp T Y f W a :=
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d a) = sheafApp T Y f W a :=
     toDpDifferentials_d T Y f W a
   rw [dpRelationSection_eq, dpRelation_eq, map_sub, smul_eq_ringCatSheaf_smul T Y f W, hsmul,
     hd, hd]
@@ -189,3 +190,4 @@ theorem toDpDifferentials_dpRelationSection (W : T.scheme.Opens)
 end Crystalline
 
 end
+end Stacks

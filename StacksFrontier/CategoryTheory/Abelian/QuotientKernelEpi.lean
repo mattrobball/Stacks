@@ -46,6 +46,7 @@ map of an exact pair is surjective.
   the second map of an exact pair is an epimorphism.**
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory.Limits CategoryTheory.Preadditive
@@ -53,14 +54,15 @@ open CategoryTheory.Limits CategoryTheory.Preadditive
 universe v u
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Abelian
 
-variable {C : Type u} [Category.{v} C] [Abelian C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Abelian C]
 
 /-- The composite `ker a ⟶ X ⟶ X'` is annihilated by `a'`, so it factors through `ker a'`. -/
 theorem kernel_ι_comp_comp_eq_zero {X Y X' Y' : C} (a : X ⟶ Y) (a' : X' ⟶ Y') (p : X ⟶ X')
     (p' : Y ⟶ Y') (hsq : p ≫ a' = a ≫ p') :
     (kernel.ι a ≫ p) ≫ a' = 0 := by
-  rw [Category.assoc, hsq, ← Category.assoc, kernel.condition, zero_comp]
+  rw [CategoryTheory.Category.assoc, hsq, ← CategoryTheory.Category.assoc, kernel.condition, zero_comp]
 
 /-- **The induced morphism on kernels is an epimorphism.**
 
@@ -74,30 +76,30 @@ dies in `Y'`, so a further refinement comes from `P'`, and a further one from `P
 containment hypothesis; subtracting its image under `u` corrects the lift to one which `a`
 annihilates, without changing its image in `X'`, since `u ≫ p = 0`. -/
 theorem epi_kernelLift_of_exact_of_epi {P P' X Y X' Y' : C} (u : P ⟶ X) (u' : P' ⟶ Y)
-    (a : X ⟶ Y) (a' : X' ⟶ Y') (p : X ⟶ X') (p' : Y ⟶ Y') [Epi p]
+    (a : X ⟶ Y) (a' : X' ⟶ Y') (p : X ⟶ X') (p' : Y ⟶ Y') [CategoryTheory.Epi p]
     (hsq : p ≫ a' = a ≫ p') (hup : u ≫ p = 0) (hzero : u' ≫ p' = 0)
-    (hex : (ShortComplex.mk u' p' hzero).Exact)
+    (hex : (CategoryTheory.ShortComplex.mk u' p' hzero).Exact)
     (hu' : u' ≫ cokernel.π (u ≫ a) = 0) :
-    Epi (kernel.lift a' (kernel.ι a ≫ p)
+    CategoryTheory.Epi (kernel.lift a' (kernel.ι a ≫ p)
       (kernel_ι_comp_comp_eq_zero a a' p p' hsq)) := by
-  rw [epi_iff_surjective_up_to_refinements]
+  rw [CategoryTheory.epi_iff_surjective_up_to_refinements]
   intro A g
-  obtain ⟨A₁, π₁, hπ₁, y, hy⟩ := surjective_up_to_refinements_of_epi p (g ≫ kernel.ι a')
+  obtain ⟨A₁, π₁, hπ₁, y, hy⟩ := CategoryTheory.surjective_up_to_refinements_of_epi p (g ≫ kernel.ι a')
   have h1 : (y ≫ a) ≫ p' = 0 := by
-    rw [Category.assoc, ← hsq, ← Category.assoc, ← hy, Category.assoc, Category.assoc,
+    rw [CategoryTheory.Category.assoc, ← hsq, ← CategoryTheory.Category.assoc, ← hy, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc,
       kernel.condition, comp_zero, comp_zero]
   obtain ⟨A₂, π₂, hπ₂, z, hz⟩ := hex.exact_up_to_refinements (y ≫ a) h1
-  have hSg : (ShortComplex.mk (u ≫ a) (cokernel.π (u ≫ a)) (cokernel.condition _)).Exact :=
-    ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel _)
+  have hSg : (CategoryTheory.ShortComplex.mk (u ≫ a) (cokernel.π (u ≫ a)) (cokernel.condition _)).Exact :=
+    CategoryTheory.ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel _)
   obtain ⟨A₃, π₃, hπ₃, t, ht⟩ :=
-    hSg.exact_up_to_refinements (z ≫ u') (by rw [Category.assoc, hu', comp_zero])
+    hSg.exact_up_to_refinements (z ≫ u') (by rw [CategoryTheory.Category.assoc, hu', comp_zero])
   have hz' : π₂ ≫ y ≫ a = z ≫ u' := hz
   have ht' : π₃ ≫ z ≫ u' = t ≫ u ≫ a := ht
   have hx : ((π₃ ≫ π₂ ≫ y) - t ≫ u) ≫ a = 0 := by
-    rw [sub_comp, Category.assoc, Category.assoc, Category.assoc, hz', ← ht', sub_self]
+    rw [sub_comp, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, hz', ← ht', sub_self]
   refine ⟨A₃, π₃ ≫ π₂ ≫ π₁, inferInstance, kernel.lift a _ hx, ?_⟩
-  refine (cancel_mono (kernel.ι a')).mp ?_
-  simp only [Category.assoc, kernel.lift_ι, kernel.lift_ι_assoc, sub_comp, hup, comp_zero,
+  refine (CategoryTheory.cancel_mono (kernel.ι a')).mp ?_
+  simp only [CategoryTheory.Category.assoc, kernel.lift_ι, kernel.lift_ι_assoc, sub_comp, hup, comp_zero,
     sub_zero, hy]
 
 /-! ### The kernel of a cokernel projection -/
@@ -106,26 +108,27 @@ theorem epi_kernelLift_of_exact_of_epi {P P' X Y X' Y' : C} (u : P ⟶ X) (u' : 
 isomorphism presents an exact pair.** -/
 theorem exact_of_comp_iso_eq_cokernel_π {X Y Z : C} (a : X ⟶ Y) (p : Y ⟶ Z)
     (e : Z ≅ cokernel a) (he : p ≫ e.hom = cokernel.π a) (w : a ≫ p = 0) :
-    (ShortComplex.mk a p w).Exact := by
-  refine ShortComplex.exact_of_g_is_cokernel _ (IsColimit.ofIsoColimit (cokernelIsCokernel a)
+    (CategoryTheory.ShortComplex.mk a p w).Exact := by
+  refine CategoryTheory.ShortComplex.exact_of_g_is_cokernel _ (IsColimit.ofIsoColimit (cokernelIsCokernel a)
     (Cofork.ext e.symm ?_))
   change cokernel.π a ≫ e.inv = p
-  rw [← he, Category.assoc, e.hom_inv_id, Category.comp_id]
+  rw [← he, CategoryTheory.Category.assoc, e.hom_inv_id, CategoryTheory.Category.comp_id]
 
 /-- **The canonical morphism to the kernel of a cokernel projection is an epimorphism.**  A
 refinement of an element of `ker p` comes from `X` by exactness, and the refinement itself is the
 required lift. -/
 theorem epi_kernelLift_of_exact {X Y Z : C} {a : X ⟶ Y} {p : Y ⟶ Z} (w : a ≫ p = 0)
-    (hex : (ShortComplex.mk a p w).Exact) : Epi (kernel.lift p a w) := by
-  rw [epi_iff_surjective_up_to_refinements]
+    (hex : (CategoryTheory.ShortComplex.mk a p w).Exact) : CategoryTheory.Epi (kernel.lift p a w) := by
+  rw [CategoryTheory.epi_iff_surjective_up_to_refinements]
   intro A g
   obtain ⟨A', π, hπ, x, hx⟩ := hex.exact_up_to_refinements (g ≫ kernel.ι p)
-    (by rw [Category.assoc, kernel.condition, comp_zero])
+    (by rw [CategoryTheory.Category.assoc, kernel.condition, comp_zero])
   refine ⟨A', π, hπ, x, ?_⟩
-  refine (cancel_mono (kernel.ι p)).mp ?_
-  rw [Category.assoc, Category.assoc, kernel.lift_ι]
+  refine (CategoryTheory.cancel_mono (kernel.ι p)).mp ?_
+  rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, kernel.lift_ι]
   exact hx
 
 end CategoryTheory.Abelian
 
 end
+end Stacks

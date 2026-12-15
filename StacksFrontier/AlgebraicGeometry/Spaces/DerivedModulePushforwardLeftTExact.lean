@@ -20,6 +20,7 @@ of modules along the quasi-isomorphisms, so they are isomorphic. The second is l
   then `Rf_*K ∈ D^{≥ n}(𝒪_Y)`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isRightDerivedFunctor_derivedModulePushforward
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -27,11 +28,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 
@@ -39,7 +41,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance] isGrothendieckAbelian_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 /-- **`Rf_*` is the total right derived functor of the direct image of modules**
 `modulePushforward`, up to a canonical isomorphism. -/
@@ -63,3 +65,4 @@ theorem isGE_derivedModulePushforward_obj_of_isGE (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

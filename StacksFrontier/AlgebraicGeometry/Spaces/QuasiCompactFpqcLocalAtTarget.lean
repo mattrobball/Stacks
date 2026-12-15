@@ -49,15 +49,17 @@ The topology on points is the one of Stacks 03BX, installed as a local instance 
 * [Stacks Project, Tag 041L](https://stacks.math.columbia.edu/tag/041L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Quasi-compactness from a finite cover on points -/
 
@@ -82,9 +84,9 @@ theorem isQuasiCompactSpace_of_finite_jointly_surjective {I : Type w} [Finite I]
 /-- A represented presheaf on the big fppf site over `S` whose scheme is affine is a
 quasi-compact algebraic space. -/
 theorem isQuasiCompactSpace_yoneda_of_isAffine (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
     IsQuasiCompactSpace B S hS (yoneda.obj T) := by
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
   exact (isQuasiCompactSpace_iff_compactSpace_points B S hS (yoneda.obj T)
     (isAlgebraicSpace_yoneda B S hS T)).mpr (compactSpace_points_yoneda B S hS T)
 
@@ -171,7 +173,7 @@ quasi-compact algebraic space, then the morphism is quasi-compact. -/
 theorem isQuasiCompact_of_isQuasiCompactSpace_pullback_affine
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (hG : IsAlgebraicSpace B S hS G) (f : F ⟶ G)
-    (hf : ∀ (T : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+    (hf : ∀ (T : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
       ∀ g : yoneda.obj T ⟶ G, IsQuasiCompactSpace B S hS (pullback g f)) :
     IsQuasiCompact B S hS f := by
   intro Z hZ hZqc k
@@ -241,7 +243,7 @@ instance quasiCompact_isLocalAtTarget_fpqc :
   have hQj (j : U.I₀) :
       IsQuasiCompactSpace B S hS (pullback (uj j) (pullback.fst h f.hom)) := by
     obtain ⟨i, a, ha⟩ := hfactor j
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj (inc.obj (U.X j))) :=
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (inc.obj (U.X j))) :=
       (U.X j).property
     refine isQuasiCompactSpace_of_iso B S hS
       (pullback.congrHom ha rfl ≪≫ (pullbackRightPullbackFstIso h f.hom (uj j)).symm)
@@ -261,17 +263,17 @@ instance quasiCompact_isLocalAtTarget_fpqc :
           fun j ↦ (BigAffineFppf.toScheme B S hS).map (U.f j) := by
       simp [PreZeroHypercover.presieve₀]
     change Presieve.map (BigAffineFppf.toScheme B S hS) U.presieve₀ ∈
-        Scheme.qcPrecoverage _ ∧
+        AlgebraicGeometry.Scheme.qcPrecoverage _ ∧
       Presieve.map (BigAffineFppf.toScheme B S hS) U.presieve₀ ∈
-        Scheme.precoverage @Flat _ at hU
+        AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Flat _ at hU
     rw [hmap] at hU
     have hflat := hU.2
     change Presieve.ofArrows
         (fun j ↦ (BigAffineFppf.toScheme B S hS).obj (U.X j))
         (fun j ↦ (BigAffineFppf.toScheme B S hS).map (U.f j)) ∈
-      Scheme.jointlySurjectivePrecoverage
+      AlgebraicGeometry.Scheme.jointlySurjectivePrecoverage
         ((BigAffineFppf.toScheme B S hS).obj ⟨T, hT⟩) ∧ _ at hflat
-    exact (Presieve.ofArrows_mem_comap_jointlySurjectivePrecoverage_iff Scheme.forget).mp
+    exact (Presieve.ofArrows_mem_comap_jointlySurjectivePrecoverage_iff AlgebraicGeometry.Scheme.forget).mp
       hflat.1
   refine isQuasiCompactSpace_of_finite_jointly_surjective B S hS
     (fun j ↦ isAlgebraicSpace_pullback B S hS (uj j) (pullback.fst h f.hom)
@@ -304,3 +306,4 @@ instance isQuasiCompact_isLocalAtTarget_fppf :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

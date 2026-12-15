@@ -53,6 +53,7 @@ Stacks 071Q in the same way.
 * [Stacks Project, Tag 08H0](https://stacks.math.columbia.edu/tag/08H0)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.additive_etaleModulePullbackEquivalenceOfIso_functor
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -69,11 +70,12 @@ attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 /-- **A coherator moves along an exact equivalence of abelian categories.**  If `G : C ⥤ C'` is an
 exact equivalence detecting `P'` exactly on `P`, and the inclusion of `D_P(C)` into `D(C)` has a
@@ -91,8 +93,8 @@ theorem isLeftAdjoint_ι_derivedCategoryB_of_isEquivalence {C : Type*} [Category
     ⟨fun e hX n => P'.prop_of_iso ((DerivedCategory.homologyFunctor C' n).mapIso e) (hX n)⟩
   have hF : ∀ K, DerivedCategoryB.derivedCategoryB P' (G.mapDerivedCategory.obj K) ↔
       DerivedCategoryB.derivedCategoryB P K := fun K =>
-    ⟨fun hK n => (h _).1 (P'.prop_of_iso ((G.mapDerivedCategoryHomologyIso n).app K) (hK n)),
-      fun hK n => P'.prop_of_iso ((G.mapDerivedCategoryHomologyIso n).app K).symm
+    ⟨fun hK n => (h _).1 (P'.prop_of_iso (((Functor.mapDerivedCategoryHomologyIso G n)).app K) (hK n)),
+      fun hK n => P'.prop_of_iso (((Functor.mapDerivedCategoryHomologyIso G n)).app K).symm
         ((h _).2 (hK n))⟩
   exact @isLeftAdjoint_ι_of_isEquivalence_lift _ _ _ _ _ _ G.mapDerivedCategory inferInstance
     (fun X hX => (hF X).2 hX) (isEquivalence_lift_of_isEquivalence _ _ _ hF) hP
@@ -100,8 +102,9 @@ theorem isLeftAdjoint_ι_derivedCategoryB_of_isEquivalence {C : Type*} [Category
 end CategoryTheory.ObjectProperty
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- The locally small model of the derived category of modules on the small étale site of the
 scheme underlying `U`, the model at which Stacks 071Q is applied below. -/
@@ -120,7 +123,7 @@ theorem isLeftAdjoint_qcohOnSite_ι_representedScheme
       (SmallEtale.qcohOnSite (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U)
         U.left.property)).ι.IsLeftAdjoint := by
   let T := (BigFppfOver.toScheme B S hS).obj U
-  exact @ObjectProperty.isLeftAdjoint_ι_of_isEquivalence_lift _ _ _ _
+  exact @CategoryTheory.ObjectProperty.isLeftAdjoint_ι_of_isEquivalence_lift _ _ _ _
     (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent T.ringCatSheaf)) _
     (SmallEtale.associatedModuleOfSheaf (associatedBigEtaleSite B) T
       U.left.property).mapDerivedCategory
@@ -145,7 +148,7 @@ theorem isLeftAdjoint_qcohDerivedProp_ι_yoneda
       (isAlgebraicSpace_yoneda B S hS U)).O)
   have hP' : P'.IsClosedUnderIsomorphisms :=
     ⟨fun e h => SheafOfModules.IsQuasicoherentOnSite.of_iso e h⟩
-  exact @ObjectProperty.isLeftAdjoint_ι_derivedCategoryB_of_isEquivalence _ _ _ _ _ _ _
+  exact @CategoryTheory.ObjectProperty.isLeftAdjoint_ι_derivedCategoryB_of_isEquivalence _ _ _ _ _ _ _
     (HasDerivedCategory.standard _) G _ _ _ _ _ P' hP'
     (fun M => isQuasicoherentOnSite_representedSmallEtaleModule_iff B S hS U M)
     (isLeftAdjoint_qcohOnSite_ι_representedScheme B S hS U)
@@ -162,7 +165,7 @@ theorem isLeftAdjoint_qcohDerivedProp_ι_of_iso
     (qcohDerivedProp B S hS V).ι.IsLeftAdjoint := by
   let E := etaleModulePullbackEquivalenceOfIso.{u, u} B S hS e
   have : E.functor.Additive := Functor.additive_of_preserves_binary_products _
-  exact @ObjectProperty.isLeftAdjoint_ι_derivedCategoryB_of_isEquivalence _ _ _ _ _ _ _ _
+  exact @CategoryTheory.ObjectProperty.isLeftAdjoint_ι_derivedCategoryB_of_isEquivalence _ _ _ _ _ _ _ _
     E.functor _ _ _ E.isEquivalence_functor _ _
     ⟨fun e h => SheafOfModules.IsQuasicoherentOnSite.of_iso e h⟩
     (fun M => ⟨fun h => SheafOfModules.IsQuasicoherentOnSite.of_iso (E.unitIso.app M).symm
@@ -184,3 +187,4 @@ theorem isLeftAdjoint_qcohDerivedProp_ι_of_isAffineSpace (V : AlgebraicSpaces B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

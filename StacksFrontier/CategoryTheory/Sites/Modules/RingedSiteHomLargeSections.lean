@@ -60,9 +60,10 @@ one, and `w := u` recovers the existing declarations.
 * [Stacks Project, Tag 03AD](https://stacks.math.columbia.edu/tag/03AD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
@@ -79,7 +80,7 @@ exhibited is the chosen sheaf pullback there. -/
 theorem CategoryTheory.Functor.IsMorphismOfSites.toIsMorphismOfSitesLargeSections
     {C D : Type u} [Category.{u} C] [Category.{u} D] {F : C ⥤ D}
     {J : GrothendieckTopology C} {K : GrothendieckTopology D}
-    (h : F.IsMorphismOfSites J K) : _root_.IsMorphismOfSites.{max u w} F J K :=
+    (h : (IsMorphismOfSites F J K)) : Stacks.IsMorphismOfSites.{max u w} F J K :=
   have := h.isContinuous
   { __ := h.isContinuous
     hasExactLeftAdjoint :=
@@ -120,3 +121,4 @@ theorem Hom.toHomGeneral_eq_toHomGeneralLargeSections {X Y : RingedSite.{u, u, u
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

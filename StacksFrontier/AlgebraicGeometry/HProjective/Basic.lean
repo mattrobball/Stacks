@@ -120,7 +120,7 @@ The grading instance is supplied locally, exactly as in the definition of
 `AlgebraicGeometry.projectiveSpaceAtUniverse`, because `MvPolynomial.gradedAlgebra` is not a
 global instance; without it Mathlib's instance has nothing to match. -/
 instance isSeparated_projectiveSpaceAtUniverse (n : ℕ) :
-    Scheme.IsSeparated (projectiveSpaceAtUniverse.{u} n) := by
+    Scheme.IsSeparated (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) := by
   let : GradedAlgebra (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) :=
     MvPolynomial.gradedAlgebra
   exact inferInstanceAs (Scheme.IsSeparated
@@ -130,16 +130,16 @@ instance isSeparated_projectiveSpaceAtUniverse (n : ℕ) :
 it. The two spellings both occur in the statements of Tags 0C61 and 01VW; they are the same morphism
 by `rfl`. -/
 theorem over_projectiveSpaceOver (n : ℕ) (S : Scheme.{u}) :
-    (projectiveSpaceOver n S ↘ S) =
-      pullback.fst (terminal.from S) (terminal.from (projectiveSpaceAtUniverse.{u} n)) :=
+    (AlgebraicGeometry.projectiveSpaceOver n S ↘ S) =
+      pullback.fst (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) :=
   rfl
 
 /-- **`ℙⁿ_S` is separated over `S`.** Stacks Tag 01MC, transported along the base change from the
 integers that defines `AlgebraicGeometry.projectiveSpaceOver`. -/
 instance isSeparated_over (n : ℕ) (S : Scheme.{u}) :
-    IsSeparated (projectiveSpaceOver n S ↘ S) := by
+    IsSeparated (AlgebraicGeometry.projectiveSpaceOver n S ↘ S) := by
   change IsSeparated (pullback.fst (terminal.from S)
-    (terminal.from (projectiveSpaceAtUniverse.{u} n)))
+    (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)))
   infer_instance
 
 /-! ### The two predicates -/
@@ -148,20 +148,20 @@ instance isSeparated_over (n : ℕ) (S : Scheme.{u}) :
 compatible with the structure morphisms. This is Tag 0C61's `IsProjectiveMorphism`, with the
 relative projective space spelled by its library name. -/
 def IsHProjective {X S : Scheme.{u}} (f : X ⟶ S) : Prop :=
-  ∃ (n : ℕ) (i : X ⟶ projectiveSpaceOver n S),
-    IsClosedImmersion i ∧ i ≫ (projectiveSpaceOver n S ↘ S) = f
+  ∃ (n : ℕ) (i : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S),
+    IsClosedImmersion i ∧ i ≫ (AlgebraicGeometry.projectiveSpaceOver n S ↘ S) = f
 
 /-- **H-quasi-projectivity**: a quasi-compact immersion into some relative projective space over
 the base, compatible with the structure morphisms. This is Tag 01VW's `IsHQuasiProjective`, with
 the relative projective space spelled by its library name. -/
 def IsHQuasiProjective {X S : Scheme.{u}} (f : X ⟶ S) : Prop :=
-  ∃ (n : ℕ) (i : X ⟶ projectiveSpaceOver n S),
-    IsImmersion i ∧ QuasiCompact i ∧ i ≫ (projectiveSpaceOver n S ↘ S) = f
+  ∃ (n : ℕ) (i : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S),
+    IsImmersion i ∧ QuasiCompact i ∧ i ≫ (AlgebraicGeometry.projectiveSpaceOver n S ↘ S) = f
 
 /-- The structure morphism of `ℙⁿ_S` is H-projective: the identity is a closed immersion over
 `S`. Recorded because it is what turns the two reductions below into equivalences. -/
 theorem isHProjective_over (n : ℕ) (S : Scheme.{u}) :
-    IsHProjective (projectiveSpaceOver n S ↘ S) :=
+    IsHProjective (AlgebraicGeometry.projectiveSpaceOver n S ↘ S) :=
   ⟨n, 𝟙 _, inferInstance, Category.id_comp _⟩
 
 /-! ### The reduction step -/
@@ -204,7 +204,7 @@ theorem isHProjective_iff_hasHProjectiveClosedImmersion {X S : Scheme.{u}} (f : 
     IsHProjective f ↔ HasHProjectiveClosedImmersion f := by
   constructor
   · rintro ⟨n, i, hi, hif⟩
-    exact ⟨projectiveSpaceOver n S, _, i, hi, hif, isHProjective_over n S⟩
+    exact ⟨AlgebraicGeometry.projectiveSpaceOver n S, _, i, hi, hif, isHProjective_over n S⟩
   · rintro ⟨P, p, i, hi, hip, hp⟩
     have := hi
     exact hip ▸ hp.comp_isClosedImmersion i
@@ -220,11 +220,11 @@ theorem isHQuasiProjective_of_hasHProjectiveImmersion {X S : Scheme.{u}} {f : X 
   obtain ⟨P, p, i, hi, hip, n, j, hj, hjp⟩ := h
   have := hi
   have := hj
-  have heq : (i ≫ j) ≫ (projectiveSpaceOver n S ↘ S) = f := by
+  have heq : (i ≫ j) ≫ (AlgebraicGeometry.projectiveSpaceOver n S ↘ S) = f := by
     rw [Category.assoc, hjp, hip]
-  have : QuasiCompact ((i ≫ j) ≫ (projectiveSpaceOver n S ↘ S)) := by rw [heq]; exact hf
+  have : QuasiCompact ((i ≫ j) ≫ (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)) := by rw [heq]; exact hf
   exact ⟨n, i ≫ j, inferInstance,
-    QuasiCompact.of_comp (i ≫ j) (projectiveSpaceOver n S ↘ S), heq⟩
+    QuasiCompact.of_comp (i ≫ j) (AlgebraicGeometry.projectiveSpaceOver n S ↘ S), heq⟩
 
 /-- **H-projective implies H-quasi-projective.** A closed immersion is affine, hence
 quasi-compact, and is an immersion. -/
@@ -266,7 +266,7 @@ theorem isHQuasiProjective_iff_hasHProjectiveImmersion {X S : Scheme.{u}} {f : X
     (hf : QuasiCompact f) : IsHQuasiProjective f ↔ HasHProjectiveImmersion f := by
   constructor
   · rintro ⟨n, i, hi, -, hif⟩
-    exact ⟨projectiveSpaceOver n S, _, i, hi, hif, isHProjective_over n S⟩
+    exact ⟨AlgebraicGeometry.projectiveSpaceOver n S, _, i, hi, hif, isHProjective_over n S⟩
   · exact isHQuasiProjective_of_hasHProjectiveImmersion hf
 
 /-- **The factorisation Tag 07RM produces, turned into H-quasi-projectivity.** An immersion `j`

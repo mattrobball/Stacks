@@ -47,6 +47,7 @@ from its structural divided power morphisms rather than from a declared instance
 * [Stacks Project, Tag 07HW](https://stacks.math.columbia.edu/tag/07HW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -601,3 +602,4 @@ public noncomputable def dividedPowerEnvelopeDifferentialsEquiv
 end Crystalline
 
 end
+end Stacks

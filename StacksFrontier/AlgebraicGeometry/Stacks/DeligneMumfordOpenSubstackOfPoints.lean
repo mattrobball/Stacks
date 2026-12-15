@@ -63,15 +63,17 @@ All in the namespace `AlgebraicGeometry.Stack`:
 * [Stacks Project, Tag 03YO](https://stacks.math.columbia.edu/tag/03YO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : AlgebraicStacks.{u, w} B S hS}
 
 /-! ### Refinement of a field-valued point by an algebraically closed one -/
@@ -86,11 +88,11 @@ theorem exists_isAlgClosed_hom (x : FieldValuedPoint B S hS 𝒳.val.val) :
     ∃ y : FieldValuedPoint B S hS 𝒳.val.val, IsAlgClosed y.carrier ∧ Nonempty (y.obj ⟶ x.obj) := by
   have : 𝒳.val.val.p.IsFibered := 𝒳.val.property.isFibered
   let K := AlgebraicClosure x.carrier
-  have hK : B.Contains (Spec (.of K)) :=
+  have hK : B.Contains (AlgebraicGeometry.Spec (.of K)) :=
     BigFppfSite.contains_spec_algebraicClosure B x.carrier
       (contains_spectrum_fieldValuedPoint B S hS x)
-  let a : Spec (.of K) ⟶ B.inclusion.obj x.base.left :=
-    Spec.map (CommRingCat.ofHom (algebraMap x.carrier K)) ≫ x.isSpec.inv
+  let a : AlgebraicGeometry.Spec (.of K) ⟶ B.inclusion.obj x.base.left :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap x.carrier K)) ≫ x.isSpec.inv
   let b : B.obj hK ⟶ x.base.left := B.inclusion.preimage a
   let base : BigFppfOver B S hS := Over.mk (b ≫ x.base.hom)
   let e : base ⟶ x.base := Over.homMk b rfl
@@ -130,7 +132,7 @@ theorem hasUnramifiedRefinements_of_isAlgClosed (U : OpenSubstack 𝒳)
 do, up to refinement.** -/
 theorem property_le_automorphismLocus_of_fieldValuedPoint (U : OpenSubstack 𝒳)
     (hU : U.HasUnramifiedRefinements B S hS) :
-    U.property ≤ automorphismLocus B S hS (@_root_.AlgebraicGeometry.Unramified) 𝒳 := by
+    U.property ≤ automorphismLocus B S hS (@Unramified) 𝒳 := by
   let A : OpenSubstack 𝒳 := automorphismLocusSubstack B S hS _ 𝒳 _
     (unramifiedLocus_spec B S hS 𝒳).1 (unramifiedLocus_spec B S hS 𝒳).2
   refine property_le_of_pointSet_subset B S hS (U := U) (V := A) fun p hp => ?_
@@ -141,7 +143,7 @@ theorem property_le_automorphismLocus_of_fieldValuedPoint (U : OpenSubstack 𝒳
   exact (class_eq_class_iff_hasCommonExtension B S hS 𝒳.val.val 𝒳.val.property y x).2
     ⟨y, ⟨𝟙 _⟩, ⟨f⟩⟩
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **An open substack is DM when its field-valued points have unramified automorphism groups,
 up to refinement.** -/
@@ -159,7 +161,7 @@ theorem property_le_dmLocus_of_fieldValuedPoint (U : OpenSubstack 𝒳)
   le_dmLocus B S hS hZ 𝒳 U (isAbsolutelyDM_of_fieldValuedPoint B S hS hZ U hU)
 
 /-- **Such an open substack is a Deligne–Mumford stack** (Stacks 03YO), by Stacks 06N3. -/
-theorem isDeligneMumfordStack_of_fieldValuedPoint (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isDeligneMumfordStack_of_fieldValuedPoint (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (U : OpenSubstack 𝒳)
     (hU : U.HasUnramifiedRefinements B S hS) :
     IsDeligneMumfordStack.{u, w} B S hS U.toAlgebraicStack.val.val :=
@@ -198,7 +200,7 @@ Unregistered: at `𝒳 = Curves` the inputs are the open substacks `𝓜̄`, `�
 the algebraic stack of curves (Stacks 0D5A, 0E76, 0E78, 0DSW) and the pointwise hypothesis
 (Stacks 0E76 (2), 0E6G, 0E69). -/
 theorem le_and_isAbsolutelyDM_and_isDeligneMumfordStack_of_isAlgClosed
-    (hZ : B.Contains (⊤_ Scheme.{u})) (W : OpenSubstack 𝒳)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (W : OpenSubstack 𝒳)
     (hW : ∀ V : OpenSubstack 𝒳, AlgebraicStacks.IsAbsolutelyDM B S hS hZ V.toAlgebraicStack →
       V.property ≤ W.property)
     (U V : OpenSubstack 𝒳) (hVU : V.property ≤ U.property)
@@ -220,3 +222,4 @@ end OpenSubstack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

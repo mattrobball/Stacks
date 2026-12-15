@@ -58,13 +58,15 @@ multiplication map and the Leibniz signs cancel.
 * [Stacks Project, Tag 0FS5](https://stacks.math.columbia.edu/tag/0FS5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t a m z s v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -303,7 +305,7 @@ theorem map_zero_f {X Y : DifferentialGradedModule.{t, a, m} A} (n : ℤ) :
 tensor product of `ψ` followed by the tensor product of the cone's inclusion**: it is the tensor
 product `h ⊗ 1` of the null-homotopy with the identity of the bimodule. -/
 noncomputable def coneHomotopy :
-    Homotopy (D.functor.map (ψ ≫ (conePackage ψ).inclusion))
+    SheafOfModules.DifferentialGradedModule.Homotopy (D.functor.map (ψ ≫ (conePackage ψ).inclusion))
       (D.functor.map (0 : M ⟶ cone ψ)) :=
   D.mapHomotopy (coneNullHomotopy ψ)
 
@@ -551,7 +553,7 @@ of an inverse. -/
 theorem isIso_coneDesc_f (n : ℤ) : IsIso ((D.coneDesc ψ).toHomologicalComplex.f n) := by
   have hdesc : IsIso (biprod.desc (D.coneDescFamily ψ n)
       ((D.functor.map (conePackage ψ).inclusion).toHomologicalComplex.f n)) :=
-    biprod.isIso_desc _ _ ((D.coneFirstFamily ψ).app n) (D.coneRetrApp ψ n)
+    CategoryTheory.Limits.biprod.isIso_desc _ _ ((D.coneFirstFamily ψ).app n) (D.coneRetrApp ψ n)
       (D.coneDescFamily_coneFirstFamily ψ n) (D.coneDescFamily_coneRetrApp ψ n)
       (D.coneIncl_f_coneFirstFamily ψ n) (D.coneIncl_f_coneRetrApp ψ n)
       (D.coneFirstFamily_coneDescFamily_add ψ n)
@@ -629,3 +631,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

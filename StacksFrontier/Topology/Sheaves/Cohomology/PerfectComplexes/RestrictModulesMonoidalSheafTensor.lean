@@ -199,27 +199,27 @@ it is a step of the proof and not a clause of the tag, so it carries no `@[stack
 @[instance_reducible]
 def restrictModulesRing_monoidalSheafTensor :
     @Functor.Monoidal _ _
-      (_root_.SheafOfModules.monoidalCategorySheafTensor X.sheaf) _ _
-      (_root_.SheafOfModules.monoidalCategorySheafTensor
+      (SheafOfModules.monoidalCategorySheafTensor X.sheaf) _ _
+      (SheafOfModules.monoidalCategorySheafTensor
         (X.restrict U.isOpenEmbedding).sheaf)
       (Stacks.Cohomology.ClosedSupportPerfect.restrictModulesRing X U) :=
-  @Functor.Monoidal.instComp _ _ (_root_.SheafOfModules.monoidalCategorySheafTensor X.sheaf) _ _
+  @Functor.Monoidal.instComp _ _ (SheafOfModules.monoidalCategorySheafTensor X.sheaf) _ _
       ((Stacks.SheafOfModules.Strict.monoidalCategory (X.sheaf).obj
         (Stacks.SheafOfModules.Tensor.ringSheaf (X.sheaf)).property)) _ _
-      (_root_.SheafOfModules.monoidalCategorySheafTensor
+      (SheafOfModules.monoidalCategorySheafTensor
         (X.restrict U.isOpenEmbedding).sheaf) (𝟭 _) _
-      (_root_.SheafOfModules.idMonoidalSheafTensorToStrict X.sheaf)
+      (SheafOfModules.idMonoidalSheafTensorToStrict X.sheaf)
     (@Functor.Monoidal.instComp _ _
       ((Stacks.SheafOfModules.Strict.monoidalCategory (X.sheaf).obj
         (Stacks.SheafOfModules.Tensor.ringSheaf (X.sheaf)).property)) _ _
       ((Stacks.SheafOfModules.Strict.monoidalCategory ((X.restrict U.isOpenEmbedding).sheaf).obj
         (Stacks.SheafOfModules.Tensor.ringSheaf ((X.restrict U.isOpenEmbedding).sheaf)).property))
       _ _
-      (_root_.SheafOfModules.monoidalCategorySheafTensor
+      (SheafOfModules.monoidalCategorySheafTensor
         (X.restrict U.isOpenEmbedding).sheaf)
       (Stacks.Cohomology.ClosedSupportPerfect.restrictModulesRing X U) (𝟭 _)
       (restrictModulesRingStrictMonoidal X U)
-      (_root_.SheafOfModules.idMonoidalStrictToSheafTensor
+      (SheafOfModules.idMonoidalStrictToSheafTensor
         (X.restrict U.isOpenEmbedding).sheaf))
 
 end Stacks.Cohomology.LeftDualPerfect

@@ -28,12 +28,14 @@ locally quasi-coherent module with the flat base change property on `𝒳`.
 * [Stacks Project, Tag 07AV](https://stacks.math.columbia.edu/tag/07AV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedLowerShriek
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -41,7 +43,7 @@ attribute [local instance] isContinuous_inclusion_topology isCocontinuous_inclus
   Stacks.hasSheafCompose_forget₂_commRingCat Stacks.essentiallySmall_over
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- Let `H` be a quasi-coherent module on the
 flat-fppf site of `𝒳` and `F` a sheaf of modules on `𝒳_fppf`. If the pullback of `F` along
@@ -50,12 +52,12 @@ admitting an arrow to an object over which `H` has a global presentation, then `
 `LQCoh^fbc(𝒪_𝒳)`. -/
 theorem locallyQuasicoherentSheafFlatBaseChange_of_affine_presented
     {R : Sheaf (topology B S hS 𝒳) RingCat.{u}} (H : SheafOfModules.{u} R)
-    (hH : H.IsQuasicoherentOnSite) (F : fppfModules B S hS 𝒳)
+    (hH : (SheafOfModules.IsQuasicoherentOnSite H)) (F : fppfModules B S hS 𝒳)
     (hF : ∀ (y V : FlatFppf B S hS 𝒳) (_ : y ⟶ V),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y.obj)) →
-      (H.over V).HasGlobalPresentation →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y.obj)) →
+      (SheafOfModules.HasGlobalPresentation (H.over V)) →
       IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, _, _, u} B E h S hS
-        (CatFiberedInGroupoids.homFunctor (objectStackMap B S hS 𝒳 y.obj).hom ⋙ 𝒳.val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (objectStackMap B S hS 𝒳 y.obj).hom ⋙ 𝒳.val.val.p)
         (isFiberedInGroupoids_homFunctor_comp B S hS (objectStackMap B S hS 𝒳 y.obj).hom)
         ((stackModulePresheafPullback.{u, w, u} B S hS (objectStackMap B S hS 𝒳 y.obj)).obj
           F.val)) :
@@ -63,10 +65,10 @@ theorem locallyQuasicoherentSheafFlatBaseChange_of_affine_presented
   obtain ⟨x₀, hsm, hsurj⟩ := exists_smooth_surjective_objectMorphism _ _ _ 𝒳
   have hx₀ : flatObject B S hS 𝒳.val x₀ := flatObject_of_smoothObject B S hS 𝒳 hsm
   let J := {d : (y : FlatFppf B S hS 𝒳) × (V : FlatFppf B S hS 𝒳) × (y ⟶ V) × (y.obj ⟶ x₀) //
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj d.1.obj)) ∧
-      (H.over d.2.1).HasGlobalPresentation ∧
-      Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map d.2.2.2)) ∧
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map d.2.2.2))}
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj d.1.obj)) ∧
+      (SheafOfModules.HasGlobalPresentation (H.over d.2.1)) ∧
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map d.2.2.2)) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map d.2.2.2))}
   refine locallyQuasicoherentSheafFlatBaseChangeFppfModules_of_flatLfp_cover_of_atlas
     B E h S hS 𝒳 x₀ hsm hsurj (J := J) (fun j => j.val.1.obj) (fun j => j.val.2.2.2)
     (fun j => j.property.2.2.1) (fun j => j.property.2.2.2) (fun t => ?_) F
@@ -86,7 +88,7 @@ the flat base change property, the class `LQCoh^fbc` of Stacks 0762 read with th
 sheaves, for the actual derived lower shriek `Lg_!` of Stacks 07AS (4) at the universe of the \
 rings, with no hypothesis"]
 theorem locallyQuasicoherentSheafFlatBaseChange_homology_derivedModuleLowerShriek
-    (H : flatFppfModules B S hS 𝒳) (hH : H.IsQuasicoherentOnSite) (p : ℤ) :
+    (H : flatFppfModules B S hS 𝒳) (hH : (SheafOfModules.IsQuasicoherentOnSite H)) (p : ℤ) :
     letI := (SheafOfModules.instAbelian _ : Abelian (fppfModules B S hS 𝒳))
     letI := abelianFlatFppfModulesSpelling B S hS 𝒳
     letI := HasDerivedCategory.standard (flatFppfModules B S hS 𝒳)
@@ -102,3 +104,4 @@ theorem locallyQuasicoherentSheafFlatBaseChange_homology_derivedModuleLowerShrie
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

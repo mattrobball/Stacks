@@ -55,16 +55,18 @@ No tag attribute: [Stacks, Tag 0BD7] makes no statement about one point of `X`.
 * [Stacks Project, Tag 0BD7](https://stacks.math.columbia.edu/tag/0BD7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
     (L : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
 
 /-- **A meromorphic section whose germ is the germ of a regular section is regular nearby.** If
@@ -169,3 +171,4 @@ theorem exists_mem_generatingLocus_restrictₛₗ_eq_toMeromorphicSectionSheafAs
 end AlgebraicGeometry
 
 end
+end Stacks

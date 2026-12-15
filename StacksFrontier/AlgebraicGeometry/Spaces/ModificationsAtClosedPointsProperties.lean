@@ -106,17 +106,19 @@ and `…isPullback_homMk` from `Spaces.Morphisms.FiniteType`.
 * [Stacks Project, Tag 0BHD](https://stacks.math.columbia.edu/tag/0BHD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace ClosedPointNeighborhoods
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {n : ℕ}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {n : ℕ}
   (D : ClosedPointNeighborhoods B S hS n)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
@@ -201,7 +203,7 @@ variable {D}
 /-- The fibre `Y_{xᵢ}` over the chosen point `xᵢ` of a modification `f : Y ⟶ X` of `X` away
 from `{x₁, …, xₙ}`. -/
 def fibreAtPoint (M : D.modificationsAwayFromPoints) (i : Fin n) : AlgebraicSpaces B S hS :=
-  ⟨pullback M.obj.hom (D.residuePointToSpace i).hom,
+  ⟨Limits.pullback M.obj.hom (D.residuePointToSpace i).hom,
     isAlgebraicSpace_pullback B S hS M.obj.hom (D.residuePointToSpace i).hom M.property.1
       (D.residuePointSpace i).property D.space.property⟩
 
@@ -209,7 +211,7 @@ def fibreAtPoint (M : D.modificationsAwayFromPoints) (i : Fin n) : AlgebraicSpac
 of a modification under the functor `F` of Stacks 0BHA. -/
 def fibreAtNeighborhoodPoint (M : D.modificationsAwayFromPoints) (i : Fin n) :
     AlgebraicSpaces B S hS :=
-  ⟨pullback ((D.restrictionComponent i).obj M).obj.hom (D.residuePointToNeighborhood i).hom,
+  ⟨Limits.pullback ((D.restrictionComponent i).obj M).obj.hom (D.residuePointToNeighborhood i).hom,
     isAlgebraicSpace_pullback B S hS _ (D.residuePointToNeighborhood i).hom
       ((D.restrictionComponent i).obj M).property.1 (D.residuePointSpace i).property
       (D.neighborhoodSpace i).property⟩
@@ -347,7 +349,7 @@ private theorem prop_of_prop_restrictionComponent
       D.space.property) hW₀.1 M.property.2
   have hoverI : ∀ i, P (pullback.snd M.obj.hom (I i).ι) := by
     intro i
-    have hIalg : IsAlgebraicSpace B S hS (pullback M.obj.hom (I i).ι) :=
+    have hIalg : IsAlgebraicSpace B S hS (Limits.pullback M.obj.hom (I i).ι) :=
       isAlgebraicSpace_pullback B S hS M.obj.hom (I i).ι hX (hIopen i).1 D.space.property
     refine hchart _ hIalg (hIopen i).1 (D.neighborhood i).scheme (q i) (hqsurj i)
       (hqetale i) ?_
@@ -425,13 +427,13 @@ theorem isSeparated_iff_forall_restrictionComponent :
     IsSeparated B S hS M.obj.hom ↔
       ∀ i, IsSeparated B S hS ((D.restrictionComponent i).obj M).obj.hom := by
   have _hci : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hbc : StableUnderAlgebraicBaseChange B S hS (fun _ _ k => IsSeparated B S hS k) :=
     fun _ _ _ _ sq hk => (MorphismProperty.IsStableUnderBaseChange.diagonal
       (P := MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)))).of_isPullback sq hk
   refine ⟨fun hf i => prop_restrictionComponent_of_prop hbc M i hf, fun hh => ?_⟩
   refine prop_of_prop_restrictionComponent hbc ?_ ?_ ?_ M hh
@@ -467,7 +469,7 @@ theorem isLocallyOfFinitePresentation_iff_forall_restrictionComponent :
       exact ⟨U, q, hqs, hqe, prop_pullback_fst_of_snd hbc k q hF hG
         (isAlgebraicSpace_yoneda B S hS U) h⟩)
   · intro F G k hF hG J Uj hU h
-    have hPB : ∀ j, IsAlgebraicSpace B S hS (pullback k (Uj j).ι) := fun j =>
+    have hPB : ∀ j, IsAlgebraicSpace B S hS (Limits.pullback k (Uj j).ι) := fun j =>
       isAlgebraicSpace_pullback B S hS k (Uj j).ι hF (hU.1 j).1 hG
     refine ((isLocallyOfFinitePresentation_tfae B S hS hF hG k).out 9 1).mp (by
       refine ⟨J, Uj, fun _ => PUnit.{u + 1}, fun _ _ => ⊤, hU,
@@ -499,7 +501,7 @@ theorem isLocallyOfFiniteType_iff_forall_restrictionComponent :
   · intro F G k hF hG J Uj hU h
     refine ((isLocallyOfFiniteType_tfae B S hS hF hG k).out 9 1).mp (by
       refine ⟨J, Uj, hU, fun j => ?_⟩
-      have hsq := Subfunctor.isPullback_preimage k (Uj j)
+      have hsq := CategoryTheory.Subfunctor.isPullback_preimage k (Uj j)
       have hP : IsAlgebraicSpace B S hS ((Uj j).preimage k).toFunctor :=
         (isAlgebraicSpace_pullback B S hS (Uj j).ι k (hU.1 j).1 hF hG).of_iso
           hsq.isoPullback.symm
@@ -598,3 +600,4 @@ end ClosedPointNeighborhoods
 end AlgebraicGeometry.Space
 
 end
+end Stacks

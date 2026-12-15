@@ -93,18 +93,20 @@ needs the index type to be small for the site: the limiting cone of the system i
 * [Stacks Project, Tag 0CP2](https://stacks.math.columbia.edu/tag/0CP2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Definition
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **The diagram of Stacks 0CP8.** For a morphism `f : X ⟶ B` into the limit of a directed
 inverse system of Noetherian algebraic spaces with affine transition morphisms, a diagram
@@ -137,8 +139,8 @@ namespace GoodDiagram
 
 section System
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [Nonempty I]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [Nonempty I]
     [IsDirected I (· ≤ ·)] {D : NoetherianLimitSystem B S hS hZ I}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ D.limitCone.pt}
 
@@ -299,3 +301,4 @@ end GoodDiagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

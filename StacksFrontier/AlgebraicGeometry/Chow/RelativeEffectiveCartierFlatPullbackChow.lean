@@ -73,7 +73,7 @@ theorem gysinRule_extendCycleGroup_flatPullback_cycleAssociatedToClosedSubscheme
       (Stacks.Divisors.zeroScheme X L (s.eval (.op ⊤))))
     (hq : AlgebraicGeometry.RelativeDimension
       ((Stacks.Divisors.zeroScheme X L (s.eval (.op ⊤))).subschemeι ≫ p) r)
-    (W : Y.IdealSheafData) (hWint : IsIntegral W.subscheme)
+    (W : Y.IdealSheafData) (hWint : AlgebraicGeometry.IsIntegral W.subscheme)
     (hWdim : schemeDeltaDimension C (W.subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt))
     (hcast : k + 1 + ((r + 1 : ℕ) : ℤ) = k + 1 + (r : ℤ) + 1) :
     (gysinRule C sX (k + 1 + (r : ℤ)) L (s.eval (.op ⊤))

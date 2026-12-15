@@ -15,27 +15,29 @@ is representable étale.
   is étale after every represented base change is representable étale.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of fppf sheaves which is étale after every represented base change is
 representable étale. -/
 theorem isRepresentableEtale_of_relative_etaleOnSite {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hrel : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}) f.hom) :
     IsRepresentableEtale B S hS f := by
   have _ := MorphismProperty.relative_isStableUnderBaseChange
     (F := uliftYoneda.{u + 1} (C := BigFppfOver B S hS))
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   refine ⟨fun U ξ => ?_, fun U ξ => ?_⟩
   · obtain ⟨W, ρ, w, hpb⟩ := hrel.rep ξ
@@ -47,3 +49,4 @@ theorem isRepresentableEtale_of_relative_etaleOnSite {X Y : FppfSheaf B S hS} (f
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

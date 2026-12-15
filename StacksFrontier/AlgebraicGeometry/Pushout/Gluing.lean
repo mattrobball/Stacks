@@ -78,7 +78,7 @@ universe u
 
 namespace Stacks.Pushout
 
-variable (s : PushoutAlongClosedImmersionAndIntegralSituation.{u})
+variable (s : AlgebraicGeometry.PushoutAlongClosedImmersionAndIntegralSituation.{u})
 
 /-- The span of locally ringed spaces underlying the situation. -/
 noncomputable abbrev pushoutSpan : WalkingSpan ⥤ LocallyRingedSpace.{u} :=
@@ -127,7 +127,7 @@ theorem pushoutObj_toLocallyRingedSpace :
     Scheme.forgetToLocallyRingedSpace.obj (pushoutObj s) = colimit (pushoutSpan s) := rfl
 
 
-variable (s : PushoutAlongClosedImmersionAndIntegralSituation.{u})
+variable (s : AlgebraicGeometry.PushoutAlongClosedImmersionAndIntegralSituation.{u})
 
 /-- The canonical map from `X` to the pushout, as a morphism of schemes. -/
 noncomputable def pushoutObjInl : s.X ⟶ pushoutObj s :=
@@ -285,8 +285,8 @@ open Stacks.Pushout
 
 /-- The scheme-theoretic pushout of a closed immersion and an integral morphism, together with
 its two canonical maps and their universal property. -/
-structure PushoutAlongClosedImmersionAndIntegral
-    (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) where
+structure _root_.Stacks.AlgebraicGeometry.PushoutAlongClosedImmersionAndIntegral
+    (s : Stacks.AlgebraicGeometry.PushoutAlongClosedImmersionAndIntegralSituation.{u}) where
   /-- The pushout scheme `Y ⨿_Z X`. -/
   P : Scheme.{u}
   /-- The canonical map from `X` to the pushout. -/
@@ -299,47 +299,47 @@ structure PushoutAlongClosedImmersionAndIntegral
 /-- **Stacks Project, Tag 0E25.** The pushout along a closed immersion and an integral morphism
 exists as a scheme. -/
 @[stacks 0E25 "the pushout"]
-noncomputable def pushoutAlongClosedImmersionAndIntegral
-    (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) :
-    PushoutAlongClosedImmersionAndIntegral s where
+noncomputable def _root_.Stacks.AlgebraicGeometry.pushoutAlongClosedImmersionAndIntegral
+    (s : Stacks.AlgebraicGeometry.PushoutAlongClosedImmersionAndIntegralSituation.{u}) :
+    Stacks.AlgebraicGeometry.PushoutAlongClosedImmersionAndIntegral s where
   P := pushoutObj s
   a := pushoutObjInl s
   b := pushoutObjInr s
   isPushout := isPushout_pushoutObj s
 
 /-- The underlying scheme of the pushout along a closed immersion and an integral morphism. -/
-noncomputable abbrev pushoutScheme
-    (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) : Scheme.{u} :=
-  (pushoutAlongClosedImmersionAndIntegral s).P
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.pushoutScheme
+    (s : Stacks.AlgebraicGeometry.PushoutAlongClosedImmersionAndIntegralSituation.{u}) : Scheme.{u} :=
+  (Stacks.AlgebraicGeometry.pushoutAlongClosedImmersionAndIntegral s).P
 
 /-- The canonical map from `X` to the pushout. -/
-noncomputable abbrev pushoutInl
-    (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) : s.X ⟶ pushoutScheme s :=
-  (pushoutAlongClosedImmersionAndIntegral s).a
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.pushoutInl
+    (s : Stacks.AlgebraicGeometry.PushoutAlongClosedImmersionAndIntegralSituation.{u}) : s.X ⟶ Stacks.AlgebraicGeometry.pushoutScheme s :=
+  (Stacks.AlgebraicGeometry.pushoutAlongClosedImmersionAndIntegral s).a
 
 /-- The canonical map from `Y` to the pushout. -/
-noncomputable abbrev pushoutInr
-    (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) : s.Y ⟶ pushoutScheme s :=
-  (pushoutAlongClosedImmersionAndIntegral s).b
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.pushoutInr
+    (s : Stacks.AlgebraicGeometry.PushoutAlongClosedImmersionAndIntegralSituation.{u}) : s.Y ⟶ Stacks.AlgebraicGeometry.pushoutScheme s :=
+  (Stacks.AlgebraicGeometry.pushoutAlongClosedImmersionAndIntegral s).b
 
 /-- The canonical morphism from the pushout to the base scheme. -/
-noncomputable def pushoutToBase
-    (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) : pushoutScheme s ⟶ s.S :=
-  (pushoutAlongClosedImmersionAndIntegral s).isPushout.desc s.pX s.pY
+noncomputable def _root_.Stacks.AlgebraicGeometry.pushoutToBase
+    (s : Stacks.AlgebraicGeometry.PushoutAlongClosedImmersionAndIntegralSituation.{u}) : Stacks.AlgebraicGeometry.pushoutScheme s ⟶ s.S :=
+  (Stacks.AlgebraicGeometry.pushoutAlongClosedImmersionAndIntegral s).isPushout.desc s.pX s.pY
     (s.i_over.trans s.j_over.symm)
 
 /-- **Stacks Project, Tag 0E25.** The pushout square is also a pullback square. -/
 @[stacks 0E25 "the diagram is a fibre square"]
-theorem pushoutSquare_isPullback
-    (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) :
-    IsPullback s.i s.j (pushoutInl s) (pushoutInr s) :=
+theorem _root_.Stacks.AlgebraicGeometry.pushoutSquare_isPullback
+    (s : Stacks.AlgebraicGeometry.PushoutAlongClosedImmersionAndIntegralSituation.{u}) :
+    IsPullback s.i s.j (Stacks.AlgebraicGeometry.pushoutInl s) (Stacks.AlgebraicGeometry.pushoutInr s) :=
   isPullback_pushoutObj s
 
 /-- **Stacks Project, Tag 0E25.** The canonical map from `X` to the pushout is integral. -/
 @[stacks 0E25 "the morphism a is integral"]
-instance pushoutInl_isIntegralHom
-    (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) :
-    IsIntegralHom (pushoutInl s) := by
+instance _root_.Stacks.AlgebraicGeometry.pushoutInl_isIntegralHom
+    (s : Stacks.AlgebraicGeometry.PushoutAlongClosedImmersionAndIntegralSituation.{u}) :
+    IsIntegralHom (Stacks.AlgebraicGeometry.pushoutInl s) := by
   have hzl : IsZariskiLocalAtTarget @IsIntegralHom :=
     @HasAffineProperty.instIsZariskiLocalAtTarget _ _ IsIntegralHom.hasAffineProperty
   exact IsZariskiLocalAtTarget.of_forall_exists_morphismRestrict fun x ↦
@@ -348,9 +348,9 @@ instance pushoutInl_isIntegralHom
 /-- **Stacks Project, Tag 0E25.** The canonical map from `Y` to the pushout is a closed
 immersion. -/
 @[stacks 0E25 "the morphism b is a closed immersion"]
-instance pushoutInr_isClosedImmersion
-    (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) :
-    IsClosedImmersion (pushoutInr s) :=
+instance _root_.Stacks.AlgebraicGeometry.pushoutInr_isClosedImmersion
+    (s : Stacks.AlgebraicGeometry.PushoutAlongClosedImmersionAndIntegralSituation.{u}) :
+    IsClosedImmersion (Stacks.AlgebraicGeometry.pushoutInr s) :=
   IsZariskiLocalAtTarget.of_forall_exists_morphismRestrict fun x ↦
     (exists_chart_morphismProperty s x).imp fun _ h ↦ ⟨h.1, h.2.2⟩
 
@@ -363,16 +363,16 @@ square of sheaves of rings: its natural transformations have components `b.app U
 with the sheaf-level pullback is `CategoryTheory.IsPullback.iff_app` together with reflection of
 limits along the fully faithful `CategoryTheory.sheafToPresheaf`. -/
 @[stacks 0E25 "the structure sheaf"]
-theorem pushoutStructureSheaf_isPullback
-    (s : PushoutAlongClosedImmersionAndIntegralSituation.{u})
-    (U : (pushoutScheme s).Opens) :
-    let e : s.i ⁻¹ᵁ (pushoutInl s ⁻¹ᵁ U) =
-        s.j ⁻¹ᵁ (pushoutInr s ⁻¹ᵁ U) :=
-      congrArg (fun f : s.Z ⟶ pushoutScheme s ↦ f ⁻¹ᵁ U)
-        (pushoutAlongClosedImmersionAndIntegral s).isPushout.w
-    IsPullback (pushoutInr s |>.app U) (pushoutInl s |>.app U)
-      (s.j.app (pushoutInr s ⁻¹ᵁ U))
-      (s.i.app (pushoutInl s ⁻¹ᵁ U) ≫
+theorem _root_.Stacks.AlgebraicGeometry.pushoutStructureSheaf_isPullback
+    (s : Stacks.AlgebraicGeometry.PushoutAlongClosedImmersionAndIntegralSituation.{u})
+    (U : (Stacks.AlgebraicGeometry.pushoutScheme s).Opens) :
+    let e : s.i ⁻¹ᵁ (Stacks.AlgebraicGeometry.pushoutInl s ⁻¹ᵁ U) =
+        s.j ⁻¹ᵁ (Stacks.AlgebraicGeometry.pushoutInr s ⁻¹ᵁ U) :=
+      congrArg (fun f : s.Z ⟶ Stacks.AlgebraicGeometry.pushoutScheme s ↦ f ⁻¹ᵁ U)
+        (Stacks.AlgebraicGeometry.pushoutAlongClosedImmersionAndIntegral s).isPushout.w
+    IsPullback (Stacks.AlgebraicGeometry.pushoutInr s |>.app U) (Stacks.AlgebraicGeometry.pushoutInl s |>.app U)
+      (s.j.app (Stacks.AlgebraicGeometry.pushoutInr s ⁻¹ᵁ U))
+      (s.i.app (Stacks.AlgebraicGeometry.pushoutInl s ⁻¹ᵁ U) ≫
         eqToHom (congrArg (fun V ↦ Γ(s.Z, V)) e)) := by
   intro e
   have H2 := isPullback_app_of_isPushout_right

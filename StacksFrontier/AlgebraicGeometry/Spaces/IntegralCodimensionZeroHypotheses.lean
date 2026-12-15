@@ -70,15 +70,17 @@ already makes from decency, restated so that it does not also demand finitely ma
 * [Stacks Project, Tag 0AD4](https://stacks.math.columbia.edu/tag/0AD4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Hypothesis (a) of Stacks 0ENA on a reduced algebraic space.** Every weakly associated
 point of a reduced algebraic space has codimension `0`.
@@ -86,7 +88,7 @@ point of a reduced algebraic space has codimension `0`.
 This is one inclusion of Stacks 0EN1, which identifies the weakly associated points of a
 reduced algebraic space with its codimension-zero points. -/
 theorem forall_localRingDimension_eq_zero_of_isReduced (X : AlgebraicSpaces B S hS)
-    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} => IsReduced Y)) :
+    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y)) :
     ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS X, localRingDimension B S hS z = 0 := by
   intro z hz
   rw [weaklyAssociatedPointsOfSpace_eq_setOf_localRingDimension_eq_zero B S hS X hred] at hz
@@ -122,3 +124,4 @@ theorem hasMonomorphicCodimensionZeroPoints_of_isIntegralSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

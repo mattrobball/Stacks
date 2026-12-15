@@ -61,7 +61,7 @@ are orthogonal for the canonical `t`-structure. -/
 public theorem subsingleton_ext_of_isLE_of_isGE {C : Type*} [Category C] [Abelian C]
     [HasDerivedCategory C] (K L : DerivedCategory C) (d b n : ℤ)
     (hK : K.IsLE d) (hL : L.IsGE b) (hn : n < b - d) :
-    Subsingleton (DerivedCategory.Ext K L n) := by
+    Subsingleton (CategoryTheory.DerivedCategory.Ext K L n) := by
   have := hK
   have := hL
   have hshift : (L⟦n⟧).IsGE (b - n) :=

@@ -78,21 +78,23 @@ finite free modules. With `P` the class of projective objects it restates
 * [Stacks Project, Tag 00LQ](https://stacks.math.columbia.edu/tag/00LQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasZeroMorphisms C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [HasZeroObject C] [HasZeroMorphisms C]
 
 /-- A `P.LeftResolution Z` consists of a bundled `ℕ`-indexed chain complex whose terms lie in the
 class `P`, along with a quasi-isomorphism to the complex consisting of just `Z` supported in
 degree `0`; equivalently, an exact complex `… → F₁ → F₀ → Z → 0` with all `Fᵢ` in `P`. -/
 @[stacks 00LQ]
-public structure LeftResolution (P : ObjectProperty C) (Z : C) where
+public structure LeftResolution (P : CategoryTheory.ObjectProperty C) (Z : C) where
   /-- the chain complex involved in the resolution -/
   complex : ChainComplex C ℕ
   /-- the terms of the chain complex must belong to the class `P` -/
@@ -108,8 +110,8 @@ public structure LeftResolution (P : ObjectProperty C) (Z : C) where
 attribute [instance] LeftResolution.hasHomology LeftResolution.quasiIso
 
 /-- A left resolution of `Z` whose terms are projective, read as a projective resolution of `Z`. -/
-public def LeftResolution.toProjectiveResolution {P : ObjectProperty C} {Z : C}
-    (F : P.LeftResolution Z) (hP : ∀ n, Projective (F.complex.X n)) : ProjectiveResolution Z where
+public def LeftResolution.toProjectiveResolution {P : CategoryTheory.ObjectProperty C} {Z : C}
+    (F : (CategoryTheory.ObjectProperty.LeftResolution P Z)) (hP : ∀ n, CategoryTheory.Projective (F.complex.X n)) : CategoryTheory.ProjectiveResolution Z where
   complex := F.complex
   projective := hP
   π := F.π
@@ -120,7 +122,7 @@ end
 
 @[expose] public section
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 universe u v
 
@@ -173,3 +175,4 @@ theorem nonempty_finiteFreeModuleResolution_iff (R : Type u) [Ring R] (M : Type 
   ⟨fun ⟨F⟩ => ⟨F.toFreeModuleResolution, F.finite⟩, fun ⟨F, hF⟩ => ⟨⟨F, hF⟩⟩⟩
 
 end
+end Stacks

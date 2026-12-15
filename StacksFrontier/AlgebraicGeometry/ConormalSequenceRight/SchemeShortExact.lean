@@ -93,7 +93,7 @@ ideal sheaf; the concrete ones are supplied when it is specialised.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 open Stacks.RelativeDifferentialStalkMap
 open scoped TensorProduct
@@ -169,9 +169,9 @@ given up with it. -/
 theorem exact_of_closedFactorModel
     {q : i.coborderRange.toScheme ⟶ S} {r : Z ⟶ S} (hr : i.liftCoborder ≫ q = r)
     {M : Z.Modules}
-    (e : (Scheme.Modules.pullback i.liftCoborder).obj (Scheme.Hom.relativeDifferentials q) ≅ M)
-    (g : M ⟶ Scheme.Hom.relativeDifferentials r)
-    (hg : e.hom ≫ g = Scheme.Hom.relativeDifferentialsMap i.liftCoborder q r (𝟙 S)
+    (e : (Scheme.Modules.pullback i.liftCoborder).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) ≅ M)
+    (g : M ⟶ AlgebraicGeometry.Scheme.Hom.relativeDifferentials r)
+    (hg : e.hom ≫ g = AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i.liftCoborder q r (𝟙 S)
       (by rw [hr, Category.comp_id]))
     (c : (Scheme.Modules.pullback i.liftCoborder).obj
       ((definingIdeal i).toSheafOfModules) ⟶ M)
@@ -182,8 +182,8 @@ theorem exact_of_closedFactorModel
             ((definingIdeal i).toSheafOfModules)).val.app (op V) s) =
         (e.hom.val.app (op (i.liftCoborder ⁻¹ᵁ V))).hom
           (((Scheme.Modules.pullbackPushforwardAdjunction i.liftCoborder).unit.app
-            (Scheme.Hom.relativeDifferentials q)).val.app (op V)
-            ((Scheme.Hom.universalRelativeDerivation q).d s.val)))
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)).val.app (op V)
+            ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation q).d s.val)))
     (hzero : c ≫ g = 0) :
     (ShortComplex.mk c g hzero).Exact := by
   classical
@@ -198,12 +198,12 @@ theorem exact_of_closedFactorModel
     let : Algebra R A := algebraStalkMap q (i.liftCoborder.base z)
     let : Algebra A C := (i.liftCoborder.stalkMap z).hom.toAlgebra
     let : Algebra R C := algebraStalkMap (i.liftCoborder ≫ q) z
-    let : IsScalarTower R A C := Scheme.Hom.isScalarTower_stalkMap i.liftCoborder q z
+    let : IsScalarTower R A C := AlgebraicGeometry.Scheme.Hom.isScalarTower_stalkMap i.liftCoborder q z
     have hsurj : Function.Surjective (algebraMap A C) :=
       i.liftCoborder.stalkMap_surjective z
     -- the identifications of the three stalks
     obtain ⟨eM, heMgerm, heMbridge⟩ :=
-      Scheme.Hom.exists_relativeDifferentialsPullbackStalkEquiv i.liftCoborder q z
+      AlgebraicGeometry.Scheme.Hom.exists_relativeDifferentialsPullbackStalkEquiv i.liftCoborder q z
     have hψ : Function.Bijective ((stalkAb Z z).map e.hom) :=
       ConcreteCategory.bijective_of_isIso ((stalkAb Z z).mapIso e).hom
     -- the first arrow on the conormal class of a section of the ideal sheaf
@@ -216,10 +216,10 @@ theorem exact_of_closedFactorModel
               ((definingIdeal i).toSheafOfModules)).val.app (op V) s)) =
           (stalkAb Z z).map e.hom (TopCat.Presheaf.germ (C := Ab.{u})
             ((Scheme.Modules.pullback i.liftCoborder).obj
-              (Scheme.Hom.relativeDifferentials q)).val.presheaf (i.liftCoborder ⁻¹ᵁ V) z hz
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)).val.presheaf (i.liftCoborder ⁻¹ᵁ V) z hz
             (((Scheme.Modules.pullbackPushforwardAdjunction i.liftCoborder).unit.app
-              (Scheme.Hom.relativeDifferentials q)).val.app (op V)
-              ((Scheme.Hom.universalRelativeDerivation q).d s.val))) := by
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)).val.app (op V)
+              ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation q).d s.val))) := by
       intro V hz s
       refine Eq.trans (stalkAb_map_germ c z (i.liftCoborder ⁻¹ᵁ V) hz _) ?_
       refine Eq.trans (congrArg (TopCat.Presheaf.germ (C := Ab.{u}) M.val.presheaf
@@ -229,7 +229,7 @@ theorem exact_of_closedFactorModel
     intro m hm
     obtain ⟨n, rfl⟩ := hψ.2 m
     have h1 : Stacks.Sheafify.ModuleStalkTensor.stalkLinearMapOfHom Z.sheaf.presheaf z
-        (Scheme.Hom.relativeDifferentialsMap i.liftCoborder q (i.liftCoborder ≫ q) (𝟙 S)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i.liftCoborder q (i.liftCoborder ≫ q) (𝟙 S)
           (Category.comp_id (i.liftCoborder ≫ q)).symm).val n = 0 := by
       have h0 : (stalkAb Z z).map (e.hom ≫ g) n = 0 :=
         (ConcreteCategory.congr_hom (Functor.map_comp (stalkAb Z z) e.hom g) n).trans hm
@@ -266,9 +266,9 @@ of `1 ⊗ d f` under the given identification `e` of `j^*Ω_{W/S}` with `M`. -/
 private theorem shortExact_of_closedFactorModel
     {q : i.coborderRange.toScheme ⟶ S} {r : Z ⟶ S} (hr : i.liftCoborder ≫ q = r)
     (hsm : AlgebraicGeometry.FormallySmooth r) {M : Z.Modules}
-    (e : (Scheme.Modules.pullback i.liftCoborder).obj (Scheme.Hom.relativeDifferentials q) ≅ M)
-    (g : M ⟶ Scheme.Hom.relativeDifferentials r)
-    (hg : e.hom ≫ g = Scheme.Hom.relativeDifferentialsMap i.liftCoborder q r (𝟙 S)
+    (e : (Scheme.Modules.pullback i.liftCoborder).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) ≅ M)
+    (g : M ⟶ AlgebraicGeometry.Scheme.Hom.relativeDifferentials r)
+    (hg : e.hom ≫ g = AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i.liftCoborder q r (𝟙 S)
       (by rw [hr, Category.comp_id]))
     (hepi : Epi g)
     (c : (Scheme.Modules.pullback i.liftCoborder).obj
@@ -280,8 +280,8 @@ private theorem shortExact_of_closedFactorModel
             ((definingIdeal i).toSheafOfModules)).val.app (op V) s) =
         (e.hom.val.app (op (i.liftCoborder ⁻¹ᵁ V))).hom
           (((Scheme.Modules.pullbackPushforwardAdjunction i.liftCoborder).unit.app
-            (Scheme.Hom.relativeDifferentials q)).val.app (op V)
-            ((Scheme.Hom.universalRelativeDerivation q).d s.val)))
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)).val.app (op V)
+            ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation q).d s.val)))
     (hzero : c ≫ g = 0) :
     (ShortComplex.mk c g hzero).ShortExact := by
   classical
@@ -296,15 +296,15 @@ private theorem shortExact_of_closedFactorModel
     let : Algebra R A := algebraStalkMap q (i.liftCoborder.base z)
     let : Algebra A C := (i.liftCoborder.stalkMap z).hom.toAlgebra
     let : Algebra R C := algebraStalkMap (i.liftCoborder ≫ q) z
-    let : IsScalarTower R A C := Scheme.Hom.isScalarTower_stalkMap i.liftCoborder q z
+    let : IsScalarTower R A C := AlgebraicGeometry.Scheme.Hom.isScalarTower_stalkMap i.liftCoborder q z
     let : Algebra.FormallySmooth R C :=
-      Scheme.Hom.formallySmooth_stalkMap_of_formallySmooth hsm z
+      AlgebraicGeometry.Scheme.Hom.formallySmooth_stalkMap_of_formallySmooth hsm z
     have hsurj : Function.Surjective (algebraMap A C) :=
       i.liftCoborder.stalkMap_surjective z
     -- the identifications of the three stalks
     obtain ⟨eL, heL⟩ := exists_conormalSheafStalkCotangentEquiv i z
     obtain ⟨eM, heMgerm, -⟩ :=
-      Scheme.Hom.exists_relativeDifferentialsPullbackStalkEquiv i.liftCoborder q z
+      AlgebraicGeometry.Scheme.Hom.exists_relativeDifferentialsPullbackStalkEquiv i.liftCoborder q z
     have hψ : Function.Bijective ((stalkAb Z z).map e.hom) :=
       ConcreteCategory.bijective_of_isIso ((stalkAb Z z).mapIso e).hom
     -- the first arrow on the conormal class of a section of the ideal sheaf
@@ -317,10 +317,10 @@ private theorem shortExact_of_closedFactorModel
               ((definingIdeal i).toSheafOfModules)).val.app (op V) s)) =
           (stalkAb Z z).map e.hom (TopCat.Presheaf.germ (C := Ab.{u})
             ((Scheme.Modules.pullback i.liftCoborder).obj
-              (Scheme.Hom.relativeDifferentials q)).val.presheaf (i.liftCoborder ⁻¹ᵁ V) z hz
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)).val.presheaf (i.liftCoborder ⁻¹ᵁ V) z hz
             (((Scheme.Modules.pullbackPushforwardAdjunction i.liftCoborder).unit.app
-              (Scheme.Hom.relativeDifferentials q)).val.app (op V)
-              ((Scheme.Hom.universalRelativeDerivation q).d s.val))) := by
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)).val.app (op V)
+              ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation q).d s.val))) := by
       intro V hz s
       refine Eq.trans (stalkAb_map_germ c z (i.liftCoborder ⁻¹ᵁ V) hz _) ?_
       refine Eq.trans (congrArg (TopCat.Presheaf.germ (C := Ab.{u}) M.val.presheaf

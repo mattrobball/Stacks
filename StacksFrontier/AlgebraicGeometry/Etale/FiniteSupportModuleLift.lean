@@ -47,17 +47,19 @@ is the `Λ`-action, which is formal.
 * [Stacks Project, Tag 0F6R](https://stacks.math.columbia.edu/tag/0F6R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u v r
 
 section SupportedSectionsAdd
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {F G : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v}}
 
 /-- The action of a morphism of abelian sheaves on sections supported on a locally closed
@@ -74,7 +76,7 @@ end SupportedSectionsAdd
 section Additive
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (hsmall : ∀ V : SmallEtale B Y.obj Y.property, Small.{v} (FiniteSupport B f V))
 
 /-- **The finite-support direct image is additive.** -/
@@ -114,7 +116,7 @@ end Additive
 section ModuleLift
 
 variable (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ] {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- **The finite-support direct image of sheaves of `Λ`-modules.** The `Λ`-linear lift of the
 `f_{p!}` of Stacks 0F6M: a functor from sheaves of `Λ`-modules on `X_étale` to presheaves of
@@ -151,3 +153,4 @@ end ModuleLift
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

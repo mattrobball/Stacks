@@ -51,7 +51,7 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-  [IsCurve k g] [Smooth g]
+  [AlgebraicGeometry.IsCurve k g] [Smooth g]
 
 /-- The divisor sequence of Stacks 03RI on a smooth curve, as a short complex of abelian sheaves
 on the small étale site at the coefficient universe `u + 1`. -/

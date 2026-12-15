@@ -42,9 +42,11 @@ the canonical Galois action.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -84,7 +86,7 @@ of a locally finite-type scheme is continuous when the component set is discrete
 @[stacks 04KZ "continuous_action"]
 public theorem continuous_galoisActionOnGeometricIrreducibleComponents
     {k K : Type u} [Field k] [Field K] [Algebra k K] [IsSepClosure k K]
-    (X : Over (Spec (.of k))) [LocallyOfFiniteType X.hom] :
+    (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.LocallyOfFiniteType X.hom] :
     letI : TopologicalSpace (galoisActionOnGeometricIrreducibleComponents k K X).V := ⊥
     Continuous (fun p : MulOpposite (K ≃ₐ[k] K) ×
         (galoisActionOnGeometricIrreducibleComponents k K X).V =>
@@ -117,7 +119,7 @@ public theorem continuous_galoisActionOnGeometricIrreducibleComponents
 /-- A geometric irreducible component fixed by the Galois automorphisms that fix a finite
 subextension pointwise has a finite Galois orbit. -/
 public theorem finite_range_galoisAction_of_stabilizing
-    {k K : Type u} [Field k] [Field K] [Algebra k K] (X : Over (Spec (.of k)))
+    {k K : Type u} [Field k] [Field K] [Algebra k K] (X : Over (AlgebraicGeometry.Spec (.of k)))
     (Z : (galoisActionOnGeometricIrreducibleComponents k K X).V)
     (E : IntermediateField k K) [FiniteDimensional k E]
     (hfix : ∀ σ : K ≃ₐ[k] K, (∀ x : E, σ x = x) →
@@ -148,11 +150,11 @@ public theorem finite_range_galoisAction_of_stabilizing
 
 /-- The Galois action on the base change commutes with the projection to the original scheme. -/
 public theorem galoisActionOnBaseChange_ρ_comp_fst
-    {k K : Type u} [Field k] [Field K] [Algebra k K] (X : Over (Spec (.of k)))
+    {k K : Type u} [Field k] [Field K] [Algebra k K] (X : Over (AlgebraicGeometry.Spec (.of k)))
     (σ : MulOpposite (K ≃ₐ[k] K)) :
     ((galoisActionOnBaseChange k K X).ρ σ).asHom ≫
-        pullback.fst X.hom (Spec.map (CommRingCat.ofHom (algebraMap k K))) =
-      pullback.fst X.hom (Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
+        pullback.fst X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) =
+      pullback.fst X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
   change (pullback.lift _ _ _) ≫ _ = _
   rw [pullback.lift_fst]
   simp
@@ -160,28 +162,28 @@ public theorem galoisActionOnBaseChange_ρ_comp_fst
 /-- Galois-conjugate geometric irreducible components have the same image in the original
 scheme. -/
 public theorem image_fst_galoisAction_component
-    {k K : Type u} [Field k] [Field K] [Algebra k K] (X : Over (Spec (.of k)))
+    {k K : Type u} [Field k] [Field K] [Algebra k K] (X : Over (AlgebraicGeometry.Spec (.of k)))
     (σ : MulOpposite (K ≃ₐ[k] K))
-    (Z : Set (pullback X.hom (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme))
+    (Z : Set (pullback X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme))
     (hZ : Z ∈ irreducibleComponents
-      (pullback X.hom (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme)) :
-    (pullback.fst X.hom (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base ''
+      (pullback X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme)) :
+    (pullback.fst X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base ''
         (ConcreteCategory.hom ((galoisActionOnGeometricIrreducibleComponents k K X).ρ σ).asHom
           ⟨Z, hZ⟩).val =
-      (pullback.fst X.hom (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base '' Z := by
+      (pullback.fst X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base '' Z := by
   change _ '' ((galoisActionOnBaseChange k K X).ρ σ).asHom.base '' Z = _
-  have hfun : (fun x ↦ (pullback.fst X.hom (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base
+  have hfun : (fun x ↦ (pullback.fst X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base
       (((galoisActionOnBaseChange k K X).ρ σ).asHom.base x)) =
-        (pullback.fst X.hom (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base := by
+        (pullback.fst X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base := by
     funext x
-    simpa [Scheme.Hom.comp_base, TopCat.coe_comp] using
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp] using
       congrArg (fun r ↦ r.base x) (galoisActionOnBaseChange_ρ_comp_fst X σ)
   rw [Set.image_image, hfun]
 
 /-- The union of the Galois orbit of a geometric irreducible component is invariant under the
 Galois action on the base change. -/
 public theorem preimage_galoisBaseChangeMap_iUnion_orbit
-    {k K : Type u} [Field k] [Field K] [Algebra k K] (X : Over (Spec (.of k)))
+    {k K : Type u} [Field k] [Field K] [Algebra k K] (X : Over (AlgebraicGeometry.Spec (.of k)))
     (Z : (galoisActionOnGeometricIrreducibleComponents k K X).V) (σ : K ≃ₐ[k] K) :
     galoisBaseChangeMap k K X.left X.hom σ ⁻¹' (⋃ τ : MulOpposite (K ≃ₐ[k] K),
         (ConcreteCategory.hom
@@ -189,7 +191,7 @@ public theorem preimage_galoisBaseChangeMap_iUnion_orbit
       ⋃ τ : MulOpposite (K ≃ₐ[k] K),
         (ConcreteCategory.hom
           ((galoisActionOnGeometricIrreducibleComponents k K X).ρ τ).asHom Z).val := by
-  let B := (Scheme.forgetToTop.mapAction (MulOpposite (K ≃ₐ[k] K))).obj
+  let B := (AlgebraicGeometry.Scheme.forgetToTop.mapAction (MulOpposite (K ≃ₐ[k] K))).obj
     (galoisActionOnBaseChange k K X)
   let : MulAction (MulOpposite (K ≃ₐ[k] K)) B.V := Action.instMulAction B
   have hU : (⋃ τ : MulOpposite (K ≃ₐ[k] K),
@@ -205,11 +207,11 @@ component is a finite union of irreducible components forming a single Galois or
 @[stacks 04KZ "finite_single_orbit_decomposition"]
 public theorem exists_finite_single_orbit_decomposition
     {k K : Type u} [Field k] [Field K] [Algebra k K] [IsSepClosure k K]
-    (X : Over (Spec (.of k))) [LocallyOfFiniteType X.hom]
+    (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.LocallyOfFiniteType X.hom]
     (T : irreducibleComponents X.left) :
     ∃ s : Finset (galoisActionOnGeometricIrreducibleComponents k K X).V,
       s.Nonempty ∧
-        ((pullback.fst X.hom (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base ⁻¹'
+        ((pullback.fst X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base ⁻¹'
               (T : Set X.left) =
             ⋃ Z ∈ s, Z.val) ∧
           ∀ Z ∈ s, ∀ Z' ∈ s,
@@ -219,14 +221,14 @@ public theorem exists_finite_single_orbit_decomposition
   classical
   let A := galoisActionOnGeometricIrreducibleComponents k K X
   let : MulAction (MulOpposite (K ≃ₐ[k] K)) A.V := Action.instMulAction A
-  let p := pullback.fst X.hom (Spec.map (CommRingCat.ofHom (algebraMap k K)))
+  let p := pullback.fst X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
   obtain ⟨Z₀, hZ₀, hZT⟩ := surjOn_irreducibleComponents_baseChange k K X.left X.hom T.property
   let Z : A.V := ⟨Z₀, hZ₀⟩
   obtain ⟨E, hE, hfix⟩ := exists_finite_subextension_stabilizing_irreducible_component X Z
   have horbit := finite_range_galoisAction_of_stabilizing X Z E hfix
   let s := horbit.toFinset
   let U : Set (pullback X.hom
-      (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme) := ⋃ W ∈ s, W.val
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme) := ⋃ W ∈ s, W.val
   have hUclosed : IsClosed U :=
     isClosed_biUnion_finset fun W _ ↦ isClosed_of_mem_irreducibleComponents W.val W.property
   have hUorbit : U = ⋃ σ : MulOpposite (K ≃ₐ[k] K), (σ • Z : A.V).val :=
@@ -248,8 +250,8 @@ public theorem exists_finite_single_orbit_decomposition
     · intro y hy
       obtain ⟨x, hx, rfl⟩ := hZT.symm.subset hy
       exact ⟨x, hZsubsetU hx, rfl⟩
-  have : Surjective (Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
-    ((flat_and_surjective_SpecMap_iff (CommRingCat.ofHom (algebraMap k K))).mpr
+  have : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
+    ((AlgebraicGeometry.flat_and_surjective_SpecMap_iff (CommRingCat.ofHom (algebraMap k K))).mpr
       (RingHom.faithfullyFlat_algebraMap_iff.mpr inferInstance)).2
   have hWT : W = (T : Set X.left) := by
     rw [← Set.image_preimage_eq W p.surjective, hWU, himageU]
@@ -267,3 +269,4 @@ public theorem exists_finite_single_orbit_decomposition
     simp [mul_smul]
 
 end AlgebraicGeometry
+end Stacks

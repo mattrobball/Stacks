@@ -41,15 +41,17 @@ arbitrary order, which is surjective on points by Stacks 05ZK, part (1).
 * [Stacks Project, Tag 06CR](https://stacks.math.columbia.edu/tag/06CR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The agreement locus of two morphisms into an unramified space -/
 
@@ -67,7 +69,7 @@ theorem isOpenImmersion_fst_agreementLocus (hV : IsAlgebraicSpace B S hS V)
       (pullback.fst (pullback.lift α β hαβ) (pullback.diagonal v)) :=
   (MorphismProperty.relative_isStableUnderBaseChange
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isPullback
     (IsPullback.of_hasPullback (pullback.lift α β hαβ) (pullback.diagonal v)).flip
     (isOpenImmersion_diagonal_of_isUnramified B S hS hV hY v hv)
@@ -170,3 +172,4 @@ end Faithful
 end AlgebraicGeometry.Space
 
 end
+end Stacks

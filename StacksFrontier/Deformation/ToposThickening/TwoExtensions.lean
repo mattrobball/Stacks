@@ -34,10 +34,11 @@ compositions are placed before the morphism of ringed topoi, because
 * [Stacks Project, Tag 08MB](https://stacks.math.columbia.edu/tag/08MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v' u' w'
@@ -74,14 +75,14 @@ public structure TwoExtensions
     (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))
   /-- The first extension as a short exact sequence of modules over the thickened structure
   sheaf. -/
-  firstExtension : Abelian.YonedaExtension
+  firstExtension : CategoryTheory.Abelian.YonedaExtension
     ((SheafOfModules.restrictScalars
       ((sheafCompose Y.J (forget₂ CommRingCat RingCat)).map i.fSharp)).obj F)
     ((SheafOfModules.restrictScalars
       ((sheafCompose Y.J (forget₂ CommRingCat RingCat)).map i.fSharp)).obj K) 0
   /-- The second extension as a short exact sequence of modules over the thickened structure
   sheaf. -/
-  secondExtension : Abelian.YonedaExtension
+  secondExtension : CategoryTheory.Abelian.YonedaExtension
     ((SheafOfModules.restrictScalars
       ((sheafCompose Y.J (forget₂ CommRingCat RingCat)).map i.fSharp)).obj G)
     ((SheafOfModules.restrictScalars
@@ -117,3 +118,4 @@ end TwoExtensions
 end Deformation.ToposThickening
 
 end
+end Stacks

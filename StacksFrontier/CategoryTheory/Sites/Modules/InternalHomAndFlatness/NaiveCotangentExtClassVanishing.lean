@@ -32,7 +32,7 @@ mapping cone in degree `-1`, and works in any abelian category.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits HomologicalComplex
-open ComplexShape (upIntRelNegOneZero)
+open _root_.Stacks.ComplexShape (upIntRelNegOneZero)
 
 universe t w v u
 
@@ -43,12 +43,12 @@ variable {C : Type u} [Category.{v} C] [Abelian C] {X₀ X₁ : C} (d : X₀ ⟶
 /-- In degree `-1`, the chain map `double d ⟶ G[1]` given by `f` in degree `-1` is minus the
 composite of the comparison with the mapping cone, the third map of the mapping cone triangle,
 and the shift of `f`. -/
-theorem mkHomToSingle_comp_shiftIso_inv (f : X₀ ⟶ G)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm.mkHomToSingle_comp_shiftIso_inv (f : X₀ ⟶ G)
     (hf : ∀ i : ℤ, (ComplexShape.up ℤ).Rel i (-1) →
       (double d upIntRelNegOneZero).d i (-1) ≫ ((doubleXIso₀ d upIntRelNegOneZero).hom ≫ f) = 0) :
     mkHomToSingle ((doubleXIso₀ d upIntRelNegOneZero).hom ≫ f) hf ≫
         ((CochainComplex.singleFunctors C).shiftIso 1 (-1) 0 (by decide)).inv.app G =
-      -(CochainComplex.doubleToMappingCone d upIntRelNegOneZero ≫
+      -(Stacks.CochainComplex.doubleToMappingCone d upIntRelNegOneZero ≫
         (CochainComplex.mappingCone.triangle
           ((single C (ComplexShape.up ℤ) 0).map d)).mor₃ ≫
         (shiftFunctor (CochainComplex C ℤ) (1 : ℤ)).map
@@ -56,11 +56,11 @@ theorem mkHomToSingle_comp_shiftIso_inv (f : X₀ ⟶ G)
   refine HomologicalComplex.hom_ext _ _ fun n => ?_
   by_cases hn : n = -1
   · subst hn
-    change _ = -((CochainComplex.doubleToMappingCone d upIntRelNegOneZero).f (-1) ≫
+    change _ = -((Stacks.CochainComplex.doubleToMappingCone d upIntRelNegOneZero).f (-1) ≫
       (CochainComplex.mappingCone.triangle
         ((single C (ComplexShape.up ℤ) 0).map d)).mor₃.f (-1) ≫
       (((single C (ComplexShape.up ℤ) 0).map f)⟦(1 : ℤ)⟧').f (-1))
-    rw [CochainComplex.doubleToMappingCone, mkHomFromDouble_f₀, Category.assoc, Category.assoc]
+    rw [Stacks.CochainComplex.doubleToMappingCone, mkHomFromDouble_f₀, Category.assoc, Category.assoc]
     have h3 := CochainComplex.mappingCone.inl_v_triangle_mor₃_f_assoc
       ((single C (ComplexShape.up ℤ) 0).map d) 0 (-1) (by omega)
       ((((single C (ComplexShape.up ℤ) 0).map f)⟦(1 : ℤ)⟧').f (-1))
@@ -99,7 +99,7 @@ variable [HasDerivedCategory.{w} C]
 
 /-- The shift isomorphism of the single functors into the derived category, in terms of that of
 the single functors into cochain complexes. -/
-theorem singleFunctors_shiftIso_inv_app :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm.singleFunctors_shiftIso_inv_app :
     ((DerivedCategory.singleFunctors C).shiftIso 1 (-1) 0 (by decide)).inv.app G =
       DerivedCategory.Q.map
           (((CochainComplex.singleFunctors C).shiftIso 1 (-1) 0 (by decide)).inv.app G) ≫
@@ -110,14 +110,14 @@ theorem singleFunctors_shiftIso_inv_app :
 /-- **The class of the chain map given by `f` in degree `-1` is minus the class of `f`.** In the
 derived category of an abelian category, the chain map `double d ⟶ G[1]` that is `f` in degree
 `-1` is minus the class `P.proj ≫ f[1]` of `f` for the two-term structure `ofDoubleNegOne d`. -/
-theorem Q_map_mkHomToSingle_comp (f : X₀ ⟶ G)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm.Q_map_mkHomToSingle_comp (f : X₀ ⟶ G)
     (hf : ∀ i : ℤ, (ComplexShape.up ℤ).Rel i (-1) →
       (double d upIntRelNegOneZero).d i (-1) ≫ ((doubleXIso₀ d upIntRelNegOneZero).hom ≫ f) = 0) :
     DerivedCategory.Q.map (mkHomToSingle ((doubleXIso₀ d upIntRelNegOneZero).hom ≫ f) hf) ≫
         ((DerivedCategory.singleFunctors C).shiftIso 1 (-1) 0 (by decide)).inv.app G =
-      -((ofDoubleNegOne d).conormalExtClass G f) := by
-  rw [singleFunctors_shiftIso_inv_app, ← Category.assoc, ← Functor.map_comp,
-    mkHomToSingle_comp_shiftIso_inv, Functor.map_neg, Preadditive.neg_comp]
+      -((Stacks.AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm.ofDoubleNegOne d).conormalExtClass G f) := by
+  rw [Stacks.AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm.singleFunctors_shiftIso_inv_app, ← Category.assoc, ← Functor.map_comp,
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm.mkHomToSingle_comp_shiftIso_inv, Functor.map_neg, Preadditive.neg_comp]
   congr 1
   have e2 := DerivedCategory.Q.commShiftIso_hom_naturality
     ((single C (ComplexShape.up ℤ) 0).map f) (1 : ℤ)
@@ -128,14 +128,14 @@ theorem Q_map_mkHomToSingle_comp (f : X₀ ⟶ G)
   exact ((Category.assoc _ _ _).trans (congrArg (_ ≫ ·) (Category.assoc _ _ _))).symm
 
 /-- The class `P.proj ≫ f[1]` of `ofDoubleNegOne d` is additive in `f`. -/
-theorem ofDoubleNegOne_conormalExtClass_add (f g : X₀ ⟶ G) :
-    (ofDoubleNegOne d).conormalExtClass G (f + g) =
-      (ofDoubleNegOne d).conormalExtClass G f + (ofDoubleNegOne d).conormalExtClass G g := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm.ofDoubleNegOne_conormalExtClass_add (f g : X₀ ⟶ G) :
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm.ofDoubleNegOne d).conormalExtClass G (f + g) =
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm.ofDoubleNegOne d).conormalExtClass G f + (Stacks.AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm.ofDoubleNegOne d).conormalExtClass G g := by
   have h : (DerivedCategory.singleFunctor C 0).map (f + g) =
       (DerivedCategory.singleFunctor C 0).map f + (DerivedCategory.singleFunctor C 0).map g :=
     (DerivedCategory.singleFunctor C 0).map_add
-  exact (congrArg (fun k => (ofDoubleNegOne d).proj ≫ k⟦(1 : ℤ)⟧') h).trans
-    ((congrArg (fun k => (ofDoubleNegOne d).proj ≫ k)
+  exact (congrArg (fun k => (Stacks.AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm.ofDoubleNegOne d).proj ≫ k⟦(1 : ℤ)⟧') h).trans
+    ((congrArg (fun k => (Stacks.AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm.ofDoubleNegOne d).proj ≫ k)
       ((shiftFunctor (DerivedCategory C) (1 : ℤ)).map_add)).trans
       (Preadditive.comp_add _ _ _ _ _ _))
 
@@ -143,7 +143,7 @@ end AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm
 
 namespace Stacks.SheafOfModules
 
-open Stacks.Sites.FreeAlgebra AlgebraicGeometry.RingedSpaceThickening
+open Stacks.Sites.FreeAlgebra _root_.AlgebraicGeometry.RingedSpaceThickening
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J CommRingCat.{max w u v}]
@@ -163,9 +163,9 @@ two-term structure `ofDoubleNegOne` of `NL(α)`. -/
 theorem presentationConormalExtClass_eq_neg
     (f : (presentationConormalSequence.{v, u, max w u v, w} J A B a E α).X₁ ⟶ G) :
     presentationConormalExtClass.{v, u, w, t} J A B a E α G f =
-      -((NaiveCotangentTwoTerm.ofDoubleNegOne
+      -((AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm.ofDoubleNegOne
         (presentationConormalSequence.{v, u, max w u v, w} J A B a E α).f).conormalExtClass G f) :=
-  NaiveCotangentTwoTerm.Q_map_mkHomToSingle_comp _ G f _
+  AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm.Q_map_mkHomToSingle_comp _ G f _
 
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
 /-- **The first Ext class of a conormal homomorphism vanishes exactly when the homomorphism
@@ -177,7 +177,7 @@ theorem presentationConormalExtClass_eq_zero_iff
     presentationConormalExtClass.{v, u, w, t} J A B a E α G f = 0 ↔
       ∃ θ : (presentationConormalSequence.{v, u, max w u v, w} J A B a E α).X₂ ⟶ G,
         (presentationConormalSequence.{v, u, max w u v, w} J A B a E α).f ≫ θ = f := by
-  refine Iff.trans ?_ (NaiveCotangentTwoTerm.conormalExtClass_ofDouble_eq_zero_iff
+  refine Iff.trans ?_ (AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm.conormalExtClass_ofDouble_eq_zero_iff
     (presentationConormalSequence.{v, u, max w u v, w} J A B a E α).f upIntRelNegOneZero G f)
   rw [presentationConormalExtClass_eq_neg]
   exact neg_eq_zero
@@ -192,7 +192,7 @@ theorem presentationConormalExtClass_add
   rw [presentationConormalExtClass_eq_neg.{t, w, v, u} J A B a E α G (f + g),
     presentationConormalExtClass_eq_neg.{t, w, v, u} J A B a E α G f,
     presentationConormalExtClass_eq_neg.{t, w, v, u} J A B a E α G g,
-    NaiveCotangentTwoTerm.ofDoubleNegOne_conormalExtClass_add]
+    AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm.ofDoubleNegOne_conormalExtClass_add]
   exact neg_add _ _
 
 end Stacks.SheafOfModules

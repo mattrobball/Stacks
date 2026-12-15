@@ -55,15 +55,16 @@ one from the glueing isomorphisms.
 * [Stacks Project, Tag 0F9N](https://stacks.math.columbia.edu/tag/0F9N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
 namespace BeauvilleLaszlo.Space
 
-variable (B : BigFppfSite.{u}) (U' U X' : Scheme.{u}) (hU' : B.Contains U') (hU : B.Contains U)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (U' U X' : Scheme.{u}) (hU' : B.Contains U') (hU : B.Contains U)
   (hX' : B.Contains X') (gU : B.obj hU' ⟶ B.obj hU) (gX' : B.obj hU' ⟶ B.obj hX')
 
 /-- A morphism of cartesian glueing triples is determined by its components over `U` and over
@@ -302,3 +303,4 @@ theorem glueingDataIsoMk_of_compare_overX'
 end BeauvilleLaszlo.Space
 
 end
+end Stacks

@@ -51,13 +51,15 @@ both without a comparison.
 * [Stacks Project, Tag 023M](https://stacks.math.columbia.edu/tag/023M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0GZV, condition (1) implies condition (2) in full.** A presheaf of `𝒪_Aff`-modules
 on `(Aff/S)_Zar` all of whose base-change comparisons `𝓕(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝓕(U)` are
@@ -65,15 +67,15 @@ isomorphisms satisfies the Zariski sheaf axiom and is quasi-coherent on the ring
 `((Aff/S)_Zar, 𝒪_Aff)`. -/
 @[stacks 0GZV "(1) ⇒ (2) in full, for a presheaf of modules"]
 public theorem bigAffineZariski_isSheaf_and_isQuasicoherentOnSite_of_cartesian
-    (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (M : PresheafOfModules.{u}
       ((bigAffineZariskiRingedSite B S hS).O.obj ⋙ forget₂ CommRingCat RingCat))
     (hM : ∀ {X Y : (BigAffineZariski B S hS)ᵒᵖ} (f : X ⟶ Y),
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{u + 1, u, u, u} M f)) :
     ∃ hsheaf : Presheaf.IsSheaf (BigAffineZariski.topology B S hS) M.presheaf,
-      (⟨M, hsheaf⟩ : SheafOfModules.{u}
+      (SheafOfModules.IsQuasicoherentOnSite (⟨M, hsheaf⟩ : SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf
-          (bigAffineZariskiRingedSite B S hS).O)).IsQuasicoherentOnSite :=
+          (bigAffineZariskiRingedSite B S hS).O))) :=
   ⟨bigAffineZariski_isSheaf_of_cartesian.{u, u} B S hS M hM,
     bigAffineZariski_isQuasicoherentOnSite_of_canonicalMap_isIso B S hS _ fun _ _ f => hM f.op⟩
 
@@ -83,15 +85,15 @@ isomorphisms satisfies the étale sheaf axiom and is quasi-coherent on the ringe
 `((Aff/S)_étale, 𝒪_Aff)`. -/
 @[stacks 0GZV "(1) ⇒ (3) in full, for a presheaf of modules"]
 public theorem bigAffineEtale_isSheaf_and_isQuasicoherentOnSite_of_cartesian
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (M : PresheafOfModules.{u}
       ((bigAffineEtaleRingedSite B S hS).O.obj ⋙ forget₂ CommRingCat RingCat))
     (hM : ∀ {X Y : (BigAffineEtale B S hS)ᵒᵖ} (f : X ⟶ Y),
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{u + 1, u, u, u} M f)) :
     ∃ hsheaf : Presheaf.IsSheaf (BigAffineEtale.topology B S hS) M.presheaf,
-      (⟨M, hsheaf⟩ : SheafOfModules.{u}
+      (SheafOfModules.IsQuasicoherentOnSite (⟨M, hsheaf⟩ : SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf
-          (bigAffineEtaleRingedSite B S hS).O)).IsQuasicoherentOnSite :=
+          (bigAffineEtaleRingedSite B S hS).O))) :=
   ⟨bigAffineEtale_isSheaf_of_cartesian.{u, u} B S hS M hM,
     bigAffineEtale_isQuasicoherentOnSite_of_canonicalMap_isIso B S hS _ fun _ _ f => hM f.op⟩
 
@@ -101,15 +103,15 @@ isomorphisms satisfies the smooth sheaf axiom and is quasi-coherent on the ringe
 `((Aff/S)_smooth, 𝒪_Aff)`. -/
 @[stacks 0GZV "(1) ⇒ (4) in full, for a presheaf of modules"]
 public theorem bigAffineSmooth_isSheaf_and_isQuasicoherentOnSite_of_cartesian
-    (B : BigSmoothSite.{u}) (S : Scheme.{u}) (hS : S.size < B.cutoff)
+    (B : BigSmoothSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff)
     (M : PresheafOfModules.{u}
       ((bigAffineSmoothRingedSite B S hS).O.obj ⋙ forget₂ CommRingCat RingCat))
     (hM : ∀ {X Y : (BigAffineSmooth B S hS)ᵒᵖ} (f : X ⟶ Y),
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{u + 1, u, u, u} M f)) :
     ∃ hsheaf : Presheaf.IsSheaf (BigAffineSmooth.topology B S hS) M.presheaf,
-      (⟨M, hsheaf⟩ : SheafOfModules.{u}
+      (SheafOfModules.IsQuasicoherentOnSite (⟨M, hsheaf⟩ : SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf
-          (bigAffineSmoothRingedSite B S hS).O)).IsQuasicoherentOnSite :=
+          (bigAffineSmoothRingedSite B S hS).O))) :=
   ⟨bigAffineSmooth_isSheaf_of_cartesian.{u, u} B S hS M hM,
     bigAffineSmooth_isQuasicoherentOnSite_of_canonicalMap_isIso B S hS _ fun _ _ f => hM f.op⟩
 
@@ -119,15 +121,15 @@ isomorphisms satisfies the syntomic sheaf axiom and is quasi-coherent on the rin
 `((Aff/S)_syntomic, 𝒪_Aff)`. -/
 @[stacks 0GZV "(1) ⇒ (5) in full, for a presheaf of modules"]
 public theorem bigAffineSyntomic_isSheaf_and_isQuasicoherentOnSite_of_cartesian
-    (B : BigSyntomicSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigSyntomicSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (M : PresheafOfModules.{u}
       ((bigAffineSyntomicRingedSite B S hS).O.obj ⋙ forget₂ CommRingCat RingCat))
     (hM : ∀ {X Y : (BigAffineSyntomic B S hS)ᵒᵖ} (f : X ⟶ Y),
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{u + 1, u, u, u} M f)) :
     ∃ hsheaf : Presheaf.IsSheaf (BigAffineSyntomic.topology B S hS) M.presheaf,
-      (⟨M, hsheaf⟩ : SheafOfModules.{u}
+      (SheafOfModules.IsQuasicoherentOnSite (⟨M, hsheaf⟩ : SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf
-          (bigAffineSyntomicRingedSite B S hS).O)).IsQuasicoherentOnSite :=
+          (bigAffineSyntomicRingedSite B S hS).O))) :=
   ⟨bigAffineSyntomic_isSheaf_of_cartesian.{u, u} B S hS M hM,
     bigAffineSyntomic_isQuasicoherentOnSite_of_canonicalMap_isIso B S hS _ fun _ _ f => hM f.op⟩
 
@@ -137,18 +139,19 @@ isomorphisms satisfies the fppf sheaf axiom and is quasi-coherent on the ringed 
 `((Aff/S)_fppf, 𝒪_Aff)`. -/
 @[stacks 0GZV "(1) ⇒ (6) in full, for a presheaf of modules"]
 public theorem bigAffineFppf_isSheaf_and_isQuasicoherentOnSite_of_cartesian
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (M : PresheafOfModules.{u}
       ((bigAffineFppfRingedSite B S hS).O.obj ⋙ forget₂ CommRingCat RingCat))
     (hM : ∀ {X Y : (BigAffineFppf B S hS)ᵒᵖ} (f : X ⟶ Y),
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{u + 1, u, u, u} M f)) :
     ∃ hsheaf : Presheaf.IsSheaf (BigAffineFppf.topology B S hS) M.presheaf,
-      (⟨M, hsheaf⟩ : SheafOfModules.{u}
+      (SheafOfModules.IsQuasicoherentOnSite (⟨M, hsheaf⟩ : SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf
-          (bigAffineFppfRingedSite B S hS).O)).IsQuasicoherentOnSite :=
+          (bigAffineFppfRingedSite B S hS).O))) :=
   ⟨bigAffineFppf_isSheaf_of_cartesian.{u, u} B S hS M hM,
     bigAffineFppf_isQuasicoherentOnSite_of_canonicalMap_isIso B S hS _ fun _ _ f => hM f.op⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -37,6 +37,7 @@ All in the namespace `AlgebraicGeometry.Space.FlatSheafExistenceSituation`:
 * `surjective_and_ker_chartDerivedSections_of_isIso`: (b).
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.FlatSheafExistenceSituation.hasProduct_derivedSystem
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -44,12 +45,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.GrothendieckExistence (limitBase)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -76,7 +78,7 @@ theorem representedChartToSpace_comp_hom :
 /-- `chartBaseRingHom` is the ring map of `chartBaseHom` after `A ≅ Γ(Spec A, 𝒪)`. -/
 theorem chartBaseRingHom_eq :
     D.chartBaseRingHom U = (representedAffineCommRingCatHom D.B D.S D.containsLimitBase
-      (D.chartBaseHom U)).hom.comp (Scheme.ΓSpecIso (limit D.system)).inv.hom :=
+      (D.chartBaseHom U)).hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso (limit D.system)).inv.hom :=
   rfl
 
 /-- The ring map `Γ(Spec A, 𝒪) ⟶ Γ(Spec Aₙ, 𝒪)` of the projection to level `n` is `A ⟶ Aₙ`, through
@@ -84,10 +86,10 @@ theorem chartBaseRingHom_eq :
 theorem baseObjectProjection_ringHom_comp :
     (representedAffineCommRingCatHom D.B D.S D.containsLimitBase
         (baseObjectProjection D.system D.B D.containsLimitBase D.containsBaseAt n)).hom.comp
-        (Scheme.ΓSpecIso (limit D.system)).symm.commRingCatIsoToRingEquiv.toRingHom =
-      (Scheme.ΓSpecIso (D.system.obj (op n))).symm.commRingCatIsoToRingEquiv.toRingHom.comp
+        (AlgebraicGeometry.Scheme.ΓSpecIso (limit D.system)).symm.commRingCatIsoToRingEquiv.toRingHom =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (D.system.obj (op n))).symm.commRingCatIsoToRingEquiv.toRingHom.comp
         (limit.π D.system (op n)).hom :=
-  (congrArg CommRingCat.Hom.hom (Scheme.ΓSpecIso_inv_naturality (limit.π D.system (op n)))).symm
+  (congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (limit.π D.system (op n)))).symm
 
 /-- The projection `A ⟶ Aₙ`, read on `Γ(Spec -, 𝒪)`, is surjective. -/
 theorem surjective_baseObjectProjection_ringHom :
@@ -97,16 +99,16 @@ theorem surjective_baseObjectProjection_ringHom :
     (D.baseObjectProjection_ringHom_comp n)
   intro y
   obtain ⟨a, ha⟩ := GrothendieckExistence.surjective_limit_π D.system D.transition_surjective n
-    ((Scheme.ΓSpecIso (D.system.obj (op n))).hom y)
-  refine ⟨(Scheme.ΓSpecIso (limit D.system)).inv a, ?_⟩
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (D.system.obj (op n))).hom y)
+  refine ⟨(AlgebraicGeometry.Scheme.ΓSpecIso (limit D.system)).inv a, ?_⟩
   have := congrFun h a
   simp only [RingHom.coe_comp, Function.comp_apply] at this
   refine this.trans ?_
-  change (Scheme.ΓSpecIso (D.system.obj (op n))).inv ((limit.π D.system (op n)) a) = y
+  change (AlgebraicGeometry.Scheme.ΓSpecIso (D.system.obj (op n))).inv ((limit.π D.system (op n)) a) = y
   rw [ha]
-  exact (Scheme.ΓSpecIso (D.system.obj (op n))).hom_inv_id_apply y
+  exact (AlgebraicGeometry.Scheme.ΓSpecIso (D.system.obj (op n))).hom_inv_id_apply y
 
-variable [IsAffine ((BigFppfOver.toScheme D.B D.S D.containsLimitBase).obj
+variable [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.B D.S D.containsLimitBase).obj
     ((SmallEtale.toOver D.B D.S D.containsLimitBase D.X.left.obj).obj U))]
   {DQ : spaceDerivedCategory D.B D.S D.containsLimitBase D.X.left ⥤
     (spaceQuasicoherentProp D.B D.S D.containsLimitBase D.X.left).FullSubcategory}
@@ -207,14 +209,14 @@ theorem isZero_homology_chartDerivedSections_of_isIso
     (D.isPullback_etaleStage n (representedChartToSpace D.X.left U)).flip hjqc hjqs
     (D.derivedLimitProjection adj p n) hc (D.isIso_chartTensorSectionsIdentification n U) i hi
   have h := StacksDraft.isZero_homology_extendScalars_restrictScalars_ringEquiv
-    (Scheme.ΓSpecIso (limit D.system)).symm.commRingCatIsoToRingEquiv
-    (Scheme.ΓSpecIso (D.system.obj (op n))).symm.commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.ΓSpecIso (limit D.system)).symm.commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.ΓSpecIso (D.system.obj (op n))).symm.commRingCatIsoToRingEquiv
     (limit.π D.system (op n)).hom _ (D.baseObjectProjection_ringHom_comp n) _ i hzero
   exact IsZero.of_iso h ((DerivedCategory.homologyFunctor _ i).mapIso
     ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
       (limit.π D.system (op n)).hom).functor.mapIso
       ((CochainComplex.DerivedExtensionScalars.derivedRestrictScalarsCompIso.{u, u}
-        (Scheme.ΓSpecIso (limit D.system)).symm.commRingCatIsoToRingEquiv.toRingHom
+        (AlgebraicGeometry.Scheme.ΓSpecIso (limit D.system)).symm.commRingCatIsoToRingEquiv.toRingHom
         (representedAffineCommRingCatHom D.B D.S D.containsLimitBase (D.chartBaseHom U)).hom).app
           _).symm))
 
@@ -298,8 +300,8 @@ theorem surjective_and_ker_chartDerivedSections_of_isIso
         (Ideal.map (D.chartBaseRingHom U) (RingHom.ker (limit.π D.system (op n)).hom)) • ⊤ := by
   have hb := D.surjective_and_ker_restrictScalars_chartDerivedSections_of_isIso n U adj p h0CX6
     hle
-  let e := (Scheme.ΓSpecIso (limit D.system)).symm.commRingCatIsoToRingEquiv
-  let e₀ := (Scheme.ΓSpecIso (D.system.obj (op n))).symm.commRingCatIsoToRingEquiv
+  let e := (AlgebraicGeometry.Scheme.ΓSpecIso (limit D.system)).symm.commRingCatIsoToRingEquiv
+  let e₀ := (AlgebraicGeometry.Scheme.ΓSpecIso (D.system.obj (op n))).symm.commRingCatIsoToRingEquiv
   have e3 : RingHom.ker (representedAffineCommRingCatHom D.B D.S D.containsLimitBase
       (baseObjectProjection D.system D.B D.containsLimitBase D.containsBaseAt n)).hom =
       (RingHom.ker (limit.π D.system (op n)).hom).map e.toRingHom := by
@@ -331,3 +333,4 @@ end FlatSheafExistenceSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

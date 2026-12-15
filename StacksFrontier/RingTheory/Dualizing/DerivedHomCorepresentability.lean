@@ -74,9 +74,10 @@ lift of it as in `StacksFrontier/RingTheory/Dualizing/DerivedHomDuality/ExtCompa
 * [Stacks Project, Tag 0E1U](https://stacks.math.columbia.edu/tag/0E1U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -395,3 +396,4 @@ theorem nonempty_homology_derivedHom_iso (Y : DerivedCategory (ModuleCat.{u} S))
 end Dualizing
 
 end
+end Stacks

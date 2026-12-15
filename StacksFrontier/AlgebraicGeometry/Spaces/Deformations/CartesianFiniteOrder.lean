@@ -69,12 +69,14 @@ faithfulness of the Yoneda embedding.
 * [Stacks Project, Tag 05ZK](https://stacks.math.columbia.edu/tag/05ZK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -84,14 +86,14 @@ universe u
 along any scheme chart of the ambient space to a thickening of schemes: the inclusion is
 representable with closed-immersion base changes, and it is surjective on points, hence so
 is every base change of it. -/
-theorem exists_thickening_chart_pullback_subfunctor (T : BigFppfSite.{u}) (S : Scheme.{u})
+theorem exists_thickening_chart_pullback_subfunctor (T : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : T.Contains S) {X : AlgebraicSpaces T S hS} {G : Subfunctor X.obj}
     (hG : IsThickening T S hS X G) (U : BigFppfOver T S hS) (q : yoneda.obj U ⟶ X.obj) :
     ∃ (U₀ : BigFppfOver T S hS) (j : U₀ ⟶ U) (p : yoneda.obj U₀ ⟶ G.toFunctor),
       IsPullback p (yoneda.map j) G.ι q ∧
         Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme T S hS).map j) := by
   have hsurj : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme T S hS)).presheaf G.ι :=
     (surjective_iff_pointsMap_surjective T S hS hG.1.1 X.property G.ι hG.1.2.rep).2 hG.2
   exact ⟨hG.1.2.rep.pullback q, hG.1.2.rep.snd q, hG.1.2.rep.fst q, hG.1.2.rep.isPullback q,
@@ -103,7 +105,7 @@ theorem exists_thickening_chart_pullback_subfunctor (T : BigFppfSite.{u}) (S : S
 /-- A cartesian finite-order deformation of algebraic spaces over a scheme: a morphism of
 thickenings over a finite-order thickening of bases, with cartesian unprimed corners and the
 ambient source flat over the ambient base. -/
-structure CartesianFiniteOrderDeformation (T : BigFppfSite.{u}) (S : Scheme.{u})
+structure CartesianFiniteOrderDeformation (T : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : T.Contains S) where
   /-- The ambient source `X'`. -/
   X' : AlgebraicSpaces T S hS
@@ -150,23 +152,23 @@ a cartesian finite-order deformation of algebraic spaces exactly when it holds o
 chart of the ambient morphism, as soon as it is invariant under every cartesian finite-order
 deformation of schemes. -/
 theorem holdsOnEveryEtaleChart_iff_of_cartesianFiniteOrderDeformation
-    (T : BigFppfSite.{u}) (S : Scheme.{u}) (hS : T.Contains S)
-    (D : CartesianFiniteOrderDeformation T S hS) (P : MorphismProperty Scheme.{u})
+    (T : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : T.Contains S)
+    (D : CartesianFiniteOrderDeformation T S hS) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : IsEtaleLocalOnSourceAndTarget P)
     (hSchemes : ∀ E : Stacks.Thickenings.CartesianFiniteOrderDeformationDiagram.{u},
       P E.f ↔ P E.f') :
     HoldsOnEveryEtaleChart T S hS P D.f ↔ HoldsOnEveryEtaleChart T S hS P D.f' := by
   let Tscheme := BigFppfOver.toScheme T S hS
-  have : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       Tscheme).IsStableUnderBaseChange :=
     inverseImage_isStableUnderBaseChange T S hS inferInstance
-  have : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       Tscheme).IsStableUnderBaseChange :=
     inverseImage_isStableUnderBaseChange T S hS inferInstance
-  have : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       Tscheme).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
-  have : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       Tscheme).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   -- Compatible charts of the three ambient corners.
@@ -185,16 +187,16 @@ theorem holdsOnEveryEtaleChart_iff_of_cartesianFiniteOrderDeformation
   obtain ⟨W₀, jX, pX, hpbX, hXthick⟩ :=
     exists_thickening_chart_pullback_subfunctor T S hS D.source_thickening W' qX'
   have hqY₀surj : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) Tscheme).presheaf pY :=
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tscheme).presheaf pY :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpbY.flip hqYsurj
   have hqY₀etale : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) Tscheme).presheaf pY :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tscheme).presheaf pY :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpbY.flip hqYetale
   have hqX₀surj : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) Tscheme).presheaf pX :=
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tscheme).presheaf pX :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpbX.flip hqXsurj
   have hqX₀etale : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) Tscheme).presheaf pX :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tscheme).presheaf pX :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpbX.flip hqXetale
   -- The charts of the unprimed corners lie over the chart of the unprimed base.
   have hgcompat : pY ≫ D.g ≫ D.B.ι = yoneda.map (jY ≫ α) ≫ qB' := by
@@ -249,7 +251,7 @@ theorem holdsOnEveryEtaleChart_iff_of_cartesianFiniteOrderDeformation
   have hpbXchartSite : IsPullback jX (f₀ ≫ g₀) (β ≫ α) jB :=
     IsPullback.of_map_of_faithful yoneda hpbXchart
   -- Flatness of the ambient source over the ambient base, read on the charts.
-  have hqX'flat : Flat (Tscheme.map (β ≫ α)) :=
+  have hqX'flat : AlgebraicGeometry.Flat (Tscheme.map (β ≫ α)) :=
     D.flat_X' W' U' qX' qB' (β ≫ α) hqXetale hqB'etale hβaQ
   -- The resulting cartesian finite-order deformation diagram of schemes.
   let E : Stacks.Thickenings.CartesianFiniteOrderDeformationDiagram.{u} :=
@@ -292,3 +294,4 @@ theorem holdsOnEveryEtaleChart_iff_of_cartesianFiniteOrderDeformation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

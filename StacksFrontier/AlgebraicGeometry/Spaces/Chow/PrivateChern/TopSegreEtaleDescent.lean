@@ -32,13 +32,15 @@ that `n = 1` follows from `Φ_W(g^*[Z]) ∼_rat g^*[Z]` on `|g|^{-1}|Z|` for an 
 * [Stacks Project, Tag 0EDV](https://stacks.math.columbia.edu/tag/0EDV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -272,3 +274,4 @@ end Etale
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

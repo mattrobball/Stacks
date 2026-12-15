@@ -88,11 +88,12 @@ composes equalities with `Eq.trans` and `DFunLike.congr_fun` instead of rewritin
   stalkwise form of the six-term sequence of a tower of sheaves of rings.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w₁ w₂ w₃ u₁ u₂ u₃
 
-open Algebra Function TensorProduct
+open _root_.Algebra Function TensorProduct
 
 namespace NaiveCotangent
 
@@ -400,3 +401,4 @@ end Elementwise
 end NaiveCotangent
 
 end
+end Stacks

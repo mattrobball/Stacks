@@ -157,16 +157,18 @@ still needs three things this library does not carry:
 * [Stacks Project, Tag 0GVN](https://stacks.math.columbia.edu/tag/0GVN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
-open AlgebraicGeometry.FormalSpace.CartesianColimit (equifibered_colimit_isPullback)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
+open _root_.Stacks.AlgebraicGeometry.FormalSpace.CartesianColimit (equifibered_colimit_isPullback)
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Locality of representable étaleness on the test object -/
 
@@ -183,7 +185,7 @@ of affine opens of `T` and the size of each, and an open immersion does not rais
 scheme. -/
 private theorem exists_representable_etale_pullback_of_openImmersion_over_affinePoints
     {X Z : FppfSheaf B S hS} (Φ : X ⟶ Z)
-    (h : ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+    (h : ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
       ∀ ξ : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj U ⟶ Z,
       ∃ (W : BigFppfOver B S hS) (p : W ⟶ U)
         (r : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj W ⟶ X),
@@ -191,10 +193,10 @@ private theorem exists_representable_etale_pullback_of_openImmersion_over_affine
         _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map p))
     (T : BigFppfOver B S hS) (ξ : (uliftYoneda.{u + 1}).obj T ⟶ Z.obj) :
     ∃ (V : BigFppfOver B S hS) (q : V ⟶ T) (Wt : BigFppfOver B S hS) (m : Wt ⟶ V)
-      (e : (uliftYoneda.{u + 1}).obj Wt ≅ pullback ((uliftYoneda.{u + 1}).map q ≫ ξ) Φ.hom),
-      Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map q) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map m) ∧
+      (e : (uliftYoneda.{u + 1}).obj Wt ≅ Limits.pullback ((uliftYoneda.{u + 1}).map q ≫ ξ) Φ.hom),
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map m) ∧
       e.hom ≫ pullback.fst ((uliftYoneda.{u + 1}).map q ≫ ξ) Φ.hom =
         (uliftYoneda.{u + 1}).map m := by
   classical
@@ -206,8 +208,8 @@ private theorem exists_representable_etale_pullback_of_openImmersion_over_affine
   choose W p r hpb hopen using fun i =>
     h (Xf i) (hXaff i) (J.uliftYoneda.{u + 1}.map (j i) ≫ ξV)
   -- the open subschemes are bounded by the size of the point
-  have hWsize : ∀ i, ((BigFppfOver.toScheme B S hS).obj (W i)).size ≤
-      ((BigFppfOver.toScheme B S hS).obj T).size := by
+  have hWsize : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W i))) ≤
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T)) := by
     intro i
     have _ : _root_.AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map (p i)) := hopen i
@@ -218,17 +220,17 @@ private theorem exists_representable_etale_pullback_of_openImmersion_over_affine
   set m : Wt ⟶ V := Cofan.IsColimit.desc hWsite (fun i => p i ≫ j i) with hm
   have hmfac : ∀ i, jw i ≫ m = p i ≫ j i := fun i => Cofan.IsColimit.fac hWsite _ i
   -- `m` is étale, étaleness being Zariski local on the source
-  have hmet : Etale ((BigFppfOver.toScheme B S hS).map m) := by
+  have hmet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map m) := by
     let 𝒰 : ((BigFppfOver.toScheme B S hS).obj Wt).OpenCover.{u} :=
       { I₀ := ι
         X := fun i => (BigFppfOver.toScheme B S hS).obj (W i)
         f := fun i => (BigFppfOver.toScheme B S hS).map (jw i)
         mem₀ := by
-          rw [Scheme.presieve₀_mem_precoverage_iff]
+          rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
           exact ⟨hjwcov, hjwopen⟩ }
-    have _ : IsZariskiLocalAtSource (@Etale.{u}) :=
-      HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale.{u}) (Q := RingHom.Etale)
-    refine IsZariskiLocalAtSource.of_openCover 𝒰 fun i => ?_
+    have _ : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale.{u}) :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale.{u}) (Q := RingHom.Etale)
+    refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover 𝒰 fun i => ?_
     have hfac : 𝒰.f i ≫ (BigFppfOver.toScheme B S hS).map m =
         (BigFppfOver.toScheme B S hS).map (p i) ≫
           (BigFppfOver.toScheme B S hS).map (j i) := by
@@ -244,7 +246,7 @@ private theorem exists_representable_etale_pullback_of_openImmersion_over_affine
   have ht : IsPullback (pullback.snd ξV Φ) (pullback.fst ξV Φ) Φ ξV :=
     (IsPullback.of_hasPullback ξV Φ).flip
   have hleft := fun i => IsPullback.of_right' (hpb i) ht
-  obtain ⟨hPcol⟩ := Sheaf.nonempty_isColimit_cofanMk_of_isPullback J
+  obtain ⟨hPcol⟩ := CategoryTheory.Sheaf.nonempty_isColimit_cofanMk_of_isPullback J
     (fun i => J.uliftYoneda.{u + 1}.map (j i)) hsheaf (pullback.fst ξV Φ) _
     (fun i => J.uliftYoneda.{u + 1}.map (p i)) hleft
   set eW := IsColimit.coconePointUniqueUpToIso hWsheaf hPcol with heW
@@ -255,7 +257,7 @@ private theorem exists_representable_etale_pullback_of_openImmersion_over_affine
         J.uliftYoneda.{u + 1}.map (p i) ≫ J.uliftYoneda.{u + 1}.map (j i) := by
       rw [← Category.assoc]
       rw [show J.uliftYoneda.{u + 1}.map (jw i) ≫ eW.hom =
-        (Cofan.mk (pullback ξV Φ)
+        (Cofan.mk (Limits.pullback ξV Φ)
           fun k ↦ ht.lift (r k) (J.uliftYoneda.{u + 1}.map (p k) ≫
             J.uliftYoneda.{u + 1}.map (j k))
             (by rw [(hpb k).w, Category.assoc])).ι.app ⟨i⟩ from h1]
@@ -291,7 +293,7 @@ quasi-compact, and the covering is handled by taking the coproduct of its member
 site, which the open-immersion hypothesis makes possible. -/
 theorem isRepresentableEtale_of_openImmersion_over_affinePoints
     {X Z : FppfSheaf B S hS} (Φ : X ⟶ Z)
-    (h : ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+    (h : ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
       ∀ ξ : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj U ⟶ Z,
       ∃ (W : BigFppfOver B S hS) (p : W ⟶ U)
         (r : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj W ⟶ X),
@@ -369,8 +371,8 @@ theorem exists_factor_through_stage_of_compact
   have _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
   have _ : CompactSpace ((BigFppfOver.toScheme B S hS).obj U) := inferInstance
   have hUqc := isQuasiCompactObject_over_of_compact_scheme B S hS U
-  have heq : (Sheaf.sheafifiedYoneda J).obj U ≅ J.uliftYoneda.{u + 1}.obj U :=
-    (Sheaf.uliftYonedaIsoSheafifiedYoneda J).app U |>.symm
+  have heq : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj U ≅ J.uliftYoneda.{u + 1}.obj U :=
+    (CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda J).app U |>.symm
   obtain ⟨i, g, hg⟩ := compact_map_factors_through_filtered_colimit E
     (fun k l f ↦ hmono f) U hUqc (heq.hom ≫ ξ)
   exact ⟨i, heq.inv ≫ g, by rw [Category.assoc, hg, ← Category.assoc, heq.inv_hom_id,
@@ -424,7 +426,7 @@ theorem isFormalAlgebraicSpace_of_openChartSystem
     (hα : ∀ k, (α k).Equifibered)
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      ∀ i : Λ, Sheaf.IsLocallySurjective (Sigma.desc (fun k ↦ (α k).app i)))
+      ∀ i : Λ, Sheaf.IsLocallySurjective (Limits.Sigma.desc (fun k ↦ (α k).app i)))
     (Z : FppfSheaf B S hS) (hZset : SatisfiesSetTheoreticCondition B S hS Z)
     (hZ : Nonempty (Z ≅ colimit E)) :
     IsFormalAlgebraicSpace B S hS Z := by
@@ -436,14 +438,14 @@ theorem isFormalAlgebraicSpace_of_openChartSystem
   have hsq : ∀ (k : I) (i : Λ),
       IsPullback (colimit.ι (G k) i) ((α k).app i) (colimMap (α k)) (colimit.ι E i) := by
     intro k i
-    have _ : IsConnected (Under i) := IsFiltered.isConnected _
+    have _ : CategoryTheory.IsConnected (Under i) := IsFiltered.isConnected _
     exact equifibered_colimit_isPullback (α k) (hα k) i
   refine ⟨hZset, I, (fun k ↦ colimit (G k)), (fun k ↦ colimMap (α k) ≫ eZ.inv), haff, ?_, ?_⟩
   · -- the colimit of each chart diagram is representable étale over `Z`
     intro k
     refine isRepresentableEtale_of_openImmersion_over_affinePoints B S hS
       (colimMap (α k) ≫ eZ.inv) fun U hU ξ ↦ ?_
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
     have : CompactSpace ((BigFppfOver.toScheme B S hS).obj U) := inferInstance
     obtain ⟨i, ξ', hξ'⟩ :=
       exists_factor_through_stage_of_compact B S hS E hmono U (ξ ≫ eZ.hom)
@@ -466,9 +468,9 @@ theorem isFormalAlgebraicSpace_of_openChartSystem
       simpa using h
     have hcolim : eZ.inv ≫ k = eZ.inv ≫ l := by
       refine colimit.hom_ext (fun i ↦ ?_)
-      have hepi : Epi (Sigma.desc (fun m ↦ (α m).app i)) :=
+      have hepi : Epi (Limits.Sigma.desc (fun m ↦ (α m).app i)) :=
         (Sheaf.isLocallySurjective_iff_epi _).mp (hcov i)
-      refine (cancel_epi (Sigma.desc (fun m ↦ (α m).app i))).1 (Sigma.hom_ext _ _ (fun m ↦ ?_))
+      refine (cancel_epi (Limits.Sigma.desc (fun m ↦ (α m).app i))).1 (Sigma.hom_ext _ _ (fun m ↦ ?_))
       have hm := hζkl m
       simp only [Category.assoc] at hm
       have hm2 := congrArg (fun t ↦ colimit.ι (G m) i ≫ t) hm
@@ -479,3 +481,4 @@ theorem isFormalAlgebraicSpace_of_openChartSystem
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

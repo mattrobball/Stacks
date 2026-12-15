@@ -97,9 +97,10 @@ total site with no extra hypothesis.
 * [Stacks Project, Tag 09WE](https://stacks.math.columbia.edu/tag/09WE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Simplicial
 
 universe u
@@ -1815,7 +1816,7 @@ private theorem transitionIntegerGenerator_comparison_inl
     ((⟨Sum.inl C⟩ : SimplicialSiteSituation.{u}).componentTopology m) (forget Ab.{u})).map
     (transitionIntegerIso' ⟨Sum.inl C⟩ φ).inv)).1
   simp only [Category.assoc, ← Functor.map_comp, Iso.hom_inv_id,
-    Functor.map_id, Category.comp_id]
+    CategoryTheory.Functor.map_id, Category.comp_id]
   apply (((⟨Sum.inl C⟩ : SimplicialSiteSituation.{u}).transitionMorphism
     φ).adj.homEquiv _ _).injective
   rw [Adjunction.homEquiv_naturality_left, Adjunction.homEquiv_naturality_right]
@@ -2535,3 +2536,4 @@ end SimplicialSiteSituation
 end CategoryTheory
 
 end
+end Stacks

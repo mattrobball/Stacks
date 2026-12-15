@@ -55,15 +55,17 @@ there is no prime to test, and both sides hold because the base change of `M` va
 * [Stacks Project, Tag 0AT3](https://stacks.math.columbia.edu/tag/0AT3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w x
 
 namespace Module
+open scoped _root_.Module
 
 /-- Restricting a module structure along `algebraMap R A` returns the `R`-module structure it
 came from: the two structures are equal, not merely isomorphic, because they have the same
@@ -99,6 +101,7 @@ theorem flat_quotient_smul_top_congr {R X : Type*} [CommRing R] [AddCommGroup X]
 end Module
 
 namespace Algebra.TensorProduct
+open scoped _root_.Algebra _root_.Algebra.TensorProduct
 
 /-- If `A → C` is surjective then so is `B → B ⊗[A] C`, because `b ⊗ₜ algebraMap A C a` is the
 image of `a • b`. -/
@@ -146,6 +149,7 @@ noncomputable def TensorProduct.quotTensorEquivQuotSMulₐ {A : Type u} [CommRin
     exact (TensorProduct.quotTensorEquivQuotSMul M J).map_smul a x)
 
 namespace Module.FlatAtPointSituation
+open scoped _root_.Module
 
 /-- **Stacks Project, Tag 05ML.** The flatness condition as the source states it — for every
 prime `q` of `B' = B ⊗_A A'` containing the extensions of the maximal ideals of `A'` and of `B`,
@@ -255,3 +259,4 @@ theorem flattens_iff_flat_quotient (S : FlatAtPointSituation.{u, v, w}) (J : Ide
 end Module.FlatAtPointSituation
 
 end
+end Stacks

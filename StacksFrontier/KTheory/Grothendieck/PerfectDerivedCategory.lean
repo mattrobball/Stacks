@@ -36,18 +36,19 @@ values on classes of objects.
 * [Stacks Project, Tag 0FCU](https://stacks.math.columbia.edu/tag/0FCU)
 -/
 
+namespace Stacks
 section
 
 universe u
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pretriangulated
-open CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Limits
 open ZeroObject
 open ComplexShape
 
@@ -579,8 +580,9 @@ public theorem K0.exists_k0_perfectDerivedCategory_addEquiv (R : Type u) [CommRi
 
 end
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
 end
+end Stacks

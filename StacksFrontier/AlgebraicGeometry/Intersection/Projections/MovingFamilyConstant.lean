@@ -54,9 +54,10 @@ The reduced closed subscheme on a closed subset is
 * [Stacks Project, Tag 0B2M](https://stacks.math.columbia.edu/tag/0B2M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
 
@@ -71,7 +72,7 @@ public theorem range_pullback_snd_base {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y
   constructor
   · rintro ⟨z, rfl⟩
     exact ⟨(pullback.fst f g).base z,
-      congrArg (fun m : pullback f g ⟶ S => m.base z) (pullback.condition (f := f) (g := g))⟩
+      congrArg (fun m : Limits.pullback f g ⟶ S => m.base z) (pullback.condition (f := f) (g := g))⟩
   · rintro ⟨x, hx⟩
     exact (Scheme.Pullback.exists_preimage_pullback (f := f) (g := g) x y hx).imp fun _ h => h.2
 
@@ -82,7 +83,7 @@ public theorem range_pullback_fst_base {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y
   ext x
   constructor
   · rintro ⟨z, rfl⟩
-    exact ⟨(pullback.snd f g).base z, (congrArg (fun m : pullback f g ⟶ S => m.base z)
+    exact ⟨(pullback.snd f g).base z, (congrArg (fun m : Limits.pullback f g ⟶ S => m.base z)
       (pullback.condition (f := f) (g := g))).symm⟩
   · rintro ⟨y, hy⟩
     exact (Scheme.Pullback.exists_preimage_pullback (f := f) (g := g) x y hy.symm).imp
@@ -138,12 +139,12 @@ public theorem lineProductFibre_inter_lineProductConstant [IsAlgClosed k]
 /-- The product of `𝐏(W)` with the reduced closed subscheme on `X`, which is the constant
 family `X × 𝐏(W)` presented as a product of schemes over `Spec k`. -/
 public abbrev lineProductConstantProd : Scheme.{u} :=
-  pullback (projectiveSpaceOfModuleToSpec k W) (closedSubschemeOfToSpec k V X hX)
+  Limits.pullback (projectiveSpaceOfModuleToSpec k W) (closedSubschemeOfToSpec k V X hX)
 
 /-- The fibre product of the ambient product with the closed subscheme on `X` over `𝐏(V)`, which
 presents the constant family as a closed subset of the ambient product. -/
 public abbrev lineProductConstantOver : Scheme.{u} :=
-  pullback (lineProductPoint k V W) (closedSubschemeOfι k V X hX)
+  Limits.pullback (lineProductPoint k V W) (closedSubschemeOfι k V X hX)
 
 omit [FiniteDimensional k V] [FiniteDimensional k W] [Nontrivial W] [Nontrivial V] in
 /-- **The constant family is the image of the projection of `(𝐏(W) × 𝐏(V)) ×_{𝐏(V)} X`.** -/
@@ -191,9 +192,9 @@ public theorem isIrreducible_lineProductConstant [IsAlgClosed k]
     rw [range_closedSubschemeOfι]
     exact Subtype.irreducibleSpace hXirr
   have hprod : IrreducibleSpace (lineProductConstantProd k V W X hXc) := by
-    have h1 : GeometricallyIrreducible (projectiveSpaceOfModuleToSpec k W) :=
+    have h1 : AlgebraicGeometry.GeometricallyIrreducible (projectiveSpaceOfModuleToSpec k W) :=
       geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k _ _
-    have h2 : GeometricallyIrreducible (closedSubschemeOfToSpec k V X hXc) :=
+    have h2 : AlgebraicGeometry.GeometricallyIrreducible (closedSubschemeOfToSpec k V X hXc) :=
       geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k _ _
     have h3 : UniversallyOpen (projectiveSpaceOfModuleToSpec k W) := by infer_instance
     have h4 : UniversallyOpen (closedSubschemeOfToSpec k V X hXc) := by infer_instance
@@ -288,3 +289,4 @@ end ProjectiveSpaceOfModule
 end AlgebraicGeometry
 
 end
+end Stacks

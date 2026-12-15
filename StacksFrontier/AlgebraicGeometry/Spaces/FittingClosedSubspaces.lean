@@ -90,17 +90,19 @@ both discharged — so with exactly the hypotheses Stacks 0CZ9 makes on its modu
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A scheme on which the unit function vanishes is empty.**  The germ of the unit function at
 a point is the unit of the stalk, which is a nonzero local ring. -/
-theorem Scheme.isEmpty_of_one_eq_zero {V : Scheme.{u}} (h : (1 : Γ(V, ⊤)) = 0) : IsEmpty V := by
+theorem Scheme.isEmpty_of_one_eq_zero {V : AlgebraicGeometry.Scheme.{u}} (h : (1 : Γ(V, ⊤)) = 0) : IsEmpty V := by
   refine ⟨fun v ↦ ?_⟩
   have hg := congrArg (V.presheaf.germ ⊤ v (by trivial)) h
   rw [map_one, map_zero] at hg
@@ -108,7 +110,7 @@ theorem Scheme.isEmpty_of_one_eq_zero {V : Scheme.{u}} (h : (1 : Γ(V, ⊤)) = 0
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-! ### Charts on which the defining ideal of a closed subspace is the unit ideal -/
@@ -123,14 +125,14 @@ turns membership in `Z` into the vanishing of the defining ideal after pullback 
 unit function is in that ideal, so it vanishes on `a`. -/
 theorem isEmpty_of_mem_obj_of_definingIdealAt_eq_top
     (Z : ClosedSubspaces B S hS X.obj) (U : SmallEtale B S hS X.obj)
-    (hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left))
+    (hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left))
     (hU : definingIdealAt B S hS X Z (op U) = ⊤)
     {a : BigFppfOver B S hS} (k : a ⟶ U.obj.left)
     (hk : U.obj.hom.app (op a) k ∈ Z.val.obj (op a)) :
     IsEmpty ((BigFppfOver.toScheme B S hS).obj a) := by
   have := hUaff
   rw [mem_obj_iff_definingIdealAt_le, hU] at hk
-  have h1 : (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom 1 = 0 :=
+  have h1 : (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom 1 = 0 :=
     RingHom.mem_ker.1 (hk Submodule.mem_top)
   rw [map_one] at h1
   exact Scheme.isEmpty_of_one_eq_zero h1
@@ -142,7 +144,7 @@ A point in both would have a field-valued representative dominating a representa
 side, and the spectrum of a field is not empty. -/
 theorem notMem_range_pointsMap_ι_of_definingIdealAt_eq_top
     (Z : ClosedSubspaces B S hS X.obj) (U : SmallEtale B S hS X.obj)
-    (hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left))
+    (hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left))
     (hU : definingIdealAt B S hS X Z (op U) = ⊤)
     {x : points B S hS X.obj}
     (hx : x ∈ Set.range (pointsMap B S hS
@@ -175,7 +177,7 @@ theorem notMem_range_pointsMap_ι_of_definingIdealSheaf_obj_eq_top
     (Z : ClosedSubspaces B S hS X.obj)
     (I : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
     (hZI : definingIdealSheaf B S hS X Z = I) (U : SmallEtale B S hS X.obj)
-    (hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left))
+    (hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left))
     (hU : I.obj (op U) = ⊤)
     {x : points B S hS X.obj}
     (hx : x ∈ Set.range (pointsMap B S hS
@@ -196,11 +198,11 @@ over it produces the spanning family. -/
 theorem exists_affine_chart_span_eq_top_of_module_finite
     (G : Modules.{u, u} B S hS X.obj X.property)
     (hfin : ∀ W : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Module.Finite (chartRing B S hS X.obj X.property W) (G.val.obj (op W)))
     (x : points B S hS X.obj) :
     ∃ (r : ℕ) (U : SmallEtale B S hS X.obj) (s : Fin r → G.val.obj (op U)),
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U) ∧
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U) ∧
         Submodule.span (chartRing B S hS X.obj X.property U) (Set.range s) = ⊤ ∧
         x ∈ Set.range (pointsMap B S hS
           (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj U)) U.obj.hom) := by
@@ -225,7 +227,7 @@ inclusions. -/
 @[stacks 0CZ9 "the decreasing chain of closed subspaces cut out by the Fitting ideals"]
 theorem exists_fittingClosedSubspaces (G : Modules.{u, u} B S hS X.obj X.property)
     (hqc : ∀ r : ℕ,
-      (fittingIdeal B S hS X.obj X.property G r).toSheafOfModules.IsQuasicoherentOnSite) :
+      (SheafOfModules.IsQuasicoherentOnSite (fittingIdeal B S hS X.obj X.property G r).toSheafOfModules)) :
     ∃ Z : ℕ → ClosedSubspaces B S hS X.obj,
       (∀ r, definingIdealSheaf B S hS X (Z r) = fittingIdeal B S hS X.obj X.property G r) ∧
         Antitone fun r ↦ (Z r).val := by
@@ -248,7 +250,7 @@ theorem iInter_range_pointsMap_ι_fittingClosedSubspace_eq_empty
     (G : Modules.{u, u} B S hS X.obj X.property) (Z : ℕ → ClosedSubspaces B S hS X.obj)
     (hZ : ∀ r, definingIdealSheaf B S hS X (Z r) = fittingIdeal B S hS X.obj X.property G r)
     (hfin : ∀ W : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Module.Finite (chartRing B S hS X.obj X.property W) (G.val.obj (op W))) :
     (⋂ r : ℕ, Set.range (pointsMap B S hS (Z r).val.toFunctor (Z r).val.ι)) = ∅ := by
   refine Set.eq_empty_iff_forall_notMem.2 fun x hx ↦ ?_
@@ -287,7 +289,7 @@ theorem iInf_fittingClosedSubspace_eq_sheafify_bot
     (G : Modules.{u, u} B S hS X.obj X.property) (Z : ℕ → ClosedSubspaces B S hS X.obj)
     (hZ : ∀ r, definingIdealSheaf B S hS X (Z r) = fittingIdeal B S hS X.obj X.property G r)
     (hfin : ∀ W : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Module.Finite (chartRing B S hS X.obj X.property W) (G.val.obj (op W))) :
     (⨅ r : ℕ, (Z r).val) = (⊥ : Subfunctor X.obj).sheafify (BigFppfOver.topology B S hS) := by
   refine le_antisymm ?_ (le_iInf fun r ↦ Subfunctor.sheafify_le (⊥ : Subfunctor X.obj) (Z r).val
@@ -304,3 +306,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -84,13 +84,15 @@ the statements fit the existing depth results without transport. That structure 
 * [Stacks Project, Tag 045R](https://stacks.math.columbia.edu/tag/045R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The depth of a stalk of a flat pullback.** For a flat morphism `f : Y ⟶ X` of Noetherian
 schemes and a coherent `𝒪_X`-module `G`, the depth of the stalk of `f^*G` at `y` is the depth of
@@ -99,8 +101,8 @@ the stalk of `G` at `f y` plus the depth of the fibre `𝒪_{Y,y}/𝔪_{X,f y}�
 The stalk of `f^*G` at `y` is `𝒪_{Y,y} ⊗_{𝒪_{X,f y}} G_{f y}`, so this is the depth formula for a
 flat base change, [Stacks, Tag 0338]. Dropping the second summand gives
 `AlgebraicGeometry.two_le_depth_stalk_pullback_of_flat`. -/
-public theorem depth_stalk_pullback_eq {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y]
-    (f : Y ⟶ X) [Flat f] (G : X.Modules) [G.IsCoherent] (y : Y) :
+public theorem depth_stalk_pullback_eq {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
+    (f : Y ⟶ X) [AlgebraicGeometry.Flat f] (G : X.Modules) [(Root.SheafOfModules.IsCoherent G)] (y : Y) :
     letI : Algebra (X.presheaf.stalk (f.base y)) (Y.presheaf.stalk y) :=
       (f.stalkMap y).hom.toAlgebra
     letI : Module (X.presheaf.stalk (f.base y))
@@ -109,12 +111,12 @@ public theorem depth_stalk_pullback_eq {X Y : Scheme.{u}} [IsNoetherian X] [IsNo
         (R := X.presheaf) G.val (f.base y)
     letI : Module (Y.presheaf.stalk y)
         (TopCat.Presheaf.stalk (C := Ab.{u})
-          ((Scheme.Modules.pullback f).obj G).val.presheaf y) :=
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf y) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-        (R := Y.presheaf) ((Scheme.Modules.pullback f).obj G).val y
+        (R := Y.presheaf) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val y
     Module.depth (Y.presheaf.stalk y) (IsLocalRing.maximalIdeal (Y.presheaf.stalk y))
         (TopCat.Presheaf.stalk (C := Ab.{u})
-          ((Scheme.Modules.pullback f).obj G).val.presheaf y) =
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf y) =
       Module.depth (X.presheaf.stalk (f.base y))
           (IsLocalRing.maximalIdeal (X.presheaf.stalk (f.base y)))
           (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf (f.base y)) +
@@ -128,18 +130,18 @@ public theorem depth_stalk_pullback_eq {X Y : Scheme.{u}} [IsNoetherian X] [IsNo
   let S := Y.presheaf.stalk y
   let M := TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf (f.base y)
   let N := TopCat.Presheaf.stalk (C := Ab.{u})
-    ((Scheme.Modules.pullback f).obj G).val.presheaf y
+    ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf y
   let := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
     (R := X.presheaf) G.val (f.base y)
   let := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-    (R := Y.presheaf) ((Scheme.Modules.pullback f).obj G).val y
+    (R := Y.presheaf) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val y
   let : Algebra R S := (f.stalkMap y).hom.toAlgebra
-  have : G.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+  have : G.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   have : Module.Finite R M := SheafOfModules.finite_stalk X.sheaf G (f.base y)
   have : IsLocalHom (algebraMap R S) := by
     rw [RingHom.algebraMap_toAlgebra]
     infer_instance
-  have : Module.Flat R S := Flat.stalkMap f y
+  have : Module.Flat R S := AlgebraicGeometry.Flat.stalkMap f y
   obtain ⟨E, -⟩ :=
     RingedSpaceModuleAdjunction.exists_modulePullbackStalkLinearEquiv f.toLRSHom.toShHom G y
   have hdepthEq : Module.depth S (IsLocalRing.maximalIdeal S) N =
@@ -149,12 +151,12 @@ public theorem depth_stalk_pullback_eq {X Y : Scheme.{u}} [IsNoetherian X] [IsNo
 
 /-- The pullback of an improvement along a Cohen–Macaulay morphism is a nested improvement along
 the inverse images of the nested pair. -/
-private theorem isNestedImprovement_pullback_of_isImprovement {X Y : Scheme.{u}} [IsNoetherian X]
-    [IsNoetherian Y] {Z : Set X} {F G : X.Modules} (φ : F ⟶ G) (hφ : IsImprovement Z φ)
-    (f : Y ⟶ X) (hfib : ∀ x : X, IsLocallyNoetherian (f.fiber x))
-    (hcm : f.IsCohenMacaulay hfib) :
+private theorem isNestedImprovement_pullback_of_isImprovement {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsNoetherian Y] {Z : Set X} {F G : X.Modules} (φ : F ⟶ G) (hφ : IsImprovement Z φ)
+    (f : Y ⟶ X) (hfib : ∀ x : X, AlgebraicGeometry.IsLocallyNoetherian (f.fiber x))
+    (hcm : (Scheme.Hom.IsCohenMacaulay f hfib)) :
     IsNestedImprovement (f.base ⁻¹' Z) (f.base ⁻¹' NotReachedFromOutside Z F)
-      ((Scheme.Modules.pullback f).map φ) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ) :=
   isNestedImprovement_pullback φ (isNestedImprovement_of_isImprovement hφ) f hfib hcm
 
 /-- **The reaching point descends.** Let `F → F''` be an improvement of `F` along `Z` and let
@@ -166,20 +168,20 @@ Upstairs the pullback is an improvement along the inverse images of the nested p
 `f^*F''` at `y` by one; by `AlgebraicGeometry.depth_stalk_pullback_eq` the depth of the stalk of
 `F''` at `f y` is then at most one, which contradicts the bound of two that the third condition of
 an improvement gives at a point of `Z` not reached from outside `Z`. -/
-public theorem reachedFromOutside_base_of_reachedFromOutside_pullback {X Y : Scheme.{u}}
-    [IsNoetherian X] [IsNoetherian Y] {Z : Set X} {F G : X.Modules} (φ : F ⟶ G)
+public theorem reachedFromOutside_base_of_reachedFromOutside_pullback {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] {Z : Set X} {F G : X.Modules} (φ : F ⟶ G)
     (hφ : IsImprovement Z φ) (f : Y ⟶ X)
-    (hfib : ∀ x : X, IsLocallyNoetherian (f.fiber x)) (hcm : f.IsCohenMacaulay hfib)
+    (hfib : ∀ x : X, AlgebraicGeometry.IsLocallyNoetherian (f.fiber x)) (hcm : (Scheme.Hom.IsCohenMacaulay f hfib))
     (y : Y) (hy : y ∈ f.base ⁻¹' Z)
-    (hr : ReachedFromOutside (f.base ⁻¹' Z) ((Scheme.Modules.pullback f).obj F) y) :
+    (hr : ReachedFromOutside (f.base ⁻¹' Z) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) y) :
     ReachedFromOutside Z F (f.base y) := by
   by_contra hnr
-  have : Flat f := Flat.of_stalkMap f fun z => (hcm z).1
-  have : G.IsCoherent := hφ.1
+  have : AlgebraicGeometry.Flat f := AlgebraicGeometry.Flat.of_stalkMap f fun z => (hcm z).1
+  have : (Root.SheafOfModules.IsCoherent G) := hφ.1
   have hn := isNestedImprovement_pullback_of_isImprovement φ hφ f hfib hcm
-  have : ((Scheme.Modules.pullback f).obj G).IsCoherent := hn.1
+  have : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G)) := hn.1
   have hup := depth_stalk_le_one_of_reachedFromOutside
-    ((Scheme.Modules.pullback f).map φ) hn.2.1 y hr
+    ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ) hn.2.1 y hr
   have hformula := depth_stalk_pullback_eq f G y
   dsimp only at hup hformula
   exact absurd ((hφ.2.2.2 (f.base y) hy hnr).trans (le_self_add.trans (hformula.symm.trans_le hup)))
@@ -197,22 +199,22 @@ to the stalk of `f^*F` and strictly below the maximal ideal then has at most one
 quotient as well, because the fibre is zero-dimensional, so nothing lies strictly between it and
 the maximal ideal: it cuts out an associated point of `f^*F` specializing immediately to `y`, and
 that point lies over the point reaching `f y`, hence outside `f^{-1}(Z)`. -/
-private lemma reachedFromOutside_pullback_of_depth_fibre_eq_zero {X Y : Scheme.{u}}
-    [IsNoetherian X] [IsNoetherian Y] (f : Y ⟶ X) [Flat f]
-    (hfib : ∀ x : X, IsLocallyNoetherian (f.fiber x)) (hcm : f.IsCohenMacaulay hfib)
+private lemma reachedFromOutside_pullback_of_depth_fibre_eq_zero {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (f : Y ⟶ X) [AlgebraicGeometry.Flat f]
+    (hfib : ∀ x : X, AlgebraicGeometry.IsLocallyNoetherian (f.fiber x)) (hcm : (Scheme.Hom.IsCohenMacaulay f hfib))
     {Z : Set X} (F : X.Modules) [F.IsQuasicoherent] (y : Y)
     (hdepth : Module.depth (Y.presheaf.stalk y) (IsLocalRing.maximalIdeal (Y.presheaf.stalk y))
       ((Y.presheaf.stalk y) ⧸ Ideal.map (f.stalkMap y).hom
         (IsLocalRing.maximalIdeal (X.presheaf.stalk (f.base y)))) = 0)
     (hr : ReachedFromOutside Z F (f.base y)) :
-    ReachedFromOutside (f.base ⁻¹' Z) ((Scheme.Modules.pullback f).obj F) y := by
-  have : IsLocallyNoetherian (f.fiber (f.base y)) := hfib (f.base y)
+    ReachedFromOutside (f.base ⁻¹' Z) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) y := by
+  have : AlgebraicGeometry.IsLocallyNoetherian (f.fiber (f.base y)) := hfib (f.base y)
   let : Algebra (X.presheaf.stalk (f.base y)) (Y.presheaf.stalk y) :=
     (f.stalkMap y).hom.toAlgebra
   have : IsLocalHom (algebraMap (X.presheaf.stalk (f.base y)) (Y.presheaf.stalk y)) := by
     rw [RingHom.algebraMap_toAlgebra]
     infer_instance
-  have : Module.Flat (X.presheaf.stalk (f.base y)) (Y.presheaf.stalk y) := Flat.stalkMap f y
+  have : Module.Flat (X.presheaf.stalk (f.base y)) (Y.presheaf.stalk y) := AlgebraicGeometry.Flat.stalkMap f y
   -- the fibre is zero-dimensional
   have hfibdim : ringKrullDim ((Y.presheaf.stalk y) ⧸
       (IsLocalRing.maximalIdeal (X.presheaf.stalk (f.base y))).map
@@ -237,20 +239,20 @@ private lemma reachedFromOutside_pullback_of_depth_fibre_eq_zero {X Y : Scheme.{
       (Ideal.map_le_iff_le_comap.mpr hqp.ge) hqm
       (Stacks.Depth.ringKrullDim_quotient_map_le_one_of_closedFibre_dimension_zero
         (S := Y.presheaf.stalk y) p.asIdeal hpdim hfibdim))
-  have : ((Scheme.Modules.pullback f).obj F).IsQuasicoherent :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F).IsQuasicoherent :=
     @SheafOfModules.modulePullback_isQuasicoherent _ _ f.toLRSHom.toShHom F
       ‹F.IsQuasicoherent›
   obtain ⟨E, -⟩ :=
     RingedSpaceModuleAdjunction.exists_modulePullbackStalkLinearEquiv f.toLRSHom.toShHom F y
   have hassUp := isAssociatedPoint_fromSpecStalk_of_isAssociatedPrimeStacks
-    ((Scheme.Modules.pullback f).obj F) y ⟨q, hq.1⟩
+    ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) y ⟨q, hq.1⟩
     (isAssociatedPrimeStacks_of_injective E.symm.toLinearMap E.symm.injective q hq)
   -- that prime cuts out a point over `x'`
   have hfx : f.base (Y.fromSpecStalk y ⟨q, hq.1⟩) = x' := by
     rw [← hpx, ← show PrimeSpectrum.comap (f.stalkMap y).hom ⟨q, hq.1⟩ = p from
       PrimeSpectrum.ext hqp]
-    exact (congrArg (fun k : Spec (Y.presheaf.stalk y) ⟶ X => k.base ⟨q, hq.1⟩)
-      (Scheme.SpecMap_stalkMap_fromSpecStalk (f := f) (x := y))).symm
+    exact (congrArg (fun k : AlgebraicGeometry.Spec (Y.presheaf.stalk y) ⟶ X => k.base ⟨q, hq.1⟩)
+      (AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk (f := f) (x := y))).symm
   exact ⟨Y.fromSpecStalk y ⟨q, hq.1⟩, by rwa [Set.mem_preimage, hfx], hassUp, himmUp⟩
 
 /-- **The depth bound at a point not reached upstairs.** Let `F → F''` be an improvement of a
@@ -266,23 +268,23 @@ reaching `f y` up to a point reaching `y`, which is excluded by hypothesis. -/
 @[stacks 0DX5 "condition (3) for the pullback along a Cohen-Macaulay morphism: depth at least \
 two at a point of the inverse image of Z which is not itself reached from outside that inverse \
 image"]
-public theorem two_le_depth_stalk_pullback_of_notReachedFromOutside {X Y : Scheme.{u}}
-    [IsNoetherian X] [IsNoetherian Y] {Z : Set X} {F G : X.Modules} [F.IsCoherent] (φ : F ⟶ G)
+public theorem two_le_depth_stalk_pullback_of_notReachedFromOutside {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] {Z : Set X} {F G : X.Modules} [(Root.SheafOfModules.IsCoherent F)] (φ : F ⟶ G)
     (hφ : IsImprovement Z φ) (f : Y ⟶ X)
-    (hfib : ∀ x : X, IsLocallyNoetherian (f.fiber x)) (hcm : f.IsCohenMacaulay hfib)
+    (hfib : ∀ x : X, AlgebraicGeometry.IsLocallyNoetherian (f.fiber x)) (hcm : (Scheme.Hom.IsCohenMacaulay f hfib))
     (y : Y) (hy : y ∈ f.base ⁻¹' Z)
-    (hnr : ¬ ReachedFromOutside (f.base ⁻¹' Z) ((Scheme.Modules.pullback f).obj F) y) :
+    (hnr : ¬ ReachedFromOutside (f.base ⁻¹' Z) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) y) :
     letI : Module (Y.presheaf.stalk y)
         (TopCat.Presheaf.stalk (C := Ab.{u})
-          ((Scheme.Modules.pullback f).obj G).val.presheaf y) :=
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf y) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-        (R := Y.presheaf) ((Scheme.Modules.pullback f).obj G).val y
+        (R := Y.presheaf) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val y
     (2 : ℕ∞) ≤ Module.depth (Y.presheaf.stalk y)
       (IsLocalRing.maximalIdeal (Y.presheaf.stalk y))
       (TopCat.Presheaf.stalk (C := Ab.{u})
-        ((Scheme.Modules.pullback f).obj G).val.presheaf y) := by
-  have : Flat f := Flat.of_stalkMap f fun z => (hcm z).1
-  have : G.IsCoherent := hφ.1
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf y) := by
+  have : AlgebraicGeometry.Flat f := AlgebraicGeometry.Flat.of_stalkMap f fun z => (hcm z).1
+  have : (Root.SheafOfModules.IsCoherent G) := hφ.1
   have hformula := depth_stalk_pullback_eq f G y
   dsimp only at hformula
   rw [hformula]
@@ -317,10 +319,10 @@ outside `Z` for `F`; that is the content of
 @[stacks 0DX5 "the final assertion: the pullback of the map along a Cohen-Macaulay morphism \
 with Noetherian source satisfies conditions (1), (2) and (3) with respect to the inverse image \
 of the closed subscheme"]
-public theorem isImprovement_pullback {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y]
-    {Z : Set X} {F G : X.Modules} [F.IsCoherent] (φ : F ⟶ G) (hφ : IsImprovement Z φ) (f : Y ⟶ X)
-    (hfib : ∀ x : X, IsLocallyNoetherian (f.fiber x)) (hcm : f.IsCohenMacaulay hfib) :
-    IsImprovement (f.base ⁻¹' Z) ((Scheme.Modules.pullback f).map φ) := by
+public theorem isImprovement_pullback {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
+    {Z : Set X} {F G : X.Modules} [(Root.SheafOfModules.IsCoherent F)] (φ : F ⟶ G) (hφ : IsImprovement Z φ) (f : Y ⟶ X)
+    (hfib : ∀ x : X, AlgebraicGeometry.IsLocallyNoetherian (f.fiber x)) (hcm : (Scheme.Hom.IsCohenMacaulay f hfib)) :
+    IsImprovement (f.base ⁻¹' Z) ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ) := by
   have hn := isNestedImprovement_pullback_of_isImprovement φ hφ f hfib hcm
   refine isImprovement_of_isNestedImprovement ⟨hn.1, hn.2.1, ?_, ?_⟩
   · intro y hy hy'
@@ -335,14 +337,14 @@ surjective on the stalk at every point of the inverse image of the closed subset
 from outside that inverse image: the surjectivity half of condition (2) upstairs. -/
 @[stacks 0DX5 "the surjectivity in condition (2) for the pullback along a Cohen-Macaulay \
 morphism"]
-public theorem epi_stalk_pullback_of_isImprovement {X Y : Scheme.{u}} [IsNoetherian X]
-    [IsNoetherian Y] {Z : Set X} {F G : X.Modules} [F.IsCoherent] (φ : F ⟶ G)
+public theorem epi_stalk_pullback_of_isImprovement {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsNoetherian Y] {Z : Set X} {F G : X.Modules} [(Root.SheafOfModules.IsCoherent F)] (φ : F ⟶ G)
     (hφ : IsImprovement Z φ) (f : Y ⟶ X)
-    (hfib : ∀ x : X, IsLocallyNoetherian (f.fiber x)) (hcm : f.IsCohenMacaulay hfib)
+    (hfib : ∀ x : X, AlgebraicGeometry.IsLocallyNoetherian (f.fiber x)) (hcm : (Scheme.Hom.IsCohenMacaulay f hfib))
     (y : Y) (hy : y ∈ f.base ⁻¹' Z)
-    (hr : ReachedFromOutside (f.base ⁻¹' Z) ((Scheme.Modules.pullback f).obj F) y) :
+    (hr : ReachedFromOutside (f.base ⁻¹' Z) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) y) :
     Epi ((TopCat.Presheaf.stalkFunctor Ab.{u} y).map
-      ((Scheme.Modules.pullback f).map φ).mapPresheaf) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ).mapPresheaf) :=
   ((isImprovement_pullback φ hφ f hfib hcm).2.2.1 y hy hr).1
 
 /-- The target of the pullback of an improvement along a Cohen–Macaulay morphism of Noetherian
@@ -350,22 +352,23 @@ schemes has stalk of depth exactly one at every point of the inverse image of th
 which is reached from outside that inverse image: the depth half of condition (2) upstairs. -/
 @[stacks 0DX5 "the depth equality in condition (2) for the pullback along a Cohen-Macaulay \
 morphism: the depth is exactly one, not merely at least one"]
-public theorem depth_stalk_pullback_eq_one_of_isImprovement {X Y : Scheme.{u}} [IsNoetherian X]
-    [IsNoetherian Y] {Z : Set X} {F G : X.Modules} [F.IsCoherent] (φ : F ⟶ G)
+public theorem depth_stalk_pullback_eq_one_of_isImprovement {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsNoetherian Y] {Z : Set X} {F G : X.Modules} [(Root.SheafOfModules.IsCoherent F)] (φ : F ⟶ G)
     (hφ : IsImprovement Z φ) (f : Y ⟶ X)
-    (hfib : ∀ x : X, IsLocallyNoetherian (f.fiber x)) (hcm : f.IsCohenMacaulay hfib)
+    (hfib : ∀ x : X, AlgebraicGeometry.IsLocallyNoetherian (f.fiber x)) (hcm : (Scheme.Hom.IsCohenMacaulay f hfib))
     (y : Y) (hy : y ∈ f.base ⁻¹' Z)
-    (hr : ReachedFromOutside (f.base ⁻¹' Z) ((Scheme.Modules.pullback f).obj F) y) :
+    (hr : ReachedFromOutside (f.base ⁻¹' Z) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) y) :
     letI : Module (Y.presheaf.stalk y)
         (TopCat.Presheaf.stalk (C := Ab.{u})
-          ((Scheme.Modules.pullback f).obj G).val.presheaf y) :=
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf y) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-        (R := Y.presheaf) ((Scheme.Modules.pullback f).obj G).val y
+        (R := Y.presheaf) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val y
     Module.depth (Y.presheaf.stalk y) (IsLocalRing.maximalIdeal (Y.presheaf.stalk y))
       (TopCat.Presheaf.stalk (C := Ab.{u})
-        ((Scheme.Modules.pullback f).obj G).val.presheaf y) = (1 : ℕ∞) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf y) = (1 : ℕ∞) :=
   ((isImprovement_pullback φ hφ f hfib hcm).2.2.1 y hy hr).2
 
 end AlgebraicGeometry
 
 end
+end Stacks

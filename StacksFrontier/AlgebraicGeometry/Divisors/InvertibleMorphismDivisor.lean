@@ -108,17 +108,17 @@ namespace AlgebraicGeometry
 open Stacks.SheafOfModules
 
 variable {X : Scheme.{u}} [IsIntegral X] (L L' : X.Modules)
-  [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
-  [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L']
+  [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
+  [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L']
 
-omit [IsIntegral X] [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
-  [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L'] in
+omit [IsIntegral X] [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
+  [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L'] in
 /-- The twist `L' ⊗ L^∨` of two invertible modules on a scheme is invertible, in the divisor
 machinery's spelling of invertibility. -/
-theorem isInvertible_tensorDualTwist
+theorem _root_.Stacks.AlgebraicGeometry.isInvertible_tensorDualTwist
     [Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     [Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L'] :
-    SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
+    Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
       (Scheme.tensorDualTwist L L') :=
   let : Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
       (dualSheaf X.sheaf.obj X.ringCatSheaf.property L) :=
@@ -133,13 +133,13 @@ theorem isInvertible_tensorDualTwist
 section of `L' ⊗ L^∨` that the morphism corresponds to. For `σ ≠ 0` on an integral scheme this
 is the effective Cartier divisor `D` of the proof of [Stacks, Tag 0B3T] with `𝒪_X(D) ⊗ L ≅ L'`,
 named rather than left existentially quantified so that a statement can constrain it. -/
-def morphismZeroScheme (σ : L ⟶ L') : X.IdealSheafData :=
+def _root_.Stacks.AlgebraicGeometry.morphismZeroScheme (σ : L ⟶ L') : X.IdealSheafData :=
   letI : Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L :=
     Stacks.InvertibleBridge.stacksIsInvertible_of_algebraicGeometryIsInvertible
   letI : Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L' :=
     Stacks.InvertibleBridge.stacksIsInvertible_of_algebraicGeometryIsInvertible
-  letI := isInvertible_tensorDualTwist L L'
-  zeroScheme X (Scheme.tensorDualTwist L L')
+  letI := Stacks.AlgebraicGeometry.isInvertible_tensorDualTwist L L'
+  Stacks.AlgebraicGeometry.zeroScheme X (Scheme.tensorDualTwist L L')
     ((Scheme.homTensorDualSectionEquiv L L') σ)
 
 /-- **The divisor of a nonzero morphism of invertible modules on an integral scheme is an
@@ -147,13 +147,13 @@ effective Cartier divisor with `𝒪_X(Z(σ)) ⊗ L ≅ L'`.** The corresponding
 `L' ⊗ L^∨` is nonzero because the comparison is additive and injective, hence regular because
 `X` is integral, so [Stacks, Tag 01X0] applies and cancelling the dual factor gives the
 twist. -/
-theorem isEffectiveCartierDivisor_morphismZeroScheme_and_nonempty_tensorIso
+theorem _root_.Stacks.AlgebraicGeometry.isEffectiveCartierDivisor_morphismZeroScheme_and_nonempty_tensorIso
     {σ : L ⟶ L'} (hσ : σ ≠ 0) :
-    Stacks.Divisors.IsEffectiveCartierDivisor (morphismZeroScheme L L' σ) ∧
+    Stacks.Divisors.IsEffectiveCartierDivisor (Stacks.AlgebraicGeometry.morphismZeroScheme L L' σ) ∧
       Nonempty ((((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨X.sheaf.obj, Presheaf.isSheaf_of_isSheaf_comp _ (X.sheaf.obj)
           (forget₂ CommRingCat RingCat) (X.ringCatSheaf.property)⟩).obj
-            ((Stacks.Divisors.invertibleSheaf' (morphismZeroScheme L L' σ)))).obj (L)) ≅ L') := by
+            ((Stacks.Divisors.invertibleSheaf' (Stacks.AlgebraicGeometry.morphismZeroScheme L L' σ)))).obj (L)) ≅ L') := by
   let : Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L :=
     Stacks.InvertibleBridge.stacksIsInvertible_of_algebraicGeometryIsInvertible
   let : Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L' :=
@@ -165,7 +165,7 @@ theorem isEffectiveCartierDivisor_morphismZeroScheme_and_nonempty_tensorIso
       (Scheme.tensorDualTwist L L') :=
     tensorProduct_isInvertible X.sheaf.obj X.ringCatSheaf.property L'
       (dualSheaf X.sheaf.obj X.ringCatSheaf.property L)
-  let := isInvertible_tensorDualTwist L L'
+  let := Stacks.AlgebraicGeometry.isInvertible_tensorDualTwist L L'
   set s : (Scheme.tensorDualTwist L L').sections :=
     sectionsOfTop (Scheme.tensorDualTwist L L')
       ((Scheme.homTensorDualSectionEquiv L L') σ) with hsdef
@@ -174,36 +174,36 @@ theorem isEffectiveCartierDivisor_morphismZeroScheme_and_nonempty_tensorIso
   have hne : s.eval (op ⊤) ≠ 0 := by
     rw [hs]
     exact fun h => hσ ((Scheme.homTensorDualSectionEquiv L L' (X := X)).map_eq_zero_iff.mp h)
-  have hreg : IsRegularSection X.sheaf.obj X.ringCatSheaf.property s :=
-    isRegularSection_of_eval_top_ne_zero _ s hne
+  have hreg : Stacks.AlgebraicGeometry.IsRegularSection X.sheaf.obj X.ringCatSheaf.property s :=
+    Stacks.AlgebraicGeometry.isRegularSection_of_eval_top_ne_zero _ s hne
   have hD : Stacks.Divisors.IsEffectiveCartierDivisor
-      (zeroScheme X (Scheme.tensorDualTwist L L') (s.eval (op ⊤))) :=
-    (isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection X _ s).mpr hreg
+      (Stacks.AlgebraicGeometry.zeroScheme X (Scheme.tensorDualTwist L L') (s.eval (op ⊤))) :=
+    (Stacks.AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection X _ s).mpr hreg
   have hiso : Nonempty ((((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.sheaf.obj, Presheaf.isSheaf_of_isSheaf_comp _ (X.sheaf.obj)
         (forget₂ CommRingCat RingCat) (X.ringCatSheaf.property)⟩).obj
           ((Stacks.Divisors.invertibleSheaf'
-            (zeroScheme X (Scheme.tensorDualTwist L L') (s.eval (op ⊤)))))).obj (L)) ≅ L') :=
+            (Stacks.AlgebraicGeometry.zeroScheme X (Scheme.tensorDualTwist L L') (s.eval (op ⊤)))))).obj (L)) ≅ L') :=
     ⟨Invertible.tensorProductIso X.sheaf.obj X.ringCatSheaf.property
-        (invertibleSheafIsoZeroSchemeOfIsRegularSection _ s hreg).symm (Iso.refl L) ≪≫
+        (Stacks.AlgebraicGeometry.invertibleSheafIsoZeroSchemeOfIsRegularSection _ s hreg).symm (Iso.refl L) ≪≫
       tensorDualTwistCancel X.sheaf.obj X.ringCatSheaf.property L L'⟩
   rw [hs] at hD hiso
   exact ⟨hD, hiso⟩
 
 /-- **The divisor of a nonzero morphism of invertible modules is an effective Cartier
 divisor.** -/
-theorem isEffectiveCartierDivisor_morphismZeroScheme {σ : L ⟶ L'} (hσ : σ ≠ 0) :
-    Stacks.Divisors.IsEffectiveCartierDivisor (morphismZeroScheme L L' σ) :=
-  (isEffectiveCartierDivisor_morphismZeroScheme_and_nonempty_tensorIso L L' hσ).1
+theorem _root_.Stacks.AlgebraicGeometry.isEffectiveCartierDivisor_morphismZeroScheme {σ : L ⟶ L'} (hσ : σ ≠ 0) :
+    Stacks.Divisors.IsEffectiveCartierDivisor (Stacks.AlgebraicGeometry.morphismZeroScheme L L' σ) :=
+  (Stacks.AlgebraicGeometry.isEffectiveCartierDivisor_morphismZeroScheme_and_nonempty_tensorIso L L' hσ).1
 
 /-- **A nonzero morphism of invertible modules on an integral scheme is the twist by its own
 divisor**: `𝒪_X(Z(σ)) ⊗ L ≅ L'`. -/
-theorem nonempty_tensorIso_morphismZeroScheme {σ : L ⟶ L'} (hσ : σ ≠ 0) :
+theorem _root_.Stacks.AlgebraicGeometry.nonempty_tensorIso_morphismZeroScheme {σ : L ⟶ L'} (hσ : σ ≠ 0) :
     Nonempty ((((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.sheaf.obj, Presheaf.isSheaf_of_isSheaf_comp _ (X.sheaf.obj)
         (forget₂ CommRingCat RingCat) (X.ringCatSheaf.property)⟩).obj
-          ((Stacks.Divisors.invertibleSheaf' (morphismZeroScheme L L' σ)))).obj (L)) ≅ L') :=
-  (isEffectiveCartierDivisor_morphismZeroScheme_and_nonempty_tensorIso L L' hσ).2
+          ((Stacks.Divisors.invertibleSheaf' (Stacks.AlgebraicGeometry.morphismZeroScheme L L' σ)))).obj (L)) ≅ L') :=
+  (Stacks.AlgebraicGeometry.isEffectiveCartierDivisor_morphismZeroScheme_and_nonempty_tensorIso L L' hσ).2
 
 /-- **A nonzero morphism of invertible modules on an integral scheme is a twist by an effective
 Cartier divisor.** The morphism is a global section of `L' ⊗ L^∨`, nonzero because the
@@ -213,14 +213,14 @@ cancelling the dual factor gives `𝒪_X(D) ⊗ L ≅ L'`.
 
 This is the divisor-producing step of the proof of [Stacks, Tag 0B3T]; which divisor it is, the
 tag's `k D`, is not determined here. The divisor itself is `morphismZeroScheme L L' σ`. -/
-theorem exists_isEffectiveCartierDivisor_tensorIso_of_ne_zero {σ : L ⟶ L'} (hσ : σ ≠ 0) :
+theorem _root_.Stacks.AlgebraicGeometry.exists_isEffectiveCartierDivisor_tensorIso_of_ne_zero {σ : L ⟶ L'} (hσ : σ ≠ 0) :
     ∃ D : X.IdealSheafData, Stacks.Divisors.IsEffectiveCartierDivisor D ∧
       Nonempty ((((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨X.sheaf.obj, Presheaf.isSheaf_of_isSheaf_comp _ (X.sheaf.obj)
           (forget₂ CommRingCat RingCat) (X.ringCatSheaf.property)⟩).obj
             ((Stacks.Divisors.invertibleSheaf' D))).obj (L)) ≅ L') :=
-  ⟨morphismZeroScheme L L' σ, isEffectiveCartierDivisor_morphismZeroScheme L L' hσ,
-    nonempty_tensorIso_morphismZeroScheme L L' hσ⟩
+  ⟨Stacks.AlgebraicGeometry.morphismZeroScheme L L' σ, Stacks.AlgebraicGeometry.isEffectiveCartierDivisor_morphismZeroScheme L L' hσ,
+    Stacks.AlgebraicGeometry.nonempty_tensorIso_morphismZeroScheme L L' hσ⟩
 
 end AlgebraicGeometry
 

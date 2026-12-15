@@ -21,15 +21,17 @@ In both cases the two canonical maps agree up to isomorphisms on either side, so
 invertible exactly when the other is.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 open scoped CategoryTheory.Prod
 
 section Bifunctor
 
-variable {C : Type*} {D : Type*} [Category C] [Category D]
+variable {C : Type*} {D : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D]
   {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R)
   {A A' : C × C ⥤ C} {B B' : D × D ⥤ D} (eA : A ≅ A') (eB : B ≅ B')
   (α : A ⋙ L ⟶ L.prod L ⋙ B) (α' : A' ⋙ L ⟶ L.prod L ⋙ B')
@@ -44,28 +46,28 @@ theorem adjunctionTensorMap_of_bifunctorIso
       eA.inv.app (R.obj G, H) ≫ adjunctionTensorMap adj A B α G H ≫
         R.map (eB.hom.app (G, L.obj H)) := by
   apply (adj.homEquiv _ _).symm.injective
-  rw [Adjunction.homEquiv_counit, Adjunction.homEquiv_counit, map_adjunctionTensorMap_comp_counit,
-    L.map_comp, L.map_comp, Category.assoc, Category.assoc, adj.counit_naturality,
+  rw [CategoryTheory.Adjunction.homEquiv_counit, CategoryTheory.Adjunction.homEquiv_counit, map_adjunctionTensorMap_comp_counit,
+    L.map_comp, L.map_comp, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, adj.counit_naturality,
     map_adjunctionTensorMap_comp_counit_assoc, h]
   have n := eB.hom.naturality (adj.counit.app G ×ₘ 𝟙 (L.obj H))
-  simp only [Functor.id_obj, Functor.comp_obj] at n
-  simp only [Category.assoc]
+  simp only [CategoryTheory.Functor.id_obj, CategoryTheory.Functor.comp_obj] at n
+  simp only [CategoryTheory.Category.assoc]
   rw [n]
 
 /-- Invertibility of the canonical map does not depend on the bifunctors up to isomorphism. -/
 theorem isIso_adjunctionTensorMap_iff_of_bifunctorIso
     (h : ∀ P : C × C, α'.app P = L.map (eA.inv.app P) ≫ α.app P ≫
       eB.hom.app (L.obj P.1, L.obj P.2)) (G : D) (H : C) :
-    IsIso (adjunctionTensorMap adj A' B' α' G H) ↔ IsIso (adjunctionTensorMap adj A B α G H) := by
-  rw [adjunctionTensorMap_of_bifunctorIso adj eA eB α α' h, isIso_comp_left_iff,
-    isIso_comp_right_iff]
+    CategoryTheory.IsIso (adjunctionTensorMap adj A' B' α' G H) ↔ CategoryTheory.IsIso (adjunctionTensorMap adj A B α G H) := by
+  rw [adjunctionTensorMap_of_bifunctorIso adj eA eB α α' h, CategoryTheory.isIso_comp_left_iff,
+    CategoryTheory.isIso_comp_right_iff]
 
 end Bifunctor
 
 section CounitComm
 
-variable {C : Type*} {D : Type*} {C' : Type*} {D' : Type*} [Category C] [Category D]
-  [Category C'] [Category D'] {iC : C ⥤ C'} {iD : D ⥤ D'}
+variable {C : Type*} {D : Type*} {C' : Type*} {D' : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D]
+  [CategoryTheory.Category C'] [CategoryTheory.Category D'] {iC : C ⥤ C'} {iD : D ⥤ D'}
   {L : C ⥤ D} {R : D ⥤ C} (a : L ⊣ R) {L' : C' ⥤ D'} {R' : D' ⥤ C'} (adj : L' ⊣ R')
   (c : iC ⋙ L' ≅ L ⋙ iD) (d : iD ⋙ R' ≅ R ⋙ iC)
   {A : C × C ⥤ C} {B : D × D ⥤ D} {A' : C' × C' ⥤ C'} {B' : D' × D' ⥤ D'}
@@ -89,31 +91,31 @@ theorem map_adjunctionTensorMap_of_counit_comm
         adjunctionTensorMap adj A' B' α' (iD.obj G) (iC.obj H) ≫
           R'.map (B'.map (𝟙 (iD.obj G) ×ₘ c.hom.app H) ≫ eB.hom.app (G, L.obj H)) ≫
             d.hom.app (B.obj (G, L.obj H)) := by
-  rw [← cancel_mono (d.inv.app (B.obj (G, L.obj H)))]
+  rw [← CategoryTheory.cancel_mono (d.inv.app (B.obj (G, L.obj H)))]
   apply (adj.homEquiv _ _).symm.injective
-  simp only [Category.assoc, Iso.hom_inv_id_app, Category.comp_id, Adjunction.homEquiv_counit,
-    Functor.map_comp, Functor.comp_obj]
+  simp only [CategoryTheory.Category.assoc, CategoryTheory.Iso.hom_inv_id_app, CategoryTheory.Category.comp_id, CategoryTheory.Adjunction.homEquiv_counit,
+    CategoryTheory.Functor.map_comp, CategoryTheory.Functor.comp_obj]
   -- left-hand side
   have l1 := hc (B.obj (G, L.obj H))
   have l2 := c.hom.naturality (adjunctionTensorMap a A B α G H)
-  simp only [Functor.comp_obj, Functor.comp_map] at l1 l2
+  simp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.comp_map] at l1 l2
   rw [← l1, reassoc_of% l2, ← iD.map_comp, map_adjunctionTensorMap_comp_counit, iD.map_comp,
     reassoc_of% (hα (R.obj G) H)]
   -- right-hand side
   rw [adj.counit_naturality, adj.counit_naturality_assoc, map_adjunctionTensorMap_comp_counit_assoc]
   have r1 := α'.naturality (d.inv.app G ×ₘ 𝟙 (iC.obj H))
-  simp only [Functor.comp_obj, Functor.comp_map, Functor.prod_obj, Functor.prod_map,
+  simp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.comp_map, CategoryTheory.Functor.prod_obj, CategoryTheory.Functor.prod_map,
     CategoryTheory.Functor.map_id] at r1
   rw [reassoc_of% r1]
   refine congrArg (L'.map (eA.inv.app (R.obj G, H)) ≫ α'.app (iC.obj (R.obj G), iC.obj H) ≫ ·) ?_
   have r2 := hc G
   have r3 := eB.hom.naturality (a.counit.app G ×ₘ 𝟙 (L.obj H))
-  simp only [Functor.comp_obj, Functor.comp_map, Functor.prod_obj, Functor.prod_map,
-    CategoryTheory.Functor.map_id, Functor.id_obj] at r2 r3
+  simp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.comp_map, CategoryTheory.Functor.prod_obj, CategoryTheory.Functor.prod_map,
+    CategoryTheory.Functor.map_id, CategoryTheory.Functor.id_obj] at r2 r3
   rw [← r3, ← B'.map_comp_assoc, ← B'.map_comp_assoc, ← B'.map_comp_assoc]
   refine congrArg (fun t => B'.map t ≫ eB.hom.app (G, L.obj H)) ?_
   apply Prod.ext
-  · simp only [prod_comp, Category.assoc]
+  · simp only [CategoryTheory.prod_comp, CategoryTheory.Category.assoc]
     rw [r2]
     simp
   · simp
@@ -127,17 +129,18 @@ theorem isIso_map_adjunctionTensorMap_iff_of_counit_comm
       L'.map (eA.inv.app (P, Q)) ≫ α'.app (iC.obj P, iC.obj Q) ≫
         B'.map (c.hom.app P ×ₘ c.hom.app Q) ≫ eB.hom.app (L.obj P, L.obj Q))
     (G : D) (H : C) :
-    IsIso (iC.map (adjunctionTensorMap a A B α G H)) ↔
-      IsIso (adjunctionTensorMap adj A' B' α' (iD.obj G) (iC.obj H)) := by
-  have : IsIso (d.inv.app G ×ₘ 𝟙 (iC.obj H)) :=
-    (isIso_prod_iff _ _).2 ⟨inferInstance, inferInstance⟩
-  have : IsIso (𝟙 (iD.obj G) ×ₘ c.hom.app H) :=
-    (isIso_prod_iff _ _).2 ⟨inferInstance, inferInstance⟩
-  rw [map_adjunctionTensorMap_of_counit_comm a adj c d eA eB α α' hc hα, isIso_comp_left_iff,
-    isIso_comp_left_iff, ← Category.assoc, isIso_comp_right_iff, isIso_comp_right_iff]
+    CategoryTheory.IsIso (iC.map (adjunctionTensorMap a A B α G H)) ↔
+      CategoryTheory.IsIso (adjunctionTensorMap adj A' B' α' (iD.obj G) (iC.obj H)) := by
+  have : CategoryTheory.IsIso (d.inv.app G ×ₘ 𝟙 (iC.obj H)) :=
+    (CategoryTheory.isIso_prod_iff _ _).2 ⟨inferInstance, inferInstance⟩
+  have : CategoryTheory.IsIso (𝟙 (iD.obj G) ×ₘ c.hom.app H) :=
+    (CategoryTheory.isIso_prod_iff _ _).2 ⟨inferInstance, inferInstance⟩
+  rw [map_adjunctionTensorMap_of_counit_comm a adj c d eA eB α α' hc hα, CategoryTheory.isIso_comp_left_iff,
+    CategoryTheory.isIso_comp_left_iff, ← CategoryTheory.Category.assoc, CategoryTheory.isIso_comp_right_iff, CategoryTheory.isIso_comp_right_iff]
 
 end CounitComm
 
 end CategoryTheory
 
 end
+end Stacks

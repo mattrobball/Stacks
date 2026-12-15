@@ -21,21 +21,23 @@ with the derived tensor product: `ρ(K ⊗^L L) ≅ ρ K ⊗^L ρ L`.
   `(K, L)`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.relocalizeModulesEquivalence_functor_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
   (g : B.obj hT ⟶ B.obj hS) (X : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u)
   (hX : IsAlgebraicSpace B T hT X)
 
@@ -147,3 +149,4 @@ def relocalizeDerivedTensorObjIso (K L : DerivedCategory (Modules.{u, u} B T hT 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

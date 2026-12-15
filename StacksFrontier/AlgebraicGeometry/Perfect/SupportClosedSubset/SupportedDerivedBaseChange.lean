@@ -92,7 +92,7 @@ invertibility at `A`.  No full faithfulness of `L` is needed.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Perfect.ExtendedAlternatingCech

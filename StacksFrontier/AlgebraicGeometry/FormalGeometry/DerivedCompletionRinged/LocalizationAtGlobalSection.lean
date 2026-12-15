@@ -50,9 +50,10 @@ derived-Hom statements are stated at `RingedSite.{u, u, u}`.
 * [Stacks Project, Tag 0996](https://stacks.math.columbia.edu/tag/0996)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -63,20 +64,20 @@ section Away
 variable {X : RingedSite.{u, v, w}}
 
 /-- The value over an object `U` of a global section of the structure sheaf. -/
-abbrev globalSectionVal (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
+abbrev globalSectionVal (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
     (U : X.Cᵒᵖ) : X.O.obj.obj U :=
-  (Presheaf.globalSectionsEquivSections _ h).val U
+  (CategoryTheory.Presheaf.globalSectionsEquivSections _ h).val U
 
 /-- Restriction carries the value of a global section to its value. -/
 theorem globalSectionVal_map
-    (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w})) {U V : X.Cᵒᵖ} (g : U ⟶ V) :
+    (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w})) {U V : X.Cᵒᵖ} (g : U ⟶ V) :
     (X.O.obj.map g).hom (globalSectionVal h U) = globalSectionVal h V :=
-  (Presheaf.globalSectionsEquivSections _ h).property g
+  (CategoryTheory.Presheaf.globalSectionsEquivSections _ h).property g
 
 /-- The powers of a global section of the structure sheaf, as a restriction-stable family of
 multiplicative subsets. -/
 def awayMultiplicativeSubpresheaf
-    (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w})) :
+    (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w})) :
     MultiplicativeSubpresheaf X where
   obj U := Submonoid.powers (globalSectionVal h U)
   map {U V} g := by
@@ -86,12 +87,12 @@ def awayMultiplicativeSubpresheaf
     rw [map_pow, globalSectionVal_map h g]
 
 /-- The presheaf `U ↦ 𝒪(U)[1/f|_U]` of sectionwise localizations away from a global section. -/
-abbrev awayPresheaf (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w})) :
+abbrev awayPresheaf (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w})) :
     X.Cᵒᵖ ⥤ CommRingCat.{w} :=
   (awayMultiplicativeSubpresheaf h).localizationPresheaf
 
 /-- The canonical map from the structure sheaf into the presheaf of sectionwise localizations. -/
-abbrev toAwayPresheaf (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w})) :
+abbrev toAwayPresheaf (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w})) :
     X.O.obj ⟶ awayPresheaf h :=
   (awayMultiplicativeSubpresheaf h).toLocalizationPresheaf
 
@@ -99,7 +100,7 @@ abbrev toAwayPresheaf (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingC
 sheaf away from the value there of the global section, for the `Algebra` structure induced by
 the canonical map. -/
 theorem isLocalizationAway_awayPresheaf
-    (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w})) (U : X.Cᵒᵖ) :
+    (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w})) (U : X.Cᵒᵖ) :
     @IsLocalization.Away (X.O.obj.obj U) _ (globalSectionVal h U) (awayPresheaf h |>.obj U) _
       (((toAwayPresheaf h).app U).hom.toAlgebra) := by
   have heq : (((toAwayPresheaf h).app U).hom.toAlgebra) =
@@ -113,24 +114,24 @@ variable [HasWeakSheafify X.J CommRingCat.{w}]
 
 /-- The sheaf `𝒪_f` of rings obtained by inverting a global section `f` of the structure
 sheaf. -/
-abbrev awaySheaf (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w})) :
+abbrev awaySheaf (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w})) :
     Sheaf X.J CommRingCat.{w} :=
   (presheafToSheaf X.J CommRingCat.{w}).obj (awayPresheaf h)
 
 /-- The canonical map `𝒪 ⟶ 𝒪_f`. -/
-abbrev toAwaySheaf (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w})) :
+abbrev toAwaySheaf (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w})) :
     X.O ⟶ awaySheaf h :=
   (awayMultiplicativeSubpresheaf h).toLocalizationSheaf
 
 /-- The canonical map `𝒪 ⟶ 𝒪_f` factors as the sectionwise localization followed by
 sheafification. -/
-theorem toAwaySheaf_hom (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w})) :
+theorem toAwaySheaf_hom (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w})) :
     (toAwaySheaf h).hom = toAwayPresheaf h ≫ toSheafify X.J (awayPresheaf h) := by
   change toSheafify X.J X.O.obj ≫ sheafifyMap X.J (toAwayPresheaf h) = _
   exact (toSheafify_naturality _ _).symm
 
 /-- Every power of a global section becomes invertible in `𝒪_f`. -/
-theorem isUnit_toAwaySheaf (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
+theorem isUnit_toAwaySheaf (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
     (U : X.Cᵒᵖ) (n : ℕ) :
     IsUnit (((toAwaySheaf h).hom.app U).hom (globalSectionVal h U ^ n)) :=
   (awayMultiplicativeSubpresheaf h).isUnit_toLocalizationSheaf U ⟨_, n, rfl⟩
@@ -138,7 +139,7 @@ theorem isUnit_toAwaySheaf (h : Presheaf.globalSections (X.O.obj ⋙ forget Comm
 /-- The universal property of `𝒪_f`: a map of sheaves of rings out of `𝒪` inverting every power
 of the global section factors uniquely through `𝒪_f`. -/
 theorem existsUnique_lift_toAwaySheaf
-    (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
+    (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
     (A : Sheaf X.J CommRingCat.{w}) (g : X.O ⟶ A)
     (hg : ∀ (U : X.Cᵒᵖ) (n : ℕ),
       IsUnit ((g.hom.app U).hom (globalSectionVal h U ^ n))) :
@@ -151,14 +152,14 @@ variable [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.WEqualsLocallyBijective CommRingCat.{w}]
 
 /-- Inverting a global section of the structure sheaf is an epimorphism of sheaves of rings. -/
-theorem epi_toAwaySheaf (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w})) :
+theorem epi_toAwaySheaf (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w})) :
     Epi (toAwaySheaf h) :=
   SheafOfModules.localizationMap_epi X.O h (awayPresheaf h) (toAwayPresheaf h)
     (isLocalizationAway_awayPresheaf h) (awaySheaf h) (toSheafify X.J (awayPresheaf h))
     (toAwaySheaf h) (toAwaySheaf_hom h)
 
 /-- Inverting a global section of the structure sheaf is flat. -/
-theorem isFlatMap_toAwaySheaf (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w})) :
+theorem isFlatMap_toAwaySheaf (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w})) :
     SheafOfModules.IsFlatMap (toAwaySheaf h) :=
   SheafOfModules.localizationMap_isFlat X.O h (awayPresheaf h) (toAwayPresheaf h)
     (isLocalizationAway_awayPresheaf h) (awaySheaf h) (toSheafify X.J (awayPresheaf h))
@@ -179,7 +180,7 @@ restrictions of `L` and `I` is, as a complex of sheaves of `𝒪`-modules, the r
 internal Hom complex over `𝒪_f` of `L` and `I`. -/
 @[stacks 0996 "part (1)"]
 def derivedSheafHom_awayRestrictScalarsIso (X : RingedSite.{u, u, u})
-    (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+    (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     (L I : CochainComplex (SheafOfModules.{u}
       ((sheafCompose X.J (forget₂ CommRingCat RingCat)).obj (awaySheaf h))) ℤ)
     [I.IsKInjective] :
@@ -199,7 +200,7 @@ def derivedSheafHom_awayRestrictScalarsIso (X : RingedSite.{u, u, u})
 internal Hom complexes that leaves every local module homomorphism unchanged. -/
 @[stacks 0996 "part (1)"]
 theorem derivedSheafHom_awayRestrictScalarsIso_canonical (X : RingedSite.{u, u, u})
-    (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+    (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     (L I : CochainComplex (SheafOfModules.{u}
       ((sheafCompose X.J (forget₂ CommRingCat RingCat)).obj (awaySheaf h))) ℤ)
     [I.IsKInjective] :
@@ -230,7 +231,7 @@ on the source of a local Hom and acting by it on the target give the same sectio
 internal Hom complex. -/
 @[stacks 0996 "part (1)"]
 theorem sheafHomComplex_awayLocalizedAction_agree (X : RingedSite.{u, u, u})
-    (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+    (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     (L I : CochainComplex (SheafOfModules.{u}
       ((sheafCompose X.J (forget₂ CommRingCat RingCat)).obj (awaySheaf h))) ℤ) :
     let _Xh : RingedSite.{u, u, u} := { C := X.C, J := X.J, O := awaySheaf h }
@@ -264,3 +265,4 @@ end DerivedHom
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

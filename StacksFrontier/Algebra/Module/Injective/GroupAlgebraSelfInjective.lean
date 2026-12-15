@@ -34,54 +34,56 @@ module). For `A = ℤ/ℓⁿ` this is the self-injectivity of `(ℤ/ℓⁿ)[H]` 
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 open scoped BigOperators
 
 namespace MonoidAlgebra
+open scoped _root_.MonoidAlgebra
 
 variable {A : Type u} [CommRing A] {H : Type v}
 
 /-- An element of a finite group algebra is the sum of its coefficients. -/
 theorem sum_single_coeff [Fintype H] (x : MonoidAlgebra A H) :
-    ∑ h : H, single h (x.coeff h) = x := by
+    ∑ h : H, _root_.MonoidAlgebra.single h (x.coeff h) = x := by
   classical
   ext g
   simp [MonoidAlgebra.coeff_sum, MonoidAlgebra.coeff_single]
 
 /-- The coefficient of `h` is the coefficient of `1` in `h⁻¹ x`. -/
 theorem coeff_one_single_inv_mul [Group H] (x : MonoidAlgebra A H) (h : H) :
-    (single h⁻¹ (1 : A) * x).coeff 1 = x.coeff h := by
-  rw [coeff_single_mul_apply, one_mul, inv_inv, mul_one]
+    (_root_.MonoidAlgebra.single h⁻¹ (1 : A) * x).coeff 1 = x.coeff h := by
+  rw [_root_.MonoidAlgebra.coeff_single_mul_apply, one_mul, inv_inv, mul_one]
 
 /-- The `A[H]`-linear map `r ↦ ∑_h g(h⁻¹ r) h` attached to an `A`-linear form `g` on `A[H]`. -/
 noncomputable def frobeniusLift [Group H] [Fintype H] (g : MonoidAlgebra A H →ₗ[A] A) :
     MonoidAlgebra A H →ₗ[MonoidAlgebra A H] MonoidAlgebra A H where
-  toFun r := ∑ h : H, single h (g (single h⁻¹ (1 : A) * r))
+  toFun r := ∑ h : H, _root_.MonoidAlgebra.single h (g (_root_.MonoidAlgebra.single h⁻¹ (1 : A) * r))
   map_add' r s := by
-    simp only [mul_add, map_add, single_add, Finset.sum_add_distrib]
+    simp only [mul_add, map_add, _root_.MonoidAlgebra.single_add, Finset.sum_add_distrib]
   map_smul' s r := by
-    change ∑ h : H, single h (g (single h⁻¹ (1 : A) * (s * r))) =
-      s * ∑ h : H, single h (g (single h⁻¹ (1 : A) * r))
+    change ∑ h : H, _root_.MonoidAlgebra.single h (g (_root_.MonoidAlgebra.single h⁻¹ (1 : A) * (s * r))) =
+      s * ∑ h : H, _root_.MonoidAlgebra.single h (g (_root_.MonoidAlgebra.single h⁻¹ (1 : A) * r))
     induction s using MonoidAlgebra.induction_on with
     | of x =>
-      calc ∑ h : H, single h (g (single h⁻¹ (1 : A) * (of A H x * r)))
-          = ∑ h : H, single (x * h) (g (single (x * h)⁻¹ (1 : A) * (of A H x * r))) :=
+      calc ∑ h : H, _root_.MonoidAlgebra.single h (g (_root_.MonoidAlgebra.single h⁻¹ (1 : A) * (_root_.MonoidAlgebra.of A H x * r)))
+          = ∑ h : H, _root_.MonoidAlgebra.single (x * h) (g (_root_.MonoidAlgebra.single (x * h)⁻¹ (1 : A) * (_root_.MonoidAlgebra.of A H x * r))) :=
             (Fintype.sum_equiv (Equiv.mulLeft x) _ _ fun h => rfl).symm
-        _ = ∑ h : H, of A H x * single h (g (single h⁻¹ (1 : A) * r)) := by
+        _ = ∑ h : H, _root_.MonoidAlgebra.of A H x * _root_.MonoidAlgebra.single h (g (_root_.MonoidAlgebra.single h⁻¹ (1 : A) * r)) := by
             refine Finset.sum_congr rfl fun h _ => ?_
-            rw [MonoidAlgebra.of_apply, single_mul_single, one_mul, ← mul_assoc, single_mul_single,
+            rw [MonoidAlgebra.of_apply, _root_.MonoidAlgebra.single_mul_single, one_mul, ← mul_assoc, _root_.MonoidAlgebra.single_mul_single,
               mul_one, mul_inv_rev, inv_mul_cancel_right]
-        _ = of A H x * ∑ h : H, single h (g (single h⁻¹ (1 : A) * r)) := (Finset.mul_sum ..).symm
+        _ = _root_.MonoidAlgebra.of A H x * ∑ h : H, _root_.MonoidAlgebra.single h (g (_root_.MonoidAlgebra.single h⁻¹ (1 : A) * r)) := (Finset.mul_sum ..).symm
     | add s t hs ht =>
-      simp only [add_mul, mul_add, map_add, single_add, Finset.sum_add_distrib, hs, ht]
+      simp only [add_mul, mul_add, map_add, _root_.MonoidAlgebra.single_add, Finset.sum_add_distrib, hs, ht]
     | smul a s hs =>
-      simp only [smul_mul_assoc, mul_smul_comm, map_smul, ← smul_single, ← Finset.smul_sum, hs]
+      simp only [smul_mul_assoc, mul_smul_comm, map_smul, ← _root_.MonoidAlgebra.smul_single, ← Finset.smul_sum, hs]
 
 /-- The value of `frobeniusLift g` at `r` is `∑_h g(h⁻¹ r) h`. -/
 theorem frobeniusLift_apply [Group H] [Fintype H] (g : MonoidAlgebra A H →ₗ[A] A)
     (r : MonoidAlgebra A H) :
-    frobeniusLift g r = ∑ h : H, single h (g (single h⁻¹ (1 : A) * r)) := rfl
+    frobeniusLift g r = ∑ h : H, _root_.MonoidAlgebra.single h (g (_root_.MonoidAlgebra.single h⁻¹ (1 : A) * r)) := rfl
 
 /-- **Baer's criterion for a group algebra over a self-injective ring.** -/
 theorem baer_self [Group H] [Finite H] (hA : Module.Baer A A) :
@@ -98,14 +100,14 @@ theorem baer_self [Group H] [Finite H] (hA : Module.Baer A A) :
   rw [frobeniusLift_apply]
   conv_rhs => rw [← sum_single_coeff (f ⟨x, hx⟩)]
   refine Finset.sum_congr rfl fun h _ => ?_
-  have hmem : single h⁻¹ (1 : A) * x ∈ I := I.smul_mem _ hx
+  have hmem : _root_.MonoidAlgebra.single h⁻¹ (1 : A) * x ∈ I := I.smul_mem _ hx
   have := LinearMap.congr_fun hg ⟨_, hmem⟩
   simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_restrictScalars,
     Submodule.coe_subtype] at this
   congr 1
-  change g (single h⁻¹ (1 : A) * x) = (f ⟨x, hx⟩).coeff h
+  change g (_root_.MonoidAlgebra.single h⁻¹ (1 : A) * x) = (f ⟨x, hx⟩).coeff h
   rw [this]
-  change (f (single h⁻¹ (1 : A) • ⟨x, hx⟩)).coeff 1 = _
+  change (f (_root_.MonoidAlgebra.single h⁻¹ (1 : A) • ⟨x, hx⟩)).coeff 1 = _
   rw [f.map_smul, smul_eq_mul, coeff_one_single_inv_mul]
 
 /-- **A group algebra over a self-injective ring is self-injective.** -/
@@ -116,6 +118,7 @@ theorem injective_self [Group H] [Finite H] (hA : Module.Baer A A) :
 end MonoidAlgebra
 
 namespace Module
+open scoped _root_.Module
 
 /-- **Over a self-injective ring, finite projective modules are injective**: such a module is a
 retract of a finite free module, which is a finite product of copies of the ring. -/
@@ -139,6 +142,7 @@ theorem injective_of_finite_projective_of_injective_self (R : Type u) [Ring R]
 end Module
 
 namespace MonoidAlgebra
+open scoped _root_.MonoidAlgebra
 
 variable {A : Type u} [CommRing A] {H : Type v} [Group H] [Finite H]
 
@@ -154,3 +158,4 @@ theorem injective_of_finite_projective (hA : Module.Baer A A) (P : Type (max u v
 
 end MonoidAlgebra
 
+end Stacks

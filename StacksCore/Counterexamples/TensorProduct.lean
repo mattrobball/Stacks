@@ -10,6 +10,7 @@ public import Mathlib.RingTheory.TensorProduct.Basic
 
 @[expose] public section
 
+namespace Stacks
 universe u v v' w
 
 instance :
@@ -44,3 +45,4 @@ theorem tensorRight_not_preserve_exactness :
     simp only [zero_ne_one, iff_false, ne_eq, not_not]
     rw [← Int.cast_two, ← zsmul_one, TensorProduct.smul_tmul]
     simp [show (2 : ULift.{w} (ZMod 2)) = 0 by rfl]
+end Stacks

@@ -75,7 +75,7 @@ fibre, neither of which [Stacks, Tag 0BD7] has.
 universe u
 
 open CategoryTheory Limits Opposite TopologicalSpace
-open Stacks.RingedSpace Stacks.SheafOfModules RingedSpaceModuleAdjunction
+open Stacks.RingedSpace Stacks.SheafOfModules _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 namespace Stacks.SheafOfModules.TensorStalkRingedSpace
@@ -175,20 +175,20 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [IsIntegral X] [IsIntegral Y]
   {V : Y.Opens} {U : X.Opens} (hV : IsAffineOpen V) (hU : IsAffineOpen U)
   (e : U ≤ f ⁻¹ᵁ V) (hx : x ∈ U)
   (L : X.Modules)
-  (hgen : AlgebraicGeometry.SheafOfModules.IsTrivial
+  (hgen : Stacks.AlgebraicGeometry.SheafOfModules.IsTrivial
     (f.fiber (genericPoint Y)).presheaf
     (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat)
       (f.fiber (genericPoint Y)).IsSheaf)
     ((Scheme.Modules.pullback (f.fiberι (genericPoint Y))).obj L))
-  (hL : IsInvertible X.presheaf (structureSheafRing X.toRingedSpace).property L)
+  (hL : IsInvertible X.presheaf (Stacks.structureSheafRing X.toRingedSpace).property L)
   (genU : GeneratorSections X.toRingedSpace L U)
 
 /-- **The generator of the stalk of `ℒ` at the generic point of `X`.** The germ on `⊤` of the
 trivializing section of `ℒ_ξ`, carried to the stalk of `ℒ` at the image of `x₀` by
 `AlgebraicGeometry.stalkPullbackFiberιAddEquiv` and from there to the generic point of `X`. -/
-noncomputable def genericStalkGenerator {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral X]
+noncomputable def _root_.Stacks.AlgebraicGeometry.genericStalkGenerator {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral X]
     [IsIntegral Y] (L : X.Modules)
-    (hgen : AlgebraicGeometry.SheafOfModules.IsTrivial
+    (hgen : Stacks.AlgebraicGeometry.SheafOfModules.IsTrivial
       (f.fiber (genericPoint Y)).presheaf
       (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat)
         (f.fiber (genericPoint Y)).IsSheaf)
@@ -197,27 +197,27 @@ noncomputable def genericStalkGenerator {X Y : Scheme.{u}} (f : X ⟶ Y) [IsInte
     (hx₀ : (f.fiberι (genericPoint Y)).base x₀ = genericPoint X) :
     grpStalk X.toRingedSpace L.val (genericPoint X) :=
   TopCat.Presheaf.stalkSpecializes L.val.presheaf (Inseparable.of_eq hx₀).ge
-    (stalkPullbackFiberιAddEquiv f (maximalIdeal_stalk_genericPoint_eq_bot Y) L x₀
+    (Stacks.AlgebraicGeometry.stalkPullbackFiberιAddEquiv f (Stacks.AlgebraicGeometry.maximalIdeal_stalk_genericPoint_eq_bot Y) L x₀
       (grpGerm (f.fiber (genericPoint Y)).toRingedSpace
         ((pullbackFunctor (f.fiberι (genericPoint Y)).toLRSHom.toShHom).obj L).val x₀
-        ⊤ (Opens.mem_top x₀) (genericFiberTrivGenerator f L hgen ⊤).val))
+        ⊤ (Opens.mem_top x₀) (Stacks.AlgebraicGeometry.genericFiberTrivGenerator f L hgen ⊤).val))
 
 omit [Flat f] in
 /-- **`AlgebraicGeometry.genericStalkGenerator` generates the stalk at the generic point.**
 The germ of the trivializing section generates on the generic fibre
 (`AlgebraicGeometry.span_eq_top_grpGerm_genericFiberTrivGenerator`), and both comparisons carry
 a generator to a generator. -/
-theorem span_eq_top_genericStalkGenerator (x₀ : f.fiber (genericPoint Y))
+theorem _root_.Stacks.AlgebraicGeometry.span_eq_top_genericStalkGenerator (x₀ : f.fiber (genericPoint Y))
     (hx₀ : (f.fiberι (genericPoint Y)).base x₀ = genericPoint X) :
     letI : Module (ringStalk X.toRingedSpace (genericPoint X))
         (grpStalk X.toRingedSpace L.val (genericPoint X)) :=
       stalkModule X.toRingedSpace L.val (genericPoint X)
     Submodule.span (ringStalk X.toRingedSpace (genericPoint X))
-      {genericStalkGenerator f L hgen x₀ hx₀} = ⊤ :=
+      {Stacks.AlgebraicGeometry.genericStalkGenerator f L hgen x₀ hx₀} = ⊤ :=
   span_eq_top_stalkSpecializes X.toRingedSpace L.val (Inseparable.of_eq hx₀) _
-    (span_eq_top_grpStalk_stalkPullbackFiberιAddEquiv f
-      (maximalIdeal_stalk_genericPoint_eq_bot Y) L x₀ _
-      (span_eq_top_grpGerm_genericFiberTrivGenerator f L hgen x₀))
+    (Stacks.AlgebraicGeometry.span_eq_top_grpStalk_stalkPullbackFiberιAddEquiv f
+      (Stacks.AlgebraicGeometry.maximalIdeal_stalk_genericPoint_eq_bot Y) L x₀ _
+      (Stacks.AlgebraicGeometry.span_eq_top_grpGerm_genericFiberTrivGenerator f L hgen x₀))
 
 omit [Flat f] in
 include hV hU e hx hL in
@@ -225,28 +225,28 @@ include hV hU e hx hL in
 `AlgebraicGeometry.eq_smul_grpGerm_genericFiberTrivGenerator`, transported to the generic point
 of `X`; the multiplier is the chart ratio read in `K(X)` through
 `AlgebraicGeometry.genericFiberStalkIsoFunctionField`. -/
-theorem eq_smul_germ_genericStalkGenerator (x₀ : f.fiber (genericPoint Y))
+theorem _root_.Stacks.AlgebraicGeometry.eq_smul_germ_genericStalkGenerator (x₀ : f.fiber (genericPoint Y))
     (hx₀ : (f.fiberι (genericPoint Y)).base x₀ = genericPoint X)
     (hξU : genericPoint X ∈ U) :
-    genericStalkGenerator f L hgen x₀ hx₀
-      = (genericFiberStalkIsoFunctionField f x₀ hx₀).inv
-            ((f.fiber (genericPoint Y)).presheaf.germ (genericFiberChartOpens f hV hU e hx) x₀
-              (mem_genericFiberChartOpens_of_base_eq_genericPoint f hV hU e hx x₀ hx₀)
-              (generatorRatio _ (genericFiberChartOpens f hV hU e hx)
-                (genericFiberChartGenerator f hV hU e hx L hL genU)
-                (genericFiberTrivGenerator f L hgen (genericFiberChartOpens f hV hU e hx))))
+    Stacks.AlgebraicGeometry.genericStalkGenerator f L hgen x₀ hx₀
+      = (Stacks.AlgebraicGeometry.genericFiberStalkIsoFunctionField f x₀ hx₀).inv
+            ((f.fiber (genericPoint Y)).presheaf.germ (Stacks.AlgebraicGeometry.genericFiberChartOpens f hV hU e hx) x₀
+              (Stacks.AlgebraicGeometry.mem_genericFiberChartOpens_of_base_eq_genericPoint f hV hU e hx x₀ hx₀)
+              (generatorRatio _ (Stacks.AlgebraicGeometry.genericFiberChartOpens f hV hU e hx)
+                (Stacks.AlgebraicGeometry.genericFiberChartGenerator f hV hU e hx L hL genU)
+                (Stacks.AlgebraicGeometry.genericFiberTrivGenerator f L hgen (Stacks.AlgebraicGeometry.genericFiberChartOpens f hV hU e hx))))
         • L.presheaf.germ U (genericPoint X) hξU genU.val := by
   classical
   have : IsIso (((f.fiberι (genericPoint Y)).toLRSHom.toShHom).hom.stalkMap x₀) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr
-      (bijective_stalkMap_fiberι_of_mem f (maximalIdeal_stalk_genericPoint_eq_bot Y) x₀)
+      (Stacks.AlgebraicGeometry.bijective_stalkMap_fiberι_of_mem f (Stacks.AlgebraicGeometry.maximalIdeal_stalk_genericPoint_eq_bot Y) x₀)
   have hbase : ((f.fiberι (genericPoint Y)).toLRSHom.toShHom).hom.base x₀ ∈ U := by
     rw [show ((f.fiberι (genericPoint Y)).toLRSHom.toShHom).hom.base x₀ = genericPoint X from hx₀]
     exact hξU
-  have key := eq_smul_grpGerm_genericFiberTrivGenerator f hV hU e hx L hgen hL genU x₀ hbase
+  have key := Stacks.AlgebraicGeometry.eq_smul_grpGerm_genericFiberTrivGenerator f hV hU e hx L hgen hL genU x₀ hbase
   obtain ⟨W', hW'U, hξW', a, hca, hv⟩ := exists_stalkSpecializes_eq_grpGerm_smul
     X.toRingedSpace L.val (Inseparable.of_eq hx₀).ge hbase _ _ genU.val key
-  have hac := hca.trans (genericFiberStalkIsoFunctionField_inv_apply f x₀ hx₀ _).symm
+  have hac := hca.trans (Stacks.AlgebraicGeometry.genericFiberStalkIsoFunctionField_inv_apply f x₀ hx₀ _).symm
   have e1 : L.presheaf.germ W' (genericPoint X) hξW'
         (HSMul.hSMul (α := ↑((Stacks.Sheaves.Differentials.ringSheaf
           (J := Opens.grothendieckTopology X) X.sheaf).obj.obj (op W'))) a

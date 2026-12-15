@@ -96,7 +96,7 @@ instance mono_inclusion (N : M.Submodule) : Mono (inclusion N) :=
 /-- The inclusion between two nested submodules, as a morphism in `X.Modules`. -/
 def inclusionOfLE {N₁ N₂ : M.Submodule} (h : N₁ ≤ N₂) :
     @Quiver.Hom X.Modules _ N₁.toSheafOfModules N₂.toSheafOfModules :=
-  SheafOfModules.Submodule.homOfLE h
+  Root.SheafOfModules.Submodule.homOfLE h
 
 /-- The inclusions of two nested submodules commute with the inclusion between them. -/
 @[reassoc]
@@ -283,7 +283,7 @@ private theorem exists_isFiniteType_submodule_sup {X : Scheme.{u}} {M : X.Module
       (B.toSheafOfModules : X.Modules).IsFiniteType) :
     ∃ N : M.Submodule, ((N.toSheafOfModules : X.Modules).IsQuasicoherent ∧
       (N.toSheafOfModules : X.Modules).IsFiniteType) ∧ A ≤ N ∧ B ≤ N := by
-  obtain ⟨C, hCqc, hCft, hAC, hBC⟩ := exists_finiteTypeQuasicoherentSubobject_sup (F := M)
+  obtain ⟨C, hCqc, hCft, hAC, hBC⟩ := AlgebraicGeometry.exists_finiteTypeQuasicoherentSubobject_sup (F := M)
     (A := @Subobject.mk _ _ _ _ (inclusion A) (mono_inclusion A))
     (B := @Subobject.mk _ _ _ _ (inclusion B) (mono_inclusion B))
     (isQuasicoherent_and_isFiniteType_of_iso
@@ -337,7 +337,7 @@ theorem exists_isFiniteType_le_of_le_ofHom_pullback [CompactSpace T] [CompactSpa
     obtain ⟨N, hN, haN, hbN⟩ := exists_isFiniteType_submodule_sup a.val b.val a.property b.property
     exact ⟨⟨N, hN⟩, haN, hbN⟩⟩
   have : Nonempty I := by
-    obtain ⟨G, hGqc, hGft, -⟩ := exists_finiteTypeQuasicoherentSubobject_section Km ⊤
+    obtain ⟨G, hGqc, hGft, -⟩ := AlgebraicGeometry.exists_finiteTypeQuasicoherentSubobject_section Km ⊤
       (by rw [Opens.coe_top]; exact isCompact_univ) 0
     exact ⟨⟨ofSubobject G, isQuasicoherent_and_isFiniteType_of_iso (ofSubobjectIso G)
       ⟨hGqc, hGft⟩⟩⟩
@@ -347,7 +347,7 @@ theorem exists_isFiniteType_le_of_le_ofHom_pullback [CompactSpace T] [CompactSpa
     intro U s x hx
     obtain ⟨W, hW, hxW, hWU⟩ := exists_isAffineOpen_mem_and_subset hx
     have hWle : W ≤ U := fun y hy => hWU hy
-    obtain ⟨G, hGqc, hGft, tG, htG⟩ := exists_finiteTypeQuasicoherentSubobject_section Km W
+    obtain ⟨G, hGqc, hGft, tG, htG⟩ := AlgebraicGeometry.exists_finiteTypeQuasicoherentSubobject_section Km W
       hW.isCompact (Km.presheaf.map (homOfLE hWle).op s)
     exact ⟨W, hWle, hxW, ⟨ofSubobject G, isQuasicoherent_and_isFiniteType_of_iso
       (ofSubobjectIso G) ⟨hGqc, hGft⟩⟩,

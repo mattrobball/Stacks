@@ -33,9 +33,10 @@ the two sides yields the results.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 section CentralSimple
 
@@ -139,10 +140,10 @@ private lemma exists_centralizer_includeRight_eq_conj [FiniteDimensional F A]
       Subalgebra.centralizer F
         (((Algebra.TensorProduct.includeRight (R := F) (A := A)).comp
           (Algebra.lmul F B)).range : Set (A ⊗[F] Module.End F B)) =
-      (Subalgebra.centralizer F
+      (Stacks.Subalgebra.conj (Subalgebra.centralizer F
         (((Algebra.TensorProduct.includeLeft (R := F) (S := F)
           (B := Module.End F B)).comp B.val).range :
-          Set (A ⊗[F] Module.End F B))).conj x := by
+          Set (A ⊗[F] Module.End F B))) x) := by
   obtain ⟨x, hx⟩ := skolemNoether F (A ⊗[F] Module.End F B) B
     (Algebra.TensorProduct.includeLeft.comp B.val)
     (Algebra.TensorProduct.includeRight.comp (Algebra.lmul F B))
@@ -155,10 +156,10 @@ theorem Subalgebra.centralizer_isSimple [FiniteDimensional F A] (B : Subalgebra 
     [IsSimpleRing B] :
     IsSimpleRing (Subalgebra.centralizer F (B : Set A)) := by
   obtain ⟨x, hE⟩ := exists_centralizer_includeRight_eq_conj B
-  have h1 : IsSimpleRing ((Subalgebra.centralizer F
+  have h1 : IsSimpleRing ((conj (Subalgebra.centralizer F
       (((Algebra.TensorProduct.includeLeft (R := F) (S := F)
         (B := Module.End F B)).comp B.val).range :
-        Set (A ⊗[F] Module.End F B))).conj x) :=
+        Set (A ⊗[F] Module.End F B))) x)) :=
     .of_ringEquiv (Subalgebra.equivOfEq _ _ hE).toRingEquiv
       (isSimpleRing_centralizer_includeRight_lmul (F := F) (A := A) B)
   exact isSimpleRing_of_centralizer_includeLeft _ _
@@ -186,12 +187,12 @@ centralizer of the centralizer of a simple subalgebra `B` is `B` itself. -/
 theorem Subalgebra.centralizer_centralizer [FiniteDimensional F A] (B : Subalgebra F A)
     [IsSimpleRing B] :
     Subalgebra.centralizer F (Subalgebra.centralizer F (B : Set A) : Set A) = B := by
-  have := B.centralizer_isSimple
+  have := (centralizer_isSimple B)
   have : Nontrivial (Subalgebra.centralizer F (B : Set A)) :=
     ⟨1, 0, fun h ↦ one_ne_zero (α := A) (congrArg Subtype.val h)⟩
   refine (Subalgebra.eq_of_le_of_finrank_eq (Subalgebra.le_centralizer_centralizer F) ?_).symm
-  have h3 := B.finrank_centralizer_mul_finrank.trans
-    (Subalgebra.centralizer F (B : Set A)).finrank_centralizer_mul_finrank.symm
+  have h3 := (finrank_centralizer_mul_finrank B).trans
+    (finrank_centralizer_mul_finrank (Subalgebra.centralizer F (B : Set A))).symm
   rw [mul_comm] at h3
   exact Nat.eq_of_mul_eq_mul_right (Nat.pos_of_ne_zero Module.finrank_pos.ne') h3
 
@@ -201,12 +202,12 @@ central simple subalgebra and its centralizer. -/
 noncomputable def Subalgebra.tensorCentralizerEquiv [FiniteDimensional F A]
     (B : Subalgebra F A) [IsSimpleRing B] [Algebra.IsCentral F B] :
     A ≃ₐ[F] B ⊗[F] Subalgebra.centralizer F (B : Set A) :=
-  haveI := B.centralizer_isSimple
+  haveI := (centralizer_isSimple B)
   (AlgEquiv.ofBijective
     (Algebra.TensorProduct.lift B.val (Subalgebra.centralizer F (B : Set A)).val
       fun b c ↦ show _ = _ by simpa using c.property b b.property)
     (AlgHom.bijective_of_finrank_eq _ (by
-      rw [Module.finrank_tensorProduct, ← B.finrank_centralizer_mul_finrank, mul_comm]))).symm
+      rw [Module.finrank_tensorProduct, ← (finrank_centralizer_mul_finrank B), mul_comm]))).symm
 
 @[stacks 074V "(ii) ↔ (i)", stacks 074W]
 lemma Subalgebra.isMaximal_comm_iff_finrank [Module.Finite F A] (L : Subalgebra F A)
@@ -215,15 +216,16 @@ lemma Subalgebra.isMaximal_comm_iff_finrank [Module.Finite F A] (L : Subalgebra 
       Module.finrank F A = Module.finrank F L * Module.finrank F L := by
   refine ⟨fun hL ↦ ?_, fun hL ↦ ?_⟩
   · nth_rw 1 [← (Subalgebra.equivOfEq _ _ hL).toLinearEquiv.finrank_eq]
-    exact L.finrank_centralizer_mul_finrank.symm
+    exact (finrank_centralizer_mul_finrank L).symm
   · have h : Module.finrank F L = Module.finrank F (Subalgebra.centralizer F (L : Set A)) := by
       simpa [ne_of_gt (Module.finrank_pos (M := L))] using
-        hL.symm.trans L.finrank_centralizer_mul_finrank.symm
+        hL.symm.trans (finrank_centralizer_mul_finrank L).symm
     apply Subalgebra.toSubmodule_injective
     refine symm <| Submodule.eq_of_le_of_finrank_eq (Subalgebra.toSubmodule.le_iff_le.2 ?_) h
     exact Subalgebra.le_centralizer_iff_isMulCommutative L|>.2 inferInstance
 
 namespace Subalgebra
+open scoped _root_.Subalgebra
 
 variable (L : Subalgebra F A) [IsMulCommutative L]
 
@@ -246,9 +248,10 @@ scoped instance isCentral_centralizer [FiniteDimensional F A] [IsSimpleRing L] :
     have hzA : (z : A) ∈ Subalgebra.centralizer F
         (Subalgebra.centralizer F (L : Set A) : Set A) :=
       (Subalgebra.mem_centralizer_iff F).2 fun g hg ↦ congrArg Subtype.val (hz ⟨g, hg⟩)
-    rw [L.centralizer_centralizer] at hzA
+    rw [(centralizer_centralizer L)] at hzA
     exact Algebra.mem_bot.2 ⟨⟨(z : A), hzA⟩, rfl⟩
 
 end Subalgebra
 
 end CentralSimple
+end Stacks

@@ -22,8 +22,8 @@ in one universe exactly when they hold in another.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -36,8 +36,8 @@ namespace Stacks.EtaleCohomology
 /-- **An exact functor induces the same map on `Ext` in every source universe.** -/
 theorem ext_chgUniv_mapExactFunctor {C D : Type*} [Category* C] [Category* D] [Abelian C]
     [Abelian D] (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
-    [HasExt.{w} C] [HasExt.{w₁} C] [HasExt.{w'} D] {X Y : C} {n : ℕ} (e : Ext.{w} X Y n) :
-    ((Ext.chgUniv.{w₁} e).mapExactFunctor F : Ext.{w'} (F.obj X) (F.obj Y) n) =
+    [HasExt.{w} C] [HasExt.{w₁} C] [HasExt.{w'} D] {X Y : C} {n : ℕ} (e : CategoryTheory.Abelian.Ext.{w} X Y n) :
+    ((Ext.chgUniv.{w₁} e).mapExactFunctor F : CategoryTheory.Abelian.Ext.{w'} (F.obj X) (F.obj Y) n) =
       e.mapExactFunctor F := by
   let := HasDerivedCategory.standard C
   let := HasDerivedCategory.standard D

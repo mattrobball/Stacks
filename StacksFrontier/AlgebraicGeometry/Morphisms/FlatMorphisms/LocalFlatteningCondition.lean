@@ -63,14 +63,15 @@ equal, module structure on stalks into scope.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.LocalFlattening
 
-open Opposite TopologicalSpace
+open Opposite _root_.TopologicalSpace
 
 /-- The stalk map at a point over `y`, composed with the canonical morphism from the spectrum of
 the local ring of `Y` at `y`, is the canonical morphism from the spectrum of the local ring of
@@ -411,3 +412,4 @@ theorem condition_iff_forall_isFlatOverAt
     exact he.mp (h _ hyT hyX)
 
 end AlgebraicGeometry.LocalFlattening
+end Stacks

@@ -36,6 +36,7 @@ family `PresheafOfModules.freeYoneda R` is indexed by all objects of `C`, and ev
 isomorphic to one indexed by the small model.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -43,6 +44,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u u₁
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{u} C] [EssentiallySmall.{u} C] (R : Cᵒᵖ ⥤ RingCat.{u})
 
@@ -50,13 +52,13 @@ variable {C : Type u₁} [Category.{u} C] [EssentiallySmall.{u} C] (R : Cᵒᵖ 
 model of an essentially small category form a separating family. -/
 theorem isSeparating_freeYoneda_smallModel :
     (ObjectProperty.ofObj fun X : SmallModel.{u} C =>
-      (free R).obj (yoneda.obj ((equivSmallModel.{u} C).inverse.obj X))).IsSeparating := by
+      (PresheafOfModules.free R).obj (yoneda.obj ((equivSmallModel.{u} C).inverse.obj X))).IsSeparating := by
   intro M N f g h
-  refine freeYoneda.isSeparating R f g fun G hG k => ?_
+  refine PresheafOfModules.freeYoneda.isSeparating R f g fun G hG k => ?_
   obtain ⟨X⟩ := hG
-  let i : (free R).obj (yoneda.obj X) ≅ (free R).obj (yoneda.obj
+  let i : (PresheafOfModules.free R).obj (yoneda.obj X) ≅ (PresheafOfModules.free R).obj (yoneda.obj
       ((equivSmallModel.{u} C).inverse.obj ((equivSmallModel.{u} C).functor.obj X))) :=
-    (free R).mapIso (yoneda.mapIso ((equivSmallModel.{u} C).unitIso.app X))
+    (PresheafOfModules.free R).mapIso (yoneda.mapIso ((equivSmallModel.{u} C).unitIso.app X))
   have hk := congrArg (i.hom ≫ ·)
     (h _ (ObjectProperty.ofObj.mk ((equivSmallModel.{u} C).functor.obj X)) (i.inv ≫ k))
   simpa only [Category.assoc, Iso.hom_inv_id_assoc] using hk
@@ -68,9 +70,9 @@ theorem isGrothendieckAbelian_of_essentiallySmall :
   locallySmall := locallySmall_of_essentiallySmall R
   hasFilteredColimitsOfSize := ⟨fun _ ↦ ⟨fun _ ↦ inferInstance⟩⟩
   ab5OfSize := ⟨fun J _ _ ↦ ⟨⟨fun _ _ _ ↦ ⟨fun {F} ↦
-    have : PreservesLimit F (colim (J := J) ⋙ toPresheaf R) :=
-      preservesLimit_of_natIso _ (preservesColimitNatIso (toPresheaf R)).symm
-    preservesLimit_of_reflects_of_preserves _ (toPresheaf R)⟩⟩⟩⟩
+    have : PreservesLimit F (colim (J := J) ⋙ PresheafOfModules.toPresheaf R) :=
+      preservesLimit_of_natIso _ (preservesColimitNatIso (PresheafOfModules.toPresheaf R)).symm
+    preservesLimit_of_reflects_of_preserves _ (PresheafOfModules.toPresheaf R)⟩⟩⟩⟩
   hasSeparator := ⟨_, (isSeparating_freeYoneda_smallModel R).isSeparator_coproduct⟩
 
 /-- **Presheaves of modules on an essentially small category have enough injectives.** -/
@@ -82,3 +84,4 @@ theorem enoughInjectives_of_essentiallySmall : EnoughInjectives (PresheafOfModul
 end PresheafOfModules
 
 end
+end Stacks

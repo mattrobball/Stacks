@@ -56,13 +56,15 @@ them always live in a common universe.
 * [Stacks Project, Tag 08SC](https://stacks.math.columbia.edu/tag/08SC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -185,3 +187,4 @@ theorem isIso_Q_map_cotangentComplexProductMap (A : Type u) [CommRing A]
 end CommAlgCat
 
 end
+end Stacks

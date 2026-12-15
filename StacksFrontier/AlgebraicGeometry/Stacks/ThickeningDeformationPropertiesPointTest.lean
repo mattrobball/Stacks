@@ -72,16 +72,18 @@ reduction of `AlgebraicGeometry.Stack.hasPropertyOnSomeSmoothDiagram_iff_of_flat
 * [Stacks Project, Tag 0CJC](https://stacks.math.columbia.edu/tag/0CJC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.CatFiberedInGroupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.CatFiberedInGroupoids
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {ℬ ℬ' 𝒴' 𝒳' : AlgebraicStacks.{u, w} B S hS}
 
 /-! ### A 1-morphism out of a reduced algebraic stack lifts along a thickening -/
@@ -107,14 +109,14 @@ theorem exists_hom_comp_iso_of_isThickening_of_isReducedStack
   have hjimm : AlgebraicStacks.IsImmersion B S hS j :=
     AlgebraicStacks.isImmersion_of_isClosedImmersion B S hS j hj.1
   have hA : IsAlgebraicStack.{u, w} B S hS
-      (fullSubcategoryBased 𝒵' (CatFiberedInGroupoids.homFunctor j.hom).essImage) :=
+      (fullSubcategoryBased 𝒵' (homFunctor j.hom).essImage) :=
     AlgebraicStacks.isAlgebraicStack_essImage j hjimm
-  have hcl : IsClosedSubstack 𝒵' (CatFiberedInGroupoids.homFunctor j.hom).essImage :=
+  have hcl : IsClosedSubstack 𝒵' (homFunctor j.hom).essImage :=
     AlgebraicStacks.isClosedSubstack_essImage j hj.1
   set incl := fullSubcategoryInclusion 𝒵'
-    (CatFiberedInGroupoids.homFunctor j.hom).essImage hA
+    (homFunctor j.hom).essImage hA
   set e : Bicategory.Equivalence 𝒵 (fullSubcategoryAlgebraicStack 𝒵'
-      (CatFiberedInGroupoids.homFunctor j.hom).essImage hA) :=
+      (homFunctor j.hom).essImage hA) :=
     equivalenceOfBasedEquivalence.{u, w} B S hS
       (AlgebraicStacks.essImageEquivalence j hjimm)
   have hα : e.hom ≫ incl ≅ j :=
@@ -130,7 +132,7 @@ theorem exists_hom_comp_iso_of_isThickening_of_isReducedStack
   obtain ⟨gb, ⟨β⟩⟩ :=
     (factorsThroughSubstack_iff_range_pointsMap_subset B S hS g hcl hA hK).2 hrange
   set gZ : 𝒦 ⟶ fullSubcategoryAlgebraicStack 𝒵'
-      (CatFiberedInGroupoids.homFunctor j.hom).essImage hA :=
+      (homFunctor j.hom).essImage hA :=
     Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom gb)
   have hβ : gZ ≫ incl ≅ g :=
     Bicategory.InducedBicategory.isoMk (Bicategory.InducedBicategory.isoMk β)
@@ -156,7 +158,7 @@ canonical square of **Stacks 04T2** is another; discreteness on points is a prop
 by `AlgebraicGeometry.Stack.discreteTopology_points_congr`. -/
 theorem discreteTopology_points_twoFibreProduct_of_isThickening_lift
     {𝒦 𝒴 𝒴'' 𝒳'' : AlgebraicStacks.{u, w} B S hS} (f' : 𝒳'' ⟶ 𝒴'') (jY : 𝒴 ⟶ 𝒴'')
-    (R : Bicategory.TwoCommSq jY f') (hR : Bicategory.IsTwoFibreProduct R)
+    (R : CategoryTheory.Bicategory.TwoCommSq jY f') (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     {g₀ : 𝒦 ⟶ 𝒴} {g : 𝒦 ⟶ 𝒴''} (θ : g₀ ≫ jY ≅ g)
     (h : @DiscreteTopology
         (points B S hS (twoFibreProductSquareAlgebraicStacks B S hS R.fst g₀).pt.val.val
@@ -170,7 +172,7 @@ theorem discreteTopology_points_twoFibreProduct_of_isThickening_lift
   set cmp := (canonicalPreHomAlgebraicStacks B S hS f' jY R.swap).hom
   have hequiv : cmp.hom.hom.toFunctor.IsEquivalence :=
     isEquivalence_of_isTwoFibreProduct_algebraicStacks B S hS
-      (Bicategory.isTwoFibreProduct_swap hR)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hR)
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f' jY)
       (canonicalPreHomAlgebraicStacks B S hS f' jY R.swap)
   exact discreteTopology_points_congr B S hS
@@ -186,9 +188,9 @@ namespace AlgebraicStacks
 
 /-- The restriction of a thickening to a cartesian square over it is a thickening. -/
 private theorem isThickening_fst_of_isTwoFibreProduct {iB : ℬ ⟶ ℬ'} {p : 𝒳' ⟶ ℬ'}
-    {P : Bicategory.TwoCommSq p iB} (hiB : Stack.IsThickening iB)
-    (hcart : Bicategory.IsTwoFibreProduct P) : Stack.IsThickening P.fst :=
-  Stack.isThickening_baseChange B S hS iB p P.swap (Bicategory.isTwoFibreProduct_swap hcart) hiB
+    {P : CategoryTheory.Bicategory.TwoCommSq p iB} (hiB : Stack.IsThickening iB)
+    (hcart : CategoryTheory.Bicategory.IsTwoFibreProduct P) : Stack.IsThickening P.fst :=
+  Stack.isThickening_baseChange B S hS iB p P.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hcart) hiB
 
 /-- A 1-morphism over `pX'` locally of finite presentation is locally of finite type, by
 Stacks 0464 and the cancellation Stacks 06U9. -/
@@ -196,7 +198,7 @@ private theorem isLocallyOfFiniteType_of_iso_of_isLocallyOfFinitePresentation
     {pX' : 𝒳' ⟶ ℬ'} {pY' : 𝒴' ⟶ ℬ'} {f' : 𝒳' ⟶ 𝒴'} (houter : f' ≫ pY' ≅ pX')
     (hXfp : IsLocallyOfFinitePresentation B S hS pX') : IsLocallyOfFiniteType B S hS f' :=
   isLocallyOfFiniteType_of_comp B S hS f' pY'
-    (isLocallyOfFiniteType_of_twoIso B S hS (Bicategory.InducedBicategory.isoHom houter.symm)
+    (isLocallyOfFiniteType_of_twoIso B S hS (CategoryTheory.Bicategory.InducedBicategory.isoHom houter.symm)
       (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hXfp))
 
 /-- **Stacks 0CJC, locally quasi-finite.** Under the hypotheses of
@@ -234,10 +236,10 @@ the cartesian square `AlgebraicGeometry.Stack.restrictedSourceSq`. -/
 @[stacks 0CJC "locally quasi-finite"]
 theorem isLocallyQuasiFinite_iff_isLocallyQuasiFinite_ambient
     {iB : ℬ ⟶ ℬ'} {pX' : 𝒳' ⟶ ℬ'} {pY' : 𝒴' ⟶ ℬ'}
-    {PX : Bicategory.TwoCommSq pX' iB} {PY : Bicategory.TwoCommSq pY' iB}
+    {PX : CategoryTheory.Bicategory.TwoCommSq pX' iB} {PY : CategoryTheory.Bicategory.TwoCommSq pY' iB}
     {f : PX.pt ⟶ PY.pt} {f' : 𝒳' ⟶ 𝒴'}
     (hiB : IsThickening iB)
-    (hcartX : Bicategory.IsTwoFibreProduct PX) (hcartY : Bicategory.IsTwoFibreProduct PY)
+    (hcartX : CategoryTheory.Bicategory.IsTwoFibreProduct PX) (hcartY : CategoryTheory.Bicategory.IsTwoFibreProduct PY)
     (houter : f' ≫ pY' ≅ pX')
     (hrestrict : f ≫ PY.fst ≅ PX.fst ≫ f')
     (hinner : f ≫ PY.snd ≅ PX.snd)
@@ -266,8 +268,8 @@ theorem isLocallyQuasiFinite_iff_isLocallyQuasiFinite_ambient
     intro k _ hk toBase g
     have hKred : IsReducedStack B S hS
         (Stack.schemeStack.{u, w} B S hS (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS))) :=
-      (Stack.exists_scheme_atlas_iff_scheme B S hS (fun V : Scheme.{u} => IsReduced V) _).2
-        (by change IsReduced (Spec (.of k)); infer_instance)
+      (Stack.exists_scheme_atlas_iff_scheme B S hS (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced V) _).2
+        (by change AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of k)); infer_instance)
     obtain ⟨g₀, ⟨θ⟩⟩ :=
       Stack.exists_hom_comp_iso_of_isThickening_of_isReducedStack B S hS hiY hKred g
     exact Stack.discreteTopology_points_twoFibreProduct_of_isThickening_lift B S hS f' PY.fst
@@ -288,10 +290,10 @@ The two thickenings `𝒳 ⟶ 𝒳'` and `𝒴 ⟶ 𝒴'` are the base changes o
 `AlgebraicGeometry.Stack.isRepresentableByAlgebraicSpaces_inner_iff_outer` read on it. -/
 theorem isRepresentableByAlgebraicSpaces_iff_ambient
     {iB : ℬ ⟶ ℬ'} {pX' : 𝒳' ⟶ ℬ'} {pY' : 𝒴' ⟶ ℬ'}
-    {PX : Bicategory.TwoCommSq pX' iB} {PY : Bicategory.TwoCommSq pY' iB}
+    {PX : CategoryTheory.Bicategory.TwoCommSq pX' iB} {PY : CategoryTheory.Bicategory.TwoCommSq pY' iB}
     {f : PX.pt ⟶ PY.pt} {f' : 𝒳' ⟶ 𝒴'}
     (hiB : Stack.IsThickening iB)
-    (hcartX : Bicategory.IsTwoFibreProduct PX) (hcartY : Bicategory.IsTwoFibreProduct PY)
+    (hcartX : CategoryTheory.Bicategory.IsTwoFibreProduct PX) (hcartY : CategoryTheory.Bicategory.IsTwoFibreProduct PY)
     (hrestrict : f ≫ PY.fst ≅ PX.fst ≫ f') :
     Stack.IsRepresentableByAlgebraicSpaces B S hS f.hom.hom ↔
       Stack.IsRepresentableByAlgebraicSpaces B S hS f'.hom.hom :=
@@ -329,10 +331,10 @@ carry. See the implementation notes of this file for which items those are and w
 forced. -/
 theorem hasRelativeProperty_iff_of_pointTest
     {iB : ℬ ⟶ ℬ'} {pX' : 𝒳' ⟶ ℬ'} {pY' : 𝒴' ⟶ ℬ'}
-    {PX : Bicategory.TwoCommSq pX' iB} {PY : Bicategory.TwoCommSq pY' iB}
+    {PX : CategoryTheory.Bicategory.TwoCommSq pX' iB} {PY : CategoryTheory.Bicategory.TwoCommSq pY' iB}
     {f : PX.pt ⟶ PY.pt} {f' : 𝒳' ⟶ 𝒴'}
     (hiB : Stack.IsThickening iB)
-    (hcartX : Bicategory.IsTwoFibreProduct PX) (hcartY : Bicategory.IsTwoFibreProduct PY)
+    (hcartX : CategoryTheory.Bicategory.IsTwoFibreProduct PX) (hcartY : CategoryTheory.Bicategory.IsTwoFibreProduct PY)
     (houter : f' ≫ pY' ≅ pX')
     (hrestrict : f ≫ PY.fst ≅ PX.fst ≫ f')
     (hinner : f ≫ PY.snd ≅ PX.snd)
@@ -362,7 +364,7 @@ theorem hasRelativeProperty_iff_of_pointTest
   -- the thickening of the restricted target, a base change of `iB` (Stacks 0BPR)
   have hiY := isThickening_fst_of_isTwoFibreProduct B S hS hiB hcartY
   -- the restricted 1-morphism as a base change of the ambient one
-  have hcart : Bicategory.IsTwoFibreProduct (Stack.restrictedSourceSq B S hS PX PY hrestrict) :=
+  have hcart : CategoryTheory.Bicategory.IsTwoFibreProduct (Stack.restrictedSourceSq B S hS PX PY hrestrict) :=
     Stack.isTwoFibreProduct_restrictedSourceSq B S hS hcartX hcartY houter hrestrict hinner hcoh
   have hf'ft := isLocallyOfFiniteType_of_iso_of_isLocallyOfFinitePresentation B S hS houter hXfp
   -- and of the restricted one, by base change (Stacks 06FU)
@@ -408,10 +410,10 @@ carried in either direction. -/
 @[stacks 0CJC "monomorphism"]
 theorem isMonomorphism_iff_isMonomorphism_ambient
     {iB : ℬ ⟶ ℬ'} {pX' : 𝒳' ⟶ ℬ'} {pY' : 𝒴' ⟶ ℬ'}
-    {PX : Bicategory.TwoCommSq pX' iB} {PY : Bicategory.TwoCommSq pY' iB}
+    {PX : CategoryTheory.Bicategory.TwoCommSq pX' iB} {PY : CategoryTheory.Bicategory.TwoCommSq pY' iB}
     {f : PX.pt ⟶ PY.pt} {f' : 𝒳' ⟶ 𝒴'}
     (hiB : Stack.IsThickening iB)
-    (hcartX : Bicategory.IsTwoFibreProduct PX) (hcartY : Bicategory.IsTwoFibreProduct PY)
+    (hcartX : CategoryTheory.Bicategory.IsTwoFibreProduct PX) (hcartY : CategoryTheory.Bicategory.IsTwoFibreProduct PY)
     (houter : f' ≫ pY' ≅ pX')
     (hrestrict : f ≫ PY.fst ≅ PX.fst ≫ f')
     (hinner : f ≫ PY.snd ≅ PX.snd)
@@ -451,10 +453,10 @@ and is unconditional for the same reason. -/
 @[stacks 0CJC "finite"]
 theorem isFinite_iff_isFinite_ambient
     {iB : ℬ ⟶ ℬ'} {pX' : 𝒳' ⟶ ℬ'} {pY' : 𝒴' ⟶ ℬ'}
-    {PX : Bicategory.TwoCommSq pX' iB} {PY : Bicategory.TwoCommSq pY' iB}
+    {PX : CategoryTheory.Bicategory.TwoCommSq pX' iB} {PY : CategoryTheory.Bicategory.TwoCommSq pY' iB}
     {f : PX.pt ⟶ PY.pt} {f' : 𝒳' ⟶ 𝒴'}
     (hiB : Stack.IsThickening iB)
-    (hcartX : Bicategory.IsTwoFibreProduct PX) (hcartY : Bicategory.IsTwoFibreProduct PY)
+    (hcartX : CategoryTheory.Bicategory.IsTwoFibreProduct PX) (hcartY : CategoryTheory.Bicategory.IsTwoFibreProduct PY)
     (houter : f' ≫ pY' ≅ pX')
     (hrestrict : f ≫ PY.fst ≅ PX.fst ≫ f')
     (hinner : f ≫ PY.snd ≅ PX.snd)
@@ -481,3 +483,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

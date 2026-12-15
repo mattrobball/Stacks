@@ -56,6 +56,7 @@ equal to `L` because `L` is algebraically closed.
 * [Stacks Project, Tag 09HJ](https://stacks.math.columbia.edu/tag/09HJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -63,6 +64,7 @@ open TensorProduct
 universe u v w
 
 namespace AlgHom
+open scoped _root_.AlgHom
 
 /-- Two `R`-algebra maps from `A` to the base ring `R` with the same kernel are equal: such a
 map is determined on `x` by the unique scalar with `x - algebraMap R A (f x)` in its kernel. -/
@@ -76,6 +78,7 @@ theorem eq_of_ker_eq {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] {f g 
 end AlgHom
 
 namespace IsAlgClosed
+open scoped _root_.IsAlgClosed
 
 variable (L : Type u) {A : Type v} [Field L] [IsAlgClosed L] [CommRing A] [Algebra L A]
   [Module.Finite L A]
@@ -122,6 +125,7 @@ theorem algHomEquivPrimeSpectrum_asIdeal (f : A →ₐ[L] L) :
 end IsAlgClosed
 
 namespace Field
+open scoped _root_.Field
 
 variable (k : Type u) (E : Type v) (L : Type w) [Field k] [Field E] [Algebra k E]
   [FiniteDimensional k E] [Field L] [Algebra k L] [IsAlgClosed L]
@@ -155,3 +159,4 @@ theorem nat_card_primeSpectrum_tensorProduct_eq_finSepDegree :
 end Field
 
 end
+end Stacks

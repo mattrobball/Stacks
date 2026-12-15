@@ -42,7 +42,7 @@ equivalence that is already in the tree:
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe w v u
 
@@ -77,22 +77,22 @@ theorem isQuasicoherentOnSite_homology_tensorComplex_of_reindex
     (h : ∀ P L : CochainComplex
         (_root_.SheafOfModules.{w} (Tensor.ringSheaf.{u, v, w} (reindexCommRingGeneral J' e O))) ℤ,
       IsKFlat (reindexCommRingGeneral J' e O) P →
-      (∀ n : ℤ, ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
-        P).IsQuasicoherentOnSite) →
-      (∀ n : ℤ, ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
-        L).IsQuasicoherentOnSite) →
-      ∀ n : ℤ, ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
+      (∀ n : ℤ, (IsQuasicoherentOnSite ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
+        P))) →
+      (∀ n : ℤ, (IsQuasicoherentOnSite ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
+        L))) →
+      ∀ n : ℤ, (IsQuasicoherentOnSite ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
         (((Tensor.tensorComplex (reindexCommRingGeneral J' e O)).obj P).obj
-          L)).IsQuasicoherentOnSite)
+          L))))
     (P L : CochainComplex (_root_.SheafOfModules.{w} (Tensor.ringSheaf.{u, v, w} O)) ℤ)
     (hP : IsKFlat O P)
-    (hPq : ∀ n : ℤ, ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
-      P).IsQuasicoherentOnSite)
-    (hLq : ∀ n : ℤ, ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
-      L).IsQuasicoherentOnSite)
+    (hPq : ∀ n : ℤ, (IsQuasicoherentOnSite ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
+      P)))
+    (hLq : ∀ n : ℤ, (IsQuasicoherentOnSite ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
+      L)))
     (n : ℤ) :
-    ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
-      (((Tensor.tensorComplex O).obj P).obj L)).IsQuasicoherentOnSite := by
+    (IsQuasicoherentOnSite ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
+      (((Tensor.tensorComplex O).obj P).obj L))) := by
   let Φ := (reindexMod J' e O).functor
   let ε := TensorPower.whiskerTensorSheafIso (J' := J') O.obj
     (Tensor.ringSheaf.{u, v, w} O).property
@@ -108,26 +108,26 @@ theorem isQuasicoherentOnSite_homology_tensorComplex_of_reindex
       (Tensor.sheafTensor.{u, v, w} (reindexCommRingGeneral J' e O)) (reindexMod J' e O)
       ε hε₁ hε₂ P hP
   have hq : ∀ (M : CochainComplex (_root_.SheafOfModules.{w} (Tensor.ringSheaf.{u, v, w} O)) ℤ),
-      (∀ n : ℤ, ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
-        M).IsQuasicoherentOnSite) →
-      ∀ n : ℤ, ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
-        ((Φ.mapHomologicalComplex (ComplexShape.up ℤ)).obj M)).IsQuasicoherentOnSite :=
+      (∀ n : ℤ, (IsQuasicoherentOnSite ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
+        M))) →
+      ∀ n : ℤ, (IsQuasicoherentOnSite ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
+        ((Φ.mapHomologicalComplex (ComplexShape.up ℤ)).obj M))) :=
     fun M hM n =>
       have := hM n
-      _root_.SheafOfModules.IsQuasicoherentOnSite.of_iso
+      IsQuasicoherentOnSite.of_iso
         ((StacksDraft.PseudoCoherence.mapHomologicalComplexCompHomologyFunctorIso Φ n).app M).symm
         (isQuasicoherentOnSite_reindex e (Tensor.ringSheaf.{u, v, w} O) _)
   have key := h _ _ hKFlat (hq P hPq) (hq L hLq) n
-  have hΦ : ((Φ.mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+  have hΦ : (IsQuasicoherentOnSite ((Φ.mapHomologicalComplex (ComplexShape.up ℤ) ⋙
       HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
-        (((Tensor.tensorComplex O).obj P).obj L)).IsQuasicoherentOnSite :=
-    _root_.SheafOfModules.IsQuasicoherentOnSite.of_iso
+        (((Tensor.tensorComplex O).obj P).obj L))) :=
+    IsQuasicoherentOnSite.of_iso
       ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).mapIso
         (transportComplexIso (Tensor.sheafTensor.{u, v, w} O)
           (Tensor.sheafTensor.{u, v, w} (reindexCommRingGeneral J' e O)) Φ Φ Φ
           ε hε₁ hε₂ P L).symm) key
   exact isQuasicoherentOnSite_of_reindex' e (Tensor.ringSheaf.{u, v, w} O) _
-    (_root_.SheafOfModules.IsQuasicoherentOnSite.of_iso
+    (IsQuasicoherentOnSite.of_iso
       ((StacksDraft.PseudoCoherence.mapHomologicalComplexCompHomologyFunctorIso Φ n).app _) hΦ)
 
 end Stacks.SheafOfModules.SiteEquivalenceDerivedTensor

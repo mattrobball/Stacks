@@ -42,20 +42,20 @@ images of a sheaf of rings, which on sections is the given transformation. -/
 def pullbackRingSheafCongrMap (θ : Φ ⟶ Ψ) : pullbackRingSheaf J Φ O ⟶ pullbackRingSheaf J Ψ O where
   hom :=
     { app := fun X =>
-        letI := ringObjRing O (Φ ⋙ sectionsFunctor J X)
-        letI := ringObjRing O (Ψ ⋙ sectionsFunctor J X)
-        RingCat.ofHom (ringObjHom O (Functor.whiskerRight θ (sectionsFunctor J X)))
+        letI := CategoryTheory.Sheaf.ringObjRing O (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X)
+        letI := CategoryTheory.Sheaf.ringObjRing O (Ψ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X)
+        RingCat.ofHom (CategoryTheory.Sheaf.ringObjHom O (Functor.whiskerRight θ (CategoryTheory.Sheaf.sectionsFunctor J X)))
       naturality := fun X Y g => by
         refine RingCat.hom_ext (RingHom.ext fun x => ?_)
-        change (θ.app (ringSheaf O)).hom.app Y ((Φ.obj (ringSheaf O)).obj.map g x) =
-          (Ψ.obj (ringSheaf O)).obj.map g ((θ.app (ringSheaf O)).hom.app X x)
-        exact NatTrans.naturality_apply (θ.app (ringSheaf O)).hom g x }
+        change (θ.app (CategoryTheory.Sheaf.ringSheaf O)).hom.app Y ((Φ.obj (CategoryTheory.Sheaf.ringSheaf O)).obj.map g x) =
+          (Ψ.obj (CategoryTheory.Sheaf.ringSheaf O)).obj.map g ((θ.app (CategoryTheory.Sheaf.ringSheaf O)).hom.app X x)
+        exact NatTrans.naturality_apply (θ.app (CategoryTheory.Sheaf.ringSheaf O)).hom g x }
 
 omit [J.HasSheafCompose (forget AddCommGrpCat.{ww})]
   [K.HasSheafCompose (forget AddCommGrpCat.{ww'})] [J.HasSheafCompose (forget RingCat.{ww})] in
 theorem pullbackRingSheafCongrMap_hom_app_apply (θ : Φ ⟶ Ψ) (X : Cᵒᵖ)
     (r : (pullbackRingSheaf J Φ O).obj.obj X) :
-    ((pullbackRingSheafCongrMap J O θ).hom.app X).hom r = (θ.app (ringSheaf O)).hom.app X r :=
+    ((pullbackRingSheafCongrMap J O θ).hom.app X).hom r = (θ.app (CategoryTheory.Sheaf.ringSheaf O)).hom.app X r :=
   rfl
 
 omit [J.HasSheafCompose (forget AddCommGrpCat.{ww})]
@@ -68,13 +68,13 @@ def pullbackRingSheafCongr : pullbackRingSheaf J Φ O ≅ pullbackRingSheaf J Ψ
   hom_inv_id := by
     apply Sheaf.hom_ext
     refine NatTrans.ext (funext fun X ↦ RingCat.hom_ext (RingHom.ext fun x ↦ ?_))
-    change (e.inv.app (ringSheaf O)).hom.app X ((e.hom.app (ringSheaf O)).hom.app X x) = x
-    exact congrFun (congrArg (fun m ↦ m.hom.app X) (e.hom_inv_id_app (ringSheaf O))) x
+    change (e.inv.app (CategoryTheory.Sheaf.ringSheaf O)).hom.app X ((e.hom.app (CategoryTheory.Sheaf.ringSheaf O)).hom.app X x) = x
+    exact congrFun (congrArg (fun m ↦ m.hom.app X) (e.hom_inv_id_app (CategoryTheory.Sheaf.ringSheaf O))) x
   inv_hom_id := by
     apply Sheaf.hom_ext
     refine NatTrans.ext (funext fun X ↦ RingCat.hom_ext (RingHom.ext fun x ↦ ?_))
-    change (e.hom.app (ringSheaf O)).hom.app X ((e.inv.app (ringSheaf O)).hom.app X x) = x
-    exact congrFun (congrArg (fun m ↦ m.hom.app X) (e.inv_hom_id_app (ringSheaf O))) x
+    change (e.hom.app (CategoryTheory.Sheaf.ringSheaf O)).hom.app X ((e.inv.app (CategoryTheory.Sheaf.ringSheaf O)).hom.app X x) = x
+    exact congrFun (congrArg (fun m ↦ m.hom.app X) (e.inv_hom_id_app (CategoryTheory.Sheaf.ringSheaf O))) x
 
 variable (G : SheafOfModules.{ww'} O)
 
@@ -86,16 +86,16 @@ def pullbackModuleCongrApp (X : Cᵒᵖ) :
       ((SheafOfModules.restrictScalars (pullbackRingSheafCongr J e O).hom).obj
         (pullbackModuleObj J Ψ O G)).val.obj X :=
   letI : Module ((pullbackRingSheaf J Φ O).obj.obj X) ((pullbackModuleAb J Φ O G).obj X) :=
-    moduleObjModule O G (Φ ⋙ sectionsFunctor J X)
+    CategoryTheory.Sheaf.moduleObjModule O G (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X)
   ModuleCat.ofHom
     (X := ModuleCat.of ((pullbackRingSheaf J Φ O).obj.obj X) ((pullbackModuleAb J Φ O G).obj X))
     (Y := (ModuleCat.restrictScalars ((pullbackRingSheafCongr J e O).hom.hom.app X).hom).obj
       ((pullbackModuleObj J Ψ O G).val.obj X))
-    { toFun := (Functor.whiskerRight e.hom (sectionsFunctor J X)).app (moduleSheaf O G)
-      map_add' := fun x y => moduleAddObj_naturality O G
-        (Functor.whiskerRight e.hom (sectionsFunctor J X)) x y
-      map_smul' := fun r x => moduleSMulObj_naturality O G
-        (Functor.whiskerRight e.hom (sectionsFunctor J X)) r x }
+    { toFun := (Functor.whiskerRight e.hom (CategoryTheory.Sheaf.sectionsFunctor J X)).app (CategoryTheory.Sheaf.moduleSheaf O G)
+      map_add' := fun x y => CategoryTheory.Sheaf.moduleAddObj_naturality O G
+        (Functor.whiskerRight e.hom (CategoryTheory.Sheaf.sectionsFunctor J X)) x y
+      map_smul' := fun r x => CategoryTheory.Sheaf.moduleSMulObj_naturality O G
+        (Functor.whiskerRight e.hom (CategoryTheory.Sheaf.sectionsFunctor J X)) r x }
 
 /-- The inverse direction of `pullbackModuleCongrApp`. -/
 def pullbackModuleCongrAppInv (X : Cᵒᵖ) :
@@ -103,21 +103,21 @@ def pullbackModuleCongrAppInv (X : Cᵒᵖ) :
         (pullbackModuleObj J Ψ O G)).val.obj X ⟶
       (pullbackModuleObj J Φ O G).val.obj X :=
   letI : Module ((pullbackRingSheaf J Φ O).obj.obj X) ((pullbackModuleAb J Φ O G).obj X) :=
-    moduleObjModule O G (Φ ⋙ sectionsFunctor J X)
+    CategoryTheory.Sheaf.moduleObjModule O G (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X)
   ModuleCat.ofHom
     (Y := ModuleCat.of ((pullbackRingSheaf J Φ O).obj.obj X) ((pullbackModuleAb J Φ O G).obj X))
     (X := (ModuleCat.restrictScalars ((pullbackRingSheafCongr J e O).hom.hom.app X).hom).obj
       ((pullbackModuleObj J Ψ O G).val.obj X))
-    { toFun := (Functor.whiskerRight e.inv (sectionsFunctor J X)).app (moduleSheaf O G)
-      map_add' := fun x y => moduleAddObj_naturality O G
-        (Functor.whiskerRight e.inv (sectionsFunctor J X)) x y
+    { toFun := (Functor.whiskerRight e.inv (CategoryTheory.Sheaf.sectionsFunctor J X)).app (CategoryTheory.Sheaf.moduleSheaf O G)
+      map_add' := fun x y => CategoryTheory.Sheaf.moduleAddObj_naturality O G
+        (Functor.whiskerRight e.inv (CategoryTheory.Sheaf.sectionsFunctor J X)) x y
       map_smul' := fun r x => by
-        have h := moduleSMulObj_naturality O G
-          (Functor.whiskerRight e.inv (sectionsFunctor J X))
-          ((Functor.whiskerRight e.hom (sectionsFunctor J X)).app (ringSheaf O) r) x
-        have hr : (Functor.whiskerRight e.inv (sectionsFunctor J X)).app (ringSheaf O)
-            ((Functor.whiskerRight e.hom (sectionsFunctor J X)).app (ringSheaf O) r) = r :=
-          congrFun (congrArg (fun m ↦ m.hom.app X) (e.hom_inv_id_app (ringSheaf O))) r
+        have h := CategoryTheory.Sheaf.moduleSMulObj_naturality O G
+          (Functor.whiskerRight e.inv (CategoryTheory.Sheaf.sectionsFunctor J X))
+          ((Functor.whiskerRight e.hom (CategoryTheory.Sheaf.sectionsFunctor J X)).app (CategoryTheory.Sheaf.ringSheaf O) r) x
+        have hr : (Functor.whiskerRight e.inv (CategoryTheory.Sheaf.sectionsFunctor J X)).app (CategoryTheory.Sheaf.ringSheaf O)
+            ((Functor.whiskerRight e.hom (CategoryTheory.Sheaf.sectionsFunctor J X)).app (CategoryTheory.Sheaf.ringSheaf O) r) = r :=
+          congrFun (congrArg (fun m ↦ m.hom.app X) (e.hom_inv_id_app (CategoryTheory.Sheaf.ringSheaf O))) r
         rw [hr] at h
         exact h }
 
@@ -134,17 +134,17 @@ def pullbackModuleObjCongr :
                   hom_inv_id := by
                     refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
                     exact congrFun (congrArg (fun m ↦ m.hom.app X)
-                      (e.hom_inv_id_app (moduleSheaf O G))) x
+                      (e.hom_inv_id_app (CategoryTheory.Sheaf.moduleSheaf O G))) x
                   inv_hom_id := by
                     refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
                     exact congrFun (congrArg (fun m ↦ m.hom.app X)
-                      (e.inv_hom_id_app (moduleSheaf O G))) x })
+                      (e.inv_hom_id_app (CategoryTheory.Sheaf.moduleSheaf O G))) x })
       (fun {X Y} g => by
         refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
-        change (e.hom.app (moduleSheaf O G)).hom.app Y
-            ((Φ.obj (moduleSheaf O G)).obj.map g x) =
-          (Ψ.obj (moduleSheaf O G)).obj.map g ((e.hom.app (moduleSheaf O G)).hom.app X x)
-        exact NatTrans.naturality_apply (e.hom.app (moduleSheaf O G)).hom g x))
+        change (e.hom.app (CategoryTheory.Sheaf.moduleSheaf O G)).hom.app Y
+            ((Φ.obj (CategoryTheory.Sheaf.moduleSheaf O G)).obj.map g x) =
+          (Ψ.obj (CategoryTheory.Sheaf.moduleSheaf O G)).obj.map g ((e.hom.app (CategoryTheory.Sheaf.moduleSheaf O G)).hom.app X x)
+        exact NatTrans.naturality_apply (e.hom.app (CategoryTheory.Sheaf.moduleSheaf O G)).hom g x))
 
 /-- **The inverse images of sheaves of modules along isomorphic inverse-image functors are
 isomorphic functors**, the target read over `Φ⁻¹O` by restriction of scalars along
@@ -156,13 +156,13 @@ def pullbackModuleFunctorCongr :
   NatIso.ofComponents (pullbackModuleObjCongr J e O) fun {G G'} φ => by
     refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun X => ?_)
     refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
-    change (e.hom.app (moduleSheaf O G')).hom.app X
-        (((Φ.map ((moduleSheafFunctor O).map φ)).hom.app X) x) =
-      ((Ψ.map ((moduleSheafFunctor O).map φ)).hom.app X)
-        ((e.hom.app (moduleSheaf O G)).hom.app X x)
+    change (e.hom.app (CategoryTheory.Sheaf.moduleSheaf O G')).hom.app X
+        (((Φ.map ((CategoryTheory.Sheaf.moduleSheafFunctor O).map φ)).hom.app X) x) =
+      ((Ψ.map ((CategoryTheory.Sheaf.moduleSheafFunctor O).map φ)).hom.app X)
+        ((e.hom.app (CategoryTheory.Sheaf.moduleSheaf O G)).hom.app X x)
     exact CategoryTheory.Functor.natTrans_app_map_apply
-      (Functor.whiskerRight e.hom (sectionsFunctor J X))
-      ((moduleSheafFunctor O).map φ) x
+      (Functor.whiskerRight e.hom (CategoryTheory.Sheaf.sectionsFunctor J X))
+      ((CategoryTheory.Sheaf.moduleSheafFunctor O).map φ) x
 
 end Stacks.Sheaves.ToposPullback
 

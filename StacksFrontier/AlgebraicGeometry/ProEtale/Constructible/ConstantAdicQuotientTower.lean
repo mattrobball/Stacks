@@ -109,13 +109,13 @@ universe u v w r
 namespace AlgebraicGeometry.ProEtale
 
 /-- The small pro-étale site of `X` has a terminal object, the identity of `X`. -/
-instance (X : Scheme.{u}) : HasTerminal X.ProEt := (isTerminalProEtId X).hasTerminal
+instance _root_.Stacks.AlgebraicGeometry.ProEtale.instHasTerminalProEt_stacksFrontier (X : Scheme.{u}) : HasTerminal X.ProEt := (Stacks.AlgebraicGeometry.ProEtale.isTerminalProEtId X).hasTerminal
 
 end AlgebraicGeometry.ProEtale
 
 namespace Stacks.ModuleSheaf
 
-open AlgebraicGeometry.ProEtale (adicQuotientModuleSystem adicQuotientCone
+open _root_.Stacks.AlgebraicGeometry.ProEtale (adicQuotientModuleSystem adicQuotientCone
   surjective_adicQuotient_transitionMap)
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) [HasTerminal C]
@@ -408,7 +408,7 @@ omit [J.WEqualsLocallyBijective (ModuleCat.{w} Λ)]
 epimorphism. -/
 theorem epi_constantAdicQuotientTower_map ⦃m n : ℕᵒᵖ⦄ (f : m ⟶ n) :
     Epi ((constantAdicQuotientTower J Λ I M).map f) := by
-  refine Functor.epi_map_of_epi_succ (fun k => ?_) f
+  refine CategoryTheory.Functor.epi_map_of_epi_succ (fun k => ?_) f
   have : Epi ((adicQuotientModuleSystem Λ I M).map (homOfLE (Nat.le_succ k)).op) :=
     (ModuleCat.epi_iff_surjective _).2 (surjective_adicQuotient_transitionMap Λ I M k)
   exact epi_constantSheaf_map J Λ
@@ -454,7 +454,7 @@ theorem descendsIsos_of_isQuotientBy_map
       IsQuotientBy J Λ (I ^ n.unop) (A.obj m) (A.obj n) (A.map f))
     (hB : ∀ ⦃m n : ℕᵒᵖ⦄ (f : m ⟶ n),
       IsQuotientBy J Λ (I ^ n.unop) (B.obj m) (B.obj n) (B.map f)) :
-    Functor.DescendsIsos A B := by
+    CategoryTheory.Functor.DescendsIsos A B := by
   intro m n f α
   exact ⟨isQuotientByIso (hA f) (isQuotientBy_of_iso α (hB f)),
     isQuotientByIso_hom_comp (hA f) (isQuotientBy_of_iso α (hB f))⟩
@@ -462,7 +462,7 @@ theorem descendsIsos_of_isQuotientBy_map
 /-- Isomorphisms descend along the transition maps of the tower of constant sheaves of the adic
 quotients of `M`. -/
 theorem descendsIsos_constantAdicQuotientTower_self :
-    Functor.DescendsIsos (constantAdicQuotientTower J Λ I M)
+    CategoryTheory.Functor.DescendsIsos (constantAdicQuotientTower J Λ I M)
       (constantAdicQuotientTower J Λ I M) :=
   descendsIsos_of_isQuotientBy_map J Λ I (isQuotientBy_constantAdicQuotientTower_map J Λ I M)
     (isQuotientBy_constantAdicQuotientTower_map J Λ I M)
@@ -474,7 +474,7 @@ theorem descendsIsos_constantAdicQuotientTower
     (Q : ℕᵒᵖ ⥤ Sheaf J (ModuleCat.{w} Λ))
     (q : (Functor.const ℕᵒᵖ).obj F ⟶ Q)
     (hq : ∀ n : ℕ, IsQuotientBy J Λ (I ^ n) F (Q.obj (op n)) (q.app (op n))) :
-    Functor.DescendsIsos (constantAdicQuotientTower J Λ I M) Q :=
+    CategoryTheory.Functor.DescendsIsos (constantAdicQuotientTower J Λ I M) Q :=
   descendsIsos_of_isQuotientBy_map J Λ I (isQuotientBy_constantAdicQuotientTower_map J Λ I M)
     (fun {m n} f => by
       rw [show f = (homOfLE (leOfHom f.unop)).op from Subsingleton.elim _ _]

@@ -42,9 +42,10 @@ at the trivial submonoid.
 * [Stacks Project, Tag 0C1E](https://stacks.math.columbia.edu/tag/0C1E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace IsLocalRing Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace IsLocalRing Opposite
 open Stacks.RelativeDifferentialStalk Stacks.RelativeDifferentialStalkMap
 open Stacks.SmoothAtJacobian
 open scoped TensorProduct
@@ -52,57 +53,58 @@ open scoped TensorProduct
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The germ at a point of the structure sheaf of the spectrum of a field, out of the whole
 space, is an isomorphism: the spectrum of a field is a single point, at which the stalk is the
 field itself. -/
-theorem isIso_germ_top_spec_field {k : Type u} [Field k] (x : Spec (.of k)) :
-    IsIso ((Spec (.of k)).presheaf.germ ⊤ x trivial) := by
+theorem isIso_germ_top_spec_field {k : Type u} [Field k] (x : AlgebraicGeometry.Spec (.of k)) :
+    IsIso ((AlgebraicGeometry.Spec (.of k)).presheaf.germ ⊤ x trivial) := by
   obtain rfl : x = closedPoint k := Subsingleton.elim _ _
-  rw [← ΓSpecIso_hom_stalkClosedPointIso_inv]
+  rw [← AlgebraicGeometry.ΓSpecIso_hom_stalkClosedPointIso_inv]
   infer_instance
 
 /-- The identification of a field with the local ring of its spectrum at a point. -/
-noncomputable def specFieldStalkIso {k : Type u} [Field k] (x : Spec (.of k)) :
-    CommRingCat.of k ≅ (Spec (.of k)).presheaf.stalk x :=
+noncomputable def specFieldStalkIso {k : Type u} [Field k] (x : AlgebraicGeometry.Spec (.of k)) :
+    CommRingCat.of k ≅ (AlgebraicGeometry.Spec (.of k)).presheaf.stalk x :=
   have := isIso_germ_top_spec_field x
-  (Scheme.ΓSpecIso (.of k)).symm ≪≫ asIso ((Spec (.of k)).presheaf.germ ⊤ x trivial)
+  (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).symm ≪≫ asIso ((AlgebraicGeometry.Spec (.of k)).presheaf.germ ⊤ x trivial)
 
 /-- `AlgebraicGeometry.specFieldStalkIso` followed by the stalk map of a morphism to the spectrum
 of a field is the `k`-algebra structure that the global sections of the structure morphism induce
 on the local ring of the source. -/
-theorem specFieldStalkIso_hom_comp_stalkMap {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (x : X) :
+theorem specFieldStalkIso_hom_comp_stalkMap {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) :
     (specFieldStalkIso (f x)).hom ≫ f.stalkMap x =
-      (Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial := by
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial := by
   have hhom : (specFieldStalkIso (f x)).hom =
-      (Scheme.ΓSpecIso (.of k)).inv ≫ (Spec (.of k)).presheaf.germ ⊤ (f x) trivial := rfl
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (AlgebraicGeometry.Spec (.of k)).presheaf.germ ⊤ (f x) trivial := rfl
   rw [hhom, Category.assoc]
   congr 1
-  simpa using Scheme.Hom.germ_stalkMap f ⊤ x trivial
+  simpa using AlgebraicGeometry.Scheme.Hom.germ_stalkMap f ⊤ x trivial
 
 /-- **The stalk map of a morphism smooth at a point is essentially of finite type.** Smoothness
 at `x` gives an open neighbourhood on which the morphism is smooth, hence locally of finite type,
 and the stalk map is unchanged by restriction to it. -/
-theorem smoothAt_stalk_essFiniteType {X S : Scheme.{u}}
+theorem smoothAt_stalk_essFiniteType {X S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (x : X) (hsm : InfinitesimalLifting.SmoothAt f x) :
     (f.stalkMap x).hom.EssFiniteType := by
   obtain ⟨W, hxW, hW⟩ := hsm
   let g := f.resLE ⊤ W le_top
   let y : W.toScheme := ⟨x, hxW⟩
-  have : Smooth g := hW
+  have : AlgebraicGeometry.Smooth g := hW
   exact (RingHom.EssFiniteType.respectsIso.arrow_mk_iso_iff
     (f.resLEStalkMap (U := ⊤) (V := W) le_top y)).mp
-      (LocallyOfFiniteType.stalkMap g y)
+      (AlgebraicGeometry.LocallyOfFiniteType.stalkMap g y)
 
 /-- **At a point where a scheme over a field is smooth, its local ring is essentially of finite
 type and formally smooth over the field.** Both properties transport from the stalk map of the
 structure morphism along `AlgebraicGeometry.specFieldStalkIso`. -/
 theorem smoothAt_field_stalk_properties {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X)
     (hsm : InfinitesimalLifting.SmoothAt f x) :
     letI : Algebra k (X.presheaf.stalk x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
         X.presheaf.germ ⊤ x trivial).hom.toAlgebra
     Algebra.EssFiniteType k (X.presheaf.stalk x) ∧
       Algebra.FormallySmooth k (X.presheaf.stalk x) := by
@@ -116,7 +118,7 @@ theorem smoothAt_field_stalk_properties {k : Type u} [Field k]
 /-- **The scheme-theoretic fibre of a morphism to the spectrum of a field is the whole source**,
 so local dimension is computed in either. -/
 theorem topologicalKrullDimAt_fiber_eq {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (x : X) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) :
     topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = topologicalKrullDimAt X x := by
   let e : (f ⁻¹' {f x}) ≃ₜ X :=
     (Homeomorph.setCongr (by ext z; simp [Subsingleton.elim (f z) (f x)])).trans
@@ -130,17 +132,17 @@ local ring has Krull dimension one.** Local dimension at a closed point of a sch
 finite type over a field is the Krull dimension of its local ring, and both local dimension and
 local ring are unchanged on restricting to a smooth open neighbourhood. -/
 theorem ringKrullDim_stalk_eq_one_of_smoothAt {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X)
     (hx : IsClosed ({x} : Set X)) (hsm : InfinitesimalLifting.SmoothAt f x)
     (hdim : topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = 1) :
     ringKrullDim (X.presheaf.stalk x) = 1 := by
   obtain ⟨W, hxW, hW⟩ := hsm
   let y : W.toScheme := ⟨x, hxW⟩
   let g := W.ι ≫ f
-  have : Smooth g := by
+  have : AlgebraicGeometry.Smooth g := by
     dsimp [g]
     rw [← f.resLE_comp_ι (U := ⊤) (V := W) le_top]
-    have : Smooth (f.resLE ⊤ W le_top) := hW
+    have : AlgebraicGeometry.Smooth (f.resLE ⊤ W le_top) := hW
     infer_instance
   have hy : IsClosed ({y} : Set W.toScheme) := by
     convert hx.preimage W.ι.continuous using 1
@@ -150,7 +152,7 @@ theorem ringKrullDim_stalk_eq_one_of_smoothAt {k : Type u} [Field k]
   have hd := topologicalKrullDimAt_eq_krullDimOfRing_stalk k W.toScheme g y hy
   rw [topologicalKrullDimAt_fiber_eq f x] at hdim
   have hdW : topologicalKrullDimAt W.toScheme y = 1 :=
-    (W.ι.isOpenEmbedding.topologicalKrullDimAt_eq y).symm.trans hdim
+    ((Topology.IsOpenEmbedding.topologicalKrullDimAt_eq W.ι.isOpenEmbedding y)).symm.trans hdim
   rw [hd] at hdW
   exact (asIso (W.ι.stalkMap y)).commRingCatIsoToRingEquiv.ringKrullDim.trans hdW
 
@@ -160,9 +162,9 @@ local ring over that field**, compatibly with universal differentials.
 This is `Stacks.RelativeDifferentialStalkMap.relativeDifferentialsStalkKaehlerEquiv` with the
 base ring changed from the local ring `𝒪_{Spec k, f x}` of the base to `k` itself. -/
 theorem exists_relativeDifferentialStalk_kaehlerEquiv {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (x : X) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) :
     letI : Algebra k (X.presheaf.stalk x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
         X.presheaf.germ ⊤ x trivial).hom.toAlgebra
     letI := relativeDifferentialStalkModule f x
     ∃ e : relativeDifferentialStalk f x ≃ₗ[X.presheaf.stalk x] Ω[X.presheaf.stalk x⁄k],
@@ -173,9 +175,9 @@ theorem exists_relativeDifferentialStalk_kaehlerEquiv {k : Type u} [Field k]
           KaehlerDifferential.D k (X.presheaf.stalk x) ((X.presheaf.germ U x hxU).hom a) := by
   classical
   let R := X.presheaf.stalk x
-  let B := (Spec (.of k)).presheaf.stalk (f x)
+  let B := (AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f x)
   let eK : CommRingCat.of k ≅ B := specFieldStalkIso (f x)
-  let _ : Algebra k R := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+  let _ : Algebra k R := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
     X.presheaf.germ ⊤ x trivial).hom.toAlgebra
   let _ : Algebra k B := eK.hom.hom.toAlgebra
   let _ : Algebra B R := algebraStalkMap f x
@@ -204,13 +206,13 @@ relative dimension one and with separable residue field, the differential of any
 freely generates the stalk of relative differentials. -/
 @[stacks 0C1E]
 theorem differential_uniformizer_basis
-    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     (x : X) (hx : IsClosed ({x} : Set X))
     (hsm : InfinitesimalLifting.SmoothAt f x)
     (hdim : topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = 1)
     (hsep :
       letI : Algebra k (X.residueField x) :=
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
       Algebra.IsSeparable k (X.residueField x))
     (s : X.presheaf.stalk x)
     (hs : maximalIdeal (X.presheaf.stalk x) = Ideal.span {s})
@@ -225,10 +227,10 @@ theorem differential_uniformizer_basis
   classical
   let R := X.presheaf.stalk x
   let _ : Algebra k R :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
       X.presheaf.germ ⊤ x trivial).hom.toAlgebra
   let _ : Algebra k (ResidueField R) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
   let _ : IsScalarTower k R (ResidueField R) := IsScalarTower.of_algebraMap_eq' rfl
   let _ : Algebra.IsSeparable k (ResidueField R) := hsep
   let _ : Algebra.FormallyEtale k (ResidueField R) :=
@@ -247,3 +249,4 @@ theorem differential_uniformizer_basis
 end AlgebraicGeometry
 
 end
+end Stacks

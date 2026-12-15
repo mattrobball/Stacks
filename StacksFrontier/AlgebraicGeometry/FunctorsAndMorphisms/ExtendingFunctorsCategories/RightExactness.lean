@@ -38,11 +38,13 @@ subdiagrams, all inside the given module universe.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 add_to_stacks 0GP6 "part (1), additivity" ModuleCat.filteredColimitExtension_additive
 add_to_stacks 0GP6 "part (1), arbitrary direct sums"
@@ -62,3 +64,4 @@ lemma FGFilteredColimitExtension.preservesFiniteColimits
   preservesFiniteColimits_of_finiteModuleRestriction A B F E.functor E.iso
 
 end ModuleCat
+end Stacks

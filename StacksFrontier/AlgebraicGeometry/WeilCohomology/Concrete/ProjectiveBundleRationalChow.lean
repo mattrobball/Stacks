@@ -74,7 +74,7 @@ section FlatGysin
 
 variable (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] {f : X ⟶ Y} [LocallyOfFiniteType f] [Flat f]
-  (hf : f ≫ sY = sX) (hlci : IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f)
+  (hf : f ≫ sY = sX) (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) (h : GysinMapExists f)
   (m : ℕ) (hm : AlgebraicGeometry.RelativeDimension f m)
 
 /-- **The homogeneous parts of the Gysin map of a flat morphism** (Stacks 0FF4): for `f` flat of
@@ -124,7 +124,7 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFin
 first Chern class. -/
 theorem chernCharacterVectorBundle_classOf_one_of_isInvertible :
     letI := Stacks.ModuleDescent.isFiniteLocallyFreeOfRank_one_of_isInvertible X L inferInstance
-    chernCharacterVectorBundle C sX (VectorBundleKZero.classOf X L) 1 =
+    chernCharacterVectorBundle C sX (AlgebraicGeometry.VectorBundleKZero.classOf X L) 1 =
       (1 : ℚ) ⊗ₜ[ℤ] totalChern C sX L 1 1 := by
   let := Stacks.ModuleDescent.isFiniteLocallyFreeOfRank_one_of_isInvertible X L inferInstance
   have := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree L 1
@@ -162,7 +162,7 @@ theorem chowCohomologyCap_totalChern_one_heq (k : ℤ) (x : chowGroup C sX k) :
 theorem rationalChernCharacterComponentCap_one_of_tmul (m : ℤ) (r : ℚ) (z : chowGroup C sX m) :
     letI := Stacks.ModuleDescent.isFiniteLocallyFreeOfRank_one_of_isInvertible X L inferInstance
     haveI := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree L 1
-    rationalChernCharacterComponentCap C sX 1 (1 ⊗ₜ VectorBundleKZero.classOf X L)
+    rationalChernCharacterComponentCap C sX 1 (1 ⊗ₜ AlgebraicGeometry.VectorBundleKZero.classOf X L)
         (DirectSum.of (fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sX j) m (r ⊗ₜ z)) =
       DirectSum.of (fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sX j) (m - 1)
         (r ⊗ₜ (invCap C sX L).capOnChow C sX (m - 1) (chowGroupCast C sX (by omega) z)) := by
@@ -178,7 +178,7 @@ end FirstChern
 section Product
 
 variable {C : ChowSituation.{u}} {X : Scheme.{u}} {sX : X ⟶ C.S} [LocallyOfFiniteType sX]
-  [IsNoetherian X] [IsAffineHom (pullback.diagonal (terminal.from X))] (hX : IsRegular X)
+  [AlgebraicGeometry.IsNoetherian X] [IsAffineHom (pullback.diagonal (terminal.from X))] (hX : AlgebraicGeometry.IsRegular X)
   (hb : ∃ lo hi : ℤ, ∀ x : X, lo ≤ relativeDimension C.dimensionFunction sX x ∧
     relativeDimension C.dimensionFunction sX x ≤ hi)
 
@@ -186,7 +186,7 @@ variable {C : ChowSituation.{u}} {X : Scheme.{u}} {sX : X ⟶ C.S} [LocallyOfFin
 `(ch_p(α') ∩ [X]) · β = ch_p(α') ∩ β`, the operator `ch_p(α') ∩ -` commuting with every
 `ch(β') ∩ -`. -/
 theorem rationalIntersectionProduct_rationalChernCharacterComponentCap (p : ℕ)
-    (a : ℚ ⊗[ℤ] VectorBundleKZero X)
+    (a : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero X)
     (β : DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sX j) :
     rationalIntersectionProduct hX hb
         (rationalChernCharacterComponentCap C sX p a (rationalFundamentalClass C sX)) β =
@@ -218,7 +218,7 @@ def rationalFirstChernClass (Y : (SmoothProjectiveScheme k).FullSubcategory)
     (L : Y.obj.left.Modules) :
     smoothRationalChowRing (k := k) Y.obj.hom :=
   smoothChowEquiv Y.obj.hom (rationalChernCharacterComponentCap (fieldChowSituation k) Y.obj.hom 1
-    (1 ⊗ₜ VectorBundleKZero.classOf _ L)
+    (1 ⊗ₜ AlgebraicGeometry.VectorBundleKZero.classOf _ L)
     (rationalFundamentalClass (fieldChowSituation k) Y.obj.hom))
 
 /-- Proper pushforward `f_* : CH^*(X) ⊗ 𝐐 ⟶ CH^*(Y) ⊗ 𝐐` along a morphism of smooth projective
@@ -251,10 +251,10 @@ theorem rationalPush_mul_smoothGysinRingHom {X Y : (SmoothProjectiveScheme k).Fu
   obtain ⟨β, rfl⟩ := (smoothChowEquiv Y.obj.hom).surjective y
   rw [smoothGysinRingHom_equiv, RationalIntersectionRing.equiv_mul_equiv]
   have := rationalProperChowPushforward_rationalIntersectionProduct_lciGysinRational
-    (C := fieldChowSituation k) (Over.w f.hom) (isRegular_of_smooth_over_field X.obj.hom)
-    (isRegular_of_smooth_over_field Y.obj.hom)
-    (topologicalKrullDim_ne_top_of_isProper k X.obj.hom)
-    (topologicalKrullDim_ne_top_of_isProper k Y.obj.hom)
+    (C := fieldChowSituation k) (Over.w f.hom) (AlgebraicGeometry.isRegular_of_smooth_over_field X.obj.hom)
+    (AlgebraicGeometry.isRegular_of_smooth_over_field Y.obj.hom)
+    (AlgebraicGeometry.topologicalKrullDim_ne_top_of_isProper k X.obj.hom)
+    (AlgebraicGeometry.topologicalKrullDim_ne_top_of_isProper k Y.obj.hom)
     (GysinMapExists.of_smooth_source f.hom.left Y.obj.hom X.obj.hom (Over.w f.hom)) α β
   exact congrArg (smoothChowEquiv Y.obj.hom) this
 
@@ -309,7 +309,7 @@ theorem rationalFirstChernClass_pow_mul_smoothChowEquiv_of
 rings: `f^!(r ⊗ β) = r ⊗ f^*β` for `f` flat of relative dimension `m` and `β ∈ CH_j(Y)`. -/
 theorem smoothGysinRingHom_smoothChowEquiv_of_flat
     {X Y : (SmoothProjectiveScheme k).FullSubcategory}
-    (f : X ⟶ Y) [Flat f.hom.left] (m : ℕ) (hm : RelativeDimension f.hom.left m) (j : ℤ) (r : ℚ)
+    (f : X ⟶ Y) [Flat f.hom.left] (m : ℕ) (hm : AlgebraicGeometry.RelativeDimension f.hom.left m) (j : ℤ) (r : ℚ)
     (β : chowGroup (fieldChowSituation k) Y.obj.hom j) :
     smoothGysinRingHom X.obj.hom Y.obj.hom (Over.w f.hom)
         (smoothChowEquiv Y.obj.hom (DirectSum.of (fun _ : ℤ => ℚ ⊗[ℤ] _) j (r ⊗ₜ β) :
@@ -341,8 +341,8 @@ end Classes
 section Bundle
 
 variable {X₀ : Scheme.{u}} (E : X₀.Modules) (n : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)]
-  [SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
   {Q U : (SmoothProjectiveScheme k).FullSubcategory} (q : Q ⟶ U) (g : U.obj.left ⟶ X₀)
   (h : Q.obj.left ⟶ Stacks.Chow.bundle E)
   (hsq : IsPullback q.hom.left h g (Stacks.Chow.bundleProj E))
@@ -359,9 +359,9 @@ theorem flat_of_isPullback_bundleProj : Flat q.hom.left := by
 include hsq in
 /-- A base change `q` of the projective bundle `𝐏(ℰ) ⟶ X₀` of a module of rank `n + 1` has relative
 dimension `n` (Stacks 02NK). -/
-theorem relativeDimension_of_isPullback_bundleProj : RelativeDimension q.hom.left n := by
+theorem relativeDimension_of_isPullback_bundleProj : AlgebraicGeometry.RelativeDimension q.hom.left n := by
   let := locallyOfFiniteType_bundleProj E n
-  exact RelativeDimension.of_isPullback hsq.flip (relativeDimension_bundleProj E n)
+  exact AlgebraicGeometry.RelativeDimension.of_isPullback hsq.flip (relativeDimension_bundleProj E n)
 
 include hsq eL
 

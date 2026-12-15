@@ -79,9 +79,9 @@ Write `x = ι e` with `e ∈ ℤ`, which is possible because `ι` is the isomorp
 Stacks 01XT evaluates `χ(𝒪(f)) = binom(f + m, m) ≥ binom(m + 1, m) = m + 1 ≥ 2`, contradicting
 the value `1`. -/
 theorem eq_zero_of_eulerChar_zsmul_eq_one {F : Scheme.{u}} (m : ℕ) (hm : 0 < m)
-    (ι : ℤ ≃+ F.picardGroup) (χ : F.picardGroup → ℤ)
+    (ι : ℤ ≃+ (AlgebraicGeometry.Scheme.picardGroup F)) (χ : (AlgebraicGeometry.Scheme.picardGroup F) → ℤ)
     (hχ : ∀ e : ℕ, χ (ι (e : ℤ)) = (((e + m).choose m : ℕ) : ℤ))
-    (x : F.picardGroup) (hx : ∀ s : ℤ, χ (s • x) = 1) : x = 0 := by
+    (x : (AlgebraicGeometry.Scheme.picardGroup F)) (hx : ∀ s : ℤ, χ (s • x) = 1) : x = 0 := by
   have hxe : ∀ s : ℤ, χ (ι (s * ι.symm x)) = 1 := fun s => by
     rw [← smul_eq_mul, map_zsmul, AddEquiv.apply_symm_apply]
     exact hx s
@@ -108,14 +108,14 @@ theorem eq_zero_of_eulerChar_zsmul_eq_one {F : Scheme.{u}} (m : ℕ) (hm : 0 < m
 on `ℙᵐ_k` whose every tensor power has the Euler characteristic of the trivial module is
 trivial. -/
 theorem isTrivial_of_eulerChar_zsmul_eq_one {F : Scheme.{u}} (m : ℕ) (hm : 0 < m)
-    (ι : ℤ ≃+ F.picardGroup) (χ : F.picardGroup → ℤ)
+    (ι : ℤ ≃+ (AlgebraicGeometry.Scheme.picardGroup F)) (χ : (AlgebraicGeometry.Scheme.picardGroup F) → ℤ)
     (hχ : ∀ e : ℕ, χ (ι (e : ℤ)) = (((e + m).choose m : ℕ) : ℤ))
     (N : F.Modules)
-    (hN : Stacks.SheafOfModules.IsInvertible F.presheaf F.ringCatIsSheaf N)
-    (hx : ∀ s : ℤ, χ (s • F.picardClass N hN) = 1) :
-    Stacks.SheafOfModules.IsTrivial F.presheaf F.ringCatIsSheaf N :=
-  (F.picardClass_eq_zero_iff N hN).mp
-    (eq_zero_of_eulerChar_zsmul_eq_one m hm ι χ hχ (F.picardClass N hN) hx)
+    (hN : Stacks.SheafOfModules.IsInvertible F.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf F) N)
+    (hx : ∀ s : ℤ, χ (s • (AlgebraicGeometry.Scheme.picardClass F) N hN) = 1) :
+    Stacks.SheafOfModules.IsTrivial F.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf F) N :=
+  ((AlgebraicGeometry.Scheme.picardClass_eq_zero_iff F N hN)).mp
+    (eq_zero_of_eulerChar_zsmul_eq_one m hm ι χ hχ ((AlgebraicGeometry.Scheme.picardClass F N hN)) hx)
 
 end Stacks.Picard
 

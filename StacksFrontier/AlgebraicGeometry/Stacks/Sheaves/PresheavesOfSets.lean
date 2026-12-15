@@ -55,9 +55,10 @@ source's big fppf site is a special case.
 * [Stacks Project, Tag 06TM](https://stacks.math.columbia.edu/tag/06TM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe w v₀ v₁ u₀ u₁
 
@@ -103,8 +104,8 @@ successive direct images, is the horizontal composite of the two induced isomorp
 theorem pushforwardIsoOfSets_hcomp {𝒵 : CatFiberedInGroupoids.{v₀, v₁, u₀, u₁} B}
     {h k : 𝒴 ⟶ 𝒵} (s : h ⟶ k) :
     pushforwardIsoOfSets.{w} (Bicategory.whiskerRight t h ≫ Bicategory.whiskerLeft g s) ≪≫
-        ranCompIso (homFunctorOp g) (homFunctorOp k) (Type (max u₁ v₁ w)) =
-      ranCompIso (homFunctorOp f) (homFunctorOp h) (Type (max u₁ v₁ w)) ≪≫
+        Functor.ranCompIso (homFunctorOp g) (homFunctorOp k) (Type (max u₁ v₁ w)) =
+      Functor.ranCompIso (homFunctorOp f) (homFunctorOp h) (Type (max u₁ v₁ w)) ≪≫
         isoWhiskerRight (pushforwardIsoOfSets.{w} t)
           ((homFunctorOp h).ran (H := Type (max u₁ v₁ w))) ≪≫
         isoWhiskerLeft ((homFunctorOp g).ran (H := Type (max u₁ v₁ w)))
@@ -114,3 +115,4 @@ theorem pushforwardIsoOfSets_hcomp {𝒵 : CatFiberedInGroupoids.{v₀, v₁, u�
 end CategoryTheory.CatFiberedInGroupoids
 
 end
+end Stacks

@@ -38,20 +38,22 @@ with it Stacks 05U9 itself, is in
 * [Stacks Project, Tag 0AT0](https://stacks.math.columbia.edu/tag/0AT0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing TensorProduct
+open _root_.IsLocalRing _root_.TensorProduct
 
 universe u₁ u₂ u₃ u₄ u₅
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The structure map of a situation presented as a localization of a polynomial algebra is
 essentially of finite presentation. -/
 theorem essentiallyOfFinitePresentation_of_presentation
     (S : InjectiveModuloMaximalIdealSituation.{u₁, u₂, u₃, u₄})
     (P : PolynomialLocalizationPresentation S.A S.B) :
-    (algebraMap S.A S.B).EssentiallyOfFinitePresentation := by
+    (RingHom.EssentiallyOfFinitePresentation (algebraMap S.A S.B)) := by
   let := P.polynomialAlgebra
   let := P.scalarTower
   let := P.prime_isPrime
@@ -128,3 +130,4 @@ theorem exists_fg_isNilpotent_flat_quotient_of_cover
 end AlgebraicGeometry
 
 end
+end Stacks

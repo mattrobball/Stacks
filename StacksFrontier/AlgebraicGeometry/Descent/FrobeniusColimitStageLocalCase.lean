@@ -40,24 +40,26 @@ the stage image `S_n N` is isomorphic to the stage triple of `(ℰ, 𝒢, φ)`.
 * [Stacks Project, Tag 0EXD](https://stacks.math.columbia.edu/tag/0EXD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section General
 
-variable (p : ℕ) [Fact p.Prime] {X X' Z E : Scheme.{u}}
+variable (p : ℕ) [Fact p.Prime] {X X' Z E : AlgebraicGeometry.Scheme.{u}}
   (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
   (hX : IsInCharacteristic X p) (hX' : IsInCharacteristic X' p)
   (hZ : IsInCharacteristic Z p) (hE : IsInCharacteristic E p)
 
 /-- The structural isomorphism of a stage triple at twist `0`, with the twist written away. -/
-theorem frobeniusColimitStageTriple_zero_iso_hom (n : ℕ) (Ec : Z.Vect) (Em : X'.Vect)
+theorem frobeniusColimitStageTriple_zero_iso_hom (n : ℕ) (Ec : (AlgebraicGeometry.Scheme.Vect Z)) (Em : (AlgebraicGeometry.Scheme.Vect X'))
     (φ : (Scheme.Vect.pullback e).obj Ec ≅ (Scheme.Vect.pullback q).obj Em) :
     (frobeniusColimitStageTriple p e q hZ hX' hE n 0 Ec Em φ).iso.hom =
       (frobeniusStageFunctorPullbackIso p e hE hZ n).hom.app Ec ≫
@@ -74,7 +76,7 @@ ordinary square isomorphism `AlgebraicGeometry.vectPullbackSquareIso`, read thro
 `AlgebraicGeometry.frobeniusStageFunctorPullbackIso_square` in the form
 `CategoryTheory.Limits.CategoricalPullback.mkIso` asks for. -/
 theorem frobeniusColimitVectorBundlesComparisonStageIso_comm (hw : q ≫ b = e ≫ z) (n : ℕ)
-    (N : X.Vect) :
+    (N : (AlgebraicGeometry.Scheme.Vect X)) :
     (frobeniusColimitVectorBundlesPullback p e hE hZ).map
           ((frobeniusStageFunctorPullbackIso p z hZ hX n).hom.app N) ≫
         (frobeniusColimitStageTriple p e q hZ hX' hE n 0 ((Scheme.Vect.pullback z).obj N)
@@ -101,7 +103,7 @@ product attached to the ordinary triple `(z^*𝒩, b^*𝒩, φ)`, `φ` the squar
 `AlgebraicGeometry.vectPullbackSquareIso` at twist `0`.  The components are the bridges
 `AlgebraicGeometry.frobeniusStageFunctorPullbackIso` at the two legs `z` and `b`. -/
 noncomputable def frobeniusColimitVectorBundlesComparisonStageIso (hw : q ≫ b = e ≫ z) (n : ℕ)
-    (N : X.Vect) :
+    (N : (AlgebraicGeometry.Scheme.Vect X)) :
     (frobeniusColimitVectorBundlesComparison p b z q e hX hX' hZ hE hw).obj
         ((frobeniusStageFunctor X p hX n).obj N) ≅
       frobeniusColimitStageTriple p e q hZ hX' hE n 0 ((Scheme.Vect.pullback z).obj N)
@@ -155,7 +157,7 @@ commutative square of schemes in characteristic `p`, a finite locally free `𝒪
 an isomorphism `i` between the ordinary triple `(z^*N, b^*N, can)` of `N` and a triple `T`, the
 comparison functor applied to `S_n N` is isomorphic to the stage triple of `T`. -/
 noncomputable def frobeniusColimitVectorBundlesComparisonStageIsoOfIso (hw : q ≫ b = e ≫ z)
-    (n : ℕ) (N : X.Vect)
+    (n : ℕ) (N : (AlgebraicGeometry.Scheme.Vect X))
     {T : CategoricalPullback (Scheme.Vect.pullback e) (Scheme.Vect.pullback q)}
     (i : (⟨(Scheme.Vect.pullback z).obj N, (Scheme.Vect.pullback b).obj N,
       (vectPullbackSquareIso hw.symm).app N⟩ :
@@ -168,8 +170,8 @@ noncomputable def frobeniusColimitVectorBundlesComparisonStageIsoOfIso (hw : q �
 
 /-- The comparison on Hom-sets at twist `j` of the `j`-fold Frobenius pullback of a morphism is
 the comparison at twist `0` of the morphism. -/
-theorem frobeniusStageHomMap_iter_map (Y : Scheme.{u}) (hY : IsInCharacteristic Y p) (n : ℕ)
-    {M M' : Y.Vect} (f : M ⟶ M') : ∀ j : ℕ,
+theorem frobeniusStageHomMap_iter_map (Y : AlgebraicGeometry.Scheme.{u}) (hY : IsInCharacteristic Y p) (n : ℕ)
+    {M M' : (AlgebraicGeometry.Scheme.Vect Y)} (f : M ⟶ M') : ∀ j : ℕ,
     frobeniusStageHomMap Y p hY n j ((frobeniusPullbackIter Y p hY j).map f) =
       frobeniusStageHomMap Y p hY n 0 f
   | 0 => rfl
@@ -178,7 +180,7 @@ theorem frobeniusStageHomMap_iter_map (Y : Scheme.{u}) (hY : IsInCharacteristic 
 
 /-- **A stage triple at twist `0` is the same object at any twist**, its isomorphism being
 carried along the iterated Frobenius pullback. -/
-noncomputable def frobeniusColimitStageTripleTwistIso (n j : ℕ) (Ec : Z.Vect) (Em : X'.Vect)
+noncomputable def frobeniusColimitStageTripleTwistIso (n j : ℕ) (Ec : (AlgebraicGeometry.Scheme.Vect Z)) (Em : (AlgebraicGeometry.Scheme.Vect X'))
     (φ : (Scheme.Vect.pullback e).obj Ec ≅ (Scheme.Vect.pullback q).obj Em) :
     frobeniusColimitStageTriple p e q hZ hX' hE n 0 Ec Em φ ≅
       frobeniusColimitStageTriple p e q hZ hX' hE n j Ec Em
@@ -197,7 +199,7 @@ noncomputable def frobeniusColimitStageTripleTwistIso (n j : ℕ) (Ec : Z.Vect) 
 
 /-- **A stage triple at twist `0` is a stage triple at any later stage**, of the Frobenius
 pullbacks of its two modules. -/
-noncomputable def frobeniusColimitStageTripleRaiseIso (n j : ℕ) (Ec : Z.Vect) (Em : X'.Vect)
+noncomputable def frobeniusColimitStageTripleRaiseIso (n j : ℕ) (Ec : (AlgebraicGeometry.Scheme.Vect Z)) (Em : (AlgebraicGeometry.Scheme.Vect X'))
     (φ : (Scheme.Vect.pullback e).obj Ec ≅ (Scheme.Vect.pullback q).obj Em) :
     frobeniusColimitStageTriple p e q hZ hX' hE n 0 Ec Em φ ≅
       frobeniusColimitStageTriple p e q hZ hX' hE (n + j) 0
@@ -209,13 +211,13 @@ noncomputable def frobeniusColimitStageTripleRaiseIso (n j : ℕ) (Ec : Z.Vect) 
       ((frobeniusPullbackIter E p hE j).mapIso φ)).symm
 
 /-- The free module of rank `r` on a scheme, as an object of `Vect`. -/
-noncomputable def Scheme.Vect.freeRank (Y : Scheme.{u}) (r : ℕ) : Y.Vect :=
+noncomputable def Scheme.Vect.freeRank (Y : AlgebraicGeometry.Scheme.{u}) (r : ℕ) : (Vect Y) :=
   ⟨_root_.SheafOfModules.free (ULift.{u} (Fin r)),
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ r
       (hM := AlgebraicGeometry.SheafOfModules.isFiniteLocallyFreeOfRank_free r)⟩
 
 /-- **The stage image of a free module is free.** -/
-noncomputable def frobeniusStageFunctorObjFreeIso (Y : Scheme.{u}) (hY : IsInCharacteristic Y p)
+noncomputable def frobeniusStageFunctorObjFreeIso (Y : AlgebraicGeometry.Scheme.{u}) (hY : IsInCharacteristic Y p)
     (n r : ℕ) :
     (frobeniusStageFunctor Y p hY n).obj (Scheme.Vect.freeRank Y r) ≅
       ⟨_root_.SheafOfModules.free (ULift.{u} (Fin r)),
@@ -224,7 +226,7 @@ noncomputable def frobeniusStageFunctorObjFreeIso (Y : Scheme.{u}) (hY : IsInCha
     (_root_.SheafOfModules.pullbackObjFreeIso (frobeniusStageStructureMap Y p hY n) _)
 
 /-- **The iterated Frobenius pullback of a free module is free.** -/
-noncomputable def frobeniusPullbackIterObjFreeIso (Y : Scheme.{u}) (hY : IsInCharacteristic Y p)
+noncomputable def frobeniusPullbackIterObjFreeIso (Y : AlgebraicGeometry.Scheme.{u}) (hY : IsInCharacteristic Y p)
     (j r : ℕ) :
     (frobeniusPullbackIter Y p hY j).obj (Scheme.Vect.freeRank Y r) ≅ Scheme.Vect.freeRank Y r :=
   (frobeniusPullbackIterIso Y p hY j).app _ ≪≫
@@ -232,9 +234,9 @@ noncomputable def frobeniusPullbackIterObjFreeIso (Y : Scheme.{u}) (hY : IsInCha
 
 /-- **A finite locally free module whose stage image is free becomes free after a Frobenius
 pullback**, on a quasi-compact quasi-separated scheme. -/
-theorem exists_frobeniusPullbackIter_iso_free_of_stage (Y : Scheme.{u})
+theorem exists_frobeniusPullbackIter_iso_free_of_stage (Y : AlgebraicGeometry.Scheme.{u})
     (hY : IsInCharacteristic Y p) [CompactSpace Y] [QuasiSeparatedSpace Y] (n r : ℕ)
-    (M : Y.Vect)
+    (M : (AlgebraicGeometry.Scheme.Vect Y))
     (ω : (frobeniusStageFunctor Y p hY n).obj M ≅
       ⟨_root_.SheafOfModules.free (ULift.{u} (Fin r)),
         isFiniteLocallyFreeFrobeniusColimitFree p hY (ULift.{u} (Fin r))⟩) :
@@ -265,9 +267,9 @@ The ordinary solution is `Stacks.AlmostBlowUp.exists_vect_iso_of_free_center`, w
 Noetherian hypothesis; it is carried to the Frobenius colimits by
 `AlgebraicGeometry.frobeniusColimitVectorBundlesComparisonStageIsoOfIso`. -/
 theorem exists_twoGeneratorFrobeniusColimitComparison_iso_of_stageTriple (r n : ℕ)
-    (Ec : (Spec (.of (centerRing A f₁ f₂))).Vect)
+    (Ec : (AlgebraicGeometry.Scheme.Vect (AlgebraicGeometry.Spec (.of (centerRing A f₁ f₂)))))
     (Em : letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
-      (AlgebraicGeometry.Proj (modificationGrading A f₁ f₂)).Vect)
+      (AlgebraicGeometry.Scheme.Vect (AlgebraicGeometry.Proj (modificationGrading A f₁ f₂))))
     (φ : letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
       (Scheme.Vect.pullback (exceptionalToCenter A f₁ f₂)).obj Ec ≅
         (Scheme.Vect.pullback (exceptionalToModification A f₁ f₂)).obj Em)
@@ -286,7 +288,7 @@ theorem exists_twoGeneratorFrobeniusColimitComparison_iso_of_stageTriple (r n : 
         (isInCharacteristic_twoGeneratorCenter A f₁ f₂ p hpA)
         (isInCharacteristic_twoGeneratorModification A f₁ f₂ p hpA)
         (isInCharacteristic_twoGeneratorExceptional A f₁ f₂ p hpA) n 0 Ec Em φ)) :
-    ∃ N : frobeniusColimitVectorBundles (Spec (.of A)) p (isInCharacteristic_spec A p hpA),
+    ∃ N : frobeniusColimitVectorBundles (AlgebraicGeometry.Spec (.of A)) p (isInCharacteristic_spec A p hpA),
       Nonempty ((twoGeneratorFrobeniusColimitComparison A f₁ f₂ p hpA).obj N ≅ T) := by
   let := (twoGeneratorSquare A f₁ f₂).modificationGraded
   obtain ⟨N, ⟨i⟩⟩ := exists_vect_iso_of_free_center A f₁ f₂ r Ec Em φ hEc
@@ -364,3 +366,4 @@ end TwoGenerator
 end AlgebraicGeometry
 
 end
+end Stacks

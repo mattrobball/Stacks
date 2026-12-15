@@ -54,17 +54,19 @@ restricted to `Ṽ_{/Z}` factors through `W₀`. An affine étale chart of `Ṽ`
 * [Stacks Project, Tag 0AR4](https://stacks.math.columbia.edu/tag/0AR4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A section of the completion through a prescribed point of `Z`.** For a closed set `Z` of
 points of an object `V` of the site and a point `v` of `V` in `Z`, the reduced closed subscheme
@@ -79,15 +81,15 @@ theorem exists_hasImageIn_through_point {V : BigFppfOver B S hS}
         v ∈ Set.range ((BigFppfOver.toScheme B S hS).map z) := by
   classical
   let Tf := BigFppfOver.toScheme B S hS
-  let X : Scheme.{u} := Tf.obj V
+  let X : AlgebraicGeometry.Scheme.{u} := Tf.obj V
   let Zs : Set X := Space.pointsToScheme B S hS V '' Z
   have hZs : IsClosed Zs :=
     (Space.isClosed_pointTopology_yoneda_iff_isClosed_image B S hS V Z).1 hZ
-  let Ide := Scheme.IdealSheafData.vanishingIdeal (⟨Zs, hZs⟩ : TopologicalSpace.Closeds X)
+  let Ide := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨Zs, hZs⟩ : TopologicalSpace.Closeds X)
   let i : Ide.subscheme ⟶ X := Ide.subschemeι
   have hirange : Set.range i.base = Zs := by
     change Set.range Ide.subschemeι.base = Zs
-    rw [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl
   have : AlgebraicGeometry.IsClosedImmersion i := by
     change AlgebraicGeometry.IsClosedImmersion Ide.subschemeι
@@ -177,13 +179,13 @@ isomorphism over `V ∖ Z`, which is étale by Stacks 0AR4. The section of `E` t
 point of `Ṽ` over `v`, and an affine étale chart of `Ṽ` through it is `P`. -/
 theorem exists_etale_affine_chart_factorization {W : FormalSpace.FppfSheaf B S hS}
     (hW : FormalSpace.IsLocallyNoetherian B S hS W) {V : BigFppfOver B S hS}
-    (hVN : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V))
+    (hVN : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V))
     {Z : Set (Space.points B S hS (yoneda.obj V))} (hZ : IsClosed Z)
     (xhat : Space.completionSheaf B S hS (yoneda.obj V) Z ⟶ W)
     (v : (BigFppfOver.toScheme B S hS).obj V)
     (hv : (Space.schemePointsHomeomorph B S hS V).symm v ∈ Z) :
-    ∃ (P : BigFppfOver B S hS) (r : P ⟶ V), Etale ((BigFppfOver.toScheme B S hS).map r) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj P) ∧
+    ∃ (P : BigFppfOver B S hS) (r : P ⟶ V), AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map r) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P) ∧
       v ∈ Set.range ((BigFppfOver.toScheme B S hS).map r) ∧
       ∃ (W₀ : FormalSpace.FppfSheaf B S hS) (ω : W₀ ⟶ W),
         FormalSpace.IsAffineFormalAlgebraicSpace B S hS W₀ ∧ FormalSpace.IsNoetherian B S hS W₀ ∧
@@ -213,7 +215,7 @@ theorem exists_etale_affine_chart_factorization {W : FormalSpace.FppfSheaf B S h
   have hCf := FormalSpace.isFormalAlgebraicSpace_completionSheaf_of_isClosed hVsp Z hZ
   have hsnd : FormalSpace.IsRepresentableEtale B S hS (pullback.snd (f i) xhat) :=
     FormalSpace.isRepresentableEtale_pullback_snd B S hS (f i) xhat (het i)
-  have hEf : FormalSpace.IsFormalAlgebraicSpace B S hS (pullback (f i) xhat) :=
+  have hEf : FormalSpace.IsFormalAlgebraicSpace B S hS (Limits.pullback (f i) xhat) :=
     FormalSpace.isFormalAlgebraicSpace_pullback_of_isFormalAlgebraicSpace B S hS (f i) xhat hWf
       (FormalSpace.isFormalAlgebraicSpace_of_isAffineFormalAlgebraicSpace B S hS (haff i)) hCf
   have hEln := isLocallyNoetherian_of_isRepresentableEtale _ hEf hCln hsnd
@@ -231,7 +233,7 @@ theorem exists_etale_affine_chart_factorization {W : FormalSpace.FppfSheaf B S h
     M.property.1.2
   have hνft : Space.IsLocallyOfFiniteType B S hS ν := M.property.2
   let ε : Space.completionSheaf B S hS M.obj.left (Space.pointsMap B S hS _ ν ⁻¹' Z) ⟶
-      pullback (f i) xhat := e.hom.hom.left
+      Limits.pullback (f i) xhat := e.hom.hom.left
   have hε : ε ≫ pullback.snd (f i) xhat = Space.completionSheafMap B S hS ν Z := Over.w e.hom.hom
   have : IsIso ε := by
     change IsIso ((ObjectProperty.ι _ ⋙ Over.forget _).mapIso e).hom
@@ -284,14 +286,14 @@ theorem exists_etale_affine_chart_factorization {W : FormalSpace.FppfSheaf B S h
     rfl
   -- an affine étale chart of `Ṽ` through that point
   have hVtln : Space.HasEtaleLocalProperty B S hS M.obj.left
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) :=
     Space.isLocallyNoetherian_of_isLocallyOfFiniteType B S hS hVt hVsp ν hνft
       (FormalSpace.hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyNoetherian hVsp hVN')
   obtain ⟨P, hPaff, -, v', hv'et, Z', p, z₂, hz₂, hyr⟩ :=
     Space.exists_affine_etale_chart_through hVtln t₃ y
   let r : P ⟶ V := yoneda.preimage (v' ≫ ν)
   have hr : yoneda.map r = v' ≫ ν := yoneda.map_preimage _
-  have hret : Etale (Tf.map r) := by
+  have hret : AlgebraicGeometry.Etale (Tf.map r) := by
     have h1 : Space.IsEtale B S hS (yoneda.map r) := by
       rw [hr]
       exact Space.isEtale_comp B S hS ((Space.isEtale_iff_presheaf_of_yoneda B S hS v').2 hv'et)
@@ -304,8 +306,8 @@ theorem exists_etale_affine_chart_factorization {W : FormalSpace.FppfSheaf B S h
   refine ⟨P, r, hret, hPaff, ?_, Wi i, f i, haff i, hnoeth i, het i, ?_⟩
   · obtain ⟨z', hz'⟩ := hyr
     refine ⟨Tf.map z₂ z', ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hz₂r, Functor.map_comp, Functor.map_comp,
-      Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, hz']
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hz₂r, Functor.map_comp, Functor.map_comp,
+      AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply, hz']
     change Tf.map z (b.left.hom y) = v
     rw [hy, hx]
   · have h₁ : Space.pointsMap B S hS _ (yoneda.map r) ⁻¹' Z ⊆
@@ -322,13 +324,13 @@ theorem exists_etale_affine_chart_factorization {W : FormalSpace.FppfSheaf B S h
 sheaf it represents. -/
 noncomputable def sheafifiedULiftIsoYoneda (V : BigFppfOver B S hS) :
     Space.sheafifiedULift B S hS (yoneda.obj V) ≅
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V :=
   (plusPlusSheafIsoPresheafToSheaf (BigFppfOver.topology B S hS) (Type (u + 1))).app
     (yoneda.obj V ⋙ uliftFunctor.{u + 1})
 
 variable (hS) in
 /-- An open `O` of `S`, as an object of the site. -/
-noncomputable abbrev openObj (O : S.Opens) (hO : B.Contains (O : Scheme.{u})) :
+noncomputable abbrev openObj (O : S.Opens) (hO : B.Contains (O : AlgebraicGeometry.Scheme.{u})) :
     BigFppfOver B S hS :=
   BigFppfOver.mk B S hS hO O.ι
 
@@ -339,20 +341,20 @@ represented by `O`, so that all its quotient stages lie over `O`. It is obtained
 open formal subspace `W ×_S O` of `W`. -/
 theorem exists_etale_affine_chart_factorization_over {W : FormalSpace.FppfSheaf B S hS}
     (hW : FormalSpace.IsLocallyNoetherian B S hS W) {V : BigFppfOver B S hS}
-    (hVN : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V))
+    (hVN : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V))
     {Z : Set (Space.points B S hS (yoneda.obj V))} (hZ : IsClosed Z)
     (xhat : Space.completionSheaf B S hS (yoneda.obj V) Z ⟶ W)
     (v : (BigFppfOver.toScheme B S hS).obj V)
     (hv : (Space.schemePointsHomeomorph B S hS V).symm v ∈ Z) :
-    ∃ (O : S.Opens) (_ : IsAffineOpen O) (hO : B.Contains (O : Scheme.{u}))
-      (P : BigFppfOver B S hS) (r : P ⟶ V), Etale ((BigFppfOver.toScheme B S hS).map r) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj P) ∧
+    ∃ (O : S.Opens) (_ : AlgebraicGeometry.IsAffineOpen O) (hO : B.Contains (O : AlgebraicGeometry.Scheme.{u}))
+      (P : BigFppfOver B S hS) (r : P ⟶ V), AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map r) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P) ∧
       v ∈ Set.range ((BigFppfOver.toScheme B S hS).map r) ∧
       Set.range (B.inclusion.map P.hom).base ⊆ (O : Set S) ∧
       ∃ (W₀ : FormalSpace.FppfSheaf B S hS) (ω : W₀ ⟶ W),
         FormalSpace.IsAffineFormalAlgebraicSpace B S hS W₀ ∧ FormalSpace.IsNoetherian B S hS W₀ ∧
           FormalSpace.IsRepresentableEtale B S hS ω ∧
-          Nonempty (W₀ ⟶ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+          Nonempty (W₀ ⟶ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
             (openObj hS O hO)) ∧
           ∃ x₀ : Space.completionSheaf B S hS (yoneda.obj P)
               (Space.pointsMap B S hS _ (yoneda.map r) ⁻¹' Z) ⟶ W₀,
@@ -360,27 +362,27 @@ theorem exists_etale_affine_chart_factorization_over {W : FormalSpace.FppfSheaf 
               xhat := by
   classical
   let Tf := BigFppfOver.toScheme B S hS
-  let Y := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let Y := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let sV : Tf.obj V ⟶ S := B.inclusion.map V.hom
-  obtain ⟨O, hO, hvO, -⟩ := exists_isAffineOpen_mem_and_subset (x := sV.base v)
+  obtain ⟨O, hO, hvO, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := sV.base v)
     (U := ⊤) trivial
-  have hOC : B.Contains (O : Scheme.{u}) := B.contains_of_mono O.ι hS
+  have hOC : B.Contains (O : AlgebraicGeometry.Scheme.{u}) := B.contains_of_mono O.ι hS
   let Oobj := openObj hS O hOC
   -- the open subscheme `V ×_S O` of `V`
   let VOs : (Tf.obj V).Opens := sV ⁻¹ᵁ O
-  have hVOC : B.Contains (VOs : Scheme.{u}) := B.contains_of_mono VOs.ι V.left.property
+  have hVOC : B.Contains (VOs : AlgebraicGeometry.Scheme.{u}) := B.contains_of_mono VOs.ι V.left.property
   let VO : BigFppfOver B S hS := BigFppfOver.mk B S hS hVOC (VOs.ι ≫ sV)
   let jO : VO ⟶ V := Over.homMk (ObjectProperty.homMk VOs.ι)
     (by apply ObjectProperty.hom_ext; rfl)
   have hjO : Tf.map jO = VOs.ι := rfl
-  have hjOet : Etale (Tf.map jO) := by
+  have hjOet : AlgebraicGeometry.Etale (Tf.map jO) := by
     rw [hjO]
-    exact HasRingHomProperty.of_isOpenImmersion RingHom.Etale.containsIdentities
-  have hVON : IsLocallyNoetherian (Tf.obj VO) := by
-    change IsLocallyNoetherian (VOs : Scheme.{u}); infer_instance
+    exact AlgebraicGeometry.HasRingHomProperty.of_isOpenImmersion RingHom.Etale.containsIdentities
+  have hVON : AlgebraicGeometry.IsLocallyNoetherian (Tf.obj VO) := by
+    change AlgebraicGeometry.IsLocallyNoetherian (VOs : AlgebraicGeometry.Scheme.{u}); infer_instance
   let kO : VO ⟶ Oobj := Over.homMk (ObjectProperty.homMk (sV.resLE O VOs le_rfl)) (by
     apply ObjectProperty.hom_ext
-    exact Scheme.Hom.resLE_comp_ι _ _)
+    exact AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _)
   let v' : Tf.obj VO := ⟨v, hvO⟩
   have hv'v : Tf.map jO v' = v := rfl
   let ZO := Space.pointsMap B S hS _ (yoneda.map jO) ⁻¹' Z
@@ -389,16 +391,16 @@ theorem exists_etale_affine_chart_factorization_over {W : FormalSpace.FppfSheaf 
     change Space.pointsMap B S hS _ (yoneda.map jO) _ ∈ Z
     rwa [Space.schemePointsHomeomorph_symm_naturality, hv'v]
   -- the open formal subspace `W ×_S O` of `W`
-  have hOet : Etale (Tf.map (terminal.from Oobj)) := by
+  have hOet : AlgebraicGeometry.Etale (Tf.map (terminal.from Oobj)) := by
     have h := Space.toScheme_map_terminal_from B S hS Oobj
-    have : Etale (Tf.map (terminal.from Oobj) ≫ (Space.toSchemeTerminalIso B S hS).hom) := by
-      rw [h]; change Etale O.ι; infer_instance
-    exact (MorphismProperty.cancel_right_of_respectsIso (P := @Etale) _ _).1 this
+    have : AlgebraicGeometry.Etale (Tf.map (terminal.from Oobj) ≫ (Space.toSchemeTerminalIso B S hS).hom) := by
+      rw [h]; change AlgebraicGeometry.Etale O.ι; infer_instance
+    exact (MorphismProperty.cancel_right_of_respectsIso (P := @AlgebraicGeometry.Etale) _ _).1 this
   let tW : W ⟶ Y.obj (⊤_ (BigFppfOver B S hS)) :=
     (FormalSpace.fppfYonedaTerminalIsTerminal B S hS).from W
   have hYO : FormalSpace.IsRepresentableEtale B S hS (Y.map (terminal.from Oobj)) :=
     FormalSpace.isRepresentableEtale_sheafifiedYoneda_map B S hS _ hOet
-  let W' := pullback (Y.map (terminal.from Oobj)) tW
+  let W' := Limits.pullback (Y.map (terminal.from Oobj)) tW
   have hsndW : FormalSpace.IsRepresentableEtale B S hS
       (pullback.snd (Y.map (terminal.from Oobj)) tW) :=
     FormalSpace.isRepresentableEtale_pullback_snd B S hS _ tW hYO
@@ -420,13 +422,13 @@ theorem exists_etale_affine_chart_factorization_over {W : FormalSpace.FppfSheaf 
   · rw [Functor.map_comp]
     have := hret'
     infer_instance
-  · rw [Functor.map_comp, Scheme.Hom.comp_apply, hp₀]
+  · rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hp₀]
     exact hv'v
   · rintro y ⟨p, rfl⟩
     have h1 : B.inclusion.map P.hom = Tf.map r' ≫ Tf.map kO ≫ O.ι := by
       rw [← map_comp_inclusion_map_hom r',
         show B.inclusion.map VO.hom = Tf.map kO ≫ O.ι from (map_comp_inclusion_map_hom kO).symm]
-    rw [h1, ← Scheme.Opens.range_ι O]
+    rw [h1, ← AlgebraicGeometry.Scheme.Opens.range_ι O]
     exact ⟨(Tf.map r' ≫ Tf.map kO) p, rfl⟩
   · refine (Category.assoc _ _ _).symm.trans ?_
     refine (congrArg (· ≫ pullback.snd (Y.map (terminal.from Oobj)) tW) hx₀).trans ?_
@@ -445,57 +447,57 @@ affine object `N` étale over `V_i` and an isomorphism `P ≅ V ×_{V_i} N` over
 theorem exists_stage_etale_model {I : Type u} [Category.{u} I] [IsCofiltered I]
     {D : I ⥤ LocallyNoetherianOver B S hS} {κ : Cone D}
     (hκ : IsLimit ((LocallyNoetherianOver.toScheme B S hS).mapCone κ))
-    (hD : ∀ i, IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i)))
-    {P : BigFppfOver B S hS} (r : P ⟶ κ.pt.obj) (hr : Etale ((BigFppfOver.toScheme B S hS).map r))
-    (hP : IsAffine ((BigFppfOver.toScheme B S hS).obj P)) :
+    (hD : ∀ i, AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i)))
+    {P : BigFppfOver B S hS} (r : P ⟶ κ.pt.obj) (hr : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map r))
+    (hP : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P)) :
     ∃ (i : I) (N : BigFppfOver B S hS) (q : N ⟶ (D.obj i).obj)
-      (_ : Etale ((BigFppfOver.toScheme B S hS).map q)),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj N) ∧
-        ∃ θ : P ≅ pullback (κ.π.app i).hom q, θ.hom ≫ pullback.fst _ _ = r := by
+      (_ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q)),
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj N) ∧
+        ∃ θ : P ≅ Limits.pullback (κ.π.app i).hom q, θ.hom ≫ pullback.fst _ _ = r := by
   classical
   let D' := D ⋙ LocallyNoetherianOver.toScheme B S hS
   let c' := (LocallyNoetherianOver.toScheme B S hS).mapCone κ
-  have : ∀ i, IsAffine (D'.obj i) := hD
-  have : ∀ {i j : I} (f : i ⟶ j), IsAffineHom (D'.map f) := fun f => inferInstance
+  have : ∀ i, AlgebraicGeometry.IsAffine (D'.obj i) := hD
+  have : ∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D'.map f) := fun f => inferInstance
   have : EssentiallySmall.{u} I := inferInstance
   let n : (BigFppfOver.toScheme B S hS).obj P ⟶ c'.pt := (BigFppfOver.toScheme B S hS).map r
-  have : Etale n := hr
+  have : AlgebraicGeometry.Etale n := hr
   obtain ⟨i, Ni, φ, hNia, hNif⟩ := exists_affine_over_model D' c' hκ n
   -- étaleness at a later stage
   let Y₀ : Over (D'.obj i) := Over.mk (𝟙 _)
   let f₀ : Ni ⟶ Y₀ := Over.homMk Ni.hom
   have := hNif
-  have : LocallyOfFinitePresentation f₀.left := hNif
-  have : Etale ((Over.pullback (c'.π.app i)).map f₀).left := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f₀.left := hNif
+  have : AlgebraicGeometry.Etale ((Over.pullback (c'.π.app i)).map f₀).left := by
     have h1 : ((Over.pullback (c'.π.app i)).map f₀).left ≫ pullback.snd (𝟙 _) (c'.π.app i) =
         pullback.snd Ni.hom (c'.π.app i) := by
       simp only [f₀]
       exact pullback.lift_snd _ _ _
     have h2 : φ.hom.left ≫ n = pullback.snd Ni.hom (c'.π.app i) := Over.w φ.hom
-    have : Etale (((Over.pullback (c'.π.app i)).map f₀).left ≫
+    have : AlgebraicGeometry.Etale (((Over.pullback (c'.π.app i)).map f₀).left ≫
         pullback.snd (𝟙 _) (c'.π.app i)) := by
       rw [h1, ← h2]; infer_instance
-    exact (MorphismProperty.cancel_right_of_respectsIso (P := @Etale) _ _).1 this
+    exact (MorphismProperty.cancel_right_of_respectsIso (P := @AlgebraicGeometry.Etale) _ _).1 this
   have := hNia
   have : CompactSpace Y₀.left := (inferInstance : CompactSpace (D'.obj i))
   have : QuasiSeparatedSpace Y₀.left := (inferInstance : QuasiSeparatedSpace (D'.obj i))
   obtain ⟨e, he⟩ := exists_etale_pullback_of_isLimit D' c' hκ i Ni Y₀ f₀
   let j := e.left
   let Nj : Over (D'.obj j) := (Over.pullback (D'.map e.hom)).obj Ni
-  have hNjet : Etale Nj.hom := by
+  have hNjet : AlgebraicGeometry.Etale Nj.hom := by
     have h : ((Over.pullback (D'.map e.hom)).map f₀).left ≫ pullback.snd (𝟙 _) (D'.map e.hom) =
         Nj.hom := pullback.lift_snd _ _ _
     rw [← h]
     infer_instance
-  have : IsAffine Nj.left := isAffine_overPullback_left D' e.hom Ni
+  have : AlgebraicGeometry.IsAffine Nj.left := isAffine_overPullback_left D' e.hom Ni
   have := hNjet
-  have : LocallyOfFinitePresentation Nj.hom := inferInstance
-  have : AlgebraicGeometry.QuasiCompact Nj.hom := quasiCompact_of_compactSpace Nj.hom
+  have : AlgebraicGeometry.LocallyOfFinitePresentation Nj.hom := inferInstance
+  have : AlgebraicGeometry.QuasiCompact Nj.hom := AlgebraicGeometry.quasiCompact_of_compactSpace Nj.hom
   have hNc : B.Contains Nj.left :=
     Space.contains_of_locallyOfFiniteType_of_quasiCompact B S hS (Y₀ := (D.obj j).obj) Nj.hom
-  let ψ : (Over.pullback (c'.π.app j)).obj Nj ≅ Over.mk n := Over.stageRebaseIso D' c' e.hom Ni ≪≫ φ
+  let ψ : (Over.pullback (c'.π.app j)).obj Nj ≅ Over.mk n := CategoryTheory.Over.stageRebaseIso D' c' e.hom Ni ≪≫ φ
   obtain ⟨θ, hθ, -⟩ := Space.exists_iso_pullback_of_overIso (κ.π.app j).hom r Nj hNc ψ
-  exact ⟨j, Space.overSiteObj Nj hNc, Space.overSiteToBase Nj hNc, hNjet, ‹IsAffine Nj.left›, θ, hθ⟩
+  exact ⟨j, Space.overSiteObj Nj hNc, Space.overSiteToBase Nj hNc, hNjet, ‹AlgebraicGeometry.IsAffine Nj.left›, θ, hθ⟩
 
 namespace ContractionSituation
 
@@ -505,12 +507,12 @@ component `x̂ : V_{/Z} ⟶ W` factors through a representable étale morphism `
 Noetherian affine formal algebraic space lying over `O`. -/
 def FactorsThroughAffineChart (c : ContractionSituation B S hS) (V : LocallyNoetherianOver B S hS)
     (ξ : Triple c V.obj) : Prop :=
-  ∃ (O : S.Opens) (_ : IsAffineOpen O) (hO : B.Contains (O : Scheme.{u})),
+  ∃ (O : S.Opens) (_ : AlgebraicGeometry.IsAffineOpen O) (hO : B.Contains (O : AlgebraicGeometry.Scheme.{u})),
     Set.range (B.inclusion.map V.obj.hom).base ⊆ (O : Set S) ∧
     ∃ (W₀ : FormalSpace.FppfSheaf B S hS) (ω : W₀ ⟶ c.W),
       FormalSpace.IsAffineFormalAlgebraicSpace B S hS W₀ ∧ FormalSpace.IsNoetherian B S hS W₀ ∧
         FormalSpace.IsRepresentableEtale B S hS ω ∧
-        Nonempty (W₀ ⟶ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+        Nonempty (W₀ ⟶ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
           (openObj hS O hO)) ∧
         ∃ x₀ : Space.completionSheaf B S hS (yoneda.obj V.obj) ξ.Z ⟶ W₀, x₀ ≫ ω = ξ.xhat
 
@@ -523,12 +525,12 @@ component factoring through a Noetherian affine formal algebraic space étale ov
 theorem exists_factorsThroughAffineChart (c : ContractionSituation B S hS) {J : Type u}
     [Category.{u} J] [IsCofiltered J] {D : J ⥤ LocallyNoetherianOver B S hS} {κ : Cone D}
     (hκ : IsLimit ((LocallyNoetherianOver.toScheme B S hS).mapCone κ))
-    (hD : ∀ j, IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj j)))
+    (hD : ∀ j, AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj j)))
     (ξ : Triple c κ.pt.obj) (v : (LocallyNoetherianOver.toScheme B S hS).obj κ.pt)
     (hv : (Space.schemePointsHomeomorph B S hS κ.pt.obj).symm v ∈ ξ.Z) :
     ∃ (i : J) (N : BigFppfOver B S hS) (q : N ⟶ (D.obj i).obj)
-      (hq : Etale ((BigFppfOver.toScheme B S hS).map q)),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj N) ∧
+      (hq : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q)),
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj N) ∧
       v ∈ Set.range ((BigFppfOver.toScheme B S hS).map (pullback.fst (κ.π.app i).hom q)).base ∧
       FactorsThroughAffineChart c (baseChangeCone κ q hq).pt
         (mapTriple c (pullback.fst (κ.π.app i).hom q) ξ) := by
@@ -539,9 +541,9 @@ theorem exists_factorsThroughAffineChart (c : ContractionSituation B S hS) {J : 
   have hfst : θ.inv ≫ r = pullback.fst (κ.π.app i).hom q := by rw [← hθ, Iso.inv_hom_id_assoc]
   refine ⟨i, N, q, hq, hN, ⟨(BigFppfOver.toScheme B S hS).map θ.hom p₀, ?_⟩, O, hO, hOC, ?_, W₀,
     ω, hW₀a, hW₀n, hω, hπ, ?_⟩
-  · rwa [← Scheme.Hom.comp_apply, ← Functor.map_comp, hθ]
+  · rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hθ]
   · rintro _ ⟨y, rfl⟩
-    change (B.inclusion.map (pullback (κ.π.app i).hom q).hom) y ∈ O
+    change (B.inclusion.map (Limits.pullback (κ.π.app i).hom q).hom) y ∈ O
     rw [← map_comp_inclusion_map_hom θ.inv]
     exact hPO ⟨(BigFppfOver.toScheme B S hS).map θ.inv y, rfl⟩
   · have h : Space.pointsMap B S hS _ (yoneda.map (pullback.fst (κ.π.app i).hom q)) ⁻¹' ξ.Z ⊆
@@ -567,8 +569,8 @@ theorem limitPreserving_contractionFunctor_of_affineChart
     (hcore : ∀ (J : Type u) [Category.{u} J] [IsCofiltered J]
       (D' : J ⥤ LocallyNoetherianOver B S hS) (κ' : Cone D'),
       IsLimit ((LocallyNoetherianOver.toScheme B S hS).mapCone κ') →
-      (∀ j, IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D'.obj j))) →
-      IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ'.pt) →
+      (∀ j, AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D'.obj j))) →
+      AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ'.pt) →
       ∀ ξ' : Triple c κ'.pt.obj, FactorsThroughAffineChart c κ'.pt ξ' →
         ∃ (j : J) (y : Triple c (D'.obj j).obj), mapTriple c (κ'.π.app j).hom y = ξ') :
     LimitPreserving.{u, u + 1, u, u, u + 1, u} (LocallyNoetherianOver.toScheme B S hS)
@@ -581,3 +583,4 @@ end ContractionSituation
 end AlgebraicGeometry.Artin
 
 end
+end Stacks

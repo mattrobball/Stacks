@@ -36,9 +36,10 @@ the abbreviation `AlgebraicGeometry.Space.etaleModuleAdjunction`: with the abbre
 statement the kernel check of the equations below exceeds its budget.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull gradedPush gradedAdj)
 
 universe u
@@ -80,8 +81,9 @@ theorem CategoryTheory.Adjunction.eq_unit_comp_map_leftAdjointUniq {C₀ C₁ C�
   simp only [Functor.map_comp, Category.assoc, Iso.app_hom, hnat]
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {P P' X : AlgebraicSpaces B S hS}
 
 /-- The composition comparison of Stacks 03LU, spelled with the etale module adjunctions. -/
@@ -95,7 +97,7 @@ theorem modulePullbackCompIso_eq_leftAdjointUniq_etale (φ : P' ⟶ P) (f : P �
     modulePullbackAdjunction_eq_etaleModuleAdjunction_ofNatIsoRight,
     modulePullbackAdjunction_eq_etaleModuleAdjunction_ofNatIsoRight,
     modulePushforwardCompIso_eq_compIsoCongr]
-  exact Adjunction.leftAdjointUniq_comp_ofNatIsoRight_compIsoCongr _ _ _ _ _ _ _
+  exact CategoryTheory.Adjunction.leftAdjointUniq_comp_ofNatIsoRight_compIsoCongr _ _ _ _ _ _ _
 
 /-- **The composition comparison of Stacks 03LU is the comparison of left adjoints for the etale
 module adjunctions**, the two right adjoints being compared by the comparison of direct images
@@ -121,7 +123,7 @@ theorem unit_comp_map_gradedPullRestriction (φ : P' ⟶ P) (f : P ⟶ X)
     (gradedAdj (X := smallEtaleRingedTopos B S hS P') (Y := smallEtaleRingedTopos B S hS X)
         (smallEtaleRingedToposHom B S hS (φ ≫ f))).unit.app A ≫
       (gradedAlgebraPushforwardCompIso B S hS φ f).inv.app _ :=
-  Adjunction.unit_comp_map_unitTranspose _ _ _ _ A
+  CategoryTheory.Adjunction.unit_comp_map_unitTranspose _ _ _ _ A
 
 /-- The degree-`n` component of the unit of the graded adjunction is the unit of the module
 adjunction. -/
@@ -180,7 +182,7 @@ theorem gradedPullRestrictionApp_comp_rfl_eq_leftAdjointUniq (φ : P' ⟶ P) (f 
             (smallEtaleRingedToposHom B S hS
                 (φ ≫ f)).pullbackAdjPushforwardModulesViaComparison).hom.app
               (A.piece n)) :=
-  Adjunction.eq_unit_comp_map_leftAdjointUniq
+  CategoryTheory.Adjunction.eq_unit_comp_map_leftAdjointUniq
     (smallEtaleRingedToposHom B S hS f).pullbackAdjPushforwardModulesViaComparison
     (smallEtaleRingedToposHom B S hS φ).pullbackAdjPushforwardModulesViaComparison
     (smallEtaleRingedToposHom B S hS (φ ≫ f)).pullbackAdjPushforwardModulesViaComparison
@@ -482,3 +484,4 @@ end PointComparison
 end AlgebraicGeometry.Space
 
 end
+end Stacks

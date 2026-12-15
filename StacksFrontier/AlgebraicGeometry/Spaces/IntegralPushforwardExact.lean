@@ -42,17 +42,19 @@ conclusion back to `f`.
 * [Stacks Project, Tag 03ZQ](https://stacks.math.columbia.edu/tag/03ZQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 04C2, part (1), for an integral morphism of algebraic spaces.** The small étale
 direct image of sheaves of sets along an integral morphism of algebraic spaces over `S`
@@ -93,7 +95,7 @@ theorem smallEtalePushforward_preservesEpimorphisms_of_isIntegralHom
   have hsrep : yoneda.relativelyRepresentable (yoneda.map s) :=
     relativelyRepresentable_yoneda_map B S hS s
   have hintP : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map s) :=
     presheaf_isIntegralHom_of_isIntegralHom (yoneda.map s) hsrep hint'
   have hintS : _root_.AlgebraicGeometry.IsIntegralHom ((BigFppfOver.toScheme B S hS).map s) :=
@@ -132,12 +134,13 @@ theorem smallEtaleAbelianPushforward_rightDerivedPlus_isZero_of_isIntegralHom
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsIntegralHom B S hS f.hom)
     (F : Sheaf (SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u + 1})
     (p : ℤ) (hp : 0 < p) :
-    IsZero (((Stacks.Topos.AbelianPushforward.abelianPushforward
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Topos.AbelianPushforward.abelianPushforward
       (SmallEtale.topology B S hS X.obj)
-      (smallToposMorphism B S hS f)).rightDerivedPlus p).obj F) :=
+      (smallToposMorphism B S hS f)) p)).obj F) :=
   smallEtaleAbelianPushforward_rightDerivedPlus_isZero B S hS f hf
     (fun _ => smallEtalePushforward_preservesEpimorphisms_of_isIntegralHom B S hS f hf) F p hp
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

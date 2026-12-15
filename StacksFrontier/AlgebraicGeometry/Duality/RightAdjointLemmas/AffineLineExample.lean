@@ -69,41 +69,43 @@ the model `Dualizing.derivedHom` is stated at.
 * [Stacks Project, Tag 0A70](https://stacks.math.columbia.edu/tag/0A70)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The structure morphism of the affine line over a field is separated, being affine. -/
 theorem affineLine_isSeparated (k : Type u) [Field k] :
-    IsSeparated (Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* Polynomial k))) :=
-  IsSeparated.of_isAffineHom _
+    AlgebraicGeometry.IsSeparated (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* Polynomial k))) :=
+  AlgebraicGeometry.IsSeparated.of_isAffineHom _
 
 /-- The structure morphism of the affine line over a field is locally of finite type:
 `k[X]` is a finite-type `k`-algebra. -/
 theorem affineLine_locallyOfFiniteType (k : Type u) [Field k] :
-    LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* Polynomial k))) := by
-  rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+    AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* Polynomial k))) := by
+  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)]
   exact RingHom.finiteType_algebraMap.mpr inferInstance
 
 /-- The structure morphism of the affine line over a field is quasi-compact, the affine line
 being a compact space. -/
 theorem affineLine_quasiCompact (k : Type u) [Field k] :
-    QuasiCompact (Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* Polynomial k))) :=
+    AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* Polynomial k))) :=
   AlgebraicGeometry.quasiCompact_of_compactSpace _
 
 /-- The affine line over a field is a Noetherian scheme. -/
 theorem affineLine_isLocallyNoetherian (k : Type u) [Field k] :
-    IsLocallyNoetherian (Spec (CommRingCat.of (Polynomial k))) :=
-  isLocallyNoetherian_Spec.mpr inferInstance
+    AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (CommRingCat.of (Polynomial k))) :=
+  AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
 
 /-- The spectrum of a field is a Noetherian scheme. -/
 theorem isLocallyNoetherian_Spec_of_field (k : Type u) [Field k] :
-    IsLocallyNoetherian (Spec (CommRingCat.of k)) :=
-  isLocallyNoetherian_Spec.mpr inferInstance
+    AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (CommRingCat.of k)) :=
+  AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
 
 end AlgebraicGeometry
 
@@ -262,3 +264,4 @@ theorem polynomialDerivedHom_not_finite (k : Type u) [Field k] :
 end Dualizing
 
 end
+end Stacks

@@ -44,8 +44,8 @@ universe v u w z
 
 namespace Stacks.SheafOfModules.FlatSheafification
 
-open AlgebraicGeometry.SheafOfModules (ringPresheaf)
-open AlgebraicGeometry.SheafOfModules.PresheafOfModules (tensorObj tensorMap tensorRight)
+open _root_.Stacks (ringPresheaf)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules (tensorObj tensorMap tensorRight)
 
 attribute [local implicit_reducible] tensorObj tensorMap
 
@@ -303,12 +303,12 @@ private lemma sheafTensor_flip_map_mono
   have : Presheaf.IsLocallyInjective J ρ := (inferInstance : Presheaf.IsLocallyInjective J a)
   have : Presheaf.IsLocallySurjective J ρ :=
     (inferInstance : Presheaf.IsLocallySurjective J a)
-  let S := _root_.PresheafOfModules.moduleSheafification.{v, u, w, z} J ac
+  let S := Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z} J ac
   let G₀ := (PresheafOfModules.restrictScalars ρ).obj G.val
   let H₀ := (PresheafOfModules.restrictScalars ρ).obj H.val
   let φ₀ : G₀ ⟶ H₀ := (PresheafOfModules.restrictScalars ρ).map φ.val
   let T := (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z} Osharp))
-  let τ := _root_.PresheafOfModules.tensorHom.{v, u, w, z, z} φ₀ (𝟙 F₀)
+  let τ := Stacks.PresheafOfModules.tensorHom.{v, u, w, z, z} φ₀ (𝟙 F₀)
   have hτ : Presheaf.IsLocallyInjective J
       ((PresheafOfModules.toPresheaf (O ⋙ forget₂ CommRingCat.{w} RingCat.{w})).map τ) := by
     change Presheaf.IsLocallyInjective J
@@ -326,7 +326,7 @@ private lemma sheafTensor_flip_map_mono
       exact PresheafOfModules.injective_of_mono _ U)
   have hτmono : Mono ((PresheafOfModules.sheafification.{z, v, w, u} ρ).map τ) :=
     moduleSheafification_map_mono_of_locallyInjective J ρ τ hτ
-  let α := _root_.PresheafOfModules.sheafificationTensorIso.{v, u, w, z, z} J ac
+  let α := Stacks.PresheafOfModules.sheafificationTensorIso.{v, u, w, z, z} J ac
   have hτmonoS : Mono (S.map τ) := by
     simpa only [S] using hτmono
   let adj := PresheafOfModules.sheafificationAdjunction.{z, v, w, u}
@@ -343,7 +343,7 @@ private lemma sheafTensor_flip_map_mono
       (((Functor.uncurry.obj (PresheafOfModules.tensorBifunctor.{v, u, w, z, z} O)) ⋙ S).map
         p₀) :=
     (congrArg (fun morphism ↦ Mono (S.map morphism))
-      (_root_.PresheafOfModules.tensorBifunctor_uncurry_map (O := O) φ₀ (𝟙 F₀))).mpr hτmonoS
+      (Stacks.PresheafOfModules.tensorBifunctor_uncurry_map (O := O) φ₀ (𝟙 F₀))).mpr hτmonoS
   change Mono (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z} Osharp).flip.obj
     (S.obj F₀)).map φ)
   have tensorMono := productMap_mono_of_sheafificationIso S

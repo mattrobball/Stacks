@@ -150,7 +150,7 @@ structure FirstChernClassData (k : Type u) [Field k] (F : Type w) [Field F] wher
     (a : H Y), a ∈ grade Y n → pull f a ∈ grade X n
   /-- (D2') The first Chern class in cohomology `c₁^H : Pic(X) → H^2(X)(1)`, with values in
   `H^*(X)(1)`. -/
-  c₁ : ∀ X, ((toScheme k).obj X).picardGroup →+ tateTwist F tate (H X) 1
+  c₁ : ∀ X, (AlgebraicGeometry.Scheme.picardGroup ((toScheme k).obj X)) →+ tateTwist F tate (H X) 1
   /-- (D2') Its values lie in `H^2(X)(1)`. -/
   c₁_mem : ∀ X L, c₁ X L ∈ LinearMap.range (tateTwistMap (L := tate) (grade X 2).subtype 1)
 

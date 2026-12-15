@@ -77,11 +77,13 @@ about arbitrary locally constant invariants compatible with base change.
 * [Stacks Project, Tag 0D1Z](https://stacks.math.columbia.edu/tag/0D1Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe v u
 
@@ -89,7 +91,7 @@ attribute [local instance] pointTopology
 
 section Numerical
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (Z X Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (z : Z ⟶ Q) (x : X ⟶ Q)
     (hZ : IsAlgebraicSpace B S hS Z) (hX : IsAlgebraicSpace B S hS X)
     (hQ : IsAlgebraicSpace B S hS Q) {I : Type v}
@@ -177,13 +179,13 @@ closed immersion. -/
 private theorem isFlat_and_isClosedImmersion_of_presheaf
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : F ⟶ G}
     (h : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} ⊓ @Flat.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} ⊓ @AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) f) :
     IsFlat B S hS f ∧ IsClosedImmersion B S hS f :=
   ⟨presheafImpliesHoldsOnEveryEtaleChart_of_etale_precomp B S hS _
     (fun i p hi hp => by
-      have : Etale i := hi
-      have : Flat p := hp
+      have : AlgebraicGeometry.Etale i := hi
+      have : AlgebraicGeometry.Flat p := hp
       exact MorphismProperty.comp_mem _ _ _ inferInstance this) _
     (MorphismProperty.relative_monotone (fun _ _ _ h => h.2) _ h),
     MorphismProperty.relative_monotone (fun _ _ _ h => h.1) _ h⟩
@@ -194,7 +196,7 @@ private theorem isOpenImmersion_and_isClosedImmersion_of_presheaf
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : F ⟶ G}
     (h : MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} ⊓
-        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) f) :
     IsOpenImmersion B S hS f ∧ IsClosedImmersion B S hS f :=
   ⟨MorphismProperty.relative_monotone (fun _ _ _ h => h.1) _ h,
@@ -204,10 +206,10 @@ private theorem isOpenImmersion_and_isClosedImmersion_of_presheaf
 schemes. -/
 theorem presheaf_closedImmersion_flat_numericalRelativeHomInclusion :
     MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} ⊓ @Flat.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} ⊓ @AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
       (numericalRelativeHomInclusion B S hS Z X Q z x hZ hX hQ χd P hsep hfp hflat hproper) :=
-  (MorphismProperty.presheaf_iff_relative_uliftYoneda _ _).2
+  (CategoryTheory.MorphismProperty.presheaf_iff_relative_uliftYoneda _ _).2
     (relative_closedImmersion_flat_ι _
       (isCutOutByPoints_numericalRelativeHom B S hS Z X Q z x hZ hX hQ χd P hsep hfp hflat
         hproper))
@@ -234,7 +236,7 @@ theorem isOpenImmersion_numericalRelativeHomInclusion [Finite I] :
     IsOpenImmersion B S hS
       (numericalRelativeHomInclusion B S hS Z X Q z x hZ hX hQ χd P hsep hfp hflat hproper) :=
   (isOpenImmersion_and_isClosedImmersion_of_presheaf B S hS
-    ((MorphismProperty.presheaf_iff_relative_uliftYoneda _ _).2
+    ((CategoryTheory.MorphismProperty.presheaf_iff_relative_uliftYoneda _ _).2
       (relative_openImmersion_closedImmersion_ι _
         (isCutOutByPoints_isClopen_numericalRelativeHom B S hS Z X Q z x hZ hX hQ χd P hsep hfp
           hflat hproper)))).1
@@ -328,7 +330,7 @@ theorem isFlat_and_isClosedImmersion_relativeHomGraphPreimage_ι
       IsClosedImmersion B S hS
         (relativeHomGraphPreimage B S hS Z X Q z x hZ hX hQ hsep hfp hflat hproper G).ι := by
   exact isFlat_and_isClosedImmersion_of_presheaf B S hS
-    ((MorphismProperty.presheaf_iff_relative_uliftYoneda _ _).2
+    ((CategoryTheory.MorphismProperty.presheaf_iff_relative_uliftYoneda _ _).2
       (relative_closedImmersion_flat_ι _
         (hG.relativeHomGraphPreimage B S hS Z X Q z x hZ hX hQ hsep hfp hflat hproper)))
 
@@ -343,7 +345,7 @@ theorem isOpenImmersion_and_isClosedImmersion_relativeHomGraphPreimage_ι
       IsClosedImmersion B S hS
         (relativeHomGraphPreimage B S hS Z X Q z x hZ hX hQ hsep hfp hflat hproper G).ι := by
   exact isOpenImmersion_and_isClosedImmersion_of_presheaf B S hS
-    ((MorphismProperty.presheaf_iff_relative_uliftYoneda _ _).2
+    ((CategoryTheory.MorphismProperty.presheaf_iff_relative_uliftYoneda _ _).2
       (relative_openImmersion_closedImmersion_ι _
         (hG.relativeHomGraphPreimage B S hS Z X Q z x hZ hX hQ hsep hfp hflat hproper)))
 
@@ -388,3 +390,4 @@ end Numerical
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -82,14 +82,14 @@ alone, and the invertibility of the cup product at `(Ra_*K, Rb_*M)` is
 hypotheses, the quasi-coherence of `Ra_*K` and of `Rb_*M` coming from [Stacks, Tag 08D5]. -/
 theorem isIso_kunnethGlobalMapScheme_of_onePointComparison
     [IsAffine S] [QuasiCompact a] [QuasiSeparated a] [QuasiCompact b] [QuasiSeparated b]
-    (hTor : TorIndependent a b)
+    (hTor : AlgebraicGeometry.TorIndependent a b)
     (c : OnePointComparison S.toRingedSpace)
     (hcmp : ∀ xy, IsIso (c.tensorComparison.app xy))
     (hunit : ∀ x, IsIso (c.adjunction.unit.app x))
-    (hcounit : ∀ U : DerivedCategory S.Modules, IsQCohAll U →
+    (hcounit : ∀ U : DerivedCategory S.Modules, AlgebraicGeometry.IsQCohAll U →
       IsIso (c.adjunction.counit.app U))
     (K : DerivedCategory X.Modules) (M : DerivedCategory Y.Modules)
-    (hK : IsQCohAll K) (hM : IsQCohAll M) :
+    (hK : AlgebraicGeometry.IsQCohAll K) (hM : AlgebraicGeometry.IsQCohAll M) :
     IsIso (Stacks.Cohomology.GlobalKunneth.kunnethGlobalMapScheme a b (globalCupProduct c)
       K M) :=
   isIso_kunnethGlobalMapScheme_of_torIndependent_of_baseChange a b
@@ -129,9 +129,9 @@ map (0G7V) RΓ(X, K) ⊗^L_A RΓ(Y, M) → RΓ(X ×_S Y, Lp^*K ⊗^L Lq^*M), bui
 of Section 0FKU, is an isomorphism"]
 theorem isIso_kunnethGlobalMapScheme
     [IsAffine S] [QuasiCompact a] [QuasiSeparated a] [QuasiCompact b] [QuasiSeparated b]
-    (hTor : TorIndependent a b)
+    (hTor : AlgebraicGeometry.TorIndependent a b)
     (K : DerivedCategory X.Modules) (M : DerivedCategory Y.Modules)
-    (hK : IsQCohAll K) (hM : IsQCohAll M) :
+    (hK : AlgebraicGeometry.IsQCohAll K) (hM : AlgebraicGeometry.IsQCohAll M) :
     IsIso (Stacks.Cohomology.GlobalKunneth.kunnethGlobalMapScheme a b
       (globalCupProduct
         (Stacks.Cohomology.DerivedSectionsLeftAdjoint.onePointComparisonOnARingedSpace

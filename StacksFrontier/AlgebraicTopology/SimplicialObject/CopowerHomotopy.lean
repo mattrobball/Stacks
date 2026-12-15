@@ -49,13 +49,15 @@ changes nothing up to homotopy equivalence.
 * [Stacks, Tag 08RJ](https://stacks.math.columbia.edu/tag/08RJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe w v u v' u'
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {J : Type u'} [Category.{v'} J] {C : Type u} [Category.{v} C] (V : J ⥤ C)
   [∀ j, HasCoproduct fun _ : ((Functor.const J).obj PUnit.{w + 1}).obj j => V.obj j]
@@ -63,8 +65,8 @@ variable {J : Type u'} [Category.{v'} J] {C : Type u} [Category.{v} C] (V : J �
 /-- The projection from the copower of `V` by the constant functor with value a singleton to `V`
 is an isomorphism. -/
 instance isIso_copowerProj_const :
-    IsIso (V.copowerProj ((Functor.const J).obj PUnit.{w + 1})) := by
-  have happ (j : J) : IsIso ((V.copowerProj ((Functor.const J).obj PUnit.{w + 1})).app j) := by
+    IsIso ((copowerProj V ((Functor.const J).obj PUnit.{w + 1}))) := by
+  have happ (j : J) : IsIso (((copowerProj V ((Functor.const J).obj PUnit.{w + 1}))).app j) := by
     refine ⟨Sigma.ι (fun _ : PUnit.{w + 1} => V.obj j) PUnit.unit, ?_, ?_⟩
     · refine Sigma.hom_ext _ _ fun u => ?_
       obtain rfl : u = PUnit.unit := rfl
@@ -75,19 +77,20 @@ instance isIso_copowerProj_const :
 /-- **The copower of `V` by the constant functor with value a singleton is `V`**, the
 comparison being the projection of [Stacks, Tag 017E] (2). -/
 noncomputable def copowerConstPUnitIso :
-    V.copower ((Functor.const J).obj PUnit.{w + 1}) ≅ V :=
-  asIso (V.copowerProj ((Functor.const J).obj PUnit.{w + 1}))
+    (copower V ((Functor.const J).obj PUnit.{w + 1})) ≅ V :=
+  asIso ((copowerProj V ((Functor.const J).obj PUnit.{w + 1})))
 
 /-- The forward morphism of `copowerConstPUnitIso` is the projection `copowerProj`. -/
 @[simp]
 lemma copowerConstPUnitIso_hom :
     (copowerConstPUnitIso.{w} V).hom =
-      V.copowerProj ((Functor.const J).obj PUnit.{w + 1}) :=
+      (copowerProj V ((Functor.const J).obj PUnit.{w + 1})) :=
   rfl
 
 end CategoryTheory.Functor
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {C : Type u} [Category.{v} C]
 
@@ -101,7 +104,7 @@ by `U.δ i u` by the `i`-th face map of `V`. -/
 @[reassoc]
 lemma ι_copower_δ {n : ℕ} (i : Fin (n + 2)) (u : U.obj (op ⦋n + 1⦌)) :
     Sigma.ι (fun _ : U.obj (op ⦋n + 1⦌) => V.obj (op ⦋n + 1⦌)) u ≫
-        SimplicialObject.δ (V.copower U) i =
+        SimplicialObject.δ ((Functor.copower V U)) i =
       V.δ i ≫ Sigma.ι (fun _ : U.obj (op ⦋n⦌) => V.obj (op ⦋n⦌)) (U.δ i u) :=
   Sigma.ι_comp_map' _ _ u
 
@@ -110,7 +113,7 @@ indexed by `U.σ i u` by the `i`-th degeneracy of `V`. -/
 @[reassoc]
 lemma ι_copower_σ {n : ℕ} (i : Fin (n + 1)) (u : U.obj (op ⦋n⦌)) :
     Sigma.ι (fun _ : U.obj (op ⦋n⦌) => V.obj (op ⦋n⦌)) u ≫
-        SimplicialObject.σ (V.copower U) i =
+        SimplicialObject.σ ((Functor.copower V U)) i =
       V.σ i ≫ Sigma.ι (fun _ : U.obj (op ⦋n + 1⦌) => V.obj (op ⦋n + 1⦌)) (U.σ i u) :=
   Sigma.ι_comp_map' _ _ u
 
@@ -126,8 +129,8 @@ variable {U U' : SimplicialObject (Type w)} (V : SimplicialObject C)
 object.** Given a homotopy `h` from `f` to `g`, the family carrying the summand of `(U × V)_n`
 indexed by `u` into the summand of `(U' × V)_{n + 1}` indexed by `h_i(u)` by the degeneracy
 `σ_i` of `V` is a homotopy from `f × V` to `g × V`. -/
-noncomputable def Homotopy.copower {f g : U ⟶ U'} (H : Homotopy f g) :
-    Homotopy (Functor.copowerMap (𝟙 V) f) (Functor.copowerMap (𝟙 V) g) where
+noncomputable def Homotopy.copower {f g : U ⟶ U'} (H : CategoryTheory.SimplicialObject.Homotopy f g) :
+    CategoryTheory.SimplicialObject.Homotopy (Functor.copowerMap (𝟙 V) f) (Functor.copowerMap (𝟙 V) g) where
   h {n} i := Sigma.map' (H.h i) fun _ => V.σ i
   h_zero_comp_δ_zero n := by
     refine Sigma.hom_ext _ _ fun u => ?_
@@ -200,11 +203,11 @@ private lemma eqvGen_map {α β : Type*} {r : α → α → Prop} {s : β → β
 simplicial object. -/
 lemma eqvGen_homotopy_copowerMap_id {U : SimplicialObject (Type w)}
     [∀ j, HasCoproduct fun _ : U.obj j => V.obj j] {x y : U ⟶ U}
-    (hxy : Relation.EqvGen (fun a b : U ⟶ U => Nonempty (Homotopy a b)) x y) :
+    (hxy : Relation.EqvGen (fun a b : U ⟶ U => Nonempty (CategoryTheory.SimplicialObject.Homotopy a b)) x y) :
     Relation.EqvGen
-      (fun a b : V.copower U ⟶ V.copower U => Nonempty (Homotopy a b))
+      (fun a b : (Functor.copower V U) ⟶ (Functor.copower V U) => Nonempty (CategoryTheory.SimplicialObject.Homotopy a b))
       (Functor.copowerMap (𝟙 V) x) (Functor.copowerMap (𝟙 V) y) :=
-  eqvGen_map _ (fun _ _ h => ⟨h.some.copower V⟩) hxy
+  eqvGen_map _ (fun _ _ h => ⟨(CategoryTheory.SimplicialObject.Homotopy.copower (H := h.some) V)⟩) hxy
 
 /-- **Homotopy equivalences of simplicial objects are stable under composition with
 isomorphisms on either side.** Being homotopic is a congruence ([Stacks, Tag 08RJ]), so a
@@ -243,3 +246,4 @@ end
 end CategoryTheory.SimplicialObject
 
 end
+end Stacks

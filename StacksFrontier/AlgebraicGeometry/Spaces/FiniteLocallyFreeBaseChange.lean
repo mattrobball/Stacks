@@ -72,15 +72,17 @@ is available on the small étale sites only for an étale base change.
 * [Stacks Project, Tag 03ZY](https://stacks.math.columbia.edu/tag/03ZY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Base change in the big fppf site -/
 
@@ -89,7 +91,7 @@ in that site.  This is Tag 02KD, transported along a functor to schemes which pr
 products. -/
 instance isFiniteLocallyFree_inverseImage_isStableUnderBaseChange :
     (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
   inverseImage_isStableUnderBaseChange B S hS inferInstance
 
@@ -109,7 +111,7 @@ of morphisms of presheaves on the big fppf site of `S`. -/
 @[stacks 03ZY "stability under base change"]
 instance isFiniteLocallyFree_presheaf_isStableUnderBaseChange :
     (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
   MorphismProperty.relative_isStableUnderBaseChange _
 
@@ -121,10 +123,10 @@ theorem isFiniteLocallyFree_presheaf_of_isPullback
     {X Y X' Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {f : X ⟶ Y} {g : Y' ⟶ Y} {k : X' ⟶ X} {f' : X' ⟶ Y'} (sq : IsPullback k f' f g)
     (hf : (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f' :=
   (isFiniteLocallyFree_presheaf_isStableUnderBaseChange B S hS).of_isPullback sq hf
 
@@ -133,10 +135,10 @@ morphism of algebraic spaces over `S` along an arbitrary morphism is finite loca
 theorem isFiniteLocallyFree_presheaf_pullback_snd
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z)
     (hf : (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f g) :=
   isFiniteLocallyFree_presheaf_of_isPullback B S hS (IsPullback.of_hasPullback f g) hf
 
@@ -182,3 +184,4 @@ theorem isFiniteLocallyFreeOfRank_presheaf_pullback_snd (r : ℕ)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -47,11 +47,13 @@ definition of `I`, and `FixedPoints.subalgebra` expresses `B ^ I`.
 * [Stacks Project, Tag 0BSU](https://stacks.math.columbia.edu/tag/0BSU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace IsIntegralClosure
+open scoped _root_.IsIntegralClosure
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -561,3 +563,4 @@ end IsIntegralClosure
 end
 
 
+end Stacks

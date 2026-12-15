@@ -35,11 +35,13 @@ pullbacks of one another along that factorisation.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FinitePresentationAwayPointsSituation
 
@@ -48,15 +50,15 @@ variable (D : FinitePresentationAwayPointsSituation.{u}) (i : Fin D.n)
 /-- The canonical morphism from the spectrum of the residue field at the `i`th distinguished
 point to the spectrum of the local ring there, hitting the closed point. -/
 noncomputable def fromSpecResidueFieldLocal :
-    Spec (D.S.residueField (D.points i)) ⟶ D.localScheme i :=
-  Spec.map (D.S.residue (D.points i))
+    AlgebraicGeometry.Spec (D.S.residueField (D.points i)) ⟶ D.localScheme i :=
+  AlgebraicGeometry.Spec.map (D.S.residue (D.points i))
 
 /-- Every point of `Spec κ(s i)` maps to the closed point of `Spec 𝒪_{S, s i}`. -/
 @[simp]
-lemma fromSpecResidueFieldLocal_apply (x : Spec (D.S.residueField (D.points i))) :
+lemma fromSpecResidueFieldLocal_apply (x : AlgebraicGeometry.Spec (D.S.residueField (D.points i))) :
     D.fromSpecResidueFieldLocal i x =
       IsLocalRing.closedPoint (D.S.presheaf.stalk (D.points i)) :=
-  Scheme.SpecMap_residue_apply _ x
+  AlgebraicGeometry.Scheme.SpecMap_residue_apply _ x
 
 /-- The image of `Spec κ(s i) ⟶ Spec 𝒪_{S, s i}` is the closed point. -/
 lemma range_fromSpecResidueFieldLocal :
@@ -74,13 +76,13 @@ lemma fromSpecResidueFieldLocal_comp_fromSpecStalk :
 
 /-- The fibre over the `i`th distinguished point, viewed as a scheme over `κ(s i)`. -/
 noncomputable abbrev globalFibre :
-    D.globalCategory ⥤ Over (Spec (D.S.residueField (D.points i))) :=
+    D.globalCategory ⥤ Over (AlgebraicGeometry.Spec (D.S.residueField (D.points i))) :=
   ObjectProperty.ι (IsFinitePresentationAway D.complement) ⋙
     Over.pullback (D.S.fromSpecResidueField (D.points i))
 
 /-- The fibre over the closed point of `Spec 𝒪_{S, s i}`, viewed as a scheme over `κ(s i)`. -/
 noncomputable abbrev localFibre :
-    D.localCategory i ⥤ Over (Spec (D.S.residueField (D.points i))) :=
+    D.localCategory i ⥤ Over (AlgebraicGeometry.Spec (D.S.residueField (D.points i))) :=
   ObjectProperty.ι (IsFinitePresentationAway (D.puncturedLocalScheme i)) ⋙
     Over.pullback (D.fromSpecResidueFieldLocal i)
 
@@ -123,3 +125,4 @@ noncomputable def fibreIsoOfBaseChange (D : FinitePresentationAwayPointsSituatio
   baseChangeFibreIso D (finitePresentationAwayPointsBaseChange D) X i
 
 end AlgebraicGeometry
+end Stacks

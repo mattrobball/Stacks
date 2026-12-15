@@ -78,13 +78,13 @@ about the tensor product, and no assertion of [Stacks, Tag 08EK] follows from wh
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open ExtensionByZeroModules Stacks.Cohomology.OpenSubspace
+open _root_.Stacks.ExtensionByZeroModules Stacks.Cohomology.OpenSubspace
 open Stacks.DerivedTensor.RingedSite (Modules)
 open Stacks.DerivedTensor.ExtensionByZero (restriction)
 
@@ -94,13 +94,13 @@ universe d u
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify (X.J.over U) AddCommGrpCat.{u}]
   [(X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasDerivedCategory.{d} (Modules X.O)]
-  [HasDerivedCategory.{d} (Modules (X.O.over U))]
+  [HasDerivedCategory.{d} (DerivedTensor.RingedSite.Modules X.O)]
+  [HasDerivedCategory.{d} (DerivedTensor.RingedSite.Modules (X.O.over U))]
 
 /-- **The derived tensor product preserves vanishing after restriction to an open.** If the
 restriction of `L` to the site over `U` is a zero object, so is the restriction of `K ⊗^L_O L`:
@@ -109,7 +109,7 @@ with a fixed object over `U` is an exact, hence additive, functor. -/
 theorem isZero_restriction_derivedTensor_of_isZero_restriction
     (T : Stacks.DerivedTensor.RingedSite.DerivedTensorProduct X.O)
     (TU : Stacks.DerivedTensor.RingedSite.DerivedTensorProduct (X.O.over U))
-    (K L : DerivedCategory (Modules X.O))
+    (K L : DerivedCategory (DerivedTensor.RingedSite.Modules X.O))
     (hL : IsZero ((restriction X U).mapDerivedCategory.obj L)) :
     IsZero ((restriction X U).mapDerivedCategory.obj ((T.tensor.obj K).obj L)) := by
   refine IsZero.of_iso ?_ (derivedTensorRestrictIso X U T TU K L)
@@ -123,7 +123,7 @@ is exact, hence additive. -/
 theorem isZero_restriction_derivedTensor_of_isZero_restriction_left
     (T : Stacks.DerivedTensor.RingedSite.DerivedTensorProduct X.O)
     (TU : Stacks.DerivedTensor.RingedSite.DerivedTensorProduct (X.O.over U))
-    (K L : DerivedCategory (Modules X.O))
+    (K L : DerivedCategory (DerivedTensor.RingedSite.Modules X.O))
     (hK : IsZero ((restriction X U).mapDerivedCategory.obj K)) :
     IsZero ((restriction X U).mapDerivedCategory.obj ((T.tensor.obj K).obj L)) := by
   refine IsZero.of_iso ?_ (derivedTensorRestrictIso X U T TU K L)
@@ -183,7 +183,7 @@ theorem isZero_sliceDerivedRestrict_iff (E : DerivedCategory X.Modules) :
 /-- Support on the complement of `V` gives vanishing of the slice-site restriction to `V`. -/
 private theorem isZero_sliceDerivedRestrict_of_cohomologySupportedOn_compl
     (E : DerivedCategory X.Modules)
-    (hE : CohomologySupportedOn X.ringCatSheaf ((V : Set X)ᶜ) E) :
+    (hE : AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf ((V : Set X)ᶜ) E) :
     IsZero ((Stacks.SheafOfModules.derivedRestrict X.sheaf V).obj E) :=
   (isZero_sliceDerivedRestrict_iff X V E).2
     (Stacks.DerivedQCoh.isZero_derivedRestrict_of_cohomologySupportedOn_of_subset_compl
@@ -193,7 +193,7 @@ private theorem isZero_sliceDerivedRestrict_of_cohomologySupportedOn_compl
 private theorem cohomologySupportedOn_compl_of_isZero_sliceDerivedRestrict
     (E : DerivedCategory X.Modules)
     (h : IsZero ((Stacks.SheafOfModules.derivedRestrict X.sheaf V).obj E)) :
-    CohomologySupportedOn X.ringCatSheaf ((V : Set X)ᶜ) E :=
+    AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf ((V : Set X)ᶜ) E :=
   Stacks.DerivedQCoh.cohomologySupportedOn_compl_opens_of_isZero_derivedRestrict V _
     ((isZero_sliceDerivedRestrict_iff X V _).1 h)
 
@@ -208,8 +208,8 @@ theorem cohomologySupportedOn_compl_derivedTensor
     (TU : Stacks.DerivedTensor.RingedSite.DerivedTensorProduct
       ((Stacks.SheafOfModules.ringedSite X.sheaf).O.over V))
     (K E : DerivedCategory X.Modules)
-    (hE : CohomologySupportedOn X.ringCatSheaf ((V : Set X)ᶜ) E) :
-    CohomologySupportedOn X.ringCatSheaf ((V : Set X)ᶜ) ((T.tensor.obj K).obj E) :=
+    (hE : AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf ((V : Set X)ᶜ) E) :
+    AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf ((V : Set X)ᶜ) ((T.tensor.obj K).obj E) :=
   cohomologySupportedOn_compl_of_isZero_sliceDerivedRestrict X V _
     (isZero_restriction_derivedTensor_of_isZero_restriction
       (Stacks.SheafOfModules.ringedSite X.sheaf) V T TU K E
@@ -222,8 +222,8 @@ theorem cohomologySupportedOn_compl_derivedTensor_left
     (TU : Stacks.DerivedTensor.RingedSite.DerivedTensorProduct
       ((Stacks.SheafOfModules.ringedSite X.sheaf).O.over V))
     (K E : DerivedCategory X.Modules)
-    (hK : CohomologySupportedOn X.ringCatSheaf ((V : Set X)ᶜ) K) :
-    CohomologySupportedOn X.ringCatSheaf ((V : Set X)ᶜ) ((T.tensor.obj K).obj E) :=
+    (hK : AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf ((V : Set X)ᶜ) K) :
+    AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf ((V : Set X)ᶜ) ((T.tensor.obj K).obj E) :=
   cohomologySupportedOn_compl_of_isZero_sliceDerivedRestrict X V _
     (isZero_restriction_derivedTensor_of_isZero_restriction_left
       (Stacks.SheafOfModules.ringedSite X.sheaf) V T TU K E

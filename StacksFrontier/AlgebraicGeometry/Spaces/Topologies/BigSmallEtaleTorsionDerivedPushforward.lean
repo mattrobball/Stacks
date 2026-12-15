@@ -29,16 +29,18 @@ cohomology of a proper morphism of schemes with base change, Stacks 095T (`h095T
 * [Stacks Project, Tag 095T](https://stacks.math.columbia.edu/tag/095T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Homology.DerivedSquare (totalRightDerived)
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 attribute [local instance] HasDerivedCategory.standard bigToSmallAbelianInverseImage_additive
   smallEtaleAbelianInverseImage_additive
@@ -51,10 +53,10 @@ bounded below `K` on the spaces-étale site of `Y` with torsion cohomology sheav
 base-change map `π_X⁻¹ R f_{small,*} K ⟶ R f_{big,*} π_Y⁻¹ K` is an isomorphism. -/
 theorem isIso_bigToSmallEtaleDerivedBaseChange_app {X Y : T.Spaces} (f : Y ⟶ X)
     (hf : Space.IsProper T.fppfSite S T.fppf_mem f.hom)
-    (h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+    (h0A3U : ∀ {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
       (sq : IsPullback g' f' f g), _root_.AlgebraicGeometry.IsProper f →
         IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w))
-    (h095T : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [_root_.AlgebraicGeometry.IsProper f],
+    (h095T : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [_root_.AlgebraicGeometry.IsProper f],
       Stacks.EtaleCohomology.CohomologyCommutesWithBaseChange.{u, 0} f)
     (K : DerivedCategory (Sheaf (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Y)
       Ab.{u + 1})) (n : ℤ) (hK : K.IsGE n) (hT : HasTorsionCohomology T K) :
@@ -92,10 +94,10 @@ with torsion cohomology sheaves: the canonical base-change map
 `AlgebraicGeometry.BigEtaleSpaceSite.bigToSmallEtaleDerivedBaseChange`. -/
 def bigToSmallEtaleDerivedPushforwardIso {X Y : T.Spaces} (f : Y ⟶ X)
     (hf : Space.IsProper T.fppfSite S T.fppf_mem f.hom)
-    (h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+    (h0A3U : ∀ {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
       (sq : IsPullback g' f' f g), _root_.AlgebraicGeometry.IsProper f →
         IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w))
-    (h095T : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [_root_.AlgebraicGeometry.IsProper f],
+    (h095T : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [_root_.AlgebraicGeometry.IsProper f],
       Stacks.EtaleCohomology.CohomologyCommutesWithBaseChange.{u, 0} f)
     (K : DerivedCategory (Sheaf (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Y)
       Ab.{u + 1})) (n : ℤ) (hK : K.IsGE n) (hT : HasTorsionCohomology T K) :
@@ -110,3 +112,4 @@ def bigToSmallEtaleDerivedPushforwardIso {X Y : T.Spaces} (f : Y ⟶ X)
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

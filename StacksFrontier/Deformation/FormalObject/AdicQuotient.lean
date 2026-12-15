@@ -20,12 +20,13 @@ these maps are compatible with the truncation transitions and natural in the alg
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### The adic quotients of an Artinian local algebra -/
 
 section
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w
 
@@ -116,3 +117,4 @@ public theorem artinianAdicQuotient_naturality
 end
 
 end Deformation
+end Stacks

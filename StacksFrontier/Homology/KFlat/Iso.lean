@@ -15,6 +15,7 @@ A cochain complex of `R`-modules isomorphic to a K-flat one is K-flat.
 
 * [Stacks Project, Tag 06XZ](https://stacks.math.columbia.edu/tag/06XZ)
 -/
+namespace Stacks
 open CategoryTheory
 
 @[expose] public section
@@ -35,3 +36,4 @@ theorem CochainComplex.KFlat.of_iso {R : Type u} [CommRing R]
         (ComplexShape.up ℤ) (ComplexShape.up ℤ)).mapIso e) (hK M hM)
 
 end
+end Stacks

@@ -30,10 +30,11 @@ These are exactly the hypotheses `hmin₁` and `hmin₂` of
 * `StacksDraft.MinimalModel.exists_minimal_model`: the model described above.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex
-open StacksDraft.ConeLift (bcObj bcMap bcUnit)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.HomologicalComplex
+open _root_.Stacks.StacksDraft.ConeLift (bcObj bcMap bcUnit)
 
 universe u
 
@@ -152,3 +153,4 @@ theorem exists_minimal_model [IsLocalRing R] (K : CochainComplex (ModuleCat.{u} 
 end StacksDraft.MinimalModel
 
 end
+end Stacks

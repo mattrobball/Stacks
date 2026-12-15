@@ -73,14 +73,16 @@ descent situation
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.MorphismDescentSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : MorphismDescentSituation B S hS hZ I)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -119,8 +121,8 @@ variable {V₀ : BigFppfOver B S hS} (v : yoneda.obj V₀ ⟶ D.target₀)
 convention.** It is the base change of the affine object `V₀` along the projection `B ⟶ B₀`. -/
 theorem isAffineSpace_limitChartTarget_of_siteContainsBaseChangeLimits
     (hconv : SiteContainsBaseChangeLimits B S hS D.base)
-    (hV₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)) :
-    IsAffineSpace B S hS (pullback (limit.π D.base (op D.initial)) (v ≫ D.targetToBase)) := by
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)) :
+    IsAffineSpace B S hS (Limits.pullback (limit.π D.base (op D.initial)) (v ≫ D.targetToBase)) := by
   obtain ⟨W, p, q, hpb⟩ :=
     D.isAffineHom_limit_π_initial_of_siteContainsBaseChangeLimits hconv ⟨V₀, hV₀⟩
       (v ≫ D.targetToBase)
@@ -131,10 +133,10 @@ convention.** The projection `V ×_Y X ⟶ V` is the base change of `f` along `V
 affine, and `V` is affine. -/
 theorem isAffineSpace_limitBaseChange_of_isAffineHom_mapLimit_of_siteContainsBaseChangeLimits
     (hconv : SiteContainsBaseChangeLimits B S hS D.base)
-    (hV₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
     (hf : IsAffineHom B S hS D.mapLimit) :
     IsAffineSpace B S hS
-      (pullback (limit.π D.base (op D.initial)) (pullback.fst D.map₀ v ≫ D.sourceToBase)) :=
+      (Limits.pullback (limit.π D.base (op D.initial)) (pullback.fst D.map₀ v ≫ D.sourceToBase)) :=
   isAffineSpace_source_of_isAffineHom
     (isAffineHom_of_isPullback (D.isPullback_chartSquare v (limit.π D.base (op D.initial))) hf)
     (D.isAffineSpace_limitChartTarget_of_siteContainsBaseChangeLimits v hconv hV₀)
@@ -214,3 +216,4 @@ theorem exists_isAffineHom_mapAt_of_isAffineHom_mapLimit_of_siteContainsBaseChan
     (fun E hE hX => E.exists_isAffineSpace_system_obj_of_siteContainsBaseChangeLimits hE hX) hf
 
 end AlgebraicGeometry.Space.MorphismDescentSituation
+end Stacks

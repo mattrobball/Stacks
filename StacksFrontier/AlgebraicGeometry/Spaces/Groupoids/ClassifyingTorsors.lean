@@ -55,9 +55,10 @@ for the two action morphisms and the canonical maps between the relevant fibre p
 * [Stacks Project, Tag 04UL](https://stacks.math.columbia.edu/tag/04UL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped MonoidalCategory MonObj
 
 universe u w
@@ -295,3 +296,4 @@ public def torsorsProjection : Torsor G ⥤ AlgebraicGeometry.BigFppfOver 𝒞 S
 end AlgebraicGeometry.ClassifyingTorsors
 
 end
+end Stacks

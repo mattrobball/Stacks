@@ -73,17 +73,19 @@ space, and a statement restricted to the terminal base is not that statement.
 * [Stacks Project, Tag 05ZT](https://stacks.math.columbia.edu/tag/05ZT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u})
-  (hZ : B.Contains (Spec (CommRingCat.of (ULift.{u} ℤ))))
+  (hZ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))))
 
 /-- **Over the terminal base, morphisms of algebraic spaces are recovered from their small étale
 ringed topoi**, with nothing granted.
@@ -93,13 +95,13 @@ at the base `Spec (ULift ℤ)`.  There the category of algebraic spaces over the
 absolute one, so the conclusion is that of Tag 04KL and the 2-compatibility with the two
 structure morphisms to `A` is not used. -/
 theorem isRecoveredFromSmallEtale_specULiftZ :
-    IsRecoveredFromSmallEtale B (Spec (CommRingCat.of (ULift.{u} ℤ))) hZ := by
+    IsRecoveredFromSmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))) hZ := by
   intro _ P Q _ _ ψ hψ _
   refine (existsUnique_congr fun k => ?_).mp
     (existsUnique_spaceHom_twoIso_of_isLocallyRinged B hZ ψ hψ)
   exact ⟨fun ⟨t⟩ => ⟨t.symm⟩, fun ⟨t⟩ => ⟨t.symm⟩⟩
 
-variable {T X' Y' : AlgebraicSpaces B (Spec (CommRingCat.of (ULift.{u} ℤ))) hZ}
+variable {T X' Y' : AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))) hZ}
   {G : Subfunctor X'.obj} {H : Subfunctor Y'.obj}
 
 /-- **[Stacks, Tag 05ZN] over the terminal base**, with the recovery of morphisms no longer
@@ -174,3 +176,4 @@ theorem existsUnique_thickeningHom_of_isLocallyRinged_specULiftZ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

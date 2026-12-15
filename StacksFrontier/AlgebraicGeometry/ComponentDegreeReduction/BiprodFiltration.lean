@@ -52,16 +52,18 @@ zero object, whose `Zero` instance is `scoped[ZeroObject]` in Mathlib.
 * [Stacks Project, Tag 0AYT](https://stacks.math.columbia.edu/tag/0AYT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace CategoryTheory.Limits
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.CategoryTheory.Limits
 open scoped ZeroObject
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The partial biproducts of a family of modules -/
 
@@ -78,8 +80,8 @@ theorem Scheme.Modules.isZero_biprodSeries_zero (G : ℕ → X.Modules) :
 
 /-- **Every partial biproduct of coherent modules is coherent.** -/
 theorem SheafOfModules.isCoherent_biprodSeries (G : ℕ → X.Modules)
-    (hG : ∀ j, SheafOfModules.IsCoherent (G j)) :
-    ∀ j, SheafOfModules.IsCoherent (Scheme.Modules.biprodSeries G j)
+    (hG : ∀ j, Root.SheafOfModules.IsCoherent (G j)) :
+    ∀ j, Root.SheafOfModules.IsCoherent (Scheme.Modules.biprodSeries G j)
   | 0 =>
     SheafOfModules.isCoherent_of_isZero (Scheme.Modules.isZero_biprodSeries_zero G)
   | (j + 1) =>
@@ -100,10 +102,10 @@ theorem Scheme.Modules.exists_shortExact_biprodSeries_succ (G : ℕ → X.Module
 
 /-- **`g_*𝒪_{X'}` for `X' = ∐_{j < N} Zⱼ ⟶ X`**, as the partial biproducts of the direct images
 `(iⱼ)_*𝒪_{Zⱼ}`. -/
-noncomputable def Scheme.Modules.pushforwardUnitSeries {Zs : ℕ → Scheme.{u}}
+noncomputable def Scheme.Modules.pushforwardUnitSeries {Zs : ℕ → AlgebraicGeometry.Scheme.{u}}
     (i : ∀ j, Zs j ⟶ X) : ℕ → X.Modules :=
   Scheme.Modules.biprodSeries fun j =>
-    (Scheme.Modules.pushforward (i j)).obj (SheafOfModules.unit (Zs j).ringCatSheaf)
+    (AlgebraicGeometry.Scheme.Modules.pushforward (i j)).obj (SheafOfModules.unit (Zs j).ringCatSheaf)
 
 /-! ### The degree of `ℰ` as a sum over a finite family of closed subschemes -/
 
@@ -112,25 +114,25 @@ noncomputable def Scheme.Modules.pushforwardUnitSeries {Zs : ℕ → Scheme.{u}}
 `g_*𝒪_{X'} = ` `AlgebraicGeometry.Scheme.Modules.pushforwardUnitSeries i N`, [Stacks, Tag 02O6],
 and clause (5) of [Stacks, Tag 0AYT] at their outer terms. -/
 theorem curveDegree_eq_sum_biprodSeries_of_shortExact_pair
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsProper f] [IsLocallyNoetherian X] {Zs : ℕ → Scheme.{u}}
-    (i : ∀ j, Zs j ⟶ X) [∀ j, IsClosedImmersion (i j)]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsLocallyNoetherian X] {Zs : ℕ → AlgebraicGeometry.Scheme.{u}}
+    (i : ∀ j, Zs j ⟶ X) [∀ j, AlgebraicGeometry.IsClosedImmersion (i j)]
     (hX : topologicalKrullDim X ≤ 1) (hZ : ∀ j, topologicalKrullDim (Zs j) ≤ 1)
     (E : X.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
-    (hE : SheafOfModules.IsCoherent E)
-    (hOX : SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf))
-    (hOZ : ∀ j, SheafOfModules.IsCoherent (SheafOfModules.unit (Zs j).ringCatSheaf))
-    (hEZ : ∀ j, SheafOfModules.IsCoherent ((Scheme.Modules.pullback (i j)).obj E))
+    (hE : Root.SheafOfModules.IsCoherent E)
+    (hOX : Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf))
+    (hOZ : ∀ j, Root.SheafOfModules.IsCoherent (SheafOfModules.unit (Zs j).ringCatSheaf))
+    (hEZ : ∀ j, Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback (i j)).obj E))
     (Kr J Q : X.Modules)
-    (hKr : SheafOfModules.IsCoherent Kr) (hJ : SheafOfModules.IsCoherent J)
-    (hQ : SheafOfModules.IsCoherent Q) (N : ℕ)
+    (hKr : Root.SheafOfModules.IsCoherent Kr) (hJ : Root.SheafOfModules.IsCoherent J)
+    (hQ : Root.SheafOfModules.IsCoherent Q) (N : ℕ)
     (a : Kr ⟶ SheafOfModules.unit X.ringCatSheaf)
     (b : SheafOfModules.unit X.ringCatSheaf ⟶ J) (wab : a ≫ b = 0)
     (hS₁ : (ShortComplex.mk a b wab).ShortExact)
     (c : J ⟶ Scheme.Modules.pushforwardUnitSeries i N)
     (d : Scheme.Modules.pushforwardUnitSeries i N ⟶ Q) (wcd : c ≫ d = 0)
     (hS₂ : (ShortComplex.mk c d wcd).ShortExact)
-    (h02O6 : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (h02O6 : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ m, FiniteDimensional k (cohomologyOverField k f G m))
     (h0AYTK : @eulerCharacteristic k _ X f _
           ((((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -144,7 +146,7 @@ theorem curveDegree_eq_sum_biprodSeries_of_shortExact_pair
         (n : ℤ) * @eulerCharacteristic k _ X f _ Q hQ) :
     curveDegree k f hX E n =
       ∑ j ∈ Finset.range N, @curveDegree k _ (Zs j) (i j ≫ f) _ (hZ j)
-        ((Scheme.Modules.pullback (i j)).obj E) n
+        ((AlgebraicGeometry.Scheme.Modules.pullback (i j)).obj E) n
         (isFiniteLocallyFreeOfRank_pullback (i j) E n) :=
   curveDegree_eq_sum_of_filtration_pushforward_unit_of_shortExact_pair k f i hX hZ E n hE hOX
     hOZ hEZ Kr J Q hKr hJ hQ (Scheme.Modules.pushforwardUnitSeries i)
@@ -160,49 +162,49 @@ locally free of rank `n` on `X` proper over `k` of dimension at most one and clo
 [Stacks, Tag 0AYU] at `g_*𝒪_{X'} = ` `AlgebraicGeometry.Scheme.Modules.pushforwardUnitSeries i N`,
 [Stacks, Tag 02O6], and clause (5) of [Stacks, Tag 0AYT] at their outer terms. -/
 theorem curveDegree_eq_sum_biprodSeries_of_isProper
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsProper f] {Zs : ℕ → Scheme.{u}}
-    (i : ∀ j, Zs j ⟶ X) [∀ j, IsClosedImmersion (i j)]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper f] {Zs : ℕ → AlgebraicGeometry.Scheme.{u}}
+    (i : ∀ j, Zs j ⟶ X) [∀ j, AlgebraicGeometry.IsClosedImmersion (i j)]
     (hX : topologicalKrullDim X ≤ 1)
     (E : X.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
     (Kr J Q : X.Modules)
-    (hKr : SheafOfModules.IsCoherent Kr) (hJ : SheafOfModules.IsCoherent J)
-    (hQ : SheafOfModules.IsCoherent Q) (N : ℕ)
+    (hKr : Root.SheafOfModules.IsCoherent Kr) (hJ : Root.SheafOfModules.IsCoherent J)
+    (hQ : Root.SheafOfModules.IsCoherent Q) (N : ℕ)
     (a : Kr ⟶ SheafOfModules.unit X.ringCatSheaf)
     (b : SheafOfModules.unit X.ringCatSheaf ⟶ J) (wab : a ≫ b = 0)
     (hS₁ : (ShortComplex.mk a b wab).ShortExact)
     (c : J ⟶ Scheme.Modules.pushforwardUnitSeries i N)
     (d : Scheme.Modules.pushforwardUnitSeries i N ⟶ Q) (wcd : c ≫ d = 0)
     (hS₂ : (ShortComplex.mk c d wcd).ShortExact)
-    (h02O6 : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (h02O6 : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ m, FiniteDimensional k (cohomologyOverField k f G m))
     (h0AYTK : @eulerCharacteristic k _ X f _
           ((((Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (Kr)).obj (E)))
           (@SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace Kr E hKr
             (@isCoherent_of_isFiniteLocallyFreeOfRank X
-              (LocallyOfFiniteType.isLocallyNoetherian f) E n _)) =
+              (AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f) E n _)) =
         (n : ℤ) * @eulerCharacteristic k _ X f _ Kr hKr)
     (h0AYTQ : @eulerCharacteristic k _ X f _
           ((((Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (Q)).obj (E)))
           (@SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace Q E hQ
             (@isCoherent_of_isFiniteLocallyFreeOfRank X
-              (LocallyOfFiniteType.isLocallyNoetherian f) E n _)) =
+              (AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f) E n _)) =
         (n : ℤ) * @eulerCharacteristic k _ X f _ Q hQ) :
     curveDegree k f hX E n =
       ∑ j ∈ Finset.range N, @curveDegree k _ (Zs j) (i j ≫ f) _
-        (le_trans (IsClosedImmersion.isClosedEmbedding
+        (le_trans (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding
           (i j)).isInducing.topologicalKrullDim_le hX)
-        ((Scheme.Modules.pullback (i j)).obj E) n
+        ((AlgebraicGeometry.Scheme.Modules.pullback (i j)).obj E) n
         (isFiniteLocallyFreeOfRank_pullback (i j) E n) :=
-  have hLN : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have hLNZ : ∀ j, IsLocallyNoetherian (Zs j) := fun j =>
+  have hLN : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have hLNZ : ∀ j, AlgebraicGeometry.IsLocallyNoetherian (Zs j) := fun j =>
     isLocallyNoetherian_of_isClosedImmersion (i j)
-  have hE : SheafOfModules.IsCoherent E :=
+  have hE : Root.SheafOfModules.IsCoherent E :=
     @isCoherent_of_isFiniteLocallyFreeOfRank X hLN E n _
   @curveDegree_eq_sum_biprodSeries_of_shortExact_pair k _ X f _ hLN Zs i _ hX
-    (fun j => le_trans (IsClosedImmersion.isClosedEmbedding
+    (fun j => le_trans (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding
       (i j)).isInducing.topologicalKrullDim_le hX)
     E n _ hE
     (@Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X hLN)
@@ -216,34 +218,34 @@ locally free of rank `n` on `X` proper over `k` of dimension at most one and clo
 [Stacks, Tag 0AYU] at `AlgebraicGeometry.Scheme.Modules.pushforwardUnitSeries i N` whose outer
 terms `𝒦` and `𝒬` satisfy `dim Supp 𝒦 ≤ 0` and `dim Supp 𝒬 ≤ 0`, and [Stacks, Tag 02O6]. -/
 theorem curveDegree_eq_sum_biprodSeries_of_topologicalKrullDim_supp_le_zero
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsProper f] {Zs : ℕ → Scheme.{u}}
-    (i : ∀ j, Zs j ⟶ X) [∀ j, IsClosedImmersion (i j)]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper f] {Zs : ℕ → AlgebraicGeometry.Scheme.{u}}
+    (i : ∀ j, Zs j ⟶ X) [∀ j, AlgebraicGeometry.IsClosedImmersion (i j)]
     (hX : topologicalKrullDim X ≤ 1)
     (E : X.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
     (Kr J Q : X.Modules)
-    (hKr : SheafOfModules.IsCoherent Kr) (hJ : SheafOfModules.IsCoherent J)
-    (hQ : SheafOfModules.IsCoherent Q) (N : ℕ)
-    (hsuppKr : topologicalKrullDim (_root_.SheafOfModules.supp Kr) ≤ 0)
-    (hsuppQ : topologicalKrullDim (_root_.SheafOfModules.supp Q) ≤ 0)
+    (hKr : Root.SheafOfModules.IsCoherent Kr) (hJ : Root.SheafOfModules.IsCoherent J)
+    (hQ : Root.SheafOfModules.IsCoherent Q) (N : ℕ)
+    (hsuppKr : topologicalKrullDim (SheafOfModules.supp Kr) ≤ 0)
+    (hsuppQ : topologicalKrullDim (SheafOfModules.supp Q) ≤ 0)
     (a : Kr ⟶ SheafOfModules.unit X.ringCatSheaf)
     (b : SheafOfModules.unit X.ringCatSheaf ⟶ J) (wab : a ≫ b = 0)
     (hS₁ : (ShortComplex.mk a b wab).ShortExact)
     (c : J ⟶ Scheme.Modules.pushforwardUnitSeries i N)
     (d : Scheme.Modules.pushforwardUnitSeries i N ⟶ Q) (wcd : c ≫ d = 0)
     (hS₂ : (ShortComplex.mk c d wcd).ShortExact)
-    (h02O6 : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (h02O6 : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ m, FiniteDimensional k (cohomologyOverField k f G m)) :
     curveDegree k f hX E n =
       ∑ j ∈ Finset.range N, @curveDegree k _ (Zs j) (i j ≫ f) _
-        (le_trans (IsClosedImmersion.isClosedEmbedding
+        (le_trans (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding
           (i j)).isInducing.topologicalKrullDim_le hX)
-        ((Scheme.Modules.pullback (i j)).obj E) n
+        ((AlgebraicGeometry.Scheme.Modules.pullback (i j)).obj E) n
         (isFiniteLocallyFreeOfRank_pullback (i j) E n) := by
-  have hE : SheafOfModules.IsCoherent E :=
-    @isCoherent_of_isFiniteLocallyFreeOfRank X (LocallyOfFiniteType.isLocallyNoetherian f) E n _
-  have hχ : ∀ (M : X.Modules) (hM : SheafOfModules.IsCoherent M),
-      topologicalKrullDim (_root_.SheafOfModules.supp M) ≤ 0 →
+  have hE : Root.SheafOfModules.IsCoherent E :=
+    @isCoherent_of_isFiniteLocallyFreeOfRank X (AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f) E n _
+  have hχ : ∀ (M : X.Modules) (hM : Root.SheafOfModules.IsCoherent M),
+      topologicalKrullDim (SheafOfModules.supp M) ≤ 0 →
       @eulerCharacteristic k _ X f _
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (M)).obj (E)))
@@ -256,3 +258,4 @@ theorem curveDegree_eq_sum_biprodSeries_of_topologicalKrullDim_supp_le_zero
 end AlgebraicGeometry
 
 end
+end Stacks

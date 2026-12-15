@@ -33,6 +33,7 @@ coefficients vanish below `n`.
 * [Stacks Project, Tag 0CB8](https://stacks.math.columbia.edu/tag/0CB8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace RationalPowerSeries
@@ -694,3 +695,4 @@ theorem coefficientRing_zero_const_notUnit {k : Type*} [Field k]
 end RationalPowerSeries
 
 end
+end Stacks

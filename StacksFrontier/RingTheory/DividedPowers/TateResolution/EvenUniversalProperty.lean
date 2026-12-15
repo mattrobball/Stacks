@@ -48,9 +48,11 @@ needed is that an element of even degree is central, which is recorded here as
 * [Stacks Project, Tag 09PI](https://stacks.math.columbia.edu/tag/09PI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w
 
@@ -256,3 +258,4 @@ end EvenLift
 end DividedPowers.TateResolution
 
 end
+end Stacks

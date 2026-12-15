@@ -50,11 +50,13 @@ infinitesimal neighbourhoods then give one of the completions,
 * [Stacks Project, Tag 0AJP](https://stacks.math.columbia.edu/tag/0AJP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open MvPolynomial
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 universe u v w
 
@@ -78,7 +80,7 @@ public theorem algebraMap_mem_map_pow_iff (hI : I.FG) (n : ℕ) (a : R) :
     Ideal.smul_top_eq_map (I ^ n)
   have key : AdicCompletion.of I R a ∈ (I ^ n) • (⊤ : Submodule R (AdicCompletion I R)) ↔
       a ∈ I ^ n := by
-    rw [pow_smul_top_eq_ker_eval hI, LinearMap.mem_ker, AdicCompletion.eval_of]
+    rw [_root_.AdicCompletion.pow_smul_top_eq_ker_eval hI, LinearMap.mem_ker, AdicCompletion.eval_of]
     refine (Submodule.Quotient.mk_eq_zero _).trans ?_
     simp
   rw [← key, hsm, Submodule.restrictScalars_mem, hof]
@@ -247,9 +249,9 @@ public theorem evalₐ_adicCompletionAlgEquivOfQuotientEquiv (I : Ideal R) (J : 
     (he : ∀ {m n : ℕ} (h : m ≤ n) (x : R ⧸ I ^ n),
       Ideal.Quotient.factorPow J h (e n x) = e m (Ideal.Quotient.factorPow I h x))
     (n : ℕ) (x : AdicCompletion I R) :
-    evalₐ J n (adicCompletionAlgEquivOfQuotientEquiv I J e he x) = e n (evalₐ I n x) := by
-  refine evalₐ_liftAlgHom J _ (fun {m n} hmn => AlgHom.ext fun y => ?_) n x
-  have hy := he hmn (evalₐ I n y)
+    _root_.AdicCompletion.evalₐ J n (adicCompletionAlgEquivOfQuotientEquiv I J e he x) = e n (_root_.AdicCompletion.evalₐ I n x) := by
+  refine _root_.AdicCompletion.evalₐ_liftAlgHom J _ (fun {m n} hmn => AlgHom.ext fun y => ?_) n x
+  have hy := he hmn (_root_.AdicCompletion.evalₐ I n y)
   rw [factor_evalₐ I hmn] at hy
   simpa using hy
 
@@ -264,11 +266,11 @@ public def congrAlgEquiv {I : Ideal R} {J : Ideal S} (f : R ≃ₐ[A] S)
 /-- `congrAlgEquiv f hIJ` sends the canonical image of `p : R` to the canonical image of `f p`. -/
 @[simp] public theorem congrAlgEquiv_of {I : Ideal R} {J : Ideal S} (f : R ≃ₐ[A] S)
     (hIJ : J = I.map (f : R →+* S)) (p : R) :
-    congrAlgEquiv f hIJ (of I R p) = of J S (f p) :=
-  ext_evalₐ fun n => by
-    rw [show evalₐ J n (congrAlgEquiv f hIJ (of I R p)) =
-        congrQuotientEquiv f hIJ n (evalₐ I n (of I R p)) from
-      evalₐ_adicCompletionAlgEquivOfQuotientEquiv I J _ _ n _, evalₐ_of, evalₐ_of]
+    congrAlgEquiv f hIJ (_root_.AdicCompletion.of I R p) = _root_.AdicCompletion.of J S (f p) :=
+  _root_.AdicCompletion.ext_evalₐ fun n => by
+    rw [show _root_.AdicCompletion.evalₐ J n (congrAlgEquiv f hIJ (_root_.AdicCompletion.of I R p)) =
+        congrQuotientEquiv f hIJ n (_root_.AdicCompletion.evalₐ I n (_root_.AdicCompletion.of I R p)) from
+      evalₐ_adicCompletionAlgEquivOfQuotientEquiv I J _ _ n _, _root_.AdicCompletion.evalₐ_of, _root_.AdicCompletion.evalₐ_of]
     exact Ideal.quotientEquivAlg_mk _ _ _ _
 
 end Congr
@@ -370,11 +372,11 @@ canonical image of its rearrangement.  This pins the map down on the variables: 
 and `y_j ↦ y_j`. -/
 @[simp] public theorem iteratedMvPolynomialAlgEquiv_of (h𝔞 : 𝔞.FG)
     (p : MvPolynomial (τ ⊕ σ) A) :
-    iteratedMvPolynomialAlgEquiv 𝔞 σ τ h𝔞 (of _ _ p) = of _ _ (iterateMvPolynomial 𝔞 σ τ p) :=
-  ext_evalₐ fun n => by
-    rw [show evalₐ _ n (iteratedMvPolynomialAlgEquiv 𝔞 σ τ h𝔞 (of _ _ p)) =
-        iteratedQuotientAlgEquiv 𝔞 σ τ h𝔞 n (evalₐ _ n (of _ _ p)) from
-      evalₐ_adicCompletionAlgEquivOfQuotientEquiv _ _ _ _ n _, evalₐ_of, evalₐ_of,
+    iteratedMvPolynomialAlgEquiv 𝔞 σ τ h𝔞 (_root_.AdicCompletion.of _ _ p) = _root_.AdicCompletion.of _ _ (iterateMvPolynomial 𝔞 σ τ p) :=
+  _root_.AdicCompletion.ext_evalₐ fun n => by
+    rw [show _root_.AdicCompletion.evalₐ _ n (iteratedMvPolynomialAlgEquiv 𝔞 σ τ h𝔞 (_root_.AdicCompletion.of _ _ p)) =
+        iteratedQuotientAlgEquiv 𝔞 σ τ h𝔞 n (_root_.AdicCompletion.evalₐ _ n (_root_.AdicCompletion.of _ _ p)) from
+      evalₐ_adicCompletionAlgEquivOfQuotientEquiv _ _ _ _ n _, _root_.AdicCompletion.evalₐ_of, _root_.AdicCompletion.evalₐ_of,
       iteratedQuotientAlgEquiv_mk]
 
 /-- The rearrangement sends an outer variable `y_j` to `y_j`. -/
@@ -418,8 +420,8 @@ public def finIteratedMvPolynomialAlgEquiv (h𝔞 : 𝔞.FG) (r s : ℕ) :
 image of a polynomial. -/
 public theorem finIteratedMvPolynomialAlgEquiv_of (h𝔞 : 𝔞.FG) (r s : ℕ)
     (p : MvPolynomial (Fin (r + s)) A) :
-    finIteratedMvPolynomialAlgEquiv 𝔞 h𝔞 r s (of _ _ p) =
-      of _ _ (iterateMvPolynomial 𝔞 (Fin r) (Fin s)
+    finIteratedMvPolynomialAlgEquiv 𝔞 h𝔞 r s (_root_.AdicCompletion.of _ _ p) =
+      _root_.AdicCompletion.of _ _ (iterateMvPolynomial 𝔞 (Fin r) (Fin s)
         (MvPolynomial.rename (finSumEquiv r s).symm p)) := by
   have hcongr := congrAlgEquiv_of (A := A)
     (I := mvPolynomialIdeal 𝔞 (Fin (r + s))) (J := mvPolynomialIdeal 𝔞 (Fin s ⊕ Fin r))
@@ -434,3 +436,4 @@ end Fin
 end AdicCompletion
 
 end
+end Stacks

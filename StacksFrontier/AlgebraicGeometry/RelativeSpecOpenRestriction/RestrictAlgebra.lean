@@ -112,11 +112,11 @@ public instance isQuasicoherent_restrictAlgebra (B : Stacks.RelativeSpec.Algebra
 structural map gives the identity: on sections it is the composite of the two directions of
 `AlgebraicGeometry.Scheme.Hom.appIso`. -/
 public theorem restrictAlgebraStructureMap_comp_naive :
-    restrictAlgebraStructureMap j ≫ naiveInverseImageStructureMap j = 𝟙 U.sheaf := by
+    restrictAlgebraStructureMap j ≫ AlgebraicGeometry.naiveInverseImageStructureMap j = 𝟙 U.sheaf := by
   apply Sheaf.hom_ext
   refine NatTrans.ext (funext fun V ↦ ?_)
   obtain ⟨W⟩ := V
-  exact appIso_inv_comp_naiveInverseImageStructureMap_app j W
+  exact AlgebraicGeometry.appIso_inv_comp_naiveInverseImageStructureMap_app j W
 
 /-- The canonical isomorphism between the sheafified inverse image of sheaves of commutative
 rings along `j` and the naive one, obtained from uniqueness of left adjoints. -/
@@ -124,17 +124,17 @@ public noncomputable abbrev inverseImageUniq :
     TopCat.Sheaf.pullback CommRingCat.{u} j.base ≅
       j.isOpenEmbedding.sheafPullback CommRingCat.{u} :=
   Adjunction.leftAdjointUniq (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} j.base)
-    (naiveInverseImageAdjunction j)
+    (AlgebraicGeometry.naiveInverseImageAdjunction j)
 
 /-- Transporting the structural map `j⁻¹𝒪_T ⟶ 𝒪_U` to the naive inverse image gives the naive
 structural map. -/
 public theorem inverseImageUniq_inv_comp_inverseImageStructureMap :
-    (inverseImageUniq j).inv.app T.sheaf ≫ inverseImageStructureMap j =
-      naiveInverseImageStructureMap j := by
+    (inverseImageUniq j).inv.app T.sheaf ≫ AlgebraicGeometry.inverseImageStructureMap j =
+      AlgebraicGeometry.naiveInverseImageStructureMap j := by
   refine Eq.trans (congrArg (fun k ↦ (inverseImageUniq j).inv.app T.sheaf ≫ k)
-    (Adjunction.homEquiv_symm_eq_leftAdjointUniq_comp
+    (CategoryTheory.Adjunction.homEquiv_symm_eq_leftAdjointUniq_comp
       (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} j.base)
-      (naiveInverseImageAdjunction j) (comorphismSheafHom j))) ?_
+      (AlgebraicGeometry.naiveInverseImageAdjunction j) (AlgebraicGeometry.comorphismSheafHom j))) ?_
   rw [← Category.assoc, (inverseImageUniq j).inv_hom_id_app, Category.id_comp]
   rfl
 
@@ -182,13 +182,13 @@ public theorem restrictAlgebra_hom_comp_restrictAlgebraRingIso
   refine Eq.trans (congrArg (fun k ↦ restrictAlgebraStructureMap j ≫
       (inverseImageUniq j).inv.app T.sheaf ≫ k) (algebraPullback_isPushout j B).w) ?_
   refine Eq.trans (congrArg (fun k ↦ restrictAlgebraStructureMap j ≫ k)
-    (Category.assoc ((inverseImageUniq j).inv.app T.sheaf) (inverseImageStructureMap j)
+    (Category.assoc ((inverseImageUniq j).inv.app T.sheaf) (AlgebraicGeometry.inverseImageStructureMap j)
       ((algebraPullback j).obj B).hom).symm) ?_
   refine Eq.trans (congrArg (fun k ↦ restrictAlgebraStructureMap j ≫
       k ≫ ((algebraPullback j).obj B).hom)
     (inverseImageUniq_inv_comp_inverseImageStructureMap j)) ?_
   refine Eq.trans (Category.assoc (restrictAlgebraStructureMap j)
-    (naiveInverseImageStructureMap j) ((algebraPullback j).obj B).hom).symm ?_
+    (AlgebraicGeometry.naiveInverseImageStructureMap j) ((algebraPullback j).obj B).hom).symm ?_
   refine Eq.trans (congrArg (fun k ↦ k ≫ ((algebraPullback j).obj B).hom)
     (restrictAlgebraStructureMap_comp_naive j)) ?_
   exact Category.id_comp _

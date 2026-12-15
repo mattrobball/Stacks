@@ -28,7 +28,7 @@ derived category, and the transport of these along restriction of scalars and un
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory HomologicalComplex
-open CochainComplex.DerivedTensor
+open _root_.Stacks.CochainComplex.DerivedTensor
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEquiv_symm
@@ -37,10 +37,10 @@ namespace Dualizing
 
 universe u v w x
 
-private noncomputable def moduleHomothety {R : Type w} [CommRing R]
+private noncomputable def _root_.Stacks.Dualizing.moduleHomothety {R : Type w} [CommRing R]
     (I : CochainComplex (ModuleCat.{w} R) ℤ) :
     (CochainComplex.singleFunctor (ModuleCat.{w} R) 0).obj (ModuleCat.of R R) ⟶
-      CochainComplex.HomComplexR R I I :=
+      Stacks.CochainComplex.HomComplexR R I I :=
   HomologicalComplex.mkHomFromSingle
     (ModuleCat.ofHom
       { toFun := fun a ↦ a • CochainComplex.HomComplex.Cochain.ofHom (𝟙 I)
@@ -55,22 +55,22 @@ private noncomputable def moduleHomothety {R : Type w} [CommRing R]
         (a • CochainComplex.HomComplex.Cochain.ofHom (𝟙 I)) = 0
       simp)
 
-private theorem moduleHomothety_f_zero_apply {R : Type w} [CommRing R]
+private theorem _root_.Stacks.Dualizing.moduleHomothety_f_zero_apply {R : Type w} [CommRing R]
     (I : CochainComplex (ModuleCat.{w} R) ℤ) (a : R) :
-    ((moduleHomothety I).f 0).hom a =
+    ((Stacks.Dualizing.moduleHomothety I).f 0).hom a =
       a • CochainComplex.HomComplex.Cochain.ofHom (𝟙 I) := by
   rfl
 
-private theorem moduleHomothety_f_zero_apply_source {R : Type w} [CommRing R]
+private theorem _root_.Stacks.Dualizing.moduleHomothety_f_zero_apply_source {R : Type w} [CommRing R]
     (I : CochainComplex (ModuleCat.{w} R) ℤ)
     (a : ((CochainComplex.singleFunctor (ModuleCat.{w} R) 0).obj
       (ModuleCat.of R R)).X 0) :
-    ((moduleHomothety I).f 0).hom a =
+    ((Stacks.Dualizing.moduleHomothety I).f 0).hom a =
       ((singleObjXSelf (ComplexShape.up ℤ) 0 (ModuleCat.of R R)).hom.hom a) •
         CochainComplex.HomComplex.Cochain.ofHom (𝟙 I) := by
   rfl
 
-private noncomputable def additiveHomothety {R : Type w} [CommRing R]
+private noncomputable def _root_.Stacks.Dualizing.additiveHomothety {R : Type w} [CommRing R]
     (I : CochainComplex (ModuleCat.{w} R) ℤ) :
     (CochainComplex.singleFunctor AddCommGrpCat 0).obj (AddCommGrpCat.of R) ⟶
       CochainComplex.HomComplex I I :=
@@ -86,17 +86,17 @@ private noncomputable def additiveHomothety {R : Type w} [CommRing R]
         (a • CochainComplex.HomComplex.Cochain.ofHom (𝟙 I)) = 0
       simp)
 
-private theorem additiveHomothety_f_zero_apply_source {R : Type w} [CommRing R]
+private theorem _root_.Stacks.Dualizing.additiveHomothety_f_zero_apply_source {R : Type w} [CommRing R]
     (I : CochainComplex (ModuleCat.{w} R) ℤ)
     (a : ((CochainComplex.singleFunctor AddCommGrpCat 0).obj (AddCommGrpCat.of R)).X 0) :
-    ((additiveHomothety I).f 0).hom a =
+    ((Stacks.Dualizing.additiveHomothety I).f 0).hom a =
       ((singleObjXSelf (ComplexShape.up ℤ) 0 (AddCommGrpCat.of R)).hom.hom a) •
         CochainComplex.HomComplex.Cochain.ofHom (𝟙 I) := by
   rfl
 
 /-- A morphism of complexes is a quasi-isomorphism iff its image under a homology-reflecting
 functor is, after composing with an isomorphism on the source. -/
-private theorem quasiIso_iff_of_inv_comp_map_eq {C D : Type*} [Category C] [Category D]
+private theorem _root_.Stacks.Dualizing.quasiIso_iff_of_inv_comp_map_eq {C D : Type*} [Category C] [Category D]
     [Abelian C] [Abelian D] (F : C ⥤ D) [F.Additive] [F.PreservesHomology]
     [F.ReflectsIsomorphisms] {K L : CochainComplex C ℤ} {M : CochainComplex D ℤ} (f : K ⟶ L)
     (e : (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K ≅ M)
@@ -106,49 +106,49 @@ private theorem quasiIso_iff_of_inv_comp_map_eq {C D : Type*} [Category C] [Cate
   have : QuasiIso e.inv := inferInstance
   rw [← h, quasiIso_iff_comp_left e.inv, HomologicalComplex.quasiIso_map_iff_of_preservesHomology]
 
-private theorem additiveHomothety_quasiIso_iff {R : Type w} [CommRing R]
+private theorem _root_.Stacks.Dualizing.additiveHomothety_quasiIso_iff {R : Type w} [CommRing R]
     (I : CochainComplex (ModuleCat.{w} R) ℤ) :
-    QuasiIso (additiveHomothety I) ↔ QuasiIso (homothety I) := by
+    QuasiIso (Stacks.Dualizing.additiveHomothety I) ↔ QuasiIso (Stacks.Dualizing.homothety I) := by
   symm
-  refine quasiIso_iff_of_inv_comp_map_eq AddCommGrpCat.uliftFunctor.{w, w}
-    (additiveHomothety I)
+  refine Stacks.Dualizing.quasiIso_iff_of_inv_comp_map_eq AddCommGrpCat.uliftFunctor.{w, w}
+    (Stacks.Dualizing.additiveHomothety I)
     ((CategoryTheory.Functor.mapCochainComplexSingleFunctor _ 0).app (AddCommGrpCat.of R))
-    (homothety I) ?_
+    (Stacks.Dualizing.homothety I) ?_
   apply HomologicalComplex.from_single_hom_ext
   ext a
   change ULift.up (a.down • CochainComplex.HomComplex.Cochain.ofHom (𝟙 I)) =
     ULift.up (a.down • CochainComplex.HomComplex.Cochain.ofHom (𝟙 I))
   rfl
 
-private theorem moduleHomothety_quasiIso_iff {R : Type w} [CommRing R]
+private theorem _root_.Stacks.Dualizing.moduleHomothety_quasiIso_iff {R : Type w} [CommRing R]
     (I : CochainComplex (ModuleCat.{w} R) ℤ) :
-    QuasiIso (moduleHomothety I) ↔ QuasiIso (additiveHomothety I) := by
+    QuasiIso (Stacks.Dualizing.moduleHomothety I) ↔ QuasiIso (Stacks.Dualizing.additiveHomothety I) := by
   symm
-  refine quasiIso_iff_of_inv_comp_map_eq (CategoryTheory.forget₂ (ModuleCat.{w} R) AddCommGrpCat)
-    (moduleHomothety I)
+  refine Stacks.Dualizing.quasiIso_iff_of_inv_comp_map_eq (CategoryTheory.forget₂ (ModuleCat.{w} R) AddCommGrpCat)
+    (Stacks.Dualizing.moduleHomothety I)
     ((CategoryTheory.Functor.mapCochainComplexSingleFunctor _ 0).app (ModuleCat.of R R))
-    (additiveHomothety I) ?_
+    (Stacks.Dualizing.additiveHomothety I) ?_
   apply HomologicalComplex.from_single_hom_ext
   ext a
   rfl
 
-private noncomputable def derivedHomothetyAt {R : Type w} [CommRing R]
+private noncomputable def _root_.Stacks.Dualizing.derivedHomothetyAt {R : Type w} [CommRing R]
     (I : CochainComplex (ModuleCat.{w} R) ℤ) [I.IsKInjective] :
     DerivedCategory.Q.obj
       ((CochainComplex.singleFunctor (ModuleCat.{w} R) 0).obj (ModuleCat.of R R)) ⟶
-      (StacksDraft.DerivedHom.DerivedInternalHom.Model.hom R).obj
+      (Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom R).obj
         (Opposite.op (DerivedCategory.Q.obj I), DerivedCategory.Q.obj I) :=
-  DerivedCategory.Q.map (moduleHomothety I) ≫
+  DerivedCategory.Q.map (Stacks.Dualizing.moduleHomothety I) ≫
     (Stacks.DerivedHom.ScalarTransportedInternalHom.Model.homComplexIso I I).inv
 
-private theorem isIso_derivedHomothetyAt_iff {R : Type w} [CommRing R]
+private theorem _root_.Stacks.Dualizing.isIso_derivedHomothetyAt_iff {R : Type w} [CommRing R]
     (I : CochainComplex (ModuleCat.{w} R) ℤ) [I.IsKInjective] :
-    IsIso (derivedHomothetyAt I) ↔ QuasiIso (homothety I) := by
-  rw [derivedHomothetyAt, isIso_comp_right_iff]
-  exact (DerivedCategory.isIso_Q_map_iff_quasiIso _ (moduleHomothety I)).trans
-    ((moduleHomothety_quasiIso_iff I).trans (additiveHomothety_quasiIso_iff I))
+    IsIso (Stacks.Dualizing.derivedHomothetyAt I) ↔ QuasiIso (Stacks.Dualizing.homothety I) := by
+  rw [Stacks.Dualizing.derivedHomothetyAt, isIso_comp_right_iff]
+  exact (DerivedCategory.isIso_Q_map_iff_quasiIso _ (Stacks.Dualizing.moduleHomothety I)).trans
+    ((Stacks.Dualizing.moduleHomothety_quasiIso_iff I).trans (Stacks.Dualizing.additiveHomothety_quasiIso_iff I))
 
-private theorem unitTensor_apply {R : Type w} [CommRing R]
+private theorem _root_.Stacks.Dualizing.unitTensor_apply {R : Type w} [CommRing R]
     (I : CochainComplex (ModuleCat.{w} R) ℤ) (n : ℤ)
     (a : (𝟙_ (CochainComplex (ModuleCat.{w} R) ℤ)).X 0) (x : I.X n) :
     ((λ_ I).hom.f n).hom ((ιTensorObj _ I 0 n n (zero_add n)).hom (a ⊗ₜ[R] x)) =
@@ -168,9 +168,9 @@ private theorem unitTensor_apply {R : Type w} [CommRing R]
     simp
   exact ConcreteCategory.congr_hom hh (a ⊗ₜ[R] x)
 
-private theorem moduleHomothety_eq_Phi {R : Type w} [CommRing R]
+private theorem _root_.Stacks.Dualizing.moduleHomothety_eq_Phi {R : Type w} [CommRing R]
     (I : CochainComplex (ModuleCat.{w} R) ℤ) :
-    moduleHomothety I =
+    Stacks.Dualizing.moduleHomothety I =
       Stacks.HomComplex.TensorHomMap.Phi R (𝟙_ (CochainComplex (ModuleCat.{w} R) ℤ)) I ≫
         Stacks.HomComplex.TensorHomMap.postcomp R I
           ((𝟙_ (CochainComplex (ModuleCat.{w} R) ℤ)) ⊗ I) I (λ_ I).hom := by
@@ -183,7 +183,7 @@ private theorem moduleHomothety_eq_Phi {R : Type w} [CommRing R]
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro x
-  rw [moduleHomothety_f_zero_apply_source]
+  rw [Stacks.Dualizing.moduleHomothety_f_zero_apply_source]
   simp only [HomologicalComplex.comp_f, ModuleCat.comp_apply,
     Stacks.HomComplex.TensorHomMap.Phi_f_apply, Stacks.HomComplex.TensorHomMap.postcomp_f_apply]
   rw [CochainComplex.HomComplex.Cochain.smul_v,
@@ -195,12 +195,12 @@ private theorem moduleHomothety_eq_Phi {R : Type w} [CommRing R]
   change ((singleObjXSelf (ComplexShape.up ℤ) 0 (ModuleCat.of R R)).hom.hom a) • x =
     ((λ_ I).hom.f p).hom
       ((ιTensorObj _ I 0 p p (zero_add p)).hom (a ⊗ₜ[R] x))
-  rw [unitTensor_apply]
+  rw [Stacks.Dualizing.unitTensor_apply]
   rfl
 
-private theorem moduleHomothety_precomp {R : Type w} [CommRing R]
+private theorem _root_.Stacks.Dualizing.moduleHomothety_precomp {R : Type w} [CommRing R]
     {P I : CochainComplex (ModuleCat.{w} R) ℤ} (f : P ⟶ I) :
-    moduleHomothety I ≫ Stacks.HomComplex.TensorHomMap.precomp R P I I f =
+    Stacks.Dualizing.moduleHomothety I ≫ Stacks.HomComplex.TensorHomMap.precomp R P I I f =
       Stacks.HomComplex.TensorHomMap.Phi R (𝟙_ (CochainComplex (ModuleCat.{w} R) ℤ)) P ≫
         Stacks.HomComplex.TensorHomMap.postcomp R P
           ((𝟙_ (CochainComplex (ModuleCat.{w} R) ℤ)) ⊗ P) I ((λ_ P).hom ≫ f) := by
@@ -232,24 +232,24 @@ private theorem moduleHomothety_precomp {R : Type w} [CommRing R]
     Stacks.HomComplex.TensorHomMap.tmulLeft_apply]
   rw [CochainComplex.HomComplex.Cochain.smul_v,
     CochainComplex.HomComplex.Cochain.ofHom_v]
-  rw [unitTensor_apply]
+  rw [Stacks.Dualizing.unitTensor_apply]
   exact ((f.f n).hom.map_smul _ _).symm
 
-private theorem derivedHomothetyAt_precomp {R : Type w} [CommRing R]
+private theorem _root_.Stacks.Dualizing.derivedHomothetyAt_precomp {R : Type w} [CommRing R]
     {P I : CochainComplex (ModuleCat.{w} R) ℤ} [I.IsKInjective]
-    (hP : P.KFlat) (p : P ⟶ I) :
-    let D := StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R
-    derivedHomothetyAt I ≫
+    (hP : (Stacks.CochainComplex.KFlat P)) (p : P ⟶ I) :
+    let D := Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R
+    Stacks.Dualizing.derivedHomothetyAt I ≫
       D.hom.map ((DerivedCategory.Q.map p).op, 𝟙 (DerivedCategory.Q.obj I)) =
         (D.homZeroEquiv (DerivedCategory.Q.obj P) (DerivedCategory.Q.obj I)).symm
           (DerivedCategory.Q.map p) := by
-  let D := StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R
+  let D := Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R
   apply (cancel_mono (D.homIso P I).hom).1
   calc
-    (derivedHomothetyAt I ≫
+    (Stacks.Dualizing.derivedHomothetyAt I ≫
         D.hom.map ((DerivedCategory.Q.map p).op, 𝟙 (DerivedCategory.Q.obj I))) ≫
         (D.homIso P I).hom =
-      DerivedCategory.Q.map (moduleHomothety I ≫ Stacks.HomComplex.TensorHomMap.precomp R P I I p)
+      DerivedCategory.Q.map (Stacks.Dualizing.moduleHomothety I ≫ Stacks.HomComplex.TensorHomMap.precomp R P I I p)
         := by
         have hn : D.hom.map ((DerivedCategory.Q.map p).op,
             𝟙 (DerivedCategory.Q.obj I)) ≫ (D.homIso P I).hom =
@@ -257,25 +257,25 @@ private theorem derivedHomothetyAt_precomp {R : Type w} [CommRing R]
                 DerivedCategory.Q.map (Stacks.HomComplex.TensorHomMap.precomp R P I I p) := by
           simpa using (D.homIso_naturality p (𝟙 I))
         rw [Category.assoc, hn]
-        simp [derivedHomothetyAt]
+        simp [Stacks.Dualizing.derivedHomothetyAt]
     _ = DerivedCategory.Q.map
       (Stacks.HomComplex.TensorHomMap.Phi R (𝟙_ (CochainComplex (ModuleCat.{w} R) ℤ)) P ≫
         Stacks.HomComplex.TensorHomMap.postcomp R P
           ((𝟙_ (CochainComplex (ModuleCat.{w} R) ℤ)) ⊗ P) I ((λ_ P).hom ≫ p)) := by
-        rw [moduleHomothety_precomp]
+        rw [Stacks.Dualizing.moduleHomothety_precomp]
     _ = ((D.homZeroEquiv (DerivedCategory.Q.obj P) (DerivedCategory.Q.obj I)).symm
           (DerivedCategory.Q.map p)) ≫ (D.homIso P I).hom := by
         rw [D.homZeroEquiv_symm_map P I hP p]
         simp
 
-private theorem homZeroEquiv_naturality_left {R : Type w} [CommRing R]
-    (D : StacksDraft.DerivedHom.DerivedHomData R)
+private theorem _root_.Stacks.Dualizing.homZeroEquiv_naturality_left {R : Type w} [CommRing R]
+    (D : Stacks.StacksDraft.DerivedHom.DerivedHomData R)
     {K K' M : DerivedCategory (ModuleCat.{w} R)} (f : K' ⟶ K)
     (a : DerivedCategory.Q.obj (𝟙_ (CochainComplex (ModuleCat.{w} R) ℤ)) ⟶
       D.hom.obj (Opposite.op K, M)) :
     D.homZeroEquiv K' M (a ≫ D.hom.map (f.op, 𝟙 M)) =
       f ≫ D.homZeroEquiv K M a := by
-  dsimp [StacksDraft.DerivedHom.DerivedHomData.homZeroEquiv]
+  dsimp [Stacks.StacksDraft.DerivedHom.DerivedHomData.homZeroEquiv]
   rw [D.homEquiv_dinaturality]
   have h := D.tensorUnitLeft_naturality f
   apply (cancel_epi (D.tensorUnitLeft K').hom).mp
@@ -283,23 +283,23 @@ private theorem homZeroEquiv_naturality_left {R : Type w} [CommRing R]
   rw [← Category.assoc, ← h]
   simp
 
-private theorem homZeroEquiv_naturality_right {R : Type w} [CommRing R]
-    (D : StacksDraft.DerivedHom.DerivedHomData R)
+private theorem _root_.Stacks.Dualizing.homZeroEquiv_naturality_right {R : Type w} [CommRing R]
+    (D : Stacks.StacksDraft.DerivedHom.DerivedHomData R)
     {K M M' : DerivedCategory (ModuleCat.{w} R)} (g : M ⟶ M')
     (a : DerivedCategory.Q.obj (𝟙_ (CochainComplex (ModuleCat.{w} R) ℤ)) ⟶
       D.hom.obj (Opposite.op K, M)) :
     D.homZeroEquiv K M' (a ≫ D.hom.map (𝟙 (Opposite.op K), g)) =
       D.homZeroEquiv K M a ≫ g := by
-  dsimp [StacksDraft.DerivedHom.DerivedHomData.homZeroEquiv]
+  dsimp [Stacks.StacksDraft.DerivedHom.DerivedHomData.homZeroEquiv]
   rw [D.homEquiv_naturality_right, Category.assoc]
 
-theorem isIso_canonicalHomothety_of_iso {R : Type w} [CommRing R]
+theorem _root_.Stacks.Dualizing.isIso_canonicalHomothety_of_iso {R : Type w} [CommRing R]
     {K L : DerivedCategory (ModuleCat.{w} R)} (e : K ≅ L)
-    (hK : IsIso (((StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homZeroEquiv
+    (hK : IsIso (((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homZeroEquiv
       K K).symm (𝟙 K))) :
-    IsIso (((StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homZeroEquiv
+    IsIso (((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homZeroEquiv
       L L).symm (𝟙 L)) := by
-  let D := StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R
+  let D := Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R
   let a := (D.homZeroEquiv K K).symm (𝟙 K)
   have hmap : D.hom.map (e.inv.op, e.hom) =
       D.hom.map (show (Opposite.op K, K) ⟶ (Opposite.op L, K) from
@@ -312,7 +312,7 @@ theorem isIso_canonicalHomothety_of_iso {R : Type w} [CommRing R]
       a ≫ D.hom.map (e.inv.op, e.hom) := by
     apply (D.homZeroEquiv L L).injective
     rw [AddEquiv.apply_symm_apply, hmap, ← Category.assoc,
-      homZeroEquiv_naturality_right, homZeroEquiv_naturality_left]
+      Stacks.Dualizing.homZeroEquiv_naturality_right, Stacks.Dualizing.homZeroEquiv_naturality_left]
     simp [a]
   rw [heq]
   have : IsIso a := hK
@@ -324,43 +324,43 @@ theorem isIso_canonicalHomothety_of_iso {R : Type w} [CommRing R]
     inferInstance
   infer_instance
 
-private theorem derivedHomothetyAt_homZeroEquiv {R : Type w} [CommRing R]
+private theorem _root_.Stacks.Dualizing.derivedHomothetyAt_homZeroEquiv {R : Type w} [CommRing R]
     (I : CochainComplex (ModuleCat.{w} R) ℤ) [I.IsKInjective] :
-    ((StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homZeroEquiv
+    ((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homZeroEquiv
       (DerivedCategory.Q.obj I) (DerivedCategory.Q.obj I))
-      (derivedHomothetyAt I) = 𝟙 (DerivedCategory.Q.obj I) := by
-  let D := StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R
-  obtain ⟨P, p, hP, _, hp, _⟩ := CochainComplex.KFlat.exists_kFlat_resolution I
+      (Stacks.Dualizing.derivedHomothetyAt I) = 𝟙 (DerivedCategory.Q.obj I) := by
+  let D := Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R
+  obtain ⟨P, p, hP, _, hp, _⟩ := Stacks.CochainComplex.KFlat.exists_kFlat_resolution I
   let : IsIso (DerivedCategory.Q.map p) :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso _ p).mpr hp
-  have hnat := homZeroEquiv_naturality_left D (DerivedCategory.Q.map p)
-    (derivedHomothetyAt I)
-  rw [derivedHomothetyAt_precomp hP p, AddEquiv.apply_symm_apply] at hnat
+  have hnat := Stacks.Dualizing.homZeroEquiv_naturality_left D (DerivedCategory.Q.map p)
+    (Stacks.Dualizing.derivedHomothetyAt I)
+  rw [Stacks.Dualizing.derivedHomothetyAt_precomp hP p, AddEquiv.apply_symm_apply] at hnat
   apply (cancel_epi (DerivedCategory.Q.map p)).mp
   simpa using hnat.symm
 
-private theorem isIso_homZeroEquiv_symm_id_iff {R : Type w} [CommRing R]
+private theorem _root_.Stacks.Dualizing.isIso_homZeroEquiv_symm_id_iff {R : Type w} [CommRing R]
     (I : CochainComplex (ModuleCat.{w} R) ℤ) [I.IsKInjective] :
-    let D := StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R
+    let D := Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R
     IsIso ((D.homZeroEquiv (DerivedCategory.Q.obj I) (DerivedCategory.Q.obj I)).symm
-      (𝟙 (DerivedCategory.Q.obj I))) ↔ QuasiIso (homothety I) := by
-  let D := StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R
+      (𝟙 (DerivedCategory.Q.obj I))) ↔ QuasiIso (Stacks.Dualizing.homothety I) := by
+  let D := Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R
   have h : (D.homZeroEquiv (DerivedCategory.Q.obj I) (DerivedCategory.Q.obj I)).symm
-      (𝟙 (DerivedCategory.Q.obj I)) = derivedHomothetyAt I := by
+      (𝟙 (DerivedCategory.Q.obj I)) = Stacks.Dualizing.derivedHomothetyAt I := by
     apply (D.homZeroEquiv (DerivedCategory.Q.obj I) (DerivedCategory.Q.obj I)).injective
-    simpa using (derivedHomothetyAt_homZeroEquiv I).symm
+    simpa using (Stacks.Dualizing.derivedHomothetyAt_homZeroEquiv I).symm
   change IsIso ((D.homZeroEquiv (DerivedCategory.Q.obj I)
     (DerivedCategory.Q.obj I)).symm (𝟙 (DerivedCategory.Q.obj I))) ↔
-      QuasiIso (homothety I)
+      QuasiIso (Stacks.Dualizing.homothety I)
   rw [h]
-  exact isIso_derivedHomothetyAt_iff I
+  exact Stacks.Dualizing.isIso_derivedHomothetyAt_iff I
 
-private noncomputable def liftedHomComplexMapRestrictScalars
+private noncomputable def _root_.Stacks.Dualizing.liftedHomComplexMapRestrictScalars
     {R : Type w} {S : Type x} [CommRing R] [CommRing S] (e : S ≃+* R)
     (I : CochainComplex (ModuleCat.{max w x} R) ℤ) :
     let F := ModuleCat.restrictScalars.{max w x} e.toRingHom
-    liftedEndomorphismComplex I ⟶
-      liftedEndomorphismComplex
+    Stacks.Dualizing.liftedEndomorphismComplex I ⟶
+      Stacks.Dualizing.liftedEndomorphismComplex
         ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) := by
   intro F
   refine { f := ?_, comm' := ?_ }
@@ -375,19 +375,19 @@ private noncomputable def liftedHomComplexMapRestrictScalars
     apply ULift.ext
     exact CochainComplex.HomComplex.δ_map n m z.down F
 
-private theorem isIso_liftedHomComplexMapRestrictScalars
+private theorem _root_.Stacks.Dualizing.isIso_liftedHomComplexMapRestrictScalars
     {R : Type w} {S : Type x} [CommRing R] [CommRing S] (e : S ≃+* R)
     (I : CochainComplex (ModuleCat.{max w x} R) ℤ) :
-    IsIso (liftedHomComplexMapRestrictScalars e I) := by
+    IsIso (Stacks.Dualizing.liftedHomComplexMapRestrictScalars e I) := by
   let F := ModuleCat.restrictScalars.{max w x} e.toRingHom
   let : F.IsEquivalence := ModuleCat.restrictScalars_isEquivalence_of_ringEquiv e
-  have (n : ℤ) : IsIso ((liftedHomComplexMapRestrictScalars e I).f n) :=
+  have (n : ℤ) : IsIso ((Stacks.Dualizing.liftedHomComplexMapRestrictScalars e I).f n) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr
-      ((Equiv.ulift.symm.bijective.comp (cochainMap_bijective F I I n)).comp
+      ((Equiv.ulift.symm.bijective.comp (Stacks.Dualizing.cochainMap_bijective F I I n)).comp
         Equiv.ulift.bijective)
   exact HomologicalComplex.Hom.isIso_of_components _
 
-private theorem homothety_restrictScalars_general
+private theorem _root_.Stacks.Dualizing.homothety_restrictScalars_general
     {R : Type w} {S : Type x} [CommRing R] [CommRing S] (e : S ≃+* R)
     (I : CochainComplex (ModuleCat.{max w x} R) ℤ) :
     let F := ModuleCat.restrictScalars.{max w x} e.toRingHom
@@ -398,9 +398,9 @@ private theorem homothety_restrictScalars_general
         { toFun := fun a => ULift.up (e.symm a.down)
           map_zero' := by ext; simp
           map_add' := by intro a b; ext; simp }
-    homothety I ≫ liftedHomComplexMapRestrictScalars e I =
+    Stacks.Dualizing.homothety I ≫ Stacks.Dualizing.liftedHomComplexMapRestrictScalars e I =
       ((CochainComplex.singleFunctor AddCommGrpCat 0).map g) ≫
-        homothety J := by
+        Stacks.Dualizing.homothety J := by
   intro F J g
   apply HomologicalComplex.from_single_hom_ext
   ext a
@@ -411,8 +411,8 @@ private theorem homothety_restrictScalars_general
   apply LinearMap.ext
   intro y
   simp only [HomologicalComplex.comp_f, AddCommGrpCat.comp_apply]
-  rw [homothety_f_zero_apply_source I a]
-  rw [homothety_f_zero_apply_source J]
+  rw [Stacks.Dualizing.homothety_f_zero_apply_source I a]
+  rw [Stacks.Dualizing.homothety_f_zero_apply_source J]
   change (((a.down • CochainComplex.HomComplex.Cochain.ofHom (𝟙 I)).map F).v
       n n (add_zero n)).hom y =
     (((e.symm a.down) • CochainComplex.HomComplex.Cochain.ofHom (𝟙 J)).v
@@ -426,12 +426,12 @@ private theorem homothety_restrictScalars_general
   change a.down • yR = e (e.symm a.down) • yR
   rw [e.apply_symm_apply]
 
-private theorem homothetyQuasiIso_restrictScalars_general_iff
+private theorem _root_.Stacks.Dualizing.homothetyQuasiIso_restrictScalars_general_iff
     {R : Type w} {S : Type x} [CommRing R] [CommRing S] (e : S ≃+* R)
     (I : CochainComplex (ModuleCat.{max w x} R) ℤ) :
-    QuasiIso (homothety
+    QuasiIso (Stacks.Dualizing.homothety
       (((ModuleCat.restrictScalars.{max w x} e.toRingHom).mapHomologicalComplex
-        (ComplexShape.up ℤ)).obj I)) ↔ QuasiIso (homothety I) := by
+        (ComplexShape.up ℤ)).obj I)) ↔ QuasiIso (Stacks.Dualizing.homothety I) := by
   let g : AddCommGrpCat.of (ULift.{max w x} R) ⟶
       AddCommGrpCat.of (ULift.{max w x} S) :=
     AddCommGrpCat.ofHom
@@ -441,31 +441,31 @@ private theorem homothetyQuasiIso_restrictScalars_general_iff
   have : IsIso g := (ConcreteCategory.isIso_iff_bijective g).mpr
     ((Equiv.ulift.symm.bijective.comp e.symm.bijective).comp Equiv.ulift.bijective)
   have : IsIso ((CochainComplex.singleFunctor AddCommGrpCat 0).map g) := inferInstance
-  have : IsIso (liftedHomComplexMapRestrictScalars e I) :=
-    isIso_liftedHomComplexMapRestrictScalars e I
-  rw [← quasiIso_iff_comp_right (homothety I) (liftedHomComplexMapRestrictScalars e I),
-    homothety_restrictScalars_general e I,
+  have : IsIso (Stacks.Dualizing.liftedHomComplexMapRestrictScalars e I) :=
+    Stacks.Dualizing.isIso_liftedHomComplexMapRestrictScalars e I
+  rw [← quasiIso_iff_comp_right (Stacks.Dualizing.homothety I) (Stacks.Dualizing.liftedHomComplexMapRestrictScalars e I),
+    Stacks.Dualizing.homothety_restrictScalars_general e I,
     quasiIso_iff_comp_left ((CochainComplex.singleFunctor AddCommGrpCat 0).map g)]
 
-private theorem homothetyQuasiIso_restrictScalars_general
+private theorem _root_.Stacks.Dualizing.homothetyQuasiIso_restrictScalars_general
     {R : Type w} {S : Type x} [CommRing R] [CommRing S] (e : S ≃+* R)
     (I : CochainComplex (ModuleCat.{max w x} R) ℤ)
-    (hI : QuasiIso (homothety I)) :
-    QuasiIso (homothety
+    (hI : QuasiIso (Stacks.Dualizing.homothety I)) :
+    QuasiIso (Stacks.Dualizing.homothety
       (((ModuleCat.restrictScalars.{max w x} e.toRingHom).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj I)) :=
-  (homothetyQuasiIso_restrictScalars_general_iff e I).2 hI
+  (Stacks.Dualizing.homothetyQuasiIso_restrictScalars_general_iff e I).2 hI
 
-private theorem homothetyQuasiIso_of_restrictScalars_general
+private theorem _root_.Stacks.Dualizing.homothetyQuasiIso_of_restrictScalars_general
     {R : Type w} {S : Type x} [CommRing R] [CommRing S] (e : S ≃+* R)
     (I : CochainComplex (ModuleCat.{max w x} R) ℤ)
-    (hJ : QuasiIso (homothety
+    (hJ : QuasiIso (Stacks.Dualizing.homothety
       (((ModuleCat.restrictScalars.{max w x} e.toRingHom).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj I))) :
-    QuasiIso (homothety I) :=
-  (homothetyQuasiIso_restrictScalars_general_iff e I).1 hJ
+    QuasiIso (Stacks.Dualizing.homothety I) :=
+  (Stacks.Dualizing.homothetyQuasiIso_restrictScalars_general_iff e I).1 hJ
 
-private noncomputable def derivedRestrictScalarsUnitIso
+private noncomputable def _root_.Stacks.Dualizing.derivedRestrictScalarsUnitIso
     {R : Type w} {S : Type x} [CommRing R] [CommRing S] (e : S ≃+* R)
     (K : DerivedCategory (ModuleCat.{max w x} R)) :
     let F := ModuleCat.restrictScalars.{max w x} e.toRingHom
@@ -482,7 +482,7 @@ private noncomputable def derivedRestrictScalarsUnitIso
       ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≪≫
     DerivedCategory.Q.mapIso (Ec.unitIso.app P).symm ≪≫ eK
 
-private theorem additiveHomothety_ulift_change
+private theorem _root_.Stacks.Dualizing.additiveHomothety_ulift_change
     {A : Type u} [CommRing A]
     (I : CochainComplex (ModuleCat.{v} A) ℤ) :
     let A' := ULift.{v} A
@@ -490,7 +490,7 @@ private theorem additiveHomothety_ulift_change
     let C := ModuleCat.restrictScalars.{max u v} (ULift.ringEquiv : A' ≃+* A).toRingHom
     let F := U ⋙ C
     let J := (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj I
-    homothety I ≫ homComplexMapLift F I I = additiveHomothety J := by
+    Stacks.Dualizing.homothety I ≫ Stacks.Dualizing.homComplexMapLift F I I = Stacks.Dualizing.additiveHomothety J := by
   intro A' U C F J
   apply HomologicalComplex.from_single_hom_ext
   ext a
@@ -502,14 +502,14 @@ private theorem additiveHomothety_ulift_change
   intro x
   rfl
 
-private theorem homothetyQuasiIso_ulift_change
+private theorem _root_.Stacks.Dualizing.homothetyQuasiIso_ulift_change
     {A : Type u} [CommRing A]
     (I : CochainComplex (ModuleCat.{v} A) ℤ)
-    (hI : QuasiIso (homothety I)) :
+    (hI : QuasiIso (Stacks.Dualizing.homothety I)) :
     let A' := ULift.{v} A
     let U := ModuleCat.uliftFunctor.{u, v} A
     let C := ModuleCat.restrictScalars.{max u v} (ULift.ringEquiv : A' ≃+* A).toRingHom
-    QuasiIso (homothety
+    QuasiIso (Stacks.Dualizing.homothety
       ((C.mapHomologicalComplex (ComplexShape.up ℤ)).obj
         ((U.mapHomologicalComplex (ComplexShape.up ℤ)).obj I))) := by
   intro A' U C
@@ -517,17 +517,17 @@ private theorem homothetyQuasiIso_ulift_change
   let J := (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj I
   let : C.IsEquivalence := ModuleCat.restrictScalars_isEquivalence_of_ringEquiv
     (ULift.ringEquiv : A' ≃+* A)
-  have : IsIso (homComplexMapLift F I I) := isIso_homComplexMapLift F I I
-  have : QuasiIso (homothety I) := hI
-  have hJ : QuasiIso (additiveHomothety J) := by
-    rw [← additiveHomothety_ulift_change I]
+  have : IsIso (Stacks.Dualizing.homComplexMapLift F I I) := Stacks.Dualizing.isIso_homComplexMapLift F I I
+  have : QuasiIso (Stacks.Dualizing.homothety I) := hI
+  have hJ : QuasiIso (Stacks.Dualizing.additiveHomothety J) := by
+    rw [← Stacks.Dualizing.additiveHomothety_ulift_change I]
     infer_instance
-  change QuasiIso (homothety J)
-  exact (additiveHomothety_quasiIso_iff J).1 hJ
+  change QuasiIso (Stacks.Dualizing.homothety J)
+  exact (Stacks.Dualizing.additiveHomothety_quasiIso_iff J).1 hJ
 
 /-- A functor preserving injective objects and zero morphisms maps a bounded below complex of
 injectives to a `K`-injective complex. -/
-private theorem isKInjective_map_of_injective {C D : Type*} [Category C] [Category D]
+private theorem _root_.Stacks.Dualizing.isKInjective_map_of_injective {C D : Type*} [Category C] [Category D]
     [Abelian C] [Abelian D] (F : C ⥤ D) [F.PreservesZeroMorphisms] [F.PreservesInjectiveObjects]
     (I : CochainComplex C ℤ) (a : ℤ) [I.IsStrictlyGE a] (hinj : ∀ i, Injective (I.X i)) :
     (show CochainComplex D ℤ from (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj I
@@ -540,19 +540,19 @@ private theorem isKInjective_map_of_injective {C D : Type*} [Category C] [Catego
     fun i => F.injective_obj_of_injective (hinj i)
   exact CochainComplex.isKInjective_of_injective _ a
 
-private theorem isIso_canonicalHomothety_ulift_change
+private theorem _root_.Stacks.Dualizing.isIso_canonicalHomothety_ulift_change
     {A : Type u} [CommRing A] [IsNoetherianRing A]
     (K : DerivedCategory (ModuleCat.{v} A))
-    (hK : IsDualizingComplex K) :
+    (hK : Stacks.Dualizing.IsDualizingComplex K) :
     let A' := ULift.{v} A
     let U := ModuleCat.uliftFunctor.{u, v} A
     let C := ModuleCat.restrictScalars.{max u v} (ULift.ringEquiv : A' ≃+* A).toRingHom
     let K₂ := C.mapDerivedCategory.obj (U.mapDerivedCategory.obj K)
-    IsIso (((StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction A').homZeroEquiv
+    IsIso (((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction A').homZeroEquiv
       K₂ K₂).symm (𝟙 K₂)) := by
   intro A' U C K₂
   obtain ⟨a, b, I, hge, hle, hinj, ⟨eI⟩⟩ := hK.finiteInjectiveDimension
-  let : Small.{v} A := small_base_from_dualizing K hK
+  let : Small.{v} A := Stacks.Dualizing.small_base_from_dualizing K hK
   let : Small.{max u v} A := small_lift.{u, max u v, v} A
   let F := U ⋙ C
   let J : CochainComplex (ModuleCat.{max u v} A') ℤ :=
@@ -561,19 +561,19 @@ private theorem isIso_canonicalHomothety_ulift_change
   let : C.IsEquivalence := ModuleCat.restrictScalars_isEquivalence_of_ringEquiv
     (ULift.ringEquiv : A' ≃+* A)
   let : C.PreservesInjectiveObjects := inferInstance
-  have : J.IsKInjective := isKInjective_map_of_injective F I a hinj
-  have hI : QuasiIso (homothety I) :=
+  have : J.IsKInjective := Stacks.Dualizing.isKInjective_map_of_injective F I a hinj
+  have hI : QuasiIso (Stacks.Dualizing.homothety I) :=
     hK.homothetyQuasiIso I ⟨eI.symm⟩ hinj ⟨a, b, hge, hle⟩
-  have hJ : QuasiIso (homothety J) := by
-    change QuasiIso (homothety
+  have hJ : QuasiIso (Stacks.Dualizing.homothety J) := by
+    change QuasiIso (Stacks.Dualizing.homothety
       ((C.mapHomologicalComplex (ComplexShape.up ℤ)).obj
         ((U.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)))
-    exact homothetyQuasiIso_ulift_change I hI
+    exact Stacks.Dualizing.homothetyQuasiIso_ulift_change I hI
   have hQJ : IsIso
-      (((StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction A').homZeroEquiv
+      (((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction A').homZeroEquiv
         (DerivedCategory.Q.obj J) (DerivedCategory.Q.obj J)).symm
           (𝟙 (DerivedCategory.Q.obj J))) :=
-    (isIso_homZeroEquiv_symm_id_iff J).2 hJ
+    (Stacks.Dualizing.isIso_homZeroEquiv_symm_id_iff J).2 hJ
   let e₁ : DerivedCategory.Q.obj
       ((U.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) ≅
       U.mapDerivedCategory.obj K :=
@@ -582,18 +582,18 @@ private theorem isIso_canonicalHomothety_ulift_change
     (C.mapDerivedCategoryFactors.app
       ((U.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)).symm ≪≫
       C.mapDerivedCategory.mapIso e₁
-  exact isIso_canonicalHomothety_of_iso e₂ hQJ
+  exact Stacks.Dualizing.isIso_canonicalHomothety_of_iso e₂ hQJ
 
-private theorem isIso_canonicalHomothety_restrictScalars
+private theorem _root_.Stacks.Dualizing.isIso_canonicalHomothety_restrictScalars
     {R S : Type w} [CommRing R] [CommRing S] (e : S ≃+* R)
     (K : DerivedCategory (ModuleCat.{w} R))
-    (hK : StacksDraft.InjectiveDimension.HasFiniteInjectiveDimension K)
+    (hK : Stacks.StacksDraft.InjectiveDimension.HasFiniteInjectiveDimension K)
     (hcanon : IsIso
-      (((StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homZeroEquiv
+      (((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homZeroEquiv
         K K).symm (𝟙 K))) :
     let F := ModuleCat.restrictScalars.{w} e.toRingHom
     let L := F.mapDerivedCategory.obj K
-    IsIso (((StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction S).homZeroEquiv
+    IsIso (((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction S).homZeroEquiv
       L L).symm (𝟙 L)) := by
   intro F L
   obtain ⟨a, b, I, hge, hle, hinj, ⟨eI⟩⟩ := hK
@@ -602,24 +602,24 @@ private theorem isIso_canonicalHomothety_restrictScalars
   let : F.IsEquivalence := ModuleCat.restrictScalars_isEquivalence_of_ringEquiv e
   let : F.PreservesInjectiveObjects := inferInstance
   have : I.IsKInjective := CochainComplex.isKInjective_of_injective I a
-  have : J.IsKInjective := isKInjective_map_of_injective F I a hinj
+  have : J.IsKInjective := Stacks.Dualizing.isKInjective_map_of_injective F I a hinj
   have hQI : IsIso
-      (((StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homZeroEquiv
+      (((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homZeroEquiv
         (DerivedCategory.Q.obj I) (DerivedCategory.Q.obj I)).symm
           (𝟙 (DerivedCategory.Q.obj I))) :=
-    isIso_canonicalHomothety_of_iso eI hcanon
-  have hI : QuasiIso (homothety I) :=
-    (isIso_homZeroEquiv_symm_id_iff I).1 hQI
-  have hJ : QuasiIso (homothety J) :=
-    homothetyQuasiIso_restrictScalars_general e I hI
+    Stacks.Dualizing.isIso_canonicalHomothety_of_iso eI hcanon
+  have hI : QuasiIso (Stacks.Dualizing.homothety I) :=
+    (Stacks.Dualizing.isIso_homZeroEquiv_symm_id_iff I).1 hQI
+  have hJ : QuasiIso (Stacks.Dualizing.homothety J) :=
+    Stacks.Dualizing.homothetyQuasiIso_restrictScalars_general e I hI
   have hQJ : IsIso
-      (((StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction S).homZeroEquiv
+      (((Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction S).homZeroEquiv
         (DerivedCategory.Q.obj J) (DerivedCategory.Q.obj J)).symm
           (𝟙 (DerivedCategory.Q.obj J))) :=
-    (isIso_homZeroEquiv_symm_id_iff J).2 hJ
+    (Stacks.Dualizing.isIso_homZeroEquiv_symm_id_iff J).2 hJ
   let eJ : DerivedCategory.Q.obj J ≅ L :=
     (F.mapDerivedCategoryFactors.app I).symm ≪≫
       F.mapDerivedCategory.mapIso eI.symm
-  exact isIso_canonicalHomothety_of_iso eJ hQJ
+  exact Stacks.Dualizing.isIso_canonicalHomothety_of_iso eJ hQJ
 
 end Dualizing

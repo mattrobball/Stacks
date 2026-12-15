@@ -114,21 +114,23 @@ carries the tag.
 * [Stacks Project, Tag 01CU](https://stacks.math.columbia.edu/tag/01CU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.SheafOfModules.Invertible
 open Stacks.SheafOfModules.TensorSheafification
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Comparing twists -/
 
 section Twists
 
-variable {X : Scheme.{u}} {r d : ℕ}
+variable {X : AlgebraicGeometry.Scheme.{u}} {r d : ℕ}
 
 /-- **Tensor powers of equal invertible modules are equal.**  Rewriting under
 `Stacks.SheafOfModules.Invertible.tensorPower` needs this detour because the invertibility
@@ -275,20 +277,20 @@ pullback of a tensor product of `𝒪_X`-modules along a morphism of schemes is 
 of the pullbacks.  This is `Stacks.PullbackTensorIso.pullbackTensorIso`, which proves the tag
 for a morphism of ringed spaces; the two spellings of the pullback and of the tensor product
 are definitionally equal, so nothing is bridged and the tag is not repeated here. -/
-public noncomputable def pullbackTensorObjIso {X Z : Scheme.{u}} (i : Z ⟶ X) (A B : X.Modules) :
-    (Scheme.Modules.pullback i).obj ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
+public noncomputable def pullbackTensorObjIso {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (A B : X.Modules) :
+    (AlgebraicGeometry.Scheme.Modules.pullback i).obj ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf) (forget₂ CommRingCat RingCat)
         (X.ringCatSheaf.property)⟩).obj (A)).obj (B))) ≅
       (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨Z.presheaf, Presheaf.isSheaf_of_isSheaf_comp _
           (Z.presheaf) (forget₂ CommRingCat RingCat) (Z.ringCatSheaf.property)⟩).obj
-          (((Scheme.Modules.pullback i).obj A))).obj (((Scheme.Modules.pullback i).obj B))) :=
+          (((AlgebraicGeometry.Scheme.Modules.pullback i).obj A))).obj (((AlgebraicGeometry.Scheme.Modules.pullback i).obj B))) :=
   (Stacks.PullbackTensorIso.pullbackTensorIso i.toLRSHom.toShHom).app (A, B)
 
 /-! ### The alternating sum of cohomology dimensions -/
 
 section Chi
 
-variable (k : Type u) [Field k] {Z : Scheme.{u}} (g : Z ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The alternating sum of the dimensions over `k` of the cohomology groups of a module on `Z`.
 This is `AlgebraicGeometry.eulerCharacteristic` with the coherence hypothesis dropped, so that
@@ -304,8 +306,8 @@ public theorem chiOverField_eq_of_iso {M N : Z.Modules} (e : M ≅ N) :
 
 /-- On a coherent module over a proper scheme, `AlgebraicGeometry.chiOverField` is the Euler
 characteristic. -/
-public theorem chiOverField_eq_eulerCharacteristic [IsProper g] (M : Z.Modules)
-    (h : _root_.SheafOfModules.IsCoherent M) :
+public theorem chiOverField_eq_eulerCharacteristic [AlgebraicGeometry.IsProper g] (M : Z.Modules)
+    (h : Root.SheafOfModules.IsCoherent M) :
     chiOverField k g M = @eulerCharacteristic k _ Z g _ M h := rfl
 
 end Chi
@@ -314,14 +316,14 @@ end Chi
 
 /-- The defining mixed finite difference of the intersection number, written with
 `AlgebraicGeometry.chiOverField`. -/
-public theorem intersectionNumber_eq_sum_chiOverField (k : Type u) [Field k] {X Z : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i]
+public theorem intersectionNumber_eq_sum_chiOverField (k : Type u) [Field k] {X Z : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
     (d : ℕ) (hd : topologicalKrullDim Z ≤ d) (L : Fin d → X.Modules)
     [∀ q, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L q)] :
     intersectionNumber k f i d hd L =
       ∑ T : Finset (Fin d), (-1 : ℤ) ^ (d - T.card) *
         chiOverField k (i ≫ f) (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-          (fun q => (Scheme.Modules.pullback i).obj (L q))
+          (fun q => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L q))
           (fun q => if q ∈ T then 1 else 0)) := rfl
 
 /-! ### The first-difference identity of Tag 0BEM -/
@@ -338,27 +340,27 @@ which the mixed difference computes by
 `MvPolynomial.sum_neg_one_pow_mul_sub_eval_cons_eq_coeff_one`, is zero. -/
 @[sga "6 X 2.3.1" "special case"]
 public theorem sum_neg_one_pow_mul_sub_chiOverField_twistedSheaf_eq_zero (k : Type u) [Field k]
-    {X Z : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i]
+    {X Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
     (d : ℕ) (hd : topologicalKrullDim Z ≤ d) (M : Fin (d + 1) → X.Modules)
     [∀ t, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (M t)] :
     ∑ T : Finset (Fin d), (-1 : ℤ) ^ (d - T.card) *
         (chiOverField k (i ≫ f) (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-            (fun t => (Scheme.Modules.pullback i).obj (M t))
+            (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (M t))
             (Fin.cons 1 fun q => if q ∈ T then 1 else 0)) -
           chiOverField k (i ≫ f) (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-            (fun t => (Scheme.Modules.pullback i).obj (M t))
+            (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (M t))
             (Fin.cons 0 fun q => if q ∈ T then 1 else 0))) = 0 := by
   classical
-  have hunit : _root_.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf) :=
+  have hunit : Root.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k (i ≫ f)
   obtain ⟨P, hdeg, hP⟩ := exists_eulerPolynomial_twistedSheaf_of_isProper k (i ≫ f)
-    (fun t => (Scheme.Modules.pullback i).obj (M t)) (SheafOfModules.unit Z.ringCatSheaf) hunit
+    (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (M t)) (SheafOfModules.unit Z.ringCatSheaf) hunit
   have hPdeg : P.totalDegree ≤ d := by
     rcases hdeg with h | h
     · rw [h]
       simp
     · have hsupp : topologicalKrullDim
-          (_root_.SheafOfModules.supp (SheafOfModules.unit Z.ringCatSheaf)) ≤ (d : ℕ) :=
+          (SheafOfModules.supp (SheafOfModules.unit Z.ringCatSheaf)) ≤ (d : ℕ) :=
         le_trans (topologicalKrullDim_subspace_le _ _) hd
       exact_mod_cast le_trans h hsupp
   have hcoeff : P.coeff (Finsupp.equivFunOnFinite.symm fun _ => 1) = 0 := by
@@ -386,7 +388,7 @@ public theorem sum_neg_one_pow_mul_sub_chiOverField_twistedSheaf_eq_zero (k : Ty
       MvPolynomial.eval
           (Fin.cons (c : ℚ) fun q => if q ∈ T then (1 : ℚ) else 0 : Fin (d + 1) → ℚ) P =
         ((chiOverField k (i ≫ f) (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-          (fun t => (Scheme.Modules.pullback i).obj (M t))
+          (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (M t))
           (Fin.cons c fun q => if q ∈ T then 1 else 0)) : ℤ) : ℚ) := by
     intro c T
     have h := hP (Fin.cons c fun q => if q ∈ T then (1 : ℤ) else 0)
@@ -399,10 +401,10 @@ public theorem sum_neg_one_pow_mul_sub_chiOverField_twistedSheaf_eq_zero (k : Ty
   have hzero : ((0 : ℤ) : ℚ) = (1 : ℚ) - 1 := by norm_num
   have hmain : (((∑ T : Finset (Fin d), (-1 : ℤ) ^ (d - T.card) *
       (chiOverField k (i ≫ f) (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-          (fun t => (Scheme.Modules.pullback i).obj (M t))
+          (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (M t))
           (Fin.cons 1 fun q => if q ∈ T then 1 else 0)) -
         chiOverField k (i ≫ f) (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-          (fun t => (Scheme.Modules.pullback i).obj (M t))
+          (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (M t))
           (Fin.cons 0 fun q => if q ∈ T then 1 else 0)))) : ℤ) : ℚ) = 0 := by
     rw [← hshift]
     push_cast
@@ -476,20 +478,20 @@ public theorem sum_neg_one_pow_mul_eq_add_of_sum_sub_eq_zero {d : ℕ} (j : Fin 
 
 /-- Twists of `𝒪_Z` by the pullbacks of two families agreeing away from `j` are equal when the
 exponent at `j` is `0`. -/
-private theorem twistedSheaf_pullback_eq_of_eq_off {X Z : Scheme.{u}} {d : ℕ} (i : Z ⟶ X)
+private theorem twistedSheaf_pullback_eq_of_eq_off {X Z : AlgebraicGeometry.Scheme.{u}} {d : ℕ} (i : Z ⟶ X)
     (A B : Fin d → X.Modules) [∀ q,
         SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (A q)]
     [∀ q, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (B q)] (e : Fin d → ℤ)
     (j : Fin d) (hj : e j = 0) (h : ∀ q, q ≠ j → A q = B q) :
     twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-        (fun q => (Scheme.Modules.pullback i).obj (A q)) e =
+        (fun q => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (A q)) e =
       twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-        (fun q => (Scheme.Modules.pullback i).obj (B q)) e :=
+        (fun q => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (B q)) e :=
   twistedSheaf_eq_of_forall_tensorPower_eq _ _ fun q => by
     by_cases hq : q = j
     · subst hq
       exact tensorPower_eq_of_eq_zero _ _ hj
-    · exact tensorPower_congr (congrArg (fun A => (Scheme.Modules.pullback i).obj A) (h q hq)) _
+    · exact tensorPower_congr (congrArg (fun A => (AlgebraicGeometry.Scheme.Modules.pullback i).obj A) (h q hq)) _
 
 /-! ### Additivity of the intersection number -/
 
@@ -499,8 +501,8 @@ from `j`, then
 
 `(𝓛_1 ⋯ 𝓛_j ⋯ 𝓛_d · Z) = (𝓛_1 ⋯ 𝓛_j' ⋯ 𝓛_d · Z) + (𝓛_1 ⋯ 𝓛_j'' ⋯ 𝓛_d · Z)`. -/
 @[stacks 0BER "additivity of the intersection number in each invertible module"]
-public theorem intersectionNumber_tensor (k : Type u) [Field k] {X Z : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i]
+public theorem intersectionNumber_tensor (k : Type u) [Field k] {X Z : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
     (d : ℕ) (hd : topologicalKrullDim Z ≤ d) (j : Fin d) (L L' L'' : Fin d → X.Modules)
     [∀ q, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L q)]
     [∀ q, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L' q)]
@@ -515,113 +517,113 @@ public theorem intersectionNumber_tensor (k : Type u) [Field k] {X Z : Scheme.{u
   -- the twist by the family of `d + 1` modules with `𝓛_j''` in front, at first exponent `1`
   have hcons : ∀ T : Finset (Fin d),
       twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-          (fun t => (Scheme.Modules.pullback i).obj
+          (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj
             (Fin.cons (α := fun _ => X.Modules) (L'' j) L' t))
           (Fin.cons 1 fun q => if q ∈ T then 1 else 0) ≅
         (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨Z.presheaf, Presheaf.isSheaf_of_isSheaf_comp _
             (Z.presheaf) (forget₂ CommRingCat RingCat) (Z.ringCatSheaf.property)⟩).obj
                 ((twistedSheaf
             (SheafOfModules.unit Z.ringCatSheaf)
-            (fun q => (Scheme.Modules.pullback i).obj (L' q))
-            (fun q => if q ∈ T then 1 else 0)))).obj (((Scheme.Modules.pullback i).obj (L'' j)))) :=
+            (fun q => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L' q))
+            (fun q => if q ∈ T then 1 else 0)))).obj (((AlgebraicGeometry.Scheme.Modules.pullback i).obj (L'' j)))) :=
     fun T => twistedSheafConsOneIso _ _ _
   -- the same twist at first exponent `0` is the twist by `𝓛_1, …, 𝓛_j', …, 𝓛_d`
   have hzero : ∀ T : Finset (Fin d),
       chiOverField k (i ≫ f) (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-          (fun t => (Scheme.Modules.pullback i).obj
+          (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj
             (Fin.cons (α := fun _ => X.Modules) (L'' j) L' t))
           (Fin.cons 0 fun q => if q ∈ T then 1 else 0)) =
         chiOverField k (i ≫ f) (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-          (fun q => (Scheme.Modules.pullback i).obj (L' q))
+          (fun q => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L' q))
           (fun q => if q ∈ T then 1 else 0)) :=
     fun T => chiOverField_eq_of_iso k (i ≫ f) (twistedSheafConsZeroIso _ _ _)
   have hsum : ∑ T : Finset (Fin d), (-1 : ℤ) ^ (d - T.card) *
       (chiOverField k (i ≫ f) (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-          (fun t => (Scheme.Modules.pullback i).obj
+          (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj
             (Fin.cons (α := fun _ => X.Modules) (L'' j) L' t))
           (Fin.cons 1 fun q => if q ∈ T then 1 else 0)) -
         chiOverField k (i ≫ f) (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-          (fun q => (Scheme.Modules.pullback i).obj (L' q))
+          (fun q => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L' q))
           (fun q => if q ∈ T then 1 else 0))) = 0 :=
     Eq.trans (Finset.sum_congr rfl fun T _ => by rw [hzero T])
       (sum_neg_one_pow_mul_sub_chiOverField_twistedSheaf_eq_zero k f i d hd
         (Fin.cons (α := fun _ => X.Modules) (L'' j) L'))
   have hmem : ∀ T : Finset (Fin d), j ∈ T →
       chiOverField k (i ≫ f) (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-          (fun t => (Scheme.Modules.pullback i).obj
+          (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj
             (Fin.cons (α := fun _ => X.Modules) (L'' j) L' t))
           (Fin.cons 1 fun q => if q ∈ T then 1 else 0)) =
         chiOverField k (i ≫ f) (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-          (fun q => (Scheme.Modules.pullback i).obj (L q))
+          (fun q => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L q))
           (fun q => if q ∈ T then 1 else 0)) := by
     intro T hT
     have hTe : j ∉ T.erase j := Finset.notMem_erase j T
     have hsplit' : twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-          (fun q => (Scheme.Modules.pullback i).obj (L' q))
+          (fun q => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L' q))
           (fun q => if q ∈ T then 1 else 0) ≅
         (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨Z.presheaf, Presheaf.isSheaf_of_isSheaf_comp _
             (Z.presheaf) (forget₂ CommRingCat RingCat) (Z.ringCatSheaf.property)⟩).obj
                 ((twistedSheaf
             (SheafOfModules.unit Z.ringCatSheaf)
-            (fun q => (Scheme.Modules.pullback i).obj (L' q))
+            (fun q => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L' q))
             (fun q => if q ∈ T.erase j then 1 else 0)))).obj
-            (((Scheme.Modules.pullback i).obj (L' j)))) :=
+            (((AlgebraicGeometry.Scheme.Modules.pullback i).obj (L' j)))) :=
       twistedSheafSplitIso _ _ j (by simp [hT]) fun q hq => by simp [Finset.mem_erase, hq]
     have hsplit : twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-          (fun q => (Scheme.Modules.pullback i).obj (L q))
+          (fun q => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L q))
           (fun q => if q ∈ T then 1 else 0) ≅
         (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨Z.presheaf, Presheaf.isSheaf_of_isSheaf_comp _
             (Z.presheaf) (forget₂ CommRingCat RingCat) (Z.ringCatSheaf.property)⟩).obj
                 ((twistedSheaf
             (SheafOfModules.unit Z.ringCatSheaf)
-            (fun q => (Scheme.Modules.pullback i).obj (L q))
+            (fun q => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L q))
             (fun q => if q ∈ T.erase j then 1 else 0)))).obj
-            (((Scheme.Modules.pullback i).obj (L j)))) :=
+            (((AlgebraicGeometry.Scheme.Modules.pullback i).obj (L j)))) :=
       twistedSheafSplitIso _ _ j (by simp [hT]) fun q hq => by simp [Finset.mem_erase, hq]
     have heq := twistedSheaf_pullback_eq_of_eq_off i L' L (fun q => if q ∈ T.erase j then 1 else 0)
       j (by simp [hTe]) hL'
     exact chiOverField_eq_of_iso k (i ≫ f)
       (hcons T ≪≫
         tensorProductIso Z.presheaf Z.ringCatSheaf.property hsplit'
-          (Iso.refl ((Scheme.Modules.pullback i).obj (L'' j))) ≪≫
+          (Iso.refl ((AlgebraicGeometry.Scheme.Modules.pullback i).obj (L'' j))) ≪≫
         tensorProductAssociator Z.presheaf Z.ringCatSheaf.property _
-          ((Scheme.Modules.pullback i).obj (L' j)) ((Scheme.Modules.pullback i).obj (L'' j)) ≪≫
+          ((AlgebraicGeometry.Scheme.Modules.pullback i).obj (L' j)) ((AlgebraicGeometry.Scheme.Modules.pullback i).obj (L'' j)) ≪≫
         tensorProductIso Z.presheaf Z.ringCatSheaf.property (eqToIso heq)
-          (((Scheme.Modules.pullback i).mapIso hj ≪≫
+          (((AlgebraicGeometry.Scheme.Modules.pullback i).mapIso hj ≪≫
             pullbackTensorObjIso i (L' j) (L'' j)).symm) ≪≫
         hsplit.symm)
   have hnotMem : ∀ T : Finset (Fin d), j ∉ T →
       chiOverField k (i ≫ f) (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-          (fun t => (Scheme.Modules.pullback i).obj
+          (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj
             (Fin.cons (α := fun _ => X.Modules) (L'' j) L' t))
           (Fin.cons 1 fun q => if q ∈ T then 1 else 0)) =
         chiOverField k (i ≫ f) (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-          (fun q => (Scheme.Modules.pullback i).obj (L'' q))
+          (fun q => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L'' q))
           (fun q => if q ∈ insert j T then 1 else 0)) := by
     intro T hT
     have heq := twistedSheaf_pullback_eq_of_eq_off i L' L'' (fun q => if q ∈ T then 1 else 0)
       j (by simp [hT]) fun q hq => (hL' q hq).trans (hL'' q hq).symm
     have hsplit : twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-          (fun q => (Scheme.Modules.pullback i).obj (L'' q))
+          (fun q => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L'' q))
           (fun q => if q ∈ insert j T then 1 else 0) ≅
         (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨Z.presheaf, Presheaf.isSheaf_of_isSheaf_comp _
             (Z.presheaf) (forget₂ CommRingCat RingCat) (Z.ringCatSheaf.property)⟩).obj
                 ((twistedSheaf
             (SheafOfModules.unit Z.ringCatSheaf)
-            (fun q => (Scheme.Modules.pullback i).obj (L'' q))
-            (fun q => if q ∈ T then 1 else 0)))).obj (((Scheme.Modules.pullback i).obj (L'' j)))) :=
+            (fun q => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L'' q))
+            (fun q => if q ∈ T then 1 else 0)))).obj (((AlgebraicGeometry.Scheme.Modules.pullback i).obj (L'' j)))) :=
       twistedSheafSplitIso _ _ j (by simp [hT]) fun q hq => by simp [Finset.mem_insert, hq]
     exact chiOverField_eq_of_iso k (i ≫ f)
       (hcons T ≪≫
         tensorProductIso Z.presheaf Z.ringCatSheaf.property (eqToIso heq)
-          (Iso.refl ((Scheme.Modules.pullback i).obj (L'' j))) ≪≫
+          (Iso.refl ((AlgebraicGeometry.Scheme.Modules.pullback i).obj (L'' j))) ≪≫
         hsplit.symm)
   have hagree : ∀ T : Finset (Fin d), j ∉ T →
       chiOverField k (i ≫ f) (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-          (fun q => (Scheme.Modules.pullback i).obj (L q))
+          (fun q => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L q))
           (fun q => if q ∈ T then 1 else 0)) =
         chiOverField k (i ≫ f) (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-          (fun q => (Scheme.Modules.pullback i).obj (L'' q))
+          (fun q => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L'' q))
           (fun q => if q ∈ T then 1 else 0)) := by
     intro T hT
     exact congrArg (chiOverField k (i ≫ f))
@@ -632,7 +634,7 @@ public theorem intersectionNumber_tensor (k : Type u) [Field k] {X Z : Scheme.{u
     intersectionNumber_eq_sum_chiOverField k f i d hd L'']
   exact sum_neg_one_pow_mul_eq_add_of_sum_sub_eq_zero j
     (fun T => chiOverField k (i ≫ f) (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-      (fun t => (Scheme.Modules.pullback i).obj
+      (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj
         (Fin.cons (α := fun _ => X.Modules) (L'' j) L' t))
       (Fin.cons 1 fun q => if q ∈ T then 1 else 0))) _ _ _ hsum hmem hnotMem hagree
 
@@ -642,8 +644,8 @@ public theorem intersectionNumber_tensor (k : Type u) [Field k] {X Z : Scheme.{u
 
 the two families on the right being the given one with its `j`-th member replaced. -/
 @[stacks 0BER "additivity in the j-th slot, written with Function.update"]
-public theorem intersectionNumber_update_tensor (k : Type u) [Field k] {X Z : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i]
+public theorem intersectionNumber_update_tensor (k : Type u) [Field k] {X Z : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
     (d : ℕ) (hd : topologicalKrullDim Z ≤ d) (j : Fin d) (L : Fin d → X.Modules)
     [∀ q, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L q)] (M N : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M]
@@ -661,3 +663,4 @@ public theorem intersectionNumber_update_tensor (k : Type u) [Field k] {X Z : Sc
 end AlgebraicGeometry
 
 end
+end Stacks

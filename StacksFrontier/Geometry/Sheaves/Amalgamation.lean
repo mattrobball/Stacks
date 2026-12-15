@@ -32,6 +32,7 @@ case distinctions.
 * [Stacks Project, Tag 0072](https://stacks.math.columbia.edu/tag/0072)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u w
@@ -40,12 +41,13 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open TopCat.Presheaf.SheafCondition
 
 namespace TopCat.Presheaf
+open scoped _root_.TopCat _root_.TopCat.Presheaf
 
 variable {C : Type u} [Category.{v} C] {X : TopCat.{w}}
 
 section Map
 
-variable (F : Presheaf C X)
+variable (F : TopCat.Presheaf C X)
 
 /-- Two restriction maps of a presheaf on a space compose to a third one: the inclusions between
 two fixed open subsets form a subsingleton, so there is nothing to choose. -/
@@ -76,7 +78,7 @@ theorem res_eq_of_res_eq {A : C} {P T V : Opens X} (φ : A ⟶ F.obj (op P)) (ψ
 
 end Map
 
-variable {F : Presheaf C X}
+variable {F : TopCat.Presheaf C X}
 
 /-- A compatible family of maps `A ⟶ F(V)`, indexed by the open subsets `V` contained in some
 member of a family `K`, as a cone over the opens-contained-in-a-member diagram. -/
@@ -123,3 +125,4 @@ theorem amalgamation_unique (hF : F.IsSheaf) {ι : Type*} (K : ι → Opens X) {
 end TopCat.Presheaf
 
 end
+end Stacks

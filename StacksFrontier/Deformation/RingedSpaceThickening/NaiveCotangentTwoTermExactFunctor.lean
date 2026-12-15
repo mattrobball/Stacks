@@ -21,11 +21,13 @@ become invertible in the derived category.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex
-open ComplexShape (upIntRelNegOneZero)
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.HomologicalComplex
+open _root_.Stacks.ComplexShape (upIntRelNegOneZero)
 open AlgebraicGeometry.RingedSpaceThickening
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
   {D : Type*} [Category D] [Abelian D] [HasDerivedCategory D]
@@ -59,8 +61,8 @@ theorem Q_map_comp_mapExtOne_conormalExtClass {X₀ X₁ : C} (d₁ : X₀ ⟶ X
     (h₁ : (double d₁ upIntRelNegOneZero).X (-1) = X₀)
     (h₂ : (double d₂ upIntRelNegOneZero).X (-1) = Y₀)
     (hδ' : ψ.f (-1) ≫ F.map (eqToHom h₁ ≫ δ₁) = eqToHom h₂ ≫ δ₂) :
-    DerivedCategory.Q.map φ ≫ F.mapExtOne (CategoryTheory.inv (DerivedCategory.Q.map c₁) ≫
-        (NaiveCotangentTwoTerm.ofDoubleNegOne d₁).conormalExtClass M δ₁) =
+    DerivedCategory.Q.map φ ≫ (mapExtOne F (CategoryTheory.inv (DerivedCategory.Q.map c₁) ≫
+        (NaiveCotangentTwoTerm.ofDoubleNegOne d₁).conormalExtClass M δ₁)) =
       CategoryTheory.inv (DerivedCategory.Q.map c₂) ≫
         (NaiveCotangentTwoTerm.ofDoubleNegOne d₂).conormalExtClass (F.obj M) δ₂ := by
   have hδ : ψ.f (-1) ≫ F.map ((doubleXIso₀ d₁ upIntRelNegOneZero).hom ≫ δ₁) =
@@ -70,8 +72,8 @@ theorem Q_map_comp_mapExtOne_conormalExtClass {X₀ X₁ : C} (d₁ : X₀ ⟶ X
   have e₁ := neg_eq_iff_eq_neg.1 (NaiveCotangentTwoTerm.Q_map_mkHomToSingle_comp d₁ M δ₁ hf₁).symm
   have e₂ := neg_eq_iff_eq_neg.1
     (NaiveCotangentTwoTerm.Q_map_mkHomToSingle_comp d₂ (F.obj M) δ₂ hf₂).symm
-  refine (congrArg (fun z => DerivedCategory.Q.map φ ≫ F.mapExtOne
-    (CategoryTheory.inv (DerivedCategory.Q.map c₁) ≫ z)) e₁).trans ?_
+  refine (congrArg (fun z => DerivedCategory.Q.map φ ≫ (mapExtOne F
+    (CategoryTheory.inv (DerivedCategory.Q.map c₁) ≫ z))) e₁).trans ?_
   refine Eq.trans ?_ (congrArg (fun z => CategoryTheory.inv (DerivedCategory.Q.map c₂) ≫ z) e₂).symm
   rw [Preadditive.comp_neg, Preadditive.comp_neg, mapExtOne_neg, Preadditive.comp_neg,
     mapExtOne_inv_Q_map_comp, mapExtOne_Q_map_shiftIso]
@@ -85,7 +87,7 @@ theorem Q_map_comp_mapExtOne_conormalExtClass {X₀ X₁ : C} (d₁ : X₀ ⟶ X
       singleMapHomologicalComplex_hom_app_self, Functor.map_comp, Category.assoc]
     simp only [← F.map_comp_assoc, Iso.inv_hom_id, F.map_id, Category.id_comp]
     rw [reassoc_of% hδ]
-  have := F.isIso_Q_map_mapHomologicalComplex_map c₁
+  have := (isIso_Q_map_mapHomologicalComplex_map F c₁)
   have hQ : DerivedCategory.Q.map φ ≫ CategoryTheory.inv (DerivedCategory.Q.map
       ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map c₁)) =
       CategoryTheory.inv (DerivedCategory.Q.map c₂) ≫ DerivedCategory.Q.map ψ := by
@@ -116,8 +118,8 @@ theorem Q_map_comp_conormalExtClass_eq_mapExtOne_comp {X₀ X₁ : C} (d₁ : X�
     (hδ' : F.map (eqToHom h₁ ≫ δ₁) ≫ κ = ψ.f (-1) ≫ eqToHom h₂ ≫ δ₂) :
     DerivedCategory.Q.map φ ≫ CategoryTheory.inv (DerivedCategory.Q.map c₂) ≫
         (NaiveCotangentTwoTerm.ofDoubleNegOne d₂).conormalExtClass M' δ₂ =
-      F.mapExtOne (CategoryTheory.inv (DerivedCategory.Q.map c₁) ≫
-          (NaiveCotangentTwoTerm.ofDoubleNegOne d₁).conormalExtClass M δ₁) ≫
+      (mapExtOne F (CategoryTheory.inv (DerivedCategory.Q.map c₁) ≫
+          (NaiveCotangentTwoTerm.ofDoubleNegOne d₁).conormalExtClass M δ₁)) ≫
         ((DerivedCategory.singleFunctor D 0).map κ)⟦(1 : ℤ)⟧' := by
   have hδ : F.map ((doubleXIso₀ d₁ upIntRelNegOneZero).hom ≫ δ₁) ≫ κ =
       ψ.f (-1) ≫ (doubleXIso₀ d₂ upIntRelNegOneZero).hom ≫ δ₂ := hδ'
@@ -128,8 +130,8 @@ theorem Q_map_comp_conormalExtClass_eq_mapExtOne_comp {X₀ X₁ : C} (d₁ : X�
     (NaiveCotangentTwoTerm.Q_map_mkHomToSingle_comp d₂ M' δ₂ hf₂).symm
   refine (congrArg (fun z => DerivedCategory.Q.map φ ≫
     CategoryTheory.inv (DerivedCategory.Q.map c₂) ≫ z) e₂).trans ?_
-  refine Eq.trans ?_ (congrArg (fun z => F.mapExtOne
-    (CategoryTheory.inv (DerivedCategory.Q.map c₁) ≫ z) ≫
+  refine Eq.trans ?_ (congrArg (fun z => (mapExtOne F
+    (CategoryTheory.inv (DerivedCategory.Q.map c₁) ≫ z)) ≫
       ((DerivedCategory.singleFunctor D 0).map κ)⟦(1 : ℤ)⟧') e₁).symm
   rw [Preadditive.comp_neg, Preadditive.comp_neg, Preadditive.comp_neg, mapExtOne_neg,
     Preadditive.neg_comp, mapExtOne_inv_Q_map_comp, mapExtOne_Q_map_shiftIso]
@@ -148,7 +150,7 @@ theorem Q_map_comp_conormalExtClass_eq_mapExtOne_comp {X₀ X₁ : C} (d₁ : X�
     simp only [← F.map_comp_assoc, Iso.inv_hom_id_assoc, Iso.inv_hom_id, F.map_id,
       Category.id_comp]
     rw [reassoc_of% hδ]
-  have := F.isIso_Q_map_mapHomologicalComplex_map c₁
+  have := (isIso_Q_map_mapHomologicalComplex_map F c₁)
   have hQ : CategoryTheory.inv (DerivedCategory.Q.map
       ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map c₁)) ≫ DerivedCategory.Q.map ψ =
       DerivedCategory.Q.map φ ≫ CategoryTheory.inv (DerivedCategory.Q.map c₂) := by
@@ -171,3 +173,4 @@ theorem eqToHom_comp_comp_map_eqToHom_comp_map {C' D' : Type*} [Category C'] [Ca
   simp [← hP]
 
 end CategoryTheory.Functor
+end Stacks

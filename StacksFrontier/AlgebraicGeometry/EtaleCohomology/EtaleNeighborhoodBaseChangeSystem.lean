@@ -92,16 +92,18 @@ nothing in this file assumes it.
 * [Stacks Project, Tag 01YX](https://stacks.math.columbia.edu/tag/01YX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
-  {X : Scheme.{u}} (f : X ⟶ S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+  {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-! ### The projections to the source -/
 
@@ -144,7 +146,7 @@ theorem strictHenselizationBaseChangeCone_π_comp_ι
 /-- The diagram `(V, v) ↦ X ×_S V` restricted to the small cofinal family of affine étale
 neighbourhoods of `s`. -/
 abbrev etaleNeighborhoodBaseChangeAffineDiagram :
-    etaleNeighborhoodAffineIndex B S hS s ⥤ Scheme.{u} :=
+    etaleNeighborhoodAffineIndex B S hS s ⥤ AlgebraicGeometry.Scheme.{u} :=
   etaleNeighborhoodAffineInclusion B S hS s ⋙ etaleNeighborhoodBaseChangeDiagram B S hS s f
 
 /-- **The transition morphisms of the affine subsystem are affine.** The transition morphism
@@ -152,47 +154,47 @@ abbrev etaleNeighborhoodBaseChangeAffineDiagram :
 `V ⟶ V'` of the neighbourhoods, and the latter is a morphism of affine schemes, hence affine. -/
 instance isAffineHom_etaleNeighborhoodBaseChangeAffineDiagram_map
     {a b : etaleNeighborhoodAffineIndex B S hS s} (g : a ⟶ b) :
-    IsAffineHom ((etaleNeighborhoodBaseChangeAffineDiagram B S hS s f).map g) :=
+    AlgebraicGeometry.IsAffineHom ((etaleNeighborhoodBaseChangeAffineDiagram B S hS s f).map g) :=
   MorphismProperty.overPullbackMap f
     ((etaleNeighborhoodOverDiagram B S hS s).map
       ((etaleNeighborhoodAffineInclusion B S hS s).map g))
     (inferInstanceAs
-      (IsAffineHom ((etaleNeighborhoodAffineDiagram B S hS s).map g)))
+      (AlgebraicGeometry.IsAffineHom ((etaleNeighborhoodAffineDiagram B S hS s).map g)))
 
 /-! ### Quasi-compactness and quasi-separatedness of the structure morphisms -/
 
 section Qcqs
 
-variable [QuasiCompact f] [QuasiSeparated f]
+variable [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
 
-omit [QuasiSeparated f] in
+omit [AlgebraicGeometry.QuasiSeparated f] in
 /-- The structure morphism `X ×_S V ⟶ V` of a level is quasi-compact, being a base change of
 `f`. -/
 theorem quasiCompact_etaleNeighborhoodBaseChange_fst
     (V : (geometricPointFiber B S hS s).Elements) :
-    QuasiCompact (pullback.fst (B.inclusion.map V.obj.obj.hom) f) :=
+    AlgebraicGeometry.QuasiCompact (pullback.fst (B.inclusion.map V.obj.obj.hom) f) :=
   inferInstance
 
-omit [QuasiCompact f] in
+omit [AlgebraicGeometry.QuasiCompact f] in
 /-- The structure morphism `X ×_S V ⟶ V` of a level is quasi-separated, being a base change of
 `f`. -/
 theorem quasiSeparated_etaleNeighborhoodBaseChange_fst
     (V : (geometricPointFiber B S hS s).Elements) :
-    QuasiSeparated (pullback.fst (B.inclusion.map V.obj.obj.hom) f) :=
+    AlgebraicGeometry.QuasiSeparated (pullback.fst (B.inclusion.map V.obj.obj.hom) f) :=
   inferInstance
 
-omit [QuasiSeparated f] in
+omit [AlgebraicGeometry.QuasiSeparated f] in
 /-- The structure morphism `X ×_S Spec(𝒪^{sh}_{S,s}) ⟶ Spec(𝒪^{sh}_{S,s})` of the limit is
 quasi-compact, being a base change of `f`. -/
 theorem quasiCompact_strictHenselizationBaseChange_fst :
-    QuasiCompact (pullback.fst (strictHenselizationToBase B S hS s) f) :=
+    AlgebraicGeometry.QuasiCompact (pullback.fst (strictHenselizationToBase B S hS s) f) :=
   inferInstance
 
-omit [QuasiCompact f] in
+omit [AlgebraicGeometry.QuasiCompact f] in
 /-- The structure morphism `X ×_S Spec(𝒪^{sh}_{S,s}) ⟶ Spec(𝒪^{sh}_{S,s})` of the limit is
 quasi-separated, being a base change of `f`. -/
 theorem quasiSeparated_strictHenselizationBaseChange_fst :
-    QuasiSeparated (pullback.fst (strictHenselizationToBase B S hS s) f) :=
+    AlgebraicGeometry.QuasiSeparated (pullback.fst (strictHenselizationToBase B S hS s) f) :=
   inferInstance
 
 end Qcqs
@@ -200,3 +202,4 @@ end Qcqs
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -30,11 +30,13 @@ construction of a derived tensor product by K-flat resolutions of the second fac
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 noncomputable section
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 /-- Four commuting squares paste to a commuting square.  Stated in an arbitrary category so
 that it applies by unification alone. -/
@@ -293,3 +295,4 @@ theorem comparisonOfRight_naturality
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

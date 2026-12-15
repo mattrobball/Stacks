@@ -44,20 +44,22 @@ written as `PresheafOfModules.pushforward₀` the same identity is a `whnf` time
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} {X : T.Spaces}
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S} {X : T.Spaces}
 
 namespace EtaleAffineSchemesOver
 
 variable {W : Space.SpacesEtale T.schemeSite S T.scheme_mem X} (V₀ : T.Schemes)
-  (hV₀ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
+  (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
   (e : (schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ W.obj.left)
 
 /-- The restriction of the direct image `a_{X,*}H` to the affine schemes étale over `W`. -/
@@ -88,7 +90,7 @@ theorem isIso_restrictionBaseChange_pushforwardRestriction
     (H : SheafOfModules.{u + 1} (bigFppfRingSheaf T X))
     (hH : ∀ Z : BigFppfSpaceOver T X,
       Sieve.generate (fun (Z' : BigFppfSpaceOver T X) (_ : Z' ⟶ Z) ↦
-        (H.over Z').HasGlobalPresentation) ∈ BigFppfSpaceOver.topology T X Z)
+        (Stacks.SheafOfModules.HasGlobalPresentation (H.over Z'))) ∈ BigFppfSpaceOver.topology T X Z)
     {A B : EtaleAffineSchemesOver W} (k : A ⟶ B) :
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{_, _, u + 1, u + 1}
       (R := Stacks.TerminalBaseChange.commPresheaf (ringPresheaf (W := W)))
@@ -115,9 +117,9 @@ theorem hasGlobalPresentation_pushforward_over
     (H : SheafOfModules.{u + 1} (bigFppfRingSheaf T X))
     (hH : ∀ Z : BigFppfSpaceOver T X,
       Sieve.generate (fun (Z' : BigFppfSpaceOver T X) (_ : Z' ⟶ Z) ↦
-        (H.over Z').HasGlobalPresentation) ∈ BigFppfSpaceOver.topology T X Z) :
-    (((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pushforwardTopos.obj H).over
-      W).HasGlobalPresentation := by
+        (Stacks.SheafOfModules.HasGlobalPresentation (H.over Z'))) ∈ BigFppfSpaceOver.topology T X Z) :
+    (Stacks.SheafOfModules.HasGlobalPresentation (((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pushforwardTopos.obj H).over
+      W)) := by
   let hs := baseChangeIsSheaf V₀ hV₀ e
   let N := pushforwardRestriction (W := W) H
   have hc : IsIso (Stacks.TerminalBaseChange.baseChangeComparison.{u + 1} (ringPresheaf (W := W))
@@ -147,10 +149,10 @@ end EtaleAffineSchemesOver
 /-- **A quasi-coherent module on `(Spaces/X)_fppf` has a global presentation over the members of
 a covering of every object.** -/
 theorem generate_hasGlobalPresentation_mem_of_isQuasicoherentOnSite
-    (H : SheafOfModules.{u + 1} (bigFppfRingSheaf T X)) [hH : H.IsQuasicoherentOnSite]
+    (H : SheafOfModules.{u + 1} (bigFppfRingSheaf T X)) [hH : (Stacks.SheafOfModules.IsQuasicoherentOnSite H)]
     (Z : BigFppfSpaceOver T X) :
     Sieve.generate (fun (Z' : BigFppfSpaceOver T X) (_ : Z' ⟶ Z) ↦
-      (H.over Z').HasGlobalPresentation) ∈ BigFppfSpaceOver.topology T X Z := by
+      (Stacks.SheafOfModules.HasGlobalPresentation (H.over Z'))) ∈ BigFppfSpaceOver.topology T X Z := by
   obtain ⟨I, V, f, hcov, hpres⟩ := hH.locally_hasGlobalPresentation Z
   refine GrothendieckTopology.superset_covering _ ?_ hcov
   rw [Sieve.ofArrows, Sieve.generate_le_iff]
@@ -163,9 +165,9 @@ spaces-étale site the direct image is `M^a` for its module of sections `M` over
 global presentation there, and the affine objects cover every object. -/
 theorem isQuasicoherentOnSite_pushforward_of_isQuasicoherentOnSite
     (H : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf (bigFppfRingedSite T X).O))
-    [H.IsQuasicoherentOnSite] :
-    ((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pushforwardTopos.obj
-      H).IsQuasicoherentOnSite := by
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite H)] :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pushforwardTopos.obj
+      H)) := by
   refine Stacks.SheafOfModules.isQuasicoherentOnSite_of_presentedSieve_mem _ (fun U ↦ ?_)
   refine GrothendieckTopology.superset_covering _ ?_
     (Space.SpacesEtale.generate_affineSchemePresieve_mem T.schemeSite S T.scheme_mem X U)
@@ -177,3 +179,4 @@ theorem isQuasicoherentOnSite_pushforward_of_isQuasicoherentOnSite
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

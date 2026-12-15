@@ -37,7 +37,9 @@ finiteness, which is Mathlib's `LocallyFinite`.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -100,7 +102,7 @@ private lemma preimage_partition_cover_disjoint
 /-- In a locally finite partition of a scheme into retrocompact parts, every part is locally
 constructible. -/
 lemma isLocallyConstructible_of_locallyFinite
-    {X : Scheme.{u}} {P : Set (Set X)} (hP : IsTopologicalPartition P)
+    {X : AlgebraicGeometry.Scheme.{u}} {P : Set (Set X)} (hP : IsTopologicalPartition P)
     (hP_retrocompact : ∀ S ∈ P, IsRetrocompact S)
     (hlocal : LocallyFinite (fun S : P ↦ (S : Set X))) (S : Set X) (hSP : S ∈ P) :
     Topology.IsLocallyConstructible S := by
@@ -131,7 +133,7 @@ lemma isLocallyConstructible_of_locallyFinite
 
 /-- A partition of a scheme into locally constructible parts is locally finite. -/
 lemma locallyFinite_of_forall_isLocallyConstructible
-    {X : Scheme.{u}} {P : Set (Set X)} (hP : IsTopologicalPartition P)
+    {X : AlgebraicGeometry.Scheme.{u}} {P : Set (Set X)} (hP : IsTopologicalPartition P)
     (hparts : ∀ S ∈ P, Topology.IsLocallyConstructible S) :
     LocallyFinite (fun S : P ↦ (S : Set X)) := by
   intro x
@@ -152,7 +154,7 @@ lemma locallyFinite_of_forall_isLocallyConstructible
 parts are locally constructible. -/
 @[stacks 0F2M]
 public lemma locallyFinite_iff_parts_isLocallyConstructible
-    {X : Scheme.{u}} {P : Set (Set X)} (hP : IsTopologicalPartition P)
+    {X : AlgebraicGeometry.Scheme.{u}} {P : Set (Set X)} (hP : IsTopologicalPartition P)
     (hP_retrocompact : ∀ S ∈ P, IsRetrocompact S) :
     LocallyFinite (fun S : P ↦ (S : Set X)) ↔
       ∀ S ∈ P, Topology.IsLocallyConstructible S :=
@@ -160,3 +162,4 @@ public lemma locallyFinite_iff_parts_isLocallyConstructible
     locallyFinite_of_forall_isLocallyConstructible hP⟩
 
 end AlgebraicGeometry
+end Stacks

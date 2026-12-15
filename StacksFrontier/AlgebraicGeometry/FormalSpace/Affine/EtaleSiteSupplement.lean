@@ -13,22 +13,24 @@ Results of this development stated next to
 so that that module stays as it is on the base.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Lift
 
 variable {B S hS}
 
 variable {X : FppfSheaf B S hS} {V : BigFppfOver B S hS}
-    {i : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X}
+    {i : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X}
     {Y Z : AffineEtaleFormalCharts B S hS X}
 
 end Lift
@@ -36,8 +38,8 @@ end Lift
 section Comparison
 
 variable {X : FppfSheaf B S hS} (hX : IsAffineFormalAlgebraicSpace B S hS X)
-    (V : BigFppfOver B S hS) (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-    (i : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X)
+    (V : BigFppfOver B S hS) (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (i : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X)
 
 end Comparison
 
@@ -60,13 +62,13 @@ affineness is Stacks 06AD, `Stacks.Thickenings.isAffine_of_isThickening`: the ba
 `U`, which is affine. -/
 theorem exists_affine_etale_lift_of_isThickening {W₀ W : BigFppfOver B S hS} (j : W₀ ⟶ W)
     (hj : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map j))
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (p : (BigFppfOver.toScheme B S hS).obj U ⟶ (BigFppfOver.toScheme B S hS).obj W₀)
-    (hp : Etale p) :
+    (hp : AlgebraicGeometry.Etale p) :
     ∃ (V : BigFppfOver B S hS) (q : V ⟶ W),
-      Etale ((BigFppfOver.toScheme B S hS).map q) ∧
-        IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
-          ∃ e : pullback ((BigFppfOver.toScheme B S hS).map q)
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+          ∃ e : Limits.pullback ((BigFppfOver.toScheme B S hS).map q)
               ((BigFppfOver.toScheme B S hS).map j) ≅ (BigFppfOver.toScheme B S hS).obj U,
             e.hom ≫ p = pullback.snd ((BigFppfOver.toScheme B S hS).map q)
               ((BigFppfOver.toScheme B S hS).map j) := by
@@ -77,10 +79,10 @@ theorem exists_affine_etale_lift_of_isThickening {W₀ W : BigFppfOver B S hS} (
       B S hS j hj.2 U p hp
   refine ⟨V, q, hq, ?_, e, he⟩
   let : MorphismProperty.IsStableUnderBaseChange
-      (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u}) :=
+      (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     isThickening_isStableUnderBaseChange
-  have _ : IsAffine (pullback ((BigFppfOver.toScheme B S hS).map q)
-      ((BigFppfOver.toScheme B S hS).map j)) := IsAffine.of_isIso e.hom
+  have _ : AlgebraicGeometry.IsAffine (Limits.pullback ((BigFppfOver.toScheme B S hS).map q)
+      ((BigFppfOver.toScheme B S hS).map j)) := AlgebraicGeometry.IsAffine.of_isIso e.hom
   exact Stacks.Thickenings.isAffine_of_isThickening
     (MorphismProperty.of_isPullback (P := @Stacks.Thickenings.IsThickening)
       (IsPullback.of_hasPullback ((BigFppfOver.toScheme B S hS).map q)
@@ -100,15 +102,15 @@ finiteness or smallness is asked of the index type. -/
 theorem exists_affine_etale_cover_lift_of_isThickening {W₀ W : BigFppfOver B S hS} (j : W₀ ⟶ W)
     (hj : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map j))
     {I : Type*} (U : I → BigFppfOver B S hS)
-    (hU : ∀ m, IsAffine ((BigFppfOver.toScheme B S hS).obj (U m)))
+    (hU : ∀ m, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (U m)))
     (p : ∀ m, (BigFppfOver.toScheme B S hS).obj (U m) ⟶
       (BigFppfOver.toScheme B S hS).obj W₀)
-    (hp : ∀ m, Etale (p m))
+    (hp : ∀ m, AlgebraicGeometry.Etale (p m))
     (hcov : ∀ t : (BigFppfOver.toScheme B S hS).obj W₀, ∃ m x, p m x = t) :
     ∃ (V : I → BigFppfOver B S hS) (q : ∀ m, V m ⟶ W),
-      (∀ m, Etale ((BigFppfOver.toScheme B S hS).map (q m))) ∧
-        (∀ m, IsAffine ((BigFppfOver.toScheme B S hS).obj (V m))) ∧
-          (∀ m, ∃ e : pullback ((BigFppfOver.toScheme B S hS).map (q m))
+      (∀ m, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (q m))) ∧
+        (∀ m, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V m))) ∧
+          (∀ m, ∃ e : Limits.pullback ((BigFppfOver.toScheme B S hS).map (q m))
               ((BigFppfOver.toScheme B S hS).map j) ≅
                 (BigFppfOver.toScheme B S hS).obj (U m),
               e.hom ≫ p m = pullback.snd ((BigFppfOver.toScheme B S hS).map (q m))
@@ -126,7 +128,7 @@ theorem exists_affine_etale_cover_lift_of_isThickening {W₀ W : BigFppfOver B S
     rw [pullback.condition, ← he m, Category.assoc, Iso.inv_hom_id_assoc]
   refine ⟨m, pullback.fst ((BigFppfOver.toScheme B S hS).map (q m))
     ((BigFppfOver.toScheme B S hS).map j) ((e m).inv x), ?_⟩
-  rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, hcomp, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hcomp, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 /-! ### The reduction of an affine formal algebraic space, as an affine object of the site -/
 
@@ -156,12 +158,12 @@ structure AffineReductionChart (X : FppfSheaf B S hS) where
   /-- The object of the site representing the reduction. -/
   obj : BigFppfOver B S hS
   /-- Its underlying scheme is affine. -/
-  isAffine : IsAffine ((BigFppfOver.toScheme B S hS).obj obj)
+  isAffine : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj obj)
   /-- The inclusion of the reduction into `X`. -/
-  inclusion : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj obj ⟶ X
+  inclusion : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj obj ⟶ X
   /-- The inclusion exhibits the represented sheaf as the reduction of `X`. -/
   isReduction : IsReduction B S hS X
-    ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj obj) inclusion
+    ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj obj) inclusion
 
 /-- **The reduction of an affine formal algebraic space is an affine object of the site.** This
 is Stacks 0AIN for an affine formal algebraic space, in the shape the comparison functor of
@@ -200,7 +202,7 @@ noncomputable def map (c c' : AffineReductionChart B S hS X) : c.obj ⟶ c'.obj 
 
 /-- The induced morphism is compatible with the inclusions of the two reductions. -/
 theorem map_inclusion (c c' : AffineReductionChart B S hS X) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (c.map c') ≫ c'.inclusion
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (c.map c') ≫ c'.inclusion
       = c.inclusion := by
   rw [map, (sheafifiedYonedaFF B S hS).map_preimage]
   exact (c'.isReduction.universal _ c.isReduction.algebraic c.isReduction.reduced
@@ -209,7 +211,7 @@ theorem map_inclusion (c c' : AffineReductionChart B S hS X) :
 /-- A morphism of the site compatible with the inclusions of two reductions of `X` is the
 induced one: the universal property of a reduction determines it uniquely. -/
 theorem eq_map (c c' : AffineReductionChart B S hS X) (m : c.obj ⟶ c'.obj)
-    (hm : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map m ≫ c'.inclusion
+    (hm : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map m ≫ c'.inclusion
       = c.inclusion) : m = c.map c' :=
   (sheafifiedYonedaFF B S hS).map_injective
     ((c'.isReduction.universal _ c.isReduction.algebraic c.isReduction.reduced
@@ -262,3 +264,4 @@ noncomputable def reductionAffineEtaleComparison' {X : FppfSheaf B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

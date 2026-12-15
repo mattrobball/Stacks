@@ -44,9 +44,10 @@ image of an irreducible set under an open map with irreducible fibres is irreduc
 * [Stacks Project, Tag 004Z](https://stacks.math.columbia.edu/tag/004Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -69,6 +70,7 @@ theorem isIrreducible_preimage_of_isOpenMap {α β : Type*} [TopologicalSpace α
   exact hyS
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -180,7 +182,7 @@ theorem isIntegralSpace_torsorOfInvertible_preimage
   have hsm := (isSmoothOfRelativeDimension_torsorOfInvertibleProjection D p hp L hL).1
   refine ⟨?_, ?_, ?_⟩
   · -- reduced: smooth over the reduced space `Z`
-    have hsq := Subfunctor.isPullback_preimage q Z.subspace
+    have hsq := CategoryTheory.Subfunctor.isPullback_preimage q Z.subspace
     exact isReduced_of_isSmooth D.site D.base D.base_mem hP.1 Z.isClosedSubspace.1 _
       (isSmooth_of_isPullback hsq hP.1 hT Z.isClosedSubspace.1 hp.1 hsm) Z.isIntegralSpace.1
   · -- decent: a closed subspace of the decent space `T`
@@ -236,3 +238,4 @@ theorem torsorOfInvertible_clause_five (Z : IntegralClosedSubspace D.site D.base
 end AlgebraicGeometry.Space
 
 end
+end Stacks

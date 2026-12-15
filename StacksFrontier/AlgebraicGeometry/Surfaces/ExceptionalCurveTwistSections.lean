@@ -34,12 +34,14 @@ spelled as `AlgebraicGeometry.projectiveLineProj k`; the two spellings agree bec
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open Stacks.ProjectiveCohomology Stacks.ProjectiveSpace.Cohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -60,3 +62,4 @@ public def projectiveLineProjTwistSectionsBasis (k : Type u) [Field k] (d : ℤ)
   projectiveLineTwistSectionsBasis k d hd
 
 end AlgebraicGeometry
+end Stacks

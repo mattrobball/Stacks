@@ -56,33 +56,35 @@ definition itself and `picardDegree_classOf` need only properness and the dimens
 * [Stacks Project, Tag 0AYX](https://stacks.math.columbia.edu/tag/0AYX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open AlgebraicGeometry.SmallEtale (zariskiStructureIsSheaf)
+open _root_.Stacks.AlgebraicGeometry.SmallEtale (zariskiStructureIsSheaf)
 
 attribute [local instance] AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGroup
 
 /-- `Pic(X)`, the Picard group of Tag 01CX of a scheme `X`, in the spelling Tag 03P8 produces. -/
-public abbrev schemePicard (X : Scheme.{u}) : Type u :=
+public abbrev schemePicard (X : AlgebraicGeometry.Scheme.{u}) : Type u :=
   Stacks.SheafOfModules.Picard.PicardGroup X.presheaf (zariskiStructureIsSheaf X)
 
 /-- The class in `Pic(X)` of an invertible `𝒪_X`-module. -/
-public abbrev schemePicardClassOf (X : Scheme.{u}) (L : X.Modules)
+public abbrev schemePicardClassOf (X : AlgebraicGeometry.Scheme.{u}) (L : X.Modules)
     (hL : Stacks.SheafOfModules.IsInvertible X.presheaf (zariskiStructureIsSheaf X) L) :
     schemePicard X :=
   Stacks.SheafOfModules.Picard.classOf X.presheaf (zariskiStructureIsSheaf X) L hL
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
   (hdim : topologicalKrullDim X ≤ 1)
 
 /-- The two invertibility predicates of Tag 01CS, crossed in the direction the degree needs. -/
-public theorem isInvertible_of_stacks_isInvertible (X : Scheme.{u}) (L : X.Modules)
+public theorem isInvertible_of_stacks_isInvertible (X : AlgebraicGeometry.Scheme.{u}) (L : X.Modules)
     (hL : Stacks.SheafOfModules.IsInvertible X.presheaf (zariskiStructureIsSheaf X) L) :
     SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L :=
   (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry X.presheaf
@@ -194,3 +196,4 @@ public theorem mem_picardDegreeZero_of_nsmul_eq_zero {n : ℕ} (hn : n ≠ 0) (x
 end AlgebraicGeometry
 
 end
+end Stacks

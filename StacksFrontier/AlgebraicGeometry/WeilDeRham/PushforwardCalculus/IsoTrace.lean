@@ -51,7 +51,7 @@ variable {X Y X' Y' : (SmoothProjectiveScheme k).FullSubcategory}
 
 /-- **The product of two isomorphisms** of smooth projective schemes over `k`. -/
 @[simps]
-def prodIso (e : X ≅ X') (e' : Y ≅ Y') : prod X Y ≅ prod X' Y' where
+def prodIso (e : X ≅ X') (e' : Y ≅ Y') : SmoothProjectiveScheme.prod X Y ≅ SmoothProjectiveScheme.prod X' Y' where
   hom := prodMap e.hom e'.hom
   inv := prodMap e.inv e'.inv
   hom_inv_id := by rw [prodMap_comp, e.hom_inv_id, e'.hom_inv_id, prodMap_id]
@@ -76,7 +76,7 @@ theorem chowCodimFundamental_eq_chowCodimPart {X : Scheme.{u}}
 /-- On `X` equidimensional of dimension `d`, the class in dimension `n` of `[X] ∈ CH^0(X)` is
 `[X]_n`. -/
 theorem chowCodimTotal_chowCodimFundamental {X : Scheme.{u}}
-    (sX : X ⟶ (fieldChowSituation k).S) [Smooth sX] {d : ℕ} (hX : RelativeDimension sX d)
+    (sX : X ⟶ (fieldChowSituation k).S) [Smooth sX] {d : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
     (n : ℤ) :
     chowCodimTotal k sX 0 n (chowCodimFundamental k sX) =
       fundamentalChowClass (fieldChowSituation k) sX n := by
@@ -91,7 +91,7 @@ variable {X X' : (SmoothProjectiveScheme k).FullSubcategory}
 /-- **`e_*[X] = [X']`** in `CH^0(X')`, for an isomorphism `e : X ≅ X'` of smooth projective
 schemes equidimensional of dimension `d`. -/
 theorem chowCodimPushforward_chowCodimFundamental_of_isIso (e : X ≅ X') {d : ℕ}
-    (hd : RelativeDimension X.obj.hom d) :
+    (hd : AlgebraicGeometry.RelativeDimension X.obj.hom d) :
     chowCodimPushforward k X.obj.hom X'.obj.hom ((toScheme k).map e.hom) (w e.hom) 0 0
         (chowCodimFundamental k X.obj.hom) =
       chowCodimFundamental k X'.obj.hom := by
@@ -121,7 +121,7 @@ section Normalization
 
 variable {F : Type w} [Field F] [CharZero F] {𝔇 : FirstChernClassData k F}
   {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-    VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
+    AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
   (h : 𝔇.IsCohomologicalChernCharacter ch) (hA5 : 𝔇.KunnethAxiom)
   {X X' : (SmoothProjectiveScheme k).FullSubcategory}
 

@@ -65,9 +65,10 @@ The module universe is the rings' own universe throughout: the internal derived 
 * [Stacks Project, Tag 0917](https://stacks.math.columbia.edu/tag/0917)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CochainComplex CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CochainComplex CochainComplex.HomComplex
 open ModuleCat.RestrictionCoextensionAdj
 
 attribute [local instance] HasDerivedCategory.standard
@@ -209,7 +210,7 @@ on the left is the one restriction of scalars puts on the `B`-module of cochains
 noncomputable def cochainCoextendLinearEquiv
     (K : CochainComplex (ModuleCat.{u} B) ℤ) (I : CochainComplex (ModuleCat.{u} A) ℤ) (n : ℤ) :
     ((ModuleCat.restrictScalars.{u} f).obj
-        ((HomComplexR B K ((coextendComplex.{u, u, u} f).obj I)).X n) : Type u) ≃ₗ[A]
+        ((Stacks.CochainComplex.HomComplexR B K ((coextendComplex.{u, u, u} f).obj I)).X n) : Type u) ≃ₗ[A]
       Cochain ((restrictComplex.{u} f).obj K) I n where
   toFun z := Cochain.mk fun p q hpq => HomEquiv.toRestriction f (z.v p q hpq)
   invFun w := Cochain.mk fun p q hpq => HomEquiv.fromRestriction f (w.v p q hpq)
@@ -249,8 +250,8 @@ complex `K` of `B`-modules and a complex `I` of `A`-modules, the Hom complex
 isomorphic to the Hom complex `Hom^•_A(K_A, I)`. -/
 noncomputable def restrictHomComplexCoextendIso
     (K : CochainComplex (ModuleCat.{u} B) ℤ) (I : CochainComplex (ModuleCat.{u} A) ℤ) :
-    (restrictComplex.{u} f).obj (HomComplexR B K ((coextendComplex.{u, u, u} f).obj I)) ≅
-      HomComplexR A ((restrictComplex.{u} f).obj K) I :=
+    (restrictComplex.{u} f).obj (Stacks.CochainComplex.HomComplexR B K ((coextendComplex.{u, u, u} f).obj I)) ≅
+      Stacks.CochainComplex.HomComplexR A ((restrictComplex.{u} f).obj K) I :=
   HomologicalComplex.Hom.isoOfComponents
     (fun n => (cochainCoextendLinearEquiv.{u} f K I n).toModuleIso)
     (fun i j _ => ModuleCat.hom_ext <| LinearMap.ext fun z =>
@@ -281,7 +282,7 @@ noncomputable def modelHomCoextendIsoRestrictScalars
         (ModuleCat.restrictScalars.{u} f).mapDerivedCategoryFactors.app K) eI ≪≫
     (DerivedCategory.Q.mapIso (restrictHomComplexCoextendIso.{u} f K I)).symm ≪≫
     ((ModuleCat.restrictScalars.{u} f).mapDerivedCategoryFactors.app
-      (HomComplexR B K ((coextendComplex.{u, u, u} f).obj I))).symm ≪≫
+      (Stacks.CochainComplex.HomComplexR B K ((coextendComplex.{u, u, u} f).obj I))).symm ≪≫
     (ModuleCat.restrictScalars.{u} f).mapDerivedCategory.mapIso
       (Stacks.DerivedHom.BaseChange.homModelIso K ((coextendComplex.{u, u, u} f).obj I) eK
         ((derivedHom.{u, u, u} f).mapIso eI ≪≫
@@ -346,3 +347,4 @@ theorem nonempty_modelHom_derivedHom_self_iso_doubleDual
 end Dualizing
 
 end
+end Stacks

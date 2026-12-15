@@ -45,7 +45,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 /-- **Inverse image commutes with cohomology sheaves**: `a⁻¹ Hⁱ(K) ≅ Hⁱ(a⁻¹ K)`, inverse image
 being exact. -/
-def etaleModuleInverseImageHomologyIso (Λ : Type) [Ring Λ] {X X' : Scheme.{u}} (a : X' ⟶ X)
+def etaleModuleInverseImageHomologyIso (Λ : Type) [_root_.Ring Λ] {X X' : Scheme.{u}} (a : X' ⟶ X)
     (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X)) (i : ℤ) :
     (etaleModuleInverseImage.{u, 0} Λ a).obj ((DerivedCategory.Plus.homologyFunctor _ i).obj K) ≅
       (DerivedCategory.Plus.homologyFunctor _ i).obj
@@ -70,7 +70,7 @@ omit [Fintype k] in
 `g : Spec Ω ⟶ W`, `g⁻¹ Hⁱ(R pr_!(pr⁻¹ G))` is the inverse image to `Spec Ω` of `Hⁱ(Rf_!(M_{𝔸¹}))`,
 `M = Γ(g⁻¹ G)` (Tag 0F7L twice). -/
 theorem nonempty_inverseImage_homology_derivedLowerShriek_affineLine_iso
-    (j : CompactificationOf (Over.mk (affineLineStructureMap k))) {W P : Scheme.{u}}
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k))) {W P : Scheme.{u}}
     (πW : W ⟶ Spec (.of k)) {T : P ⟶ Spec (.of (Polynomial k))} {pr : P ⟶ W}
     (sq : IsPullback T pr (affineLineStructureMap k) πW) (G : EtaleModules.{u, 0} Λ W)
     {Ω : Type u} [Field Ω] [IsAlgClosed Ω] (g : Spec (.of Ω) ⟶ W)
@@ -88,7 +88,7 @@ theorem nonempty_inverseImage_homology_derivedLowerShriek_affineLine_iso
               ((affineLineConstantSheaf k Λ).obj ((etaleModuleGlobalSections.{u, 0} Λ
                 (Spec (.of Ω))).obj ((etaleModuleInverseImage.{u, 0} Λ g).obj G))))))) := by
   let 𝔸f := affineLineStructureMap k
-  have : LocallyOfFiniteType 𝔸f := locallyOfFiniteType_specPolynomial k
+  have : LocallyOfFiniteType 𝔸f := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
   have : LocallyOfFiniteType pr :=
     MorphismProperty.of_isPullback (P := @LocallyOfFiniteType) sq inferInstance
   have : IsSeparated pr := MorphismProperty.of_isPullback (P := @IsSeparated) sq inferInstance
@@ -104,7 +104,7 @@ theorem nonempty_inverseImage_homology_derivedLowerShriek_affineLine_iso
   let fst := pullback.fst pr g
   let snd := pullback.snd pr g
   let I := fun {X Y : Scheme.{u}} (a : X ⟶ Y) => etaleModuleInverseImage.{u, 0} Λ a
-  let eG : (I fst).obj ((I pr).obj G) ≅ etaleModuleConstantSheaf Λ M (pullback pr g) :=
+  let eG : (I fst).obj ((I pr).obj G) ≅ etaleModuleConstantSheaf Λ M (Limits.pullback pr g) :=
     ((etaleModuleInverseImageCompIso Λ fst pr).app G).symm ≪≫
       eqToIso (by rw [pullback.condition]) ≪≫ (etaleModuleInverseImageCompIso Λ snd g).app G ≪≫
       (I snd).mapIso (etaleModuleConstantSheafGlobalSectionsIso Λ Ω _).symm ≪≫
@@ -140,7 +140,7 @@ theorem nonempty_inverseImage_homology_derivedLowerShriek_affineLine_iso
 `W`, for a sheaf `G` with finite geometric stalks, `#k` invertible in `Λ`. -/
 theorem isZero_homology_derivedLowerShriek_inverseImage_affineLine
     (hq : IsUnit (Fintype.card k : Λ))
-    (j : CompactificationOf (Over.mk (affineLineStructureMap k))) {W P : Scheme.{u}}
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k))) {W P : Scheme.{u}}
     (πW : W ⟶ Spec (.of k)) {T : P ⟶ Spec (.of (Polynomial k))} {pr : P ⟶ W}
     (sq : IsPullback T pr (affineLineStructureMap k) πW) (G : EtaleModules.{u, 0} Λ W)
     (hG : ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] (w : Spec (.of Ω) ⟶ W),
@@ -151,11 +151,11 @@ theorem isZero_homology_derivedLowerShriek_inverseImage_affineLine
         ((DerivedCategory.Plus.singleFunctor _ 0).obj
           ((etaleModuleInverseImage.{u, 0} Λ pr).obj G)))) := by
   refine isZero_of_forall_isZero_etaleModuleInverseImage Λ
-    (fun w : W => (GeometricPoint.ofPoint W w).hom) (iUnion_range_geometricPoint_ofPoint W) _
+    (fun w : W => (AlgebraicGeometry.GeometricPoint.ofPoint W w).hom) (iUnion_range_geometricPoint_ofPoint W) _
     fun w => ?_
-  have := hG _ (GeometricPoint.ofPoint W w).hom
+  have := hG _ (AlgebraicGeometry.GeometricPoint.ofPoint W w).hom
   obtain ⟨e⟩ := nonempty_inverseImage_homology_derivedLowerShriek_affineLine_iso k Λ j πW sq G
-    (GeometricPoint.ofPoint W w).hom i
+    (AlgebraicGeometry.GeometricPoint.ofPoint W w).hom i
   exact (Functor.map_isZero _ (isZero_homology_derivedLowerShriek_constantSheaf_affineLine k Λ hq
     j _ i hi)).of_iso e
 
@@ -163,7 +163,7 @@ theorem isZero_homology_derivedLowerShriek_inverseImage_affineLine
 `k`-scheme `W`, for a sheaf `G` with finite geometric stalks, `#k` invertible in `Λ`. -/
 theorem isZero_of_isZero_homology_two_derivedLowerShriek_inverseImage_affineLine
     (hq : IsUnit (Fintype.card k : Λ))
-    (j : CompactificationOf (Over.mk (affineLineStructureMap k))) {W P : Scheme.{u}}
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k))) {W P : Scheme.{u}}
     (πW : W ⟶ Spec (.of k)) {T : P ⟶ Spec (.of (Polynomial k))} {pr : P ⟶ W}
     (sq : IsPullback T pr (affineLineStructureMap k) πW) (G : EtaleModules.{u, 0} Λ W)
     (hG : ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] (w : Spec (.of Ω) ⟶ W),
@@ -175,10 +175,10 @@ theorem isZero_of_isZero_homology_two_derivedLowerShriek_inverseImage_affineLine
           ((etaleModuleInverseImage.{u, 0} Λ pr).obj G))))) :
     IsZero G := by
   refine isZero_of_forall_isZero_etaleModuleInverseImage Λ
-    (fun w : W => (GeometricPoint.ofPoint W w).hom) (iUnion_range_geometricPoint_ofPoint W) _
+    (fun w : W => (AlgebraicGeometry.GeometricPoint.ofPoint W w).hom) (iUnion_range_geometricPoint_ofPoint W) _
     fun w => ?_
-  let g := (GeometricPoint.ofPoint W w).hom
-  let Ω := (GeometricPoint.ofPoint W w).residueField
+  let g := (AlgebraicGeometry.GeometricPoint.ofPoint W w).hom
+  let Ω := (AlgebraicGeometry.GeometricPoint.ofPoint W w).residueField
   have := hG _ g
   obtain ⟨e⟩ := nonempty_inverseImage_homology_derivedLowerShriek_affineLine_iso k Λ j πW sq G g 2
   have h1 := (Functor.map_isZero (etaleModuleInverseImage.{u, 0} Λ g) h).of_iso e.symm

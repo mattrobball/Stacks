@@ -57,15 +57,17 @@ morphism that the finiteness witness and the normalization both mention.
 * [Stacks Project, Tag 035Q](https://stacks.math.columbia.edu/tag/035Q)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X T S S' : Scheme.{u}}
+variable {X T S S' : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The base change of `f` along `s ≫ i` is a base change of `f` along `i` when `s` is an
 isomorphism.**  The cartesian square of `f` along `s ≫ i` is pasted with the square whose
@@ -83,14 +85,14 @@ isomorphism**, by an isomorphism carrying the structure morphism over `S` to the
 morphism over `S'` followed by `s`. -/
 theorem exists_normalizationScheme_iso_pullback_comp_of_isIso (f : X ⟶ T) (i : S ⟶ T)
     (s : S' ⟶ S) [IsIso s]
-    (h₁ : ∀ U : (pullback f (s ≫ i) : Scheme.{u}).Opens,
-      IsCompact (U : Set (pullback f (s ≫ i) : Scheme.{u})) → (irreducibleComponents U).Finite)
-    (h₂ : ∀ U : (pullback f i : Scheme.{u}).Opens,
-      IsCompact (U : Set (pullback f i : Scheme.{u})) → (irreducibleComponents U).Finite) :
-    ∃ d : (pullback f (s ≫ i) : Scheme.{u}).normalizationScheme h₁ ≅
-        (pullback f i : Scheme.{u}).normalizationScheme h₂,
-      d.hom ≫ ((pullback f i : Scheme.{u}).normalization h₂ ≫ pullback.snd f i) =
-        ((pullback f (s ≫ i) : Scheme.{u}).normalization h₁ ≫
+    (h₁ : ∀ U : (Limits.pullback f (s ≫ i) : AlgebraicGeometry.Scheme.{u}).Opens,
+      IsCompact (U : Set (Limits.pullback f (s ≫ i) : AlgebraicGeometry.Scheme.{u})) → (irreducibleComponents U).Finite)
+    (h₂ : ∀ U : (Limits.pullback f i : AlgebraicGeometry.Scheme.{u}).Opens,
+      IsCompact (U : Set (Limits.pullback f i : AlgebraicGeometry.Scheme.{u})) → (irreducibleComponents U).Finite) :
+    ∃ d : (AlgebraicGeometry.Scheme.normalizationScheme (Limits.pullback f (s ≫ i) : AlgebraicGeometry.Scheme.{u}) h₁) ≅
+        (AlgebraicGeometry.Scheme.normalizationScheme (Limits.pullback f i : AlgebraicGeometry.Scheme.{u}) h₂),
+      d.hom ≫ ((AlgebraicGeometry.Scheme.normalization (Limits.pullback f i : AlgebraicGeometry.Scheme.{u}) h₂) ≫ pullback.snd f i) =
+        ((AlgebraicGeometry.Scheme.normalization (Limits.pullback f (s ≫ i) : AlgebraicGeometry.Scheme.{u}) h₁) ≫
           pullback.snd f (s ≫ i)) ≫ s := by
   set θ := (isPullback_fst_snd_comp_of_isIso f i s).isoPullback with hθ
   obtain ⟨d, hd⟩ := Scheme.exists_normalizationScheme_iso_of_iso θ h₁ h₂
@@ -105,32 +107,32 @@ of every one of its fibres, and `S' ⟶ S` is an isomorphism over `T`, then the 
 `X ×_T S` is smooth over `S` at every generic point of every one of its fibres. -/
 theorem smoothAt_normalization_pullback_of_isIso_base (f : X ⟶ T) (i : S ⟶ T) (s : S' ⟶ S)
     [IsIso s] (j : S' ⟶ T) (hj : j = s ≫ i)
-    (h₁ : ∀ U : (pullback f j : Scheme.{u}).Opens,
-      IsCompact (U : Set (pullback f j : Scheme.{u})) → (irreducibleComponents U).Finite)
-    (h₂ : ∀ U : (pullback f i : Scheme.{u}).Opens,
-      IsCompact (U : Set (pullback f i : Scheme.{u})) → (irreducibleComponents U).Finite)
-    [LocallyOfFinitePresentation ((pullback f i : Scheme.{u}).normalization h₂ ≫
+    (h₁ : ∀ U : (Limits.pullback f j : AlgebraicGeometry.Scheme.{u}).Opens,
+      IsCompact (U : Set (Limits.pullback f j : AlgebraicGeometry.Scheme.{u})) → (irreducibleComponents U).Finite)
+    (h₂ : ∀ U : (Limits.pullback f i : AlgebraicGeometry.Scheme.{u}).Opens,
+      IsCompact (U : Set (Limits.pullback f i : AlgebraicGeometry.Scheme.{u})) → (irreducibleComponents U).Finite)
+    [AlgebraicGeometry.LocallyOfFinitePresentation ((AlgebraicGeometry.Scheme.normalization (Limits.pullback f i : AlgebraicGeometry.Scheme.{u}) h₂) ≫
       pullback.snd f i)]
-    (H : ∀ y : (pullback f j : Scheme.{u}).normalizationScheme h₁,
-      ((pullback f j : Scheme.{u}).normalization h₁ ≫ pullback.snd f j).asFiber y ∈
-        genericPoints ↥(((pullback f j : Scheme.{u}).normalization h₁ ≫
+    (H : ∀ y : (AlgebraicGeometry.Scheme.normalizationScheme (Limits.pullback f j : AlgebraicGeometry.Scheme.{u}) h₁),
+      ((AlgebraicGeometry.Scheme.normalization (Limits.pullback f j : AlgebraicGeometry.Scheme.{u}) h₁) ≫ pullback.snd f j).asFiber y ∈
+        genericPoints ↥(((AlgebraicGeometry.Scheme.normalization (Limits.pullback f j : AlgebraicGeometry.Scheme.{u}) h₁) ≫
           pullback.snd f j).fiber
-            (((pullback f j : Scheme.{u}).normalization h₁ ≫ pullback.snd f j).base y)) →
-      InfinitesimalLifting.SmoothAt ((pullback f j : Scheme.{u}).normalization h₁ ≫
+            (((AlgebraicGeometry.Scheme.normalization (Limits.pullback f j : AlgebraicGeometry.Scheme.{u}) h₁) ≫ pullback.snd f j).base y)) →
+      InfinitesimalLifting.SmoothAt ((AlgebraicGeometry.Scheme.normalization (Limits.pullback f j : AlgebraicGeometry.Scheme.{u}) h₁) ≫
         pullback.snd f j) y) :
-    ∀ z : (pullback f i : Scheme.{u}).normalizationScheme h₂,
-      ((pullback f i : Scheme.{u}).normalization h₂ ≫ pullback.snd f i).asFiber z ∈
-        genericPoints ↥(((pullback f i : Scheme.{u}).normalization h₂ ≫
+    ∀ z : (AlgebraicGeometry.Scheme.normalizationScheme (Limits.pullback f i : AlgebraicGeometry.Scheme.{u}) h₂),
+      ((AlgebraicGeometry.Scheme.normalization (Limits.pullback f i : AlgebraicGeometry.Scheme.{u}) h₂) ≫ pullback.snd f i).asFiber z ∈
+        genericPoints ↥(((AlgebraicGeometry.Scheme.normalization (Limits.pullback f i : AlgebraicGeometry.Scheme.{u}) h₂) ≫
           pullback.snd f i).fiber
-            (((pullback f i : Scheme.{u}).normalization h₂ ≫ pullback.snd f i).base z)) →
-      InfinitesimalLifting.SmoothAt ((pullback f i : Scheme.{u}).normalization h₂ ≫
+            (((AlgebraicGeometry.Scheme.normalization (Limits.pullback f i : AlgebraicGeometry.Scheme.{u}) h₂) ≫ pullback.snd f i).base z)) →
+      InfinitesimalLifting.SmoothAt ((AlgebraicGeometry.Scheme.normalization (Limits.pullback f i : AlgebraicGeometry.Scheme.{u}) h₂) ≫
         pullback.snd f i) z := by
   subst hj
-  set g₁ := (pullback f (s ≫ i) : Scheme.{u}).normalization h₁ ≫
+  set g₁ := (AlgebraicGeometry.Scheme.normalization (Limits.pullback f (s ≫ i) : AlgebraicGeometry.Scheme.{u}) h₁) ≫
     pullback.snd f (s ≫ i) with hg₁
-  set g₂ := (pullback f i : Scheme.{u}).normalization h₂ ≫ pullback.snd f i with hg₂
+  set g₂ := (AlgebraicGeometry.Scheme.normalization (Limits.pullback f i : AlgebraicGeometry.Scheme.{u}) h₂) ≫ pullback.snd f i with hg₂
   obtain ⟨d, hd⟩ := exists_normalizationScheme_iso_pullback_comp_of_isIso f i s h₁ h₂
-  have : LocallyOfFinitePresentation g₁ := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation g₁ := by
     have hsplit : (d.hom ≫ g₂) ≫ inv s = g₁ := by
       rw [hd, Category.assoc, IsIso.hom_inv_id, Category.comp_id]
     rw [← hsplit]
@@ -138,7 +140,7 @@ theorem smoothAt_normalization_pullback_of_isIso_base (f : X ⟶ T) (i : S ⟶ T
   intro z hz
   set y := d.inv.base z with hy
   have hdy : d.hom.base y = z := by
-    rw [hy, ← Scheme.Hom.comp_apply, d.inv_hom_id]; simp
+    rw [hy, ← AlgebraicGeometry.Scheme.Hom.comp_apply, d.inv_hom_id]; simp
   have hgp := mem_genericPoints_asFiber_iso_hom_iff d (asIso s) g₁ g₂ hd y
   rw [hdy] at hgp
   have hsm := (InfinitesimalLifting.smoothAt_iso_hom_iff d (asIso s) g₁ g₂ hd y).mp
@@ -165,13 +167,14 @@ theorem mem_genericPoints_asFiber_fiberι (f : X ⟶ T) (t : T) (y : f.fiber t)
     rw [hfx, hbt]
   set w : f.fiber t := (f.fiberHomeo t).symm ⟨x', hx'mem⟩ with hw
   have hwι : f.fiberι t w = x' := f.fiberι_fiberHomeo_symm t ⟨x', hx'mem⟩
-  have h1 : y ≤ w := Scheme.le_iff_specializes.mpr
+  have h1 : y ≤ w := AlgebraicGeometry.Scheme.le_iff_specializes.mpr
     (hι.specializes_iff.mp (by rw [hwι]; exact hspec))
   have h2 : f.fiberι t y ⤳ x' := by
-    have hle := hι.specializes_iff.mpr (Scheme.le_iff_specializes.mp (hy h1))
+    have hle := hι.specializes_iff.mpr (AlgebraicGeometry.Scheme.le_iff_specializes.mp (hy h1))
     rwa [hwι] at hle
   exact (h2.antisymm hspec).symm.eq
 
 end AlgebraicGeometry
 
 end
+end Stacks

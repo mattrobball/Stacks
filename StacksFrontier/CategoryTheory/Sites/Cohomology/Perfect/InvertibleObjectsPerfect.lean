@@ -44,6 +44,7 @@ Nothing below is a clause of a tag, so no `@[stacks …]` attribute is attached.
 * [Stacks Project, Tag 08G8](https://stacks.math.columbia.edu/tag/08G8)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.InvertibleDerived.ovFPreservesFiniteColimits
 attribute [local instance] AlgebraicGeometry.RingedSite.InvertibleDerived.ovFPreservesFiniteLimits
 attribute [local instance] AlgebraicGeometry.RingedSite.InvertibleDerived.ovF_additive
@@ -52,7 +53,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
 open Stacks.SheafOfModules.DerivedMonoidal
 
 universe u
@@ -157,3 +158,4 @@ theorem isPerfect_of_isInvertibleObject_standard
 end AlgebraicGeometry.RingedSite.InvertibleDerived
 
 end
+end Stacks

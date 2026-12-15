@@ -38,9 +38,10 @@ of a finite type `A`-algebra.
 * [Stacks Project, Tag 0AL6](https://stacks.math.columbia.edu/tag/0AL6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Rig
 
@@ -364,3 +365,4 @@ end Step
 end Rig
 
 end
+end Stacks

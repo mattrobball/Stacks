@@ -89,16 +89,18 @@ comparison internal to this development of two readings of [Stacks Project, Tag 
   an input of.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The charts carrying a chart morphism to an affine chart diagram -/
 
@@ -135,7 +137,7 @@ theorem exists_hasChartHomToAffineChartDiagram (c : X ⟶ W) (r : W ⟶ W'')
   obtain ⟨K₃, n, V₃, -, -, q₃, hV₃, hq₃, -, -, z₃, hz₃⟩ :=
     exists_affineChartDiagram_common_chartHom B S hS c r K₁ V₁ V₁ q₁ q₁ hq₁ hq₁ z₁
   refine ⟨K₃, n ≫ a₁, ⟨V₃, q₃, hq₃, hV₃⟩, z₃, ?_⟩
-  rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, Scheme.Hom.comp_apply,
+  rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply,
     hz₃, hz₁]
 
 /-- **The charts of `X` admitting a chart morphism over `c` to an affine chart of `W` carrying an
@@ -220,7 +222,7 @@ theorem exists_chartLiftSection {Bas : AlgebraicSpaces B S hS}
           ((structureSharpRingInverseImage B S hS r).hom.app (op V) s))
     (p : X ⟶ Bas) (qb : W ⟶ Bas) {Zs : Subfunctor X.obj} (az : Zs.toFunctor ⟶ W.obj)
     (hlift : ∀ (V : SmallEtale B S hS W.obj)
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
       (j : StructuredArrow (op (chartBaseChange B S hS c V)) (comparisonFunctor B S hS X).op)
       (ψ : (SmallEtale.toOver B S hS X.obj).obj j.right.unop ⟶
         (SmallEtale.toOver B S hS W.obj).obj V),
@@ -231,7 +233,7 @@ theorem exists_chartLiftSection {Bas : AlgebraicSpaces B S hS}
     ∃ s : yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj K) ⟶ W.obj,
       IsChartLift B S hS p qb az K s ∧
       (∀ (V : SmallEtale B S hS W.obj)
-          [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
+          [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
           (j : StructuredArrow (op (chartBaseChange B S hS c V)) (comparisonFunctor B S hS X).op)
           (ψ : (SmallEtale.toOver B S hS X.obj).obj j.right.unop ⟶
             (SmallEtale.toOver B S hS W.obj).obj V) (n : K ⟶ j.right.unop),
@@ -240,7 +242,7 @@ theorem exists_chartLiftSection {Bas : AlgebraicSpaces B S hS}
       ∀ (K' : SmallEtale B S hS X.obj) (m : K' ⟶ K)
         (s' : yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj K') ⟶ W.obj),
         (∀ (V : SmallEtale B S hS W.obj)
-            [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
+            [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
             (j : StructuredArrow (op (chartBaseChange B S hS c V))
               (comparisonFunctor B S hS X).op)
             (ψ : (SmallEtale.toOver B S hS X.obj).obj j.right.unop ⟶
@@ -249,7 +251,7 @@ theorem exists_chartLiftSection {Bas : AlgebraicSpaces B S hS}
           yoneda.map ((SmallEtale.toOver B S hS X.obj).map n) ≫ yoneda.map ψ ≫ V.obj.hom = s') →
         yoneda.map ((SmallEtale.toOver B S hS X.obj).map m) ≫ s = s' := by
   obtain ⟨V₀, q₀, hq₀, hV₀⟩ := hK
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((SmallEtale.toOver B S hS W.obj).obj V₀)) := hV₀.1
   obtain ⟨V₀', qq₀, hqq₀, hV₀'aff⟩ := hV₀.2
   set j₀ := indexOfChartDiagram B S hS c
@@ -294,7 +296,7 @@ theorem exists_hom_eq_thickeningLiftChartSiteHom {Bas : AlgebraicSpaces B S hS}
           ((structureSharpRingInverseImage B S hS r).hom.app (op V) s))
     (p : X ⟶ Bas) (qb : W ⟶ Bas) {Zs : Subfunctor X.obj} (az : Zs.toFunctor ⟶ W.obj)
     (hlift : ∀ (V : SmallEtale B S hS W.obj)
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
       (j : StructuredArrow (op (chartBaseChange B S hS c V)) (comparisonFunctor B S hS X).op)
       (ψ : (SmallEtale.toOver B S hS X.obj).obj j.right.unop ⟶
         (SmallEtale.toOver B S hS W.obj).obj V),
@@ -303,7 +305,7 @@ theorem exists_hom_eq_thickeningLiftChartSiteHom {Bas : AlgebraicSpaces B S hS}
       IsChartLift B S hS p qb az j.right.unop (yoneda.map ψ ≫ V.obj.hom)) :
     ∃ ε : X.obj ⟶ W.obj, ε ≫ qb.hom = p.hom ∧ Zs.ι ≫ ε = az ∧
       ∀ (V : SmallEtale B S hS W.obj)
-        [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
+        [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
         (j : StructuredArrow (op (chartBaseChange B S hS c V)) (comparisonFunctor B S hS X).op)
         (ψ : (SmallEtale.toOver B S hS X.obj).obj j.right.unop ⟶
           (SmallEtale.toOver B S hS W.obj).obj V),
@@ -379,3 +381,4 @@ theorem exists_hom_eq_thickeningLiftChartSiteHom {Bas : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

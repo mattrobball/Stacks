@@ -54,13 +54,15 @@ uses.
 * [Stacks Project, Tag 03MH](https://stacks.math.columbia.edu/tag/03MH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The cover of the relation is a base change -/
 
@@ -128,7 +130,7 @@ end Pasting
 
 /-! ### Restriction along a morphism surjective on points is injective -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Restriction of a sheaf of sets on the small étale site along a morphism of charts which is
 surjective on points is injective.**  The sheaf is the restriction of its right Kan extension
@@ -212,7 +214,7 @@ private theorem yoneda_map_toOver_comp_eq {Y : AlgebraicSpaces B S hS}
 
 namespace LimitSituation
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **An affine étale cover of the relation of an affine chart, valid at every stage and at the
 limit.**  Let `f₀ : U₀ ⟶ X₀` be an affine étale chart of the chosen stage of a limit situation,
@@ -265,7 +267,7 @@ theorem exists_relationCover_stages_limit (A : LimitSituation B S hS hZ X)
   obtain ⟨T, τ, υ, hT, hτe, -⟩ := exists_etale_kernelPair B S hS f₀ hf₀
   have hU₀c : CompactSpace
       ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj U₀)) := by
-    have : IsAffine
+    have : AlgebraicGeometry.IsAffine
         ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj U₀)) :=
       U₀.property
     infer_instance
@@ -350,3 +352,4 @@ end LimitSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

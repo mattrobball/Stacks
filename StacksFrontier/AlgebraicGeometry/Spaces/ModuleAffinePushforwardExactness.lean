@@ -64,18 +64,20 @@ affine chart of `Y`.
 * [Stacks Project, Tag 0CW8](https://stacks.math.columbia.edu/tag/0CW8)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The affine chart above an affine chart of the target -/
 
@@ -90,11 +92,11 @@ with a chart diagram `W ⟶ V` over `f` such that the canonical map
 `𝒪_X`-module `F`, and the source chart of every chart diagram over `f` with target `V` maps to
 `W`. -/
 theorem exists_affine_chart_bijective_modulePushforwardCounitApp (hf : IsAffineHom B S hS f.hom)
-    (V : SmallEtale B S hS Y.obj) (hV : IsAffine (chartScheme V)) :
+    (V : SmallEtale B S hS Y.obj) (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     ∃ (W : SmallEtale B S hS X.obj)
       (b : (SmallEtale.toOver B S hS X.obj).obj W ⟶ (SmallEtale.toOver B S hS Y.obj).obj V)
       (hb : W.obj.hom ≫ f.hom = yoneda.map b ≫ V.obj.hom),
-      IsAffine (chartScheme W) ∧
+      AlgebraicGeometry.IsAffine (chartScheme W) ∧
       (∀ F : Modules.{u, u} B S hS X.obj X.property,
         Function.Bijective (modulePushforwardCounitApp B S hS f F ⟨W, V, b, hb⟩)) ∧
       ∀ (U : SmallEtale B S hS X.obj)
@@ -155,8 +157,8 @@ variable {X Y : AlgebraicSpaces B S hS} (g : X ⟶ Y) {M N : Modules.{u, u} B S 
 affine chart diagram over `g` is an epimorphism**: those charts generate a covering sieve of
 every étale chart (Stacks 03G2), so the morphism is locally surjective. -/
 theorem epi_of_surjective_affineChartDiagram
-    (h : ∀ d : ChartDiagram B S hS X.obj Y.obj g.hom, IsAffine (chartScheme d.U) →
-      IsAffine (chartScheme d.V) → Function.Surjective (φ.val.app (op d.U))) :
+    (h : ∀ d : ChartDiagram B S hS X.obj Y.obj g.hom, AlgebraicGeometry.IsAffine (chartScheme d.U) →
+      AlgebraicGeometry.IsAffine (chartScheme d.V) → Function.Surjective (φ.val.app (op d.U))) :
     Epi φ := by
   have hcov := generate_affineChartDiagram_mem_topology B S hS g (fun _ => True)
     (fun _ _ => trivial)
@@ -171,8 +173,8 @@ theorem epi_of_surjective_affineChartDiagram
 affine chart diagram over `g` is zero**: those charts generate a covering sieve of every étale
 chart (Stacks 03G2), and the target is separated. -/
 theorem eq_zero_of_affineChartDiagram
-    (h : ∀ d : ChartDiagram B S hS X.obj Y.obj g.hom, IsAffine (chartScheme d.U) →
-      IsAffine (chartScheme d.V) → φ.val.app (op d.U) = 0) :
+    (h : ∀ d : ChartDiagram B S hS X.obj Y.obj g.hom, AlgebraicGeometry.IsAffine (chartScheme d.U) →
+      AlgebraicGeometry.IsAffine (chartScheme d.V) → φ.val.app (op d.U) = 0) :
     φ = 0 := by
   have hcov := generate_affineChartDiagram_mem_topology B S hS g (fun _ => True)
     (fun _ _ => trivial)
@@ -228,8 +230,8 @@ theorem eq_zero_of_modulePushforward_map_eq_zero (hM : IsCartesianOnAffineCharts
 /-- **The direct image along an affine morphism preserves epimorphisms of quasi-coherent
 modules.**  Over an affine chart `V` of `Y` the map `f_*v` is the map `v` over the affine chart
 `V ×_Y X` of `X`, which is surjective by Stacks 03DW. -/
-theorem epi_modulePushforward_map_of_isAffineHom (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (φ : M ⟶ N) [Epi φ] :
+theorem epi_modulePushforward_map_of_isAffineHom (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (φ : M ⟶ N) [Epi φ] :
     Epi ((modulePushforward B S hS f).map φ) := by
   refine epi_of_surjective_affineChartDiagram (𝟙 Y) _ fun d hU _ z => ?_
   obtain ⟨W, b, hb, hWa, hbij, -⟩ :=
@@ -242,8 +244,8 @@ theorem epi_modulePushforward_map_of_isAffineHom (hM : M.IsQuasicoherentOnSite)
 /-- **The direct image along an affine morphism reflects monomorphisms of quasi-coherent
 modules**: the kernel is again cartesian on affine charts, and its inclusion vanishes after
 direct image. -/
-theorem mono_of_mono_modulePushforward_map (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (φ : M ⟶ N) [Mono ((modulePushforward B S hS f).map φ)] :
+theorem mono_of_mono_modulePushforward_map (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (φ : M ⟶ N) [Mono ((modulePushforward B S hS f).map φ)] :
     Mono φ := by
   refine Preadditive.mono_of_kernel_zero (eq_zero_of_modulePushforward_map_eq_zero f hf
     (isCartesianOnAffineCharts_kernel φ
@@ -254,7 +256,7 @@ theorem mono_of_mono_modulePushforward_map (hM : M.IsQuasicoherentOnSite)
 
 /-- **The direct image along an affine morphism reflects epimorphisms of quasi-coherent
 modules**: the cokernel projection vanishes after direct image. -/
-theorem epi_of_epi_modulePushforward_map (hN : N.IsQuasicoherentOnSite) (φ : M ⟶ N)
+theorem epi_of_epi_modulePushforward_map (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (φ : M ⟶ N)
     [Epi ((modulePushforward B S hS f).map φ)] :
     Epi φ := by
   refine Preadditive.epi_of_cokernel_zero (eq_zero_of_modulePushforward_map_eq_zero f hf
@@ -264,23 +266,23 @@ theorem epi_of_epi_modulePushforward_map (hN : N.IsQuasicoherentOnSite) (φ : M 
 
 /-- The direct image along an affine morphism detects monomorphisms of quasi-coherent
 modules. -/
-theorem mono_modulePushforward_map_iff_of_isAffineHom (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (φ : M ⟶ N) :
+theorem mono_modulePushforward_map_iff_of_isAffineHom (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (φ : M ⟶ N) :
     Mono ((modulePushforward B S hS f).map φ) ↔ Mono φ :=
   ⟨fun _ => mono_of_mono_modulePushforward_map f hf hM hN φ, fun _ => inferInstance⟩
 
 /-- The direct image along an affine morphism detects epimorphisms of quasi-coherent
 modules. -/
-theorem epi_modulePushforward_map_iff_of_isAffineHom (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (φ : M ⟶ N) :
+theorem epi_modulePushforward_map_iff_of_isAffineHom (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (φ : M ⟶ N) :
     Epi ((modulePushforward B S hS f).map φ) ↔ Epi φ :=
   ⟨fun _ => epi_of_epi_modulePushforward_map f hf hN φ,
     fun _ => epi_modulePushforward_map_of_isAffineHom f hf hM hN φ⟩
 
 /-- The direct image along an affine morphism detects isomorphisms of quasi-coherent
 modules. -/
-theorem isIso_modulePushforward_map_iff_of_isAffineHom (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (φ : M ⟶ N) :
+theorem isIso_modulePushforward_map_iff_of_isAffineHom (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (φ : M ⟶ N) :
     IsIso ((modulePushforward B S hS f).map φ) ↔ IsIso φ := by
   rw [isIso_iff_mono_and_epi_modules B S hS, isIso_iff_mono_and_epi_modules B S hS,
     mono_modulePushforward_map_iff_of_isAffineHom f hf hM hN,
@@ -288,7 +290,7 @@ theorem isIso_modulePushforward_map_iff_of_isAffineHom (hM : M.IsQuasicoherentOn
 
 /-- The direct image along an affine morphism detects vanishing of maps of quasi-coherent
 modules. -/
-theorem modulePushforward_map_eq_zero_iff_of_isAffineHom (hM : M.IsQuasicoherentOnSite)
+theorem modulePushforward_map_eq_zero_iff_of_isAffineHom (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (φ : M ⟶ N) :
     (modulePushforward B S hS f).map φ = 0 ↔ φ = 0 := by
   refine ⟨eq_zero_of_modulePushforward_map_eq_zero f hf
@@ -311,7 +313,7 @@ Stacks 07U8, at a morphism).  For a cartesian square whose right morphism `f` is
 `f'_*(g')^*u` as arrows. -/
 theorem nonempty_arrowIso_modulePullback_map_modulePushforward_map (sq : IsPullback g' f' f g)
     (hf : IsAffineHom B S hS f.hom) {F G : Modules.{u, u} B S hS X.obj X.property} (u : F ⟶ G)
-    (hF : F.IsQuasicoherentOnSite) (hG : G.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
     Nonempty (Arrow.mk ((modulePullback B S hS g).map ((modulePushforward B S hS f).map u)) ≅
       Arrow.mk ((modulePushforward B S hS f').map ((modulePullback B S hS g').map u))) :=
   ⟨Arrow.isoMk (@asIso _ _ _ _ _ (isIso_moduleBaseChangeMap_app_of_isAffineHom sq hf F hF))
@@ -323,3 +325,4 @@ end BaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

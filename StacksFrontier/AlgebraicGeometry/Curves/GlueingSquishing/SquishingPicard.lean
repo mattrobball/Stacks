@@ -123,7 +123,7 @@ theorem surjective_schemePullbackClassHom {k : Type u} [Field k] [IsAlgClosed k]
     ((Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _
       (structureIsSheaf X'.toSheafedSpace) _).mp
       (Stacks.Picard.picardRepresentative X'.toSheafedSpace y).property)
-  let M₀ : SheafOfModules.{u} (structureSheaf X.toSheafedSpace.presheaf
+  let M₀ : SheafOfModules.{u} (SheafOfModules.TensorSheafification.structureSheaf X.toSheafedSpace.presheaf
     (structureIsSheaf X.toSheafedSpace)) := M
   have hM' : Stacks.SheafOfModules.IsInvertible X.toSheafedSpace.presheaf
       (structureIsSheaf X.toSheafedSpace) M₀ :=
@@ -139,7 +139,7 @@ theorem surjective_schemePullbackClassHom {k : Type u} [Field k] [IsAlgClosed k]
 
 /-- **A dual-number-valued point of a reduced algebra integral over a field is constant.** -/
 private theorem snd_eq_zero_of_isIntegralElem {k A : Type u} [Field k] [CommRing A]
-    [IsReduced A] (σ : k →+* A) (ρ : A →+* DualNumber k)
+    [_root_.IsReduced A] (σ : k →+* A) (ρ : A →+* DualNumber k)
     (hσρ : ∀ c, ρ (σ c) = algebraMap k (DualNumber k) c) {a : A}
     (ha : σ.IsIntegralElem a) : (ρ a).snd = 0 := by
   let alg : Algebra k A := σ.toAlgebra
@@ -147,7 +147,7 @@ private theorem snd_eq_zero_of_isIntegralElem {k A : Type u} [Field k] [CommRing
   let φ : A →ₐ[k] DualNumber k :=
     { ρ with commutes' := fun c => (congrArg ρ (halg c)).trans (hσρ c) }
   have hφ : ∀ x : A, φ x = ρ x := fun _ => rfl
-  have hint : IsIntegral k a := by
+  have hint : _root_.IsIntegral k a := by
     change (algebraMap k A).IsIntegralElem a
     rwa [RingHom.algebraMap_toAlgebra]
   have hq : Squarefree (minpoly k a) :=
@@ -184,7 +184,7 @@ private def globalSectionsToDualNumber {k : Type u} [Field k] {X' : Scheme.{u}}
 dual numbers. -/
 private theorem comp_globalSectionsToDualNumber {k : Type u} [Field k] {X' : Scheme.{u}}
     [X'.Over (Spec (.of k))] (θ : Spec (.of (DualNumber k)) ⟶ X')
-    (hθ : θ ≫ (X' ↘ Spec (.of k)) = dualNumberToBase k) (c : k) :
+    (hθ : θ ≫ (X' ↘ Spec (.of k)) = AlgebraicGeometry.dualNumberToBase k) (c : k) :
     globalSectionsToDualNumber θ
         (((Scheme.ΓSpecIso (.of k)).inv ≫ (X' ↘ Spec (.of k)).appTop).hom c) =
       algebraMap k (DualNumber k) c := by
@@ -242,7 +242,7 @@ theorem epsilonCoefficientAt_eq_zero_of_isProper_of_isReduced
     {X' X : Scheme.{u}} [X'.Over (Spec (.of k))] [X.Over (Spec (.of k))]
     (f : X' ⟶ X) (θ : Spec (.of (DualNumber k)) ⟶ X')
     (h : AlgebraicGeometry.IsSquishingTangentVector f θ)
-    [IsProper (X' ↘ Spec (.of k))] [IsReduced X'] (s : Γ(X', ⊤)) :
+    [IsProper (X' ↘ Spec (.of k))] [AlgebraicGeometry.IsReduced X'] (s : Γ(X', ⊤)) :
     AlgebraicGeometry.epsilonCoefficientAt θ ⊤ trivial s = 0 := by
   obtain ⟨-, -, -, -, -, -, hθ, -⟩ := h
   have hint := Stacks.AlgebraicGeometry.ProperGeomConnected.isIntegral_toSpecΓ_algebraMap
@@ -260,7 +260,7 @@ theorem epsilonCoefficientAt_unit_eq_zero_of_isProper_of_isReduced
     {X' X : Scheme.{u}} [X'.Over (Spec (.of k))] [X.Over (Spec (.of k))]
     (f : X' ⟶ X) (θ : Spec (.of (DualNumber k)) ⟶ X')
     (h : AlgebraicGeometry.IsSquishingTangentVector f θ)
-    [IsProper (X' ↘ Spec (.of k))] [IsReduced X'] (s : Γ(X', ⊤)ˣ) :
+    [IsProper (X' ↘ Spec (.of k))] [AlgebraicGeometry.IsReduced X'] (s : Γ(X', ⊤)ˣ) :
     AlgebraicGeometry.epsilonCoefficientAt θ ⊤ trivial (s : Γ(X', ⊤)) = 0 :=
   epsilonCoefficientAt_eq_zero_of_isProper_of_isReduced f θ h _
 

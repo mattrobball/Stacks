@@ -42,43 +42,45 @@ zero.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Filter
-open scoped Topology
+open scoped _root_.Topology
 
 /-- Through any point of the source of a locally quasi-finite morphism locally of finite type
 there is a single finite open chart over an étale neighbourhood of its image which meets the
 distinguished fibre in one point above the given point, with purely inseparable residue-field
 extension. -/
 private theorem exists_finite_open_chart_at_point
-    {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] (x : X) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] (x : X) :
     ∃ (N : EtaleNeighborhood Y (f x))
       (D : (pullback f N.toBase).Opens) (a : D),
       let π := D.ι ≫ pullback.snd f N.toBase
       let h := D.ι ≫ pullback.fst f N.toBase
-      IsFinite π ∧ π ⁻¹' {N.point} = {a} ∧ h a = x ∧
+      AlgebraicGeometry.IsFinite π ∧ π ⁻¹' {N.point} = {a} ∧ h a = x ∧
         ∃ ha : π a = N.point,
           ((N.scheme.residueFieldCongr ha).inv ≫
             π.residueFieldMap a).hom.IsPurelyInseparable := by
   obtain ⟨N, m, D, a, hspec, hcover⟩ := exists_finite_opens_chart_at_point f x
   obtain ⟨z, hzX, hzN⟩ :=
-    Scheme.Pullback.exists_preimage_pullback x N.point N.map_point.symm
+    AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x N.point N.map_point.symm
   obtain ⟨j, hj⟩ := hcover z hzN hzX
   exact ⟨N, D j, a j, hspec j⟩
 
 private theorem eventually_eq_of_etale_neighborhood
-    {V : Scheme.{u}} (F : V → ℤ) (v : V)
-    (h : ∃ (T : Scheme.{u}) (q : T ⟶ V) (t : T),
-      Etale q ∧ q t = v ∧ IsLocallyConstant (F ∘ q)) :
+    {V : AlgebraicGeometry.Scheme.{u}} (F : V → ℤ) (v : V)
+    (h : ∃ (T : AlgebraicGeometry.Scheme.{u}) (q : T ⟶ V) (t : T),
+      AlgebraicGeometry.Etale q ∧ q t = v ∧ IsLocallyConstant (F ∘ q)) :
     ∀ᶠ v' in 𝓝 v, F v' = F v := by
   obtain ⟨T, q, t, hq, hqt, hF⟩ := h
-  have : Etale q := hq
+  have : AlgebraicGeometry.Etale q := hq
   obtain ⟨N, hN, htN, hconst⟩ :=
     exists_open_neighborhood_eq_of_isLocallyConstant_comp_of_isOpenMap
       q q.isOpenMap F hF t
@@ -95,8 +97,8 @@ private theorem eventually_eq_finset_sum
 /-- The points of a finite `A` over `S` mapping outside the range of an open immersion `j` have
 closed image in `S`, which misses `s` when the only point over `s` maps into the range of `j`. -/
 private theorem exists_isClosed_image_not_mem_range
-    {A B C S : Scheme.{u}} (f : A ⟶ S) (k : C ⟶ S) (i : A ⟶ C) (j : B ⟶ C)
-    [IsFinite f] [IsOpenImmersion j] (hi : i ≫ k = f)
+    {A B C S : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ S) (k : C ⟶ S) (i : A ⟶ C) (j : B ⟶ C)
+    [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.IsOpenImmersion j] (hi : i ≫ k = f)
     (s : S) (a : A) (hja : i a ∈ Set.range j) (hfa_unique : ∀ a', f a' = s → a' = a) :
     ∃ T : Set S, IsClosed T ∧ s ∉ T ∧ ∀ c, c ∈ Set.range i → c ∉ Set.range j → k c ∈ T := by
   refine ⟨f '' (i ⁻¹' (Set.range j)ᶜ),
@@ -105,12 +107,12 @@ private theorem exists_isClosed_image_not_mem_range
     rw [hfa_unique a' hfa'] at ha'
     exact ha' hja
   · rintro c ⟨a', rfl⟩ h
-    exact ⟨a', h, by rw [← hi, Scheme.Hom.comp_apply]⟩
+    exact ⟨a', h, by rw [← hi, AlgebraicGeometry.Scheme.Hom.comp_apply]⟩
 
 private theorem open_immersion_ranges_agree_after_finite_shrinking
-    {A B C S : Scheme.{u}} (f : A ⟶ S) (g : B ⟶ S) (k : C ⟶ S)
-    (i : A ⟶ C) (j : B ⟶ C) [IsFinite f] [IsFinite g]
-    [IsOpenImmersion i] [IsOpenImmersion j]
+    {A B C S : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ S) (g : B ⟶ S) (k : C ⟶ S)
+    (i : A ⟶ C) (j : B ⟶ C) [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.IsFinite g]
+    [AlgebraicGeometry.IsOpenImmersion i] [AlgebraicGeometry.IsOpenImmersion j]
     (hi : i ≫ k = f) (hj : j ≫ k = g)
     (s : S) (a : A) (b : B) (hab : i a = j b)
     (hfa_unique : ∀ a', f a' = s → a' = a)
@@ -128,27 +130,27 @@ private theorem open_immersion_ranges_agree_after_finite_shrinking
 /-- The range of the restriction of an open immersion `i` over `k ⁻¹ᵁ W` is the preimage of the
 range of `i`. -/
 private theorem range_resLE_eq_preimage_range
-    {A C S : Scheme.{u}} (f : A ⟶ S) (k : C ⟶ S) (i : A ⟶ C) [IsOpenImmersion i]
+    {A C S : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ S) (k : C ⟶ S) (i : A ⟶ C) [AlgebraicGeometry.IsOpenImmersion i]
     (hi : i ≫ k = f) (W : S.Opens) (hle : f ⁻¹ᵁ W ≤ i ⁻¹ᵁ (k ⁻¹ᵁ W)) :
     Set.range (i.resLE (k ⁻¹ᵁ W) (f ⁻¹ᵁ W) hle) = (k ⁻¹ᵁ W).ι ⁻¹' Set.range i := by
   have hmap (x : (f ⁻¹ᵁ W).toScheme) :
       (k ⁻¹ᵁ W).ι (i.resLE (k ⁻¹ᵁ W) (f ⁻¹ᵁ W) hle x) = i ((f ⁻¹ᵁ W).ι x) := by
-    simpa only [Scheme.Hom.comp_apply] using
-      congrArg (fun m : (f ⁻¹ᵁ W).toScheme ⟶ C ↦ m x) (Scheme.Hom.resLE_comp_ι i hle)
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using
+      congrArg (fun m : (f ⁻¹ᵁ W).toScheme ⟶ C ↦ m x) (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι i hle)
   ext c
   constructor
   · rintro ⟨x, rfl⟩
     exact ⟨_, (hmap x).symm⟩
   · rintro ⟨x, hx⟩
     have hxW : f x ∈ W := by
-      rw [← hi, Scheme.Hom.comp_apply, hx]
+      rw [← hi, AlgebraicGeometry.Scheme.Hom.comp_apply, hx]
       exact c.property
     exact ⟨⟨x, hxW⟩, Subtype.ext ((hmap _).trans hx)⟩
 
 private theorem exists_iso_of_finite_open_immersions_agree_near_fiber
-    {A B C S : Scheme.{u}} (f : A ⟶ S) (g : B ⟶ S) (k : C ⟶ S)
-    (i : A ⟶ C) (j : B ⟶ C) [IsFinite f] [IsFinite g]
-    [IsOpenImmersion i] [IsOpenImmersion j]
+    {A B C S : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ S) (g : B ⟶ S) (k : C ⟶ S)
+    (i : A ⟶ C) (j : B ⟶ C) [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.IsFinite g]
+    [AlgebraicGeometry.IsOpenImmersion i] [AlgebraicGeometry.IsOpenImmersion j]
     (hi : i ≫ k = f) (hj : j ≫ k = g)
     (s : S) (a : A) (b : B) (hab : i a = j b)
     (hfa_unique : ∀ a', f a' = s → a' = a)
@@ -165,30 +167,30 @@ private theorem exists_iso_of_finite_open_immersions_agree_near_fiber
   let A₀ := f ⁻¹ᵁ W
   let B₀ := g ⁻¹ᵁ W
   let C₀ := k ⁻¹ᵁ W
-  have hle {P : Scheme.{u}} (m : P ⟶ S) (n : P ⟶ C) (h : n ≫ k = m) :
+  have hle {P : AlgebraicGeometry.Scheme.{u}} (m : P ⟶ S) (n : P ⟶ C) (h : n ≫ k = m) :
       m ⁻¹ᵁ W ≤ n ⁻¹ᵁ C₀ := by
-    rw [← Scheme.Hom.comp_preimage, h]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, h]
   let i₀ : A₀.toScheme ⟶ C₀.toScheme := i.resLE C₀ A₀ (hle f i hi)
   let j₀ : B₀.toScheme ⟶ C₀.toScheme := j.resLE C₀ B₀ (hle g j hj)
-  have hi₀' : i₀ ≫ C₀.ι = A₀.ι ≫ i := Scheme.Hom.resLE_comp_ι i _
-  have hj₀' : j₀ ≫ C₀.ι = B₀.ι ≫ j := Scheme.Hom.resLE_comp_ι j _
+  have hi₀' : i₀ ≫ C₀.ι = A₀.ι ≫ i := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι i _
+  have hj₀' : j₀ ≫ C₀.ι = B₀.ι ≫ j := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι j _
   have hrange₀ : Set.range i₀ = Set.range j₀ := by
     rw [range_resLE_eq_preimage_range f k i hi W, range_resLE_eq_preimage_range g k j hj W]
     ext c
     exact hrange (C₀.ι c) c.property
-  have : IsOpenImmersion i₀ := by
-    dsimp [i₀, Scheme.Hom.resLE]
+  have : AlgebraicGeometry.IsOpenImmersion i₀ := by
+    dsimp [i₀, AlgebraicGeometry.Scheme.Hom.resLE]
     infer_instance
-  have : IsOpenImmersion j₀ := by
-    dsimp [j₀, Scheme.Hom.resLE]
+  have : AlgebraicGeometry.IsOpenImmersion j₀ := by
+    dsimp [j₀, AlgebraicGeometry.Scheme.Hom.resLE]
     infer_instance
-  let e := IsOpenImmersion.isoOfRangeEq i₀ j₀ hrange₀
-  have hfac : e.hom ≫ j₀ = i₀ := IsOpenImmersion.isoOfRangeEq_hom_fac ..
+  let e := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq i₀ j₀ hrange₀
+  have hfac : e.hom ≫ j₀ = i₀ := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac ..
   have hmiddle : e.hom ≫ B₀.ι ≫ g = A₀.ι ≫ f := by
     rw [← hj, ← hi, ← reassoc_of% hj₀', ← reassoc_of% hi₀', reassoc_of% hfac]
   refine ⟨W, hsW, e, ?_, ?_⟩
   · apply (cancel_mono W.ι).1
-    rwa [Category.assoc, Scheme.Hom.resLE_comp_ι, Scheme.Hom.resLE_comp_ι]
+    rwa [Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
   · calc
       e.hom ≫ B₀.ι ≫ j = e.hom ≫ j₀ ≫ C₀.ι := by
         rw [hj₀']
@@ -196,8 +198,8 @@ private theorem exists_iso_of_finite_open_immersions_agree_near_fiber
       _ = A₀.ι ≫ i := hi₀'
 
 private theorem separableDegreeWeightedFiberSum_eq_of_iso
-    {A B S : Scheme.{u}} (e : A ≅ B) (fA : A ⟶ S) (fB : B ⟶ S)
-    (comm : e.hom ≫ fB = fA) [LocallyQuasiFinite fB]
+    {A B S : AlgebraicGeometry.Scheme.{u}} (e : A ≅ B) (fA : A ⟶ S) (fB : B ⟶ S)
+    (comm : e.hom ≫ fB = fA) [AlgebraicGeometry.LocallyQuasiFinite fB]
     (hfinite : ∀ s, (fB ⁻¹' {s}).Finite) (wA : A → ℤ) (wB : B → ℤ)
     (hw : wA = wB ∘ e.hom) :
     separableDegreeWeightedFiberSum fA wA =
@@ -209,9 +211,9 @@ private theorem separableDegreeWeightedFiberSum_eq_of_iso
   simpa [Function.comp_def, hw] using hbc.symm
 
 private theorem locallyConstant_weightedFiberSum_after_baseChange
-    {U V U' V' : Scheme.{u}} (π : U ⟶ V) (q : V' ⟶ V) (π' : U' ⟶ V')
+    {U V U' V' : AlgebraicGeometry.Scheme.{u}} (π : U ⟶ V) (q : V' ⟶ V) (π' : U' ⟶ V')
     (h : U' ⟶ U) (sq : IsPullback h π' π q) (w : U → ℤ)
-    [LocallyQuasiFinite π] (hfinite : ∀ v, (π ⁻¹' {v}).Finite)
+    [AlgebraicGeometry.LocallyQuasiFinite π] (hfinite : ∀ v, (π ⁻¹' {v}).Finite)
     (hLC : IsLocallyConstant
       (separableDegreeWeightedFiberSum π w)) :
     IsLocallyConstant
@@ -221,7 +223,7 @@ private theorem locallyConstant_weightedFiberSum_after_baseChange
   exact hLC.comp_continuous q.continuous
 
 private theorem locallyConstant_weightedFiberSum_of_iso_on_open
-    {A B S : Scheme.{u}} (f : A ⟶ S) (g : B ⟶ S) [IsFinite f] [IsFinite g]
+    {A B S : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ S) (g : B ⟶ S) [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.IsFinite g]
     (W : S.Opens)
     (e : (f ⁻¹ᵁ W).toScheme ≅ (g ⁻¹ᵁ W).toScheme)
     (he : e.hom ≫ g.resLE W (g ⁻¹ᵁ W) le_rfl = f.resLE W (f ⁻¹ᵁ W) le_rfl)
@@ -232,10 +234,10 @@ private theorem locallyConstant_weightedFiberSum_of_iso_on_open
       (separableDegreeWeightedFiberSum
         (f.resLE W (f ⁻¹ᵁ W) le_rfl) (wA ∘ (f ⁻¹ᵁ W).ι)) := by
   classical
-  simp only [Scheme.Hom.resLE_eq_morphismRestrict] at he ⊢
+  simp only [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] at he ⊢
   have hLCg := locallyConstant_weightedFiberSum_after_baseChange
     g W.ι (g ∣_ W) (g ⁻¹ᵁ W).ι
-    (isPullback_morphismRestrict g W).flip wB g.finite_preimage_singleton hLC
+    (AlgebraicGeometry.isPullback_morphismRestrict g W).flip wB g.finite_preimage_singleton hLC
   have hEq := separableDegreeWeightedFiberSum_eq_of_iso e
     (f ∣_ W) (g ∣_ W) he
     (fun t => (g ∣_ W).finite_preimage_singleton t)
@@ -243,9 +245,9 @@ private theorem locallyConstant_weightedFiberSum_of_iso_on_open
   exact hEq.symm ▸ hLCg
 
 private theorem locallyConstant_weightedFiberSum_near_matching_finite_opens
-    {A B C S : Scheme.{u}} (fA : A ⟶ S) (fB : B ⟶ S) (k : C ⟶ S)
-    (i : A ⟶ C) (j : B ⟶ C) [IsFinite fA] [IsFinite fB]
-    [IsOpenImmersion i] [IsOpenImmersion j]
+    {A B C S : AlgebraicGeometry.Scheme.{u}} (fA : A ⟶ S) (fB : B ⟶ S) (k : C ⟶ S)
+    (i : A ⟶ C) (j : B ⟶ C) [AlgebraicGeometry.IsFinite fA] [AlgebraicGeometry.IsFinite fB]
+    [AlgebraicGeometry.IsOpenImmersion i] [AlgebraicGeometry.IsOpenImmersion j]
     (hi : i ≫ k = fA) (hj : j ≫ k = fB)
     (s : S) (a : A) (b : B) (hab : i a = j b)
     (hfa_unique : ∀ a', fA a' = s → a' = a)
@@ -268,12 +270,12 @@ private theorem locallyConstant_weightedFiberSum_near_matching_finite_opens
   have hfinite : ∀ t, (fA ⁻¹' {t}).Finite := fun t ↦ fA.finite_preimage_singleton t
   have hbase := separableDegreeWeightedFiberSum_comp_of_isPullback
     fA (fA ⁻¹ᵁ W).ι (fA ∣_ W) W.ι
-    (isPullback_morphismRestrict fA W).flip hfinite (w ∘ i)
-  rw [Scheme.Hom.resLE_eq_morphismRestrict] at hLCres
+    (AlgebraicGeometry.isPullback_morphismRestrict fA W).flip hfinite (w ∘ i)
+  rw [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] at hLCres
   refine ⟨W, hsW, ?_⟩
   rwa [hbase]
 private noncomputable def compatibilityBaseMap
-    {X Y A B N V : Scheme.{u}} (f : X ⟶ Y)
+    {X Y A B N V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (gN : N ⟶ Y) (gV : V ⟶ Y)
     (hA : A ⟶ X) (πA : A ⟶ N) (commA : hA ≫ f = πA ≫ gN)
     (hB : B ⟶ X) (πB : B ⟶ V) (commB : hB ≫ f = πB ≫ gV) :
@@ -282,7 +284,7 @@ private noncomputable def compatibilityBaseMap
     simp only [Category.assoc, ← commA, ← commB, pullback.condition_assoc])
 
 private theorem compatibilityBaseMap_fst
-    {X Y A B N V : Scheme.{u}} (f : X ⟶ Y)
+    {X Y A B N V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (gN : N ⟶ Y) (gV : V ⟶ Y)
     (hA : A ⟶ X) (πA : A ⟶ N) (commA : hA ≫ f = πA ≫ gN)
     (hB : B ⟶ X) (πB : B ⟶ V) (commB : hB ≫ f = πB ≫ gV) :
@@ -292,7 +294,7 @@ private theorem compatibilityBaseMap_fst
   exact pullback.lift_fst _ _ _
 
 private theorem compatibilityBaseMap_snd
-    {X Y A B N V : Scheme.{u}} (f : X ⟶ Y)
+    {X Y A B N V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (gN : N ⟶ Y) (gV : V ⟶ Y)
     (hA : A ⟶ X) (πA : A ⟶ N) (commA : hA ≫ f = πA ≫ gN)
     (hB : B ⟶ X) (πB : B ⟶ V) (commB : hB ≫ f = πB ≫ gV) :
@@ -302,7 +304,7 @@ private theorem compatibilityBaseMap_snd
   exact pullback.lift_snd _ _ _
 
 private noncomputable def compatibleLeftChartMap
-    {X Y A B N V : Scheme.{u}} (f : X ⟶ Y)
+    {X Y A B N V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (gN : N ⟶ Y) (gV : V ⟶ Y)
     (hA : A ⟶ X) (πA : A ⟶ N) (commA : hA ≫ f = πA ≫ gN)
     (hB : B ⟶ X) (πB : B ⟶ V) (commB : hB ≫ f = πB ≫ gV) :
@@ -312,7 +314,7 @@ private noncomputable def compatibleLeftChartMap
     (compatibilityBaseMap_fst f gN gV hA πA commA hB πB commB).symm
 
 private noncomputable def compatibleRightChartMap
-    {X Y A B N V : Scheme.{u}} (f : X ⟶ Y)
+    {X Y A B N V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (gN : N ⟶ Y) (gV : V ⟶ Y)
     (hA : A ⟶ X) (πA : A ⟶ N) (commA : hA ≫ f = πA ≫ gN)
     (hB : B ⟶ X) (πB : B ⟶ V) (commB : hB ≫ f = πB ≫ gV) :
@@ -322,7 +324,7 @@ private noncomputable def compatibleRightChartMap
     (compatibilityBaseMap_snd f gN gV hA πA commA hB πB commB).symm
 
 private theorem compatibleChartMaps_commute
-    {X Y A B N V : Scheme.{u}} (f : X ⟶ Y)
+    {X Y A B N V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (gN : N ⟶ Y) (gV : V ⟶ Y)
     (hA : A ⟶ X) (πA : A ⟶ N) (commA : hA ≫ f = πA ≫ gN)
     (hB : B ⟶ X) (πB : B ⟶ V) (commB : hB ≫ f = πB ≫ gV) :
@@ -345,7 +347,7 @@ private theorem compatibleChartMaps_commute
       pullback.lift_snd]
 
 private noncomputable def baseChangedChartMapToCommon
-    {X Y U N V S : Scheme.{u}} (f : X ⟶ Y)
+    {X Y U N V S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (gN : N ⟶ Y) (gV : V ⟶ Y)
     (qN : S ⟶ N) (qV : S ⟶ V) (eqBase : qN ≫ gN = qV ≫ gV)
     (h : U ⟶ X) (π : U ⟶ N) (comm : h ≫ f = π ≫ gN) :
@@ -353,18 +355,18 @@ private noncomputable def baseChangedChartMapToCommon
   baseChangedChartMap f gN qN h π comm ≫ (pullback.congrHom rfl eqBase).hom
 
 private theorem baseChangedChartMapToCommon_isOpenImmersion
-    {X Y U N V S : Scheme.{u}} (f : X ⟶ Y)
+    {X Y U N V S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (gN : N ⟶ Y) (gV : V ⟶ Y)
     (qN : S ⟶ N) (qV : S ⟶ V) (eqBase : qN ≫ gN = qV ≫ gV)
     (h : U ⟶ X) (π : U ⟶ N) (comm : h ≫ f = π ≫ gN)
-    [IsOpenImmersion (pullback.lift h π comm)] :
-    IsOpenImmersion (baseChangedChartMapToCommon f gN gV qN qV eqBase h π comm) := by
+    [AlgebraicGeometry.IsOpenImmersion (pullback.lift h π comm)] :
+    AlgebraicGeometry.IsOpenImmersion (baseChangedChartMapToCommon f gN gV qN qV eqBase h π comm) := by
   unfold baseChangedChartMapToCommon
   have := baseChangedChartMap_isOpenImmersion f gN qN h π comm
   infer_instance
 
 private theorem baseChangedChartMapToCommon_fst
-    {X Y U N V S : Scheme.{u}} (f : X ⟶ Y)
+    {X Y U N V S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (gN : N ⟶ Y) (gV : V ⟶ Y)
     (qN : S ⟶ N) (qV : S ⟶ V) (eqBase : qN ≫ gN = qV ≫ gV)
     (h : U ⟶ X) (π : U ⟶ N) (comm : h ≫ f = π ≫ gN) :
@@ -375,7 +377,7 @@ private theorem baseChangedChartMapToCommon_fst
     pullback.lift_fst, Category.comp_id, baseChangedChartMap_fst]
 
 private theorem baseChangedChartMapToCommon_snd
-    {X Y U N V S : Scheme.{u}} (f : X ⟶ Y)
+    {X Y U N V S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (gN : N ⟶ Y) (gV : V ⟶ Y)
     (qN : S ⟶ N) (qV : S ⟶ V) (eqBase : qN ≫ gN = qV ≫ gV)
     (h : U ⟶ X) (π : U ⟶ N) (comm : h ≫ f = π ≫ gN) :
@@ -385,20 +387,20 @@ private theorem baseChangedChartMapToCommon_snd
   simp only [Category.assoc, pullback.congrHom_hom, pullback.map,
     pullback.lift_snd, Category.comp_id, baseChangedChartMap_snd]
 private theorem locallyConstant_weightedFiberSum_after_singleton_chart_baseChange
-    {X Y A B N V : Scheme.{u}} (f : X ⟶ Y) (gN : N ⟶ Y) (gV : V ⟶ Y)
+    {X Y A B N V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (gN : N ⟶ Y) (gV : V ⟶ Y)
     (hA : A ⟶ X) (πA : A ⟶ N) (commA : hA ≫ f = πA ≫ gN)
     (hB : B ⟶ X) (πB : B ⟶ V) (commB : hB ≫ f = πB ≫ gV)
-    [Etale gN] [IsFinite πA] [IsFinite πB]
-    [IsOpenImmersion (pullback.lift hA πA commA)]
-    [IsOpenImmersion (pullback.lift hB πB commB)]
+    [AlgebraicGeometry.Etale gN] [AlgebraicGeometry.IsFinite πA] [AlgebraicGeometry.IsFinite πB]
+    [AlgebraicGeometry.IsOpenImmersion (pullback.lift hA πA commA)]
+    [AlgebraicGeometry.IsOpenImmersion (pullback.lift hB πB commB)]
     (w : X → ℤ) (hw : IsWeighting f w)
     (a : A) (b : B) (hab : hA a = hB b)
     (n : N) (hn : πA a = n) (v : V) (hv : πB b = v)
     (hfibA : πA ⁻¹' {n} = {a}) (hfibB : πB ⁻¹' {v} = {b})
     (hpureA : (((N.residueFieldCongr hn).inv ≫ πA.residueFieldMap a).hom).IsPurelyInseparable)
     (hpureB : (((V.residueFieldCongr hv).inv ≫ πB.residueFieldMap b).hom).IsPurelyInseparable) :
-    ∃ (T : Scheme.{u}) (q : T ⟶ V) (t : T),
-      Etale q ∧ q t = v ∧
+    ∃ (T : AlgebraicGeometry.Scheme.{u}) (q : T ⟶ V) (t : T),
+      AlgebraicGeometry.Etale q ∧ q t = v ∧
       IsLocallyConstant (separableDegreeWeightedFiberSum πB (w ∘ hB) ∘ q) := by
   let S := pullback gN gV
   let qN : S ⟶ N := pullback.fst gN gV
@@ -411,16 +413,16 @@ private theorem locallyConstant_weightedFiberSum_after_singleton_chart_baseChang
   let fB : B' ⟶ S := pullback.snd πB qV
   let iA : A' ⟶ C := baseChangedChartMapToCommon f gN gV qN qV heq hA πA commA
   let iB : B' ⟶ C := baseChangedChartMap f gV qV hB πB commB
-  have : IsFinite fA := by dsimp [fA]; infer_instance
-  have : IsFinite fB := by dsimp [fB]; infer_instance
-  have : IsOpenImmersion iA :=
+  have : AlgebraicGeometry.IsFinite fA := by dsimp [fA]; infer_instance
+  have : AlgebraicGeometry.IsFinite fB := by dsimp [fB]; infer_instance
+  have : AlgebraicGeometry.IsOpenImmersion iA :=
     baseChangedChartMapToCommon_isOpenImmersion f gN gV qN qV heq hA πA commA
-  have : IsOpenImmersion iB := baseChangedChartMap_isOpenImmersion f gV qV hB πB commB
+  have : AlgebraicGeometry.IsOpenImmersion iB := baseChangedChartMap_isOpenImmersion f gV qV hB πB commB
   have hiA : iA ≫ pullback.snd f (qV ≫ gV) = fA :=
     baseChangedChartMapToCommon_snd f gN gV qN qV heq hA πA commA
   have hiB : iB ≫ pullback.snd f (qV ≫ gV) = fB :=
     baseChangedChartMap_snd f gV qV hB πB commB
-  obtain ⟨r, hra, hrb⟩ := Scheme.Pullback.exists_preimage_pullback a b hab
+  obtain ⟨r, hra, hrb⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback a b hab
   let m : pullback hA hB ⟶ S :=
     compatibilityBaseMap f gN gV hA πA commA hB πB commB
   let s : S := m r
@@ -431,11 +433,11 @@ private theorem locallyConstant_weightedFiberSum_after_singleton_chart_baseChang
   let a' : A' := l r
   let b' : B' := rmap r
   have hqN : qN s = n := by
-    simpa only [Scheme.Hom.comp_apply, hra, hn] using
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply, hra, hn] using
       congrArg (fun t : pullback hA hB ⟶ N ↦ t r)
         (compatibilityBaseMap_fst f gN gV hA πA commA hB πB commB)
   have hqV : qV s = v := by
-    simpa only [Scheme.Hom.comp_apply, hrb, hv] using
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply, hrb, hv] using
       congrArg (fun t : pullback hA hB ⟶ V ↦ t r)
         (compatibilityBaseMap_snd f gN gV hA πA commA hB πB commB)
   have haS : fA a' = s := congrArg (fun t : pullback hA hB ⟶ S ↦ t r)
@@ -454,7 +456,7 @@ private theorem locallyConstant_weightedFiberSum_after_singleton_chart_baseChang
     have hm := compatibleChartMaps_commute f gN gV hA πA commA hB πB commB
     have hm' := congrArg (fun t : pullback hA hB ⟶ C ↦ t r) hm
     dsimp only [iA, iB, a', b', baseChangedChartMapToCommon]
-    simpa only [Scheme.Hom.comp_apply] using hm'.symm
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using hm'.symm
   let wC : C → ℤ := w ∘ pullback.fst f (qV ≫ gV)
   have hwtA : wC ∘ iA = (w ∘ hA) ∘ pullback.fst πA qN := funext fun z ↦ congrArg w
     (congrArg (fun t : A' ⟶ X ↦ t z)
@@ -477,21 +479,21 @@ private theorem locallyConstant_weightedFiberSum_after_singleton_chart_baseChang
   rw [← hwtB] at hBC
   let q : W.toScheme ⟶ V := W.ι ≫ qV
   let t : W.toScheme := ⟨s, hsW⟩
-  have : Etale qV := inferInstance
-  have : Etale q := by dsimp [q]; infer_instance
+  have : AlgebraicGeometry.Etale qV := inferInstance
+  have : AlgebraicGeometry.Etale q := by dsimp [q]; infer_instance
   refine ⟨W.toScheme, q, t, inferInstance, hqV, ?_⟩
   change IsLocallyConstant ((separableDegreeWeightedFiberSum πB (w ∘ hB) ∘ qV) ∘ W.ι)
   rwa [hBC]
 
 private theorem eventually_eq_weightedFiberSum_of_singleton_open_piece
-    {X Y U V E : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f]
+    {X Y U V E : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
     (h : U ⟶ X) (π : U ⟶ V) (g : V ⟶ Y)
     (comm : h ≫ f = π ≫ g)
-    [IsOpenImmersion (pullback.lift h π comm)]
+    [AlgebraicGeometry.IsOpenImmersion (pullback.lift h π comm)]
     (q : E ⟶ V) (D : (pullback π q).Opens) (d : D)
     (v : E) (hv : (D.ι ≫ pullback.snd π q) d = v)
-    [IsFinite (D.ι ≫ pullback.snd π q)]
+    [AlgebraicGeometry.IsFinite (D.ι ≫ pullback.snd π q)]
     (hfiber : ((D.ι ≫ pullback.snd π q) ⁻¹' {v}) = {d})
     (hpure : (((E.residueFieldCongr hv).inv ≫
       (D.ι ≫ pullback.snd π q).residueFieldMap d).hom).IsPurelyInseparable)
@@ -511,7 +513,7 @@ private theorem eventually_eq_weightedFiberSum_of_singleton_open_piece
       D.ι ≫ baseChangedChartMap f g q h π comm :=
     pullback.hom_ext ((pullback.lift_fst _ _ _).trans (by simp [hB, gB, baseChangedChartMap_fst]))
       ((pullback.lift_snd _ _ _).trans (by simp [πB, gB, baseChangedChartMap_snd]))
-  have : IsOpenImmersion (pullback.lift hB πB commB) := by
+  have : AlgebraicGeometry.IsOpenImmersion (pullback.lift hB πB commB) := by
     rw [hLiftB]
     have := baseChangedChartMap_isOpenImmersion f g q h π comm
     infer_instance
@@ -527,10 +529,10 @@ private theorem eventually_eq_weightedFiberSum_of_singleton_open_piece
     apply pullback.hom_ext
     · simp only [pullback.lift_fst, hA]
     · simp only [pullback.lift_snd, πA]
-  have : IsOpenImmersion (pullback.lift hA πA commA) := by
+  have : AlgebraicGeometry.IsOpenImmersion (pullback.lift hA πA commA) := by
     rw [hLiftA]
     infer_instance
-  have : IsFinite πA := hfiniteA
+  have : AlgebraicGeometry.IsFinite πA := hfiniteA
   obtain ⟨ha, hpureA⟩ := hresA
   have hchart := locallyConstant_weightedFiberSum_after_singleton_chart_baseChange
     f N.toBase gB hA πA commA hB πB commB w hw a d hax
@@ -539,14 +541,14 @@ private theorem eventually_eq_weightedFiberSum_of_singleton_open_piece
     (separableDegreeWeightedFiberSum πB (w ∘ hB)) v hchart
   have hweight : w ∘ hB = w ∘ h ∘ pullback.fst π q ∘ D.ι := by
     funext z
-    simp only [Function.comp_apply, hB, Scheme.Hom.comp_apply]
+    simp only [Function.comp_apply, hB, AlgebraicGeometry.Scheme.Hom.comp_apply]
   rwa [← hweight]
 private theorem locallyConstant_weightedFiberSum_of_finite_open_chart
-    {X Y U V : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f]
+    {X Y U V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
     (h : U ⟶ X) (π : U ⟶ V) (g : V ⟶ Y)
     (comm : h ≫ f = π ≫ g)
-    [IsFinite π] [IsOpenImmersion (pullback.lift h π comm)]
+    [AlgebraicGeometry.IsFinite π] [AlgebraicGeometry.IsOpenImmersion (pullback.lift h π comm)]
     (w : X → ℤ) (hw : IsWeighting f w) :
     IsLocallyConstant (separableDegreeWeightedFiberSum π (w ∘ h)) := by
   rw [IsLocallyConstant.iff_eventually_eq]
@@ -575,7 +577,7 @@ private theorem locallyConstant_weightedFiberSum_of_finite_open_chart
     | some z =>
       obtain ⟨i, j⟩ := z
       obtain ⟨hfin, hfiber, _, ⟨hvu, hpure⟩⟩ := hspec i j
-      have : IsFinite ((D (some ⟨i, j⟩)).ι ≫ πP) := hfin
+      have : AlgebraicGeometry.IsFinite ((D (some ⟨i, j⟩)).ι ≫ πP) := hfin
       have hevent := eventually_eq_weightedFiberSum_of_singleton_open_piece
         f h π g comm q (D (some ⟨i, j⟩)) (d i j)
         E.point hvu hfiber hpure w hw
@@ -584,7 +586,7 @@ private theorem locallyConstant_weightedFiberSum_of_finite_open_chart
     fun i j hij ↦ hdisj (Set.mem_univ i) (Set.mem_univ j) hij
   have hcover' : ∀ p : P, ∃ i, p ∈ D i := fun p ↦
     Set.mem_iUnion.mp (show p ∈ ⋃ i, (D i).carrier by rw [hcover]; trivial)
-  have : IsFinite πP := by dsimp [πP]; infer_instance
+  have : AlgebraicGeometry.IsFinite πP := by dsimp [πP]; infer_instance
   have hpartition := separableDegreeWeightedFiberSum_eq_sum_opens
     πP wP D hdisj' hcover' (fun t ↦ πP.finite_preimage_singleton t)
   have hlocalP : ∀ᶠ t in 𝓝 E.point,
@@ -609,17 +611,17 @@ private theorem locallyConstant_weightedFiberSum_of_finite_open_chart
       _ = separableDegreeWeightedFiberSum πP wP E.point := ht
       _ = separableDegreeWeightedFiberSum π (w ∘ h) (q E.point) :=
         (hpoint E.point).symm
-  have : Etale q := inferInstance
+  have : AlgebraicGeometry.Etale q := inferInstance
   have hlocalV := eventually_eq_of_openMap_comp q q.isOpenMap
     (separableDegreeWeightedFiberSum π (w ∘ h)) E.point hlocalComp
   simpa only [q, E.map_point] using hlocalV
 
 /-- A weighting pulls back to a weighting along an arbitrary base change. -/
 @[stacks 0F3B, sga "4 XVII 6.2.4" "base change"]
-theorem IsWeighting.comp_of_isPullback {X Y X' Y' : Scheme.{u}}
+theorem IsWeighting.comp_of_isPullback {X Y X' Y' : AlgebraicGeometry.Scheme.{u}}
     {f : X ⟶ Y} {p : X' ⟶ X} {f' : X' ⟶ Y'} {g : Y' ⟶ Y}
     {w : X → ℤ} (hw : IsWeighting f w)
-    (sq : IsPullback p f' f g) [LocallyOfFiniteType f] [LocallyQuasiFinite f] :
+    (sq : IsPullback p f' f g) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] :
     IsWeighting f' (w ∘ p) := by
   intro U V h π k comm hk hU hπ
   let h₀ : U ⟶ X := h ≫ p
@@ -650,9 +652,10 @@ theorem IsWeighting.comp_of_isPullback {X Y X' Y' : Scheme.{u}}
           rw [pullback.lift_snd]
         _ = pullback.lift h₀ π comm₀ ≫ pullback.snd f (k ≫ g) := by
           rw [pullback.lift_snd]
-  have : IsOpenImmersion (pullback.lift h₀ π comm₀) := by
+  have : AlgebraicGeometry.IsOpenImmersion (pullback.lift h₀ π comm₀) := by
     rw [← hlift]
     infer_instance
-  have : IsFinite π := hπ
+  have : AlgebraicGeometry.IsFinite π := hπ
   exact locallyConstant_weightedFiberSum_of_finite_open_chart f h₀ π g₀ comm₀ w hw
 end AlgebraicGeometry
+end Stacks

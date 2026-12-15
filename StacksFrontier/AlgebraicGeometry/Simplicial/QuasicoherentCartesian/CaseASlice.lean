@@ -24,7 +24,8 @@ pullback of sheaves of modules along the localized ring map.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -256,3 +257,4 @@ theorem isIso_sliceTransitionModules_of_presentation
   (sliceTransitionA C O φ Q).isIso_τ_app_of_presentation P
 
 end CategoryTheory.SimplicialSite.CartesianSlice
+end Stacks

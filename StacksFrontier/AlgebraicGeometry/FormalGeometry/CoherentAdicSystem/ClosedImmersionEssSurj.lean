@@ -51,7 +51,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -131,7 +131,7 @@ public theorem essSurj_completionFunctor_comap_subschemeι_of_essImage
         hff H fun n => ?_)
     exact (idealPowerMultiple_pow_one K (e + 1) _).trans
       (idealPowerMultiple_eq_bot_of_iso K (eHsys.app (op n)) (e + 1) (hpow n))
-  have hHcoh : H.obj.IsCoherent := H.property
+  have hHcoh : (Root.SheafOfModules.IsCoherent H.obj) := H.property
   obtain ⟨S, hScoh, ⟨eS⟩⟩ := exists_isCoherent_pushforward_iso (K ^ (e + 1)).subschemeι H.obj
     ((annihilatedByKer_subschemeι_pow_iff K (e + 1) H.obj).mpr hHann)
   refine ⟨⟨S, hScoh⟩, ⟨?_⟩⟩

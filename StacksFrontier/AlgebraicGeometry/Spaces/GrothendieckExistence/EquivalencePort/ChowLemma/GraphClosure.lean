@@ -33,20 +33,23 @@ transform of that closure is flat over `Z₂`. By Stacks 0879 the scheme-theoret
 * [Stacks Project, Tag 0CP3](https://stacks.math.columbia.edu/tag/0CP3)
 -/
 
+namespace Stacks
 namespace CategoryTheory.Limits.C1573
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 end CategoryTheory.Limits.C1573
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace AlgebraicGeometry _root_.AlgebraicGeometry
 
 universe u
 
 namespace CategoryTheory.Limits
 
-open _root_.CategoryTheory.Limits.C1573 _root_.AlgebraicGeometry.C1573
+open _root_.Stacks.CategoryTheory.Limits.C1573
 /-- **The graph of a fibre product is a base change of the diagonal.** For `φ : V ⟶ X`,
 `u : D ⟶ X` and `f : X ⟶ Y`, the comparison `V ×_X D ⟶ V ×_Y D`, read through any two pullback
 squares, is the base change of the diagonal of `f`. -/
@@ -73,8 +76,8 @@ end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
 
-open _root_.AlgebraicGeometry.C1573 _root_.AlgebraicGeometry.Space.C1573
-  _root_.CategoryTheory.Limits.C1573
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
+  _root_.Stacks.CategoryTheory.Limits.C1573
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- The scheme of a fibre product of the site is the fibre product of the schemes. -/
@@ -84,7 +87,7 @@ theorem C1573.exists_iso_toScheme_pullback {A A' C : BigFppfOver B S hS} (x : A 
     (hT : (BigFppfOver.toScheme B S hS).obj C = T)
     (hx : eqToHom hA.symm ≫ (BigFppfOver.toScheme B S hS).map x ≫ eqToHom hT = gx)
     (hy : eqToHom hA'.symm ≫ (BigFppfOver.toScheme B S hS).map y ≫ eqToHom hT = gy) :
-    ∃ e : (BigFppfOver.toScheme B S hS).obj (pullback x y) ≅ pullback gx gy,
+    ∃ e : (BigFppfOver.toScheme B S hS).obj (Limits.pullback x y) ≅ Limits.pullback gx gy,
       e.inv ≫ (BigFppfOver.toScheme B S hS).map (pullback.fst x y) =
         pullback.fst gx gy ≫ eqToHom hA.symm ∧
       e.inv ≫ (BigFppfOver.toScheme B S hS).map (pullback.snd x y) =
@@ -164,7 +167,7 @@ theorem C1573.isClosedImmersion_toScheme_lift_of_isSeparated (X : AlgebraicSpace
   have hφf0 : ∀ (W : BigFppfOver B S hS) (x y : yoneda.obj W ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS)))),
       x = y := fun W x y => (isTerminal_yoneda_obj_base B S hS).hom_ext _ _
   have tS : IsTerminal (Over.mk (𝟙 (B.obj hS))) := Over.mkIdTerminal
-  have hcVD : B.Contains (pullback pV pD) :=
+  have hcVD : B.Contains (Limits.pullback pV pD) :=
     Scheme.size_pullback_lt _ _ V.left.property D.left.property
   let VD := BigFppfOver.mk B S hS hcVD (pullback.fst pV pD ≫ pV)
   let prV₁ : VD ⟶ V := BigFppfOver.homMk B S hS V.left.property _ (pullback.fst pV pD) rfl
@@ -229,7 +232,7 @@ theorem C1573.exists_flattenedGraphClosure (X : AlgebraicSpaces B S hS)
       (BigFppfOver.toScheme B S hS)).presheaf φ)
     (hφe : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
-    [CompactSpace ↥(pullback (B.inclusion.map V.hom) (B.inclusion.map Z.hom))]
+    [CompactSpace ↥(Limits.pullback (B.inclusion.map V.hom) (B.inclusion.map Z.hom))]
     [LocallyOfFiniteType (B.inclusion.map V.hom)] :
     ∃ (K : ((BigFppfOver.toScheme B S hS).obj Z).IdealSheafData)
       (_ : FinitePresentation K.subschemeι)
@@ -238,7 +241,7 @@ theorem C1573.exists_flattenedGraphClosure (X : AlgebraicSpaces B S hS)
       (eZ₂ : (BigFppfOver.toScheme B S hS).obj Z₂ ≅ AlgebraicGeometry.blowUp K)
       (o : T₀ ⟶ Z₂) (τ : yoneda.obj T₀ ⟶ X.obj) (σ : D ⟶ T₀) (pT : TV ⟶ T₀) (tV : TV ⟶ V)
       (c : (BigFppfOver.toScheme B S hS).obj TV ⟶
-        pullback (B.inclusion.map V.hom) (B.inclusion.map Z₂.hom)),
+        Limits.pullback (B.inclusion.map V.hom) (B.inclusion.map Z₂.hom)),
       eZ₂.hom ≫ AlgebraicGeometry.blowUpToBase K = (BigFppfOver.toScheme B S hS).map b ∧
       AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map o) ∧
       σ ≫ o ≫ b = j₀ ∧ yoneda.map σ ≫ τ = u ∧
@@ -296,7 +299,7 @@ theorem C1573.exists_flattenedGraphClosure (X : AlgebraicSpaces B S hS)
   have : QuasiSeparatedSpace (B.inclusion.obj Z.left) := ‹QuasiSeparatedSpace (F.obj Z)›
   obtain ⟨K, hK, hKfp, Tc, jc, hjc, hjcflat, hjcker⟩ :=
     Stacks.FlattenedGraph.C1573.exists_flat_closure_graph pV pD pZ ι hι p q hpq hDc
-  have hKft : K.IsFiniteType := (finitePresentation_subschemeι_iff_isFiniteType K).mp hKfp
+  have hKft : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType K) := (finitePresentation_subschemeι_iff_isFiniteType K).mp hKfp
   have : _root_.AlgebraicGeometry.IsProper (AlgebraicGeometry.blowUpToBase K) :=
     isProper_blowUpToBase_of_fg K hKft
   have hcZ₂ : B.Contains (AlgebraicGeometry.blowUp K) :=
@@ -315,7 +318,7 @@ theorem C1573.exists_flattenedGraphClosure (X : AlgebraicSpaces B S hS)
   have tS : IsTerminal (Over.mk (𝟙 (B.obj hS))) := Over.mkIdTerminal
   set v : V ⟶ Over.mk (𝟙 (B.obj hS)) := Over.homMk V.hom (by simp) with hvdef
   set z : Z₂ ⟶ Over.mk (𝟙 (B.obj hS)) := Over.homMk Z₂.hom (by simp) with hzdef
-  have hcVZ : B.Contains (pullback pV (AlgebraicGeometry.blowUpToBase K ≫ pZ)) :=
+  have hcVZ : B.Contains (Limits.pullback pV (AlgebraicGeometry.blowUpToBase K ≫ pZ)) :=
     Scheme.size_pullback_lt _ _ V.left.property hcZ₂
   set VZ := BigFppfOver.mk B S hS hcVZ
     (pullback.fst pV (AlgebraicGeometry.blowUpToBase K ≫ pZ) ≫ pV) with hVZdef
@@ -332,7 +335,7 @@ theorem C1573.exists_flattenedGraphClosure (X : AlgebraicSpaces B S hS)
   have hφf : φ ≫ f = yoneda.map v := (isTerminal_yoneda_obj_base B S hS).hom_ext _ _
   have hVZ : IsPullback (yoneda.map prV') (yoneda.map prZ) (yoneda.map v) (yoneda.map z) :=
     hVZsite.map yoneda
-  set β : yoneda.obj VZ ⟶ pullback f gZ :=
+  set β : yoneda.obj VZ ⟶ Limits.pullback f gZ :=
     pullback.lift (yoneda.map prV' ≫ φ) (yoneda.map prZ) (by
       rw [Category.assoc, hφf]; exact hVZ.w)
     with hβdef
@@ -366,7 +369,7 @@ theorem C1573.exists_flattenedGraphClosure (X : AlgebraicSpaces B S hS)
       rw [← F.map_comp, hVZsite.lift_snd, F.map_comp, hFj₂]; rfl
   have hker : (F.map k).ker = (F.map h).ker := by
     rw [hFk, hFh]; exact hjcker
-  set s : yoneda.obj D ⟶ pullback f gZ :=
+  set s : yoneda.obj D ⟶ Limits.pullback f gZ :=
     pullback.lift u (yoneda.map j₂) ((isTerminal_yoneda_obj_base B S hS).hom_ext _ _) with hsdef
   have hsq_h : IsPullback (yoneda.map prD) (yoneda.map h) s β := by
     refine IsPullback.of_bot ?_ ?_ hβ
@@ -468,7 +471,7 @@ theorem C1573.exists_flattenedGraphClosure (X : AlgebraicSpaces B S hS)
     rw [F.map_comp, hFj₂]
     exact hjDb
   have hY := isAlgebraicSpace_yoneda B S hS (Over.mk (𝟙 (B.obj hS)))
-  have hXZ : IsAlgebraicSpace B S hS (pullback f gZ) :=
+  have hXZ : IsAlgebraicSpace B S hS (Limits.pullback f gZ) :=
     isAlgebraicSpace_pullback B S hS f gZ X.property (isAlgebraicSpace_yoneda B S hS Z₂) hY
   have hgZsep : IsSeparated B S hS gZ := by
     rw [hgZ, isSeparated_yoneda_map_iff]
@@ -506,3 +509,4 @@ theorem C1573.exists_flattenedGraphClosure (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

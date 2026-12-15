@@ -32,11 +32,13 @@ over `U'` are those of `A` over `F U'`, through the isomorphism of differential 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe t m v u v' u'
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-! ### The direct image of a sheaf of differential graded algebras -/
 
@@ -253,3 +255,4 @@ end DifferentialGradedAlgebra
 end Chaotic
 
 end SheafOfModules
+end Stacks

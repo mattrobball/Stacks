@@ -43,12 +43,12 @@ variable {X Y : Scheme.{u}} [ConnectedSpace X] [ConnectedSpace Y]
 
 /-- **`f_*`, transported along an identification of the base point, is induced by the base change
 along `f`.** -/
-public theorem isEtaleFundamentalGroupHomInducedBy_map_cast (f : Y ⟶ X) (y : GeometricPoint Y)
-    {x : GeometricPoint X} (h : y.map f = x) :
-    IsEtaleFundamentalGroupHomInducedBy (finiteEtaleBaseChange f)
-      (h ▸ (etaleFundamentalGroupMap f y).toMonoidHom) := by
+public theorem _root_.Stacks.AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map_cast (f : Y ⟶ X) (y : Stacks.AlgebraicGeometry.GeometricPoint Y)
+    {x : Stacks.AlgebraicGeometry.GeometricPoint X} (h : y.map f = x) :
+    Stacks.AlgebraicGeometry.IsEtaleFundamentalGroupHomInducedBy (Stacks.AlgebraicGeometry.finiteEtaleBaseChange f)
+      (h ▸ (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap f y).toMonoidHom) := by
   subst h
-  exact isEtaleFundamentalGroupHomInducedBy_map f y
+  exact Stacks.AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map f y
 
 end AlgebraicGeometry
 
@@ -58,8 +58,8 @@ variable (κ : Type u) [Field κ] [Fintype κ] {A' : Type u} [CommRing A'] [Alge
 
 /-- **The geometric fibres of an Artin–Schreier cover are nonempty**: `T^q - T - g(x̄)` has a
 root in the algebraically closed residue field of `x̄`. -/
-public theorem nonempty_finiteEtaleFiberFunctor_cover (x : GeometricPoint (Spec (.of A'))) :
-    Nonempty ((finiteEtaleFiberFunctor x).obj (cover κ A' g)) := by
+public theorem nonempty_finiteEtaleFiberFunctor_cover (x : AlgebraicGeometry.GeometricPoint (Spec (.of A'))) :
+    Nonempty ((AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover κ A' g)) := by
   let ρ : CommRingCat.of A' ⟶ CommRingCat.of x.residueField := Spec.preimage x.hom
   have hq : 1 < Fintype.card κ := Fintype.one_lt_card
   have hmap : (poly κ g).map ρ.hom = (Polynomial.X : Polynomial x.residueField) ^ Fintype.card κ -
@@ -99,31 +99,31 @@ along `f` and `β`, the character `ψ' ∘ (−χ_{φ(g)})` over `κ` with `ψ' 
 `Φ₂`, is the character `ψ ∘ (−χ_g)` over `k`, read along `Φ₁`. -/
 public theorem artinSchreierCharacter_trace_baseChange_eq {E : Type} [CommRing E]
     (ψ : AddChar k E) (ψ' : AddChar κ E) (hψ : ∀ a, ψ' a = ψ (Algebra.trace k κ a)) (g : A)
-    (φ : A →ₐ[k] A') (g' : A') (hg : φ g = g') (z : GeometricPoint (Spec (.of A)))
-    (p₀ : (finiteEtaleFiberFunctor z).obj (Stacks.ArtinSchreier.cover k A g))
-    (x' : GeometricPoint (Spec (.of A')))
-    (p₀' : (finiteEtaleFiberFunctor x').obj (Stacks.ArtinSchreier.cover κ A' g'))
-    {Y : Scheme.{u}} [ConnectedSpace Y] {yb : GeometricPoint Y} (f : Y ⟶ Spec (.of A))
+    (φ : A →ₐ[k] A') (g' : A') (hg : φ g = g') (z : AlgebraicGeometry.GeometricPoint (Spec (.of A)))
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor z).obj (Stacks.ArtinSchreier.cover k A g))
+    (x' : AlgebraicGeometry.GeometricPoint (Spec (.of A')))
+    (p₀' : (AlgebraicGeometry.finiteEtaleFiberFunctor x').obj (Stacks.ArtinSchreier.cover κ A' g'))
+    {Y : Scheme.{u}} [ConnectedSpace Y] {yb : AlgebraicGeometry.GeometricPoint Y} (f : Y ⟶ Spec (.of A))
     (β : Y ⟶ Spec (.of A')) (hf : f = β ≫ Spec.map (CommRingCat.ofHom φ.toRingHom))
-    {Φ₁ : EtaleFundamentalGroup Y yb →* EtaleFundamentalGroup (Spec (.of A)) z}
-    {Φ₂ : EtaleFundamentalGroup Y yb →* EtaleFundamentalGroup (Spec (.of A')) x'}
-    (hΦ₁ : IsEtaleFundamentalGroupHomInducedBy (finiteEtaleBaseChange f) Φ₁)
-    (hΦ₂ : IsEtaleFundamentalGroupHomInducedBy (finiteEtaleBaseChange β) Φ₂)
-    (γ : EtaleFundamentalGroup Y yb) :
+    {Φ₁ : AlgebraicGeometry.EtaleFundamentalGroup Y yb →* AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of A)) z}
+    {Φ₂ : AlgebraicGeometry.EtaleFundamentalGroup Y yb →* AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of A')) x'}
+    (hΦ₁ : AlgebraicGeometry.IsEtaleFundamentalGroupHomInducedBy (AlgebraicGeometry.finiteEtaleBaseChange f) Φ₁)
+    (hΦ₂ : AlgebraicGeometry.IsEtaleFundamentalGroupHomInducedBy (AlgebraicGeometry.finiteEtaleBaseChange β) Φ₂)
+    (γ : AlgebraicGeometry.EtaleFundamentalGroup Y yb) :
     Stacks.ArtinSchreier.artinSchreierCharacter κ A' g' ψ' x' p₀' (Φ₂ γ) =
       Stacks.ArtinSchreier.artinSchreierCharacter k A g ψ z p₀ (Φ₁ γ) := by
   subst hg
-  let q := (finiteEtaleFiberFunctor x').map (Stacks.ArtinSchreier.coverTraceHom k κ (φ g)) p₀'
+  let q := (AlgebraicGeometry.finiteEtaleFiberFunctor x').map (Stacks.ArtinSchreier.coverTraceHom k κ (φ g)) p₀'
   have h1 := Stacks.ArtinSchreier.torsorCover_character_coverTraceHom k κ (φ g) x' p₀' (Φ₂ γ)
   have h2 := Stacks.ArtinSchreier.torsorCover_character_map k g φ x' q (Φ₂ γ)
-  have h3 := IsEtaleFundamentalGroupHomInducedBy.character_eq_of_eq
+  have h3 := AlgebraicGeometry.IsEtaleFundamentalGroupHomInducedBy.character_eq_of_eq
     (Stacks.ArtinSchreier.torsorCover k A g) hΦ₁
     (hΦ₂.comp_baseChange
-      (isEtaleFundamentalGroupHomInducedBy_map (Spec.map (CommRingCat.ofHom φ.toRingHom)) x'))
+      (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map (Spec.map (CommRingCat.ofHom φ.toRingHom)) x'))
     hf p₀
-    (finiteEtaleFiberProjection (Spec.map (CommRingCat.ofHom φ.toRingHom)) x'
+    (AlgebraicGeometry.finiteEtaleFiberProjection (Spec.map (CommRingCat.ofHom φ.toRingHom)) x'
       (Stacks.ArtinSchreier.cover k A g)
-      ((finiteEtaleFiberFunctor x').map (Stacks.ArtinSchreier.coverBaseChangeHom k g φ) q)) γ
+      ((AlgebraicGeometry.finiteEtaleFiberFunctor x').map (Stacks.ArtinSchreier.coverBaseChangeHom k g φ) q)) γ
   apply Units.ext
   rw [Stacks.ArtinSchreier.artinSchreierCharacter_apply,
     Stacks.ArtinSchreier.artinSchreierCharacter_apply, hψ, map_neg]
@@ -146,25 +146,25 @@ induced by `g_U : Z → U`, then `Res_b (σ ∘ Φ)` is continuous for every `Φ
 induced by a morphism `X → U` factoring as `g_U ∘ h`: `Φ` is inner conjugate to
 `M ∘ t ∘ h_*` for a change of base point `t`. -/
 public theorem continuous_restrictScalarsRep_comp_of_factor (h : X ⟶ Z) (gU : Z ⟶ U)
-    (gX : X ⟶ U) (hg : h ≫ gU = gX) (x' : GeometricPoint X) {z : GeometricPoint Z}
-    {x : GeometricPoint U} {M : EtaleFundamentalGroup Z z →* EtaleFundamentalGroup U x}
-    (hM : IsEtaleFundamentalGroupHomInducedBy (finiteEtaleBaseChange gU) M)
-    {Φ : EtaleFundamentalGroup X x' →* EtaleFundamentalGroup U x}
-    (hΦ : IsEtaleFundamentalGroupHomInducedBy (finiteEtaleBaseChange gX) Φ)
+    (gX : X ⟶ U) (hg : h ≫ gU = gX) (x' : AlgebraicGeometry.GeometricPoint X) {z : AlgebraicGeometry.GeometricPoint Z}
+    {x : AlgebraicGeometry.GeometricPoint U} {M : AlgebraicGeometry.EtaleFundamentalGroup Z z →* AlgebraicGeometry.EtaleFundamentalGroup U x}
+    (hM : AlgebraicGeometry.IsEtaleFundamentalGroupHomInducedBy (AlgebraicGeometry.finiteEtaleBaseChange gU) M)
+    {Φ : AlgebraicGeometry.EtaleFundamentalGroup X x' →* AlgebraicGeometry.EtaleFundamentalGroup U x}
+    (hΦ : AlgebraicGeometry.IsEtaleFundamentalGroupHomInducedBy (AlgebraicGeometry.finiteEtaleBaseChange gX) Φ)
     {ℓ : ℕ} [Fact ℓ.Prime] {E : Type} [Field E] [Algebra ℚ_[ℓ] E] {d : ℕ}
-    (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : EtaleFundamentalGroup U x →* GL (Fin m) E)
+    (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : AlgebraicGeometry.EtaleFundamentalGroup U x →* GL (Fin m) E)
     (hσ : Continuous (restrictScalarsRep b (σ.comp M))) :
     Continuous (restrictScalarsRep b (σ.comp Φ)) := by
-  obtain ⟨t⟩ := nonempty_finiteEtaleFiberFunctorIso Z z (x'.map h)
-  have hΨ := ((isEtaleFundamentalGroupHomInducedBy_map h x').comp_baseChange
-    (isEtaleFundamentalGroupHomInducedBy_basePointHom_id t)).comp_baseChange hM
+  obtain ⟨t⟩ := AlgebraicGeometry.nonempty_finiteEtaleFiberFunctorIso Z z (x'.map h)
+  have hΨ := ((AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map h x').comp_baseChange
+    (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_basePointHom_id t)).comp_baseChange hM
   obtain ⟨c, hc⟩ := hΨ.isInnerConjugate_of_eq hΦ (by rw [Category.comp_id, hg])
   have hcont : Continuous fun γ => restrictScalarsRep b σ c *
       restrictScalarsRep b (σ.comp M)
-        (etaleFundamentalGroupBasePointHom t (etaleFundamentalGroupMap h x' γ)) *
+        (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t (AlgebraicGeometry.etaleFundamentalGroupMap h x' γ)) *
       (restrictScalarsRep b σ c)⁻¹ :=
-    (continuous_const.mul (hσ.comp ((etaleFundamentalGroupBasePointHom t).continuous.comp
-      (etaleFundamentalGroupMap h x').continuous))).mul continuous_const
+    (continuous_const.mul (hσ.comp ((AlgebraicGeometry.etaleFundamentalGroupBasePointHom t).continuous.comp
+      (AlgebraicGeometry.etaleFundamentalGroupMap h x').continuous))).mul continuous_const
   convert hcont using 1
   funext γ
   change restrictScalarsRep b σ (Φ γ) = _
@@ -180,8 +180,8 @@ variable {k : Type u} [Field k] {U : Scheme.{u}} (e : U ⟶ Spec (.of (Polynomia
 
 /-- **A geometric point of `𝔸¹_κ` over a geometric point of `U ≅ 𝔸¹_k`**, `κ` algebraic over `k`:
 a `k`-embedding of `κ` into the algebraically closed residue field. -/
-public theorem exists_geometricPoint_polynomial_map_eq (x : GeometricPoint U) :
-    ∃ x' : GeometricPoint (Spec (.of (Polynomial κ))),
+public theorem exists_geometricPoint_polynomial_map_eq (x : AlgebraicGeometry.GeometricPoint U) :
+    ∃ x' : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial κ))),
       x'.map (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k κ))) ≫ inv e) =
         x := by
   let ρ : CommRingCat.of (Polynomial k) ⟶ CommRingCat.of x.residueField := Spec.preimage (x.hom ≫ e)
@@ -207,7 +207,7 @@ public theorem exists_geometricPoint_polynomial_map_eq (x : GeometricPoint U) :
   refine ⟨⟨x.residueField, Spec.map (CommRingCat.ofHom ρ')⟩, ?_⟩
   change (⟨x.residueField, Spec.map (CommRingCat.ofHom ρ') ≫
     (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k κ))) ≫ inv e)⟩ :
-      GeometricPoint U) = x
+      AlgebraicGeometry.GeometricPoint U) = x
   rw [key]
 
 end BasePoint

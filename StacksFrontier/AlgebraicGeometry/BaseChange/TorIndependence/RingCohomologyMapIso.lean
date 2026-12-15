@@ -31,15 +31,17 @@ base-change maps form a commutative square.
 * [Stacks Project, Tag 0DJ7](https://stacks.math.columbia.edu/tag/0DJ7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped TensorProduct
 open scoped ChangeOfRings
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -155,8 +157,8 @@ theorem cohomologyComparisonMap_naturality :
   let C := (ModuleCat.restrictScalars (algebraMap R' A')).mapDerivedCategory
   let τ := squareDerivedComparison (R := R) (A := A) (R' := R') (A' := A')
   have hτ := τ.naturality α
-  have hn := ((ModuleCat.restrictScalars (algebraMap R' A')).mapDerivedCategoryHomologyIso
-    n).hom.naturality α'
+  have hn := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars (algebraMap R' A'))
+    n)).hom.naturality α'
   simp only [Functor.comp_map] at hτ hn
   have key : (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
         (algebraMap R R')).functor.map
@@ -193,3 +195,4 @@ end Naturality
 end RingTheory.TorIndependence
 
 end
+end Stacks

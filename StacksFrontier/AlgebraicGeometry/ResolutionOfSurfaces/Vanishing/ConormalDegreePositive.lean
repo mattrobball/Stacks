@@ -242,7 +242,7 @@ theorem exists_stalkToLocalRing_idealInclusion_eq (x : X) (hs : x ∈ D.support)
   rw [Stacks.AlgebraicGeometry.stalkIdeal_eq_map_germ D x hs hU hxU] at hy
   have hle : (D.ideal ⟨U, hU⟩).map (X.presheaf.germ U x hxU).hom ≤ S := by
     refine Ideal.map_le_iff_le_comap.mpr fun t ht => ?_
-    obtain ⟨c, hc⟩ := (D.mem_range_idealSheaf_subschemeι_app_iff ⟨U, hU⟩ t).mpr ht
+    obtain ⟨c, hc⟩ := ((AlgebraicGeometry.Scheme.IdealSheafData.mem_range_idealSheaf_subschemeι_app_iff D ⟨U, hU⟩ t)).mpr ht
     refine ⟨((_root_.AlgebraicGeometry.Scheme.Modules.presheaf (X := X) (negativeTwist D)).germ
       U x hxU).hom c, ?_⟩
     refine (Stacks.ModuleStalk.stalkToLocalRing_germ _ x U hxU c).trans ?_
@@ -263,7 +263,7 @@ end Stacks.Divisors
 
 namespace Stacks.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
 
 variable {X : Scheme.{u}} (D : X.IdealSheafData)
 
@@ -290,25 +290,25 @@ end Stacks.AlgebraicGeometry
 
 namespace AlgebraicGeometry.VanishingSituation
 
-variable (V : VanishingSituation.{u})
+variable (V : Stacks.AlgebraicGeometry.VanishingSituation.{u})
 
 /-! ### The dimension of the components of the special fibre -/
 
 /-- Each component of the special fibre, with its reduced induced structure, has dimension at
 most one, for `X` normal. -/
-theorem topologicalKrullDim_componentScheme_le_one_of_isNormal [IsNormal V.X]
-    (i : Fin V.numberOfComponents) : topologicalKrullDim (componentScheme V i) ≤ 1 :=
-  ((componentSchemeHomeo V i).isHomeomorph.topologicalKrullDim_eq).trans_le
-    (topologicalKrullDim_component_le_one V i)
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.topologicalKrullDim_componentScheme_le_one_of_isNormal [Stacks.AlgebraicGeometry.IsNormal V.X]
+    (i : Fin V.numberOfComponents) : topologicalKrullDim (Stacks.AlgebraicGeometry.VanishingSituation.componentScheme V i) ≤ 1 :=
+  ((Stacks.AlgebraicGeometry.VanishingSituation.componentSchemeHomeo V i).isHomeomorph.topologicalKrullDim_eq).trans_le
+    (Stacks.AlgebraicGeometry.VanishingSituation.topologicalKrullDim_component_le_one V i)
 
 /-- The image of a point of a closed subscheme lies in the support. -/
-private theorem subschemeι_mem_supportSet {X : Scheme.{u}} (I : X.IdealSheafData)
+private theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.subschemeι_mem_supportSet {X : Scheme.{u}} (I : X.IdealSheafData)
     (ξ : I.subscheme) : I.subschemeι ξ ∈ I.supportSet := by
   have h : I.subschemeι ξ ∈ Set.range I.subschemeι := ⟨ξ, rfl⟩
   rwa [I.range_subschemeι] at h
 
 /-- A nonempty closed subscheme has a generic point of an irreducible component. -/
-theorem exists_isGenericPoint_subscheme {X : Scheme.{u}} [IsLocallyNoetherian X]
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.exists_isGenericPoint_subscheme {X : Scheme.{u}} [IsLocallyNoetherian X]
     (I : X.IdealSheafData) (hne : I.supportSet.Nonempty) :
     ∃ ξ : I.subscheme, ∃ Z : irreducibleComponents I.subscheme, IsGenericPoint ξ Z := by
   obtain ⟨x, hx⟩ := hne
@@ -324,31 +324,31 @@ following Situation [Stacks, Tag 0AX8]: a zero-dimensional component would be an
 the special fibre, so `f` would be quasi-finite there and hence, the base being normal, an
 isomorphism over a neighbourhood of the closed point ([Stacks, Tag 0BFP]); but then every local
 ring of `X` over the closed point would be the local ring `A` of the base, of dimension two. -/
-theorem topologicalKrullDim_component_eq_one_of_stalk [IsNormal V.X] (x0 : V.X)
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.topologicalKrullDim_component_eq_one_of_stalk [Stacks.AlgebraicGeometry.IsNormal V.X] (x0 : V.X)
     (hfx0 : V.f x0 = V.closedPoint) (hdim1 : ringKrullDim (V.X.presheaf.stalk x0) ≠ 2)
     (i : Fin V.numberOfComponents) : topologicalKrullDim (V.component i) = 1 := by
-  rcases isIso_f_or_forall_topologicalKrullDim_component_eq_one V with hiso | h
+  rcases Stacks.AlgebraicGeometry.VanishingSituation.isIso_f_or_forall_topologicalKrullDim_component_eq_one V with hiso | h
   · refine absurd ?_ hdim1
-    rw [ringKrullDim_stalk_eq_coheight, coheight_eq_two_of_isIso V hfx0]
+    rw [ringKrullDim_stalk_eq_coheight, Stacks.AlgebraicGeometry.VanishingSituation.coheight_eq_two_of_isIso V hfx0]
     rfl
   · exact h i
 
 /-- **Every component of the special fibre is a curve** once the special fibre contains a
 nonempty effective Cartier divisor of a normal `X`: at the generic point of a component of the
 divisor the local ring has dimension one ([Stacks, Tag 0BCN]). -/
-theorem topologicalKrullDim_component_eq_one_of_isEffectiveCartierDivisor [IsNormal V.X]
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.topologicalKrullDim_component_eq_one_of_isEffectiveCartierDivisor [Stacks.AlgebraicGeometry.IsNormal V.X]
     (I : V.X.IdealSheafData)
     [hI : Stacks.Divisors.IsEffectiveCartierDivisor I] (hne : I.supportSet.Nonempty)
     (hZs : I.supportSet ⊆ Set.range (V.f.fiberι V.closedPoint))
     (i : Fin V.numberOfComponents) : topologicalKrullDim (V.component i) = 1 := by
-  obtain ⟨ξ, Z, hξ⟩ := exists_isGenericPoint_subscheme I hne
-  have hdim1 := ringKrullDim_stalk_eq_one_of_isEffectiveCartierDivisor I hI ξ ⟨Z, hξ⟩
-  have hx0 := subschemeι_mem_supportSet I ξ
+  obtain ⟨ξ, Z, hξ⟩ := Stacks.AlgebraicGeometry.VanishingSituation.exists_isGenericPoint_subscheme I hne
+  have hdim1 := Stacks.AlgebraicGeometry.ringKrullDim_stalk_eq_one_of_isEffectiveCartierDivisor I hI ξ ⟨Z, hξ⟩
+  have hx0 := Stacks.AlgebraicGeometry.VanishingSituation.subschemeι_mem_supportSet I ξ
   have hfx0 : V.f (I.subschemeι ξ) = V.closedPoint := by
     obtain ⟨q, hq⟩ := hZs hx0
     have h : V.f.fiberι V.closedPoint q ∈ Set.range (V.f.fiberι V.closedPoint) := ⟨q, rfl⟩
     rwa [Scheme.Hom.range_fiberι, hq] at h
-  refine topologicalKrullDim_component_eq_one_of_stalk V (I.subschemeι ξ) hfx0 ?_ i
+  refine Stacks.AlgebraicGeometry.VanishingSituation.topologicalKrullDim_component_eq_one_of_stalk V (I.subschemeι ξ) hfx0 ?_ i
   rw [hdim1]
   decide
 
@@ -358,69 +358,69 @@ open Stacks.SheafOfModules.Invertible (tensorPower tensorPower_isInvertible) in
 /-- **The restricted conormal sheaf of `n Z` has `n` times the degree** of that of `Z`: its ideal
 sheaf is `ℐ_Z^{⊗ n}` (`Stacks.Divisors.negativeTwistInvertibleTensorPowerIso`), pullback commutes
 with tensor powers, and the degree of a tensor power is multiplicative ([Stacks, Tag 0AYX]). -/
-theorem invertibleCurveDegree_conormalOnComponent_pow [IsNormal V.X] (I : V.X.IdealSheafData)
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.invertibleCurveDegree_conormalOnComponent_pow [Stacks.AlgebraicGeometry.IsNormal V.X] (I : V.X.IdealSheafData)
     [Stacks.Divisors.IsEffectiveCartierDivisor I] (i : Fin V.numberOfComponents) (n : ℕ) :
-    invertibleCurveDegree (V.base.residueField V.closedPoint) (componentToSpecResidueField V i)
-        (topologicalKrullDim_componentScheme_le_one_of_isNormal V i)
-        (conormalOnComponent V (I ^ n) i) =
-      n * invertibleCurveDegree (V.base.residueField V.closedPoint)
-        (componentToSpecResidueField V i)
-        (topologicalKrullDim_componentScheme_le_one_of_isNormal V i)
-        (conormalOnComponent V I i) := by
-  have : SheafOfModules.IsInvertible V.X.toRingedSpace.presheaf
-      (structureSheafRing V.X.toRingedSpace).property (Stacks.Divisors.negativeTwist' I) :=
+    Stacks.AlgebraicGeometry.invertibleCurveDegree (V.base.residueField V.closedPoint) (Stacks.AlgebraicGeometry.VanishingSituation.componentToSpecResidueField V i)
+        (Stacks.AlgebraicGeometry.VanishingSituation.topologicalKrullDim_componentScheme_le_one_of_isNormal V i)
+        (Stacks.AlgebraicGeometry.VanishingSituation.conormalOnComponent V (I ^ n) i) =
+      n * Stacks.AlgebraicGeometry.invertibleCurveDegree (V.base.residueField V.closedPoint)
+        (Stacks.AlgebraicGeometry.VanishingSituation.componentToSpecResidueField V i)
+        (Stacks.AlgebraicGeometry.VanishingSituation.topologicalKrullDim_componentScheme_le_one_of_isNormal V i)
+        (Stacks.AlgebraicGeometry.VanishingSituation.conormalOnComponent V I i) := by
+  have : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible V.X.toRingedSpace.presheaf
+      (Stacks.structureSheafRing V.X.toRingedSpace).property (Stacks.Divisors.negativeTwist' I) :=
     Stacks.Divisors.isInvertible_negativeTwist I
-  have : SheafOfModules.IsInvertible (componentScheme V i).toRingedSpace.presheaf
-      (structureSheafRing (componentScheme V i).toRingedSpace).property
-      ((Scheme.Modules.pullback (componentι V i)).obj (Stacks.Divisors.negativeTwist' I)) :=
-    isInvertible_conormalOnComponent V I i
-  let e : conormalOnComponent V (I ^ n) i ≅
-      tensorPower (componentScheme V i).toRingedSpace.presheaf
-        (structureSheafRing (componentScheme V i).toRingedSpace).property
-        (conormalOnComponent V I i) (n : ℤ) :=
-    (Scheme.Modules.pullback (componentι V i)).mapIso
+  have : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible (Stacks.AlgebraicGeometry.VanishingSituation.componentScheme V i).toRingedSpace.presheaf
+      (Stacks.structureSheafRing (Stacks.AlgebraicGeometry.VanishingSituation.componentScheme V i).toRingedSpace).property
+      ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.VanishingSituation.componentι V i)).obj (Stacks.Divisors.negativeTwist' I)) :=
+    Stacks.AlgebraicGeometry.VanishingSituation.isInvertible_conormalOnComponent V I i
+  let e : Stacks.AlgebraicGeometry.VanishingSituation.conormalOnComponent V (I ^ n) i ≅
+      tensorPower (Stacks.AlgebraicGeometry.VanishingSituation.componentScheme V i).toRingedSpace.presheaf
+        (Stacks.structureSheafRing (Stacks.AlgebraicGeometry.VanishingSituation.componentScheme V i).toRingedSpace).property
+        (Stacks.AlgebraicGeometry.VanishingSituation.conormalOnComponent V I i) (n : ℤ) :=
+    (Scheme.Modules.pullback (Stacks.AlgebraicGeometry.VanishingSituation.componentι V i)).mapIso
         (Stacks.Divisors.negativeTwistInvertibleTensorPowerIso I n).symm ≪≫
-      AlgebraicGeometry.Scheme.Modules.pullbackTensorPowerIso (componentι V i)
+      Stacks.AlgebraicGeometry.Scheme.Modules.pullbackTensorPowerIso (Stacks.AlgebraicGeometry.VanishingSituation.componentι V i)
         (Stacks.Divisors.negativeTwist' I) n
-  have : SheafOfModules.IsInvertible (componentScheme V i).presheaf
-      (componentScheme V i).ringCatSheaf.property
-      (tensorPower (componentScheme V i).toRingedSpace.presheaf
-        (structureSheafRing (componentScheme V i).toRingedSpace).property
-        (conormalOnComponent V I i) (n : ℤ)) :=
+  have : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible (Stacks.AlgebraicGeometry.VanishingSituation.componentScheme V i).presheaf
+      (Stacks.AlgebraicGeometry.VanishingSituation.componentScheme V i).ringCatSheaf.property
+      (tensorPower (Stacks.AlgebraicGeometry.VanishingSituation.componentScheme V i).toRingedSpace.presheaf
+        (Stacks.structureSheafRing (Stacks.AlgebraicGeometry.VanishingSituation.componentScheme V i).toRingedSpace).property
+        (Stacks.AlgebraicGeometry.VanishingSituation.conormalOnComponent V I i) (n : ℤ)) :=
     tensorPower_isInvertible _ _ _ _
-  rw [invertibleCurveDegree_eq_of_iso (V.base.residueField V.closedPoint)
-    (componentToSpecResidueField V i) _ e]
-  exact invertibleCurveDegree_tensorPower_eq_mul_of_topologicalKrullDim_le_one
-    (V.base.residueField V.closedPoint) (componentToSpecResidueField V i)
-    (topologicalKrullDim_componentScheme_le_one_of_isNormal V i) (conormalOnComponent V I i) n
+  rw [Stacks.AlgebraicGeometry.invertibleCurveDegree_eq_of_iso (V.base.residueField V.closedPoint)
+    (Stacks.AlgebraicGeometry.VanishingSituation.componentToSpecResidueField V i) _ e]
+  exact Stacks.AlgebraicGeometry.invertibleCurveDegree_tensorPower_eq_mul_of_topologicalKrullDim_le_one
+    (V.base.residueField V.closedPoint) (Stacks.AlgebraicGeometry.VanishingSituation.componentToSpecResidueField V i)
+    (Stacks.AlgebraicGeometry.VanishingSituation.topologicalKrullDim_componentScheme_le_one_of_isNormal V i) (Stacks.AlgebraicGeometry.VanishingSituation.conormalOnComponent V I i) n
 
 /-- **The generic points of the components of a divisor in the special fibre are generic points
 of components of the special fibre.** The point lies on some component `C_j`, so it is a
 specialization of `ξ_j`; both local rings have dimension one (the first by [Stacks, Tag 0BCN], the
 second because `C_j` is a curve), so the specialization is trivial. -/
-theorem exists_eq_componentGenericPoint_of_isGenericPoint [IsNormal V.X]
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.exists_eq_componentGenericPoint_of_isGenericPoint [Stacks.AlgebraicGeometry.IsNormal V.X]
     (I : V.X.IdealSheafData) [hI : Stacks.Divisors.IsEffectiveCartierDivisor I]
     (hZs : I.supportSet ⊆ Set.range (V.f.fiberι V.closedPoint))
     (ζ : I.subscheme) (hζ : ∃ Z : irreducibleComponents I.subscheme, IsGenericPoint ζ Z) :
-    ∃ j : Fin V.numberOfComponents, I.subschemeι ζ = componentGenericPoint V j := by
-  have hx0 := subschemeι_mem_supportSet I ζ
-  have hdim := topologicalKrullDim_component_eq_one_of_isEffectiveCartierDivisor V I ⟨_, hx0⟩ hZs
+    ∃ j : Fin V.numberOfComponents, I.subschemeι ζ = Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V j := by
+  have hx0 := Stacks.AlgebraicGeometry.VanishingSituation.subschemeι_mem_supportSet I ζ
+  have hdim := Stacks.AlgebraicGeometry.VanishingSituation.topologicalKrullDim_component_eq_one_of_isEffectiveCartierDivisor V I ⟨_, hx0⟩ hZs
   obtain ⟨q, hq⟩ := hZs hx0
   obtain ⟨Z, hZ, hqZ⟩ := exists_mem_irreducibleComponents_subset_of_isIrreducible
     ({q} : Set V.specialFiber) isIrreducible_singleton
   obtain ⟨j, rfl⟩ := V.exists_component_eq Z hZ
   refine ⟨j, ?_⟩
-  have hsp : componentGenericPoint V j ⤳ I.subschemeι ζ := by
+  have hsp : Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V j ⤳ I.subschemeι ζ := by
     rw [← hq]
-    exact ((componentFiberGenericPoint_spec V j).specializes (hqZ rfl)).map
+    exact ((Stacks.AlgebraicGeometry.VanishingSituation.componentFiberGenericPoint_spec V j).specializes (hqZ rfl)).map
       (V.f.fiberι V.closedPoint).continuous
   by_contra hne'
-  have hlt : I.subschemeι ζ < componentGenericPoint V j := by
+  have hlt : I.subschemeι ζ < Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V j := by
     refine lt_of_le_not_ge (Scheme.le_iff_specializes.mpr hsp) fun hge => hne' ?_
     exact ((Scheme.le_iff_specializes.mp hge).antisymm hsp).eq
   have h1 := Order.coheight_add_one_le hlt
-  rw [coheight_componentGenericPoint_eq_one V hdim j] at h1
-  have h2 := ringKrullDim_stalk_eq_one_of_isEffectiveCartierDivisor I hI ζ hζ
+  rw [Stacks.AlgebraicGeometry.VanishingSituation.coheight_componentGenericPoint_eq_one V hdim j] at h1
+  have h2 := Stacks.AlgebraicGeometry.ringKrullDim_stalk_eq_one_of_isEffectiveCartierDivisor I hI ζ hζ
   rw [ringKrullDim_stalk_eq_coheight] at h2
   have h3 : Order.coheight (I.subschemeι ζ) = 1 := by exact_mod_cast h2
   rw [h3] at h1
@@ -433,53 +433,53 @@ section Valuation
 variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 
 /-- The valuation of a nonzero element of a discrete valuation ring, as a natural number. -/
-private theorem coe_toNat_addVal {a : R} (ha : a ≠ 0) :
+private theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.coe_toNat_addVal {a : R} (ha : a ≠ 0) :
     ((IsDiscreteValuationRing.addVal R a).toNat : ℕ∞) = IsDiscreteValuationRing.addVal R a :=
   ENat.natCast_toNat ((IsDiscreteValuationRing.addVal_eq_top_iff).not.mpr ha)
 
-private theorem toNat_addVal_mul {a b : R} (ha : a ≠ 0) (hb : b ≠ 0) :
+private theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.toNat_addVal_mul {a b : R} (ha : a ≠ 0) (hb : b ≠ 0) :
     (IsDiscreteValuationRing.addVal R (a * b)).toNat =
       (IsDiscreteValuationRing.addVal R a).toNat + (IsDiscreteValuationRing.addVal R b).toNat := by
   have h := IsDiscreteValuationRing.addVal_mul (R := R) (a := a) (b := b)
-  rw [← coe_toNat_addVal ha, ← coe_toNat_addVal hb, ← coe_toNat_addVal (mul_ne_zero ha hb)] at h
+  rw [← Stacks.AlgebraicGeometry.VanishingSituation.coe_toNat_addVal ha, ← Stacks.AlgebraicGeometry.VanishingSituation.coe_toNat_addVal hb, ← Stacks.AlgebraicGeometry.VanishingSituation.coe_toNat_addVal (mul_ne_zero ha hb)] at h
   exact_mod_cast h
 
-private theorem toNat_addVal_pow {a : R} (ha : a ≠ 0) (n : ℕ) :
+private theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.toNat_addVal_pow {a : R} (ha : a ≠ 0) (n : ℕ) :
     (IsDiscreteValuationRing.addVal R (a ^ n)).toNat =
       n * (IsDiscreteValuationRing.addVal R a).toNat := by
   have h := IsDiscreteValuationRing.addVal_pow (R := R) a n
-  rw [← coe_toNat_addVal ha, ← coe_toNat_addVal (pow_ne_zero n ha), nsmul_eq_mul] at h
+  rw [← Stacks.AlgebraicGeometry.VanishingSituation.coe_toNat_addVal ha, ← Stacks.AlgebraicGeometry.VanishingSituation.coe_toNat_addVal (pow_ne_zero n ha), nsmul_eq_mul] at h
   exact_mod_cast h
 
-private theorem dvd_iff_toNat_addVal_le {a b : R} (ha : a ≠ 0) (hb : b ≠ 0) :
+private theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.dvd_iff_toNat_addVal_le {a b : R} (ha : a ≠ 0) (hb : b ≠ 0) :
     a ∣ b ↔ (IsDiscreteValuationRing.addVal R a).toNat ≤
       (IsDiscreteValuationRing.addVal R b).toNat := by
-  rw [← IsDiscreteValuationRing.addVal_le_iff_dvd, ← coe_toNat_addVal ha, ← coe_toNat_addVal hb]
+  rw [← IsDiscreteValuationRing.addVal_le_iff_dvd, ← Stacks.AlgebraicGeometry.VanishingSituation.coe_toNat_addVal ha, ← Stacks.AlgebraicGeometry.VanishingSituation.coe_toNat_addVal hb]
   exact_mod_cast Iff.rfl
 
-private theorem isUnit_of_toNat_addVal_eq_zero {a : R} (ha : a ≠ 0)
+private theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.isUnit_of_toNat_addVal_eq_zero {a : R} (ha : a ≠ 0)
     (h : (IsDiscreteValuationRing.addVal R a).toNat = 0) : IsUnit a :=
-  isUnit_of_dvd_one ((dvd_iff_toNat_addVal_le ha one_ne_zero).mpr (by omega))
+  isUnit_of_dvd_one ((Stacks.AlgebraicGeometry.VanishingSituation.dvd_iff_toNat_addVal_le ha one_ne_zero).mpr (by omega))
 
-private theorem one_le_toNat_addVal {a : R} (ha : a ≠ 0)
+private theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.one_le_toNat_addVal {a : R} (ha : a ≠ 0)
     (hm : a ∈ IsLocalRing.maximalIdeal R) : 1 ≤ (IsDiscreteValuationRing.addVal R a).toNat := by
   by_contra h
   exact (IsLocalRing.mem_maximalIdeal a).mp hm
-    (isUnit_of_toNat_addVal_eq_zero ha (by omega))
+    (Stacks.AlgebraicGeometry.VanishingSituation.isUnit_of_toNat_addVal_eq_zero ha (by omega))
 
-private theorem notMem_maximalIdeal_mul_span_singleton {x y : R} (hx : x ≠ 0) (hy : y ≠ 0)
+private theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.notMem_maximalIdeal_mul_span_singleton {x y : R} (hx : x ≠ 0) (hy : y ≠ 0)
     (h : (IsDiscreteValuationRing.addVal R x).toNat = (IsDiscreteValuationRing.addVal R y).toNat) :
     x ∉ IsLocalRing.maximalIdeal R * Ideal.span {y} := by
   intro hmem
   obtain ⟨r, hr, rfl⟩ := Ideal.mem_mul_span_singleton.mp hmem
   have hr0 : r ≠ 0 := left_ne_zero_of_mul hx
-  have := one_le_toNat_addVal hr0 hr
-  rw [toNat_addVal_mul hr0 hy] at h
+  have := Stacks.AlgebraicGeometry.VanishingSituation.one_le_toNat_addVal hr0 hr
+  rw [Stacks.AlgebraicGeometry.VanishingSituation.toNat_addVal_mul hr0 hy] at h
   omega
 
 end Valuation
 
-private theorem exists_pos_forall_mul_le_mul {ι : Type*} [Finite ι] (d e : ι → ℕ)
+private theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.exists_pos_forall_mul_le_mul {ι : Type*} [Finite ι] (d e : ι → ℕ)
     (he : ∀ j, 1 ≤ e j) (j₀ : ι) (hd : 1 ≤ d j₀) : ∃ i, 1 ≤ d i ∧ ∀ j, d j * e i ≤ d i * e j := by
   cases nonempty_fintype ι
   obtain ⟨i, -, hi⟩ := Finset.exists_max_image Finset.univ
@@ -499,38 +499,38 @@ private theorem exists_pos_forall_mul_le_mul {ι : Type*} [Finite ι] (d e : ι 
 
 /-- The germ at `x` of the pullback to `X` of an element of `A` is its image under
 `A ⟶ 𝒪_{S, f x} ⟶ 𝒪_{X, x}`. -/
-theorem germ_appTop_algebraMap (x : V.X) (a : V.A) :
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.germ_appTop_algebraMap (x : V.X) (a : V.A) :
     (V.X.presheaf.germ ⊤ x (Opens.mem_top x)).hom
         (V.f.appTop.hom ((Scheme.ΓSpecIso (.of V.A)).inv.hom a)) =
       (StructureSheaf.toStalk V.A (V.f x) ≫ V.f.stalkMap x).hom a :=
   (Scheme.Hom.germ_stalkMap_apply V.f ⊤ x (Opens.mem_top _) _).symm
 
 /-- A component of the special fibre whose generic point lies on a closed subscheme lies in it. -/
-private theorem componentInSource_subset_supportSet (I : V.X.IdealSheafData)
-    (i : Fin V.numberOfComponents) (hi : componentGenericPoint V i ∈ I.support) :
-    componentInSource V i ⊆ I.supportSet := by
+private theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.componentInSource_subset_supportSet (I : V.X.IdealSheafData)
+    (i : Fin V.numberOfComponents) (hi : Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i ∈ I.support) :
+    Stacks.AlgebraicGeometry.VanishingSituation.componentInSource V i ⊆ I.supportSet := by
   rintro _ ⟨q, hq, rfl⟩
-  have hsp : componentGenericPoint V i ⤳ V.f.fiberι V.closedPoint q :=
-    ((componentFiberGenericPoint_spec V i).specializes hq).map
+  have hsp : Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i ⤳ V.f.fiberι V.closedPoint q :=
+    ((Stacks.AlgebraicGeometry.VanishingSituation.componentFiberGenericPoint_spec V i).specializes hq).map
       (V.f.fiberι V.closedPoint).continuous
   exact hsp.mem_closed I.support.isClosed (by simpa using hi)
 
 /-- **A global function lying in `ℐ_J` at the generic points `ξ_j` on `J` is a section of `ℐ_J`**,
 for an effective Cartier divisor `J` of a normal `X` contained in the special fibre: `J` is `(S_1)`
 ([Stacks, Tags 0B3S, 0346, 0B3M]) and its generic points are among the `ξ_j`. -/
-private theorem mem_ker_subschemeι_app_of_germ_mem_stalkIdeal [IsNormal V.X]
+private theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.mem_ker_subschemeι_app_of_germ_mem_stalkIdeal [Stacks.AlgebraicGeometry.IsNormal V.X]
     (J : V.X.IdealSheafData)
     [hJ : Stacks.Divisors.IsEffectiveCartierDivisor J]
     (hZs : J.supportSet ⊆ Set.range (V.f.fiberι V.closedPoint)) (τ : Γ(V.X, ⊤))
-    (hτ : ∀ j (hj : componentGenericPoint V j ∈ J.support),
-      (V.X.presheaf.germ ⊤ (componentGenericPoint V j) (Opens.mem_top _)).hom τ ∈
-        Stacks.AlgebraicGeometry.stalkIdeal J (componentGenericPoint V j) hj) :
+    (hτ : ∀ j (hj : Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V j ∈ J.support),
+      (V.X.presheaf.germ ⊤ (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V j) (Opens.mem_top _)).hom τ ∈
+        Stacks.AlgebraicGeometry.stalkIdeal J (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V j) hj) :
     τ ∈ RingHom.ker (J.subschemeι.app ⊤).hom := by
-  refine RingHom.mem_ker.mpr (eq_zero_of_germ_genericPoints_eq_zero_of_isEffectiveCartierDivisor
+  refine RingHom.mem_ker.mpr (Stacks.AlgebraicGeometry.eq_zero_of_germ_genericPoints_eq_zero_of_isEffectiveCartierDivisor
     V.X J hJ _ fun ζ hζ => ?_)
-  obtain ⟨j, hj⟩ := exists_eq_componentGenericPoint_of_isGenericPoint V J hZs ζ
+  obtain ⟨j, hj⟩ := Stacks.AlgebraicGeometry.VanishingSituation.exists_eq_componentGenericPoint_of_isGenericPoint V J hZs ζ
     ⟨⟨_, hζ⟩, isGenericPoint_closure⟩
-  have key : ∀ (x : V.X) (hx : x ∈ J.support), x = componentGenericPoint V j →
+  have key : ∀ (x : V.X) (hx : x ∈ J.support), x = Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V j →
       (V.X.presheaf.germ ⊤ x (Opens.mem_top x)).hom τ ∈
         Stacks.AlgebraicGeometry.stalkIdeal J x hx := by
     rintro x hx rfl
@@ -540,48 +540,48 @@ private theorem mem_ker_subschemeι_app_of_germ_mem_stalkIdeal [IsNormal V.X]
 
 /-- **Krull's principal ideal theorem at a point `y` of `C_i` on no other component**: an element
 of `ℐ_{J,y}` divisible by some `g ∈ 𝔪_y` not vanishing on `C_i` lies in `𝔪_y ℐ_{J,y}`. -/
-private theorem mem_maximalIdeal_mul_stalkIdeal_of_dvd (J : V.X.IdealSheafData)
+private theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.mem_maximalIdeal_mul_stalkIdeal_of_dvd (J : V.X.IdealSheafData)
     [hJ : Stacks.Divisors.IsEffectiveCartierDivisor J]
     (hZs : J.supportSet ⊆ Set.range (V.f.fiberι V.closedPoint)) (i : Fin V.numberOfComponents)
-    (y : componentScheme V i) (hy : ∀ j, j ≠ i → componentι V i y ∉ componentInSource V j)
-    (hx : componentι V i y ∈ J.support) {g t : V.X.presheaf.stalk (componentι V i y)}
-    (hg : g ∈ IsLocalRing.maximalIdeal _) (hgC : ((componentι V i).stalkMap y).hom g ≠ 0)
+    (y : Stacks.AlgebraicGeometry.VanishingSituation.componentScheme V i) (hy : ∀ j, j ≠ i → Stacks.AlgebraicGeometry.VanishingSituation.componentι V i y ∉ Stacks.AlgebraicGeometry.VanishingSituation.componentInSource V j)
+    (hx : Stacks.AlgebraicGeometry.VanishingSituation.componentι V i y ∈ J.support) {g t : V.X.presheaf.stalk (Stacks.AlgebraicGeometry.VanishingSituation.componentι V i y)}
+    (hg : g ∈ IsLocalRing.maximalIdeal _) (hgC : ((Stacks.AlgebraicGeometry.VanishingSituation.componentι V i).stalkMap y).hom g ≠ 0)
     (ht : t ∈ Stacks.AlgebraicGeometry.stalkIdeal J _ hx) (hgt : g ∣ t) :
     t ∈ IsLocalRing.maximalIdeal _ * Stacks.AlgebraicGeometry.stalkIdeal J _ hx := by
   obtain ⟨h₀, hspan, -⟩ := Stacks.Divisors.exists_isRegular_stalkIdeal_eq_span J hJ _ hx
   rw [hspan] at ht ⊢
-  refine IsLocalRing.mem_maximalIdeal_mul_span_of_dvd (ker_stalkMap_componentι_ne_bot V i y)
+  refine Stacks.IsLocalRing.mem_maximalIdeal_mul_span_of_dvd (Stacks.AlgebraicGeometry.VanishingSituation.ker_stalkMap_componentι_ne_bot V i y)
     ?_ hg (fun h => hgC (RingHom.mem_ker.mp h)) ht hgt
   rw [← hspan]
-  exact ker_stalkMap_componentι_le_radical V J hZs i y hy hx
+  exact Stacks.AlgebraicGeometry.VanishingSituation.ker_stalkMap_componentι_le_radical V J hZs i y hy hx
 
 /-- **A section of `ℐ_J` generating `ℐ_J` at `ξ_i` and lying in `𝔪 ℐ_J` at a point of `C_i` gives
 `deg(𝒞_{J/X}|_{C_i}) > 0`**: the section of `𝒞_{J/X}|_{C_i}` it defines is nonzero with a zero,
 so part (2) of [Stacks, Tag 0B40] applies; the nonvanishing loci are compared along `C_i ⟶ X` by
 [Stacks, Tag 0H78]. -/
-private theorem invertibleCurveDegree_conormalOnComponent_pos_of_germ [IsNormal V.X]
+private theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.invertibleCurveDegree_conormalOnComponent_pos_of_germ [Stacks.AlgebraicGeometry.IsNormal V.X]
     (J : V.X.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor J]
     (i : Fin V.numberOfComponents) (τ : Γ(V.X, ⊤)) (hτ : τ ∈ RingHom.ker (J.subschemeι.app ⊤).hom)
-    (hξ : componentGenericPoint V i ∈ J.support)
-    (hτξ : (V.X.presheaf.germ ⊤ (componentGenericPoint V i) (Opens.mem_top _)).hom τ ∉
+    (hξ : Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i ∈ J.support)
+    (hτξ : (V.X.presheaf.germ ⊤ (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i) (Opens.mem_top _)).hom τ ∉
       IsLocalRing.maximalIdeal _ * Stacks.AlgebraicGeometry.stalkIdeal J _ hξ)
-    (y : componentScheme V i) (hy : componentι V i y ∈ J.support)
-    (hτy : (V.X.presheaf.germ ⊤ (componentι V i y) (Opens.mem_top _)).hom τ ∈
+    (y : Stacks.AlgebraicGeometry.VanishingSituation.componentScheme V i) (hy : Stacks.AlgebraicGeometry.VanishingSituation.componentι V i y ∈ J.support)
+    (hτy : (V.X.presheaf.germ ⊤ (Stacks.AlgebraicGeometry.VanishingSituation.componentι V i y) (Opens.mem_top _)).hom τ ∈
       IsLocalRing.maximalIdeal _ * Stacks.AlgebraicGeometry.stalkIdeal J _ hy) :
-    0 < invertibleCurveDegree (V.base.residueField V.closedPoint)
-      (componentToSpecResidueField V i)
-      (topologicalKrullDim_componentScheme_le_one_of_isNormal V i)
-      (conormalOnComponent V J i) := by
+    0 < Stacks.AlgebraicGeometry.invertibleCurveDegree (V.base.residueField V.closedPoint)
+      (Stacks.AlgebraicGeometry.VanishingSituation.componentToSpecResidueField V i)
+      (Stacks.AlgebraicGeometry.VanishingSituation.topologicalKrullDim_componentScheme_le_one_of_isNormal V i)
+      (Stacks.AlgebraicGeometry.VanishingSituation.conormalOnComponent V J i) := by
   let c : (Stacks.Divisors.negativeTwist J).val.obj (op ⊤) :=
     (Stacks.Divisors.kernelIdealSheafIso J).inv.val.app (op ⊤)
       (Stacks.Divisors.mkKernelSection J τ hτ)
   have hc : ((Stacks.Divisors.idealInclusion J).val.app (op ⊤)).hom c = τ :=
     Stacks.Divisors.idealInclusion_val_app_kernelIdealSheafIso_inv J ⊤ _
-  let L : SheafOfModules (structureSheafRing V.X.toRingedSpace) := Stacks.Divisors.negativeTwist J
+  let L : SheafOfModules (Stacks.structureSheafRing V.X.toRingedSpace) := Stacks.Divisors.negativeTwist J
   let LM : V.X.Modules := Stacks.SchemeModulesSpelling.toModules V.X L
   let s : L.sections := Stacks.SheafOfModules.sectionsOfTop (X := V.X.toRingedSpace) L c
-  let σ := Stacks.SheafOfModules.modulePullbackSection (componentι V i).toLRSHom L s
-  have hpre := Stacks.SheafOfModules.preimage_nonvanishingLocus (componentι V i).toLRSHom L s
+  let σ := Stacks.SheafOfModules.modulePullbackSection (Stacks.AlgebraicGeometry.VanishingSituation.componentι V i).toLRSHom L s
+  have hpre := Stacks.SheafOfModules.preimage_nonvanishingLocus (Stacks.AlgebraicGeometry.VanishingSituation.componentι V i).toLRSHom L s
   have hNV : ∀ x : V.X, x ∈ Stacks.SheafOfModules.nonvanishingLocus (X := V.X.toRingedSpace) L s ↔
       (LM.presheaf.germ ⊤ x (Opens.mem_top x)).hom c ∉ Stacks.ModuleStalk.maximalSmul LM x := by
     intro x
@@ -589,14 +589,14 @@ private theorem invertibleCurveDegree_conormalOnComponent_pos_of_germ [IsNormal 
     change x ∈ Stacks.Ample.nonvanishingLocus LM (s.eval (op ⊤)) ↔ _
     rw [Stacks.SheafOfModules.sectionsOfTop_eval_top]
     exact Iff.rfl
-  obtain ⟨y0, hy0⟩ : componentGenericPoint V i ∈ Set.range (componentι V i) := by
-    change componentGenericPoint V i ∈ Set.range (componentIdeal V i).subschemeι
-    rw [Scheme.IdealSheafData.range_subschemeι, coe_support_componentIdeal]
-    exact ⟨componentFiberGenericPoint V i, (componentFiberGenericPoint_spec V i).mem, rfl⟩
+  obtain ⟨y0, hy0⟩ : Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i ∈ Set.range (Stacks.AlgebraicGeometry.VanishingSituation.componentι V i) := by
+    change Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i ∈ Set.range (Stacks.AlgebraicGeometry.VanishingSituation.componentIdeal V i).subschemeι
+    rw [Scheme.IdealSheafData.range_subschemeι, Stacks.AlgebraicGeometry.VanishingSituation.coe_support_componentIdeal]
+    exact ⟨Stacks.AlgebraicGeometry.VanishingSituation.componentFiberGenericPoint V i, (Stacks.AlgebraicGeometry.VanishingSituation.componentFiberGenericPoint_spec V i).mem, rfl⟩
   have hy0NV : y0 ∈ Stacks.SheafOfModules.nonvanishingLocus
-      (X := (componentScheme V i).toRingedSpace) (conormalOnComponent V J i) σ := by
+      (X := (Stacks.AlgebraicGeometry.VanishingSituation.componentScheme V i).toRingedSpace) (Stacks.AlgebraicGeometry.VanishingSituation.conormalOnComponent V J i) σ := by
     rw [← hpre, Set.mem_preimage,
-      show (componentι V i).toLRSHom.base y0 = componentGenericPoint V i from hy0, hNV]
+      show (Stacks.AlgebraicGeometry.VanishingSituation.componentι V i).toLRSHom.base y0 = Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i from hy0, hNV]
     refine Stacks.ModuleStalk.Γgerm_notMem_maximalSmul (Stacks.Divisors.idealInclusion J) _
       (Stacks.AlgebraicGeometry.stalkIdeal J _ hξ)
       (fun U hx t => Stacks.Divisors.germ_idealInclusion_mem_stalkIdeal J _ hξ U hx t) c ?_
@@ -604,9 +604,9 @@ private theorem invertibleCurveDegree_conormalOnComponent_pos_of_germ [IsNormal 
       (((Stacks.Divisors.idealInclusion J).val.app (op ⊤)).hom c) ∉ _
     rwa [hc]
   have hyNV : y ∉ Stacks.SheafOfModules.nonvanishingLocus
-      (X := (componentScheme V i).toRingedSpace) (conormalOnComponent V J i) σ := by
+      (X := (Stacks.AlgebraicGeometry.VanishingSituation.componentScheme V i).toRingedSpace) (Stacks.AlgebraicGeometry.VanishingSituation.conormalOnComponent V J i) σ := by
     rw [← hpre, Set.mem_preimage]
-    change componentι V i y ∉ _
+    change Stacks.AlgebraicGeometry.VanishingSituation.componentι V i y ∉ _
     rw [hNV, not_not]
     refine Stacks.ModuleStalk.Γgerm_mem_maximalSmul (Stacks.Divisors.idealInclusion J)
       (fun W => Stacks.Divisors.idealInclusion_app_injective J W) _
@@ -615,56 +615,56 @@ private theorem invertibleCurveDegree_conormalOnComponent_pos_of_germ [IsNormal 
     change (V.X.presheaf.germ ⊤ _ (Opens.mem_top _)).hom
       (((Stacks.Divisors.idealInclusion J).val.app (op ⊤)).hom c) ∈ _
     rwa [hc]
-  exact vanishingSectionDegreePos (V.base.residueField V.closedPoint) (componentScheme V i)
-    (componentToSpecResidueField V i) inferInstance inferInstance
-    (topologicalKrullDim_componentScheme_le_one_of_isNormal V i)
-    (conormalOnComponent V J i) inferInstance σ
-    (eval_top_ne_zero_of_mem_nonvanishingLocus _ σ hy0NV) ⟨y, hyNV⟩
+  exact Stacks.AlgebraicGeometry.vanishingSectionDegreePos (V.base.residueField V.closedPoint) (Stacks.AlgebraicGeometry.VanishingSituation.componentScheme V i)
+    (Stacks.AlgebraicGeometry.VanishingSituation.componentToSpecResidueField V i) inferInstance inferInstance
+    (Stacks.AlgebraicGeometry.VanishingSituation.topologicalKrullDim_componentScheme_le_one_of_isNormal V i)
+    (Stacks.AlgebraicGeometry.VanishingSituation.conormalOnComponent V J i) inferInstance σ
+    (Stacks.AlgebraicGeometry.eval_top_ne_zero_of_mem_nonvanishingLocus _ σ hy0NV) ⟨y, hyNV⟩
 
 /-- **The function `a^{d_i}` of the source's proof.** Let `a ∈ 𝔪` be nonzero, `e_j` the valuation
 of `a` and `d_j` that of a local equation of `Z` in the discrete valuation ring `𝒪_{X, ξ_j}`, and
 pick `i` with `d_i / e_i` maximal. Then `ξ_i ∈ Z`, and `a^{d_i}` lies in `ℐ_{e_i Z}` at every `ξ_j`
 on `Z` but not in `𝔪 ℐ_{e_i Z}` at `ξ_i`. -/
-private theorem exists_pow_mem_stalkIdeal_pow [IsNormal V.X] (I : V.X.IdealSheafData)
+private theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.exists_pow_mem_stalkIdeal_pow [Stacks.AlgebraicGeometry.IsNormal V.X] (I : V.X.IdealSheafData)
     [Stacks.Divisors.IsEffectiveCartierDivisor I] (hne : I.supportSet.Nonempty)
     (hZs : I.supportSet ⊆ Set.range (V.f.fiberι V.closedPoint)) {a : V.A} (ha0 : a ≠ 0)
     (ham : a ∈ V.maximalIdeal) :
     ∃ i : Fin V.numberOfComponents, ∃ n m : ℕ, 0 < n ∧ 0 < m ∧
-      componentGenericPoint V i ∈ I.support ∧
-      (∀ j (hj : componentGenericPoint V j ∈ (I ^ n).support),
-        (StructureSheaf.toStalk V.A (V.f (componentGenericPoint V j)) ≫
-          V.f.stalkMap (componentGenericPoint V j)).hom a ^ m ∈
-            Stacks.AlgebraicGeometry.stalkIdeal (I ^ n) (componentGenericPoint V j) hj) ∧
-      ∀ hi : componentGenericPoint V i ∈ (I ^ n).support,
-        (StructureSheaf.toStalk V.A (V.f (componentGenericPoint V i)) ≫
-          V.f.stalkMap (componentGenericPoint V i)).hom a ^ m ∉
+      Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i ∈ I.support ∧
+      (∀ j (hj : Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V j ∈ (I ^ n).support),
+        (StructureSheaf.toStalk V.A (V.f (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V j)) ≫
+          V.f.stalkMap (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V j)).hom a ^ m ∈
+            Stacks.AlgebraicGeometry.stalkIdeal (I ^ n) (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V j) hj) ∧
+      ∀ hi : Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i ∈ (I ^ n).support,
+        (StructureSheaf.toStalk V.A (V.f (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i)) ≫
+          V.f.stalkMap (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i)).hom a ^ m ∉
             IsLocalRing.maximalIdeal _ *
-              Stacks.AlgebraicGeometry.stalkIdeal (I ^ n) (componentGenericPoint V i) hi := by
-  have hdim := topologicalKrullDim_component_eq_one_of_isEffectiveCartierDivisor V I hne hZs
+              Stacks.AlgebraicGeometry.stalkIdeal (I ^ n) (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i) hi := by
+  have hdim := Stacks.AlgebraicGeometry.VanishingSituation.topologicalKrullDim_component_eq_one_of_isEffectiveCartierDivisor V I hne hZs
   let ρ : ∀ x : V.X, V.A →+* V.X.presheaf.stalk x := fun x =>
     (StructureSheaf.toStalk V.A (V.f x) ≫ V.f.stalkMap x).hom
-  have hDVR : ∀ j, IsDiscreteValuationRing (V.X.presheaf.stalk (componentGenericPoint V j)) :=
-    fun j => isDiscreteValuationRing_stalk_componentGenericPoint V hdim j
+  have hDVR : ∀ j, IsDiscreteValuationRing (V.X.presheaf.stalk (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V j)) :=
+    fun j => Stacks.AlgebraicGeometry.VanishingSituation.isDiscreteValuationRing_stalk_componentGenericPoint V hdim j
   choose b hb0 hbspan hb1 using fun j =>
-    Stacks.Divisors.exists_stalkIdeal_eq_span_or_eq_one I (componentGenericPoint V j)
-  have haj : ∀ j, ρ (componentGenericPoint V j) a ≠ 0 := fun j h =>
-    ha0 ((baseToStalk_injective V _).eq_iff.mp (h.trans (map_zero _).symm))
+    Stacks.Divisors.exists_stalkIdeal_eq_span_or_eq_one I (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V j)
+  have haj : ∀ j, ρ (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V j) a ≠ 0 := fun j h =>
+    ha0 ((Stacks.AlgebraicGeometry.VanishingSituation.baseToStalk_injective V _).eq_iff.mp (h.trans (map_zero _).symm))
   let e : Fin V.numberOfComponents → ℕ := fun j =>
-    (IsDiscreteValuationRing.addVal _ (ρ (componentGenericPoint V j) a)).toNat
+    (IsDiscreteValuationRing.addVal _ (ρ (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V j) a)).toNat
   let d : Fin V.numberOfComponents → ℕ := fun j => (IsDiscreteValuationRing.addVal _ (b j)).toNat
   have he1 : ∀ j, 1 ≤ e j := fun j =>
-    one_le_toNat_addVal (haj j)
-      (baseToStalk_mem_maximalIdeal V _ (apply_componentGenericPoint V j) ham)
-  obtain ⟨ζ, Zc, hζ⟩ := exists_isGenericPoint_subscheme I hne
-  obtain ⟨j0, hj0⟩ := exists_eq_componentGenericPoint_of_isGenericPoint V I hZs ζ ⟨Zc, hζ⟩
-  have hj0supp : componentGenericPoint V j0 ∈ I.support := by
+    Stacks.AlgebraicGeometry.VanishingSituation.one_le_toNat_addVal (haj j)
+      (Stacks.AlgebraicGeometry.VanishingSituation.baseToStalk_mem_maximalIdeal V _ (Stacks.AlgebraicGeometry.VanishingSituation.apply_componentGenericPoint V j) ham)
+  obtain ⟨ζ, Zc, hζ⟩ := Stacks.AlgebraicGeometry.VanishingSituation.exists_isGenericPoint_subscheme I hne
+  obtain ⟨j0, hj0⟩ := Stacks.AlgebraicGeometry.VanishingSituation.exists_eq_componentGenericPoint_of_isGenericPoint V I hZs ζ ⟨Zc, hζ⟩
+  have hj0supp : Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V j0 ∈ I.support := by
     rw [← hj0]
     exact ζ.property
-  have hd0 : 1 ≤ d j0 := one_le_toNat_addVal (hb0 j0)
+  have hd0 : 1 ≤ d j0 := Stacks.AlgebraicGeometry.VanishingSituation.one_le_toNat_addVal (hb0 j0)
     (Stacks.AlgebraicGeometry.stalkIdeal_le_maximalIdeal I _ hj0supp
       (hbspan j0 hj0supp ▸ Ideal.mem_span_singleton_self _))
-  obtain ⟨i, hdi, hratio⟩ := exists_pos_forall_mul_le_mul d e he1 j0 hd0
-  have hisupp : componentGenericPoint V i ∈ I.support := by
+  obtain ⟨i, hdi, hratio⟩ := Stacks.AlgebraicGeometry.VanishingSituation.exists_pos_forall_mul_le_mul d e he1 j0 hd0
+  have hisupp : Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i ∈ I.support := by
     by_contra h
     have : d i = 0 := by
       change (IsDiscreteValuationRing.addVal _ (b i)).toNat = 0
@@ -673,19 +673,19 @@ private theorem exists_pow_mem_stalkIdeal_pow [IsNormal V.X] (I : V.X.IdealSheaf
     omega
   have hsupp : (I ^ e i).support = I.support := I.support_pow _ (Nat.one_le_iff_ne_zero.mp (he1 i))
   refine ⟨i, e i, d i, he1 i, hdi, hisupp, fun j hj => ?_, fun hi => ?_⟩
-  · have hxI : componentGenericPoint V j ∈ I.support := hsupp ▸ hj
-    change ρ (componentGenericPoint V j) a ^ d i ∈ _
+  · have hxI : Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V j ∈ I.support := hsupp ▸ hj
+    change ρ (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V j) a ^ d i ∈ _
     rw [Stacks.AlgebraicGeometry.stalkIdeal_pow I _ _ hj hxI, hbspan j hxI,
       Ideal.span_singleton_pow, Ideal.mem_span_singleton,
-      dvd_iff_toNat_addVal_le (pow_ne_zero _ (hb0 j)) (pow_ne_zero _ (haj j)),
-      toNat_addVal_pow (hb0 j), toNat_addVal_pow (haj j), mul_comm (e i)]
+      Stacks.AlgebraicGeometry.VanishingSituation.dvd_iff_toNat_addVal_le (pow_ne_zero _ (hb0 j)) (pow_ne_zero _ (haj j)),
+      Stacks.AlgebraicGeometry.VanishingSituation.toNat_addVal_pow (hb0 j), Stacks.AlgebraicGeometry.VanishingSituation.toNat_addVal_pow (haj j), mul_comm (e i)]
     exact hratio j
-  · change ρ (componentGenericPoint V i) a ^ d i ∉ _
+  · change ρ (Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i) a ^ d i ∉ _
     rw [Stacks.AlgebraicGeometry.stalkIdeal_pow I _ _ hi hisupp, hbspan i hisupp,
       Ideal.span_singleton_pow]
-    refine notMem_maximalIdeal_mul_span_singleton (pow_ne_zero _ (haj i))
+    refine Stacks.AlgebraicGeometry.VanishingSituation.notMem_maximalIdeal_mul_span_singleton (pow_ne_zero _ (haj i))
       (pow_ne_zero _ (hb0 i)) ?_
-    rw [toNat_addVal_pow (haj i), toNat_addVal_pow (hb0 i)]
+    rw [Stacks.AlgebraicGeometry.VanishingSituation.toNat_addVal_pow (haj i), Stacks.AlgebraicGeometry.VanishingSituation.toNat_addVal_pow (hb0 i)]
     exact mul_comm _ _
 
 /-- In Situation [Stacks, Tag 0AX8] let `X` be normal and let `Z ⊆ X` be a nonempty effective
@@ -707,19 +707,19 @@ Cartier divisor Z of X contained set theoretically in the special fibre, there i
 C_i of the special fibre with C_i contained in Z and deg(C_{Z/X}|_{C_i}) > 0; the \
 dimension-one observation following Situation 0AX8, the section built from Lemma 0AX9 and part \
 (2) of Tag 0B40 are all proved in the library"]
-theorem exists_subset_invertibleCurveDegree_conormalOnComponent_pos [IsNormal V.X]
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.exists_subset_invertibleCurveDegree_conormalOnComponent_pos [Stacks.AlgebraicGeometry.IsNormal V.X]
     (I : V.X.IdealSheafData) [hI : Stacks.Divisors.IsEffectiveCartierDivisor I]
     (hne : I.supportSet.Nonempty)
     (hZs : I.supportSet ⊆ Set.range (V.f.fiberι V.closedPoint)) :
-    ∃ i : Fin V.numberOfComponents, componentInSource V i ⊆ I.supportSet ∧
-      0 < invertibleCurveDegree (V.base.residueField V.closedPoint)
-        (componentToSpecResidueField V i)
-        (topologicalKrullDim_componentScheme_le_one_of_isNormal V i)
-        (conormalOnComponent V I i) := by
-  have hdim := topologicalKrullDim_component_eq_one_of_isEffectiveCartierDivisor V I hne hZs
-  obtain ⟨a, ha0, ham, hpts⟩ := exists_ne_zero_mem_maximalIdeal_factorization V hdim
-  obtain ⟨i, n, m, hn, hm, hi, hmem, hnot⟩ := exists_pow_mem_stalkIdeal_pow V I hne hZs ha0 ham
-  have hCi := componentInSource_subset_supportSet V I i hi
+    ∃ i : Fin V.numberOfComponents, Stacks.AlgebraicGeometry.VanishingSituation.componentInSource V i ⊆ I.supportSet ∧
+      0 < Stacks.AlgebraicGeometry.invertibleCurveDegree (V.base.residueField V.closedPoint)
+        (Stacks.AlgebraicGeometry.VanishingSituation.componentToSpecResidueField V i)
+        (Stacks.AlgebraicGeometry.VanishingSituation.topologicalKrullDim_componentScheme_le_one_of_isNormal V i)
+        (Stacks.AlgebraicGeometry.VanishingSituation.conormalOnComponent V I i) := by
+  have hdim := Stacks.AlgebraicGeometry.VanishingSituation.topologicalKrullDim_component_eq_one_of_isEffectiveCartierDivisor V I hne hZs
+  obtain ⟨a, ha0, ham, hpts⟩ := Stacks.AlgebraicGeometry.VanishingSituation.exists_ne_zero_mem_maximalIdeal_factorization V hdim
+  obtain ⟨i, n, m, hn, hm, hi, hmem, hnot⟩ := Stacks.AlgebraicGeometry.VanishingSituation.exists_pow_mem_stalkIdeal_pow V I hne hZs ha0 ham
+  have hCi := Stacks.AlgebraicGeometry.VanishingSituation.componentInSource_subset_supportSet V I i hi
   refine ⟨i, hCi, ?_⟩
   have hsupp : (I ^ n).support = I.support := I.support_pow n hn.ne'
   have hZs' : (I ^ n).supportSet ⊆ Set.range (V.f.fiberι V.closedPoint) :=
@@ -729,25 +729,25 @@ theorem exists_subset_invertibleCurveDegree_conormalOnComponent_pos [IsNormal V.
       (StructureSheaf.toStalk V.A (V.f x) ≫ V.f.stalkMap x).hom a ^ m := by
     intro x
     simp only [τ, map_pow]
-    rw [germ_appTop_algebraMap]
-  have hτ := mem_ker_subschemeι_app_of_germ_mem_stalkIdeal V (I ^ n) hZs' τ fun j hj => by
+    rw [Stacks.AlgebraicGeometry.VanishingSituation.germ_appTop_algebraMap]
+  have hτ := Stacks.AlgebraicGeometry.VanishingSituation.mem_ker_subschemeι_app_of_germ_mem_stalkIdeal V (I ^ n) hZs' τ fun j hj => by
     rw [hτgerm]
     exact hmem j hj
   obtain ⟨y, -, hyC, hynot, g, h', hgm, hgne, hfa⟩ := hpts i
-  have hxI' : componentι V i y ∈ I.supportSet := hCi hyC
-  have hxI : componentι V i y ∈ I.support := by simpa using hxI'
-  have hy : componentι V i y ∈ (I ^ n).support := hsupp ▸ hxI
-  have hξ : componentGenericPoint V i ∈ (I ^ n).support := hsupp ▸ hi
-  have hpos := invertibleCurveDegree_conormalOnComponent_pos_of_germ V (I ^ n) i τ hτ hξ
+  have hxI' : Stacks.AlgebraicGeometry.VanishingSituation.componentι V i y ∈ I.supportSet := hCi hyC
+  have hxI : Stacks.AlgebraicGeometry.VanishingSituation.componentι V i y ∈ I.support := by simpa using hxI'
+  have hy : Stacks.AlgebraicGeometry.VanishingSituation.componentι V i y ∈ (I ^ n).support := hsupp ▸ hxI
+  have hξ : Stacks.AlgebraicGeometry.VanishingSituation.componentGenericPoint V i ∈ (I ^ n).support := hsupp ▸ hi
+  have hpos := Stacks.AlgebraicGeometry.VanishingSituation.invertibleCurveDegree_conormalOnComponent_pos_of_germ V (I ^ n) i τ hτ hξ
     (by
       rw [hτgerm]
       exact hnot hξ) y hy
-    (mem_maximalIdeal_mul_stalkIdeal_of_dvd V (I ^ n) hZs' i y hynot hy hgm hgne
+    (Stacks.AlgebraicGeometry.VanishingSituation.mem_maximalIdeal_mul_stalkIdeal_of_dvd V (I ^ n) hZs' i y hynot hy hgm hgne
       (Stacks.Divisors.germ_mem_stalkIdeal_of_mem_ker (I ^ n) ⊤ _ hy (Opens.mem_top _) τ hτ) (by
-        rw [hτgerm, show (StructureSheaf.toStalk V.A (V.f (componentι V i y)) ≫
-          V.f.stalkMap (componentι V i y)).hom a = g * h' from hfa]
+        rw [hτgerm, show (StructureSheaf.toStalk V.A (V.f (Stacks.AlgebraicGeometry.VanishingSituation.componentι V i y)) ≫
+          V.f.stalkMap (Stacks.AlgebraicGeometry.VanishingSituation.componentι V i y)).hom a = g * h' from hfa]
         exact (dvd_mul_right g h').trans (dvd_pow_self _ hm.ne')))
-  rw [invertibleCurveDegree_conormalOnComponent_pow V I i n] at hpos
+  rw [Stacks.AlgebraicGeometry.VanishingSituation.invertibleCurveDegree_conormalOnComponent_pow V I i n] at hpos
   exact pos_of_mul_pos_right hpos (by positivity)
 
 /-- In Situation [Stacks, Tag 0AX8] with `X` normal, the conormal sheaf of a nonempty effective
@@ -759,19 +759,19 @@ and so would have degree zero. -/
 nonempty effective Cartier divisor Z of X contained set theoretically in the special fibre is \
 not trivial, derived from the precise clause since a trivial conormal sheaf restricts to a \
 sheaf of degree zero on C_i"]
-theorem not_isTrivial_conormalSheaf_of_nonempty [IsNormal V.X] (I : V.X.IdealSheafData)
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.not_isTrivial_conormalSheaf_of_nonempty [Stacks.AlgebraicGeometry.IsNormal V.X] (I : V.X.IdealSheafData)
     [Stacks.Divisors.IsEffectiveCartierDivisor I] (hne : I.supportSet.Nonempty)
     (hZs : I.supportSet ⊆ Set.range (V.f.fiberι V.closedPoint)) :
-    ¬ SheafOfModules.IsTrivial I.subscheme.presheaf I.subscheme.ringCatSheaf.property
+    ¬ Stacks.AlgebraicGeometry.SheafOfModules.IsTrivial I.subscheme.presheaf I.subscheme.ringCatSheaf.property
       (Stacks.Conormal.conormalSheaf I.subschemeι) := by
   rintro ⟨e⟩
-  obtain ⟨i, hCi, hdeg⟩ := exists_subset_invertibleCurveDegree_conormalOnComponent_pos V I hne hZs
-  have hiso : conormalOnComponent V I i ≅
-      SheafOfModules.unit (componentScheme V i).ringCatSheaf :=
-    (conormalOnComponentIso V I i hCi).symm ≪≫
-      Stacks.AmplePullback.modulePullbackIsoUnitModule (componentToDivisor V I i hCi) _ e
-  rw [invertibleCurveDegree_eq_zero_of_iso_unit (V.base.residueField V.closedPoint)
-    (componentToSpecResidueField V i) _ _ hiso] at hdeg
+  obtain ⟨i, hCi, hdeg⟩ := Stacks.AlgebraicGeometry.VanishingSituation.exists_subset_invertibleCurveDegree_conormalOnComponent_pos V I hne hZs
+  have hiso : Stacks.AlgebraicGeometry.VanishingSituation.conormalOnComponent V I i ≅
+      SheafOfModules.unit (Stacks.AlgebraicGeometry.VanishingSituation.componentScheme V i).ringCatSheaf :=
+    (Stacks.AlgebraicGeometry.VanishingSituation.conormalOnComponentIso V I i hCi).symm ≪≫
+      Stacks.AmplePullback.modulePullbackIsoUnitModule (Stacks.AlgebraicGeometry.VanishingSituation.componentToDivisor V I i hCi) _ e
+  rw [Stacks.AlgebraicGeometry.invertibleCurveDegree_eq_zero_of_iso_unit (V.base.residueField V.closedPoint)
+    (Stacks.AlgebraicGeometry.VanishingSituation.componentToSpecResidueField V i) _ _ hiso] at hdeg
   exact hdeg.false
 
 end AlgebraicGeometry.VanishingSituation

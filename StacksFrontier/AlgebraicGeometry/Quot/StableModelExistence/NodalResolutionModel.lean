@@ -48,16 +48,16 @@ If `f : X ⟶ Spec R` is at-worst-nodal of relative dimension one and its fibre 
 point is smooth, then the local ring of `X` at every point not over the closed point of `Spec R`
 is regular. -/
 public theorem isRegularLocalRing_stalk_of_ne_closedPoint {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of R)) (hf : IsAtWorstNodalOfRelativeDimensionOne f)
+    (f : X ⟶ Spec (.of R)) (hf : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f)
     (hsmooth : Smooth (f.fiberToSpecResidueField (⊥ : PrimeSpectrum R))) (y : X)
     (hy : f.base y ≠ IsLocalRing.closedPoint R) : IsRegularLocalRing (X.presheaf.stalk y) := by
-  have := locallyOfFinitePresentation hf.1.1
+  have := AlgebraicGeometry.locallyOfFinitePresentation hf.1.1
   have h : f.base y = (⊥ : PrimeSpectrum R) := PrimeSpectrum.ext (by
     by_contra h0
     exact hy (PrimeSpectrum.ext (IsLocalRing.eq_maximalIdeal
       (Ring.DimensionLEOne.maximalOfPrime h0 (f.base y).isPrime))))
   refine isRegularLocalRing_stalk_of_smoothAt f y
-    (smoothAt_of_flat_of_smoothAt_fiber f (flat hf.1.1) y ?_)
+    (AlgebraicGeometry.smoothAt_of_flat_of_smoothAt_fiber f (AlgebraicGeometry.flat hf.1.1) y ?_)
   rw [← h] at hsmooth
   exact (InfinitesimalLifting.smooth_iff_forall_smoothAt _).mp hsmooth _
 
@@ -65,7 +65,7 @@ public theorem isRegularLocalRing_stalk_of_ne_closedPoint {X : Scheme.{u}}
 with smooth generic fibre, every point of the generic fibre of `X` is regular, so the composite
 `h : Y ⟶ X` of a `NodalBlowupChain` is an isomorphism over it. -/
 public theorem NodalBlowupChain.isIso_genericFiberMap {X : Scheme.{u}} {f : X ⟶ Spec (.of R)}
-    (hf : IsAtWorstNodalOfRelativeDimensionOne f)
+    (hf : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f)
     (hsmooth : Smooth (f.fiberToSpecResidueField (⊥ : PrimeSpectrum R))) {Y : Scheme.{u}}
     {h : Y ⟶ X} (hc : NodalBlowupChain f Y h) :
     IsIso (genericFiberMapOfHomOver (K := K) (h ≫ f) f h rfl) := by
@@ -77,10 +77,10 @@ public theorem NodalBlowupChain.isIso_genericFiberMap {X : Scheme.{u}} {f : X �
     refine isRegularLocalRing_stalk_of_ne_closedPoint f hf hsmooth y ?_
     rw [← ht]
     exact genericFiberSpec_ne_closedPoint t
-  let eg : pullback f ι ≅ V.toScheme :=
+  let eg : Limits.pullback f ι ≅ V.toScheme :=
     IsOpenImmersion.isoOfRangeEq (pullback.fst f ι) V.ι (by
       rw [IsOpenImmersion.range_pullbackFst, Scheme.Opens.range_ι])
-  let ep : pullback (h ≫ f) ι ≅ (h ⁻¹ᵁ V).toScheme :=
+  let ep : Limits.pullback (h ≫ f) ι ≅ (h ⁻¹ᵁ V).toScheme :=
     IsOpenImmersion.isoOfRangeEq (pullback.fst (h ≫ f) ι) (h ⁻¹ᵁ V).ι (by
       rw [IsOpenImmersion.range_pullbackFst, Scheme.Opens.range_ι]
       rfl)
@@ -101,13 +101,13 @@ identification of the generic fibre transports along `h` to an identification `e
 `Y` a model of `C` and `h` a morphism of models. -/
 public theorem exists_nodalBlowupChain_isRegular_isModelHom {C X : Scheme.{u}}
     (c : C ⟶ Spec (.of K)) [Smooth c] (f : X ⟶ Spec (.of R)) [IsProper f]
-    (hf : IsAtWorstNodalOfRelativeDimensionOne f)
-    (e : C ≅ pullback f (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (hf : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f)
+    (e : C ≅ Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap R K))))
     (hmod : IsModel c f e) [CompactSpace X]
     (hsm : Smooth (f.fiberToSpecResidueField (⊥ : PrimeSpectrum R))) :
-    ∃ (Y : Scheme.{u}) (h : Y ⟶ X), NodalBlowupChain f Y h ∧ IsRegular Y ∧
+    ∃ (Y : Scheme.{u}) (h : Y ⟶ X), NodalBlowupChain f Y h ∧ AlgebraicGeometry.IsRegular Y ∧
       IsProper (h ≫ f) ∧
-      ∃ eY : C ≅ pullback (h ≫ f) (Spec.map (CommRingCat.ofHom (algebraMap R K))),
+      ∃ eY : C ≅ Limits.pullback (h ≫ f) (Spec.map (CommRingCat.ofHom (algebraMap R K))),
         IsModel c (h ≫ f) eY ∧ IsModelHom (h ≫ f) f eY e h := by
   obtain ⟨Y, h, hc, hreg⟩ := exists_nodalBlowupChain_isRegular f hf hsm
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
@@ -115,7 +115,7 @@ public theorem exists_nodalBlowupChain_isRegular_isModelHom {C X : Scheme.{u}}
   have hnod := hc.isAtWorstNodalOfRelativeDimensionOne hf
   have := hc.isIso_genericFiberMap (K := K) hf hsm
   let G := genericFiberMapOfHomOver (K := K) (h ≫ f) f h rfl
-  refine ⟨Y, h, hc, hreg, inferInstance, e ≪≫ (asIso G).symm, ⟨flat hnod.1.1, inferInstance,
+  refine ⟨Y, h, hc, hreg, inferInstance, e ≪≫ (asIso G).symm, ⟨AlgebraicGeometry.flat hnod.1.1, inferInstance,
     inferInstance, ?_⟩, rfl, ?_⟩
   · obtain ⟨-, -, -, hc'⟩ := hmod
     simp only [Iso.trans_hom, Iso.symm_hom, asIso_inv, Category.assoc]

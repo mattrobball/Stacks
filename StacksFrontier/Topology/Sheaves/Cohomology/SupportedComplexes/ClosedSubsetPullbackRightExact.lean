@@ -43,38 +43,38 @@ variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
 
 /-- **Pullback of sheaves of modules along a morphism of ringed spaces preserves all colimits.** -/
 @[sga "4 IV 13.6" "ringed spaces, u*"]
-theorem preservesColimits_modulePullback : PreservesColimits (modulePullback f) :=
-  (modulePullbackPushforwardAdjunction f).leftAdjoint_preservesColimits
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.preservesColimits_modulePullback : PreservesColimits (Stacks.RingedSpaceModuleAdjunction.modulePullback f) :=
+  (Stacks.RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction f).leftAdjoint_preservesColimits
 
 /-- **Pullback of sheaves of modules along a morphism of ringed spaces is right exact**: it
 preserves finite colimits. -/
-theorem preservesFiniteColimits_modulePullback :
-    PreservesFiniteColimits (modulePullback f) :=
-  have := preservesColimits_modulePullback f
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.preservesFiniteColimits_modulePullback :
+    PreservesFiniteColimits (Stacks.RingedSpaceModuleAdjunction.modulePullback f) :=
+  have := Stacks.RingedSpaceModuleAdjunction.preservesColimits_modulePullback f
   inferInstance
 
 /-- **Module pullback is an exact functor as soon as it is left exact**: if it preserves finite
 limits, it belongs to `CategoryTheory.exactFunctor`. -/
-theorem exactFunctor_modulePullback_of_preservesFiniteLimits
-    (h : PreservesFiniteLimits (modulePullback f)) :
-    exactFunctor (SheafOfModules.{u} (structureSheafRing Y))
-      (SheafOfModules.{u} (structureSheafRing X)) (modulePullback f) :=
-  ⟨h, preservesFiniteColimits_modulePullback f⟩
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.exactFunctor_modulePullback_of_preservesFiniteLimits
+    (h : PreservesFiniteLimits (Stacks.RingedSpaceModuleAdjunction.modulePullback f)) :
+    exactFunctor (SheafOfModules.{u} (Stacks.structureSheafRing Y))
+      (SheafOfModules.{u} (Stacks.structureSheafRing X)) (Stacks.RingedSpaceModuleAdjunction.modulePullback f) :=
+  ⟨h, Stacks.RingedSpaceModuleAdjunction.preservesFiniteColimits_modulePullback f⟩
 
 end RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.SupportedComplexes
 
-open RingedSpaceModuleAdjunction
+open _root_.RingedSpaceModuleAdjunction
 
 /-- Pullback of sheaves of modules along the inclusion of a closed subset `Z` of `X` is an exact
 functor as soon as it preserves finite limits. -/
 theorem pullbackExact_of_preservesFiniteLimits (X : RingedSpace.{u, u}) (Z : Set X.carrier)
-    (h : PreservesFiniteLimits (modulePullback (closedSubsetInclusion X Z))) :
+    (h : PreservesFiniteLimits (RingedSpaceModuleAdjunction.modulePullback (closedSubsetInclusion X Z))) :
     exactFunctor (SheafOfModules.{u} (structureSheafRing X))
       (SheafOfModules.{u} (structureSheafRing (closedSubsetRingedSpace X Z)))
-      (modulePullback (closedSubsetInclusion X Z)) :=
-  exactFunctor_modulePullback_of_preservesFiniteLimits _ h
+      (RingedSpaceModuleAdjunction.modulePullback (closedSubsetInclusion X Z)) :=
+  RingedSpaceModuleAdjunction.exactFunctor_modulePullback_of_preservesFiniteLimits _ h
 
 end Stacks.Cohomology.SupportedComplexes
 

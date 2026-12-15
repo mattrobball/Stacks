@@ -83,7 +83,7 @@ Clause (5) is read with `V(f) = V(I)` and "`A_f` is `(S₂)`" = "`X \ Y` is `(S�
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits IsLocalRing TopologicalSpace
-open IrreducibleClosedsCodim
+open _root_.Stacks.IrreducibleClosedsCodim
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -530,14 +530,14 @@ public theorem exists_depth_add_dim_le_completedStalkDepth_of_free
   obtain ⟨K, hK⟩ := hdual
   have hcatA : Ring.IsUniversallyCatenary S.A :=
     Dualizing.isUniversallyCatenary_of_isDualizingComplex hK
-  have _ : IsNoetherian S.U.toScheme := by
+  have _ : AlgebraicGeometry.IsNoetherian S.U.toScheme := by
     have _ : IsLocallyNoetherian S.U.toScheme :=
       isLocallyNoetherian_of_isOpenImmersion S.U.ι
     have _ : CompactSpace S.U :=
       isCompact_iff_compactSpace.mp
         (TopologicalSpace.NoetherianSpace.isCompact (S.U : Set S.X))
-    exact (isNoetherian_iff S.U.toScheme).2 ⟨inferInstance, inferInstance⟩
-  have hI0max : IdealSheafData.stalk (idealOnOpen S) y ≤
+    exact (AlgebraicGeometry.isNoetherian_iff S.U.toScheme).2 ⟨inferInstance, inferInstance⟩
+  have hI0max : AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ≤
       maximalIdeal (S.U.toScheme.presheaf.stalk y) := stalk_idealOnOpen_le_maximalIdeal S y z hyz
   have hlocRhat : IsLocalRing (completedLocalRing (idealOnOpen S) y) :=
     Stacks.AdicCompletionDimension.isLocalRing_adicCompletion_of_le_maximalIdeal _ hI0max
@@ -575,11 +575,11 @@ public theorem exists_depth_add_dim_le_completedStalkDepth_of_free
           (maximalIdeal (Localization.AtPrime p.asIdeal)) (Localization.AtPrime p.asIdeal) ≤
         completedStalkDepth (idealOnOpen S) F y p :=
     AlgebraicGeometry.depth_le_depth_of_free _ _
-  have hI0eq : IdealSheafData.stalk (idealOnOpen S) y = S.I.map (baseToPointStalk S y) :=
+  have hI0eq : AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y = S.I.map (baseToPointStalk S y) :=
     stalk_idealOnOpen_eq_map S y
   let P : Ideal S.A := pT.comap (baseToPointStalk S y)
   have _ : P.IsPrime := Ideal.IsPrime.comap _
-  have hI0notpT : ¬ IdealSheafData.stalk (idealOnOpen S) y ≤ pT := fun h =>
+  have hI0notpT : ¬ AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ≤ pT := fun h =>
     hpJ (Ideal.map_le_iff_le_comap.2 h)
   have hPnot : ¬ S.I ≤ P := fun hIP =>
     hI0notpT (by rw [hI0eq, Ideal.map_le_iff_le_comap]; exact hIP)
@@ -622,7 +622,7 @@ public theorem exists_depth_add_dim_le_completedStalkDepth_of_free
     exact localQuotientDimAddGlobalQuotientDim hcatA P q.asIdeal hPq
   have hsumStalk := Module.depth_add_ringKrullDim_quotient_adicCompletion
     (S.U.toScheme.presheaf.stalk y) hdualT
-    (IdealSheafData.stalk (idealOnOpen S) y) hI0max
+    (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y) hI0max
     (S.U.toScheme.presheaf.stalk y) pT p.asIdeal
   have hsumSimple :
       (Module.depth (Localization.AtPrime p.asIdeal)

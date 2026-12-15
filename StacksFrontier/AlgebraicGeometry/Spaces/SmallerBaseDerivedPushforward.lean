@@ -37,6 +37,7 @@ functors (`CategoryTheory.Functor.rightDerivedNatIso`) concludes.
 * [Stacks Project, Tag 0DKX](https://stacks.math.columbia.edu/tag/0DKX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isRightDerivedFunctor_derivedModulePushforward
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -46,13 +47,14 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {W S : Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
+variable (B : BigFppfSite.{u}) {W S : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
   (h : B.obj hW ⟶ B.obj hS)
 
 section Derived
@@ -60,10 +62,10 @@ section Derived
 attribute [local instance 10000] HasDerivedCategory.standard
 
 variable {Z₁ Z₂ : AlgebraicSpaces B W hW} {Y₁ Y₂ : AlgebraicSpaces B S hS}
-  (ε₁ : (OverShriek.relocalizePresheafFunctor h).obj Z₁.obj ≅ Y₁.obj)
-  (ε₂ : (OverShriek.relocalizePresheafFunctor h).obj Z₂.obj ≅ Y₂.obj)
+  (ε₁ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₁.obj ≅ Y₁.obj)
+  (ε₂ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₂.obj ≅ Y₂.obj)
   {f : Z₁ ⟶ Z₂} {g : Y₁ ⟶ Y₂}
-  (hfg : ε₁.hom ≫ g.hom = (OverShriek.relocalizePresheafFunctor h).map f.hom ≫ ε₂.hom)
+  (hfg : ε₁.hom ≫ g.hom = (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f.hom ≫ ε₂.hom)
 
 /-- The degreewise comparison of the two derivable functors: the degreewise direct image along
 `g` followed by the change of base, and the change of base followed by the degreewise direct
@@ -165,3 +167,4 @@ end Derived
 end AlgebraicGeometry.Space
 
 end
+end Stacks

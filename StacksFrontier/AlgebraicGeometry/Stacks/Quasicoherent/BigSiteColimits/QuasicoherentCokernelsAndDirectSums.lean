@@ -69,17 +69,19 @@ small-étale counterpart.
 * [Stacks Project, Tag 03M1](https://stacks.math.columbia.edu/tag/03M1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v w u
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **Stacks 03DX for the affine slices of the fppf site associated with a category fibred in
 groupoids.**  A quasi-coherent module on that site has a global presentation after restriction
@@ -90,8 +92,8 @@ with its span hypothesis discharged by
 `AlgebraicGeometry.FibredSite.isAffineLocallySpanned_of_isQuasicoherentOnSite`. -/
 theorem hasGlobalPresentation_over_of_isQuasicoherentOnSite
     (M : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
-    (hM : M.IsQuasicoherentOnSite) (i : AffineObjects B S hS p) :
-    (M.over (affineObj B S hS p i)).HasGlobalPresentation :=
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (i : AffineObjects B S hS p) :
+    (SheafOfModules.HasGlobalPresentation (M.over (affineObj B S hS p i))) :=
   hasGlobalPresentation_over_of_isLocallySpannedBySections B S hS p hp
     (isAffineLocallySpanned_of_isQuasicoherentOnSite B S hS p hp) M hM i
 
@@ -147,11 +149,12 @@ clause of Stacks 03M1 is about the small étale site of an algebraic space and i
 statement. -/
 theorem isQuasicoherentOnSite_coprod {ι : Type u}
     (F : ι → SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
-    [HasCoproduct F] (hF : ∀ i, (F i).IsQuasicoherentOnSite) :
-    (∐ F).IsQuasicoherentOnSite :=
+    [HasCoproduct F] (hF : ∀ i, (SheafOfModules.IsQuasicoherentOnSite (F i))) :
+    (SheafOfModules.IsQuasicoherentOnSite (∐ F)) :=
   have := isClosedUnderColimitsOfShape_isQuasicoherentOnSite B S hS p hp (Discrete ι)
   ObjectProperty.prop_colimit _ (Discrete.functor F) fun j ↦ hF j.as
 
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

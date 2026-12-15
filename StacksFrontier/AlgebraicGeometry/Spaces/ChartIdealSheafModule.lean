@@ -142,7 +142,7 @@ end Stacks.Conormal
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The kernel of the base changed closed immersion on functions -/
 
@@ -156,11 +156,11 @@ No affineness is assumed.  The companion
 `AlgebraicGeometry.Space.ker_chartBaseChangeHom` compares the whole ideal sheaves and does need
 the chart scheme to be affine, an ideal sheaf on an affine scheme being determined by its ideal
 of global sections. -/
-theorem ker_appTop_chartBaseChangeHom (X : AlgebraicSpaces B S hS)
-    (Z : ClosedSubspaces B S hS X.obj) (A : SmallEtale B S hS X.obj) :
-    RingHom.ker (chartBaseChangeHom B S hS X Z A).appTop.hom =
-      definingIdealAt B S hS X Z (op A) := by
-  have h := definingIdealAt_eq_ker B S hS X Z A
+theorem _root_.Stacks.AlgebraicGeometry.Space.ker_appTop_chartBaseChangeHom (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    RingHom.ker (Stacks.AlgebraicGeometry.Space.chartBaseChangeHom B S hS X Z A).appTop.hom =
+      Stacks.AlgebraicGeometry.Space.definingIdealAt B S hS X Z (op A) := by
+  have h := Stacks.AlgebraicGeometry.Space.definingIdealAt_eq_ker B S hS X Z A
   rw [Scheme.Γ_map_op] at h
   exact h.symm
 
@@ -173,25 +173,25 @@ out by `V`.
 
 This is `AlgebraicGeometry.Space.ker_rep_snd_eq_idealSheafDataOfChart` read over `V` through
 Mathlib's `AlgebraicGeometry.Scheme.Hom.ker_apply`. -/
-theorem ker_app_chartBaseChangeHom (X : AlgebraicSpaces B S hS)
-    (Z : ClosedSubspaces B S hS X.obj) (A : SmallEtale B S hS X.obj)
-    (V : (chartScheme A).affineOpens) :
-    RingHom.ker ((chartBaseChangeHom B S hS X Z A).app V.val).hom =
-      openChartIdeal B S hS X (definingIdealSheaf B S hS X Z) A V.val :=
-  (Scheme.Hom.ker_apply (chartBaseChangeHom B S hS X Z A) V).symm.trans
-    (congrArg (fun J : (chartScheme A).IdealSheafData => J.ideal V)
-      (ker_rep_snd_eq_idealSheafDataOfChart B S hS X Z A))
+theorem _root_.Stacks.AlgebraicGeometry.Space.ker_app_chartBaseChangeHom (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (V : (Stacks.AlgebraicGeometry.Space.chartScheme A).affineOpens) :
+    RingHom.ker ((Stacks.AlgebraicGeometry.Space.chartBaseChangeHom B S hS X Z A).app V.val).hom =
+      Stacks.AlgebraicGeometry.Space.openChartIdeal B S hS X (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z) A V.val :=
+  (Scheme.Hom.ker_apply (Stacks.AlgebraicGeometry.Space.chartBaseChangeHom B S hS X Z A) V).symm.trans
+    (congrArg (fun J : (Stacks.AlgebraicGeometry.Space.chartScheme A).IdealSheafData => J.ideal V)
+      (Stacks.AlgebraicGeometry.Space.ker_rep_snd_eq_idealSheafDataOfChart B S hS X Z A))
 
 /-- **The sections of the defining ideal sheaf over an affine open of a chart, as a membership
 criterion.**  A regular function on an affine open `V` of an étale chart `A` of `X` lies in the
 ideal of sections of `𝓘_Z` over the chart cut out by `V` exactly when pullback along the closed
 immersion `Z ×_X A ⟶ chartScheme A` kills it. -/
-theorem mem_openChartIdeal_iff (X : AlgebraicSpaces B S hS)
-    (Z : ClosedSubspaces B S hS X.obj) (A : SmallEtale B S hS X.obj)
-    (V : (chartScheme A).affineOpens) (y : Γ(chartScheme A, V.val)) :
-    y ∈ openChartIdeal B S hS X (definingIdealSheaf B S hS X Z) A V.val ↔
-      ((chartBaseChangeHom B S hS X Z A).app V.val).hom y = 0 := by
-  rw [← ker_app_chartBaseChangeHom B S hS X Z A V]
+theorem _root_.Stacks.AlgebraicGeometry.Space.mem_openChartIdeal_iff (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (V : (Stacks.AlgebraicGeometry.Space.chartScheme A).affineOpens) (y : Γ(Stacks.AlgebraicGeometry.Space.chartScheme A, V.val)) :
+    y ∈ Stacks.AlgebraicGeometry.Space.openChartIdeal B S hS X (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z) A V.val ↔
+      ((Stacks.AlgebraicGeometry.Space.chartBaseChangeHom B S hS X Z A).app V.val).hom y = 0 := by
+  rw [← Stacks.AlgebraicGeometry.Space.ker_app_chartBaseChangeHom B S hS X Z A V]
   exact RingHom.mem_ker
 
 /-! ### The identification of the two ideal sheaves on sections -/
@@ -205,15 +205,15 @@ sections of the defining ideal sheaf `𝓘_Z` over the étale chart cut out by `
 
 `Stacks.Conormal.idealSheafSectionsIso` computes the left-hand side as the kernel of the map on
 functions, and `AlgebraicGeometry.Space.ker_app_chartBaseChangeHom` identifies that kernel. -/
-noncomputable def chartIdealSheafSectionsIso (X : AlgebraicSpaces B S hS)
-    (Z : ClosedSubspaces B S hS X.obj) (A : SmallEtale B S hS X.obj)
-    (V : (chartScheme A).affineOpens) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartIdealSheafSectionsIso (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (V : (Stacks.AlgebraicGeometry.Space.chartScheme A).affineOpens) :
     (Stacks.ClosedImmersion.idealSheaf
-        (chartBaseChangeHom B S hS X Z A).toLRSHom.toShHom).val.obj (op V.val) ≅
-      ModuleCat.of Γ(chartScheme A, V.val)
-        (openChartIdeal B S hS X (definingIdealSheaf B S hS X Z) A V.val) :=
-  Stacks.Conormal.idealSheafSectionsIso (chartBaseChangeHom B S hS X Z A) V.val ≪≫
-    eqToIso (by rw [ker_app_chartBaseChangeHom B S hS X Z A V])
+        (Stacks.AlgebraicGeometry.Space.chartBaseChangeHom B S hS X Z A).toLRSHom.toShHom).val.obj (op V.val) ≅
+      ModuleCat.of Γ(Stacks.AlgebraicGeometry.Space.chartScheme A, V.val)
+        (Stacks.AlgebraicGeometry.Space.openChartIdeal B S hS X (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z) A V.val) :=
+  Stacks.Conormal.idealSheafSectionsIso (Stacks.AlgebraicGeometry.Space.chartBaseChangeHom B S hS X Z A) V.val ≪≫
+    eqToIso (by rw [Stacks.AlgebraicGeometry.Space.ker_app_chartBaseChangeHom B S hS X Z A V])
 
 /-- **The ideal sheaf of the base changed closed immersion of a closed subspace is the ideal
 sheaf of the closed subscheme that the defining ideal sheaf cuts out on the chart**, as sheaves
@@ -229,44 +229,44 @@ Unlike `AlgebraicGeometry.Space.chartIdealSheafSectionsIso` this is an isomorphi
 and not only of the sections over one affine open; what it compares the ideal sheaf of the
 immersion with is the Zariski sheaf of ideals that `𝓘_Z` induces on the chart, which carries the
 same data as `𝓘_Z` over the affine opens of the chart. -/
-noncomputable def chartIdealSheafIso (X : AlgebraicSpaces B S hS)
-    (Z : ClosedSubspaces B S hS X.obj) (A : SmallEtale B S hS X.obj) :
-    Stacks.ClosedImmersion.idealSheaf (chartBaseChangeHom B S hS X Z A).toLRSHom.toShHom ≅
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartIdealSheafIso (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    Stacks.ClosedImmersion.idealSheaf (Stacks.AlgebraicGeometry.Space.chartBaseChangeHom B S hS X Z A).toLRSHom.toShHom ≅
       Stacks.ClosedImmersion.idealSheaf
-        (idealSheafDataOfChart B S hS X (definingIdealSheaf B S hS X Z)
-            (definingIdealSheaf_isCartesianOnAffineCharts B S hS X Z)
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z)
+            (Stacks.AlgebraicGeometry.Space.definingIdealSheaf_isCartesianOnAffineCharts B S hS X Z)
             A).subschemeι.toLRSHom.toShHom :=
-  Stacks.Conormal.idealSheafIsoImageι (chartBaseChangeHom B S hS X Z A) ≪≫
-    eqToIso (congrArg (fun I : (chartScheme A).IdealSheafData =>
+  Stacks.Conormal.idealSheafIsoImageι (Stacks.AlgebraicGeometry.Space.chartBaseChangeHom B S hS X Z A) ≪≫
+    eqToIso (congrArg (fun I : (Stacks.AlgebraicGeometry.Space.chartScheme A).IdealSheafData =>
         Stacks.ClosedImmersion.idealSheaf I.subschemeι.toLRSHom.toShHom)
-      (ker_rep_snd_eq_idealSheafDataOfChart B S hS X Z A))
+      (Stacks.AlgebraicGeometry.Space.ker_rep_snd_eq_idealSheafDataOfChart B S hS X Z A))
 
 /-! ### The representable case -/
 
-variable (U : BigFppfOver B S hS)
+variable (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- **On global functions the closed immersion of schemes of a closed subspace of a representable
 algebraic space kills exactly the defining ideal.**  This is
 `AlgebraicGeometry.Space.ker_appTop_chartBaseChangeHom` at the identity chart
 `AlgebraicGeometry.Space.selfChart`, whose scheme is the representing scheme. -/
-theorem ker_appTop_representedClosedImmersion
-    (Z : ClosedSubspaces B S hS (schemeSpace U).obj) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ker_appTop_representedClosedImmersion
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS (Stacks.AlgebraicGeometry.schemeSpace U).obj) :
     RingHom.ker
-        (chartBaseChangeHom B S hS (schemeSpace U) Z (selfChart B S hS U)).appTop.hom =
-      definingIdealAt B S hS (schemeSpace U) Z (op (selfChart B S hS U)) :=
-  ker_appTop_chartBaseChangeHom B S hS (schemeSpace U) Z (selfChart B S hS U)
+        (Stacks.AlgebraicGeometry.Space.chartBaseChangeHom B S hS (Stacks.AlgebraicGeometry.schemeSpace U) Z (Stacks.AlgebraicGeometry.Space.selfChart B S hS U)).appTop.hom =
+      Stacks.AlgebraicGeometry.Space.definingIdealAt B S hS (Stacks.AlgebraicGeometry.schemeSpace U) Z (op (Stacks.AlgebraicGeometry.Space.selfChart B S hS U)) :=
+  Stacks.AlgebraicGeometry.Space.ker_appTop_chartBaseChangeHom B S hS (Stacks.AlgebraicGeometry.schemeSpace U) Z (Stacks.AlgebraicGeometry.Space.selfChart B S hS U)
 
 /-- **Over an affine open of the representing scheme, the closed immersion of schemes of a closed
 subspace of a representable algebraic space kills exactly the sections of the defining ideal
 sheaf.**  This is `AlgebraicGeometry.Space.ker_app_chartBaseChangeHom` at the identity chart. -/
-theorem ker_app_representedClosedImmersion
-    (Z : ClosedSubspaces B S hS (schemeSpace U).obj)
-    (V : (chartScheme (selfChart B S hS U)).affineOpens) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ker_app_representedClosedImmersion
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS (Stacks.AlgebraicGeometry.schemeSpace U).obj)
+    (V : (Stacks.AlgebraicGeometry.Space.chartScheme (Stacks.AlgebraicGeometry.Space.selfChart B S hS U)).affineOpens) :
     RingHom.ker
-        ((chartBaseChangeHom B S hS (schemeSpace U) Z (selfChart B S hS U)).app V.val).hom =
-      openChartIdeal B S hS (schemeSpace U)
-        (definingIdealSheaf B S hS (schemeSpace U) Z) (selfChart B S hS U) V.val :=
-  ker_app_chartBaseChangeHom B S hS (schemeSpace U) Z (selfChart B S hS U) V
+        ((Stacks.AlgebraicGeometry.Space.chartBaseChangeHom B S hS (Stacks.AlgebraicGeometry.schemeSpace U) Z (Stacks.AlgebraicGeometry.Space.selfChart B S hS U)).app V.val).hom =
+      Stacks.AlgebraicGeometry.Space.openChartIdeal B S hS (Stacks.AlgebraicGeometry.schemeSpace U)
+        (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS (Stacks.AlgebraicGeometry.schemeSpace U) Z) (Stacks.AlgebraicGeometry.Space.selfChart B S hS U) V.val :=
+  Stacks.AlgebraicGeometry.Space.ker_app_chartBaseChangeHom B S hS (Stacks.AlgebraicGeometry.schemeSpace U) Z (Stacks.AlgebraicGeometry.Space.selfChart B S hS U) V
 
 /-- **The ideal sheaf of the closed immersion of schemes corresponding to a closed subspace of a
 representable algebraic space is the defining ideal sheaf, read on sections over an affine
@@ -275,15 +275,15 @@ open.**  This is `AlgebraicGeometry.Space.chartIdealSheafSectionsIso` at the ide
 the closed subspace `Z` of the representable algebraic space is cut out of that scheme by a
 closed immersion, and the sections of its ideal sheaf over an affine open are the sections of
 `𝓘_Z` over the corresponding étale chart. -/
-noncomputable def representedIdealSheafSectionsIso
-    (Z : ClosedSubspaces B S hS (schemeSpace U).obj)
-    (V : (chartScheme (selfChart B S hS U)).affineOpens) :
-    (Stacks.ClosedImmersion.idealSheaf (chartBaseChangeHom B S hS (schemeSpace U) Z
-        (selfChart B S hS U)).toLRSHom.toShHom).val.obj (op V.val) ≅
-      ModuleCat.of Γ(chartScheme (selfChart B S hS U), V.val)
-        (openChartIdeal B S hS (schemeSpace U)
-          (definingIdealSheaf B S hS (schemeSpace U) Z) (selfChart B S hS U) V.val) :=
-  chartIdealSheafSectionsIso B S hS (schemeSpace U) Z (selfChart B S hS U) V
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.representedIdealSheafSectionsIso
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS (Stacks.AlgebraicGeometry.schemeSpace U).obj)
+    (V : (Stacks.AlgebraicGeometry.Space.chartScheme (Stacks.AlgebraicGeometry.Space.selfChart B S hS U)).affineOpens) :
+    (Stacks.ClosedImmersion.idealSheaf (Stacks.AlgebraicGeometry.Space.chartBaseChangeHom B S hS (Stacks.AlgebraicGeometry.schemeSpace U) Z
+        (Stacks.AlgebraicGeometry.Space.selfChart B S hS U)).toLRSHom.toShHom).val.obj (op V.val) ≅
+      ModuleCat.of Γ(Stacks.AlgebraicGeometry.Space.chartScheme (Stacks.AlgebraicGeometry.Space.selfChart B S hS U), V.val)
+        (Stacks.AlgebraicGeometry.Space.openChartIdeal B S hS (Stacks.AlgebraicGeometry.schemeSpace U)
+          (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS (Stacks.AlgebraicGeometry.schemeSpace U) Z) (Stacks.AlgebraicGeometry.Space.selfChart B S hS U) V.val) :=
+  Stacks.AlgebraicGeometry.Space.chartIdealSheafSectionsIso B S hS (Stacks.AlgebraicGeometry.schemeSpace U) Z (Stacks.AlgebraicGeometry.Space.selfChart B S hS U) V
 
 /-- **The ideal sheaf of the closed immersion of schemes corresponding to a closed subspace of a
 representable algebraic space is the ideal sheaf of the closed subscheme that the defining ideal
@@ -292,16 +292,16 @@ sheaf cuts out on the representing scheme.**  This is
 `AlgebraicGeometry.Space.selfChart`, and it is the identification of
 `Stacks.ClosedImmersion.idealSheaf` with `AlgebraicGeometry.Space.definingIdealSheaf` in the
 representable case, as sheaves of modules on the Zariski site of the representing scheme. -/
-noncomputable def representedIdealSheafIso
-    (Z : ClosedSubspaces B S hS (schemeSpace U).obj) :
-    Stacks.ClosedImmersion.idealSheaf (chartBaseChangeHom B S hS (schemeSpace U) Z
-        (selfChart B S hS U)).toLRSHom.toShHom ≅
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.representedIdealSheafIso
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS (Stacks.AlgebraicGeometry.schemeSpace U).obj) :
+    Stacks.ClosedImmersion.idealSheaf (Stacks.AlgebraicGeometry.Space.chartBaseChangeHom B S hS (Stacks.AlgebraicGeometry.schemeSpace U) Z
+        (Stacks.AlgebraicGeometry.Space.selfChart B S hS U)).toLRSHom.toShHom ≅
       Stacks.ClosedImmersion.idealSheaf
-        (idealSheafDataOfChart B S hS (schemeSpace U)
-            (definingIdealSheaf B S hS (schemeSpace U) Z)
-            (definingIdealSheaf_isCartesianOnAffineCharts B S hS (schemeSpace U) Z)
-            (selfChart B S hS U)).subschemeι.toLRSHom.toShHom :=
-  chartIdealSheafIso B S hS (schemeSpace U) Z (selfChart B S hS U)
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS (Stacks.AlgebraicGeometry.schemeSpace U)
+            (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS (Stacks.AlgebraicGeometry.schemeSpace U) Z)
+            (Stacks.AlgebraicGeometry.Space.definingIdealSheaf_isCartesianOnAffineCharts B S hS (Stacks.AlgebraicGeometry.schemeSpace U) Z)
+            (Stacks.AlgebraicGeometry.Space.selfChart B S hS U)).subschemeι.toLRSHom.toShHom :=
+  Stacks.AlgebraicGeometry.Space.chartIdealSheafIso B S hS (Stacks.AlgebraicGeometry.schemeSpace U) Z (Stacks.AlgebraicGeometry.Space.selfChart B S hS U)
 
 end AlgebraicGeometry.Space
 

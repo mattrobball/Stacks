@@ -74,13 +74,13 @@ field.** The bridge is proper over `k` and its ring of global functions is a fie
 (`AlgebraicGeometry.isField_of_universallyClosed`), so
 `AlgebraicGeometry.finite_appTop_of_universallyClosed_of_isField` applies. -/
 theorem isFinite_spec_map_bridgeSectionsStructureMap
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
     IsFinite (Spec.map (bridgeSectionsStructureMap (k := k) C)) := by
   have := hC.isIntegral
   have hfield : IsField Γ(C.subscheme, ⊤) :=
     isField_of_universallyClosed k (C.subschemeι ≫ (X ↘ Spec (.of k)))
   have h₁ : ((C.subschemeι ≫ (X ↘ Spec (.of k))).appTop).hom.Finite :=
-    finite_appTop_of_universallyClosed_of_isField k
+    AlgebraicGeometry.finite_appTop_of_universallyClosed_of_isField k
       (C.subschemeι ≫ (X ↘ Spec (.of k))) hfield
   have h₂ : ((Scheme.ΓSpecIso (.of k)).inv).hom.Finite :=
     RingHom.Finite.of_surjective _ fun x ↦ ⟨(Scheme.ΓSpecIso (.of k)).hom.hom x, by simp⟩
@@ -95,38 +95,38 @@ with one. -/
 theorem exists_isProper_structureMorphism_contraction_bridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} {hC : IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
-    (hc : IsContractionOfRationalBridge hC c) :
+    {C : X.IdealSheafData} {hC : AlgebraicGeometry.IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
+    (hc : AlgebraicGeometry.IsContractionOfRationalBridge hC c) :
     ∃ g : Y ⟶ Spec (.of k), c ≫ g = X ↘ Spec (.of k) ∧ IsProper g ∧
       topologicalKrullDim Y = 1 ∧ IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop) := by
   have := hC.isIntegral
   obtain ⟨hbot, a, b, hpo, hac, hbc⟩ := id hc
   have : IsFinite (Scheme.IdealSheafData.inclusion (I := C)
-      (J := intersectionWithComplementaryCurveIdeal C) le_sup_left ≫ C.subscheme.toSpecΓ) :=
+      (J := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) le_sup_left ≫ C.subscheme.toSpecΓ) :=
     isFinite_intersection_toSpec_bridgeSections hdim hnodal hC
   let : Field Γ(C.subscheme, ⊤) :=
     (isField_of_universallyClosed k (C.subschemeι ≫ (X ↘ Spec (.of k)))).toField
   have : Unique (PrimeSpectrum (Γ(C.subscheme, ⊤) : Type u)) := PrimeSpectrum.instUnique
-  have : Nonempty (intersectionWithComplementaryCurve C) := nonempty_intersection_bridge hC
+  have : Nonempty (AlgebraicGeometry.intersectionWithComplementaryCurve C) := nonempty_intersection_bridge hC
   have hdom : IsSchemeTheoreticallyDominant
       (Scheme.IdealSheafData.inclusion (I := C)
-        (J := intersectionWithComplementaryCurveIdeal C) le_sup_left ≫
+        (J := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) le_sup_left ≫
         C.subscheme.toSpecΓ) := by
     have : Subsingleton (Spec Γ(C.subscheme, ⊤) : Type u) :=
       inferInstanceAs (Subsingleton (PrimeSpectrum (Γ(C.subscheme, ⊤) : Type u)))
     exact IsSchemeTheoreticallyDominant.of_isDominant _
-  let s : PushoutAlongClosedImmersionAndIntegralSituation.{u} :=
+  let s : AlgebraicGeometry.PushoutAlongClosedImmersionAndIntegralSituation.{u} :=
     { S := Spec (.of k)
-      X := complementaryCurve C
+      X := AlgebraicGeometry.complementaryCurve C
       Y := Spec Γ(C.subscheme, ⊤)
-      Z := intersectionWithComplementaryCurve C
-      pX := complementaryCurveι C ≫ (X ↘ Spec (.of k))
+      Z := AlgebraicGeometry.intersectionWithComplementaryCurve C
+      pX := AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))
       pY := Spec.map (bridgeSectionsStructureMap C)
-      pZ := (intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))
-      i := Scheme.IdealSheafData.inclusion (I := complementaryCurveIdeal C)
-        (J := intersectionWithComplementaryCurveIdeal C) le_sup_right
+      pZ := (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))
+      i := Scheme.IdealSheafData.inclusion (I := AlgebraicGeometry.complementaryCurveIdeal C)
+        (J := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) le_sup_right
       j := Scheme.IdealSheafData.inclusion (I := C)
-        (J := intersectionWithComplementaryCurveIdeal C) le_sup_left ≫ C.subscheme.toSpecΓ
+        (J := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) le_sup_left ≫ C.subscheme.toSpecΓ
       i_over := by
         rw [← Category.assoc, Scheme.IdealSheafData.inclusion_subschemeι]
       j_over := by
@@ -134,46 +134,46 @@ theorem exists_isProper_structureMorphism_contraction_bridge
           Scheme.IdealSheafData.inclusion_subschemeι]
       fiber_preimage_subset_affine := fiber_preimage_subset_affine_bridge hdim hnodal hC }
   have hpos : IsPushout s.i s.j a b := hpo
-  let e : pushoutScheme s ≅ Y :=
-    (pushoutAlongClosedImmersionAndIntegral s).isPushout.isoIsPushout s.X s.Y hpos
-  have hia : pushoutInl s ≫ e.hom = a :=
+  let e : AlgebraicGeometry.pushoutScheme s ≅ Y :=
+    (AlgebraicGeometry.pushoutAlongClosedImmersionAndIntegral s).isPushout.isoIsPushout s.X s.Y hpos
+  have hia : AlgebraicGeometry.pushoutInl s ≫ e.hom = a :=
     IsPushout.inl_isoIsPushout_hom s.X s.Y
-      (pushoutAlongClosedImmersionAndIntegral s).isPushout hpos
-  have hib : pushoutInr s ≫ e.hom = b :=
+      (AlgebraicGeometry.pushoutAlongClosedImmersionAndIntegral s).isPushout hpos
+  have hib : AlgebraicGeometry.pushoutInr s ≫ e.hom = b :=
     IsPushout.inr_isoIsPushout_hom s.X s.Y
-      (pushoutAlongClosedImmersionAndIntegral s).isPushout hpos
-  have hae : a ≫ e.inv = pushoutInl s := by
+      (AlgebraicGeometry.pushoutAlongClosedImmersionAndIntegral s).isPushout hpos
+  have hae : a ≫ e.inv = AlgebraicGeometry.pushoutInl s := by
     rw [← hia, Category.assoc, e.hom_inv_id, Category.comp_id]
-  have hbe : b ≫ e.inv = pushoutInr s := by
+  have hbe : b ≫ e.inv = AlgebraicGeometry.pushoutInr s := by
     rw [← hib, Category.assoc, e.hom_inv_id, Category.comp_id]
-  have hinl : pushoutInl s ≫ pushoutToBase s = s.pX := by simp [pushoutToBase]
-  have hinr : pushoutInr s ≫ pushoutToBase s = s.pY := by simp [pushoutToBase]
-  set g : Y ⟶ Spec (.of k) := e.inv ≫ pushoutToBase s with hgdef
-  have hg : ∀ {T : Scheme.{u}} (v : T ⟶ pushoutScheme s) (u : T ⟶ Y), v ≫ e.hom = u →
-      u ≫ g = v ≫ pushoutToBase s := by
+  have hinl : AlgebraicGeometry.pushoutInl s ≫ AlgebraicGeometry.pushoutToBase s = s.pX := by simp [AlgebraicGeometry.pushoutToBase]
+  have hinr : AlgebraicGeometry.pushoutInr s ≫ AlgebraicGeometry.pushoutToBase s = s.pY := by simp [AlgebraicGeometry.pushoutToBase]
+  set g : Y ⟶ Spec (.of k) := e.inv ≫ AlgebraicGeometry.pushoutToBase s with hgdef
+  have hg : ∀ {T : Scheme.{u}} (v : T ⟶ AlgebraicGeometry.pushoutScheme s) (u : T ⟶ Y), v ≫ e.hom = u →
+      u ≫ g = v ≫ AlgebraicGeometry.pushoutToBase s := by
     rintro T v _ rfl
     simp [hgdef]
   have hag : a ≫ g = s.pX := (hg _ _ hia).trans hinl
   have hbg : b ≫ g = s.pY := (hg _ _ hib).trans hinr
   have hcg : c ≫ g = X ↘ Spec (.of k) := by
-    refine (isPushout_subscheme_of_inf_eq_bot C (complementaryCurveIdeal C) hbot).hom_ext ?_ ?_
+    refine (AlgebraicGeometry.isPushout_subscheme_of_inf_eq_bot C (AlgebraicGeometry.complementaryCurveIdeal C) hbot).hom_ext ?_ ?_
     · rw [← Category.assoc, hac, hag]
     · rw [← Category.assoc, hbc, Category.assoc, hbg]
       exact toSpecΓ_comp_bridgeSectionsStructureMap C
-  have hsurj : Surjective (complementaryCurveι C ≫ c) := by
-    have h₁ : Surjective (pushoutInl s ≫ e.hom) := inferInstance
+  have hsurj : Surjective (AlgebraicGeometry.complementaryCurveι C ≫ c) := by
+    have h₁ : Surjective (AlgebraicGeometry.pushoutInl s ≫ e.hom) := inferInstance
     rw [hia, ← hac] at h₁
     exact h₁
   refine ⟨g, hcg, ?_, ?_, ?_⟩
   · have : IsSeparated s.pX :=
-      show IsSeparated (complementaryCurveι C ≫ (X ↘ Spec (.of k))) from inferInstance
+      show IsSeparated (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))) from inferInstance
     have : IsSeparated s.pY :=
       show IsSeparated (Spec.map (bridgeSectionsStructureMap (k := k) C)) from
         IsSeparated.of_isAffineHom _
     have : LocallyOfFiniteType s.pX :=
-      show LocallyOfFiniteType (complementaryCurveι C ≫ (X ↘ Spec (.of k))) from inferInstance
+      show LocallyOfFiniteType (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))) from inferInstance
     have : LocallyOfFiniteType s.pZ :=
-      show LocallyOfFiniteType ((intersectionWithComplementaryCurveIdeal C).subschemeι ≫
+      show LocallyOfFiniteType ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫
         (X ↘ Spec (.of k))) from inferInstance
     have : IsFinite (Spec.map (bridgeSectionsStructureMap (k := k) C)) :=
       isFinite_spec_map_bridgeSectionsStructureMap hC
@@ -182,15 +182,15 @@ theorem exists_isProper_structureMorphism_contraction_bridge
         inferInstance
     have : IsLocallyNoetherian s.S :=
       show IsLocallyNoetherian (Spec (CommRingCat.of k)) from inferInstance
-    have : UniversallyClosed ((complementaryCurveι C ≫ c) ≫ g) := by
+    have : UniversallyClosed ((AlgebraicGeometry.complementaryCurveι C ≫ c) ≫ g) := by
       rw [Category.assoc, hcg]
       infer_instance
-    exact isProper_of_comp_surjective (complementaryCurveι C ≫ c) g
-  · have : IsIntegralHom (complementaryCurveι C ≫ c) :=
+    exact AlgebraicGeometry.isProper_of_comp_surjective (AlgebraicGeometry.complementaryCurveι C ≫ c) g
+  · have : IsIntegralHom (AlgebraicGeometry.complementaryCurveι C ≫ c) :=
       isIntegralHom_complementaryCurveι_comp_contraction hdim hnodal hc
-    rw [← topologicalKrullDim_eq_of_isIntegralHom_of_surjective (complementaryCurveι C ≫ c)]
+    rw [← AlgebraicGeometry.topologicalKrullDim_eq_of_isIntegralHom_of_surjective (AlgebraicGeometry.complementaryCurveι C ≫ c)]
     exact topologicalKrullDim_complementaryCurve_eq_one
-      (equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hdim)
+      (AlgebraicGeometry.equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hdim)
       hdim hnodal C hC.complementaryCurve_nonempty
   · have := isIso_appTop_of_isContractionOfRationalBridge hdim hnodal hc
     have h : ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop) ≫ c.appTop =

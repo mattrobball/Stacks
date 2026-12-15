@@ -197,7 +197,7 @@ private theorem exactAfterLift
   let PA' := f'.sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v} J' K'
   have hpushA := hpush AddCommGrpCat.{max (u + 1) v}
   let _ : HasSheafify K' AddCommGrpCat.{max (u + 1) v} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat K'
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat K'
   let _ : K'.WEqualsLocallyBijective AddCommGrpCat.{max (u + 1) v} := inferInstance
   have hpush₂ : ED.inverse ⋙ f.sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v} J K ≅
       PA' ⋙ EC.inverse := Iso.isoCompInverse hpushA
@@ -205,7 +205,7 @@ private theorem exactAfterLift
       f.sheafPushforwardContinuous AddCommGrpCat.{max (u + 1) v} J K :=
     (Iso.isoInverseComp (G := ED.symm) hpush₂).symm
   exact exactFunctor_of_natIso_comp ED.functor PA' EC.inverse
-    (Functor.exactFunctor_sheafPushforwardContinuous_of_isAlmostCocontinuous hm' ha') htransport
+    (CategoryTheory.Functor.exactFunctor_sheafPushforwardContinuous_of_isAlmostCocontinuous hm' ha') htransport
 
 /-- A morphism whose image lies in the range of an embedding factors through it, for a category
 fully faithfully embedded in `TopCat`. -/

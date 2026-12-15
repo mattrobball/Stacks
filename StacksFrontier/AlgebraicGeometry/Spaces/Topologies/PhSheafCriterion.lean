@@ -48,15 +48,17 @@ morphism of the site.
 * [Stacks Project, Tag 0DFM](https://stacks.math.columbia.edu/tag/0DFM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigPHSpaceSite S) (X : T.Spaces)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigPHSpaceSite S) (X : T.Spaces)
   (F : (BigPHSpaceOver T X)ᵒᵖ ⥤ Type w)
 
 /-! ### The two descent conditions -/
@@ -134,7 +136,7 @@ theorem slicePullback_isPullback {U V W : BigPHSpaceOver T X} (f : V ⟶ U) (g :
 
 /-- The object of the big fppf site over `S` determined by a morphism of schemes into the
 underlying scheme of a site object, the structure morphism being the composite. -/
-abbrev schemeOverOfHom (U : BigFppfOver T.fppfSite S T.fppf_mem) {V : Scheme.{u}}
+abbrev schemeOverOfHom (U : BigFppfOver T.fppfSite S T.fppf_mem) {V : AlgebraicGeometry.Scheme.{u}}
     (g : V ⟶ (BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj U)
     (hV : T.fppfSite.Contains V) : BigFppfOver T.fppfSite S T.fppf_mem :=
   Over.mk (ObjectProperty.homMk (g ≫ T.fppfSite.inclusion.map U.hom) :
@@ -142,7 +144,7 @@ abbrev schemeOverOfHom (U : BigFppfOver T.fppfSite S T.fppf_mem) {V : Scheme.{u}
 
 /-- The morphism of the big fppf site over `S` underlying
 `AlgebraicGeometry.Space.schemeOverOfHom`. -/
-abbrev schemeOverOfHomMap (U : BigFppfOver T.fppfSite S T.fppf_mem) {V : Scheme.{u}}
+abbrev schemeOverOfHomMap (U : BigFppfOver T.fppfSite S T.fppf_mem) {V : AlgebraicGeometry.Scheme.{u}}
     (g : V ⟶ (BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj U)
     (hV : T.fppfSite.Contains V) : schemeOverOfHom T U g hV ⟶ U :=
   Over.homMk (ObjectProperty.homMk g) rfl
@@ -222,7 +224,7 @@ source. -/
 private theorem standardPH_mem_finestTopology (h₁ : IsEtaleSheafOver T X F)
     (h₂ : IsProperSurjectiveSheafOver T X F)
     (U : BigFppfOver T.fppfSite S T.fppf_mem)
-    [IsAffine ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj U)]
     (a : (schemeSpaceFunctor T.fppfSite S T.fppf_mem).obj U ⟶ X)
     (E : PreZeroHypercover.{u} U)
     (hE : StandardPHCovering (E.map (BigFppfOver.toScheme T.fppfSite S T.fppf_mem)).f) :
@@ -278,7 +280,7 @@ a sheaf, granted étale descent. -/
 private theorem covering_of_affine_pullbacks (h₁ : IsEtaleSheafOver T X F)
     (U : BigPHSpaceOver T X) (R : Sieve U)
     (hR : ∀ (V : BigFppfOver T.fppfSite S T.fppf_mem)
-      [IsAffine ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj V)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj V)]
       (a : (schemeSpaceFunctor T.fppfSite S T.fppf_mem).obj V ⟶ U.left),
       R.pullback (Over.homMk a rfl : Over.mk (a ≫ U.hom) ⟶ U) ∈
         Sheaf.finestTopologySingle F (Over.mk (a ≫ U.hom))) :
@@ -310,7 +312,7 @@ private theorem covering_of_affine_pullbacks (h₁ : IsEtaleSheafOver T X F)
   refine covering_of_pullbacks _
     (etale_mem_finestTopology_small T X F h₁ (f := k) hk) _ fun i ↦ ?_
   rw [← Sieve.pullback_comp]
-  have _ : IsAffine ((BigFppfOver.toScheme B S T.fppf_mem).obj (V' i)) := hV'affine i
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S T.fppf_mem).obj (V' i)) := hV'affine i
   exact hR (V' i) (b i)
 
 /-- **Granted étale and proper-surjective descent, every ph covering family of the big ph site
@@ -410,7 +412,7 @@ theorem generate_presieve₀_mem_topology {U : BigPHSpaceOver T X}
   change U.left = V at hbase
   subst hbase
   have hpres : (E.map (Over.forget X)).presieve₀ = G.presieve₀ :=
-    PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb
+    CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb
   rw [GrothendieckTopology.mem_over_iff]
   change Sieve.overEquiv U (Sieve.ofArrows E.X E.f) ∈ _
   rw [Sieve.overEquiv_ofArrows]
@@ -466,3 +468,4 @@ theorem isSheaf_iff_isEtaleSheafOver_and_isProperSurjectiveSheafOver :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

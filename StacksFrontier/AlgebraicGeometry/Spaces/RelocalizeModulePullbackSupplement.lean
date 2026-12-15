@@ -29,23 +29,25 @@ correspond under the equivalences `Mod(𝒪_Y) ≌ Mod(𝒪_{Λ Y})` and `Mod(�
   correspond, `φ^* ⋙ E_Y ≅ E_Z ⋙ (Λ φ)^*`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
   (g : B.obj hT ⟶ B.obj hS)
 
 /-- The lower-shriek extension of an algebraic space over `T` to `S`. -/
 noncomputable abbrev relocalizeSpaceLowerShriek (Y : AlgebraicSpaces B T hT) :
     AlgebraicSpaces B S hS :=
-  ⟨(OverShriek.relocalizePresheafFunctor g).obj Y.obj,
+  ⟨(CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj Y.obj,
       isAlgebraicSpace_relocalize' B hT hS g Y.obj Y.property⟩
 
 variable {Y Z : AlgebraicSpaces B T hT} (φ : Y ⟶ Z) (hφ : yoneda.relativelyRepresentable φ.hom)
@@ -53,3 +55,4 @@ variable {Y Z : AlgebraicSpaces B T hT} (φ : Y ⟶ Z) (hφ : yoneda.relativelyR
 end AlgebraicGeometry.Space
 
 end
+end Stacks

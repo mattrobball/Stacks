@@ -34,7 +34,7 @@ rational stalk of an ℓ-adic sheaf, under inverse image.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
   Stacks.Frobenius
 
 universe u
@@ -42,10 +42,10 @@ universe u
 namespace AlgebraicGeometry
 
 /-- Iterating commutes with `GeometricPoint.Hom.mapHom`. -/
-theorem GeometricPoint.Hom.iterate_mapHom {X Y : Scheme.{u}} {x : GeometricPoint X}
-    (a : GeometricPoint.Hom x x) (g : X ⟶ Y) (e : ℕ) :
+theorem _root_.Stacks.AlgebraicGeometry.GeometricPoint.Hom.iterate_mapHom {X Y : Scheme.{u}} {x : Stacks.AlgebraicGeometry.GeometricPoint X}
+    (a : Stacks.AlgebraicGeometry.GeometricPoint.Hom x x) (g : X ⟶ Y) (e : ℕ) :
     (a.iterate e).mapHom g = (a.mapHom g).iterate e := by
-  refine GeometricPoint.Hom.ext' ?_
+  refine Stacks.AlgebraicGeometry.GeometricPoint.Hom.ext' ?_
   induction e with
   | zero => rfl
   | succ e ih =>
@@ -90,76 +90,76 @@ end Stacks.EtaleCohomology
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [Fact ℓ.Prime]
 
 section Invertible
 
-variable (X : B.Scheme) [IsNoetherian X.obj]
+variable (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj]
 
 /-- **The finite-level stalk isomorphisms along a morphism of geometric points commute with the
 transitions**, as in `Stacks.EtaleCohomology.finiteLevelStalkEnd_transition` for endomorphisms. -/
-theorem finiteLevelStalkPointIso_transition (F : LAdicSheaf B X ℓ) {s t : GeometricPoint X.obj}
-    (θ : GeometricPoint.Hom s t) (n : ℕ) :
+theorem finiteLevelStalkPointIso_transition (F : LAdicSheaf B X ℓ) {s t : AlgebraicGeometry.GeometricPoint X.obj}
+    (θ : AlgebraicGeometry.GeometricPoint.Hom s t) (n : ℕ) :
     (finiteLevelStalkPointIso B X ℓ F θ (n + 1)).hom ≫ finiteLevelStalkTransition B X ℓ F s n =
       finiteLevelStalkTransition B X ℓ F t n ≫
         (ModuleCat.restrictScalars (finiteLevelRingHom ℓ n)).map
           (finiteLevelStalkPointIso B X ℓ F θ n).hom := by
-  change colimit.pre ((Functor.Elements.π (geometricPointFiber B X.obj X.property s)).op ⋙
-        (F.level (n + 1)).obj) (neighborhoodFunctor B X.obj X.property θ).op ≫
+  change colimit.pre ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B X.obj X.property s)).op ⋙
+        (F.level (n + 1)).obj) (AlgebraicGeometry.neighborhoodFunctor B X.obj X.property θ).op ≫
       (colim.map (Functor.whiskerLeft
-          (Functor.Elements.π (geometricPointFiber B X.obj X.property s)).op
+          (Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B X.obj X.property s)).op
           (F.transition n).hom) ≫
         (preservesColimitIso (ModuleCat.restrictScalars (finiteLevelRingHom ℓ n))
-          ((Functor.Elements.π (geometricPointFiber B X.obj X.property s)).op ⋙
+          ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B X.obj X.property s)).op ⋙
             (F.level n).obj)).inv) =
     (colim.map (Functor.whiskerLeft
-          (Functor.Elements.π (geometricPointFiber B X.obj X.property t)).op
+          (Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B X.obj X.property t)).op
           (F.transition n).hom) ≫
         (preservesColimitIso (ModuleCat.restrictScalars (finiteLevelRingHom ℓ n))
-          ((Functor.Elements.π (geometricPointFiber B X.obj X.property t)).op ⋙
+          ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B X.obj X.property t)).op ⋙
             (F.level n).obj)).inv) ≫
       (ModuleCat.restrictScalars (finiteLevelRingHom ℓ n)).map
-        (colimit.pre ((Functor.Elements.π (geometricPointFiber B X.obj X.property s)).op ⋙
-          (F.level n).obj) (neighborhoodFunctor B X.obj X.property θ).op)
+        (colimit.pre ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B X.obj X.property s)).op ⋙
+          (F.level n).obj) (AlgebraicGeometry.neighborhoodFunctor B X.obj X.property θ).op)
   apply colimit.hom_ext
   intro j
   have h1 := ι_pre_map_preservesColimitIso_inv_of_functor
       (R := ModuleCat.restrictScalars (finiteLevelRingHom ℓ n))
-      (A := (Functor.Elements.π (geometricPointFiber B X.obj X.property s)).op ⋙
+      (A := (Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B X.obj X.property s)).op ⋙
         (F.level (n + 1)).obj)
-      (G := (Functor.Elements.π (geometricPointFiber B X.obj X.property s)).op ⋙ (F.level n).obj)
-      (β := Functor.whiskerLeft (Functor.Elements.π (geometricPointFiber B X.obj X.property s)).op
+      (G := (Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B X.obj X.property s)).op ⋙ (F.level n).obj)
+      (β := Functor.whiskerLeft (Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B X.obj X.property s)).op
         (F.transition n).hom)
-      (E := (neighborhoodFunctor B X.obj X.property θ).op) (j := j)
+      (E := (AlgebraicGeometry.neighborhoodFunctor B X.obj X.property θ).op) (j := j)
   have h2 := ι_map_preservesColimitIso_inv_comp_of_hom
       (R := ModuleCat.restrictScalars (finiteLevelRingHom ℓ n))
-      (A := (Functor.Elements.π (geometricPointFiber B X.obj X.property t)).op ⋙
+      (A := (Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B X.obj X.property t)).op ⋙
         (F.level (n + 1)).obj)
-      (G := (Functor.Elements.π (geometricPointFiber B X.obj X.property t)).op ⋙ (F.level n).obj)
-      (β := Functor.whiskerLeft (Functor.Elements.π (geometricPointFiber B X.obj X.property t)).op
+      (G := (Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B X.obj X.property t)).op ⋙ (F.level n).obj)
+      (β := Functor.whiskerLeft (Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B X.obj X.property t)).op
         (F.transition n).hom)
-      (p := colimit.pre ((Functor.Elements.π (geometricPointFiber B X.obj X.property s)).op ⋙
-        (F.level n).obj) (neighborhoodFunctor B X.obj X.property θ).op)
-      (hp := colimit.ι_pre ((Functor.Elements.π (geometricPointFiber B X.obj X.property s)).op ⋙
-        (F.level n).obj) (neighborhoodFunctor B X.obj X.property θ).op j)
+      (p := colimit.pre ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B X.obj X.property s)).op ⋙
+        (F.level n).obj) (AlgebraicGeometry.neighborhoodFunctor B X.obj X.property θ).op)
+      (hp := colimit.ι_pre ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B X.obj X.property s)).op ⋙
+        (F.level n).obj) (AlgebraicGeometry.neighborhoodFunctor B X.obj X.property θ).op j)
   exact h1.trans h2.symm
 
 /-- **The ℓ-adic stalks at the two ends of a morphism of geometric points have the same rank**:
 the finite-level stalk isomorphisms along it ([Stacks, Tag 04FN]) commute with the transitions,
 so they induce an isomorphism of the ℓ-adic stalks. -/
 theorem LAdicSheaf.finrank_rationalStalkLeft_eq_of_hom (F : LAdicSheaf B X ℓ)
-    {s t : GeometricPoint X.obj} (θ : GeometricPoint.Hom s t) :
+    {s t : AlgebraicGeometry.GeometricPoint X.obj} (θ : AlgebraicGeometry.GeometricPoint.Hom s t) :
     Module.finrank (Padic ℓ) (LAdicSheaf.rationalStalkLeft B X ℓ F t) =
       Module.finrank (Padic ℓ) (LAdicSheaf.rationalStalkLeft B X ℓ F s) := by
   let E := fun n => finiteLevelStalkPointIso B X ℓ F θ n
@@ -189,7 +189,7 @@ end Invertible
 
 section InverseImage
 
-variable {X' X : B.Scheme} [IsNoetherian X'.obj] [IsNoetherian X.obj] (g : X' ⟶ X)
+variable {X' X : B.Scheme} [AlgebraicGeometry.IsNoetherian X'.obj] [AlgebraicGeometry.IsNoetherian X.obj] (g : X' ⟶ X)
 
 /-- **The geometric Frobenius at a point above a point with as many elements in its residue
 field has the same characteristic polynomial on the stalks of `g⁻¹ F` and of `F`.** -/
@@ -210,7 +210,7 @@ theorem LAdicSheaf.charpoly_rationalStalkFrobenius_inverseImage (F : LAdicSheaf.
       (LAdicSheaf.inverseImage g F) ((frobeniusPointHom X'.obj y).iterate e)) =
       LinearMap.trace (Padic ℓ) _ (LAdicSheaf.rationalStalkEnd B X ℓ F
         ((frobeniusPointHom X.obj ((B.inclusion.map g).base y)).iterate e)) := fun e => by
-    rw [trace_inverseImage_rationalStalkEnd, GeometricPoint.Hom.iterate_mapHom]
+    rw [trace_inverseImage_rationalStalkEnd, AlgebraicGeometry.GeometricPoint.Hom.iterate_mapHom]
     exact LAdicSheaf.trace_rationalStalkEnd_eq_of_comm B X ℓ F
       (residueClosurePointHom (B.inclusion.map g) y) _ _
       ((residueClosurePointHom (B.inclusion.map g) y).comp_iterate_of_comp_eq hcomm e)

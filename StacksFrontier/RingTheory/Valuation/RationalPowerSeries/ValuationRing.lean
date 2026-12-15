@@ -27,6 +27,7 @@ at a finitely generated ideal is adically complete.
 * [Stacks Project, Tag 0CB8](https://stacks.math.columbia.edu/tag/0CB8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace RationalPowerSeries
@@ -283,3 +284,4 @@ theorem not_fg_maximalIdeal (k : Type*) [Field k] :
 end RationalPowerSeries
 
 end
+end Stacks

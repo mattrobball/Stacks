@@ -25,7 +25,8 @@ applies to diagrams of arbitrary shape.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace CategoryTheory
 
@@ -67,3 +68,4 @@ noncomputable def representedDiagramIso (F : J ⥤ (Cᵒᵖ ⥤ Type u))
 end RepresentedDiagram
 
 end CategoryTheory
+end Stacks

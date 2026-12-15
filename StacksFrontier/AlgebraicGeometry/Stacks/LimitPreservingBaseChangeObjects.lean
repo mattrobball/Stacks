@@ -36,11 +36,13 @@ commute with 2-fibre products, since the left vertical functor of that square ha
 * [Stacks Project, Tag 06CV](https://stacks.math.columbia.edu/tag/06CV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -50,8 +52,8 @@ groupoids over the big fppf category of `S` is limit preserving on objects: ever
 finite stage, descends to a later stage. -/
 @[stacks 0CMT "limit preservation on objects of the base change"]
 theorem isLimitPreservingOnObjects_twoFibreProductSnd
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
       (BigFppfOver B S hS))
     (p : 𝒳 ⟶ 𝒴) (q : 𝒵 ⟶ 𝒴)
     (hp : IsLimitPreserving.{u, v, w, max (u + 1) v w, max u v} B S hS p) :
@@ -64,3 +66,4 @@ theorem isLimitPreservingOnObjects_twoFibreProductSnd
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

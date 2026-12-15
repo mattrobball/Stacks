@@ -71,17 +71,19 @@ unfold.
 * [Stacks Project, Tag 0H79](https://stacks.math.columbia.edu/tag/0H79)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open Stacks.RelativeDifferentialStalk Stacks.RelativeDifferentialStalkMap
 open scoped TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y S : Scheme.{u}}
+variable {X Y S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The stalk maps of a formally smooth morphism of schemes are formally smooth.** -/
 theorem formallySmooth_stalkMap_of_formallySmooth {f : X ⟶ Y} (hf : FormallySmooth f) (x : X) :
@@ -91,14 +93,14 @@ theorem formallySmooth_stalkMap_of_formallySmooth {f : X ⟶ Y} (hf : FormallySm
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open hxU (U.is_open'.preimage f.base.hom.continuous)
   have hVU' : V ≤ f ⁻¹ᵁ U := hVU
-  let : IsAffine (V : Scheme.{u}) := hV
-  let : IsAffine (U : Scheme.{u}) := hU
+  let : AlgebraicGeometry.IsAffine (V : AlgebraicGeometry.Scheme.{u}) := hV
+  let : AlgebraicGeometry.IsAffine (U : AlgebraicGeometry.Scheme.{u}) := hU
   have happ : (f.appLE U V hVU').hom.FormallySmooth :=
-    (RingHom.FormallySmooth.respectsIso.arrow_mk_iso_iff (arrowResLEAppIso f U V hVU')).mp
+    (RingHom.FormallySmooth.respectsIso.arrow_mk_iso_iff (AlgebraicGeometry.arrowResLEAppIso f U V hVU')).mp
       ((formallySmooth_iff_appTop_formallySmooth (f.resLE U V hVU')).mp (hf.resLE V U hVU'))
   let : Algebra Γ(Y, U) Γ(X, V) := (f.appLE U V hVU').hom.toAlgebra
   let : Algebra.FormallySmooth Γ(Y, U) Γ(X, V) := happ
-  exact (formallySmooth_stalkMap_iff U hU V hV hVU' hxV).mpr
+  exact (AlgebraicGeometry.formallySmooth_stalkMap_iff U hU V hV hVU' hxV).mpr
     (inferInstance : Algebra.FormallySmooth Γ(Y, U)
       (Localization.AtPrime (hV.primeIdealOf ⟨x, hxV⟩).asIdeal))
 
@@ -129,7 +131,7 @@ theorem isScalarTower_stalkMap (f : X ⟶ Y) (g : Y ⟶ S) (x : X) :
   let : Algebra (ToType (S.presheaf.stalk (g.base (f.base x))))
     (ToType (X.sheaf.presheaf.stalk x)) := algebraStalkMap (f ≫ g) x
   exact IsScalarTower.of_algebraMap_eq fun r =>
-    DFunLike.congr_fun (congrArg CommRingCat.Hom.hom (Scheme.Hom.stalkMap_comp f g x)) r
+    DFunLike.congr_fun (congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap_comp f g x)) r
 
 /-- **The stalk at `x` of `f^*Ω_{Y/S}` is the base change
 `𝒪_{X,x} ⊗_{𝒪_{Y,f x}} Ω[𝒪_{Y,f x}⁄𝒪_{S,g(f x)}]` of the tower of local rings**, by an
@@ -152,14 +154,14 @@ theorem exists_relativeDifferentialsPullbackStalkEquiv (f : X ⟶ Y) (g : Y ⟶ 
       (ToType (X.sheaf.presheaf.stalk x)) := algebraStalkMap (f ≫ g) x
     letI := isScalarTower_stalkMap f g x
     let P : _root_.PresheafOfModules (X.sheaf.presheaf ⋙ forget₂ CommRingCat RingCat) :=
-      ((Scheme.Modules.pullback f).obj (relativeDifferentials g)).val
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).obj (relativeDifferentials g)).val
     ∃ e : ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) P.presheaf x) ≃+
         (ToType (X.sheaf.presheaf.stalk x)) ⊗[ToType (Y.sheaf.presheaf.stalk (f.base x))]
           Ω[ToType (Y.sheaf.presheaf.stalk (f.base x))⁄
             ToType (S.presheaf.stalk (g.base (f.base x)))],
       (∀ (U : Y.Opens) (hx : f.base x ∈ U) (s : Γ(Y, U)),
           e (TopCat.Presheaf.germ (C := AddCommGrpCat.{u}) P.presheaf (f ⁻¹ᵁ U) x hx
-              (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
+              (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
                   (relativeDifferentials g)).val.app (op U)
                 ((universalRelativeDerivation g).d s))) =
             (1 : ToType (X.sheaf.presheaf.stalk x)) ⊗ₜ
@@ -179,7 +181,7 @@ theorem exists_relativeDifferentialsPullbackStalkEquiv (f : X ⟶ Y) (g : Y ⟶ 
   let ΩYS : Y.Modules := relativeDifferentials g
   let ΩXS : X.Modules := relativeDifferentials (f ≫ g)
   let P' : _root_.PresheafOfModules (X.sheaf.presheaf ⋙ forget₂ CommRingCat RingCat) :=
-    ((Scheme.Modules.pullback f).obj ΩYS).val
+    ((AlgebraicGeometry.Scheme.Modules.pullback f).obj ΩYS).val
   let R : Type u := ToType (S.presheaf.stalk (g.base (f.base x)))
   let A : Type u := ToType (Y.sheaf.presheaf.stalk (f.base x))
   let B : Type u := ToType (X.sheaf.presheaf.stalk x)
@@ -221,11 +223,11 @@ theorem exists_relativeDifferentialsPullbackStalkEquiv (f : X ⟶ Y) (g : Y ⟶ 
         (OrderDual.toDual ⟨f ⁻¹ᵁ U, hxU⟩) ((f.app U).hom s)
     have hunit : ePull'.symm ((1 : B) ⊗ₜ[A] mY) =
         TopCat.Presheaf.germ (C := AddCommGrpCat.{u}) P'.presheaf (f ⁻¹ᵁ U) x hxU
-          (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app ΩYS).val.app (op U) dY) := by
+          (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app ΩYS).val.app (op U) dY) := by
       rw [LinearEquiv.symm_apply_eq]
       exact (hPullGerm U hxU dY).symm
-    have hd : ((Scheme.Modules.pushforward f).map c₁).val.app (op U)
-        (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app ΩYS).val.app (op U) dY)
+    have hd : ((AlgebraicGeometry.Scheme.Modules.pushforward f).map c₁).val.app (op U)
+        (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app ΩYS).val.app (op U) dY)
           = dX := by
       have h := relativeDifferentialsMap_app_d (f := f) (p := g) (p' := f ≫ g) (𝟙 S)
         (Category.comp_id (f ≫ g)).symm U s
@@ -316,7 +318,7 @@ smooth `f` is the special case obtained from
 @[stacks 06B6, stacks 02K4, ega "IV 17.2.3"]
 theorem toRelativeDifferentials_shortExact (f : X ⟶ Y) (g : Y ⟶ S) (hf : FormallySmooth f) :
     ∃ h : relativeDifferentialsMap f g (f ≫ g) (𝟙 S) (Category.comp_id (f ≫ g)).symm ≫
-        f.toRelativeDifferentials g = 0,
+        (toRelativeDifferentials f g) = 0,
       (ShortComplex.mk _ _ h).ShortExact := by
   obtain ⟨h, hexact⟩ := toRelativeDifferentials_exact f g
   exact ⟨h, ShortComplex.ShortExact.mk' hexact
@@ -326,3 +328,4 @@ theorem toRelativeDifferentials_shortExact (f : X ⟶ Y) (g : Y ⟶ S) (hf : For
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

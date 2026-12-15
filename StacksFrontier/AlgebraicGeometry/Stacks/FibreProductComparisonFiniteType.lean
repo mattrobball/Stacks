@@ -69,15 +69,17 @@ of Stacks 04XS needs no hypothesis on the 1-morphism and no locality instance.
 * [Stacks Project, Tag 050H](https://stacks.math.columbia.edu/tag/050H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 𝒵 𝒯 : AlgebraicStacks.{u, w} B S hS}
 
 /-- **Stacks 050H, part (1), locally-of-finite-type half.** The comparison 1-morphism
@@ -105,3 +107,4 @@ theorem isLocallyOfFiniteType_comparison (f : 𝒳 ⟶ 𝒵) (g : 𝒴 ⟶ 𝒵)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

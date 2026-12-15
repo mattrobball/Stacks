@@ -69,15 +69,17 @@ done directly.
 * [Stacks Project, Tag 03EC](https://stacks.math.columbia.edu/tag/03EC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A property of morphisms of schemes which is Zariski local at the source descends from an
 open cover of an atlas to the atlas.** Let `a : yoneda.obj U ⟶ F` be relatively representable
@@ -88,7 +90,7 @@ The charts of the base change of `a` along a section of `F` are the base changes
 which cover it; the composite of each with the projection is a base change of
 `yoneda.map (inj i) ≫ a`, so locality at the source applies. -/
 theorem presheaf_inverseImage_of_isZariskiLocalAtSource
-    (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtSource P]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsZariskiLocalAtSource P]
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U : BigFppfOver B S hS}
     {a : yoneda.obj U ⟶ F} (hrep : yoneda.relativelyRepresentable a)
     {I : Type u} {Ui : I → BigFppfOver B S hS} (inj : ∀ i, Ui i ⟶ U)
@@ -119,18 +121,18 @@ theorem presheaf_inverseImage_of_isZariskiLocalAtSource
     intro x
     obtain ⟨i, v, hv⟩ := hcov ((T.map q).base x)
     have := (hsqS i).hasPullback
-    obtain ⟨w, hw⟩ := Scheme.IsJointlySurjectivePreserving.exists_preimage_snd_triplet_of_prop
-      (P := (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}))
+    obtain ⟨w, hw⟩ := AlgebraicGeometry.Scheme.IsJointlySurjectivePreserving.exists_preimage_snd_triplet_of_prop
+      (P := (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (hopen i) v x hv
     refine ⟨i, ((hsqS i).isoPullback.inv).base w, ?_⟩
-    rwa [← Scheme.Hom.comp_apply, (hsqS i).isoPullback_inv_snd]
+    rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, (hsqS i).isoPullback_inv_snd]
   let 𝒰 : (T.obj (hrep.pullback ξ)).OpenCover :=
     { I₀ := I
       X := fun i => T.obj (pullback (inj i) q)
       f := fun i => T.map (pullback.snd (inj i) q)
-      mem₀ := (Scheme.ofArrows_mem_precoverage_iff _).2 ⟨hcovW, hopenW⟩ }
+      mem₀ := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).2 ⟨hcovW, hopenW⟩ }
   change P (T.map (hrep.snd ξ))
-  refine IsZariskiLocalAtSource.of_openCover 𝒰 fun i => ?_
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover 𝒰 fun i => ?_
   have hsq2 : IsPullback (yoneda.map q) (yoneda.map (hrep.snd ξ)) a ξ :=
     hq ▸ hrep.isPullback ξ
   have hbig : IsPullback (yoneda.map (pullback.fst (inj i) q))
@@ -145,3 +147,4 @@ theorem presheaf_inverseImage_of_isZariskiLocalAtSource
 end AlgebraicGeometry.Space
 
 end
+end Stacks

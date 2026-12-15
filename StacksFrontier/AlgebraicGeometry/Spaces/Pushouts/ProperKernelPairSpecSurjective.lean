@@ -38,19 +38,21 @@ resulting morphism `X' ⟶ W` over `X` splits the inclusion of `W`.
 * [Stacks Project, Tag 082Z](https://stacks.math.columbia.edu/tag/082Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 namespace AlgebraSheaf
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
   {A C A' : AlgebraSheaf.{u, u} B S hS F hF} (φ ψ : A ⟶ C)
 
@@ -82,7 +84,7 @@ end AlgebraSheaf
 
 section KernelPairSpec
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} {g : Y ⟶ X}
 
 /-- **The quotient morphism `π : Y ⟶ X'` is scheme-theoretically dominant.** The
@@ -144,7 +146,7 @@ theorem schemeTheoreticImageSubfunctor_kernelPairSpecπ_eq_top (hg : IsProper B 
 /-- **The quotient morphism `π : Y ⟶ X'` is proper** (clause (2) of Stacks 0AGG): `g = π ≫ ν`
 is proper and `ν : X' ⟶ X` is finite, hence separated, so `π` is proper by Stacks 04NX. -/
 theorem isProper_kernelPairSpecπ (hg : IsProper B S hS g.hom)
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V)) :
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V)) :
     IsProper B S hS (kernelPairSpecπ hg).hom :=
   isProper_of_comp_of_isSeparated B S hS Y.property (kernelPairSpec hg).obj.left.property
     X.property _ _
@@ -160,7 +162,7 @@ theorem isProper_kernelPairSpecπ (hg : IsProper B S hS g.hom)
 before the coequalizer property): it is scheme-theoretically dominant, so the image of `|π|` is
 dense (Stacks 082Z, `π` being quasi-compact), and closed because `π` is universally closed. -/
 theorem isSurjective_kernelPairSpecπ (hg : IsProper B S hS g.hom)
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V)) :
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V)) :
     IsSurjective B S hS (kernelPairSpecπ hg).hom := by
   have hπ := isProper_kernelPairSpecπ hg hX
   have hqc : IsQuasiCompact B S hS (kernelPairSpecπ hg).hom :=
@@ -183,3 +185,4 @@ end KernelPairSpec
 end AlgebraicGeometry.Space
 
 end
+end Stacks

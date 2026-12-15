@@ -27,6 +27,7 @@ of the values of the original form. As a consequence, a finite extension of a \(
 * [Stacks Project, Tag 03RD](https://stacks.math.columbia.edu/tag/03RD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-- The defining property of a \(C_r\) field, for a form whose variables are indexed by an
@@ -141,3 +142,4 @@ theorem isCField_one_of_module_finite (K L : Type*) [Field K] [Field L] [Algebra
   exact (Algebra.norm_eq_zero_iff_of_basis e).mp hα
 
 end
+end Stacks

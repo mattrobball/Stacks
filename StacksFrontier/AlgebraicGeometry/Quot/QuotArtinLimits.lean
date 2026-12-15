@@ -26,13 +26,15 @@ a stage which agree over the limit agree at a later stage
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotSitePresheafModel
 
@@ -44,11 +46,11 @@ scheme of the site. -/
 theorem exists_stage_of_isLimit
     (ι : ∀ T : BigFppfOver B S hS, (schemeSpaceFunctor B S hS).obj T ⟶ D.Y)
     [∀ T : BigFppfOver B S hS, Subsingleton ((schemeSpaceFunctor B S hS).obj T ⟶ D.Y)]
-    (hF : D.F.IsFinitePresentationOnSite)
+    (hF : (SheafOfModules.IsFinitePresentationOnSite D.F))
     {I : Type u} [Category.{u} I] [IsCofiltered I] (Dg : I ⥤ BigFppfOver B S hS)
     (c : Cone Dg) (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
-    (haff : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (Dg.obj i)))
-    (haffc : IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
+    (haff : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Dg.obj i)))
+    (haffc : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
     (x : M.presheaf.obj (op c.pt)) :
     ∃ (i : I) (y : M.presheaf.obj (op (Dg.obj i))), M.presheaf.map (c.π.app i).op y = x := by
   let E : I ⥤ BigAffineFppf B S hS := ObjectProperty.lift _ Dg haff
@@ -92,7 +94,7 @@ theorem limitPreserving
     (ι : ∀ T : BigFppfOver B S hS, (schemeSpaceFunctor B S hS).obj T ⟶ D.Y)
     [∀ T : BigFppfOver B S hS, Subsingleton ((schemeSpaceFunctor B S hS).obj T ⟶ D.Y)]
     (hY : ∀ a : BigFppfOver B S hS, Subsingleton (D.Y.obj.obj (op a)))
-    (hF : D.F.IsFinitePresentationOnSite) :
+    (hF : (SheafOfModules.IsFinitePresentationOnSite D.F)) :
     AlgebraicGeometry.LimitPreserving.{u, u, u, u} (BigFppfOver.toScheme B S hS) M.presheaf := by
   have := hF
   exact M.limitPreserving_of_exists_stage hY inferInstance
@@ -104,7 +106,7 @@ section OverBase
 
 variable (X : AlgebraicSpaces B S hS) (f : X ⟶ schemeSpace (BigFppfOver.terminalObj B S hS))
   (hf : IsFinitePresentation B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-  (hF : F.IsQuasicoherentOnSite)
+  (hF : (SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- **Stacks 0CZW, axiom [1].** In the situation of the remark (`F` of finite presentation),
 `Quot_{F/X/S}` is limit preserving: for every cofiltered system of affine schemes `Tᵢ` of the site
@@ -112,7 +114,7 @@ with limit `T` in schemes, the map `colim Quot(Tᵢ) ⟶ Quot(T)` is bijective. 
 limit descends to a stage (Stacks 082Q, with the descent of flatness and of proper support), and
 two quotients over a stage agreeing over the limit agree at a later stage. -/
 @[stacks 0CZW "axiom [1]: Quot_{F/X/S} is limit preserving"]
-theorem limitPreserving_quotOverBase (hFfp : F.IsFinitePresentationOnSite) :
+theorem limitPreserving_quotOverBase (hFfp : (SheafOfModules.IsFinitePresentationOnSite F)) :
     AlgebraicGeometry.LimitPreserving.{u, u, u, u} (BigFppfOver.toScheme B S hS)
       (quotOverBasePresheaf X f hf F hF) :=
   (quotOverBase X f hf F hF).quotSitePresheafModel.limitPreserving
@@ -122,3 +124,4 @@ theorem limitPreserving_quotOverBase (hFfp : F.IsFinitePresentationOnSite) :
 end OverBase
 
 end AlgebraicGeometry.Space
+end Stacks

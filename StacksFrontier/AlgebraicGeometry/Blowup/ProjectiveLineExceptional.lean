@@ -167,7 +167,7 @@ theorem irrelevant_le_map_reesQuotPresentationInv
       (HomogeneousIdeal.irrelevant (reesGrading (centerIdeal A f₁ f₂))).map
         (reesQuotPresentationInv A f₁ f₂ hreg) :=
   let := (twoGeneratorSquare A f₁ f₂).modificationGraded
-  Proj.irrelevant_le_map_of_surjective _ (surjective_reesQuotPresentationInv A f₁ f₂ hreg)
+  AlgebraicGeometry.Proj.irrelevant_le_map_of_surjective _ (surjective_reesQuotPresentationInv A f₁ f₂ hreg)
 
 /-! ### The blowup is the two-generator modification -/
 
@@ -192,7 +192,7 @@ private theorem proj_map_comp_proj_map_eq_id {A B σ τ : Type u} [CommRing A] [
     Proj.map f hf ≫ Proj.map g hg =
       CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Proj ℬ) := by
   rw [← Proj.map_comp]
-  exact (Proj.map_congr h _ (by simp)).trans Proj.map_id
+  exact (AlgebraicGeometry.Proj.map_congr h _ (by simp)).trans Proj.map_id
 
 /-- `Stacks.AlmostBlowUp.modificationToBlowUpSpec` is a left inverse of
 `Stacks.AlmostBlowUp.blowUpSpecToModification`. -/
@@ -279,7 +279,7 @@ theorem exceptionalToModification_comp_inv_comp_blowUpSpecToProjSpace
       Proj.map (reesQuotPresentationInv A f₁ f₂ hreg)
           (irrelevant_le_map_reesQuotPresentationInv A f₁ f₂ hreg) ≫
         Proj.map (centerReesPresentation A f₁ f₂)
-          (Proj.irrelevant_le_map_of_surjective _ (surjective_reesPresentation
+          (AlgebraicGeometry.Proj.irrelevant_le_map_of_surjective _ (surjective_reesPresentation
             (centerIdeal A f₁ f₂) (centerGens A f₁ f₂) (centerGens_mem A f₁ f₂)
             (centerIdeal_eq_span_range A f₁ f₂))) =
       Proj.map (Stacks.ProjectiveCohomology.polyGradedMap (Fin 2)
@@ -287,7 +287,7 @@ theorem exceptionalToModification_comp_inv_comp_blowUpSpecToProjSpace
         (Stacks.ProjectiveCohomology.irrelevant_le_map_polyGradedMap (Fin 2)
           (Ideal.Quotient.mk (centerIdeal A f₁ f₂))) := by
     rw [← Proj.map_comp, ← Proj.map_comp]
-    exact Proj.map_congr (exceptionalGradedHom_comp_inv_comp_centerReesPresentation A f₁ f₂ hreg)
+    exact AlgebraicGeometry.Proj.map_congr (exceptionalGradedHom_comp_inv_comp_centerReesPresentation A f₁ f₂ hreg)
       _ _
   exact key
 
@@ -443,7 +443,7 @@ theorem exists_isClosedImmersion_isPullback_projectiveLine_blowUpSpec_maximalIde
             Spec.map (CommRingCat.ofHom (AlgebraicGeometry.ProjectiveSpace.gradeZeroEquiv (Fin 2)
               (IsLocalRing.ResidueField A)).toRingHom)) ≫
             Spec.map (CommRingCat.ofHom ε.toRingHom) := by
-        rw [← Category.assoc, Proj.map_toSpecZero, Category.assoc, Category.assoc,
+        rw [← Category.assoc, AlgebraicGeometry.Proj.map_toSpecZero, Category.assoc, Category.assoc,
           ← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp,
           hzero]
       exact key
@@ -472,7 +472,7 @@ theorem exists_isClosedImmersion_isPullback_projectiveLine_blowUpSpec_maximalIde
           (Stacks.ProjectiveCohomology.irrelevant_le_map_polyGradedMap (Fin 2)
             (IsLocalRing.residue A)) := by
       rw [← Proj.map_comp]
-      exact Proj.map_congr
+      exact AlgebraicGeometry.Proj.map_congr
         ((Stacks.ProjectiveCohomology.polyGradedMap_comp _ _ _ (Fin 2)
             (Ideal.Quotient.mk (centerIdeal A (x 0) (x 1))) ε.toRingHom).trans
           (congrArg (Stacks.ProjectiveCohomology.polyGradedMap (Fin 2)) hεmk)) _ _

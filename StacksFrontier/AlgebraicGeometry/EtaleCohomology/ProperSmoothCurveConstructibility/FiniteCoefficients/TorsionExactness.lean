@@ -123,7 +123,7 @@ theorem exists_surjective_freeQuotient (ℓ : ℕ) (M : Type v) [AddCommGroup M]
   simp [φ, LinearMap.sum_apply]
   rfl
 
-variable (Φ : ModuleCat.{v} Λ ⥤ E) [Φ.Additive] (P : ObjectProperty E) [P.IsWeakSerreClass]
+variable (Φ : ModuleCat.{v} Λ ⥤ E) [Φ.Additive] (P : ObjectProperty E) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)]
   (ℓ : ℕ)
   (hΦ : ∀ {S : ShortComplex (ModuleCat.{v} Λ)}, S.ShortExact → (∀ x : S.X₂, ℓ • x = 0) →
     (S.map Φ).ShortExact)

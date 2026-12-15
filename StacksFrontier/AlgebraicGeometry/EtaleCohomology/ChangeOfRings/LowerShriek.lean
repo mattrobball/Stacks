@@ -99,7 +99,7 @@ additive. -/
 theorem additive_etaleRingedSiteHom_toRingedToposSiteHom
     {X Y : Scheme.{u}} (f : X ⟶ Y) (Λ : Type r) [CommRing Λ] :
     (etaleRingedSiteHom.{u, r} Λ f).toRingedToposSiteHom.pushforwardTopos.Additive :=
-  RingedToposSiteHom.pushforwardTopos_additive _
+  AlgebraicGeometry.RingedToposSiteHom.pushforwardTopos_additive _
 
 attribute [local instance]
   Stacks.EtaleCohomology.ChangeOfRings.additive_etaleRingedSiteHom_toRingedToposSiteHom
@@ -162,7 +162,7 @@ theorem quasiIso_directImage_map_of_isKInjective {X Y : Scheme.{u}} (f : X ⟶ Y
   open Stacks.Cohomology.DerivedPushforwardCompositionOnTopoi in
   have hs := quasiIso_mapHomotopyCategory_pushforward_of_isKInjective
     (coefficientChangeHom.{u, r} φ X) (etaleRingedSiteHom.{u, r} Λ₁ f).toRingedToposSiteHom
-    (Functor.isMorphismOfSites_id _) (etaleRingedSiteHom.{u, r} Λ₁ f).isMorphismOfSites _ hI _ hJ
+    (CategoryTheory.Functor.isMorphismOfSites_id _) (etaleRingedSiteHom.{u, r} Λ₁ f).isMorphismOfSites _ hI _ hJ
     ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map (b.hom ≫ a))
     ((HomotopyCategory.quotient_map_mem_quasiIso_iff _).2 (by
       change QuasiIso (b.hom ≫ a); infer_instance))
@@ -288,7 +288,7 @@ def derivedDirectImageRestrictScalarsIso {X Y : Scheme.{u}} (f : X ⟶ Y) :
 by inspection (`derivedExtensionByZeroRestrictScalarsIso`) and for `R(fbar)_*` by
 `derivedDirectImageRestrictScalarsIso`; no hypothesis on `f`, `j` or the rings is used. -/
 def derivedLowerShriekRestrictScalarsIso {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (j : CompactificationOf (Over.mk f)) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     derivedLowerShriekUnbounded.{u, r} f j Λ₂ ⋙ derivedRestrictScalars φ Y ≅
       derivedRestrictScalars φ X ⋙ derivedLowerShriekUnbounded.{u, r} f j Λ₁ :=
   Functor.associator _ _ _ ≪≫

@@ -88,7 +88,7 @@ an exponent `t` beyond which `J^p · F` has no support inside `U`, where `J` is 
 sections lies in the zero locus of `J(U)` and `J(U)` is finitely generated. -/
 @[ega "I 9.3.4" "special case"]
 theorem exists_forall_notMem_supp_idealPowSmul [IsLocallyNoetherian X] (F : X.Modules)
-    [F.IsQuasicoherent] [F.IsCoherent] (Z : Closeds X)
+    [F.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent F)] (Z : Closeds X)
     (hZ : SheafOfModules.supp F ⊆ (Z : Set X)) (U : X.affineOpens) :
     ∃ t : ℕ, ∀ p, t ≤ p → ∀ x ∈ U.val,
       x ∉ SheafOfModules.supp (idealPowSmul (closedIdeal Z) p F).toSheafOfModules := by
@@ -112,7 +112,7 @@ theorem exists_forall_notMem_supp_idealPowSmul [IsLocallyNoetherian X] (F : X.Mo
 point has an affine neighbourhood on which some power of the ideal sheaf already annihilates the
 module, and beyond that exponent the terms miss the neighbourhood altogether. -/
 theorem locallyFinite_supp_idealPowSmul [IsLocallyNoetherian X] (F : X.Modules)
-    [F.IsQuasicoherent] [F.IsCoherent] (Z : Closeds X)
+    [F.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent F)] (Z : Closeds X)
     (hZ : SheafOfModules.supp F ⊆ (Z : Set X)) :
     LocallyFinite fun p : ULift.{u} ℕ ↦
       SheafOfModules.supp (idealPowSmul (closedIdeal Z) p.down F).toSheafOfModules := by
@@ -141,13 +141,13 @@ set `Z`, and let `J` be the ideal sheaf of `Z`. Then in `K₀(Coh_{≤k}(X)/Coh_
 The filtration `F ⊇ J·F ⊇ …` is locally finite because on every affine open a power of `J`
 annihilates `F`, so the telescope of
 `Stacks.Chow.of_eq_natCoproduct_cokernel_of_filtration` applies to it. -/
-theorem of_eq_natCoproduct_adicGraded (F : X.Modules) [F.IsQuasicoherent] [F.IsCoherent]
+theorem of_eq_natCoproduct_adicGraded (F : X.Modules) [F.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent F)]
     (Z : Closeds X) (hZ : SheafOfModules.supp F ⊆ (Z : Set X))
     (G H : CoherentModulesDimLE C f k) (hG : G.obj.obj = F)
     (hH : H.obj.obj =
       natCoproduct fun p ↦ cokernel (idealPowStep (closedIdeal Z) F p)) :
-    GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj G) =
-      GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj H) := by
+    CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj G) =
+      CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj H) := by
   have hln : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have hdimF : ∀ x ∈ SheafOfModules.supp F,
       relativeDimension C.dimensionFunction f x ≤ k := by
@@ -157,7 +157,7 @@ theorem of_eq_natCoproduct_adicGraded (F : X.Modules) [F.IsQuasicoherent] [F.IsC
       (idealPowSmulModule (closedIdeal Z) p F) ⊆ SheafOfModules.supp F := fun p ↦
     @supp_subset_of_mono X _ _ (idealPowSmulHom (closedIdeal Z) p F)
       (inferInstanceAs (Mono (idealPowSmul (closedIdeal Z) p F).ι))
-  have hcA : ∀ p, (idealPowSmulModule (closedIdeal Z) p F).IsCoherent := fun p ↦
+  have hcA : ∀ p, (Root.SheafOfModules.IsCoherent (idealPowSmulModule (closedIdeal Z) p F)) := fun p ↦
     isCoherent_idealPowSmul (closedIdeal Z) p F
   have hdimA : ∀ p, ∀ x ∈ SheafOfModules.supp (idealPowSmulModule (closedIdeal Z) p F),
       relativeDimension C.dimensionFunction f x ≤ k := fun p x hx ↦ hdimF x (hsub p hx)

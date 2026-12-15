@@ -9,6 +9,7 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite
 
 @[stacks 010A]
@@ -32,3 +33,4 @@ noncomputable local instance CategoryTheory.Abelian.fromOpposite {C : Type*} [Ca
   CategoryTheory.abelianOfEquivalence (CategoryTheory.opOp C)
 
 add_to_stacks 010A CategoryTheory.instAbelianOpposite
+end Stacks

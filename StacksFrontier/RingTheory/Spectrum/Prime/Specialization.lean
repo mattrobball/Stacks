@@ -117,9 +117,11 @@ once `Algebra.TensorProduct.rightAlgebra` is granted.
   (`algebra-lemma-what-does-it-mean`).
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- **Stacks 00HX.** If the ring maps `f : R →+* S` and `g : S →+* T` satisfy going down, then so
 does `g ∘ f`; likewise for going up. -/
@@ -295,7 +297,7 @@ induced map `Spec(S) → Spec(R)` is closed. -/
 @[stacks 00HZ]
 theorem Algebra.HasGoingUp.iff_isClosedMap_primeSpectrumComap [Algebra R S] :
     Algebra.HasGoingUp R S ↔ IsClosedMap (PrimeSpectrum.comap (algebraMap R S)) := by
-  rw [iff_specializingMap_primeSpectrumComap]
+  rw [_root_.Algebra.HasGoingUp.iff_specializingMap_primeSpectrumComap]
   exact ⟨isClosedMap_comap_of_specializingMap _, IsClosedMap.specializingMap⟩
 
 end
@@ -387,12 +389,12 @@ The main theorem chains the two.
 
 @[expose] public section
 
-open PrimeSpectrum
+open _root_.PrimeSpectrum
 
 section GoingDownSketch
 variable {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S)
 
-open Topology in
+open _root_.Topology in
 /-- `PrimeSpectrum.comap` of a ring homomorphism is a spectral map: it is continuous
 and preimages of compact opens are compact opens. -/
 @[ega "I 1.2.3" "more general"]
@@ -404,7 +406,7 @@ private theorem isSpectralMap_comap_aux {R S : Type*} [CommRing R] [CommRing S]
   refine (PrimeSpectrum.isCompact_isOpen_iff.mpr ⟨T.image φ, ?_⟩).1
   rw [← hT, Set.preimage_compl, preimage_comap_zeroLocus, Finset.coe_image]
 
-open Topology in
+open _root_.Topology in
 /-- A spectral map between spectral spaces is continuous for the constructible topologies. -/
 private theorem continuous_constr_of_isSpectralMap_aux {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] {f : X → Y} (hf : IsSpectralMap f) :
@@ -416,7 +418,7 @@ private theorem continuous_constr_of_isSpectralMap_aux {X Y : Type*} [Topologica
   · exact IsCompact.isOpen_constructibleTopology_of_isClosed
       (hf.isCompact_preimage_of_isOpen hsc.isOpen_compl hso) (hsc.preimage hf.continuous)
 
-open Topology in
+open _root_.Topology in
 /-- Each basic open is closed (indeed clopen) in the constructible topology on `Spec S`. -/
 private theorem basicOpen_isClosed_constr_aux {S : Type*} [CommRing S] (t : S) :
     IsClosed (X := WithConstructibleTopology (PrimeSpectrum S))
@@ -434,7 +436,7 @@ theorem mem_image_basicOpen_of_isOpenMap (h : IsOpenMap (comap φ)) {p p' : Prim
   (h _ (basicOpen t).isOpen).stableUnderGeneralization ((le_iff_specializes p p').mp hpp')
     ⟨q', ht, hq'⟩
 
-open Topology in
+open _root_.Topology in
 /-- If `comap φ` is open, `p ≤ p'` and `q'` lies over `p'`, then some prime `q ≤ q'` lies
 over `p`. -/
 theorem exists_le_comap_eq_of_isOpenMap (h : IsOpenMap (comap φ)) {p p' : PrimeSpectrum R}
@@ -485,7 +487,7 @@ theorem exists_le_comap_eq_of_isOpenMap (h : IsOpenMap (comap φ)) {p p' : Prime
   exact ⟨WithTopology.ofTopology qw, fun x hx => by_contra fun hxq' => (hq ⟨x, hxq'⟩).2 hx,
     (hq ⟨1, M.one_mem⟩).1⟩
 
-open Topology in
+open _root_.Topology in
 /-- The algebraic and topological core of the argument.
 
 For the localization `S'` of `S` at the prime `q'` with structure map
@@ -586,9 +588,10 @@ satisfies going down. -/
 theorem Algebra.HasGoingDown.of_isOpenMap_primeSpectrumComap {R S : Type*} [CommRing R]
     [CommRing S] [Algebra R S] (h : IsOpenMap (comap (algebraMap R S))) :
     Algebra.HasGoingDown R S := by
-  refine iff_generalizingMap_primeSpectrumComap.mpr fun q' p hp ↦ ?_
+  refine _root_.Algebra.HasGoingDown.iff_generalizingMap_primeSpectrumComap.mpr fun q' p hp ↦ ?_
   obtain ⟨q, hq, hqp⟩ :=
     exists_le_comap_eq_of_isOpenMap _ h ((le_iff_specializes _ _).mpr hp) rfl
   exact ⟨q, (le_iff_specializes _ _).mp hq, hqp⟩
 
 end
+end Stacks

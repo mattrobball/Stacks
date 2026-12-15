@@ -24,15 +24,17 @@ open cover) this says that ideal sheaves form a sheaf for the Zariski topology.
   given ideal sheaves.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {Y : Scheme.{u}}
+variable {Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- Restriction of an ideal sheaf along an equality of affine opens. -/
 theorem comap_ideal_of_eq (I : Y.IdealSheafData) {A B : Y.affineOpens} (h : B ≤ A) (e : A = B) :
@@ -45,19 +47,19 @@ theorem comap_ideal_of_eq (I : Y.IdealSheafData) {A B : Y.affineOpens} (h : B �
 /-- The ideal on an affine open `U` of `Y` contained in the image of an open immersion
 `g : W ⟶ Y` determined by an ideal sheaf `I` on `W`: the inverse image of the ideal of `I` over
 `g⁻¹ U` under the isomorphism `Γ(Y, U) ≅ Γ(W, g⁻¹ U)`. -/
-def localIdeal {W : Scheme.{u}} (g : W ⟶ Y) [IsOpenImmersion g] (I : W.IdealSheafData)
+def localIdeal {W : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ Y) [AlgebraicGeometry.IsOpenImmersion g] (I : W.IdealSheafData)
     (U : Y.affineOpens) (hU : (U : Y.Opens) ≤ g.opensRange) : Ideal Γ(Y, U) :=
   (I.ideal ⟨g ⁻¹ᵁ U, U.property.preimage_of_isOpenImmersion g hU⟩).comap (g.app U).hom
 
 /-- For an open immersion `g : W ⟶ Y` and an open `U` of `Y` contained in its image, the map
 `Γ(Y, U) ⟶ Γ(W, g⁻¹ U)` is bijective. -/
-theorem bijective_app {W : Scheme.{u}} (g : W ⟶ Y) [IsOpenImmersion g] (U : Y.Opens)
+theorem bijective_app {W : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ Y) [AlgebraicGeometry.IsOpenImmersion g] (U : Y.Opens)
     (hU : U ≤ g.opensRange) : Function.Bijective (g.app U).hom := by
   have := g.isIso_app U hU
   exact ConcreteCategory.bijective_of_isIso (g.app U)
 
 /-- The local ideals are compatible with restriction. -/
-theorem localIdeal_map {W : Scheme.{u}} (g : W ⟶ Y) [IsOpenImmersion g] (I : W.IdealSheafData)
+theorem localIdeal_map {W : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ Y) [AlgebraicGeometry.IsOpenImmersion g] (I : W.IdealSheafData)
     {U V : Y.affineOpens} (hVU : V ≤ U) (hU : (U : Y.Opens) ≤ g.opensRange)
     (hV : (V : Y.Opens) ≤ g.opensRange) :
     (localIdeal g I U hU).map (Y.presheaf.map (homOfLE hVU).op).hom = localIdeal g I V hV := by
@@ -75,8 +77,8 @@ theorem localIdeal_map {W : Scheme.{u}} (g : W ⟶ Y) [IsOpenImmersion g] (I : W
 
 /-- Computing a local ideal through an open immersion `p : P ⟶ W` and the pulled back ideal
 sheaf gives the same ideal. -/
-theorem localIdeal_comp {W P : Scheme.{u}} (p : P ⟶ W) (g : W ⟶ Y) [IsOpenImmersion p]
-    [IsOpenImmersion g] (I : W.IdealSheafData) (U : Y.affineOpens)
+theorem localIdeal_comp {W P : AlgebraicGeometry.Scheme.{u}} (p : P ⟶ W) (g : W ⟶ Y) [AlgebraicGeometry.IsOpenImmersion p]
+    [AlgebraicGeometry.IsOpenImmersion g] (I : W.IdealSheafData) (U : Y.affineOpens)
     (hU : (U : Y.Opens) ≤ (p ≫ g).opensRange) :
     localIdeal (p ≫ g) (I.comap p) U hU =
       localIdeal g I U (hU.trans (by
@@ -91,26 +93,26 @@ theorem localIdeal_comp {W P : Scheme.{u}} (p : P ⟶ W) (g : W ⟶ Y) [IsOpenIm
     obtain ⟨x, hx⟩ := hU hw
     refine ⟨x, ?_⟩
     apply g.isOpenEmbedding.injective
-    simpa [Scheme.Hom.comp_apply] using hx
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using hx
   let Q : P.affineOpens := ⟨(p ≫ g) ⁻¹ᵁ U, U.property.preimage_of_isOpenImmersion _ hU⟩
   have himage : (⟨p ''ᵁ Q, Q.property.image_of_isOpenImmersion p⟩ : W.affineOpens) = V := by
     apply Subtype.ext
     change p ''ᵁ (p ⁻¹ᵁ (g ⁻¹ᵁ U)) = g ⁻¹ᵁ U
     rw [p.image_preimage_eq_opensRange_inf, inf_eq_right.mpr hV]
-  rw [localIdeal, localIdeal, ideal_comap_of_isOpenImmersion, Ideal.comap_comap]
+  rw [localIdeal, localIdeal, AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion, Ideal.comap_comap]
   have e : ((p.appIso Q).inv.hom.comp ((p ≫ g).app U).hom) =
       (W.presheaf.map
           (homOfLE (X := W.Opens) (show (⟨p ''ᵁ Q, Q.property.image_of_isOpenImmersion p⟩ :
         W.affineOpens) ≤ V from himage.le)).op).hom.comp (g.app U).hom := by
     rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp]
     congr 1
-    rw [Scheme.Hom.comp_app p g U]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_app p g U]
     exact (Category.assoc _ _ _).trans (congrArg (g.app U ≫ ·) (p.app_appIso_inv (g ⁻¹ᵁ U)))
   rw [e, ← Ideal.comap_comap, comap_ideal_of_eq I _ himage.symm]
 
 /-- Equal open immersions and equal ideal sheaves give equal local ideals on `U`, whatever the
 proofs that `U` lies in their images. -/
-theorem localIdeal_congr {W : Scheme.{u}} {g g' : W ⟶ Y} [IsOpenImmersion g] [IsOpenImmersion g']
+theorem localIdeal_congr {W : AlgebraicGeometry.Scheme.{u}} {g g' : W ⟶ Y} [AlgebraicGeometry.IsOpenImmersion g] [AlgebraicGeometry.IsOpenImmersion g']
     (e : g = g') {I I' : W.IdealSheafData} (eI : I = I') (U : Y.affineOpens)
     (hU : (U : Y.Opens) ≤ g.opensRange) (hU' : (U : Y.Opens) ≤ g'.opensRange) :
     localIdeal g I U hU = localIdeal g' I' U hU' := by
@@ -119,9 +121,9 @@ theorem localIdeal_congr {W : Scheme.{u}} {g g' : W ⟶ Y} [IsOpenImmersion g] [
 
 /-- Local ideals of two ideal sheaves which agree on a common refinement of the overlap of the
 two open immersions agree. -/
-theorem localIdeal_eq_of_comap_eq {W W' P : Scheme.{u}} (g : W ⟶ Y) (g' : W' ⟶ Y)
-    [IsOpenImmersion g] [IsOpenImmersion g'] (p : P ⟶ W) (p' : P ⟶ W') [IsOpenImmersion p]
-    [IsOpenImmersion p'] (hw : p ≫ g = p' ≫ g')
+theorem localIdeal_eq_of_comap_eq {W W' P : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ Y) (g' : W' ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion g] [AlgebraicGeometry.IsOpenImmersion g'] (p : P ⟶ W) (p' : P ⟶ W') [AlgebraicGeometry.IsOpenImmersion p]
+    [AlgebraicGeometry.IsOpenImmersion p'] (hw : p ≫ g = p' ≫ g')
     (hrange : ∀ y, y ∈ g.opensRange → y ∈ g'.opensRange → y ∈ (p ≫ g).opensRange)
     (I : W.IdealSheafData) (I' : W'.IdealSheafData) (hI : I.comap p = I'.comap p')
     (U : Y.affineOpens) (hU : (U : Y.Opens) ≤ g.opensRange) (hU' : (U : Y.Opens) ≤ g'.opensRange) :
@@ -136,7 +138,7 @@ theorem localIdeal_eq_of_comap_eq {W W' P : Scheme.{u}} (g : W ⟶ Y) (g' : W' �
 
 section Glue
 
-variable {ι : Type*} {W : ι → Scheme.{u}} (g : ∀ i, W i ⟶ Y) [∀ i, IsOpenImmersion (g i)]
+variable {ι : Type*} {W : ι → AlgebraicGeometry.Scheme.{u}} (g : ∀ i, W i ⟶ Y) [∀ i, AlgebraicGeometry.IsOpenImmersion (g i)]
   (I : ∀ i, (W i).IdealSheafData)
 
 /-- The affine opens of `Y` contained in the image of one of the open immersions. -/
@@ -166,7 +168,7 @@ def glue (hcov : ∀ y : Y, ∃ i, y ∈ (g i).opensRange) : Y.IdealSheafData :=
   ofAffineFamily (GlueSupport g) (glueIdeal g I)
     (fun y => by
       obtain ⟨i, hi⟩ := hcov y
-      obtain ⟨U, hU, hyU, hUi⟩ := exists_isAffineOpen_mem_and_subset hi
+      obtain ⟨U, hU, hyU, hUi⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hi
       exact ⟨⟨U, hU⟩, ⟨i, hUi⟩, hyU⟩)
     (fun U f ⟨i, hi⟩ => ⟨i, (Y.basicOpen_le f).trans hi⟩)
     (fun U V hVU ⟨i, hi⟩ _ => by
@@ -179,7 +181,7 @@ include hcompat in
 theorem comap_glue (hcov : ∀ y : Y, ∃ i, y ∈ (g i).opensRange) (i : ι) :
     (glue g I hcompat hcov).comap (g i) = I i := by
   ext Q : 2
-  rw [ideal_comap_of_isOpenImmersion]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion]
   have hS : GlueSupport g ⟨g i ''ᵁ Q, Q.property.image_of_isOpenImmersion (g i)⟩ :=
     ⟨i, (g i).image_le_opensRange _⟩
   rw [glue, ideal_ofAffineFamily _ _ _ _ _ hS, glueIdeal_eq g I hcompat i _
@@ -200,3 +202,4 @@ end Glue
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

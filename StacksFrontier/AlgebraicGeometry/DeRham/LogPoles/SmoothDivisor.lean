@@ -65,14 +65,16 @@ reason, instance search not unfolding the sheaf of relative differentials.
 * [Stacks Project, Tag 01WS](https://stacks.math.columbia.edu/tag/01WS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.RelativeDifferentialStalkMap
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A functional taking the value `1` on a vector exhibits the map `g ↦ g · v` as a split
 injection. -/
@@ -92,7 +94,7 @@ neighbourhood by a nonzerodivisor, whose germ generates the same stalk ideal and
 nonzerodivisor; a generator of a principal ideal with one nonzerodivisor generator is itself a
 nonzerodivisor. -/
 theorem germ_mem_nonZeroDivisors_of_isEffectiveCartierDivisor
-    {X : Scheme.{u}} {I : X.IdealSheafData}
+    {X : AlgebraicGeometry.Scheme.{u}} {I : X.IdealSheafData}
     (hI : Stacks.Divisors.IsEffectiveCartierDivisor I) (y : I.subscheme)
     {U : X.Opens} (hy : I.subschemeι y ∈ U) (t : Γ(X, U))
     (ht : RingHom.ker (I.subschemeι.stalkMap y).hom =
@@ -101,22 +103,22 @@ theorem germ_mem_nonZeroDivisors_of_isEffectiveCartierDivisor
       nonZeroDivisors (X.presheaf.stalk (I.subschemeι y)) := by
   obtain ⟨V, hxV, f, hf, hgen⟩ :=
     Stacks.CartierAffineLocal.exists_affineOpen_nonZeroDivisor I hI (I.subschemeι y)
-  have hW : IsAffineOpen (I.subschemeι ⁻¹ᵁ (V : X.Opens)) := V.property.preimage I.subschemeι
+  have hW : AlgebraicGeometry.IsAffineOpen (I.subschemeι ⁻¹ᵁ (V : X.Opens)) := V.property.preimage I.subschemeι
   have hsurj : Function.Surjective
       (I.subschemeι.appLE (V : X.Opens) (I.subschemeι ⁻¹ᵁ (V : X.Opens)) le_rfl).hom := by
-    rw [Scheme.Hom.appLE_eq_app]
-    exact Scheme.Hom.app_surjective _ (V : X.Opens) V.property
+    rw [AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
+    exact AlgebraicGeometry.Scheme.Hom.app_surjective _ (V : X.Opens) V.property
   have hVker : RingHom.ker (I.subschemeι.stalkMap y).hom =
       Ideal.span {(X.presheaf.germ (V : X.Opens) (I.subschemeι y) hxV).hom f} := by
     rw [Stacks.Flatness.ker_stalkMap_eq_map_germ I.subschemeι V.property hW le_rfl hxV hxV hsurj,
-      Scheme.Hom.appLE_eq_app, I.ker_subschemeι_app V, hgen, Ideal.map_span,
+      AlgebraicGeometry.Scheme.Hom.appLE_eq_app, I.ker_subschemeι_app V, hgen, Ideal.map_span,
       Set.image_singleton]
   exact Stacks.Divisors.mem_nonZeroDivisors_of_span_singleton_eq (ht.symm.trans hVker)
     (Stacks.Divisors.germ_mem_nonZeroDivisors V.property
       (isRegular_iff_mem_nonZeroDivisors.mpr hf) _ hxV)
 
 /-- The stalk maps of a smooth morphism are formally smooth. -/
-private theorem formallySmooth_stalkMap_of_smooth {X Y : Scheme.{u}} (f : X ⟶ Y) [Smooth f]
+private theorem formallySmooth_stalkMap_of_smooth {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Smooth f]
     (x : X) : (f.stalkMap x).hom.FormallySmooth := by
   have hmem : x ∈ f.smoothLocus := by
     rw [f.smoothLocus_eq_top]
@@ -124,15 +126,16 @@ private theorem formallySmooth_stalkMap_of_smooth {X Y : Scheme.{u}} (f : X ⟶ 
   exact hmem
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- **Stacks Project, Tag 0FMY.** Let `X ⟶ T ⟶ S` be morphisms of schemes and let `Y ⊆ X` be an
 effective Cartier divisor, recorded by its ideal sheaf `I`.  If both `X ⟶ T` and `Y ⟶ T` are
 smooth, then the de Rham complex of log poles is defined for `Y ⊆ X` over `S`. -/
 @[stacks 0FMY]
-theorem hasLogPolesDeRhamComplex_of_smooth {X T S : Scheme.{u}} (h : X ⟶ T) (g : T ⟶ S)
+theorem hasLogPolesDeRhamComplex_of_smooth {X T S : AlgebraicGeometry.Scheme.{u}} (h : X ⟶ T) (g : T ⟶ S)
     (I : X.IdealSheafData) (hI : Stacks.Divisors.IsEffectiveCartierDivisor I)
-    [Smooth h] [Smooth (I.subschemeι ≫ h)] :
-    (h ≫ g).HasLogPolesDeRhamComplex I := by
+    [AlgebraicGeometry.Smooth h] [AlgebraicGeometry.Smooth (I.subschemeι ≫ h)] :
+    (HasLogPolesDeRhamComplex (h ≫ g) I) := by
   classical
   intro y U hy t ht
   let : DecidableEq (OrderDual (TopologicalSpace.OpenNhds (I.subschemeι y))) :=
@@ -158,14 +161,14 @@ theorem hasLogPolesDeRhamComplex_of_smooth {X T S : Scheme.{u}} (h : X ⟶ T) (g
     IsScalarTower.of_algebraMap_eq fun a => by
       change ((h ≫ g).stalkMap (I.subschemeι y)).hom a =
         (h.stalkMap (I.subschemeι y)).hom ((g.stalkMap (h.base (I.subschemeι y))).hom a)
-      rw [Scheme.Hom.stalkMap_comp]
+      rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
       rfl
   have towerBRR' : IsScalarTower (ToType (T.presheaf.stalk (h.base (I.subschemeι y))))
       (ToType (X.presheaf.stalk (I.subschemeι y))) (ToType (I.subscheme.presheaf.stalk y)) :=
     IsScalarTower.of_algebraMap_eq fun a => by
       change ((I.subschemeι ≫ h).stalkMap y).hom a =
         (I.subschemeι.stalkMap y).hom ((h.stalkMap (I.subschemeι y)).hom a)
-      rw [Scheme.Hom.stalkMap_comp]
+      rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
       rfl
   have fsBR : Algebra.FormallySmooth (ToType (T.presheaf.stalk (h.base (I.subschemeι y))))
       (ToType (X.presheaf.stalk (I.subschemeι y))) :=
@@ -244,3 +247,4 @@ end Scheme.Hom
 end AlgebraicGeometry
 
 end
+end Stacks

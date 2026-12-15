@@ -75,7 +75,7 @@ unit, multiplication and pieces off the sectionwise algebra it sheafifies. -/
 
 /-- **The unit of `Sym(E)` is the unit-image of the sectionwise unit.** -/
 theorem symmetricAlgebra_one_eval (U : (Opens X.carrier)ᵒᵖ) :
-    (Scheme.Modules.symmetricAlgebra X E).one.eval U =
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E).one.eval U =
       PresheafOfModules.Hom.app
         (PresheafOfModules.sheafifyUnit (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val 0)) U
         ((sitePresheafAlgebra E.val).one.eval U) :=
@@ -85,7 +85,7 @@ theorem symmetricAlgebra_one_eval (U : (Opens X.carrier)ᵒᵖ) :
 sections is the unit-image of their sectionwise product.** -/
 theorem symmetricAlgebra_mul_unit (i j : ℤ) (U : (Opens X.carrier)ᵒᵖ)
     (x : (siteGradedPiece E.val i).obj U) (y : (siteGradedPiece E.val j).obj U) :
-    ((Scheme.Modules.symmetricAlgebra X E).mul i j).app U
+    ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E).mul i j).app U
         (PresheafOfModules.Hom.app
           (PresheafOfModules.sheafifyUnit (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val i)) U x)
         (PresheafOfModules.Hom.app
@@ -97,27 +97,27 @@ theorem symmetricAlgebra_mul_unit (i j : ℤ) (U : (Opens X.carrier)ᵒᵖ)
 
 /-- **The degree-`n` piece is the sheafification of `U ↦ Sym^n_{Γ(X, U)}(Γ(E, U))`.** -/
 theorem symmetricAlgebra_piece (n : ℤ) :
-    (Scheme.Modules.symmetricAlgebra X E).piece n =
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E).piece n =
       (PresheafOfModules.sheafification (𝟙 X.ringCatSheaf.obj)).obj
         (siteGradedPiece E.val n) := rfl
 
 /-- **The multiplication of `Sym(E)` is commutative**, in every pair of degrees. -/
 theorem isCommutative_symmetricAlgebra :
-    IsCommutative (Scheme.Modules.symmetricAlgebra X E) := fun i j U a b =>
+    IsCommutative (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E) := fun i j U a b =>
   (sitePresheafAlgebra E.val).heq_sheafify_mul_comm (𝟙 X.ringCatSheaf.obj)
     (fun i j Y x y => siteMul_comm E.val i j Y x y) i j U.unop a b
 
 /-- **`Sym(E)` is concentrated in nonnegative degrees**: every local section of a negative-degree
 piece vanishes. -/
 theorem vanishesInNegativeDegrees_symmetricAlgebra :
-    VanishesInNegativeDegrees (Scheme.Modules.symmetricAlgebra X E) := by
+    VanishesInNegativeDegrees (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E) := by
   intro n hn U x
-  refine Stacks.eq_of_isSeparated ((Scheme.Modules.symmetricAlgebra X E).piece n)
+  refine Stacks.eq_of_isSeparated ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E).piece n)
     (Stacks.liftSieve_mem (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val n) x) ?_
   rintro Y f ⟨t, ht⟩
   have ht' : PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
       (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val n)) (op Y) t =
-    ((Scheme.Modules.symmetricAlgebra X E).piece n).val.map f.op x := ht
+    ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E).piece n).val.map f.op x := ht
   rw [← ht', siteGradedPiece_eq_zero_of_neg E.val hn (op Y) t]
   simp only [map_zero]
   rfl
@@ -131,7 +131,7 @@ the half of the universal property of the symmetric algebra that cuts it out of 
 algebra. -/
 theorem pairwiseCommutes_symmetricAlgebraGen :
     SheafOfModules.GradedAlgebra.PairwiseCommutes
-      (Scheme.Modules.symmetricAlgebraGen X E) := fun U _ _ =>
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E) := fun U _ _ =>
   (sitePresheafAlgebra E.val).pairwiseCommutes_sheafifyGen (𝟙 X.ringCatSheaf.obj)
     (siteGen E.val) (genCommutes_siteGen E.val) U _ _
 
@@ -139,14 +139,14 @@ theorem pairwiseCommutes_symmetricAlgebraGen :
 
 /-- **Quasi-coherence of every homogeneous piece of `Sym(E)`.** -/
 def IsQuasicoherentPieces : Prop :=
-  ∀ n : ℤ, (((Scheme.Modules.symmetricAlgebra X E).piece n : X.Modules)).IsQuasicoherent
+  ∀ n : ℤ, (((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E).piece n : X.Modules)).IsQuasicoherent
 
 /-- **The hypothesis is affine-local.** It suffices that the restriction of every homogeneous
 piece to every affine open is quasi-coherent. -/
 theorem isQuasicoherentPieces_of_restrict_affineOpens
     (h : ∀ (n : ℤ) (V : X.affineOpens),
       ((Scheme.Modules.restrictFunctor (V : X.Opens).ι).obj
-        ((Scheme.Modules.symmetricAlgebra X E).piece n : X.Modules)).IsQuasicoherent) :
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E).piece n : X.Modules)).IsQuasicoherent) :
     IsQuasicoherentPieces E := fun n =>
   Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_of_restrict_affineOpens _ (h n)
 
@@ -155,18 +155,18 @@ variable (hqc : IsQuasicoherentPieces E)
 /-- **`Sym(E)` as sheaf-level graded algebra data on an arbitrary scheme**: a commutative,
 nonnegatively graded, quasi-coherent graded `𝒪_X`-algebra. -/
 def schemeSheafGradedAlgebra : SheafGradedAlgebra X :=
-  toSheafGradedAlgebra (Scheme.Modules.symmetricAlgebra X E) (isCommutative_symmetricAlgebra E)
+  toSheafGradedAlgebra (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E) (isCommutative_symmetricAlgebra E)
     (vanishesInNegativeDegrees_symmetricAlgebra E) hqc
 
 /-- The degree-`n` piece of the data is the degree-`n` piece of `Sym(E)`. -/
 theorem schemeSheafGradedAlgebra_piece (n : ℤ) :
     (schemeSheafGradedAlgebra E hqc).piece n =
-      (Scheme.Modules.symmetricAlgebra X E).piece n := rfl
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E).piece n := rfl
 
 /-- The multiplication of the data is the multiplication of `Sym(E)`. -/
 theorem schemeSheafGradedAlgebra_mul_app (i j : ℤ) (U : X.Opens) :
     ((schemeSheafGradedAlgebra E hqc).mul i j).app U =
-      ((Scheme.Modules.symmetricAlgebra X E).mul i j).app (op U) := rfl
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E).mul i j).app (op U) := rfl
 
 /-- **The projective bundle `P(E) = Proj_X(Sym(E))`** of a module on an arbitrary scheme,
 together with its projection to `X` and its affine Proj charts: the relative Proj

@@ -56,18 +56,20 @@ follows from the connectedness of `U`.
 * [Stacks, Tag 0BN6](https://stacks.math.columbia.edu/tag/0BN6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.FundamentalGroup
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The target of a dominant morphism whose source is connected is connected. -/
-theorem connectedSpace_of_isDominant {U X : Scheme.{u}} (j : U ⟶ X) [ConnectedSpace U]
-    [IsDominant j] : ConnectedSpace X := by
+theorem connectedSpace_of_isDominant {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [ConnectedSpace U]
+    [AlgebraicGeometry.IsDominant j] : ConnectedSpace X := by
   rw [connectedSpace_iff_univ]
   have h := (isConnected_range (f := j.base) j.base.hom.continuous).closure
   rwa [j.denseRange.closure_range] at h
@@ -75,10 +77,10 @@ theorem connectedSpace_of_isDominant {U X : Scheme.{u}} (j : U ⟶ X) [Connected
 /-- **The complement of a finite set of closed points of a connected scheme is dense.** Let
 `j : U ⟶ X` be a morphism of schemes with `U` connected and `X` connected, and suppose that the
 complement of the image of `j` is finite and consists of closed points. Then `j` is dominant. -/
-theorem isDominant_of_finite_isClosed_compl {U X : Scheme.{u}} (j : U ⟶ X) [ConnectedSpace U]
+theorem isDominant_of_finite_isClosed_compl {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [ConnectedSpace U]
     [ConnectedSpace X] (hfinite : ((Set.range j.base)ᶜ : Set X).Finite)
     (hclosed : ∀ x : X, x ∉ Set.range j.base → IsClosed ({x} : Set X)) :
-    IsDominant j := by
+    AlgebraicGeometry.IsDominant j := by
   have hsub : (closure (Set.range j.base))ᶜ ⊆ (Set.range j.base)ᶜ :=
     Set.compl_subset_compl.mpr subset_closure
   have hcompl : IsClosed ((closure (Set.range j.base))ᶜ : Set X) := by
@@ -94,7 +96,7 @@ theorem isDominant_of_finite_isClosed_compl {U X : Scheme.{u}} (j : U ⟶ X) [Co
 change of finite étale covers `FÉt_X ⥤ FÉt_U` along `j` is fully faithful, then the induced
 continuous homomorphism `π₁(U, ū) ⟶ π₁(X, ū)` is surjective. -/
 @[sga "1 V 6.9" "special case"]
-theorem surjective_etaleFundamentalGroupMap_of_fullyFaithful {U X : Scheme.{u}}
+theorem surjective_etaleFundamentalGroupMap_of_fullyFaithful {U X : AlgebraicGeometry.Scheme.{u}}
     [ConnectedSpace U] [ConnectedSpace X] (j : U ⟶ X) (u : GeometricPoint U)
     (hff : Nonempty (finiteEtaleBaseChange j).FullyFaithful) :
     Function.Surjective (etaleFundamentalGroupMap j u) := by
@@ -102,10 +104,10 @@ theorem surjective_etaleFundamentalGroupMap_of_fullyFaithful {U X : Scheme.{u}}
   let F := finiteEtaleFiberFintypeFunctor X (u.map j)
   let F' := finiteEtaleFiberFintypeFunctor U u
   let t := finiteEtaleFiberFintypeFunctorBaseChangeIso j u
-  let d := galoisFunctorDataOfFiberIso F F' H t
-  have _gF : IsGaloisCategory (setValuedFiberFunctor F) :=
+  let d := CategoryTheory.galoisFunctorDataOfFiberIso F F' H t
+  have _gF : CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F) :=
     isGaloisCategory_setValuedFiberFunctor_finiteEtaleFiberFintypeFunctor _ _
-  have _gF' : IsGaloisCategory (setValuedFiberFunctor F') :=
+  have _gF' : CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F') :=
     isGaloisCategory_setValuedFiberFunctor_finiteEtaleFiberFintypeFunctor _ _
   let star := finiteEtaleOverTerminal X
   let star' := finiteEtaleOverTerminal U
@@ -115,7 +117,7 @@ theorem surjective_etaleFundamentalGroupMap_of_fullyFaithful {U X : Scheme.{u}}
   have : PreservesFiniteLimits H := hH.1
   have hHs : IsTerminal (H.obj star) := hs.isTerminalObj H star
   have hdsurj : Function.Surjective d.hom :=
-    ((surjective_inducedHom_tfae F F' H hH t d star star' hs hs' hHs).out 2 1).mp hff
+    ((CategoryTheory.surjective_inducedHom_tfae F F' H hH t d star star' hs hs' hHs).out 2 1).mp hff
   intro ρ
   obtain ⟨σ, hσ⟩ := hdsurj ((autMulEquivEtaleFundamentalGroup X (u.map j)).symm ρ)
   refine ⟨autMulEquivEtaleFundamentalGroup U u σ, ?_⟩
@@ -135,8 +137,8 @@ homomorphism
 is surjective; equivalently, every connected finite étale cover of `X` stays connected over `U`.
 Here `X` is connected because `U` is connected and dense. -/
 theorem surjective_etaleFundamentalGroupMap_of_quasiCompact_of_isClosed_compl
-    {U X : Scheme.{u}} (j : U ⟶ X) [ConnectedSpace U] [IsOpenImmersion j] [IsDominant j]
-    [QuasiCompact j]
+    {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [ConnectedSpace U] [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsDominant j]
+    [AlgebraicGeometry.QuasiCompact j]
     (hclosed : ∀ x : X, x ∉ Set.range j.base → IsClosed ({x} : Set X))
     (hconnected : ∀ x : X, x ∉ Set.range j.base →
       IsConnectedPuncturedStrictHenselization (X.presheaf.stalk x))
@@ -168,18 +170,19 @@ is surjective; equivalently, every connected finite étale cover of `X` stays co
 @[stacks 0BSC "the surjectivity clause `π₁(U) → π₁(X)` for `U` the complement of finitely many \
 closed points, under hypotheses (1) and (2); the kernel description is not proved here"]
 theorem surjective_etaleFundamentalGroupMap_of_finite_isClosed_compl
-    {U X : Scheme.{u}} (j : U ⟶ X) [ConnectedSpace U] [ConnectedSpace X] [IsOpenImmersion j]
-    [QuasiCompact j]
+    {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [ConnectedSpace U] [ConnectedSpace X] [AlgebraicGeometry.IsOpenImmersion j]
+    [AlgebraicGeometry.QuasiCompact j]
     (hfinite : ((Set.range j.base)ᶜ : Set X).Finite)
     (hclosed : ∀ x : X, x ∉ Set.range j.base → IsClosed ({x} : Set X))
     (hconnected : ∀ x : X, x ∉ Set.range j.base →
       IsConnectedPuncturedStrictHenselization (X.presheaf.stalk x))
     (u : GeometricPoint U) :
     Function.Surjective (etaleFundamentalGroupMap j u) := by
-  have : IsDominant j := isDominant_of_finite_isClosed_compl j hfinite hclosed
+  have : AlgebraicGeometry.IsDominant j := isDominant_of_finite_isClosed_compl j hfinite hclosed
   exact surjective_etaleFundamentalGroupMap_of_quasiCompact_of_isClosed_compl j hclosed
     hconnected u
 
 end AlgebraicGeometry
 
 end
+end Stacks

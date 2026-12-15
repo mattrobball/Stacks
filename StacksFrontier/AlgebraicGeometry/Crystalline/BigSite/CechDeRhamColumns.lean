@@ -32,6 +32,7 @@ nilpotent in `A` and `X` separated, affine opens `U_i` of `X` with smooth lifts 
 * [Stacks Project, Tag 07N5](https://stacks.math.columbia.edu/tag/07N5)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -44,7 +45,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.AlgebraicTopology
 
 universe u
 
@@ -89,7 +90,7 @@ def isLimitInterFanAffine {n : ℕ} (x : Fin (n + 1) → ι) :
 
 /-! ### The columns -/
 
-variable {N : SheafOfModules.{u} (crystallineStructureSheaf S)} (hN : N.IsQuasicoherentOnSite)
+variable {N : SheafOfModules.{u} (crystallineStructureSheaf S)} (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
 
 /-- **The support projections of the column `a` of the Čech–de Rham double complex** on the
 factor `N(D_x) ⊗ Ω^a_{D_x}`: `m ⊗ ω ↦ m ⊗ (⋀^a π_Z)(ω)`, where `π_Z = ∑_{k ∈ Z} π_k` is the sum of
@@ -295,3 +296,5 @@ def cechDeRhamHomologyIso (j : ℕ) :
 end Main
 
 end Crystalline.GlobalCrystallineSituation.CechEnvelope
+end
+end Stacks

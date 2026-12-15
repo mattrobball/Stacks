@@ -83,6 +83,7 @@ from, by default the tautological `A[x_c : c ∈ C] → C` of `Crystalline.canon
 * [Stacks Project, Proposition 60.20.1, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -92,16 +93,17 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry Simplicial
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry Simplicial
+open scoped _root_.TensorProduct
 
 universe u
 
 noncomputable section
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
-open Crystalline CohomologyRestriction
+open Crystalline _root_.Crystalline CohomologyRestriction
 
 variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.X] [IsAffine S.S.scheme]
   (hp : IsNilpotent (S.p : Γ(S.X, ⊤))) [WholeSpacePresentation S hp]
@@ -219,7 +221,7 @@ relation `M_e = M/p^{N+e} M` of the source's proof. -/
 theorem ker_pairComponent (e : ℕ) :
     LinearMap.ker (pairComponent hp Fc e) =
       DividedPowers.pAdicIdeal (A := (pairRing hp : Type u)) S.p ^
-        (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) •
+        (uniformLevel (affineSituation S hp) + e) •
       (⊤ : Submodule (pairRing hp) (wholeSpaceSections hp Fc ⦋0⦌)) := by
   ext x
   rw [LinearMap.mem_ker, pairComponent_apply]
@@ -268,7 +270,7 @@ theorem pairLevel_smul_eq (a : pairRing hp) (x : pairLevel hp Fc e) :
 `p^{N+e}`. -/
 theorem exists_eq_add_of_pairLss_eq {a b : pairRing hp} (h : pairLss hp e a = pairLss hp e b) :
     ∃ t : pairRing hp, a = b +
-      ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) : pairRing hp) *
+      ((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) : pairRing hp) *
         t := by
   rw [pairLss_apply, pairLss_apply] at h
   have h' := (wholeSpaceEnvelopeRingLevelEquiv hp 0 e).symm.injective h
@@ -282,11 +284,11 @@ theorem exists_eq_add_of_pairLss_eq {a b : pairRing hp} (h : pairLss hp e a = pa
 
 /-- `p^{N+e}` kills the sections over the level `e`. -/
 theorem pow_smul_pairLevel (t : pairRing hp) (x : pairLevel hp Fc e) :
-    (((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) :
+    (((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) :
       pairRing hp) * t) • x = 0 := by
   rw [mul_smul, pairLevel_smul_eq hp Fc e _ (t • x)]
   have h0 : pairLss hp e
-      ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) : pairRing hp) =
+      ((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) : pairRing hp) =
       0 := by
     rw [map_natCast, ← map_natCast (envLevelMap hp 0 e), envLevelMap_pow]
   rw [h0, zero_smul]
@@ -305,26 +307,26 @@ theorem inr_smul_tmul (r : pairRing hp) (ω : pairForms hp) (x : pairLevel hp Fc
 /-- `d` of a multiple of `p^{N+e}`, tensored with a section over the level `e`, vanishes. -/
 theorem inr_pairDerivation_pow_mul_tmul (t : pairRing hp) (x : pairLevel hp Fc e) :
     (TrivSqZeroExt.inr (pairDerivation hp
-      (((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) :
+      (((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) :
         pairRing hp) * t)) : pairExt hp) ⊗ₜ[pairRing hp] x = 0 := by
   have hp0 : pairDerivation hp
-      ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) : pairRing hp) =
+      ((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) : pairRing hp) =
       0 := by
     rw [← map_natCast (algebraMap ((affineSituation S hp).A : Type u)
       (pAdicCompletedTensorPowerEnvelope (affineSituation S hp)
         (wholeSpacePresentation S hp)
         (wholeSpacePresentation_surjective S hp) 0))]
     exact (pairDerivation hp).map_ringHom _
-  have hpx : ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) :
+  have hpx : ((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) :
       pairRing hp) • x = 0 := by
     simpa only [mul_one] using pow_smul_pairLevel hp Fc e 1 x
   have hl : pairDerivation hp
-      (((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) :
+      (((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) :
         pairRing hp) * t) =
-      ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) :
+      ((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) :
         pairRing hp) • pairDerivation hp t := by
     have h1 := (pairDerivation hp).leibniz
-      (((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) :
+      (((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) :
         pairRing hp)) t
     rwa [hp0, smul_zero, add_zero] at h1
   rw [hl, inr_smul_tmul, hpx, TensorProduct.tmul_zero]
@@ -332,7 +334,7 @@ theorem inr_pairDerivation_pow_mul_tmul (t : pairRing hp) (x : pairLevel hp Fc e
 /-- Scalars of `D` differing by a multiple of `p^{N+e}` have the same `d`, as far as the sections
 over the level `e` can see. -/
 theorem inr_pairDerivation_tmul_eq {a b t : pairRing hp}
-    (h : a = b + ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) :
+    (h : a = b + ((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) :
       pairRing hp) * t) (x : pairLevel hp Fc e) :
     (TrivSqZeroExt.inr (pairDerivation hp a) : pairExt hp) ⊗ₜ[pairRing hp] x =
       (TrivSqZeroExt.inr (pairDerivation hp b) : pairExt hp) ⊗ₜ[pairRing hp] x := by
@@ -446,7 +448,7 @@ def pairComparison :
           (wholeSpacePresentation_surjective S hp) 0))
       (pairForms hp) (pairDerivation hp) S.p (wholeSpaceSections hp Fc ⦋0⦌) :=
   CompletedFirstOrderComparison.ofLevels (wholeSpaceSections hp Fc ⦋0⦌) (pairLevel hp Fc)
-    (pairRestrict hp Fc) (_root_.Crystalline.uniformLevel (affineSituation S hp))
+    (pairRestrict hp Fc) (uniformLevel (affineSituation S hp))
     (pairComponent hp Fc) (surjective_pairComponent hp Fc) (ker_pairComponent hp Fc)
     (pairRestrict_comp_pairComponent hp Fc) (pairLevelComparison hp Fc)
     (pairLevelComparison_restrict hp Fc)
@@ -528,7 +530,7 @@ theorem isCoordinateExpansion_pairConnection :
     IsCoordinateExpansion S.p (pairRing hp) (pairForms hp) (pairDx hp) (pairConnection hp Fc)
       (fun c m ↦ -crystalTheta hp Fc (Finsupp.single c 1) m) :=
   isCoordinateExpansion_ofLevels (wholeSpaceSections hp Fc ⦋0⦌) (pairLevel hp Fc)
-    (pairRestrict hp Fc) (_root_.Crystalline.uniformLevel (affineSituation S hp))
+    (pairRestrict hp Fc) (uniformLevel (affineSituation S hp))
     (pairComponent hp Fc) (surjective_pairComponent hp Fc) (ker_pairComponent hp Fc)
     (pairRestrict_comp_pairComponent hp Fc) (pairDx hp) (pairFirstOrderHom hp Fc)
     (pairLevel_leibniz hp Fc) (pairFirstOrderHom_pairRestrict hp Fc)
@@ -568,7 +570,7 @@ theorem finite_pairThetaPow_notMem (m : wholeSpaceSections hp Fc ⦋0⦌) :
   have hmem : crystalTheta hp Fc K m ∈ LinearMap.ker (pairComponent hp Fc 1) := h0
   rw [ker_pairComponent] at hmem
   have hle : DividedPowers.pAdicIdeal (A := (pairRing hp : Type u)) S.p ^
-      (_root_.Crystalline.uniformLevel (affineSituation S hp) + 1) •
+      (uniformLevel (affineSituation S hp) + 1) •
         (⊤ : Submodule (pairRing hp) (wholeSpaceSections hp Fc ⦋0⦌)) ≤
       pSmul S.p (pairRing hp) (wholeSpaceSections hp Fc ⦋0⦌) :=
     Submodule.smul_mono_left (Ideal.pow_le_self (Nat.succ_ne_zero _))
@@ -651,7 +653,7 @@ theorem pairComparison_naturality (psi : Fc ⟶ Gc) (m : wholeSpaceSections hp F
           (pairSectionsMap hp psi)) (pairComparison hp Fc m) :=
   completedLevelComparisonFun_naturality (wholeSpaceSections hp Fc ⦋0⦌)
     (wholeSpaceSections hp Gc ⦋0⦌) (pairLevel hp Fc) (pairRestrict hp Fc) (pairLevel hp Gc)
-    (pairRestrict hp Gc) (_root_.Crystalline.uniformLevel (affineSituation S hp))
+    (pairRestrict hp Gc) (uniformLevel (affineSituation S hp))
     (pairComponent hp Fc) (pairComponent hp Gc) (surjective_pairComponent hp Fc)
     (ker_pairComponent hp Fc) (pairRestrict_comp_pairComponent hp Fc)
     (surjective_pairComponent hp Gc) (ker_pairComponent hp Gc)
@@ -732,3 +734,5 @@ theorem crystalPairFunctor_map_toLinearMap {Fc Gc : QuasiCoherentCrystal S} (psi
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

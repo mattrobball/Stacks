@@ -73,8 +73,8 @@ def pushforwardRestrictionModuleHom (M : SheafOfModules.{ww} O₂) (X : Cᵒᵖ)
   letI : Module ((pullbackRingSheaf J (G.sheafPushforwardContinuous (Type ww) J K) R).obj.obj X)
       ((pullbackModuleAb J (G.sheafPushforwardContinuous (Type ww) J K) R
         ((SheafOfModules.restrictScalars δ).obj M)).obj X) :=
-    moduleObjModule R ((SheafOfModules.restrictScalars δ).obj M)
-      (G.sheafPushforwardContinuous (Type ww) J K ⋙ Sheaf.sectionsFunctor J X)
+    CategoryTheory.Sheaf.moduleObjModule R ((SheafOfModules.restrictScalars δ).obj M)
+      (G.sheafPushforwardContinuous (Type ww) J K ⋙ CategoryTheory.Sheaf.sectionsFunctor J X)
   ModuleCat.ofHom
     (X := (ModuleCat.restrictScalars (ν.hom.app X).hom).obj (ModuleCat.of
       ((pullbackRingSheaf J (G.sheafPushforwardContinuous (Type ww) J K) R).obj.obj X)
@@ -84,11 +84,11 @@ def pushforwardRestrictionModuleHom (M : SheafOfModules.{ww} O₂) (X : Cᵒᵖ)
       ((restrictionPushforwardRingMap J K G R O₂ δ O₁ ν).hom.app X).hom).obj
       (M.val.obj (G.op.obj X)))
     { toFun := id
-      map_add' := fun x y ↦ Sheaf.sectionsFunctor_map_moduleAddHom O₂ M (G.op.obj X) x y
+      map_add' := fun x y ↦ CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom O₂ M (G.op.obj X) x y
       map_smul' := fun r x ↦ (moduleSMulObj_restrictScalars δ M
-        (G.sheafPushforwardContinuous (Type ww) J K ⋙ Sheaf.sectionsFunctor J X)
+        (G.sheafPushforwardContinuous (Type ww) J K ⋙ CategoryTheory.Sheaf.sectionsFunctor J X)
         ((ν.hom.app X) r) x).trans
-        (Sheaf.sectionsFunctor_map_moduleSMulHom O₂ M (G.op.obj X) _ x) }
+        (CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom O₂ M (G.op.obj X) _ x) }
 
 /-- The identity map of sections over one object, as a morphism of `O₁(X)`-modules from the
 pushforward to the transported module. -/
@@ -101,8 +101,8 @@ def pushforwardRestrictionModuleHomInv (M : SheafOfModules.{ww} O₂) (X : Cᵒ�
   letI : Module ((pullbackRingSheaf J (G.sheafPushforwardContinuous (Type ww) J K) R).obj.obj X)
       ((pullbackModuleAb J (G.sheafPushforwardContinuous (Type ww) J K) R
         ((SheafOfModules.restrictScalars δ).obj M)).obj X) :=
-    moduleObjModule R ((SheafOfModules.restrictScalars δ).obj M)
-      (G.sheafPushforwardContinuous (Type ww) J K ⋙ Sheaf.sectionsFunctor J X)
+    CategoryTheory.Sheaf.moduleObjModule R ((SheafOfModules.restrictScalars δ).obj M)
+      (G.sheafPushforwardContinuous (Type ww) J K ⋙ CategoryTheory.Sheaf.sectionsFunctor J X)
   ModuleCat.ofHom
     (Y := (ModuleCat.restrictScalars (ν.hom.app X).hom).obj (ModuleCat.of
       ((pullbackRingSheaf J (G.sheafPushforwardContinuous (Type ww) J K) R).obj.obj X)
@@ -112,11 +112,11 @@ def pushforwardRestrictionModuleHomInv (M : SheafOfModules.{ww} O₂) (X : Cᵒ�
       ((restrictionPushforwardRingMap J K G R O₂ δ O₁ ν).hom.app X).hom).obj
       (M.val.obj (G.op.obj X)))
     { toFun := id
-      map_add' := fun x y ↦ (Sheaf.sectionsFunctor_map_moduleAddHom O₂ M (G.op.obj X) x y).symm
+      map_add' := fun x y ↦ (CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom O₂ M (G.op.obj X) x y).symm
       map_smul' := fun r x ↦ ((moduleSMulObj_restrictScalars δ M
-        (G.sheafPushforwardContinuous (Type ww) J K ⋙ Sheaf.sectionsFunctor J X)
+        (G.sheafPushforwardContinuous (Type ww) J K ⋙ CategoryTheory.Sheaf.sectionsFunctor J X)
         ((ν.hom.app X) r) x).trans
-        (Sheaf.sectionsFunctor_map_moduleSMulHom O₂ M (G.op.obj X) _ x)).symm }
+        (CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom O₂ M (G.op.obj X) _ x)).symm }
 
 /-- The comparison on the sections over one object, as an isomorphism. -/
 def pushforwardRestrictionModuleObjIso (M : SheafOfModules.{ww} O₂) (X : Cᵒᵖ) :

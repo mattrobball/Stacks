@@ -69,15 +69,17 @@ metavariable is not solvable by unification. At those universes `𝒳 × 𝒳`, 
 * [Stacks Project, Tag 0457](https://stacks.math.columbia.edu/tag/0457)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The projection of a 2-fibre product to the product is a base change of the diagonal.**
 For 1-morphisms `x : 𝒯₁ ⟶ 𝒳` and `y : 𝒯₂ ⟶ 𝒳` of categories fibred in groupoids over the big
@@ -88,15 +90,15 @@ algebraic stack.
 This is Stacks 0302 applied to `AlgebraicGeometry.Stack.relativeDiagonalSquare`, the
 over-the-site form of Stacks 02XE. -/
 theorem isRepresentableByAlgebraicSpaces_twoFibreProductProjection
-    (𝒯₁ 𝒯₂ 𝒳 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+    (𝒯₁ 𝒯₂ 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
       (BigFppfOver B S hS))
     (x : 𝒯₁ ⟶ 𝒳) (y : 𝒯₂ ⟶ 𝒳)
     (hΔ : IsRepresentableByAlgebraicSpaces B S hS (diagonalBasedFunctor B S hS 𝒳)) :
     IsRepresentableByAlgebraicSpaces B S hS
       (relativeDiagonalSquare B S hS 𝒯₁ 𝒯₂ 𝒳 x y).fst.hom :=
   isRepresentableByAlgebraicSpaces_baseChange.{u, v, w} B S hS 𝒳
-    (CatFiberedInGroupoids.product 𝒳 𝒳) (CatFiberedInGroupoids.product 𝒯₁ 𝒯₂)
-    (diagonal B S hS 𝒳) (CatFiberedInGroupoids.productMap x y)
+    (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) (CategoryTheory.CatFiberedInGroupoids.product 𝒯₁ 𝒯₂)
+    (diagonal B S hS 𝒳) (CategoryTheory.CatFiberedInGroupoids.productMap x y)
     (relativeDiagonalSquare B S hS 𝒯₁ 𝒯₂ 𝒳 x y)
     (isTwoFibreProduct_relativeDiagonalSquare B S hS 𝒯₁ 𝒯₂ 𝒳 x y) hΔ
 
@@ -110,7 +112,7 @@ representable by `isRepresentableByAlgebraicSpaces_twoFibreProductProjection` an
 diagonal by hypothesis, so
 `AlgebraicGeometry.Stack.isRepresentableByAlgebraicSpaces_of_postcomp` applies. -/
 theorem isRepresentableByAlgebraicSpaces_relativeDiagonal
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
       (BigFppfOver B S hS))
     (f : 𝒳 ⟶ 𝒴)
     (hΔ𝒳 : IsRepresentableByAlgebraicSpaces B S hS (diagonalBasedFunctor B S hS 𝒳))
@@ -143,36 +145,36 @@ representable by `isRepresentableByAlgebraicSpaces_relativeDiagonal`. The equiva
 representability along an equivalence of the source is Stacks 0457 in the form
 `AlgebraicGeometry.Stack.isRepresentableByAlgebraicSpaces_iff_of_equivalence_source`. -/
 theorem isRepresentableByAlgebraicSpaces_relativeInertiaProjection
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
       (BigFppfOver B S hS))
     (f : 𝒳 ⟶ 𝒴)
     (hΔ𝒳 : IsRepresentableByAlgebraicSpaces B S hS (diagonalBasedFunctor B S hS 𝒳))
     (hΔ𝒴 : IsRepresentableByAlgebraicSpaces B S hS (diagonalBasedFunctor B S hS 𝒴)) :
-    IsRepresentableByAlgebraicSpaces B S hS (RelativeInertia.basedProjection f.hom) := by
-  set P := CatFiberedInGroupoids.twoFibreProductSquare.{u, v, u + 1, w}
+    IsRepresentableByAlgebraicSpaces B S hS (CategoryTheory.RelativeInertia.basedProjection f.hom) := by
+  set P := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, v, u + 1, w}
     (relativeDiagonal B S hS 𝒳 𝒴 f) (relativeDiagonal B S hS 𝒳 𝒴 f)
   have h₁ : IsRepresentableByAlgebraicSpaces B S hS P.fst.hom :=
     isRepresentableByAlgebraicSpaces_baseChange.{u, v, w} B S hS 𝒳
       (twoFibreProduct B S hS 𝒴 𝒳 𝒳 f.hom f.hom) 𝒳
       (relativeDiagonal B S hS 𝒳 𝒴 f) (relativeDiagonal B S hS 𝒳 𝒴 f) P
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, v, u + 1, w}
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, v, u + 1, w}
         (relativeDiagonal B S hS 𝒳 𝒴 f) (relativeDiagonal B S hS 𝒳 𝒴 f))
       (isRepresentableByAlgebraicSpaces_relativeDiagonal B S hS 𝒳 𝒴 f hΔ𝒳 hΔ𝒴)
-  obtain ⟨E⟩ := TwoFibreProductOver.isEquivalenceOver_toRelativeInertia f.hom.w
-  have hinertia : (RelativeInertia.basedCategory f.hom).p.IsFiberedInGroupoids :=
+  obtain ⟨E⟩ := CategoryTheory.TwoFibreProductOver.isEquivalenceOver_toRelativeInertia f.hom.w
+  have hinertia : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.RelativeInertia.basedCategory f.hom).p) :=
     StacksRepresentableCFG.isFiberedInGroupoids_of_equivalenceOver
       (StacksRepresentableCFG.EquivalenceOver.ofIsEquivalenceOver E).symm P.pt.isFiberedInGroupoids
-  let aFun : (RelativeInertia.basedCategory f.hom) ⥤ᵇ P.pt.val :=
-    ⟨TwoFibreProductOver.ofRelativeInertia f.hom.w,
-      TwoFibreProductOver.ofRelativeInertia_comp_structureFunctor f.hom.w⟩
+  let aFun : (CategoryTheory.RelativeInertia.basedCategory f.hom) ⥤ᵇ P.pt.val :=
+    ⟨CategoryTheory.TwoFibreProductOver.ofRelativeInertia f.hom.w,
+      CategoryTheory.TwoFibreProductOver.ofRelativeInertia_comp_structureFunctor f.hom.w⟩
   have hequiv : Functor.IsEquivalence aFun.toFunctor :=
-    (CategoryTheory.Equivalence.mk (TwoFibreProductOver.ofRelativeInertia f.hom.w)
-      (TwoFibreProductOver.toRelativeInertia f.hom.w)
-      (eqToIso (TwoFibreProductOver.ofRelativeInertia_comp_toRelativeInertia f.hom.w).symm)
-      (TwoFibreProductOver.unitIso f.hom.w).symm).isEquivalence_functor
+    (CategoryTheory.Equivalence.mk (CategoryTheory.TwoFibreProductOver.ofRelativeInertia f.hom.w)
+      (CategoryTheory.TwoFibreProductOver.toRelativeInertia f.hom.w)
+      (eqToIso (CategoryTheory.TwoFibreProductOver.ofRelativeInertia_comp_toRelativeInertia f.hom.w).symm)
+      (CategoryTheory.TwoFibreProductOver.unitIso f.hom.w).symm).isEquivalence_functor
   exact (isRepresentableByAlgebraicSpaces_iff_of_equivalence_source B S hS
-    (𝒳' := CatFiberedInGroupoids.mk _ hinertia) (𝒳 := P.pt) (𝒴 := 𝒳)
-    P.fst.hom (RelativeInertia.basedProjection f.hom) aFun (Iso.refl _)).mp h₁
+    (𝒳' := CategoryTheory.CatFiberedInGroupoids.mk _ hinertia) (𝒳 := P.pt) (𝒴 := 𝒳)
+    P.fst.hom (CategoryTheory.RelativeInertia.basedProjection f.hom) aFun (Iso.refl _)).mp h₁
 
 /-- **Stacks 050Q for the relative inertia of a morphism of algebraic stacks.** The forgetful
 1-morphism `π : I_{𝒳/𝒴} ⟶ 𝒳` of the relative inertia of a 1-morphism of algebraic stacks is
@@ -183,12 +185,12 @@ The source's statement also asserts that `I_{𝒳/𝒴}` is an algebraic stack a
 locally of finite type; neither is proved here. -/
 @[stacks 050Q "representability by algebraic spaces of the relative inertia projection"]
 theorem isRepresentableByAlgebraicSpaces_relativeInertiaProjection_of_isAlgebraicStack
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
       (BigFppfOver B S hS))
     (f : 𝒳 ⟶ 𝒴)
     (h𝒳 : IsAlgebraicStack.{u, t} B S hS 𝒳.val)
     (h𝒴 : IsAlgebraicStack.{u, t} B S hS 𝒴.val) :
-    IsRepresentableByAlgebraicSpaces B S hS (RelativeInertia.basedProjection f.hom) := by
+    IsRepresentableByAlgebraicSpaces B S hS (CategoryTheory.RelativeInertia.basedProjection f.hom) := by
   obtain ⟨_, -, hΔ𝒳, -⟩ := h𝒳
   obtain ⟨_, -, hΔ𝒴, -⟩ := h𝒴
   exact isRepresentableByAlgebraicSpaces_relativeInertiaProjection B S hS 𝒳 𝒴 f hΔ𝒳 hΔ𝒴
@@ -196,3 +198,4 @@ theorem isRepresentableByAlgebraicSpaces_relativeInertiaProjection_of_isAlgebrai
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

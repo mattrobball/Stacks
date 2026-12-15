@@ -71,7 +71,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opp
 open Stacks.Cohomology.FormalFunctions
 open Stacks.AlgebraicGeometry.SchemeHigherDirectImage
 open Stacks.AlgebraicGeometry.SubmoduleRestrict
-open SheafOfModules.GradedModule
+open _root_.Stacks.SheafOfModules.GradedModule
 
 universe u
 

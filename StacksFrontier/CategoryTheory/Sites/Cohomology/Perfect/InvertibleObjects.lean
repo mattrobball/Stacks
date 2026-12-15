@@ -62,9 +62,10 @@ vanishing and the property of being a direct summand of a finite free module.
 * [Stacks Project, Tag 08G5](https://stacks.math.columbia.edu/tag/08G5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.SheafOfModules.DerivedMonoidal
 
 universe u v w d
@@ -228,7 +229,7 @@ section Clause
 variable (X : RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasDerivedCategory.{d} (Mod X.O)]
+  [HasDerivedCategory.{d} (Stacks.SheafOfModules.DerivedMonoidal.Mod X.O)]
 
 /-- **Clause (2) of Stacks 0FPY.** There is a locally finite direct product decomposition
 `O = ∏_{n ∈ ℤ} O_n` of the structure sheaf and for each `n` an invertible `O_n`-module `ℋ^n`
@@ -244,13 +245,13 @@ def HasInvertibleModuleDecomposition (M : DerivedModules X.O) : Prop :=
 /-- The representing complex of clause (2) is the direct sum `∐ ℋ^n[-n]` of the modules `ℋ^n`
 placed in degree `n`, whenever those coproducts exist in `D(O)`. -/
 theorem iso_coproduct_zeroDifferentialComplex
-    [PreservesColimitsOfShape (Discrete ℤ) (DerivedCategory.Q (C := Mod X.O))]
+    [PreservesColimitsOfShape (Discrete ℤ) (DerivedCategory.Q (C := Stacks.SheafOfModules.DerivedMonoidal.Mod X.O))]
     (D : ProductDecomposition X)
     (H : ∀ n : ℤ, SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n)))
     [HasCoproduct fun n : ℤ =>
-      (DerivedCategory.singleFunctor (Mod X.O) n).obj ((D.toOMod n).obj (H n))] :
+      (DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.O) n).obj ((D.toOMod n).obj (H n))] :
     Nonempty ((∐ fun n : ℤ =>
-        (DerivedCategory.singleFunctor (Mod X.O) n).obj ((D.toOMod n).obj (H n))) ≅
+        (DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.O) n).obj ((D.toOMod n).obj (H n))) ≅
       DerivedCategory.Q.obj
         (CochainComplex.zeroDifferentialComplex fun n => (D.toOMod n).obj (H n))) :=
   ⟨CochainComplex.derivedCoproductIso fun n : ℤ => (D.toOMod n).obj (H n)⟩
@@ -444,7 +445,7 @@ theorem isPerfectComplex_zeroDifferentialComplex (D : ProductDecomposition X)
 
 variable [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasDerivedCategory.{d} (Mod X.O)]
+  [HasDerivedCategory.{d} (Stacks.SheafOfModules.DerivedMonoidal.Mod X.O)]
 
 /-- **Stacks 0FPY, the perfectness conclusion.** Let `(C, O)` be a ringed site and let `M` be an
 object of `D(O)`. If there is a locally finite direct product decomposition
@@ -468,3 +469,4 @@ end Perfect
 end AlgebraicGeometry.RingedSite.InvertibleDerived
 
 end
+end Stacks

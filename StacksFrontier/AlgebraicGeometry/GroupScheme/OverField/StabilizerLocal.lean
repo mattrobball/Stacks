@@ -33,16 +33,18 @@ charts `U ×_k V` (`V` an affine open of `T`), following Perrin (thesis I §2, I
 * D. Perrin, *Schémas en groupes quasi-compacts sur un corps*, thèse, I §2 and IV §1.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory
-open scoped CategoryTheory.MonObj CategoryTheory.MonoidalCategory TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CartesianMonoidalCategory
+open scoped CategoryTheory.MonObj CategoryTheory.MonoidalCategory _root_.TensorProduct
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {k : Type u} [Field k] {G T T' : Over (Spec (.of k))} [GrpObj G]
+variable {k : Type u} [Field k] {G T T' : Over (AlgebraicGeometry.Spec (.of k))} [GrpObj G]
 
 /-- The open `U ×_k V` of `G ×_k T` for opens `U` of `G` and `V` of `T`. -/
 noncomputable def prodOpen (U : G.left.Opens) (V : T.left.Opens) : (G ⊗ T).left.Opens :=
@@ -61,35 +63,35 @@ theorem prodOpen_le_snd (U : G.left.Opens) (V : T.left.Opens) :
   inf_le_right
 
 /-- The structure map `k ⟶ Γ(X, U)` of a scheme over `Spec k`, on an open `U`. -/
-noncomputable def sectionsStructureMap (X : Over (Spec (.of k))) (U : X.left.Opens) :
+noncomputable def sectionsStructureMap (X : Over (AlgebraicGeometry.Spec (.of k))) (U : X.left.Opens) :
     CommRingCat.of k ⟶ Γ(X.left, U) :=
-  (Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ X.hom.appLE ⊤ U (by simp)
+  (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ X.hom.appLE ⊤ U (by simp)
 
 omit [GrpObj G] in
 /-- **The sections over `U ×_k V` are the pushout of the sections over `U` and over `V`**, for
 affine opens `U` of `G` and `V` of `T` over a field `k`. -/
-theorem isPushout_prodOpen {U : G.left.Opens} {V : T.left.Opens} (hU : IsAffineOpen U)
-    (hV : IsAffineOpen V) :
+theorem isPushout_prodOpen {U : G.left.Opens} {V : T.left.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (hV : AlgebraicGeometry.IsAffineOpen V) :
     IsPushout (sectionsStructureMap G U) (sectionsStructureMap T V)
       ((fst G T).left.appLE U (prodOpen U V) (prodOpen_le_fst U V))
       ((snd G T).left.appLE V (prodOpen U V) (prodOpen_le_snd U V)) := by
-  have hfield : IsField Γ(Spec (CommRingCat.of k), ⊤) :=
-    ((Scheme.ΓSpecIso (CommRingCat.of k)).commRingCatIsoToRingEquiv.toMulEquiv.isField
+  have hfield : IsField Γ(AlgebraicGeometry.Spec (CommRingCat.of k), ⊤) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).commRingCatIsoToRingEquiv.toMulEquiv.isField
       (Field.toIsField k))
-  have H := isIso_pushoutSection_of_isCompact_of_flat_right_of_ringHomFlat
+  have H := AlgebraicGeometry.isIso_pushoutSection_of_isCompact_of_flat_right_of_ringHomFlat
     (IsPullback.of_hasPullback G.hom T.hom) (US := ⊤) (UT := V) (UX := U)
-    (UY := prodOpen U V) le_top le_top rfl (isAffineOpen_top _) hV.isCompact
+    (UY := prodOpen U V) le_top le_top rfl (AlgebraicGeometry.isAffineOpen_top _) hV.isCompact
     hV.isQuasiSeparated hU.isCompact hU.isQuasiSeparated (RingHom.Flat.of_isField hfield _)
-  have H' := (isIso_pushoutSection_iff _ _ _ _).mp H
-  exact H'.of_iso (Scheme.ΓSpecIso (CommRingCat.of k)) (Iso.refl _) (Iso.refl _) (Iso.refl _)
+  have H' := (AlgebraicGeometry.isIso_pushoutSection_iff _ _ _ _).mp H
+  exact H'.of_iso (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)) (Iso.refl _) (Iso.refl _) (Iso.refl _)
     (by simp [sectionsStructureMap]) (by simp [sectionsStructureMap]) (by simp) (by simp)
 
 /-- **Restriction to a basic open of a non-zero-divisor is injective.**  Let `Y` be an affine open
 of a scheme, `b` a non-zero-divisor of `Γ(Y)` and `W ⊆ Y` an open containing `D(b)`.  Then a
 section over `W` vanishing on `D(b)` vanishes: locally on a basic open `D(c) ⊆ W` the restriction
 `Γ(D(c)) ⟶ Γ(D(cb))` is the localization at the image of `b`, still a non-zero-divisor. -/
-theorem Scheme.injective_res_basicOpen_of_mem_nonZeroDivisors {X : Scheme.{u}} {Y : X.Opens}
-    (hY : IsAffineOpen Y) {b : Γ(X, Y)} (hb : b ∈ nonZeroDivisors Γ(X, Y)) {W : X.Opens}
+theorem Scheme.injective_res_basicOpen_of_mem_nonZeroDivisors {X : AlgebraicGeometry.Scheme.{u}} {Y : X.Opens}
+    (hY : AlgebraicGeometry.IsAffineOpen Y) {b : Γ(X, Y)} (hb : b ∈ nonZeroDivisors Γ(X, Y)) {W : X.Opens}
     (hWY : W ≤ Y) (hbW : X.basicOpen b ≤ W) :
     Function.Injective (X.presheaf.map (homOfLE hbW).op).hom := by
   rw [injective_iff_map_eq_zero]
@@ -103,7 +105,7 @@ theorem Scheme.injective_res_basicOpen_of_mem_nonZeroDivisors {X : Scheme.{u}} {
   have hb' : b' ∈ nonZeroDivisors Γ(X, X.basicOpen c) := by
     let := hY.isLocalization_basicOpen c
     exact IsLocalization.nonZeroDivisors_le_comap (Submonoid.powers c) _ hb
-  have hbb' : X.basicOpen b' = X.basicOpen c ⊓ X.basicOpen b := Scheme.basicOpen_res _ _ _
+  have hbb' : X.basicOpen b' = X.basicOpen c ⊓ X.basicOpen b := AlgebraicGeometry.Scheme.basicOpen_res _ _ _
   have hle : X.basicOpen b' ≤ X.basicOpen c := X.basicOpen_le b'
   have hinj : Function.Injective (X.presheaf.map (homOfLE hle).op).hom := by
     let := hc.isLocalization_basicOpen b'
@@ -125,17 +127,17 @@ theorem Scheme.injective_res_basicOpen_of_mem_nonZeroDivisors {X : Scheme.{u}} {
 
 omit [GrpObj G] in
 /-- `U ×_k V` is affine for affine opens `U` and `V`. -/
-theorem isAffineOpen_prodOpen {U : G.left.Opens} {V : T.left.Opens} (hU : IsAffineOpen U)
-    (hV : IsAffineOpen V) : IsAffineOpen (prodOpen U V) := by
-  have : IsAffine U := hU
-  have : IsAffine V := hV
-  have : IsAffine (⊤ : (Spec (CommRingCat.of k)).Opens) := isAffineOpen_top _
-  exact .of_isIso (Scheme.Hom.isPullback_resLE (IsPullback.of_hasPullback G.hom T.hom)
+theorem isAffineOpen_prodOpen {U : G.left.Opens} {V : T.left.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (hV : AlgebraicGeometry.IsAffineOpen V) : AlgebraicGeometry.IsAffineOpen (prodOpen U V) := by
+  have : AlgebraicGeometry.IsAffine U := hU
+  have : AlgebraicGeometry.IsAffine V := hV
+  have : AlgebraicGeometry.IsAffine (⊤ : (AlgebraicGeometry.Spec (CommRingCat.of k)).Opens) := AlgebraicGeometry.isAffineOpen_top _
+  exact .of_isIso (AlgebraicGeometry.Scheme.Hom.isPullback_resLE (IsPullback.of_hasPullback G.hom T.hom)
     (US := ⊤) (UT := V) (UX := U) (UY := prodOpen U V) le_top le_top rfl).isoPullback.hom
 
 /-- **`Γ(U) ⊗[k] Γ(V) ≅ Γ(U ×_k V)`** for affine opens `U` of `G` and `V` of `T`. -/
-noncomputable def prodOpenTensorIso {U : G.left.Opens} {V : T.left.Opens} (hU : IsAffineOpen U)
-    (hV : IsAffineOpen V) :
+noncomputable def prodOpenTensorIso {U : G.left.Opens} {V : T.left.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (hV : AlgebraicGeometry.IsAffineOpen V) :
     letI := sectionsAlgebra G.hom U
     letI := sectionsAlgebra T.hom V
     CommRingCat.of (Γ(G.left, U) ⊗[k] Γ(T.left, V)) ≅ Γ((G ⊗ T).left, prodOpen U V) :=
@@ -147,8 +149,8 @@ noncomputable def prodOpenTensorIso {U : G.left.Opens} {V : T.left.Opens} (hU : 
 omit [GrpObj G] in
 /-- The isomorphism `Γ(U) ⊗[k] Γ(V) ≅ Γ(U ×_k V)` sends `c ⊗ₜ a` to the product of the pullbacks
 of `c` and `a` along the two projections. -/
-theorem prodOpenTensorIso_tmul {U : G.left.Opens} {V : T.left.Opens} (hU : IsAffineOpen U)
-    (hV : IsAffineOpen V) (c : Γ(G.left, U)) (a : Γ(T.left, V)) :
+theorem prodOpenTensorIso_tmul {U : G.left.Opens} {V : T.left.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (hV : AlgebraicGeometry.IsAffineOpen V) (c : Γ(G.left, U)) (a : Γ(T.left, V)) :
     letI := sectionsAlgebra G.hom U
     letI := sectionsAlgebra T.hom V
     (prodOpenTensorIso hU hV).hom (c ⊗ₜ a) =
@@ -174,7 +176,7 @@ theorem prodOpenTensorIso_tmul {U : G.left.Opens} {V : T.left.Opens} (hU : IsAff
 theorem sectionsStructureMap_comp (φ : T' ⟶ T) (V : T.left.Opens) (V' : T'.left.Opens)
     (h : V' ≤ φ.left ⁻¹ᵁ V) :
     sectionsStructureMap T V ≫ φ.left.appLE V V' h = sectionsStructureMap T' V' := by
-  rw [sectionsStructureMap, sectionsStructureMap, Category.assoc, Scheme.Hom.appLE_comp_appLE]
+  rw [sectionsStructureMap, sectionsStructureMap, Category.assoc, AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE]
   congr 1
   exact Scheme.Hom.appLE_congr_hom (Over.w φ) _ _ _ _
 
@@ -214,7 +216,7 @@ omit [GrpObj G] in
 /-- **The tensor identification is natural in the parameter.**  Along `φ : T' ⟶ T` with
 `V' ⊆ φ⁻¹ V`, pulling sections of `U ×_k V` back to `U ×_k V'` is `id ⊗ φ^*`. -/
 theorem prodOpenTensorIso_naturality (φ : T' ⟶ T) {U : G.left.Opens} {V : T.left.Opens}
-    {V' : T'.left.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hV' : IsAffineOpen V')
+    {V' : T'.left.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (hV' : AlgebraicGeometry.IsAffineOpen V')
     (h : V' ≤ φ.left ⁻¹ᵁ V)
     (x : letI := sectionsAlgebra G.hom U; letI := sectionsAlgebra T.hom V
       Γ(G.left, U) ⊗[k] Γ(T.left, V)) :
@@ -232,12 +234,12 @@ theorem prodOpenTensorIso_naturality (φ : T' ⟶ T) {U : G.left.Opens} {V : T.l
   | tmul c a =>
     rw [prodOpenTensorIso_tmul, Algebra.TensorProduct.map_tmul, prodOpenTensorIso_tmul, map_mul]
     congr 1
-    · rw [AlgHom.id_apply, ← CommRingCat.comp_apply, Scheme.Hom.appLE_comp_appLE]
+    · rw [AlgHom.id_apply, ← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE]
       exact ConcreteCategory.congr_hom (Scheme.Hom.appLE_congr_hom
         ((Over.comp_left _ _).symm.trans
           (congrArg Over.Hom.left (stabilizerBaseChange_fst φ))) _ _ _ _) c
     · rw [sectionsAlgHom_apply, ← CommRingCat.comp_apply,
-        Scheme.Hom.appLE_comp_appLE, ← CommRingCat.comp_apply, Scheme.Hom.appLE_comp_appLE]
+        AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE, ← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE]
       exact ConcreteCategory.congr_hom (Scheme.Hom.appLE_congr_hom
         ((Over.comp_left _ _).symm.trans
           ((congrArg Over.Hom.left (lift_snd (fst G T') (snd G T' ≫ φ))).trans
@@ -287,13 +289,13 @@ private theorem rightStabilises_of_forall_rightStabilisesOn (h : T ⟶ G) (U : G
   have m1 : (G ⊗ T).left.presheaf.map (homOfLE hle).op
       ((fst G T).left.appLE U (rightStabilizerLocus h U) (rightStabilizerLocus_le_fst h U) f) =
       (fst G T).left.appLE U (stabilizerChart h U V) (stabilizerChart_le_fst h U V) f := by
-    rw [← CommRingCat.comp_apply, Scheme.Hom.appLE_map]
+    rw [← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.appLE_map]
   have m2 : (G ⊗ T).left.presheaf.map (homOfLE hle).op
       ((rightTranslate h).left.appLE U (rightStabilizerLocus h U)
         (rightStabilizerLocus_le_rightTranslate h U) f) =
       (rightTranslate h).left.appLE U (stabilizerChart h U V)
         (stabilizerChart_le_rightTranslate h U V) f := by
-    rw [← CommRingCat.comp_apply, Scheme.Hom.appLE_map]
+    rw [← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.appLE_map]
   rw [m1] at h1
   rw [m2] at h2
   exact h1.symm.trans (e.trans h2)
@@ -306,18 +308,18 @@ theorem rightStabilises_iff_forall_rightStabilisesOn (h : T ⟶ G) (U : G.left.O
   · intro hst V
     have e := congrArg ((G ⊗ T).left.presheaf.map
       (homOfLE (inf_le_left : stabilizerChart h U V ≤ _)).op).hom hst
-    simp only [← CommRingCat.comp_apply, Scheme.Hom.appLE_map] at e
+    simp only [← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.appLE_map] at e
     exact e
   · intro hst
     refine rightStabilises_of_forall_rightStabilisesOn h U f fun x ↦ ?_
-    obtain ⟨V, hVa, hxV', -⟩ := exists_isAffineOpen_mem_and_subset
+    obtain ⟨V, hVa, hxV', -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
       (TopologicalSpace.Opens.mem_top ((snd G T).left x))
     exact ⟨V, hxV', hst ⟨V, hVa⟩⟩
 
 /-- **Right stabilisation is local on the parameter scheme**: it suffices that every point of `T`
 has an affine neighbourhood `V` on whose chart `U ×_k V` the condition holds. -/
 theorem rightStabilises_of_forall_exists (h : T ⟶ G) (U : G.left.Opens) (f : Γ(G.left, U))
-    (H : ∀ t : T.left, ∃ V : T.left.Opens, IsAffineOpen V ∧ t ∈ V ∧ RightStabilisesOn h U V f) :
+    (H : ∀ t : T.left, ∃ V : T.left.Opens, AlgebraicGeometry.IsAffineOpen V ∧ t ∈ V ∧ RightStabilisesOn h U V f) :
     RightStabilises h U f :=
   rightStabilises_of_forall_rightStabilisesOn h U f fun x ↦ by
     obtain ⟨V, -, hxV', hst⟩ := H ((snd G T).left x)
@@ -328,7 +330,7 @@ non-zero-divisor of `Γ(U ×_k V)` with `D(b)` inside the stabiliser locus, and 
 `U ×_k V` whose restriction to `D(b)` is `b^N (ρ^* f − pr^* f)`.  Then `h` right-stabilises `f` on
 the chart if and only if `num = 0`. -/
 theorem rightStabilisesOn_iff_eq_zero (h : T ⟶ G) {U : G.left.Opens} {V : T.left.Opens}
-    (hU : IsAffineOpen U) (hV : IsAffineOpen V) (f : Γ(G.left, U))
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (f : Γ(G.left, U))
     (b : Γ((G ⊗ T).left, prodOpen U V)) (hb : b ∈ nonZeroDivisors Γ((G ⊗ T).left, prodOpen U V))
     (hbW : (G ⊗ T).left.basicOpen b ≤ rightStabilizerLocus h U)
     (num : Γ((G ⊗ T).left, prodOpen U V)) (N : ℕ)
@@ -348,17 +350,17 @@ theorem rightStabilisesOn_iff_eq_zero (h : T ⟶ G) {U : G.left.Opens} {V : T.le
     exact IsLocalization.injective (M := Submonoid.powers b) _ (Submonoid.powers_le.mpr hb)
   have hinjC := Scheme.injective_res_basicOpen_of_mem_nonZeroDivisors hY hb
     (inf_le_right : stabilizerChart h U V ≤ prodOpen U V) hbC
-  have hunit := RingedSpace.isUnit_res_basicOpen X.toRingedSpace b
+  have hunit := AlgebraicGeometry.RingedSpace.isUnit_res_basicOpen X.toRingedSpace b
   have resF : X.presheaf.map (homOfLE hbC).op
       ((fst G T).left.appLE U (stabilizerChart h U V) (stabilizerChart_le_fst h U V) f) =
       (fst G T).left.appLE U (X.basicOpen b) (hbW.trans (rightStabilizerLocus_le_fst h U)) f := by
-    rw [← CommRingCat.comp_apply, Scheme.Hom.appLE_map]
+    rw [← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.appLE_map]
   have resR : X.presheaf.map (homOfLE hbC).op
       ((rightTranslate h).left.appLE U (stabilizerChart h U V)
         (stabilizerChart_le_rightTranslate h U V) f) =
       (rightTranslate h).left.appLE U (X.basicOpen b)
         (hbW.trans (rightStabilizerLocus_le_rightTranslate h U)) f := by
-    rw [← CommRingCat.comp_apply, Scheme.Hom.appLE_map]
+    rw [← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.appLE_map]
   unfold RightStabilisesOn
   refine ⟨fun hst ↦ hinjnum ?_, fun h0 ↦ hinjC ?_⟩
   · rw [hnum, map_zero, ← resF, ← resR, hst, sub_self, mul_zero]
@@ -369,11 +371,11 @@ theorem rightStabilisesOn_iff_eq_zero (h : T ⟶ G) {U : G.left.Opens} {V : T.le
 /-! ### Base change of the chart data -/
 
 /-- If `a ≫ g = g'`, then restricting along `g` and then along `a` is restricting along `g'`. -/
-theorem _root_.AlgebraicGeometry.Scheme.Hom.appLE_appLE_of_comp_eq {X Y Z : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.appLE_appLE_of_comp_eq {X Y Z : AlgebraicGeometry.Scheme.{u}}
     {a : X ⟶ Y} {g : Y ⟶ Z} {g' : X ⟶ Z} (hg : a ≫ g = g') {U : Z.Opens} {V : Y.Opens}
     {V' : X.Opens} (e₁ : V ≤ g ⁻¹ᵁ U) (e : V' ≤ a ⁻¹ᵁ V) (e₂ : V' ≤ g' ⁻¹ᵁ U) (x : Γ(Z, U)) :
     a.appLE V V' e (g.appLE U V e₁ x) = g'.appLE U V' e₂ x := by
-  rw [← CommRingCat.comp_apply, Scheme.Hom.appLE_comp_appLE]
+  rw [← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE]
   exact ConcreteCategory.congr_hom (Scheme.Hom.appLE_congr_hom hg _ _ _ _) x
 
 /-- The right stabiliser locus of `φ ≫ h` is the preimage of that of `h` under the base change
@@ -388,11 +390,11 @@ theorem rightStabilizerLocus_comp (φ : T' ⟶ T) (h : T ⟶ G) (U : G.left.Open
   rw [stabilizerBaseChange_fst, stabilizerBaseChange_rightTranslate]
 
 /-- The basic open of the restriction of `r` along `a` lies in the preimage of `D(r)`. -/
-theorem basicOpen_appLE_le {X Y : Scheme.{u}} (a : X ⟶ Y) {V : Y.Opens} {V' : X.Opens}
+theorem basicOpen_appLE_le {X Y : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ Y) {V : Y.Opens} {V' : X.Opens}
     (e : V' ≤ a ⁻¹ᵁ V) (r : Γ(Y, V)) :
     X.basicOpen (a.appLE V V' e r) ≤ a ⁻¹ᵁ Y.basicOpen r := by
-  rw [Scheme.Hom.appLE, CommRingCat.comp_apply, Scheme.basicOpen_res,
-    ← Scheme.preimage_basicOpen]
+  rw [AlgebraicGeometry.Scheme.Hom.appLE, CommRingCat.comp_apply, AlgebraicGeometry.Scheme.basicOpen_res,
+    ← AlgebraicGeometry.Scheme.preimage_basicOpen]
   exact inf_le_right
 
 /-- **The chart data base change.**  If `(b, num, N)` satisfies the hypotheses of
@@ -400,8 +402,8 @@ theorem basicOpen_appLE_le {X Y : Scheme.{u}} (a : X ⟶ Y) {V : Y.Opens} {V' : 
 `φ : T' ⟶ T` with `V' ⊆ φ⁻¹ V` and the pulled-back `b` a non-zero-divisor on `U ×_k V'`, the
 composite `φ ≫ h` right-stabilises `f` on `U ×_k V'` iff the pull-back of `num` vanishes. -/
 theorem rightStabilisesOn_comp_iff (h : T ⟶ G) (φ : T' ⟶ T) {U : G.left.Opens}
-    {V : T.left.Opens} {V' : T'.left.Opens} (hU : IsAffineOpen U) (_hV : IsAffineOpen V)
-    (hV' : IsAffineOpen V') (hφ : V' ≤ φ.left ⁻¹ᵁ V) (f : Γ(G.left, U))
+    {V : T.left.Opens} {V' : T'.left.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (_hV : AlgebraicGeometry.IsAffineOpen V)
+    (hV' : AlgebraicGeometry.IsAffineOpen V') (hφ : V' ≤ φ.left ⁻¹ᵁ V) (f : Γ(G.left, U))
     (b : Γ((G ⊗ T).left, prodOpen U V))
     (hbW : (G ⊗ T).left.basicOpen b ≤ rightStabilizerLocus h U)
     (num : Γ((G ⊗ T).left, prodOpen U V)) (N : ℕ)
@@ -433,8 +435,8 @@ theorem rightStabilisesOn_comp_iff (h : T ⟶ G) (φ : T' ⟶ T) {U : G.left.Ope
       X'.presheaf.map (homOfLE (X'.basicOpen_le b')).op
         (m.appLE (prodOpen U V) (prodOpen U V') e x) := by
     intro x
-    rw [← CommRingCat.comp_apply, Scheme.Hom.map_appLE, ← CommRingCat.comp_apply,
-      Scheme.Hom.appLE_map]
+    rw [← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.map_appLE, ← CommRingCat.comp_apply,
+      AlgebraicGeometry.Scheme.Hom.appLE_map]
   rw [map_mul, map_pow, map_sub, e1, e1,
     Scheme.Hom.appLE_appLE_of_comp_eq (congrArg Over.Hom.left
       (stabilizerBaseChange_rightTranslate φ h)) _ _
@@ -468,15 +470,15 @@ structure StabilizerChartData (U : G.left.Opens) (V : G.left.Opens) (f : Γ(G.le
 variable {U V : G.left.Opens} {f : Γ(G.left, U)}
 
 /-- The coordinate ideal of the chart data, an ideal of `Γ(G, V)`. -/
-noncomputable def StabilizerChartData.ideal (D : StabilizerChartData U V f) (hU : IsAffineOpen U)
-    (hV : IsAffineOpen V) : Ideal Γ(G.left, V) :=
+noncomputable def StabilizerChartData.ideal (D : StabilizerChartData U V f) (hU : AlgebraicGeometry.IsAffineOpen U)
+    (hV : AlgebraicGeometry.IsAffineOpen V) : Ideal Γ(G.left, V) :=
   letI := sectionsAlgebra G.hom U
   letI := sectionsAlgebra G.hom V
   TensorProduct.coordIdeal Γ(G.left, U) ((prodOpenTensorIso hU hV).inv D.num)
 
 /-- The coordinate ideal of the chart data is finitely generated. -/
-theorem StabilizerChartData.ideal_fg (D : StabilizerChartData U V f) (hU : IsAffineOpen U)
-    (hV : IsAffineOpen V) : (D.ideal hU hV).FG := by
+theorem StabilizerChartData.ideal_fg (D : StabilizerChartData U V f) (hU : AlgebraicGeometry.IsAffineOpen U)
+    (hV : AlgebraicGeometry.IsAffineOpen V) : (D.ideal hU hV).FG := by
   let := sectionsAlgebra G.hom U
   let := sectionsAlgebra G.hom V
   exact TensorProduct.coordIdeal_fg _
@@ -488,7 +490,7 @@ automatic when `Γ(U)` is geometrically integral).  Then
 for every `φ : T ⟶ G` and every affine `V' ⊆ φ⁻¹ V`, `φ` right-stabilises `f` on the chart
 `U ×_k V'` if and only if `φ^* : Γ(V) ⟶ Γ(V')` kills the coordinate ideal of `D`. -/
 theorem StabilizerChartData.rightStabilisesOn_iff (D : StabilizerChartData U V f)
-    (hU : IsAffineOpen U) (hV : IsAffineOpen V)
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
     (hC : letI := sectionsAlgebra G.hom U
       ∀ (κ : Type u) [Field κ] [Algebra k κ] (z : Γ(G.left, U) ⊗[k] κ),
         z ∉ nonZeroDivisors (Γ(G.left, U) ⊗[k] κ) → IsNilpotent z)
@@ -497,7 +499,7 @@ theorem StabilizerChartData.rightStabilisesOn_iff (D : StabilizerChartData U V f
         (Algebra.TensorProduct.map (AlgHom.id k Γ(G.left, U))
           (IsScalarTower.toAlgHom k Γ(G.left, V) p.asIdeal.ResidueField)
           ((prodOpenTensorIso hU hV).inv D.b)))
-    (φ : T ⟶ G) {V' : T.left.Opens} (hV' : IsAffineOpen V') (hφ : V' ≤ φ.left ⁻¹ᵁ V) :
+    (φ : T ⟶ G) {V' : T.left.Opens} (hV' : AlgebraicGeometry.IsAffineOpen V') (hφ : V' ≤ φ.left ⁻¹ᵁ V) :
     letI := sectionsAlgebra G.hom V
     letI := sectionsAlgebra T.hom V'
     RightStabilisesOn φ U V' f ↔ D.ideal hU hV ≤ RingHom.ker (sectionsAlgHom φ V V' hφ) := by
@@ -529,11 +531,11 @@ theorem StabilizerChartData.rightStabilisesOn_iff (D : StabilizerChartData U V f
 
 
 /-- The basic open of the restriction of `r` along `a : X ⟶ Y` to `V'` is `V' ⊓ a⁻¹ D(r)`. -/
-theorem basicOpen_appLE_eq {X Y : Scheme.{u}} (a : X ⟶ Y) {V : Y.Opens} {V' : X.Opens}
+theorem basicOpen_appLE_eq {X Y : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ Y) {V : Y.Opens} {V' : X.Opens}
     (e : V' ≤ a ⁻¹ᵁ V) (r : Γ(Y, V)) :
     X.basicOpen (a.appLE V V' e r) = V' ⊓ a ⁻¹ᵁ Y.basicOpen r := by
-  rw [Scheme.Hom.appLE, CommRingCat.comp_apply, Scheme.basicOpen_res,
-    ← Scheme.preimage_basicOpen]
+  rw [AlgebraicGeometry.Scheme.Hom.appLE, CommRingCat.comp_apply, AlgebraicGeometry.Scheme.basicOpen_res,
+    ← AlgebraicGeometry.Scheme.preimage_basicOpen]
 
 omit [GrpObj G] in
 /-- The base change `G ×_k T' ⟶ G ×_k T` followed by the second projection is the second
@@ -550,9 +552,9 @@ theorem isPullback_stabilizerBaseChange (φ : T' ⟶ T) :
     IsPullback.of_hasPullback G.hom T.hom
   have hA : IsPullback ((stabilizerBaseChange (G := G) φ).left ≫ (fst G T).left) (snd G T').left
       G.hom (φ.left ≫ T.hom) :=
-    (IsPullback.of_hasPullback G.hom T'.hom).of_eq
+    (CategoryTheory.IsPullback.of_eq (IsPullback.of_hasPullback G.hom T'.hom)
       ((congrArg Over.Hom.left (stabilizerBaseChange_fst φ)).symm.trans
-        (Over.comp_left _ _)) rfl rfl (Over.w φ).symm
+        (Over.comp_left _ _)) rfl rfl (Over.w φ).symm)
   refine IsPullback.of_right hA ?_ hB
   exact (Over.comp_left _ _).symm.trans ((congrArg Over.Hom.left
     (stabilizerBaseChange_snd φ)).trans (Over.comp_left _ _))
@@ -563,9 +565,9 @@ theorem isPullback_stabilizerBaseChange (φ : T' ⟶ T) :
 scheme `G` over `k`, a nonempty affine open `U` and `f ∈ Γ(U)`, every point of `G` has an affine
 neighbourhood `V` carrying universal chart data whose `b` is not nilpotent in any fibre over
 `V`. -/
-theorem exists_stabilizerChartData [GeometricallyIrreducible G.hom] (hU : IsAffineOpen U)
+theorem exists_stabilizerChartData [AlgebraicGeometry.GeometricallyIrreducible G.hom] (hU : AlgebraicGeometry.IsAffineOpen U)
     (hne : (U : Set G.left).Nonempty) (f : Γ(G.left, U)) (v : G.left) :
-    ∃ (V : G.left.Opens) (hV : IsAffineOpen V), v ∈ V ∧ ∃ D : StabilizerChartData U V f,
+    ∃ (V : G.left.Opens) (hV : AlgebraicGeometry.IsAffineOpen V), v ∈ V ∧ ∃ D : StabilizerChartData U V f,
       letI := sectionsAlgebra G.hom U
       letI := sectionsAlgebra G.hom V
       ∀ p : PrimeSpectrum Γ(G.left, V), ¬ IsNilpotent
@@ -579,7 +581,7 @@ theorem exists_stabilizerChartData [GeometricallyIrreducible G.hom] (hU : IsAffi
   let w : X := W.ι a
   have hwW : w ∈ W := a.property
   have hwv : (snd G G).left w = v := ha
-  obtain ⟨V₀, hV₀, hvV₀, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨V₀, hV₀, hvV₀, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (TopologicalSpace.Opens.mem_top v)
   have hY₀ := isAffineOpen_prodOpen hU hV₀
   have hwY₀ : w ∈ prodOpen U V₀ :=
@@ -591,13 +593,13 @@ theorem exists_stabilizerChartData [GeometricallyIrreducible G.hom] (hU : IsAffi
   have hvO : v ∈ O := ⟨w, hwb₀, hwv⟩
   obtain ⟨a₀, ha₀, hva₀⟩ := hV₀.exists_basicOpen_le (V := O ⊓ V₀) ⟨v, hvO, hvV₀⟩ hvV₀
   let V := G.left.basicOpen a₀
-  have hV : IsAffineOpen V := hV₀.basicOpen a₀
+  have hV : AlgebraicGeometry.IsAffineOpen V := hV₀.basicOpen a₀
   have hVV₀ : V ≤ V₀ := G.left.basicOpen_le a₀
   have hVO : V ≤ O := ha₀.trans inf_le_left
   have hY := isAffineOpen_prodOpen hU hV
-  have hYY₀ : prodOpen U V ≤ prodOpen U V₀ := inf_le_inf_left _ (Scheme.Hom.preimage_mono _ hVV₀)
+  have hYY₀ : prodOpen U V ≤ prodOpen U V₀ := inf_le_inf_left _ (AlgebraicGeometry.Scheme.Hom.preimage_mono _ hVV₀)
   let b := X.presheaf.map (homOfLE hYY₀).op b₀
-  have hbD : X.basicOpen b = prodOpen U V ⊓ X.basicOpen b₀ := Scheme.basicOpen_res _ _ _
+  have hbD : X.basicOpen b = prodOpen U V ⊓ X.basicOpen b₀ := AlgebraicGeometry.Scheme.basicOpen_res _ _ _
   have hbW : X.basicOpen b ≤ rightStabilizerLocus (𝟙 G) U :=
     hbD ▸ inf_le_right.trans (hb₀.trans inf_le_left)
   -- the numerator
@@ -620,9 +622,9 @@ theorem exists_stabilizerChartData [GeometricallyIrreducible G.hom] (hU : IsAffi
   let := sectionsAlgebra G.hom V
   intro p
   -- a point of `D(b)` over `p`
-  let y : V := hV.isoSpec.inv (show Spec Γ(G.left, V) from p)
+  let y : V := hV.isoSpec.inv (show AlgebraicGeometry.Spec Γ(G.left, V) from p)
   have hyp : hV.primeIdealOf y = p := by
-    change (hV.isoSpec.inv ≫ hV.isoSpec.hom) (show Spec Γ(G.left, V) from p) = p
+    change (hV.isoSpec.inv ≫ hV.isoSpec.hom) (show AlgebraicGeometry.Spec Γ(G.left, V) from p) = p
     rw [Iso.inv_hom_id]
     rfl
   obtain ⟨w', hw'b₀, hw'y⟩ := hVO y.property
@@ -633,7 +635,7 @@ theorem exists_stabilizerChartData [GeometricallyIrreducible G.hom] (hU : IsAffi
   let Q := hY.primeIdealOf ⟨w', hw'Y⟩
   have hQp : (Q.asIdeal.comap ((snd G G).left.appLE V (prodOpen U V)
       (prodOpen_le_snd U V)).hom) = p.asIdeal := by
-    have := IsAffineOpen.comap_primeIdealOf_appLE (f := (snd G G).left) V hV (prodOpen U V) hY
+    have := AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE (f := (snd G G).left) V hV (prodOpen U V) hY
       (prodOpen_le_snd U V) hw'Y
     rw [← hyp]
     refine (congrArg PrimeSpectrum.asIdeal this).trans ?_
@@ -656,3 +658,4 @@ theorem exists_stabilizerChartData [GeometricallyIrreducible G.hom] (hU : IsAffi
 end AlgebraicGeometry
 
 end
+end Stacks

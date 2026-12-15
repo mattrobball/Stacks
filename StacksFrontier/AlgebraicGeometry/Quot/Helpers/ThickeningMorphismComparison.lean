@@ -28,9 +28,10 @@ thickening, used for Stacks 0CZW, axiom [5]. No declaration here carries a `@[st
 attribute.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -68,12 +69,13 @@ theorem transport_comp_map {C₀ C₁ : Type*} [Category C₀] [Category C₁] {
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The unit of an adjunction transported along a composite of two isomorphisms of its right
 adjoint is the unit transported along the first, followed by the second. -/
-theorem _root_.CategoryTheory.Adjunction.unit_app_ofNatIsoRight_trans {C D : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Adjunction.unit_app_ofNatIsoRight_trans {C D : Type*} [Category C]
     [Category D] {F : C ⥤ D} {G H K : D ⥤ C} (A : F ⊣ G) (e₁ : G ≅ H) (e₂ : H ≅ K) (Z : C) :
     (A.ofNatIsoRight (e₁ ≪≫ e₂)).unit.app Z =
       (A.ofNatIsoRight e₁).unit.app Z ≫ e₂.hom.app (F.obj Z) := by
@@ -88,7 +90,7 @@ theorem viaComparison_unit_app_comp_pushforwardModulesIsoModulePushforward
         (pushforwardModulesIsoModulePushforward B S hS f).hom.app
           ((modulePullback B S hS f).obj M) =
       (modulePullbackAdjunction B S hS f).unit.app M :=
-  (Adjunction.unit_app_ofNatIsoRight_trans
+  (CategoryTheory.Adjunction.unit_app_ofNatIsoRight_trans
     (Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
       (smallEtaleRingedToposModulesHom B S hS f))
     (smallEtaleRingedToposHom B S hS f).pushforwardModulesIso
@@ -310,3 +312,4 @@ end QuotientSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

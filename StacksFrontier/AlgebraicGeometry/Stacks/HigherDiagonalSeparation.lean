@@ -47,15 +47,17 @@ relative sense of Section 04XB; being a closed immersion or an immersion is read
 * [Stacks Project, Tag 04YZ](https://stacks.math.columbia.edu/tag/04YZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
 /-- For a 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks over `S` the
@@ -119,3 +121,4 @@ theorem isLocallySeparated_firstRelativeDiagonal_iff_isImmersion_second (f : �
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

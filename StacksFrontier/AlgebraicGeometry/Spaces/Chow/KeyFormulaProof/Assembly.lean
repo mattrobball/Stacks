@@ -19,13 +19,15 @@ formula is `-∑_{𝔮} ord_{A/𝔮}(∂_{A_𝔮}(a, b))`, the sum running over 
 * [Stacks Project, Tag 0EQV](https://stacks.math.columbia.edu/tag/0EQV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace Stacks.Chow
+open _root_.CategoryTheory _root_.Opposite _root_.TopologicalSpace Stacks.Chow
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology chartMeromorphicFunctionAlgebra
 
@@ -44,7 +46,7 @@ variable (D : BaseSpaceDimensionSituation.{u})
     {I : Type*} (Zf : I → PrimeDivisor D.site D.base D.base_mem X)
     (v w : ∀ i, (↥((Zf i).genericHenselianLocalRing D.site D.base D.base_mem hX.1
       (isDecentSpace_of_isGood D sX hX)))ˣ)
-    (V : SmallEtale D.site D.base D.base_mem X) (hV : IsAffine (chartScheme V))
+    (V : SmallEtale D.site D.base D.base_mem X) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (eL : (W' : SmallEtale D.site D.base D.base_mem X) → (W' ⟶ V) → L.val.obj (op W'))
     (hcL : ∀ (W₁ W₂ : SmallEtale D.site D.base D.base_mem X) (k : W₁ ⟶ V) (g : W₂ ⟶ W₁),
       (L.val.map g.op).hom (eL W₁ k) = eL W₂ (g ≫ k))
@@ -146,3 +148,4 @@ theorem keyFormulaCoeffDiff_pushforward_eq_neg_finsum (i : I)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

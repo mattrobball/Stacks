@@ -50,9 +50,10 @@ conjuncts are carried explicitly.
 * [Stacks Project, Tag 00NU](https://stacks.math.columbia.edu/tag/00NU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing RingTheory.Sequence
+open _root_.IsLocalRing _root_.RingTheory.Sequence
 
 variable {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] {fs : List R}
 
@@ -100,3 +101,4 @@ theorem exists_isSystemOfParameters_append_of_isRegular_quotient
   exact ⟨fs ++ ts, hsop, hgen, by simp, by simp⟩
 
 end
+end Stacks

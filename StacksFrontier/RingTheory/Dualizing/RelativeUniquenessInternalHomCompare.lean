@@ -69,10 +69,11 @@ is `Dualizing.enrichedDiagonalHomIso`, so **Step 1 is a theorem**:
 * [Stacks Project, Tag 068I](https://stacks.math.columbia.edu/tag/068I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -173,3 +174,4 @@ end
 end Dualizing
 
 end
+end Stacks

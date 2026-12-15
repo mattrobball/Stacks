@@ -56,24 +56,26 @@ them.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Functor.LaxMonoidal
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Functor.LaxMonoidal
 
 universe u w w'
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] coherentAmbientMonoidal coherentAmbientBraided coherentAmbientSymmetric
   fppfModulesMonoidal fppfModulesBraided fppfModulesSymmetric
   coherentQuasicoherentInclusionBraided
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : AlgebraicStacks.{u, w} B S hS} {R : Type u} [CommRing R]
-  {hR : B.Contains (Spec (CommRingCat.of R))}
+  {hR : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of R))}
 
 /-- The unit morphism of `AlgebraicGeometry.Stack.AlgebraicStacks.coherentPointPullback` is that
 of `AlgebraicGeometry.Stack.AlgebraicStacks.pointPullback`. -/
 theorem coherentPointPullback_ε_hom (x : 𝒳.val.val.obj)
-    (e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ Spec (CommRingCat.of R)) :
+    (e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ AlgebraicGeometry.Spec (CommRingCat.of R)) :
     (ε (coherentPointPullback B S hS 𝒳 x e)).hom = ε (pointPullback B S hS 𝒳 x e) := by
   have h : (ε (coherentPointPullback B S hS 𝒳 x e)).hom =
       ε (coherentQuasicoherentInclusion B S hS 𝒳 ⋙ pointPullback B S hS 𝒳 x e) := rfl
@@ -84,7 +86,7 @@ theorem coherentPointPullback_ε_hom (x : 𝒳.val.val.obj)
 /-- The tensorator of `AlgebraicGeometry.Stack.AlgebraicStacks.coherentPointPullback` is that of
 `AlgebraicGeometry.Stack.AlgebraicStacks.pointPullback`. -/
 theorem coherentPointPullback_μ_hom (x : 𝒳.val.val.obj)
-    (e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ Spec (CommRingCat.of R))
+    (e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
     (M N : Coh.{u, u, w} B S hS 𝒳) :
     (μ (coherentPointPullback B S hS 𝒳 x e) M N).hom =
       μ (pointPullback B S hS 𝒳 x e) ((coherentQuasicoherentInclusion B S hS 𝒳).obj M)
@@ -102,7 +104,7 @@ isomorphism between `F` followed by the inclusion `Mod^{fg}_R ⥤ Mod_R` and the
 `Mod^{fg}_R` (`AlgebraicGeometry.Stack.AlgebraicStacks.coherentPointPullback`). -/
 theorem exists_iso_coherentPointPullback_of_iso (F : Coh.{u, u, w} B S hS 𝒳 ⥤ FGModuleCat.{u} R)
     [F.Monoidal] (x : 𝒳.val.val.obj)
-    (ex : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ Spec (CommRingCat.of R))
+    (ex : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
     (E' : F ⋙ (ModuleCat.isFG.{u} R).ι ≅
       coherentQuasicoherentInclusion B S hS 𝒳 ⋙ pointPullback B S hS 𝒳 x ex)
     [NatTrans.IsMonoidal E'.hom] :
@@ -141,8 +143,8 @@ theorem eq_and_exists_iso_of_coherentPointPullback_iso
     (P : ObjectProperty (quasicoherentModules B S hS 𝒳))
     (hPcoh : ∀ M, P M ↔ IsCoherent B S hS 𝒳 M.obj) [LocallySmall.{u} P.FullSubcategory]
     (hP : P ≤ ObjectProperty.isFinitelyPresentable.{u} _) (hgen : ∀ M, P.ind.{u} M)
-    (hΔ : Stack.IsAffineHom B (⊤_ Scheme.{u}) (contains_terminalScheme B)
-      (Stack.diagonal.{u, u, u + 1} B (⊤_ Scheme.{u}) (contains_terminalScheme B)
+    (hΔ : Stack.IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
+      (Stack.diagonal.{u, u, u + 1} B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
         (AlgebraicStacks.viewOverIntegers B S hS (contains_terminalScheme B) 𝒳).val))
     {q₁ q₂ : B.obj hR ⟶ B.obj hS} {x₁ x₂ : 𝒳.val.val.obj}
     (hx₁ : 𝒳.val.val.p.obj x₁ = Over.mk q₁) (hx₂ : 𝒳.val.val.p.obj x₂ = Over.mk q₂)
@@ -170,21 +172,21 @@ theorem eq_and_exists_iso_of_coherentPointPullback_iso
       P.ι ⋙ pointPullback B S hS 𝒳 x₁ (overSpecIso B S hS 𝒳 hx₁) :=
     { app := fun M ↦ (E.inv.app (κ M)).hom
       naturality := fun _ _ f ↦ congrArg InducedCategory.Hom.hom (E.inv.naturality (κmap f)) }
-  obtain ⟨φ, hφ, -⟩ := ObjectProperty.existsUnique_natTrans_of_preservesFilteredColimits P hP
+  obtain ⟨φ, hφ, -⟩ := CategoryTheory.ObjectProperty.existsUnique_natTrans_of_preservesFilteredColimits P hP
     hgen _ _ τ₀
-  obtain ⟨ψ, hψ, -⟩ := ObjectProperty.existsUnique_natTrans_of_preservesFilteredColimits P hP
+  obtain ⟨ψ, hψ, -⟩ := CategoryTheory.ObjectProperty.existsUnique_natTrans_of_preservesFilteredColimits P hP
     hgen _ _ τ₀'
   have hφM (M : P.FullSubcategory) : φ.app M.obj = (E.hom.app (κ M)).hom :=
     congrArg (fun γ ↦ γ.app M) hφ
   have hψM (M : P.FullSubcategory) : ψ.app M.obj = (E.inv.app (κ M)).hom :=
     congrArg (fun γ ↦ γ.app M) hψ
-  have h₁ : φ ≫ ψ = 𝟙 _ := (ObjectProperty.existsUnique_natTrans_of_preservesFilteredColimits P hP
+  have h₁ : φ ≫ ψ = 𝟙 _ := (CategoryTheory.ObjectProperty.existsUnique_natTrans_of_preservesFilteredColimits P hP
     hgen _ _ (Functor.whiskerLeft P.ι (φ ≫ ψ))).unique rfl <| NatTrans.ext <| funext fun M ↦ by
       refine Eq.symm ?_
       rw [Functor.whiskerLeft_app, Functor.whiskerLeft_app, NatTrans.comp_app, NatTrans.id_app]
       have h := congrArg InducedCategory.Hom.hom (E.hom_inv_id_app (κ M))
       exact (congrArg₂ (· ≫ ·) (hφM M) (hψM M)).trans h
-  have h₂ : ψ ≫ φ = 𝟙 _ := (ObjectProperty.existsUnique_natTrans_of_preservesFilteredColimits P hP
+  have h₂ : ψ ≫ φ = 𝟙 _ := (CategoryTheory.ObjectProperty.existsUnique_natTrans_of_preservesFilteredColimits P hP
     hgen _ _ (Functor.whiskerLeft P.ι (ψ ≫ φ))).unique rfl <| NatTrans.ext <| funext fun M ↦ by
       refine Eq.symm ?_
       rw [Functor.whiskerLeft_app, Functor.whiskerLeft_app, NatTrans.comp_app, NatTrans.id_app]
@@ -195,7 +197,7 @@ theorem eq_and_exists_iso_of_coherentPointPullback_iso
   have hunit : P (𝟙_ (quasicoherentModules B S hS 𝒳)) :=
     (hPcoh _).2 (isCoherent_sheafOfModules_unit B S hS 𝒳)
   have : NatTrans.IsMonoidal t.hom := by
-    refine ObjectProperty.isMonoidal_of_preservesFilteredColimits P hP hgen φ ?_ ?_
+    refine CategoryTheory.ObjectProperty.isMonoidal_of_preservesFilteredColimits P hP hgen φ ?_ ?_
     · have h : (ε (coherentPointPullback B S hS 𝒳 x₁ (overSpecIso B S hS 𝒳 hx₁))).hom ≫
           (E.hom.app (𝟙_ _)).hom =
             (ε (coherentPointPullback B S hS 𝒳 x₂ (overSpecIso B S hS 𝒳 hx₂))).hom :=
@@ -227,8 +229,8 @@ theorem eq_and_exists_iso_of_iso_coherentPointPullback
     (P : ObjectProperty (quasicoherentModules B S hS 𝒳))
     (hPcoh : ∀ M, P M ↔ IsCoherent B S hS 𝒳 M.obj) [LocallySmall.{u} P.FullSubcategory]
     (hP : P ≤ ObjectProperty.isFinitelyPresentable.{u} _) (hgen : ∀ M, P.ind.{u} M)
-    (hΔ : Stack.IsAffineHom B (⊤_ Scheme.{u}) (contains_terminalScheme B)
-      (Stack.diagonal.{u, u, u + 1} B (⊤_ Scheme.{u}) (contains_terminalScheme B)
+    (hΔ : Stack.IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
+      (Stack.diagonal.{u, u, u + 1} B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
         (AlgebraicStacks.viewOverIntegers B S hS (contains_terminalScheme B) 𝒳).val))
     (F : Coh.{u, u, w} B S hS 𝒳 ⥤ FGModuleCat.{u} R) [F.Monoidal]
     {q₁ q₂ : B.obj hR ⟶ B.obj hS} {x₁ x₂ : 𝒳.val.val.obj}
@@ -260,8 +262,8 @@ in `QCoh(𝒪_𝒳)` (Stacks 0GQZ) and every quasi-coherent module is a filtered
 ones (Stacks 0GRF). -/
 theorem eq_and_exists_iso_of_iso_coherentPointPullback_of_isNoetherianStack
     (h𝒳 : IsNoetherianStack.{u, w, w'} B S hS 𝒳)
-    (hΔ : Stack.IsAffineHom B (⊤_ Scheme.{u}) (contains_terminalScheme B)
-      (Stack.diagonal.{u, u, u + 1} B (⊤_ Scheme.{u}) (contains_terminalScheme B)
+    (hΔ : Stack.IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
+      (Stack.diagonal.{u, u, u + 1} B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
         (AlgebraicStacks.viewOverIntegers B S hS (contains_terminalScheme B) 𝒳).val))
     (F : Coh.{u, u, w} B S hS 𝒳 ⥤ FGModuleCat.{u} R) [F.Monoidal]
     {q₁ q₂ : B.obj hR ⟶ B.obj hS} {x₁ x₂ : 𝒳.val.val.obj}
@@ -282,3 +284,4 @@ theorem eq_and_exists_iso_of_iso_coherentPointPullback_of_isNoetherianStack
     (ind_coherentQuasicoherent B S hS 𝒳 h𝒳) hΔ F hx₁ hx₂ E₁ E₂
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

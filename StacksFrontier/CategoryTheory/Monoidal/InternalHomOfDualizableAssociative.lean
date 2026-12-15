@@ -34,9 +34,10 @@ constraints but not, in this development, with the unit constraints.
   comparison morphism with internal Homs out of a dualizable object is an isomorphism.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 namespace CategoryTheory.MonoidalCategory
 
@@ -243,3 +244,4 @@ end Functor
 end CategoryTheory.MonoidalCategory
 
 end
+end Stacks

@@ -57,7 +57,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
-open CategoryTheory.FilteredDerived CochainComplex
+open _root_.Stacks.CategoryTheory.FilteredDerived CochainComplex
 
 variable {R : Type u} [CommRing R] {C D : Type u₁} [Category.{v₁} C] [Category.{v₁} D]
   [Abelian C] [Abelian D] [EnoughInjectives C] [EnoughInjectives D]
@@ -69,45 +69,45 @@ resolution.** For a quasi-isomorphism `ψ : K ⟶ T` into a bounded below comple
 twists `τ` of `K` and `g` of `T` compatible along `ψ` in the derived category, the characteristic
 series of the derived endomorphism of `RF₂(RF₁(K))` attached to `τ` is that of the componentwise
 endomorphism `F₂(F₁(g) ≫ θ)` of `F₂(F₁(T))`. -/
-theorem perfectDerivedCharSeries_derivedTwistEndo_eq {K T : CochainComplex.Plus C} (ψ : K ⟶ T)
+theorem _root_.Stacks.CategoryTheory.Functor.perfectDerivedCharSeries_derivedTwistEndo_eq {K T : CochainComplex.Plus C} (ψ : K ⟶ T)
     [QuasiIso ψ.hom] (hT : ∀ n, Injective (T.obj.X n)) (τ : K ⟶ P.mapCochainComplexPlus.obj K)
     (g : T ⟶ P.mapCochainComplexPlus.obj T)
     (h : DerivedCategory.Plus.Q.map (τ ≫ P.mapCochainComplexPlus.map ψ) =
       DerivedCategory.Plus.Q.map (ψ ≫ g))
-    (hK : StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj (F₂.rightDerivedFunctorPlus.obj
+    (hK : Stacks.StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj (F₂.rightDerivedFunctorPlus.obj
         (F₁.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Q.obj K)))))
-    (hT' : StacksDraft.Perfect.IsPerfect
+    (hT' : Stacks.StacksDraft.Perfect.IsPerfect
       (DerivedCategory.Q.obj (F₂.mapCochainComplexPlus.obj (F₁.mapCochainComplexPlus.obj T)).obj)) :
     perfectDerivedCharSeries R _ hK
-        (DerivedCategory.Plus.ι.map (derivedTwistEndo P F₁ F₂ θ K τ)) =
+        (DerivedCategory.Plus.ι.map (Stacks.CategoryTheory.Functor.derivedTwistEndo P F₁ F₂ θ K τ)) =
       perfectDerivedCharSeries R _ hT'
-        (DerivedCategory.Q.map (twistChainEndo P F₁ F₂ θ T g).hom) :=
-  perfectDerivedCharSeries_congr R hK hT' (twistResolutionIso F₁ F₂ ψ hT) _ _
-    (twistResolutionIso_hom_comp P F₁ F₂ θ ψ hT τ g h)
+        (DerivedCategory.Q.map (Stacks.CategoryTheory.Functor.twistChainEndo P F₁ F₂ θ T g).hom) :=
+  perfectDerivedCharSeries_congr R hK hT' (Stacks.CategoryTheory.Functor.twistResolutionIso F₁ F₂ ψ hT) _ _
+    (Stacks.CategoryTheory.Functor.twistResolutionIso_hom_comp P F₁ F₂ θ ψ hT τ g h)
 
 /-- **Multiplicativity of the characteristic series of a twisted derived endomorphism along a
 short exact sequence.** Let `0 → X₁ → X₂ → X₃ → 0` be a short exact sequence of bounded below
 complexes and `τ` a twist of it. If `RF₂(RF₁(Xᵢ))` is perfect for each `i` then the
 characteristic series of the derived endomorphisms attached to `τ` satisfy
 `det(X₂) = det(X₁) · det(X₃)`. -/
-theorem perfectDerivedCharSeries_derivedTwistEndo_X₂_eq_mul
+theorem _root_.Stacks.CategoryTheory.Functor.perfectDerivedCharSeries_derivedTwistEndo_X₂_eq_mul
     {S : ShortComplex (CochainComplex C ℤ)}
     (hS : S.ShortExact) (h₁ : CochainComplex.plus C S.X₁) (h₂ : CochainComplex.plus C S.X₂)
     (h₃ : CochainComplex.plus C S.X₃)
     (τ : S ⟶ S.map (P.mapHomologicalComplex (ComplexShape.up ℤ)))
-    (hp₁ : StacksDraft.Perfect.IsPerfect (twistDerivedObj F₁ F₂ h₁))
-    (hp₂ : StacksDraft.Perfect.IsPerfect (twistDerivedObj F₁ F₂ h₂))
-    (hp₃ : StacksDraft.Perfect.IsPerfect (twistDerivedObj F₁ F₂ h₃)) :
+    (hp₁ : Stacks.StacksDraft.Perfect.IsPerfect (Stacks.CategoryTheory.Functor.twistDerivedObj F₁ F₂ h₁))
+    (hp₂ : Stacks.StacksDraft.Perfect.IsPerfect (Stacks.CategoryTheory.Functor.twistDerivedObj F₁ F₂ h₂))
+    (hp₃ : Stacks.StacksDraft.Perfect.IsPerfect (Stacks.CategoryTheory.Functor.twistDerivedObj F₁ F₂ h₃)) :
     perfectDerivedCharSeries R _ hp₂
-        (DerivedCategory.Plus.ι.map (derivedTwistEndo P F₁ F₂ θ _ (plusTwist P h₂ τ.τ₂))) =
+        (DerivedCategory.Plus.ι.map (Stacks.CategoryTheory.Functor.derivedTwistEndo P F₁ F₂ θ _ (Stacks.CategoryTheory.Functor.plusTwist P h₂ τ.τ₂))) =
       perfectDerivedCharSeries R _ hp₁
-          (DerivedCategory.Plus.ι.map (derivedTwistEndo P F₁ F₂ θ _ (plusTwist P h₁ τ.τ₁))) *
+          (DerivedCategory.Plus.ι.map (Stacks.CategoryTheory.Functor.derivedTwistEndo P F₁ F₂ θ _ (Stacks.CategoryTheory.Functor.plusTwist P h₁ τ.τ₁))) *
         perfectDerivedCharSeries R _ hp₃
-          (DerivedCategory.Plus.ι.map (derivedTwistEndo P F₁ F₂ θ _ (plusTwist P h₃ τ.τ₃))) := by
-  obtain ⟨Rs⟩ := TwistResolution.nonempty P hS h₁ h₃ τ
-  have hq₁ := StacksDraft.Perfect.isPerfect_of_iso (Rs.iso₁ F₁ F₂ h₁).symm hp₁
-  have hq₂ := StacksDraft.Perfect.isPerfect_of_iso (Rs.iso₂ F₁ F₂ h₂).symm hp₂
-  have hq₃ := StacksDraft.Perfect.isPerfect_of_iso (Rs.iso₃ F₁ F₂ h₃).symm hp₃
+          (DerivedCategory.Plus.ι.map (Stacks.CategoryTheory.Functor.derivedTwistEndo P F₁ F₂ θ _ (Stacks.CategoryTheory.Functor.plusTwist P h₃ τ.τ₃))) := by
+  obtain ⟨Rs⟩ := Stacks.CategoryTheory.Functor.TwistResolution.nonempty P hS h₁ h₃ τ
+  have hq₁ := Stacks.StacksDraft.Perfect.isPerfect_of_iso (Rs.iso₁ F₁ F₂ h₁).symm hp₁
+  have hq₂ := Stacks.StacksDraft.Perfect.isPerfect_of_iso (Rs.iso₂ F₁ F₂ h₂).symm hp₂
+  have hq₃ := Stacks.StacksDraft.Perfect.isPerfect_of_iso (Rs.iso₃ F₁ F₂ h₃).symm hp₃
   rw [perfectDerivedCharSeries_congr R hp₁ hq₁ _ _ _ (Rs.iso₁_hom_comp F₁ F₂ θ h₁),
     perfectDerivedCharSeries_congr R hp₂ hq₂ _ _ _ (Rs.iso₂_hom_comp F₁ F₂ θ h₂),
     perfectDerivedCharSeries_congr R hp₃ hq₃ _ _ _ (Rs.iso₃_hom_comp F₁ F₂ θ h₃)]
@@ -156,7 +156,7 @@ theorem perfectDerivedCharSeries_frobeniusRestrictionCohomologyEndo_X₂_eq_mul
           (frobeniusRestrictionCohomologyEndo.{u, r} Λ Y kbar p q hcard ⟨S.X₁, h₁⟩)) *
         CategoryTheory.FilteredDerived.perfectDerivedCharSeries Λ _ hp₃ (DerivedCategory.Plus.ι.map
           (frobeniusRestrictionCohomologyEndo.{u, r} Λ Y kbar p q hcard ⟨S.X₃, h₃⟩)) :=
-  Functor.perfectDerivedCharSeries_derivedTwistEndo_X₂_eq_mul.{r, u + 1}
+  CategoryTheory.Functor.perfectDerivedCharSeries_derivedTwistEndo_X₂_eq_mul.{r, u + 1}
     (etaleModuleDirectImage.{u, r} Λ (geometricFrobeniusBaseChange Y kbar p q hcard))
     (etaleModuleDirectImage.{u, r} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
     (etaleModuleGlobalSections.{u, r} Λ (Spec (.of kbar)))
@@ -221,7 +221,7 @@ end Frobenius
 section CompactSupport
 
 variable (Λ : Type r) [CommRing Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
 
@@ -250,7 +250,7 @@ theorem perfectDerivedCharSeries_canonicalCompactSupportFrobenius_X₂_eq_mul
           (canonicalCompactSupportFrobenius.{u, r} Λ f j kbar p q hcard ⟨S.X₁, h₁⟩)) *
         CategoryTheory.FilteredDerived.perfectDerivedCharSeries Λ _ hp₃ (DerivedCategory.Plus.ι.map
           (canonicalCompactSupportFrobenius.{u, r} Λ f j kbar p q hcard ⟨S.X₃, h₃⟩)) :=
-  Functor.perfectDerivedCharSeries_derivedTwistEndo_X₂_eq_mul.{r, u + 1}
+  CategoryTheory.Functor.perfectDerivedCharSeries_derivedTwistEndo_X₂_eq_mul.{r, u + 1}
     (etaleModuleDirectImage.{u, r} Λ
       (geometricFrobeniusBaseChange (Over.mk j.toBase) kbar p q hcard))
     (etaleModuleDirectImage.{u, r} Λ (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar)))

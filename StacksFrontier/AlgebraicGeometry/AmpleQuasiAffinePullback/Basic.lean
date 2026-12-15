@@ -141,7 +141,7 @@ does not also need Proposition 28.27.13 and Tag 01Q1, contrary to what
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample Stacks.AmpleTheory
 
 universe u
@@ -218,7 +218,7 @@ nonvanishing open of `f^* t` with `f⁻¹(S_t)`, which is quasi-affine; and
 `Stacks.AmpleQuasiAffinePullback.exists_isAffineOpen_basicOpen_of_isQuasiAffine` followed by the
 premise produces an affine nonvanishing open of a global section of a power of `f^* M` through `x`.
 -/
-theorem isAmple_modulePullback_of_isQuasiAffineHom [IsQuasiAffineHom f]
+theorem isAmple_modulePullback_of_isQuasiAffineHom [AlgebraicGeometry.IsQuasiAffineHom f]
     (hext : BasicOpenIsPow X ((modulePullback f.toLRSHom.toShHom).obj M))
     (hM : IsAmple S M) :
     IsAmple X ((modulePullback f.toLRSHom.toShHom).obj M) := by
@@ -230,7 +230,7 @@ theorem isAmple_modulePullback_of_isQuasiAffineHom [IsQuasiAffineHom f]
   have hqa : (powNonvanishingOpen X ((modulePullback f.toLRSHom.toShHom).obj M) m
       (Stacks.NonvanishingPullback.pullbackPowSection f M m t)).toScheme.IsQuasiAffine := by
     rw [heq]
-    exact IsQuasiAffineHom.isQuasiAffine_preimage _ haff
+    exact AlgebraicGeometry.IsQuasiAffineHom.isQuasiAffine_preimage _ haff
   have hx : x ∈ powNonvanishingOpen X ((modulePullback f.toLRSHom.toShHom).obj M) m
       (Stacks.NonvanishingPullback.pullbackPowSection f M m t) := by
     rwa [heq]

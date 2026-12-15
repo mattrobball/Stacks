@@ -101,7 +101,7 @@ first argument is a cycle class. -/
 theorem isRelativeCycle_compFamily_of_isNoetherian_dvr {R : Type u} [CommRing R] [IsDomain R]
     [IsDiscreteValuationRing R] {U V : Scheme.{u}} (fU : U ⟶ V) [LocallyOfFiniteType fU]
     [QuasiCompact fU] (gV : V ⟶ Spec (.of R)) [LocallyOfFiniteType gV] [QuasiCompact gV]
-    [IsNoetherian V] (r e : ℕ) {γ : FamilyOfCycles fU r} {δ : FamilyOfCycles gV e}
+    [AlgebraicGeometry.IsNoetherian V] (r e : ℕ) {γ : FamilyOfCycles fU r} {δ : FamilyOfCycles gV e}
     (hγ : IsRelativeCycle fU r γ) (hδ : IsRelativeCycle gV e δ) :
     IsRelativeCycle (fU ≫ gV) (r + e) (compFamily fU gV r e γ δ) := by
   obtain ⟨V', q, hV'noeth, hqproper, hqcd, c, hc⟩ :=
@@ -168,11 +168,11 @@ theorem isRelativeCycle_compFamily_of_dvr_base {R : Type u} [CommRing R] [IsDoma
     IsRelativeCycle (f ≫ g) (r + e) (compFamily f g r e α β) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   refine isRelativeCycle_of_openCover (f ≫ g) (r + e) (compFamily f g r e α β)
-    (ι := (k : Y.affineCover.I₀) × (pullback f (Y.affineCover.f k)).affineCover.I₀)
-    (U := fun idx ↦ (pullback f (Y.affineCover.f idx.1)).affineCover.X idx.2)
-    (fU := fun idx ↦ ((pullback f (Y.affineCover.f idx.1)).affineCover.f idx.2 ≫
+    (ι := (k : Y.affineCover.I₀) × (Limits.pullback f (Y.affineCover.f k)).affineCover.I₀)
+    (U := fun idx ↦ (Limits.pullback f (Y.affineCover.f idx.1)).affineCover.X idx.2)
+    (fU := fun idx ↦ ((Limits.pullback f (Y.affineCover.f idx.1)).affineCover.f idx.2 ≫
       pullback.snd f (Y.affineCover.f idx.1)) ≫ Y.affineCover.f idx.1 ≫ g)
-    (j := fun idx ↦ (pullback f (Y.affineCover.f idx.1)).affineCover.f idx.2 ≫
+    (j := fun idx ↦ (Limits.pullback f (Y.affineCover.f idx.1)).affineCover.f idx.2 ≫
       pullback.fst f (Y.affineCover.f idx.1))
     (h := fun idx ↦ by
       simp only [Category.assoc]
@@ -182,16 +182,16 @@ theorem isRelativeCycle_compFamily_of_dvr_base {R : Type u} [CommRing R] [IsDoma
   · obtain ⟨k, y, hy⟩ := Y.affineCover.exists_eq (f x)
     obtain ⟨z, hz, -⟩ :=
       Scheme.Pullback.exists_preimage_pullback (f := f) (g := Y.affineCover.f k) x y hy.symm
-    obtain ⟨l, w, hw⟩ := (pullback f (Y.affineCover.f k)).affineCover.exists_eq z
+    obtain ⟨l, w, hw⟩ := (Limits.pullback f (Y.affineCover.f k)).affineCover.exists_eq z
     exact ⟨⟨k, l⟩, w, by rw [Scheme.Hom.comp_apply, hw, hz]⟩
   · obtain ⟨k, l⟩ := idx
-    have : IsNoetherian (Y.affineCover.X k) := ⟨⟩
-    have : IsLocallyNoetherian (pullback f (Y.affineCover.f k)) :=
+    have : AlgebraicGeometry.IsNoetherian (Y.affineCover.X k) := ⟨⟩
+    have : IsLocallyNoetherian (Limits.pullback f (Y.affineCover.f k)) :=
       isLocallyNoetherian_of_isOpenImmersion (pullback.fst f (Y.affineCover.f k))
-    have : IsNoetherian ((pullback f (Y.affineCover.f k)).affineCover.X l) := ⟨⟩
+    have : AlgebraicGeometry.IsNoetherian ((Limits.pullback f (Y.affineCover.f k)).affineCover.X l) := ⟨⟩
     rw [fiberCycleRestrict_compFamily f g
-      ((pullback f (Y.affineCover.f k)).affineCover.f l ≫ pullback.snd f (Y.affineCover.f k))
-      ((pullback f (Y.affineCover.f k)).affineCover.f l ≫ pullback.fst f (Y.affineCover.f k))
+      ((Limits.pullback f (Y.affineCover.f k)).affineCover.f l ≫ pullback.snd f (Y.affineCover.f k))
+      ((Limits.pullback f (Y.affineCover.f k)).affineCover.f l ≫ pullback.fst f (Y.affineCover.f k))
       (Y.affineCover.f k) (by simp only [Category.assoc, pullback.condition]) _ r e α β]
     exact isRelativeCycle_compFamily_of_isNoetherian_dvr _ _ r e
       (isRelativeCycle_restrictedFamily f _ _ (Y.affineCover.f k) _ r hα)
@@ -216,7 +216,7 @@ theorem isRelativeCycle_compFamily {X Y S : Scheme.{u}} (f : X ⟶ Y) [LocallyOf
   let : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian g
   intro hα hβ
   refine isRelativeCycle_compFamily_of_forall_dvr f g r e α β fun R _ _ _ c ↦ ?_
-  have : IsLocallyNoetherian (pullback g c) :=
+  have : IsLocallyNoetherian (Limits.pullback g c) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.snd g c)
   exact specializationCycle_eq_of_isRelativeCycle
     (pullback.snd f (pullback.fst g c) ≫ pullback.snd g c) (r + e)

@@ -57,11 +57,13 @@ is faithful, every equation between morphisms of `C` below is checked on underly
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits Opposite TopologicalSpace
 
 universe w u
 
 namespace TopCat.Sheaf
+open scoped _root_.TopCat _root_.TopCat.Sheaf
 
 variable {X : TopCat.{u}}
 
@@ -94,7 +96,7 @@ abbrev toLocalPresheaf (P : ValuedLocalPresheaf C X U) : LocalPresheaf X U where
 end ValuedLocalPresheaf
 
 /-- The restriction of a `C`-valued presheaf on `X` to the opens contained in `U`. -/
-abbrev _root_.TopCat.Presheaf.toValuedLocalPresheaf {C : Type w} [Category.{u} C]
+abbrev _root_.Stacks.TopCat.Presheaf.toValuedLocalPresheaf {C : Type w} [Category.{u} C]
     (P : X.Presheaf C) (U : Opens X) : ValuedLocalPresheaf C X U where
   obj V _ := P.obj (op V)
   map hWV := P.map (homOfLE hWV).op
@@ -538,7 +540,7 @@ theorem valuedGlueDataFunctor_full (hU : ⨆ i, U i = ⊤) : (valuedGlueDataFunc
 
 omit [F.ReflectsIsomorphisms] in
 /-- The naturality of the comparison morphisms `φ i`. -/
-theorem _root_.TopCat.Sheaf.ValuedGlueData.gluedMap_sectionsHom [F.Faithful]
+theorem _root_.Stacks.TopCat.Sheaf.ValuedGlueData.gluedMap_sectionsHom [F.Faithful]
     (D : ValuedGlueData F U) (i : ι) {V W : Opens X}
     (hV : V ≤ U i) (hWV : W ≤ V) :
     D.gluedMap hWV ≫ D.sectionsHom i (hWV.trans hV) = D.sectionsHom i hV ≫ (D.sheaf i).map hWV :=
@@ -551,7 +553,7 @@ theorem _root_.TopCat.Sheaf.ValuedGlueData.gluedMap_sectionsHom [F.Faithful]
 
 omit [F.ReflectsIsomorphisms] in
 /-- The comparison morphisms `φ i` and `φ j` differ by `φ i j`. -/
-theorem _root_.TopCat.Sheaf.ValuedGlueData.sectionsHom_trans [F.Faithful]
+theorem _root_.Stacks.TopCat.Sheaf.ValuedGlueData.sectionsHom_trans [F.Faithful]
     (D : ValuedGlueData F U) (i j : ι) {V : Opens X}
     (hi : V ≤ U i) (hj : V ≤ U j) :
     D.sectionsHom j hj = D.sectionsHom i hi ≫ (D.trans i j hi hj).hom :=
@@ -559,21 +561,21 @@ theorem _root_.TopCat.Sheaf.ValuedGlueData.sectionsHom_trans [F.Faithful]
     rw [Functor.map_comp_apply, D.map_sectionsHom_apply, D.map_sectionsHom_apply]
     exact (D.toGlueData.trans_sectionsEquiv i j hi hj _).symm
 
-theorem _root_.TopCat.Sheaf.ValuedGlueData.map_inv_sectionsHom [F.Faithful]
+theorem _root_.Stacks.TopCat.Sheaf.ValuedGlueData.map_inv_sectionsHom [F.Faithful]
     (D : ValuedGlueData F U) (i : ι) {V W : Opens X} (hV : V ≤ U i) (hWV : W ≤ V) :
     (D.sheaf i).map hWV ≫ inv (D.sectionsHom i (hWV.trans hV))
       = inv (D.sectionsHom i hV) ≫ D.gluedMap hWV := by
   rw [IsIso.comp_inv_eq, Category.assoc, D.gluedMap_sectionsHom i hV hWV,
     IsIso.inv_hom_id_assoc]
 
-theorem _root_.TopCat.Sheaf.ValuedGlueData.trans_inv_sectionsHom [F.Faithful]
+theorem _root_.Stacks.TopCat.Sheaf.ValuedGlueData.trans_inv_sectionsHom [F.Faithful]
     (D : ValuedGlueData F U) (i j : ι) {V : Opens X} (hi : V ≤ U i) (hj : V ≤ U j) :
     (D.trans i j hi hj).hom ≫ inv (D.sectionsHom j hj) = inv (D.sectionsHom i hi) := by
   rw [IsIso.comp_inv_eq, D.sectionsHom_trans i j hi hj, IsIso.inv_hom_id_assoc]
 
 /-- The glueing data of the sheaf glued from `D` is isomorphic to `D`, via the comparison
 isomorphisms of Stacks 00AL. -/
-noncomputable def _root_.TopCat.Sheaf.ValuedGlueData.gluedIso [F.Faithful]
+noncomputable def _root_.Stacks.TopCat.Sheaf.ValuedGlueData.gluedIso [F.Faithful]
     (D : ValuedGlueData F U) : (valuedGlueDataFunctor F U).obj D.glued ≅ D where
   hom :=
     { app := fun i _ hV => D.sectionsHom i hV
@@ -637,3 +639,4 @@ noncomputable def algebraicStructureSheafEquivGlueData (S : AlgebraicStructureTy
   valuedSheafEquivGlueData (F := S.F) hU
 
 end TopCat.Sheaf
+end Stacks

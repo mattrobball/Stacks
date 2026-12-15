@@ -67,6 +67,7 @@ projection equations it needs explicitly rather than calling `simp`.
 * [Stacks Project, Tag 08IX](https://stacks.math.columbia.edu/tag/08IX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -74,6 +75,7 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -164,10 +166,10 @@ private noncomputable def doubledOriginToBase {k : Type u} [Field k]
 quasi-separated, because its composite with the structure morphism to `Spec k` is not. -/
 @[sga "3 VIB 5.6.4" "special case"]
 private theorem doubledOriginToBase_not_quasiSeparated {k : Type u} [Field k]
-    (D : DoubledOriginData k) : ¬ QuasiSeparated (doubledOriginToBase D).val := by
+    (D : DoubledOriginData k) : ¬ AlgebraicGeometry.QuasiSeparated (doubledOriginToBase D).val := by
   classical
-  let c : infiniteAffineSpace k ⟶ Spec (.of k) :=
-    Spec.map (CommRingCat.ofHom (MvPolynomial.C : k →+* MvPolynomial ℕ k))
+  let c : infiniteAffineSpace k ⟶ AlgebraicGeometry.Spec (.of k) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.C : k →+* MvPolynomial ℕ k))
   have hcomp : (doubledOriginToBase D).val ≫ c = (structureMorphism D).val := by
     apply D.glueData.openCover.hom_ext
     intro i
@@ -197,8 +199,8 @@ private theorem doubledOriginToBase_not_quasiSeparated {k : Type u} [Field k]
 
 /-- The cover of a doubled-origin scheme by its two charts, indexed by `Fin 2`. -/
 private noncomputable abbrev doubledOriginChartCover {k : Type u} [Field k]
-    (D : DoubledOriginData k) : Scheme.OpenCover.{0} D.scheme :=
-  Scheme.Cover.copy D.glueData.openCover (Fin 2)
+    (D : DoubledOriginData k) : AlgebraicGeometry.Scheme.OpenCover.{0} D.scheme :=
+  AlgebraicGeometry.Scheme.Cover.copy D.glueData.openCover (Fin 2)
     (fun _ => infiniteAffineSpace k) (D.chart) D.indexEquiv
     (fun i => (D.chartIso i).symm) (fun _ => rfl)
 
@@ -224,7 +226,7 @@ private noncomputable abbrev doubledOriginProductCover {k : Type u} [Field k]
     (D : DoubledOriginData k)
     (F : { f : D.scheme ⟶ infiniteAffineSpace k //
       ∀ i : Fin 2, D.chart i ≫ f = 𝟙 (infiniteAffineSpace k) }) :=
-  Scheme.Pullback.openCoverOfLeftRight (doubledOriginChartCover D)
+  AlgebraicGeometry.Scheme.Pullback.openCoverOfLeftRight (doubledOriginChartCover D)
     (doubledOriginChartCover D) F.val F.val
 
 /-- The multiplication, read on the product of two charts: project to the first factor and include
@@ -253,7 +255,7 @@ private theorem doubledOriginProduct_fst_eq_snd {k : Type u} [Field k]
 /-- The label multiplication respects an identification of two pairs of sections: if a test
 morphism meets the sections `a, b` where another meets `c, d`, the two meet the same product
 section. -/
-private theorem doubledOriginLabelMul_compatible {T S G : Scheme.{u}}
+private theorem doubledOriginLabelMul_compatible {T S G : AlgebraicGeometry.Scheme.{u}}
     (s : Fin 2 → (S ⟶ G)) (f : G ⟶ S) (hs : ∀ i, s i ≫ f = 𝟙 S)
     (x y : T ⟶ S) (a b c d : Fin 2)
     (h₁ : x ≫ s a = y ≫ s c) (h₂ : x ≫ s b = y ≫ s d) :
@@ -281,7 +283,7 @@ private theorem doubledOriginProductChartMap_compatible {k : Type u} [Field k]
   have h₁ := congrArg (· ≫ pullback.fst F.val F.val) h
   have h₂ := congrArg (· ≫ pullback.snd F.val F.val) h
   simp only [Category.assoc, doubledOriginProductCover,
-    Scheme.Pullback.openCoverOfLeftRight_f, pullback.map, pullback.lift_fst,
+    AlgebraicGeometry.Scheme.Pullback.openCoverOfLeftRight_f, pullback.map, pullback.lift_fst,
     pullback.lift_snd] at h₁ h₂
   change _ ≫ pullback.fst (D.chart p.1 ≫ F.val) (D.chart p.2 ≫ F.val) ≫ D.chart p.1 =
     _ ≫ pullback.fst (D.chart q.1 ≫ F.val) (D.chart q.2 ≫ F.val) ≫ D.chart q.1 at h₁
@@ -318,7 +320,7 @@ private theorem doubledOriginMultiplicationMap_chart {k : Type u} [Field k]
     (p : (doubledOriginProductCover D F).I₀) :
     (doubledOriginProductCover D F).f p ≫ doubledOriginMultiplicationMap D F =
       doubledOriginProductChartMap D F p := by
-  apply Scheme.Cover.ι_glueMorphisms
+  apply AlgebraicGeometry.Scheme.Cover.ι_glueMorphisms
 
 /-- The multiplication is a morphism over the affine space. -/
 private theorem doubledOriginMultiplicationMap_base {k : Type u} [Field k]
@@ -329,7 +331,7 @@ private theorem doubledOriginMultiplicationMap_base {k : Type u} [Field k]
   apply (doubledOriginProductCover D F).hom_ext
   intro p
   rw [← Category.assoc, doubledOriginMultiplicationMap_chart]
-  simp only [doubledOriginProductCover, Scheme.Pullback.openCoverOfLeftRight_f,
+  simp only [doubledOriginProductCover, AlgebraicGeometry.Scheme.Pullback.openCoverOfLeftRight_f,
     pullback.map, pullback.lift_fst_assoc]
   change (pullback.fst (D.chart p.1 ≫ F.val) (D.chart p.2 ≫ F.val) ≫
     D.chart (doubledOriginLabelMul p.1 p.2)) ≫ F.val = _
@@ -370,7 +372,7 @@ private theorem doubledOriginSection_hom_ext {T Y : Over (infiniteAffineSpace k)
       t ≫ a = doubledOriginSection D F W i → t ≫ b = t ≫ c) : b = c := by
   apply Over.OverMorphism.ext
   let U := doubledOriginChartCover D
-  apply Scheme.Cover.hom_ext (U.pullback₁ a.left)
+  apply AlgebraicGeometry.Scheme.Cover.hom_ext (U.pullback₁ a.left)
   intro i
   let p := (U.pullback₁ a.left).f i
   let W := Over.mk (p ≫ T.hom)
@@ -419,12 +421,12 @@ private theorem doubledOriginMul_sections (T : Over (infiniteAffineSpace k)) (i 
     pullback.lift_snd _ _ _
   have hcover_fst : (doubledOriginProductCover D F).f (i, j) ≫ pullback.fst F.val F.val =
       pullback.fst (D.chart i ≫ F.val) (D.chart j ≫ F.val) ≫ D.chart i := by
-    simp only [doubledOriginProductCover, Scheme.Pullback.openCoverOfLeftRight_f,
+    simp only [doubledOriginProductCover, AlgebraicGeometry.Scheme.Pullback.openCoverOfLeftRight_f,
       pullback.map, doubledOriginChartCover_f]
     exact pullback.lift_fst _ _ _
   have hcover_snd : (doubledOriginProductCover D F).f (i, j) ≫ pullback.snd F.val F.val =
       pullback.snd (D.chart i ≫ F.val) (D.chart j ≫ F.val) ≫ D.chart j := by
-    simp only [doubledOriginProductCover, Scheme.Pullback.openCoverOfLeftRight_f,
+    simp only [doubledOriginProductCover, AlgebraicGeometry.Scheme.Pullback.openCoverOfLeftRight_f,
       pullback.map, doubledOriginChartCover_f]
     exact pullback.lift_snd _ _ _
   have hlift_fst : (lift (doubledOriginSection D F T i)
@@ -550,23 +552,23 @@ private theorem doubledOriginToBase_of_id {k : Type u} [Field k]
     (D : DoubledOriginData k)
     (F : { f : D.scheme ⟶ infiniteAffineSpace k //
       ∀ i : Fin 2, D.chart i ≫ f = 𝟙 (infiniteAffineSpace k) })
-    (P : MorphismProperty Scheme.{u})
-    {Q : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop} [HasRingHomProperty P Q]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    {Q : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop} [AlgebraicGeometry.HasRingHomProperty P Q]
     (hQ : ∀ (R : Type u) [CommRing R], Q (RingHom.id R)) : P F.val := by
-  have : ∀ i, IsAffine ((doubledOriginChartCover D).X i) :=
-    fun _ => inferInstanceAs (IsAffine (infiniteAffineSpace k))
-  apply (HasRingHomProperty.iff_of_source_openCover (P := P) (doubledOriginChartCover D)).2
+  have : ∀ i, AlgebraicGeometry.IsAffine ((doubledOriginChartCover D).X i) :=
+    fun _ => inferInstanceAs (AlgebraicGeometry.IsAffine (infiniteAffineSpace k))
+  apply (AlgebraicGeometry.HasRingHomProperty.iff_of_source_openCover (P := P) (doubledOriginChartCover D)).2
   intro i
   have hi : (doubledOriginChartCover D).f i ≫ F.val = 𝟙 (infiniteAffineSpace k) := F.property i
-  rw [hi, Scheme.Hom.id_appTop]
+  rw [hi, AlgebraicGeometry.Scheme.Hom.id_appTop]
   exact hQ _
 
 /-- The structure morphism to the affine space is flat: on the chart cover it is the identity. -/
 private theorem doubledOriginToBase_flat {k : Type u} [Field k]
     (D : DoubledOriginData k)
     (F : { f : D.scheme ⟶ infiniteAffineSpace k //
-      ∀ i : Fin 2, D.chart i ≫ f = 𝟙 (infiniteAffineSpace k) }) : Flat F.val :=
-  doubledOriginToBase_of_id D F @Flat fun _ => RingHom.Flat.id _
+      ∀ i : Fin 2, D.chart i ≫ f = 𝟙 (infiniteAffineSpace k) }) : AlgebraicGeometry.Flat F.val :=
+  doubledOriginToBase_of_id D F @AlgebraicGeometry.Flat fun _ => RingHom.Flat.id _
 
 /-- The structure morphism to the affine space is locally of finite type: on the chart cover it is
 the identity. -/
@@ -574,8 +576,8 @@ private theorem doubledOriginToBase_locallyOfFiniteType {k : Type u} [Field k]
     (D : DoubledOriginData k)
     (F : { f : D.scheme ⟶ infiniteAffineSpace k //
       ∀ i : Fin 2, D.chart i ≫ f = 𝟙 (infiniteAffineSpace k) }) :
-    LocallyOfFiniteType F.val :=
-  doubledOriginToBase_of_id D F @LocallyOfFiniteType fun _ =>
+    AlgebraicGeometry.LocallyOfFiniteType F.val :=
+  doubledOriginToBase_of_id D F @AlgebraicGeometry.LocallyOfFiniteType fun _ =>
     RingHom.finiteType_holdsForLocalizationAway.containsIdentities _
 
 /-- The structure morphism to the affine space is quasi-compact: the inverse image of an affine
@@ -584,8 +586,8 @@ private theorem doubledOriginToBase_quasiCompact {k : Type u} [Field k]
     (D : DoubledOriginData k)
     (F : { f : D.scheme ⟶ infiniteAffineSpace k //
       ∀ i : Fin 2, D.chart i ≫ f = 𝟙 (infiniteAffineSpace k) }) :
-    QuasiCompact F.val := by
-  rw [quasiCompact_iff_forall_isAffineOpen]
+    AlgebraicGeometry.QuasiCompact F.val := by
+  rw [AlgebraicGeometry.quasiCompact_iff_forall_isAffineOpen]
   intro U hU
   have hval (i : Fin 2) (y : infiniteAffineSpace k) : F.val (D.chart i y) = y :=
     congrArg (fun f : infiniteAffineSpace k ⟶ infiniteAffineSpace k => f y) (F.property i)
@@ -608,9 +610,9 @@ infinite-dimensional affine space need not be quasi-separated. -/
 @[stacks 08IX]
 public theorem exists_flat_finiteType_groupScheme_not_quasiSeparated
     (k : Type u) [Field k] :
-    ∃ G : Grp (Over (Spec (.of (MvPolynomial ℕ k)))),
-      Flat G.X.hom ∧ LocallyOfFiniteType G.X.hom ∧
-        QuasiCompact G.X.hom ∧ ¬ QuasiSeparated G.X.hom := by
+    ∃ G : Grp (Over (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))),
+      AlgebraicGeometry.Flat G.X.hom ∧ AlgebraicGeometry.LocallyOfFiniteType G.X.hom ∧
+        AlgebraicGeometry.QuasiCompact G.X.hom ∧ ¬ AlgebraicGeometry.QuasiSeparated G.X.hom := by
   let D := doubledOriginDatum k
   let F := doubledOriginToBase D
   let _inst := doubledOriginGrpObj D F
@@ -623,3 +625,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

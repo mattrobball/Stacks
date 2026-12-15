@@ -53,13 +53,15 @@ axioms for both to the site axioms for the big pro-étale site.
 * [Stacks Project, Tag 098P](https://stacks.math.columbia.edu/tag/098P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 098P "the inverse-image formula"
   CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
@@ -98,14 +100,14 @@ private instance smallProetaleToBigProetale_preservesEqualizers :
   inferInstance
 
 private def proetaleBigOverPrecoverage (B : BigProetaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     Precoverage (BigProetaleOver B S hS) where
   coverings X := {R | ∃ E : PreZeroHypercover X,
     R = E.presieve₀ ∧ BigProetaleOver.IsCovering B S hS ⟨X, E⟩}
 
 omit f in
 private theorem proetaleBigOver_mem_precoverage_iff
-    (B : BigProetaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : BigProetaleOver B S hS} {R : Presieve X} :
     R ∈ proetaleBigOverPrecoverage B S hS X ↔
       ∃ E : PreZeroHypercover X, R = E.presieve₀ ∧
@@ -113,7 +115,7 @@ private theorem proetaleBigOver_mem_precoverage_iff
 
 omit f in
 private theorem proetaleBigOver_precoverage_eq_comap
-    (B : BigProetaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     proetaleBigOverPrecoverage B S hS =
       B.precoverage.comap (Over.forget (⟨S, hS⟩ : B.Scheme)) := by
   ext U R
@@ -143,14 +145,14 @@ private theorem proetaleBigOver_precoverage_eq_comap
 
 omit f in
 private instance proetaleBigOver_precoverage_hasIsos
-    (B : BigProetaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (proetaleBigOverPrecoverage B S hS).HasIsos := by
   rw [proetaleBigOver_precoverage_eq_comap]
   infer_instance
 
 omit f in
 private instance proetaleBigOver_precoverage_stableUnderBaseChange
-    (B : BigProetaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (proetaleBigOverPrecoverage B S hS).IsStableUnderBaseChange := by
   let : PreservesLimitsOfShape WalkingCospan
       (Over.forget (⟨S, hS⟩ : B.Scheme)) := inferInstance
@@ -159,14 +161,14 @@ private instance proetaleBigOver_precoverage_stableUnderBaseChange
 
 omit f in
 private instance proetaleBigOver_precoverage_stableUnderComposition
-    (B : BigProetaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (proetaleBigOverPrecoverage B S hS).IsStableUnderComposition := by
   rw [proetaleBigOver_precoverage_eq_comap]
   infer_instance
 
 omit f in
 private instance proetaleBigOver_precoverage_hasPullbacks
-    (B : BigProetaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (proetaleBigOverPrecoverage B S hS).HasPullbacks := by
   let : CreatesLimitsOfShape WalkingCospan
       (Over.forget (⟨S, hS⟩ : B.Scheme)) := inferInstance
@@ -193,24 +195,24 @@ private theorem smallProetale_presieve_map_injective
   exact le_antisymm (key h) (key h.symm)
 
 omit B T f in
-private theorem weaklyEtale_left_of_isCovering (B : BigProetaleSite.{u}) {U : Scheme.{u}}
+private theorem weaklyEtale_left_of_isCovering (B : BigProetaleSite.{u}) {U : AlgebraicGeometry.Scheme.{u}}
     {hU : B.Contains U} {Y : BigProetaleOver B U hU} {E : PreZeroHypercover Y}
     (hE : BigProetaleOver.IsCovering B U hU ⟨Y, E⟩) (i : E.I₀) :
-    WeaklyEtale (B.inclusion.map (E.f i).left) := by
+    AlgebraicGeometry.WeaklyEtale (B.inclusion.map (E.f i).left) := by
   have hweak := AlgebraicGeometry.Scheme.proetalePrecoverage_le_precoverage_weaklyEtale
     ((BigProetaleOver.toScheme B U hU).obj Y)
     ((B.isProetaleCovering_iff _).mp ((B.covering_iff _).mp hE).1)
-  have hi : WeaklyEtale ((BigProetaleOver.toScheme B U hU).map (E.f i)) :=
+  have hi : AlgebraicGeometry.WeaklyEtale ((BigProetaleOver.toScheme B U hU).map (E.f i)) :=
     (MorphismProperty.ofArrows_mem_precoverage.mp hweak) i
   simpa [BigProetaleOver.toScheme] using hi
 
 omit f in
 private def SmallProetale.liftPreZeroHypercover {X : SmallProetale B T.obj T.property}
-    (E : PreZeroHypercover X.obj.left) (hE : ∀ i, WeaklyEtale (B.inclusion.map (E.f i))) :
+    (E : PreZeroHypercover X.obj.left) (hE : ∀ i, AlgebraicGeometry.WeaklyEtale (B.inclusion.map (E.f i))) :
     PreZeroHypercover X :=
   ⟨E.I₀, fun i => ⟨Over.mk (E.f i ≫ X.obj.hom), by
-    change WeaklyEtale (B.inclusion.map (E.f i ≫ X.obj.hom))
-    have : WeaklyEtale (B.inclusion.map X.obj.hom) := X.property
+    change AlgebraicGeometry.WeaklyEtale (B.inclusion.map (E.f i ≫ X.obj.hom))
+    have : AlgebraicGeometry.WeaklyEtale (B.inclusion.map X.obj.hom) := X.property
     rw [Functor.map_comp]
     infer_instance⟩,
    fun i => ObjectProperty.homMk (Over.homMk (E.f i) rfl)⟩
@@ -218,7 +220,7 @@ private def SmallProetale.liftPreZeroHypercover {X : SmallProetale B T.obj T.pro
 omit f in
 private theorem SmallProetale.isCovering_liftPreZeroHypercover
     {X : SmallProetale B T.obj T.property} {E : PreZeroHypercover X.obj.left}
-    (hw : ∀ i, WeaklyEtale (B.inclusion.map (E.f i))) (hE : B.covering ⟨_, E⟩) :
+    (hw : ∀ i, AlgebraicGeometry.WeaklyEtale (B.inclusion.map (E.f i))) (hE : B.covering ⟨_, E⟩) :
     SmallProetale.IsCovering B T.obj T.property ⟨X, liftPreZeroHypercover B T E hw⟩ :=
   hE
 
@@ -330,7 +332,7 @@ public theorem SmallProetale.mem_precoverage_of_map_mem
 
 omit f in
 private theorem proetaleBigOver_topology_eq
-    (B : BigProetaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     BigProetaleOver.topology B S hS =
       (proetaleBigOverPrecoverage B S hS).toGrothendieck := by
   change B.precoverage.toGrothendieck.over (⟨S, hS⟩ : B.Scheme) =
@@ -443,12 +445,12 @@ public noncomputable def smallProetaleToBigProetaleMorphism :
   { pushforward := (smallProetaleToBigProetaleFunctor B T S f).sheafPushforwardCocontinuous
       (Type (u + 1)) (SmallProetale.topology B T.obj T.property)
       (BigProetaleOver.topology B S.obj S.property)
-    inverseImage := (smallProetaleToBigProetaleFunctor B T S f).sheafPullbackCocontinuous
+    inverseImage := (CategoryTheory.Functor.sheafPullbackCocontinuous (smallProetaleToBigProetaleFunctor B T S f)
       (Type (u + 1)) (SmallProetale.topology B T.obj T.property)
-      (BigProetaleOver.topology B S.obj S.property)
-    adj := (smallProetaleToBigProetaleFunctor B T S f).sheafAdjunctionPullbackCocontinuous
+      (BigProetaleOver.topology B S.obj S.property))
+    adj := (CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous (smallProetaleToBigProetaleFunctor B T S f)
       (Type (u + 1)) (SmallProetale.topology B T.obj T.property)
-      (BigProetaleOver.topology B S.obj S.property)
+      (BigProetaleOver.topology B S.obj S.property))
     preservesFiniteLimits := by infer_instance }
 
 /-- The left adjoint `i_{f,!}` of inverse image. -/
@@ -464,17 +466,17 @@ public noncomputable abbrev smallProetaleToBigProetaleLowerShriek :
 public noncomputable def smallProetaleToBigProetaleLowerShriekAdjunction :
     smallProetaleToBigProetaleLowerShriek B T S f ⊣
       (smallProetaleToBigProetaleMorphism B T S f).inverseImage :=
-  (((smallProetaleToBigProetaleFunctor B T S f).sheafAdjunctionLowerShriek
+  (((CategoryTheory.Functor.sheafAdjunctionLowerShriek (smallProetaleToBigProetaleFunctor B T S f)
       (Type (u + 1)) (SmallProetale.topology B T.obj T.property)
-      (BigProetaleOver.topology B S.obj S.property)).ofNatIsoLeft
+      (BigProetaleOver.topology B S.obj S.property))).ofNatIsoLeft
         (Functor.sheafPullbackConstruction.sheafPullbackIso
           (smallProetaleToBigProetaleFunctor B T S f) (Type (u + 1))
           (SmallProetale.topology B T.obj T.property)
           (BigProetaleOver.topology B S.obj S.property)).symm).ofNatIsoRight
-    ((smallProetaleToBigProetaleFunctor B T S
-          f).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
+    ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (smallProetaleToBigProetaleFunctor B T S
+          f)
       (Type (u + 1)) (SmallProetale.topology B T.obj T.property)
-      (BigProetaleOver.topology B S.obj S.property)).symm
+      (BigProetaleOver.topology B S.obj S.property))).symm
 
 /-- The lower shriek preserves fibre products. -/
 @[stacks 098P "lower shriek preserves fibre products"]
@@ -484,7 +486,7 @@ public instance smallProetaleToBigProetaleLowerShriek_preservesPullbacks :
   let : PreservesLimitsOfShape WalkingCospan
       (smallProetaleToBigProetaleFunctor B T S f) :=
     smallProetaleToBigProetale_preservesPullbacks B T S f
-  exact Functor.preservesLimitsOfShape_sheafPullback
+  exact CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback
     (smallProetaleToBigProetaleFunctor B T S f)
     (SmallProetale.topology B T.obj T.property)
     (BigProetaleOver.topology B S.obj S.property) (I := WalkingCospan)
@@ -497,7 +499,7 @@ public instance smallProetaleToBigProetaleLowerShriek_preservesEqualizers :
   let : PreservesLimitsOfShape WalkingParallelPair
       (smallProetaleToBigProetaleFunctor B T S f) :=
     smallProetaleToBigProetale_preservesEqualizers B T S f
-  exact Functor.preservesLimitsOfShape_sheafPullback
+  exact CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback
     (smallProetaleToBigProetaleFunctor B T S f)
     (SmallProetale.topology B T.obj T.property)
     (BigProetaleOver.topology B S.obj S.property) (I := WalkingParallelPair)
@@ -505,3 +507,4 @@ public instance smallProetaleToBigProetaleLowerShriek_preservesEqualizers :
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

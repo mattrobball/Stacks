@@ -43,7 +43,7 @@ namespace CategoryTheory.ProjectiveResolution
 
 /-- **The cochain complex of a projective resolution is K-projective**: it is a bounded above
 complex of projective objects. -/
-instance isKProjective_cochainComplex {C : Type*} [Category* C] [Abelian C] {X : C}
+instance _root_.Stacks.CategoryTheory.ProjectiveResolution.isKProjective_cochainComplex {C : Type*} [Category* C] [Abelian C] {X : C}
     (R : ProjectiveResolution X) : R.cochainComplex.IsKProjective :=
   CochainComplex.isKProjective_of_projective _ 0
 

@@ -98,7 +98,7 @@ theorem IsSumOfPositiveShifts.shift_nonneg {P Q : D} (h : IsSumOfPositiveShifts 
   | zero hQ =>
     exact .zero ((shiftFunctor D n).map_isZero hQ)
   | biprod _ _ ih₁ ih₂ =>
-    exact .of_iso (Functor.biprodIsoOfAdditive (shiftFunctor D n) _ _).symm (.biprod ih₁ ih₂)
+    exact .of_iso (CategoryTheory.Functor.biprodIsoOfAdditive (shiftFunctor D n) _ _).symm (.biprod ih₁ ih₂)
   | of_iso e _ ih => exact .of_iso ((shiftFunctor D n).mapIso e) ih
 
 omit [HasZeroObject D] in
@@ -150,7 +150,7 @@ So the shape of the first sentence of [Stacks, Tag 09IN] is an invariant of the 
 proves [Stacks, Tag 09IM], which is exactly what the remark asserts about it. -/
 theorem IsSumOfPositiveShifts.biprod_shift_self {P J : D} (h : IsSumOfPositiveShifts P J) :
     IsSumOfPositiveShifts P (J ⊞ (P ⊞ J)⟦(1 : ℤ)⟧) :=
-  .biprod h (.of_iso (Functor.biprodIsoOfAdditive (shiftFunctor D (1 : ℤ)) P J).symm
+  .biprod h (.of_iso (CategoryTheory.Functor.biprodIsoOfAdditive (shiftFunctor D (1 : ℤ)) P J).symm
     (.biprod (.shift 1 le_rfl) (h.shift_nonneg 1 (by norm_num))))
 
 end Predicate

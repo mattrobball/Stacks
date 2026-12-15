@@ -38,7 +38,7 @@ This is the Mayer--Vietoris induction step of [Stacks, Tag 08EJ].
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open CategoryTheory.Pretriangulated
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 
 universe u
 
@@ -72,9 +72,9 @@ public theorem biprodTriangleShiftedHomδ_smul [∀ m : ℤ, (shiftFunctor C m).
     [∀ m : ℤ, (shiftFunctor C m).Linear A]
     {P Q Z W : C} [HasBinaryBiproduct P Q] (p : Z ⟶ P) (q : Z ⟶ Q) (r : P ⟶ W) (s : Q ⟶ W)
     (d : W ⟶ Z⟦(1 : ℤ)⟧) (F : C) (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁) (c : A) (y : Z ⟶ F⟦n₀⟧) :
-    biprodTriangleShiftedHomδ p q r s d F n₀ n₁ h (c • y) =
-      c • biprodTriangleShiftedHomδ p q r s d F n₀ n₁ h y := by
-  rw [biprodTriangleShiftedHomδ_apply, biprodTriangleShiftedHomδ_apply, Functor.map_smul,
+    CategoryTheory.Pretriangulated.biprodTriangleShiftedHomδ p q r s d F n₀ n₁ h (c • y) =
+      c • CategoryTheory.Pretriangulated.biprodTriangleShiftedHomδ p q r s d F n₀ n₁ h y := by
+  rw [CategoryTheory.Pretriangulated.biprodTriangleShiftedHomδ_apply, CategoryTheory.Pretriangulated.biprodTriangleShiftedHomδ_apply, Functor.map_smul,
     Linear.smul_comp, Linear.comp_smul]
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -155,7 +155,7 @@ public theorem exists_pow_smul_eq_zero_of_cover (U V : Opens X) (hUV : U ⊔ V =
     (derivedExtensionRestrictionFactorsh O V).inv
     (derivedExtensionRestrictionFactorsh O (U ⊓ V)).inv).elim fun iU h =>
       h.elim fun iV h => h.elim fun δ h => ?_
-  have hex := exact_biprodTriangleShiftedHomδ_shiftedHomRestriction
+  have hex := CategoryTheory.Pretriangulated.exact_biprodTriangleShiftedHomδ_shiftedHomRestriction
     (iU.app E) (iV.app E) (mvCounitApp O U E) (mvCounitApp O V E) (δ.app E) (h.2.2 E) F
     (n - 1) n hn
   refine ((hex (a ^ (max kU kV) • α)).1 (Prod.ext h1 h2)).elim fun y hy =>

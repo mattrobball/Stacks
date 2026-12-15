@@ -33,16 +33,16 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
 
 /-- **Duality does not see an injective change of the group of values**, as long as every map
 out of the dual `Ext` groups factors through it. -/
-theorem isDualityPerfect_comp_iff_of_injective {O D : C} {N : ℕ} (t : Ext.{w} O D N →+ A)
+theorem _root_.Stacks.CategoryTheory.Abelian.Ext.isDualityPerfect_comp_iff_of_injective {O D : C} {N : ℕ} (t : Ext.{w} O D N →+ A)
     (ι : A →+ A') (hι : Function.Injective ι) (F : C)
     (hfac : ∀ (j : ℕ) (φ : Ext.{w} F D j →+ A'), ∃ ψ : Ext.{w} F D j →+ A, ι.comp ψ = φ) :
-    IsDualityPerfect O D N (ι.comp t) F ↔ IsDualityPerfect O D N t F := by
+    Stacks.CategoryTheory.Abelian.Ext.IsDualityPerfect O D N (ι.comp t) F ↔ Stacks.CategoryTheory.Abelian.Ext.IsDualityPerfect O D N t F := by
   refine forall_congr' fun i => forall_congr' fun j => forall_congr' fun h => ?_
   let post : (Ext.{w} F D j →+ A) → (Ext.{w} F D j →+ A') := fun φ => ι.comp φ
   have hpost : Function.Bijective post :=
     ⟨fun φ ψ hφψ => AddMonoidHom.ext fun y => hι (DFunLike.congr_fun hφψ y),
       fun φ => hfac j φ⟩
-  have hcomp : ⇑(dualityPairing O D N (ι.comp t) F h) = post ∘ dualityPairing O D N t F h := by
+  have hcomp : ⇑(Stacks.CategoryTheory.Abelian.Ext.dualityPairing O D N (ι.comp t) F h) = post ∘ Stacks.CategoryTheory.Abelian.Ext.dualityPairing O D N t F h := by
     funext x
     ext y
     rfl

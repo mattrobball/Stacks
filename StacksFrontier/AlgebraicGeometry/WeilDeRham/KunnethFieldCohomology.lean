@@ -55,7 +55,7 @@ term of the total tensor complex.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open CochainComplex.DerivedTensor
+open _root_.Stacks.CochainComplex.DerivedTensor
 open scoped TensorProduct DirectSum
 
 universe u

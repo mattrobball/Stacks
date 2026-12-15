@@ -47,6 +47,7 @@ along the resulting equalities of objects.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace DifferentialGradedModule
@@ -399,3 +400,4 @@ theorem exists_admissibleMono_sequence (n : ℕ)
                 exact (Category.assoc _ _ _).symm
 
 end DifferentialGradedModule
+end Stacks

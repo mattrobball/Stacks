@@ -32,11 +32,13 @@ presentation of the chart map. This is the rig-smooth counterpart of
 * [Stacks Project, Tag 0GCV](https://stacks.math.columbia.edu/tag/0GCV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- **A rig-étale arrow is rig-smooth.** A rig-étale homomorphism of Noetherian adic topological
 rings in the sense of Stacks 0GCV is rig-smooth in the sense of Stacks 0GCJ: over the ideal of
@@ -102,3 +104,4 @@ theorem isRigSmoothArrow_of_comp_ringEquiv {A₀ C₀ : Type u}
 end RingHom
 
 end
+end Stacks

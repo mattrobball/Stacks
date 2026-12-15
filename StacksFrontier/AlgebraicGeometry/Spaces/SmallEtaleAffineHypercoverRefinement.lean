@@ -88,13 +88,15 @@ hypotheses.
 * [Stacks Project, Tag 0GMR](https://stacks.math.columbia.edu/tag/0GMR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Stacks 0218
 
@@ -107,7 +109,7 @@ add_to_stacks 0218 exists_finite_affine_etale_refinement
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- The set of objects of the small étale site of `F` whose underlying scheme is affine.
@@ -115,14 +117,14 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 This is the set `B ⊆ Ob(X_étale)` of affine objects which the proofs of Stacks 07U7 and of
 Stacks 0GMS case (2) take as their covering set of objects. -/
 def SmallEtale.affineObjects : Set (SmallEtale B S hS F) :=
-  {W | IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)}
+  {W | AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)}
 
 /-- An object of the small étale site of `F` lies in `SmallEtale.affineObjects` if and only if its
 underlying scheme is affine. -/
 @[simp]
 theorem SmallEtale.mem_affineObjects_iff {W : SmallEtale B S hS F} :
     W ∈ SmallEtale.affineObjects B S hS F ↔
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) :=
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) :=
   Iff.rfl
 
 /-- **A covering of an affine étale chart is refined by a finite covering by affine étale
@@ -174,3 +176,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

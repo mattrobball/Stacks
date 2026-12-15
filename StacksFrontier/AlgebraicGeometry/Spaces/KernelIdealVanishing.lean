@@ -54,15 +54,17 @@ No hypothesis on `f` is needed: neither representability nor quasi-compactness.
 * [Stacks Project, Tag 02VW](https://stacks.math.columbia.edu/tag/02VW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Covering a scheme over an algebraic space -/
 
@@ -73,11 +75,11 @@ theorem exists_isPullback_etale_surjective_atlas (Z : AlgebraicSpaces B S hS)
     {a : BigFppfOver B S hS} (y : yoneda.obj a ⟶ Z.obj) :
     ∃ (T P : BigFppfOver B S hS) (t : yoneda.obj T ⟶ Z.obj) (p : P ⟶ a) (r : P ⟶ T),
       (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf t ∧
         IsPullback (yoneda.map r) (yoneda.map p) t y ∧
-        Etale ((BigFppfOver.toScheme B S hS).map p) ∧
-        Surjective ((BigFppfOver.toScheme B S hS).map p) := by
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) ∧
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p) := by
   obtain ⟨T, t, htSurj, htEtale⟩ := Z.property.exists_atlas
   exact ⟨T, htEtale.rep.pullback y, t, htEtale.rep.snd y, htEtale.rep.fst' y, htEtale,
     htEtale.rep.isPullback' y,
@@ -91,9 +93,9 @@ second factor as soon as pullback along the first factor is injective. This is t
 inclusion to `AlgebraicGeometry.Space.ker_le_ker_comp`, under that hypothesis. -/
 theorem ker_comp_le_ker_of_injective {T₁ T₂ T₃ : BigFppfOver B S hS} (m : T₁ ⟶ T₂)
     (n : T₂ ⟶ T₃)
-    (hm : Function.Injective (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op).hom) :
-    RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (m ≫ n)).op).hom ≤
-      RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map n).op).hom := by
+    (hm : Function.Injective (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op).hom) :
+    RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (m ≫ n)).op).hom ≤
+      RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map n).op).hom := by
   intro b hb
   rw [RingHom.mem_ker, Functor.map_comp, op_comp, Functor.map_comp, CommRingCat.hom_comp,
     RingHom.coe_comp, Function.comp_apply] at hb
@@ -109,7 +111,7 @@ is, it is étale over `T` because `U ⟶ Y` is étale, and `T` is étale over `X
 theorem exists_etaleChart_isPullback_of_presheafEtale (f : X ⟶ Y)
     (U : SmallEtale B S hS Y.obj) {T : BigFppfOver B S hS} (t : yoneda.obj T ⟶ X.obj)
     (ht : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf t) :
     ∃ (W : SmallEtale B S hS X.obj)
       (c : (SmallEtale.toOver B S hS X.obj).obj W ⟶ T)
@@ -119,7 +121,7 @@ theorem exists_etaleChart_isPullback_of_presheafEtale (f : X ⟶ Y)
   have hpb : IsPullback (yoneda.map (U.property.rep.fst' (t ≫ f.hom)))
       (yoneda.map (U.property.rep.snd (t ≫ f.hom))) U.obj.hom (t ≫ f.hom) :=
     U.property.rep.isPullback' (t ≫ f.hom)
-  have hcEtale : Etale ((BigFppfOver.toScheme B S hS).map (U.property.rep.snd (t ≫ f.hom))) :=
+  have hcEtale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (U.property.rep.snd (t ≫ f.hom))) :=
     U.property.property (t ≫
         f.hom) (U.property.rep.fst (t ≫ f.hom)) (U.property.rep.snd (t ≫ f.hom))
       (U.property.rep.isPullback (t ≫ f.hom))
@@ -143,7 +145,7 @@ theorem kernelIdealSheaf_le_ker_of_chart (f : X ⟶ Y) (U : SmallEtale B S hS Y.
     (g : (SmallEtale.toOver B S hS X.obj).obj W ⟶ (SmallEtale.toOver B S hS Y.obj).obj U)
     (hg : W.obj.hom ≫ f.hom = yoneda.map g ≫ U.obj.hom) :
     (kernelIdealSheaf B S hS f).obj (op U) ≤
-      RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom := by
+      RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom := by
   have e : chartBaseChangeMap B S hS f U (indexOfChartDiagram B S hS f ⟨W, U, g, hg⟩) = g :=
     chartBaseChangeMap_indexOfChartDiagram B S hS f ⟨W, U, g, hg⟩
   intro s hs
@@ -165,7 +167,7 @@ theorem kernelIdealSheaf_le_ker_of_lift (f : X ⟶ Y) (U : SmallEtale B S hS Y.o
     {a : BigFppfOver B S hS} (k : a ⟶ U.obj.left) (y : yoneda.obj a ⟶ X.obj)
     (hy : yoneda.map k ≫ U.obj.hom = y ≫ f.hom) :
     (kernelIdealSheaf B S hS f).obj (op U) ≤
-      RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom := by
+      RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom := by
   obtain ⟨T, P, t, p, r, htEtale, hpbP, hpEtale, hpSurj⟩ :=
     exists_isPullback_etale_surjective_atlas B S hS X y
   obtain ⟨W, c, g, hcomm, hsqW⟩ :=
@@ -183,8 +185,8 @@ theorem kernelIdealSheaf_le_ker_of_lift (f : X ⟶ Y) (U : SmallEtale B S hS Y.o
         rw [Functor.map_comp, Functor.map_preimage]
         exact hsqW.lift_fst _ _ _)⟩
   have hinj : Function.Injective
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map p).op).hom := by
-    rw [Scheme.Γ_map_op]
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map p).op).hom := by
+    rw [AlgebraicGeometry.Scheme.Γ_map_op]
     exact Scheme.Hom.appTop_injective_of_flat_of_surjective _
   refine le_trans (kernelIdealSheaf_le_ker_of_chart B S hS f U W g hcomm) ?_
   refine le_trans (ker_le_ker_comp B S hS w g) ?_
@@ -194,3 +196,4 @@ theorem kernelIdealSheaf_le_ker_of_lift (f : X ⟶ Y) (U : SmallEtale B S hS Y.o
 end AlgebraicGeometry.Space
 
 end
+end Stacks

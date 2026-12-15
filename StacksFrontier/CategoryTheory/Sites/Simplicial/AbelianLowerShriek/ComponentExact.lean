@@ -45,7 +45,7 @@ universe u
 
 namespace Stacks.Sites.AbelianLowerShriek
 
-variable (S : SimplicialSiteSituation.{u}) (n : SimplexCategory)
+variable (S : CategoryTheory.SimplicialSiteSituation.{u}) (n : SimplexCategory)
 
 /-- **The lower shriek of abelian sheaves from a simplicial component preserves
 monomorphisms.** Here the lower shriek is the one built from left Kan extension and

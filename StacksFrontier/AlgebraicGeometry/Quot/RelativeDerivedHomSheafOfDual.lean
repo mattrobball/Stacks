@@ -43,6 +43,7 @@ Nothing here is registered.
 * [Stacks Project, Tag 0DL9](https://stacks.math.columbia.edu/tag/0DL9)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -52,7 +53,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -76,8 +77,9 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
   AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An algebraic space affine and of finite presentation over `Y` is an fppf sheaf over `Y`**:
 its total presheaf is the universe lift of the algebraic space, which is an fppf sheaf. -/
@@ -112,7 +114,7 @@ def RelativeDerivedHomZariskiDescent : Prop :=
     (∀ (V : Over Y) (i : ℤ), i < 0 →
       Subsingleton (((smallEtaleDerivedPullbackData B S hS).pull (overProjection f V)).obj K ⟶
         (((smallEtaleDerivedPullbackData B S hS).pull (overProjection f V)).obj E)⟦i⟧)) →
-    (∀ V : SchemesOver Y, IsAffine ((BigFppfOver.toScheme B S hS).obj V.left) →
+    (∀ V : SchemesOver Y, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.left) →
       IsFppfSheafOver ((CostructuredArrow.map (S := schemeSpaceFunctor B S hS) V.hom).op ⋙
         relativeDerivedHom f K E)) →
     IsFppfSheafOver (relativeDerivedHom f K E)
@@ -133,7 +135,7 @@ theorem relativeDerivedHom_isAffineFinitePresentation_over_affine
     (hK : (smallEtaleRingedSite B S hS X.obj X.property).IsPseudoCoherent K)
     (hE : IsPerfectRelativeToCanonical B S hS f hflat hfp.1 E)
     (hfib : ∀ T₀ : SchemesOver Y, Stack.IsFieldObject B S hS T₀.left → HasNoNegativeExtAt f K E T₀)
-    (V : SchemesOver Y) (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V.left)) :
+    (V : SchemesOver Y) (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.left)) :
     IsAffineFinitePresentationAlgebraicSpaceOver ((schemeSpaceFunctor B S hS).obj V.left)
       ((CostructuredArrow.map (S := schemeSpaceFunctor B S hS) V.hom).op ⋙
         relativeDerivedHom f K E) := by
@@ -218,3 +220,4 @@ end Dual
 end AlgebraicGeometry.Space
 
 end
+end Stacks

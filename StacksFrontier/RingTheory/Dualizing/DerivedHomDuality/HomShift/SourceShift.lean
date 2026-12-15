@@ -32,9 +32,10 @@ the *target*, `Dualizing.dualizingDerivedHomShift`, and does not follow formally
 * [Stacks Project, Tag 0A63](https://stacks.math.columbia.edu/tag/0A63)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CochainComplex _root_.CochainComplex.HomComplex
 
 namespace StacksDraft.DerivedHom.HomShift
 
@@ -50,15 +51,15 @@ variable (A : Type u) [CommRing A]
 This is `CochainComplex.HomComplex.homComplexShiftIso`, [Stacks, Tag 0FNN], at `a = 0` and
 `b = n`, with the target shift by zero removed. -/
 def homComplexSourceShiftIso (L J : Model.Complex (ULift.{v} A)) (n : ℤ) :
-    HomComplexR (ULift.{v} A) (L⟦n⟧) J ≅
-      (HomComplexR (ULift.{v} A) L J)⟦-n⟧ :=
+    CochainComplex.HomComplexR (ULift.{v} A) (L⟦n⟧) J ≅
+      (CochainComplex.HomComplexR (ULift.{v} A) L J)⟦-n⟧ :=
   ((CategoryTheory.shiftFunctorZero (Model.Complex (ULift.{v} A)) ℤ).app
-        (HomComplexR (ULift.{v} A) (L⟦n⟧) J)).symm ≪≫
+        (CochainComplex.HomComplexR (ULift.{v} A) (L⟦n⟧) J)).symm ≪≫
     homComplexTargetShiftIso (ULift.{v} A) (L⟦n⟧) J 0 ≪≫
-    (homComplexShiftIso (ULift.{v} A) L J 0 n).val.symm ≪≫
+    (CochainComplex.HomComplex.homComplexShiftIso (ULift.{v} A) L J 0 n).val.symm ≪≫
     eqToIso (congrArg
       (fun k : ℤ => (CategoryTheory.shiftFunctor (Model.Complex (ULift.{v} A)) k).obj
-        (HomComplexR (ULift.{v} A) L J))
+        (CochainComplex.HomComplexR (ULift.{v} A) L J))
       (zero_sub n))
 
 end StacksDraft.DerivedHom.HomShift
@@ -97,7 +98,7 @@ def dualizingDerivedHomSourceShiftOfModel
     derivedHomModelIso.{u, v} A (L⟦n⟧) J ≪≫
     (scalarLocalization.{u, v} A).mapIso (homComplexSourceShiftIso.{u, v} A L J n) ≪≫
     ((scalarLocalization.{u, v} A).commShiftIso (-n)).app
-      (HomComplexR (ULift.{v} A) L J) ≪≫
+      (CochainComplex.HomComplexR (ULift.{v} A) L J) ≪≫
     (CategoryTheory.shiftFunctor (DerivedCategory (ModuleCat.{max u v} A)) (-n)).mapIso
       ((derivedHomModelIso.{u, v} A L J).symm ≪≫
         ((derivedHomAdjunctionOverRing.{u, v, max u v + 1} A).hom.mapIso
@@ -125,3 +126,4 @@ def dualizingDerivedHomSourceShift (Ω : DerivedCategory (ModuleCat.{max u v} A)
 end Dualizing
 
 end
+end Stacks

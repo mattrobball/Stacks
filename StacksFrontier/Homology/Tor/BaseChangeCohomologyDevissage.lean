@@ -8,6 +8,7 @@ public import StacksFrontier.Homology.Tor.DerivedExtensionLocalizationComp
 public import StacksFrontier.Homology.Tor.DerivedExtensionScalarsTotalComp
 public import StacksFrontier.Homology.Tor.FlatDerivedExtensionScalars
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -61,12 +62,13 @@ generator.
 * [The Stacks Project, Tag 0DJ8](https://stacks.math.columbia.edu/tag/0DJ8)
 -/
 
-open CategoryTheory CategoryTheory.Limits Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Functor
 open CochainComplex.DerivedExtensionScalars
 
 universe u w
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 /-! ### Restriction of scalars preserves direct sums on derived categories -/
 
@@ -177,10 +179,11 @@ def flatCompDerivedHomologyIso (f : R →+* A) (g : A →+* A₂) (hg : g.Flat) 
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _
       (Functor.isoWhiskerRight (flatDerivedExtensionScalarsIso.{u, w} g hg) _ ≪≫
-        (ModuleCat.extendScalars.{u, u, u} g).mapDerivedCategoryHomologyIso n)
+        (CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.extendScalars.{u, u, u} g) n))
 
 end FlatComposite
 
 end RingTheory.TorIndependence
 
 end
+end Stacks

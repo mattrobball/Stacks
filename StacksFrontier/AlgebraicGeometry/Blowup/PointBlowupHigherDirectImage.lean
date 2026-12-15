@@ -42,23 +42,25 @@ higher direct images are stated.
 * [Stacks Project, Tag 0CDC](https://stacks.math.columbia.edu/tag/0CDC)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.Basis
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 /-- The structure sheaf of a scheme is quasi-coherent. -/
-private instance isQuasicoherent_unit_ringCatSheaf (X : Scheme.{u}) :
+private instance isQuasicoherent_unit_ringCatSheaf (X : AlgebraicGeometry.Scheme.{u}) :
     (SheafOfModules.unit X.ringCatSheaf).IsQuasicoherent :=
   Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit _
 
@@ -68,58 +70,58 @@ open Stacks.AlgebraicGeometry.TopDegreeBaseChange Stacks.Cohomology.AffineBase
 when `H^q` of the blowup of `𝒪_{X, w}` in its maximal ideal vanishes** (`q > 0`). Away from `w`
 the morphism `g` is an isomorphism; at `w` flat base change along `Spec 𝒪_{X, w} ⟶ X`
 ([Stacks, Tag 02KH]) identifies the question with the local one. -/
-theorem isZero_rightDerivedPlus_pushforward_blowUp_pointIdeal_of_isZero_Hgroup {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (w : X) (hw : IsClosed ({w} : Set X)) (q : ℕ) (hq : 0 < q)
-    (hloc : IsZero (Hgroup (blowUp (Scheme.IdealSheafData.ofIdealTop
-        (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of (X.presheaf.stalk w))).inv.hom
+theorem isZero_rightDerivedPlus_pushforward_blowUp_pointIdeal_of_isZero_Hgroup {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (w : X) (hw : IsClosed ({w} : Set X)) (q : ℕ) (hq : 0 < q)
+    (hloc : IsZero (Hgroup (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+        (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (X.presheaf.stalk w))).inv.hom
           (IsLocalRing.maximalIdeal (X.presheaf.stalk w))))).ringCatSheaf ⊤ q
-      (SheafOfModules.unit (blowUp (Scheme.IdealSheafData.ofIdealTop
-        (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of (X.presheaf.stalk w))).inv.hom
+      (SheafOfModules.unit (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+        (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (X.presheaf.stalk w))).inv.hom
           (IsLocalRing.maximalIdeal (X.presheaf.stalk w))))).ringCatSheaf))) :
-    IsZero (((Scheme.Modules.pushforward
-        (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
-            (⟨{w}, hw⟩ : Closeds X)))).rightDerivedPlus
-          q).obj (SheafOfModules.unit (blowUp (Scheme.IdealSheafData.vanishingIdeal
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward
+        (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+            (⟨{w}, hw⟩ : Closeds X)))))
+          q).obj (SheafOfModules.unit (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (⟨{w}, hw⟩ : Closeds X))).ringCatSheaf)) := by
-  set M := Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X) with hM
+  set M := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X) with hM
   set g := blowUpToBase M
-  have hF : (((Scheme.Modules.pushforward g).rightDerivedPlus q).obj
+  have hF : (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward g) q)).obj
       (SheafOfModules.unit (blowUp M).ringCatSheaf)).IsQuasicoherent :=
     AlgebraicGeometry.ProperCoherentFiniteType.isQuasicoherent_rightDerivedPlus g _ inferInstance q
   refine AlgebraicGeometry.isZero_of_forall_isZero_stalk _ (fun y => ?_)
   by_cases hy : y = w
   · subst hy
     let b := X.fromSpecStalk y
-    have : Flat b := flat_fromSpecStalk X y
+    have : AlgebraicGeometry.Flat b := flat_fromSpecStalk X y
     obtain ⟨h, hpb⟩ := exists_isPullback_blowUpToBase_comap b M
     set p := blowUpToBase (M.comap b)
     have hloc' : IsZero (Hgroup (blowUp (M.comap b)).ringCatSheaf ⊤ q
         (SheafOfModules.unit (blowUp (M.comap b)).ringCatSheaf)) := by
       rw [hM, Stacks.Blowup.vanishingIdeal_comap_fromSpecStalk_eq_specIdealSheaf y hw]
       exact hloc
-    have hp : IsZero (((Scheme.Modules.pushforward p).rightDerivedPlus q).obj
+    have hp : IsZero (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward p) q)).obj
         (SheafOfModules.unit (blowUp (M.comap b)).ringCatSheaf)) :=
       isZero_rightDerivedPlus_pushforward_of_isZero_cohomology
         p q _ ((isZero_rightDerivedPlus_moduleGlobalSections_iff_isZero_Hgroup
           _ _ q).2 hloc')
-    have hpull : IsZero ((Scheme.Modules.pullback b).obj
-        (((Scheme.Modules.pushforward g).rightDerivedPlus q).obj
+    have hpull : IsZero ((AlgebraicGeometry.Scheme.Modules.pullback b).obj
+        (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward g) q)).obj
           (SheafOfModules.unit (blowUp M).ringCatSheaf))) := by
-      have h₁ : IsZero (((Scheme.Modules.pushforward p).rightDerivedPlus q).obj
-          ((Scheme.Modules.pullback h).obj (SheafOfModules.unit (blowUp M).ringCatSheaf))) :=
-        hp.of_iso (((Scheme.Modules.pushforward p).rightDerivedPlus q).mapIso
+      have h₁ : IsZero (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward p) q)).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback h).obj (SheafOfModules.unit (blowUp M).ringCatSheaf))) :=
+        hp.of_iso (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward p) q)).mapIso
           (Scheme.Modules.pullbackUnitIso h))
       exact h₁.of_iso (Stacks.AlgebraicGeometry.FlatBaseChangeDerived.higherBaseChangeIso hpb.flip
         (SheafOfModules.unit (blowUp M).ringCatSheaf) q)
     obtain ⟨_, ⟨U, hU, rfl⟩, hyU, -⟩ :=
       X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ y) isOpen_univ
     obtain ⟨e, -⟩ := exists_fromSpecStalkSectionsStalkLinearEquiv
-      (((Scheme.Modules.pushforward g).rightDerivedPlus q).obj
+      (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward g) q)).obj
         (SheafOfModules.unit (blowUp M).ringCatSheaf)) y hU hyU
-    have hsub : Subsingleton (Γ((Scheme.Modules.pullback b).obj
-        (((Scheme.Modules.pushforward g).rightDerivedPlus q).obj
+    have hsub : Subsingleton (Γ((AlgebraicGeometry.Scheme.Modules.pullback b).obj
+        (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward g) q)).obj
           (SheafOfModules.unit (blowUp M).ringCatSheaf)), ⊤)) := by
-      have := (SheafOfModules.evaluation _ (op ⊤)).map_isZero hpull
+      have := (_root_.SheafOfModules.evaluation _ (op ⊤)).map_isZero hpull
       exact (ModuleCat.isZero_iff_subsingleton.mp this)
     rw [AddCommGrpCat.isZero_iff_subsingleton]
     exact e.symm.toEquiv.subsingleton
@@ -129,10 +131,10 @@ theorem isZero_rightDerivedPlus_pushforward_blowUp_pointIdeal_of_isZero_Hgroup {
       rw [hM, Stacks.GenericFlatness.support_vanishingIdeal]
       exact hy
     have hiso : IsIso (g ∣_ V) := isIso_blowUp_restrict_compl_support M
-    have : IsAffineHom (g ∣_ V) := inferInstance
-    have : ((Scheme.Modules.restrictFunctor (g ⁻¹ᵁ V).ι).obj
+    have : AlgebraicGeometry.IsAffineHom (g ∣_ V) := inferInstance
+    have : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (g ⁻¹ᵁ V).ι).obj
         (SheafOfModules.unit (blowUp M).ringCatSheaf)).IsQuasicoherent :=
-      Scheme.Modules.isQuasicoherent_restrictFunctor _ _
+      AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor _ _
     exact isZero_stalk_of_isZero_rightDerivedPlus_restrict
       g V y hyV _ (by positivity)
       (Stacks.Cohomology.Affine.isZero_rightDerived_pushforward_of_isAffineHom (g ∣_ V) _ q
@@ -146,15 +148,15 @@ in the ideal-sheaf spelling of the blowup: the blowup is `Proj` of the Rees alge
 theorem isZero_Hgroup_blowUp_maximalIdeal_of_sq_eq (A : Type u) [CommRing A] (I : Ideal A)
     {a b : A} (ha : a ∈ I) (hb : b ∈ I) (hI : I ^ 2 = Ideal.span {a, b} * I) (q : ℕ)
     (hq : 0 < q) :
-    IsZero (Hgroup (blowUp (Scheme.IdealSheafData.ofIdealTop
-        (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom I))).ringCatSheaf ⊤ q
-      (SheafOfModules.unit (blowUp (Scheme.IdealSheafData.ofIdealTop
-        (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom I))).ringCatSheaf)) := by
+    IsZero (Hgroup (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+        (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom I))).ringCatSheaf ⊤ q
+      (SheafOfModules.unit (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+        (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom I))).ringCatSheaf)) := by
   obtain ⟨e⟩ := Stacks.Blowup.nonempty_over_iso_blowUpToBase (R := A) (K := I)
   have hei : IsIso e.hom.left := inferInstanceAs (IsIso ((Over.forget _).map e.hom))
   let e' : AlgebraicGeometry.Proj (Stacks.Blowup.reesGrading I) ≅
-      blowUp (Scheme.IdealSheafData.ofIdealTop
-        (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom I)) :=
+      blowUp (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+        (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom I)) :=
     @asIso _ _ _ _ e.hom.left hei
   have h : IsZero (Hgroup (AlgebraicGeometry.Proj (Stacks.Blowup.reesGrading I)).ringCatSheaf ⊤ q
       (SheafOfModules.unit
@@ -172,16 +174,16 @@ theorem isZero_Hgroup_blowUp_maximalIdeal_of_sq_eq (A : Type u) [CommRing A] (I 
 closed point `w` whose maximal ideal has a reduction of reduction number one**, i.e.
 `𝔪² = (a, b) 𝔪` in `𝒪_{X, w}`. -/
 @[sga "6 VII 3.5" "Clause (i)"]
-theorem isZero_rightDerivedPlus_pushforward_blowUp_pointIdeal_of_sq_eq {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (w : X) (hw : IsClosed ({w} : Set X))
+theorem isZero_rightDerivedPlus_pushforward_blowUp_pointIdeal_of_sq_eq {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (w : X) (hw : IsClosed ({w} : Set X))
     {a b : X.presheaf.stalk w} (ha : a ∈ IsLocalRing.maximalIdeal (X.presheaf.stalk w))
     (hb : b ∈ IsLocalRing.maximalIdeal (X.presheaf.stalk w))
     (hm : IsLocalRing.maximalIdeal (X.presheaf.stalk w) ^ 2 =
       Ideal.span {a, b} * IsLocalRing.maximalIdeal (X.presheaf.stalk w)) (q : ℕ) (hq : 0 < q) :
-    IsZero (((Scheme.Modules.pushforward
-        (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
-            (⟨{w}, hw⟩ : Closeds X)))).rightDerivedPlus
-          q).obj (SheafOfModules.unit (blowUp (Scheme.IdealSheafData.vanishingIdeal
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward
+        (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+            (⟨{w}, hw⟩ : Closeds X)))))
+          q).obj (SheafOfModules.unit (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (⟨{w}, hw⟩ : Closeds X))).ringCatSheaf)) :=
   isZero_rightDerivedPlus_pushforward_blowUp_pointIdeal_of_isZero_Hgroup w hw q hq
     (isZero_Hgroup_blowUp_maximalIdeal_of_sq_eq _ _ ha hb hm q hq)
@@ -189,3 +191,4 @@ theorem isZero_rightDerivedPlus_pushforward_blowUp_pointIdeal_of_sq_eq {X : Sche
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -72,7 +72,7 @@ abbrev restrictedModule : U.toScheme.Modules := (Scheme.Modules.pullback U.ι).o
 
 /-- The restriction to `U` of the section of `L` attached to a vector. -/
 def restrictedSection (w : D.V) : Γ(D.restrictedModule U, ⊤) :=
-  pullbackGlobalSections U.ι D.L (D.sectionOf w)
+  AlgebraicGeometry.pullbackGlobalSections U.ι D.L (D.sectionOf w)
 
 /-- The chart lies over the open it is taken above. -/
 theorem chartMap_comp_parameterProjection :
@@ -83,10 +83,10 @@ theorem chartMap_comp_parameterProjection :
 universal divisor is the zero scheme of `∑ᵢ xᵢ · ψ(vᵢ)|_U` on `𝔸^r_U`. -/
 theorem universalDivisor_comap_chartMap :
     D.universalDivisor.comap (D.chartMap U) =
-      zeroScheme 𝔸(D.basisIndex; U.toScheme)
+      AlgebraicGeometry.zeroScheme 𝔸(D.basisIndex; U.toScheme)
         ((Scheme.Modules.pullback (D.chartProjection U)).obj (D.restrictedModule U))
         (∑ i, AffineSpace.coord U.toScheme (ULift.up i) •
-          pullbackGlobalSections (D.chartProjection U) (D.restrictedModule U)
+          AlgebraicGeometry.pullbackGlobalSections (D.chartProjection U) (D.restrictedModule U)
             (D.restrictedSection U (D.basis i))) := by
   let := D.isInvertible
   have hinv : SheafOfModules.IsInvertible 𝔸(D.basisIndex; U.toScheme).sheaf.obj
@@ -105,13 +105,13 @@ theorem universalDivisor_comap_chartMap :
     (fun i => AffineSpace.coord D.X (ULift.up i))
     (fun i => AffineSpace.coord U.toScheme (ULift.up i)) hcoord
     (fun i => D.sectionOf (D.basis i))
-  refine hbase.symm.trans (zeroScheme_eq_of_iso
+  refine hbase.symm.trans (AlgebraicGeometry.zeroScheme_eq_of_iso
     ((Scheme.Modules.pullbackComp (D.chartProjection U) U.ι).app D.L) ?_).symm
   rw [map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Scheme.Modules.Hom.app_smul]
   exact congrArg (fun z => AffineSpace.coord U.toScheme (ULift.up i) • z)
-    (SectionsEqualizer.pullbackGlobalSections_comp (D.chartProjection U) U.ι D.L
+    (AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_comp (D.chartProjection U) U.ι D.L
       (D.sectionOf (D.basis i)))
 
 variable {U}
@@ -145,11 +145,11 @@ functions on the chart with a polynomial ring over `Γ(U, ⊤)`, the local equat
 universal divisor is `∑ᵢ xᵢfᵢ`. -/
 theorem ΓIso_hom_chartSection [IsAffine U.toScheme]
     (eU : D.restrictedModule U ≅ SheafOfModules.unit U.toScheme.ringCatSheaf) :
-    (AffineSpace.ΓIso D.basisIndex U.toScheme).hom (D.chartSection eU) =
+    (AlgebraicGeometry.AffineSpace.ΓIso D.basisIndex U.toScheme).hom (D.chartSection eU) =
       ∑ i, MvPolynomial.C (D.chartEquation eU i) * MvPolynomial.X (ULift.up i) := by
   rw [chartSection, map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [map_mul, AffineSpace.ΓIso_hom_coord, AffineSpace.ΓIso_hom_appTop, mul_comm]
+  rw [map_mul, AlgebraicGeometry.AffineSpace.ΓIso_hom_coord, AlgebraicGeometry.AffineSpace.ΓIso_hom_appTop, mul_comm]
 
 end Stacks.Bertini.FamilyDivisors
 

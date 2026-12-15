@@ -50,12 +50,13 @@ morphisms, `AlgebraicGeometry.Space.moduleBaseChangeMap_eq_mateEquiv`.
 * [Stacks Project, Tag 0DNB](https://stacks.math.columbia.edu/tag/0DNB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -78,8 +79,9 @@ theorem unit_app_comp_app_of_eq_mateEquiv {G : C ⥤ E} {H : D ⥤ F} {L₁ : C 
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Square
 
@@ -97,7 +99,7 @@ theorem modulePullback_map_unit_comp_moduleBaseChangeMap (comm : g' ≫ f = f' �
       (modulePullbackAdjunction B S hS f').unit.app ((modulePullback B S hS g).obj G) ≫
         (modulePushforward B S hS f').map
           ((modulePullbackSquareComparison f g f' g' comm).inv.app G) :=
-  unit_app_comp_app_of_eq_mateEquiv (modulePullbackAdjunction B S hS f)
+  CategoryTheory.unit_app_comp_app_of_eq_mateEquiv (modulePullbackAdjunction B S hS f)
     (modulePullbackAdjunction B S hS f') (modulePullbackSquareComparison f g f' g' comm).inv
     (moduleBaseChangeMap f g f' g' comm) (moduleBaseChangeMap_eq_mateEquiv f g f' g' comm) G
 
@@ -108,7 +110,7 @@ inverse image along `g` of the unit `𝒢 ⟶ f_*f^*𝒢` is an isomorphism exac
 quasi-coherent `f^*𝒢` by Stacks 07U8. -/
 theorem isIso_modulePullback_map_unit_iff (sq : IsPullback g' f' f g)
     (hf : IsAffineHom B S hS f.hom) (G : Modules.{u, u} B S hS Y.obj Y.property)
-    (hG : G.IsQuasicoherentOnSite) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
     IsIso ((modulePullback B S hS g).map ((modulePullbackAdjunction B S hS f).unit.app G)) ↔
       IsIso ((modulePullbackAdjunction B S hS f').unit.app ((modulePullback B S hS g).obj G)) := by
   have hθ : IsIso ((moduleBaseChangeMap f g f' g' sq.w).app ((modulePullback B S hS f).obj G)) :=
@@ -186,7 +188,7 @@ invertibility of `g^*η_𝒢`, and as `η_𝒢` is an epimorphism (Stacks 04CJ) 
 `g^*(ker η_𝒢 ⟶ 𝒢)`. -/
 theorem essImage_modulePushforward_modulePullback_iff (sq : IsPullback g' i' i g)
     (hi : IsClosedImmersion B S hS i.hom) (hi' : IsClosedImmersion B S hS i'.hom)
-    (G : Modules.{u, u} B S hS Y.obj Y.property) (hG : G.IsQuasicoherentOnSite) :
+    (G : Modules.{u, u} B S hS Y.obj Y.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
     (modulePushforward B S hS i').essImage ((modulePullback B S hS g).obj G) ↔
       (modulePullback B S hS g).map
         (kernel.ι ((modulePullbackAdjunction B S hS i).unit.app G)) = 0 := by
@@ -203,3 +205,4 @@ end ClosedImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

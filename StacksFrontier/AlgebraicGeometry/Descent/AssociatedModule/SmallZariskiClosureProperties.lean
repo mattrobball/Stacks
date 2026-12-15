@@ -153,15 +153,17 @@ naturality square is `Prod.mkHom f.1 f.2 = f` and is not closed by `aesop_cat`.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe uK vK u
 
 namespace AlgebraicGeometry.SmallZariski
+open scoped _root_.AlgebraicGeometry
 
-variable (S : Scheme.{u})
+variable (S : AlgebraicGeometry.Scheme.{u})
 
 /-! ### Clauses (2), (3) and (4): direct sums, colimits, right exactness -/
 
@@ -228,7 +230,7 @@ Serre subcategory.
 public theorem preservesFiniteColimits_associatedModuleQcoh :
     PreservesFiniteColimits (associatedModuleQcohOfIdentity S) := by
   have : PreservesFiniteColimits (SheafOfModules.isQuasicoherent S.ringCatSheaf).ι :=
-    ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
+    CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
   have : PreservesFiniteColimits (associatedModuleOfIdentity S) :=
     preservesFiniteColimits_of_natIso (associatedModuleIsoOfIdentity S).symm
   exact Limits.comp_preservesFiniteColimits
@@ -311,3 +313,4 @@ public noncomputable def associatedModuleTensorObjIso (F G : S.Modules) :
 end AlgebraicGeometry.SmallZariski
 
 end
+end Stacks

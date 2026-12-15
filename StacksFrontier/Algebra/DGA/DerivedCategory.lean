@@ -54,9 +54,10 @@ found on it without transport.
 * [Stacks Project, Tag 09KX](https://stacks.math.columbia.edu/tag/09KX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace DifferentialGradedModule
 
@@ -91,7 +92,7 @@ homotopy category at the same class of morphisms, by
 `DifferentialGradedModule.acyclic_trW_eq_quasiIsomorphisms`. -/
 @[stacks 09KX "Verdier quotient"]
 theorem derivedCategory_eq_verdierQuotient :
-    derivedCategory.{u, v, w} A = (acyclic.{u, v, w} A).verdierQuotient :=
+    derivedCategory.{u, v, w} A = (CategoryTheory.ObjectProperty.verdierQuotient (acyclic.{u, v, w} A)) :=
   congrArg MorphismProperty.Localization (acyclic_trW_eq_quasiIsomorphisms A).symm
 
 add_to_stacks 09KX "degree-zero cohomology"
@@ -132,3 +133,4 @@ theorem degreeZeroCohomology_unique
 end DifferentialGradedModule
 
 end
+end Stacks

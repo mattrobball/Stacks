@@ -393,7 +393,7 @@ by `Stacks.Algebraization.isPowerAnnihilated_of_restrict`, using that `X` is qua
 uniqueness is `Stacks.Algebraization.unique_algebraization_dual`. -/
 @[stacks 0889 "part (2): algebraization of a map out of a completion"]
 public theorem exists_unique_algebraization_dual_of_isNoetherian {X : Scheme.{u}}
-    [IsNoetherian X] (I : X.IdealSheafData)
+    [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
     (G : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
     (Fsys : Stacks.Coherent.CoherentAdicSystems I)
     (α : ((completionFunctor X I).obj G).obj ⟶ Fsys.obj)

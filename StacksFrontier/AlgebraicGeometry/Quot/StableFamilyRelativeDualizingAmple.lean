@@ -49,19 +49,21 @@ sheaf in degree `-1` (Stacks 0E6Q).
 * [Stacks Project, Tag 0E6R](https://stacks.math.columbia.edu/tag/0E6R)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -70,7 +72,7 @@ namespace CurveFamily
 /-- The open subscheme of the base of a family of curves on an affine open is an affine algebraic
 space. -/
 theorem isAffineSpace_openSub (X : CurveFamily B hZ)
-    {U : ((BigFppfOver.toScheme B integerBase hZ).obj X.base).Opens} (hU : IsAffineOpen U) :
+    {U : ((BigFppfOver.toScheme B integerBase hZ).obj X.base).Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     Space.IsAffineSpace B integerBase hZ (schemeSpace (Space.openSub X.base U)).obj :=
   Space.isAffineSpace_yoneda B integerBase hZ _ hU
 
@@ -89,7 +91,7 @@ theorem isFinitePresentation_of_isPullback_openSub (X : CurveFamily B hZ)
 /-- The relative dualizing sheaf `ω_{f⁻¹(U)/U}` of the family over an affine open `U` of the
 base, for a presentation `X₁ = f⁻¹(U)` of the restricted family. -/
 abbrev relativeDualizingSheafOver (X : CurveFamily B hZ)
-    {U : ((BigFppfOver.toScheme B integerBase hZ).obj X.base).Opens} (hU : IsAffineOpen U)
+    {U : ((BigFppfOver.toScheme B integerBase hZ).obj X.base).Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     {X₁ : AlgebraicSpaces B integerBase hZ} {p₁ : X₁ ⟶ X.total}
     {f₁ : X₁ ⟶ schemeSpace (Space.openSub X.base U)}
     (h : IsPullback p₁ f₁ X.toBase (schemeSpaceMap (Space.openSubHom X.base U))) :
@@ -135,12 +137,12 @@ site, the derived pullback of `ω^•_{f⁻¹(U)/U} = a_U(𝒪_U)` to `Z` is `a_
 at `𝒪`). -/
 theorem nonempty_quasicoherentDerivedModulePullback_relativeDualizingComplexOver_iso
     (X : CurveFamily B hZ)
-    {U : ((BigFppfOver.toScheme B integerBase hZ).obj X.base).Opens} (hU : IsAffineOpen U)
+    {U : ((BigFppfOver.toScheme B integerBase hZ).obj X.base).Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     {X₁ : AlgebraicSpaces B integerBase hZ} {p₁ : X₁ ⟶ X.total}
     {f₁ : X₁ ⟶ schemeSpace (Space.openSub X.base U)}
     (h : IsPullback p₁ f₁ X.toBase (schemeSpaceMap (Space.openSubHom X.base U)))
     {T Z : BigFppfOver B integerBase hZ} (φ : T ⟶ Space.openSub X.base U) (q : Z ⟶ T)
-    (p : schemeSpace Z ⟶ X₁) [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj T)]
+    (p : schemeSpace Z ⟶ X₁) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj T)]
     (hsq : IsPullback p (schemeSpaceMap q) f₁ (schemeSpaceMap φ)) :
     Nonempty ((Space.quasicoherentDerivedModulePullback p).obj
         (Space.affineRelativeDualizingComplex B.contains_terminal f₁
@@ -164,9 +166,9 @@ private theorem flat_lfp_isProper_toScheme_map_of_isPullback (X : CurveFamily B 
     (h : IsPullback p₁ f₁ X.toBase (schemeSpaceMap (Space.openSubHom X.base U)))
     {T Z : BigFppfOver B integerBase hZ} {φ : T ⟶ Space.openSub X.base U} {q : Z ⟶ T}
     {p : schemeSpace Z ⟶ X₁} (hsq : IsPullback p (schemeSpaceMap q) f₁ (schemeSpaceMap φ)) :
-    Flat ((BigFppfOver.toScheme B integerBase hZ).map q) ∧
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map q) ∧
-      IsProper ((BigFppfOver.toScheme B integerBase hZ).map q) :=
+    AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map q) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map q) ∧
+      AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map q) :=
   let G := X.ofIsPullback B hZ (Space.openSubHom X.base U) p₁ f₁ h
   ⟨G.flat_toScheme_map_of_isPullback hsq,
     G.locallyOfFinitePresentation_toScheme_map_of_isPullback hsq,
@@ -176,7 +178,7 @@ private theorem flat_lfp_isProper_toScheme_map_of_isPullback (X : CurveFamily B 
 `a_U(𝒪_U)` of `f⁻¹(U) → U` has no cohomology above degree `-1` (Stacks 0E6P). -/
 theorem isLE_relativeDualizingComplexOver (X : CurveFamily B hZ)
     (hX : IsPrestableCurveFamily B hZ X)
-    {U : ((BigFppfOver.toScheme B integerBase hZ).obj X.base).Opens} (hU : IsAffineOpen U)
+    {U : ((BigFppfOver.toScheme B integerBase hZ).obj X.base).Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     {X₁ : AlgebraicSpaces B integerBase hZ} {p₁ : X₁ ⟶ X.total}
     {f₁ : X₁ ⟶ schemeSpace (Space.openSub X.base U)}
     (h : IsPullback p₁ f₁ X.toBase (schemeSpaceMap (Space.openSubHom X.base U))) :
@@ -212,7 +214,7 @@ private theorem toScheme_map_openSubHom_mem (X : CurveFamily B hZ)
     (y : (BigFppfOver.toScheme B integerBase hZ).obj (Space.openSub X.base W)) :
     (BigFppfOver.toScheme B integerBase hZ).map (Space.openSubHom X.base W) y ∈ W := by
   rw [Space.toScheme_map_openSubHom]
-  exact (Scheme.Opens.range_ι W).subset (Set.mem_range_self y)
+  exact (AlgebraicGeometry.Scheme.Opens.range_ι W).subset (Set.mem_range_self y)
 
 /-- The inclusion of an open of the base is a monomorphism of algebraic spaces. -/
 private theorem mono_schemeSpaceMap_openSubHom (X : CurveFamily B hZ)
@@ -237,8 +239,8 @@ private theorem exists_openSubHom_factor (X : CurveFamily B hZ)
 /-- For affine opens `V ⊆ U` of the base, `ω_{f⁻¹(V)/V}` is the
 restriction of `ω_{f⁻¹(U)/U}` to `f⁻¹(V)`. -/
 theorem nonempty_relativeDualizingSheafOver_iso_modulePullback (X : CurveFamily B hZ)
-    {U V : ((BigFppfOver.toScheme B integerBase hZ).obj X.base).Opens} (hU : IsAffineOpen U)
-    (hV : IsAffineOpen V) (hVU : V ≤ U)
+    {U V : ((BigFppfOver.toScheme B integerBase hZ).obj X.base).Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ U)
     {X₁ : AlgebraicSpaces B integerBase hZ} {p₁ : X₁ ⟶ X.total}
     {f₁ : X₁ ⟶ schemeSpace (Space.openSub X.base U)}
     (h₁ : IsPullback p₁ f₁ X.toBase (schemeSpaceMap (Space.openSubHom X.base U)))
@@ -259,15 +261,15 @@ theorem nonempty_relativeDualizingSheafOver_iso_modulePullback (X : CurveFamily 
     IsPullback.of_right (by rw [hq, hst]; exact h₂) hw h₁
   have hett : Space.IsEtale B integerBase hZ (schemeSpaceMap t).hom := by
     refine C1590Private.isEtale_schemeSpaceMap_of_etale t ?_
-    have : IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map
+    have : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map
         (Space.openSubHom X.base U)) := by
       rw [Space.toScheme_map_openSubHom]
-      exact (inferInstance : IsOpenImmersion U.ι)
-    have : IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map t ≫
+      exact (inferInstance : AlgebraicGeometry.IsOpenImmersion U.ι)
+    have : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map t ≫
         (BigFppfOver.toScheme B integerBase hZ).map (Space.openSubHom X.base U)) := by
       rw [← Functor.map_comp, ht, Space.toScheme_map_openSubHom]
-      exact (inferInstance : IsOpenImmersion V.ι)
-    have := IsOpenImmersion.of_comp ((BigFppfOver.toScheme B integerBase hZ).map t)
+      exact (inferInstance : AlgebraicGeometry.IsOpenImmersion V.ι)
+    have := AlgebraicGeometry.IsOpenImmersion.of_comp ((BigFppfOver.toScheme B integerBase hZ).map t)
       ((BigFppfOver.toScheme B integerBase hZ).map (Space.openSubHom X.base U))
     infer_instance
   have hetq : Space.IsEtale B integerBase hZ q.hom :=
@@ -284,7 +286,7 @@ theorem nonempty_relativeDualizingSheafOver_iso_modulePullback (X : CurveFamily 
 module on `f⁻¹(U)` (Stacks 0E6R, part (1)). -/
 theorem isInvertible_relativeDualizingSheafOver (X : CurveFamily B hZ)
     (hX : IsPrestableCurveFamily B hZ X)
-    {U : ((BigFppfOver.toScheme B integerBase hZ).obj X.base).Opens} (hU : IsAffineOpen U)
+    {U : ((BigFppfOver.toScheme B integerBase hZ).obj X.base).Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     {X₁ : AlgebraicSpaces B integerBase hZ} {p₁ : X₁ ⟶ X.total}
     {f₁ : X₁ ⟶ schemeSpace (Space.openSub X.base U)}
     (h : IsPullback p₁ f₁ X.toBase (schemeSpaceMap (Space.openSubHom X.base U))) :
@@ -330,7 +332,7 @@ restriction of `ω_{f⁻¹(U)/U}` to a presentation `V` of the fibre `X_s` is th
 `ω_V` of the proper `κ(s)`-scheme `V` (Stacks 0BS2, 0E6R). -/
 theorem nonempty_baseChangeModule_relativeDualizingSheafOver_iso (X : CurveFamily B hZ)
     (hX : IsPrestableCurveFamily B hZ X)
-    {U : ((BigFppfOver.toScheme B integerBase hZ).obj X.base).Opens} (hU : IsAffineOpen U)
+    {U : ((BigFppfOver.toScheme B integerBase hZ).obj X.base).Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     {X₁ : AlgebraicSpaces B integerBase hZ} {p₁ : X₁ ⟶ X.total}
     {f₁ : X₁ ⟶ schemeSpace (Space.openSub X.base U)}
     (h : IsPullback p₁ f₁ X.toBase (schemeSpaceMap (Space.openSubHom X.base U)))
@@ -342,10 +344,10 @@ theorem nonempty_baseChangeModule_relativeDualizingSheafOver_iso (X : CurveFamil
     Nonempty (Space.baseChangeModule B integerBase hZ (X.relativeDualizingSheafOver hU h) V q₁ ≅
       Stacks.Duality.dualizingSheafOverField (X.fibreMap B hZ s v)) := by
   have := hq.isProper
-  have : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj (X.residuePoint B hZ s)) :=
-    inferInstanceAs (IsAffine (Spec _))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj (X.residuePoint B hZ s)) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
   have hr : ∀ y, ((BigFppfOver.toScheme B integerBase hZ).map (X.residuePointMap B hZ s)) y = s :=
-    fun _ => Scheme.fromSpecResidueField_apply _ _
+    fun _ => AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
   let rU := Space.openSubLift X.base U (X.residuePointMap B hZ s) (fun y => (hr y).symm ▸ hs)
   have hrU : rU ≫ Space.openSubHom X.base U = X.residuePointMap B hZ s :=
     Space.openSubLift_comp_openSubHom _ _ _ _
@@ -379,7 +381,7 @@ theorem nonempty_baseChangeModule_relativeDualizingSheafOver_iso (X : CurveFamil
     (Space.Modules.{u, u} B integerBase hZ (schemeSpace V).obj (schemeSpace V).property)
   let := HasDerivedCategory.standard (Space.Modules.{u, u} B integerBase hZ (yoneda.obj V)
     (isAlgebraicSpace_yoneda B integerBase hZ V))
-  have : IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) := hq.isProper
+  have : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) := hq.isProper
   obtain ⟨top⟩ := Space.nonempty_homology_smallEtaleDerivedModulePullback_iso_of_isLE
     (ObjectProperty.homMk q₁ : schemeSpace V ⟶ X₁) _ (-1)
     (isLE_relativeDualizingComplexOver X hX hU h)
@@ -415,14 +417,14 @@ theorem hasNoRationalTailNoRationalBridge_iff_exists_isAffineOpen_isRelativelyAm
             (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s)
             (X.fibreMap B hZ s v)) ↔
       ∃ U : ((BigFppfOver.toScheme B integerBase hZ).obj X.base).Opens,
-        ∃ hU : IsAffineOpen U, s ∈ U ∧
+        ∃ hU : AlgebraicGeometry.IsAffineOpen U, s ∈ U ∧
         ∀ ⦃X₁ : AlgebraicSpaces B integerBase hZ⦄ (p₁ : X₁ ⟶ X.total)
           (f₁ : X₁ ⟶ schemeSpace (Space.openSub X.base U))
           (h : IsPullback p₁ f₁ X.toBase (schemeSpaceMap (Space.openSubHom X.base U))),
             Space.IsRelativelyAmple B integerBase hZ f₁ (X.relativeDualizingSheafOver hU h) := by
   have hbasis : ∀ {W : ((BigFppfOver.toScheme B integerBase hZ).obj X.base).Opens} {x}, x ∈ W →
       ∃ W' ∈ ((BigFppfOver.toScheme B integerBase hZ).obj X.base).affineOpens, x ∈ W' ∧ W' ≤ W :=
-    TopologicalSpace.Opens.isBasis_iff_nbhd.mp (Scheme.isBasis_affineOpens _)
+    TopologicalSpace.Opens.isBasis_iff_nbhd.mp (AlgebraicGeometry.Scheme.isBasis_affineOpens _)
   constructor
   · rintro ⟨V, v, q, h, hno⟩
     obtain ⟨U₀, hU₀, hsU₀, -⟩ := hbasis (W := ⊤) (Set.mem_univ s)
@@ -475,3 +477,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

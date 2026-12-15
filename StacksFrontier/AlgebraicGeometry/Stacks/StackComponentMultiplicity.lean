@@ -77,19 +77,21 @@ Stacks 02QU of `U` as a closed subscheme of itself.
 * [Stacks Project, Tag 0DR8](https://stacks.math.columbia.edu/tag/0DR8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 attribute [local instance] pointTopology
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The image of a subset of a scheme chart under the chart map on points of Stacks 04XL, written
 as the image along the map on points of the image along the identification of the points of the
@@ -121,7 +123,7 @@ chart has an irreducible component realising it, and any two such components hav
 multiplicity. -/
 theorem existsUnique_isComponentMultiplicity (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (hN : HasPropertyOnSomeSchemeAtlas B S hS
-      (fun X : Scheme.{u} => IsLocallyNoetherian X) 𝒳)
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) 𝒳)
     (T : Set (AlgebraicStacks.points B S hS 𝒳))
     (hT : T ∈ irreducibleComponents (AlgebraicStacks.points B S hS 𝒳)) :
     ∃! n : ℤ, IsComponentMultiplicity B S hS 𝒳 T n := by
@@ -146,7 +148,7 @@ closure `T`. -/
 @[stacks 0DR8]
 noncomputable def componentMultiplicity (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (hN : HasPropertyOnSomeSchemeAtlas B S hS
-      (fun X : Scheme.{u} => IsLocallyNoetherian X) 𝒳)
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) 𝒳)
     (T : Set (AlgebraicStacks.points B S hS 𝒳))
     (hT : T ∈ irreducibleComponents (AlgebraicStacks.points B S hS 𝒳)) : ℤ :=
   (existsUnique_isComponentMultiplicity.{u, w} B S hS 𝒳 hN T hT).choose
@@ -155,7 +157,7 @@ noncomputable def componentMultiplicity (𝒳 : AlgebraicStacks.{u, w} B S hS)
 it is realised by some smooth scheme chart and some irreducible component of it. -/
 theorem isComponentMultiplicity_componentMultiplicity (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (hN : HasPropertyOnSomeSchemeAtlas B S hS
-      (fun X : Scheme.{u} => IsLocallyNoetherian X) 𝒳)
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) 𝒳)
     (T : Set (AlgebraicStacks.points B S hS 𝒳))
     (hT : T ∈ irreducibleComponents (AlgebraicStacks.points B S hS 𝒳)) :
     IsComponentMultiplicity B S hS 𝒳 T (componentMultiplicity.{u, w} B S hS 𝒳 hN T hT) :=
@@ -169,7 +171,7 @@ on points has closure `T`: it is the length of the local ring of `U` at the gene
 @[stacks 0DR8 "the multiplicity is computed by any smooth chart"]
 theorem componentMultiplicity_eq (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (hN : HasPropertyOnSomeSchemeAtlas B S hS
-      (fun X : Scheme.{u} => IsLocallyNoetherian X) 𝒳)
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) 𝒳)
     (T : Set (AlgebraicStacks.points B S hS 𝒳))
     (hT : T ∈ irreducibleComponents (AlgebraicStacks.points B S hS 𝒳))
     (U : BigFppfOver B S hS) (f : schemeStack.{u, w} B S hS U ⟶ 𝒳)
@@ -186,3 +188,4 @@ theorem componentMultiplicity_eq (𝒳 : AlgebraicStacks.{u, w} B S hS)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

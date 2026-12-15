@@ -111,13 +111,13 @@ namespace Stacks.ResolutionOfSurfaces
 /-- Granted that one blowup at a closed point of a regular Noetherian scheme of dimension two is
 again regular of dimension two, a whole chain of such blowups is. -/
 private theorem isRegular_of_pointBlowupChain
-    (blowupRegular : ∀ Y : Scheme.{u}, IsNoetherian Y → AlgebraicGeometry.IsRegular Y →
+    (blowupRegular : ∀ Y : Scheme.{u}, AlgebraicGeometry.IsNoetherian Y → AlgebraicGeometry.IsRegular Y →
       topologicalKrullDim Y = 2 → ∀ (y : Y) (hy : IsClosed ({y} : Set Y)),
         AlgebraicGeometry.IsRegular
-            (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) ∧
+            (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) ∧
           topologicalKrullDim
-            (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) = 2)
-    {X W : Scheme.{u}} [IsNoetherian X] (hX : AlgebraicGeometry.IsRegular X)
+            (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) = 2)
+    {X W : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (hX : AlgebraicGeometry.IsRegular X)
     (hdim : topologicalKrullDim X = 2) {T : Set X} {f : W ⟶ X}
     (h : PointBlowupChain X T W f) :
     AlgebraicGeometry.IsRegular W ∧ topologicalKrullDim W = 2 := by
@@ -131,7 +131,7 @@ private theorem isRegular_of_pointBlowupChain
 /-- The codimension of the closure of a point is the Krull dimension of the local ring there. -/
 private theorem codimension_closureSingleton_eq_of_ringKrullDim_stalk {X : Scheme.{u}} (x : X)
     {n : ℕ} (h : ringKrullDim (X.presheaf.stalk x) = (n : WithBot ℕ∞)) :
-    codimension (IrreducibleCloseds.closureSingleton x) = (n : ℕ∞) := by
+    codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) = (n : ℕ∞) := by
   rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight] at h
   rw [Stacks.AlgebraicGeometry.CodimensionOneDivisor.codimension_closureSingleton_eq_coheight]
   exact_mod_cast h
@@ -171,13 +171,13 @@ private theorem coe_support_componentIdeal {W : Scheme.{u}} (D : W.IdealSheafDat
 integral. -/
 private theorem isIntegral_componentIdeal {W : Scheme.{u}} (D : W.IdealSheafData)
     (C : irreducibleComponents D.subscheme) :
-    IsIntegral (componentIdeal D C).subscheme := by
+    AlgebraicGeometry.IsIntegral (componentIdeal D C).subscheme := by
   have hirr : IsIrreducible (Set.range (componentIdeal D C).subschemeι) := by
     rw [(componentIdeal D C).range_subschemeι, coe_support_componentIdeal D C]
     exact C.property.1.image D.subschemeι.base D.subschemeι.continuous.continuousOn
   have : IrreducibleSpace (componentIdeal D C).subscheme :=
-    Scheme.IdealSheafData.irreducibleSpace_subscheme W _ hirr
-  have : IsReduced (componentIdeal D C).subscheme := by
+    AlgebraicGeometry.Scheme.IdealSheafData.irreducibleSpace_subscheme W _ hirr
+  have : AlgebraicGeometry.IsReduced (componentIdeal D C).subscheme := by
     rw [componentIdeal]; infer_instance
   exact isIntegral_of_irreducibleSpace_of_isReduced (componentIdeal D C).subscheme
 
@@ -214,12 +214,12 @@ codimension one. -/
 private theorem codimension_closureSingleton_genericPoint_eq_one {W : Scheme.{u}}
     [IsLocallyNoetherian W] (D : W.IdealSheafData) (hD : IsEffectiveCartierDivisor D)
     (C : irreducibleComponents D.subscheme) :
-    codimension (IrreducibleCloseds.closureSingleton
+    codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton
         (D.subschemeι C.property.1.genericPoint)) = 1 := by
   have hη : IsGenericPoint C.property.1.genericPoint (C : Set D.subscheme) :=
     C.property.1.isGenericPoint_genericPoint (isClosed_of_mem_irreducibleComponents _ C.property)
   exact_mod_cast codimension_closureSingleton_eq_of_ringKrullDim_stalk (n := 1) _ (by
-    simpa using ringKrullDim_stalk_eq_one_of_isEffectiveCartierDivisor D hD
+    simpa using AlgebraicGeometry.ringKrullDim_stalk_eq_one_of_isEffectiveCartierDivisor D hD
       C.property.1.genericPoint ⟨C, hη⟩)
 
 /-- Every irreducible component of an effective Cartier divisor on a scheme whose local rings are
@@ -231,12 +231,12 @@ private theorem isEffectiveCartierDivisor_componentIdeal {W : Scheme.{u}}
     (C : irreducibleComponents D.subscheme) :
     IsEffectiveCartierDivisor (componentIdeal D C) := by
   have := isIntegral_componentIdeal D C
-  have hcodim : codimension (IrreducibleCloseds.closureSingleton
+  have hcodim : codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton
       ((componentIdeal D C).subschemeι
         (_root_.genericPoint (componentIdeal D C).subscheme))) = 1 := by
     rw [subschemeι_genericPoint_componentIdeal D C]
     exact codimension_closureSingleton_genericPoint_eq_one D hD C
-  exact isEffectiveCartierDivisor_of_codimension_one_of_uniqueFactorizationMonoid
+  exact AlgebraicGeometry.isEffectiveCartierDivisor_of_codimension_one_of_uniqueFactorizationMonoid
     (componentIdeal D C) hcodim
     fun x _ => IsRegularLocalRing.uniqueFactorizationMonoid (W.presheaf.stalk x)
 
@@ -253,7 +253,7 @@ codimension two is read off the ambient local ring, and an intersection of three
 components is empty and so imposes nothing. -/
 public theorem isStrictNormalCrossingsDivisor_of_componentsInNormalPosition {W : Scheme.{u}}
     [IsLocallyNoetherian W] (hW : AlgebraicGeometry.IsRegular W) (D : W.IdealSheafData)
-    (hD : IsEffectiveCartierDivisor D) (hred : IsReduced D.subscheme)
+    (hD : IsEffectiveCartierDivisor D) (hred : AlgebraicGeometry.IsReduced D.subscheme)
     (hpos : ComponentsInNormalPosition D) :
     IsStrictNormalCrossingsDivisor D := by
   have hstalkPair : IsLocallyNoetherian W ∧ ∀ x : W, IsRegularLocalRing (W.presheaf.stalk x) :=
@@ -315,20 +315,20 @@ public theorem exists_pointBlowupChain_comap_isStrictNormalCrossings
       (J.support : Set Y) ⊆ (S : Set Y) →
       ∀ y ∈ (J.support : Set Y), ∀ hy : IsClosed ({y} : Set Y),
       ∀ M : Y.IdealSheafData, M = Scheme.IdealSheafData.vanishingIdeal ⟨{y}, hy⟩ →
-        ∃ (d : ℕ) (S' : Finset (blowUp M)) (J' : (blowUp M).IdealSheafData),
-          exceptionalIdeal M ^ d * J' = J.comap (blowUpToBase M) ∧
-          (∀ z ∈ S', IsClosed ({z} : Set (blowUp M))) ∧
-          (∀ z ∈ S', IsRegularLocalRing ((blowUp M).presheaf.stalk z)) ∧
-          (∀ z ∈ S', ringKrullDim ((blowUp M).presheaf.stalk z) = 2) ∧
-          (J'.support : Set (blowUp M)) ⊆ (S' : Set (blowUp M)) ∧
-          (∀ z ∈ S', (blowUpToBase M).base z ∈ S) ∧
+        ∃ (d : ℕ) (S' : Finset (AlgebraicGeometry.blowUp M)) (J' : (AlgebraicGeometry.blowUp M).IdealSheafData),
+          AlgebraicGeometry.exceptionalIdeal M ^ d * J' = J.comap (AlgebraicGeometry.blowUpToBase M) ∧
+          (∀ z ∈ S', IsClosed ({z} : Set (AlgebraicGeometry.blowUp M))) ∧
+          (∀ z ∈ S', IsRegularLocalRing ((AlgebraicGeometry.blowUp M).presheaf.stalk z)) ∧
+          (∀ z ∈ S', ringKrullDim ((AlgebraicGeometry.blowUp M).presheaf.stalk z) = 2) ∧
+          (J'.support : Set (AlgebraicGeometry.blowUp M)) ⊆ (S' : Set (AlgebraicGeometry.blowUp M)) ∧
+          (∀ z ∈ S', (AlgebraicGeometry.blowUpToBase M).base z ∈ S) ∧
           totalColength J' S' < totalColength J S)
-    (blowupRegular : ∀ Y : Scheme.{u}, IsNoetherian Y → AlgebraicGeometry.IsRegular Y →
+    (blowupRegular : ∀ Y : Scheme.{u}, AlgebraicGeometry.IsNoetherian Y → AlgebraicGeometry.IsRegular Y →
       topologicalKrullDim Y = 2 → ∀ (y : Y) (hy : IsClosed ({y} : Set Y)),
         AlgebraicGeometry.IsRegular
-            (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) ∧
+            (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) ∧
           topologicalKrullDim
-            (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) = 2)
+            (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) = 2)
     (resInherited : ∀ (Y V : Scheme.{u}) (f : V ⟶ Y), PointBlowupChain Y Set.univ V f →
       ∀ E : Y.IdealSheafData,
       (∀ C : irreducibleComponents E.subscheme,
@@ -341,7 +341,7 @@ public theorem exists_pointBlowupChain_comap_isStrictNormalCrossings
         ∃ (P : Scheme.{u}) (g : P ⟶ (componentIdeal (E.comap f) C).subscheme),
           PointBlowupChain (componentIdeal (E.comap f) C).subscheme Set.univ P g ∧
             AlgebraicGeometry.IsRegular P)
-    (normalPosition : ∀ Y : Scheme.{u}, IsNoetherian Y → AlgebraicGeometry.IsRegular Y →
+    (normalPosition : ∀ Y : Scheme.{u}, AlgebraicGeometry.IsNoetherian Y → AlgebraicGeometry.IsRegular Y →
       topologicalKrullDim Y = 2 → ∀ E : Y.IdealSheafData, IsEffectiveCartierDivisor E →
       (∀ C : irreducibleComponents E.subscheme,
         topologicalKrullDim (componentIdeal E C).subscheme = 1 →
@@ -353,7 +353,7 @@ public theorem exists_pointBlowupChain_comap_isStrictNormalCrossings
             (Scheme.IdealSheafData.vanishingIdeal (E.comap f).support) ∧
           ComponentsInNormalPosition
             (Scheme.IdealSheafData.vanishingIdeal (E.comap f).support))
-    (X : Scheme.{u}) [IsNoetherian X] (hX : AlgebraicGeometry.IsRegular X)
+    (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (hX : AlgebraicGeometry.IsRegular X)
     (hdim : topologicalKrullDim X = 2) (Z : X.IdealSheafData)
     (hZ : IsNowhereDense (Z.support : Set X))
     (hres : ∀ C : irreducibleComponents Z.subscheme,
@@ -368,12 +368,12 @@ public theorem exists_pointBlowupChain_comap_isStrictNormalCrossings
           ((Z.comap f).support : Set W) = (D.support : Set W) := by
   obtain ⟨W₁, f₁, hchain₁, hcart₁⟩ :=
     exists_pointBlowupChain_comap_isEffectiveCartierDivisor descent X hX hdim Z hZ
-  have hN₁ : IsNoetherian W₁ := isNoetherian_of_pointBlowupChain hchain₁
+  have hN₁ : AlgebraicGeometry.IsNoetherian W₁ := isNoetherian_of_pointBlowupChain hchain₁
   obtain ⟨hreg₁, hdim₁⟩ := isRegular_of_pointBlowupChain blowupRegular hX hdim hchain₁
   obtain ⟨W₂, f₂, hchain₂, hDcart, hpos⟩ :=
     normalPosition W₁ hN₁ hreg₁ hdim₁ (Z.comap f₁) hcart₁
       (resInherited X W₁ f₁ hchain₁ Z hres)
-  have hN₂ : IsNoetherian W₂ := isNoetherian_of_pointBlowupChain hchain₂
+  have hN₂ : AlgebraicGeometry.IsNoetherian W₂ := isNoetherian_of_pointBlowupChain hchain₂
   have hLN₂ : IsLocallyNoetherian W₂ := IsNoetherian.toIsLocallyNoetherian
   obtain ⟨hreg₂, -⟩ := isRegular_of_pointBlowupChain blowupRegular hreg₁ hdim₁ hchain₂
   refine ⟨W₂, f₂ ≫ f₁, hchain₁.comp hchain₂ fun _ _ => Set.mem_univ _, ?_, hLN₂,

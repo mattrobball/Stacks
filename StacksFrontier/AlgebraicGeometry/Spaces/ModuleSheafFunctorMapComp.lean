@@ -161,11 +161,13 @@ the offending object moves into the type of an intermediate section.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -181,7 +183,7 @@ theorem comp_congr₂ {A A' A'' : C} {a b : A ⟶ A'} {c d : A' ⟶ A''} (hab : 
 
 end General
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y U : AlgebraicSpaces B S hS}
 
 /-! ### The splitting -/
@@ -198,10 +200,10 @@ theorem moduleSheafFunctor_map_modulePushforward_comp (f : X ⟶ Y)
     {M N : Modules.{u, u} B S hS X.obj X.property}
     (a : (modulePushforward B S hS f).obj M ⟶ (modulePushforward B S hS f).obj N)
     {Q : Modules.{u, u} B S hS Y.obj Y.property} (κ : (modulePushforward B S hS f).obj N ⟶ Q) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
         ((a ≫ κ : (modulePushforward B S hS f).obj M ⟶ Q)) =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map a ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map κ :=
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map a ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map κ :=
   Functor.map_comp _ _ _
 
 /-! ### The middle object of a split composite -/
@@ -223,17 +225,17 @@ file's implementation notes. -/
 theorem moduleSheafFunctor_modulePushforward_comp_mid (f : X ⟶ Y)
     {M N : Modules.{u, u} B S hS X.obj X.property}
     {Z : Sheaf (SmallEtale.topology B S hS Y.obj) (Type u)}
-    (a : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
+    (a : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
           ((modulePushforward B S hS f).obj M) ⟶
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
           ((modulePushforward B S hS f).obj N))
-    (b : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
+    (b : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
           ((modulePushforward B S hS f).obj N) ⟶ Z) :
     a ≫ b =
-      ((a : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
+      ((a : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
             ((modulePushforward B S hS f).obj M) ⟶
           (smallEtaleDirectImage B S hS f).obj
-            ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj N)) ≫ b) :=
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj N)) ≫ b) :=
   rfl
 
 /-- **The splitting of `𝒱.map` over a composite of direct images, assembled**: an arrow `α` of
@@ -252,25 +254,25 @@ theorem moduleSheafFunctor_map_eq_comp (f : X ⟶ Y) {M N : Modules.{u, u} B S h
     (a : (modulePushforward B S hS f).obj M ⟶ (modulePushforward B S hS f).obj N)
     {Q : Modules.{u, u} B S hS Y.obj Y.property} (κ : (modulePushforward B S hS f).obj N ⟶ Q)
     {α : (modulePushforward B S hS f).obj M ⟶ Q} (hα : α = a ≫ κ)
-    {a' : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
+    {a' : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
           ((modulePushforward B S hS f).obj M) ⟶
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
           ((modulePushforward B S hS f).obj N)}
-    (ha : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map a = a')
-    {b' : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
+    (ha : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map a = a')
+    {b' : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
           ((modulePushforward B S hS f).obj N) ⟶
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj Q}
-    (hb : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map κ = b')
-    {β : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj Q}
+    (hb : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map κ = b')
+    {β : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
           ((modulePushforward B S hS f).obj M) ⟶
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj Q}
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj Q}
     (hβ : β =
-      ((a' : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
+      ((a' : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
             ((modulePushforward B S hS f).obj M) ⟶
           (smallEtaleDirectImage B S hS f).obj
-            ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj N)) ≫ b')) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map α = β :=
-  ((congrArg (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map hα).trans
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj N)) ≫ b')) :
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map α = β :=
+  ((congrArg (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map hα).trans
     ((moduleSheafFunctor_map_modulePushforward_comp B S hS f a κ).trans
       ((comp_congr₂ ha hb).trans
         (moduleSheafFunctor_modulePushforward_comp_mid B S hS f a' b')))).trans hβ.symm
@@ -291,10 +293,11 @@ theorem moduleSheafChartDirectImageUnitArrowModuleEnds_eq_comp (f : X ⟶ Y) {τ
     moduleSheafChartDirectImageUnitArrowModuleEnds B S hS f hτ F =
       (smallEtaleDirectImage B S hS f).map (moduleSheafRestrictionUnitApp B S hS τ hτ F) ≫
         (smallToposMorphismTypeU_comp B S hS τ f).hom.app
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).obj
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).obj
             ((etaleModulePullback.{u, u} B S hS τ hτ).obj F)) :=
   rfl
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

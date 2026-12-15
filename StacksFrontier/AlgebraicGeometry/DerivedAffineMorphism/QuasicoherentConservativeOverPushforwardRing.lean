@@ -97,7 +97,7 @@ theorem isZero_pullbackModules_obj_iff_of_isQuasicoherent [IsAffineHom f]
   refine ⟨fun h => ?_, fun h => Functor.map_isZero _ h⟩
   have := Stacks.AlgebraicGeometry.AffineQcohUnit.isIso_unit_app_of_isQuasicoherent f G hG
   exact (Functor.map_isZero (pushforwardModules.{u} f.base X.ringCatSheaf) h).of_iso
-    (asIso ((pullbackPushforwardAdjunction f).unit.app G))
+    (asIso ((AffineQcohEquivalence.pullbackPushforwardAdjunction f).unit.app G))
 
 /-! ### `Lg^*` detects vanishing on `D_QCoh(f_* 𝒪_X)` -/
 

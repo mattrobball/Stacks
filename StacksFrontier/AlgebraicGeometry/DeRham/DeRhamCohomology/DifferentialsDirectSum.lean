@@ -31,7 +31,9 @@ injective, so independence and spanning both transport.
 
 @[expose] public section
 
+namespace Stacks
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 universe u v w
 
@@ -57,3 +59,4 @@ theorem isInternal_gradedDifferentialComponent
       LinearEquiv.range]⟩
 
 end KaehlerDifferential
+end Stacks

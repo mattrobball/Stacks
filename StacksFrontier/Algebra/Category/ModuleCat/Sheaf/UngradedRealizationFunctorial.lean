@@ -447,7 +447,7 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C} {R : Sheaf J
 /-- A unital homomorphism of sheaves of graded algebras, read as one of the underlying graded
 algebras of presheaves of modules. The data are the same: only the sheaf conditions on the pieces
 are forgotten. -/
-def UnitalHom.toPresheafGradedAlgebraHom {A B : GradedAlgebra.{u, u} R} (f : UnitalHom A B) :
+def _root_.Stacks.SheafOfModules.GradedAlgebra.UnitalHom.toPresheafGradedAlgebraHom {A B : Stacks.SheafOfModules.GradedAlgebra.{u, u} R} (f : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B) :
     Stacks.GradedAlgebra.UnitalHom A.toPresheafGradedAlgebra B.toPresheafGradedAlgebra where
   app n := (f.app n).val
   map_mul i j U x y := f.map_mul i j U x y
@@ -455,16 +455,16 @@ def UnitalHom.toPresheafGradedAlgebraHom {A B : GradedAlgebra.{u, u} R} (f : Uni
 
 /-- **A unital homomorphism of sheaves of graded algebras, as a morphism of their ungraded
 realizations as sheaves of rings.** -/
-def ungradedSheafMap {A B : GradedAlgebra.{u, u} R} (f : UnitalHom A B) :
+def _root_.Stacks.SheafOfModules.GradedAlgebra.ungradedSheafMap {A B : Stacks.SheafOfModules.GradedAlgebra.{u, u} R} (f : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B) :
     A.ungradedSheaf ⟶ B.ungradedSheaf :=
   Stacks.GradedAlgebra.totalSheafMap J f.toPresheafGradedAlgebraHom
 
 omit [J.WEqualsLocallyBijective RingCat.{u}]
   [J.HasSheafCompose (CategoryTheory.forget RingCat.{u})] in
 /-- The morphism of ungraded realizations is the degreewise map on homogeneous local sections. -/
-lemma ungradedIncl_ungradedSheafMap {A B : GradedAlgebra.{u, u} R} (f : UnitalHom A B) {X : Cᵒᵖ}
+lemma _root_.Stacks.SheafOfModules.GradedAlgebra.ungradedIncl_ungradedSheafMap {A B : Stacks.SheafOfModules.GradedAlgebra.{u, u} R} (f : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B) {X : Cᵒᵖ}
     (i : ℤ) (x : (A.piece i).val.obj X) :
-    ((ungradedSheafMap f).hom.app X).hom (A.ungradedIncl i x) =
+    ((Stacks.SheafOfModules.GradedAlgebra.ungradedSheafMap f).hom.app X).hom (A.ungradedIncl i x) =
       B.ungradedIncl i ((f.app i).val.app X x) :=
   Stacks.GradedAlgebra.inclSheaf_totalSheafMap J f.toPresheafGradedAlgebraHom i x
 
@@ -472,8 +472,8 @@ omit [J.WEqualsLocallyBijective RingCat.{u}]
   [J.HasSheafCompose (CategoryTheory.forget RingCat.{u})] in
 /-- The morphism of ungraded realizations is compatible with the structure maps from the structure
 sheaf. -/
-lemma ungradedStructureMap_ungradedSheafMap {A B : GradedAlgebra.{u, u} R} (f : UnitalHom A B) :
-    A.ungradedStructureMap ≫ ungradedSheafMap f = B.ungradedStructureMap :=
+lemma _root_.Stacks.SheafOfModules.GradedAlgebra.ungradedStructureMap_ungradedSheafMap {A B : Stacks.SheafOfModules.GradedAlgebra.{u, u} R} (f : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B) :
+    A.ungradedStructureMap ≫ Stacks.SheafOfModules.GradedAlgebra.ungradedSheafMap f = B.ungradedStructureMap :=
   Sheaf.hom_ext
     (Stacks.GradedAlgebra.structureSheafHom_totalSheafMap J f.toPresheafGradedAlgebraHom)
 
@@ -481,14 +481,14 @@ variable [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
 
 /-- **A unital homomorphism of sheaves of graded algebras with commutative homogeneous
 multiplication, as a morphism of the ungraded realizations as sheaves of commutative rings.** -/
-def ungradedCommSheafMap {A B : GradedAlgebra.{u, u} R} (f : UnitalHom A B)
+def _root_.Stacks.SheafOfModules.GradedAlgebra.ungradedCommSheafMap {A B : Stacks.SheafOfModules.GradedAlgebra.{u, u} R} (f : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B)
     (hcA : ∀ (i j : ℤ) (W : Cᵒᵖ) (a : (A.piece i).val.obj W) (b : (A.piece j).val.obj W),
       HEq ((A.mul i j).app W a b) ((A.mul j i).app W b a))
     (hcB : ∀ (i j : ℤ) (W : Cᵒᵖ) (a : (B.piece i).val.obj W) (b : (B.piece j).val.obj W),
       HEq ((B.mul i j).app W a b) ((B.mul j i).app W b a)) :
     A.ungradedCommSheaf hcA ⟶ B.ungradedCommSheaf hcB :=
   Stacks.CommRingSheaf.sheafMap (A.mul_comm_ungradedSheaf hcA) (B.mul_comm_ungradedSheaf hcB)
-    (ungradedSheafMap f)
+    (Stacks.SheafOfModules.GradedAlgebra.ungradedSheafMap f)
 
 end SheafOfModules.GradedAlgebra
 
@@ -500,15 +500,15 @@ section Functoriality
 
 variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
   [HasSheafify J RingCat.{u}] [J.WEqualsLocallyBijective RingCat.{u}]
-  [J.HasSheafCompose (CategoryTheory.forget RingCat.{u})] {A B D : GradedAlgebra.{u, u} R}
+  [J.HasSheafCompose (CategoryTheory.forget RingCat.{u})] {A B D : Stacks.SheafOfModules.GradedAlgebra.{u, u} R}
 
 omit [HasSheafify J RingCat.{u}] [J.WEqualsLocallyBijective RingCat.{u}]
   [J.HasSheafCompose (CategoryTheory.forget RingCat.{u})] in
 /-- Reading the identity on the underlying graded algebra of presheaves of modules gives the
 identity. -/
 @[simp]
-lemma UnitalHom.toPresheafGradedAlgebraHom_id :
-    (UnitalHom.id A).toPresheafGradedAlgebraHom =
+lemma _root_.Stacks.SheafOfModules.GradedAlgebra.UnitalHom.toPresheafGradedAlgebraHom_id :
+    (Stacks.SheafOfModules.GradedAlgebra.UnitalHom.id A).toPresheafGradedAlgebraHom =
       Stacks.GradedAlgebra.UnitalHom.id A.toPresheafGradedAlgebra :=
   rfl
 
@@ -517,7 +517,7 @@ omit [HasSheafify J RingCat.{u}] [J.WEqualsLocallyBijective RingCat.{u}]
 /-- Reading a composite on the underlying graded algebras of presheaves of modules gives the
 composite. -/
 @[simp]
-lemma UnitalHom.toPresheafGradedAlgebraHom_comp (ψ : UnitalHom A B) (χ : UnitalHom B D) :
+lemma _root_.Stacks.SheafOfModules.GradedAlgebra.UnitalHom.toPresheafGradedAlgebraHom_comp (ψ : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B) (χ : Stacks.SheafOfModules.GradedAlgebra.UnitalHom B D) :
     (ψ.comp χ).toPresheafGradedAlgebraHom =
       ψ.toPresheafGradedAlgebraHom.comp χ.toPresheafGradedAlgebraHom :=
   rfl
@@ -525,40 +525,40 @@ lemma UnitalHom.toPresheafGradedAlgebraHom_comp (ψ : UnitalHom A B) (χ : Unita
 omit [J.WEqualsLocallyBijective RingCat.{u}]
   [J.HasSheafCompose (CategoryTheory.forget RingCat.{u})] in
 /-- **The ungraded realization of the identity is the identity.** -/
-lemma ungradedSheafMap_id : ungradedSheafMap (UnitalHom.id A) = 𝟙 A.ungradedSheaf :=
+lemma _root_.Stacks.SheafOfModules.GradedAlgebra.ungradedSheafMap_id : Stacks.SheafOfModules.GradedAlgebra.ungradedSheafMap (Stacks.SheafOfModules.GradedAlgebra.UnitalHom.id A) = 𝟙 A.ungradedSheaf :=
   Stacks.GradedAlgebra.totalSheafMap_id J
 
 omit [J.WEqualsLocallyBijective RingCat.{u}]
   [J.HasSheafCompose (CategoryTheory.forget RingCat.{u})] in
 /-- **The ungraded realization of a composite is the composite of the realizations.** -/
-lemma ungradedSheafMap_comp (ψ : UnitalHom A B) (χ : UnitalHom B D) :
-    ungradedSheafMap (ψ.comp χ) = ungradedSheafMap ψ ≫ ungradedSheafMap χ :=
+lemma _root_.Stacks.SheafOfModules.GradedAlgebra.ungradedSheafMap_comp (ψ : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B) (χ : Stacks.SheafOfModules.GradedAlgebra.UnitalHom B D) :
+    Stacks.SheafOfModules.GradedAlgebra.ungradedSheafMap (ψ.comp χ) = Stacks.SheafOfModules.GradedAlgebra.ungradedSheafMap ψ ≫ Stacks.SheafOfModules.GradedAlgebra.ungradedSheafMap χ :=
   Stacks.GradedAlgebra.totalSheafMap_comp J ψ.toPresheafGradedAlgebraHom
     χ.toPresheafGradedAlgebraHom
 
 /-- **The ungraded realization of the identity is the identity**, between the commutative
 lifts. -/
-lemma ungradedCommSheafMap_id
+lemma _root_.Stacks.SheafOfModules.GradedAlgebra.ungradedCommSheafMap_id
     (hcA : ∀ (i j : ℤ) (W : Cᵒᵖ) (a : (A.piece i).val.obj W) (b : (A.piece j).val.obj W),
       HEq ((A.mul i j).app W a b) ((A.mul j i).app W b a)) :
-    ungradedCommSheafMap (UnitalHom.id A) hcA hcA = 𝟙 (A.ungradedCommSheaf hcA) := by
+    Stacks.SheafOfModules.GradedAlgebra.ungradedCommSheafMap (Stacks.SheafOfModules.GradedAlgebra.UnitalHom.id A) hcA hcA = 𝟙 (A.ungradedCommSheaf hcA) := by
   refine Stacks.CommRingSheaf.sheaf_hom_ext (A.mul_comm_ungradedSheaf hcA) fun W x => ?_
-  exact Stacks.CommRingSheaf.app_eq_of_eq ungradedSheafMap_id W x
+  exact Stacks.CommRingSheaf.app_eq_of_eq Stacks.SheafOfModules.GradedAlgebra.ungradedSheafMap_id W x
 
 /-- **The ungraded realization of a composite is the composite of the realizations**, between the
 commutative lifts. -/
-lemma ungradedCommSheafMap_comp
+lemma _root_.Stacks.SheafOfModules.GradedAlgebra.ungradedCommSheafMap_comp
     (hcA : ∀ (i j : ℤ) (W : Cᵒᵖ) (a : (A.piece i).val.obj W) (b : (A.piece j).val.obj W),
       HEq ((A.mul i j).app W a b) ((A.mul j i).app W b a))
     (hcB : ∀ (i j : ℤ) (W : Cᵒᵖ) (a : (B.piece i).val.obj W) (b : (B.piece j).val.obj W),
       HEq ((B.mul i j).app W a b) ((B.mul j i).app W b a))
     (hcD : ∀ (i j : ℤ) (W : Cᵒᵖ) (a : (D.piece i).val.obj W) (b : (D.piece j).val.obj W),
       HEq ((D.mul i j).app W a b) ((D.mul j i).app W b a))
-    (ψ : UnitalHom A B) (χ : UnitalHom B D) :
-    ungradedCommSheafMap (ψ.comp χ) hcA hcD =
-      ungradedCommSheafMap ψ hcA hcB ≫ ungradedCommSheafMap χ hcB hcD := by
+    (ψ : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B) (χ : Stacks.SheafOfModules.GradedAlgebra.UnitalHom B D) :
+    Stacks.SheafOfModules.GradedAlgebra.ungradedCommSheafMap (ψ.comp χ) hcA hcD =
+      Stacks.SheafOfModules.GradedAlgebra.ungradedCommSheafMap ψ hcA hcB ≫ Stacks.SheafOfModules.GradedAlgebra.ungradedCommSheafMap χ hcB hcD := by
   refine Stacks.CommRingSheaf.sheaf_hom_ext (A.mul_comm_ungradedSheaf hcA) fun W x => ?_
-  exact Stacks.CommRingSheaf.app_eq_of_eq (ungradedSheafMap_comp ψ χ) W x
+  exact Stacks.CommRingSheaf.app_eq_of_eq (Stacks.SheafOfModules.GradedAlgebra.ungradedSheafMap_comp ψ χ) W x
 
 end Functoriality
 
@@ -569,28 +569,28 @@ namespace IsUniversal
 section Functorial
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
-  {M N L : SheafOfModules.{a} R} {A B D : GradedAlgebra.{t, a} R}
-  {P : ∀ B : GradedAlgebra.{t, a} R, (M ⟶ B.piece 1) → Prop}
-  {Q : ∀ B : GradedAlgebra.{t, a} R, (N ⟶ B.piece 1) → Prop}
+  {M N L : SheafOfModules.{a} R} {A B D : Stacks.SheafOfModules.GradedAlgebra.{t, a} R}
+  {P : ∀ B : Stacks.SheafOfModules.GradedAlgebra.{t, a} R, (M ⟶ B.piece 1) → Prop}
+  {Q : ∀ B : Stacks.SheafOfModules.GradedAlgebra.{t, a} R, (N ⟶ B.piece 1) → Prop}
   {ι : M ⟶ A.piece 1} {κ : N ⟶ B.piece 1}
 
 /-- **The comparison homomorphism induced by the identity is the identity**, by the uniqueness
 `SheafOfModules.GradedAlgebra.IsUniversal.descComp_unique`. -/
-theorem descComp_id (hA : IsUniversal P A ι) (hPA : P A (𝟙 M ≫ ι)) :
-    hA.descComp (𝟙 M) ι hPA = UnitalHom.id A :=
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.IsUniversal.descComp_id (hA : Stacks.SheafOfModules.GradedAlgebra.IsUniversal P A ι) (hPA : P A (𝟙 M ≫ ι)) :
+    hA.descComp (𝟙 M) ι hPA = Stacks.SheafOfModules.GradedAlgebra.UnitalHom.id A :=
   (hA.descComp_unique (𝟙 M) ι hPA
-    (by rw [UnitalHom.id_app, Category.comp_id, Category.id_comp])).symm
+    (by rw [Stacks.SheafOfModules.GradedAlgebra.UnitalHom.id_app, Category.comp_id, Category.id_comp])).symm
 
 /-- **The comparison homomorphism induced by a composite is the composite of the comparison
 homomorphisms.** -/
-theorem descComp_comp (hA : IsUniversal P A ι) (hB : IsUniversal Q B κ) (p : M ⟶ N) (q : N ⟶ L)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.IsUniversal.descComp_comp (hA : Stacks.SheafOfModules.GradedAlgebra.IsUniversal P A ι) (hB : Stacks.SheafOfModules.GradedAlgebra.IsUniversal Q B κ) (p : M ⟶ N) (q : N ⟶ L)
     (lam : L ⟶ D.piece 1) (hPB : P B (p ≫ κ)) (hQD : Q D (q ≫ lam))
     (hPD : P D ((p ≫ q) ≫ lam)) :
     hA.descComp (p ≫ q) lam hPD =
       (hA.descComp p κ hPB).comp (hB.descComp q lam hQD) :=
   (hA.descComp_unique (p ≫ q) lam hPD (by
-    rw [UnitalHom.comp_app, ← Category.assoc, descComp_extends, Category.assoc,
-      descComp_extends, Category.assoc])).symm
+    rw [Stacks.SheafOfModules.GradedAlgebra.UnitalHom.comp_app, ← Category.assoc, Stacks.SheafOfModules.GradedAlgebra.IsUniversal.descComp_extends, Category.assoc,
+      Stacks.SheafOfModules.GradedAlgebra.IsUniversal.descComp_extends, Category.assoc])).symm
 
 end Functorial
 

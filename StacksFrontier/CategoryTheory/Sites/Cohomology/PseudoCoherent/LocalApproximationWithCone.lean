@@ -36,13 +36,15 @@ on cohomology above `m` and epic in degree `m`
 * [Stacks Project, Tag 08FT](https://stacks.math.columbia.edu/tag/08FT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, v, w})
 variable [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{w}]
@@ -78,20 +80,21 @@ theorem exists_local_strictlyPerfect_approximation_with_cone
     intro j hj
     rw [HomologicalComplex.homologyMap_comp]
     have := hiso j hj
-    have := P.isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE m j hj
+    have := (HomologicalComplex.isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE P m j hj)
     infer_instance
   have hepi' : Epi (HomologicalComplex.homologyMap
       (P.ιStupidTrunc (ComplexShape.embeddingUpIntGE m) ≫ α) m) := by
     rw [HomologicalComplex.homologyMap_comp]
-    have := P.epi_homologyMap_ιStupidTrunc_embeddingUpIntGE m
+    have := (HomologicalComplex.epi_homologyMap_ιStupidTrunc_embeddingUpIntGE P m)
     infer_instance
   exact ⟨P.stupidTrunc (ComplexShape.embeddingUpIntGE m),
     Stacks.SheafOfModules.isStrictlyPerfect_stupidTrunc_general _
       (ComplexShape.embeddingUpIntGE m) hP,
-    fun i hi => P.isZero_X_stupidTrunc_embeddingUpIntGE m i hi,
+    fun i hi => (HomologicalComplex.isZero_X_stupidTrunc_embeddingUpIntGE P m i hi),
     P.ιStupidTrunc (ComplexShape.embeddingUpIntGE m) ≫ α, hiso', hepi', fun i hi =>
       CochainComplex.isZero_homology_mappingCone_of_approximation _ m hiso' hepi' i hi⟩
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

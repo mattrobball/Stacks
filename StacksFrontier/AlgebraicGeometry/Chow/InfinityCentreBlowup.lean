@@ -121,30 +121,30 @@ The strict transform of `T` is `Bl_𝒥 T` and it is a closed subscheme of `T ×
 (`AlgebraicGeometry.strictTransformBlowUpι`), whose projection to `Bl_ℐ S` is a closed immersion
 because `f` is. Uniqueness of the morphism over `S` identifies the resulting composite with the
 classifying morphism. -/
-theorem isClosedImmersion_blowUpLift_comp {T S : Scheme.{u}} (f : T ⟶ S) [IsClosedImmersion f]
+theorem _root_.Stacks.AlgebraicGeometry.isClosedImmersion_blowUpLift_comp {T S : Scheme.{u}} (f : T ⟶ S) [IsClosedImmersion f]
     (ℐ : S.IdealSheafData) (𝒥 : T.IdealSheafData) (hcomap : ℐ.comap f = 𝒥)
-    (hf : Stacks.Blowup.IsCartierOver ℐ (Over.mk (blowUpToBase 𝒥 ≫ f))) :
-    IsClosedImmersion (blowUpLift ℐ (blowUpToBase 𝒥 ≫ f) hf) := by
+    (hf : Stacks.Blowup.IsCartierOver ℐ (Over.mk (Stacks.AlgebraicGeometry.blowUpToBase 𝒥 ≫ f))) :
+    IsClosedImmersion (Stacks.AlgebraicGeometry.blowUpLift ℐ (Stacks.AlgebraicGeometry.blowUpToBase 𝒥 ≫ f) hf) := by
   subst hcomap
-  have h1 : pullback.snd f (blowUpToBase ℐ) ≫ blowUpToBase ℐ =
-      pullback.fst f (blowUpToBase ℐ) ≫ f := pullback.condition.symm
-  have h2 : strictTransformBlowUpι f ℐ ≫ pullback.fst f (blowUpToBase ℐ) =
-      pullback.fst (𝟙 T) (blowUpToBase (ℐ.comap f)) := strictTransformBlowUpι_fst f ℐ
-  have h3 : pullback.fst (𝟙 T) (blowUpToBase (ℐ.comap f)) =
-      pullback.snd (𝟙 T) (blowUpToBase (ℐ.comap f)) ≫ blowUpToBase (ℐ.comap f) := by
+  have h1 : pullback.snd f (Stacks.AlgebraicGeometry.blowUpToBase ℐ) ≫ Stacks.AlgebraicGeometry.blowUpToBase ℐ =
+      pullback.fst f (Stacks.AlgebraicGeometry.blowUpToBase ℐ) ≫ f := pullback.condition.symm
+  have h2 : Stacks.AlgebraicGeometry.strictTransformBlowUpι f ℐ ≫ pullback.fst f (Stacks.AlgebraicGeometry.blowUpToBase ℐ) =
+      pullback.fst (𝟙 T) (Stacks.AlgebraicGeometry.blowUpToBase (ℐ.comap f)) := Stacks.AlgebraicGeometry.strictTransformBlowUpι_fst f ℐ
+  have h3 : pullback.fst (𝟙 T) (Stacks.AlgebraicGeometry.blowUpToBase (ℐ.comap f)) =
+      pullback.snd (𝟙 T) (Stacks.AlgebraicGeometry.blowUpToBase (ℐ.comap f)) ≫ Stacks.AlgebraicGeometry.blowUpToBase (ℐ.comap f) := by
     rw [← pullback.condition, Category.comp_id]
-  have hw : (inv (pullback.snd (𝟙 T) (blowUpToBase (ℐ.comap f))) ≫
-      strictTransformBlowUpι f ℐ ≫ pullback.snd f (blowUpToBase ℐ)) ≫ blowUpToBase ℐ =
-      blowUpToBase (ℐ.comap f) ≫ f := by
+  have hw : (inv (pullback.snd (𝟙 T) (Stacks.AlgebraicGeometry.blowUpToBase (ℐ.comap f))) ≫
+      Stacks.AlgebraicGeometry.strictTransformBlowUpι f ℐ ≫ pullback.snd f (Stacks.AlgebraicGeometry.blowUpToBase ℐ)) ≫ Stacks.AlgebraicGeometry.blowUpToBase ℐ =
+      Stacks.AlgebraicGeometry.blowUpToBase (ℐ.comap f) ≫ f := by
     simp only [Category.assoc, h1]
-    rw [← Category.assoc (strictTransformBlowUpι f ℐ), h2, h3]
+    rw [← Category.assoc (Stacks.AlgebraicGeometry.strictTransformBlowUpι f ℐ), h2, h3]
     simp
-  rw [← blowUpLift_unique ℐ (blowUpToBase (ℐ.comap f) ≫ f) hf _ hw]
+  rw [← Stacks.AlgebraicGeometry.blowUpLift_unique ℐ (Stacks.AlgebraicGeometry.blowUpToBase (ℐ.comap f) ≫ f) hf _ hw]
   infer_instance
 
 /-- If the inverse image of `ℐ` along `f` is `𝒥`, an effective Cartier divisor, then `f` is
 Cartier over `ℐ`. -/
-private theorem isCartierOver_mk_of_comap_eq {T S : Scheme.{u}} (f : T ⟶ S)
+private theorem _root_.Stacks.AlgebraicGeometry.isCartierOver_mk_of_comap_eq {T S : Scheme.{u}} (f : T ⟶ S)
     (ℐ : S.IdealSheafData) (𝒥 : T.IdealSheafData) (h : ℐ.comap f = 𝒥)
     (h𝒥 : Stacks.Divisors.IsEffectiveCartierDivisor 𝒥) :
     Stacks.Blowup.IsCartierOver ℐ (Over.mk f) := by
@@ -158,20 +158,20 @@ supplied by the universal property of the blowup is a closed immersion.
 
 The blowup of `T` in `ℐ·𝒪_T` is `T` itself by Stacks 0807, so this is
 `AlgebraicGeometry.isClosedImmersion_blowUpLift_comp` composed with an isomorphism. -/
-theorem isClosedImmersion_blowUpLift {T S : Scheme.{u}} (f : T ⟶ S) [IsClosedImmersion f]
+theorem _root_.Stacks.AlgebraicGeometry.isClosedImmersion_blowUpLift {T S : Scheme.{u}} (f : T ⟶ S) [IsClosedImmersion f]
     (ℐ : S.IdealSheafData) (hf : Stacks.Blowup.IsCartierOver ℐ (Over.mk f)) :
-    IsClosedImmersion (blowUpLift ℐ f hf) := by
-  have : IsIso (blowUpToBase (ℐ.comap f)) :=
+    IsClosedImmersion (Stacks.AlgebraicGeometry.blowUpLift ℐ f hf) := by
+  have : IsIso (Stacks.AlgebraicGeometry.blowUpToBase (ℐ.comap f)) :=
     Stacks.Blowup.isIso_blowUpToBase_of_isEffectiveCartierDivisor _ hf
-  have hf' : Stacks.Blowup.IsCartierOver ℐ (Over.mk (blowUpToBase (ℐ.comap f) ≫ f)) :=
-    isCartierOver_mk_of_comap_eq _ _ _ (Scheme.IdealSheafData.comap_comp _ _ _)
+  have hf' : Stacks.Blowup.IsCartierOver ℐ (Over.mk (Stacks.AlgebraicGeometry.blowUpToBase (ℐ.comap f) ≫ f)) :=
+    Stacks.AlgebraicGeometry.isCartierOver_mk_of_comap_eq _ _ _ (Scheme.IdealSheafData.comap_comp _ _ _)
       (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal (ℐ.comap f))
-  have : IsClosedImmersion (blowUpLift ℐ (blowUpToBase (ℐ.comap f) ≫ f) hf') :=
-    isClosedImmersion_blowUpLift_comp f ℐ (ℐ.comap f) rfl hf'
-  have hw : (inv (blowUpToBase (ℐ.comap f)) ≫
-      blowUpLift ℐ (blowUpToBase (ℐ.comap f) ≫ f) hf') ≫ blowUpToBase ℐ = f := by
-    rw [Category.assoc, blowUpLift_comp, ← Category.assoc, IsIso.inv_hom_id, Category.id_comp]
-  rw [← blowUpLift_unique ℐ f hf _ hw]
+  have : IsClosedImmersion (Stacks.AlgebraicGeometry.blowUpLift ℐ (Stacks.AlgebraicGeometry.blowUpToBase (ℐ.comap f) ≫ f) hf') :=
+    Stacks.AlgebraicGeometry.isClosedImmersion_blowUpLift_comp f ℐ (ℐ.comap f) rfl hf'
+  have hw : (inv (Stacks.AlgebraicGeometry.blowUpToBase (ℐ.comap f)) ≫
+      Stacks.AlgebraicGeometry.blowUpLift ℐ (Stacks.AlgebraicGeometry.blowUpToBase (ℐ.comap f) ≫ f) hf') ≫ Stacks.AlgebraicGeometry.blowUpToBase ℐ = f := by
+    rw [Category.assoc, Stacks.AlgebraicGeometry.blowUpLift_comp, ← Category.assoc, IsIso.inv_hom_id, Category.id_comp]
+  rw [← Stacks.AlgebraicGeometry.blowUpLift_unique ℐ f hf _ hw]
   infer_instance
 
 end AlgebraicGeometry
@@ -193,7 +193,7 @@ ideal of `∞(Z)` along `∞ : X ⟶ 𝐏¹_X` is `ℐ`. -/
 @[simp]
 theorem comap_infinityCentreIdeal_lineInfinitySection :
     (infinityCentreIdeal ℐ).comap (lineInfinitySection X) = ℐ :=
-  Scheme.IdealSheafData.comap_map_of_isClosedImmersion ℐ (lineInfinitySection X)
+  AlgebraicGeometry.Scheme.IdealSheafData.comap_map_of_isClosedImmersion ℐ (lineInfinitySection X)
 
 /-- The centre `∞(Z)` is contained in the divisor at infinity `(𝐏¹_X)_∞`. -/
 theorem lineInfinityDivisor_le_infinityCentreIdeal :
@@ -224,12 +224,12 @@ theorem coe_support_infinityCentreIdeal_subset :
 /-- **The deformation space `W` of Stacks 0FBG**: the blowup of `𝐏¹_X` in the centre `∞(Z)`. -/
 @[stacks 0FBG "the scheme W, the blowup of 𝐏¹_X in the centre ∞(Z)"]
 def blowupAtInfinity : Scheme.{u} :=
-  blowUp (infinityCentreIdeal ℐ)
+  AlgebraicGeometry.blowUp (infinityCentreIdeal ℐ)
 
 /-- **The structure morphism `b : W ⟶ 𝐏¹_X`** of the blowup at infinity. -/
 @[stacks 0FBG "the structure morphism b : W ⟶ 𝐏¹_X of the blowup at infinity"]
 def blowupAtInfinityToLine : blowupAtInfinity ℐ ⟶ relativeProjectiveLine X :=
-  blowUpToBase (infinityCentreIdeal ℐ)
+  AlgebraicGeometry.blowUpToBase (infinityCentreIdeal ℐ)
 
 /-- The morphism `W ⟶ X`, the composite of `b` with the structure morphism of `𝐏¹_X`. -/
 def blowupAtInfinityToBase : blowupAtInfinity ℐ ⟶ X :=
@@ -239,7 +239,7 @@ def blowupAtInfinityToBase : blowupAtInfinity ℐ ⟶ X :=
 along `b`. -/
 @[stacks 0FBG "the exceptional divisor E ⊆ W of the blowup at infinity"]
 def exceptionalIdealAtInfinity : (blowupAtInfinity ℐ).IdealSheafData :=
-  exceptionalIdeal (infinityCentreIdeal ℐ)
+  AlgebraicGeometry.exceptionalIdeal (infinityCentreIdeal ℐ)
 
 /-- The ideal of the fibre at infinity `W_∞ ⊆ W`: the inverse image along `b` of the divisor at
 infinity `(𝐏¹_X)_∞`. -/
@@ -290,23 +290,23 @@ theorem exists_isEffectiveCartierDivisor_fibreIdealAtInfinity_eq :
 `X' ⟶ X ⟶ 𝐏¹_X` is the exceptional divisor of `X' ⟶ X`, hence an effective Cartier divisor. -/
 theorem isCartierOver_infinityCentreIdeal_blowUpToBase :
     Stacks.Blowup.IsCartierOver (infinityCentreIdeal ℐ)
-      (Over.mk (blowUpToBase ℐ ≫ lineInfinitySection X)) :=
-  isCartierOver_mk_of_comap_eq _ _ _
+      (Over.mk (AlgebraicGeometry.blowUpToBase ℐ ≫ lineInfinitySection X)) :=
+  AlgebraicGeometry.isCartierOver_mk_of_comap_eq _ _ _
     (by rw [Scheme.IdealSheafData.comap_comp, comap_infinityCentreIdeal_lineInfinitySection])
     (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal ℐ)
 
 /-- **The closed immersion `X' ⟶ W`** of the commutative square of Stacks 0FBG: the blowup `X'`
 of `X` in `Z` is the classifying morphism of `X' ⟶ X ⟶ 𝐏¹_X` for the centre `∞(Z)`. -/
 @[stacks 0FBG "the closed immersion X' ⟶ W of the square, X' the blowup of X in Z"]
-def blowUpToBlowupAtInfinity : blowUp ℐ ⟶ blowupAtInfinity ℐ :=
-  blowUpLift (infinityCentreIdeal ℐ) (blowUpToBase ℐ ≫ lineInfinitySection X)
+def blowUpToBlowupAtInfinity : AlgebraicGeometry.blowUp ℐ ⟶ blowupAtInfinity ℐ :=
+  AlgebraicGeometry.blowUpLift (infinityCentreIdeal ℐ) (AlgebraicGeometry.blowUpToBase ℐ ≫ lineInfinitySection X)
     (isCartierOver_infinityCentreIdeal_blowUpToBase ℐ)
 
 /-- The morphism `X' ⟶ W` from the blowup of `X` in `Z` to the blowup at infinity is a closed
 immersion. -/
 instance isClosedImmersion_blowUpToBlowupAtInfinity :
     IsClosedImmersion (blowUpToBlowupAtInfinity ℐ) :=
-  isClosedImmersion_blowUpLift_comp (lineInfinitySection X) (infinityCentreIdeal ℐ) ℐ
+  AlgebraicGeometry.isClosedImmersion_blowUpLift_comp (lineInfinitySection X) (infinityCentreIdeal ℐ) ℐ
     (comap_infinityCentreIdeal_lineInfinitySection ℐ)
     (isCartierOver_infinityCentreIdeal_blowUpToBase ℐ)
 
@@ -314,13 +314,13 @@ instance isClosedImmersion_blowUpToBlowupAtInfinity :
 @[stacks 0FBG "commutativity of the square X' ⟶ W ⟶ 𝐏¹_X = X' ⟶ X ⟶ 𝐏¹_X"]
 theorem blowUpToBlowupAtInfinity_comp :
     blowUpToBlowupAtInfinity ℐ ≫ blowupAtInfinityToLine ℐ =
-      blowUpToBase ℐ ≫ lineInfinitySection X :=
-  blowUpLift_comp (infinityCentreIdeal ℐ) (blowUpToBase ℐ ≫ lineInfinitySection X)
+      AlgebraicGeometry.blowUpToBase ℐ ≫ lineInfinitySection X :=
+  AlgebraicGeometry.blowUpLift_comp (infinityCentreIdeal ℐ) (AlgebraicGeometry.blowUpToBase ℐ ≫ lineInfinitySection X)
     (isCartierOver_infinityCentreIdeal_blowUpToBase ℐ)
 
 /-- `X' ⟶ W` is a morphism over `X`. -/
 theorem blowUpToBlowupAtInfinity_comp_toBase :
-    blowUpToBlowupAtInfinity ℐ ≫ blowupAtInfinityToBase ℐ = blowUpToBase ℐ := by
+    blowUpToBlowupAtInfinity ℐ ≫ blowupAtInfinityToBase ℐ = AlgebraicGeometry.blowUpToBase ℐ := by
   rw [blowupAtInfinityToBase, ← Category.assoc, blowUpToBlowupAtInfinity_comp, Category.assoc,
     lineInfinitySection_comp, Category.comp_id]
 
@@ -329,7 +329,7 @@ theorem blowUpToBlowupAtInfinity_comp_toBase :
 exceptional divisor of `X' ⟶ X`. -/
 @[stacks 0FBG "(3): X' ∩ E is the exceptional divisor of X' ⟶ X"]
 theorem comap_exceptionalIdealAtInfinity :
-    (exceptionalIdealAtInfinity ℐ).comap (blowUpToBlowupAtInfinity ℐ) = exceptionalIdeal ℐ := by
+    (exceptionalIdealAtInfinity ℐ).comap (blowUpToBlowupAtInfinity ℐ) = AlgebraicGeometry.exceptionalIdeal ℐ := by
   change ((infinityCentreIdeal ℐ).comap (blowupAtInfinityToLine ℐ)).comap
     (blowUpToBlowupAtInfinity ℐ) = _
   rw [← Scheme.IdealSheafData.comap_comp, blowUpToBlowupAtInfinity_comp,
@@ -358,7 +358,7 @@ theorem comap_infinityCentreIdeal_projectiveLineBaseChange :
     rw [← hsec, Scheme.Hom.ker_comp]
     rfl
   rw [hker,
-    Scheme.IdealSheafData.comap_map_of_isClosedImmersion (lineInfinityDivisor ℐ.subscheme)
+    AlgebraicGeometry.Scheme.IdealSheafData.comap_map_of_isClosedImmersion (lineInfinityDivisor ℐ.subscheme)
       (projectiveLineBaseChange ℐ.subschemeι)]
 
 /-- The inverse image of the centre `∞(Z)` on `𝐏¹_Z` is an effective Cartier divisor: it is the
@@ -366,7 +366,7 @@ divisor at infinity of `𝐏¹_Z`. -/
 theorem isCartierOver_infinityCentreIdeal_projectiveLineBaseChange :
     Stacks.Blowup.IsCartierOver (infinityCentreIdeal ℐ)
       (Over.mk (projectiveLineBaseChange ℐ.subschemeι)) :=
-  isCartierOver_mk_of_comap_eq _ _ _ (comap_infinityCentreIdeal_projectiveLineBaseChange ℐ)
+  AlgebraicGeometry.isCartierOver_mk_of_comap_eq _ _ _ (comap_infinityCentreIdeal_projectiveLineBaseChange ℐ)
     (lineInfinityDivisor_isEffectiveCartierDivisor ℐ.subscheme)
 
 /-- **Stacks 0FBG, assertion (8), the morphism.** The closed immersion `𝐏¹_Z ⟶ W`: the
@@ -375,13 +375,13 @@ pulls back to the divisor at infinity of `𝐏¹_Z`. -/
 @[stacks 0FBG "(8): the closed immersion 𝐏¹_Z ⟶ W"]
 def lineToBlowupAtInfinity :
     relativeProjectiveLine ℐ.subscheme ⟶ blowupAtInfinity ℐ :=
-  blowUpLift (infinityCentreIdeal ℐ) (projectiveLineBaseChange ℐ.subschemeι)
+  AlgebraicGeometry.blowUpLift (infinityCentreIdeal ℐ) (projectiveLineBaseChange ℐ.subschemeι)
     (isCartierOver_infinityCentreIdeal_projectiveLineBaseChange ℐ)
 
 /-- The morphism `𝐏¹_Z ⟶ W` to the blowup at infinity is a closed immersion. -/
 instance isClosedImmersion_lineToBlowupAtInfinity :
     IsClosedImmersion (lineToBlowupAtInfinity ℐ) :=
-  isClosedImmersion_blowUpLift _ _ _
+  AlgebraicGeometry.isClosedImmersion_blowUpLift _ _ _
 
 /-- **Stacks 0FBG, assertion (8), the triangle.** The composite of `𝐏¹_Z ⟶ W` with `b` is the
 inclusion morphism `𝐏¹_Z ⟶ 𝐏¹_X`. -/
@@ -389,7 +389,7 @@ inclusion morphism `𝐏¹_Z ⟶ 𝐏¹_X`. -/
 theorem lineToBlowupAtInfinity_comp :
     lineToBlowupAtInfinity ℐ ≫ blowupAtInfinityToLine ℐ =
       projectiveLineBaseChange ℐ.subschemeι :=
-  blowUpLift_comp (infinityCentreIdeal ℐ) (projectiveLineBaseChange ℐ.subschemeι)
+  AlgebraicGeometry.blowUpLift_comp (infinityCentreIdeal ℐ) (projectiveLineBaseChange ℐ.subschemeι)
     (isCartierOver_infinityCentreIdeal_projectiveLineBaseChange ℐ)
 
 /-! ### `b` is an isomorphism over `𝐀¹_X ∪ 𝐏¹_{X ∖ Z}` -/

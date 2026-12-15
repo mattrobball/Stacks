@@ -81,6 +81,7 @@ in the first and `T` in the second slot, and the projection to `X` is `pullback.
 * [Stacks Project, Tag 0AP4](https://stacks.math.columbia.edu/tag/0AP4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -88,8 +89,9 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S T : Scheme.{u}}
+variable {S T : AlgebraicGeometry.Scheme.{u}}
 
 /-- Let `X` and `Y` be schemes over `S`. The relative morphism functor
 `Mor_S(X, Y) : (Sch/S)ᵒᵖ ⥤ Set`, which sends an `S`-scheme `T` to the set of morphisms
@@ -101,44 +103,44 @@ condition for the fpqc topology",
   sga "3 IV 4.5.13" "Hom_S(X, special case",
   sga "3 VIII 1.7.1" "more general"]
 theorem isSheaf_relativeHom_fpqc (X Y : Over S) :
-    Presheaf.IsSheaf (Scheme.fpqcTopology.{u}.over S) (relativeHom X Y) :=
-  have : (prod.functor.obj X).IsContinuous (Scheme.fpqcTopology.{u}.over S)
-      (Scheme.fpqcTopology.{u}.over S) :=
+    Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S) (relativeHom X Y) :=
+  have : (prod.functor.obj X).IsContinuous (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S)
+      (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S) :=
     Functor.isContinuous_comp (Over.star X) (Over.forget X) _
-      ((Scheme.fpqcTopology.{u}.over S).over X) _
-  have : (Scheme.fpqcTopology.{u}.over S).Subcanonical :=
+      ((AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S).over X) _
+  have : (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S).Subcanonical :=
     GrothendieckTopology.subcanonical_over _ _
-  (prod.functor.obj X).op_comp_isSheaf_of_isSheaf (Scheme.fpqcTopology.{u}.over S)
-    (Scheme.fpqcTopology.{u}.over S) _
+  (prod.functor.obj X).op_comp_isSheaf_of_isSheaf (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S)
+    (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S) _
     ((isSheaf_iff_isSheaf_of_type _ _).2
       (GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable (yoneda.obj Y)))
 
 /-- A surjective flat morphism of schemes is an epimorphism: two morphisms out of its target
 which agree after precomposition with it are equal. -/
-theorem eq_of_comp_eq_of_surjective_of_flat {X Y Z : Scheme.{u}} (p : X ⟶ Y)
-    [Flat p] [Surjective p] {ψ ψ' : Y ⟶ Z} (h : p ≫ ψ = p ≫ ψ') : ψ = ψ' :=
-  have : Epi p := Flat.epi_of_flat_of_surjective p
+theorem eq_of_comp_eq_of_surjective_of_flat {X Y Z : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ Y)
+    [AlgebraicGeometry.Flat p] [AlgebraicGeometry.Surjective p] {ψ ψ' : Y ⟶ Z} (h : p ≫ ψ = p ≫ ψ') : ψ = ψ' :=
+  have : Epi p := AlgebraicGeometry.Flat.epi_of_flat_of_surjective p
   (cancel_epi p).1 h
 
 /-- For `f : T ⟶ S` surjective and flat, the base-change functor `Over S ⥤ Over T` is
 faithful. -/
-theorem faithful_overPullback (f : T ⟶ S) [Flat f] [Surjective f] :
+theorem faithful_overPullback (f : T ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Surjective f] :
     (Over.pullback f).Faithful := by
-  have : ∀ (Z : Scheme.{u}) (g : Z ⟶ S), Epi (pullback.fst g f) :=
-    fun _ g ↦ Flat.epi_of_flat_of_surjective (pullback.fst g f)
+  have : ∀ (Z : AlgebraicGeometry.Scheme.{u}) (g : Z ⟶ S), Epi (pullback.fst g f) :=
+    fun _ g ↦ AlgebraicGeometry.Flat.epi_of_flat_of_surjective (pullback.fst g f)
   infer_instance
 
 /-- Two morphisms `X ⟶ Y` out of a scheme `a : X ⟶ S` over `S` are equal as soon as they agree
 after composition with the projection `X ×_S T ⟶ X`, for a surjective flat `f : T ⟶ S`. -/
-theorem eq_of_pullbackFst_comp_eq (f : T ⟶ S) [Flat f] [Surjective f] {X Y : Scheme.{u}}
+theorem eq_of_pullbackFst_comp_eq (f : T ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Surjective f] {X Y : AlgebraicGeometry.Scheme.{u}}
     (a : X ⟶ S) {ψ ψ' : X ⟶ Y} (h : pullback.fst a f ≫ ψ = pullback.fst a f ≫ ψ') :
     ψ = ψ' :=
   eq_of_comp_eq_of_surjective_of_flat (pullback.fst a f) h
 
 /-- If `p : X' ⟶ X` is surjective, flat and quasi-compact and `g : X' ⟶ Z` has equal
 restrictions along the two projections of `X' ×_X X'`, then `g` factors through `p`. -/
-theorem exists_desc_of_surjective_flat_quasiCompact' {X' X Z : Scheme.{u}} (p : X' ⟶ X)
-    [Flat p] [Surjective p] [QuasiCompact p] (g : X' ⟶ Z)
+theorem exists_desc_of_surjective_flat_quasiCompact' {X' X Z : AlgebraicGeometry.Scheme.{u}} (p : X' ⟶ X)
+    [AlgebraicGeometry.Flat p] [AlgebraicGeometry.Surjective p] [AlgebraicGeometry.QuasiCompact p] (g : X' ⟶ Z)
     (hg : pullback.fst p p ≫ g = pullback.snd p p ≫ g) :
     ∃ ψ : X ⟶ Z, p ≫ ψ = g :=
   have : IsRegularEpi p := (isRegularEpi_iff_effectiveEpi p).mpr inferInstance
@@ -174,7 +176,7 @@ is exactly one morphism `ψ : X ⟶ Y` over `S` whose base change along `f` is `
 composite with the projection `X ×_S T ⟶ X` is that of `ψ₀` with `Y ×_S T ⟶ Y`. -/
 @[sga "1 VIII 5.2"]
 theorem existsUnique_desc_of_surjective_flat_quasiCompact (f : T ⟶ S)
-    [Flat f] [Surjective f] [QuasiCompact f] {X Y : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.QuasiCompact f] {X Y : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
     (ψ₀ : pullback a f ⟶ pullback b f)
     (hover : ψ₀ ≫ pullback.snd b f = pullback.snd a f)
     (hcan : pullback.fst (pullback.fst a f) (pullback.fst a f) ≫ ψ₀ ≫ pullback.fst b f =
@@ -193,7 +195,7 @@ the base changes along `f` of two `S`-schemes `W` and `W'` which is compatible w
 canonical descent data (`hcan`). Then `ψ₀` is the image under `CategoryTheory.Over.pullback f`
 of exactly one morphism `W ⟶ W'` of `S`-schemes. -/
 theorem existsUnique_overPullback_map_eq (f : T ⟶ S)
-    [Flat f] [Surjective f] [QuasiCompact f] {W W' : Over S}
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.QuasiCompact f] {W W' : Over S}
     (ψ₀ : (Over.pullback f).obj W ⟶ (Over.pullback f).obj W')
     (hcan : pullback.fst (pullback.fst W.hom f) (pullback.fst W.hom f) ≫
           ψ₀.left ≫ pullback.fst W'.hom f =
@@ -212,8 +214,8 @@ is compatible with the canonical descent data, as in
 `AlgebraicGeometry.existsUnique_desc_of_surjective_flat_quasiCompact`. Then there is exactly one
 morphism `ψ : X ⟶ Y` over `S` whose base change along `f` is `ψ₀`. -/
 theorem existsUnique_desc_of_surjective_flat_of_isAffine (f : T ⟶ S)
-    [IsAffine T] [IsAffine S] [Flat f] [Surjective f]
-    {X Y : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
+    [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Surjective f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
     (ψ₀ : pullback a f ⟶ pullback b f)
     (hover : ψ₀ ≫ pullback.snd b f = pullback.snd a f)
     (hcan : pullback.fst (pullback.fst a f) (pullback.fst a f) ≫ ψ₀ ≫ pullback.fst b f =
@@ -224,3 +226,4 @@ theorem existsUnique_desc_of_surjective_flat_of_isAffine (f : T ⟶ S)
 end AlgebraicGeometry
 
 end
+end Stacks

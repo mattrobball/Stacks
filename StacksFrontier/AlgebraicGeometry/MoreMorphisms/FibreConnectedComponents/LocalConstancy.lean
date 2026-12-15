@@ -50,9 +50,10 @@ Part (2) of [Stacks, Tag 0BDI] is
 * [Stacks Project, Tag 0BDI](https://stacks.math.columbia.edu/tag/0BDI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedStructureUnit
 
@@ -61,9 +62,10 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The structure sheaf of a scheme, as a complex concentrated in degree zero, is perfect. -/
-private theorem isPerfect_singleFunctor_unit (X : Scheme.{u}) :
+private theorem isPerfect_singleFunctor_unit (X : AlgebraicGeometry.Scheme.{u}) :
     RingedSpace.IsPerfect (X := X.toRingedSpace)
       ((DerivedCategory.singleFunctor X.Modules 0).obj
         (SheafOfModules.unit (structureSheafRing X.toRingedSpace))) :=
@@ -78,8 +80,8 @@ with geometrically reduced fibres: base change ([Stacks, Tag 0B91], from 0A1H) i
 derived fibre at a geometric point over `s` with `RΓ(X_{\bar s}, 𝒪)`, and on the geometric fibre
 the global functions count the connected components. -/
 theorem numGeometricConnectedComponents_eq_derivedFiberBetti
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f] [Flat f] [LocallyOfFinitePresentation f]
-    [GeometricallyReduced f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
+    [AlgebraicGeometry.GeometricallyReduced f]
     (hpc : RingedSpace.IsPseudoCoherent (X := S.toRingedSpace)
       ((derivedPushforward f.toLRSHom.toShHom).obj
         ((DerivedCategory.singleFunctor X.Modules 0).obj
@@ -92,16 +94,16 @@ theorem numGeometricConnectedComponents_eq_derivedFiberBetti
   let K := SeparableClosure κ
   let φ : κ ⟶ CommRingCat.of K := CommRingCat.ofHom (algebraMap κ K)
   let Y := geometricFiber f s K
-  let q : Y ⟶ Spec (CommRingCat.of K) := pullback.snd (f.fiberToSpecResidueField s) (Spec.map φ)
-  have hsq : IsPullback (pullback.fst (f.fiberToSpecResidueField s) (Spec.map φ) ≫ f.fiberι s) q
-      f (Spec.map φ ≫ S.fromSpecResidueField s) :=
-    (IsPullback.of_hasPullback (f.fiberToSpecResidueField s) (Spec.map φ)).paste_horiz
+  let q : Y ⟶ AlgebraicGeometry.Spec (CommRingCat.of K) := pullback.snd (f.fiberToSpecResidueField s) (AlgebraicGeometry.Spec.map φ)
+  have hsq : IsPullback (pullback.fst (f.fiberToSpecResidueField s) (AlgebraicGeometry.Spec.map φ) ≫ f.fiberι s) q
+      f (AlgebraicGeometry.Spec.map φ ≫ S.fromSpecResidueField s) :=
+    (IsPullback.of_hasPullback (f.fiberToSpecResidueField s) (AlgebraicGeometry.Spec.map φ)).paste_horiz
       (IsPullback.of_hasPullback f (S.fromSpecResidueField s))
   have hbc :=
     (ProperFlatBaseChange.isPerfect_derivedPushforward_and_isIso_derivedBaseChangeMap_of_flat
       f ⟨hlfp, hqc, hqs⟩ ‹_› ‹_› _ hE).2 _ q _ hsq
-  have : IsProper q := MorphismProperty.of_isPullback (P := @IsProper) hsq ‹_›
-  have : GeometricallyReduced q := MorphismProperty.of_isPullback (P := @GeometricallyReduced)
+  have : AlgebraicGeometry.IsProper q := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper) hsq ‹_›
+  have : AlgebraicGeometry.GeometricallyReduced q := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.GeometricallyReduced)
     hsq ‹_›
   have : (SheafOfModules.unit Y.ringCatSheaf).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isQuasicoherent_unit
@@ -111,22 +113,22 @@ theorem numGeometricConnectedComponents_eq_derivedFiberBetti
         ((DerivedCategory.singleFunctor X.Modules 0).obj
           (SheafOfModules.unit (structureSheafRing X.toRingedSpace))))) 0
   obtain ⟨β, -⟩ := @exists_derivedPullback_map_structureUnit_eq _ _ _ _
-    (pullback.fst (f.fiberToSpecResidueField s) (Spec.map φ) ≫ f.fiberι s).toLRSHom.toShHom
-    q.toLRSHom.toShHom f.toLRSHom.toShHom (Spec.map φ ≫ S.fromSpecResidueField s).toLRSHom.toShHom
+    (pullback.fst (f.fiberToSpecResidueField s) (AlgebraicGeometry.Spec.map φ) ≫ f.fiberι s).toLRSHom.toShHom
+    q.toLRSHom.toShHom f.toLRSHom.toShHom (AlgebraicGeometry.Spec.map φ ≫ S.fromSpecResidueField s).toLRSHom.toShHom
     (comp_toShHom_of_comm hsq.w) hbc
-  have hc : (Spec.map φ).toLRSHom.toShHom ≫ (S.fromSpecResidueField s).toLRSHom.toShHom =
-      (Spec.map φ ≫ S.fromSpecResidueField s).toLRSHom.toShHom := by
-    simp only [Scheme.Hom.comp_toLRSHom, LocallyRingedSpace.comp_toShHom]
+  have hc : (AlgebraicGeometry.Spec.map φ).toLRSHom.toShHom ≫ (S.fromSpecResidueField s).toLRSHom.toShHom =
+      (AlgebraicGeometry.Spec.map φ ≫ S.fromSpecResidueField s).toLRSHom.toShHom := by
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_toLRSHom, AlgebraicGeometry.LocallyRingedSpace.comp_toShHom]
   let e := (Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical
-      (Spec.map φ).toLRSHom.toShHom (S.fromSpecResidueField s).toLRSHom.toShHom).app
+      (AlgebraicGeometry.Spec.map φ).toLRSHom.toShHom (S.fromSpecResidueField s).toLRSHom.toShHom).app
       ((derivedPushforward f.toLRSHom.toShHom).obj
         ((DerivedCategory.singleFunctor X.Modules 0).obj
           (SheafOfModules.unit (structureSheafRing X.toRingedSpace)))) ≪≫
-    eqToIso (congrArg (fun k : (Spec (CommRingCat.of K)).toRingedSpace ⟶ S.toRingedSpace =>
+    eqToIso (congrArg (fun k : (AlgebraicGeometry.Spec (CommRingCat.of K)).toRingedSpace ⟶ S.toRingedSpace =>
       (derivedPullback k).obj ((derivedPushforward f.toLRSHom.toShHom).obj
         ((DerivedCategory.singleFunctor X.Modules 0).obj
           (SheafOfModules.unit (structureSheafRing X.toRingedSpace))))) hc) ≪≫ β
-  have h₂ := ((moduleSpecΓFunctor (R := CommRingCat.of K)).mapIso
+  have h₂ := ((AlgebraicGeometry.moduleSpecΓFunctor (R := CommRingCat.of K)).mapIso
     ((DerivedCategory.homologyFunctor _ 0).mapIso e)).toLinearEquiv.finrank_eq
   have h₃ := finrank_homology_derivedPushforward_eq_finrank_cohomologyOverField K q
     (SheafOfModules.unit Y.ringCatSheaf) 0
@@ -156,11 +158,11 @@ algebraically closed field; it gives Mathlib's `GeometricallyReduced f`, reduced
 change to every field, by `geometricallyReduced_iff_forall_isAlgClosed`. -/
 @[stacks 0E0N, ega "IV 15.5.7" "Flat", ega "IV 15.5.9" "(ii), special case"]
 theorem isLocallyConstant_numGeometricConnectedComponents
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f] [Flat f] [LocallyOfFinitePresentation f]
-    (hred : ∀ (k : Type u) [Field k] [IsAlgClosed k] (s : Spec (.of k) ⟶ S),
-      IsReduced (pullback f s)) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
+    (hred : ∀ (k : Type u) [Field k] [IsAlgClosed k] (s : AlgebraicGeometry.Spec (.of k) ⟶ S),
+      AlgebraicGeometry.IsReduced (Limits.pullback f s)) :
     IsLocallyConstant (numGeometricConnectedComponents f) := by
-  have : GeometricallyReduced f := (geometricallyReduced_iff_forall_isAlgClosed f).2 hred
+  have : AlgebraicGeometry.GeometricallyReduced f := (geometricallyReduced_iff_forall_isAlgClosed f).2 hred
   have hE := isPerfect_singleFunctor_unit X
   obtain ⟨hperf, -⟩ :=
     ProperFlatBaseChange.isPerfect_derivedPushforward_and_isIso_derivedBaseChangeMap_of_flat
@@ -197,3 +199,4 @@ theorem isLocallyConstant_numGeometricConnectedComponents
 end AlgebraicGeometry
 
 end
+end Stacks

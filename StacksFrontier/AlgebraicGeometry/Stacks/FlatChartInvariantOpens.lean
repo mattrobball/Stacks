@@ -34,15 +34,17 @@ substacks of the proof of Stacks 0DUS meet the hypotheses of Stacks 0DUQ.
 * [Stacks Project, Tag 0DUS](https://stacks.math.columbia.edu/tag/0DUS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace FlatChart
 
@@ -52,7 +54,7 @@ private theorem comp_mem_subspaceOfOpens_iff {T V W : BigFppfOver B S hS} (r : T
     r ≫ s ∈ (Space.subspaceOfOpens B S hS W Q).obj (op T) ↔
       ∀ y, (BigFppfOver.toScheme B S hS).map r y ∈ (BigFppfOver.toScheme B S hS).map s ⁻¹ᵁ Q := by
   rw [Space.mem_subspaceOfOpens_iff]
-  simp only [Functor.map_comp, Scheme.Hom.comp_apply]
+  simp only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
   rfl
 
 /-- **Invariance of the subspace of an invariant open.** If two morphisms `s t : V ⟶ W` of the
@@ -87,7 +89,7 @@ theorem exists_covering_subspaceOfOpens {W : BigFppfOver B S hS} {I : Type*}
       infer_instance
     · obtain ⟨i, hi⟩ := hQ ((BigFppfOver.toScheme B S hS).map u x)
       refine ⟨i, ?_⟩
-      rw [Space.openSubHom_toScheme, Scheme.Opens.range_ι]
+      rw [Space.openSubHom_toScheme, AlgebraicGeometry.Scheme.Opens.range_ι]
       exact hi
   · rintro V k ⟨_, g, _, ⟨i⟩, rfl⟩
     refine ⟨i, ?_⟩
@@ -95,7 +97,7 @@ theorem exists_covering_subspaceOfOpens {W : BigFppfOver B S hS} {I : Type*}
       (Space.subspaceOfOpens B S hS W (Q i)).obj (op V)
     rw [comp_mem_subspaceOfOpens_iff]
     intro y
-    rw [Functor.map_comp, Scheme.Hom.comp_apply, Space.openSubHom_toScheme]
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, Space.openSubHom_toScheme]
     exact ((BigFppfOver.toScheme B S hS).map g y).property
 
 /-- **The restriction of an étale 1-morphism representable by algebraic spaces to an open
@@ -125,3 +127,4 @@ end FlatChart
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

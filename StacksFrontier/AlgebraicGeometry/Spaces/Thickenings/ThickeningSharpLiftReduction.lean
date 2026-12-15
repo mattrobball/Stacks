@@ -76,7 +76,7 @@ universe u uu uu' vv vv' ww ww'
 
 namespace Stacks.Sheaves.ToposPullback
 
-open CategoryTheory.Sheaf
+open _root_.CategoryTheory.Sheaf
 
 variable {Cc : Type uu} [Category.{vv} Cc] {Dd : Type uu'} [Category.{vv'} Dd]
   (J : GrothendieckTopology Cc) {K : GrothendieckTopology Dd}
@@ -108,32 +108,32 @@ theorem app_pullbackRingSheafMap_pullbackModuleMap_eq_zero
     (pullbackRingSheafMap J Φ ρ).hom.app V
         (show ToType ((pullbackRingSheaf J Φ O).obj.obj V) from
           ((pullbackModuleMap J Φ O φ).val.app V).hom m) = 0 := by
-  set g := (moduleSheafFunctor O).map φ with hg
+  set g := (CategoryTheory.Sheaf.moduleSheafFunctor O).map φ with hg
   have h : g ≫ (sheafCompose K (CategoryTheory.forget RingCat.{ww'})).map ρ =
-      g ≫ (0 : Sheaf.ringSheaf O ⟶ Sheaf.ringSheaf O') := by
-    refine Sheaf.hom_ext_sections fun Y n ↦ ?_
-    have e1 : (Sheaf.sectionsFunctor K Y).map
+      g ≫ (0 : CategoryTheory.Sheaf.ringSheaf O ⟶ CategoryTheory.Sheaf.ringSheaf O') := by
+    refine CategoryTheory.Sheaf.hom_ext_sections fun Y n ↦ ?_
+    have e1 : (CategoryTheory.Sheaf.sectionsFunctor K Y).map
           (g ≫ (sheafCompose K (CategoryTheory.forget RingCat.{ww'})).map ρ) n =
         ρ.hom.app Y (show ToType (O.obj.obj Y) from (φ.val.app Y).hom n) :=
-      (Sheaf.sectionsFunctor K Y).map_comp_apply _ _ n
-    have e2 : (Sheaf.sectionsFunctor K Y).map
-          (g ≫ (0 : Sheaf.ringSheaf O ⟶ Sheaf.ringSheaf O')) n = 0 :=
-      ((Sheaf.sectionsFunctor K Y).map_comp_apply g
-          (0 : Sheaf.ringSheaf O ⟶ Sheaf.ringSheaf O') n).trans
-        (Sheaf.sectionsFunctor_map_hom_ringZero Y _)
+      (CategoryTheory.Sheaf.sectionsFunctor K Y).map_comp_apply _ _ n
+    have e2 : (CategoryTheory.Sheaf.sectionsFunctor K Y).map
+          (g ≫ (0 : CategoryTheory.Sheaf.ringSheaf O ⟶ CategoryTheory.Sheaf.ringSheaf O')) n = 0 :=
+      ((CategoryTheory.Sheaf.sectionsFunctor K Y).map_comp_apply g
+          (0 : CategoryTheory.Sheaf.ringSheaf O ⟶ CategoryTheory.Sheaf.ringSheaf O') n).trans
+        (CategoryTheory.Sheaf.sectionsFunctor_map_hom_ringZero Y _)
     rw [e1, e2, hzero Y n]
     rfl
   have hval : (pullbackRingSheafMap J Φ ρ).hom.app V
       (show ToType ((pullbackRingSheaf J Φ O).obj.obj V) from
         ((pullbackModuleMap J Φ O φ).val.app V).hom m) =
-      (Φ ⋙ Sheaf.sectionsFunctor J V).map
+      (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J V).map
         (g ≫ (sheafCompose K (CategoryTheory.forget RingCat.{ww'})).map ρ) m :=
-    ((Φ ⋙ Sheaf.sectionsFunctor J V).map_comp_apply g
+    ((Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J V).map_comp_apply g
       ((sheafCompose K (CategoryTheory.forget RingCat.{ww'})).map ρ) m).symm
   rw [hval, h]
-  exact ((Φ ⋙ Sheaf.sectionsFunctor J V).map_comp_apply g
-      (0 : Sheaf.ringSheaf O ⟶ Sheaf.ringSheaf O') m).trans
-    (Sheaf.map_hom_ringZero (Φ ⋙ Sheaf.sectionsFunctor J V) _)
+  exact ((Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J V).map_comp_apply g
+      (0 : CategoryTheory.Sheaf.ringSheaf O ⟶ CategoryTheory.Sheaf.ringSheaf O') m).trans
+    (CategoryTheory.Sheaf.map_hom_ringZero (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J V) _)
 
 end Stacks.Sheaves.ToposPullback
 
@@ -165,12 +165,12 @@ namespace AlgebraicGeometry.Space
 
 open Stacks.Sites
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X W : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
-  (W₀ : ClosedSubspaces B S hS W.obj)
-  (e₀ : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶
-    (⟨W₀.val.toFunctor, W₀.property.1⟩ : AlgebraicSpaces B S hS))
-  (hZ : IsFirstOrderThickening B S hS X Z.val)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj)
+  (W₀ : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS W.obj)
+  (e₀ : (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) ⟶
+    (⟨W₀.val.toFunctor, W₀.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS))
+  (hZ : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening B S hS X Z.val)
 
 /-- **The reduction kills the ideal of values.**  The ideal of values is the direct image along
 `e₀` of the conormal module, included into `i^{-1}𝒪_X`, and the conormal module is exactly the
@@ -178,36 +178,36 @@ kernel of `i^♯ : i^{-1}𝒪_X ⟶ 𝒪_Z`
 (`AlgebraicGeometry.Space.app_conormalInverseImageι_eq_zero`); the transport along the direct
 image preserves that, by
 `Stacks.Sheaves.ToposPullback.app_pullbackRingSheafMap_pullbackModuleMap_eq_zero`. -/
-theorem app_reduction_restrictedSquareZeroValues_ι_eq_zero
-    (V : (SmallEtale B S hS (⟨W₀.val.toFunctor, W₀.property.1⟩ : AlgebraicSpaces B S hS).obj)ᵒᵖ)
-    (m : ((modulePushforward B S hS e₀).obj (conormalModule B S hS X Z)).val.obj V) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.app_reduction_restrictedSquareZeroValues_ι_eq_zero
+    (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (⟨W₀.val.toFunctor, W₀.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS).obj)ᵒᵖ)
+    (m : ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS e₀).obj (Stacks.AlgebraicGeometry.Space.conormalModule B S hS X Z)).val.obj V) :
     (pullbackRingSheafMap
-          (SmallEtale.topology B S hS
-            (⟨W₀.val.toFunctor, W₀.property.1⟩ : AlgebraicSpaces B S hS).obj)
-          (smallToposMorphismTypeU B S hS e₀).pushforward
-          (structureSharpRingInverseImage B S hS
-            (subspaceInclusion B S hS X Z))).hom.app V
-        ((restrictedSquareZeroValues B S hS Z W₀ e₀ hZ).ι m) = 0 :=
+          (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS
+            (⟨W₀.val.toFunctor, W₀.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS).obj)
+          (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS e₀).pushforward
+          (Stacks.AlgebraicGeometry.Space.structureSharpRingInverseImage B S hS
+            (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z))).hom.app V
+        ((Stacks.AlgebraicGeometry.Space.restrictedSquareZeroValues B S hS Z W₀ e₀ hZ).ι m) = 0 :=
   app_pullbackRingSheafMap_pullbackModuleMap_eq_zero
-    (SmallEtale.topology B S hS (⟨W₀.val.toFunctor, W₀.property.1⟩ : AlgebraicSpaces B S hS).obj)
-    (smallToposMorphismTypeU B S hS e₀).pushforward
-    (conormalInverseImageι B S hS Z hZ)
-    (structureSharpRingInverseImage B S hS (subspaceInclusion B S hS X Z)) V
-    (app_conormalInverseImageι_eq_zero B S hS Z hZ) m
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (⟨W₀.val.toFunctor, W₀.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS).obj)
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS e₀).pushforward
+    (Stacks.AlgebraicGeometry.Space.conormalInverseImageι B S hS Z hZ)
+    (Stacks.AlgebraicGeometry.Space.structureSharpRingInverseImage B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)) V
+    (Stacks.AlgebraicGeometry.Space.app_conormalInverseImageι_eq_zero B S hS Z hZ) m
 
-variable {Y T : AlgebraicSpaces B S hS} (b : Y ⟶ T)
-  {A : Sheaf (SmallEtale.topology B S hS Y.obj) RingCat.{u}}
-  {q : A ⟶ structureRingSheaf B S hS Y} [Sheaf.IsLocallySurjective q]
-  {X' : AlgebraicSpaces B S hS} (aa : X' ⟶ Y) (Cm : Modules B S hS X'.obj X'.property)
-  {E : SquareZeroValues ((modulePushforward B S hS aa).obj Cm)}
+variable {Y T : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (b : Y ⟶ T)
+  {A : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) RingCat.{u}}
+  {q : A ⟶ Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y} [Sheaf.IsLocallySurjective q]
+  {X' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (aa : X' ⟶ Y) (Cm : Stacks.AlgebraicGeometry.Space.Modules B S hS X'.obj X'.property)
+  {E : SquareZeroValues ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS aa).obj Cm)}
   (f : A ⟶ E.ambient)
-  (ι_smul : ∀ (V : (SmallEtale B S hS Y.obj)ᵒᵖ) (x : A.obj.obj V)
-    (m : ((modulePushforward B S hS aa).obj Cm).val.obj V),
+  (ι_smul : ∀ (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ) (x : A.obj.obj V)
+    (m : ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS aa).obj Cm).val.obj V),
     E.ι (@HSMul.hSMul
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS Y.obj Y.property).O).obj.obj V)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).O).obj.obj V)
       _ _ _ (q.hom.app V x) m) = f.hom.app V x * E.ι m)
-  (θ : (modulePullback B S hS aa).obj (sheafOfDifferentials B S hS b) ⟶ Cm)
+  (θ : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS aa).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b) ⟶ Cm)
 
 omit [Sheaf.IsLocallySurjective q] in
 /-- **The second solution of the pair attached to an `𝒪_X`-linear map has the same composite
@@ -215,13 +215,13 @@ with a morphism killing the ideal of values as the first.**  This is
 `Stacks.Sites.derivationActionHom_comp_eq` at the pair
 `AlgebraicGeometry.Space.liftDifferenceDataOfHom`, so that a consumer never has to see the
 underlying `Stacks.Sites.derivationActionHom`. -/
-theorem liftDifferenceDataOfHom_g_comp_eq
-    {Aa : Sheaf (SmallEtale.topology B S hS Y.obj) RingCat.{u}} (ρ : E.ambient ⟶ Aa)
-    (hρ : ∀ (V : (SmallEtale B S hS Y.obj)ᵒᵖ)
-      (m : ((modulePushforward B S hS aa).obj Cm).val.obj V), ρ.hom.app V (E.ι m) = 0) :
-    (liftDifferenceDataOfHom B S hS b aa Cm f ι_smul θ).g ≫ ρ = f ≫ ρ :=
-  derivationActionHom_comp_eq E f (derivationFamilyOfHom B S hS b aa Cm θ)
-    (derivationFamilyOfHom_mul B S hS b aa Cm θ) (derivationFamilyOfHom_map B S hS b aa Cm θ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.liftDifferenceDataOfHom_g_comp_eq
+    {Aa : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) RingCat.{u}} (ρ : E.ambient ⟶ Aa)
+    (hρ : ∀ (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ)
+      (m : ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS aa).obj Cm).val.obj V), ρ.hom.app V (E.ι m) = 0) :
+    (Stacks.AlgebraicGeometry.Space.liftDifferenceDataOfHom B S hS b aa Cm f ι_smul θ).g ≫ ρ = f ≫ ρ :=
+  derivationActionHom_comp_eq E f (Stacks.AlgebraicGeometry.Space.derivationFamilyOfHom B S hS b aa Cm θ)
+    (Stacks.AlgebraicGeometry.Space.derivationFamilyOfHom_mul B S hS b aa Cm θ) (Stacks.AlgebraicGeometry.Space.derivationFamilyOfHom_map B S hS b aa Cm θ)
     ι_smul ρ hρ
 
 end AlgebraicGeometry.Space

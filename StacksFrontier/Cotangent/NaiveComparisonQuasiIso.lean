@@ -66,7 +66,7 @@ universe u v
 
 namespace Stacks.Cotangent
 
-open CommAlgCat
+open _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A)
 
@@ -89,7 +89,7 @@ unifier would be asked to see through the standard resolution evaluated at a sim
 does not do within the elaboration budget; stated for a variable `n` it is immediate, and the two
 spellings are never mixed again, every composite below matching on the nose. -/
 def cotangentTermIsoCotangentSpace (n : SimplexCategoryᵒᵖ) :
-    cotangentTerm A B n ≅ ModuleCat.of ↥B ((conormalExtension A B n).CotangentSpace) :=
+    CommAlgCat.cotangentTerm A B n ≅ ModuleCat.of ↥B ((conormalExtension A B n).CotangentSpace) :=
   Iso.refl _
 
 /-- **The map `d` in simplicial degree `n`, read through that identification, is
@@ -102,7 +102,7 @@ theorem conormalToCotangentApp_comp_cotangentTermIso (n : SimplexCategoryᵒᵖ)
 /-- In cohomological degree `0` the two-term complex at `P₀ → B` is the degree-zero term of the
 cotangent complex: both are `Ω[P₀⁄A] ⊗[P₀] B`. -/
 def cotangentXZeroIsoNaiveXZero :
-    (cotangentComplex A B).X 0 ≅
+    (CommAlgCat.cotangentComplex A B).X 0 ≅
       (Algebra.Extension.naiveComplex (conormalExtension A B (op ⦋0⦌))).X 0 :=
   cotangentComplexXZeroIso A B ≪≫ cotangentTermIsoCotangentSpace A B (op ⦋0⦌) ≪≫
     (Algebra.Extension.naiveComplexXZeroIso (conormalExtension A B (op ⦋0⦌))).symm

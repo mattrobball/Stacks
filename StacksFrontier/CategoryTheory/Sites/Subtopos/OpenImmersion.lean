@@ -44,7 +44,8 @@ Tags covered: 08M0.
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe w v u v' u'
 
@@ -100,3 +101,4 @@ def IsOpenImmersionOfSlicePushforward
   f.IsEmbedding ∧ OpenSubtopos.IsOpenSubtoposOfSlicePushforward J f.pushforward.essImage
 
 end MorphismOfTopoi
+end Stacks

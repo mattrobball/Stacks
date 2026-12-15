@@ -20,7 +20,8 @@ object `K`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace DerivedCompletionReflection
 
@@ -120,3 +121,4 @@ theorem isDerivedComplete_obj₃_of_distTriang [HasProductsOfShape ℕ 𝒟] {X 
   fun f hf ↦ isDerivedCompleteAt_obj₃_of_distTriang h (hX f hf) (hY f hf)
 
 end DerivedCompletionReflection
+end Stacks

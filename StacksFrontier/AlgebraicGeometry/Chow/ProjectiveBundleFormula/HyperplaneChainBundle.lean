@@ -63,10 +63,10 @@ theorem HasHyperplaneChain.of_isPullback {n : ℕ} {P U : Scheme.{u}} {π : P �
   have hL' : AlgebraicGeometry.SheafOfModules.IsInvertible P'.sheaf.obj
       P'.ringCatSheaf.property L' :=
     Stacks.UFDExtensionGlobal.isInvertible_of_iso e.symm hLp
-  refine ⟨hL', fun j => Scheme.Modules.Hom.app e.inv ⊤ (pullbackGlobalSections g' L (σ j)), ?_⟩
+  refine ⟨hL', fun j => Scheme.Modules.Hom.app e.inv ⊤ (AlgebraicGeometry.pullbackGlobalSections g' L (σ j)), ?_⟩
   convert hc.of_isPullback hsq using 2 with j
   rw [← Stacks.Divisors.zeroScheme_pullback]
-  exact AlgebraicGeometry.zeroScheme_eq_of_iso e (Scheme.Modules.app_inv_app e.symm ⊤ _)
+  exact AlgebraicGeometry.zeroScheme_eq_of_iso e (AlgebraicGeometry.Scheme.Modules.app_inv_app e.symm ⊤ _)
 
 /-- A hyperplane chain of sections transported along an isomorphism of total spaces over the
 base. -/

@@ -48,15 +48,17 @@ of `X` supplies, through the `isPullback` field of
   cartesian base-change functor on spaces-étale sites.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 09ZX, at a chosen fibre product.** Let `G ⊂ X` be a thickening of algebraic
 spaces over `S` with inclusion `i : G ⟶ X`, let `φ : U ⟶ X` be any morphism, and let
@@ -82,7 +84,7 @@ theorem isThickening_range_of_isPullback {X U P : AlgebraicSpaces B S hS}
     (sq : IsPullback q p φ (IsThickening.inclusion B S hS hG)) :
     IsThickening B S hS U (Subfunctor.range q.hom) := by
   have hrange : Subfunctor.range q.hom = G.preimage φ.hom :=
-    (Subfunctor.range_eq_preimage_of_isPullback
+    (CategoryTheory.Subfunctor.range_eq_preimage_of_isPullback
         (AlgebraicSpaces.isPullback_hom B S hS sq)).trans
       (congrArg (fun T : Subfunctor X.obj => T.preimage φ.hom) (Subfunctor.range_ι G))
   exact hrange ▸ isThickening_preimage B S hS G φ hG
@@ -90,3 +92,4 @@ theorem isThickening_range_of_isPullback {X U P : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

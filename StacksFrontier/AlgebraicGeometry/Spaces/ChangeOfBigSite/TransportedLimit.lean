@@ -38,19 +38,21 @@ system. Fibre products are carried to fibre products up to isomorphisms on the l
 * [Stacks Project, Tag 07SD](https://stacks.math.columbia.edu/tag/07SD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Transported fibre products -/
 
 section Pullback
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S)
 
 /-- **A cartesian square of algebraic spaces, transported to the larger site and composed with
@@ -76,7 +78,7 @@ end Pullback
 
 section Limit
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {I : Type u} [Category.{u} I] [IsCofiltered I]
 variable (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 variable (hD : ∀ i, IsAlgebraicSpace B S hS (D.obj i))
@@ -128,3 +130,4 @@ end Limit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

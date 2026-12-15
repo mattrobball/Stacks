@@ -53,9 +53,10 @@ local instance both in the type and in the body of the structure functor.
 * [Stacks Project, Tag 0ET1](https://stacks.math.columbia.edu/tag/0ET1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation.Examples
 
@@ -122,3 +123,4 @@ end RepresentationDeformationSituation
 end Deformation.Examples
 
 end
+end Stacks

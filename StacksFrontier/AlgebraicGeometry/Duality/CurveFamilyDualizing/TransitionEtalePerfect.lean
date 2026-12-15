@@ -17,14 +17,16 @@ composite, through the pointwise Tor bound of Stacks 0B66), and `𝒪_Y ⊗ᴸ L
 (Stacks 0FPT).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- The standard model of `D(𝒪_T)`, for `letI`. -/
 local macro "stdᴰ[" T:term "]" : term =>
@@ -38,21 +40,21 @@ local macro "stdOpens[" T:term "]" : term =>
 /-- **Relative perfectness along a flat morphism locally of finite presentation.** If `K` is
 `S`-perfect for `g : X ⟶ S` and `f : Y ⟶ X` is flat and locally of finite presentation, then
 `Lf^*K` is `S`-perfect for `f ≫ g`. -/
-theorem isPerfectRelativeTo_comp_derivedPullback {X Y S : Scheme.{u}} (g : X ⟶ S) (f : Y ⟶ X)
-    [Flat g] [LocallyOfFinitePresentation g] [Flat f] [LocallyOfFinitePresentation f]
+theorem isPerfectRelativeTo_comp_derivedPullback {X Y S : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ S) (f : Y ⟶ X)
+    [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFinitePresentation g] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (K : @DerivedCategory (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace) _ _
       stdᴰ[X.toRingedSpace])
     (hK : letI := stdᴰ[X.toRingedSpace]
       letI := stdᴰ[RingedSpace.inverseImage S.toRingedSpace g.base]
       letI := stdOpens[RingedSpace.inverseImage S.toRingedSpace g.base]
-      g.IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily _) K) :
+      (IsPerfectRelativeTo g (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily _) K)) :
     letI := stdᴰ[Y.toRingedSpace]
     letI := HasDerivedCategory.standard (SheafOfModules (structureSheafRing X.toSheafedSpace))
     letI := HasDerivedCategory.standard (SheafOfModules (structureSheafRing Y.toSheafedSpace))
     letI := stdᴰ[RingedSpace.inverseImage S.toRingedSpace (f ≫ g).base]
     letI := stdOpens[RingedSpace.inverseImage S.toRingedSpace (f ≫ g).base]
-    (f ≫ g).IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily _)
-      ((derivedPullback f.toLRSHom.toShHom).obj K) := by
+    (IsPerfectRelativeTo (f ≫ g) (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily _)
+      ((derivedPullback f.toLRSHom.toShHom).obj K)) := by
   let := stdᴰ[Y.toRingedSpace]
   let := stdᴰ[RingedSpace.inverseImage S.toRingedSpace (f ≫ g).base]
   let := stdOpens[RingedSpace.inverseImage S.toRingedSpace (f ≫ g).base]
@@ -73,3 +75,4 @@ theorem isPerfectRelativeTo_comp_derivedPullback {X Y S : Scheme.{u}} (g : X ⟶
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

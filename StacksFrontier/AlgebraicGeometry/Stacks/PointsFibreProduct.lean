@@ -67,11 +67,13 @@ algebraic-stacks form is
 * [Stacks Project, Tag 04TF](https://stacks.math.columbia.edu/tag/04TF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v t
 
@@ -82,16 +84,16 @@ square maps to `P` as a cone — that is, as soon as there are a 1-morphism `k` 
 2-cells comparing the two projections. Neither invertibility of the comparison 2-cells nor any
 compatibility between them is needed. -/
 theorem exists_point_of_coneHom'
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒵 𝒳 𝒴 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) t) (max u v)}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒵 𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) t) (max u v)}
       (BigFppfOver B S hS)}
     {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴}
-    (P : Bicategory.TwoCommSq g f)
-    (k : (CatFiberedInGroupoids.twoFibreProductSquare.{u, v, u + 1, t} g f).pt ⟶ P.pt)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f)
+    (k : (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, v, u + 1, t} g f).pt ⟶ P.pt)
     (ηfst :
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, v, u + 1, t} g f).fst ⟶ k ≫ P.fst)
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, v, u + 1, t} g f).fst ⟶ k ≫ P.fst)
     (ηsnd :
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, v, u + 1, t} g f).snd ⟶ k ≫ P.snd)
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, v, u + 1, t} g f).snd ⟶ k ≫ P.snd)
     (z : points B S hS 𝒵.val 𝒵.property) (x : points B S hS 𝒳.val 𝒳.property)
     (h : pointsMap B S hS 𝒵.val 𝒵.property 𝒴.property g.hom z =
       pointsMap B S hS 𝒳.val 𝒳.property 𝒴.property f.hom x) :
@@ -111,9 +113,9 @@ theorem exists_point_of_coneHom'
   let xY := fieldValuedPointMap B S hS X G x₀
   obtain ⟨r, ⟨iz⟩, ⟨ix⟩⟩ :=
     (class_eq_class_iff_hasCommonExtension B S hS Y 𝒴.property zY xY).mp h
-  let hZ : Z.p.IsFiberedInGroupoids := 𝒵.property
-  let hX : X.p.IsFiberedInGroupoids := 𝒳.property
-  let hY : Y.p.IsFiberedInGroupoids := 𝒴.property
+  let hZ : (CategoryTheory.Functor.IsFiberedInGroupoids Z.p) := 𝒵.property
+  let hX : (CategoryTheory.Functor.IsFiberedInGroupoids X.p) := 𝒳.property
+  let hY : (CategoryTheory.Functor.IsFiberedInGroupoids Y.p) := 𝒴.property
   let R := Y.p.obj r.obj
   let bZ : R ⟶ Z.p.obj z₀.obj := Y.p.map iz ≫ eqToHom (BasedFunctor.w_obj F z₀.obj)
   let bX : R ⟶ X.p.obj x₀.obj := Y.p.map ix ≫ eqToHom (BasedFunctor.w_obj G x₀.obj)
@@ -160,8 +162,8 @@ theorem exists_point_of_coneHom'
     have := hY.isStronglyCartesian_homLift fX uX
     exact Functor.IsStronglyCartesian.isIso_of_base_isIso (p := Y.p) (f := fX) uX
   let isoZX : F.obj z' ≅ G.obj x' := (asIso uZ).symm ≪≫ asIso uX
-  let qSquare := CatFiberedInGroupoids.twoFibreProductSquare.{u, v, u + 1, t} g f
-  let qObj : TwoFibreProductOver Z.p X.p Y.p F.toFunctor G.toFunctor :=
+  let qSquare := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, v, u + 1, t} g f
+  let qObj : CategoryTheory.TwoFibreProductOver Z.p X.p Y.p F.toFunctor G.toFunctor :=
     { base := R
       x := z'
       y := x'
@@ -225,15 +227,15 @@ as the *canonical* 2-fibre product square maps to `P` as a cone — that is, as 
 1-morphism `k` out of its apex and 2-cells comparing the two projections. Neither invertibility
 of the comparison 2-cells nor any compatibility between them is needed. -/
 theorem exists_point_of_coneHom
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒵 𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒵 𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴}
-    (P : Bicategory.TwoCommSq g f)
-    (k : (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).pt ⟶ P.pt)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f)
+    (k : (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).pt ⟶ P.pt)
     (ηfst :
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).fst ⟶ k ≫ P.fst)
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).fst ⟶ k ≫ P.fst)
     (ηsnd :
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).snd ⟶ k ≫ P.snd)
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).snd ⟶ k ≫ P.snd)
     (z : points B S hS 𝒵.val 𝒵.property) (x : points B S hS 𝒳.val 𝒳.property)
     (h : pointsMap B S hS 𝒵.val 𝒵.property 𝒴.property g.hom z =
       pointsMap B S hS 𝒳.val 𝒳.property 𝒴.property f.hom x) :
@@ -247,10 +249,10 @@ point of `𝒳` with the same image in `|𝒴|` lift to a point of any 2-fibre p
 `g : 𝒵 ⟶ 𝒴` and `f : 𝒳 ⟶ 𝒴`. -/
 @[stacks 04XH "for a 2-fibre product of categories fibred in groupoids"]
 theorem exists_point_of_isTwoFibreProduct
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒵 𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒵 𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴}
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (z : points B S hS 𝒵.val 𝒵.property) (x : points B S hS 𝒳.val 𝒳.property)
     (h : pointsMap B S hS 𝒵.val 𝒵.property 𝒴.property g.hom z =
       pointsMap B S hS 𝒳.val 𝒳.property 𝒴.property f.hom x) :
@@ -260,9 +262,10 @@ theorem exists_point_of_isTwoFibreProduct
   classical
   obtain ⟨α, -⟩ :=
     Quotient.exists_rep
-      (hP.from (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f))
+      (hP.from (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f))
   exact exists_point_of_coneHom B S hS P α.hom α.isoFst.hom α.isoSnd.hom z x h
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

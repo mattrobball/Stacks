@@ -58,7 +58,7 @@ theorem topologicalKrullDim_le_of_etale {U V : Scheme.{u}} (f : U ⟶ V) [Etale 
   rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   refine iSup_le fun x => ?_
   rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim,
-    topologicalKrullDimAt_eq_of_etale f x]
+    AlgebraicGeometry.topologicalKrullDimAt_eq_of_etale f x]
   exact topologicalKrullDimAt_le_topologicalKrullDim _
 
 /-- The affine line over a field has dimension at most one. -/
@@ -116,7 +116,7 @@ theorem isZero_rightDerived_affineLine_of_two_le (h03SC2 : AffineCurveCohomology
   have : IsAffine ((AffineEtale.Spec X').obj Z).left :=
     (inferInstance : IsAffine (Spec Z.left.unop))
   have : IsAffine W.left := by
-    change IsAffine (pullback ((AffineEtale.Spec X').obj Z).hom h)
+    change IsAffine (Limits.pullback ((AffineEtale.Spec X').obj Z).hom h)
     have : IsAffineHom (pullback.fst ((AffineEtale.Spec X').obj Z).hom h) :=
       MorphismProperty.of_isPullback (IsPullback.of_hasPullback _ h).flip ‹IsAffineHom h›
     have : IsAffine ((𝟭 Scheme).obj ((AffineEtale.Spec X').obj Z).left) :=

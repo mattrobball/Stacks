@@ -114,6 +114,7 @@ multiplication by `f` be taken homogeneous, which is what the degree assertion n
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
 
 universe u v w x
@@ -827,3 +828,4 @@ public theorem exists_derivation_of_differentialLift
     h.derivation_eq_zero_of_mem_grade_one⟩
 
 end DividedPowers.TateResolution
+end Stacks

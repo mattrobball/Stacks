@@ -97,17 +97,17 @@ variable {F : Type*} [Field F] {A : Type*} [Ring A] [Algebra F A]
 
 /-- `id ⊗ μ` commutes with `f ⊗ id`. -/
 theorem contractRight_rTensor (μ : A →ₗ[F] F) (f : A →ₗ[F] A) (t : A ⊗[F] A) :
-    contractRight μ (LinearMap.rTensor A f t) = f (contractRight μ t) := by
+    DiagonalExpansion.contractRight μ (LinearMap.rTensor A f t) = f (DiagonalExpansion.contractRight μ t) := by
   induction t using TensorProduct.inductionOn <;> simp_all
 
 /-- `id ⊗ μ` after `id ⊗ g` is `id ⊗ (μ ∘ g)`. -/
 theorem contractRight_lTensor (μ : A →ₗ[F] F) (g : A →ₗ[F] A) (t : A ⊗[F] A) :
-    contractRight μ (LinearMap.lTensor A g t) = contractRight (μ ∘ₗ g) t := by
+    DiagonalExpansion.contractRight μ (LinearMap.lTensor A g t) = DiagonalExpansion.contractRight (μ ∘ₗ g) t := by
   induction t using TensorProduct.inductionOn <;> simp_all
 
 /-- **`ε((1 ⊗ μ)s) = μ((ε ⊗ 1)s)`** for linear forms `ε`, `μ` on `A` and `s ∈ A ⊗ A`. -/
 theorem apply_contractRight (ε μ : A →ₗ[F] F) (t : A ⊗[F] A) :
-    ε (contractRight μ t) = μ (TensorProduct.lid F A (LinearMap.rTensor A ε t)) := by
+    ε (DiagonalExpansion.contractRight μ t) = μ (TensorProduct.lid F A (LinearMap.rTensor A ε t)) := by
   induction t using TensorProduct.inductionOn <;> simp_all [mul_comm]
 
 end Contract
@@ -122,15 +122,15 @@ variable (hA5 : 𝔇.KunnethAxiom) (X Y : (SmoothProjectiveScheme k).FullSubcate
 
 /-- **The Künneth isomorphism is graded.** For `z ∈ H^N(X × Y)`, the component of `K⁻¹(z)` in
 `H^m(X) ⊗ H^n(Y)` vanishes when `m + n ≠ N`. -/
-theorem map_proj_kunnethEquiv_symm_eq_zero {N : ℤ} {z : 𝔇.H (prod X Y)}
-    (hz : z ∈ 𝔇.grade (prod X Y) N) {m n : ℤ} (hmn : m + n ≠ N) :
+theorem map_proj_kunnethEquiv_symm_eq_zero {N : ℤ} {z : 𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)}
+    (hz : z ∈ 𝔇.grade (WeilCohomology.SmoothProjectiveScheme.prod X Y) N) {m n : ℤ} (hmn : m + n ≠ N) :
     TensorProduct.map (_root_.GradedAlgebra.proj (𝔇.grade X) m)
       (_root_.GradedAlgebra.proj (𝔇.grade Y) n) ((𝔇.kunnethEquiv hA5 X Y).symm z) = 0 := by
   set κ := 𝔇.kunnethEquiv hA5 X Y
   have key : ∀ t : 𝔇.H X ⊗[F] 𝔇.H Y,
       TensorProduct.map (_root_.GradedAlgebra.proj (𝔇.grade X) m)
         (_root_.GradedAlgebra.proj (𝔇.grade Y) n)
-        (κ.symm (_root_.GradedAlgebra.proj (𝔇.grade (prod X Y)) N (κ t))) = 0 := by
+        (κ.symm (_root_.GradedAlgebra.proj (𝔇.grade (WeilCohomology.SmoothProjectiveScheme.prod X Y)) N (κ t))) = 0 := by
     intro t
     induction t using TensorProduct.inductionOn with
     | add t t' ht ht' => simp only [map_add, ht, ht', add_zero]
@@ -145,7 +145,7 @@ theorem map_proj_kunnethEquiv_symm_eq_zero {N : ℤ} {z : 𝔇.H (prod X Y)}
         | add y y' hy hy' => simp only [TensorProduct.tmul_add, map_add, hy, hy', add_zero]
         | homogeneous y =>
           rename_i j
-          have hmem : κ ((x : 𝔇.H X) ⊗ₜ (y : 𝔇.H Y)) ∈ 𝔇.grade (prod X Y) (i + j) := by
+          have hmem : κ ((x : 𝔇.H X) ⊗ₜ (y : 𝔇.H Y)) ∈ 𝔇.grade (WeilCohomology.SmoothProjectiveScheme.prod X Y) (i + j) := by
             change 𝔇.pull (fst X Y) (x : 𝔇.H X) * 𝔇.pull (snd X Y) (y : 𝔇.H Y) ∈ _
             exact SetLike.GradedMul.mul_mem (𝔇.pull_grade _ i _ x.property) (𝔇.pull_grade _ j _
                 y.property)
@@ -162,10 +162,10 @@ theorem map_proj_kunnethEquiv_symm_eq_zero {N : ℤ} {z : 𝔇.H (prod X Y)}
 
 /-- **`(1 ⊗ λ)(K⁻¹ z)` lies in `H^0(X)`** for `z ∈ H^{2d}(X × X)` and a linear form `λ` on
 `H^*(X)` supported in degree `2d`. -/
-theorem contractRight_kunnethEquiv_symm_mem_grade_zero (d : ℤ) {z : 𝔇.H (prod X X)}
-    (hz : z ∈ 𝔇.grade (prod X X) d) (μ : 𝔇.H X →ₗ[F] F)
+theorem contractRight_kunnethEquiv_symm_mem_grade_zero (d : ℤ) {z : 𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod X X)}
+    (hz : z ∈ 𝔇.grade (WeilCohomology.SmoothProjectiveScheme.prod X X) d) (μ : 𝔇.H X →ₗ[F] F)
     (hμ : ∀ y, μ y = μ (_root_.GradedAlgebra.proj (𝔇.grade X) d y)) :
-    contractRight μ ((𝔇.kunnethEquiv hA5 X X).symm z) ∈ 𝔇.grade X 0 := by
+    DiagonalExpansion.contractRight μ ((𝔇.kunnethEquiv hA5 X X).symm z) ∈ 𝔇.grade X 0 := by
   refine mem_zero_of_forall_gradedAlgebraProj_eq_zero _ fun m hm => ?_
   have hμ' : μ ∘ₗ _root_.GradedAlgebra.proj (𝔇.grade X) d = μ :=
     LinearMap.ext fun y => (hμ y).symm
@@ -202,7 +202,7 @@ theorem clopenInclusion_eq (X : (SmoothProjectiveScheme k).FullSubcategory)
 def pointChowClass {X : (SmoothProjectiveScheme k).FullSubcategory}
     (x : Spec (.of k) ⟶ (toScheme k).obj X) (hx : x ≫ X.obj.hom = 𝟙 _) (d : ℕ) :
     Stacks.Chow.codimensionChowGroup k X.obj.hom d :=
-  haveI : IsSeparated X.obj.hom := (isProjective X).isSeparated
+  haveI : IsSeparated X.obj.hom := (WeilCohomology.SmoothProjectiveScheme.isProjective X).isSeparated
   haveI : IsProper x := isProper_of_comp_eq_id hx
   chowCodimPushforward k (𝟙 _) X.obj.hom x hx 0 d (chowCodimFundamental k (𝟙 _))
 
@@ -232,7 +232,7 @@ theorem pointEval_algebraMap {X : (SmoothProjectiveScheme k).FullSubcategory} (x
 /-- **Pulling back along `x × id` is `ε_x ⊗ id`.** For `j : X ⟶ X × X` with `pr₁ ∘ j = x ∘ s_X`
 and `pr₂ ∘ j = id`, `j^*(K(s)) = (ε_x ⊗ 1)(s)`. -/
 theorem pull_kunnethEquiv_eq_lid_rTensor_pointEval {X : (SmoothProjectiveScheme k).FullSubcategory}
-    (x : point k ⟶ X) {j : X ⟶ prod X X} (hjp : j ≫ fst X X = toPoint X ≫ x)
+    (x : point k ⟶ X) {j : X ⟶ WeilCohomology.SmoothProjectiveScheme.prod X X} (hjp : j ≫ fst X X = toPoint X ≫ x)
     (hjq : j ≫ snd X X = 𝟙 X) (s : 𝔇.H X ⊗[F] 𝔇.H X) :
     𝔇.pull j (𝔇.kunnethEquiv hA5 X X s) =
       TensorProduct.lid F (𝔇.H X) (LinearMap.rTensor (𝔇.H X) (pointEval hA5 x) s) := by
@@ -247,9 +247,9 @@ theorem pull_kunnethEquiv_eq_lid_rTensor_pointEval {X : (SmoothProjectiveScheme 
 
 /-- **`ε_x((1 ⊗ μ)s) = μ(j^*K(s))`** for `j = x × id`. -/
 theorem pointEval_contractRight_eq {X : (SmoothProjectiveScheme k).FullSubcategory}
-    (x : point k ⟶ X) {j : X ⟶ prod X X} (hjp : j ≫ fst X X = toPoint X ≫ x)
-    (hjq : j ≫ snd X X = 𝟙 X) (μ : 𝔇.H X →ₗ[F] F) (z : 𝔇.H (prod X X)) :
-    pointEval hA5 x (contractRight μ ((𝔇.kunnethEquiv hA5 X X).symm z)) = μ (𝔇.pull j z) := by
+    (x : point k ⟶ X) {j : X ⟶ WeilCohomology.SmoothProjectiveScheme.prod X X} (hjp : j ≫ fst X X = toPoint X ≫ x)
+    (hjq : j ≫ snd X X = 𝟙 X) (μ : 𝔇.H X →ₗ[F] F) (z : 𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod X X)) :
+    pointEval hA5 x (DiagonalExpansion.contractRight μ ((𝔇.kunnethEquiv hA5 X X).symm z)) = μ (𝔇.pull j z) := by
   rw [apply_contractRight, ← pull_kunnethEquiv_eq_lid_rTensor_pointEval hA5 x hjp hjq,
     LinearEquiv.apply_symm_apply]
 
@@ -264,42 +264,42 @@ identity `Stacks.WeilDeRham.codimensionGysin_diagonal_eq_point` for the class `[
 diagonal (`Stacks.WeilCohomology.SmoothProjectiveScheme.diagonalClass`), read in the category of
 smooth projective schemes. -/
 theorem codimensionGysin_diagonalClass {X : (SmoothProjectiveScheme k).FullSubcategory}
-    {d : ℕ} (hd : RelativeDimension X.obj.hom d)
-    (x : Spec (.of k) ⟶ (toScheme k).obj X) (hx : x ≫ X.obj.hom = 𝟙 _) {j : X ⟶ prod X X}
+    {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension X.obj.hom d)
+    (x : Spec (.of k) ⟶ (toScheme k).obj X) (hx : x ≫ X.obj.hom = 𝟙 _) {j : X ⟶ WeilCohomology.SmoothProjectiveScheme.prod X X}
     (hjp : j ≫ fst X X = toPoint X ≫ pointHom x hx) (hjq : j ≫ snd X X = 𝟙 X) :
-    Stacks.Chow.codimensionGysin X.obj.hom (prod X X).obj.hom (w j) (d : ℤ)
+    Stacks.Chow.codimensionGysin X.obj.hom (WeilCohomology.SmoothProjectiveScheme.prod X X).obj.hom (w j) (d : ℤ)
         (diagonalClass X d) =
       pointChowClass x hx d := by
-  have : IsSeparated X.obj.hom := (isProjective X).isSeparated
+  have : IsSeparated X.obj.hom := (WeilCohomology.SmoothProjectiveScheme.isProjective X).isSeparated
   have h := codimensionGysin_diagonal_eq_point (k := k) X.obj.hom hd x hx
-    (isPullback_fst_snd X X) (δ := (toScheme k).map (diag X)) (j := (toScheme k).map j)
+    (isPullback_fst_snd X X) (δ := (toScheme k).map (WeilCohomology.SmoothProjectiveScheme.diag X)) (j := (toScheme k).map j)
     (by rw [← Functor.map_comp, diag_fst, CategoryTheory.Functor.map_id]; rfl)
     (by rw [← Functor.map_comp, diag_snd, CategoryTheory.Functor.map_id]; rfl)
     (by rw [← Functor.map_comp, hjp, Functor.map_comp]; rfl)
     (by rw [← Functor.map_comp, hjq, CategoryTheory.Functor.map_id]; rfl)
-  rw [diagonalClass, closedSubschemeClass_eq_chowCodimPushforward X.obj.hom (prod X X).obj.hom
-    (diag X).hom.left (w (diag X)) hd d]
+  rw [diagonalClass, closedSubschemeClass_eq_chowCodimPushforward X.obj.hom (WeilCohomology.SmoothProjectiveScheme.prod X X).obj.hom
+    (WeilCohomology.SmoothProjectiveScheme.diag X).hom.left (w (WeilCohomology.SmoothProjectiveScheme.diag X)) hd d]
   exact h
 
 variable [CharZero F] {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-    VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
+    AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
   (h : 𝔇.IsCohomologicalChernCharacter ch)
 
 /-- **`j^*γ([Δ]) = γ([x])`** in `H^{2d}(X)(d)`, for `j = x × id`. -/
 theorem pullTw_codimensionCycleClass_diagonalClass
-    {X : (SmoothProjectiveScheme k).FullSubcategory} {d : ℕ} (hd : RelativeDimension X.obj.hom d)
-    (x : Spec (.of k) ⟶ (toScheme k).obj X) (hx : x ≫ X.obj.hom = 𝟙 _) {j : X ⟶ prod X X}
+    {X : (SmoothProjectiveScheme k).FullSubcategory} {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension X.obj.hom d)
+    (x : Spec (.of k) ⟶ (toScheme k).obj X) (hx : x ≫ X.obj.hom = 𝟙 _) {j : X ⟶ WeilCohomology.SmoothProjectiveScheme.prod X X}
     (hjp : j ≫ fst X X = toPoint X ≫ pointHom x hx) (hjq : j ≫ snd X X = 𝟙 X) :
-    𝔇.pullTw j d (h.codimensionCycleClass (prod X X) d (diagonalClass X d)) =
+    𝔇.pullTw j d (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)) =
       h.codimensionCycleClass X d (pointChowClass x hx d) := by
   rw [← h.codimensionCycleClass_codimensionGysin, codimensionGysin_diagonalClass hd x hx hjp hjq]
 
 /-- **`j^*γ([Δ]) = γ([x])`**, read in coordinates, for `j = x × id`. -/
 theorem pull_untwistClass_diagonalClass
-    {X : (SmoothProjectiveScheme k).FullSubcategory} {d : ℕ} (hd : RelativeDimension X.obj.hom d)
-    (x : Spec (.of k) ⟶ (toScheme k).obj X) (hx : x ≫ X.obj.hom = 𝟙 _) {j : X ⟶ prod X X}
+    {X : (SmoothProjectiveScheme k).FullSubcategory} {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension X.obj.hom d)
+    (x : Spec (.of k) ⟶ (toScheme k).obj X) (hx : x ≫ X.obj.hom = 𝟙 _) {j : X ⟶ WeilCohomology.SmoothProjectiveScheme.prod X X}
     (hjp : j ≫ fst X X = toPoint X ≫ pointHom x hx) (hjq : j ≫ snd X X = 𝟙 X) :
-    𝔇.pull j (𝔇.untwistClass X d (h.codimensionCycleClass (prod X X) d (diagonalClass X d))) =
+    𝔇.pull j (𝔇.untwistClass X d (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d))) =
       𝔇.κ X d (h.codimensionCycleClass X d (pointChowClass x hx d)) := by
   rw [FirstChernClassData.untwistClass, ← FirstChernClassData.κ_pullTw,
     pullTw_codimensionCycleClass_diagonalClass h hd x hx hjp hjq]

@@ -58,9 +58,10 @@ primes of `S` containing `I`.
 * [Stacks Project, Tag 0A7G](https://stacks.math.columbia.edu/tag/0A7G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -106,7 +107,7 @@ theorem eq_of_nontrivial_ext_of_isCohenMacaulayAtMaximalIdeal
     (M : Type u) [AddCommGroup M] [Module R M] [Module.Finite R M] [Nontrivial M]
     (hM : Module.IsCohenMacaulayAtMaximalIdeal R M) (dR dM : ℕ)
     (hdR : ringKrullDim R = dR) (hdM : Module.supportDim R M = dM) (j : ℤ)
-    (hj : Nontrivial (DerivedCategory.Ext
+    (hj : Nontrivial (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R M)) K j)) :
     j = n + dR - dM := by
   obtain ⟨m, hm⟩ := exists_isNormalizedDualizingComplex_shift.{u, 0} K hK
@@ -136,7 +137,7 @@ theorem eq_of_nontrivial_ext_of_isCohenMacaulayAtMaximalIdeal
       exact_mod_cast h1
     simp [localRingDimension, hh]
   let X := (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R M)
-  have hj' : Nontrivial (DerivedCategory.Ext X (K⟦-m⟧) (j + m)) := by
+  have hj' : Nontrivial (CategoryTheory.DerivedCategory.Ext X (K⟦-m⟧) (j + m)) := by
     let s := (shiftFunctorAdd' (DerivedCategory (ModuleCat.{u} R)) (-m) (j + m) j
       (by omega)).app K
     change Nontrivial (X ⟶ (K⟦-m⟧)⟦j + m⟧)
@@ -237,7 +238,7 @@ theorem isDualizingComplex_localizedModuleFunctor_single (S : Type u) [CommRing 
       (mapDerivedCategoryIsoFromNatIso F G
         (extendScalarsIsoLocalizedModuleFunctor.{u, u} P.primeCompl) K0)).mp
       (isDualizingComplex_extendScalars_of_isLocalization (B := R) P.primeCompl K0 hω)
-  · exact Functor.isZero_homologyFunctor_mapDerivedCategory_obj (F := G) K0 i
+  · exact CategoryTheory.Functor.isZero_homologyFunctor_mapDerivedCategory_obj (F := G) K0 i
       (isZero_homologyFunctor_obj_of_ne _ _ hi)
 
 /-- The Krull dimension of a Noetherian local ring is a natural number. -/
@@ -268,7 +269,7 @@ theorem subsingleton_ext_quotient_of_ne (S : Type u) [CommRing S] [IsNoetherianR
       ringKrullDim (Localization.AtPrime (Q.comap (Ideal.Quotient.mk I))) =
         ringKrullDim (Localization.AtPrime Q) + c)
     (j : ℤ) (hj : j ≠ c) :
-    Subsingleton (DerivedCategory.Ext
+    Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} S) 0).obj (ModuleCat.of S (S ⧸ I)))
       ((DerivedCategory.singleFunctor (ModuleCat.{u} S) 0).obj ω) j) := by
   classical
@@ -278,7 +279,7 @@ theorem subsingleton_ext_quotient_of_ne (S : Type u) [CommRing S] [IsNoetherianR
   rw [Module.mem_support_iff] at hp
   obtain ⟨P, hP⟩ := p
   dsimp only at hp
-  have hnt : Nontrivial (DerivedCategory.Ext
+  have hnt : Nontrivial (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} (Localization.AtPrime P)) 0).obj
         ((ModuleCat.localizedModuleFunctor.{u} P.primeCompl).obj (ModuleCat.of S (S ⧸ I))))
       ((ModuleCat.localizedModuleFunctor.{u} P.primeCompl).mapDerivedCategory.obj K0) j) :=
@@ -388,7 +389,7 @@ theorem extQuotient_concentration_derivedHom (S : Type u) [CommRing S] [IsNoethe
       (uliftRestrictLinearEquiv (R := S) (A := S ⧸ I)).toModuleIso
   let E : ∀ i : ℤ, ((ModuleCat.restrictScalars.{u} f).obj
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} (S ⧸ I)) i).obj L)) ≃ₗ[S]
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} S) 0).obj (ModuleCat.of S (S ⧸ I))) K0 i :=
     fun i => (derivedHomHomologyLinearEquivExtStandard f K0 i).trans
       (Linear.homCongr S eSource (Iso.refl _))
@@ -432,3 +433,4 @@ theorem extQuotient_concentration (S : Type u) [CommRing S] [IsNoetherianRing S]
 end Dualizing
 
 end
+end Stacks

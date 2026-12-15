@@ -57,7 +57,7 @@ variable {C : Type u₁} [Category.{v₁} C]
 laws are asked for only at composable pairs with domain the object of arrows, and whose
 associativity is asked for only at pairs of composable pairs with domain the object of composable
 triples. -/
-noncomputable def ofUniversal {objects arrows pairs triples : C}
+noncomputable def _root_.Stacks.Deformation.GroupoidObject.ofUniversal {objects arrows pairs triples : C}
     {source target : arrows ⟶ objects} (identity : objects ⟶ arrows)
     (inverse : arrows ⟶ arrows) {fst snd : pairs ⟶ arrows}
     (hp : IsPullback fst snd source target) (comp : pairs ⟶ arrows)
@@ -75,7 +75,7 @@ noncomputable def ofUniversal {objects arrows pairs triples : C}
       k ≫ comp = target ≫ identity)
     (ha : ∀ m n : triples ⟶ pairs, m ≫ fst = fst₃ ≫ comp → m ≫ snd = snd₃ ≫ snd →
       n ≫ fst = fst₃ ≫ fst → n ≫ snd = snd₃ ≫ comp → m ≫ comp = n ≫ comp) :
-    GroupoidObject C where
+    Stacks.Deformation.GroupoidObject C where
   objects := objects
   arrows := arrows
   pairs := pairs

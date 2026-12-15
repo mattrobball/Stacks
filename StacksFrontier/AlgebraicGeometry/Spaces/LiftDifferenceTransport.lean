@@ -179,23 +179,23 @@ namespace AlgebraicGeometry.Space
 
 open Stacks.Sites
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {Y T : AlgebraicSpaces B S hS} (b : Y ⟶ T)
-  {A : Sheaf (SmallEtale.topology B S hS Y.obj) RingCat.{u}}
-  {q : A ⟶ structureRingSheaf B S hS Y} [hq : Sheaf.IsLocallySurjective q]
-  {X X₂ : AlgebraicSpaces B S hS} (a : X ⟶ Y) (a₂ : X₂ ⟶ Y)
-  (C : Modules B S hS X.obj X.property) (C₂ : Modules B S hS X₂.obj X₂.property)
-  {E : SquareZeroValues ((modulePushforward B S hS a).obj C)}
-  {E₂ : SquareZeroValues ((modulePushforward B S hS a₂).obj C₂)}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {Y T : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (b : Y ⟶ T)
+  {A : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) RingCat.{u}}
+  {q : A ⟶ Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y} [hq : Sheaf.IsLocallySurjective q]
+  {X X₂ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (a : X ⟶ Y) (a₂ : X₂ ⟶ Y)
+  (C : Stacks.AlgebraicGeometry.Space.Modules B S hS X.obj X.property) (C₂ : Stacks.AlgebraicGeometry.Space.Modules B S hS X₂.obj X₂.property)
+  {E : SquareZeroValues ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS a).obj C)}
+  {E₂ : SquareZeroValues ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS a₂).obj C₂)}
   (τ : E.ambient ⟶ E₂.ambient) (L : LiftDifferenceData q E) (L₂ : LiftDifferenceData q E₂)
-  (hz : ∀ (V : (SmallEtale B S hS Y.obj)ᵒᵖ)
-    (s : (inverseImageStructureSheaf B S hS b).obj.obj V),
-    L.toQuotientDerivation.descend ((structureSharpInverseImage B S hS b).hom.app V s) = 0)
-  (hz₂ : ∀ (V : (SmallEtale B S hS Y.obj)ᵒᵖ)
-    (s : (inverseImageStructureSheaf B S hS b).obj.obj V),
-    L₂.toQuotientDerivation.descend ((structureSharpInverseImage B S hS b).hom.app V s) = 0)
-  (κ : (modulePushforward B S hS a).obj C ⟶ (modulePushforward B S hS a₂).obj C₂)
-  (hκ : ∀ {V : (SmallEtale B S hS Y.obj)ᵒᵖ} (m : ((modulePushforward B S hS a).obj C).val.obj V),
+  (hz : ∀ (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ)
+    (s : (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS b).obj.obj V),
+    L.toQuotientDerivation.descend ((Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS b).hom.app V s) = 0)
+  (hz₂ : ∀ (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ)
+    (s : (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS b).obj.obj V),
+    L₂.toQuotientDerivation.descend ((Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS b).hom.app V s) = 0)
+  (κ : (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS a).obj C ⟶ (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS a₂).obj C₂)
+  (hκ : ∀ {V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ} (m : ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS a).obj C).val.obj V),
     E₂.ι (κ.val.app V m) = τ.hom.app V (E.ι m))
   (hf : L₂.f = L.f ≫ τ) (hg : L₂.g = L.g ≫ τ)
 
@@ -205,20 +205,20 @@ Equation (0619), is the one attached to the given pair followed by the transport
 the adjunctions `a^* ⊣ a_*` and `a₂^* ⊣ a₂_*`: the transpose
 `Ω_{Y/T} ⟶ (a₂)_*C₂` of the map of the pair `(f ≫ τ, g ≫ τ)` is the transpose
 `Ω_{Y/T} ⟶ a_*C` of the map of the pair `(f, g)`, followed by `κ : a_*C ⟶ (a₂)_*C₂`. -/
-theorem homEquiv_liftDifferenceDifferentialsHom_eq_comp :
-    (modulePullbackAdjunction B S hS a₂).homEquiv _ _
-        (liftDifferenceDifferentialsHom B S hS b a₂ C₂ L₂ hz₂) =
-      (modulePullbackAdjunction B S hS a).homEquiv _ _
-          (liftDifferenceDifferentialsHom B S hS b a C L hz) ≫ κ := by
-  have key := eq_descendedDifferentialsHom_of_spec B S hS b a₂ C₂ L₂.toQuotientDerivation hz₂
-    (((modulePullbackAdjunction B S hS a₂).homEquiv _ _).symm
-      ((modulePullbackAdjunction B S hS a).homEquiv _ _
-          (liftDifferenceDifferentialsHom B S hS b a C L hz) ≫ κ)) (fun V t => by
+theorem _root_.Stacks.AlgebraicGeometry.Space.homEquiv_liftDifferenceDifferentialsHom_eq_comp :
+    (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS a₂).homEquiv _ _
+        (Stacks.AlgebraicGeometry.Space.liftDifferenceDifferentialsHom B S hS b a₂ C₂ L₂ hz₂) =
+      (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS a).homEquiv _ _
+          (Stacks.AlgebraicGeometry.Space.liftDifferenceDifferentialsHom B S hS b a C L hz) ≫ κ := by
+  have key := Stacks.AlgebraicGeometry.Space.eq_descendedDifferentialsHom_of_spec B S hS b a₂ C₂ L₂.toQuotientDerivation hz₂
+    (((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS a₂).homEquiv _ _).symm
+      ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS a).homEquiv _ _
+          (Stacks.AlgebraicGeometry.Space.liftDifferenceDifferentialsHom B S hS b a C L hz) ≫ κ)) (fun V t => by
       rw [Equiv.apply_symm_apply]
       exact (congrArg (κ.val.app V)
-          (descendedDifferentialsHom_spec B S hS b a C L.toQuotientDerivation hz t)).trans
+          (Stacks.AlgebraicGeometry.Space.descendedDifferentialsHom_spec B S hS b a C L.toQuotientDerivation hz t)).trans
         (LiftDifferenceData.descend_eq_transport (q := q) τ L L₂ κ hκ hf hg t).symm)
-  exact (congrArg ((modulePullbackAdjunction B S hS a₂).homEquiv _ _) key.symm).trans
+  exact (congrArg ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS a₂).homEquiv _ _) key.symm).trans
     (Equiv.apply_symm_apply _ _)
 
 end AlgebraicGeometry.Space

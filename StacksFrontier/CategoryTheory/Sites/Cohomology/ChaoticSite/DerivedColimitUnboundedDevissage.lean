@@ -175,10 +175,10 @@ theorem preservesColimitsOfShape_discrete_restrictionMapDerivedCategory (J : Typ
       ((Functor.whiskeringLeft C'ᵒᵖ Cᵒᵖ D).obj f.op).mapDerivedCategory := by
   have hQ' : PreservesColimitsOfShape (Discrete J)
       (DerivedCategory.Q (C := C'ᵒᵖ ⥤ D)) :=
-    _root_.derivedCategory_Q_preservesCoproductsOfShape_of_enoughInjectives
+    derivedCategory_Q_preservesCoproductsOfShape_of_enoughInjectives
       (C'ᵒᵖ ⥤ D) J
   have hQ : PreservesColimitsOfShape (Discrete J) (DerivedCategory.Q (C := Cᵒᵖ ⥤ D)) :=
-    _root_.derivedCategory_Q_preservesCoproductsOfShape_of_enoughInjectives
+    derivedCategory_Q_preservesCoproductsOfShape_of_enoughInjectives
       (Cᵒᵖ ⥤ D) J
   have := Stacks.Injectives.hasCoproducts_derivedCategory_diagrams C D
   have : PreservesColimitsOfShape (Discrete J)
@@ -186,7 +186,7 @@ theorem preservesColimitsOfShape_discrete_restrictionMapDerivedCategory (J : Typ
         ((Functor.whiskeringLeft C'ᵒᵖ Cᵒᵖ D).obj f.op).mapDerivedCategory) :=
     preservesColimitsOfShape_of_natIso
       ((Functor.whiskeringLeft C'ᵒᵖ Cᵒᵖ D).obj f.op).mapDerivedCategoryFactors.symm
-  exact _root_.preservesColimitsOfShape_discrete_of_essSurj_comp
+  exact preservesColimitsOfShape_discrete_of_essSurj_comp
     (DerivedCategory.Q (C := Cᵒᵖ ⥤ D))
     ((Functor.whiskeringLeft C'ᵒᵖ Cᵒᵖ D).obj f.op).mapDerivedCategory J
 
@@ -200,7 +200,7 @@ are exact and preserve direct sums; the dévissage of
 `CategoryTheory.HasDerivedCategory.standard`, which is the model the comparison is stated over. -/
 theorem isIso_unboundedComparison_of_isIso_app_freeYoneda
     {ι : Type u} (S : ι → D) [∀ i, Projective (S i)]
-    (hcomp : ∀ i, IsCompactObject.{u} (S i))
+    (hcomp : ∀ i, CategoryTheory.IsCompactObject.{u} (S i))
     (hS : (ObjectProperty.ofObj S).IsSeparating)
     (hτ : ∀ (X : C) (i : ι),
       IsIso ((unboundedComparison f D).app
@@ -217,7 +217,7 @@ theorem isIso_unboundedComparison_of_isIso_app_freeYoneda
 the reduction. -/
 def unboundedComparisonNatIsoOfIsIsoAppFreeYoneda
     {ι : Type u} (S : ι → D) [∀ i, Projective (S i)]
-    (hcomp : ∀ i, IsCompactObject.{u} (S i))
+    (hcomp : ∀ i, CategoryTheory.IsCompactObject.{u} (S i))
     (hS : (ObjectProperty.ofObj S).IsSeparating)
     (hτ : ∀ (X : C) (i : ι),
       IsIso ((unboundedComparison f D).app

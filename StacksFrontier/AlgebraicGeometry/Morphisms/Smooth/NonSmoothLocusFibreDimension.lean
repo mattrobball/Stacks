@@ -68,9 +68,10 @@ fibre dimension as a parameter, not the registration of a tag.
 * [Stacks Project, Tag 0B2L](https://stacks.math.columbia.edu/tag/0B2L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -96,6 +97,7 @@ theorem LinearMap.finrank_ker_eq_sub_of_surjective {k V W : Type*} [Field k]
   omega
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A scheme fibred in dimension `r - (n + 1)` over a base of dimension `n` has dimension
 `< r`.** Let `p : S ⟶ X` be a morphism of schemes locally of finite type over a field `k`, with
@@ -106,9 +108,9 @@ Both the fibre bound and `n + 1 ≤ r` are parameters: this is the general shape
 what supplies the two is particular to each application. -/
 @[ega "IV 10.6.1" "(iii), special case", sga "6 X 3.3" "special case"]
 theorem topologicalKrullDim_lt_of_fiber_le_of_target_le
-    (k : Type u) [Field k] {S X : Scheme.{u}}
-    (pS : S ⟶ Spec (.of k)) (pX : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType pS] [LocallyOfFiniteType pX]
+    (k : Type u) [Field k] {S X : AlgebraicGeometry.Scheme.{u}}
+    (pS : S ⟶ AlgebraicGeometry.Spec (.of k)) (pX : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType pS] [AlgebraicGeometry.LocallyOfFiniteType pX]
     (p : S ⟶ X) (hp : p ≫ pX = pS) {n r : ℕ} (hnr : n + 1 ≤ r)
     (hX : topologicalKrullDim X ≤ (n : WithBot ℕ∞))
     (hfib : ∀ z : S, topologicalKrullDimAt (p.fiber (p z)) (p.asFiber z) ≤
@@ -126,16 +128,16 @@ This is `AlgebraicGeometry.topologicalKrullDim_lt_of_fiber_le_of_target_le` for
 immersion into the source followed by the source's own structure morphism, hence locally of
 finite type. -/
 theorem topologicalKrullDim_nonSmoothSubscheme_lt_of_fiber_le
-    (k : Type u) [Field k] {A B X : Scheme.{u}} (q : A ⟶ B) [LocallyOfFinitePresentation q]
-    (sA : A ⟶ Spec (.of k)) [LocallyOfFiniteType sA]
-    (pX : X ⟶ Spec (.of k)) [LocallyOfFiniteType pX]
-    (p : q.nonSmoothSubscheme ⟶ X) (hp : p ≫ pX = q.nonSmoothSubschemeι ≫ sA)
+    (k : Type u) [Field k] {A B X : AlgebraicGeometry.Scheme.{u}} (q : A ⟶ B) [AlgebraicGeometry.LocallyOfFinitePresentation q]
+    (sA : A ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType sA]
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType pX]
+    (p : (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme q) ⟶ X) (hp : p ≫ pX = (AlgebraicGeometry.Scheme.Hom.nonSmoothSubschemeι q) ≫ sA)
     {n r : ℕ} (hnr : n + 1 ≤ r)
     (hX : topologicalKrullDim X ≤ (n : WithBot ℕ∞))
-    (hfib : ∀ z : q.nonSmoothSubscheme,
+    (hfib : ∀ z : (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme q),
       topologicalKrullDimAt (p.fiber (p z)) (p.asFiber z) ≤ ((r - (n + 1) : ℕ) : WithBot ℕ∞)) :
-    topologicalKrullDim q.nonSmoothSubscheme < (r : WithBot ℕ∞) :=
-  topologicalKrullDim_lt_of_fiber_le_of_target_le k (q.nonSmoothSubschemeι ≫ sA) pX p hp hnr
+    topologicalKrullDim (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme q) < (r : WithBot ℕ∞) :=
+  topologicalKrullDim_lt_of_fiber_le_of_target_le k ((AlgebraicGeometry.Scheme.Hom.nonSmoothSubschemeι q) ≫ sA) pX p hp hnr
     hX hfib
 
 /-- **A family whose non-smooth locus is fibred in small dimension over a small base is smooth
@@ -149,18 +151,18 @@ with `AlgebraicGeometry.exists_nonempty_opens_preimage_subset_smoothLocus`; the 
 `hsing` hypothesis of
 `Stacks.Bertini.FamilyDivisors.smooth_specializedDivisor_forGeneral`. -/
 theorem exists_nonempty_opens_preimage_subset_smoothLocus_of_fiber_le
-    (k : Type u) [Field k] {A X : Scheme.{u}} (ι : Type u) [Finite ι]
-    (q : A ⟶ AffineSpace ι (Spec (.of k))) [LocallyOfFinitePresentation q]
-    (sA : A ⟶ Spec (.of k)) [LocallyOfFiniteType sA] [NoetherianSpace A]
-    (hq : q ≫ (AffineSpace ι (Spec (.of k)) ↘ Spec (.of k)) = sA)
-    (pX : X ⟶ Spec (.of k)) [LocallyOfFiniteType pX]
-    (p : q.nonSmoothSubscheme ⟶ X) (hp : p ≫ pX = q.nonSmoothSubschemeι ≫ sA)
+    (k : Type u) [Field k] {A X : AlgebraicGeometry.Scheme.{u}} (ι : Type u) [Finite ι]
+    (q : A ⟶ AlgebraicGeometry.AffineSpace ι (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.LocallyOfFinitePresentation q]
+    (sA : A ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType sA] [NoetherianSpace A]
+    (hq : q ≫ (AlgebraicGeometry.AffineSpace ι (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) = sA)
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType pX]
+    (p : (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme q) ⟶ X) (hp : p ≫ pX = (AlgebraicGeometry.Scheme.Hom.nonSmoothSubschemeι q) ≫ sA)
     {n : ℕ} (hnr : n + 1 ≤ Nat.card ι)
     (hX : topologicalKrullDim X ≤ (n : WithBot ℕ∞))
-    (hfib : ∀ z : q.nonSmoothSubscheme, topologicalKrullDimAt (p.fiber (p z)) (p.asFiber z) ≤
+    (hfib : ∀ z : (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme q), topologicalKrullDimAt (p.fiber (p z)) (p.asFiber z) ≤
       ((Nat.card ι - (n + 1) : ℕ) : WithBot ℕ∞)) :
-    ∃ U : (AffineSpace ι (Spec (.of k))).Opens,
-      (U : Set (AffineSpace ι (Spec (.of k)))).Nonempty ∧
+    ∃ U : (AlgebraicGeometry.AffineSpace ι (AlgebraicGeometry.Spec (.of k))).Opens,
+      (U : Set (AlgebraicGeometry.AffineSpace ι (AlgebraicGeometry.Spec (.of k)))).Nonempty ∧
         ((q ⁻¹ᵁ U : A.Opens) : Set A) ⊆ (q.smoothLocus : Set A) :=
   exists_nonempty_opens_preimage_subset_smoothLocus k ι q sA hq
     (topologicalKrullDim_nonSmoothSubscheme_lt_of_fiber_le k q sA pX p hp hnr hX hfib)
@@ -177,17 +179,17 @@ the target carry a bound of their own: only their sum is bounded, and only over 
 points. That is what the dimension count of [Stacks, Tag 0FD6] needs when `X` is not
 equidimensional. -/
 theorem topologicalKrullDim_nonSmoothSubscheme_lt_of_closedPoints
-    (k : Type u) [Field k] {A B X : Scheme.{u}} (q : A ⟶ B) [LocallyOfFinitePresentation q]
-    (sA : A ⟶ Spec (.of k)) [LocallyOfFiniteType sA]
-    (pX : X ⟶ Spec (.of k)) [LocallyOfFiniteType pX]
-    (p : q.nonSmoothSubscheme ⟶ X) (hp : p ≫ pX = q.nonSmoothSubschemeι ≫ sA)
+    (k : Type u) [Field k] {A B X : AlgebraicGeometry.Scheme.{u}} (q : A ⟶ B) [AlgebraicGeometry.LocallyOfFinitePresentation q]
+    (sA : A ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType sA]
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType pX]
+    (p : (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme q) ⟶ X) (hp : p ≫ pX = (AlgebraicGeometry.Scheme.Hom.nonSmoothSubschemeι q) ≫ sA)
     {r : ℕ} (hr : 1 ≤ r)
-    (hfib : ∀ z : q.nonSmoothSubscheme, IsClosed ({z} : Set q.nonSmoothSubscheme) →
+    (hfib : ∀ z : (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme q), IsClosed ({z} : Set (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme q)) →
       topologicalKrullDimAt (p.fiber (p z)) (p.asFiber z) + topologicalKrullDimAt X (p z) ≤
         ((r - 1 : ℕ) : WithBot ℕ∞)) :
-    topologicalKrullDim q.nonSmoothSubscheme < (r : WithBot ℕ∞) :=
+    topologicalKrullDim (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme q) < (r : WithBot ℕ∞) :=
   lt_of_le_of_lt (topologicalKrullDim_le_of_isClosed_singleton_fiber_add_target k
-    (q.nonSmoothSubschemeι ≫ sA) pX p hp hfib) (by exact_mod_cast (by omega : r - 1 < r))
+    ((AlgebraicGeometry.Scheme.Hom.nonSmoothSubschemeι q) ≫ sA) pX p hp hfib) (by exact_mod_cast (by omega : r - 1 < r))
 
 /-- **A family whose non-smooth locus has small fibre-plus-target dimension at its closed points
 is smooth over a nonempty open of the parameter space.** With `r = #ι`, if the non-smooth locus
@@ -201,18 +203,18 @@ This is the composite of
 with `AlgebraicGeometry.exists_nonempty_opens_preimage_subset_smoothLocus`; the conclusion is the
 `hsing` hypothesis of `Stacks.Bertini.FamilyDivisors.smooth_specializedDivisor_forGeneral`. -/
 theorem exists_nonempty_opens_preimage_subset_smoothLocus_of_closedPoints
-    (k : Type u) [Field k] {A X : Scheme.{u}} (ι : Type u) [Finite ι]
-    (q : A ⟶ AffineSpace ι (Spec (.of k))) [LocallyOfFinitePresentation q]
-    (sA : A ⟶ Spec (.of k)) [LocallyOfFiniteType sA] [NoetherianSpace A]
-    (hq : q ≫ (AffineSpace ι (Spec (.of k)) ↘ Spec (.of k)) = sA)
-    (pX : X ⟶ Spec (.of k)) [LocallyOfFiniteType pX]
-    (p : q.nonSmoothSubscheme ⟶ X) (hp : p ≫ pX = q.nonSmoothSubschemeι ≫ sA)
+    (k : Type u) [Field k] {A X : AlgebraicGeometry.Scheme.{u}} (ι : Type u) [Finite ι]
+    (q : A ⟶ AlgebraicGeometry.AffineSpace ι (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.LocallyOfFinitePresentation q]
+    (sA : A ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType sA] [NoetherianSpace A]
+    (hq : q ≫ (AlgebraicGeometry.AffineSpace ι (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) = sA)
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType pX]
+    (p : (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme q) ⟶ X) (hp : p ≫ pX = (AlgebraicGeometry.Scheme.Hom.nonSmoothSubschemeι q) ≫ sA)
     (hr : 1 ≤ Nat.card ι)
-    (hfib : ∀ z : q.nonSmoothSubscheme, IsClosed ({z} : Set q.nonSmoothSubscheme) →
+    (hfib : ∀ z : (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme q), IsClosed ({z} : Set (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme q)) →
       topologicalKrullDimAt (p.fiber (p z)) (p.asFiber z) + topologicalKrullDimAt X (p z) ≤
         ((Nat.card ι - 1 : ℕ) : WithBot ℕ∞)) :
-    ∃ U : (AffineSpace ι (Spec (.of k))).Opens,
-      (U : Set (AffineSpace ι (Spec (.of k)))).Nonempty ∧
+    ∃ U : (AlgebraicGeometry.AffineSpace ι (AlgebraicGeometry.Spec (.of k))).Opens,
+      (U : Set (AlgebraicGeometry.AffineSpace ι (AlgebraicGeometry.Spec (.of k)))).Nonempty ∧
         ((q ⁻¹ᵁ U : A.Opens) : Set A) ⊆ (q.smoothLocus : Set A) :=
   exists_nonempty_opens_preimage_subset_smoothLocus k ι q sA hq
     (topologicalKrullDim_nonSmoothSubscheme_lt_of_closedPoints k q sA pX p hp
@@ -221,3 +223,4 @@ theorem exists_nonempty_opens_preimage_subset_smoothLocus_of_closedPoints
 end AlgebraicGeometry
 
 end
+end Stacks

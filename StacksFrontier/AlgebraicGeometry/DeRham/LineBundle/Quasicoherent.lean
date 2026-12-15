@@ -101,7 +101,7 @@ comparing `Stacks.ModuleUp.sheafifyForgetToRingIso` with a sheafification unit.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
-  RingedSpaceModuleAdjunction
+  _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -111,63 +111,63 @@ variable (X : Scheme.{u}) (F : X.Modules)
 
 /-- The canonical package of tensor, exterior and symmetric algebras of a module sheaf on a
 scheme, read on the ringed space underlying the scheme. -/
-def canonicalAlgebras :
-    SheafOfModules.TensorExteriorSymmetricAlgebras
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.canonicalAlgebras :
+    Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology X.toRingedSpace.carrier) F :=
-  SheafOfModules.ringedSpaceAlgebras X.toRingedSpace F
+  Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace F
 
 
 /-- **The symmetric algebra of a quasi-coherent module sheaf on a scheme is quasi-coherent**,
 for the canonical package of algebras. -/
-theorem isQuasicoherent_canonicalSymmetricAlgebraSheaf [F.IsQuasicoherent] :
-    (canonicalAlgebras X F).symmetricAlgebraSheaf.IsQuasicoherent :=
-  have := AlgebraicGeometry.isQuasicoherent_ringSheaf (X := X) F
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_canonicalSymmetricAlgebraSheaf [F.IsQuasicoherent] :
+    (Stacks.AlgebraicGeometry.Scheme.Modules.canonicalAlgebras X F).symmetricAlgebraSheaf.IsQuasicoherent :=
+  have := Stacks.AlgebraicGeometry.isQuasicoherent_ringSheaf (X := X) F
   Stacks.SheafOfModules.isQuasicoherent_ringedSpaceSymmetricAlgebraSheaf F
 
 /-- **Every symmetric power of a quasi-coherent module sheaf on a scheme is quasi-coherent**,
 for the canonical package of algebras. -/
-theorem isQuasicoherent_canonicalSymmetricPower [F.IsQuasicoherent] (n : ℕ) :
-    ((canonicalAlgebras X F).symmetricPower n).IsQuasicoherent := by
-  have := AlgebraicGeometry.isQuasicoherent_ringSheaf (X := X) F
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_canonicalSymmetricPower [F.IsQuasicoherent] (n : ℕ) :
+    ((Stacks.AlgebraicGeometry.Scheme.Modules.canonicalAlgebras X F).symmetricPower n).IsQuasicoherent := by
+  have := Stacks.AlgebraicGeometry.isQuasicoherent_ringSheaf (X := X) F
   obtain ⟨c⟩ := SheafOfModules.IsQuasicoherent.nonempty_quasicoherentData
-    (M := (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
-  have h : ∀ i, (((canonicalAlgebras X F).symmetricPower n).over (c.X i)).IsQuasicoherent :=
+    (M := (F : SheafOfModules.{u} (Stacks.structureSheafRing X.toRingedSpace)))
+  have h : ∀ i, (((Stacks.AlgebraicGeometry.Scheme.Modules.canonicalAlgebras X F).symmetricPower n).over (c.X i)).IsQuasicoherent :=
     fun i => (Stacks.SheafOfModules.nonempty_presentation_symmetricPower_over (c.X i) F
-      (canonicalAlgebras X F) (c.presentation i) n).some.isQuasicoherent
+      (Stacks.AlgebraicGeometry.Scheme.Modules.canonicalAlgebras X F) (c.presentation i) n).some.isQuasicoherent
   exact SheafOfModules.IsQuasicoherent.of_coversTop
-    ((canonicalAlgebras X F).symmetricPower n) c.X c.coversTop
+    ((Stacks.AlgebraicGeometry.Scheme.Modules.canonicalAlgebras X F).symmetricPower n) c.X c.coversTop
 
 /-- **The two symmetric algebras of a module sheaf on a scheme agree in every degree**: the one
 built by degreewise sheafification and the one in the canonical package of algebras are both
 symmetric algebras of `F`, and a symmetric algebra is unique up to canonical isomorphism. -/
-def symmetricAlgebraPieceIso (n : ℤ) :
-    (symmetricAlgebra X F).piece n ≅ (canonicalAlgebras X F).symmetric.piece n :=
-  (isSymmetricAlgebra_symmetricAlgebra X F).pieceIso
-    (canonicalAlgebras X F).symmetric_isSymmetricAlgebra n
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraPieceIso (n : ℤ) :
+    (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X F).piece n ≅ (Stacks.AlgebraicGeometry.Scheme.Modules.canonicalAlgebras X F).symmetric.piece n :=
+  (Stacks.AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra X F).pieceIso
+    (Stacks.AlgebraicGeometry.Scheme.Modules.canonicalAlgebras X F).symmetric_isSymmetricAlgebra n
 
 /-- The direct sums of the homogeneous pieces of the two symmetric algebras of a module sheaf on
 a scheme agree. -/
-def coprodSymmetricAlgebraIso :
-    (∐ fun n : ℕ => (symmetricAlgebra X F).piece (n : ℤ)) ≅
-      (canonicalAlgebras X F).symmetricAlgebraSheaf :=
-  Sigma.mapIso fun n => symmetricAlgebraPieceIso X F (n : ℤ)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.coprodSymmetricAlgebraIso :
+    (∐ fun n : ℕ => (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X F).piece (n : ℤ)) ≅
+      (Stacks.AlgebraicGeometry.Scheme.Modules.canonicalAlgebras X F).symmetricAlgebraSheaf :=
+  Sigma.mapIso fun n => Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraPieceIso X F (n : ℤ)
 
 /-- **Every symmetric power of a quasi-coherent module sheaf on a scheme is quasi-coherent.**
 This is the degreewise half of [Stacks, Tag 01CL], for `Sym(F)` in the shape a scheme-level
 consumer receives it. -/
-theorem isQuasicoherent_symmetricAlgebra_piece [F.IsQuasicoherent] (n : ℕ) :
-    ((symmetricAlgebra X F).piece (n : ℤ)).IsQuasicoherent :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_symmetricAlgebra_piece [F.IsQuasicoherent] (n : ℕ) :
+    ((Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X F).piece (n : ℤ)).IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
-    (symmetricAlgebraPieceIso X F (n : ℤ)).symm (isQuasicoherent_canonicalSymmetricPower X F n)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraPieceIso X F (n : ℤ)).symm (Stacks.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_canonicalSymmetricPower X F n)
 
 /-- **The direct sum of the homogeneous pieces of the symmetric algebra of a quasi-coherent
 module sheaf on a scheme is quasi-coherent.** This is [Stacks, Tag 01CL] for `Sym(F)` in the
 shape a scheme-level consumer receives it, and is the `isQuasicoherent` datum that a projective
 bundle or a relative `Proj` over `X` requires. -/
-theorem isQuasicoherent_coprod_symmetricAlgebra [F.IsQuasicoherent] :
-    (∐ fun n : ℕ => (symmetricAlgebra X F).piece (n : ℤ)).IsQuasicoherent :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_coprod_symmetricAlgebra [F.IsQuasicoherent] :
+    (∐ fun n : ℕ => (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X F).piece (n : ℤ)).IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
-    (coprodSymmetricAlgebraIso X F).symm (isQuasicoherent_canonicalSymmetricAlgebraSheaf X F)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.coprodSymmetricAlgebraIso X F).symm (Stacks.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_canonicalSymmetricAlgebraSheaf X F)
 
 end AlgebraicGeometry.Scheme.Modules
 

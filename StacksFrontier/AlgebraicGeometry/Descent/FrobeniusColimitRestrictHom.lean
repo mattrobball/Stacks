@@ -90,9 +90,10 @@ which is the transport of `AlgebraicGeometry.ι_map_frobeniusStageFunctorIterIso
 * [Stacks Project, Tag 01BS](https://stacks.math.columbia.edu/tag/01BS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Frobenius
 
 universe v v₂ u u₂
@@ -105,7 +106,7 @@ variable {C : Type u} [Category.{v} C]
 not definitionally equal, since `CategoryTheory.Functor.endoIter` recurses by composing on the
 right only. -/
 lemma Functor.endoIter_comp_self (F : C ⥤ C) : ∀ j : ℕ,
-    F.endoIter j ⋙ F = F ⋙ F.endoIter j
+    (Functor.endoIter F j) ⋙ F = F ⋙ (Functor.endoIter F j)
   | 0 => (Functor.id_comp F).trans (Functor.comp_id F).symm
   | j + 1 => by
       simp only [Functor.endoIter_succ]
@@ -116,21 +117,21 @@ right adjoint.** The transport along `CategoryTheory.Functor.endoIter_comp_self`
 because `CategoryTheory.Adjunction.comp` composes the right adjoints in the order opposite to the
 one `CategoryTheory.Functor.endoIter` recurses in. -/
 def Adjunction.endoIter {L R : C ⥤ C} (adj : L ⊣ R) : ∀ j : ℕ,
-    L.endoIter j ⊣ R.endoIter j
+    (Functor.endoIter L j) ⊣ (Functor.endoIter R j)
   | 0 => Adjunction.id
   | j + 1 =>
-      ((adj.endoIter j).comp adj).ofNatIsoRight (eqToIso (R.endoIter_comp_self j).symm)
+      (((Adjunction.endoIter adj j)).comp adj).ofNatIsoRight (eqToIso ((Functor.endoIter_comp_self R j)).symm)
 
 /-- No iterate at all is the identity adjunction. -/
 lemma Adjunction.endoIter_zero {L R : C ⥤ C} (adj : L ⊣ R) :
-    adj.endoIter 0 = Adjunction.id :=
+    (Adjunction.endoIter adj 0) = Adjunction.id :=
   rfl
 
 /-- One more iterate than `j` composes the `j`-fold iterate with the adjunction itself,
 transported along `CategoryTheory.Functor.endoIter_comp_self`. -/
 lemma Adjunction.endoIter_succ {L R : C ⥤ C} (adj : L ⊣ R) (j : ℕ) :
-    adj.endoIter (j + 1) =
-      ((adj.endoIter j).comp adj).ofNatIsoRight (eqToIso (R.endoIter_comp_self j).symm) :=
+    (Adjunction.endoIter adj (j + 1)) =
+      (((Adjunction.endoIter adj j)).comp adj).ofNatIsoRight (eqToIso ((Functor.endoIter_comp_self R j)).symm) :=
   rfl
 
 /-- **The unit of the `j + 1`-fold iterated adjunction is the unit of the `j`-fold one followed
@@ -138,10 +139,10 @@ by the `j`-fold iterate of the right adjoint applied to the unit**, transported 
 comparison `R^j (R Y) = R^{j + 1}Y`. The transported morphism is the transition morphism of the
 diagram of Stacks Tag 0EXB. -/
 lemma Adjunction.endoIter_unit_app_succ {L R : C ⥤ C} (adj : L ⊣ R) (j : ℕ) (E : C) :
-    (adj.endoIter (j + 1)).unit.app E =
-      (adj.endoIter j).unit.app E ≫
-        ((R.endoIter j).map (adj.unit.app ((L.endoIter j).obj E)) ≫
-          eqToHom (R.endoIter_obj_obj j ((L.endoIter (j + 1)).obj E))) := by
+    ((Adjunction.endoIter adj (j + 1))).unit.app E =
+      ((Adjunction.endoIter adj j)).unit.app E ≫
+        (((Functor.endoIter R j)).map (adj.unit.app (((Functor.endoIter L j)).obj E)) ≫
+          eqToHom ((Functor.endoIter_obj_obj R j (((Functor.endoIter L (j + 1))).obj E)))) := by
   rw [Adjunction.endoIter_succ, Adjunction.ofNatIsoRight_unit]
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, eqToIso.hom, eqToHom_app,
     Adjunction.comp_unit_app, Category.assoc]
@@ -158,8 +159,9 @@ lemma Functor.map_comp_map_comp_eqToHom {D : Type u₂} [Category.{v₂} D] (U :
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
 
 /-- **Extending scalars `j` times along the `p`-th power endomorphism of the structure sheaf is
 a left adjoint of restricting them `j` times along it.** This is
@@ -167,28 +169,28 @@ a left adjoint of restricting them `j` times along it.** This is
 `AlgebraicGeometry.frobeniusExtendScalarsAdjunction`, and the object it is an adjunction into is
 `AlgebraicGeometry.frobeniusRestrictExtendIter`, the term of the diagram of Tag 0EXB. -/
 noncomputable def frobeniusExtendScalarsAdjunctionIter (j : ℕ) :
-    (frobeniusExtendScalars X p hX).endoIter j ⊣
-      (frobeniusRestrictScalars X p hX).endoIter j :=
-  (frobeniusExtendScalarsAdjunction X p hX).endoIter j
+    (CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j) ⊣
+      (CategoryTheory.Functor.endoIter (frobeniusRestrictScalars X p hX) j) :=
+  (CategoryTheory.Adjunction.endoIter (frobeniusExtendScalarsAdjunction X p hX) j)
 
 /-- **A morphism `ℰ ⟶ (U_φ)^{∘j}((S_φ)^{∘j}𝒢)` into the `j`-th term of the diagram of Stacks
 Tag 0EXB is the same thing as a morphism `(S_φ)^{∘j}ℰ ⟶ (S_φ)^{∘j}𝒢` of the `j`-fold Frobenius
 pullbacks**, which is the Hom-set of `Vect(X)` whose colimit over `j` Tag 0EXB is about. -/
 noncomputable def homEquiv_frobeniusRestrictExtendIter (j : ℕ)
-    (E G : _root_.SheafOfModules.{u} X.ringSheafOnOpens) :
-    (((frobeniusExtendScalars X p hX).endoIter j).obj E ⟶
-        ((frobeniusExtendScalars X p hX).endoIter j).obj G) ≃
+    (E G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)) :
+    (((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj E ⟶
+        ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj G) ≃
       (E ⟶ frobeniusRestrictExtendIter X p hX j G) :=
   (frobeniusExtendScalarsAdjunctionIter X p hX j).homEquiv E _
 
 /-- **The transition morphism of the diagram of Stacks Tag 0EXB is what the `j + 1`-fold
 Frobenius unit adds to the `j`-fold one.** -/
 lemma frobeniusExtendScalarsAdjunctionIter_unit_app_succ (j : ℕ)
-    (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens) :
+    (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)) :
     (frobeniusExtendScalarsAdjunctionIter X p hX (j + 1)).unit.app G =
       (frobeniusExtendScalarsAdjunctionIter X p hX j).unit.app G ≫
         frobeniusRestrictExtendIterMap X p hX j G :=
-  Adjunction.endoIter_unit_app_succ (frobeniusExtendScalarsAdjunction X p hX) j G
+  CategoryTheory.Adjunction.endoIter_unit_app_succ (frobeniusExtendScalarsAdjunction X p hX) j G
 
 /-! ### The legs, and the Frobenius unit -/
 
@@ -198,22 +200,22 @@ extension of scalars** in place of the comparison of left adjoints which
 needs: one step of it replaces the comparison by the comparison preceded by the one-step cocone
 comparison, which is not of the same form. -/
 noncomputable def frobeniusStageRestrictGeneralLeg (n j : ℕ)
-    (Z : _root_.SheafOfModules.{u} X.ringSheafOnOpens)
+    (Z : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X))
     {A : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX)}
     (t : (frobeniusStageExtendScalars X p hX (n + j)).obj
-        (((frobeniusExtendScalars X p hX).endoIter j).obj Z) ⟶ A) :
+        (((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj Z) ⟶ A) :
     frobeniusRestrictExtendIter X p hX j Z ⟶
       (frobeniusStageRestrictScalars X p hX n).obj A :=
-  ((frobeniusRestrictScalars X p hX).endoIter j).map
+  ((CategoryTheory.Functor.endoIter (frobeniusRestrictScalars X p hX) j)).map
       ((frobeniusStageExtendScalarsAdjunction X p hX (n + j)).unit.app
-          (((frobeniusExtendScalars X p hX).endoIter j).obj Z) ≫
+          (((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj Z) ≫
         (frobeniusStageRestrictScalars X p hX (n + j)).map t) ≫
     eqToHom (Functor.congr_obj (pushforward_frobeniusStage_comp_iter X p hX n j) A)
 
 /-- The leg of the cocone of Stacks Tag 0EXB is the general leg at the comparison of the `j`-fold
 left adjoint of `U_n` with the stage-`n` one. -/
 lemma frobeniusStageRestrictLeg_eq (n j : ℕ)
-    (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens) :
+    (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)) :
     frobeniusStageRestrictLeg X p hX n j G =
       frobeniusStageRestrictGeneralLeg X p hX n j G
         ((Adjunction.leftAdjointUniq (frobeniusStageExtendScalarsAdjunctionIter X p hX n j)
@@ -224,28 +226,28 @@ lemma frobeniusStageRestrictLeg_eq (n j : ℕ)
 restriction of scalars of such a morphism, followed by the general leg, is the general leg at the
 stage-`n + j` extension of scalars of it. This is the naturality of the stage-`n + j` unit. -/
 lemma map_comp_frobeniusStageRestrictGeneralLeg (n j : ℕ)
-    (E G : _root_.SheafOfModules.{u} X.ringSheafOnOpens)
+    (E G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X))
     {A : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX)}
-    (f : ((frobeniusExtendScalars X p hX).endoIter j).obj E ⟶
-      ((frobeniusExtendScalars X p hX).endoIter j).obj G)
+    (f : ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj E ⟶
+      ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj G)
     (t : (frobeniusStageExtendScalars X p hX (n + j)).obj
-        (((frobeniusExtendScalars X p hX).endoIter j).obj G) ⟶ A) :
-    ((frobeniusRestrictScalars X p hX).endoIter j).map f ≫
+        (((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj G) ⟶ A) :
+    ((CategoryTheory.Functor.endoIter (frobeniusRestrictScalars X p hX) j)).map f ≫
         frobeniusStageRestrictGeneralLeg X p hX n j G t =
       frobeniusStageRestrictGeneralLeg X p hX n j E
         ((frobeniusStageExtendScalars X p hX (n + j)).map f ≫ t) := by
   have hinner : f ≫
         ((frobeniusStageExtendScalarsAdjunction X p hX (n + j)).unit.app
-            (((frobeniusExtendScalars X p hX).endoIter j).obj G) ≫
+            (((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj G) ≫
           (frobeniusStageRestrictScalars X p hX (n + j)).map t) =
       (frobeniusStageExtendScalarsAdjunction X p hX (n + j)).unit.app
-          (((frobeniusExtendScalars X p hX).endoIter j).obj E) ≫
+          (((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj E) ≫
         (frobeniusStageRestrictScalars X p hX (n + j)).map
           ((frobeniusStageExtendScalars X p hX (n + j)).map f ≫ t) := by
     rw [Functor.map_comp, ← Category.assoc, ← Category.assoc]
     exact congrArg (fun q ↦ q ≫ (frobeniusStageRestrictScalars X p hX (n + j)).map t)
       ((frobeniusStageExtendScalarsAdjunction X p hX (n + j)).unit.naturality f)
-  exact Functor.map_comp_map_comp_eqToHom ((frobeniusRestrictScalars X p hX).endoIter j) f _ _
+  exact CategoryTheory.Functor.map_comp_map_comp_eqToHom ((CategoryTheory.Functor.endoIter (frobeniusRestrictScalars X p hX) j)) f _ _
     hinner _
 
 /-- **The general leg of Stacks Tag 0EXB, precomposed with the `j`-fold Frobenius unit, is the
@@ -257,10 +259,10 @@ cocone comparison off the morphism, and
 `AlgebraicGeometry.frobeniusStageExtendScalarsAdjunctionIter_unit_app_succ` to put it back on the
 unit of the `j + 1`-fold stage adjunction. -/
 theorem unit_comp_frobeniusStageRestrictGeneralLeg (n j : ℕ)
-    (Z : _root_.SheafOfModules.{u} X.ringSheafOnOpens)
+    (Z : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X))
     {A : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX)}
     (t : (frobeniusStageExtendScalars X p hX (n + j)).obj
-        (((frobeniusExtendScalars X p hX).endoIter j).obj Z) ⟶ A) :
+        (((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj Z) ⟶ A) :
     (frobeniusExtendScalarsAdjunctionIter X p hX j).unit.app Z ≫
         frobeniusStageRestrictGeneralLeg X p hX n j Z t =
       (frobeniusStageExtendScalarsAdjunctionIter X p hX n j).unit.app Z ≫
@@ -270,25 +272,25 @@ theorem unit_comp_frobeniusStageRestrictGeneralLeg (n j : ℕ)
   | succ j ih =>
       obtain ⟨s, rfl⟩ : ∃ s, t =
           (frobeniusExtendScalarsStageIso X p hX (n + j)).hom.app
-            (((frobeniusExtendScalars X p hX).endoIter j).obj Z) ≫ s :=
+            (((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj Z) ≫ s :=
         ⟨(frobeniusExtendScalarsStageIso X p hX (n + j)).inv.app _ ≫ t,
           ((Category.id_comp t).symm.trans (congrArg (fun q ↦ q ≫ t)
               (Iso.hom_inv_id_app (frobeniusExtendScalarsStageIso X p hX (n + j))
-                (((frobeniusExtendScalars X p hX).endoIter j).obj Z)).symm)).trans
+                (((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj Z)).symm)).trans
             (Category.assoc _ _ t)⟩
       have hleg : frobeniusRestrictExtendIterMap X p hX j Z ≫
             frobeniusStageRestrictGeneralLeg X p hX n (j + 1) Z
               ((frobeniusExtendScalarsStageIso X p hX (n + j)).hom.app
-                (((frobeniusExtendScalars X p hX).endoIter j).obj Z) ≫ s) =
+                (((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj Z) ≫ s) =
           frobeniusStageRestrictGeneralLeg X p hX n j Z s :=
-        Functor.endoIter_map_comp_eqToHom_comp (frobeniusRestrictScalars X p hX) j _ _ _ _
+        CategoryTheory.Functor.endoIter_map_comp_eqToHom_comp (frobeniusRestrictScalars X p hX) j _ _ _ _
           (unit_comp_map_frobeniusExtendScalarsStageIso_hom_app X p hX (n + j) _ _ s) _ _
       rw [frobeniusExtendScalarsAdjunctionIter_unit_app_succ]
       refine Eq.trans ((Category.assoc _ _ _).trans
         (congrArg (fun q ↦ (frobeniusExtendScalarsAdjunctionIter X p hX j).unit.app Z ≫ q)
           hleg)) ?_
       refine (ih Z s).trans ?_
-      exact (Functor.comp_map_comp_map_cancel
+      exact (CategoryTheory.Functor.comp_map_comp_map_cancel
         (_root_.SheafOfModules.pushforward.{u} (frobeniusStageStructureMap X p hX n))
         ((frobeniusStageExtendScalarsAdjunctionIter X p hX n j).unit.app Z)
         ((frobeniusExtendScalarsStageIso X p hX (n + j)).inv.app _)
@@ -300,7 +302,7 @@ the unit of the stage-`n` adjunction.** This is the statement that the cocone is
 adjunction `S_n ⊣ U_n` produces, and it is what makes the Hom-sets of the diagram the Hom-sets
 of `Vect(X)` that Tag 0EXB takes the colimit of. -/
 theorem unit_comp_frobeniusStageRestrictLeg (n j : ℕ)
-    (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens) :
+    (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)) :
     (frobeniusExtendScalarsAdjunctionIter X p hX j).unit.app G ≫
         frobeniusStageRestrictLeg X p hX n j G =
       (frobeniusStageExtendScalarsAdjunction X p hX n).unit.app G :=
@@ -319,9 +321,9 @@ comparison of the `j`-fold left adjoint of `U_n` with the stage-`n` one. This is
 `AlgebraicGeometry.frobeniusStageFunctorIterIso` by
 `CategoryTheory.Adjunction.leftAdjointUniq`. -/
 noncomputable def frobeniusStageModuleHomMap (n j : ℕ)
-    {E G : _root_.SheafOfModules.{u} X.ringSheafOnOpens}
-    (f : ((frobeniusExtendScalars X p hX).endoIter j).obj E ⟶
-      ((frobeniusExtendScalars X p hX).endoIter j).obj G) :
+    {E G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)}
+    (f : ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj E ⟶
+      ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj G) :
     (frobeniusStageExtendScalars X p hX n).obj E ⟶
       (frobeniusStageExtendScalars X p hX n).obj G :=
   (Adjunction.leftAdjointUniq (frobeniusStageExtendScalarsAdjunctionIter X p hX n j)
@@ -339,9 +341,9 @@ This is the compatibility which turns the colimit of the diagram, once it is kno
 bijectivity of the comparison of Tag 0EXB on Hom-sets: the map out of
 `colim_j Hom_{𝒪_X}((S_φ)^{∘j}ℰ, (S_φ)^{∘j}𝒢)` which the colimit produces is the comparison. -/
 theorem homEquiv_comp_frobeniusStageRestrictLeg (n j : ℕ)
-    (E G : _root_.SheafOfModules.{u} X.ringSheafOnOpens)
-    (f : ((frobeniusExtendScalars X p hX).endoIter j).obj E ⟶
-      ((frobeniusExtendScalars X p hX).endoIter j).obj G) :
+    (E G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X))
+    (f : ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj E ⟶
+      ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj G) :
     homEquiv_frobeniusRestrictExtendIter X p hX j E G f ≫
         frobeniusStageRestrictLeg X p hX n j G =
       (frobeniusStageExtendScalarsAdjunction X p hX n).unit.app E ≫
@@ -349,14 +351,14 @@ theorem homEquiv_comp_frobeniusStageRestrictLeg (n j : ℕ)
           (frobeniusStageModuleHomMap X p hX n j f) := by
   have hadj : homEquiv_frobeniusRestrictExtendIter X p hX j E G f =
       (frobeniusExtendScalarsAdjunctionIter X p hX j).unit.app E ≫
-        ((frobeniusRestrictScalars X p hX).endoIter j).map f :=
+        ((CategoryTheory.Functor.endoIter (frobeniusRestrictScalars X p hX) j)).map f :=
     Adjunction.homEquiv_unit _ _ _ _
   set e := Adjunction.leftAdjointUniq (frobeniusStageExtendScalarsAdjunctionIter X p hX n j)
     (frobeniusStageExtendScalarsAdjunction X p hX n)
   rw [hadj, ← Adjunction.unit_leftAdjointUniq_hom_app
     (frobeniusStageExtendScalarsAdjunctionIter X p hX n j)
     (frobeniusStageExtendScalarsAdjunction X p hX n) E]
-  refine Eq.trans ?_ (Functor.comp_map_comp_map_cancel
+  refine Eq.trans ?_ (CategoryTheory.Functor.comp_map_comp_map_cancel
     (_root_.SheafOfModules.pushforward.{u} (frobeniusStageStructureMap X p hX n))
     ((frobeniusStageExtendScalarsAdjunctionIter X p hX n j).unit.app E) (e.hom.app E)
     (e.inv.app E)
@@ -370,3 +372,4 @@ theorem homEquiv_comp_frobeniusStageRestrictLeg (n j : ℕ)
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -51,19 +51,21 @@ underlying scheme of a chart of `X`.
 * [Stacks Project, Tag 03EC](https://stacks.math.columbia.edu/tag/03EC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SiteEnlargement
+open scoped _root_.AlgebraicGeometry
 
 open Space
 
 section Topology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **A sieve of the small étale site covers exactly when its arrows are jointly surjective on
@@ -96,7 +98,7 @@ theorem mem_topology_iff_forall_exists_mem_range {W : Space.SmallEtale B S hS F}
 
 end Topology
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **A sieve of étale charts of `X` covers exactly when its image under the transport of
@@ -135,14 +137,14 @@ variable {B B' h S hS X}
 /-- An object of the enlarged localized site whose underlying scheme is below the cutoff of the
 smaller site, read as an object of the smaller localized site. -/
 def descendObj (h : IsContained (τ := .fppf) B B') (V : BigFppfOver B' S (largerContains h hS))
-    (hV : ((BigFppfOver.toScheme B' S (largerContains h hS)).obj V).size < B.cutoff) :
+    (hV : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B' S (largerContains h hS)).obj V)) < B.cutoff) :
     BigFppfOver B S hS :=
   Over.mk (ObjectProperty.homMk V.hom.hom : (⟨_, hV⟩ : B.Schemes) ⟶ B.obj hS)
 
 /-- The descended object is sent back to the given one by the localized inclusion. -/
 theorem inclusionOver_obj_descendObj (h : IsContained (τ := .fppf) B B')
     (V : BigFppfOver B' S (largerContains h hS))
-    (hV : ((BigFppfOver.toScheme B' S (largerContains h hS)).obj V).size < B.cutoff) :
+    (hV : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B' S (largerContains h hS)).obj V)) < B.cutoff) :
     (inclusionOver h S hS).obj (descendObj h V hV) = V :=
   rfl
 
@@ -150,7 +152,7 @@ theorem inclusionOver_obj_descendObj (h : IsContained (τ := .fppf) B B')
 small underlying scheme to a transported chart. -/
 def descendHom (Y : Space.SmallEtale B' S (largerContains h hS)
       ((changeBigSite B B' h S hS).obj X).obj)
-    (hY : (chartScheme Y).size < B.cutoff) (U : Space.SmallEtale B S hS X.obj)
+    (hY : (AlgebraicGeometry.Scheme.size (chartScheme Y)) < B.cutoff) (U : Space.SmallEtale B S hS X.obj)
     (m : Y ⟶ (chartTransport B B' h S hS X).obj U) : descendObj h Y.obj.left hY ⟶ U.obj.left :=
   @Functor.preimage _ _ _ _ (descendObj h Y.obj.left hY) U.obj.left (inclusionOver h S hS)
     (inclusionOver_full (τ := .fppf) h S hS) m.hom.left
@@ -159,7 +161,7 @@ def descendHom (Y : Space.SmallEtale B' S (largerContains h hS)
 descended from. -/
 theorem inclusionOver_map_descendHom (Y : Space.SmallEtale B' S (largerContains h hS)
       ((changeBigSite B B' h S hS).obj X).obj)
-    (hY : (chartScheme Y).size < B.cutoff) (U : Space.SmallEtale B S hS X.obj)
+    (hY : (AlgebraicGeometry.Scheme.size (chartScheme Y)) < B.cutoff) (U : Space.SmallEtale B S hS X.obj)
     (m : Y ⟶ (chartTransport B B' h S hS X).obj U) :
     (inclusionOver h S hS).map (descendHom Y hY U m) = m.hom.left :=
   @Functor.map_preimage _ _ _ _ (inclusionOver h S hS) (inclusionOver_full (τ := .fppf) h S hS)
@@ -171,13 +173,13 @@ composite of the preimage of the given morphism with the chart it maps to; it is
 the underlying morphism of schemes of a morphism of étale charts is étale (Stacks 03EC). -/
 def descendChart (Y : Space.SmallEtale B' S (largerContains h hS)
       ((changeBigSite B B' h S hS).obj X).obj)
-    (hY : (chartScheme Y).size < B.cutoff) (U : Space.SmallEtale B S hS X.obj)
+    (hY : (AlgebraicGeometry.Scheme.size (chartScheme Y)) < B.cutoff) (U : Space.SmallEtale B S hS X.obj)
     (m : Y ⟶ (chartTransport B B' h S hS X).obj U) : Space.SmallEtale B S hS X.obj :=
   ⟨CostructuredArrow.mk (yoneda.map (descendHom Y hY U m) ≫ U.obj.hom),
     etale_comp_of_scheme B S hS _ U.obj.hom (by
       have e := etale_toScheme_toOver_map B' S (largerContains h hS)
         ((changeBigSite B B' h S hS).obj X).obj m
-      have e' : Etale ((BigFppfOver.toScheme B' S (largerContains h hS)).map
+      have e' : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B' S (largerContains h hS)).map
           ((inclusionOver h S hS).map (descendHom Y hY U m))) :=
         (inclusionOver_map_descendHom Y hY U m).symm ▸ e
       exact e')
@@ -186,7 +188,7 @@ def descendChart (Y : Space.SmallEtale B' S (largerContains h hS)
 /-- The transport of a descended chart is the chart it was descended from. -/
 def chartTransportDescendChartIso (Y : Space.SmallEtale B' S (largerContains h hS)
       ((changeBigSite B B' h S hS).obj X).obj)
-    (hY : (chartScheme Y).size < B.cutoff) (U : Space.SmallEtale B S hS X.obj)
+    (hY : (AlgebraicGeometry.Scheme.size (chartScheme Y)) < B.cutoff) (U : Space.SmallEtale B S hS X.obj)
     (m : Y ⟶ (chartTransport B B' h S hS X).obj U) :
     (chartTransport B B' h S hS X).obj (descendChart Y hY U m) ≅ Y :=
   ObjectProperty.isoMk _ (CostructuredArrow.isoMk
@@ -209,9 +211,9 @@ surjective. The transported chart differs from the inverse image of the atlas by
 identification `h_{i U} ≅ f⁻¹h_U` of Stacks 03FP, part (1). -/
 theorem isLocallySurjective_chartHom {U : BigFppfOver B S hS} (q : yoneda.obj U ⟶ X.obj)
     (hqs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) q)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) q)
     (hqe : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) q) :
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) q) :
     Presheaf.IsLocallySurjective (BigFppfOver.topology B' S (largerContains h hS))
       (chartHom B B' h S hS X q) := by
   let J := overTopology .fppf B S hS
@@ -267,7 +269,7 @@ theorem chartTransport_isCoverDense :
   let p₂ : P ⟶ (inclusionOver h S hS).obj U := hψe.rep.fst' V.obj.hom
   have hsq : IsPullback (yoneda.map p₂) (yoneda.map p₁) ψ V.obj.hom :=
     hψe.rep.isPullback' V.obj.hom
-  have hp₁ : Surjective ((BigFppfOver.toScheme B' S (largerContains h hS)).map p₁) :=
+  have hp₁ : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B' S (largerContains h hS)).map p₁) :=
     hψs.property_snd V.obj.hom
   let Pc : Space.SmallEtale B' S (largerContains h hS) ((changeBigSite B B' h S hS).obj X).obj :=
     ⟨CostructuredArrow.mk (yoneda.map p₁ ≫ V.obj.hom),
@@ -283,12 +285,12 @@ theorem chartTransport_isCoverDense :
   let Y := openChart B' S (largerContains h hS) ((changeBigSite B B' h S hS).obj X).obj Pc Q
   let inc := openChartInclusion B' S (largerContains h hS)
     ((changeBigSite B B' h S hS).obj X).obj Pc Q
-  have hYaff : IsAffine (chartScheme Y) := hQ
-  have hY : (chartScheme Y).size < B.cutoff := by
+  have hYaff : AlgebraicGeometry.IsAffine (chartScheme Y) := hQ
+  have hY : (AlgebraicGeometry.Scheme.size (chartScheme Y)) < B.cutoff := by
     let f := (BigFppfOver.toScheme B' S (largerContains h hS)).map
       ((Space.SmallEtale.toOver B' S (largerContains h hS)
         ((changeBigSite B B' h S hS).obj X).obj).map (inc ≫ mPU))
-    have : Etale f := etale_toScheme_toOver_map B' S (largerContains h hS)
+    have : AlgebraicGeometry.Etale f := etale_toScheme_toOver_map B' S (largerContains h hS)
       ((changeBigSite B B' h S hS).obj X).obj (inc ≫ mPU)
     exact size_lt_cutoff_of_isAffine_of_locallyOfFiniteType (τ := .fppf) B f U.left.property
   let e := chartTransportDescendChartIso Y hY Uc (inc ≫ mPU)
@@ -317,3 +319,4 @@ theorem chartTransport_isDenseSubsite :
 end AlgebraicGeometry.SiteEnlargement
 
 end
+end Stacks

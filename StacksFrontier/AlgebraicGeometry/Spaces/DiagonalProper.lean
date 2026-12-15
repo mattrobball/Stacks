@@ -67,15 +67,17 @@ change, `CategoryTheory.yoneda` is faithful and
 * [Stacks Project, Tag 03XD](https://stacks.math.columbia.edu/tag/03XD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A monomorphism of algebraic spaces over `S` all of whose represented base changes are
@@ -85,10 +87,10 @@ This is the algebraic-space form of Stacks 04XV (6) ⇒ (1); the scheme statemen
 `AlgebraicGeometry.IsClosedImmersion.iff_isProper_and_mono`. -/
 theorem isClosedImmersion_of_mono_of_charts (g : X ⟶ Y) (hmono : Mono g)
     (hLFT : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g)
     (hUC : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.UniversallyClosed.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.UniversallyClosed.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g) :
     IsClosedImmersion B S hS g := by
   refine ⟨hLFT.1, ?_⟩
@@ -112,10 +114,10 @@ universal closedness of the diagonal; neither is available in this library yet, 
 no declaration here carries `@[stacks 04Y0]`. -/
 theorem isSeparated_of_diagonal_charts (f : X ⟶ Y)
     (hLFT : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.diagonal f))
     (hUC : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.UniversallyClosed.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.UniversallyClosed.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.diagonal f)) :
     IsSeparated B S hS f :=
   isClosedImmersion_of_mono_of_charts B S hS (pullback.diagonal f) inferInstance hLFT hUC
@@ -139,3 +141,4 @@ theorem universallyClosed_diagonal_of_isSeparated (hX : IsAlgebraicSpace B S hS 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

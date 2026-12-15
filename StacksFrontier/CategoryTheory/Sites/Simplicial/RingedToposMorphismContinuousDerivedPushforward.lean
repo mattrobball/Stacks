@@ -69,9 +69,10 @@ Stacks 0D6J for the morphism of sites between the total sites
 * [Stacks Project, Tag 0D6J](https://stacks.math.columbia.edu/tag/0D6J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.CategoryTheory.Pseudofunctor
 open Stacks.Cohomology.DerivedPushforward
 
 universe u
@@ -505,3 +506,4 @@ end SimplicialSite.RingedMorphism
 end CategoryTheory
 
 end
+end Stacks

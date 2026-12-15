@@ -318,7 +318,7 @@ end Characterization
 section Comparison
 
 variable {X X' X₂ X'₂ : Scheme.{u}} (q : X' ⟶ X) (i₂ : X₂ ⟶ X) (i'₂ : X'₂ ⟶ X')
-  (θ : pullback i₂ q ≅ X'₂) (hθ : θ.hom ≫ i'₂ = pullback.snd i₂ q)
+  (θ : Limits.pullback i₂ q ≅ X'₂) (hθ : θ.hom ≫ i'₂ = pullback.snd i₂ q)
 
 /-- The projection `A' ⟶ A` of a base change of a morphism `v : A ⟶ X` along `q : X' ⟶ X`, read
 off a witness `θ : A ×_X X' ≅ A'` that `A'` is that base change. Below `v` is the closed
@@ -350,7 +350,7 @@ theorem baseChangeWitnessProjection_comp_structureMorphism {C : ChowSituation.{u
 by a test scheme `g : T ⟶ X'`: paste `X₂ ×_X T ≅ (X₂ ×_X X') ×_{X'} T` with the transport of the
 witness `θ`. -/
 def baseChangeWitnessComparison {T : Scheme.{u}} (g : T ⟶ X') :
-    pullback i₂ (g ≫ q) ⟶ pullback i'₂ g :=
+    Limits.pullback i₂ (g ≫ q) ⟶ Limits.pullback i'₂ g :=
   (pullbackLeftPullbackSndIso i₂ q g).inv ≫
     (transportPullbackIso (pullback.snd i₂ q) i'₂ θ hθ g).hom
 
@@ -461,8 +461,8 @@ ambient Chern class of the pullback `E'₂` of `E₂`.
 Nothing beyond the characterization of the unprimed class is used, which is the source's proof
 "immediate from the characterization of these classes in Lemma 0F9H". -/
 theorem isClosedCoverChernClass_bivariantTransport_bivariantRestriction
-    (θ₁ : pullback i₁ q ≅ X'₁) (hθ₁ : θ₁.hom ≫ i'₁ = pullback.snd i₁ q)
-    (θ₂ : pullback i₂ q ≅ X'₂) (hθ₂ : θ₂.hom ≫ i'₂ = pullback.snd i₂ q)
+    (θ₁ : Limits.pullback i₁ q ≅ X'₁) (hθ₁ : θ₁.hom ≫ i'₁ = pullback.snd i₁ q)
+    (θ₂ : Limits.pullback i₂ q ≅ X'₂) (hθ₂ : θ₂.hom ≫ i'₂ = pullback.snd i₂ q)
     (hgys : G.IsNaturalUnderBaseChangeIso) (amb : ChernCapFamily C (i₂ ≫ sX) p)
     (c : BivariantClass C G (i₂ ≫ sX) sX i₂ rfl p)
     (hc : IsClosedCoverChernClass C G sX i₁ i₂ p amb c) :
@@ -544,8 +544,8 @@ determines a class at `X'`, which is the word "characterized" in Stacks 0F9H and
 its hypothesis `X = X₁ ∪ X₂` is used. See the implementation notes of
 `StacksFrontier.AlgebraicGeometry.Chow.ClosedCoverChernBaseChange`. -/
 theorem closedCoverChern_eq_bivariantTransport_bivariantRestriction
-    (θ₁ : pullback i₁ q ≅ X'₁) (hθ₁ : θ₁.hom ≫ i'₁ = pullback.snd i₁ q)
-    (θ₂ : pullback i₂ q ≅ X'₂) (hθ₂ : θ₂.hom ≫ i'₂ = pullback.snd i₂ q)
+    (θ₁ : Limits.pullback i₁ q ≅ X'₁) (hθ₁ : θ₁.hom ≫ i'₁ = pullback.snd i₁ q)
+    (θ₂ : Limits.pullback i₂ q ≅ X'₂) (hθ₂ : θ₂.hom ≫ i'₂ = pullback.snd i₂ q)
     (hgys : G.IsNaturalUnderBaseChangeIso) (amb : ChernCapFamily C (i₂ ≫ sX) p)
     (c : BivariantClass C G (i₂ ≫ sX) sX i₂ rfl p)
     (hc : IsClosedCoverChernClass C G sX i₁ i₂ p amb c)

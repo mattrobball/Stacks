@@ -81,31 +81,31 @@ universe u v w
 
 /-- Geometric regularity as a property of ring maps whose source and target lie in the same
 universe. -/
-public abbrev geometricallyRegularProperty : RingMapProperty.{u, u} :=
-  RingMapProperty.geometricallyRegular
+public abbrev _root_.Stacks.geometricallyRegularProperty : Stacks.RingMapProperty.{u, u} :=
+  Stacks.RingMapProperty.geometricallyRegular
 
-private lemma geometricallyRegularProperty_iff
+private lemma _root_.Stacks.geometricallyRegularProperty_iff
     {k A : Type u} [Field k] [CommRing A] (f : k →+* A) :
-    geometricallyRegularProperty f ↔
-      @Algebra.IsGeometricallyRegular k A _ _ f.toAlgebra :=
-  RingMapProperty.geometricallyRegular_iff f
+    Stacks.geometricallyRegularProperty f ↔
+      @Stacks.Algebra.IsGeometricallyRegular k A _ _ f.toAlgebra :=
+  Stacks.RingMapProperty.geometricallyRegular_iff f
 
-private lemma isGRing_iff_isPRing_geometricallyRegular
+private lemma _root_.Stacks.isGRing_iff_isPRing_geometricallyRegular
     {R : Type u} [CommRing R] [IsNoetherianRing R] :
-    IsGRing R ↔ IsPRing geometricallyRegularProperty R := by
-  rw [isPRing_iff]
-  simp only [IsGRing]
+    Stacks.IsGRing R ↔ Stacks.IsPRing Stacks.geometricallyRegularProperty R := by
+  rw [Stacks.isPRing_iff]
+  simp only [Stacks.IsGRing]
   constructor
   · rintro ⟨_, h⟩
     refine ⟨inferInstance, fun p => ?_⟩
-    rw [formalFibersHave_iff]
+    rw [Stacks.formalFibersHave_iff]
     intro q
     let _ : Algebra q.asIdeal.ResidueField
         (AdicCompletion (IsLocalRing.maximalIdeal (Localization.AtPrime p.asIdeal))
           (Localization.AtPrime p.asIdeal) ⊗[Localization.AtPrime p.asIdeal]
             q.asIdeal.ResidueField) := Algebra.TensorProduct.rightAlgebra
-    exact (geometricallyRegularProperty_iff _).mpr <|
-      @Algebra.IsGeometricallyRegular.of_algEquiv _ _ _ _ _ _ _ _ ((h p.asIdeal).2 q.asIdeal |>.2)
+    exact (Stacks.geometricallyRegularProperty_iff _).mpr <|
+      @Stacks.Algebra.IsGeometricallyRegular.of_algEquiv _ _ _ _ _ _ _ _ ((h p.asIdeal).2 q.asIdeal |>.2)
       (Algebra.TensorProduct.commRight (Localization.AtPrime p.asIdeal)
         q.asIdeal.ResidueField
         (AdicCompletion (IsLocalRing.maximalIdeal (Localization.AtPrime p.asIdeal))
@@ -120,33 +120,33 @@ private lemma isGRing_iff_isPRing_geometricallyRegular
           (AdicCompletion (IsLocalRing.maximalIdeal (Localization.AtPrime p))
             (Localization.AtPrime p) ⊗[Localization.AtPrime p] q.ResidueField) :=
         Algebra.TensorProduct.rightAlgebra
-      have hg := @Algebra.IsGeometricallyRegular.of_algEquiv _ _ _ _ _ _ _ _
-        ((geometricallyRegularProperty_iff _).mp
+      have hg := @Stacks.Algebra.IsGeometricallyRegular.of_algEquiv _ _ _ _ _ _ _ _
+        ((Stacks.geometricallyRegularProperty_iff _).mp
           (h ⟨p, inferInstance⟩ ⟨q, inferInstance⟩))
         (Algebra.TensorProduct.commRight (Localization.AtPrime p)
           q.ResidueField
           (AdicCompletion (IsLocalRing.maximalIdeal (Localization.AtPrime p))
             (Localization.AtPrime p))).symm
-      exact ⟨Algebra.IsGeometricallyRegular.isNoetherianRing hg, hg⟩
+      exact ⟨Stacks.Algebra.IsGeometricallyRegular.isNoetherianRing hg, hg⟩
 
 /-- A Noetherian ring is a G-ring if and only if every completed localization of a prime
 quotient, after base change to the residue field of the smaller prime, is geometrically regular. -/
 @[stacks 07PN]
-public theorem isGRing_iff_quotientCompletion_isGeometricallyRegular
+public theorem _root_.Stacks.isGRing_iff_quotientCompletion_isGeometricallyRegular
     {R : Type u} [CommRing R] [IsNoetherianRing R] :
-    IsGRing R ↔
+    Stacks.IsGRing R ↔
       ∀ (p q : PrimeSpectrum R) (_hqp : q.asIdeal ≤ p.asIdeal),
         let Q := R ⧸ q.asIdeal
         let S := Localization
           (Submonoid.map (Ideal.Quotient.mk q.asIdeal) p.asIdeal.primeCompl)
-        @Algebra.IsGeometricallyRegular q.asIdeal.ResidueField
+        @Stacks.Algebra.IsGeometricallyRegular q.asIdeal.ResidueField
           (AdicCompletion
               ((p.asIdeal.map (Ideal.Quotient.mk q.asIdeal)).map (algebraMap Q S)) S ⊗[Q]
             q.asIdeal.ResidueField)
           inferInstance inferInstance Algebra.TensorProduct.rightAlgebra := by
-  rw [isGRing_iff_isPRing_geometricallyRegular, propertyRing_iff_quotientCompletion_fibers]
-  exact ⟨fun h p q hp ↦ (geometricallyRegularProperty_iff _).mp (h p q hp),
-    fun h p q hp ↦ (geometricallyRegularProperty_iff _).mpr (h p q hp)⟩
+  rw [Stacks.isGRing_iff_isPRing_geometricallyRegular, Stacks.propertyRing_iff_quotientCompletion_fibers]
+  exact ⟨fun h p q hp ↦ (Stacks.geometricallyRegularProperty_iff _).mp (h p q hp),
+    fun h p q hp ↦ (Stacks.geometricallyRegularProperty_iff _).mpr (h p q hp)⟩
 
 end
 
@@ -165,29 +165,29 @@ open scoped TensorProduct
 universe u v w x
 
 /-- A geometrically regular algebra over a field is a regular ring. -/
-public lemma isRegularRing_of_isGeometricallyRegular
+public lemma _root_.Stacks.isRegularRing_of_isGeometricallyRegular
     {k A : Type*} [Field k] [CommRing A] [Algebra k A]
-    (h : Algebra.IsGeometricallyRegular k A) : IsRegularRing A :=
+    (h : Stacks.Algebra.IsGeometricallyRegular k A) : IsRegularRing A :=
   IsRegularRing.of_ringEquiv (Algebra.TensorProduct.lid k A).toRingEquiv
 
-private lemma geometricallyRegular_includeRight_iff
+private lemma _root_.Stacks.geometricallyRegular_includeRight_iff
     {R k A : Type*} [CommRing R] [Field k] [CommRing A] [Algebra R k] [Algebra R A] :
     (letI : Algebra k (A ⊗[R] k) :=
       (Algebra.TensorProduct.includeRight (R := R)).toRingHom.toAlgebra
-     Algebra.IsGeometricallyRegular k (A ⊗[R] k)) ↔
-      Algebra.IsGeometricallyRegular k (k ⊗[R] A) := by
+     Stacks.Algebra.IsGeometricallyRegular k (A ⊗[R] k)) ↔
+      Stacks.Algebra.IsGeometricallyRegular k (k ⊗[R] A) := by
   let : Algebra k (A ⊗[R] k) :=
     (Algebra.TensorProduct.includeRight (R := R)).toRingHom.toAlgebra
   let e : A ⊗[R] k ≃ₐ[k] k ⊗[R] A :=
     AlgEquiv.ofCommutes (Algebra.TensorProduct.comm R A k).toRingEquiv
       (fun _ => rfl)
-  exact ⟨fun h => @Algebra.IsGeometricallyRegular.of_algEquiv _ _ _ _ _ _ _ _ h e,
-    fun h => @Algebra.IsGeometricallyRegular.of_algEquiv _ _ _ _ _ _ _ _ h e.symm⟩
+  exact ⟨fun h => @Stacks.Algebra.IsGeometricallyRegular.of_algEquiv _ _ _ _ _ _ _ _ h e,
+    fun h => @Stacks.Algebra.IsGeometricallyRegular.of_algEquiv _ _ _ _ _ _ _ _ h e.symm⟩
 
-private lemma geometricallyRegular_localization_iff
+private lemma _root_.Stacks.geometricallyRegular_localization_iff
     (k A : Type*) [Field k] [CommRing A] [Algebra k A] [IsNoetherianRing A] :
-    (∀ q : PrimeSpectrum A, Algebra.IsGeometricallyRegular k
-      (Localization.AtPrime q.asIdeal)) ↔ Algebra.IsGeometricallyRegular k A := by
+    (∀ q : PrimeSpectrum A, Stacks.Algebra.IsGeometricallyRegular k
+      (Localization.AtPrime q.asIdeal)) ↔ Stacks.Algebra.IsGeometricallyRegular k A := by
   constructor
   · intro h
     constructor
@@ -218,7 +218,7 @@ private lemma geometricallyRegular_localization_iff
     let : IsLocalization (p.primeCompl.map (algebraMap T L)) (Localization.AtPrime p) :=
       IsLocalization.isLocalization_of_submonoid_le L (Localization.AtPrime p) M p.primeCompl hM
     let : IsRegularRing (Localization.AtPrime p) :=
-      _root_.IsRegularRing.of_isLocalization (p.primeCompl.map (algebraMap T L))
+      Stacks.IsRegularRing.of_isLocalization (p.primeCompl.map (algebraMap T L))
         (Localization.AtPrime p)
     exact IsRegularLocalRing.of_isRegularRing_of_isLocalRing _
   · intro h q
@@ -230,34 +230,34 @@ private lemma geometricallyRegular_localization_iff
       IsLocalization.tensorProductEquivOfMapIncludeRight k K q.asIdeal.primeCompl
         (Localization.AtPrime q.asIdeal) L
     let : IsRegularRing (K ⊗[k] A) := h.isRegularRing_tensorProduct K
-    let : IsRegularRing L := _root_.IsRegularRing.of_isLocalization M L
+    let : IsRegularRing L := Stacks.IsRegularRing.of_isLocalization M L
     exact IsRegularRing.of_ringEquiv e.symm.toRingEquiv
 
-private lemma geometricallyRegularProperty_algebraMap_iff
+private lemma _root_.Stacks.geometricallyRegularProperty_algebraMap_iff
     {k A : Type*} [Field k] [CommRing A] [Algebra k A] :
-    RingMapProperty.geometricallyRegular (algebraMap k A) ↔
-      Algebra.IsGeometricallyRegular k A := by
-  rw [RingMapProperty.geometricallyRegular_iff, toAlgebra_algebraMap]
+    Stacks.RingMapProperty.geometricallyRegular (algebraMap k A) ↔
+      Stacks.Algebra.IsGeometricallyRegular k A := by
+  rw [Stacks.RingMapProperty.geometricallyRegular_iff, toAlgebra_algebraMap]
 
-private lemma isPRingAt_geometricallyRegular_iff_isGRing
+private lemma _root_.Stacks.isPRingAt_geometricallyRegular_iff_isGRing
     (R : Type u) [CommRing R] :
-    IsPRingAt.{u, w, x} RingMapProperty.geometricallyRegular R ↔
-      IsGRing R := by
+    Stacks.IsPRingAt.{u, w, x} Stacks.RingMapProperty.geometricallyRegular R ↔
+      Stacks.IsGRing R := by
   constructor
   · rintro ⟨hN, h⟩
     let : IsNoetherianRing R := hN
     refine ⟨hN, fun p hp ↦ ?_⟩
-    rw [isRegularRingHom_algebraMap_iff]
+    rw [Stacks.isRegularRingHom_algebraMap_iff]
     refine ⟨RingHom.flat_algebraMap_iff.mpr inferInstance, fun q hq ↦ ?_⟩
-    have hg := geometricallyRegular_includeRight_iff.mp
-      ((RingMapProperty.geometricallyRegular_holds_iff _).mp
+    have hg := Stacks.geometricallyRegular_includeRight_iff.mp
+      ((Stacks.RingMapProperty.geometricallyRegular_holds_iff _).mp
         (h ⟨p, hp⟩ ⟨q, hq⟩))
-    let := isRegularRing_of_isGeometricallyRegular hg
+    let := Stacks.isRegularRing_of_isGeometricallyRegular hg
     exact ⟨inferInstance, hg⟩
   · rintro ⟨hN, h⟩
-    exact ⟨hN, fun p q ↦ (RingMapProperty.geometricallyRegular_holds_iff _).mpr <|
-      geometricallyRegular_includeRight_iff.mpr
-        ((isRegularRingHom_algebraMap_iff.mp (h p.asIdeal)).2 q.asIdeal).2⟩
+    exact ⟨hN, fun p q ↦ (Stacks.RingMapProperty.geometricallyRegular_holds_iff _).mpr <|
+      Stacks.geometricallyRegular_includeRight_iff.mpr
+        ((Stacks.isRegularRingHom_algebraMap_iff.mp (h p.asIdeal)).2 q.asIdeal).2⟩
 
 /-- Let `R → S` be a finite-type map of Noetherian rings and let `q' ⊆ p'` be primes of
 `S` at which the map is quasi-finite at `p'`. Geometric regularity ascends from the corresponding
@@ -265,7 +265,7 @@ formal fibre over `R` to that over `S`; it therefore ascends for every formal fi
 rings at the two primes. If the map is quasi-finite everywhere, it also carries the G-ring
 property from `R` to `S`. -/
 @[stacks 07PP]
-public theorem quasiFinite_preserves_geometricallyRegular_formalFibers_and_isGRing
+public theorem _root_.Stacks.quasiFinite_preserves_geometricallyRegular_formalFibers_and_isGRing
     {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
     [IsNoetherianRing R] [IsNoetherianRing S] [Algebra.FiniteType R S]
     (q' p' : Ideal S) [q'.IsPrime] [p'.IsPrime] (hq'p' : q' ≤ p')
@@ -274,12 +274,12 @@ public theorem quasiFinite_preserves_geometricallyRegular_formalFibers_and_isGRi
           (Localization.AtPrime (Ideal.under R p')) ⊗[R] (Ideal.under R q').ResidueField
       letI : Algebra (Ideal.under R q').ResidueField T :=
         (Algebra.TensorProduct.includeRight (R := R)).toRingHom.toAlgebra
-      Algebra.IsGeometricallyRegular (Ideal.under R q').ResidueField T) →
+      Stacks.Algebra.IsGeometricallyRegular (Ideal.under R q').ResidueField T) →
       (let T := AdicCompletion (maximalIdeal (Localization.AtPrime p'))
           (Localization.AtPrime p') ⊗[S] q'.ResidueField
       letI : Algebra q'.ResidueField T :=
         (Algebra.TensorProduct.includeRight (R := S)).toRingHom.toAlgebra
-      Algebra.IsGeometricallyRegular q'.ResidueField T)) ∧
+      Stacks.Algebra.IsGeometricallyRegular q'.ResidueField T)) ∧
     ((∀ q : PrimeSpectrum (Localization.AtPrime (Ideal.under R p')),
         let T := AdicCompletion (maximalIdeal (Localization.AtPrime (Ideal.under R p')))
             (Localization.AtPrime (Ideal.under R p')) ⊗[Localization.AtPrime (Ideal.under R p')]
@@ -287,35 +287,35 @@ public theorem quasiFinite_preserves_geometricallyRegular_formalFibers_and_isGRi
         letI : Algebra q.asIdeal.ResidueField T :=
           (Algebra.TensorProduct.includeRight : q.asIdeal.ResidueField →ₐ[
             Localization.AtPrime (Ideal.under R p')] T).toRingHom.toAlgebra
-        Algebra.IsGeometricallyRegular q.asIdeal.ResidueField T) →
+        Stacks.Algebra.IsGeometricallyRegular q.asIdeal.ResidueField T) →
       ∀ q : PrimeSpectrum (Localization.AtPrime p'),
         let T := AdicCompletion (maximalIdeal (Localization.AtPrime p'))
             (Localization.AtPrime p') ⊗[Localization.AtPrime p'] q.asIdeal.ResidueField
         letI : Algebra q.asIdeal.ResidueField T :=
           (Algebra.TensorProduct.includeRight :
             q.asIdeal.ResidueField →ₐ[Localization.AtPrime p'] T).toRingHom.toAlgebra
-        Algebra.IsGeometricallyRegular q.asIdeal.ResidueField T) ∧
-    (Algebra.QuasiFinite R S → IsGRing R → IsGRing S) := by
-  have h := quasiFinite_preserves_formalFiberProperty.{u, v, 0, 0}
-    RingMapProperty.geometricallyRegular
+        Stacks.Algebra.IsGeometricallyRegular q.asIdeal.ResidueField T) ∧
+    (Algebra.QuasiFinite R S → Stacks.IsGRing R → Stacks.IsGRing S) := by
+  have h := Stacks.quasiFinite_preserves_formalFiberProperty.{u, v, 0, 0}
+    Stacks.RingMapProperty.geometricallyRegular
     (by
       intro k K A _ _ _ _ _ _ _ _ hg
-      apply (RingMapProperty.geometricallyRegular_iff _).mpr
-      apply geometricallyRegular_includeRight_iff.mpr
-      let : Algebra.IsGeometricallyRegular k A :=
-        geometricallyRegularProperty_algebraMap_iff.mp hg
+      apply (Stacks.RingMapProperty.geometricallyRegular_iff _).mpr
+      apply Stacks.geometricallyRegular_includeRight_iff.mpr
+      let : Stacks.Algebra.IsGeometricallyRegular k A :=
+        Stacks.geometricallyRegularProperty_algebraMap_iff.mp hg
       exact Stacks.GeometricallyRegular.SeparableBase.isGeometricallyRegular_tensorProduct k K A)
     (by
       intro k A _ _ _ _
-      simp only [geometricallyRegularProperty_algebraMap_iff]
-      exact geometricallyRegular_localization_iff k A)
+      simp only [Stacks.geometricallyRegularProperty_algebraMap_iff]
+      exact Stacks.geometricallyRegular_localization_iff k A)
     (R := R) q' p' hq'p'
   refine ⟨?_, ?_, ?_⟩
-  · simpa only [RingMapProperty.geometricallyRegular_holds_iff] using h.1
-  · simpa only [FormalFibersHaveAt,
-      RingMapProperty.geometricallyRegular_holds_iff] using h.2.1
-  · exact fun hQ hR ↦ (isPRingAt_geometricallyRegular_iff_isGRing.{v, u, 0} S).mp <|
-      h.2.2 hQ ((isPRingAt_geometricallyRegular_iff_isGRing.{u, v, 0} R).mpr hR)
+  · simpa only [Stacks.RingMapProperty.geometricallyRegular_holds_iff] using h.1
+  · simpa only [Stacks.FormalFibersHaveAt,
+      Stacks.RingMapProperty.geometricallyRegular_holds_iff] using h.2.1
+  · exact fun hQ hR ↦ (Stacks.isPRingAt_geometricallyRegular_iff_isGRing.{v, u, 0} S).mp <|
+      h.2.2 hQ ((Stacks.isPRingAt_geometricallyRegular_iff_isGRing.{u, v, 0} R).mpr hR)
 
 end
 
@@ -335,7 +335,7 @@ universe u v w
 
 open Polynomial in
 /-- A finite product of regular rings is regular. -/
-private theorem isRegularRing_pi {ι : Type*} [Finite ι] (A : ι → Type*)
+private theorem _root_.Stacks.isRegularRing_pi {ι : Type*} [Finite ι] (A : ι → Type*)
     [∀ i, CommRing (A i)] [∀ i, IsRegularRing (A i)] : IsRegularRing (∀ i, A i) := by
   classical
   let := Fintype.ofFinite ι
@@ -346,12 +346,12 @@ private theorem isRegularRing_pi {ι : Type*} [Finite ι] (A : ι → Type*)
     (RingEquiv.ofBijective _ (Localization.AtPrime.mapPiEvalRingHom_bijective q.asIdeal)).symm
 
 /-- The zero ring is regular. -/
-public theorem isRegularRing_of_subsingleton (A : Type*) [CommRing A] [Subsingleton A] :
+public theorem _root_.Stacks.isRegularRing_of_subsingleton (A : Type*) [CommRing A] [Subsingleton A] :
     IsRegularRing A :=
   ⟨fun _ hp ↦ (hp.ne_top (Subsingleton.elim _ _)).elim⟩
 
 /-- A fibre vanishes if an element of its defining prime becomes a unit in the target. -/
-private theorem subsingleton_fiber_of_isUnit {S C : Type*} [CommRing S] [CommRing C]
+private theorem _root_.Stacks.subsingleton_fiber_of_isUnit {S C : Type*} [CommRing S] [CommRing C]
     [Algebra S C] (q : Ideal S) [q.IsPrime] {x : S} (hx : x ∈ q)
     (hunit : IsUnit (algebraMap S C x)) : Subsingleton (q.Fiber C) := by
   have hu := hunit.map (Algebra.TensorProduct.includeRight (R := S)
@@ -367,7 +367,7 @@ private theorem subsingleton_fiber_of_isUnit {S C : Type*} [CommRing S] [CommRin
 
 /-- Regularity of formal fibres also holds for pairs of primes that are not comparable: those
 fibres vanish. -/
-private theorem isRegularRing_formalFiber_of_forall_le
+private theorem _root_.Stacks.isRegularRing_formalFiber_of_forall_le
     {S : Type*} [CommRing S]
     (h : ∀ (q p : Ideal S) [q.IsPrime] [p.IsPrime], q ≤ p →
       IsRegularRing (AdicCompletion (maximalIdeal (Localization.AtPrime p))
@@ -385,12 +385,12 @@ private theorem isRegularRing_formalFiber_of_forall_le
       rw [IsScalarTower.algebraMap_apply S (Localization.AtPrime p) C]
       exact (IsLocalization.map_units (Localization.AtPrime p)
         (⟨x, hxp⟩ : p.primeCompl)).map (algebraMap (Localization.AtPrime p) C)
-    have := subsingleton_fiber_of_isUnit q hx hu
-    exact isRegularRing_of_subsingleton _
+    have := Stacks.subsingleton_fiber_of_isUnit q hx hu
+    exact Stacks.isRegularRing_of_subsingleton _
 
 /-- For a finite algebra with regular formal fibres, every residue-field fibre of the base
 completion is regular. -/
-private theorem isRegularRing_fiber_completion_of_finite
+private theorem _root_.Stacks.isRegularRing_fiber_completion_of_finite
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [IsNoetherianRing R]
     [Module.Finite R S]
     (h : ∀ (q p : Ideal S) [q.IsPrime] [p.IsPrime], q ≤ p →
@@ -404,11 +404,11 @@ private theorem isRegularRing_fiber_completion_of_finite
   let D (s : p.primesOver S) :=
     AdicCompletion (maximalIdeal (Localization.AtPrime s.val)) (Localization.AtPrime s.val)
   let : Fintype (p.primesOver S) := (Algebra.QuasiFinite.finite_primesOver (S := S) p).fintype
-  obtain ⟨e⟩ := AdicCompletion.nonempty_algEquiv_pi_primesOver
+  obtain ⟨e⟩ := Stacks.AdicCompletion.nonempty_algEquiv_pi_primesOver
     (R := R) (S := S) p (Localization.AtPrime p) (fun s => Localization.AtPrime s.val)
   have (s : p.primesOver S) : IsRegularRing (q.ResidueField ⊗[S] D s) :=
-    isRegularRing_formalFiber_of_forall_le h q s.val
-  have := isRegularRing_pi (fun s : p.primesOver S => q.ResidueField ⊗[S] D s)
+    Stacks.isRegularRing_formalFiber_of_forall_le h q s.val
+  have := Stacks.isRegularRing_pi (fun s : p.primesOver S => q.ResidueField ⊗[S] D s)
   let e₁ := Algebra.TensorProduct.cancelBaseChange R S q.ResidueField q.ResidueField C
   let e₂ := Algebra.TensorProduct.congr
     (AlgEquiv.refl : q.ResidueField ≃ₐ[q.ResidueField] q.ResidueField) e
@@ -417,14 +417,14 @@ private theorem isRegularRing_fiber_completion_of_finite
 
 /-- Every finite residue-field extension is realized by a prime in a finite free algebra,
 with the algebra allowed to lie in any larger universe. -/
-private theorem exists_finiteFree_residueField_algEquiv
+private theorem _root_.Stacks.exists_finiteFree_residueField_algEquiv
     (R : Type u) [CommRing R] (q : Ideal R) [q.IsPrime]
     (L : Type v) [Field L] [Algebra q.ResidueField L] [Module.Finite q.ResidueField L]
     [Algebra R L] [IsScalarTower R q.ResidueField L] :
     ∃ (S : Type (max u w)) (_ : CommRing S) (_ : Algebra R S)
       (_ : Module.Finite R S) (_ : Module.Free R S)
       (q' : Ideal S) (_ : q'.IsPrime), Nonempty (q'.ResidueField ≃ₐ[R] L) := by
-  obtain ⟨S, hS, φ, hff, hq, hcomap, Φ, hΦ⟩ := exists_isFiniteFree_residueField_equiv R q L
+  obtain ⟨S, hS, φ, hff, hq, hcomap, Φ, hΦ⟩ := Stacks.exists_isFiniteFree_residueField_equiv R q L
   let : Algebra R S := φ.toAlgebra
   obtain ⟨hfree, hfinite⟩ := hff
   let := hfree
@@ -433,8 +433,8 @@ private theorem exists_finiteFree_residueField_algEquiv
   let : qS.IsPrime := hq
   let e : qS.ResidueField ≃ₐ[R] L := AlgEquiv.ofCommutes Φ fun r => by
     have hh := DFunLike.congr_fun hΦ (algebraMap R q.ResidueField r)
-    have hg := inducedResidueMap_algebraMap φ q qS hcomap r
-    change inducedResidueMap φ q qS hcomap (algebraMap R q.ResidueField r) =
+    have hg := Stacks.inducedResidueMap_algebraMap φ q qS hcomap r
+    change Stacks.inducedResidueMap φ q qS hcomap (algebraMap R q.ResidueField r) =
       algebraMap R qS.ResidueField r at hg
     rw [RingHom.comp_apply, hg] at hh
     exact hh.trans (IsScalarTower.algebraMap_apply R q.ResidueField L r).symm
@@ -447,7 +447,7 @@ private theorem exists_finiteFree_residueField_algEquiv
     q', inferInstance, ⟨e'.trans e⟩⟩
 
 /-- The finite free criterion implies regularity after any finite residue-field extension. -/
-private theorem isRegularRing_tensor_completion_of_finiteFree
+private theorem _root_.Stacks.isRegularRing_tensor_completion_of_finiteFree
     (R : Type u) [CommRing R] [IsNoetherianRing R]
     (h : ∀ (S : Type (max u v)) [CommRing S] [Algebra R S]
       [Module.Finite R S] [Module.Free R S],
@@ -460,13 +460,13 @@ private theorem isRegularRing_tensor_completion_of_finiteFree
     IsRegularRing (L ⊗[R]
       AdicCompletion (maximalIdeal (Localization.AtPrime p)) (Localization.AtPrime p)) := by
   obtain ⟨S, hS, aS, hfin, hfree, q', hq', ⟨e⟩⟩ :=
-    exists_finiteFree_residueField_algEquiv.{u, w, v} R q L
-  have := isRegularRing_fiber_completion_of_finite (h S) q' p
+    Stacks.exists_finiteFree_residueField_algEquiv.{u, w, v} R q L
+  have := Stacks.isRegularRing_fiber_completion_of_finite (h S) q' p
   exact IsRegularRing.of_ringEquiv
     (Algebra.TensorProduct.congr e (AlgEquiv.refl)).toRingEquiv
 
 /-- The residue field of a prime of `R` agrees with that of its image in a localization. -/
-private theorem bijective_residueField_mapₐ_of_isLocalization
+private theorem _root_.Stacks.bijective_residueField_mapₐ_of_isLocalization
     {R : Type*} [CommRing R] (M : Submonoid R) (A : Type*) [CommRing A] [Algebra R A]
     [IsLocalization M A] (q : Ideal R) [q.IsPrime] (q' : Ideal A) [q'.IsPrime]
     (heq : q = q'.comap (algebraMap R A)) :
@@ -474,7 +474,7 @@ private theorem bijective_residueField_mapₐ_of_isLocalization
   (RingHom.surjectiveOnStalks_of_isLocalization M A).residueFieldMap_bijective q q' heq
 
 /-- Regularity of `L ⊗[A] C` and of `L ⊗[R] C` agree when `A` is a localization of `R`. -/
-private theorem isRegularRing_tensor_iff_of_isLocalization
+private theorem _root_.Stacks.isRegularRing_tensor_iff_of_isLocalization
     {R : Type*} [CommRing R] (M : Submonoid R) (A : Type*) [CommRing A] [Algebra R A]
     [IsLocalization M A] (L C : Type*) [CommRing L] [CommRing C] [Algebra A L] [Algebra R L]
     [IsScalarTower R A L] [Algebra A C] [Algebra R C] [IsScalarTower R A C] :
@@ -485,28 +485,28 @@ private theorem isRegularRing_tensor_iff_of_isLocalization
     fun h => IsRegularRing.of_ringEquiv e.symm.toRingEquiv⟩
 
 /-- Regular formal fibres of all finite free algebras imply the G-ring property. -/
-private theorem isGRing_of_finiteFree_formalFibers_isRegularRing
+private theorem _root_.Stacks.isGRing_of_finiteFree_formalFibers_isRegularRing
     (R : Type u) [CommRing R] [IsNoetherianRing R]
     (h : ∀ (S : Type (max u v)) [CommRing S] [Algebra R S]
       [Module.Finite R S] [Module.Free R S],
       ∀ (q p : Ideal S) [q.IsPrime] [p.IsPrime], q ≤ p →
         IsRegularRing (AdicCompletion (maximalIdeal (Localization.AtPrime p))
-          (Localization.AtPrime p) ⊗[S] q.ResidueField)) : IsGRing R := by
+          (Localization.AtPrime p) ⊗[S] q.ResidueField)) : Stacks.IsGRing R := by
   refine ⟨inferInstance, fun p hp => ?_⟩
   let A := Localization.AtPrime p
   let C := AdicCompletion (maximalIdeal A) A
-  rw [isRegularRingHom_algebraMap_iff]
+  rw [Stacks.isRegularRingHom_algebraMap_iff]
   refine ⟨?_, fun q hq => ?_⟩
   · change Module.Flat A C
     infer_instance
-  · have hgeo : Algebra.IsGeometricallyRegular q.ResidueField (q.Fiber C) := by
+  · have hgeo : Stacks.Algebra.IsGeometricallyRegular q.ResidueField (q.Fiber C) := by
       constructor
-      apply (Algebra.forall_isRegularRing_tensorProduct_essFiniteType_iff_finite_isPurelyInseparable
+      apply (Stacks.Algebra.forall_isRegularRing_tensorProduct_essFiniteType_iff_finite_isPurelyInseparable
         q.ResidueField (q.Fiber C)).mpr
       intro L _ _ _ _
       let q₀ : Ideal R := q.comap (algebraMap R A)
       let e := AlgEquiv.ofBijective _
-        (bijective_residueField_mapₐ_of_isLocalization p.primeCompl A q₀ q rfl)
+        (Stacks.bijective_residueField_mapₐ_of_isLocalization p.primeCompl A q₀ q rfl)
       have hesurj : Function.Surjective (algebraMap q₀.ResidueField q.ResidueField) :=
         e.surjective
       let : Module.Finite q₀.ResidueField q.ResidueField :=
@@ -528,16 +528,16 @@ private theorem isGRing_of_finiteFree_formalFibers_isRegularRing
         change algebraMap q.ResidueField L (algebraMap A q.ResidueField (algebraMap R A r)) =
           algebraMap q.ResidueField L (e (algebraMap R q₀.ResidueField r))
         rw [e.commutes, IsScalarTower.algebraMap_apply R A q.ResidueField]
-      have := isRegularRing_tensor_completion_of_finiteFree R h q₀ p L
-      have hr := (isRegularRing_tensor_iff_of_isLocalization p.primeCompl A L C).mpr this
+      have := Stacks.isRegularRing_tensor_completion_of_finiteFree R h q₀ p L
+      have hr := (Stacks.isRegularRing_tensor_iff_of_isLocalization p.primeCompl A L C).mpr this
       exact IsRegularRing.of_ringEquiv
         (Algebra.TensorProduct.cancelBaseChange A q.ResidueField L L C).symm.toRingEquiv
-    have := isRegularRing_of_isGeometricallyRegular hgeo
+    have := Stacks.isRegularRing_of_isGeometricallyRegular hgeo
     exact ⟨inferInstance, hgeo⟩
 
 /-- The formal fibre associated to a pair of comparable primes of a G-ring is regular. -/
-private theorem isRegularRing_formalFiber_of_isGRing
-    {R : Type u} [CommRing R] (hR : IsGRing R)
+private theorem _root_.Stacks.isRegularRing_formalFiber_of_isGRing
+    {R : Type u} [CommRing R] (hR : Stacks.IsGRing R)
     (q p : Ideal R) [q.IsPrime] [p.IsPrime] (hqp : q ≤ p) :
     IsRegularRing (AdicCompletion (maximalIdeal (Localization.AtPrime p))
       (Localization.AtPrime p) ⊗[R] q.ResidueField) := by
@@ -551,11 +551,11 @@ private theorem isRegularRing_formalFiber_of_isGRing
   have heq : q = q'.comap (algebraMap R A) :=
     (IsLocalization.under_map_of_isPrime_disjoint p.primeCompl A inferInstance hdis).symm
   let e := AlgEquiv.ofBijective _
-    (bijective_residueField_mapₐ_of_isLocalization p.primeCompl A q q' heq)
-  have hg := (isRegularRingHom_algebraMap_iff.mp (hR.2 p)).2 q'
-  have := isRegularRing_of_isGeometricallyRegular hg.2
+    (Stacks.bijective_residueField_mapₐ_of_isLocalization p.primeCompl A q q' heq)
+  have hg := (Stacks.isRegularRingHom_algebraMap_iff.mp (hR.2 p)).2 q'
+  have := Stacks.isRegularRing_of_isGeometricallyRegular hg.2
   have : IsRegularRing (q'.ResidueField ⊗[R] C) :=
-    (isRegularRing_tensor_iff_of_isLocalization p.primeCompl A q'.ResidueField C).mp this
+    (Stacks.isRegularRing_tensor_iff_of_isLocalization p.primeCompl A q'.ResidueField C).mp this
   have : IsRegularRing (q.ResidueField ⊗[R] C) := IsRegularRing.of_ringEquiv
     (Algebra.TensorProduct.congr e.symm (AlgEquiv.refl : C ≃ₐ[R] C)).toRingEquiv
   exact IsRegularRing.of_ringEquiv (Algebra.TensorProduct.comm R q.ResidueField C).toRingEquiv
@@ -563,9 +563,9 @@ private theorem isRegularRing_formalFiber_of_isGRing
 /-- A Noetherian ring is a G-ring if and only if every formal fibre of every finite free algebra
 over it is a regular ring. -/
 @[stacks 07PQ]
-public theorem isGRing_iff_finiteFree_formalFibers_isRegularRing (R : Type u) [CommRing R]
+public theorem _root_.Stacks.isGRing_iff_finiteFree_formalFibers_isRegularRing (R : Type u) [CommRing R]
     [IsNoetherianRing R] :
-    IsGRing R ↔
+    Stacks.IsGRing R ↔
       ∀ (S : Type (max u v)) [CommRing S] [Algebra R S] [Module.Finite R S]
           [Module.Free R S],
         ∀ (q p : Ideal S) [q.IsPrime] [p.IsPrime], q ≤ p →
@@ -575,10 +575,10 @@ public theorem isGRing_iff_finiteFree_formalFibers_isRegularRing (R : Type u) [C
   constructor
   · intro hR S _ _ _ _ q p _ _ hqp
     have : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing R S
-    have hS := (quasiFinite_preserves_geometricallyRegular_formalFibers_and_isGRing
+    have hS := (Stacks.quasiFinite_preserves_geometricallyRegular_formalFibers_and_isGRing
       (R := R) q p hqp).2.2 inferInstance hR
-    exact isRegularRing_formalFiber_of_isGRing hS q p hqp
-  · exact isGRing_of_finiteFree_formalFibers_isRegularRing R
+    exact Stacks.isRegularRing_formalFiber_of_isGRing hS q p hqp
+  · exact Stacks.isGRing_of_finiteFree_formalFibers_isRegularRing R
 
 end
 
@@ -598,7 +598,7 @@ universe u v w
 
 attribute [local instance 2000] Ring.toIntAlgebra
 
-private theorem exists_derivation_formalFiber_extends
+private theorem _root_.Stacks.exists_derivation_formalFiber_extends
     {B : Type*} [CommRing B] (q : Ideal B) [q.IsPrime]
     (M : Type*) [Field M] [Algebra B M] [IsFractionRing B M]
     (D : Derivation ℤ B B) :
@@ -629,7 +629,7 @@ private theorem exists_derivation_formalFiber_extends
     ← IsScalarTower.algebraMap_apply B Q C]
   exact (IsScalarTower.algebraMap_apply B C T (D b)).symm
 
-private theorem exists_derivation_formalFiber_isUnit
+private theorem _root_.Stacks.exists_derivation_formalFiber_isUnit
     {B : Type*} [CommRing B] [IsDomain B] (q : Ideal B) [q.IsPrime]
     (M : Type*) [Field M] [Algebra B M] [IsFractionRing B M]
     (D : Derivation ℤ B B) (f : B) (hf : D f ≠ 0) :
@@ -639,7 +639,7 @@ private theorem exists_derivation_formalFiber_isUnit
         (AdicCompletion (maximalIdeal (Localization.AtPrime q))
           (Localization.AtPrime q) ⊗[B] M),
       IsUnit (E (algebraMap B _ f)) := by
-  obtain ⟨E, hE⟩ := exists_derivation_formalFiber_extends q M D
+  obtain ⟨E, hE⟩ := Stacks.exists_derivation_formalFiber_extends q M D
   refine ⟨E, ?_⟩
   rw [hE]
   let C := AdicCompletion (maximalIdeal (Localization.AtPrime q)) (Localization.AtPrime q)
@@ -649,17 +649,17 @@ private theorem exists_derivation_formalFiber_isUnit
     (Algebra.TensorProduct.includeRight : M →ₐ[B] C ⊗[B] M)
   rwa [AlgHom.commutes] at hu
 
-private theorem isAdicComplete_maximalIdeal_mvPowerSeries
+private theorem _root_.Stacks.isAdicComplete_maximalIdeal_mvPowerSeries
     (k : Type*) [Field k] (n : ℕ) :
     IsAdicComplete (maximalIdeal (MvPowerSeries (Fin n) k)) (MvPowerSeries (Fin n) k) := by
-  rw [MvPowerSeries.maximalIdeal_eq_span_range_X]
+  rw [Stacks.MvPowerSeries.maximalIdeal_eq_span_range_X]
   infer_instance
 
-private theorem isRegularRing_of_isRegularLocalRing (R : Type*) [CommRing R]
+private theorem _root_.Stacks.isRegularRing_of_isRegularLocalRing (R : Type*) [CommRing R]
     [IsRegularLocalRing R] : IsRegularRing R :=
-  ((IsLocalRing.isRegularRing_tfae (R := R)).out 1 3).mp (inferInstance : IsRegularLocalRing R)
+  ((Stacks.IsLocalRing.isRegularRing_tfae (R := R)).out 1 3).mp (inferInstance : IsRegularLocalRing R)
 
-private theorem isRegularRing_formalFiber
+private theorem _root_.Stacks.isRegularRing_formalFiber
     {A : Type*} [CommRing A] [IsRegularRing A]
     (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
     (q : Ideal A) [q.IsPrime] :
@@ -668,12 +668,12 @@ private theorem isRegularRing_formalFiber
   let Q := Localization.AtPrime q
   let C := AdicCompletion (maximalIdeal Q) Q
   have : IsRegularLocalRing C :=
-    isRegularLocalRing_iff_adicCompletion_maximalIdeal.mp inferInstance
-  have : IsRegularRing C := isRegularRing_of_isRegularLocalRing C
-  exact _root_.IsRegularRing.of_isLocalization
+    Stacks.isRegularLocalRing_iff_adicCompletion_maximalIdeal.mp inferInstance
+  have : IsRegularRing C := Stacks.isRegularRing_of_isRegularLocalRing C
+  exact Stacks.IsRegularRing.of_isLocalization
     (Algebra.algebraMapSubmonoid C (nonZeroDivisors A)) _
 
-private theorem subsingleton_primesOver_of_pow_mem
+private theorem _root_.Stacks.subsingleton_primesOver_of_pow_mem
     {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
     (hpow : ∀ b : B, ∃ n : ℕ, 0 < n ∧ b ^ n ∈ (algebraMap A B).range)
     (q : Ideal A) : Subsingleton (q.primesOver B) := by
@@ -686,7 +686,7 @@ private theorem subsingleton_primesOver_of_pow_mem
     ← (Ideal.primesOver.isPrime q s).pow_mem_iff_mem n hn, ← ha]
   exact SetLike.ext_iff.mp hcomap a
 
-private theorem pow_mem_range_of_isIntegral_of_isPurelyInseparable
+private theorem _root_.Stacks.pow_mem_range_of_isIntegral_of_isPurelyInseparable
     {A B K L : Type*} [CommRing A] [CommRing B] [IsIntegrallyClosed A]
     [Field K] [Field L] [Algebra A B] [Algebra.IsIntegral A B]
     [Algebra A K] [IsFractionRing A K] [Algebra A L] [Algebra K L]
@@ -705,20 +705,20 @@ private theorem pow_mem_range_of_isIntegral_of_isPurelyInseparable
   rw [← IsScalarTower.algebraMap_apply A B L, IsScalarTower.algebraMap_apply A K L,
     ha, hx, map_pow]
 
-private theorem subsingleton_primesOver_of_isPurelyInseparable
+private theorem _root_.Stacks.subsingleton_primesOver_of_isPurelyInseparable
     {A B K M : Type*} [CommRing A] [IsIntegrallyClosed A] [CommRing B] [Algebra A B]
     [Module.Finite A B] [Field K] [Algebra A K] [IsFractionRing A K]
     [Field M] [Algebra A M] [Algebra B M] [Algebra K M]
     [IsScalarTower A B M] [IsScalarTower A K M] [FaithfulSMul B M]
     [IsPurelyInseparable K M] (p : ℕ) [Fact p.Prime] [CharP K p] (q : Ideal A) :
     Subsingleton (q.primesOver B) :=
-  subsingleton_primesOver_of_pow_mem
+  Stacks.subsingleton_primesOver_of_pow_mem
     (fun b => by
-      obtain ⟨n, hn⟩ := pow_mem_range_of_isIntegral_of_isPurelyInseparable
+      obtain ⟨n, hn⟩ := Stacks.pow_mem_range_of_isIntegral_of_isPurelyInseparable
         (A := A) (B := B) (K := K) (L := M) p b
       exact ⟨p ^ n, pow_pos (Fact.out : p.Prime).pos n, hn⟩) q
 
-private theorem nonempty_ringEquiv_formalFiber_of_subsingleton_primesOver
+private theorem _root_.Stacks.nonempty_ringEquiv_formalFiber_of_subsingleton_primesOver
     {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
     [IsNoetherianRing A] [Module.Finite A B]
     (q : Ideal A) [q.IsPrime] [Subsingleton (q.primesOver B)] (r : q.primesOver B)
@@ -731,7 +731,7 @@ private theorem nonempty_ringEquiv_formalFiber_of_subsingleton_primesOver
   let C := AdicCompletion (maximalIdeal (Localization.AtPrime q)) (Localization.AtPrime q)
   let F := fun s : q.primesOver B =>
     AdicCompletion (maximalIdeal (Localization.AtPrime s.val)) (Localization.AtPrime s.val)
-  obtain ⟨e⟩ := AdicCompletion.nonempty_algEquiv_pi_primesOver (S := B)
+  obtain ⟨e⟩ := Stacks.AdicCompletion.nonempty_algEquiv_pi_primesOver (S := B)
     q (Localization.AtPrime q) (fun s => Localization.AtPrime s.val)
   have heval : Function.Bijective (Pi.evalAlgHom B F r) := by
     refine ⟨fun x y h ↦ funext fun s ↦ ?_, fun x => ⟨Pi.single r x, by simp⟩⟩
@@ -743,7 +743,7 @@ private theorem nonempty_ringEquiv_formalFiber_of_subsingleton_primesOver
     ((Algebra.TensorProduct.cancelBaseChange A B B M C).symm.toRingEquiv.trans
       (eM.toRingEquiv.trans (Algebra.TensorProduct.comm B M (F r)).toRingEquiv))⟩
 
-private theorem exists_ringEquiv_formalFiber_of_isPurelyInseparable
+private theorem _root_.Stacks.exists_ringEquiv_formalFiber_of_isPurelyInseparable
     {A B K M : Type*} [CommRing A] [IsNoetherianRing A] [IsIntegrallyClosed A]
     [CommRing B] [Algebra A B] [Module.Finite A B] [FaithfulSMul A B]
     [Field K] [Algebra A K] [IsFractionRing A K]
@@ -755,11 +755,11 @@ private theorem exists_ringEquiv_formalFiber_of_isPurelyInseparable
       ((AdicCompletion (maximalIdeal (Localization.AtPrime q)) (Localization.AtPrime q) ⊗[A] M)
         ≃+* (AdicCompletion (maximalIdeal (Localization.AtPrime r.val))
           (Localization.AtPrime r.val) ⊗[B] M)) := by
-  have := subsingleton_primesOver_of_isPurelyInseparable (B := B) (K := K) (M := M) p q
+  have := Stacks.subsingleton_primesOver_of_isPurelyInseparable (B := B) (K := K) (M := M) p q
   obtain ⟨r⟩ := (inferInstance : Nonempty (q.primesOver B))
-  exact ⟨r, nonempty_ringEquiv_formalFiber_of_subsingleton_primesOver q r M⟩
+  exact ⟨r, Stacks.nonempty_ringEquiv_formalFiber_of_subsingleton_primesOver q r M⟩
 
-private theorem nonempty_algEquiv_tensor_adjoinRoot
+private theorem _root_.Stacks.nonempty_algEquiv_tensor_adjoinRoot
     {R T : Type*} [CommRing R] [CommRing T] [Algebra R T] (P : Polynomial R) :
     Nonempty (T ⊗[R] AdjoinRoot P ≃ₐ[T] AdjoinRoot (P.map (algebraMap R T))) :=
   ⟨(AdjoinRoot.tensorAlgEquiv P
@@ -771,11 +771,11 @@ private theorem nonempty_algEquiv_tensor_adjoinRoot
         ext r
         simp [Algebra.smul_def]))⟩
 
-private theorem isRegularRing_tensor_adjoinRoot_of_isUnit_derivation
+private theorem _root_.Stacks.isRegularRing_tensor_adjoinRoot_of_isUnit_derivation
     {R T : Type*} [CommRing R] [CommRing T] [Algebra R T] [IsRegularRing T]
     (f : R) (D : Derivation ℤ T T) (hD : IsUnit (D (algebraMap R T f))) (n : ℕ) :
     IsRegularRing (T ⊗[R] AdjoinRoot (Polynomial.X ^ n - Polynomial.C f)) := by
-  have hreg := isRegularRing_quotient_polynomial_sub_C_of_isUnit_derivation
+  have hreg := Stacks.isRegularRing_quotient_polynomial_sub_C_of_isUnit_derivation
     (algebraMap R T f) D hD ((Polynomial.X : Polynomial ℤ) ^ n)
   have : IsRegularRing (AdjoinRoot
       ((Polynomial.X ^ n - Polynomial.C f).map (algebraMap R T))) := by
@@ -787,10 +787,10 @@ private theorem isRegularRing_tensor_adjoinRoot_of_isUnit_derivation
         (Polynomial.X : Polynomial T) ^ n := by simp
     rw [hP]
     rwa [hZ] at hreg
-  obtain ⟨e⟩ := nonempty_algEquiv_tensor_adjoinRoot (T := T) (Polynomial.X ^ n - Polynomial.C f)
+  obtain ⟨e⟩ := Stacks.nonempty_algEquiv_tensor_adjoinRoot (T := T) (Polynomial.X ^ n - Polynomial.C f)
   exact IsRegularRing.of_ringEquiv e.symm.toRingEquiv
 
-private theorem exists_derivation_ringEquiv_extends
+private theorem _root_.Stacks.exists_derivation_ringEquiv_extends
     {R S : Type*} [CommRing R] [CommRing S] (D : Derivation ℤ R R) (e : R ≃+* S) :
     ∃ E : Derivation ℤ S S, Stacks.DerivationExtension.ExtendsAlong e.toRingHom D E := by
   let E := e.toIntAlgEquiv
@@ -803,7 +803,7 @@ private theorem exists_derivation_ringEquiv_extends
   change e (D (e.symm (e x))) = e (D x)
   rw [e.symm_apply_apply]
 
-private theorem isRegularRing_formalFiber_adjoinRoot
+private theorem _root_.Stacks.isRegularRing_formalFiber_adjoinRoot
     {p : ℕ} [Fact p.Prime] {R B M : Type*}
     [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     [IsAdicComplete (maximalIdeal R) R]
@@ -821,10 +821,10 @@ private theorem isRegularRing_formalFiber_adjoinRoot
   have : IsRegularRing (C ⊗[B] M) := hreg
   have : IsRegularRing (M ⊗[B] C) := IsRegularRing.of_ringEquiv e.toRingEquiv
   obtain ⟨D, hD⟩ :=
-    exists_derivation_apply_ne_zero_of_not_pow_fractionRing (R := R) f hf
-  obtain ⟨E, hE⟩ := exists_derivation_formalFiber_isUnit q M D f hD
-  obtain ⟨E', hE'⟩ := exists_derivation_ringEquiv_extends E e.toRingEquiv
-  apply isRegularRing_tensor_adjoinRoot_of_isUnit_derivation (D := E')
+    Stacks.exists_derivation_apply_ne_zero_of_not_pow_fractionRing (R := R) f hf
+  obtain ⟨E, hE⟩ := Stacks.exists_derivation_formalFiber_isUnit q M D f hD
+  obtain ⟨E', hE'⟩ := Stacks.exists_derivation_ringEquiv_extends E e.toRingEquiv
+  apply Stacks.isRegularRing_tensor_adjoinRoot_of_isUnit_derivation (D := E')
   have he : algebraMap M (M ⊗[B] C) (algebraMap B M f) = e (algebraMap B (C ⊗[B] M) f) := by
     rw [AlgEquiv.commutes]
     exact (IsScalarTower.algebraMap_apply B M (M ⊗[B] C) f).symm
@@ -832,7 +832,7 @@ private theorem isRegularRing_formalFiber_adjoinRoot
       e (E (algebraMap B (C ⊗[B] M) f)) from hE' _]
   exact hE.map e.toRingHom
 
-private theorem isRegularRing_formalFiber_of_adjoinRoot_algEquiv
+private theorem _root_.Stacks.isRegularRing_formalFiber_of_adjoinRoot_algEquiv
     {p : ℕ} [Fact p.Prime] {R B M L : Type*}
     [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     [IsAdicComplete (maximalIdeal R) R]
@@ -850,7 +850,7 @@ private theorem isRegularRing_formalFiber_of_adjoinRoot_algEquiv
   let T := M ⊗[B] C
   have : IsRegularRing (T ⊗[M]
       AdjoinRoot (Polynomial.X ^ p - Polynomial.C (algebraMap B M f))) :=
-    isRegularRing_formalFiber_adjoinRoot (R := R) q f hf hreg
+    Stacks.isRegularRing_formalFiber_adjoinRoot (R := R) q f hf hreg
   have : IsRegularRing (T ⊗[M] L) := IsRegularRing.of_ringEquiv
     (R := T ⊗[M] AdjoinRoot (Polynomial.X ^ p - Polynomial.C (algebraMap B M f)))
     (Algebra.TensorProduct.congr (AlgEquiv.refl : T ≃ₐ[M] T) e).toRingEquiv
@@ -859,7 +859,7 @@ private theorem isRegularRing_formalFiber_of_adjoinRoot_algEquiv
       ((Algebra.TensorProduct.cancelBaseChange B M M L C).toRingEquiv.trans
         (Algebra.TensorProduct.comm B L C).toRingEquiv))
 
-private theorem isGeometricallyRegular_formalFiber_of_finite_isPurelyInseparable
+private theorem _root_.Stacks.isGeometricallyRegular_formalFiber_of_finite_isPurelyInseparable
     {A : Type*} {K : Type u} [CommRing A] [Field K] [Algebra A K]
     (q : Ideal A) [q.IsPrime]
     (h : ∀ (L : Type u) [Field L] [Algebra K L] [Module.Finite K L]
@@ -871,7 +871,7 @@ private theorem isGeometricallyRegular_formalFiber_of_finite_isPurelyInseparable
       (Localization.AtPrime q) ⊗[A] K
     letI : Algebra K T :=
       (Algebra.TensorProduct.includeRight : K →ₐ[A] T).toRingHom.toAlgebra
-    Algebra.IsGeometricallyRegular K T := by
+    Stacks.Algebra.IsGeometricallyRegular K T := by
   let C := AdicCompletion (maximalIdeal (Localization.AtPrime q)) (Localization.AtPrime q)
   let T := C ⊗[A] K
   let : Algebra K T :=
@@ -881,7 +881,7 @@ private theorem isGeometricallyRegular_formalFiber_of_finite_isPurelyInseparable
       change (Algebra.TensorProduct.comm A C K) (1 ⊗ₜ[A] k) = k ⊗ₜ[A] 1
       exact Algebra.TensorProduct.comm_tmul A 1 k
   constructor
-  apply (Algebra.forall_isRegularRing_tensorProduct_essFiniteType_iff_finite_isPurelyInseparable
+  apply (Stacks.Algebra.forall_isRegularRing_tensorProduct_essFiniteType_iff_finite_isPurelyInseparable
     K T).mpr
   intro L _ _ _ _
   let : Algebra A L := ((algebraMap K L).comp (algebraMap A K)).toAlgebra
@@ -893,7 +893,7 @@ private theorem isGeometricallyRegular_formalFiber_of_finite_isPurelyInseparable
         (Algebra.TensorProduct.comm A L C).toRingEquiv)
   exact IsRegularRing.of_ringEquiv (R := C ⊗[A] L) eL.symm
 
-private theorem exists_mul_pow_eq_algebraMap_of_not_pow
+private theorem _root_.Stacks.exists_mul_pow_eq_algebraMap_of_not_pow
     {B M : Type*} [CommRing B] [IsDomain B] [Field M] [Algebra B M] [IsFractionRing B M]
     (p : ℕ) (hp : 0 < p) (f : M) (hf : ¬ ∃ x : M, f = x ^ p) :
     ∃ d b : B, d ≠ 0 ∧ algebraMap B M d ^ p * f = algebraMap B M b ∧
@@ -913,7 +913,7 @@ private theorem exists_mul_pow_eq_algebraMap_of_not_pow
   refine hf ⟨x / algebraMap B M d, ?_⟩
   rw [div_pow, eq_div_iff (pow_ne_zero _ hdm), mul_comm, hb, hx]
 
-private theorem nonempty_adjoinRoot_algEquiv_of_primitive_pow
+private theorem _root_.Stacks.nonempty_adjoinRoot_algEquiv_of_primitive_pow
     {M N : Type*} [Field M] [Field N] [Algebra M N]
     {p : ℕ} [Fact p.Prime] (x : N) (f : M)
     (hf : ¬ ∃ y : M, f = y ^ p)
@@ -930,7 +930,7 @@ private theorem nonempty_adjoinRoot_algEquiv_of_primitive_pow
   rw [heq]
   exact ⟨(IsAdjoinRoot.mkOfPrimitiveElement hint hgen).adjoinRootAlgEquiv⟩
 
-private theorem isRegularRing_formalFiber_of_primitive_pow
+private theorem _root_.Stacks.isRegularRing_formalFiber_of_primitive_pow
     {R A K M N : Type*} {p : ℕ} [Fact p.Prime]
     [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     [IsAdicComplete (maximalIdeal R) R]
@@ -948,7 +948,7 @@ private theorem isRegularRing_formalFiber_of_primitive_pow
     IsRegularRing (AdicCompletion (maximalIdeal (Localization.AtPrime q))
       (Localization.AtPrime q) ⊗[A] N) := by
   classical
-  obtain ⟨B, hBfin, hBfrac⟩ := Algebra.exists_finite_subalgebra_isFractionRing A K M
+  obtain ⟨B, hBfin, hBfrac⟩ := Stacks.Algebra.exists_finite_subalgebra_isFractionRing A K M
   have : Module.Finite A B := hBfin
   have : IsFractionRing B M := hBfrac
   let : Algebra R B := ((algebraMap A B).comp (algebraMap R A)).toAlgebra
@@ -963,15 +963,15 @@ private theorem isRegularRing_formalFiber_of_primitive_pow
     exact (algebraMap K M).injective.comp (IsFractionRing.injective A K)
   have : FaithfulSMul A B := (faithfulSMul_iff_algebraMap_injective A B).mpr
     (fun a b h => hAM (by simpa using congrArg (algebraMap B M) h))
-  obtain ⟨r, ⟨eM⟩⟩ := exists_ringEquiv_formalFiber_of_isPurelyInseparable
+  obtain ⟨r, ⟨eM⟩⟩ := Stacks.exists_ringEquiv_formalFiber_of_isPurelyInseparable
     (B := B) (K := K) (M := M) p q
-  have := subsingleton_primesOver_of_isPurelyInseparable (B := B) (K := K) (M := M) p q
-  obtain ⟨eN⟩ := nonempty_ringEquiv_formalFiber_of_subsingleton_primesOver q r N
+  have := Stacks.subsingleton_primesOver_of_isPurelyInseparable (B := B) (K := K) (M := M) p q
+  obtain ⟨eN⟩ := Stacks.nonempty_ringEquiv_formalFiber_of_subsingleton_primesOver q r N
   have : IsRegularRing (AdicCompletion (maximalIdeal (Localization.AtPrime q))
     (Localization.AtPrime q) ⊗[A] M) := hreg
   have hregB := IsRegularRing.of_ringEquiv (R := AdicCompletion
     (maximalIdeal (Localization.AtPrime q)) (Localization.AtPrime q) ⊗[A] M) eM
-  obtain ⟨d, b, hd, hb, hbp⟩ := exists_mul_pow_eq_algebraMap_of_not_pow
+  obtain ⟨d, b, hd, hb, hbp⟩ := Stacks.exists_mul_pow_eq_algebraMap_of_not_pow
     (B := B) p (Fact.out : p.Prime).pos f hf
   have hdM : algebraMap B M d ≠ 0 := by
     simpa only [map_zero] using (IsFractionRing.injective B M).ne hd
@@ -991,12 +991,12 @@ private theorem isRegularRing_formalFiber_of_primitive_pow
     rw [heq]
     exact (IntermediateField.adjoin M {y}).mul_mem hy_mem
       ((IntermediateField.adjoin M {y}).algebraMap_mem _)
-  obtain ⟨e⟩ := nonempty_adjoinRoot_algEquiv_of_primitive_pow y _ hbp hy hygen
-  have hregN := isRegularRing_formalFiber_of_adjoinRoot_algEquiv
+  obtain ⟨e⟩ := Stacks.nonempty_adjoinRoot_algEquiv_of_primitive_pow y _ hbp hy hygen
+  have hregN := Stacks.isRegularRing_formalFiber_of_adjoinRoot_algEquiv
     (R := R) r.val b hbp e hregB
   exact IsRegularRing.of_ringEquiv eN.symm
 
-private theorem intermediateField_induction_of_pth_root
+private theorem _root_.Stacks.intermediateField_induction_of_pth_root
     (K L : Type*) [Field K] [Field L] [Algebra K L]
     [Module.Finite K L] [IsPurelyInseparable K L]
     (p : ℕ) [Fact p.Prime] [CharP K p]
@@ -1046,7 +1046,7 @@ private theorem intermediateField_induction_of_pth_root
       exact ih _ hlt (E.restrictScalars K) rfl (hstep F y hy hyp hF)
   exact aux _ ⊥ rfl hbot
 
-private theorem isRegularRing_formalFiber_finite_isPurelyInseparable
+private theorem _root_.Stacks.isRegularRing_formalFiber_finite_isPurelyInseparable
     {R A K L : Type*} {p : ℕ} [Fact p.Prime]
     [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     [IsAdicComplete (maximalIdeal R) R]
@@ -1061,11 +1061,11 @@ private theorem isRegularRing_formalFiber_finite_isPurelyInseparable
   let C := AdicCompletion (maximalIdeal (Localization.AtPrime q)) (Localization.AtPrime q)
   let P (F : IntermediateField K L) := IsRegularRing (C ⊗[A] F)
   have hbot : P ⊥ := by
-    have : IsRegularRing (C ⊗[A] K) := isRegularRing_formalFiber K q
+    have : IsRegularRing (C ⊗[A] K) := Stacks.isRegularRing_formalFiber K q
     exact IsRegularRing.of_ringEquiv
       (Algebra.TensorProduct.congr (AlgEquiv.refl : C ≃ₐ[A] C)
         ((IntermediateField.botEquiv K L).symm.restrictScalars A)).toRingEquiv
-  have htop : P ⊤ := intermediateField_induction_of_pth_root K L p P hbot (by
+  have htop : P ⊤ := Stacks.intermediateField_induction_of_pth_root K L p P hbot (by
     intro F x hx hxp hF
     have : IsScalarTower A F L := IsScalarTower.of_algebraMap_eq fun _ => rfl
     let E := IntermediateField.adjoin F {x}
@@ -1085,7 +1085,7 @@ private theorem isRegularRing_formalFiber_finite_isPurelyInseparable
       simpa only [IntermediateField.adjoin.powerBasis_gen] using
         (IntermediateField.adjoin.powerBasis (Algebra.IsIntegral.isIntegral x)).adjoin_gen_eq_top
     change IsRegularRing (C ⊗[A] E)
-    exact isRegularRing_formalFiber_of_primitive_pow (R := R) (K := K) q y f hf hy hgen hF)
+    exact Stacks.isRegularRing_formalFiber_of_primitive_pow (R := R) (K := K) q y f hf hy hgen hF)
   have : IsRegularRing (C ⊗[A] (⊤ : IntermediateField K L)) := htop
   let eTop :=
     (IntermediateField.topEquiv : (⊤ : IntermediateField K L) ≃ₐ[K] L).restrictScalars A
@@ -1098,7 +1098,7 @@ the completion of `A` at any prime ideal is geometrically regular over the fract
 `A`. -/
 @[stacks 07PR, ega "0 22.3.4" "special case"]
 public theorem
-    isGeometricallyRegular_formalFiber_mvPolynomial_mvPowerSeries
+    _root_.Stacks.isGeometricallyRegular_formalFiber_mvPolynomial_mvPowerSeries
     {p m n : ℕ} [Fact p.Prime] (k : Type u) (A : Type v) (K : Type w) [Field k] [CharP k p]
     [CommRing A] [Algebra k A]
     (_ : A ≃ₐ[k] MvPolynomial (Fin m) (MvPowerSeries (Fin n) k))
@@ -1108,7 +1108,7 @@ public theorem
         (Localization.AtPrime q) ⊗[A] K
     letI : Algebra K T :=
       (Algebra.TensorProduct.includeRight : K →ₐ[A] T).toRingHom.toAlgebra
-    Algebra.IsGeometricallyRegular K T := by
+    Stacks.Algebra.IsGeometricallyRegular K T := by
   let e := ‹A ≃ₐ[k] MvPolynomial (Fin m) (MvPowerSeries (Fin n) k)›
   let R := MvPowerSeries (Fin n) k
   let S := MvPolynomial (Fin m) R
@@ -1120,20 +1120,20 @@ public theorem
   have : IsIntegrallyClosed S :=
     Stacks.FieldTheory.PBasisDifferentials.isIntegrallyClosed_mvPolynomial R m
   have : IsIntegrallyClosed A := IsIntegrallyClosed.of_equiv e.symm.toRingEquiv
-  have : IsRegularLocalRing R := MvPowerSeries.isRegularLocalRing k n
-  have : IsRegularRing R := isRegularRing_of_isRegularLocalRing R
+  have : IsRegularLocalRing R := Stacks.MvPowerSeries.isRegularLocalRing k n
+  have : IsRegularRing R := Stacks.isRegularRing_of_isRegularLocalRing R
   have : IsRegularRing A := IsRegularRing.of_ringEquiv e.symm.toRingEquiv
-  have : IsAdicComplete (maximalIdeal R) R := isAdicComplete_maximalIdeal_mvPowerSeries k n
+  have : IsAdicComplete (maximalIdeal R) R := Stacks.isAdicComplete_maximalIdeal_mvPowerSeries k n
   let : Algebra R A := (e.symm.toRingHom.comp (algebraMap R S)).toAlgebra
   let eR : S ≃ₐ[R] A := AlgEquiv.ofCommutes e.symm.toRingEquiv (fun _ => rfl)
   have : Algebra.FiniteType R A := Algebra.FiniteType.of_surjective eR.toAlgHom eR.surjective
   have : CharP A p := charP_of_injective_algebraMap (algebraMap k A).injective p
   have : CharP K p := IsFractionRing.charP_of_isFractionRing A p
-  apply isGeometricallyRegular_formalFiber_of_finite_isPurelyInseparable
+  apply Stacks.isGeometricallyRegular_formalFiber_of_finite_isPurelyInseparable
   intro L _ _ _ _
   let : Algebra A L := ((algebraMap K L).comp (algebraMap A K)).toAlgebra
   have : IsScalarTower A K L := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  exact isRegularRing_formalFiber_finite_isPurelyInseparable (R := R) (K := K) (p := p) q
+  exact Stacks.isRegularRing_formalFiber_finite_isPurelyInseparable (R := R) (K := K) (p := p) q
 
 end
 
@@ -1169,20 +1169,20 @@ public theorem isGeometricallyRegular_of_perfectField (k : Type u) (A : Type v)
 
 end Stacks.GRing
 
-private theorem isGeometricallyRegular_genericFormalFiber_of_perfectField
+private theorem _root_.Stacks.isGeometricallyRegular_genericFormalFiber_of_perfectField
     (A : Type u) (K : Type v) [CommRing A] [IsRegularRing A]
     [Field K] [PerfectField K] [Algebra A K] [IsFractionRing A K]
     (p : Ideal A) [p.IsPrime] :
     let T := AdicCompletion (maximalIdeal (Localization.AtPrime p))
       (Localization.AtPrime p) ⊗[A] K
     letI : Algebra K T := Algebra.TensorProduct.rightAlgebra
-    Algebra.IsGeometricallyRegular K T := by
+    Stacks.Algebra.IsGeometricallyRegular K T := by
   let : Algebra K (AdicCompletion (maximalIdeal (Localization.AtPrime p))
       (Localization.AtPrime p) ⊗[A] K) := Algebra.TensorProduct.rightAlgebra
-  have := isRegularRing_formalFiber K p
+  have := Stacks.isRegularRing_formalFiber K p
   exact Stacks.GRing.isGeometricallyRegular_of_perfectField K _
 
-private theorem isPrecomplete_maximalIdeal_of_surjective {R : Type u} {S : Type v}
+private theorem _root_.Stacks.isPrecomplete_maximalIdeal_of_surjective {R : Type u} {S : Type v}
     [CommRing R] [IsLocalRing R] [IsPrecomplete (maximalIdeal R) R]
     [CommRing S] [IsLocalRing S] [Algebra R S]
     (h : Function.Surjective (algebraMap R S)) : IsPrecomplete (maximalIdeal S) S := by
@@ -1196,21 +1196,21 @@ private theorem isPrecomplete_maximalIdeal_of_surjective {R : Type u} {S : Type 
     (AdicCompletion.map_of (maximalIdeal R) (Algebra.linearMap R S) r).symm⟩
 
 /-- Geometric regularity over a field is invariant under algebra isomorphisms. -/
-public theorem isGeometricallyRegular_of_algEquiv
+public theorem _root_.Stacks.isGeometricallyRegular_of_algEquiv
     {k : Type u} {A : Type v} {B : Type w} [Field k] [CommRing A] [CommRing B]
     [Algebra k A] [Algebra k B] (e : A ≃ₐ[k] B)
-    (h : Algebra.IsGeometricallyRegular k A) : Algebra.IsGeometricallyRegular k B := by
+    (h : Stacks.Algebra.IsGeometricallyRegular k A) : Stacks.Algebra.IsGeometricallyRegular k B := by
   constructor
   intro K _ _ _
   have := h.isRegularRing_tensorProduct K
   exact IsRegularRing.of_ringEquiv
     (Algebra.TensorProduct.congr (AlgEquiv.refl : K ≃ₐ[k] K) e).toRingEquiv
 
-private theorem isGeometricallyRegular_tensorProduct_of_algEquiv
+private theorem _root_.Stacks.isGeometricallyRegular_tensorProduct_of_algEquiv
     {R : Type u} {K L : Type v} (C : Type w) [CommRing R] [Field K] [Field L]
     [CommRing C] [Algebra R K] [Algebra R L] [Algebra R C]
-    (e : K ≃ₐ[R] L) (h : Algebra.IsGeometricallyRegular K (K ⊗[R] C)) :
-    Algebra.IsGeometricallyRegular L (L ⊗[R] C) := by
+    (e : K ≃ₐ[R] L) (h : Stacks.Algebra.IsGeometricallyRegular K (K ⊗[R] C)) :
+    Stacks.Algebra.IsGeometricallyRegular L (L ⊗[R] C) := by
   constructor
   intro E _ _ _
   let : Algebra K L := e.toRingHom.toAlgebra
@@ -1231,7 +1231,7 @@ private theorem isGeometricallyRegular_tensorProduct_of_algEquiv
   exact IsRegularRing.of_ringEquiv
     (Algebra.TensorProduct.cancelBaseChange R L L E C).symm.toRingEquiv
 
-private theorem isGeometricallyRegular_genericFormalFiber_of_isFractionRing
+private theorem _root_.Stacks.isGeometricallyRegular_genericFormalFiber_of_isFractionRing
     (A : Type u) (K L : Type v) [CommRing A] [Field K] [Field L]
     [Algebra A K] [Algebra A L] [IsFractionRing A K] [IsFractionRing A L]
     (p : Ideal A) [p.IsPrime]
@@ -1239,34 +1239,34 @@ private theorem isGeometricallyRegular_genericFormalFiber_of_isFractionRing
       let T := AdicCompletion (maximalIdeal (Localization.AtPrime p))
         (Localization.AtPrime p) ⊗[A] K
       letI : Algebra K T := Algebra.TensorProduct.rightAlgebra
-      Algebra.IsGeometricallyRegular K T) :
+      Stacks.Algebra.IsGeometricallyRegular K T) :
     let T := AdicCompletion (maximalIdeal (Localization.AtPrime p))
       (Localization.AtPrime p) ⊗[A] L
     letI : Algebra L T := Algebra.TensorProduct.rightAlgebra
-    Algebra.IsGeometricallyRegular L T := by
+    Stacks.Algebra.IsGeometricallyRegular L T := by
   let C := AdicCompletion (maximalIdeal (Localization.AtPrime p)) (Localization.AtPrime p)
   let : Algebra K (C ⊗[A] K) := Algebra.TensorProduct.rightAlgebra
   let : Algebra L (C ⊗[A] L) := Algebra.TensorProduct.rightAlgebra
-  apply isGeometricallyRegular_of_algEquiv (Algebra.TensorProduct.commRight A L C)
-  apply isGeometricallyRegular_tensorProduct_of_algEquiv C
+  apply Stacks.isGeometricallyRegular_of_algEquiv (Algebra.TensorProduct.commRight A L C)
+  apply Stacks.isGeometricallyRegular_tensorProduct_of_algEquiv C
     (IsLocalization.algEquiv (nonZeroDivisors A) K L)
-  exact isGeometricallyRegular_of_algEquiv (Algebra.TensorProduct.commRight A K C).symm h
+  exact Stacks.isGeometricallyRegular_of_algEquiv (Algebra.TensorProduct.commRight A K C).symm h
 
-private theorem isGRing_of_genericFormalFibers_completeLocalDomains
+private theorem _root_.Stacks.isGRing_of_genericFormalFibers_completeLocalDomains
     (h : ∀ (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
       [IsDomain A] [IsPrecomplete (maximalIdeal A) A] (p : Ideal A) [p.IsPrime],
       let T := AdicCompletion (maximalIdeal (Localization.AtPrime p))
         (Localization.AtPrime p) ⊗[A] (⊥ : Ideal A).ResidueField
       letI : Algebra (⊥ : Ideal A).ResidueField T := Algebra.TensorProduct.rightAlgebra
-      Algebra.IsGeometricallyRegular (⊥ : Ideal A).ResidueField T)
+      Stacks.Algebra.IsGeometricallyRegular (⊥ : Ideal A).ResidueField T)
     (R : Type u) [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
-    [IsPrecomplete (maximalIdeal R) R] : IsGRing R := by
-  apply isGRing_iff_quotientCompletion_isGeometricallyRegular.mpr
+    [IsPrecomplete (maximalIdeal R) R] : Stacks.IsGRing R := by
+  apply Stacks.isGRing_iff_quotientCompletion_isGeometricallyRegular.mpr
   intro p q hqp
   let Q := R ⧸ q.asIdeal
   let : IsLocalRing Q := IsLocalRing.of_surjective' _ Ideal.Quotient.mk_surjective
   have : IsPrecomplete (maximalIdeal Q) Q :=
-    isPrecomplete_maximalIdeal_of_surjective (R := R) Ideal.Quotient.mk_surjective
+    Stacks.isPrecomplete_maximalIdeal_of_surjective (R := R) Ideal.Quotient.mk_surjective
   let pQ : Ideal Q := p.asIdeal.map (Ideal.Quotient.mk q.asIdeal)
   have : pQ.IsPrime := Ideal.isPrime_map_quotientMk_of_isPrime hqp
   have hM : Submonoid.map (Ideal.Quotient.mk q.asIdeal) p.asIdeal.primeCompl =
@@ -1276,10 +1276,10 @@ private theorem isGRing_of_genericFormalFibers_completeLocalDomains
         Ideal.Quotient.mk_surjective pQ
   dsimp only
   rw [hM, Localization.AtPrime.map_eq_maximalIdeal]
-  exact isGeometricallyRegular_genericFormalFiber_of_isFractionRing Q
+  exact Stacks.isGeometricallyRegular_genericFormalFiber_of_isFractionRing Q
     (⊥ : Ideal Q).ResidueField q.asIdeal.ResidueField pQ (h Q pQ)
 
-private theorem isGeometricallyRegular_genericFormalFiber_of_finite
+private theorem _root_.Stacks.isGeometricallyRegular_genericFormalFiber_of_finite
     {A B : Type u} [CommRing A] [CommRing B] [IsDomain A] [IsDomain B]
     [IsNoetherianRing A] [IsNoetherianRing B] [Algebra A B] [Module.Finite A B]
     (hinj : Function.Injective (algebraMap A B))
@@ -1287,13 +1287,13 @@ private theorem isGeometricallyRegular_genericFormalFiber_of_finite
       let T := AdicCompletion (maximalIdeal (Localization.AtPrime p))
         (Localization.AtPrime p) ⊗[A] (⊥ : Ideal A).ResidueField
       letI : Algebra (⊥ : Ideal A).ResidueField T := Algebra.TensorProduct.rightAlgebra
-      Algebra.IsGeometricallyRegular (⊥ : Ideal A).ResidueField T)
+      Stacks.Algebra.IsGeometricallyRegular (⊥ : Ideal A).ResidueField T)
     (p : Ideal B) [p.IsPrime] :
     let T := AdicCompletion (maximalIdeal (Localization.AtPrime p))
       (Localization.AtPrime p) ⊗[B] (⊥ : Ideal B).ResidueField
     letI : Algebra (⊥ : Ideal B).ResidueField T := Algebra.TensorProduct.rightAlgebra
-    Algebra.IsGeometricallyRegular (⊥ : Ideal B).ResidueField T := by
-  have hf := (quasiFinite_preserves_geometricallyRegular_formalFibers_and_isGRing
+    Stacks.Algebra.IsGeometricallyRegular (⊥ : Ideal B).ResidueField T := by
+  have hf := (Stacks.quasiFinite_preserves_geometricallyRegular_formalFibers_and_isGRing
     (R := A) (S := B) (⊥ : Ideal B) p bot_le).1
   have hbot : Ideal.under A (⊥ : Ideal B) = ⊥ := by
     ext x
@@ -1303,14 +1303,14 @@ private theorem isGeometricallyRegular_genericFormalFiber_of_finite
     rintro q _ rfl
     infer_instance
   have := hfraction _ hbot
-  exact hf (isGeometricallyRegular_genericFormalFiber_of_isFractionRing A
+  exact hf (Stacks.isGeometricallyRegular_genericFormalFiber_of_isFractionRing A
     (⊥ : Ideal A).ResidueField (Ideal.under A (⊥ : Ideal B)).ResidueField
     (p.under A) (h (p.under A)))
 
 /-- A Cohen ring that is a domain has characteristic zero. -/
-public theorem charZero_of_isCohenRing (Λ : Type u) [CommRing Λ] [IsDomain Λ]
-    [IsCohenRing Λ] : CharZero Λ := by
-  obtain ⟨p, hp, hm⟩ := IsCohenRing.exists_prime_maximalIdeal_eq_span (R := Λ)
+public theorem _root_.Stacks.charZero_of_isCohenRing (Λ : Type u) [CommRing Λ] [IsDomain Λ]
+    [Stacks.IsCohenRing Λ] : CharZero Λ := by
+  obtain ⟨p, hp, hm⟩ := Stacks.IsCohenRing.exists_prime_maximalIdeal_eq_span (R := Λ)
   have hzero : (p : Λ) ≠ 0 := fun hz =>
     IsDiscreteValuationRing.not_a_field Λ (by rw [hm, hz, Ideal.span_singleton_eq_bot])
   have hunit : ¬ IsUnit (p : Λ) := fun hu =>
@@ -1322,62 +1322,62 @@ public theorem charZero_of_isCohenRing (Λ : Type u) [CommRing Λ] [IsDomain Λ]
   · exact hunit (isCoprime_zero_right.mp
       (CharP.cast_eq_zero Λ q ▸ ((Nat.coprime_primes hp hq).mpr hne).cast))
 
-private theorem isGeometricallyRegular_genericFormalFiber_of_charZero
+private theorem _root_.Stacks.isGeometricallyRegular_genericFormalFiber_of_charZero
     (A : Type u) (K : Type v) [CommRing A] [IsRegularRing A] [CharZero A]
     [Field K] [Algebra A K] [IsFractionRing A K]
     (q : Ideal A) [q.IsPrime] :
     let T := AdicCompletion (maximalIdeal (Localization.AtPrime q))
       (Localization.AtPrime q) ⊗[A] K
     letI : Algebra K T := Algebra.TensorProduct.rightAlgebra
-    Algebra.IsGeometricallyRegular K T := by
+    Stacks.Algebra.IsGeometricallyRegular K T := by
   have : CharZero K := IsFractionRing.charZero_of_isFractionRing A
-  exact isGeometricallyRegular_genericFormalFiber_of_perfectField A K q
+  exact Stacks.isGeometricallyRegular_genericFormalFiber_of_perfectField A K q
 
-private theorem isGRing_of_genericFormalFibers_mvPowerSeries
+private theorem _root_.Stacks.isGRing_of_genericFormalFibers_mvPowerSeries
     (hpower : ∀ (k : Type u) [Field k] (n p : ℕ) [Fact p.Prime] [CharP k p]
       (q : Ideal (MvPowerSeries (Fin n) k)) [q.IsPrime],
       let A := MvPowerSeries (Fin n) k
       let T := AdicCompletion (maximalIdeal (Localization.AtPrime q))
         (Localization.AtPrime q) ⊗[A] (⊥ : Ideal A).ResidueField
       letI : Algebra (⊥ : Ideal A).ResidueField T := Algebra.TensorProduct.rightAlgebra
-      Algebra.IsGeometricallyRegular (⊥ : Ideal A).ResidueField T)
+      Stacks.Algebra.IsGeometricallyRegular (⊥ : Ideal A).ResidueField T)
     (R : Type u) [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
-    [IsPrecomplete (maximalIdeal R) R] : IsGRing R := by
-  apply isGRing_of_genericFormalFibers_completeLocalDomains ?_ R
+    [IsPrecomplete (maximalIdeal R) R] : Stacks.IsGRing R := by
+  apply Stacks.isGRing_of_genericFormalFibers_completeLocalDomains ?_ R
   intro A _ _ _ _ _ p _
   have : IsAdicComplete (maximalIdeal A) A := ⟨⟩
   obtain ⟨n, Λ, hring, hdom, hcase, hreg, _, f, hinj, hfin, _⟩ :=
-    IsLocalRing.exists_injective_finite_mvPowerSeries A
+    Stacks.IsLocalRing.exists_injective_finite_mvPowerSeries A
   let : CommRing Λ := hring
   have : IsDomain Λ := hdom
   have : IsRegularLocalRing (MvPowerSeries (Fin n) Λ) := hreg
-  have : IsDomain (MvPowerSeries (Fin n) Λ) := IsRegularLocalRing.isDomain _
+  have : IsDomain (MvPowerSeries (Fin n) Λ) := Stacks.IsRegularLocalRing.isDomain _
   let : Algebra (MvPowerSeries (Fin n) Λ) A := f.toAlgebra
   have : Module.Finite (MvPowerSeries (Fin n) Λ) A := hfin
-  apply isGeometricallyRegular_genericFormalFiber_of_finite hinj ?_ p
+  apply Stacks.isGeometricallyRegular_genericFormalFiber_of_finite hinj ?_ p
   intro q _
-  have : IsRegularRing (MvPowerSeries (Fin n) Λ) := isRegularRing_of_isRegularLocalRing _
+  have : IsRegularRing (MvPowerSeries (Fin n) Λ) := Stacks.isRegularRing_of_isRegularLocalRing _
   rcases hcase with hfield | hcohen
   · let : Field Λ := hfield.toField
     rcases CharP.exists' Λ with hzero | ⟨ell, hell, hchar⟩
     · have : CharZero (MvPowerSeries (Fin n) Λ) :=
         charZero_of_injective_ringHom MvPowerSeries.C_injective
-      exact isGeometricallyRegular_genericFormalFiber_of_charZero _ _ q
+      exact Stacks.isGeometricallyRegular_genericFormalFiber_of_charZero _ _ q
     · exact hpower Λ n ell q
-  · have : CharZero Λ := charZero_of_isCohenRing Λ
+  · have : CharZero Λ := Stacks.charZero_of_isCohenRing Λ
     have : CharZero (MvPowerSeries (Fin n) Λ) :=
       charZero_of_injective_ringHom MvPowerSeries.C_injective
-    exact isGeometricallyRegular_genericFormalFiber_of_charZero _ _ q
+    exact Stacks.isGeometricallyRegular_genericFormalFiber_of_charZero _ _ q
 
 /-- A Noetherian local ring complete for its maximal-ideal-adic topology is a G-ring. -/
 @[stacks 07PS]
-public theorem isGRing_of_isPrecomplete_maximalIdeal
+public theorem _root_.Stacks.isGRing_of_isPrecomplete_maximalIdeal
     (R : Type u) [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
-    [IsPrecomplete (maximalIdeal R) R] : IsGRing R := by
-  apply isGRing_of_genericFormalFibers_mvPowerSeries ?_ R
+    [IsPrecomplete (maximalIdeal R) R] : Stacks.IsGRing R := by
+  apply Stacks.isGRing_of_genericFormalFibers_mvPowerSeries ?_ R
   intro k _ n p _ _ q _
   have : IsDomain (MvPowerSeries (Fin n) k) := {}
-  exact isGeometricallyRegular_formalFiber_mvPolynomial_mvPowerSeries (m := 0) (n := n) k
+  exact Stacks.isGeometricallyRegular_formalFiber_mvPolynomial_mvPowerSeries (m := 0) (n := n) k
     (MvPowerSeries (Fin n) k) (⊥ : Ideal (MvPowerSeries (Fin n) k)).ResidueField
     ((MvPolynomial.isEmptyAlgEquiv (MvPowerSeries (Fin n) k) (Fin 0)).symm.restrictScalars k) q
 

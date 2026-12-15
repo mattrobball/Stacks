@@ -48,17 +48,19 @@ is of finite presentation when `T₀` and `T₂` are.
 * [Stacks Project, Tag 041T](https://stacks.math.columbia.edu/tag/041T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance] AlgebraicGeometry.Space.pointTopology
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -162,7 +164,7 @@ def squareGlue (U₀ : Subfunctor W) (f : V ⟶ W) (T₀ : Subfunctor U₀.toFun
 theorem exists_pullback_section {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : X ⟶ Z)
     (b : Y ⟶ Z) {T : BigFppfOver B S hS} (x : X.obj (op T)) (y : Y.obj (op T))
     (h : a.app (op T) x = b.app (op T) y) :
-    ∃ z : (pullback a b).obj (op T), (pullback.fst a b).app (op T) z = x ∧
+    ∃ z : (Limits.pullback a b).obj (op T), (pullback.fst a b).app (op T) z = x ∧
       (pullback.snd a b).app (op T) z = y := by
   have hh : yonedaEquiv.symm x ≫ a = yonedaEquiv.symm y ≫ b := by
     apply yonedaEquiv.injective
@@ -281,10 +283,10 @@ private theorem exists_isPullback_of_factor {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ 
     (T : Subfunctor W) (g : Y ⟶ W) (hc : IsClosedImmersion B S hS (T.preimage g).ι)
     {A c : BigFppfOver B S hS} (b : yoneda.obj A ⟶ Y) (j : A ⟶ c) (x : yoneda.obj c ⟶ W)
     (hb : b ≫ g = yoneda.map j ≫ x) :
-    ∃ (W' : BigFppfOver B S hS) (p : W' ⟶ A) (q' : yoneda.obj W' ⟶ pullback T.ι x),
+    ∃ (W' : BigFppfOver B S hS) (p : W' ⟶ A) (q' : yoneda.obj W' ⟶ Limits.pullback T.ι x),
       IsPullback q' (yoneda.map p) (pullback.snd T.ι x) (yoneda.map j) ∧
         _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map p) := by
-  have s := (hc.rep.isPullback b).paste_horiz (Subfunctor.isPullback_preimage g T)
+  have s := (hc.rep.isPullback b).paste_horiz (CategoryTheory.Subfunctor.isPullback_preimage g T)
   rw [hb] at s
   exact ⟨_, _, _, IsPullback.of_right' s (IsPullback.of_hasPullback T.ι x), hc.property_snd b⟩
 
@@ -309,10 +311,10 @@ theorem isClosedSubspace_squareGlue (hW : IsAlgebraicSpace B S hS W)
   have hc₂ : IsClosedImmersion B S hS (T.preimage f).ι := by
     rw [hTdef, preimage_squareGlue hW h hT₂ hcompat]; exact hT₂.2
   have : MorphismProperty.RespectsIso (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) := MorphismProperty.RespectsIso.inverseImage _ _
   have hci : IsClosedImmersion B S hS T.ι := by
-    refine (MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _ T.ι).2 fun a x => ?_
+    refine (CategoryTheory.MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _ T.ι).2 fun a x => ?_
     have hU₀rep := h.isOpenSubspace.2.rep
     set X₀ := hU₀rep.pullback x
     set u₀ := hU₀rep.snd x
@@ -329,7 +331,7 @@ theorem isClosedSubspace_squareGlue (hW : IsAlgebraicSpace B S hS W)
     have hsnd : IsEtale B S hS (pullback.snd f x) :=
       isEtale_of_isPullback B S hS
         (X := ⟨V, hV⟩) (Y := ⟨W, hW⟩) (Z := ⟨yoneda.obj a, isAlgebraicSpace_yoneda B S hS a⟩)
-        (X' := ⟨pullback f x, hP⟩)
+        (X' := ⟨Limits.pullback f x, hP⟩)
         (ObjectProperty.homMk (pullback.fst f x)) (ObjectProperty.homMk (pullback.snd f x))
         (ObjectProperty.homMk f) (ObjectProperty.homMk x)
         (IsPullback.of_map_of_faithful (F := ObjectProperty.ι (fun F :
@@ -363,8 +365,8 @@ theorem isClosedSubspace_squareGlue (hW : IsAlgebraicSpace B S hS W)
               change _root_.AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map u₀)
               infer_instance
           | ⟨true⟩ => hu₁e
-    have hμ : max (max ((BigFppfOver.toScheme B S hS).obj X₀).size
-        ((BigFppfOver.toScheme B S hS).obj A₁).size) Cardinal.aleph0 < B.cutoff :=
+    have hμ : max (max (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj X₀))
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj A₁))) Cardinal.aleph0 < B.cutoff :=
       max_lt (max_lt X₀.left.property A₁.left.property) B.aleph0_lt_cutoff
     obtain ⟨c, j, q, hjq, hjopen, hjcov, hqs, hqe, -, -⟩ :=
       BigFppfOver.exists_surjective_etale_sigma_of_etaleCover B S hS Xf a gf hge hcov hμ
@@ -372,7 +374,7 @@ theorem isClosedSubspace_squareGlue (hW : IsAlgebraicSpace B S hS W)
         (fun | ⟨false⟩ => (le_max_left _ _).trans (le_max_left _ _)
              | ⟨true⟩ => (le_max_right _ _).trans (le_max_left _ _))
     have hpiece : ∀ i, ∃ (W' : BigFppfOver B S hS) (p : W' ⟶ Xf i)
-        (q' : yoneda.obj W' ⟶ pullback T.ι (yoneda.map q ≫ x)),
+        (q' : yoneda.obj W' ⟶ Limits.pullback T.ι (yoneda.map q ≫ x)),
         IsPullback q' (yoneda.map p) (pullback.snd T.ι (yoneda.map q ≫ x)) (yoneda.map (j i)) ∧
           _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map p) := by
       rintro ⟨_ | _⟩
@@ -381,8 +383,8 @@ theorem isClosedSubspace_squareGlue (hW : IsAlgebraicSpace B S hS W)
       · refine exists_isPullback_of_factor T f hc₂ b₁ (j ⟨true⟩) _ ?_
         rw [hb₁, ← Category.assoc, ← Functor.map_comp, hjq ⟨true⟩]
     choose W' p q' hpb hpc using hpiece
-    have hμ' : max ((BigFppfOver.toScheme B S hS).obj (W' ⟨false⟩)).size
-        ((BigFppfOver.toScheme B S hS).obj (W' ⟨true⟩)).size < B.cutoff :=
+    have hμ' : max (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W' ⟨false⟩)))
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W' ⟨true⟩))) < B.cutoff :=
       max_lt (W' ⟨false⟩).left.property (W' ⟨true⟩).left.property
     obtain ⟨Y, e, P, heP, hPc⟩ := exists_representing_over_of_openCover_of_size_le B S hS
       (Q := @_root_.AlgebraicGeometry.IsClosedImmersion) inferInstance
@@ -484,7 +486,7 @@ theorem isFinitePresentation_squareGlue (hW : IsAlgebraicSpace B S hS W)
         ιa (ObjectProperty.homMk m) :=
       IsPullback.of_map_of_faithful (F := ObjectProperty.ι (fun F :
         (BigFppfOver B S hS)ᵒᵖ ⥤ Type u => IsAlgebraicSpace B S hS F))
-        (Subfunctor.isPullback_preimage m T)
+        (CategoryTheory.Subfunctor.isPullback_preimage m T)
     exact prop_pullback_snd_of_isPullback (P := P) hsq hf.1
   cases j
   · exact hcase _ hU₀ U₀.ι _ (preimage_ι_squareGlue hW h hT₂ hcompat) hT₀.1 hT₀f
@@ -495,3 +497,4 @@ end FinitePresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

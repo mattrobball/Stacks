@@ -26,7 +26,8 @@ this file records that open subspace together with the facts the proof of Stacks
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace Deformation.Artin.BaseChange
 
@@ -38,21 +39,21 @@ attribute [local implicit_reducible] CategoryTheory.Functor.TwoYoneda.liftBased
   CategoryTheory.BasedCategory.ofFunctor
 
 variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
 
 /-- The 2-Yoneda functor of an object `x'` over `U'`, on the big fppf site over `U'`. -/
 abbrev twoYoneda (U' : AlgebraicGeometry.BigFppfOver B S hS) (x' : 𝒳.val.obj)
     (hx' : 𝒳.val.p.obj x' = U') :
     AlgebraicGeometry.BigFppfOver B U'.left.obj U'.left.property ⥤ 𝒳.val.obj :=
   Over.iteratedSliceBackward U' ⋙
-    (Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U' ⟨x', hx'⟩).toFunctor
+    (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U' ⟨x', hx'⟩).toFunctor
 
 /-- The 2-Yoneda functor of `x'` followed by the projection of `𝒳` is the functor
 `Over.map U'.hom` forgetting to the big fppf site over `S`. -/
 theorem twoYoneda_comp (U' : AlgebraicGeometry.BigFppfOver B S hS) (x' : 𝒳.val.obj)
     (hx' : 𝒳.val.p.obj x' = U') :
     twoYoneda B S hS 𝒳 U' x' hx' ⋙ 𝒳.val.p = Over.map U'.hom := by
-  have h := Functor.TwoYoneda.liftFunctor_w 𝒳.val.p 𝒳.isFiberedInGroupoids U' ⟨x', hx'⟩
+  have h := CategoryTheory.Functor.TwoYoneda.liftFunctor_w 𝒳.val.p 𝒳.isFiberedInGroupoids U' ⟨x', hx'⟩
   exact congrArg (fun G => Over.iteratedSliceBackward U' ⋙ G) h
 
 /-- `U` read as an object of the big fppf site over `U'` through `g : U ⟶ U'`. -/
@@ -80,7 +81,7 @@ abbrev canonicalSlice {U U' : AlgebraicGeometry.BigFppfOver B S hS} (g : U ⟶ U
 theorem cartArrow_isCartesian (U : AlgebraicGeometry.BigFppfOver B S hS) (x : 𝒳.val.obj)
     (hx : 𝒳.val.p.obj x = U) (a : Over U) :
     𝒳.val.p.IsCartesian a.hom (cartArrow B S hS 𝒳 U x hx a) :=
-  have := (Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩
+  have := (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩
     a).isStronglyCartesian
   inferInstance
 
@@ -93,7 +94,7 @@ private theorem cartArrow_isHomLift (U : AlgebraicGeometry.BigFppfOver B S hS) (
 /-- Two arrows of a category fibred in groupoids over one morphism of the base into one object
 differ by a unique vertical isomorphism. -/
 theorem exists_vertical_iso {C X : Type*} [Category C] [Category X] (p : X ⥤ C)
-    (hp : p.IsFiberedInGroupoids) {R S' : C} (b : R ⟶ S')
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {R S' : C} (b : R ⟶ S')
     {a z z' : X} (hz : p.obj z = R) (hz' : p.obj z' = R)
     (φ : z ⟶ a) (φ' : z' ⟶ a) [p.IsHomLift b φ] [p.IsHomLift b φ'] :
     ∃ e : z ≅ z', p.IsHomLift (𝟙 R) e.hom ∧ e.hom ≫ φ' = φ := by
@@ -118,12 +119,12 @@ theorem exists_canonicalPoint {U U' : AlgebraicGeometry.BigFppfOver B S hS} (g :
           pointArrow B S hS 𝒳 U U' x hx (twoYoneda B S hS 𝒳 U' x' hx') Q ≫ κ =
         cartArrow B S hS 𝒳 U' x' hx'
           ((Over.iteratedSliceBackward U').obj (overObj B S hS g)) := by
-  let L := Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩
+  let L := CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩
   let yV := twoYoneda B S hS 𝒳 U' x' hx'
   have hyVobj : 𝒳.val.p.obj (yV.obj (overObj B S hS g)) = canonicalBase B S hS g :=
     Functor.congr_obj (twoYoneda_comp B S hS 𝒳 U' x' hx') (overObj B S hS g)
   have hLobj : 𝒳.val.p.obj (L.obj (canonicalSlice B S hS g)) = canonicalBase B S hS g :=
-    Functor.congr_obj (Functor.TwoYoneda.liftFunctor_w 𝒳.val.p 𝒳.isFiberedInGroupoids U
+    Functor.congr_obj (CategoryTheory.Functor.TwoYoneda.liftFunctor_w 𝒳.val.p 𝒳.isFiberedInGroupoids U
       ⟨x, hx⟩) (canonicalSlice B S hS g)
   have hb : ((Over.iteratedSliceBackward U').obj (overObj B S hS g)).hom =
       (canonicalSlice B S hS g).hom ≫ g := by
@@ -191,7 +192,7 @@ theorem exists_smooth_openSubspace_isOpen_of_isVersalAt [IsLocallyNoetherian S]
   have hyV : yV ⋙ p = Over.map U'.hom := twoYoneda_comp B S hS 𝒳 U' x' hx'
   -- the representing algebraic space
   let f₀ : (AlgebraicGeometry.Stack.schemeFibredCategory B S hS U).val ⥤ᵇ 𝒳.val :=
-    Functor.TwoYoneda.liftBased p hp U ⟨x, hx⟩
+    CategoryTheory.Functor.TwoYoneda.liftBased p hp U ⟨x, hx⟩
   have hrep := (AlgebraicGeometry.Stack.isAlgebraicSpaceIsomPresheaf_iff_isRepresentableFromSchemes
     B S hS 𝒳).mp ((AlgebraicGeometry.Stack.hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf
       B S hS 𝒳).mp hΔ) U f₀
@@ -203,7 +204,7 @@ theorem exists_smooth_openSubspace_isOpen_of_isVersalAt [IsLocallyNoetherian S]
   have hc₀ : c₀.base = Q.x := Functor.congr_obj e.hom.w Q
   let s₀ : F.obj (op (overObj B S hS g)) :=
     F.map (eqToHom (hc₀.trans hQx).symm).op c₀.fiber.as
-  let c : (presheafOfCategories (F ⋙ typeToCat)).obj := ⟨overObj B S hS g, Discrete.mk s₀⟩
+  let c : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj := ⟨overObj B S hS g, Discrete.mk s₀⟩
   let m : c ⟶ c₀ := ⟨eqToHom (hc₀.trans hQx).symm, Discrete.eqToHom' rfl⟩
   have hsec : sectionArrow B S hS 𝒳 U U' x hx yV F e c ≫ κ =
       cartArrow B S hS 𝒳 U' x' hx' ((Over.iteratedSliceBackward U').obj (overObj B S hS g)) := by
@@ -254,7 +255,7 @@ theorem exists_smooth_openSubspace_isOpen_of_isVersalAt [IsLocallyNoetherian S]
       U'.left.property
       (Over.mkIdTerminal.isTerminalObj yoneda _) terminalIsTerminal _ _ hk
   -- the point of `U` under the field-valued point is `u₀`
-  let c₁ : (presheafOfCategories (F ⋙ typeToCat)).obj := ⟨site₀, Discrete.mk z₀.value⟩
+  let c₁ : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj := ⟨site₀, Discrete.mk z₀.value⟩
   let m₁ : c₁ ⟶ c := ⟨ρ, Discrete.eqToHom' rfl⟩
   let η := baseChangeProjection B S hS 𝒳 U U' x hx yV F e
   have hsec₁ : sectionArrow B S hS 𝒳 U U' x hx yV F e c₁ ≫ κ =
@@ -276,9 +277,9 @@ theorem exists_smooth_openSubspace_isOpen_of_isVersalAt [IsLocallyNoetherian S]
       (cancel_mono (B.inclusion.map g.left)).mp h
     rw [h']
     exact Scheme.fromSpecResidueField_apply _ _
-  have hzu : let : Category (TwoFibreProductOver (Over.map U'.hom) (Over.forget U) p yV
-        (Functor.TwoYoneda.liftBased p hp U ⟨x, hx⟩).toFunctor) :=
-        TwoFibreProductOver.instCategory
+  have hzu : let : Category (CategoryTheory.TwoFibreProductOver (Over.map U'.hom) (Over.forget U) p yV
+        (CategoryTheory.Functor.TwoYoneda.liftBased p hp U ⟨x, hx⟩).toFunctor) :=
+        CategoryTheory.TwoFibreProductOver.instCategory
       let P := e.inv.functor.obj ⟨z₀.siteObject, Discrete.mk z₀.value⟩
       ∃ hP : P.x = z₀.siteObject,
         (B.inclusion.map ((eqToHom (P.hx.trans P.hy.symm) ≫ P.y.hom).left))
@@ -377,9 +378,9 @@ theorem exists_lift_of_section {U U' : AlgebraicGeometry.BigFppfOver B S hS} (g 
     (Functor.congr_obj hyV A''V) (py ≫ a ≫ κ) cartA hpya hcA
   obtain ⟨σB, hσB, hσBf⟩ := @exists_vertical_iso _ _ _ _ p hp _ _ _ _ _ _ hz''
     (Functor.congr_obj hyV B''V) (pz ≫ ζ) cartB hpzζ hcB
-  let cB : (presheafOfCategories (F ⋙ typeToCat)).obj := ⟨B''V, Discrete.mk c''⟩
-  let cA : (presheafOfCategories (F ⋙ typeToCat)).obj := ⟨A''V, Discrete.mk (F.map i''.op c'')⟩
-  let c₀ : (presheafOfCategories (F ⋙ typeToCat)).obj := ⟨overObj B S hS g, Discrete.mk s₀⟩
+  let cB : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj := ⟨B''V, Discrete.mk c''⟩
+  let cA : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj := ⟨A''V, Discrete.mk (F.map i''.op c'')⟩
+  let c₀ : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj := ⟨overObj B S hS g, Discrete.mk s₀⟩
   let mAB : cA ⟶ cB := ⟨i'', Discrete.eqToHom' rfl⟩
   let mA0 : cA ⟶ c₀ := ⟨pA ≫ hAV, Discrete.eqToHom' hc''⟩
   refine ⟨σB.hom ≫ sectionArrow B S hS 𝒳 U U' x hx yV F e cB, ?_⟩
@@ -423,3 +424,4 @@ theorem exists_lift_of_section {U U' : AlgebraicGeometry.BigFppfOver B S hS} (g 
   exact Functor.IsStronglyCartesian.ext p (p.map κ) κ (p.map (py ≫ a)) hκcomp
 
 end Deformation.Artin.BaseChange
+end Stacks

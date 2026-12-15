@@ -36,17 +36,19 @@ is cartesian.
 * [Stacks Project, Tag 0GI8](https://stacks.math.columbia.edu/tag/0GI8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {W Wred : FppfSheaf B S hS} {i : Wred ⟶ W} (hW : IsLocallyNoetherian B S hS W)
   (hred : IsReduction B S hS W Wred i) (A : FormalBase S) (hA : ∀ n, B.Contains (A.truncation n))
   (w : ∀ n, W.obj.obj (op (truncationOver B S hS A hA n)))
@@ -212,10 +214,10 @@ theorem isPullback_formalObjectCompletion (k : ℕ) :
 through some `W_k`, and over `W_k` the base change is that of `Spec(R/Iᵏ⁺¹) ⟶ W_k`, a morphism
 from a scheme to an algebraic space. -/
 theorem isAlgebraicSpaceULift_pullback_formalObjectCompletion_of_isAffine
-    {U : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    {U : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (ξ : uliftYoneda.{u + 1}.obj U ⟶ W.obj) :
     Space.IsAlgebraicSpaceULift.{u + 1} B S hS
-      (pullback ξ (formalObjectCompletion hW hred A hA w hw).hom) := by
+      (Limits.pullback ξ (formalObjectCompletion hW hred A hA w hw).hom) := by
   classical
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   let Jt := BigFppfOver.topology B S hS
@@ -280,7 +282,7 @@ theorem isRepresentableByAlgebraicSpacesULift_formalObjectCompletion :
   let f' := pullback.fst ξS xh
   have hC := isAffineFormalAlgebraicSpace_formalObjectCompletionSource hred A hA w
   have hY := isFormalAlgebraicSpace_uliftYoneda B S hS T
-  have hX : SatisfiesSetTheoreticCondition B S hS (pullback ξS xh) :=
+  have hX : SatisfiesSetTheoreticCondition B S hS (Limits.pullback ξS xh) :=
     satisfiesSetTheoreticCondition_pullback' B S hS ξS xh
       (hasRepresentableRelativeProducts_of_isFormalAlgebraicSpace B S hS hW.1)
       (satisfiesSetTheoreticCondition_uliftYoneda B S hS T)
@@ -288,8 +290,8 @@ theorem isRepresentableByAlgebraicSpacesULift_formalObjectCompletion :
       hC.1 (hasRepresentableRelativeProducts_of_isAffineFormalAlgebraicSpace B S hS hC)
   obtain ⟨K, V, a, -, ha, hsurj⟩ := exists_isAffineEtaleCover_of_isAlgebraicSpaceULift B S hS
     (Jt.uliftYoneda.{u + 1}.obj T) (Space.isAlgebraicSpaceULift_uliftYoneda.{u + 1} B S hS T)
-  have hUk (k : K) : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback (a k) f').obj := by
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hUk (k : K) : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback (a k) f').obj := by
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((BigAffineFppf.inclusion B S hS).obj (V k))) := (V k).property
     have h1 := isAlgebraicSpaceULift_pullback_formalObjectCompletion_of_isAffine hW hred A hA w hw
       ((a k ≫ ξS).hom)
@@ -297,9 +299,9 @@ theorem isRepresentableByAlgebraicSpacesULift_formalObjectCompletion :
       (IsPullback.of_hasPullback ξS xh).flip).flip).map (sheafToPresheaf Jt (Type (u + 1)))
     exact Space.isAlgebraicSpaceULift_of_iso B S hS hsq.isoPullback.symm h1
   have hf' := isRepresentableByAlgebraicSpacesULift_of_etaleCover_comp B S hS f' hX hY
-    (fun k => pullback (a k) f') (fun k => pullback.snd (a k) f')
+    (fun k => Limits.pullback (a k) f') (fun k => pullback.snd (a k) f')
     (fun k => isRepresentableEtale_pullback_snd B S hS (a k) f' (ha k))
-    (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd f' a hsurj)
+    (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd f' a hsurj)
     (fun k => isRepresentableByAlgebraicSpacesULift_of_isAlgebraicSpaceULift_of_isFormal B S hS
       _ (hUk k) hY)
   have h0 := hf' T (𝟙 _)
@@ -311,3 +313,4 @@ theorem isRepresentableByAlgebraicSpacesULift_formalObjectCompletion :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

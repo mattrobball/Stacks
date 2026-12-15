@@ -162,12 +162,12 @@ variable {X' X Y' Y : Scheme.{u}}
 /-- A big étale site containing the four corners of a square of schemes. The four schemes form a
 four-element, hence `Small.{u}`, set, so `AlgebraicGeometry.BigEtaleSite.ofSet` applies. -/
 theorem exists_bigEtaleSite_square (X' X Y' Y : Scheme.{u}) :
-    ∃ B : BigEtaleSite.{u},
+    ∃ B : AlgebraicGeometry.BigEtaleSite.{u},
       B.Contains X' ∧ B.Contains X ∧ B.Contains Y' ∧ B.Contains Y := by
   have := small_single.{u} Y
   have : Small.{u} ({X', X, Y', Y} : Set Scheme.{u}) := inferInstance
-  refine ⟨BigEtaleSite.ofSet ({X', X, Y', Y} : Set Scheme.{u}), ?_, ?_, ?_, ?_⟩ <;>
-    exact BigEtaleSite.contains_ofSet _ (by simp)
+  refine ⟨AlgebraicGeometry.BigEtaleSite.ofSet ({X', X, Y', Y} : Set Scheme.{u}), ?_, ?_, ?_, ?_⟩ <;>
+    exact AlgebraicGeometry.BigEtaleSite.contains_ofSet _ (by simp)
 
 /-- **Stacks 0959 for sheaves of sets on Mathlib's small étale sites.** For a cartesian square
 
@@ -229,12 +229,12 @@ statement does not depend on the choice of big étale site: the comparison on Ma
 mentions no site at all, so a bounded statement proved at one site transfers to every other site
 containing the square. -/
 theorem isIso_smallEtaleBaseChangeNatTrans_of_isIso_smallEtaleSetsBaseChange
-    (B : BigEtaleSite.{u}) {Z Z' W W' : B.Scheme} (a : Z ⟶ W) (b : W' ⟶ W) (b' : Z' ⟶ Z)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) {Z Z' W W' : B.Scheme} (a : Z ⟶ W) (b : W' ⟶ W) (b' : Z' ⟶ Z)
     (a' : Z' ⟶ W') (h : b' ≫ a = a' ≫ b)
     (hsets : IsIso (smallEtaleSetsBaseChange.{u, 0} (B.inclusion.map b')
       (B.inclusion.map a') (B.inclusion.map a) (B.inclusion.map b)
       (by simpa using congrArg B.inclusion.map h))) :
-    IsIso (smallEtaleBaseChangeNatTrans B b' a' a b h) := by
+    IsIso (AlgebraicGeometry.smallEtaleBaseChangeNatTrans B b' a' a b h) := by
   refine isIso_smallEtaleBaseChangeNatTrans_of_isIso_mateEquiv_symm B a b b' a' h (b' ≫ a) rfl
     h.symm (smallEtaleSetsAdjunction.{u, 0} (B.inclusion.map b))
     (smallEtaleSetsAdjunction.{u, 0} (B.inclusion.map b')) ?_
@@ -447,14 +447,14 @@ half of [Stacks, Tag 0EYN] — is stated only for the size-bounded sites of [Sta
 `AlgebraicGeometry.Scheme.smallEtaleSheafEquiv` carries sheaves between the two presentations for
 a bare scheme. -/
 theorem exists_bigEtaleSite_integralSquareLimitData :
-    ∃ B : BigEtaleSite.{u}, B.Contains X ∧ B.Contains X' ∧ B.Contains Y ∧ B.Contains Y' ∧
+    ∃ B : AlgebraicGeometry.BigEtaleSite.{u}, B.Contains X ∧ B.Contains X' ∧ B.Contains Y ∧ B.Contains Y' ∧
       (∀ i, B.Contains (S.diagram.obj i)) ∧ ∀ i, B.Contains (S.diagram'.obj i) := by
   have := small_single.{u} Y'
   have : Small.{u} (({X, X', Y, Y'} : Set Scheme.{u}) ∪ Set.range S.diagram.obj ∪
       Set.range S.diagram'.obj : Set Scheme.{u}) := inferInstance
-  refine ⟨BigEtaleSite.ofSet (({X, X', Y, Y'} : Set Scheme.{u}) ∪ Set.range S.diagram.obj ∪
+  refine ⟨AlgebraicGeometry.BigEtaleSite.ofSet (({X, X', Y, Y'} : Set Scheme.{u}) ∪ Set.range S.diagram.obj ∪
       Set.range S.diagram'.obj), ?_, ?_, ?_, ?_, fun i => ?_, fun i => ?_⟩ <;>
-    exact BigEtaleSite.contains_ofSet _ (by simp)
+    exact AlgebraicGeometry.BigEtaleSite.contains_ofSet _ (by simp)
 
 end Stage
 

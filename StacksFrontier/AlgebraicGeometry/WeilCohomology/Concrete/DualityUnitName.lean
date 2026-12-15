@@ -79,7 +79,7 @@ namespace Stacks.WeilCohomology
 have delta-dimension `m + r` for any structure morphism `p = g ≫ q`, if those of `T` have `m`. -/
 private theorem deltaDimension_irreducibleComponent_of_comp_flat {C : ChowSituation.{u}}
     {P T : Scheme.{u}} (g : P ⟶ T) [LocallyOfFiniteType g] [Flat g] (q : T ⟶ C.S)
-    [LocallyOfFiniteType q] (r : ℕ) (hg : RelativeDimension g r) {m : ℤ}
+    [LocallyOfFiniteType q] (r : ℕ) (hg : AlgebraicGeometry.RelativeDimension g r) {m : ℤ}
     (hT : ∀ V : irreducibleComponents T,
       deltaDimension C q ⟨V, V.property.1, isClosed_of_mem_irreducibleComponents _ V.property⟩ = m)
     {p : P ⟶ C.S} [LocallyOfFiniteType p] (h : p = g ≫ q) (W : irreducibleComponents P) :
@@ -103,14 +103,14 @@ product `pr₁₃^*[A] · pr₂₄^*[V]` of their classes is the class of `A ×_
 `(X × X') × (Y × Y')`. The intersection `pr₁₃⁻¹(A) ∩ pr₂₄⁻¹(V) = A ×_k V` is smooth over `V`, so
 its points of the expected dimension lie over the generic point of `V`, where all local rings
 involved are Cohen–Macaulay. -/
-theorem tensorInt_closedSubscheme_of_isIntegral {d d' e e' : ℕ} (hX : RelativeDimension sX d)
-    (hX' : RelativeDimension sX' d') (hY : RelativeDimension sY e)
-    (hY' : RelativeDimension sY' e') (r r' : ℤ) {A A' : Scheme.{u}}
+theorem tensorInt_closedSubscheme_of_isIntegral {d d' e e' : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hX' : AlgebraicGeometry.RelativeDimension sX' d') (hY : AlgebraicGeometry.RelativeDimension sY e)
+    (hY' : AlgebraicGeometry.RelativeDimension sY' e') (r r' : ℤ) {A A' : Scheme.{u}}
     (a : A ⟶ Limits.pullback sX sY) [IsClosedImmersion a]
-    (a' : A' ⟶ Limits.pullback sX' sY') [IsClosedImmersion a'] [IsIntegral A']
+    (a' : A' ⟶ Limits.pullback sX' sY') [IsClosedImmersion a'] [AlgebraicGeometry.IsIntegral A']
     {qA : A ⟶ (fieldChowSituation k).S} {qA' : A' ⟶ (fieldChowSituation k).S}
     [Smooth qA] [LocallyOfFiniteType qA'] (hqA : a ≫ prodBase sX sY = qA)
-    (hqA' : a' ≫ prodBase sX' sY' = qA') {nA : ℕ} (hA : RelativeDimension qA nA)
+    (hqA' : a' ≫ prodBase sX' sY' = qA') {nA : ℕ} (hA : AlgebraicGeometry.RelativeDimension qA nA)
     (hnA : (nA : ℤ) = e - r)
     (hA' : schemeDeltaDimension (fieldChowSituation k) qA' = (((e' : ℤ) - r' : ℤ) : EInt)) :
     haveI := isClosedImmersion_tensorEmbedding sX sX' sY sY' a a' hqA hqA'
@@ -163,7 +163,7 @@ theorem tensorInt_closedSubscheme_of_isIntegral {d d' e e' : ℕ} (hX : Relative
     rw [← Category.assoc, ← tensorIntersectionIso_hom_tensorEmbedding, Category.assoc,
       tensorEmbedding_tensorBase]
   have hsnd : prodBase qA qA' = pullback.snd qA qA' ≫ qA' := pullback.condition
-  have hrel : RelativeDimension (pullback.snd qA qA') nA := relativeDimension_pullback_snd _ _ _ hA
+  have hrel : AlgebraicGeometry.RelativeDimension (pullback.snd qA qA') nA := relativeDimension_pullback_snd _ _ _ hA
   have hPc : ∀ T : irreducibleComponents (Limits.pullback qA qA' : Scheme.{u}),
       deltaDimension (fieldChowSituation k) (prodBase qA qA')
         ⟨T, T.property.1, isClosed_of_mem_irreducibleComponents _ T.property⟩ =
@@ -384,9 +384,9 @@ read in `Spec k × (X × Y)`. The intersection `pr₁₂⁻¹(Δ) ∩ pr₂₃�
 the local rings of `Δ ≅ X` and of `X ×_k V` are Cohen–Macaulay: the first is smooth, the second is
 smooth over `V` and the points lie over the generic point of `V`. -/
 theorem compositionInt_pointDiagonal_diagonalTensorEmbedding [Smooth sX] [Smooth sY]
-    [IsProper sX] [IsProper sY] [IsClosedImmersion i] {d e : ℕ} (hX : RelativeDimension sX d)
-    (hXX : RelativeDimension (prodBase sX sX) (d + d))
-    (hXY : RelativeDimension (prodBase sX sY) (d + e)) (r : ℤ) [IsIntegral V]
+    [IsProper sX] [IsProper sY] [IsClosedImmersion i] {d e : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hXX : AlgebraicGeometry.RelativeDimension (prodBase sX sX) (d + d))
+    (hXY : AlgebraicGeometry.RelativeDimension (prodBase sX sY) (d + e)) (r : ℤ) [AlgebraicGeometry.IsIntegral V]
     (hV : schemeDeltaDimension (fieldChowSituation k) (i ≫ prodBase sX sY) =
       (((e : ℤ) - r : ℤ) : EInt)) :
     haveI := isClosedImmersion_tensorEmbedding sX sX sX sY
@@ -513,9 +513,9 @@ attribute [local instance] isClosedImmersion_graphMorphism
 groups.** For `c ∈ CH_{e-r}(X × Y)`, composing the class of the diagonal `x ↦ (⋆, (x, x))` in
 `CH_d(Spec k × (X × X))` with `[Δ_X] ⊗ c ∈ CH_{(d+e)-r}((X × X) × (X × Y))` gives `c`, read in
 `Spec k × (X × Y)`. -/
-theorem compositionInt_pointDiagonal_tensorInt {d e : ℕ} (hX : RelativeDimension sX d)
-    (hY : RelativeDimension sY e) (hXX : RelativeDimension (prodBase sX sX) (d + d))
-    (hXY : RelativeDimension (prodBase sX sY) (d + e)) (r : ℤ)
+theorem compositionInt_pointDiagonal_tensorInt {d e : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hY : AlgebraicGeometry.RelativeDimension sY e) (hXX : AlgebraicGeometry.RelativeDimension (prodBase sX sX) (d + d))
+    (hXY : AlgebraicGeometry.RelativeDimension (prodBase sX sY) (d + e)) (r : ℤ)
     (c : chowGroup (fieldChowSituation k) (prodBase sX sY) ((e : ℤ) - r)) :
     compositionInt k (𝟙 (fieldChowSituation k).S) (prodBase sX sX) (prodBase sX sY)
         (canonicalDiagonalClassFamily k) (relativeDimension_identity _) hXX hXY (d : ℤ) (0 + r)
@@ -579,9 +579,9 @@ theorem correspondenceCongr_pointCorrespondenceEquiv {e r m n n' : ℤ} (hn : n 
 `c ∈ Corrʳ(X, Y) = CH_{e-r}(X × Y) ⊗ ℚ`, composing the class of the diagonal
 `x ↦ (⋆, (x, x))` in `Corr^d(Spec k, X × X)` with `[Δ_X] ⊗ c ∈ Corr^{0+r}(X × X, X × Y)` gives the
 class `c`, read in `Spec k × (X × Y)`. -/
-theorem composition_pointDiagonal_tensorBlock {d e : ℕ} (hX : RelativeDimension sX d)
-    (hY : RelativeDimension sY e) (hXX : RelativeDimension (prodBase sX sX) (d + d))
-    (hXY : RelativeDimension (prodBase sX sY) (d + e)) (r : ℤ)
+theorem composition_pointDiagonal_tensorBlock {d e : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hY : AlgebraicGeometry.RelativeDimension sY e) (hXX : AlgebraicGeometry.RelativeDimension (prodBase sX sX) (d + d))
+    (hXY : AlgebraicGeometry.RelativeDimension (prodBase sX sY) (d + e)) (r : ℤ)
     (c : Correspondence (fieldChowSituation k) sX sY e r) :
     composition k (𝟙 (fieldChowSituation k).S) (prodBase sX sX) (prodBase sX sY)
         (canonicalDiagonalClassFamily k) (relativeDimension_identity _) hXX hXY (d : ℤ) (0 + r)
@@ -608,7 +608,7 @@ end Name
 section PointBridge
 
 variable (k : Type u) [Field k] {Z : Scheme.{u}} (sZ : Z ⟶ (fieldChowSituation k).S) [Smooth sZ]
-  {m : ℕ} (hZ : RelativeDimension sZ m)
+  {m : ℕ} (hZ : AlgebraicGeometry.RelativeDimension sZ m)
 
 /-- For `Z` of constant dimension `m`, pushing forward along the isomorphism `Z_m ≅ Z` undoes
 restriction to the part `Z_m`. -/
@@ -686,7 +686,7 @@ dimension `m` and `c ∈ CH_{e-r}(X × Y) ⊗ ℚ`, the correspondence `Spec k �
 0FG0 (3) attaches to the class of `c` in `CH^n(X × Y) ⊗ ℚ = ⊕_p CH_{p-n}((X × Y)_p) ⊗ ℚ` is the
 tautological point correspondence of `c`. -/
 theorem corrEquivCorrespondence_corrFromPointEquiv_rationalCodimensionToCodimChow {e r n : ℤ}
-    {m : ℕ} (hXY : RelativeDimension (prodBase sX sY) m) (h : e - r = m - n)
+    {m : ℕ} (hXY : AlgebraicGeometry.RelativeDimension (prodBase sX sY) m) (h : e - r = m - n)
     (c : Correspondence (fieldChowSituation k) sX sY e r) :
     haveI : CompactSpace (Limits.pullback sX sY : Scheme.{u}) :=
       QuasiCompact.compactSpace_of_compactSpace (prodBase sX sY)
@@ -715,11 +715,11 @@ section SmoothProjective
 open MonoidalCategory CorrespondenceCategory
 
 variable {k : Type u} [Field k] {X Y : (SmoothProjectiveScheme k).FullSubcategory} {d e : ℕ}
-  (hX : RelativeDimension X.obj.hom d) (hY : RelativeDimension Y.obj.hom e)
+  (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e)
 
 /-- `X × Y` has dimension `d + e`. -/
-theorem relativeDimension_tensorObj (hX : RelativeDimension X.obj.hom d)
-    (hY : RelativeDimension Y.obj.hom e) : RelativeDimension (X ⊗ Y).obj.hom (d + e) :=
+theorem relativeDimension_tensorObj (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d)
+    (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e) : AlgebraicGeometry.RelativeDimension (X ⊗ Y).obj.hom (d + e) :=
   relativeDimension_of_eq rfl ((Nat.add_comm e d) ▸
     relativeDimension_prodBase k X.obj.hom Y.obj.hom hX hY)
 

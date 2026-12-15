@@ -26,6 +26,7 @@ being autoequivalences.
 * [Stacks Project, Tag 08IN](https://stacks.math.columbia.edu/tag/08IN)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -33,19 +34,20 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] isGrothendieckAbelian_modules_ringUniverse
   Stacks.SmallDerivedCategory.hasColimitsOfShape_discrete_derivedCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- **The projection formula map is invertible at a shift of the structure sheaf**, for every
 morphism `f`: tensoring with `𝒪_Y[q]` and with `Lf^*𝒪_Y[q] ≅ 𝒪_X[q]` on the right are
@@ -63,9 +65,9 @@ theorem isIso_smallEtaleProjectionFormulaMap_of_iso (f : X ⟶ Y)
     (smallEtaleDerivedTensorProduct B S hS X).isEquivalence_tensor_flip_obj_of_iso q
       (L.mapIso e ≪≫ Stacks.Cohomology.DerivedPullbackOfToposHom.derivedPullbackSingleUnitIso
         (smallEtaleRingedToposHom B S hS f) q)
-  have := isEquivalence_curry_uncurry_flip_obj (smallEtaleDerivedTensor B S hS Y) K
-  have := isEquivalence_curry_uncurry_flip_obj (smallEtaleDerivedTensor B S hS X) (L.obj K)
-  exact isIso_adjunctionTensorMap_of_isEquivalence (smallEtaleDerivedModuleAdjunction B S hS f)
+  have := CategoryTheory.isEquivalence_curry_uncurry_flip_obj (smallEtaleDerivedTensor B S hS Y) K
+  have := CategoryTheory.isEquivalence_curry_uncurry_flip_obj (smallEtaleDerivedTensor B S hS X) (L.obj K)
+  exact CategoryTheory.isIso_adjunctionTensorMap_of_isEquivalence (smallEtaleDerivedModuleAdjunction B S hS f)
     (Functor.uncurry.obj (smallEtaleDerivedTensor B S hS Y))
     (Functor.uncurry.obj (smallEtaleDerivedTensor B S hS X))
     (smallEtaleDerivedPullbackTensorIso f).hom E K
@@ -82,7 +84,7 @@ def smallEtaleProjectionFormulaNatTrans (f : X ⟶ Y)
           (Y := smallEtaleRingedTopos B S hS _) (smallEtaleRingedToposHom B S hS f) where
   app K := smallEtaleProjectionFormulaMap B S hS f E K
   naturality _ _ k := by
-    have h := adjunctionTensorMap_natural (smallEtaleDerivedModuleAdjunction B S hS f)
+    have h := CategoryTheory.adjunctionTensorMap_natural (smallEtaleDerivedModuleAdjunction B S hS f)
       (Functor.uncurry.obj (smallEtaleDerivedTensor B S hS Y))
       (Functor.uncurry.obj (smallEtaleDerivedTensor B S hS X))
       (smallEtaleDerivedPullbackTensorIso f).hom (𝟙 E) k
@@ -182,3 +184,4 @@ theorem isIso_smallEtaleProjectionFormulaMap_of_isAffineSpace (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

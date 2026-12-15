@@ -47,13 +47,15 @@ constructible stratification, hence through effective descent of representabilit
 * [Stacks Project, Tag 03RZ](https://stacks.math.columbia.edu/tag/03RZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
 attribute [local instance 2000] Sheaf.instHasFiniteColimits
@@ -68,9 +70,9 @@ private theorem isConstructibleSetSheaf_sigma_representable (B : BigEtaleSite.{u
       QuasiSeparatedSpace ((SmallEtale.toScheme B X.obj X.property).obj (W i))) :
     IsConstructibleSetSheaf B X
       (∐ fun i =>
-        (Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (W i)) := by
+        (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (W i)) := by
   refine isConstructibleSetSheaf_colimit B X (Discrete.functor fun i =>
-    (Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (W i)) ?_
+    (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (W i)) ?_
   rintro ⟨i⟩
   have hc : CompactSpace (W i).obj.left.obj := (hW i).1
   have hq : QuasiSeparatedSpace (W i).obj.left.obj := (hW i).2
@@ -100,3 +102,4 @@ public theorem isConstructibleSetSheaf_of_hasFiniteQCSRepresentableCoequalizerPr
 end AlgebraicGeometry
 
 end
+end Stacks

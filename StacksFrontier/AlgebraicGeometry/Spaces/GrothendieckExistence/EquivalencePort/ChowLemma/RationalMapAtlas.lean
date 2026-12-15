@@ -35,26 +35,32 @@ open subspace.
   inverse image on the atlas is a closed subscheme avoids the points outside its support.
 -/
 
+namespace Stacks
 namespace AlgebraicGeometry.Scheme.Opens.C1573
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Opens
 end AlgebraicGeometry.Scheme.Opens.C1573
 namespace AlgebraicGeometry.Scheme.C1573
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 end AlgebraicGeometry.Scheme.C1573
 namespace AlgebraicGeometry.Scheme.IdealSheafData.C1573
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 end AlgebraicGeometry.Scheme.IdealSheafData.C1573
 namespace AlgebraicGeometry.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.C1573
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace AlgebraicGeometry _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.C1573 _root_.CategoryTheory.Limits.C1573
+open _root_.Stacks.AlgebraicGeometry.C1573 _root_.Stacks.CategoryTheory.Limits.C1573
 /-- Restricting a section along an equality of opens is the pullback along the comparison
 isomorphism of the two open subschemes. -/
 theorem Scheme.Opens.C1573.topIso_inv_map_eqToHom {Y : Scheme.{u}} {O O' : Y.Opens} (h : O = O')
@@ -147,16 +153,16 @@ theorem C1573.isPullback_pullbackMap_terminal {A A' P : Scheme.{u}} (g : A ⟶ A
 For a closed immersion `i : Z ⟶ ℙᵐ_S` over `S` and any `V ⟶ S`, the morphism
 `V ×_S Z ⟶ ℙᵐ_V` is a closed immersion: it is the base change of `i`. -/
 theorem C1573.isClosedImmersion_lift_comp_snd {V S Z P : Scheme.{u}} (pV : V ⟶ S) (pZ : Z ⟶ S)
-    (i : Z ⟶ pullback (terminal.from S) (terminal.from P)) [IsClosedImmersion i]
+    (i : Z ⟶ Limits.pullback (terminal.from S) (terminal.from P)) [IsClosedImmersion i]
     (hi : i ≫ pullback.fst _ _ = pZ) :
     IsClosedImmersion (pullback.lift (pullback.fst pV pZ)
       (pullback.snd pV pZ ≫ i ≫ pullback.snd _ _) (terminal.hom_ext _ _) :
-        pullback pV pZ ⟶ pullback (terminal.from V) (terminal.from P)) := by
-  set L : pullback pV pZ ⟶ pullback (terminal.from V) (terminal.from P) :=
+        Limits.pullback pV pZ ⟶ Limits.pullback (terminal.from V) (terminal.from P)) := by
+  set L : Limits.pullback pV pZ ⟶ Limits.pullback (terminal.from V) (terminal.from P) :=
     pullback.lift (pullback.fst pV pZ) (pullback.snd pV pZ ≫ i ≫ pullback.snd _ _)
       (terminal.hom_ext _ _) with hL
-  set M : pullback (terminal.from V) (terminal.from P) ⟶
-      pullback (terminal.from S) (terminal.from P) :=
+  set M : Limits.pullback (terminal.from V) (terminal.from P) ⟶
+      Limits.pullback (terminal.from S) (terminal.from P) :=
     pullback.map _ _ _ _ pV (𝟙 P) (𝟙 _) (terminal.hom_ext _ _) (terminal.hom_ext _ _) with hM
   have hbot : IsPullback M (pullback.fst _ _) (pullback.fst _ _) pV :=
     isPullback_pullbackMap_terminal pV
@@ -175,8 +181,8 @@ end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
 
-open _root_.AlgebraicGeometry.C1573 _root_.AlgebraicGeometry.Space.C1573
-  _root_.CategoryTheory.Limits.C1573
+open _root_.Stacks.AlgebraicGeometry.C1573 _root_.Stacks.AlgebraicGeometry.Space.C1573
+  _root_.Stacks.CategoryTheory.Limits.C1573
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **Lifting through an open immersion of the site.** A morphism of the site whose image on
@@ -465,3 +471,4 @@ theorem C1573.disjoint_subspacePointSet_of_preimage_eq (X : AlgebraicSpaces B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -107,8 +107,8 @@ an open covering of `X` is coherent, so is `N`.
 This is `AlgebraicGeometry.Modules.isCoherent_of_restrict` applied to `N.toSheafOfModules`. -/
 theorem isCoherent_toSheafOfModules_of_restrict (N : F.Submodule) {I : Type u}
     (U : I → X.Opens) (hU : iSup U = ⊤)
-    (h : ∀ i, (restrictTo (U i).ι N).toSheafOfModules.IsCoherent) :
-    (N.toSheafOfModules).IsCoherent :=
+    (h : ∀ i, (Root.SheafOfModules.IsCoherent (restrictTo (U i).ι N).toSheafOfModules)) :
+    (Root.SheafOfModules.IsCoherent (N.toSheafOfModules)) :=
   AlgebraicGeometry.Modules.isCoherent_of_restrict
     (N.toSheafOfModules : X.Modules) U hU
     fun i ↦ restrictTo_toSheafOfModules' (U i).ι N ▸ h i

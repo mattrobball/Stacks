@@ -59,7 +59,8 @@ scheme by its two pieces, through Mathlib's `AlgebraicGeometry.Scheme.isPullback
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v w u
 
@@ -94,6 +95,7 @@ theorem isEquivalenceRelation_of_forall {R X : C} (p₁ p₂ : R ⟶ X) [HasPull
       transitivity₂ := by simpa using ht₂ }
 
 namespace IsEquivalenceRelation
+open scoped _root_.CategoryTheory.IsEquivalenceRelation
 
 variable {R X : C} {p₁ p₂ : R ⟶ X} [h : IsEquivalenceRelation p₁ p₂]
 
@@ -123,21 +125,22 @@ end IsEquivalenceRelation
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Lifting through a jointly monic pair is local on the source.** If `a, b : R ⟶ V` are
 jointly monic and every point of `T` has an open neighbourhood over which `(x, y)` lifts through
 `(a, b)`, then `(x, y)` lifts through `(a, b)` on all of `T`: the local lifts agree on overlaps
 by joint monicity and glue. -/
-theorem Scheme.exists_lift_of_forall {T R V : Scheme.{u}} (a b : R ⟶ V) [JointlyMono₂ a b]
+theorem Scheme.exists_lift_of_forall {T R V : AlgebraicGeometry.Scheme.{u}} (a b : R ⟶ V) [JointlyMono₂ a b]
     (x y : T ⟶ V)
     (H : ∀ τ : T, ∃ U : T.Opens, τ ∈ U ∧
-      ∃ r : (U : Scheme.{u}) ⟶ R, r ≫ a = U.ι ≫ x ∧ r ≫ b = U.ι ≫ y) :
+      ∃ r : (U : AlgebraicGeometry.Scheme.{u}) ⟶ R, r ≫ a = U.ι ≫ x ∧ r ≫ b = U.ι ≫ y) :
     ∃ r : T ⟶ R, r ≫ a = x ∧ r ≫ b = y := by
   choose U hxU r hra hrb using H
   let 𝒰 : T.OpenCover := {
     I₀ := T, X i := (U i), f i := (U i).ι,
     mem₀ := by
-      rw [presieve₀_mem_precoverage_iff]
+      rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
       exact ⟨fun x ↦ ⟨x, by simpa using hxU x⟩, inferInstance⟩ }
   have hcompat : ∀ i j, pullback.fst (𝒰.f i) (𝒰.f j) ≫ r i =
       pullback.snd (𝒰.f i) (𝒰.f j) ≫ r j := by
@@ -148,12 +151,12 @@ theorem Scheme.exists_lift_of_forall {T R V : Scheme.{u}} (a b : R ⟶ V) [Joint
     · simp only [Category.assoc, hrb]
       exact pullback.condition_assoc (f := 𝒰.f i) (g := 𝒰.f j) y
   refine ⟨𝒰.glueMorphisms r hcompat, 𝒰.hom_ext _ _ fun τ ↦ ?_, 𝒰.hom_ext _ _ fun τ ↦ ?_⟩ <;>
-    rw [Scheme.Cover.ι_glueMorphisms_assoc]
+    rw [AlgebraicGeometry.Scheme.Cover.ι_glueMorphisms_assoc]
   exacts [hra τ, hrb τ]
 
 section Glued
 
-variable {W V P : Scheme.{u}} (ι : W ⟶ V) [IsOpenImmersion ι] (d : W ⟶ P) [IsOpenImmersion d]
+variable {W V P : AlgebraicGeometry.Scheme.{u}} (ι : W ⟶ V) [AlgebraicGeometry.IsOpenImmersion ι] (d : W ⟶ P) [AlgebraicGeometry.IsOpenImmersion d]
 
 /-- **The projection of the glued relation.** For a morphism `p : P ⟶ W` split by the glueing
 map `d : W ⟶ P`, the morphism from `V` glued to `P` along `W` to `V` which is the identity on `V`
@@ -181,41 +184,41 @@ A point of `V` lies over `W` exactly when it is identified with a point of `P` i
 lemma preimage_opensRange_gluedRelationProj :
     gluedRelationProj ι d p hp ⁻¹ᵁ ι.opensRange = (Scheme.gluePairInr ι d).opensRange := by
   ext z
-  simp only [Scheme.Hom.mem_preimage, SetLike.mem_coe, Scheme.Hom.coe_opensRange, Set.mem_range]
+  simp only [AlgebraicGeometry.Scheme.Hom.mem_preimage, SetLike.mem_coe, AlgebraicGeometry.Scheme.Hom.coe_opensRange, Set.mem_range]
   obtain ⟨v, rfl⟩ | ⟨q, rfl⟩ := Scheme.gluePair_jointly_surjective ι d z
-  · rw [← Scheme.Hom.comp_apply, gluePairInl_gluedRelationProj]
+  · rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, gluePairInl_gluedRelationProj]
     constructor
     · rintro ⟨w, rfl⟩
       exact ⟨d w, ((Scheme.gluePairInl_eq_gluePairInr_iff ι d).mpr ⟨w, rfl, rfl⟩).symm⟩
     · rintro ⟨q, hq⟩
       obtain ⟨w, hw, -⟩ := (Scheme.gluePairInl_eq_gluePairInr_iff ι d).mp hq.symm
       exact ⟨w, by simpa using hw⟩
-  · rw [← Scheme.Hom.comp_apply, gluePairInr_gluedRelationProj, Scheme.Hom.comp_apply]
+  · rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, gluePairInr_gluedRelationProj, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact ⟨fun _ ↦ ⟨q, rfl⟩, fun _ ↦ ⟨p q, rfl⟩⟩
 
 /-- **The projections of the glued relation are étale**, being the identity on `V` and the étale
 morphism `p ≫ ι` on `P`. -/
-lemma etale_gluedRelationProj [Etale p] : Etale (gluedRelationProj ι d p hp) := by
-  have _ : IsZariskiLocalAtSource @Etale :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale) (Q := RingHom.Etale)
-  refine IsZariskiLocalAtSource.of_iSup_eq_top (P := @Etale)
+lemma etale_gluedRelationProj [AlgebraicGeometry.Etale p] : AlgebraicGeometry.Etale (gluedRelationProj ι d p hp) := by
+  have _ : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.Etale :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale) (Q := RingHom.Etale)
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_iSup_eq_top (P := @AlgebraicGeometry.Etale)
     (fun b : Bool ↦ cond b (Scheme.gluePairInl ι d).opensRange
       (Scheme.gluePairInr ι d).opensRange) ?_ fun b ↦ ?_
   · exact iSup_bool_eq.trans (Scheme.gluePair_opensRange_sup ι d)
   · cases b
-    · rw [Bool.cond_false, ← Scheme.Hom.isoOpensRange_inv_comp, Category.assoc,
+    · rw [Bool.cond_false, ← AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp, Category.assoc,
         gluePairInr_gluedRelationProj]
       infer_instance
-    · rw [Bool.cond_true, ← Scheme.Hom.isoOpensRange_inv_comp, Category.assoc,
+    · rw [Bool.cond_true, ← AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp, Category.assoc,
         gluePairInl_gluedRelationProj, Category.comp_id]
       infer_instance
 
 /-- Over the open where a point of the glued relation projects into `W`, it is a point of `P`. -/
-lemma exists_gluePairInr_of_forall_mem {T : Scheme.{u}} (r : T ⟶ Scheme.gluePair ι d)
+lemma exists_gluePairInr_of_forall_mem {T : AlgebraicGeometry.Scheme.{u}} (r : T ⟶ Scheme.gluePair ι d)
     (U : T.Opens) (hU : U ≤ (r ≫ gluedRelationProj ι d p hp) ⁻¹ᵁ ι.opensRange) :
-    ∃ b : (U : Scheme.{u}) ⟶ P, b ≫ Scheme.gluePairInr ι d = U.ι ≫ r := by
-  refine ⟨IsOpenImmersion.lift (Scheme.gluePairInr ι d) (U.ι ≫ r) ?_,
-    IsOpenImmersion.lift_fac _ _ _⟩
+    ∃ b : (U : AlgebraicGeometry.Scheme.{u}) ⟶ P, b ≫ Scheme.gluePairInr ι d = U.ι ≫ r := by
+  refine ⟨AlgebraicGeometry.IsOpenImmersion.lift (Scheme.gluePairInr ι d) (U.ι ≫ r) ?_,
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
   rintro _ ⟨u, rfl⟩
   have hu : r u.val ∈ gluedRelationProj ι d p hp ⁻¹ᵁ ι.opensRange := hU u.property
   rw [preimage_opensRange_gluedRelationProj] at hu
@@ -223,10 +226,10 @@ lemma exists_gluePairInr_of_forall_mem {T : Scheme.{u}} (r : T ⟶ Scheme.gluePa
 
 /-- Near a point of `T` at which a point of the glued relation does not project into `W`, it is a
 point of the diagonal piece `V`. -/
-lemma exists_gluePairInl_of_not_mem {T : Scheme.{u}} (r : T ⟶ Scheme.gluePair ι d) (τ : T)
+lemma exists_gluePairInl_of_not_mem {T : AlgebraicGeometry.Scheme.{u}} (r : T ⟶ Scheme.gluePair ι d) (τ : T)
     (hτ : τ ∉ (r ≫ gluedRelationProj ι d p hp) ⁻¹ᵁ ι.opensRange) :
     ∃ U : T.Opens, τ ∈ U ∧
-      ∃ v : (U : Scheme.{u}) ⟶ V, v ≫ Scheme.gluePairInl ι d = U.ι ≫ r := by
+      ∃ v : (U : AlgebraicGeometry.Scheme.{u}) ⟶ V, v ≫ Scheme.gluePairInl ι d = U.ι ≫ r := by
   refine ⟨r ⁻¹ᵁ (Scheme.gluePairInl ι d).opensRange, ?_, ?_⟩
   · obtain ⟨v, hv⟩ | ⟨q, hq⟩ := Scheme.gluePair_jointly_surjective ι d (r τ)
     · exact ⟨v, hv⟩
@@ -234,12 +237,12 @@ lemma exists_gluePairInl_of_not_mem {T : Scheme.{u}} (r : T ⟶ Scheme.gluePair 
       change r τ ∈ gluedRelationProj ι d p hp ⁻¹ᵁ ι.opensRange
       rw [preimage_opensRange_gluedRelationProj]
       exact ⟨q, hq⟩
-  · exact ⟨IsOpenImmersion.lift (Scheme.gluePairInl ι d) (_ ≫ r) (by
+  · exact ⟨AlgebraicGeometry.IsOpenImmersion.lift (Scheme.gluePairInl ι d) (_ ≫ r) (by
       rintro _ ⟨u, rfl⟩
-      exact u.property), IsOpenImmersion.lift_fac _ _ _⟩
+      exact u.property), AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
 
 /-- A point of the diagonal piece `V` of the glued relation projects to itself. -/
-private lemma comp_gluedRelationProj_of_comp_gluePairInl {T U : Scheme.{u}} {v : U ⟶ V}
+private lemma comp_gluedRelationProj_of_comp_gluePairInl {T U : AlgebraicGeometry.Scheme.{u}} {v : U ⟶ V}
     {f : U ⟶ T} {r : T ⟶ Scheme.gluePair ι d} {p : P ⟶ W} (hp : d ≫ p = 𝟙 W)
     (h : v ≫ Scheme.gluePairInl ι d = f ≫ r) :
     f ≫ r ≫ gluedRelationProj ι d p hp = v := by
@@ -247,7 +250,7 @@ private lemma comp_gluedRelationProj_of_comp_gluePairInl {T U : Scheme.{u}} {v :
 
 /-- If `a` is a point of the second piece `P` of the glued relation `r` and `c ≫ p = a ≫ p'`,
 then `c ≫ p ≫ ι` is the projection of `r` along `p'`. -/
-private lemma comp_comp_eq_comp_gluedRelationProj {T U : Scheme.{u}} {a c : U ⟶ P}
+private lemma comp_comp_eq_comp_gluedRelationProj {T U : AlgebraicGeometry.Scheme.{u}} {a c : U ⟶ P}
     {p p' : P ⟶ W} (hp' : d ≫ p' = 𝟙 W) (hc : c ≫ p = a ≫ p') {f : U ⟶ T}
     {r : T ⟶ Scheme.gluePair ι d} (h : a ≫ Scheme.gluePairInr ι d = f ≫ r) :
     c ≫ p ≫ ι = f ≫ r ≫ gluedRelationProj ι d p' hp' := by
@@ -258,7 +261,7 @@ variable (p₁ p₂ : P ⟶ W) (hd₁ : d ≫ p₁ = 𝟙 W) (hd₂ : d ≫ p₂
 
 /-- The two projections of the glued relation agree after a morphism out of `V` as soon as `p₁`
 and `p₂` do. -/
-lemma gluedRelationProj_comp_eq {Z : Scheme.{u}} (q : V ⟶ Z) (h : p₁ ≫ ι ≫ q = p₂ ≫ ι ≫ q) :
+lemma gluedRelationProj_comp_eq {Z : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ Z) (h : p₁ ≫ ι ≫ q = p₂ ≫ ι ≫ q) :
     gluedRelationProj ι d p₁ hd₁ ≫ q = gluedRelationProj ι d p₂ hd₂ ≫ q := by
   refine Scheme.gluePair_hom_ext _ _ ?_ ?_
   · rw [gluePairInl_gluedRelationProj_assoc, gluePairInl_gluedRelationProj_assoc]
@@ -267,7 +270,7 @@ lemma gluedRelationProj_comp_eq {Z : Scheme.{u}} (q : V ⟶ Z) (h : p₁ ≫ ι 
 /-- **The projections of the glued relation are jointly monic** when `p₁, p₂` are. -/
 lemma jointlyMono₂_gluedRelationProj [JointlyMono₂ p₁ p₂] :
     JointlyMono₂ (gluedRelationProj ι d p₁ hd₁) (gluedRelationProj ι d p₂ hd₂) := by
-  refine ⟨fun {T} f g h₁ h₂ ↦ Scheme.hom_ext_of_forall _ _ fun τ ↦ ?_⟩
+  refine ⟨fun {T} f g h₁ h₂ ↦ AlgebraicGeometry.Scheme.hom_ext_of_forall _ _ fun τ ↦ ?_⟩
   by_cases hτ : τ ∈ (f ≫ gluedRelationProj ι d p₁ hd₁) ⁻¹ᵁ ι.opensRange
   · let U := (f ≫ gluedRelationProj ι d p₁ hd₁) ⁻¹ᵁ ι.opensRange
     obtain ⟨a, ha⟩ := exists_gluePairInr_of_forall_mem ι d p₁ hd₁ f U le_rfl
@@ -286,9 +289,9 @@ lemma jointlyMono₂_gluedRelationProj [JointlyMono₂ p₁ p₂] :
     obtain ⟨U₂, hU₂, b, hb⟩ := exists_gluePairInl_of_not_mem ι d p₁ hd₁ g τ (by rwa [← h₁])
     refine ⟨U₁ ⊓ U₂, ⟨hU₁, hU₂⟩, ?_⟩
     have ea : (U₁ ⊓ U₂).ι ≫ f = (T.homOfLE inf_le_left ≫ a) ≫ Scheme.gluePairInl ι d := by
-      rw [Category.assoc, ha, Scheme.homOfLE_ι_assoc]
+      rw [Category.assoc, ha, AlgebraicGeometry.Scheme.homOfLE_ι_assoc]
     have eb : (U₁ ⊓ U₂).ι ≫ g = (T.homOfLE inf_le_right ≫ b) ≫ Scheme.gluePairInl ι d := by
-      rw [Category.assoc, hb, Scheme.homOfLE_ι_assoc]
+      rw [Category.assoc, hb, AlgebraicGeometry.Scheme.homOfLE_ι_assoc]
     rw [ea, eb]
     congr 1
     have := congrArg ((U₁ ⊓ U₂).ι ≫ ·) h₁
@@ -298,17 +301,17 @@ lemma jointlyMono₂_gluedRelationProj [JointlyMono₂ p₁ p₂] :
 /-- **The glued relation is an internal equivalence relation on `V`.** -/
 theorem isEquivalenceRelation_gluedRelationProj [IsEquivalenceRelation p₁ p₂] :
     IsEquivalenceRelation (gluedRelationProj ι d p₁ hd₁) (gluedRelationProj ι d p₂ hd₂) := by
-  have hJ : JointlyMono₂ p₁ p₂ := IsEquivalenceRelation.jointlyMono₂
+  have hJ : JointlyMono₂ p₁ p₂ := CategoryTheory.IsEquivalenceRelation.jointlyMono₂
   have hJ' := jointlyMono₂_gluedRelationProj ι d p₁ p₂ hd₁ hd₂
   set t := gluedRelationProj ι d p₁ hd₁
   set s := gluedRelationProj ι d p₂ hd₂
-  refine isEquivalenceRelation_of_forall t s hJ' ⟨Scheme.gluePairInl ι d, by simp [t],
+  refine CategoryTheory.isEquivalenceRelation_of_forall t s hJ' ⟨Scheme.gluePairInl ι d, by simp [t],
     by simp [s]⟩ (fun {T} r ↦ ?_) (fun {T} r r' hrr' ↦ ?_)
   · refine Scheme.exists_lift_of_forall t s _ _ fun τ ↦ ?_
     by_cases hτ : τ ∈ (r ≫ s) ⁻¹ᵁ ι.opensRange
     · let U := (r ≫ s) ⁻¹ᵁ ι.opensRange
       obtain ⟨b, hb⟩ := exists_gluePairInr_of_forall_mem ι d p₂ hd₂ r U le_rfl
-      obtain ⟨b', hb'₁, hb'₂⟩ := IsEquivalenceRelation.exists_symm (p₁ := p₁) (p₂ := p₂) b
+      obtain ⟨b', hb'₁, hb'₂⟩ := CategoryTheory.IsEquivalenceRelation.exists_symm (p₁ := p₁) (p₂ := p₂) b
       refine ⟨U, hτ, b' ≫ Scheme.gluePairInr ι d, ?_, ?_⟩
       · rw [Category.assoc, gluePairInr_gluedRelationProj]
         exact comp_comp_eq_comp_gluedRelationProj ι d hd₂ hb'₁ hb
@@ -329,7 +332,7 @@ theorem isEquivalenceRelation_gluedRelationProj [IsEquivalenceRelation p₁ p₂
           comp_comp_eq_comp_gluedRelationProj ι d hd₂ rfl hb,
           comp_comp_eq_comp_gluedRelationProj ι d hd₁ rfl hb', hrr']
       obtain ⟨b'', hb''₁, hb''₂⟩ :=
-        IsEquivalenceRelation.exists_trans (p₁ := p₁) (p₂ := p₂) b b' hbb'
+        CategoryTheory.IsEquivalenceRelation.exists_trans (p₁ := p₁) (p₂ := p₂) b b' hbb'
       refine ⟨U, hτ, b'' ≫ Scheme.gluePairInr ι d, ?_, ?_⟩
       · rw [Category.assoc, gluePairInr_gluedRelationProj]
         exact comp_comp_eq_comp_gluedRelationProj ι d hd₁ hb''₁ hb
@@ -343,13 +346,13 @@ theorem isEquivalenceRelation_gluedRelationProj [IsEquivalenceRelation p₁ p₂
       have ht' := comp_gluedRelationProj_of_comp_gluePairInl ι d hd₁ hv'
       have hs' := comp_gluedRelationProj_of_comp_gluePairInl ι d hd₂ hv'
       have e₂ : (U₁ ⊓ U₂).ι ≫ r' ≫ t = (U₁ ⊓ U₂).ι ≫ r' ≫ s := by
-        rw [← Scheme.homOfLE_ι_assoc T (inf_le_right : U₁ ⊓ U₂ ≤ U₂), ht',
-          ← Scheme.homOfLE_ι_assoc T (inf_le_right : U₁ ⊓ U₂ ≤ U₂), hs']
+        rw [← AlgebraicGeometry.Scheme.homOfLE_ι_assoc T (inf_le_right : U₁ ⊓ U₂ ≤ U₂), ht',
+          ← AlgebraicGeometry.Scheme.homOfLE_ι_assoc T (inf_le_right : U₁ ⊓ U₂ ≤ U₂), hs']
       rw [Category.assoc, e₁, e₂]
 
 /-- **The projection of the glued relation commutes with maps of glueings.** -/
-lemma gluePairMap_gluedRelationProj {W' V' P' : Scheme.{u}} (ι' : W' ⟶ V') [IsOpenImmersion ι']
-    (d' : W' ⟶ P') [IsOpenImmersion d'] (p' : P' ⟶ W') (hp' : d' ≫ p' = 𝟙 W')
+lemma gluePairMap_gluedRelationProj {W' V' P' : AlgebraicGeometry.Scheme.{u}} (ι' : W' ⟶ V') [AlgebraicGeometry.IsOpenImmersion ι']
+    (d' : W' ⟶ P') [AlgebraicGeometry.IsOpenImmersion d'] (p' : P' ⟶ W') (hp' : d' ≫ p' = 𝟙 W')
     (w : W ⟶ W') (x : V ⟶ V') (y : P ⟶ P') (hx : ι ≫ x = w ≫ ι') (hy : d ≫ y = w ≫ d')
     (hpy : p ≫ w = y ≫ p') :
     Scheme.gluePairMap w x y hx hy ≫ gluedRelationProj ι' d' p' hp' =
@@ -364,8 +367,8 @@ end Glued
 
 section Functor
 
-variable {J : Type w} [Category.{v} J] {Dw Dv Dp : J ⥤ Scheme.{u}} (ι : Dw ⟶ Dv) (d : Dw ⟶ Dp)
-  [∀ j, IsOpenImmersion (ι.app j)] [∀ j, IsOpenImmersion (d.app j)]
+variable {J : Type w} [Category.{v} J] {Dw Dv Dp : J ⥤ AlgebraicGeometry.Scheme.{u}} (ι : Dw ⟶ Dv) (d : Dw ⟶ Dp)
+  [∀ j, AlgebraicGeometry.IsOpenImmersion (ι.app j)] [∀ j, AlgebraicGeometry.IsOpenImmersion (d.app j)]
 
 /-- **The projection of the glued relations, as a natural transformation.** For a natural
 transformation `p : Dp ⟶ Dw` split by `d`, the projections `gluedRelationProj` at the stages form
@@ -402,7 +405,7 @@ lemma gluePairFunctorInr_app_gluedRelationProjNatTrans_app (j : J) :
   gluePairInr_gluedRelationProj _ _ _ (by rw [← NatTrans.comp_app, hp, NatTrans.id_app])
 
 include hp in
-omit [∀ j, IsOpenImmersion (d.app j)] in
+omit [∀ j, AlgebraicGeometry.IsOpenImmersion (d.app j)] in
 /-- In a cartesian square on a projection `p` with a section `d`, the square on the section is
 cartesian too. -/
 lemma isPullback_section_of_isPullback ⦃j k : J⦄ (u : j ⟶ k)
@@ -418,13 +421,13 @@ lemma isPullback_section_of_isPullback ⦃j k : J⦄ (u : j ⟶ k)
 corner `X` is covered by open immersions `𝒰.f i` and, for each of them, a cartesian square with
 `fWX` exhibits a piece `Wi i` of `W` whose square over `fYZ` is cartesian, the square is
 cartesian. -/
-lemma _root_.AlgebraicGeometry.Scheme.isPullback_of_openCover_of_isPullback
-    {W X Y Z : Scheme.{u}} (fWX : W ⟶ X) (fWY : W ⟶ Y) (fXZ : X ⟶ Z) (fYZ : Y ⟶ Z)
-    (𝒰 : X.OpenCover) (Wi : 𝒰.I₀ → Scheme.{u}) (a : ∀ i, Wi i ⟶ W) (b : ∀ i, Wi i ⟶ 𝒰.X i)
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.isPullback_of_openCover_of_isPullback
+    {W X Y Z : AlgebraicGeometry.Scheme.{u}} (fWX : W ⟶ X) (fWY : W ⟶ Y) (fXZ : X ⟶ Z) (fYZ : Y ⟶ Z)
+    (𝒰 : X.OpenCover) (Wi : 𝒰.I₀ → AlgebraicGeometry.Scheme.{u}) (a : ∀ i, Wi i ⟶ W) (b : ∀ i, Wi i ⟶ 𝒰.X i)
     (ha : ∀ i, IsPullback (a i) (b i) fWX (𝒰.f i))
     (H : ∀ i, IsPullback (b i) (a i ≫ fWY) (𝒰.f i ≫ fXZ) fYZ) :
     IsPullback fWX fWY fXZ fYZ := by
-  refine Scheme.isPullback_of_openCover fWX fWY fXZ fYZ 𝒰 fun i ↦ ?_
+  refine AlgebraicGeometry.Scheme.isPullback_of_openCover fWX fWY fXZ fYZ 𝒰 fun i ↦ ?_
   refine (H i).of_iso ((ha i).isoPullback) (Iso.refl _) (Iso.refl _) (Iso.refl _) ?_ ?_ ?_ ?_
   · simp only [Iso.refl_hom, Category.comp_id]
     exact ((ha i).isoPullback_hom_snd).symm
@@ -451,7 +454,7 @@ theorem isPullback_gluedRelationProjNatTrans ⦃j k : J⦄ (u : j ⟶ k) :
     fun _ _ u ↦ preimage_opensRange_of_isPullback
       (isPullback_section_of_isPullback d p hp u (hpb u)).flip
   let 𝒰 : ((gluePairFunctor ι d).obj k).OpenCover :=
-    Scheme.Cover.mkOfCovers WalkingPair
+    AlgebraicGeometry.Scheme.Cover.mkOfCovers WalkingPair
       (fun b ↦ (Scheme.gluePairDiagram (ι.app k) (d.app k)).obj (some b))
       (fun b ↦ colimit.ι (Scheme.gluePairDiagram (ι.app k) (d.app k)) (some b))
       (fun x ↦ by
@@ -460,8 +463,8 @@ theorem isPullback_gluedRelationProjNatTrans ⦃j k : J⦄ (u : j ⟶ k) :
         · exact ⟨.right, y, hy⟩)
       (fun b ↦ by
         cases b
-        · exact inferInstanceAs (IsOpenImmersion (Scheme.gluePairInl (ι.app k) (d.app k)))
-        · exact inferInstanceAs (IsOpenImmersion (Scheme.gluePairInr (ι.app k) (d.app k))))
+        · exact inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (Scheme.gluePairInl (ι.app k) (d.app k)))
+        · exact inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (Scheme.gluePairInr (ι.app k) (d.app k))))
   refine Scheme.isPullback_of_openCover_of_isPullback _ _ _ _ 𝒰
     (fun b ↦ (Scheme.gluePairDiagram (ι.app j) (d.app j)).obj (some b))
     (fun b ↦ colimit.ι (Scheme.gluePairDiagram (ι.app j) (d.app j)) (some b))
@@ -484,3 +487,4 @@ theorem isPullback_gluedRelationProjNatTrans ⦃j k : J⦄ (u : j ⟶ k) :
 end Functor
 
 end AlgebraicGeometry
+end Stacks

@@ -45,7 +45,7 @@ last is the one of `AlgebraicGeometry.topologicalKrullDim_closure_singleton_eq_t
 universe u
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace IsLocalRing
-open TopologicalSpace.IrreducibleCloseds (closureSingleton coe_closureSingleton)
+open _root_.Stacks.TopologicalSpace.IrreducibleCloseds (closureSingleton coe_closureSingleton)
 
 namespace Stacks.Algebraization.CurveThroughPoints
 
@@ -208,7 +208,7 @@ theorem exists_specializes_specializes [LocallyOfFiniteType f] (W : IrreducibleC
   have hqr : ρq.comp gq = ρr.comp gr' := AlgHom.ext fun a => by
     simp only [AlgHom.comp_apply, ρq, ρr, gq, gr', toResidueAlgHom_germAlgHom]
   have hdim : 2 ≤ (Cardinal.toENat (Algebra.trdeg k (Y.residueField η)) : WithBot ℕ∞) := by
-    rwa [← topologicalKrullDim_closure_singleton_eq_trdeg k Y f η, hη]
+    rwa [← AlgebraicGeometry.topologicalKrullDim_closure_singleton_eq_trdeg k Y f η, hη]
   have hgen : ∀ z : Y.residueField η, ∃ a b : Γ(Y, U), ρr (gr b) ≠ 0 ∧
       z = ρr (gr a) / ρr (gr b) := by
     intro z
@@ -282,7 +282,7 @@ omit f in
 subsets. -/
 theorem topologicalKrullDim_eq_height {T : Type*} [TopologicalSpace T] (Z : IrreducibleCloseds T) :
     topologicalKrullDim (Z : Set T) = Order.height Z := by
-  refine le_antisymm ?_ (height_le_topologicalKrullDim Z)
+  refine le_antisymm ?_ (AlgebraicGeometry.height_le_topologicalKrullDim Z)
   let g : IrreducibleCloseds (Z : Set T) → Set.Iic Z := fun A =>
     ⟨⟨Subtype.val '' (A : Set (Z : Set T)),
       A.isIrreducible.image _ continuous_subtypeVal.continuousOn,
@@ -316,7 +316,7 @@ theorem exists_dim_one_of_mem [LocallyOfFiniteType f] [QuasiCompact f] (W : Irre
   have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace f
   have hfin : Order.height W ≠ ⊤ := by
     have h1 := Order.height_le_krullDim W
-    have h2 := topologicalKrullDim_ne_top_of_locallyOfFiniteType k f
+    have h2 := AlgebraicGeometry.topologicalKrullDim_ne_top_of_locallyOfFiniteType k f
     intro h
     rw [h] at h1
     exact h2 (top_le_iff.mp h1)

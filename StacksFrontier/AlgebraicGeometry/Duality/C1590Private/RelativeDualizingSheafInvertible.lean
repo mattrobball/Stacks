@@ -53,19 +53,21 @@ finite rank `n` near every point; pulling the trivialisation back to the fibre a
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Duality TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Duality _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 section Shift
 
-variable {X V : Scheme.{u}} (g : X ⟶ V) (M : V.Modules)
+variable {X V : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ V) (M : V.Modules)
 
 /-- A module placed in degree `-1` has no cohomology above degree `-1`. -/
 theorem isLE_singleFunctor_shift_one :
@@ -87,9 +89,9 @@ the pullback of the module. -/
 def homologyDerivedPullbackSingleShiftOneIso :
     (DerivedCategory.homologyFunctor X.Modules (-1)).obj ((Stacks.Duality.derivedPullback g).obj
         (((DerivedCategory.singleFunctor V.Modules 0).obj M)⟦(1 : ℤ)⟧)) ≅
-      (Scheme.Modules.pullback g).obj M :=
+      (AlgebraicGeometry.Scheme.Modules.pullback g).obj M :=
   homologyDerivedPullbackTopDegreeIso g _ (-1) (isLE_singleFunctor_shift_one M) ≪≫
-    (Scheme.Modules.pullback g).mapIso (homologySingleFunctorShiftOneIso M)
+    (AlgebraicGeometry.Scheme.Modules.pullback g).mapIso (homologySingleFunctorShiftOneIso M)
 
 end Shift
 
@@ -106,8 +108,8 @@ theorem isFiniteLocallyFree_of_isFiniteLocallyFreeOfRank {C : Type u} [Category.
 
 section Affine
 
-variable {X S : Scheme.{u}} [IsAffine S] (f : X ⟶ S) [IsProper f] [Flat f]
-  [LocallyOfFinitePresentation f]
+variable {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f]
+  [AlgebraicGeometry.LocallyOfFinitePresentation f]
 
 /-- **Stacks 0E6P: `ω^•_{X/S}` has no cohomology above degree `-1`**, for a family of curves
 with Gorenstein fibres equidimensional of dimension one over an affine base. -/
@@ -123,18 +125,18 @@ for a family of curves with Gorenstein fibres equidimensional of dimension one o
 base, the pullback of `ω_{X/S}` to the fibre `X_s` is the dualizing sheaf `ω_{X_s}` of the proper
 `κ(s)`-scheme `X_s` (Stacks 0BS2). -/
 def relativeDualizingSheafFibreIso (h : HasGorensteinCurveFibres f) (s : S) :
-    (Scheme.Modules.pullback (f.fiberι s)).obj (relativeDualizingSheaf f) ≅
+    (AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj (relativeDualizingSheaf f) ≅
       dualizingSheafOverField (k := S.residueField s) (f.fiberToSpecResidueField s) :=
   relativeDualizingSheafFibreIsoOfIsLE f (isLE_relativeDualizingComplex f h) s
 
 /-- The relative dualizing sheaf is the pullback of a finitely presented module flat over a base,
 along a cartesian square. -/
 theorem exists_relativeDualizingSheaf_iso_pullback (h : HasGorensteinCurveFibres f) :
-    ∃ (T V : Scheme.{u}) (π : S ⟶ T) (fV : V ⟶ T) (gV : X ⟶ V) (M : V.Modules)
-      (_ : LocallyOfFinitePresentation fV),
+    ∃ (T V : AlgebraicGeometry.Scheme.{u}) (π : S ⟶ T) (fV : V ⟶ T) (gV : X ⟶ V) (M : V.Modules)
+      (_ : AlgebraicGeometry.LocallyOfFinitePresentation fV),
       IsPullback gV f fV π ∧ M.IsFinitePresentation ∧
         IsFlatOver fV.toLRSHom.toShHom M ∧
-        Nonempty (relativeDualizingSheaf f ≅ (Scheme.Modules.pullback gV).obj M) := by
+        Nonempty (relativeDualizingSheaf f ≅ (AlgebraicGeometry.Scheme.Modules.pullback gV).obj M) := by
   obtain ⟨T, V, π, fV, gV, M, hfp, sq, hM, hflat, ⟨e⟩⟩ :=
     exists_relativeDualizingComplex_iso_derivedPullback f h
   exact ⟨T, V, π, fV, gV, M, hfp, sq, hM, hflat,
@@ -156,7 +158,7 @@ theorem isFlatOverAt_relativeDualizingSheaf (h : HasGorensteinCurveFibres f) (x 
   exact (isFlatOverAt_iff_of_moduleIso _ e x).mpr (@modulePullback_isFlatOverAt _ _ _ _ _ _ _ _
     sq M (isQuasicoherent_of_isFinitePresentation M) x (hflat _))
 
-omit [IsAffine S] [Flat f] [LocallyOfFinitePresentation f] in
+omit [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] in
 /-- The dualizing sheaf of a fibre is invertible, of rank one. -/
 theorem isFiniteLocallyFreeOfRank_one_dualizingSheafOverField_fibre
     (h : HasGorensteinCurveFibres f) (x : X) :
@@ -215,12 +217,12 @@ theorem isFiniteLocallyFreeOfRank_relativeDualizingSheaf (h : HasGorensteinCurve
   let ωs := dualizingSheafOverField (k := S.residueField s) (f.fiberToSpecResidueField s)
   have hW₂ := Stacks.Chow.isFiniteLocallyFreeOfRank_modulePullback W.ι ωs 1
     (isFiniteLocallyFreeOfRank_one_dualizingSheafOverField_fibre f h x)
-  let eW : (Scheme.Modules.pullback (ι ∣_ U x)).obj ((Scheme.Modules.pullback (U x).ι).obj F) ≅
-      (Scheme.Modules.pullback W.ι).obj ωs :=
-    (Scheme.Modules.pullbackComp (ι ∣_ U x) (U x).ι).app F ≪≫
-      (Scheme.Modules.pullbackCongr (morphismRestrict_ι ι (U x))).app F ≪≫
-      ((Scheme.Modules.pullbackComp W.ι ι).app F).symm ≪≫
-      (Scheme.Modules.pullback W.ι).mapIso (relativeDualizingSheafFibreIso f h s)
+  let eW : (AlgebraicGeometry.Scheme.Modules.pullback (ι ∣_ U x)).obj ((AlgebraicGeometry.Scheme.Modules.pullback (U x).ι).obj F) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback W.ι).obj ωs :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp (ι ∣_ U x) (U x).ι).app F ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr (AlgebraicGeometry.morphismRestrict_ι ι (U x))).app F ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp W.ι ι).app F).symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullback W.ι).mapIso (relativeDualizingSheafFibreIso f h s)
   exact Scheme.Modules.isFiniteLocallyFreeOfRank_unique _
     (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} eW hW₁) hW₂
     ⟨f.asFiber x, hpW⟩
@@ -237,3 +239,4 @@ end Affine
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

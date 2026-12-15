@@ -38,13 +38,15 @@ schemes (Stacks 021U).
 * [Stacks Project, Tag 0ETZ](https://stacks.math.columbia.edu/tag/0ETZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The image in all schemes of a covering of `Sch_κ`, pushed forward along an identification of
 its target, is an h covering as soon as the covering is one. -/
@@ -71,7 +73,7 @@ theorem isSite_hCutoff (κ : Cardinal.{u}) : IsSite (IsHCoveringInCutoff (κ := 
       (fun i ↦ ((𝒱 i).2.pushforward (eqToHom (h i))).map (schemeBelowInclusion κ))
       (fun i ↦ isHCovering_map_pushforward_eqToHom (𝒱 i) (h𝒱 i) (h i))
   · intro 𝒰 h𝒰 V g
-    refine ⟨fun i ↦ pullback (𝒰.2.f i) g, fun i ↦ pullback.fst _ _, fun i ↦ pullback.snd _ _,
+    refine ⟨fun i ↦ Limits.pullback (𝒰.2.f i) g, fun i ↦ pullback.fst _ _, fun i ↦ pullback.snd _ _,
       fun i ↦ IsPullback.of_hasPullback _ _, ?_⟩
     exact (isHCovering_pullback h𝒰 ((schemeBelowInclusion κ).map g)).of_iso
       (fun i ↦ PreservesPullback.iso (schemeBelowInclusion κ) (𝒰.2.f i) g)
@@ -85,10 +87,10 @@ schemes; the chosen covering system is a bounded representative system for the h
 families of `Sch_κ` (**Stacks 000X**), with no initially prescribed coverings. -/
 public noncomputable abbrev ofCutoff (κ : Cardinal.{u}) (hκ : ℵ₀ < κ)
     (hsl : Cardinal.IsStrongPrelimit κ) (hcof : ℵ₀ < κ.ord.cof)
-    (S₀ : Set Scheme.{u}) [Small.{u} S₀] (hS₀ : ∀ X ∈ S₀, X.size < κ) : BigHSite.{u} :=
+    (S₀ : Set AlgebraicGeometry.Scheme.{u}) [Small.{u} S₀] (hS₀ : ∀ X ∈ S₀, (AlgebraicGeometry.Scheme.size X) < κ) : BigHSite.{u} :=
   let Cov₀ : Set.{u + 2} (Covering.{u + 1, u, u + 1} (SchemeBelow κ)) := ∅
   have : Small.{u + 1} Cov₀ := inferInstance
-  have h := _root_.exists_covBounded_isSite (IsHCoveringInCutoff (κ := κ))
+  have h := exists_covBounded_isSite (IsHCoveringInCutoff (κ := κ))
     (isSite_hCutoff κ) Cov₀ (by intro U hU; cases hU)
   { initialSchemes := S₀
     initialSchemes_small := inferInstance
@@ -108,7 +110,7 @@ public noncomputable abbrev ofCutoff (κ : Cardinal.{u}) (hκ : ℵ₀ < κ)
     covering_representative := (Classical.choose_spec (Classical.choose_spec h)).2.2.2 }
 
 /-- **A set-sized collection of schemes is contained in some big h site.** -/
-theorem exists_containing (S₀ : Set Scheme.{u}) [Small.{u} S₀] :
+theorem exists_containing (S₀ : Set AlgebraicGeometry.Scheme.{u}) [Small.{u} S₀] :
     ∃ B : BigHSite.{u}, ∀ X ∈ S₀, B.Contains X := by
   obtain ⟨κ, hκ₀, hκ₁, hκ₂, hκS₀⟩ := AlgebraicGeometry.exists_size_cutoff S₀
   exact ⟨ofCutoff κ hκ₀ hκ₁ hκ₂ S₀ hκS₀, hκS₀⟩
@@ -118,3 +120,4 @@ end BigHSite
 end AlgebraicGeometry
 
 end
+end Stacks

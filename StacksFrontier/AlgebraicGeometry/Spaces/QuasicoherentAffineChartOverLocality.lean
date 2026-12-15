@@ -95,7 +95,7 @@ theorem eq_of_forall_ofArrows (M : SheafOfModules.{v} R) {T : C} {I : Type*} (Ti
 /-- **Injectivity over everything over `c`, from enough objects.** If `J` has enough `P`
 objects and `φ` is injective over every `P` object over `c`, it is injective over every object
 over `c`. -/
-theorem injective_val_app_of_hasEnoughObjects (P : ObjectProperty C) (hP : J.HasEnoughObjects P)
+theorem injective_val_app_of_hasEnoughObjects (P : ObjectProperty C) (hP : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J P))
     {M N : SheafOfModules.{v} R} (φ : M ⟶ N) {c : C}
     (h : ∀ T : C, P T → (T ⟶ c) → Function.Injective (φ.val.app (op T)))
     (T : C) (f : T ⟶ c) : Function.Injective (φ.val.app (op T)) := by
@@ -107,7 +107,7 @@ theorem injective_val_app_of_hasEnoughObjects (P : ObjectProperty C) (hP : J.Has
 /-- **Bijectivity over everything over `c`, from enough objects.** If `J` has enough `P`
 objects and `φ` is bijective over every `P` object over `c`, it is bijective over every object
 over `c`. -/
-theorem bijective_val_app_of_hasEnoughObjects (P : ObjectProperty C) (hP : J.HasEnoughObjects P)
+theorem bijective_val_app_of_hasEnoughObjects (P : ObjectProperty C) (hP : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J P))
     {M N : SheafOfModules.{v} R} (φ : M ⟶ N) {c : C}
     (h : ∀ T : C, P T → (T ⟶ c) → Function.Bijective (φ.val.app (op T)))
     (T : C) (f : T ⟶ c) : Function.Bijective (φ.val.app (op T)) := by
@@ -122,7 +122,7 @@ theorem bijective_val_app_of_hasEnoughObjects (P : ObjectProperty C) (hP : J.Has
 
 /-- **Vanishing over everything over `c`, from enough objects.** -/
 theorem subsingleton_val_obj_of_hasEnoughObjects (P : ObjectProperty C)
-    (hP : J.HasEnoughObjects P) (M : SheafOfModules.{v} R) {c : C}
+    (hP : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J P)) (M : SheafOfModules.{v} R) {c : C}
     (h : ∀ T : C, P T → (T ⟶ c) → Subsingleton (M.val.obj (op T)))
     (T : C) (f : T ⟶ c) : Subsingleton (M.val.obj (op T)) := by
   obtain ⟨I, Ti, fi, hcov, haff⟩ := hP T
@@ -133,61 +133,61 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F}
 
 /-- Over an affine chart `T ⟶ c`, a morphism of quasi-coherent modules bijective over the affine
 chart `c` is bijective. -/
-theorem bijective_val_app_of_bijective_affineChart_of_isAffine
-    {M N : Modules.{u, u} B S hS F hF} (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (φ : M ⟶ N) {c T : SmallEtale B S hS F}
-    (hc : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj c))
-    (hT : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj T))
+theorem _root_.Stacks.AlgebraicGeometry.Space.bijective_val_app_of_bijective_affineChart_of_isAffine
+    {M N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF} (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) (φ : M ⟶ N) {c T : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F}
+    (hc : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj c))
+    (hT : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T))
     (f : T ⟶ c) (hφ : Function.Bijective (φ.val.app (op c))) :
     Function.Bijective (φ.val.app (op T)) := by
-  let := chartAlgebra (hF := hF) f
-  let φc : (M.val.obj (op c) : Type u) ≃ₗ[chartRing B S hS F hF c] (N.val.obj (op c) : Type u) :=
+  let := Stacks.AlgebraicGeometry.Space.chartAlgebra (hF := hF) f
+  let φc : (M.val.obj (op c) : Type u) ≃ₗ[Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF c] (N.val.obj (op c) : Type u) :=
     LinearEquiv.ofBijective (φ.val.app (op c)).hom hφ
-  have hM' := bijective_sectionsBaseChange_of_isQuasicoherentOnSite B S hS F hF M hM hc hT f
-  have hN' := bijective_sectionsBaseChange_of_isQuasicoherentOnSite B S hS F hF N hN hc hT f
-  have hsq : ∀ z, φ.val.app (op T) (sectionsBaseChange M f z) =
-      sectionsBaseChange N f (LinearEquiv.lTensor (chartRing B S hS F hF T) φc z) := by
+  have hM' := Stacks.AlgebraicGeometry.Space.bijective_sectionsBaseChange_of_isQuasicoherentOnSite B S hS F hF M hM hc hT f
+  have hN' := Stacks.AlgebraicGeometry.Space.bijective_sectionsBaseChange_of_isQuasicoherentOnSite B S hS F hF N hN hc hT f
+  have hsq : ∀ z, φ.val.app (op T) (Stacks.AlgebraicGeometry.Space.sectionsBaseChange M f z) =
+      Stacks.AlgebraicGeometry.Space.sectionsBaseChange N f (LinearEquiv.lTensor (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF T) φc z) := by
     intro z
     induction z using TensorProduct.inductionOn with
     | tmul b x =>
-      rw [LinearEquiv.lTensor_tmul, chartBaseChange_tmul, chartBaseChange_tmul,
-        chartRestrictLinear_apply, chartRestrictLinear_apply]
+      rw [LinearEquiv.lTensor_tmul, Stacks.AlgebraicGeometry.Space.chartBaseChange_tmul, Stacks.AlgebraicGeometry.Space.chartBaseChange_tmul,
+        Stacks.AlgebraicGeometry.Space.chartRestrictLinear_apply, Stacks.AlgebraicGeometry.Space.chartRestrictLinear_apply]
       exact ((φ.val.app (op T)).hom.map_smul b _).trans
         (congrArg (b • ·) (PresheafOfModules.naturality_apply φ.val f.op x))
     | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, map_add]
   refine (Function.Bijective.of_comp_iff _ hM').1 ?_
-  rw [show φ.val.app (op T) ∘ sectionsBaseChange M f =
-      sectionsBaseChange N f ∘ LinearEquiv.lTensor (chartRing B S hS F hF T) φc from funext hsq]
+  rw [show φ.val.app (op T) ∘ Stacks.AlgebraicGeometry.Space.sectionsBaseChange M f =
+      Stacks.AlgebraicGeometry.Space.sectionsBaseChange N f ∘ LinearEquiv.lTensor (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF T) φc from funext hsq]
   exact hN'.comp (LinearEquiv.bijective _)
 
 /-- **A morphism of quasi-coherent modules bijective over an affine chart `c` is bijective over
 every chart `T ⟶ c`.** -/
-theorem bijective_val_app_of_bijective_affineChart
-    {M N : Modules.{u, u} B S hS F hF} (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (φ : M ⟶ N) {c : SmallEtale B S hS F}
-    (hc : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj c))
-    (hφ : Function.Bijective (φ.val.app (op c))) (T : SmallEtale B S hS F) (f : T ⟶ c) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.bijective_val_app_of_bijective_affineChart
+    {M N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF} (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) (φ : M ⟶ N) {c : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F}
+    (hc : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj c))
+    (hφ : Function.Bijective (φ.val.app (op c))) (T : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) (f : T ⟶ c) :
     Function.Bijective (φ.val.app (op T)) :=
-  Stacks.SheafOfModules.bijective_val_app_of_hasEnoughObjects (IsAffineChart B S hS F)
-    (hasEnoughObjects_isAffineChart B S hS F) φ
-    (fun _ hV g => bijective_val_app_of_bijective_affineChart_of_isAffine hM hN φ hc hV g hφ) T f
+  Stacks.SheafOfModules.bijective_val_app_of_hasEnoughObjects (Stacks.AlgebraicGeometry.Space.IsAffineChart B S hS F)
+    (Stacks.AlgebraicGeometry.Space.hasEnoughObjects_isAffineChart B S hS F) φ
+    (fun _ hV g => Stacks.AlgebraicGeometry.Space.bijective_val_app_of_bijective_affineChart_of_isAffine hM hN φ hc hV g hφ) T f
 
 /-- **A quasi-coherent module with no sections over an affine chart `c` has no sections over any
 chart `T ⟶ c`.** -/
-theorem subsingleton_val_obj_of_subsingleton_affineChart
-    {M : Modules.{u, u} B S hS F hF} (hM : M.IsQuasicoherentOnSite) {c : SmallEtale B S hS F}
-    (hc : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj c))
-    (h0 : Subsingleton (M.val.obj (op c))) (T : SmallEtale B S hS F) (f : T ⟶ c) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.subsingleton_val_obj_of_subsingleton_affineChart
+    {M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF} (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) {c : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F}
+    (hc : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj c))
+    (h0 : Subsingleton (M.val.obj (op c))) (T : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) (f : T ⟶ c) :
     Subsingleton (M.val.obj (op T)) := by
-  refine Stacks.SheafOfModules.subsingleton_val_obj_of_hasEnoughObjects (IsAffineChart B S hS F)
-    (hasEnoughObjects_isAffineChart B S hS F) M (fun V hV g => ?_) T f
-  let := chartAlgebra (hF := hF) g
-  have hs := (bijective_sectionsBaseChange_of_isQuasicoherentOnSite B S hS F hF M hM hc hV g).2
+  refine Stacks.SheafOfModules.subsingleton_val_obj_of_hasEnoughObjects (Stacks.AlgebraicGeometry.Space.IsAffineChart B S hS F)
+    (Stacks.AlgebraicGeometry.Space.hasEnoughObjects_isAffineChart B S hS F) M (fun V hV g => ?_) T f
+  let := Stacks.AlgebraicGeometry.Space.chartAlgebra (hF := hF) g
+  have hs := (Stacks.AlgebraicGeometry.Space.bijective_sectionsBaseChange_of_isQuasicoherentOnSite B S hS F hF M hM hc hV g).2
   refine ⟨fun x y => ?_⟩
   obtain ⟨x', rfl⟩ := hs x
   obtain ⟨y', rfl⟩ := hs y
@@ -195,15 +195,15 @@ theorem subsingleton_val_obj_of_subsingleton_affineChart
 
 /-- **A quasi-coherent module with finitely presented sections over an affine chart `c` has
 finitely presented sections over every affine chart `T ⟶ c`.** -/
-theorem finitePresentation_val_obj_of_finitePresentation_affineChart
-    {M : Modules.{u, u} B S hS F hF} (hM : M.IsQuasicoherentOnSite) {c T : SmallEtale B S hS F}
-    (hc : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj c))
-    (hT : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj T))
-    (f : T ⟶ c) (h : Module.FinitePresentation (chartRing B S hS F hF c) (M.val.obj (op c))) :
-    Module.FinitePresentation (chartRing B S hS F hF T) (M.val.obj (op T)) := by
-  let := chartAlgebra (hF := hF) f
+theorem _root_.Stacks.AlgebraicGeometry.Space.finitePresentation_val_obj_of_finitePresentation_affineChart
+    {M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF} (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) {c T : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F}
+    (hc : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj c))
+    (hT : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T))
+    (f : T ⟶ c) (h : Module.FinitePresentation (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF c) (M.val.obj (op c))) :
+    Module.FinitePresentation (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF T) (M.val.obj (op T)) := by
+  let := Stacks.AlgebraicGeometry.Space.chartAlgebra (hF := hF) f
   exact Module.FinitePresentation.of_equiv (LinearEquiv.ofBijective _
-    (bijective_sectionsBaseChange_of_isQuasicoherentOnSite B S hS F hF M hM hc hT f))
+    (Stacks.AlgebraicGeometry.Space.bijective_sectionsBaseChange_of_isQuasicoherentOnSite B S hS F hF M hM hc hT f))
 
 end AlgebraicGeometry.Space
 

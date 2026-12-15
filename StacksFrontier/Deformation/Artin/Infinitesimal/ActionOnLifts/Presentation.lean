@@ -99,9 +99,10 @@ and the action of `T_x(I)` follow in
 * [Stacks Project, Tag 07Y9](https://stacks.math.columbia.edu/tag/07Y9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local implicit_reducible] Deformation.Artin.squareZeroRing
   CategoryTheory.Functor.Fiber
@@ -189,9 +190,9 @@ private def equivFromPairCoordinates {Y V Z : Type*}
 section Deformations
 
 variable (A : Type u) [CommRing A]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
 
 /-- The kernel of a square-zero surjection `q : A' → A` whose source lies in the chosen big
@@ -204,8 +205,8 @@ public theorem isSiteModule_kernel {A' : Type u} [CommRing A']
     [Module A (RingHom.ker q)] : IsSiteModule A B (ModuleCat.of A (RingHom.ker q)) := by
   let : Module Aᵐᵒᵖ (RingHom.ker q) := oppositeModule A (ModuleCat.of A (RingHom.ker q))
   let : IsCentralScalar A (RingHom.ker q) := centralScalar A (ModuleCat.of A (RingHom.ker q))
-  change (Spec (.of (TrivSqZeroExt A (RingHom.ker q)))).size < B.cutoff
-  refine Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff
+  change (AlgebraicGeometry.Scheme.size (Spec (.of (TrivSqZeroExt A (RingHom.ker q))))) < B.cutoff
+  refine AlgebraicGeometry.Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff
     B.cutoff_isStrongPrelimit hA' ?_
   have hmk : Cardinal.mk (TrivSqZeroExt A (RingHom.ker q)) =
       Cardinal.mk (A × (RingHom.ker q)) := rfl
@@ -220,25 +221,25 @@ public theorem isSiteModule_kernel {A' : Type u} [CommRing A']
 arbitrary objects of the big fppf category over `S` whose underlying schemes are affine, so
 the statement applies directly to the presentations of a deformation situation. -/
 public theorem exists_squareZeroLiftEquivalenceOnBigFppfOver
-    (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
-    (U V W Z : BigFppfOver B S hS)
-    [hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    [hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
-    [hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z)]
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
+    (U V W Z : AlgebraicGeometry.BigFppfOver B S hS)
+    [hU : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)]
+    [hV : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)]
+    [hW : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W)]
+    [hZ : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z)]
     (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z) (h : f ≫ i = g ≫ j)
-    (hpb : IsPullback ((BigFppfOver.toScheme B S hS).map i).appTop
-      ((BigFppfOver.toScheme B S hS).map j).appTop
-      ((BigFppfOver.toScheme B S hS).map f).appTop
-      ((BigFppfOver.toScheme B S hS).map g).appTop)
-    (hsurj : Function.Surjective (((BigFppfOver.toScheme B S hS).map g).appTop.hom))
-    (hsq : RingHom.ker (((BigFppfOver.toScheme B S hS).map g).appTop.hom) ^ 2 = ⊥) :
+    (hpb : IsPullback ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g).appTop)
+    (hsurj : Function.Surjective (((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g).appTop.hom))
+    (hsq : RingHom.ker (((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g).appTop.hom) ^ 2 = ⊥) :
     letI : p.IsFibered := hp.isFibered
-    let c := Functor.chosenPullbacks p
+    let c := CategoryTheory.Functor.chosenPullbacks p
     ∀ y : p.Fiber U,
-      ∃ E : Functor.IsoFiber (c.pullbackFunctor (f ≫ i)) y ≌
-          (Functor.IsoFiber (c.pullbackFunctor f) y ×
-            Functor.IsoFiber (c.pullbackFunctor g) y),
+      ∃ E : CategoryTheory.Functor.IsoFiber (c.pullbackFunctor (f ≫ i)) y ≌
+          (CategoryTheory.Functor.IsoFiber (c.pullbackFunctor f) y ×
+            CategoryTheory.Functor.IsoFiber (c.pullbackFunctor g) y),
         (∀ t,
           ((E.functor.obj t).1).obj.left = (c.pullbackFunctor i).obj t.obj.left ∧
           ((E.functor.obj t).2).obj.left = (c.pullbackFunctor j).obj t.obj.left) ∧
@@ -262,8 +263,8 @@ private theorem specContainsOfCardinalBound
     (hQ : B.Contains (Spec (.of Q)))
     (hbound : Cardinal.mk R ≤ max Cardinal.aleph0 (Cardinal.mk Q)) :
     B.Contains (Spec (.of R)) := by
-  change (Spec (.of R)).size < B.cutoff
-  exact Scheme.size_Spec_lt_of_mk_le_max (R := Q) B.aleph0_lt_cutoff
+  change (AlgebraicGeometry.Scheme.size (Spec (.of R))) < B.cutoff
+  exact AlgebraicGeometry.Scheme.size_Spec_lt_of_mk_le_max (R := Q) B.aleph0_lt_cutoff
     B.cutoff_isStrongPrelimit hQ hbound
 
 
@@ -297,9 +298,9 @@ private theorem ringPullbackIsPullback
     refine ⟨⟨(x, y), hxy⟩, ?_, ?_⟩ <;> rfl
 
 /-- Isomorphism classes of lifts of `x` along an arrow out of `Spec A`. -/
-public abbrev liftClassesOver {U : BigFppfOver B S hS}
+public abbrev liftClassesOver {U : AlgebraicGeometry.BigFppfOver B S hS}
     (g : algebraOver A B S hS toS hA ⟶ U) : Type _ :=
-  Quotient (isIsomorphicSetoid
+  _root_.Quotient (isIsomorphicSetoid
     ((Under.post p).Fiber (Under.mk (eqToHom hx ≫ g))))
 
 /-- The difference of two lifts is the square-zero lift obtained by first
@@ -315,7 +316,7 @@ public def IsGeometricDifference
     (q : A' →+* A) (hq : Function.Surjective q)
     (hsq : (RingHom.ker q) ^ 2 = ⊥)
     (g : algebraOver A B S hS toS hA ⟶
-      (Over.mk toS' : BigFppfOver B S hS))
+      (Over.mk toS' : AlgebraicGeometry.BigFppfOver B S hS))
     (hI : letI : Module A (RingHom.ker q) := Stacks.Smooth.kerModule hq hsq
       IsSiteModule A B
         (ModuleCat.of A (RingHom.ker q)))
@@ -334,9 +335,9 @@ public def IsGeometricDifference
     (hQ : B.Contains (Spec (.of Q)))
     (toSP : B.obj hP ⟶ B.obj hS)
     (toSQ : B.obj hQ ⟶ B.obj hS)
-    (r₁ r₂ : (Over.mk toS' : BigFppfOver B S hS) ⟶ Over.mk toSP)
+    (r₁ r₂ : (Over.mk toS' : AlgebraicGeometry.BigFppfOver B S hS) ⟶ Over.mk toSP)
     (s : squareZeroOver A B S hS toS M ⟶ Over.mk toSQ)
-    (e : (Over.mk toSQ : BigFppfOver B S hS) ≅ Over.mk toSP)
+    (e : (Over.mk toSQ : AlgebraicGeometry.BigFppfOver B S hS) ≅ Over.mk toSP)
     (er : (q.pullback q) ≃+* Q),
       B.inclusion.map r₁.left = Spec.map (CommRingCat.ofHom (q.pullbackFst q)) ∧
       B.inclusion.map r₂.left = Spec.map (CommRingCat.ofHom (q.pullbackSnd q)) ∧
@@ -375,7 +376,7 @@ public structure ActionOnLiftsData
     (hq : Function.Surjective q)
     (hsq : (RingHom.ker q) ^ 2 = ⊥)
     (g : algebraOver A B S hS toS hA ⟶
-      (Over.mk toS' : BigFppfOver B S hS)) where
+      (Over.mk toS' : AlgebraicGeometry.BigFppfOver B S hS)) where
   /-- The kernel of the deformation situation is a module of the site, so the tangent
   module at it is defined. -/
   kernelIsSiteModule :
@@ -431,7 +432,7 @@ namespace AffineDeformation
 variable {A B S hS toS hA}
 
 private abbrev siteOver (D : AffineDeformation A B S hS toS hA) :=
-  (Over.mk D.structureMap : BigFppfOver B S hS)
+  (Over.mk D.structureMap : AlgebraicGeometry.BigFppfOver B S hS)
 
 private abbrev under (D : AffineDeformation A B S hS toS hA) := Under.mk D.arrow
 
@@ -466,27 +467,27 @@ private def underMap {D E : AffineDeformation A B S hS toS hA} (f : Hom D E) :
     rw [Category.assoc]
     exact congrArg (fun k => eqToHom hx ≫ k) (Under.w f))
 
-variable (hp : p.IsFiberedInGroupoids)
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 private def map {D E : AffineDeformation A B S hS toS hA} (f : Hom D E) :
     classes p x hx D → classes p x hx E :=
   letI := underPost_isFibered p hp x
-  (Under.post p).isoClassPresheaf.map (underMap p x hx f).op
+  (CategoryTheory.Functor.isoClassPresheaf (Under.post p)).map (underMap p x hx f).op
 
 private lemma map_comp {D E F : AffineDeformation A B S hS toS hA}
     (f : Hom D E) (g : Hom E F) (z : classes p x hx D) :
     map p x hx hp (g ≫ f) z = map p x hx hp g (map p x hx hp f z) := by
   let := underPost_isFibered p hp x
-  change (Under.post p).isoClassPresheaf.map ((underMap p x hx g) ≫
+  change (CategoryTheory.Functor.isoClassPresheaf (Under.post p)).map ((underMap p x hx g) ≫
     (underMap p x hx f)).op z = _
   exact ConcreteCategory.congr_hom
-    ((Under.post p).isoClassPresheaf.map_comp (underMap p x hx f).op
+    ((CategoryTheory.Functor.isoClassPresheaf (Under.post p)).map_comp (underMap p x hx f).op
       (underMap p x hx g).op) z
 
 private lemma map_id (D : AffineDeformation A B S hS toS hA)
     (z : classes p x hx D) : map p x hx hp (𝟙 D.under) z = z := by
   let := underPost_isFibered p hp x
-  change (Under.post p).isoClassPresheaf.map (𝟙 _) z = z
+  change (CategoryTheory.Functor.isoClassPresheaf (Under.post p)).map (𝟙 _) z = z
   simp
 
 private def mapEquiv {D E : AffineDeformation A B S hS toS hA}
@@ -515,7 +516,7 @@ private lemma map_eq_of_lift {D E : AffineDeformation A B S hS toS hA}
   let := hψ
   have hc := (underPost_isFiberedInGroupoids p hp x).isStronglyCartesian_homLift
     (underMap p x hx f) ψ
-  exact (Functor.isoClassMk_eq_pullbackFiber_of_isCartesian _ d e ψ hψ
+  exact (CategoryTheory.Functor.isoClassMk_eq_pullbackFiber_of_isCartesian _ d e ψ hψ
     hc.isCartesian_of_isStronglyCartesian).symm
 
 private lemma representative_map {D E : AffineDeformation A B S hS toS hA}
@@ -526,7 +527,7 @@ private lemma representative_map {D E : AffineDeformation A B S hS toS hA}
       p.IsStronglyCartesian f.right φ ∧ e.val.hom ≫ φ = d.val.hom ∧
       map p x hx hp f (Quotient.mk _ d) = Quotient.mk _ e := by
   let := underPost_isFibered p hp x
-  let c := Functor.chosenPullbacks (Under.post p : Under x ⥤ Under (p.obj x))
+  let c := CategoryTheory.Functor.chosenPullbacks (Under.post p : Under x ⥤ Under (p.obj x))
   let e := c.obj (underMap p x hx f) d
   let φ := c.map (underMap p x hx f) d
   have hφ : p.IsHomLift f.right φ.right :=
@@ -542,33 +543,33 @@ namespace AffineDeformation
 
 variable {A B S hS toS hA}
 
-private lemma pair_bijective (hp : p.IsFiberedInGroupoids)
+private lemma pair_bijective (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp)
     (D E P : AffineDeformation A B S hS toS hA)
     (i : Hom P D) (j : Hom P E)
     (hpb : IsPullback
-      ((BigFppfOver.toScheme B S hS).map i.right).appTop
-      ((BigFppfOver.toScheme B S hS).map j.right).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i.right).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j.right).appTop
       (Spec.map (CommRingCat.ofHom D.aug)).appTop
       (Spec.map (CommRingCat.ofHom E.aug)).appTop)
     (hsurj : Function.Surjective E.aug) (hsq : (RingHom.ker E.aug) ^ 2 = ⊥) :
     Function.Bijective (fun z : classes p x hx P =>
       (map p x hx hp i z, map p x hx hp j z)) := by
   let : p.IsFibered := hp.isFibered
-  let c := Functor.chosenPullbacks p
-  let U : BigFppfOver B S hS :=
+  let c := CategoryTheory.Functor.chosenPullbacks p
+  let U : AlgebraicGeometry.BigFppfOver B S hS :=
     algebraOver A B S hS toS hA
-  let V : BigFppfOver B S hS := D.siteOver
-  let W : BigFppfOver B S hS := E.siteOver
-  let Z : BigFppfOver B S hS := P.siteOver
+  let V : AlgebraicGeometry.BigFppfOver B S hS := D.siteOver
+  let W : AlgebraicGeometry.BigFppfOver B S hS := E.siteOver
+  let Z : AlgebraicGeometry.BigFppfOver B S hS := P.siteOver
   let f : U ⟶ V := D.arrow
   let g : U ⟶ W := E.arrow
   let ii : V ⟶ Z := i.right
   let jj : W ⟶ Z := j.right
   have h : f ≫ ii = g ≫ jj := (Under.w i).trans (Under.w j).symm
-  have hf : (BigFppfOver.toScheme B S hS).map f =
+  have hf : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f =
       Spec.map (CommRingCat.ofHom D.aug) := D.arrow_eq
-  have hg : (BigFppfOver.toScheme B S hS).map g =
+  have hg : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g =
       Spec.map (CommRingCat.ofHom E.aug) := E.arrow_eq
   obtain ⟨e, he₁, _, he₃⟩ :=
     exists_squareZeroLiftEquivalenceOnBigFppfOver
@@ -589,7 +590,7 @@ private lemma pair_bijective (hp : p.IsFiberedInGroupoids)
       (e.functor.obj t).2 = isoFiberRestrict p c E.arrow ⟨x, hx⟩
         j.right (D.arrow ≫ i.right) ((Under.w j).trans (Under.w i).symm) t := by
     intro t
-    refine ⟨Functor.IsoFiber.ext (he₁ t).1 ?_, Functor.IsoFiber.ext (he₁ t).2 (he₃ t).2⟩
+    refine ⟨CategoryTheory.Functor.IsoFiber.ext (he₁ t).1 ?_, CategoryTheory.Functor.IsoFiber.ext (he₁ t).2 (he₃ t).2⟩
     refine (he₃ t).1.trans (heq_of_eq ?_)
     change ((c.pullbackFunctorCompIso D.arrow i.right).symm.app t.obj.left).hom ≫
         t.obj.hom =
@@ -697,12 +698,12 @@ private lemma RingMap.toHom_comp {R : AffineDeformation A B S hS toS hA}
 private abbrev classes {R : AffineDeformation A B S hS toS hA} (D : BasedRing A B S hS toS hA R) :=
   AffineDeformation.classes p x hx D.toAffine
 
-private abbrev map {R : AffineDeformation A B S hS toS hA} (hp : p.IsFiberedInGroupoids)
+private abbrev map {R : AffineDeformation A B S hS toS hA} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {D E : BasedRing A B S hS toS hA R} (f : RingMap D E) :
     classes p x hx D → classes p x hx E :=
   AffineDeformation.map p x hx hp f.toHom
 
-private lemma map_comp {R : AffineDeformation A B S hS toS hA} (hp : p.IsFiberedInGroupoids)
+private lemma map_comp {R : AffineDeformation A B S hS toS hA} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {D E F : BasedRing A B S hS toS hA R}
     (g : RingMap E F) (f : RingMap D E) (z : classes p x hx D) :
     map p x hx hp (g.comp f) z = map p x hx hp g (map p x hx hp f z) := by
@@ -750,7 +751,7 @@ private def lift {R : AffineDeformation A B S hS toS hA} {D E F : BasedRing A B 
   base_fac := RingHom.ext fun r => Subtype.ext <|
     Prod.ext (RingHom.congr_fun f.base_fac r) (RingHom.congr_fun g.base_fac r)
 
-private lemma pair_bijective {R : AffineDeformation A B S hS toS hA} (hp : p.IsFiberedInGroupoids)
+private lemma pair_bijective {R : AffineDeformation A B S hS toS hA} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp)
     (D E : BasedRing A B S hS toS hA R)
     (hsurj : Function.Surjective E.aug) (hsq : (RingHom.ker E.aug) ^ 2 = ⊥) :
@@ -771,3 +772,4 @@ end Deformations
 end Deformation.Artin
 
 end
+end Stacks

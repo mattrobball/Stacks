@@ -54,9 +54,10 @@ neither is a hypothesis of the statements below.
 * [Stacks Project, Tag 07UB](https://stacks.math.columbia.edu/tag/07UB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -82,15 +83,15 @@ transported to a surjective Noetherian affine chart, extended there by the first
 exponent of the ideal, and glued. -/
 @[stacks 07UM "first display"]
 theorem canonicalMapToHomRestrict_bijective (hZ : B.Contains (⊤_ Scheme.{u}))
-    (hN : IsNoetherian B S hS hZ X.obj) (hI : I.toSheafOfModules.IsQuasicoherentOnSite)
+    (hN : IsNoetherian B S hS hZ X.obj) (hI : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
     (G F : Modules.{u, u} B S hS X.obj X.property) (hG : IsCoherent B S hS X.obj X.property G)
-    [F.IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] :
     Function.Bijective (canonicalMapToHomRestrict B S hS X I G F) :=
   ⟨canonicalMapToHomRestrict_injective B S hS X I hZ hN hI G F hG,
     canonicalMapToHomRestrict_surjective B S hS X I
       (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X.obj X.property
           I.toSheafOfModules hI)
-      G F hZ hN hI ‹F.IsQuasicoherentOnSite› hG⟩
+      G F hZ hN hI ‹(SheafOfModules.IsQuasicoherentOnSite F)› hG⟩
 
 /-- **[Stacks, Tag 07UM], the "in particular" display.**  For a Noetherian algebraic space `X`
 over `S`, a quasi-coherent sheaf of ideals `ℐ` with open complement `U = X ∖ V(ℐ)` and a
@@ -108,8 +109,8 @@ morphisms `𝒪_U ⟶ ℱ|_U` with the sections of `ℱ|_U`.  Noetherian implies
 Noetherian property that the coherence of the structure sheaf asks for, which is `hN.2.2`. -/
 @[stacks 07UM "the in particular display"]
 theorem canonicalMapToSections_bijective (hZ : B.Contains (⊤_ Scheme.{u}))
-    (hN : IsNoetherian B S hS hZ X.obj) (hI : I.toSheafOfModules.IsQuasicoherentOnSite)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] :
+    (hN : IsNoetherian B S hS hZ X.obj) (hI : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] :
     Function.Bijective (canonicalMapToSections B S hS X I F) := by
   have : Fact (HasEtaleLocalProperty B S hS X.obj
     (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hN.2.2⟩
@@ -123,3 +124,4 @@ theorem canonicalMapToSections_bijective (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

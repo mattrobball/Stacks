@@ -30,18 +30,20 @@ limit of the system.
 * [Stacks Project, Tag 07SU](https://stacks.math.columbia.edu/tag/07SU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.hasPullbacks_bigFppfOver
   AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A system of glued étale quotients `X_k = V_k / R_k` together with limits `V`, `W` and `U` of
 its atlases, its opens `Y_k` and its algebraic spaces `U_k`, with `W = Y_k ×_{V_k} V` and
@@ -273,11 +275,11 @@ theorem tgtLim_π (k : K) :
     rw [Functor.map_comp, Functor.map_comp]
     exact (L.rπ₀_tgt₀ Tc hT hiso k).symm)
 
-variable (hf_surj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+variable (hf_surj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
   (BigFppfOver.toScheme B S hS)).presheaf L.D.f)
 
 /-- The morphism `f : V ⟶ X` is étale, as a morphism of presheaves. -/
-theorem etale_f : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+theorem etale_f : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf L.D.f :=
   (isEtale_iff_presheaf_of_yoneda B S hS L.D.f).mp L.D.isEtale_f
 
@@ -319,19 +321,19 @@ theorem isPullback_cone [IsCofiltered K] (hthin : ∀ k l : K, Subsingleton (k �
 
 section Approximation
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I]
+variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I]
   [IsDirected I (· ≤ ·)] [OrderBot I]
-  (L : GluedSystemLimit (B := B) (S := ⊤_ Scheme.{u}) (hS := hZ) Iᵒᵖ)
+  (L : GluedSystemLimit (B := B) (S := ⊤_ AlgebraicGeometry.Scheme.{u}) (hS := hZ) Iᵒᵖ)
   (Tc : Subfunctor L.D.X)
   (hT : ∀ x, x ∉ Set.range (pointsMap B _ hZ L.D.Uo.toFunctor L.D.Uo.ι) →
     x ∈ Set.range (pointsMap B _ hZ Tc.toFunctor Tc.ι))
   (hiso : IsIso (pullback.fst Tc.ι L.D.f))
-  (hf_surj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  (hf_surj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B _ hZ)).presheaf L.D.f)
   (hVaff : ∀ {k l : Iᵒᵖ} (e : k ⟶ l), _root_.AlgebraicGeometry.IsAffineHom
     ((BigFppfOver.toScheme B _ hZ).map (L.G.V.map e)))
   (hVlft : ∀ k,
-    LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B _ hZ).obj (L.G.V.obj k))))
+    AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B _ hZ).obj (L.G.V.obj k))))
 
 omit [IsDirected I (· ≤ ·)] [OrderBot I] in
 /-- The opposite of a preorder is thin. -/
@@ -348,34 +350,34 @@ include hVlft in
 /-- The atlases `V_k` are locally Noetherian when they are locally of finite type over
 `Spec ℤ`. -/
 theorem isLocallyNoetherian_V (k : Iᵒᵖ) :
-    IsLocallyNoetherian ((BigFppfOver.toScheme B _ hZ).obj (L.G.V.obj k)) := by
+    AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B _ hZ).obj (L.G.V.obj k)) := by
   have := hVlft k
-  have : IsLocallyNoetherian (⊤_ Scheme.{u}) := by
-    have e : (⊤_ Scheme.{u}) ≅ Spec (CommRingCat.of (ULift.{u} ℤ)) :=
-      (specULiftZIsTerminal.{u}.uniqueUpToIso terminalIsTerminal).symm
+  have : AlgebraicGeometry.IsLocallyNoetherian (⊤_ AlgebraicGeometry.Scheme.{u}) := by
+    have e : (⊤_ AlgebraicGeometry.Scheme.{u}) ≅ AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)) :=
+      (AlgebraicGeometry.specULiftZIsTerminal.{u}.uniqueUpToIso terminalIsTerminal).symm
     have : IsNoetherianRing (ULift.{u} ℤ) :=
       isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
-    exact LocallyOfFiniteType.isLocallyNoetherian e.hom
-  exact LocallyOfFiniteType.isLocallyNoetherian (terminal.from _)
+    exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian e.hom
+  exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (terminal.from _)
 
 omit [IsDirected I (· ≤ ·)] [OrderBot I] in
 include hVlft in
 /-- The glued relations `R_k` are locally Noetherian when the atlases `V_k` are locally of finite
 type over `Spec ℤ`. -/
 theorem isLocallyNoetherian_R (k : Iᵒᵖ) :
-    IsLocallyNoetherian ((BigFppfOver.toScheme B _ hZ).obj (L.G.R.obj k)) := by
+    AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B _ hZ).obj (L.G.R.obj k)) := by
   have := L.isLocallyNoetherian_V hVlft k
-  have : LocallyOfFiniteType (L.G.datum k).src₀ := (L.G.datum k).locallyOfFiniteType_src₀
-  exact LocallyOfFiniteType.isLocallyNoetherian (L.G.datum k).src₀
+  have : AlgebraicGeometry.LocallyOfFiniteType (L.G.datum k).src₀ := (L.G.datum k).locallyOfFiniteType_src₀
+  exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (L.G.datum k).src₀
 
 /-- **The presented Noetherian approximation of `X` by the glued étale quotients.** -/
 noncomputable def presentedNoetherianApproximation :
     PresentedNoetherianApproximation B hZ L.D.X := by
   have hc := L.isLimit Tc hT hiso hf_surj thin_op (Opposite.op ⊥) nonempty_hom_op_bot
   let A := L.G.atlasFamily
-  have hV : ∀ k, IsLocallyNoetherian ((BigFppfOver.toScheme B _ hZ).obj (L.G.V.obj k)) :=
+  have hV : ∀ k, AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B _ hZ).obj (L.G.V.obj k)) :=
     L.isLocallyNoetherian_V hVlft
-  have hR : ∀ k, IsLocallyNoetherian ((BigFppfOver.toScheme B _ hZ).obj (L.G.R.obj k)) :=
+  have hR : ∀ k, AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B _ hZ).obj (L.G.R.obj k)) :=
     L.isLocallyNoetherian_R hVlft
   exact
     { I := I
@@ -432,3 +434,4 @@ end GluedSystemLimit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

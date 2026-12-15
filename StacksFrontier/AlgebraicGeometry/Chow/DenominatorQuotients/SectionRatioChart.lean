@@ -129,7 +129,7 @@ theorem DenominatorStalk.exists_affineOpen_sectionRatio_length_eq {X : Scheme.{u
     (L F : X.Modules) (s : AlgebraicGeometry.MeromorphicSection.{u, u} X.sheaf L)
     [IsLocallyNoetherian X]
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
-    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) [F.IsCoherent]
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) [(Root.SheafOfModules.IsCoherent F)]
     (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
     (hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ)
     (x : X) :
@@ -168,14 +168,14 @@ The hypotheses are exactly those of Tag 02SW together with the point data of par
 theorem exists_affineOpen_sectionRatio_sheafMultiplicity_sub_eq_finsum_componentOrd
     (C : ChowSituation.{u}) {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f]
     (L F : X.Modules) (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
-    [F.IsCoherent] {k : ℤ}
+    [(Root.SheafOfModules.IsCoherent F)] {k : ℤ}
     (hdim : schemeDeltaDimension C f ≤ ((k + 1 : ℤ) : EInt))
-    (_hX : HasNoEmbeddedPoints X)
-    (hF : HasNoEmbeddedAssociatedPoints F)
+    (_hX : AlgebraicGeometry.HasNoEmbeddedPoints X)
+    (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
     (hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
-    (hs : IsRegularMeromorphicSection X.sheaf L s)
-    {ξ : X} (hξ : ξ ∈ denominatorBadLocus X L s)
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s)
+    {ξ : X} (hξ : ξ ∈ AlgebraicGeometry.denominatorBadLocus X L s)
     (hδ : relativeDimension C.dimensionFunction f ξ = k) :
     ∃ (V : X.Opens) (hξV : ξ ∈ V), IsAffineOpen V ∧ ∃ (a b : Γ(X, V)) (e : Γ(L, V)),
       Stacks.Divisors.IsStalkBasis L ξ (L.presheaf.germ V ξ hξV e) ∧
@@ -198,8 +198,8 @@ theorem exists_affineOpen_sectionRatio_sheafMultiplicity_sub_eq_finsum_component
     DenominatorStalk.exists_affineOpen_sectionRatio_length_eq L F s hL hs hF hSupp ξ
   obtain ⟨hfin, ha', hb', hdim1, hemb, hsupp, -⟩ :=
     StalkLocalSituation.lengthFormula_hypotheses C f F hdim hF hSupp
-      (denominatorBadLocus_isClosed X L s hL)
-      (denominatorBadLocus_isNowhereDense X L s hL hs) hVaff hξV hξ hδ ha hb
+      (AlgebraicGeometry.denominatorBadLocus_isClosed X L s hL)
+      (AlgebraicGeometry.denominatorBadLocus_isNowhereDense X L s hL hs) hVaff hξV hξ hδ ha hb
   refine ⟨V, hξV, hVaff, a, b, e, hm, hbt, ha', hb', ?_⟩
   have : Module.Finite (X.presheaf.stalk ξ) (F.presheaf.stalk ξ) := hfin
   have hnat : ∀ {m n : ℕ∞}, m = n → (m.toNat : ℤ) = n.toNat := fun h => h ▸ rfl
@@ -207,8 +207,8 @@ theorem exists_affineOpen_sectionRatio_sheafMultiplicity_sub_eq_finsum_component
   refine Eq.trans (Ideal.length_fractionalProduct_quotient_sub_length_denominator_quotient
     (X.presheaf.germ V ξ hξV a) (X.presheaf.germ V ξ hξV b) ha' hb' hdim1 hemb hsupp) ?_
   refine Eq.trans ?_ (finsum_minimalPrimes_eq_finsum_componentOrd C f hdim
-    (denominatorBadLocus_isClosed X L s hL)
-    (denominatorBadLocus_isNowhereDense X L s hL hs) hξ hδ (sheafMultiplicity F) hξV ha' hb')
+    (AlgebraicGeometry.denominatorBadLocus_isClosed X L s hL)
+    (AlgebraicGeometry.denominatorBadLocus_isNowhereDense X L s hL hs) hξ hδ (sheafMultiplicity F) hξV ha' hb')
   refine finsum_mem_congr rfl fun q _ => ?_
   exact congrArg
     (fun z : ℤ => z *

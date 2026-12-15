@@ -168,9 +168,9 @@ public theorem relativeDimensionAt_le_ringKrullDim_fiber {R S : Type*} [CommRing
     _ = topologicalKrullDimAt ↥(PrimeSpectrum.comap (algebraMap S Sg) ⁻¹'
           (PrimeSpectrum.comap (algebraMap R S) ⁻¹'
             {PrimeSpectrum.comap (algebraMap R S) 𝔮})) ⟨qg, hmem⟩ :=
-        ((PrimeSpectrum.localization_away_isOpenEmbedding Sg g).restrictPreimage
+        (Topology.IsOpenEmbedding.topologicalKrullDimAt_eq ((PrimeSpectrum.localization_away_isOpenEmbedding Sg g).restrictPreimage
           (PrimeSpectrum.comap (algebraMap R S) ⁻¹'
-            {PrimeSpectrum.comap (algebraMap R S) 𝔮})).topologicalKrullDimAt_eq _
+            {PrimeSpectrum.comap (algebraMap R S) 𝔮})) _)
     _ ≤ topologicalKrullDim ↥(PrimeSpectrum.comap (algebraMap S Sg) ⁻¹'
           (PrimeSpectrum.comap (algebraMap R S) ⁻¹'
             {PrimeSpectrum.comap (algebraMap R S) 𝔮})) :=
@@ -188,7 +188,7 @@ prime of `S` with `dim_𝔮(S/R) ≤ n`. There is a `g ∈ S`, `g ∉ 𝔮`, suc
 `Spec(S_g) → Spec(R)` has dimension at most `n`: after inverting `g` the algebra `S_g` is
 quasi-finite over `R[t_1, …, t_m]`, `m = dim_𝔮(S/R)` (Lemma 00QE), and the fibres of such an
 algebra have dimension at most `m` (Lemma 00QG). -/
-public theorem _root_.Algebra.exists_notMem_ringKrullDim_fiber_le {R S : Type*} [CommRing R]
+public theorem _root_.Stacks.Algebra.exists_notMem_ringKrullDim_fiber_le {R S : Type*} [CommRing R]
     [CommRing S] [Algebra R S] [Algebra.FiniteType R S] (𝔮 : Ideal S) [𝔮.IsPrime] {n : ℕ}
     (h𝔮 : Algebra.relativeDimensionAt R 𝔮 ≤ (n : WithBot ℕ∞)) :
     ∃ g ∉ 𝔮, ∀ (p : Ideal R) [p.IsPrime],
@@ -331,10 +331,10 @@ open neighbourhood `V` in `Spec S` such that `dim_{𝔮'}(S/R) ≤ n` for all `�
 pinned as the sublevel set `{𝔮 | dim_𝔮(S/R) ≤ n}`, whose openness the remark following the lemma
 in the source gives as an equivalent reading of it; `dim_𝔮(S/R)` is `Algebra.relativeDimensionAt R
 𝔮` (tag 00QD). See the module docstring."]
-public theorem isOpen_setOf_relativeDimensionAt_le {R S : Type*} [CommRing R] [CommRing S]
+public theorem _root_.Stacks.Algebra.isOpen_setOf_relativeDimensionAt_le {R S : Type*} [CommRing R] [CommRing S]
     [Algebra R S] [Algebra.FiniteType R S] (n : ℕ) :
     IsOpen {𝔮 : PrimeSpectrum S |
-      Algebra.relativeDimensionAt R 𝔮.asIdeal ≤ (n : WithBot ℕ∞)} :=
+      Stacks.Algebra.relativeDimensionAt R 𝔮.asIdeal ≤ (n : WithBot ℕ∞)} :=
   Stacks.RelativeDimension.Semicontinuity.solution n
 
 end Algebra
@@ -404,7 +404,7 @@ Noetherian ring `S₀` of the descent that hypothesis is found by instance searc
 
 namespace Stacks.RelativeDimension.CompactLocus
 
-open Algebra TopologicalSpace
+open _root_.Algebra _root_.TopologicalSpace
 
 section IsPushout
 
@@ -418,9 +418,9 @@ include hp
 /-- **Stacks 00QI as an equality of loci.** If `S = R ⊗_{R₀} S₀`, then `{𝔮 | dim_𝔮(S/R) ≤ n}` is
 the inverse image of `{𝔮₀ | dim_𝔮₀(S₀/R₀) ≤ n}` under `Spec S → Spec S₀`. -/
 private theorem setOf_relativeDimensionAt_le_eq_preimage :
-    {𝔮 : PrimeSpectrum S | relativeDimensionAt R 𝔮.asIdeal ≤ (n : WithBot ℕ∞)} =
+    {𝔮 : PrimeSpectrum S | Stacks.Algebra.relativeDimensionAt R 𝔮.asIdeal ≤ (n : WithBot ℕ∞)} =
       PrimeSpectrum.comap (algebraMap S₀ S) ⁻¹'
-        {𝔮₀ : PrimeSpectrum S₀ | relativeDimensionAt R₀ 𝔮₀.asIdeal ≤ (n : WithBot ℕ∞)} := by
+        {𝔮₀ : PrimeSpectrum S₀ | Stacks.Algebra.relativeDimensionAt R₀ 𝔮₀.asIdeal ≤ (n : WithBot ℕ∞)} := by
   ext 𝔮
   simp only [Set.mem_ofPred_eq, Set.mem_preimage,
     Algebra.IsPushout.relativeDimensionAt_comap_eq R₀ S₀ R S 𝔮]
@@ -432,10 +432,10 @@ spectral map `Spec S → Spec S₀`, and `V_{0, n}` is quasi-compact because *ev
 private theorem isCompact_setOf_relativeDimensionAt_le_of_isPushout
     [NoetherianSpace (PrimeSpectrum S₀)] :
     IsCompact {𝔮 : PrimeSpectrum S |
-      relativeDimensionAt R 𝔮.asIdeal ≤ (n : WithBot ℕ∞)} := by
+      Stacks.Algebra.relativeDimensionAt R 𝔮.asIdeal ≤ (n : WithBot ℕ∞)} := by
   rw [setOf_relativeDimensionAt_le_eq_preimage R₀ S₀ R S n]
   exact (NoetherianSpace.isCompact _).preimage_of_isOpen (PrimeSpectrum.isSpectralMap_comap _)
-    (isOpen_setOf_relativeDimensionAt_le n)
+    (Stacks.Algebra.isOpen_setOf_relativeDimensionAt_le n)
 
 end IsPushout
 
@@ -447,7 +447,7 @@ private theorem isCompact_setOf_relativeDimensionAt_le_of_presentation
     {R S ι σ : Type*} [CommRing R] [CommRing S] [Algebra R S] [Finite ι] [Finite σ]
     (P : Algebra.Presentation R S ι σ) (n : ℕ) :
     IsCompact {𝔮 : PrimeSpectrum S |
-      relativeDimensionAt R 𝔮.asIdeal ≤ (n : WithBot ℕ∞)} := by
+      Stacks.Algebra.relativeDimensionAt R 𝔮.asIdeal ≤ (n : WithBot ℕ∞)} := by
   set S₀ := P.ModelOfHasCoeffs P.Core
   set e := P.tensorModelOfHasCoeffsEquiv P.Core
   let g : S₀ →ₐ[P.Core] S :=
@@ -588,12 +588,12 @@ dimension at most `n` is a quasi-compact open subset of `Spec S`. -/
 `PrimeSpectrum.isCompact_isOpen_iff` consumes; the second conjunct is tag 00QH for the underlying
 finite type ring map, the first is the content here. `dim_𝔮(S/R)` is
 `Algebra.relativeDimensionAt R 𝔮` (tag 00QD). See the module docstring."]
-public theorem isCompact_isOpen_setOf_relativeDimensionAt_le {R S : Type*} [CommRing R]
+public theorem _root_.Stacks.Algebra.isCompact_isOpen_setOf_relativeDimensionAt_le {R S : Type*} [CommRing R]
     [CommRing S] [Algebra R S] [Algebra.FinitePresentation R S] (n : ℕ) :
     IsCompact {𝔮 : PrimeSpectrum S |
-        Algebra.relativeDimensionAt R 𝔮.asIdeal ≤ (n : WithBot ℕ∞)} ∧
+        Stacks.Algebra.relativeDimensionAt R 𝔮.asIdeal ≤ (n : WithBot ℕ∞)} ∧
       IsOpen {𝔮 : PrimeSpectrum S |
-        Algebra.relativeDimensionAt R 𝔮.asIdeal ≤ (n : WithBot ℕ∞)} :=
+        Stacks.Algebra.relativeDimensionAt R 𝔮.asIdeal ≤ (n : WithBot ℕ∞)} :=
   Stacks.RelativeDimension.CompactLocus.solution n
 
 end Algebra

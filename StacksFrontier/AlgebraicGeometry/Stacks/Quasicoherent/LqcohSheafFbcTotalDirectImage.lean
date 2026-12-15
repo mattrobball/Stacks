@@ -46,9 +46,10 @@ The statements hold for any choice of derived categories: each of `D(Mod(𝒪_�
 * [Stacks Project, Tag 06WX](https://stacks.math.columbia.edu/tag/06WX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u t d₁ d₂ d₃ d₄
 
@@ -65,9 +66,9 @@ attribute [local instance high] abelianStackModules
 instance preservesInjectiveObjects_stackModuleDirectImage {𝒳 𝒴 : AlgebraicStacks.{u, t} B S hS}
     (f : 𝒳 ⟶ 𝒴) (τ : SiteKind) : (stackModuleDirectImage B S hS f τ).PreservesInjectiveObjects :=
   preservesInjectiveObjects_of_adjunction_sheafOfModules_pushforward B S hS 𝒳.val.val.p
-    𝒴.val.val.p (CatFiberedInGroupoids.homFunctor f.hom) (B.baseTopology τ)
+    𝒴.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (B.baseTopology τ)
     𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor_comp_p f.hom) (B.baseTopology_le_topology τ) _
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) (B.baseTopology_le_topology τ) _
     (stackModuleInverseDirectImageAdjunction B S hS f τ)
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
@@ -89,9 +90,9 @@ noncomputable def totalDirectImageEtaleComparisonIso (f : 𝒳 ⟶ 𝒴) :
         (stackModulesEtaleComparison B S hS 𝒴).rightDerivedFunctorPlus ≅
       (stackModulesEtaleComparison B S hS 𝒳).rightDerivedFunctorPlus ⋙
         (stackModuleDirectImage B S hS f .etale).rightDerivedFunctorPlus :=
-  (Functor.rightDerivedFunctorPlusCompIso _ _).symm ≪≫
-    Functor.rightDerivedFunctorPlusNatIso (stackModulesDirectImageEtaleComparisonIso B S hS f) ≪≫
-    Functor.rightDerivedFunctorPlusCompIso _ _
+  (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso _ _).symm ≪≫
+    CategoryTheory.Functor.rightDerivedFunctorPlusNatIso (stackModulesDirectImageEtaleComparisonIso B S hS f) ≪≫
+    CategoryTheory.Functor.rightDerivedFunctorPlusCompIso _ _
 
 /-- **Stacks 0771, part (4)(a), for the total direct image.** Let `f : 𝒳 ⟶ 𝒴` be a 1-morphism of
 algebraic stacks and `F` an object of `LQCoh^fbc(𝒪_𝒳) ⊆ Mod(𝒪_𝒳)`. The total direct image of `F`
@@ -122,7 +123,7 @@ noncomputable def lqcohSheafFbcTotalDirectImageIso (f : 𝒳 ⟶ 𝒴) (F : Stac
       (stackModulesEtaleComparison B S hS 𝒴).rightDerivedFunctorPlus.obj
         ((stackModuleDirectImage B S hS f .fppf).rightDerivedFunctorPlus.obj
           ((DerivedCategory.Plus.singleFunctor _ 0).obj F)) :=
-  have hac : (stackModulesEtaleComparison B S hS 𝒳).rightAcyclic F :=
+  have hac : (CategoryTheory.Functor.rightAcyclic (stackModulesEtaleComparison B S hS 𝒳) F) :=
     (Stacks.DerivedIndexing.rightAcyclic_iff_forall_nat _ F).2 fun n hn =>
       isZero_rightDerived_etaleComparisonPushforward_of_lqcohSheafFbc B S hS E h 𝒳 F hF n hn
   (stackModuleDirectImage B S hS f .etale).rightDerivedFunctorPlus.mapIso
@@ -145,7 +146,7 @@ theorem nonempty_homology_totalDirectImage_etale_iso (f : 𝒳 ⟶ 𝒴)
         ((stackModuleHigherDirectImage B S hS f .fppf i).obj F)) := by
   obtain ⟨e⟩ := nonempty_etaleComparison_fppfModulesHigherDirectImage_iso B E h S hS f hqc hqs F
     hF i
-  exact ⟨rightDerivedPlusObjIso (stackModuleDirectImage B S hS f .etale)
+  exact ⟨CategoryTheory.rightDerivedPlusObjIso (stackModuleDirectImage B S hS f .etale)
     ((stackModulesEtaleComparison B S hS 𝒳).obj F) i ≪≫ e.symm⟩
 
 omit [HasDerivedCategory.{d₂} (StackModules B S hS .etale 𝒳)] in
@@ -169,3 +170,4 @@ theorem nonempty_homology_etaleComparison_totalDirectImage_iso (f : 𝒳 ⟶ �
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

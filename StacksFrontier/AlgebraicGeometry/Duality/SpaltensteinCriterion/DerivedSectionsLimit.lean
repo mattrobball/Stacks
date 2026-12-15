@@ -168,7 +168,7 @@ private lemma exists_derivedSectionsUnit
     exact (Functor.isLeftKanExtension_iff_of_iso₂ γ
       (comparison ≫ whiskerRight e.inv RGamma ≫ (Functor.associator _ _ _).hom)
       eF (Iso.refl _) (by ext Y; simp [γ, e, Lq, Category.assoc])).2 hβ'
-  refine ⟨(isLeftKanExtension_iff_precomp_of_fullyFaithful q RGamma _).2 ?_⟩
+  refine ⟨(CategoryTheory.Functor.isLeftKanExtension_iff_precomp_of_fullyFaithful q RGamma _).2 ?_⟩
   rw [hαpre]
   simpa [γ, eL] using hγ
 
@@ -215,9 +215,9 @@ theorem isDerivedLimit_map_derivedSections
       (HomologicalComplex.quasiIso (SheafOfModules.{u} (structureSheafRing X)) (ComplexShape.up ℤ)))
     (K : ℕᵒᵖ ⥤ DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
     [HasProduct fun n : ℕ ↦ K.obj ⟨n⟩]
-    (L : DerivedCategory (SheafOfModules.{u} (structureSheafRing X))) (hL : IsDerivedLimit K L) :
+    (L : DerivedCategory (SheafOfModules.{u} (structureSheafRing X))) (hL : CategoryTheory.Pretriangulated.IsDerivedLimit K L) :
     ∃ h : HasProduct (fun n : ℕ ↦ RGamma.obj (K.obj ⟨n⟩)),
-      @IsDerivedLimit (DerivedCategory AddCommGrpCat.{u}) _ _ _ _ _ _
+      @CategoryTheory.Pretriangulated.IsDerivedLimit (DerivedCategory AddCommGrpCat.{u}) _ _ _ _ _ _
         (K ⋙ RGamma) h (RGamma.obj L) := by
   obtain ⟨p, δ, hT⟩ := hL
   obtain ⟨h, δ', hT'⟩ :=

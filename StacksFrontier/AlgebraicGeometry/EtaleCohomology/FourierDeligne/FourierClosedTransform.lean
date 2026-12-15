@@ -52,8 +52,8 @@ attribute [local instance] Sheaf.monoidalCategory isMonoidal_W_etaleModules
   etaleModuleInverseImage_preservesFiniteColimits
 
 variable (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 local notation "𝔸f" => affineLineStructureMap k
 
@@ -69,7 +69,7 @@ theorem isPullback_pullback_fst_affineLine {Z : Scheme.{u}}
 /-- **The Fourier transform of `i_* N`** for a closed immersion `i : Z ⟶ 𝔸¹_k` with `Z` finite
 over `k`: `Φ(i_* N) ≅ (π_*(q⁻¹ N ⊗ s⁻¹ μ⁻¹ L_ψ))[0]`, `Z' = Z ×_{𝔸¹} 𝔸²`, `s : Z' ⟶ 𝔸²`,
 `q : Z' ⟶ Z`, `π = pr₂ ∘ s`. -/
-theorem nonempty_fourierTransform_directImage_iso (j : CompactificationOf (Over.mk 𝔸f))
+theorem nonempty_fourierTransform_directImage_iso (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
     {Z : Scheme.{u}} (i : Z ⟶ Spec (.of (Polynomial k))) [IsClosedImmersion i]
     [IsFinite (i ≫ 𝔸f)] (N : EtaleModules.{u, 0} Λ Z) :
     Nonempty ((fourierTransform k Λ ψ B p₀ j).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj
@@ -91,9 +91,9 @@ theorem nonempty_fourierTransform_directImage_iso (j : CompactificationOf (Over.
   have h𝓛e := isExactTensorRight_fourierKernel k Λ ψ B p₀
   have hs𝓛 : IsExactTensorRight Λ ((etaleModuleInverseImage.{u, 0} Λ s).obj 𝓛) :=
     isExactTensorRight_of_isLocallyFreeEtaleModule (isLocallyFreeEtaleModule_inverseImage Λ _ h𝓛)
-  have : LocallyOfFiniteType 𝔸f := locallyOfFiniteType_specPolynomial k
-  have : CompactSpace ↥(pullback 𝔸f 𝔸f) := QuasiCompact.compactSpace_of_compactSpace pr₂
-  have : QuasiSeparatedSpace ↥(pullback 𝔸f 𝔸f) := quasiSeparatedSpace_of_quasiSeparated pr₂
+  have : LocallyOfFiniteType 𝔸f := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
+  have : CompactSpace ↥(Limits.pullback 𝔸f 𝔸f) := QuasiCompact.compactSpace_of_compactSpace pr₂
+  have : QuasiSeparatedSpace ↥(Limits.pullback 𝔸f 𝔸f) := quasiSeparatedSpace_of_quasiSeparated pr₂
   have : LocallyOfFiniteType pr₂ := MorphismProperty.of_isPullback (P := @LocallyOfFiniteType)
     (IsPullback.of_hasPullback 𝔸f 𝔸f) inferInstance
   have : IsSeparated pr₂ := MorphismProperty.of_isPullback (P := @IsSeparated)
@@ -105,7 +105,7 @@ theorem nonempty_fourierTransform_directImage_iso (j : CompactificationOf (Over.
     (isPullback_pullback_fst_affineLine k i) inferInstance
   have : IsProper (s ≫ pr₂) := inferInstance
   have : IsIntegralHom (s ≫ pr₂) := inferInstance
-  let ji := CompactificationOf.ofProper i
+  let ji := AlgebraicGeometry.CompactificationOf.ofProper i
   let js := ji.baseChange sq
   let jP := j.baseChange (IsPullback.of_hasPullback 𝔸f 𝔸f)
   let N0 := (DerivedCategory.Plus.singleFunctor (EtaleModules.{u, 0} Λ Z) 0).obj N
@@ -125,7 +125,7 @@ theorem nonempty_fourierTransform_directImage_iso (j : CompactificationOf (Over.
     hs𝓛).some).app ((etaleModuleDerivedInverseImagePlus.{u, 0} Λ q).obj N0)
   -- the composition of lower shriek functors (Tag 0F7J)
   let ed := (isoOfIsTorsionPlusι (derivedLowerShriekCompIso Λ s pr₂ js jP
-    (CompactificationOf.ofProper (s ≫ pr₂)))).app (Ts.obj
+    (AlgebraicGeometry.CompactificationOf.ofProper (s ≫ pr₂)))).app (Ts.obj
       ((etaleModuleDerivedInverseImagePlus.{u, 0} Λ q).obj N0))
   have := hs𝓛.1
   have := hs𝓛.2.1
@@ -137,7 +137,7 @@ theorem nonempty_fourierTransform_directImage_iso (j : CompactificationOf (Over.
       (Stacks.DerivedFunctor.exactMapDerivedCategoryPlusSingle
         (MonoidalCategory.tensorRight ((etaleModuleInverseImage.{u, 0} Λ s).obj 𝓛)) 0).app _
   -- `R π_! = R π_* = π_*`, `π` being finite
-  let ee : (derivedLowerShriek.{u, 0} (s ≫ pr₂) (CompactificationOf.ofProper (s ≫ pr₂)) Λ).obj
+  let ee : (derivedLowerShriek.{u, 0} (s ≫ pr₂) (AlgebraicGeometry.CompactificationOf.ofProper (s ≫ pr₂)) Λ).obj
       ((DerivedCategory.Plus.singleFunctor _ 0).obj A) ≅
       (DerivedCategory.Plus.singleFunctor _ 0).obj
         ((etaleModuleDirectImage.{u, 0} Λ (s ≫ pr₂)).obj A) :=
@@ -147,14 +147,14 @@ theorem nonempty_fourierTransform_directImage_iso (j : CompactificationOf (Over.
   exact ⟨(derivedLowerShriek.{u, 0} pr₂ jP Λ).mapIso (T𝓛.mapIso
       ((etaleModuleDerivedInverseImagePlus.{u, 0} Λ pr₁).mapIso ea ≪≫ eb) ≪≫
       ec.symm) ≪≫ ed.symm ≪≫
-    (derivedLowerShriek.{u, 0} (s ≫ pr₂) (CompactificationOf.ofProper (s ≫ pr₂)) Λ).mapIso eT ≪≫
+    (derivedLowerShriek.{u, 0} (s ≫ pr₂) (AlgebraicGeometry.CompactificationOf.ofProper (s ≫ pr₂)) Λ).mapIso eT ≪≫
     ee⟩
 
 /-- **`H⁰(Φ(i_* N))` is locally constant of finite type** for a closed immersion
 `i : Z ⟶ 𝔸¹_k` with `Z` finite étale over `k` and `N` locally constant of finite type on `Z`:
 it is `π_*(q⁻¹ N ⊗ s⁻¹ μ⁻¹ L_ψ)` for the finite étale `π : Z ×_k 𝔸¹ ⟶ 𝔸¹` (Tag 095B). -/
 theorem isFiniteTypeLocallyConstant_homology_zero_fourierTransform_directImage
-    (j : CompactificationOf (Over.mk 𝔸f))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
     {Z : Scheme.{u}} (i : Z ⟶ Spec (.of (Polynomial k))) [IsClosedImmersion i]
     [IsFinite (i ≫ 𝔸f)] [Etale (i ≫ 𝔸f)] (N : EtaleModules.{u, 0} Λ Z)
     (hN : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ Z.smallEtaleTopology N) :

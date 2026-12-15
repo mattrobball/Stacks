@@ -165,15 +165,17 @@ projection, so nothing of the source's statement is lost.
 * [Stacks Project, Tag 06TZ](https://stacks.math.columbia.edu/tag/06TZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {𝒳 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS}
 
 /-- **The self-product of an fppf cover by an algebraic space is locally essentially
@@ -199,7 +201,7 @@ theorem localEssSurj_diagonalMapDiag (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
               (twoFibreProductAlgebraicStack B S hS f g).val
               (twoFibreProductSquareAlgebraicStacks B S hS f g).snd.hom.hom
               (twoFibreProductSquareAlgebraicStacks B S hS f g).snd.hom.hom).val.obj,
-            ∃ φ : (CatFiberedInGroupoids.homFunctor (diagonalMapDiag B S hS f g)).obj z ⟶ y.val,
+            ∃ φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor (diagonalMapDiag B S hS f g)).obj z ⟶ y.val,
               (twoFibreProduct B S hS 𝒴.val 𝒳.val 𝒳.val
                 f.hom.hom f.hom.hom).val.p.IsHomLift k φ := by
   -- `g` is representable by algebraic spaces, its source being an algebraic space.
@@ -209,8 +211,8 @@ theorem localEssSurj_diagonalMapDiag (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
   have hr : IsRepresentableByAlgebraicSpaces B S hS
       (twoFibreProductSquareAlgebraicStacks B S hS f g).fst.hom.hom :=
     isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS 𝒴'.val 𝒴.val 𝒳.val
-      g.hom f.hom (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom g.hom)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      g.hom f.hom (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom g.hom)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         f.hom g.hom) hgr
   -- `r × r` is a base change of `r` along `pr₁`, by `diagonalCoverSquare`; Stacks 0302 again.
   have hrr : IsRepresentableByAlgebraicSpaces B S hS (diagonalMapDiag B S hS f g).hom :=
@@ -234,8 +236,8 @@ theorem localEssSurj_diagonalMapDiag (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
     (fun _ _ k => Space.IsSurjective B S hS k.hom ∧ Space.IsFlat B S hS k.hom ∧
       Space.IsLocallyOfFinitePresentation B S hS k.hom)
     𝒴'.val 𝒴.val 𝒳.val g.hom f.hom
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom g.hom)
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom g.hom)
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       f.hom g.hom) ?_
   -- what remains is the conversion of the three named notions into relative properties.
   have hflatBC : (spaceProperty B S hS
@@ -407,3 +409,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

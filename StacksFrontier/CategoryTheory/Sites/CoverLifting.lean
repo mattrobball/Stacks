@@ -48,28 +48,30 @@ exactness statement, and the formulas available when `u` has a right adjoint.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe v₁ v₂ w w' u₁ u₂
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] (u : C ⥤ D)
-variable (A : Type w) [Category.{w'} A]
-variable (J : GrothendieckTopology C) (K : GrothendieckTopology D)
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D] (u : C ⥤ D)
+variable (A : Type w) [CategoryTheory.Category.{w'} A]
+variable (J : CategoryTheory.GrothendieckTopology C) (K : CategoryTheory.GrothendieckTopology D)
 
 /-- The sheaf pullback along `u : C ⥤ D`, Stacks' `G ↦ (u^p G)^#`: restrict a `K`-sheaf on
 `D` along `u.op` to a presheaf on `C`, then sheafify for `J`.
 
 Mathlib's `Mathlib/CategoryTheory/Sites/CoverLifting.lean` names this functor
 `sheafPullbackCocontinuous` in a `TODO` comment but does not construct it. -/
-noncomputable def sheafPullbackCocontinuous [HasWeakSheafify J A] :
-    Sheaf K A ⥤ Sheaf J A :=
-  sheafToPresheaf K A ⋙ (whiskeringLeft Cᵒᵖ Dᵒᵖ A).obj u.op ⋙ presheafToSheaf J A
+noncomputable def sheafPullbackCocontinuous [CategoryTheory.HasWeakSheafify J A] :
+    CategoryTheory.Sheaf K A ⥤ CategoryTheory.Sheaf J A :=
+  CategoryTheory.sheafToPresheaf K A ⋙ (CategoryTheory.Functor.whiskeringLeft Cᵒᵖ Dᵒᵖ A).obj u.op ⋙ CategoryTheory.presheafToSheaf J A
 
 section Cocontinuous
 
-variable [u.IsCocontinuous J K] [HasWeakSheafify J A]
+variable [u.IsCocontinuous J K] [CategoryTheory.HasWeakSheafify J A]
   [∀ F : Cᵒᵖ ⥤ A, u.op.HasPointwiseRightKanExtension F]
 
 /-- **Stacks 00XL**, the adjunction. For a cocontinuous functor `u : C ⥤ D` between
@@ -82,26 +84,26 @@ right Kan extension `u.op.ran`, whose restriction to sheaves is
 sheaves into presheaves. -/
 @[stacks 00XL, sga "4 III 5.3" "more general", sga "4 IV 4.6.1" "partial", sga "4 IV 4.7" "partial"]
 noncomputable def sheafAdjunctionPullbackCocontinuous :
-    u.sheafPullbackCocontinuous A J K ⊣ u.sheafPushforwardCocontinuous A J K :=
-  Adjunction.restrictFullyFaithful
-    ((u.op.ranAdjunction A).comp (sheafificationAdjunction J A))
-    (fullyFaithfulSheafToPresheaf K A)
-    (Functor.FullyFaithful.id _)
-    (Functor.rightUnitor _).symm
-    ((Functor.leftUnitor _).trans
+    (Functor.sheafPullbackCocontinuous u A J K) ⊣ u.sheafPushforwardCocontinuous A J K :=
+  CategoryTheory.Adjunction.restrictFullyFaithful
+    ((u.op.ranAdjunction A).comp (CategoryTheory.sheafificationAdjunction J A))
+    (CategoryTheory.fullyFaithfulSheafToPresheaf K A)
+    (CategoryTheory.Functor.FullyFaithful.id _)
+    (CategoryTheory.Functor.rightUnitor _).symm
+    ((CategoryTheory.Functor.leftUnitor _).trans
       (u.sheafPushforwardCocontinuousCompSheafToPresheafIso A J K).symm)
 
 /-- For a cocontinuous `u`, the functor `G ↦ (u^p G)^#` is a left adjoint, namely the left
 half of `Functor.sheafAdjunctionPullbackCocontinuous`. -/
 instance isLeftAdjoint_sheafPullbackCocontinuous :
-    (u.sheafPullbackCocontinuous A J K).IsLeftAdjoint :=
-  (u.sheafAdjunctionPullbackCocontinuous A J K).isLeftAdjoint
+    ((Functor.sheafPullbackCocontinuous u A J K)).IsLeftAdjoint :=
+  ((Functor.sheafAdjunctionPullbackCocontinuous u A J K)).isLeftAdjoint
 
 /-- **Stacks 00XL**, right exactness. `G ↦ (u^p G)^#` is a left adjoint, hence preserves
 all colimits; in particular it is right exact. -/
 @[stacks 00XL, sga "4 III 2.3" "clause 1"]
 instance preservesFiniteColimits_sheafPullbackCocontinuous :
-    PreservesFiniteColimits (u.sheafPullbackCocontinuous A J K) :=
+    PreservesFiniteColimits ((Functor.sheafPullbackCocontinuous u A J K)) :=
   inferInstance
 
 /-- **Stacks 00XL**, left exactness. `G ↦ (u^p G)^#` is the composite of three left exact
@@ -111,19 +113,19 @@ Stacks 00WJ — here the `HasSheafify J A` hypothesis, whose `isLeftExact` field
 that statement. -/
 @[stacks 00XL]
 instance preservesFiniteLimits_sheafPullbackCocontinuous
-    [HasFiniteLimits A] [HasSheafify J A] :
-    PreservesFiniteLimits (u.sheafPullbackCocontinuous A J K) := by
-  have h₁ : PreservesFiniteLimits ((whiskeringLeft Cᵒᵖ Dᵒᵖ A).obj u.op) :=
+    [HasFiniteLimits A] [CategoryTheory.HasSheafify J A] :
+    PreservesFiniteLimits ((Functor.sheafPullbackCocontinuous u A J K)) := by
+  have h₁ : PreservesFiniteLimits ((CategoryTheory.Functor.whiskeringLeft Cᵒᵖ Dᵒᵖ A).obj u.op) :=
     ⟨fun _ _ _ ↦ inferInstance⟩
-  have h₂ := comp_preservesFiniteLimits ((whiskeringLeft Cᵒᵖ Dᵒᵖ A).obj u.op)
-    (presheafToSheaf J A)
-  exact comp_preservesFiniteLimits (sheafToPresheaf K A) _
+  have h₂ := comp_preservesFiniteLimits ((CategoryTheory.Functor.whiskeringLeft Cᵒᵖ Dᵒᵖ A).obj u.op)
+    (CategoryTheory.presheafToSheaf J A)
+  exact comp_preservesFiniteLimits (CategoryTheory.sheafToPresheaf K A) _
 
 end Cocontinuous
 
 section ContinuousCocontinuous
 
-variable [u.IsCocontinuous J K] [u.IsContinuous J K] [HasWeakSheafify J A]
+variable [u.IsCocontinuous J K] [u.IsContinuous J K] [CategoryTheory.HasWeakSheafify J A]
   [∀ F : Cᵒᵖ ⥤ A, u.op.HasPointwiseRightKanExtension F]
 
 /-- **Stacks 00XR (1).** If `u` is both cocontinuous and continuous then the
@@ -138,9 +140,9 @@ See `sheafPullbackCocontinuousObjObjIso` for the displayed formula itself. Mathl
 `CoverLifting.lean` records this comparison as a `TODO`. -/
 @[stacks 00XR "(1)", sga "4 III 2.7" "more general"]
 noncomputable def sheafPullbackCocontinuousIsoSheafPushforwardContinuous :
-    u.sheafPullbackCocontinuous A J K ≅ u.sheafPushforwardContinuous A J K :=
-  Adjunction.leftAdjointUniq
-    (u.sheafAdjunctionPullbackCocontinuous A J K)
+    (Functor.sheafPullbackCocontinuous u A J K) ≅ u.sheafPushforwardContinuous A J K :=
+  CategoryTheory.Adjunction.leftAdjointUniq
+    ((Functor.sheafAdjunctionPullbackCocontinuous u A J K))
     (u.sheafAdjunctionCocontinuous A J K)
 
 /-- **Stacks 00XR (1)**, the displayed formula `g^{-1}(G)(U) = G(u(U))`.
@@ -149,12 +151,12 @@ Composing `sheafPullbackCocontinuousIsoSheafPushforwardContinuous` — which rem
 sheafification — with the fact that `u.sheafPushforwardContinuous` is restriction along
 `u.op`, so that its sections over `U` are literally `G(u(U))`. -/
 @[stacks 00XR "(1)"]
-noncomputable def sheafPullbackCocontinuousObjObjIso (G : Sheaf K A) (U : C) :
-    ((u.sheafPullbackCocontinuous A J K).obj G).obj.obj (Opposite.op U) ≅
+noncomputable def sheafPullbackCocontinuousObjObjIso (G : CategoryTheory.Sheaf K A) (U : C) :
+    (((Functor.sheafPullbackCocontinuous u A J K)).obj G).obj.obj (Opposite.op U) ≅
       G.obj.obj (Opposite.op (u.obj U)) :=
-  ((sheafToPresheaf J A ⋙ (evaluation Cᵒᵖ A).obj (Opposite.op U)).mapIso
-    ((u.sheafPullbackCocontinuousIsoSheafPushforwardContinuous A J K).app G)).trans
-      (eqToIso (u.sheafPushforwardContinuous_obj_obj_obj A J K G (Opposite.op U)))
+  ((CategoryTheory.sheafToPresheaf J A ⋙ (CategoryTheory.evaluation Cᵒᵖ A).obj (Opposite.op U)).mapIso
+    (((Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous u A J K)).app G)).trans
+      (CategoryTheory.eqToIso (u.sheafPushforwardContinuous_obj_obj_obj A J K G (Opposite.op U)))
 
 /-- **Stacks 00XR (3)**, colimits. `g^{-1}` commutes with arbitrary colimits: by
 Mathlib's `sheafAdjunctionCocontinuous` it is a left adjoint, its right adjoint being
@@ -170,7 +172,7 @@ end ContinuousCocontinuous
 
 section LeftAdjointOfPullback
 
-variable [u.IsContinuous J K] [HasWeakSheafify K A]
+variable [u.IsContinuous J K] [CategoryTheory.HasWeakSheafify K A]
   [∀ F : Cᵒᵖ ⥤ A, u.op.HasLeftKanExtension F]
 
 /-- **Stacks 00XR (2).** `g^{-1}` has a left adjoint `g_! = (u_p\ )^#`.
@@ -185,8 +187,8 @@ sheafification. -/
   sga "4 IV 4.6.1" "left adjoint f_!",
   sga "4 IV 4.7" "f̃_! ⊣ f̃^*", sga "4 III 5.3" "more general"]
 noncomputable def sheafAdjunctionLowerShriek :
-    sheafPullbackConstruction.sheafPullback u A J K ⊣ u.sheafPushforwardContinuous A J K :=
-  sheafPullbackConstruction.sheafAdjunctionContinuous u A J K
+    CategoryTheory.Functor.sheafPullbackConstruction.sheafPullback u A J K ⊣ u.sheafPushforwardContinuous A J K :=
+  CategoryTheory.Functor.sheafPullbackConstruction.sheafAdjunctionContinuous u A J K
 
 /-- **Stacks 00XR (3)**, limits. `g^{-1}` commutes with arbitrary limits: it is a right
 adjoint, its left adjoint being `g_! = (u_p\ )^#`. -/
@@ -197,7 +199,7 @@ adjoint, its left adjoint being `g_! = (u_p\ )^#`. -/
   sga "4 IV 3.1.2" "special case"]
 instance preservesLimits_sheafPushforwardContinuous :
     PreservesLimits (u.sheafPushforwardContinuous A J K) :=
-  (u.sheafAdjunctionLowerShriek A J K).rightAdjoint_preservesLimits
+  ((Functor.sheafAdjunctionLowerShriek u A J K)).rightAdjoint_preservesLimits
 
 end LeftAdjointOfPullback
 
@@ -208,15 +210,15 @@ variable {u} {v : D ⥤ C} (adj : u ⊣ v)
 /-- Restriction along `u.op` is left adjoint to restriction along `v.op`, whiskering the
 adjunction `u ⊣ v` into presheaf categories. -/
 noncomputable def whiskeringLeftAdjunctionOfAdjunction :
-    (whiskeringLeft Cᵒᵖ Dᵒᵖ A).obj u.op ⊣ (whiskeringLeft Dᵒᵖ Cᵒᵖ A).obj v.op :=
-  Adjunction.whiskerLeft A adj.op
+    (CategoryTheory.Functor.whiskeringLeft Cᵒᵖ Dᵒᵖ A).obj u.op ⊣ (CategoryTheory.Functor.whiskeringLeft Dᵒᵖ Cᵒᵖ A).obj v.op :=
+  CategoryTheory.Adjunction.whiskerLeft A adj.op
 
 /-- If `v` is right adjoint to `u`, the right Kan extension `{}_p u = u.op.ran` *is*
 restriction `v^p` along `v.op`: both are right adjoint to restriction along `u.op`. -/
 noncomputable def ranIsoRestrictionOfAdjunction
     [∀ F : Cᵒᵖ ⥤ A, u.op.HasPointwiseRightKanExtension F] :
-    u.op.ran ≅ (whiskeringLeft Dᵒᵖ Cᵒᵖ A).obj v.op :=
-  Adjunction.rightAdjointUniq (u.op.ranAdjunction A)
+    u.op.ran ≅ (CategoryTheory.Functor.whiskeringLeft Dᵒᵖ Cᵒᵖ A).obj v.op :=
+  CategoryTheory.Adjunction.rightAdjointUniq (u.op.ranAdjunction A)
     (whiskeringLeftAdjunctionOfAdjunction A adj)
 
 /-- **Stacks 00XX (1).** Let `u : C ⥤ D` be cocontinuous with right adjoint `v : D ⥤ C`,
@@ -229,18 +231,18 @@ former, hence a sheaf. -/
 @[stacks 00XX "(1)"]
 noncomputable def sheafPushforwardCocontinuousIsoRestriction
     [u.IsCocontinuous J K] [∀ F : Cᵒᵖ ⥤ A, u.op.HasPointwiseRightKanExtension F] :
-    u.sheafPushforwardCocontinuous A J K ⋙ sheafToPresheaf K A ≅
-      sheafToPresheaf J A ⋙ (whiskeringLeft Dᵒᵖ Cᵒᵖ A).obj v.op :=
+    u.sheafPushforwardCocontinuous A J K ⋙ CategoryTheory.sheafToPresheaf K A ≅
+      CategoryTheory.sheafToPresheaf J A ⋙ (CategoryTheory.Functor.whiskeringLeft Dᵒᵖ Cᵒᵖ A).obj v.op :=
   (u.sheafPushforwardCocontinuousCompSheafToPresheafIso A J K).trans
-    (isoWhiskerLeft (sheafToPresheaf J A) (ranIsoRestrictionOfAdjunction A adj))
+    (CategoryTheory.Functor.isoWhiskerLeft (CategoryTheory.sheafToPresheaf J A) (ranIsoRestrictionOfAdjunction A adj))
 
 /-- If `v` is right adjoint to `u`, restriction `u^p` along `u.op` *is* the left Kan
 extension `v_p = v.op.lan`: both are left adjoint to restriction along `v.op`. -/
 @[sga "4 I 5.5" "more general", sga "4 I 5.5.2" "identification v* ≅ u_!"]
 noncomputable def restrictionIsoLanOfAdjunction
     [∀ F : Dᵒᵖ ⥤ A, v.op.HasLeftKanExtension F] :
-    (whiskeringLeft Cᵒᵖ Dᵒᵖ A).obj u.op ≅ v.op.lan :=
-  Adjunction.leftAdjointUniq (whiskeringLeftAdjunctionOfAdjunction A adj)
+    (CategoryTheory.Functor.whiskeringLeft Cᵒᵖ Dᵒᵖ A).obj u.op ≅ v.op.lan :=
+  CategoryTheory.Adjunction.leftAdjointUniq (whiskeringLeftAdjunctionOfAdjunction A adj)
     (v.op.lanAdjunction A)
 
 /-- **Stacks 00XX (2).** In the situation of `sheafPushforwardCocontinuousIsoRestriction`,
@@ -248,15 +250,15 @@ for a sheaf `G` on `D` we have `g^{-1}G = (v_p G)^#`: the sheaf pullback
 `G ↦ (u^p G)^#` agrees with the sheafified left Kan extension along `v.op`. -/
 @[stacks 00XX "(2)"]
 noncomputable def sheafPullbackCocontinuousIsoLan
-    [HasWeakSheafify J A] [∀ F : Dᵒᵖ ⥤ A, v.op.HasLeftKanExtension F] :
-    u.sheafPullbackCocontinuous A J K ≅
-      sheafToPresheaf K A ⋙ v.op.lan ⋙ presheafToSheaf J A :=
-  isoWhiskerLeft (sheafToPresheaf K A)
-    (isoWhiskerRight (restrictionIsoLanOfAdjunction A adj) (presheafToSheaf J A))
+    [CategoryTheory.HasWeakSheafify J A] [∀ F : Dᵒᵖ ⥤ A, v.op.HasLeftKanExtension F] :
+    (Functor.sheafPullbackCocontinuous u A J K) ≅
+      CategoryTheory.sheafToPresheaf K A ⋙ v.op.lan ⋙ CategoryTheory.presheafToSheaf J A :=
+  CategoryTheory.Functor.isoWhiskerLeft (CategoryTheory.sheafToPresheaf K A)
+    (CategoryTheory.Functor.isoWhiskerRight (restrictionIsoLanOfAdjunction A adj) (CategoryTheory.presheafToSheaf J A))
 
 section ContinuousPair
 
-variable [u.IsContinuous J K] [v.IsContinuous K J] [HasWeakSheafify J A] [HasWeakSheafify K A]
+variable [u.IsContinuous J K] [v.IsContinuous K J] [CategoryTheory.HasWeakSheafify J A] [CategoryTheory.HasWeakSheafify K A]
   [∀ F : Cᵒᵖ ⥤ A, u.op.HasLeftKanExtension F] [∀ F : Dᵒᵖ ⥤ A, v.op.HasLeftKanExtension F]
 
 /-- If `v : D ⥤ C` is continuous and has a continuous left adjoint `u : C ⥤ D`, then the
@@ -267,11 +269,11 @@ Indeed `(v_p\ )^#` is restriction along `u`, because both are left adjoint to re
 along `v` on sheaves — this is the sheaf-level form of `restrictionIsoLanOfAdjunction` — and
 restriction along `u` is the right half of `sheafAdjunctionLowerShriek` for `u`. -/
 noncomputable def sheafPullbackAdjunctionOfAdjunction :
-    sheafPullbackConstruction.sheafPullback u A J K ⊣
-      sheafPullbackConstruction.sheafPullback v A K J :=
-  (u.sheafAdjunctionLowerShriek A J K).ofNatIsoRight
-    (Adjunction.leftAdjointUniq
-      (sheafPullbackConstruction.sheafAdjunctionContinuous v A K J)
+    CategoryTheory.Functor.sheafPullbackConstruction.sheafPullback u A J K ⊣
+      CategoryTheory.Functor.sheafPullbackConstruction.sheafPullback v A K J :=
+  ((Functor.sheafAdjunctionLowerShriek u A J K)).ofNatIsoRight
+    (CategoryTheory.Adjunction.leftAdjointUniq
+      (CategoryTheory.Functor.sheafPullbackConstruction.sheafAdjunctionContinuous v A K J)
       (adj.sheafPushforwardContinuous J K)).symm
 
 include adj in
@@ -279,7 +281,7 @@ include adj in
 continuous left adjoint is a right adjoint, so sheaves on `(D, K)` have a lower shriek along
 `v`. -/
 theorem isRightAdjoint_sheafPullback_of_continuous_leftAdjoint :
-    (sheafPullbackConstruction.sheafPullback v A K J).IsRightAdjoint :=
+    (CategoryTheory.Functor.sheafPullbackConstruction.sheafPullback v A K J).IsRightAdjoint :=
   (sheafPullbackAdjunctionOfAdjunction A J K adj).isRightAdjoint
 
 end ContinuousPair
@@ -287,3 +289,4 @@ end ContinuousPair
 end RightAdjoint
 
 end CategoryTheory.Functor
+end Stacks

@@ -111,7 +111,7 @@ universe u
 namespace Stacks.Chow
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p]
-  [IsIntegral X] {k : ℤ} (hn : schemeDeltaDimension C p = ((k + 2 : ℤ) : EInt))
+  [AlgebraicGeometry.IsIntegral X] {k : ℤ} (hn : schemeDeltaDimension C p = ((k + 2 : ℤ) : EInt))
   (D : KeyFormulaData X)
 
 include hn
@@ -144,10 +144,10 @@ The `@[stacks 02TH]` attribute sits on
 parameters is discharged; this is the step its proof is made of. -/
 theorem firstChernClassCap_comm_of_keyFormula (hKey : D.KeyFormula C p)
     (chernL chernN : FirstChernComponentCycleRule C p k)
-    (hchernL : ∀ (i : D.Index) (hW : IsIntegral (D.component i).subscheme)
+    (hchernL : ∀ (i : D.Index) (hW : AlgebraicGeometry.IsIntegral (D.component i).subscheme)
       (hDim : schemeDeltaDimension C ((D.component i).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)),
       (chernL (D.component i) hW hDim).val = D.restrictedDivisorL i)
-    (hchernN : ∀ (i : D.Index) (hW : IsIntegral (D.component i).subscheme)
+    (hchernN : ∀ (i : D.Index) (hW : AlgebraicGeometry.IsIntegral (D.component i).subscheme)
       (hDim : schemeDeltaDimension C ((D.component i).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)),
       (chernN (D.component i) hW hDim).val = D.restrictedDivisorN i)
     (divL divN : CycleGroup C p (k + 1))
@@ -191,7 +191,7 @@ with no hypothesis, is `Stacks.Chow.firstChernCapFactorsEverywhere`. -/
 theorem firstChernClassCap_eq_zero_of_keyFormula (hKey : D.KeyFormula C p)
     (hzeroN : ∀ i : D.Index, D.restrictedDivisorN i = 0)
     (chernL : FirstChernComponentCycleRule C p k)
-    (hchernL : ∀ (i : D.Index) (hW : IsIntegral (D.component i).subscheme)
+    (hchernL : ∀ (i : D.Index) (hW : AlgebraicGeometry.IsIntegral (D.component i).subscheme)
       (hDim : schemeDeltaDimension C ((D.component i).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)),
       (chernL (D.component i) hW hDim).val = D.restrictedDivisorL i)
     (divL divN : CycleGroup C p (k + 1))

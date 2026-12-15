@@ -33,24 +33,24 @@ hypotheses, exactly as they enter `Stacks.RigidifiedPicard.exists_smooth_grp_iso
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
+open _root_.Stacks.AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
 
 universe u
 
 namespace Stacks.RigidifiedPicard
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f]
-  [GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f]
+  [AlgebraicGeometry.GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f]
   (hdimX : topologicalKrullDim X ≤ 1)
   (hdim : ∀ s : Spec (.of k), topologicalKrullDim ↥(f.fiber s) ≤ 1)
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ f = 𝟙 _) (P : Grp (Over (Spec (.of k))))
   (e : yonedaGrp.obj P ≅ functor f σ hσ)
 
-omit [GeometricallyIrreducible f] in
+omit [AlgebraicGeometry.GeometricallyIrreducible f] in
 /-- The rigidified Abel class of a degree-`d` family has degree `d` on every fibre. -/
 theorem relativeInvertibleDegreeHomAt_abelNormalized_zero {d : ℕ} {T : Over (Spec (.of k))}
     (Z : Stacks.Hilbert.HilbertFamily (Over.mk f) T d) (t : T.left) :
-    relativeInvertibleDegreeHomAt (bcProj f T) (topologicalKrullDim_fiber_bcProj_le f hdim T) t
+    AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f T) (topologicalKrullDim_fiber_bcProj_le f hdim T) t
       (abelNormalized f σ hσ 0 Z) = d := by
   have h0 : Stacks.Picard.schemePullbackClass (pullback.fst f T.hom)
       (0 : Stacks.Picard.ofScheme X) = 0 := map_zero (Stacks.Picard.schemePullbackClassHom _)
@@ -59,7 +59,7 @@ theorem relativeInvertibleDegreeHomAt_abelNormalized_zero {d : ℕ} {T : Over (S
   exact @Stacks.Hilbert.relativeInvertibleDegreeHomAt_abelClass _ (Over.mk f) _ d T Z
     (isProper_bcProj f T) (topologicalKrullDim_fiber_bcProj_le f hdim T) t
 
-omit [GeometricallyIrreducible f] in
+omit [AlgebraicGeometry.GeometricallyIrreducible f] in
 /-- **`γ_d` lands in `P^d`** ([Stacks, Tag 0BA0] (4)). -/
 theorem range_abelMorphismFull_subset_degreeLocus {d : ℕ} {H : Over (Spec (.of k))}
     (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f) H d) :
@@ -82,7 +82,7 @@ def abelMorphismDegree {d : ℕ} {H : Over (Spec (.of k))}
       rw [Scheme.Opens.range_ι]
       exact range_abelMorphismFull_subset_degreeLocus f hdim σ hσ P e hH)
 
-omit [GeometricallyIrreducible f] in
+omit [AlgebraicGeometry.GeometricallyIrreducible f] in
 /-- Composing `γ_d : Hilb^d ⟶ P^d` with the inclusion `P^d ⊆ P` recovers the Abel morphism
 `Hilb^d ⟶ P`. -/
 @[reassoc (attr := simp)]
@@ -92,7 +92,7 @@ theorem abelMorphismDegree_ι {d : ℕ} {H : Over (Spec (.of k))}
       (abelMorphismFull f σ hσ hH P e).left :=
   IsOpenImmersion.lift_fac _ _ _
 
-omit [GeometricallyIrreducible f] in
+omit [AlgebraicGeometry.GeometricallyIrreducible f] in
 /-- The morphism `γ_d : Hilb^d ⟶ P^d` is a morphism over `Spec k`. -/
 theorem abelMorphismDegree_over {d : ℕ} {H : Over (Spec (.of k))}
     (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f) H d) :
@@ -103,7 +103,7 @@ theorem abelMorphismDegree_over {d : ℕ} {H : Over (Spec (.of k))}
 include hdimX in
 /-- **[Stacks, Tag 0BA0] (5), surjectivity**: for `d ≥ g` the image of `γ_d` is `P^d`. -/
 theorem range_abelMorphismFull_eq_degreeLocus {d : ℕ} {H : Over (Spec (.of k))}
-    (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f) H d) (hd : genus f ≤ d) :
+    (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f) H d) (hd : AlgebraicGeometry.genus f ≤ d) :
     Set.range (abelMorphismFull f σ hσ hH P e).left =
       (degreeLocus f hdim σ hσ P e d : Set P.X.left) :=
   (range_abelMorphismFull_subset_degreeLocus f hdim σ hσ P e hH).antisymm
@@ -112,7 +112,7 @@ theorem range_abelMorphismFull_eq_degreeLocus {d : ℕ} {H : Over (Spec (.of k))
 include hdimX in
 /-- **[Stacks, Tag 0BA0] (5), surjectivity**: for `d ≥ g`, `γ_d : Hilb^d ⟶ P^d` is surjective. -/
 theorem surjective_abelMorphismDegree {d : ℕ} {H : Over (Spec (.of k))}
-    (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f) H d) (hd : genus f ≤ d) :
+    (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f) H d) (hd : AlgebraicGeometry.genus f ≤ d) :
     Surjective (abelMorphismDegree f hdim σ hσ P e hH) := by
   refine ⟨fun p => ?_⟩
   obtain ⟨h, hh⟩ := degreeLocus_subset_range_abelMorphismFull f hdimX hdim σ hσ P e hH hd p.property
@@ -129,14 +129,14 @@ theorem irreducibleSpace_hilbert (H : ℕ → Over (Spec (.of k)))
     IrreducibleSpace (H d).left := by
   have : SmoothOfRelativeDimension 1 (Over.mk f).hom := ‹SmoothOfRelativeDimension 1 f›
   have : IsSeparated (Over.mk f).hom := (inferInstance : IsSeparated f)
-  have : GeometricallyIrreducible (Over.mk f).hom := ‹GeometricallyIrreducible f›
+  have : AlgebraicGeometry.GeometricallyIrreducible (Over.mk f).hom := ‹AlgebraicGeometry.GeometricallyIrreducible f›
   have : UniversallyOpen (Over.mk f).hom := (inferInstance : UniversallyOpen f)
   have := Stacks.Scheme.irreducibleSpace_fibrePower (Over.mk f) d
   have hs := Stacks.Chow.surjective_of_isFiniteLocallyFreeOfRank
     (Stacks.Hilbert.symmetricPowerMap hH d).left (Nat.factorial_pos d)
   exact hs.surj.irreducibleSpace (Stacks.Hilbert.symmetricPowerMap hH d).left.continuous
 
-omit [GeometricallyIrreducible f] in
+omit [AlgebraicGeometry.GeometricallyIrreducible f] in
 include hdimX in
 /-- **The chart of [Stacks, Tag 0B9Z] is the Abel morphism on `W`.** Given the claim of
 [Stacks, Tag 0B9X] and [Stacks, Tag 0B9Y], there is a nonempty open `W ⊆ Hilb^g` on which `γ_g`
@@ -145,47 +145,47 @@ theorem exists_nonempty_isOpenImmersion_abelMorphismFull (H : ℕ → Over (Spec
     (hH : ∀ d, Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f) (H d) d)
     (hexists : ∀ (T : Over (Spec (.of k))) (c : Stacks.Picard.ofScheme (bc f T)),
       HasInvertibleDirectImage f T c →
-        ∃ (Z : Stacks.Hilbert.HilbertFamily (Over.mk f) T (genus f))
+        ∃ (Z : Stacks.Hilbert.HilbertFamily (Over.mk f) T (AlgebraicGeometry.genus f))
           (n : Stacks.Picard.ofScheme T.left),
           abelClass f Z = c + Stacks.Picard.schemePullbackClass (bcProj f T) n)
     (huniq : ∀ (T : Over (Spec (.of k)))
-      (Z Z' : Stacks.Hilbert.HilbertFamily (Over.mk f) T (genus f)),
+      (Z Z' : Stacks.Hilbert.HilbertFamily (Over.mk f) T (AlgebraicGeometry.genus f)),
       HasInvertibleDirectImage f T (abelClass f Z) →
         (∃ n : Stacks.Picard.ofScheme T.left,
           abelClass f Z' = abelClass f Z + Stacks.Picard.schemePullbackClass (bcProj f T) n) →
           Z = Z')
     (h0B9Y : ∀ (K : Type u) [Field K] [Algebra k K]
-      (c : Stacks.Picard.ofScheme (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))))),
+      (c : Stacks.Picard.ofScheme (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))))),
       ∃ c₀ : Stacks.Picard.ofScheme X,
-        Module.finrank K (cohomologyOverField K
+        Module.finrank K (AlgebraicGeometry.cohomologyOverField K
           (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
           (Stacks.Picard.picardRepresentative _ (c +
             Stacks.Picard.schemePullbackClass
               (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) c₀)).obj 0) = 1 ∧
-        IsZero (cohomologyOverField K
+        IsZero (AlgebraicGeometry.cohomologyOverField K
           (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
           (Stacks.Picard.picardRepresentative _ (c +
             Stacks.Picard.schemePullbackClass
               (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) c₀)).obj 1)) :
-    ∃ W : (H (genus f)).left.Opens, Nonempty W ∧
-      IsOpenImmersion (W.ι ≫ (abelMorphismFull f σ hσ (hH (genus f)) P e).left) := by
+    ∃ W : (H (AlgebraicGeometry.genus f)).left.Opens, Nonempty W ∧
+      IsOpenImmersion (W.ι ≫ (abelMorphismFull f σ hσ (hH (AlgebraicGeometry.genus f)) P e).left) := by
   obtain ⟨W, R, hR⟩ := exists_representableBy_cohomologySubfunctor_spec f σ hσ
     (perfectDerivedPushforward_of_baseChange baseChangeDerivedPushforward)
-    baseChangeDerivedPushforward 0 (hH (genus f)) hexists huniq
+    baseChangeDerivedPushforward 0 (hH (AlgebraicGeometry.genus f)) hexists huniq
   have hopen := (isOpenSubfunctor_cohomologySubfunctor f σ hσ
     (perfectDerivedPushforward_of_baseChange baseChangeDerivedPushforward)
     baseChangeDerivedPushforward 0).isOpenImmersion_presheaf_ι
   have hfield := exists_translate_mem_cohomologySubfunctor f hdimX σ hσ h0B9Y
-  obtain ⟨j, hjo, hj⟩ := exists_isOpenImmersion_chart P e _ _ (Functor.representableByEquiv R) hopen
-  have hjγ : j = chartι W ≫ abelMorphismFull f σ hσ (hH (genus f)) P e := by
-    have hinj : ∀ x : Over.mk (W.ι ≫ (H (genus f)).hom) ⟶ P.X,
+  obtain ⟨j, hjo, hj⟩ := AlgebraicGeometry.exists_isOpenImmersion_chart P e _ _ (Functor.representableByEquiv R) hopen
+  have hjγ : j = chartι W ≫ abelMorphismFull f σ hσ (hH (AlgebraicGeometry.genus f)) P e := by
+    have hinj : ∀ x : Over.mk (W.ι ≫ (H (AlgebraicGeometry.genus f)).hom) ⟶ P.X,
         (e.inv.app (op _)).hom ((e.hom.app (op _)).hom x) = x := fun x => by
       change ((e.hom ≫ e.inv).app (op _)).hom x = x
       rw [e.hom_inv_id]; rfl
-    have h1 := congrArg (fun φ => φ.app (op (Over.mk (W.ι ≫ (H (genus f)).hom)))
-      (𝟙 (Over.mk (W.ι ≫ (H (genus f)).hom)))) hj
+    have h1 := congrArg (fun φ => φ.app (op (Over.mk (W.ι ≫ (H (AlgebraicGeometry.genus f)).hom)))
+      (𝟙 (Over.mk (W.ι ≫ (H (AlgebraicGeometry.genus f)).hom)))) hj
     have h2 : (e.hom.app (op _)).hom j =
-        (e.hom.app (op _)).hom (chartι W ≫ abelMorphismFull f σ hσ (hH (genus f)) P e) := by
+        (e.hom.app (op _)).hom (chartι W ≫ abelMorphismFull f σ hσ (hH (AlgebraicGeometry.genus f)) P e) := by
       rw [← Category.id_comp j]
       refine h1.trans ?_
       change (R.homEquiv (𝟙 _)).val = _
@@ -193,12 +193,12 @@ theorem exists_nonempty_isOpenImmersion_abelMorphismFull (H : ℕ → Over (Spec
       rw [hR, abelMorphismFull_spec, smallEquiv_abelElementFull, Category.id_comp]
     rw [← hinj j, h2, hinj]
   refine ⟨W, ?_, ?_⟩
-  · obtain ⟨r, a, -⟩ := exists_translate_mem_range P e _ _ (Functor.representableByEquiv R) j hj
+  · obtain ⟨r, a, -⟩ := AlgebraicGeometry.exists_translate_mem_range P e _ _ (Functor.representableByEquiv R) j hj
       hfield (((e.inv.app (op (Over.mk (𝟙 (Spec (.of k)))))).hom 1).left
         (show PrimeSpectrum k from IsLocalRing.closedPoint k))
     exact ⟨a⟩
-  · have : (chartι W ≫ abelMorphismFull f σ hσ (hH (genus f)) P e).left =
-        W.ι ≫ (abelMorphismFull f σ hσ (hH (genus f)) P e).left := rfl
+  · have : (chartι W ≫ abelMorphismFull f σ hσ (hH (AlgebraicGeometry.genus f)) P e).left =
+        W.ι ≫ (abelMorphismFull f σ hσ (hH (AlgebraicGeometry.genus f)) P e).left := rfl
     rw [← this, ← hjγ]
     exact hjo
 
@@ -211,46 +211,46 @@ theorem isBirational_abelMorphismDegree (H : ℕ → Over (Spec (.of k)))
     (hH : ∀ d, Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f) (H d) d)
     (hexists : ∀ (T : Over (Spec (.of k))) (c : Stacks.Picard.ofScheme (bc f T)),
       HasInvertibleDirectImage f T c →
-        ∃ (Z : Stacks.Hilbert.HilbertFamily (Over.mk f) T (genus f))
+        ∃ (Z : Stacks.Hilbert.HilbertFamily (Over.mk f) T (AlgebraicGeometry.genus f))
           (n : Stacks.Picard.ofScheme T.left),
           abelClass f Z = c + Stacks.Picard.schemePullbackClass (bcProj f T) n)
     (huniq : ∀ (T : Over (Spec (.of k)))
-      (Z Z' : Stacks.Hilbert.HilbertFamily (Over.mk f) T (genus f)),
+      (Z Z' : Stacks.Hilbert.HilbertFamily (Over.mk f) T (AlgebraicGeometry.genus f)),
       HasInvertibleDirectImage f T (abelClass f Z) →
         (∃ n : Stacks.Picard.ofScheme T.left,
           abelClass f Z' = abelClass f Z + Stacks.Picard.schemePullbackClass (bcProj f T) n) →
           Z = Z')
     (h0B9Y : ∀ (K : Type u) [Field K] [Algebra k K]
-      (c : Stacks.Picard.ofScheme (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))))),
+      (c : Stacks.Picard.ofScheme (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))))),
       ∃ c₀ : Stacks.Picard.ofScheme X,
-        Module.finrank K (cohomologyOverField K
+        Module.finrank K (AlgebraicGeometry.cohomologyOverField K
           (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
           (Stacks.Picard.picardRepresentative _ (c +
             Stacks.Picard.schemePullbackClass
               (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) c₀)).obj 0) = 1 ∧
-        IsZero (cohomologyOverField K
+        IsZero (AlgebraicGeometry.cohomologyOverField K
           (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
           (Stacks.Picard.picardRepresentative _ (c +
             Stacks.Picard.schemePullbackClass
               (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) c₀)).obj 1)) :
-    IsBirational (abelMorphismDegree f hdim σ hσ P e (hH (genus f))) := by
+    AlgebraicGeometry.IsBirational (abelMorphismDegree f hdim σ hσ P e (hH (AlgebraicGeometry.genus f))) := by
   obtain ⟨W, hW, hWo⟩ := exists_nonempty_isOpenImmersion_abelMorphismFull f hdimX σ hσ P e H hH
     hexists huniq h0B9Y
-  set γ := abelMorphismDegree f hdim σ hσ P e (hH (genus f))
-  have := irreducibleSpace_hilbert f H hH (genus f)
-  have hsurj := surjective_abelMorphismDegree f hdimX hdim σ hσ P e (hH (genus f)) le_rfl
-  have : IrreducibleSpace (degreeLocus f hdim σ hσ P e (genus f)).toScheme :=
+  set γ := abelMorphismDegree f hdim σ hσ P e (hH (AlgebraicGeometry.genus f))
+  have := irreducibleSpace_hilbert f H hH (AlgebraicGeometry.genus f)
+  have hsurj := surjective_abelMorphismDegree f hdimX hdim σ hσ P e (hH (AlgebraicGeometry.genus f)) le_rfl
+  have : IrreducibleSpace (degreeLocus f hdim σ hσ P e (AlgebraicGeometry.genus f)).toScheme :=
     hsurj.surj.irreducibleSpace γ.continuous
-  have hcomp : (W.ι ≫ γ) ≫ (degreeLocus f hdim σ hσ P e (genus f)).ι =
-      W.ι ≫ (abelMorphismFull f σ hσ (hH (genus f)) P e).left := by
+  have hcomp : (W.ι ≫ γ) ≫ (degreeLocus f hdim σ hσ P e (AlgebraicGeometry.genus f)).ι =
+      W.ι ≫ (abelMorphismFull f σ hσ (hH (AlgebraicGeometry.genus f)) P e).left := by
     rw [Category.assoc, abelMorphismDegree_ι]
-  have : IsOpenImmersion ((W.ι ≫ γ) ≫ (degreeLocus f hdim σ hσ P e (genus f)).ι) := by
+  have : IsOpenImmersion ((W.ι ≫ γ) ≫ (degreeLocus f hdim σ hσ P e (AlgebraicGeometry.genus f)).ι) := by
     rw [hcomp]; exact hWo
   have : IsOpenImmersion (W.ι ≫ γ) :=
-    IsOpenImmersion.of_comp _ (degreeLocus f hdim σ hσ P e (genus f)).ι
+    IsOpenImmersion.of_comp _ (degreeLocus f hdim σ hσ P e (AlgebraicGeometry.genus f)).ι
   have : IrreducibleSpace W.toScheme :=
-    have hpre : IsPreirreducible (W : Set (H (genus f)).left) :=
-      (PreirreducibleSpace.isPreirreducible_univ (X := ((H (genus f)).left : Type u))).open_subset
+    have hpre : IsPreirreducible (W : Set (H (AlgebraicGeometry.genus f)).left) :=
+      (PreirreducibleSpace.isPreirreducible_univ (X := ((H (AlgebraicGeometry.genus f)).left : Type u))).open_subset
         W.is_open' (Set.subset_univ _)
     let x := Classical.arbitrary (α := (W : Type u))
     isIrreducible_iff_irreducibleSpace.mp ⟨⟨x.val, x.property⟩, hpre⟩

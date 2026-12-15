@@ -23,35 +23,38 @@ and, over each of its members `S i`, affine open coverings of the inverse images
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u v w t
 
 namespace AlgebraicGeometry.Scheme.Pullback
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Pullback
 
 /-- Every member of the open cover of a fibre product assembled from affine open covers over an
 affine open cover of the base is affine. -/
 @[stacks 01JS, ega "III 6.5.2" "more general", ega "III 6.6.4" "partial"]
 theorem isAffine_openCoverOfBase_bind_openCoverOfLeftRight
-    {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
-    (𝒰 : Scheme.OpenCover.{v} S)
-    (𝒱 : ∀ i : 𝒰.I₀, Scheme.OpenCover.{w} (pullback f (𝒰.f i)))
-    (𝒲 : ∀ i : 𝒰.I₀, Scheme.OpenCover.{t} (pullback g (𝒰.f i)))
-    (h𝒰 : ∀ i, IsAffine (𝒰.X i))
-    (h𝒱 : ∀ i j, IsAffine ((𝒱 i).X j))
-    (h𝒲 : ∀ i k, IsAffine ((𝒲 i).X k)) :
-    ∀ a : ((Scheme.Pullback.openCoverOfBase 𝒰 f g).bind fun i =>
-      Scheme.Pullback.openCoverOfLeftRight (𝒱 i) (𝒲 i)
+    {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+    (𝒰 : AlgebraicGeometry.Scheme.OpenCover.{v} S)
+    (𝒱 : ∀ i : 𝒰.I₀, AlgebraicGeometry.Scheme.OpenCover.{w} (pullback f (𝒰.f i)))
+    (𝒲 : ∀ i : 𝒰.I₀, AlgebraicGeometry.Scheme.OpenCover.{t} (pullback g (𝒰.f i)))
+    (h𝒰 : ∀ i, AlgebraicGeometry.IsAffine (𝒰.X i))
+    (h𝒱 : ∀ i j, AlgebraicGeometry.IsAffine ((𝒱 i).X j))
+    (h𝒲 : ∀ i k, AlgebraicGeometry.IsAffine ((𝒲 i).X k)) :
+    ∀ a : ((AlgebraicGeometry.Scheme.Pullback.openCoverOfBase 𝒰 f g).bind fun i =>
+      AlgebraicGeometry.Scheme.Pullback.openCoverOfLeftRight (𝒱 i) (𝒲 i)
         (pullback.snd f (𝒰.f i)) (pullback.snd g (𝒰.f i))).I₀,
-      IsAffine (((Scheme.Pullback.openCoverOfBase 𝒰 f g).bind fun i =>
-        Scheme.Pullback.openCoverOfLeftRight (𝒱 i) (𝒲 i)
+      AlgebraicGeometry.IsAffine (((AlgebraicGeometry.Scheme.Pullback.openCoverOfBase 𝒰 f g).bind fun i =>
+        AlgebraicGeometry.Scheme.Pullback.openCoverOfLeftRight (𝒱 i) (𝒲 i)
           (pullback.snd f (𝒰.f i)) (pullback.snd g (𝒰.f i))).X a) := by
   rintro ⟨i, j, k⟩
   have := h𝒰 i
   have := h𝒱 i j
   have := h𝒲 i k
-  change IsAffine (pullback ((𝒱 i).f j ≫ pullback.snd f (𝒰.f i))
+  change AlgebraicGeometry.IsAffine (pullback ((𝒱 i).f j ≫ pullback.snd f (𝒰.f i))
     ((𝒲 i).f k ≫ pullback.snd g (𝒰.f i)))
   infer_instance
 
 end AlgebraicGeometry.Scheme.Pullback
+end Stacks

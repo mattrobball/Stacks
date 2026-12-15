@@ -56,9 +56,10 @@ size of the neighbourhood.
 * [Stacks Project, Tag 04T7](https://stacks.math.columbia.edu/tag/04T7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 open Stacks.Groupoids.GroupoidScheme
 
 universe u
@@ -117,11 +118,11 @@ theorem exists_affineEtale_isAlgebraicSpaceAtlasSizeLE_restrictedQuotient
     (u : G.objects.left) :
     ∃ (U' : Over S) (g : U' ⟶ G.objects),
       IsAffine U'.left ∧ Etale g.left ∧ (∃ y, g.left.base y = u) ∧
-        U'.left.size ≤ G.objects.left.size ∧
+        (AlgebraicGeometry.Scheme.size U'.left) ≤ (AlgebraicGeometry.Scheme.size G.objects.left) ∧
         Space.IsAlgebraicSpaceAtlasSizeLE B S hS
           (Stacks.Groupoids.quotientSheaf (BigFppfOver.topology B S hS)
             (Over.post B.inclusion)
-            (PreRelation.restrict (groupoidPreRelation G) g)).obj G.objects.left.size := by
+            (PreRelation.restrict (groupoidPreRelation G) g)).obj (AlgebraicGeometry.Scheme.size G.objects.left) := by
   classical
   -- the relation is a monomorphism, so the arrow scheme is a separated scheme in the site
   have _ : JointlyMono₂ G.target G.source := jointlyMono₂_of_isEquivalenceRelation G
@@ -142,7 +143,7 @@ theorem exists_affineEtale_isAlgebraicSpaceAtlasSizeLE_restrictedQuotient
       sourceQuasiFiniteAtIdentity :=
         (forall_quasiFiniteAt_iff G.source.left).mpr ⟨inferInstance, inferInstance⟩ _ }
   -- the three site-membership hypotheses of Tag 04S0
-  have hP : B.Contains (pullback G.source G.target).left :=
+  have hP : B.Contains (Limits.pullback G.source G.target).left :=
     (Scheme.size_congr ((IsPullback.of_hasPullback G.source G.target).map
       (Over.forget S)).isoPullback).trans_lt (Scheme.size_pullback_lt _ _ hR hR)
   obtain ⟨U₁, gp, R₁, U₂, jj, u₂, -, -, haff, -, het, hpt, -, -, hqsplit⟩ :=
@@ -150,12 +151,12 @@ theorem exists_affineEtale_isAlgebraicSpaceAtlasSizeLE_restrictedQuotient
       (Scheme.size_lt_of_mono_quasiCompact (G.objects.left.fromSpecResidueField u) hU)
   set g : U₂ ⟶ G.objects := jj ≫ R₁.hom.mapObjects
   obtain ⟨_, -, _⟩ := Etale.iff_flat_and_formallyUnramified.mp het
-  have hgsize : U₂.left.size ≤ G.objects.left.size := Scheme.size_le_of_locallyOfFiniteType g.left
+  have hgsize : (AlgebraicGeometry.Scheme.size U₂.left) ≤ (AlgebraicGeometry.Scheme.size G.objects.left) := Scheme.size_le_of_locallyOfFiniteType g.left
   -- the restriction of the groupoid along the neighbourhood
   set Gr := GroupoidScheme.restrict G g
   have hGrobj : Gr.groupoid.objects.left = U₂.left := congrArg Over.left Gr.objects_eq
   have _ : IsAffine Gr.groupoid.objects.left := by rwa [hGrobj]
-  have hGrsize : Gr.groupoid.objects.left.size ≤ G.objects.left.size := by rwa [hGrobj]
+  have hGrsize : (AlgebraicGeometry.Scheme.size Gr.groupoid.objects.left) ≤ (AlgebraicGeometry.Scheme.size G.objects.left) := by rwa [hGrobj]
   have _ := restriction_isEquivalenceRelation G g Gr
   have _ : Flat Gr.groupoid.source.left :=
     property_restriction_source @Flat G g Gr
@@ -177,3 +178,4 @@ theorem exists_affineEtale_isAlgebraicSpaceAtlasSizeLE_restrictedQuotient
 end AlgebraicGeometry
 
 end
+end Stacks

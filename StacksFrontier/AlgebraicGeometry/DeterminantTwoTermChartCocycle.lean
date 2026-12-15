@@ -55,12 +55,13 @@ one for `V' ≤ W` followed by the one for `V ≤ V'`.
 * [Stacks Project, Section 6.33 (Tag 00AM)](https://stacks.math.columbia.edu/tag/00AM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CochainComplex.DerivedExtensionScalars
-open scoped TensorProduct
-open TensorProduct.AlgebraTensorModule (cancelBaseChange)
+open scoped _root_.TensorProduct
+open _root_.TensorProduct.AlgebraTensorModule (cancelBaseChange)
 
 universe u
 
@@ -469,10 +470,11 @@ end TwoTermDeterminant
 /-! ### The chart comparison over the rings -/
 
 namespace AlgebraicGeometry.DeterminantTwoTerm
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The two spellings of the determinant of an isomorphism of perfect two-term objects agree:
 `AlgebraicGeometry.DeterminantTwoTerm.detLinearEquivOfIso` is
@@ -498,7 +500,7 @@ smaller chart with the derived extension of scalars of the chart complex of the 
 theorem chartDetModuleIso_eq (L : PerfectTwoTermAmplitude X) {V W : X.affineOpens} (h : V ≤ W) :
     chartDetModuleIso L h =
       TwoTermDeterminant.detBaseChangeIso (affineRestriction X h).hom
-        (V.property.moduleFlat_presheaf_map W.property (AffineOpensGlue.coe_le_coe h))
+        ((IsAffineOpen.moduleFlat_presheaf_map V.property W.property (AffineOpensGlue.coe_le_coe h)))
         (chartComplex L W) (chartComplex L V)
         (sourceComplexRestrictionIso V.property W.property (AffineOpensGlue.coe_le_coe h) L) :=
   rfl
@@ -506,3 +508,4 @@ theorem chartDetModuleIso_eq (L : PerfectTwoTermAmplitude X) {V W : X.affineOpen
 end AlgebraicGeometry.DeterminantTwoTerm
 
 end
+end Stacks

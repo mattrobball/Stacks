@@ -38,12 +38,13 @@ monomorphism (`CategoryTheory.mono_of_epi_whiskerLeft_comp`): for `h : W ⟶ �
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory Limits
+open _root_.CategoryTheory MonoidalCategory Limits
 
 universe u
 
@@ -77,8 +78,9 @@ theorem mono_of_epi_whiskerLeft_comp {X E : C} (s : 𝟙_ C ⟶ E) (χ : X ⊗ E
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] modulesMonoidalCategory modulesBraidedCategory modulesMonoidalClosed
   modulesMonoidalPreadditive
@@ -178,7 +180,7 @@ theorem exists_shortExact_modulePullback_of_tensorUnit
     rw [hfac]
     exact @epi_comp _ _ _ _ _ _ (IsIso.epi_of_iso _) _
       (@epi_comp _ _ _ _ _ _ hΦe _ (IsIso.epi_of_iso _))
-  have hs : Mono s := mono_of_epi_whiskerLeft_comp s χ fun W => epi_whiskerRight_modules _ W
+  have hs : Mono s := CategoryTheory.mono_of_epi_whiskerLeft_comp s χ fun W => epi_whiskerRight_modules _ W
   have hmono : Mono (Φ.map i) := by
     have : Φ.map i = inv (Functor.LaxMonoidal.ε Φ) ≫ s := by simp [s]
     rw [this]
@@ -200,3 +202,4 @@ theorem exists_shortExact_modulePullback_of_tensorUnit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

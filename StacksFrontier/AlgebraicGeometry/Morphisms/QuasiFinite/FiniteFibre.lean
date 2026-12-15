@@ -58,6 +58,7 @@ equivalence of conjunctions in which the first two conditions are common to both
 * [Stacks Project, Tag 02NH](https://stacks.math.columbia.edu/tag/02NH)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -65,11 +66,12 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 02NG.** If the set-theoretic fibre of `f` over `s` is finite, then so
 is the scheme-theoretic fibre: the two are homeomorphic. -/
 @[stacks 02NG "the fibre is finite"]
-theorem finite_fiber_of_finite_preimage {X S : Scheme.{u}} (f : X ⟶ S) (s : S)
+theorem finite_fiber_of_finite_preimage {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (s : S)
     (hfin : (f ⁻¹' {s}).Finite) : Finite (f.fiber s) :=
   have : Finite (f ⁻¹' {s}) := hfin.to_subtype
   Finite.of_equiv _ (f.fiberHomeo s).toEquiv.symm
@@ -78,8 +80,8 @@ theorem finite_fiber_of_finite_preimage {X S : Scheme.{u}} (f : X ⟶ S) (s : S)
 a set is a discrete topological space: it is locally of finite type over the residue field at the
 base point, hence Jacobson, and a finite Jacobson space is discrete. -/
 @[stacks 02NG "the fibre is discrete"]
-theorem discreteTopology_fiber_of_finite_preimage {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (s : S) (hfin : (f ⁻¹' {s}).Finite) :
+theorem discreteTopology_fiber_of_finite_preimage {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (s : S) (hfin : (f ⁻¹' {s}).Finite) :
     DiscreteTopology (f.fiber s) :=
   have : Finite (f.fiber s) := finite_fiber_of_finite_preimage f s hfin
   inferInstance
@@ -88,7 +90,7 @@ theorem discreteTopology_fiber_of_finite_preimage {X S : Scheme.{u}} (f : X ⟶ 
 quasi-finite at every point lying over `s`: the point is isolated in the fibre, because the fibre
 is discrete. -/
 @[stacks 02NG "quasi-finite at every point over the base point"]
-theorem quasiFiniteAt_of_finite_preimage {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+theorem quasiFiniteAt_of_finite_preimage {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (s : S) (hfin : (f ⁻¹' {s}).Finite) (x : X) (hx : f x = s) : quasiFiniteAt f x := by
   subst hx
   have := discreteTopology_fiber_of_finite_preimage f (f x) hfin
@@ -97,13 +99,14 @@ theorem quasiFiniteAt_of_finite_preimage {X S : Scheme.{u}} (f : X ⟶ S) [Local
 /-- **Stacks Project, Tag 02NH.** A morphism of schemes is quasi-finite exactly when it is
 locally of finite type, quasi-compact and all of its set-theoretic fibres are finite. -/
 @[stacks 02NH]
-theorem quasiFinite_conditions_iff_finite_fibers {X S : Scheme.{u}} (f : X ⟶ S) :
-    ((LocallyOfFiniteType f ∧ QuasiCompact f) ∧ LocallyQuasiFinite f) ↔
-      ((LocallyOfFiniteType f ∧ QuasiCompact f) ∧ ∀ s, (f ⁻¹' {s}).Finite) := by
+theorem quasiFinite_conditions_iff_finite_fibers {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
+    ((AlgebraicGeometry.LocallyOfFiniteType f ∧ AlgebraicGeometry.QuasiCompact f) ∧ AlgebraicGeometry.LocallyQuasiFinite f) ↔
+      ((AlgebraicGeometry.LocallyOfFiniteType f ∧ AlgebraicGeometry.QuasiCompact f) ∧ ∀ s, (f ⁻¹' {s}).Finite) := by
   constructor <;> rintro ⟨⟨hft, hqc⟩, h⟩ <;> let _ := hft <;> let _ := hqc
-  · exact ⟨⟨hft, hqc⟩, locallyQuasiFinite_iff_finite_preimage_singleton.mp h⟩
-  · exact ⟨⟨hft, hqc⟩, locallyQuasiFinite_iff_finite_preimage_singleton.mpr h⟩
+  · exact ⟨⟨hft, hqc⟩, AlgebraicGeometry.locallyQuasiFinite_iff_finite_preimage_singleton.mp h⟩
+  · exact ⟨⟨hft, hqc⟩, AlgebraicGeometry.locallyQuasiFinite_iff_finite_preimage_singleton.mpr h⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

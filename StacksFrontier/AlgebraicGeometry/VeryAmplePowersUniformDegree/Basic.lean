@@ -174,7 +174,7 @@ first component of relative ampleness, so it is never assumed separately.
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open Stacks.AmpleProjectiveImmersion
 
@@ -209,10 +209,10 @@ theorem immersionTwistGapUniform_iff :
       ∀ (A B : Scheme.{u}) (g : A ⟶ B) (N : A.Modules) [IsInvertibleModule A N],
         IsAmple A N → LocallyOfFiniteType g →
           ∃ d₀ : ℕ, 1 ≤ d₀ ∧ ∀ d : ℕ, d₀ ≤ d →
-            ∃ (n : ℕ) (i : A ⟶ projectiveSpaceOver n B),
+            ∃ (n : ℕ) (i : A ⟶ AlgebraicGeometry.projectiveSpaceOver n B),
               IsImmersion i ∧
               i ≫ pullback.fst (terminal.from B)
-                (terminal.from (projectiveSpaceAtUniverse.{u} n)) = g ∧
+                (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = g ∧
               Nonempty (tensorPowModule A N (d : ℤ) ≅
                 (Scheme.Modules.pullback i).obj (projectiveSpaceTwistingSheaf n B)) := by
   simp only [ImmersionTwistGapUniform, ImmersionTwistGap, EventualImmersionTwist,

@@ -22,15 +22,17 @@ carries no hypothesis, so `Is07VS` holds with nothing granted.
 * [Stacks Project, Tag 07VS](https://stacks.math.columbia.edu/tag/07VS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **`AlgebraicGeometry.FormalSpace.Is07VS` holds**, with nothing granted: it is the
 representable-source case of the library's Stacks 07VS,
@@ -45,3 +47,4 @@ theorem is07VS : Is07VS B S hS := by
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

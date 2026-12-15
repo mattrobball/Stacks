@@ -81,7 +81,7 @@ universe u
 namespace Stacks.Chow
 
 open Stacks.AlgebraicGeometry.ReflexiveModules (dualSheaf dualMap)
-open AlgebraicGeometry.VectorBundleKZero (pullbackDualSheafIso)
+open _root_.Stacks.AlgebraicGeometry.VectorBundleKZero (pullbackDualSheafIso)
 open Stacks.StalkFreeBridge (finiteLocallyFree_isFiniteLocallyFree)
 
 /-! ### The sign scaling of total classes -/

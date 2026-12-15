@@ -68,7 +68,8 @@ carried inside the hypotheses on `P`, in the shape
 Hilbert function, numerical polynomial, ideal of definition, degree, length
 -/
 
-open Filter IsLocalRing Polynomial
+namespace Stacks
+open Filter IsLocalRing _root_.Polynomial
 open _root_.Stacks.HilbertFunction.NumericalPoly
 
 /-! ### Uniqueness and comparison of computing polynomials -/
@@ -80,7 +81,7 @@ private lemma degree_le_of_eventually_eval_le {p q : ℚ[X]}
     (hp : ∀ᶠ n : ℕ in atTop, 0 ≤ p.eval (n : ℚ))
     (hpq : ∀ᶠ n : ℕ in atTop, p.eval (n : ℚ) ≤ q.eval (n : ℚ)) : p.degree ≤ q.degree := by
   rcases eq_or_ne q 0 with rfl | hq
-  · refine le_of_eq (congrArg Polynomial.degree (eq_of_eventually_eval_natCast_eq ?_))
+  · refine le_of_eq (congrArg Polynomial.degree (Polynomial.eq_of_eventually_eval_natCast_eq ?_))
     filter_upwards [hp, hpq] with n h1 h2
     simp only [eval_zero] at h2 ⊢
     linarith
@@ -194,7 +195,7 @@ private lemma eq_delta_of_computes_phi {R : Type*} [CommRing R] (I : Ideal R)
       Module.length R (M ⧸ (I ^ (n + 1) • (⊤ : Submodule R M))) = q ∧
         Q.eval (n : ℚ) = (q : ℚ)) :
     P = Q - Q.comp (X - C 1) := by
-  refine eq_of_eventually_eval_natCast_eq ?_
+  refine Polynomial.eq_of_eventually_eval_natCast_eq ?_
   obtain ⟨N₁, hN₁⟩ := eventually_atTop.mp hP
   obtain ⟨N₂, hN₂⟩ := eventually_atTop.mp hQ
   refine eventually_atTop.mpr ⟨max N₁ (N₂ + 1), fun n hn => ?_⟩
@@ -307,3 +308,4 @@ public theorem Ideal.exists_degree_eq_of_eventually_eval_eq_length_quotient_smul
   · intro hP
     exact degree_eq_degree_of_computes_chi M I (maximalIdeal R) hI (radical_maximalIdeal R)
       P Qm hP hQm
+end Stacks

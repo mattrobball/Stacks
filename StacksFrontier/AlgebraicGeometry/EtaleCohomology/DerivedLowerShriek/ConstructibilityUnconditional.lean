@@ -42,8 +42,8 @@ universe u
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
   etaleModuleInverseImage_preservesFiniteLimits etaleModuleInverseImage_preservesFiniteColimits
 
 attribute [-instance] hasSheafifyEtale
@@ -62,14 +62,14 @@ local macro "h0GKV%" : term =>
 local macro "h09YU%" : term =>
   `(fun Λ _ _ _ _ _ _ Dg c hX hc haff hqc hqs => by
     have := Stacks.ULiftTransport.isNoetherianRing_ulift (R := Λ)
-    exact smallEtaleStagesEssSurj_isConstructibleModuleSheaf_of_ringEquiv _ Λ ULift.ringEquiv Dg c
+    exact _root_.Stacks.AlgebraicGeometry.smallEtaleStagesEssSurj_isConstructibleModuleSheaf_of_ringEquiv _ Λ ULift.ringEquiv Dg c
       hX hc haff hqc hqs)
 
 /-! ### Stacks 0GKY, 0GKZ, 0GL0 and the constructibility input -/
 
 section Unconditional
 
-variable (B : BigEtaleSite.{u})
+variable (B : AlgebraicGeometry.BigEtaleSite.{u})
 
 /-- **`Stacks.EtaleCohomology.LowerShriekConstructibilityInput` holds** (Stacks 0GL0 for sheaves
 over a Noetherian base): for `f : X ⟶ Y` separated of finite type with `Y` Noetherian, a
@@ -90,7 +90,7 @@ compactification j of f"]
 theorem isConstructibleEtaleModule_homology_derivedLowerShriek_of_isConstructible
     {X Y : B.Scheme} [CompactSpace Y.obj] [QuasiSeparatedSpace Y.obj] (f : X.obj ⟶ Y.obj)
     [IsSeparated f] [LocallyOfFinitePresentation f] [QuasiCompact f]
-    (j : CompactificationOf (Over.mk f)) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] :
     (∀ K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X.obj),
       (∀ q : ℤ, IsBigSiteConstructibleEtaleModule B X Λ
           ((DerivedCategory.Plus.homologyFunctor _ q).obj K) ∧
@@ -120,7 +120,7 @@ torsion order or the residue characteristics of Y; A¹_Y given as X with an isom
 theorem isConstructibleEtaleModule_homology_derivedLowerShriek_affineLine
     (Y : B.Scheme) [IsAffine Y.obj] (X : B.Scheme)
     (ι : X.obj ⟶ AffineSpace (ULift.{u} (Fin 1)) Y.obj) [IsIso ι]
-    (j : CompactificationOf (Over.mk (ι ≫ AffineSpace (ULift.{u} (Fin 1)) Y.obj ↘ Y.obj)))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (ι ≫ AffineSpace (ULift.{u} (Fin 1)) Y.obj ↘ Y.obj)))
     (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] (F : EtaleModules.{u, 0} Λ X.obj)
     (hF : IsBigSiteConstructibleEtaleModule B X Λ F) (ht : IsTorsionEtaleModule Λ X.obj F) (k : ℤ) :
     IsBigSiteConstructibleEtaleModule B Y Λ ((DerivedCategory.Plus.homologyFunctor _ k).obj
@@ -136,9 +136,9 @@ is constructible. The source also assumes `Y` of finite dimension, which is not 
 @[stacks 0GKY "Y Noetherian affine (finite dimension not needed); U given with an open immersion \
 ι : U ⟶ A¹_Y; Λ torsion as m = 0 in Λ for some m > 0; Rf_! through any compactification j of f"]
 theorem isConstructibleEtaleModule_homology_derivedLowerShriek_openAffineLine
-    (Y : B.Scheme) [IsNoetherian Y.obj] [IsAffine Y.obj] (U : B.Scheme)
+    (Y : B.Scheme) [AlgebraicGeometry.IsNoetherian Y.obj] [IsAffine Y.obj] (U : B.Scheme)
     (ι : U.obj ⟶ AffineSpace (ULift.{u} (Fin 1)) Y.obj) [IsOpenImmersion ι]
-    (j : CompactificationOf (Over.mk (ι ≫ AffineSpace (ULift.{u} (Fin 1)) Y.obj ↘ Y.obj)))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (ι ≫ AffineSpace (ULift.{u} (Fin 1)) Y.obj ↘ Y.obj)))
     (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] (m : ℕ) (hm : 0 < m) (hΛ : (m : Λ) = 0)
     (F : EtaleModules.{u, 0} Λ U.obj)
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ U.obj.smallEtaleTopology F) (k : ℤ) :

@@ -43,15 +43,17 @@ the standing assumptions under which the source defines compactifications.
 * [Stacks Project, Tag 0F4C](https://stacks.math.columbia.edu/tag/0F4C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -68,22 +70,22 @@ quasi-compact and quasi-separated algebraic space of finite type over `Spec ℤ`
 `f : X ⟶ Y` be separated and of finite type. Then `f` has a compactification.
 
 Stacks 0F4B is the hypothesis `h0F4B`. -/
-theorem hasCompactification_of_isFiniteType_viewOverIntegers (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem hasCompactification_of_isFiniteType_viewOverIntegers (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (h0F4B : ∀ {U Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hU : IsAlgebraicSpace B S hS U),
       IsAlgebraicSpace B S hS Y → IsQuasiCompactSpace B S hS Y →
       IsAbsolutelyQuasiSeparated B S hS hZ Y →
-      IsFiniteType B (⊤_ Scheme.{u}) hZ (terminal.from (viewOverIntegers B S hS hZ Y)) →
+      IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (terminal.from (viewOverIntegers B S hS hZ Y)) →
       ∀ p : U ⟶ Y, IsSeparated B S hS p → IsFiniteType B S hS p →
       ∀ (U₂ : Subfunctor U) {U₁ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f₁ : U₁ ⟶ U),
         IsElementaryDistinguishedSquare B S hS hU U₂ f₁ →
         HasCompactification B S hS (f₁ ≫ p) → HasCompactification B S hS (U₂.ι ≫ p) →
         (letI := pointTopology B S hS U
-         DenseRange (pointsMap B S hS (pullback f₁ U₂.ι) (pullback.fst f₁ U₂.ι ≫ f₁))) →
+         DenseRange (pointsMap B S hS (Limits.pullback f₁ U₂.ι) (pullback.fst f₁ U₂.ι ≫ f₁))) →
         HasCompactification B S hS p)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (hYqc : IsQuasiCompactSpace B S hS Y)
     (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y)
-    (hYft : IsFiniteType B (⊤_ Scheme.{u}) hZ (terminal.from (viewOverIntegers B S hS hZ Y)))
+    (hYft : IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (terminal.from (viewOverIntegers B S hS hZ Y)))
     (f : X ⟶ Y) (hsep : IsSeparated B S hS f) (hft : IsFiniteType B S hS f) :
     HasCompactification B S hS f := by
   classical
@@ -154,7 +156,7 @@ theorem hasCompactification_of_isFiniteType_viewOverIntegers (hZ : B.Contains (�
       rw [Category.assoc, Subfunctor.toRange_ι]
       apply (cancel_mono W.ι).1
       rw [Category.assoc, Category.assoc, hk, pullback.condition]
-    let φ : pullback U.ι (f' ≫ W.ι) ⟶ pullback f' U₂.ι :=
+    let φ : Limits.pullback U.ι (f' ≫ W.ι) ⟶ Limits.pullback f' U₂.ι :=
       pullback.lift (pullback.snd _ _) (pullback.fst _ _ ≫ Subfunctor.toRange k) hcond
     have hφ : φ ≫ pullback.fst f' U₂.ι ≫ f' = pullback.fst U.ι (f' ≫ W.ι) ≫ k := by
       rw [pullback.condition, ← Category.assoc, pullback.lift_snd, Category.assoc,
@@ -174,3 +176,4 @@ theorem hasCompactification_of_isFiniteType_viewOverIntegers (hZ : B.Contains (�
 end AlgebraicGeometry.Space
 
 end
+end Stacks

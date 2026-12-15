@@ -71,9 +71,10 @@ assembled in `StacksFrontier/CategoryTheory/Sites/Simplicial/TotalMorphismOfTopo
 * [Stacks Project, Tag 03L5](https://stacks.math.columbia.edu/tag/03L5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -249,12 +250,12 @@ noncomputable def totalPushforwardRestrictIso
     (Grothendieck.ιCompMap h.hom (Opposite.op n)).hom
   letI : q.GuitartExact := Grothendieck.guitartExact_ιCompMap h.hom (Opposite.op n)
   change h.totalFunctor.sheafPushforwardCocontinuous (Type u) K K' ⋙
-      i'.sheafPullbackCocontinuous (Type u) Jn' K' ≅
-    i.sheafPullbackCocontinuous (Type u) Jn K ⋙ v.sheafPushforwardCocontinuous (Type u) Jn Jn'
+      (Functor.sheafPullbackCocontinuous i' (Type u) Jn' K') ≅
+    (Functor.sheafPullbackCocontinuous i (Type u) Jn K) ⋙ v.sheafPushforwardCocontinuous (Type u) Jn Jn'
   refine Functor.isoWhiskerLeft _
-      (i'.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Type u) Jn' K') ≪≫ ?_ ≪≫
+      ((Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous i' (Type u) Jn' K')) ≪≫ ?_ ≪≫
     Functor.isoWhiskerRight
-      (i.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Type u) Jn K).symm _
+      ((Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous i (Type u) Jn K)).symm _
   exact Functor.fullyFaithfulCancelRight (sheafToPresheaf Jn' (Type u))
     (Functor.isoWhiskerLeft (sheafToPresheaf K (Type u))
       (asIso (q.op.ranBaseChange (D := Type u))))
@@ -264,3 +265,4 @@ end CocontinuousSimplicialSite.Morphism
 end CategoryTheory
 
 end
+end Stacks

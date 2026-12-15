@@ -78,13 +78,15 @@ is one application away from it.
 * [Stacks Project, Tag 0APK](https://stacks.math.columbia.edu/tag/0APK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **The conclusion of Stacks 041Z from the three remaining obligations of Stacks 0APK.**
 Suppose that for every surjective flat quasi-compact morphism `g : T' ⟶ T` of affine schemes and
@@ -101,36 +103,36 @@ vacuously satisfied.
 
 **This is not Stacks 041Z and carries no tag**, since all three hypotheses are open. -/
 theorem isAffineHom_isLocalAtTarget_fpqc_of_legs_of_restrictOpen
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hlegs : ∀ {T T' : Scheme.{u}} {g : T' ⟶ T} (D : DescentDatum g) [IsAffine T]
-      [IsAffine T'] [Flat g] [Surjective g] [QuasiCompact g]
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hlegs : ∀ {T T' : AlgebraicGeometry.Scheme.{u}} {g : T' ⟶ T} (D : DescentDatum g) [AlgebraicGeometry.IsAffine T]
+      [AlgebraicGeometry.IsAffine T'] [AlgebraicGeometry.Flat g] [AlgebraicGeometry.Surjective g] [AlgebraicGeometry.QuasiCompact g]
       [IsIndQuasiAffineHom D.over.hom]
       (E : Set D.over.left) {I : Type u} [Nonempty I] (U : I → D.over.left.Opens)
       (_hU : ∀ i, IsCompact (U i : Set D.over.left))
       (_hE : E = ⋂ i, (U i : Set D.over.left)) (hEinv : D.IsTransitionInvariantSet E)
       (W : D.over.left.Opens) (_hWinv : D.IsTransitionInvariant W)
       (_hWE : (W : Set D.over.left) ⊆ E),
-      (Spec.map (Scheme.sectionsRingOnSubsetMap (pullback.fst (D.over.hom ≫ g) g) E
+      (AlgebraicGeometry.Spec.map (Scheme.sectionsRingOnSubsetMap (pullback.fst (D.over.hom ≫ g) g) E
             (⇑(pullback.fst (D.over.hom ≫ g) g) ⁻¹' E) (Set.Subset.refl _) ≫
           (D.transitionSectionsIso E
             (D.subset_preimage_transitionPullbackIso_hom_of_invariantSet E hEinv)
             (D.subset_preimage_transitionPullbackIso_inv_of_invariantSet E hEinv)).hom)).base ⁻¹'
           subsetΓSpecImage D.over.left E (W : Set D.over.left) =
-        (Spec.map (Scheme.sectionsRingOnSubsetMap (pullback.snd g (D.over.hom ≫ g)) E
+        (AlgebraicGeometry.Spec.map (Scheme.sectionsRingOnSubsetMap (pullback.snd g (D.over.hom ≫ g)) E
             (⇑(pullback.snd g (D.over.hom ≫ g)) ⁻¹' E) (Set.Subset.refl _))).base ⁻¹'
           subsetΓSpecImage D.over.left E (W : Set D.over.left))
-    (hrestrict : ∀ {T T' : Scheme.{u}} {g : T' ⟶ T} (D : DescentDatum g) [IsAffine T]
-      [IsAffine T'] [Flat g] [Surjective g] [QuasiCompact g]
+    (hrestrict : ∀ {T T' : AlgebraicGeometry.Scheme.{u}} {g : T' ⟶ T} (D : DescentDatum g) [AlgebraicGeometry.IsAffine T]
+      [AlgebraicGeometry.IsAffine T'] [AlgebraicGeometry.Flat g] [AlgebraicGeometry.Surjective g] [AlgebraicGeometry.QuasiCompact g]
       [IsIndQuasiAffineHom D.over.hom]
       (E : Set D.over.left)
-      [Algebra ↥Γ(T, ⊤) ↥Γ(T', ⊤)] [Algebra ↥Γ(T, ⊤) ↥(D.over.left.sectionsRingOnSubset E)]
-      [Algebra ↥Γ(T', ⊤) ↥(D.over.left.sectionsRingOnSubset E)]
-      [IsScalarTower ↥Γ(T, ⊤) ↥Γ(T', ⊤) ↥(D.over.left.sectionsRingOnSubset E)]
+      [Algebra ↥Γ(T, ⊤) ↥Γ(T', ⊤)] [Algebra ↥Γ(T, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))]
+      [Algebra ↥Γ(T', ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))]
+      [IsScalarTower ↥Γ(T, ⊤) ↥Γ(T', ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))]
       (hRA : CommRingCat.ofHom (algebraMap ↥Γ(T, ⊤) ↥Γ(T', ⊤)) = g.appTop)
-      (hRC : CommRingCat.ofHom (algebraMap ↥Γ(T, ⊤) ↥(D.over.left.sectionsRingOnSubset E)) =
-        (D.over.hom ≫ g).appTop ≫ D.over.left.topToSubset E)
-      (hAC : CommRingCat.ofHom (algebraMap ↥Γ(T', ⊤) ↥(D.over.left.sectionsRingOnSubset E)) =
-        D.over.hom.appTop ≫ D.over.left.topToSubset E)
+      (hRC : CommRingCat.ofHom (algebraMap ↥Γ(T, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))) =
+        (D.over.hom ≫ g).appTop ≫ (AlgebraicGeometry.Scheme.topToSubset D.over.left E))
+      (hAC : CommRingCat.ofHom (algebraMap ↥Γ(T', ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))) =
+        D.over.hom.appTop ≫ (AlgebraicGeometry.Scheme.topToSubset D.over.left E))
       [QuasiSeparatedSpace D.over.left] {I : Type u} [Nonempty I] (U : I → D.over.left.Opens)
       (hU : ∀ i, IsCompact (U i : Set D.over.left)) (hE : E = ⋂ i, (U i : Set D.over.left))
       (h₁ : (⇑(pullback.fst (D.over.hom ≫ g) g) ⁻¹' E) ⊆
@@ -139,20 +141,20 @@ theorem isAffineHom_isLocalAtTarget_fpqc_of_legs_of_restrictOpen
         ⇑D.transitionPullbackIso.inv ⁻¹' (⇑(pullback.fst (D.over.hom ≫ g) g) ⁻¹' E))
       (W : D.over.left.Opens) (hWinv : D.IsTransitionInvariant W)
       (_hWE : (W : Set D.over.left) ⊆ E)
-      (W₀ : (Spec (CommRingCat.of ↥(ModuleCat.descentInvariants ↥Γ(T, ⊤) ↥Γ(T', ⊤)
-          ↥(D.over.left.sectionsRingOnSubset E)
+      (W₀ : (AlgebraicGeometry.Spec (CommRingCat.of ↥(ModuleCat.descentInvariants ↥Γ(T, ⊤) ↥Γ(T', ⊤)
+          ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))
           (D.descentAlgebraTransition E hRA hRC hAC U hU hE h₁ h₂)))).Opens)
-      (_hW₀ : ((Spec.map (CommRingCat.ofHom (algebraMap
+      (_hW₀ : ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap
             (ModuleCat.descentInvariants ↥Γ(T, ⊤) ↥Γ(T', ⊤)
-              ↥(D.over.left.sectionsRingOnSubset E)
+              ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))
               (D.descentAlgebraTransition E hRA hRC hAC U hU hE h₁ h₂))
-            ↥(D.over.left.sectionsRingOnSubset E))) ⁻¹ᵁ W₀ :
-            (Spec (CommRingCat.of ↥(D.over.left.sectionsRingOnSubset E))).Opens) :
-          Set (Spec (CommRingCat.of ↥(D.over.left.sectionsRingOnSubset E)))) =
+            ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)))) ⁻¹ᵁ W₀ :
+            (AlgebraicGeometry.Spec (CommRingCat.of ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)))).Opens) :
+          Set (AlgebraicGeometry.Spec (CommRingCat.of ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))))) =
         subsetΓSpecImage D.over.left E (W : Set D.over.left)),
       DescentData.IsEffective (D.restrictOpen W hWinv))
-    (hglueing : ∀ {T T' : Scheme.{u}} {g : T' ⟶ T} (D : DescentDatum g) [IsAffine T]
-      [IsAffine T'] [Flat g] [Surjective g] [QuasiCompact g]
+    (hglueing : ∀ {T T' : AlgebraicGeometry.Scheme.{u}} {g : T' ⟶ T} (D : DescentDatum g) [AlgebraicGeometry.IsAffine T]
+      [AlgebraicGeometry.IsAffine T'] [AlgebraicGeometry.Flat g] [AlgebraicGeometry.Surjective g] [AlgebraicGeometry.QuasiCompact g]
       [IsIndQuasiAffineHom D.over.hom],
       (∀ v : D.over.left, ∃ (W : D.over.left.Opens) (hW : D.IsTransitionInvariant W),
         v ∈ W ∧ DescentData.IsEffective (D.restrictOpen W hW)) →
@@ -168,3 +170,4 @@ theorem isAffineHom_isLocalAtTarget_fpqc_of_legs_of_restrictOpen
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -64,7 +64,7 @@ section that `AlgebraicGeometry.pullbackTildeΓEquiv` sends to the pure tensor `
 theorem unit_topSec (n : N) :
     ((((modulePullbackPushforwardAdjunction (Spec.map φ).toLRSHom.toShHom).unit.app
         (tilde N)).val.app (op ⊤)).hom (topSec N n))
-      = pullbackTildeΓUnit R A φ N n := rfl
+      = AlgebraicGeometry.pullbackTildeΓUnit R A φ N n := rfl
 
 /-- **The projection-formula map of a morphism of affine schemes, on global sections.**  It
 carries the global section of `(Spec φ)_*G ⊗_{𝒪_{Spec R}} Ñ` attached to a global section `a`
@@ -83,7 +83,7 @@ theorem projectionFormulaMap_gammaTmul
         (gammaTmul ((Scheme.Modules.pushforward (Spec.map φ)).obj G) (tilde N) a
           (topSec N n))
       = gammaTmul G ((Scheme.Modules.pullback (Spec.map φ)).obj (tilde N)) a
-          (pullbackTildeΓUnit R A φ N n) :=
+          (AlgebraicGeometry.pullbackTildeΓUnit R A φ N n) :=
   projectionFormulaMap_app_top (Spec.map φ) G (tilde N) a (topSec N n)
 
 end Stacks.ProjectionFormula

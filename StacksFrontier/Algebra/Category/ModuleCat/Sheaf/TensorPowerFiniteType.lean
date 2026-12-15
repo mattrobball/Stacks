@@ -86,17 +86,17 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   {Osharp : Sheaf J CommRingCat.{w}}
   [HasSheafify J AddCommGrpCat.{w}] [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 
-open _root_.SheafOfModules in
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules in
 /-- **The presentation of a tensor product built from two presentations by free sheaves of
 modules on finite index types is finite.** Its generators are `σ₁ × σ₂` and its relations
 `(ι₁ × σ₂) ⊕ (σ₁ × ι₂)`, which is what `Stacks.SheafOfModules.presentationTensorSheaf` hands to
 `SheafOfModules.presentationOfIsCokernelFree`. -/
 instance presentationTensorSheaf_isFinite {ι₁ σ₁ ι₂ σ₂ : Type w}
     [Finite ι₁] [Finite σ₁] [Finite ι₂] [Finite σ₂]
-    {M N : _root_.SheafOfModules.{w} (toRingCat J Osharp)}
-    {f₁ : free (R := toRingCat J Osharp) ι₁ ⟶ free σ₁} {g₁ : free σ₁ ⟶ M}
+    {M N : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+    {f₁ : free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι₁ ⟶ free σ₁} {g₁ : free σ₁ ⟶ M}
     {z₁ : f₁ ≫ g₁ = 0} (h₁ : IsColimit (CokernelCofork.ofπ g₁ z₁))
-    {f₂ : free (R := toRingCat J Osharp) ι₂ ⟶ free σ₂} {g₂ : free σ₂ ⟶ N}
+    {f₂ : free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι₂ ⟶ free σ₂} {g₂ : free σ₂ ⟶ N}
     {z₂ : f₂ ≫ g₂ = 0} (h₂ : IsColimit (CokernelCofork.ofπ g₂ z₂)) :
     (presentationTensorSheaf J h₁ h₂).IsFinite where
   isFiniteType_generators := ⟨inferInstanceAs (Finite (σ₁ × σ₂))⟩
@@ -106,10 +106,10 @@ instance presentationTensorSheaf_isFinite {ι₁ σ₁ ι₂ σ₂ : Type w}
 is the finite refinement of `Stacks.SheafOfModules.nonempty_presentation_tensorSheaf`, i.e. of
 the key step of Stacks 01CE. -/
 theorem exists_isFinite_presentation_tensorSheaf
-    {M N : _root_.SheafOfModules.{w} (toRingCat J Osharp)}
+    {M N : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     (p : M.Presentation) [hp : p.IsFinite] (q : N.Presentation) [hq : q.IsFinite] :
     ∃ r : ((tensorSheafRight J N).obj M).Presentation, r.IsFinite :=
-  ⟨presentationTensorSheaf J p.isColimitRelationsHom q.isColimitRelationsHom,
+  ⟨presentationTensorSheaf J (SheafOfModules.Presentation.isColimitRelationsHom p) (SheafOfModules.Presentation.isColimitRelationsHom q),
     presentationTensorSheaf_isFinite J _ _⟩
 
 /-- **A finite presentation of `F` presents every tensor power of `F` finitely.** This is the
@@ -117,9 +117,9 @@ finite refinement of `Stacks.SheafOfModules.nonempty_presentation_tensorPower`: 
 the same, the degree-`n+2` power being `F ⊗ Tⁿ⁺¹(F)` by definition, and the two index types
 produced at each step are products and sums of the given ones. -/
 theorem exists_isFinite_presentation_tensorPower
-    {F : _root_.SheafOfModules.{w} (toRingCat J Osharp)} (p : F.Presentation) [hp : p.IsFinite]
+    {F : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)} (p : F.Presentation) [hp : p.IsFinite]
     (n : ℕ) :
-    ∃ r : (_root_.SheafOfModules.tensorPower J F n).Presentation, r.IsFinite := by
+    ∃ r : (tensorPower J F n).Presentation, r.IsFinite := by
   induction n with
   | zero => exact ⟨presentationUnit, presentationUnit_isFinite⟩
   | succ m ih =>
@@ -140,9 +140,9 @@ variable [∀ X : C, (J.over X).HasSheafCompose (forget₂ CommRingCat.{w} RingC
 `Stacks.SheafOfModules.nonempty_presentation_tensorPower_over`: the object is the one over which
 `F` is presented, and no degree needs a smaller one. -/
 theorem exists_isFinite_presentation_tensorPower_over (U : C)
-    {F : _root_.SheafOfModules.{w} (toRingCat J Osharp)} (p : (F.over U).Presentation)
+    {F : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)} (p : (F.over U).Presentation)
     [hp : p.IsFinite] (n : ℕ) :
-    ∃ r : ((_root_.SheafOfModules.tensorPower J F n).over U).Presentation, r.IsFinite := by
+    ∃ r : ((tensorPower J F n).over U).Presentation, r.IsFinite := by
   induction n with
   | zero => exact ⟨presentationUnit, presentationUnit_isFinite⟩
   | succ m ih =>
@@ -155,7 +155,7 @@ theorem exists_isFinite_presentation_tensorPower_over (U : C)
           (hp := hp) (hq := hq)
       exact ⟨presentationOfIso
         (Stacks.TensorCoherence.tensorSheafOverIso F
-          (_root_.SheafOfModules.tensorPower J F (m + 1)) U) r,
+          (tensorPower J F (m + 1)) U) r,
         presentationOfIso_isFinite _ _ (hP := hr)⟩
 
 end Over
@@ -170,7 +170,7 @@ universe t
 
 variable {X : AlgebraicGeometry.RingedSpace.{t, t}}
   (F : _root_.SheafOfModules.{t} (structureSheafRing X))
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) F)
 
 /-- **A finite presentation of `F` over an open presents the degree-`n` piece of the tensor

@@ -50,11 +50,12 @@ of the product category in that clause pin down which of the two occurrences mov
 * [Stacks Project, Tag 0A6B](https://stacks.math.columbia.edu/tag/0A6B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace StacksDraft.DerivedHom
 
@@ -133,3 +134,4 @@ theorem derivedTensorHomCoevaluation_natural :
 end StacksDraft.DerivedHom
 
 end
+end Stacks

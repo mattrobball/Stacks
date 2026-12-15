@@ -115,17 +115,19 @@ topology quasi-coherence is read for.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The presheaf of rings underlying the coefficient sheaf of rings of the associated sites of a
 category fibred in groupoids.  All five associated topologies have the same underlying category
@@ -176,7 +178,7 @@ Proposition 03DX followed by Descent, Lemma 03DT.  It is proved at every topolog
 `AlgebraicGeometry.FibredSite.isSheafFppfOfQuasicoherentOnSite_siteKind`. -/
 public abbrev IsSheafFppfOfQuasicoherentOnSite (τ : SiteKind) : Prop :=
   ∀ M : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp τ),
-    M.IsQuasicoherentOnSite →
+    (SheafOfModules.IsQuasicoherentOnSite M) →
       Presheaf.IsSheaf (BigFppfOver.associatedTopology B S hS p .fppf) M.val.presheaf
 
 /-- **The second input of Stacks 0EM8.**  A sheaf of modules on the
@@ -190,10 +192,10 @@ direction is a right adjoint.  It is proved at every topology as
 `AlgebraicGeometry.FibredSite.quasicoherentOnSiteOfLeFppf_siteKind`. -/
 public abbrev QuasicoherentOnSiteOfLeFppf (τ : SiteKind) : Prop :=
   ∀ M : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf),
-    M.IsQuasicoherentOnSite →
-      ((Stacks.SheafOfModules.comparisonPushforward
+    (SheafOfModules.IsQuasicoherentOnSite M) →
+      (SheafOfModules.IsQuasicoherentOnSite ((Stacks.SheafOfModules.comparisonPushforward
         (BigFppfOver.associatedTopology_le_fppf B S hS p τ)
-        (ringStructureSheafCore B S hS p hp .fppf)).obj M).IsQuasicoherentOnSite
+        (ringStructureSheafCore B S hS p hp .fppf)).obj M))
 
 /-- Both inputs are satisfied at `τ = .fppf`, where the two topologies coincide: the first is
 the sheaf condition the module already carries. -/
@@ -290,3 +292,4 @@ public theorem quasicoherentOnSiteOfLeFppf_of_imp (τ : SiteKind)
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

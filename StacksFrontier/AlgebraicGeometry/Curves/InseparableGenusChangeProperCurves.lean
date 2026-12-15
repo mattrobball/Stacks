@@ -94,7 +94,7 @@ theorem isPurelyInseparable_and_finrank_dominantFunctionFieldMap (k : Type u) [F
     letI : Algebra (AlgebraicGeometry.Proj
         (MvPolynomial.homogeneousSubmodule (Fin 2) k)).functionField
         (planeCubicCurve k a).functionField :=
-      (dominantFunctionFieldMap (planeCubicProjection k a)).toAlgebra
+      (AlgebraicGeometry.dominantFunctionFieldMap (planeCubicProjection k a)).toAlgebra
     IsPurelyInseparable (AlgebraicGeometry.Proj
         (MvPolynomial.homogeneousSubmodule (Fin 2) k)).functionField
         (planeCubicCurve k a).functionField ∧
@@ -106,7 +106,7 @@ theorem isPurelyInseparable_and_finrank_dominantFunctionFieldMap (k : Type u) [F
   let : Algebra (AlgebraicGeometry.Proj
       (MvPolynomial.homogeneousSubmodule (Fin 2) k)).functionField
       (planeCubicCurve k a).functionField :=
-    (dominantFunctionFieldMap (planeCubicProjection k a)).toAlgebra
+    (AlgebraicGeometry.dominantFunctionFieldMap (planeCubicProjection k a)).toAlgebra
   let : Algebra (RatFunc k) (planeCubicCurve k a).functionField :=
     projectionRatFuncAlgebra k a ha
   let : Algebra (RatFunc k) (AlgebraicGeometry.Proj
@@ -148,14 +148,14 @@ theorem planeCubicProjection_inseparable_genus_change (k : Type u) [Field k] [Ex
     letI : Algebra (AlgebraicGeometry.Proj
         (MvPolynomial.homogeneousSubmodule (Fin 2) k)).functionField
         (planeCubicCurve k a).functionField :=
-      (dominantFunctionFieldMap (planeCubicProjection k a)).toAlgebra
+      (AlgebraicGeometry.dominantFunctionFieldMap (planeCubicProjection k a)).toAlgebra
     IsClosedImmersion (planeCubicEmbedding k a) ∧
       IsProper (planeCubicEmbedding k a ≫ projToSpecCoeff k 2) ∧
-      IsCurve k (planeCubicEmbedding k a ≫ projToSpecCoeff k 2) ∧
-      IsRegular (planeCubicCurve k a) ∧
+      AlgebraicGeometry.IsCurve k (planeCubicEmbedding k a ≫ projToSpecCoeff k 2) ∧
+      AlgebraicGeometry.IsRegular (planeCubicCurve k a) ∧
       IsProper (projToSpecCoeff k 1) ∧
-      IsCurve k (projToSpecCoeff k 1) ∧
-      IsRegular (AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 2) k)) ∧
+      AlgebraicGeometry.IsCurve k (projToSpecCoeff k 1) ∧
+      AlgebraicGeometry.IsRegular (AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 2) k)) ∧
       planeCubicProjection k a ≫ projToSpecCoeff k 1 =
         planeCubicEmbedding k a ≫ projToSpecCoeff k 2 ∧
       (∀ (G : MvPolynomial (Fin 2) k) (d : ℕ),
@@ -171,14 +171,14 @@ theorem planeCubicProjection_inseparable_genus_change (k : Type u) [Field k] [Ex
       Module.finrank (AlgebraicGeometry.Proj
           (MvPolynomial.homogeneousSubmodule (Fin 2) k)).functionField
           (planeCubicCurve k a).functionField = 3 ∧
-      genus (planeCubicEmbedding k a ≫ projToSpecCoeff k 2) = 1 ∧
-      genus (projToSpecCoeff k 1) = 0 := by
+      AlgebraicGeometry.genus (planeCubicEmbedding k a ≫ projToSpecCoeff k 2) = 1 ∧
+      AlgebraicGeometry.genus (projToSpecCoeff k 1) = 0 := by
   let := isIntegral_planeCubicCurve k a ha
   let := isDominant_planeCubicProjection k a
   let : Algebra (AlgebraicGeometry.Proj
       (MvPolynomial.homogeneousSubmodule (Fin 2) k)).functionField
       (planeCubicCurve k a).functionField :=
-    (dominantFunctionFieldMap (planeCubicProjection k a)).toAlgebra
+    (AlgebraicGeometry.dominantFunctionFieldMap (planeCubicProjection k a)).toAlgebra
   obtain ⟨hins, hrank⟩ := isPurelyInseparable_and_finrank_dominantFunctionFieldMap k a ha
   obtain ⟨hcurve, hreg, -, -, -, hone, hline, -⟩ := planeCubicCurve_isRegular_and_genus_ne k a ha
   have := Stacks.ProjCoherentCohomologyFinite.isProper_projToSpecCoeff k 2

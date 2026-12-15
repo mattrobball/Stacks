@@ -122,8 +122,8 @@ public def localBilinearMapOfApp {M N P : X.Modules} (U : X.Opens)
     (hsmul_right : ∀ (V : X.Opens) (hV : V ≤ U) (r : Γ(X, V)) (s : Γ(M, V)) (t : Γ(N, V)),
       g V hV s (r • t) = r • g V hV s t)
     (hres : ∀ (V W : X.Opens) (hV : V ≤ U) (hWV : W ≤ V) (s : Γ(M, V)) (t : Γ(N, V)),
-      g W (hWV.trans hV) (M.val.resLE hWV s) (N.val.resLE hWV t)
-        = P.val.resLE hWV (g V hV s t)) :
+      g W (hWV.trans hV) ((PresheafOfModules.resLE M.val hWV s)) ((PresheafOfModules.resLE N.val hWV t))
+        = (PresheafOfModules.resLE P.val hWV (g V hV s t))) :
     TopCat.Sheaf.LocalBilinearMap M.val N.val P.val U where
   app V hV :=
     AddMonoidHom.mk'
@@ -150,7 +150,7 @@ public def localBilinearMapOfBilinearMap {M N P : X.Modules}
 public def localSectionDataOfApp {M : X.Modules} (U : X.Opens)
     (g : ∀ V : X.Opens, V ≤ U → Γ(M, V))
     (hres : ∀ (V W : X.Opens) (hV : V ≤ U) (hWV : W ≤ V),
-      M.val.resLE hWV (g V hV) = g W (hWV.trans hV)) :
+      (PresheafOfModules.resLE M.val hWV (g V hV)) = g W (hWV.trans hV)) :
     TopCat.Sheaf.LocalSectionData M.val U where
   app := g
   naturality hV hWV := hres _ _ hV hWV
@@ -185,8 +185,8 @@ public theorem resLE_gluedBilinearMap_app (hU : ⨆ i, U i = ⊤)
     (hf : ∀ (i j : ι) (V : X.Opens) (hVi : V ≤ U i) (hVj : V ≤ U j),
       (f i).app V hVi = (f j).app V hVj)
     {V W : X.Opens} (hWV : W ≤ V) (s : Γ(M, V)) (t : Γ(N, V)) :
-    P.val.resLE hWV ((gluedBilinearMap hU f hf).app (op V) s t)
-      = (gluedBilinearMap hU f hf).app (op W) (M.val.resLE hWV s) (N.val.resLE hWV t) :=
+    (PresheafOfModules.resLE P.val hWV ((gluedBilinearMap hU f hf).app (op V) s t))
+      = (gluedBilinearMap hU f hf).app (op W) ((PresheafOfModules.resLE M.val hWV s)) ((PresheafOfModules.resLE N.val hWV t)) :=
   (TopCat.Sheaf.bilinear_app_resLE (gluedBilinearMap hU f hf) hWV s t).symm
 
 /-- Over an open contained in a member of the cover, the glued multiplication is that member's
@@ -242,8 +242,8 @@ public theorem existsUnique_bilinearMap_of_cover_app (hU : ⨆ i, U i = ⊤)
     (hsmul_right : ∀ (i : ι) (V : X.Opens) (hV : V ≤ U i) (r : Γ(X, V)) (s : Γ(M, V))
       (t : Γ(N, V)), g i V hV s (r • t) = r • g i V hV s t)
     (hres : ∀ (i : ι) (V W : X.Opens) (hV : V ≤ U i) (hWV : W ≤ V) (s : Γ(M, V)) (t : Γ(N, V)),
-      g i W (hWV.trans hV) (M.val.resLE hWV s) (N.val.resLE hWV t)
-        = P.val.resLE hWV (g i V hV s t))
+      g i W (hWV.trans hV) ((PresheafOfModules.resLE M.val hWV s)) ((PresheafOfModules.resLE N.val hWV t))
+        = (PresheafOfModules.resLE P.val hWV (g i V hV s t)))
     (hg : ∀ (i j : ι) (V : X.Opens) (hVi : V ≤ U i) (hVj : V ≤ U j) (s : Γ(M, V)) (t : Γ(N, V)),
       g i V hVi s t = g j V hVj s t) :
     ∃! β : SheafOfModules.BilinearMap M N P, ∀ (i : ι) (V : X.Opens) (hV : V ≤ U i)
@@ -291,8 +291,8 @@ The index equality is substituted away before the sheaf condition is used, so no
 elaborated at a compound index. -/
 public theorem heq_of_cover {Y : Type v} {F : Y → X.Modules} {a b : Y} (hab : a = b)
     {V : X.Opens} (s : Γ(F a, V)) (t : Γ(F b, V)) (hU : ⨆ i, U i = ⊤)
-    (h : ∀ i : ι, HEq ((F a).val.resLE (inf_le_left : V ⊓ U i ≤ V) s)
-      ((F b).val.resLE (inf_le_left : V ⊓ U i ≤ V) t)) :
+    (h : ∀ i : ι, HEq ((PresheafOfModules.resLE (F a).val (inf_le_left : V ⊓ U i ≤ V) s))
+      ((PresheafOfModules.resLE (F b).val (inf_le_left : V ⊓ U i ≤ V) t))) :
     HEq s t := by
   subst hab
   exact heq_of_eq (TopCat.Sheaf.eq_of_locally_eq_of_isSheafPresheaf (F a).isSheaf
@@ -322,7 +322,7 @@ given as sections compatible with restriction. -/
 public theorem existsUnique_sections_of_cover_app (hU : ⨆ i, U i = ⊤)
     (g : ∀ (i : ι) (V : X.Opens), V ≤ U i → Γ(M, V))
     (hres : ∀ (i : ι) (V W : X.Opens) (hV : V ≤ U i) (hWV : W ≤ V),
-      M.val.resLE hWV (g i V hV) = g i W (hWV.trans hV))
+      (PresheafOfModules.resLE M.val hWV (g i V hV)) = g i W (hWV.trans hV))
     (hg : ∀ (i j : ι) (V : X.Opens) (hVi : V ≤ U i) (hVj : V ≤ U j), g i V hVi = g j V hVj) :
     ∃! s : M.sections, ∀ (i : ι) (V : X.Opens) (hV : V ≤ U i), s.eval (op V) = g i V hV :=
   existsUnique_sections_of_cover hU
@@ -334,7 +334,7 @@ public theorem resLE_gluedSections_eval (hU : ⨆ i, U i = ⊤)
     (hf : ∀ (i j : ι) (V : X.Opens) (hVi : V ≤ U i) (hVj : V ≤ U j),
       (f i).app V hVi = (f j).app V hVj)
     {V W : X.Opens} (hWV : W ≤ V) :
-    M.val.resLE hWV ((gluedSections hU f hf).eval (op V))
+    (PresheafOfModules.resLE M.val hWV ((gluedSections hU f hf).eval (op V)))
       = (gluedSections hU f hf).eval (op W) :=
   PresheafOfModules.sections_property (gluedSections hU f hf) (homOfLE hWV).op
 
@@ -367,9 +367,9 @@ public theorem gluedMul_app (i j : ℤ) (m : ι) (V : X.Opens) (hV : V ≤ U m)
 /-- Pushing a restriction inside the glued multiplication. -/
 public theorem resLE_gluedMul_app (i j : ℤ) {V W : X.Opens} (hWV : W ≤ V)
     (x : Γ(piece i, V)) (y : Γ(piece j, V)) :
-    (piece (i + j)).val.resLE hWV ((gluedMul hU mulData hmulData i j).app (op V) x y)
+    (PresheafOfModules.resLE (piece (i + j)).val hWV ((gluedMul hU mulData hmulData i j).app (op V) x y))
       = (gluedMul hU mulData hmulData i j).app (op W)
-        ((piece i).val.resLE hWV x) ((piece j).val.resLE hWV y) :=
+        ((PresheafOfModules.resLE (piece i).val hWV x)) ((PresheafOfModules.resLE (piece j).val hWV y)) :=
   resLE_gluedBilinearMap_app hU (mulData i j) (hmulData i j) hWV x y
 
 /-- The glued unit. -/
@@ -383,7 +383,7 @@ public theorem gluedOne_eval (m : ι) (V : X.Opens) (hV : V ≤ U m) :
 
 /-- Pushing a restriction inside the glued unit. -/
 public theorem resLE_gluedOne_eval {V W : X.Opens} (hWV : W ≤ V) :
-    (piece 0).val.resLE hWV ((gluedOne hU oneData honeData).eval (op V))
+    (PresheafOfModules.resLE (piece 0).val hWV ((gluedOne hU oneData honeData).eval (op V)))
       = (gluedOne hU oneData honeData).eval (op W) :=
   resLE_gluedSections_eval hU oneData honeData hWV
 
@@ -394,15 +394,15 @@ at implicit transparency, which does not see through the semireducible
 `AlgebraicGeometry.Scheme.Modules`. -/
 public theorem resLE_gluedMul_app_eq (i j : ℤ) (m : ι) {V W : X.Opens} (hWV : W ≤ V)
     (hm : W ≤ U m) (x : Γ(piece i, V)) (y : Γ(piece j, V)) :
-    (piece (i + j)).val.resLE hWV ((gluedMul hU mulData hmulData i j).app (op V) x y)
-      = (mulData i j m).app W hm ((piece i).val.resLE hWV x) ((piece j).val.resLE hWV y) :=
+    (PresheafOfModules.resLE (piece (i + j)).val hWV ((gluedMul hU mulData hmulData i j).app (op V) x y))
+      = (mulData i j m).app W hm ((PresheafOfModules.resLE (piece i).val hWV x)) ((PresheafOfModules.resLE (piece j).val hWV y)) :=
   (resLE_gluedMul_app hU mulData hmulData i j hWV x y).trans
     (gluedMul_app hU mulData hmulData i j m W hm _ _)
 
 /-- The restriction of the glued unit to an open contained in a member of the cover is that
 member's own local unit. -/
 public theorem resLE_gluedOne_eval_eq (m : ι) {V W : X.Opens} (hWV : W ≤ V) (hm : W ≤ U m) :
-    (piece 0).val.resLE hWV ((gluedOne hU oneData honeData).eval (op V))
+    (PresheafOfModules.resLE (piece 0).val hWV ((gluedOne hU oneData honeData).eval (op V)))
       = (oneData m).app W hm :=
   (resLE_gluedOne_eval hU oneData honeData hWV).trans
     (gluedOne_eval hU oneData honeData m W hm)
@@ -439,26 +439,26 @@ public def gluedGradedAlgebra
       (V := W.unop) _ _ hU fun m => ?_
     have hm : W.unop ⊓ U m ≤ U m := inf_le_right
     have h₀ : W.unop ⊓ U m ≤ W.unop := inf_le_left
-    have eL : (piece (i + j + k)).val.resLE h₀
+    have eL : (PresheafOfModules.resLE (piece (i + j + k)).val h₀
           ((gluedMul hU mulData hmulData (i + j) k).app (op W.unop)
-            ((gluedMul hU mulData hmulData i j).app (op W.unop) x y) z)
+            ((gluedMul hU mulData hmulData i j).app (op W.unop) x y) z))
         = (mulData (i + j) k m).app (W.unop ⊓ U m) hm
-            ((mulData i j m).app (W.unop ⊓ U m) hm ((piece i).val.resLE h₀ x)
-              ((piece j).val.resLE h₀ y))
-            ((piece k).val.resLE h₀ z) :=
+            ((mulData i j m).app (W.unop ⊓ U m) hm ((PresheafOfModules.resLE (piece i).val h₀ x))
+              ((PresheafOfModules.resLE (piece j).val h₀ y)))
+            ((PresheafOfModules.resLE (piece k).val h₀ z)) :=
       (resLE_gluedMul_app_eq hU mulData hmulData (i + j) k m h₀ hm _ z).trans
         (congrArg (fun u => (mulData (i + j) k m).app (W.unop ⊓ U m) hm u
-            ((piece k).val.resLE h₀ z))
+            ((PresheafOfModules.resLE (piece k).val h₀ z)))
           (resLE_gluedMul_app_eq hU mulData hmulData i j m h₀ hm x y))
-    have eR : (piece (i + (j + k))).val.resLE h₀
+    have eR : (PresheafOfModules.resLE (piece (i + (j + k))).val h₀
           ((gluedMul hU mulData hmulData i (j + k)).app (op W.unop) x
-            ((gluedMul hU mulData hmulData j k).app (op W.unop) y z))
-        = (mulData i (j + k) m).app (W.unop ⊓ U m) hm ((piece i).val.resLE h₀ x)
-            ((mulData j k m).app (W.unop ⊓ U m) hm ((piece j).val.resLE h₀ y)
-              ((piece k).val.resLE h₀ z)) :=
+            ((gluedMul hU mulData hmulData j k).app (op W.unop) y z)))
+        = (mulData i (j + k) m).app (W.unop ⊓ U m) hm ((PresheafOfModules.resLE (piece i).val h₀ x))
+            ((mulData j k m).app (W.unop ⊓ U m) hm ((PresheafOfModules.resLE (piece j).val h₀ y))
+              ((PresheafOfModules.resLE (piece k).val h₀ z))) :=
       (resLE_gluedMul_app_eq hU mulData hmulData i (j + k) m h₀ hm x _).trans
         (congrArg (fun u => (mulData i (j + k) m).app (W.unop ⊓ U m) hm
-            ((piece i).val.resLE h₀ x) u)
+            ((PresheafOfModules.resLE (piece i).val h₀ x)) u)
           (resLE_gluedMul_app_eq hU mulData hmulData j k m h₀ hm y z))
     exact (heq_of_eq eL).trans
       ((hassoc i j k m (W.unop ⊓ U m) hm _ _ _).trans (heq_of_eq eR.symm))
@@ -467,14 +467,14 @@ public def gluedGradedAlgebra
       (V := W.unop) _ _ hU fun m => ?_
     have hm : W.unop ⊓ U m ≤ U m := inf_le_right
     have h₀ : W.unop ⊓ U m ≤ W.unop := inf_le_left
-    have e : (piece (0 + i)).val.resLE h₀
+    have e : (PresheafOfModules.resLE (piece (0 + i)).val h₀
           ((gluedMul hU mulData hmulData 0 i).app (op W.unop)
-            ((gluedOne hU oneData honeData).eval (op W.unop)) x)
+            ((gluedOne hU oneData honeData).eval (op W.unop)) x))
         = (mulData 0 i m).app (W.unop ⊓ U m) hm ((oneData m).app (W.unop ⊓ U m) hm)
-            ((piece i).val.resLE h₀ x) :=
+            ((PresheafOfModules.resLE (piece i).val h₀ x)) :=
       (resLE_gluedMul_app_eq hU mulData hmulData 0 i m h₀ hm _ x).trans
         (congrArg (fun u => (mulData 0 i m).app (W.unop ⊓ U m) hm u
-            ((piece i).val.resLE h₀ x))
+            ((PresheafOfModules.resLE (piece i).val h₀ x)))
           (resLE_gluedOne_eval_eq hU oneData honeData m h₀ hm))
     exact (heq_of_eq e).trans (hone_mul i m (W.unop ⊓ U m) hm _)
   mul_one i W x := by
@@ -482,14 +482,14 @@ public def gluedGradedAlgebra
       (V := W.unop) _ _ hU fun m => ?_
     have hm : W.unop ⊓ U m ≤ U m := inf_le_right
     have h₀ : W.unop ⊓ U m ≤ W.unop := inf_le_left
-    have e : (piece (i + 0)).val.resLE h₀
+    have e : (PresheafOfModules.resLE (piece (i + 0)).val h₀
           ((gluedMul hU mulData hmulData i 0).app (op W.unop) x
-            ((gluedOne hU oneData honeData).eval (op W.unop)))
-        = (mulData i 0 m).app (W.unop ⊓ U m) hm ((piece i).val.resLE h₀ x)
+            ((gluedOne hU oneData honeData).eval (op W.unop))))
+        = (mulData i 0 m).app (W.unop ⊓ U m) hm ((PresheafOfModules.resLE (piece i).val h₀ x))
             ((oneData m).app (W.unop ⊓ U m) hm) :=
       (resLE_gluedMul_app_eq hU mulData hmulData i 0 m h₀ hm x _).trans
         (congrArg (fun u => (mulData i 0 m).app (W.unop ⊓ U m) hm
-            ((piece i).val.resLE h₀ x) u)
+            ((PresheafOfModules.resLE (piece i).val h₀ x)) u)
           (resLE_gluedOne_eval_eq hU oneData honeData m h₀ hm))
     exact (heq_of_eq e).trans (hmul_one i m (W.unop ⊓ U m) hm _)
 

@@ -140,10 +140,10 @@ end Pullback
 sheaf of modules for the finer topology `J` has a global presentation when read as a sheaf of
 modules for the coarser topology `K`, then it has one on `(C, J)`. -/
 public theorem hasGlobalPresentation_of_le (M : _root_.SheafOfModules.{w} R)
-    (hM : ((comparisonPushforward.{u, v, w, w} h R).obj M).HasGlobalPresentation) :
-    M.HasGlobalPresentation := by
+    (hM : (Stacks.SheafOfModules.HasGlobalPresentation ((comparisonPushforward.{u, v, w, w} h R).obj M))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation M) := by
   have : HasWeakSheafify J AddCommGrpCat.{max u v w} :=
-    (GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, u} J).isRightAdjoint
+    (CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, u} J).isRightAdjoint
   have : J.WEqualsLocallyBijective AddCommGrpCat.{max u v w} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v w, u, v} J
   have : PreservesColimitsOfSize.{max u v w, max u v w}
@@ -156,10 +156,10 @@ public theorem hasGlobalPresentation_of_le (M : _root_.SheafOfModules.{w} R)
     (F := comparisonPullback.{u, v, w, max u v w} h R)
     ((comparisonPushforward.{u, v, w, w} h R).obj M)
     (comparisonPullbackObjIso.{u, v, w, max u v w} h R
-      (_root_.SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w}
+      (uliftForPresentation.{u, v, w, w, max u v w}
         (_root_.SheafOfModules.unit R)))
     (comparisonPullbackObjIso.{u, v, w, max u v w} h R
-      (_root_.SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w} M))
+      (uliftForPresentation.{u, v, w, w, max u v w} M))
     hM
 
 /-- **Quasi-coherence for a coarser topology implies quasi-coherence for a finer one.** If a
@@ -167,8 +167,8 @@ sheaf of modules for the finer topology `J` is quasi-coherent in the sense of St
 when read as a sheaf of modules for the coarser topology `K`, then it is quasi-coherent on
 `(C, J)`. -/
 public theorem isQuasicoherentOnSite_of_le (M : _root_.SheafOfModules.{w} R)
-    (hM : ((comparisonPushforward.{u, v, w, w} h R).obj M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite where
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((comparisonPushforward.{u, v, w, w} h R).obj M))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) where
   locally_hasGlobalPresentation U := by
     obtain ⟨I, V, f, hcov, hpres⟩ := hM.locally_hasGlobalPresentation U
     refine ⟨I, V, f, h _ hcov, fun i => ?_⟩

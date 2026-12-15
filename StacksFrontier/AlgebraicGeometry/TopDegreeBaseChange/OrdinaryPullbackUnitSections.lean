@@ -186,14 +186,14 @@ theorem affineOpenCohomologyPullbackMap_comp_rightDerivedIso_hom
             ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F')
             (Scheme.Modules.isQuasicoherent_restrictFunctor (f' ⁻¹ᵁ V).ι F') n).hom ≫
         (Stacks.DerivedIndexing.rightDerivedIso
-            (moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)) n).hom.app
+            (Cohomology.AffineBase.moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)) n).hom.app
           ((Scheme.Modules.pushforward (h'.resLE (f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W) hle)).obj
             ((Scheme.Modules.pullback (h'.resLE (f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W) hle)).obj
               ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F'))) =
       (Stacks.DerivedIndexing.rightDerivedIso
-            (moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)) n).hom.app
+            (Cohomology.AffineBase.moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)) n).hom.app
           ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F') ≫
-        ((moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)).rightDerivedPlus (n : ℤ)).map
+        ((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)) (n : ℤ))).map
           ((Scheme.Modules.pullbackPushforwardAdjunction
               (h'.resLE (f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W) hle)).unit.app
             ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F')) := by
@@ -203,7 +203,7 @@ theorem affineOpenCohomologyPullbackMap_comp_rightDerivedIso_hom
     (affineOpenCohomologyPullbackMap_comp_cohomologyPullbackIsoPushforward_hom hsq hWV hle F'
       hF' n)
     ((Stacks.DerivedIndexing.rightDerivedIso
-        (moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)) n).hom.naturality _)
+        (Cohomology.AffineBase.moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)) n).hom.naturality _)
 
 /-- **The pullback map on cohomology over a compatible pair of affine opens is the sections over
 `V` of the degree-`n` direct image of the unit.** For a cartesian square
@@ -248,7 +248,7 @@ theorem affineOpenCohomologyPullbackMap_comp_cohomologyIsoGlobalSections_hom
                 ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F')
                 (Scheme.Modules.isQuasicoherent_restrictFunctor (f' ⁻¹ᵁ V).ι F') n).hom ≫
               (Stacks.DerivedIndexing.rightDerivedIso
-                  (moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)) n).hom.app
+                  (Cohomology.AffineBase.moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)) n).hom.app
                 ((Scheme.Modules.pushforward (h'.resLE (f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W) hle)).obj
                   ((Scheme.Modules.pullback (h'.resLE (f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W) hle)).obj
                     ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F')))) ≫
@@ -258,12 +258,12 @@ theorem affineOpenCohomologyPullbackMap_comp_cohomologyIsoGlobalSections_hom
               ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F')), inferInstance⟩ =
       (ModuleCat.restrictScalars (f' ∣_ V).appTop.hom).map
             ((Stacks.DerivedIndexing.rightDerivedIso
-                (moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)) n).hom.app
+                (Cohomology.AffineBase.moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)) n).hom.app
               ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F')) ≫
           (cohomologyIsoGlobalSectionsRightDerivedPushforward (f' ∣_ V) (n : ℤ)).hom.app
             ⟨(Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F', inferInstance⟩ ≫
-        (moduleGlobalSections (V : Scheme)).map
-          (((Scheme.Modules.pushforward (f' ∣_ V)).rightDerivedPlus (n : ℤ)).map
+        (Cohomology.AffineBase.moduleGlobalSections (V : Scheme)).map
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f' ∣_ V)) (n : ℤ))).map
             ((Scheme.Modules.pullbackPushforwardAdjunction
                 (h'.resLE (f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W) hle)).unit.app
               ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F'))) := by
@@ -308,12 +308,12 @@ theorem affineOpenCohomologyPullbackMap_eq_sections_rightDerivedPlus_unit
         (affineOpenCohomologyPullbackMap hsq hWV hle F' hF' n) =
       ((ModuleCat.restrictScalars (f' ∣_ V).appTop.hom).map
               ((Stacks.DerivedIndexing.rightDerivedIso
-                  (moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)) n).hom.app
+                  (Cohomology.AffineBase.moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)) n).hom.app
                 ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F')) ≫
             (cohomologyIsoGlobalSectionsRightDerivedPushforward (f' ∣_ V) (n : ℤ)).hom.app
               ⟨(Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F', inferInstance⟩ ≫
-          (moduleGlobalSections (V : Scheme)).map
-            (((Scheme.Modules.pushforward (f' ∣_ V)).rightDerivedPlus (n : ℤ)).map
+          (Cohomology.AffineBase.moduleGlobalSections (V : Scheme)).map
+            (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f' ∣_ V)) (n : ℤ))).map
               ((Scheme.Modules.pullbackPushforwardAdjunction
                   (h'.resLE (f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W) hle)).unit.app
                 ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F')))) ≫
@@ -323,7 +323,7 @@ theorem affineOpenCohomologyPullbackMap_eq_sections_rightDerivedPlus_unit
                 ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F')), inferInstance⟩ ≫
           (ModuleCat.restrictScalars (f' ∣_ V).appTop.hom).map
             ((Stacks.DerivedIndexing.rightDerivedIso
-                  (moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)) n).inv.app
+                  (Cohomology.AffineBase.moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)) n).inv.app
                 ((Scheme.Modules.pushforward (h'.resLE (f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W) hle)).obj
                   ((Scheme.Modules.pullback (h'.resLE (f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W) hle)).obj
                     ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F'))) ≫
@@ -340,7 +340,7 @@ theorem affineOpenCohomologyPullbackMap_eq_sections_rightDerivedPlus_unit
         ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F')
         (Scheme.Modules.isQuasicoherent_restrictFunctor (f' ⁻¹ᵁ V).ι F') n).hom_inv_id
       ((Stacks.DerivedIndexing.rightDerivedIso
-        (moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)) n).hom_inv_id_app _))
+        (Cohomology.AffineBase.moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)) n).hom_inv_id_app _))
     ((cohomologyIsoGlobalSectionsRightDerivedPushforward (f' ∣_ V) (n : ℤ)).hom_inv_id_app _)
     (affineOpenCohomologyPullbackMap_comp_cohomologyIsoGlobalSections_hom hsq hWV hle F' hF' n)
 

@@ -56,8 +56,8 @@ of the Mayer--Vietoris triangle and of [Stacks, Tag 08DQ].
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -96,7 +96,7 @@ def restrictIsoSpecHomDerivedEquivalence :
     DerivedCategory (Spec Γ(X, V)).Modules ≌ DerivedCategory V.toScheme.Modules :=
   Stacks.DerivedGlueing.mapDerivedCategoryEquivalence
     (Scheme.Modules.restrictFunctor hV.isoSpec.hom) (Scheme.Modules.restrictFunctor hV.isoSpec.inv)
-    hV.restrictIsoSpecCompIso.symm
+    (AlgebraicGeometry.IsAffineOpen.restrictIsoSpecCompIso hV).symm
     ((Scheme.Modules.restrictFunctorComp hV.isoSpec.hom hV.isoSpec.inv).symm ≪≫
       Scheme.Modules.restrictFunctorCongr hV.isoSpec.hom_inv_id ≪≫
         Scheme.Modules.restrictFunctorId)
@@ -106,9 +106,9 @@ is fully faithful. -/
 def tildeRestrictFullyFaithful :
     (tilde.functor Γ(X, V) ⋙
       Scheme.Modules.restrictFunctor hV.isoSpec.hom).mapDerivedCategory.FullyFaithful :=
-  ((StandardModel.mapDerivedCategoryFullyFaithful Γ(X, V)).comp
+  ((AlgebraicGeometry.StandardModel.mapDerivedCategoryFullyFaithful Γ(X, V)).comp
       (restrictIsoSpecHomDerivedEquivalence hV).fullyFaithfulFunctor).ofIso
-    (Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _))
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _))
 
 /-- Sections over the whole affine scheme `V` of `(M^~)|_V` are `M`. -/
 theorem countable_of_countable_sections_tildeRestrict (M : ModuleCat.{u} Γ(X, V))
@@ -134,9 +134,9 @@ theorem countable_homology_of_iso_tildeRestrict (K : DerivedCategory X.Modules)
         ((DerivedCategory.homologyFunctor X.Modules i).obj K) ≅
       (tilde.functor Γ(X, V) ⋙ Scheme.Modules.restrictFunctor hV.isoSpec.hom).obj
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} Γ(X, V)) i).obj ω) :=
-    derivedHomologyMapIso (Scheme.Modules.restrictFunctor V.ι) K i ≪≫
+    AlgebraicGeometry.derivedHomologyMapIso (Scheme.Modules.restrictFunctor V.ι) K i ≪≫
       (DerivedCategory.homologyFunctor _ i).mapIso e ≪≫
-        (derivedHomologyMapIso _ ω i).symm
+        (AlgebraicGeometry.derivedHomologyMapIso _ ω i).symm
   have h₀ : Countable Γ((DerivedCategory.homologyFunctor X.Modules i).obj K, V.ι ''ᵁ ⊤) := by
     rw [Scheme.Opens.ι_image_top]; exact hKc i
   have h₁ : Countable Γ((Scheme.Modules.restrictFunctor V.ι).obj
@@ -157,7 +157,7 @@ theorem countable_shiftedHom_restrict_of_isAffineOpen
     Countable (ShiftedHom ((Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj F)
       ((Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj K) n) := by
   obtain ⟨ωF, hωF, ⟨eF⟩⟩ :=
-    ComplexAndDivisorSituation.exists_isPerfect_presentation hF ⟨V, hV⟩
+    AlgebraicGeometry.ComplexAndDivisorSituation.exists_isPerfect_presentation hF ⟨V, hV⟩
   obtain ⟨ωK, ⟨eK⟩⟩ := Stacks.Duality.exists_nonempty_iso_tilde_of_isQuasicoherent hV hK
   have hω := StacksDraft.Perfect.countable_hom_shift_of_isPerfect ωK
     (countable_homology_of_iso_tildeRestrict hV K hKc ωK eK) ωF hωF n
@@ -190,7 +190,7 @@ def sliceRestrictDerivedIso :
   letI := Functor.additive_of_iso (Scheme.Modules.overFunctorEquiv U)
   letI := preservesFiniteLimits_of_natIso (Scheme.Modules.overFunctorEquiv U)
   letI := preservesFiniteColimits_of_natIso (Scheme.Modules.overFunctorEquiv U)
-  Functor.mapDerivedCategoryCompIsoOfCompIso (Scheme.Modules.overFunctorEquiv U)
+  CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Scheme.Modules.overFunctorEquiv U)
 
 /-- **`Ext^n(F|_U, K|_U)` does not depend on the model of the restriction to `U`**: the slice
 site over `U` and the open subscheme `U` give the same groups. -/
@@ -226,7 +226,7 @@ def homologyDerivedSectionsOpenIsoOfIsKInjective (U : X.Opens)
     (DerivedCategory.homologyFunctorFactors AddCommGrpCat.{u} n).app _
 
 /-- Countability of an abelian group passes along an isomorphism. -/
-theorem _root_.AddCommGrpCat.countable_of_iso {A B : AddCommGrpCat.{u}} (e : A ≅ B)
+theorem _root_.Stacks.AddCommGrpCat.countable_of_iso {A B : AddCommGrpCat.{u}} (e : A ≅ B)
     (h : Countable A) : Countable B :=
   Function.Injective.countable ((AddCommGrpCat.mono_iff_injective e.inv).1 inferInstance)
 

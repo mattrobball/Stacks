@@ -33,19 +33,21 @@ likewise equivalent to the spaces-étale ringed topos of `X_n`. This puts
   `strictComponentRingedToposHomInverse` its inverse.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : SimplicialObject (AlgebraicSpaces B S hS))
 
 /-- The simplicial-site situation of the strict components of `X`, case (A) of Stacks 09WE. -/
-abbrev strictSituation : SimplicialSiteSituation.{u + 1} := (strictSimplicialSite X).situation
+abbrev strictSituation : CategoryTheory.SimplicialSiteSituation.{u + 1} := (strictSimplicialSite X).situation
 
 /-- The structure sheaf of the total site of the strict components: the restriction of `𝒪_X`
 along the comparison with `X_{spaces,étale}`. -/
@@ -132,7 +134,7 @@ theorem componentRealize_isMorphismOfSites (n : SimplexCategory) :
 inclusion of the degree, on morphisms. -/
 theorem strictTotalComparison_map_componentFunctor (n : SimplexCategory)
     {y z : (strictSituation X).component n} (g : y ⟶ z) :
-    (strictTotalComparison X).map ((SimplicialSiteSituation.componentFunctor
+    (strictTotalComparison X).map ((CategoryTheory.SimplicialSiteSituation.componentFunctor
         (strictSituation X) n).map g) =
       (degreeInclusion X n).map ((componentRealize X n).map g) :=
   strictTotalComparison_map_ι (b := op n) g
@@ -141,7 +143,7 @@ theorem strictTotalComparison_map_componentFunctor (n : SimplexCategory)
 structure sheaf restricted along the component inclusion; the components are identities. -/
 def strictComponentStructurePresheafIso (n : SimplexCategory) :
     (componentRealize X n).op ⋙ SpacesEtale.structurePresheaf B S hS (X.obj (op n)) ≅
-      (SimplicialSiteSituation.componentFunctor (strictSituation X) n).op ⋙
+      (CategoryTheory.SimplicialSiteSituation.componentFunctor (strictSituation X) n).op ⋙
         (strictTotalComparison X).op ⋙ structurePresheaf X :=
   NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun g ↦
     (Category.comp_id _).trans ((congrArg (fun k ↦ (structurePresheaf X).map (Quiver.Hom.op k))
@@ -201,3 +203,4 @@ def strictComponentRingedToposHomInverse (n : SimplexCategory) :
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

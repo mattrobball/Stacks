@@ -86,24 +86,26 @@ leaves universe constraints of the form `u =?= max v w` unsolved.
 * [Stacks Project, Tag 07AK](https://stacks.math.columbia.edu/tag/07AK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology) (P : ObjectProperty X)
 
 /-- The topology a full subcategory of the total category of a category fibred in groupoids
 inherits from the site of **Stacks 06TP**: a family of morphisms of the subcategory covers
 exactly when its image covers upstairs. -/
 abbrev subsiteTopology : GrothendieckTopology P.FullSubcategory :=
-  P.ι.inheritedTopology (associatedTopology B S hS p τ)
+  (CategoryTheory.Functor.inheritedTopology P.ι (associatedTopology B S hS p τ))
 
 section
 
@@ -218,7 +220,7 @@ theorem isFlat_subsiteRingedToposHom :
     rw [fSharpInverseImage_subsiteRingedToposHom]
     exact (subsiteStructureSheafIso B S hS p hp τ hτ P).isIso_hom
   have : HasSheafify (subsiteTopology B S hS p τ P) AddCommGrpCat.{max u v w} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, w, v} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, w, v} _
   have : (subsiteTopology B S hS p τ P).WEqualsLocallyBijective AddCommGrpCat.{max u v w} :=
     SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v w, v, w} _
   unfold RingedToposHom.IsFlat SheafOfModules.IsFlatMapULift
@@ -231,3 +233,4 @@ end
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

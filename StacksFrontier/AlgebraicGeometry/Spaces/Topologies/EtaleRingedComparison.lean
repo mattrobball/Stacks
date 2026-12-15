@@ -66,16 +66,18 @@ statement or a proof, and is not formalized here.
 * [Stacks Project, Tag 01D3](https://stacks.math.columbia.edu/tag/01D3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 /-! ### The small-to-big morphism `i_f` as a morphism of ringed topoi -/
 
@@ -191,3 +193,4 @@ add_to_stacks 0DF9 "case (5): f_big as a morphism of ringed topoi"
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

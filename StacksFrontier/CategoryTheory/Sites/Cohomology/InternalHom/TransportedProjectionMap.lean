@@ -38,7 +38,7 @@ invertible exactly when the other is.
 
 namespace Stacks.CategoryTheory.ProjectionMapTransport
 
-open _root_.CategoryTheory
+open _root_.CategoryTheory _root_.Stacks.CategoryTheory
 open scoped _root_.CategoryTheory.Prod
 open Stacks.Cohomology.ProjectionFormulaInternalHomOnRingedTopoi
 

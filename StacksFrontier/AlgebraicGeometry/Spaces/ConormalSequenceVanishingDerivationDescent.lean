@@ -49,15 +49,17 @@ All names are in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 0619](https://stacks.math.columbia.edu/tag/0619)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Sites
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Sites
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Bb : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj) (b : X ⟶ Bb)
   (M : Modules.{u, u} B S hS Z.val.toFunctor Z.property.1)
   (D : PresheafOfModulesOfCommRing.Derivation'
@@ -135,3 +137,4 @@ end Descend
 end AlgebraicGeometry.Space
 
 end
+end Stacks

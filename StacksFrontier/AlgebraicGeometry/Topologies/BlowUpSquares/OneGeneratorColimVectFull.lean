@@ -99,9 +99,10 @@ rewrites need.
 * [Stacks Project, Tag 0EXC](https://stacks.math.columbia.edu/tag/0EXC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Frobenius
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Frobenius
 
 universe v u u₂
 
@@ -119,8 +120,8 @@ iterates of `F'` at the images determines**: the conjugate of `x` by the iterate
 `CategoryTheory.EndoColim.transportHom` backwards. A morphism of `colim_{F'} C'` presented at a
 level by `x` comes from `colim_F C` exactly when this morphism is in the image of `Φ`. -/
 def untransportHom (a : ℕ) {E G : C}
-    (x : (F'.endoIter a).obj (Φ.obj E) ⟶ (F'.endoIter a).obj (Φ.obj G)) :
-    Φ.obj ((F.endoIter a).obj E) ⟶ Φ.obj ((F.endoIter a).obj G) :=
+    (x : ((Functor.endoIter F' a)).obj (Φ.obj E) ⟶ ((Functor.endoIter F' a)).obj (Φ.obj G)) :
+    Φ.obj (((Functor.endoIter F a)).obj E) ⟶ Φ.obj (((Functor.endoIter F a)).obj G) :=
   (squareIter F F' Φ α a E).inv ≫ x ≫ (squareIter F F' Φ α a G).hom
 
 /-- **A morphism of `C` between iterates of `F` induces a prescribed morphism between the
@@ -129,8 +130,8 @@ iterates of `F'` exactly when `Φ` carries it to the unconjugated form of that m
 `CategoryTheory.EndoColim.untransportHom` are conjugations by the iterated comparison, in
 opposite directions, so each undoes the other. -/
 lemma transportHom_eq_iff (a : ℕ) {E G : C}
-    (h : (F.endoIter a).obj E ⟶ (F.endoIter a).obj G)
-    (x : (F'.endoIter a).obj (Φ.obj E) ⟶ (F'.endoIter a).obj (Φ.obj G)) :
+    (h : ((Functor.endoIter F a)).obj E ⟶ ((Functor.endoIter F a)).obj G)
+    (x : ((Functor.endoIter F' a)).obj (Φ.obj E) ⟶ ((Functor.endoIter F' a)).obj (Φ.obj G)) :
     transportHom F F' Φ α a h = x ↔ Φ.map h = untransportHom F F' Φ α a x := by
   rw [untransportHom, transportHom]
   constructor
@@ -143,8 +144,8 @@ lemma transportHom_eq_iff (a : ℕ) {E G : C}
 /-- The induced functor sends the morphism presented at level `k` by `h` to the one presented by
 `x`, once `Φ` carries `h` to the unconjugated form of `x`. -/
 private lemma map_map_of_eq_of_map_eq (n k : ℕ) {E G : C}
-    (h : (F.endoIter (n + k)).obj E ⟶ (F.endoIter (n + k)).obj G)
-    (x : (F'.endoIter (n + k)).obj (Φ.obj E) ⟶ (F'.endoIter (n + k)).obj (Φ.obj G))
+    (h : ((Functor.endoIter F (n + k))).obj E ⟶ ((Functor.endoIter F (n + k))).obj G)
+    (x : ((Functor.endoIter F' (n + k))).obj (Φ.obj E) ⟶ ((Functor.endoIter F' (n + k))).obj (Φ.obj G))
     (hx : Φ.map h = untransportHom F F' Φ α (n + k) x) :
     (map F F' Φ α).map (Hom.of k h : (⟨E, n⟩ : EndoColim F) ⟶ ⟨G, n⟩) =
       (Hom.of k x : (⟨Φ.obj E, n⟩ : EndoColim F') ⟶ ⟨Φ.obj G, n⟩) :=
@@ -158,9 +159,9 @@ end Square
 /-- **A morphism of `colim_F C` presented at level `k` is presented at every larger level**,
 and at every level equal to a sum `k + l`. -/
 lemma Hom.exists_of_add {F : C ⥤ C} {A B : EndoColim F} {k : ℕ}
-    (x : (F.endoIter (B.stage + k)).obj A.obj ⟶ (F.endoIter (A.stage + k)).obj B.obj)
+    (x : ((Functor.endoIter F (B.stage + k))).obj A.obj ⟶ ((Functor.endoIter F (A.stage + k))).obj B.obj)
     {l N : ℕ} (h : k + l = N) :
-    ∃ y : (F.endoIter (B.stage + N)).obj A.obj ⟶ (F.endoIter (A.stage + N)).obj B.obj,
+    ∃ y : ((Functor.endoIter F (B.stage + N))).obj A.obj ⟶ ((Functor.endoIter F (A.stage + N))).obj B.obj,
       Hom.of N y = Hom.of k x := by
   subst h
   exact ⟨_, Hom.of_raise k x l⟩
@@ -171,8 +172,8 @@ presented. -/
 lemma Hom.exists_of_pair {F : C ⥤ C} {F' : C' ⥤ C'} {A B : EndoColim F} {A' B' : EndoColim F'}
     (u : A ⟶ B) (v : A' ⟶ B') :
     ∃ (N : ℕ)
-      (x : (F.endoIter (B.stage + N)).obj A.obj ⟶ (F.endoIter (A.stage + N)).obj B.obj)
-      (y : (F'.endoIter (B'.stage + N)).obj A'.obj ⟶ (F'.endoIter (A'.stage + N)).obj B'.obj),
+      (x : ((Functor.endoIter F (B.stage + N))).obj A.obj ⟶ ((Functor.endoIter F (A.stage + N))).obj B.obj)
+      (y : ((Functor.endoIter F' (B'.stage + N))).obj A'.obj ⟶ ((Functor.endoIter F' (A'.stage + N))).obj B'.obj),
       Hom.of N x = u ∧ Hom.of N y = v := by
   obtain ⟨k, x, rfl⟩ := Hom.exists_of u
   obtain ⟨l, y, rfl⟩ := Hom.exists_of v
@@ -183,6 +184,7 @@ lemma Hom.exists_of_pair {F : C ⥤ C} {F' : C' ⥤ C'} {A B : EndoColim F} {A' 
 end CategoryTheory.EndoColim
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Fullness of reduction modulo an ideal -/
 
@@ -210,7 +212,7 @@ functor with the composite of the inverse of the comparison on `Spec A`, extensi
 and the comparison on `Spec (A ⧸ 𝔞)`; all three are full, the middle one by
 `AlgebraicGeometry.exists_extendScalars_map_eq`. -/
 theorem vect_pullback_quotient_full (A : Type u) [CommRing A] (𝔞 : Ideal A) :
-    (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk 𝔞)))).Full := by
+    (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk 𝔞)))).Full := by
   have : (FinProj.extendScalars (CommRingCat.ofHom (Ideal.Quotient.mk 𝔞))).Full :=
     { map_surjective := exists_extendScalars_map_eq A 𝔞 }
   have : (tildeVect (CommRingCat.of (A ⧸ 𝔞))).Full := tildeVect_full _
@@ -224,11 +226,11 @@ theorem vect_pullback_quotient_full (A : Type u) [CommRing A] (𝔞 : Ideal A) :
 comes from a morphism of the bundles themselves.** This is
 `AlgebraicGeometry.vect_pullback_quotient_full` read as an existence statement. -/
 theorem exists_hom_of_pullback_quotient (A : Type u) [CommRing A] (𝔞 : Ideal A)
-    {M₀ N₀ : (Spec (CommRingCat.of A)).Vect}
-    (a : (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk 𝔞)))).obj M₀ ⟶
-      (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk 𝔞)))).obj N₀) :
+    {M₀ N₀ : (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of A)))}
+    (a : (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk 𝔞)))).obj M₀ ⟶
+      (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk 𝔞)))).obj N₀) :
     ∃ h : M₀ ⟶ N₀,
-      (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk 𝔞)))).map h = a :=
+      (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk 𝔞)))).map h = a :=
   (vect_pullback_quotient_full A 𝔞).map_surjective a
 
 /-! ### The data of the one-generator square -/
@@ -240,38 +242,38 @@ variable (A : Type u) [CommRing A] (f : A) (J : Ideal A) (p : ℕ) [Fact p.Prime
 
 /-- Restriction of vector bundles along the closed immersion of the centre,
 `Spec (A ⧸ fA) ⟶ Spec A`. -/
-abbrev vectCtr : (Spec (CommRingCat.of A)).Vect ⥤
-    (Spec (CommRingCat.of (A ⧸ Ideal.span {f}))).Vect :=
-  Scheme.Vect.pullback (Spec.map (toCtr A f))
+abbrev vectCtr : (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of A))) ⥤
+    (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ Ideal.span {f})))) :=
+  Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (toCtr A f))
 
 /-- Restriction of vector bundles along the closed immersion of the modification,
 `Spec (A ⧸ J) ⟶ Spec A`. -/
-abbrev vectMod : (Spec (CommRingCat.of A)).Vect ⥤ (Spec (CommRingCat.of (A ⧸ J))).Vect :=
-  Scheme.Vect.pullback (Spec.map (toMod A J))
+abbrev vectMod : (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of A))) ⥤ (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ J)))) :=
+  Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (toMod A J))
 
 /-- Frobenius pullback of vector bundles on the base `Spec A` of the square, the endofunctor
 whose colimit category is `colim_F Vect(Spec A)`. -/
-abbrev frobBase : (Spec (CommRingCat.of A)).Vect ⥤ (Spec (CommRingCat.of A)).Vect :=
-  frobeniusPullback (Spec (CommRingCat.of A)) p (charBase A p hp)
+abbrev frobBase : (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of A))) ⥤ (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of A))) :=
+  frobeniusPullback (AlgebraicGeometry.Spec (CommRingCat.of A)) p (charBase A p hp)
 
 /-- Frobenius pullback of vector bundles on the centre `Spec (A ⧸ fA)` of the square. -/
-abbrev frobCtr : (Spec (CommRingCat.of (A ⧸ Ideal.span {f}))).Vect ⥤
-    (Spec (CommRingCat.of (A ⧸ Ideal.span {f}))).Vect :=
-  frobeniusPullback (Spec (CommRingCat.of (A ⧸ Ideal.span {f}))) p (charCtr A f p hp)
+abbrev frobCtr : (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ Ideal.span {f})))) ⥤
+    (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ Ideal.span {f})))) :=
+  frobeniusPullback (AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ Ideal.span {f}))) p (charCtr A f p hp)
 
 /-- Frobenius pullback of vector bundles on the modification `Spec (A ⧸ J)` of the square. -/
-abbrev frobMod : (Spec (CommRingCat.of (A ⧸ J))).Vect ⥤ (Spec (CommRingCat.of (A ⧸ J))).Vect :=
-  frobeniusPullback (Spec (CommRingCat.of (A ⧸ J))) p (charMod A J p hp)
+abbrev frobMod : (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ J)))) ⥤ (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ J)))) :=
+  frobeniusPullback (AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ J))) p (charMod A J p hp)
 
 /-- The comparison of `AlgebraicGeometry.frobeniusVectPullbackIso` for restriction to the
 centre: Frobenius pullback commutes with restriction along `Spec (A ⧸ fA) ⟶ Spec A`. -/
 abbrev frobVectIsoCtr : frobBase A p hp ⋙ vectCtr A f ≅ vectCtr A f ⋙ frobCtr A f p hp :=
-  frobeniusVectPullbackIso (Spec.map (toCtr A f)) p (charCtr A f p hp) (charBase A p hp)
+  frobeniusVectPullbackIso (AlgebraicGeometry.Spec.map (toCtr A f)) p (charCtr A f p hp) (charBase A p hp)
 
 /-- The comparison of `AlgebraicGeometry.frobeniusVectPullbackIso` for restriction to the
 modification: Frobenius pullback commutes with restriction along `Spec (A ⧸ J) ⟶ Spec A`. -/
 abbrev frobVectIsoMod : frobBase A p hp ⋙ vectMod A J ≅ vectMod A J ⋙ frobMod A J p hp :=
-  frobeniusVectPullbackIso (Spec.map (toMod A J)) p (charMod A J p hp) (charBase A p hp)
+  frobeniusVectPullbackIso (AlgebraicGeometry.Spec.map (toMod A J)) p (charMod A J p hp) (charBase A p hp)
 
 /-- **The composite `A ⟶ A ⧸ J ⟶ A ⧸ (J + fA)` of the square is the quotient map**, because
 `MilnorPatching.OneGeneratorFrobenius.toBase` is the identity on representatives. Together with
@@ -291,11 +293,11 @@ pseudofunctoriality of restriction and
 `AlgebraicGeometry.OneGeneratorSquare.toMod_comp_modToExc_eq`. This is what carries the
 compatibility over the exceptional corner into the form the Milnor patching input asks for. -/
 def excVectIso :
-    vectMod A J ⋙ Scheme.Vect.pullback (Spec.map (modToExc A f J)) ≅
+    vectMod A J ⋙ Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (modToExc A f J)) ≅
       Scheme.Vect.pullback
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (J ⊔ Ideal.span {f})))) :=
-  Scheme.Vect.pullbackComp (Spec.map (modToExc A f J)) (Spec.map (toMod A J)) ≪≫
-    Scheme.Vect.pullbackCongr (by rw [← Spec.map_comp, toMod_comp_modToExc_eq])
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (J ⊔ Ideal.span {f})))) :=
+  Scheme.Vect.pullbackComp (AlgebraicGeometry.Spec.map (modToExc A f J)) (AlgebraicGeometry.Spec.map (toMod A J)) ≪≫
+    Scheme.Vect.pullbackCongr (by rw [← AlgebraicGeometry.Spec.map_comp, toMod_comp_modToExc_eq])
 
 end OneGeneratorSquare
 
@@ -312,50 +314,50 @@ bundles on the centre and the modification that `a₀` and `b₀` amount to; by
 produces. -/
 theorem exists_colim_hom_of_presented_pair
     (A : Type u) [CommRing A] (f : A) (J : Ideal A) (p : ℕ) [Fact p.Prime] (hp : (p : A) = 0)
-    {E G : (Spec (CommRingCat.of A)).Vect} (m k : ℕ)
-    (a₀ : ((OneGeneratorSquare.frobCtr A f p hp).endoIter (m + k)).obj
+    {E G : (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of A)))} (m k : ℕ)
+    (a₀ : ((CategoryTheory.Functor.endoIter (OneGeneratorSquare.frobCtr A f p hp) (m + k))).obj
         ((OneGeneratorSquare.vectCtr A f).obj E) ⟶
-      ((OneGeneratorSquare.frobCtr A f p hp).endoIter (m + k)).obj
+      ((CategoryTheory.Functor.endoIter (OneGeneratorSquare.frobCtr A f p hp) (m + k))).obj
         ((OneGeneratorSquare.vectCtr A f).obj G))
-    (b₀ : ((OneGeneratorSquare.frobMod A J p hp).endoIter (m + k)).obj
+    (b₀ : ((CategoryTheory.Functor.endoIter (OneGeneratorSquare.frobMod A J p hp) (m + k))).obj
         ((OneGeneratorSquare.vectMod A J).obj E) ⟶
-      ((OneGeneratorSquare.frobMod A J p hp).endoIter (m + k)).obj
+      ((CategoryTheory.Functor.endoIter (OneGeneratorSquare.frobMod A J p hp) (m + k))).obj
         ((OneGeneratorSquare.vectMod A J).obj G))
     (hcompat :
       (OneGeneratorSquare.squareVectIso A f J).hom.app
-            (((OneGeneratorSquare.frobBase A p hp).endoIter (m + k)).obj E) ≫
-          (Scheme.Vect.pullback (Spec.map (OneGeneratorSquare.ctrToExc A f J))).map
-            (EndoColim.untransportHom (OneGeneratorSquare.frobBase A p hp)
+            (((CategoryTheory.Functor.endoIter (OneGeneratorSquare.frobBase A p hp) (m + k))).obj E) ≫
+          (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (OneGeneratorSquare.ctrToExc A f J))).map
+            (CategoryTheory.EndoColim.untransportHom (OneGeneratorSquare.frobBase A p hp)
               (OneGeneratorSquare.frobCtr A f p hp) (OneGeneratorSquare.vectCtr A f)
               (OneGeneratorSquare.frobVectIsoCtr A f p hp) (m + k) a₀) ≫
         (OneGeneratorSquare.squareVectIso A f J).inv.app
-          (((OneGeneratorSquare.frobBase A p hp).endoIter (m + k)).obj G) =
-      (Scheme.Vect.pullback (Spec.map (OneGeneratorSquare.modToExc A f J))).map
-        (EndoColim.untransportHom (OneGeneratorSquare.frobBase A p hp)
+          (((CategoryTheory.Functor.endoIter (OneGeneratorSquare.frobBase A p hp) (m + k))).obj G) =
+      (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (OneGeneratorSquare.modToExc A f J))).map
+        (CategoryTheory.EndoColim.untransportHom (OneGeneratorSquare.frobBase A p hp)
           (OneGeneratorSquare.frobMod A J p hp) (OneGeneratorSquare.vectMod A J)
           (OneGeneratorSquare.frobVectIsoMod A J p hp) (m + k) b₀)) :
     ∃ u : (⟨E, m⟩ : OneGeneratorSquare.colimVectBase A p hp) ⟶ ⟨G, m⟩,
-      (OneGeneratorSquare.toCentre A f p hp).map u = EndoColim.Hom.of k a₀ ∧
-      (OneGeneratorSquare.toModification A J p hp).map u = EndoColim.Hom.of k b₀ := by
+      (OneGeneratorSquare.toCentre A f p hp).map u = CategoryTheory.EndoColim.Hom.of k a₀ ∧
+      (OneGeneratorSquare.toModification A J p hp).map u = CategoryTheory.EndoColim.Hom.of k b₀ := by
   obtain ⟨h₂, hh₂⟩ := exists_hom_of_pullback_quotient A (Ideal.span {f})
-    (EndoColim.untransportHom (OneGeneratorSquare.frobBase A p hp)
+    (CategoryTheory.EndoColim.untransportHom (OneGeneratorSquare.frobBase A p hp)
       (OneGeneratorSquare.frobCtr A f p hp) (OneGeneratorSquare.vectCtr A f)
       (OneGeneratorSquare.frobVectIsoCtr A f p hp) (m + k) a₀)
   obtain ⟨h₁, hh₁⟩ := exists_hom_of_pullback_quotient A J
-    (EndoColim.untransportHom (OneGeneratorSquare.frobBase A p hp)
+    (CategoryTheory.EndoColim.untransportHom (OneGeneratorSquare.frobBase A p hp)
       (OneGeneratorSquare.frobMod A J p hp) (OneGeneratorSquare.vectMod A J)
       (OneGeneratorSquare.frobVectIsoMod A J p hp) (m + k) b₀)
   have hc₂ : (OneGeneratorSquare.vectCtr A f).map h₂ = _ := hh₂
   have hc₁ : (OneGeneratorSquare.vectMod A J).map h₁ = _ := hh₁
-  have key := (NatIso.hom_app_comp_map_comp_inv_app
+  have key := (CategoryTheory.NatIso.hom_app_comp_map_comp_inv_app
     (OneGeneratorSquare.squareVectIso A f J) h₂).symm
   simp only [Functor.comp_map] at key
   rw [hc₂, hcompat, ← hc₁] at key
-  have hexc := (NatIso.map_eq_map_iff (OneGeneratorSquare.excVectIso A f J) h₂ h₁).mp key
+  have hexc := (CategoryTheory.NatIso.map_eq_map_iff (OneGeneratorSquare.excVectIso A f J) h₂ h₁).mp key
   obtain ⟨h, hJ, hf⟩ := exists_hom_of_pullback_pair A f J _ _ h₁ h₂ hh₁ hh₂ hexc.symm
-  refine ⟨EndoColim.Hom.of k h, ?_, ?_⟩
-  · exact EndoColim.map_map_of_eq_of_map_eq _ _ _ _ m k h a₀ hf
-  · exact EndoColim.map_map_of_eq_of_map_eq _ _ _ _ m k h b₀ hJ
+  refine ⟨CategoryTheory.EndoColim.Hom.of k h, ?_, ?_⟩
+  · exact CategoryTheory.EndoColim.map_map_of_eq_of_map_eq _ _ _ _ m k h a₀ hf
+  · exact CategoryTheory.EndoColim.map_map_of_eq_of_map_eq _ _ _ _ m k h b₀ hJ
 
 /-! ### Fullness for arbitrary pairs of morphisms -/
 
@@ -364,22 +366,22 @@ presented at a common level**, so that the hypothesis of
 `AlgebraicGeometry.exists_colim_hom_of_presented_pair` can be checked for them. -/
 theorem exists_common_presentation_of_pair
     (A : Type u) [CommRing A] (f : A) (J : Ideal A) (p : ℕ) [Fact p.Prime] (hp : (p : A) = 0)
-    {E G : (Spec (CommRingCat.of A)).Vect} (m : ℕ)
+    {E G : (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of A)))} (m : ℕ)
     (a : (OneGeneratorSquare.toCentre A f p hp).obj ⟨E, m⟩ ⟶
       (OneGeneratorSquare.toCentre A f p hp).obj ⟨G, m⟩)
     (b : (OneGeneratorSquare.toModification A J p hp).obj ⟨E, m⟩ ⟶
       (OneGeneratorSquare.toModification A J p hp).obj ⟨G, m⟩) :
     ∃ (k : ℕ)
-      (a₀ : ((OneGeneratorSquare.frobCtr A f p hp).endoIter (m + k)).obj
+      (a₀ : ((CategoryTheory.Functor.endoIter (OneGeneratorSquare.frobCtr A f p hp) (m + k))).obj
           ((OneGeneratorSquare.vectCtr A f).obj E) ⟶
-        ((OneGeneratorSquare.frobCtr A f p hp).endoIter (m + k)).obj
+        ((CategoryTheory.Functor.endoIter (OneGeneratorSquare.frobCtr A f p hp) (m + k))).obj
           ((OneGeneratorSquare.vectCtr A f).obj G))
-      (b₀ : ((OneGeneratorSquare.frobMod A J p hp).endoIter (m + k)).obj
+      (b₀ : ((CategoryTheory.Functor.endoIter (OneGeneratorSquare.frobMod A J p hp) (m + k))).obj
           ((OneGeneratorSquare.vectMod A J).obj E) ⟶
-        ((OneGeneratorSquare.frobMod A J p hp).endoIter (m + k)).obj
+        ((CategoryTheory.Functor.endoIter (OneGeneratorSquare.frobMod A J p hp) (m + k))).obj
           ((OneGeneratorSquare.vectMod A J).obj G)),
-      EndoColim.Hom.of k a₀ = a ∧ EndoColim.Hom.of k b₀ = b :=
-  EndoColim.Hom.exists_of_pair a b
+      CategoryTheory.EndoColim.Hom.of k a₀ = a ∧ CategoryTheory.EndoColim.Hom.of k b₀ = b :=
+  CategoryTheory.EndoColim.Hom.exists_of_pair a b
 
 /-- **The fullness half of Stacks Tag 0EXC**, for a pair of morphisms `a`, `b` of the colimit
 categories which is not handed over in a presented form: if some common presentation of `a` and
@@ -388,31 +390,31 @@ exceptional corner, then `a` and `b` are the images of a single morphism of
 `colim_F Vect(Spec A)`. -/
 theorem exists_colim_hom_of_pair
     (A : Type u) [CommRing A] (f : A) (J : Ideal A) (p : ℕ) [Fact p.Prime] (hp : (p : A) = 0)
-    {E G : (Spec (CommRingCat.of A)).Vect} (m : ℕ)
+    {E G : (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of A)))} (m : ℕ)
     (a : (OneGeneratorSquare.toCentre A f p hp).obj ⟨E, m⟩ ⟶
       (OneGeneratorSquare.toCentre A f p hp).obj ⟨G, m⟩)
     (b : (OneGeneratorSquare.toModification A J p hp).obj ⟨E, m⟩ ⟶
       (OneGeneratorSquare.toModification A J p hp).obj ⟨G, m⟩)
     (hcompat : ∃ (k : ℕ)
-      (a₀ : ((OneGeneratorSquare.frobCtr A f p hp).endoIter (m + k)).obj
+      (a₀ : ((CategoryTheory.Functor.endoIter (OneGeneratorSquare.frobCtr A f p hp) (m + k))).obj
           ((OneGeneratorSquare.vectCtr A f).obj E) ⟶
-        ((OneGeneratorSquare.frobCtr A f p hp).endoIter (m + k)).obj
+        ((CategoryTheory.Functor.endoIter (OneGeneratorSquare.frobCtr A f p hp) (m + k))).obj
           ((OneGeneratorSquare.vectCtr A f).obj G))
-      (b₀ : ((OneGeneratorSquare.frobMod A J p hp).endoIter (m + k)).obj
+      (b₀ : ((CategoryTheory.Functor.endoIter (OneGeneratorSquare.frobMod A J p hp) (m + k))).obj
           ((OneGeneratorSquare.vectMod A J).obj E) ⟶
-        ((OneGeneratorSquare.frobMod A J p hp).endoIter (m + k)).obj
+        ((CategoryTheory.Functor.endoIter (OneGeneratorSquare.frobMod A J p hp) (m + k))).obj
           ((OneGeneratorSquare.vectMod A J).obj G)),
-      EndoColim.Hom.of k a₀ = a ∧ EndoColim.Hom.of k b₀ = b ∧
+      CategoryTheory.EndoColim.Hom.of k a₀ = a ∧ CategoryTheory.EndoColim.Hom.of k b₀ = b ∧
         (OneGeneratorSquare.squareVectIso A f J).hom.app
-              (((OneGeneratorSquare.frobBase A p hp).endoIter (m + k)).obj E) ≫
-            (Scheme.Vect.pullback (Spec.map (OneGeneratorSquare.ctrToExc A f J))).map
-              (EndoColim.untransportHom (OneGeneratorSquare.frobBase A p hp)
+              (((CategoryTheory.Functor.endoIter (OneGeneratorSquare.frobBase A p hp) (m + k))).obj E) ≫
+            (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (OneGeneratorSquare.ctrToExc A f J))).map
+              (CategoryTheory.EndoColim.untransportHom (OneGeneratorSquare.frobBase A p hp)
                 (OneGeneratorSquare.frobCtr A f p hp) (OneGeneratorSquare.vectCtr A f)
                 (OneGeneratorSquare.frobVectIsoCtr A f p hp) (m + k) a₀) ≫
           (OneGeneratorSquare.squareVectIso A f J).inv.app
-            (((OneGeneratorSquare.frobBase A p hp).endoIter (m + k)).obj G) =
-        (Scheme.Vect.pullback (Spec.map (OneGeneratorSquare.modToExc A f J))).map
-          (EndoColim.untransportHom (OneGeneratorSquare.frobBase A p hp)
+            (((CategoryTheory.Functor.endoIter (OneGeneratorSquare.frobBase A p hp) (m + k))).obj G) =
+        (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (OneGeneratorSquare.modToExc A f J))).map
+          (CategoryTheory.EndoColim.untransportHom (OneGeneratorSquare.frobBase A p hp)
             (OneGeneratorSquare.frobMod A J p hp) (OneGeneratorSquare.vectMod A J)
             (OneGeneratorSquare.frobVectIsoMod A J p hp) (m + k) b₀)) :
     ∃ u : (⟨E, m⟩ : OneGeneratorSquare.colimVectBase A p hp) ⟶ ⟨G, m⟩,
@@ -425,3 +427,4 @@ theorem exists_colim_hom_of_pair
 end AlgebraicGeometry
 
 end
+end Stacks

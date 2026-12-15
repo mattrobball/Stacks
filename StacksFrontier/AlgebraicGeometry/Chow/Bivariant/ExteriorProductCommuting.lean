@@ -100,7 +100,7 @@ the source test morphism being presented as a morphism `g'` together with `hι :
 identification `X ×_Y T' ≅ X ×_Y T` that is the identity on the factor `X`. -/
 def pullbackBaseChangeOfTestIso {X Y T T' : Scheme.{u}} (f : X ⟶ Y) {g : T ⟶ Y} {g' : T' ⟶ Y}
     (ι : T' ⟶ T) [IsIso ι] (hι : ι ≫ g = g') :
-    (pullback f g' : Scheme.{u}) ≅ (pullback f g : Scheme.{u}) :=
+    (Limits.pullback f g' : Scheme.{u}) ≅ (Limits.pullback f g : Scheme.{u}) :=
   asIso (pullback.map f g' f g (𝟙 X) ι (𝟙 Y) (by simp) (by simp [hι]))
 
 /-- The base change of an isomorphism of test schemes commutes with the first projections. -/
@@ -219,7 +219,7 @@ end CapBase
 
 section Presentation
 
-variable (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+variable (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
   (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0) (G : GysinSystem C)
   {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   (n : ℤ)
@@ -253,7 +253,7 @@ end Presentation
 
 section Quantified
 
-variable (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+variable (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
   (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0) (G : GysinSystem C)
   (hfp : FlatPullbackDescends C)
 

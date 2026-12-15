@@ -41,13 +41,15 @@ bidegree and a finite filtration of each `H n`, which is everything the argument
 * [Stacks Project, Tag 0754](https://stacks.math.columbia.edu/tag/0754)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.SpectralSequence
+open scoped _root_.CategoryTheory.SpectralSequence
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -65,7 +67,7 @@ the other clause does not reach. -/
   quadrant and membership at the nonnegative bidegrees"]
 theorem AbutsTo.prop_of_prop_page_firstQuadrant {r₀ : ℤ}
     {E : CohomologicalSpectralSequence C r₀} {H : ℤ → C} (hE : AbutsTo E H)
-    (P : ObjectProperty C) [P.IsWeakSerreClass] {r : ℤ} (hr : r₀ ≤ r)
+    (P : ObjectProperty C) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)] {r : ℤ} (hr : r₀ ≤ r)
     (hzero : ∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero ((E.page r hr).X (p, q)))
     (hP : ∀ p q : ℕ, P ((E.page r hr).X ((p : ℤ), (q : ℤ)))) (n : ℤ) : P (H n) := by
   refine hE.prop_of_prop_page P hr (fun pq => ?_) n
@@ -80,3 +82,4 @@ theorem AbutsTo.prop_of_prop_page_firstQuadrant {r₀ : ℤ}
 end CategoryTheory.SpectralSequence
 
 end
+end Stacks

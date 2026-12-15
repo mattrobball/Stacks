@@ -58,9 +58,10 @@ they are proved by `schemeDeltaDimension_torSheaf_subvariety_le_sub`.
 * [Stacks Project, Tag 02QX](https://stacks.math.columbia.edu/tag/02QX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -72,7 +73,7 @@ namespace AlgebraicGeometry.TorFormula
 coefficient vanishes. -/
 theorem coherentSheafCycle_eq_zero_of_isZero (C : Stacks.Chow.ChowSituation.{u})
     {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (F : X.Modules)
-    [SheafOfModules.IsCoherent F] (k : ℤ)
+    [Root.SheafOfModules.IsCoherent F] (k : ℤ)
     (hFk : Stacks.Chow.schemeDeltaDimension C ((Stacks.Chow.reducedSupport F).subschemeι ≫ f)
       ≤ WithBotTop.coe k)
     (h : IsZero F) :
@@ -93,7 +94,7 @@ the bound is proved and this is the intersection product `W · V` of Tag 0AZR,
 `AlgebraicGeometry.TorFormula.subvarietyIntersectionProduct`. -/
 def intersectionProductCycle (C : Stacks.Chow.ChowSituation.{u}) {X : Scheme.{u}} (f : X ⟶ C.S)
     [LocallyOfFiniteType f] (hX : IsRegular X) (F G : X.Modules)
-    (hF : SheafOfModules.IsCoherent F) (hG : SheafOfModules.IsCoherent G) (k : ℤ)
+    (hF : Root.SheafOfModules.IsCoherent F) (hG : Root.SheafOfModules.IsCoherent G) (k : ℤ)
     (hFk : ∀ i : ℕ,
       haveI := isCoherent_torSheaf_of_isRegular X hX F G hF hG i
       Stacks.Chow.schemeDeltaDimension C
@@ -107,7 +108,7 @@ def intersectionProductCycle (C : Stacks.Chow.ChowSituation.{u}) {X : Scheme.{u}
 zero there, and the cycle of a zero sheaf is zero. -/
 theorem torSheafCycle_eq_zero_of_lt (C : Stacks.Chow.ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f] (hX : IsRegular X) (F G : X.Modules)
-    (hF : SheafOfModules.IsCoherent F) (hG : SheafOfModules.IsCoherent G) (k : ℤ)
+    (hF : Root.SheafOfModules.IsCoherent F) (hG : Root.SheafOfModules.IsCoherent G) (k : ℤ)
     (hFk : ∀ i : ℕ,
       haveI := isCoherent_torSheaf_of_isRegular X hX F G hF hG i
       Stacks.Chow.schemeDeltaDimension C
@@ -126,7 +127,7 @@ theorem torSheafCycle_eq_zero_of_lt (C : Stacks.Chow.ChowSituation.{u}) {X : Sch
 dimension at most `d` only the summands with `i ≤ d` contribute. -/
 theorem finite_support_torSheafCycle (C : Stacks.Chow.ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f] (hX : IsRegular X) (F G : X.Modules)
-    (hF : SheafOfModules.IsCoherent F) (hG : SheafOfModules.IsCoherent G) (k : ℤ)
+    (hF : Root.SheafOfModules.IsCoherent F) (hG : Root.SheafOfModules.IsCoherent G) (k : ℤ)
     (hFk : ∀ i : ℕ,
       haveI := isCoherent_torSheaf_of_isRegular X hX F G hF hG i
       Stacks.Chow.schemeDeltaDimension C
@@ -143,3 +144,4 @@ theorem finite_support_torSheafCycle (C : Stacks.Chow.ChowSituation.{u}) {X : Sc
 end AlgebraicGeometry.TorFormula
 
 end
+end Stacks

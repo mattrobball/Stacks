@@ -41,12 +41,14 @@ family we prove Stacks 0FKA for schemes in every universe.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The coefficient ring `A = ℤ[a_{i,E}]` of Example 0FK8, lifted to the universe `u`. -/
 abbrev universalCoefficientRingLift (n d : ℕ) : Type u :=
@@ -100,25 +102,25 @@ theorem universalQuotientRingLiftEquiv_algebraMap (n d : ℕ)
     rfl)
 
 /-- The coefficient scheme `X_{n,d} = Spec(A)` of Example 0FK8 as an object of `Scheme.{u}`. -/
-def universalBaseSchemeLift (n d : ℕ) [NeZero n] [NeZero d] : Scheme.{u} :=
-  Spec (.of (universalCoefficientRingLift.{u} n d))
+def universalBaseSchemeLift (n d : ℕ) [NeZero n] [NeZero d] : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Spec (.of (universalCoefficientRingLift.{u} n d))
 
 /-- The affine scheme `Spec(B)` of Example 0FK8 as an object of `Scheme.{u}`. -/
-def universalAmbientSchemeLift (n d : ℕ) [NeZero n] [NeZero d] : Scheme.{u} :=
-  Spec (.of (universalQuotientRingLift.{u} n d))
+def universalAmbientSchemeLift (n d : ℕ) [NeZero n] [NeZero d] : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Spec (.of (universalQuotientRingLift.{u} n d))
 
 /-- The morphism `Spec(B) ⟶ Spec(A)` of Example 0FK8 in `Scheme.{u}`. -/
 def universalAmbientMorphismLift (n d : ℕ) [NeZero n] [NeZero d] :
     universalAmbientSchemeLift.{u} n d ⟶ universalBaseSchemeLift.{u} n d :=
-  Spec.map (CommRingCat.ofHom
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (algebraMap (universalCoefficientRingLift.{u} n d) (universalQuotientRingLift.{u} n d)))
 
 /-- The lifted ambient family is locally of finite type. -/
 instance universalAmbientMorphismLift_locallyOfFiniteType
     (n d : ℕ) [NeZero n] [NeZero d] :
-    LocallyOfFiniteType (universalAmbientMorphismLift.{u} n d) := by
+    AlgebraicGeometry.LocallyOfFiniteType (universalAmbientMorphismLift.{u} n d) := by
   unfold universalAmbientMorphismLift universalAmbientSchemeLift universalBaseSchemeLift
-  rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)]
   exact RingHom.finiteType_algebraMap.mpr inferInstance
 
 /-- The maximal open of `Spec(B)` on which `B` is quasi-finite over `A`, in `Scheme.{u}`. -/
@@ -133,20 +135,20 @@ theorem mem_universalQuasiFiniteOpenLift_iff
     (n d : ℕ) [NeZero n] [NeZero d] (x : universalAmbientSchemeLift.{u} n d) :
     x ∈ universalQuasiFiniteOpenLift n d ↔
       quasiFiniteAt (universalAmbientMorphismLift.{u} n d) x := by
-  rw [universalQuasiFiniteOpenLift, Scheme.Hom.mem_quasiFiniteLocus]
+  rw [universalQuasiFiniteOpenLift, AlgebraicGeometry.Scheme.Hom.mem_quasiFiniteLocus]
   refine ⟨fun hx ↦ ⟨?_, hx⟩, And.right⟩
-  have hbase : IsAffine (universalBaseSchemeLift.{u} n d) := by
-    change IsAffine (Spec (.of (universalCoefficientRingLift.{u} n d)))
+  have hbase : AlgebraicGeometry.IsAffine (universalBaseSchemeLift.{u} n d) := by
+    change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (universalCoefficientRingLift.{u} n d)))
     infer_instance
-  have hamb : IsAffine (universalAmbientSchemeLift.{u} n d) := by
-    change IsAffine (Spec (.of (universalQuotientRingLift.{u} n d)))
+  have hamb : AlgebraicGeometry.IsAffine (universalAmbientSchemeLift.{u} n d) := by
+    change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (universalQuotientRingLift.{u} n d)))
     infer_instance
-  exact ⟨⟨⊤, isAffineOpen_top _⟩, ⟨⊤, isAffineOpen_top _⟩, by simp, by simp,
-    LocallyOfFiniteType.finiteType_appLE (universalAmbientMorphismLift.{u} n d)
-      (isAffineOpen_top _) (isAffineOpen_top _) (by simp)⟩
+  exact ⟨⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩, ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩, by simp, by simp,
+    AlgebraicGeometry.LocallyOfFiniteType.finiteType_appLE (universalAmbientMorphismLift.{u} n d)
+      (AlgebraicGeometry.isAffineOpen_top _) (AlgebraicGeometry.isAffineOpen_top _) (by simp)⟩
 
 /-- The open subscheme `Y_{n,d}` of Example 0FK8 as an object of `Scheme.{u}`. -/
-def universalQuasiFiniteSchemeLift (n d : ℕ) [NeZero n] [NeZero d] : Scheme.{u} :=
+def universalQuasiFiniteSchemeLift (n d : ℕ) [NeZero n] [NeZero d] : AlgebraicGeometry.Scheme.{u} :=
   universalQuasiFiniteOpenLift.{u} n d
 
 /-- The morphism `Y_{n,d} ⟶ X_{n,d}` of Example 0FK8 in `Scheme.{u}`. -/
@@ -157,8 +159,8 @@ def universalQuasiFiniteMorphismLift (n d : ℕ) [NeZero n] [NeZero d] :
 /-- The lifted morphism `Y_{n,d} ⟶ X_{n,d}` is locally quasi-finite. -/
 instance universalQuasiFiniteMorphismLift_locallyQuasiFinite
     (n d : ℕ) [NeZero n] [NeZero d] :
-    LocallyQuasiFinite (universalQuasiFiniteMorphismLift.{u} n d) := by
-  change LocallyQuasiFinite
+    AlgebraicGeometry.LocallyQuasiFinite (universalQuasiFiniteMorphismLift.{u} n d) := by
+  change AlgebraicGeometry.LocallyQuasiFinite
     ((universalAmbientMorphismLift.{u} n d).quasiFiniteLocus.ι ≫
       universalAmbientMorphismLift.{u} n d)
   infer_instance
@@ -195,10 +197,10 @@ theorem exists_isPullback_Spec_universalAmbientMorphismLift (n d : ℕ) [NeZero 
     (φ : universalCoefficientRingLift.{u} n d →+* R)
     (P : Algebra.Presentation R S (Fin n) (Fin n))
     (hrel : ∀ i, MvPolynomial.map φ (universalPolynomialLift n d i) = P.relation i) :
-    ∃ g : Spec (CommRingCat.of S) ⟶ universalAmbientSchemeLift.{u} n d,
-      IsPullback (Spec.map (CommRingCat.ofHom (algebraMap R S))) g
-        (Spec.map (CommRingCat.ofHom φ) :
-          Spec (CommRingCat.of R) ⟶ universalBaseSchemeLift.{u} n d)
+    ∃ g : AlgebraicGeometry.Spec (CommRingCat.of S) ⟶ universalAmbientSchemeLift.{u} n d,
+      IsPullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))) g
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) :
+          AlgebraicGeometry.Spec (CommRingCat.of R) ⟶ universalBaseSchemeLift.{u} n d)
         (universalAmbientMorphismLift.{u} n d) := by
   let _ : Algebra (universalCoefficientRingLift.{u} n d) R := φ.toAlgebra
   let _ : Algebra (universalCoefficientRingLift.{u} n d) S := ((algebraMap R S).comp φ).toAlgebra
@@ -221,8 +223,8 @@ theorem exists_isPullback_Spec_universalAmbientMorphismLift (n d : ℕ) [NeZero 
   have hpo : Algebra.IsPushout (universalCoefficientRingLift.{u} n d) R
       (universalQuotientRingLift.{u} n d) S :=
     ⟨IsBaseChange.of_equiv e.toLinearEquiv fun _ ↦ rfl⟩
-  refine ⟨Spec.map (CommRingCat.ofHom (algebraMap (universalQuotientRingLift.{u} n d) S)), ?_⟩
-  exact (isPullback_SpecMap_of_isPushout _ _ _ _
+  refine ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (universalQuotientRingLift.{u} n d) S)), ?_⟩
+  exact (AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _
     (CommRingCat.isPushout_of_isPushout (universalCoefficientRingLift.{u} n d) R
       (universalQuotientRingLift.{u} n d) S)).of_iso' (Iso.refl _) (Iso.refl _)
     (Iso.refl (universalAmbientSchemeLift.{u} n d)) (Iso.refl (universalBaseSchemeLift.{u} n d))
@@ -248,8 +250,8 @@ the coefficient ring `ℤ[a_{i, E}]` (see `universalQuotientRingLiftEquiv`). -/
 @[stacks 0FKA "The left-hand square is `Scheme.Hom.resLE` with the open immersions `U.ι`, `V.ι`;
 the right-hand cartesian square is an `IsPullback` over `universalQuasiFiniteMorphismLift`, the
 family `Y_{n, d} ⟶ X_{n, d}` of Example 0FK8 in the universe of `X` and `Y`."]
-theorem exists_isPullback_universalQuasiFiniteMorphismLift {Y X : Scheme.{u}} {f : Y ⟶ X}
-    (hqf : LocallyQuasiFinite f) (hsyn : Syntomic f) (y : Y) :
+theorem exists_isPullback_universalQuasiFiniteMorphismLift {Y X : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X}
+    (hqf : AlgebraicGeometry.LocallyQuasiFinite f) (hsyn : Syntomic f) (y : Y) :
     ∃ (U : X.Opens) (V : Y.Opens) (_ : y ∈ V) (hVU : V ≤ f ⁻¹ᵁ U) (n d : ℕ)
       (_ : NeZero n) (_ : NeZero d) (p : U.toScheme ⟶ universalBaseSchemeLift.{u} n d)
       (q : V.toScheme ⟶ universalQuasiFiniteSchemeLift.{u} n d),
@@ -266,34 +268,35 @@ theorem exists_isPullback_universalQuasiFiniteMorphismLift {Y X : Scheme.{u}} {f
     intro i
     rw [← hrel₀, ← map_universalPolynomialLift.{u} n d i, MvPolynomial.map_map]
   obtain ⟨g, hsqU⟩ := exists_isPullback_Spec_universalAmbientMorphismLift n d φ P hrel
-  have hV : IsAffineOpen V.val := V.property
-  have hU : IsAffineOpen U.val := U.property
+  have hV : AlgebraicGeometry.IsAffineOpen V.val := V.property
+  have hU : AlgebraicGeometry.IsAffineOpen U.val := U.property
   have hgeom := isPullback_resLE_of_isPullback_SpecMap_appLE f hU hV hVU hsqU
   refine ⟨U.val, V.val, hyV, hVU, n, d, hn, hd,
-    hU.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom φ), ?_⟩
-  have hfp : LocallyOfFinitePresentation f := locallyOfFinitePresentation hsyn
-  have hambFT : LocallyOfFiniteType (universalAmbientMorphismLift.{u} n d) := inferInstance
+    hU.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ), ?_⟩
+  have hfp : AlgebraicGeometry.LocallyOfFinitePresentation f := locallyOfFinitePresentation hsyn
+  have hambFT : AlgebraicGeometry.LocallyOfFiniteType (universalAmbientMorphismLift.{u} n d) := inferInstance
   have hrange : Set.range (hV.isoSpec.hom ≫ g) ⊆
       Set.range (universalQuasiFiniteOpenLift.{u} n d).ι := by
     have hlocus := @quasiFiniteLocus_eq_preimage_of_isPullback _ _ _ _ _ _ _ _ hambFT
       hsqU.flip
     rintro _ ⟨z, rfl⟩
     have hz := (mem_quasiFiniteLocus_iff
-      (Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U.val) Γ(Y, V.val)))) (hV.isoSpec.hom z)).mpr
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U.val) Γ(Y, V.val)))) (hV.isoSpec.hom z)).mpr
       (((forall_quasiFiniteAt_iff _).mpr
-        ⟨(HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).mpr
-            (HasRingHomProperty.appLE (@LocallyOfFiniteType) f inferInstance U V hVU),
-          (HasRingHomProperty.Spec_iff (P := @LocallyQuasiFinite)).mpr
-            (HasRingHomProperty.appLE (@LocallyQuasiFinite) f hqf U V hVU)⟩)
+        ⟨(AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)).mpr
+            (AlgebraicGeometry.HasRingHomProperty.appLE (@AlgebraicGeometry.LocallyOfFiniteType) f inferInstance U V hVU),
+          (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyQuasiFinite)).mpr
+            (AlgebraicGeometry.HasRingHomProperty.appLE (@AlgebraicGeometry.LocallyQuasiFinite) f hqf U V hVU)⟩)
         (hV.isoSpec.hom z))
     rw [hlocus] at hz
     exact ⟨⟨_, (mem_universalQuasiFiniteOpenLift_iff n d _).mpr
       ((mem_quasiFiniteLocus_iff _ _).mp hz)⟩, rfl⟩
-  refine ⟨(IsOpenImmersion.lift (universalQuasiFiniteOpenLift.{u} n d).ι _ hrange :
+  refine ⟨(AlgebraicGeometry.IsOpenImmersion.lift (universalQuasiFiniteOpenLift.{u} n d).ι _ hrange :
     V.val.toScheme ⟶ (universalQuasiFiniteOpenLift.{u} n d).toScheme), ?_⟩
-  have hpaste := ((IsOpenImmersion.isPullback_lift_id _ (universalQuasiFiniteOpenLift.{u} n d).ι
+  have hpaste := ((AlgebraicGeometry.IsOpenImmersion.isPullback_lift_id _ (universalQuasiFiniteOpenLift.{u} n d).ι
     hrange).paste_vert hgeom.flip).flip
   rw [Category.id_comp] at hpaste
   exact hpaste
 
 end AlgebraicGeometry
+end Stacks

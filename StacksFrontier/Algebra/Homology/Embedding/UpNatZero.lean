@@ -10,9 +10,11 @@ one `rfl`, and it was being restated in seven modules; it lives here so that eac
 use the one declaration.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace ComplexShape
+open scoped _root_.ComplexShape
 
 /-- The embedding of `ℕ` into `ℤ` sends `0` to `0`. -/
 public theorem embeddingUpNat_f_zero : ComplexShape.embeddingUpNat.f 0 = (0 : ℤ) := rfl
@@ -20,3 +22,4 @@ public theorem embeddingUpNat_f_zero : ComplexShape.embeddingUpNat.f 0 = (0 : �
 end ComplexShape
 
 end
+end Stacks

@@ -110,119 +110,119 @@ end Stacks.SectionsComponents
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance] BigFppfSite.hasPullbacks_schemes
+attribute [local instance] Stacks.AlgebraicGeometry.BigFppfSite.hasPullbacks_schemes
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {U' U : BigFppfOver B S hS} (k : U' ⟶ U)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {U' U : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (k : U' ⟶ U)
   (hk : yoneda.relativelyRepresentable (yoneda.map k))
 
 /-- The comparison of the two routes round the square of small étale sites, in the inverse
 direction, as a natural transformation. -/
-def representedSquareInverseNat :
-    representedSchemeBaseChange B S hS k ⋙
-        (representedSmallEtaleEquivalence B S hS U').inverse ⟶
-      (representedSmallEtaleEquivalence B S hS U).inverse ⋙
-        smallBaseChange B S hS (representedSpaceMap B S hS k) hk :=
-  (representedSmallEtaleBaseChangeInverseIso B S hS k hk).inv
+def _root_.Stacks.AlgebraicGeometry.Space.representedSquareInverseNat :
+    Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS k ⋙
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').inverse ⟶
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse ⋙
+        Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS k) hk :=
+  (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeInverseIso B S hS k hk).inv
 
 /-- The structure map of the route that reads an object on the space's small étale site first. -/
-def representedSquareSharpInverse :
-    representedSchemeStructureSheaf B S hS U ⟶
-      (((representedSmallEtaleEquivalence B S hS U).inverse ⋙
-          smallBaseChange B S hS (representedSpaceMap B S hS k) hk).sheafPushforwardContinuous
-        RingCat.{u} (representedSchemeSmallEtaleTopology B S hS U)
-        (SmallEtale.topology B S hS (yoneda.obj U'))).obj
-        (representedStructureRingSheaf B S hS U') :=
-  SheafOfModules.comparisonComp (representedStructureMapInverse B S hS U)
-    (smallBaseChangeSharp B S hS (representedSpaceMap B S hS k) hk)
+def _root_.Stacks.AlgebraicGeometry.Space.representedSquareSharpInverse :
+    Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS U ⟶
+      (((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse ⋙
+          Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS k) hk).sheafPushforwardContinuous
+        RingCat.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeSmallEtaleTopology B S hS U)
+        (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U'))).obj
+        (Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf B S hS U') :=
+  Stacks.SheafOfModules.comparisonComp (Stacks.AlgebraicGeometry.Space.representedStructureMapInverse B S hS U)
+    (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS k) hk)
 
 /-- The structure map of the route that base changes the scheme first. -/
-def representedSquareSharpScheme :
-    representedSchemeStructureSheaf B S hS U ⟶
-      ((representedSchemeBaseChange B S hS k ⋙
-          (representedSmallEtaleEquivalence B S hS U').inverse).sheafPushforwardContinuous
-        RingCat.{u} (representedSchemeSmallEtaleTopology B S hS U)
-        (SmallEtale.topology B S hS (yoneda.obj U'))).obj
-        (representedStructureRingSheaf B S hS U') :=
-  SheafOfModules.comparisonComp (representedSchemeStructureMapRing B S hS k)
-    (representedStructureMapInverse B S hS U')
+def _root_.Stacks.AlgebraicGeometry.Space.representedSquareSharpScheme :
+    Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS U ⟶
+      ((Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS k ⋙
+          (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U').inverse).sheafPushforwardContinuous
+        RingCat.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeSmallEtaleTopology B S hS U)
+        (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U'))).obj
+        (Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf B S hS U') :=
+  Stacks.SheafOfModules.comparisonComp (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS k)
+    (Stacks.AlgebraicGeometry.Space.representedStructureMapInverse B S hS U')
 
 /-- `AlgebraicGeometry.Space.representedSquareInverseNat` is the inverse of the comparison. -/
-theorem representedSquareInverseNat_eq : representedSquareInverseNat B S hS k hk =
-    (representedSmallEtaleBaseChangeInverseIso B S hS k hk).inv := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedSquareInverseNat_eq : Stacks.AlgebraicGeometry.Space.representedSquareInverseNat B S hS k hk =
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeInverseIso B S hS k hk).inv := rfl
 
 /-- **The two routes round the square carry the structure sheaf by the same map**, read in the
 inverse direction. -/
-theorem representedSquareSharpInverse_natTrans : representedSquareSharpInverse B S hS k hk ≫
-      (Functor.sheafPushforwardContinuousNatTrans (representedSquareInverseNat B S hS k hk)
-        RingCat.{u} (representedSchemeSmallEtaleTopology B S hS U)
-        (SmallEtale.topology B S hS (yoneda.obj U'))).app
-        (representedStructureRingSheaf B S hS U') =
-    representedSquareSharpScheme B S hS k :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedSquareSharpInverse_natTrans : Stacks.AlgebraicGeometry.Space.representedSquareSharpInverse B S hS k hk ≫
+      (Functor.sheafPushforwardContinuousNatTrans (Stacks.AlgebraicGeometry.Space.representedSquareInverseNat B S hS k hk)
+        RingCat.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeSmallEtaleTopology B S hS U)
+        (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U'))).app
+        (Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf B S hS U') =
+    Stacks.AlgebraicGeometry.Space.representedSquareSharpScheme B S hS k :=
   Stacks.SectionsComponents.comparison_inv_square
-    (representedSmallEtaleBaseChangeInverseIso B S hS k hk)
-    (representedStructureMapRing_inverse_square B S hS k hk)
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeInverseIso B S hS k hk)
+    (Stacks.AlgebraicGeometry.Space.representedStructureMapRing_inverse_square B S hS k hk)
 
 /-- Contracting the direct image along the inverse route. -/
-def representedSquarePushforwardInverseIso :
+def _root_.Stacks.AlgebraicGeometry.Space.representedSquarePushforwardInverseIso :
     SheafOfModules.pushforward.{u}
-          (smallBaseChangeSharp B S hS (representedSpaceMap B S hS k) hk) ⋙
-        SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS U) ≅
-      SheafOfModules.pushforward.{u} (representedSquareSharpInverse B S hS k hk) :=
-  SheafOfModules.pushforwardComp.{u} (representedStructureMapInverse B S hS U)
-    (smallBaseChangeSharp B S hS (representedSpaceMap B S hS k) hk)
+          (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS k) hk) ⋙
+        SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedStructureMapInverse B S hS U) ≅
+      SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedSquareSharpInverse B S hS k hk) :=
+  SheafOfModules.pushforwardComp.{u} (Stacks.AlgebraicGeometry.Space.representedStructureMapInverse B S hS U)
+    (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS k) hk)
 
 /-- Contracting the direct image along the forward route. -/
-def representedSquarePushforwardSchemeIso :
-    SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS U') ⋙
-        SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS k) ≅
-      SheafOfModules.pushforward.{u} (representedSquareSharpScheme B S hS k) :=
-  SheafOfModules.pushforwardComp.{u} (representedSchemeStructureMapRing B S hS k)
-    (representedStructureMapInverse B S hS U')
+def _root_.Stacks.AlgebraicGeometry.Space.representedSquarePushforwardSchemeIso :
+    SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedStructureMapInverse B S hS U') ⋙
+        SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS k) ≅
+      SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedSquareSharpScheme B S hS k) :=
+  SheafOfModules.pushforwardComp.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS k)
+    (Stacks.AlgebraicGeometry.Space.representedStructureMapInverse B S hS U')
 
 /-- Contracting the inverse route does nothing on sections. -/
-theorem representedSquarePushforwardInverseIso_hom_app_val_app_apply
-    (C : SheafOfModules.{u} (representedStructureRingSheaf B S hS U'))
-    (A : (_root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.property)ᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedSquarePushforwardInverseIso_hom_app_val_app_apply
+    (C : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf B S hS U'))
+    (A : (Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property)ᵒᵖ)
     (y : ((SheafOfModules.pushforward.{u}
-        (smallBaseChangeSharp B S hS (representedSpaceMap B S hS k) hk) ⋙
-      SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS U)).obj
+        (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS k) hk) ⋙
+      SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedStructureMapInverse B S hS U)).obj
         C).val.obj A) :
-    ((representedSquarePushforwardInverseIso B S hS k hk).hom.app C).val.app A y = y :=
+    ((Stacks.AlgebraicGeometry.Space.representedSquarePushforwardInverseIso B S hS k hk).hom.app C).val.app A y = y :=
   Stacks.SectionsComponents.pushforwardComp_hom_app_val_app _ _ C A y
 
 /-- Expanding the forward route does nothing on sections. -/
-theorem representedSquarePushforwardSchemeIso_inv_app_val_app_apply
-    (C : SheafOfModules.{u} (representedStructureRingSheaf B S hS U'))
-    (A : (_root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.property)ᵒᵖ)
-    (y : ((SheafOfModules.pushforward.{u} (representedSquareSharpScheme B S hS k)).obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedSquarePushforwardSchemeIso_inv_app_val_app_apply
+    (C : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf B S hS U'))
+    (A : (Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property)ᵒᵖ)
+    (y : ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedSquareSharpScheme B S hS k)).obj
       C).val.obj A) :
-    ((representedSquarePushforwardSchemeIso B S hS k).inv.app C).val.app A y = y :=
+    ((Stacks.AlgebraicGeometry.Space.representedSquarePushforwardSchemeIso B S hS k).inv.app C).val.app A y = y :=
   Stacks.SectionsComponents.pushforwardComp_inv_app_val_app _ _ C A y
 
-attribute [irreducible] representedSquareInverseNat
+attribute [irreducible] Stacks.AlgebraicGeometry.Space.representedSquareInverseNat
 
 /-- The middle factor of the comparison, as a natural transformation of the two direct images
 along the two composite structure maps round the square. -/
-def representedSquareMiddle :
-    SheafOfModules.pushforward.{u} (representedSquareSharpInverse B S hS k hk) ⟶
-      SheafOfModules.pushforward.{u} (representedSquareSharpScheme B S hS k) :=
-  SheafOfModules.pushforwardNatTrans.{u} (representedSquareSharpInverse B S hS k hk)
-      (representedSquareInverseNat B S hS k hk) ≫
-    (SheafOfModules.pushforwardCongr.{u} (representedSquareSharpInverse_natTrans B S hS k hk)).hom
+def _root_.Stacks.AlgebraicGeometry.Space.representedSquareMiddle :
+    SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedSquareSharpInverse B S hS k hk) ⟶
+      SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedSquareSharpScheme B S hS k) :=
+  SheafOfModules.pushforwardNatTrans.{u} (Stacks.AlgebraicGeometry.Space.representedSquareSharpInverse B S hS k hk)
+      (Stacks.AlgebraicGeometry.Space.representedSquareInverseNat B S hS k hk) ≫
+    (SheafOfModules.pushforwardCongr.{u} (Stacks.AlgebraicGeometry.Space.representedSquareSharpInverse_natTrans B S hS k hk)).hom
 
 /-- **The middle factor of the comparison on sections**: restriction along the component of the
 comparison of the two routes round the square. -/
-theorem representedSquareMiddle_app_val_app_apply
-    (C : SheafOfModules.{u} (representedStructureRingSheaf B S hS U'))
-    (T : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
-    (y : ((SheafOfModules.pushforward.{u} (representedSquareSharpInverse B S hS k hk)).obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedSquareMiddle_app_val_app_apply
+    (C : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.representedStructureRingSheaf B S hS U'))
+    (T : Stacks.AlgebraicGeometry.SmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property)
+    (y : ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedSquareSharpInverse B S hS k hk)).obj
       C).val.obj (op T)) :
-    ((representedSquareMiddle B S hS k hk).app C).val.app (op T) y =
-      C.val.map ((representedSquareInverseNat B S hS k hk).app T).op y := by
+    ((Stacks.AlgebraicGeometry.Space.representedSquareMiddle B S hS k hk).app C).val.app (op T) y =
+      C.val.map ((Stacks.AlgebraicGeometry.Space.representedSquareInverseNat B S hS k hk).app T).op y := by
   refine Eq.trans (Stacks.SectionsComponents.comp_val_app_apply _ _ (op T) y) ?_
   refine Eq.trans (SheafOfModules.pushforwardCongr_hom_app_val_app _ C (op T) _) ?_
   exact SheafOfModules.pushforwardNatTrans_app_val_app _ _ C (op T) y

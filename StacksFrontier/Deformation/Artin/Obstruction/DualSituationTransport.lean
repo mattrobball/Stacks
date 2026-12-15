@@ -42,9 +42,10 @@ connecting map of `K` to `δ`, the theory transports to a dual deformation situa
 * [Stacks Project, Tag 08JR](https://stacks.math.columbia.edu/tag/08JR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -52,10 +53,10 @@ universe u v w
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-  (X : Type v) [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
-  (hx : p.obj x = algebraOver A B S hS toS hA) (fibered : p.IsFiberedInGroupoids)
+  (X : Type v) [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
+  (hx : p.obj x = algebraOver A B S hS toS hA) (fibered : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (rsStar : SatisfiesRSStar B S hS p fibered)
 
 /-- **A deformation theory of `x` valued in a pair of functors.** The data of Situation 07YX
@@ -115,7 +116,7 @@ public structure FunctorDeformationTheory where
       (_hψfst : ∀ y : A₂, (ψ y).fst = D₂.q y)
       (_hψsnd : ∀ y : A₂, ((ψ y).snd).val = g₂₁.ringHom y - s (D₂.q y)),
       letI M₁ : SiteModule A B := ⟨D₁.kernel, hmem⟩
-      ∃ (dMap : squareZeroOver A B S hS toS M₁ ⟶ (Over.mk D₂.toS' : BigFppfOver B S hS))
+      ∃ (dMap : squareZeroOver A B S hS toS M₁ ⟶ (Over.mk D₂.toS' : AlgebraicGeometry.BigFppfOver B S hS))
         (lift₁ : (Under.post p).Fiber
           (Under.mk (eqToHom hx ≫ squareZeroArrow A B S hS toS hA M₁)))
         (φ : lift₁.val.right ⟶ lift₂.val.right),
@@ -215,3 +216,4 @@ end FunctorDeformationTheory
 end Deformation.Artin
 
 end
+end Stacks

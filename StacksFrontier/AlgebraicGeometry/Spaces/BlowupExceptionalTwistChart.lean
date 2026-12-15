@@ -182,15 +182,17 @@ exceptional divisor is an effective Cartier divisor on the blowup.
 * [Stacks Project, Tag 0841](https://stacks.math.columbia.edu/tag/0841)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
   (Z : ClosedSubspaces B S hS X.obj) (P : Presentation B S hS X.obj X.property)
   (hcU : B.Contains (reesChartSituation (centreIdeal Z)
@@ -228,7 +230,7 @@ theorem ker_rep_snd_chart_exceptionalDivisor :
   set d := reesGlueingData (centreIdeal Z) (isCartesianOnAffineCharts_centreIdeal Z)
     P hcU hcR heq with hd
   have hchartE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) d.chart := d.chart_etale
   have hproj : (BigFppfOver.toScheme B S hS).map d.projChartHom =
       Stacks.RelativeProj.Situation.relativeProjToBase
@@ -271,13 +273,13 @@ theorem ker_rep_snd_chart_exceptionalDivisor_comap :
   rw [ker_rep_snd_chart_exceptionalDivisor Z P hcU hcR heq,
     ← Stacks.Blowup.reesSituationBlowUpIso_hom_blowUpToBase
       (reesChartIdeal (centreIdeal Z) (isCartesianOnAffineCharts_centreIdeal Z) P),
-    Scheme.IdealSheafData.comap_comp]
+    AlgebraicGeometry.Scheme.IdealSheafData.comap_comp]
 
 /-- **Taking the inverse image of a sheaf of ideals along an isomorphism and then along its
 inverse changes nothing.** -/
-theorem comap_hom_comap_inv {Y W : Scheme.{u}} (e : Y ≅ W) (I : W.IdealSheafData) :
+theorem comap_hom_comap_inv {Y W : AlgebraicGeometry.Scheme.{u}} (e : Y ≅ W) (I : W.IdealSheafData) :
     (I.comap e.hom).comap e.inv = I := by
-  rw [← Scheme.IdealSheafData.comap_comp, Iso.inv_hom_id, Scheme.IdealSheafData.comap_id]
+  rw [← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, Iso.inv_hom_id, AlgebraicGeometry.Scheme.IdealSheafData.comap_id]
 
 /-- **The exceptional divisor of the blowup of the chart, read from the algebraic space.**  The
 exceptional ideal of `AlgebraicGeometry.blowUp (ℐ|_U)` is the inverse image along the inverse of
@@ -344,3 +346,4 @@ def chartTwistOneIsoExceptionalDivisorIdealSheaf :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

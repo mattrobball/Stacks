@@ -68,15 +68,17 @@ coskeleta differ (`U₀ × U₀` against `U₀ ×_X U₀`), which is why conditi
 * [Stacks Project, Section 09X8](https://stacks.math.columbia.edu/tag/09X8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Section 0DHI.** The category of algebraic spaces over `S` has all finite limits: it has a
 final object, the base `S` itself, and fibre products. -/
@@ -91,7 +93,7 @@ instance hasPointwiseRightKanExtension_truncatedInclusion (n : ℕ)
     (F : SimplicialObject.Truncated (AlgebraicSpaces B S hS) n) :
     (SimplexCategory.Truncated.inclusion n).op.HasPointwiseRightKanExtension F :=
   haveI := hasFiniteLimits_algebraicSpaces B S hS
-  SimplicialObject.Truncated.hasPointwiseRightKanExtension_of_hasFiniteLimits n F
+  CategoryTheory.SimplicialObject.Truncated.hasPointwiseRightKanExtension_of_hasFiniteLimits n F
 
 /-- The proper surjective morphisms of algebraic spaces over `S`. -/
 def properSurjective : MorphismProperty (AlgebraicSpaces B S hS) := fun _ _ f ↦
@@ -112,7 +114,7 @@ The coskeleta are formed here in the category of algebraic spaces over `X`, as f
 `P`-hypercoverings of Stacks 0DER; `isProperHypercovering_iff` states the equivalent definition
 with the coskeleta of `U` formed in the category of algebraic spaces over `S`. -/
 abbrev IsProperHypercovering (A : SimplicialObject.Augmented (AlgebraicSpaces B S hS)) : Prop :=
-  MorphismProperty.IsHypercovering (properSurjective B S hS) A
+  CategoryTheory.MorphismProperty.IsHypercovering (properSurjective B S hS) A
 
 /-- **Section 0DHI, the definition as stated.** Let `a : U → X` be an augmentation of a
 simplicial algebraic space `U` over `S` towards an algebraic space `X` over `S`. Then `U` is a
@@ -129,13 +131,13 @@ theorem isProperHypercovering_iff (A : SimplicialObject.Augmented (AlgebraicSpac
     IsProperHypercovering B S hS A ↔
       (IsProper B S hS (A.hom.app (op ⦋0⦌)).hom ∧
           IsSurjective B S hS (A.hom.app (op ⦋0⦌)).hom) ∧
-        (IsProper B S hS (SimplicialObject.Augmented.firstMatchingArrow A).hom.hom ∧
-          IsSurjective B S hS (SimplicialObject.Augmented.firstMatchingArrow A).hom.hom) ∧
+        (IsProper B S hS (CategoryTheory.SimplicialObject.Augmented.firstMatchingArrow A).hom.hom ∧
+          IsSurjective B S hS (CategoryTheory.SimplicialObject.Augmented.firstMatchingArrow A).hom.hom) ∧
         ∀ n : ℕ, 1 ≤ n →
           IsProper B S hS (((SimplicialObject.coskAdj n).unit.app A.left).app (op ⦋n + 1⦌)).hom ∧
             IsSurjective B S hS
               (((SimplicialObject.coskAdj n).unit.app A.left).app (op ⦋n + 1⦌)).hom :=
-  MorphismProperty.isHypercovering_iff_coskAdj_unit (properSurjective B S hS) A
+  CategoryTheory.MorphismProperty.isHypercovering_iff_coskAdj_unit (properSurjective B S hS) A
 
 variable {B S hS} {A : SimplicialObject.Augmented (AlgebraicSpaces B S hS)}
 
@@ -150,26 +152,27 @@ theorem IsProperHypercovering.isProper_zero (h : IsProperHypercovering B S hS A)
 theorem IsProperHypercovering.isProper_one (h : IsProperHypercovering B S hS A) :
     IsProper B S hS (A.hom.app (op ⦋1⦌)).hom := by
   let a₀ := A.hom.app (op ⦋0⦌)
-  have e : A.hom.app (op ⦋1⦌) = (SimplicialObject.Augmented.firstMatchingArrow A).hom ≫
+  have e : A.hom.app (op ⦋1⦌) = (CategoryTheory.SimplicialObject.Augmented.firstMatchingArrow A).hom ≫
       pullback.fst a₀ a₀ ≫ a₀ := by
-    rw [SimplicialObject.Augmented.firstMatchingArrow_hom_fst_assoc]
+    rw [CategoryTheory.SimplicialObject.Augmented.firstMatchingArrow_hom_fst_assoc]
     have := A.hom.naturality (SimplexCategory.δ (1 : Fin 2)).op
     exact (Category.comp_id _).symm.trans this.symm
   have hfst : IsProper B S hS (pullback.fst a₀ a₀).hom :=
     (isProper_isStableUnderBaseChange B S hS).of_isPullback
       (IsPullback.of_hasPullback a₀ a₀).flip h.map_zero.1
   rw [e]
-  exact isProper_comp' B S hS _ _ (pullback a₀ a₀).property A.right.property h.map_one.1
+  exact isProper_comp' B S hS _ _ (Limits.pullback a₀ a₀).property A.right.property h.map_one.1
     (isProper_comp' B S hS _ _ (A.left.obj (op ⦋0⦌)).property A.right.property hfst
       h.map_zero.1)
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.BigPHSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 open Space Stacks.CategoryTheory.Hypercovering
 
-variable {S : Scheme.{u}} {T : BigPHSpaceSite S} {A : SimplicialObject.Augmented T.Spaces}
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigPHSpaceSite S} {A : SimplicialObject.Augmented T.Spaces}
 
 /-- **Section 0DHI, (a).** A proper surjective morphism of algebraic spaces defines a ph covering
 (Stacks 0DFI). -/
@@ -183,7 +186,7 @@ theorem isPHCoveringMorphism_of_properSurjective {X Y : T.Spaces} {f : X ⟶ Y}
 coverings (Stacks 0DFI). -/
 theorem IsProperHypercovering.isPHHypercovering
     (h : IsProperHypercovering T.fppfSite S T.fppf_mem A) :
-    MorphismProperty.IsHypercovering T.IsPHCoveringMorphism A :=
+    CategoryTheory.MorphismProperty.IsHypercovering T.IsPHCoveringMorphism A :=
   ⟨isPHCoveringMorphism_of_properSurjective h.map_zero,
     isPHCoveringMorphism_of_properSurjective h.map_one,
     fun n hn ↦ isPHCoveringMorphism_of_properSurjective (h.matching n hn)⟩
@@ -199,3 +202,4 @@ theorem IsProperHypercovering.isHypercoveringAugmentation
 end AlgebraicGeometry.BigPHSpaceSite
 
 end
+end Stacks

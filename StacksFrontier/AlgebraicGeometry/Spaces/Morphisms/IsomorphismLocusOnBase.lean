@@ -46,17 +46,19 @@ Nothing here is conditional: Stacks 05XC draws on Stacks 05X3,
 * [Stacks Project, Tag 06NC](https://stacks.math.columbia.edu/tag/06NC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -97,7 +99,7 @@ theorem isIso_of_isClosedImmersion_of_isFlat_of_isSurjective
   have hpb := hci.rep.isPullback t
   have _ : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (hci.rep.snd t)) := hci.property_snd t
-  have _ : Surjective ((BigFppfOver.toScheme B S hS).map (hci.rep.snd t)) :=
+  have _ : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (hci.rep.snd t)) :=
     hsurj'.property_snd t
   have _ : _root_.AlgebraicGeometry.Flat
       ((BigFppfOver.toScheme B S hS).map (hci.rep.snd t)) := hflat'.property_snd t
@@ -144,9 +146,9 @@ theorem exists_isOpenSubspace_iff_isIso_baseChange
     ((isOpen_range_pointsMap_of_isOpenImmersion B S hS W₁.ι hW₁.2).inter
       (isOpen_range_pointsMap_of_isOpenImmersion B S hS W₂.ι hW₂.2))
   refine ⟨W, hWopen, fun Z' hZ' g => ?_⟩
-  have hX' : IsAlgebraicSpace B S hS (pullback p g) :=
+  have hX' : IsAlgebraicSpace B S hS (Limits.pullback p g) :=
     isAlgebraicSpace_pullback B S hS p g hX hZ' hZ
-  have hY' : IsAlgebraicSpace B S hS (pullback q g) :=
+  have hY' : IsAlgebraicSpace B S hS (Limits.pullback q g) :=
     isAlgebraicSpace_pullback B S hS q g hY hZ' hZ
   have hfactor : (∃ r : Z' ⟶ W.toFunctor, r ≫ W.ι = g) ↔
       ((∃ r : Z' ⟶ W₁.toFunctor, r ≫ W₁.ι = g) ∧
@@ -167,3 +169,4 @@ theorem exists_isOpenSubspace_iff_isIso_baseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

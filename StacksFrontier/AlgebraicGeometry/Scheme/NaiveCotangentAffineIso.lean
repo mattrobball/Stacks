@@ -137,7 +137,7 @@ noncomputable section
 
 namespace Stacks.NaiveCotangentAffineIso
 
-open TopCat.Presheaf Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal Stacks.SheafOfModules
+open _root_.TopCat.Presheaf Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal Stacks.SheafOfModules
 
 /-! ### Germ semilinearity of the two terms of the naive cotangent complex -/
 
@@ -532,7 +532,7 @@ groups that the stalkwise criterion for quasi-isomorphy consumes.  In particular
 composite inverse image `(V.ι ≫ f)^{-1}𝒪_Y` occurs. -/
 abbrev restrictedNaiveCotangentComplex : CochainComplex V.toScheme.Modules ℤ :=
   ((Scheme.Modules.restrictFunctor V.ι).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-    (Scheme.naiveCotangentComplex f)
+    (AlgebraicGeometry.Scheme.naiveCotangentComplex f)
 
 end Stacks.NaiveCotangentAffineIso
 

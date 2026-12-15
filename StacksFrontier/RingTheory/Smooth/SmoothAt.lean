@@ -17,15 +17,15 @@ import StacksCore.Tactic.EgaSgaAttribute
 /-- A ring map `R → S` is *smooth at a prime* `q` of `S` if there exists
 some `g ∈ S` with `g ∉ q` such that the induced map `R → S_g` is smooth. -/
 @[stacks 00TB, sga "1 II 1.1"]
-def Algebra.SmoothAt (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
+def _root_.Stacks.Algebra.SmoothAt (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
     (q : Ideal S) [q.IsPrime] : Prop :=
   ∃ (g : S), g ∉ q ∧ Algebra.Smooth R (Localization.Away g)
 
 /-- `Algebra.SmoothAt` unfolded: `R → S` is smooth at the prime `q` exactly when some
 `g ∈ S` with `g ∉ q` has `R → S_g` smooth. -/
-theorem Algebra.smoothAt_iff (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
+theorem _root_.Stacks.Algebra.smoothAt_iff (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
     (q : Ideal S) [q.IsPrime] :
-    Algebra.SmoothAt R S q ↔
+    Stacks.Algebra.SmoothAt R S q ↔
       ∃ (g : S), g ∉ q ∧ Algebra.Smooth R (Localization.Away g) :=
   Iff.rfl
 
@@ -197,7 +197,7 @@ equivalence false for `S` not of finite presentation over `R` (witness: `k[x_i :
 Producing the finite presentation of `S` from the pointwise hypothesis is precisely the content of
 this lemma. Stated for algebras; `RingHom.smooth_algebraMap` gives the form for a bundled ring map.
 See the module docstring."]
-public theorem Algebra.smooth_iff_forall_exists_notMem_smooth (R : Type*) [CommRing R] (S : Type*)
+public theorem _root_.Stacks.Algebra.smooth_iff_forall_exists_notMem_smooth (R : Type*) [CommRing R] (S : Type*)
     [CommRing S] [Algebra R S] :
     Algebra.Smooth R S ↔
       ∀ (q : Ideal S) [q.IsPrime], ∃ g ∉ q, Algebra.Smooth R (Localization.Away g) :=
@@ -265,7 +265,7 @@ it needs no presentation, and in particular no complete intersection.
 
 namespace Stacks.Smooth.FlatFibreCriterion
 
-open TensorProduct IsLocalRing
+open _root_.TensorProduct _root_.IsLocalRing
 
 /-- The local ring of the fibre `κ(p) ⊗_R S` at a prime `Q` is `κ(p) ⊗_{R_p} S_q`, where `q` is
 the prime of `S` corresponding to `Q`. So smoothness of the fibre at `Q` is formal smoothness of
@@ -568,7 +568,7 @@ corresponding to `q` by `hq`, the inverse of `PrimeSpectrum.preimageEquivFiber`.
 (`Module.flat_iff_of_isLocalization`). This is the full generality of the tag; upstream's
 `Algebra.IsSmoothAt.of_formallySmooth_fiber` is the case of all three hypotheses imposed globally.
 See the module docstring.", sga "1 II 2.1" "(a) + (b) ⇒ smooth", sga "3 VIB 3.10" "special case"]
-public theorem Algebra.exists_notMem_smooth_of_isSmoothAt_fiber {R S : Type*} [CommRing R]
+public theorem _root_.Stacks.Algebra.exists_notMem_smooth_of_isSmoothAt_fiber {R S : Type*} [CommRing R]
     [CommRing S] [Algebra R S] (p : Ideal R) [p.IsPrime] (Q : Ideal (p.Fiber S)) [Q.IsPrime]
     [Algebra.IsSmoothAt p.ResidueField Q] (q : Ideal S) [q.IsPrime]
     [Module.Flat R (Localization.AtPrime q)]
@@ -610,9 +610,9 @@ variable (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
 the union of the standard opens `D(g)` taken over those `g : S` for which `S_g` is smooth over `R`.
 
 No finiteness hypothesis is needed, in contrast with `Algebra.isOpen_smoothLocus`. -/
-theorem isOpen_setOf_smoothAt :
-    IsOpen {q : PrimeSpectrum S | Algebra.SmoothAt R S q.asIdeal} := by
-  have hunion : {q : PrimeSpectrum S | Algebra.SmoothAt R S q.asIdeal} =
+theorem _root_.Stacks.Algebra.isOpen_setOf_smoothAt :
+    IsOpen {q : PrimeSpectrum S | Stacks.Algebra.SmoothAt R S q.asIdeal} := by
+  have hunion : {q : PrimeSpectrum S | Stacks.Algebra.SmoothAt R S q.asIdeal} =
       ⋃ g ∈ {g : S | Algebra.Smooth R (Localization.Away g)},
         (↑(PrimeSpectrum.basicOpen g) : Set (PrimeSpectrum S)) := by
     ext q
@@ -627,7 +627,7 @@ that is, formal smoothness of the local ring `S_q` over `R`: the local ring of `
 the local ring of `S_g` at `q S_g`, and `S → S_q` is formally étale.
 
 The converse needs `S` of finite presentation over `R`; see `Algebra.smoothAt_iff_isSmoothAt`. -/
-theorem isSmoothAt_of_smoothAt {q : Ideal S} [q.IsPrime] (hq : Algebra.SmoothAt R S q) :
+theorem _root_.Stacks.Algebra.isSmoothAt_of_smoothAt {q : Ideal S} [q.IsPrime] (hq : Stacks.Algebra.SmoothAt R S q) :
     Algebra.IsSmoothAt R q := by
   obtain ⟨g, hgq, hgs⟩ := hq
   let : Algebra (Localization.Away g) (Localization.AtPrime q) :=
@@ -649,17 +649,17 @@ theorem isSmoothAt_of_smoothAt {q : Ideal S} [q.IsPrime] (hq : Algebra.SmoothAt 
 
 /-- For an algebra of finite presentation, smoothness at a prime in the sense of Definition 00TB
 agrees with formal smoothness of the local ring. -/
-theorem smoothAt_iff_isSmoothAt [Algebra.FinitePresentation R S] (q : Ideal S) [q.IsPrime] :
-    Algebra.SmoothAt R S q ↔ Algebra.IsSmoothAt R q := by
-  refine ⟨isSmoothAt_of_smoothAt R S, fun h => ?_⟩
+theorem _root_.Stacks.Algebra.smoothAt_iff_isSmoothAt [Algebra.FinitePresentation R S] (q : Ideal S) [q.IsPrime] :
+    Stacks.Algebra.SmoothAt R S q ↔ Algebra.IsSmoothAt R q := by
+  refine ⟨Stacks.Algebra.isSmoothAt_of_smoothAt R S, fun h => ?_⟩
   let := h
   exact Algebra.IsSmoothAt.exists_notMem_smooth R q
 
 /-- For an algebra of finite presentation, the locus of Definition 00TB is Mathlib's
 `Algebra.smoothLocus`. -/
-theorem setOf_smoothAt_eq_smoothLocus [Algebra.FinitePresentation R S] :
-    {q : PrimeSpectrum S | Algebra.SmoothAt R S q.asIdeal} = Algebra.smoothLocus R S := by
+theorem _root_.Stacks.Algebra.setOf_smoothAt_eq_smoothLocus [Algebra.FinitePresentation R S] :
+    {q : PrimeSpectrum S | Stacks.Algebra.SmoothAt R S q.asIdeal} = Algebra.smoothLocus R S := by
   ext q
-  exact smoothAt_iff_isSmoothAt R S q.asIdeal
+  exact Stacks.Algebra.smoothAt_iff_isSmoothAt R S q.asIdeal
 
 end Algebra

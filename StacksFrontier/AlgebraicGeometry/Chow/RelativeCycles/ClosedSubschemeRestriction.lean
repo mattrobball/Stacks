@@ -137,10 +137,10 @@ private theorem isOpenImmersion_fst_of_isPullback [IsOpenImmersion g] (L : IsPul
 the inverse image of the open part. -/
 private theorem range_fst_of_isPullback [IsOpenImmersion g] (L : IsPullback q w' w g) :
     Set.range (q : W' → W) = (w : W → B) ⁻¹' Set.range (g : A → B) := by
-  have hsurj : Function.Surjective (L.isoPullback.hom : W' → (pullback w g : Scheme.{u})) :=
+  have hsurj : Function.Surjective (L.isoPullback.hom : W' → (Limits.pullback w g : Scheme.{u})) :=
     (TopCat.homeoOfIso (Scheme.forgetToTop.mapIso L.isoPullback)).surjective
   have h1 : (q : W' → W) =
-      (fun z : (pullback w g : Scheme.{u}) => (pullback.fst w g) z) ∘
+      (fun z : (Limits.pullback w g : Scheme.{u}) => (pullback.fst w g) z) ∘
         (fun z : W' => (L.isoPullback.hom) z) := by
     funext z
     exact (congrArg (fun m : W' ⟶ W => m z) L.isoPullback_hom_fst).symm
@@ -243,13 +243,13 @@ variable {X S Z U V : Scheme.{u}}
 `(Z ∩ U)_t = Z ×_X U_t` to the fibre `Z_{i' t} = Z ×_X X_{i' t}`. -/
 def restrictedFiberClosedSubschemeMap (f : X ⟶ S) (fU : U ⟶ V) (j : U ⟶ X) [IsOpenImmersion j]
     (i' : V ⟶ S) (h : j ≫ f = fU ≫ i') (i : Z ⟶ X) [IsClosedImmersion i] (t : V) :
-    (pullback (pullback.fst j i) (fU.fiberι t) : Scheme.{u}) ⟶
-      (pullback i (f.fiberι (i' t)) : Scheme.{u}) :=
+    (Limits.pullback (pullback.fst j i) (fU.fiberι t) : Scheme.{u}) ⟶
+      (Limits.pullback i (f.fiberι (i' t)) : Scheme.{u}) :=
   pullback.lift (pullback.fst (pullback.fst j i) (fU.fiberι t) ≫ pullback.snd j i)
-    (pullback.snd (pullback.fst j i) (fU.fiberι t) ≫ restrictedFiberMap f fU j i' h t)
+    (pullback.snd (pullback.fst j i) (fU.fiberι t) ≫ AlgebraicGeometry.restrictedFiberMap f fU j i' h t)
     (by
       rw [Category.assoc, Category.assoc, ← pullback.condition (f := j) (g := i),
-        restrictedFiberMap_fiberι f fU j i' h t, ← Category.assoc, ← Category.assoc,
+        AlgebraicGeometry.restrictedFiberMap_fiberι f fU j i' h t, ← Category.assoc, ← Category.assoc,
         pullback.condition (f := pullback.fst j i) (g := fU.fiberι t)])
 
 /-- The fibre of `Z ∩ U` over `t` is the base change along `U_t ⟶ X_{i' t}` of the fibre of `Z`
@@ -262,13 +262,13 @@ theorem isPullback_restrictedFiberClosedSubschemeMap (f : X ⟶ S) (fU : U ⟶ V
     IsPullback (restrictedFiberClosedSubschemeMap f fU j i' h i t)
       (fiberClosedImmersion fU (pullback.fst j i) t)
       (fiberClosedImmersion f i (i' t))
-      (restrictedFiberMap f fU j i' h t) := by
+      (AlgebraicGeometry.restrictedFiberMap f fU j i' h t) := by
   refine IsPullback.of_right (h₁₂ := pullback.fst i (f.fiberι (i' t))) ?_
     (pullback.lift_snd _ _ _) (IsPullback.of_hasPullback i (f.fiberι (i' t)))
   rw [show restrictedFiberClosedSubschemeMap f fU j i' h i t ≫ pullback.fst i (f.fiberι (i' t)) =
       pullback.fst (pullback.fst j i) (fU.fiberι t) ≫ pullback.snd j i from
     pullback.lift_fst _ _ _,
-    restrictedFiberMap_fiberι f fU j i' h t]
+    AlgebraicGeometry.restrictedFiberMap_fiberι f fU j i' h t]
   exact (IsPullback.of_hasPullback (pullback.fst j i) (fU.fiberι t)).paste_horiz
     (IsPullback.of_hasPullback j i).flip
 
@@ -278,23 +278,23 @@ image `w'` of the closed subscheme of the fibre is exhibited by a cartesian squa
 private theorem cycle_apply_fiber_of_isPullback (f : X ⟶ S) [LocallyOfFiniteType f]
     (fU : U ⟶ V) [LocallyOfFiniteType fU] (j : U ⟶ X) (i' : V ⟶ S) (h : j ≫ f = fU ≫ i')
     (t : V) [IsIso (i'.residueFieldMap t)]
-    [IsOpenImmersion (restrictedFiberMap f fU j i' h t)] (i : Z ⟶ X) [IsClosedImmersion i]
+    [IsOpenImmersion (AlgebraicGeometry.restrictedFiberMap f fU j i' h t)] (i : Z ⟶ X) [IsClosedImmersion i]
     {W' : Scheme.{u}} (w' : W' ⟶ fU.fiber t) [IsClosedImmersion w']
-    (q : W' ⟶ pullback i (f.fiberι (i' t)))
-    (L : IsPullback q w' (fiberClosedImmersion f i (i' t)) (restrictedFiberMap f fU j i' h t))
-    (r : ℕ) (hdim : topologicalKrullDim ↥(pullback i (f.fiberι (i' t))) ≤ (r : WithBot ℕ∞))
+    (q : W' ⟶ Limits.pullback i (f.fiberι (i' t)))
+    (L : IsPullback q w' (fiberClosedImmersion f i (i' t)) (AlgebraicGeometry.restrictedFiberMap f fU j i' h t))
+    (r : ℕ) (hdim : topologicalKrullDim ↥(Limits.pullback i (f.fiberι (i' t))) ≤ (r : WithBot ℕ∞))
     (x : fU.fiber t) :
     (cycleAssociatedToClosedSubscheme (fieldChowSituation (V.residueField t))
         (fU.fiberToSpecResidueField t) w' (r : ℤ)).val x =
       (cycleAssociatedToClosedSubscheme (fieldChowSituation (S.residueField (i' t)))
         (f.fiberToSpecResidueField (i' t)) (fiberClosedImmersion f i (i' t)) (r : ℤ)).val
-        (restrictedFiberMap f fU j i' h t x) :=
+        (AlgebraicGeometry.restrictedFiberMap f fU j i' h t x) :=
   cycleAssociatedToClosedSubscheme_apply_of_isPullback _ _ _ _ _ _ w' q L (r : ℤ)
     (schemeDeltaDimension_le_of_forall_relativeDimension_le _ _ _
       (relativeDimension_fiberClosedImmersion_le f i (i' t) hdim))
     (relativeDimension_eq_of_openImmersion_over_iso _ _ _
       (asIso (Spec.map (i'.residueFieldMap t)))
-      (restrictedFiberMap_comp_fiberToSpecResidueField f fU j i' h t).symm _ _ (fun _ => by
+      (AlgebraicGeometry.restrictedFiberMap_comp_fiberToSpecResidueField f fU j i' h t).symm _ _ (fun _ => by
         rw [fieldChowSituation_dimensionFunction_eq_zero,
           fieldChowSituation_dimensionFunction_eq_zero])) x
 
@@ -313,7 +313,7 @@ theorem familyAssociatedToClosedSubscheme_openRestriction_apply (f : X ⟶ S)
     [LocallyOfFiniteType f] (fU : U ⟶ V) [LocallyOfFiniteType fU] (j : U ⟶ X) [IsOpenImmersion j]
     (i' : V ⟶ S) [IsOpenImmersion i'] (h : j ≫ f = fU ≫ i') (i : Z ⟶ X) [IsClosedImmersion i]
     (r : ℕ) (t : V)
-    (hdim : topologicalKrullDim ↥(pullback i (f.fiberι (i' t))) ≤ (r : WithBot ℕ∞)) :
+    (hdim : topologicalKrullDim ↥(Limits.pullback i (f.fiberι (i' t))) ≤ (r : WithBot ℕ∞)) :
     (restrictedFamily f fU j i' h r (familyAssociatedToClosedSubscheme f i r)).val t =
       familyAssociatedToClosedSubscheme fU (pullback.fst j i) r t := by
   apply Subtype.ext
@@ -323,8 +323,8 @@ theorem familyAssociatedToClosedSubscheme_openRestriction_apply (f : X ⟶ S)
       (IsOpenImmersion.iff_isIso_stalkMap.mp (inferInstance : IsOpenImmersion i')).2 t
     exact (IsLocalRing.ResidueField.mapEquiv
       (asIso (i'.stalkMap t)).commRingCatIsoToRingEquiv).toCommRingCatIso.isIso_hom
-  have : IsOpenImmersion (restrictedFiberMap f fU j i' h t) :=
-    restrictedFiberMap_isOpenImmersion f fU j i' h t
+  have : IsOpenImmersion (AlgebraicGeometry.restrictedFiberMap f fU j i' h t) :=
+    AlgebraicGeometry.restrictedFiberMap_isOpenImmersion f fU j i' h t
   refine ((restrictedFamily f fU j i' h r (familyAssociatedToClosedSubscheme f i r)).property t
       x).trans ?_
   rw [familyAssociatedToClosedSubscheme_apply, familyAssociatedToClosedSubscheme_apply]
@@ -349,7 +349,7 @@ theorem familyAssociatedToClosedSubscheme_openRestriction (f : X ⟶ S) [Locally
     (fU : U ⟶ V) [LocallyOfFiniteType fU] (j : U ⟶ X) [IsOpenImmersion j] (i' : V ⟶ S)
     [IsOpenImmersion i'] (h : j ≫ f = fU ≫ i') (i : Z ⟶ X) [IsClosedImmersion i] (r : ℕ)
     (hdim : ∀ s : S,
-      topologicalKrullDim ↥(pullback i (f.fiberι s)) ≤ (r : WithBot ℕ∞)) :
+      topologicalKrullDim ↥(Limits.pullback i (f.fiberι s)) ≤ (r : WithBot ℕ∞)) :
     (restrictedFamily f fU j i' h r (familyAssociatedToClosedSubscheme f i r)).val =
       familyAssociatedToClosedSubscheme fU (pullback.fst j i) r :=
   funext fun t ↦
@@ -369,18 +369,18 @@ Only the fibre over `g t` is constrained, which is what distinguishes this from
 theorem familyAssociatedToClosedSubscheme_baseChange_apply_of_isIso {S' : Scheme.{u}}
     (f : X ⟶ S) [LocallyOfFiniteType f] (g : S' ⟶ S) (i : Z ⟶ X) [IsClosedImmersion i] (r : ℕ)
     (t : S') [hres : IsIso (g.residueFieldMap t)]
-    (hdim : topologicalKrullDim ↥(pullback i (f.fiberι (g t))) ≤ (r : WithBot ℕ∞))
+    (hdim : topologicalKrullDim ↥(Limits.pullback i (f.fiberι (g t))) ≤ (r : WithBot ℕ∞))
     (x : (pullback.snd f g).fiber t) :
     (familyAssociatedToClosedSubscheme (pullback.snd f g) (pullback.snd i (pullback.fst f g)) r t :
         AlgebraicCycle ((pullback.snd f g).fiber t) ℤ) x =
       (familyAssociatedToClosedSubscheme f i r (g t) : AlgebraicCycle (f.fiber (g t)) ℤ)
-        (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x) := by
-  let μ := restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t
-  have : IsIso μ := isIso_baseChangeFiberMap f g t
+        (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x) := by
+  let μ := AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t
+  have : IsIso μ := AlgebraicGeometry.isIso_baseChangeFiberMap f g t
   have hμ : (pullback.snd f g).fiberι t ≫ pullback.fst f g = μ ≫ f.fiberι (g t) :=
-    (restrictedFiberMap_fiberι f (pullback.snd f g) (pullback.fst f g) g pullback.condition t).symm
-  let q : (pullback (pullback.snd i (pullback.fst f g)) ((pullback.snd f g).fiberι t) :
-      Scheme.{u}) ⟶ pullback i (f.fiberι (g t)) :=
+    (AlgebraicGeometry.restrictedFiberMap_fiberι f (pullback.snd f g) (pullback.fst f g) g pullback.condition t).symm
+  let q : (Limits.pullback (pullback.snd i (pullback.fst f g)) ((pullback.snd f g).fiberι t) :
+      Scheme.{u}) ⟶ Limits.pullback i (f.fiberι (g t)) :=
     pullback.lift (pullback.fst _ _ ≫ pullback.fst i (pullback.fst f g)) (pullback.snd _ _ ≫ μ)
       (by
         rw [Category.assoc, pullback.condition, ← Category.assoc, pullback.condition,

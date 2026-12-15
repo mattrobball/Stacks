@@ -54,11 +54,13 @@ terminates because `Nat.card V - Nat.card W` drops at each step.
 * [Stacks Project, Tag 0A3R](https://stacks.math.columbia.edu/tag/0A3R)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped SetRel
 
 namespace Representation
+open scoped _root_.Representation
 
 variable {ℓ : ℕ} {G V : Type*} [Group G] [AddCommGroup V] [Module (ZMod ℓ) V]
 
@@ -238,3 +240,4 @@ theorem exists_sylow_relSeries_trivialRankOneStep (hℓ : ℓ.Prime) [Finite G] 
 end Representation
 
 end
+end Stacks

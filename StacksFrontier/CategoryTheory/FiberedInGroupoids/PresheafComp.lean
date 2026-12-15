@@ -54,15 +54,18 @@ along `g.op`, since the composite adjunction exhibits a terminal right extension
 * [Stacks Project, Tag 06TL](https://stacks.math.columbia.edu/tag/06TL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v₁ v₂ u₁ u₂
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
 
 /-- The comparison isomorphism between two right adjoints of `F` is compatible with the two
 adjunction bijections.
@@ -73,10 +76,10 @@ here so that the two modules can be imported together: the statement is general,
 module carries the machinery of cocontinuous descent, which nothing here needs. -/
 private theorem homEquiv_comp_rightAdjointUniq_hom_app {F : C ⥤ D} {G G' : D ⥤ C}
     (adj₁ : F ⊣ G) (adj₂ : F ⊣ G') (X : C) (Y : D) (α : F.obj X ⟶ Y) :
-    adj₁.homEquiv X Y α ≫ (rightAdjointUniq adj₁ adj₂).hom.app Y = adj₂.homEquiv X Y α := by
-  rw [homEquiv_unit, homEquiv_unit, Category.assoc,
-    (rightAdjointUniq adj₁ adj₂).hom.naturality α, ← Category.assoc,
-    unit_rightAdjointUniq_hom_app]
+    adj₁.homEquiv X Y α ≫ (CategoryTheory.Adjunction.rightAdjointUniq adj₁ adj₂).hom.app Y = adj₂.homEquiv X Y α := by
+  rw [CategoryTheory.Adjunction.homEquiv_unit, CategoryTheory.Adjunction.homEquiv_unit, CategoryTheory.Category.assoc,
+    (CategoryTheory.Adjunction.rightAdjointUniq adj₁ adj₂).hom.naturality α, ← CategoryTheory.Category.assoc,
+    CategoryTheory.Adjunction.unit_rightAdjointUniq_hom_app]
 
 /-- Compatibility with the two adjunction bijections characterises the comparison transformation
 between two right adjoints of `F`. -/
@@ -84,41 +87,42 @@ theorem eq_rightAdjointUniq_hom {F : C ⥤ D} {G G' : D ⥤ C}
     (adj₁ : F ⊣ G) (adj₂ : F ⊣ G') (θ : G ⟶ G')
     (hθ : ∀ (X : C) (Y : D) (α : F.obj X ⟶ Y),
       adj₁.homEquiv X Y α ≫ θ.app Y = adj₂.homEquiv X Y α) :
-    θ = (rightAdjointUniq adj₁ adj₂).hom := by
+    θ = (CategoryTheory.Adjunction.rightAdjointUniq adj₁ adj₂).hom := by
   ext Y
   have h := (hθ (G.obj Y) Y (adj₁.counit.app Y)).trans
     (homEquiv_comp_rightAdjointUniq_hom_app adj₁ adj₂ (G.obj Y) Y (adj₁.counit.app Y)).symm
-  simpa [homEquiv_unit] using h
+  simpa [CategoryTheory.Adjunction.homEquiv_unit] using h
 
 end Adjunction
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
 section
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-  {E : Type u₃} [Category.{v₃} E] (H : Type u₄) [Category.{v₄} H]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
+  {E : Type u₃} [CategoryTheory.Category.{v₃} E] (H : Type u₄) [CategoryTheory.Category.{v₄} H]
   (L : C ⥤ D) (L' : D ⥤ E)
   [∀ (F : C ⥤ H), L.HasRightKanExtension F] [∀ (F : D ⥤ H), L'.HasRightKanExtension F]
 
 /-- The composite of the two right Kan extension functors is right adjoint to precomposition with
 `L ⋙ L'`, by `whiskeringLeft_obj_comp` and composition of adjunctions. -/
 noncomputable def ranCompAdjunction :
-    (whiskeringLeft C E H).obj (L ⋙ L') ⊣ L.ran ⋙ L'.ran :=
+    (CategoryTheory.Functor.whiskeringLeft C E H).obj (L ⋙ L') ⊣ L.ran ⋙ L'.ran :=
   (L'.ranAdjunction H).comp (L.ranAdjunction H)
 
 /-- Right Kan extensions along `L ⋙ L'` exist as soon as they exist along `L` and along `L'`: the
 composite adjunction exhibits a terminal right extension. -/
 instance hasRightKanExtension_comp (F : C ⥤ H) : (L ⋙ L').HasRightKanExtension F :=
-  (mkTerminalOfRightAdjoint _ (ranCompAdjunction H L L') F).hasTerminal
+  (CategoryTheory.mkTerminalOfRightAdjoint _ (ranCompAdjunction H L L') F).hasTerminal
 
 /-- The canonical isomorphism between right Kan extension along `L ⋙ L'` and the composite of the
 right Kan extensions along `L` and along `L'`, namely the comparison of two right adjoints of
 precomposition with `L ⋙ L'`. -/
 noncomputable def ranCompIsoOfAdjunctions : (L ⋙ L').ran (H := H) ≅ L.ran ⋙ L'.ran :=
-  Adjunction.rightAdjointUniq ((L ⋙ L').ranAdjunction H) (ranCompAdjunction H L L')
+  CategoryTheory.Adjunction.rightAdjointUniq ((L ⋙ L').ranAdjunction H) (ranCompAdjunction H L L')
 
 /-- `ranCompIsoOfAdjunctions` is compatible with the adjunctions along `L`, along `L'` and along
 `L ⋙ L'`: transporting a map along it identifies the adjunction bijection for `L ⋙ L'` with the
@@ -153,11 +157,11 @@ theorem ranCompIso_hom_app_app_comp_ranCounit (F : C ⥤ H) (X : C) :
     ((ranCompIsoOfAdjunctions H L L').hom.app F).app ((L ⋙ L').obj X) ≫
         (L'.ranCounit.app (L.ran.obj F)).app (L.obj X) ≫ (L.ranCounit.app F).app X =
       ((L ⋙ L').ranCounit.app F).app X := by
-  have h := Adjunction.rightAdjointUniq_hom_app_counit ((L ⋙ L').ranAdjunction H)
+  have h := CategoryTheory.Adjunction.rightAdjointUniq_hom_app_counit ((L ⋙ L').ranAdjunction H)
     (ranCompAdjunction H L L') F
-  have h2 := congrArg (fun t ↦ NatTrans.app t X) h
-  simp only [NatTrans.comp_app] at h2
-  simpa [ranCompAdjunction, Adjunction.comp, ranCompIsoOfAdjunctions] using h2
+  have h2 := congrArg (fun t ↦ CategoryTheory.NatTrans.app t X) h
+  simp only [CategoryTheory.NatTrans.comp_app] at h2
+  simpa [ranCompAdjunction, CategoryTheory.Adjunction.comp, ranCompIsoOfAdjunctions] using h2
 
 /-- **The inverse of `ranCompIsoOfAdjunctions` read against the counits**: the counit of the
 single right Kan extension along `L ⋙ L'`, reached from the two nested ones. -/
@@ -165,14 +169,14 @@ theorem ranCompIso_inv_app_app_comp_ranCounit (F : C ⥤ H) (X : C) :
     ((ranCompIsoOfAdjunctions H L L').inv.app F).app ((L ⋙ L').obj X) ≫
         ((L ⋙ L').ranCounit.app F).app X =
       (L'.ranCounit.app (L.ran.obj F)).app (L.obj X) ≫ (L.ranCounit.app F).app X := by
-  rw [← ranCompIso_hom_app_app_comp_ranCounit H L L' F X, Iso.inv_hom_id_app_app_assoc]
+  rw [← ranCompIso_hom_app_app_comp_ranCounit H L L' F X, CategoryTheory.Iso.inv_hom_id_app_app_assoc]
 
 end
 
 section Presheaf
 
-variable {X : Type u₁} [Category.{v₁} X] {Y : Type u₂} [Category.{v₂} Y]
-  {Z : Type u₃} [Category.{v₃} Z] (A : Type u₄) [Category.{v₄} A]
+variable {X : Type u₁} [CategoryTheory.Category.{v₁} X] {Y : Type u₂} [CategoryTheory.Category.{v₂} Y]
+  {Z : Type u₃} [CategoryTheory.Category.{v₃} Z] (A : Type u₄) [CategoryTheory.Category.{v₄} A]
   (f : X ⥤ Y) (g : Y ⥤ Z)
   [∀ (F : Xᵒᵖ ⥤ A), f.op.HasRightKanExtension F]
   [∀ (F : Yᵒᵖ ⥤ A), g.op.HasRightKanExtension F]
@@ -210,3 +214,4 @@ add_to_stacks 06TL
   CategoryTheory.Functor.whiskeringLeft_obj_comp
 
 end
+end Stacks

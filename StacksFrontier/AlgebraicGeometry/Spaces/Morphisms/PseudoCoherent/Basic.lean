@@ -51,15 +51,17 @@ in the source definition.
 * [Stacks Project, Tag 06BR](https://stacks.math.columbia.edu/tag/06BR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 06BR, part (1).** A morphism of algebraic spaces over `S` is
@@ -68,7 +70,7 @@ pseudo-coherent scheme morphism. -/
 @[stacks 06BR "part (1): pseudo-coherent morphism"]
 abbrev IsPseudoCoherent (f : X ⟶ Y) : Prop :=
   HoldsOnEveryEtaleChart B S hS
-    (@AlgebraicGeometry.PseudoCoherent.{u} : MorphismProperty Scheme.{u}) f
+    (@AlgebraicGeometry.PseudoCoherent.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f
 
 /-- **Stacks 06BR, part (2).** A morphism of algebraic spaces over `S` is
 *pseudo-coherent at* a point `x` of its source when it is pseudo-coherent on an open
@@ -83,3 +85,4 @@ abbrev IsPseudoCoherentAt (f : X ⟶ Y) (x : points B S hS X) : Prop :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -43,18 +43,18 @@ prime to `p` and every choice of `k'`, `x̄'`, `a ≠ 0`, `c`, `p₀`, `L`, `Ω`
 theorem exists_mem_curvePointInertia_isUnit_restrictScalarsMatrix_sub_one :
     ∀ (ℓ : ℕ) [Fact ℓ.Prime] (k : Type u) [Field k] [Finite k] (U : Scheme.{u}) [ConnectedSpace U]
     (e : U ⟶ Spec (.of (Polynomial k))) [IsIso e] (p : ℕ) [Fact p.Prime] [CharP k p]
-    (x : GeometricPoint U) (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E]
+    (x : AlgebraicGeometry.GeometricPoint U) (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E]
     {d : ℕ} (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ}
-    (σ : EtaleFundamentalGroup U x →* GL (Fin m) E)
+    (σ : AlgebraicGeometry.EtaleFundamentalGroup U x →* GL (Fin m) E)
     (_ : Continuous (restrictScalarsRep b σ)) (ψ : AddChar k E), ψ ≠ 1 →
     ∃ N : ℕ, ∀ n : ℕ, N < n → ¬ p ∣ n →
     ∀ (k' : Type u) [Field k'] [Fintype k'] [Algebra k k']
       [ConnectedSpace (Spec (.of (Polynomial k')))] [IrreducibleSpace (Spec (.of (Polynomial k')))]
-      (x' : GeometricPoint (Spec (.of (Polynomial k'))))
+      (x' : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial k'))))
       (hx' : x'.map (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k'))) ≫
-        inv e) = x)
+        CategoryTheory.inv e) = x)
       (a c : k'), a ≠ 0 →
-      ∀ (p₀ : (finiteEtaleFiberFunctor x').obj (Stacks.ArtinSchreier.cover k' (Polynomial k')
+      ∀ (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x').obj (Stacks.ArtinSchreier.cover k' (Polynomial k')
           (Polynomial.C a * Polynomial.X ^ n + Polynomial.C c * Polynomial.X)))
         (L Ω : Type u) [Field L] [Field Ω]
         [Algebra ((Spec (.of (Polynomial k'))).residueField
@@ -67,7 +67,7 @@ theorem exists_mem_curvePointInertia_isUnit_restrictScalarsMatrix_sub_one :
           (genericPoint (Spec (.of (Polynomial k'))))) L Ω] [IsAlgClosed Ω]
         [Algebra.IsAlgebraic ((Spec (.of (Polynomial k'))).residueField
           (genericPoint (Spec (.of (Polynomial k'))))) Ω]
-        (t : finiteEtaleFiberFunctor x' ≅ finiteEtaleFiberFunctor ((algebraicClosureGeometricPoint
+        (t : AlgebraicGeometry.finiteEtaleFiberFunctor x' ≅ AlgebraicGeometry.finiteEtaleFiberFunctor ((AlgebraicGeometry.algebraicClosureGeometricPoint
           ((Spec (.of (Polynomial k'))).residueField (genericPoint (Spec (.of (Polynomial k')))))
           Ω).map ((Spec (.of (Polynomial k'))).fromSpecResidueField
             (genericPoint (Spec (.of (Polynomial k')))))))
@@ -85,12 +85,12 @@ theorem exists_mem_curvePointInertia_isUnit_restrictScalarsMatrix_sub_one :
               (genericPoint (Spec (.of (Polynomial k'))))))) →
         ∃ γ ∈ curvePointInertia (Spec (.of (Polynomial k'))) L Ω A P,
           IsUnit (restrictScalarsMatrix b ((characterTwist
-            (σ.comp (hx' ▸ (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
-              (Polynomial.mapRingHom (algebraMap k k'))) ≫ inv e) x').toMonoidHom))
+            (σ.comp (hx' ▸ (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
+              (Polynomial.mapRingHom (algebraMap k k'))) ≫ CategoryTheory.inv e) x').toMonoidHom))
             (Stacks.ArtinSchreier.artinSchreierCharacter k' (Polynomial k')
               (Polynomial.C a * Polynomial.X ^ n + Polynomial.C c * Polynomial.X)
               (ψ.compAddMonoidHom (Algebra.trace k k').toAddMonoidHom) x' p₀)
-            (etaleFundamentalGroupBasePointHom t γ) : GL (Fin m) E) : Matrix (Fin m) (Fin m) E) - 1)
+            (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t γ) : GL (Fin m) E) : Matrix (Fin m) (Fin m) E) - 1)
  := by
   intro ℓ _ k _ _ U _ e _ p _ _ x E _ _ _ d b m σ hσ ψ hψ
   classical
@@ -112,7 +112,7 @@ theorem exists_mem_curvePointInertia_isUnit_restrictScalarsMatrix_sub_one :
     exact ((Matrix.isUnit_iff_isUnit_det _).1 ((((Ne.isUnit (sub_ne_zero.2 hc₁)).map
       (Matrix.scalar (Fin m))).map (restrictScalarsMonoidHom b m)))).ne_zero
   obtain ⟨H, ⟨Y, y, rfl⟩, hHO⟩ :=
-    (EtaleFundamentalGroup.nhds_one_hasBasis_isOpenSubgroup U x).mem_iff.1
+    (AlgebraicGeometry.EtaleFundamentalGroup.nhds_one_hasBasis_isOpenSubgroup U x).mem_iff.1
       ((hO.preimage hσ).mem_nhds (by rw [Set.mem_preimage, map_one]; exact h1O))
   have hkK : ∀ a : k, algebraMap k (FractionRing (Polynomial k)) a =
       algebraMap (Polynomial k) (FractionRing (Polynomial k)) (Polynomial.C a) := fun a =>
@@ -144,8 +144,8 @@ theorem exists_mem_curvePointInertia_isUnit_restrictScalarsMatrix_sub_one :
     Polynomial.eval₂RingHom ((algebraMap (Polynomial k) (FractionRing (Polynomial k))).comp
       Polynomial.C) (algebraMap (Polynomial k) (FractionRing (Polynomial k)) Polynomial.X)⁻¹
   let J₀ : Spec (.of (FractionRing (Polynomial k))) ⟶ U :=
-    Spec.map (CommRingCat.ofHom ψ₀) ≫ inv e
-  obtain ⟨E₀, hE₀, hfix₀⟩ := exists_finiteDimensional_forall_mem_fixingSubgroup_spec_comp_eq
+    Spec.map (CommRingCat.ofHom ψ₀) ≫ CategoryTheory.inv e
+  obtain ⟨E₀, hE₀, hfix₀⟩ := AlgebraicGeometry.exists_finiteDimensional_forall_mem_fixingSubgroup_spec_comp_eq
     (FractionRing (Polynomial k)) (SeparableClosure (FractionRing (Polynomial k)))
     (AlgebraicClosure (SeparableClosure (FractionRing (Polynomial k)))) J₀ Y
   obtain ⟨P₀, hP₀⟩ := Ideal.exists_maximal (integralClosure (Polynomial.LocalizationAtX k)
@@ -162,9 +162,9 @@ theorem exists_mem_curvePointInertia_isUnit_restrictScalarsMatrix_sub_one :
   set K' := (Spec (.of (Polynomial k'))).residueField (genericPoint (Spec (.of (Polynomial k'))))
     with hK'def
   let alg₁ : Algebra (Polynomial k') K' :=
-    specResidueFieldAlgebra (.of (Polynomial k')) (genericPoint (Spec (.of (Polynomial k'))))
+    AlgebraicGeometry.specResidueFieldAlgebra (.of (Polynomial k')) (genericPoint (Spec (.of (Polynomial k'))))
   have : IsFractionRing (Polynomial k') K' :=
-    isFractionRing_specResidueField_genericPoint (.of (Polynomial k'))
+    AlgebraicGeometry.isFractionRing_specResidueField_genericPoint (.of (Polynomial k'))
   have hA' :
       ∃ g : Polynomial k', algebraMap (Polynomial k') K' g ∉ Set.range (algebraMap A K') := by
     obtain ⟨g, hg⟩ := hA
@@ -226,18 +226,18 @@ theorem exists_mem_curvePointInertia_isUnit_restrictScalarsMatrix_sub_one :
     simp only [g, map_add, map_mul, map_pow]
     rfl
   obtain ⟨σL, hσI, hσE, hσt⟩ := hι n hn hpn a c ha t₀ hroot c₀
-  let γ := galoisToFundamentalGroup (Spec (.of (Polynomial k'))) L Ω σL
+  let γ := AlgebraicGeometry.galoisToFundamentalGroup (Spec (.of (Polynomial k'))) L Ω σL
   have hγ : γ ∈ curvePointInertia (Spec (.of (Polynomial k'))) L Ω A P :=
     Subgroup.mem_map_of_mem _ hσI
   have hchar :
       Multiplicative.toAdd ((Stacks.ArtinSchreier.torsorCover k' (Polynomial k') g).character
-        x' p₀ (etaleFundamentalGroupBasePointHom t γ)) = c₀ := by
-    have hce := IsEtaleFundamentalGroupHomInducedBy.character_eq (Φ := MonoidHom.id _)
+        x' p₀ (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t γ)) = c₀ := by
+    have hce := AlgebraicGeometry.IsEtaleFundamentalGroupHomInducedBy.character_eq (Φ := MonoidHom.id _)
       (Stacks.ArtinSchreier.torsorCover k' (Polynomial k') g)
-      ⟨Functor.leftUnitor _, fun _ _ _ => rfl⟩ (isEtaleFundamentalGroupHomInducedBy_basePointHom t)
+      ⟨Functor.leftUnitor _, fun _ _ _ => rfl⟩ (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_basePointHom t)
       q p₀ γ
     change Multiplicative.toAdd ((Stacks.ArtinSchreier.torsorCover k' (Polynomial k') g).character
-      x' p₀ ((etaleFundamentalGroupBasePointHom t).toMonoidHom γ)) = c₀
+      x' p₀ ((AlgebraicGeometry.etaleFundamentalGroupBasePointHom t).toMonoidHom γ)) = c₀
     rw [hce]
     have h1 := hσt₀ σL
     rw [hσt, ← IsScalarTower.algebraMap_apply K' L Ω,
@@ -252,18 +252,18 @@ theorem exists_mem_curvePointInertia_isUnit_restrictScalarsMatrix_sub_one :
     rw [h2] at h1
     exact ((algebraMap k' K').injective ((algebraMap K' Ω).injective h1)).symm
   let f : Spec (.of (Polynomial k')) ⟶ U :=
-    Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k'))) ≫ inv e
+    Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k'))) ≫ CategoryTheory.inv e
   let j' := (Spec (.of (Polynomial k'))).fromSpecResidueField
     (genericPoint (Spec (.of (Polynomial k'))))
-  have hind := ((isEtaleFundamentalGroupHomInducedBy_map j'
-    (algebraicClosureGeometricPoint K' Ω)).comp_baseChange
-      (isEtaleFundamentalGroupHomInducedBy_basePointHom_id t)).comp_baseChange
-        (isEtaleFundamentalGroupHomInducedBy_map f x')
+  have hind := ((AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map j'
+    (AlgebraicGeometry.algebraicClosureGeometricPoint K' Ω)).comp_baseChange
+      (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_basePointHom_id t)).comp_baseChange
+        (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map f x')
   have hJ : (j' ≫ 𝟙 _) ≫ f =
       Spec.map (CommRingCat.ofHom (algebraMap (FractionRing (Polynomial k)) K')) ≫ J₀ := by
     rw [Category.comp_id]
     change (Spec (.of (Polynomial k'))).fromSpecResidueField _ ≫ _ = _
-    rw [fromSpecResidueField_eq_specMap]
+    rw [AlgebraicGeometry.fromSpecResidueField_eq_specMap]
     simp only [f, J₀, ← Category.assoc, ← Spec.map_comp]
     congr 2
     ext1
@@ -285,7 +285,7 @@ theorem exists_mem_curvePointInertia_isUnit_restrictScalarsMatrix_sub_one :
     intro g' hg'
     let σ₀ : Gal(SeparableClosure (FractionRing (Polynomial k)) / FractionRing (Polynomial k)) :=
       (ι.symm.trans (σL.restrictScalars (FractionRing (Polynomial k)))).trans ι
-    refine spec_comp_eq_of_algEquiv ι J₀ Y σL σ₀ (fun z => ?_) (hfix₀ σ₀ ?_) g'
+    refine AlgebraicGeometry.spec_comp_eq_of_algEquiv ι J₀ Y σL σ₀ (fun z => ?_) (hfix₀ σ₀ ?_) g'
       (hg'.trans (by rw [hJ]))
     · change ι (σL (ι.symm (ι z))) = ι (σL z)
       rw [AlgEquiv.symm_apply_apply]
@@ -293,18 +293,18 @@ theorem exists_mem_curvePointInertia_isUnit_restrictScalarsMatrix_sub_one :
       intro z hz
       change ι (σL (ι.symm z)) = z
       rw [hσE z hz, AlgEquiv.apply_symm_apply]
-  have hstab := forall_apply_eq_of_forall_spec_comp_eq K' L Ω _ hind Y σL hfixL y
-  have hdet := hHO (show (etaleFundamentalGroupMap f x') (etaleFundamentalGroupBasePointHom t γ) ∈
+  have hstab := AlgebraicGeometry.forall_apply_eq_of_forall_spec_comp_eq K' L Ω _ hind Y σL hfixL y
+  have hdet := hHO (show (AlgebraicGeometry.etaleFundamentalGroupMap f x') (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t γ) ∈
     MulAction.stabilizer _ y from MulAction.mem_stabilizer_iff.2 hstab)
   let χ := Stacks.ArtinSchreier.artinSchreierCharacter k' (Polynomial k') g
     (ψ.compAddMonoidHom (Algebra.trace k k').toAddMonoidHom) x' p₀
-  have hχ : (χ (etaleFundamentalGroupBasePointHom t γ) : E) = ψ c₁ := by
+  have hχ : (χ (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t γ) : E) = ψ c₁ := by
     rw [Stacks.ArtinSchreier.artinSchreierCharacter_apply, hchar, AddChar.compAddMonoidHom_apply]
     change ψ (Algebra.trace k k' (-c₀)) = ψ c₁
     rw [map_neg, hc₀, neg_neg]
   have hunit : IsUnit (restrictScalarsMatrix b ((characterTwist
-      (σ.comp (etaleFundamentalGroupMap f x').toMonoidHom) χ
-        (etaleFundamentalGroupBasePointHom t γ) : GL (Fin m) E) : Matrix (Fin m) (Fin m) E) -
+      (σ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f x').toMonoidHom) χ
+        (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t γ) : GL (Fin m) E) : Matrix (Fin m) (Fin m) E) -
           1) := by
     rw [characterTwist_val, hχ, Matrix.smul_eq_diagonal_mul, restrictScalarsMatrix_mul]
     exact (Matrix.isUnit_iff_isUnit_det _).2 (Ne.isUnit hdet)
@@ -320,11 +320,11 @@ theorem laumonUniformInertiaInput : LaumonUniformInertiaInput.{u} := by
   obtain ⟨γ, hγ, hunit⟩ := hN n hn hpn k' x' hx' a c ha p₀ L Ω t A P hA
   have hmain := invariants_eq_bot_and_subsingleton_coinvariants_of_isUnit
     ((restrictScalarsRep b (characterTwist _ _)).comp
-      (etaleFundamentalGroupBasePointHom t).toMonoidHom)
+      (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t).toMonoidHom)
     (curvePointInertia (Spec (.of (Polynomial k'))) L Ω A P) ⟨γ, hγ⟩ hunit
   have hdual := invariants_eq_bot_and_subsingleton_coinvariants_of_isUnit
     ((restrictScalarsRep b (contragredient (characterTwist _ _))).comp
-        (etaleFundamentalGroupBasePointHom t).toMonoidHom)
+        (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t).toMonoidHom)
     (curvePointInertia (Spec (.of (Polynomial k'))) L Ω A P) ⟨γ, hγ⟩
     (isUnit_restrictScalarsMatrix_contragredient_sub_one b _ _ hunit)
   exact ⟨hmain.1, hmain.2, hdual.1, hdual.2⟩

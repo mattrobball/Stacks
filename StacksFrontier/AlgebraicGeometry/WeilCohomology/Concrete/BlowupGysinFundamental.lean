@@ -60,29 +60,29 @@ universe u
 namespace AlgebraicGeometry.Scheme.Modules
 
 /-- A finite locally free module of constant rank `s` has rank `s` at every point. -/
-theorem finiteLocallyFreeRank_eq_of_isFiniteLocallyFreeOfRank {X : Scheme.{u}} (E : X.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] (s : ℕ)
-    [hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E s] (x : X) :
-    finiteLocallyFreeRank E x = s := by
-  have hE' : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (toRingSheafModule E) s := hE
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank_eq_of_isFiniteLocallyFreeOfRank {X : Scheme.{u}} (E : X.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] (s : ℕ)
+    [hE : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E s] (x : X) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank E x = s := by
+  have hE' : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (Stacks.AlgebraicGeometry.Scheme.Modules.toRingSheafModule E) s := hE
   obtain ⟨q, hq, hcard⟩ := hE'.exists_isFiniteLocallyFreeOfRankData
   have hx : x ∈ ⨆ k, q.X k := by
     rw [(Opens.coversTop_iff _ q.X).mp q.coversTop]; trivial
   rw [TopologicalSpace.Opens.mem_iSup] at hx
   obtain ⟨k, hk⟩ := hx
-  have h := Stacks.SheafOfModules.finiteLocallyFreeRank_eq_card (toRingSheafModule E)
-    (LocallyFreeRank.scheme_stalksNontrivial X) q hq k x hk
+  have h := Stacks.SheafOfModules.finiteLocallyFreeRank_eq_card (Stacks.AlgebraicGeometry.Scheme.Modules.toRingSheafModule E)
+    (Stacks.LocallyFreeRank.scheme_stalksNontrivial X) q hq k x hk
   rw [Nat.card_congr (hcard k).some, Nat.card_eq_fintype_card, Fintype.card_fin] at h
   exact h
 
 /-- A finite locally free module of constant rank `s` has rank `s` on every connected component. -/
-theorem rankOnConnectedComponent_eq_of_isFiniteLocallyFreeOfRank {X : Scheme.{u}}
-    (E : X.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] (s : ℕ)
-    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E s]
-    (a : _root_.ConnectedComponents X) : rankOnConnectedComponent E a = s := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent_eq_of_isFiniteLocallyFreeOfRank {X : Scheme.{u}}
+    (E : X.Modules) [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] (s : ℕ)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E s]
+    (a : _root_.ConnectedComponents X) : Stacks.AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E a = s := by
   obtain ⟨x, rfl⟩ := _root_.ConnectedComponents.surjective_coe a
-  exact finiteLocallyFreeRank_eq_of_isFiniteLocallyFreeOfRank E s x
+  exact Stacks.AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank_eq_of_isFiniteLocallyFreeOfRank E s x
 
 end AlgebraicGeometry.Scheme.Modules
 
@@ -101,7 +101,7 @@ theorem BivariantClass.chowGroupRestrict_capTarget {C : ChowSituation.{u}} {G : 
     chowGroupRestrict C sX (pullback.fst f ι ≫ sX) (pullback.fst f ι) rfl (k - p)
         (c.capTarget C G sX sY f hf p k α) =
       c.cap ι k (chowGroupRestrict C sY (ι ≫ sY) ι rfl k α) := by
-  let v' : pullback f ι ⟶ pullback f (𝟙 Y) := pullback.fst f ι ≫ (pullbackIdIso f).hom
+  let v' : Limits.pullback f ι ⟶ Limits.pullback f (𝟙 Y) := pullback.fst f ι ≫ (pullbackIdIso f).hom
   have : IsOpenImmersion v' := by dsimp only [v']; infer_instance
   have hv'fst : v' ≫ pullback.fst f (𝟙 Y) = pullback.fst f ι := by
     simp only [v', Category.assoc, pullbackIdIso_hom_fst, Category.comp_id]
@@ -129,7 +129,7 @@ open Stacks.AlgebraicGeometry.ReflexiveModules (dualSheaf)
 variable {k : Type u} [Field k] {Z X : (SmoothProjectiveScheme k).FullSubcategory} (i : Z ⟶ X)
   [IsClosedImmersion i.hom.left]
 
-variable {n e r : ℕ} (hX : RelativeDimension X.obj.hom n) (hZ : RelativeDimension Z.obj.hom e)
+variable {n e r : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom n) (hZ : AlgebraicGeometry.RelativeDimension Z.obj.hom e)
   (hr : e + r = n) (hr0 : 0 < r)
 
 include hX hZ hr hr0 in
@@ -165,10 +165,10 @@ theorem capTarget_smoothGysinClass_blowupHom :
     rwa [show n - e - 1 = r - 1 by omega] at h
   have := Stacks.AlgebraicGeometry.ReflexiveModules.isFiniteLocallyFreeOfRank_dualSheaf
     (excessConormal i) (r - 1) hFr
-  have hF : ∀ a, Scheme.Modules.rankOnConnectedComponent
+  have hF : ∀ a, AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent
       (dualSheaf (excessConormal i)) a = r - 1 :=
-    fun a ↦ Scheme.Modules.rankOnConnectedComponent_eq_of_isFiniteLocallyFreeOfRank _ _ a
-  have hπ : RelativeDimension
+    fun a ↦ AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent_eq_of_isFiniteLocallyFreeOfRank _ _ a
+  have hπ : AlgebraicGeometry.RelativeDimension
       (pullback.snd (Stacks.Blowup.blowUpToBase i.hom.left.ker) i.hom.left) (r - 1) := by
     have h := relativeDimension_exceptionalProj i hX hZ
     rwa [show n - 1 - e = r - 1 by omega] at h

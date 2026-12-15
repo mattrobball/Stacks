@@ -65,10 +65,11 @@ of an epimorphism of sheaves of modules used here is proved from `Balanced` rath
 * [Stacks Project, Tag 08MP](https://stacks.math.columbia.edu/tag/08MP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom ClosedRingedImmersion)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom ClosedRingedImmersion)
 
 universe v u v' u' w
 
@@ -113,7 +114,7 @@ category of sheaves of modules.
 thickening do not provide on the target site. Here the image of the map is replaced by its sheaf
 closure, which receives the map and is contained in the target; the induced map is therefore an
 epimorphism, hence an isomorphism, so every section of the target is locally in the image. -/
-theorem epi_isLocallySurjective_of_balanced [Balanced (SheafOfModules.{w} R)]
+theorem epi_isLocallySurjective_of_balanced [CategoryTheory.Balanced (SheafOfModules.{w} R)]
     {M N : SheafOfModules.{w} R} (f : M ⟶ N) [Epi f] :
     Presheaf.IsLocallySurjective J ((PresheafOfModules.toPresheaf R.obj).map f.val) := by
   let P : N.val.Submodule :=
@@ -421,3 +422,4 @@ theorem moduleMapLift_torsor (hi : FirstOrderThickening i)
 end Deformation.ToposThickening
 
 end
+end Stacks

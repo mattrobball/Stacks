@@ -100,7 +100,7 @@ therefore compose on `Scheme.{u}`, which is what
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry.RingedSpace.PseudoCoherence
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u d
@@ -136,7 +136,7 @@ coproduct of `n` copies of the unit; the two modules are identified by
 `StrictlyPerfect.finiteFreeIsoFree`. -/
 theorem isDirectSummandOfFiniteFree_iff_ringSheaf (M : StrictlyPerfect.OXMod.{u, u} X) :
     StrictlyPerfect.IsDirectSummandOfFiniteFree M ↔
-      _root_.IsDirectSummandOfFiniteFree (StrictlyPerfect.structureSheafOfRings X) M := by
+      IsDirectSummandOfFiniteFree (StrictlyPerfect.structureSheafOfRings X) M := by
   rw [StrictlyPerfect.isDirectSummandOfFiniteFree_iff_retract,
     isDirectSummandOfFiniteFree_iff_free]
   constructor
@@ -155,7 +155,7 @@ the termwise conditions agree by `isDirectSummandOfFiniteFree_iff_ringSheaf`. -/
 theorem isStrictlyPerfect_iff_ringSheaf
     (E : CochainComplex (StrictlyPerfect.OXMod.{u, u} X) ℤ) :
     StrictlyPerfect.IsStrictlyPerfect E ↔
-      _root_.IsStrictlyPerfect (StrictlyPerfect.structureSheafOfRings X) E :=
+      IsStrictlyPerfect (StrictlyPerfect.structureSheafOfRings X) E :=
   ⟨fun hE => ⟨hE.bounded, fun i =>
       (isDirectSummandOfFiniteFree_iff_ringSheaf X _).1 (hE.directSummand i)⟩,
     fun hE => ⟨hE.bounded, fun i =>
@@ -215,7 +215,7 @@ restricted space.** The transport equivalence is exact and carries the unit to t
 theorem isStrictlyPerfect_restrictComplexEquiv
     {P : CochainComplex
       (SheafOfModules.{u} ((StrictlyPerfect.structureSheafOfRings X).over U)) ℤ}
-    (hP : _root_.IsStrictlyPerfect ((StrictlyPerfect.structureSheafOfRings X).over U) P) :
+    (hP : IsStrictlyPerfect ((StrictlyPerfect.structureSheafOfRings X).over U) P) :
     StrictlyPerfect.IsStrictlyPerfect ((restrictComplexEquiv X U).functor.obj P) :=
   (isStrictlyPerfect_iff_ringSheaf _ _).2
     (SheafOfModules.isStrictlyPerfect_map _ (restrictEquivUnitIso X U) hP)
@@ -226,7 +226,7 @@ unit. -/
 theorem isStrictlyPerfect_restrictComplexEquiv_inverse
     {P : CochainComplex (StrictlyPerfect.OXMod.{u, u} (X.restrict U.isOpenEmbedding)) ℤ}
     (hP : StrictlyPerfect.IsStrictlyPerfect P) :
-    _root_.IsStrictlyPerfect ((StrictlyPerfect.structureSheafOfRings X).over U)
+    IsStrictlyPerfect ((StrictlyPerfect.structureSheafOfRings X).over U)
       ((restrictComplexEquiv X U).inverse.obj P) :=
   SheafOfModules.isStrictlyPerfect_map _ (restrictEquivInverseUnitIso X U)
     ((isStrictlyPerfect_iff_ringSheaf _ _).1 hP)
@@ -267,7 +267,7 @@ theorem exists_strictlyPerfect_restrictComplex (U : Opens X.carrier)
     (E : CochainComplex (StrictlyPerfect.OXMod.{u, u} X) ℤ)
     (P : CochainComplex
       (SheafOfModules.{u} ((ringSheaf (Stacks.SheafOfModules.ringedSite X.sheaf).O).over U)) ℤ)
-    (hP : _root_.IsStrictlyPerfect
+    (hP : IsStrictlyPerfect
       ((ringSheaf (Stacks.SheafOfModules.ringedSite X.sheaf).O).over U) P)
     (q : P ⟶ (Stacks.SheafOfModules.ringedSite X.sheaf).restrictComplex E U) (hq : QuasiIso q) :
     ∃ P' : CochainComplex (StrictlyPerfect.OXMod.{u, u} (X.restrict U.isOpenEmbedding)) ℤ,
@@ -310,7 +310,7 @@ theorem exists_strictlyPerfect_restrictComplex_ringedSite (U : Opens X.carrier)
     (q : P ⟶ restrictComplex E U) (hq : QuasiIso q) :
     ∃ P' : CochainComplex
         (SheafOfModules.{u} ((ringSheaf (Stacks.SheafOfModules.ringedSite X.sheaf).O).over U)) ℤ,
-      _root_.IsStrictlyPerfect
+      IsStrictlyPerfect
           ((ringSheaf (Stacks.SheafOfModules.ringedSite X.sheaf).O).over U) P' ∧
         ∃ f : P' ⟶ (Stacks.SheafOfModules.ringedSite X.sheaf).restrictComplex E U, QuasiIso f :=
   ⟨_, isStrictlyPerfect_restrictComplexEquiv_inverse X U hP, _,
@@ -342,12 +342,12 @@ theorem exists_strictlyPerfect_restrictComplex_of_hom {V W : Opens X.carrier} (g
     (E : CochainComplex (StrictlyPerfect.OXMod.{u, u} X) ℤ)
     (P : CochainComplex
       (SheafOfModules.{u} ((ringSheaf (Stacks.SheafOfModules.ringedSite X.sheaf).O).over V)) ℤ)
-    (hP : _root_.IsStrictlyPerfect
+    (hP : IsStrictlyPerfect
       ((ringSheaf (Stacks.SheafOfModules.ringedSite X.sheaf).O).over V) P)
     (q : P ⟶ (Stacks.SheafOfModules.ringedSite X.sheaf).restrictComplex E V) (hq : QuasiIso q) :
     ∃ P' : CochainComplex
         (SheafOfModules.{u} ((ringSheaf (Stacks.SheafOfModules.ringedSite X.sheaf).O).over W)) ℤ,
-      _root_.IsStrictlyPerfect
+      IsStrictlyPerfect
           ((ringSheaf (Stacks.SheafOfModules.ringedSite X.sheaf).O).over W) P' ∧
         ∃ f : P' ⟶ (Stacks.SheafOfModules.ringedSite X.sheaf).restrictComplex E W, QuasiIso f := by
   let : PreservesFiniteColimits
@@ -367,7 +367,7 @@ def quasiStrictlyPerfectSieve
     Sieve V where
   arrows W _ := ∃ P : CochainComplex
       (SheafOfModules.{u} ((ringSheaf (Stacks.SheafOfModules.ringedSite X.sheaf).O).over W)) ℤ,
-    _root_.IsStrictlyPerfect
+    IsStrictlyPerfect
         ((ringSheaf (Stacks.SheafOfModules.ringedSite X.sheaf).O).over W) P ∧
       ∃ q : P ⟶ (Stacks.SheafOfModules.ringedSite X.sheaf).restrictComplex E W, QuasiIso q
   downward_closed := by

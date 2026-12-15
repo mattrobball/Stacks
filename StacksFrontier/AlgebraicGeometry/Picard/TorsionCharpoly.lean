@@ -145,7 +145,7 @@ theorem levelEmb_bijective (N : ℕ)
   refine ⟨fun y y' hyy => ?_, fun x => ?_⟩
   · have h1 := congrArg Subtype.val hyy
     simp only [coe_levelEmb] at h1
-    exact funext fun i => scaleEmb_injective h (congrFun (E.symm.injective (Subtype.ext h1)) i)
+    exact _root_.funext fun i => scaleEmb_injective h (congrFun (E.symm.injective (Subtype.ext h1)) i)
   · have hxN : (x : P) ∈ Submodule.torsionBy ℤ P ((ℓ : ℤ) ^ N) := by
       rw [Submodule.mem_torsionBy_iff, ← Nat.sub_add_cancel h, pow_add, mul_smul,
         (Submodule.mem_torsionBy_iff _ _).1 x.property, smul_zero]
@@ -162,7 +162,7 @@ theorem levelEmb_bijective (N : ℕ)
       rfl
     choose a ha using fun i => mem_range_scaleEmb h (z i) (hz i)
     refine ⟨a, Subtype.ext ?_⟩
-    rw [coe_levelEmb, show (fun i => scaleEmb (ℓ := ℓ) h (a i)) = z from funext ha,
+    rw [coe_levelEmb, show (fun i => scaleEmb (ℓ := ℓ) h (a i)) = z from _root_.funext ha,
       AddEquiv.symm_apply_apply]
 
 /-- **The characteristic polynomial of `u` on `P[ℓ^n]`, `n ≤ N`, is the reduction of that of its

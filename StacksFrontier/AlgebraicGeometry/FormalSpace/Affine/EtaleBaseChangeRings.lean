@@ -49,15 +49,17 @@ morphism of affine schemes to étaleness of the ring map on global sections is
 * [Stacks Project, Tag 0DEE](https://stacks.math.columbia.edu/tag/0DEE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The coordinate rings of an étale base change of affine formal algebraic spaces.** Let
 `f : X ⟶ Y` be a morphism of affine formal algebraic spaces over `S` which is representable by
@@ -79,13 +81,13 @@ theorem exists_affine_etale_baseChange_of_isRepresentableEtale
     (hX : IsAffineFormalAlgebraicSpace B S hS X)
     (hY : IsAffineFormalAlgebraicSpace B S hS Y)
     (hf : IsRepresentableEtale B S hS f)
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ Y) :
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ Y) :
     ∃ (V : BigFppfOver B S hS)
-      (p : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X) (q : V ⟶ U),
-      IsPullback p ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q) f g ∧
-        IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
-        Etale ((BigFppfOver.toScheme B S hS).map q) ∧
+      (p : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X) (q : V ⟶ U),
+      IsPullback p ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q) f g ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧
         RingHom.Etale ((BigFppfOver.toScheme B S hS).map q).appTop.hom := by
   obtain ⟨d⟩ :=
     nonempty_affineEtaleBaseChange B S hS hY U hU g ⟨Over.mk f, hX, hf⟩
@@ -94,8 +96,9 @@ theorem exists_affine_etale_baseChange_of_isRepresentableEtale
   -- single ring map it induces on global sections
   have _ := hU
   have _ := d.isAffine
-  exact HasRingHomProperty.appTop @Etale ((BigFppfOver.toScheme B S hS).map d.proj) d.etale
+  exact AlgebraicGeometry.HasRingHomProperty.appTop @AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map d.proj) d.etale
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

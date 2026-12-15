@@ -26,7 +26,7 @@ of [Stacks, Tag 0ATX].
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -38,9 +38,9 @@ namespace Stacks.Duality.CompCompactification
 
 open DominatingCompactification
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y Z : FTS S}
-  (f : X ⟶ Y) (g : Y ⟶ Z) [IsProper f.left] (cg : CompactificationOf (Over.mk g.left))
-  (cfg : CompactificationOf (Over.mk (f ≫ g).left))
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y Z : AlgebraicGeometry.FTS S}
+  (f : X ⟶ Y) (g : Y ⟶ Z) [IsProper f.left] (cg : AlgebraicGeometry.CompactificationOf (Over.mk g.left))
+  (cfg : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g).left))
 
 /-- **`(f ≫ g)^! K ≅ f^!(g^! K)` for `f` proper and `K` bounded below**, with `f^!` at the identity
 compactification of `f` and `g^!`, `(f ≫ g)^!` at arbitrary compactifications. -/

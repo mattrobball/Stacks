@@ -49,19 +49,21 @@ of schemes is locally quasi-finite as a morphism of algebraic spaces.
 * [Stacks Project, Tag 06LH](https://stacks.math.columbia.edu/tag/06LH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A nonempty scheme which is discrete has topological Krull dimension zero. -/
 @[ega "0 14.1.12" "partial", ega "0 14.1.9" "sufficiency"]
-private theorem topologicalKrullDim_eq_zero_of_discreteTopology (Y : Scheme.{u})
+private theorem topologicalKrullDim_eq_zero_of_discreteTopology (Y : AlgebraicGeometry.Scheme.{u})
     [DiscreteTopology Y] [Nonempty Y] : topologicalKrullDim Y = 0 := by
   refine le_antisymm (topologicalKrullDim_zero_of_discreteTopology Y) ?_
   obtain ⟨y⟩ := ‹Nonempty Y›
@@ -82,7 +84,7 @@ underlying scheme is `Spec k`. The following are equivalent:
 "Dimension `0`" is read as `≤ 0`, since the empty space has dimension `⊥` and satisfies (1). -/
 @[stacks 06S0]
 theorem tfae_isLocallyQuasiFinite_to_field {k : Type u} [Field k]
-    {K : BigFppfOver B S hS} (e : (BigFppfOver.toScheme B S hS).obj K ≅ Spec (.of k))
+    {K : BigFppfOver B S hS} (e : (BigFppfOver.toScheme B S hS).obj K ≅ AlgebraicGeometry.Spec (.of k))
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (g : X ⟶ yoneda.obj K) :
     [IsLocallyQuasiFinite B S hS g,
@@ -92,8 +94,8 @@ theorem tfae_isLocallyQuasiFinite_to_field {k : Type u} [Field k]
       ∃ (Y : BigFppfOver B S hS) (eX : yoneda.obj Y ≅ X) (I : Type u) (A : I → Type u)
         (_ : ∀ i, CommRing (A i)) (_ : ∀ i, Algebra k (A i)) (_ : ∀ i, IsLocalRing (A i))
         (_ : ∀ i, IsArtinianRing (A i)) (_ : ∀ i, Module.Finite k (A i))
-        (eY : (BigFppfOver.toScheme B S hS).obj Y ≅ ∐ fun i ↦ Spec (.of (A i))),
-        eY.hom ≫ Sigma.desc (fun i ↦ Spec.map (CommRingCat.ofHom (algebraMap k (A i)))) =
+        (eY : (BigFppfOver.toScheme B S hS).obj Y ≅ ∐ fun i ↦ AlgebraicGeometry.Spec (.of (A i))),
+        eY.hom ≫ Limits.Sigma.desc (fun i ↦ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (A i)))) =
           (BigFppfOver.toScheme B S hS).map (yoneda.preimage (eX.hom ≫ g)) ≫ e.hom].TFAE := by
   have hsub : Subsingleton ((BigFppfOver.toScheme B S hS).obj K) :=
     ⟨fun a b => e.hom.homeomorph.injective (Subsingleton.elim _ _)⟩
@@ -125,9 +127,9 @@ theorem tfae_isLocallyQuasiFinite_to_field {k : Type u} [Field k]
       (locallyQuasiFinite_iff_discreteTopology_of_subsingleton f).1 inferInstance
     rcases isEmpty_or_nonempty ((BigFppfOver.toScheme B S hS).obj X.reprX) with hY | hY
     · refine ⟨PEmpty.{u + 1}, fun i ↦ i.elim, fun i ↦ i.elim, fun i ↦ i.elim, fun i ↦ i.elim,
-        fun i ↦ i.elim, fun i ↦ i.elim, ⟨isInitialOfIsEmpty.to _, Sigma.desc fun i ↦ i.elim,
-        isInitialOfIsEmpty.hom_ext _ _, Sigma.hom_ext _ _ fun i ↦ i.elim⟩,
-        isInitialOfIsEmpty.hom_ext _ _⟩
+        fun i ↦ i.elim, fun i ↦ i.elim, ⟨AlgebraicGeometry.isInitialOfIsEmpty.to _, Limits.Sigma.desc fun i ↦ i.elim,
+        AlgebraicGeometry.isInitialOfIsEmpty.hom_ext _ _, Sigma.hom_ext _ _ fun i ↦ i.elim⟩,
+        AlgebraicGeometry.isInitialOfIsEmpty.hom_ext _ _⟩
     · obtain ⟨I, A, i₁, i₂, i₃, i₄, i₅, eY, heY⟩ :=
         exists_iso_coproduct_spec_local_artinian_of_dimension_zero k f
           (topologicalKrullDim_eq_zero_of_discreteTopology _)
@@ -137,21 +139,21 @@ theorem tfae_isLocallyQuasiFinite_to_field {k : Type u} [Field k]
     refine ⟨Functor.IsRepresentable.mk' eX, ?_⟩
     set h := yoneda.preimage (eX.hom ≫ g)
     have hfin (i : I) :
-        AlgebraicGeometry.IsFinite (Spec.map (CommRingCat.ofHom (algebraMap k (A i)))) :=
-      (IsFinite.SpecMap_iff _).2 (RingHom.finite_algebraMap.2 inferInstance)
+        AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (A i)))) :=
+      (AlgebraicGeometry.IsFinite.SpecMap_iff _).2 (RingHom.finite_algebraMap.2 inferInstance)
     -- the generic `HasRingHomProperty` instance leaves the ring-hom property undetermined
-    have : IsZariskiLocalAtSource @LocallyOfFiniteType.{u} :=
-      HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
-    have : IsZariskiLocalAtSource @LocallyQuasiFinite.{u} :=
-      HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.QuasiFinite)
-    have : LocallyOfFiniteType
-        (Sigma.desc fun i ↦ Spec.map (CommRingCat.ofHom (algebraMap k (A i)))) :=
-      IsZariskiLocalAtSource.sigmaDesc fun i ↦ inferInstance
-    have : LocallyQuasiFinite
-        (Sigma.desc fun i ↦ Spec.map (CommRingCat.ofHom (algebraMap k (A i)))) :=
-      IsZariskiLocalAtSource.sigmaDesc fun i ↦ inferInstance
+    have : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.LocallyOfFiniteType.{u} :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
+    have : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.LocallyQuasiFinite.{u} :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.QuasiFinite)
+    have : AlgebraicGeometry.LocallyOfFiniteType
+        (Limits.Sigma.desc fun i ↦ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (A i)))) :=
+      AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc fun i ↦ inferInstance
+    have : AlgebraicGeometry.LocallyQuasiFinite
+        (Limits.Sigma.desc fun i ↦ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (A i)))) :=
+      AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc fun i ↦ inferInstance
     have hmap : (BigFppfOver.toScheme B S hS).map h =
-        (eY.hom ≫ Sigma.desc fun i ↦ Spec.map (CommRingCat.ofHom (algebraMap k (A i)))) ≫
+        (eY.hom ≫ Limits.Sigma.desc fun i ↦ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (A i)))) ≫
           e.inv := by
       rw [heY, Category.assoc, Iso.hom_inv_id, Category.comp_id]
     have hyh : IsLocallyQuasiFinite B S hS (yoneda.map h) :=
@@ -164,3 +166,4 @@ theorem tfae_isLocallyQuasiFinite_to_field {k : Type u} [Field k]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -74,75 +74,77 @@ makes `CompositionSeries.jordan_holder` applicable to subobject lattices.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Subobject
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Subobject
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {C : Type*} [Category* C] [Abelian C] {X : C}
+variable {C : Type*} [Category* C] [CategoryTheory.Abelian C] {X : C}
 
 /-- If `B` covers `A` in `Subobject X`, then the quotient `B/A` has exactly two subobjects.
 
 Superseded by the forward direction of `covBy_iff_cokernel_is_simple` (mathlib#41424);
 delete when that lands. -/
-lemma isSimpleOrder_subobject_cokernel_ofLE {A B : Subobject X} (h : A ≤ B) (hcov : A ⋖ B) :
-    IsSimpleOrder (Subobject (cokernel (Subobject.ofLE A B h))) := by
-  set u := Subobject.ofLE A B h with hu
+lemma isSimpleOrder_subobject_cokernel_ofLE {A B : CategoryTheory.Subobject X} (h : A ≤ B) (hcov : A ⋖ B) :
+    IsSimpleOrder (CategoryTheory.Subobject (cokernel (CategoryTheory.Subobject.ofLE A B h))) := by
+  set u := CategoryTheory.Subobject.ofLE A B h with hu
   set q := cokernel.π u with hq
   have huq : u ≫ q = 0 := cokernel.condition _
-  have : Nontrivial (Subobject (cokernel u)) := by
-    refine Subobject.nontrivial_of_not_isZero fun hz => hcov.lt.ne ?_
-    have : Epi u := Abelian.epi_of_cokernel_π_eq_zero u (hz.eq_zero_of_tgt (cokernel.π u))
-    have : IsIso u := isIso_of_mono_of_epi _
-    calc A = (Subobject.map B.arrow).obj (Subobject.mk u) := (map_arrow_mk_ofLE h).symm
-      _ = (Subobject.map B.arrow).obj ⊤ := by rw [Subobject.mk_eq_top_of_isIso]
+  have : Nontrivial (CategoryTheory.Subobject (cokernel u)) := by
+    refine CategoryTheory.Subobject.nontrivial_of_not_isZero fun hz => hcov.lt.ne ?_
+    have : CategoryTheory.Epi u := CategoryTheory.Abelian.epi_of_cokernel_π_eq_zero u (hz.eq_zero_of_tgt (cokernel.π u))
+    have : CategoryTheory.IsIso u := CategoryTheory.isIso_of_mono_of_epi _
+    calc A = (CategoryTheory.Subobject.map B.arrow).obj (CategoryTheory.Subobject.mk u) := (map_arrow_mk_ofLE h).symm
+      _ = (CategoryTheory.Subobject.map B.arrow).obj ⊤ := by rw [CategoryTheory.Subobject.mk_eq_top_of_isIso]
       _ = B := map_arrow_top B
   refine ⟨fun Z => ?_⟩
-  have : Epi (pullback.fst Z.arrow q) := Abelian.epi_pullback_of_epi_g Z.arrow q
+  have : CategoryTheory.Epi (pullback.fst Z.arrow q) := CategoryTheory.Abelian.epi_pullback_of_epi_g Z.arrow q
   have hcond : pullback.fst Z.arrow q ≫ Z.arrow = pullback.snd Z.arrow q ≫ q :=
     pullback.condition
-  have hle : Subobject.mk u ≤ Subobject.mk (pullback.snd Z.arrow q) :=
-    Subobject.mk_le_mk_of_comm (pullback.lift 0 u (by simp [huq])) (pullback.lift_snd _ _ _)
-  have h1 : A ≤ (Subobject.map B.arrow).obj (Subobject.mk (pullback.snd Z.arrow q)) :=
-    calc A = (Subobject.map B.arrow).obj (Subobject.mk u) := (map_arrow_mk_ofLE h).symm
-      _ ≤ _ := (Subobject.map B.arrow).monotone hle
-  have h2 : (Subobject.map B.arrow).obj (Subobject.mk (pullback.snd Z.arrow q)) ≤ B :=
-    calc (Subobject.map B.arrow).obj (Subobject.mk (pullback.snd Z.arrow q))
-        ≤ (Subobject.map B.arrow).obj ⊤ := (Subobject.map B.arrow).monotone le_top
+  have hle : CategoryTheory.Subobject.mk u ≤ CategoryTheory.Subobject.mk (pullback.snd Z.arrow q) :=
+    CategoryTheory.Subobject.mk_le_mk_of_comm (pullback.lift 0 u (by simp [huq])) (pullback.lift_snd _ _ _)
+  have h1 : A ≤ (CategoryTheory.Subobject.map B.arrow).obj (CategoryTheory.Subobject.mk (pullback.snd Z.arrow q)) :=
+    calc A = (CategoryTheory.Subobject.map B.arrow).obj (CategoryTheory.Subobject.mk u) := (map_arrow_mk_ofLE h).symm
+      _ ≤ _ := (CategoryTheory.Subobject.map B.arrow).monotone hle
+  have h2 : (CategoryTheory.Subobject.map B.arrow).obj (CategoryTheory.Subobject.mk (pullback.snd Z.arrow q)) ≤ B :=
+    calc (CategoryTheory.Subobject.map B.arrow).obj (CategoryTheory.Subobject.mk (pullback.snd Z.arrow q))
+        ≤ (CategoryTheory.Subobject.map B.arrow).obj ⊤ := (CategoryTheory.Subobject.map B.arrow).monotone le_top
       _ = B := map_arrow_top B
   rcases hcov.eq_or_eq h1 h2 with hc | hc
   · -- the pullback is exactly `A`, so `Z` is zero
     left
-    have hmk : Subobject.mk (pullback.snd Z.arrow q) = Subobject.mk u :=
-      Subobject.map_obj_injective B.arrow (by rw [hc]; exact (map_arrow_mk_ofLE h).symm)
-    have : IsIso (Subobject.ofMkLEMk u (pullback.snd Z.arrow q) hmk.ge) :=
-      (Subobject.isoOfMkEqMk _ _ hmk.symm).isIso_hom
-    have hfac : Subobject.ofMkLEMk u (pullback.snd Z.arrow q) hmk.ge ≫ pullback.snd Z.arrow q = u :=
-      Subobject.ofMkLEMk_comp _
+    have hmk : CategoryTheory.Subobject.mk (pullback.snd Z.arrow q) = CategoryTheory.Subobject.mk u :=
+      CategoryTheory.Subobject.map_obj_injective B.arrow (by rw [hc]; exact (map_arrow_mk_ofLE h).symm)
+    have : CategoryTheory.IsIso (CategoryTheory.Subobject.ofMkLEMk u (pullback.snd Z.arrow q) hmk.ge) :=
+      (CategoryTheory.Subobject.isoOfMkEqMk _ _ hmk.symm).isIso_hom
+    have hfac : CategoryTheory.Subobject.ofMkLEMk u (pullback.snd Z.arrow q) hmk.ge ≫ pullback.snd Z.arrow q = u :=
+      CategoryTheory.Subobject.ofMkLEMk_comp _
     have h0 : pullback.fst Z.arrow q ≫ Z.arrow = 0 := by
-      rw [← cancel_epi (Subobject.ofMkLEMk u (pullback.snd Z.arrow q) hmk.ge), comp_zero,
-        hcond, ← Category.assoc, hfac, huq]
-    rw [← Subobject.mk_arrow Z, Subobject.mk_eq_bot_iff_zero]
+      rw [← CategoryTheory.cancel_epi (CategoryTheory.Subobject.ofMkLEMk u (pullback.snd Z.arrow q) hmk.ge), comp_zero,
+        hcond, ← CategoryTheory.Category.assoc, hfac, huq]
+    rw [← CategoryTheory.Subobject.mk_arrow Z, CategoryTheory.Subobject.mk_eq_bot_iff_zero]
     exact zero_of_epi_comp _ h0
   · -- the pullback is all of `B`, so `Z` is everything
     right
-    have hmk : Subobject.mk (pullback.snd Z.arrow q) = ⊤ :=
-      Subobject.map_obj_injective B.arrow (by rw [hc]; exact (map_arrow_top B).symm)
-    have : IsIso (pullback.snd Z.arrow q) := (Subobject.isIso_iff_mk_eq_top _).mpr hmk
-    have : Epi ((inv (pullback.snd Z.arrow q) ≫ pullback.fst Z.arrow q) ≫ Z.arrow) := by
-      rw [Category.assoc, hcond, ← Category.assoc, IsIso.inv_hom_id, Category.id_comp, hq]
+    have hmk : CategoryTheory.Subobject.mk (pullback.snd Z.arrow q) = ⊤ :=
+      CategoryTheory.Subobject.map_obj_injective B.arrow (by rw [hc]; exact (map_arrow_top B).symm)
+    have : CategoryTheory.IsIso (pullback.snd Z.arrow q) := (CategoryTheory.Subobject.isIso_iff_mk_eq_top _).mpr hmk
+    have : CategoryTheory.Epi ((CategoryTheory.inv (pullback.snd Z.arrow q) ≫ pullback.fst Z.arrow q) ≫ Z.arrow) := by
+      rw [CategoryTheory.Category.assoc, hcond, ← CategoryTheory.Category.assoc, CategoryTheory.IsIso.inv_hom_id, CategoryTheory.Category.id_comp, hq]
       infer_instance
-    have : Epi Z.arrow := epi_of_epi (inv (pullback.snd Z.arrow q) ≫ pullback.fst Z.arrow q) _
-    have : IsIso Z.arrow := isIso_of_mono_of_epi _
-    exact Subobject.eq_top_of_isIso_arrow Z
+    have : CategoryTheory.Epi Z.arrow := CategoryTheory.epi_of_epi (CategoryTheory.inv (pullback.snd Z.arrow q) ≫ pullback.fst Z.arrow q) _
+    have : CategoryTheory.IsIso Z.arrow := CategoryTheory.isIso_of_mono_of_epi _
+    exact CategoryTheory.Subobject.eq_top_of_isIso_arrow Z
 
 /-- If `B` covers `A` in `Subobject X`, then the quotient `B/A` is simple.
 
 Superseded by the forward direction of `covBy_iff_cokernel_is_simple` (mathlib#41424),
 modulo `simple_iff_subobject_isSimpleOrder`; delete when that lands. -/
-lemma simple_cokernel_ofLE {A B : Subobject X} (h : A ≤ B) (hcov : A ⋖ B) :
-    Simple (cokernel (Subobject.ofLE A B h)) :=
+lemma simple_cokernel_ofLE {A B : CategoryTheory.Subobject X} (h : A ≤ B) (hcov : A ⋖ B) :
+    CategoryTheory.Simple (cokernel (CategoryTheory.Subobject.ofLE A B h)) :=
   haveI := isSimpleOrder_subobject_cokernel_ofLE h hcov
-  simple_of_isSimpleOrder_subobject _
+  CategoryTheory.simple_of_isSimpleOrder_subobject _
 
 end CategoryTheory.Subobject
 
@@ -151,33 +153,36 @@ end CategoryTheory.Subobject
 **Everything below is temporary and is expected to be deleted**; see the file header. -/
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {C : Type*} [Category* C] [Abelian C]
+variable {C : Type*} [Category* C] [CategoryTheory.Abelian C]
 
 namespace MonoOver
+open scoped _root_.CategoryTheory.MonoOver
 
-instance {X Y : C} (f : X ⟶ Y) [Epi f] (Y' : MonoOver Y) :
-    IsIso ((existsPullbackAdj f).counit.app Y') := by
-  let : Epi ((existsPullbackAdj f).counit.app Y').hom.left :=
-    epi_of_epi_fac (factorThruImage_comp_existsPullbackAdj_counit_app_hom_left f Y')
-  let : Mono ((existsPullbackAdj f).counit.app Y').hom.left := mono_of_mono_fac (MonoOver.w _)
-  rw [isIso_iff_isIso_hom_left]
-  apply isIso_of_mono_of_epi
+instance {X Y : C} (f : X ⟶ Y) [CategoryTheory.Epi f] (Y' : CategoryTheory.MonoOver Y) :
+    CategoryTheory.IsIso ((CategoryTheory.MonoOver.existsPullbackAdj f).counit.app Y') := by
+  let : CategoryTheory.Epi ((CategoryTheory.MonoOver.existsPullbackAdj f).counit.app Y').hom.left :=
+    CategoryTheory.epi_of_epi_fac (CategoryTheory.MonoOver.factorThruImage_comp_existsPullbackAdj_counit_app_hom_left f Y')
+  let : CategoryTheory.Mono ((CategoryTheory.MonoOver.existsPullbackAdj f).counit.app Y').hom.left := CategoryTheory.mono_of_mono_fac (CategoryTheory.MonoOver.w _)
+  rw [CategoryTheory.MonoOver.isIso_iff_isIso_hom_left]
+  apply CategoryTheory.isIso_of_mono_of_epi
 
 /-- Pullback along an epimorphism in an abelian category is fully faithful.
 Ported from mathlib#41769; delete when the pin includes it. -/
-noncomputable def fullyFaithfulPullbackOfEpi {X Y : C} (f : X ⟶ Y) [Epi f] :
-    (pullback f).FullyFaithful :=
-  letI := NatIso.isIso_of_isIso_app (existsPullbackAdj f).counit
-  (existsPullbackAdj f).fullyFaithfulROfIsIsoCounit
+noncomputable def fullyFaithfulPullbackOfEpi {X Y : C} (f : X ⟶ Y) [CategoryTheory.Epi f] :
+    (CategoryTheory.MonoOver.pullback f).FullyFaithful :=
+  letI := CategoryTheory.NatIso.isIso_of_isIso_app (CategoryTheory.MonoOver.existsPullbackAdj f).counit
+  (CategoryTheory.MonoOver.existsPullbackAdj f).fullyFaithfulROfIsIsoCounit
 
 end MonoOver
 
 namespace Abelian.Subobject
+open scoped _root_.CategoryTheory.Abelian
 
-open CategoryTheory.Subobject
+open CategoryTheory.Subobject _root_.CategoryTheory.Subobject
 
 section
 
@@ -185,63 +190,63 @@ variable {X Y : C} (f : X ⟶ Y)
 
 lemma imageSubobject_eq_kernelSubobject :
     imageSubobject f = kernelSubobject (cokernel.π f) :=
-  mk_eq_mk_of_comm (Limits.image.ι f) (kernel.ι (cokernel.π f)) (imageIsoImage f).symm
-    (by rw [Iso.symm_hom, imageIsoImage_inv, kernel.lift_ι])
+  mk_eq_mk_of_comm (image.ι f) (kernel.ι (cokernel.π f)) (CategoryTheory.Abelian.imageIsoImage f).symm
+    (by rw [CategoryTheory.Iso.symm_hom, CategoryTheory.Abelian.imageIsoImage_inv, kernel.lift_ι])
 
-lemma exists_eq_kernelSubobject (X' : Subobject X) :
+lemma exists_eq_kernelSubobject (X' : CategoryTheory.Subobject X) :
     («exists» f).obj X' = kernelSubobject (cokernel.π (X'.arrow ≫ f)) := by
   rw [exists_eq_imageSubobject, ← imageSubobject_eq_kernelSubobject]
 
-lemma pullback_eq_kernelSubobject (Y' : Subobject Y) :
-    (Subobject.pullback f).obj Y' = kernelSubobject (f ≫ cokernel.π Y'.arrow) := by
+lemma pullback_eq_kernelSubobject (Y' : CategoryTheory.Subobject Y) :
+    (CategoryTheory.Subobject.pullback f).obj Y' = kernelSubobject (f ≫ cokernel.π Y'.arrow) := by
   slice_lhs 0 1 => rw [← mk_arrow Y', ← imageSubobject_mono Y'.arrow,
     imageSubobject_eq_kernelSubobject, pullback_kernelSubobject]
 
-lemma pullback_mk_eq_kernelSubobject {A : C} (g : A ⟶ Y) [Mono g] :
-    (Subobject.pullback f).obj (Subobject.mk g) = kernelSubobject (f ≫ cokernel.π g) := by
+lemma pullback_mk_eq_kernelSubobject {A : C} (g : A ⟶ Y) [CategoryTheory.Mono g] :
+    (CategoryTheory.Subobject.pullback f).obj (mk g) = kernelSubobject (f ≫ cokernel.π g) := by
   rw [← imageSubobject_mono, imageSubobject_eq_kernelSubobject, pullback_kernelSubobject]
 
-theorem exists_pullback_eq_self_of_epi [Epi f] (Y' : Subobject Y) :
-    («exists» f).obj ((Subobject.pullback f).obj Y') = Y' :=
+theorem exists_pullback_eq_self_of_epi [CategoryTheory.Epi f] (Y' : CategoryTheory.Subobject Y) :
+    («exists» f).obj ((CategoryTheory.Subobject.pullback f).obj Y') = Y' :=
   Quotient.inductionOn Y' (fun _ ↦
-    Quotient.sound ⟨asIso ((MonoOver.existsPullbackAdj f).counit.app _)⟩)
+    Quotient.sound ⟨CategoryTheory.asIso ((CategoryTheory.MonoOver.existsPullbackAdj f).counit.app _)⟩)
 
-theorem pullback_le_pullback_iff_of_epi (Y₁ Y₂ : Subobject Y) [Epi f] :
-    (Subobject.pullback f).obj Y₁ ≤ (Subobject.pullback f).obj Y₂ ↔ Y₁ ≤ Y₂ := by
+theorem pullback_le_pullback_iff_of_epi (Y₁ Y₂ : CategoryTheory.Subobject Y) [CategoryTheory.Epi f] :
+    (CategoryTheory.Subobject.pullback f).obj Y₁ ≤ (CategoryTheory.Subobject.pullback f).obj Y₂ ↔ Y₁ ≤ Y₂ := by
   constructor
   · intro h
     rw [← exists_pullback_eq_self_of_epi f Y₁, ← exists_pullback_eq_self_of_epi f Y₂]
     exact («exists» f).monotone h
   · intro h
-    exact (Subobject.pullback f).monotone h
+    exact (CategoryTheory.Subobject.pullback f).monotone h
 
-lemma pullback_exists_eq_self_of_epi [Epi f] (X' : Subobject X) (h : kernelSubobject f ≤ X') :
-    (Subobject.pullback f).obj ((«exists» f).obj X') = X' := by
-  let d := epiDesc f (cokernel.π X'.arrow) (by
-    rw [← kernelSubobject_arrow' f, ← ofLE_arrow h, Category.assoc, Category.assoc,
+lemma pullback_exists_eq_self_of_epi [CategoryTheory.Epi f] (X' : CategoryTheory.Subobject X) (h : kernelSubobject f ≤ X') :
+    (CategoryTheory.Subobject.pullback f).obj ((«exists» f).obj X') = X' := by
+  let d := CategoryTheory.Abelian.epiDesc f (cokernel.π X'.arrow) (by
+    rw [← kernelSubobject_arrow' f, ← ofLE_arrow h, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc,
       cokernel.condition, comp_zero, comp_zero])
-  have : Epi d := epi_of_epi_fac (comp_epiDesc f (cokernel.π X'.arrow) _)
-  have hX' : (Subobject.pullback f).obj (kernelSubobject d) = X' := by
+  have : CategoryTheory.Epi d := CategoryTheory.epi_of_epi_fac (CategoryTheory.Abelian.comp_epiDesc f (cokernel.π X'.arrow) _)
+  have hX' : (CategoryTheory.Subobject.pullback f).obj (kernelSubobject d) = X' := by
     rw [pullback_mk_eq_kernelSubobject, ← comp_inv_factorThruCoimage d]
-    simp only [← Category.assoc, d, comp_epiDesc, kernelSubobject_comp_mono]
+    simp only [← CategoryTheory.Category.assoc, d, CategoryTheory.Abelian.comp_epiDesc, kernelSubobject_comp_mono]
     rw [← imageSubobject_eq_kernelSubobject, imageSubobject_mono, mk_arrow]
   rw [← hX', exists_pullback_eq_self_of_epi]
 
-theorem pullback_exists_eq_sup (X' : Subobject X) :
-    (Subobject.pullback f).obj ((«exists» f).obj X') = X' ⊔ kernelSubobject f := by
+theorem pullback_exists_eq_sup (X' : CategoryTheory.Subobject X) :
+    (CategoryTheory.Subobject.pullback f).obj ((«exists» f).obj X') = X' ⊔ kernelSubobject f := by
   rw [← imageSubobject_arrow_comp f, exists_comp, pullback_comp, exists_iso_map, pullback_map_self,
     kernelSubobject_comp_mono]
   let f' := (factorThruImageSubobject f)
   apply le_antisymm
   · rw [← pullback_exists_eq_self_of_epi f' (X' ⊔ kernelSubobject f') le_sup_right]
-    exact (Subobject.pullback f').monotone ((«exists» f').monotone le_sup_left)
+    exact (CategoryTheory.Subobject.pullback f').monotone ((«exists» f').monotone le_sup_left)
   · apply sup_le
     · exact (existsPullbackAdj f').gc.le_u_l X'
     · exact kernelSubobject_le_pullback f' _
 
-theorem exists_pullback_eq_inf (Y' : Subobject Y) :
-    («exists» f).obj ((Subobject.pullback f).obj Y') = Y' ⊓ imageSubobject f := by
-  rw [← imageSubobject_arrow_comp f, exists_comp, Subobject.pullback_comp,
+theorem exists_pullback_eq_inf (Y' : CategoryTheory.Subobject Y) :
+    («exists» f).obj ((CategoryTheory.Subobject.pullback f).obj Y') = Y' ⊓ imageSubobject f := by
+  rw [← imageSubobject_arrow_comp f, exists_comp, pullback_comp,
     exists_pullback_eq_self_of_epi, exists_pullback_eq_inf_of_mono, mk_arrow,
     imageSubobject_arrow_comp]
 
@@ -250,9 +255,9 @@ end
 /-- For an epimorphism `f : X ⟶ Y`, there is an order-isomorphism between subobjects of `Y`
 and subobjects of `X` containing `kernelSubobject f`.
 Ported from mathlib#41769; delete when the pin includes it. -/
-noncomputable def epiOrderIso {X Y : C} (f : X ⟶ Y) [Epi f] :
-    Subobject Y ≃o Set.Ici (kernelSubobject f) where
-  toFun p := ⟨(Subobject.pullback f).obj p, by
+noncomputable def epiOrderIso {X Y : C} (f : X ⟶ Y) [CategoryTheory.Epi f] :
+    CategoryTheory.Subobject Y ≃o Set.Ici (kernelSubobject f) where
+  toFun p := ⟨(CategoryTheory.Subobject.pullback f).obj p, by
     rw [pullback_eq_kernelSubobject]
     exact kernelSubobject_comp_le f _⟩
   invFun q := («exists» f).obj q
@@ -262,8 +267,8 @@ noncomputable def epiOrderIso {X Y : C} (f : X ⟶ Y) [Epi f] :
 
 /-- The correspondence theorem for subobjects in an abelian category.
 Ported from mathlib#41769; delete when the pin includes it. -/
-noncomputable def cokernelOrderIso {X : C} (Y : Subobject X) :
-    Subobject (cokernel Y.arrow) ≃o Set.Ici Y :=
+noncomputable def cokernelOrderIso {X : C} (Y : CategoryTheory.Subobject X) :
+    CategoryTheory.Subobject (cokernel Y.arrow) ≃o Set.Ici Y :=
   (epiOrderIso (cokernel.π Y.arrow)).trans (Set.orderIsoOfEq _ _
     (by rw [← imageSubobject_eq_kernelSubobject, imageSubobject_mono, mk_arrow]))
 
@@ -275,26 +280,26 @@ end Abelian.Subobject
 Upstream this instance lives in the new file `Mathlib/CategoryTheory/Abelian/JordanHolder.lean`
 of mathlib#41424, anonymous and in `namespace CategoryTheory`; it is kept so here. -/
 
-open Subobject Abelian.Subobject in
+open Subobject _root_.CategoryTheory.Subobject Abelian.Subobject in
 /-- The lattice of subobjects of an object in an abelian category is modular.
 Ported from mathlib#41424; delete when the pin includes it. -/
-instance (A : C) : IsModularLattice (Subobject A) where
+instance (A : C) : IsModularLattice (CategoryTheory.Subobject A) where
   sup_inf_le_assoc_of_le := by
     intro X Y Z hXZ
-    suffices (⟨(X ⊔ Y) ⊓ Z, Set.mem_Ici.2 (le_inf le_sup_left hXZ)⟩ : Set.Ici X) =
+    suffices (⟨(X ⊔ Y) ⊓ Z, Set.mem_Ici.2 (_root_.le_inf le_sup_left hXZ)⟩ : Set.Ici X) =
       ⟨X ⊔ Y ⊓ Z, Set.mem_Ici.2 le_sup_left⟩ from (congrArg Subtype.val this).le
     apply (cokernelOrderIso X).symm.injective
-    have hs (W : Subobject A) (hW : W ∈ Set.Ici X) :
+    have hs (W : CategoryTheory.Subobject A) (hW : W ∈ Set.Ici X) :
         (cokernelOrderIso X).symm ⟨W, hW⟩ = («exists» (cokernel.π X.arrow)).obj W :=
       rfl
     rw [hs, hs]
-    have hZ : (Subobject.pullback _).obj ((«exists» _).obj Z) = Z :=
+    have hZ : (CategoryTheory.Subobject.pullback _).obj ((«exists» _).obj Z) = Z :=
       congrArg Subtype.val ((cokernelOrderIso X).apply_symm_apply ⟨Z, hXZ⟩)
     have hqX : («exists» _).obj X = ⊥ := (cokernelOrderIso X).symm.map_bot
     slice_lhs 0 1 =>
-      rw [← hZ, Regular.exists_inf_pullback_eq_exists_inf,
+      rw [← hZ, CategoryTheory.Regular.exists_inf_pullback_eq_exists_inf,
       (existsPullbackAdj (cokernel.π X.arrow)).gc.l_sup, hqX, bot_sup_eq,
-      ← Regular.exists_inf_pullback_eq_exists_inf, hZ,
+      ← CategoryTheory.Regular.exists_inf_pullback_eq_exists_inf, hZ,
       ← bot_sup_eq ((«exists» (cokernel.π X.arrow)).obj (Y ⊓ Z)),
       ← (cokernelOrderIso X).symm.map_bot]
     exact (existsPullbackAdj _).gc.l_sup.symm
@@ -302,42 +307,43 @@ instance (A : C) : IsModularLattice (Subobject A) where
 /-! ### Own lemmas -/
 
 namespace Abelian.Subobject
+open scoped _root_.CategoryTheory.Abelian
 
-open CategoryTheory.Subobject
+open CategoryTheory.Subobject _root_.CategoryTheory.Subobject
 
 /-- Pulling back subobjects along an epimorphism is injective, the dual of
 `Subobject.map_obj_injective`: `f(f⁻¹(Y')) = Y'` for an epimorphism `f`. -/
-theorem pullback_obj_injective_of_epi {X Y : C} (f : X ⟶ Y) [Epi f] :
-    Function.Injective (Subobject.pullback f).obj :=
-  Function.LeftInverse.injective (g := (Subobject.exists f).obj)
+theorem pullback_obj_injective_of_epi {X Y : C} (f : X ⟶ Y) [CategoryTheory.Epi f] :
+    Function.Injective (CategoryTheory.Subobject.pullback f).obj :=
+  Function.LeftInverse.injective (g := («exists» f).obj)
     (exists_pullback_eq_self_of_epi f)
 
 /-- The modular law of `Subobject A` read through a morphism `n : Y ⟶ A`: for a subobject `F` of
 `A` and a subobject `X'` of `Y`, `n⁻¹(F + n(X')) = n⁻¹(F) + X'`. Apply `n` to both sides: both
 become `(F ⊓ Im n) ⊔ n(X')` by the modular law `sup_inf_assoc_of_le`, as `n(X') ≤ Im n`; pull
 back again and absorb `Ker n ≤ n⁻¹(F)`. No hypothesis on `n`. -/
-theorem pullback_sup_exists {Y A : C} (n : Y ⟶ A) (F : Subobject A) (X' : Subobject Y) :
-    (Subobject.pullback n).obj (F ⊔ («exists» n).obj X') =
-      (Subobject.pullback n).obj F ⊔ X' := by
-  have hk : kernelSubobject n ≤ (Subobject.pullback n).obj F := kernelSubobject_le_pullback n F
-  have key : («exists» n).obj ((Subobject.pullback n).obj (F ⊔ («exists» n).obj X')) =
-      («exists» n).obj ((Subobject.pullback n).obj F ⊔ X') := by
+theorem pullback_sup_exists {Y A : C} (n : Y ⟶ A) (F : CategoryTheory.Subobject A) (X' : CategoryTheory.Subobject Y) :
+    (CategoryTheory.Subobject.pullback n).obj (F ⊔ («exists» n).obj X') =
+      (CategoryTheory.Subobject.pullback n).obj F ⊔ X' := by
+  have hk : kernelSubobject n ≤ (CategoryTheory.Subobject.pullback n).obj F := kernelSubobject_le_pullback n F
+  have key : («exists» n).obj ((CategoryTheory.Subobject.pullback n).obj (F ⊔ («exists» n).obj X')) =
+      («exists» n).obj ((CategoryTheory.Subobject.pullback n).obj F ⊔ X') := by
     rw [exists_pullback_eq_inf, (existsPullbackAdj n).gc.l_sup, exists_pullback_eq_inf, sup_comm F,
       sup_inf_assoc_of_le _
         (((existsPullbackAdj n).gc.monotone_l le_top).trans (exists_obj_top n).le),
       sup_comm]
-  have := congrArg (Subobject.pullback n).obj key
+  have := congrArg (CategoryTheory.Subobject.pullback n).obj key
   rwa [pullback_exists_eq_sup, pullback_exists_eq_sup,
-    sup_eq_left.2 (hk.trans ((Subobject.pullback n).monotone le_sup_left)),
+    sup_eq_left.2 (hk.trans ((CategoryTheory.Subobject.pullback n).monotone le_sup_left)),
     sup_eq_left.2 (hk.trans le_sup_left)] at this
 
 /-- The modular law of `Subobject A` for a chain `X ⟶ Y ⟶ A` of monomorphisms `k`, `n`: for a
 subobject `F` of `A`, `n⁻¹(F + X) = n⁻¹(F) + X` as subobjects of `Y`. This is the identity
 `Y ∩ (F^pA + X) = (Y ∩ F^pA) + X` of the proof of Stacks 0129. -/
-theorem pullback_sup_mk_comp_of_mono {X Y A : C} (k : X ⟶ Y) (n : Y ⟶ A) [Mono k] [Mono n]
-    (F : Subobject A) :
-    (Subobject.pullback n).obj (F ⊔ Subobject.mk (k ≫ n)) =
-      (Subobject.pullback n).obj F ⊔ Subobject.mk k := by
+theorem pullback_sup_mk_comp_of_mono {X Y A : C} (k : X ⟶ Y) (n : Y ⟶ A) [CategoryTheory.Mono k] [CategoryTheory.Mono n]
+    (F : CategoryTheory.Subobject A) :
+    (CategoryTheory.Subobject.pullback n).obj (F ⊔ mk (k ≫ n)) =
+      (CategoryTheory.Subobject.pullback n).obj F ⊔ mk k := by
   rw [← map_mk k n, ← exists_iso_map n, pullback_sup_exists]
 
 /-- The lattice identity behind Stacks 0129: for `k : X ⟶ Y` and any `n : Y ⟶ A`, the image in
@@ -349,9 +355,9 @@ fibre product and this is also the Beck–Chevalley identity `IsPullback.exists_
 `StacksCore.CategoryTheory.Abelian.Images`; in general the square is not a fibre product, but the
 identity persists.) -/
 theorem exists_pullback_eq_pullback_exists {X Y A : C} (k : X ⟶ Y) (n : Y ⟶ A)
-    (F : Subobject A) :
-    («exists» (cokernel.π k)).obj ((Subobject.pullback n).obj F) =
-      (Subobject.pullback (cokernel.map k (k ≫ n) (𝟙 X) n (by simp))).obj
+    (F : CategoryTheory.Subobject A) :
+    («exists» (cokernel.π k)).obj ((CategoryTheory.Subobject.pullback n).obj F) =
+      (CategoryTheory.Subobject.pullback (cokernel.map k (k ≫ n) (𝟙 X) n (by simp))).obj
         ((«exists» (cokernel.π (k ≫ n))).obj F) := by
   apply pullback_obj_injective_of_epi (cokernel.π k)
   rw [pullback_exists_eq_sup, ← imageSubobject_eq_kernelSubobject, ← pullback_comp,
@@ -374,44 +380,44 @@ section Pullback
 
 variable {Y E : C} (q : Y ⟶ E)
 
-variable [Epi q]
+variable [CategoryTheory.Epi q]
 
 /-- The restriction `q⁻¹(Y') ⟶ Y'` of an epimorphism `q` is an epimorphism. -/
-instance epi_pullbackπ (Y' : Subobject E) : Epi (pullbackπ q Y') :=
-  Abelian.epi_fst_of_isLimit _ _ (isPullback q Y').isLimit
+instance epi_pullbackπ (Y' : CategoryTheory.Subobject E) : CategoryTheory.Epi (pullbackπ q Y') :=
+  CategoryTheory.Abelian.epi_fst_of_isLimit _ _ (isPullback q Y').isLimit
 
 /-- For an epimorphism `q : Y ⟶ E` and subobjects `X' ≤ Y'` of `E`, the composite
 `q⁻¹(Y') ⟶ Y' ⟶ Y'/X'` is a cokernel of `q⁻¹(X') ⟶ q⁻¹(Y')`. -/
-noncomputable def isColimitPullbackπCokernelCofork {X' Y' : Subobject E} (h : X' ≤ Y') :
-    IsColimit (CokernelCofork.ofπ (f := ofLE _ _ ((Subobject.pullback q).monotone.imp h))
+noncomputable def isColimitPullbackπCokernelCofork {X' Y' : CategoryTheory.Subobject E} (h : X' ≤ Y') :
+    IsColimit (CokernelCofork.ofπ (f := ofLE _ _ ((CategoryTheory.Subobject.pullback q).monotone.imp h))
       (pullbackπ q Y' ≫ cokernel.π (ofLE X' Y' h))
       (by rw [ofLE_pullback_comp_pullbackπ_assoc q h, cokernel.condition, comp_zero])) := by
   refine CokernelCofork.IsColimit.ofπ' _ _ fun {T} ψ hψ => ?_
   have hκ : kernel.ι (pullbackπ q Y') ≫ ψ = 0 := by
-    have hF : ((Subobject.pullback q).obj X').Factors
-        (kernel.ι (pullbackπ q Y') ≫ ((Subobject.pullback q).obj Y').arrow) :=
+    have hF : ((CategoryTheory.Subobject.pullback q).obj X').Factors
+        (kernel.ι (pullbackπ q Y') ≫ ((CategoryTheory.Subobject.pullback q).obj Y').arrow) :=
       pullback_factors q X' _ (by
-        rw [Category.assoc, ← (isPullback q Y').w, kernel.condition_assoc, zero_comp]
+        rw [CategoryTheory.Category.assoc, ← (isPullback q Y').w, kernel.condition_assoc, zero_comp]
         exact factors_zero)
-    have hv : factorThru _ _ hF ≫ ofLE _ _ ((Subobject.pullback q).monotone.imp h) =
+    have hv : factorThru _ _ hF ≫ ofLE _ _ ((CategoryTheory.Subobject.pullback q).monotone.imp h) =
         kernel.ι (pullbackπ q Y') := by
-      rw [← cancel_mono ((Subobject.pullback q).obj Y').arrow, Category.assoc, ofLE_arrow,
+      rw [← CategoryTheory.cancel_mono ((CategoryTheory.Subobject.pullback q).obj Y').arrow, CategoryTheory.Category.assoc, ofLE_arrow,
         factorThru_arrow]
-    rw [← hv, Category.assoc, hψ, comp_zero]
-  have hψ' : ofLE X' Y' h ≫ Abelian.epiDesc (pullbackπ q Y') ψ hκ = 0 := by
-    rw [← cancel_epi (pullbackπ q X'), ← ofLE_pullback_comp_pullbackπ_assoc,
-      Abelian.comp_epiDesc, hψ, comp_zero]
+    rw [← hv, CategoryTheory.Category.assoc, hψ, comp_zero]
+  have hψ' : ofLE X' Y' h ≫ CategoryTheory.Abelian.epiDesc (pullbackπ q Y') ψ hκ = 0 := by
+    rw [← CategoryTheory.cancel_epi (pullbackπ q X'), ← ofLE_pullback_comp_pullbackπ_assoc,
+      CategoryTheory.Abelian.comp_epiDesc, hψ, comp_zero]
   exact ⟨cokernel.desc _ _ hψ', by simp⟩
 
 /-- Transport of a subquotient along an epimorphism `q : Y ⟶ E`: for subobjects `X' ≤ Y'` of
 `E`, `q⁻¹(Y')/q⁻¹(X') ≅ Y'/X'`. -/
-noncomputable def cokernelOfLEPullbackIso {X' Y' : Subobject E} (h : X' ≤ Y') :
-    cokernel (ofLE _ _ ((Subobject.pullback q).monotone.imp h)) ≅ cokernel (ofLE X' Y' h) :=
+noncomputable def cokernelOfLEPullbackIso {X' Y' : CategoryTheory.Subobject E} (h : X' ≤ Y') :
+    cokernel (ofLE _ _ ((CategoryTheory.Subobject.pullback q).monotone.imp h)) ≅ cokernel (ofLE X' Y' h) :=
   (cokernelIsCokernel _).coconePointUniqueUpToIso (isColimitPullbackπCokernelCofork q h)
 
 /-- The transport `q⁻¹(Y')/q⁻¹(X') ≅ Y'/X'` is induced by the restriction of `q`. -/
 @[reassoc (attr := simp)]
-lemma π_cokernelOfLEPullbackIso_hom {X' Y' : Subobject E} (h : X' ≤ Y') :
+lemma π_cokernelOfLEPullbackIso_hom {X' Y' : CategoryTheory.Subobject E} (h : X' ≤ Y') :
     cokernel.π _ ≫ (cokernelOfLEPullbackIso q h).hom =
       pullbackπ q Y' ≫ cokernel.π (ofLE X' Y' h) :=
   IsColimit.comp_coconePointUniqueUpToIso_hom (cokernelIsCokernel _)
@@ -421,19 +427,19 @@ end Pullback
 
 section Map
 
-variable {Y A : C} (n : Y ⟶ A) [Mono n]
+variable {Y A : C} (n : Y ⟶ A) [CategoryTheory.Mono n]
 
 /-- Transport of a subquotient along a monomorphism `n : Y ⟶ A`: for subobjects `X₁ ≤ X₂` of
 `Y`, `n(X₂)/n(X₁) ≅ X₂/X₁`. -/
-noncomputable def cokernelOfLEMapIso {X₁ X₂ : Subobject Y} (h : X₁ ≤ X₂) :
+noncomputable def cokernelOfLEMapIso {X₁ X₂ : CategoryTheory.Subobject Y} (h : X₁ ≤ X₂) :
     cokernel (ofLE _ _ ((map n).monotone.imp h)) ≅ cokernel (ofLE X₁ X₂ h) :=
   cokernel.mapIso _ _ (mapObjIso n X₁) (mapObjIso n X₂) (by
-    rw [← cancel_mono (X₂.arrow ≫ n), Category.assoc, Category.assoc, ofLE_arrow_assoc,
+    rw [← CategoryTheory.cancel_mono (X₂.arrow ≫ n), CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, ofLE_arrow_assoc,
       mapObjIso_hom_arrow, mapObjIso_hom_arrow, ofLE_arrow])
 
 /-- The transport `n(X₂)/n(X₁) ≅ X₂/X₁` is induced by the identification `n(X₂) ≅ X₂`. -/
 @[reassoc (attr := simp)]
-lemma π_cokernelOfLEMapIso_hom {X₁ X₂ : Subobject Y} (h : X₁ ≤ X₂) :
+lemma π_cokernelOfLEMapIso_hom {X₁ X₂ : CategoryTheory.Subobject Y} (h : X₁ ≤ X₂) :
     cokernel.π _ ≫ (cokernelOfLEMapIso n h).hom =
       (mapObjIso n X₂).hom ≫ cokernel.π (ofLE X₁ X₂ h) := by
   simp [cokernelOfLEMapIso]
@@ -443,3 +449,4 @@ end Map
 end Abelian.Subobject
 
 end CategoryTheory
+end Stacks

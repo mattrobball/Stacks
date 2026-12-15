@@ -31,18 +31,20 @@ square of étale charts of a morphism of algebraic spaces over a scheme `S`.
 * [Stacks Project, Tag 04RF](https://stacks.math.columbia.edu/tag/04RF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (P : MorphismProperty Scheme.{u})
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -69,7 +71,7 @@ private theorem holdsOnEveryEtaleChart_of_arrowIso
     HoldsOnEveryEtaleChart B S hS P g := by
   intro U V a b h ha hb hh
   let Q := MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))
   have : Q.RespectsIso := inferInstance
   have ha' : Q (a ≫ eX.hom) := MorphismProperty.RespectsIso.postcomp Q eX.hom a ha
@@ -115,11 +117,11 @@ private theorem isPullback_homMk_of_isAlgebraicSpace
 every base change of `f` to an affine scheme in the site, then it holds on every étale chart
 of the base change of `f` along some surjective étale chart of its target. -/
 private theorem exists_surjectiveEtaleChart_of_affine_baseChange
-    (hP : IsEtaleLocalOnSourceAndTarget P) [P.IsLocalAtTarget Scheme.zariskiPrecoverage]
+    (hP : IsEtaleLocalOnSourceAndTarget P) [P.IsLocalAtTarget AlgebraicGeometry.Scheme.zariskiPrecoverage]
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (h₃ : ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
         HoldsOnEveryEtaleChart B S hS P (pullback.snd f g)) :
     ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
       IsSurjective B S hS g ∧ IsEtale B S hS g ∧
@@ -129,7 +131,7 @@ private theorem exists_surjectiveEtaleChart_of_affine_baseChange
   obtain ⟨V, g, hgSurj, hgEtale⟩ := exists_isSurjective_isEtale_of_isAlgebraicSpace B S hS hY
   refine ⟨V, g, hgSurj, hgEtale, ?_⟩
   have hV := isAlgebraicSpace_yoneda B S hS V
-  have hPB : IsAlgebraicSpace B S hS (pullback f g) :=
+  have hPB : IsAlgebraicSpace B S hS (Limits.pullback f g) :=
     isAlgebraicSpace_pullback B S hS f g hX hV hY
   refine (holdsOnEveryEtaleChart_iff_surjectiveChart B S hS P hP hPB hV
     (pullback.snd f g)).2 ?_
@@ -139,7 +141,7 @@ private theorem exists_surjectiveEtaleChart_of_affine_baseChange
   refine ⟨W, V, a, 𝟙 (yoneda.obj V), q, haEtaleRaw,
     (isEtale_iff_presheaf_of_yoneda B S hS _).1 fun _ _ hφ => by simpa using hφ, haSurjRaw,
     by simpa using hq, ?_⟩
-  refine (IsZariskiLocalAtTarget.iff_of_openCover (P := P) (f := T.map q)
+  refine (AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_openCover (P := P) (f := T.map q)
     (T.obj V).affineCover).2 ?_
   intro i
   have hcont : B.Contains ((T.obj V).affineCover.X i) :=
@@ -149,8 +151,8 @@ private theorem exists_surjectiveEtaleChart_of_affine_baseChange
       (ObjectProperty.homMk ((T.obj V).affineCover.f i ≫ V.hom.hom))
   let vi : Zi ⟶ V := Over.homMk (ObjectProperty.homMk ((T.obj V).affineCover.f i))
   have hvi : T.map vi = (T.obj V).affineCover.f i := rfl
-  have hZiAff : IsAffine (T.obj Zi) := by
-    change IsAffine ((T.obj V).affineCover.X i)
+  have hZiAff : AlgebraicGeometry.IsAffine (T.obj Zi) := by
+    change AlgebraicGeometry.IsAffine ((T.obj V).affineCover.X i)
     infer_instance
   have hZi := isAlgebraicSpace_yoneda B S hS Zi
   have hPBi : HoldsOnEveryEtaleChart B S hS P (pullback.snd f (yoneda.map vi ≫ g)) :=
@@ -173,7 +175,7 @@ private theorem exists_surjectiveEtaleChart_of_affine_baseChange
     rw [← hq]
     exact ((IsPullback.of_hasPullback q vi).map yoneda).flip
   obtain ⟨ai, haiSnd, hsqai⟩ :
-      ∃ ai : yoneda.obj (pullback q vi) ⟶ pullback (pullback.snd f g) (yoneda.map vi),
+      ∃ ai : yoneda.obj (Limits.pullback q vi) ⟶ Limits.pullback (pullback.snd f g) (yoneda.map vi),
         ai ≫ pullback.snd (pullback.snd f g) (yoneda.map vi) =
             yoneda.map (pullback.snd q vi) ∧
           IsPullback (yoneda.map (pullback.fst q vi)) ai a
@@ -181,11 +183,11 @@ private theorem exists_surjectiveEtaleChart_of_affine_baseChange
     ⟨hAltSq.flip.lift (yoneda.map (pullback.snd q vi))
         (yoneda.map (pullback.fst q vi) ≫ a) hw,
       hAltSq.flip.lift_fst _ _ _, (IsPullback.of_right' hsplit hAltSq.flip).flip⟩
-  have hPBalt : IsAlgebraicSpace B S hS (pullback (pullback.snd f g) (yoneda.map vi)) :=
+  have hPBalt : IsAlgebraicSpace B S hS (Limits.pullback (pullback.snd f g) (yoneda.map vi)) :=
     isAlgebraicSpace_pullback B S hS (pullback.snd f g) (yoneda.map vi) hPB hZi hV
   have haiEtale : IsEtale B S hS ai := by
     exact isEtale_of_isPullback B S hS _ _ _ _ (isPullback_homMk_of_isAlgebraicSpace B S hS
-      (isAlgebraicSpace_yoneda B S hS (pullback q vi)) (isAlgebraicSpace_yoneda B S hS W)
+      (isAlgebraicSpace_yoneda B S hS (Limits.pullback q vi)) (isAlgebraicSpace_yoneda B S hS W)
       hPBalt hPB hsqai) haEtale
   have hPrZ : P (T.map (pullback.snd q vi)) :=
     map_of_holdsOnEveryEtaleChart_of_isEtale B S hS P hAlt haiEtale haiSnd.symm
@@ -211,11 +213,11 @@ chart of the target, on the composite with one surjective étale chart of the so
 every — or in one surjective — commuting square of étale charts, or over a pair of Zariski
 coverings. -/
 theorem holdsOnEveryEtaleChart_tfae_of_isLocalAtTarget
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (P : MorphismProperty Scheme.{u})
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : AlgebraicGeometry.IsEtaleLocalOnSourceAndTarget P)
     [P.IsStableUnderBaseChange]
-    [P.IsLocalAtTarget Scheme.zariskiPrecoverage]
+    [P.IsLocalAtTarget AlgebraicGeometry.Scheme.zariskiPrecoverage]
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     List.TFAE [
@@ -223,7 +225,7 @@ theorem holdsOnEveryEtaleChart_tfae_of_isLocalAtTarget
       ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
         HoldsOnEveryEtaleChart B S hS P (pullback.snd f g),
       ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
           HoldsOnEveryEtaleChart B S hS P (pullback.snd f g),
       ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
         IsSurjective B S hS g ∧ IsEtale B S hS g ∧
@@ -238,7 +240,7 @@ theorem holdsOnEveryEtaleChart_tfae_of_isLocalAtTarget
         IsEtale B S hS p ∧ IsEtale B S hS q ∧ IsSurjective B S hS p ∧
           p ≫ f = yoneda.map a ≫ q ∧ P ((BigFppfOver.toScheme B S hS).map a),
       ∃ (I : Type u) (Yopen : I → Subfunctor Y) (J : I → Type u)
-        (Xopen : ∀ i, J i → Subfunctor (pullback f (Yopen i).ι)),
+        (Xopen : ∀ i, J i → Subfunctor (Limits.pullback f (Yopen i).ι)),
         IsZariskiCover B S hS I Yopen ∧ (∀ i, IsZariskiCover B S hS (J i) (Xopen i)) ∧
           ∀ i j, HoldsOnEveryEtaleChart B S hS P
             ((Xopen i j).ι ≫ pullback.snd f (Yopen i).ι)
@@ -273,7 +275,7 @@ theorem holdsOnEveryEtaleChart_tfae_of_isLocalAtTarget
   tfae_have 4 → 7 := by
     rintro ⟨V, g, hgSurj, hgEtale, hbase⟩
     have hV := isAlgebraicSpace_yoneda B S hS V
-    have hPB : IsAlgebraicSpace B S hS (pullback f g) :=
+    have hPB : IsAlgebraicSpace B S hS (Limits.pullback f g) :=
       isAlgebraicSpace_pullback B S hS f g hX hV hY
     have hsq := (isPullback_homMk_of_isAlgebraicSpace B S hS hPB hX hV hY
       (IsPullback.of_hasPullback f g)).flip
@@ -303,14 +305,14 @@ theorem holdsOnEveryEtaleChart_tfae_of_isLocalAtTarget
     intro hf
     have hYtop : IsAlgebraicSpace B S hS (⊤ : Subfunctor Y).toFunctor :=
       (isOpenSubspace_top (B := B) (S := S) (hS := hS) (F := Y) hY).1
-    have hZ : IsAlgebraicSpace B S hS (pullback f (⊤ : Subfunctor Y).ι) :=
+    have hZ : IsAlgebraicSpace B S hS (Limits.pullback f (⊤ : Subfunctor Y).ι) :=
       isAlgebraicSpace_pullback B S hS f (⊤ : Subfunctor Y).ι hX hYtop hY
     have hIsoFst : IsIso (pullback.fst f (⊤ : Subfunctor Y).ι) :=
       (IsPullback.of_hasPullback f (⊤ : Subfunctor Y).ι).isIso_fst_of_isIso
     refine ⟨PUnit.{u + 1}, fun _ => ⊤, fun _ => PUnit.{u + 1}, fun _ _ => ⊤,
       isZariskiCover_top hY, fun _ => isZariskiCover_top hZ, fun _ _ => ?_⟩
     refine holdsOnEveryEtaleChart_of_arrowIso B S hS P
-      ((asIso (Subfunctor.ι (⊤ : Subfunctor (pullback f (⊤ : Subfunctor Y).ι)))).trans
+      ((asIso (Subfunctor.ι (⊤ : Subfunctor (Limits.pullback f (⊤ : Subfunctor Y).ι)))).trans
         (asIso (pullback.fst f (⊤ : Subfunctor Y).ι)))
       (asIso (Subfunctor.ι (⊤ : Subfunctor Y))) ?_ hf
     simp only [Iso.trans_hom, asIso_hom, Category.assoc, ← pullback.condition]
@@ -321,10 +323,10 @@ theorem holdsOnEveryEtaleChart_tfae_of_isLocalAtTarget
       (isZariskiCover_iff_iUnion_points B S hS Y hY I Yopen hYcov.1).mp hYcov
     have hQcomp := MorphismProperty.relative_isStableUnderComposition
       (MorphismProperty.inverseImage (@AlgebraicGeometry.IsOpenImmersion.{u} :
-        MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) (F := yoneda)
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) (F := yoneda)
     have hQbc := MorphismProperty.relative_isStableUnderBaseChange
       (MorphismProperty.inverseImage (@AlgebraicGeometry.IsOpenImmersion.{u} :
-        MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) (F := yoneda)
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) (F := yoneda)
     have hmOpen : ∀ (i : I) (j : J i),
         IsOpenImmersion B S hS ((Xopen i j).ι ≫ pullback.fst f (Yopen i).ι) := by
       intro i j
@@ -371,14 +373,14 @@ theorem holdsOnEveryEtaleChart_tfae_of_isLocalAtTarget
         rw [hYpoints]; trivial
       simpa only [Set.mem_iUnion, Set.mem_range] using hmem
     have hYi : IsAlgebraicSpace B S hS (Yopen i).toFunctor := (hYcov.1 i).1
-    have hZi : IsAlgebraicSpace B S hS (pullback f (Yopen i).ι) :=
+    have hZi : IsAlgebraicSpace B S hS (Limits.pullback f (Yopen i).ι) :=
       isAlgebraicSpace_pullback B S hS f (Yopen i).ι hX hYi hY
     obtain ⟨z, hzFst, -⟩ := exists_point_of_isPullback B S hS
       (isPullback_homMk_of_isAlgebraicSpace B S hS hZi hX hYi hY
         (IsPullback.of_hasPullback f (Yopen i).ι)) x yi hyi.symm
     have hXipoints : (⋃ j, Set.range (pointsMap B S hS (Xopen i j).toFunctor (Xopen i j).ι))
         = Set.univ :=
-      (isZariskiCover_iff_iUnion_points B S hS (pullback f (Yopen i).ι) hZi (J i) (Xopen i)
+      (isZariskiCover_iff_iUnion_points B S hS (Limits.pullback f (Yopen i).ι) hZi (J i) (Xopen i)
         (hXcov i).1).mp (hXcov i)
     obtain ⟨j, w, hw⟩ : ∃ (j : J i) (w : points B S hS (Xopen i j).toFunctor),
         pointsMap B S hS (Xopen i j).toFunctor (Xopen i j).ι w = z := by
@@ -402,7 +404,7 @@ theorem holdsOnEveryEtaleChart_tfae_of_isLocalAtTarget
       _ = pointsMap B S hS (Xopen i j).toFunctor
             ((Xopen i j).ι ≫ pullback.fst f (Yopen i).ι) w := by
           rw [Subfunctor.toRange_ι]
-      _ = pointsMap B S hS (pullback f (Yopen i).ι) (pullback.fst f (Yopen i).ι)
+      _ = pointsMap B S hS (Limits.pullback f (Yopen i).ι) (pullback.fst f (Yopen i).ι)
             (pointsMap B S hS (Xopen i j).toFunctor (Xopen i j).ι w) := by
           rw [pointsMap_comp]; rfl
       _ = x := by rw [hw]; exact hzFst
@@ -411,3 +413,4 @@ theorem holdsOnEveryEtaleChart_tfae_of_isLocalAtTarget
 end AlgebraicGeometry.Space
 
 end
+end Stacks

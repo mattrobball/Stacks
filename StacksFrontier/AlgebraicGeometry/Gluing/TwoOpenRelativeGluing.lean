@@ -147,47 +147,47 @@ lemma preimage_opensRange₂ :
     Scheme.Opens.opensRange_ι]
 
 /-- **The glued scheme** `X`: `X₁` and `X₂` glued along the overlap, identified through `φ`. -/
-noncomputable abbrev glued : Scheme.{u} := Scheme.gluePair D.overlap₁.ι D.overlapι₂
+noncomputable abbrev glued : Scheme.{u} := AlgebraicGeometry.Scheme.gluePair D.overlap₁.ι D.overlapι₂
 
 /-- **The glued morphism** `f : X ⟶ Y`. -/
 noncomputable def hom : D.glued ⟶ Y :=
-  glueChartsHom D.f₁ D.f₂ D.overlapToInf D.overlap₁.ι D.overlapι₂ D.overlap_f₁ D.overlap_f₂
+  AlgebraicGeometry.glueChartsHom D.f₁ D.f₂ D.overlapToInf D.overlap₁.ι D.overlapι₂ D.overlap_f₁ D.overlap_f₂
 
 /-- The open immersion of the first chart into the glued scheme. -/
-noncomputable abbrev ι₁ : D.X₁ ⟶ D.glued := Scheme.gluePairInl D.overlap₁.ι D.overlapι₂
+noncomputable abbrev ι₁ : D.X₁ ⟶ D.glued := AlgebraicGeometry.Scheme.gluePairInl D.overlap₁.ι D.overlapι₂
 
 /-- The open immersion of the second chart into the glued scheme. -/
-noncomputable abbrev ι₂ : D.X₂ ⟶ D.glued := Scheme.gluePairInr D.overlap₁.ι D.overlapι₂
+noncomputable abbrev ι₂ : D.X₂ ⟶ D.glued := AlgebraicGeometry.Scheme.gluePairInr D.overlap₁.ι D.overlapι₂
 
 /-- The glued morphism restricts to `f₁` on the first chart. -/
 @[reassoc (attr := simp)]
 lemma ι₁_hom : D.ι₁ ≫ D.hom = D.f₁ ≫ D.U₁.ι :=
-  gluePairInl_glueChartsHom _ _ _ _ _ _ _
+  AlgebraicGeometry.gluePairInl_glueChartsHom _ _ _ _ _ _ _
 
 /-- The glued morphism restricts to `f₂` on the second chart. -/
 @[reassoc (attr := simp)]
 lemma ι₂_hom : D.ι₂ ≫ D.hom = D.f₂ ≫ D.U₂.ι :=
-  gluePairInr_glueChartsHom _ _ _ _ _ _ _
+  AlgebraicGeometry.gluePairInr_glueChartsHom _ _ _ _ _ _ _
 
 /-- **The two charts agree on the overlap through `φ`.** -/
 lemma glue_condition : D.overlap₁.ι ≫ D.ι₁ = D.φ.hom ≫ D.overlap₂.ι ≫ D.ι₂ :=
-  (Scheme.gluePair_condition _ _).trans (Category.assoc _ _ _)
+  (AlgebraicGeometry.Scheme.gluePair_condition _ _).trans (Category.assoc _ _ _)
 
 /-- **The first chart is the part of the glued scheme over `U₁`.** -/
 lemma isPullback₁ : IsPullback D.f₁ D.ι₁ D.U₁.ι D.hom :=
-  isPullback_gluePairInl_glueCharts _ _ _ _ _ _ _ D.preimage_opensRange₂
+  AlgebraicGeometry.isPullback_gluePairInl_glueCharts _ _ _ _ _ _ _ D.preimage_opensRange₂
 
 /-- **The second chart is the part of the glued scheme over `U₂`.** -/
 lemma isPullback₂ : IsPullback D.f₂ D.ι₂ D.U₂.ι D.hom :=
-  isPullback_gluePairInr_glueCharts _ _ _ _ _ _ _ D.preimage_opensRange₁
+  AlgebraicGeometry.isPullback_gluePairInr_glueCharts _ _ _ _ _ _ _ D.preimage_opensRange₁
 
 /-- The image of the first chart is the inverse image of `U₁`. -/
 lemma opensRange_ι₁ : D.ι₁.opensRange = D.hom ⁻¹ᵁ D.U₁ :=
-  (preimage_glueChartsHom_left _ _ _ _ _ _ _ D.preimage_opensRange₂).symm
+  (AlgebraicGeometry.preimage_glueChartsHom_left _ _ _ _ _ _ _ D.preimage_opensRange₂).symm
 
 /-- The image of the second chart is the inverse image of `U₂`. -/
 lemma opensRange_ι₂ : D.ι₂.opensRange = D.hom ⁻¹ᵁ D.U₂ :=
-  (preimage_glueChartsHom_right _ _ _ _ _ _ _ D.preimage_opensRange₁).symm
+  (AlgebraicGeometry.preimage_glueChartsHom_right _ _ _ _ _ _ _ D.preimage_opensRange₁).symm
 
 /-- **The part of the glued scheme over `U₁` is `X₁`.** -/
 noncomputable def iso₁ : (D.hom ⁻¹ᵁ D.U₁).toScheme ≅ D.X₁ :=
@@ -236,7 +236,7 @@ lemma iSup_cover (hU : D.U₁ ⊔ D.U₂ = ⊤) : (⨆ b, D.cover b) = ⊤ := by
 `f₂` and the two opens cover `Y`. -/
 theorem property_hom (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtTarget P]
     (hU : D.U₁ ⊔ D.U₂ = ⊤) (h₁ : P D.f₁) (h₂ : P D.f₂) : P D.hom :=
-  property_glueCharts_hom _ _ _ _ _ _ _ P hU D.preimage_opensRange₁ D.preimage_opensRange₂ h₁ h₂
+  AlgebraicGeometry.property_glueCharts_hom _ _ _ _ _ _ _ P hU D.preimage_opensRange₁ D.preimage_opensRange₂ h₁ h₂
 
 /-- **The glued morphism is proper** when `f₁` and `f₂` are and the two opens cover `Y`. -/
 theorem isProper_hom (hU : D.U₁ ⊔ D.U₂ = ⊤) (h₁ : IsProper D.f₁) (h₂ : IsProper D.f₂) :
@@ -245,18 +245,18 @@ theorem isProper_hom (hU : D.U₁ ⊔ D.U₂ = ⊤) (h₁ : IsProper D.f₁) (h�
 
 /-- **The glued morphism is locally projective** (Tag 01W8, third condition) when `f₁` and `f₂`
 are projective (Tag 01W8, first condition) and the two opens cover `Y`. -/
-theorem isLocallyProjective_hom (hU : D.U₁ ⊔ D.U₂ = ⊤) (h₁ : IsProjective D.f₁)
-    (h₂ : IsProjective D.f₂) : IsLocallyProjective D.hom := by
+theorem isLocallyProjective_hom (hU : D.U₁ ⊔ D.U₂ = ⊤) (h₁ : AlgebraicGeometry.IsProjective D.f₁)
+    (h₂ : AlgebraicGeometry.IsProjective D.f₂) : AlgebraicGeometry.IsLocallyProjective D.hom := by
   refine ⟨ULift.{u} Bool, D.cover, D.iSup_cover hU, fun ⟨b⟩ ↦ ?_⟩
   cases b with
   | true =>
-    change IsProjective (D.hom ∣_ D.U₁)
+    change AlgebraicGeometry.IsProjective (D.hom ∣_ D.U₁)
     rw [morphismRestrict_U₁]
-    exact IsProjective.comp_iso D.iso₁ h₁
+    exact AlgebraicGeometry.IsProjective.comp_iso D.iso₁ h₁
   | false =>
-    change IsProjective (D.hom ∣_ D.U₂)
+    change AlgebraicGeometry.IsProjective (D.hom ∣_ D.U₂)
     rw [morphismRestrict_U₂]
-    exact IsProjective.comp_iso D.iso₂ h₂
+    exact AlgebraicGeometry.IsProjective.comp_iso D.iso₂ h₂
 
 end Datum
 

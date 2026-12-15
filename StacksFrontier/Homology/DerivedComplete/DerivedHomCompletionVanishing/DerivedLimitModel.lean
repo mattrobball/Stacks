@@ -13,11 +13,12 @@ tower with transition maps `f`, compares its homology with `Ext_A(A_f, K)`, and 
 vanishing to vanishing of this derived limit.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CochainComplex CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CochainComplex CochainComplex.HomComplex
 open scoped ZeroObject
 
 attribute [local instance] HasDerivedCategory.standard
@@ -184,7 +185,7 @@ private noncomputable def coconeToHomPairComplexIso
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro x
-  let z : (HomComplexR A (telescopeResolution A f) I).X i :=
+  let z : (Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).X i :=
     (telescopeHom_component_iso A f I i).inv.hom
       ((coconeToHomPairComponentIso A f I i).hom x)
   have hz : (telescopeHom_component_iso A f I i).hom z =
@@ -228,7 +229,7 @@ private noncomputable def coconeToHomComplexIso
     (A : Type u) [CommRing A] (f : A)
     (I : CochainComplex (ModuleCat.{u} A) ℤ) :
     CochainComplex.mappingCocone (constantProductDifferenceComplex A f I) ≅
-      HomComplexR A (telescopeResolution A f) I :=
+      Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I :=
   (coconeToHomPairComplexIso A f I).trans
     (telescopeHom_transport_iso A f I).symm
 
@@ -267,7 +268,7 @@ private theorem exists_isKInjective_iso
 private theorem differenceCocone_isDerivedLimit
     (A : Type u) [CommRing A] (f : A)
     (I : CochainComplex (ModuleCat.{u} A) ℤ) :
-    IsDerivedLimit
+    CategoryTheory.Pretriangulated.IsDerivedLimit
       (Functor.ofOpSequence (X := fun _ : ℕ => DerivedCategory.Q.obj I)
         (fun _ => f • 𝟙 (DerivedCategory.Q.obj I)))
       (DerivedCategory.Q.obj
@@ -305,7 +306,7 @@ private theorem derivedLimit_of_objectIso
     (F : ℕᵒᵖ ⥤ DerivedCategory (ModuleCat.{u} A))
     [HasProduct fun n : ℕ => F.obj ⟨n⟩]
     (K L : DerivedCategory (ModuleCat.{u} A))
-    (e : K ≅ L) (hL : IsDerivedLimit F L) : IsDerivedLimit F K := by
+    (e : K ≅ L) (hL : CategoryTheory.Pretriangulated.IsDerivedLimit F L) : CategoryTheory.Pretriangulated.IsDerivedLimit F K := by
   obtain ⟨projection, connecting, distinguished⟩ := hL
   let difference := Pi.lift fun n : ℕ =>
     Pi.π (fun n : ℕ => F.obj ⟨n⟩) n -
@@ -329,7 +330,7 @@ private theorem derivedHom_model_isDerivedLimit
     (K : DerivedCategory (ModuleCat.{u} A))
     (I : CochainComplex (ModuleCat.{u} A) ℤ) [I.IsKInjective]
     (eI : K ≅ DerivedCategory.Q.obj I) :
-    IsDerivedLimit
+    CategoryTheory.Pretriangulated.IsDerivedLimit
       (Functor.ofOpSequence (X := fun _ : ℕ => DerivedCategory.Q.obj I)
         (fun _ => f • 𝟙 (DerivedCategory.Q.obj I)))
       (DerivedHomAway.derivedHomFromAway A f K) :=
@@ -342,9 +343,9 @@ private theorem derivedLimit_constantTower_of_iso
     (A : Type u) [CommRing A] (f : A)
     (K L X : DerivedCategory (ModuleCat.{u} A))
     (e : K ≅ L)
-    (hL : IsDerivedLimit
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit
       (Functor.ofOpSequence (X := fun _ : ℕ => L) (fun _ => f • 𝟙 L)) X) :
-    IsDerivedLimit
+    CategoryTheory.Pretriangulated.IsDerivedLimit
       (Functor.ofOpSequence (X := fun _ : ℕ => K) (fun _ => f • 𝟙 K)) X := by
   let F := Functor.ofOpSequence (X := fun _ : ℕ => K) (fun _ => f • 𝟙 K)
   let G := Functor.ofOpSequence (X := fun _ : ℕ => L) (fun _ => f • 𝟙 L)
@@ -406,7 +407,7 @@ private theorem derivedLimit_constantTower_of_iso
 theorem derivedHomFromAway_isDerivedLimit
     (A : Type u) [CommRing A] (f : A)
     (K : DerivedCategory (ModuleCat.{u} A)) :
-    IsDerivedLimit
+    CategoryTheory.Pretriangulated.IsDerivedLimit
       (Functor.ofOpSequence (X := fun _ : ℕ => K) (fun _ => f • 𝟙 K))
       (DerivedHomAway.derivedHomFromAway A f K) := by
   obtain ⟨I, _, ⟨eI⟩⟩ := exists_isKInjective_iso A K
@@ -421,30 +422,30 @@ private noncomputable def derivedHom_homology_model_iso
     (eI : K ≅ DerivedCategory.Q.obj I) (n : ℤ) :
     (DerivedCategory.homologyFunctor (ModuleCat.{u} A) n).obj
       (DerivedHomAway.derivedHomFromAway A f K) ≅
-      (HomComplexR A (telescopeResolution A f) I).homology n :=
+      (Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).homology n :=
   (DerivedCategory.homologyFunctor (ModuleCat.{u} A) n).mapIso
       (homTelescopeIso A f K I eI) ≪≫
     (DerivedCategory.homologyFunctorFactors (ModuleCat.{u} A) n).app
-      (HomComplexR A (telescopeResolution A f) I)
+      (Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I)
 
 private theorem homComplexR_forget_eq
     (A : Type u) [CommRing A]
     (P I : CochainComplex (ModuleCat.{u} A) ℤ) :
     ((forget₂ (ModuleCat.{u} A) Ab).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-      (HomComplexR A P I) = CochainComplex.HomComplex P I := by
+      (Stacks.CochainComplex.HomComplexR A P I) = CochainComplex.HomComplex P I := by
   rfl
 
 private noncomputable def homComplexR_homology_forget_iso
     (A : Type u) [CommRing A]
     (P I : CochainComplex (ModuleCat.{u} A) ℤ) (n : ℤ) :
     (CochainComplex.HomComplex P I).homology n ≅
-      (forget₂ (ModuleCat.{u} A) Ab).obj ((HomComplexR A P I).homology n) :=
-  ((HomComplexR A P I).sc n).mapHomologyIso (forget₂ (ModuleCat.{u} A) Ab)
+      (forget₂ (ModuleCat.{u} A) Ab).obj ((Stacks.CochainComplex.HomComplexR A P I).homology n) :=
+  ((Stacks.CochainComplex.HomComplexR A P I).sc n).mapHomologyIso (forget₂ (ModuleCat.{u} A) Ab)
 
 private noncomputable def homComplexR_homologyAddEquiv
     (A : Type u) [CommRing A]
     (P I : CochainComplex (ModuleCat.{u} A) ℤ) (n : ℤ) :
-    ((HomComplexR A P I).homology n : Type u) ≃+
+    ((Stacks.CochainComplex.HomComplexR A P I).homology n : Type u) ≃+
       CochainComplex.HomComplex.CohomologyClass P I n :=
   (homComplexR_homology_forget_iso A P I n).symm.addCommGroupIsoToAddEquiv.trans
     (CochainComplex.HomComplex.homologyAddEquiv P I n)
@@ -458,7 +459,7 @@ private noncomputable def cohomologyClass_derivedAddEquiv
     (A : Type u) [CommRing A]
     (P I : CochainComplex (ModuleCat.{u} A) ℤ) [I.IsKInjective] (n : ℤ) :
     CochainComplex.HomComplex.CohomologyClass P I n ≃+
-      DerivedCategory.Ext (DerivedCategory.Q.obj P) (DerivedCategory.Q.obj I) n := by
+      CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj P) (DerivedCategory.Q.obj I) n := by
   let : (I⟦n⟧).IsKInjective := inferInstance
   let homotopy := HomotopyCategory.quotient (ModuleCat.{u} A) (.up ℤ)
   let comparison := DerivedCategory.quotientCompQhIso (ModuleCat.{u} A)
@@ -474,7 +475,7 @@ private noncomputable def telescopeCohomologyExtAddEquiv
     (I : CochainComplex (ModuleCat.{u} A) ℤ) [I.IsKInjective]
     (eI : K ≅ DerivedCategory.Q.obj I) (n : ℤ) :
     CochainComplex.HomComplex.CohomologyClass (telescopeResolution A f) I n ≃+
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
           (ModuleCat.of A (Localization.Away f))) K n := by
   let augmentation := telescopeResolutionAugmentation A f
@@ -489,7 +490,7 @@ theorem derivedHomHomologyExtAddEquiv_nonempty
     Nonempty (∀ n : ℤ,
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) n).obj
         (DerivedHomAway.derivedHomFromAway A f K) : Type u) ≃+
-        DerivedCategory.Ext
+        CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
           (ModuleCat.of A (Localization.Away f))) K n) := by
   obtain ⟨I, _, ⟨eI⟩⟩ := exists_isKInjective_iso A K
@@ -498,7 +499,7 @@ theorem derivedHomHomologyExtAddEquiv_nonempty
   let eGroup :
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) n).obj
         (DerivedHomAway.derivedHomFromAway A f K) : Type u) ≃+
-        ((HomComplexR A (telescopeResolution A f) I).homology n : Type u) :=
+        ((Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).homology n : Type u) :=
     { toFun := eHom.hom
       invFun := eHom.inv
       left_inv := fun a => ConcreteCategory.congr_hom eHom.hom_inv_id a
@@ -526,7 +527,7 @@ theorem extVanishing_iff_isZero_derivedHom
     (A : Type u) [CommRing A] (f : A)
     (K : DerivedCategory (ModuleCat.{u} A)) :
     (∀ n : ℤ, Subsingleton
-      (DerivedCategory.Ext
+      (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
           (ModuleCat.of A (Localization.Away f))) K n)) ↔
       IsZero (DerivedHomAway.derivedHomFromAway A f K) := by
@@ -549,8 +550,8 @@ private theorem isZero_iff_isIso_difference_local
     {D : Type u} [Category.{w} D] [HasZeroObject D] [HasShift D ℤ]
     [Preadditive D] [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive]
     [Pretriangulated D]
-    (F : Functor ℕᵒᵖ D) [HasProduct fun n : ℕ => F.obj ⟨n⟩] (L : D)
-    (hL : IsDerivedLimit F L) :
+    (F : CategoryTheory.Functor ℕᵒᵖ D) [HasProduct fun n : ℕ => F.obj ⟨n⟩] (L : D)
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit F L) :
     IsZero L ↔ IsIso (Pi.lift fun n : ℕ =>
       Pi.π (fun n : ℕ => F.obj ⟨n⟩) n -
         Pi.π (fun n : ℕ => F.obj ⟨n⟩) (n + 1) ≫
@@ -588,8 +589,8 @@ private theorem exists_derivedLimit_zero_iff_difference_iso_local
     {D : Type u} [Category.{w} D] [HasZeroObject D] [HasShift D ℤ]
     [Preadditive D] [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive]
     [Pretriangulated D]
-    (F : Functor ℕᵒᵖ D) [HasProduct fun n : ℕ => F.obj ⟨n⟩] :
-    (∃ L : D, IsDerivedLimit F L ∧ IsZero L) ↔
+    (F : CategoryTheory.Functor ℕᵒᵖ D) [HasProduct fun n : ℕ => F.obj ⟨n⟩] :
+    (∃ L : D, CategoryTheory.Pretriangulated.IsDerivedLimit F L ∧ IsZero L) ↔
       IsIso (Pi.lift fun n : ℕ =>
         Pi.π (fun n : ℕ => F.obj ⟨n⟩) n -
           Pi.π (fun n : ℕ => F.obj ⟨n⟩) (n + 1) ≫
@@ -598,14 +599,14 @@ private theorem exists_derivedLimit_zero_iff_difference_iso_local
   · rintro ⟨L, hL, hZero⟩
     exact (isZero_iff_isIso_difference_local F L hL).1 hZero
   · intro hIso
-    obtain ⟨L, hL⟩ := exists_isDerivedLimit F
+    obtain ⟨L, hL⟩ := CategoryTheory.Pretriangulated.exists_isDerivedLimit F
     exact ⟨L, hL, (isZero_iff_isIso_difference_local F L hL).2 hIso⟩
 
 theorem derivedLimitZero_iff_constant_difference_iso
     (A : Type u) [CommRing A] (f : A)
     (K : DerivedCategory (ModuleCat.{u} A)) :
     (∃ L : DerivedCategory (ModuleCat.{u} A),
-      IsDerivedLimit
+      CategoryTheory.Pretriangulated.IsDerivedLimit
         (Functor.ofOpSequence (X := fun _ : ℕ => K) (fun _ => f • 𝟙 K)) L ∧
       IsZero L) ↔
       IsIso (Pi.lift fun n : ℕ =>
@@ -618,11 +619,11 @@ theorem extVanishing_iff_derivedLimitZero
     (A : Type u) [CommRing A] (f : A)
     (K : DerivedCategory (ModuleCat.{u} A)) :
     (∀ n : ℤ, Subsingleton
-      (DerivedCategory.Ext
+      (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
           (ModuleCat.of A (Localization.Away f))) K n)) ↔
       ∃ L : DerivedCategory (ModuleCat.{u} A),
-        IsDerivedLimit
+        CategoryTheory.Pretriangulated.IsDerivedLimit
           (Functor.ofOpSequence (X := fun _ : ℕ => K) (fun _ => f • 𝟙 K)) L ∧
         IsZero L :=
   (extVanishing_iff_isZero_derivedHom A f K).trans
@@ -632,3 +633,4 @@ theorem extVanishing_iff_derivedLimitZero
 end DerivedHomAway
 
 end
+end Stacks

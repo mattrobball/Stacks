@@ -62,21 +62,23 @@ automatic, by the representability of the diagonal of an algebraic space.
 * [Stacks Project, Tag 03M1](https://stacks.math.columbia.edu/tag/03M1)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Topos.AbelianPushforward
 open Stacks.Sheaves.UniverseLift
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y : AlgebraicSpaces B S hS}
 
 /-- The direct image of abelian sheaves along the morphism of small étale topoi of Stacks 03G2,
@@ -97,7 +99,7 @@ morphism with representable underlying morphism preserves a filtered colimit, th
 higher direct image being the direct image itself. -/
 @[sga "4 VI 8.5.11" "special case"]
 private theorem preservesColimit_smallEtaleAbelianPushforward_uliftCoefficients
-    (hZ : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom)
     (hqc : IsQuasiCompact B S hS f.hom) (hqs : IsQuasiSeparated B S hS f.hom)
     {I : Type u} [SmallCategory I] [IsFiltered I]
@@ -121,7 +123,7 @@ The universe lift of abelian sheaves commutes with restriction along the base ch
 scheme charts, preserves the colimit and reflects it, being fully faithful, so this follows from
 the same statement one universe up. -/
 theorem preservesColimit_smallEtaleAbelianPushforward_of_qcqs
-    (hZ : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom)
     (hqc : IsQuasiCompact B S hS f.hom) (hqs : IsQuasiSeparated B S hS f.hom)
     {I : Type u} [SmallCategory I] [IsFiltered I]
@@ -170,7 +172,7 @@ The abelian sheaf underlying `f_*𝓕` is the direct image of the one underlying
 sheaves both preserves and reflects colimits. -/
 @[sga "4 VI 8.5.11" "special case"]
 theorem preservesFilteredColimitsOfSize_modulePushforward_of_qcqs
-    (hZ : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom)
     (hqc : IsQuasiCompact B S hS f.hom) (hqs : IsQuasiSeparated B S hS f.hom) :
     PreservesFilteredColimitsOfSize.{u, u} (modulePushforward B S hS f) := by
@@ -208,11 +210,11 @@ Quasi-coherence is closed under colimits of any shape by the colimit clause of S
 the inclusion of `QCoh(𝒪)` into the `𝒪`-modules creates — in particular preserves and reflects —
 them, and the statement is the one for all modules. -/
 theorem preservesFilteredColimitsOfSize_chartQuasicoherentPushforward
-    (hZ : B.Contains (⊤_ Scheme.{u})) (j : Y ⟶ X)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (j : Y ⟶ X)
     (hj : yoneda.relativelyRepresentable j.hom)
     (hqc : IsQuasiCompact B S hS j.hom) (hqs : IsQuasiSeparated B S hS j.hom)
     (hqcoh : ∀ M : QuasicoherentSheaves.{u, u} B S hS Y.obj Y.property,
-      ((modulePushforward B S hS j).obj M.obj).IsQuasicoherentOnSite) :
+      (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS j).obj M.obj))) :
     PreservesFilteredColimitsOfSize.{u, u}
       (chartQuasicoherentPushforward B S hS j hqcoh) := by
   refine ⟨fun I _ _ => ?_⟩
@@ -248,11 +250,11 @@ scheme, the direct image of quasi-coherent modules preserves filtered colimits.
 Representability of `j` is automatic: the diagonal of the algebraic space `X` is representable,
 and `j` has representable source. -/
 theorem preservesFilteredColimitsOfSize_chartQuasicoherentPushforward_schemeSpace
-    (hZ : B.Contains (⊤_ Scheme.{u})) (U : BigFppfOver B S hS) (j : schemeSpace U ⟶ X)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (U : BigFppfOver B S hS) (j : schemeSpace U ⟶ X)
     (hqc : IsQuasiCompact B S hS j.hom) (hqs : IsQuasiSeparated B S hS j.hom)
     (hqcoh : ∀ M : QuasicoherentSheaves.{u, u} B S hS
         (schemeSpace U).obj (schemeSpace U).property,
-      ((modulePushforward B S hS j).obj M.obj).IsQuasicoherentOnSite) :
+      (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS j).obj M.obj))) :
     PreservesFilteredColimitsOfSize.{u, u}
       (chartQuasicoherentPushforward B S hS j hqcoh) :=
   preservesFilteredColimitsOfSize_chartQuasicoherentPushforward B S hS hZ j
@@ -261,3 +263,4 @@ theorem preservesFilteredColimitsOfSize_chartQuasicoherentPushforward_schemeSpac
 end AlgebraicGeometry.Space
 
 end
+end Stacks

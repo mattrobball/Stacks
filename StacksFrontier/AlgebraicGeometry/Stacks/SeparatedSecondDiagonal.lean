@@ -91,15 +91,17 @@ is needed. This is the spelling of the three sibling parts of Stacks 04Z0 in
 * [Stacks Project, Tag 04YZ](https://stacks.math.columbia.edu/tag/04YZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
 /-- **Stacks 04Z0, part (1).** A 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks over `S` — with no
@@ -133,3 +135,4 @@ theorem isSeparated_iff_universallyClosed_diagonals (f : 𝒳 ⟶ 𝒴) :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

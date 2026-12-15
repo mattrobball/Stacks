@@ -31,19 +31,21 @@ placed in degree `0` (`StacksFrontier/Cotangent/Spaces/ModelCotangentSmooth.lean
 * [Stacks Project, Tag 0D1R](https://stacks.math.columbia.edu/tag/0D1R)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t u
 
 namespace AlgebraicGeometry.Space.ProperFlatLift
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The structure morphism of a family of algebraic spaces over a scheme, read through an
 equality of the base, is smooth when the family is. -/
@@ -61,29 +63,30 @@ theorem isSmooth_commaHomAsSpaceMap_comp_eqToHom
 end AlgebraicGeometry.Space.ProperFlatLift
 
 namespace AlgebraicGeometry.ProperFlatSpaceOfScheme
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-  {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f]
+variable (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+  {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f]
 
 /-- **The structure morphism `X ⟶ Spec k` of the point given by a smooth proper scheme is
 smooth**, at the chart `Spec k ⟶ Spec k` the point lies over. -/
 theorem isSmooth_chartStructureMap_point :
-    Space.IsSmooth B (Spec (.of k)) hk (Space.ProperFlatLift.chartStructureMap (point B k hk f)
+    Space.IsSmooth B (AlgebraicGeometry.Spec (.of k)) hk (Space.ProperFlatLift.chartStructureMap (point B k hk f)
       (ProperFlatSpaceDeformation.obj_eq_specialFibre (point B k hk f)
         (projection_point B k hk f))).hom :=
   Space.ProperFlatLift.isSmooth_commaHomAsSpaceMap_comp_eqToHom _
     ((Space.isSmooth_yoneda_map_iff B _ hk (toBaseObj B k hk f)).2 (by
-      change Smooth f
+      change AlgebraicGeometry.Smooth f
       infer_instance))
 
 /-- The base `Spec k` of the chart of the point is affine. -/
 theorem isAffine_toScheme_obj_specialFibre :
-    IsAffine ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj
-      (Deformation.Artin.algebraOver k B (Spec (.of k)) hk
-        (Spec.map (CommRingCat.ofHom (algebraMap k k)) ≫ 𝟙 (Spec (.of k)))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj
+      (Deformation.Artin.algebraOver k B (AlgebraicGeometry.Spec (.of k)) hk
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k)) ≫ 𝟙 (AlgebraicGeometry.Spec (.of k)))
         (ProperFlatSpaceDeformation.contains_specialFibre (point B k hk f)
           (projection_point B k hk f)))) :=
-  inferInstanceAs (IsAffine (Spec (.of k)))
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of k)))
 
 /-- **The cotangent complex `L_{X/k}` of the point given by a smooth proper scheme has cohomology
 only in degree `0`**: `H^i(L_{X/k}) = 0` for `i ≠ 0`, on the model of the small étale site of
@@ -114,3 +117,4 @@ def cotangentComplexDerivedIsoChartStructureMapPoint :
 end AlgebraicGeometry.ProperFlatSpaceOfScheme
 
 end
+end Stacks

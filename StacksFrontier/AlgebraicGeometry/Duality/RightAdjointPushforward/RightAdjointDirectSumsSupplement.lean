@@ -25,7 +25,7 @@ with direct sums, provided `X` has a compact weak generator with compact pushfor
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -53,9 +53,9 @@ derived tensor product with direct sums,
 theorem preservesCoproducts_quasiCoherentDerivedTensorRight_comp_rightAdjoint_unconditional
     {a : quasiCoherentDerivedCategory Y ⥤ quasiCoherentDerivedCategory X}
     (adj : quasiCoherentDerivedPushforward f hpush ⊣ a) (L : quasiCoherentDerivedCategory Y)
-    (E : quasiCoherentDerivedCategory X) (hEc : IsCompactObject.{u} E)
-    (hE : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator)
-    (hpushE : IsCompactObject.{u} ((quasiCoherentDerivedPushforward f hpush).obj E)) :
+    (E : quasiCoherentDerivedCategory X) (hEc : CategoryTheory.IsCompactObject.{u} E)
+    (hE : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E)))
+    (hpushE : CategoryTheory.IsCompactObject.{u} ((quasiCoherentDerivedPushforward f hpush).obj E)) :
     ∀ J : Type u, PreservesColimitsOfShape (Discrete J)
       (quasiCoherentDerivedTensorRight Y L ⋙ a) := by
   have ha := preservesCoproducts_rightAdjoint_of_isCompactObject_pushforward f hpush adj E hEc hE

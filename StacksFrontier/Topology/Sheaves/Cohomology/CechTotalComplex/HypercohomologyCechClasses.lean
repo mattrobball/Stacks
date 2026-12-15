@@ -99,7 +99,7 @@ theorem boundary_eq (S : ShortComplex (CochainComplex.Plus (SheafOfModules.{u} (
       DerivedCategory.HomologySequence.δ (derivedTriangle O S hS) n₀ n₁ h := by
   dsimp only [boundary, DerivedCategory.HomologySequence.δ, boundaryD]
   congr 1
-  exact Functor.mapδ_comp
+  exact CategoryTheory.Functor.mapδ_comp
     (SheafOfModules.evaluation.{u} (ringSheaf O) (op ⊤)).rightDerivedFunctorPlus
     DerivedCategory.Plus.ι (plusδ S hS)
 

@@ -46,12 +46,14 @@ equivalent to the existence of an open set containing the point and contained in
 * [Stacks Project, Tag 05LW](https://stacks.math.columbia.edu/tag/05LW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Topology
+open CategoryTheory _root_.Topology
 open scoped Set.Notation
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -60,7 +62,7 @@ subset under a morphism of schemes is locally constructible. -/
 @[stacks 054I "locally constructible case",
   ega "IV 1.8.2" "locally constructible",
   ega "IV 9.2.2" "Forward implication only"]
-public lemma isLocallyConstructible_preimage {X Y : Scheme.{u}} (f : X ⟶ Y)
+public lemma isLocallyConstructible_preimage {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     {s : Set Y} (hs : IsLocallyConstructible s) :
     IsLocallyConstructible (f ⁻¹' s) := by
   intro x
@@ -83,11 +85,11 @@ public lemma isLocallyConstructible_preimage {X Y : Scheme.{u}} (f : X ⟶ Y)
 generalization of `x` contains an open neighbourhood of `x`. -/
 @[stacks 05LW, ega "0 9.2.5" "sufficiency", sga "3 XV 3.3" "partial"]
 public theorem mem_nhds_of_isLocallyConstructible_of_specializes_subset
-    {X : Scheme.{u}} {E : Set X} {x : X} (hE : IsLocallyConstructible E)
+    {X : AlgebraicGeometry.Scheme.{u}} {E : Set X} {x : X} (hE : IsLocallyConstructible E)
     (h : {x' : X | x' ⤳ x} ⊆ E) :
     E ∈ 𝓝 x := by
   obtain ⟨U, hxU⟩ := TopologicalSpace.Opens.mem_iSup.mp
-    ((iSup_affineOpens_eq_top X).ge (Set.mem_univ x))
+    ((AlgebraicGeometry.iSup_affineOpens_eq_top X).ge (Set.mem_univ x))
   let : SpectralSpace (U.val : Set X) := spectralSpace_affineOpen U
   let F : Set (U.val : Set X) := (U.val : Set X) ↓∩ Eᶜ
   have hF : IsConstructible F := by
@@ -117,3 +119,4 @@ public theorem mem_nhds_of_isLocallyConstructible_of_specializes_subset
 end AlgebraicGeometry
 
 end
+end Stacks

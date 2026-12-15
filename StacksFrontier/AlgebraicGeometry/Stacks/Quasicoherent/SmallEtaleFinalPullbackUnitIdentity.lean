@@ -91,13 +91,15 @@ the local bijectivity of that comparison, are **not** here either, and no `@[sta
 * [Stacks Project, Tag 0DEW](https://stacks.math.columbia.edu/tag/0DEW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme)
 
@@ -124,11 +126,11 @@ public theorem smallEtaleSectionsApp_id {Z : B.Scheme}
 
 /-- The restriction maps of the small étale structure sheaf are pullback of global functions
 along the underlying morphism of schemes. -/
-public theorem structureSheaf_obj_map_inclusion {S : Scheme.{u}} {hS : B.Contains S}
+public theorem structureSheaf_obj_map_inclusion {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {W W' : SmallEtale B S hS} (k : W' ⟶ W) :
     (structureSheaf B S hS).obj.map k.op =
       (forget₂ CommRingCat.{u} RingCat.{u}).map
-        (Scheme.Γ.map (op (B.inclusion.map
+        (AlgebraicGeometry.Scheme.Γ.map (op (B.inclusion.map
           ((SmallEtale.inclusion B S hS).map k).left))) := rfl
 
 /-- The identification of base change along `𝟙 X` with the identity functor is inverse, on
@@ -161,15 +163,15 @@ public theorem smallEtaleStructureMapRing_id_comp :
   ext W : 3
   obtain ⟨W⟩ := W
   change (forget₂ CommRingCat.{u} RingCat.{u}).map
-        (Scheme.Γ.map (op (B.inclusion.map (Limits.pullback.fst W.obj.hom (𝟙 X))))) ≫
+        (AlgebraicGeometry.Scheme.Γ.map (op (B.inclusion.map (Limits.pullback.fst W.obj.hom (𝟙 X))))) ≫
       (forget₂ CommRingCat.{u} RingCat.{u}).map
-        (Scheme.Γ.map (op (B.inclusion.map
+        (AlgebraicGeometry.Scheme.Γ.map (op (B.inclusion.map
           ((SmallEtale.inclusion B X.obj X.property).map
             ((smallEtaleBaseChange_idIso B X).inv.app W)).left))) =
     𝟙 ((forget₂ CommRingCat.{u} RingCat.{u}).obj
-        (Scheme.Γ.obj (op (B.inclusion.obj W.obj.left))))
+        (AlgebraicGeometry.Scheme.Γ.obj (op (B.inclusion.obj W.obj.left))))
   have h1 := congrArg (fun k => (forget₂ CommRingCat.{u} RingCat.{u}).map
-      (Scheme.Γ.map (op (B.inclusion.map k))))
+      (AlgebraicGeometry.Scheme.Γ.map (op (B.inclusion.map k))))
     (smallEtaleBaseChange_idIso_inv_left_comp_pullback_fst B X W)
   simp only [CategoryTheory.Functor.map_id] at h1
   exact h1
@@ -364,3 +366,4 @@ public theorem finalPullbackUnit_factoredComp_id {Y : B.Scheme} (b : X ⟶ Y)
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -143,38 +143,38 @@ to the section whose value at each point is the local value of the twist acting 
 value of the module section. -/
 lemma moduleTwistMap_tmul (a : ℤ) (W : Opens (ProjectiveSpectrum.top 𝒮))
     (ς : ProjectiveSpectrum.Proj.moduleSections 𝒮 𝒨 W)
-    (ϑ : ProjectiveSpectrum.Proj.moduleSections 𝒮 (twistGrading (S := S) 𝒮 a) W) (x : W) :
+    (ϑ : ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a) W) (x : W) :
     ((((moduleTwistMap 𝒮 𝒨 a).val.app (op W)).hom
       (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection (AlgebraicGeometry.Proj
         𝒮).toRingedSpace
-        (associatedModuleSheaf 𝒮 𝒨) (twistingSheaf 𝒮 a) (op W) (ς ⊗ₜ[_] ϑ))).val x)
+        (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a) (op W) (ς ⊗ₜ[_] ϑ))).val x)
       = ϑ.val x • ς.val x := by
-  let _ := tensorGrading_decomposition (S := S) 𝒮 𝒨 (twistGrading (S := S) 𝒮 a)
-  let _ := tensorGrading_gradedSMul (S := S) 𝒮 𝒨 (twistGrading (S := S) 𝒮 a)
+  let _ := tensorGrading_decomposition (S := S) 𝒮 𝒨 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a)
+  let _ := tensorGrading_gradedSMul (S := S) 𝒮 𝒨 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a)
   have hcomp : ((moduleTwistMap 𝒮 𝒨 a).val.app (op W)).hom
       (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection (AlgebraicGeometry.Proj
         𝒮).toRingedSpace
-        (associatedModuleSheaf 𝒮 𝒨) (twistingSheaf 𝒮 a) (op W) (ς ⊗ₜ[_] ϑ))
+        (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a) (op W) (ς ⊗ₜ[_] ϑ))
       = ((associatedModuleSheafMap 𝒮
-          (Stacks.GradedModule.tensorGrading 𝒨 (twistGrading (S := S) 𝒮 a))
+          (Stacks.GradedModule.tensorGrading 𝒨 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a))
           (shiftedGrading 𝒨 a) (TensorProduct.rid S M).toLinearMap
           (Stacks.GradedModule.rid_mem_shiftedGrading 𝒮 𝒨 a)).val.app (op W)).hom
         (((associatedModuleSheafTensorMap 𝒮 𝒨
-            (twistGrading (S := S) 𝒮 a)).val.app (op W)).hom
+            (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a)).val.app (op W)).hom
           (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection (AlgebraicGeometry.Proj
             𝒮).toRingedSpace
-            (associatedModuleSheaf 𝒮 𝒨) (twistingSheaf 𝒮 a) (op W) (ς ⊗ₜ[_] ϑ))) := rfl
+            (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a) (op W) (ς ⊗ₜ[_] ϑ))) := rfl
   have hstep : ((moduleTwistMap 𝒮 𝒨 a).val.app (op W)).hom
       (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection (AlgebraicGeometry.Proj
         𝒮).toRingedSpace
-        (associatedModuleSheaf 𝒮 𝒨) (twistingSheaf 𝒮 a) (op W) (ς ⊗ₜ[_] ϑ))
+        (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a) (op W) (ς ⊗ₜ[_] ϑ))
       = ((associatedModuleSheafMap 𝒮
-          (Stacks.GradedModule.tensorGrading 𝒨 (twistGrading (S := S) 𝒮 a))
+          (Stacks.GradedModule.tensorGrading 𝒨 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a))
           (shiftedGrading 𝒨 a) (TensorProduct.rid S M).toLinearMap
           (Stacks.GradedModule.rid_mem_shiftedGrading 𝒮 𝒨 a)).val.app (op W)).hom
-        (tensorModuleSectionsAddHom 𝒮 𝒨 (twistGrading (S := S) 𝒮 a) W (ς ⊗ₜ[_] ϑ)) :=
+        (tensorModuleSectionsAddHom 𝒮 𝒨 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a) W (ς ⊗ₜ[_] ϑ)) :=
     hcomp.trans (congrArg _ (associatedModuleSheafTensorMap_app_toTensorSheafSection 𝒮 𝒨
-      (twistGrading (S := S) 𝒮 a) (op W) _))
+      (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 a) (op W) _))
   rw [hstep, tensorModuleSectionsAddHom_tmul]
   exact map_rid_tensorLocalization _ _ _
 
@@ -279,7 +279,7 @@ lemma bijective_moduleTwistMap_toTensorSheafSection
     Function.Bijective (fun z => ((moduleTwistMap 𝒮 𝒨 c).val.app (op W)).hom
       (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection (AlgebraicGeometry.Proj
         𝒮).toRingedSpace
-        (associatedModuleSheaf 𝒮 𝒨) (twistingSheaf 𝒮 c) (op W) z)) := by
+        (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 c) (op W) z)) := by
   have hgen : (ratioEquiv 𝒮 hp hq hc hW) 1 = ratioSection 𝒮 hp hq hc hW :=
     TwistTensor.ratioEquiv_one 𝒮 hp hq hc hW
   refine bijective_of_tmul_right_generator
@@ -297,7 +297,7 @@ noncomputable abbrev modulePreTensor (a : ℤ) :
     PresheafOfModules (Stacks.SheafOfModules.TensorStalkRingedSpace.O (AlgebraicGeometry.Proj
       𝒮).toRingedSpace) :=
   (PresheafOfModules.tensorObj (O := ((AlgebraicGeometry.Proj
-    𝒮).toRingedSpace).presheaf) ((associatedModuleSheaf 𝒮 𝒨).val) ((twistingSheaf 𝒮 a).val))
+    𝒮).toRingedSpace).presheaf) ((ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨).val) ((ProjectiveSpectrum.Proj.twistingSheaf 𝒮 a).val))
 
 /-- On a ringed space, the stalk maps of the unit of
 `Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction` are isomorphisms: that unit is

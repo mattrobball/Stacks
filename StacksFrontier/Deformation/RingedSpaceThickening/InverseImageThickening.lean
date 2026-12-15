@@ -40,7 +40,8 @@ point agree near its image (`exists_eq_of_germ_unitSec_eq`); so the values `c(a)
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules (ringedSpaceStructureMap)
 open Stacks.Sites.Conormal (kernelIdeal)
@@ -777,3 +778,4 @@ end IdealMap
 end InverseImage
 
 end AlgebraicGeometry.RingedSpaceThickening
+end Stacks

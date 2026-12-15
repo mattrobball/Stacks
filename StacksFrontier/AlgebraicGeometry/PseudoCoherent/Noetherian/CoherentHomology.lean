@@ -48,11 +48,13 @@ degrees, so the right-hand side of the second statement is, written out,
 * [Stacks Project, Tag 09V8](https://stacks.math.columbia.edu/tag/09V8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -65,12 +67,12 @@ Coherence is local, and over an open set carrying a strictly perfect approximati
 a complex `𝒦` representing the object the map on degree-`i` cohomology is an epimorphism for
 `i ≥ m`; its source is coherent because `𝒫` is strictly perfect, and its target is
 quasi-coherent, so [Stacks, Tag 01Y1] applies. -/
-public theorem isCoherent_homology_of_isPseudoCoherentFrom (X : Scheme.{u})
-    [IsLocallyNoetherian X] (E : DerivedCategory X.Modules) (m : ℤ)
+public theorem isCoherent_homology_of_isPseudoCoherentFrom (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian X] (E : DerivedCategory X.Modules) (m : ℤ)
     (hqc : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsQuasicoherent)
     (hE : RingedSpace.IsPseudoCoherentFrom (X := X.toRingedSpace) E m)
     (i : ℤ) (hi : m ≤ i) :
-    ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj E)) := by
   classical
   obtain ⟨K, hK, ⟨eK⟩⟩ := hE
   have eh : K.homology i ≅ (DerivedCategory.homologyFunctor X.Modules i).obj E :=
@@ -84,8 +86,8 @@ public theorem isCoherent_homology_of_isPseudoCoherentFrom (X : Scheme.{u})
     intro y
     obtain ⟨U, hyU, P, hP, α, hgt, hepi⟩ := hK y
     refine ⟨U, hyU, ?_⟩
-    have hNU : IsLocallyNoetherian (Scheme.Opens.toScheme (X := X) U) :=
-      isLocallyNoetherian_of_isOpenImmersion (Scheme.Opens.ι (X := X) U)
+    have hNU : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Scheme.Opens.toScheme (X := X) U) :=
+      AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion (AlgebraicGeometry.Scheme.Opens.ι (X := X) U)
     have hlim : PreservesFiniteLimits (RingedSpace.restrictModules X.toRingedSpace U) :=
       RingedSpace.restrictModules_preservesFiniteLimits X.toRingedSpace U
     have hcolim : PreservesFiniteColimits (RingedSpace.restrictModules X.toRingedSpace U) :=
@@ -94,33 +96,33 @@ public theorem isCoherent_homology_of_isPseudoCoherentFrom (X : Scheme.{u})
       (RingedSpace.restrictModules X.toRingedSpace U) K i
     have := hqcK
     have hqcRC : SheafOfModules.IsQuasicoherent
-        (R := (Scheme.Opens.toScheme (X := X) U).ringCatSheaf)
+        (R := (AlgebraicGeometry.Scheme.Opens.toScheme (X := X) U).ringCatSheaf)
         ((RingedSpace.restrictComplex K U).homology i) :=
       (SheafOfModules.isQuasicoherent
-          (Scheme.Opens.toScheme (X := X) U).ringCatSheaf).prop_of_iso e.symm
+          (AlgebraicGeometry.Scheme.Opens.toScheme (X := X) U).ringCatSheaf).prop_of_iso e.symm
         (((SheafOfModules.isQuasicoherent
-          (Scheme.Opens.toScheme (X := X) U).ringCatSheaf).prop_of_iso
+          (AlgebraicGeometry.Scheme.Opens.toScheme (X := X) U).ringCatSheaf).prop_of_iso
           ((Stacks.AlgebraicGeometry.PerfectCohomology.restrictModulesIsoRestrict X U).app
             (K.homology i)).symm
-          (Scheme.Modules.isQuasicoherent_restrictFunctor (Scheme.Opens.ι (X := X) U)
+          (AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor (AlgebraicGeometry.Scheme.Opens.ι (X := X) U)
             (K.homology i))))
     have := hqcRC
     have hPc : Stacks.SheafOfModules.IsCoherent (P.homology i) :=
       Stacks.AlgebraicGeometry.PerfectCohomology.isCoherent_homology_of_isStrictlyPerfect
-        (Scheme.Opens.toScheme (X := X) U) P hP i
+        (AlgebraicGeometry.Scheme.Opens.toScheme (X := X) U) P hP i
     have hepi' : Epi (HomologicalComplex.homologyMap α i) := by
       rcases hi.eq_or_lt with rfl | hlt
       · exact hepi
       · have := hgt i hlt
         infer_instance
     have hGc := @Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_epi
-      (Scheme.Opens.toScheme (X := X) U) hNU (P.homology i)
+      (AlgebraicGeometry.Scheme.Opens.toScheme (X := X) U) hNU (P.homology i)
       ((RingedSpace.restrictComplex K U).homology i) hPc.rootIsCoherent hqcRC
       (HomologicalComplex.homologyMap α i) hepi'
     exact Stacks.AlgebraicGeometry.PerfectCohomology.isCoherentStacks_of_iso e
       hGc.stacksIsCoherent
   choose U hyU hcU using hlocal
-  have hKc : (K.homology i).IsCoherent := by
+  have hKc : (Root.SheafOfModules.IsCoherent (K.homology i)) := by
     refine Modules.isCoherent_of_restrict (K.homology i) U ?_ fun y => ?_
     · refine eq_top_iff.mpr fun y _ => ?_
       exact Opens.mem_iSup.mpr ⟨y, hyU y⟩
@@ -134,13 +136,13 @@ public theorem isCoherent_homology_of_isPseudoCoherentFrom (X : Scheme.{u})
 `D_QCoh(𝒪_X)` and let `m` be an integer. Then `E` is `m`-pseudo-coherent if and only if `Hⁱ(E)`
 is coherent for every `i ≥ m` and vanishes for `i ≫ 0`. -/
 @[stacks 08E8 "equivalence in degree m", sga "6 I 3.5" "b), Noetherian scheme"]
-public theorem isPseudoCoherentFrom_iff_coherent_homology (X : Scheme.{u}) [IsNoetherian X]
+public theorem isPseudoCoherentFrom_iff_coherent_homology (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (E : (DerivedCategoryB.derivedCategoryB
       (SheafOfModules.isQuasicoherent X.ringCatSheaf)).FullSubcategory)
     (m : ℤ) :
     RingedSpace.IsPseudoCoherentFrom (X := X.toRingedSpace) E.obj m ↔
       ((∀ i : ℤ, m ≤ i →
-          ((DerivedCategory.homologyFunctor X.Modules i).obj E.obj).IsCoherent) ∧
+          (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj E.obj))) ∧
         DerivedCategoryB.IsBoundedAbove E.obj) := by
   refine ⟨fun hE => ⟨fun i hi =>
     isCoherent_homology_of_isPseudoCoherentFrom X E.obj m E.property hE i hi,
@@ -155,14 +157,14 @@ public theorem isPseudoCoherentFrom_iff_coherent_homology (X : Scheme.{u}) [IsNo
 `D_QCoh(𝒪_X)` is pseudo-coherent if and only if it is bounded above and all of its cohomology
 sheaves are coherent, that is, if and only if it is an object of `D⁻_Coh(𝒪_X)`. -/
 @[stacks 08E8 "identification with D⁻_Coh", sga "6 I 3.5" "b) last claim, Noeth X"]
-public theorem isPseudoCoherent_iff_boundedAbove_coherent_homology (X : Scheme.{u})
-    [IsNoetherian X]
+public theorem isPseudoCoherent_iff_boundedAbove_coherent_homology (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsNoetherian X]
     (E : (DerivedCategoryB.derivedCategoryB
       (SheafOfModules.isQuasicoherent X.ringCatSheaf)).FullSubcategory) :
     RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E.obj ↔
       (DerivedCategoryB.IsBoundedAbove E.obj ∧
         ∀ i : ℤ,
-          ((DerivedCategory.homologyFunctor X.Modules i).obj E.obj).IsCoherent) := by
+          (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj E.obj))) := by
   refine ⟨fun h => ⟨((isPseudoCoherentFrom_iff_coherent_homology X E 0).1
     (h.isPseudoCoherentFrom 0)).2, fun i => ((isPseudoCoherentFrom_iff_coherent_homology X E i).1
       (h.isPseudoCoherentFrom i)).1 i le_rfl⟩, ?_⟩
@@ -175,3 +177,4 @@ public theorem isPseudoCoherent_iff_boundedAbove_coherent_homology (X : Scheme.{
 end AlgebraicGeometry
 
 end
+end Stacks

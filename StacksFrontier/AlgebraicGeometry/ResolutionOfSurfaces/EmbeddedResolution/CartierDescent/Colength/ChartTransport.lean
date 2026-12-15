@@ -74,7 +74,7 @@ put.
 Unlike `Module.quotient_length_eq_of_ringEquiv`, which carries the base ring along with the
 module, this is a statement about one fixed ring of scalars acting on both quotients through
 `e`. -/
-public theorem quotient_length_eq_of_ringEquiv_commutes {R S₁ S₂ : Type*} [CommRing R]
+public theorem _root_.Stacks.Module.quotient_length_eq_of_ringEquiv_commutes {R S₁ S₂ : Type*} [CommRing R]
     [CommRing S₁] [CommRing S₂] [Algebra R S₁] [Algebra R S₂] (e : S₁ ≃+* S₂)
     (he : ∀ r : R, e (algebraMap R S₁ r) = algebraMap R S₂ r) (I : Ideal S₁) :
     Module.length R (S₁ ⧸ I) = Module.length R (S₂ ⧸ Ideal.map (e : S₁ →+* S₂) I) := by

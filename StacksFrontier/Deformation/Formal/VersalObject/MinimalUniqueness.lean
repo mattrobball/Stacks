@@ -27,10 +27,11 @@ versal object in the hypotheses, so it is not assumed separately.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
-open CategoryTheory
-open IsLocalRing
+open _root_.CategoryTheory
+open _root_.IsLocalRing
 
 universe u v w uF vF
 
@@ -66,3 +67,4 @@ public theorem isomorphic_of_isMinimalVersal (hp : IsPredeformationCategory p)
   exact ⟨asIso f⟩
 
 end Deformation
+end Stacks

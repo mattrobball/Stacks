@@ -80,7 +80,7 @@ stated; the derived category of `X` is left arbitrary.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 namespace Stacks.Cohomology.PerfectComplexes
 
@@ -103,12 +103,12 @@ sheaves. Re-seated at the
 `AlgebraicGeometry.RingedSpace.PseudoCoherence.sheafOfModulesEquivRestrict` spelling, at which
 the library instance does not fire. -/
 instance sheafOfModulesEquivRestrict_functor_additive (V : Opens X.carrier) :
-    (RingedSpace.PseudoCoherence.sheafOfModulesEquivRestrict X V).functor.Additive :=
+    (AlgebraicGeometry.RingedSpace.PseudoCoherence.sheafOfModulesEquivRestrict X V).functor.Additive :=
   ⟨fun {_ _} _ _ => rfl⟩
 
 /-- The slice-to-subspace equivalence preserves homology, being half of an equivalence. -/
 instance sheafOfModulesEquivRestrict_functor_preservesHomology (V : Opens X.carrier) :
-    (RingedSpace.PseudoCoherence.sheafOfModulesEquivRestrict X V).functor.PreservesHomology :=
+    (AlgebraicGeometry.RingedSpace.PseudoCoherence.sheafOfModulesEquivRestrict X V).functor.PreservesHomology :=
   Functor.preservesHomologyOfExact _
 
 /-- **A strictly perfect complex on the slice over `V` is strictly perfect on the open subspace
@@ -118,18 +118,18 @@ is then rewritten from the ringed-site direct-summand predicate to the ringed-sp
 the plain-retract characterisation of each. -/
 theorem isStrictlyPerfect_of_slice (V : Opens X.carrier)
     (P : CochainComplex (SheafOfModules.{u} ((structureSheafOfRings X).over V)) ℤ)
-    (hP : _root_.IsStrictlyPerfect ((structureSheafOfRings X).over V) P) :
+    (hP : IsStrictlyPerfect ((structureSheafOfRings X).over V) P) :
     StrictlyPerfect.IsStrictlyPerfect
       ((Functor.mapHomologicalComplex
-        (RingedSpace.PseudoCoherence.sheafOfModulesEquivRestrict X V).functor
+        (AlgebraicGeometry.RingedSpace.PseudoCoherence.sheafOfModulesEquivRestrict X V).functor
         (ComplexShape.up ℤ)).obj P) := by
   have h := SheafOfModules.isStrictlyPerfect_map
-    (RingedSpace.PseudoCoherence.sheafOfModulesEquivRestrict X V).functor
+    (AlgebraicGeometry.RingedSpace.PseudoCoherence.sheafOfModulesEquivRestrict X V).functor
     (V.sheafOfModulesEquivOverUnit (structureSheafOfRings X)) hP
   refine ⟨h.bounded, fun i => ?_⟩
   rw [StrictlyPerfect.isDirectSummandOfFiniteFree_iff_retract]
   obtain ⟨n, j, r, hjr⟩ :=
-    (_root_.isDirectSummandOfFiniteFree_iff_free _ _).1 (h.termDirectSummand i)
+    (isDirectSummandOfFiniteFree_iff_free _ _).1 (h.termDirectSummand i)
   refine ⟨n, ⟨⟨j ≫ (StrictlyPerfect.finiteFreeIsoFree _ n).inv,
     (StrictlyPerfect.finiteFreeIsoFree _ n).hom ≫ r, ?_⟩⟩⟩
   rw [Category.assoc, ← Category.assoc (StrictlyPerfect.finiteFreeIsoFree _ n).inv,
@@ -142,11 +142,11 @@ theorem exists_subspace_model (V : Opens X.carrier)
     (E : CochainComplex (OXMod.{u, u} X) ℤ)
     (R : CochainComplex (OXMod.{u, u} (X.restrict V.isOpenEmbedding)) ℤ)
     (hR : R = (Functor.mapHomologicalComplex
-      (RingedSpace.PseudoCoherence.sheafOfModulesEquivRestrict X V).functor
+      (AlgebraicGeometry.RingedSpace.PseudoCoherence.sheafOfModulesEquivRestrict X V).functor
       (ComplexShape.up ℤ)).obj ((Functor.mapHomologicalComplex
         (SheafOfModules.overFunctor (structureSheafOfRings X) V) (ComplexShape.up ℤ)).obj E))
     (P : CochainComplex (SheafOfModules.{u} ((structureSheafOfRings X).over V)) ℤ)
-    (hP : _root_.IsStrictlyPerfect ((structureSheafOfRings X).over V) P)
+    (hP : IsStrictlyPerfect ((structureSheafOfRings X).over V) P)
     (q : P ⟶ (Functor.mapHomologicalComplex
       (SheafOfModules.overFunctor (structureSheafOfRings X) V) (ComplexShape.up ℤ)).obj E)
     (hq : QuasiIso q) :

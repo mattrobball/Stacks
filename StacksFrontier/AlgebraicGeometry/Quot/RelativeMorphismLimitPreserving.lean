@@ -74,20 +74,22 @@ the comparison with section fibres goes through `CategoryTheory.uliftFunctor`.
 * [Stacks Project, Tag 049J](https://stacks.math.columbia.edu/tag/049J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w w' z z'
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Base change of a limit cone of objects over an affine object -/
 
 section OverPullback
 
 variable {C : Type z} [Category.{z'} C] [HasPullbacks C]
-  (T : C ⥤ Scheme.{u}) [PreservesLimitsOfShape WalkingCospan T]
+  (T : C ⥤ AlgebraicGeometry.Scheme.{u}) [PreservesLimitsOfShape WalkingCospan T]
 
 /-- Base changing a cofiltered cone of objects over `A` along `u : U ⟶ A` gives a limit cone of
 underlying schemes when the original cone is one. -/
@@ -95,7 +97,7 @@ def isLimitMapConeOverPullback {I : Type w} [Category.{w'} I] [IsCofiltered I]
     {A U : C} (u : U ⟶ A) (D : I ⥤ Over A) (c : Cone D)
     (hc : IsLimit ((Over.forget A ⋙ T).mapCone c)) :
     IsLimit ((Over.forget U ⋙ T).mapCone ((Over.pullback u).mapCone c)) := by
-  letI : IsConnected I := IsCofiltered.isConnected I
+  letI : CategoryTheory.IsConnected I := IsCofiltered.isConnected I
   let α : D ⋙ Over.pullback u ⋙ Over.forget U ⋙ T ⟶ D ⋙ Over.forget A ⋙ T :=
     { app := fun j => T.map (pullback.fst (D.obj j).hom u)
       naturality := by
@@ -118,17 +120,17 @@ def isLimitMapConeOverPullback {I : Type w} [Category.{w'} I] [IsCofiltered I]
 objects over an affine object `U`, and `u : U ⟶ A` is a morphism to an affine object, then the
 presheaf `V ↦ F(V ×_A U)` on the objects over `A` is limit preserving. -/
 theorem limitPreserving_overPullback_comp {A U : C} (u : U ⟶ A)
-    (hA : IsAffine (T.obj A)) (hU : IsAffine (T.obj U)) (F : (Over U)ᵒᵖ ⥤ Type v)
+    (hA : AlgebraicGeometry.IsAffine (T.obj A)) (hU : AlgebraicGeometry.IsAffine (T.obj U)) (F : (Over U)ᵒᵖ ⥤ Type v)
     (hF : LimitPreserving.{u, v, w, w'} (Over.forget U ⋙ T) F) :
     LimitPreserving.{u, v, w, w'} (Over.forget A ⋙ T) ((Over.pullback u).op ⋙ F) := by
   intro I _ _ D c hc hD hC
-  have : IsAffine (T.obj A) := hA
-  have : IsAffine (T.obj U) := hU
-  have hD' : ∀ i, IsAffine ((Over.forget U ⋙ T).obj ((D ⋙ Over.pullback u).obj i)) := fun i => by
-    have : IsAffine (T.obj (D.obj i).left) := hD i
+  have : AlgebraicGeometry.IsAffine (T.obj A) := hA
+  have : AlgebraicGeometry.IsAffine (T.obj U) := hU
+  have hD' : ∀ i, AlgebraicGeometry.IsAffine ((Over.forget U ⋙ T).obj ((D ⋙ Over.pullback u).obj i)) := fun i => by
+    have : AlgebraicGeometry.IsAffine (T.obj (D.obj i).left) := hD i
     exact isAffine_obj_pullback T (D.obj i).hom u
-  have hC' : IsAffine ((Over.forget U ⋙ T).obj ((Over.pullback u).mapCone c).pt) := by
-    have : IsAffine (T.obj c.pt.left) := hC
+  have hC' : AlgebraicGeometry.IsAffine ((Over.forget U ⋙ T).obj ((Over.pullback u).mapCone c).pt) := by
+    have : AlgebraicGeometry.IsAffine (T.obj c.pt.left) := hC
     exact isAffine_obj_pullback T c.pt.hom u
   exact hF I (D ⋙ Over.pullback u) ((Over.pullback u).mapCone c)
     (isLimitMapConeOverPullback T u D c hc) hD' hC'
@@ -139,14 +141,14 @@ end OverPullback
 
 section AffineBase
 
-variable {C : Type z} [Category.{z'} C] (T : C ⥤ Scheme.{u})
+variable {C : Type z} [Category.{z'} C] (T : C ⥤ AlgebraicGeometry.Scheme.{u})
 
 /-- **Limit preservation over an object reduces to limit preservation over affine objects.** A
 presheaf `F` on the objects over `T₀` is limit preserving as soon as, for every affine `A` with a
 morphism `α : A ⟶ T₀`, its restriction along `Over.map α` is: a cofiltered system of affines over
 `T₀` lies, from any of its stages `i₀` on, over the affine object `D(i₀)`. -/
 theorem limitPreserving_of_overMap {T₀ : C} (F : (Over T₀)ᵒᵖ ⥤ Type v)
-    (h : ∀ (A : C) (α : A ⟶ T₀), IsAffine (T.obj A) →
+    (h : ∀ (A : C) (α : A ⟶ T₀), AlgebraicGeometry.IsAffine (T.obj A) →
       LimitPreserving.{u, v, w, w'} (Over.forget A ⋙ T) ((Over.map α).op ⋙ F)) :
     LimitPreserving.{u, v, w, w'} (Over.forget T₀ ⋙ T) F := by
   intro I _ _ D c hc hD hC
@@ -158,8 +160,8 @@ theorem limitPreserving_of_overMap {T₀ : C} (F : (Over T₀)ᵒᵖ ⥤ Type v)
   have hc' : IsLimit ((Over.forget A ⋙ T).mapCone c') :=
     ((Functor.Initial.isLimitWhiskerEquiv (Over.forget i₀) _).symm hc).ofIsoLimit
       (Cone.ext (Iso.refl _) (fun j => (Category.id_comp _).symm))
-  have hD' : ∀ j, IsAffine ((Over.forget A ⋙ T).obj (D'.obj j)) := fun j => hD j.left
-  have hC' : IsAffine ((Over.forget A ⋙ T).obj c'.pt) := hC
+  have hD' : ∀ j, AlgebraicGeometry.IsAffine ((Over.forget A ⋙ T).obj (D'.obj j)) := fun j => hD j.left
+  have hC' : AlgebraicGeometry.IsAffine ((Over.forget A ⋙ T).obj c'.pt) := hC
   obtain ⟨hcol⟩ := h A α (hD i₀) (Over i₀) D' c' hc' hD' hC'
   let isoj (j : Over i₀) : (Over.map α).obj (D'.obj j) ≅ D.obj j.left :=
     Over.isoMk (Iso.refl _) (
@@ -225,7 +227,7 @@ end AffineBase
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /- Instance search for pullbacks of presheaves on `BigFppfOver B S hS` times out under Lean
 v4.35.0 (it explores `GradedObject` instances first); supply the functor-category instance. -/
@@ -436,8 +438,8 @@ changes `V ×_A U`. -/
 theorem limitPreserving_homFromBaseChange_yoneda (hX : IsAlgebraicSpace B S hS X)
     (hQ : IsAlgebraicSpace B S hS Q) (hx : IsLocallyOfFinitePresentation B S hS x)
     {U : BigFppfOver B S hS} (u : U ⟶ A)
-    (hA : IsAffine ((BigFppfOver.toScheme B S hS).obj A))
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U)) (g : yoneda.obj U ⟶ Q) :
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)) (g : yoneda.obj U ⟶ Q) :
     LimitPreserving.{u, u + 1, u, u} (Over.forget A ⋙ BigFppfOver.toScheme B S hS)
       (homFromBaseChange x (yoneda.map u) g) := by
   have : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) :=
@@ -476,7 +478,7 @@ equalizer of two limit-preserving presheaves is limit preserving, and the two pr
 charts are, by `AlgebraicGeometry.Space.limitPreserving_homFromBaseChange_yoneda`. -/
 theorem limitPreserving_homFromBaseChange (hX : IsAlgebraicSpace B S hS X)
     (hQ : IsAlgebraicSpace B S hS Q) (hx : IsLocallyOfFinitePresentation B S hS x)
-    (hA : IsAffine ((BigFppfOver.toScheme B S hS).obj A))
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A))
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     (π : Y ⟶ yoneda.obj A) (hπ : IsFinitePresentation B S hS π) (g : Y ⟶ Q) :
     LimitPreserving.{u, u + 1, u, u} (Over.forget A ⋙ BigFppfOver.toScheme B S hS)
@@ -484,9 +486,9 @@ theorem limitPreserving_homFromBaseChange (hX : IsAlgebraicSpace B S hS X)
   classical
   have : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) :=
     comp_preservesLimitsOfShape _ _
-  let Psurj := MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  let Psurj := MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
-  let Pet := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  let Pet := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   have : Psurj.presheaf.IsStableUnderBaseChange :=
     Psurj.relative_isStableUnderBaseChange (F := yoneda)
@@ -508,9 +510,9 @@ theorem limitPreserving_homFromBaseChange (hX : IsAlgebraicSpace B S hS X)
     have hZalg : IsAlgebraicSpace B S hS (pullback (q ≫ π) (q ≫ π)) :=
       isAlgebraicSpace_pullback B S hS _ _ hUalg hUalg hAalg
     have hZqc : IsQuasiCompactSpace B S hS (pullback (q ≫ π) (q ≫ π)) := by
-      have : IsAffine ((BigFppfOver.toScheme B S hS).obj A) := hA
-      have : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
-      have hUU : IsAffine ((BigFppfOver.toScheme B S hS).obj (pullback u u)) :=
+      have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) := hA
+      have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+      have hUU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (pullback u u)) :=
         isAffine_obj_pullback _ u u
       exact IsQuasiCompactSpace.of_iso B S hS
         (isQuasiCompactSpace_yoneda_of_isAffine B S hS _ hUU)
@@ -550,7 +552,7 @@ theorem limitPreserving_homFromBaseChange (hX : IsAlgebraicSpace B S hS X)
     MorphismProperty.RespectsIso.precomp _ _ _ (MorphismProperty.of_isPullback (hpm V).flip hqe)
   have hFsh (V : Over A) : Presheaf.IsSheaf (BigFppfOver.topology B S hS)
       (pullback (yoneda.map V.hom) π) :=
-    Presheaf.isSheaf_pullback _ _ _ (isAlgebraicSpace_yoneda B S hS _).isSheaf hY.isSheaf
+    CategoryTheory.Presheaf.isSheaf_pullback _ _ _ (isAlgebraicSpace_yoneda B S hS _).isSheaf hY.isSheaf
       hAalg.isSheaf
   refine limitPreserving_of_isEqualizer _ a b₁ b₂ ?_ ?_ ?_
     (limitPreserving_homFromBaseChange_yoneda x hX hQ hx u hA hU (q ≫ g))
@@ -794,7 +796,7 @@ theorem isIso_homFromBaseChangeToSectionFiber {A : BigFppfOver B S hS} (a : yone
 of finite presentation and `x` locally of finite presentation. -/
 theorem limitPreserving_sectionFiber_relativeHomProjection
     (hz : IsFinitePresentation B S hS z) (hx : IsLocallyOfFinitePresentation B S hS x)
-    {A : BigFppfOver B S hS} (hA : IsAffine ((BigFppfOver.toScheme B S hS).obj A))
+    {A : BigFppfOver B S hS} (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A))
     (a : yoneda.obj A ⟶ Q) :
     LimitPreserving.{u, u, u, u} (Over.forget A ⋙ BigFppfOver.toScheme B S hS)
       (sectionFiber B S hS (relativeHomProjection B S hS Z X Q z x hZ hX hQ) A
@@ -845,3 +847,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

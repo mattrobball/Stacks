@@ -41,6 +41,7 @@ changes to affine test schemes.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_preservesEpimorphisms
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -48,7 +49,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -58,6 +59,7 @@ attribute [local instance 6000] IsIso.epi_of_iso IsIso.mono_of_iso
 /-! ### The projection onto a transported quotient -/
 
 namespace CategoryTheory.Subobject
+open scoped _root_.CategoryTheory.Subobject
 
 variable {C : Type*} [Category* C] {D : Type*} [Category* D] [Abelian C] [Abelian D]
 
@@ -88,8 +90,9 @@ theorem cokernel_π_comp_cokernelTransportEquivIso_hom (E : C ≌ D) {X : C} {Y 
 end CategoryTheory.Subobject
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The calculus of restriction of quotients over `X` -/
 
@@ -98,7 +101,7 @@ theorem quotientRestrictOver_eq_id {X W : AlgebraicSpaces B S hS} {a : W ⟶ X}
     (h : 𝟙 W ≫ a = a) (F : Modules.{u, u} B S hS X.obj X.property)
     (K : Subobject ((modulePullback B S hS a).obj F)) :
     quotientRestrictOver (𝟙 W) h F K = K :=
-  Functor.conjSubobject_id _ _
+  CategoryTheory.Functor.conjSubobject_id _ _
     ((modulePushforwardCoherence B S hS).modulePullbackTriangle_id h) K
 
 /-- Restriction of a quotient depends on the morphism along which it is restricted, not on its
@@ -115,8 +118,8 @@ then the transport of `K` along `ι` is the kernel of `ι.hom ≫ m`. -/
 private theorem quotientTransport_eq_kernelSubobject_comp {C : Type*} [Category* C] [Abelian C]
     {A A' Q : C} (ι : A' ≅ A) (K : Subobject A) (e : cokernel K.arrow ≅ Q) (m : A ⟶ Q)
     (hm : cokernel.π K.arrow ≫ e.hom = m) :
-    quotientTransport ι K = kernelSubobject (ι.hom ≫ m) :=
-  (kernelSubobject_eq_of_comp_mono _ _ e.hom (by rw [Category.assoc, hm])).symm
+    CategoryTheory.Limits.quotientTransport ι K = kernelSubobject (ι.hom ≫ m) :=
+  (CategoryTheory.Limits.kernelSubobject_eq_of_comp_mono _ _ e.hom (by rw [Category.assoc, hm])).symm
 
 /-- **Restriction commutes with reading a quotient of an iterated inverse image on a single
 inverse image.**  Let `a : V ⟶ X` and `b : W ⟶ V`, `b' : W' ⟶ V`, and let `g : W' ⟶ W` be a
@@ -127,38 +130,38 @@ theorem quotientTransport_quotientRestrictOver_modulePullback
     {k : W ⟶ X} {k' : W' ⟶ X} (g : W' ⟶ W) (h : g ≫ b = b') (hk : b ≫ a = k)
     (hk' : b' ≫ a = k') (hg : g ≫ k = k') (F : Modules.{u, u} B S hS X.obj X.property)
     (K : Subobject ((modulePullback B S hS b).obj ((modulePullback B S hS a).obj F))) :
-    quotientTransport ((modulePullbackTriangle B S hS hk').app F)
+    CategoryTheory.Limits.quotientTransport ((modulePullbackTriangle B S hS hk').app F)
         (quotientRestrictOver g h ((modulePullback B S hS a).obj F) K) =
       quotientRestrictOver g hg F
-        (quotientTransport ((modulePullbackTriangle B S hS hk).app F) K) := by
+        (CategoryTheory.Limits.quotientTransport ((modulePullbackTriangle B S hS hk).app F) K) := by
   have hcoh := congrArg (fun e ↦ e.hom.app F)
     ((modulePushforwardCoherence B S hS).modulePullbackTriangle_comp h hk hg hk')
   simp only [Iso.trans_hom, NatTrans.comp_app, Functor.isoWhiskerLeft_hom,
     Functor.whiskerLeft_app, Functor.isoWhiskerRight_hom, Functor.whiskerRight_app,
     Functor.associator_hom_app, Category.comp_id] at hcoh
-  have hl : quotientTransport ((modulePullbackTriangle B S hS hk').app F)
+  have hl : CategoryTheory.Limits.quotientTransport ((modulePullbackTriangle B S hS hk').app F)
       (quotientRestrictOver g h ((modulePullback B S hS a).obj F) K) =
       kernelSubobject ((modulePullbackTriangle B S hS hk').hom.app F ≫
         (modulePullbackTriangle B S hS h).hom.app ((modulePullback B S hS a).obj F) ≫
           (modulePullback B S hS g).map (cokernel.π K.arrow)) := by
     exact quotientTransport_eq_kernelSubobject_comp _ _
       (quotientRestrictOverCokernelIso g h ((modulePullback B S hS a).obj F) K) _
-      (Functor.cokernel_π_comp_conjSubobjectCokernelIso_hom _ K)
+      (CategoryTheory.Functor.cokernel_π_comp_conjSubobjectCokernelIso_hom _ K)
   have hr : quotientRestrictOver g hg F
-      (quotientTransport ((modulePullbackTriangle B S hS hk).app F) K) =
+      (CategoryTheory.Limits.quotientTransport ((modulePullbackTriangle B S hS hk).app F) K) =
       kernelSubobject ((modulePullbackTriangle B S hS hg).hom.app F ≫
         (modulePullback B S hS g).map ((modulePullbackTriangle B S hS hk).hom.app F) ≫
           (modulePullback B S hS g).map (cokernel.π K.arrow)) := by
-    refine kernelSubobject_eq_of_comp_mono _ _
+    refine CategoryTheory.Limits.kernelSubobject_eq_of_comp_mono _ _
       ((modulePullback B S hS g).map
-        (quotientTransportCokernelIso ((modulePullbackTriangle B S hS hk).app F) K).inv) ?_
+        (CategoryTheory.Limits.quotientTransportCokernelIso ((modulePullbackTriangle B S hS hk).app F) K).inv) ?_
     change _ = (modulePullbackTriangle B S hS hg).hom.app F ≫ (modulePullback B S hS g).map
-      (cokernel.π (quotientTransport ((modulePullbackTriangle B S hS hk).app F) K).arrow)
-    rw [← comp_quotientTransportCokernelIso_inv]
+      (cokernel.π (CategoryTheory.Limits.quotientTransport ((modulePullbackTriangle B S hS hk).app F) K).arrow)
+    rw [← CategoryTheory.Limits.comp_quotientTransportCokernelIso_inv]
     simp only [Functor.map_comp, Category.assoc]
     rfl
   rw [hl, hr]
-  exact kernelSubobject_eq_of_comp_mono _ _ (𝟙 _) (by rw [Category.comp_id, reassoc_of% hcoh])
+  exact CategoryTheory.Limits.kernelSubobject_eq_of_comp_mono _ _ (𝟙 _) (by rw [Category.comp_id, reassoc_of% hcoh])
 
 /-- **Restriction along an isomorphism, read through the equivalence it induces.**  For an
 isomorphism `φ : Z ≅ A` over `X` (that is, `φ ≫ s = b ≫ a`), transporting a quotient of `s^* F`
@@ -168,16 +171,16 @@ theorem quotientTransport_transportEquiv_modulePullbackSquare
     {X V Z A : AlgebraicSpaces B S hS} {a : V ⟶ X} {b : Z ⟶ V} {s : A ⟶ X} (φ : Z ≅ A)
     (hφ : φ.hom ≫ s = b ≫ a) (F : Modules.{u, u} B S hS X.obj X.property)
     (K : Subobject ((modulePullback B S hS s).obj F)) :
-    quotientTransport ((modulePullbackTriangle B S hS (rfl : b ≫ a = b ≫ a)).app F)
-        (Subobject.transportEquiv
+    CategoryTheory.Limits.quotientTransport ((modulePullbackTriangle B S hS (rfl : b ≫ a = b ≫ a)).app F)
+        (CategoryTheory.Subobject.transportEquiv
           ((modulePushforwardCoherence B S hS).modulePullbackEquivalence φ)
           ((modulePullbackSquare B S hS hφ rfl).app F) K) =
       quotientRestrictOver φ.hom hφ F K := by
-  have hπ := Subobject.cokernel_π_comp_cokernelTransportEquivIso_hom
+  have hπ := CategoryTheory.Subobject.cokernel_π_comp_cokernelTransportEquivIso_hom
     ((modulePushforwardCoherence B S hS).modulePullbackEquivalence φ)
     ((modulePullbackSquare B S hS hφ rfl).app F) K
   refine (quotientTransport_eq_kernelSubobject_comp _ _ _ _ hπ).trans ?_
-  unfold quotientRestrictOver Functor.conjSubobject Functor.conjQuotientProjection
+  unfold quotientRestrictOver CategoryTheory.Functor.conjSubobject CategoryTheory.Functor.conjQuotientProjection
   congr 1
   change (modulePullbackTriangle B S hS (rfl : b ≫ a = b ≫ a)).hom.app F ≫
       ((modulePullbackTriangle B S hS (rfl : b ≫ a = b ≫ a)).inv.app F ≫
@@ -201,14 +204,14 @@ theorem eq_quotientRestrictOver_of_quotientTransport_eq
     (F : Modules.{u, u} B S hS X.obj X.property) (K : Subobject ((modulePullback B S hS s).obj F))
     {K₁ : Subobject ((modulePullback B S hS b).obj ((modulePullback B S hS a).obj F))}
     {K₂ : Subobject ((modulePullback B S hS b').obj ((modulePullback B S hS a).obj F))}
-    (h₁ : quotientTransport ((modulePullbackTriangle B S hS hk).app F) K₁ =
+    (h₁ : CategoryTheory.Limits.quotientTransport ((modulePullbackTriangle B S hS hk).app F) K₁ =
       quotientRestrictOver φ hφ F K)
-    (h₂ : quotientTransport ((modulePullbackTriangle B S hS hk').app F) K₂ =
+    (h₂ : CategoryTheory.Limits.quotientTransport ((modulePullbackTriangle B S hS hk').app F) K₂ =
       quotientRestrictOver φ' hφ' F (quotientRestrictOver ρ hρ F K)) :
     K₂ = quotientRestrictOver r hr ((modulePullback B S hS a).obj F) K₁ := by
   have hc := modulePushforwardCoherence B S hS
   have hg : r ≫ k = k' := by rw [← hk, ← Category.assoc, hr, hk']
-  refine quotientTransport_injective ((modulePullbackTriangle B S hS hk').app F) ?_
+  refine CategoryTheory.Limits.quotientTransport_injective ((modulePullbackTriangle B S hS hk').app F) ?_
   rw [h₂, quotientTransport_quotientRestrictOver_modulePullback r hr hk hk' hg, h₁,
     quotientRestrictOver_comp hc rfl hρ hφ' (by rw [Category.assoc, hρ, hφ']),
     quotientRestrictOver_comp hc rfl hφ hg (by rw [Category.assoc, hφ, hg])]
@@ -277,7 +280,7 @@ def finitePresentationQuotientsFunctorBaseChangeIso :
 as the functor of finitely presented quotients of the base change `F'/X'/T₀` of the situation to
 every affine test scheme `T₀` is. -/
 theorem limitPreserving_finitePresentationQuotientsFunctor_of_stages
-    (h : ∀ T₀ : SchemesOver D.Y, IsAffine ((BigFppfOver.toScheme B S hS).obj T₀.left) →
+    (h : ∀ T₀ : SchemesOver D.Y, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀.left) →
       LimitPreserving.{u, u + 1, u, u} (D.canonicalBaseChangedSituation T₀.hom).testScheme
         (D.canonicalBaseChangedSituation T₀.hom).finitePresentationQuotientsFunctor) :
     LimitPreserving.{u, u + 1, u, u} D.testScheme D.finitePresentationQuotientsFunctor := by
@@ -318,3 +321,4 @@ end QuotientSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

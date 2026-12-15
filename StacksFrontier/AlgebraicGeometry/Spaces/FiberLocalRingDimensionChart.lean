@@ -58,17 +58,19 @@ field-valued point of the source chart is
 * [Stacks Project, Tag 04NM](https://stacks.math.columbia.edu/tag/04NM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Precomposing with an étale morphism does not change the Krull dimension of the local ring of
 the fibre. -/
-private theorem ringKrullDim_stalk_fiber_comp_etale {X' X Y : Scheme.{u}} (g : X' ⟶ X) [Etale g]
+private theorem ringKrullDim_stalk_fiber_comp_etale {X' X Y : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ X) [AlgebraicGeometry.Etale g]
     (f : X ⟶ Y) (x' : X') :
     ringKrullDim (((g ≫ f).fiber ((g ≫ f) x')).presheaf.stalk ((g ≫ f).asFiber x')) =
       ringKrullDim ((f.fiber (f (g x'))).presheaf.stalk (f.asFiber (g x'))) :=
@@ -93,8 +95,8 @@ public theorem ringKrullDim_stalk_fiber_eq_of_agreeNear {X Y : GermOfScheme.{u}}
             ((X.scheme.homOfLE hWt ≫ t.hom).asFiber ⟨X.point, hxW⟩)) =
         ringKrullDim ((t.hom.fiber (t.hom ⟨X.point, t.mem_source⟩)).presheaf.stalk
           (t.hom.asFiber ⟨X.point, t.mem_source⟩)) := by
-    have hetale : Etale (X.scheme.homOfLE hWt) :=
-      HasRingHomProperty.of_isOpenImmersion RingHom.Etale.containsIdentities
+    have hetale : AlgebraicGeometry.Etale (X.scheme.homOfLE hWt) :=
+      AlgebraicGeometry.HasRingHomProperty.of_isOpenImmersion RingHom.Etale.containsIdentities
     have hpt : X.scheme.homOfLE hWt ⟨X.point, hxW⟩ = ⟨X.point, t.mem_source⟩ :=
       Subtype.ext (by simp)
     rw [ringKrullDim_stalk_fiber_comp_etale (X.scheme.homOfLE hWt) t.hom ⟨X.point, hxW⟩, hpt]
@@ -119,7 +121,7 @@ public theorem hasFiberLocalRingDimension_iff_of_rep {X Y : GermOfScheme.{u}} (d
 /-- The property of Tag 04NJ for the germ morphism induced by a morphism of schemes at a point
 is the equation on the Krull dimension of the local ring of the fibre of that morphism of
 schemes. -/
-public theorem hasFiberLocalRingDimension_ofSchemeHom_iff {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
+public theorem hasFiberLocalRingDimension_ofSchemeHom_iff {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X)
     (d : ℕ∞) :
     HasFiberLocalRingDimension d (MorphismOfGerms.ofSchemeHom f x) ↔
       ringKrullDim ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) = (d : WithBot ℕ∞) := by
@@ -136,7 +138,7 @@ public theorem hasFiberLocalRingDimension_ofSchemeHom_iff {X Y : Scheme.{u}} (f 
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **The chart equation for Tag 04NM, dimension of the local ring of a fibre.** The local ring
@@ -154,7 +156,7 @@ theorem hasFiberLocalRingDimension_iff_of_chart (d : ℕ∞)
   rw [← hasFiberLocalRingDimension_ofSchemeHom_iff
     ((BigFppfOver.toScheme B S hS).map c.h) (c.sourcePoint B S hS) d]
   exact ⟨fun hall ↦ hall c, fun hc d' ↦ (chart_property_iff_of_pointedCharts B S hS
-    (@_root_.AlgebraicGeometry.HasFiberLocalRingDimension.{u} d)
+    (@AlgebraicGeometry.HasFiberLocalRingDimension.{u} d)
     (fiberLocalRingDimension_isEtaleLocalOnSourceAndTarget d) f x c d').mp hc⟩
 
 /-- **The chart equation for Tag 04NM at a point of the chart.** For a commuting square of
@@ -164,9 +166,9 @@ ring of the fibre of the chart morphism at `u` does. -/
 theorem hasFiberLocalRingDimension_pointsMap_iff (d : ℕ∞)
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G) (f : F ⟶ G)
     (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F) (b : yoneda.obj V ⟶ G) (h : U ⟶ V)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hcomm : yoneda.map h ≫ b = a ≫ f)
     (u : (BigFppfOver.toScheme B S hS).obj U) :
@@ -188,3 +190,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

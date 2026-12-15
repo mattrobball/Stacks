@@ -63,15 +63,17 @@ torsion abelian sheaf placed in degree zero, granted the proper base change theo
 * [Stacks Project, Tag 0DG3](https://stacks.math.columbia.edu/tag/0DG3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TwoSquare
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TwoSquare
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 attribute [local instance] HasDerivedCategory.standard smallEtaleAbelianInverseImage_additive
 
@@ -180,8 +182,8 @@ theorem spacesEtaleAbelianPushforwardCompSquare_eq (sq : IsPullback g' f' f g) :
         (Space.spacesPushforwardCompSquare_anyCoefficients T.fppfSite S T.fppf_mem g' f' f g sq.w
           Ab.{u + 1}) := by
   refine NatTrans.ext (funext fun M => (sheafCompose _ (forget Ab.{u + 1})).map_injective ?_)
-  rewrite [spacesEtaleAbelianPushforwardCompSquare_app_forget, TwoSquare.mk_natTrans_app,
-    TwoSquare.mk_natTrans_app, sheafCompose_forget_map_spacesPushforwardCompSquare_app]
+  rewrite [spacesEtaleAbelianPushforwardCompSquare_app_forget, CategoryTheory.TwoSquare.mk_natTrans_app,
+    CategoryTheory.TwoSquare.mk_natTrans_app, sheafCompose_forget_map_spacesPushforwardCompSquare_app]
   rfl
 
 end Square
@@ -456,7 +458,7 @@ theorem isIso_derivedBaseChangeMap_representedRestriction_app
     ΦW.mapDerivedCategory.mapIso e.symm ≪≫ ΦW.mapDerivedCategoryFactorsh.app _
   have hK : (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
       ((ΦW.mapHomologicalComplex (ComplexShape.up ℤ)).obj I))).IsGE 0 := by
-    have := Functor.isGE_obj_mapDerivedCategory ΦW ((DerivedCategory.singleFunctor _ 0).obj F) 0
+    have := CategoryTheory.Functor.isGE_obj_mapDerivedCategory ΦW ((DerivedCategory.singleFunctor _ 0).obj F) 0
       inferInstance
     exact DerivedCategory.TStructure.t.isGE_of_iso eK 0
   have hT : Stacks.Torsion.torsionCohomologyProperty.{u + 1}
@@ -464,7 +466,7 @@ theorem isIso_derivedBaseChangeMap_representedRestriction_app
       (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
         ((ΦW.mapHomologicalComplex (ComplexShape.up ℤ)).obj I))) := fun i =>
     (Stacks.Torsion.torsionSheafProperty _).prop_of_iso
-      (((ΦW.mapDerivedCategoryHomologyIso i).app _).symm ≪≫
+      ((((CategoryTheory.Functor.mapDerivedCategoryHomologyIso ΦW i)).app _).symm ≪≫
         (DerivedCategory.homologyFunctor _ i).mapIso eK)
       (torsionSheafProperty_representedRestriction T W _
         (Stacks.Torsion.torsionCohomologyProperty_singleFunctor _ F hF i))
@@ -483,7 +485,7 @@ theorem isIso_derivedBaseChangeMap_representedRestriction_app
 proper base change theorem for schemes in the form of Stacks 095T: cohomology commutes with base
 change for every proper morphism of schemes (`h095T`). -/
 theorem representableProperBaseChange_of_cohomologyCommutesWithBaseChange
-    (h095T : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [_root_.AlgebraicGeometry.IsProper f],
+    (h095T : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [_root_.AlgebraicGeometry.IsProper f],
       Stacks.EtaleCohomology.CohomologyCommutesWithBaseChange.{u, 0} f) :
     RepresentableProperBaseChange T := by
   intro V W V' W' m n n' m' hsite hm sq F hF
@@ -509,3 +511,4 @@ end Represented
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

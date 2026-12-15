@@ -33,17 +33,19 @@ imported here.
 * [Stacks Project, Tag 06WT](https://stacks.math.columbia.edu/tag/06WT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 section AlgebraicStack
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The equivalence `QCoh(𝒪_𝒳) ≌ QCoh(U, R, s, t, c)` attached to a flat groupoid presentation of
 an algebraic stack: Stacks 06WT read through the presentation (Stacks 06WV (1)). -/
@@ -69,3 +71,4 @@ end AlgebraicStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

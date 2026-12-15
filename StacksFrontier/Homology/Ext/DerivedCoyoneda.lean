@@ -48,7 +48,8 @@ morphisms `M ⟶ J[n]` in the derived category because `J` is K-injective.
 * [Stacks Project, Tag 0AVH](https://stacks.math.columbia.edu/tag/0AVH)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace StacksDraft.DerivedCoyoneda
 
@@ -56,7 +57,7 @@ universe u v w
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
-open CochainComplex CochainComplex.HomComplex
+open _root_.CochainComplex CochainComplex.HomComplex
 
 section
 
@@ -190,7 +191,7 @@ public noncomputable def rightDerivedSmallCoyonedaHomologyIso
     (M : C) (K : DerivedCategory.Plus C) (n : ℤ) :
     (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{w} n).obj
       ((smallCoyoneda M).rightDerivedFunctorPlus.obj K) ≅
-      AddCommGrpCat.of (DerivedCategory.Ext.{u, v, w}
+      AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext.{u, v, w}
         ((DerivedCategory.singleFunctor C 0).obj M) (DerivedCategory.Plus.ι.obj K) n) := by
   apply Classical.choice
   obtain ⟨b, hb⟩ := K.property
@@ -212,10 +213,11 @@ public noncomputable def rightDerivedSmallCoyonedaHomologyIso
 /-- The higher right derived functors of `Hom(M, -)` on objects of the abelian category are the
 Ext groups out of `M`. -/
 public noncomputable def rightDerivedSmallCoyonedaIso (M N : C) (n : ℤ) :
-    ((smallCoyoneda M).rightDerivedPlus n).obj N ≅
-      AddCommGrpCat.of (Abelian.zExt.{u, v, w} M N n) :=
+    ((CategoryTheory.Functor.rightDerivedPlus (smallCoyoneda M) n)).obj N ≅
+      AddCommGrpCat.of (CategoryTheory.Abelian.zExt.{u, v, w} M N n) :=
   rightDerivedSmallCoyonedaHomologyIso M ((DerivedCategory.Plus.singleFunctor C 0).obj N) n
 
 end
 
 end StacksDraft.DerivedCoyoneda
+end Stacks

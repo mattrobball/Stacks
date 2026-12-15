@@ -93,14 +93,16 @@ would have to compare with the elaborated one.
 * [Stacks Project, Tag 03H7](https://stacks.math.columbia.edu/tag/03H7)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe v₁ v₂ u₁ u₂ u
 
@@ -148,17 +150,17 @@ private noncomputable def isLimitForkOfHEq {A M N A' M' N' : C} {ι : A ⟶ M} {
 
 end HEq
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y U R : AlgebraicSpaces B S hS}
 
 /-! ### The objects -/
 
 private theorem moduleSheaf_restriction_unit_obj {τ : U ⟶ X} (hτ : IsEtale B S hS τ.hom)
     (F : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
         ((modulePushforward B S hS τ).obj ((etaleModulePullback.{u, u} B S hS τ hτ).obj F)) =
       (smallEtaleSetRestriction B S hS τ hτ ⋙ smallEtaleDirectImage B S hS τ).obj
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) :=
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) :=
   (moduleSheaf_modulePushforward_etaleModulePullback B S hS τ τ hτ F).trans
     (Functor.comp_obj _ _ _).symm
 
@@ -167,11 +169,11 @@ private theorem moduleSheaf_restriction_unit_obj {τ : U ⟶ X} (hτ : IsEtale B
 /-- The unit factor `f_*(F ⟶ τ_*(F|_U))`, on underlying sheaves of sets. -/
 private theorem heq_moduleSheaf_unit (f : X ⟶ Y) {τ : U ⟶ X} (hτ : IsEtale B S hS τ.hom)
     (F : Modules.{u, u} B S hS X.obj X.property) :
-    HEq ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+    HEq ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
         ((modulePushforward B S hS f).map ((etaleModulePullbackAdjunction B S hS τ hτ).unit.app F)))
       ((smallEtaleDirectImage B S hS f).map
         ((smallEtaleSetRestrictionAdjunction B S hS τ hτ).unit.app
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))) :=
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))) :=
   (heq_of_eq (moduleSheafFunctor_map_modulePushforward_map_unit_app B S hS f hτ F)).trans
     (heq_map (smallEtaleDirectImage B S hS f) _ _ (Functor.id_obj _).symm
       (moduleSheaf_restriction_unit_obj B S hS hτ F) HEq.rfl)
@@ -179,12 +181,12 @@ private theorem heq_moduleSheaf_unit (f : X ⟶ Y) {τ : U ⟶ X} (hτ : IsEtale
 /-- The composition comparison `τ_* ⋙ f_* ≅ (τ ≫ f)_*`, on underlying sheaves of sets. -/
 private theorem heq_moduleSheaf_compIso_hom (f : X ⟶ Y) {τ : U ⟶ X} (hτ : IsEtale B S hS τ.hom)
     (F : Modules.{u, u} B S hS X.obj X.property) :
-    HEq ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+    HEq ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
         ((modulePushforwardCompIso B S hS τ f).hom.app
           ((etaleModulePullback.{u, u} B S hS τ hτ).obj F)))
       ((smallEtaleDirectImageCompIso B S hS τ f).hom.app
         ((smallEtaleSetRestriction B S hS τ hτ).obj
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))) :=
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))) :=
   (heq_of_eq (moduleSheafFunctor_map_modulePushforwardCompIso_hom_app B S hS τ f
       ((etaleModulePullback.{u, u} B S hS τ hτ).obj F))).trans
     (heq_app _ _ _ _ rfl rfl HEq.rfl rfl)
@@ -192,12 +194,12 @@ private theorem heq_moduleSheaf_compIso_hom (f : X ⟶ Y) {τ : U ⟶ X} (hτ : 
 /-- The inverse composition comparison, on underlying sheaves of sets. -/
 private theorem heq_moduleSheaf_compIso_inv (f : X ⟶ Y) {τ : U ⟶ X} (hτ : IsEtale B S hS τ.hom)
     (F : Modules.{u, u} B S hS X.obj X.property) :
-    HEq ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+    HEq ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
         ((modulePushforwardCompIso B S hS τ f).inv.app
           ((etaleModulePullback.{u, u} B S hS τ hτ).obj F)))
       ((smallEtaleDirectImageCompIso B S hS τ f).inv.app
         ((smallEtaleSetRestriction B S hS τ hτ).obj
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))) :=
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))) :=
   (heq_of_eq (moduleSheafFunctor_map_modulePushforwardCompIso_inv_app B S hS τ f
       ((etaleModulePullback.{u, u} B S hS τ hτ).obj F))).trans
     (heq_app _ _ _ _ rfl rfl HEq.rfl rfl)
@@ -207,11 +209,11 @@ private theorem heq_moduleSheaf_compIso_inv (f : X ⟶ Y) {τ : U ⟶ X} (hτ : 
 /-- **The first arrow of Stacks 03M8 on underlying sheaves of sets.** -/
 theorem heq_moduleSheafFunctor_map_moduleChartDirectImageUnitArrow (f : X ⟶ Y) {τ : U ⟶ X}
     (hτ : IsEtale B S hS τ.hom) (F : Modules.{u, u} B S hS X.obj X.property) :
-    HEq ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+    HEq ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
         (moduleChartDirectImageUnitArrow B S hS f hτ F))
       (chartDirectImageUnitArrow B S hS f hτ
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) := by
-  refine (heq_of_eq (map_eq_comp_of_eq (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)) _ _
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) := by
+  refine (heq_of_eq (map_eq_comp_of_eq (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)) _ _
       (moduleChartDirectImageUnitArrow.eq_1 B S hS f hτ F))).trans
     (HEq.trans (heq_comp _ _ _ _ ?o1 ?o2 ?o3 ?ha ?hb)
       (heq_of_eq (chartDirectImageUnitArrow.eq_1 B S hS f hτ _).symm))
@@ -219,7 +221,7 @@ theorem heq_moduleSheafFunctor_map_moduleChartDirectImageUnitArrow (f : X ⟶ Y)
   case o2 =>
     exact (moduleSheaf_modulePushforward B S hS f _).trans
       (congrArg (smallEtaleDirectImage B S hS f).obj
-        ((congrArg (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
+        ((congrArg (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
           (Functor.comp_obj _ _ _)).trans (moduleSheaf_restriction_unit_obj B S hS hτ F)))
   case o3 => exact moduleSheaf_modulePushforward_etaleModulePullback B S hS (τ ≫ f) τ hτ F
   case ha =>
@@ -239,12 +241,12 @@ theorem heq_moduleSheafFunctor_map_moduleChartDirectImageUnitArrow (f : X ⟶ Y)
 theorem heq_moduleSheafFunctor_map_moduleRestrictionUnitArrow {τ : U ⟶ X}
     (hτ : IsEtale B S hS τ.hom) {h : R ⟶ U} (hh : IsEtale B S hS h.hom) {ρ : R ⟶ X}
     (hρ : IsEtale B S hS ρ.hom) (hfac : h ≫ τ = ρ) (F : Modules.{u, u} B S hS X.obj X.property) :
-    HEq ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    HEq ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         (moduleRestrictionUnitArrow B S hS hτ hh hρ hfac F))
       (restrictionUnitArrow B S hS hτ hh hρ hfac
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) := by
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) := by
   subst hfac
-  refine (heq_of_eq (map_eq_comp_of_eq (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)) _ _
+  refine (heq_of_eq (map_eq_comp_of_eq (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)) _ _
       (moduleRestrictionUnitArrow.eq_1 B S hS hτ hh hρ rfl F))).trans
     (HEq.trans (heq_comp _ _ _ _ ?o1 ?o2 ?o3 ?ha ?hb)
       (heq_of_eq (restrictionUnitArrow.eq_1 B S hS hτ hh hρ rfl _).symm))
@@ -252,7 +254,7 @@ theorem heq_moduleSheafFunctor_map_moduleRestrictionUnitArrow {τ : U ⟶ X}
   case o2 =>
     exact (moduleSheaf_modulePushforward B S hS τ _).trans
       (congrArg (smallEtaleDirectImage B S hS τ).obj
-        ((congrArg (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).obj
+        ((congrArg (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).obj
           (Functor.comp_obj _ _ _)).trans
           ((moduleSheaf_restriction_unit_obj B S hS hh _).trans
             (congrArg (smallEtaleSetRestriction B S hS h hh ⋙ smallEtaleDirectImage B S hS h).obj
@@ -288,22 +290,22 @@ theorem heq_moduleSheafFunctor_map_moduleRestrictionUnitArrow {τ : U ⟶ X}
 theorem heq_moduleSheafFunctor_map_moduleChartDirectImageParallelArrow (f : X ⟶ Y) {τ : U ⟶ X}
     (hτ : IsEtale B S hS τ.hom) {h : R ⟶ U} (hh : IsEtale B S hS h.hom) {ρ : R ⟶ X}
     (hρ : IsEtale B S hS ρ.hom) (hfac : h ≫ τ = ρ) (F : Modules.{u, u} B S hS X.obj X.property) :
-    HEq ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+    HEq ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
         (moduleChartDirectImageParallelArrow B S hS f hτ hh hρ hfac F))
       (chartDirectImageParallelArrow B S hS f hτ hh hρ hfac
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) := by
-  have o2 : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) := by
+  have o2 : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
       ((modulePushforward B S hS τ ⋙ modulePushforward B S hS f).obj
         ((etaleModulePullback.{u, u} B S hS τ hτ).obj F)) =
       (smallEtaleDirectImage B S hS τ ⋙ smallEtaleDirectImage B S hS f).obj
         ((smallEtaleSetRestriction B S hS τ hτ).obj
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) :=
-    (congrArg (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) :=
+    (congrArg (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
       (Functor.comp_obj _ _ _)).trans ((moduleSheaf_modulePushforward B S hS f _).trans
         ((congrArg (smallEtaleDirectImage B S hS f).obj
           (moduleSheaf_modulePushforward_etaleModulePullback B S hS τ τ hτ F)).trans
           (Functor.comp_obj _ _ _).symm))
-  refine (heq_of_eq (map_eq_comp_of_eq (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)) _ _
+  refine (heq_of_eq (map_eq_comp_of_eq (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)) _ _
       (moduleChartDirectImageParallelArrow.eq_1 B S hS f hτ hh hρ hfac F))).trans
     (HEq.trans (heq_comp _ _ _ _ ?o1 o2 ?o3 ?hinv ?hrest)
       (heq_of_eq (chartDirectImageParallelArrow.eq_1 B S hS f hτ hh hρ hfac _).symm))
@@ -326,7 +328,7 @@ theorem heq_moduleSheafFunctor_map_moduleChartDirectImageParallelArrow (f : X �
         (moduleRestrictionUnitArrow B S hS hτ hh hρ hfac F))).trans
         ((heq_map (smallEtaleDirectImage B S hS f) _
           (restrictionUnitArrow B S hS hτ hh hρ hfac
-            ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))
           (moduleSheaf_modulePushforward_etaleModulePullback B S hS τ τ hτ F)
           (moduleSheaf_modulePushforward_etaleModulePullback B S hS ρ ρ hρ F)
           (heq_moduleSheafFunctor_map_moduleRestrictionUnitArrow B S hS hτ hh hρ hfac F)).trans ?_))
@@ -345,14 +347,14 @@ variable (f : X ⟶ Y) {U R : SmallEtale B S hS X.obj}
 
 /-- The parallel arrow of the chart `R ⟶ U` on underlying sheaves of sets. -/
 private theorem heq_parallel_chart (t : R ⟶ U) (F : Modules.{u, u} B S hS X.obj X.property) :
-    HEq ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+    HEq ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
         (moduleChartDirectImageParallelArrow B S hS f ((comparisonFunctor B S hS X).obj U).property
           (isEtale_chartMap B S hS X t) ((comparisonFunctor B S hS X).obj R).property
           (Over.w ((comparisonFunctor B S hS X).map t).hom) F))
       (chartDirectImageParallelArrow B S hS f ((comparisonFunctor B S hS X).obj U).property
         (isEtale_chartMap B S hS X t) ((comparisonFunctor B S hS X).obj R).property
         (Over.w ((comparisonFunctor B S hS X).map t).hom)
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) :=
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) :=
   heq_moduleSheafFunctor_map_moduleChartDirectImageParallelArrow B S hS f
     ((comparisonFunctor B S hS X).obj U).property (isEtale_chartMap B S hS X t)
     ((comparisonFunctor B S hS X).obj R).property
@@ -362,17 +364,17 @@ private theorem heq_parallel_chart (t : R ⟶ U) (F : Modules.{u, u} B S hS X.ob
 the corresponding composite of sheaves of sets. -/
 private theorem heq_moduleSheafFunctor_map_comp (t : R ⟶
     U) (F : Modules.{u, u} B S hS X.obj X.property) :
-    HEq ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+    HEq ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
         (moduleChartDirectImageUnitArrow B S hS f ((comparisonFunctor B S hS X).obj U).property F ≫
           moduleChartDirectImageParallelArrow B S hS f ((comparisonFunctor B S hS X).obj U).property
             (isEtale_chartMap B S hS X t) ((comparisonFunctor B S hS X).obj R).property
             (Over.w ((comparisonFunctor B S hS X).map t).hom) F))
       (chartDirectImageUnitArrow B S hS f ((comparisonFunctor B S hS X).obj U).property
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) ≫
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) ≫
         chartDirectImageParallelArrow B S hS f ((comparisonFunctor B S hS X).obj U).property
           (isEtale_chartMap B S hS X t) ((comparisonFunctor B S hS X).obj R).property
           (Over.w ((comparisonFunctor B S hS X).map t).hom)
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) := by
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) := by
   heq_split_map_comp
   refine HEq.trans ?_ ((heq_comp _ _ _ _ (moduleSheaf_modulePushforward B S hS f F)
     (moduleSheaf_modulePushforward_etaleModulePullback B S hS _ _ _ F)
@@ -403,7 +405,7 @@ theorem moduleChartDirectImage_fork_condition (t s : R ⟶
   have h1 := heq_moduleSheafFunctor_map_comp B S hS f t F
   have h2 := heq_moduleSheafFunctor_map_comp B S hS f s F
   have h3 := fork_condition_chartDirectImageCanonical B S hS f
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) t s
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) t s
   refine eq_of_heq (HEq.trans ?_ (h1.trans (HEq.trans ?_ ((heq_of_eq h3).trans
     (HEq.trans ?_ (h2.symm.trans ?_))))))
   all_goals heq_congr
@@ -436,9 +438,9 @@ theorem nonempty_isLimitForkModuleChartDirectImage (hU : IsSurjective B S hS U.o
   refine ⟨Stacks.Sheaves.RingedToposModules.isLimitForkOfIsLimitForkModuleSheaf
     (R := structureRingSheaf B S hS Y) (moduleChartDirectImage_fork_condition B S hS f t s F) ?_⟩
   refine isLimitForkOfHEq _ (fork_condition_chartDirectImageCanonical B S hS f
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) t s) ?hA ?hM ?hN ?hι ?hφ ?hψ
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) t s) ?hA ?hM ?hN ?hι ?hφ ?hψ
     (isLimitForkSheafChartDirectImageCanonical B S hS f
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) hU hR)
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) hU hR)
   case hA => exact moduleSheaf_modulePushforward B S hS f F
   case hM => exact moduleSheaf_modulePushforward_etaleModulePullback B S hS _ _ _ F
   case hN => exact moduleSheaf_modulePushforward_etaleModulePullback B S hS _ _ _ F
@@ -477,7 +479,7 @@ theorem exact_moduleChartDirectImage (hU : IsSurjective B S hS U.obj.hom) {t s :
         (moduleChartDirectImage_comp_sub_eq_zero B S hS f t s F)).Exact ∧
       Mono (moduleChartDirectImageUnitArrow B S hS f
           ((comparisonFunctor B S hS X).obj U).property F) :=
-  ShortComplex.exact_and_mono_of_isLimit_fork _ _ _ _
+  CategoryTheory.ShortComplex.exact_and_mono_of_isLimit_fork _ _ _ _
     (nonempty_isLimitForkModuleChartDirectImage B S hS f hU hR F)
 
 end Sequence
@@ -485,3 +487,4 @@ end Sequence
 end AlgebraicGeometry.Space
 
 end
+end Stacks

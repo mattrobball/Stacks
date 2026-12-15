@@ -72,15 +72,17 @@ implication of **Stacks 0AKS**.
 * [Stacks Project, Tag 0AKX](https://stacks.math.columbia.edu/tag/0AKX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A countably indexed chart dominating an affine étale chart.** Let `X` be a formal
 algebraic space over `S` with an atlas as in Definition **Stacks 0AIM** all of whose members
@@ -116,9 +118,9 @@ theorem exists_countablyIndexed_surjective_flat_over_chart
   let : Finite σ := hσ
   obtain ⟨hsubaff, hsubet, hsubcov⟩ := hsub
   -- the coproduct of the finite subfamily
-  have hWet : IsRepresentableEtale B S hS (Sigma.desc fun s ↦ w (k s)) :=
+  have hWet : IsRepresentableEtale B S hS (Limits.Sigma.desc fun s ↦ w (k s)) :=
     coproductsRepresentableEtale B S hS σ (fun s ↦ U (k s)) Y (fun s ↦ w (k s)) hσ hsubet
-  exact ⟨∐ fun s ↦ U (k s), Sigma.desc fun s ↦ w (k s),
+  exact ⟨∐ fun s ↦ U (k s), Limits.Sigma.desc fun s ↦ w (k s),
     isAffineFormalAlgebraicSpace_sigma B S hS _ hsubaff,
     isCountablyIndexed_sigma B S hS _ fun s ↦ hUcount (k s),
     hWet.1, isSurjective_of_isLocallySurjective B S hS hsubcov,
@@ -128,3 +130,4 @@ theorem exists_countablyIndexed_surjective_flat_over_chart
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -63,13 +63,15 @@ themselves rather than for arbitrary arrows below them.
 * [Stacks Project, Tag 06WN](https://stacks.math.columbia.edu/tag/06WN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u v r m
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
 
@@ -88,13 +90,13 @@ lemma isSheafFor_ofArrows (M : SheafOfModules.{m} R) {W : C} {I : Type w} {V : I
     Presieve.IsSheafFor (M.val.presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{m})
       (Presieve.ofArrows V a) := by
   rw [Presieve.isSheafFor_iff_generate]
-  exact M.isSheaf_sections.isSheafFor _ ha
+  exact (Stacks.SheafOfModules.isSheaf_sections M).isSheafFor _ ha
 
 /-- **A sheaf of modules has only one section over an object covered by the empty sieve.**  Any
 two sections are amalgamations of the empty family, which has a unique one. -/
 lemma subsingleton_of_bot_mem (M : SheafOfModules.{m} R) {Z : C}
     (hZ : (⊥ : Sieve Z) ∈ J Z) : Subsingleton (M.val.obj (op Z)) :=
-  ⟨fun _ _ ↦ (M.isSheaf_sections.isSheafFor ⊥ hZ).isSeparatedFor.ext
+  ⟨fun _ _ ↦ ((Stacks.SheafOfModules.isSheaf_sections M).isSheafFor ⊥ hZ).isSeparatedFor.ext
     (fun _ _ hf ↦ hf.elim)⟩
 
 /-- The restrictions of a single section to the members of a family are a compatible family. -/
@@ -116,8 +118,8 @@ theorem injective_restrict (M : SheafOfModules.{m} R) {W : C} {I : Type w} {V : 
       fun n : M.val.obj (op W) ↦ fun i ↦ M.val.restrictₛₗ (a i).op n := by
   intro n n' h
   obtain ⟨t, -, huniq⟩ := (Presieve.isSheafFor_arrows_iff _ a).1
-    (M.isSheafFor_ofArrows a ha) (fun i ↦ M.val.restrictₛₗ (a i).op n)
-    (M.compatible_restrict a n)
+    ((Stacks.SheafOfModules.isSheafFor_ofArrows M a ha)) (fun i ↦ M.val.restrictₛₗ (a i).op n)
+    ((Stacks.SheafOfModules.compatible_restrict M a n))
   exact (huniq n (fun _ ↦ rfl)).trans (huniq n' (fun i ↦ (congrFun h i).symm)).symm
 
 /-- **Restriction to the members of a covering family of pairwise disjoint subobjects is
@@ -144,10 +146,10 @@ theorem surjective_restrict (M : SheafOfModules.{m} R) {W : C} {I : Type w} {V :
     · subst hij
       have := hmono i
       rw [(cancel_mono (a i)).1 hcomm]
-    · have := M.subsingleton_of_bot_mem (hdisj gi gj hij hcomm)
+    · have := (Stacks.SheafOfModules.subsingleton_of_bot_mem M (hdisj gi gj hij hcomm))
       exact @Subsingleton.elim _ this _ _
   obtain ⟨t, ht, -⟩ := (Presieve.isSheafFor_arrows_iff _ a).1
-    (M.isSheafFor_ofArrows a ha) p hcompat
+    ((Stacks.SheafOfModules.isSheafFor_ofArrows M a ha)) p hcompat
   exact ⟨t, funext ht⟩
 
 /-- **A family of pairwise disjoint subobjects covering an object which detects images jointly
@@ -161,8 +163,9 @@ theorem jointlyDetectsRange_of_detectsRange_of_disjoint {P N : SheafOfModules.{m
       gi ≫ a i = gj ≫ a j → (⊥ : Sieve Z) ∈ J Z)
     (hdet : DetectsRange b h) : JointlyDetectsRange.{w} b g :=
   jointlyDetectsRange_of_detectsRange.{w} b g h a hcomm
-    (P.surjective_restrict a ha hmono hdisj) (N.injective_restrict a ha) hdet
+    ((Stacks.SheafOfModules.surjective_restrict P a ha hmono hdisj)) ((Stacks.SheafOfModules.injective_restrict N a ha)) hdet
 
 end SheafOfModules
 
 end
+end Stacks

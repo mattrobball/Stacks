@@ -61,9 +61,10 @@ universe of the schemes.
 * [Stacks Project, Tag 0132](https://stacks.math.columbia.edu/tag/0132)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u t
 
@@ -160,3 +161,4 @@ theorem preservesHigherDirectImages_fppf (M : StackModuleRule.{u, t} B S hS .fpp
 end AlgebraicGeometry.Stack.StackModuleRule
 
 end
+end Stacks

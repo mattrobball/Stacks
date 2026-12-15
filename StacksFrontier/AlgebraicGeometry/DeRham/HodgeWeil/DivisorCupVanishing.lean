@@ -22,16 +22,16 @@ Let `f : X ⟶ S` be a morphism of schemes and `Y ⊆ X` an effective Cartier di
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
-open ComplexShape
+open ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule cohomologyMap totalCupPairing)
-open AlgebraicGeometry.SheafOfModules (baseRingedSpace hodgeCohomologyComponent
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (baseRingedSpace hodgeCohomologyComponent
   hodgeComponentCup toHodgeComponentBase exteriorProductComponent)
 open scoped TensorProduct
 
@@ -42,21 +42,21 @@ namespace Stacks.HodgeWeil
 attribute [local instance] HasDerivedCategory.standard
 
 variable {X S : Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData)
-  (hI : Stacks.Divisors.IsEffectiveCartierDivisor I) (hlog : f.HasLogPolesDeRhamComplex I)
+  (hI : Stacks.Divisors.IsEffectiveCartierDivisor I) (hlog : (AlgebraicGeometry.Scheme.Hom.HasLogPolesDeRhamComplex f I))
 
 include hI hlog in
 /-- **Cup product with a class dying in `H^1(X, Ω^1(log Y))` kills the classes restricting to
 zero on `Y`**: if `i^* a = 0` for `a ∈ H^q(X, Ω^p_{X/S})` and `c ∈ H^1(X, Ω^1_{X/S})` maps to
 zero in `H^1(X, Ω^1_{X/S}(log Y))`, then `a ∪ c = 0`. -/
 theorem hodgeComponentCup_eq_zero_of_logPoles (p : ℕ) (q : ℤ)
-    (a : hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras f) p q)
+    (a : hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p q)
     (ha : hodgePullback I.subschemeι (I.subschemeι ≫ f) f (𝟙 S) (subschemeι_square f I) p q a = 0)
-    (c : hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras f) 1 1)
+    (c : hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) 1 1)
     (hc : (cohomologyMap (S := baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj
         S.sheaf)) ((HomologicalComplex.single _ (up ℤ) 0).map (logPolesFormsBaseInclusion f I 1))
         1).hom (toHodgeComponentBase _ c) = 0) :
-    hodgeComponentCup (Scheme.Hom.deRhamAlgebras f)
-      (exteriorProductComponent (Scheme.Hom.deRhamAlgebras f) p 1) q 1 a c = 0 := by
+    hodgeComponentCup (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (exteriorProductComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p 1) q 1 a c = 0 := by
   obtain ⟨a₀, ha₀⟩ := exists_kernelForms_lift_of_hodgePullback_eq_zero f I p q a ha
   let a' : cohomologyModule (S := baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u}
       f.base).obj S.sheaf)) (DerivedCategory.Q.obj (singleInt (kernelFormsBase f I p))) q := a₀
@@ -102,7 +102,7 @@ theorem hodgeComponentCup_eq_zero_of_logPoles (p : ℕ) (q : ℤ)
       S.sheaf)) (singleIntMultiplication (kernelLogWedge hI hlog p)) (q + 1)).hom
       ((totalCupPairing (S := baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj
         S.sheaf)) (singleInt (kernelFormsBase f I p))
-        (singleInt (Scheme.Hom.logPolesFormsBase f I 1)) q 1).hom
+        (singleInt (AlgebraicGeometry.Scheme.Hom.logPolesFormsBase f I 1)) q 1).hom
         (a' ⊗ₜ (cohomologyMap (S := baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u}
           f.base).obj S.sheaf)) ((HomologicalComplex.single _ (up ℤ) 0).map
             (logPolesFormsBaseInclusion f I 1)) 1).hom (toHodgeComponentBase _ c))) = 0 :=
@@ -111,13 +111,13 @@ theorem hodgeComponentCup_eq_zero_of_logPoles (p : ℕ) (q : ℤ)
       (singleIntMultiplication (kernelLogWedge hI hlog p)) (q + 1)).hom
         ((totalCupPairing (S := baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u}
           f.base).obj S.sheaf)) (singleInt (kernelFormsBase f I p))
-          (singleInt (Scheme.Hom.logPolesFormsBase f I 1)) q 1).hom (a' ⊗ₜ z))) hc).trans
+          (singleInt (AlgebraicGeometry.Scheme.Hom.logPolesFormsBase f I 1)) q 1).hom (a' ⊗ₜ z))) hc).trans
       ((congrArg (fun z => (cohomologyMap (S := baseRingedSpace
         ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf))
         (singleIntMultiplication (kernelLogWedge hI hlog p)) (q + 1)).hom
           ((totalCupPairing (S := baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u}
             f.base).obj S.sheaf)) (singleInt (kernelFormsBase f I p))
-            (singleInt (Scheme.Hom.logPolesFormsBase f I 1)) q 1).hom z))
+            (singleInt (AlgebraicGeometry.Scheme.Hom.logPolesFormsBase f I 1)) q 1).hom z))
         (TensorProduct.tmul_zero _ a')).trans
         ((congrArg _ (map_zero _)).trans (map_zero _)))
   have hL : toHodgeComponentBase _ a ⊗ₜ[Stacks.Cohomology.GlobalKunneth.baseRing

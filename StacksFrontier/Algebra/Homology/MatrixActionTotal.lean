@@ -46,9 +46,10 @@ This file proves the two facts that make it useful.
   preserved by every additive functor.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
@@ -155,6 +156,7 @@ end Exactness
 end CategoryTheory.MatrixAction
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 variable {D : Type u} {D' : Type*} [Category.{v} D] [Category D'] [Preadditive D] [Preadditive D']
   {I₁ I₂ I₁₂ : Type*} {c₁ : ComplexShape I₁} {c₂ : ComplexShape I₂} {c₁₂ : ComplexShape I₁₂}
@@ -270,7 +272,7 @@ lemma preservesColimit_matrixAction (K : CochainComplex C ℤ)
     have hij' : i.val.2 = j.val.2 := hij
     exact Subtype.ext (Prod.ext (by omega) hij')
   have : Finite S := hS.to_subtype
-  exact preservesColimit_discrete_of_isZero _ S (fun i hi => isZero_matrixAction_X_X A K Q a b
+  exact Limits.preservesColimit_discrete_of_isZero _ S (fun i hi => isZero_matrixAction_X_X A K Q a b
     _ _ (by simp only [S, Set.mem_ofPred_eq, not_and_or, not_le] at hi; omega)) G
 
 omit [∀ (K : CochainComplex C ℤ) (Q : CochainComplex (Mat_ (SingleObj A)) ℤ),
@@ -326,3 +328,4 @@ end Functoriality
 end CategoryTheory.MatrixAction
 
 end
+end Stacks

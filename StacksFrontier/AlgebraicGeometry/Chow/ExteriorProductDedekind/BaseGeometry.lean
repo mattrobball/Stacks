@@ -149,9 +149,9 @@ theorem IsDedekindChowBase.isEffectiveCartierDivisor_vanishingIdeal (hC : IsDede
       refine IsDiscreteValuationRing.not_a_field (C.S.presheaf.stalk s) ?_
       rw [hπ, h0]
       simp
-    · rw [map_germ_ideal_vanishingIdeal_singleton hx ⟨V, hV⟩ hxV, hπ]
+    · rw [AlgebraicGeometry.map_germ_ideal_vanishingIdeal_singleton hx ⟨V, hV⟩ hxV, hπ]
   refine Stacks.Divisors.isEffectiveCartierDivisor_of_forall_stalk _ fun z hz => ?_
-  rw [supportSet_vanishingIdeal_singleton hx] at hz
+  rw [AlgebraicGeometry.supportSet_vanishingIdeal_singleton hx] at hz
   replace hz : z = s := hz
   subst hz
   exact key
@@ -179,14 +179,14 @@ theorem IsDedekindChowBase.exists_section_zeroScheme_eq (hC : IsDedekindChowBase
   have hinv : AlgebraicGeometry.SheafOfModules.IsInvertible C.S.sheaf.obj
       C.S.ringCatSheaf.property (Stacks.Divisors.invertibleSheaf' D) :=
     Stacks.Divisors.invertibleSheaf_isInvertible D
-  obtain ⟨σ, -, hσ⟩ := exists_isRegularSection_zeroScheme_eq D
+  obtain ⟨σ, -, hσ⟩ := AlgebraicGeometry.exists_isRegularSection_zeroScheme_eq D
     (Stacks.Divisors.invertibleSheaf' D) (Iso.refl _)
   have hσ' : Stacks.Divisors.zeroScheme C.S (Stacks.Divisors.invertibleSheaf' D)
       (σ.eval (op ⊤)) = D := hσ
   refine ⟨Stacks.Divisors.invertibleSheaf' D, hinv, σ.eval (op ⊤), hσ', ?_⟩
   rw [hσ']
   have : Subsingleton D.subscheme :=
-    subsingleton_subscheme_vanishingIdeal (hC.isClosed_singleton hs)
+    AlgebraicGeometry.subsingleton_subscheme_vanishingIdeal (hC.isClosed_singleton hs)
   have : DiscreteTopology D.subscheme := inferInstance
   have hpinv : Stacks.SheafOfModules.IsInvertible D.subscheme.presheaf
       (structureSheafRing D.subscheme.toRingedSpace).property
@@ -257,7 +257,7 @@ theorem IsDedekindChowBase.stalkSpecializes_injective (hC : IsDedekindChowBase C
 integral and `q : P ⟶ S` carries the generic point of `P` to the generic point of an irreducible
 component of a base as in Stacks section 42.63, then `q` is flat. -/
 theorem IsDedekindChowBase.flat_of_mem_irreducibleComponents (hC : IsDedekindChowBase C)
-    {P : Scheme.{u}} [IsIntegral P] (q : P ⟶ C.S)
+    {P : Scheme.{u}} [AlgebraicGeometry.IsIntegral P] (q : P ⟶ C.S)
     (hq : closure ({q.base (genericPoint P)} : Set C.S) ∈ irreducibleComponents C.S) :
     Flat q := by
   refine Flat.of_stalkMap q fun x ↦ ?_
@@ -292,9 +292,9 @@ theorem relativeDimension_of_irreducibleSpace {P T : Scheme.{u}} (q : P ⟶ T)
     (hT : ∀ x : P, IsNoetherianRing (T.presheaf.stalk (q.base x)) ∧
       ringKrullDim (T.presheaf.stalk (q.base x)) ≤ 1) :
     AlgebraicGeometry.RelativeDimension q (Cardinal.toNat (residueTrdeg q (genericPoint P))) := by
-  rw [relativeDimension_iff_forall_topologicalKrullDimAt]
+  rw [AlgebraicGeometry.relativeDimension_iff_forall_topologicalKrullDimAt]
   intro x
-  refine topologicalKrullDimAt_fiber_eq_of_target_dim_le_one q x (hT x).1 (hT x).2 _ ?_
+  refine AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_of_target_dim_le_one q x (hT x).1 (hT x).2 _ ?_
   intro η hη _
   have hηgen : η = genericPoint P := by
     rw [irreducibleComponents_eq_singleton, Set.mem_singleton_iff] at hη
@@ -308,7 +308,7 @@ theorem relativeDimension_of_irreducibleSpace {P T : Scheme.{u}} (q : P ⟶ T)
       exact genericPoint_spec P)
   have hzero := ringKrullDim_stalk_fiber_genericPoint q W
   rw [hWgen] at hzero
-  have hfx := topologicalKrullDimAt_fiber_eq_krullDimOfRing_stalk_add_trdeg q (genericPoint P)
+  have hfx := AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_krullDimOfRing_stalk_add_trdeg q (genericPoint P)
   rw [hzero, zero_add] at hfx
   rw [hfx]
   have hlt := residueTrdeg_lt_aleph0 q (genericPoint P)

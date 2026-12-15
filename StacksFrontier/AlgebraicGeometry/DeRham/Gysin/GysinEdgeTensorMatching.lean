@@ -19,19 +19,19 @@ public import StacksFrontier.AlgebraicGeometry.DeRham.Gysin.ConormalWedgeExtensi
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.DeRham.CohomologicalGysin
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.Cohomology.GlobalKunneth (baseSections baseRing)
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule)
-open AlgebraicGeometry.SheafOfModules (moduleDerived canonicalPairingModule tensorBifunctorNat
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleDerived canonicalPairingModule tensorBifunctorNat
   baseRingedSpace multiplicationInt)
 
 universe u
 
-attribute [local implicit_reducible] structureSheafRing
-  AlgebraicGeometry.SheafOfModules.baseRingedSpace Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.structureSheafRing
+  baseRingedSpace Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.DeRham.GysinCupHodge
 
@@ -95,7 +95,7 @@ attribute [local instance] AlgebraicGeometry.SheafOfModules.abelianModules
 
 section Geometric
 
-open AlgebraicGeometry.Scheme.Hom Stacks.Gysin
+open _root_.AlgebraicGeometry.Scheme.Hom Stacks.Gysin
 open Stacks.AlgebraicGeometry.ConormalEquations (ConormalRank)
 open Stacks.Perfect.SupportedFraction (supportCohomologySheafFunctor)
 
@@ -107,16 +107,16 @@ def formsGysinEdge (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) (c : ℕ) 
     (hvan : ∀ j : ℤ, j < (c : ℤ) →
       IsZero (localCohomologySheafOfComplex X.toRingedSpace (Set.range i.base)
         i.isClosedEmbedding.isClosed_range j ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj
-          (relativeDifferentialForms π n)))) :
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n)))) :
     (DerivedCategory.singleFunctor X.Modules (c : ℤ)).obj
         ((supportCohomologySheafFunctor (isClosed_range_base i) (c : ℤ)).obj
-          (relativeDifferentialForms π n)) ⟶
-      (DerivedCategory.singleFunctor X.Modules ((0 : ℕ) : ℤ)).obj (relativeDifferentialForms π n) :=
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n)) ⟶
+      (DerivedCategory.singleFunctor X.Modules ((0 : ℕ) : ℤ)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n) :=
   (DerivedCategory.singleFunctor X.Modules (c : ℤ)).map
       ((Stacks.Perfect.GysinLocalCohomology.supportCohomologySheafFunctorIso (isClosed_range_base i)
-        (c : ℤ)).app (relativeDifferentialForms π n)).hom ≫
+        (c : ℤ)).app (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n)).hom ≫
     supportedGysinEdge (Set.range i.base) i.isClosedEmbedding.isClosed_range (c : ℤ)
-      ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj (relativeDifferentialForms π n)) hvan
+      ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n)) hvan
 
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor canonicalDerivedTensorProduct)
 open Stacks.Perfect.SupportedQuasicoherent (derivedSupportedPushforward)
@@ -127,27 +127,27 @@ def formsGysinEdgeFront (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) (c : 
     (hvan : ∀ j : ℤ, j < (c : ℤ) →
       IsZero (localCohomologySheafOfComplex X.toRingedSpace (Set.range i.base)
         i.isClosedEmbedding.isClosed_range j ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj
-          (relativeDifferentialForms π n)))) :
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n)))) :
     (DerivedCategory.singleFunctor X.Modules (c : ℤ)).obj
         ((supportCohomologySheafFunctor (isClosed_range_base i) (c : ℤ)).obj
-          (relativeDifferentialForms π n)) ⟶
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n)) ⟶
       (derivedSupportedPushforward X.toRingedSpace (Set.range i.base)
         i.isClosedEmbedding.isClosed_range).obj
         ((DerivedCategory.singleFunctor X.Modules ((0 : ℕ) : ℤ)).obj
-          (relativeDifferentialForms π n)) :=
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n)) :=
   (DerivedCategory.singleFunctor X.Modules (c : ℤ)).map
       ((Stacks.Perfect.GysinLocalCohomology.supportCohomologySheafFunctorIso (isClosed_range_base i)
-        (c : ℤ)).app (relativeDifferentialForms π n)).hom ≫
+        (c : ℤ)).app (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n)).hom ≫
     Stacks.DeRham.GysinCohomologyBaseChange.supportedGysinEdgeFront (Set.range i.base)
       i.isClosedEmbedding.isClosed_range (c : ℤ)
-      ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj (relativeDifferentialForms π n)) hvan
+      ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n)) hvan
 
 /-- The Gysin edge morphism is its front followed by the canonical map of Tag 0G72. -/
 theorem formsGysinEdge_eq (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) (c : ℕ) (n : ℤ)
     (hvan : ∀ j : ℤ, j < (c : ℤ) →
       IsZero (localCohomologySheafOfComplex X.toRingedSpace (Set.range i.base)
         i.isClosedEmbedding.isClosed_range j ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj
-          (relativeDifferentialForms π n)))) :
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n)))) :
     letI := pushforward_preservesFiniteLimits X.toRingedSpace (Set.range i.base)
     letI := pushforward_preservesFiniteColimits X.toRingedSpace (Set.range i.base)
       i.isClosedEmbedding.isClosed_range
@@ -164,7 +164,7 @@ theorem singleNatHomologyIso_inv_formsGysinEdgeFront (i : Z ⟶ X) [IsClosedImme
     (hvan : ∀ j : ℤ, j < (c : ℤ) →
       IsZero (localCohomologySheafOfComplex X.toRingedSpace (Set.range i.base)
         i.isClosedEmbedding.isClosed_range j ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj
-          (relativeDifferentialForms π n)))) :
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n)))) :
     (singleNatHomologyIso (X := X.toRingedSpace) _ c).inv ≫
       (DerivedCategory.homologyFunctor _ (c : ℤ)).map
         ((moduleDerivedSingleIso _ c).hom ≫ formsGysinEdgeFront i π c n hvan) = 𝟙 _ := by
@@ -173,10 +173,10 @@ theorem singleNatHomologyIso_inv_formsGysinEdgeFront (i : Z ⟶ X) [IsClosedImme
     i.isClosedEmbedding.isClosed_range
   have hf := Stacks.DeRham.GysinCohomologyBaseChange.supportedGysinEdgeFrontHomology_eq
     (Set.range i.base) i.isClosedEmbedding.isClosed_range (c : ℤ)
-    ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj (relativeDifferentialForms π n)) hvan
+    ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n)) hvan
   have hn := (DerivedCategory.singleFunctorCompHomologyFunctorIso _ (c : ℤ)).inv.naturality
     ((Stacks.Perfect.GysinLocalCohomology.supportCohomologySheafFunctorIso (isClosed_range_base i)
-      (c : ℤ)).app (relativeDifferentialForms π n)).hom
+      (c : ℤ)).app (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n)).hom
   simp only [Functor.id_map, Functor.comp_map] at hn
   unfold Stacks.DeRham.GysinCohomologyBaseChange.supportedGysinEdgeFrontHomology at hf
   exact (iota_chase (DerivedCategory.homologyFunctor X.Modules (c : ℤ)) _ _ _ _ _ _ _ hn hf).trans
@@ -273,13 +273,13 @@ theorem edgeReadOff_inv_edgeMatchingLeft (i : Z ⟶ X) [IsClosedImmersion i]
     (hvanL : ∀ j : ℤ, j < (c : ℤ) →
       IsZero (localCohomologySheafOfComplex X.toRingedSpace (Set.range i.base)
         i.isClosedEmbedding.isClosed_range j ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj
-          (relativeDifferentialForms π (c : ℤ))))) :
-    (@asIso _ _ _ _ (edgeReadOff (X := X.toRingedSpace) (relativeDifferentialForms π (p : ℤ))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))))) :
+    (@asIso _ _ _ _ (edgeReadOff (X := X.toRingedSpace) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ))
         ((supportCohomologySheafFunctor (isClosed_range_base i) (c : ℤ)).obj
-          (relativeDifferentialForms π (c : ℤ))) c) (isIso_edgeReadOff _ _ c)).inv ≫
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))) c) (isIso_edgeReadOff _ _ c)).inv ≫
       (DerivedCategory.homologyFunctor _ (c : ℤ)).map
         (edgeMatchingLeft (Set.range i.base) i.isClosedEmbedding.isClosed_range c
-          (SheafOfModules.GradedAlgebra.mulSheaf (relativeDifferentialFormsAlgebra π) (p : ℤ)
+          (SheafOfModules.GradedAlgebra.mulSheaf (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π) (p : ℤ)
             (c : ℤ)) (formsGysinEdgeFront i π c (c : ℤ) hvanL)) =
       Stacks.RingedSpace.ofBilinearSheaf (conormalWedgePair i π c p) := by
   let := pushforward_preservesFiniteLimits X.toRingedSpace (Set.range i.base)
@@ -289,7 +289,7 @@ theorem edgeReadOff_inv_edgeMatchingLeft (i : Z ⟶ X) [IsClosedImmersion i]
   -- the unit law for the source of the edge
   have hunit := fun (L : X.Modules) (sL' : (DerivedCategory.singleFunctor X.Modules (c : ℤ)).obj
       ((supportCohomologySheafFunctor (isClosed_range_base i) (c : ℤ)).obj
-        (relativeDifferentialForms π (c : ℤ))) ⟶
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))) ⟶
       (derivedSupportedPushforward X.toRingedSpace (Set.range i.base)
         i.isClosedEmbedding.isClosed_range).obj
         ((DerivedCategory.singleFunctor X.Modules ((0 : ℕ) : ℤ)).obj L)) =>
@@ -298,18 +298,18 @@ theorem edgeReadOff_inv_edgeMatchingLeft (i : Z ⟶ X) [IsClosedImmersion i]
       ((DerivedCategory.singleFunctor _ (c : ℤ)).obj
         (localCohomologySheafOfComplex X.toRingedSpace (Set.range i.base)
           i.isClosedEmbedding.isClosed_range (c : ℤ)
-          ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj (relativeDifferentialForms π (c : ℤ)))))
+          ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ)))))
       (((modulePushforward (closedSubsetInclusion X.toRingedSpace
           (Set.range i.base))).mapDerivedCategorySingleFunctor (c : ℤ)).app _ ≪≫
         (DerivedCategory.singleFunctor _ (c : ℤ)).mapIso
           ((Stacks.Perfect.GysinLocalCohomology.supportCohomologySheafFunctorIso
-            (isClosed_range_base i) (c : ℤ)).app (relativeDifferentialForms π (c : ℤ))).symm)
+            (isClosed_range_base i) (c : ℤ)).app (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))).symm)
   have hiota := singleNatHomologyIso_inv_formsGysinEdgeFront i π c (c : ℤ) hvanL
   -- (B) on the section given by a form over an open
-  have hB : ∀ (V : X.Opens) (ω : Γ(relativeDifferentialForms π (p : ℤ), V)),
+  have hB : ∀ (V : X.Opens) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)),
       ((sheafTensor.{u, u, u, u, u} X.sheaf).map (extendedSectionHom π p V ω)).app
           ((supportCohomologySheafFunctor (isClosed_range_base i) (c : ℤ)).obj
-            (relativeDifferentialForms π (c : ℤ))) ≫
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))) ≫
         edgeMulReadOff (Set.range i.base) i.isClosedEmbedding.isClosed_range c
           (Stacks.RingedSpace.ofBilinearSheaf (extendedFormWedgePair π c p V))
           (formsGysinEdgeFront i π c (c : ℤ) hvanL) =
@@ -327,14 +327,14 @@ theorem edgeReadOff_inv_edgeMatchingLeft (i : Z ⟶ X) [IsClosedImmersion i]
   -- (A) the read-off followed by the unit of an open
   have hA : ∀ V : X.Opens,
       edgeMulReadOff (Set.range i.base) i.isClosedEmbedding.isClosed_range c
-          (SheafOfModules.GradedAlgebra.mulSheaf (relativeDifferentialFormsAlgebra π) (p : ℤ)
+          (SheafOfModules.GradedAlgebra.mulSheaf (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π) (p : ℤ)
             (c : ℤ)) (formsGysinEdgeFront i π c (c : ℤ) hvanL) ≫
         (supportCohomologySheafFunctor (isClosed_range_base i) (c : ℤ)).map
-          (openUnit V (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))) =
+          (openUnit V (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))) =
       ((sheafTensor.{u, u, u, u, u} X.sheaf).map
-          (openUnit V (relativeDifferentialForms π (p : ℤ)))).app
+          (openUnit V (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)))).app
           ((supportCohomologySheafFunctor (isClosed_range_base i) (c : ℤ)).obj
-            (relativeDifferentialForms π (c : ℤ))) ≫
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))) ≫
         edgeMulReadOff (Set.range i.base) i.isClosedEmbedding.isClosed_range c
           (Stacks.RingedSpace.ofBilinearSheaf (extendedFormWedgePair π c p V))
           (formsGysinEdgeFront i π c (c : ℤ) hvanL) := by
@@ -345,32 +345,32 @@ theorem edgeReadOff_inv_edgeMatchingLeft (i : Z ⟶ X) [IsClosedImmersion i]
       (openUnit_tensor_extendedFormWedge π c p V).symm).trans ?_
     exact (edgeMulReadOff_naturality_left (Y := X.toRingedSpace) _ _ c _ _ _).symm
   refine PresheafOfModules.tensorSheaf_hom_ext (Osharp := X.sheaf)
-    (F := relativeDifferentialForms π (p : ℤ))
+    (F := AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ))
     (G := (supportCohomologySheafFunctor (isClosed_range_base i) (c : ℤ)).obj
-      (relativeDifferentialForms π (c : ℤ))) fun U ω t => ?_
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))) fun U ω t => ?_
   have := isIso_restrictFunctor_map_supportCohomology_openUnit U.unop (isClosed_range_base i)
     (isClosed_preimage_range_base i U.unop) (c : ℤ)
-    (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
   refine app_injective_of_isIso_restrictFunctor_map U.unop
     ((supportCohomologySheafFunctor (isClosed_range_base i) (c : ℤ)).map
-      (openUnit U.unop (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))) ?_
+      (openUnit U.unop (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))) ?_
   have e₁ := congrArg (fun φ => φ.val.app U ((PresheafOfModules.tensorSheafUnit
-    (relativeDifferentialForms π (p : ℤ)) ((supportCohomologySheafFunctor (isClosed_range_base i)
-      (c : ℤ)).obj (relativeDifferentialForms π (c : ℤ)))).app U (ω ⊗ₜ t))) (hA U.unop)
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)) ((supportCohomologySheafFunctor (isClosed_range_base i)
+      (c : ℤ)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ)))).app U (ω ⊗ₜ t))) (hA U.unop)
   let one : (unitModule X.toRingedSpace).val.obj U :=
     (1 : (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} X.sheaf).obj.obj U)
   have e₂ := sheafTensor_map_app_tensorSheafUnit
-    (openUnit U.unop (relativeDifferentialForms π (p : ℤ))) U ω t
-  have e₃ : (openUnit U.unop (relativeDifferentialForms π (p : ℤ))).val.app U ω =
+    (openUnit U.unop (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ))) U ω t
+  have e₃ : (openUnit U.unop (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ))).val.app U ω =
       (extendedSectionHom π p U.unop ω).val.app U one :=
     (one_smul _ _).symm.trans (extendedSectionHom_app π p U.unop ω U.unop one).symm
   have e₄ := sheafTensor_map_app_tensorSheafUnit (extendedSectionHom π p U.unop ω) U one t
   have e₅ := congrArg (fun φ => φ.val.app U ((PresheafOfModules.tensorSheafUnit
     (unitModule X.toRingedSpace) ((supportCohomologySheafFunctor (isClosed_range_base i)
-      (c : ℤ)).obj (relativeDifferentialForms π (c : ℤ)))).app U (one ⊗ₜ t))) (hB U.unop ω)
+      (c : ℤ)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ)))).app U (one ⊗ₜ t))) (hB U.unop ω)
   have e₆ := sheafLeftUnitor_hom_apply (X := X.toRingedSpace)
     ((supportCohomologySheafFunctor (isClosed_range_base i) (c : ℤ)).obj
-      (relativeDifferentialForms π (c : ℤ))) U one t
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))) U one t
   have e₇ := Stacks.RingedSpace.ofBilinearSheaf_unit_tmul (Y := X.toRingedSpace)
     (conormalWedgePair i π c p) U ω t
   have e₈ := conormalWedgePair_app i π c p U.unop ω t
@@ -383,15 +383,15 @@ theorem edgeReadOff_inv_edgeMatchingLeft (i : Z ⟶ X) [IsClosedImmersion i]
     ((e₂.trans (congrArg (fun a => (PresheafOfModules.tensorSheafUnit
       ((Scheme.Modules.pushforward (Scheme.Opens.ι U.unop)).obj
         ((Scheme.Modules.restrictFunctor (Scheme.Opens.ι U.unop)).obj
-          (relativeDifferentialForms π (p : ℤ))))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ))))
       ((supportCohomologySheafFunctor (isClosed_range_base i) (c : ℤ)).obj
-        (relativeDifferentialForms π (c : ℤ)))).app U (a ⊗ₜ t)) e₃)).trans e₄.symm)).trans ?_
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ)))).app U (a ⊗ₜ t)) e₃)).trans e₄.symm)).trans ?_
   refine e₅.trans ?_
   refine (congrArg (fun a => ((supportCohomologySheafFunctor (isClosed_range_base i) (c : ℤ)).map
     (localFormWedgeExt π p U.unop ω)).val.app U a) (e₆.trans (one_smul _ t))).trans ?_
   refine e₉.trans ?_
   exact congrArg (fun a => ((supportCohomologySheafFunctor (isClosed_range_base i) (c : ℤ)).map
-    (openUnit U.unop (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))).app U.unop a)
+    (openUnit U.unop (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))).app U.unop a)
     (e₈.symm.trans e₇.symm)
 
 /-- **(D4) The wedge pairing of Tag 0G88 matches the wedge of forms across the Gysin edge
@@ -402,13 +402,13 @@ theorem edgeTensorMatching_conormalWedge (i : Z ⟶ X) [IsClosedImmersion i]
     (hvanL : ∀ j : ℤ, j < (c : ℤ) →
       IsZero (localCohomologySheafOfComplex X.toRingedSpace (Set.range i.base)
         i.isClosedEmbedding.isClosed_range j ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj
-          (relativeDifferentialForms π (c : ℤ)))))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ)))))
     (hvanM : ∀ j : ℤ, j < (c : ℤ) →
       IsZero (localCohomologySheafOfComplex X.toRingedSpace (Set.range i.base)
         i.isClosedEmbedding.isClosed_range j ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj
-          (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))))) :
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))))) :
     EdgeTensorMatching (X := X.toRingedSpace) c
-      (SheafOfModules.GradedAlgebra.mulSheaf (relativeDifferentialFormsAlgebra π) (p : ℤ) (c : ℤ))
+      (SheafOfModules.GradedAlgebra.mulSheaf (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π) (p : ℤ) (c : ℤ))
       (Stacks.RingedSpace.ofBilinearSheaf (conormalWedgePair i π c p))
       (formsGysinEdge i π c (c : ℤ) hvanL) (formsGysinEdge i π c ((p : ℤ) + (c : ℤ)) hvanM) := by
   let := pushforward_preservesFiniteLimits X.toRingedSpace (Set.range i.base)
@@ -418,16 +418,16 @@ theorem edgeTensorMatching_conormalWedge (i : Z ⟶ X) [IsClosedImmersion i]
   refine edgeTensorMatching_of_eq (X := X.toRingedSpace) (Set.range i.base)
     i.isClosedEmbedding.isClosed_range c _ _ _ _ ?_
   have h₀ := isLE_moduleDerived_singleNat (X := X.toRingedSpace)
-    (relativeDifferentialForms π (p : ℤ)) 0
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)) 0
   have h₁ := isLE_moduleDerived_singleNat (X := X.toRingedSpace)
     ((supportCohomologySheafFunctor (isClosed_range_base i) (c : ℤ)).obj
-      (relativeDifferentialForms π (c : ℤ))) c
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))) c
   have hle := Stacks.DerivedTensor.RingedSite.isLE_derivedTensorProductFunctor X.sheaf
     (moduleDerived (A := X.sheaf) (singleNat (X := X.toRingedSpace)
-      (relativeDifferentialForms π (p : ℤ)) 0))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)) 0))
     (moduleDerived (A := X.sheaf) (singleNat (X := X.toRingedSpace)
       ((supportCohomologySheafFunctor (isClosed_range_base i) (c : ℤ)).obj
-        (relativeDifferentialForms π (c : ℤ))) c)) 0 (c : ℤ)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))) c)) 0 (c : ℤ)
   rw [zero_add] at hle
   have hge := Stacks.DeRham.GysinCohomologyBaseChange.isGE_derivedSupportedPushforward
     (Set.range i.base) i.isClosedEmbedding.isClosed_range (c : ℤ) _ hvanM

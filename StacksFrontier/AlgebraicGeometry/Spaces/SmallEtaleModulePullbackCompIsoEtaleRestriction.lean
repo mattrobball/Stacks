@@ -56,16 +56,18 @@ along that composite have the same unit.
 * [Stacks Project, Tag 03LP](https://stacks.math.columbia.edu/tag/03LP)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_isContinuous_smallEtalePostcomp
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v₁ v₂ u₁ u₂
 
@@ -75,24 +77,25 @@ variable {CC : Type u₁} [Category.{v₁} CC] {DD : Type u₂} [Category.{v₂}
 through its unit. -/
 theorem leftAdjointUniq_hom_congr_unit {F F' : CC ⥤ DD} {G : DD ⥤ CC} (adj1 : F ⊣ G)
     (adj2 adj3 : F' ⊣ G) (hu : adj2.unit = adj3.unit) :
-    (leftAdjointUniq adj1 adj2).hom = (leftAdjointUniq adj1 adj3).hom := by
+    (Adjunction.leftAdjointUniq adj1 adj2).hom = (Adjunction.leftAdjointUniq adj1 adj3).hom := by
   refine natTrans_ext adj1 fun A ↦ ?_
-  rw [unit_leftAdjointUniq_hom_app, unit_leftAdjointUniq_hom_app, hu]
+  rw [Adjunction.unit_leftAdjointUniq_hom_app, Adjunction.unit_leftAdjointUniq_hom_app, hu]
 
 /-- The comparison of a left adjoint with a transport of a second one along a natural
 isomorphism is the comparison with the second one, followed by that isomorphism. -/
 theorem leftAdjointUniq_hom_ofNatIsoLeft {F F' F'' : CC ⥤ DD} {G : DD ⥤ CC} (adj1 : F ⊣ G)
     (adj2 : F' ⊣ G) (iso : F' ≅ F'') :
-    (leftAdjointUniq adj1 (adj2.ofNatIsoLeft iso)).hom =
-      (leftAdjointUniq adj1 adj2).hom ≫ iso.hom := by
+    (Adjunction.leftAdjointUniq adj1 (adj2.ofNatIsoLeft iso)).hom =
+      (Adjunction.leftAdjointUniq adj1 adj2).hom ≫ iso.hom := by
   refine natTrans_ext adj1 fun A ↦ ?_
-  rw [unit_leftAdjointUniq_hom_app, NatTrans.comp_app, G.map_comp, ← Category.assoc,
-    unit_leftAdjointUniq_hom_app, ofNatIsoLeft_unit, NatTrans.comp_app,
+  rw [Adjunction.unit_leftAdjointUniq_hom_app, NatTrans.comp_app, G.map_comp, ← Category.assoc,
+    Adjunction.unit_leftAdjointUniq_hom_app, Adjunction.ofNatIsoLeft_unit, NatTrans.comp_app,
     Functor.whiskerRight_app]
 
 end CategoryTheory.Adjunction
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 universe w vv uu
 
@@ -107,8 +110,9 @@ theorem val_app_apply_congr {M N : SheafOfModules.{w} O} {x y : M ⟶ N} (e : x 
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {A C D X Y : AlgebraicSpaces B S hS}
 
 /-- The structure map along which étale restriction of modules along an étale `f : X ⟶ Y` is
@@ -233,19 +237,19 @@ theorem modulePullbackCompIso_hom_comp_etaleRestriction
     rw [show etaleModulePullbackAdjunction B S hS f hf =
         (modulePullbackAdjunction B S hS f).ofNatIsoLeft
           (modulePullbackIsoEtaleModulePullback B S hS f hf) from rfl,
-      Adjunction.leftAdjointUniq_hom_ofNatIsoLeft, Adjunction.leftAdjointUniq_refl,
+      CategoryTheory.Adjunction.leftAdjointUniq_hom_ofNatIsoLeft, Adjunction.leftAdjointUniq_refl,
       Category.id_comp]
   have hC : modulePullbackCompIso B S hS h g =
       Adjunction.leftAdjointUniq (moduleCompAdjunction B S hS h g)
         (modulePullbackAdjunction B S hS (h ≫ g)) := rfl
   rw [hC, ← hΦ (h ≫ g) hhg, Adjunction.leftAdjointUniq_trans, ← hΦ h hh, ← hΦ g hg,
-    Adjunction.whiskerLeft_leftAdjointUniq_hom _ _ (modulePullbackAdjunction B S hS g),
-    Adjunction.whiskerRight_leftAdjointUniq_hom _ _
+    CategoryTheory.Adjunction.whiskerLeft_leftAdjointUniq_hom _ _ (modulePullbackAdjunction B S hS g),
+    CategoryTheory.Adjunction.whiskerRight_leftAdjointUniq_hom _ _
       (etaleModulePullbackAdjunction B S hS h hh),
     Adjunction.leftAdjointUniq_trans_assoc,
-    ← Adjunction.leftAdjointUniq_hom_ofNatIsoRight _ _ (modulePushforwardCompIso B S hS h g),
-    ← Adjunction.leftAdjointUniq_hom_ofNatIsoLeft]
-  exact Adjunction.leftAdjointUniq_hom_congr_unit _ _ _ hu.symm
+    ← CategoryTheory.Adjunction.leftAdjointUniq_hom_ofNatIsoRight _ _ (modulePushforwardCompIso B S hS h g),
+    ← CategoryTheory.Adjunction.leftAdjointUniq_hom_ofNatIsoLeft]
+  exact CategoryTheory.Adjunction.leftAdjointUniq_hom_congr_unit _ _ _ hu.symm
 
 /-- Étale restriction of a morphism of modules is that morphism read over the composite
 chart. -/
@@ -268,7 +272,7 @@ theorem etaleRestrictionComp_of_unit
     rw [NatTrans.comp_app, NatTrans.comp_app, NatTrans.comp_app, Functor.whiskerLeft_app,
       Functor.whiskerRight_app] at key
     have key2 := SheafOfModules.val_app_apply_congr key (op U) m
-    simp only [SheafOfModules.comp_val_app_apply,
+    simp only [Root.SheafOfModules.comp_val_app_apply,
       etaleModulePullbackComp_hom_app_val_app B S hS h g hh hg hhg,
       etaleModulePullback_map_val_app B S hS h hh] at key2
     rwa [← etaleSect_eq B S hS h hh ((modulePullback B S hS g).obj M) U m,
@@ -293,3 +297,4 @@ theorem modulePullbackCompIsoEtaleRestriction_of_unit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

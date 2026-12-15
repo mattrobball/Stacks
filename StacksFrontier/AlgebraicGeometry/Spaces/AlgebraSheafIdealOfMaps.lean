@@ -40,16 +40,18 @@ ideals is quasi-coherent.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space.AlgebraSheaf
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
   (ℬ : AlgebraSheaf.{u, u} B S hS F hF) {κ : Type*} {G : κ → Modules.{u, u} B S hS F hF}
   (g : ∀ x, G x ⟶ underlyingModule ℬ)
@@ -382,10 +384,10 @@ theorem surjective_liftBaseChange_piRestrict {U V : SmallEtale B S hS F} (h : V 
 family. -/
 private theorem exists_fin_span_eq_top
     (hfin : ∀ (x : κ) (W : SmallEtale B S hS F),
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Module.Finite (chartRing B S hS F hF W) ((G x).val.obj (op W)))
     {U : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
     (x : κ) : ∃ n : ℕ, ∃ σ : Fin n → (G x).val.obj (op U),
       Submodule.span (chartRing B S hS F hF U) (Set.range σ) = ⊤ := by
   have := hfin x U hU
@@ -399,10 +401,10 @@ theorem mem_span_genSet_of_mem_idealOfMaps [Finite κ]
     (hℬ : IsCartesianOnAffineCharts (underlyingModule ℬ))
     (hG : ∀ x, IsCartesianOnAffineCharts (G x))
     (hfin : ∀ (x : κ) (W : SmallEtale B S hS F),
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Module.Finite (chartRing B S hS F hF W) ((G x).val.obj (op W)))
     {U : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
     (y : ℬ.right.obj.obj (op U)) (hy : y ∈ (idealOfMaps ℬ g).obj (op U)) :
     toUnitSec ℬ y ∈ Submodule.span ((ringSheafOf ℬ).obj.obj (op U)) (genSet ℬ g (op U)) := by
   classical
@@ -459,10 +461,10 @@ theorem idealOfMaps_obj_of_isAffine [Finite κ]
     (hℬ : IsCartesianOnAffineCharts (underlyingModule ℬ))
     (hG : ∀ x, IsCartesianOnAffineCharts (G x))
     (hfin : ∀ (x : κ) (W : SmallEtale B S hS F),
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Module.Finite (chartRing B S hS F hF W) ((G x).val.obj (op W)))
     {U : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     (idealOfMaps ℬ g).obj (op U) =
       Submodule.span ((ringSheafOf ℬ).obj.obj (op U)) (genSet ℬ g (op U)) :=
   le_antisymm (fun y hy => mem_span_genSet_of_mem_idealOfMaps g hℬ hG hfin hU y hy)
@@ -486,7 +488,7 @@ theorem isCartesianOnAffineCharts_idealModule_idealOfMaps [Finite κ]
     (hℬ : IsCartesianOnAffineCharts (underlyingModule ℬ))
     (hG : ∀ x, IsCartesianOnAffineCharts (G x))
     (hfin : ∀ (x : κ) (W : SmallEtale B S hS F),
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Module.Finite (chartRing B S hS F hF W) ((G x).val.obj (op W))) :
     IsCartesianOnAffineCharts (idealModule ℬ (idealOfMaps ℬ g)) := by
   classical
@@ -545,9 +547,9 @@ theorem isQuasicoherentOnSite_idealModule_idealOfMaps [Finite κ]
     (hℬ : IsCartesianOnAffineCharts (underlyingModule ℬ))
     (hG : ∀ x, IsCartesianOnAffineCharts (G x))
     (hfin : ∀ (x : κ) (W : SmallEtale B S hS F),
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Module.Finite (chartRing B S hS F hF W) ((G x).val.obj (op W))) :
-    (idealModule ℬ (idealOfMaps ℬ g)).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (idealModule ℬ (idealOfMaps ℬ g))) :=
   isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
     (isCartesianOnAffineCharts_idealModule_idealOfMaps ℬ g hℬ hG hfin)
 
@@ -557,10 +559,10 @@ theorem fg_sectionIdeal_idealOfMaps [Finite κ]
     (hℬ : IsCartesianOnAffineCharts (underlyingModule ℬ))
     (hG : ∀ x, IsCartesianOnAffineCharts (G x))
     (hfin : ∀ (x : κ) (W : SmallEtale B S hS F),
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Module.Finite (chartRing B S hS F hF W) ((G x).val.obj (op W)))
     (U : SmallEtale B S hS F)
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     (Stacks.Sites.sectionIdeal (idealOfMaps ℬ g) (op U)).FG := by
   classical
   let _ : Fintype κ := Fintype.ofFinite κ
@@ -584,3 +586,4 @@ theorem fg_sectionIdeal_idealOfMaps [Finite κ]
 end AlgebraicGeometry.Space.AlgebraSheaf
 
 end
+end Stacks

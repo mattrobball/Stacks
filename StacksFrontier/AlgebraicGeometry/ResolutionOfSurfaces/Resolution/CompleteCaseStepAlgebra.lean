@@ -40,13 +40,15 @@ construction, which is what bounds the rank. The rank of the base change is comp
 * [Stacks Project, Tag 0BGN](https://stacks.math.columbia.edu/tag/0BGN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing TensorProduct
+open _root_.IsLocalRing _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An integral ring map from a Noetherian local domain of dimension two into a domain of
 dimension two is injective.** Its kernel `P` is prime, and the target is integral over the
@@ -148,3 +150,4 @@ theorem exists_algebra_adicCompletion_finite_faithfulSMul_finrank_le (p : Ideal 
 end AlgebraicGeometry
 
 end
+end Stacks

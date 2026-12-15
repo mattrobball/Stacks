@@ -32,8 +32,8 @@ complexes of presheaves is one.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopCat TopologicalSpace
-open AlgebraicGeometry.SheafOfModules (supportedSectionsSheafι supportedSectionsPresheafι)
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (supportedSectionsSheafι supportedSectionsPresheafι)
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.OpenSubspace
 open Stacks.Cohomology.Localization (derivedUnit_isIsoOnKInjective
   enoughKInjectives natTrans_isIso_of_kInjectives)
@@ -50,7 +50,7 @@ attribute [local instance] HasDerivedCategory.standard
 underlying complexes of presheaves. -/
 lemma sheafQuasiIso_of_presheafQuasiIso_general
     {C : Type u₁} [Category.{v₁} C] (J : GrothendieckTopology C)
-    {K L : CochainComplex (Sheaf J AddCommGrpCat.{w}) ℤ} (f : K ⟶ L)
+    {K L : CochainComplex (CategoryTheory.Sheaf J AddCommGrpCat.{w}) ℤ} (f : K ⟶ L)
     [HasSheafify J AddCommGrpCat.{w}]
     (hf : QuasiIso (((sheafToPresheaf J AddCommGrpCat.{w}).mapHomologicalComplex
       (ComplexShape.up ℤ)).map f)) : QuasiIso f := by
@@ -59,7 +59,7 @@ lemma sheafQuasiIso_of_presheafQuasiIso_general
   let c := ComplexShape.up ℤ
   let _ : G.Additive := Functor.additive_of_preserves_binary_products G
   let e : F.mapHomologicalComplex c ⋙ G.mapHomologicalComplex c ≅
-      𝟭 (CochainComplex (Sheaf J AddCommGrpCat.{w}) ℤ) :=
+      𝟭 (CochainComplex (CategoryTheory.Sheaf J AddCommGrpCat.{w}) ℤ) :=
     Functor.mapHomologicalComplexCompIso (Iso.refl (F ⋙ G)) c ≪≫
       NatIso.mapHomologicalComplex (sheafificationNatIso J AddCommGrpCat.{w}).symm c ≪≫
       Functor.mapHomologicalComplexIdIso _ c

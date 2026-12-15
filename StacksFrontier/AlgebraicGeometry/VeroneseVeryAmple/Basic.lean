@@ -102,12 +102,12 @@ theorem ratio_eq_ratio (i j : Fin (N + 1)) :
 
 /-- **The chart ring map on the fraction `b_j / b_i`** is the coordinate ratio. -/
 theorem chartRingMap_mk_one (i j : Fin (N + 1))
-    (h : DirectSum.of (powSections L) d (b j) ∈ grading L (1 • d)) :
+    (h : DirectSum.of (powSections L) d (b j) ∈ AmpleFiniteAvoidance.grading L (1 • d)) :
     Stacks.SectionRingChartMap.chartRingMap L (b i) le_rfl
-        (Away.mk (grading L) (Stacks.ExternalGrading.of_mem_summand d (b i)) 1
+        (Away.mk (AmpleFiniteAvoidance.grading L) (Stacks.ExternalGrading.of_mem_summand d (b i)) 1
           (DirectSum.of (powSections L) d (b j)) h) =
       Stacks.ProjectiveFromSections.ratio (secFamily L b) i j := by
-  have hz : DirectSum.of (powSections L) d (b j) ∈ grading L (d * 1) := by simpa using h
+  have hz : DirectSum.of (powSections L) d (b j) ∈ AmpleFiniteAvoidance.grading L (d * 1) := by simpa using h
   have hof : DirectSum.of (powSections L) (d * 1) (Stacks.SectionExtension.powSec L (b i) 1) =
       DirectSum.of (powSections L) d (b i) := by
     rw [Stacks.SectionRingChartMap.of_powSec_eq_pow, pow_one]
@@ -127,10 +127,10 @@ variable {L b}
 element of every `S_{nd}`; but ampleness gives a homogeneous `t` of positive degree `m` not
 vanishing at `x`, and `t^d ∈ S_{md}` does not vanish there either. -/
 theorem exists_mem_nvOpen (hL : IsAmple X L) (hd : 0 < d)
-    (hspan : (grading L d : Set (sectionRing L)) ⊆
-      (Submodule.span (Stacks.Veronese.gradeZero (grading L))
+    (hspan : (AmpleFiniteAvoidance.grading L d : Set (sectionRing L)) ⊆
+      (Submodule.span (Stacks.Veronese.gradeZero (AmpleFiniteAvoidance.grading L))
         (Set.range fun j => DirectSum.of (powSections L) d (b j)) : Set (sectionRing L)))
-    (hver : Stacks.Veronese.VeroneseGeneratedInDegOne (grading L) d) (x : X) :
+    (hver : Stacks.Veronese.VeroneseGeneratedInDegOne (AmpleFiniteAvoidance.grading L) d) (x : X) :
     ∃ j, x ∈ nvOpen L (b j) := by
   by_contra hcon
   push Not at hcon
@@ -142,7 +142,7 @@ theorem exists_mem_nvOpen (hL : IsAmple X L) (hd : 0 < d)
       subst hyx
       exact hcon j (by rw [← SetLike.mem_coe, Stacks.AmpleFiniteAvoidance.coe_nvOpen]; exact hy)
   -- the span of the `b_j` lies in `I`
-  have hspanI : ∀ z ∈ Submodule.span (Stacks.Veronese.gradeZero (grading L))
+  have hspanI : ∀ z ∈ Submodule.span (Stacks.Veronese.gradeZero (AmpleFiniteAvoidance.grading L))
       (Set.range fun j => DirectSum.of (powSections L) d (b j)), z ∈ I := by
     intro z hz
     induction hz using Submodule.span_induction with
@@ -150,11 +150,11 @@ theorem exists_mem_nvOpen (hL : IsAmple X L) (hd : 0 < d)
     | zero => exact zero_mem _
     | add w w' _ _ hw hw' => exact add_mem hw hw'
     | smul c w _ hw => exact I.mul_mem_left (c : sectionRing L) hw
-  have hSd : ∀ z ∈ grading L d, z ∈ I := fun z hz => hspanI z (hspan hz)
+  have hSd : ∀ z ∈ AmpleFiniteAvoidance.grading L d, z ∈ I := fun z hz => hspanI z (hspan hz)
   -- products of `m ≥ 1` elements of `S_d` lie in `I`
   obtain ⟨m', rfl⟩ : ∃ m', m = m' + 1 := ⟨m - 1, by omega⟩
-  have hprod : ∀ z ∈ Submodule.span (Stacks.Veronese.gradeZero (grading L))
-      (Stacks.Veronese.degOneProducts (grading L) d (m' + 1)), z ∈ I := by
+  have hprod : ∀ z ∈ Submodule.span (Stacks.Veronese.gradeZero (AmpleFiniteAvoidance.grading L))
+      (Stacks.Veronese.degOneProducts (AmpleFiniteAvoidance.grading L) d (m' + 1)), z ∈ I := by
     intro z hz
     induction hz using Submodule.span_induction with
     | mem w hw =>
@@ -165,12 +165,12 @@ theorem exists_mem_nvOpen (hL : IsAmple X L) (hd : 0 < d)
     | add w w' _ _ hw hw' => exact add_mem hw hw'
     | smul c w _ hw => exact I.mul_mem_left (c : sectionRing L) hw
   -- the `d`-th power of `t`
-  have hpow : DirectSum.of (powSections L) (m' + 1) t ^ d ∈ grading L ((m' + 1) * d) := by
+  have hpow : DirectSum.of (powSections L) (m' + 1) t ^ d ∈ AmpleFiniteAvoidance.grading L ((m' + 1) * d) := by
     have h := SetLike.pow_mem_graded d (Stacks.ExternalGrading.of_mem_summand (m' + 1) t)
     rwa [smul_eq_mul, mul_comm] at h
   have hpowI : DirectSum.of (powSections L) (m' + 1) t ^ d ∈ I := by
     have h : (DirectSum.of (powSections L) (m' + 1) t ^ d : sectionRing L) ∈
-        ((grading L ((m' + 1) * d) : AddSubgroup (sectionRing L)) : Set (sectionRing L)) := hpow
+        ((AmpleFiniteAvoidance.grading L ((m' + 1) * d) : AddSubgroup (sectionRing L)) : Set (sectionRing L)) := hpow
     rw [hver (m' + 1) (by omega)] at h
     exact hprod _ h
   rw [← Stacks.SectionRingChartMap.of_powSec_eq_pow,
@@ -188,22 +188,22 @@ element of `S_{(b_i)}`, which by Veronese generation lies in the subring generat
 fractions `b_j / b_i`; the chart ring map sends `S₀` to restrictions of global functions, which
 come from the base, and `b_j / b_i` to the coordinate ratio. -/
 theorem mem_closure_chart (hL : IsAmple X L) (hd : 0 < d)
-    (hspan : (grading L d : Set (sectionRing L)) ⊆
-      (Submodule.span (Stacks.Veronese.gradeZero (grading L))
+    (hspan : (AmpleFiniteAvoidance.grading L d : Set (sectionRing L)) ⊆
+      (Submodule.span (Stacks.Veronese.gradeZero (AmpleFiniteAvoidance.grading L))
         (Set.range fun j => DirectSum.of (powSections L) d (b j)) : Set (sectionRing L)))
-    (hver : Stacks.Veronese.VeroneseGeneratedInDegOne (grading L) d)
+    (hver : Stacks.Veronese.VeroneseGeneratedInDegOne (AmpleFiniteAvoidance.grading L) d)
     {S : Scheme.{u}} (f : X ⟶ S) (hsurj : Function.Surjective f.appTop)
     (i : Fin (N + 1)) (hle : nvOpen L (b i) ≤ f ⁻¹ᵁ ⊤) (y : Γ(X, nvOpen L (b i))) :
     y ∈ Subring.closure (Set.range (fun r => (f.appLE ⊤ (nvOpen L (b i)) hle).hom r) ∪
       Set.range (Stacks.ProjectiveFromSections.ratio (secFamily L b) i)) := by
   obtain ⟨z, rfl⟩ := (Stacks.SectionRingChartBijective.chartRingMap_bijective L hL hd (b i)).2 y
-  have hz := Stacks.VeroneseAwayClosure.mem_closure (grading L)
+  have hz := Stacks.VeroneseAwayClosure.mem_closure (AmpleFiniteAvoidance.grading L)
     (Stacks.ExternalGrading.of_mem_summand d (b i))
     (fun j => DirectSum.of (powSections L) d (b j))
     (fun j => Stacks.ExternalGrading.of_mem_summand d (b j)) hspan hver z
   set T := Subring.closure (Set.range (fun r => (f.appLE ⊤ (nvOpen L (b i)) hle).hom r) ∪
       Set.range (Stacks.ProjectiveFromSections.ratio (secFamily L b) i)) with hT
-  have key : Stacks.VeroneseAwayClosure.closureSubring (grading L)
+  have key : Stacks.VeroneseAwayClosure.closureSubring (AmpleFiniteAvoidance.grading L)
       (Stacks.ExternalGrading.of_mem_summand d (b i))
       (fun j => DirectSum.of (powSections L) d (b j))
       (fun j => Stacks.ExternalGrading.of_mem_summand d (b j)) ≤
@@ -231,10 +231,10 @@ relative to `f`, in the sense of [Stacks, Tag 01VM]. -/
 theorem isRelativelyVeryAmple_natTensorPow_of_span (k : Type u) [Field k]
     (f : X ⟶ Spec (.of k)) [IsProper f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     (hL : IsAmple X L) (hd : 0 < d)
-    (hspan : (grading L d : Set (sectionRing L)) ⊆
-      (Submodule.span (Stacks.Veronese.gradeZero (grading L))
+    (hspan : (AmpleFiniteAvoidance.grading L d : Set (sectionRing L)) ⊆
+      (Submodule.span (Stacks.Veronese.gradeZero (AmpleFiniteAvoidance.grading L))
         (Set.range fun j => DirectSum.of (powSections L) d (b j)) : Set (sectionRing L)))
-    (hver : Stacks.Veronese.VeroneseGeneratedInDegOne (grading L) d) :
+    (hver : Stacks.Veronese.VeroneseGeneratedInDegOne (AmpleFiniteAvoidance.grading L) d) :
     Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple f (natTensorPow L d) := by
   have hs : Stacks.ProjectiveFromSections.GeneratesStalks (secFamily L b) :=
     Stacks.AmpleImmersionReduction.generatesStalks_of_forall_exists_mem _
@@ -247,7 +247,7 @@ theorem isRelativelyVeryAmple_natTensorPow_of_span (k : Type u) [Field k]
     intro i
     rw [nvCover_secFamily, ← Stacks.SectionRingProjMorphism.projHomOfIsAmple_preimage_projBasicOpen
       L hL (b i) hd]
-    exact (Proj.isAffineOpen_basicOpen (grading L) _
+    exact (Proj.isAffineOpen_basicOpen (AmpleFiniteAvoidance.grading L) _
       (Stacks.ExternalGrading.of_mem_summand d (b i)) hd).preimage_of_isIso _
   have hsurj : Function.Surjective f.appTop := by
     have hb := ConcreteCategory.bijective_of_isIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)
@@ -286,11 +286,11 @@ finitely many, since every exponent is at most `D`, and they span `S_D`
 (`Stacks.Veronese.mem_span_monomials`). They are listed as a family indexed by `Fin (N + 1)`,
 padded by `0`. -/
 theorem exists_span_of_generators {r : ℕ} (g : Fin r → sectionRing L) (deg : Fin r → ℕ)
-    (hdeg1 : ∀ i, 1 ≤ deg i) (hg : ∀ i, g i ∈ grading L (deg i))
-    (hgen : Algebra.adjoin (Stacks.Veronese.gradeZero (grading L)) (Set.range g) = ⊤) (D : ℕ) :
+    (hdeg1 : ∀ i, 1 ≤ deg i) (hg : ∀ i, g i ∈ AmpleFiniteAvoidance.grading L (deg i))
+    (hgen : Algebra.adjoin (Stacks.Veronese.gradeZero (AmpleFiniteAvoidance.grading L)) (Set.range g) = ⊤) (D : ℕ) :
     ∃ (N : ℕ) (b : Fin (N + 1) → powSections L D),
-      (grading L D : Set (sectionRing L)) ⊆
-        (Submodule.span (Stacks.Veronese.gradeZero (grading L))
+      (AmpleFiniteAvoidance.grading L D : Set (sectionRing L)) ⊆
+        (Submodule.span (Stacks.Veronese.gradeZero (AmpleFiniteAvoidance.grading L))
           (Set.range fun j => DirectSum.of (powSections L) D (b j)) : Set (sectionRing L)) := by
   classical
   set Mon : Set (sectionRing L) :=
@@ -306,18 +306,18 @@ theorem exists_span_of_generators {r : ℕ} (g : Fin r → sectionRing L) (deg :
       Finset.single_le_sum (f := fun j => e j * deg j) (fun _ _ => Nat.zero_le _)
         (Finset.mem_univ i)
     exact (h1.trans h2).trans he.le
-  have hMongr : ∀ x ∈ Mon, x ∈ grading L D := by
+  have hMongr : ∀ x ∈ Mon, x ∈ AmpleFiniteAvoidance.grading L D := by
     rintro _ ⟨e, he, rfl⟩
-    have h := SetLike.prod_mem_graded (grading L) (fun i => e i * deg i) (fun i => g i ^ e i)
+    have h := SetLike.prod_mem_graded (AmpleFiniteAvoidance.grading L) (fun i => e i * deg i) (fun i => g i ^ e i)
       (F := (Finset.univ : Finset (Fin r)))
-      fun i (_ : i ∈ Finset.univ) => Stacks.Veronese.pow_mem_grade (grading L) g deg hg i (e i)
+      fun i (_ : i ∈ Finset.univ) => Stacks.Veronese.pow_mem_grade (AmpleFiniteAvoidance.grading L) g deg hg i (e i)
     rwa [he] at h
   set P : Set (powSections L D) := {c | DirectSum.of (powSections L) D c ∈ Mon} with hP
   have hPfin : P.Finite :=
     hMonfin.preimage (DirectSum.of_injective (β := fun n => powSections L n) D).injOn
   obtain ⟨n, b₀, hb₀⟩ := hPfin.fin_embedding
   refine ⟨n, fun j => if h : (j : ℕ) < n then b₀ ⟨j, h⟩ else 0, ?_⟩
-  refine (Stacks.Veronese.mem_span_monomials (grading L) g deg hg hgen D).trans ?_
+  refine (Stacks.Veronese.mem_span_monomials (AmpleFiniteAvoidance.grading L) g deg hg hgen D).trans ?_
   refine Submodule.span_mono ?_
   intro x hx
   obtain ⟨c, rfl⟩ := Stacks.ExternalGrading.mem_summand_iff.mp (hMongr x hx)
@@ -337,9 +337,9 @@ This is the closing sentence of the proofs of [Stacks, Tag 0E8V] and [Stacks, Ta
 theorem isRelativelyVeryAmple_tensorPowModule_of_generators (k : Type u) [Field k]
     (f : X ⟶ Spec (.of k)) [IsProper f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     (hL : IsAmple X L) {r : ℕ} (g : Fin r → sectionRing L) (deg : Fin r → ℕ)
-    (hdeg1 : ∀ i, 1 ≤ deg i) (hg : ∀ i, g i ∈ grading L (deg i))
-    (hgen : Algebra.adjoin (Stacks.Veronese.gradeZero (grading L)) (Set.range g) = ⊤)
-    (hd : 0 < d) (hver : Stacks.Veronese.VeroneseGeneratedInDegOne (grading L) d) :
+    (hdeg1 : ∀ i, 1 ≤ deg i) (hg : ∀ i, g i ∈ AmpleFiniteAvoidance.grading L (deg i))
+    (hgen : Algebra.adjoin (Stacks.Veronese.gradeZero (AmpleFiniteAvoidance.grading L)) (Set.range g) = ⊤)
+    (hd : 0 < d) (hver : Stacks.Veronese.VeroneseGeneratedInDegOne (AmpleFiniteAvoidance.grading L) d) :
     Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple f (tensorPowModule X L (d : ℤ)) := by
   obtain ⟨N, b, hspan⟩ := exists_span_of_generators L g deg hdeg1 hg hgen d
   exact isRelativelyVeryAmple_tensorPowModule_of_natTensorPow L f

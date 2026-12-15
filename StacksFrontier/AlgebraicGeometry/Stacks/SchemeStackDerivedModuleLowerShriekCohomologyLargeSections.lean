@@ -95,7 +95,7 @@ omit [K.HasSheafCompose (forget₂ CommRingCat.{r} RingCat.{r})]
 universe lift of the structure sheaf.** -/
 theorem exists_isColimit_cofan_uliftForPresentation_unit_of_isFree
     {X : SheafOfModules.{max r w} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (liftedStructureSheaf.{w} K O))} (hX : X.IsFree) :
+      (liftedStructureSheaf.{w} K O))} (hX : (SheafOfModules.IsFree X)) :
     ∃ (I : Type (max r w))
       (ι : I → (SheafOfModules.uliftForPresentation.{u₂, v₂, r, r, w}
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf O)) ⟶
@@ -147,19 +147,19 @@ universe u w t t'
 
 open Stacks.Cohomology.DerivedLowerShriek
 
-attribute [local instance] isContinuous_inclusion_topology isCocontinuous_inclusion_topology
-  Stacks.hasSheafCompose_forget₂_commRingCat preservesCoveringPullbacks_inclusion_topology
-  essentiallySmall_obj_largeSections essentiallySmall_flatFppf_largeSections
-  hasSheafify_topology_largeSections wEqualsLocallyBijective_topology_largeSections
-  hasSheafify_fppfTopology_largeSections wEqualsLocallyBijective_fppfTopology_largeSections
-  hasPointwiseRightKanExtension_inclusion_ringCat_largeSections
-  hasPointwiseRightKanExtension_inclusion_addCommGrpCat_largeSections
+attribute [local instance] Stacks.AlgebraicGeometry.Stack.FlatFppf.isContinuous_inclusion_topology Stacks.AlgebraicGeometry.Stack.FlatFppf.isCocontinuous_inclusion_topology
+  Stacks.hasSheafCompose_forget₂_commRingCat Stacks.AlgebraicGeometry.Stack.FlatFppf.preservesCoveringPullbacks_inclusion_topology
+  Stacks.AlgebraicGeometry.Stack.FlatFppf.essentiallySmall_obj_largeSections Stacks.AlgebraicGeometry.Stack.FlatFppf.essentiallySmall_flatFppf_largeSections
+  Stacks.AlgebraicGeometry.Stack.FlatFppf.hasSheafify_topology_largeSections Stacks.AlgebraicGeometry.Stack.FlatFppf.wEqualsLocallyBijective_topology_largeSections
+  Stacks.AlgebraicGeometry.Stack.FlatFppf.hasSheafify_fppfTopology_largeSections Stacks.AlgebraicGeometry.Stack.FlatFppf.wEqualsLocallyBijective_fppfTopology_largeSections
+  Stacks.AlgebraicGeometry.Stack.FlatFppf.hasPointwiseRightKanExtension_inclusion_ringCat_largeSections
+  Stacks.AlgebraicGeometry.Stack.FlatFppf.hasPointwiseRightKanExtension_inclusion_addCommGrpCat_largeSections
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : AlgebraicStacks.{u, w} B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS)
 
-variable [HasDerivedCategory.{t} (SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒳))]
-  [HasDerivedCategory.{t'} (SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳))]
+variable [HasDerivedCategory.{t} (SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.FlatFppf.subsiteRingStructureSheaf B S hS 𝒳))]
+  [HasDerivedCategory.{t'} (SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳))]
 
 /-- **The cohomology of `Lg_!` at module universe `u + 1` of a module with a free resolution, over
 a flat-fppf site with a terminal object.** Let `T` be a terminal object of the flat-fppf site of
@@ -167,47 +167,47 @@ a flat-fppf site with a terminal object.** Let `T` be a terminal object of the f
 `Type (u + 1)` containing the direct sums of copies of the structure sheaf (lifted to that
 universe), and let `F → H[0]` be a quasi-isomorphism from a complex bounded above by `0` whose
 terms become free over the raised structure sheaf. Then every `H^p(Lg_! H)` lies in `P`. -/
-theorem prop_homology_derivedModuleLowerShriekSucc_of_quasiIso
-    {T : FlatFppf B S hS 𝒳} (hT : IsTerminal T)
-    (hT' : IsTerminal ((objectProperty B S hS 𝒳).ι.obj T))
-    (P : ObjectProperty (SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳)))
-    [P.IsWeakSerreClass]
-    (hP : ∀ (I : Type (u + 1)) (F : SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳))
-      (ι : I → (SheafOfModules.uliftForPresentation.{_, _, u, u, u + 1}
-        (SheafOfModules.unit (ambientRingStructureSheaf B S hS 𝒳)) ⟶ F)),
+theorem _root_.Stacks.AlgebraicGeometry.Stack.FlatFppf.prop_homology_derivedModuleLowerShriekSucc_of_quasiIso
+    {T : Stacks.AlgebraicGeometry.Stack.FlatFppf B S hS 𝒳} (hT : IsTerminal T)
+    (hT' : IsTerminal ((Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒳).ι.obj T))
+    (P : ObjectProperty (SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳)))
+    [(Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass P)]
+    (hP : ∀ (I : Type (u + 1)) (F : SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳))
+      (ι : I → (Stacks.SheafOfModules.uliftForPresentation.{_, _, u, u, u + 1}
+        (SheafOfModules.unit (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳)) ⟶ F)),
       Nonempty (IsColimit (Cofan.mk F ι)) → P F)
-    (H : SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒳))
-    (F : CochainComplex (SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒳)) ℤ)
+    (H : SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.FlatFppf.subsiteRingStructureSheaf B S hS 𝒳))
+    (F : CochainComplex (SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.FlatFppf.subsiteRingStructureSheaf B S hS 𝒳)) ℤ)
     (hF : F.IsStrictlyLE 0)
-    (hfree : ∀ n, ((ULift.sourceModulesEquivalence.{u + 1} (topology B S hS 𝒳)
-      (fppfTopology B S hS 𝒳) (objectProperty B S hS 𝒳).ι
-      (ambientStructureSheaf B S hS 𝒳)).functor.obj (F.X n)).IsFree)
+    (hfree : ∀ n, (Stacks.SheafOfModules.IsFree ((ULift.sourceModulesEquivalence.{u + 1} (Stacks.AlgebraicGeometry.Stack.FlatFppf.topology B S hS 𝒳)
+      (Stacks.AlgebraicGeometry.Stack.FlatFppf.fppfTopology B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒳).ι
+      (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientStructureSheaf B S hS 𝒳)).functor.obj (F.X n))))
     (π : F ⟶ (CochainComplex.singleFunctor _ 0).obj H) (hπ : QuasiIso π) (p : ℤ) :
     P ((DerivedCategory.homologyFunctor _ p).obj
-      ((derivedModuleLowerShriekSucc B S hS 𝒳).obj
+      ((Stacks.AlgebraicGeometry.Stack.FlatFppf.derivedModuleLowerShriekSucc B S hS 𝒳).obj
         ((DerivedCategory.singleFunctor _ 0).obj H))) := by
-  have := Functor.final_of_isTerminal_obj _ hT hT'
-  let G := ((Stacks.SheafOfModules.lowerShriek.{u + 1} (topology B S hS 𝒳)
-    (fppfTopology B S hS 𝒳) (objectProperty B S hS 𝒳).ι
-    (ambientRingStructureSheaf B S hS 𝒳)).mapHomologicalComplex (ComplexShape.up ℤ)).obj F
-  have hG : P (G.homology p) := P.prop_homology G p (fun n => by
-    have hfree' := isFree_lowerShriekModules_obj (topology B S hS 𝒳) (fppfTopology B S hS 𝒳)
-      (objectProperty B S hS 𝒳).ι
+  have := Stacks.CategoryTheory.Functor.final_of_isTerminal_obj _ hT hT'
+  let G := ((Stacks.SheafOfModules.lowerShriek.{u + 1} (Stacks.AlgebraicGeometry.Stack.FlatFppf.topology B S hS 𝒳)
+    (Stacks.AlgebraicGeometry.Stack.FlatFppf.fppfTopology B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒳).ι
+    (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientRingStructureSheaf B S hS 𝒳)).mapHomologicalComplex (ComplexShape.up ℤ)).obj F
+  have hG : P (G.homology p) := (Stacks.CategoryTheory.ObjectProperty.prop_homology P G p (fun n => by
+    have hfree' := isFree_lowerShriekModules_obj (Stacks.AlgebraicGeometry.Stack.FlatFppf.topology B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.FlatFppf.fppfTopology B S hS 𝒳)
+      (Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒳).ι
       (Stacks.SheafOfModules.Tensor.ringSheaf (ULift.liftedStructureSheaf.{u + 1}
-        (fppfTopology B S hS 𝒳) (ambientStructureSheaf B S hS 𝒳))) (hfree n)
+        (Stacks.AlgebraicGeometry.Stack.FlatFppf.fppfTopology B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientStructureSheaf B S hS 𝒳))) (hfree n)
     obtain ⟨I, ι, hc⟩ := ULift.exists_isColimit_cofan_uliftForPresentation_unit_of_isFree.{u + 1}
-      (fppfTopology B S hS 𝒳) (ambientStructureSheaf B S hS 𝒳) hfree'
-    exact P.prop_of_iso ((ULift.lowerShriekCompIso.{u + 1} (topology B S hS 𝒳)
-      (fppfTopology B S hS 𝒳) (objectProperty B S hS 𝒳).ι
-      (ambientStructureSheaf B S hS 𝒳)).app (F.X n)) (hP I _ ι hc))
+      (Stacks.AlgebraicGeometry.Stack.FlatFppf.fppfTopology B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientStructureSheaf B S hS 𝒳) hfree'
+    exact P.prop_of_iso ((ULift.lowerShriekCompIso.{u + 1} (Stacks.AlgebraicGeometry.Stack.FlatFppf.topology B S hS 𝒳)
+      (Stacks.AlgebraicGeometry.Stack.FlatFppf.fppfTopology B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒳).ι
+      (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientStructureSheaf B S hS 𝒳)).app (F.X n)) (hP I _ ι hc)))
   let e₁ : DerivedCategory.Q.obj F ≅ (DerivedCategory.singleFunctor _ 0).obj H :=
     asIso (DerivedCategory.Q.map π) ≪≫ ((DerivedCategory.singleFunctorIsoCompQ _ 0).app H).symm
   let e₃ : (DerivedCategory.homologyFunctor _ p).obj
-      ((derivedModuleLowerShriekSucc B S hS 𝒳).obj ((DerivedCategory.singleFunctor _ 0).obj H)) ≅
+      ((Stacks.AlgebraicGeometry.Stack.FlatFppf.derivedModuleLowerShriekSucc B S hS 𝒳).obj ((DerivedCategory.singleFunctor _ 0).obj H)) ≅
       G.homology p :=
     (DerivedCategory.homologyFunctor _ p).mapIso
-      ((derivedModuleLowerShriekSucc B S hS 𝒳).mapIso e₁.symm ≪≫
-        derivedModuleLowerShriekSuccObjQIso B S hS 𝒳 F hF
+      ((Stacks.AlgebraicGeometry.Stack.FlatFppf.derivedModuleLowerShriekSucc B S hS 𝒳).mapIso e₁.symm ≪≫
+        Stacks.AlgebraicGeometry.Stack.FlatFppf.derivedModuleLowerShriekSuccObjQIso B S hS 𝒳 F hF
           (fun n => isSumOfExtensionByZeroUnits_of_isFree.{u + 1} _ hT (hfree n))) ≪≫
       (DerivedCategory.homologyFunctorFactors _ p).app G
   exact P.prop_of_iso e₃.symm hG
@@ -215,9 +215,9 @@ theorem prop_homology_derivedModuleLowerShriekSucc_of_quasiIso
 /-- The ring transport of `Stacks.Cohomology.DerivedLowerShriek.ULift` for the flat-fppf site of
 an algebraic stack: modules with sections in `Type (u + 1)` over the structure sheaf are modules
 over the structure sheaf raised to `Type (u + 1)`. -/
-abbrev sourceModulesEquivalenceSucc :=
-  ULift.sourceModulesEquivalence.{u + 1} (topology B S hS 𝒳) (fppfTopology B S hS 𝒳)
-    (objectProperty B S hS 𝒳).ι (ambientStructureSheaf B S hS 𝒳)
+abbrev _root_.Stacks.AlgebraicGeometry.Stack.FlatFppf.sourceModulesEquivalenceSucc :=
+  ULift.sourceModulesEquivalence.{u + 1} (Stacks.AlgebraicGeometry.Stack.FlatFppf.topology B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.FlatFppf.fppfTopology B S hS 𝒳)
+    (Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒳).ι (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientStructureSheaf B S hS 𝒳)
 
 /-- **A globally presented module over an affine scheme has a free resolution at module universe
 `u + 1`.** For `U` affine and `H` a module on the flat-fppf site of `(Sch/U)_{fppf}` with sections
@@ -227,45 +227,45 @@ quasi-isomorphism `F ⟶ H[0]`: the free resolution `O ⊗_A F_• ⟶ H` of the
 raised structure sheaf
 (`Stacks.TerminalFreeResolution.exists_quasiIso_isFree_of_isPresentedByGlobalSections`)
 and read back. -/
-theorem exists_quasiIso_isFree_schemeStack_succ (U : BigFppfOver B S hS)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (H : SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS (schemeStack.{u, w} B S hS U)))
-    (hH : ((sourceModulesEquivalenceSucc B S hS (schemeStack.{u, w} B S hS U)).functor.obj
-      H).IsPresentedByGlobalSections) :
+theorem _root_.Stacks.AlgebraicGeometry.Stack.FlatFppf.exists_quasiIso_isFree_schemeStack_succ (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (hU : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U))
+    (H : SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.FlatFppf.subsiteRingStructureSheaf B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U)))
+    (hH : (Stacks.SheafOfModules.IsPresentedByGlobalSections ((Stacks.AlgebraicGeometry.Stack.FlatFppf.sourceModulesEquivalenceSucc B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U)).functor.obj
+      H))) :
     ∃ (F : CochainComplex (SheafOfModules.{u + 1}
-        (subsiteRingStructureSheaf B S hS (schemeStack.{u, w} B S hS U))) ℤ)
+        (Stacks.AlgebraicGeometry.Stack.FlatFppf.subsiteRingStructureSheaf B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U))) ℤ)
       (π : F ⟶ (CochainComplex.singleFunctor _ 0).obj H),
       F.IsStrictlyLE 0 ∧ QuasiIso π ∧
-        ∀ n, ((sourceModulesEquivalenceSucc B S hS (schemeStack.{u, w} B S hS U)).functor.obj
-          (F.X n)).IsFree := by
-  have := isContinuous_inclusion_topology B S hS (schemeStack.{u, w} B S hS U)
-  have := isCocontinuous_inclusion_topology B S hS (schemeStack.{u, w} B S hS U)
-  have := hasSheafify_topology_largeSections B S hS (schemeStack.{u, w} B S hS U)
-  have := wEqualsLocallyBijective_topology_largeSections B S hS (schemeStack.{u, w} B S hS U)
-  have := hasSheafify_fppfTopology_largeSections B S hS (schemeStack.{u, w} B S hS U)
-  have := wEqualsLocallyBijective_fppfTopology_largeSections B S hS
-    (schemeStack.{u, w} B S hS U)
-  let e := sourceModulesEquivalenceSucc B S hS (schemeStack.{u, w} B S hS U)
+        ∀ n, (Stacks.SheafOfModules.IsFree ((Stacks.AlgebraicGeometry.Stack.FlatFppf.sourceModulesEquivalenceSucc B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U)).functor.obj
+          (F.X n))) := by
+  have := Stacks.AlgebraicGeometry.Stack.FlatFppf.isContinuous_inclusion_topology B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U)
+  have := Stacks.AlgebraicGeometry.Stack.FlatFppf.isCocontinuous_inclusion_topology B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U)
+  have := Stacks.AlgebraicGeometry.Stack.FlatFppf.hasSheafify_topology_largeSections B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U)
+  have := Stacks.AlgebraicGeometry.Stack.FlatFppf.wEqualsLocallyBijective_topology_largeSections B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U)
+  have := Stacks.AlgebraicGeometry.Stack.FlatFppf.hasSheafify_fppfTopology_largeSections B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U)
+  have := Stacks.AlgebraicGeometry.Stack.FlatFppf.wEqualsLocallyBijective_fppfTopology_largeSections B S hS
+    (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U)
+  let e := Stacks.AlgebraicGeometry.Stack.FlatFppf.sourceModulesEquivalenceSucc B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U)
   obtain ⟨F₁, π₁, hF₁, hπ₁, hfree₁⟩ : ∃ (F : CochainComplex (SheafOfModules.{u + 1}
-      (inverseImageRing (topology B S hS (schemeStack.{u, w} B S hS U))
-        (fppfTopology B S hS (schemeStack.{u, w} B S hS U))
-        (objectProperty B S hS (schemeStack.{u, w} B S hS U)).ι
+      (inverseImageRing (Stacks.AlgebraicGeometry.Stack.FlatFppf.topology B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U))
+        (Stacks.AlgebraicGeometry.Stack.FlatFppf.fppfTopology B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U))
+        (Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U)).ι
         (Stacks.SheafOfModules.Tensor.ringSheaf
-          (ULift.liftedStructureSheaf.{u + 1} (fppfTopology B S hS (schemeStack.{u, w} B S hS U))
-            (ambientStructureSheaf B S hS (schemeStack.{u, w} B S hS U)))))) ℤ)
+          (ULift.liftedStructureSheaf.{u + 1} (Stacks.AlgebraicGeometry.Stack.FlatFppf.fppfTopology B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U))
+            (Stacks.AlgebraicGeometry.Stack.FlatFppf.ambientStructureSheaf B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U)))))) ℤ)
       (π : F ⟶ (CochainComplex.singleFunctor _ 0).obj (e.functor.obj H)),
-      F.IsStrictlyLE 0 ∧ QuasiIso π ∧ ∀ n, (F.X n).IsFree :=
+      F.IsStrictlyLE 0 ∧ QuasiIso π ∧ ∀ n, (Stacks.SheafOfModules.IsFree (F.X n)) :=
     Stacks.TerminalFreeResolution.exists_quasiIso_isFree_of_isPresentedByGlobalSections
-      (ULift.liftedStructureSheaf.{u + 1} (topology B S hS (schemeStack.{u, w} B S hS U))
-        (structureSheaf B S hS (schemeStack.{u, w} B S hS U)))
-      (isTerminalFlatObjectSchemeStackId.{u, w} B S hS U)
-      (fun Z => IsAffine ((BigFppfOver.toScheme B S hS).obj Z.obj.left))
-      (generate_isAffine_mem_topology_schemeStack B S hS U)
+      (ULift.liftedStructureSheaf.{u + 1} (Stacks.AlgebraicGeometry.Stack.FlatFppf.topology B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U))
+        (Stacks.AlgebraicGeometry.Stack.FlatFppf.structureSheaf B S hS (Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U)))
+      (Stacks.AlgebraicGeometry.Stack.isTerminalFlatObjectSchemeStackId.{u, w} B S hS U)
+      (fun Z => IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z.obj.left))
+      (Stacks.AlgebraicGeometry.Stack.FlatFppf.generate_isAffine_mem_topology_schemeStack B S hS U)
       (fun Z hZ => RingHom.Flat.comp (RingHom.Flat.comp
         (RingHom.Flat.of_bijective ULift.ringEquiv.bijective)
-        (flat_structureSheaf_map_schemeStack B S hS U hU Z hZ))
+        (Stacks.AlgebraicGeometry.Stack.FlatFppf.flat_structureSheaf_map_schemeStack B S hS U hU Z hZ))
         (RingHom.Flat.of_bijective ULift.ringEquiv.symm.bijective))
-      (isQuasiCompactObject_schemeStack_id B S hS U (by have := hU; infer_instance))
+      (Stacks.AlgebraicGeometry.Stack.FlatFppf.isQuasiCompactObject_schemeStack_id B S hS U (by have := hU; infer_instance))
       (e.functor.obj H) hH
   refine ⟨(e.inverse.mapHomologicalComplex _).obj F₁,
     (e.inverse.mapHomologicalComplex _).map π₁ ≫

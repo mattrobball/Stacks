@@ -22,6 +22,7 @@ closure in a member of the cover, contradicting local nowhere density.
 
 @[expose] public section
 
+namespace Stacks
 /-- **Stacks 03HP.** Nowhere density is local on open covers: if `{U i}` is an open cover of `X`
 and `T ∩ U i` (encoded as the preimage of `T` under the inclusion `U i → X`) is nowhere dense in
 the subspace `U i` for every `i`, then `T` is nowhere dense in `X`. -/
@@ -43,3 +44,4 @@ theorem nowhere_dense_local
       ← hmap.preimage_interior_eq_interior_preimage continuous_subtypeVal]
     exact hx
   exact absurd hlift (hT_local i ▸ Set.notMem_empty _)
+end Stacks

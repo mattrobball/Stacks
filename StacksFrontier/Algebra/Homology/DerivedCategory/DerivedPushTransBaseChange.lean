@@ -55,14 +55,14 @@ variable {A B : Type*} [Category* A] [Category* B] [Preadditive A] [Preadditive 
 /-- The degreewise action of an isomorphism of additive functors is invertible. -/
 instance isIso_mapHomotopyCategoryPlusNatTrans_app {G G' : A ⥤ B} [G.Additive] [G'.Additive]
     (φ : G ⟶ G') [IsIso φ] (K : HomotopyCategory.Plus A) :
-    IsIso ((Functor.mapHomotopyCategoryPlusNatTrans φ).app K) :=
-  ⟨(Functor.mapHomotopyCategoryPlusNatTrans (inv φ)).app K, by
-    rw [← Functor.mapHomotopyCategoryPlusNatTrans_comp_app, IsIso.hom_inv_id]
+    IsIso ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans φ).app K) :=
+  ⟨(CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans (inv φ)).app K, by
+    rw [← CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans_comp_app, IsIso.hom_inv_id]
     apply (HomotopyCategory.Plus.ι B).map_injective
     change (NatTrans.mapHomotopyCategory (𝟙 G) (ComplexShape.up ℤ)).app K.obj = 𝟙 _
     rw [NatTrans.mapHomotopyCategory_id]
     rfl, by
-    rw [← Functor.mapHomotopyCategoryPlusNatTrans_comp_app, IsIso.inv_hom_id]
+    rw [← CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans_comp_app, IsIso.inv_hom_id]
     apply (HomotopyCategory.Plus.ι B).map_injective
     change (NatTrans.mapHomotopyCategory (𝟙 G') (ComplexShape.up ℤ)).app K.obj = 𝟙 _
     rw [NatTrans.mapHomotopyCategory_id]
@@ -86,14 +86,14 @@ variable {C₀ C M : Type*} [Category* C₀] [Category* C] [Category* M]
 `P̄ K` in the derived category. -/
 def derivedPushComparison (τ : Φ₀ ⟶ P ⋙ Φ) :
     Φ₀.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh ⟶
-      DerivedCategory.Plus.Qh ⋙ P.mapDerivedCategoryPlus ⋙ Φ.rightDerivedFunctorPlus :=
-  Functor.whiskerRight (Functor.mapHomotopyCategoryPlusNatTrans τ) DerivedCategory.Plus.Qh ≫
+      DerivedCategory.Plus.Qh ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus P) ⋙ Φ.rightDerivedFunctorPlus :=
+  Functor.whiskerRight (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans τ) DerivedCategory.Plus.Qh ≫
     Functor.whiskerRight (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl _)).inv
       DerivedCategory.Plus.Qh ≫
     (Functor.associator _ _ _).hom ≫
     Functor.whiskerLeft P.mapHomotopyCategoryPlus Φ.rightDerivedFunctorPlusUnith ≫
     (Functor.associator _ _ _).inv ≫
-    Functor.whiskerRight P.mapDerivedCategoryPlusFactorsh.inv Φ.rightDerivedFunctorPlus ≫
+    Functor.whiskerRight (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh P).inv Φ.rightDerivedFunctorPlus ≫
     (Functor.associator _ _ _).hom
 
 /-- The degreewise action of `τ : Φ₀ ⟶ P ⋙ Φ` on a bounded below complex, with its target spelled
@@ -101,7 +101,7 @@ through the induced functors of `P` and `Φ`. -/
 abbrev pushHmap (τ : Φ₀ ⟶ P ⋙ Φ) (K : HomotopyCategory.Plus C₀) :
     Φ₀.mapHomotopyCategoryPlus.obj K ⟶
       Φ.mapHomotopyCategoryPlus.obj (P.mapHomotopyCategoryPlus.obj K) :=
-  (Functor.mapHomotopyCategoryPlusNatTrans τ).app K
+  (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans τ).app K
 
 omit [EnoughInjectives C₀] in
 /-- `derivedPushComparison` at a complex. -/
@@ -109,7 +109,7 @@ theorem derivedPushComparison_app (τ : Φ₀ ⟶ P ⋙ Φ) (K : HomotopyCategor
     (derivedPushComparison P τ).app K =
       DerivedCategory.Plus.Qh.map (pushHmap P τ K) ≫
         Φ.rightDerivedFunctorPlusUnith.app (P.mapHomotopyCategoryPlus.obj K) ≫
-          Φ.rightDerivedFunctorPlus.map (P.mapDerivedCategoryPlusFactorsh.inv.app K) := by
+          Φ.rightDerivedFunctorPlus.map ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh P).inv.app K) := by
   simp only [derivedPushComparison, NatTrans.comp_app, Functor.whiskerRight_app,
     Functor.whiskerLeft_app, Functor.associator_hom_app, Functor.associator_inv_app,
     qh_map_mapHomotopyCategoryPlusCompIso_refl_inv_app, Functor.comp_obj, Category.id_comp,
@@ -119,7 +119,7 @@ theorem derivedPushComparison_app (τ : Φ₀ ⟶ P ⋙ Φ) (K : HomotopyCategor
 natural transformation out of the right derived functor `RΦ₀` restricting to
 `derivedPushComparison` on complexes. -/
 def derivedPushTrans (τ : Φ₀ ⟶ P ⋙ Φ) :
-    Φ₀.rightDerivedFunctorPlus ⟶ P.mapDerivedCategoryPlus ⋙ Φ.rightDerivedFunctorPlus :=
+    Φ₀.rightDerivedFunctorPlus ⟶ (CategoryTheory.Functor.mapDerivedCategoryPlus P) ⋙ Φ.rightDerivedFunctorPlus :=
   Φ₀.rightDerivedFunctorPlus.rightDerivedDesc Φ₀.rightDerivedFunctorPlusUnith
     (HomotopyCategory.Plus.quasiIso C₀) _ (derivedPushComparison P τ)
 
@@ -150,15 +150,15 @@ variable {C₀ C C₀' C' : Type*} [Category* C₀] [Category* C] [Category* C�
 `e : P ⋙ U ⟶ U₀ ⋙ P'` of exact functors: `e` applied degreewise, lifted along the
 localization. -/
 def derivedCompTrans (e : P ⋙ U ⟶ U₀ ⋙ P') :
-    P.mapDerivedCategoryPlus ⋙ U.mapDerivedCategoryPlus ⟶
-      U₀.mapDerivedCategoryPlus ⋙ P'.mapDerivedCategoryPlus :=
+    (CategoryTheory.Functor.mapDerivedCategoryPlus P) ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus U) ⟶
+      (CategoryTheory.Functor.mapDerivedCategoryPlus U₀) ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus P') :=
   Localization.liftNatTrans DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso C₀)
     ((P.mapHomotopyCategoryPlus ⋙ U.mapHomotopyCategoryPlus) ⋙ DerivedCategory.Plus.Qh)
     ((U₀.mapHomotopyCategoryPlus ⋙ P'.mapHomotopyCategoryPlus) ⋙ DerivedCategory.Plus.Qh)
-    (P.mapDerivedCategoryPlus ⋙ U.mapDerivedCategoryPlus)
-    (U₀.mapDerivedCategoryPlus ⋙ P'.mapDerivedCategoryPlus)
+    ((CategoryTheory.Functor.mapDerivedCategoryPlus P) ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus U))
+    ((CategoryTheory.Functor.mapDerivedCategoryPlus U₀) ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus P'))
     (Functor.whiskerRight ((Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (P ⋙ U))).hom ≫
-      Functor.mapHomotopyCategoryPlusNatTrans e ≫
+      CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans e ≫
       (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (U₀ ⋙ P'))).inv)
       DerivedCategory.Plus.Qh)
 
@@ -167,23 +167,23 @@ target spelled through the induced functors of the four sides. -/
 abbrev compHmap (e : P ⋙ U ⟶ U₀ ⋙ P') (K : HomotopyCategory.Plus C₀) :
     U.mapHomotopyCategoryPlus.obj (P.mapHomotopyCategoryPlus.obj K) ⟶
       P'.mapHomotopyCategoryPlus.obj (U₀.mapHomotopyCategoryPlus.obj K) :=
-  (Functor.mapHomotopyCategoryPlusNatTrans e).app K
+  (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans e).app K
 
 /-- `derivedCompTrans` at a complex. -/
 theorem derivedCompTrans_app (e : P ⋙ U ⟶ U₀ ⋙ P') (K : HomotopyCategory.Plus C₀) :
     (derivedCompTrans P U U₀ P' e).app (DerivedCategory.Plus.Qh.obj K) =
-      U.mapDerivedCategoryPlus.map (P.mapDerivedCategoryPlusFactorsh.hom.app K) ≫
-        U.mapDerivedCategoryPlusFactorsh.hom.app (P.mapHomotopyCategoryPlus.obj K) ≫
+      (CategoryTheory.Functor.mapDerivedCategoryPlus U).map ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh P).hom.app K) ≫
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh U).hom.app (P.mapHomotopyCategoryPlus.obj K) ≫
         DerivedCategory.Plus.Qh.map (compHmap P U U₀ P' e K) ≫
-        P'.mapDerivedCategoryPlusFactorsh.inv.app (U₀.mapHomotopyCategoryPlus.obj K) ≫
-        P'.mapDerivedCategoryPlus.map (U₀.mapDerivedCategoryPlusFactorsh.inv.app K) := by
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh P').inv.app (U₀.mapHomotopyCategoryPlus.obj K) ≫
+        (CategoryTheory.Functor.mapDerivedCategoryPlus P').map ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh U₀).inv.app K) := by
   rw [derivedCompTrans, Localization.liftNatTrans_app]
-  change (Functor.mapDerivedCategoryPlusCompFactorsh P U).hom.app K ≫
+  change (CategoryTheory.Functor.mapDerivedCategoryPlusCompFactorsh P U).hom.app K ≫
       DerivedCategory.Plus.Qh.map (((Functor.mapHomotopyCategoryPlusCompIso
-        (Iso.refl (P ⋙ U))).hom ≫ Functor.mapHomotopyCategoryPlusNatTrans e ≫
+        (Iso.refl (P ⋙ U))).hom ≫ CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans e ≫
         (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (U₀ ⋙ P'))).inv).app K) ≫
-      (Functor.mapDerivedCategoryPlusCompFactorsh U₀ P').inv.app K = _
-  simp only [Functor.mapDerivedCategoryPlusCompFactorsh, Iso.trans_hom, Iso.trans_inv,
+      (CategoryTheory.Functor.mapDerivedCategoryPlusCompFactorsh U₀ P').inv.app K = _
+  simp only [CategoryTheory.Functor.mapDerivedCategoryPlusCompFactorsh, Iso.trans_hom, Iso.trans_inv,
     NatTrans.comp_app, Functor.isoWhiskerRight_hom, Functor.isoWhiskerLeft_hom,
     Functor.isoWhiskerRight_inv, Functor.isoWhiskerLeft_inv, Functor.whiskerRight_app,
     Functor.whiskerLeft_app, Functor.map_comp, qh_map_mapHomotopyCategoryPlusCompIso_refl_inv_app,
@@ -241,10 +241,10 @@ lemma hmap_square
       Φ₀ ⋙ V ⟶ (U₀ ⋙ P') ⋙ Ψ) = β₀ ≫ Functor.whiskerLeft U₀ σ := by
     ext X
     simpa using h X
-  have := congrArg (fun t => (Functor.mapHomotopyCategoryPlusNatTrans t).app K) hnat
-  simp only [Functor.mapHomotopyCategoryPlusNatTrans_comp_app,
-    Functor.mapHomotopyCategoryPlusNatTrans_whiskerLeft_app,
-    Functor.mapHomotopyCategoryPlusNatTrans_whiskerRight_app] at this
+  have := congrArg (fun t => (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans t).app K) hnat
+  simp only [CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans_comp_app,
+    CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans_whiskerLeft_app,
+    CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans_whiskerRight_app] at this
   exact this
 
 /-- **The derived square commutes.**  For transformations `τ : Φ₀ ⟶ P ⋙ Φ` and
@@ -257,54 +257,54 @@ theorem derivedPushTrans_baseChange
     (h : ∀ X : C₀, V.map (τ.app X) ≫ β.app (P.obj X) ≫ Ψ.map (e.app X) =
       β₀.app X ≫ σ.app (U₀.obj X))
     (X : DerivedCategory.Plus C₀) :
-    V.mapDerivedCategoryPlus.map ((derivedPushTrans P τ).app X) ≫
-        (derivedBaseChangePlus Φ Ψ V U β).app (P.mapDerivedCategoryPlus.obj X) ≫
+    (CategoryTheory.Functor.mapDerivedCategoryPlus V).map ((derivedPushTrans P τ).app X) ≫
+        (derivedBaseChangePlus Φ Ψ V U β).app ((CategoryTheory.Functor.mapDerivedCategoryPlus P).obj X) ≫
         Ψ.rightDerivedFunctorPlus.map ((derivedCompTrans P U U₀ P' e).app X) =
       (derivedBaseChangePlus Φ₀ Ψ₀ V U₀ β₀).app X ≫
-        (derivedPushTrans P' σ).app (U₀.mapDerivedCategoryPlus.obj X) := by
-  let lhs : Φ₀.rightDerivedFunctorPlus ⋙ V.mapDerivedCategoryPlus ⟶
-      U₀.mapDerivedCategoryPlus ⋙ P'.mapDerivedCategoryPlus ⋙ Ψ.rightDerivedFunctorPlus :=
-    { app X := V.mapDerivedCategoryPlus.map ((derivedPushTrans P τ).app X) ≫
-        (derivedBaseChangePlus Φ Ψ V U β).app (P.mapDerivedCategoryPlus.obj X) ≫
+        (derivedPushTrans P' σ).app ((CategoryTheory.Functor.mapDerivedCategoryPlus U₀).obj X) := by
+  let lhs : Φ₀.rightDerivedFunctorPlus ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus V) ⟶
+      (CategoryTheory.Functor.mapDerivedCategoryPlus U₀) ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus P') ⋙ Ψ.rightDerivedFunctorPlus :=
+    { app X := (CategoryTheory.Functor.mapDerivedCategoryPlus V).map ((derivedPushTrans P τ).app X) ≫
+        (derivedBaseChangePlus Φ Ψ V U β).app ((CategoryTheory.Functor.mapDerivedCategoryPlus P).obj X) ≫
         Ψ.rightDerivedFunctorPlus.map ((derivedCompTrans P U U₀ P' e).app X)
       naturality X Y f := by
         have h1 := (derivedPushTrans P τ).naturality f
-        have h2 := (derivedBaseChangePlus Φ Ψ V U β).naturality (P.mapDerivedCategoryPlus.map f)
+        have h2 := (derivedBaseChangePlus Φ Ψ V U β).naturality ((CategoryTheory.Functor.mapDerivedCategoryPlus P).map f)
         have h3 := (derivedCompTrans P U U₀ P' e).naturality f
         simp only [Functor.comp_obj, Functor.comp_map] at h1 h2 h3 ⊢
         rw [← Functor.map_comp_assoc, h1, Functor.map_comp_assoc, reassoc_of% h2,
           ← Functor.map_comp, h3, Functor.map_comp]
         simp only [Category.assoc] }
-  let rhs : Φ₀.rightDerivedFunctorPlus ⋙ V.mapDerivedCategoryPlus ⟶
-      U₀.mapDerivedCategoryPlus ⋙ P'.mapDerivedCategoryPlus ⋙ Ψ.rightDerivedFunctorPlus :=
+  let rhs : Φ₀.rightDerivedFunctorPlus ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus V) ⟶
+      (CategoryTheory.Functor.mapDerivedCategoryPlus U₀) ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus P') ⋙ Ψ.rightDerivedFunctorPlus :=
     derivedBaseChangePlus Φ₀ Ψ₀ V U₀ β₀ ≫
-      Functor.whiskerLeft U₀.mapDerivedCategoryPlus (derivedPushTrans P' σ)
+      Functor.whiskerLeft (CategoryTheory.Functor.mapDerivedCategoryPlus U₀) (derivedPushTrans P' σ)
   suffices hlr : lhs = rhs from NatTrans.congr_app hlr X
-  refine (Φ₀.rightDerivedFunctorPlus ⋙ V.mapDerivedCategoryPlus).rightDerived_ext
+  refine (Φ₀.rightDerivedFunctorPlus ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus V)).rightDerived_ext
     (derivedBaseChangePlusUnit Φ₀ V) (HomotopyCategory.Plus.quasiIso C₀) _ _ _
     (NatTrans.ext (funext fun K => ?_))
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app, lhs, rhs,
     Functor.comp_obj]
   have l1 := derivedPushTrans_fac_app P τ K
   rw [derivedPushComparison_app] at l1
-  have l2 : V.mapDerivedCategoryPlus.map
-        (Φ.rightDerivedFunctorPlus.map (P.mapDerivedCategoryPlusFactorsh.inv.app K)) ≫
+  have l2 : (CategoryTheory.Functor.mapDerivedCategoryPlus V).map
+        (Φ.rightDerivedFunctorPlus.map ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh P).inv.app K)) ≫
       (derivedBaseChangePlus Φ Ψ V U β).app
-        (P.mapDerivedCategoryPlus.obj (DerivedCategory.Plus.Qh.obj K)) =
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus P).obj (DerivedCategory.Plus.Qh.obj K)) =
       (derivedBaseChangePlus Φ Ψ V U β).app
           (DerivedCategory.Plus.Qh.obj (P.mapHomotopyCategoryPlus.obj K)) ≫
         Ψ.rightDerivedFunctorPlus.map
-          (U.mapDerivedCategoryPlus.map (P.mapDerivedCategoryPlusFactorsh.inv.app K)) :=
-    (derivedBaseChangePlus Φ Ψ V U β).naturality (P.mapDerivedCategoryPlusFactorsh.inv.app K)
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus U).map ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh P).inv.app K)) :=
+    (derivedBaseChangePlus Φ Ψ V U β).naturality ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh P).inv.app K)
   have l3 := derivedBaseChangePlus_fac Φ Ψ V U β (P.mapHomotopyCategoryPlus.obj K)
   rw [derivedBaseChangePlusAux_app'] at l3
-  have l4 : V.mapDerivedCategoryPlus.map
+  have l4 : (CategoryTheory.Functor.mapDerivedCategoryPlus V).map
         (DerivedCategory.Plus.Qh.map (pushHmap P τ K)) ≫
-      V.mapDerivedCategoryPlusFactorsh.hom.app
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh V).hom.app
         (Φ.mapHomotopyCategoryPlus.obj (P.mapHomotopyCategoryPlus.obj K)) =
-      V.mapDerivedCategoryPlusFactorsh.hom.app (Φ₀.mapHomotopyCategoryPlus.obj K) ≫
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh V).hom.app (Φ₀.mapHomotopyCategoryPlus.obj K) ≫
         DerivedCategory.Plus.Qh.map (V.mapHomotopyCategoryPlus.map (pushHmap P τ K)) :=
-    V.mapDerivedCategoryPlusFactorsh.hom.naturality (pushHmap P τ K)
+    (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh V).hom.naturality (pushHmap P τ K)
   have l5 : Ψ.rightDerivedFunctorPlusUnith.app
         (U.mapHomotopyCategoryPlus.obj (P.mapHomotopyCategoryPlus.obj K)) ≫
       Ψ.rightDerivedFunctorPlus.map (DerivedCategory.Plus.Qh.map (compHmap P U U₀ P' e K)) =
@@ -313,32 +313,32 @@ theorem derivedPushTrans_baseChange
           (P'.mapHomotopyCategoryPlus.obj (U₀.mapHomotopyCategoryPlus.obj K)) :=
     (Ψ.rightDerivedFunctorPlusUnith.naturality (compHmap P U U₀ P' e K)).symm
   have l6 : Ψ.rightDerivedFunctorPlus.map
-        (U.mapDerivedCategoryPlusFactorsh.inv.app (P.mapHomotopyCategoryPlus.obj K)) ≫
+        ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh U).inv.app (P.mapHomotopyCategoryPlus.obj K)) ≫
       Ψ.rightDerivedFunctorPlus.map
-        (U.mapDerivedCategoryPlus.map (P.mapDerivedCategoryPlusFactorsh.inv.app K)) ≫
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus U).map ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh P).inv.app K)) ≫
       Ψ.rightDerivedFunctorPlus.map
         ((derivedCompTrans P U U₀ P' e).app (DerivedCategory.Plus.Qh.obj K)) =
       Ψ.rightDerivedFunctorPlus.map (DerivedCategory.Plus.Qh.map (compHmap P U U₀ P' e K)) ≫
         Ψ.rightDerivedFunctorPlus.map
-          (P'.mapDerivedCategoryPlusFactorsh.inv.app (U₀.mapHomotopyCategoryPlus.obj K)) ≫
+          ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh P').inv.app (U₀.mapHomotopyCategoryPlus.obj K)) ≫
         Ψ.rightDerivedFunctorPlus.map
-          (P'.mapDerivedCategoryPlus.map (U₀.mapDerivedCategoryPlusFactorsh.inv.app K)) := by
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus P').map ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh U₀).inv.app K)) := by
     simp only [← Functor.map_comp]
     congr 1
     rw [derivedCompTrans_app, ← Functor.map_comp_assoc, Iso.inv_hom_id_app]
     refine Eq.trans (whisker_eq _ ?_) (Iso.inv_hom_id_app_assoc _ _ _)
-    refine Eq.trans (eq_whisker (U.mapDerivedCategoryPlus.map_id _) _) ?_
+    refine Eq.trans (eq_whisker ((CategoryTheory.Functor.mapDerivedCategoryPlus U).map_id _) _) ?_
     exact Category.id_comp _
   have r1 := derivedBaseChangePlus_fac Φ₀ Ψ₀ V U₀ β₀ K
   rw [derivedBaseChangePlusAux_app'] at r1
-  have r2 : Ψ₀.rightDerivedFunctorPlus.map (U₀.mapDerivedCategoryPlusFactorsh.inv.app K) ≫
+  have r2 : Ψ₀.rightDerivedFunctorPlus.map ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh U₀).inv.app K) ≫
       (derivedPushTrans P' σ).app
-        (U₀.mapDerivedCategoryPlus.obj (DerivedCategory.Plus.Qh.obj K)) =
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus U₀).obj (DerivedCategory.Plus.Qh.obj K)) =
       (derivedPushTrans P' σ).app
           (DerivedCategory.Plus.Qh.obj (U₀.mapHomotopyCategoryPlus.obj K)) ≫
         Ψ.rightDerivedFunctorPlus.map
-          (P'.mapDerivedCategoryPlus.map (U₀.mapDerivedCategoryPlusFactorsh.inv.app K)) :=
-    (derivedPushTrans P' σ).naturality (U₀.mapDerivedCategoryPlusFactorsh.inv.app K)
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus P').map ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh U₀).inv.app K)) :=
+    (derivedPushTrans P' σ).naturality ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh U₀).inv.app K)
   have r3 := derivedPushTrans_fac_app P' σ (U₀.mapHomotopyCategoryPlus.obj K)
   rw [derivedPushComparison_app] at r3
   have hsq := congrArg DerivedCategory.Plus.Qh.map (hmap_square P U U₀ P' V τ σ β₀ β e h K)
@@ -372,19 +372,19 @@ acyclic for `F'`.  An object `X` of `𝒜` whose image `α X` is acyclic for `F'
 the image under `β` of the unit of `RF` at `X[0]` is, up to isomorphisms, the unit of `RF'` at
 `(α X)[0]`, and `β` is conservative on `D⁺`. -/
 theorem rightAcyclic_of_rightAcyclic_baseChange (e : α ⋙ F' ≅ F ⋙ β)
-    (hacyclic : ∀ I : A, Injective I → F'.rightAcyclic (α.obj I)) (X : A)
-    (hX : F'.rightAcyclic (α.obj X)) : F.rightAcyclic X := by
+    (hacyclic : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic F' (α.obj I))) (X : A)
+    (hX : (CategoryTheory.Functor.rightAcyclic F' (α.obj X))) : (CategoryTheory.Functor.rightAcyclic F X) := by
   let K := (HomotopyCategory.Plus.singleFunctor A 0).obj X
   have hu : IsIso (F'.rightDerivedFunctorPlusUnith.app (α.mapHomotopyCategoryPlus.obj K)) :=
-    (NatTrans.isIso_app_iff_of_iso _ (α.mapHomotopyCategoryPlusObjSingleIso 0 X)).2 hX
+    (NatTrans.isIso_app_iff_of_iso _ ((CategoryTheory.Functor.mapHomotopyCategoryPlusObjSingleIso α 0 X))).2 hX
   have hb : IsIso ((derivedBaseChangePlus F F' β α e.inv).app (DerivedCategory.Plus.Qh.obj K)) := by
     rw [← derivedBaseChangePlusIso_inv α β F F' e hacyclic]
     infer_instance
   have hfac := derivedBaseChangePlus_fac F F' β α e.inv K
   rw [derivedBaseChangePlusAux_app'] at hfac
   have : IsIso (hmap β α e.inv K) := isIso_mapHomotopyCategoryPlusNatTrans_app e.inv K
-  have : IsIso (β.mapDerivedCategoryPlus.map (F.rightDerivedFunctorPlusUnith.app K)) := by
-    have h' : IsIso (β.mapDerivedCategoryPlus.map (F.rightDerivedFunctorPlusUnith.app K) ≫
+  have : IsIso ((CategoryTheory.Functor.mapDerivedCategoryPlus β).map (F.rightDerivedFunctorPlusUnith.app K)) := by
+    have h' : IsIso ((CategoryTheory.Functor.mapDerivedCategoryPlus β).map (F.rightDerivedFunctorPlusUnith.app K) ≫
         (derivedBaseChangePlus F F' β α e.inv).app (DerivedCategory.Plus.Qh.obj K)) := by
       rw [hfac]
       infer_instance

@@ -55,7 +55,7 @@ namespace Stacks.EtaleCohomology
 
 /-- An isomorphism of schemes is a universal homeomorphism. -/
 theorem universalHomeomorphism_of_isIso {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f] :
-    UniversalHomeomorphism f :=
+    AlgebraicGeometry.UniversalHomeomorphism f :=
   ⟨fun _ _ _ _ f' h => by
     have : IsIso f' := h.isIso_fst_of_isIso
     exact (TopCat.homeoOfIso (asIso f'.base)).isHomeomorph⟩
@@ -65,9 +65,9 @@ variable {k : Type u} [Field k]
 /-- **A nonempty open `U ≠ C` of a curve is a curve, and is not proper.** If `U` were proper
 over `k`, its inclusion would be proper, so `U` would be clopen in the irreducible `C`. If `U`
 had dimension zero it would be finite over `k`, hence proper. -/
-theorem isCurve_ι_of_ne_top {C : Scheme.{u}} (pC : C ⟶ Spec (.of k)) [IsCurve k pC]
+theorem isCurve_ι_of_ne_top {C : Scheme.{u}} (pC : C ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k pC]
     (U : C.Opens) (hne : (U : Set C).Nonempty) (htop : U ≠ ⊤) :
-    IsCurve k (U.ι ≫ pC) ∧ ¬ IsProper (U.ι ≫ pC) := by
+    AlgebraicGeometry.IsCurve k (U.ι ≫ pC) ∧ ¬ IsProper (U.ι ≫ pC) := by
   have : IsLocallyNoetherian C := LocallyOfFiniteType.isLocallyNoetherian pC
   have hnp : ¬ IsProper (U.ι ≫ pC) := by
     intro hp
@@ -83,31 +83,31 @@ theorem isCurve_ι_of_ne_top {C : Scheme.{u}} (pC : C ⟶ Spec (.of k)) [IsCurve
     · exact htop (SetLike.coe_injective (h.trans Opens.coe_top.symm))
   refine ⟨?_, hnp⟩
   have : Nonempty (U : Scheme.{u}) := ⟨⟨hne.some, hne.some_mem⟩⟩
-  have : IsIntegral (U : Scheme.{u}) := isIntegral_of_isOpenImmersion U.ι
+  have : AlgebraicGeometry.IsIntegral (U : Scheme.{u}) := isIntegral_of_isOpenImmersion U.ι
   have hle : topologicalKrullDim (U : Scheme.{u}) ≤ 1 :=
     (Topology.IsInducing.topologicalKrullDim_le
       U.ι.isOpenEmbedding.isEmbedding.isInducing).trans
-      (IsCurve.topologicalKrullDim_eq_one (k := k) (f := pC)).le
+      (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := pC)).le
   have h0 : 0 ≤ topologicalKrullDim (U : Scheme.{u}) := by
     have : Nonempty (IrreducibleCloseds (U : Scheme.{u})) :=
-      ⟨irreducibleClosedsOfPoint (Classical.arbitrary _)⟩
+      ⟨AlgebraicGeometry.irreducibleClosedsOfPoint (Classical.arbitrary _)⟩
     exact Order.krullDim_nonneg
   have hz : topologicalKrullDim (U : Scheme.{u}) ≠ 0 := fun hz => by
-    have : IsFinite (U.ι ≫ pC) := isFinite_of_finiteType_of_dimension_zero k _ hz
+    have : IsFinite (U.ι ≫ pC) := AlgebraicGeometry.isFinite_of_finiteType_of_dimension_zero k _ hz
     exact hnp inferInstance
   exact { topologicalKrullDim_eq_one :=
     TorsionCurveAssertions.topologicalKrullDim_eq_one_of_ne_zero h0 hle hz }
 
 /-- A curve which is affine and proper over a field does not exist: it would be finite over the
 field, hence of dimension zero. -/
-theorem not_isAffine_of_isProper {C : Scheme.{u}} (pC : C ⟶ Spec (.of k)) [IsCurve k pC]
+theorem not_isAffine_of_isProper {C : Scheme.{u}} (pC : C ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k pC]
     [IsProper pC] [IsAffine C] [IsAlgClosed k] : False := by
   have : IsFinite pC := (IsFinite.iff_isProper_and_isAffineHom.mpr ⟨inferInstance,
     inferInstance⟩)
-  have hd : DiscreteTopology C := discreteTopology_of_isFinite_over_field k pC
+  have hd : DiscreteTopology C := AlgebraicGeometry.discreteTopology_of_isFinite_over_field k pC
   have h0 : topologicalKrullDim C ≤ 0 :=
-    topologicalKrullDim_nonpos_of_isClosed_singleton fun x => isClosed_discrete _
-  have h1 := IsCurve.topologicalKrullDim_eq_one (k := k) (f := pC)
+    AlgebraicGeometry.topologicalKrullDim_nonpos_of_isClosed_singleton fun x => isClosed_discrete _
+  have h1 := AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := pC)
   rw [h1] at h0
   exact absurd h0 (by decide)
 
@@ -124,34 +124,34 @@ theorem bijective_of_subsingleton {A B : Type*} [AddCommGroup A] [AddCommGroup B
 cohomology** (the bookkeeping of the proof of Tag 0A5B). See the module docstring for the
 hypotheses. -/
 theorem constantZModAb_of_smoothCurve_computations {ℓ : ℕ} (hℓ : ℓ.Prime)
-    (hAP : ∀ (D : Scheme.{u}) (pD : D ⟶ Spec (.of k)) [IsCurve k pD],
-      IsAffine D ∨ IsProjectiveMorphism pD)
-    (hvanA : ∀ (D : Scheme.{u}) (pD : D ⟶ Spec (.of k)) [IsCurve k pD] [Smooth pD] [IsAffine D]
+    (hAP : ∀ (D : Scheme.{u}) (pD : D ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k pD],
+      IsAffine D ∨ AlgebraicGeometry.IsProjectiveMorphism pD)
+    (hvanA : ∀ (D : Scheme.{u}) (pD : D ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k pD] [Smooth pD] [IsAffine D]
       (q : ℕ), 2 ≤ q →
         Subsingleton (Sheaf.H.{u + 1} (StrongTorsionCurveAssertions.constantZModAb D ℓ) q))
-    (hvanP : ∀ (D : Scheme.{u}) (pD : D ⟶ Spec (.of k)) [IsCurve k pD] [Smooth pD]
-      [IsProjectiveVariety k pD] (q : ℕ), 3 ≤ q →
+    (hvanP : ∀ (D : Scheme.{u}) (pD : D ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k pD] [Smooth pD]
+      [AlgebraicGeometry.IsProjectiveVariety k pD] (q : ℕ), 3 ≤ q →
         Subsingleton (Sheaf.H.{u + 1} (StrongTorsionCurveAssertions.constantZModAb D ℓ) q))
-    (hvanp : ℓ = ringExpChar k → ∀ (D : Scheme.{u}) (pD : D ⟶ Spec (.of k)) [IsCurve k pD]
+    (hvanp : ℓ = ringExpChar k → ∀ (D : Scheme.{u}) (pD : D ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k pD]
       [Smooth pD] (q : ℕ), 2 ≤ q →
         Subsingleton (Sheaf.H.{u + 1} (StrongTorsionCurveAssertions.constantZModAb D ℓ) q))
-    (hfinP : ∀ (D : Scheme.{u}) (pD : D ⟶ Spec (.of k)) [IsCurve k pD] [Smooth pD]
-      [IsProjectiveVariety k pD] (q : ℕ),
+    (hfinP : ∀ (D : Scheme.{u}) (pD : D ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k pD] [Smooth pD]
+      [AlgebraicGeometry.IsProjectiveVariety k pD] (q : ℕ),
         Finite (Sheaf.H.{u + 1} (StrongTorsionCurveAssertions.constantZModAb D ℓ) q))
-    (hfinA : ℓ ≠ ringExpChar k → ∀ (D : Scheme.{u}) (pD : D ⟶ Spec (.of k)) [IsCurve k pD]
+    (hfinA : ℓ ≠ ringExpChar k → ∀ (D : Scheme.{u}) (pD : D ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k pD]
       [Smooth pD] [IsAffine D] (q : ℕ),
         Finite (Sheaf.H.{u + 1} (StrongTorsionCurveAssertions.constantZModAb D ℓ) q))
-    (hbc : ∀ (D : Scheme.{u}) (pD : D ⟶ Spec (.of k)) [IsCurve k pD] [Smooth pD],
+    (hbc : ∀ (D : Scheme.{u}) (pD : D ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k pD] [Smooth pD],
       (ℓ ≠ ringExpChar k ∨ IsProper pD) →
       ∀ (k' : Type u) [Field k'] [Algebra k k'] [IsAlgClosed k']
         [HasExt.{u + 1}
           (Sheaf (scalarExtension k k' pD).smallEtaleTopology AddCommGrpCat.{u + 1})]
         (q : ℕ), Function.Bijective (etaleCohomologyRestrictionMap.{u, u + 1, u + 1}
           (scalarExtensionFst k k' pD) (StrongTorsionCurveAssertions.constantZModAb D ℓ) q))
-    (C : Scheme.{u}) (pC : C ⟶ Spec (.of k)) [IsCurve k pC] [Smooth pC] :
+    (C : Scheme.{u}) (pC : C ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k pC] [Smooth pC] :
     TorsionCurveAssertions pC (StrongTorsionCurveAssertions.constantZModAb C ℓ) := by
   have : NeZero ℓ := ⟨hℓ.ne_zero⟩
-  have : IsNoetherian C := isNoetherian_of_finiteType pC
+  have : AlgebraicGeometry.IsNoetherian C := isNoetherian_of_finiteType pC
   set F := StrongTorsionCurveAssertions.constantZModAb C ℓ
   have hℓF : ℓ • 𝟙 F = 0 := nsmul_id_constantSheaf_zmod.{u + 1} ℓ C.smallEtaleTopology
   -- the degenerate cases: the zero sheaf
@@ -174,8 +174,8 @@ theorem constantZModAb_of_smoothCurve_computations {ℓ : ℕ} (hℓ : ℓ.Prime
     exact isZero_of_locallyKilledBy_of_nsmul_id_eq_zero C.smallEtaleTopology
       (fun n hn => hlp ▸ hn.2) ht hℓF
   -- the projective case
-  have hAP' : IsAffine C ∨ IsProjectiveVariety k pC := (hAP C pC).imp_right fun h => ⟨h⟩
-  have hproper : IsProper pC → IsProjectiveVariety k pC := fun hp =>
+  have hAP' : IsAffine C ∨ AlgebraicGeometry.IsProjectiveVariety k pC := (hAP C pC).imp_right fun h => ⟨h⟩
+  have hproper : IsProper pC → AlgebraicGeometry.IsProjectiveVariety k pC := fun hp =>
     hAP'.resolve_left fun _ => have := hp; (not_isAffine_of_isProper pC).elim
   refine
     { vanishing := fun q hq => ?_
@@ -228,7 +228,7 @@ theorem constantZModAb_of_smoothCurve_computations {ℓ : ℕ} (hℓ : ℓ.Prime
         have hA : IsAffine (U : Scheme.{u}) := by
           rcases hAP U (U.ι ≫ pC) with hA | hP
           · exact hA
-          · exact (hnp (isProper_of_isProjectiveMorphism _ hP)).elim
+          · exact (hnp (AlgebraicGeometry.isProper_of_isProjectiveMorphism _ hP)).elim
         have h := hvanA U (U.ι ≫ pC) 2 le_rfl
         exact Stacks.CohomologyVanishing.subsingleton_ext_of_iso_target
           ((etaleRestrictionConstantSheafIso U.ι _).symm ≪≫
@@ -242,12 +242,12 @@ theorem constantZModAb_of_smoothCurve_computations {ℓ : ℕ} (hℓ : ℓ.Prime
 cohomology of `Z/ℓ` on smooth curves: the components of a normal curve
 (`constantZModAb_of_smoothCurve`) and then `constantZModAb_of_smoothCurve_computations`. -/
 theorem constantZModAb_of_isNormal_of_computations
-    (hcomp : ∀ {ℓ : ℕ}, ℓ.Prime → ∀ (C : Scheme.{u}) (pC : C ⟶ Spec (.of k)) [IsCurve k pC]
+    (hcomp : ∀ {ℓ : ℕ}, ℓ.Prime → ∀ (C : Scheme.{u}) (pC : C ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k pC]
       [Smooth pC], TorsionCurveAssertions pC (StrongTorsionCurveAssertions.constantZModAb C ℓ))
     {ℓ : ℕ} (hℓ : ℓ.Prime) (Yb : Scheme.{u}) (pY : Yb ⟶ Spec (.of k)) [IsSeparated pY]
     [LocallyOfFiniteType pY] [QuasiCompact pY]
     [HasExt.{u + 1} (Sheaf Yb.smallEtaleTopology AddCommGrpCat.{u + 1})]
-    (hdim : topologicalKrullDim Yb ≤ 1) (hN : IsNormal Yb) :
+    (hdim : topologicalKrullDim Yb ≤ 1) (hN : AlgebraicGeometry.IsNormal Yb) :
     TorsionCurveAssertions pY (StrongTorsionCurveAssertions.constantZModAb Yb ℓ) :=
   constantZModAb_of_smoothCurve hℓ (fun C pC _ _ => hcomp hℓ C pC) pY hdim hN
 

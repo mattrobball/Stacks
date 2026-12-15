@@ -78,11 +78,11 @@ degree-`q` higher direct image along the structure morphism of multiplication by
 where `b` is a multidegree of total degree `e₁` and `g` is any integer equal to `e₁ + d`. -/
 def rightDerivedPlusMulMonomial (n : ℕ) (S : Scheme.{u}) (q : ℤ) {e₁ : ℤ}
     (b : MonomialIndex.{u} n e₁) (d g : ℤ) (hg : e₁ + d = g) :
-    ((Scheme.Modules.pushforward (projectiveSpaceOver n S ↘ S)).rightDerivedPlus q).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (projectiveSpaceOver n S ↘ S)) q)).obj
         (twistOver n S d) ⟶
-      ((Scheme.Modules.pushforward (projectiveSpaceOver n S ↘ S)).rightDerivedPlus q).obj
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (projectiveSpaceOver n S ↘ S)) q)).obj
         (twistOver n S g) :=
-  ((Scheme.Modules.pushforward (projectiveSpaceOver n S ↘ S)).rightDerivedPlus q).map
+  ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (projectiveSpaceOver n S ↘ S)) q)).map
     (twistOverMulMonomial n S b d g hg)
 
 /-- **The monomial actions on the higher direct images compose by adding the multidegrees.** -/
@@ -92,10 +92,10 @@ theorem rightDerivedPlusMulMonomial_comp (n : ℕ) (S : Scheme.{u}) (q : ℤ) {e
     rightDerivedPlusMulMonomial n S q b d g hg ≫ rightDerivedPlusMulMonomial n S q c g h hh =
       rightDerivedPlusMulMonomial n S q (MonomialIndex.add b c) d h (by omega) :=
   Eq.trans
-    (((Scheme.Modules.pushforward (projectiveSpaceOver n S ↘ S)).rightDerivedPlus q).map_comp
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (projectiveSpaceOver n S ↘ S)) q)).map_comp
       (twistOverMulMonomial n S b d g hg) (twistOverMulMonomial n S c g h hh)).symm
-    (congrArg (fun z => ((Scheme.Modules.pushforward
-        (projectiveSpaceOver n S ↘ S)).rightDerivedPlus q).map z)
+    (congrArg (fun z => ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+        (projectiveSpaceOver n S ↘ S)) q)).map z)
       (twistOverMulMonomial_comp n S b c d g h hg hh))
 
 end Stacks.AlgebraicGeometry.ProjectiveSpaceHigherDirectImage

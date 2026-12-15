@@ -51,8 +51,9 @@ instance, as elsewhere in this directory.
 
 @[expose] public section
 
-open CategoryTheory CochainComplex CochainComplex.HomComplex
-open scoped TensorProduct DirectSum
+namespace Stacks
+open CategoryTheory _root_.CochainComplex CochainComplex.HomComplex
+open scoped TensorProduct _root_.DirectSum
 
 universe u v
 
@@ -515,3 +516,4 @@ noncomputable def tensorHomEquiv (Q : CochainComplex (ModuleCat.{u} R) ℤ) :
     exact tensorDesc_apply M' M Q b p q n hpq x y
 
 end DifferentialGraded
+end Stacks

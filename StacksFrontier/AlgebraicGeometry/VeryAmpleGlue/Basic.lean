@@ -62,9 +62,9 @@ variable {X S : Scheme.{u}}
 sections, is separated. -/
 theorem isSeparated_of_generatesStalks (g : X ⟶ S) {L : X.Modules} [IsInvertibleModule X L]
     {n : ℕ} (t : Fin (n + 1) → Γ(L, ⊤)) (ht : GeneratesStalks t)
-    (himm : ∀ p : X ⟶ projectiveSpaceOver n S,
-      p ≫ pullback.fst (terminal.from S) (terminal.from (projectiveSpaceAtUniverse.{u} n)) = g →
-      (∀ i, (nvCover t i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+    (himm : ∀ p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S,
+      p ≫ pullback.fst (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = g →
+      (∀ i, (nvCover t i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
         Stacks.SectionsToProjectiveSpace.toProjectiveSpaceAtUniverse (chartRatio t i)
           (span_range_chartRatio t i)) →
       IsImmersion p) :
@@ -86,10 +86,10 @@ theorem isRelativelyVeryAmple_of_cover (f : X ⟶ S) (M : X.Modules) [IsInvertib
     (hcov : ⨆ j, V j = ⊤) (n : ι → ℕ) (N : ∀ j, (f ⁻¹ᵁ V j).toScheme.Modules)
     [∀ j, IsInvertibleModule (f ⁻¹ᵁ V j).toScheme (N j)]
     (t : ∀ j, Fin (n j + 1) → Γ(N j, ⊤)) (ht : ∀ j, GeneratesStalks (t j))
-    (himm : ∀ j (p : (f ⁻¹ᵁ V j).toScheme ⟶ projectiveSpaceOver (n j) (V j).toScheme),
-      p ≫ pullback.fst (terminal.from _) (terminal.from (projectiveSpaceAtUniverse.{u} (n j))) =
+    (himm : ∀ j (p : (f ⁻¹ᵁ V j).toScheme ⟶ AlgebraicGeometry.projectiveSpaceOver (n j) (V j).toScheme),
+      p ≫ pullback.fst (terminal.from _) (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} (n j))) =
         f ∣_ V j →
-      (∀ i, (nvCover (t j) i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse (n j) _ =
+      (∀ i, (nvCover (t j) i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse (n j) _ =
         Stacks.SectionsToProjectiveSpace.toProjectiveSpaceAtUniverse (chartRatio (t j) i)
           (span_range_chartRatio (t j) i)) →
       IsImmersion p)
@@ -125,18 +125,18 @@ theorem isRelativelyVeryAmple_of_cover (f : X ⟶ S) (M : X.Modules) [IsInvertib
   choose σ hσ using hσ
   let a : ∀ j, Fin (n j + 1) → A.grading (V j) 1 := fun j k =>
     (A.componentEquiv (V j) 1).symm
-      (Scheme.Modules.Hom.app (Scheme.Modules.symmetricAlgebraGen S E) (V j) (σ j k))
+      (Scheme.Modules.Hom.app (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen S E) (V j) (σ j k))
   have hval : ∀ j k, (Φ j).hom.app ⊤ ((Q.affineDatum (V j)).toFun 1 (a j k)) = t j k := by
     intro j k
     have h1 : A.componentEquiv (V j) 1 (a j k) =
-        Scheme.Modules.Hom.app (Scheme.Modules.symmetricAlgebraGen S E) (V j) (σ j k) :=
+        Scheme.Modules.Hom.app (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen S E) (V j) (σ j k) :=
       AddEquiv.apply_symm_apply _ _
     rw [GradedPowerMap.affineDatum_toFun_apply, h1]
     change (Φ j).hom.app ⊤
       (Stacks.AlgebraicGeometry.ProjChartRatioPullbackLocalMul.restrictPowSection M (f ⁻¹ᵁ V j) 1
         ((Stacks.RelativeAmple.directImagePowerMap f M).value 1 (V j)
           (((Stacks.QuasiProjectiveCompactification.symLift E B (𝟙 E)).app 1).app (V j)
-            (Scheme.Modules.Hom.app (Scheme.Modules.symmetricAlgebraGen S E) (V j) (σ j k))))) = _
+            (Scheme.Modules.Hom.app (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen S E) (V j) (σ j k))))) = _
     rw [Stacks.QuasiProjectiveCompactification.symLift_app_one_symmetricAlgebraGen E B (𝟙 E)]
     exact hσ j k
   have hcharts := Stacks.QuasiProjectiveCompactification.chartsAreImmersions_of_cover Q V hV hcov

@@ -62,13 +62,15 @@ reason.
 * [Stacks Project, Tag 08PF](https://stacks.math.columbia.edu/tag/08PF)
 -/
 
+namespace Stacks
 attribute [local instance] CommAlgCat.polynomialStar_isContinuous
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 universe m u
 
@@ -185,3 +187,4 @@ theorem polynomialAbelianLowerShriek_preservesColimitsOfShape {K : Type*} [Categ
 end CommAlgCat
 
 end
+end Stacks

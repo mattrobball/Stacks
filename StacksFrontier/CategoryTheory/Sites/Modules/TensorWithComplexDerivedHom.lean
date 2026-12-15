@@ -721,12 +721,13 @@ apart does not exist, since the ambient module category of the tensor products i
 * [Stacks Project, Tag 0A8Z](https://stacks.math.columbia.edu/tag/0A8Z)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -1009,3 +1010,4 @@ def tensorWithComplexDerivedHomTargetExtEquiv
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

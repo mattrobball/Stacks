@@ -74,7 +74,7 @@ theorem exists_mem_polyGradingOne_notMem [Infinite k] {ι : Type v} [Finite ι]
   classical
   set V : Submodule k (MvPolynomial (Fin (n + 1)) k) := polyGrading k n 1
   set ys : Option ι → ProjectiveSpectrum (polyGrading k n) :=
-    fun j ↦ j.elim (genericPoint k n) xs
+    fun j ↦ j.elim (ProjPolyChart.genericPoint k n) xs
   set p : Option ι → Submodule k V := fun j ↦
     Submodule.comap V.subtype (Submodule.restrictScalars k (ys j).asHomogeneousIdeal.toIdeal)
   have hne : ∀ j, p j ≠ ⊤ := by
@@ -84,7 +84,7 @@ theorem exists_mem_polyGradingOne_notMem [Infinite k] {ι : Type v} [Finite ι]
         k n (ys j)
     exact hi (htop ▸ Submodule.mem_top : (⟨MvPolynomial.X i, X_mem_one k n i⟩ : V) ∈ p j)
   obtain ⟨w, hw⟩ := Submodule.exists_forall_notMem_of_forall_ne_top p hne
-  have hgen : (w : MvPolynomial (Fin (n + 1)) k) ∉ (genericPoint k n).asHomogeneousIdeal :=
+  have hgen : (w : MvPolynomial (Fin (n + 1)) k) ∉ (ProjPolyChart.genericPoint k n).asHomogeneousIdeal :=
     hw none
   exact ⟨w.val, w.property, fun h0 ↦ hgen (h0 ▸ HomogeneousIdeal.mem_iff.mp (Submodule.zero_mem _)),
     fun j ↦ hw (some j)⟩
@@ -93,7 +93,7 @@ theorem exists_mem_polyGradingOne_notMem [Infinite k] {ι : Type v} [Finite ι]
 
 /-- The associated points of a coherent module on `ℙⁿ_k` form a finite set. -/
 theorem finite_associatedPoints (F : (AlgebraicGeometry.Proj (polyGrading k n)).Modules)
-    [F.IsCoherent] : (Stacks.Divisors.associatedPoints F).Finite := by
+    [(Root.SheafOfModules.IsCoherent F)] : (Stacks.Divisors.associatedPoints F).Finite := by
   have h := AlgebraicGeometry.associatedPoints_inter_finite F ⊤
     (by simpa using (isCompact_univ (X := ↥(AlgebraicGeometry.Proj (polyGrading k n)))))
   simpa using h
@@ -104,7 +104,7 @@ nonvanishing locus contains every associated point of `ℱ`. -/
 @[stacks 08A0 "the choice of the hyperplane section — a nonzero `s` vanishing at no associated \
 point of `ℱ`, which is the one step needing `k` infinite; not the exact sequence"]
 theorem exists_homogeneousSection_nonvanishing [Infinite k]
-    (F : (AlgebraicGeometry.Proj (polyGrading k n)).Modules) [F.IsCoherent] :
+    (F : (AlgebraicGeometry.Proj (polyGrading k n)).Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ (f : MvPolynomial (Fin (n + 1)) k) (hf : f ∈ polyGrading k n 1), f ≠ 0 ∧
       (homogeneousSection (polyGrading k n) f hf).eval (op ⊤) ≠ 0 ∧
       Stacks.Divisors.associatedPoints F ⊆
@@ -121,7 +121,7 @@ theorem exists_homogeneousSection_nonvanishing [Infinite k]
     basicOpen_le_nonvanishingOpen_homogeneousSection (polyGrading k n) f hf
       ((ProjectiveSpectrum.mem_basicOpen (polyGrading k n) f x).mpr hx)
   exact ⟨f, hf, hf0, fun hzero ↦
-    key (genericPoint k n) (mt (eq_zero_of_mem_bot k n) hf0) (by simp [hzero]),
+    key (ProjPolyChart.genericPoint k n) (mt (eq_zero_of_mem_bot k n) hf0) (by simp [hzero]),
     fun x hx ↦ key x (hfx ⟨x, hx⟩)⟩
 
 /-! ### The short exact sequence of [Stacks, Tag 08A0] -/
@@ -136,7 +136,7 @@ attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModul
   Stacks.SheafInternalHom.schemeMonoidalCategory
   Stacks.SectionRingGeometric.schemeBraidedCategory
 
-open CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow
 open Stacks.AlgebraicGeometry.ProjectiveSpaceSectionMultiplication
 open Stacks.RelativeVeryAmple

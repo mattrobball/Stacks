@@ -69,7 +69,7 @@ universe u v w
 
 attribute [local instance] HasDerivedCategory.standard
 
-private lemma homology_subsingleton_of_nullHomotopic
+private lemma _root_.Stacks.Cech.homology_subsingleton_of_nullHomotopic
     {R : Type u} [CommRing R] {K : CochainComplex (ModuleCat.{v} R) ℕ}
     (h : Nonempty (Homotopy (𝟙 K) 0)) (n : ℕ) : Subsingleton (K.homology n) := by
   rw [subsingleton_iff_forall_eq 0]
@@ -81,38 +81,38 @@ private lemma homology_subsingleton_of_nullHomotopic
   exact LinearMap.congr_fun hh' x
 
 set_option backward.isDefEq.respectTransparency false in
-private lemma cechComplexBaseChange_d_hom
+private lemma _root_.Stacks.Cech.cechComplexBaseChange_d_hom
     {R : Type u} [CommRing R] {S : Type w} [CommRing S] [Algebra R S]
     {r : ℕ} (f : Fin r → R) (M : Type v) [AddCommGroup M] [Module R M] (a b : ℕ) :
     ((Stacks.CechBaseChange.cechComplexBaseChange f M S).d a b).hom =
-      LinearMap.baseChange S ((Cech.cechComplex f M).d a b).hom := by
+      LinearMap.baseChange S ((Stacks.Root.Cech.cechComplex f M).d a b).hom := by
   by_cases h : (ComplexShape.up ℕ).Rel a b
   · obtain rfl : b = a + 1 := h.symm
-    simp only [Stacks.CechBaseChange.cechComplexBaseChange, Cech.cechComplex, CochainComplex.of_d,
+    simp only [Stacks.CechBaseChange.cechComplexBaseChange, Stacks.Root.Cech.cechComplex, CochainComplex.of_d,
       ModuleCat.hom_ofHom]
   · rw [HomologicalComplex.shape _ _ _ h, HomologicalComplex.shape _ _ _ h,
       ModuleCat.hom_zero]
-    change (0 : TensorProduct R S (Cech.cechTerm f M a) →ₗ[S]
-      TensorProduct R S (Cech.cechTerm f M b)) = LinearMap.baseChange S 0
+    change (0 : TensorProduct R S (Stacks.Root.Cech.cechTerm f M a) →ₗ[S]
+      TensorProduct R S (Stacks.Root.Cech.cechTerm f M b)) = LinearMap.baseChange S 0
     exact LinearMap.baseChange_zero.symm
 
-private lemma cech_baseChange_homology_linearEquiv
+private lemma _root_.Stacks.Cech.cech_baseChange_homology_linearEquiv
     {R : Type u} [CommRing R] {S : Type w} [CommRing S] [Algebra R S] [Module.Flat R S]
     {r : ℕ} (f : Fin r → R) (M : Type v) [AddCommGroup M] [Module R M] (n : ℕ) :
     Nonempty
       ((Stacks.CechBaseChange.cechComplexBaseChange f M S).homology n ≃ₗ[S]
-        (S ⊗[R] ((Cech.cechComplex f M).homology n))) := by
-  let C := Cech.cechComplex f M
+        (S ⊗[R] ((Stacks.Root.Cech.cechComplex f M).homology n))) := by
+  let C := Stacks.Root.Cech.cechComplex f M
   let C' := Stacks.CechBaseChange.cechComplexBaseChange f M S
   have hf : ((C'.sc n).f).hom = LinearMap.baseChange S ((C.sc n).f).hom :=
-    cechComplexBaseChange_d_hom f M _ _
+    Stacks.Cech.cechComplexBaseChange_d_hom f M _ _
   have hg : ((C'.sc n).g).hom = LinearMap.baseChange S ((C.sc n).g).hom :=
-    cechComplexBaseChange_d_hom f M _ _
+    Stacks.Cech.cechComplexBaseChange_d_hom f M _ _
   have hz' : ∀ x, ((C'.sc n).f).hom x ∈ LinearMap.ker ((C'.sc n).g).hom :=
     fun x ↦ LinearMap.mem_ker.mpr (ShortComplex.zero_apply (C'.sc n) x)
   have hz : ∀ x, ((C.sc n).f).hom x ∈ LinearMap.ker ((C.sc n).g).hom :=
     fun x ↦ LinearMap.mem_ker.mpr (ShortComplex.zero_apply (C.sc n) x)
-  obtain ⟨e⟩ := KoszulC.flat_homology_baseChange_of_linearEquiv
+  obtain ⟨e⟩ := Stacks.KoszulC.flat_homology_baseChange_of_linearEquiv
     ((C.sc n).f).hom ((C.sc n).g).hom ((C'.sc n).f).hom ((C'.sc n).g).hom
     (LinearEquiv.refl S _) (LinearEquiv.refl S _) (LinearEquiv.refl S _)
     (fun x ↦ LinearMap.congr_fun hf x) (fun x ↦ LinearMap.congr_fun hg x) hz' hz
@@ -120,11 +120,11 @@ private lemma cech_baseChange_homology_linearEquiv
     (TensorProduct.AlgebraTensorModule.congr (LinearEquiv.refl S S)
       ((C.sc n).moduleCatHomologyIso).toLinearEquiv.symm))⟩
 
-private lemma cech_localized_homology_subsingleton
+private lemma _root_.Stacks.Cech.cech_localized_homology_subsingleton
     {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R)
     (M : Type v) [AddCommGroup M] [Module R M] (i : Fin r) (n : ℕ) :
     Subsingleton
-      ((Localization.Away (f i)) ⊗[R] ((Cech.cechComplex f M).homology n)) := by
+      ((Localization.Away (f i)) ⊗[R] ((Stacks.Root.Cech.cechComplex f M).homology n)) := by
   let S := Localization.Away (f i)
   let g : Fin r → S := fun j ↦ algebraMap R S (f j)
   have hi : IsUnit (g i) := IsLocalization.map_units S ⟨f i, Submonoid.mem_powers _⟩
@@ -132,24 +132,24 @@ private lemma cech_localized_homology_subsingleton
   let F := ModuleCat.uliftFunctor.{u, max v u} S
   have ht : Subsingleton
       (((F.mapHomologicalComplex (ComplexShape.up ℕ)).obj
-        (Cech.cechComplex g (S ⊗[R] M))).homology n) :=
-    homology_subsingleton_of_nullHomotopic ⟨F.mapHomotopy hc⟩ n
+        (Stacks.Root.Cech.cechComplex g (S ⊗[R] M))).homology n) :=
+    Stacks.Cech.homology_subsingleton_of_nullHomotopic ⟨F.mapHomotopy hc⟩ n
   obtain ⟨e, -⟩ := Stacks.CechBaseChange.exists_cechComplexBaseChange_iso f M S
   have hs : Subsingleton ((Stacks.CechBaseChange.cechComplexBaseChange f M S).homology n) := by
     let eh := (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℕ) n).mapIso e
     have ht' : Subsingleton
         ((Stacks.CechBaseChange.cechComplexBaseChangeTarget f M S).homology n) := ht
     exact eh.toLinearEquiv.toEquiv.subsingleton_congr.mpr ht'
-  obtain ⟨eb⟩ := cech_baseChange_homology_linearEquiv (S := S) f M n
+  obtain ⟨eb⟩ := Stacks.Cech.cech_baseChange_homology_linearEquiv (S := S) f M n
   exact eb.symm.toEquiv.subsingleton
 
-private lemma cech_homology_power_torsion
+private lemma _root_.Stacks.Cech.cech_homology_power_torsion
     {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R)
     (M : Type v) [AddCommGroup M] [Module R M] (i : Fin r) (n : ℕ)
-    (x : (Cech.cechComplex f M).homology n) :
+    (x : (Stacks.Root.Cech.cechComplex f M).homology n) :
     ∃ k : ℕ, 0 < k ∧ f i ^ k • x = 0 := by
-  have hs := cech_localized_homology_subsingleton f M i n
-  have ht : ∀ x : (Cech.cechComplex f M).homology n,
+  have hs := Stacks.Cech.cech_localized_homology_subsingleton f M i n
+  have ht : ∀ x : (Stacks.Root.Cech.cechComplex f M).homology n,
       ∃ s : R, s ∈ Submonoid.powers (f i) ∧ s • x = 0 :=
     (IsLocalizedModule.subsingleton_iff (Submonoid.powers (f i))
       (TensorProduct.mk R (Localization.Away (f i)) _ 1)).mp hs
@@ -157,7 +157,7 @@ private lemma cech_homology_power_torsion
   exact ⟨k + 1, Nat.succ_pos _, by
     simpa [pow_succ', mul_smul] using congrArg (fun y ↦ f i • y) hk⟩
 
-private lemma homology_subsingleton_of_X
+private lemma _root_.Stacks.Cech.homology_subsingleton_of_X
     {R : Type u} [CommRing R] {I : Type*} {c : ComplexShape I}
     (K : HomologicalComplex (ModuleCat.{v} R) c) (i : I) [Subsingleton (K.X i)] :
     Subsingleton (K.homology i) := by
@@ -165,37 +165,37 @@ private lemma homology_subsingleton_of_X
   exact IsZero.of_epi (K.homologyπ i)
     (IsZero.of_mono (K.iCycles i) (ModuleCat.isZero_iff_subsingleton.mpr inferInstance))
 
-private lemma cechTerm_subsingleton_of_lt
+private lemma _root_.Stacks.Cech.cechTerm_subsingleton_of_lt
     {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R)
     (M : Type v) [AddCommGroup M] [Module R M] {n : ℕ} (h : r < n) :
-    Subsingleton (Cech.cechTerm f M n) := by
+    Subsingleton (Stacks.Root.Cech.cechTerm f M n) := by
   refine ⟨fun x y ↦ DirectSum.ext fun s ↦ ?_⟩
   have hs := Finset.card_le_univ s.val
   simp only [Fintype.card_fin] at hs
   omega
 
-private lemma extend_homology_subsingleton
+private lemma _root_.Stacks.Cech.extend_homology_subsingleton
     {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R)
     (M : Type v) [AddCommGroup M] [Module R M] (n : ℕ)
-    (h : Subsingleton ((Cech.cechComplex f M).homology n)) :
+    (h : Subsingleton ((Stacks.Root.Cech.cechComplex f M).homology n)) :
     Subsingleton
-      (((Cech.cechComplex f M).extend ComplexShape.embeddingUpNat).homology (n : ℤ)) :=
-  (HomologicalComplex.extendHomologyIso (Cech.cechComplex f M) ComplexShape.embeddingUpNat
+      (((Stacks.Root.Cech.cechComplex f M).extend ComplexShape.embeddingUpNat).homology (n : ℤ)) :=
+  (HomologicalComplex.extendHomologyIso (Stacks.Root.Cech.cechComplex f M) ComplexShape.embeddingUpNat
     (j := n) (j' := (n : ℤ)) (by simp)).toLinearEquiv.toEquiv.subsingleton
 
-private lemma extend_homology_power_torsion
+private lemma _root_.Stacks.Cech.extend_homology_power_torsion
     {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R)
     (M : Type v) [AddCommGroup M] [Module R M] (i : Fin r) (n : ℕ)
-    (x : ((Cech.cechComplex f M).extend ComplexShape.embeddingUpNat).homology (n : ℤ)) :
+    (x : ((Stacks.Root.Cech.cechComplex f M).extend ComplexShape.embeddingUpNat).homology (n : ℤ)) :
     ∃ k : ℕ, 0 < k ∧ f i ^ k • x = 0 := by
-  let e := HomologicalComplex.extendHomologyIso (Cech.cechComplex f M)
+  let e := HomologicalComplex.extendHomologyIso (Stacks.Root.Cech.cechComplex f M)
     ComplexShape.embeddingUpNat (j := n) (j' := (n : ℤ)) (by simp)
-  obtain ⟨k, hk, hx⟩ := cech_homology_power_torsion f M i n (e.hom.hom x)
+  obtain ⟨k, hk, hx⟩ := Stacks.Cech.cech_homology_power_torsion f M i n (e.hom.hom x)
   refine ⟨k, hk, ?_⟩
   apply e.toLinearEquiv.injective
   simpa using hx
 
-private lemma localized_smul_bijective
+private lemma _root_.Stacks.Cech.localized_smul_bijective
     {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M]
     (S : Submonoid R) (g : R)
     (h : Function.Bijective (algebraMap R (Module.End R M) g)) :
@@ -214,44 +214,44 @@ private lemma localized_smul_bijective
   exact ⟨IsLocalizedModule.map_injective S l l _ h.1,
     IsLocalizedModule.map_surjective S l l _ h.2⟩
 
-private lemma cechTerm_smul_bijective
+private lemma _root_.Stacks.Cech.cechTerm_smul_bijective
     {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R)
     (M : Type v) [AddCommGroup M] [Module R M] (g : R)
     (h : Function.Bijective (algebraMap R (Module.End R M) g)) (n : ℕ) :
-    Function.Bijective (algebraMap R (Module.End R (Cech.cechTerm f M n)) g) := by
-  let e : Cech.cechTerm f M n ≃ₗ[R] Cech.cechTerm f M n :=
+    Function.Bijective (algebraMap R (Module.End R (Stacks.Root.Cech.cechTerm f M n)) g) := by
+  let e : Stacks.Root.Cech.cechTerm f M n ≃ₗ[R] Stacks.Root.Cech.cechTerm f M n :=
     DFinsupp.mapRange.linearEquiv fun s ↦
       LinearEquiv.ofBijective
-        (algebraMap R (Module.End R (Cech.cechMod f M s.val)) g)
-        (localized_smul_bijective (Cech.cechSub f s.val) g h)
-  have he : e.toLinearMap = algebraMap R (Module.End R (Cech.cechTerm f M n)) g :=
+        (algebraMap R (Module.End R (Stacks.Cech.cechMod f M s.val)) g)
+        (Stacks.Cech.localized_smul_bijective (Stacks.Cech.cechSub f s.val) g h)
+  have he : e.toLinearMap = algebraMap R (Module.End R (Stacks.Root.Cech.cechTerm f M n)) g :=
     LinearMap.ext fun x ↦ DFinsupp.ext fun s ↦ rfl
   rw [← he]
   exact e.bijective
 
-private lemma cech_homology_smul_injective
+private lemma _root_.Stacks.Cech.cech_homology_smul_injective
     {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R)
     (M : Type v) [AddCommGroup M] [Module R M] (g : R)
     (h : Function.Bijective (algebraMap R (Module.End R M) g)) (n : ℕ) :
     Function.Injective
-      (algebraMap R (Module.End R ((Cech.cechComplex f M).homology n)) g) := by
-  let C := Cech.cechComplex f M
+      (algebraMap R (Module.End R ((Stacks.Root.Cech.cechComplex f M).homology n)) g) := by
+  let C := Stacks.Root.Cech.cechComplex f M
   let φ : C ⟶ C := g • 𝟙 C
   let (p : ℕ) : IsIso (φ.f p) := by
     rw [ConcreteCategory.isIso_iff_bijective]
     have he : (φ.f p).hom =
-        algebraMap R (Module.End R (Cech.cechTerm f M p)) g := by
+        algebraMap R (Module.End R (Stacks.Root.Cech.cechTerm f M p)) g := by
       ext x
       rfl
     change Function.Bijective (φ.f p).hom
     rw [he]
-    exact cechTerm_smul_bijective f M g h p
+    exact Stacks.Cech.cechTerm_smul_bijective f M g h p
   let : IsIso φ := HomologicalComplex.Hom.isIso_of_components φ
   have hi := (ConcreteCategory.bijective_of_isIso
     (HomologicalComplex.homologyMap φ n)).injective
   change Function.Injective (HomologicalComplex.homologyMap φ n).hom at hi
   have he : (HomologicalComplex.homologyMap φ n).hom =
-      algebraMap R (Module.End R ((Cech.cechComplex f M).homology n)) g := by
+      algebraMap R (Module.End R ((Stacks.Root.Cech.cechComplex f M).homology n)) g := by
     let F := HomologicalComplex.shortComplexFunctor (ModuleCat R) (ComplexShape.up ℕ) n
     have hsc : F.map φ = g • F.map (𝟙 C) := by
       ext <;> rfl
@@ -267,11 +267,11 @@ on every cohomology class; its support lies in the common zero locus of the chos
 elements; and all cohomology vanishes when an element of their generated ideal
 acts invertibly on the coefficient module. -/
 @[stacks 0G6K]
-theorem cechComplex_homology_torsion_support_vanishes
+theorem _root_.Stacks.Cech.cechComplex_homology_torsion_support_vanishes
     {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R)
     (M : Type v) [AddCommGroup M] [Module R M] (q : ℤ) :
     let K : CochainComplex (ModuleCat.{max u v} R) ℤ :=
-      (Cech.cechComplex f M).extend ComplexShape.embeddingUpNat
+      (Stacks.Root.Cech.cechComplex f M).extend ComplexShape.embeddingUpNat
     ((q < 0 ∨ (r : ℤ) < q) → Subsingleton (K.homology q)) ∧
       (∀ (i : Fin r) (x : K.homology q),
         ∃ n : ℕ, 0 < n ∧ f i ^ n • x = 0) ∧
@@ -281,12 +281,12 @@ theorem cechComplex_homology_torsion_support_vanishes
           IsUnit (algebraMap R (Module.End R M) g)) →
         Subsingleton (K.homology q)) := by
   dsimp only
-  let K := (Cech.cechComplex f M).extend ComplexShape.embeddingUpNat
+  let K := (Stacks.Root.Cech.cechComplex f M).extend ComplexShape.embeddingUpNat
   by_cases hq : 0 ≤ q
   · obtain ⟨n, rfl⟩ : ∃ n : ℕ, q = n := ⟨q.toNat, by simp [hq]⟩
     have htors : ∀ (i : Fin r) (x : K.homology (n : ℤ)),
         ∃ k : ℕ, 0 < k ∧ f i ^ k • x = 0 :=
-      fun i x ↦ extend_homology_power_torsion f M i n x
+      fun i x ↦ Stacks.Cech.extend_homology_power_torsion f M i n x
     have hsupp : Module.support R (K.homology (n : ℤ)) ⊆
         PrimeSpectrum.zeroLocus (Ideal.span (Set.range f) : Set R) := by
       intro p hp
@@ -301,10 +301,10 @@ theorem cechComplex_homology_torsion_support_vanishes
       rcases houtside with hneg | hhigh
       · omega
       · have hrn : r < n := by exact_mod_cast hhigh
-        have : Subsingleton ((Cech.cechComplex f M).X n) :=
-          cechTerm_subsingleton_of_lt f M hrn
-        exact extend_homology_subsingleton f M n
-          (homology_subsingleton_of_X (Cech.cechComplex f M) n)
+        have : Subsingleton ((Stacks.Root.Cech.cechComplex f M).X n) :=
+          Stacks.Cech.cechTerm_subsingleton_of_lt f M hrn
+        exact Stacks.Cech.extend_homology_subsingleton f M n
+          (Stacks.Cech.homology_subsingleton_of_X (Stacks.Root.Cech.cechComplex f M) n)
     · rintro ⟨g, hg, hunit⟩
       rw [subsingleton_iff_forall_eq 0]
       intro x
@@ -316,12 +316,12 @@ theorem cechComplex_homology_torsion_support_vanishes
       obtain ⟨k, hk⟩ := (Ideal.mem_radical_iff.mp hrad)
       have hkill : g ^ k • x = 0 :=
         (Submodule.mem_annihilator_span_singleton x (g ^ k)).mp hk
-      let e := HomologicalComplex.extendHomologyIso (Cech.cechComplex f M)
+      let e := HomologicalComplex.extendHomologyIso (Stacks.Root.Cech.cechComplex f M)
         ComplexShape.embeddingUpNat (j := n) (j' := (n : ℤ)) (by simp)
       have huPow : IsUnit (algebraMap R (Module.End R M) (g ^ k)) := by
         rw [map_pow]
         exact hunit.pow k
-      have hinj := cech_homology_smul_injective f M (g ^ k)
+      have hinj := Stacks.Cech.cech_homology_smul_injective f M (g ^ k)
         ((Module.End.isUnit_iff _).mp huPow) n
       apply e.toLinearEquiv.injective
       apply hinj
@@ -335,7 +335,7 @@ theorem cechComplex_homology_torsion_support_vanishes
       omega
     have hzero : Subsingleton (K.homology q) :=
       have := ModuleCat.isZero_iff_subsingleton.mp hzX
-      homology_subsingleton_of_X K q
+      Stacks.Cech.homology_subsingleton_of_X K q
     refine ⟨fun _ ↦ hzero, ?_, ?_, fun _ ↦ hzero⟩
     · intro i x
       exact ⟨1, by simp, Subsingleton.elim _ _⟩
@@ -348,17 +348,17 @@ theorem cechComplex_homology_torsion_support_vanishes
 /-- The derived-category form of the vanishing conclusion of Stacks 0G6K.
 The complex here has coefficients in `M`, so it can be used after any scalar
 extension once that extension has been identified with a Čech complex. -/
-theorem extendedCechObject_isZero_of_smul_unit
+theorem _root_.Stacks.Cech.extendedCechObject_isZero_of_smul_unit
     {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R)
     (M : Type v) [AddCommGroup M] [Module R M]
     (h : ∃ g ∈ Ideal.span (Set.range f),
       IsUnit (algebraMap R (Module.End R M) g)) :
     IsZero (DerivedCategory.Q.obj
-      ((Cech.cechComplex f M).extend ComplexShape.embeddingUpNat)) := by
-  let K := (Cech.cechComplex f M).extend ComplexShape.embeddingUpNat
+      ((Stacks.Root.Cech.cechComplex f M).extend ComplexShape.embeddingUpNat)) := by
+  let K := (Stacks.Root.Cech.cechComplex f M).extend ComplexShape.embeddingUpNat
   have hh : ∀ q : ℤ, IsZero (K.homology q) := by
     intro q
-    have hs := (cechComplex_homology_torsion_support_vanishes f M q).2.2.2 h
+    have hs := (Stacks.Cech.cechComplex_homology_torsion_support_vanishes f M q).2.2.2 h
     exact ModuleCat.isZero_iff_subsingleton.mpr hs
   have he : K.Acyclic := by
     intro q
@@ -381,20 +381,20 @@ theorem extendedCechObject_isZero_of_smul_unit
 with coefficients localized at `g` vanishes in the derived category of
 `R`-modules. This is the localized complex appearing in the proof of Stacks
 091V. -/
-theorem extendedCechObject_localized_isZero
+theorem _root_.Stacks.Cech.extendedCechObject_localized_isZero
     {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R)
     (g : R) (hg : g ∈ Ideal.span (Set.range f)) :
     IsZero (DerivedCategory.Q.obj
-      ((Cech.cechComplex f (Localization.Away g)).extend
+      ((Stacks.Root.Cech.cechComplex f (Localization.Away g)).extend
         ComplexShape.embeddingUpNat)) :=
-  extendedCechObject_isZero_of_smul_unit f (Localization.Away g) ⟨g, hg,
+  Stacks.Cech.extendedCechObject_isZero_of_smul_unit f (Localization.Away g) ⟨g, hg,
     IsLocalizedModule.map_units (Algebra.linearMap R (Localization.Away g))
       ⟨g, Submonoid.mem_powers g⟩⟩
 
 /-- The canonical base-change comparison of Stacks 0G6I, extended to integer
 degrees and passed to the derived category. The target is universe-lifted as
 in `Stacks.CechBaseChange.exists_cechComplexBaseChange_iso`. -/
-theorem extendedCechObject_baseChangeIso
+theorem _root_.Stacks.Cech.extendedCechObject_baseChangeIso
     {R : Type u} [CommRing R] {S : Type w} [CommRing S] [Algebra R S]
     {r : ℕ} (f : Fin r → R) (M : Type v) [AddCommGroup M] [Module R M] :
     Nonempty

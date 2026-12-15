@@ -129,17 +129,19 @@ universe; they match the statement of Stacks 09RI, which consumes the same ones.
 * [Stacks Project, Definition 36.11.1 (Tag 0F8I)](https://stacks.math.columbia.edu/tag/0F8I)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -147,7 +149,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 section PerfectObjects
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
   [∀ U : (smallEtaleRingedSite B S hS X.obj X.property).C,
     HasSheafify ((smallEtaleRingedSite B S hS X.obj X.property).J.over U) AddCommGrpCat.{u}]
@@ -182,8 +184,8 @@ end PerfectObjects
 
 namespace DescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   [∀ {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y), (modulePullback B S hS f).Additive]
   {D : DescentSituation B S hS hZ I} (sys : D.DerivedPullbackSystem)
 
@@ -221,9 +223,9 @@ this file explains. -/
 theorem isHomColimit_of_perfect
     (T : Stacks.SheafOfModules.DerivedTensorProduct
       (smallEtaleRingedSite B S hS (D.stage D.base).obj (D.stage D.base).property))
-    (hqcK₀ : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
+    (hqcK₀ : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
       (Modules.{u, u} B S hS (D.stage D.base).obj (D.stage D.base).property) n).obj
-        K₀.obj).IsQuasicoherentOnSite)
+        K₀.obj)))
     (R : Type u) [Ring R] [HasDerivedCategory.{w} (ModuleCat.{u} R)]
     (model : RingModel sys E₀.obj K₀.obj R) :
     IsHomColimit sys E₀.obj K₀.obj :=
@@ -246,9 +248,9 @@ half of that proof, is not included"]
 theorem exists_descendedHom
     (T : Stacks.SheafOfModules.DerivedTensorProduct
       (smallEtaleRingedSite B S hS (D.stage D.base).obj (D.stage D.base).property))
-    (hqcK₀ : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
+    (hqcK₀ : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
       (Modules.{u, u} B S hS (D.stage D.base).obj (D.stage D.base).property) n).obj
-        K₀.obj).IsQuasicoherentOnSite)
+        K₀.obj)))
     (R : Type u) [Ring R] [HasDerivedCategory.{w} (ModuleCat.{u} R)]
     (model : RingModel sys E₀.obj K₀.obj R)
     (φ : limitObj sys E₀.obj ⟶ limitObj sys K₀.obj) :
@@ -274,9 +276,9 @@ half of that proof, is not included"]
 theorem eventually_map_eq
     (T : Stacks.SheafOfModules.DerivedTensorProduct
       (smallEtaleRingedSite B S hS (D.stage D.base).obj (D.stage D.base).property))
-    (hqcK₀ : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
+    (hqcK₀ : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
       (Modules.{u, u} B S hS (D.stage D.base).obj (D.stage D.base).property) n).obj
-        K₀.obj).IsQuasicoherentOnSite)
+        K₀.obj)))
     (R : Type u) [Ring R] [HasDerivedCategory.{w} (ModuleCat.{u} R)]
     (model : RingModel sys E₀.obj K₀.obj R) (i : D.Stages)
     (g g' : stageObj sys E₀.obj i ⟶ stageObj sys K₀.obj i)
@@ -293,3 +295,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

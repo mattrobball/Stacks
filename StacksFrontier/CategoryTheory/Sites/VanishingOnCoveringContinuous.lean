@@ -22,11 +22,13 @@ the other (a small model of it).
 * `CategoryTheory.Sheaf.isZero_of_isCoveringFamily_of_isContinuous`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type*} [Category C] {D : Type*} [Category D] {J : GrothendieckTopology C}
   {K : GrothendieckTopology D} {A : Type*} [Category A] [HasZeroMorphisms A]
@@ -34,7 +36,7 @@ variable {C : Type*} [Category C] {D : Type*} [Category D] {J : GrothendieckTopo
 /-- **The sections of a sheaf vanish everywhere when they vanish over the image of a covering
 family** under a continuous, essentially surjective functor of sites. -/
 theorem isZero_sections_of_isCoveringFamily_of_isContinuous (F : C ⥤ D) [F.IsContinuous J K]
-    [F.EssSurj] (G : Sheaf K A) {P : ObjectProperty C} (hP : J.IsCoveringFamily P)
+    [F.EssSurj] (G : Sheaf K A) {P : ObjectProperty C} (hP : (CategoryTheory.GrothendieckTopology.IsCoveringFamily J P))
     (h : ∀ Y : C, P Y → IsZero (G.obj.obj (op (F.obj Y)))) (X : D) :
     IsZero (G.obj.obj (op X)) := by
   let G' : Sheaf J A := ⟨F.op ⋙ G.obj, F.op_comp_isSheaf J K G⟩
@@ -46,7 +48,7 @@ theorem isZero_sections_of_isCoveringFamily_of_isContinuous (F : C ⥤ D) [F.IsC
 /-- **A sheaf whose sections vanish over the image of a covering family** under a continuous,
 essentially surjective functor of sites **is zero**. -/
 theorem isZero_of_isCoveringFamily_of_isContinuous (F : C ⥤ D) [F.IsContinuous J K]
-    [F.EssSurj] (G : Sheaf K A) {P : ObjectProperty C} (hP : J.IsCoveringFamily P)
+    [F.EssSurj] (G : Sheaf K A) {P : ObjectProperty C} (hP : (CategoryTheory.GrothendieckTopology.IsCoveringFamily J P))
     (h : ∀ Y : C, P Y → IsZero (G.obj.obj (op (F.obj Y)))) : IsZero G :=
   isZero_of_forall_isZero_sections G
     (isZero_sections_of_isCoveringFamily_of_isContinuous F G hP h)
@@ -54,3 +56,4 @@ theorem isZero_of_isCoveringFamily_of_isContinuous (F : C ⥤ D) [F.IsContinuous
 end CategoryTheory.Sheaf
 
 end
+end Stacks

@@ -17,7 +17,8 @@ here by `Type w`, and a point of a topos is a morphism of topoi out of `Type w`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 /-- A *point of the topos* `Sh(C, J)` is a morphism of topoi `p : Sh(pt) → Sh(C, J)`, where
 `Sh(pt) = Sets` is modelled by `Type w`. Concretely, a point is an adjoint pair `p⁻¹ ⊣ p_*` with
@@ -26,3 +27,4 @@ functor), such that `p⁻¹` is left exact. -/
 @[stacks 00Y4, sga "4 IV 6.1"]
 def PointOfTopos.{w, v, u} {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) : Type _ :=
   MorphismOfTopoi (Type w) (Sheaf J (Type w))
+end Stacks

@@ -76,40 +76,40 @@ attribute [local instance] reflectsLimits_of_reflectsIsomorphisms in
 /-- **The identity functor is a morphism of sites from a topology to any coarser one.** It is
 continuous because a `J'`-covering sieve is a `J`-covering sieve, and the functor it induces on
 sheaves of sets is left exact because the identity functor is representably flat. -/
-theorem isMorphismOfSites_id_of_le {C : Type u} [SmallCategory C]
+theorem _root_.Stacks.CategoryTheory.Functor.isMorphismOfSites_id_of_le {C : Type u} [SmallCategory C]
     (J J' : GrothendieckTopology C) (h : J' ≤ J) :
-    (𝟭 C).IsMorphismOfSites J' J := by
-  have := Functor.isContinuous_id_of_le J' J h
-  rw [Functor.isMorphismOfSites_iff_preservesFiniteLimits]
+    (Stacks.CategoryTheory.Functor.IsMorphismOfSites (𝟭 C) J' J) := by
+  have := Stacks.CategoryTheory.Functor.isContinuous_id_of_le J' J h
+  rw [Stacks.CategoryTheory.Functor.isMorphismOfSites_iff_preservesFiniteLimits]
   exact Functor.sheafPullbackConstruction.preservesFiniteLimits (𝟭 C) (Type u) J' J
 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.RingedSite
 
-attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable (S : RingedSite.{u, u, u}) {J' : GrothendieckTopology S.C} (h : J' ≤ S.J)
+variable (S : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) {J' : GrothendieckTopology S.C} (h : J' ≤ S.J)
 
 /-- **The comparison morphism of ringed sites of a topology and a coarser one.** The underlying
 functor is the identity of `C`, which is a morphism of sites from `J'` to `J`, and the structure
 map is the identity of `𝒪`, which is a sheaf for both topologies. -/
-def coarseningHom : RingedSite.Hom S (S.ofLe h) where
+def _root_.Stacks.AlgebraicGeometry.RingedSite.coarseningHom : Stacks.AlgebraicGeometry.RingedSite.Hom S (S.ofLe h) where
   u := 𝟭 S.C
-  isMorphismOfSites := Functor.isMorphismOfSites_id_of_le S.J J' h
+  isMorphismOfSites := Stacks.CategoryTheory.Functor.isMorphismOfSites_id_of_le S.J J' h
   fsharp := 𝟙 _
 
 /-- The underlying functor of `ε` is the identity functor of `C`. -/
 @[simp]
-theorem coarseningHom_u : (S.coarseningHom h).u = 𝟭 S.C := rfl
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.coarseningHom_u : (S.coarseningHom h).u = 𝟭 S.C := rfl
 
 /-- `ε_*` does not change the underlying presheaf of modules. -/
-theorem pushforwardTopos_coarseningHom_obj_val
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.pushforwardTopos_coarseningHom_obj_val
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.O)) :
     ((S.coarseningHom h).toRingedToposSiteHom.pushforwardTopos.obj M).val = M.val := rfl
 
 /-- `ε_*` does not change the morphisms of underlying presheaves of modules. -/
-theorem pushforwardTopos_coarseningHom_map_val
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.pushforwardTopos_coarseningHom_map_val
     {M N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.O)}
     (φ : M ⟶ N) :
     ((S.coarseningHom h).toRingedToposSiteHom.pushforwardTopos.map φ).val = φ.val := rfl
@@ -118,9 +118,9 @@ theorem pushforwardTopos_coarseningHom_map_val
 modules with the same underlying presheaf of modules: the direct image inserts restriction along
 `Functor.op (𝟭 C)` and restriction of scalars along the identity of the presheaf of rings, and
 both of those are the identity. -/
-def pushforwardToposCoarseningHomIso :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.pushforwardToposCoarseningHomIso :
     (S.coarseningHom h).toRingedToposSiteHom.pushforwardTopos ≅
-      SheafOfModules.ofLE.{u, u, u, u} h (Stacks.SheafOfModules.Tensor.ringSheaf S.O) :=
+      Stacks.SheafOfModules.ofLE.{u, u, u, u} h (Stacks.SheafOfModules.Tensor.ringSheaf S.O) :=
   Iso.refl _
 
 section Pullback
@@ -131,31 +131,31 @@ variable [HasSheafify S.J AddCommGrpCat.{u}] [S.J.WEqualsLocallyBijective AddCom
 of modules. The inverse image is a chosen left adjoint of `ε_*`, and `SheafOfModules.ofLE` has
 `SheafOfModules.sheafifyOfLE` as a left adjoint, so the two agree by uniqueness of left
 adjoints. -/
-def pullbackToposCoarseningHomIso :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.pullbackToposCoarseningHomIso :
     (S.coarseningHom h).toRingedToposSiteHom.pullbackTopos ≅
-      SheafOfModules.sheafifyOfLE.{u, u, u, u} h (Stacks.SheafOfModules.Tensor.ringSheaf S.O) :=
+      Stacks.SheafOfModules.sheafifyOfLE.{u, u, u, u} h (Stacks.SheafOfModules.Tensor.ringSheaf S.O) :=
   Adjunction.leftAdjointUniq
     (S.coarseningHom h).toRingedToposSiteHom.pullbackPushforwardAdjunctionTopos
-    ((SheafOfModules.sheafifyOfLEAdjunction.{u, u, u, u} h
+    ((Stacks.SheafOfModules.sheafifyOfLEAdjunction.{u, u, u, u} h
         (Stacks.SheafOfModules.Tensor.ringSheaf S.O)).ofNatIsoRight
       (S.pushforwardToposCoarseningHomIso h).symm)
 
 /-- `ε^*` preserves finite limits: it forgets to the underlying presheaf of modules and then
 `J`-sheafifies, and both steps are left exact. -/
-instance preservesFiniteLimits_pullbackTopos_coarseningHom :
+instance _root_.Stacks.AlgebraicGeometry.RingedSite.preservesFiniteLimits_pullbackTopos_coarseningHom :
     PreservesFiniteLimits (S.coarseningHom h).toRingedToposSiteHom.pullbackTopos := by
   refine @preservesFiniteLimits_of_natIso _ _ _ _ _ _
     (S.pullbackToposCoarseningHomIso h).symm ?_
   have : PreservesFiniteLimits
-      (SheafOfModules.forgetOfLE.{u, u, u, u} h (Stacks.SheafOfModules.Tensor.ringSheaf S.O)) :=
+      (Stacks.SheafOfModules.forgetOfLE.{u, u, u, u} h (Stacks.SheafOfModules.Tensor.ringSheaf S.O)) :=
     inferInstanceAs (PreservesFiniteLimits
-      (SheafOfModules.forget.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf S.O).ofLE h)))
+      (SheafOfModules.forget.{u} ((Stacks.CategoryTheory.Sheaf.ofLE (F := (Stacks.SheafOfModules.Tensor.ringSheaf S.O)) h))))
   exact comp_preservesFiniteLimits
-    (SheafOfModules.forgetOfLE.{u, u, u, u} h (Stacks.SheafOfModules.Tensor.ringSheaf S.O))
+    (Stacks.SheafOfModules.forgetOfLE.{u, u, u, u} h (Stacks.SheafOfModules.Tensor.ringSheaf S.O))
     (PresheafOfModules.sheafification.{u} (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf S.O).obj))
 
 /-- `ε^*` preserves finite colimits, being a left adjoint. -/
-theorem preservesFiniteColimits_pullbackTopos_coarseningHom :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.preservesFiniteColimits_pullbackTopos_coarseningHom :
     PreservesFiniteColimits (S.coarseningHom h).toRingedToposSiteHom.pullbackTopos :=
   have : PreservesColimitsOfSize.{0, 0}
       (S.coarseningHom h).toRingedToposSiteHom.pullbackTopos :=
@@ -164,15 +164,15 @@ theorem preservesFiniteColimits_pullbackTopos_coarseningHom :
   inferInstance
 
 attribute [local instance]
-  AlgebraicGeometry.RingedSite.preservesFiniteColimits_pullbackTopos_coarseningHom
+  Stacks.AlgebraicGeometry.RingedSite.preservesFiniteColimits_pullbackTopos_coarseningHom
 
 /-- **The derived pullback `Lε^*` exists**, because `ε^*` is exact. -/
-theorem hasLeftDerivedFunctor_pullbackOnHomotopy_coarseningHom
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.hasLeftDerivedFunctor_pullbackOnHomotopy_coarseningHom
     [HasDerivedCategory
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.ringedTopos.O))] :
     (pullbackOnHomotopy.{u} (S.coarseningHom h).toRingedToposSiteHom).HasLeftDerivedFunctor
       (HomotopyCategory.quasiIso
-        (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf S.O).ofLE h))
+        (SheafOfModules.{u} ((Stacks.CategoryTheory.Sheaf.ofLE (F := (Stacks.SheafOfModules.Tensor.ringSheaf S.O)) h)))
         (ComplexShape.up ℤ)) :=
   pullbackOnHomotopy_hasLeftDerivedFunctor_of_exact.{u}
     (S.coarseningHom h).toRingedToposSiteHom
@@ -182,14 +182,14 @@ end Pullback
 end AlgebraicGeometry.RingedSite
 
 attribute [local instance]
-  AlgebraicGeometry.RingedSite.preservesFiniteColimits_pullbackTopos_coarseningHom
+  Stacks.AlgebraicGeometry.RingedSite.preservesFiniteColimits_pullbackTopos_coarseningHom
 
 namespace Stacks.Cohomology.CompareTopologies
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable (S : RingedSite.{u, u, u}) {J' : GrothendieckTopology S.C} (h : J' ≤ S.J)
+variable (S : AlgebraicGeometry.RingedSite.{u, u, u}) {J' : GrothendieckTopology S.C} (h : J' ≤ S.J)
   [HasSheafify S.J AddCommGrpCat.{u}] [S.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify J' AddCommGrpCat.{u}] [J'.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
@@ -207,7 +207,7 @@ theorem isZero_homology_derivedPushforwardCoarsening_obj (p : ℕ)
       IsZero (Stacks.Cohomology.moduleCohomology
         (Stacks.SheafOfModules.Tensor.ringSheaf S.O) U p M)) :
     IsZero ((DerivedCategory.homologyFunctor
-        (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf S.O).ofLE h)) (p : ℤ)).obj
+        (SheafOfModules.{u} ((CategoryTheory.Sheaf.ofLE (F := (Stacks.SheafOfModules.Tensor.ringSheaf S.O)) h))) (p : ℤ)).obj
       ((derivedPushforward.{u} (S.coarseningHom h).toRingedToposSiteHom).obj
         ((DerivedCategory.singleFunctor
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.O)) 0).obj M))) := by

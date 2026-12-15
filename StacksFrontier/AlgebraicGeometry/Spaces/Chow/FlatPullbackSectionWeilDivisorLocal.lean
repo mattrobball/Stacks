@@ -45,14 +45,16 @@ vanishing in `O = 𝒪_{U, u}` of the image `φ(s / e)` of the chart ratio of `s
 * [Stacks Project, Tag 0EQQ](https://stacks.math.columbia.edu/tag/0EQQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace IsLocalRing
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace _root_.IsLocalRing
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] chartMeromorphicFunctionAlgebra
@@ -182,3 +184,4 @@ def componentDivisorSum : CycleGroup D sX (n + r - 1) :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

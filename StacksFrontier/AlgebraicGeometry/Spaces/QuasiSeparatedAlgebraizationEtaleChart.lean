@@ -37,18 +37,20 @@ projection is étale, its image is open and contains the closed fibre, hence is 
 * `AlgebraicGeometry.Space.exists_isEtale_adicFibreMap_eq_comp`: the étale chart.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 variable {A : Type u} [CommRing A] {I : Ideal A} {B : BigFppfSite.{u}}
-  {hS : B.Contains (Spec (.of A))} {hSn : ∀ n, B.Contains (adicThickening A I n)}
+  {hS : B.Contains (AlgebraicGeometry.Spec (.of A))} {hSn : ∀ n, B.Contains (adicThickening A I n)}
 
 /-- **An étale chart of the source carrying the algebraized morphisms.** Let `A` be a Noetherian
 ring complete with respect to an ideal `I`, `X` proper and `Y` quasi-separated and of finite type
@@ -57,7 +59,7 @@ over `S = Spec A`, and `g_n : X_n ⟶ Y_n` a compatible system of morphisms over
 étale, surjective, quasi-compact and separated, and a morphism `ψ : E ⟶ Y` over `S` whose adic
 fibres are `π_n` followed by `g_n`. -/
 theorem exists_isEtale_adicFibreMap_eq_comp [IsNoetherianRing A] [IsAdicComplete I A]
-    {X Y : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+    {X Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B _ hS X) (hY : IsAlgebraicSpace B _ hS Y)
     {fX : X ⟶ yoneda.obj (baseObject A B hS)} {fY : Y ⟶ yoneda.obj (baseObject A B hS)}
     (hpX : IsProper B _ hS fX) (hqY : IsQuasiSeparated B _ hS fY) (hfY : IsFiniteType B _ hS fY)
@@ -66,7 +68,7 @@ theorem exists_isEtale_adicFibreMap_eq_comp [IsNoetherianRing A] [IsAdicComplete
       pullback.snd fX (yoneda.map (adicThickeningMap A I B hS hSn n)))
     (hgc : ∀ n, adicFibreSucc A I B hS hSn fX n ≫ g (n + 1) =
       g n ≫ adicFibreSucc A I B hS hSn fY n) :
-    ∃ (E : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B _ hS E)
+    ∃ (E : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B _ hS E)
       (π : E ⟶ X) (ψ : E ⟶ Y) (hψ : ψ ≫ fY = π ≫ fX),
       IsEtale B _ hS π ∧ IsSurjective B _ hS π ∧ IsQuasiCompact B _ hS π ∧
         IsSeparated B _ hS π ∧
@@ -85,7 +87,7 @@ theorem exists_isEtale_adicFibreMap_eq_comp [IsNoetherianRing A] [IsAdicComplete
       hF π u hsqu hu hW i e he1 he2
   -- the projection `E ⟶ X`
   let f₁ : E.toFunctor ⟶ X := E.ι ≫ i ≫ pullback.fst _ _ ≫ π
-  have hM : IsAlgebraicSpace B _ hS (pullback (π ≫ fX) (yoneda.map p)) :=
+  have hM : IsAlgebraicSpace B _ hS (Limits.pullback (π ≫ fX) (yoneda.map p)) :=
     isAlgebraicSpace_pullback B _ hS _ _ hF hPyo hbase
   have hfstM : IsProper B _ hS (pullback.fst (π ≫ fX) (yoneda.map p)) :=
     isProper_pullback_fst B _ hS hPyo hbase hF (yoneda.map p) (π ≫ fX) hp
@@ -160,3 +162,4 @@ theorem exists_isEtale_adicFibreMap_eq_comp [IsNoetherianRing A] [IsAdicComplete
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -62,11 +62,13 @@ but not syntactically equal to, the componentwise canonical datum `i ↦ U_i ×_
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 02W0.** Let `U` and `V` be families of schemes over `S` and let `α` exhibit `U` as
 a refinement of `V` over the identity of `S`. If `U` is an fpqc covering of `S`, then the
@@ -74,9 +76,9 @@ pullback functor from descent data relative to `V` to descent data relative to `
 faithful. -/
 @[stacks 02W0]
 theorem pullbackFunctor_fullyFaithful_of_refinement
-    {S : Scheme.{u}} (U V : PreZeroHypercover.{u} S)
-    (α : U.HomOver V (𝟙 S))
-    (hU : Presieve.ofArrows U.X U.f ∈ Scheme.fpqcPrecoverage S) :
+    {S : AlgebraicGeometry.Scheme.{u}} (U V : PreZeroHypercover.{u} S)
+    (α : (CategoryTheory.PreZeroHypercover.HomOver U V (𝟙 S)))
+    (hU : Presieve.ofArrows U.X U.f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) :
     Nonempty ((MorphismOfSchemeFamilies.pullbackFunctor
       { sourceBase := S, targetBase := S,
         sourceFamily := U, targetFamily := V,
@@ -106,8 +108,8 @@ family through the family–coproduct equivalence. -/
 @[stacks 02W0 "the schemes over the base as a full subcategory of the descent data",
   sga "1 VIII 5.2" "more general"]
 theorem fullyFaithful_canonicalFunctor_comp_familyCoproduct_inverse
-    {S : Scheme.{u}} (U : PreZeroHypercover.{u} S)
-    (hU : Presieve.ofArrows U.X U.f ∈ Scheme.fpqcPrecoverage S) :
+    {S : AlgebraicGeometry.Scheme.{u}} (U : PreZeroHypercover.{u} S)
+    (hU : Presieve.ofArrows U.X U.f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) :
     Nonempty ((DescentData.canonicalFunctor (Sigma.desc U.f) ⋙
       (DescentData.familyCoproductEquivalence U.f).equivalence.inverse).FullyFaithful) := by
   obtain ⟨hC⟩ := DescentData.canonicalFunctor_fullyFaithful (Sigma.desc U.f)
@@ -116,3 +118,4 @@ theorem fullyFaithful_canonicalFunctor_comp_familyCoproduct_inverse
     (DescentData.familyCoproductEquivalence U.f).equivalence.symm.fullyFaithfulFunctor⟩
 
 end AlgebraicGeometry
+end Stacks

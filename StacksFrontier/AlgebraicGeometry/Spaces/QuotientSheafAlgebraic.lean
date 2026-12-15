@@ -110,9 +110,9 @@ universe u
 
 namespace Stacks.Groupoids
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The restricted functor of points of an arbitrary `S`-scheme is a sheaf on the big fppf
 site of `S`.** This is
@@ -124,9 +124,9 @@ The scheme `R` is not assumed to be an object of the site, so this is not subcan
 the site; it is continuity of the inclusion of the big fppf site of `S` into all `S`-schemes
 applied to the presheaf represented by `R`. -/
 theorem isSheaf_points (R : Over S) :
-    Presheaf.IsSheaf (BigFppfOver.topology B S hS)
+    Presheaf.IsSheaf (AlgebraicGeometry.BigFppfOver.topology B S hS)
       (points (Over.post B.inclusion) R) :=
-  BigFppfOver.isSheaf_post_inclusion_op_comp_yoneda_obj B S hS R
+  AlgebraicGeometry.BigFppfOver.isSheaf_post_inclusion_op_comp_yoneda_obj B S hS R
 
 /-! ### Surjectivity and quasi-finiteness of the two maps of an étale equivalence relation
 
@@ -166,12 +166,12 @@ theorem surjective_source {R U : Over S} (j : PreRelation R U)
 /-- The target map of an étale equivalence relation is locally quasi-finite, being étale. -/
 theorem locallyQuasiFinite_target {R U : Over S} (j : PreRelation R U)
     [IsEtaleEquivalenceRelation j] : LocallyQuasiFinite j.target.left :=
-  (locallyQuasiFinite_of_etale j.target.left).2
+  (AlgebraicGeometry.locallyQuasiFinite_of_etale j.target.left).2
 
 /-- The source map of an étale equivalence relation is locally quasi-finite. -/
 theorem locallyQuasiFinite_source {R U : Over S} (j : PreRelation R U)
     [IsEtaleEquivalenceRelation j] : LocallyQuasiFinite j.source.left :=
-  (locallyQuasiFinite_of_etale j.source.left).2
+  (AlgebraicGeometry.locallyQuasiFinite_of_etale j.source.left).2
 
 end Stacks.Groupoids
 
@@ -192,7 +192,7 @@ fppf descent: a point of the quotient sheaf lifts only *locally* for the topolog
 glued. -/
 
 /-- A square whose cone has a lift for every cone, with jointly monic legs, is a pullback. -/
-private theorem isPullback_of_exists_lift {C : Type*} [Category C] {P X Y Z : C}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.isPullback_of_exists_lift {C : Type*} [Category C] {P X Y Z : C}
     {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z} (w : fst ≫ f = snd ≫ g)
     (hlift : ∀ s : PullbackCone f g, ∃ l : s.pt ⟶ P, l ≫ fst = s.fst ∧ l ≫ snd = s.snd)
     (huniq : ∀ {T : C} (m m' : T ⟶ P), m ≫ fst = m' ≫ fst → m ≫ snd = m' ≫ snd → m = m') :
@@ -204,8 +204,8 @@ private theorem isPullback_of_exists_lift {C : Type*} [Category C] {P X Y Z : C}
 
 /-- Points of `U` with the same image under a map `f` out of `yoneda.obj U` have the same
 composite with `f` on Yoneda. -/
-private theorem yoneda_map_comp_eq_of_app_eq {B : BigFppfSite.{u}} {S : Scheme.{u}}
-    {hS : B.Contains S} {U T : BigFppfOver B S hS} {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.yoneda_map_comp_eq_of_app_eq {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}}
+    {hS : B.Contains S} {U T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {Y : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : yoneda.obj U ⟶ Y) {g g' : T ⟶ U} (h : f.app (op T) g = f.app (op T) g') :
     yoneda.map g ≫ f = yoneda.map g' ≫ f := by
   apply yonedaEquiv.injective
@@ -214,8 +214,8 @@ private theorem yoneda_map_comp_eq_of_app_eq {B : BigFppfSite.{u}} {S : Scheme.{
 
 /-- A point `xx` of `U` over a point of `Y` pulled back along `q` gives a factorisation of
 `yoneda.map q ≫ h` through `f`. -/
-private theorem yoneda_map_comp_eq_of_app_eq_map {B : BigFppfSite.{u}} {S : Scheme.{u}}
-    {hS : B.Contains S} {U a b : BigFppfOver B S hS} {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.yoneda_map_comp_eq_of_app_eq_map {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}}
+    {hS : B.Contains S} {U a b : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {Y : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : yoneda.obj U ⟶ Y) (q : b ⟶ a) (h : yoneda.obj a ⟶ Y) {xx : b ⟶ U}
     (hxx : f.app (op b) xx = Y.map q.op (yonedaEquiv h)) :
     yoneda.map q ≫ h = yoneda.map xx ≫ f := by
@@ -246,37 +246,37 @@ discharged by `Stacks.Groupoids.isSheaf_points`. The universal property is check
 arbitrary presheaf, one section at a time: a section of the test presheaf gives a pair of
 points of `U` and of `c` with the same image in the quotient sheaf, hence a *unique* point of
 the relation above them, and uniqueness is what makes the resulting family natural. -/
-theorem exists_isPullback_quotientChart
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (U : BigFppfOver B S hS)
-    [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_isPullback_quotientChart
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)]
     {R : Over S}
     (j : PreRelation R ((Over.post B.inclusion).obj U))
     [IsEtaleEquivalenceRelation j]
-    (c : BigFppfOver B S hS) (x : c ⟶ U) :
-    ∃ (d : BigFppfOver B S hS) (p₁ : d ⟶ U) (p₂ : d ⟶ c),
+    (c : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (x : c ⟶ U) :
+    ∃ (d : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (p₁ : d ⟶ U) (p₂ : d ⟶ c),
       IsPullback (yoneda.map p₁) (yoneda.map p₂)
-        (quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j)
+        (quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) U j)
         (yoneda.map x ≫
-          quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j) ∧
-      (∃ t, IsPullback t ((BigFppfOver.toScheme B S hS).map p₂) j.target.left
+          quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) U j) ∧
+      (∃ t, IsPullback t ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p₂) j.target.left
         ((Over.post B.inclusion).map x).left) ∧
-      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p₂) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map p₂) ∧
-      LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map p₂) ∧
-      LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map p₂) := by
+      AlgebraicGeometry.Surjective ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p₂) ∧
+      Etale ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p₂) ∧
+      LocallyQuasiFinite ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p₂) ∧
+      LocallyOfFiniteType ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p₂) := by
   classical
   have hmono : Mono j := mono_of_isEtaleEquivalenceRelation j
   have hR := Stacks.Groupoids.contains_left_of_isEtaleEquivalenceRelation B S hS U j
   have hW : B.Contains (pullback j.target.left
       ((Over.post B.inclusion).map x).left) :=
-    Scheme.size_pullback_lt _ _ hR c.left.property
+    Stacks.AlgebraicGeometry.Scheme.size_pullback_lt _ _ hR c.left.property
   have hx : ((Over.post B.inclusion).map x).left ≫ ((Over.post B.inclusion).obj U).hom =
       ((Over.post B.inclusion).obj c).hom := Over.w ((Over.post B.inclusion).map x)
   have hjt : j.target.left ≫ ((Over.post B.inclusion).obj U).hom = R.hom := Over.w j.target
   have hjs : j.source.left ≫ ((Over.post B.inclusion).obj U).hom = R.hom := Over.w j.source
-  set ch := quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j with hch
-  set d : BigFppfOver B S hS := BigFppfOver.mk B S hS hW
+  set ch := quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) U j with hch
+  set d : Stacks.AlgebraicGeometry.BigFppfOver B S hS := Stacks.AlgebraicGeometry.BigFppfOver.mk B S hS hW
     (pullback.snd j.target.left ((Over.post B.inclusion).map x).left ≫
       ((Over.post B.inclusion).obj c).hom) with hd
   set p₂ : d ⟶ c := Over.homMk (ObjectProperty.homMk
@@ -292,9 +292,9 @@ theorem exists_isPullback_quotientChart
             ((Over.post B.inclusion).obj c).hom
         rw [← hx, Category.assoc, hjs, ← hjt, ← Category.assoc, pullback.condition,
           Category.assoc]) with hp₁
-  have hp₂map : (BigFppfOver.toScheme B S hS).map p₂ =
+  have hp₂map : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p₂ =
       pullback.snd j.target.left ((Over.post B.inclusion).map x).left := rfl
-  have hp₁map : (BigFppfOver.toScheme B S hS).map p₁ =
+  have hp₁map : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p₁ =
       pullback.fst j.target.left ((Over.post B.inclusion).map x).left ≫ j.source.left := rfl
   -- the relation point attached to `d`
   set rho : (Over.post B.inclusion).obj d ⟶ R :=
@@ -308,7 +308,7 @@ theorem exists_isPullback_quotientChart
     ext
     change pullback.fst j.target.left ((Over.post B.inclusion).map x).left ≫ j.target.left =
       ((Over.post B.inclusion).map p₂ ≫ (Over.post B.inclusion).map x).left
-    change _ = (BigFppfOver.toScheme B S hS).map p₂ ≫
+    change _ = (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p₂ ≫
       ((Over.post B.inclusion).map x).left
     rw [hp₂map, pullback.condition]
     rfl
@@ -316,10 +316,10 @@ theorem exists_isPullback_quotientChart
     ext
     rfl
   -- joint monicity of the two projections of `d`
-  have hjm : ∀ {T : BigFppfOver B S hS} (m m' : T ⟶ d),
+  have hjm : ∀ {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (m m' : T ⟶ d),
       m ≫ p₁ = m' ≫ p₁ → m ≫ p₂ = m' ≫ p₂ → m = m' := by
     intro T m m' h1 h2
-    apply BigFppfOver.map_toScheme_injective B S hS
+    apply Stacks.AlgebraicGeometry.BigFppfOver.map_toScheme_injective B S hS
     apply pullback.hom_ext
     · have hkey : (Over.post B.inclusion).map m ≫ rho =
           (Over.post B.inclusion).map m' ≫ rho := by
@@ -328,21 +328,21 @@ theorem exists_isPullback_quotientChart
             ← Category.assoc, ← Category.assoc, h2]
         · rw [Category.assoc, Category.assoc, hrhos, ← Functor.map_comp, ← Functor.map_comp, h1]
       exact congrArg Over.Hom.left hkey
-    · have := congrArg (BigFppfOver.toScheme B S hS).map h2
+    · have := congrArg (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map h2
       rwa [Functor.map_comp] at this
   -- the commutative square
   have hcomm : yoneda.map p₁ ≫ ch = yoneda.map p₂ ≫ yoneda.map x ≫ ch := by
     rw [← Category.assoc, ← yoneda.map_comp]
-    exact yoneda_map_comp_eq_of_app_eq ch
-      (quotientChart_app_eq_of_rel (BigFppfOver.topology B S hS) (Over.post B.inclusion)
+    exact Stacks.AlgebraicGeometry.Space.yoneda_map_comp_eq_of_app_eq ch
+      (quotientChart_app_eq_of_rel (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion)
         U j ⟨rho, hrhot, hrhos⟩).symm
   -- the lifting property on representables
-  have hker : ∀ (T : BigFppfOver B S hS) (a : T ⟶ U) (b : T ⟶ c),
+  have hker : ∀ (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (a : T ⟶ U) (b : T ⟶ c),
       ch.app (op T) a = ch.app (op T) (b ≫ x) →
       ∃ m : T ⟶ d, m ≫ p₁ = a ∧ m ≫ p₂ = b := by
     intro T a b hab
     obtain ⟨r, hr1, hr2⟩ :=
-      (quotientChart_app_eq_iff_rel (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j
+      (quotientChart_app_eq_iff_rel (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) U j
         (isPreEquivalenceRelation_of_isEtaleEquivalenceRelation j)
         (isSheaf_points B S hS R) (isSheaf_points B S hS _) (b ≫ x) a).mp hab.symm
     have hr1' : r.left ≫ j.target.left =
@@ -351,17 +351,17 @@ theorem exists_isPullback_quotientChart
       rwa [Functor.map_comp] at this
     have hr2' : r.left ≫ j.source.left = ((Over.post B.inclusion).map a).left :=
       congrArg Over.Hom.left hr2
-    refine ⟨BigFppfOver.homMk B S hS hW
+    refine ⟨Stacks.AlgebraicGeometry.BigFppfOver.homMk B S hS hW
       (pullback.snd j.target.left ((Over.post B.inclusion).map x).left ≫
         ((Over.post B.inclusion).obj c).hom)
       (pullback.lift r.left ((Over.post B.inclusion).map b).left hr1') ?_, ?_, ?_⟩
     · exact (pullback.lift_snd_assoc _ _ _ _).trans (Over.w ((Over.post B.inclusion).map b))
-    · apply BigFppfOver.map_toScheme_injective B S hS
+    · apply Stacks.AlgebraicGeometry.BigFppfOver.map_toScheme_injective B S hS
       change pullback.lift r.left ((Over.post B.inclusion).map b).left hr1' ≫
           (pullback.fst j.target.left ((Over.post B.inclusion).map x).left ≫
             j.source.left) = ((Over.post B.inclusion).map a).left
       exact (pullback.lift_fst_assoc _ _ _ _).trans hr2'
-    · apply BigFppfOver.map_toScheme_injective B S hS
+    · apply Stacks.AlgebraicGeometry.BigFppfOver.map_toScheme_injective B S hS
       change pullback.lift r.left ((Over.post B.inclusion).map b).left hr1' ≫
           pullback.snd j.target.left ((Over.post B.inclusion).map x).left =
         ((Over.post B.inclusion).map b).left
@@ -376,7 +376,7 @@ theorem exists_isPullback_quotientChart
         ∃ l : s.pt ⟶ yoneda.obj d,
           l ≫ yoneda.map p₁ = s.fst ∧ l ≫ yoneda.map p₂ = s.snd := by
       intro s
-      have hcond : ∀ (T : (BigFppfOver B S hS)ᵒᵖ) (w : s.pt.obj T),
+      have hcond : ∀ (T : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ) (w : s.pt.obj T),
           ch.app (op T.unop) (s.fst.app T w) =
             ch.app (op T.unop) (s.snd.app T w ≫ x) := by
         intro T w
@@ -397,7 +397,7 @@ theorem exists_isPullback_quotientChart
         exact hlf1 _ _ _ _
       · ext T w
         exact hlf2 _ _ _ _
-    refine isPullback_of_exists_lift hcomm hlift fun m m' h1 h2 => ?_
+    refine Stacks.AlgebraicGeometry.Space.isPullback_of_exists_lift hcomm hlift fun m m' h1 h2 => ?_
     ext T w
     refine hjm _ _ ?_ ?_
     · exact ConcreteCategory.congr_hom (NatTrans.congr_app h1 T) w
@@ -445,30 +445,30 @@ properties come from. The square is Cartesian for the same reason as in
 point of `a` whose two images in the quotient agree, hence a unique point of the relation above
 the pair, and the uniqueness is here visible as the projection `d ⟶ a` being a
 monomorphism. -/
-theorem exists_isPullback_diag_quotientSheaf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (U : BigFppfOver B S hS)
-    [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_isPullback_diag_quotientSheaf
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)]
     {R : Over S}
     (j : PreRelation R ((Over.post B.inclusion).obj U))
     [IsEtaleEquivalenceRelation j]
-    (a : BigFppfOver B S hS) (x y : a ⟶ U) :
-    ∃ (d : BigFppfOver B S hS) (p : d ⟶ a),
+    (a : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (x y : a ⟶ U) :
+    ∃ (d : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (p : d ⟶ a),
       IsPullback (yoneda.map (p ≫ x) ≫
-          quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j)
+          quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) U j)
         (yoneda.map p)
-        (diag (quotientSheaf (BigFppfOver.topology B S hS) (Over.post B.inclusion) j).obj)
+        (diag (quotientSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) j).obj)
         (prod.lift
           (yoneda.map x ≫
-            quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j)
+            quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) U j)
           (yoneda.map y ≫
-            quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j)) ∧
-      Mono ((BigFppfOver.toScheme B S hS).map p) ∧
-      AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map p) ∧
-      LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map p) ∧
-      LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map p) ∧
+            quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) U j)) ∧
+      Mono ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p) ∧
+      AlgebraicGeometry.IsSeparated ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p) ∧
+      LocallyQuasiFinite ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p) ∧
+      LocallyOfFiniteType ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p) ∧
       ∀ P : MorphismProperty Scheme.{u}, P.IsStableUnderBaseChange → P j.left →
-        P ((BigFppfOver.toScheme B S hS).map p) := by
+        P ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p) := by
   classical
   have hmono : Mono j := mono_of_isEtaleEquivalenceRelation j
   have hR := Stacks.Groupoids.contains_left_of_isEtaleEquivalenceRelation B S hS U j
@@ -477,13 +477,13 @@ theorem exists_isPullback_diag_quotientSheaf
   have hxyt : xy.target = (Over.post B.inclusion).map x := prod.lift_fst _ _
   have hxys : xy.source = (Over.post B.inclusion).map y := prod.lift_snd _ _
   have hW : B.Contains (pullback j.left xy.left) :=
-    Scheme.size_pullback_lt _ _ hR a.left.property
-  set ch := quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j with hch
-  set d : BigFppfOver B S hS := BigFppfOver.mk B S hS hW
+    Stacks.AlgebraicGeometry.Scheme.size_pullback_lt _ _ hR a.left.property
+  set ch := quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) U j with hch
+  set d : Stacks.AlgebraicGeometry.BigFppfOver B S hS := Stacks.AlgebraicGeometry.BigFppfOver.mk B S hS hW
     (pullback.snd j.left xy.left ≫ ((Over.post B.inclusion).obj a).hom) with hd
   set p : d ⟶ a := Over.homMk (ObjectProperty.homMk (pullback.snd j.left xy.left))
     (by apply ObjectProperty.hom_ext; rfl) with hp
-  have hpmap : (BigFppfOver.toScheme B S hS).map p = pullback.snd j.left xy.left := rfl
+  have hpmap : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p = pullback.snd j.left xy.left := rfl
   have hjw : j.left ≫
       (((Over.post B.inclusion).obj U) ⨯ ((Over.post B.inclusion).obj U) : Over S).hom =
       R.hom := Over.w j
@@ -500,7 +500,7 @@ theorem exists_isPullback_diag_quotientSheaf
     refine Over.OverMorphism.ext ?_
     change pullback.fst j.left xy.left ≫ j.left =
       ((Over.post B.inclusion).map p ≫ xy).left
-    change _ = (BigFppfOver.toScheme B S hS).map p ≫ xy.left
+    change _ = (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p ≫ xy.left
     rw [hpmap, pullback.condition]
     rfl
   have hrhot : rho ≫ j.target = (Over.post B.inclusion).map (p ≫ x) := by
@@ -514,19 +514,19 @@ theorem exists_isPullback_diag_quotientSheaf
     change (Over.post B.inclusion).map p ≫ xy.source = _
     rw [hxys, ← Functor.map_comp]
   have heq : yoneda.map (p ≫ x) ≫ ch = yoneda.map (p ≫ y) ≫ ch :=
-    yoneda_map_comp_eq_of_app_eq ch
-      (quotientChart_app_eq_of_rel (BigFppfOver.topology B S hS) (Over.post B.inclusion)
+    Stacks.AlgebraicGeometry.Space.yoneda_map_comp_eq_of_app_eq ch
+      (quotientChart_app_eq_of_rel (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion)
         U j ⟨rho, hrhot, hrhos⟩)
-  have hmp : Mono ((BigFppfOver.toScheme B S hS).map p) := by
+  have hmp : Mono ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p) := by
     have : Mono j.left := inferInstance
     change Mono (pullback.snd j.left xy.left)
     infer_instance
-  have hmonop : Mono p := (BigFppfOver.toScheme B S hS).mono_of_mono_map hmp
-  have hker2 : ∀ (T : BigFppfOver B S hS) (g : T ⟶ a),
+  have hmonop : Mono p := (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).mono_of_mono_map hmp
+  have hker2 : ∀ (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (g : T ⟶ a),
       ch.app (op T) (g ≫ x) = ch.app (op T) (g ≫ y) → ∃ m : T ⟶ d, m ≫ p = g := by
     intro T g hg
     obtain ⟨r, hr1, hr2⟩ :=
-      (quotientChart_app_eq_iff_rel (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j
+      (quotientChart_app_eq_iff_rel (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) U j
         (isPreEquivalenceRelation_of_isEtaleEquivalenceRelation j)
         (isSheaf_points B S hS R) (isSheaf_points B S hS _) (g ≫ x) (g ≫ y)).mp hg
     have hrj : r ≫ j = (Over.post B.inclusion).map g ≫ xy := by
@@ -539,11 +539,11 @@ theorem exists_isPullback_diag_quotientSheaf
         rw [hr2, hxys, ← Functor.map_comp]
     have hrj' : r.left ≫ j.left = ((Over.post B.inclusion).map g).left ≫ xy.left :=
       congrArg Over.Hom.left hrj
-    refine ⟨BigFppfOver.homMk B S hS hW
+    refine ⟨Stacks.AlgebraicGeometry.BigFppfOver.homMk B S hS hW
       (pullback.snd j.left xy.left ≫ ((Over.post B.inclusion).obj a).hom)
       (pullback.lift r.left ((Over.post B.inclusion).map g).left hrj') ?_, ?_⟩
     · exact (pullback.lift_snd_assoc _ _ _ _).trans (Over.w ((Over.post B.inclusion).map g))
-    · apply BigFppfOver.map_toScheme_injective B S hS
+    · apply Stacks.AlgebraicGeometry.BigFppfOver.map_toScheme_injective B S hS
       change pullback.lift r.left ((Over.post B.inclusion).map g).left hrj' ≫
           pullback.snd j.left xy.left = ((Over.post B.inclusion).map g).left
       exact pullback.lift_snd _ _ _
@@ -553,7 +553,7 @@ theorem exists_isPullback_diag_quotientSheaf
   refine ⟨d, p, ?_, hmp, ?_, ?_, ?_, ?_⟩
   · choose lf2 hlf2 using hker2
     have hcomm : (yoneda.map (p ≫ x) ≫ ch) ≫
-          diag (quotientSheaf (BigFppfOver.topology B S hS) (Over.post B.inclusion) j).obj =
+          diag (quotientSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) j).obj =
         yoneda.map p ≫ prod.lift (yoneda.map x ≫ ch) (yoneda.map y ≫ ch) := by
       refine prod.hom_ext ?_ ?_
       · simp only [Category.assoc, prod.lift_fst, Category.comp_id, Functor.map_comp]
@@ -563,7 +563,7 @@ theorem exists_isPullback_diag_quotientSheaf
           _ = yoneda.map (p ≫ y) ≫ ch := heq
           _ = yoneda.map p ≫ yoneda.map y ≫ ch := by rw [Functor.map_comp, Category.assoc]
     have hlift : ∀ s : PullbackCone
-          (diag (quotientSheaf (BigFppfOver.topology B S hS) (Over.post B.inclusion) j).obj)
+          (diag (quotientSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) j).obj)
           (prod.lift (yoneda.map x ≫ ch) (yoneda.map y ≫ ch)),
         ∃ l : s.pt ⟶ yoneda.obj d,
           l ≫ (yoneda.map (p ≫ x) ≫ ch) = s.fst ∧ l ≫ yoneda.map p = s.snd := by
@@ -572,7 +572,7 @@ theorem exists_isPullback_diag_quotientSheaf
         simpa using congrArg (· ≫ prod.fst) s.condition
       have hc2 : s.fst = s.snd ≫ (yoneda.map y ≫ ch) := by
         simpa using congrArg (· ≫ prod.snd) s.condition
-      have hcond : ∀ (T : (BigFppfOver B S hS)ᵒᵖ) (w : s.pt.obj T),
+      have hcond : ∀ (T : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ) (w : s.pt.obj T),
           ch.app (op T.unop) (s.snd.app T w ≫ x) =
             ch.app (op T.unop) (s.snd.app T w ≫ y) := by
         intro T w
@@ -595,7 +595,7 @@ theorem exists_isPullback_diag_quotientSheaf
             rw [Functor.map_comp]; simp
         _ = s.snd ≫ (yoneda.map x ≫ ch) := by rw [hfr]
         _ = s.fst := hc1.symm
-    exact isPullback_of_exists_lift hcomm hlift fun m m' _ h2 =>
+    exact Stacks.AlgebraicGeometry.Space.isPullback_of_exists_lift hcomm hlift fun m m' _ h2 =>
       (cancel_mono (yoneda.map p)).mp h2
   · change AlgebraicGeometry.IsSeparated (pullback.snd j.left xy.left)
     infer_instance
@@ -652,40 +652,40 @@ for the relation between the property this is taken at and the property Stacks 0
 The sheaf conditions on `X` and on `Y` cannot be dropped: without them the fibre product
 `X ×[Y] yoneda.obj a` need not be a sheaf, and a presheaf which is not a sheaf is not
 representable. -/
-def IsEffectiveDescentAlongCoveringSieve (B : BigFppfSite.{u}) (S : Scheme.{u})
+def _root_.Stacks.AlgebraicGeometry.Space.IsEffectiveDescentAlongCoveringSieve (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) (P : MorphismProperty Scheme.{u}) : Prop :=
-  ∀ ⦃X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y),
-    Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
-    Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
-    ∀ ⦃a : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (T : Sieve a),
-      T ∈ BigFppfOver.topology B S hS a →
-      (∀ ⦃b : BigFppfOver B S hS⦄ (q : b ⟶ a), T q →
-        (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
+  ∀ ⦃X Y : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y),
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) X →
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) Y →
+    ∀ ⦃a : Stacks.AlgebraicGeometry.BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (T : Sieve a),
+      T ∈ Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS a →
+      (∀ ⦃b : Stacks.AlgebraicGeometry.BigFppfOver B S hS⦄ (q : b ⟶ a), T q →
+        (P.inverseImage (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf
           (pullback.snd f (yoneda.map q ≫ h))) →
-      (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f h)
+      (P.inverseImage (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f h)
 
 /-- A base change of a morphism of presheaves which is represented by a morphism of the site
 with property `P` satisfies the presheaf property attached to `P`: the chosen fibre product is
 isomorphic to the representing object over the base, and the presheaf property respects
 isomorphisms. -/
-theorem presheaf_pullback_snd_of_isPullback {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Space.presheaf_pullback_snd_of_isPullback {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}}
     {hS : B.Contains S} {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange]
-    {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {a d : BigFppfOver B S hS}
+    {X Y : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {a d : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     {k : yoneda.obj a ⟶ Y} {p₁ : yoneda.obj d ⟶ X} {p₂ : d ⟶ a}
     (sq : IsPullback p₁ (yoneda.map p₂) f k)
-    (h : P ((BigFppfOver.toScheme B S hS).map p₂)) :
-    (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f k) := by
+    (h : P ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p₂)) :
+    (P.inverseImage (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f k) := by
   have hbc := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
-    (P.inverseImage (BigFppfOver.toScheme B S hS))
+    (P.inverseImage (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))
   have hri : MorphismProperty.RespectsIso
-      ((P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf) := hbc.respectsIso
+      ((P.inverseImage (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf) := hbc.respectsIso
   have e : sq.isoPullback.inv ≫ yoneda.map p₂ = pullback.snd f k :=
     (congrArg (sq.isoPullback.inv ≫ ·) sq.isoPullback_hom_snd.symm).trans
       (Iso.inv_hom_id_assoc _ _)
-  have key : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
+  have key : (P.inverseImage (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf
       (sq.isoPullback.inv ≫ yoneda.map p₂) :=
     MorphismProperty.RespectsIso.precomp _ sq.isoPullback.inv (yoneda.map p₂)
-      ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS P p₂).2 h)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS P p₂).2 h)
   rwa [e] at key
 
 /-- **The chart of the quotient sheaf is representable with `P`**, for any property `P` of
@@ -704,56 +704,56 @@ which is how the three conclusions at the end of this file use it; at
 `AlgebraicGeometry.Surjective ⊓ AlgebraicGeometry.Etale` no such hypothesis arises, which is
 the route taken in
 `StacksFrontier.AlgebraicGeometry.Spaces.QuotientSheafChartFromDiagonal`. -/
-theorem presheaf_quotientChart
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (U : BigFppfOver B S hS)
-    [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
+theorem _root_.Stacks.AlgebraicGeometry.Space.presheaf_quotientChart
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)]
     {R : Over S}
     (j : PreRelation R ((Over.post B.inclusion).obj U))
     [IsEtaleEquivalenceRelation j]
     (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
-    (hdesc : IsEffectiveDescentAlongCoveringSieve B S hS P)
+    (hdesc : Stacks.AlgebraicGeometry.Space.IsEffectiveDescentAlongCoveringSieve B S hS P)
     (hP : P j.target.left) :
-    (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
-      (quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j) := by
-  have hri : MorphismProperty.RespectsIso (P.inverseImage (BigFppfOver.toScheme B S hS)) :=
+    (P.inverseImage (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf
+      (quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) U j) := by
+  have hri : MorphismProperty.RespectsIso (P.inverseImage (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.RespectsIso.inverseImage _ _
-  have hls : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS)
-      (quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j) :=
+  have hls : Presheaf.IsLocallySurjective (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
+      (quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) U j) :=
     isLocallySurjective_quotientChart _ _ _ _
-  refine (MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _ _).2 fun a h => ?_
-  refine hdesc _ (BigFppfOver.isSheaf_yoneda_obj B S hS U)
-    (quotientSheaf (BigFppfOver.topology B S hS) (Over.post B.inclusion) j).property h
+  refine (Stacks.CategoryTheory.MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _ _).2 fun a h => ?_
+  refine hdesc _ (Stacks.AlgebraicGeometry.BigFppfOver.isSheaf_yoneda_obj B S hS U)
+    (quotientSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) j).property h
     (Presheaf.imageSieve
-      (quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j)
+      (quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) U j)
       (yonedaEquiv h)) (Presheaf.imageSieve_mem _ _ _) ?_
   rintro b q ⟨xx, hxx⟩
   have hfac : yoneda.map q ≫ h =
       yoneda.map xx ≫
-        quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j := by
-    exact yoneda_map_comp_eq_of_app_eq_map _ q h hxx
+        quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) U j := by
+    exact Stacks.AlgebraicGeometry.Space.yoneda_map_comp_eq_of_app_eq_map _ q h hxx
   obtain ⟨d, p₁, p₂, sq, ⟨t, sqs⟩, -, -, -, -⟩ :=
-    exists_isPullback_quotientChart B S hS U j b xx
+    Stacks.AlgebraicGeometry.Space.exists_isPullback_quotientChart B S hS U j b xx
   have sq' : IsPullback (yoneda.map p₁) (yoneda.map p₂)
-      (quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j)
+      (quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) U j)
       (yoneda.map q ≫ h) := by rwa [hfac]
-  exact presheaf_pullback_snd_of_isPullback sq' (MorphismProperty.of_isPullback sqs hP)
+  exact Stacks.AlgebraicGeometry.Space.presheaf_pullback_snd_of_isPullback sq' (MorphismProperty.of_isPullback sqs hP)
 
 /-! ### The three conclusions of Stacks 0265 -/
 
 section Chart
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (U : BigFppfOver B S hS)
-  [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+  [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)]
   {R : Over S}
   (j : PreRelation R ((Over.post B.inclusion).obj U))
   [IsEtaleEquivalenceRelation j]
 
 /-- The property of Stacks 02W8 together with surjectivity and étaleness is stable under base
 change. -/
-private theorem isStableUnderBaseChange_quotientChartProperty :
+private theorem _root_.Stacks.AlgebraicGeometry.Space.isStableUnderBaseChange_quotientChartProperty :
     MorphismProperty.IsStableUnderBaseChange
       (@AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓ @LocallyOfFiniteType ⊓
         @AlgebraicGeometry.Surjective ⊓ @Etale : MorphismProperty Scheme.{u}) :=
@@ -768,15 +768,15 @@ private theorem isStableUnderBaseChange_quotientChartProperty :
         @AlgebraicGeometry.Surjective : MorphismProperty Scheme.{u}) := .inf
   .inf
 
-omit [HasSheafify (BigFppfOver.topology B S hS) (Type u)] in
+omit [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)] in
 /-- The target map of an étale equivalence relation on an affine scheme is separated, locally
 quasi-finite, locally of finite type, surjective and étale. -/
-private theorem quotientChartProperty_target :
+private theorem _root_.Stacks.AlgebraicGeometry.Space.quotientChartProperty_target :
     (@AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓ @LocallyOfFiniteType ⊓
       @AlgebraicGeometry.Surjective ⊓ @Etale : MorphismProperty Scheme.{u})
       j.target.left :=
   have _hA : IsAffine ((Over.post B.inclusion).obj U).left :=
-    (inferInstance : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (inferInstance : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U))
   ⟨⟨⟨⟨isSeparated_target_of_isAffine j, locallyQuasiFinite_target j⟩, inferInstance⟩,
     surjective_target j⟩, inferInstance⟩
 
@@ -784,18 +784,18 @@ private theorem quotientChartProperty_target :
 effective fppf descent. The chart of the quotient sheaf of an étale equivalence relation on an
 affine scheme is representable and surjective. -/
 @[sga "3 IV 4.6.6" "(iii), special case"]
-theorem presheaf_surjective_quotientChart
-    (hdesc : IsEffectiveDescentAlongCoveringSieve B S hS
+theorem _root_.Stacks.AlgebraicGeometry.Space.presheaf_surjective_quotientChart
+    (hdesc : Stacks.AlgebraicGeometry.Space.IsEffectiveDescentAlongCoveringSieve B S hS
       (@AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓ @LocallyOfFiniteType ⊓
         @AlgebraicGeometry.Surjective ⊓ @Etale : MorphismProperty Scheme.{u})) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)))
-      (quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j) := by
-  have hbc := isStableUnderBaseChange_quotientChartProperty.{u}
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)))
+      (quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) U j) := by
+  have hbc := Stacks.AlgebraicGeometry.Space.isStableUnderBaseChange_quotientChartProperty.{u}
   refine MorphismProperty.relative_monotone
-    (MorphismProperty.monotone_inverseImage (BigFppfOver.toScheme B S hS) ?_) _
-    (presheaf_quotientChart B S hS U j _ hdesc (quotientChartProperty_target B S hS U j))
+    (MorphismProperty.monotone_inverseImage (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS) ?_) _
+    (Stacks.AlgebraicGeometry.Space.presheaf_quotientChart B S hS U j _ hdesc (Stacks.AlgebraicGeometry.Space.quotientChartProperty_target B S hS U j))
   intro _ _ f hf
   exact hf.1.2
 
@@ -803,18 +803,18 @@ theorem presheaf_surjective_quotientChart
 fppf descent. The chart of the quotient sheaf of an étale equivalence relation on an affine
 scheme is representable and étale. -/
 @[sga "3 IV 4.6.6" "(iii), special case"]
-theorem presheaf_etale_quotientChart
-    (hdesc : IsEffectiveDescentAlongCoveringSieve B S hS
+theorem _root_.Stacks.AlgebraicGeometry.Space.presheaf_etale_quotientChart
+    (hdesc : Stacks.AlgebraicGeometry.Space.IsEffectiveDescentAlongCoveringSieve B S hS
       (@AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓ @LocallyOfFiniteType ⊓
         @AlgebraicGeometry.Surjective ⊓ @Etale : MorphismProperty Scheme.{u})) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)))
-      (quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j) := by
-  have hbc := isStableUnderBaseChange_quotientChartProperty.{u}
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)))
+      (quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) U j) := by
+  have hbc := Stacks.AlgebraicGeometry.Space.isStableUnderBaseChange_quotientChartProperty.{u}
   refine MorphismProperty.relative_monotone
-    (MorphismProperty.monotone_inverseImage (BigFppfOver.toScheme B S hS) ?_) _
-    (presheaf_quotientChart B S hS U j _ hdesc (quotientChartProperty_target B S hS U j))
+    (MorphismProperty.monotone_inverseImage (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS) ?_) _
+    (Stacks.AlgebraicGeometry.Space.presheaf_quotientChart B S hS U j _ hdesc (Stacks.AlgebraicGeometry.Space.quotientChartProperty_target B S hS U j))
   intro _ _ f hf
   exact hf.2
 
@@ -827,36 +827,36 @@ This is `AlgebraicGeometry.Space.presheaf_surjective_quotientChart` read through
 `Stacks.Groupoids.yonedaEquiv_symm_app_toQuotientSheaf`, which identifies that Yoneda morphism
 with the chart. It does **not** carry `@[stacks 0265]`: the descent hypothesis is
 undischarged. -/
-theorem surjective_toQuotientSheaf
-    (hdesc : IsEffectiveDescentAlongCoveringSieve B S hS
+theorem _root_.Stacks.AlgebraicGeometry.Space.surjective_toQuotientSheaf
+    (hdesc : Stacks.AlgebraicGeometry.Space.IsEffectiveDescentAlongCoveringSieve B S hS
       (@AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓ @LocallyOfFiniteType ⊓
         @AlgebraicGeometry.Surjective ⊓ @Etale : MorphismProperty Scheme.{u})) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)))
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)))
       (yonedaEquiv.symm
-        ((toQuotientSheaf (BigFppfOver.topology B S hS)
+        ((toQuotientSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
           (Over.post B.inclusion) j).app (Opposite.op U)
           (𝟙 ((Over.post B.inclusion).obj U)))) := by
   rw [yonedaEquiv_symm_app_toQuotientSheaf]
-  exact presheaf_surjective_quotientChart B S hS U j hdesc
+  exact Stacks.AlgebraicGeometry.Space.presheaf_surjective_quotientChart B S hS U j hdesc
 
 /-- **Stacks 0265, étaleness of the quotient map**, in the form the source states it and
 conditional on effective fppf descent. It does **not** carry `@[stacks 0265]`: the descent
 hypothesis is undischarged. -/
-theorem etale_toQuotientSheaf
-    (hdesc : IsEffectiveDescentAlongCoveringSieve B S hS
+theorem _root_.Stacks.AlgebraicGeometry.Space.etale_toQuotientSheaf
+    (hdesc : Stacks.AlgebraicGeometry.Space.IsEffectiveDescentAlongCoveringSieve B S hS
       (@AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓ @LocallyOfFiniteType ⊓
         @AlgebraicGeometry.Surjective ⊓ @Etale : MorphismProperty Scheme.{u})) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)))
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)))
       (yonedaEquiv.symm
-        ((toQuotientSheaf (BigFppfOver.topology B S hS)
+        ((toQuotientSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
           (Over.post B.inclusion) j).app (Opposite.op U)
           (𝟙 ((Over.post B.inclusion).obj U)))) := by
   rw [yonedaEquiv_symm_app_toQuotientSheaf]
-  exact presheaf_etale_quotientChart B S hS U j hdesc
+  exact Stacks.AlgebraicGeometry.Space.presheaf_etale_quotientChart B S hS U j hdesc
 
 end Chart
 
@@ -864,9 +864,9 @@ section Diagonal
 
 /-- The product of the underlying presheaves of two sheaves is a sheaf: it is a limit of the
 diagram of sheaves, and the forgetful functor to presheaves creates limits. -/
-theorem isSheaf_prod {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    (X Y : Sheaf (BigFppfOver.topology B S hS) (Type u)) :
-    Presheaf.IsSheaf (BigFppfOver.topology B S hS) (X.obj ⨯ Y.obj) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSheaf_prod {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    (X Y : Sheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)) :
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (X.obj ⨯ Y.obj) := by
   apply Sheaf.isSheaf_of_isLimit (F := pair X Y)
     (E := (Cone.postcompose (pairComp X Y (sheafToPresheaf _ (Type u))).inv).obj
       (BinaryFan.mk (prod.fst (X := X.obj) (Y := Y.obj)) prod.snd))
@@ -885,65 +885,65 @@ The covering sieve used at an object `a` of the site is the intersection of the 
 along which the two components of the given point of `U/R ×ₛ U/R` lift to `U`; over each of its
 arrows the base change of the diagonal is described by
 `AlgebraicGeometry.Space.exists_isPullback_diag_quotientSheaf`. -/
-theorem relativelyRepresentable_diag_quotientSheaf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (U : BigFppfOver B S hS)
-    [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
+theorem _root_.Stacks.AlgebraicGeometry.Space.relativelyRepresentable_diag_quotientSheaf
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)]
     {R : Over S}
     (j : PreRelation R ((Over.post B.inclusion).obj U))
     [IsEtaleEquivalenceRelation j]
-    (hdesc : IsEffectiveDescentAlongCoveringSieve B S hS
+    (hdesc : Stacks.AlgebraicGeometry.Space.IsEffectiveDescentAlongCoveringSieve B S hS
       (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType)) :
     yoneda.relativelyRepresentable
-      (diag (quotientSheaf (BigFppfOver.topology B S hS)
+      (diag (quotientSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
         (Over.post B.inclusion) j).obj) := by
   have hbc : MorphismProperty.IsStableUnderBaseChange
       (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType) := .inf
   have hri : MorphismProperty.RespectsIso
       ((MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType).inverseImage
-        (BigFppfOver.toScheme B S hS)) := MorphismProperty.RespectsIso.inverseImage _ _
-  have hls : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS)
-      (quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j) :=
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)) := MorphismProperty.RespectsIso.inverseImage _ _
+  have hls : Presheaf.IsLocallySurjective (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
+      (quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) U j) :=
     isLocallySurjective_quotientChart _ _ _ _
   have key : ((MorphismProperty.monomorphisms Scheme.{u} ⊓
-      @LocallyOfFiniteType).inverseImage (BigFppfOver.toScheme B S hS)).presheaf
-      (diag (quotientSheaf (BigFppfOver.topology B S hS)
+      @LocallyOfFiniteType).inverseImage (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf
+      (diag (quotientSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
         (Over.post B.inclusion) j).obj) := ?_
   · exact key.rep
-  refine (MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _ _).2 fun a h => ?_
+  refine (Stacks.CategoryTheory.MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _ _).2 fun a h => ?_
   refine hdesc _
-    (quotientSheaf (BigFppfOver.topology B S hS) (Over.post B.inclusion) j).property
-    (isSheaf_prod (quotientSheaf (BigFppfOver.topology B S hS) (Over.post B.inclusion) j)
-      (quotientSheaf (BigFppfOver.topology B S hS) (Over.post B.inclusion) j)) h
+    (quotientSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) j).property
+    (Stacks.AlgebraicGeometry.Space.isSheaf_prod (quotientSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) j)
+      (quotientSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) j)) h
     (Presheaf.imageSieve
-        (quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j)
+        (quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) U j)
         (yonedaEquiv (h ≫ prod.fst)) ⊓
       Presheaf.imageSieve
-        (quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j)
+        (quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) U j)
         (yonedaEquiv (h ≫ prod.snd)))
-    ((BigFppfOver.topology B S hS).intersection_covering
+    ((Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS).intersection_covering
       (Presheaf.imageSieve_mem _ _ _) (Presheaf.imageSieve_mem _ _ _)) ?_
   rintro b q ⟨⟨xx, hxx⟩, ⟨yy, hyy⟩⟩
   have hfac : yoneda.map q ≫ h =
       prod.lift
         (yoneda.map xx ≫
-          quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j)
+          quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) U j)
         (yoneda.map yy ≫
-          quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j) := by
+          quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) U j) := by
     refine prod.hom_ext ?_ ?_
     · rw [Category.assoc, prod.lift_fst]
-      exact yoneda_map_comp_eq_of_app_eq_map _ q _ hxx
+      exact Stacks.AlgebraicGeometry.Space.yoneda_map_comp_eq_of_app_eq_map _ q _ hxx
     · rw [Category.assoc, prod.lift_snd]
-      exact yoneda_map_comp_eq_of_app_eq_map _ q _ hyy
+      exact Stacks.AlgebraicGeometry.Space.yoneda_map_comp_eq_of_app_eq_map _ q _ hyy
   obtain ⟨d, p, sq, hm, -, -, hloft, -⟩ :=
-    exists_isPullback_diag_quotientSheaf B S hS U j b xx yy
+    Stacks.AlgebraicGeometry.Space.exists_isPullback_diag_quotientSheaf B S hS U j b xx yy
   have sq' : IsPullback
       (yoneda.map (p ≫ xx) ≫
-        quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j)
+        quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) U j)
       (yoneda.map p)
-      (diag (quotientSheaf (BigFppfOver.topology B S hS) (Over.post B.inclusion) j).obj)
+      (diag (quotientSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) j).obj)
       (yoneda.map q ≫ h) := by rwa [hfac]
-  exact presheaf_pullback_snd_of_isPullback sq' ⟨hm, hloft⟩
+  exact Stacks.AlgebraicGeometry.Space.presheaf_pullback_snd_of_isPullback sq' ⟨hm, hloft⟩
 
 end Diagonal
 
@@ -966,25 +966,25 @@ conclusion for an arbitrary `U` from one descent hypothesis instead of two, whic
 algebraicity half of Stacks 02WW.
 
 It does **not** carry `@[stacks 0265]`: the descent hypotheses are undischarged. -/
-theorem isAlgebraicSpace_quotientSheaf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (U : BigFppfOver B S hS)
-    [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+theorem _root_.Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_quotientSheaf
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)]
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)]
     {R : Over S}
     (j : PreRelation R ((Over.post B.inclusion).obj U))
     [IsEtaleEquivalenceRelation j]
-    (hdiag : IsEffectiveDescentAlongCoveringSieve B S hS
+    (hdiag : Stacks.AlgebraicGeometry.Space.IsEffectiveDescentAlongCoveringSieve B S hS
       (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType))
-    (hchart : IsEffectiveDescentAlongCoveringSieve B S hS
+    (hchart : Stacks.AlgebraicGeometry.Space.IsEffectiveDescentAlongCoveringSieve B S hS
       (@AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓ @LocallyOfFiniteType ⊓
         @AlgebraicGeometry.Surjective ⊓ @Etale : MorphismProperty Scheme.{u})) :
-    IsAlgebraicSpace B S hS
-      (quotientSheaf (BigFppfOver.topology B S hS) (Over.post B.inclusion) j).obj :=
-  isAlgebraicSpace_quotientSheaf_of_chart B S hS U j
-    (relativelyRepresentable_diag_quotientSheaf B S hS U j hdiag)
-    (presheaf_surjective_quotientChart B S hS U j hchart)
-    (presheaf_etale_quotientChart B S hS U j hchart)
+    Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS
+      (quotientSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) j).obj :=
+  Stacks.AlgebraicGeometry.isAlgebraicSpace_quotientSheaf_of_chart B S hS U j
+    (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_diag_quotientSheaf B S hS U j hdiag)
+    (Stacks.AlgebraicGeometry.Space.presheaf_surjective_quotientChart B S hS U j hchart)
+    (Stacks.AlgebraicGeometry.Space.presheaf_etale_quotientChart B S hS U j hchart)
 
 end AlgebraicGeometry.Space
 

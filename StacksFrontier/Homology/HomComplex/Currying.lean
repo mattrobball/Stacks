@@ -81,7 +81,7 @@ variable {R : Type u} [CommRing R]
 out of the total complex `Tot(K ⊗ L)` whose component on the summand `K^r ⊗ L^s` sends `x ⊗ y`
 to `α^r(x)(y)`. -/
 noncomputable def curryCochainFn (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (n : ℤ)
-    (α : Cochain K (HomComplexR R L M) n) : Cochain (K ⊗ L) M n :=
+    (α : Cochain K (Stacks.CochainComplex.HomComplexR R L M) n) : Cochain (K ⊗ L) M n :=
   Cochain.mk fun t p htp =>
     GradedObject.Monoidal.tensorObjDesc fun r s hrs =>
       ModuleCat.ofHom <| TensorProduct.lift <| LinearMap.mk₂ R
@@ -93,7 +93,7 @@ noncomputable def curryCochainFn (K L M : CochainComplex (ModuleCat.{u} R) ℤ) 
 `Tot^t(K ⊗ L)` is `x ⊗ y ↦ α^r(x)(y)`. -/
 lemma curryCochainFn_apply (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (n r s t p : ℤ)
     (hrs : r + s = t) (htp : t + n = p)
-    (α : Cochain K (HomComplexR R L M) n) (x : K.X r) (y : L.X s) :
+    (α : Cochain K (Stacks.CochainComplex.HomComplexR R L M) n) (x : K.X r) (y : L.X s) :
     (((curryCochainFn K L M n α).v t p htp).hom ((ιTensorObj K L r s t hrs).hom (x ⊗ₜ[R] y))) =
       (((α.v r (r + n) (by omega)).hom x).v s p (by omega)).hom y := by
   let f := fun (r s : ℤ) (hrs : r + s = t) =>
@@ -122,7 +122,7 @@ private theorem cochain_tensor_ext {K L M : CochainComplex (ModuleCat.{u} R) ℤ
 
 /-- Degreewise currying `Hom^n(K, Hom^•(L, M)) → Hom^n(Tot(K ⊗ L), M)`, as an `R`-linear map. -/
 noncomputable def curryCochain (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (n : ℤ) :
-    Cochain K (HomComplexR R L M) n →ₗ[R] Cochain (K ⊗ L) M n where
+    Cochain K (Stacks.CochainComplex.HomComplexR R L M) n →ₗ[R] Cochain (K ⊗ L) M n where
   toFun := curryCochainFn K L M n
   map_add' α β := by
     apply Cochain.ext; intro t p htp
@@ -152,7 +152,7 @@ noncomputable def curryCochain (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (n
 /-- Degreewise currying evaluated on the summand `K^r ⊗ L^s` of `Tot^t(K ⊗ L)`. -/
 lemma curryCochain_apply (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (n r s t p : ℤ)
     (hrs : r + s = t) (htp : t + n = p)
-    (α : Cochain K (HomComplexR R L M) n) (x : K.X r) (y : L.X s) :
+    (α : Cochain K (Stacks.CochainComplex.HomComplexR R L M) n) (x : K.X r) (y : L.X s) :
     (((curryCochain K L M n α).v t p htp).hom ((ιTensorObj K L r s t hrs).hom (x ⊗ₜ[R] y))) =
       (((α.v r (r + n) (by omega)).hom x).v s p (by omega)).hom y :=
   curryCochainFn_apply K L M n r s t p hrs htp α x y
@@ -160,7 +160,7 @@ lemma curryCochain_apply (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (n r s t
 /-- The same component formula with the intermediate degree `q = r + n` named. -/
 lemma curryCochain_apply_degree (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (n r s t p q : ℤ)
     (hrs : r + s = t) (htp : t + n = p) (hrq : r + n = q)
-    (α : Cochain K (HomComplexR R L M) n) (x : K.X r) (y : L.X s) :
+    (α : Cochain K (Stacks.CochainComplex.HomComplexR R L M) n) (x : K.X r) (y : L.X s) :
     ((curryCochain K L M n α).v t p htp).hom ((ιTensorObj K L r s t hrs).hom (x ⊗ₜ[R] y)) =
       (((α.v r q hrq).hom x).v s p (by omega)).hom y := by
   subst q
@@ -169,7 +169,7 @@ lemma curryCochain_apply_degree (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (
 /-- The transpose of a degree-`n` cochain out of the total complex: its component at `r` sends
 `x ∈ K^r` to the cochain `y ↦ β(x ⊗ y)`. -/
 noncomputable def uncurryCochainFn (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (n : ℤ)
-    (β : Cochain (K ⊗ L) M n) : Cochain K (HomComplexR R L M) n :=
+    (β : Cochain (K ⊗ L) M n) : Cochain K (Stacks.CochainComplex.HomComplexR R L M) n :=
   Cochain.mk fun r q hrq => ModuleCat.ofHom
     { toFun := fun x => Cochain.mk fun s p hsp => ModuleCat.ofHom
         ((β.v (r + s) p (by omega)).hom.comp
@@ -203,7 +203,7 @@ lemma uncurryCochainFn_apply (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (n r
 /-- Degreewise uncurrying `Hom^n(Tot(K ⊗ L), M) → Hom^n(K, Hom^•(L, M))`, as an `R`-linear
 map. -/
 noncomputable def uncurryCochain (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (n : ℤ) :
-    Cochain (K ⊗ L) M n →ₗ[R] Cochain K (HomComplexR R L M) n where
+    Cochain (K ⊗ L) M n →ₗ[R] Cochain K (Stacks.CochainComplex.HomComplexR R L M) n where
   toFun := uncurryCochainFn K L M n
   map_add' α β := by
     apply Cochain.ext; intro r q hrq
@@ -236,7 +236,7 @@ lemma uncurryCochain_apply (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (n r s
 
 /-- Currying and uncurrying are mutually inverse in each degree. -/
 noncomputable def cochainCurryEquiv (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (n : ℤ) :
-    Cochain K (HomComplexR R L M) n ≃ₗ[R] Cochain (K ⊗ L) M n where
+    Cochain K (Stacks.CochainComplex.HomComplexR R L M) n ≃ₗ[R] Cochain (K ⊗ L) M n where
   toLinearMap := curryCochain K L M n
   invFun := uncurryCochain K L M n
   left_inv α := by
@@ -289,8 +289,8 @@ lemma tensor_d_apply (K L : CochainComplex (ModuleCat.{u} R) ℤ) (r s t : ℤ) 
 /-- Currying commutes with the Hom-complex differentials. -/
 lemma curryCochain_comm (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (n m : ℤ)
     (h : (ComplexShape.up ℤ).Rel n m) :
-    ModuleCat.ofHom (curryCochain K L M n) ≫ (HomComplexR R (K ⊗ L) M).d n m =
-      (HomComplexR R K (HomComplexR R L M)).d n m ≫ ModuleCat.ofHom (curryCochain K L M m) := by
+    ModuleCat.ofHom (curryCochain K L M n) ≫ (Stacks.CochainComplex.HomComplexR R (K ⊗ L) M).d n m =
+      (Stacks.CochainComplex.HomComplexR R K (Stacks.CochainComplex.HomComplexR R L M)).d n m ≫ ModuleCat.ofHom (curryCochain K L M m) := by
   rw [show m = n + 1 by simpa using h.symm]
   apply ModuleCat.hom_ext
   apply LinearMap.ext
@@ -324,7 +324,7 @@ The canonical tensor–Hom currying isomorphism of complexes of `R`-modules
 degreewise linear map. -/
 @[stacks 0A5Y]
 noncomputable def curryIso (K L M : CochainComplex (ModuleCat.{u} R) ℤ) :
-    HomComplexR R K (HomComplexR R L M) ≅ HomComplexR R (K ⊗ L) M :=
+    Stacks.CochainComplex.HomComplexR R K (Stacks.CochainComplex.HomComplexR R L M) ≅ Stacks.CochainComplex.HomComplexR R (K ⊗ L) M :=
   HomologicalComplex.Hom.isoOfComponents
     (fun n => (cochainCurryEquiv K L M n).toModuleIso)
     (fun _ _ h => curryCochain_comm K L M _ _ h)
@@ -340,7 +340,7 @@ every summand. -/
 @[stacks 0A5Y]
 lemma curryIso_hom_apply (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (n r s t p : ℤ)
     (hrs : r + s = t) (htp : t + n = p)
-    (α : Cochain K (HomComplexR R L M) n) (x : K.X r) (y : L.X s) :
+    (α : Cochain K (Stacks.CochainComplex.HomComplexR R L M) n) (x : K.X r) (y : L.X s) :
     ((((curryIso K L M).hom.f n).hom α).v t p htp).hom
         ((ιTensorObj K L r s t hrs).hom (x ⊗ₜ[R] y)) =
       (((α.v r (r + n) (by omega)).hom x).v s p (by omega)).hom y :=
@@ -410,7 +410,7 @@ Currying is contravariantly natural in the first complex: precomposing with `f :
 the iterated Hom complex corresponds to precomposing with `f ▷ L` on the total complex. -/
 @[stacks 0A5Y]
 lemma curryIso_naturality_left {K K' L M : CochainComplex (ModuleCat.{u} R) ℤ} (f : K' ⟶ K) :
-    Stacks.HomComplex.TensorHomMap.precomp R K' K (HomComplexR R L M) f ≫ (curryIso K' L M).hom =
+    Stacks.HomComplex.TensorHomMap.precomp R K' K (Stacks.CochainComplex.HomComplexR R L M) f ≫ (curryIso K' L M).hom =
       (curryIso K L M).hom ≫ Stacks.HomComplex.TensorHomMap.precomp R (K' ⊗ L) (K ⊗ L) M (f ▷ L) :=
         by
   apply HomologicalComplex.Hom.ext
@@ -419,7 +419,7 @@ lemma curryIso_naturality_left {K K' L M : CochainComplex (ModuleCat.{u} R) ℤ}
   apply LinearMap.ext
   intro α
   change curryCochain K' L M n
-      (((Stacks.HomComplex.TensorHomMap.precomp R K' K (HomComplexR R L M) f).f n).hom α) =
+      (((Stacks.HomComplex.TensorHomMap.precomp R K' K (Stacks.CochainComplex.HomComplexR R L M) f).f n).hom α) =
     ((Stacks.HomComplex.TensorHomMap.precomp R (K' ⊗ L) (K ⊗ L) M (f ▷ L)).f n).hom (curryCochain K
       L M n α)
   refine cochain_tensor_ext fun r s t p hrs htp x y => ?_
@@ -432,7 +432,7 @@ Currying is contravariantly natural in the middle complex: precomposing the inne
 with `f : L' ⟶ L` corresponds to precomposing with `K ◁ f` on the total complex. -/
 @[stacks 0A5Y]
 lemma curryIso_naturality_middle {K L L' M : CochainComplex (ModuleCat.{u} R) ℤ} (f : L' ⟶ L) :
-    Stacks.HomComplex.TensorHomMap.postcomp R K (HomComplexR R L M) (HomComplexR R L' M)
+    Stacks.HomComplex.TensorHomMap.postcomp R K (Stacks.CochainComplex.HomComplexR R L M) (Stacks.CochainComplex.HomComplexR R L' M)
         (Stacks.HomComplex.TensorHomMap.precomp R L' L M f) ≫ (curryIso K L' M).hom =
       (curryIso K L M).hom ≫ Stacks.HomComplex.TensorHomMap.precomp R (K ⊗ L') (K ⊗ L) M (K ◁ f) :=
         by
@@ -442,7 +442,7 @@ lemma curryIso_naturality_middle {K L L' M : CochainComplex (ModuleCat.{u} R) �
   apply LinearMap.ext
   intro α
   change curryCochain K L' M n
-      (((Stacks.HomComplex.TensorHomMap.postcomp R K (HomComplexR R L M) (HomComplexR R L' M)
+      (((Stacks.HomComplex.TensorHomMap.postcomp R K (Stacks.CochainComplex.HomComplexR R L M) (Stacks.CochainComplex.HomComplexR R L' M)
         (Stacks.HomComplex.TensorHomMap.precomp R L' L M f)).f n).hom α) =
     ((Stacks.HomComplex.TensorHomMap.precomp R (K ⊗ L') (K ⊗ L) M (K ◁ f)).f n).hom (curryCochain K
       L M n α)
@@ -457,7 +457,7 @@ lemma curryIso_naturality_middle {K L L' M : CochainComplex (ModuleCat.{u} R) �
 Currying is covariantly natural in the target complex. -/
 @[stacks 0A5Y]
 lemma curryIso_naturality_right {K L M M' : CochainComplex (ModuleCat.{u} R) ℤ} (f : M ⟶ M') :
-    Stacks.HomComplex.TensorHomMap.postcomp R K (HomComplexR R L M) (HomComplexR R L M')
+    Stacks.HomComplex.TensorHomMap.postcomp R K (Stacks.CochainComplex.HomComplexR R L M) (Stacks.CochainComplex.HomComplexR R L M')
         (Stacks.HomComplex.TensorHomMap.postcomp R L M M' f) ≫ (curryIso K L M').hom =
       (curryIso K L M).hom ≫ Stacks.HomComplex.TensorHomMap.postcomp R (K ⊗ L) M M' f := by
   apply HomologicalComplex.Hom.ext
@@ -466,7 +466,7 @@ lemma curryIso_naturality_right {K L M M' : CochainComplex (ModuleCat.{u} R) ℤ
   apply LinearMap.ext
   intro α
   change curryCochain K L M' n
-      (((Stacks.HomComplex.TensorHomMap.postcomp R K (HomComplexR R L M) (HomComplexR R L M')
+      (((Stacks.HomComplex.TensorHomMap.postcomp R K (Stacks.CochainComplex.HomComplexR R L M) (Stacks.CochainComplex.HomComplexR R L M')
         (Stacks.HomComplex.TensorHomMap.postcomp R L M M' f)).f n).hom α) =
     ((Stacks.HomComplex.TensorHomMap.postcomp R (K ⊗ L) M M' f).f n).hom (curryCochain K L M n α)
   refine cochain_tensor_ext fun r s t p hrs htp x y => ?_
@@ -488,7 +488,7 @@ variable {R : Type u} [CommRing R]
 /-- The functor `Hom^•(L, -)` on cochain complexes, acting on morphisms by postcomposition. -/
 noncomputable def homComplexFunctor (L : CochainComplex (ModuleCat.{u} R) ℤ) :
     CochainComplex (ModuleCat.{u} R) ℤ ⥤ CochainComplex (ModuleCat.{u} R) ℤ where
-  obj M := HomComplexR R L M
+  obj M := Stacks.CochainComplex.HomComplexR R L M
   map f := Stacks.HomComplex.TensorHomMap.postcomp R L _ _ f
   map_id M := by
     ext n z
@@ -505,7 +505,7 @@ noncomputable def homComplexFunctor (L : CochainComplex (ModuleCat.{u} R) ℤ) :
 `A' ⟶ B'`: it sends the degree-zero cocycle `Cochain.ofHom g` to a degree-zero cocycle, because
 a morphism of complexes commutes with `δ`. -/
 noncomputable def homMap {A B A' B' : CochainComplex (ModuleCat.{u} R) ℤ}
-    (f : HomComplexR R A B ⟶ HomComplexR R A' B') (g : A ⟶ B) : A' ⟶ B' :=
+    (f : Stacks.CochainComplex.HomComplexR R A B ⟶ Stacks.CochainComplex.HomComplexR R A' B') (g : A ⟶ B) : A' ⟶ B' :=
   Cocycle.homOf (Cocycle.mk ((f.f 0).hom (Cochain.ofHom g)) 1 rfl (by
     have h := congrArg (fun k => k.hom (Cochain.ofHom g)) (f.comm 0 1)
     change δ 0 1 ((f.f 0).hom (Cochain.ofHom g)) = 0
@@ -515,13 +515,13 @@ noncomputable def homMap {A B A' B' : CochainComplex (ModuleCat.{u} R) ℤ}
 
 /-- The cochain of `homMap f g` is the image under `f` of the cochain of `g`. -/
 lemma ofHom_homMap {A B A' B' : CochainComplex (ModuleCat.{u} R) ℤ}
-    (f : HomComplexR R A B ⟶ HomComplexR R A' B') (g : A ⟶ B) :
+    (f : Stacks.CochainComplex.HomComplexR R A B ⟶ Stacks.CochainComplex.HomComplexR R A' B') (g : A ⟶ B) :
     Cochain.ofHom (homMap f g) = (f.f 0).hom (Cochain.ofHom g) := by
   simp only [homMap, Cocycle.cochain_ofHom_homOf_eq_coe, Cocycle.mk_coe]
 
 /-- An isomorphism of Hom complexes induces a bijection on morphisms of complexes. -/
 noncomputable def homEquiv {A B A' B' : CochainComplex (ModuleCat.{u} R) ℤ}
-    (e : HomComplexR R A B ≅ HomComplexR R A' B') : (A ⟶ B) ≃ (A' ⟶ B') where
+    (e : Stacks.CochainComplex.HomComplexR R A B ≅ Stacks.CochainComplex.HomComplexR R A' B') : (A ⟶ B) ≃ (A' ⟶ B') where
   toFun := homMap e.hom
   invFun := homMap e.inv
   left_inv g := Cochain.ofHom_injective <| by
@@ -534,13 +534,13 @@ noncomputable def homEquiv {A B A' B' : CochainComplex (ModuleCat.{u} R) ℤ}
 /-- The tensor–Hom adjunction bijection `(K ⟶ Hom^•(L, M)) ≃ (Tot(K ⊗ L) ⟶ M)`, induced by the
 currying isomorphism of Stacks 0A5Y. -/
 noncomputable abbrev tensorHomEquiv (K L M : CochainComplex (ModuleCat.{u} R) ℤ) :
-    (K ⟶ HomComplexR R L M) ≃ (K ⊗ L ⟶ M) :=
+    (K ⟶ Stacks.CochainComplex.HomComplexR R L M) ≃ (K ⊗ L ⟶ M) :=
   homEquiv (Stacks.HomComplex.Currying.curryIso K L M)
 
 /-- The cochain of the transpose of `g` is the currying isomorphism applied to the cochain
 of `g`. -/
 lemma ofHom_tensorHomEquiv (K L M : CochainComplex (ModuleCat.{u} R) ℤ)
-    (g : K ⟶ HomComplexR R L M) :
+    (g : K ⟶ Stacks.CochainComplex.HomComplexR R L M) :
     Cochain.ofHom (tensorHomEquiv K L M g) =
       ((Stacks.HomComplex.Currying.curryIso K L M).hom.f 0).hom (Cochain.ofHom g) :=
   ofHom_homMap _ _
@@ -559,7 +559,7 @@ lemma postcomp_ofHom {A B C : CochainComplex (ModuleCat.{u} R) ℤ} (f : A ⟶ B
 
 /-- The transpose bijection is natural in the source complex. -/
 lemma tensorHomEquiv_naturality_left {K K' L M : CochainComplex (ModuleCat.{u} R) ℤ}
-    (f : K' ⟶ K) (g : K ⟶ HomComplexR R L M) :
+    (f : K' ⟶ K) (g : K ⟶ Stacks.CochainComplex.HomComplexR R L M) :
     tensorHomEquiv K' L M (f ≫ g) = f ▷ L ≫ tensorHomEquiv K L M g := Cochain.ofHom_injective <| by
   rw [ofHom_tensorHomEquiv, ← precomp_ofHom f g,
     ← precomp_ofHom (f ▷ L) (tensorHomEquiv K L M g), ofHom_tensorHomEquiv]
@@ -568,7 +568,7 @@ lemma tensorHomEquiv_naturality_left {K K' L M : CochainComplex (ModuleCat.{u} R
 
 /-- The transpose bijection is natural in the target complex. -/
 lemma tensorHomEquiv_naturality_right {K L M M' : CochainComplex (ModuleCat.{u} R) ℤ}
-    (g : K ⟶ HomComplexR R L M) (f : M ⟶ M') :
+    (g : K ⟶ Stacks.CochainComplex.HomComplexR R L M) (f : M ⟶ M') :
     tensorHomEquiv K L M' (g ≫ Stacks.HomComplex.TensorHomMap.postcomp R L M M' f) =
       tensorHomEquiv K L M g ≫ f := Cochain.ofHom_injective <| by
   rw [ofHom_tensorHomEquiv, ← postcomp_ofHom g,
@@ -578,7 +578,7 @@ lemma tensorHomEquiv_naturality_right {K L M M' : CochainComplex (ModuleCat.{u} 
 
 /-- The transpose bijection is natural in the complex being Hom'd out of. -/
 lemma tensorHomEquiv_naturality_middle {K L L' M : CochainComplex (ModuleCat.{u} R) ℤ}
-    (g : K ⟶ HomComplexR R L M) (f : L' ⟶ L) :
+    (g : K ⟶ Stacks.CochainComplex.HomComplexR R L M) (f : L' ⟶ L) :
     tensorHomEquiv K L' M (g ≫ Stacks.HomComplex.TensorHomMap.precomp R L' L M f) =
       K ◁ f ≫ tensorHomEquiv K L M g := Cochain.ofHom_injective <| by
   rw [ofHom_tensorHomEquiv, ← postcomp_ofHom g,
@@ -598,24 +598,24 @@ variable [BraidedCategory (CochainComplex (ModuleCat.{u} R) ℤ)]
 /-- The adjunction bijection `(L ⊗ K ⟶ M) ≃ (K ⟶ Hom^•(L, M))` in Mathlib's convention: braid,
 then untranspose. -/
 noncomputable def closedHomEquiv (K L M : CochainComplex (ModuleCat.{u} R) ℤ) :
-    (L ⊗ K ⟶ M) ≃ (K ⟶ HomComplexR R L M) :=
+    (L ⊗ K ⟶ M) ≃ (K ⟶ Stacks.CochainComplex.HomComplexR R L M) :=
   (β_ K L).symm.homFromEquiv.trans (tensorHomEquiv K L M).symm
 
 /-- The inverse of `closedHomEquiv` is the braiding followed by the transpose. -/
 lemma closedHomEquiv_symm_apply (K L M : CochainComplex (ModuleCat.{u} R) ℤ)
-    (g : K ⟶ HomComplexR R L M) :
+    (g : K ⟶ Stacks.CochainComplex.HomComplexR R L M) :
     (closedHomEquiv K L M).symm g = (β_ K L).inv ≫ tensorHomEquiv K L M g := rfl
 
 /-- Naturality of `closedHomEquiv⁻¹` in the source complex. -/
 lemma closedHomEquiv_naturality_left_symm {K K' L M : CochainComplex (ModuleCat.{u} R) ℤ}
-    (f : K' ⟶ K) (g : K ⟶ HomComplexR R L M) :
+    (f : K' ⟶ K) (g : K ⟶ Stacks.CochainComplex.HomComplexR R L M) :
     (closedHomEquiv K' L M).symm (f ≫ g) = L ◁ f ≫ (closedHomEquiv K L M).symm g := by
   simp only [closedHomEquiv_symm_apply, tensorHomEquiv_naturality_left]
   rw [BraidedCategory.braiding_inv_naturality_right_assoc]
 
 /-- Naturality of `closedHomEquiv⁻¹` in the target complex. -/
 lemma closedHomEquiv_naturality_right_symm {K L M M' : CochainComplex (ModuleCat.{u} R) ℤ}
-    (g : K ⟶ HomComplexR R L M) (f : M ⟶ M') :
+    (g : K ⟶ Stacks.CochainComplex.HomComplexR R L M) (f : M ⟶ M') :
     (closedHomEquiv K L M').symm (g ≫ Stacks.HomComplex.TensorHomMap.postcomp R L M M' f) =
       (closedHomEquiv K L M).symm g ≫ f := by
   simp only [closedHomEquiv_symm_apply, tensorHomEquiv_naturality_right, Category.assoc]
@@ -643,7 +643,7 @@ noncomputable def homComplexMonoidalClosed :
 
 /-- Uncurrying in the closed structure is the braiding followed by the transpose of 0A5Y. -/
 lemma homComplex_uncurry {K L M : CochainComplex (ModuleCat.{u} R) ℤ}
-    (g : K ⟶ HomComplexR R L M) :
+    (g : K ⟶ Stacks.CochainComplex.HomComplexR R L M) :
     letI := homComplexMonoidalClosed (R := R)
     MonoidalClosed.uncurry g = (β_ K L).inv ≫ tensorHomEquiv K L M g := by
   change ((homComplexAdjunction L).homEquiv K M).symm g = _
@@ -652,7 +652,7 @@ lemma homComplex_uncurry {K L M : CochainComplex (ModuleCat.{u} R) ℤ}
 
 /-- Uncurrying is compatible with precomposition in the Hom'd-out variable. -/
 lemma homComplex_uncurry_precomp {K L L' M : CochainComplex (ModuleCat.{u} R) ℤ}
-    (g : K ⟶ HomComplexR R L M) (f : L' ⟶ L) :
+    (g : K ⟶ Stacks.CochainComplex.HomComplexR R L M) (f : L' ⟶ L) :
     letI := homComplexMonoidalClosed (R := R)
     MonoidalClosed.uncurry (g ≫ Stacks.HomComplex.TensorHomMap.precomp R L' L M f) =
       f ▷ K ≫ MonoidalClosed.uncurry g := by
@@ -666,7 +666,7 @@ lemma homComplex_pre {L L' M : CochainComplex (ModuleCat.{u} R) ℤ} (f : L' ⟶
   let := homComplexMonoidalClosed (R := R)
   apply MonoidalClosed.uncurry_injective
   rw [MonoidalClosed.uncurry_pre]
-  have h := homComplex_uncurry_precomp (𝟙 (HomComplexR R L M)) f
+  have h := homComplex_uncurry_precomp (𝟙 (Stacks.CochainComplex.HomComplexR R L M)) f
   change MonoidalClosed.uncurry (Stacks.HomComplex.TensorHomMap.precomp R L' L M f) =
     f ▷ (ihom L).obj M ≫ MonoidalClosed.uncurry (𝟙 ((ihom L).obj M)) at h
   rw [MonoidalClosed.uncurry_id_eq_ev] at h
@@ -692,7 +692,7 @@ theorem cochainComplex_symmetricMonoidalClosed (R : Type u) [CommRing R] :
         ∃ (H : (CochainComplex (ModuleCat.{u} R) ℤ)ᵒᵖ ⥤
             CochainComplex (ModuleCat.{u} R) ℤ ⥤ CochainComplex (ModuleCat.{u} R) ℤ)
           (hObj : ∀ (L M : CochainComplex (ModuleCat.{u} R) ℤ),
-            (H.obj (Opposite.op L)).obj M = HomComplexR R L M),
+            (H.obj (Opposite.op L)).obj M = Stacks.CochainComplex.HomComplexR R L M),
           (∀ (L M N : CochainComplex (ModuleCat.{u} R) ℤ) (f : M ⟶ N),
             (H.obj (Opposite.op L)).map f =
               eqToHom (hObj L M) ≫ Stacks.HomComplex.TensorHomMap.postcomp R L M N f ≫ eqToHom (hObj
@@ -705,7 +705,7 @@ theorem cochainComplex_symmetricMonoidalClosed (R : Type u) [CommRing R] :
             (∀ (L M : CochainComplex (ModuleCat.{u} R) ℤ) (f : Cochain L M 0),
                 (∃! φ : L ⟶ M, Cochain.ofHom φ = f) ↔ δ 0 1 f = 0) ∧
             ∀ (K L M : CochainComplex (ModuleCat.{u} R) ℤ)
-                (φ : K ⟶ HomComplexR R L M),
+                (φ : K ⟶ Stacks.CochainComplex.HomComplexR R L M),
               Cochain.ofHom
                   ((s.toBraidedCategory.braiding K L).hom ≫
                     MonoidalClosed.uncurry

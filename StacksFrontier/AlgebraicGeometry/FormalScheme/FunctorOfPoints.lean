@@ -80,12 +80,14 @@ all that the separation argument needs of it.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite CategoryTheory.Limits
 open scoped Topology
 
 universe u
 
 namespace TopCommRingCat
+open scoped _root_.TopCommRingCat
 
 /-- A composite of local homomorphisms of topological rings is a local homomorphism. This is
 `CommRingCat.isLocalHom_comp` for topological rings. -/
@@ -97,6 +99,7 @@ theorem isLocalHom_comp {R S T : TopCommRingCat.{u}} (f : R ⟶ S) (g : S ⟶ T)
 end TopCommRingCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalRing
 
@@ -124,8 +127,8 @@ theorem presheaf_hom_ext_of_cover {X : TopCat.{u}} {F : X.Presheaf TopCommRingCa
 /-- Two morphisms of presheafed spaces of topological rings out of `X` agree as soon as they
 agree after composition with a family of morphisms into `X` whose underlying maps are jointly
 surjective and whose comparison maps are jointly monomorphic. -/
-theorem presheafedSpace_hom_ext_of_cover {X Y : PresheafedSpace TopCommRingCat.{u}}
-    {ι : Type u} {Z : ι → PresheafedSpace TopCommRingCat.{u}} (t : ∀ i, Z i ⟶ X)
+theorem presheafedSpace_hom_ext_of_cover {X Y : AlgebraicGeometry.PresheafedSpace TopCommRingCat.{u}}
+    {ι : Type u} {Z : ι → AlgebraicGeometry.PresheafedSpace TopCommRingCat.{u}} (t : ∀ i, Z i ⟶ X)
     (hsurj : ∀ x : X, ∃ (i : ι) (y : Z i), (t i).base y = x)
     (hsep : ∀ (W : Opens X) (R : TopCommRingCat.{u}) (a b : R ⟶ X.presheaf.obj (op W)),
       (∀ i, a ≫ (t i).c.app (op W) = b ≫ (t i).c.app (op W)) → a = b)
@@ -136,38 +139,38 @@ theorem presheafedSpace_hom_ext_of_cover {X Y : PresheafedSpace TopCommRingCat.{
     refine TopCat.hom_ext (ContinuousMap.ext fun x => ?_)
     obtain ⟨i, y, hy⟩ := hsurj x
     subst hy
-    have hbase := congrArg PresheafedSpace.Hom.base (h i)
+    have hbase := congrArg AlgebraicGeometry.PresheafedSpace.Hom.base (h i)
     simpa using congrArg (fun m : (Z i).carrier ⟶ Y.carrier => m y) hbase
   subst hb
-  refine PresheafedSpace.hext _ _ rfl
+  refine AlgebraicGeometry.PresheafedSpace.hext _ _ rfl
     (heq_of_eq (NatTrans.ext (funext fun V => hsep _ _ _ _ fun i => ?_)))
   have hheq : (t i ≫ (⟨fb, fc⟩ : X ⟶ Y)).c ≍ (t i ≫ (⟨fb, gc⟩ : X ⟶ Y)).c := by rw [h i]
   exact congrArg (fun η => η.app V) (eq_of_heq hheq)
 
 /-- A composite of morphisms of presheafed spaces of topological rings whose stalk maps are
 local homomorphisms has local stalk maps. -/
-theorem isLocalHom_stalkMap_comp {X Y Z : PresheafedSpace TopCommRingCat.{u}}
+theorem isLocalHom_stalkMap_comp {X Y Z : AlgebraicGeometry.PresheafedSpace TopCommRingCat.{u}}
     (α : X ⟶ Y) (β : Y ⟶ Z) (x : X) (hα : IsLocalHom (α.stalkMap x).val)
     (hβ : IsLocalHom (β.stalkMap (α.base x)).val) : IsLocalHom ((α ≫ β).stalkMap x).val := by
-  rw [PresheafedSpace.stalkMap.comp]
+  rw [AlgebraicGeometry.PresheafedSpace.stalkMap.comp]
   exact @TopCommRingCat.isLocalHom_comp _ _ _ _ _ hβ hα
 
 /-- The stalk maps of an isomorphism of presheafed spaces of topological rings are local
 homomorphisms. -/
-theorem isLocalHom_stalkMap_of_isIso {X Y : PresheafedSpace TopCommRingCat.{u}} (α : X ⟶ Y)
+theorem isLocalHom_stalkMap_of_isIso {X Y : AlgebraicGeometry.PresheafedSpace TopCommRingCat.{u}} (α : X ⟶ Y)
     [IsIso α] (x : X) : IsLocalHom (α.stalkMap x).val :=
   TopCommRingCat.isLocalHom_val_of_isIso _
 
 /-- The stalk maps of the inclusion of an open subspace are local homomorphisms, being
 isomorphisms. -/
-theorem isLocalHom_stalkMap_ofRestrict {X : PresheafedSpace TopCommRingCat.{u}}
+theorem isLocalHom_stalkMap_ofRestrict {X : AlgebraicGeometry.PresheafedSpace TopCommRingCat.{u}}
     {U : TopCat.{u}} {f : U ⟶ X.carrier} (h : Topology.IsOpenEmbedding f) (x : U) :
     IsLocalHom ((X.ofRestrict h).stalkMap x).val :=
   TopCommRingCat.isLocalHom_val_of_isIso _
 
 /-- The comparison map of an isomorphism of presheafed spaces of topological rings is a
 monomorphism over every open set, being an isomorphism. -/
-theorem mono_c_app_of_iso {X Y : PresheafedSpace TopCommRingCat.{u}} (e : X ≅ Y)
+theorem mono_c_app_of_iso {X Y : AlgebraicGeometry.PresheafedSpace TopCommRingCat.{u}} (e : X ≅ Y)
     (V : (Opens Y.carrier)ᵒᵖ) : Mono (e.hom.c.app V) := by
   have : IsIso e.hom.c := inferInstance
   infer_instance
@@ -224,7 +227,7 @@ topologies on both sides. Pseudo-discretisation does not commute with pushforwar
 the quasi-compact opens being taken on different spaces; it does along `Spec (A/I) → Spf A`,
 which is a homeomorphism. -/
 noncomputable def spfComponentPDOn (I : SpfIndex A P) :
-    pseudoDiscreteSpace (Spec (spfQuotientOn A I)).toPresheafedSpace ⟶
+    pseudoDiscreteSpace (AlgebraicGeometry.Spec (spfQuotientOn A I)).toPresheafedSpace ⟶
       pseudoDiscreteSpace (spfComponentSpaceOn A I) where
   base := spfOfQuotientOn A I
   c :=
@@ -241,7 +244,7 @@ which is a homeomorphism.
 
 The ideals-of-definition case of `spfComponentPDOn`. -/
 @[reducible] noncomputable def spfComponentPD (I : IdealsOfDefinition A) :
-    pseudoDiscreteSpace (Spec (spfQuotient A I)).toPresheafedSpace ⟶
+    pseudoDiscreteSpace (AlgebraicGeometry.Spec (spfQuotient A I)).toPresheafedSpace ⟶
       pseudoDiscreteSpace (spfComponentSpace A I) :=
   spfComponentPDOn (A := A) (P := IsIdealOfDefinition) (I := I)
 
@@ -262,7 +265,7 @@ theorem forgetPseudoDiscreteHom_spfComponentPD (I : IdealsOfDefinition A) :
 does not change stalks, and the underlying morphism of presheafed spaces of rings is the
 identification of `Spec (A/I)` with `(Spf A, 𝒪_I)`. -/
 theorem isLocalHom_stalkMap_spfComponentPDOn (I : SpfIndex A P)
-    (q : Spec (spfQuotientOn A I)) : IsLocalHom ((spfComponentPDOn A I).stalkMap q).val :=
+    (q : AlgebraicGeometry.Spec (spfQuotientOn A I)) : IsLocalHom ((spfComponentPDOn A I).stalkMap q).val :=
   (isLocalHom_stalkMap_iff (spfComponentPDOn A I) q).2 (by
     rw [forgetPseudoDiscreteHom_spfComponentPDOn]
     exact isLocalHom_stalkMap_spfComponentHomOn A I q)
@@ -273,7 +276,7 @@ identification of `Spec (A/I)` with `(Spf A, 𝒪_I)`.
 
 The ideals-of-definition case of `isLocalHom_stalkMap_spfComponentPDOn`. -/
 theorem isLocalHom_stalkMap_spfComponentPD (I : IdealsOfDefinition A)
-    (q : Spec (spfQuotient A I)) : IsLocalHom ((spfComponentPD A I).stalkMap q).val :=
+    (q : AlgebraicGeometry.Spec (spfQuotient A I)) : IsLocalHom ((spfComponentPD A I).stalkMap q).val :=
   isLocalHom_stalkMap_spfComponentPDOn (A := A) (P := IsIdealOfDefinition) (I := I) (q := q)
 
 /-- The comparison morphism is the identity on sections, so it is a monomorphism. -/
@@ -292,7 +295,7 @@ theorem mono_spfComponentPD_c_app (I : IdealsOfDefinition A)
 ideal of definition `I`: on points it is the identification of `Spec (A/I)` with the space of
 open primes, and on sections it is the projection of `𝒪_{Spf A} = lim 𝒪_λ` onto `𝒪_I`. -/
 noncomputable def spfPointOn (I : SpfIndex A P) :
-    pseudoDiscreteSpace (Spec (spfQuotientOn A I)).toPresheafedSpace ⟶ SpfOn A P where
+    pseudoDiscreteSpace (AlgebraicGeometry.Spec (spfQuotientOn A I)).toPresheafedSpace ⟶ SpfOn A P where
   base := spfOfQuotientOn A I
   c := spfProjectionOn A I ≫ (spfComponentPDOn A I).c
 
@@ -302,17 +305,17 @@ open primes, and on sections it is the projection of `𝒪_{Spf A} = lim 𝒪_λ
 
 The ideals-of-definition case of `spfPointOn`. -/
 @[reducible] noncomputable def spfPoint (I : IdealsOfDefinition A) :
-    pseudoDiscreteSpace (Spec (spfQuotient A I)).toPresheafedSpace ⟶ Spf A :=
+    pseudoDiscreteSpace (AlgebraicGeometry.Spec (spfQuotient A I)).toPresheafedSpace ⟶ Spf A :=
   spfPointOn (A := A) (P := IsIdealOfDefinition) (I := I)
 
 /-- The stalk maps of `Spec (A/I) → Spf A` are local homomorphisms: a germ of `𝒪_{Spf A}` is
 invertible as soon as its image in one term of the inverse system is. -/
 theorem isLocalHom_stalkMap_spfPointOn (I : SpfIndex A P)
-    (q : Spec (spfQuotientOn A I)) : IsLocalHom ((spfPointOn A I).stalkMap q).val :=
+    (q : AlgebraicGeometry.Spec (spfQuotientOn A I)) : IsLocalHom ((spfPointOn A I).stalkMap q).val :=
   isLocalHom_map_comp_comp
     (TopCat.Presheaf.stalkFunctor TopCommRingCat.{u} (spfOfQuotientOn A I q))
     (spfProjectionOn A I) ((spfComponentPDOn A I).c)
-    ((pseudoDiscrete (Spec (spfQuotientOn A I)).presheaf).stalkPushforward TopCommRingCat.{u}
+    ((pseudoDiscrete (AlgebraicGeometry.Spec (spfQuotientOn A I)).presheaf).stalkPushforward TopCommRingCat.{u}
       (spfOfQuotientOn A I) q)
     (isLocalHom_spfProjectionOn_stalk A I _) (isLocalHom_stalkMap_spfComponentPDOn A I q)
 
@@ -321,7 +324,7 @@ invertible as soon as its image in one term of the inverse system is.
 
 The ideals-of-definition case of `isLocalHom_stalkMap_spfPointOn`. -/
 theorem isLocalHom_stalkMap_spfPoint (I : IdealsOfDefinition A)
-    (q : Spec (spfQuotient A I)) : IsLocalHom ((spfPoint A I).stalkMap q).val :=
+    (q : AlgebraicGeometry.Spec (spfQuotient A I)) : IsLocalHom ((spfPoint A I).stalkMap q).val :=
   isLocalHom_stalkMap_spfPointOn (A := A) (P := IsIdealOfDefinition) (I := I) (q := q)
 
 /-- Two morphisms into the sections of `𝒪_{Spf A}` over an open set agree as soon as they agree
@@ -360,7 +363,7 @@ formal chart `𝔛|_𝔘 ≅ Spf A` of `𝔛` and an ideal of definition `I` of 
 noncomputable def formalChartPointOn {X : LTRS.{u}} (U : Opens X) (A : Type u) [CommRing A]
     [TopologicalSpace A] [IsTopologicalRing A] {P : Ideal A → Prop} [IsWeakIdealSystem A P]
     (e : X.toPresheafedSpace.restrict (f := U.inclusion') U.isOpenEmbedding' ≅ SpfOn A P)
-    (I : SpfIndex A P) : schemeToLTRSObj (Spec (spfQuotientOn A I)) ⟶ X where
+    (I : SpfIndex A P) : schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotientOn A I)) ⟶ X where
   toHom := spfPointOn A I ≫ e.inv ≫
     X.toPresheafedSpace.ofRestrict (f := U.inclusion') U.isOpenEmbedding'
   isLocalHom q :=
@@ -377,7 +380,7 @@ The ideals-of-definition case of `formalChartPointOn`. -/
 @[reducible] noncomputable def formalChartPoint {X : LTRS.{u}} (U : Opens X) (A : Type u)
     [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
     (e : X.toPresheafedSpace.restrict (f := U.inclusion') U.isOpenEmbedding' ≅ Spf A)
-    (I : IdealsOfDefinition A) : schemeToLTRSObj (Spec (spfQuotient A I)) ⟶ X :=
+    (I : IdealsOfDefinition A) : schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotient A I)) ⟶ X :=
   formalChartPointOn (P := IsIdealOfDefinition) (X := X) (U := U) (A := A) (e := e) (I := I)
 
 /-- The underlying morphism of presheafed spaces of `AlgebraicGeometry.formalChartPointOn`. -/
@@ -410,7 +413,7 @@ theorem exists_formalChartPointOn_base_eq {X : LTRS.{u}} (U : Opens X) (A : Type
   obtain ⟨y, hy⟩ := surjective_spfOfQuotientOn A I (e.hom.base ⟨x, hx⟩)
   refine ⟨y, ?_⟩
   have key : e.inv.base (e.hom.base ⟨x, hx⟩) = ⟨x, hx⟩ :=
-    ((PresheafedSpace.forget TopCommRingCat.{u}).mapIso e).hom_inv_id_apply ⟨x, hx⟩
+    ((AlgebraicGeometry.PresheafedSpace.forget TopCommRingCat.{u}).mapIso e).hom_inv_id_apply ⟨x, hx⟩
   change (e.inv.base (spfOfQuotientOn A I y)).val = x
   rw [hy, key]
 
@@ -431,7 +434,7 @@ theorem exists_formalChartPoint_base_eq {X : LTRS.{u}} (U : Opens X) (A : Type u
 
 /-- The schemes of size below `κ`: the model of the source's category `Sch_α` of Stacks 000J
 used in `StacksFrontier.AlgebraicGeometry.Size.Cutoff`. -/
-def schemeCutoff (κ : Cardinal.{u}) : ObjectProperty Scheme.{u} := fun S => S.size < κ
+def schemeCutoff (κ : Cardinal.{u}) : ObjectProperty AlgebraicGeometry.Scheme.{u} := fun S => (AlgebraicGeometry.Scheme.size S) < κ
 
 /-- The *functor of points* of a formal scheme on the schemes of size below `κ`: it sends a
 formal scheme `𝔛` to the presheaf `h_𝔛(S) = Mor_{Formal Schemes}(S, 𝔛)` on `Sch_κ`, a scheme
@@ -476,7 +479,7 @@ abbrev SpfSystem.Index (S : SpfSystem.{u}) : Type u := SpfIndex S.ring.α S.fami
 
 /-- The formal spectrum of a bundled system. -/
 noncomputable abbrev SpfSystem.spectrum (S : SpfSystem.{u}) :
-    PresheafedSpace TopCommRingCat.{u} :=
+    AlgebraicGeometry.PresheafedSpace TopCommRingCat.{u} :=
   SpfOn S.ring.α S.family
 
 /-- The chart data on which the source's argument for Stacks 87.2.1 rests: around every point of
@@ -490,7 +493,7 @@ argument sees no more of the ring than this. -/
 def IsSizeBoundedFormalSpectrumCharted (κ : Cardinal.{u}) (X : LTRS.{u}) : Prop :=
   ∀ x : X, ∃ (U : Opens X) (_ : x ∈ U) (S : SpfSystem.{u}),
     Nonempty S.Index ∧
-      (∀ I : S.Index, (Spec (spfQuotientOn S.ring.α I)).size < κ) ∧
+      (∀ I : S.Index, (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (spfQuotientOn S.ring.α I))) < κ) ∧
       Nonempty (X.toPresheafedSpace.restrict (f := U.inclusion') U.isOpenEmbedding'
         ≅ S.spectrum)
 
@@ -505,13 +508,13 @@ sections of the structure presheaf of a formal spectrum are a limit over the cha
 size condition is exactly what makes those morphisms morphisms out of objects of `Sch_κ`. -/
 theorem ltrs_hom_ext_of_isSizeBoundedFormalSpectrumCharted {κ : Cardinal.{u}} {X Y : LTRS.{u}}
     (hX : IsSizeBoundedFormalSpectrumCharted κ X) {f g : X ⟶ Y}
-    (hcomp : ∀ S : Scheme.{u}, S.size < κ → ∀ φ : schemeToLTRSObj S ⟶ X, φ ≫ f = φ ≫ g) :
+    (hcomp : ∀ S : AlgebraicGeometry.Scheme.{u}, (AlgebraicGeometry.Scheme.size S) < κ → ∀ φ : schemeToLTRSObj S ⟶ X, φ ≫ f = φ ≫ g) :
     f = g := by
   choose U hmem S hne hsize hiso using hX
   refine LocallyTopologicallyRingedSpace.Hom.ext' ?_
   refine presheafedSpace_hom_ext_of_cover
     (Z := fun i : Σ x : X, (S x).Index =>
-      pseudoDiscreteSpace (Spec (spfQuotientOn (S i.1).ring.α i.2)).toPresheafedSpace)
+      pseudoDiscreteSpace (AlgebraicGeometry.Spec (spfQuotientOn (S i.1).ring.α i.2)).toPresheafedSpace)
     (fun i => (formalChartPointOn (U i.1) (S i.1).ring.α (hiso i.1).some i.2).toHom)
     ?_ ?_ _ _ ?_
   · -- The underlying maps of the family are jointly surjective.
@@ -536,9 +539,9 @@ theorem ltrs_hom_ext_of_isSizeBoundedFormalSpectrumCharted {κ : Cardinal.{u}} {
     exact spfPointOn_hom_ext (S x).ring.α fun I => hab ⟨x, I⟩
   · -- The family consists of points of `X` defined over objects of `Sch_κ`.
     intro i
-    exact congrArg (fun m : schemeToLTRSObj (Spec (spfQuotientOn (S i.1).ring.α i.2)) ⟶ Y =>
+    exact congrArg (fun m : schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotientOn (S i.1).ring.α i.2)) ⟶ Y =>
         m.toHom)
-      (hcomp (Spec (spfQuotientOn (S i.1).ring.α i.2)) (hsize i.1 i.2)
+      (hcomp (AlgebraicGeometry.Spec (spfQuotientOn (S i.1).ring.α i.2)) (hsize i.1 i.2)
         (formalChartPointOn (U i.1) (S i.1).ring.α (hiso i.1).some i.2))
 
 /-- The size condition of Stacks 0AI1 on a formal scheme `𝔛`: every point has an affine formal
@@ -554,7 +557,7 @@ def IsSizeBoundedFormalScheme (κ : Cardinal.{u}) (X : LTRS.{u}) : Prop :=
     ∃ hlinear : IsLinearTopology A.α A.α,
       letI := hlinear
       TopologicalRing.IsAdmissible A.α ∧
-      (∀ I : IdealsOfDefinition A.α, (Spec (spfQuotientOn A.α I)).size < κ) ∧
+      (∀ I : IdealsOfDefinition A.α, (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (spfQuotientOn A.α I))) < κ) ∧
       Nonempty (X.toPresheafedSpace.restrict (f := U.inclusion') U.isOpenEmbedding' ≅ Spf A.α)
 
 /-- A formal scheme bounded by the cutoff is charted by formal spectra: the ideals of
@@ -595,3 +598,4 @@ theorem injective_formalSchemeFunctorOfPoints_map {κ : Cardinal.{u}} {X Y : For
     (congrFun (congrArg (fun η => η.app (op ⟨T, hT⟩)) hfg) (ObjectProperty.homMk φ))
 
 end AlgebraicGeometry
+end Stacks

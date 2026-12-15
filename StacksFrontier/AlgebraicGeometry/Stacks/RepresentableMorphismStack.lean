@@ -85,9 +85,10 @@ an occurrence", `calc` cannot assemble its steps, and instance search does not s
 * [Stacks Project, Tag 05UN](https://stacks.math.columbia.edu/tag/05UN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion CategoryTheory.Functor.Fiber.mk
@@ -105,19 +106,19 @@ scheme is a sheaf for the localized fppf topology on the slice, as soon as it is
 space over that scheme. -/
 private lemma pairIsoClass_isSheaf
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (AlgebraicGeometry.BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
-    (c : 𝒴.val.p.ChoiceOfPullbacks)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks 𝒴.val.p))
     (U : AlgebraicGeometry.BigFppfOver B S hS) (y : 𝒴.val.p.Fiber U)
     (hpair : AlgebraicGeometry.IsAlgebraicSpacePairIsoClassPresheaf B S hS f c U y) :
     Presheaf.IsSheaf ((AlgebraicGeometry.BigFppfOver.topology B S hS).over U)
-      (PairIsoClass.presheaf (CatFiberedInGroupoids.homFunctor f) c y
-        𝒳.property 𝒴.property (CatFiberedInGroupoids.homFunctor_comp_p f)) := by
+      (CategoryTheory.PairIsoClass.presheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor f) c y
+        𝒳.property 𝒴.property (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)) := by
   dsimp [AlgebraicGeometry.IsAlgebraicSpacePairIsoClassPresheaf] at hpair
   obtain ⟨F, hF, e, he⟩ := hpair
   let P := U.iteratedSliceBackward.op ⋙
-    PairIsoClass.presheaf (CatFiberedInGroupoids.homFunctor f) c y
-      𝒳.property 𝒴.property (CatFiberedInGroupoids.homFunctor_comp_p f)
+    CategoryTheory.PairIsoClass.presheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor f) c y
+      𝒳.property 𝒴.property (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)
   let F' := F ⋙ CategoryTheory.uliftFunctor.{max (u + 1) (max w v), u}
   have hF' : Presheaf.IsSheaf
       (AlgebraicGeometry.BigFppfOver.topology B U.left.obj U.left.property) F' :=
@@ -146,8 +147,8 @@ private lemma pairIsoClass_isSheaf
       ((AlgebraicGeometry.BigFppfOver.topology B S hS).over U)
       (AlgebraicGeometry.BigFppfOver.topology B U.left.obj U.left.property) P hP
   have η : ι.functor.op ⋙ P ≅
-      PairIsoClass.presheaf (CatFiberedInGroupoids.homFunctor f) c y
-        𝒳.property 𝒴.property (CatFiberedInGroupoids.homFunctor_comp_p f) := by
+      CategoryTheory.PairIsoClass.presheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor f) c y
+        𝒳.property 𝒴.property (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) := by
     dsimp [P, ι, Over.iteratedSliceEquiv]
     exact (Functor.associator _ _ _).symm ≪≫
       Functor.isoWhiskerRight
@@ -158,17 +159,17 @@ private lemma pairIsoClass_isSheaf
 /-- The section of the pair-class presheaf determined by a morphism over a base arrow. -/
 private noncomputable def pairIsoClassOfHom
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (AlgebraicGeometry.BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
-    (c : 𝒴.val.p.ChoiceOfPullbacks)
-    (h𝒳 : 𝒳.val.p.IsFiberedInGroupoids) (h𝒴 : 𝒴.val.p.IsFiberedInGroupoids)
-    (hF : CatFiberedInGroupoids.homFunctor f ⋙ 𝒴.val.p = 𝒳.val.p)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks 𝒴.val.p))
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.val.p)) (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.val.p))
+    (hF : CategoryTheory.CatFiberedInGroupoids.homFunctor f ⋙ 𝒴.val.p = 𝒳.val.p)
     {U V : AlgebraicGeometry.BigFppfOver B S hS} (g : V ⟶ U)
     (y : 𝒴.val.p.Fiber U) (x : 𝒳.val.p.Fiber V)
-    (β : (CatFiberedInGroupoids.homFunctor f).obj x.val ⟶ y.val)
+    (β : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj x.val ⟶ y.val)
     (hβ : 𝒴.val.p.IsHomLift g β) :
-    (PairIsoClass.presheaf (CatFiberedInGroupoids.homFunctor f) c y
-      𝒳.property 𝒴.property (CatFiberedInGroupoids.homFunctor_comp_p f)).obj
+    (CategoryTheory.PairIsoClass.presheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor f) c y
+      𝒳.property 𝒴.property (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)).obj
         (Opposite.op (Over.mk g)) := by
   let ψ := CategoryTheory.Functor.IsStronglyCartesian.map
     𝒴.val.p g (c.map g y) (g := 𝟙 V) (f' := g) (by simp) β
@@ -177,9 +178,9 @@ private noncomputable def pairIsoClassOfHom
       𝒴.val.p g (c.map g y) (g := 𝟙 V) (f' := g) (by simp) β
   let : IsGroupoid (𝒴.val.p.Fiber V) := h𝒴.fiber_isGroupoid V
   let xF := (CategoryTheory.Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p
-    (CatFiberedInGroupoids.homFunctor f) hF V).obj x
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f) hF V).obj x
   let ψf : xF ⟶ c.obj g y := CategoryTheory.Functor.Fiber.homMk 𝒴.val.p V ψ
-  exact PairIsoClass.mk (CatFiberedInGroupoids.homFunctor f) c y h𝒳 h𝒴 hF x
+  exact CategoryTheory.PairIsoClass.mk (CategoryTheory.CatFiberedInGroupoids.homFunctor f) c y h𝒳 h𝒴 hF x
     (CategoryTheory.Functor.Fiber.fiberInclusion.map (inv ψf)) (inv ψf).property
 
 private lemma comp_eq_comp_of_section {C : Type*} [Category C] {P Q R T : C}
@@ -208,16 +209,16 @@ private lemma comp_eq_of_section {C : Type*} [Category C] {P Q T : C}
 
 private lemma fiberInclusion_inv_homMk_comp
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (AlgebraicGeometry.BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
-    (hF : CatFiberedInGroupoids.homFunctor f ⋙ 𝒴.val.p = 𝒳.val.p)
+    (hF : CategoryTheory.CatFiberedInGroupoids.homFunctor f ⋙ 𝒴.val.p = 𝒳.val.p)
     {V : AlgebraicGeometry.BigFppfOver B S hS} [IsGroupoid (𝒴.val.p.Fiber V)]
     (x : 𝒳.val.p.Fiber V) (T : 𝒴.val.p.Fiber V)
-    (ψ : (CatFiberedInGroupoids.homFunctor f).obj x.val ⟶ T.val) [𝒴.val.p.IsHomLift (𝟙 V) ψ] :
+    (ψ : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj x.val ⟶ T.val) [𝒴.val.p.IsHomLift (𝟙 V) ψ] :
     Functor.Fiber.fiberInclusion.map (inv (Functor.Fiber.homMk 𝒴.val.p V ψ :
-      (Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p (CatFiberedInGroupoids.homFunctor f) hF V).obj x
+      (CategoryTheory.Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f) hF V).obj x
         ⟶ T)) ≫ ψ = 𝟙 T.val := by
-  let φ : (Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p (CatFiberedInGroupoids.homFunctor f)
+  let φ : (CategoryTheory.Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
     hF V).obj x ⟶ T := Functor.Fiber.homMk 𝒴.val.p V ψ
   change Functor.Fiber.fiberInclusion.map (inv φ) ≫ Functor.Fiber.fiberInclusion.map φ = _
   rw [← Functor.map_comp, IsIso.inv_hom_id]
@@ -225,16 +226,16 @@ private lemma fiberInclusion_inv_homMk_comp
 
 private lemma comp_fiberInclusion_inv_homMk
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (AlgebraicGeometry.BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
-    (hF : CatFiberedInGroupoids.homFunctor f ⋙ 𝒴.val.p = 𝒳.val.p)
+    (hF : CategoryTheory.CatFiberedInGroupoids.homFunctor f ⋙ 𝒴.val.p = 𝒳.val.p)
     {V : AlgebraicGeometry.BigFppfOver B S hS} [IsGroupoid (𝒴.val.p.Fiber V)]
     (x : 𝒳.val.p.Fiber V) (T : 𝒴.val.p.Fiber V)
-    (ψ : (CatFiberedInGroupoids.homFunctor f).obj x.val ⟶ T.val) [𝒴.val.p.IsHomLift (𝟙 V) ψ] :
+    (ψ : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj x.val ⟶ T.val) [𝒴.val.p.IsHomLift (𝟙 V) ψ] :
     ψ ≫ Functor.Fiber.fiberInclusion.map (inv (Functor.Fiber.homMk 𝒴.val.p V ψ :
-      (Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p (CatFiberedInGroupoids.homFunctor f) hF V).obj x
-        ⟶ T)) = 𝟙 ((CatFiberedInGroupoids.homFunctor f).obj x.val) := by
-  let φ : (Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p (CatFiberedInGroupoids.homFunctor f)
+      (CategoryTheory.Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f) hF V).obj x
+        ⟶ T)) = 𝟙 ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj x.val) := by
+  let φ : (CategoryTheory.Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
     hF V).obj x ⟶ T := Functor.Fiber.homMk 𝒴.val.p V ψ
   change Functor.Fiber.fiberInclusion.map φ ≫ Functor.Fiber.fiberInclusion.map (inv φ) = _
   rw [← Functor.map_comp, IsIso.hom_inv_id]
@@ -242,12 +243,12 @@ private lemma comp_fiberInclusion_inv_homMk
 
 private lemma obj_eq_of_isHomLift
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (AlgebraicGeometry.BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     {V W : AlgebraicGeometry.BigFppfOver B S hS} (g : W ⟶ V) {x : 𝒳.val.obj} {y : 𝒴.val.obj}
-    (β : (CatFiberedInGroupoids.homFunctor f).obj x ⟶ y) [𝒴.val.p.IsHomLift g β] :
+    (β : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj x ⟶ y) [𝒴.val.p.IsHomLift g β] :
     𝒳.val.p.obj x = W := by
-  have hcomp : 𝒴.val.p.obj ((CatFiberedInGroupoids.homFunctor f).obj x) = 𝒳.val.p.obj x := by
+  have hcomp : 𝒴.val.p.obj ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj x) = 𝒳.val.p.obj x := by
     simp
   exact hcomp.symm.trans (CategoryTheory.IsHomLift.domain_eq 𝒴.val.p g β)
 
@@ -256,27 +257,27 @@ arrow `g` gives the section attached to any morphism `β'` obtained from `β` by
 a lift of `g`. -/
 private lemma pairIsoClassOfHom_restrict
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (AlgebraicGeometry.BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
-    (c : 𝒴.val.p.ChoiceOfPullbacks)
-    (h𝒳 : 𝒳.val.p.IsFiberedInGroupoids) (h𝒴 : 𝒴.val.p.IsFiberedInGroupoids)
-    (hF : CatFiberedInGroupoids.homFunctor f ⋙ 𝒴.val.p = 𝒳.val.p)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks 𝒴.val.p))
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.val.p)) (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.val.p))
+    (hF : CategoryTheory.CatFiberedInGroupoids.homFunctor f ⋙ 𝒴.val.p = 𝒳.val.p)
     {U V W : AlgebraicGeometry.BigFppfOver B S hS} (h : V ⟶ U) (g : W ⟶ V)
     (y : 𝒴.val.p.Fiber U) (x : 𝒳.val.p.Fiber V) (z : 𝒳.val.p.Fiber W)
     (χ : z.val ⟶ x.val) (hχ : 𝒳.val.p.IsHomLift g χ)
-    (β : (CatFiberedInGroupoids.homFunctor f).obj x.val ⟶ y.val)
+    (β : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj x.val ⟶ y.val)
     (hβ : 𝒴.val.p.IsHomLift h β)
-    (β' : (CatFiberedInGroupoids.homFunctor f).obj z.val ⟶ y.val)
+    (β' : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj z.val ⟶ y.val)
     (hβ' : 𝒴.val.p.IsHomLift (g ≫ h) β')
-    (hcomp : (CatFiberedInGroupoids.homFunctor f).map χ ≫ β = β') :
-    let P := PairIsoClass.presheaf (CatFiberedInGroupoids.homFunctor f) c y
-      𝒳.property 𝒴.property (CatFiberedInGroupoids.homFunctor_comp_p f)
+    (hcomp : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map χ ≫ β = β') :
+    let P := CategoryTheory.PairIsoClass.presheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor f) c y
+      𝒳.property 𝒴.property (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)
     P.map ((Over.homMk g (by rfl) :
       (Over.mk (g ≫ h) : Over U) ⟶ Over.mk h).op)
       (pairIsoClassOfHom B S hS f c h𝒳 h𝒴 hF h y x β hβ) =
       pairIsoClassOfHom B S hS f c h𝒳 h𝒴 hF (g ≫ h) y z β' hβ' := by
   dsimp
-  let F := CatFiberedInGroupoids.homFunctor f
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor f
   let q := 𝒴.val.p
   let ψ := CategoryTheory.Functor.IsStronglyCartesian.map q h (c.map h y)
     (g := 𝟙 V) (f' := h) (by simp) β
@@ -317,7 +318,7 @@ private lemma pairIsoClassOfHom_restrict
   let zF := (CategoryTheory.Functor.Fiber.mapOfComp 𝒳.val.p 𝒴.val.p F hF W).obj z
   let ψf : xF ⟶ c.obj h y := CategoryTheory.Functor.Fiber.homMk q V ψ
   let ψ'f : zF ⟶ c.obj (g ≫ h) y := CategoryTheory.Functor.Fiber.homMk q W ψ'
-  exact PairIsoClass.presheaf_map_mk F c y h𝒳 h𝒴 hF k
+  exact CategoryTheory.PairIsoClass.presheaf_map_mk F c y h𝒳 h𝒴 hF k
     x (CategoryTheory.Functor.Fiber.fiberInclusion.map (inv ψf))
     (inv ψf).property z (CategoryTheory.Functor.Fiber.fiberInclusion.map (inv ψ'f))
     (inv ψ'f).property χ hχ (comp_eq_comp_of_section
@@ -328,22 +329,22 @@ private lemma pairIsoClassOfHom_restrict
 section of the pair-class presheaf exactly when they differ by a vertical morphism `x ⟶ x'`. -/
 private lemma pairIsoClassOfHom_eq_iff
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (AlgebraicGeometry.BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
-    (c : 𝒴.val.p.ChoiceOfPullbacks)
-    (h𝒳 : 𝒳.val.p.IsFiberedInGroupoids) (h𝒴 : 𝒴.val.p.IsFiberedInGroupoids)
-    (hF : CatFiberedInGroupoids.homFunctor f ⋙ 𝒴.val.p = 𝒳.val.p)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks 𝒴.val.p))
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.val.p)) (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.val.p))
+    (hF : CategoryTheory.CatFiberedInGroupoids.homFunctor f ⋙ 𝒴.val.p = 𝒳.val.p)
     {U V : AlgebraicGeometry.BigFppfOver B S hS} (g : V ⟶ U)
     (y : 𝒴.val.p.Fiber U) (x x' : 𝒳.val.p.Fiber V)
-    (β : (CatFiberedInGroupoids.homFunctor f).obj x.val ⟶ y.val)
+    (β : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj x.val ⟶ y.val)
     (hβ : 𝒴.val.p.IsHomLift g β)
-    (β' : (CatFiberedInGroupoids.homFunctor f).obj x'.val ⟶ y.val)
+    (β' : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj x'.val ⟶ y.val)
     (hβ' : 𝒴.val.p.IsHomLift g β') :
     pairIsoClassOfHom B S hS f c h𝒳 h𝒴 hF g y x β hβ =
       pairIsoClassOfHom B S hS f c h𝒳 h𝒴 hF g y x' β' hβ' ↔
       ∃ e : x.val ⟶ x'.val, 𝒳.val.p.IsHomLift (𝟙 V) e ∧
-        (CatFiberedInGroupoids.homFunctor f).map e ≫ β' = β := by
-  let F := CatFiberedInGroupoids.homFunctor f
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map e ≫ β' = β := by
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor f
   let q := 𝒴.val.p
   let ψ := CategoryTheory.Functor.IsStronglyCartesian.map q g (c.map g y)
     (g := 𝟙 V) (f' := g) (by simp) β
@@ -365,7 +366,7 @@ private lemma pairIsoClassOfHom_eq_iff
   let ψf : xF ⟶ c.obj g y := CategoryTheory.Functor.Fiber.homMk q V ψ
   let ψ'f : x'F ⟶ c.obj g y := CategoryTheory.Functor.Fiber.homMk q V ψ'
   unfold pairIsoClassOfHom
-  rw [PairIsoClass.mk_eq_mk_iff]
+  rw [CategoryTheory.PairIsoClass.mk_eq_mk_iff]
   constructor
   · rintro ⟨e, he⟩
     let e' := CategoryTheory.Functor.Fiber.fiberInclusion.map e.hom
@@ -393,24 +394,24 @@ private lemma pairIsoClassOfHom_eq_iff
 morphism `F(x) ⟶ y` lying over `h`. -/
 private lemma pairIsoClassOfHom_surjective
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (AlgebraicGeometry.BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
-    (c : 𝒴.val.p.ChoiceOfPullbacks)
-    (h𝒳 : 𝒳.val.p.IsFiberedInGroupoids) (h𝒴 : 𝒴.val.p.IsFiberedInGroupoids)
-    (hF : CatFiberedInGroupoids.homFunctor f ⋙ 𝒴.val.p = 𝒳.val.p)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks 𝒴.val.p))
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.val.p)) (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.val.p))
+    (hF : CategoryTheory.CatFiberedInGroupoids.homFunctor f ⋙ 𝒴.val.p = 𝒳.val.p)
     {U V : AlgebraicGeometry.BigFppfOver B S hS} (h : V ⟶ U)
     (y : 𝒴.val.p.Fiber U)
-    (a : (PairIsoClass.presheaf (CatFiberedInGroupoids.homFunctor f) c y
-      𝒳.property 𝒴.property (CatFiberedInGroupoids.homFunctor_comp_p f)).obj
+    (a : (CategoryTheory.PairIsoClass.presheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor f) c y
+      𝒳.property 𝒴.property (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)).obj
         (Opposite.op (Over.mk h))) :
-    ∃ (x : 𝒳.val.p.Fiber V) (β : (CatFiberedInGroupoids.homFunctor f).obj x.val ⟶ y.val)
+    ∃ (x : 𝒳.val.p.Fiber V) (β : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj x.val ⟶ y.val)
       (hβ : 𝒴.val.p.IsHomLift h β),
       pairIsoClassOfHom B S hS f c h𝒳 h𝒴 hF h y x β hβ = a := by
-  let F := CatFiberedInGroupoids.homFunctor f
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor f
   let q := 𝒴.val.p
-  obtain ⟨x, φ, hφ, hmk⟩ := PairIsoClass.mk_surjective
+  obtain ⟨x, φ, hφ, hmk⟩ := CategoryTheory.PairIsoClass.mk_surjective
     (F := F) (c := c) (y := y) (h𝒳 := 𝒳.property) (h𝒴 := 𝒴.property)
-      (hF := CatFiberedInGroupoids.homFunctor_comp_p f) a
+      (hF := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) a
   let : q.IsHomLift (𝟙 V) φ := hφ
   let xF := (CategoryTheory.Functor.Fiber.mapOfComp 𝒳.val.p q F hF V).obj x
   let φF : c.obj h y ⟶ xF := CategoryTheory.Functor.Fiber.homMk q V φ
@@ -441,12 +442,12 @@ private lemma pairIsoClassOfHom_surjective
   have hInv : inv ψF = φF := IsIso.inv_eq_of_hom_inv_id hψφ
   refine ⟨x, β, hβ, ?_⟩
   have hcls : pairIsoClassOfHom B S hS f c h𝒳 h𝒴 hF h y x β hβ =
-      PairIsoClass.mk F c y h𝒳 h𝒴 hF x φ hφ := by
+      CategoryTheory.PairIsoClass.mk F c y h𝒳 h𝒴 hF x φ hφ := by
     have hrawinv : CategoryTheory.Functor.Fiber.fiberInclusion.map (inv ψF) = φ := by
       rw [hInv]
       simp [φF]
     unfold pairIsoClassOfHom
-    rw [PairIsoClass.mk_eq_mk_iff]
+    rw [CategoryTheory.PairIsoClass.mk_eq_mk_iff]
     refine ⟨Iso.refl x, ?_⟩
     rw [hrawinv]
     have hId : CategoryTheory.Functor.Fiber.fiberInclusion.map
@@ -469,23 +470,23 @@ as soon as the two morphisms they come from agree after precomposition with a co
 `g`. -/
 private lemma pairIsoClassOfHom_restrict_eq_of_common
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (AlgebraicGeometry.BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
-    (c : 𝒴.val.p.ChoiceOfPullbacks)
-    (h𝒳 : 𝒳.val.p.IsFiberedInGroupoids) (h𝒴 : 𝒴.val.p.IsFiberedInGroupoids)
-    (hF : CatFiberedInGroupoids.homFunctor f ⋙ 𝒴.val.p = 𝒳.val.p)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks 𝒴.val.p))
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.val.p)) (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.val.p))
+    (hF : CategoryTheory.CatFiberedInGroupoids.homFunctor f ⋙ 𝒴.val.p = 𝒳.val.p)
     {U V W : AlgebraicGeometry.BigFppfOver B S hS} (h : V ⟶ U) (g : W ⟶ V)
     (y : 𝒴.val.p.Fiber U) (x x' : 𝒳.val.p.Fiber V) (z : 𝒳.val.p.Fiber W)
     (χ : z.val ⟶ x.val) (hχ : 𝒳.val.p.IsHomLift g χ)
     (χ' : z.val ⟶ x'.val) (hχ' : 𝒳.val.p.IsHomLift g χ')
-    (β : (CatFiberedInGroupoids.homFunctor f).obj x.val ⟶ y.val)
+    (β : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj x.val ⟶ y.val)
     (hβ : 𝒴.val.p.IsHomLift h β)
-    (β' : (CatFiberedInGroupoids.homFunctor f).obj x'.val ⟶ y.val)
+    (β' : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj x'.val ⟶ y.val)
     (hβ' : 𝒴.val.p.IsHomLift h β')
-    (hcomp : (CatFiberedInGroupoids.homFunctor f).map χ ≫ β =
-      (CatFiberedInGroupoids.homFunctor f).map χ' ≫ β') :
-    let P := PairIsoClass.presheaf (CatFiberedInGroupoids.homFunctor f) c y
-      𝒳.property 𝒴.property (CatFiberedInGroupoids.homFunctor_comp_p f)
+    (hcomp : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map χ ≫ β =
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map χ' ≫ β') :
+    let P := CategoryTheory.PairIsoClass.presheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor f) c y
+      𝒳.property 𝒴.property (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)
     P.map ((Over.homMk g (by rfl) :
       (Over.mk (g ≫ h) : Over U) ⟶ Over.mk h).op)
       (pairIsoClassOfHom B S hS f c h𝒳 h𝒴 hF h y x β hβ) =
@@ -493,7 +494,7 @@ private lemma pairIsoClassOfHom_restrict_eq_of_common
       (Over.mk (g ≫ h) : Over U) ⟶ Over.mk h).op)
       (pairIsoClassOfHom B S hS f c h𝒳 h𝒴 hF h y x' β' hβ') := by
   dsimp
-  let F := CatFiberedInGroupoids.homFunctor f
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor f
   let β₁ := F.map χ ≫ β
   let β₂ := F.map χ' ≫ β'
   have hβ₁ : 𝒴.val.p.IsHomLift (g ≫ h) β₁ := by infer_instance
@@ -524,31 +525,31 @@ private lemma isSheafFor_overEquiv_symm
 same base arrow which agree locally on a covering sieve determine the same section. -/
 private lemma pairIsoClass_sheaf_separated
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (AlgebraicGeometry.BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
-    (c : 𝒴.val.p.ChoiceOfPullbacks)
-    (h𝒳 : 𝒳.val.p.IsFiberedInGroupoids) (h𝒴 : 𝒴.val.p.IsFiberedInGroupoids)
-    (hF : CatFiberedInGroupoids.homFunctor f ⋙ 𝒴.val.p = 𝒳.val.p)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks 𝒴.val.p))
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.val.p)) (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.val.p))
+    (hF : CategoryTheory.CatFiberedInGroupoids.homFunctor f ⋙ 𝒴.val.p = 𝒳.val.p)
     {U V : AlgebraicGeometry.BigFppfOver B S hS} (y : 𝒴.val.p.Fiber U)
     (hP : Presheaf.IsSheaf ((AlgebraicGeometry.BigFppfOver.topology B S hS).over U)
-      (PairIsoClass.presheaf (CatFiberedInGroupoids.homFunctor f) c y
-        𝒳.property 𝒴.property (CatFiberedInGroupoids.homFunctor_comp_p f)))
+      (CategoryTheory.PairIsoClass.presheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor f) c y
+        𝒳.property 𝒴.property (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)))
     (h : V ⟶ U) {R : Sieve V}
     (hR : R ∈ AlgebraicGeometry.BigFppfOver.topology B S hS V)
     (x x' : 𝒳.val.p.Fiber V)
-    (β : (CatFiberedInGroupoids.homFunctor f).obj x.val ⟶ y.val)
+    (β : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj x.val ⟶ y.val)
     (hβ : 𝒴.val.p.IsHomLift h β)
-    (β' : (CatFiberedInGroupoids.homFunctor f).obj x'.val ⟶ y.val)
+    (β' : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj x'.val ⟶ y.val)
     (hβ' : 𝒴.val.p.IsHomLift h β')
     (hloc : ∀ ⦃W : AlgebraicGeometry.BigFppfOver B S hS⦄ (g : W ⟶ V), R g →
       ∃ (z : 𝒳.val.p.Fiber W) (χ : z.val ⟶ x.val) (χ' : z.val ⟶ x'.val),
         𝒳.val.p.IsHomLift g χ ∧ 𝒳.val.p.IsHomLift g χ' ∧
-          (CatFiberedInGroupoids.homFunctor f).map χ ≫ β =
-            (CatFiberedInGroupoids.homFunctor f).map χ' ≫ β') :
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map χ ≫ β =
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map χ' ≫ β') :
     pairIsoClassOfHom B S hS f c h𝒳 h𝒴 hF h y x β hβ =
       pairIsoClassOfHom B S hS f c h𝒳 h𝒴 hF h y x' β' hβ' := by
-  let P := PairIsoClass.presheaf (CatFiberedInGroupoids.homFunctor f) c y
-    𝒳.property 𝒴.property (CatFiberedInGroupoids.homFunctor_comp_p f)
+  let P := CategoryTheory.PairIsoClass.presheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor f) c y
+    𝒳.property 𝒴.property (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)
   let A : Over U := Over.mk h
   apply (isSheafFor_overEquiv_symm B S hS h hP hR).isSeparatedFor.ext
   intro Z k hk
@@ -571,31 +572,31 @@ covering sieve differ by a vertical morphism `x ⟶ x'`, as soon as the pair-cla
 algebraic spaces. -/
 private lemma exists_vertical_of_locally_eq
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (AlgebraicGeometry.BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
-    (c : 𝒴.val.p.ChoiceOfPullbacks)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks 𝒴.val.p))
     (hpair : ∀ (U : AlgebraicGeometry.BigFppfOver B S hS) (y : 𝒴.val.p.Fiber U),
       AlgebraicGeometry.IsAlgebraicSpacePairIsoClassPresheaf B S hS f c U y)
     (y : 𝒴.val.obj) {V : AlgebraicGeometry.BigFppfOver B S hS} (h : V ⟶ 𝒴.val.p.obj y)
     {R : Sieve V} (hR : R ∈ AlgebraicGeometry.BigFppfOver.topology B S hS V)
-    {x x' : 𝒳.val.obj} (β : (CatFiberedInGroupoids.homFunctor f).obj x ⟶ y)
-    (β' : (CatFiberedInGroupoids.homFunctor f).obj x' ⟶ y)
+    {x x' : 𝒳.val.obj} (β : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj x ⟶ y)
+    (β' : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj x' ⟶ y)
     (hβ : 𝒴.val.p.IsHomLift h β) (hβ' : 𝒴.val.p.IsHomLift h β')
     (hloc : ∀ ⦃W : AlgebraicGeometry.BigFppfOver B S hS⦄ (g : W ⟶ V), R g →
       ∃ (z : 𝒳.val.obj) (χ : z ⟶ x) (χ' : z ⟶ x'),
         𝒳.val.p.IsHomLift g χ ∧ 𝒳.val.p.IsHomLift g χ' ∧
-          (CatFiberedInGroupoids.homFunctor f).map χ ≫ β =
-            (CatFiberedInGroupoids.homFunctor f).map χ' ≫ β') :
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map χ ≫ β =
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map χ' ≫ β') :
     ∃ e : x ⟶ x', 𝒳.val.p.IsHomLift (𝟙 V) e ∧
-      (CatFiberedInGroupoids.homFunctor f).map e ≫ β' = β := by
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map e ≫ β' = β := by
   let U := 𝒴.val.p.obj y
   let yF : 𝒴.val.p.Fiber U := ⟨y, rfl⟩
   let xF : 𝒳.val.p.Fiber V := ⟨x, obj_eq_of_isHomLift B S hS f h β⟩
   let x'F : 𝒳.val.p.Fiber V := ⟨x', obj_eq_of_isHomLift B S hS f h β'⟩
   refine (pairIsoClassOfHom_eq_iff B S hS f c 𝒳.property 𝒴.property
-    (CatFiberedInGroupoids.homFunctor_comp_p f) h yF xF x'F β hβ β' hβ').mp
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) h yF xF x'F β hβ β' hβ').mp
     (pairIsoClass_sheaf_separated B S hS f c 𝒳.property 𝒴.property
-      (CatFiberedInGroupoids.homFunctor_comp_p f) yF
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) yF
       (pairIsoClass_isSheaf B S hS f c U yF (hpair U yF)) h hR xF x'F β hβ β' hβ' ?_)
   intro W g hg
   obtain ⟨z, χ, χ', hχ, hχ', hcomp⟩ := hloc g hg
@@ -605,24 +606,24 @@ private lemma exists_vertical_of_locally_eq
 a family of morphisms `F(x_g) ⟶ y` lying over the arrows `g ≫ h` of `R`. -/
 private noncomputable def pairIsoClassFamily
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (AlgebraicGeometry.BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
-    (c : 𝒴.val.p.ChoiceOfPullbacks)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks 𝒴.val.p))
     {U V : AlgebraicGeometry.BigFppfOver B S hS} (y : 𝒴.val.p.Fiber U) (h : V ⟶ U)
     (R : Sieve V)
     (xs : ∀ ⦃W : AlgebraicGeometry.BigFppfOver B S hS⦄ (g : W ⟶ V), R g → 𝒳.val.obj)
     (fs : ∀ ⦃W : AlgebraicGeometry.BigFppfOver B S hS⦄ (g : W ⟶ V) (hg : R g),
-      (CatFiberedInGroupoids.homFunctor f).obj (xs g hg) ⟶ y.val)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj (xs g hg) ⟶ y.val)
     (hfs : ∀ ⦃W : AlgebraicGeometry.BigFppfOver B S hS⦄ (g : W ⟶ V) (hg : R g),
       𝒴.val.p.IsHomLift (g ≫ h) (fs g hg)) :
     Presieve.FamilyOfElements
-      (PairIsoClass.presheaf (CatFiberedInGroupoids.homFunctor f) c y
-        𝒳.property 𝒴.property (CatFiberedInGroupoids.homFunctor_comp_p f))
+      (CategoryTheory.PairIsoClass.presheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor f) c y
+        𝒳.property 𝒴.property (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f))
       ((Sieve.overEquiv (Over.mk h)).symm R).arrows := fun _ k hk =>
-  (PairIsoClass.presheaf (CatFiberedInGroupoids.homFunctor f) c y
-    𝒳.property 𝒴.property (CatFiberedInGroupoids.homFunctor_comp_p f)).map
+  (CategoryTheory.PairIsoClass.presheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor f) c y
+    𝒳.property 𝒴.property (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)).map
     (overHomEqIso (k.left ≫ h) (Over.w k).symm).hom.op
-    (pairIsoClassOfHom B S hS f c 𝒳.property 𝒴.property (CatFiberedInGroupoids.homFunctor_comp_p f)
+    (pairIsoClassOfHom B S hS f c 𝒳.property 𝒴.property (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)
       (k.left ≫ h) y
       ⟨xs k.left ((Sieve.overEquiv_symm_iff R k).mp hk), obj_eq_of_isHomLift B S hS f
         (k.left ≫ h) (fs k.left ((Sieve.overEquiv_symm_iff R k).mp hk))⟩
@@ -633,23 +634,23 @@ private noncomputable def pairIsoClassFamily
 along lifts of the arrows of the sieve is a compatible family. -/
 private lemma pairIsoClassFamily_compatible
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (AlgebraicGeometry.BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
-    (c : 𝒴.val.p.ChoiceOfPullbacks)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks 𝒴.val.p))
     {U V : AlgebraicGeometry.BigFppfOver B S hS} (y : 𝒴.val.p.Fiber U) (h : V ⟶ U)
     (R : Sieve V)
     (xs : ∀ ⦃W : AlgebraicGeometry.BigFppfOver B S hS⦄ (g : W ⟶ V), R g → 𝒳.val.obj)
     (fs : ∀ ⦃W : AlgebraicGeometry.BigFppfOver B S hS⦄ (g : W ⟶ V) (hg : R g),
-      (CatFiberedInGroupoids.homFunctor f).obj (xs g hg) ⟶ y.val)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj (xs g hg) ⟶ y.val)
     (hfs : ∀ ⦃W : AlgebraicGeometry.BigFppfOver B S hS⦄ (g : W ⟶ V) (hg : R g),
       𝒴.val.p.IsHomLift (g ≫ h) (fs g hg))
     (hcompat : ∀ ⦃W W' : AlgebraicGeometry.BigFppfOver B S hS⦄ (g : W ⟶ V) (hg : R g)
       (k : W' ⟶ W), ∃ χ : xs (k ≫ g) (R.downward_closed hg k) ⟶ xs g hg,
-        𝒳.val.p.IsHomLift k χ ∧ (CatFiberedInGroupoids.homFunctor f).map χ ≫ fs g hg =
+        𝒳.val.p.IsHomLift k χ ∧ (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map χ ≫ fs g hg =
           fs (k ≫ g) (R.downward_closed hg k)) :
     (pairIsoClassFamily B S hS f c y h R xs fs hfs).Compatible := by
-  let hF := CatFiberedInGroupoids.homFunctor_comp_p f
-  let P := PairIsoClass.presheaf (CatFiberedInGroupoids.homFunctor f) c y 𝒳.property 𝒴.property hF
+  let hF := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f
+  let P := CategoryTheory.PairIsoClass.presheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor f) c y 𝒳.property 𝒴.property hF
   rw [Presieve.compatible_iff_sieveCompatible]
   intro Z Z' k l hk
   let g := k.left
@@ -695,25 +696,25 @@ private lemma pairIsoClassFamily_compatible
 attached to `β : F(x) ⟶ y`, then `β` factors as `β₀` precomposed with a lift of `g`. -/
 private lemma exists_isHomLift_of_pairIsoClassOfHom_restrict
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (AlgebraicGeometry.BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
-    (c : 𝒴.val.p.ChoiceOfPullbacks)
-    (h𝒳 : 𝒳.val.p.IsFiberedInGroupoids) (h𝒴 : 𝒴.val.p.IsFiberedInGroupoids)
-    (hF : CatFiberedInGroupoids.homFunctor f ⋙ 𝒴.val.p = 𝒳.val.p)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks 𝒴.val.p))
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.val.p)) (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.val.p))
+    (hF : CategoryTheory.CatFiberedInGroupoids.homFunctor f ⋙ 𝒴.val.p = 𝒳.val.p)
     {U V W : AlgebraicGeometry.BigFppfOver B S hS} (h : V ⟶ U) (g : W ⟶ V)
     (y : 𝒴.val.p.Fiber U) (x₀ : 𝒳.val.p.Fiber V) (x : 𝒳.val.p.Fiber W)
-    (β₀ : (CatFiberedInGroupoids.homFunctor f).obj x₀.val ⟶ y.val)
+    (β₀ : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj x₀.val ⟶ y.val)
     (hβ₀ : 𝒴.val.p.IsHomLift h β₀)
-    (β : (CatFiberedInGroupoids.homFunctor f).obj x.val ⟶ y.val)
+    (β : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj x.val ⟶ y.val)
     (hβ : 𝒴.val.p.IsHomLift (g ≫ h) β)
-    (heq : (PairIsoClass.presheaf (CatFiberedInGroupoids.homFunctor f) c y
-      𝒳.property 𝒴.property (CatFiberedInGroupoids.homFunctor_comp_p f)).map
+    (heq : (CategoryTheory.PairIsoClass.presheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor f) c y
+      𝒳.property 𝒴.property (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)).map
         ((Over.homMk g (by rfl) : (Over.mk (g ≫ h) : Over U) ⟶ Over.mk h).op)
         (pairIsoClassOfHom B S hS f c h𝒳 h𝒴 hF h y x₀ β₀ hβ₀) =
       pairIsoClassOfHom B S hS f c h𝒳 h𝒴 hF (g ≫ h) y x β hβ) :
     ∃ χ : x.val ⟶ x₀.val, 𝒳.val.p.IsHomLift g χ ∧
-      (CatFiberedInGroupoids.homFunctor f).map χ ≫ β₀ = β := by
-  let F := CatFiberedInGroupoids.homFunctor f
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map χ ≫ β₀ = β := by
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor f
   obtain ⟨z₀, χ, hχ⟩ := h𝒳.exists_lift g x₀.val x₀.property
   let z : 𝒳.val.p.Fiber W := ⟨z₀, CategoryTheory.IsHomLift.domain_eq 𝒳.val.p g χ⟩
   have hrest := pairIsoClassOfHom_restrict B S hS f c h𝒳 h𝒴 hF h g y
@@ -746,30 +747,30 @@ covering sieve, compatible along lifts, comes from a single morphism `F(x₀) �
 the pair-class presheaves are algebraic spaces. -/
 private lemma exists_glue_of_compatible
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (AlgebraicGeometry.BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
-    (c : 𝒴.val.p.ChoiceOfPullbacks)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks 𝒴.val.p))
     (hpair : ∀ (U : AlgebraicGeometry.BigFppfOver B S hS) (y : 𝒴.val.p.Fiber U),
       AlgebraicGeometry.IsAlgebraicSpacePairIsoClassPresheaf B S hS f c U y)
     (y : 𝒴.val.obj) {V : AlgebraicGeometry.BigFppfOver B S hS} (h : V ⟶ 𝒴.val.p.obj y)
     {R : Sieve V} (hR : R ∈ AlgebraicGeometry.BigFppfOver.topology B S hS V)
     (xs : ∀ ⦃W : AlgebraicGeometry.BigFppfOver B S hS⦄ (g : W ⟶ V), R g → 𝒳.val.obj)
     (fs : ∀ ⦃W : AlgebraicGeometry.BigFppfOver B S hS⦄ (g : W ⟶ V) (hg : R g),
-      (CatFiberedInGroupoids.homFunctor f).obj (xs g hg) ⟶ y)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj (xs g hg) ⟶ y)
     (hfs : ∀ ⦃W : AlgebraicGeometry.BigFppfOver B S hS⦄ (g : W ⟶ V) (hg : R g),
       𝒴.val.p.IsHomLift (g ≫ h) (fs g hg))
     (hcompat : ∀ ⦃W W' : AlgebraicGeometry.BigFppfOver B S hS⦄ (g : W ⟶ V) (hg : R g)
       (k : W' ⟶ W), ∃ χ : xs (k ≫ g) (R.downward_closed hg k) ⟶ xs g hg,
-        𝒳.val.p.IsHomLift k χ ∧ (CatFiberedInGroupoids.homFunctor f).map χ ≫ fs g hg =
+        𝒳.val.p.IsHomLift k χ ∧ (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map χ ≫ fs g hg =
           fs (k ≫ g) (R.downward_closed hg k)) :
-    ∃ (x₀ : 𝒳.val.obj) (β₀ : (CatFiberedInGroupoids.homFunctor f).obj x₀ ⟶ y),
+    ∃ (x₀ : 𝒳.val.obj) (β₀ : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj x₀ ⟶ y),
       𝒴.val.p.IsHomLift h β₀ ∧ ∀ ⦃W : AlgebraicGeometry.BigFppfOver B S hS⦄ (g : W ⟶ V)
         (hg : R g), ∃ χ : xs g hg ⟶ x₀, 𝒳.val.p.IsHomLift g χ ∧
-          (CatFiberedInGroupoids.homFunctor f).map χ ≫ β₀ = fs g hg := by
-  let hF := CatFiberedInGroupoids.homFunctor_comp_p f
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map χ ≫ β₀ = fs g hg := by
+  let hF := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f
   let U := 𝒴.val.p.obj y
   let yF : 𝒴.val.p.Fiber U := ⟨y, rfl⟩
-  let P := PairIsoClass.presheaf (CatFiberedInGroupoids.homFunctor f) c yF 𝒳.property 𝒴.property hF
+  let P := CategoryTheory.PairIsoClass.presheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor f) c yF 𝒳.property 𝒴.property hF
   let A : Over U := Over.mk h
   let R' := (Sieve.overEquiv A).symm R
   have hRS := isSheafFor_overEquiv_symm B S hS h
@@ -807,11 +808,11 @@ Stacks 0CKJ. -/
 @[stacks 05UN "the stack-in-groupoids clause"]
 theorem isStack_of_isRepresentableByAlgebraicSpaces
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (AlgebraicGeometry.BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (hf : AlgebraicGeometry.Stack.IsRepresentableByAlgebraicSpaces B S hS f.hom)
-    (h𝒴 : 𝒴.val.p.IsStack (AlgebraicGeometry.BigFppfOver.topology B S hS)) :
-    𝒳.val.p.IsStack (AlgebraicGeometry.BigFppfOver.topology B S hS) := by
+    (h𝒴 : (CategoryTheory.Functor.IsStack 𝒴.val.p (AlgebraicGeometry.BigFppfOver.topology B S hS))) :
+    (CategoryTheory.Functor.IsStack 𝒳.val.p (AlgebraicGeometry.BigFppfOver.topology B S hS)) := by
   let : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
   let c := CategoryTheory.Functor.chosenPullbacks 𝒴.val.p
   have hcrit :=
@@ -819,17 +820,17 @@ theorem isStack_of_isRepresentableByAlgebraicSpaces
   have hfaith : ∀ U : AlgebraicGeometry.BigFppfOver B S hS,
       (CategoryTheory.Functor.Fiber.fiberInclusion
         (p := 𝒳.val.p) (S := U) ⋙
-        CatFiberedInGroupoids.homFunctor f).Faithful := by
+        CategoryTheory.CatFiberedInGroupoids.homFunctor f).Faithful := by
     intro U
     have : (CategoryTheory.Functor.Fiber.mapOfComp
-        𝒳.val.p 𝒴.val.p (CatFiberedInGroupoids.homFunctor f)
-        (CatFiberedInGroupoids.homFunctor_comp_p f) U).Faithful := hcrit.1 U
+        𝒳.val.p 𝒴.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) U).Faithful := hcrit.1 U
     rw [← CategoryTheory.Functor.Fiber.mapOfComp_comp_fiberInclusion
-      (𝒳.val.p) 𝒴.val.p (CatFiberedInGroupoids.homFunctor f)
-      (CatFiberedInGroupoids.homFunctor_comp_p f) U]
+      (𝒳.val.p) 𝒴.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) U]
     infer_instance
   refine CategoryTheory.Functor.isStack_of_faithful_of_isSheaf
-    𝒳.property 𝒴.property (CatFiberedInGroupoids.homFunctor_comp_p f) h𝒴 hfaith ?_ ?_
+    𝒳.property 𝒴.property (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) h𝒴 hfaith ?_ ?_
   · intro y V h R hR x x' β β' hβ hβ' hloc
     exact exists_vertical_of_locally_eq B S hS f c hcrit.2 y h hR β β' hβ hβ' hloc
   · intro y V h R hR xs fs hfs hcompat
@@ -841,18 +842,19 @@ stack in groupoids, then the 2-fibre product `𝒳 ×_𝒵 𝒴` is a stack in g
 @[stacks 0CKY]
 theorem isStack_of_isTwoFibreProduct
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+    (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
       (AlgebraicGeometry.BigFppfOver B S hS))
     (f : 𝒳 ⟶ 𝒵) (g : 𝒴 ⟶ 𝒵)
-    (P : Bicategory.TwoCommSq f g)
-    (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq f g)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
-    (h𝒴 : 𝒴.val.p.IsStack (AlgebraicGeometry.BigFppfOver.topology B S hS)) :
-    P.pt.val.p.IsStack (AlgebraicGeometry.BigFppfOver.topology B S hS) :=
+    (h𝒴 : (CategoryTheory.Functor.IsStack 𝒴.val.p (AlgebraicGeometry.BigFppfOver.topology B S hS))) :
+    (CategoryTheory.Functor.IsStack P.pt.val.p (AlgebraicGeometry.BigFppfOver.topology B S hS)) :=
   isStack_of_isRepresentableByAlgebraicSpaces B S hS P.snd
     (isRepresentableByAlgebraicSpaces_baseChange.{u, v, w} B S hS 𝒳 𝒵 𝒴 f g
-      P.swap (Bicategory.isTwoFibreProduct_swap hP) hf) h𝒴
+      P.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hf) h𝒴
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

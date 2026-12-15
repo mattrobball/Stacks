@@ -50,17 +50,19 @@ the image of that ideal in the local ring.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open CategoryTheory TopologicalSpace
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace IdealSheafData
 
 /-- The stalk of an ideal sheaf at a point, as an ideal of the local ring. -/
-public noncomputable def stalk {X : Scheme.{u}} (I : X.IdealSheafData) (s : X) :
+public noncomputable def stalk {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (s : X) :
     Ideal (X.presheaf.stalk s) :=
   ⨆ (U : X.affineOpens) (hs : s ∈ U.val),
     (I.ideal U).map (X.presheaf.germ U.val s hs).hom
@@ -70,7 +72,7 @@ end IdealSheafData
 /-- The ideal induced in a local ring by an ideal sheaf is the image, under the germ map, of
 the sections of the ideal sheaf on any affine open neighbourhood of the point. -/
 theorem IdealSheafData.stalk_eq_map_germ
-    {X : Scheme.{u}} (I : X.IdealSheafData) (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (x : X)
     (U : X.affineOpens) (hx : x ∈ U.val) :
     IdealSheafData.stalk I x =
       (I.ideal U).map (X.presheaf.germ U.val x hx).hom := by
@@ -78,7 +80,7 @@ theorem IdealSheafData.stalk_eq_map_germ
   apply le_antisymm
   · refine iSup_le fun V ↦ iSup_le fun hxV ↦ ?_
     obtain ⟨f, g, hfg, hxf⟩ :=
-      exists_basicOpen_le_affine_inter U.property V.property x ⟨hx, hxV⟩
+      AlgebraicGeometry.exists_basicOpen_le_affine_inter U.property V.property x ⟨hx, hxV⟩
     let W := X.affineBasicOpen f
     have hWU : W ≤ U := X.basicOpen_le f
     have hWV : W ≤ V := hfg.trans_le (X.basicOpen_le g)
@@ -122,9 +124,9 @@ A section of `I` on an affine open lies in `J` there as soon as its germ at ever
 open lies in the stalk of `J`, by `AlgebraicGeometry.IsAffineOpen.mem_ideal_iff`, and the germ
 of such a section lies in the stalk of `I` by
 `AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ`. -/
-theorem IdealSheafData.le_of_stalk_le {X : Scheme.{u}} (I J : X.IdealSheafData)
+theorem IdealSheafData.le_of_stalk_le {X : AlgebraicGeometry.Scheme.{u}} (I J : X.IdealSheafData)
     (h : ∀ x : X, IdealSheafData.stalk I x ≤ IdealSheafData.stalk J x) : I ≤ J := by
-  rw [Scheme.IdealSheafData.le_def]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.le_def]
   intro U f hf
   refine U.property.mem_ideal_iff.mpr fun x hx => ?_
   have hfx : (X.presheaf.germ U.val x hx).hom f ∈ IdealSheafData.stalk I x := by
@@ -134,7 +136,7 @@ theorem IdealSheafData.le_of_stalk_le {X : Scheme.{u}} (I J : X.IdealSheafData)
   rwa [IdealSheafData.stalk_eq_map_germ J x U hx] at hfx'
 
 /-- **Ideal sheaves are determined by the ideals they induce in the local rings.** -/
-theorem IdealSheafData.eq_of_stalk_eq {X : Scheme.{u}} (I J : X.IdealSheafData)
+theorem IdealSheafData.eq_of_stalk_eq {X : AlgebraicGeometry.Scheme.{u}} (I J : X.IdealSheafData)
     (h : ∀ x : X, IdealSheafData.stalk I x = IdealSheafData.stalk J x) : I = J :=
   le_antisymm (IdealSheafData.le_of_stalk_le I J fun x => (h x).le)
     (IdealSheafData.le_of_stalk_le J I fun x => (h x).ge)
@@ -149,7 +151,7 @@ private theorem span_range_comp_equiv_eq_top {R M N ι : Type*} [Semiring R] [Ad
   exact LinearMap.range_eq_top.mpr e.surjective
 
 private theorem exists_generatingSections_of_span_sections
-    {R : CommRingCat.{u}} (F : (Spec R).Modules) [F.IsQuasicoherent]
+    {R : CommRingCat.{u}} (F : (AlgebraicGeometry.Spec R).Modules) [F.IsQuasicoherent]
     (r : ℕ) (g : Fin r → Γ(F, ⊤))
     (hg : Submodule.span (R := R) (Set.range g) = ⊤) :
     ∃ G : F.GeneratingSections, Nonempty (G.I ≃ Fin r) := by
@@ -167,8 +169,8 @@ private theorem exists_generatingSections_of_span_sections
   let e₁ := AlgebraicGeometry.tildeFinsupp (R := R) ι
   let e₂ : (AlgebraicGeometry.tilde.functor R).obj (ModuleCat.of R Γ(F, ⊤)) ≅ F :=
     @asIso _ _ _ _ F.fromTildeΓ
-      (Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent F)
-  let ψ : SheafOfModules.free (R := (Spec R).ringCatSheaf) ι ⟶ F :=
+      (AlgebraicGeometry.Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent F)
+  let ψ : SheafOfModules.free (R := (AlgebraicGeometry.Spec R).ringCatSheaf) ι ⟶ F :=
     e₁.inv ≫ (AlgebraicGeometry.tilde.functor R).map qhom ≫ e₂.hom
   have : IsIso e₁.inv := e₁.isIso_inv
   have : IsIso e₂.hom := e₂.isIso_hom
@@ -182,36 +184,36 @@ private theorem exists_generatingSections_of_span_sections
       (show Epi e₁.inv from inferInstance)
       (epi_comp' (show Epi ((AlgebraicGeometry.tilde.functor R).map qhom) from inferInstance)
         (show Epi e₂.hom from inferInstance))
-  exact ⟨(SheafOfModules.free.generatingSections (R := (Spec R).ringCatSheaf) ι).ofEpi ψ,
+  exact ⟨(SheafOfModules.free.generatingSections (R := (AlgebraicGeometry.Spec R).ringCatSheaf) ι).ofEpi ψ,
     ⟨Equiv.ulift.{u, 0}⟩⟩
 
-open Scheme.Modules in
+open _root_.AlgebraicGeometry.Scheme.Modules in
 private theorem exists_generatingSections_of_localized_span
-    {R : CommRingCat.{u}} (F : (Spec R).Modules) [F.IsQuasicoherent]
+    {R : CommRingCat.{u}} (F : (AlgebraicGeometry.Spec R).Modules) [F.IsQuasicoherent]
     (f : R) (r : ℕ) (g : Fin r → LocalizedModule.Away f Γ(F, ⊤))
     (hg : Submodule.span (R := Localization.Away f) (Set.range g) = ⊤) :
-    ∃ G : (F.restrict (Spec.map (CommRingCat.ofHom
+    ∃ G : (F.restrict (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap R (Localization.Away f))))).GeneratingSections,
       Nonempty (G.I ≃ Fin r) := by
   classical
   let A : CommRingCat := CommRingCat.of (Localization.Away f)
   let φ : R ⟶ A := CommRingCat.ofHom (algebraMap R (Localization.Away f))
-  let ψ : Spec A ⟶ Spec R := Spec.map φ
+  let ψ : AlgebraicGeometry.Spec A ⟶ AlgebraicGeometry.Spec R := AlgebraicGeometry.Spec.map φ
   let M : ModuleCat R := AlgebraicGeometry.moduleSpecΓFunctor.obj F
   let M' : ModuleCat A := (ModuleCat.extendScalars φ.hom).obj M
   let : Module (Localization.Away f) Γ(F.restrict ψ, ⊤) :=
     @instModuleCarrierCarrierObjOppositeOpensCarrierCarrierCommRingCatSpecAbPresheafOp
       A (F.restrict ψ) ⊤
   have : IsIso F.fromTildeΓ :=
-    Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent F
+    isIso_fromTildeΓ_of_isQuasicoherent F
   let eFrom : (AlgebraicGeometry.tilde.functor R).obj M ≅ F :=
     @asIso _ _ _ _ F.fromTildeΓ
-      (Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent F)
+      (isIso_fromTildeΓ_of_isQuasicoherent F)
   let ePull := (pullbackTildeIso R A φ).app M
   let eTilde : (AlgebraicGeometry.tilde.functor A).obj M' ≅
     F.restrict ψ :=
-    ePull.symm ≪≫ (Scheme.Modules.pullback ψ).mapIso eFrom ≪≫
-      ((Scheme.Modules.restrictFunctorIsoPullback ψ).app F).symm
+    ePull.symm ≪≫ (AlgebraicGeometry.Scheme.Modules.pullback ψ).mapIso eFrom ≪≫
+      ((restrictFunctorIsoPullback ψ).app F).symm
   let eSectIso : ModuleCat.of A M' ≅
       ModuleCat.of A (Γ(F.restrict ψ, ⊤)) :=
     (AlgebraicGeometry.tilde.toTildeΓNatIso (R := A)).app M' ≪≫
@@ -263,122 +265,122 @@ private noncomputable def generatingSections_of_equivalence
   exact (SheafOfModules.free.generatingSections (R := R) G.I).ofEpi p
 
 /-- Restriction along an isomorphism of schemes is an equivalence of categories of modules. -/
-private noncomputable def restrictEquivOfIso {X Y : Scheme.{u}} (e : Y ≅ X) :
+private noncomputable def restrictEquivOfIso {X Y : AlgebraicGeometry.Scheme.{u}} (e : Y ≅ X) :
     X.Modules ≌ Y.Modules :=
   CategoryTheory.Equivalence.mk
-    (Scheme.Modules.restrictFunctor e.hom)
-    (Scheme.Modules.restrictFunctor e.inv)
-    (Scheme.Modules.restrictFunctorId.symm ≪≫
-      (Scheme.Modules.restrictFunctorCongr e.inv_hom_id.symm) ≪≫
-      Scheme.Modules.restrictFunctorComp e.inv e.hom)
-    ((Scheme.Modules.restrictFunctorComp e.hom e.inv).symm ≪≫
-      (Scheme.Modules.restrictFunctorCongr e.hom_inv_id) ≪≫
-      Scheme.Modules.restrictFunctorId)
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor e.hom)
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor e.inv)
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorId.symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr e.inv_hom_id.symm) ≪≫
+      AlgebraicGeometry.Scheme.Modules.restrictFunctorComp e.inv e.hom)
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp e.hom e.inv).symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr e.hom_inv_id) ≪≫
+      AlgebraicGeometry.Scheme.Modules.restrictFunctorId)
 
 private noncomputable def affineOpenToSpecEquiv
-    {X : Scheme.{u}} (U : X.affineOpens) :
+    {X : AlgebraicGeometry.Scheme.{u}} (U : X.affineOpens) :
     SheafOfModules (X.ringCatSheaf.over U.val) ≌
-      (Spec (CommRingCat.of Γ(X, U.val))).Modules := by
-  letI : IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
-  exact (Scheme.Modules.overEquiv U.val).trans (restrictEquivOfIso
-    (IsOpenImmersion.isoOfRangeEq U.property.fromSpec U.val.ι
+      (AlgebraicGeometry.Spec (CommRingCat.of Γ(X, U.val))).Modules := by
+  letI : AlgebraicGeometry.IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
+  exact (AlgebraicGeometry.Scheme.Modules.overEquiv U.val).trans (restrictEquivOfIso
+    (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq U.property.fromSpec U.val.ι
         (U.property.range_fromSpec.trans U.val.range_ι.symm)))
 
 private noncomputable def restrictFunctor_free_iso
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f] (I : Type u) :
-    (Scheme.Modules.restrictFunctor f).obj (SheafOfModules.free.{u} I) ≅
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion f] (I : Type u) :
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj (SheafOfModules.free.{u} I) ≅
       SheafOfModules.free.{u} I := by
   haveI : (Opens.map f.base).Final := by
     have : (Opens.map f.base).IsRightAdjoint :=
       ⟨_, ⟨f.isOpenEmbedding.isOpenMap.adjunction⟩⟩
     exact Functor.final_of_isRightAdjoint _
-  letI : (SheafOfModules.pushforward (Scheme.Hom.toRingCatSheafHom f)).IsRightAdjoint :=
-    (Scheme.Modules.pullbackPushforwardAdjunction f).isRightAdjoint
-  exact (Scheme.Modules.restrictFunctorIsoPullback f).app
+  letI : (SheafOfModules.pushforward (AlgebraicGeometry.Scheme.Hom.toRingCatSheafHom f)).IsRightAdjoint :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).isRightAdjoint
+  exact (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback f).app
       (SheafOfModules.free.{u} I) ≪≫
-    SheafOfModules.pullbackObjFreeIso (Scheme.Hom.toRingCatSheafHom f) I
+    SheafOfModules.pullbackObjFreeIso (AlgebraicGeometry.Scheme.Hom.toRingCatSheafHom f) I
 
 private noncomputable def freeOverEquivIsoX
-    (X : Scheme.{u}) (U : X.Opens) (I : Type u) :
-    SheafOfModules.free (R := (U : Scheme.{u}).ringCatSheaf) I ≅
-      (Scheme.Modules.overEquiv U).functor.obj
+    (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) (I : Type u) :
+    SheafOfModules.free (R := (U : AlgebraicGeometry.Scheme.{u}).ringCatSheaf) I ≅
+      (AlgebraicGeometry.Scheme.Modules.overEquiv U).functor.obj
         (SheafOfModules.free (R := X.ringCatSheaf.over U) I) := by
-  let F := (Scheme.Modules.overEquiv U).functor
+  let F := (AlgebraicGeometry.Scheme.Modules.overEquiv U).functor
   haveI : Limits.PreservesColimitsOfShape.{u, u} (Discrete I) F :=
     Functor.instPreservesColimitsOfShapeOfIsLeftAdjoint.{u, u, u, u + 1, u, u + 1} F
   exact @SheafOfModules.mapFreeIso _ _ _ _ _ _ _ _ _ _ _ _ F I this (Iso.refl _)
 
 private noncomputable def overEquiv_free_inverse_iso
-    {X : Scheme.{u}} (U : X.Opens) (I : Type u) :
+    {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (I : Type u) :
     SheafOfModules.free (R := X.ringCatSheaf.over U) I ≅
-      (Scheme.Modules.overEquiv U).inverse.obj
+      (AlgebraicGeometry.Scheme.Modules.overEquiv U).inverse.obj
         (SheafOfModules.free (R := U.toScheme.ringCatSheaf) I) :=
-  (Scheme.Modules.overEquiv U).unitIso.app (SheafOfModules.free (R := X.ringCatSheaf.over U) I) ≪≫
-    (Scheme.Modules.overEquiv U).inverse.mapIso (freeOverEquivIsoX X U I).symm
+  (AlgebraicGeometry.Scheme.Modules.overEquiv U).unitIso.app (SheafOfModules.free (R := X.ringCatSheaf.over U) I) ≪≫
+    (AlgebraicGeometry.Scheme.Modules.overEquiv U).inverse.mapIso (freeOverEquivIsoX X U I).symm
 
 private noncomputable def restrictGeneratingSections
-    {X : Scheme.{u}} (F : X.Modules) (V W : X.Opens) (h : W ≤ V)
+    {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (V W : X.Opens) (h : W ≤ V)
     (G : (F.over V).GeneratingSections) : (F.over W).GeneratingSections := by
   let i := X.homOfLE h
-  let EV := Scheme.Modules.overEquiv V
-  let EW := Scheme.Modules.overEquiv W
+  let EV := AlgebraicGeometry.Scheme.Modules.overEquiv V
+  let EW := AlgebraicGeometry.Scheme.Modules.overEquiv W
   let ηV := V.sheafOfModulesEquivOverUnit X.ringCatSheaf
   let hpresV : Limits.PreservesColimitsOfSize.{u, u, u, u, u + 1, u + 1} EV.functor :=
     Adjunction.leftAdjoint_preservesColimits EV.toAdjunction
   let σV := @SheafOfModules.GeneratingSections.map _ _ _ _ _ _ _ _ _ _ _ _ _
     G EV.functor hpresV ηV
-  let isoV := (Scheme.Modules.overFunctorEquiv V).app F
+  let isoV := (AlgebraicGeometry.Scheme.Modules.overFunctorEquiv V).app F
   let σV' := σV.equivOfIso isoV
-  let ηi := (Scheme.Modules.restrictUnitIso i).symm
-  letI : (Scheme.Modules.restrictFunctor i).IsLeftAdjoint := inferInstance
+  let ηi := (AlgebraicGeometry.Scheme.Modules.restrictUnitIso i).symm
+  letI : (AlgebraicGeometry.Scheme.Modules.restrictFunctor i).IsLeftAdjoint := inferInstance
   let hpresi : Limits.PreservesColimitsOfSize.{u, u, u, u, u + 1, u + 1}
-      (Scheme.Modules.restrictFunctor i) :=
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor i) :=
     Adjunction.leftAdjoint_preservesColimits
-      (Adjunction.ofIsLeftAdjoint (Scheme.Modules.restrictFunctor i))
+      (Adjunction.ofIsLeftAdjoint (AlgebraicGeometry.Scheme.Modules.restrictFunctor i))
   let σW := @SheafOfModules.GeneratingSections.map _ _ _ _ _ _ _ _ _ _ _ _ _
-    σV' (Scheme.Modules.restrictFunctor i) hpresi ηi
-  have hi : i ≫ V.ι = W.ι := Scheme.homOfLE_ι X h
-  let isoComp := (Scheme.Modules.restrictFunctorComp i V.ι).app F
-  let isoToW : (Scheme.Modules.restrictFunctor i).obj
-      ((Scheme.Modules.restrictFunctor V.ι).obj F) ≅
-      (Scheme.Modules.overEquiv W).functor.obj (F.over W) :=
-    isoComp.symm ≪≫ (Scheme.Modules.restrictFunctorCongr hi).app F ≪≫
-      ((Scheme.Modules.overFunctorEquiv W).app F).symm
+    σV' (AlgebraicGeometry.Scheme.Modules.restrictFunctor i) hpresi ηi
+  have hi : i ≫ V.ι = W.ι := AlgebraicGeometry.Scheme.homOfLE_ι X h
+  let isoComp := (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp i V.ι).app F
+  let isoToW : (AlgebraicGeometry.Scheme.Modules.restrictFunctor i).obj
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj F) ≅
+      (AlgebraicGeometry.Scheme.Modules.overEquiv W).functor.obj (F.over W) :=
+    isoComp.symm ≪≫ (AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr hi).app F ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.overFunctorEquiv W).app F).symm
   let σW' := σW.equivOfIso isoToW
   exact generatingSections_of_equivalence EW (overEquiv_free_inverse_iso W) σW'
 
 private noncomputable def affineOpen_equiv_free_inverse_iso
-    {X : Scheme.{u}} (U : X.affineOpens) (I : Type u) :
+    {X : AlgebraicGeometry.Scheme.{u}} (U : X.affineOpens) (I : Type u) :
     SheafOfModules.free (R := X.ringCatSheaf.over U.val) I ≅
       (affineOpenToSpecEquiv U).inverse.obj
-        (SheafOfModules.free (R := (Spec (CommRingCat.of Γ(X, U.val))).ringCatSheaf) I) := by
-  letI : IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
-  let e := IsOpenImmersion.isoOfRangeEq U.property.fromSpec U.val.ι
+        (SheafOfModules.free (R := (AlgebraicGeometry.Spec (CommRingCat.of Γ(X, U.val))).ringCatSheaf) I) := by
+  letI : AlgebraicGeometry.IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
+  let e := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq U.property.fromSpec U.val.ι
     (U.property.range_fromSpec.trans U.val.range_ι.symm)
   exact overEquiv_free_inverse_iso U.val I ≪≫
-    (Scheme.Modules.overEquiv U.val).inverse.mapIso (restrictFunctor_free_iso e.inv I).symm
+    (AlgebraicGeometry.Scheme.Modules.overEquiv U.val).inverse.mapIso (restrictFunctor_free_iso e.inv I).symm
 
 /-- The equivalence `affineOpenToSpecEquiv` sends `F.over U` to `F` restricted to `Spec Γ(X, U)`. -/
 private noncomputable def affineOpenToSpecEquiv_obj_over_iso
-    {X : Scheme.{u}} (F : X.Modules) (U : X.affineOpens) :
+    {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (U : X.affineOpens) :
     (affineOpenToSpecEquiv U).functor.obj (F.over U.val) ≅
-      haveI : IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
+      haveI : AlgebraicGeometry.IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
       F.restrict U.property.fromSpec :=
-  letI : IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
-  let e := IsOpenImmersion.isoOfRangeEq U.property.fromSpec U.val.ι
+  letI : AlgebraicGeometry.IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
+  let e := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq U.property.fromSpec U.val.ι
     (U.property.range_fromSpec.trans U.val.range_ι.symm)
   have hfac : e.hom ≫ U.val.ι = U.property.fromSpec :=
-    IsOpenImmersion.isoOfRangeEq_hom_fac U.property.fromSpec U.val.ι _
-  (Scheme.Modules.restrictFunctor e.hom).mapIso ((Scheme.Modules.overFunctorEquiv U.val).app F) ≪≫
-    ((Scheme.Modules.restrictFunctorComp e.hom U.val.ι).app F).symm ≪≫
-    (Scheme.Modules.restrictFunctorCongr hfac).app F
+    AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac U.property.fromSpec U.val.ι _
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctor e.hom).mapIso ((AlgebraicGeometry.Scheme.Modules.overFunctorEquiv U.val).app F) ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp e.hom U.val.ι).app F).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr hfac).app F
 
 private theorem exists_generatingSections_over_affine_of_span_sections
-    {X : Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent]
+    {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent]
     (U : X.affineOpens) (r : ℕ) (g : Fin r → Γ(F, U.val))
     (hg : Submodule.span (R := Γ(X, U.val)) (Set.range g) = ⊤) :
     ∃ G : (F.over U.val).GeneratingSections, Nonempty (G.I ≃ Fin r) := by
-  let : IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
+  let : AlgebraicGeometry.IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
   let Fspec := F.restrict U.property.fromSpec
   have : Fspec.IsQuasicoherent := inferInstance
   let eSect := affineSectionsLinearEquiv F U.property
@@ -393,23 +395,23 @@ private theorem exists_generatingSections_over_affine_of_span_sections
   exact ⟨G, hI⟩
 
 private noncomputable def generatingSections_on_range_of_openImmersion
-    {X Y : Scheme.{u}} (i : Y ⟶ X) [IsOpenImmersion i]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (i : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion i]
     (F : X.Modules) (G : (F.restrict i).GeneratingSections) :
     (F.over i.opensRange).GeneratingSections := by
   let W := i.opensRange
-  let e := IsOpenImmersion.isoOfRangeEq i W.ι (by simp [W])
+  let e := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq i W.ι (by simp [W])
   let E := restrictEquivOfIso e
   have hfac : e.hom ≫ W.ι = i :=
-    IsOpenImmersion.isoOfRangeEq_hom_fac i W.ι (by simp [W])
+    AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac i W.ι (by simp [W])
   let htarget : E.functor.obj (F.restrict W.ι) ≅ F.restrict i :=
-    ((Scheme.Modules.restrictFunctorComp e.hom W.ι).app F).symm ≪≫
-      (Scheme.Modules.restrictFunctorCongr hfac).app F
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp e.hom W.ι).app F).symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr hfac).app F
   let G' := G.equivOfIso htarget.symm
   let G'' := generatingSections_of_equivalence E
     (fun I ↦ (restrictFunctor_free_iso e.inv I).symm) G'
-  exact generatingSections_of_equivalence (Scheme.Modules.overEquiv W)
+  exact generatingSections_of_equivalence (AlgebraicGeometry.Scheme.Modules.overEquiv W)
     (overEquiv_free_inverse_iso W)
-    (G''.equivOfIso ((Scheme.Modules.overFunctorEquiv W).app F).symm)
+    (G''.equivOfIso ((AlgebraicGeometry.Scheme.Modules.overFunctorEquiv W).app F).symm)
 
 private theorem map_top_iff_not_le_prime_of_localization
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
@@ -425,11 +427,11 @@ private theorem map_top_iff_not_le_prime_of_localization
     hdisj]
 
 private theorem fittingIdeal_stalk_eq_top_iff_not_le_on_affine
-    {X : Scheme.{u}} (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent]
+    {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent]
     (r : ℕ) (s : X) (U : X.affineOpens) (hs : s ∈ U.val)
     [Module.Finite (Γ(X, U.val)) Γ(F, U.val)] :
     IdealSheafData.stalk (fittingIdeal F (r : ℤ)) s = ⊤ ↔
-      ¬ _root_.fittingIdeal (R := Γ(X, U.val)) (M := Γ(F, U.val)) (r : ℤ) ≤
+      ¬ Stacks.fittingIdeal (R := Γ(X, U.val)) (M := Γ(F, U.val)) (r : ℤ) ≤
         (U.property.primeIdealOf ⟨s, hs⟩).asIdeal := by
   let p := (U.property.primeIdealOf ⟨s, hs⟩).asIdeal
   let : Algebra (Γ(X, U.val)) (X.presheaf.stalk s) :=
@@ -444,13 +446,13 @@ private theorem fittingIdeal_stalk_eq_top_iff_not_le_on_affine
   exact map_top_iff_not_le_prime_of_localization p _
 
 private theorem span_sections_of_generatingSections_on_spec
-    {R : CommRingCat.{u}} (F : (Spec R).Modules) [F.IsQuasicoherent]
+    {R : CommRingCat.{u}} (F : (AlgebraicGeometry.Spec R).Modules) [F.IsQuasicoherent]
     (G : F.GeneratingSections) :
     ∃ g : G.I → Γ(F, ⊤), Submodule.span (R := R) (Set.range g) = ⊤ := by
   classical
-  let Q := SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf
+  let Q := SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf
   let E := AlgebraicGeometry.tildeEquiv (R := R)
-  let free := SheafOfModules.free (R := (Spec R).ringCatSheaf) G.I
+  let free := SheafOfModules.free (R := (AlgebraicGeometry.Spec R).ringCatSheaf) G.I
   have hfree : Q free := inferInstance
   let freeQ : Q.FullSubcategory := ⟨free, hfree⟩
   let targetQ : Q.FullSubcategory := ⟨F, inferInstance⟩
@@ -475,22 +477,22 @@ private theorem span_sections_of_generatingSections_on_spec
   rwa [← Finsupp.range_linearCombination, hlin, LinearMap.range_eq_top]
 
 private theorem exists_span_sections_of_generatingSections_over_affine
-    {X : Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent]
+    {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent]
     (U : X.affineOpens) (r : ℕ) (G : (F.over U.val).GeneratingSections)
     (hI : Nonempty (G.I ≃ Fin r)) :
     ∃ g : Fin r → Γ(F, U.val),
       Submodule.span (R := Γ(X, U.val)) (Set.range g) = ⊤ := by
-  let : IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
+  let : AlgebraicGeometry.IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
   let Fspec := F.restrict U.property.fromSpec
   have : Fspec.IsQuasicoherent := inferInstance
   let E := affineOpenToSpecEquiv U
   let htarget := affineOpenToSpecEquiv_obj_over_iso F U
   let hfree : ∀ I : Type u,
-      SheafOfModules.free (R := (Spec (CommRingCat.of Γ(X, U.val))).ringCatSheaf) I ≅
+      SheafOfModules.free (R := (AlgebraicGeometry.Spec (CommRingCat.of Γ(X, U.val))).ringCatSheaf) I ≅
         E.functor.obj
           (SheafOfModules.free (R := X.ringCatSheaf.over U.val) I) := fun I =>
     ((E.counitIso.app
-      (SheafOfModules.free (R := (Spec (CommRingCat.of Γ(X, U.val))).ringCatSheaf) I)).symm ≪≫
+      (SheafOfModules.free (R := (AlgebraicGeometry.Spec (CommRingCat.of Γ(X, U.val))).ringCatSheaf) I)).symm ≪≫
       E.functor.mapIso (affineOpen_equiv_free_inverse_iso U I).symm)
   let G₁ := G.equivOfIso (E.unitIso.app (F.over U.val))
   let G₂ := generatingSections_of_equivalence E.symm hfree G₁
@@ -517,7 +519,7 @@ public noncomputable def localizedLinearEquiv
 
 /-- A sheaf of modules is generated by `r` sections near `s` if this holds on
 some open neighbourhood of `s`. -/
-public def IsGeneratedByNear {X : Scheme.{u}} (F : X.Modules) (r : ℕ) (s : X) : Prop :=
+public def IsGeneratedByNear {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (r : ℕ) (s : X) : Prop :=
   ∃ U : X.Opens, s ∈ U ∧
     ∃ g : (F.over U).GeneratingSections, Nonempty (g.I ≃ Fin r)
 
@@ -525,14 +527,14 @@ public def IsGeneratedByNear {X : Scheme.{u}} (F : X.Modules) (r : ℕ) (s : X) 
 point if and only if the stalk of its `r`th Fitting ideal is the unit ideal. -/
 @[stacks 0C3F]
 public theorem isGeneratedByNear_iff_fittingIdeal_stalk_eq_top
-    {X : Scheme.{u}} (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent]
+    {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent]
     (r : ℕ) (s : X) :
     IsGeneratedByNear F r s ↔ IdealSheafData.stalk (fittingIdeal F r) s = ⊤ := by
   constructor
   · rintro ⟨W, hsW, G, hI⟩
     obtain ⟨_, ⟨Uopen, hU, rfl⟩, hsU, hUW⟩ :=
       X.isBasis_affineOpens.exists_subset_of_mem_open hsW W.is_open'
-    let U : X.affineOpens := ⟨Uopen, by simpa [Scheme.affineOpens] using hU⟩
+    let U : X.affineOpens := ⟨Uopen, by simpa [AlgebraicGeometry.Scheme.affineOpens] using hU⟩
     obtain ⟨g, hg⟩ := exists_span_sections_of_generatingSections_over_affine F U r
       (restrictGeneratingSections F W U.val hUW G) hI
     have : Module.Finite (Γ(X, U.val)) Γ(F,
@@ -552,15 +554,15 @@ public theorem isGeneratedByNear_iff_fittingIdeal_stalk_eq_top
   · intro hstalk
     obtain ⟨_, ⟨Uopen, hU, rfl⟩, hsU, -⟩ :=
       X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ s) isOpen_univ
-    let U : X.affineOpens := ⟨Uopen, by simpa [Scheme.affineOpens] using hU⟩
+    let U : X.affineOpens := ⟨Uopen, by simpa [AlgebraicGeometry.Scheme.affineOpens] using hU⟩
     have : Module.Finite (Γ(X, U.val)) Γ(F,
         U.val) := moduleFinite_sections_on_affine F U.val U.property
     let p := (U.property.primeIdealOf ⟨s, hsU⟩).asIdeal
-    have hnot : ¬ _root_.fittingIdeal (R := Γ(X, U.val)) (M := Γ(F, U.val)) (r : ℤ) ≤ p :=
+    have hnot : ¬ Stacks.fittingIdeal (R := Γ(X, U.val)) (M := Γ(F, U.val)) (r : ℤ) ≤ p :=
       (fittingIdeal_stalk_eq_top_iff_not_le_on_affine F r s U hsU).mp hstalk
     obtain ⟨f, hfp, g, hg⟩ :=
       ((fittingIdeal_local_generation_tfae (M := Γ(F, U.val)) r p).out 1 4).mp hnot
-    have : IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
+    have : AlgebraicGeometry.IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
     let Fspec := F.restrict U.property.fromSpec
     let eSect := affineSectionsLinearEquiv F U.property
     let eLoc := localizedLinearEquiv (S := Submonoid.powers f) eSect.symm
@@ -570,15 +572,16 @@ public theorem isGeneratedByNear_iff_fittingIdeal_stalk_eq_top
     let A : CommRingCat := CommRingCat.of Γ(X, U.val)
     let φ : A ⟶ CommRingCat.of (Localization.Away f) :=
       CommRingCat.ofHom (algebraMap (Γ(X, U.val)) (Localization.Away f))
-    let ψ : Spec (CommRingCat.of (Localization.Away f)) ⟶ Spec A := Spec.map φ
+    let ψ : AlgebraicGeometry.Spec (CommRingCat.of (Localization.Away f)) ⟶ AlgebraicGeometry.Spec A := AlgebraicGeometry.Spec.map φ
     let i := ψ ≫ U.property.fromSpec
     let G' := Gspec.equivOfIso
-      ((Scheme.Modules.restrictFunctorComp ψ U.property.fromSpec).app F).symm
-    let y : Spec A := U.property.primeIdealOf ⟨s, hsU⟩
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp ψ U.property.fromSpec).app F).symm
+    let y : AlgebraicGeometry.Spec A := U.property.primeIdealOf ⟨s, hsU⟩
     have hsRange : s ∈ i.opensRange := by
-      rw [Scheme.Hom.opensRange_comp]
-      exact ⟨y, by rwa [Scheme.Hom.opensRange_localizationAway],
+      rw [AlgebraicGeometry.Scheme.Hom.opensRange_comp]
+      exact ⟨y, by rwa [AlgebraicGeometry.Scheme.Hom.opensRange_localizationAway],
         U.property.fromSpec_primeIdealOf ⟨s, hsU⟩⟩
     exact ⟨i.opensRange, hsRange, generatingSections_on_range_of_openImmersion i F G', hI⟩
 
 end AlgebraicGeometry
+end Stacks

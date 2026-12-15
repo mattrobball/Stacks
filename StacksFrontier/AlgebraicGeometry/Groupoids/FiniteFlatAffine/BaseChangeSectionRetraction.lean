@@ -62,10 +62,11 @@ section of `f₁`. That is how the datum produced at an étale stage is turned b
 groupoid scheme, base change, section, retraction, tensor product
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
+open scoped _root_.TensorProduct
 
 noncomputable section
 
@@ -527,7 +528,7 @@ theorem eq_map_of_ker_eq_span_singleton :
     (map_mapObjectsAlgHom_comp_tensorRetraction F g hg)
     (map_mapObjectsAlgHom_comp_tensorRetraction F g₂ hg₂)
     (map_comp_tensorRetraction_eq F g hg h g₂ hg₂ hcompat) hker₁
-  refine hε.eq_of_span_singleton_eq ?_ (hker₂.symm.trans hkey)
+  refine (IsIdempotentElem.eq_of_span_singleton_eq hε) ?_ (hker₂.symm.trans hkey)
   change _ * _ = _
   rw [← map_mul, he₁]
 
@@ -538,3 +539,4 @@ end AlgebraicGeometry.GroupoidScheme
 end
 
 end
+end Stacks

@@ -93,9 +93,10 @@ belongs once one is moved there.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian _root_.CategoryTheory.Pretriangulated
 open Opposite
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -106,6 +107,7 @@ universe v u u₁ u₂ v₁ v₂ w₁ w₂
 namespace CategoryTheory
 
 namespace Triangulated.TStructure
+open scoped _root_.CategoryTheory.Triangulated _root_.CategoryTheory.Triangulated.TStructure
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
@@ -116,7 +118,7 @@ object `Y` in `D^{≤b}`, composition with `T₁ ⟶ T₂` is a bijection
 `Hom(Y, T₁) ⟶ Hom(Y, T₂)`: both `Hom(Y, T₃)` and `Hom(Y, T₃⟦-1⟧)` vanish. For the truncation
 triangle of `T₂` this is the familiar `Hom(Y, τ^{≤b}T₂) = Hom(Y, T₂)`; the statement for an
 arbitrary triangle is what applies after an exact functor. -/
-public lemma bijective_comp_mor₁_of_isLE_of_isGE (t : TStructure C) (T : Triangle C)
+public lemma bijective_comp_mor₁_of_isLE_of_isGE (t : Triangulated.TStructure C) (T : Triangle C)
     (hT : T ∈ distTriang C) (b : ℤ) [t.IsGE T.obj₃ (b + 1)] (Y : C) [t.IsLE Y b] :
     Function.Bijective fun g : Y ⟶ T.obj₁ => g ≫ T.mor₁ := by
   constructor
@@ -146,7 +148,7 @@ private lemma isLE_mapDerivedCategory_obj {C₁ : Type u₁} [Category.{v₁} C�
   rw [DerivedCategory.isLE_iff]
   intro i hi
   exact (F.map_isZero (DerivedCategory.isZero_of_isLE K n i hi)).of_iso
-    ((F.mapDerivedCategoryHomologyIso i).app K)
+    (((Functor.mapDerivedCategoryHomologyIso F i)).app K)
 
 /-- An exact functor preserves the lower bound of an object of the derived category. -/
 private lemma isGE_mapDerivedCategory_obj {C₁ : Type u₁} [Category.{v₁} C₁] [Abelian C₁]
@@ -157,13 +159,14 @@ private lemma isGE_mapDerivedCategory_obj {C₁ : Type u₁} [Category.{v₁} C�
   rw [DerivedCategory.isGE_iff]
   intro i hi
   exact (F.map_isZero (DerivedCategory.isZero_of_isGE K n i hi)).of_iso
-    ((F.mapDerivedCategoryHomologyIso i).app K)
+    (((Functor.mapDerivedCategoryHomologyIso F i)).app K)
 
 end CategoryTheory
 
 namespace AlgebraicGeometry.DeligneSystem
+open scoped _root_.AlgebraicGeometry
 
-variable {U X : Scheme.{u}} {j : U ⟶ X} [IsOpenImmersion j] [IsNoetherian X]
+variable {U X : AlgebraicGeometry.Scheme.{u}} {j : U ⟶ X} [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian X]
   (D : DeligneSystem j)
 
 /-- **[Stacks, Tag 0G2H] in its elementwise form.** Restriction to `U` identifies
@@ -175,21 +178,21 @@ This is the two dévissages `CategoryTheory.restrictionLifting_of_core` applied 
 `AlgebraicGeometry.DeligneSystem.restrictionLifting_truncGELE`, over the degree range of
 `AlgebraicGeometry.DeligneSystem.exists_isGE_isLE_system`. -/
 public lemma restrictionLifting (L : BoundedCoherentDerived X) :
-    RestrictionLifting D.system (restrictBoundedCoherent j) L := by
+    CategoryTheory.RestrictionLifting D.system (restrictBoundedCoherent j) L := by
   obtain ⟨a, b, hab, hGE, hLE⟩ := D.exists_isGE_isLE_system
   exact CategoryTheory.restrictionLifting_of_core (restrictBoundedCoherent j)
     (boundedCoherentTStructure X) hab D.system hGE hLE
     exists_isGE_isLE_boundedCoherentTStructure
     (fun p q _ _ L hq hq' => D.restrictionLifting_truncGELE p q L hq hq') L
 
-omit [IsNoetherian X] in
+omit [AlgebraicGeometry.IsNoetherian X] in
 /-- **The truncation `τ^{≤b}L` of an object `L` of `D^+_{Coh}(𝒪_X)` lies in `D^b_{Coh}(𝒪_X)`.**
 It is bounded above by `b`; below `b + 1` its cohomology sheaves are those of `L`, so it inherits
 the lower bound of `L`; and each of its cohomology sheaves is either one of `L` or zero, hence
 coherent. -/
-public lemma _root_.AlgebraicGeometry.boundedCoherentDerived_truncLE_obj (b : ℤ)
+public lemma _root_.Stacks.AlgebraicGeometry.boundedCoherentDerived_truncLE_obj (b : ℤ)
     (L : DerivedCategory X.Modules)
-    (hL : DerivedCategoryB.derivedCategoryBPlus (fun M : X.Modules => M.IsCoherent) L) :
+    (hL : DerivedCategoryB.derivedCategoryBPlus (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M)) L) :
     boundedCoherentDerived X ((DerivedCategory.TStructure.t.truncLE b).obj L) := by
   obtain ⟨⟨n₀, hn₀⟩, hcoh⟩ := hL
   refine ⟨⟨⟨n₀, fun i hi => ?_⟩, ⟨b, fun i hi => ?_⟩⟩, ?_⟩
@@ -200,7 +203,7 @@ public lemma _root_.AlgebraicGeometry.boundedCoherentDerived_truncLE_obj (b : �
         (by omega)
   · exact DerivedCategory.isZero_of_isLE ((DerivedCategory.TStructure.t.truncLE b).obj L) b i hi
   · exact DerivedCategoryB.derivedCategoryB_truncLT_obj _
-      (WeakSerre.isWeakSerre_of_isWeakSerreClass (fun M : X.Modules => M.IsCoherent)) (b + 1) L
+      (WeakSerre.isWeakSerre_of_isWeakSerreClass (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M))) (b + 1) L
       hcoh
 
 /-- **[Stacks, Tag 0G4K] in its elementwise form.** For `L` in `D^+_{Coh}(𝒪_X)` — an object of
@@ -215,16 +218,16 @@ morphisms out of `K_n|_U`. Since `τ^{≤b}L` lies in `D^b_{Coh}(𝒪_X)`
 [Stacks, Tag 0G2H], `AlgebraicGeometry.DeligneSystem.restrictionLifting`, and
 `CategoryTheory.RestrictionLifting.of_comp` carries it to `L`. -/
 public lemma restrictionLifting_of_derivedCategoryBPlus (L : DerivedCategory X.Modules)
-    (hL : DerivedCategoryB.derivedCategoryBPlus (fun M : X.Modules => M.IsCoherent) L) :
-    RestrictionLifting (D.system ⋙ (boundedCoherentDerived X).ι)
-      (Scheme.Modules.restrictFunctor j).mapDerivedCategory L := by
+    (hL : DerivedCategoryB.derivedCategoryBPlus (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M)) L) :
+    CategoryTheory.RestrictionLifting (D.system ⋙ (boundedCoherentDerived X).ι)
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory L := by
   obtain ⟨a, b, -, -, hLE⟩ := D.exists_isGE_isLE_system
   let t := DerivedCategory.TStructure.t (C := X.Modules)
   let tU := DerivedCategory.TStructure.t (C := U.Modules)
-  let R := (Scheme.Modules.restrictFunctor j).mapDerivedCategory
+  let R := (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory
   let L' : BoundedCoherentDerived X :=
     ⟨(t.truncLE b).obj L, boundedCoherentDerived_truncLE_obj b L hL⟩
-  have h₀ : RestrictionLifting (D.system ⋙ (boundedCoherentDerived X).ι) R
+  have h₀ : CategoryTheory.RestrictionLifting (D.system ⋙ (boundedCoherentDerived X).ι) R
       ((t.truncLE b).obj L) :=
     (D.restrictionLifting L').map_source (boundedCoherentDerived X).ι (𝟭 _) R
       (Functor.rightUnitor _).symm (Iso.refl _)
@@ -235,11 +238,11 @@ public lemma restrictionLifting_of_derivedCategoryBPlus (L : DerivedCategory X.M
   refine h₀.of_comp ((t.truncLEι b).app L) (fun n f => ?_) (fun n => ?_)
   · exact ⟨t.liftTruncLE f b, (t.liftTruncLE_ι f b).symm⟩
   · have : tU.IsLE (R.obj ((D.system ⋙ (boundedCoherentDerived X).ι).obj (op n))) b :=
-      isLE_mapDerivedCategory_obj _ _ b
+      CategoryTheory.isLE_mapDerivedCategory_obj _ _ b
     have : tU.IsGE (R.mapTriangle.obj T).obj₃ (b + 1) :=
-      isGE_mapDerivedCategory_obj (Scheme.Modules.restrictFunctor j) ((t.truncGT b).obj L) (b + 1)
-    exact tU.bijective_comp_mor₁_of_isLE_of_isGE (R.mapTriangle.obj T)
-      (R.map_distinguished T (t.triangleLEGT_distinguished b L)) b _
+      CategoryTheory.isGE_mapDerivedCategory_obj (AlgebraicGeometry.Scheme.Modules.restrictFunctor j) ((t.truncGT b).obj L) (b + 1)
+    exact (CategoryTheory.Triangulated.TStructure.bijective_comp_mor₁_of_isLE_of_isGE tU (R.mapTriangle.obj T)
+      (R.map_distinguished T (t.triangleLEGT_distinguished b L)) b _)
 
 /-- **Stacks Project, Tag 0G4K.** The result of [Stacks, Tag 0G2H] holds even for `L` in
 `D^+_{Coh}(𝒪_X)`. Let `j : U ⟶ X` be an open immersion of Noetherian schemes, let `(K_n)` be a
@@ -258,9 +261,9 @@ public theorem nonempty_isColimit_restrictionHomCocone (K : BoundedCoherentDeriv
     (e : D.system ⋙ restrictBoundedCoherent j ≅
       (Functor.const ℕᵒᵖ).obj ((boundedCoherentDerived U).ι.obj K))
     (L : DerivedCategory X.Modules)
-    (hL : DerivedCategoryB.derivedCategoryBPlus (fun M : X.Modules => M.IsCoherent) L) :
-    Nonempty (IsColimit (restrictionHomCocone (D.system ⋙ (boundedCoherentDerived X).ι)
-      (Scheme.Modules.restrictFunctor j).mapDerivedCategory L
+    (hL : DerivedCategoryB.derivedCategoryBPlus (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M)) L) :
+    Nonempty (IsColimit (CategoryTheory.restrictionHomCocone (D.system ⋙ (boundedCoherentDerived X).ι)
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory L
       ((boundedCoherentDerived U).ι.obj K) e)) :=
   ⟨(D.restrictionLifting_of_derivedCategoryBPlus L hL).isColimitRestrictionHomCocone _ e⟩
 
@@ -280,8 +283,9 @@ public lemma exists_comp_restrict_eq (K : BoundedCoherentDerived U)
   obtain ⟨x, hx⟩ := ((isIso_iff_bijective ((D.restrictionNatTrans K e).app L)).1
     inferInstance).2 φ
   obtain ⟨i, g, rfl⟩ := FunctorToTypes.jointly_surjective' _ L x
-  exact ⟨Pro.liftedIndexDown i, g, (D.restrictionNatTrans_app_ι K e i L g).symm.trans hx⟩
+  exact ⟨CategoryTheory.Pro.liftedIndexDown i, g, (D.restrictionNatTrans_app_ι K e i L g).symm.trans hx⟩
 
 end AlgebraicGeometry.DeligneSystem
 
 end
+end Stacks

@@ -136,9 +136,9 @@ public instance isDomain_away [IsDomain R] (i : Fin (n + 1)) :
 of a polynomial ring over `R`. -/
 @[ega "II 3.1.13" "special case"]
 public instance isReduced_proj [IsDomain R] :
-    IsReduced (AlgebraicGeometry.Proj (polyGrading R n)) := by
+    AlgebraicGeometry.IsReduced (AlgebraicGeometry.Proj (polyGrading R n)) := by
   have h : ∀ i : Fin (n + 1),
-      IsReduced ((affineChartCover R n).openCover.X i) := fun i => by
+      AlgebraicGeometry.IsReduced ((affineChartCover R n).openCover.X i) := fun i => by
     rw [affineChartCover_openCover_X]
     infer_instance
   exact @AlgebraicGeometry.IsReduced.of_openCover _ (affineChartCover R n).openCover h
@@ -214,7 +214,7 @@ public instance irreducibleSpace_proj [IsDomain R] :
 
 /-- **`Proj R[T₀, …, Tₙ]` is integral when `R` is a domain.** -/
 public instance isIntegral_proj [IsDomain R] :
-    IsIntegral (AlgebraicGeometry.Proj (polyGrading R n)) :=
+    AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Proj (polyGrading R n)) :=
   (AlgebraicGeometry.isIntegral_iff_irreducibleSpace_and_isReduced _).2
     ⟨inferInstance, inferInstance⟩
 

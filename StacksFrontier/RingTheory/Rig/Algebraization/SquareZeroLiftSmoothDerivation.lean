@@ -30,6 +30,7 @@ presented module (`Module.FinitePresentation.isLocalizedModule_map`,
 * `Rig.SquareZeroLift.bijective_compAlgebraMap_of_isLocalization`
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig.SquareZeroLift
@@ -193,3 +194,4 @@ end Restrict
 end Rig.SquareZeroLift
 
 end
+end Stacks

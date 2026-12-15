@@ -44,19 +44,21 @@ subspace corresponds to the closure of the image of its generic point, and the d
 * [Stacks Project, Tag 0EP1](https://stacks.math.columbia.edu/tag/0EP1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Topology
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 section ResidueDegree
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The canonical field-valued point of a represented presheaf at a point of the representing
 scheme presents it by a monomorphism: the canonical morphism from the spectrum of the residue
@@ -115,7 +117,7 @@ end ResidueDegree
 
 section ClosureImage
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The generic point of an integral closed subspace of `h_U`, read in `U`, is the point of `U`
 below its ambient generic point. -/
@@ -165,8 +167,8 @@ theorem cycleGroupEquivScheme_properCyclePushforward
     {U V : BigFppfOver D.site D.base D.base_mem}
     {sX : yoneda.obj U ⟶ D.space} (hX : D.IsGood sX) {sY : yoneda.obj V ⟶ D.space}
     (hY : D.IsGood sY) {C : Stacks.Chow.ChowSituation.{u}}
-    {s₀ : (BigFppfOver.toScheme D.site D.base D.base_mem).obj U ⟶ C.S} [LocallyOfFiniteType s₀]
-    {t₀ : (BigFppfOver.toScheme D.site D.base D.base_mem).obj V ⟶ C.S} [LocallyOfFiniteType t₀]
+    {s₀ : (BigFppfOver.toScheme D.site D.base D.base_mem).obj U ⟶ C.S} [AlgebraicGeometry.LocallyOfFiniteType s₀]
+    {t₀ : (BigFppfOver.toScheme D.site D.base D.base_mem).obj V ⟶ C.S} [AlgebraicGeometry.LocallyOfFiniteType t₀]
     (hδX : IsDeltaCompatible D U sX C s₀) (hδY : IsDeltaCompatible D V sY C t₀)
     (σ : U ⟶ V)
     [_root_.AlgebraicGeometry.IsProper ((BigFppfOver.toScheme D.site D.base D.base_mem).map σ)]
@@ -217,3 +219,4 @@ end Pushforward
 end AlgebraicGeometry.Space
 
 end
+end Stacks

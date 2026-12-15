@@ -32,6 +32,7 @@ member of the family.
 * [Stacks Project, Tag 02W3](https://stacks.math.columbia.edu/tag/02W3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -39,24 +40,25 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace MorphismOfSchemeFamilies
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace MorphismOfSchemeFamilies
 
 /-- The open cover of a scheme over `S` by the preimages of the affine opens of `S`. -/
-def Scheme.affinePreimageCover {S T : Scheme.{u}} (g : T ⟶ S) : T.OpenCover where
+def Scheme.affinePreimageCover {S T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) : T.OpenCover where
   I₀ := S.affineOpens
   X U := (g ⁻¹ᵁ U.val).toScheme
   f U := (g ⁻¹ᵁ U.val).ι
   mem₀ := by
-    rw [Scheme.presieve₀_mem_precoverage_iff]
+    rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
     refine ⟨fun x ↦ ?_, inferInstance⟩
     obtain ⟨V, hV, hxV, -⟩ :=
-      Opens.isBasis_iff_nbhd.mp (Scheme.isBasis_affineOpens S) (U := ⊤) (Opens.mem_top (g x))
+      Opens.isBasis_iff_nbhd.mp (AlgebraicGeometry.Scheme.isBasis_affineOpens S) (U := ⊤) (Opens.mem_top (g x))
     exact ⟨⟨V, hV⟩, ⟨⟨x, hxV⟩, rfl⟩⟩
 
 namespace DescentData
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 section Step7
 
@@ -64,10 +66,10 @@ attribute [local implicit_reducible] MorphismOfSchemeFamilies.ofRestrictBase
   MorphismOfSchemeFamilies.pulledBackDatum
 
 variable {𝒰 : PreZeroHypercover.{u} S}
-  (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ Scheme.fpqcPrecoverage S) (D : DescentData 𝒰.f)
+  (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) (D : DescentData 𝒰.f)
   (hD : ∀ U : S.affineOpens, ((MorphismOfSchemeFamilies.pullbackFunctor
     (MorphismOfSchemeFamilies.ofRestrictBase 𝒰 U.val)).functor.obj D).IsFamilyEffective)
-  {X : Scheme.{u}} (p : X ⟶ S)
+  {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S)
   (c : ∀ U : S.affineOpens, (affineChart D hD U).base.left ⟶ X)
   (hcres : ∀ {V U : S.affineOpens} (h : V.val ≤ U.val), res h𝒰 D hD h ≫ c U = c V)
 
@@ -88,12 +90,12 @@ lemma isPullback_globalProj
     (hc : ∀ U : S.affineOpens, IsPullback (affineChart D hD U).base.hom (c U) U.val.ι p)
     (i : 𝒰.I₀) :
     IsPullback (globalProj h𝒰 D hD c hcres i) (D.obj i).hom p (𝒰.f i) := by
-  refine (Scheme.isPullback_of_openCover (D.obj i).hom (globalProj h𝒰 D hD c hcres i)
+  refine (AlgebraicGeometry.Scheme.isPullback_of_openCover (D.obj i).hom (globalProj h𝒰 D hD c hcres i)
     (𝒰.f i) p (Scheme.affinePreimageCover (𝒰.f i)) fun U ↦ ?_).flip
   have h1 : IsPullback (pullback.snd (D.obj i).hom (((𝒰.f i) ⁻¹ᵁ U.val).ι))
       (pullback.fst (D.obj i).hom (((𝒰.f i) ⁻¹ᵁ U.val).ι) ≫ globalProj h𝒰 D hD c hcres i)
       ((((𝒰.f i) ⁻¹ᵁ U.val).ι) ≫ 𝒰.f i) p := by
-    rw [fst_comp_globalProj h𝒰 D hD c hcres U i, ← morphismRestrict_ι (𝒰.f i) U.val]
+    rw [fst_comp_globalProj h𝒰 D hD c hcres U i, ← AlgebraicGeometry.morphismRestrict_ι (𝒰.f i) U.val]
     exact (((affineChart D hD U).isPullback i).flip).paste_vert (hc U)
   exact h1
 
@@ -106,3 +108,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

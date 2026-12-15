@@ -55,16 +55,18 @@ single hypothesis serves both.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0DJ8, granted the per-chart criterion.** If, on every Cartesian affine-open chart,
 invertibility of the chart comparison map is equivalent to invertibility of the pointwise maps of
@@ -74,20 +76,20 @@ equivalent.
 The step (2) ⟹ (3) is `AlgebraicGeometry.exists_coveringFamily_isIso_comparison` and uses no
 criterion; (1) ⟹ (2) applies the criterion at an arbitrary chart, and (3) ⟹ (1) applies it at a
 chart of the covering family containing the given point. -/
-public theorem baseChange_tfae_of_chartCriterion {X X' S S' : Scheme.{u}}
+public theorem baseChange_tfae_of_chartCriterion {X X' S S' : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X) (sq : IsPullback g' f' f g)
     (K : DerivedCategory X.Modules) (K' : DerivedCategory X'.Modules)
     (φ : (Stacks.Duality.derivedPullback g').obj K ⟶ K')
     (hchart : ∀ ch : BaseChangeChart f g f' g',
       IsIso (ch.comparison K K' φ) ↔
-        ∀ (y : Spec ch.A') (n : ℤ),
+        ∀ (y : AlgebraicGeometry.Spec ch.A') (n : ℤ),
           IsIso (baseChangeCohomologyMap f g f' g' sq.w K K' φ (ch.incU' y) n)) :
     List.TFAE
       [∀ (x' : X') (i : ℤ), IsIso (baseChangeCohomologyMap f g f' g' sq.w K K' φ x' i),
        ∀ ch : BaseChangeChart f g f' g', IsIso (ch.comparison K K' φ),
        ∃ 𝒞 : Set (BaseChangeChart f g f' g'),
          (∀ ch ∈ 𝒞, IsIso (ch.comparison K K' φ)) ∧
-           ∀ x' : X', ∃ ch ∈ 𝒞, ∃ y : Spec ch.A', ch.incU' y = x'] := by
+           ∀ x' : X', ∃ ch ∈ 𝒞, ∃ y : AlgebraicGeometry.Spec ch.A', ch.incU' y = x'] := by
   tfae_have 1 → 2 := fun h ch => (hchart ch).mpr fun y n => h (ch.incU' y) n
   tfae_have 2 → 3 := fun h => exists_coveringFamily_isIso_comparison sq K K' φ h
   tfae_have 3 → 1 := by
@@ -99,3 +101,4 @@ public theorem baseChange_tfae_of_chartCriterion {X X' S S' : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

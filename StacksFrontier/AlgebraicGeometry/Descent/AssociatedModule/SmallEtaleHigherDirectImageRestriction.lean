@@ -64,7 +64,7 @@ public def rightDerivedIsoOfNatIsoOfAdditive {F G : A ⥤ E} (hF : F.Additive) (
     F.rightDerived n ≅ G.rightDerived n :=
   letI := hF
   letI := hG
-  Functor.rightDerivedIsoOfNatIso e n
+  CategoryTheory.Functor.rightDerivedIsoOfNatIso e n
 
 end Stacks.RightDerivedSpelling
 
@@ -72,83 +72,83 @@ namespace AlgebraicGeometry.SmallEtale
 
 section Injectives
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The associated-module functor `ε^*` is additive. -/
-public instance additive_associatedModule : (associatedModule B S hS).Additive :=
-  (associatedModuleAdjunction B S hS).left_adjoint_additive
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.additive_associatedModule : (Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).Additive :=
+  (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B S hS).left_adjoint_additive
 
 /-- `ε_*` is left exact. -/
-public instance preservesFiniteLimits_restrictModule :
-    PreservesFiniteLimits (restrictModule B S hS) :=
-  have := (associatedModuleAdjunction B S hS).rightAdjoint_preservesLimits
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.preservesFiniteLimits_restrictModule :
+    PreservesFiniteLimits (Stacks.AlgebraicGeometry.SmallEtale.restrictModule B S hS) :=
+  have := (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B S hS).rightAdjoint_preservesLimits
   inferInstance
 
 /-- `ε_*` preserves injective objects. -/
-public instance preservesInjectiveObjects_restrictModule :
-    (restrictModule B S hS).PreservesInjectiveObjects :=
-  preservesInjectiveObjects_of_isExact _ (associatedModule B S hS)
-    (associatedModuleAdjunction B S hS)
-    ⟨preservesFiniteLimits_associatedModule B S hS, inferInstance⟩
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.preservesInjectiveObjects_restrictModule :
+    (Stacks.AlgebraicGeometry.SmallEtale.restrictModule B S hS).PreservesInjectiveObjects :=
+  Stacks.preservesInjectiveObjects_of_isExact _ (Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS)
+    (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B S hS)
+    ⟨Stacks.AlgebraicGeometry.SmallEtale.preservesFiniteLimits_associatedModule B S hS, inferInstance⟩
 
 end Injectives
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
 
 /-- The direct image along `ε_a` is additive. -/
-public instance additive_pushforward_smallEtaleStructureMapRing :
-    (SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).Additive :=
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.additive_pushforward_smallEtaleStructureMapRing :
+    (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a)).Additive :=
   Stacks.SheafOfModules.pushforward_additive _
 
 /-- The direct image along `r` is additive. -/
-public instance additive_pushforward_toRingCatSheafHom :
-    (SheafOfModules.pushforward.{u} (schemeHom B a).toRingCatSheafHom).Additive :=
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.additive_pushforward_toRingCatSheafHom :
+    (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a).toRingCatSheafHom).Additive :=
   Stacks.SheafOfModules.pushforward_additive _
 
 /-- The right-hand composite of the degree-zero square is additive. -/
-public instance additive_restrictModule_comp_pushforward :
-    (restrictModule B X.obj X.property ⋙
-      SheafOfModules.pushforward.{u} (schemeHom B a).toRingCatSheafHom).Additive where
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.additive_restrictModule_comp_pushforward :
+    (Stacks.AlgebraicGeometry.SmallEtale.restrictModule B X.obj X.property ⋙
+      SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a).toRingCatSheafHom).Additive where
   map_add := by intros; rfl
 
 /-- The left-hand composite of the degree-zero square is additive. -/
-public instance additive_pushforward_comp_restrictModule :
-    (SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a) ⋙
-      restrictModule B Y.obj Y.property).Additive where
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.additive_pushforward_comp_restrictModule :
+    (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a) ⋙
+      Stacks.AlgebraicGeometry.SmallEtale.restrictModule B Y.obj Y.property).Additive where
   map_add := by intros; rfl
 
 /-- The derived functor of `ε_{X*}` followed by `r_*` at an associated module: for `𝓕` a
 quasi-coherent `𝒪_X`-module,
 
 `R ⁿ (ε_{X*} ⋙ r_*)(𝓕ᵃ) ≅ R ⁿ r_* 𝓕`. -/
-public def rightDerivedCompRestrictModuleIso (n : ℕ) (𝓕 : (X.obj).Modules)
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.rightDerivedCompRestrictModuleIso (n : ℕ) (𝓕 : (X.obj).Modules)
     (h𝓕 : SheafOfModules.IsQuasicoherent (R := (X.obj).ringCatSheaf) 𝓕) :
-    (((restrictModule B X.obj X.property ⋙
-        Scheme.Modules.pushforward (schemeHom B a)).rightDerived n).obj
-          ((associatedModule B X.obj X.property).obj 𝓕)) ≅
-      ((Scheme.Modules.pushforward (schemeHom B a)).rightDerived n).obj 𝓕 :=
-  Stacks.RightDerivedComp.objIso (restrictModule B X.obj X.property)
-      (injectiveResolution ((associatedModule B X.obj X.property).obj 𝓕))
-      (acyclic_restrictModule B X.obj X.property _
-        (isQuasicoherentOnSite_associatedModule_of_isQuasicoherent B X.obj X.property 𝓕 h𝓕))
-      (Scheme.Modules.pushforward (schemeHom B a)) n ≪≫
-    ((Scheme.Modules.pushforward (schemeHom B a)).rightDerived n).mapIso
-      (@asIso _ _ _ _ _ (unitIsoOnQuasicoherent B X.obj X.property ⟨𝓕, h𝓕⟩)).symm
+    (((Stacks.AlgebraicGeometry.SmallEtale.restrictModule B X.obj X.property ⋙
+        Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)).rightDerived n).obj
+          ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B X.obj X.property).obj 𝓕)) ≅
+      ((Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)).rightDerived n).obj 𝓕 :=
+  Stacks.RightDerivedComp.objIso (Stacks.AlgebraicGeometry.SmallEtale.restrictModule B X.obj X.property)
+      (injectiveResolution ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B X.obj X.property).obj 𝓕))
+      (Stacks.AlgebraicGeometry.SmallEtale.acyclic_restrictModule B X.obj X.property _
+        (Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_associatedModule_of_isQuasicoherent B X.obj X.property 𝓕 h𝓕))
+      (Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)) n ≪≫
+    ((Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)).rightDerived n).mapIso
+      (@asIso _ _ _ _ _ (Stacks.AlgebraicGeometry.SmallEtale.unitIsoOnQuasicoherent B X.obj X.property ⟨𝓕, h𝓕⟩)).symm
 
 /-- The same identification read on the other composite of the degree-zero square, with the
 restriction to the small Zariski site inside the derived functor:
 
 `R ⁿ (ε_{Y*} ∘ (ε_a)_*)(𝓕ᵃ) ≅ R ⁿ r_* 𝓕`. -/
-public def rightDerivedPushforwardRestrictModuleIso (n : ℕ) (𝓕 : (X.obj).Modules)
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.rightDerivedPushforwardRestrictModuleIso (n : ℕ) (𝓕 : (X.obj).Modules)
     (h𝓕 : SheafOfModules.IsQuasicoherent (R := (X.obj).ringCatSheaf) 𝓕) :
-    (((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a) ⋙
-        restrictModule B Y.obj Y.property).rightDerived n).obj
-          ((associatedModule B X.obj X.property).obj 𝓕)) ≅
-      ((Scheme.Modules.pushforward (schemeHom B a)).rightDerived n).obj 𝓕 :=
+    (((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a) ⋙
+        Stacks.AlgebraicGeometry.SmallEtale.restrictModule B Y.obj Y.property).rightDerived n).obj
+          ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B X.obj X.property).obj 𝓕)) ≅
+      ((Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)).rightDerived n).obj 𝓕 :=
   ((Stacks.RightDerivedSpelling.rightDerivedIsoOfNatIsoOfAdditive ⟨by intros; rfl⟩
-      ⟨by intros; rfl⟩ (restrictModulePushforwardIso B a) n).app
-      ((associatedModule B X.obj X.property).obj 𝓕)) ≪≫
-    rightDerivedCompRestrictModuleIso B a n 𝓕 h𝓕
+      ⟨by intros; rfl⟩ (Stacks.AlgebraicGeometry.SmallEtale.restrictModulePushforwardIso B a) n).app
+      ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B X.obj X.property).obj 𝓕)) ≪≫
+    Stacks.AlgebraicGeometry.SmallEtale.rightDerivedCompRestrictModuleIso B a n 𝓕 h𝓕
 
 end AlgebraicGeometry.SmallEtale
 

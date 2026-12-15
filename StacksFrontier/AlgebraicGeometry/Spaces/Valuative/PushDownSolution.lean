@@ -61,10 +61,11 @@ an algebraic space; the rest of the argument needs only its uniqueness half, whi
 * [Stacks Project, Tag 0APL](https://stacks.math.columbia.edu/tag/0APL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -215,7 +216,7 @@ private theorem tensor_spec_mem (B : AlgebraicGeometry.BigFppfSite.{u}) {R A : T
     lt_of_le_of_lt (le_max_right _ _) (by simpa [Scheme.size_Spec] using hA)
   have hbound : max Cardinal.aleph0 (max (Cardinal.mk A) (Cardinal.mk A)) < B.cutoff :=
     max_lt B.aleph0_lt_cutoff (max_lt hAcard hAcard)
-  change (Spec (.of (A ⊗[R] A))).size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (Spec (.of (A ⊗[R] A)))) < B.cutoff
   rw [Scheme.size_Spec]
   exact max_lt B.aleph0_lt_cutoff (Cardinal.mk_tensorProduct_le.trans_lt hbound)
 
@@ -457,7 +458,7 @@ public theorem exists_lift_of_dominatingExtension
   have hWinj : Function.Injective (algebraMap T W) :=
     IsLocalization.injective (R := T) (M := M) (S := W) hM
   have hWmem : B.Contains (Spec (.of W)) := by
-    change (Spec (.of W)).size < B.cutoff
+    change (AlgebraicGeometry.Scheme.size (Spec (.of W))) < B.cutoff
     exact Scheme.size_Spec_lt_of_isLocalization B.aleph0_lt_cutoff
       B.cutoff_isStrongPrelimit M W hTmem
   let jScheme : Spec (.of W) ⟶ Spec (.of T) := Spec.map (CommRingCat.ofHom (algebraMap T W))
@@ -771,3 +772,4 @@ public theorem valuativeCriterion_existence_iff_lift_of_isSeparated
 end AlgebraicGeometry.Space
 
 end
+end Stacks

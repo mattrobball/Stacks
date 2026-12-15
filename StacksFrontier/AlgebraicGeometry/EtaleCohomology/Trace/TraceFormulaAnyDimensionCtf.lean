@@ -49,14 +49,14 @@ ring is in `Type` (see the module docstring). -/
 @[stacks 03UI "(1): the trace formula in any dimension: Tag 03UG for `X` separated of finite type
 over `k` with no bound on its dimension, through every compactification. `Λ : Type` (universe 0),
 see the module docstring."]
-theorem canonicalTraceFormula_of_isCtf (B : BigEtaleSite.{u}) (Λ : Type) [Ring Λ] [Finite Λ]
+theorem canonicalTraceFormula_of_isCtf (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type) [Ring Λ] [Finite Λ]
     {k : Type u} [Field k] [Fintype k] (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
     [Algebra k kbar] [Algebra.IsAlgebraic k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
     [CharP kbar p] (hcard : Fintype.card k = p ^ q)
     (hcop : Nat.Coprime (Nat.card Λ) (Fintype.card k))
     (X : B.Scheme) (f : X.obj ⟶ Spec (.of k)) [IsSeparated f] [LocallyOfFiniteType f]
     [QuasiCompact f] (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X.obj))
-    (hK : IsCtf B X Λ (DerivedCategory.Q.obj K.obj)) (j : CompactificationOf (Over.mk f)) :
+    (hK : IsCtf B X Λ (DerivedCategory.Q.obj K.obj)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     CanonicalTraceFormula Λ kbar p q hcard f j K :=
   canonicalTraceFormula_of_directImagePreservesCtf B Λ kbar p q hcard hcop
     (directImagePreservesCtf B Λ k hcop) X f K hK j

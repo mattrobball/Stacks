@@ -57,6 +57,7 @@ conservative families of points by germs separating sections, is
 -/
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite Limits
 
 
@@ -276,3 +277,4 @@ lemma codiagonal_stalkSet_isIso {C : Type u} [SmallCategory C]
 
 end
 
+end Stacks

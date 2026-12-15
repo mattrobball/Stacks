@@ -113,7 +113,7 @@ theorem properPushforward_integralComponentAt_of_isClosedImmersion (C : ChowSitu
 every closed point `x` of `X`, there are zero cycles `Z` and `Z'` on `X`, supported on closed
 points with separable residue field over `k`, with `[x] + [Z] = [Z']` in `A_0(X)`. -/
 def IntegralComplementaryCycles (k : Type u) [Field k] : Prop :=
-  ∀ {X : Scheme.{u}} (p : X ⟶ (fieldChowSituation k).S) [Smooth p] [IsProper p] [IsIntegral X]
+  ∀ {X : Scheme.{u}} (p : X ⟶ (fieldChowSituation k).S) [Smooth p] [IsProper p] [AlgebraicGeometry.IsIntegral X]
     (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L], Stacks.Ample.IsAmple X L →
     ∀ x : X, IsClosed ({x} : Set X) →
       ∃ Z Z' : CycleGroup (fieldChowSituation k) p 0,
@@ -152,7 +152,7 @@ theorem separablePointComplementaryCycles_of_integralComplementaryCycles (k : Ty
   intro X p _ _ hproj x hx
   have hopen : IsOpen (connectedComponent x) := isOpen_connectedComponent_of_smooth p x
   let U : X.Opens := ⟨connectedComponent x, hopen⟩
-  have : IsIntegral U.toScheme := isIntegral_connectedComponent_of_smooth p x hopen
+  have : AlgebraicGeometry.IsIntegral U.toScheme := isIntegral_connectedComponent_of_smooth p x hopen
   have : IsClosedImmersion U.ι := IsClosedImmersion.of_isPreimmersion _ (by
     rw [Scheme.Opens.range_ι]; exact isClosed_connectedComponent)
   obtain ⟨n, i, hi, -⟩ := hproj

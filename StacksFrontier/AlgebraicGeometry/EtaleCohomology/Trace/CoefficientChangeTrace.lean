@@ -44,7 +44,7 @@ the extension by zero of the direct image `f_* A` of a Galois cover.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.FilteredDerived
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.CategoryTheory.FilteredDerived
 open AlgebraicGeometry AlgebraicGeometry.Scheme
 open Stacks.Frobenius
 
@@ -223,7 +223,7 @@ theorem perfectDerivedTrace_derivedTwistEndo_coefficient
     (hΦ : PreservesFiniteProjective.{0, u + 1} (Gf))
     (L : CochainComplex.Plus (EtaleModules.{u, 0} R Y.left))
     (hL : ∀ (x : fieldBaseChange Y kbar) (n : ℤ), Module.Injective R
-      (((residueEtalePoint.{u, 0} (fieldBaseChange Y kbar) x).sheafFiber
+      (((AlgebraicGeometry.Scheme.residueEtalePoint.{u, 0} (fieldBaseChange Y kbar) x).sheafFiber
         (A := ModuleCat.{u + 1} R)).obj
           (((etaleModuleInverseImage.{u, 0} R
             (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj L).obj.X n)))
@@ -237,7 +237,7 @@ theorem perfectDerivedTrace_derivedTwistEndo_coefficient
           (fieldBaseChangeRestriction.{u, 0} S Y kbar
             ((etaleModuleCoefficient (Gf)
               Y.left).mapCochainComplexPlus.obj L))))),
-      perfectDerivedTrace S ⟨_, hperf'⟩ (DerivedCategory.Plus.ι.map (Functor.derivedTwistEndo
+      perfectDerivedTrace S ⟨_, hperf'⟩ (DerivedCategory.Plus.ι.map (CategoryTheory.Functor.derivedTwistEndo
         (etaleModuleDirectImage.{u, 0} S (geometricFrobeniusBaseChange Y kbar p q hcard))
         (etaleModuleDirectImage.{u, 0} S (pullback.snd Y.hom (specAlgebraMap k kbar)))
         (etaleModuleGlobalSections.{u, 0} S (Spec (.of kbar)))
@@ -287,15 +287,15 @@ theorem perfectDerivedTrace_derivedTwistEndo_coefficient
     ObjectProperty.homMk ((NatTrans.mapHomologicalComplex
       (frobeniusBaseChangeTwist.{u, 0} R Y kbar p q hcard) (ComplexShape.up ℤ)).app L.obj)
   obtain ⟨T, ψ, hq, hinj, g, hg⟩ :=
-    Functor.exists_twist_lift_of_injectiveResolution (etaleModuleDirectImage.{u, 0} R πb) K τ
+    CategoryTheory.Functor.exists_twist_lift_of_injectiveResolution (etaleModuleDirectImage.{u, 0} R πb) K τ
   let F₁R := etaleModuleDirectImage.{u, 0} R fk
   let F₂R := etaleModuleGlobalSections.{u, 0} R (Spec (.of kbar))
   let θR := etaleModuleDirectImageComp.{u, 0} R πb fk fk hw
   have hT' : StacksDraft.Perfect.IsPerfect
       (DerivedCategory.Q.obj
         (F₂R.mapCochainComplexPlus.obj (F₁R.mapCochainComplexPlus.obj T)).obj) :=
-    StacksDraft.Perfect.isPerfect_of_iso (Functor.twistResolutionIso F₁R F₂R ψ hinj).symm hperf
-  have hRtr := Functor.perfectDerivedTrace_derivedTwistEndo_eq
+    StacksDraft.Perfect.isPerfect_of_iso (CategoryTheory.Functor.twistResolutionIso F₁R F₂R ψ hinj).symm hperf
+  have hRtr := CategoryTheory.Functor.perfectDerivedTrace_derivedTwistEndo_eq
     (etaleModuleDirectImage.{u, 0} R πb) F₁R F₂R θR ψ hinj τ g hg hperf hT'
   rw [← frobeniusRestrictionCohomologyEndo_eq_derivedTwistEndo] at hRtr
   let X := (F₂R.mapCochainComplexPlus.obj (F₁R.mapCochainComplexPlus.obj T)).obj
@@ -303,7 +303,7 @@ theorem perfectDerivedTrace_derivedTwistEndo_coefficient
     have := hinj n; injective_etaleModuleGlobalSections R (F₁R.obj (T.obj.X n))
   obtain ⟨d, hd⟩ := (F₂R.mapCochainComplexPlus.obj (F₁R.mapCochainComplexPlus.obj T)).property
   have : X.IsStrictlyGE d := hd
-  let gX := (Functor.twistChainEndo (etaleModuleDirectImage.{u, 0} R πb) F₁R F₂R θR T g).hom
+  let gX := (CategoryTheory.Functor.twistChainEndo (etaleModuleDirectImage.{u, 0} R πb) F₁R F₂R θR T g).hom
   have hGX := isPerfect_map_of_injective_of_baer Gf hΦ hR X d hT'
   have hHtr := perfectDerivedTrace_map_of_injective_of_baer Gf hΦ θ hR X d hT' gX
   let LS := (etaleModuleCoefficient Gf Y.left).mapCochainComplexPlus.obj L
@@ -325,7 +325,7 @@ theorem perfectDerivedTrace_derivedTwistEndo_coefficient
   have : QuasiIso ψ.hom := hq
   have hψG : QuasiIso (G.mapCochainComplexPlus.map ψ).hom :=
     AlgebraicGeometry.Scheme.quasiIso_sheafCompose_map_of_injective_stalks Gf ψ.hom (min a b) hL
-      (fun x n => have := hinj n; moduleInjective_residueEtalePoint_sheafFiber _ x)
+      (fun x n => have := hinj n; AlgebraicGeometry.Scheme.moduleInjective_residueEtalePoint_sheafFiber _ x)
   have : QuasiIso ψS.hom := by
     change QuasiIso (c.hom.hom ≫ (G.mapCochainComplexPlus.map ψ).hom)
     have : IsIso c.hom.hom := inferInstanceAs (IsIso ((ObjectProperty.ι _).map c.hom))
@@ -396,17 +396,17 @@ theorem perfectDerivedTrace_derivedTwistEndo_coefficient
   let F₁S := etaleModuleDirectImage.{u, 0} S fk
   let F₂S := etaleModuleGlobalSections.{u, 0} S (Spec (.of kbar))
   let θS := etaleModuleDirectImageComp.{u, 0} S πb fk fk hw
-  have : IsIso (Functor.twistComparison F₁S F₂S TS) :=
-    Functor.isIso_twistComparison_of_rightAcyclic F₁S F₂S TS
+  have : IsIso (CategoryTheory.Functor.twistComparison F₁S F₂S TS) :=
+    CategoryTheory.Functor.isIso_twistComparison_of_rightAcyclic F₁S F₂S TS
       (fun n => rightAcyclic_directImage_of_isAcyclicEverywhere fk _ (hacyc _ _ (hinj n)))
-      (fun n => Functor.rightAcyclic_of_exact F₂S _)
+      (fun n => CategoryTheory.Functor.rightAcyclic_of_exact F₂S _)
   let γ := etaleModuleGlobalSectionsCoefficientIso Gf (Spec (.of kbar))
   let e : (F₂S.mapCochainComplexPlus.obj (F₁S.mapCochainComplexPlus.obj TS)).obj ≅
       (Gf.mapHomologicalComplex (ComplexShape.up ℤ)).obj X :=
     HomologicalComplex.Hom.isoOfComponents (fun n => γ.app (F₁R.obj (T.obj.X n)))
       (fun i j _ => (γ.hom.naturality (F₁R.map (T.obj.d i j))).symm)
   have hechain :
-      (Functor.twistChainEndo (etaleModuleDirectImage.{u, 0} S πb) F₁S F₂S θS TS g'S).hom ≫
+      (CategoryTheory.Functor.twistChainEndo (etaleModuleDirectImage.{u, 0} S πb) F₁S F₂S θS TS g'S).hom ≫
         e.hom = e.hom ≫ ((NatTrans.mapHomologicalComplex θ (ComplexShape.up ℤ)).app X ≫
         (Gf.mapHomologicalComplex (ComplexShape.up ℤ)).map gX) := by
     ext n : 1
@@ -417,9 +417,9 @@ theorem perfectDerivedTrace_derivedTwistEndo_coefficient
         (F₂S.mapCochainComplexPlus.obj (F₁S.mapCochainComplexPlus.obj TS)).obj) :=
     StacksDraft.Perfect.isPerfect_of_iso (DerivedCategory.Q.mapIso e) hGX
   have hperf' := StacksDraft.Perfect.isPerfect_of_iso
-    (Functor.twistResolutionIsoOfIsIso F₁S F₂S ψS) hTS
+    (CategoryTheory.Functor.twistResolutionIsoOfIsIso F₁S F₂S ψS) hTS
   refine ⟨hperf', ?_⟩
-  have hStr := Functor.perfectDerivedTrace_derivedTwistEndo_eq_of_isIso
+  have hStr := CategoryTheory.Functor.perfectDerivedTrace_derivedTwistEndo_eq_of_isIso
     (etaleModuleDirectImage.{u, 0} S πb) F₁S F₂S θS ψS τ'S g'S hS' hperf' hTS
   refine hStr.trans ?_
   rw [hRtr, ← hHtr]
@@ -470,7 +470,7 @@ theorem perfectDerivedTrace_derivedTwistEndo_bimoduleHom
     (hΦ : PreservesFiniteProjective.{0, u + 1} (ModuleCat.BimoduleHom.functor R S N))
     (L : CochainComplex.Plus (EtaleModules.{u, 0} R Y.left))
     (hL : ∀ (x : fieldBaseChange Y kbar) (n : ℤ), Module.Injective R
-      (((residueEtalePoint.{u, 0} (fieldBaseChange Y kbar) x).sheafFiber
+      (((AlgebraicGeometry.Scheme.residueEtalePoint.{u, 0} (fieldBaseChange Y kbar) x).sheafFiber
         (A := ModuleCat.{u + 1} R)).obj
           (((etaleModuleInverseImage.{u, 0} R
             (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj L).obj.X n)))
@@ -484,7 +484,7 @@ theorem perfectDerivedTrace_derivedTwistEndo_bimoduleHom
           (fieldBaseChangeRestriction.{u, 0} S Y kbar
             ((etaleModuleCoefficient (ModuleCat.BimoduleHom.functor R S N)
               Y.left).mapCochainComplexPlus.obj L))))),
-      perfectDerivedTrace S ⟨_, hperf'⟩ (DerivedCategory.Plus.ι.map (Functor.derivedTwistEndo
+      perfectDerivedTrace S ⟨_, hperf'⟩ (DerivedCategory.Plus.ι.map (CategoryTheory.Functor.derivedTwistEndo
         (etaleModuleDirectImage.{u, 0} S (geometricFrobeniusBaseChange Y kbar p q hcard))
         (etaleModuleDirectImage.{u, 0} S (pullback.snd Y.hom (specAlgebraMap k kbar)))
         (etaleModuleGlobalSections.{u, 0} S (Spec (.of kbar)))
@@ -537,7 +537,7 @@ theorem perfectDerivedTrace_frobeniusRestrictionCohomologyEndo_bimoduleHom
     (hΦ : PreservesFiniteProjective.{0, u + 1} (ModuleCat.BimoduleHom.functor R S N))
     (L : CochainComplex.Plus (EtaleModules.{u, 0} R Y.left))
     (hL : ∀ (x : fieldBaseChange Y kbar) (n : ℤ), Module.Injective R
-      (((residueEtalePoint.{u, 0} (fieldBaseChange Y kbar) x).sheafFiber
+      (((AlgebraicGeometry.Scheme.residueEtalePoint.{u, 0} (fieldBaseChange Y kbar) x).sheafFiber
         (A := ModuleCat.{u + 1} R)).obj
           (((etaleModuleInverseImage.{u, 0} R
             (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.obj L).obj.X n)))

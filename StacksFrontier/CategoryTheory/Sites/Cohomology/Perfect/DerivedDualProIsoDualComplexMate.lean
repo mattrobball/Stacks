@@ -49,15 +49,17 @@ degreewise mate.
 * [Stacks Project, Tag 0FNK](https://stacks.math.columbia.edu/tag/0FNK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits MonoidalCategory GradedObject
+open _root_.CategoryTheory Limits MonoidalCategory GradedObject
 
 noncomputable section
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C]
   [MonoidalPreadditive C] [HasZeroObject C]
@@ -92,10 +94,10 @@ complexes.** The mate of `φ : K ⟶ K'` for the two pairings of
 component is the mate of `φ^{-j}` for the degreewise pairings. -/
 theorem mate_exactPairingDualComplex (s : Finset ℤ) (hK : ∀ m, m ∉ s → IsZero (K.X m))
     (s' : Finset ℤ) (hK' : ∀ m, m ∉ s' → IsZero (K'.X m)) :
-    ExactPairing.mate (exactPairingDualComplex K D q s hK)
+    CategoryTheory.ExactPairing.mate (exactPairingDualComplex K D q s hK)
         (exactPairingDualComplex K' D' q' s' hK') φ =
       dualComplexMap K D q K' D' q' φ := by
-  refine (ExactPairing.eq_mate _ _ φ _ (HomologicalComplex.hom_ext _ _ fun j => ?_)).symm
+  refine (CategoryTheory.ExactPairing.eq_mate _ _ φ _ (HomologicalComplex.hom_ext _ _ fun j => ?_)).symm
   by_cases hj : j = 0
   · subst hj
     refine HomologicalComplex.mapBifunctor.hom_ext fun a b hab => ?_
@@ -106,7 +108,7 @@ theorem mate_exactPairingDualComplex (s : Finset ℤ) (hK : ∀ m, m ∉ s → I
         (dualComplex K' D' q').X (-b) ◁ φ.f b ≫ (dualPairing K' D' q' b).evaluation' := by
       rw [dualComplexMap_f, dualComplexMapX_eq K D q K' D' q' φ b (-b) (by omega),
         dualMate_eq_mate_dualPairing]
-      exact ExactPairing.mate_comp_evaluation (dualPairing K D q b) (dualPairing K' D' q' b)
+      exact CategoryTheory.ExactPairing.mate_comp_evaluation (dualPairing K D q b) (dualPairing K' D' q' b)
         (φ.f b)
     rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f,
       HomologicalComplex.Monoidal.ι_whiskerRight_assoc,
@@ -120,3 +122,4 @@ end CochainComplex
 end
 
 end
+end Stacks

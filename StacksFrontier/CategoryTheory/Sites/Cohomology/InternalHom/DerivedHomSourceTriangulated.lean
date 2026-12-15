@@ -205,7 +205,7 @@ end Stacks.CategoryTheory.OppositeShift
 
 namespace Stacks.Homology.DegreewiseSplitTriangle
 
-open DerivedCategory CochainComplex
+open _root_.DerivedCategory _root_.CochainComplex
 
 variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
 
@@ -249,7 +249,7 @@ namespace AlgebraicGeometry.RingedSite
 open Stacks.Cohomology.InternalHom
 
 
-variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J AddCommGrpCat.{u}]
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) [HasWeakSheafify X.J AddCommGrpCat.{u}]
 
 section Split
 
@@ -258,50 +258,50 @@ variable {A B M :
 
 /-- Precomposition with a degreewise family of morphisms acts on the sections of the internal
 Hom complex by precomposition on cochains. -/
-lemma sectionsEquiv_precompDegreeMap (f : ∀ p, A.X p ⟶ B.X p) (n : ℤ) (U : X.C)
-    (s : ((sheafHomComplex X B M).obj.X n).val.obj (op U)) (p q : ℤ) (hpq : p + n = q) :
-    (((sheafHomComplex X A M).sectionsEquiv U n
-        ((precompDegreeMap (sheafHomComplex X B M) (sheafHomComplex X A M) f n).val.app
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.sectionsEquiv_precompDegreeMap (f : ∀ p, A.X p ⟶ B.X p) (n : ℤ) (U : X.C)
+    (s : ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X B M).obj.X n).val.obj (op U)) (p q : ℤ) (hpq : p + n = q) :
+    (((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X A M).sectionsEquiv U n
+        ((precompDegreeMap (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X B M) (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X A M) f n).val.app
           (op U) s)).v p q hpq) =
-      (f p).over U ≫ ((sheafHomComplex X B M).sectionsEquiv U n s).v p q hpq := by
-  rw [SheafHomComplex.sectionsEquiv_apply, SheafHomComplex.sectionsEquiv_apply]
+      (f p).over U ≫ ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X B M).sectionsEquiv U n s).v p q hpq := by
+  rw [Stacks.AlgebraicGeometry.RingedSite.SheafHomComplex.sectionsEquiv_apply, Stacks.AlgebraicGeometry.RingedSite.SheafHomComplex.sectionsEquiv_apply]
   exact Cochain.congr_v
-    (Stacks.Homology.componentIso_inv_hom_apply ((sheafHomComplex X A M).sectionsIso U) n _)
+    (Stacks.Homology.componentIso_inv_hom_apply ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X A M).sectionsIso U) n _)
     p q hpq
 
 /-- The projection description of `Stacks.Cohomology.InternalHom.precompDegreeMap`: its
 composite with a projection of the product description of the term is precomposition in that
 factor. -/
-lemma homDegreeProjection_precompDegreeMap (f : ∀ p, A.X p ⟶ B.X p) (n q : ℤ) :
-    precompDegreeMap (sheafHomComplex X B M) (sheafHomComplex X A M) f n ≫
-        homDegreeProjection X A M n q =
-      homDegreeProjection X B M n q ≫ internalHomPre X (f (-q)) := by
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.homDegreeProjection_precompDegreeMap (f : ∀ p, A.X p ⟶ B.X p) (n q : ℤ) :
+    precompDegreeMap (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X B M) (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X A M) f n ≫
+        Stacks.AlgebraicGeometry.RingedSite.homDegreeProjection X A M n q =
+      Stacks.AlgebraicGeometry.RingedSite.homDegreeProjection X B M n q ≫ Stacks.AlgebraicGeometry.RingedSite.internalHomPre X (f (-q)) := by
   ext U s
-  rw [comp_val_app_apply, comp_val_app_apply, homDegreeProjection_val_app_apply,
-    homDegreeProjection_val_app_apply]
+  rw [Stacks.AlgebraicGeometry.RingedSite.comp_val_app_apply, Stacks.AlgebraicGeometry.RingedSite.comp_val_app_apply, Stacks.AlgebraicGeometry.RingedSite.homDegreeProjection_val_app_apply,
+    Stacks.AlgebraicGeometry.RingedSite.homDegreeProjection_val_app_apply]
   refine Eq.trans (congrArg SheafOfModules.Hom.val
-    (sectionsEquiv_precompDegreeMap X f n U.unop s (-q) (n - q) (by omega))) ?_
+    (Stacks.AlgebraicGeometry.RingedSite.sectionsEquiv_precompDegreeMap X f n U.unop s (-q) (n - q) (by omega))) ?_
   rfl
 
 /-- **`AlgebraicGeometry.RingedSite.homDegreeFamilyMap` is precomposition on sections.**  The
 two constructions of the morphism of degree-`n` terms induced by a degreewise family — one from
 the product description of the term, one from the description of the sections as cochains of the
 restrictions — agree, both being characterised by their composites with the projections. -/
-lemma homDegreeFamilyMap_eq_precompDegreeMap (f : ∀ p, A.X p ⟶ B.X p) (n : ℤ) :
-    homDegreeFamilyMap X f M n =
-      precompDegreeMap (sheafHomComplex X B M) (sheafHomComplex X A M) f n :=
-  homDegree_hom_ext X n _ _ fun q => by
-    rw [homDegreeFamilyMap_homDegreeProjection, homDegreeProjection_precompDegreeMap]
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.homDegreeFamilyMap_eq_precompDegreeMap (f : ∀ p, A.X p ⟶ B.X p) (n : ℤ) :
+    Stacks.AlgebraicGeometry.RingedSite.homDegreeFamilyMap X f M n =
+      precompDegreeMap (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X B M) (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X A M) f n :=
+  Stacks.AlgebraicGeometry.RingedSite.homDegree_hom_ext X n _ _ fun q => by
+    rw [Stacks.AlgebraicGeometry.RingedSite.homDegreeFamilyMap_homDegreeProjection, Stacks.AlgebraicGeometry.RingedSite.homDegreeProjection_precompDegreeMap]
 
 /-- `homDegreeFamilyMap` acts on the sections of the internal Hom complex by precomposition on
 cochains. -/
-lemma sectionsEquiv_homDegreeFamilyMap (f : ∀ p, A.X p ⟶ B.X p) (n : ℤ) (U : X.C)
-    (s : ((sheafHomComplex X B M).obj.X n).val.obj (op U)) (p q : ℤ) (hpq : p + n = q) :
-    (((sheafHomComplex X A M).sectionsEquiv U n
-        ((homDegreeFamilyMap X f M n).val.app (op U) s)).v p q hpq) =
-      (f p).over U ≫ ((sheafHomComplex X B M).sectionsEquiv U n s).v p q hpq := by
-  rw [homDegreeFamilyMap_eq_precompDegreeMap]
-  exact sectionsEquiv_precompDegreeMap X f n U s p q hpq
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.sectionsEquiv_homDegreeFamilyMap (f : ∀ p, A.X p ⟶ B.X p) (n : ℤ) (U : X.C)
+    (s : ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X B M).obj.X n).val.obj (op U)) (p q : ℤ) (hpq : p + n = q) :
+    (((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X A M).sectionsEquiv U n
+        ((Stacks.AlgebraicGeometry.RingedSite.homDegreeFamilyMap X f M n).val.app (op U) s)).v p q hpq) =
+      (f p).over U ≫ ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X B M).sectionsEquiv U n s).v p q hpq := by
+  rw [Stacks.AlgebraicGeometry.RingedSite.homDegreeFamilyMap_eq_precompDegreeMap]
+  exact Stacks.AlgebraicGeometry.RingedSite.sectionsEquiv_precompDegreeMap X f n U s p q hpq
 
 variable (S : ShortComplex
     (CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ))
@@ -313,7 +313,7 @@ section OpTriangle
 
 open Pretriangulated.Opposite CochainComplex
 
-attribute [local implicit_reducible] sheafHomComplexBifunctor
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.RingedSite.sheafHomComplexBifunctor
 
 variable (S : ShortComplex
     (CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ))
@@ -321,7 +321,7 @@ variable (S : ShortComplex
 
 /-- The triangle of a degreewise split short complex of complexes of `O`-modules, read in the
 opposite category.  Its third vertex is the first term of the short complex. -/
-abbrev opTriangleOfDegreewiseSplit :
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.opTriangleOfDegreewiseSplit :
     Triangle
       (CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)ᵒᵖ :=
   (triangleOpEquivalence (CochainComplex
@@ -333,8 +333,8 @@ omit [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 it is the cocycle of the splittings, with no sign and no shift left over: the sign carried by
 the shift of the opposite category cancels against the one carried by `Cochain.rightShift` in
 `CochainComplex.homOfDegreewiseSplit`. -/
-lemma opTriangleOfDegreewiseSplit_mor₃_unop :
-    (opTriangleOfDegreewiseSplit X S σ).mor₃.unop =
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.opTriangleOfDegreewiseSplit_mor₃_unop :
+    (Stacks.AlgebraicGeometry.RingedSite.opTriangleOfDegreewiseSplit X S σ).mor₃.unop =
       (homOfDegreewiseSplit S σ)⟦(-1 : ℤ)⟧' ≫
         (shiftFunctorCompIsoId (CochainComplex
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) 1 (-1)
@@ -345,7 +345,7 @@ omit [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 /-- **The connecting morphism of the opposite triangle, in each degree.**  Read through `unop`
 it is the cocycle of the splittings, with no sign and no shift left over: the identification of
 the double shift of the opposite category is the identity in each degree. -/
-lemma homOfDegreewiseSplit_shift_f (p : ℤ) :
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.homOfDegreewiseSplit_shift_f (p : ℤ) :
     ((homOfDegreewiseSplit S σ)⟦(-1 : ℤ)⟧' ≫
         (shiftFunctorCompIsoId (CochainComplex
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) 1 (-1)
@@ -367,7 +367,7 @@ lemma homOfDegreewiseSplit_shift_f (p : ℤ) :
 
 omit [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 /-- The cocycle of a degreewise split short complex, in each degree. -/
-lemma cocycleOfDegreewiseSplit_v (p q : ℤ) (hpq : p + 1 = q) :
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.cocycleOfDegreewiseSplit_v (p q : ℤ) (hpq : p + 1 = q) :
     (cocycleOfDegreewiseSplit S σ).val.v p q hpq =
       ((σ p).s : S.X₃.X p ⟶ S.X₂.X p) ≫ S.X₂.d p q ≫ ((σ q).r : S.X₂.X q ⟶ S.X₁.X q) :=
   rfl
@@ -376,14 +376,14 @@ omit [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 /-- The cocycle of the internal Hom complexes of a degreewise split short complex, in each
 degree: it is the differential of the middle internal Hom complex conjugated by the
 precompositions. -/
-lemma cocycle_internalHomShortComplex_v
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.cocycle_internalHomShortComplex_v
     (N : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     (a b : ℤ) (hab : a + 1 = b) :
-    (cocycleOfDegreewiseSplit (internalHomShortComplex X S N)
-        (internalHomTermwiseSplitting X S N σ)).val.v a b hab =
-      homDegreeFamilyMap X (fun p => (σ p).r) N a ≫
-        (sheafHomComplex X S.X₂ N).obj.d a b ≫
-        homDegreeFamilyMap X (fun p => (σ p).s) N b :=
+    (cocycleOfDegreewiseSplit (Stacks.AlgebraicGeometry.RingedSite.internalHomShortComplex X S N)
+        (Stacks.AlgebraicGeometry.RingedSite.internalHomTermwiseSplitting X S N σ)).val.v a b hab =
+      Stacks.AlgebraicGeometry.RingedSite.homDegreeFamilyMap X (fun p => (σ p).r) N a ≫
+        (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X S.X₂ N).obj.d a b ≫
+        Stacks.AlgebraicGeometry.RingedSite.homDegreeFamilyMap X (fun p => (σ p).s) N b :=
   rfl
 
 /-- **The connecting morphism of the image triangle is the one of the image splittings.**  This
@@ -392,21 +392,21 @@ contravariant variable: the sign `(-1)^(1-n)` carried by the source shift of a d
 cochain and the sign `(-1)^(n+1)` carried by the Hom-complex differential cancel, so that the
 morphism `SheafHom(S₁, M) ⟶ SheafHom(S₃, M)⟦1⟧` which the chosen commutation datum produces
 from the connecting morphism of `S` is exactly the one produced by the induced splittings. -/
-lemma homMap_homOfDegreewiseSplit_shift
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.homMap_homOfDegreewiseSplit_shift
     (N : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
-    homMap X ((homOfDegreewiseSplit S σ)⟦(-1 : ℤ)⟧' ≫
+    Stacks.AlgebraicGeometry.RingedSite.homMap X ((homOfDegreewiseSplit S σ)⟦(-1 : ℤ)⟧' ≫
         (shiftFunctorCompIsoId (CochainComplex
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) 1 (-1)
           (by omega)).hom.app S.X₁) (𝟙 N) =
-      homOfDegreewiseSplit (internalHomShortComplex X S N) (internalHomTermwiseSplitting X S N σ) ≫
-        (sheafHomSourceShiftIso' X (K := S.X₃) (M := N) (-1) 1 (by omega)).hom := by
+      homOfDegreewiseSplit (Stacks.AlgebraicGeometry.RingedSite.internalHomShortComplex X S N) (Stacks.AlgebraicGeometry.RingedSite.internalHomTermwiseSplitting X S N σ) ≫
+        (Stacks.AlgebraicGeometry.RingedSite.sheafHomSourceShiftIso' X (K := S.X₃) (M := N) (-1) 1 (by omega)).hom := by
   refine HomologicalComplex.hom_ext _ _ fun n => ?_
-  rw [HomologicalComplex.comp_f, homMap_f, homOfDegreewiseSplit_f,
-    sheafHomSourceShiftIso'_hom_f, cocycle_internalHomShortComplex_v X S σ N n (n + 1) rfl]
-  refine sheafHom_ext X fun U s => ?_
-  apply ((sheafHomComplex X (S.X₃⟦(-1 : ℤ)⟧) N).sectionsEquiv U n).injective
-  rw [comp_val_app_apply, comp_val_app_apply, comp_val_app_apply,
-    sectionsEquiv_sourceShiftHom, sectionsEquiv_homMapHom]
+  rw [HomologicalComplex.comp_f, Stacks.AlgebraicGeometry.RingedSite.homMap_f, homOfDegreewiseSplit_f,
+    Stacks.AlgebraicGeometry.RingedSite.sheafHomSourceShiftIso'_hom_f, Stacks.AlgebraicGeometry.RingedSite.cocycle_internalHomShortComplex_v X S σ N n (n + 1) rfl]
+  refine Stacks.AlgebraicGeometry.RingedSite.sheafHom_ext X fun U s => ?_
+  apply ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X (S.X₃⟦(-1 : ℤ)⟧) N).sectionsEquiv U n).injective
+  rw [Stacks.AlgebraicGeometry.RingedSite.comp_val_app_apply, Stacks.AlgebraicGeometry.RingedSite.comp_val_app_apply, Stacks.AlgebraicGeometry.RingedSite.comp_val_app_apply,
+    Stacks.AlgebraicGeometry.RingedSite.sectionsEquiv_sourceShiftHom, Stacks.AlgebraicGeometry.RingedSite.sectionsEquiv_homMapHom]
   refine Cochain.ext _ _ fun p q hpq => ?_
   have over_comp {A B C : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
       (f : A ⟶ B) (g : B ⟶ C) : (f ≫ g).over U = f.over U ≫ g.over U := by
@@ -416,7 +416,7 @@ lemma homMap_homOfDegreewiseSplit_shift
       (0 : A ⟶ B).over U = 0 := by
     ext V x
     rfl
-  have hoid : SheafOfModules.Hom.over (𝟙 (N.X q)) U = 𝟙 ((restrictComplex X N U).X q) := by
+  have hoid : SheafOfModules.Hom.over (𝟙 (N.X q)) U = 𝟙 ((Stacks.AlgebraicGeometry.RingedSite.restrictComplex X N U).X q) := by
     ext V x
     rfl
   have hsr : SheafOfModules.Hom.over
@@ -426,75 +426,75 @@ lemma homMap_homOfDegreewiseSplit_shift
     rw [← over_comp, show ((σ (p + (-1))).s : S.X₃.X (p + (-1)) ⟶ S.X₂.X (p + (-1))) ≫
       ((σ (p + (-1))).r : S.X₂.X (p + (-1)) ⟶ S.X₁.X (p + (-1))) = 0 from (σ (p + (-1))).s_r,
       over_zero]
-  rw [cochainConj_v, HomologicalComplex.id_f, hoid, Category.comp_id, cochainSourceShift_v,
-    sectionsEquiv_homDegreeFamilyMap, SheafHomComplex.sectionsEquiv_d,
+  rw [Stacks.AlgebraicGeometry.RingedSite.cochainConj_v, HomologicalComplex.id_f, hoid, Category.comp_id, Stacks.AlgebraicGeometry.RingedSite.cochainSourceShift_v,
+    Stacks.AlgebraicGeometry.RingedSite.sectionsEquiv_homDegreeFamilyMap, Stacks.AlgebraicGeometry.RingedSite.SheafHomComplex.sectionsEquiv_d,
     δ_v n (n + 1) rfl _ (p + (-1)) q (by omega) (q - 1) p rfl (by omega),
-    Preadditive.comp_add, sectionsEquiv_homDegreeFamilyMap, sectionsEquiv_homDegreeFamilyMap]
+    Preadditive.comp_add, Stacks.AlgebraicGeometry.RingedSite.sectionsEquiv_homDegreeFamilyMap, Stacks.AlgebraicGeometry.RingedSite.sectionsEquiv_homDegreeFamilyMap]
   simp only [Category.assoc]
   rw [reassoc_of% hsr, Limits.zero_comp, zero_add, Linear.comp_units_smul, smul_smul,
     ← Int.negOnePow_add, show -1 * n + -1 * (-1 - 1) / 2 + (n + 1) = 2 by omega,
-    Int.negOnePow_even 2 even_two, one_smul, homOfDegreewiseSplit_shift_f,
-    cocycleOfDegreewiseSplit_v, over_comp, over_comp,
-    show (restrictComplex X S.X₂ U).d (p + (-1)) p =
+    Int.negOnePow_even 2 even_two, one_smul, Stacks.AlgebraicGeometry.RingedSite.homOfDegreewiseSplit_shift_f,
+    Stacks.AlgebraicGeometry.RingedSite.cocycleOfDegreewiseSplit_v, over_comp, over_comp,
+    show (Stacks.AlgebraicGeometry.RingedSite.restrictComplex X S.X₂ U).d (p + (-1)) p =
       SheafOfModules.Hom.over (S.X₂.d (p + (-1)) p) U from rfl]
   simp only [Category.assoc]
   rfl
 
 /-- **The connecting morphism of the image of the opposite triangle.**  Combining
 `AlgebraicGeometry.RingedSite.opTriangleOfDegreewiseSplit_mor₃_unop` with the sign identity. -/
-lemma homMap_opTriangleOfDegreewiseSplit_mor₃
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.homMap_opTriangleOfDegreewiseSplit_mor₃
     (N : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
-    homMap X ((opTriangleOfDegreewiseSplit X S σ).mor₃.unop) (𝟙 N) =
-      homOfDegreewiseSplit (internalHomShortComplex X S N) (internalHomTermwiseSplitting X S N σ) ≫
-        (sheafHomSourceShiftIso' X (K := S.X₃) (M := N) (-1) 1 (by omega)).hom :=
-  (congrArg (fun k => homMap X k (𝟙 N))
-    (opTriangleOfDegreewiseSplit_mor₃_unop X S σ)).trans
-    (homMap_homOfDegreewiseSplit_shift X S σ N)
+    Stacks.AlgebraicGeometry.RingedSite.homMap X ((Stacks.AlgebraicGeometry.RingedSite.opTriangleOfDegreewiseSplit X S σ).mor₃.unop) (𝟙 N) =
+      homOfDegreewiseSplit (Stacks.AlgebraicGeometry.RingedSite.internalHomShortComplex X S N) (Stacks.AlgebraicGeometry.RingedSite.internalHomTermwiseSplitting X S N σ) ≫
+        (Stacks.AlgebraicGeometry.RingedSite.sheafHomSourceShiftIso' X (K := S.X₃) (M := N) (-1) 1 (by omega)).hom :=
+  (congrArg (fun k => Stacks.AlgebraicGeometry.RingedSite.homMap X k (𝟙 N))
+    (Stacks.AlgebraicGeometry.RingedSite.opTriangleOfDegreewiseSplit_mor₃_unop X S σ)).trans
+    (Stacks.AlgebraicGeometry.RingedSite.homMap_homOfDegreewiseSplit_shift X S σ N)
 
 /-- The connecting morphism of the image under `SheafHom(-, M)` of the opposite triangle of a
 degreewise split short complex, in the form the third square of a triangle isomorphism asks
 for. -/
-lemma flip_map_opTriangle_mor₃_comp_commShiftIso
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.flip_map_opTriangle_mor₃_comp_commShiftIso
     (N : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
-    ((sheafHomComplexBifunctor X).flip.obj N).map
-          (opTriangleOfDegreewiseSplit X S σ).mor₃ ≫
-        (((sheafHomComplexBifunctor X).flip.obj N).commShiftIso (1 : ℤ)).hom.app (op S.X₃) =
-      homOfDegreewiseSplit (internalHomShortComplex X S N)
-          (internalHomTermwiseSplitting X S N σ) := by
-  have he : (((sheafHomComplexBifunctor X).flip.obj N).commShiftIso (1 : ℤ)).inv.app
+    ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplexBifunctor X).flip.obj N).map
+          (Stacks.AlgebraicGeometry.RingedSite.opTriangleOfDegreewiseSplit X S σ).mor₃ ≫
+        (((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplexBifunctor X).flip.obj N).commShiftIso (1 : ℤ)).hom.app (op S.X₃) =
+      homOfDegreewiseSplit (Stacks.AlgebraicGeometry.RingedSite.internalHomShortComplex X S N)
+          (Stacks.AlgebraicGeometry.RingedSite.internalHomTermwiseSplitting X S N σ) := by
+  have he : (((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplexBifunctor X).flip.obj N).commShiftIso (1 : ℤ)).inv.app
         (op S.X₃) =
-      (sheafHomSourceShiftIso' X (K := S.X₃) (M := N) (-1) 1 (by omega)).hom :=
-    sheafHomOpCommShiftIso_inv_app X N 1 (op S.X₃)
-  have key : ((sheafHomComplexBifunctor X).flip.obj N).map
-        (opTriangleOfDegreewiseSplit X S σ).mor₃ =
-      homOfDegreewiseSplit (internalHomShortComplex X S N) (internalHomTermwiseSplitting X S N σ) ≫
-        (((sheafHomComplexBifunctor X).flip.obj N).commShiftIso (1 : ℤ)).inv.app
+      (Stacks.AlgebraicGeometry.RingedSite.sheafHomSourceShiftIso' X (K := S.X₃) (M := N) (-1) 1 (by omega)).hom :=
+    Stacks.AlgebraicGeometry.RingedSite.sheafHomOpCommShiftIso_inv_app X N 1 (op S.X₃)
+  have key : ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplexBifunctor X).flip.obj N).map
+        (Stacks.AlgebraicGeometry.RingedSite.opTriangleOfDegreewiseSplit X S σ).mor₃ =
+      homOfDegreewiseSplit (Stacks.AlgebraicGeometry.RingedSite.internalHomShortComplex X S N) (Stacks.AlgebraicGeometry.RingedSite.internalHomTermwiseSplitting X S N σ) ≫
+        (((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplexBifunctor X).flip.obj N).commShiftIso (1 : ℤ)).inv.app
           (op S.X₃) := by
     rw [he]
-    exact homMap_opTriangleOfDegreewiseSplit_mor₃ X S σ N
+    exact Stacks.AlgebraicGeometry.RingedSite.homMap_opTriangleOfDegreewiseSplit_mor₃ X S σ N
   refine Eq.trans (congrArg (fun k => k ≫
-    (((sheafHomComplexBifunctor X).flip.obj N).commShiftIso (1 : ℤ)).hom.app (op S.X₃)) key) ?_
+    (((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplexBifunctor X).flip.obj N).commShiftIso (1 : ℤ)).hom.app (op S.X₃)) key) ?_
   refine Eq.trans (Category.assoc _ _ _) (Eq.trans (congrArg (fun k =>
-      homOfDegreewiseSplit (internalHomShortComplex X S N)
-        (internalHomTermwiseSplitting X S N σ) ≫ k)
-    (Iso.inv_hom_id_app (((sheafHomComplexBifunctor X).flip.obj N).commShiftIso (1 : ℤ))
+      homOfDegreewiseSplit (Stacks.AlgebraicGeometry.RingedSite.internalHomShortComplex X S N)
+        (Stacks.AlgebraicGeometry.RingedSite.internalHomTermwiseSplitting X S N σ) ≫ k)
+    (Iso.inv_hom_id_app (((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplexBifunctor X).flip.obj N).commShiftIso (1 : ℤ))
       (op S.X₃))) (Category.comp_id _))
 
 /-- **The internal Hom complex carries the opposite triangle of a degreewise split short
 complex to the triangle of the induced splittings.**  The three vertices and the first two
 morphisms agree on the nose; the third is the sign identity
 `AlgebraicGeometry.RingedSite.homMap_homOfDegreewiseSplit_shift`. -/
-noncomputable def mapTriangleOpTriangleOfDegreewiseSplitIso
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.mapTriangleOpTriangleOfDegreewiseSplitIso
     (N : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
-    ((sheafHomComplexBifunctor X).flip.obj N).mapTriangle.obj
-        (opTriangleOfDegreewiseSplit X S σ) ≅
-      triangleOfDegreewiseSplit (internalHomShortComplex X S N)
-        (internalHomTermwiseSplitting X S N σ) :=
+    ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplexBifunctor X).flip.obj N).mapTriangle.obj
+        (Stacks.AlgebraicGeometry.RingedSite.opTriangleOfDegreewiseSplit X S σ) ≅
+      triangleOfDegreewiseSplit (Stacks.AlgebraicGeometry.RingedSite.internalHomShortComplex X S N)
+        (Stacks.AlgebraicGeometry.RingedSite.internalHomTermwiseSplitting X S N σ) :=
   Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _) (Iso.refl _)
     ((Category.comp_id _).trans (Category.id_comp _).symm)
     ((Category.comp_id _).trans (Category.id_comp _).symm) (by
     simp only [Iso.refl_hom]
-    exact flip_map_opTriangle_mor₃_comp_commShiftIso X S σ N)
+    exact Stacks.AlgebraicGeometry.RingedSite.flip_map_opTriangle_mor₃_comp_commShiftIso X S σ N)
 
 end OpTriangle
 
@@ -503,8 +503,8 @@ section Derived
 open Pretriangulated Pretriangulated.Opposite CochainComplex
 open Stacks.Homology.DegreewiseSplitTriangle
 
-attribute [local instance] HasDerivedCategory.standard derivedSheafHomFlipLifting
-  derivedSheafHomModelFlipCommShift
+attribute [local instance] HasDerivedCategory.standard Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomFlipLifting
+  Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomModelFlipCommShift
 
 /-- **The derived internal Hom into the class of a complex is a triangulated functor of its
 dualized variable.**
@@ -514,37 +514,37 @@ distinguished triangle of `D(O)` is the image of the triangle of a degreewise sp
 complex of complexes; so the claim is carried by the chain-level identification
 `AlgebraicGeometry.RingedSite.mapTriangleOpTriangleOfDegreewiseSplitIso` along the localization
 of the dualized variable. -/
-theorem isTriangulated_derivedSheafHomFlip_of_Q
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isTriangulated_derivedSheafHomFlip_of_Q
     (N : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
-    letI := derivedSheafHomFlipCommShiftOfQ X N
-    ((derivedSheafHomBifunctor X).flip.obj (DerivedCategory.Q.obj N)).IsTriangulated := by
-  let := derivedSheafHomFlipCommShiftOfQ X N
+    letI := Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomFlipCommShiftOfQ X N
+    ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).flip.obj (DerivedCategory.Q.obj N)).IsTriangulated := by
+  let := Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomFlipCommShiftOfQ X N
   refine ⟨fun T hT => ?_⟩
   obtain ⟨T₀, hT₀, ⟨eT⟩⟩ := (Pretriangulated.mem_distTriang_op_iff' T).1 hT
   obtain ⟨S, σ, ⟨e₀⟩⟩ := exists_iso_Q_mapTriangle_triangleOfDegreewiseSplit T₀ hT₀
   refine Pretriangulated.isomorphic_distinguished _
     (Q_mapTriangle_triangleOfDegreewiseSplit_distinguished
-      (internalHomShortComplex X S ((kInjectiveResolution X).obj N))
-      (internalHomTermwiseSplitting X S ((kInjectiveResolution X).obj N) σ)) _ ?_
-  exact ((derivedSheafHomBifunctor X).flip.obj (DerivedCategory.Q.obj N)).mapTriangle.mapIso
+      (Stacks.AlgebraicGeometry.RingedSite.internalHomShortComplex X S ((Stacks.AlgebraicGeometry.RingedSite.kInjectiveResolution X).obj N))
+      (Stacks.AlgebraicGeometry.RingedSite.internalHomTermwiseSplitting X S ((Stacks.AlgebraicGeometry.RingedSite.kInjectiveResolution X).obj N) σ)) _ ?_
+  exact ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).flip.obj (DerivedCategory.Q.obj N)).mapTriangle.mapIso
       (eT ≪≫ (Pretriangulated.triangleOpEquivalence _).functor.mapIso (Iso.op e₀.symm) ≪≫
         Stacks.CategoryTheory.OppositeShift.opTriangleMapTriangleIso DerivedCategory.Q
           (triangleOfDegreewiseSplit S σ)) ≪≫
     ((CategoryTheory.Functor.mapTriangleCompIso DerivedCategory.Q.op
-        ((derivedSheafHomBifunctor X).flip.obj (DerivedCategory.Q.obj N))).app _).symm ≪≫
+        ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).flip.obj (DerivedCategory.Q.obj N))).app _).symm ≪≫
     (CategoryTheory.Functor.mapTriangleIso (Localization.Lifting.iso DerivedCategory.Q.op
         (HomologicalComplex.quasiIso
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (ComplexShape.up ℤ)).op
-        ((derivedSheafHomModel X).flip.obj N)
-        ((derivedSheafHomBifunctor X).flip.obj (DerivedCategory.Q.obj N)))).app _ ≪≫
+        ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomModel X).flip.obj N)
+        ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).flip.obj (DerivedCategory.Q.obj N)))).app _ ≪≫
     (let := CategoryTheory.Functor.CommShift.ofIso_compatibility
-        (derivedSheafHomModelFlipIso X N) ℤ;
-      (CategoryTheory.Functor.mapTriangleIso (derivedSheafHomModelFlipIso X N)).symm.app _) ≪≫
+        (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomModelFlipIso X N) ℤ;
+      (CategoryTheory.Functor.mapTriangleIso (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomModelFlipIso X N)).symm.app _) ≪≫
     (CategoryTheory.Functor.mapTriangleCompIso
-      ((sheafHomComplexBifunctor X).flip.obj ((kInjectiveResolution X).obj N))
+      ((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplexBifunctor X).flip.obj ((Stacks.AlgebraicGeometry.RingedSite.kInjectiveResolution X).obj N))
       DerivedCategory.Q).app _ ≪≫
     DerivedCategory.Q.mapTriangle.mapIso
-      (mapTriangleOpTriangleOfDegreewiseSplitIso X S σ ((kInjectiveResolution X).obj N))
+      (Stacks.AlgebraicGeometry.RingedSite.mapTriangleOpTriangleOfDegreewiseSplitIso X S σ ((Stacks.AlgebraicGeometry.RingedSite.kInjectiveResolution X).obj N))
 
 /-- **The derived internal Hom into a fixed object is a triangulated functor of its dualized
 variable.**  This is `AlgebraicGeometry.RingedSite.isTriangulated_derivedSheafHomFlip_of_Q`
@@ -552,19 +552,19 @@ transported along the isomorphism of the fixed object with the class of a comple
 same isomorphism along which
 `AlgebraicGeometry.RingedSite.derivedSheafHomFlipCommShift` transports the commutation datum, so
 `CategoryTheory.Functor.CommShift.ofIso_compatibility` makes it compatible with the shift. -/
-instance derivedSheafHomFlipIsTriangulated
+instance _root_.Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomFlipIsTriangulated
     (M : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    ((derivedSheafHomBifunctor X).flip.obj M).IsTriangulated := by
-  let := derivedSheafHomFlipCommShiftOfQ X (DerivedCategory.Q.objPreimage M)
-  let : ((derivedSheafHomBifunctor X).flip.obj
+    ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).flip.obj M).IsTriangulated := by
+  let := Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomFlipCommShiftOfQ X (DerivedCategory.Q.objPreimage M)
+  let : ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).flip.obj
       (DerivedCategory.Q.obj (DerivedCategory.Q.objPreimage M))).IsTriangulated :=
-    isTriangulated_derivedSheafHomFlip_of_Q X (DerivedCategory.Q.objPreimage M)
+    Stacks.AlgebraicGeometry.RingedSite.isTriangulated_derivedSheafHomFlip_of_Q X (DerivedCategory.Q.objPreimage M)
   let := CategoryTheory.Functor.CommShift.ofIso
-    ((derivedSheafHomBifunctor X).flip.mapIso (DerivedCategory.Q.objObjPreimageIso M)) ℤ
+    ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).flip.mapIso (DerivedCategory.Q.objObjPreimageIso M)) ℤ
   let := CategoryTheory.Functor.CommShift.ofIso_compatibility
-    ((derivedSheafHomBifunctor X).flip.mapIso (DerivedCategory.Q.objObjPreimageIso M)) ℤ
+    ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).flip.mapIso (DerivedCategory.Q.objObjPreimageIso M)) ℤ
   exact CategoryTheory.Functor.isTriangulated_of_iso
-    ((derivedSheafHomBifunctor X).flip.mapIso (DerivedCategory.Q.objObjPreimageIso M))
+    ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).flip.mapIso (DerivedCategory.Q.objObjPreimageIso M))
 
 end Derived
 

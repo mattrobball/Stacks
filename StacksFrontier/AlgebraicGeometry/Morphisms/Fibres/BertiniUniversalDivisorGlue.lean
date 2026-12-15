@@ -46,13 +46,13 @@ universe u v
 namespace AlgebraicGeometry.AffineSpace
 
 /-- The map induced on relative affine spaces by an open immersion is an open immersion. -/
-theorem isOpenImmersion_map (n : Type u) {S T : Scheme.{u}} (j : S ⟶ T) [IsOpenImmersion j] :
+theorem _root_.Stacks.AlgebraicGeometry.AffineSpace.isOpenImmersion_map (n : Type u) {S T : Scheme.{u}} (j : S ⟶ T) [IsOpenImmersion j] :
     IsOpenImmersion (AffineSpace.map n j) :=
   MorphismProperty.of_isPullback (AffineSpace.isPullback_map (n := n) j).flip inferInstance
 
 /-- The image of the map induced on relative affine spaces by an open immersion `j` is the
 preimage, under the projection to `T`, of the image of `j`. -/
-theorem range_map (n : Type u) {S T : Scheme.{u}} (j : S ⟶ T) [IsOpenImmersion j] :
+theorem _root_.Stacks.AlgebraicGeometry.AffineSpace.range_map (n : Type u) {S T : Scheme.{u}} (j : S ⟶ T) [IsOpenImmersion j] :
     Set.range (AffineSpace.map n j).base =
       (((𝔸(n; T) ↘ T) ⁻¹ᵁ j.opensRange : (𝔸(n; T)).Opens) : Set 𝔸(n; T)) := by
   have hsq := AffineSpace.isPullback_map (n := n) j
@@ -63,11 +63,11 @@ theorem range_map (n : Type u) {S T : Scheme.{u}} (j : S ⟶ T) [IsOpenImmersion
   exact IsOpenImmersion.range_pullbackFst j (𝔸(n; T) ↘ T)
 
 /-- `AlgebraicGeometry.AffineSpace.range_map` as an equality of opens. -/
-theorem opensRange_map (n : Type u) {S T : Scheme.{u}} (j : S ⟶ T) [IsOpenImmersion j] :
-    haveI := isOpenImmersion_map n j
+theorem _root_.Stacks.AlgebraicGeometry.AffineSpace.opensRange_map (n : Type u) {S T : Scheme.{u}} (j : S ⟶ T) [IsOpenImmersion j] :
+    haveI := Stacks.AlgebraicGeometry.AffineSpace.isOpenImmersion_map n j
     (AffineSpace.map n j).opensRange = (𝔸(n; T) ↘ T) ⁻¹ᵁ j.opensRange :=
-  have := isOpenImmersion_map n j
-  Opens.ext (range_map n j)
+  have := Stacks.AlgebraicGeometry.AffineSpace.isOpenImmersion_map n j
+  Opens.ext (Stacks.AlgebraicGeometry.AffineSpace.range_map n j)
 
 end AlgebraicGeometry.AffineSpace
 

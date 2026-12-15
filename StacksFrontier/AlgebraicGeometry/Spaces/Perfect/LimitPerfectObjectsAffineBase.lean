@@ -139,6 +139,7 @@ separate data with a compatibility hypothesis.
 * [Stacks Project, Lemma 75.10.8 (Tag 08HB)](https://stacks.math.columbia.edu/tag/08HB)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -148,13 +149,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Global sections as a functor on the big fppf category over `S`**: `U ↦ Γ(U, 𝒪)`, with a
 morphism `g : U' ⟶ U` sent to the induced map of rings of global functions.  It is
@@ -162,7 +164,7 @@ morphism `g : U' ⟶ U` sent to the induced map of rings of global functions.  I
 a morphism is `AlgebraicGeometry.Space.representedAffineCommRingCatHom` on the nose. -/
 @[ega "0 12.1.3" "special case"]
 abbrev bigFppfSectionsRing : (BigFppfOver B S hS)ᵒᵖ ⥤ CommRingCat.{u} :=
-  (BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ
+  (BigFppfOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ
 
 /-- **The projection from the vertex of a cocone in `(BigFppfOver B S hS)ᵒᵖ` to a member of the
 diagram**, read in the big fppf category over `S`: the component `c.ι.app j` of the cocone turned
@@ -182,8 +184,8 @@ attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
 
 variable {J : Type v} [Category.{v} J] [IsFiltered J] (V : J ⥤ (BigFppfOver B S hS)ᵒᵖ)
   (c : Cocone V)
-  [∀ j : J, IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j).unop)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt.unop)]
+  [∀ j : J, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j).unop)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt.unop)]
 
 /-- **The affine base case of the essential-surjectivity half of Stacks 09RJ.**  Let
 `V : J ⥤ (BigFppfOver B S hS)ᵒᵖ` be a filtered diagram of objects of the big fppf category over
@@ -234,3 +236,4 @@ end AffineBase
 end AlgebraicGeometry.Space
 
 end
+end Stacks

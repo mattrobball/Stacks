@@ -34,7 +34,7 @@ equivalences, and is "functional" in both directions, induces a bijection of the
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CategoryTheory.GradedCategory
+open CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.Stacks.CategoryTheory.GradedCategory
 
 universe u w
 
@@ -48,7 +48,7 @@ theorem exists_quotientEquiv_of_rel {α : Type*} {β : Type*} [sα : Setoid α] 
     (R : α → β → Prop) (Φ : α → β) (Ψ : β → α) (hΦ : ∀ a, R a (Φ a)) (hΨ : ∀ b, R (Ψ b) b)
     (hRα : ∀ a a' b, a ≈ a' → R a b → R a' b) (hRβ : ∀ a b b', b ≈ b' → R a b → R a b')
     (hα : ∀ a a' b, R a b → R a' b → a ≈ a') (hβ : ∀ a b, R a b → Φ a ≈ b) :
-    ∃ e : Quotient sα ≃ Quotient sβ, (∀ a, e ⟦a⟧ = ⟦Φ a⟧) ∧ ∀ b, e.symm ⟦b⟧ = ⟦Ψ b⟧ := by
+    ∃ e : _root_.Quotient sα ≃ _root_.Quotient sβ, (∀ a, e ⟦a⟧ = ⟦Φ a⟧) ∧ ∀ b, e.symm ⟦b⟧ = ⟦Ψ b⟧ := by
   have hΦ' : ∀ a a', a ≈ a' → Φ a ≈ Φ a' := fun a a' h ↦
     Setoid.symm (hβ a' _ (hRα a a' _ h (hΦ a)))
   have hΨ' : ∀ b b', b ≈ b' → Ψ b ≈ Ψ b' := fun b b' h ↦ hα _ _ b' (hRβ _ b b' h (hΨ b)) (hΨ b')
@@ -62,14 +62,14 @@ variable {k : Type u} [Field k] {F : Type w} [Field F] [CharZero F]
 
 namespace WeilRealization
 
-attribute [local instance] GradedObject.koszulSymmetricCategory
+attribute [local instance] CategoryTheory.GradedObject.koszulSymmetricCategory
 
 /-- **Stacks 0FGH, uniqueness, for realizations.** If the restrictions of two realizations `G`
 and `G'` along `X ↦ (X, 1, 0)` are monoidally isomorphic to the same symmetric monoidal functor
 `F₀` on correspondences of degree zero, then `G` and `G'` are monoidally isomorphic. -/
 theorem rel_of_untwisted (G G' : WeilRealization k F)
     (F₀ : DegreeZero ℚ (CorrespondenceCategory k) ⥤ GradedObject ℤ (ModuleCat.{w} F))
-    [@Functor.Braided _ _ _ _ _ _ _ GradedObject.koszulBraidedCategory F₀]
+    [@Functor.Braided _ _ _ _ _ _ _ CategoryTheory.GradedObject.koszulBraidedCategory F₀]
     (φ : TwistedKaroubi.untwistedOfObj (CorrespondenceCategory k) ⋙ G.functor ≅ F₀)
     (φ' : TwistedKaroubi.untwistedOfObj (CorrespondenceCategory k) ⋙ G'.functor ≅ F₀)
     [NatTrans.IsMonoidal φ.hom] [NatTrans.IsMonoidal φ'.hom] :
@@ -81,7 +81,7 @@ theorem rel_of_untwisted (G G' : WeilRealization k F)
       ChowMotiveCat.projectiveLineZero_comp)
     (ChowMotiveCat.lefschetzKaroubiIso (ChowMotiveCat.projectiveLineZero k)
       ChowMotiveCat.projectiveLineZero_comp)
-    (InvertingObject.uniqueness _ _ _ _) F₀ G.functor G'.functor φ φ'
+    (CategoryTheory.InvertingObject.uniqueness _ _ _ _) F₀ G.functor G'.functor φ φ'
   exact ⟨⟨θ, hθ⟩⟩
 
 end WeilRealization

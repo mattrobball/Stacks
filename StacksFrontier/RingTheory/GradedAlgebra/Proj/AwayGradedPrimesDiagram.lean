@@ -44,8 +44,8 @@ inclusion of one open subset of `Proj 𝒜` into another.
 
 namespace Stacks.ProjStandardOpenBaseChange
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
-open HomogeneousLocalization
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.HomogeneousLocalization
 
 universe u v
 
@@ -73,7 +73,7 @@ immersion.** It is the inclusion of an open subset of `Proj 𝒜` into another. 
 public theorem isOpenEmbedding_basicOpenInclusion
     (hfg : ProjectiveSpectrum.basicOpen 𝒜 g ≤ ProjectiveSpectrum.basicOpen 𝒜 f) :
     Topology.IsOpenEmbedding (basicOpenInclusion 𝒜 hfg) :=
-  (ProjectiveSpectrum.basicOpen 𝒜 g).isOpen.isOpenEmbedding_inclusion hfg
+  (IsOpen.isOpenEmbedding_inclusion (ProjectiveSpectrum.basicOpen 𝒜 g).isOpen hfg)
 
 /-! ### The right vertical arrow -/
 

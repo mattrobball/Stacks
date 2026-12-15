@@ -34,7 +34,9 @@ Quasi-compactness of a topological space is `CompactSpace`.
 
 @[expose] public section
 
+namespace Stacks
 namespace ProjectiveSpectrum
+open scoped _root_.ProjectiveSpectrum
 
 open MvPolynomial
 
@@ -60,11 +62,11 @@ theorem irrelevant_le_span_range_X :
 
 /-- The standard opens `D₊(Xᵢ)` cover `Proj ℤ[X₀, X₁, …]`. -/
 theorem iUnion_basicOpen_X :
-    ⋃ i, (basicOpen (homogeneousSubmodule ℕ ℤ) (X i : MvPolynomial ℕ ℤ) :
+    ⋃ i, (ProjectiveSpectrum.basicOpen (homogeneousSubmodule ℕ ℤ) (X i : MvPolynomial ℕ ℤ) :
       Set (ProjectiveSpectrum (homogeneousSubmodule ℕ ℤ))) = Set.univ := by
   refine Set.eq_univ_of_forall fun x => ?_
   by_contra h
-  simp only [Set.mem_iUnion, SetLike.mem_coe, mem_basicOpen, not_exists, not_not] at h
+  simp only [Set.mem_iUnion, SetLike.mem_coe, ProjectiveSpectrum.mem_basicOpen, not_exists, not_not] at h
   exact x.not_irrelevant_le (irrelevant_le_span_range_X.trans
     (Ideal.span_le.mpr (Set.range_subset_iff.mpr h)))
 
@@ -73,9 +75,9 @@ theorem not_compactSpace_mvPolynomial :
     ¬ CompactSpace (ProjectiveSpectrum (homogeneousSubmodule ℕ ℤ)) := by
   intro hc
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover
-    (fun i => (basicOpen (homogeneousSubmodule ℕ ℤ) (X i : MvPolynomial ℕ ℤ) :
+    (fun i => (ProjectiveSpectrum.basicOpen (homogeneousSubmodule ℕ ℤ) (X i : MvPolynomial ℕ ℤ) :
       Set (ProjectiveSpectrum (homogeneousSubmodule ℕ ℤ))))
-    (fun _ => isOpen_basicOpen _) iUnion_basicOpen_X.ge
+    (fun _ => ProjectiveSpectrum.isOpen_basicOpen _) iUnion_basicOpen_X.ge
   set N := t.sup id + 1 with hN
   have hNt : N ∉ t := fun h => by
     have := Finset.le_sup (f := id) h
@@ -85,7 +87,7 @@ theorem not_compactSpace_mvPolynomial :
     ⟨Ideal.span (X '' (t : Set ℕ)), Ideal.homogeneous_span _ _ (by
       rintro _ ⟨i, -, rfl⟩
       exact ⟨1, (mem_homogeneousSubmodule 1 _).mpr (isHomogeneous_X ℤ i)⟩)⟩
-  have hI : zeroLocus (homogeneousSubmodule ℕ ℤ) (I : Set (MvPolynomial ℕ ℤ)) = ∅ := by
+  have hI : ProjectiveSpectrum.zeroLocus (homogeneousSubmodule ℕ ℤ) (I : Set (MvPolynomial ℕ ℤ)) = ∅ := by
     refine Set.eq_empty_iff_forall_notMem.mpr fun x hx => ?_
     obtain ⟨i, hi, hxi⟩ : ∃ i ∈ t, X i ∉ x.asHomogeneousIdeal := by
       simpa using ht (Set.mem_univ x)
@@ -114,3 +116,4 @@ theorem exists_not_compactSpace :
     not_compactSpace_mvPolynomial⟩
 
 end ProjectiveSpectrum
+end Stacks

@@ -39,6 +39,7 @@ known to commute with that action; it does, by the two cases of
 `Int.units_eq_one_or`, and that is the `key` step of the proof.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -46,6 +47,7 @@ open CategoryTheory
 universe v u₁ u₂
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {A : Type u₁} [Category.{v} A] [Preadditive A]
   {B : Type u₂} [Category.{v} B] [Preadditive B]
@@ -54,10 +56,10 @@ variable {A : Type u₁} [Category.{v} A] [Preadditive A]
 /-- The transport of cochains of degree `n` along an adjunction `F ⊣ G`: at each triplet
 `⟨p, q, p + n = q⟩`, the adjunction bijection `Hom(F X_p, I_q) ≃ Hom(X_p, G I_q)`. -/
 def cochainAdjAddEquiv (X : CochainComplex A ℤ) (I : CochainComplex B ℤ) (n : ℤ) :
-    HomComplex.Cochain ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) I n ≃+
-      HomComplex.Cochain X ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) n where
-  toFun z := HomComplex.Cochain.mk fun p q hpq => adj.homAddEquiv (X.X p) (I.X q) (z.v p q hpq)
-  invFun z := HomComplex.Cochain.mk fun p q hpq =>
+    _root_.CochainComplex.HomComplex.Cochain ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) I n ≃+
+      _root_.CochainComplex.HomComplex.Cochain X ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) n where
+  toFun z := _root_.CochainComplex.HomComplex.Cochain.mk fun p q hpq => adj.homAddEquiv (X.X p) (I.X q) (z.v p q hpq)
+  invFun z := _root_.CochainComplex.HomComplex.Cochain.mk fun p q hpq =>
     (adj.homAddEquiv (X.X p) (I.X q)).symm (z.v p q hpq)
   left_inv z := by ext p q hpq; simp
   right_inv z := by ext p q hpq; simp
@@ -66,26 +68,26 @@ def cochainAdjAddEquiv (X : CochainComplex A ℤ) (I : CochainComplex B ℤ) (n 
 /-- **An adjunction identifies the Hom complexes**: for `F ⊣ G` with `F` additive, the Hom
 complex out of `F X` into `I` is the Hom complex out of `X` into `G I`. -/
 def homComplexAdjIso (X : CochainComplex A ℤ) (I : CochainComplex B ℤ) :
-    HomComplex ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) I ≅
-      HomComplex X ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) :=
+    _root_.CochainComplex.HomComplex ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) I ≅
+      _root_.CochainComplex.HomComplex X ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) :=
   HomologicalComplex.Hom.isoOfComponents
     (fun n => AddEquiv.toAddCommGrpIso (cochainAdjAddEquiv adj X I n))
     (by
       intro i j hij
-      ext (z : HomComplex.Cochain _ _ i)
+      ext (z : _root_.CochainComplex.HomComplex.Cochain _ _ i)
       have hij' : i + 1 = j := hij
-      change HomComplex.δ i j (cochainAdjAddEquiv adj X I i z) =
-        cochainAdjAddEquiv adj X I j (HomComplex.δ i j z)
+      change _root_.CochainComplex.HomComplex.δ i j (cochainAdjAddEquiv adj X I i z) =
+        cochainAdjAddEquiv adj X I j (_root_.CochainComplex.HomComplex.δ i j z)
       ext p q hpq
       have key : ∀ (u : ℤˣ) (y : F.obj (X.X p) ⟶ I.X q),
           adj.homAddEquiv (X.X p) (I.X q) (u • y) =
             u • adj.homAddEquiv (X.X p) (I.X q) y := by
         intro u y
         rcases Int.units_eq_one_or u with rfl | rfl <;> simp
-      rw [HomComplex.δ_v i j hij' (cochainAdjAddEquiv adj X I i z) p q hpq
+      rw [_root_.CochainComplex.HomComplex.δ_v i j hij' (cochainAdjAddEquiv adj X I i z) p q hpq
         (q - 1) (p + 1) rfl rfl]
-      change _ = adj.homAddEquiv (X.X p) (I.X q) ((HomComplex.δ i j z).v p q hpq)
-      rw [HomComplex.δ_v i j hij' z p q hpq (q - 1) (p + 1) rfl rfl, map_add, key]
+      change _ = adj.homAddEquiv (X.X p) (I.X q) ((_root_.CochainComplex.HomComplex.δ i j z).v p q hpq)
+      rw [_root_.CochainComplex.HomComplex.δ_v i j hij' z p q hpq (q - 1) (p + 1) rfl rfl, map_add, key]
       simp only [Functor.mapHomologicalComplex_obj_d]
       congr 1
       · exact (adj.homEquiv_naturality_right _ _).symm
@@ -95,3 +97,4 @@ def homComplexAdjIso (X : CochainComplex A ℤ) (I : CochainComplex B ℤ) :
 end CochainComplex
 
 end
+end Stacks

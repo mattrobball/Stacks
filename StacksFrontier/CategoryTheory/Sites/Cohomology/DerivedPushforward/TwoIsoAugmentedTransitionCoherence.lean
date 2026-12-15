@@ -54,9 +54,9 @@ noncomputable section
 
 namespace AlgebraicGeometry.RingedToposHom.TwoIso
 
-variable {E : RingedSite.{uE, vE, wE}} {E' : RingedSite.{uE', vE', wE'}}
-  {C : RingedSite.{uC, vC, wC}} {C' : RingedSite.{uC', vC', wC'}}
-  {T : RingedSite.{uT, vT, wT}} {R : RingedSite.{uR, vR, wR}} {W : RingedSite.{uW, vW, wW}}
+variable {E : Stacks.AlgebraicGeometry.RingedSite.{uE, vE, wE}} {E' : Stacks.AlgebraicGeometry.RingedSite.{uE', vE', wE'}}
+  {C : Stacks.AlgebraicGeometry.RingedSite.{uC, vC, wC}} {C' : Stacks.AlgebraicGeometry.RingedSite.{uC', vC', wC'}}
+  {T : Stacks.AlgebraicGeometry.RingedSite.{uT, vT, wT}} {R : Stacks.AlgebraicGeometry.RingedSite.{uR, vR, wR}} {W : Stacks.AlgebraicGeometry.RingedSite.{uW, vW, wW}}
   [E.J.HasSheafCompose (forget RingCat.{wE})] [E'.J.HasSheafCompose (forget RingCat.{wE'})]
   [C.J.HasSheafCompose (forget RingCat.{wC})] [C'.J.HasSheafCompose (forget RingCat.{wC'})]
   [T.J.HasSheafCompose (forget RingCat.{wT})] [R.J.HasSheafCompose (forget RingCat.{wR})]
@@ -71,64 +71,64 @@ variable {E : RingedSite.{uE, vE, wE}} {E' : RingedSite.{uE', vE', wE'}}
 
 /-- `b ∘ (g ∘ r) ≅ a_k`, from `s_D : e ∘ d ≅ g ∘ r`, `s_A : b ∘ e ≅ a` and `s_a : a ∘ d ≅ a_k`:
 `b s_D⁻¹`, reassociation, `s_A d` and `s_a`. -/
-def degreeAugmentationTwoIso {r : RingedToposHom E C} {g : RingedToposHom C T}
-    {d : RingedToposHom E R} {e : RingedToposHom R T} {b : RingedToposHom T W}
-    {a : RingedToposHom R W} {ak : RingedToposHom E W} (sD : TwoIso (e.comp d) (g.comp r))
-    (sA : TwoIso (b.comp e) a) (aD : TwoIso (a.comp d) ak) :
-    TwoIso (b.comp (g.comp r)) ak :=
-  (sD.symm.whiskerRight b).trans ((associator d e b).trans ((sA.whiskerLeft d).trans aD))
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.degreeAugmentationTwoIso {r : Stacks.AlgebraicGeometry.RingedToposHom E C} {g : Stacks.AlgebraicGeometry.RingedToposHom C T}
+    {d : Stacks.AlgebraicGeometry.RingedToposHom E R} {e : Stacks.AlgebraicGeometry.RingedToposHom R T} {b : Stacks.AlgebraicGeometry.RingedToposHom T W}
+    {a : Stacks.AlgebraicGeometry.RingedToposHom R W} {ak : Stacks.AlgebraicGeometry.RingedToposHom E W} (sD : Stacks.AlgebraicGeometry.RingedToposHom.TwoIso (e.comp d) (g.comp r))
+    (sA : Stacks.AlgebraicGeometry.RingedToposHom.TwoIso (b.comp e) a) (aD : Stacks.AlgebraicGeometry.RingedToposHom.TwoIso (a.comp d) ak) :
+    Stacks.AlgebraicGeometry.RingedToposHom.TwoIso (b.comp (g.comp r)) ak :=
+  (sD.symm.whiskerRight b).trans ((Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.associator d e b).trans ((sA.whiskerLeft d).trans aD))
 
 /-- `(b ∘ (g' ∘ f)) ∘ r ≅ a_n`, from `σ : b ∘ g ≅ b ∘ (g' ∘ f)` and `θ : b ∘ (g ∘ r) ≅ a_n`:
 `σ⁻¹ r`, reassociation and `θ`. -/
-def appendedTransitionTwoIso {r : RingedToposHom E C} {f : RingedToposHom C C'}
-    {g : RingedToposHom C T} {g' : RingedToposHom C' T} {b : RingedToposHom T W}
-    {an : RingedToposHom E W} (σ : TwoIso (b.comp g) (b.comp (g'.comp f)))
-    (θ : TwoIso (b.comp (g.comp r)) an) :
-    TwoIso ((b.comp (g'.comp f)).comp r) an :=
-  (σ.symm.whiskerLeft r).trans ((associator r g b).symm.trans θ)
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.appendedTransitionTwoIso {r : Stacks.AlgebraicGeometry.RingedToposHom E C} {f : Stacks.AlgebraicGeometry.RingedToposHom C C'}
+    {g : Stacks.AlgebraicGeometry.RingedToposHom C T} {g' : Stacks.AlgebraicGeometry.RingedToposHom C' T} {b : Stacks.AlgebraicGeometry.RingedToposHom T W}
+    {an : Stacks.AlgebraicGeometry.RingedToposHom E W} (σ : Stacks.AlgebraicGeometry.RingedToposHom.TwoIso (b.comp g) (b.comp (g'.comp f)))
+    (θ : Stacks.AlgebraicGeometry.RingedToposHom.TwoIso (b.comp (g.comp r)) an) :
+    Stacks.AlgebraicGeometry.RingedToposHom.TwoIso ((b.comp (g'.comp f)).comp r) an :=
+  (σ.symm.whiskerLeft r).trans ((Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.associator r g b).symm.trans θ)
 
 /-- `(b ∘ (g' ∘ f)) ∘ r ≅ a_n`, from `τ : f ∘ r ≅ r' ∘ x`, `θ' : b ∘ (g' ∘ r') ≅ a_m` and
 `κ : a_m ∘ x ≅ a_n`, through reassociations. -/
-def realizedTransitionTwoIso {r : RingedToposHom E C} {r' : RingedToposHom E' C'}
-    {f : RingedToposHom C C'} {x : RingedToposHom E E'} {g' : RingedToposHom C' T}
-    {b : RingedToposHom T W} {am : RingedToposHom E' W} {an : RingedToposHom E W}
-    (τ : TwoIso (f.comp r) (r'.comp x)) (θ' : TwoIso (b.comp (g'.comp r')) am)
-    (κ : TwoIso (am.comp x) an) :
-    TwoIso ((b.comp (g'.comp f)).comp r) an :=
-  (associator r (g'.comp f) b).symm.trans
-    (((associator r f g').symm.whiskerRight b).trans
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.realizedTransitionTwoIso {r : Stacks.AlgebraicGeometry.RingedToposHom E C} {r' : Stacks.AlgebraicGeometry.RingedToposHom E' C'}
+    {f : Stacks.AlgebraicGeometry.RingedToposHom C C'} {x : Stacks.AlgebraicGeometry.RingedToposHom E E'} {g' : Stacks.AlgebraicGeometry.RingedToposHom C' T}
+    {b : Stacks.AlgebraicGeometry.RingedToposHom T W} {am : Stacks.AlgebraicGeometry.RingedToposHom E' W} {an : Stacks.AlgebraicGeometry.RingedToposHom E W}
+    (τ : Stacks.AlgebraicGeometry.RingedToposHom.TwoIso (f.comp r) (r'.comp x)) (θ' : Stacks.AlgebraicGeometry.RingedToposHom.TwoIso (b.comp (g'.comp r')) am)
+    (κ : Stacks.AlgebraicGeometry.RingedToposHom.TwoIso (am.comp x) an) :
+    Stacks.AlgebraicGeometry.RingedToposHom.TwoIso ((b.comp (g'.comp f)).comp r) an :=
+  (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.associator r (g'.comp f) b).symm.trans
+    (((Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.associator r f g').symm.whiskerRight b).trans
       (((τ.whiskerRight g').whiskerRight b).trans
-        (((associator x r' g').whiskerRight b).trans
-          ((associator x (g'.comp r') b).trans ((θ'.whiskerLeft x).trans κ)))))
+        (((Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.associator x r' g').whiskerRight b).trans
+          ((Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.associator x (g'.comp r') b).trans ((θ'.whiskerLeft x).trans κ)))))
 
 /-- The pullback isomorphism of the inverse of a 2-isomorphism is the inverse of its pullback
 isomorphism. -/
-theorem pullbackModulesIso_symm_of_hasWeakSheafify [E.J.HasSheafCompose (forget AddCommGrpCat.{wE})]
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.pullbackModulesIso_symm_of_hasWeakSheafify [E.J.HasSheafCompose (forget AddCommGrpCat.{wE})]
     [W.J.HasSheafCompose (forget AddCommGrpCat.{wW})]
     [HasWeakSheafify E.J AddCommGrpCat.{wE}] [E.J.WEqualsLocallyBijective AddCommGrpCat.{wE}]
     [HasWeakSheafify W.J AddCommGrpCat.{wW}] [W.J.WEqualsLocallyBijective AddCommGrpCat.{wW}]
-    {f g : RingedToposHom E W} (s : TwoIso f g) :
+    {f g : Stacks.AlgebraicGeometry.RingedToposHom E W} (s : Stacks.AlgebraicGeometry.RingedToposHom.TwoIso f g) :
     s.symm.pullbackModulesIso = s.pullbackModulesIso.symm := by
-  have h := pullbackModulesIso_trans s s.symm
-  rw [trans_symm_self, pullbackModulesIso_refl] at h
+  have h := Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.pullbackModulesIso_trans s s.symm
+  rw [Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.trans_symm_self, Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.pullbackModulesIso_refl] at h
   have h' := congrArg Iso.hom h
   rw [Iso.refl_hom, Iso.trans_hom] at h'
   exact Iso.ext ((Iso.hom_comp_eq_id _).1 h'.symm)
 
 /-- For `ω = A⁻¹ ≫ θ ≫ R⁻¹`, the composite `ω⁻¹ ≫ A⁻¹ ≫ θ` is `R`. -/
-theorem symm_trans_symm_trans_eq {f g h k : RingedToposHom E W} (A : TwoIso k f) (θ : TwoIso k h)
-    (R : TwoIso g h) : (A.symm.trans (θ.trans R.symm)).symm.trans (A.symm.trans θ) = R :=
-  TwoIso.ext (by ext1; simp [TwoIso.trans, TwoIso.symm])
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.symm_trans_symm_trans_eq {f g h k : Stacks.AlgebraicGeometry.RingedToposHom E W} (A : Stacks.AlgebraicGeometry.RingedToposHom.TwoIso k f) (θ : Stacks.AlgebraicGeometry.RingedToposHom.TwoIso k h)
+    (R : Stacks.AlgebraicGeometry.RingedToposHom.TwoIso g h) : (A.symm.trans (θ.trans R.symm)).symm.trans (A.symm.trans θ) = R :=
+  Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.ext (by ext1; simp [Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.trans, Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.symm])
 
 end AlgebraicGeometry.RingedToposHom.TwoIso
 
 namespace Stacks.Cohomology.DerivedBaseChangeOfToposHom
 
-open AlgebraicGeometry.RingedToposHom
+open _root_.AlgebraicGeometry.RingedToposHom
 
-variable {E : RingedSite.{uE, vE, wE}} {E' : RingedSite.{uE', vE', wE'}}
-  {C : RingedSite.{uC, vC, wC}} {C' : RingedSite.{uC', vC', wC'}}
-  {T : RingedSite.{uT, vT, wT}} {R : RingedSite.{uR, vR, wR}} {W : RingedSite.{uW, vW, wW}}
+variable {E : AlgebraicGeometry.RingedSite.{uE, vE, wE}} {E' : AlgebraicGeometry.RingedSite.{uE', vE', wE'}}
+  {C : AlgebraicGeometry.RingedSite.{uC, vC, wC}} {C' : AlgebraicGeometry.RingedSite.{uC', vC', wC'}}
+  {T : AlgebraicGeometry.RingedSite.{uT, vT, wT}} {R : AlgebraicGeometry.RingedSite.{uR, vR, wR}} {W : AlgebraicGeometry.RingedSite.{uW, vW, wW}}
   [E.J.HasSheafCompose (forget RingCat.{wE})] [E'.J.HasSheafCompose (forget RingCat.{wE'})]
   [C.J.HasSheafCompose (forget RingCat.{wC})] [C'.J.HasSheafCompose (forget RingCat.{wC'})]
   [T.J.HasSheafCompose (forget RingCat.{wT})] [R.J.HasSheafCompose (forget RingCat.{wR})]
@@ -163,10 +163,10 @@ variable {E : RingedSite.{uE, vE, wE}} {E' : RingedSite.{uE', vE', wE'}}
 ⟶ L(a ∘ d)^* ⟶ La_k^*` of composition isomorphisms and derived pullback isomorphisms of
 2-isomorphisms is the composition isomorphism along `b ∘ (g ∘ r)` followed by the derived pullback
 isomorphism of `degreeAugmentationTwoIso`. -/
-theorem derivedPullbackCompComparison_comp_degreeAugmentationTwoIso {r : RingedToposHom E C}
-    {g : RingedToposHom C T} {d : RingedToposHom E R} {e : RingedToposHom R T}
-    {b : RingedToposHom T W} {a : RingedToposHom R W} {ak : RingedToposHom E W}
-    (sD : TwoIso (e.comp d) (g.comp r)) (sA : TwoIso (b.comp e) a) (aD : TwoIso (a.comp d) ak)
+theorem derivedPullbackCompComparison_comp_degreeAugmentationTwoIso {r : AlgebraicGeometry.RingedToposHom E C}
+    {g : AlgebraicGeometry.RingedToposHom C T} {d : AlgebraicGeometry.RingedToposHom E R} {e : AlgebraicGeometry.RingedToposHom R T}
+    {b : AlgebraicGeometry.RingedToposHom T W} {a : AlgebraicGeometry.RingedToposHom R W} {ak : AlgebraicGeometry.RingedToposHom E W}
+    (sD : AlgebraicGeometry.RingedToposHom.TwoIso (e.comp d) (g.comp r)) (sA : AlgebraicGeometry.RingedToposHom.TwoIso (b.comp e) a) (aD : AlgebraicGeometry.RingedToposHom.TwoIso (a.comp d) ak)
     (M : DerivedCategory (SheafOfModules.{wW} (SheafOfModules.Tensor.ringSheaf W.O))) :
     (derivedPullbackCompComparison r g).app ((derivedPullback b).obj M) ≫
         (derivedPullbackIsoOfTwoIso sD).inv.app ((derivedPullback b).obj M) ≫
@@ -176,12 +176,12 @@ theorem derivedPullbackCompComparison_comp_degreeAugmentationTwoIso {r : RingedT
         (derivedPullbackCompComparison d a).app M ≫ (derivedPullbackIsoOfTwoIso aD).hom.app M =
       (derivedPullbackCompComparison r g).app ((derivedPullback b).obj M) ≫
         (derivedPullbackCompComparison (g.comp r) b).app M ≫
-        (derivedPullbackIsoOfTwoIso (TwoIso.degreeAugmentationTwoIso sD sA aD)).hom.app M := by
+        (derivedPullbackIsoOfTwoIso (AlgebraicGeometry.RingedToposHom.TwoIso.degreeAugmentationTwoIso sD sA aD)).hom.app M := by
   have w₁ := derivedPullbackCompComparison_whiskerRight sD.symm b M
   have w₂ := derivedPullbackCompComparison_assoc_associator d e b M
   have w₃ := derivedPullbackCompComparison_whiskerLeft d sA M
   rw [derivedPullbackIsoOfTwoIso_symm] at w₁
-  simp only [TwoIso.degreeAugmentationTwoIso, derivedPullbackIsoOfTwoIso_trans, Iso.trans_hom,
+  simp only [AlgebraicGeometry.RingedToposHom.TwoIso.degreeAugmentationTwoIso, derivedPullbackIsoOfTwoIso_trans, Iso.trans_hom,
     NatTrans.comp_app]
   rw [reassoc_of% w₁, ← reassoc_of% w₃, ← reassoc_of% w₂, ← derivedPullbackCompIso_hom d e,
     Iso.inv_hom_id_app_assoc, Iso.symm_hom]
@@ -191,10 +191,10 @@ theorem derivedPullbackCompComparison_comp_degreeAugmentationTwoIso {r : RingedT
 `Lr^* Lg^* Lb^* ⟶ L(b ∘ (g ∘ r))^* ⟶ La_n^*`, is the composition isomorphism along
 `(b ∘ (g' ∘ f)) ∘ r` followed by the derived pullback isomorphism of
 `appendedTransitionTwoIso`. -/
-theorem derivedPullbackCompComparison_comp_appendedTransitionTwoIso {r : RingedToposHom E C}
-    {f : RingedToposHom C C'} {g : RingedToposHom C T} {g' : RingedToposHom C' T}
-    {b : RingedToposHom T W} {an : RingedToposHom E W}
-    (σ : TwoIso (b.comp g) (b.comp (g'.comp f))) (θ : TwoIso (b.comp (g.comp r)) an)
+theorem derivedPullbackCompComparison_comp_appendedTransitionTwoIso {r : AlgebraicGeometry.RingedToposHom E C}
+    {f : AlgebraicGeometry.RingedToposHom C C'} {g : AlgebraicGeometry.RingedToposHom C T} {g' : AlgebraicGeometry.RingedToposHom C' T}
+    {b : AlgebraicGeometry.RingedToposHom T W} {an : AlgebraicGeometry.RingedToposHom E W}
+    (σ : AlgebraicGeometry.RingedToposHom.TwoIso (b.comp g) (b.comp (g'.comp f))) (θ : AlgebraicGeometry.RingedToposHom.TwoIso (b.comp (g.comp r)) an)
     (M : DerivedCategory (SheafOfModules.{wW} (SheafOfModules.Tensor.ringSheaf W.O))) :
     (derivedPullback r).map ((derivedPullbackCompComparison f g').app ((derivedPullback b).obj M) ≫
           (derivedPullbackCompComparison (g'.comp f) b).app M ≫
@@ -206,12 +206,12 @@ theorem derivedPullbackCompComparison_comp_appendedTransitionTwoIso {r : RingedT
           ((derivedPullbackCompComparison f g').app ((derivedPullback b).obj M)) ≫
         (derivedPullback r).map ((derivedPullbackCompComparison (g'.comp f) b).app M) ≫
         (derivedPullbackCompComparison r (b.comp (g'.comp f))).app M ≫
-        (derivedPullbackIsoOfTwoIso (TwoIso.appendedTransitionTwoIso σ θ)).hom.app M := by
+        (derivedPullbackIsoOfTwoIso (AlgebraicGeometry.RingedToposHom.TwoIso.appendedTransitionTwoIso σ θ)).hom.app M := by
   have a₁ := derivedPullbackCompComparison_assoc_associator r g b M
   have w₁ := derivedPullbackCompComparison_whiskerLeft r σ.symm M
   rw [derivedPullbackIsoOfTwoIso_symm] at w₁
   have a₁' : (derivedPullbackCompComparison r (b.comp g)).app M ≫
-      (derivedPullbackIsoOfTwoIso (TwoIso.associator r g b)).inv.app M =
+      (derivedPullbackIsoOfTwoIso (AlgebraicGeometry.RingedToposHom.TwoIso.associator r g b)).inv.app M =
         (derivedPullback r).map ((derivedPullbackCompIso g b).inv.app M) ≫
           (derivedPullbackCompComparison r g).app ((derivedPullback b).obj M) ≫
           (derivedPullbackCompComparison (g.comp r) b).app M := by
@@ -222,7 +222,7 @@ theorem derivedPullbackCompComparison_comp_appendedTransitionTwoIso {r : RingedT
     rw [← reassoc_of% a₁, ← Functor.map_comp_assoc, hc, CategoryTheory.Functor.map_id,
       Category.id_comp]
     simp only [Iso.hom_inv_id_app, Category.comp_id]
-  simp only [TwoIso.appendedTransitionTwoIso, derivedPullbackIsoOfTwoIso_trans,
+  simp only [AlgebraicGeometry.RingedToposHom.TwoIso.appendedTransitionTwoIso, derivedPullbackIsoOfTwoIso_trans,
     derivedPullbackIsoOfTwoIso_symm, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app,
     Functor.map_comp, Category.assoc]
   rw [reassoc_of% w₁, reassoc_of% a₁']
@@ -233,11 +233,11 @@ theorem derivedPullbackCompComparison_comp_appendedTransitionTwoIso {r : RingedT
 `Lr'^* Lg'^* Lb^* ⟶ L(b ∘ (g' ∘ r'))^* ⟶ La_m^*` and by `Lx^* La_m^* ⟶ L(a_m ∘ x)^* ⟶ La_n^*`, is
 the composition isomorphism along `(b ∘ (g' ∘ f)) ∘ r` followed by the derived pullback
 isomorphism of `realizedTransitionTwoIso`. -/
-theorem derivedPullbackCompComparison_comp_realizedTransitionTwoIso {r : RingedToposHom E C}
-    {r' : RingedToposHom E' C'} {f : RingedToposHom C C'} {x : RingedToposHom E E'}
-    {g' : RingedToposHom C' T} {b : RingedToposHom T W} {am : RingedToposHom E' W}
-    {an : RingedToposHom E W} (τ : TwoIso (f.comp r) (r'.comp x))
-    (θ' : TwoIso (b.comp (g'.comp r')) am) (κ : TwoIso (am.comp x) an)
+theorem derivedPullbackCompComparison_comp_realizedTransitionTwoIso {r : AlgebraicGeometry.RingedToposHom E C}
+    {r' : AlgebraicGeometry.RingedToposHom E' C'} {f : AlgebraicGeometry.RingedToposHom C C'} {x : AlgebraicGeometry.RingedToposHom E E'}
+    {g' : AlgebraicGeometry.RingedToposHom C' T} {b : AlgebraicGeometry.RingedToposHom T W} {am : AlgebraicGeometry.RingedToposHom E' W}
+    {an : AlgebraicGeometry.RingedToposHom E W} (τ : AlgebraicGeometry.RingedToposHom.TwoIso (f.comp r) (r'.comp x))
+    (θ' : AlgebraicGeometry.RingedToposHom.TwoIso (b.comp (g'.comp r')) am) (κ : AlgebraicGeometry.RingedToposHom.TwoIso (am.comp x) an)
     (M : DerivedCategory (SheafOfModules.{wW} (SheafOfModules.Tensor.ringSheaf W.O))) :
     (derivedPullbackCompComparison r f).app ((derivedPullback g').obj ((derivedPullback b).obj M)) ≫
         (derivedPullbackIsoOfTwoIso τ).hom.app
@@ -253,19 +253,19 @@ theorem derivedPullbackCompComparison_comp_realizedTransitionTwoIso {r : RingedT
           ((derivedPullbackCompComparison f g').app ((derivedPullback b).obj M)) ≫
         (derivedPullback r).map ((derivedPullbackCompComparison (g'.comp f) b).app M) ≫
         (derivedPullbackCompComparison r (b.comp (g'.comp f))).app M ≫
-        (derivedPullbackIsoOfTwoIso (TwoIso.realizedTransitionTwoIso τ θ' κ)).hom.app M := by
+        (derivedPullbackIsoOfTwoIso (AlgebraicGeometry.RingedToposHom.TwoIso.realizedTransitionTwoIso τ θ' κ)).hom.app M := by
   have R₁ := derivedPullbackCompComparison_assoc_associator x r' g' ((derivedPullback b).obj M)
   have R₂ := derivedPullbackCompComparison_assoc_associator x (g'.comp r') b M
   have R₃ := derivedPullbackCompComparison_whiskerLeft x θ' M
   have R₄ := derivedPullbackCompComparison_whiskerRight τ g' ((derivedPullback b).obj M)
   have R₅ := derivedPullbackCompComparison_whiskerRight (τ.whiskerRight g') b M
-  have R₆ := derivedPullbackCompComparison_whiskerRight (TwoIso.associator x r' g') b M
+  have R₆ := derivedPullbackCompComparison_whiskerRight (AlgebraicGeometry.RingedToposHom.TwoIso.associator x r' g') b M
   have R₇ := derivedPullbackCompComparison_assoc_associator r f g' ((derivedPullback b).obj M)
   have R₈ := derivedPullbackCompComparison_assoc_associator r (g'.comp f) b M
-  have R₉ := derivedPullbackCompComparison_whiskerRight (TwoIso.associator r f g') b M
-  have hw : (TwoIso.associator r f g').symm.whiskerRight b =
-      ((TwoIso.associator r f g').whiskerRight b).symm := TwoIso.ext rfl
-  simp only [TwoIso.realizedTransitionTwoIso, hw, derivedPullbackIsoOfTwoIso_trans,
+  have R₉ := derivedPullbackCompComparison_whiskerRight (AlgebraicGeometry.RingedToposHom.TwoIso.associator r f g') b M
+  have hw : (AlgebraicGeometry.RingedToposHom.TwoIso.associator r f g').symm.whiskerRight b =
+      ((AlgebraicGeometry.RingedToposHom.TwoIso.associator r f g').whiskerRight b).symm := AlgebraicGeometry.RingedToposHom.TwoIso.ext rfl
+  simp only [AlgebraicGeometry.RingedToposHom.TwoIso.realizedTransitionTwoIso, hw, derivedPullbackIsoOfTwoIso_trans,
     derivedPullbackIsoOfTwoIso_symm, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app,
     Functor.map_comp, Category.assoc]
   rw [← reassoc_of% R₃, ← reassoc_of% R₂, ← reassoc_of% R₁,
@@ -275,12 +275,12 @@ theorem derivedPullbackCompComparison_comp_realizedTransitionTwoIso {r : RingedT
 
 /-- The derived pullback isomorphism of the inverse of a 2-isomorphism, in the form induced by the
 inverse of its pullback isomorphism. -/
-theorem derivedPullbackIsoOfTwoIso_symm_eq {f g : RingedToposHom E W} (s : TwoIso f g)
+theorem derivedPullbackIsoOfTwoIso_symm_eq {f g : AlgebraicGeometry.RingedToposHom E W} (s : AlgebraicGeometry.RingedToposHom.TwoIso f g)
     [(pullbackOnHomotopy f).HasLeftDerivedFunctor (quasiIsoTarget (Y := W))]
     [(pullbackOnHomotopy g).HasLeftDerivedFunctor (quasiIsoTarget (Y := W))] :
     derivedPullbackIsoOfTwoIso s.symm =
       derivedPullbackIsoOfPullbackModulesIso s.pullbackModulesIso.symm := by
-  rw [← TwoIso.pullbackModulesIso_symm_of_hasWeakSheafify]
+  rw [← AlgebraicGeometry.RingedToposHom.TwoIso.pullbackModulesIso_symm_of_hasWeakSheafify]
   rfl
 
 end Stacks.Cohomology.DerivedBaseChangeOfToposHom

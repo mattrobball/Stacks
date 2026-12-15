@@ -30,41 +30,43 @@ Since `A ⟶ 𝒪(V)` is flat, `M ↦ (ε^* M̃)(V)` is then an exact functor.
 * `AlgebraicGeometry.AffineEtaleDuality.flat_ρc`: `A ⟶ 𝒪(V)` is a flat ring map for `V` affine.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 open scoped ChangeOfRings
 
 universe u
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- The adjoint-transpose of `g` sends `1 ⊗ n` to `g n`. -/
 private lemma homEquiv_symm_apply_one_tmul {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
-    {N : ModuleCat.{u} R} {M : ModuleCat.{u} S} (g : N ⟶ (restrictScalars f).obj M) (n : N) :
-    (((extendRestrictScalarsAdj f).homEquiv N M).symm g).hom ((1 : S) ⊗ₜ[R, f] n) = g n :=
-  congrArg (fun h => h.hom n) (((extendRestrictScalarsAdj f).homEquiv N M).apply_symm_apply g)
+    {N : ModuleCat.{u} R} {M : ModuleCat.{u} S} (g : N ⟶ (_root_.ModuleCat.restrictScalars f).obj M) (n : N) :
+    (((_root_.ModuleCat.extendRestrictScalarsAdj f).homEquiv N M).symm g).hom ((1 : S) ⊗ₜ[R, f] n) = g n :=
+  congrArg (fun h => h.hom n) (((_root_.ModuleCat.extendRestrictScalarsAdj f).homEquiv N M).apply_symm_apply g)
 
 /-- Extension of scalars along a bijective ring map, applied to an isomorphism onto a restriction
 of scalars, is an isomorphism. -/
 lemma isIso_homEquiv_symm_of_bijective {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
     (hf : Function.Bijective f) {N : ModuleCat.{u} R} {M : ModuleCat.{u} S}
-    (g : N ⟶ (restrictScalars f).obj M) [IsIso g] :
-    IsIso (((extendRestrictScalarsAdj f).homEquiv N M).symm g) := by
+    (g : N ⟶ (_root_.ModuleCat.restrictScalars f).obj M) [IsIso g] :
+    IsIso (((_root_.ModuleCat.extendRestrictScalarsAdj f).homEquiv N M).symm g) := by
   let : Module R S := Module.compHom S f
-  set φ := ((extendRestrictScalarsAdj f).homEquiv N M).symm g with hφdef
+  set φ := ((_root_.ModuleCat.extendRestrictScalarsAdj f).homEquiv N M).symm g with hφdef
   have hφ1 : ∀ n : N, φ ((1 : S) ⊗ₜ[R, f] n) = g n := homEquiv_symm_apply_one_tmul f g
-  have hone : ∀ x : ((extendScalars f).obj N : Type u), ∃ n : N, x = (1 : S) ⊗ₜ[R, f] n := by
+  have hone : ∀ x : ((_root_.ModuleCat.extendScalars f).obj N : Type u), ∃ n : N, x = (1 : S) ⊗ₜ[R, f] n := by
     intro x
     induction x using TensorProduct.inductionOn with
     | tmul s n =>
       obtain ⟨r, rfl⟩ := hf.2 s
       refine ⟨r • n, ?_⟩
-      have h1 := ((extendRestrictScalarsAdj f).unit.app N).hom.map_smul r n
-      rw [extendRestrictScalarsAdj_unit_app_apply] at h1
+      have h1 := ((_root_.ModuleCat.extendRestrictScalarsAdj f).unit.app N).hom.map_smul r n
+      rw [_root_.ModuleCat.extendRestrictScalarsAdj_unit_app_apply] at h1
       refine Eq.trans ?_ h1.symm
-      rw [extendRestrictScalarsAdj_unit_app_apply]
-      exact ((ExtendScalars.smul_tmul f (f r) (1 : S) n).trans (by rw [mul_one]; rfl)).symm
+      rw [_root_.ModuleCat.extendRestrictScalarsAdj_unit_app_apply]
+      exact ((_root_.ModuleCat.ExtendScalars.smul_tmul f (f r) (1 : S) n).trans (by rw [mul_one]; rfl)).symm
     | add x y hx hy =>
       obtain ⟨n, rfl⟩ := hx
       obtain ⟨n', rfl⟩ := hy
@@ -83,38 +85,39 @@ lemma isIso_homEquiv_symm_of_bijective {R S : Type u} [CommRing R] [CommRing S] 
 end ModuleCat
 
 namespace AlgebraicGeometry.AffineEtaleDuality
+open scoped _root_.AlgebraicGeometry
 
-variable (A : CommRingCat.{u}) (B : BigEtaleSite.{u}) (hX : B.Contains (Spec A))
+variable (A : CommRingCat.{u}) (B : BigEtaleSite.{u}) (hX : B.Contains (AlgebraicGeometry.Spec A))
 
 /-- **The unit `M ⟶ Γ(ε^* M̃)` is an isomorphism.** -/
 instance isIso_epsTAdj_unit_app (M : ModuleCat.{u} A) : IsIso ((epsTAdj A B hX).unit.app M) := by
-  have h : (SheafOfModules.isQuasicoherent (Spec A).ringCatSheaf) ((tilde.functor A).obj M) :=
-    inferInstanceAs (((tilde.functor A).obj M).IsQuasicoherent)
-  have : IsIso ((SmallEtale.associatedModuleAdjunction B (Spec A) hX).unit.app
-      ((tilde.functor A).obj M)) :=
-    SmallEtale.unitIsoOnQuasicoherent B (Spec A) hX ⟨_, h⟩
-  change IsIso (tilde.adjunction.unit.app M ≫ moduleSpecΓFunctor.map
-    ((SmallEtale.associatedModuleAdjunction B (Spec A) hX).unit.app ((tilde.functor A).obj M)))
+  have h : (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec A).ringCatSheaf) ((AlgebraicGeometry.tilde.functor A).obj M) :=
+    inferInstanceAs (((AlgebraicGeometry.tilde.functor A).obj M).IsQuasicoherent)
+  have : IsIso ((SmallEtale.associatedModuleAdjunction B (AlgebraicGeometry.Spec A) hX).unit.app
+      ((AlgebraicGeometry.tilde.functor A).obj M)) :=
+    SmallEtale.unitIsoOnQuasicoherent B (AlgebraicGeometry.Spec A) hX ⟨_, h⟩
+  change IsIso (AlgebraicGeometry.tilde.adjunction.unit.app M ≫ AlgebraicGeometry.moduleSpecΓFunctor.map
+    ((SmallEtale.associatedModuleAdjunction B (AlgebraicGeometry.Spec A) hX).unit.app ((AlgebraicGeometry.tilde.functor A).obj M)))
   infer_instance
 
 /-- `A ⟶ 𝒪(⊤)` is bijective. -/
 lemma bijective_ρtop : Function.Bijective (ρtop A B hX) := by
-  have h₁ : IsIso ((SmallEtale.structureMap B (Spec A) hX).hom.app (op ⊤)) :=
-    SmallEtale.isIso_structureMap_hom_app B (Spec A) hX (op ⊤)
+  have h₁ : IsIso ((SmallEtale.structureMap B (AlgebraicGeometry.Spec A) hX).hom.app (op ⊤)) :=
+    SmallEtale.isIso_structureMap_hom_app B (AlgebraicGeometry.Spec A) hX (op ⊤)
   exact (ConcreteCategory.bijective_of_isIso
-    ((SmallEtale.structureMap B (Spec A) hX).hom.app (op ⊤))).comp
-    (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso A).inv)
+    ((SmallEtale.structureMap B (AlgebraicGeometry.Spec A) hX).hom.app (op ⊤))).comp
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso A).inv)
 
 /-- `ε^* M̃` is quasi-coherent on the small étale site. -/
 lemma isQuasicoherentOnSite_epsT (M : ModuleCat.{u} A) :
-    ((epsT A B hX).obj M).IsQuasicoherentOnSite :=
-  SmallEtale.isQuasicoherentOnSite_associatedModule_of_isQuasicoherent B (Spec A) hX _
-    (inferInstanceAs (((tilde.functor A).obj M).IsQuasicoherent))
+    (SheafOfModules.IsQuasicoherentOnSite ((epsT A B hX).obj M)) :=
+  SmallEtale.isQuasicoherentOnSite_associatedModule_of_isQuasicoherent B (AlgebraicGeometry.Spec A) hX _
+    (inferInstanceAs (((AlgebraicGeometry.tilde.functor A).obj M).IsQuasicoherent))
 
 /-- The underlying scheme of `⊤` is affine. -/
 lemma isAffine_top :
-    AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (Spec A) hX).obj (top A B hX)) :=
-  isAffineOpen_top (Spec A)
+    AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (AlgebraicGeometry.Spec A) hX).obj (top A B hX)) :=
+  AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec A)
 
 /-- The ring map `A ⟶ 𝒪(V)`, with target the ring of sections read as a commutative ring. -/
 def ρc (V : Site A B hX) : A →+* (Rc A B hX).obj (op V) := ρV A B hX V
@@ -160,9 +163,9 @@ attribute [local instance] AlgebraicGeometry.AffineEtaleDuality.isIso_unitTop
 /-- **The cartesian map is an isomorphism over an affine object.** For `V` with affine
 underlying scheme, `𝒪(V) ⊗_A M ⟶ (ε^* M̃)(V)` is bijective. -/
 theorem isIso_cartMap (M : ModuleCat.{u} A) (V : Site A B hX)
-    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (Spec A) hX).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (AlgebraicGeometry.Spec A) hX).obj V)) :
     IsIso (cartMap A B hX M V) := by
-  have hrb := SmallEtale.bijective_restrictionBaseChange_of_isQuasicoherentOnSite B (Spec A) hX
+  have hrb := SmallEtale.bijective_restrictionBaseChange_of_isQuasicoherentOnSite B (AlgebraicGeometry.Spec A) hX
     ((epsT A B hX).obj M) (isQuasicoherentOnSite_epsT A B hX M) hV (isAffine_top A B hX)
     (toTop A B hX V)
   have hb : Function.Bijective (ρtopc A B hX) := bijective_ρtop A B hX
@@ -183,7 +186,7 @@ theorem isIso_cartMap (M : ModuleCat.{u} A) (V : Site A B hX)
         (((ModuleCat.extendRestrictScalarsAdj (ρtopc A B hX)).homEquiv _ _).symm
           (unitTop A B hX M)) ≫
       Stacks.PresheafOfModules.restrictionBaseChange
-          (R := SmallEtale.commStructurePresheaf B (Spec A) hX)
+          (R := SmallEtale.commStructurePresheaf B (AlgebraicGeometry.Spec A) hX)
         ((epsT A B hX).obj M).val (toTop A B hX V).op
   have hc' : Function.Bijective c' := hrb.comp (h2.comp h1)
   have heq : cartMap A B hX M V = c' := by
@@ -195,16 +198,16 @@ theorem isIso_cartMap (M : ModuleCat.{u} A) (V : Site A B hX)
         (unitTop A B hX M).hom m :=
       ModuleCat.homEquiv_symm_apply_one_tmul _ (unitTop A B hX M) m
     have e3 := Stacks.PresheafOfModules.restrictionBaseChange_one_tmul
-      (R := SmallEtale.commStructurePresheaf B (Spec A) hX) ((epsT A B hX).obj M).val
+      (R := SmallEtale.commStructurePresheaf B (AlgebraicGeometry.Spec A) hX) ((epsT A B hX).obj M).val
       (toTop A B hX V).op ((unitTop A B hX M).hom m)
     have step1 := congrArg (fun x => (Stacks.PresheafOfModules.restrictionBaseChange
-      (R := SmallEtale.commStructurePresheaf B (Spec A) hX) ((epsT A B hX).obj M).val
+      (R := SmallEtale.commStructurePresheaf B (AlgebraicGeometry.Spec A) hX) ((epsT A B hX).obj M).val
         (toTop A B hX V).op).hom (((ModuleCat.extendScalars
           ((Rc A B hX).map (toTop A B hX V).op).hom).map
         (((ModuleCat.extendRestrictScalarsAdj (ρtopc A B hX)).homEquiv _ _).symm
           (unitTop A B hX M))).hom x)) e1
     have step3 := congrArg (fun x => (Stacks.PresheafOfModules.restrictionBaseChange
-      (R := SmallEtale.commStructurePresheaf B (Spec A) hX) ((epsT A B hX).obj M).val
+      (R := SmallEtale.commStructurePresheaf B (AlgebraicGeometry.Spec A) hX) ((epsT A B hX).obj M).val
         (toTop A B hX V).op).hom
           ((1 : (Rc A B hX).obj (op V)) ⊗ₜ[(Rc A B hX).obj (op (top A B hX)),
             ((Rc A B hX).map (toTop A B hX V).op).hom] x)) e2
@@ -227,28 +230,28 @@ lemma cartMap_naturality {M M' : ModuleCat.{u} A} (f : M ⟶ M') (V : Site A B h
 /-- **`A ⟶ 𝒪(V)` is flat for `V` affine**: it is the bijection `A ⟶ 𝒪(⊤)` followed by the flat
 restriction map of chart rings of the small affine étale site. -/
 lemma flat_ρc (V : Site A B hX)
-    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (Spec A) hX).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (AlgebraicGeometry.Spec A) hX).obj V)) :
     (ρc A B hX V).Flat := by
   rw [ρc_eq]
   refine RingHom.Flat.comp (RingHom.Flat.of_bijective (bijective_ρtop A B hX)) ?_
-  exact SmallEtale.flat_affineChartRings_map B (Spec A) hX
+  exact SmallEtale.flat_affineChartRings_map B (AlgebraicGeometry.Spec A) hX
     (U := ⟨V, hV⟩) (V := ⟨top A B hX, isAffine_top A B hX⟩)
     (ObjectProperty.homMk (toTop A B hX V))
 
 /-- The cartesian map as an isomorphism, for `V` affine. -/
 def cartIso (M : ModuleCat.{u} A) (V : Site A B hX)
-    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (Spec A) hX).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (AlgebraicGeometry.Spec A) hX).obj V)) :
     (ModuleCat.extendScalars (ρc A B hX V)).obj M ≅ evc A B hX V ((epsT A B hX).obj M) :=
   @asIso _ _ _ _ (cartMap A B hX M V) (isIso_cartMap A B hX M V hV)
 
 /-- The forward map of `cartIso` is the cartesian map `cartMap`. -/
 lemma cartIso_hom (M : ModuleCat.{u} A) (V : Site A B hX)
-    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (Spec A) hX).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (AlgebraicGeometry.Spec A) hX).obj V)) :
     (cartIso A B hX M V hV).hom = cartMap A B hX M V := rfl
 
 /-- **`M ↦ (ε^* M̃)(V)` is base change along `A ⟶ 𝒪(V)`**, for `V` affine, naturally in `M`. -/
 def cartNatIso (V : Site A B hX)
-    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (Spec A) hX).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (AlgebraicGeometry.Spec A) hX).obj V)) :
     ModuleCat.extendScalars (ρc A B hX V) ⋙ ModuleCat.restrictScalars (ρc A B hX V) ≅
       epsT A B hX ⋙ secA A B hX V :=
   NatIso.ofComponents
@@ -259,14 +262,14 @@ def cartNatIso (V : Site A B hX)
 /-- The component of `cartNatIso` at `M` is the cartesian map `cartMap`, viewed as an `A`-linear
 map. -/
 lemma cartNatIso_hom_app (V : Site A B hX)
-    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (Spec A) hX).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (AlgebraicGeometry.Spec A) hX).obj V))
     (M : ModuleCat.{u} A) :
     (cartNatIso A B hX V hV).hom.app M =
       (ModuleCat.restrictScalars (ρc A B hX V)).map (cartMap A B hX M V) := rfl
 
 /-- `M ↦ (ε^* M̃)(V)` preserves finite limits for `V` affine. -/
 lemma preservesFiniteLimits_epsT_secA (V : Site A B hX)
-    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (Spec A) hX).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (AlgebraicGeometry.Spec A) hX).obj V)) :
     PreservesFiniteLimits (epsT A B hX ⋙ secA A B hX V) := by
   have := ModuleCat.preservesFiniteLimits_extendScalars_of_flat (flat_ρc A B hX V hV)
   have : PreservesFiniteLimits (ModuleCat.extendScalars (ρc A B hX V) ⋙
@@ -275,7 +278,7 @@ lemma preservesFiniteLimits_epsT_secA (V : Site A B hX)
 
 /-- `M ↦ (ε^* M̃)(V)` preserves finite colimits for `V` affine. -/
 lemma preservesFiniteColimits_epsT_secA (V : Site A B hX)
-    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (Spec A) hX).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (AlgebraicGeometry.Spec A) hX).obj V)) :
     PreservesFiniteColimits (epsT A B hX ⋙ secA A B hX V) := by
   have : PreservesColimitsOfSize.{0, 0} (ModuleCat.extendScalars (ρc A B hX V)) :=
     (ModuleCat.extendRestrictScalarsAdj (ρc A B hX V)).leftAdjoint_preservesColimits
@@ -288,3 +291,4 @@ lemma preservesFiniteColimits_epsT_secA (V : Site A B hX)
 end AlgebraicGeometry.AffineEtaleDuality
 
 end
+end Stacks

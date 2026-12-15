@@ -100,9 +100,10 @@ each level is a separated, locally of finite type, flat algebraic space).
 
 The file `StacksFrontier/AlgebraicGeometry/Quot/CurvesFormalEffective.lean` re-exports this part. -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits IsLocalRing Cardinal
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing _root_.Cardinal
 
 namespace AlgebraicGeometry
 
@@ -281,7 +282,7 @@ private theorem formalBase_spec_mem
   let I := maximalIdeal R
   let Q : ℕ → Type u := fun n => R ⧸ I ^ (n + 1)
   have hQ (n : ℕ) : Cardinal.mk (Q n) < B.cutoff := by
-    have hn : (AlgebraicGeometry.adicThickening R I n).size < B.cutoff := htrunc n
+    have hn : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.adicThickening R I n)) < B.cutoff := htrunc n
     rw [Scheme.size_Spec] at hn
     exact lt_of_le_of_lt (le_max_right ℵ₀ _) hn
   let s : Cardinal.{u} := ⨆ n : ULift.{u} ℕ, Cardinal.mk (Q n.down)
@@ -316,7 +317,7 @@ private theorem formalBase_spec_mem
     apply lt_of_le_of_lt (le_trans hRle hprod)
     exact Cardinal.power_aleph0_lt_of_isStrongPrelimit
       B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hs
-  change (Spec (.of R)).size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (Spec (.of R))) < B.cutoff
   rw [Scheme.size_Spec]
   exact max_lt B.aleph0_lt_cutoff hR
 
@@ -631,7 +632,7 @@ private theorem isAlgebraicSpace_rebase
     (hT : AlgebraicGeometry.IsAlgebraicSpace B S hS T.left) :
     AlgebraicGeometry.IsAlgebraicSpace B A hA ((Rebase.rebase a).obj T) :=
   AlgebraicGeometry.isAlgebraicSpace_pullback B A hA
-    ((OverShriek.relocalizeRestrict a).map T.hom) (Rebase.sectionMap a)
+    ((CategoryTheory.OverShriek.relocalizeRestrict a).map T.hom) (Rebase.sectionMap a)
     (AlgebraicGeometry.isAlgebraicSpace_relocalizeRestrict B A S hA hS a T.left hT)
     (AlgebraicGeometry.isAlgebraicSpace_yoneda B A hA (Over.mk (𝟙 (B.obj hA))))
     (AlgebraicGeometry.isAlgebraicSpace_relocalizeRestrict B A S hA hS a
@@ -838,3 +839,4 @@ end Tower
 end AlgebraicGeometry
 
 end
+end Stacks

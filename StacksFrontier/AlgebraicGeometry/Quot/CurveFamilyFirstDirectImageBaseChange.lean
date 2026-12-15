@@ -42,13 +42,14 @@ and connected (the condition of `Curves^{grc}`, through Stacks 0E0S).
 * [Stacks Project, Tag 0E0S](https://stacks.math.columbia.edu/tag/0E0S)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -59,6 +60,7 @@ attribute [-instance] AlgebraicGeometry.RingedSpace.hasDerivedCategoryOXMod
   Stacks.DerivedQCoh.hasDerivedCategoryQuasicoherent
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -89,14 +91,14 @@ theorem isZero_rightDerived_globalSectionsFunctor_structureSheafModule_fiberProd
       (yonedaEquiv_yoneda_map p.value).symm)
   rw [hg]
   exact X.isZero_rightDerived_globalSectionsFunctor_fiberProduct_fieldValuedPoint p _
-    (SheafOfModules.isQuasicoherentOnSite_unit _) hj
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _) hj
 
 /-- **`R¹f_*𝒪_X` is finite locally free (Stacks 0E1J (2))**, for a family of curves with
 `k = H⁰(X_k, 𝒪_{X_k})` on every fibre over a field. -/
 theorem isFiniteLocallyFreeOnSite_firstDirectImage_of_bijective_algebraMap_fibre
     (X : CurveFamily B hZ)
     (h : ∀ p : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj,
-      Function.Bijective (algebraMap p.carrier (Space.globalFunctions B (Spec (.of p.carrier))
+      Function.Bijective (algebraMap p.carrier (Space.globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier))
         p.contained (Space.fibreOverFieldValuedPoint B integerBase hZ X.toBase.hom p)))) :
     SheafOfModules.IsFiniteLocallyFreeOnSite (X.firstDirectImage B hZ) :=
   SheafOfModules.IsFiniteLocallyFreeOnSite.of_iso
@@ -111,7 +113,7 @@ families `a : F ⟶ X`, over `h : S' ⟶ S`, `h^*(R¹f_*𝒪_X) ≅ R¹f'_*𝒪_
 theorem nonempty_modulePullback_firstDirectImage_iso_of_bijective_algebraMap_fibre
     (X : CurveFamily B hZ)
     (h : ∀ p : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj,
-      Function.Bijective (algebraMap p.carrier (Space.globalFunctions B (Spec (.of p.carrier))
+      Function.Bijective (algebraMap p.carrier (Space.globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier))
         p.contained (Space.fibreOverFieldValuedPoint B integerBase hZ X.toBase.hom p))))
     (F : CurveFamily B hZ) (a : F ⟶ X) :
     Nonempty ((Space.modulePullback B integerBase hZ (schemeSpaceMap a.baseMap)).obj
@@ -154,7 +156,7 @@ isomorphism. -/
 theorem isIso_firstDirectImageBaseChangeMap_of_bijective_algebraMap_fibre
     (X : CurveFamily B hZ)
     (h : ∀ p : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj,
-      Function.Bijective (algebraMap p.carrier (Space.globalFunctions B (Spec (.of p.carrier))
+      Function.Bijective (algebraMap p.carrier (Space.globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier))
         p.contained (Space.fibreOverFieldValuedPoint B integerBase hZ X.toBase.hom p))))
     (F : CurveFamily B hZ) (a : F ⟶ X) :
     IsIso (firstDirectImageBaseChangeMap a) := by
@@ -178,7 +180,7 @@ over the field. -/
 theorem bijective_algebraMap_fibre_of_hasUniversallyBijectiveGlobalFunctions
     {X : CurveFamily B hZ} (hX : HasUniversallyBijectiveGlobalFunctions B hZ X)
     (p : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj) :
-    Function.Bijective (algebraMap p.carrier (Space.globalFunctions B (Spec (.of p.carrier))
+    Function.Bijective (algebraMap p.carrier (Space.globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier))
       p.contained (Space.fibreOverFieldValuedPoint B integerBase hZ X.toBase.hom p))) :=
   (Space.bijective_algebraMap_fibreOverFieldValuedPoint_iff B integerBase hZ X.toBase.hom p
     X.total.property (schemeSpace X.base).property).2
@@ -206,14 +208,14 @@ theorem nonempty_modulePullback_firstDirectImage_iso_of_hasUniversallyBijectiveG
 on the fibres over fields (Stacks 0E0S, through Stacks 0DMY (7) for algebraic spaces). -/
 theorem bijective_algebraMap_fibre_of_geometricFibres (X : CurveFamily B hZ)
     (hred : ∀ y : Space.GeometricPoint B integerBase hZ (schemeSpace X.base).obj,
-      Space.HasEtaleLocalProperty B (Spec (.of y.val.carrier)) y.val.contained
+      Space.HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of y.val.carrier)) y.val.contained
         (Space.fibreOverFieldValuedPoint B integerBase hZ X.toBase.hom y.val)
-        (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T))
+        (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T))
     (hconn : ∀ y : Space.GeometricPoint B integerBase hZ (schemeSpace X.base).obj,
-      Space.ConnectedPoints B (Spec (.of y.val.carrier)) y.val.contained
+      Space.ConnectedPoints B (AlgebraicGeometry.Spec (.of y.val.carrier)) y.val.contained
         (Space.fibreOverFieldValuedPoint B integerBase hZ X.toBase.hom y.val))
     (p : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj) :
-    Function.Bijective (algebraMap p.carrier (Space.globalFunctions B (Spec (.of p.carrier))
+    Function.Bijective (algebraMap p.carrier (Space.globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier))
       p.contained (Space.fibreOverFieldValuedPoint B integerBase hZ X.toBase.hom p))) :=
   Space.bijective_algebraMap_globalFunctions_fibre_of_geometricFibres B integerBase hZ
     X.toBase.hom X.total.property (schemeSpace X.base).property hred hconn p _
@@ -226,3 +228,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -43,13 +43,15 @@ renderings of Stacks 03DL(7), and this is one direction of one of them.
 * [Stacks Project, Tag 03DN](https://stacks.math.columbia.edu/tag/03DN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w t
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
 
@@ -59,8 +61,8 @@ a finite global presentation restricts along each of that sieve's arrows by
 `Stacks.SheafOfModules.FinitePresentationTransport.hasFiniteGlobalPresentation_overMap`. -/
 theorem isFinitePresentationOnSite_of_coversTop_hasFiniteGlobalPresentation
     (M : SheafOfModules.{w} R) {K : Type t} (Z : K → C) (hZ : J.CoversTop Z)
-    (hpres : ∀ k, (M.over (Z k)).HasFiniteGlobalPresentation) :
-    M.IsFinitePresentationOnSite := by
+    (hpres : ∀ k, (Stacks.SheafOfModules.HasFiniteGlobalPresentation (M.over (Z k)))) :
+    (IsFinitePresentationOnSite M) := by
   classical
   refine ⟨fun W => ?_⟩
   refine ⟨{g : Over W // (Sieve.ofObjects Z W) g.hom}, fun a => a.val.left, fun a => a.val.hom,
@@ -83,3 +85,4 @@ theorem isFinitePresentationOnSite_of_coversTop_hasFiniteGlobalPresentation
 end SheafOfModules
 
 end
+end Stacks

@@ -57,13 +57,15 @@ affine chart as the dimension of the quotient of the stalk of the curve by the i
 * [Stacks Project, Tag 0B9E](https://stacks.math.columbia.edu/tag/0B9E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Pointwise
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Pointwise
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private theorem finrank_exact_sequence
     {k : Type u} [Field k]
@@ -112,18 +114,18 @@ private theorem finrank_quotient_span_mul
   rwa [← e.restrictScalars k |>.finrank_eq] at hdim
 
 private theorem finrank_sections_eq_sum_stalks
-    (k : Type u) [Field k] (X : Scheme.{u}) [IsAffine X]
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
     [Algebra k Γ(X, ⊤)] [Module.Finite k Γ(X, ⊤)]
     [Fintype (MaximalSpectrum Γ(X, ⊤))] :
     let x (m : MaximalSpectrum Γ(X, ⊤)) :=
-      (isAffineOpen_top X).fromSpec m.toPrimeSpectrum
+      (AlgebraicGeometry.isAffineOpen_top X).fromSpec m.toPrimeSpectrum
     let R (m : MaximalSpectrum Γ(X, ⊤)) : Type u := X.presheaf.stalk (x m)
     letI (m : MaximalSpectrum Γ(X, ⊤)) : Algebra k (R m) :=
       ((X.presheaf.germ ⊤ (x m) (by simp)).hom.comp (algebraMap k Γ(X, ⊤))).toAlgebra
     Module.finrank k Γ(X, ⊤) = ∑ m, Module.finrank k (R m) := by
   dsimp only
   let A := Γ(X, ⊤)
-  let x (m : MaximalSpectrum A) := (isAffineOpen_top X).fromSpec m.toPrimeSpectrum
+  let x (m : MaximalSpectrum A) := (AlgebraicGeometry.isAffineOpen_top X).fromSpec m.toPrimeSpectrum
   let R (m : MaximalSpectrum A) : Type u := X.presheaf.stalk (x m)
   let (m : MaximalSpectrum A) : Algebra A (R m) :=
     (X.presheaf.germ ⊤ (x m) (by simp)).hom.toAlgebra
@@ -133,7 +135,7 @@ private theorem finrank_sections_eq_sum_stalks
     IsScalarTower.of_algebraMap_eq' rfl
   have : IsArtinianRing A := IsArtinianRing.of_finite k A
   have (m : MaximalSpectrum A) : IsLocalization.AtPrime (R m) m.asIdeal :=
-    (isAffineOpen_top X).isLocalization_stalk' m.toPrimeSpectrum (by simp)
+    (AlgebraicGeometry.isAffineOpen_top X).isLocalization_stalk' m.toPrimeSpectrum (by simp)
   let e : A ≃ₐ[A] (∀ m : MaximalSpectrum A, R m) :=
     AlgEquiv.ofBijective (Algebra.ofId A (∀ m : MaximalSpectrum A, R m))
       (MaximalSpectrum.algebraMap_pi_bijective A R)
@@ -148,8 +150,8 @@ private theorem finrank_sections_eq_sum_stalks
     _ = _ := Module.finrank_pi_fintype k
 
 private theorem ker_stalkMap_eq_map_ker_app
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) (hU : IsAffineOpen U)
-    (hV : IsAffineOpen (f ⁻¹ᵁ U)) (hsurj : Function.Surjective (f.app U))
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
+    (hV : AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ U)) (hsurj : Function.Surjective (f.app U))
     (x : X) (hx : f x ∈ U) :
     RingHom.ker (f.stalkMap x).hom =
       (RingHom.ker (f.app U).hom).map (Y.presheaf.germ U (f x) hx).hom := by
@@ -160,8 +162,8 @@ private theorem ker_stalkMap_eq_map_ker_app
   let p := hU.primeIdealOf ⟨f x, hx⟩
   let q := hV.primeIdealOf ⟨x, hx⟩
   have hp : q.asIdeal.comap (f.app U).hom = p.asIdeal := by
-    simpa [p, q, Scheme.Hom.appLE_eq_app] using congrArg PrimeSpectrum.asIdeal
-      (IsAffineOpen.comap_primeIdealOf_appLE U hU (f ⁻¹ᵁ U) hV le_rfl hx)
+    simpa [p, q, AlgebraicGeometry.Scheme.Hom.appLE_eq_app] using congrArg PrimeSpectrum.asIdeal
+      (AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE U hU (f ⁻¹ᵁ U) hV le_rfl hx)
   have hT : Submonoid.map (f.app U).hom p.asIdeal.primeCompl =
       q.asIdeal.primeCompl := by
     simpa only [hp] using
@@ -177,7 +179,7 @@ private theorem ker_stalkMap_eq_map_ker_app
   rfl
 
 private theorem ker_subscheme_stalkMap
-    {X : Scheme.{u}} (I : X.IdealSheafData) (U : X.affineOpens)
+    {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (U : X.affineOpens)
     (x : I.subscheme) (hx : I.subschemeι x ∈ (U : X.Opens)) :
     RingHom.ker (I.subschemeι.stalkMap x).hom =
       (I.ideal U).map (X.presheaf.germ U (I.subschemeι x) hx).hom := by
@@ -186,7 +188,7 @@ private theorem ker_subscheme_stalkMap
     I.ker_subschemeι_app U]
 
 private theorem exists_subscheme_stalk_quotientEquiv
-    {X : Scheme.{u}} (I : X.IdealSheafData) (U : X.affineOpens)
+    {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (U : X.affineOpens)
     (x : I.subscheme) (hx : I.subschemeι x ∈ (U : X.Opens)) :
     ∃ e : (X.presheaf.stalk (I.subschemeι x) ⧸
         (I.ideal U).map (X.presheaf.germ U (I.subschemeι x) hx).hom) ≃+*
@@ -197,12 +199,12 @@ private theorem exists_subscheme_stalk_quotientEquiv
     (RingHom.quotientKerEquivOfSurjective (I.subschemeι.stalkMap_surjective x))
   exact ⟨e, fun a => by simp [e]⟩
 
-private theorem isRegular_restrict_affine {X : Scheme.{u}} {U V : X.affineOpens}
+private theorem isRegular_restrict_affine {X : AlgebraicGeometry.Scheme.{u}} {U V : X.affineOpens}
     (h : (U : X.Opens) ≤ V.val) (f : Γ(X, V)) (hf : _root_.IsRegular f) :
     _root_.IsRegular ((X.presheaf.map (homOfLE h).op) f) :=
   isRegular_map_of_flat _ ((𝟙 X : X ⟶ X).flat_appLE V.property U.property h) hf
 
-private theorem isRegular_germ_of_affine {X : Scheme.{u}} (U : X.affineOpens)
+private theorem isRegular_germ_of_affine {X : AlgebraicGeometry.Scheme.{u}} (U : X.affineOpens)
     (x : X) (hx : x ∈ U.val) {a : Γ(X, U.val)} (ha : _root_.IsRegular a) :
     _root_.IsRegular ((X.presheaf.germ U.val x hx).hom a) := by
   let p : PrimeSpectrum Γ(X, U.val) := U.property.primeIdealOf ⟨x, hx⟩
@@ -216,7 +218,7 @@ private theorem isRegular_germ_of_affine {X : Scheme.{u}} (U : X.affineOpens)
   exact isRegular_map_of_flat _ (RingHom.flat_algebraMap_iff.mpr hflat) ha
 
 private theorem exists_common_affine_generators
-    {X : Scheme.{u}} (I J : X.IdealSheafData)
+    {X : AlgebraicGeometry.Scheme.{u}} (I J : X.IdealSheafData)
     (hI : Stacks.Divisors.IsEffectiveCartierDivisor I)
     (hJ : Stacks.Divisors.IsEffectiveCartierDivisor J) (x : X) :
     ∃ U : X.affineOpens, x ∈ (U : X.Opens) ∧
@@ -243,7 +245,7 @@ private theorem exists_common_affine_generators
 /-- The global sections of a scheme finite over a field are finite-dimensional. -/
 private alias finite_global_sections_over_field := finite_globalSections
 
-private theorem surjective_coprod_desc_of_comp_subschemeι {X : Scheme.{u}}
+private theorem surjective_coprod_desc_of_comp_subschemeι {X : AlgebraicGeometry.Scheme.{u}}
     (I J : X.IdealSheafData) (iI : I.subscheme ⟶ (I * J).subscheme)
     (iJ : J.subscheme ⟶ (I * J).subscheme)
     (hiI : iI ≫ (I * J).subschemeι = I.subschemeι)
@@ -252,10 +254,10 @@ private theorem surjective_coprod_desc_of_comp_subschemeι {X : Scheme.{u}}
   intro z
   have hx : (I * J).subschemeι z ∈ (I * J).support := by
     change (I * J).subschemeι z ∈ ((I * J).support : Set X)
-    rw [← Scheme.IdealSheafData.range_subschemeι]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
     exact ⟨z, rfl⟩
   have hx : (I * J).subschemeι z ∈ I.support ⊔ J.support := by
-    simpa only [Scheme.IdealSheafData.support_mul] using hx
+    simpa only [AlgebraicGeometry.Scheme.IdealSheafData.support_mul] using hx
   change (I * J).subschemeι z ∈
     ((I.support ⊔ J.support : TopologicalSpace.Closeds X) : Set X) at hx
   rw [TopologicalSpace.Closeds.coe_sup] at hx
@@ -265,7 +267,7 @@ private theorem surjective_coprod_desc_of_comp_subschemeι {X : Scheme.{u}}
     refine ⟨(coprod.inl : I.subscheme ⟶ I.subscheme ⨿ J.subscheme) y, ?_⟩
     change (coprod.inl ≫ coprod.desc iI iJ) y = z
     rw [coprod.inl_desc]
-    apply Scheme.Hom.injective (I * J).subschemeι
+    apply AlgebraicGeometry.Scheme.Hom.injective (I * J).subschemeι
     change (iI ≫ (I * J).subschemeι) y = (I * J).subschemeι z
     rwa [hiI]
   · obtain ⟨y, hy⟩ : (I * J).subschemeι z ∈ Set.range J.subschemeι :=
@@ -273,35 +275,35 @@ private theorem surjective_coprod_desc_of_comp_subschemeι {X : Scheme.{u}}
     refine ⟨(coprod.inr : J.subscheme ⟶ I.subscheme ⨿ J.subscheme) y, ?_⟩
     change (coprod.inr ≫ coprod.desc iI iJ) y = z
     rw [coprod.inr_desc]
-    apply Scheme.Hom.injective (I * J).subschemeι
+    apply AlgebraicGeometry.Scheme.Hom.injective (I * J).subschemeι
     change (iJ ≫ (I * J).subschemeι) y = (I * J).subschemeι z
     rwa [hiJ]
 
 /-- A locally quasi-finite morphism `g`, locally of finite type, is finite as soon as `p ≫ g` is
 finite for some finite surjective morphism `p`. -/
-private theorem isFinite_of_surjective_of_isFinite_comp {Y Z S : Scheme.{u}} (p : Y ⟶ Z) (g : Z ⟶ S)
-    [Surjective p] [IsFinite p] [IsFinite (p ≫ g)] [LocallyOfFiniteType g]
-    [LocallyQuasiFinite g] : IsFinite g := by
-  have hUC : UniversallyClosed g := UniversallyClosed.of_comp_surjective p g
-  have hsep : IsSeparated (Over.mk g).hom := by
+private theorem isFinite_of_surjective_of_isFinite_comp {Y Z S : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ Z) (g : Z ⟶ S)
+    [AlgebraicGeometry.Surjective p] [AlgebraicGeometry.IsFinite p] [AlgebraicGeometry.IsFinite (p ≫ g)] [AlgebraicGeometry.LocallyOfFiniteType g]
+    [AlgebraicGeometry.LocallyQuasiFinite g] : AlgebraicGeometry.IsFinite g := by
+  have hUC : AlgebraicGeometry.UniversallyClosed g := AlgebraicGeometry.UniversallyClosed.of_comp_surjective p g
+  have hsep : AlgebraicGeometry.IsSeparated (Over.mk g).hom := by
     let e : Over.mk (p ≫ g) ⟶ Over.mk g := Over.homMk p rfl
-    have : Surjective e.left := inferInstanceAs (Surjective p)
-    have : UniversallyClosed e.left := inferInstanceAs (UniversallyClosed p)
-    have : IsFinite (Over.mk (p ≫ g)).hom := ‹IsFinite (p ≫ g)›
-    have : IsSeparated (Over.mk (p ≫ g)).hom := inferInstance
+    have : AlgebraicGeometry.Surjective e.left := inferInstanceAs (AlgebraicGeometry.Surjective p)
+    have : AlgebraicGeometry.UniversallyClosed e.left := inferInstanceAs (AlgebraicGeometry.UniversallyClosed p)
+    have : AlgebraicGeometry.IsFinite (Over.mk (p ≫ g)).hom := ‹AlgebraicGeometry.IsFinite (p ≫ g)›
+    have : AlgebraicGeometry.IsSeparated (Over.mk (p ≫ g)).hom := inferInstance
     exact AlgebraicGeometry.isSeparated_of_surjective_universallyClosed e
-  have : IsSeparated g := hsep
-  have : IsProper g := (isProper_iff g).2 ⟨hsep, hUC, inferInstance⟩
-  exact IsFinite.of_isProper_of_locallyQuasiFinite g
+  have : AlgebraicGeometry.IsSeparated g := hsep
+  have : AlgebraicGeometry.IsProper g := (AlgebraicGeometry.isProper_iff g).2 ⟨hsep, hUC, inferInstance⟩
+  exact AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite g
 
 /-- A finite locally free morphism is finite. -/
-private theorem isFinite_of_isFiniteLocallyFree {X S : Scheme.{u}} (g : X ⟶ S)
-    [Stacks.Morphisms.IsFiniteLocallyFree g] : IsFinite g :=
+private theorem isFinite_of_isFiniteLocallyFree {X S : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ S)
+    [Stacks.Morphisms.IsFiniteLocallyFree g] : AlgebraicGeometry.IsFinite g :=
   ((Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation g).1
     inferInstance).1
 
-private theorem product_isFiniteLocallyFree {X S : Scheme.{u}}
-    (f : X ⟶ S) [SmoothOfRelativeDimension 1 f]
+private theorem product_isFiniteLocallyFree {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.SmoothOfRelativeDimension 1 f]
     (I J : X.IdealSheafData) (d₁ d₂ : ℕ)
     [Stacks.Morphisms.IsFiniteLocallyFreeOfRank (I.subschemeι ≫ f) d₁]
     [Stacks.Morphisms.IsFiniteLocallyFreeOfRank (J.subschemeι ≫ f) d₂] :
@@ -317,91 +319,91 @@ private theorem product_isFiniteLocallyFree {X S : Scheme.{u}}
   let iI : I.subscheme ⟶ (I * J).subscheme :=
     I.subschemeMap (I * J) (𝟙 X) (by
       intro U
-      simp only [Scheme.IdealSheafData.map_id, Scheme.IdealSheafData.ideal_mul]
+      simp only [AlgebraicGeometry.Scheme.IdealSheafData.map_id, AlgebraicGeometry.Scheme.IdealSheafData.ideal_mul]
       exact Ideal.mul_le_left)
   let iJ : J.subscheme ⟶ (I * J).subscheme :=
     J.subschemeMap (I * J) (𝟙 X) (by
       intro U
-      simp only [Scheme.IdealSheafData.map_id, Scheme.IdealSheafData.ideal_mul]
+      simp only [AlgebraicGeometry.Scheme.IdealSheafData.map_id, AlgebraicGeometry.Scheme.IdealSheafData.ideal_mul]
       exact Ideal.mul_le_right)
   have hiI : iI ≫ (I * J).subschemeι = I.subschemeι :=
-    Scheme.IdealSheafData.subschemeMap_subschemeι I (I * J) (𝟙 X) _
+    AlgebraicGeometry.Scheme.IdealSheafData.subschemeMap_subschemeι I (I * J) (𝟙 X) _
   have hiJ : iJ ≫ (I * J).subschemeι = J.subschemeι :=
-    Scheme.IdealSheafData.subschemeMap_subschemeι J (I * J) (𝟙 X) _
-  have : IsClosedImmersion (iI ≫ (I * J).subschemeι) := by
+    AlgebraicGeometry.Scheme.IdealSheafData.subschemeMap_subschemeι J (I * J) (𝟙 X) _
+  have : AlgebraicGeometry.IsClosedImmersion (iI ≫ (I * J).subschemeι) := by
     rw [hiI]
     infer_instance
-  have : IsClosedImmersion (iJ ≫ (I * J).subschemeι) := by
+  have : AlgebraicGeometry.IsClosedImmersion (iJ ≫ (I * J).subschemeι) := by
     rw [hiJ]
     infer_instance
-  have : IsClosedImmersion iI := IsClosedImmersion.of_comp_isClosedImmersion iI (I * J).subschemeι
-  have : IsClosedImmersion iJ := IsClosedImmersion.of_comp_isClosedImmersion iJ (I * J).subschemeι
-  have : IsFinite iI := inferInstance
-  have : IsFinite iJ := inferInstance
-  have : IsFinite (coprod.desc iI iJ) := inferInstance
-  have : Surjective (coprod.desc iI iJ) :=
+  have : AlgebraicGeometry.IsClosedImmersion iI := AlgebraicGeometry.IsClosedImmersion.of_comp_isClosedImmersion iI (I * J).subschemeι
+  have : AlgebraicGeometry.IsClosedImmersion iJ := AlgebraicGeometry.IsClosedImmersion.of_comp_isClosedImmersion iJ (I * J).subschemeι
+  have : AlgebraicGeometry.IsFinite iI := inferInstance
+  have : AlgebraicGeometry.IsFinite iJ := inferInstance
+  have : AlgebraicGeometry.IsFinite (coprod.desc iI iJ) := inferInstance
+  have : AlgebraicGeometry.Surjective (coprod.desc iI iJ) :=
     ⟨surjective_coprod_desc_of_comp_subschemeι I J iI iJ hiI hiJ⟩
-  have : IsFinite (I.subschemeι ≫ f) := isFinite_of_isFiniteLocallyFree _
-  have : IsFinite (J.subschemeι ≫ f) := isFinite_of_isFiniteLocallyFree _
-  have : IsFinite (coprod.desc iI iJ ≫ (I * J).subschemeι ≫ f) := by
+  have : AlgebraicGeometry.IsFinite (I.subschemeι ≫ f) := isFinite_of_isFiniteLocallyFree _
+  have : AlgebraicGeometry.IsFinite (J.subschemeι ≫ f) := isFinite_of_isFiniteLocallyFree _
+  have : AlgebraicGeometry.IsFinite (coprod.desc iI iJ ≫ (I * J).subschemeι ≫ f) := by
     rw [← Category.assoc, coprod.desc_comp, hiI, hiJ, coprod.desc_comp]
     infer_instance
-  have : LocallyOfFiniteType ((I * J).subschemeι ≫ f) := hIJ'.1
-  have : LocallyQuasiFinite ((I * J).subschemeι ≫ f) := hIJ'.2.1
+  have : AlgebraicGeometry.LocallyOfFiniteType ((I * J).subschemeι ≫ f) := hIJ'.1
+  have : AlgebraicGeometry.LocallyQuasiFinite ((I * J).subschemeι ≫ f) := hIJ'.2.1
   exact (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation _).2
     ⟨isFinite_of_surjective_of_isFinite_comp (coprod.desc iI iJ) _, hIJ'.2.2.1, hIJ'.2.2.2⟩
 
-private noncomputable abbrev sectionAlgebra {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) : Algebra k Γ(X, ⊤) :=
-  ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+private noncomputable abbrev sectionAlgebra {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) : Algebra k Γ(X, ⊤) :=
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
 
-private noncomputable abbrev stalkAlgebra {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (x : X) : Algebra k (X.presheaf.stalk x) :=
+private noncomputable abbrev stalkAlgebra {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) : Algebra k (X.presheaf.stalk x) :=
   ((X.presheaf.germ ⊤ x (by simp)).hom.comp
-    (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom)).toAlgebra
+    (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom)).toAlgebra
 
-private noncomputable def localDegree {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (I : X.IdealSheafData) (x : X) : ℕ := by
+private noncomputable def localDegree {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (I : X.IdealSheafData) (x : X) : ℕ := by
   classical
   exact if hx : x ∈ I.supportSet then
     let := stalkAlgebra (I.subschemeι ≫ f) ⟨x, hx⟩
     Module.finrank k (I.subscheme.presheaf.stalk ⟨x, hx⟩)
   else 0
 
-private theorem finrank_sections_eq_of_rank {k : Type u} [Field k] {Z : Scheme.{u}}
-    (g : Z ⟶ Spec (.of k)) (r : ℕ) [IsFinite g]
+private theorem finrank_sections_eq_of_rank {k : Type u} [Field k] {Z : AlgebraicGeometry.Scheme.{u}}
+    (g : Z ⟶ AlgebraicGeometry.Spec (.of k)) (r : ℕ) [AlgebraicGeometry.IsFinite g]
     [Stacks.Morphisms.IsFiniteLocallyFreeOfRank g r] :
     letI := sectionAlgebra g
     Module.finrank k Γ(Z, ⊤) = r :=
   (isFiniteLocallyFreeOfRank_iff_finrank_eq g r).1 inferInstance
 
-private theorem stalkMap_algebraMap {k : Type u} [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (i : Y ⟶ X) (y : Y) (a : k) :
+private theorem stalkMap_algebraMap {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (i : Y ⟶ X) (y : Y) (a : k) :
     letI := stalkAlgebra f (i y)
     letI := stalkAlgebra (i ≫ f) y
     i.stalkMap y (algebraMap k (X.presheaf.stalk (i y)) a) =
       algebraMap k (Y.presheaf.stalk y) a := by
   change i.stalkMap y (X.presheaf.germ ⊤ (i y) (by simp)
-    (f.appTop ((Scheme.ΓSpecIso (.of k)).inv a))) =
+    (f.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv a))) =
       Y.presheaf.germ ⊤ y (by simp)
-        (i.appTop (f.appTop ((Scheme.ΓSpecIso (.of k)).inv a)))
+        (i.appTop (f.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv a)))
   exact i.germ_stalkMap_apply ⊤ y (by simp) _
 
-private theorem map_ideal_germ_eq_top_of_notMem_supportSet {X : Scheme.{u}}
+private theorem map_ideal_germ_eq_top_of_notMem_supportSet {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (U : X.affineOpens) (x : X) (hxU : x ∈ U.val)
     (hx : x ∉ I.supportSet) :
     (I.ideal U).map (X.presheaf.germ U x hxU).hom = ⊤ := by
   have hz : x ∉ X.zeroLocus (U := U.val) (I.ideal U) :=
     mt (I.mem_supportSet_iff_of_mem hxU).mpr hx
-  simp only [Scheme.mem_zeroLocus_iff, SetLike.mem_coe] at hz
+  simp only [AlgebraicGeometry.Scheme.mem_zeroLocus_iff, SetLike.mem_coe] at hz
   push Not at hz
   obtain ⟨a, ha, hxa⟩ := hz
   exact Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem _ ha)
     ((X.mem_basicOpen a x hxU).mp hxa)
 
 private theorem nonempty_stalk_quotient_algEquiv
-    {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (I : X.IdealSheafData)
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (I : X.IdealSheafData)
     (U : X.affineOpens) (x : X) (hxU : x ∈ U.val) (hx : x ∈ I.supportSet) :
     letI := stalkAlgebra f x
     letI := stalkAlgebra (I.subschemeι ≫ f) (⟨x, hx⟩ : I.subscheme)
@@ -414,8 +416,8 @@ private theorem nonempty_stalk_quotient_algEquiv
   exact ⟨AlgEquiv.ofCommutes e fun a => (he _).trans (stalkMap_algebraMap f I.subschemeι y a)⟩
 
 private theorem localDegree_eq_finrank_quotient
-    {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (I : X.IdealSheafData)
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (I : X.IdealSheafData)
     (U : X.affineOpens) (x : X) (hxU : x ∈ U.val) :
     letI := stalkAlgebra f x
     localDegree f I x = Module.finrank k
@@ -433,62 +435,62 @@ private theorem localDegree_eq_finrank_quotient
     exact (Module.finrank_zero_of_subsingleton (R := k)).symm
 
 private theorem finrank_sections_eq_finsum_stalks
-    {k : Type u} [Field k] {Y : Scheme.{u}}
-    (g : Y ⟶ Spec (.of k)) [IsFinite g] :
+    {k : Type u} [Field k] {Y : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsFinite g] :
     letI := sectionAlgebra g
     Module.finrank k Γ(Y, ⊤) = ∑ᶠ y : Y,
       letI := stalkAlgebra g y
       Module.finrank k (Y.presheaf.stalk y) := by
   classical
   let := sectionAlgebra g
-  have : IsAffine Y := isAffine_of_isAffineHom g
+  have : AlgebraicGeometry.IsAffine Y := AlgebraicGeometry.isAffine_of_isAffineHom g
   have : Module.Finite k Γ(Y, ⊤) := finite_global_sections_over_field g
   have : IsArtinianRing Γ(Y, ⊤) := IsArtinianRing.of_finite k _
   let : Fintype (MaximalSpectrum Γ(Y, ⊤)) := Fintype.ofFinite _
-  have hb : Function.Bijective ((isAffineOpen_top Y).fromSpec) := by
-    rw [IsAffineOpen.fromSpec_top]
-    exact (Scheme.homeoOfIso Y.isoSpec.symm).bijective
+  have hb : Function.Bijective ((AlgebraicGeometry.isAffineOpen_top Y).fromSpec) := by
+    rw [AlgebraicGeometry.IsAffineOpen.fromSpec_top]
+    exact (AlgebraicGeometry.Scheme.homeoOfIso Y.isoSpec.symm).bijective
   let e : MaximalSpectrum Γ(Y, ⊤) ≃ Y := Equiv.ofBijective
-    (fun m => (isAffineOpen_top Y).fromSpec m.toPrimeSpectrum)
+    (fun m => (AlgebraicGeometry.isAffineOpen_top Y).fromSpec m.toPrimeSpectrum)
     (hb.comp IsArtinianRing.primeSpectrumEquivMaximalSpectrum.symm.bijective)
   rw [finrank_sections_eq_sum_stalks k Y, ← finsum_comp_equiv e, finsum_eq_sum_of_fintype]
   rfl
 
 private theorem finite_points_over_field
-    {k : Type u} [Field k] {Y : Scheme.{u}}
-    (g : Y ⟶ Spec (.of k)) [IsFinite g] : Finite Y := by
+    {k : Type u} [Field k] {Y : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsFinite g] : Finite Y := by
   let := sectionAlgebra g
-  have : IsAffine Y := isAffine_of_isAffineHom g
+  have : AlgebraicGeometry.IsAffine Y := AlgebraicGeometry.isAffine_of_isAffineHom g
   have : Module.Finite k Γ(Y, ⊤) := finite_global_sections_over_field g
   have : IsArtinianRing Γ(Y, ⊤) := IsArtinianRing.of_finite k _
   exact Finite.of_equiv (PrimeSpectrum Γ(Y, ⊤))
-    (Scheme.homeoOfIso Y.isoSpec.symm).toEquiv
+    (AlgebraicGeometry.Scheme.homeoOfIso Y.isoSpec.symm).toEquiv
 
 private theorem finite_stalk_over_field
-    {k : Type u} [Field k] {Y : Scheme.{u}}
-    (g : Y ⟶ Spec (.of k)) [IsFinite g] (y : Y) :
+    {k : Type u} [Field k] {Y : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsFinite g] (y : Y) :
     letI := stalkAlgebra g y
     Module.Finite k (Y.presheaf.stalk y) := by
   let := sectionAlgebra g
   let := stalkAlgebra g y
-  have : IsAffine Y := isAffine_of_isAffineHom g
+  have : AlgebraicGeometry.IsAffine Y := AlgebraicGeometry.isAffine_of_isAffineHom g
   have : Module.Finite k Γ(Y, ⊤) := finite_global_sections_over_field g
   have : IsArtinianRing Γ(Y, ⊤) := IsArtinianRing.of_finite k _
   let : Algebra Γ(Y, ⊤) (Y.presheaf.stalk y) :=
     (Y.presheaf.germ ⊤ y (by simp)).hom.toAlgebra
   have : IsScalarTower k Γ(Y, ⊤) (Y.presheaf.stalk y) :=
     IsScalarTower.of_algebraMap_eq' rfl
-  let p := (isAffineOpen_top Y).primeIdealOf ⟨y, by simp⟩
+  let p := (AlgebraicGeometry.isAffineOpen_top Y).primeIdealOf ⟨y, by simp⟩
   have : IsLocalization.AtPrime (Y.presheaf.stalk y) p.asIdeal :=
-    (isAffineOpen_top Y).isLocalization_stalk ⟨y, by simp⟩
+    (AlgebraicGeometry.isAffineOpen_top Y).isLocalization_stalk ⟨y, by simp⟩
   exact Module.Finite.of_surjective
     ((Algebra.linearMap Γ(Y, ⊤) (Y.presheaf.stalk y)).restrictScalars k)
     (IsArtinianRing.localization_surjective p.asIdeal.primeCompl (Y.presheaf.stalk y))
 
 private theorem finite_stalk_quotient
-    {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (I : X.IdealSheafData)
-    [IsFinite (I.subschemeι ≫ f)]
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (I : X.IdealSheafData)
+    [AlgebraicGeometry.IsFinite (I.subschemeι ≫ f)]
     (U : X.affineOpens) (x : X) (hxU : x ∈ U.val) :
     letI := stalkAlgebra f x
     Module.Finite k
@@ -506,13 +508,13 @@ private theorem finite_stalk_quotient
     infer_instance
 
 private theorem localDegree_hasFiniteSupport
-    {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (I : X.IdealSheafData)
-    [IsFinite (I.subschemeι ≫ f)] : (localDegree f I).HasFiniteSupport := by
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (I : X.IdealSheafData)
+    [AlgebraicGeometry.IsFinite (I.subschemeι ≫ f)] : (localDegree f I).HasFiniteSupport := by
   have : Finite I.subscheme := finite_points_over_field (I.subschemeι ≫ f)
   have hfin : I.supportSet.Finite := by
     rw [show I.supportSet = (I.support : Set X) from
-      Set.ext fun _ => Scheme.IdealSheafData.mem_supportSet_iff_mem_support]
+      Set.ext fun _ => AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support]
     simpa only [I.range_subschemeι] using Set.finite_range I.subschemeι
   apply hfin.subset
   intro x hx
@@ -520,17 +522,17 @@ private theorem localDegree_hasFiniteSupport
   exact hx (by simp [localDegree, hn])
 
 private theorem localDegree_mul
-    {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (I J : X.IdealSheafData)
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (I J : X.IdealSheafData)
     (hI : Stacks.Divisors.IsEffectiveCartierDivisor I)
     (hJ : Stacks.Divisors.IsEffectiveCartierDivisor J)
-    [IsFinite ((I * J).subschemeι ≫ f)] (x : X) :
+    [AlgebraicGeometry.IsFinite ((I * J).subschemeι ≫ f)] (x : X) :
     localDegree f (I * J) x = localDegree f I x + localDegree f J x := by
   obtain ⟨U, hxU, a, b, ha, hb, hIa, hJb⟩ := exists_common_affine_generators I J hI hJ x
   let := stalkAlgebra f x
   let ρ := (X.presheaf.germ U x hxU).hom
   have hIJ : ((I * J).ideal U).map ρ = Ideal.span {ρ a * ρ b} := by
-    simp [Scheme.IdealSheafData.ideal_mul, hIa, hJb, Ideal.span_singleton_mul_span_singleton,
+    simp [AlgebraicGeometry.Scheme.IdealSheafData.ideal_mul, hIa, hJb, Ideal.span_singleton_mul_span_singleton,
       Ideal.map_span]
   have hI' : (I.ideal U).map ρ = Ideal.span {ρ a} := by simp [hIa, Ideal.map_span]
   have hJ' : (J.ideal U).map ρ = Ideal.span {ρ b} := by simp [hJb, Ideal.map_span]
@@ -548,9 +550,9 @@ private theorem localDegree_mul
     (isRegular_iff_mem_nonZeroDivisors.mp (isRegular_germ_of_affine U x hxU hb))
 
 private theorem finrank_sections_eq_finsum_localDegree
-    {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (I : X.IdealSheafData)
-    [IsFinite (I.subschemeι ≫ f)] :
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (I : X.IdealSheafData)
+    [AlgebraicGeometry.IsFinite (I.subschemeι ≫ f)] :
     letI := sectionAlgebra (I.subschemeι ≫ f)
     Module.finrank k Γ(I.subscheme, ⊤) = ∑ᶠ x, localDegree f I x := by
   classical
@@ -569,14 +571,14 @@ private theorem finrank_sections_eq_finsum_localDegree
       by_cases hx : x ∈ I.supportSet <;> simp [hx, localDegree]
 
 private theorem isFiniteLocallyFreeOfRank_of_fibers
-    {Y S : Scheme.{u}} (g : Y ⟶ S) [Stacks.Morphisms.IsFiniteLocallyFree g]
+    {Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S) [Stacks.Morphisms.IsFiniteLocallyFree g]
     (r : ℕ) (h : ∀ s, Stacks.Morphisms.IsFiniteLocallyFreeOfRank
       (g.fiberToSpecResidueField s) r) : Stacks.Morphisms.IsFiniteLocallyFreeOfRank g r := by
   obtain ⟨hfin, hflat, -⟩ :=
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation g).1
       inferInstance
-  have _ : IsFinite g := hfin
-  have _ : Flat g := hflat
+  have _ : AlgebraicGeometry.IsFinite g := hfin
+  have _ : AlgebraicGeometry.Flat g := hflat
   refine (Stacks.Morphisms.isFiniteLocallyFreeOfRank_iff_forall_finrank_eq g r).2 fun s => ?_
   have hs : Stacks.Morphisms.IsFiniteLocallyFreeOfRank
     (g.fiberToSpecResidueField s) r := h s
@@ -584,23 +586,23 @@ private theorem isFiniteLocallyFreeOfRank_of_fibers
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
       (g.fiberToSpecResidueField s)).1
       (Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ r)
-  have _ : IsFinite (g.fiberToSpecResidueField s) := hfin'
-  have _ : Flat (g.fiberToSpecResidueField s) := hflat'
-  let y : Spec (S.residueField s) := IsLocalRing.closedPoint (S.residueField s)
+  have _ : AlgebraicGeometry.IsFinite (g.fiberToSpecResidueField s) := hfin'
+  have _ : AlgebraicGeometry.Flat (g.fiberToSpecResidueField s) := hflat'
+  let y : AlgebraicGeometry.Spec (S.residueField s) := IsLocalRing.closedPoint (S.residueField s)
   have h₁ : (g.fiberToSpecResidueField s).finrank y = r :=
     (Stacks.Morphisms.isFiniteLocallyFreeOfRank_iff_forall_finrank_eq
       (g.fiberToSpecResidueField s) r).1 (h s) y
   have h₂ : (g.fiberToSpecResidueField s).finrank y =
       g.finrank (S.fromSpecResidueField s y) :=
-    Scheme.Hom.finrank_of_isPullback _ _ _ _ (IsPullback.of_hasPullback _ _) y
-  rw [Scheme.fromSpecResidueField_apply] at h₂
+    AlgebraicGeometry.Scheme.Hom.finrank_of_isPullback _ _ _ _ (IsPullback.of_hasPullback _ _) y
+  rw [AlgebraicGeometry.Scheme.fromSpecResidueField_apply] at h₂
   exact h₂.symm.trans h₁
 
 /-- Base changing a closed subscheme: along a cartesian square, the structure morphism of the
 closed subscheme cut out by the inverse image ideal sheaf is the base change of the structure
 morphism of the closed subscheme cut out by the original ideal sheaf. -/
 public theorem exists_isPullback_subschemeι_baseChange
-    {X S X' S' : Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S'}
+    {X S X' S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S'}
     {g' : X' ⟶ X} {g : S' ⟶ S} (sq : IsPullback g' f' f g)
     (I : X.IdealSheafData) :
     ∃ a : (I.comap g').subscheme ⟶ I.subscheme,
@@ -616,8 +618,8 @@ public theorem exists_isPullback_subschemeι_baseChange
   exact ⟨a, hs.flip.paste_vert sq⟩
 
 private theorem isFiniteLocallyFreeOfRank_mul_of_field
-    {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [SmoothOfRelativeDimension 1 f]
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.SmoothOfRelativeDimension 1 f]
     (I J : X.IdealSheafData) (d₁ d₂ : ℕ)
     [Stacks.Morphisms.IsFiniteLocallyFreeOfRank (I.subschemeι ≫ f) d₁]
     [Stacks.Morphisms.IsFiniteLocallyFreeOfRank (J.subschemeι ≫ f) d₂] :
@@ -628,9 +630,9 @@ private theorem isFiniteLocallyFreeOfRank_mul_of_field
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ d₂
   have : Stacks.Morphisms.IsFiniteLocallyFree ((I * J).subschemeι ≫ f) :=
     product_isFiniteLocallyFree f I J d₁ d₂
-  have : IsFinite (I.subschemeι ≫ f) := isFinite_of_isFiniteLocallyFree _
-  have : IsFinite (J.subschemeι ≫ f) := isFinite_of_isFiniteLocallyFree _
-  have : IsFinite ((I * J).subschemeι ≫ f) := isFinite_of_isFiniteLocallyFree _
+  have : AlgebraicGeometry.IsFinite (I.subschemeι ≫ f) := isFinite_of_isFiniteLocallyFree _
+  have : AlgebraicGeometry.IsFinite (J.subschemeι ≫ f) := isFinite_of_isFiniteLocallyFree _
+  have : AlgebraicGeometry.IsFinite ((I * J).subschemeι ≫ f) := isFinite_of_isFiniteLocallyFree _
   have hI := (isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree f I).1
   have hJ := (isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree f J).1
   refine (isFiniteLocallyFreeOfRank_iff_finrank_eq ((I * J).subschemeι ≫ f) (d₁ + d₂)).2 ?_
@@ -651,7 +653,7 @@ locally free over `S` of degrees `d₁` and `d₂`. The sum of the two divisors,
 product `I * J`, is finite locally free over `S` of degree `d₁ + d₂`. -/
 @[stacks 0B9E]
 theorem isFiniteLocallyFreeOfRank_mul
-    {X S : Scheme.{u}} (f : X ⟶ S) [SmoothOfRelativeDimension 1 f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.SmoothOfRelativeDimension 1 f]
     (I J : X.IdealSheafData) (d₁ d₂ : ℕ)
     [Stacks.Morphisms.IsFiniteLocallyFreeOfRank (I.subschemeι ≫ f) d₁]
     [Stacks.Morphisms.IsFiniteLocallyFreeOfRank (J.subschemeι ≫ f) d₂] :
@@ -670,9 +672,9 @@ theorem isFiniteLocallyFreeOfRank_mul
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank.of_isPullback hI
   have hJrank : Stacks.Morphisms.IsFiniteLocallyFreeOfRank ((J.comap g').subschemeι ≫ f') d₂ :=
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank.of_isPullback hJ
-  have : MorphismProperty.IsStableUnderBaseChange (@SmoothOfRelativeDimension 1) :=
-    smoothOfRelativeDimension_isStableUnderBaseChange 1
-  have hsm : SmoothOfRelativeDimension 1 f' :=
+  have : MorphismProperty.IsStableUnderBaseChange (@AlgebraicGeometry.SmoothOfRelativeDimension 1) :=
+    AlgebraicGeometry.smoothOfRelativeDimension_isStableUnderBaseChange 1
+  have hsm : AlgebraicGeometry.SmoothOfRelativeDimension 1 f' :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback sq inferInstance
   have hd : Stacks.Morphisms.IsFiniteLocallyFreeOfRank
       (((I * J).comap g').subschemeι ≫ f') (d₁ + d₂) := by
@@ -683,10 +685,11 @@ theorem isFiniteLocallyFreeOfRank_mul
       (((I * J).subschemeι ≫ f).fiberToSpecResidueField s)
       (((I * J).comap g').subschemeι ≫ f') (𝟙 _) :=
     IsPullback.of_horiz_isIso ⟨by
-      simpa only [Category.comp_id, Scheme.Hom.fiberToSpecResidueField]
+      simpa only [Category.comp_id, AlgebraicGeometry.Scheme.Hom.fiberToSpecResidueField]
         using hD.isoPullback_inv_snd⟩
   exact Stacks.Morphisms.IsFiniteLocallyFreeOfRank.of_isPullback he
 
 end AlgebraicGeometry
 
 end
+end Stacks

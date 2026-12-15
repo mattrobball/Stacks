@@ -33,6 +33,7 @@ public import Mathlib.Topology.Sheaves.Init
 @[expose] public section
 
 
+namespace Stacks
 open UniqueFactorizationMonoid
 
 /-- The property that every nonzero ideal of `R` can be written as a product
@@ -74,3 +75,4 @@ theorem hasUniquePrimeIdealFactorization_of_isDedekindDomain
     (by rw [hProd, Ideal.prod_normalizedFactors_eq_self hI]; exact Associated.rfl)).mono
     fun _ _ _ _ h => associated_iff_eq.mp h
 
+end Stacks

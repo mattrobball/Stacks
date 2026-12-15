@@ -45,28 +45,30 @@ surjective, resp. bijective maps of quasi-coherent modules" (proof of Stacks 0GQ
 * [Stacks Project, Tag 0GQF](https://stacks.math.columbia.edu/tag/0GQF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe u v w
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- **A jointly surjective family of morphisms of affine schemes is jointly surjective on
 primes.**  Every prime of `Γ(X, ⊤)` is the contraction of a prime of some `Γ(Y k, ⊤)` along the
 ring map induced by `f k`. -/
-theorem exists_comap_eq_of_jointlySurjective {X : Scheme.{u}} [IsAffine X] {K : Type*}
-    {Y : K → Scheme.{u}} [∀ k, IsAffine (Y k)] (f : ∀ k, Y k ⟶ X)
+theorem exists_comap_eq_of_jointlySurjective {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] {K : Type*}
+    {Y : K → AlgebraicGeometry.Scheme.{u}} [∀ k, AlgebraicGeometry.IsAffine (Y k)] (f : ∀ k, Y k ⟶ X)
     (hf : ∀ t : X, ∃ k, t ∈ Set.range (f k)) (P : PrimeSpectrum Γ(X, ⊤)) :
     ∃ k, ∃ Q : PrimeSpectrum Γ(Y k, ⊤), Q.asIdeal.comap (f k).appTop.hom = P.asIdeal := by
-  let P' : Spec Γ(X, ⊤) := P
+  let P' : AlgebraicGeometry.Spec Γ(X, ⊤) := P
   obtain ⟨k, s, hs⟩ := hf (X.isoSpec.inv P')
   refine ⟨k, (Y k).isoSpec.hom s, ?_⟩
-  have h1 := congrArg (fun g => g s) (Scheme.isoSpec_hom_naturality (f k))
-  simp only [Scheme.Hom.comp_apply, hs] at h1
+  have h1 := congrArg (fun g => g s) (AlgebraicGeometry.Scheme.isoSpec_hom_naturality (f k))
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_apply, hs] at h1
   have h2 : X.isoSpec.hom (X.isoSpec.inv P') = P' := by
-    rw [← Scheme.Hom.comp_apply, Iso.inv_hom_id]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.inv_hom_id]
     rfl
   rw [h2] at h1
   exact congrArg PrimeSpectrum.asIdeal h1
@@ -74,25 +76,26 @@ theorem exists_comap_eq_of_jointlySurjective {X : Scheme.{u}} [IsAffine X] {K : 
 end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} {hp : p.IsFiberedInGroupoids}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)}
   {M N : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf)}
 
 /-- The ring of global functions on the target of a morphism with flat underlying morphism of
 affine schemes is flat over that of its source. -/
 theorem flat_objAlgebra {x y : 𝒳} (n : y ⟶ x) (hx : IsAffineOver B S hS (p.obj x))
     (hy : IsAffineOver B S hS (p.obj y))
-    (hn : Flat ((BigFppfOver.toScheme B S hS).map (p.map n))) :
+    (hn : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (p.map n))) :
     letI := objAlgebra B S hS p n
     Module.Flat (objRing B S hS p x) (objRing B S hS p y) := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) := hx
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)) := hy
-  exact (HasRingHomProperty.iff_of_isAffine (P := @Flat)).1 hn
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) := hx
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)) := hy
+  exact (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Flat)).1 hn
 
 section Single
 
-variable (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) (φ : M ⟶ N)
+variable (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (φ : M ⟶ N)
   {x y : 𝒳} (n : y ⟶ x) (hx : IsAffineOver B S hS (p.obj x))
   (hy : IsAffineOver B S hS (p.obj y))
 
@@ -100,7 +103,7 @@ include hM hN hx hy in
 /-- **Flat base change preserves injectivity of a map of quasi-coherent modules on sections.**
 If the morphism of affine schemes underlying `n : y ⟶ x` is flat and `φ` is injective on the
 sections over `x`, it is injective on the sections over `y`. -/
-theorem injective_app_of_flat (hn : Flat ((BigFppfOver.toScheme B S hS).map (p.map n)))
+theorem injective_app_of_flat (hn : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (p.map n)))
     (hφ : Function.Injective (φ.val.app (op x))) :
     Function.Injective (φ.val.app (op y)) := by
   let := objModule B S hS p hp M x
@@ -228,10 +231,10 @@ end Single
 
 section Family
 
-variable (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) (φ : M ⟶ N)
+variable (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (φ : M ⟶ N)
   {x : 𝒳} (hx : IsAffineOver B S hS (p.obj x)) {K : Type*} {y : K → 𝒳} (n : ∀ k, y k ⟶ x)
   (hy : ∀ k, IsAffineOver B S hS (p.obj (y k)))
-  (hflat : ∀ k, Flat ((BigFppfOver.toScheme B S hS).map (p.map (n k))))
+  (hflat : ∀ k, AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (p.map (n k))))
   (hjs : ∀ t : (BigFppfOver.toScheme B S hS).obj (p.obj x),
     ∃ k, t ∈ Set.range ((BigFppfOver.toScheme B S hS).map (p.map (n k))))
 
@@ -244,8 +247,8 @@ theorem eq_zero_of_map_eq_zero_of_flat_family {s : M.val.obj (op x)}
     fun k => objAlgebra B S hS p (n k)
   have : ∀ k, Module.Flat (objRing B S hS p x) (objRing B S hS p (y k)) :=
     fun k => flat_objAlgebra (n k) hx (hy k) (hflat k)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) := hx
-  have : ∀ k, IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (y k))) := hy
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) := hx
+  have : ∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (y k))) := hy
   exact Module.eq_zero_of_forall_one_tmul_eq_zero (fun k => objRing B S hS p (y k))
     (Scheme.exists_comap_eq_of_jointlySurjective _ hjs)
     (fun k => one_tmul_eq_zero_of_map_eq_zero hM (n k) hx (hy k) (hs k))
@@ -275,8 +278,8 @@ theorem mem_range_app_of_flat_family {t : N.val.obj (op x)}
     fun k => objAlgebra B S hS p (n k)
   have : ∀ k, Module.Flat (objRing B S hS p x) (objRing B S hS p (y k)) :=
     fun k => flat_objAlgebra (n k) hx (hy k) (hflat k)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) := hx
-  have : ∀ k, IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (y k))) := hy
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) := hx
+  have : ∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (y k))) := hy
   let f : M.val.obj (op x) →ₗ[objRing B S hS p x] N.val.obj (op x) := (φ.val.app (op x)).hom
   have h0 := Module.eq_zero_of_forall_one_tmul_eq_zero (fun k => objRing B S hS p (y k))
     (Scheme.exists_comap_eq_of_jointlySurjective _ hjs)
@@ -295,3 +298,4 @@ end Family
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

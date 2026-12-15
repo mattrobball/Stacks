@@ -28,9 +28,9 @@ of algebraic spaces.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -49,15 +49,15 @@ public theorem isPseudoCoherentComplexFrom_of_fpqc_kFlat {X : Scheme.{u}} {I : T
     (K : CochainComplex (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) ℤ)
     (hK : Stacks.Cohomology.KFlatDerivedPullback.KFlatComplex X.toRingedSpace K)
     (hKq : ∀ i : ℤ, (K.homology i).IsQuasicoherent) (m : ℤ)
-    (h : ∀ i, RingedSpace.PseudoCoherence.IsPseudoCoherentComplexFrom (X := (Y i).toRingedSpace)
+    (h : ∀ i, AlgebraicGeometry.RingedSpace.PseudoCoherence.IsPseudoCoherentComplexFrom (X := (Y i).toRingedSpace)
       (((RingedSpaceModuleAdjunction.modulePullback (f i).toLRSHom.toShHom).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj K) m) :
-    RingedSpace.PseudoCoherence.IsPseudoCoherentComplexFrom (X := X.toRingedSpace) K m := by
+    AlgebraicGeometry.RingedSpace.PseudoCoherence.IsPseudoCoherentComplexFrom (X := X.toRingedSpace) K m := by
   let E₀ : Stacks.Duality.quasiCoherentDerivedCategory X :=
     ⟨DerivedCategory.Q.obj K, fun i => (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
       ((DerivedCategory.homologyFunctorFactors _ i).app K).symm (hKq i)⟩
-  exact @RingedSpace.isPseudoCoherentComplexFrom_of_iso X.toRingedSpace
-    (Scheme.Modules.hasDerivedCategory X) E₀.obj m
+  exact @AlgebraicGeometry.RingedSpace.isPseudoCoherentComplexFrom_of_iso X.toRingedSpace
+    (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) E₀.obj m
     ((isPseudoCoherentFrom_iff_forall_fpqc Y f hf E₀ m).2 fun i =>
       ⟨_, h i, ⟨(Stacks.Cohomology.derivedPullbackIsoPullbackOfKFlat
         (f i).toLRSHom.toShHom K hK).symm⟩⟩) K (Iso.refl E₀.obj)

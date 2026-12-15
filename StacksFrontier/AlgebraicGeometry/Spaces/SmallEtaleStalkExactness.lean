@@ -120,22 +120,24 @@ the sections; `mk'` needs no such comparison.
 * [Stacks Project, Tag 04K5](https://stacks.math.columbia.edu/tag/04K5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
 
 /-- The residue field at a point of a scheme is no larger than the scheme, because the
 spectrum of that residue field maps to the scheme by a quasi-compact monomorphism. -/
-theorem residueField_mk_le_size (T : Scheme.{u}) (z : T) :
-    Cardinal.mk (T.residueField z) ≤ T.size := by
-  have hs : (Spec (T.residueField z)).size ≤ T.size :=
+theorem residueField_mk_le_size (T : AlgebraicGeometry.Scheme.{u}) (z : T) :
+    Cardinal.mk (T.residueField z) ≤ (AlgebraicGeometry.Scheme.size T) := by
+  have hs : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (T.residueField z))) ≤ (AlgebraicGeometry.Scheme.size T) :=
     Scheme.size_le_of_mono_quasiCompact (T.fromSpecResidueField z)
   rw [Scheme.size_Spec] at hs
   exact (le_max_right _ _).trans hs
@@ -150,28 +152,28 @@ theorem exists_geo_lift_at_chart_point (U : SmallEtale B S hS X)
         ((BigFppfOver.toScheme B S hS).map p.val) z' = z := by
   let T := (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X).obj U)
   let K := T.residueField z
-  have hT : T.size < B.cutoff := (SmallEtale.toOver B S hS X).obj U |>.left.property
-  have hKsize : Cardinal.mk K ≤ T.size := residueField_mk_le_size T z
+  have hT : (AlgebraicGeometry.Scheme.size T) < B.cutoff := (SmallEtale.toOver B S hS X).obj U |>.left.property
+  have hKsize : Cardinal.mk K ≤ (AlgebraicGeometry.Scheme.size T) := residueField_mk_le_size T z
   let _ : Field K := inferInstance
   let L := AlgebraicClosure K
-  have hLcard : Cardinal.mk L ≤ T.size := by
+  have hLcard : Cardinal.mk L ≤ (AlgebraicGeometry.Scheme.size T) := by
     calc
       Cardinal.mk L ≤ max (Cardinal.mk K) Cardinal.aleph0 :=
         Algebra.IsAlgebraic.cardinalMk_le_max _ _
       _ = max Cardinal.aleph0 (Cardinal.mk K) := max_comm _ _
-      _ ≤ T.size := max_le (Scheme.aleph0_le_size T) hKsize
-  have hLsize : (Spec (.of L)).size ≤ T.size := by
+      _ ≤ (AlgebraicGeometry.Scheme.size T) := max_le (Scheme.aleph0_le_size T) hKsize
+  have hLsize : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of L))) ≤ (AlgebraicGeometry.Scheme.size T) := by
     rw [Scheme.size_Spec]
     exact max_le (Scheme.aleph0_le_size T) hLcard
-  have hL : B.Contains (Spec (.of L)) := hLsize.trans_lt hT
+  have hL : B.Contains (AlgebraicGeometry.Spec (.of L)) := hLsize.trans_lt hT
   let _ : Field L := inferInstance
   let _ : IsAlgClosed L := inferInstance
   let a : K →+* L := algebraMap K L
-  let g : Spec (.of L) ⟶ Spec K := Scheme.Spec.map (CommRingCat.ofHom a).op
+  let g : AlgebraicGeometry.Spec (.of L) ⟶ AlgebraicGeometry.Spec K := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom a).op
   let Tsite := (SmallEtale.toOver B S hS X).obj U
-  let H : Spec (.of L) ⟶ T := g ≫ T.fromSpecResidueField z
-  let b : Spec (.of L) ⟶ S := by
-    change Spec (.of L) ⟶ (B.inclusion.obj (B.obj hS))
+  let H : AlgebraicGeometry.Spec (.of L) ⟶ T := g ≫ T.fromSpecResidueField z
+  let b : AlgebraicGeometry.Spec (.of L) ⟶ S := by
+    change AlgebraicGeometry.Spec (.of L) ⟶ (B.inclusion.obj (B.obj hS))
     exact H ≫ B.inclusion.map Tsite.hom
   let m : (B.obj hL) ⟶ Tsite.left := B.inclusion.preimage
     (show B.inclusion.obj (B.obj hL) ⟶ B.inclusion.obj Tsite.left from H)
@@ -187,7 +189,7 @@ theorem exists_geo_lift_at_chart_point (U : SmallEtale B S hS X)
   let x : GeometricPoint B S hS X := ⟨qF, by change IsAlgClosed L; infer_instance⟩
   let p : GeometricFiber B S hS X x U := ⟨qval.value, rfl⟩
   let z' : (BigFppfOver.toScheme B S hS).obj x.val.siteObject := by
-    change Spec (.of L)
+    change AlgebraicGeometry.Spec (.of L)
     exact default
   refine ⟨x, p, z', ?_⟩
   have hp : (BigFppfOver.toScheme B S hS).map p.val = H := by
@@ -196,16 +198,16 @@ theorem exists_geo_lift_at_chart_point (U : SmallEtale B S hS X)
       (show B.inclusion.obj (B.obj hL) ⟶ B.inclusion.obj Tsite.left from H)) = H
     rw [Functor.map_preimage]
   rw [hp]
-  have hz' : z' = (default : Spec (.of L)) := rfl
+  have hz' : z' = (default : AlgebraicGeometry.Spec (.of L)) := rfl
   rw [hz']
   change T.fromSpecResidueField z
-    ((Scheme.Spec.map (CommRingCat.ofHom a).op) (default : Spec (.of L))) = z
-  have hg : (Scheme.Spec.map (CommRingCat.ofHom a).op)
-      (default : Spec (.of L)) = (default : Spec (T.residueField z)) := by
-    let _ : Unique (Spec (T.residueField z)) := inferInstance
-    exact (inferInstance : Unique (Spec (T.residueField z))).uniq _
+    ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom a).op) (default : AlgebraicGeometry.Spec (.of L))) = z
+  have hg : (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom a).op)
+      (default : AlgebraicGeometry.Spec (.of L)) = (default : AlgebraicGeometry.Spec (T.residueField z)) := by
+    let _ : Unique (AlgebraicGeometry.Spec (T.residueField z)) := inferInstance
+    exact (inferInstance : Unique (AlgebraicGeometry.Spec (T.residueField z))).uniq _
   rw [hg]
-  exact T.fromSpecResidueField_apply z (default : Spec (T.residueField z))
+  exact T.fromSpecResidueField_apply z (default : AlgebraicGeometry.Spec (T.residueField z))
 
 /-- The sections of a presheaf over the small étale neighbourhoods of a geometric point, pulled
 back along the equivalence with the elements of the geometric fibre, are the sections over the
@@ -384,15 +386,15 @@ theorem smallEtale_sieve_of_pointwise_covering (U : SmallEtale B S hS X)
     X i := ((SmallEtale.toOver B S hS X).obj i.down.1).left
     f i := ((SmallEtale.toOver B S hS X).map i.down.2.val).left }
   let Ecov : Covering B.Schemes := ⟨((SmallEtale.toOver B S hS X).obj U).left, E⟩
-  have hEt : _root_.AlgebraicGeometry.IsEtaleCovering Ecov := by
+  have hEt : IsEtaleCovering Ecov := by
     change (Ecov.2.map B.inclusion).presieve₀ ∈
       AlgebraicGeometry.Scheme.etalePrecoverage (B.inclusion.obj Ecov.1)
     change Presieve.ofArrows _ _ ∈
       AlgebraicGeometry.Scheme.precoverage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (B.inclusion.obj Ecov.1)
     rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
-      (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}))]
+      (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))]
     constructor
     · intro z
       obtain ⟨V, g, hg, z', hz'⟩ := hR z
@@ -412,7 +414,7 @@ theorem smallEtale_sieve_of_pointwise_covering (U : SmallEtale B S hS X)
   rcases hCover with ⟨hCoverFppf, hCoverEt⟩
   rcases E' with ⟨E'target, E'family⟩
   change (∃ htarget : ((SmallEtale.toOver B S hS X).obj U).left = E'target,
-    PreZeroHypercover.CombinatoriallyEquivalent (htarget ▸ E) E'family) at hComb
+    CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent (htarget ▸ E) E'family) at hComb
   obtain ⟨htarget, hComb⟩ := hComb
   cases htarget
   obtain ⟨β, hXβ, hfβ⟩ := hComb.2
@@ -428,7 +430,7 @@ theorem smallEtale_sieve_of_pointwise_covering (U : SmallEtale B S hS X)
       Esite.map (SmallEtale.toOver B S hS X ⋙ BigFppfOver.forget B S hS)⟩
     have hmap : (Esite.map (SmallEtale.toOver B S hS X ⋙
         BigFppfOver.forget B S hS)).presieve₀ = E'family.presieve₀ := by
-      apply PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent
+      apply CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent
       refine ⟨⟨fun i => i, ?_, ?_⟩, ⟨fun i => i, ?_, ?_⟩⟩
       · intro i
         exact (hXβ i).symm
@@ -489,7 +491,7 @@ private theorem smallEtale_sieve_of_geometric_lifts (U : SmallEtale B S hS X) (R
   obtain ⟨V, g, hg, q, hq⟩ := h x p
   refine ⟨V, g, hg, (BigFppfOver.toScheme B S hS).map q.val z', ?_⟩
   have hm : q.val ≫ (SmallEtale.toOver B S hS X).map g = p.val := congrArg Subtype.val hq
-  rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hm]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hm]
   exact hz
 
 /-! ### Injectivity and surjectivity of maps of sheaves of sets -/
@@ -753,8 +755,8 @@ theorem isConservativeFamilyOfPoints_etaleSitePoint :
 /-- The small étale site of an algebraic space has enough points, in the sense of
 Stacks 00YK (2): the geometric points are a conservative family. -/
 theorem hasConservativeFamily_smallEtale :
-    (SmallEtale.topology B S hS X).HasConservativeFamily.{u} :=
-  (isConservativeFamilyOfPoints_etaleSitePoint B S hS X hX).hasConservativeFamily
+    (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u} (SmallEtale.topology B S hS X)) :=
+  (CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.hasConservativeFamily (isConservativeFamilyOfPoints_etaleSitePoint B S hS X hX))
 
 /-! ### Exactness of the geometric stalk functors -/
 
@@ -1072,3 +1074,4 @@ theorem sheafSetStalk_preservesColimits (x : GeometricPoint B S hS X) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -69,15 +69,17 @@ two spellings of the same object met in one equation exhaust the elaborator's bu
 * [Stacks Project, Tag 085C](https://stacks.math.columbia.edu/tag/085C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Transition morphisms read through other transitions -/
 
@@ -244,14 +246,14 @@ the two squares `a ≫ Y = Z ≫ p` and `Z ≫ q = b ≫ Y`. -/
 def pairReindexTransport (F : Modules.{u, u} B S hS U.obj U.property)
     (α : (modulePullback B S hS p).obj F ⟶ (modulePullback B S hS q).obj F) :
     (modulePullback B S hS (a ≫ Y)).obj F ⟶ (modulePullback B S hS (b ≫ Y)).obj F :=
-  comp₃ (pullbackTransport F hta) (modulePullbackReindex Z α) (pullbackTransport F hsb)
+  CategoryTheory.comp₃ (pullbackTransport F hta) (modulePullbackReindex Z α) (pullbackTransport F hsb)
 
 /-- `pairReindexTransport` is the threefold composite of the transports along `hta` and `hsb`
 with the reindexing of `α` along `Z`. -/
 theorem pairReindexTransport_eq (F : Modules.{u, u} B S hS U.obj U.property)
     (α : (modulePullback B S hS p).obj F ⟶ (modulePullback B S hS q).obj F) :
     pairReindexTransport Y Z hta hsb F α =
-      comp₃ (pullbackTransport F hta) (modulePullbackReindex Z α) (pullbackTransport F hsb) :=
+      CategoryTheory.comp₃ (pullbackTransport F hta) (modulePullbackReindex Z α) (pullbackTransport F hsb) :=
   rfl
 
 /-- `pairReindexTransport` is the composite of the transport along `hta`, the reindexing of `α`
@@ -260,7 +262,7 @@ theorem pairReindexTransport_eq_comp (F : Modules.{u, u} B S hS U.obj U.property
     (α : (modulePullback B S hS p).obj F ⟶ (modulePullback B S hS q).obj F) :
     pairReindexTransport Y Z hta hsb F α =
       pullbackTransport F hta ≫ modulePullbackReindex Z α ≫ pullbackTransport F hsb :=
-  (pairReindexTransport_eq Y Z hta hsb F α).trans (comp₃_eq _ _ _)
+  (pairReindexTransport_eq Y Z hta hsb F α).trans (CategoryTheory.comp₃_eq _ _ _)
 
 /-- **The transition morphism `α : p^*ℱ ⟶ q^*ℱ` pulled back along a pair `(Y, Z)`** of morphisms
 `Y : U'' ⟶ U`, `Z : R'' ⟶ R` compatible with the two pairs of projections: the reindexing of `α`
@@ -289,13 +291,13 @@ theorem pairTransition_naturality {F N : Modules.{u, u} B S hS U.obj U.property}
         (modulePullback B S hS b).map ((modulePullback B S hS Y).map φ) =
       (modulePullback B S hS a).map ((modulePullback B S hS Y).map φ) ≫
         pairTransition Y Z hta hsb N β :=
-  (comp₂_congr (pairTransition_eq Y Z hta hsb F α) rfl).trans
+  (CategoryTheory.comp₂_congr (pairTransition_eq Y Z hta hsb F α) rfl).trans
     ((modulePullbackUnflatten_naturality Y φ
           (pairReindexTransport Y Z hta hsb F α) (pairReindexTransport Y Z hta hsb N β)
-          (((comp₂_congr (pairReindexTransport_eq_comp Y Z hta hsb F α) rfl).trans
+          (((CategoryTheory.comp₂_congr (pairReindexTransport_eq_comp Y Z hta hsb F α) rfl).trans
                 (transportReindexTransport_naturality Z hta hsb α β φ hφ)).trans
-            (comp₂_congr rfl (pairReindexTransport_eq_comp Y Z hta hsb N β).symm))).trans
-      (comp₂_congr rfl (pairTransition_eq Y Z hta hsb N β).symm))
+            (CategoryTheory.comp₂_congr rfl (pairReindexTransport_eq_comp Y Z hta hsb N β).symm))).trans
+      (CategoryTheory.comp₂_congr rfl (pairTransition_eq Y Z hta hsb N β).symm))
 
 /-- **The pulled-back transition, read to a common composite**: followed by the comparisons
 along `b` and `b ≫ Y`, it is the comparison along `a` followed by the reindexing of `α` read
@@ -353,14 +355,14 @@ variable {V U'' U X'' X : AlgebraicSpaces B S hS} (c'' : U'' ⟶ X'') (c : U ⟶
 def pullbackSquareHom :
     (modulePullback B S hS c'').obj ((modulePullback B S hS h).obj T) ⟶
       (modulePullback B S hS Y).obj ((modulePullback B S hS c).obj T) :=
-  comp₃ (modulePullbackCompHom B S hS c'' h T) (pullbackTransport T hY)
+  CategoryTheory.comp₃ (modulePullbackCompHom B S hS c'' h T) (pullbackTransport T hY)
     (modulePullbackCompInv B S hS Y c T)
 
 /-- `pullbackSquareHom` is the threefold composite of `modulePullbackCompHom` along `(c'', h)`,
 the transport along `hY`, and `modulePullbackCompInv` along `(Y, c)`. -/
 theorem pullbackSquareHom_eq :
     pullbackSquareHom c'' c h Y hY T =
-      comp₃ (modulePullbackCompHom B S hS c'' h T) (pullbackTransport T hY)
+      CategoryTheory.comp₃ (modulePullbackCompHom B S hS c'' h T) (pullbackTransport T hY)
         (modulePullbackCompInv B S hS Y c T) :=
   rfl
 
@@ -370,20 +372,20 @@ theorem pullbackSquareHom_eq_comp :
     pullbackSquareHom c'' c h Y hY T =
       modulePullbackCompHom B S hS c'' h T ≫ pullbackTransport T hY ≫
         modulePullbackCompInv B S hS Y c T :=
-  (pullbackSquareHom_eq c'' c h Y hY T).trans (comp₃_eq _ _ _)
+  (pullbackSquareHom_eq c'' c h Y hY T).trans (CategoryTheory.comp₃_eq _ _ _)
 
 /-- The inverse identification `Y^*(c^*𝒯) ⟶ c''^*(h^*𝒯)`. -/
 def pullbackSquareInv :
     (modulePullback B S hS Y).obj ((modulePullback B S hS c).obj T) ⟶
       (modulePullback B S hS c'').obj ((modulePullback B S hS h).obj T) :=
-  comp₃ (modulePullbackCompHom B S hS Y c T) (pullbackTransport T hY.symm)
+  CategoryTheory.comp₃ (modulePullbackCompHom B S hS Y c T) (pullbackTransport T hY.symm)
     (modulePullbackCompInv B S hS c'' h T)
 
 /-- `pullbackSquareInv` is the threefold composite of `modulePullbackCompHom` along `(Y, c)`,
 the transport along `hY.symm`, and `modulePullbackCompInv` along `(c'', h)`. -/
 theorem pullbackSquareInv_eq :
     pullbackSquareInv c'' c h Y hY T =
-      comp₃ (modulePullbackCompHom B S hS Y c T) (pullbackTransport T hY.symm)
+      CategoryTheory.comp₃ (modulePullbackCompHom B S hS Y c T) (pullbackTransport T hY.symm)
         (modulePullbackCompInv B S hS c'' h T) :=
   rfl
 
@@ -393,7 +395,7 @@ theorem pullbackSquareInv_eq_comp :
     pullbackSquareInv c'' c h Y hY T =
       modulePullbackCompHom B S hS Y c T ≫ pullbackTransport T hY.symm ≫
         modulePullbackCompInv B S hS c'' h T :=
-  (pullbackSquareInv_eq c'' c h Y hY T).trans (comp₃_eq _ _ _)
+  (pullbackSquareInv_eq c'' c h Y hY T).trans (CategoryTheory.comp₃_eq _ _ _)
 
 /-- The identification along a square, as an isomorphism. -/
 def pullbackSquareIso :
@@ -1142,3 +1144,4 @@ end PullbackDescent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

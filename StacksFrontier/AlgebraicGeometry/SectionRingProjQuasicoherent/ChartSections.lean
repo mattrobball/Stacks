@@ -160,30 +160,30 @@ identification `Γ_*(X, L)₍a₎ = Γ(Proj Γ_*(X, L), D₊(a))` of Stacks Tag 
 
 This is `Stacks.SectionRingProjImmersion.ι_comp_projHomOfIsAmple` read on sections. -/
 theorem awayToSection_comp_projHomOfIsAmple_appLE {d : ℕ} (a : powSections L d) (hd : 0 < d) :
-    Proj.awayToSection (grading L) (DirectSum.of (powSections L) d a) ≫
+    Proj.awayToSection (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d a) ≫
         (projHomOfIsAmple L hL).appLE
-          (Proj.basicOpen (grading L) (DirectSum.of (powSections L) d a)) (nvOpen L a)
+          (Proj.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d a)) (nvOpen L a)
           (projHomOfIsAmple_preimage_projBasicOpen L hL a hd).ge =
       CommRingCat.ofHom (Stacks.SectionRingChartMap.chartRingMap L a (le_refl (nvOpen L a))) := by
   have hchart : (nvOpen L a).ι ≫ projHomOfIsAmple L hL =
       (nvOpen L a).toSpecΓ ≫
         Spec.map (CommRingCat.ofHom
             (Stacks.SectionRingChartMap.chartRingMap L a (le_refl (nvOpen L a)))) ≫
-          Proj.awayι (grading L) (DirectSum.of (powSections L) d a)
+          Proj.awayι (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d a)
             (Stacks.ExternalGrading.of_mem_summand d a) hd := by
     rw [Stacks.SectionRingProjImmersion.ι_comp_projHomOfIsAmple L hL a hd,
       ← Stacks.SectionRingChartOpen.chartHomOn_self L a hd,
       Stacks.SectionRingChartOpen.chartHomOn_val L a hd (le_refl (nvOpen L a))]
-  have key : Proj.awayToSection (grading L) (DirectSum.of (powSections L) d a) ≫
+  have key : Proj.awayToSection (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d a) ≫
         ((projHomOfIsAmple L hL).appLE
-            (Proj.basicOpen (grading L) (DirectSum.of (powSections L) d a)) (nvOpen L a)
+            (Proj.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d a)) (nvOpen L a)
             (projHomOfIsAmple_preimage_projBasicOpen L hL a hd).ge ≫
           (nvOpen L a).ι.appLE (nvOpen L a) ⊤ (by simp)) =
       CommRingCat.ofHom (Stacks.SectionRingChartMap.chartRingMap L a (le_refl (nvOpen L a))) ≫
         (Scheme.Opens.topIso (nvOpen L a)).inv := by
     rw [Scheme.Hom.appLE_comp_appLE,
-      appLE_congr_hom hchart (Proj.basicOpen (grading L) (DirectSum.of (powSections L) d a)) ⊤
-        _ (toSpecΓ_SpecMap_awayι_preimage (grading L)
+      appLE_congr_hom hchart (Proj.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d a)) ⊤
+        _ (toSpecΓ_SpecMap_awayι_preimage (AmpleFiniteAvoidance.grading L)
           (Stacks.ExternalGrading.of_mem_summand d a) hd (nvOpen L a) _).ge,
       awayToSection_comp_toSpecΓ_SpecMap_awayι_appLE]
   rw [ι_appLE_top (nvOpen L a)] at key
@@ -194,12 +194,12 @@ theorem awayToSection_comp_projHomOfIsAmple_appLE {d : ℕ} (a : powSections L d
 opens that `AlgebraicGeometry.Scheme.Hom.appLE` carries. -/
 theorem projHomOfIsAmple_app_eq {d : ℕ} (a : powSections L d) (hd : 0 < d) :
     (projHomOfIsAmple L hL).appLE
-          (Proj.basicOpen (grading L) (DirectSum.of (powSections L) d a)) (nvOpen L a)
+          (Proj.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d a)) (nvOpen L a)
           (projHomOfIsAmple_preimage_projBasicOpen L hL a hd).ge ≫
         X.presheaf.map
           (eqToHom (projHomOfIsAmple_preimage_projBasicOpen L hL a hd)).op =
       (projHomOfIsAmple L hL).app
-        (Proj.basicOpen (grading L) (DirectSum.of (powSections L) d a)) := by
+        (Proj.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d a)) := by
   rw [Scheme.Hom.appLE, Category.assoc, ← Functor.map_comp,
     show ((homOfLE (projHomOfIsAmple_preimage_projBasicOpen L hL a hd).ge).op ≫
         (eqToHom (projHomOfIsAmple_preimage_projBasicOpen L hL a hd)).op) =
@@ -211,9 +211,9 @@ theorem projHomOfIsAmple_app_eq {d : ℕ} (a : powSections L d) (hd : 0 < d) :
 `f ⁻¹ᵁ D₊(a) = X_a`. This is `awayToSection_comp_projHomOfIsAmple_appLE` with the inequality of
 opens cleared away. -/
 theorem awayToSection_comp_projHomOfIsAmple_app {d : ℕ} (a : powSections L d) (hd : 0 < d) :
-    Proj.awayToSection (grading L) (DirectSum.of (powSections L) d a) ≫
+    Proj.awayToSection (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d a) ≫
         (projHomOfIsAmple L hL).app
-          (Proj.basicOpen (grading L) (DirectSum.of (powSections L) d a)) =
+          (Proj.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d a)) =
       CommRingCat.ofHom (Stacks.SectionRingChartMap.chartRingMap L a (le_refl (nvOpen L a))) ≫
         X.presheaf.map (eqToHom (projHomOfIsAmple_preimage_projBasicOpen L hL a hd)).op := by
   rw [← projHomOfIsAmple_app_eq L hL a hd, ← Category.assoc,
@@ -277,16 +277,16 @@ sections of `M̃` over `D₊(a)` by
 sections of `ℱ` over `X_a` through `Stacks.SectionRingChartMap.chartRingMap`. -/
 theorem standardOpenComparison_smul (F : X.Modules) {d : ℕ}
     (a : Stacks.GradedSections.powSections L d) (hd : 0 < d)
-    (w : HomogeneousLocalization.Away (grading L)
+    (w : HomogeneousLocalization.Away (AmpleFiniteAvoidance.grading L)
       (Stacks.TwistedSections.homogeneousSectionOfDegree a))
-    (z : (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (grading L)
+    (z : (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (AmpleFiniteAvoidance.grading L)
         (Stacks.TwistedSections.moduleGrading F L)).val.obj
-      (op (ProjectiveSpectrum.basicOpen (grading L)
+      (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L)
         (Stacks.TwistedSections.homogeneousSectionOfDegree a)))) :
     standardOpenComparison L F a hd (w • z) =
       Stacks.SectionRingChartMap.chartRingMap L a (le_refl (nvOpen L a)) w •
         standardOpenComparison L F a hd z :=
-  degreeZeroHom_standardOpenEquiv_smul (grading L) (Stacks.TwistedSections.moduleGrading F L)
+  degreeZeroHom_standardOpenEquiv_smul (AmpleFiniteAvoidance.grading L) (Stacks.TwistedSections.moduleGrading F L)
     (Stacks.ExternalGrading.of_mem_summand d a) hd
     (Stacks.TwistedSections.localizationLiftSections F L a (nvOpen L a) le_rfl)
     (Stacks.SectionRingChartMap.chartRingMap L a (le_refl (nvOpen L a)))
@@ -308,23 +308,23 @@ restricted along the ring map `f` induces there, and
 def standardOpenModuleComparison (F : X.Modules) {d : ℕ}
     (a : Stacks.GradedSections.powSections L d) (hd : 0 < d) :
     ((tildeFunctor L).obj F).val.obj
-        (op (ProjectiveSpectrum.basicOpen (grading L)
+        (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L)
           (Stacks.TwistedSections.homogeneousSectionOfDegree a))) ⟶
       ((Scheme.Modules.pushforward (projHomOfIsAmple L hL)).obj F).val.obj
-        (op (ProjectiveSpectrum.basicOpen (grading L)
+        (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L)
           (Stacks.TwistedSections.homogeneousSectionOfDegree a))) :=
   @ModuleCat.ofHom _ _ _ _
     (((tildeFunctor L).obj F).val.obj
-      (op (ProjectiveSpectrum.basicOpen (grading L)
+      (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L)
         (Stacks.TwistedSections.homogeneousSectionOfDegree a)))).isAddCommGroup
     (((tildeFunctor L).obj F).val.obj
-      (op (ProjectiveSpectrum.basicOpen (grading L)
+      (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L)
         (Stacks.TwistedSections.homogeneousSectionOfDegree a)))).isModule
     (((Scheme.Modules.pushforward (projHomOfIsAmple L hL)).obj F).val.obj
-      (op (ProjectiveSpectrum.basicOpen (grading L)
+      (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L)
         (Stacks.TwistedSections.homogeneousSectionOfDegree a)))).isAddCommGroup
     (((Scheme.Modules.pushforward (projHomOfIsAmple L hL)).obj F).val.obj
-      (op (ProjectiveSpectrum.basicOpen (grading L)
+      (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L)
         (Stacks.TwistedSections.homogeneousSectionOfDegree a)))).isModule
     { toFun := fun z =>
         F.val.map (eqToHom (projHomOfIsAmple_preimage_projBasicOpen L hL a hd)).op
@@ -335,15 +335,15 @@ def standardOpenModuleComparison (F : X.Modules) {d : ℕ}
             (map_add (standardOpenComparison L F a hd) z z')).trans
           (map_add _ _ _)
       map_smul' := fun r z => by
-        have hmem : Stacks.TwistedSections.homogeneousSectionOfDegree a ∈ grading L d :=
+        have hmem : Stacks.TwistedSections.homogeneousSectionOfDegree a ∈ AmpleFiniteAvoidance.grading L d :=
           Stacks.ExternalGrading.of_mem_summand d a
-        have hiso : IsIso (Proj.awayToSection (grading L)
+        have hiso : IsIso (Proj.awayToSection (AmpleFiniteAvoidance.grading L)
             (Stacks.TwistedSections.homogeneousSectionOfDegree a)) := by
-          rw [← Proj.basicOpenIsoAway_hom (grading L)
+          rw [← Proj.basicOpenIsoAway_hom (AmpleFiniteAvoidance.grading L)
             (Stacks.TwistedSections.homogeneousSectionOfDegree a) hmem hd]
           infer_instance
         obtain ⟨w, rfl⟩ := (ConcreteCategory.bijective_of_isIso
-          (Proj.awayToSection (grading L)
+          (Proj.awayToSection (AmpleFiniteAvoidance.grading L)
             (Stacks.TwistedSections.homogeneousSectionOfDegree a))).2 r
         refine Eq.trans (congrArg
           (F.val.map (eqToHom (projHomOfIsAmple_preimage_projBasicOpen L hL a hd)).op)

@@ -55,7 +55,7 @@ closed field `K` and the family `P × 𝐏¹`:
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry.TorFormula Stacks.Chow
+open _root_.Stacks.AlgebraicGeometry.TorFormula Stacks.Chow
 
 universe u
 
@@ -65,7 +65,7 @@ variable (K : Type u) [Field K]
 
 /-- The projective line over a field is a variety. -/
 instance isVariety_relativeProjectiveLine :
-    IsVariety K (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) where
+    AlgebraicGeometry.IsVariety K (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) where
   toIsIntegral := isIntegral_relativeProjectiveLine _
 
 /-- The family `X × 𝐏¹ ⟶ P × 𝐏¹` over the closed immersion `ι : X ⟶ P` lies over the base. -/
@@ -89,9 +89,9 @@ theorem topologicalKrullDim_relativeProjectiveLine :
 
 /-- The family of projective lines over a variety has one more dimension. -/
 theorem topologicalKrullDim_projectiveLineProduct {V : Scheme.{u}} (s : V ⟶ Spec (.of K))
-    [IsVariety K s] :
+    [AlgebraicGeometry.IsVariety K s] :
     topologicalKrullDim (projectiveLineProduct s) = topologicalKrullDim V + 1 := by
-  rw [projectiveLineProduct, topologicalKrullDim_pullback_of_isVariety,
+  rw [projectiveLineProduct, AlgebraicGeometry.topologicalKrullDim_pullback_of_isVariety,
     topologicalKrullDim_relativeProjectiveLine]
 
 /-- Over a field a point specializing to a point of the same relative dimension is that point. -/
@@ -113,7 +113,7 @@ theorem eq_of_mem_closure_of_relativeDimension_eq {Y : Scheme.{u}} (s : Y ⟶ Sp
 /-- The product of two prime cycles is the total product of the two points. -/
 private theorem torFormulaCycleIntersectionProduct_single_single_eq_total
     (C : Stacks.Chow.ChowSituation.{u}) {Y : Scheme.{u}} (s : Y ⟶ C.S) [LocallyOfFiniteType s]
-    [IsLocallyNoetherian Y] (hY : IsRegular Y) [DecidableEq Y] (n : ℤ) (x y : Y) :
+    [IsLocallyNoetherian Y] (hY : AlgebraicGeometry.IsRegular Y) [DecidableEq Y] (n : ℤ) (x y : Y) :
     torFormulaCycleIntersectionProduct C s hY n (Function.locallyFinsuppWithin.single x 1)
         (Function.locallyFinsuppWithin.single y 1) =
       torFormulaSubvarietyProductTotal C s hY n x y := by
@@ -124,7 +124,7 @@ open scoped Classical in
 /-- **The components of the product of two prime cycles.** A point carrying a nonzero coefficient
 in `[x] · [y]`, formed in dimension `n`, lies on both closures and has relative dimension `n`. -/
 theorem mem_inter_of_torFormula_single_single_ne_zero {Y : Scheme.{u}} (s : Y ⟶ Spec (.of K))
-    [LocallyOfFiniteType s] [IsLocallyNoetherian Y] (hY : IsRegular Y) {dY : ℕ}
+    [LocallyOfFiniteType s] [IsLocallyNoetherian Y] (hY : AlgebraicGeometry.IsRegular Y) {dY : ℕ}
     (hdY : topologicalKrullDim Y = (dY : WithBot ℕ∞)) (n : ℤ) (x y z : Y)
     (hz : torFormulaCycleIntersectionProduct (fieldChowSituation K) s hY n
       (Function.locallyFinsuppWithin.single x 1) (Function.locallyFinsuppWithin.single y 1) z ≠
@@ -143,8 +143,8 @@ section Associativity
 
 open Stacks.Intersection.ReductionToDiagonal
 
-variable [IsAlgClosed K] {Y : Scheme.{u}} (f : Y ⟶ Spec (.of K)) [IsVariety K f]
-  (hY : IsRegular Y) [IsLocallyNoetherian Y]
+variable [IsAlgClosed K] {Y : Scheme.{u}} (f : Y ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K f]
+  (hY : AlgebraicGeometry.IsRegular Y) [IsLocallyNoetherian Y]
 
 omit [IsAlgClosed K] in
 /-- The Section 43.14 product of two closed subvarieties is symmetric. -/
@@ -241,7 +241,7 @@ end Associativity
 open scoped Classical in
 /-- The product of a cycle with a prime cycle is supported on the closure of the latter. -/
 theorem mem_closure_of_torFormula_single_right_ne_zero {Y : Scheme.{u}} (s : Y ⟶ Spec (.of K))
-    [LocallyOfFiniteType s] [IsLocallyNoetherian Y] [CompactSpace Y] (hY : IsRegular Y) {dY : ℕ}
+    [LocallyOfFiniteType s] [IsLocallyNoetherian Y] [CompactSpace Y] (hY : AlgebraicGeometry.IsRegular Y) {dY : ℕ}
     (hdY : topologicalKrullDim Y = (dY : WithBot ℕ∞)) (n : ℤ) (α : AlgebraicCycle Y ℤ) (b z : Y)
     (hz : torFormulaCycleIntersectionProduct (fieldChowSituation K) s hY n α
       (Function.locallyFinsuppWithin.single b 1) z ≠ 0) :
@@ -316,7 +316,7 @@ omit [IsAlgClosed K] in
 theorem ker_familyBaseChange [IsClosedImmersion i] :
     (familyBaseChange sP i).ker =
       i.ker.comap (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K))) :=
-  ker_eq_comap_ker_of_isPullback (isPullback_familyBaseChange sP i).flip
+  AlgebraicGeometry.ker_eq_comap_ker_of_isPullback (isPullback_familyBaseChange sP i).flip
 
 omit [IsAlgClosed K] in
 /-- The image of the family over `V` is the inverse image of `V`. -/
@@ -330,13 +330,13 @@ theorem range_familyBaseChange :
   exact ((isPullback_familyBaseChange sP i).flip.isoPullback.hom.homeomorph).surjective
 
 /-- The projection of the family over a variety carries generic point to generic point. -/
-theorem fst_genericPoint_projectiveLineProduct (s : V ⟶ Spec (.of K)) [IsVariety K s] :
+theorem fst_genericPoint_projectiveLineProduct (s : V ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K s] :
     (pullback.fst s (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K))).base
         (genericPoint (projectiveLineProduct s)) = genericPoint V :=
-  genericPoint_eq_of_surjective _
+  AlgebraicGeometry.genericPoint_eq_of_surjective _
 
 /-- The family over `V` has its generic point over the generic point of `V`. -/
-theorem fst_familyBaseChange_genericPoint [IsVariety K (i ≫ sP)] :
+theorem fst_familyBaseChange_genericPoint [AlgebraicGeometry.IsVariety K (i ≫ sP)] :
     (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K))).base
         ((familyBaseChange sP i).base (genericPoint (projectiveLineProduct (i ≫ sP)))) =
       i.base (genericPoint V) := by
@@ -346,14 +346,14 @@ theorem fst_familyBaseChange_genericPoint [IsVariety K (i ≫ sP)] :
 /-- The reduced closure of the image of the generic point of an integral closed subscheme has
 the dimension of the subscheme. -/
 theorem topologicalKrullDim_closure_image_genericPoint {T Z : Scheme.{u}} (i : Z ⟶ T)
-    [IsClosedImmersion i] [IsIntegral Z] :
+    [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] :
     topologicalKrullDim (closure ({i.base (genericPoint Z)} : Set T)) = topologicalKrullDim Z := by
   rw [← range_eq_closure_singleton i]
   exact (IsHomeomorph.topologicalKrullDim_eq _
     i.isClosedEmbedding.isEmbedding.toHomeomorph.isHomeomorph).symm
 
 /-- The closure of the generic point of the family over `V` is the inverse image of `V`. -/
-theorem closure_familyBaseChange_genericPoint [IsClosedImmersion i] [IsVariety K (i ≫ sP)] :
+theorem closure_familyBaseChange_genericPoint [IsClosedImmersion i] [AlgebraicGeometry.IsVariety K (i ≫ sP)] :
     closure ({(familyBaseChange sP i).base (genericPoint (projectiveLineProduct (i ≫ sP)))} :
         Set (projectiveLineProduct sP)) =
       (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K))).base ⁻¹'
@@ -362,7 +362,7 @@ theorem closure_familyBaseChange_genericPoint [IsClosedImmersion i] [IsVariety K
 
 /-- The closure of the generic point of the family over `V` has one more dimension than `V`. -/
 theorem topologicalKrullDim_closure_familyBaseChange_genericPoint [IsClosedImmersion i]
-    [IsVariety K (i ≫ sP)] :
+    [AlgebraicGeometry.IsVariety K (i ≫ sP)] :
     topologicalKrullDim (closure
         ({(familyBaseChange sP i).base (genericPoint (projectiveLineProduct (i ≫ sP)))} :
           Set (projectiveLineProduct sP))) =
@@ -371,8 +371,8 @@ theorem topologicalKrullDim_closure_familyBaseChange_genericPoint [IsClosedImmer
 
 /-- The generic point of the family over `V` has one more relative dimension than the generic
 point of `V`. -/
-theorem relativeDimension_familyBaseChange_genericPoint [IsVariety K sP] [IsClosedImmersion i]
-    [IsVariety K (i ≫ sP)] :
+theorem relativeDimension_familyBaseChange_genericPoint [AlgebraicGeometry.IsVariety K sP] [IsClosedImmersion i]
+    [AlgebraicGeometry.IsVariety K (i ≫ sP)] :
     relativeDimension (fieldChowSituation K).dimensionFunction
         (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP)
         ((familyBaseChange sP i).base (genericPoint (projectiveLineProduct (i ≫ sP)))) =
@@ -385,8 +385,8 @@ theorem relativeDimension_familyBaseChange_genericPoint [IsVariety K sP] [IsClos
 open scoped Classical in
 /-- **The flat pullback of the prime cycle of `V` along `pr : P × 𝐏¹ ⟶ P`** is the prime cycle
 of `V × 𝐏¹`. -/
-theorem flatPullback_cycleAssociatedToClosedSubscheme_eq_single [IsVariety K sP]
-    [IsClosedImmersion i] [IsVariety K (i ≫ sP)] (hf : RelativeDimension
+theorem flatPullback_cycleAssociatedToClosedSubscheme_eq_single [AlgebraicGeometry.IsVariety K sP]
+    [IsClosedImmersion i] [AlgebraicGeometry.IsVariety K (i ≫ sP)] (hf : AlgebraicGeometry.RelativeDimension
       (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K))) 1) (n : ℤ)
     (hn : relativeDimension (fieldChowSituation K).dimensionFunction sP
       (i.base (genericPoint V)) = n) :
@@ -410,7 +410,7 @@ end LineFamily
 
 section LinePoint
 
-variable {K} [IsAlgClosed K] {P : Scheme.{u}} (sP : P ⟶ Spec (.of K)) [IsVariety K sP]
+variable {K} [IsAlgClosed K] {P : Scheme.{u}} (sP : P ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sP]
 
 /-- The generic point of `V × 𝐏¹ ⊆ P × 𝐏¹` for the reduced closure `V` of a point `v` of `P`. -/
 def lineGenericPoint (v : P) : projectiveLineProduct sP :=
@@ -498,7 +498,7 @@ theorem schemeDeltaDimension_integralComponentAt_eq {Y : Scheme.{u}} (s : Y ⟶ 
 open scoped Classical in
 /-- **The flat pullback of a prime cycle along `pr : P × 𝐏¹ ⟶ P`** is the prime cycle of
 `V × 𝐏¹`. -/
-theorem flatPullback_primeCycle_eq_single (hf : RelativeDimension
+theorem flatPullback_primeCycle_eq_single (hf : AlgebraicGeometry.RelativeDimension
       (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K))) 1) (n : ℤ)
     (hv : relativeDimension (fieldChowSituation K).dimensionFunction sP v = n) :
     (flatPullback (fieldChowSituation K)
@@ -530,15 +530,15 @@ end LinePoint
 
 section ZeroSection
 
-variable {K} [IsAlgClosed K] {P : Scheme.{u}} (sP : P ⟶ Spec (.of K)) [IsVariety K sP]
-  (hQ : IsRegular (projectiveLineProduct sP)) [IsLocallyNoetherian (projectiveLineProduct sP)]
+variable {K} [IsAlgClosed K] {P : Scheme.{u}} (sP : P ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sP]
+  (hQ : AlgebraicGeometry.IsRegular (projectiveLineProduct sP)) [IsLocallyNoetherian (projectiveLineProduct sP)]
 
 omit [IsAlgClosed K] [IsLocallyNoetherian (projectiveLineProduct sP)] in
 /-- The dimension of `P × 𝐏¹` is bounded by a natural number. -/
 theorem exists_topologicalKrullDim_projectiveLineProduct_le_of_isVariety :
     ∃ d : ℕ, topologicalKrullDim (projectiveLineProduct sP) ≤ (d : WithBot ℕ∞) := by
-  have : IsVariety K (sP ≫ eqToHom (rfl : (fieldChowSituation K).S = Spec (.of K))) := by
-    simpa using ‹IsVariety K sP›
+  have : AlgebraicGeometry.IsVariety K (sP ≫ eqToHom (rfl : (fieldChowSituation K).S = Spec (.of K))) := by
+    simpa using ‹AlgebraicGeometry.IsVariety K sP›
   exact exists_topologicalKrullDim_projectiveLineProduct_le K (fieldChowSituation K) rfl sP
 
 open scoped Classical in
@@ -567,7 +567,7 @@ theorem properPushforward_eq_zeroFiberCycle_of_coe_eq_single (x : projectiveLine
 open scoped Classical in
 /-- **`pr_*(pr^* a · (P × 0)) = a`.** For an `m`-cycle `a` on `P`, intersecting its flat
 pullback to `P × 𝐏¹` with the zero section and pushing forward returns `a`. -/
-theorem properPushforward_flatPullback_product_zeroSection (hf : RelativeDimension
+theorem properPushforward_flatPullback_product_zeroSection (hf : AlgebraicGeometry.RelativeDimension
       (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K))) 1) (m : ℤ)
     (a : CycleGroup (fieldChowSituation K) sP m) :
     properPushforward (fieldChowSituation K)
@@ -678,7 +678,7 @@ theorem properPushforward_single_zeroSection (z : P) (r : ℤ)
   rw [h4, h3, h2]
   simp only [Category.assoc, zeroSection_comp_fst, Category.comp_id, hgen]
 
-omit [IsAlgClosed K] [IsVariety K sP] [IsLocallyNoetherian (projectiveLineProduct sP)] in
+omit [IsAlgClosed K] [AlgebraicGeometry.IsVariety K sP] [IsLocallyNoetherian (projectiveLineProduct sP)] in
 /-- The zero section preserves relative dimension. -/
 theorem relativeDimension_zeroSection (y : P) :
     relativeDimension (fieldChowSituation K).dimensionFunction

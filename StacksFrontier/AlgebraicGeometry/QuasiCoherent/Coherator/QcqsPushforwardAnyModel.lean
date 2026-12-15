@@ -79,14 +79,14 @@ Mayer--Vietoris triangle of [Stacks, Tag 0CR2] consumes, along `j_U`, `j_V` and 
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open TopologicalSpace AlgebraicGeometry RingedSpaceModuleAdjunction
+open TopologicalSpace AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
   (derivedPushforward derivedPushforwardUnit isIso_derivedPushforwardUnit_app_of_isKInjective)
 
@@ -97,7 +97,7 @@ namespace AlgebraicGeometry
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- If `E ≅ Q K` then the cohomology sheaves of `E` are quasi-coherent iff those of `K` are. -/
-private theorem isQuasicoherent_homologyFunctor_iff_of_iso
+private theorem _root_.Stacks.AlgebraicGeometry.isQuasicoherent_homologyFunctor_iff_of_iso
     [HasDerivedCategory.{w} (SheafOfModules.{u} X.ringCatSheaf)]
     {K : CochainComplex (SheafOfModules.{u} X.ringCatSheaf) ℤ}
     {E : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf)} (e : DerivedCategory.Q.obj K ≅ E)
@@ -126,18 +126,18 @@ This is `AlgebraicGeometry.isQuasicoherent_homologyFunctor_derivedPushforward` r
 represented by `K`. That object is `Rf_*K`, and the isomorphism identifying it with the object
 represented by `f_*I` is assembled here from the invertibility of the comparison map at the
 K-injective `I` and the invertibility of `s` in the derived category. -/
-public theorem isQuasicoherent_homology_modulePushforward_of_qcqs
+public theorem _root_.Stacks.AlgebraicGeometry.isQuasicoherent_homology_modulePushforward_of_qcqs
     [QuasiCompact f] [QuasiSeparated f] [CompactSpace Y]
-    {K I : CochainComplex (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) ℤ}
+    {K I : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing X.toRingedSpace)) ℤ}
     (hqc : ∀ n : ℤ, (K.homology n).IsQuasicoherent) (s : K ⟶ I) (hI : I.IsKInjective)
     (hs : QuasiIso s) (i : ℤ) :
     ((((modulePushforward f.toLRSHom.toShHom).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj I).homology i).IsQuasicoherent := by
   set E := DerivedCategory.Qh.obj ((HomotopyCategory.quotient
-    (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) (ComplexShape.up ℤ)).obj K) with hE
+    (SheafOfModules.{u} (Stacks.structureSheafRing X.toRingedSpace)) (ComplexShape.up ℤ)).obj K) with hE
   have hcoh : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) n).obj E).IsQuasicoherent :=
-    fun n => (isQuasicoherent_homologyFunctor_iff_of_iso (X := X)
+      (SheafOfModules.{u} (Stacks.structureSheafRing X.toRingedSpace)) n).obj E).IsQuasicoherent :=
+    fun n => (Stacks.AlgebraicGeometry.isQuasicoherent_homologyFunctor_iff_of_iso (X := X)
       ((DerivedCategory.quotientCompQhIso _).app K).symm n).2 (hqc n)
   have _ := (Stacks.SmallDerivedCategory.isIso_Qh_map_quotient_map_iff s).2 hs
   have _ := isIso_derivedPushforwardUnit_app_of_isKInjective f.toLRSHom.toShHom I hI
@@ -150,12 +150,12 @@ public theorem isQuasicoherent_homology_modulePushforward_of_qcqs
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I))).symm ≪≫
       (Stacks.SmallDerivedCategory.mapHomotopyCategoryCompQhFactors
         (modulePushforward f.toLRSHom.toShHom)).app I
-  exact (SheafOfModules.isQuasicoherent (structureSheafRing Y.toRingedSpace)).prop_of_iso
+  exact (SheafOfModules.isQuasicoherent (Stacks.structureSheafRing Y.toRingedSpace)).prop_of_iso
     ((DerivedCategory.homologyFunctor
-        (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)) i).mapIso objIso ≪≫
+        (SheafOfModules.{u} (Stacks.structureSheafRing Y.toRingedSpace)) i).mapIso objIso ≪≫
       (DerivedCategory.homologyFunctorFactors
-        (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)) i).app _)
-    (isQuasicoherent_homologyFunctor_derivedPushforward f E hcoh i)
+        (SheafOfModules.{u} (Stacks.structureSheafRing Y.toRingedSpace)) i).app _)
+    (Stacks.AlgebraicGeometry.isQuasicoherent_homologyFunctor_derivedPushforward f E hcoh i)
 
 end Standard
 
@@ -167,7 +167,7 @@ namespace AnyModel
 quasi-compact target, at an arbitrary chosen model of the derived categories.** If every
 cohomology sheaf of `E` is quasi-coherent then so is every cohomology sheaf of `Rf_*E`; that is,
 `Rf_*` carries `D_QCoh(𝒪_X)` into `D_QCoh(𝒪_Y)`. -/
-public theorem isQuasicoherent_homologyFunctor_derivedPushforward_of_qcqs
+public theorem _root_.Stacks.AlgebraicGeometry.AnyModel.isQuasicoherent_homologyFunctor_derivedPushforward_of_qcqs
     [HasDerivedCategory.{w} (SheafOfModules.{u} X.ringCatSheaf)]
     [HasDerivedCategory.{w} (SheafOfModules.{u} Y.ringCatSheaf)]
     [QuasiCompact f] [QuasiSeparated f] [CompactSpace Y]
@@ -175,20 +175,20 @@ public theorem isQuasicoherent_homologyFunctor_derivedPushforward_of_qcqs
     (hcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} X.ringCatSheaf) i).obj E).IsQuasicoherent) (i : ℤ) :
     ((DerivedCategory.homologyFunctor (SheafOfModules.{u} Y.ringCatSheaf) i).obj
-      ((AnyModel.derivedPushforward.{w} f).obj E)).IsQuasicoherent := by
+      ((Stacks.AlgebraicGeometry.AnyModel.derivedPushforward.{w} f).obj E)).IsQuasicoherent := by
   set K := DerivedCategory.Q.objPreimage E
   let eQ : DerivedCategory.Q.obj K ≅ E := DerivedCategory.Q.objObjPreimageIso E
   have hKcoh : ∀ n : ℤ, (K.homology n).IsQuasicoherent := fun n =>
-    (isQuasicoherent_homologyFunctor_iff_of_iso eQ n).1 (hcoh n)
-  obtain ⟨I, s, hI, hs⟩ := exists_quasiIso_isKInjective_ringCatSheaf X K
+    (Stacks.AlgebraicGeometry.isQuasicoherent_homologyFunctor_iff_of_iso eQ n).1 (hcoh n)
+  obtain ⟨I, s, hI, hs⟩ := Stacks.AlgebraicGeometry.exists_quasiIso_isKInjective_ringCatSheaf X K
   exact (SheafOfModules.isQuasicoherent Y.ringCatSheaf).prop_of_iso
     (((DerivedCategory.homologyFunctorFactors
           (SheafOfModules.{u} Y.ringCatSheaf) i).app _).symm ≪≫
       (DerivedCategory.homologyFunctor (SheafOfModules.{u} Y.ringCatSheaf) i).mapIso
-        ((AnyModel.derivedPushforwardObjIso.{w} f s hI hs).symm ≪≫
-          (AnyModel.derivedPushforward.{w} f).mapIso
+        ((Stacks.AlgebraicGeometry.AnyModel.derivedPushforwardObjIso.{w} f s hI hs).symm ≪≫
+          (Stacks.AlgebraicGeometry.AnyModel.derivedPushforward.{w} f).mapIso
             ((DerivedCategory.quotientCompQhIso (SheafOfModules.{u} X.ringCatSheaf)).app K ≪≫ eQ)))
-    (isQuasicoherent_homology_modulePushforward_of_qcqs f hKcoh s hI hs i)
+    (Stacks.AlgebraicGeometry.isQuasicoherent_homology_modulePushforward_of_qcqs f hKcoh s hI hs i)
 
 end AnyModel
 
@@ -197,7 +197,7 @@ end AnyModel
 /-- **The intersection of two quasi-compact opens of a quasi-separated scheme is quasi-compact.**
 This is the defining property of a quasi-separated space, read for the opens of a scheme and in
 the form `CompactSpace` of the open subscheme. -/
-public theorem Scheme.Opens.compactSpace_inf {X : Scheme.{u}} [QuasiSeparatedSpace X]
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Opens.compactSpace_inf {X : Scheme.{u}} [QuasiSeparatedSpace X]
     (U V : X.Opens) [CompactSpace U.toScheme] [CompactSpace V.toScheme] :
     CompactSpace (U ⊓ V).toScheme :=
   isCompact_iff_compactSpace.1 (QuasiSeparatedSpace.inter_isCompact _ _ U.is_open'

@@ -34,9 +34,11 @@ the proof of Stacks 0CKG (2).
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe w v₁ u₁ v₂ u₂
 
@@ -44,7 +46,7 @@ variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.
   [p.IsFibered] {J : GrothendieckTopology 𝒞} {𝒢 : Sheaf J CommGrpCat.{max v₂ w}}
   (θ : ∀ (U : 𝒞) (x : p.Fiber U),
     (Over.forget U).op ⋙ 𝒢.obj ⋙ forget CommGrpCat.{max v₂ w} ≅
-      p.morPresheaf x x ⋙ uliftFunctor.{w, v₂})
+      (morPresheaf p x x) ⋙ uliftFunctor.{w, v₂})
 
 /-- **The banding commutes with every morphism of `𝒮`**: for `ψ : y ⟶ x` over `g : V ⟶ U`, the
 automorphism of `y` given by the restriction of a section `a` is carried by `ψ` to the
@@ -61,38 +63,39 @@ theorem fiberInclusion_bandFrame_comp_of_isHomLift [∀ U : 𝒞, IsGroupoid (p.
             (pullbackFiberIdIso (pullbackFiber p ξ g.hom)).hom)
     {U V : 𝒞} (g : V ⟶ U) (x : p.Fiber U) (y : p.Fiber V) (ψ : y.val ⟶ x.val) [p.IsHomLift g ψ]
     (a : 𝒢.obj.obj (op U)) :
-    Fiber.fiberInclusion.map (bandFrame θ V y (𝒢.obj.map g.op a)) ≫ ψ =
-      ψ ≫ Fiber.fiberInclusion.map (bandFrame θ U x a) := by
-  have : p.IsCartesian g (IsPreFibered.pullbackMap x.property g) :=
-    IsPreFibered.pullbackMap.IsCartesian x.property g
+    Functor.Fiber.fiberInclusion.map (bandFrame θ V y (𝒢.obj.map g.op a)) ≫ ψ =
+      ψ ≫ Functor.Fiber.fiberInclusion.map (bandFrame θ U x a) := by
+  have : p.IsCartesian g (Functor.IsPreFibered.pullbackMap x.property g) :=
+    Functor.IsPreFibered.pullbackMap.IsCartesian x.property g
   let φ : y ⟶ pullbackFiber p x g :=
-    Fiber.homMk p V (IsCartesian.map p g (IsPreFibered.pullbackMap x.property g) ψ)
-  have hφ : Fiber.fiberInclusion.map φ ≫ IsPreFibered.pullbackMap x.property g = ψ :=
-    IsCartesian.fac p g (IsPreFibered.pullbackMap x.property g) ψ
+    Functor.Fiber.homMk p V (Functor.IsCartesian.map p g (Functor.IsPreFibered.pullbackMap x.property g) ψ)
+  have hφ : Functor.Fiber.fiberInclusion.map φ ≫ Functor.IsPreFibered.pullbackMap x.property g = ψ :=
+    Functor.IsCartesian.fac p g (Functor.IsPreFibered.pullbackMap x.property g) ψ
   have hconj := bandFrame_conj θ h₂ V y (pullbackFiber p x g) (asIso φ) (𝒢.obj.map g.op a)
   have key : bandFrame θ V y (𝒢.obj.map g.op a) ≫ φ =
       φ ≫ bandFrame θ V (pullbackFiber p x g) (𝒢.obj.map g.op a) := by
     rw [hconj]
     simp
-  have hres : Fiber.fiberInclusion.map
+  have hres : Functor.Fiber.fiberInclusion.map
         (bandFrame θ V (pullbackFiber p x g) (𝒢.obj.map g.op a)) ≫
-        IsPreFibered.pullbackMap x.property g =
-      IsPreFibered.pullbackMap x.property g ≫ Fiber.fiberInclusion.map (bandFrame θ U x a) :=
-    (congrArg (fun t => Fiber.fiberInclusion.map t ≫ IsPreFibered.pullbackMap x.property g)
+        Functor.IsPreFibered.pullbackMap x.property g =
+      Functor.IsPreFibered.pullbackMap x.property g ≫ Functor.Fiber.fiberInclusion.map (bandFrame θ U x a) :=
+    (congrArg (fun t => Functor.Fiber.fiberInclusion.map t ≫ Functor.IsPreFibered.pullbackMap x.property g)
       (bandFrame_res θ h₃ U V g x a)).trans (pullbackFiberHom_fac _ _)
-  refine (congrArg (Fiber.fiberInclusion.map (bandFrame θ V y (𝒢.obj.map g.op a)) ≫ ·)
+  refine (congrArg (Functor.Fiber.fiberInclusion.map (bandFrame θ V y (𝒢.obj.map g.op a)) ≫ ·)
     hφ.symm).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
-  refine (congrArg (· ≫ IsPreFibered.pullbackMap x.property g)
-    ((Fiber.fiberInclusion.map_comp _ _).symm.trans
-      ((congrArg Fiber.fiberInclusion.map key).trans (Fiber.fiberInclusion.map_comp _ _)))).trans ?_
+  refine (congrArg (· ≫ Functor.IsPreFibered.pullbackMap x.property g)
+    ((Functor.Fiber.fiberInclusion.map_comp _ _).symm.trans
+      ((congrArg Functor.Fiber.fiberInclusion.map key).trans (Functor.Fiber.fiberInclusion.map_comp _ _)))).trans ?_
   refine (Category.assoc _ _ _).trans ?_
-  refine (congrArg (Fiber.fiberInclusion.map φ ≫ ·) hres).trans ?_
+  refine (congrArg (Functor.Fiber.fiberInclusion.map φ ≫ ·) hres).trans ?_
   exact (Category.assoc _ _ _).symm.trans (congrArg (· ≫ _) hφ)
 
 end CategoryTheory.Functor
 
 namespace CategoryTheory.Iso
+open scoped _root_.CategoryTheory.Iso
 
 /-- The inverse of `CategoryTheory.Iso.homCongr` is additive. -/
 theorem homCongr_symm_add {C : Type*} [Category C] [Preadditive C] {X X₁ Y Y₁ : C}
@@ -123,10 +126,11 @@ theorem homCongr_symm_eq_of_heq {C : Type*} [Category C] {X₀ X₁ X' Y₀ Y : 
 end CategoryTheory.Iso
 
 namespace AlgebraicGeometry.Stack.EtaleSmoothLift
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -365,7 +369,7 @@ variable {𝒢 : Sheaf (Space.SpacesEtale.topology B S hS W) CommGrpCat.{u + 1}}
   (θ : ∀ (U : Space.SpacesEtale B S hS W)
     (ζ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U),
     (Over.forget U).op ⋙ 𝒢.obj ⋙ forget CommGrpCat.{u + 1} ≅
-      (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).morPresheaf ζ ζ ⋙
+      (CategoryTheory.Functor.morPresheaf (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ζ ζ) ⋙
         uliftFunctor.{u + 1, u + 1})
 
 /-- **The reading of the band on the charts of a frame is natural** (Stacks 0CKG (2)): the reading
@@ -377,17 +381,17 @@ theorem bandRead_naturality (h₂ : ∀ (U : Space.SpacesEtale B S hS W)
       haveI : ∀ U, IsGroupoid ((proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) :=
         isFiberedInGroupoids_proj.fiber_isGroupoid
       ((θ U ζ').hom.app (op g) a).down =
-        Functor.pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫
-          ((θ U ζ).hom.app (op g) a).down ≫ Functor.pullbackFiberHom φ g.hom)
+        CategoryTheory.Functor.pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫
+          ((θ U ζ).hom.app (op g) a).down ≫ CategoryTheory.Functor.pullbackFiberHom φ g.hom)
     (h₃ : ∀ (U : Space.SpacesEtale B S hS W)
     (ζ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (g : Over U)
     (a : 𝒢.obj.obj (op g.left)),
       ((θ U ζ).hom.app (op g) a).down =
-        (Functor.pullbackFiberIdIso (Functor.pullbackFiber
+        (CategoryTheory.Functor.pullbackFiberIdIso (CategoryTheory.Functor.pullbackFiber
           (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ζ g.hom)).inv ≫
-          ((θ g.left (Functor.pullbackFiber (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ζ
+          ((θ g.left (CategoryTheory.Functor.pullbackFiber (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ζ
             g.hom)).hom.app (op (Over.mk (𝟙 g.left))) a).down ≫
-          (Functor.pullbackFiberIdIso (Functor.pullbackFiber
+          (CategoryTheory.Functor.pullbackFiberIdIso (CategoryTheory.Functor.pullbackFiber
             (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ζ g.hom)).hom)
     {T' T : Space.SmallEtale B S hS ξ.base.obj.left.obj} (f : T' ⟶ T)
     (a : 𝒢.obj.obj (op (frameChartBase ξ T))) :
@@ -402,7 +406,7 @@ theorem bandRead_naturality (h₂ : ∀ (U : Space.SpacesEtale B S hS W)
           (Space.subspaceInclusion B S hS ξ.selfIntersection.pt (liftsW₀ hι₁ ξ) ≫
             ξ.selfIntersection.fst))) (conormalRestrictionAlongFinal hι₁ (frameHom ξ T'))).symm
         (postcompParamEdge hι₁ (frameHom ξ T') (autParam hι₁ (frameAt ξ T')
-          (Functor.Fiber.fiberInclusion.map (Functor.bandFrame θ (frameChartBase ξ T')
+          (Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.bandFrame θ (frameChartBase ξ T')
           (frameFiber ξ T') (𝒢.obj.map (frameChartMap ξ f).op a))) (base_eq_id_of_fiber _)))) =
       Space.QuasiCoherentDescent.restrictForm B S hS (Space.chartMap B S hS ξ.base.obj.left f)
         (Space.chartToSpace B S hS ξ.base.obj.left T ≫ frameInclusion hι₁ ξ)
@@ -419,12 +423,12 @@ theorem bandRead_naturality (h₂ : ∀ (U : Space.SpacesEtale B S hS W)
           (Space.subspaceInclusion B S hS ξ.selfIntersection.pt (liftsW₀ hι₁ ξ) ≫
             ξ.selfIntersection.fst))) (conormalRestrictionAlongFinal hι₁ (frameHom ξ T))).symm
         (postcompParamEdge hι₁ (frameHom ξ T) (autParam hι₁ (frameAt ξ T)
-          (Functor.Fiber.fiberInclusion.map (Functor.bandFrame θ (frameChartBase ξ T)
+          (Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.bandFrame θ (frameChartBase ξ T)
           (frameFiber ξ T) (a))) (base_eq_id_of_fiber _))))) := by
   have : ∀ U, IsGroupoid ((proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) :=
     isFiberedInGroupoids_proj.fiber_isGroupoid
   have := isHomLift_frameTransition ξ f
-  have hcomm := Functor.fiberInclusion_bandFrame_comp_of_isHomLift θ h₂ h₃ (frameChartMap ξ f)
+  have hcomm := CategoryTheory.Functor.fiberInclusion_bandFrame_comp_of_isHomLift θ h₂ h₃ (frameChartMap ξ f)
     (frameFiber ξ T) (frameFiber ξ T') (frameTransition ξ f) a
   have hst₁ : (zSection hι₁ (frameAt ξ T') ≫ liftsZRestriction hι₁ (frameTransition ξ f)) ≫
       liftsZMap hι₁ (frameHom ξ T) =
@@ -452,12 +456,12 @@ theorem postcompParam_add {η ξ : EtaleSmoothLift B S hS ι hι W x hx} (m : Ho
     (θ₁ θ₂ : LiftsActingGroup hι₁ η) :
     postcompParam hι₁ m (θ₁ + θ₂) = postcompParam hι₁ m θ₁ + postcompParam hι₁ m θ₂ := by
   unfold postcompParam Space.postcompDerivationDatum
-  exact Iso.comp_comp_add _ _ _ _
+  exact CategoryTheory.Iso.comp_comp_add _ _ _ _
 
 /-- The datum of Stacks 0CK6 along `m`, read over the edge, is a bijection on parameters. -/
 theorem postcompParamEdge_bijective {η ξ : EtaleSmoothLift B S hS ι hι W x hx} (m : Hom η ξ) :
     Function.Bijective (postcompParamEdge hι₁ m) :=
-  (Iso.eqToHom_comp_bijective _).comp (postcompParam_bijective m hι₁)
+  (CategoryTheory.Iso.eqToHom_comp_bijective _).comp (postcompParam_bijective m hι₁)
 
 /-- The composite of `liftsZMap` with `diagonalRestriction`, with its middle object the closed
 subspace `liftsW₀`, is `liftsEdge` followed by `selfIntersectionMapRestriction`. -/
@@ -490,7 +494,7 @@ theorem readEdge_eq {η : EtaleSmoothLift B S hS ι hι W x hx} (m : Hom η ξ)
             ξ.selfIntersection.fst))) (liftsZMap_comp_diagonalRestriction_liftsW₀ hι₁ ξ
               (m)))).homCongr
         (conormalRestrictionAlongFinal hι₁ (m))).symm) (postcompParam hι₁ m θ) :=
-  Iso.homCongr_symm_eq_of_heq _ _ _ _ _ (heq_postcompParamEdge hι₁ m θ)
+  CategoryTheory.Iso.homCongr_symm_eq_of_heq _ _ _ _ _ (heq_postcompParamEdge hι₁ m θ)
 
 /-- The reading of the datum of Stacks 0CK6 along `m` is additive in the parameter. -/
 theorem readEdge_add {η : EtaleSmoothLift B S hS ι hι W x hx} (m : Hom η ξ)
@@ -528,7 +532,7 @@ theorem readEdge_add {η : EtaleSmoothLift B S hS ι hι W x hx} (m : Hom η ξ)
             ξ.selfIntersection.fst))) (liftsZMap_comp_diagonalRestriction_liftsW₀ hι₁ ξ
               (m)))).homCongr
         (conormalRestrictionAlongFinal hι₁ (m))).symm) (postcompParam hι₁ m θ₂) :=
-  (congrArg _ (postcompParam_add hι₁ m θ₁ θ₂)).trans (Iso.homCongr_symm_add _ _ _ _)
+  (congrArg _ (postcompParam_add hι₁ m θ₁ θ₂)).trans (CategoryTheory.Iso.homCongr_symm_add _ _ _ _)
 
 /-- The reading of the datum of Stacks 0CK6 along `m` commutes with multiplication by a global
 function on the closed image of the base of `η`. -/
@@ -584,7 +588,7 @@ theorem bandRead_eq (T : Space.SmallEtale B S hS ξ.base.obj.left.obj)
           (Space.subspaceInclusion B S hS ξ.selfIntersection.pt (liftsW₀ hι₁ ξ) ≫
             ξ.selfIntersection.fst))) (conormalRestrictionAlongFinal hι₁ (frameHom ξ T))).symm
         (postcompParamEdge hι₁ (frameHom ξ T) (autParam hι₁ (frameAt ξ T)
-          (Functor.Fiber.fiberInclusion.map (Functor.bandFrame θ (frameChartBase ξ T)
+          (Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.bandFrame θ (frameChartBase ξ T)
           (frameFiber ξ T) (a))) (base_eq_id_of_fiber _)))) =
       Space.QuasiCoherentDescent.restrictForm B S hS (zSection hι₁ (frameAt ξ T))
       (liftsZMap hι₁ (frameHom ξ T))
@@ -602,7 +606,7 @@ theorem bandRead_eq (T : Space.SmallEtale B S hS ξ.base.obj.left.obj)
             ξ.selfIntersection.fst))) (liftsZMap_comp_diagonalRestriction_liftsW₀ hι₁ ξ
               (frameHom ξ T)))).homCongr
         (conormalRestrictionAlongFinal hι₁ (frameHom ξ T))).symm) (postcompParam hι₁ (frameHom ξ T)
-          (autParam hι₁ (frameAt ξ T) (Functor.Fiber.fiberInclusion.map (Functor.bandFrame θ
+          (autParam hι₁ (frameAt ξ T) (Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.bandFrame θ
           (frameChartBase ξ T) (frameFiber ξ T) (a))) (base_eq_id_of_fiber _)))) :=
   congrArg (fun t => Space.QuasiCoherentDescent.restrictForm B S hS (zSection hι₁ (frameAt ξ T))
       (liftsZMap hι₁ (frameHom ξ T))
@@ -616,17 +620,17 @@ theorem bandRead₂_naturality (h₂ : ∀ (U : Space.SpacesEtale B S hS W)
       haveI : ∀ U, IsGroupoid ((proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) :=
         isFiberedInGroupoids_proj.fiber_isGroupoid
       ((θ U ζ').hom.app (op g) a).down =
-        Functor.pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫
-          ((θ U ζ).hom.app (op g) a).down ≫ Functor.pullbackFiberHom φ g.hom)
+        CategoryTheory.Functor.pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫
+          ((θ U ζ).hom.app (op g) a).down ≫ CategoryTheory.Functor.pullbackFiberHom φ g.hom)
     (h₃ : ∀ (U : Space.SpacesEtale B S hS W)
     (ζ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (g : Over U)
     (a : 𝒢.obj.obj (op g.left)),
       ((θ U ζ).hom.app (op g) a).down =
-        (Functor.pullbackFiberIdIso (Functor.pullbackFiber
+        (CategoryTheory.Functor.pullbackFiberIdIso (CategoryTheory.Functor.pullbackFiber
           (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ζ g.hom)).inv ≫
-          ((θ g.left (Functor.pullbackFiber (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ζ
+          ((θ g.left (CategoryTheory.Functor.pullbackFiber (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ζ
             g.hom)).hom.app (op (Over.mk (𝟙 g.left))) a).down ≫
-          (Functor.pullbackFiberIdIso (Functor.pullbackFiber
+          (CategoryTheory.Functor.pullbackFiberIdIso (CategoryTheory.Functor.pullbackFiber
             (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ζ g.hom)).hom)
     {T' T : Space.SmallEtale B S hS ξ.base.obj.left.obj} (f : T' ⟶ T)
     (a : 𝒢.obj.obj (op (frameChartBase ξ T))) :
@@ -647,7 +651,7 @@ theorem bandRead₂_naturality (h₂ : ∀ (U : Space.SpacesEtale B S hS W)
               (frameHom ξ T')))).homCongr
         (conormalRestrictionAlongFinal hι₁ (frameHom ξ T'))).symm) (postcompParam hι₁
           (frameHom ξ T') (autParam hι₁ (frameAt ξ T') (Functor.Fiber.fiberInclusion.map
-          (Functor.bandFrame θ (frameChartBase ξ T') (frameFiber ξ T') (𝒢.obj.map
+          (CategoryTheory.Functor.bandFrame θ (frameChartBase ξ T') (frameFiber ξ T') (𝒢.obj.map
           (frameChartMap ξ f).op a))) (base_eq_id_of_fiber _)))) =
       Space.QuasiCoherentDescent.restrictForm B S hS (Space.chartMap B S hS ξ.base.obj.left f)
         (Space.chartToSpace B S hS ξ.base.obj.left T ≫ frameInclusion hι₁ ξ)
@@ -669,7 +673,7 @@ theorem bandRead₂_naturality (h₂ : ∀ (U : Space.SpacesEtale B S hS W)
             ξ.selfIntersection.fst))) (liftsZMap_comp_diagonalRestriction_liftsW₀ hι₁ ξ
               (frameHom ξ T)))).homCongr
         (conormalRestrictionAlongFinal hι₁ (frameHom ξ T))).symm) (postcompParam hι₁ (frameHom ξ T)
-          (autParam hι₁ (frameAt ξ T) (Functor.Fiber.fiberInclusion.map (Functor.bandFrame θ
+          (autParam hι₁ (frameAt ξ T) (Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.bandFrame θ
           (frameChartBase ξ T) (frameFiber ξ T) (a))) (base_eq_id_of_fiber _))))) :=
   (bandRead_eq hι₁ ξ θ T' _).symm.trans ((bandRead_naturality hι₁ ξ θ h₂ h₃ f a).trans
     (congrArg _ (bandRead_eq hι₁ ξ θ T a)))
@@ -683,10 +687,11 @@ theorem paramOf_bandFrame_mul (h₁ : ∀ (U : Space.SpacesEtale B S hS W)
         ((θ U ζ).hom.app (op g) a).down ≫ ((θ U ζ).hom.app (op g) b).down)
     {U : Space.SpacesEtale B S hS W}
     (ζ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (a b : 𝒢.obj.obj (op U)) :
-    paramOf hι₁ (Functor.bandFrame θ U ζ (a * b)) =
-      paramOf hι₁ (Functor.bandFrame θ U ζ a) + paramOf hι₁ (Functor.bandFrame θ U ζ b) :=
-  (congrArg (paramOf hι₁) (Functor.bandFrame_mul θ h₁ U ζ a b)).trans (paramOf_comp hι₁ _ _)
+    paramOf hι₁ (CategoryTheory.Functor.bandFrame θ U ζ (a * b)) =
+      paramOf hι₁ (CategoryTheory.Functor.bandFrame θ U ζ a) + paramOf hι₁ (CategoryTheory.Functor.bandFrame θ U ζ b) :=
+  (congrArg (paramOf hι₁) (CategoryTheory.Functor.bandFrame_mul θ h₁ U ζ a b)).trans (paramOf_comp hι₁ _ _)
 
 end BandReading
 
 end AlgebraicGeometry.Stack.EtaleSmoothLift
+end Stacks

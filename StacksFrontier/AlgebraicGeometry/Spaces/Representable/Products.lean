@@ -30,9 +30,10 @@ so the statement for the big fppf site is an instance.
 * [Stacks Project, Tag 02WC](https://stacks.math.columbia.edu/tag/02WC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -47,8 +48,9 @@ public theorem relativelyRepresentable_prod_map
     (a₁ : F₁ ⟶ G₁) (a₂ : F₂ ⟶ G₂)
     (h₁ : yoneda.relativelyRepresentable a₁) (h₂ : yoneda.relativelyRepresentable a₂) :
     yoneda.relativelyRepresentable (prod.map a₁ a₂) :=
-  MorphismProperty.prod_map _ a₁ a₂ h₁ h₂
+  CategoryTheory.MorphismProperty.prod_map _ a₁ a₂ h₁ h₂
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

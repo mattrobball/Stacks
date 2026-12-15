@@ -45,8 +45,8 @@ polarization used in the proof of [Stacks, Tag 03U1].
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -213,10 +213,10 @@ theorem isPullback_chart {A : CommRingCat.{u}} (j : Spec A ⟶ T) :
 
 /-- The base change map `X ×_k Spec A ⟶ X ×_k T` of a chart. -/
 abbrev chartMap {A : CommRingCat.{u}} (j : Spec A ⟶ T) :
-    pullback fX (j ≫ tT) ⟶ pullback fX tT :=
+    Limits.pullback fX (j ≫ tT) ⟶ Limits.pullback fX tT :=
   pullback.map fX (j ≫ tT) fX tT (𝟙 _) j (𝟙 _) (by simp) (by simp)
 
-variable (M : (pullback fX tT).Modules) [Stacks.Ample.IsInvertibleModule _ M]
+variable (M : (Limits.pullback fX tT).Modules) [Stacks.Ample.IsInvertibleModule _ M]
 
 /-- The pullback of an invertible module along `chartMap fX tT j` is invertible. -/
 instance isInvertibleModule_chart {A : CommRingCat.{u}} (j : Spec A ⟶ T) :
@@ -233,7 +233,7 @@ include hU in
 /-- **The chart Fitting ideals are compatible with base change** along a morphism of bases
 `h : T' ⟶ T` and a compatible ring map of charts. -/
 theorem chartFitting_baseChange {T' : Scheme.{u}} (tT' : T' ⟶ Spec (.of k)) (h : T' ⟶ T)
-    (htT : h ≫ tT = tT') (M' : (pullback fX tT').Modules) [Stacks.Ample.IsInvertibleModule _ M']
+    (htT : h ≫ tT = tT') (M' : (Limits.pullback fX tT').Modules) [Stacks.Ample.IsInvertibleModule _ M']
     (e : (Scheme.Modules.pullback (pullback.map fX tT' fX tT (𝟙 _) h (𝟙 _) (by simp)
       (by rw [Category.comp_id, htT]))).obj M ≅ M')
     {A A' : CommRingCat.{u}} (j : Spec A ⟶ T) (j' : Spec A' ⟶ T') (φ : A ⟶ A')
@@ -242,7 +242,7 @@ theorem chartFitting_baseChange {T' : Scheme.{u}} (tT' : T' ⟶ Spec (.of k)) (h
   let := chartAlgebra tT j
   let := chartAlgebra tT' j'
   have hw : Spec.map φ ≫ j ≫ tT = j' ≫ tT' := by rw [← Category.assoc, hφ, Category.assoc, htT]
-  set g : pullback fX (j' ≫ tT') ⟶ pullback fX (j ≫ tT) :=
+  set g : Limits.pullback fX (j' ≫ tT') ⟶ Limits.pullback fX (j ≫ tT) :=
     pullback.map fX (j' ≫ tT') fX (j ≫ tT) (𝟙 _) (Spec.map φ) (𝟙 _) (by simp) (by simp [hw])
   have hg : g ≫ pullback.fst fX (j ≫ tT) = pullback.fst fX (j' ≫ tT') := by
     simp only [g, pullback.lift_fst, Category.comp_id]
@@ -327,13 +327,13 @@ theorem ideal_comap_of_le {X Y : Scheme.{u}} (I : Y.IdealSheafData) (h : X ⟶ Y
 variable {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [IsProper fX]
   (U : Stacks.TwoAffineCech.Cover.{u} → X.Opens) (hU : (⊤ : X.Opens) = ⨆ i, U i)
   (hUaff : ∀ i, IsAffineOpen (U i))
-  {T : Scheme.{u}} (tT : T ⟶ Spec (.of k)) (M : (pullback fX tT).Modules)
+  {T : Scheme.{u}} (tT : T ⟶ Spec (.of k)) (M : (Limits.pullback fX tT).Modules)
   [Stacks.Ample.IsInvertibleModule _ M]
 
 /-- **The Fitting ideal sheaf of `H¹` commutes with base change**: its inverse image along
 `h : T' ⟶ T` is the Fitting ideal sheaf of the pulled-back family. -/
 theorem familyFitting_comap {T' : Scheme.{u}} (tT' : T' ⟶ Spec (.of k)) (h : T' ⟶ T)
-    (htT : h ≫ tT = tT') (M' : (pullback fX tT').Modules) [Stacks.Ample.IsInvertibleModule _ M']
+    (htT : h ≫ tT = tT') (M' : (Limits.pullback fX tT').Modules) [Stacks.Ample.IsInvertibleModule _ M']
     (e : (Scheme.Modules.pullback (pullback.map fX tT' fX tT (𝟙 _) h (𝟙 _) (by simp)
       (by rw [Category.comp_id, htT]))).obj M ≅ M') :
     (familyFitting fX U hU hUaff tT M).comap h = familyFitting fX U hU hUaff tT' M' := by
@@ -411,7 +411,7 @@ omit [IsProper fX] in
 /-- If a Picard class `n` on `T` pulls back to zero along `j : Spec A ⟶ T`, then adding the
 pullback of `n` to `x` does not change the pullback of `x` along `chartMap fX tT j`. -/
 theorem schemePullbackClass_chartMap_add {A : CommRingCat.{u}} (j : Spec A ⟶ T)
-    (x : Stacks.Picard.ofScheme (pullback fX tT)) (n : Stacks.Picard.ofScheme T)
+    (x : Stacks.Picard.ofScheme (Limits.pullback fX tT)) (n : Stacks.Picard.ofScheme T)
     (hn : Stacks.Picard.schemePullbackClass j n = 0) :
     Stacks.Picard.schemePullbackClass (chartMap fX tT j)
         (x + Stacks.Picard.schemePullbackClass (pullback.snd fX tT) n) =
@@ -429,7 +429,7 @@ theorem schemePullbackClass_chartMap_add {A : CommRingCat.{u}} (j : Spec A ⟶ T
 
 /-- **The family Fitting ideal sheaf only depends on the point of the Picard functor**: twisting
 by a class from the base does not change it. -/
-theorem familyFitting_rep_add_pullback (x : Stacks.Picard.ofScheme (pullback fX tT))
+theorem familyFitting_rep_add_pullback (x : Stacks.Picard.ofScheme (Limits.pullback fX tT))
     (n : Stacks.Picard.ofScheme T) :
     familyFitting fX U hU hUaff tT
         (Stacks.PicardCurve.rep (x + Stacks.Picard.schemePullbackClass (pullback.snd fX tT) n)) =

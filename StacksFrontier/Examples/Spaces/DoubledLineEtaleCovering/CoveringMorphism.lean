@@ -105,14 +105,16 @@ line lives.
 * [Stacks Project, Tag 05ZI](https://stacks.math.columbia.edu/tag/05ZI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Examples Stacks.Examples.AffineOverAlgebraicSpace
 
 universe u
 
 namespace AlgebraicGeometry.AffineLineInvolution
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
@@ -127,7 +129,7 @@ noncomputable abbrev doubledLineData : SectionCoverData (affineLine k).left :=
 /-- **Stacks 05ZI.** The affine line with its origin doubled, as a scheme over the ground
 field. -/
 @[ega "I 5.5.11"]
-noncomputable abbrev doubledLine : Over (Spec (.of k)) :=
+noncomputable abbrev doubledLine : Over (AlgebraicGeometry.Spec (.of k)) :=
   Over.mk ((doubledLineData k).proj ≫ (affineLine k).hom)
 
 /-- The two charts of the affine line with doubled origin, as morphisms of schemes over the
@@ -163,9 +165,9 @@ theorem isPullback_doubledLineChart {b c : Bool} (hbc : b ≠ c) :
 /-- The nonvanishing locus of the negative of the standard coordinate is the punctured line:
 the two sections differ by the unit `-1`. -/
 theorem basicOpen_neg_coord :
-    (affineLine k).left.basicOpen (-(AffineSpace.coord (Spec (.of k)) PUnit.unit)) =
+    (affineLine k).left.basicOpen (-(AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit)) =
       puncturedAffineLineOpen k := by
-  rw [neg_eq_neg_one_mul, Scheme.basicOpen_mul,
+  rw [neg_eq_neg_one_mul, AlgebraicGeometry.Scheme.basicOpen_mul,
     (affineLine k).left.basicOpen_of_isUnit (isUnit_one.neg), top_inf_eq]
 
 /-- Negation of the coordinate carries the punctured affine line into itself. -/
@@ -175,12 +177,12 @@ theorem range_puncturedAffineLineOpen_ι_comp_affineLineNeg :
   have hneg : (affineLineNeg k).left ⁻¹ᵁ puncturedAffineLineOpen k =
       puncturedAffineLineOpen k := by
     change (affineLineNeg k).left ⁻¹ᵁ
-      ((affineLine k).left.basicOpen (AffineSpace.coord (Spec (.of k)) PUnit.unit)) = _
-    rw [Scheme.preimage_basicOpen_top, affineLineNeg_left,
-      AffineSpace.homOfVector_appTop_coord, basicOpen_neg_coord]
+      ((affineLine k).left.basicOpen (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit)) = _
+    rw [AlgebraicGeometry.Scheme.preimage_basicOpen_top, affineLineNeg_left,
+      AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord, basicOpen_neg_coord]
   have hpre : ((puncturedAffineLineOpen k).ι ≫ (affineLineNeg k).left) ⁻¹ᵁ
       puncturedAffineLineOpen k = ⊤ := by
-    rw [Scheme.Hom.comp_preimage, hneg, Scheme.Opens.ι_preimage_self]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_preimage, hneg, AlgebraicGeometry.Scheme.Opens.ι_preimage_self]
   rintro _ ⟨x, rfl⟩
   have hx : x ∈ ((puncturedAffineLineOpen k).ι ≫ (affineLineNeg k).left) ⁻¹ᵁ
       puncturedAffineLineOpen k := by rw [hpre]; trivial
@@ -191,7 +193,7 @@ inclusion of the ranges of the two inclusions. -/
 theorem range_subset_range_puncturedAffineLineOpen_ι :
     Set.range ((puncturedAffineLineOpen k).ι ≫ (affineLineNeg k).left).base ⊆
       Set.range ((puncturedAffineLineOpen k).ι).base := by
-  rw [Scheme.Opens.range_ι]
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι]
   exact range_puncturedAffineLineOpen_ι_comp_affineLineNeg k
 
 /-! ### The two sheets of the covering are disjoint -/
@@ -201,60 +203,60 @@ with negation of the coordinate agree nowhere.** On a scheme over the ground fie
 agree, the pullback of the standard coordinate is a section equal to its own negative, hence
 zero because two is invertible in the ground field; but that same section has the whole scheme
 as its nonvanishing locus, so the scheme is empty. -/
-theorem isEmpty_of_comp_puncturedAffineLineOpen_ι_eq (hchar : (2 : k) ≠ 0) {W : Scheme.{u}}
-    (p : W ⟶ Spec (.of k)) (w : W ⟶ (puncturedAffineLineOpen k).toScheme)
+theorem isEmpty_of_comp_puncturedAffineLineOpen_ι_eq (hchar : (2 : k) ≠ 0) {W : AlgebraicGeometry.Scheme.{u}}
+    (p : W ⟶ AlgebraicGeometry.Spec (.of k)) (w : W ⟶ (puncturedAffineLineOpen k).toScheme)
     (h : w ≫ (puncturedAffineLineOpen k).ι =
       w ≫ (puncturedAffineLineOpen k).ι ≫ (affineLineNeg k).left) :
     IsEmpty W := by
-  have hneg : (affineLineNeg k).left.appTop (AffineSpace.coord (Spec (.of k)) PUnit.unit) =
-      -AffineSpace.coord (Spec (.of k)) PUnit.unit := by
+  have hneg : (affineLineNeg k).left.appTop (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit) =
+      -AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit := by
     rw [affineLineNeg_left]
-    exact AffineSpace.homOfVector_appTop_coord _ _ _
+    exact AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord _ _ _
   set g := w ≫ (puncturedAffineLineOpen k).ι with hgdef
-  set s := g.appTop (AffineSpace.coord (Spec (.of k)) PUnit.unit) with hsdef
+  set s := g.appTop (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit) with hsdef
   have hss : s = -s := by
     have hh := congrArg
       (fun z : W ⟶ (affineLine k).left =>
-        z.appTop (AffineSpace.coord (Spec (.of k)) PUnit.unit)) h
-    simp only [Scheme.Hom.comp_appTop, CommRingCat.comp_apply] at hh
+        z.appTop (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit)) h
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply] at hh
     rw [hneg, map_neg, map_neg] at hh
     exact hh
   have hunit : IsUnit (2 : Γ(W, ⊤)) := by
     have h2 : IsUnit (2 : k) := isUnit_iff_ne_zero.mpr hchar
     have hmap : IsUnit ((p.appTop).hom
-        (((Scheme.ΓSpecIso (CommRingCat.of k)).inv).hom (2 : k))) :=
-      (h2.map ((Scheme.ΓSpecIso (CommRingCat.of k)).inv).hom).map (p.appTop).hom
+        (((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv).hom (2 : k))) :=
+      (h2.map ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv).hom).map (p.appTop).hom
     rwa [map_ofNat, map_ofNat] at hmap
   have hs0 : s = 0 := hunit.mul_right_eq_zero.mp
     ((two_mul s).trans (add_eq_zero_iff_eq_neg.mpr hss))
   have htop : W.basicOpen s = ⊤ := by
-    rw [hsdef, ← Scheme.preimage_basicOpen_top, hgdef, Scheme.Hom.comp_preimage]
+    rw [hsdef, ← AlgebraicGeometry.Scheme.preimage_basicOpen_top, hgdef, AlgebraicGeometry.Scheme.Hom.comp_preimage]
     change w ⁻¹ᵁ ((puncturedAffineLineOpen k).ι ⁻¹ᵁ puncturedAffineLineOpen k) = ⊤
-    rw [Scheme.Opens.ι_preimage_self, Scheme.Hom.preimage_top]
-  rw [hs0, Scheme.basicOpen_zero] at htop
+    rw [AlgebraicGeometry.Scheme.Opens.ι_preimage_self, AlgebraicGeometry.Scheme.Hom.preimage_top]
+  rw [hs0, AlgebraicGeometry.Scheme.basicOpen_zero] at htop
   refine Set.univ_eq_empty_iff.mp ?_
   simpa using congrArg (fun U : W.Opens => (U : Set W)) htop.symm
 
 /-! ### The doubled line as an object of the site -/
 
-variable (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
+variable (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
 
 include hk in
 /-- The affine line with doubled origin satisfies the size cutoff of a big fppf site containing
 `Spec k`: it is of finite type over the affine line, which is an object of the site. -/
 theorem contains_doubledLine : B.Contains (doubledLine k).left := by
-  have : LocallyOfFiniteType (doubledLineData k).proj :=
+  have : AlgebraicGeometry.LocallyOfFiniteType (doubledLineData k).proj :=
     (doubledLineData k).proj_prop _
-      (HasRingHomProperty.instIsZariskiLocalAtSource (P := @LocallyOfFiniteType))
+      (AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.LocallyOfFiniteType))
       inferInstance
-  have : QuasiCompact (doubledLineData k).proj := (doubledLineData k).quasiCompact_proj
+  have : AlgebraicGeometry.QuasiCompact (doubledLineData k).proj := (doubledLineData k).quasiCompact_proj
   exact Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (doubledLineData k).proj
     (contains_affineLine k B hk)
 
 /-- The affine line with doubled origin, as an object of a big fppf site containing
 `Spec k`. -/
-noncomputable def doubledLineSite : BigFppfOver B (Spec (.of k)) hk :=
-  BigFppfOver.mk B (Spec (.of k)) hk (contains_doubledLine k B hk) (doubledLine k).hom
+noncomputable def doubledLineSite : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk :=
+  BigFppfOver.mk B (AlgebraicGeometry.Spec (.of k)) hk (contains_doubledLine k B hk) (doubledLine k).hom
 
 /-- The doubled line as an object of the site lies over the doubled line as a scheme over `k`. -/
 @[simp]
@@ -264,7 +266,7 @@ theorem doubledLineSite_post :
 /-- The two charts of the affine line with doubled origin, as morphisms of the site. -/
 noncomputable def doubledChartHom (b : Bool) :
     affineLineChart k B hk ⟶ doubledLineSite k B hk :=
-  BigFppfOver.homMk B (Spec (.of k)) hk (contains_doubledLine k B hk) (doubledLine k).hom
+  BigFppfOver.homMk B (AlgebraicGeometry.Spec (.of k)) hk (contains_doubledLine k B hk) (doubledLine k).hom
     ((doubledLineData k).chart b) (by
       change (doubledLineData k).chart b ≫ (doubledLineData k).proj ≫ (affineLine k).hom =
         (affineLine k).hom
@@ -273,42 +275,42 @@ noncomputable def doubledChartHom (b : Bool) :
 /-- The underlying morphism of schemes of the `b`-th chart of the doubled line in the site. -/
 @[simp]
 theorem toScheme_map_doubledChartHom (b : Bool) :
-    (BigFppfOver.toScheme B (Spec (.of k)) hk).map (doubledChartHom k B hk b) =
+    (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (doubledChartHom k B hk b) =
       (doubledLineData k).chart b :=
-  BigFppfOver.toScheme_map_homMk B (Spec (.of k)) hk _ _ _ _
+  BigFppfOver.toScheme_map_homMk B (AlgebraicGeometry.Spec (.of k)) hk _ _ _ _
 
 /-- The structure morphism of the doubled line over the affine line, as a morphism of the
 site. -/
 noncomputable def doubledProjHom : doubledLineSite k B hk ⟶ affineLineChart k B hk :=
-  BigFppfOver.homMk B (Spec (.of k)) hk (contains_affineLine k B hk) (affineLine k).hom
+  BigFppfOver.homMk B (AlgebraicGeometry.Spec (.of k)) hk (contains_affineLine k B hk) (affineLine k).hom
     (doubledLineData k).proj rfl
 
 /-- The underlying morphism of schemes of `doubledProjHom` is the projection of the doubled
 line. -/
 @[simp]
 theorem toScheme_map_doubledProjHom :
-    (BigFppfOver.toScheme B (Spec (.of k)) hk).map (doubledProjHom k B hk) =
+    (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (doubledProjHom k B hk) =
       (doubledLineData k).proj :=
-  BigFppfOver.toScheme_map_homMk B (Spec (.of k)) hk _ _ _ _
+  BigFppfOver.toScheme_map_homMk B (AlgebraicGeometry.Spec (.of k)) hk _ _ _ _
 
 /-- Each chart of the doubled line is a section of its structure morphism over the affine
 line, read on the morphisms of the site. -/
 theorem doubledChartHom_comp_doubledProjHom (b : Bool) :
     doubledChartHom k B hk b ≫ doubledProjHom k B hk = 𝟙 (affineLineChart k B hk) := by
-  have hmap : (BigFppfOver.toScheme B (Spec (.of k)) hk).map
+  have hmap : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map
         (doubledChartHom k B hk b ≫ doubledProjHom k B hk) =
-      (BigFppfOver.toScheme B (Spec (.of k)) hk).map (𝟙 (affineLineChart k B hk)) := by
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (𝟙 (affineLineChart k B hk)) := by
     simp only [Functor.map_comp, toScheme_map_doubledChartHom,
       toScheme_map_doubledProjHom]
     exact (doubledLineData k).chart_comp_proj b
-  exact BigFppfOver.map_toScheme_injective B (Spec (.of k)) hk hmap
+  exact BigFppfOver.map_toScheme_injective B (AlgebraicGeometry.Spec (.of k)) hk hmap
 
 /-- **The two charts of the doubled line are a covering of the big fppf site.** They are
 jointly surjective open immersions, hence a Zariski, hence an fppf, covering. -/
 theorem ofArrows_doubledChartHom_mem_topology :
     Sieve.ofArrows (fun _ : Bool => affineLineChart k B hk) (doubledChartHom k B hk) ∈
-      BigFppfOver.topology B (Spec (.of k)) hk (doubledLineSite k B hk) := by
-  refine BigFppfOver.ofArrows_mem_topology_of_isOpenImmersion B (Spec (.of k)) hk
+      BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk (doubledLineSite k B hk) := by
+  refine BigFppfOver.ofArrows_mem_topology_of_isOpenImmersion B (AlgebraicGeometry.Spec (.of k)) hk
     (doubledChartHom k B hk) (fun b => ?_) (fun x => ?_)
   · rw [toScheme_map_doubledChartHom k B hk b]
     exact (doubledLineData k).isOpenImmersion_chart b
@@ -324,24 +326,24 @@ of the doubled line agree are equal, and factor through the punctured line.** Bo
 fibre product of the two charts are the inclusion of the punctured line, so the lift through
 that fibre product is a common factorization of the two morphisms. -/
 theorem eq_and_exists_punctured_factor {b c : Bool} (hbc : b ≠ c)
-    {Z : BigFppfOver B (Spec (.of k)) hk} (s t : Z ⟶ affineLineChart k B hk)
+    {Z : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk} (s t : Z ⟶ affineLineChart k B hk)
     (h : s ≫ doubledChartHom k B hk b = t ≫ doubledChartHom k B hk c) :
     s = t ∧ ∃ q : Z ⟶ puncturedAffineLineChart k B hk,
       q ≫ puncturedChartInclusion k B hk = s := by
-  have hleft : (BigFppfOver.toScheme B (Spec (.of k)) hk).map s ≫ (doubledLineData k).chart b =
-      (BigFppfOver.toScheme B (Spec (.of k)) hk).map t ≫ (doubledLineData k).chart c := by
-    have h' := congrArg (BigFppfOver.toScheme B (Spec (.of k)) hk).map h
+  have hleft : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map s ≫ (doubledLineData k).chart b =
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map t ≫ (doubledLineData k).chart c := by
+    have h' := congrArg (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map h
     simp only [Functor.map_comp, toScheme_map_doubledChartHom] at h'
     exact h'
   have P := isPullback_doubledLineChart k hbc
-  obtain ⟨q₀, hq₁, hq₂⟩ : ∃ q₀ : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj Z ⟶
+  obtain ⟨q₀, hq₁, hq₂⟩ : ∃ q₀ : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj Z ⟶
         (puncturedAffineLineOpen k).toScheme,
       q₀ ≫ (puncturedAffineLineOpen k).ι =
-          (BigFppfOver.toScheme B (Spec (.of k)) hk).map s ∧
+          (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map s ∧
         q₀ ≫ (puncturedAffineLineOpen k).ι =
-          (BigFppfOver.toScheme B (Spec (.of k)) hk).map t :=
+          (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map t :=
     ⟨P.lift _ _ hleft, P.lift_fst _ _ _, P.lift_snd _ _ _⟩
-  have hws : (BigFppfOver.toScheme B (Spec (.of k)) hk).map s ≫ (affineLine k).hom =
+  have hws : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map s ≫ (affineLine k).hom =
       B.inclusion.map Z.hom := by
     have hw := congrArg B.inclusion.map (Over.w s)
     rwa [Functor.map_comp] at hw
@@ -350,21 +352,21 @@ theorem eq_and_exists_punctured_factor {b c : Bool} (hbc : b ≠ c)
     rw [← Category.assoc, hq₁]
     exact hws
   obtain ⟨q, hq⟩ : ∃ q : Z ⟶ puncturedAffineLineChart k B hk,
-      (BigFppfOver.toScheme B (Spec (.of k)) hk).map q = q₀ :=
-    ⟨BigFppfOver.homMk B (Spec (.of k)) hk (contains_puncturedAffineLine k B hk)
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map q = q₀ :=
+    ⟨BigFppfOver.homMk B (AlgebraicGeometry.Spec (.of k)) hk (contains_puncturedAffineLine k B hk)
       (puncturedAffineLine k).hom q₀ hwq,
-      BigFppfOver.toScheme_map_homMk B (Spec (.of k)) hk _ _ _ _⟩
-  have hfac : (BigFppfOver.toScheme B (Spec (.of k)) hk).map
+      BigFppfOver.toScheme_map_homMk B (AlgebraicGeometry.Spec (.of k)) hk _ _ _ _⟩
+  have hfac : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map
         (q ≫ puncturedChartInclusion k B hk) =
-      (BigFppfOver.toScheme B (Spec (.of k)) hk).map s := by
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map s := by
     rw [Functor.map_comp, hq, toScheme_map_puncturedChartInclusion]
     exact hq₁
-  exact ⟨BigFppfOver.map_toScheme_injective B (Spec (.of k)) hk (hq₁.symm.trans hq₂), q,
-    BigFppfOver.map_toScheme_injective B (Spec (.of k)) hk hfac⟩
+  exact ⟨BigFppfOver.map_toScheme_injective B (AlgebraicGeometry.Spec (.of k)) hk (hq₁.symm.trans hq₂), q,
+    BigFppfOver.map_toScheme_injective B (AlgebraicGeometry.Spec (.of k)) hk hfac⟩
 
 /-! ### The morphism `Y ⟶ X` -/
 
-variable [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)]
+variable [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)]
 
 /-- The two prescriptions on the charts of the doubled line: the chart `𝐀¹_k ⟶ X` of
 Stacks 05Z6 on the first chart, and negation of the coordinate followed by that chart on the
@@ -384,7 +386,7 @@ theorem doubledChartQuotientMap_true :
     doubledChartQuotientMap k B hk true =
       yoneda.map (chartNeg k B hk) ≫ quotientChart k B hk := rfl
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- The inclusion of the punctured affine line into the affine line, read on the schemes over
 the ground field. -/
 @[simp]
@@ -395,7 +397,7 @@ theorem post_puncturedChartInclusion :
     (X := puncturedAffineLineChart k B hk) (Y := affineLineChart k B hk)
     (puncturedAffineLineInclusion k)
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- The inclusion of the punctured affine line followed by negation of the coordinate, read on
 the schemes over the ground field. -/
 @[simp]
@@ -406,7 +408,7 @@ theorem post_puncturedChartNeg :
     (X := puncturedAffineLineChart k B hk) (Y := affineLineChart k B hk)
     (puncturedAffineLineInclusion k ≫ affineLineNeg k)
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- Negation of the coordinate on the punctured line is the inclusion of the punctured line
 followed by negation on the affine line, read on the morphisms of the site. -/
 theorem puncturedChartNeg_eq_comp :
@@ -421,7 +423,7 @@ line by its two charts.** This is what the gluing of the two chart maps of Stack
 theorem isSheafFor_involutionQuotient_doubledChartHom :
     (Presieve.ofArrows (fun _ : Bool => affineLineChart k B hk)
         (doubledChartHom k B hk)).IsSheafFor (involutionQuotient k B hk).obj :=
-  ((isSheaf_iff_isSheaf_of_type (BigFppfOver.topology B (Spec (.of k)) hk) _).1
+  ((isSheaf_iff_isSheaf_of_type (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) _).1
       (involutionQuotient k B hk).property).isSheafFor _
     (ofArrows_doubledChartHom_mem_topology k B hk)
 
@@ -429,7 +431,7 @@ theorem isSheafFor_involutionQuotient_doubledChartHom :
 the doubled line agree on every common refinement of the two charts, which is what the sheaf
 condition asks in order to glue them. -/
 theorem doubledChartQuotientMap_compatible (b c : Bool)
-    (Z : BigFppfOver B (Spec (.of k)) hk) (s : Z ⟶ affineLineChart k B hk)
+    (Z : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk) (s : Z ⟶ affineLineChart k B hk)
     (t : Z ⟶ affineLineChart k B hk)
     (h : s ≫ doubledChartHom k B hk b = t ≫ doubledChartHom k B hk c) :
     yoneda.map s ≫ doubledChartQuotientMap k B hk b =
@@ -477,7 +479,7 @@ noncomputable def coveringMorphismData :
       ∀ b : Bool, yoneda.map (doubledChartHom k B hk b) ≫ f =
         doubledChartQuotientMap k B hk b } :=
   have h := Space.exists_glue_of_mem_topology
-    (BigFppfOver.topology B (Spec (.of k)) hk) (involutionQuotient k B hk).property
+    (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (involutionQuotient k B hk).property
     (fun _ : Bool => affineLineChart k B hk) (doubledChartHom k B hk)
     (ofArrows_doubledChartHom_mem_topology k B hk) (doubledChartQuotientMap k B hk)
     (doubledChartQuotientMap_compatible k B hk)
@@ -503,7 +505,7 @@ theorem eq_coveringMorphism_of_doubledChartHom_comp
     (hf : ∀ b : Bool, yoneda.map (doubledChartHom k B hk b) ≫ f =
       doubledChartQuotientMap k B hk b) :
     f = coveringMorphism k B hk := by
-  refine Space.hom_ext_of_mem_topology (BigFppfOver.topology B (Spec (.of k)) hk)
+  refine Space.hom_ext_of_mem_topology (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
     (involutionQuotient k B hk).property _
     (ofArrows_doubledChartHom_mem_topology k B hk) fun {Z} e he => ?_
   obtain ⟨b, a, rfl⟩ := (Sieve.mem_ofArrows_iff _ _ e).1 he
@@ -513,3 +515,4 @@ theorem eq_coveringMorphism_of_doubledChartHom_comp
 end AlgebraicGeometry.AffineLineInvolution
 
 end
+end Stacks

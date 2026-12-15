@@ -52,16 +52,18 @@ be filtered, which is the same condition.
 * [Stacks Project, Tag 06CU](https://stacks.math.columbia.edu/tag/06CU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 𝒴 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (BigFppfOver B S hS))
   (f : 𝒳 ⟶ 𝒴) {I : Type v} [Category.{w} I]
 
 /-- **Fullness of the comparison out of the canonical square of Stacks 0CMR**, for a 1-morphism
@@ -80,7 +82,7 @@ theorem full_toCategoricalPullbackFunctor_canonicalSquare [IsCofiltered I]
     letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
     letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
     letI := hasColimitsOfSize_cat_fiberDiagram.{u, v, w}
-    (Cat.toCategoricalPullbackFunctor
+    (CategoryTheory.Cat.toCategoricalPullbackFunctor
       (canonicalSquare.{u, v, w, max (u + 1) v w, max u v} B S hS f E d)).Full := by
   have : IsFiltered Iᵒᵖ := (isFiltered_op_iff_isCofiltered I).2 inferInstance
   exact full_toCategoricalPullbackFunctor_canonicalSquare_of_essSurj_diagonal B S hS 𝒳 𝒴 f E d
@@ -90,3 +92,4 @@ theorem full_toCategoricalPullbackFunctor_canonicalSquare [IsCofiltered I]
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

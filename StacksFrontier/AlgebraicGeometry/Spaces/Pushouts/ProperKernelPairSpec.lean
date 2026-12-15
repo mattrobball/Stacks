@@ -107,6 +107,7 @@ reached through `kernelPairFstMap_def` and `kernelPairSndMap_def`.
 * [Stacks Project, Tag 0GG0](https://stacks.math.columbia.edu/tag/0GG0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePushforward
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -114,15 +115,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace AlgebraSheaf
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
   {A C : AlgebraSheaf.{u, u} B S hS F hF} (φ ψ : A ⟶ C)
 
@@ -264,8 +266,8 @@ def isLimitUnderlyingModuleEqualizer :
 underlying module is the kernel of a morphism of quasi-coherent modules (Stacks 03M1). -/
 theorem isQuasicoherent_equalizerAlgebra (hA : A.IsQuasicoherent) (hC : C.IsQuasicoherent) :
     (equalizerAlgebra φ ψ).IsQuasicoherent := by
-  have : (underlyingModule A).IsQuasicoherentOnSite := hA
-  have : (underlyingModule C).IsQuasicoherentOnSite := hC
+  have : (SheafOfModules.IsQuasicoherentOnSite (underlyingModule A)) := hA
+  have : (SheafOfModules.IsQuasicoherentOnSite (underlyingModule C)) := hC
   exact SheafOfModules.IsQuasicoherentOnSite.of_iso
     ((kernelIsKernel _).conePointUniqueUpToIso (isLimitUnderlyingModuleEqualizer φ ψ))
     (isQuasicoherentOnSite_kernel_of_quasicoherent B S hS F hF _)
@@ -331,7 +333,7 @@ theorem isFinite_relativeSpecPointsπ (hA : AlgebraSheaf.SectionsBelowCutoff B S
   let Vc : ((BigFppfOver.toScheme B S hS).obj U).affineOpens → SmallEtale B S hS X.obj :=
     fun O => etaleChartOfIsEtale B S hS (yoneda.map (u O) ≫ Uc.obj.hom)
       (isEtale_yoneda_map_comp_of_isOpenImmersion B S hS Uc (u O))
-  have hVc : ∀ O, IsAffine (chartScheme (Vc O)) := hVaff
+  have hVc : ∀ O, AlgebraicGeometry.IsAffine (chartScheme (Vc O)) := hVaff
   let π := relativeSpecPointsπ B S hS A
   have hpbU : IsPullback (pullback.fst π a) (pullback.snd π a) π a :=
     IsPullback.of_hasPullback π a
@@ -345,20 +347,20 @@ theorem isFinite_relativeSpecPointsπ (hA : AlgebraSheaf.SectionsBelowCutoff B S
       ((BigFppfOver.toScheme B S hS).map (affineChartSpecHom B S hS A hA (Vc O))) := by
     intro O
     rw [toScheme_map_affineChartSpecHom]
-    have : _root_.AlgebraicGeometry.IsFinite (Spec.map (chartAlgebraMap B S hS A (Vc O))) :=
+    have : _root_.AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (chartAlgebraMap B S hS A (Vc O))) :=
       (_root_.AlgebraicGeometry.IsFinite.SpecMap_iff _).2 (hfin (Vc O) (hVaff O))
     exact inferInstanceAs (_root_.AlgebraicGeometry.IsFinite
-      (Spec.map (chartAlgebraMap B S hS A (Vc O)) ≫ (chartScheme (Vc O)).isoSpec.inv))
-  have hWsize : ∀ O, ((BigFppfOver.toScheme B S hS).obj
-      (affineChartSpec B S hS A hA (Vc O))).size ≤
+      (AlgebraicGeometry.Spec.map (chartAlgebraMap B S hS A (Vc O)) ≫ (chartScheme (Vc O)).isoSpec.inv))
+  have hWsize : ∀ O, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj
+      (affineChartSpec B S hS A hA (Vc O)))) ≤
         max Cardinal.aleph0 (Cardinal.mk (A.right.obj.obj (op V'))) := by
     intro O
-    change (Spec (A.right.obj.obj (op (Vc O)))).size ≤ _
+    change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (A.right.obj.obj (op (Vc O))))) ≤ _
     rw [Scheme.size_Spec]
     refine max_le_max le_rfl ?_
     let W : (chartScheme Uc).affineOpens :=
       ⟨((BigFppfOver.toScheme B S hS).map (u O)).opensRange,
-        isAffineOpen_opensRange ((BigFppfOver.toScheme B S hS).map (u O))⟩
+        AlgebraicGeometry.isAffineOpen_opensRange ((BigFppfOver.toScheme B S hS).map (u O))⟩
     obtain ⟨k, hk⟩ := hV' W
     have e := etaleChartIsoChartOpensOfIsOpenImmersion B S hS Uc (u O)
     calc Cardinal.mk (A.right.obj.obj (op (Vc O)))
@@ -372,7 +374,7 @@ theorem isFinite_relativeSpecPointsπ (hA : AlgebraSheaf.SectionsBelowCutoff B S
     (BigFppfOver.isSheaf_pullback_yoneda_obj π a hsheaf X.property.isSheaf) (pullback.snd π a)
     hu' (fun y => by
       have hy : y ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj U).Opens) := trivial
-      rw [← iSup_affineOpens_eq_top] at hy
+      rw [← AlgebraicGeometry.iSup_affineOpens_eq_top] at hy
       obtain ⟨O, hO⟩ := TopologicalSpace.Opens.mem_iSup.1 hy
       exact ⟨O, by rw [hurange O]; exact hO⟩)
     (fun O => IsPullback.of_right' (hpb O) hpbU) hQp hμ hWsize
@@ -391,7 +393,7 @@ end FiniteRelativeSpec
 
 /-! ### The relative spectrum of the equalizer of `s♯, t♯` -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section KernelPairSpec
 
@@ -421,7 +423,7 @@ variable {g}
 /-- The morphism `h = s ≫ g : R ⟶ X` is proper when `g` is. -/
 theorem isProper_kernelPairOver_hom (hg : IsProper B S hS g.hom) :
     IsProper B S hS (kernelPairOver g).hom.hom :=
-  isProper_comp B S hS (pullback g g).property Y.property X.property _ _
+  isProper_comp B S hS (Limits.pullback g g).property Y.property X.property _ _
     ((isProper_isStableUnderBaseChange B S hS).of_isPullback
       (IsPullback.of_hasPullback g g).flip hg) hg
 
@@ -522,14 +524,14 @@ variable (g) in
 locally Noetherian, being of finite type over `X`, so `𝒪_Y` is coherent (Stacks 07UB), and
 `R^0 g_* = g_*`. -/
 theorem isCoherent_pushforwardAlgebra (hg : IsProper B S hS g.hom)
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V)) :
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V)) :
     IsCoherent B S hS X.obj X.property (pushforwardAlgebra B S hS
         (Over.mk g)).underlyingModule := by
   have := hasInjectiveResolutions_modules B S hS Y.obj Y.property
-  have hY : HasEtaleLocalProperty B S hS Y.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V) :=
+  have hY : HasEtaleLocalProperty B S hS Y.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V) :=
     isLocallyNoetherian_of_isLocallyOfFiniteType B S hS Y.property X.property g.hom hg.2.1.1 hX
   have : Fact (HasEtaleLocalProperty B S hS Y.obj
-    (fun V : Scheme.{u} ↦ IsLocallyNoetherian V)) := ⟨hY⟩
+    (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hY⟩
   have h := isCoherent_higherDirectImage_of_isProper B S hS g hg hX _
     (isCoherent_structureSheaf B S hS Y.obj Y.property) 0
   rw [underlyingModule_pushforwardAlgebra]
@@ -541,7 +543,7 @@ variable (g) in
 `h = s ≫ g : R = Y ×_X Y ⟶ X`: `h` is proper, so this is `isCoherent_pushforwardAlgebra` for
 `h`. -/
 theorem isCoherent_pushforwardAlgebra_kernelPairOver (hg : IsProper B S hS g.hom)
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V)) :
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V)) :
     IsCoherent B S hS X.obj X.property (pushforwardAlgebra B S hS
         (kernelPairOver g)).underlyingModule :=
   isCoherent_pushforwardAlgebra (pullback.fst g g ≫ g) (isProper_kernelPairOver_hom hg) hX
@@ -549,18 +551,18 @@ theorem isCoherent_pushforwardAlgebra_kernelPairOver (hg : IsProper B S hS g.hom
 /-- **`𝒜` is a finite `𝒪_X`-algebra**: over an affine étale chart `V` of `X`, `𝒜(V)` is an
 `𝒪_X(V)`-submodule of the finite module `(g_* 𝒪_Y)(V)` over the Noetherian ring `𝒪_X(V)`. -/
 theorem isFinite_kernelPairAlgebra (hg : IsProper B S hS g.hom)
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V)) :
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V)) :
     (kernelPairAlgebra g).IsFinite := by
   intro V hV
-  have : IsAffine (chartScheme V) := hV
+  have : AlgebraicGeometry.IsAffine (chartScheme V) := hV
   have hC : RingHom.Finite ((pushforwardAlgebra B S hS (Over.mk g)).algebraMap (op V)) :=
     AlgebraSheaf.finite_algebraMap_of_moduleFinite _ V
       (moduleFinite_sections_of_isCoherent B S hS X.obj X.property _
         (isCoherent_pushforwardAlgebra g hg hX) hV)
-  have : IsLocallyNoetherian (chartScheme V) := isLocallyNoetherian_chartScheme B S hS X hX V
+  have : AlgebraicGeometry.IsLocallyNoetherian (chartScheme V) := isLocallyNoetherian_chartScheme B S hS X hX V
   have : IsNoetherianRing ((structureSheaf B S hS X.obj X.property).obj.obj (op V)) :=
-    IsLocallyNoetherian.component_noetherian (X := chartScheme V)
-      ⟨⊤, isAffineOpen_top (chartScheme V)⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian (X := chartScheme V)
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top (chartScheme V)⟩
   let := ((pushforwardAlgebra B S hS (Over.mk g)).algebraMap (op V)).toAlgebra
   let := ((kernelPairAlgebra g).algebraMap (op V)).toAlgebra
   have : Module.Finite ((structureSheaf B S hS X.obj X.property).obj.obj (op V))
@@ -578,7 +580,7 @@ theorem isFinite_kernelPairAlgebra (hg : IsProper B S hS g.hom)
 
 /-- **Clause (1) of Stacks 0AGG for `X'`**: `X' = \underline{Spec}_X(𝒜) ⟶ X` is finite. -/
 theorem isFinite_kernelPairSpecToTarget (hg : IsProper B S hS g.hom)
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V)) :
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V)) :
     IsFinite B S hS (kernelPairSpecToTarget hg).hom :=
   isFinite_relativeSpecPointsπ (kernelPairAlgebra g) (sectionsBelowCutoff_kernelPairAlgebra g)
     (isSheaf_relativeSpecPoints B S hS (kernelPairAlgebra g)) (isQuasicoherent_kernelPairAlgebra hg)
@@ -602,7 +604,7 @@ an affine étale chart of `X'` to an affine scheme (Properties of Spaces, Lemma 
 relative form of Stacks 05Z1). -/
 theorem properKernelPairCoequalizers_of_isColimit_kernelPairSpecCofork
     (hcolim : ∀ {X Y : AlgebraicSpaces B S hS} (g : Y ⟶ X),
-      HasEtaleLocalProperty B S hS X.obj (fun W : Scheme.{u} => IsLocallyNoetherian W) →
+      HasEtaleLocalProperty B S hS X.obj (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W) →
       ∀ hg : IsProper B S hS g.hom, Nonempty (IsColimit (kernelPairSpecCofork hg))) :
     ProperKernelPairCoequalizers B S hS :=
   properKernelPairCoequalizers_of_exists_isFinite B S hS fun g hX hg =>
@@ -610,3 +612,5 @@ theorem properKernelPairCoequalizers_of_isColimit_kernelPairSpecCofork
     ⟨kernelPairSpecCoequalizer hg hc, isFinite_kernelPairSpecToTarget hg hX⟩
 
 end AlgebraicGeometry.Space
+end
+end Stacks

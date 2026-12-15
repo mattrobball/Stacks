@@ -55,7 +55,7 @@ include hA in
 it lies over the identity of the base. -/
 theorem isCocontinuous_pointLevel (n : SimplexCategory) :
     (pointLevel s A n).IsCocontinuous s.base.J s.topology :=
-  Functor.isCocontinuous_of_isHomLift s.p s.base.J (pointLevel s A n)
+  CategoryTheory.Functor.isCocontinuous_of_isHomLift s.p s.base.J (pointLevel s A n)
     (fun V => obj_obj_proj s hA V n) (fun g => isHomLift_map_app s hA g n)
 
 /-- **Evaluation on `A_{n,•}` preserves maps inverted by sheafification**: if a map of presheaves
@@ -66,7 +66,7 @@ theorem W_toPresheaf_modulePointLevel_map (n : SimplexCategory)
     (hφ : s.topology.W ((PresheafOfModules.toPresheaf _).map φ)) :
     s.base.J.W ((PresheafOfModules.toPresheaf O).map ((modulePointLevel s hA O n).map φ)) :=
   have := isCocontinuous_pointLevel s hA n
-  Presheaf.W_whiskerLeft_of_isCocontinuous (pointLevel s A n) hφ
+  CategoryTheory.Presheaf.W_whiskerLeft_of_isCocontinuous (pointLevel s A n) hφ
 
 /-- **The complex of sheaves of a fibrewise point resolution may be computed from a presheaf**:
 a map of presheaves of `p⁻¹O`-modules on the total category which is inverted by sheafification

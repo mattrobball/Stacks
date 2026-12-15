@@ -40,9 +40,10 @@ its own `Category` instance on a type definitionally equal to `SheafOfModules _`
 search does not cross between the two.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
 
 universe u
 
@@ -66,3 +67,4 @@ theorem Scheme.isIso_unitToPushforwardUnit_of_isIso_c {W Z : Scheme.{u}} (g : W 
 end AlgebraicGeometry
 
 end
+end Stacks

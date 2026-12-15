@@ -46,13 +46,15 @@ it is the functor against which that natural isomorphism is stated.
 * [Stacks Project, Tag 040R](https://stacks.math.columbia.edu/tag/040R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.ContinuousGSet
+open scoped _root_.AlgebraicGeometry
 
 /-- The underlying set of a continuous `G`-set, forgetting both the topology and the action. -/
 abbrev forget (G : Type u) [Group G] [TopologicalSpace G] :
@@ -67,8 +69,9 @@ abbrev forget (G : Type u) [Group G] [TopologicalSpace G] :
 end AlgebraicGeometry.ContinuousGSet
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
 
 /-- The étale stalk at a geometric point, as a functor on presheaves with values in any
 category having colimits over the category of pointed étale neighbourhoods of `s`.
@@ -77,7 +80,7 @@ there. -/
 def etaleStalkPresheafFunctor (A : Type v) [Category.{w} A]
     [HasColimitsOfShape (geometricPointFiber B S hS s).Elementsᵒᵖ A] :
     ((SmallEtale B S hS)ᵒᵖ ⥤ A) ⥤ A :=
-  elementColimit (geometricPointFiber B S hS s) A
+  CategoryTheory.elementColimit (geometricPointFiber B S hS s) A
 
 /-- The stalk functor on presheaves is objectwise the étale stalk. -/
 theorem etaleStalkPresheafFunctor_obj (A : Type v) [Category.{w} A]
@@ -134,3 +137,4 @@ theorem exists_etaleStalkGerm_eq (F : smallEtaleTopos.{u, u + 1} B S hS)
 end AlgebraicGeometry
 
 end
+end Stacks

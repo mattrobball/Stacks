@@ -76,15 +76,17 @@ the site functor and its two continuity properties.
 * [Stacks Project, Tag 07AT](https://stacks.math.columbia.edu/tag/07AT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- The underlying functor of a 1-morphism of algebraic stacks over `S` is continuous and
@@ -165,7 +167,7 @@ theorem siteFunctor_isContinuous (f : 𝒳 ⟶ 𝒴) (hf : AlgebraicStacks.IsSmo
     rw [(siteFunctor.{u, w} B S hS f hf).property]
     exact Functor.isContinuous_comp _ _ _
       (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)) _
-  exact Functor.isContinuous_of_comp_fullyFaithful _ (inclusion.{u, w} B S hS 𝒴) _ _
+  exact CategoryTheory.Functor.isContinuous_of_comp_fullyFaithful _ (inclusion.{u, w} B S hS 𝒴) _ _
     (associatedTopology B S hS 𝒴.val.val.p (etaleTopology B))
 
 /-- **Stacks 07AT** (1), cocontinuity. The same descent, with the roles of continuity and
@@ -184,7 +186,7 @@ theorem siteFunctor_isCocontinuous (f : 𝒳 ⟶ 𝒴) (hf : AlgebraicStacks.IsS
     rw [(siteFunctor.{u, w} B S hS f hf).property]
     exact isCocontinuous_comp _ _ _
       (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))
-  exact Functor.isCocontinuous_of_comp_fullyFaithful _ (inclusion.{u, w} B S hS 𝒴) _ _
+  exact CategoryTheory.Functor.isCocontinuous_of_comp_fullyFaithful _ (inclusion.{u, w} B S hS 𝒴) _ _
     (associatedTopology B S hS 𝒴.val.val.p (etaleTopology B))
 
 end LisseEtale
@@ -192,3 +194,4 @@ end LisseEtale
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

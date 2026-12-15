@@ -147,17 +147,17 @@ end Stacks
 namespace SheafOfModules.GradedAlgebra
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
-  [HasSheafify J RingCat.{w}] (A : GradedAlgebra.{w, w} R)
+  [HasSheafify J RingCat.{w}] (A : Stacks.SheafOfModules.GradedAlgebra.{w, w} R)
 
 omit [HasSheafify J RingCat.{w}] in
 /-- A homogeneous piece of a sheaf of graded algebras is a separated presheaf. -/
-theorem isSeparated_piece (i : ℤ) :
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.isSeparated_piece (i : ℤ) :
     Presheaf.IsSeparated J ((PresheafOfModules.toPresheaf R.obj).obj (A.piece i).val) :=
   (A.piece i).isSheaf.isSeparated
 
 /-- **The sheafification unit of the ungraded realization of a sheaf of graded algebras is
 injective on the sections over every object of the site.** -/
-theorem injective_ungradedUnit
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.injective_ungradedUnit
     (hli : Presheaf.IsLocallyInjective J (A.toPresheafGradedAlgebra.toTotalSheaf J))
     (X : Cᵒᵖ) : Function.Injective (A.toPresheafGradedAlgebra.totalUnit J X) :=
   A.toPresheafGradedAlgebra.injective_totalUnit J A.isSeparated_piece hli X
@@ -165,13 +165,13 @@ theorem injective_ungradedUnit
 /-! ### Homogeneous local sections inside the ungraded realization -/
 
 /-- The inclusion of a homogeneous piece into the ungraded realization is additive. -/
-theorem ungradedIncl_add (n : ℤ) (U : Cᵒᵖ) (x y : (A.piece n).val.obj U) :
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.ungradedIncl_add (n : ℤ) (U : Cᵒᵖ) (x y : (A.piece n).val.obj U) :
     A.ungradedIncl n (x + y) = A.ungradedIncl n x + A.ungradedIncl n y :=
   A.toPresheafGradedAlgebra.inclSheaf_add J n x y
 
 /-- A scalar multiple of a homogeneous local section is, inside the ungraded realization, the
 product with the image of the scalar under the structure map. -/
-theorem ungradedIncl_smul (n : ℤ) (U : Cᵒᵖ) (r : R.obj.obj U) (x : (A.piece n).val.obj U) :
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.ungradedIncl_smul (n : ℤ) (U : Cᵒᵖ) (r : R.obj.obj U) (x : (A.piece n).val.obj U) :
     A.ungradedIncl n (r • x) =
       (A.ungradedStructureMap.hom.app U).hom r * A.ungradedIncl n x := by
   have h1 : A.toPresheafGradedAlgebra.incl n (r • x) =
@@ -184,13 +184,13 @@ theorem ungradedIncl_smul (n : ℤ) (U : Cᵒᵖ) (r : R.obj.obj U) (x : (A.piec
 
 /-- A scalar multiple of the algebra unit is, inside the ungraded realization, the image of that
 scalar under the structure map. -/
-theorem ungradedIncl_smul_one (U : Cᵒᵖ) (r : R.obj.obj U) :
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.ungradedIncl_smul_one (U : Cᵒᵖ) (r : R.obj.obj U) :
     A.ungradedIncl 0 (r • A.one.eval U) = (A.ungradedStructureMap.hom.app U).hom r := by
   rw [A.ungradedIncl_smul, A.ungradedIncl_one, _root_.mul_one]
 
 /-- The inclusion of a homogeneous piece into the ungraded realization commutes with
 restriction. -/
-theorem ungradedIncl_naturality {U V : Cᵒᵖ} (f : U ⟶ V) (n : ℤ) (x : (A.piece n).val.obj U) :
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.ungradedIncl_naturality {U V : Cᵒᵖ} (f : U ⟶ V) (n : ℤ) (x : (A.piece n).val.obj U) :
     (A.ungradedSheaf.obj.map f).hom (A.ungradedIncl n x) =
       A.ungradedIncl n (Stacks.sectionRestrict (A.piece n).val f x) :=
   A.toPresheafGradedAlgebra.totalSheafRestrict_inclSheaf J f n x

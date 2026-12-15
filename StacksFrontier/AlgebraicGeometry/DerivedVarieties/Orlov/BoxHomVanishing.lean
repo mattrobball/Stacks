@@ -47,12 +47,14 @@ retract of a finite sum of groups `Hom(B[t + p], B') = 0`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.DerivedTensor.RingedSite Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -119,7 +121,7 @@ attribute [local instance] Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTenso
 
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 
-variable {k : Type u} [Field k] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The derived dual of a module placed in degree zero lies in degrees `≥ 0`. -/
 theorem isGE_derivedDual_single (E : X.Modules) :
@@ -155,7 +157,7 @@ theorem isGE_dtenR_single_of_isFlat (K : DerivedCategory X.Modules) (hK : K.IsGE
       (((DerivedCategory.homologyFunctorFactors X.Modules i).app L).symm ≪≫
         (DerivedCategory.homologyFunctor X.Modules i).mapIso e))
 
-variable [IsProper f] [Smooth f]
+variable [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f]
 
 /-- **No negative `Ext` between derived external products.** For finite locally free `ℰ`, `ℰ'` on
 a proper smooth `k`-scheme `X` and objects `B`, `B'` of `D(𝒪_Y)` with `B'` quasi-coherent and
@@ -167,7 +169,7 @@ theorem subsingleton_hom_shift_derivedBox (E E' : X.Modules)
     (hvan : ∀ s : ℤ, 0 < s → Subsingleton (B⟦s⟧ ⟶ B')) (t : ℤ) (ht : 0 < t) :
     Subsingleton ((derivedBox f g ((DerivedCategory.singleFunctor X.Modules 0).obj E) B)⟦t⟧ ⟶
       derivedBox f g ((DerivedCategory.singleFunctor X.Modules 0).obj E') B') := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   let E₀ := (DerivedCategory.singleFunctor X.Modules 0).obj E
   let E₀' := (DerivedCategory.singleFunctor X.Modules 0).obj E'
   have hE₀ : IsPerfect (X := X.toRingedSpace) E₀ :=
@@ -175,7 +177,7 @@ theorem subsingleton_hom_shift_derivedBox (E E' : X.Modules)
   have hE₀' : IsPerfect (X := X.toRingedSpace) E₀' :=
     isPerfect_singleFunctor_of_isFiniteLocallyFree X E' hE'
   let V := (fourierMukaiPullback f g).obj E₀
-  have hV : IsPerfect (X := (pullback f g).toRingedSpace) V :=
+  have hV : IsPerfect (X := (Limits.pullback f g).toRingedSpace) V :=
     RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ E₀ hE₀
   let T' := derivedBox f g E₀' B'
   -- the dual of `E₀`
@@ -188,11 +190,11 @@ theorem subsingleton_hom_shift_derivedBox (E E' : X.Modules)
   let P := ((derivedTensorProductFunctor X.toRingedSpace.sheaf).obj D).obj E₀'
   let W := (dpush f).obj P
   have hP : IsPerfect (X := X.toRingedSpace) P := isPerfect_dtenR D E₀' hD hE₀'
-  have hW : IsPerfect (X := (Spec (.of k)).toRingedSpace) W :=
+  have hW : IsPerfect (X := (AlgebraicGeometry.Spec (.of k)).toRingedSpace) W :=
     isPerfect_dpush_of_perfect_of_isProper f P hP
   obtain ⟨hWcoh, -, b₀, -, hWb₀⟩ :=
     Stacks.AlgebraicGeometry.PerfectProperDirectImage.isCoherent_homology_and_bounds_of_isPerfect
-      (𝟙 (Spec (.of k))) W hW
+      (𝟙 (AlgebraicGeometry.Spec (.of k))) W hW
   have hP0 : P.IsGE 0 := isGE_dtenR_single_of_isFlat D (isGE_derivedDual_single E) E'
     (AlgebraicGeometry.SheafOfModules.isFlat_of_isFiniteLocallyFree E' hE')
   have hW0 : W.IsGE 0 :=
@@ -213,36 +215,37 @@ theorem subsingleton_hom_shift_derivedBox (E E' : X.Modules)
   have h₂ : Subsingleton (B⟦t⟧ ⟶ (kernelIntegralTransform f g D).obj T') :=
     subsingleton_hom_of_iso (Iso.refl _) (asIso (boxTransformMap f g D E₀' B')).symm hfin
   have h₃ : Subsingleton ((dpull (pullback.snd f g)).obj (B⟦t⟧) ⟶
-      ((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).obj
+      ((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj
         ((fourierMukaiPullback f g).obj D)).obj T') :=
     @Equiv.subsingleton _ _
       ((derivedAdjunction (pullback.snd f g).toLRSHom.toShHom).homEquiv _ _) h₂
   have hVsite := Stacks.Cohomology.PerfectComplexes.isPerfect_ringedSite_of_isPerfect
-    (pullback f g).toRingedSpace V hV
+    (Limits.pullback f g).toRingedSpace V hV
   have eD : (fourierMukaiPullback f g).obj D ≅
-      Stacks.SheafOfModules.derivedDual (pullback f g).toRingedSpace.sheaf V :=
+      Stacks.SheafOfModules.derivedDual (Limits.pullback f g).toRingedSpace.sheaf V :=
     Stacks.SheafOfModules.derivedPullbackDerivedDualIso (pullback.fst f g).toLRSHom.toShHom E₀
       (Stacks.Cohomology.PerfectComplexes.isPerfect_ringedSite_of_isPerfect X.toRingedSpace E₀ hE₀)
       hVsite
   have h₄ : Subsingleton ((dpull (pullback.snd f g)).obj (B⟦t⟧) ⟶
-      ((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).obj
-        (Stacks.SheafOfModules.derivedDual (pullback f g).toRingedSpace.sheaf V)).obj T') :=
+      ((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj
+        (Stacks.SheafOfModules.derivedDual (Limits.pullback f g).toRingedSpace.sheaf V)).obj T') :=
     subsingleton_hom_of_iso (Iso.refl _)
-      (((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).mapIso eD).app T').symm h₃
-  have h₅ : Subsingleton (((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).obj
+      (((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).mapIso eD).app T').symm h₃
+  have h₅ : Subsingleton (((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj
       V).obj ((dpull (pullback.snd f g)).obj (B⟦t⟧)) ⟶ T') :=
     @Equiv.subsingleton _ _ (Stacks.SheafOfModules.derivedTensorLeftHomEquiv
-      (pullback f g).toRingedSpace.sheaf V hVsite _ _) h₄
-  let := (canonicalDerivedTensorProduct (pullback f g).toRingedSpace.sheaf).commShift_right V
+      (Limits.pullback f g).toRingedSpace.sheaf V hVsite _ _) h₄
+  let := (canonicalDerivedTensorProduct (Limits.pullback f g).toRingedSpace.sheaf).commShift_right V
   let e : (derivedBox f g E₀ B)⟦t⟧ ≅
-      ((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).obj V).obj
+      ((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj V).obj
         ((dpull (pullback.snd f g)).obj (B⟦t⟧)) :=
-    (((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).obj V).commShiftIso
+    (((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj V).commShiftIso
         t).symm.app _ ≪≫
-      ((derivedTensorProductFunctor (pullback f g).toRingedSpace.sheaf).obj V).mapIso
+      ((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj V).mapIso
         (((dpull (pullback.snd f g)).commShiftIso t).symm.app B)
   exact subsingleton_hom_of_iso e (Iso.refl T') h₅
 
 end Vanishing
 
 end AlgebraicGeometry
+end Stacks

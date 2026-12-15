@@ -39,22 +39,24 @@ Stacks 0DLN uses.
 * [Stacks Project, Tag 04X4](https://stacks.math.columbia.edu/tag/04X4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {T S : Scheme.{u}} {hT : B.Contains T} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {T S : AlgebraicGeometry.Scheme.{u}} {hT : B.Contains T} {hS : B.Contains S}
 
 /-- **The data of the change-of-base comparison for `Complexes`**: a morphism `g : T ⟶ S` of the
 big fppf site, a situation `D` of Stacks 0DLE over `T` whose base is final, and a situation `D₁`
 over `S` whose base is identified with the representable presheaf of `g` by `eY` and whose source,
 over that presheaf, with the image of the source of `D` under the forward functor of Stacks 04SG
 by `eX`. -/
-structure ChangeOfBaseDatum (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T)
+structure ChangeOfBaseDatum (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T)
     (hS : B.Contains S) (g : B.obj hT ⟶ B.obj hS) where
   /-- The situation over the smaller base `T`. -/
   D : ComplexesSituation B T hT
@@ -69,7 +71,7 @@ structure ChangeOfBaseDatum (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Con
   eX : ((spacesOverSmallerBaseFunctor B T S hT hS g).obj D.X).obj ≅ Over.mk (D₁.f.hom ≫ eY.hom)
 
 /-- The morphism of base changes of a situation commutes with the projections to the source. -/
-private theorem relativeMap_hom_comp_baseChangeProjection {T' : Scheme.{u}} {hT' : B.Contains T'}
+private theorem relativeMap_hom_comp_baseChangeProjection {T' : AlgebraicGeometry.Scheme.{u}} {hT' : B.Contains T'}
     (D : ComplexesSituation B T' hT') {A A' : SchemesOver D.Y} (k : A ⟶ A') :
     (D.relativeMap k).hom ≫ (baseChangeProjection D.f A').hom =
       (baseChangeProjection D.f A).hom :=
@@ -77,7 +79,7 @@ private theorem relativeMap_hom_comp_baseChangeProjection {T' : Scheme.{u}} {hT'
 
 /-- The morphism of base changes of a situation commutes with the projections to the test
 schemes. -/
-private theorem relativeMap_hom_comp_projection {T' : Scheme.{u}} {hT' : B.Contains T'}
+private theorem relativeMap_hom_comp_projection {T' : AlgebraicGeometry.Scheme.{u}} {hT' : B.Contains T'}
     (D : ComplexesSituation B T' hT') {A A' : SchemesOver D.Y} (k : A ⟶ A') :
     (D.relativeMap k).hom ≫ (D.projection A').hom =
       (D.projection A).hom ≫ ((schemeSpaceFunctor B T' hT').map k.left).hom :=
@@ -88,7 +90,7 @@ namespace ChangeOfBaseDatum
 variable {g : B.obj hT ⟶ B.obj hS} (C : ChangeOfBaseDatum B hT hS g)
 
 /-- The lower-shriek extension `Λ_g` along `g`, on presheaves. -/
-local notation "Λg" => OverShriek.relocalizePresheafFunctor g
+local notation "Λg" => CategoryTheory.OverShriek.relocalizePresheafFunctor g
 
 /-! ### The identifications of the source and of the base -/
 
@@ -101,7 +103,7 @@ def eY' : C.D₁.Y.obj ≅ yonedaG (g := g) := C.eY
 
 /-- The structural morphism `Λ_g F ⟶ h_g` of a lower-shriek extension. -/
 def toPoint (F : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u) : (Λg).obj F ⟶ yonedaG (g := g) :=
-  OverShriek.relocalizeToYoneda g F
+  CategoryTheory.OverShriek.relocalizeToYoneda g F
 
 /-- The structural morphisms `Λ_g F ⟶ h_g` are natural in `F`. -/
 @[reassoc]
@@ -125,14 +127,14 @@ theorem sourceIso_hom_comp : C.sourceIso.hom ≫ C.D₁.f.hom ≫ C.eY'.hom = to
 the identity of `T`. -/
 def baseIso : (Λg).obj C.D.Y.obj ≅ C.D₁.Y.obj :=
   (Λg).mapIso (yonedaIsoOfIsTerminal C.isTerminal) ≪≫
-    asIso (OverShriek.relocalizeToYoneda g (yoneda.obj (Over.mk (𝟙 (B.obj hT))))) ≪≫ C.eY.symm
+    asIso (CategoryTheory.OverShriek.relocalizeToYoneda g (yoneda.obj (Over.mk (𝟙 (B.obj hT))))) ≪≫ C.eY.symm
 
 /-- Along `Λ_g Y ≅ Y₁`, the identification `Y₁ ≅ h_g` is the structural morphism of `Λ_g Y`. -/
 theorem baseIso_hom_comp : C.baseIso.hom ≫ C.eY'.hom = toPoint C.D.Y.obj := by
   have h := map_toPoint (g := g) (yonedaIsoOfIsTerminal C.isTerminal).hom
   refine Eq.trans ?_ h
   change (((Λg).map (yonedaIsoOfIsTerminal C.isTerminal).hom ≫
-    OverShriek.relocalizeToYoneda g (yoneda.obj (Over.mk (𝟙 (B.obj hT))))) ≫ C.eY.inv) ≫
+    CategoryTheory.OverShriek.relocalizeToYoneda g (yoneda.obj (Over.mk (𝟙 (B.obj hT))))) ≫ C.eY.inv) ≫
       C.eY.hom = _
   rw [Category.assoc, Iso.inv_hom_id, Category.comp_id]
   rfl
@@ -449,3 +451,4 @@ end ChangeOfBaseDatum
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

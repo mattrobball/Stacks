@@ -81,42 +81,44 @@ about that morphism, so the general form is the same two lines over
 * [Stacks Project, Tag 0AYW](https://stacks.math.columbia.edu/tag/0AYW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The pullback of a finite locally free sheaf of constant rank is finite locally free of the
 same rank**, along an arbitrary morphism of schemes. -/
-theorem isFiniteLocallyFreeOfRank_pullback {Y X : Scheme.{u}} (g : Y ⟶ X) (E : X.Modules)
+theorem isFiniteLocallyFreeOfRank_pullback {Y X : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) (E : X.Modules)
     (r : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] :
     SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback g).obj E) r :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback g).obj E) r :=
   have : (SheafOfModules.pushforward.{u} g.toRingCatSheafHom).IsRightAdjoint :=
-    (Scheme.Modules.pullbackPushforwardAdjunction g).isRightAdjoint
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).isRightAdjoint
   Stacks.AlgebraicGeometry.ComponentDegrees.rankPullbackData g.base g.toRingCatSheafHom E r
     inferInstance
 
-variable (k : Type u) [Field k] {Z X : Scheme.{u}} (i : Z ⟶ X) (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **Cohomology along a closed immersion has the same dimension upstairs and downstairs.** -/
-theorem finrank_cohomologyOverField_pushforward_of_isClosedImmersion [IsClosedImmersion i]
+theorem finrank_cohomologyOverField_pushforward_of_isClosedImmersion [AlgebraicGeometry.IsClosedImmersion i]
     (G : Z.Modules) (n : ℕ) :
     Module.finrank k (cohomologyOverField k (i ≫ f) G n) =
       Module.finrank k
-        (cohomologyOverField k f ((Scheme.Modules.pushforward i).obj G) n) :=
+        (cohomologyOverField k f ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G) n) :=
   (cohomologyOverFieldPushforwardIsoOfIsClosedImmersion k i f G n).toLinearEquiv.finrank_eq
 
 /-- **The Euler characteristic is unchanged by pushing forward along a closed immersion**:
 `χ(X, i_*𝒢) = χ(Z, 𝒢)`. This is [Stacks, Tag 089W] at the level of Euler characteristics, for a
 closed immersion. -/
-theorem eulerCharacteristic_pushforward_of_isClosedImmersion [IsClosedImmersion i] [IsProper f]
-    (G : Z.Modules) (hG : SheafOfModules.IsCoherent G)
-    (hpush : SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj G)) :
-    @eulerCharacteristic k _ X f _ ((Scheme.Modules.pushforward i).obj G) hpush =
+theorem eulerCharacteristic_pushforward_of_isClosedImmersion [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsProper f]
+    (G : Z.Modules) (hG : Root.SheafOfModules.IsCoherent G)
+    (hpush : Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G)) :
+    @eulerCharacteristic k _ X f _ ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G) hpush =
       @eulerCharacteristic k _ Z (i ≫ f) _ G hG := by
   rw [eulerCharacteristic_eq_finsum, eulerCharacteristic_eq_finsum]
   exact finsum_congr fun n => by
@@ -128,20 +130,20 @@ formula identifies the module on `X` with the direct image of the module on `Z`,
 `AlgebraicGeometry.eulerCharacteristic_pushforward_of_isClosedImmersion` moves the Euler
 characteristic across. -/
 @[sga "6 X 4.4" "(4.4.2), special case"]
-theorem eulerCharacteristic_tensorSheaf_pushforward_of_isClosedImmersion [IsClosedImmersion i]
-    [IsProper f] [IsLocallyNoetherian X] (G : Z.Modules) (E : X.Modules)
-    (hG : SheafOfModules.IsCoherent G) (hE : SheafOfModules.IsCoherent E)
-    (hpushG : SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj G))
-    (hpullE : SheafOfModules.IsCoherent ((Scheme.Modules.pullback i).obj E)) :
+theorem eulerCharacteristic_tensorSheaf_pushforward_of_isClosedImmersion [AlgebraicGeometry.IsClosedImmersion i]
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsLocallyNoetherian X] (G : Z.Modules) (E : X.Modules)
+    (hG : Root.SheafOfModules.IsCoherent G) (hE : Root.SheafOfModules.IsCoherent E)
+    (hpushG : Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G))
+    (hpullE : Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback i).obj E)) :
     @eulerCharacteristic k _ X f _
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj
-              (((Scheme.Modules.pushforward i).obj G))).obj (E)))
+              (((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G))).obj (E)))
         (@SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace _ E hpushG hE) =
       @eulerCharacteristic k _ Z (i ≫ f) _
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨((Z.toRingedSpace)).presheaf, ((Z.toRingedSpace)).IsSheaf⟩).obj
-              (G)).obj (((Scheme.Modules.pullback i).obj E))))
+              (G)).obj (((AlgebraicGeometry.Scheme.Modules.pullback i).obj E))))
         (@SheafOfModules.tensorSheaf_isCoherent Z.toRingedSpace G _ hG hpullE) := by
   have hT := @SheafOfModules.tensorSheaf_isCoherent Z.toRingedSpace G _ hG hpullE
   have hZ := @isCoherent_pushforward_of_isClosedImmersion Z X i _ _ _ hT
@@ -153,9 +155,9 @@ theorem eulerCharacteristic_tensorSheaf_pushforward_of_isClosedImmersion [IsClos
 /-- **Tensoring with the structure sheaf on the left does not change the Euler
 characteristic**: `χ(X, 𝒪_X ⊗ ℰ) = χ(X, ℰ)`. The companion on the other side is
 `AlgebraicGeometry.eulerCharacteristic_tensor_unit`. -/
-theorem eulerCharacteristic_unit_tensorSheaf [IsProper f] (E : X.Modules)
-    (hE : SheafOfModules.IsCoherent E)
-    (hunit : SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :
+theorem eulerCharacteristic_unit_tensorSheaf [AlgebraicGeometry.IsProper f] (E : X.Modules)
+    (hE : Root.SheafOfModules.IsCoherent E)
+    (hunit : Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :
     @eulerCharacteristic k _ X f _
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj
@@ -174,18 +176,18 @@ This is the identity by which the right-hand term of the short exact sequence
 `0 → ℐ^e → 𝒪_X → 𝒪_{X'} → 0`, tensored with `ℰ`, is read off on `X'` in the induction of
 [Stacks, Tag 0AYW]. -/
 theorem eulerCharacteristic_tensorSheaf_pushforward_unit_of_isClosedImmersion
-    [IsClosedImmersion i] [IsProper f] [IsLocallyNoetherian X] (E : X.Modules)
-    (hE : SheafOfModules.IsCoherent E)
-    (hunitZ : SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf))
-    (hpushunit : SheafOfModules.IsCoherent
-      ((Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf)))
-    (hpullE : SheafOfModules.IsCoherent ((Scheme.Modules.pullback i).obj E)) :
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsLocallyNoetherian X] (E : X.Modules)
+    (hE : Root.SheafOfModules.IsCoherent E)
+    (hunitZ : Root.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf))
+    (hpushunit : Root.SheafOfModules.IsCoherent
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf)))
+    (hpullE : Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback i).obj E)) :
     @eulerCharacteristic k _ X f _
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj
-              (((Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf)))).obj (E)))
+              (((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf)))).obj (E)))
         (@SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace _ E hpushunit hE) =
-      @eulerCharacteristic k _ Z (i ≫ f) _ ((Scheme.Modules.pullback i).obj E) hpullE := by
+      @eulerCharacteristic k _ Z (i ≫ f) _ ((AlgebraicGeometry.Scheme.Modules.pullback i).obj E) hpullE := by
   refine Eq.trans
     (eulerCharacteristic_tensorSheaf_pushforward_of_isClosedImmersion k i f
       (SheafOfModules.unit Z.ringCatSheaf) E hunitZ hE hpushunit hpullE) ?_
@@ -194,3 +196,4 @@ theorem eulerCharacteristic_tensorSheaf_pushforward_unit_of_isClosedImmersion
 end AlgebraicGeometry
 
 end
+end Stacks

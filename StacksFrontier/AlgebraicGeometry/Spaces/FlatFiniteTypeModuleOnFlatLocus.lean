@@ -116,15 +116,17 @@ chart.
 * [Stacks Project, Tag 02X1](https://stacks.math.columbia.edu/tag/02X1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Xs Ys : AlgebraicSpaces B S hS}
 
 /-! ### The preimage of the relative flat locus in a chart -/
@@ -133,7 +135,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 scheme chart of the source is open: by Stacks 05VU it is the relative flat locus of that chart,
 which is open by the chartwise half of Stacks 0DLR. -/
 theorem isOpen_preimage_flatLocus (f : Xs ⟶ Ys)
-    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [hqc : F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [hqc : (SheafOfModules.IsQuasicoherentOnSite F)]
     (hf : IsLocallyOfFinitePresentation B S hS f.hom)
     (hft : SheafOfModules.IsFiniteTypeOnSite F)
     (hwa : HasLocallyFiniteWeaklyAssociatedPointsOnCharts B S hS Ys.obj)
@@ -152,7 +154,7 @@ theorem isOpen_preimage_flatLocus (f : Xs ⟶ Ys)
 /-- The restriction of the module on a chart to an open set of points lying over the relative flat
 locus is of finite presentation. -/
 private theorem isFinitePresentation_restrict_chartModule_of_mem_flatLocus (f : Xs ⟶ Ys)
-    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [hqc : F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [hqc : (SheafOfModules.IsQuasicoherentOnSite F)]
     (hf : IsLocallyOfFinitePresentation B S hS f.hom)
     (hft : SheafOfModules.IsFiniteTypeOnSite F)
     (hwa : HasLocallyFiniteWeaklyAssociatedPointsOnCharts B S hS Ys.obj)
@@ -162,7 +164,7 @@ private theorem isFinitePresentation_restrict_chartModule_of_mem_flatLocus (f : 
   have := locallyOfFinitePresentation_chartDiagram B S hS hf d
   have := isQuasicoherentOnCharts_of_isQuasicoherentOnSite B S hS Xs F hqc d.U
   have := isFiniteTypeOnCharts_of_isFiniteTypeOnSite B S hS Xs F hqc hft d.U
-  exact _root_.AlgebraicGeometry.isFinitePresentation_restrict_of_subset_flatLocus
+  exact isFinitePresentation_restrict_of_subset_flatLocus
     ((BigFppfOver.toScheme B S hS).map d.g) (chartModule B S hS Xs.property F d.U) (hwa d.V)
     _ fun u hu => (isFlatOverAtOnChartDiagram_iff_mem_flatLocus B S hS f F d u).2 (hZ u hu)
 
@@ -176,7 +178,7 @@ That the open set restricted to is cut out by `U` and not by the chart is Stacks
 assertion, about `F|_U` as a module on the open subspace `U` itself, is
 `AlgebraicGeometry.Space.isFinitePresentationOnCharts_flatLocusRestrict` below. -/
 theorem isFinitePresentation_restrict_preimage_flatLocus (f : Xs ⟶ Ys)
-    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [hqc : F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [hqc : (SheafOfModules.IsQuasicoherentOnSite F)]
     (hf : IsLocallyOfFinitePresentation B S hS f.hom)
     (hft : SheafOfModules.IsFiniteTypeOnSite F)
     (hwa : HasLocallyFiniteWeaklyAssociatedPointsOnCharts B S hS Ys.obj)
@@ -198,7 +200,7 @@ That the open set restricted to is cut out by `U` and not by the chart is Stacks
 assertion, about `F|_U` as a module on the open subspace `U` itself, is
 `AlgebraicGeometry.Space.isFlatOver_flatLocusRestrict` below. -/
 theorem isFlatOver_restrict_preimage_flatLocus (f : Xs ⟶ Ys)
-    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (hf : IsLocallyOfFinitePresentation B S hS f.hom)
     (hft : SheafOfModules.IsFiniteTypeOnSite F)
     (hwa : HasLocallyFiniteWeaklyAssociatedPointsOnCharts B S hS Ys.obj)
@@ -206,10 +208,10 @@ theorem isFlatOver_restrict_preimage_flatLocus (f : Xs ⟶ Ys)
     letI Z : (etaleChartScheme B S hS d.U).Opens :=
       ⟨pointOfEtaleChart B S hS d.U ⁻¹' flatLocus B S hS Xs.property f.hom F,
         isOpen_preimage_flatLocus B S hS f F hf hft hwa d⟩
-    _root_.AlgebraicGeometry.IsFlatOver
+    AlgebraicGeometry.IsFlatOver
       (Z.ι ≫ (BigFppfOver.toScheme B S hS).map d.g).toLRSHom.toShHom
       ((chartModule B S hS Xs.property F d.U).restrict Z.ι) :=
-  _root_.AlgebraicGeometry.isFlatOver_restrict_of_subset_flatLocus
+  isFlatOver_restrict_of_subset_flatLocus
     ((BigFppfOver.toScheme B S hS).map d.g) (chartModule B S hS Xs.property F d.U) _
     fun u hu => (isFlatOverAtOnChartDiagram_iff_mem_flatLocus B S hS f F d u).2 hu
 
@@ -269,7 +271,7 @@ theorem mem_flatLocus_pointOfEtaleChart_chartOfEtaleSource (f : Xs ⟶ Ys)
 every point of its scheme in the relative flat locus, so the scheme-level theorem Stacks 05IK
 applies to the whole of that scheme. -/
 theorem isFinitePresentation_restrictToChart_flatLocusRestrict_chartDiagram (f : Xs ⟶ Ys)
-    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [hqc : F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [hqc : (SheafOfModules.IsQuasicoherentOnSite F)]
     (hf : IsLocallyOfFinitePresentation B S hS f.hom)
     (hft : SheafOfModules.IsFiniteTypeOnSite F)
     (hwa : HasLocallyFiniteWeaklyAssociatedPointsOnCharts B S hS Ys.obj)
@@ -282,7 +284,7 @@ theorem isFinitePresentation_restrictToChart_flatLocusRestrict_chartDiagram (f :
     (isEtale_flatLocusSpaceι B S hS f F hopen) f d with hd'
   have := isQuasicoherentOnCharts_of_isQuasicoherentOnSite B S hS Xs F hqc d'.U
   exact SheafOfModules.IsFinitePresentation.of_iso
-    (_root_.AlgebraicGeometry.isFinitePresentation_of_restrict_top
+    (isFinitePresentation_of_restrict_top
       (chartModule B S hS Xs.property F d'.U)
       (isFinitePresentation_restrict_chartModule_of_mem_flatLocus B S hS f F hf hft hwa d' ⊤
         fun _ _ => mem_flatLocus_pointOfEtaleChart_chartOfEtaleSource B S hS f F hopen d.U _))
@@ -321,7 +323,7 @@ quasi-coherent of finite type on the small etale site; \
 the conclusion is read on the etale scheme charts of U, as \
 every property of a module on an algebraic space is in this development"]
 theorem isFinitePresentationOnCharts_flatLocusRestrict (f : Xs ⟶ Ys)
-    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [hqc : F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [hqc : (SheafOfModules.IsQuasicoherentOnSite F)]
     (hf : IsLocallyOfFinitePresentation B S hS f.hom)
     (hft : SheafOfModules.IsFiniteTypeOnSite F) (V₀ : SmallEtale B S hS Ys.obj)
     (hV₀ : IsSurjectiveChart B S hS V₀)
@@ -343,7 +345,7 @@ theorem isFinitePresentationOnCharts_flatLocusRestrict (f : Xs ⟶ Ys)
     hasLocallyFiniteWeaklyAssociatedPointsOnCharts_of_isSurjectiveChart B S hS V₀ hV₀ h₀
   change IsFinitePresentationOnCharts B S hS (flatLocusSpace B S hS f F hopen).property
     (flatLocusRestrict B S hS f F hopen)
-  have hMqc : (flatLocusRestrict B S hS f F hopen).IsQuasicoherentOnSite :=
+  have hMqc : (SheafOfModules.IsQuasicoherentOnSite (flatLocusRestrict B S hS f F hopen)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ F hqc
   obtain ⟨V, hVsurj⟩ := exists_surjective_smallEtale_chart B S hS Ys.obj Ys.property
   obtain ⟨U₀, p, α, hsq, hpSurj, hpEtale⟩ :=
@@ -395,7 +397,7 @@ Stacks.Examples.NonOpenFlatLocusWeaklyAssociated.exists_not_isOpen_flatLocus of 
 StacksFrontier/Examples/Flatness/NonOpenFlatLocusWeaklyAssociated.lean. Flatness of a module on an \
 algebraic space over the target is Tag 05VV, read on the commuting squares of etale scheme charts"]
 theorem isFlatOver_flatLocusRestrict (f : Xs ⟶ Ys) (F : Modules.{u, u} B S hS Xs.obj Xs.property)
-    [hqc : F.IsQuasicoherentOnSite] (hf : IsLocallyOfFinitePresentation B S hS f.hom)
+    [hqc : (SheafOfModules.IsQuasicoherentOnSite F)] (hf : IsLocallyOfFinitePresentation B S hS f.hom)
     (hft : SheafOfModules.IsFiniteTypeOnSite F) (V₀ : SmallEtale B S hS Ys.obj)
     (hV₀ : IsSurjectiveChart B S hS V₀)
     (h₀ : ∀ v : etaleChartScheme B S hS V₀,
@@ -418,7 +420,7 @@ theorem isFlatOver_flatLocusRestrict (f : Xs ⟶ Ys) (F : Modules.{u, u} B S hS 
   change IsFlatOver B S hS (flatLocusSpace B S hS f F hopen).property
     ((flatLocusSpaceι B S hS f F hopen).hom ≫ f.hom) (flatLocusRestrict B S hS f F hopen)
   intro d u
-  refine (_root_.AlgebraicGeometry.isFlatOverAt_iff_of_moduleIso _
+  refine (isFlatOverAt_iff_of_moduleIso _
     (restrictToChartEtaleSourceIso B S hS
       (isEtale_flatLocusSpaceι B S hS f F hopen) F hqc d.U) u).1 ?_
   exact (isFlatOverAtOnChartDiagram_iff_mem_flatLocus B S hS f F
@@ -429,3 +431,4 @@ theorem isFlatOver_flatLocusRestrict (f : Xs ⟶ Ys) (F : Modules.{u, u} B S hS 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

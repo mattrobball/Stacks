@@ -32,7 +32,9 @@ the linear structure.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe w v u
 
@@ -40,8 +42,8 @@ universe w v u
 integer-indexed homogeneous pieces, identities are homogeneous of degree zero, and composition
 of morphisms of degrees `m` and `n` has degree `m + n`. -/
 @[stacks 09L2]
-class GradedCategory (R : Type w) [Ring R] (C : Type u) [Category.{v} C] [Preadditive C]
-    extends Linear R C where
+class GradedCategory (R : Type w) [Ring R] (C : Type u) [CategoryTheory.Category.{v} C] [CategoryTheory.Preadditive C]
+    extends CategoryTheory.Linear R C where
   /-- The degree-`n` homogeneous morphisms from `X` to `Y`. -/
   grade (X Y : C) (n : ℤ) : Submodule R (X ⟶ Y)
   /-- Every morphism is uniquely a finite sum of homogeneous morphisms. -/
@@ -55,3 +57,4 @@ class GradedCategory (R : Type w) [Ring R] (C : Type u) [Category.{v} C] [Preadd
 attribute [instance_reducible, instance] GradedCategory.decomposition
 
 end CategoryTheory
+end Stacks

@@ -52,7 +52,8 @@ dimension of the ring. Membership in `m ^ k` is imposed entrywise.
 
 @[expose] public section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 section ParameterSystemExtension
 
@@ -60,7 +61,7 @@ section ParameterSystemExtension
 private theorem exists_isSystemOfParameters_of_ringKrullDim_eq
     {A : Type*} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     (e : ℕ) (he : ringKrullDim A = e) :
-    ∃ xs : List A, xs.length = e ∧ IsSystemOfParameters xs := by
+    ∃ xs : List A, xs.length = e ∧ IsLocalRing.IsSystemOfParameters xs := by
   classical
   obtain ⟨s, hs, hcard⟩ :=
     Ideal.exists_finset_card_eq_height_of_isNoetherianRing (maximalIdeal A)
@@ -95,7 +96,7 @@ private theorem exists_isSystemOfParameters_cons_mem_maximalIdeal
     (d : ℕ) (hdim : ringKrullDim R = d) (f : R) (hf : f ∈ maximalIdeal R)
     (hfmin : ∀ p ∈ minimalPrimes R, f ∉ p) :
     ∃ gs : List R, gs.length = d - 1 ∧ (∀ g ∈ gs, g ∈ maximalIdeal R) ∧
-      IsSystemOfParameters (f :: gs) := by
+      IsLocalRing.IsSystemOfParameters (f :: gs) := by
   let I : Ideal R := Ideal.span {f}
   have hItop : I ≠ ⊤ := ne_top_of_le_ne_top (maximalIdeal.isMaximal R).ne_top <|
     Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hf)
@@ -181,7 +182,7 @@ theorem exists_isSystemOfParameters_cons_of_avoids_minimalPrimes
     ∃ gs : List R,
       gs.length = d - 1 ∧
         (∀ g ∈ gs, g ∈ maximalIdeal R ^ k) ∧
-          IsSystemOfParameters (f :: gs) := by
+          IsLocalRing.IsSystemOfParameters (f :: gs) := by
   obtain ⟨xs, hxslen, hxsmax, hxs⟩ :=
     exists_isSystemOfParameters_cons_mem_maximalIdeal d hdim f hf hfmin
   let n := max 1 k
@@ -224,9 +225,9 @@ private theorem ofList_cons_add_eq_of_sub_mem {R : Type*} [CommRing R] [IsLocalR
 
 private theorem exists_pow_forall_isSystemOfParameters_cons_add
     {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
-    (f : R) (gs : List R) (hs : IsSystemOfParameters (f :: gs)) :
+    (f : R) (gs : List R) (hs : IsLocalRing.IsSystemOfParameters (f :: gs)) :
     ∃ N : ℕ, ∀ h ∈ maximalIdeal R ^ N,
-      IsSystemOfParameters ((f + h) :: gs) ∧
+      IsLocalRing.IsSystemOfParameters ((f + h) :: gs) ∧
         Module.length R (R ⧸ Ideal.ofList (f :: gs)) =
           Module.length R (R ⧸ Ideal.ofList ((f + h) :: gs)) := by
   obtain ⟨n, hn⟩ := Ideal.exists_pow_le_of_le_radical_of_fg
@@ -257,9 +258,9 @@ theorem exists_isSystemOfParameters_pair_add_of_avoids_minimalPrimes
     (hdim : ringKrullDim R = 2) (f : R) (hf : f ∈ maximalIdeal R)
     (hfmin : ∀ p ∈ minimalPrimes R, f ∉ p) :
     ∃ g ∈ maximalIdeal R, ∃ N : ℕ,
-      IsSystemOfParameters [f, g] ∧
+      IsLocalRing.IsSystemOfParameters [f, g] ∧
         ∀ h ∈ maximalIdeal R ^ N,
-          IsSystemOfParameters [f + h, g] ∧
+          IsLocalRing.IsSystemOfParameters [f + h, g] ∧
             Module.length R (R ⧸ Ideal.ofList [f, g]) =
               Module.length R (R ⧸ Ideal.ofList [f + h, g]) := by
   obtain ⟨gs, hlen, hgsm, hsop⟩ :=
@@ -285,9 +286,9 @@ theorem exists_isSystemOfParameters_cons_stable_under_add_of_avoids_minimalPrime
     ∃ gs : List R, ∃ N : ℕ,
       gs.length = d - 1 ∧
         (∀ g ∈ gs, g ∈ maximalIdeal R) ∧
-          IsSystemOfParameters (f :: gs) ∧
+          IsLocalRing.IsSystemOfParameters (f :: gs) ∧
             ∀ h ∈ maximalIdeal R ^ N,
-              IsSystemOfParameters ((f + h) :: gs) ∧
+              IsLocalRing.IsSystemOfParameters ((f + h) :: gs) ∧
                 Module.length R (R ⧸ Ideal.ofList (f :: gs)) =
                   Module.length R (R ⧸ Ideal.ofList ((f + h) :: gs)) := by
   obtain ⟨gs, hlen, hg, hs⟩ := exists_isSystemOfParameters_cons_mem_maximalIdeal d hdim f hf hfmin
@@ -295,3 +296,4 @@ theorem exists_isSystemOfParameters_cons_stable_under_add_of_avoids_minimalPrime
   exact ⟨gs, N, hlen, hg, hs, hN⟩
 
 end ParameterSystemPerturbation
+end Stacks

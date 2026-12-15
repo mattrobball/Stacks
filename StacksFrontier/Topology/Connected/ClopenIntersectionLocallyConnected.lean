@@ -34,6 +34,7 @@ locally Noetherian space being locally connected.
 
 @[expose] public section
 
+namespace Stacks
 open Set Topology
 
 variable {X : Type*} [TopologicalSpace X] {ι : Sort*}
@@ -52,6 +53,7 @@ theorem isClopen_iInter_of_isClopen [LocallyConnectedSpace X] {s : ι → Set X}
   ⟨isClosed_iInter fun i => (hs i).isClosed, isOpen_iInter_of_isClopen hs⟩
 
 namespace IsLocallyConstant
+open scoped _root_.IsLocallyConstant
 
 variable {β : Type*} {f : ι → X → β}
 
@@ -117,3 +119,4 @@ theorem isClopen_setOf_forall_eq_of_locally_factors {β : Type*} {f : ι → X �
     exact fun h => hx fun i => (hy i).symm.trans (h i)
   · filter_upwards [key x] with y hy
     exact fun i => (hy i).trans (hx i)
+end Stacks

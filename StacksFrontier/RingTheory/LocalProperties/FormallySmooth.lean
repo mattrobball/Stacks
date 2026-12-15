@@ -54,11 +54,13 @@ Mathlib's `RingHom.FormallySmooth.isStableUnderBaseChange`,
 * [Stacks Project, Tag 0D0F](https://stacks.math.columbia.edu/tag/0D0F)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace Module
+open scoped _root_.Module
 
 /-- **A module that vanishes locally vanishes.** If `f : ι → R` generates the unit ideal and the
 localisation of `M` away from each `f i`, presented by `g i : M →ₗ[R] N i`, is zero, then `M` is
@@ -82,6 +84,7 @@ theorem subsingleton_of_isLocalized_span_range {R : Type*} [CommRing R] {M : Typ
 end Module
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **Formal smoothness is Zariski-local on the target.** Let `f : ι → S` be a finite family
 generating the unit ideal of `S` and let `A i` be a localisation of `S` away from `f i`. If every
@@ -116,6 +119,7 @@ theorem FormallySmooth.of_localized_span_range {R S : Type*} [CommRing R] [CommR
 end Algebra
 
 namespace RingHom.FormallySmooth
+open scoped _root_.RingHom _root_.RingHom.FormallySmooth
 
 /-- **Formal smoothness of a ring map can be checked on a finite standard cover of the target.**
 This is `RingHom.OfLocalizationFiniteSpanTarget` for `RingHom.FormallySmooth`. -/
@@ -163,3 +167,4 @@ theorem propertyIsLocal : RingHom.PropertyIsLocal @RingHom.FormallySmooth where
 end RingHom.FormallySmooth
 
 end
+end Stacks

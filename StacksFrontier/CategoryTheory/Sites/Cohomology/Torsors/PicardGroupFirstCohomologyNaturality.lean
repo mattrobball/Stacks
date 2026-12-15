@@ -43,9 +43,9 @@ site of `X`, is that structure up to definitional eta.
 * [Stacks Project, Tag 03AJ](https://stacks.math.columbia.edu/tag/03AJ)
 -/
 
-attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafify_denseRestrict
-attribute [local instance] AlgebraicGeometry.RingedSite.hasWeakSheafify_denseRestrict
-attribute [local instance] AlgebraicGeometry.RingedSite.wEqualsLocallyBijective_denseRestrict
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafify_denseRestrict
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasWeakSheafify_denseRestrict
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.wEqualsLocallyBijective_denseRestrict
 
 @[expose] public noncomputable section
 
@@ -59,7 +59,7 @@ namespace Stacks.Cohomology.Torsors.Generators
 
 section Small
 
-variable (X : RingedSite.{u, u, u}) (O' : Sheaf X.J CommRingCat.{u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (O' : Sheaf X.J CommRingCat.{u})
   [HasSheafify X.J AddCommGrpCat.{u}] [HasExt.{w} (Sheaf X.J AddCommGrpCat.{u})]
 
 /-- **Generator-preserving semilinear maps induce the map on first cohomology of the units.**
@@ -155,7 +155,7 @@ theorem bijective_smul_map_of_isIso {C : Type u₁} [Category.{v₁} C] {R : C�
 
 section EssentiallySmall
 
-variable (X : RingedSite.{u₁, v₁, w}) [EssentiallySmall.{w} X.C]
+variable (X : AlgebraicGeometry.RingedSite.{u₁, v₁, w}) [EssentiallySmall.{w} X.C]
 
 /-- **Local generators can be tested on the small model.** If multiplication by the restriction
 of a section `s` over `U` is bijective over every arrow into `U` from the image of the small
@@ -163,9 +163,9 @@ model, it is bijective over every arrow into `U`. -/
 theorem bijective_smul_restrict_of_forall_smallFunctor
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (U : X.C)
     (s : L.val.obj (op U))
-    (hs : ∀ (V : SmallModel.{w} X.C) (f : (RingedSite.smallFunctor X).obj V ⟶ U),
+    (hs : ∀ (V : SmallModel.{w} X.C) (f : (AlgebraicGeometry.RingedSite.smallFunctor X).obj V ⟶ U),
       Function.Bijective (fun r : (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj
-          (op ((RingedSite.smallFunctor X).obj V)) => r • L.val.restrictₛₗ f.op s))
+          (op ((AlgebraicGeometry.RingedSite.smallFunctor X).obj V)) => r • L.val.restrictₛₗ f.op s))
     (V : X.C) (f : V ⟶ U) :
     Function.Bijective (fun r : (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj (op V) =>
       r • L.val.restrictₛₗ f.op s) := by
@@ -182,7 +182,7 @@ theorem bijective_smul_restrict_of_forall_smallFunctor
 variable [HasWeakSheafify X.J AddCommGrpCat.{w}] [HasSheafify X.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasExt.{a} (Sheaf X.J AddCommGrpCat.{w})]
-  [hE : HasExt.{a} (Sheaf (RingedSite.smallTopology X) AddCommGrpCat.{w})]
+  [hE : HasExt.{a} (Sheaf (AlgebraicGeometry.RingedSite.smallTopology X) AddCommGrpCat.{w})]
 
 /-- **The class of an invertible module, read on the small model.** On an essentially small
 locally ringed site, the cohomology class attached to an invertible module `L` by Tag 040E is
@@ -193,39 +193,39 @@ theorem hAddEquiv_h1UnitsAddEquivPicardGroupOfEssentiallySmall_symm_classOf
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (hL : Stacks.SheafOfModules.IsInvertible X.O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property L) :
-    haveI := RingedSite.isEquivalence_sheafPushforward_smallFunctor X
+    haveI := AlgebraicGeometry.RingedSite.isEquivalence_sheafPushforward_smallFunctor X
     haveI : HasExt.{a} (Sheaf (smallModelRingedSite X).J AddCommGrpCat.{w}) := hE
-    Stacks.Cohomology.DenseSubsite.hAddEquiv (RingedSite.smallTopology X) X.J
-        (RingedSite.smallFunctor X) (unitsAddSheaf X) 1
+    Stacks.Cohomology.DenseSubsite.hAddEquiv (AlgebraicGeometry.RingedSite.smallTopology X) X.J
+        (AlgebraicGeometry.RingedSite.smallFunctor X) (unitsAddSheaf X) 1
         ((h1UnitsAddEquivPicardGroupOfEssentiallySmall X hX).symm
           (Stacks.SheafOfModules.Picard.classOf X.O.obj
             (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property L hL)) =
       torsorIsoClassesEquivH1 (unitsAddSheaf (smallModelRingedSite X))
         (Quotient.mk (torsorSetoid (unitsAddSheaf (smallModelRingedSite X)))
           (generatorTorsor (smallModelRingedSite X)
-            (RingedSite.isLocallyRinged_denseRestrict (RingedSite.smallTopology X) X
-              (RingedSite.smallFunctor X) hX)
-            ((RingedSite.denseRestrictModules (RingedSite.smallTopology X) X
-              (RingedSite.smallFunctor X)).obj L)
-            (RingedSite.isInvertible_denseRestrictModules_obj
-              (RingedSite.smallTopology X) X (RingedSite.smallFunctor X) L hL)).torsor) := by
-  have := RingedSite.isEquivalence_sheafPushforward_smallFunctor X
+            (AlgebraicGeometry.RingedSite.isLocallyRinged_denseRestrict (AlgebraicGeometry.RingedSite.smallTopology X) X
+              (AlgebraicGeometry.RingedSite.smallFunctor X) hX)
+            ((AlgebraicGeometry.RingedSite.denseRestrictModules (AlgebraicGeometry.RingedSite.smallTopology X) X
+              (AlgebraicGeometry.RingedSite.smallFunctor X)).obj L)
+            (AlgebraicGeometry.RingedSite.isInvertible_denseRestrictModules_obj
+              (AlgebraicGeometry.RingedSite.smallTopology X) X (AlgebraicGeometry.RingedSite.smallFunctor X) L hL)).torsor) := by
+  have := AlgebraicGeometry.RingedSite.isEquivalence_sheafPushforward_smallFunctor X
   have : HasExt.{a} (Sheaf (smallModelRingedSite X).J AddCommGrpCat.{w}) := hE
-  have hX' := RingedSite.isLocallyRinged_denseRestrict (RingedSite.smallTopology X) X
-    (RingedSite.smallFunctor X) hX
+  have hX' := AlgebraicGeometry.RingedSite.isLocallyRinged_denseRestrict (AlgebraicGeometry.RingedSite.smallTopology X) X
+    (AlgebraicGeometry.RingedSite.smallFunctor X) hX
   have hx := (h1UnitsAddEquivPicardGroupOfEssentiallySmall X hX).apply_symm_apply
     (Stacks.SheafOfModules.Picard.classOf X.O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property L hL)
-  change (RingedSite.picardGroupDenseRestrictAddEquiv (RingedSite.smallTopology X) X
-      (RingedSite.smallFunctor X)).symm ((h1UnitsAddEquivPicardGroup (smallModelRingedSite X) hX')
-        (Stacks.Cohomology.DenseSubsite.hAddEquiv (RingedSite.smallTopology X) X.J
-          (RingedSite.smallFunctor X) (unitsAddSheaf X) 1
+  change (AlgebraicGeometry.RingedSite.picardGroupDenseRestrictAddEquiv (AlgebraicGeometry.RingedSite.smallTopology X) X
+      (AlgebraicGeometry.RingedSite.smallFunctor X)).symm ((h1UnitsAddEquivPicardGroup (smallModelRingedSite X) hX')
+        (Stacks.Cohomology.DenseSubsite.hAddEquiv (AlgebraicGeometry.RingedSite.smallTopology X) X.J
+          (AlgebraicGeometry.RingedSite.smallFunctor X) (unitsAddSheaf X) 1
           ((h1UnitsAddEquivPicardGroupOfEssentiallySmall X hX).symm
             (Stacks.SheafOfModules.Picard.classOf X.O.obj
               (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property L hL)))) = _ at hx
   rw [AddEquiv.symm_apply_eq] at hx
-  have hx2 := hx.trans (RingedSite.picardGroupDenseRestrictAddEquiv_classOf
-    (RingedSite.smallTopology X) X (RingedSite.smallFunctor X) L hL)
+  have hx2 := hx.trans (AlgebraicGeometry.RingedSite.picardGroupDenseRestrictAddEquiv_classOf
+    (AlgebraicGeometry.RingedSite.smallTopology X) X (AlgebraicGeometry.RingedSite.smallFunctor X) L hL)
   exact ((AddEquiv.symm_apply_eq _).mpr hx2.symm).symm.trans
     (h1UnitsAddEquivPicardGroup_symm_classOf (smallModelRingedSite X) hX' _ _)
 
@@ -271,10 +271,10 @@ theorem sheafH_map_h1UnitsAddEquivPicardGroupOfEssentiallySmall_symm
       (h1UnitsAddEquivPicardGroupOfEssentiallySmall { X with O := O' } hY).symm
         (Stacks.SheafOfModules.Picard.classOf O'.obj
           (Stacks.SheafOfModules.Tensor.ringSheaf O').property L' hL') := by
-  have := RingedSite.isEquivalence_sheafPushforward_smallFunctor X
+  have := AlgebraicGeometry.RingedSite.isEquivalence_sheafPushforward_smallFunctor X
   have : HasExt.{a} (Sheaf (smallModelRingedSite X).J AddCommGrpCat.{w}) := hE
-  let G := RingedSite.smallFunctor X
-  apply (Stacks.Cohomology.DenseSubsite.hAddEquiv (RingedSite.smallTopology X) X.J G
+  let G := AlgebraicGeometry.RingedSite.smallFunctor X
+  apply (Stacks.Cohomology.DenseSubsite.hAddEquiv (AlgebraicGeometry.RingedSite.smallTopology X) X.J G
     (unitsAddSheaf { X with O := O' }) 1).injective
   rw [Stacks.Cohomology.DenseSubsite.hAddEquiv_map]
   refine ((congrArg _ (hAddEquiv_h1UnitsAddEquivPicardGroupOfEssentiallySmall_symm_classOf
@@ -283,8 +283,8 @@ theorem sheafH_map_h1UnitsAddEquivPicardGroupOfEssentiallySmall_symm
         { X with O := O' } hY L' hL').symm
   refine sheafH_map_torsorClass_of_generatorMap (smallModelRingedSite X)
     (smallModelRingedSite { X with O := O' }).O
-    ((G.sheafPushforwardContinuous CommRingCat.{w} (RingedSite.smallTopology X) X.J).map φ)
-    ((G.sheafPushforwardContinuous AddCommGrpCat.{w} (RingedSite.smallTopology X) X.J).map ψ)
+    ((G.sheafPushforwardContinuous CommRingCat.{w} (AlgebraicGeometry.RingedSite.smallTopology X) X.J).map φ)
+    ((G.sheafPushforwardContinuous AddCommGrpCat.{w} (AlgebraicGeometry.RingedSite.smallTopology X) X.J).map ψ)
     (fun U v => hψ (G.op.obj U) v) _ _ _ _ (fun U => α (G.op.obj U))
     (fun f s => hα_restrict (G.op.map f) s) (fun U v s => hα_smul (G.op.obj U) v s) ?_
   intro U s V f

@@ -36,15 +36,17 @@ all `n`."
 * [Stacks Project, Tag 0CXT](https://stacks.math.columbia.edu/tag/0CXT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProperFlatFibre
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An effective system of proper flat families from algebraic spaces.**  Let
 `ξ : ℕ ⥤ Spaces'_{fp, flat, proper}` be a system and `c` a cocone of its bases. Given an algebraic
@@ -76,12 +78,13 @@ theorem isEffectiveSystem_of_spaces (ξ : ℕ ⥤ CartesianProperFlatSpaces B S 
 end AlgebraicGeometry.ProperFlatFibre
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of schemes identified, by isomorphisms of its source and target with spectra, with
 the spectrum of a surjection of rings with square-zero kernel is a first order thickening. -/
-theorem isFirstOrderThickening_of_specIso {X Y : Scheme.{u}} {A C : CommRingCat.{u}} (φ : A ⟶ C)
+theorem isFirstOrderThickening_of_specIso {X Y : AlgebraicGeometry.Scheme.{u}} {A C : CommRingCat.{u}} (φ : A ⟶ C)
     (hφ : Function.Surjective φ.hom) (hsq : RingHom.ker φ.hom ^ 2 = ⊥) (f : X ⟶ Y)
-    (eX : X ≅ Spec C) (eY : Y ≅ Spec A) (w : f ≫ eY.hom = eX.hom ≫ Spec.map φ) :
+    (eX : X ≅ AlgebraicGeometry.Spec C) (eY : Y ≅ AlgebraicGeometry.Spec A) (w : f ≫ eY.hom = eX.hom ≫ AlgebraicGeometry.Spec.map φ) :
     Stacks.Thickenings.IsFirstOrderThickening f :=
   Stacks.Thickenings.isFirstOrderThickening_of_isPullback (IsPullback.of_vert_isIso ⟨w⟩)
     (Stacks.Smooth.isFirstOrderThickening_specMap φ hφ hsq)
@@ -90,19 +93,19 @@ theorem isFirstOrderThickening_of_specIso {X Y : Scheme.{u}} {A C : CommRingCat.
 square-zero kernel when `φ` is.**  For `f : X ⟶ Y` and isomorphisms `X ≅ Spec C`, `Y ≅ Spec A`
 carrying `f` to `Spec(φ)`, the map `Γ(Y, 𝒪_Y) ⟶ Γ(X, 𝒪_X)` is `φ` conjugated by ring
 isomorphisms. -/
-theorem surjective_and_ker_sq_eq_bot_Γ_map_of_specIso {X Y : Scheme.{u}} {A C : CommRingCat.{u}}
+theorem surjective_and_ker_sq_eq_bot_Γ_map_of_specIso {X Y : AlgebraicGeometry.Scheme.{u}} {A C : CommRingCat.{u}}
     (φ : A ⟶ C) (hφ : Function.Surjective φ.hom) (hsq : RingHom.ker φ.hom ^ 2 = ⊥) (f : X ⟶ Y)
-    (eX : X ≅ Spec C) (eY : Y ≅ Spec A) (w : f ≫ eY.hom = eX.hom ≫ Spec.map φ) :
-    Function.Surjective (Scheme.Γ.map f.op).hom ∧
-      RingHom.ker (Scheme.Γ.map f.op).hom ^ 2 = ⊥ := by
+    (eX : X ≅ AlgebraicGeometry.Spec C) (eY : Y ≅ AlgebraicGeometry.Spec A) (w : f ≫ eY.hom = eX.hom ≫ AlgebraicGeometry.Spec.map φ) :
+    Function.Surjective (AlgebraicGeometry.Scheme.Γ.map f.op).hom ∧
+      RingHom.ker (AlgebraicGeometry.Scheme.Γ.map f.op).hom ^ 2 = ⊥ := by
   -- `Γ(f) = σ ≫ φ ≫ τ` with `σ = Γ(eY⁻¹) ≫ Γ(Spec A ≅ A)`, `τ = Γ(Spec C ≅ C)⁻¹ ≫ Γ(eX)`
-  have hf : f = eX.hom ≫ Spec.map φ ≫ eY.inv := by
+  have hf : f = eX.hom ≫ AlgebraicGeometry.Spec.map φ ≫ eY.inv := by
     rw [← Category.assoc, ← w, Category.assoc, Iso.hom_inv_id, Category.comp_id]
-  rw [Scheme.Γ_map_op]
-  let σ : Γ(Y, ⊤) ⟶ A := eY.inv.appTop ≫ (Scheme.ΓSpecIso A).hom
-  let τ : C ⟶ Γ(X, ⊤) := (Scheme.ΓSpecIso C).inv ≫ eX.hom.appTop
-  have : IsIso eY.inv.appTop := (Scheme.Γ.mapIso eY.symm.op).isIso_hom
-  have : IsIso eX.hom.appTop := (Scheme.Γ.mapIso eX.op).isIso_hom
+  rw [AlgebraicGeometry.Scheme.Γ_map_op]
+  let σ : Γ(Y, ⊤) ⟶ A := eY.inv.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso A).hom
+  let τ : C ⟶ Γ(X, ⊤) := (AlgebraicGeometry.Scheme.ΓSpecIso C).inv ≫ eX.hom.appTop
+  have : IsIso eY.inv.appTop := (AlgebraicGeometry.Scheme.Γ.mapIso eY.symm.op).isIso_hom
+  have : IsIso eX.hom.appTop := (AlgebraicGeometry.Scheme.Γ.mapIso eX.op).isIso_hom
   have : IsIso σ := by
     dsimp only [σ]
     infer_instance
@@ -111,8 +114,8 @@ theorem surjective_and_ker_sq_eq_bot_Γ_map_of_specIso {X Y : Scheme.{u}} {A C :
     infer_instance
   have hΓ : f.appTop = σ ≫ φ ≫ τ := by
     rw [hf]
-    simp only [σ, τ, Scheme.Hom.comp_appTop, Category.assoc]
-    rw [← Scheme.ΓSpecIso_naturality_assoc, Iso.hom_inv_id_assoc]
+    simp only [σ, τ, AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc]
+    rw [← AlgebraicGeometry.Scheme.ΓSpecIso_naturality_assoc, Iso.hom_inv_id_assoc]
   have hσ := ConcreteCategory.bijective_of_isIso σ
   have hτ := ConcreteCategory.bijective_of_isIso τ
   have hker : ∀ a, f.appTop.hom a = 0 → σ.hom a ∈ RingHom.ker φ.hom := fun a ha =>
@@ -135,14 +138,14 @@ fppf site identified with the spectra of a tower of algebras whose transition ma
 with square-zero kernel — every transition morphism of the system is a square-zero closed
 immersion. -/
 theorem isSquareZeroClosedImmersion_of_squareZeroTower
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {Λ : Type u} [CommRing Λ]
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {Λ : Type u} [CommRing Λ]
     (R : ℕᵒᵖ ⥤ CommAlgCat.{u} Λ)
     (hsurj : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), Function.Surjective (R.map f).hom)
     (hsq : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), RingHom.ker (R.map f).hom.toRingHom ^ 2 = ⊥)
     (Y : ℕ ⥤ BigFppfOver B S hS)
-    (e : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).obj (Y.obj n) ≅ Spec (.of (R.obj (.op n))))
+    (e : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).obj (Y.obj n) ≅ AlgebraicGeometry.Spec (.of (R.obj (.op n))))
     (he : ∀ {i j : ℕ} (f : i ⟶ j), (BigFppfOver.toScheme B S hS).map (Y.map f) ≫ (e j).hom =
-      (e i).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
+      (e i).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
     {i j : ℕ} (f : i ⟶ j) : Space.IsSquareZeroClosedImmersion B S hS (Y.map f) :=
   isFirstOrderThickening_of_specIso (CommRingCat.ofHom (R.map f.op).hom.toRingHom)
     (hsurj f.op) (hsq f.op) _ (e i) (e j) (he f)
@@ -150,3 +153,4 @@ theorem isSquareZeroClosedImmersion_of_squareZeroTower
 end AlgebraicGeometry
 
 end
+end Stacks

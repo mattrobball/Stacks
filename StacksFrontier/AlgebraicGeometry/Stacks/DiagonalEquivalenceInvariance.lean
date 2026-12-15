@@ -59,15 +59,17 @@ universe-polymorphic in all four, is applied at that common pair.
 * [Stacks Project, Tag 0457](https://stacks.math.columbia.edu/tag/0457)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Condition (3) of Stacks 045G transports along an equivalence over the site.** If every
 1-morphism to `𝒳` from the category represented by a scheme over `S` is representable by
@@ -78,8 +80,8 @@ A scheme-valued point `y` of `𝒴` is compared with the scheme-valued point `y 
 2-commutative square whose horizontal 1-morphisms are the identity of the point's source and the
 quasi-inverse of the equivalence; Stacks 0457 then transfers representability. -/
 theorem isRepresentableFromSchemes_of_equivalence
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
-    (e : BasedCategory.Equivalence 𝒳.val 𝒴.val)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    (e : CategoryTheory.BasedCategory.Equivalence 𝒳.val 𝒴.val)
     (h : IsRepresentableFromSchemes B S hS 𝒳) :
     IsRepresentableFromSchemes B S hS 𝒴 := by
   intro U y
@@ -95,8 +97,8 @@ theorem isRepresentableFromSchemes_of_equivalence
 
 /-- **Condition (3) of Stacks 045G is invariant under equivalence over the site.** -/
 theorem isRepresentableFromSchemes_iff_of_equivalence
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
-    (e : BasedCategory.Equivalence 𝒳.val 𝒴.val) :
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    (e : CategoryTheory.BasedCategory.Equivalence 𝒳.val 𝒴.val) :
     IsRepresentableFromSchemes B S hS 𝒳 ↔ IsRepresentableFromSchemes B S hS 𝒴 :=
   ⟨isRepresentableFromSchemes_of_equivalence B S hS e,
     isRepresentableFromSchemes_of_equivalence B S hS e.symm⟩
@@ -108,8 +110,8 @@ have representable diagonals at the same time.
 The clause is routed through conditions (2) and (3) of Stacks 045G, which is where the
 equivalence can be used; see the module docstring. -/
 theorem hasRepresentableDiagonal_iff_of_equivalence
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
-    (e : BasedCategory.Equivalence 𝒳.val 𝒴.val) :
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    (e : CategoryTheory.BasedCategory.Equivalence 𝒳.val 𝒴.val) :
     HasRepresentableDiagonal B S hS 𝒳 ↔ HasRepresentableDiagonal B S hS 𝒴 :=
   ((hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS 𝒳).trans
       (isAlgebraicSpaceIsomPresheaf_iff_isRepresentableFromSchemes B S hS 𝒳)).trans
@@ -121,8 +123,8 @@ theorem hasRepresentableDiagonal_iff_of_equivalence
 `AlgebraicGeometry.Stack.IsAlgebraicStack` uses: representability by algebraic spaces of the
 diagonal 1-morphism to the self-2-fibre-product. -/
 theorem isRepresentableByAlgebraicSpaces_diagonalBasedFunctor_iff_of_equivalence
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
-    (e : BasedCategory.Equivalence 𝒳.val 𝒴.val) :
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    (e : CategoryTheory.BasedCategory.Equivalence 𝒳.val 𝒴.val) :
     IsRepresentableByAlgebraicSpaces B S hS (diagonalBasedFunctor B S hS 𝒳) ↔
       IsRepresentableByAlgebraicSpaces B S hS (diagonalBasedFunctor B S hS 𝒴) :=
   ((hasRepresentableDiagonal_iff B S hS 𝒳).symm.trans
@@ -132,3 +134,4 @@ theorem isRepresentableByAlgebraicSpaces_diagonalBasedFunctor_iff_of_equivalence
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -94,13 +94,15 @@ The vanishing of `RΓ(X, ℱ)` in negative degrees is taken from the generic sta
 * [Stacks Project, Tag 0D5W](https://stacks.math.columbia.edu/tag/0D5W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Finiteness of the cohomology of a coherent module over the base ring -/
 
@@ -113,18 +115,18 @@ affine base the sections of that coherent module are the cohomology ([Stacks, Ta
 restricting scalars further along the isomorphism `A ≅ Γ(Spec A, 𝒪)` preserves finiteness. This
 is the degree-`n` form of `AlgebraicGeometry.moduleFinite_firstCohomologySheafAsBaseModule`. -/
 theorem moduleFinite_cohomologyAsBaseModule {A : Type u} [CommRing A] [IsNoetherianRing A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsProper f] (ℱ : X.Modules) [ℱ.IsCoherent]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper f] (ℱ : X.Modules) [(Root.SheafOfModules.IsCoherent ℱ)]
     (n : ℕ) :
     Module.Finite A
-      ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
-        (((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived n).obj
+      ((ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
+        (((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived n).obj
           ℱ)) := by
-  have : IsLocallyNoetherian (Spec (.of A)) := isLocallyNoetherian_Spec.mpr inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of A)) := AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
   have hΓ := ProperCoherenceWitness.moduleFinite_cohomology f ℱ n
-  have hsurj : Function.Surjective (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom :=
-    (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of A)).inv).2
+  have hsurj : Function.Surjective (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom :=
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv).2
   exact Stacks.AlgebraicGeometry.ProperCohomologyFinite.moduleFinite_compHom_of_surjective
-    (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom hsurj
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom hsurj
     ((ModuleCat.restrictScalars f.appTop.hom).obj
       (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj ℱ))
 
@@ -134,7 +136,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 section Derived
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- **`RΓ(X, ℱ)` has no cohomology in negative degrees.** Derived global sections over the base
 is the right derived functor of global sections, and a right derived functor carries an object
@@ -151,11 +153,11 @@ scheme proper over the spectrum of a ring is quasi-compact and quasi-separated, 
 sections over the base has finite cohomological dimension on complexes with quasi-coherent
 cohomology ([Stacks, Tag 08D5]), and a quasi-coherent module placed in degree zero has
 quasi-coherent cohomology sheaves and lies in `D^{≤ 0}`. -/
-theorem exists_isLE_derivedGlobalSections [IsProper f] (ℱ : X.Modules) [ℱ.IsQuasicoherent] :
+theorem exists_isLE_derivedGlobalSections [AlgebraicGeometry.IsProper f] (ℱ : X.Modules) [ℱ.IsQuasicoherent] :
     ∃ n : ℤ, ((derivedGlobalSectionsOver f).obj
       ((DerivedCategory.singleFunctor X.Modules 0).obj ℱ)).IsLE n := by
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   obtain ⟨N, hN⟩ := exists_isLE_derivedGlobalSectionsOver_obj f
   exact ⟨0 + N, hN _ 0
     (fun i => Stacks.Thickenings.isQuasicoherent_homology_singleFunctor_obj X ℱ
@@ -164,7 +166,7 @@ theorem exists_isLE_derivedGlobalSections [IsProper f] (ℱ : X.Modules) [ℱ.Is
 /-- **`RΓ(X, ℱ)` is bounded** for the canonical t-structure on `D(A)`, for `f : X ⟶ Spec A`
 proper and `ℱ` quasi-coherent: `AlgebraicGeometry.isGE_zero_derivedGlobalSections` below and
 `AlgebraicGeometry.exists_isLE_derivedGlobalSections` above. -/
-theorem bounded_derivedGlobalSections [IsProper f] (ℱ : X.Modules) [ℱ.IsQuasicoherent] :
+theorem bounded_derivedGlobalSections [AlgebraicGeometry.IsProper f] (ℱ : X.Modules) [ℱ.IsQuasicoherent] :
     (DerivedCategory.TStructure.t).bounded
       ((derivedGlobalSectionsOver f).obj
         ((DerivedCategory.singleFunctor X.Modules 0).obj ℱ)) :=
@@ -178,8 +180,8 @@ In negative degrees the cohomology vanishes, by
 degree `n ≥ 0` the cohomology is the classical `Hⁿ(X, ℱ)` read over `A`, by
 `AlgebraicGeometry.cohomologyOverRingIsoDerivedCohomology`, and that module is finite by
 `AlgebraicGeometry.moduleFinite_cohomologyAsBaseModule`. -/
-theorem moduleFinite_homology_derivedGlobalSections [IsNoetherianRing A] [IsProper f]
-    (ℱ : X.Modules) [ℱ.IsCoherent] (i : ℤ) :
+theorem moduleFinite_homology_derivedGlobalSections [IsNoetherianRing A] [AlgebraicGeometry.IsProper f]
+    (ℱ : X.Modules) [(Root.SheafOfModules.IsCoherent ℱ)] (i : ℤ) :
     Module.Finite A ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj
       ((derivedGlobalSectionsOver f).obj
         ((DerivedCategory.singleFunctor X.Modules 0).obj ℱ))) := by
@@ -206,8 +208,8 @@ category of `A`-modules with finite cohomology.
 This is the category on which derived Hom into a dualizing complex for `A` is an
 anti-equivalence, [Stacks, Tag 0A7C]
 (`Dualizing.boundedCoherentDualizingDerivedHom_isEquivalence`). -/
-def boundedCoherentDerivedGlobalSections [IsNoetherianRing A] [IsProper f]
-    (ℱ : X.Modules) [ℱ.IsCoherent] :
+def boundedCoherentDerivedGlobalSections [IsNoetherianRing A] [AlgebraicGeometry.IsProper f]
+    (ℱ : X.Modules) [(Root.SheafOfModules.IsCoherent ℱ)] :
     Dualizing.BoundedCoherentDerivedCategory.{u, u} A :=
   haveI : ℱ.IsQuasicoherent := isQuasicoherent_of_isCoherent ℱ
   ⟨(derivedGlobalSectionsOver f).obj ((DerivedCategory.singleFunctor X.Modules 0).obj ℱ),
@@ -219,3 +221,4 @@ end Derived
 end AlgebraicGeometry
 
 end
+end Stacks

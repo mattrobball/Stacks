@@ -105,7 +105,7 @@ namespace Stacks.Algebraization
 public theorem isFiniteLocallyFree_of_isInvertibleModule {X : Scheme.{u}} (M : X.Modules)
     (hM : Stacks.Ample.IsInvertibleModule X M) :
     AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree M := by
-  have h1 : M.IsFiniteLocallyFreeOfRank 1 :=
+  have h1 : (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank M 1) :=
     (Stacks.Modules.isFiniteLocallyFreeOfRank_iff_localGenerators M 1).mpr
       (Stacks.InvertibleRankOneScheme.isFiniteLocallyFreeOfRank_one_of_isInvertibleModule X M)
   intro x
@@ -120,7 +120,7 @@ variable {X : Scheme.{u}} [IsLocallyNoetherian X] (I : X.IdealSheafData)
 private theorem isQuasicoherent_obj_of_coherent {X : Scheme.{u}}
     (L : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf) :
     (show X.Modules from L.obj).IsQuasicoherent := by
-  have : L.obj.IsCoherent := L.property
+  have : (Root.SheafOfModules.IsCoherent L.obj) := L.property
   exact (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent L.obj).1
 
 /-- The `n`-th adic quotient of `L` is the `n`-th term of its completion, which is isomorphic to
@@ -150,7 +150,7 @@ public theorem free_stalk_of_isInvertibleAdic_completionIso
     (e : ((completionFunctor X I).obj L).obj ≅ F.obj) {y : X} (hy : y ∈ I.support) :
     Module.Free (ToType (X.presheaf.stalk y))
       (ToType (TopCat.Presheaf.stalk (show X.Modules from L.obj).val.presheaf y)) :=
-  have : L.obj.IsCoherent := L.property
+  have : (Root.SheafOfModules.IsCoherent L.obj) := L.property
   have := isQuasicoherent_obj_of_coherent L
   have : L.obj.IsFinitePresentation := isFinitePresentation_of_isCoherent L.obj
   free_stalk_of_forall_pushforward_iso I L.obj hy
@@ -167,13 +167,13 @@ public theorem nonempty_quotient_stalk_linearEquiv_of_pushforward_iso (J : X.Ide
     (e : idealPowerQuotient J t G ≅
       (Scheme.Modules.pushforward (J ^ t).subschemeι).obj N) :
     Nonempty (((modulesStalkFunctor X y).obj G ⧸
-        (IdealSheafData.stalk J y ^ t •
+        (AlgebraicGeometry.IdealSheafData.stalk J y ^ t •
           (⊤ : Submodule (X.presheaf.stalk y) ((modulesStalkFunctor X y).obj G))))
-      ≃ₗ[X.presheaf.stalk y] (X.presheaf.stalk y ⧸ IdealSheafData.stalk J y ^ t)) := by
+      ≃ₗ[X.presheaf.stalk y] (X.presheaf.stalk y ⧸ AlgebraicGeometry.IdealSheafData.stalk J y ^ t)) := by
   classical
   have hind : Topology.IsInducing (ConcreteCategory.hom ((J ^ t).subschemeι).base) :=
     (IsClosedImmersion.isClosedEmbedding ((J ^ t).subschemeι)).isInducing
-  set z : (J ^ t).subscheme := idealPowSubschemePoint J ht y hy
+  set z : (J ^ t).subscheme := AlgebraicGeometry.idealPowSubschemePoint J ht y hy
   let _ : Module (X.presheaf.stalk y) (N.presheaf.stalk z) :=
     Module.compHom _ (((J ^ t).subschemeι).stalkMap z).hom
   let _ : Module (X.presheaf.stalk y) ((J ^ t).subscheme.presheaf.stalk z) :=
@@ -182,7 +182,7 @@ public theorem nonempty_quotient_stalk_linearEquiv_of_pushforward_iso (J : X.Ide
       ≃ₗ[X.presheaf.stalk y] N.presheaf.stalk z :=
     stalkPushforwardModuleLinearEquiv ((J ^ t).subschemeι) N z hind
   have fL : ((modulesStalkFunctor X y).obj G ⧸
-        (IdealSheafData.stalk J y ^ t •
+        (AlgebraicGeometry.IdealSheafData.stalk J y ^ t •
           (⊤ : Submodule (X.presheaf.stalk y) ((modulesStalkFunctor X y).obj G))))
       ≃ₗ[X.presheaf.stalk y] N.presheaf.stalk z :=
     ((idealPowerQuotientStalkLinearEquiv J t G y).trans
@@ -197,11 +197,11 @@ public theorem nonempty_quotient_stalk_linearEquiv_of_pushforward_iso (J : X.Ide
       invFun := p.symm
       left_inv := p.left_inv
       right_inv := p.right_inv }
-  have q : (X.presheaf.stalk y ⧸ IdealSheafData.stalk (J ^ t) y)
+  have q : (X.presheaf.stalk y ⧸ AlgebraicGeometry.IdealSheafData.stalk (J ^ t) y)
       ≃ₗ[X.presheaf.stalk y] (J ^ t).subscheme.presheaf.stalk z :=
-    IdealSheafData.subschemeStalkQuotLinearEquiv (J ^ t) z
+    AlgebraicGeometry.IdealSheafData.subschemeStalkQuotLinearEquiv (J ^ t) z
   exact ⟨(fL.trans (p'.trans q.symm)).trans
-    (Submodule.quotEquivOfEq _ _ (IdealSheafData.stalk_pow J t y))⟩
+    (Submodule.quotEquivOfEq _ _ (AlgebraicGeometry.IdealSheafData.stalk_pow J t y))⟩
 
 /-- **The stalk of an algebraizing coherent module at a point of `U ∩ Y` is free of rank one.** -/
 public theorem nonempty_linearEquiv_stalk_of_isInvertibleAdic_completionIso
@@ -209,21 +209,21 @@ public theorem nonempty_linearEquiv_stalk_of_isInvertibleAdic_completionIso
     (e : ((completionFunctor X I).obj L).obj ≅ F.obj) {y : X} (hy : y ∈ I.support) :
     Nonempty ((modulesStalkFunctor X y).obj L.obj
       ≃ₗ[X.presheaf.stalk y] X.presheaf.stalk y) := by
-  have : L.obj.IsCoherent := L.property
+  have : (Root.SheafOfModules.IsCoherent L.obj) := L.property
   have := isQuasicoherent_obj_of_coherent L
   have hfree : Module.Free (ToType (X.presheaf.stalk y))
       (ToType ((modulesStalkFunctor X y).obj L.obj)) :=
     free_stalk_of_isInvertibleAdic_completionIso I L F hF e hy
   obtain ⟨N, hN, ⟨f⟩⟩ := hF 0
   have hmain : Nonempty (((modulesStalkFunctor X y).obj L.obj ⧸
-        (IdealSheafData.stalk I y ^ 1 •
+        (AlgebraicGeometry.IdealSheafData.stalk I y ^ 1 •
           (⊤ : Submodule (X.presheaf.stalk y) ((modulesStalkFunctor X y).obj L.obj))))
-      ≃ₗ[X.presheaf.stalk y] (X.presheaf.stalk y ⧸ IdealSheafData.stalk I y ^ 1)) := by
+      ≃ₗ[X.presheaf.stalk y] (X.presheaf.stalk y ⧸ AlgebraicGeometry.IdealSheafData.stalk I y ^ 1)) := by
     refine nonempty_quotient_stalk_linearEquiv_of_pushforward_iso I L.obj one_ne_zero hy N hN ?_
     exact idealPowerQuotientIsoOfCompletionIso I L F e 0 ≪≫ f.symm
-  have htop : IdealSheafData.stalk I y ^ 1 ≠ ⊤ := by
+  have htop : AlgebraicGeometry.IdealSheafData.stalk I y ^ 1 ≠ ⊤ := by
     rw [pow_one]
-    exact fun hc => (IdealSheafData.stalk_eq_top_iff_notMem_support I y).mp hc hy
+    exact fun hc => (AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_notMem_support I y).mp hc hy
   exact Stacks.FreeOfAdicQuotients.nonempty_linearEquiv_self_of_quotient_linearEquiv htop hmain
 
 /-! ### Spreading a trivialized stalk out to a neighbourhood -/
@@ -290,7 +290,7 @@ public theorem exists_isInvertibleModule_restrict_of_isInvertibleAdic_completion
     (e : ((completionFunctor X I).obj L).obj ≅ F.obj) :
     ∃ V : X.Opens, (I.support : Set X) ⊆ V ∧
       Stacks.Ample.IsInvertibleModule V.toScheme ((show X.Modules from L.obj).restrict V.ι) := by
-  have : L.obj.IsCoherent := L.property
+  have : (Root.SheafOfModules.IsCoherent L.obj) := L.property
   have : (show X.Modules from L.obj).IsFinitePresentation :=
     isFinitePresentation_of_isCoherent L.obj
   refine exists_isInvertibleModule_restrict_of_forall_mem_isoUnit L.obj _ fun y hy => ?_
@@ -377,7 +377,7 @@ public theorem not_isCompletionOfCoherent_levelCoherentAdicSystem (a : ℕ → P
     (φ : ℕ → ℕ) :
     ¬ IsCompletionOfCoherent (idealOnOpen (situation k)) (levelCoherentAdicSystem k a φ) := by
   rintro ⟨L, ⟨e⟩⟩
-  have : L.obj.IsCoherent := L.property
+  have : (Root.SheafOfModules.IsCoherent L.obj) := L.property
   have := Stacks.Algebraization.isQuasicoherent_obj_of_coherent L
   obtain ⟨V, hV, hLV⟩ := exists_isInvertibleModule_restrict_of_isInvertibleAdic_completionIso
     (idealOnOpen (situation k)) L (levelCoherentAdicSystem k a φ)

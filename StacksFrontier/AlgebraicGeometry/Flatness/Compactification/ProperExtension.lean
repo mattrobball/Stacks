@@ -46,13 +46,15 @@ proper extension lies over `S`.
 * [Stacks Project, Tag 02OS](https://stacks.math.columbia.edu/tag/02OS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0F3Z.** After a `V`-admissible blowup `b : Y' ⟶ Y` of a
 compactification `j` of a quasi-compact open subscheme `V` of `U`, the blowup contains an open
@@ -60,44 +62,44 @@ subscheme `V'` which maps properly to `U`, extending the inclusion of `V`, and w
 is exactly the inverse image of the interior of the compactification. -/
 @[stacks 0F3Z]
 theorem exists_isAdmissibleBlowup_properExtension
-    {S U : Scheme.{u}} (f : U ⟶ S)
+    {S U : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ S)
     [CompactSpace S] [QuasiSeparatedSpace S]
-    [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-    (V : U.Opens) [QuasiCompact V.ι]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsSeparated f]
+    (V : U.Opens) [AlgebraicGeometry.QuasiCompact V.ι]
     (j : CompactificationOf (Over.mk (V.ι ≫ f))) :
-    ∃ (Y' : Scheme.{u}) (b : Y' ⟶ j.space) (V' : Y'.Opens)
+    ∃ (Y' : AlgebraicGeometry.Scheme.{u}) (b : Y' ⟶ j.space) (V' : Y'.Opens)
       (e : V.toScheme ⟶ V'.toScheme) (p : V'.toScheme ⟶ U),
       Stacks.Blowup.IsAdmissibleBlowup j.immersion.opensRange b ∧
-        IsOpenImmersion e ∧
+        AlgebraicGeometry.IsOpenImmersion e ∧
         Set.range (e ≫ V'.ι).base =
           (b ⁻¹ᵁ j.immersion.opensRange : Y'.Opens) ∧
         e ≫ V'.ι ≫ b = j.immersion ∧
-        IsProper p ∧
+        AlgebraicGeometry.IsProper p ∧
         e ≫ p = V.ι ∧ p ≫ f = V'.ι ≫ b ≫ j.toBase := by
   classical
   let W : j.space.Opens := j.immersion.opensRange
-  have : CompactSpace U := (quasiCompact_iff_compactSpace f).mp inferInstance
-  have : QuasiSeparatedSpace U := quasiSeparatedSpace_of_quasiSeparated f
+  have : CompactSpace U := (AlgebraicGeometry.quasiCompact_iff_compactSpace f).mp inferInstance
+  have : QuasiSeparatedSpace U := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   have : CompactSpace V.toScheme :=
-    (quasiCompact_iff_compactSpace V.ι).mp inferInstance
+    (AlgebraicGeometry.quasiCompact_iff_compactSpace V.ι).mp inferInstance
   have : QuasiSeparatedSpace j.space :=
-    quasiSeparatedSpace_of_quasiSeparated j.toBase
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated j.toBase
   have : CompactSpace j.space :=
-    (quasiCompact_iff_compactSpace j.toBase).mp inferInstance
+    (AlgebraicGeometry.quasiCompact_iff_compactSpace j.toBase).mp inferInstance
   have hWcompact : IsCompact (W : Set j.space) := by
     change IsCompact (j.immersion.opensRange : Set j.space)
-    rw [← Scheme.Hom.image_top_eq_opensRange j.immersion]
+    rw [← AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange j.immersion]
     simpa using (isCompact_univ : IsCompact (Set.univ : Set V.toScheme)).image
       j.immersion.continuous
   let eW : W.toScheme ≅ V.toScheme :=
-    IsOpenImmersion.isoOfRangeEq W.ι j.immersion (by
-      simp [W, Scheme.Hom.coe_opensRange])
+    AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq W.ι j.immersion (by
+      simp [W, AlgebraicGeometry.Scheme.Hom.coe_opensRange])
   have heW : eW.hom ≫ j.immersion = W.ι :=
-    IsOpenImmersion.isoOfRangeEq_hom_fac W.ι j.immersion (by
-      simp [W, Scheme.Hom.coe_opensRange])
+    AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac W.ι j.immersion (by
+      simp [W, AlgebraicGeometry.Scheme.Hom.coe_opensRange])
   have hcomm : j.immersion ≫ j.toBase = V.ι ≫ f := by
     simp [CompactificationOf.immersion, CompactificationOf.toBase]
-  let s : W.toScheme ⟶ pullback j.toBase f :=
+  let s : W.toScheme ⟶ Limits.pullback j.toBase f :=
     pullback.lift (eW.hom ≫ j.immersion) (eW.hom ≫ V.ι)
       (by simpa only [Category.assoc] using congrArg (eW.hom ≫ ·) hcomm)
   have hs : s ≫ pullback.fst j.toBase f = W.ι := by
@@ -112,16 +114,16 @@ theorem exists_isAdmissibleBlowup_properExtension
       (hWcompact.isRetrocompact W.is_open') s hs
   obtain ⟨I, hfp, hdisj, hopen⟩ :=
     strictTransformOpenImmersion_of_isIso_morphismRestrict q W hWcompact
-  let B : Scheme := blowUp I
+  let B : AlgebraicGeometry.Scheme := blowUp I
   let b : B ⟶ j.space := blowUpToBase I
-  let PB : Scheme.{u} := Stacks.StrictTransform.baseChange q b
+  let PB : AlgebraicGeometry.Scheme.{u} := Stacks.StrictTransform.baseChange q b
   let E : Set PB := Stacks.StrictTransform.exceptionalPreimage q b (exceptionalIdeal I)
   let T : PB.IdealSheafData := Stacks.StrictTransform.ideal q b (exceptionalIdeal I)
   let c : T.subscheme ⟶ PB := T.subschemeι
   let p₁ : PB ⟶ a := pullback.fst q b
   let p₂ : PB ⟶ B := pullback.snd q b
   let k : T.subscheme ⟶ B := c ≫ p₂
-  have : IsOpenImmersion k := hopen
+  have : AlgebraicGeometry.IsOpenImmersion k := hopen
   let C : j.space.Opens := ⟨I.supportᶜ, I.support.isClosed.isOpen_compl⟩
   have hWC : W ≤ C := by
     intro x hx
@@ -136,10 +138,10 @@ theorem exists_isAdmissibleBlowup_properExtension
   let r : W.toScheme ⟶ B := eBW.inv ≫ Wb.ι
   let g₀ : W.toScheme ⟶ PB := eBW.inv ≫ eP.inv ≫ (p₂ ⁻¹ᵁ Wb).ι
   have hg₀p₂ : g₀ ≫ p₂ = r := by
-    simp [g₀, r, eP, Category.assoc, ← morphismRestrict_ι]
+    simp [g₀, r, eP, Category.assoc, ← AlgebraicGeometry.morphismRestrict_ι]
   have hr_b : r ≫ b = W.ι := by
     change eBW.inv ≫ (b ⁻¹ᵁ W).ι ≫ b = W.ι
-    rw [← morphismRestrict_ι]
+    rw [← AlgebraicGeometry.morphismRestrict_ι]
     simp [eBW]
   have hg₀b : g₀ ≫ p₂ ≫ b = W.ι := by rw [← Category.assoc, hg₀p₂, hr_b]
   have hg₀q : g₀ ≫ p₁ ≫ q = W.ι := by
@@ -160,26 +162,26 @@ theorem exists_isAdmissibleBlowup_properExtension
       exact (Set.disjoint_left.mp hdisj) hW hI
     have hnotExc : p₂.base (g₀.base w) ∉ (exceptionalIdeal I).support := by
       change p₂.base (g₀.base w) ∉ (I.comap b).support
-      rw [Scheme.IdealSheafData.support_comap I b]
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap I b]
       exact hnot
     exact ⟨⟨g₀.base w, hnotExc⟩, rfl⟩
-  let gbar : W.toScheme ⟶ P₀.toScheme := IsOpenImmersion.lift P₀.ι g₀ hg₀range
-  have hgbar : gbar ≫ P₀.ι = g₀ := IsOpenImmersion.lift_fac _ _ _
+  let gbar : W.toScheme ⟶ P₀.toScheme := AlgebraicGeometry.IsOpenImmersion.lift P₀.ι g₀ hg₀range
+  have hgbar : gbar ≫ P₀.ι = g₀ := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have : IsIso (c ∣_ P₀) :=
     (isIso_restrict_iff_le_supportedSectionsIdeal E hEclosed T).2 le_rfl
   let cPre : T.subscheme.Opens := c ⁻¹ᵁ P₀
   let uC : P₀.toScheme ⟶ T.subscheme := (asIso (c ∣_ P₀)).inv ≫ cPre.ι
   have huCc : uC ≫ c = P₀.ι := by
     dsimp [uC]
-    rw [Category.assoc, ← morphismRestrict_ι]
+    rw [Category.assoc, ← AlgebraicGeometry.morphismRestrict_ι]
     simp
   let eWT : W.toScheme ⟶ T.subscheme := gbar ≫ uC
   have heWTc : eWT ≫ c = g₀ := by
     dsimp [eWT]
     rw [Category.assoc, huCc, hgbar]
-  let W' : B.Opens := Scheme.Hom.opensRange k
+  let W' : B.Opens := AlgebraicGeometry.Scheme.Hom.opensRange k
   let eT : W'.toScheme ≅ T.subscheme :=
-    IsOpenImmersion.isoOfRangeEq W'.ι k (by simp [W', Scheme.Hom.coe_opensRange])
+    AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq W'.ι k (by simp [W', AlgebraicGeometry.Scheme.Hom.coe_opensRange])
   let eV : V.toScheme ⟶ W'.toScheme := eW.inv ≫ eWT ≫ eT.inv
   let pT : T.subscheme ⟶ U :=
     c ≫ p₁ ≫ s.imageι ≫ pullback.snd j.toBase f
@@ -194,30 +196,30 @@ theorem exists_isAdmissibleBlowup_properExtension
   have hrange_r : Set.range r.base = (Wb : Set B) := by
     have hsurj : Function.Surjective eBW.inv.base := fun x => ⟨eBW.hom.base x, by simp⟩
     rw [show r.base = Wb.ι.base ∘ eBW.inv.base by
-      simp [r, Scheme.Hom.comp_base]]
+      simp [r, AlgebraicGeometry.Scheme.Hom.comp_base]]
     rw [hsurj.range_comp]
     simp
   have hrange_e : Set.range (eV ≫ W'.ι).base = (Wb : Set B) := by
     have hsurj : Function.Surjective eW.inv.base := fun x => ⟨eW.hom.base x, by simp⟩
-    rw [hfac, Scheme.Hom.comp_base, TopCat.coe_comp, hsurj.range_comp, hrange_r]
-  have hIft : I.IsFiniteType := (finitePresentation_subschemeι_iff_isFiniteType I).mp hfp
-  have : IsProper b := isProper_blowUpToBase_of_fg I hIft
-  have : IsProper j.toBase := inferInstance
-  have : IsProper (s.imageι ≫ pullback.snd j.toBase f) := inferInstance
-  have : IsProper pT := by
+    rw [hfac, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, hsurj.range_comp, hrange_r]
+  have hIft : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I) := (finitePresentation_subschemeι_iff_isFiniteType I).mp hfp
+  have : AlgebraicGeometry.IsProper b := isProper_blowUpToBase_of_fg I hIft
+  have : AlgebraicGeometry.IsProper j.toBase := inferInstance
+  have : AlgebraicGeometry.IsProper (s.imageι ≫ pullback.snd j.toBase f) := inferInstance
+  have : AlgebraicGeometry.IsProper pT := by
     dsimp [pT, c, p₁]
     infer_instance
-  have : IsProper p := by
+  have : AlgebraicGeometry.IsProper p := by
     dsimp [p]
     infer_instance
   refine ⟨B, b, W', eV, p, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact (Stacks.Blowup.isAdmissibleBlowup_iff W b).mpr ⟨I, hfp, hdisj, Iso.refl B, by simp [b]⟩
   · infer_instance
-  · simpa [Wb, W, Scheme.Hom.coe_opensRange] using hrange_e
+  · simpa [Wb, W, AlgebraicGeometry.Scheme.Hom.coe_opensRange] using hrange_e
   · rw [← Category.assoc, hfac, Category.assoc, hr_b, ← heW, Iso.inv_hom_id_assoc]
   · infer_instance
   · have hsimageq : s.toImage ≫ q = W.ι := by
-      simp only [q, ← Category.assoc, Scheme.Hom.toImage_imageι, hs]
+      simp only [q, ← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι, hs]
     have : IsIso (pullback.snd q W.ι) :=
       (isIso_morphismRestrict_iff_isIso_pullback_snd q W).1 inferInstance
     have himage : g₀ ≫ p₁ = s.toImage := by
@@ -225,14 +227,14 @@ theorem exists_isAdmissibleBlowup_properExtension
           pullback.lift (g₀ ≫ p₁) (𝟙 W.toScheme) (by simpa using hg₀q) := by
         refine (cancel_mono (pullback.snd q W.ι)).1 ?_
         rw [pullback.lift_snd, pullback.lift_snd]
-      have hfst := congrArg (fun m : W.toScheme ⟶ pullback q W.ι =>
+      have hfst := congrArg (fun m : W.toScheme ⟶ Limits.pullback q W.ι =>
         m ≫ pullback.fst q W.ι) ht
       simpa only [pullback.lift_fst] using hfst.symm
     have hpT : eWT ≫ pT = eW.hom ≫ V.ι := by
       have h1 : eWT ≫ pT = (eWT ≫ c) ≫ p₁ ≫ s.imageι ≫ pullback.snd j.toBase f := by
         simp [pT]
       rw [h1, heWTc, ← Category.assoc g₀ p₁, himage,
-        ← Category.assoc s.toImage s.imageι, Scheme.Hom.toImage_imageι]
+        ← Category.assoc s.toImage s.imageι, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
       exact hs2
     have hcompose : eV ≫ p = eW.inv ≫ eWT ≫ pT := by simp [eV, p]
     rw [hcompose, hpT]
@@ -249,9 +251,10 @@ theorem exists_isAdmissibleBlowup_properExtension
                 congrArg (fun t : PB ⟶ j.space => c ≫ t ≫ j.toBase)
                   (pullback.condition : p₁ ≫ q = p₂ ≫ b)
     have hW' : eT.hom ≫ k = W'.ι :=
-      IsOpenImmersion.isoOfRangeEq_hom_fac W'.ι k (by simp [W', Scheme.Hom.coe_opensRange])
+      AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac W'.ι k (by simp [W', AlgebraicGeometry.Scheme.Hom.coe_opensRange])
     simp only [p, ← hW', Category.assoc, hbase]
 
 end AlgebraicGeometry
 
 end
+end Stacks

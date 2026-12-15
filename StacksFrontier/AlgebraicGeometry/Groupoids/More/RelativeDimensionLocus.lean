@@ -48,16 +48,18 @@ dimension of a fibre is what identifies the restricted bound with the pointwise 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On an open `W` where `f` has relative dimension at most `d`, every fibre through a point of
 `W` has local dimension at most `d`. -/
 private lemma topologicalKrullDimAt_fiber_le_of_relativeDimensionLE
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] {d : ℕ} {W : X.Opens}
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] {d : ℕ} {W : X.Opens}
     (hW : RelativeDimensionLE (W.ι ≫ f) d) {x : X} (hx : x ∈ W) :
     topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ (d : WithBot ℕ∞) := by
   have h := hW ⟨x, hx⟩
@@ -66,9 +68,9 @@ private lemma topologicalKrullDimAt_fiber_le_of_relativeDimensionLE
 
 /-- The open where the fibre dimension of `f` is at most `d` has relative dimension at most `d`. -/
 private lemma relativeDimensionLE_fiberDimensionAt_le_opens
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (d : ℕ) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (d : ℕ) :
     RelativeDimensionLE
-      (Scheme.Opens.ι (⟨_, isOpen_setOf_fiberDimensionAt_le f d⟩ : X.Opens) ≫ f) d := by
+      (AlgebraicGeometry.Scheme.Opens.ι (⟨_, isOpen_setOf_fiberDimensionAt_le f d⟩ : X.Opens) ≫ f) d := by
   intro x
   rw [relativeDimensionLEAt_iff, fiberDimensionAt_comp_openImmersion _ f x]
   exact x.property
@@ -76,7 +78,7 @@ private lemma relativeDimensionLE_fiberDimensionAt_le_opens
 /-- The relative-dimension-at-most-`d` locus of a locally finite type morphism is its greatest
 open of relative dimension at most `d`. -/
 private lemma exists_greatest_relativeDimensionLE_locus
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (d : ℕ) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (d : ℕ) :
     ∃ V : X.Opens, IsGreatest {W : X.Opens | RelativeDimensionLE (W.ι ≫ f) d} V :=
   ⟨_, relativeDimensionLE_fiberDimensionAt_le_opens f d, fun _ hW _ hx ↦
     topologicalKrullDimAt_fiber_le_of_relativeDimensionLE f hW hx⟩
@@ -84,7 +86,7 @@ private lemma exists_greatest_relativeDimensionLE_locus
 /-- A point lies in the greatest relative-dimension-at-most-`d` open exactly when the fibre
 through it has local dimension at most `d`. -/
 private lemma greatest_relativeDimensionLE_locus_mem_iff
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (d : ℕ) (V : X.Opens)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (d : ℕ) (V : X.Opens)
     (hV : IsGreatest {W : X.Opens | RelativeDimensionLE (W.ι ≫ f) d} V) (x : X) :
     x ∈ V ↔ topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ (d : WithBot ℕ∞) :=
   ⟨topologicalKrullDimAt_fiber_le_of_relativeDimensionLE f hV.1,
@@ -98,7 +100,7 @@ This is **Stacks Project, Tag 047W, case (1)**. -/
 @[stacks 047W "relative dimension at most d"]
 public theorem exists_open_with_preimage_maximal_relativeDimensionLE
     (D : LocallyOfFiniteTypeGroupoidSituation) (d : ℕ) :
-    let _ : LocallyOfFiniteType
+    let _ : AlgebraicGeometry.LocallyOfFiniteType
         (pullback.snd D.g D.groupoid.target.left ≫ D.groupoid.source.left) := inferInstance
     ∃ W : D.U'.Opens,
       IsGreatest
@@ -106,26 +108,26 @@ public theorem exists_open_with_preimage_maximal_relativeDimensionLE
           RelativeDimensionLE
             (V.ι ≫ pullback.snd D.g D.groupoid.target.left ≫ D.groupoid.source.left) d}
         ((pullback.fst D.g D.groupoid.target.left) ⁻¹ᵁ W) := by
-  let P : MorphismProperty Scheme := fun X Y f ↦
-    ∃ (_ : LocallyOfFiniteType f), RelativeDimensionLE f d
-  let Q : MorphismProperty Scheme := @LocallyOfFiniteType
-  have hPQ {X Y : Scheme} (f : X ⟶ Y) [LocallyOfFiniteType f] :
+  let P : MorphismProperty AlgebraicGeometry.Scheme := fun X Y f ↦
+    ∃ (_ : AlgebraicGeometry.LocallyOfFiniteType f), RelativeDimensionLE f d
+  let Q : MorphismProperty AlgebraicGeometry.Scheme := @AlgebraicGeometry.LocallyOfFiniteType
+  have hPQ {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] :
       P f ↔ RelativeDimensionLE f d := by
     refine ⟨fun ⟨h, hd⟩ ↦ ?_, fun hd ↦ ⟨inferInstance, hd⟩⟩
-    simpa only [Subsingleton.elim h (inferInstance : LocallyOfFiniteType f)] using hd
-  have hmax : ∀ {X Y : Scheme} (f : X ⟶ Y), Q f →
+    simpa only [Subsingleton.elim h (inferInstance : AlgebraicGeometry.LocallyOfFiniteType f)] using hd
+  have hmax : ∀ {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y), Q f →
       ∃ V : X.Opens, IsGreatest {W : X.Opens | P (W.ι ≫ f)} V := by
     intro X Y f hf
-    let _ : LocallyOfFiniteType f := hf
+    let _ : AlgebraicGeometry.LocallyOfFiniteType f := hf
     simpa only [hPQ] using exists_greatest_relativeDimensionLE_locus f d
-  have hbase : ∀ {X Y X' Y' : Scheme} {f : X ⟶ Y} {f' : X' ⟶ Y'}
+  have hbase : ∀ {X Y X' Y' : AlgebraicGeometry.Scheme} {f : X ⟶ Y} {f' : X' ⟶ Y'}
       {p : X' ⟶ X} {q : Y' ⟶ Y}, Q f → Q q → IsPullback p f' f q →
       ∀ {V : X.Opens}, IsGreatest {W : X.Opens | P (W.ι ≫ f)} V →
         IsGreatest {W' : X'.Opens | P (W'.ι ≫ f')} (p ⁻¹ᵁ V) := by
     intro X Y X' Y' f f' p q hf hq hp V hV
-    let _ : LocallyOfFiniteType f := hf
-    let _ : LocallyOfFiniteType f' :=
-      MorphismProperty.of_isPullback hp (P := @LocallyOfFiniteType) inferInstance
+    let _ : AlgebraicGeometry.LocallyOfFiniteType f := hf
+    let _ : AlgebraicGeometry.LocallyOfFiniteType f' :=
+      MorphismProperty.of_isPullback hp (P := @AlgebraicGeometry.LocallyOfFiniteType) inferInstance
     simp only [hPQ] at hV ⊢
     constructor
     · intro x
@@ -142,3 +144,4 @@ public theorem exists_open_with_preimage_maximal_relativeDimensionLE
   simpa only [hPQ] using h
 
 end AlgebraicGeometry
+end Stacks

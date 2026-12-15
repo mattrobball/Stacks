@@ -21,21 +21,23 @@ the object of a chart point, where flat base change is
 * `AlgebraicGeometry.Stack.GroupoidLift.exists_chartPoint_cover`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
-open CategoryTheory Opposite Limits
+open scoped _root_.TensorProduct
+open _root_.CategoryTheory Opposite Limits
 open AlgebraicGeometry.Space.ChartDescent
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
 namespace GroupoidLift
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 open StackChart in
 /-- **A chart point over a faithfully flat finitely presented cover.** An object `x` over the
@@ -94,21 +96,21 @@ theorem exists_chartPoint_cover (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val
   let a' : schemeStack.{u, w} B S hS U₀ ⟶ 𝒳' := Bicategory.InducedBicategory.mkHom a
   let f' : 𝒳' ⟶ schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS))) :=
     Bicategory.InducedBicategory.mkHom f
-  have hZl : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map
+  have hZl : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map
       (schemeMapOfFunctor B S hS (a ≫ f).hom)) :=
     locallyOfFinitePresentation_siteMap_of_isLocallyOfFinitePresentation B S hS (a' ≫ f')
       (AlgebraicStacks.isLocallyOfFinitePresentation_comp B S hS a' f'
         (AlgebraicStacks.isLocallyOfFinitePresentation_of_isSmooth B S hS a' ha) hf)
   -- the affine étale cover of `T'` on which `x` comes from the chart
   obtain ⟨c, W, g, s, m, θ, hc, hW, hgs, hge, hse, hθ⟩ :=
-    exists_affine_etale_chart_cover a hrep hprop (inferInstance : IsAffine _) x hx
+    exists_affine_etale_chart_cover a hrep hprop (inferInstance : AlgebraicGeometry.IsAffine _) x hx
   have hterm : ∀ {X : BigFppfOver B S hS} (u v : X ⟶ Over.mk (𝟙 (B.obj hS))), u = v :=
     fun u v => Over.mkIdTerminal.hom_ext u v
   let τ : T' ⟶ Over.mk (𝟙 (B.obj hS)) := Over.mkIdTerminal.from T'
-  let k₁ : c ⟶ pullback (s ≫ schemeMapOfFunctor B S hS (a ≫ f).hom) τ :=
+  let k₁ : c ⟶ Limits.pullback (s ≫ schemeMapOfFunctor B S hS (a ≫ f).hom) τ :=
     pullback.lift m g (hterm _ _)
   obtain ⟨c', W'', r, s'', m'', hc', hW'', hrs, hre, hs''e, hm''⟩ :=
-    BigFppfOver.exists_affine_surjective_etale_refinement_factor (inferInstance : IsAffine _) g
+    BigFppfOver.exists_affine_surjective_etale_refinement_factor (inferInstance : AlgebraicGeometry.IsAffine _) g
       hgs hge k₁
   have := hc'
   have := hW''
@@ -122,16 +124,16 @@ theorem exists_chartPoint_cover (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val
     infer_instance
   have hpbS := (IsPullback.of_hasPullback (s ≫ schemeMapOfFunctor B S hS (a ≫ f).hom) τ).map
     (BigFppfOver.toScheme B S hS)
-  have hsnd : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map
+  have hsnd : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map
       (pullback.snd (s ≫ schemeMapOfFunctor B S hS (a ≫ f).hom) τ)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpbS
       (by rw [Functor.map_comp]; infer_instance)
-  have hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map
       (s'' ≫ pullback.snd _ _)) := by
     rw [Functor.map_comp]; infer_instance
   have hP : Algebra.FinitePresentation (ringOf B S hS T')
       (sectionsAlg W'' (s'' ≫ pullback.snd _ _)).obj :=
-    RingHom.finitePresentation_algebraMap.mp (HasRingHomProperty.iff_of_isAffine.mp hlfp)
+    RingHom.finitePresentation_algebraMap.mp (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine.mp hlfp)
   -- the chart
   have hιZ : (sectionsHom W'' (s'' ≫ pullback.snd _ _) ≫ s'' ≫ pullback.fst _ _ ≫ s) ≫
       schemeMapOfFunctor B S hS (a ≫ f).hom =
@@ -164,9 +166,9 @@ theorem exists_chartPoint_cover (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val
   let e₁ : pt ι u ⟶ (Over.mk (m ≫ s) : Over U₀) := Over.homMk ν hν.symm
   have he₁ : (schemeFibredCategory B S hS U₀).val.p.IsHomLift ν e₁ :=
     IsHomLift.map (Over.forget U₀) e₁
-  have he₁' : 𝒳.val.p.IsHomLift ν ((CatFiberedInGroupoids.homFunctor a).map e₁) :=
+  have he₁' : 𝒳.val.p.IsHomLift ν ((CategoryTheory.CatFiberedInGroupoids.homFunctor a).map e₁) :=
     BasedFunctor.preserves_isHomLift a.hom _ e₁
-  have hφ : 𝒳.val.p.IsHomLift (ν ≫ g) ((CatFiberedInGroupoids.homFunctor a).map e₁ ≫ θ) :=
+  have hφ : 𝒳.val.p.IsHomLift (ν ≫ g) ((CategoryTheory.CatFiberedInGroupoids.homFunctor a).map e₁ ≫ θ) :=
     IsHomLift.comp 𝒳.val.p ν g _ θ
   have hνg : ν ≫ g = specOverToBase C₁ := by rw [htoB]; simp only [ν, Category.assoc]
   exact ⟨U₀, a, _, ι, hP, hafs,
@@ -180,7 +182,7 @@ end AlgebraicGeometry.Stack
 
 namespace Deformation.Artin
 
-open TensorProduct
+open _root_.TensorProduct
 
 /-! ### Tensor products over isomorphic rings -/
 
@@ -252,7 +254,7 @@ namespace Deformation.Artin.ChartLift
 
 universe u
 
-open AlgebraicGeometry CategoryTheory TensorProduct AlgebraicGeometry.Stack
+open AlgebraicGeometry _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TensorProduct AlgebraicGeometry.Stack
 open AlgebraicGeometry.Stack.GroupoidLift
 open AlgebraicGeometry.Stack.GroupoidLift.StackChart AlgebraicGeometry.Space.ChartDescent
 
@@ -280,9 +282,9 @@ theorem tensorAlgHom_apply (X : SmallAlg (ringOf B S hS T') B.cutoff) [Algebra A
     (C : Type u) [CommRing C] [Algebra A C] (h : Cardinal.mk (X.obj ⊗[A] C) < B.cutoff)
     (x : X.obj) : (tensorAlgHom X C h).hom.hom x = (x ⊗ₜ[A] (1 : C) : X.obj ⊗[A] C) := rfl
 
-variable {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {U₀ : BigFppfOver B S hS} {a : Stack.schemeFibredCategory B S hS U₀ ⟶ 𝒳}
-  {P : SmallAlg (ringOf B S hS T') B.cutoff} {ι : specOver P ⟶ U₀}
+  {P : SmallAlg (ringOf B S hS T') B.cutoff} {ι : GroupoidLift.specOver P ⟶ U₀}
   {Q : SmallAlg (ringOf B S hS T') B.cutoff} {b : Chart (stackArr a ι) Q.obj}
   {sV tV : P.obj →ₐ[ringOf B S hS T'] Q.obj}
   (hb : b.IsFormallyEtale)
@@ -380,22 +382,22 @@ theorem isTangentBaseChangeIso_chart_tensor {X : SmallAlg (ringOf B S hS T') B.c
       toSOf (tensorAlg X C h))
     (hφ : 𝒳.val.p.IsHomLift (algebraOverMapOfRingHom (algebraMap X.obj (X.obj ⊗[A] C)) B S hS
       (toSOf X) (toSOf (tensorAlg X C h)) (contains_spec X) (contains_spec (tensorAlg X C h)) hf)
-      (trans a ι (tensorAlgHom X C h) w))
+      (StackChart.trans a ι (tensorAlgHom X C h) w))
     [Module.FinitePresentation P.obj Ω[P.obj⁄ringOf B S hS T']]
     [Module.FinitePresentation Q.obj Ω[Q.obj⁄ringOf B S hS T']]
     {v : Q.obj →ₐ[ringOf B S hS T'] X.obj} (hv : b.app X v = Arr.idt w)
     (ha : Stack.IsFormallySmoothOnObjects B S hS (Stack.schemeFibredCategory B S hS U₀) 𝒳 a)
     (hι : ∀ {C' C : SmallAlg (ringOf B S hS T') B.cutoff} (e : SqZero C' C)
-      (m' : specOver C' ⟶ U₀) (u : P.obj →ₐ[ringOf B S hS T'] C.obj),
-      specOverMap e.q ≫ m' = specOverMap (SmallAlg.homMk u) ≫ ι →
+      (m' : GroupoidLift.specOver C' ⟶ U₀) (u : P.obj →ₐ[ringOf B S hS T'] C.obj),
+      GroupoidLift.specOverMap e.q ≫ m' = GroupoidLift.specOverMap (SmallAlg.homMk u) ≫ ι →
       ∃ u' : P.obj →ₐ[ringOf B S hS T'] C'.obj, e.q.hom.hom.comp u' = u ∧
-        specOverMap (SmallAlg.homMk u') ≫ ι = m')
+        GroupoidLift.specOverMap (SmallAlg.homMk u') ≫ ι = m')
     (Fx : TangentFunctorData X.obj B S hS (toSOf X) (contains_spec X) 𝒳.val.p (ξ a ι w)
       (ξ_obj a ι w))
     (Gy : TangentFunctorData (X.obj ⊗[A] C) B S hS (toSOf (tensorAlg X C h))
       (contains_spec (tensorAlg X C h)) 𝒳.val.p
       (ξ a ι ((tensorAlgHom X C h).hom.hom.comp w)) (ξ_obj a ι _)) :
-    IsTangentBaseChangeIso 𝒳.property hf (trans a ι (tensorAlgHom X C h) w) hφ Fx Gy
+    IsTangentBaseChangeIso 𝒳.property hf (StackChart.trans a ι (tensorAlgHom X C h) w) hφ Fx Gy
       (M := ⟨_, isSiteModule_tensor (contains_spec X) M⟩)
       (N := ⟨_, isSiteModule_tensor (A₁ := X.obj ⊗[A] C) (contains_spec (tensorAlg X C h)) M⟩)
       (tensorCoeffMap (Algebra.TensorProduct.includeLeft : X.obj →ₐ[A] X.obj ⊗[A] C) M.obj) := by
@@ -416,3 +418,4 @@ end ChartTensor
 end Deformation.Artin.ChartLift
 
 end
+end Stacks

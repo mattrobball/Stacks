@@ -42,9 +42,10 @@ itself takes an argument asserting that `𝒳 ⟶ Sch/S` is fibred in groupoids 
 * [Stacks Project, Tag 0G2K](https://stacks.math.columbia.edu/tag/0G2K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Functor Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor Opposite
 
 namespace Deformation.Artin
 
@@ -53,7 +54,7 @@ universe u v w
 attribute [local implicit_reducible] CategoryTheory.Bicategory.InducedBicategory
 
 variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
 
 /-- **The limit object of the proof of Stacks 0CXU.** Glueing a sequence of failed lifting
 problems `P n` for `x` over `Spec R₀` by (RS*) and passing to the limit by effectiveness of
@@ -68,10 +69,10 @@ theorem exists_limit_of_failedLifts
     (hR₀ : B.Contains (Spec (.of R₀)))
     (x : 𝒳.val.obj)
     (hx : 𝒳.val.p.obj x =
-      siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
+      AlgebraicGeometry.siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
     (P : ℕ → FailedLift B S hS 𝒳 iΛ hR₀ x)
     (hRlim : B.Contains (Spec (.of (Stacks.CompatibleTuples.limit (towerφ P) (towerf P))))) :
-    ∃ (ξ : 𝒳.val.obj) (_ : 𝒳.val.p.obj ξ = siteObject B S hS hRlim
+    ∃ (ξ : 𝒳.val.obj) (_ : 𝒳.val.p.obj ξ = AlgebraicGeometry.siteObject B S hS hRlim
         (Spec.map (CommRingCat.ofHom (algebraMap Λ
           (Stacks.CompatibleTuples.limit (towerφ P) (towerf P)))) ≫ iΛ))
       (κ : x ⟶ ξ) (ζ : ∀ n, (P n).z ⟶ ξ),
@@ -124,14 +125,14 @@ theorem exists_descended_thickening
     (hR₀ : B.Contains (Spec (.of R₀)))
     (x : 𝒳.val.obj)
     (hx : 𝒳.val.p.obj x =
-      siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
+      AlgebraicGeometry.siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
     (P : ℕ → FailedLift B S hS 𝒳 iΛ hR₀ x) :
     ∃ (R' : Type u) (_ : CommRing R') (_ : Algebra Λ R') (_ : Algebra.FiniteType Λ R')
       (hR' : B.Contains (Spec (.of R'))) (gU : R' →ₐ[Λ] R₀) (gZ : ∀ n, R' →ₐ[Λ] (P n).A')
       (_ : Function.Surjective gU) (_ : ∀ n, (P n).φ.comp gU = (P n).f.comp (gZ n))
       (x' : 𝒳.val.obj)
       (_ : 𝒳.val.p.obj x' =
-        siteObject B S hS hR' (Spec.map (CommRingCat.ofHom (algebraMap Λ R')) ≫ iΛ))
+        AlgebraicGeometry.siteObject B S hS hR' (Spec.map (CommRingCat.ofHom (algebraMap Λ R')) ≫ iΛ))
       (κ : x ⟶ x') (ζ : ∀ n, (P n).z ⟶ x'),
       𝒳.val.p.IsHomLift (specAlgSiteHom B S hS iΛ hR₀ hR' gU) κ ∧
       (∀ n, IsFailedLiftZArrow B S hS (P n) hR' (gZ n) (ζ n)) ∧
@@ -157,7 +158,7 @@ theorem exists_descended_thickening
   let : Algebra.FiniteType Λ Asub.val := (Subalgebra.fg_iff_finiteType Asub.val).1 Asub.property.1
   have hR' : B.Contains (Spec (.of Asub.val)) := contains_stage B hΛ Asub.val Asub.property.1
   have hx' : p.obj x'f.val =
-      siteObject B S hS hR' (Spec.map (CommRingCat.ofHom (algebraMap Λ Asub.val)) ≫
+      AlgebraicGeometry.siteObject B S hS hR' (Spec.map (CommRingCat.ofHom (algebraMap Λ Asub.val)) ≫
           iΛ) := x'f.property
   have hδ' : p.IsHomLift (specAlgSiteHom B S hS iΛ hRlim hR' Asub.val.val) δ := hδ
   let gU : Asub.val →ₐ[Λ] R₀ :=
@@ -204,7 +205,7 @@ theorem false_of_failedLifts [IsLocallyNoetherian S]
     (hR₀ : B.Contains (Spec (.of R₀)))
     (x : 𝒳.val.obj)
     (hx : 𝒳.val.p.obj x =
-      siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
+      AlgebraicGeometry.siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
     (u₀ : Spec (.of R₀)) (hu₀ : AlgebraicGeometry.IsFiniteTypePoint u₀)
     (hversal : IsVersalAt (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
       (𝒳.val.p ⋙ Over.post B.inclusion) u₀ x (congrArg (Over.post B.inclusion).obj hx))
@@ -214,8 +215,8 @@ theorem false_of_failedLifts [IsLocallyNoetherian S]
   obtain ⟨R', _, _, _, hR', gU, gZ, hgU, hcomm, x', hx', κ, ζ, hκ, hζ, hcompatζ⟩ :=
     exists_descended_thickening B S hS 𝒳 hRS hlim heff iΛ hΛ hR₀ x hx P
   -- the smooth locus of the base change
-  let UaS := siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ)
-  let U'S := siteObject B S hS hR' (Spec.map (CommRingCat.ofHom (algebraMap Λ R')) ≫ iΛ)
+  let UaS := AlgebraicGeometry.siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ)
+  let U'S := AlgebraicGeometry.siteObject B S hS hR' (Spec.map (CommRingCat.ofHom (algebraMap Λ R')) ≫ iΛ)
   have hlftAlg : ∀ (T : Type u) [CommRing T] [Algebra Λ T] [Algebra.FiniteType Λ T],
       LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ T)) ≫ iΛ) := by
     intro T _ _ _
@@ -252,7 +253,7 @@ theorem exists_failedLift_of_not_isVersalAt
     {R₀ : Type u} [CommRing R₀] [Algebra Λ R₀] (hR₀ : B.Contains (Spec (.of R₀)))
     (x : 𝒳.val.obj)
     (hx : 𝒳.val.p.obj x =
-      siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
+      AlgebraicGeometry.siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
     (t : Spec (.of R₀))
     (ht : ¬ IsVersalAt (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
       (𝒳.val.p ⋙ Over.post B.inclusion) t x (congrArg (Over.post B.inclusion).obj hx)) :
@@ -391,7 +392,7 @@ theorem exists_isOpen_isVersalAt_chart [IsLocallyNoetherian S]
     (hR₀ : B.Contains (Spec (.of R₀)))
     (x : 𝒳.val.obj)
     (hx : 𝒳.val.p.obj x =
-      siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
+      AlgebraicGeometry.siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
     (u₀ : Spec (.of R₀)) (hu₀ : AlgebraicGeometry.IsFiniteTypePoint u₀)
     (hversal : IsVersalAt (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
       (𝒳.val.p ⋙ Over.post B.inclusion) u₀ x (congrArg (Over.post B.inclusion).obj hx)) :
@@ -464,7 +465,7 @@ public theorem isOpenVersality_of_isSquareZeroEffective [IsLocallyNoetherian S]
   let iΛ := D.chart.immersion
   have hΛ : B.Contains (Spec (.of D.chart.ring)) :=
     contains_of_isOpenImmersion B iΛ inferInstance hS
-  have hxa : p.obj obj.val = siteObject B S hS D.mem
+  have hxa : p.obj obj.val = AlgebraicGeometry.siteObject B S hS D.mem
       (Spec.map (CommRingCat.ofHom (algebraMap D.chart.ring D.ring)) ≫ iΛ) := by
     refine obj.property.trans (eq_siteObject_of_post B S hS D.mem _ _ ?_)
     change Over.mk (restrictedSiteAlgebra B S hS p x D.mem D.immersion).toScheme = _
@@ -509,3 +510,4 @@ public theorem isOpenVersality_of_isSquareZeroEffective [IsLocallyNoetherian S]
 end Deformation.Artin
 
 end
+end Stacks

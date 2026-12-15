@@ -41,7 +41,8 @@ since each clause quantifies its own witness, so it is recorded separately as
 
 @[expose] public section
 
-open scoped TensorProduct
+namespace Stacks
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -134,7 +135,7 @@ theorem Algebra.isCentralSimple_tfae (k_bar : Type w) [Field k_bar] [Algebra k k
   tfae_have 1 → 6 := fun ⟨_, _, _⟩ => by
     have : IsArtinianRing A := IsArtinianRing.of_finite k A
     obtain ⟨n, hn, D, _, _, _, ⟨e⟩⟩ := IsSimpleRing.exists_algEquiv_matrix_divisionRing_finite k A
-    have : Algebra.IsCentral k D := .of_matrix (Fin n) (h := .of_algEquiv k _ _ e)
+    have : Algebra.IsCentral k D := IsCentral.of_matrix (Fin n) (h := .of_algEquiv k _ _ e)
     exact ⟨n, hn, D, ‹_›, ‹_›, ‹_›, ‹_›, ⟨e⟩⟩
   tfae_have 3 → 1 := fun h => h.finite_central_simple _
   tfae_have 4 → 1 := fun h => h.finite_central_simple _
@@ -144,3 +145,4 @@ theorem Algebra.isCentralSimple_tfae (k_bar : Type w) [Field k_bar] [Algebra k k
     exact ⟨Module.Finite.equiv e.symm.toLinearEquiv, .of_algEquiv k _ _ e.symm,
       .of_ringEquiv e.symm.toRingEquiv (IsSimpleRing.matrix (Fin n) D)⟩
   tfae_finish
+end Stacks

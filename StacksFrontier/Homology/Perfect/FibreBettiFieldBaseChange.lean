@@ -17,7 +17,8 @@ homomorphism to a field, with kernel the prime `p`. Then the `i`-th derived-fibr
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -77,3 +78,4 @@ theorem fibreBetti_eq_finrank_homology_extendScalars {A : Type u} [CommRing A]
         Cκ).toLinearEquiv.finrank_eq.symm
 
 end StacksDraft.Perfect
+end Stacks

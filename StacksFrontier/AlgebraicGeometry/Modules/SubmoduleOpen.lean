@@ -71,17 +71,19 @@ the level of *modules*, by the inclusion of one submodule in another becoming in
 restriction, and never at the level of submodules.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance_reducible] AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Restriction of sections along an inclusion of opens -/
 
@@ -243,7 +245,7 @@ over every basic open of that affine open: the sections over a basic open are a 
 the sections over the affine open. -/
 private theorem submodule_obj_basicOpen_eq_bot {M : X.Modules} [M.IsQuasicoherent]
     (P : M.Submodule) (hP : P.toSheafOfModules.IsQuasicoherent) {W : X.Opens}
-    (hW : IsAffineOpen W) (hPW : P.toSubmodule.obj (op W) = ⊥) (g : Γ(X, W)) :
+    (hW : AlgebraicGeometry.IsAffineOpen W) (hPW : P.toSubmodule.obj (op W) = ⊥) (g : Γ(X, W)) :
     P.toSubmodule.obj (op (X.basicOpen g)) = ⊥ := by
   have : (P.toSheafOfModules : X.Modules).IsQuasicoherent := hP
   have hle : X.basicOpen g ≤ W := X.basicOpen_le g
@@ -278,7 +280,7 @@ every open contained in it.
 The basic opens of an affine open form a basis of its topology, the sections there vanish by
 localization, and vanishing of a section is a local condition. -/
 theorem submodule_obj_eq_bot_of_le_affine {M : X.Modules} [M.IsQuasicoherent] (P : M.Submodule)
-    (hP : P.toSheafOfModules.IsQuasicoherent) {W : X.Opens} (hW : IsAffineOpen W)
+    (hP : P.toSheafOfModules.IsQuasicoherent) {W : X.Opens} (hW : AlgebraicGeometry.IsAffineOpen W)
     (hPW : P.toSubmodule.obj (op W) = ⊥) {W₀ : X.Opens} (hW₀ : W₀ ≤ W) :
     P.toSubmodule.obj (op W₀) = ⊥ := by
   refine le_antisymm (fun s hs => ?_) bot_le
@@ -299,14 +301,15 @@ theorem submodule_obj_eq_bot_of_le_affine {M : X.Modules} [M.IsQuasicoherent] (P
 end AlgebraicGeometry
 
 namespace SheafOfModules.Submodule
+open scoped _root_.SheafOfModules _root_.SheafOfModules.Submodule
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 variable {X : Scheme.{u}} {M : X.Modules}
 
 /-! ### The comap of a submodule along an open -/
 
-open AlgebraicGeometry (val_map_congr val_map_map val_map_id val_map_mem_submodule)
+open _root_.Stacks.AlgebraicGeometry (val_map_congr val_map_map val_map_id val_map_mem_submodule)
 
 /-- The sections of `M` whose restriction to `V` lies in `K`, as a family of submodules stable
 under restriction. -/
@@ -391,17 +394,18 @@ theorem mem_comapOpen_of_mem_inf (K : M.Submodule) {V V' W : X.Opens} (hV : V �
 end SheafOfModules.Submodule
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance_reducible] AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Quasi-coherence over a union of opens -/
 
 /-- The inclusion of one submodule of an `𝒪_X`-module into a larger one, typed at `X.Modules`. -/
 def submoduleHomOfLE {M : X.Modules} {N₁ N₂ : M.Submodule} (h : N₁ ≤ N₂) :
-    Scheme.Modules.Hom (N₁.toSheafOfModules : X.Modules) (N₂.toSheafOfModules : X.Modules) :=
-  SheafOfModules.Submodule.homOfLE h
+    AlgebraicGeometry.Scheme.Modules.Hom (N₁.toSheafOfModules : X.Modules) (N₂.toSheafOfModules : X.Modules) :=
+  Root.SheafOfModules.Submodule.homOfLE h
 
 /-- Over an open on which two nested submodules have the same sections, their inclusion is
 bijective on sections. -/
@@ -415,10 +419,10 @@ theorem isIso_submoduleHomOfLE_app {M : X.Modules} {N₁ N₂ : M.Submodule} (h 
 
 /-- A morphism which is bijective on sections over every open contained in `V` becomes invertible
 after restriction along an open immersion whose image lies in `V`. -/
-theorem isIso_restrictFunctor_map_of_range_le {Z : Scheme.{u}} {M N : X.Modules} (g : M ⟶ N)
-    (f : Z ⟶ X) [IsOpenImmersion f] {V : X.Opens} (hf : Set.range f.base ⊆ (V : Set X))
+theorem isIso_restrictFunctor_map_of_range_le {Z : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (g : M ⟶ N)
+    (f : Z ⟶ X) [AlgebraicGeometry.IsOpenImmersion f] {V : X.Opens} (hf : Set.range f.base ⊆ (V : Set X))
     (h : ∀ W : X.Opens, W ≤ V → IsIso (g.app W)) :
-    IsIso ((Scheme.Modules.restrictFunctor f).map g) := by
+    IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map g) := by
   apply isIso_of_isIso_app
   intro W
   change IsIso (g.app (f ''ᵁ W))
@@ -428,11 +432,11 @@ theorem isIso_restrictFunctor_map_of_range_le {Z : Scheme.{u}} {M N : X.Modules}
 
 /-- The inclusion of one submodule in another becomes invertible after restriction along an open
 immersion whose image lies in an open on which they have the same sections. -/
-private theorem isIso_restrictFunctor_map_submoduleHomOfLE_of_range_le {Z : Scheme.{u}}
+private theorem isIso_restrictFunctor_map_submoduleHomOfLE_of_range_le {Z : AlgebraicGeometry.Scheme.{u}}
     {M : X.Modules} {L A : M.Submodule} (hle : L ≤ A) {V : X.Opens}
     (hagree : ∀ W : X.Opens, W ≤ V → A.toSubmodule.obj (op W) ≤ L.toSubmodule.obj (op W))
-    (f : Z ⟶ X) [IsOpenImmersion f] (hf : Set.range f.base ⊆ (V : Set X)) :
-    IsIso ((Scheme.Modules.restrictFunctor f).map (submoduleHomOfLE hle)) :=
+    (f : Z ⟶ X) [AlgebraicGeometry.IsOpenImmersion f] (hf : Set.range f.base ⊆ (V : Set X)) :
+    IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map (submoduleHomOfLE hle)) :=
   isIso_restrictFunctor_map_of_range_le _ f hf
     fun W hW => isIso_submoduleHomOfLE_app hle W (hagree W hW)
 
@@ -441,7 +445,7 @@ which they have the same sections. -/
 theorem isIso_restrictFunctor_map_submoduleHomOfLE {M : X.Modules} {L A : M.Submodule}
     (hle : L ≤ A) (V : X.Opens)
     (hagree : ∀ W : X.Opens, W ≤ V → A.toSubmodule.obj (op W) ≤ L.toSubmodule.obj (op W)) :
-    IsIso ((Scheme.Modules.restrictFunctor V.ι).map (submoduleHomOfLE hle)) :=
+    IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map (submoduleHomOfLE hle)) :=
   isIso_restrictFunctor_map_submoduleHomOfLE_of_range_le hle hagree V.ι (le_of_eq V.range_ι)
 
 /-- Over an open on which two nested submodules have the same sections, the larger is
@@ -449,9 +453,9 @@ quasi-coherent as soon as the smaller is. -/
 theorem isQuasicoherent_restrict_of_le_of_agree {M : X.Modules} {L A : M.Submodule}
     (hle : L ≤ A) {V : X.Opens}
     (hagree : ∀ W : X.Opens, W ≤ V → A.toSubmodule.obj (op W) ≤ L.toSubmodule.obj (op W))
-    (hL : ((Scheme.Modules.restrictFunctor V.ι).obj
+    (hL : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj
       (L.toSheafOfModules : X.Modules)).IsQuasicoherent) :
-    ((Scheme.Modules.restrictFunctor V.ι).obj
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj
       (A.toSheafOfModules : X.Modules)).IsQuasicoherent :=
   have hiso := isIso_restrictFunctor_map_submoduleHomOfLE hle V hagree
   (SheafOfModules.isQuasicoherent V.toScheme.ringCatSheaf).prop_of_iso
@@ -463,25 +467,25 @@ quasi-coherent. -/
 private theorem isQuasicoherent_restrict_of_agree {M : X.Modules} {L A : M.Submodule}
     (hle : L ≤ A) {V : X.Opens}
     (hagree : ∀ W : X.Opens, W ≤ V → A.toSubmodule.obj (op W) ≤ L.toSubmodule.obj (op W))
-    (hA : ((Scheme.Modules.restrictFunctor V.ι).obj
+    (hA : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj
       (A.toSheafOfModules : X.Modules)).IsQuasicoherent)
-    {Z : Scheme.{u}} (f : Z ⟶ X) [IsOpenImmersion f] (hf : Set.range f.base ⊆ (V : Set X)) :
-    ((Scheme.Modules.restrictFunctor f).obj
+    {Z : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ X) [AlgebraicGeometry.IsOpenImmersion f] (hf : Set.range f.base ⊆ (V : Set X)) :
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj
       (L.toSheafOfModules : X.Modules)).IsQuasicoherent := by
   have hiso := isIso_restrictFunctor_map_submoduleHomOfLE_of_range_le hle hagree f hf
   -- factor `f` through `V.ι`
   have hran : Set.range f.base ⊆ Set.range V.ι.base := by
-    rw [Scheme.Opens.range_ι]; exact hf
-  have hfac : f = IsOpenImmersion.lift V.ι f hran ≫ V.ι :=
-    (IsOpenImmersion.lift_fac V.ι f hran).symm
-  have hAf : ((Scheme.Modules.restrictFunctor f).obj
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact hf
+  have hfac : f = AlgebraicGeometry.IsOpenImmersion.lift V.ι f hran ≫ V.ι :=
+    (AlgebraicGeometry.IsOpenImmersion.lift_fac V.ι f hran).symm
+  have hAf : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj
       (A.toSheafOfModules : X.Modules)).IsQuasicoherent := by
     have _hA := hA
     refine (SheafOfModules.isQuasicoherent Z.ringCatSheaf).prop_of_iso
-      (((Scheme.Modules.restrictFunctorCongr hfac).app (A.toSheafOfModules : X.Modules)) ≪≫
-        ((Scheme.Modules.restrictFunctorComp (IsOpenImmersion.lift V.ι f hran) V.ι).app
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr hfac).app (A.toSheafOfModules : X.Modules)) ≪≫
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (AlgebraicGeometry.IsOpenImmersion.lift V.ι f hran) V.ι).app
           (A.toSheafOfModules : X.Modules))).symm ?_
-    exact Scheme.Modules.isQuasicoherent_restrictFunctor (IsOpenImmersion.lift V.ι f hran) _
+    exact AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor (AlgebraicGeometry.IsOpenImmersion.lift V.ι f hran) _
   exact (SheafOfModules.isQuasicoherent Z.ringCatSheaf).prop_of_iso
     (@asIso Z.Modules _ _ _ _ hiso).symm hAf
 
@@ -495,19 +499,19 @@ theorem isQuasicoherent_restrict_iSup_of_agree {M : X.Modules} (L : M.Submodule)
     (V : I → X.Opens) (A : I → M.Submodule) (hle : ∀ i, L ≤ A i)
     (hagree : ∀ (i : I) (W : X.Opens), W ≤ V i →
       (A i).toSubmodule.obj (op W) ≤ L.toSubmodule.obj (op W))
-    (hA : ∀ i, ((Scheme.Modules.restrictFunctor (V i).ι).obj
+    (hA : ∀ i, ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (V i).ι).obj
       ((A i).toSheafOfModules : X.Modules)).IsQuasicoherent) :
-    ((Scheme.Modules.restrictFunctor (⨆ i, V i).ι).obj
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (⨆ i, V i).ι).obj
       (L.toSheafOfModules : X.Modules)).IsQuasicoherent := by
   set S : X.Opens := ⨆ i, V i with hS
   refine Stacks.Modules.isQuasicoherent_of_restrict _ (fun i => S.ι ⁻¹ᵁ V i) ?_ fun i => ?_
-  · rw [← Scheme.Hom.preimage_iSup, ← hS, Scheme.Opens.ι_preimage_self]
+  · rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup, ← hS, AlgebraicGeometry.Scheme.Opens.ι_preimage_self]
   · have hran : Set.range ((S.ι ⁻¹ᵁ V i).ι ≫ S.ι).base ⊆ (V i : Set X) := by
       intro x hx
       obtain ⟨y, rfl⟩ := hx
       exact y.property
     refine (SheafOfModules.isQuasicoherent (S.ι ⁻¹ᵁ V i).toScheme.ringCatSheaf).prop_of_iso
-      ((Scheme.Modules.restrictFunctorComp (S.ι ⁻¹ᵁ V i).ι S.ι).app
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (S.ι ⁻¹ᵁ V i).ι S.ι).app
         (L.toSheafOfModules : X.Modules)) ?_
     exact isQuasicoherent_restrict_of_agree (hle i) (hagree i) (hA i)
       ((S.ι ⁻¹ᵁ V i).ι ≫ S.ι) hran
@@ -515,3 +519,4 @@ theorem isQuasicoherent_restrict_iSup_of_agree {M : X.Modules} (L : M.Submodule)
 end AlgebraicGeometry
 
 end
+end Stacks

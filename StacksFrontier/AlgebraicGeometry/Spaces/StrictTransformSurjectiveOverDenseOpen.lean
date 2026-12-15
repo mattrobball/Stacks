@@ -43,17 +43,19 @@ which the points of `U` are dense. A closed set containing a dense set is everyt
 * [Stacks Project, Tag 03H4](https://stacks.math.columbia.edu/tag/03H4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The points of a blowup over a dense open subspace are dense.**
 Let `b : A' ⟶ A` be the blowup of an algebraic space `A` in a closed subspace `Z`, and let
@@ -176,3 +178,4 @@ theorem isSurjective_strictTransformSpaceToBlowUp_of_isFiniteLocallyFree
 end AlgebraicGeometry.Space
 
 end
+end Stacks

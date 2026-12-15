@@ -72,15 +72,17 @@ set of points, as are the results of
 * [Stacks Project, Tag 0AM2](https://stacks.math.columbia.edu/tag/0AM2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /- Instance search for pullbacks of presheaves on `BigFppfOver B S hS` times out under Lean
 v4.35.0; supply the functor-category instance. -/
@@ -185,3 +187,4 @@ theorem isQuasiCompact_completionSheafMap
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

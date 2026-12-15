@@ -124,11 +124,13 @@ yet; the missing step between them is that globalisation.
 * [Stacks Project, Tag 06BH](https://stacks.math.columbia.edu/tag/06BH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open TensorProduct
 
 namespace Ideal
+open scoped _root_.Ideal
 
 universe u
 
@@ -140,43 +142,43 @@ variable {R : Type u} [CommRing R] (I : Ideal R) (S : Type u) [CommRing S] [Alge
 element of `I ⊗[R] S`, that is when it is in the image of `Ideal.tensorSMulHom`. -/
 @[ega "0 1.0.3" "special case"]
 theorem mem_map_algebraMap_iff_exists_tensorSMulHom (y : S) :
-    y ∈ I.map (algebraMap R S) ↔ ∃ v, I.tensorSMulHom S v = y := by
-  rw [← Submodule.restrictScalars_mem R, ← Ideal.smul_top_eq_map, ← I.range_tensorSMulHom S]
+    y ∈ I.map (algebraMap R S) ↔ ∃ v, (tensorSMulHom I S v) = y := by
+  rw [← Submodule.restrictScalars_mem R, ← Ideal.smul_top_eq_map, ← (range_tensorSMulHom I S)]
   exact LinearMap.mem_range
 
 /-- **Multiplication with values in the extended ideal.** The canonical map `I ⊗[R] S → S` of
 `Ideal.tensorSMulHom`, with its codomain cut down to the ideal `I S` that is its image. -/
 def tensorSMulHomToMap : ↥I ⊗[R] S →ₗ[R] ↥(I.map (algebraMap R S)) :=
-  LinearMap.codRestrict ((I.map (algebraMap R S)).restrictScalars R) (I.tensorSMulHom S)
-    fun v => (I.mem_map_algebraMap_iff_exists_tensorSMulHom S _).mpr ⟨v, rfl⟩
+  LinearMap.codRestrict ((I.map (algebraMap R S)).restrictScalars R) ((tensorSMulHom I S))
+    fun v => ((Stacks.Ideal.mem_map_algebraMap_iff_exists_tensorSMulHom I S _)).mpr ⟨v, rfl⟩
 
 /-- The value in `S` of `Ideal.tensorSMulHomToMap` is that of `Ideal.tensorSMulHom`. -/
 @[simp]
 theorem coe_tensorSMulHomToMap_apply (v : ↥I ⊗[R] S) :
-    (I.tensorSMulHomToMap S v : S) = I.tensorSMulHom S v :=
+    ((Stacks.Ideal.tensorSMulHomToMap I S v) : S) = (tensorSMulHom I S v) :=
   rfl
 
 /-- **The first identification of the proof of [Stacks Project, Tag 0473]:** `I S = I ⊗[R] S`
 for `S` flat over `R`.  Injectivity is flatness tested on the ideal `I`, and surjectivity is the
 computation of the image of multiplication. -/
 theorem bijective_tensorSMulHomToMap [Module.Flat R S] :
-    Function.Bijective (I.tensorSMulHomToMap S) := by
+    Function.Bijective ((Stacks.Ideal.tensorSMulHomToMap I S)) := by
   refine ⟨fun a b hab => ?_, fun y => ?_⟩
-  · exact (I.injective_tensorSMulHom_iff S).mpr
+  · exact ((injective_tensorSMulHom_iff I S)).mpr
       (Module.Flat.iff_rTensor_injective'.mp ‹Module.Flat R S› I) (congrArg Subtype.val hab)
-  · obtain ⟨v, hv⟩ := (I.mem_map_algebraMap_iff_exists_tensorSMulHom S (y : S)).mp y.property
+  · obtain ⟨v, hv⟩ := ((Stacks.Ideal.mem_map_algebraMap_iff_exists_tensorSMulHom I S (y : S))).mp y.property
     exact ⟨v, Subtype.ext hv⟩
 
 /-- The extended ideal `I S` is `I ⊗[R] S` when `S` is flat over `R`.  Applied to `I ^ 2` and
 combined with `Ideal.map_pow` this also gives `(I S) ^ 2 = I ^ 2 ⊗[R] S`, the second
 identification used in the proof of [Stacks Project, Tag 0473]. -/
 def tensorEquivMap [Module.Flat R S] : ↥I ⊗[R] S ≃ₗ[R] ↥(I.map (algebraMap R S)) :=
-  LinearEquiv.ofBijective _ (I.bijective_tensorSMulHomToMap S)
+  LinearEquiv.ofBijective _ ((Stacks.Ideal.bijective_tensorSMulHomToMap I S))
 
 /-- The value of `Ideal.tensorEquivMap` in `S` is that of `Ideal.tensorSMulHom`. -/
 @[simp]
 theorem coe_tensorEquivMap_apply [Module.Flat R S] (v : ↥I ⊗[R] S) :
-    (I.tensorEquivMap S v : S) = I.tensorSMulHom S v :=
+    ((Stacks.Ideal.tensorEquivMap I S v) : S) = (tensorSMulHom I S v) :=
   rfl
 
 /-! ### The canonical map of conormal modules -/
@@ -189,25 +191,25 @@ def algebraMapRestrict : ↥I →ₗ[R] ↥(I.map (algebraMap R S)) :=
 /-- The value of `Ideal.algebraMapRestrict` at `x ∈ I` is `algebraMap R S x`. -/
 @[simp]
 theorem coe_algebraMapRestrict_apply (x : I) :
-    (I.algebraMapRestrict S x : S) = algebraMap R S (x : R) :=
+    ((Stacks.Ideal.algebraMapRestrict I S x) : S) = algebraMap R S (x : R) :=
   rfl
 
 /-- The composite `I → I S → I S ⧸ (I S) ^ 2` of the structure map with the conormal quotient of
 the extended ideal. -/
 def toMapCotangent : ↥I →ₗ[R] (I.map (algebraMap R S)).Cotangent :=
-  LinearMap.restrictScalars R (I.map (algebraMap R S)).toCotangent ∘ₗ I.algebraMapRestrict S
+  LinearMap.restrictScalars R (I.map (algebraMap R S)).toCotangent ∘ₗ (Stacks.Ideal.algebraMapRestrict I) S
 
 /-- `Ideal.toMapCotangent` sends `x ∈ I` to the class of `algebraMap R S x` in
 `I S ⧸ (I S) ^ 2`. -/
 theorem toMapCotangent_apply (x : I) :
-    I.toMapCotangent S x = (I.map (algebraMap R S)).toCotangent
+    (Stacks.Ideal.toMapCotangent I S x) = (I.map (algebraMap R S)).toCotangent
       ⟨algebraMap R S (x : R), Ideal.mem_map_of_mem _ x.property⟩ :=
   rfl
 
 /-- The products `I · I` die in the conormal module of the extended ideal, because they map into
 `(I S) ^ 2`. -/
 theorem smul_top_le_ker_toMapCotangent :
-    (I • ⊤ : Submodule R ↥I) ≤ LinearMap.ker (I.toMapCotangent S) := by
+    (I • ⊤ : Submodule R ↥I) ≤ LinearMap.ker ((Stacks.Ideal.toMapCotangent I S)) := by
   rw [Submodule.smul_le]
   intro r hr x _
   rw [LinearMap.mem_ker, toMapCotangent_apply, Ideal.toCotangent_eq_zero, pow_two]
@@ -217,13 +219,13 @@ theorem smul_top_le_ker_toMapCotangent :
 
 /-- The map `I ⧸ I ^ 2 → I S ⧸ (I S) ^ 2` induced by the structure map `R → S`. -/
 def mapCotangentHom : I.Cotangent →ₗ[R] (I.map (algebraMap R S)).Cotangent :=
-  Submodule.liftQ _ (I.toMapCotangent S) (I.smul_top_le_ker_toMapCotangent S)
+  Submodule.liftQ _ ((Stacks.Ideal.toMapCotangent I S)) ((Stacks.Ideal.smul_top_le_ker_toMapCotangent I S))
 
 /-- `Ideal.mapCotangentHom` sends the class of `x ∈ I` to the class of `algebraMap R S x` in
 `I S ⧸ (I S) ^ 2`. -/
 @[simp]
 theorem mapCotangentHom_toCotangent (x : I) :
-    I.mapCotangentHom S (I.toCotangent x) = (I.map (algebraMap R S)).toCotangent
+    (Stacks.Ideal.mapCotangentHom I S (I.toCotangent x)) = (I.map (algebraMap R S)).toCotangent
       ⟨algebraMap R S (x : R), Ideal.mem_map_of_mem _ x.property⟩ :=
   rfl
 
@@ -233,13 +235,13 @@ the affine picture of the map of [Stacks Project, Tag 01R4] whose invertibility 
 is [Stacks Project, Tag 0473]. -/
 @[sga "6 VIII 2.2"]
 def cotangentBaseChange : I.Cotangent ⊗[R] S →ₗ[R] (I.map (algebraMap R S)).Cotangent :=
-  ((I.mapCotangentHom S).liftBaseChange S).restrictScalars R ∘ₗ
+  (((Stacks.Ideal.mapCotangentHom I S)).liftBaseChange S).restrictScalars R ∘ₗ
     (TensorProduct.comm R I.Cotangent S).toLinearMap
 
 /-- `Ideal.cotangentBaseChange` sends `c ⊗ b` to `b • Ideal.mapCotangentHom S c`. -/
 @[simp]
 theorem cotangentBaseChange_tmul (c : I.Cotangent) (b : S) :
-    I.cotangentBaseChange S (c ⊗ₜ[R] b) = b • I.mapCotangentHom S c :=
+    (Stacks.Ideal.cotangentBaseChange I S (c ⊗ₜ[R] b)) = b • (Stacks.Ideal.mapCotangentHom I) S c :=
   rfl
 
 /-- **The computation both halves run on.** Read inside `S ⧸ (I S) ^ 2`, the canonical map
@@ -248,8 +250,8 @@ applied to the image of `v : I ⊗[R] S` is the product of `v`.  Since
 determines the canonical map. -/
 theorem cotangentToQuotientSquare_cotangentBaseChange_rTensor (v : ↥I ⊗[R] S) :
     (I.map (algebraMap R S)).cotangentToQuotientSquare
-        (I.cotangentBaseChange S (LinearMap.rTensor S I.toCotangent v)) =
-      Submodule.mkQ (I.map (algebraMap R S) ^ 2) (I.tensorSMulHom S v) := by
+        ((Stacks.Ideal.cotangentBaseChange I S (LinearMap.rTensor S I.toCotangent v))) =
+      Submodule.mkQ (I.map (algebraMap R S) ^ 2) ((tensorSMulHom I S v)) := by
   induction v with
   | tmul x b =>
       rw [LinearMap.rTensor_tmul, cotangentBaseChange_tmul, map_smul,
@@ -263,10 +265,10 @@ theorem cotangentToQuotientSquare_cotangentBaseChange_rTensor (v : ↥I ⊗[R] S
 the affine picture of the surjectivity half of [Stacks Project, Tag 0473].  Every class in
 `I S ⧸ (I S) ^ 2` is represented by an element of `I S`, which is a product coming from
 `I ⊗[R] S`. -/
-theorem surjective_cotangentBaseChange : Function.Surjective (I.cotangentBaseChange S) := by
+theorem surjective_cotangentBaseChange : Function.Surjective ((Stacks.Ideal.cotangentBaseChange I S)) := by
   intro y
   obtain ⟨x, rfl⟩ := (I.map (algebraMap R S)).toCotangent_surjective y
-  obtain ⟨v, hv⟩ := (I.mem_map_algebraMap_iff_exists_tensorSMulHom S (x : S)).mp x.property
+  obtain ⟨v, hv⟩ := ((Stacks.Ideal.mem_map_algebraMap_iff_exists_tensorSMulHom I S (x : S))).mp x.property
   refine ⟨LinearMap.rTensor S I.toCotangent v, ?_⟩
   refine (I.map (algebraMap R S)).cotangentToQuotientSquare_injective ?_
   rw [cotangentToQuotientSquare_cotangentBaseChange_rTensor, hv,
@@ -277,9 +279,9 @@ theorem surjective_cotangentBaseChange : Function.Surjective (I.cotangentBaseCha
 /-- Multiplication `I ^ 2 ⊗[R] S → S` factors through `I ⊗[R] S`, along the inclusion
 `I ^ 2 ≤ I`. -/
 theorem tensorSMulHom_rTensor_inclusion (w : ↥(I ^ 2) ⊗[R] S) :
-    I.tensorSMulHom S
-        (LinearMap.rTensor S (Submodule.inclusion (Ideal.pow_le_self two_ne_zero)) w) =
-      (I ^ 2).tensorSMulHom S w := by
+    (tensorSMulHom I S
+        (LinearMap.rTensor S (Submodule.inclusion (Ideal.pow_le_self two_ne_zero)) w)) =
+      (tensorSMulHom (I ^ 2) S w) := by
   induction w with
   | tmul x b => rfl
   | add x y hx hy => simp only [map_add, hx, hy]
@@ -300,18 +302,18 @@ product is also the product of some `w : I ^ 2 ⊗[R] S`, and flatness makes mul
 injective, so `v` is the image of `w` and hence dies in `I ⧸ I ^ 2 ⊗[R] S`. -/
 @[sga "3 III 4.13" "partial"]
 theorem injective_cotangentBaseChange [Module.Flat R S] :
-    Function.Injective (I.cotangentBaseChange S) := by
-  have hinj : Function.Injective (I.tensorSMulHom S) := fun a b hab =>
-    (I.bijective_tensorSMulHomToMap S).1 (Subtype.ext hab)
+    Function.Injective ((Stacks.Ideal.cotangentBaseChange I S)) := by
+  have hinj : Function.Injective ((tensorSMulHom I S)) := fun a b hab =>
+    ((Stacks.Ideal.bijective_tensorSMulHomToMap I S)).1 (Subtype.ext hab)
   rw [injective_iff_map_eq_zero]
   intro u hu
   obtain ⟨v, rfl⟩ := LinearMap.rTensor_surjective S I.toCotangent_surjective u
-  have h1 := I.cotangentToQuotientSquare_cotangentBaseChange_rTensor S v
+  have h1 := (Stacks.Ideal.cotangentToQuotientSquare_cotangentBaseChange_rTensor I S v)
   rw [hu, map_zero] at h1
-  have h2 : I.tensorSMulHom S v ∈ (I ^ 2).map (algebraMap R S) := by
+  have h2 : (tensorSMulHom I S v) ∈ (I ^ 2).map (algebraMap R S) := by
     rw [Ideal.map_pow]
     rwa [eq_comm, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at h1
-  obtain ⟨w, hw⟩ := ((I ^ 2).mem_map_algebraMap_iff_exists_tensorSMulHom S _).mp h2
+  obtain ⟨w, hw⟩ := ((Stacks.Ideal.mem_map_algebraMap_iff_exists_tensorSMulHom (I ^ 2) S _)).mp h2
   have h3 : LinearMap.rTensor S (Submodule.inclusion (Ideal.pow_le_self two_ne_zero)) w = v :=
     hinj (by rw [tensorSMulHom_rTensor_inclusion, hw])
   rw [← h3, rTensor_toCotangent_inclusion]
@@ -330,21 +332,22 @@ the surjectivity half of the tag is `Stacks.Immersion.epi_immersionConormalSheaf
   ega "IV 17.13.1" "special case",
   sga "6 VIII 2.2" "special case"]
 theorem bijective_cotangentBaseChange [Module.Flat R S] :
-    Function.Bijective (I.cotangentBaseChange S) :=
-  ⟨I.injective_cotangentBaseChange S, I.surjective_cotangentBaseChange S⟩
+    Function.Bijective ((Stacks.Ideal.cotangentBaseChange I S)) :=
+  ⟨(Stacks.Ideal.injective_cotangentBaseChange I S), (Stacks.Ideal.surjective_cotangentBaseChange I S)⟩
 
 /-- The canonical map of conormal modules as an isomorphism, for `S` flat over `R`. -/
 @[sga "6 VIII 2.2" "special case"]
 def cotangentBaseChangeEquiv [Module.Flat R S] :
     I.Cotangent ⊗[R] S ≃ₗ[R] (I.map (algebraMap R S)).Cotangent :=
-  LinearEquiv.ofBijective _ (I.bijective_cotangentBaseChange S)
+  LinearEquiv.ofBijective _ ((Stacks.Ideal.bijective_cotangentBaseChange I S))
 
 /-- `Ideal.cotangentBaseChangeEquiv` sends `c ⊗ b` to `b • Ideal.mapCotangentHom S c`. -/
 @[simp]
 theorem cotangentBaseChangeEquiv_tmul [Module.Flat R S] (c : I.Cotangent) (b : S) :
-    I.cotangentBaseChangeEquiv S (c ⊗ₜ[R] b) = b • I.mapCotangentHom S c :=
+    (Stacks.Ideal.cotangentBaseChangeEquiv I S (c ⊗ₜ[R] b)) = b • (Stacks.Ideal.mapCotangentHom I) S c :=
   rfl
 
 end Ideal
 
 end
+end Stacks

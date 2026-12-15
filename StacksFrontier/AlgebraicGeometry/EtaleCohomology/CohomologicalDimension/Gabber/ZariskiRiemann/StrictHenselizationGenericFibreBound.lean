@@ -39,14 +39,16 @@ Exposé XVIII-A, Corollary 1.2: the limit over the models of
   quasi-excellents, Exposé XVIII-A (L. Illusie), last remark of §2, Astérisque 363–364 (2014)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u v w
 
 namespace ValuationRing
+open scoped _root_.ValuationRing
 
 section Congr
 
@@ -56,7 +58,7 @@ variable (A : Type u) [CommRing A] [IsDomain A] [ValuationRing A]
 variable {A K K'} in
 /-- **The value group along an `A`-algebra isomorphism of fraction fields**: `e : K ≃ₐ[A] K'`
 induces `Γ_{A,K} ≃* Γ_{A,K'}`, `[x] ↦ [e x]`. -/
-def valueGroupMulEquivOfAlgEquiv (e : K ≃ₐ[A] K') : ValueGroup A K ≃* ValueGroup A K' where
+def valueGroupMulEquivOfAlgEquiv (e : K ≃ₐ[A] K') : _root_.ValuationRing.ValueGroup A K ≃* _root_.ValuationRing.ValueGroup A K' where
   toFun := Quotient.map' e fun a b ⟨c, hc⟩ => ⟨c, by
     obtain rfl : c • b = a := hc
     change c • e b = e (c • b)
@@ -81,13 +83,13 @@ def valueGroupMulEquivOfAlgEquiv (e : K ≃ₐ[A] K') : ValueGroup A K ≃* Valu
 /-- **The value group does not depend on the fraction field**: the identification
 `K ≃ₐ[A] K'` of two fraction fields of the valuation ring `A` induces `Γ_{A,K} ≃* Γ_{A,K'}`. -/
 def valueGroupCongr [IsFractionRing A K] [IsFractionRing A K'] :
-    ValueGroup A K ≃* ValueGroup A K' :=
+    _root_.ValuationRing.ValueGroup A K ≃* _root_.ValuationRing.ValueGroup A K' :=
   valueGroupMulEquivOfAlgEquiv (IsLocalization.algEquiv (nonZeroDivisors A) K K')
 
 /-- The rational ranks of the value group of `A` computed in two fraction fields agree. -/
 theorem rank_valueGroup_congr [IsFractionRing A K] [IsFractionRing A K'] :
-    Cardinal.lift.{w} (Module.rank ℤ (Additive (ValueGroup A K)ˣ)) =
-      Cardinal.lift.{v} (Module.rank ℤ (Additive (ValueGroup A K')ˣ)) :=
+    Cardinal.lift.{w} (Module.rank ℤ (Additive (_root_.ValuationRing.ValueGroup A K)ˣ)) =
+      Cardinal.lift.{v} (Module.rank ℤ (Additive (_root_.ValuationRing.ValueGroup A K')ˣ)) :=
   (MulEquiv.toAdditive (Units.mapEquiv (valueGroupCongr A K K'))).toIntLinearEquiv.lift_rank_eq
 
 end Congr
@@ -101,8 +103,8 @@ theorem rank_valueGroup_eq_of_indEtale (R : Type u) [CommRing R] [IsDomain R] [V
     (S : Type u) [CommRing S] [IsDomain S] [ValuationRing S] [Algebra R S]
     [IsLocalHom (algebraMap R S)]
     (hind : (CommAlgCat.etale.{u} R).ind.{u} (CommAlgCat.of R S)) :
-    Module.rank ℤ (Additive (ValueGroup S (FractionRing S))ˣ) =
-      Module.rank ℤ (Additive (ValueGroup R K)ˣ) := by
+    Module.rank ℤ (Additive (_root_.ValuationRing.ValueGroup S (FractionRing S))ˣ) =
+      Module.rank ℤ (Additive (_root_.ValuationRing.ValueGroup R K)ˣ) := by
   obtain ⟨_, _, hext, hweak⟩ := isWeaklyUnramified_of_ind_etale R S hind
   have h := rank_valueGroup_congr R K (FractionRing R)
   rw [Cardinal.lift_id, Cardinal.lift_id] at h
@@ -112,6 +114,7 @@ theorem rank_valueGroup_eq_of_indEtale (R : Type u) [CommRing R] [IsDomain R] [V
 end ValuationRing
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- **The generic fibre of a strict henselization of a valuation ring has `cd_n ≤` the rank.** Let
 `V` be a valuation ring with fraction field `K`, `n` invertible in `V` with
@@ -127,14 +130,14 @@ theorem isTorsionVanishingBound_spec_tensor_of_indEtale_valuationRing (V : Type 
     [IsLocalHom (algebraMap V S)] (hind : StacksDraft.IndEtale V S) {n r : ℕ}
     (hn : IsUnit (n : V))
     (hrank : Module.rank ℤ (Additive (ValuationRing.ValueGroup V K)ˣ) ≤ r) :
-    IsTorsionVanishingBound (Spec (.of (S ⊗[V] K))) n r := by
+    IsTorsionVanishingBound (AlgebraicGeometry.Spec (.of (S ⊗[V] K))) n r := by
   have hind' := StacksDraft.indEtale_iff.mp hind
   obtain ⟨_, _, -, _⟩ := Stacks.StrictHenselization.isFractionRing_tensor_of_valuationRing V K S
     hind'
   let e : S ⊗[V] K ≃ₐ[S] FractionRing S :=
     IsLocalization.algEquiv (nonZeroDivisors S) _ _
   refine IsTorsionVanishingBound.of_iso
-    (Scheme.Spec.mapIso e.toRingEquiv.symm.toCommRingCatIso.op) ?_
+    (AlgebraicGeometry.Scheme.Spec.mapIso e.toRingEquiv.symm.toCommRingCatIso.op) ?_
   refine isTorsionVanishingBound_spec_fractionRing_of_valuationRing S ?_ ?_
   · simpa only [map_natCast] using hn.map (algebraMap V S)
   · rw [ValuationRing.rank_valueGroup_eq_of_indEtale V K S hind']
@@ -143,3 +146,4 @@ theorem isTorsionVanishingBound_spec_tensor_of_indEtale_valuationRing (V : Type 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

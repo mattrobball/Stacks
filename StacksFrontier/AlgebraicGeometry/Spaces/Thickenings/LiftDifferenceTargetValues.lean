@@ -50,19 +50,21 @@ are stated for an arbitrary pair of morphisms of sheaves of rings into the ambie
 * [Stacks Project, Tag 0CKE](https://stacks.math.columbia.edu/tag/0CKE)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.faithful_thickeningToposHom_pushforward
 attribute [local instance] AlgebraicGeometry.Space.full_thickeningToposHom_pushforward
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u uu vv
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
   (T : AlgebraicSpaces B S hS)
   (e : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶ T)
@@ -449,3 +451,4 @@ end Restricted
 end AlgebraicGeometry.Space
 
 end
+end Stacks

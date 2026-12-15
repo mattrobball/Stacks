@@ -43,9 +43,10 @@ with `Δ y` defined over `K₁` form a subfield containing `s` and `K''`.
   III 2.2.1.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TensorProduct
+open _root_.TensorProduct
 
 universe u
 
@@ -443,3 +444,4 @@ end Approximation
 end TensorProduct.RationalGroup
 
 end
+end Stacks

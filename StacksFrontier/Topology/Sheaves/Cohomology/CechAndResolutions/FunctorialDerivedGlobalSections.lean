@@ -74,7 +74,7 @@ noncomputable def derivedPushforwardSingleNatTrans [EnoughInjectives (Modules X)
         DerivedCategory.Plus.singleFunctor (Modules Y) 0 ⟶
       DerivedCategory.Plus.singleFunctor (Modules X) 0 ⋙
         (RingedSpaceModuleAdjunction.modulePushforward f).rightDerivedFunctorPlus :=
-  (RingedSpaceModuleAdjunction.modulePushforward f).mapSingleFunctorPlusCompQhIso.inv ≫
+  (CategoryTheory.Functor.mapSingleFunctorPlusCompQhIso (RingedSpaceModuleAdjunction.modulePushforward f)).inv ≫
     Functor.whiskerLeft (HomotopyCategory.Plus.singleFunctor (Modules X) 0)
       (RingedSpaceModuleAdjunction.modulePushforward f).rightDerivedFunctorPlusUnith ≫
     Functor.whiskerRight (DerivedCategory.Plus.singleFunctorIsoCompQh (Modules X) 0).inv

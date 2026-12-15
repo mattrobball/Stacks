@@ -38,13 +38,15 @@ statement needs smoothness does not have to be identified.
 * [Stacks Project, Tag 0CDW](https://stacks.math.columbia.edu/tag/0CDW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The spectrum of a smooth `k`-algebra which is a domain and has a `k`-point is
 geometrically integral over `k`.** It is a variety by
@@ -53,17 +55,18 @@ of the given `k`-algebra homomorphism is a rational point; so Tag 0CDW applies. 
 theorem geometricallyIntegral_Spec_map_algebraMap_of_rationalPoint (k : Type u) [Field k]
     (A : Type u) [CommRing A] [IsDomain A] [Algebra k A] [Algebra.Smooth k A]
     (φ : A →ₐ[k] k) :
-    GeometricallyIntegral (Spec.map (CommRingCat.ofHom (algebraMap k A))) :=
-  let : Smooth (Spec.map (CommRingCat.ofHom (algebraMap k A))) :=
+    AlgebraicGeometry.GeometricallyIntegral (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))) :=
+  let : AlgebraicGeometry.Smooth (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))) :=
     smooth_Spec_map_algebraMap k A
-  let : IsVariety k (Spec.map (CommRingCat.ofHom (algebraMap k A))) :=
+  let : IsVariety k (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))) :=
     isVariety_Spec_map_algebraMap k A
   geometricallyIntegral_of_isVariety_of_smoothAt_rationalPoint _
-    (Spec.map (CommRingCat.ofHom (φ : A →+* k)))
-    (by rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, φ.comp_algebraMap, CommRingCat.ofHom_id,
-      Spec.map_id])
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (φ : A →+* k)))
+    (by rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, φ.comp_algebraMap, CommRingCat.ofHom_id,
+      AlgebraicGeometry.Spec.map_id])
     (InfinitesimalLifting.smoothAt_of_smooth _ _)
 
 end AlgebraicGeometry
 
 end
+end Stacks

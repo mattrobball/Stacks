@@ -59,11 +59,13 @@ asserts.
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.LimitDescent
+open scoped _root_.AlgebraicGeometry
 
 /-- A finally `u`-small preorder has a `u`-small cofinal subset containing any given element. -/
 private theorem exists_small_cofinal_set_mem {I : Type v} [Preorder I] [FinallySmall.{u} I]
@@ -104,20 +106,20 @@ private theorem initial_op_subtypeInclusion {I : Type v} [Preorder I] [IsDirecte
 cone over a small directed index with affine transition maps. -/
 private theorem exists_small_cofinal_restriction
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)] [FinallySmall.{u} I]
-    (D : Iᵒᵖ ⥤ Scheme.{u})
-    [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)]
+    (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)]
     (c : Cone D) (hc : IsLimit c) (i : I) :
     ∃ (s : Set I) (_ : i ∈ s) (_ : Small.{u} s) (_ : Nonempty {x : I // x ∈ s})
       (_ : IsDirected {x : I // x ∈ s} (· ≤ ·))
       (_ : ∀ {a b : {x : I // x ∈ s}ᵒᵖ} (t : a ⟶ b),
-        IsAffineHom (((subtypeInclusion s).op ⋙ D).map t)),
+        AlgebraicGeometry.IsAffineHom (((subtypeInclusion s).op ⋙ D).map t)),
       Nonempty (IsLimit (c.whisker (subtypeInclusion s).op)) := by
   obtain ⟨s, hi, hs, hsle⟩ := exists_small_cofinal_set_mem.{v, u} i
   have : Nonempty {x : I // x ∈ s} := ⟨⟨i, hi⟩⟩
   have := isDirected_of_cofinal hsle
   have := initial_op_subtypeInclusion hsle
   exact ⟨s, hi, hs, inferInstance, inferInstance,
-    fun t => inferInstanceAs (IsAffineHom (D.map ((subtypeInclusion s).op.map t))),
+    fun t => inferInstanceAs (AlgebraicGeometry.IsAffineHom (D.map ((subtypeInclusion s).op.map t))),
     ⟨(Functor.Initial.isLimitWhiskerEquiv _ c).symm hc⟩⟩
 
 /-! ### Fullness -/
@@ -136,14 +138,14 @@ smallness hypothesis on the index weakened to `CategoryTheory.FinallySmall.{u}`,
 tag's directed *set* gives. -/
 public theorem exists_morphism_after_baseChange_of_finallySmall
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)] [FinallySmall.{u} I]
-    (D : Iᵒᵖ ⥤ Scheme.{u})
-    [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)]
+    (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)]
     (c : Cone D) (hc : IsLimit c) (i : I)
     (Xᵢ Yᵢ : Over (D.obj (.op i)))
     (hXqc : CompactSpace Xᵢ.left) (hXqs : QuasiSeparatedSpace Xᵢ.left)
     (hYqc : CompactSpace Yᵢ.left) (hYqs : QuasiSeparatedSpace Yᵢ.left)
-    (hX : LocallyOfFinitePresentation Xᵢ.hom)
-    (hY : LocallyOfFinitePresentation Yᵢ.hom)
+    (hX : AlgebraicGeometry.LocallyOfFinitePresentation Xᵢ.hom)
+    (hY : AlgebraicGeometry.LocallyOfFinitePresentation Yᵢ.hom)
     (f : (Over.pullback (c.π.app (.op i))).obj Xᵢ ⟶
       (Over.pullback (c.π.app (.op i))).obj Yᵢ) :
     ∃ (j : I) (hij : i ≤ j)
@@ -186,14 +188,14 @@ tag's directed *set* gives. -/
 @[ega "IV 8.13.1" "special case, uniqueness"]
 public theorem eventually_eq_of_baseChange_eq_of_finallySmall
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)] [FinallySmall.{u} I]
-    (D : Iᵒᵖ ⥤ Scheme.{u})
-    [∀ {a b : Iᵒᵖ} (t : a ⟶ b), IsAffineHom (D.map t)]
+    (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {a b : Iᵒᵖ} (t : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map t)]
     (c : Cone D) (hc : IsLimit c) (i : I)
     (Xᵢ Yᵢ : Over (D.obj (.op i)))
     (hXqc : CompactSpace Xᵢ.left) (hXqs : QuasiSeparatedSpace Xᵢ.left)
     (hYqc : CompactSpace Yᵢ.left) (hYqs : QuasiSeparatedSpace Yᵢ.left)
-    (hX : LocallyOfFinitePresentation Xᵢ.hom)
-    (hY : LocallyOfFinitePresentation Yᵢ.hom)
+    (hX : AlgebraicGeometry.LocallyOfFinitePresentation Xᵢ.hom)
+    (hY : AlgebraicGeometry.LocallyOfFinitePresentation Yᵢ.hom)
     (f g : Xᵢ ⟶ Yᵢ)
     (hfg : (Over.pullback (c.π.app (.op i))).map f =
       (Over.pullback (c.π.app (.op i))).map g) :
@@ -209,3 +211,4 @@ public theorem eventually_eq_of_baseChange_eq_of_finallySmall
   exact ⟨j₀.val, hij₀, hres⟩
 
 end AlgebraicGeometry.LimitDescent
+end Stacks

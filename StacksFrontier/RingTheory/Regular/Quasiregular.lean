@@ -40,6 +40,7 @@ The source of `Φ` is modelled as the free `M/JM`-module on all monomials,
 
 @[expose] public section
 
+namespace Stacks
 /-- If `f : M →ₗ[A] N` is a localization at `Algebra.algebraMapSubmonoid A S`, the image in `A`
 of a submonoid `S` of `R`, then its restriction of scalars to `R` is a localization at `S`. -/
 @[ega "0 1.5.2"]
@@ -856,3 +857,4 @@ theorem isQuasiregularIdeal_fg {I : Ideal R} (hI : IsQuasiregularIdeal' I) : I.F
   exact Ideal.fg_of_localizationSpan _ hspan_top fun g ↦ g.property
 
 end Quasiregular
+end Stacks

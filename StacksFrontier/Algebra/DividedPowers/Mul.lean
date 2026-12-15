@@ -29,9 +29,11 @@ frequent situation where the two ideals meet in their product.
 * [Stacks Project, Tag 07H5](https://stacks.math.columbia.edu/tag/07H5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers
+open scoped _root_.DividedPowers
 
 /-- Two divided power structures on ideals `I` and `J` of a commutative ring agree on the
 product ideal `I * J`. -/
@@ -63,3 +65,4 @@ public theorem dpow_eq_of_mem_inf_of_inf_le_mul {A : Type*} [CommRing A] {I J : 
 end DividedPowers
 
 end
+end Stacks

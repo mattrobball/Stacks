@@ -51,16 +51,16 @@ witness sheaves of [Stacks, Tag 01YI] in the hypothesis-free form
 `AlgebraicGeometry.ProperCoherenceWitness.hasGenericCoherentWitness`. -/
 @[ega "III 2.2.5" "(i)", ega "III 3.2.2", sga "6 0 3.1" "partial"]
 theorem properDirectImageIsCoherent {W V : Scheme.{u}} (p : W ⟶ V) [IsProper p]
-    [IsLocallyNoetherian V] (G : W.Modules) [G.IsCoherent] :
-    ((Scheme.Modules.pushforward p).obj G).IsCoherent :=
-  ProperCoherenceWitness.isCoherent_pushforward p G
+    [IsLocallyNoetherian V] (G : W.Modules) [(Root.SheafOfModules.IsCoherent G)] :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward p).obj G)) :=
+  AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward p G
 
 /-- The quantified form of `Stacks.Chow.properDirectImageIsCoherent`, as the proper pushforward
 of cycles under a change of the base scheme, [Stacks, Tag 0FVL], consumes it: the coherence of
 `p_* G` for *every* proper `p` onto a locally Noetherian target and every coherent `G`. -/
 theorem forall_properDirectImageIsCoherent :
     ∀ {W V : Scheme.{u}} (p : W ⟶ V) [IsProper p] [IsLocallyNoetherian V]
-      (G : W.Modules) [G.IsCoherent], ((Scheme.Modules.pushforward p).obj G).IsCoherent :=
+      (G : W.Modules) [(Root.SheafOfModules.IsCoherent G)], (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward p).obj G)) :=
   fun p _ _ G _ => properDirectImageIsCoherent p G
 
 end Stacks.Chow

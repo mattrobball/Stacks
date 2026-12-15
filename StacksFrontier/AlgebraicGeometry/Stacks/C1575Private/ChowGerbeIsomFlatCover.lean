@@ -35,17 +35,19 @@ stage data along `g`, the sections `x_0` and `x_k` are Zariski locally isomorphi
 * [Stacks Project, Tag 0CPR](https://stacks.math.columbia.edu/tag/0CPR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks.ChowGerbeLocalIsos
+open scoped _root_.AlgebraicGeometry
 
 open ChowGerbeMerge ChowGerbeSectionCover
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A 1-morphism of space stacks over a morphism of spaces is a lift of it.** If
 `a : A ⟶ T` is a 1-morphism of space stacks and `a ≫ b ≅ c` for morphisms of algebraic spaces
@@ -102,7 +104,7 @@ theorem StageData.exists_lift_twoFibreProduct (hV : Space.IsOpenSubspace B S hS 
     refine ⟨eqToIso ?_ ≪≫ e.symm⟩
     rw [← algebraicSpaceStackMap_comp B S hS D.V'.property.1 hV.1 hY
       (Subfunctor.homOfLe D.hV'V ≫ V.fromPreimage D.p) V.ι, hq, Subfunctor.homOfLe_ι_assoc]
-  let L := Bicategory.twoFibreProductPreHom
+  let L := CategoryTheory.Bicategory.twoFibreProductPreHom
     (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS _ f) ⟨_, _, _, e'⟩
   exact ⟨L.hom, ⟨L.isoFst⟩, ⟨L.isoSnd⟩⟩
 
@@ -206,8 +208,8 @@ theorem StageData.exists_pullback_locIso (hV : Space.IsOpenSubspace B S hS V)
   obtain ⟨hsurj, hflat, hlfp⟩ :=
     isSurjective_isFlat_isLocallyOfFinitePresentation_relativeIsomorphismTotalProj B S hS Z hZ
       Q.fst hG (z 0) (z k₀) α
-  let proj := PresheafOfCategories.elementsTotalProj Z
-    (TwoFibreProductOver.RelativeDiagonalFibre.relVertHomPresheaf
+  let proj := elementsTotalProj Z
+    (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.relVertHomPresheaf
       (algebraicSpaceStack.{u, w} B S hS V.toFunctor hV.1).val.isFiberedInGroupoids
       Q.pt.val.isFiberedInGroupoids
       (relativeIsomorphismTwistedPoint B S hS Z hZ Q.fst (z 0) (z k₀) α).w Q.fst.hom.hom.w)
@@ -248,3 +250,4 @@ theorem StageData.exists_pullback_locIso (hV : Space.IsOpenSubspace B S hS V)
 end AlgebraicGeometry.Stack.AlgebraicStacks.ChowGerbeLocalIsos
 
 end
+end Stacks

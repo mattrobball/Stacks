@@ -62,9 +62,10 @@ adjoint of the constant-sheaf functor.
 * [Stacks Project, Tag 09WI](https://stacks.math.columbia.edu/tag/09WI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped Simplicial
 
 universe v u₁ u₂ u
@@ -85,7 +86,7 @@ integer generator. -/
 def AddCommGrpCat.preadditiveCoyonedaUliftIntIso :
     preadditiveCoyoneda.obj (Opposite.op (AddCommGrpCat.of (ULift.{u} ℤ))) ≅
       CategoryTheory.Functor.id AddCommGrpCat.{u} :=
-  NatIso.ofComponents (fun M => AddEquiv.toAddCommGrpIso (uliftZMultiplesAddEquiv M))
+  NatIso.ofComponents (fun M => AddEquiv.toAddCommGrpIso (AddCommGrpCat.uliftZMultiplesAddEquiv M))
     (fun f => by ext φ; rfl)
 
 namespace CategoryTheory
@@ -95,7 +96,7 @@ namespace CategoryTheory
 def integerHomIsoGlobalSections {C : Type u} [Category.{u} C] (J : GrothendieckTopology C)
     [HasWeakSheafify J Ab.{u}] :
     preadditiveCoyoneda.obj (op (integerSheaf J)) ≅ Sheaf.Γ J Ab.{u} :=
-  (constantSheafΓAdj J Ab.{u}).preadditiveCoyonedaObjIso (AddCommGrpCat.of (ULift.{u} ℤ)) ≪≫
+  (Adjunction.preadditiveCoyonedaObjIso (constantSheafΓAdj J Ab.{u}) (AddCommGrpCat.of (ULift.{u} ℤ))) ≪≫
     Functor.isoWhiskerLeft (Sheaf.Γ J Ab.{u}) AddCommGrpCat.preadditiveCoyonedaUliftIntIso ≪≫
     (Sheaf.Γ J Ab.{u}).rightUnitor
 
@@ -114,8 +115,8 @@ global sections of the restriction: `Hom(g_{n!}Z, F) = Γ(C_n, F_n)`, naturally 
 the lower-shriek adjunction of Stacks 09WG followed by `integerHomIsoGlobalSections`. -/
 def componentIntegerHomIsoSections (n : SimplexCategory) :
     preadditiveCoyoneda.obj (op (componentIntegerSheaf S n)) ≅ S.componentSectionsFunctor n :=
-  (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous (componentFunctor S n) Ab.{u}
-      (S.componentTopology n) S.totalTopology).preadditiveCoyonedaObjIso
+  (Adjunction.preadditiveCoyonedaObjIso (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous (componentFunctor S n) Ab.{u}
+      (S.componentTopology n) S.totalTopology))
       (integerSheaf (S.componentTopology n)) ≪≫
     Functor.isoWhiskerLeft (S.restrictAb n) (integerHomIsoGlobalSections (S.componentTopology n))
 
@@ -228,7 +229,7 @@ def cechSectionsComplex : Sheaf S.totalTopology Ab.{u} ⥤ CochainComplex Ab.{u}
   map f := (NatTrans.mapHomologicalComplex
     ((evaluation (Sheaf S.totalTopology Ab.{u}) Ab.{u}).map f) (ComplexShape.up ℕ)).app _
   map_id F := by
-    simp only [Functor.map_id, NatTrans.mapHomologicalComplex_id, NatTrans.id_app]
+    simp only [CategoryTheory.Functor.map_id, NatTrans.mapHomologicalComplex_id, NatTrans.id_app]
   map_comp f g := by
     simp only [Functor.map_comp, NatTrans.mapHomologicalComplex_comp, NatTrans.comp_app]
 
@@ -433,3 +434,4 @@ end SimplicialSiteSituation
 end CategoryTheory
 
 end
+end Stacks

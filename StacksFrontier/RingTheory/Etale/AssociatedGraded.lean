@@ -57,6 +57,7 @@ The degree-`0` component is `φ̄₁ : R/I → S/J`.
 
 @[expose] public section
 
+namespace Stacks
 namespace FormallyEtaleH1D
 
 variable {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S)
@@ -396,3 +397,4 @@ theorem grMap_bijective
     simpa [grMap] using hx0
 
 end FormallyEtaleH1D
+end Stacks

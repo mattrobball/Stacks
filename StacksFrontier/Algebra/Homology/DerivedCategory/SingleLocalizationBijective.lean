@@ -28,11 +28,13 @@ degrees being zero; the morphisms of `D(𝒜)` vanish for `q > 0` because they g
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory Category Limits CategoryTheory.Abelian
 
 universe w w' v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -40,8 +42,8 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 strictly bounded below and degreewise injective, its terms away from the given degree being zero
 objects. -/
 lemma isKInjective_single_obj_of_injective (E : C) [Injective E] (q : ℤ) :
-    ((singleFunctor C q).obj E).IsKInjective := by
-  have : ∀ n : ℤ, Injective (((singleFunctor C q).obj E).X n) := by
+    ((CochainComplex.singleFunctor C q).obj E).IsKInjective := by
+  have : ∀ n : ℤ, Injective (((CochainComplex.singleFunctor C q).obj E).X n) := by
     intro n
     by_cases hn : n = q
     · subst hn
@@ -50,23 +52,24 @@ lemma isKInjective_single_obj_of_injective (E : C) [Injective E] (q : ℤ) :
     · exact Injective.of_iso
         ((HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) q E n hn).isoZero).symm
         inferInstance
-  have : CochainComplex.IsStrictlyGE ((singleFunctor C q).obj E) q :=
+  have : CochainComplex.IsStrictlyGE ((CochainComplex.singleFunctor C q).obj E) q :=
     inferInstanceAs (CochainComplex.IsStrictlyGE
       ((HomologicalComplex.single C (ComplexShape.up ℤ) q).obj E) q)
-  exact isKInjective_of_injective _ q
+  exact CochainComplex.isKInjective_of_injective _ q
 
 end CochainComplex
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w'} C]
 
 /-- The localization of a single complex, read as the image of the object under the single
 functor of the derived category. -/
 def qhSingleIso (P : C) (q : ℤ) :
-    Qh.obj ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj
-      ((CochainComplex.singleFunctor C q).obj P)) ≅ (singleFunctor C q).obj P :=
-  (quotientCompQhIso C).app _ ≪≫ ((singleFunctorIsoCompQ C q).app P).symm
+    DerivedCategory.Qh.obj ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj
+      ((CochainComplex.singleFunctor C q).obj P)) ≅ (DerivedCategory.singleFunctor C q).obj P :=
+  (DerivedCategory.quotientCompQhIso C).app _ ≪≫ ((DerivedCategory.singleFunctorIsoCompQ C q).app P).symm
 
 omit [HasDerivedCategory C] in
 /-- A morphism of cochain complexes from an object placed in degree `0` to an object placed in a
@@ -108,7 +111,7 @@ vanish.** For objects `P`, `Q` of `𝒜` with `Ext^i(P, Q) = 0` for every `i ≥
 `P` placed in degree `0` to `Q` placed in degree `q` to the morphisms of `D(𝒜)` between them. -/
 theorem qh_map_bijective_single_of_ext_eq_zero (P Q : C)
     (hext : ∀ (n : ℕ) (a : Ext.{w} P Q (n + 1)), a = 0) (q : ℤ) :
-    Function.Bijective (Qh.map :
+    Function.Bijective (DerivedCategory.Qh.map :
       ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj
           ((CochainComplex.singleFunctor C 0).obj P) ⟶
         (HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj
@@ -126,31 +129,31 @@ theorem qh_map_bijective_single_of_ext_eq_zero (P Q : C)
       obtain ⟨g, rfl⟩ := (HomotopyCategory.quotient C (ComplexShape.up ℤ)).map_surjective a
       obtain ⟨f, rfl⟩ := (HomologicalComplex.single C (ComplexShape.up ℤ) 0).map_surjective g
       exact ⟨f, rfl⟩
-    have hcomp : ∀ f : P ⟶ Q, Qh.map (s f) =
-        (qhSingleIso P 0).hom ≫ (singleFunctor C 0).map f ≫ (qhSingleIso Q 0).inv := by
+    have hcomp : ∀ f : P ⟶ Q, DerivedCategory.Qh.map (s f) =
+        (qhSingleIso P 0).hom ≫ (DerivedCategory.singleFunctor C 0).map f ≫ (qhSingleIso Q 0).inv := by
       intro f
       simp only [s, qhSingleIso, Iso.trans_hom, Iso.trans_inv, Iso.symm_hom, Iso.symm_inv,
         Iso.app_hom, Iso.app_inv, assoc]
-      rw [← (singleFunctorIsoCompQ C 0).inv.naturality_assoc f]
+      rw [← (DerivedCategory.singleFunctorIsoCompQ C 0).inv.naturality_assoc f]
       simp only [Functor.comp_map, Iso.inv_hom_id_app_assoc]
-      rw [← assoc, ← (quotientCompQhIso C).hom.naturality, assoc, Iso.hom_inv_id_app, comp_id]
+      rw [← assoc, ← (DerivedCategory.quotientCompQhIso C).hom.naturality, assoc, Iso.hom_inv_id_app, comp_id]
       rfl
     refine ⟨fun a b hab => ?_, fun d => ?_⟩
     · obtain ⟨f, rfl⟩ := hs a
       obtain ⟨g, rfl⟩ := hs b
       rw [hcomp, hcomp, cancel_epi, cancel_mono] at hab
-      rw [(singleFunctor C 0).map_injective hab]
-    · obtain ⟨f, hf⟩ := (singleFunctor C 0).map_surjective
+      rw [(DerivedCategory.singleFunctor C 0).map_injective hab]
+    · obtain ⟨f, hf⟩ := (DerivedCategory.singleFunctor C 0).map_surjective
         ((qhSingleIso P 0).inv ≫ d ≫ (qhSingleIso Q 0).hom)
       refine ⟨s f, ?_⟩
       rw [hcomp, hf]
       simp only [assoc, Iso.hom_inv_id_assoc, Iso.hom_inv_id, comp_id]
   · have := subsingleton_hom_quotient_single_of_ne P Q hq
-    have htgt : Subsingleton (Qh.obj ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj
+    have htgt : Subsingleton (DerivedCategory.Qh.obj ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj
           ((CochainComplex.singleFunctor C 0).obj P)) ⟶
-        Qh.obj ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj
+        DerivedCategory.Qh.obj ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj
           ((CochainComplex.singleFunctor C q).obj Q))) := by
-      suffices h : Subsingleton ((singleFunctor C 0).obj P ⟶ (singleFunctor C q).obj Q) from
+      suffices h : Subsingleton ((DerivedCategory.singleFunctor C 0).obj P ⟶ (DerivedCategory.singleFunctor C q).obj Q) from
         (Iso.homCongr (qhSingleIso P 0) (qhSingleIso Q q)).subsingleton
       rcases lt_or_gt_of_ne hq with hlt | hgt
       · obtain ⟨n, hn⟩ : ∃ n : ℕ, q + ((n + 1 : ℕ) : ℤ) = 0 := ⟨(-q - 1).toNat, by lia⟩
@@ -160,3 +163,4 @@ theorem qh_map_bijective_single_of_ext_eq_zero (P Q : C)
     exact ⟨fun a b _ => Subsingleton.elim a b, fun d => ⟨0, Subsingleton.elim _ _⟩⟩
 
 end DerivedCategory
+end Stacks

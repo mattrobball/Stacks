@@ -48,15 +48,17 @@ this universe and of the derived base change `dBaseChange` of
 * [Stacks Project, Tag 0H0H](https://stacks.math.columbia.edu/tag/0H0H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.HypercohomologyEdge
 open Stacks.ModulesOnACategory.PullbackQuasiCoherentBaseChange
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] hasSheafify_fppfTopology_largeSections
@@ -64,7 +66,7 @@ attribute [local instance] hasSheafify_fppfTopology_largeSections
 
 attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- Sheaves of `𝒪_𝒳`-modules with sections in `Type (u + 1)` form a Grothendieck abelian category,
@@ -78,7 +80,7 @@ functions on schemes. -/
 theorem ambientRingStructureSheaf_mul_comm (x : 𝒳.val.val.obj)
     (a b : (ambientRingStructureSheaf B S hS 𝒳).obj.obj (op x)) : a * b = b * a :=
   let : CommRing ((ambientRingStructureSheaf B S hS 𝒳).obj.obj (op x)) :=
-    inferInstanceAs (CommRing (Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj
+    inferInstanceAs (CommRing (AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj
       (𝒳.val.val.p.obj x)))))
   mul_comm a b
 
@@ -104,8 +106,8 @@ change map `RΓ(x', K) ⊗^L_{𝒪(x')} 𝒪(x) ⟶ RΓ(x, K)` is a quasi-isomor
 def HasAffineDerivedSectionsBaseChange
     (K : DerivedCategory (SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳))) : Prop :=
   ∀ ⦃x x' : 𝒳.val.val.obj⦄ (a : x ⟶ x'),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x')) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x')) →
       IsIso (derivedSectionsBaseChange B S hS 𝒳 a K)
 
 
@@ -126,7 +128,7 @@ private theorem exists_lift_ofArrows_mem_fppf (W : 𝒳.val.val.obj) {ι : Type 
     ∃ (y : ι → 𝒳.val.val.obj) (φ : ∀ i, y i ⟶ W), (∀ i, 𝒳.val.val.p.obj (y i) = Y i) ∧
       Sieve.ofArrows y φ ∈ BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf W := by
   let p := 𝒳.val.val.p
-  have hp : p.IsFiberedInGroupoids := 𝒳.val.isFiberedInGroupoids
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids p) := 𝒳.val.isFiberedInGroupoids
   choose y φ hφ using fun j => hp.exists_lift (f j) W rfl
   have hdom : ∀ j, p.obj (y j) = Y j := fun j =>
     have := hφ j
@@ -138,7 +140,7 @@ private theorem exists_lift_ofArrows_mem_fppf (W : 𝒳.val.val.obj) {ι : Type 
     simpa using IsHomLift.fac p (f j) (φ j)
   have hfib : p.IsFibered := hp.isFibered
   refine ⟨y, φ, hdom, BigFppfOver.associatedTopology_le_fppf B S hS p .zariski _ ?_⟩
-  refine (Functor.isInheritedTopology_inheritedTopology p
+  refine (CategoryTheory.Functor.isInheritedTopology_inheritedTopology p
     (BigFppfOver.baseOverTopology B S hS .zariski) y φ
     fun j => hp.isStronglyCartesian (φ j)).2 ?_
   refine (BigFppfOver.baseOverTopology B S hS .zariski).superset_covering (fun Z g hg => ?_) hY
@@ -149,8 +151,8 @@ private theorem exists_lift_ofArrows_mem_fppf (W : 𝒳.val.val.obj) {ι : Type 
 algebraic stack has a covering family, indexed by a type in the hom universe `u` of the site, by
 objects lying over affine schemes: an affine open cover of the scheme below, lifted. -/
 theorem hasEnoughObjects_isAffine :
-    (associatedTopology B S hS 𝒳.val.val.p B.topology).HasEnoughObjects
-      (fun x => IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x))) := by
+    (CategoryTheory.GrothendieckTopology.HasEnoughObjects (associatedTopology B S hS 𝒳.val.val.p B.topology)
+      (fun x => AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)))) := by
   classical
   intro W
   let p := 𝒳.val.val.p
@@ -160,7 +162,7 @@ theorem hasEnoughObjects_isAffine :
       X := fun i => O₀.X i.down
       f := fun i => O₀.f i.down
       mem₀ := by
-        rw [Scheme.presieve₀_mem_precoverage_iff]
+        rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
         refine ⟨fun x ↦ ?_, fun i ↦ O₀.map_prop _⟩
         obtain ⟨y, hy⟩ := O₀.covers x
         exact ⟨⟨O₀.idx x⟩, y, hy⟩ }
@@ -168,23 +170,23 @@ theorem hasEnoughObjects_isAffine :
     { I₀ := O.I₀
       X := fun i => ⟨O.X i, Scheme.size_lt_of_isOpenImmersion (O.f i) (p.obj W).left.property⟩
       f := fun i => ObjectProperty.homMk (O.f i) }
-  have hVaff : ∀ j, IsAffine (B.inclusion.obj (V.X j)) := fun j => by
-    change IsAffine (Spec ((B.inclusion.obj (p.obj W).left).affineOpenCover.X j.down))
-    exact isAffine_Spec _
+  have hVaff : ∀ j, AlgebraicGeometry.IsAffine (B.inclusion.obj (V.X j)) := fun j => by
+    change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec ((B.inclusion.obj (p.obj W).left).affineOpenCover.X j.down))
+    exact AlgebraicGeometry.isAffine_Spec _
   let Vobj (j : V.I₀) : BigFppfOver B S hS := Over.mk (V.f j ≫ (p.obj W).hom)
   let vmap (j : V.I₀) : Vobj j ⟶ p.obj W := Over.homMk (V.f j)
   have hBcover : Sieve.ofArrows Vobj vmap ∈
       BigFppfOver.baseOverTopology B S hS .zariski (p.obj W) := by
     have hZ : IsZariskiCovering (⟨(p.obj W).left, V⟩ : Covering B.Schemes) := by
-      change (V.map B.inclusion).presieve₀ ∈ Scheme.zariskiPrecoverage _
+      change (V.map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage _
       simpa [V, PreZeroHypercover.map] using O.mem₀
     obtain ⟨⟨T', E'⟩, hE', hbase, hfamily⟩ :=
       B.zariskiCovering_has_representative ⟨(p.obj W).left, V⟩ hZ
     change (p.obj W).left = T' at hbase
     cases hbase
     have hgen : Sieve.generate V.presieve₀ ∈ B.zariskiTopology (p.obj W).left := by
-      rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent
-        (show PreZeroHypercover.CombinatoriallyEquivalent V E' by simpa using hfamily)]
+      rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent
+        (show CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent V E' by simpa using hfamily)]
       exact Precoverage.generate_mem_toGrothendieck ⟨E', rfl, hE'⟩
     let Vover : PreZeroHypercover.{u + 1} (p.obj W) := ⟨V.I₀, Vobj, vmap⟩
     change Sieve.generate Vover.presieve₀ ∈ B.zariskiTopology.over (B.obj hS) (p.obj W)
@@ -197,7 +199,7 @@ theorem hasEnoughObjects_isAffine :
       (fun Z g hg => ?_) hcov
     obtain ⟨j, a, rfl⟩ := (Sieve.mem_ofArrows_iff _ _ _).1 hg
     exact (Sieve.mem_ofArrows_iff _ _ _).2 ⟨j.down, a, rfl⟩
-  · change IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (y ⟨i⟩)))
+  · change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (y ⟨i⟩)))
     rw [hdom ⟨i⟩]
     exact hVaff ⟨i⟩
 
@@ -208,7 +210,7 @@ vanishing of `LQCoh^fbc`, at module universe `u + 1`): if the cohomology sheaves
 theorem isIso_hypercohomologyEdge_app_of_sheafFlatBaseChange
     (K : DerivedCategory (SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳)))
     (hK : DerivedCategoryB.derivedCategoryB (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳) K)
-    (y : 𝒳.val.val.obj) (hy : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y)))
+    (y : 𝒳.val.val.obj) (hy : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y)))
     (q : ℤ) :
     IsIso ((hypercohomologyEdge.{_, _, _, u + 1, u + 1} (ambientRingStructureSheaf B S hS 𝒳) y
       q).app K) :=
@@ -224,9 +226,9 @@ private theorem isIso_homEquiv_symm_homology_derivedSectionsRestrict
     (K : DerivedCategory (SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳)))
     (hK : DerivedCategoryB.derivedCategoryB (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳) K)
     {x x' : 𝒳.val.val.obj} (a : x ⟶ x')
-    (hx : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)))
-    (hx' : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x')))
-    (ha : Flat (B.inclusion.map (𝒳.val.val.p.map a).left))
+    (hx : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)))
+    (hx' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x')))
+    (ha : AlgebraicGeometry.Flat (B.inclusion.map (𝒳.val.val.p.map a).left))
     [PreservesFiniteLimits (ModuleCat.restrictScalars.{u + 1}
       ((ambientRingStructureSheaf B S hS 𝒳).obj.map a.op).hom)]
     [PreservesFiniteColimits (ModuleCat.restrictScalars.{u + 1}
@@ -286,9 +288,9 @@ theorem isIso_derivedSectionsBaseChange_of_flat
     (K : DerivedCategory (SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳)))
     (hK : DerivedCategoryB.derivedCategoryB (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳) K)
     {x x' : 𝒳.val.val.obj} (a : x ⟶ x')
-    (hx : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)))
-    (hx' : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x')))
-    (ha : Flat (B.inclusion.map (𝒳.val.val.p.map a).left)) :
+    (hx : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)))
+    (hx' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x')))
+    (ha : AlgebraicGeometry.Flat (B.inclusion.map (𝒳.val.val.p.map a).left)) :
     IsIso (derivedSectionsBaseChange B S hS 𝒳 a K) := by
   let O := ambientRingStructureSheaf B S hS 𝒳
   have : PreservesFiniteLimits (ModuleCat.restrictScalars.{u + 1} (O.obj.map a.op).hom) :=
@@ -306,3 +308,4 @@ end FlatCase
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

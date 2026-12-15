@@ -136,10 +136,11 @@ exactly as strong as Stacks'. Nothing downstream of that composite sees the diff
 * [Stacks Project, Tag 0FQD](https://stacks.math.columbia.edu/tag/0FQD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 universe u
 
@@ -347,3 +348,4 @@ end PropertyIFiltration
 end DifferentialGradedModule
 
 end
+end Stacks

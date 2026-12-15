@@ -56,13 +56,15 @@ no `@[stacks 0F0I]` tag, since it takes both inputs as hypotheses.
 * [Stacks Project, Tag 0DDW](https://stacks.math.columbia.edu/tag/0DDW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigPHSite
 
@@ -88,19 +90,19 @@ public theorem exists_properRefinement (U : B.Schemes) (R : Presieve U)
     (hR : R ∈ B.precoverage U) :
     ∃ S : Presieve U, S ∈ (phAssociatedBigEtaleSite B).precoverage U ∧
       ∀ ⦃V : B.Schemes⦄ (v : V ⟶ U), S v →
-        ∃ (W : B.Schemes) (f : W ⟶ V), IsProper (B.inclusion.map f) ∧
+        ∃ (W : B.Schemes) (f : W ⟶ V), AlgebraicGeometry.IsProper (B.inclusion.map f) ∧
           Presieve.singleton f ∈ B.precoverage V ∧
           ∃ T : Presieve W, T ∈ (phAssociatedBigEtaleSite B).precoverage W ∧
             T.FactorsThruAlong R (f ≫ v) :=
   (phAssociatedBigEtaleSite B).exists_properRefinement_of_affine B.precoverage fun O hO => by
     obtain ⟨E, rfl, hE⟩ := hR
     have hph : IsPHCovering (E.map B.inclusion).X (E.map B.inclusion).f := hE.1
-    have : IsAffine O.toScheme := hO
+    have : AlgebraicGeometry.IsAffine O.toScheme := hO
     obtain ⟨𝒰, h𝒰, ⟨ψ⟩⟩ := hph.2 O hO
     obtain ⟨W₀, p, j, hp, hps, hj, hcov, hcomp⟩ := h𝒰.exists_presentation
     have := hp
     have := hps
-    have hW : W₀.size < B.cutoff := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact p
+    have hW : (AlgebraicGeometry.Scheme.size W₀) < B.cutoff := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact p
       (Scheme.size_lt_of_isOpenImmersion O.ι U.property)
     let W : B.Schemes := ⟨W₀, hW⟩
     let f : W ⟶ B.obj O.toScheme (Scheme.size_lt_of_isOpenImmersion O.ι U.property) := ⟨p⟩
@@ -110,7 +112,7 @@ public theorem exists_properRefinement (U : B.Schemes) (R : Presieve U)
       rw [← hs, B.mem_precoverage_iff_isPHCovering]
       exact (surjective_proper_isPHCovering p).reindex Equiv.punitEquivPUnit
     · let s : E.I₀ := ψ.s₀ k
-      let h : 𝒰.X k ⟶ pullback (B.inclusion.map (E.f s)) O.ι := ψ.h₀ k
+      let h : 𝒰.X k ⟶ Limits.pullback (B.inclusion.map (E.f s)) O.ι := ψ.h₀ k
       have hw : h ≫ pullback.snd (B.inclusion.map (E.f s)) O.ι = 𝒰.f k := ψ.w₀ k
       refine ⟨E.X s, E.f s, Presieve.ofArrows.mk _,
         h ≫ pullback.fst (B.inclusion.map (E.f s)) O.ι, ?_⟩
@@ -139,10 +141,10 @@ direct images along proper morphisms of Stacks 0DDJ (2), from which (0EZ7) is de
 Stacks 0DDD (1)
 (proved, `AlgebraicGeometry.SmallEtale.torsionSheafProperty_rightDerived_smallPushforward`). -/
 public def phEtaleCohomologyComparison (B : BigPHSite.{u})
-    (h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
-      (sq : IsPullback g' f' f g), IsProper f →
+    (h0A3U : ∀ {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+      (sq : IsPullback g' f' f g), AlgebraicGeometry.IsProper f →
         IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w))
-    (h095T : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f],
+    (h095T : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsProper f],
       Stacks.EtaleCohomology.CohomologyCommutesWithBaseChange.{u, 0} f) :
     Stacks.ComparingTopologies.CohomologyComparison (phAssociatedBigEtaleSite B).Scheme :=
   properEtaleCohomologyComparison (phAssociatedBigEtaleSite B) B.precoverage
@@ -155,10 +157,10 @@ public def phEtaleCohomologyComparison (B : BigPHSite.{u})
 section Fields
 
 variable (B : BigPHSite.{u})
-  (h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
-    (sq : IsPullback g' f' f g), IsProper f →
+  (h0A3U : ∀ {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+    (sq : IsPullback g' f' f g), AlgebraicGeometry.IsProper f →
       IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w))
-  (h095T : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f],
+  (h095T : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsProper f],
     Stacks.EtaleCohomology.CohomologyCommutesWithBaseChange.{u, 0} f)
 
 /-- The finer topology of `phEtaleCohomologyComparison` is the ph topology of `B`. -/
@@ -176,7 +178,7 @@ public theorem phEtaleCohomologyComparison_coarseCoverage :
 @[simp]
 public theorem phEtaleCohomologyComparison_morphismProperty :
     (phEtaleCohomologyComparison B h0A3U h095T).morphismProperty =
-      fun _ _ f => IsProper ((phAssociatedBigEtaleSite B).inclusion.map f) := rfl
+      fun _ _ f => AlgebraicGeometry.IsProper ((phAssociatedBigEtaleSite B).inclusion.map f) := rfl
 
 /-- The class `𝒜'_X` of `phEtaleCohomologyComparison` consists of the sheaves `π_X⁻¹F` with `F` a
 torsion abelian sheaf on `X_étale`. -/
@@ -191,3 +193,4 @@ end Fields
 end AlgebraicGeometry
 
 end
+end Stacks

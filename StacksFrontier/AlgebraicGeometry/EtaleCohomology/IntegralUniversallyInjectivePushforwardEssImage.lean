@@ -96,7 +96,7 @@ public theorem smallEtalePushforwardAb_essImage_iff_of_isClosedImmersion {Z W : 
 scheme at which some geometric stalk of the sheaf is nonzero. -/
 public def smallEtaleSupportAb {Y : Scheme.{u}} (F : Sheaf (smallEtaleTopology Y) Ab.{u + 1}) :
     Set Y :=
-  {y | ∃ s : GeometricPoint Y, s.LiesOver y ∧ ¬ IsZero ((smallEtaleStalkAb s.hom).obj F)}
+  {y | ∃ s : AlgebraicGeometry.GeometricPoint Y, s.LiesOver y ∧ ¬ IsZero ((smallEtaleStalkAb s.hom).obj F)}
 
 /-- An abelian sheaf on the small étale site of `Y` restricts to zero on an open subscheme `U`
 exactly when its support is disjoint from `U`. -/
@@ -119,23 +119,23 @@ public theorem isZero_smallEtalePullbackAb_iff_smallEtaleSupportAb_subset_compl 
     rwa [IsOpenImmersion.lift_fac _ _ hrange] at hstalk
   · intro hsupp
     refine isZero_of_geometricStalkAb_family
-      (fun t : U.toScheme => U.toScheme.algClosedPointHom t) ?_ fun t => ?_
+      (fun t : U.toScheme => (AlgebraicGeometry.Scheme.algClosedPointHom U.toScheme t)) ?_ fun t => ?_
     · ext x
       simp only [Set.mem_iUnion, Set.mem_range, Set.mem_univ, iff_true]
-      exact ⟨x, default, Scheme.algClosedPointHom_apply _ x _⟩
+      exact ⟨x, default, AlgebraicGeometry.Scheme.algClosedPointHom_apply _ x _⟩
     · refine IsZero.of_iso ?_
-        ((smallEtalePullbackStalkAbIso U.ι (U.toScheme.algClosedPointHom t)).app F)
+        ((smallEtalePullbackStalkAbIso U.ι ((AlgebraicGeometry.Scheme.algClosedPointHom U.toScheme t))).app F)
       by_contra hns
       have hmem : U.ι.base t ∈ smallEtaleSupportAb F :=
-        ⟨⟨_, U.toScheme.algClosedPointHom t ≫ U.ι⟩, by
-          simp [GeometricPoint.LiesOver], hns⟩
+        ⟨⟨_, (AlgebraicGeometry.Scheme.algClosedPointHom U.toScheme t) ≫ U.ι⟩, by
+          simp [AlgebraicGeometry.GeometricPoint.LiesOver], hns⟩
       exact hsupp hmem (by rw [← Scheme.Opens.range_ι]; exact ⟨t, rfl⟩)
 
 /-! ### The proposition -/
 
 section WholeStatement
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [UniversallyInjective f]
+variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [AlgebraicGeometry.UniversallyInjective f]
 
 /-- An abelian sheaf on `Y_étale` lies in the essential image of direct image along an integral
 universally injective morphism exactly when its restriction to the open complement of `f(X)`

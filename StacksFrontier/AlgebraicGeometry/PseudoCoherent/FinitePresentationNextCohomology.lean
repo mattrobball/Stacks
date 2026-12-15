@@ -71,11 +71,13 @@ space universe of the ringed space agree.
 * [The Stacks Project, Lemma 20.46.3 (08C6)](https://stacks.math.columbia.edu/tag/08C6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect _root_.AlgebraicGeometry
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 universe u v₁ u₁
 
@@ -94,28 +96,28 @@ public theorem exists_isFinite_presentation_map {C' : Type*} [Category C']
     {J' : GrothendieckTopology C'} {S : Sheaf J' RingCat.{u}} [HasSheafify J' AddCommGrpCat.{u}]
     [J'.WEqualsLocallyBijective AddCommGrpCat.{u}]
     (F : SheafOfModules.{u} R ⥤ SheafOfModules.{u} S) [PreservesColimitsOfSize.{u, u} F]
-    (η : unit S ≅ F.obj (unit R)) {M : SheafOfModules.{u} R}
+    (η : _root_.SheafOfModules.unit S ≅ F.obj (_root_.SheafOfModules.unit R)) {M : SheafOfModules.{u} R}
     (h : ∃ p : M.Presentation, p.IsFinite) : ∃ p : (F.obj M).Presentation, p.IsFinite := by
   obtain ⟨p, hp⟩ := h
   have hgen : Finite p.generators.I := hp.isFiniteType_generators.finite
   have hrel : Finite p.relations.I := hp.isFiniteType_relations.finite
   exact ⟨p.map F η,
-    { isFiniteType_generators := ⟨by simpa only [Presentation.map_generators_I] using hgen⟩
-      isFiniteType_relations := ⟨by simpa only [Presentation.map_relations_I] using hrel⟩ }⟩
+    { isFiniteType_generators := ⟨by simpa only [_root_.SheafOfModules.Presentation.map_generators_I] using hgen⟩
+      isFiniteType_relations := ⟨by simpa only [_root_.SheafOfModules.Presentation.map_relations_I] using hrel⟩ }⟩
 
 /-- **The cokernel of a morphism between direct summands of finite free modules is finitely
 presented.** If `A` is a retract of the free module on a finite index type `K` and `B` is a retract
 of the free module on a finite index type `I`, then the cokernel of any `f : A ⟶ B` admits a finite
 presentation. -/
 public theorem exists_isFinite_presentation_cokernel_of_retract {A B : SheafOfModules.{u} R}
-    {I K : Type u} [Finite I] [Finite K] (a : Retract A (free (R := R) K))
-    (b : Retract B (free (R := R) I)) (f : A ⟶ B) :
+    {I K : Type u} [Finite I] [Finite K] (a : Retract A (_root_.SheafOfModules.free (R := R) K))
+    (b : Retract B (_root_.SheafOfModules.free (R := R) I)) (f : A ⟶ B) :
     ∃ p : (cokernel f).Presentation, p.IsFinite := by
-  let h₁ : free (R := R) K ⟶ free (R := R) I := a.r ≫ f ≫ b.i
-  let h₂ : free (R := R) I ⟶ free (R := R) I := 𝟙 _ - b.r ≫ b.i
-  let h : free (R := R) (K ⊕ I) ⟶ free (R := R) I :=
-    (freeSumIso (R := R) K I).inv ≫ coprod.desc h₁ h₂
-  let g : free (R := R) I ⟶ cokernel f := b.r ≫ cokernel.π f
+  let h₁ : _root_.SheafOfModules.free (R := R) K ⟶ _root_.SheafOfModules.free (R := R) I := a.r ≫ f ≫ b.i
+  let h₂ : _root_.SheafOfModules.free (R := R) I ⟶ _root_.SheafOfModules.free (R := R) I := 𝟙 _ - b.r ≫ b.i
+  let h : _root_.SheafOfModules.free (R := R) (K ⊕ I) ⟶ _root_.SheafOfModules.free (R := R) I :=
+    (_root_.SheafOfModules.freeSumIso (R := R) K I).inv ≫ coprod.desc h₁ h₂
+  let g : _root_.SheafOfModules.free (R := R) I ⟶ cokernel f := b.r ≫ cokernel.π f
   have hcg : coprod.desc h₁ h₂ ≫ g = 0 := by
     refine coprod.hom_ext ?_ ?_
     · rw [coprod.inl_desc_assoc, comp_zero]
@@ -127,18 +129,18 @@ public theorem exists_isFinite_presentation_cokernel_of_retract {A B : SheafOfMo
       rw [Preadditive.sub_comp, Category.id_comp, Category.assoc,
         ← Category.assoc b.i b.r, b.retract, Category.id_comp, sub_self]
   have hg : h ≫ g = 0 := by
-    change (freeSumIso (R := R) K I).inv ≫ coprod.desc h₁ h₂ ≫ g = 0
+    change (_root_.SheafOfModules.freeSumIso (R := R) K I).inv ≫ coprod.desc h₁ h₂ ≫ g = 0
     rw [hcg, comp_zero]
-  have hdesc {Z : SheafOfModules.{u} R} (k : free (R := R) I ⟶ Z) (hk : h ≫ k = 0) :
+  have hdesc {Z : SheafOfModules.{u} R} (k : _root_.SheafOfModules.free (R := R) I ⟶ Z) (hk : h ≫ k = 0) :
       coprod.desc h₁ h₂ ≫ k = 0 :=
-    (cancel_epi (freeSumIso (R := R) K I).inv).1 (by simpa [h, Category.assoc] using hk)
-  have hfk_of {Z : SheafOfModules.{u} R} (k : free (R := R) I ⟶ Z) (hk : h ≫ k = 0) :
+    (cancel_epi (_root_.SheafOfModules.freeSumIso (R := R) K I).inv).1 (by simpa [h, Category.assoc] using hk)
+  have hfk_of {Z : SheafOfModules.{u} R} (k : _root_.SheafOfModules.free (R := R) I ⟶ Z) (hk : h ≫ k = 0) :
       f ≫ b.i ≫ k = 0 := by
     refine (cancel_epi a.r).1 ?_
     have hh : coprod.inl ≫ coprod.desc h₁ h₂ ≫ k = 0 := by rw [hdesc k hk, comp_zero]
     rw [coprod.inl_desc_assoc] at hh
     simpa [h₁] using hh
-  have hfactor {Z : SheafOfModules.{u} R} (k : free (R := R) I ⟶ Z) (hk : h ≫ k = 0) :
+  have hfactor {Z : SheafOfModules.{u} R} (k : _root_.SheafOfModules.free (R := R) I ⟶ Z) (hk : h ≫ k = 0) :
       k = b.r ≫ b.i ≫ k := by
     have hr : coprod.inr ≫ coprod.desc h₁ h₂ ≫ k = 0 := by rw [hdesc k hk, comp_zero]
     rw [coprod.inr_desc_assoc] at hr
@@ -162,15 +164,16 @@ public theorem exists_isFinite_presentation_cokernel_of_retract {A B : SheafOfMo
             dsimp [g]
             rw [Category.assoc, cokernel.π_desc]
             exact hfactor k hk)
-  refine ⟨presentationOfIsCokernelFree h g hg hcol, ?_, ?_⟩
-  · exact ⟨by simpa [presentationOfIsCokernelFree, generatorsOfIsCokernelFree] using
+  refine ⟨_root_.SheafOfModules.presentationOfIsCokernelFree h g hg hcol, ?_, ?_⟩
+  · exact ⟨by simpa [_root_.SheafOfModules.presentationOfIsCokernelFree, _root_.SheafOfModules.generatorsOfIsCokernelFree] using
       (inferInstance : Finite I)⟩
-  · exact ⟨by simpa [presentationOfIsCokernelFree, relationsOfIsCokernelFree,
-      generatorsOfIsCokernelFree] using (inferInstance : Finite (K ⊕ I))⟩
+  · exact ⟨by simpa [_root_.SheafOfModules.presentationOfIsCokernelFree, _root_.SheafOfModules.relationsOfIsCokernelFree,
+      _root_.SheafOfModules.generatorsOfIsCokernelFree] using (inferInstance : Finite (K ⊕ I))⟩
 
 end SheafOfModules
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 universe u d
 
@@ -293,3 +296,4 @@ public theorem isFinitePresentation_homology_of_isPseudoCoherentFrom
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

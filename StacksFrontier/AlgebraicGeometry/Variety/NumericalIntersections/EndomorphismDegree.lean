@@ -36,18 +36,20 @@ coefficients.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.SheafOfModules.Invertible (tensorPower)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X Z : Scheme.{u}}
+variable (k : Type u) [Field k] {X Z : AlgebraicGeometry.Scheme.{u}}
 
 /-- The intersection number transported along an equality of structure morphisms. -/
-theorem intersectionNumber_congr_base {f f' : X ⟶ Spec (.of k)} [IsProper f] [IsProper f']
-    (h : f = f') (i : Z ⟶ X) [IsClosedImmersion i] (d : ℕ) (hd : topologicalKrullDim Z ≤ d)
+theorem intersectionNumber_congr_base {f f' : X ⟶ AlgebraicGeometry.Spec (.of k)} [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsProper f']
+    (h : f = f') (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (d : ℕ) (hd : topologicalKrullDim Z ≤ d)
     (L : Fin d → X.Modules) [∀ q,
         SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L q)] :
     intersectionNumber k f i d hd L = intersectionNumber k f' i d hd L := by
@@ -102,12 +104,12 @@ Then `deg(f) = m ^ d`.
 This is the degree computation of [Stacks, Tag 0BFG]: [Stacks, Tag 0BEX] gives
 `deg_{f^*𝓝}(X) = deg(f) deg_𝓝(X)`, the left side is `m ^ d deg_𝓝(X)`, and `deg_𝓝(X) > 0` by
 [Stacks, Tag 0BEV]. -/
-theorem degreeOver_eq_pow_of_pullback_iso_tensorPower (p : X ⟶ Spec (.of k)) [IsVariety k p]
-    [IsProper p] (f : X ⟶ X) [IsFinite f] [IsDominant f] (hf : f ≫ p = p) (d : ℕ)
+theorem degreeOver_eq_pow_of_pullback_iso_tensorPower (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsVariety k p]
+    [AlgebraicGeometry.IsProper p] (f : X ⟶ X) [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.IsDominant f] (hf : f ≫ p = p) (d : ℕ)
     (hd : topologicalKrullDim X = d) (N : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N]
     (hN : Scheme.Modules.IsAmple X N) (m : ℕ)
-    (e : (Scheme.Modules.pullback f).obj N ≅
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback f).obj N ≅
         tensorPower X.presheaf X.ringCatSheaf.property N (m : ℤ)) :
     degreeOver f = m ^ d := by
   have : IsVariety k (f ≫ p) := by rw [hf]; infer_instance
@@ -136,7 +138,7 @@ theorem degreeOver_eq_pow_of_pullback_iso_tensorPower (p : X ⟶ Spec (.of k)) [
   have h0BEX := degreeWithRespectTo_pullback_of_isFinite k p f d hd N hN
   rw [degreeWithRespectTo_eq_selfIntersectionNumber,
     degreeWithRespectTo_eq_selfIntersectionNumber] at h0BEX
-  have h1 : selfIntersectionNumber k (f ≫ p) (𝟙 X) d hd.le ((Scheme.Modules.pullback f).obj N) =
+  have h1 : selfIntersectionNumber k (f ≫ p) (𝟙 X) d hd.le ((AlgebraicGeometry.Scheme.Modules.pullback f).obj N) =
       selfIntersectionNumber k p (𝟙 X) d hd.le
         (tensorPower X.presheaf X.ringCatSheaf.property N (m : ℤ)) :=
     (intersectionNumber_congr_base k hf (𝟙 X) d hd.le _).trans
@@ -149,3 +151,4 @@ theorem degreeOver_eq_pow_of_pullback_iso_tensorPower (p : X ⟶ Spec (.of k)) [
   exact_mod_cast this.symm
 
 end AlgebraicGeometry
+end Stacks

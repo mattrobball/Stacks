@@ -56,14 +56,16 @@ that is `AlgebraicGeometry.RingedSite.Hom.sectionsComparison`, and `app_moduleAd
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPullback
+open _root_.CategoryTheory Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPullback
   Stacks.Sheaves.ToposPushforward
 
 universe w v u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget RingCat.{w})] [J.HasSheafCompose (forget AddCommGrpCat.{w})]
@@ -99,8 +101,8 @@ sites are the sections over `u(Z)`: the direct image is restriction along `u`, s
 of the direct image with the sections functor at `Z` is the sections functor at `u(Z)`, on the
 nose. -/
 def Hom.sectionsComparison (Z : Y.Cᵒᵖ) :
-    (f.toposHom.pushforward ⋙ Sheaf.sectionsFunctor Y.J Z) ⟶
-      Sheaf.sectionsFunctor X.J (f.u.op.obj Z) where
+    (f.toposHom.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor Y.J Z) ⟶
+      CategoryTheory.Sheaf.sectionsFunctor X.J (f.u.op.obj Z) where
   app _ := 𝟙 _
   naturality _ _ _ := rfl
 
@@ -119,11 +121,11 @@ def Hom.pushforwardToposObjIso
     f.ringedToposHom.pushforwardModules.obj F ≅
       f.toRingedToposSiteHom.pushforwardTopos.obj F where
   hom := ofSheafHom.{u, u, u} (𝟙 _)
-    (fun Z x y ↦ Sheaf.app_moduleAddObj _ F (f.sectionsComparison Z) x y)
-    (fun Z _ x ↦ Sheaf.app_moduleSMulObj _ F (f.sectionsComparison Z) _ x)
+    (fun Z x y ↦ CategoryTheory.Sheaf.app_moduleAddObj _ F (f.sectionsComparison Z) x y)
+    (fun Z _ x ↦ CategoryTheory.Sheaf.app_moduleSMulObj _ F (f.sectionsComparison Z) _ x)
   inv := ofSheafHom.{u, u, u} (𝟙 _)
-    (fun Z x y ↦ (Sheaf.app_moduleAddObj _ F (f.sectionsComparison Z) x y).symm)
-    (fun Z _ x ↦ (Sheaf.app_moduleSMulObj _ F (f.sectionsComparison Z) _ x).symm)
+    (fun Z x y ↦ (CategoryTheory.Sheaf.app_moduleAddObj _ F (f.sectionsComparison Z) x y).symm)
+    (fun Z _ x ↦ (CategoryTheory.Sheaf.app_moduleSMulObj _ F (f.sectionsComparison Z) _ x).symm)
   hom_inv_id := hom_ext_moduleSheafFunctor.{u, u, u} rfl
   inv_hom_id := hom_ext_moduleSheafFunctor.{u, u, u} rfl
 
@@ -177,7 +179,7 @@ of `u`, and a morphism of ringed sites is the same two data together with the st
 property. -/
 def Hom.ofRingedToposSiteHom {X' Y' : AlgebraicGeometry.RingedSite.{u, u, u}}
     (g : AlgebraicGeometry.RingedToposSiteHom X' Y')
-    (hmos : g.u.IsMorphismOfSites Y'.J X'.J) :
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites g.u Y'.J X'.J)) :
     RingedSite.Hom X' Y' where
   u := g.u
   isMorphismOfSites := hmos
@@ -189,10 +191,11 @@ def Hom.ofRingedToposSiteHom {X' Y' : AlgebraicGeometry.RingedSite.{u, u, u}}
 theorem Hom.toRingedToposSiteHom_ofRingedToposSiteHom
     {X' Y' : AlgebraicGeometry.RingedSite.{u, u, u}}
     (g : AlgebraicGeometry.RingedToposSiteHom X' Y')
-    (hmos : g.u.IsMorphismOfSites Y'.J X'.J) :
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites g.u Y'.J X'.J)) :
     (Hom.ofRingedToposSiteHom g hmos).toRingedToposSiteHom = g :=
   rfl
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

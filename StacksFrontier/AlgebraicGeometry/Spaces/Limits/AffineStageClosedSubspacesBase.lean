@@ -26,40 +26,42 @@ here. No `@[stacks]` attribute is attached.
 * [Stacks Project, Tag 07SQ](https://stacks.math.columbia.edu/tag/07SQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Stacks 07SQ for a directed family of closed subspaces of a quasi-compact separated algebraic
 space over `S`, deduced from the same statement over the terminal scheme, `htm`. -/
 theorem exists_isAffineSpace_of_closedSubspaces_of_terminal
-    (htm : ∀ (Y : AlgebraicSpaces B (⊤_ Scheme.{u}) B.contains_terminal)
-      (_ : IsQuasiCompactSpace B (⊤_ Scheme.{u}) B.contains_terminal Y.obj)
-      (_ : IsAbsolutelySeparated B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal Y.obj)
+    (htm : ∀ (Y : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)
+      (_ : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Y.obj)
+      (_ : IsAbsolutelySeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal Y.obj)
       {ι : Type u} [Preorder ι] [IsDirected ι (· ≤ ·)] (i₀ : ι)
-      (Z : ι → ClosedSubspaces B (⊤_ Scheme.{u}) B.contains_terminal Y.obj)
+      (Z : ι → ClosedSubspaces B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Y.obj)
       (_ : ∀ ⦃i j⦄, i ≤ j → (Z j).val ≤ (Z i).val)
-      (_ : IsAffineSpace B (⊤_ Scheme.{u}) B.contains_terminal (⨅ i, (Z i).val).toFunctor),
-      ∃ i, i₀ ≤ i ∧ IsAffineSpace B (⊤_ Scheme.{u}) B.contains_terminal (Z i).val.toFunctor)
+      (_ : IsAffineSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal (⨅ i, (Z i).val).toFunctor),
+      ∃ i, i₀ ≤ i ∧ IsAffineSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal (Z i).val.toFunctor)
     (Y : AlgebraicSpaces B S hS) (hYqc : IsQuasiCompactSpace B S hS Y.obj)
     (hYsep : IsAbsolutelySeparated B S hS B.contains_terminal Y.obj)
     {ι : Type u} [Preorder ι] [IsDirected ι (· ≤ ·)] (i₀ : ι)
     (Z : ι → ClosedSubspaces B S hS Y.obj) (hZ : ∀ ⦃i j⦄, i ≤ j → (Z j).val ≤ (Z i).val)
     (haff : IsAffineSpace B S hS (⨅ i, (Z i).val).toFunctor) :
     ∃ i, i₀ ≤ i ∧ IsAffineSpace B S hS (Z i).val.toFunctor := by
-  have hT : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
+  have hT : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
   obtain ⟨Z', hZ', hstage, ⟨hinf⟩⟩ :=
     exists_closedSubspaces_viewOverIntegers B S hS hT Y Z hZ
-  let Y' : AlgebraicSpaces B (⊤_ Scheme.{u}) hT :=
+  let Y' : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hT :=
     ⟨viewOverIntegers B S hS hT Y.obj,
       isAlgebraicSpace_relocalize B (B.obj hS) (B.obj hT) ⟨terminal.from S⟩ _ Y.property⟩
-  have haff' : IsAffineSpace B (⊤_ Scheme.{u}) hT (⨅ i, (Z' i).val).toFunctor :=
+  have haff' : IsAffineSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hT (⨅ i, (Z' i).val).toFunctor :=
     ((isAffineSpace_viewOverIntegers_iff B S hS hT).2 haff).of_iso hinf.symm
   obtain ⟨i, hi, hiaff⟩ := htm Y' (isQuasiCompactSpace_relocalize B S hS hT _ hYqc)
     ((isAbsolutelySeparated_viewOverIntegers_iff B S hS hT Y.obj).2 hYsep) i₀ Z' hZ' haff'
@@ -69,3 +71,4 @@ theorem exists_isAffineSpace_of_closedSubspaces_of_terminal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

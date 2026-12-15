@@ -31,24 +31,26 @@ and descend along, the atlas of a presentation (Stacks 0262 (3)).
 * [Stacks Project, Tag 0263](https://stacks.math.columbia.edu/tag/0263)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0263, from a given atlas.** The presentation of an algebraic space attached to a
 surjective étale atlas `a : U ⟶ F`, with relation the fibre product `U ×_F U`. -/
 def atlasPresentation (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F)
     (hasurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a)
     (haetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a) :
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a) :
     Presentation B S hS F hF :=
   let hf : yoneda.relativelyRepresentable a := haetale.1
   let R := hf.pullback a
@@ -97,7 +99,7 @@ abbrev presentationOverChartSnd : presentationOverChartScheme f P Q ⟶ P.U :=
 /-- The atlas `U_P ×_G U_Q ⟶ U_P ⟶ F` is étale. -/
 theorem etale_presentationOverChart :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)))
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)))
       (yoneda.map (presentationOverChartSnd f P Q) ≫ P.toSpace) :=
   etale_comp_of_scheme B S hS _ _
     (Q.etale.2 (P.toSpace ≫ f) (Q.etale.rep.fst _) (Q.etale.rep.snd _) (Q.etale.rep.isPullback _))
@@ -106,12 +108,12 @@ theorem etale_presentationOverChart :
 /-- The atlas `U_P ×_G U_Q ⟶ U_P ⟶ F` is surjective. -/
 theorem surjective_presentationOverChart :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)))
       (yoneda.map (presentationOverChartSnd f P Q) ≫ P.toSpace) := by
   have := inverseImage_isStableUnderBaseChange B S hS
-    (inferInstance : MorphismProperty.IsStableUnderBaseChange (@Surjective.{u}))
+    (inferInstance : MorphismProperty.IsStableUnderBaseChange (@AlgebraicGeometry.Surjective.{u}))
   have := inverseImage_isStableUnderComposition B S hS
-    (inferInstance : MorphismProperty.IsMultiplicative (@Surjective.{u})).toIsStableUnderComposition
+    (inferInstance : MorphismProperty.IsMultiplicative (@AlgebraicGeometry.Surjective.{u})).toIsStableUnderComposition
   refine MorphismProperty.comp_mem _ _ _ ((presheaf_yoneda_map_iff B S hS inferInstance _).2 ?_)
     P.surjective
   exact Q.surjective.2 (P.toSpace ≫ f) (Q.etale.rep.fst _) (Q.etale.rep.snd _)
@@ -196,3 +198,4 @@ theorem presentation_toSpace_hom_ext {a b : F ⟶ G}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

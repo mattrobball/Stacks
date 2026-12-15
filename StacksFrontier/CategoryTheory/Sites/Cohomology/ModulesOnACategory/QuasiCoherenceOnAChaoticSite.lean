@@ -79,14 +79,14 @@ variable {D : Type*} [Category D] {E : Type*} [Category E]
 every morphism `X ⟶ G.obj Z` factors as `g` followed by `G` applied to a unique morphism
 `Y ⟶ Z`.  Equivalently, `Y` together with `g` represents the value at `X` of a left adjoint of
 `G`, whether or not that adjoint exists globally. -/
-def IsUniversalArrow (G : E ⥤ D) {X : D} {Y : E} (g : X ⟶ G.obj Y) : Prop :=
+def _root_.Stacks.CategoryTheory.Functor.IsUniversalArrow (G : E ⥤ D) {X : D} {Y : E} (g : X ⟶ G.obj Y) : Prop :=
   ∀ Z : E, Function.Bijective (fun f : Y ⟶ Z ↦ g ≫ G.map f)
 
 /-- Under an adjunction `L ⊣ G`, a morphism `g : X ⟶ G.obj Y` is a universal arrow exactly
 when its adjoint transpose `L.obj X ⟶ Y` is an isomorphism. -/
-theorem isUniversalArrow_iff_isIso {L : D ⥤ E} {G : E ⥤ D} (adj : L ⊣ G) {X : D} {Y : E}
+theorem _root_.Stacks.CategoryTheory.Functor.isUniversalArrow_iff_isIso {L : D ⥤ E} {G : E ⥤ D} (adj : L ⊣ G) {X : D} {Y : E}
     (g : X ⟶ G.obj Y) :
-    G.IsUniversalArrow g ↔ IsIso ((adj.homEquiv X Y).symm g) := by
+    (Stacks.CategoryTheory.Functor.IsUniversalArrow G g) ↔ IsIso ((adj.homEquiv X Y).symm g) := by
   rw [isIso_iff_coyoneda_map_bijective]
   refine forall_congr' fun Z ↦ ?_
   rw [← Equiv.comp_bijective (e := adj.homEquiv X Z)]
@@ -97,10 +97,10 @@ theorem isUniversalArrow_iff_isIso {L : D ⥤ E} {G : E ⥤ D} (adj : L ⊣ G) {
 
 /-- Universality is invariant under isomorphisms of the source and of the target, provided the
 two universal arrows are compatible with them. -/
-theorem IsUniversalArrow.of_iso {G : E ⥤ D} {X X' : D} {Y Y' : E} {g : X ⟶ G.obj Y}
+theorem _root_.Stacks.CategoryTheory.Functor.IsUniversalArrow.of_iso {G : E ⥤ D} {X X' : D} {Y Y' : E} {g : X ⟶ G.obj Y}
     {g' : X' ⟶ G.obj Y'} (eX : X ≅ X') (eY : Y ≅ Y')
-    (he : g ≫ G.map eY.hom = eX.hom ≫ g') (h : G.IsUniversalArrow g) :
-    G.IsUniversalArrow g' := by
+    (he : g ≫ G.map eY.hom = eX.hom ≫ g') (h : (Stacks.CategoryTheory.Functor.IsUniversalArrow G g)) :
+    (Stacks.CategoryTheory.Functor.IsUniversalArrow G g') := by
   intro Z
   have hh := (Iso.homCongr eX (Iso.refl (G.obj Z))).bijective.comp
     ((h Z).comp (Iso.homCongr eY.symm (Iso.refl Z)).bijective)
@@ -123,7 +123,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 `R(V)`-modules, is a universal arrow for restriction of scalars along `R(V) ⟶ R(U)`.  This is
 the base-change condition: it says that `F(U)` is `F(V) ⊗_{R(V)} R(U)`. -/
 private def IsBaseChanged {U V : Cᵒᵖ} (a : V ⟶ U) (F : SheafOfModules.{t} R) : Prop :=
-  (ModuleCat.restrictScalars.{t} (R.obj.map a).hom).IsUniversalArrow (F.val.map a)
+  (CategoryTheory.Functor.IsUniversalArrow (ModuleCat.restrictScalars.{t} (R.obj.map a).hom) (F.val.map a))
 
 /-- Forgetting the sheaf condition preserves zero morphisms. -/
 private instance preservesZeroForget :
@@ -193,7 +193,7 @@ private theorem restrictScalars_map_comp {F G : SheafOfModules.{t} R} (φ : F �
 /-- The base-change condition is invariant under isomorphism. -/
 private theorem isBaseChanged_of_iso {F G : SheafOfModules.{t} R} (e : F ≅ G)
     (h : IsBaseChanged a F) : IsBaseChanged a G :=
-  Functor.IsUniversalArrow.of_iso
+  CategoryTheory.Functor.IsUniversalArrow.of_iso
     ((PresheafOfModules.evaluation R.obj V).mapIso ((SheafOfModules.forget R).mapIso e))
     ((PresheafOfModules.evaluation R.obj U).mapIso ((SheafOfModules.forget R).mapIso e))
     (e.hom.val.naturality a) h
@@ -633,7 +633,7 @@ section Criterion
 /-- A global presentation forces all restriction maps to be base-change maps. -/
 private theorem isBaseChanged_of_hasGlobalPresentation.{u', v', r', m'} {C : Type u'}
     [Category.{v'} C] {J : GrothendieckTopology C} (hJ : J = ⊥) {R : Sheaf J RingCat.{r'}}
-    (G : SheafOfModules.{max u' v' r' m'} R) (hG : G.HasGlobalPresentation)
+    (G : SheafOfModules.{max u' v' r' m'} R) (hG : (Stacks.SheafOfModules.HasGlobalPresentation G))
     {U V : Cᵒᵖ} (a : V ⟶ U) : IsBaseChanged a G := by
   subst hJ
   obtain ⟨I, K, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, q, b, hqb, ⟨hc⟩⟩ := hG
@@ -654,7 +654,7 @@ as well. -/
 private theorem hasGlobalPresentation_of_isBaseChanged.{u', v', r', m'} {C : Type u'}
     [Category.{v'} C] {J : GrothendieckTopology C} (hJ : J = ⊥) {R : Sheaf J RingCat.{r'}}
     (T : C) (hT : IsTerminal T) (G : SheafOfModules.{max u' v' r' m'} R)
-    (hG : ∀ W : C, IsBaseChanged (hT.from W).op G) : G.HasGlobalPresentation := by
+    (hG : ∀ W : C, IsBaseChanged (hT.from W).op G) : (Stacks.SheafOfModules.HasGlobalPresentation G) := by
   subst hJ
   classical
   have hzb := relMap_comp_genMap.{u', v', r', m'} R T hT G
@@ -743,9 +743,9 @@ Unfolded, the right-hand side says that for every `a` and every `R(U)`-module `Z
 theorem isQuasicoherentOnSite_iff_isUniversalArrow.{u', v', r', m'} {C : Type u'}
     [Category.{v'} C] {J : GrothendieckTopology C} (hJ : J = ⊥) {R : Sheaf J RingCat.{r'}}
     (F : SheafOfModules.{max u' v' r' m'} R) :
-    F.IsQuasicoherentOnSite ↔
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) ↔
       ∀ {U V : Cᵒᵖ} (a : V ⟶ U),
-        (ModuleCat.restrictScalars (R.obj.map a).hom).IsUniversalArrow (F.val.map a) := by
+        (CategoryTheory.Functor.IsUniversalArrow (ModuleCat.restrictScalars (R.obj.map a).hom) (F.val.map a)) := by
   subst hJ
   constructor
   · intro hF U V a

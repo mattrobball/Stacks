@@ -104,7 +104,7 @@ together.
 This is what makes a statement about the unit of `j^* ⊣ Rj_*` on the whole derived categories
 usable as the hypothesis `hunit` of the generation step, which is phrased for the adjunction
 restricted to a pair of full subcategories. -/
-theorem isIso_restrictFullyFaithful_unit_app_iff (X : C) :
+theorem _root_.Stacks.CategoryTheory.Adjunction.isIso_restrictFullyFaithful_unit_app_iff (X : C) :
     IsIso ((adj.restrictFullyFaithful hiC hiD comm1 comm2).unit.app X) ↔
       IsIso (adj.unit.app (iC.obj X)) := by
   have key : IsIso (iC.map ((adj.restrictFullyFaithful hiC hiD comm1 comm2).unit.app X)) ↔
@@ -125,11 +125,11 @@ in the subcategory and in the ambient category.** The inclusion of a shift-stabl
 subcategory is fully faithful and commutes with the shift, so a morphism
 `(A.ι.obj K)⟦a⟧ ⟶ A.ι.obj E` is, up to the shift-commutation isomorphism, the image of a unique
 morphism `K⟦a⟧ ⟶ E`, and the two vanish together. -/
-theorem rightOrthogonal_shiftClosure_singleton_ι (A : ObjectProperty C) [A.IsStableUnderShift ℤ]
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.rightOrthogonal_shiftClosure_singleton_ι (A : ObjectProperty C) [A.IsStableUnderShift ℤ]
     {K E : A.FullSubcategory}
     (hK : ((singleton K).shiftClosure ℤ).rightOrthogonal E) :
     ((singleton (A.ι.obj K)).shiftClosure ℤ).rightOrthogonal (A.ι.obj E) := by
-  rw [rightOrthogonal_shiftClosure_ofObj_iff] at hK ⊢
+  rw [Stacks.CategoryTheory.Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff] at hK ⊢
   intro _ a g
   have hpre : A.fullyFaithfulι.preimage
       ((A.ι.commShiftIso (A := ℤ) a).hom.app K ≫ g) = 0 := hK () a _
@@ -161,9 +161,9 @@ theorem isIso_derivedRestrictPushforwardAdjunction_unit_iff
     (hcounit : IsIso ((derivedRestrictPushforwardAdjunction j).counit.app
       ((derivedRestrict j).obj E)))
     (hdet : ∀ M : DerivedCategory Y.Modules, IsZero ((derivedRestrict j).obj M) →
-      ((singleton K).shiftClosure ℤ).rightOrthogonal M → IsZero M) :
+      ((ObjectProperty.singleton K).shiftClosure ℤ).rightOrthogonal M → IsZero M) :
     IsIso ((derivedRestrictPushforwardAdjunction j).unit.app E) ↔
-      ((singleton K).shiftClosure ℤ).rightOrthogonal E :=
+      ((ObjectProperty.singleton K).shiftClosure ℤ).rightOrthogonal E :=
   CategoryTheory.ObjectProperty.isIso_unit_iff_rightOrthogonal_shiftClosure_singleton
     (derivedRestrictPushforwardAdjunction j) hKzero hcounit hdet
 
@@ -193,13 +193,13 @@ theorem isIso_liftUnit_of_rightOrthogonal_shiftClosure_singleton {K : A.FullSubc
     (hcounit : ∀ Z : DerivedCategory X.Modules,
       IsIso ((derivedRestrictPushforwardAdjunction j).counit.app Z))
     (hdet : ∀ M : DerivedCategory Y.Modules, IsZero ((derivedRestrict j).obj M) →
-      ((singleton K.obj).shiftClosure ℤ).rightOrthogonal M → IsZero M)
+      ((ObjectProperty.singleton K.obj).shiftClosure ℤ).rightOrthogonal M → IsZero M)
     (E : A.FullSubcategory)
-    (hE : ((singleton K).shiftClosure ℤ).rightOrthogonal E) :
+    (hE : ((ObjectProperty.singleton K).shiftClosure ℤ).rightOrthogonal E) :
     IsIso ((liftDerivedRestrictPushforwardAdjunction j A B hres hpush).unit.app E) :=
-  (Adjunction.isIso_restrictFullyFaithful_unit_app_iff _ _ _ _ _ E).2
+  (CategoryTheory.Adjunction.isIso_restrictFullyFaithful_unit_app_iff _ _ _ _ _ E).2
     ((isIso_derivedRestrictPushforwardAdjunction_unit_iff j hKzero (hcounit _) hdet).2
-      (rightOrthogonal_shiftClosure_singleton_ι A hE))
+      (CategoryTheory.ObjectProperty.rightOrthogonal_shiftClosure_singleton_ι A hE))
 
 include hpush in
 /-- **The inductive step of [Stacks, Tag 09IS] and [Stacks, Tag 0A9A] with `hunit` eliminated.**
@@ -222,13 +222,13 @@ use is therefore
 declaration is kept only because its signature is part of an existing interface. -/
 theorem isWeakTriangulatedGenerator_biprod_of_detection {Q K : A.FullSubcategory}
     {P : B.FullSubcategory} (hret : Retract P ((liftDerivedRestrict j A B hres).obj Q))
-    (hP : (ObjectProperty.singleton P).IsWeakTriangulatedGenerator)
+    (hP : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton P)))
     (hKzero : IsZero ((derivedRestrict j).obj K.obj))
     (hcounit : ∀ Z : DerivedCategory X.Modules,
       IsIso ((derivedRestrictPushforwardAdjunction j).counit.app Z))
     (hdet : ∀ M : DerivedCategory Y.Modules, IsZero ((derivedRestrict j).obj M) →
-      ((singleton K.obj).shiftClosure ℤ).rightOrthogonal M → IsZero M) :
-    (ObjectProperty.singleton (Q ⊞ K)).IsWeakTriangulatedGenerator :=
+      ((ObjectProperty.singleton K.obj).shiftClosure ℤ).rightOrthogonal M → IsZero M) :
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton (Q ⊞ K))) :=
   isWeakTriangulatedGenerator_biprod_of_openImmersion j A B hres hpush hret hP
     (isIso_liftUnit_of_rightOrthogonal_shiftClosure_singleton j A B hres hpush hKzero hcounit hdet)
 

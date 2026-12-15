@@ -39,16 +39,18 @@ which is where Stacks 07B3 (2) is.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Stack.abelianFppfModules abelianFlatFppfModulesSpelling
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- **Stacks 07B9** (2)(c).  `Lg_!` carries `D_QCoh(𝒪_{𝒳_{flat,fppf}})` into `D_{LQCoh^fbc}(𝒪_𝒳)`,
 the flat base change property of Stacks 0762 being read with the pullback of sheaves.
@@ -115,3 +117,4 @@ def derivedQuasicoherentEquivalence :
     locallyQuasicoherentSheafFlatBaseChange_homology_derivedModuleLowerShriek B E h S hS 𝒳 M hM p
 
 end AlgebraicGeometry.Stack.FlatFppf
+end Stacks

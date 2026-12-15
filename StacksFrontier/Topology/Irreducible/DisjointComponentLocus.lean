@@ -153,7 +153,7 @@ public theorem isOpen_disjointLocus [Finite ι] {Z : ι → Set X} (hZ : ∀ i, 
 space, not merely in the disjointness locus. -/
 public theorem isOpen_componentPart [Finite ι] {Z : ι → Set X} (hZcl : ∀ i, IsClosed (Z i))
     (hZcov : ⋃ i, Z i = univ) (i : ι) : IsOpen (componentPart Z i) := by
-  rw [componentPart_eq_diff hZcov, sdiff_eq]
+  rw [componentPart_eq_diff hZcov, _root_.Set.sdiff_eq]
   refine (isOpen_disjointLocus hZcl).inter ?_
   rw [isOpen_compl_iff]
   exact Set.Finite.isClosed_biUnion (Set.toFinite _) fun j _ ↦ hZcl j

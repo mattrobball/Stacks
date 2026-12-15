@@ -41,39 +41,41 @@ each bijection in `Z` and `Z'` at once, as a single identity.
 * [Stacks Project, Tag 0FFP](https://stacks.math.columbia.edu/tag/0FFP)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open MonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory
 
 universe v u
 
-variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.MonoidalCategory C]
 
 /-- **Stacks Project, Tag 0FFQ**, first bijection. If `Y` is a left dual of `X` (in Mathlib,
 `[ExactPairing X Y]`), then `tensorRightHomEquiv Z' X Y Z : Mor(Z' ⊗ X, Z) ≃ Mor(Z', Z ⊗ Y)` is
 natural in `Z` and `Z'`: for `a : Z₂' ⟶ Z₁'` and `b : Z₁ ⟶ Z₂` it carries
 `(a ⊗ 1_X) ≫ f ≫ b` to `a ≫ e(f) ≫ (b ⊗ 1_Y)`. -/
 @[stacks 0FFQ "first bijection, natural in Z and Z'"]
-theorem tensorRightHomEquiv_whiskerRight_comp_comp (X Y : C) [ExactPairing X Y] {Z₁' Z₂' Z₁ Z₂ : C}
+theorem tensorRightHomEquiv_whiskerRight_comp_comp (X Y : C) [CategoryTheory.ExactPairing X Y] {Z₁' Z₂' Z₁ Z₂ : C}
     (a : Z₂' ⟶ Z₁') (f : Z₁' ⊗ X ⟶ Z₁) (b : Z₁ ⟶ Z₂) :
-    tensorRightHomEquiv Z₂' X Y Z₂ (a ▷ X ≫ f ≫ b) =
-      a ≫ tensorRightHomEquiv Z₁' X Y Z₁ f ≫ b ▷ Y := by
-  rw [← Equiv.eq_symm_apply, tensorRightHomEquiv_symm_naturality,
-    ← tensorRightHomEquiv_naturality, Equiv.symm_apply_apply]
+    CategoryTheory.tensorRightHomEquiv Z₂' X Y Z₂ (a ▷ X ≫ f ≫ b) =
+      a ≫ CategoryTheory.tensorRightHomEquiv Z₁' X Y Z₁ f ≫ b ▷ Y := by
+  rw [← Equiv.eq_symm_apply, CategoryTheory.tensorRightHomEquiv_symm_naturality,
+    ← CategoryTheory.tensorRightHomEquiv_naturality, Equiv.symm_apply_apply]
 
 /-- **Stacks Project, Tag 0FFQ**, second bijection. If `Y` is a left dual of `X` (in Mathlib,
 `[ExactPairing X Y]`), then `tensorLeftHomEquiv Z' X Y Z : Mor(Y ⊗ Z', Z) ≃ Mor(Z', X ⊗ Z)` is
 natural in `Z` and `Z'`: for `a : Z₂' ⟶ Z₁'` and `b : Z₁ ⟶ Z₂` it carries
 `(1_Y ⊗ a) ≫ f ≫ b` to `a ≫ e(f) ≫ (1_X ⊗ b)`. -/
 @[stacks 0FFQ "second bijection, natural in Z and Z'"]
-theorem tensorLeftHomEquiv_whiskerLeft_comp_comp (X Y : C) [ExactPairing X Y] {Z₁' Z₂' Z₁ Z₂ : C}
+theorem tensorLeftHomEquiv_whiskerLeft_comp_comp (X Y : C) [CategoryTheory.ExactPairing X Y] {Z₁' Z₂' Z₁ Z₂ : C}
     (a : Z₂' ⟶ Z₁') (f : Y ⊗ Z₁' ⟶ Z₁) (b : Z₁ ⟶ Z₂) :
-    tensorLeftHomEquiv Z₂' X Y Z₂ (Y ◁ a ≫ f ≫ b) =
-      a ≫ tensorLeftHomEquiv Z₁' X Y Z₁ f ≫ X ◁ b := by
-  rw [← Equiv.eq_symm_apply, tensorLeftHomEquiv_symm_naturality,
-    ← tensorLeftHomEquiv_naturality, Equiv.symm_apply_apply]
+    CategoryTheory.tensorLeftHomEquiv Z₂' X Y Z₂ (Y ◁ a ≫ f ≫ b) =
+      a ≫ CategoryTheory.tensorLeftHomEquiv Z₁' X Y Z₁ f ≫ X ◁ b := by
+  rw [← Equiv.eq_symm_apply, CategoryTheory.tensorLeftHomEquiv_symm_naturality,
+    ← CategoryTheory.tensorLeftHomEquiv_naturality, Equiv.symm_apply_apply]
 
 end CategoryTheory
 
@@ -85,3 +87,4 @@ add_to_stacks 0FFQ "second bijection as the adjunction tensorLeft Y ⊣ tensorLe
   CategoryTheory.tensorLeftAdjunction
 
 end
+end Stacks

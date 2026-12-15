@@ -49,11 +49,12 @@ with the pullback of `f_*ℱ` to `S'`, and
 * [Stacks Project, Tag 05MD](https://stacks.math.columbia.edu/tag/05MD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -72,45 +73,45 @@ direct image along `X' ⟶ X ×_S S' ⟶ S'` with
 containment statement, and Tag 02KG
 (`AlgebraicGeometry.projective_sections_pullback_pushforward`) puts the answer on the pullback of
 `f_*ℱ`. -/
-theorem projective_sections_pullback_pushforward_of_chart {X S X' : Scheme.{u}} (f : X ⟶ S)
-    [IsAffineHom f] [LocallyOfFinitePresentation f] (F : X.Modules) [F.IsQuasicoherent]
+theorem projective_sections_pullback_pushforward_of_chart {X S X' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsAffineHom f] [AlgebraicGeometry.LocallyOfFinitePresentation f] (F : X.Modules) [F.IsQuasicoherent]
     [F.IsFinitePresentation] (hflat : IsFlatOver f.toLRSHom.toShHom F) {s : S}
-    (U : EtaleNeighborhood S s) [IsAffine U.scheme] (p : X' ⟶ U.scheme) [IsAffine X']
-    (g : X' ⟶ X) [Etale g] (hcomm : g ≫ f = p ≫ U.toBase)
-    (hproj : let N := Γ((Scheme.Modules.pullback g).obj F, ⊤)
+    (U : EtaleNeighborhood S s) [AlgebraicGeometry.IsAffine U.scheme] (p : X' ⟶ U.scheme) [AlgebraicGeometry.IsAffine X']
+    (g : X' ⟶ X) [AlgebraicGeometry.Etale g] (hcomm : g ≫ f = p ≫ U.toBase)
+    (hproj : let N := Γ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F, ⊤)
       letI : Module Γ(U.scheme, ⊤) N := Module.compHom N p.appTop.hom
       Module.Projective Γ(U.scheme, ⊤) N)
-    {WO : (U.scheme).Opens} (hWO : IsAffineOpen WO)
+    {WO : (U.scheme).Opens} (hWO : AlgebraicGeometry.IsAffineOpen WO)
     (hWOsub : (WO : Set U.scheme) ⊆ Stacks.RelativeAssassin.fibrewiseContainment
       (pullback.snd f U.toBase)
-      ((Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F)
       (chartImageOpens f U p g hcomm)) :
     Module.Projective Γ(U.scheme, WO)
-      Γ((Scheme.Modules.pullback U.toBase).obj ((Scheme.Modules.pushforward f).obj F), WO) := by
-  have hqEtale : Etale (pullback.lift g p hcomm) :=
+      Γ((AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F), WO) := by
+  have hqEtale : AlgebraicGeometry.Etale (pullback.lift g p hcomm) :=
     etale_pullback_lift_of_etale f U.toBase g p hcomm
-  have hGqc : ((Scheme.Modules.pullback g).obj F).IsQuasicoherent :=
+  have hGqc : ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F).IsQuasicoherent :=
     isQuasicoherent_pullback_obj g F
-  have hFUqc : ((Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F).IsQuasicoherent :=
+  have hFUqc : ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F).IsQuasicoherent :=
     isQuasicoherent_pullback_obj _ F
   have hflatFU : IsFlatOver (pullback.snd f U.toBase).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F) :=
     @modulePullback_isFlatOver _ _ _ _ _ _ _ _ (IsPullback.of_hasPullback f U.toBase) F
       (show F.IsQuasicoherent from inferInstance) hflat
   -- the chart's module is the restriction to `X'` of the base change, by `pullbackComp`
-  have heG : (Scheme.Modules.pullback (pullback.lift g p hcomm)).obj
-      ((Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F) ≅
-        (Scheme.Modules.pullback g).obj F :=
-    (Scheme.Modules.pullbackComp (pullback.lift g p hcomm) (pullback.fst f U.toBase)).app F ≪≫
-      (Scheme.Modules.pullbackCongr (pullback.lift_fst _ _ _)).app F
+  have heG : (AlgebraicGeometry.Scheme.Modules.pullback (pullback.lift g p hcomm)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F) ≅
+        (AlgebraicGeometry.Scheme.Modules.pullback g).obj F :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp (pullback.lift g p hcomm) (pullback.fst f U.toBase)).app F ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr (pullback.lift_fst _ _ _)).app F
   -- the chart hypothesis, as local projectivity of a direct image along `X' ⟶ S'`
   have hchart : Scheme.Modules.IsLocallyProjective
-      ((Scheme.Modules.pushforward (pullback.lift g p hcomm ≫ pullback.snd f U.toBase)).obj
-        ((Scheme.Modules.pullback (pullback.lift g p hcomm)).obj
-          ((Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F))) := by
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (pullback.lift g p hcomm ≫ pullback.snd f U.toBase)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.lift g p hcomm)).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F))) := by
     rw [pullback.lift_snd]
     exact Scheme.Modules.isLocallyProjective_of_iso
-      ((Scheme.Modules.pushforward p).mapIso heG).symm
+      ((AlgebraicGeometry.Scheme.Modules.pushforward p).mapIso heG).symm
       (isLocallyProjective_pushforward_of_projective_sections p _ hproj)
   -- the ring core, then Tag 02KG
   exact projective_sections_pullback_pushforward f U.toBase F WO
@@ -129,13 +130,13 @@ affine open the sections of the pullback of the direct image are projective by
 obtained form an étale, hence fpqc, covering family of the base, and Tag 05JZ descends local
 projectivity along it. -/
 @[sga "3 VIB 6.9" "6.9 a)"]
-theorem isLocallyProjective_pushforward_of_isPureRelative {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsAffineHom f] [LocallyOfFinitePresentation f] [QuasiCompact f] [QuasiSeparated f]
+theorem isLocallyProjective_pushforward_of_isPureRelative {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsAffineHom f] [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFinitePresentation]
     (hflat : IsFlatOver f.toLRSHom.toShHom F) :
     letI : F.IsFiniteType := SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F
     IsPureRelative f F →
-      Scheme.Modules.IsLocallyProjective ((Scheme.Modules.pushforward f).obj F) := by
+      Scheme.Modules.IsLocallyProjective ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F) := by
   intro hpure
   refine isLocallyProjective_of_forall_exists_etale_affineOpen _ fun s => ?_
   obtain ⟨U, X', p, g, hcomm, hUa, hX'a, hgE, _, hLFT, hproj, WO, hWOaff, hWOmem, hWOsub⟩ :=
@@ -153,12 +154,12 @@ The implication from local projectivity to purity is
 flatness nor finite presentation; the converse is
 `AlgebraicGeometry.isLocallyProjective_pushforward_of_isPureRelative`. -/
 @[stacks 05MD "the scheme criterion, as a biconditional", sga "3 VIB 6.9" "more general"]
-theorem isLocallyProjective_pushforward_iff_isPureRelative {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsAffineHom f] [LocallyOfFinitePresentation f] [QuasiCompact f] [QuasiSeparated f]
+theorem isLocallyProjective_pushforward_iff_isPureRelative {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsAffineHom f] [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFinitePresentation]
     (hflat : IsFlatOver f.toLRSHom.toShHom F) :
     letI : F.IsFiniteType := SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F
-    Scheme.Modules.IsLocallyProjective ((Scheme.Modules.pushforward f).obj F) ↔
+    Scheme.Modules.IsLocallyProjective ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F) ↔
       IsPureRelative f F :=
   let : F.IsFiniteType := SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F
   ⟨isPureRelative_of_isLocallyProjective_pushforward f F,
@@ -178,12 +179,12 @@ theorem projective_iff_isPureRelative_tilde (A B N : Type u) [CommRing A] [CommR
     [Algebra A B] [AddCommGroup N] [Module A N] [Module B N] [IsScalarTower A B N]
     [Algebra.FinitePresentation A B] [Module.FinitePresentation B N] [Module.Flat A N] :
     Module.Projective A N ↔
-      IsPureRelative (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-        (tilde (ModuleCat.of (CommRingCat.of B) N)) := by
+      IsPureRelative (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+        (AlgebraicGeometry.tilde (ModuleCat.of (CommRingCat.of B) N)) := by
   let φ : CommRingCat.of A ⟶ CommRingCat.of B := CommRingCat.ofHom (algebraMap A B)
   let M : ModuleCat.{u} (CommRingCat.of B) := ModuleCat.of (CommRingCat.of B) N
   let NA : ModuleCat.{u} (CommRingCat.of A) := (ModuleCat.restrictScalars φ.hom).obj M
-  have : (tilde M).IsFinitePresentation := (tilde_isFinitePresentation_iff M).2 inferInstance
+  have : (AlgebraicGeometry.tilde M).IsFinitePresentation := (tilde_isFinitePresentation_iff M).2 inferInstance
   -- `N` with its `A`-action is `N` with the action restricted along `A → B`
   have e : N ≃ₗ[A] NA :=
     { toFun := id
@@ -193,9 +194,9 @@ theorem projective_iff_isPureRelative_tilde (A B N : Type u) [CommRing A] [CommR
       map_add' := fun _ _ => rfl
       map_smul' := fun r n =>
         (IsScalarTower.algebraMap_smul (A := B) (M := N) r n).symm }
-  have hiso : (Scheme.Modules.pushforward (Spec.map φ)).obj (tilde M) ≅ tilde NA :=
+  have hiso : (AlgebraicGeometry.Scheme.Modules.pushforward (AlgebraicGeometry.Spec.map φ)).obj (AlgebraicGeometry.tilde M) ≅ AlgebraicGeometry.tilde NA :=
     (pushforwardTildeIso (CommRingCat.of A) (CommRingCat.of B) φ).app M
-  refine Iff.trans ?_ (isLocallyProjective_pushforward_iff_isPureRelative (Spec.map φ) (tilde M)
+  refine Iff.trans ?_ (isLocallyProjective_pushforward_iff_isPureRelative (AlgebraicGeometry.Spec.map φ) (AlgebraicGeometry.tilde M)
     (isFlatOver_spec_tilde_of_flat φ M rfl inferInstance))
   constructor
   · intro hNproj
@@ -211,3 +212,4 @@ theorem projective_iff_isPureRelative_tilde (A B N : Type u) [CommRing A] [CommR
 end AlgebraicGeometry
 
 end
+end Stacks

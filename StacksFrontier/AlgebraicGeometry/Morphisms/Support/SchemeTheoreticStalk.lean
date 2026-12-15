@@ -41,16 +41,18 @@ the statement with `letI`, as in
 * [Stacks Project, Tag 05JU](https://stacks.math.columbia.edu/tag/05JU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.ModuleStalkSpecialization
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
+variable {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
 
 /-- **The scheme-theoretic support of `F`, read in the local ring at `x`, is the annihilator of
 the stalk `F_x`.** -/
@@ -78,3 +80,4 @@ theorem stalk_schemeTheoreticSupport (x : X) :
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

@@ -107,33 +107,35 @@ Stacks 09ZN this reduces to carries the same pair.
 * [Stacks Project, Tag 03ZQ](https://stacks.math.columbia.edu/tag/03ZQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Generalities reused below -/
 
 section Generalities
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An object of the site representing an affine algebraic space has affine underlying scheme:
 the representing object of the definition and this one are isomorphic in the site, the Yoneda
 embedding being fully faithful. -/
 private theorem isAffine_of_isAffineSpace_yoneda (V : BigFppfOver B S hS)
     (h : IsAffineSpace B S hS (yoneda.obj V)) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj V) := by
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := by
   obtain ⟨T₀, hT₀, ⟨e⟩⟩ := h
   have : IsIso (yoneda.map (yoneda.preimage e.hom)) := by
     rw [yoneda.map_preimage]
     infer_instance
   have : IsIso (yoneda.preimage e.hom) := Yoneda.fullyFaithful.isIso_of_isIso_map _
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) := hT₀
-  exact isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (yoneda.preimage e.hom))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) := hT₀
+  exact AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (yoneda.preimage e.hom))
 
 /-- Along an isomorphism of arrows `yoneda.map f ≅ g`, a stable property holds for the presheaf
 morphism `g` exactly when it holds for `f`. -/
@@ -156,8 +158,8 @@ end Generalities
 
 section Main
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -220,9 +222,9 @@ theorem eventually_isFinite_of_isLimit_of_isIntegral
   obtain ⟨U, chart, hU, hchartSurjective, hchartEtale⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS Y hY).mp hYqc
   let QEtale := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   have hpEtaleChart : QEtale.presheaf chart := presheaf_etale_of_isEtale B S hS hchartEtale
-  have hUaff : IsAffine (T.obj U) := hU
+  have hUaff : AlgebraicGeometry.IsAffine (T.obj U) := hU
   -- The system of base changes along the chart, with its limiting cone.
   have hcomm : c.π ≫ p = (Functor.const Iᵒᵖ).map f := by
     ext i A x
@@ -249,14 +251,14 @@ theorem eventually_isFinite_of_isLimit_of_isIntegral
       (isAbsolutelySeparated_of_isAffineSpace B S hS hZ (isAffineSpace_yoneda B S hS U hU))
   -- The base-changed system is a system of quasi-compact and quasi-separated algebraic spaces.
   have hEalg (i : I) : IsAlgebraicSpace B S hS (E.obj (op i)) := by
-    change IsAlgebraicSpace B S hS (pullback (p.app (op i)) chart)
+    change IsAlgebraicSpace B S hS (Limits.pullback (p.app (op i)) chart)
     exact isAlgebraicSpace_pullback B S hS (p.app (op i)) chart (hD i) hUalg hY
   have hEqc (i : I) : IsQuasiCompactSpace B S hS (E.obj (op i)) := by
-    change IsQuasiCompactSpace B S hS (pullback (p.app (op i)) chart)
+    change IsQuasiCompactSpace B S hS (Limits.pullback (p.app (op i)) chart)
     exact isQuasiCompactSpace_pullback B S hS hZ (p.app (op i)) chart (hD i) hY
       (hDqc i) hUqc hYqs
   have hEqs (i : I) : IsAbsolutelyQuasiSeparated B S hS hZ (E.obj (op i)) := by
-    change IsAbsolutelyQuasiSeparated B S hS hZ (pullback (p.app (op i)) chart)
+    change IsAbsolutelyQuasiSeparated B S hS hZ (Limits.pullback (p.app (op i)) chart)
     exact isAbsolutelyQuasiSeparated_pullback B S hS hZ (p.app (op i)) chart (hD i) hUalg hY
       (hDqs i) hUqs
   -- Each transition morphism of the base-changed system is a base change of one of `D`.
@@ -319,9 +321,9 @@ theorem eventually_isFinite_of_isLimit_of_isIntegral
     obtain ⟨V, -, ⟨e⟩⟩ := hETailAff j
     exact Functor.IsRepresentable.mk' e.symm
   -- The system of representing objects of the stages beyond `i₀`, all affine.
-  let VTail := representedDiagram (C := BigFppfOver B S hS) ETail hETailRep
-  let repETail := representedDiagramIso (C := BigFppfOver B S hS) ETail hETailRep
-  have hVTailAff (j : Tailᵒᵖ) : IsAffine (T.obj (VTail.obj j)) :=
+  let VTail := CategoryTheory.representedDiagram (C := BigFppfOver B S hS) ETail hETailRep
+  let repETail := CategoryTheory.representedDiagramIso (C := BigFppfOver B S hS) ETail hETailRep
+  have hVTailAff (j : Tailᵒᵖ) : AlgebraicGeometry.IsAffine (T.obj (VTail.obj j)) :=
     isAffine_of_isAffineSpace_yoneda B S hS _ ((hETailAff j).of_iso (repETail.app j).symm)
   have hrepNat {j k : Tailᵒᵖ} (g : j ⟶ k) :
       yoneda.map (VTail.map g) ≫ (repETail.app k).hom =
@@ -413,12 +415,12 @@ theorem eventually_isFinite_of_isLimit_of_isIntegral
       Category.assoc, Iso.inv_hom_id_assoc]
     exact congrArg (fun q => limRepr.hom ≫ q) (pulledCone.π.app (tailOp.obj j)).w
   -- Hypotheses of Stacks 09ZN for the system of schemes, at the affine base `W`.
-  have hSchemeAff : ∀ j : Tail, IsAffine (schemeTail.obj (op j)) := fun j => hVTailAff (op j)
+  have hSchemeAff : ∀ j : Tail, AlgebraicGeometry.IsAffine (schemeTail.obj (op j)) := fun j => hVTailAff (op j)
   have : ∀ j : Tail, CompactSpace (schemeTail.obj (op j)) := fun j =>
     have := hSchemeAff j; inferInstance
   have : ∀ j : Tail, QuasiSeparatedSpace (schemeTail.obj (op j)) := fun j =>
     have := hSchemeAff j; inferInstance
-  have hstageLft (j : Tailᵒᵖ) : LocallyOfFiniteType (T.map (stageToU j)) := by
+  have hstageLft (j : Tailᵒᵖ) : AlgebraicGeometry.LocallyOfFiniteType (T.map (stageToU j)) := by
     let i := j.unop.val
     let fstPull := pullback.fst (p.app (op i)) chart
     let sndPull := pullback.snd (p.app (op i)) chart
@@ -441,13 +443,13 @@ theorem eventually_isFinite_of_isLimit_of_isIntegral
                 (IsPullback.of_hasPullback (p.app (op i)) chart).w.symm
           _ = a ≫ p.app (op i) := (Category.assoc _ _ _).symm
     exact hfiniteType i (VTail.obj j) U a chart (stageToU j) ha hpEtaleChart hcommChart
-  have : ∀ j : Tail, LocallyOfFiniteType (mapTail.app (op j)) := fun j => hstageLft (op j)
+  have : ∀ j : Tail, AlgebraicGeometry.LocallyOfFiniteType (mapTail.app (op j)) := fun j => hstageLft (op j)
   -- Affineness, finiteness and integrality for the system of schemes.
   let Paff := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u}) T
+    (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   have : Paff.IsStableUnderBaseChange := BigFppfOver.isStableUnderBaseChange_inverseImage B S hS _
   let Pfin := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u}) T
+    (@AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   have : Pfin.IsStableUnderBaseChange := BigFppfOver.isStableUnderBaseChange_inverseImage B S hS _
   have harrTail {j k : Tailᵒᵖ} (g : j ⟶ k) :
       Arrow.mk (yoneda.map (VTail.map g)) ≅ Arrow.mk (ETail.map g) :=
@@ -464,7 +466,7 @@ theorem eventually_isFinite_of_isLimit_of_isIntegral
         (hEalg k.unop.val)).mp (hEfinite (leOfHom (tailOp.map g).unop))).2
     exact (presheaf_iff_of_arrow_iso B S hS Pfin _ _ (harrTail g)).mp hlocalE
   let Pint := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty Scheme.{u}) T
+    (@AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   have : Pint.IsStableUnderBaseChange := BigFppfOver.isStableUnderBaseChange_inverseImage B S hS _
   have : Pint.presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange Pint
@@ -476,7 +478,7 @@ theorem eventually_isFinite_of_isLimit_of_isIntegral
     (presheaf_iff_of_arrow_iso B S hS Pint _ _
       (arrowIsoYonedaPreimage B S hS limRepr (pullback.snd f chart))).mp hintPullback
   -- Stacks 09ZN for the system of schemes over `W`.
-  have hEventually := _root_.AlgebraicGeometry.eventually_isFinite_of_isLimit_of_isIntegral
+  have hEventually := AlgebraicGeometry.eventually_isFinite_of_isLimit_of_isIntegral
     schemeTail mapTail coneTail hcSchemeTail (T.map limitToU)
     (fun j => (congrArg (fun a => a.app (op j)) hconeTail_comm).symm)
     (fun _ => hyonedaMapAffine _) (fun _ => hyonedaMapFinite _)
@@ -498,3 +500,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

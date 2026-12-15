@@ -64,11 +64,13 @@ nonemptiness of `S` is needed.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe t u v w
 
 namespace CategoryTheory.Presieve
+open scoped _root_.CategoryTheory.Presieve
 
 /-- If a presheaf of types satisfies the sheaf condition for the one-element family consisting of a
 monomorphism `f`, then restriction along `f` is bijective. -/
@@ -154,7 +156,7 @@ public theorem not_isSheafFor_specMap {J : Type t} [Unique J] (hφ : Function.Su
       (Scheme.Γ.{u} ⋙ forget CommRingCat.{u}) := by
   intro hsheaf
   have : IsClosedImmersion (Spec.map φ) := IsClosedImmersion.spec_of_surjective φ hφ
-  have hbij := Presieve.bijective_map_op_of_isSheafFor_mono _ (Spec.map φ) hsheaf
+  have hbij := CategoryTheory.Presieve.bijective_map_op_of_isSheafFor_mono _ (Spec.map φ) hsheaf
   simp only [Functor.comp_map, Scheme.Γ_map_op] at hbij
   exact not_injective_appTop_specMap φ hker hbij.1
 
@@ -266,7 +268,7 @@ open TrivSqZeroExt DualNumber
 /-- For a finite index type `n`, affine `n`-space over a scheme of size below a cutoff is again of
 size below that cutoff. -/
 public theorem Scheme.size_affineSpace_lt {κ : Cardinal.{u}} (n : Type u) [Finite n]
-    {S : Scheme.{u}} (hS : S.size < κ) : (AffineSpace n S).size < κ :=
+    {S : Scheme.{u}} (hS : (AlgebraicGeometry.Scheme.size S) < κ) : (AlgebraicGeometry.Scheme.size (AffineSpace n S)) < κ :=
   Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (AffineSpace n S ↘ S) hS
 
 /-! ### The square-zero thickening of an arbitrary commutative ring -/
@@ -358,7 +360,7 @@ public theorem isSheafFor_presieve₀_of_isHCovering
   obtain ⟨⟨T', V⟩, hV, hT, hcomb⟩ := B.covering_representative ⟨X.left, E'⟩ hE'
   cases hT
   have hE'V : E'.presieve₀ = V.presieve₀ :=
-    PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb
+    CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb
   have hE'sieve : Sieve.generate E'.presieve₀ ∈ B.topology X.left := by
     rw [hE'V]
     exact B.precoverage.generate_mem_toGrothendieck ⟨V, rfl, hV⟩
@@ -375,20 +377,20 @@ public theorem isSheafFor_presieve₀_of_isHCovering
 /-- Affine `n`-space over `S`, as an object of the big h category over `S`: the scheme `𝔸(n; S)`,
 which lies below the site's cutoff, equipped with its canonical morphism to `S`. -/
 public noncomputable def affineSpaceObj (n : Type u)
-    (hn : (AffineSpace n S).size < B.cutoff) : BigHOver B S hS :=
+    (hn : (AlgebraicGeometry.Scheme.size (AffineSpace n S)) < B.cutoff) : BigHOver B S hS :=
   Over.mk (ObjectProperty.homMk (X := B.obj (AffineSpace n S) hn) (Y := B.obj S hS)
     (AffineSpace n S ↘ S))
 
 /-- The scheme underlying affine `n`-space over `S` in the big h category over `S` is `𝔸(n; S)`. -/
 public theorem toScheme_obj_affineSpaceObj (n : Type u)
-    (hn : (AffineSpace n S).size < B.cutoff) :
+    (hn : (AlgebraicGeometry.Scheme.size (AffineSpace n S)) < B.cutoff) :
     (toScheme B S hS).obj (affineSpaceObj B S hS n hn) = AffineSpace n S :=
   rfl
 
 /-- Morphisms of the big h category over `S` from an object `U` to affine `n`-space are the
 families of `n` global functions on the scheme underlying `U`. -/
 public noncomputable def homEquivGlobalFunctions (n : Type u)
-    (hn : (AffineSpace n S).size < B.cutoff) (U : BigHOver B S hS) :
+    (hn : (AlgebraicGeometry.Scheme.size (AffineSpace n S)) < B.cutoff) (U : BigHOver B S hS) :
     (U ⟶ affineSpaceObj B S hS n hn) ≃ (n → Γ((toScheme B S hS).obj U, ⊤)) :=
   letI : ((toScheme B S hS).obj U).Over S := OverClass.ofHom (B.inclusion.map U.hom)
   Equiv.trans
@@ -407,7 +409,7 @@ public noncomputable def homEquivGlobalFunctions (n : Type u)
 /-- The `i`-th global function attached to a morphism to affine `n`-space is the pullback of the
 `i`-th standard coordinate. -/
 public theorem homEquivGlobalFunctions_apply (n : Type u)
-    (hn : (AffineSpace n S).size < B.cutoff) {U : BigHOver B S hS}
+    (hn : (AlgebraicGeometry.Scheme.size (AffineSpace n S)) < B.cutoff) {U : BigHOver B S hS}
     (g : U ⟶ affineSpaceObj B S hS n hn) (i : n) :
     homEquivGlobalFunctions B S hS n hn U g i = g.left.hom.appTop (AffineSpace.coord S i) :=
   rfl
@@ -416,7 +418,7 @@ public theorem homEquivGlobalFunctions_apply (n : Type u)
 compatible with restriction: precomposing a morphism with `f` restricts its global functions along
 `f`. -/
 public theorem homEquivGlobalFunctions_comp (n : Type u)
-    (hn : (AffineSpace n S).size < B.cutoff) {U V : BigHOver B S hS} (f : V ⟶ U)
+    (hn : (AlgebraicGeometry.Scheme.size (AffineSpace n S)) < B.cutoff) {U V : BigHOver B S hS} (f : V ⟶ U)
     (g : U ⟶ affineSpaceObj B S hS n hn) (i : n) :
     homEquivGlobalFunctions B S hS n hn V (f ≫ g) i =
       ((toScheme B S hS).map f).appTop (homEquivGlobalFunctions B S hS n hn U g i) := by
@@ -476,9 +478,9 @@ public theorem exists_mono_isHCovering_not_injective_appTop [Nonempty S] :
     exact ⟨y⟩
   have : Nontrivial R := PrimeSpectrum.nonempty_iff_nontrivial.mp hne
   have := algebra_finiteType_dualNumber (R : Type u)
-  have hsR : (Spec R).size < B.cutoff :=
+  have hsR : (AlgebraicGeometry.Scheme.size (Spec R)) < B.cutoff :=
     Scheme.size_lt_of_isOpenImmersion (S.affineOpenCover.f j) hS
-  have hsD : (Spec (CommRingCat.of (DualNumber R))).size < B.cutoff :=
+  have hsD : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of (DualNumber R)))) < B.cutoff :=
     Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
       (R : Type u) (DualNumber R) hsR
   set φ : CommRingCat.of (DualNumber R) ⟶ R := dualNumberFst R
@@ -513,7 +515,7 @@ public theorem not_isSheaf_yoneda_affineLine [Nonempty S] :
         ({ I₀ := PUnit.{u + 2}, X := fun _ => X, f := fun _ => p } :
           PreZeroHypercover.{u + 1} Y)) :=
     isSheafFor_presieve₀_of_isHCovering B S hS hsheaf _ hcov
-  have hbij := Presieve.bijective_map_op_of_isSheafFor_mono (J := PUnit.{u + 2})
+  have hbij := CategoryTheory.Presieve.bijective_map_op_of_isSheafFor_mono (J := PUnit.{u + 2})
     (yoneda.obj (affineLine B S hS)) p hsf
   intro a b hab
   have key : p ≫ (affineLineHomEquiv B S hS Y).symm a
@@ -538,3 +540,4 @@ end BigHOver
 end NotSubcanonical
 
 end AlgebraicGeometry
+end Stacks

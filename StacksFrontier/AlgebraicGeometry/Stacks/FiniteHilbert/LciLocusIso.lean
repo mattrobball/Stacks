@@ -50,16 +50,18 @@ condition under restriction asks for.
 * [Stacks Project, Tag 06CK](https://stacks.math.columbia.edu/tag/06CK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 𝒴 : StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory} {d : ℕ}
 
 namespace FiniteHilbert
@@ -85,13 +87,13 @@ transport along an isomorphism of quintuples.** They are every-étale-chart cond
 invariant under restriction along an isomorphism of base objects and under composition with an
 isomorphism of presheaves. -/
 theorem RelativeMapData.holdsOnEveryEtaleChart_map_ofHom_iff (φ : P ≅ Q)
-    (D : RelativeMapData Q) (prop : MorphismProperty Scheme.{u}) :
+    (D : RelativeMapData Q) (prop : MorphismProperty AlgebraicGeometry.Scheme.{u}) :
     Space.HoldsOnEveryEtaleChart B P.U.left.obj P.U.left.property prop (ofHom φ.hom D).map.hom ↔
       Space.HoldsOnEveryEtaleChart B Q.U.left.obj Q.U.left.property prop D.map.hom := by
   have h1 : Space.HoldsOnEveryEtaleChart B P.U.left.obj P.U.left.property prop
       (ofHom φ.hom D).map.hom ↔
       Space.HoldsOnEveryEtaleChart B P.U.left.obj P.U.left.property prop
-        ((OverShriek.relocalizeRestrict φ.hom.f.left).map D.map.hom) := by
+        ((CategoryTheory.OverShriek.relocalizeRestrict φ.hom.f.left).map D.map.hom) := by
     have _ := RelativeMapData.isIso_restrictYonedaHom_coverComparison φ.hom
     rw [map_hom_ofHom]
     exact Space.holdsOnEveryEtaleChart_iso_comp_iff B P.U.left.obj P.U.left.property prop _ _
@@ -120,3 +122,4 @@ end FiniteHilbert
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

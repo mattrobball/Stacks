@@ -42,15 +42,17 @@ projection `Cohstack_{X/B} ⟶ 𝒮_B`
 * [Stacks Project, Tag 0CMY](https://stacks.math.columbia.edu/tag/0CMY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space.PicardOverBase
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Let `f : X ⟶ B` be a morphism of algebraic spaces over `S` which is flat, proper and of finite
 presentation. Then the structure morphism `Picardstack_{X/B} ⟶ 𝒮_B` is quasi-separated, i.e. its
@@ -83,3 +85,4 @@ theorem quasiSeparated_limitPreservingOnObjects_picardToBase
 end AlgebraicGeometry.Space.PicardOverBase
 
 end
+end Stacks

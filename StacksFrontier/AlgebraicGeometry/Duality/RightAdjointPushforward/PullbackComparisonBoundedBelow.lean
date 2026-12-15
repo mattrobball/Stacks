@@ -47,8 +47,8 @@ compact object `P` of `D_QCoh(𝒪_X)` at a time:
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -100,7 +100,7 @@ theorem qcLE_tensor (p q : ℤ) (E F : quasiCoherentDerivedCategory Z) (hE : QcL
   have h := @Stacks.DerivedTensor.RingedSite.isLE_derivedTensorProduct _ _ _ Z.sheaf _ _ _ _ _ _
     (Stacks.Cohomology.TorAmplitude.derTensor Z.toRingedSpace) E.obj F.obj p q hE hF
   change (((@curriedTensor (DerivedCategory Z.Modules) _
-    (Scheme.Modules.canonicalDerivedMonoidal Z)).obj E.obj).obj F.obj).IsLE (p + q)
+    (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Z)).obj E.obj).obj F.obj).IsLE (p + q)
   rw [curriedTensor_canonicalDerivedMonoidal_eq]
   exact h
 
@@ -183,17 +183,17 @@ variable {Z : Scheme.{u}} [CompactSpace Z] [QuasiSeparatedSpace Z]
 Tag 08ES]): for every `N` there is a distinguished triangle `Q' ⟶ Q ⟶ C ⟶ Q'[1]` in
 `D_QCoh(𝒪_Z)` with `Q'` perfect, hence dualizable, and `C` in degrees `≤ -N`. -/
 theorem exists_approximation_of_isPseudoCoherent (Q : quasiCoherentDerivedCategory Z)
-    (hQ : RingedSpace.IsPseudoCoherent (X := Z.toRingedSpace) Q.obj) (N : ℤ) :
+    (hQ : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := Z.toRingedSpace) Q.obj) (N : ℤ) :
     ∃ (Q' Q'' C : quasiCoherentDerivedCategory Z) (_ : ExactPairing Q' Q'') (u : Q' ⟶ Q)
       (v : Q ⟶ C) (w : C ⟶ Q'⟦(1 : ℤ)⟧), Triangle.mk u v w ∈ distTriang _ ∧ QcLE (-N) C := by
-  obtain ⟨r, hr⟩ := (PerfectApproximation.hasApproximationByPerfectComplexes_iff_locallySmall Z).1
-    (PerfectApproximation.hasApproximationByPerfectComplexes Z) Set.univ isClosed_univ
+  obtain ⟨r, hr⟩ := (AlgebraicGeometry.PerfectApproximation.hasApproximationByPerfectComplexes_iff_locallySmall Z).1
+    (AlgebraicGeometry.PerfectApproximation.hasApproximationByPerfectComplexes Z) Set.univ isClosed_univ
     (by rw [Set.compl_univ]; exact IsRetrocompact.empty)
   obtain ⟨K, hK, ⟨e⟩⟩ := hQ
   obtain ⟨P, hP, -, α, hα⟩ := hr Q.obj (-N + 1) Q.property ⟨K, hK (-N + 1 - r), ⟨e⟩⟩
     (fun i x _ hx => absurd (Set.mem_univ x) hx)
   let Q' : quasiCoherentDerivedCategory Z :=
-    ⟨P, fun i => isQuasicoherentDerived_of_isPseudoCoherent.{u, u} Z P
+    ⟨P, fun i => AlgebraicGeometry.isQuasicoherentDerived_of_isPseudoCoherent.{u, u} Z P
       (((Stacks.Cohomology.PerfectComplexes.isPerfect_iff_ringedSpace
         (X := Z.toRingedSpace) P).1 hP).isPseudoCoherent) i⟩
   let u : Q' ⟶ Q := ObjectProperty.homMk α
@@ -211,7 +211,7 @@ end Approximation
 section Comparison
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
-  [QuasiSeparatedSpace Y] [IsNoetherian Y] [IsProper f]
+  [QuasiSeparatedSpace Y] [AlgebraicGeometry.IsNoetherian Y] [IsProper f]
 
 /-- **The comparison map `Lf^*J ⊗ᴸ a(K) ⟶ a(J ⊗ᴸ K)` of [Stacks, Tag 0A9S] for `K` bounded
 below and `J` of Tor amplitude bounded below.** Let `f : X ⟶ Y` be a proper morphism of
@@ -221,10 +221,10 @@ objects in degrees `≥ m + a`. Then the comparison map is an isomorphism. -/
 theorem isIso_comparisonMap_of_isGE (J K : quasiCoherentDerivedCategory Y) (a b : ℤ)
     (hJ : ∀ (m : ℤ) (E : quasiCoherentDerivedCategory Y), QcGE m E → QcGE (m + a) (J ⊗ E))
     (hK : QcGE b K) :
-    IsIso ((quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).comparisonMap
+    IsIso ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
       (twistedInverseImageAdjunction f (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
-        J K) := by
+        J K)) := by
   let adj := quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
     (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
   let adj₂ := twistedInverseImageAdjunction f
@@ -233,13 +233,13 @@ theorem isIso_comparisonMap_of_isGE (J K : quasiCoherentDerivedCategory Y) (a b 
   refine hE.isIso_of_bijective_comp_shiftClosure _ fun P hP => ?_
   obtain ⟨E', n, e, ⟨i⟩⟩ := hP
   have := DerivedPushforward.hasCoproducts_quasiCoherentDerivedCategory X
-  have hPc : IsCompactObject.{u} P :=
-    isCompactObject_of_iso e (isCompactObject_shift (hEc i) n)
+  have hPc : CategoryTheory.IsCompactObject.{u} P :=
+    CategoryTheory.isCompactObject_of_iso e (CategoryTheory.isCompactObject_shift (hEc i) n)
   have hPp := isPerfect_of_isCompactObject P hPc
   let := exactPairingPerfectDual P hPp
-  rw [adj.bijective_comp_comparisonMap_iff adj₂ P (perfectDual P hPp) J K]
-  refine Adjunction.bijective_comp_tensorRightDiagonal_of_approximation
-    (adj.dualTestAdjunction adj₂ P (perfectDual P hPp)) QcLE QcGE qcLE_shift
+  rw [(CategoryTheory.Adjunction.bijective_comp_comparisonMap_iff adj adj₂ P (perfectDual P hPp) J K)]
+  refine CategoryTheory.Adjunction.bijective_comp_tensorRightDiagonal_of_approximation
+    ((CategoryTheory.Adjunction.dualTestAdjunction adj adj₂ P (perfectDual P hPp))) QcLE QcGE qcLE_shift
     qcLE_tensor qcLE_unit qcGE_shift qc_hom_eq_zero qcGE_of_forall exists_distTriang_whiskerLeft
     (exists_approximation_of_isPseudoCoherent _ ?_) J K a b hJ hK
   exact

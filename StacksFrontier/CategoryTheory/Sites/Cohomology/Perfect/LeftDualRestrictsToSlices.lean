@@ -57,14 +57,16 @@ introduces them by `letI`, starting from
 * [Stacks Project, Tag 08G7](https://stacks.math.columbia.edu/tag/08G7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open Stacks.DerivedTensor.ExtensionByZero (restriction)
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -119,8 +121,9 @@ def exactPairingRestrict (M N : DerivedCategory (Stacks.DerivedTensor.RingedSite
   letI := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal (X.O.over U)
   letI := pair
   letI := Stacks.Cohomology.DerivedRestriction.mapDerivedCategoryMonoidal X U
-  ExactPairing.map _ M N
+  CategoryTheory.ExactPairing.map _ M N
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

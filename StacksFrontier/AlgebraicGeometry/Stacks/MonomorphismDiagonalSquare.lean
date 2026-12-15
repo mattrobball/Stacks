@@ -81,15 +81,17 @@ be computed.
 * [Stacks Project, Tag 0CBB](https://stacks.math.columbia.edu/tag/0CBB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Bicategory
+open _root_.CategoryTheory Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒳' 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
 /-- The identification `Δ_{𝒳/𝒴} = Δ_{𝒳/𝒳'} ≫ i` of `AlgebraicGeometry.Stack.relativeDiagonal_comp`,
@@ -130,7 +132,7 @@ applies `f` to both factors, its horizontal legs are the relative diagonals
 `AlgebraicGeometry.Stack.relativeDiagonalAlgebraicStacks`, and its filler is
 `AlgebraicGeometry.Stack.monomorphismDiagonalFiller`. -/
 def monomorphismDiagonalSquare (f : 𝒳 ⟶ 𝒳') (g : 𝒳' ⟶ 𝒴) :
-    TwoCommSq (comparisonCospanRight B S hS f f g) (relativeDiagonalAlgebraicStacks B S hS g) where
+    CategoryTheory.Bicategory.TwoCommSq (comparisonCospanRight B S hS f f g) (relativeDiagonalAlgebraicStacks B S hS g) where
   pt := 𝒳
   fst := relativeDiagonalAlgebraicStacks B S hS (f ≫ g)
   snd := f
@@ -142,10 +144,10 @@ square of Stacks 04Z1. Its comparison 2-cells are
 `AlgebraicGeometry.Stack.relativeDiagonalCompIso` and the identity, the composite of `Δ_{𝒳/𝒳'}`
 with the left-hand leg of the 04Z1 square being `f` on the nose. -/
 def monomorphismDiagonalPreHom (f : 𝒳 ⟶ 𝒳') (g : 𝒳' ⟶ 𝒴) :
-    TwoCommSq.PreHom
+    CategoryTheory.Bicategory.TwoCommSq.PreHom
       (AlgebraicStacks.toCatFiberedInGroupoids B S hS (monomorphismDiagonalSquare B S hS f g))
       (comparisonSquare B S hS f f g) :=
-  TwoCommSq.PreHom.ofPrecomposeLegs (comparisonSquare B S hS f f g)
+  CategoryTheory.Bicategory.TwoCommSq.PreHom.ofPrecomposeLegs (comparisonSquare B S hS f f g)
     (relativeDiagonalAlgebraicStacks B S hS f).hom
     (relativeDiagonalAlgebraicStacks B S hS (f ≫ g)).hom f.hom
     (relativeDiagonalCompIso B S hS f g) (Iso.refl _)
@@ -170,15 +172,16 @@ monomorphism `f` being an equivalence, and the square is then the 2-cartesian sq
 @[stacks 0CBB]
 def isTwoFibreProduct_monomorphismDiagonalSquare (f : 𝒳 ⟶ 𝒳') (g : 𝒳' ⟶ 𝒴)
     (hf : AlgebraicStacks.IsMonomorphism B S hS f) :
-    IsTwoFibreProduct (monomorphismDiagonalSquare B S hS f g) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (monomorphismDiagonalSquare B S hS f g) :=
   AlgebraicStacks.isTwoFibreProduct_of_toCatFiberedInGroupoids B S hS _
-    (isTwoFibreProduct_of_isEquivalence_to (isTwoFibreProduct_comparisonSquare B S hS f f g)
+    (CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to (isTwoFibreProduct_comparisonSquare B S hS f f g)
       (monomorphismDiagonalPreHom B S hS f g)
-      ((TwoFibreProductOver.full_and_faithful_iff_isEquivalence_diagonal
+      ((CategoryTheory.TwoFibreProductOver.full_and_faithful_iff_isEquivalence_diagonal
         𝒳.val.isFiberedInGroupoids 𝒳'.val.isFiberedInGroupoids
-        (CatFiberedInGroupoids.homFunctor_comp_p f.hom)).mp
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)).mp
         (AlgebraicStacks.full_and_faithful_homFunctor_of_isMonomorphism B S hS f hf)))
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

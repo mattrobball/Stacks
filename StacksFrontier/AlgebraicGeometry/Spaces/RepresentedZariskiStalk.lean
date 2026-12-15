@@ -29,15 +29,17 @@ geometric point `x̄` of `X` lying over the point `x` of `X_0`, the stalk of `ε
   the comparison of fibre functors along a continuous functor of sites, on germs.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedZariskiModulePullback
 
 @[expose] public noncomputable section
 
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe z uC vC uD vD uA vA
 
@@ -75,13 +77,13 @@ theorem toPresheafFiber_sheafFiberIsoOfAdjOfFiberIso_inv_sheafFiber_map
   let c := p.skyscraperSheafAdjunction.homEquiv F M'
     (((conjugateIsoEquiv adj₁ p.skyscraperSheafAdjunction).symm e').hom.app F ≫
       q.sheafFiber.map φ)
-  have h1 := GrothendieckTopology.Point.toPresheafFiber_comp_skyscraperSheafAdjunction_homEquiv_symm
+  have h1 := CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_comp_skyscraperSheafAdjunction_homEquiv_symm
     p F M' c U w
   rw [Equiv.symm_apply_apply] at h1
   rw [hinv]
   refine h1.trans ?_
   have h2 : c = adj₁.homEquiv F M' (q.sheafFiber.map φ) ≫ e'.hom.app M' :=
-    Adjunction.mate_homEquiv adj₁ p.skyscraperSheafAdjunction e' (q.sheafFiber.map φ)
+    CategoryTheory.Adjunction.mate_homEquiv adj₁ p.skyscraperSheafAdjunction e' (q.sheafFiber.map φ)
   have h3 : adj₁.homEquiv F M' (q.sheafFiber.map φ) =
       adj.homEquiv F M φ ≫ (G.sheafPushforwardContinuous A J K).map
         (q.skyscraperSheafAdjunction.homEquiv M M' (𝟙 _)) := by
@@ -96,19 +98,20 @@ theorem toPresheafFiber_sheafFiberIsoOfAdjOfFiberIso_inv_sheafFiber_map
         q.toPresheafFiber (G.obj U) (e.inv.app U w) M.obj :=
     (congrArg (fun t => (q.skyscraperSheafAdjunction.homEquiv M M' (𝟙 _)).hom.app
       (op (G.obj U)) ≫ t) he').trans
-      (GrothendieckTopology.Point.skyscraperSheafAdjunction_unit_π q M (G.obj U) (e.inv.app U w))
+      (CategoryTheory.GrothendieckTopology.Point.skyscraperSheafAdjunction_unit_π q M (G.obj U) (e.inv.app U w))
   exact ((Category.assoc _ _ _).trans (Category.assoc _ _ _)).trans
     (congrArg (fun t => (adj.homEquiv F M φ).hom.app (op U) ≫ t) h5)
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T : BigFppfOver B S hS}
   (x : GeometricPoint B S hS (yoneda.obj T))
 
 /-- The point of the scheme underlying `T` under a geometric point of `yoneda.obj T`. -/
@@ -165,11 +168,11 @@ instance isContinuous_representedSchemeOpensToSmallEtale :
     (representedSchemeOpensToSmallEtaleRepresentedZariskiRingedToposHom B S hS T).IsContinuous
       (Opens.grothendieckTopology ↥(representedSchemeRepresentedZariskiRingedToposHom B S hS T))
       (SmallEtale.topology B S hS (yoneda.obj T)) :=
-  have := _root_.AlgebraicGeometry.SmallEtale.isContinuous_opensToSmallEtale
+  have := SmallEtale.isContinuous_opensToSmallEtale
     (associatedBigEtaleSite B) (representedSchemeRepresentedZariskiRingedToposHom B S hS T)
         T.left.property
   Functor.isContinuous_comp _ _ _
-    (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+    (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
       (representedSchemeRepresentedZariskiRingedToposHom B S hS T) T.left.property) _
 
 /-- The point of the small étale site of `yoneda.obj T` given by `x̄`. -/
@@ -209,7 +212,7 @@ scalars at `x̄`, for the matched pair of points
 `AlgebraicGeometry.Space.representedSheafFiberIso`. -/
 abbrev representedStalkRingMap :
     Stacks.ringFiber (Opens.pointGrothendieckTopology (representedPoint x))
-        (representedSchemeRepresentedZariskiRingedToposHom B S hS T).zariskiRingedTopos.O.obj →+*
+        (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS T)).O.obj →+*
       Stacks.ringFiber (yonedaEtaleSitePoint x)
         (smallEtaleRingedTopos B S hS (representedSpace T)).O.obj :=
   Stacks.Sheaves.StalkPullback.stalkRingMap
@@ -223,9 +226,9 @@ of `ε` is its direct-image form. -/
 theorem representedZariski_homEquiv_fSharpInverseImage :
     (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom
       B S hS T).toToposHom.adj.homEquiv
-        (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (representedSchemeRepresentedZariskiRingedToposHom B S hS T).zariskiRingedTopos.O)))
-        (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf
+        (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf
+          (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS T)).O)))
+        (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedTopos B S hS (representedSpace T)).O)))
         ((sheafCompose (SmallEtale.topology B S hS (yoneda.obj T)) (forget RingCat.{u})).map
           (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom
@@ -236,7 +239,7 @@ theorem representedZariski_homEquiv_fSharpInverseImage :
             (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom B S hS T).fSharp := by
   have h := Stacks.Sheaves.ToposPushforward.forget_map_commRingImageAdjunction_homEquiv
     (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom B S hS T).toToposHom
-    (representedSchemeRepresentedZariskiRingedToposHom B S hS T).zariskiRingedTopos.O
+    (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS T)).O
     (smallEtaleRingedTopos B S hS (representedSpace T)).O
     (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom B S hS T).fSharpInverseImage
   have h2 : (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom
@@ -252,13 +255,13 @@ theorem representedZariski_homEquiv_fSharpInverseImage :
 of `ε` is the identification of `Γ(X_0, V)` with the functions on the scheme `V`. -/
 theorem representedZariski_homEquiv_fSharpInverseImage_app
     (V : (representedSchemeRepresentedZariskiRingedToposHom B S hS T).Opens)
-    (s : (representedSchemeRepresentedZariskiRingedToposHom
-      B S hS T).zariskiRingedTopos.O.obj.obj (op V)) :
+    (s : (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom
+      B S hS T)).O.obj.obj (op V)) :
     ((representedZariskiRingedToposHomRepresentedZariskiRingedToposHom
       B S hS T).toToposHom.adj.homEquiv
-        (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (representedSchemeRepresentedZariskiRingedToposHom B S hS T).zariskiRingedTopos.O)))
-        (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf
+        (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf
+          (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS T)).O)))
+        (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedTopos B S hS (representedSpace T)).O)))
         ((sheafCompose (SmallEtale.topology B S hS (yoneda.obj T)) (forget RingCat.{u})).map
           (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom
@@ -266,7 +269,7 @@ theorem representedZariski_homEquiv_fSharpInverseImage_app
         (op V) s = V.topIso.inv s := by
   rw [representedZariski_homEquiv_fSharpInverseImage (B := B) (S := S) (hS := hS) (T := T)]
   exact congrArg (fun k => k.hom.app (op V) s) (RingedToposHom.comp_fSharp_forget
-    (_root_.AlgebraicGeometry.SmallEtale.toZariskiAbstractRingedToposHom (associatedBigEtaleSite B)
+    (SmallEtale.toZariskiAbstractRingedToposHom (associatedBigEtaleSite B)
       (representedSchemeRepresentedZariskiRingedToposHom B S hS T) T.left.property)
     (representedSmallEtaleRingedToposHomRepresentedZariskiRingedToposHom B S hS T))
 
@@ -276,12 +279,12 @@ on an open `V` of the scheme underlying `T` goes to the germ at `x̄` of the sam
 theorem representedStalkRingMap_toPresheafFiber
     (V : (representedSchemeRepresentedZariskiRingedToposHom B S hS T).Opens)
     (hv : representedPoint x ∈ V)
-    (s : (representedSchemeRepresentedZariskiRingedToposHom
-      B S hS T).zariskiRingedTopos.O.obj.obj (op V)) :
+    (s : (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom
+      B S hS T)).O.obj.obj (op V)) :
     representedStalkRingMap x ((Opens.pointGrothendieckTopology
       (representedPoint x)).toPresheafFiber
         V ⟨⟨hv⟩⟩
-          (representedSchemeRepresentedZariskiRingedToposHom B S hS T).zariskiRingedTopos.O.obj s) =
+          (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS T)).O.obj s) =
       (yonedaEtaleSitePoint x).toPresheafFiber
           ((representedSchemeOpensToSmallEtaleRepresentedZariskiRingedToposHom B S hS T).obj V)
         ((representedFiberIso x).inv.app V ⟨⟨hv⟩⟩)
@@ -296,9 +299,9 @@ theorem representedStalkRingMap_toPresheafFiber
     (representedSchemeOpensToSmallEtaleRepresentedZariskiRingedToposHom B S hS T)
       (representedFiberIso x)
     (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom B S hS T).toToposHom.adj
-    (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf
-      (representedSchemeRepresentedZariskiRingedToposHom B S hS T).zariskiRingedTopos.O)))
-    (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf
+    (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS T)).O)))
+    (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedTopos B S hS (representedSpace T)).O)))
     ((sheafCompose (SmallEtale.topology B S hS (yoneda.obj T)) (forget RingCat.{u})).map
       (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom
@@ -309,21 +312,21 @@ theorem representedStalkRingMap_toPresheafFiber
           (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom
             B S hS T).toRingedToposModulesHom.fSharpInverseImage)
         ((representedSheafFiberIso x).hom.app
-          (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf
-            (representedSchemeRepresentedZariskiRingedToposHom B S hS T).zariskiRingedTopos.O)))
+          (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf
+            (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS T)).O)))
           ((Opens.pointGrothendieckTopology (representedPoint x)).toPresheafFiber V ⟨⟨hv⟩⟩
-            (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf
-              (representedSchemeRepresentedZariskiRingedToposHom
-                B S hS T).zariskiRingedTopos.O))).obj s)) =
+            (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf
+              (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom
+                B S hS T)).O))).obj s)) =
       (yonedaEtaleSitePoint x).toPresheafFiber
           ((representedSchemeOpensToSmallEtaleRepresentedZariskiRingedToposHom B S hS T).obj V)
         ((representedFiberIso x).inv.app V ⟨⟨hv⟩⟩)
-        (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf
+        (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedTopos B S hS (representedSpace T)).O))).obj (V.topIso.inv s) :=
     hg.trans (congrArg ((yonedaEtaleSitePoint x).toPresheafFiber
       ((representedSchemeOpensToSmallEtaleRepresentedZariskiRingedToposHom B S hS T).obj V)
         ((representedFiberIso x).inv.app V ⟨⟨hv⟩⟩)
-      (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf
+      (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedTopos B S hS (representedSpace T)).O))).obj)
       (representedZariski_homEquiv_fSharpInverseImage_app V s))
   refine (congrArg (fun z => (Stacks.commRingPresheafFiberIso (yonedaEtaleSitePoint x)
@@ -380,7 +383,7 @@ theorem pointStalkRingEquiv_representedStalkRingMap
 `x` with the local ring `𝒪_{X_0, x}`. -/
 abbrev representedZariskiFiberRingEquiv :
     Stacks.ringFiber (Opens.pointGrothendieckTopology (representedPoint x))
-        (representedSchemeRepresentedZariskiRingedToposHom B S hS T).zariskiRingedTopos.O.obj ≃+*
+        (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS T)).O.obj ≃+*
       (representedSchemeRepresentedZariskiRingedToposHom B S hS T).presheaf.stalk
           (representedPoint x) :=
   (Opens.pointFiberStalkIso (representedPoint x)
@@ -391,7 +394,7 @@ stalk at `x`**, with scalars restricted along
 `AlgebraicGeometry.Space.representedZariskiFiberRingEquiv`. -/
 def representedZariskiFiberStalkIso :
     Stacks.sheafModuleFiberOfCommRing (Opens.pointGrothendieckTopology (representedPoint x))
-        (representedSchemeRepresentedZariskiRingedToposHom B S hS T).zariskiRingedTopos.O ≅
+        (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS T)).O ≅
       Stacks.ModuleSkyscraper.modulesStalkFunctor
           (representedSchemeRepresentedZariskiRingedToposHom B S hS T)
           (representedPoint x) ⋙
@@ -504,3 +507,4 @@ def representedZariskiPullbackStalkComplexIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

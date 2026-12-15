@@ -57,9 +57,10 @@ carries.
 * [Stacks Project, Tag 06YM](https://stacks.math.columbia.edu/tag/06YM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Opposite
+open _root_.CategoryTheory MonoidalCategory Opposite
 
 universe u
 
@@ -199,3 +200,4 @@ lemma sheafifyLift_unit_apply
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

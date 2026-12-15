@@ -64,7 +64,7 @@ variable {X : Scheme.{u}}
 
 /-- **The space of the reduced support of a coherent module is its support.** The closed
 immersion of the reduced support is a closed embedding whose range is the support. -/
-def reducedSupportHomeomorph (F : X.Modules) [F.IsCoherent] :
+def reducedSupportHomeomorph (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     (reducedSupport F).subscheme ≃ₜ ↥(SheafOfModules.supp F) :=
   ((reducedSupport F).subschemeι.isClosedEmbedding.isEmbedding.toHomeomorph).trans
     (Homeomorph.setCongr
@@ -73,7 +73,7 @@ def reducedSupportHomeomorph (F : X.Modules) [F.IsCoherent] :
 /-- The image of a point `y` of the reduced support under `reducedSupportHomeomorph`, viewed as a
 point of `X`, is the image of `y` under the closed immersion of the reduced support. -/
 @[simp]
-theorem reducedSupportHomeomorph_apply_coe (F : X.Modules) [F.IsCoherent]
+theorem reducedSupportHomeomorph_apply_coe (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (y : (reducedSupport F).subscheme) :
     ((reducedSupportHomeomorph F y : ↥(SheafOfModules.supp F)) : X) =
       (reducedSupport F).subschemeι.base y :=
@@ -86,7 +86,7 @@ theorem reducedSupportHomeomorph_apply_coe (F : X.Modules) [F.IsCoherent]
 avoids the nowhere dense support of `𝒦` and is therefore a proper generization of it, and the
 dimension function drops strictly along a proper specialization. -/
 theorem relativeDimension_le_of_mem_supp_isNowhereDenseCoherentSubobject (C : ChowSituation.{u})
-    (f : X ⟶ C.S) [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent]
+    (f : X ⟶ C.S) [LocallyOfFiniteType f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (K : Subobject F) (hK : IsNowhereDenseCoherentSubobject F K) {k : ℤ}
     (hdim : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ f) ≤ ((k + 1 : ℤ) : EInt))
     {x : X} (hx : x ∈ SheafOfModules.supp (K : X.Modules)) :
@@ -96,7 +96,7 @@ theorem relativeDimension_le_of_mem_supp_isNowhereDenseCoherentSubobject (C : Ch
   set ι := (reducedSupport F).subschemeι with hι
   have hYnoeth : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian (ι ≫ f)
   -- the point, read on the reduced support of `F`
-  have hKcoh : (K : X.Modules).IsCoherent := hK.1
+  have hKcoh : (Root.SheafOfModules.IsCoherent (K : X.Modules)) := hK.1
   have : (K : X.Modules).IsFiniteType := isFiniteType_of_isCoherent (K : X.Modules)
   have hxF : x ∈ SheafOfModules.supp F := supp_subset_of_mono K.arrow hx
   set e := reducedSupportHomeomorph F with he
@@ -149,12 +149,12 @@ theorem relativeDimension_le_of_mem_supp_isNowhereDenseCoherentSubobject (C : Ch
 the dimension drop that makes one application of Stacks 02OL enough for the membership assertion
 of Stacks 02SX. -/
 theorem schemeDeltaDimension_isNowhereDenseCoherentSubobject_le (C : ChowSituation.{u})
-    (f : X ⟶ C.S) [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent]
+    (f : X ⟶ C.S) [LocallyOfFiniteType f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (K : Subobject F) (hK : IsNowhereDenseCoherentSubobject F K) {k : ℤ}
     (hdim : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ f) ≤ ((k + 1 : ℤ) : EInt)) :
-    haveI : (K : X.Modules).IsCoherent := hK.1
+    haveI : (Root.SheafOfModules.IsCoherent (K : X.Modules)) := hK.1
     schemeDeltaDimension C ((reducedSupport (K : X.Modules)).subschemeι ≫ f) ≤ (k : EInt) :=
-  have : (K : X.Modules).IsCoherent := hK.1
+  have : (Root.SheafOfModules.IsCoherent (K : X.Modules)) := hK.1
   schemeDeltaDimension_reducedSupport_le C f _ fun _ hx =>
     relativeDimension_le_of_mem_supp_isNowhereDenseCoherentSubobject C f F K hK hdim hx
 

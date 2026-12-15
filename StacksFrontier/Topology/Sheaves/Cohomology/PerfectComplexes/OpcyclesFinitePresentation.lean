@@ -30,7 +30,7 @@ opcycles `Coker(P^{a-1} ⟶ P^a)`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 namespace Stacks.Cohomology.OpcyclesFinitePresentation
 

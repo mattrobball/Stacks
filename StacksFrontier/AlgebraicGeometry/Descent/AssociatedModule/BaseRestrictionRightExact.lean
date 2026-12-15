@@ -103,13 +103,15 @@ bridges `AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ` to
 * [Stacks Project, Tag 01LA](https://stacks.math.columbia.edu/tag/01LA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
 -- A localized big site is essentially small at the universe of its morphisms, so these two supply
 -- its `Ext` universe and enough injectives.  `CategoryTheory.Sheaf.H'` is defined through `Ext`,
@@ -119,7 +121,7 @@ namespace AlgebraicGeometry.BigFppfOver
 attribute [local instance] Stacks.Cohomology.FreeYonedaUnivLE.enoughInjectives_essentiallySmallSite
   Stacks.Cohomology.FreeYonedaUnivLE.hasExt_essentiallySmallSite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The vanishing input: a quasi-coherent module at an affine object -/
 
@@ -137,7 +139,7 @@ transport of `IsZero` along the resulting isomorphism of abelian sheaves goes th
 `Sheaf.H' · p W` as a functor of the sheaf. -/
 public theorem isZero_sheafCohomology_isQuasicoherentOnSite_affine
     (G : SheafOfModules.{u} (FibredSite.baseRingStructureSheaf B S hS SiteKind.fppf))
-    (hG : G.IsQuasicoherentOnSite) (W : BigFppfOver B S hS) (hW : IsAffineOver B S hS W)
+    (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) (W : BigFppfOver B S hS) (hW : IsAffineOver B S hS W)
     (p : ℕ) (hp : 0 < p) :
     IsZero (Sheaf.H'.{u} ((SheafOfModules.toSheaf
       (FibredSite.baseRingStructureSheaf B S hS SiteKind.fppf)).obj G) p W) := by
@@ -171,7 +173,7 @@ passage to surjectivity is
 public theorem surjective_val_app_of_shortExact_affine
     {C : ShortComplex (SheafOfModules.{u}
       (FibredSite.baseRingStructureSheaf B S hS SiteKind.fppf))}
-    (hC : C.ShortExact) (h₁ : C.X₁.IsQuasicoherentOnSite) (W : BigFppfOver B S hS)
+    (hC : C.ShortExact) (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite C.X₁)) (W : BigFppfOver B S hS)
     (hW : IsAffineOver B S hS W) :
     Function.Surjective (C.g.val.app (op W)) :=
   Stacks.Cohomology.ObjectSections.surjective_val_app_of_isZero_sheafH'.{u}
@@ -190,7 +192,7 @@ The affine opens of `S` form a basis of its topology
 `AlgebraicGeometry.BigFppfOver.opensObj B S hS U` on the nose. -/
 public theorem epi_baseRestrictModule_map_of_surjective_on_affineOpens (τ : SiteKind)
     {M N : SheafOfModules.{u} (FibredSite.baseRingStructureSheaf B S hS τ)} (f : M ⟶ N)
-    (hsurj : ∀ U : S.Opens, IsAffineOpen U →
+    (hsurj : ∀ U : S.Opens, AlgebraicGeometry.IsAffineOpen U →
       Function.Surjective (f.val.app (op (opensObj B S hS U)))) :
     Epi ((baseRestrictModule B S hS τ).map f) := by
   refine Stacks.Cohomology.ObjectSections.epi_of_surjective_on_presieve
@@ -211,7 +213,7 @@ This is the source's `H¹(U, 𝓕₁) = 0` step, Descent, Proposition 03DW: step
 public theorem epi_baseRestrictModule_map
     {C : ShortComplex (SheafOfModules.{u}
       (FibredSite.baseRingStructureSheaf B S hS SiteKind.fppf))}
-    (hC : C.ShortExact) (h₁ : C.X₁.IsQuasicoherentOnSite) :
+    (hC : C.ShortExact) (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite C.X₁)) :
     Epi ((baseRestrictModule B S hS SiteKind.fppf).map C.g) :=
   epi_baseRestrictModule_map_of_surjective_on_affineOpens B S hS .fppf C.g
     fun _ hU ↦ surjective_val_app_of_shortExact_affine B S hS hC h₁ _ hU
@@ -234,3 +236,4 @@ statement. What this file does supply to that one is
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

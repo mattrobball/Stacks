@@ -42,11 +42,11 @@ section Sections
 
 attribute [local instance] ModuleCat.hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (U : B.Scheme) {k : Type u} [Field k] [Fintype k]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) {k : Type u} [Field k] [Fintype k]
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] (m : ℕ) [NeZero m]
   (p q : ℕ) [Fact p.Prime] [CharP k p] [CharP kbar p] (hcard : Fintype.card k = p ^ q)
-  (z' : GeometricPoint (Spec (.of k)))
-  (P : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod m) (EtaleFundamentalGroup (Spec (.of k))
+  (z' : AlgebraicGeometry.GeometricPoint (Spec (.of k)))
+  (P : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod m) (AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of k))
       z'))
 
 /-- **The sections of `ℱ_P|_{k̄}` over `ȳ` are `P`, carrying the twist to `Φ⁻¹`, naturally in
@@ -60,52 +60,52 @@ theorem exists_iso_rationalPointSections_lisseEtaleSheaf_natural :
           (CategoryTheory.evaluation _ (ModuleCat.{u + 1} (ZMod m))).obj
             (op (rationalPointBaseChangeObj (Over.mk (𝟙 (Spec (.of k)))) kbar (𝟙 _)
               (baseFieldOver_id_comp_hom k)))).obj
-          ((lisseEtaleSheaf B (BigEtaleSite.specField B U k) z' (ZMod m)).obj P) ≅
+          ((lisseEtaleSheaf B (AlgebraicGeometry.BigEtaleSite.specField B U k) z' (ZMod m)).obj P) ≅
         P.obj.obj.obj.V,
       (rationalPointFrobeniusEndo (ZMod m) (Over.mk (𝟙 (Spec (.of k)))) kbar (𝟙 _)
           (baseFieldOver_id_comp_hom k) p q hcard).app
-            ((lisseEtaleSheaf B (BigEtaleSite.specField B U k) z' (ZMod m)).obj P) ≫ W.hom =
-        W.hom ≫ (P.obj.obj.obj.ρ (finiteFieldFrobenius p q hcard z')⁻¹).asHom ∧
+            ((lisseEtaleSheaf B (AlgebraicGeometry.BigEtaleSite.specField B U k) z' (ZMod m)).obj P) ≫ W.hom =
+        W.hom ≫ (P.obj.obj.obj.ρ (AlgebraicGeometry.finiteFieldFrobenius p q hcard z')⁻¹).asHom ∧
       ∀ g : P ⟶ P, (etaleModuleInverseImage.{u, 0} (ZMod m)
           (fieldBaseChangeProj (Over.mk (𝟙 (Spec (.of k)))) kbar) ⋙
           sheafToPresheaf _ (ModuleCat.{u + 1} (ZMod m)) ⋙
             (CategoryTheory.evaluation _ (ModuleCat.{u + 1} (ZMod m))).obj
               (op (rationalPointBaseChangeObj (Over.mk (𝟙 (Spec (.of k)))) kbar (𝟙 _)
                 (baseFieldOver_id_comp_hom k)))).map
-            ((lisseEtaleSheaf B (BigEtaleSite.specField B U k) z' (ZMod m)).map g) ≫ W.hom =
+            ((lisseEtaleSheaf B (AlgebraicGeometry.BigEtaleSite.specField B U k) z' (ZMod m)).map g) ≫ W.hom =
         W.hom ≫ g.hom.hom.hom.hom := by
-  obtain ⟨t⟩ := nonempty_finiteEtaleFiberFunctorIso (Spec (.of k))
+  obtain ⟨t⟩ := AlgebraicGeometry.nonempty_finiteEtaleFiberFunctorIso (Spec (.of k))
     (baseFieldGeometricPoint (k := k) kbar) z'
   have R1 : (rationalPointFrobeniusEndo (ZMod m) (Over.mk (𝟙 (Spec (.of k)))) kbar (𝟙 _)
       (baseFieldOver_id_comp_hom k) p q hcard).app
-        ((lisseEtaleSheaf B (BigEtaleSite.specField B U k) z' (ZMod m)).obj P) ≫
+        ((lisseEtaleSheaf B (AlgebraicGeometry.BigEtaleSite.specField B U k) z' (ZMod m)).obj P) ≫
       ((rationalPointSectionsStalkIso (ZMod m) (Over.mk (𝟙 (Spec (.of k)))) kbar (𝟙 _)
         (baseFieldOver_id_comp_hom k)).app
-          ((lisseEtaleSheaf B (BigEtaleSite.specField B U k) z' (ZMod m)).obj P)).hom =
+          ((lisseEtaleSheaf B (AlgebraicGeometry.BigEtaleSite.specField B U k) z' (ZMod m)).obj P)).hom =
       ((rationalPointSectionsStalkIso (ZMod m) (Over.mk (𝟙 (Spec (.of k)))) kbar (𝟙 _)
         (baseFieldOver_id_comp_hom k)).app
-          ((lisseEtaleSheaf B (BigEtaleSite.specField B U k) z' (ZMod m)).obj P)).hom ≫
-        (GrothendieckTopology.Point.Hom.sheafFiber (smallEtalePointHom (Spec (.of k))
+          ((lisseEtaleSheaf B (AlgebraicGeometry.BigEtaleSite.specField B U k) z' (ZMod m)).obj P)).hom ≫
+        (GrothendieckTopology.Point.Hom.sheafFiber (AlgebraicGeometry.smallEtalePointHom (Spec (.of k))
           (galoisPointHom kbar (arithmeticFrobenius k kbar p q hcard).symm
             (𝟙 (Spec (.of k)))))).app
-          ((lisseEtaleSheaf B (BigEtaleSite.specField B U k) z' (ZMod m)).obj P) :=
+          ((lisseEtaleSheaf B (AlgebraicGeometry.BigEtaleSite.specField B U k) z' (ZMod m)).obj P) :=
     rationalPointFrobeniusEndo_comp_rationalPointSectionsStalkIso_hom (ZMod m)
       (Over.mk (𝟙 (Spec (.of k)))) kbar (𝟙 _) (baseFieldOver_id_comp_hom k) p q hcard
-      ((lisseEtaleSheaf B (BigEtaleSite.specField B U k) z' (ZMod m)).obj P)
-  have h₂ := sheafFiber_comp_lisseEtaleSheafFiberIso_hom B (BigEtaleSite.specField B U k) z' m t
+      ((lisseEtaleSheaf B (AlgebraicGeometry.BigEtaleSite.specField B U k) z' (ZMod m)).obj P)
+  have h₂ := sheafFiber_comp_lisseEtaleSheafFiberIso_hom B (AlgebraicGeometry.BigEtaleSite.specField B U k) z' m t
     (galoisPointHom kbar (arithmeticFrobenius k kbar p q hcard).symm (𝟙 (Spec (.of k)))) _
     (inv_finiteFieldFrobenius_hom kbar p q hcard) P
-  have htr : etaleFundamentalGroupMulEquiv t
-      (finiteFieldFrobenius p q hcard (baseFieldGeometricPoint (k := k) kbar))⁻¹ =
-      (finiteFieldFrobenius p q hcard z')⁻¹ := by
+  have htr : AlgebraicGeometry.etaleFundamentalGroupMulEquiv t
+      (AlgebraicGeometry.finiteFieldFrobenius p q hcard (baseFieldGeometricPoint (k := k) kbar))⁻¹ =
+      (AlgebraicGeometry.finiteFieldFrobenius p q hcard z')⁻¹ := by
     rw [map_inv, etaleFundamentalGroupMulEquiv_finiteFieldFrobenius]
   rw [htr] at h₂
   refine ⟨_, iso_trans_hom_comm _ _ _ _ _ R1 h₂, fun g => ?_⟩
   exact iso_trans_hom_comm _ _ _ _ _
     ((rationalPointSectionsStalkIso (ZMod m) (Over.mk (𝟙 (Spec (.of k)))) kbar (𝟙 _)
       (baseFieldOver_id_comp_hom k)).hom.naturality
-        ((lisseEtaleSheaf B (BigEtaleSite.specField B U k) z' (ZMod m)).map g))
-    (lisseEtaleSheafFiberIso_hom_naturality B (BigEtaleSite.specField B U k) z' m t g)
+        ((lisseEtaleSheaf B (AlgebraicGeometry.BigEtaleSite.specField B U k) z' (ZMod m)).map g))
+    (lisseEtaleSheafFiberIso_hom_naturality B (AlgebraicGeometry.BigEtaleSite.specField B U k) z' m t g)
 
 end Sections
 
@@ -330,13 +330,13 @@ end Twist
 
 section Lisse
 
-variable (B : BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.obj] {k : Type u} [Field k]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.obj] {k : Type u} [Field k]
   [Fintype k] (f : U.obj ⟶ Spec (.of k)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   [IsAlgClosed kbar] (m : ℕ) [NeZero m] (p q : ℕ) [Fact p.Prime] [CharP k p]
-  (hcard : Fintype.card k = p ^ q) (x : GeometricPoint U.obj)
-  (hs : Function.Surjective (etaleFundamentalGroupMap f x))
-  (Q : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod m) (EtaleFundamentalGroup U.obj x))
-  (hQ : ∀ g, etaleFundamentalGroupMap f x g = 1 → Q.obj.obj.obj.ρ g = 1)
+  (hcard : Fintype.card k = p ^ q) (x : AlgebraicGeometry.GeometricPoint U.obj)
+  (hs : Function.Surjective (AlgebraicGeometry.etaleFundamentalGroupMap f x))
+  (Q : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod m) (AlgebraicGeometry.EtaleFundamentalGroup U.obj x))
+  (hQ : ∀ g, AlgebraicGeometry.etaleFundamentalGroupMap f x g = 1 → Q.obj.obj.obj.ρ g = 1)
 
 /-- **The endomorphism of the descended module `Q₀` given by an endomorphism `g` of `Q`**: the same
 map of underlying modules, which commutes with the descended action. -/
@@ -351,9 +351,9 @@ def lisseBaseFieldModuleMap (g : Q ⟶ Q) :
         have hc := ConcreteCategory.congr_hom (g.hom.hom.hom.comm a) v
         change g.hom.hom.hom.hom.hom
             (((lisseBaseFieldModule B U k f x hs (ZMod m) Q hQ).obj.obj.obj.ρ
-              (etaleFundamentalGroupMap f x a)).asHom.hom v) =
+              (AlgebraicGeometry.etaleFundamentalGroupMap f x a)).asHom.hom v) =
           ((lisseBaseFieldModule B U k f x hs (ZMod m) Q hQ).obj.obj.obj.ρ
-            (etaleFundamentalGroupMap f x a)).asHom.hom (g.hom.hom.hom.hom.hom v)
+            (AlgebraicGeometry.etaleFundamentalGroupMap f x a)).asHom.hom (g.hom.hom.hom.hom.hom v)
         exact (congrArg g.hom.hom.hom.hom.hom
           (lisseBaseFieldModule_ρ_apply B U k f x hs (ZMod m) Q hQ a v)).trans
           (hc.trans (lisseBaseFieldModule_ρ_apply B U k f x hs (ZMod m) Q hQ a _).symm) }))
@@ -362,17 +362,17 @@ def lisseBaseFieldModuleMap (g : Q ⟶ Q) :
 naturally in `Q`**: the identification of
 `Stacks.EtaleCohomology.exists_isIso_twist_lisseEtaleSheaf_baseField` can be chosen to intertwine
 the maps induced by every endomorphism of `Q`. -/
-theorem exists_isIso_twist_lisseEtaleSheaf_baseField_natural (φ : EtaleFundamentalGroup U.obj x)
-    (hφ : etaleFundamentalGroupMap f x φ = (finiteFieldFrobenius p q hcard (x.map f))⁻¹) :
+theorem exists_isIso_twist_lisseEtaleSheaf_baseField_natural (φ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x)
+    (hφ : AlgebraicGeometry.etaleFundamentalGroupMap f x φ = (AlgebraicGeometry.finiteFieldFrobenius p q hcard (x.map f))⁻¹) :
     ∃ (u₀ : (etaleModuleInverseImage.{u, 0} (ZMod m)
         (fieldBaseChangeProj (Over.mk (𝟙 (Spec (.of k)))) kbar)).obj
           (etaleModuleConstantSheaf (ZMod m) Q.obj.obj.obj.V (Spec (.of k))) ⟶
       (etaleModuleInverseImage.{u, 0} (ZMod m)
         (fieldBaseChangeProj (Over.mk (𝟙 (Spec (.of k)))) kbar)).obj
-        ((lisseEtaleSheaf B (BigEtaleSite.specField B U k) (x.map f) (ZMod m)).obj
+        ((lisseEtaleSheaf B (AlgebraicGeometry.BigEtaleSite.specField B U k) (x.map f) (ZMod m)).obj
           (lisseBaseFieldModule B U k f x hs (ZMod m) Q hQ))), IsIso u₀ ∧
       u₀ ≫ (frobeniusBaseChangeTwist.{u, 0} (ZMod m) (Over.mk (𝟙 (Spec (.of k)))) kbar p q
-          hcard).app ((lisseEtaleSheaf B (BigEtaleSite.specField B U k) (x.map f) (ZMod m)).obj
+          hcard).app ((lisseEtaleSheaf B (AlgebraicGeometry.BigEtaleSite.specField B U k) (x.map f) (ZMod m)).obj
             (lisseBaseFieldModule B U k f x hs (ZMod m) Q hQ)) =
       (frobeniusBaseChangeTwist.{u, 0} (ZMod m) (Over.mk (𝟙 (Spec (.of k)))) kbar p q hcard).app
           (etaleModuleConstantSheaf (ZMod m) Q.obj.obj.obj.V (Spec (.of k))) ≫
@@ -391,13 +391,13 @@ theorem exists_isIso_twist_lisseEtaleSheaf_baseField_natural (φ : EtaleFundamen
               g.hom.hom.hom.hom) ≫ u₀ =
           u₀ ≫ (etaleModuleInverseImage.{u, 0} (ZMod m)
             (fieldBaseChangeProj (Over.mk (𝟙 (Spec (.of k)))) kbar)).map
-            ((lisseEtaleSheaf B (BigEtaleSite.specField B U k) (x.map f) (ZMod m)).map
+            ((lisseEtaleSheaf B (AlgebraicGeometry.BigEtaleSite.specField B U k) (x.map f) (ZMod m)).map
               (lisseBaseFieldModuleMap B U f m x hs Q hQ g)) := by
   have : CharP kbar p := charP_of_injective_algebraMap (algebraMap k kbar).injective p
   obtain ⟨W, hW, hWn⟩ := exists_iso_rationalPointSections_lisseEtaleSheaf_natural B U kbar m p q
     hcard (x.map f) (lisseBaseFieldModule B U k f x hs (ZMod m) Q hQ)
   have hB : (lisseBaseFieldModule B U k f x hs (ZMod m) Q hQ).obj.obj.obj.ρ
-      (finiteFieldFrobenius p q hcard (x.map f))⁻¹ = Q.obj.obj.obj.ρ φ := by
+      (AlgebraicGeometry.finiteFieldFrobenius p q hcard (x.map f))⁻¹ = Q.obj.obj.obj.ρ φ := by
     refine End.ext (ModuleCat.hom_ext (LinearMap.ext fun v => ?_))
     rw [← hφ]
     exact lisseBaseFieldModule_ρ_apply B U k f x hs (ZMod m) Q hQ φ v

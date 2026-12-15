@@ -42,12 +42,14 @@ the second to the first:
 * [Stacks Project, Tag 0EVG](https://stacks.math.columbia.edu/tag/0EVG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Frobenius
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -55,16 +57,16 @@ universe u
 `Spec A` cut out by the ideal sheaf attached to `f` is isomorphic over `Spec A` to
 `Spec (A ⧸ fA)`. -/
 theorem exists_iso_subschemeι_ofIdealTop_span_singleton (A : Type u) [CommRing A] (f : A) :
-    ∃ j : (Scheme.IdealSheafData.ofIdealTop
-        (Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom (Ideal.span {f}))).subscheme ≅
-        Spec (.of (A ⧸ Ideal.span {f})),
-      (Scheme.IdealSheafData.ofIdealTop
-        (Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom (Ideal.span {f}))).subschemeι =
-        j.hom ≫ Spec.map (OneGeneratorSquare.toCtr A f) := by
-  have : IsClosedImmersion (Spec.map (OneGeneratorSquare.toCtr A f)) :=
-    IsClosedImmersion.spec_of_quotient_mk (R := .of A) (Ideal.span {f})
-  refine exists_iso_comp_eq_of_ker_eq _ _ (Scheme.IdealSheafData.ext_of_isAffine ?_)
-  rw [Scheme.IdealSheafData.ker_subschemeι, Scheme.IdealSheafData.ofIdealTop_ideal,
+    ∃ j : (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+        (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom (Ideal.span {f}))).subscheme ≅
+        AlgebraicGeometry.Spec (.of (A ⧸ Ideal.span {f})),
+      (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+        (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom (Ideal.span {f}))).subschemeι =
+        j.hom ≫ AlgebraicGeometry.Spec.map (OneGeneratorSquare.toCtr A f) := by
+  have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (OneGeneratorSquare.toCtr A f)) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_quotient_mk (R := .of A) (Ideal.span {f})
+  refine exists_iso_comp_eq_of_ker_eq _ _ (AlgebraicGeometry.Scheme.IdealSheafData.ext_of_isAffine ?_)
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal,
     ker_Spec_map_ideal_top]
   simp only [homOfLE_refl, op_id, CategoryTheory.Functor.map_id, CommRingCat.hom_id, Ideal.map_id]
   rw [← ideal_comap_isoHom_eq_map_isoInv]
@@ -74,12 +76,12 @@ theorem exists_iso_subschemeι_ofIdealTop_span_singleton (A : Type u) [CommRing 
 /-- **The square of spectra of Example 0EVG is cartesian**: `Spec (A ⧸ (J + fA))` is the fibre
 product of `Spec (A ⧸ J)` and `Spec (A ⧸ fA)` over `Spec A`. -/
 theorem OneGeneratorSquare.isPullback_specMap (A : Type u) [CommRing A] (f : A) (J : Ideal A) :
-    IsPullback (Spec.map (OneGeneratorSquare.modToExc A f J))
-      (Spec.map (OneGeneratorSquare.ctrToExc A f J)) (Spec.map (OneGeneratorSquare.toMod A J))
-      (Spec.map (OneGeneratorSquare.toCtr A f)) :=
+    IsPullback (AlgebraicGeometry.Spec.map (OneGeneratorSquare.modToExc A f J))
+      (AlgebraicGeometry.Spec.map (OneGeneratorSquare.ctrToExc A f J)) (AlgebraicGeometry.Spec.map (OneGeneratorSquare.toMod A J))
+      (AlgebraicGeometry.Spec.map (OneGeneratorSquare.toCtr A f)) :=
   Stacks.AffineClosedUnion.isPullback_specMap_quotientFactor J (Ideal.span {f})
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
   (hpS : IsInCharacteristic S p)
 
 /-- **Condition (3) of Stacks 0EX9 for the shape of Example 0EVG, for the category fibred in
@@ -98,14 +100,14 @@ theorem isOneGeneratorAlmostBlowUpStack_frobeniusVectorBundleGroupoidFibration :
   have hpA : (p : A) = 0 := natCast_eq_zero_of_isInCharacteristic_spec p A
     (isInCharacteristic_of_hom iX.inv p (isInCharacteristic_bigHOver B S hS p hpS X))
   have hz' : (BigHOver.toScheme B S hS).map z ≫ iX.hom =
-      (iZ ≪≫ j).hom ≫ Spec.map (OneGeneratorSquare.toCtr A f) := by
+      (iZ ≪≫ j).hom ≫ AlgebraicGeometry.Spec.map (OneGeneratorSquare.toCtr A f) := by
     rw [hz, hj, Iso.trans_hom, Category.assoc]
   have hb' : (BigHOver.toScheme B S hS).map b ≫ iX.hom =
-      iX'.hom ≫ Spec.map (OneGeneratorSquare.toMod A J) := hb
+      iX'.hom ≫ AlgebraicGeometry.Spec.map (OneGeneratorSquare.toMod A J) := hb
   -- the exceptional corner of the site square is the exceptional corner of the model
   have h' : IsPullback ((BigHOver.toScheme B S hS).map d ≫ iX'.hom)
-      ((BigHOver.toScheme B S hS).map e ≫ (iZ ≪≫ j).hom) (Spec.map (OneGeneratorSquare.toMod A J))
-      (Spec.map (OneGeneratorSquare.toCtr A f)) :=
+      ((BigHOver.toScheme B S hS).map e ≫ (iZ ≪≫ j).hom) (AlgebraicGeometry.Spec.map (OneGeneratorSquare.toMod A J))
+      (AlgebraicGeometry.Spec.map (OneGeneratorSquare.toCtr A f)) :=
     hpb.flip.of_iso (Iso.refl _) iX' (iZ ≪≫ j) iX (by simp) (by simp) hb' hz'
   let iE := h'.isoIsPullback _ _ (OneGeneratorSquare.isPullback_specMap A f J)
   refine isEquivalence_twoFibreProductComparison_frobeniusVectorBundleGroupoidFibration hpS
@@ -113,8 +115,8 @@ theorem isOneGeneratorAlmostBlowUpStack_frobeniusVectorBundleGroupoidFibration :
   exact isEquivalence_frobeniusColimitVectorBundlesComparison_of_isIso p
     ((BigHOver.toScheme B S hS).map b) ((BigHOver.toScheme B S hS).map z)
     ((BigHOver.toScheme B S hS).map d) ((BigHOver.toScheme B S hS).map e)
-    (Spec.map (OneGeneratorSquare.toMod A J)) (Spec.map (OneGeneratorSquare.toCtr A f))
-    (Spec.map (OneGeneratorSquare.modToExc A f J)) (Spec.map (OneGeneratorSquare.ctrToExc A f J))
+    (AlgebraicGeometry.Spec.map (OneGeneratorSquare.toMod A J)) (AlgebraicGeometry.Spec.map (OneGeneratorSquare.toCtr A f))
+    (AlgebraicGeometry.Spec.map (OneGeneratorSquare.modToExc A f J)) (AlgebraicGeometry.Spec.map (OneGeneratorSquare.ctrToExc A f J))
     (isInCharacteristic_bigHOver B S hS p hpS X) (isInCharacteristic_bigHOver B S hS p hpS X')
     (isInCharacteristic_bigHOver B S hS p hpS Z) (isInCharacteristic_bigHOver B S hS p hpS E)
     (OneGeneratorSquare.charBase A p hpA) (OneGeneratorSquare.charMod A J p hpA)
@@ -128,3 +130,4 @@ theorem isOneGeneratorAlmostBlowUpStack_frobeniusVectorBundleGroupoidFibration :
 end AlgebraicGeometry
 
 end
+end Stacks

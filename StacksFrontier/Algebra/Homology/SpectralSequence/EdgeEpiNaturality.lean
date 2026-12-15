@@ -49,18 +49,21 @@ spectral sequences, so that `SpectralSequence.Hom.mapPageInfinity_eq` applies.
 * [Stacks Project, Tag 011N](https://stacks.math.columbia.edu/tag/011N)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category Limits
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits
 
-variable {C : Type*} [Category* C] [Abelian C]
+variable {C : Type*} [Category* C] [CategoryTheory.Abelian C]
   {ι : Type*} {c : ℤ → ComplexShape ι} {r₀ : ℤ}
 
 namespace SpectralSequence.Hom
+open scoped _root_.CategoryTheory.SpectralSequence _root_.CategoryTheory.SpectralSequence.Hom
 
-variable {E E' : SpectralSequence C c r₀} (f : E ⟶ E')
+variable {E E' : CategoryTheory.SpectralSequence C c r₀} (f : E ⟶ E')
 
 /-- **Naturality of `edgeEpiStep`**: a morphism of spectral sequences commutes with the one-step
 edge epimorphism `E_r^{pq} ⟶ E_{r'}^{pq}` (`r' = r + 1`) attached to the vanishing of the
@@ -69,16 +72,16 @@ differentials out of `pq` on the page `r`.
 This is the dual of `CategoryTheory.SpectralSequence.Hom.edgeMonoStep_naturality`, which the
 port of mathlib#25848 leaves as its only `TODO`. -/
 @[reassoc]
-lemma edgeEpiStep_naturality (pq : ι) (r r' : ℤ) [E.HasEdgeEpiAt pq r] [E'.HasEdgeEpiAt pq r]
+lemma edgeEpiStep_naturality (pq : ι) (r r' : ℤ) [(HasEdgeEpiAt E pq r)] [(HasEdgeEpiAt E' pq r)]
     (hrr' : r + 1 = r' := by lia) (hr : r₀ ≤ r := by lia) :
-    E.edgeEpiStep pq r r' hrr' ≫ (f.hom r').f pq =
-      (f.hom r).f pq ≫ E'.edgeEpiStep pq r r' hrr' := by
+    (edgeEpiStep E pq r r' hrr') ≫ (f.hom r').f pq =
+      (f.hom r).f pq ≫ (edgeEpiStep E' pq r r' hrr') := by
   have h₁ : (f.hom r').f pq ≫ (E'.iso r r' pq hrr' hr).inv =
       (E.iso r r' pq hrr' hr).inv ≫ HomologicalComplex.homologyMap (f.hom r hr) pq := by
-    rw [Iso.eq_inv_comp, ← assoc, Iso.comp_inv_eq, f.comm r r' pq hrr' hr]
-  rw [← cancel_mono (E'.iso r r' pq hrr' hr).inv, assoc, assoc,
-    E'.edgeEpiStep_comp_iso_inv pq r r', h₁, E.edgeEpiStep_comp_iso_inv_assoc pq r r',
-    ← cancel_mono ((E'.page r hr).isoHomologyι pq _ rfl (by simp)).hom]
+    rw [CategoryTheory.Iso.eq_inv_comp, ← assoc, CategoryTheory.Iso.comp_inv_eq, f.comm r r' pq hrr' hr]
+  rw [← CategoryTheory.cancel_mono (E'.iso r r' pq hrr' hr).inv, assoc, assoc,
+    (edgeEpiStep_comp_iso_inv E' pq r r'), h₁, (edgeEpiStep_comp_iso_inv_assoc E pq r r'),
+    ← CategoryTheory.cancel_mono ((E'.page r hr).isoHomologyι pq _ rfl (by simp)).hom]
   simp [HomologicalComplex.homologyι_naturality, HomologicalComplex.p_opcyclesMap]
 
 /-- **Naturality of `edgeEpiSteps`**: a morphism of spectral sequences commutes with the
@@ -87,10 +90,10 @@ of `pq` vanishing from the page `r` on. -/
 @[reassoc]
 lemma edgeEpiSteps_naturality (pq : ι) (r r' : ℤ)
     (hrr' : r ≤ r' := by lia) (hr₀ : r₀ ≤ r := by lia)
-    [E.HasPageInfinityAt pq] [E'.HasPageInfinityAt pq]
-    [E.HasEdgeEpiAtFrom pq r] [E'.HasEdgeEpiAtFrom pq r] :
-    E.edgeEpiSteps pq r r' hrr' ≫ (f.hom r').f pq =
-      (f.hom r).f pq ≫ E'.edgeEpiSteps pq r r' hrr' := by
+    [(HasPageInfinityAt E pq)] [(HasPageInfinityAt E' pq)]
+    [(HasEdgeEpiAtFrom E pq r)] [(HasEdgeEpiAtFrom E' pq r)] :
+    (edgeEpiSteps E pq r r' hrr') ≫ (f.hom r').f pq =
+      (f.hom r).f pq ≫ (edgeEpiSteps E' pq r r' hrr') := by
   obtain ⟨k, hk⟩ := Int.le.dest hrr'
   revert r'
   induction k with
@@ -100,10 +103,10 @@ lemma edgeEpiSteps_naturality (pq : ι) (r r' : ℤ)
     simp
   | succ k hk =>
     intro r' hrr' hk'
-    rw [E.edgeEpiSteps_eq_edgeEpiSteps_comp_edgeEpiStep pq r (r + k) r' (by lia) (by lia),
+    rw [(edgeEpiSteps_eq_edgeEpiSteps_comp_edgeEpiStep E pq r (r + k) r' (by lia) (by lia)),
       assoc, edgeEpiStep_naturality _ _ _ _ (by lia) (by lia),
       ← assoc, hk (r + k) (by lia) rfl, assoc,
-      E'.edgeEpiSteps_eq_edgeEpiSteps_comp_edgeEpiStep pq r (r + k) r' (by lia) (by lia)]
+      (edgeEpiSteps_eq_edgeEpiSteps_comp_edgeEpiStep E' pq r (r + k) r' (by lia) (by lia))]
 
 /-- **Naturality of the edge epimorphism `E_r^{pq} ⟶ E_∞^{pq}`**: it commutes with the map
 `SpectralSequence.Hom.mapPageInfinity` a morphism of spectral sequences induces on the infinity
@@ -114,25 +117,26 @@ from `CategoryTheory.SpectralSequence.Hom.mapPageInfinity_eq`: the proof passes 
 enough for both edge classes to hold for both spectral sequences, and
 `edgeEpiSteps_naturality` transports the square back to the page `r`. -/
 lemma edgeEpi_naturality (pq : ι) (r : ℤ) (hr₀ : r₀ ≤ r := by lia)
-    [E.HasPageInfinityAt pq] [E'.HasPageInfinityAt pq]
-    [E.HasEdgeEpiAtFrom pq r] [E'.HasEdgeEpiAtFrom pq r] :
-    (f.hom r hr₀).f pq ≫ E'.edgeEpi pq r = E.edgeEpi pq r ≫ mapPageInfinity f pq := by
-  have hrs : r ≤ max r (max (E.rMin pq) (E'.rMin pq)) := le_max_left _ _
-  set s := max r (max (E.rMin pq) (E'.rMin pq)) with hs
+    [(HasPageInfinityAt E pq)] [(HasPageInfinityAt E' pq)]
+    [(HasEdgeEpiAtFrom E pq r)] [(HasEdgeEpiAtFrom E' pq r)] :
+    (f.hom r hr₀).f pq ≫ (edgeEpi E' pq r) = (edgeEpi E pq r) ≫ mapPageInfinity f pq := by
+  have hrs : r ≤ max r (max ((rMin E pq)) ((rMin E' pq))) := le_max_left _ _
+  set s := max r (max ((rMin E pq)) ((rMin E' pq))) with hs
   have hs₀ : r₀ ≤ s := hr₀.trans hrs
-  have : E.HasEdgeMonoAtFrom pq s :=
-    E.hasEdgeMonoAtFrom_of_GE pq (E.rMin pq) s ((le_max_left _ _).trans (le_max_right r _))
-  have : E.HasEdgeEpiAtFrom pq s := E.hasEdgeEpiAtFrom_of_GE pq r s hrs
-  have : E'.HasEdgeMonoAtFrom pq s :=
-    E'.hasEdgeMonoAtFrom_of_GE pq (E'.rMin pq) s ((le_max_right _ _).trans (le_max_right r _))
-  have : E'.HasEdgeEpiAtFrom pq s := E'.hasEdgeEpiAtFrom_of_GE pq r s hrs
+  have : (HasEdgeMonoAtFrom E pq s) :=
+    (hasEdgeMonoAtFrom_of_GE E pq ((rMin E pq)) s ((le_max_left _ _).trans (le_max_right r _)))
+  have : (HasEdgeEpiAtFrom E pq s) := (hasEdgeEpiAtFrom_of_GE E pq r s hrs)
+  have : (HasEdgeMonoAtFrom E' pq s) :=
+    (hasEdgeMonoAtFrom_of_GE E' pq ((rMin E' pq)) s ((le_max_right _ _).trans (le_max_right r _)))
+  have : (HasEdgeEpiAtFrom E' pq s) := (hasEdgeEpiAtFrom_of_GE E' pq r s hrs)
   rw [mapPageInfinity_eq f pq s hs₀,
-    ← E.edgeEpiSteps_pageInfinityIso_inv' pq r s hrs,
-    ← E'.edgeEpiSteps_pageInfinityIso_inv' pq r s hrs,
-    assoc, Iso.inv_hom_id_assoc, ← edgeEpiSteps_naturality_assoc f pq r s hrs hr₀]
+    ← (edgeEpiSteps_pageInfinityIso_inv' E pq r s hrs),
+    ← (edgeEpiSteps_pageInfinityIso_inv' E' pq r s hrs),
+    assoc, CategoryTheory.Iso.inv_hom_id_assoc, ← edgeEpiSteps_naturality_assoc f pq r s hrs hr₀]
 
 end SpectralSequence.Hom
 
 end CategoryTheory
 
 end
+end Stacks

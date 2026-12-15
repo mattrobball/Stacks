@@ -46,49 +46,49 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {Z X : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {Z X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- Over an étale chart of `X` whose base change along `i` has empty underlying scheme, the unit
 section of `𝒪_X` lies in the ideal `ℐ = ker(i♯)` cutting out the closed subspace: the sections of
 `i_*𝒪_Z` over such a chart form the zero ring, so every section of `𝒪_X` is killed by `i♯`. -/
-theorem one_mem_kerIdeal_structureSharp_of_isEmpty (i : Z ⟶ X)
-    (hi : yoneda.relativelyRepresentable i.hom) (V : SmallEtale B S hS X.obj)
-    (hV : IsEmpty ((BigFppfOver.toScheme B S hS).obj
-      ((SmallEtale.toOver B S hS Z.obj).obj ((smallBaseChange B S hS i hi).obj V)))) :
-    (1 : (structureRingSheaf B S hS X).obj.obj (op V)) ∈
-      (SheafOfModules.kerIdeal (structureSharp B S hS i)).obj (op V) := by
-  have := subsingleton_structureRingSheafDirectImage_of_isEmpty B S hS i hi V hV
-  rw [SheafOfModules.mem_kerIdeal, RingHom.mem_ker]
+theorem _root_.Stacks.AlgebraicGeometry.Space.one_mem_kerIdeal_structureSharp_of_isEmpty (i : Z ⟶ X)
+    (hi : yoneda.relativelyRepresentable i.hom) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (hV : IsEmpty ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Z.obj).obj ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS i hi).obj V)))) :
+    (1 : (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).obj.obj (op V)) ∈
+      (Stacks.SheafOfModules.kerIdeal (Stacks.AlgebraicGeometry.Space.structureSharp B S hS i)).obj (op V) := by
+  have := Stacks.AlgebraicGeometry.Space.subsingleton_structureRingSheafDirectImage_of_isEmpty B S hS i hi V hV
+  rw [Stacks.SheafOfModules.mem_kerIdeal, RingHom.mem_ker]
   exact Subsingleton.elim _ _
 
 /-- An `𝒪_X`-module annihilated by the ideal cutting out the closed subspace has at most one
 section over an étale chart of `X` whose base change along `i` has empty underlying scheme.
 
 The unit section of `𝒪_X` lies in the ideal there, and it acts as the identity. -/
-theorem subsingleton_sections_of_annihilatedByKerIdeal_of_isEmpty (i : Z ⟶ X)
-    (hi : yoneda.relativelyRepresentable i.hom) (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : AnnihilatedByKerIdeal B S hS i M) (V : SmallEtale B S hS X.obj)
-    (hV : IsEmpty ((BigFppfOver.toScheme B S hS).obj
-      ((SmallEtale.toOver B S hS Z.obj).obj ((smallBaseChange B S hS i hi).obj V)))) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.subsingleton_sections_of_annihilatedByKerIdeal_of_isEmpty (i : Z ⟶ X)
+    (hi : yoneda.relativelyRepresentable i.hom) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (hM : Stacks.AlgebraicGeometry.Space.AnnihilatedByKerIdeal B S hS i M) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (hV : IsEmpty ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Z.obj).obj ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS i hi).obj V)))) :
     Subsingleton (M.val.obj (op V)) := by
-  have h1 := one_mem_kerIdeal_structureSharp_of_isEmpty B S hS i hi V hV
+  have h1 := Stacks.AlgebraicGeometry.Space.one_mem_kerIdeal_structureSharp_of_isEmpty B S hS i hi V hV
   exact Stacks.SheafOfModules.subsingleton_obj_of_one_smul_eq_zero M (op V)
     fun m ↦ hM (op V) 1 h1 m
 
 /-- The geometric form: an `𝒪_X`-module annihilated by the ideal cutting out the closed subspace
 has at most one section over an étale chart of `X` whose points avoid the point set of `Z`. -/
-theorem subsingleton_sections_of_annihilatedByKerIdeal_of_chartPreimage_eq_empty (i : Z ⟶ X)
-    (hi : yoneda.relativelyRepresentable i.hom) (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : AnnihilatedByKerIdeal B S hS i M) (V : SmallEtale B S hS X.obj)
-    (hV : chartPreimage B S hS i V = ∅) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.subsingleton_sections_of_annihilatedByKerIdeal_of_chartPreimage_eq_empty (i : Z ⟶ X)
+    (hi : yoneda.relativelyRepresentable i.hom) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (hM : Stacks.AlgebraicGeometry.Space.AnnihilatedByKerIdeal B S hS i M) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (hV : Stacks.AlgebraicGeometry.Space.chartPreimage B S hS i V = ∅) :
     Subsingleton (M.val.obj (op V)) :=
-  subsingleton_sections_of_annihilatedByKerIdeal_of_isEmpty B S hS i hi M hM V
-    (isEmpty_smallBaseChange_of_disjoint_range B S hS i hi V hV)
+  Stacks.AlgebraicGeometry.Space.subsingleton_sections_of_annihilatedByKerIdeal_of_isEmpty B S hS i hi M hM V
+    (Stacks.AlgebraicGeometry.Space.isEmpty_smallBaseChange_of_disjoint_range B S hS i hi V hV)
 
 /-! ### The support of such a module -/
 
-attribute [local instance] pointTopology
+attribute [local instance] Stacks.AlgebraicGeometry.Space.pointTopology
 
 /-- **The support of an abelian sheaf vanishing off the closed subspace.** An abelian sheaf on
 the small étale site of `X` with at most one section over every chart whose points avoid the
@@ -98,23 +98,23 @@ By part (6) of Stacks 04KB the support of a sheaf is the union of the images of 
 its sections, and the complement of the preimage of the point set of `Z` is an open — the
 preimage is closed for a closed immersion — on which every section restricts to zero, hence is
 contained in the largest open zero locus of that section. -/
-theorem supportOfSheaf_subset_range_of_subsingleton_sections (i : Z ⟶ X)
-    (hi : IsClosedImmersion B S hS i.hom)
-    (F : Sheaf (SmallEtale.topology B S hS X.obj) AddCommGrpCat.{v})
-    (hF : ∀ W : SmallEtale B S hS X.obj, chartPreimage B S hS i W = ∅ →
+theorem _root_.Stacks.AlgebraicGeometry.Space.supportOfSheaf_subset_range_of_subsingleton_sections (i : Z ⟶ X)
+    (hi : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS i.hom)
+    (F : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) AddCommGrpCat.{v})
+    (hF : ∀ W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj, Stacks.AlgebraicGeometry.Space.chartPreimage B S hS i W = ∅ →
       Subsingleton (F.obj.obj (op W))) :
-    supportOfSheaf B S hS X.obj F ⊆ Set.range (pointsMap B S hS Z.obj i.hom) := by
-  rw [supportOfSheaf_eq_iUnion_image_supportOfSection B S hS X.obj X.property]
+    Stacks.AlgebraicGeometry.Space.supportOfSheaf B S hS X.obj F ⊆ Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS Z.obj i.hom) := by
+  rw [Stacks.AlgebraicGeometry.Space.supportOfSheaf_eq_iUnion_image_supportOfSection B S hS X.obj X.property]
   simp only [Set.iUnion_subset_iff]
   intro V σ y hy
   obtain ⟨v, hv, rfl⟩ := hy
   by_contra hmem
-  refine hv ((largestOpenZeroLocus_maximal B S hS X.obj F V σ
-    ⟨(chartPreimage B S hS i V)ᶜ, (isClosed_chartPreimage B S hS i hi V).isOpen_compl⟩
+  refine hv ((Stacks.AlgebraicGeometry.Space.largestOpenZeroLocus_maximal B S hS X.obj F V σ
+    ⟨(Stacks.AlgebraicGeometry.Space.chartPreimage B S hS i V)ᶜ, (Stacks.AlgebraicGeometry.Space.isClosed_chartPreimage B S hS i hi V).isOpen_compl⟩
     fun W f hf ↦ ?_) hmem)
-  have hW : chartPreimage B S hS i W = ∅ :=
+  have hW : Stacks.AlgebraicGeometry.Space.chartPreimage B S hS i W = ∅ :=
     Set.eq_empty_iff_forall_notMem.2 fun y hy ↦
-      hf y (chartPreimage_subset_preimage B S hS i f hy)
+      hf y (Stacks.AlgebraicGeometry.Space.chartPreimage_subset_preimage B S hS i f hy)
   have := hF W hW
   exact Subsingleton.elim _ _
 
@@ -124,13 +124,13 @@ an `𝒪_X`-module annihilated by `ℐ = ker(i♯)` is contained in the point se
 
 Over a chart whose points avoid the point set of `Z` the unit section of `𝒪_X` lies in `ℐ`, so
 the module has no nonzero section there. -/
-theorem supportOfSheaf_subset_of_annihilatedByKerIdeal (i : Z ⟶ X)
-    (hi : IsClosedImmersion B S hS i.hom) (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : AnnihilatedByKerIdeal B S hS i M) :
-    supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj M) ⊆
-      Set.range (pointsMap B S hS Z.obj i.hom) :=
-  supportOfSheaf_subset_range_of_subsingleton_sections B S hS i hi _ fun W hW ↦
-    subsingleton_sections_of_annihilatedByKerIdeal_of_chartPreimage_eq_empty B S hS i hi.rep M
+theorem _root_.Stacks.AlgebraicGeometry.Space.supportOfSheaf_subset_of_annihilatedByKerIdeal (i : Z ⟶ X)
+    (hi : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS i.hom) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (hM : Stacks.AlgebraicGeometry.Space.AnnihilatedByKerIdeal B S hS i M) :
+    Stacks.AlgebraicGeometry.Space.supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj M) ⊆
+      Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS Z.obj i.hom) :=
+  Stacks.AlgebraicGeometry.Space.supportOfSheaf_subset_range_of_subsingleton_sections B S hS i hi _ fun W hW ↦
+    Stacks.AlgebraicGeometry.Space.subsingleton_sections_of_annihilatedByKerIdeal_of_chartPreimage_eq_empty B S hS i hi.rep M
       hM W hW
 
 /-- **The geometric stalks of such a module vanish off the closed subspace.** For a closed
@@ -140,15 +140,15 @@ of `Z`.
 
 A nonzero geometric stalk puts the point it lies over in the support of the underlying abelian
 sheaf (Stacks 04KA), which the previous statement confines to the point set of `Z`. -/
-theorem subsingleton_geometricModuleStalk_of_annihilatedByKerIdeal_of_notMem (i : Z ⟶ X)
-    (hi : IsClosedImmersion B S hS i.hom) (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : AnnihilatedByKerIdeal B S hS i M) (x : GeometricPoint B S hS X.obj)
-    (hx : x.image ∉ Set.range (pointsMap B S hS Z.obj i.hom)) :
-    Subsingleton (geometricModuleStalk B S hS X x M) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.subsingleton_geometricModuleStalk_of_annihilatedByKerIdeal_of_notMem (i : Z ⟶ X)
+    (hi : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS i.hom) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (hM : Stacks.AlgebraicGeometry.Space.AnnihilatedByKerIdeal B S hS i M) (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj)
+    (hx : x.image ∉ Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS Z.obj i.hom)) :
+    Subsingleton (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X x M) := by
   rw [← not_nontrivial_iff_subsingleton]
   intro hnt
-  exact hx (supportOfSheaf_subset_of_annihilatedByKerIdeal B S hS i hi M hM
-    ((mem_supportOfSheaf_iff_nontrivial_geometricModuleStalk B S hS X M x.image).mpr
+  exact hx (Stacks.AlgebraicGeometry.Space.supportOfSheaf_subset_of_annihilatedByKerIdeal B S hS i hi M hM
+    ((Stacks.AlgebraicGeometry.Space.mem_supportOfSheaf_iff_nontrivial_geometricModuleStalk B S hS X M x.image).mpr
       ⟨x, rfl, hnt⟩))
 
 /-- **The fibre at a point of the small étale site of such a module vanishes off the closed
@@ -160,18 +160,18 @@ This is the previous statement read through the two comparisons of the geometric
 fibre: `AlgebraicGeometry.Space.geometricModuleStalkAddEquiv` and
 `Stacks.moduleStalkLargeFiberAddEquiv`. It is the form the conservativity of
 `AlgebraicGeometry.Space.isIso_of_isIso_geometricModuleStalk` consumes. -/
-theorem subsingleton_sheafModuleFiber_of_annihilatedByKerIdeal_of_notMem (i : Z ⟶ X)
-    (hi : IsClosedImmersion B S hS i.hom) (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : AnnihilatedByKerIdeal B S hS i M) (x : GeometricPoint B S hS X.obj)
-    (hx : x.image ∉ Set.range (pointsMap B S hS Z.obj i.hom)) :
-    Subsingleton ((Stacks.sheafModuleFiber (etaleSitePoint B S hS X.obj x X.property)
-      (structureRingSheaf B S hS X)).obj M) := by
-  have hzero := subsingleton_geometricModuleStalk_of_annihilatedByKerIdeal_of_notMem
+theorem _root_.Stacks.AlgebraicGeometry.Space.subsingleton_sheafModuleFiber_of_annihilatedByKerIdeal_of_notMem (i : Z ⟶ X)
+    (hi : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS i.hom) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (hM : Stacks.AlgebraicGeometry.Space.AnnihilatedByKerIdeal B S hS i M) (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj)
+    (hx : x.image ∉ Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS Z.obj i.hom)) :
+    Subsingleton ((Stacks.sheafModuleFiber (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).obj M) := by
+  have hzero := Stacks.AlgebraicGeometry.Space.subsingleton_geometricModuleStalk_of_annihilatedByKerIdeal_of_notMem
     B S hS i hi M hM x hx
   refine ⟨fun c c' ↦ ?_⟩
-  refine (Stacks.moduleStalkLargeFiberAddEquiv (etaleSitePoint B S hS X.obj x X.property)
-    (smallEtaleRingedTopos B S hS X).O M).symm.injective ?_
-  refine (geometricModuleStalkAddEquiv B S hS X x M).injective ?_
+  refine (Stacks.moduleStalkLargeFiberAddEquiv (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O M).symm.injective ?_
+  refine (Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv B S hS X x M).injective ?_
   exact hzero.elim _ _
 
 end AlgebraicGeometry.Space

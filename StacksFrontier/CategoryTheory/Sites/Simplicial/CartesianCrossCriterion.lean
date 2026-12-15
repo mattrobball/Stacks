@@ -31,7 +31,8 @@ All names are in the namespace `CategoryTheory.CocontinuousSimplicialSite`.
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe u
 
@@ -88,3 +89,4 @@ theorem isCartesianSheaf_iff_bijective_cartesianCrossCriterion
     isIso_fiberTransition_app_iff_bijective_cartesianCrossCriterion C hc φ G
 
 end CategoryTheory.CocontinuousSimplicialSite
+end Stacks

@@ -50,9 +50,10 @@ the small étale topos of `X_{T'}`.
 * [Stacks Project, Tag 08M7](https://stacks.math.columbia.edu/tag/08M7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardCommRingCompIso
   pushforwardCommRingCompNatIso)
 open Deformation.ToposThickening
@@ -70,10 +71,11 @@ theorem CategoryTheory.Iso.trans_eqToIso_trans_hom_app {C D : Type*} [Category C
   simp
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section SquareRingIso
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X₁ X₂ X₂' X : AlgebraicSpaces B S hS} (a : X₁ ⟶ X₂) (b : X₂ ⟶ X) (a' : X₁ ⟶ X₂')
   (b' : X₂' ⟶ X) (hab : a ≫ b = a' ≫ b')
 
@@ -150,8 +152,9 @@ end SquareRingIso
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.QuotientSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : QuotientSituation B S hS) {T T' : SchemesOver D.Y} (h : T ⟶ T')
 
 /-- The square of base changes commutes: `X_T ⟶ X_{T'} ⟶ T'` is `X_T ⟶ T ⟶ T'`. -/
@@ -218,3 +221,4 @@ def relativeSquareThickeningFirstOrderThickening :
 end AlgebraicGeometry.Space.QuotientSituation
 
 end
+end Stacks

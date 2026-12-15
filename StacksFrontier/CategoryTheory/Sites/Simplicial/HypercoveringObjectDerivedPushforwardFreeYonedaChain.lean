@@ -39,9 +39,10 @@ All names are in the namespace `CategoryTheory.SimplicialSemiRepresentable`.
 * [Stacks Project, Tag 0D78](https://stacks.math.columbia.edu/tag/0D78)
 * [Stacks Project, Tag 01GE](https://stacks.math.columbia.edu/tag/01GE)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open CategoryTheory.SimplicialSiteSituation
 open Stacks.Cohomology.CohomologyPresheaf
 
@@ -133,3 +134,4 @@ end OverHypercovering
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

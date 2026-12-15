@@ -53,11 +53,12 @@ a pair of arrows over one arrow of `𝒞_Λ` (`Deformation.cofiberedProductHom`)
 * [Stacks Project, Tag 0040](https://stacks.math.columbia.edu/tag/0040)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w u₁ v₁ u₂ v₂ u₃ v₃
 
@@ -86,7 +87,7 @@ public def cofiberedProduct (𝓕 : BasedCategory.{v₁, u₁} (ArtinianLocalAlg
 /-- The comparison isomorphism carried by an object of the product is the canonical identification
 of the two base objects. -/
 public theorem cofiberedProduct_iso_hom
-    (P : TwoFibreProductOver 𝓕.p 𝓖.p (𝟭 (ArtinianLocalAlgCat.{u, w, w} Λ k)) 𝓕.p 𝓖.p) :
+    (P : CategoryTheory.TwoFibreProductOver 𝓕.p 𝓖.p (𝟭 (ArtinianLocalAlgCat.{u, w, w} Λ k)) 𝓕.p 𝓖.p) :
     P.iso.hom = eqToHom P.hx ≫ eqToHom P.hy.symm := by
   let _ := P.vertical
   simpa using IsHomLift.fac' (𝟭 (ArtinianLocalAlgCat.{u, w, w} Λ k)) (𝟙 P.base) P.iso.hom
@@ -94,7 +95,7 @@ public theorem cofiberedProduct_iso_hom
 /-- A pair of arrows lying over one arrow of `𝒞_Λ` makes the comparison square of the product
 commute. -/
 public theorem cofiberedProduct_w
-    {P Q : TwoFibreProductOver 𝓕.p 𝓖.p (𝟭 (ArtinianLocalAlgCat.{u, w, w} Λ k)) 𝓕.p 𝓖.p}
+    {P Q : CategoryTheory.TwoFibreProductOver 𝓕.p 𝓖.p (𝟭 (ArtinianLocalAlgCat.{u, w, w} Λ k)) 𝓕.p 𝓖.p}
     (hbase : P.base ⟶ Q.base) (a : P.x ⟶ Q.x) (b : P.y ⟶ Q.y)
     (ha : 𝓕.p.IsHomLift hbase a) (hb : 𝓖.p.IsHomLift hbase b) :
     𝓕.p.map a ≫ Q.iso.hom = P.iso.hom ≫ 𝓖.p.map b := by
@@ -109,7 +110,7 @@ lying over one object `U` of `𝒞_Λ`. The comparison isomorphism is the canoni
 of the two base objects. -/
 public def cofiberedProductObj (U : ArtinianLocalAlgCat.{u, w, w} Λ k) (x : 𝓕.obj) (y : 𝓖.obj)
     (hx : 𝓕.p.obj x = U) (hy : 𝓖.p.obj y = U) :
-    TwoFibreProductOver 𝓕.p 𝓖.p (𝟭 (ArtinianLocalAlgCat.{u, w, w} Λ k)) 𝓕.p 𝓖.p where
+    CategoryTheory.TwoFibreProductOver 𝓕.p 𝓖.p (𝟭 (ArtinianLocalAlgCat.{u, w, w} Λ k)) 𝓕.p 𝓖.p where
   base := U
   x := x
   y := y
@@ -133,7 +134,7 @@ public theorem cofiberedProductObj_eq (U : ArtinianLocalAlgCat.{u, w, w} Λ k) (
 /-- A morphism of the product `𝓕 ×_{𝒞_Λ} 𝓖`: a pair of an arrow of `𝓕` and an arrow of `𝓖`
 lying over one arrow of `𝒞_Λ`. -/
 public def cofiberedProductHom
-    {P Q : TwoFibreProductOver 𝓕.p 𝓖.p (𝟭 (ArtinianLocalAlgCat.{u, w, w} Λ k)) 𝓕.p 𝓖.p}
+    {P Q : CategoryTheory.TwoFibreProductOver 𝓕.p 𝓖.p (𝟭 (ArtinianLocalAlgCat.{u, w, w} Λ k)) 𝓕.p 𝓖.p}
     (hbase : P.base ⟶ Q.base) (a : P.x ⟶ Q.x) (b : P.y ⟶ Q.y)
     (ha : 𝓕.p.IsHomLift hbase a) (hb : 𝓖.p.IsHomLift hbase b) : P ⟶ Q where
   hbase := hbase
@@ -146,7 +147,7 @@ public def cofiberedProductHom
 /-- The base arrow of `Deformation.cofiberedProductHom hbase a b ha hb` is `hbase`. -/
 @[simp]
 public theorem cofiberedProductHom_hbase
-    {P Q : TwoFibreProductOver 𝓕.p 𝓖.p (𝟭 (ArtinianLocalAlgCat.{u, w, w} Λ k)) 𝓕.p 𝓖.p}
+    {P Q : CategoryTheory.TwoFibreProductOver 𝓕.p 𝓖.p (𝟭 (ArtinianLocalAlgCat.{u, w, w} Λ k)) 𝓕.p 𝓖.p}
     (hbase : P.base ⟶ Q.base) (a : P.x ⟶ Q.x) (b : P.y ⟶ Q.y)
     (ha : 𝓕.p.IsHomLift hbase a) (hb : 𝓖.p.IsHomLift hbase b) :
     (cofiberedProductHom hbase a b ha hb).hbase = hbase := rfl
@@ -154,7 +155,7 @@ public theorem cofiberedProductHom_hbase
 /-- The arrow of `𝓕` of `Deformation.cofiberedProductHom hbase a b ha hb` is `a`. -/
 @[simp]
 public theorem cofiberedProductHom_a
-    {P Q : TwoFibreProductOver 𝓕.p 𝓖.p (𝟭 (ArtinianLocalAlgCat.{u, w, w} Λ k)) 𝓕.p 𝓖.p}
+    {P Q : CategoryTheory.TwoFibreProductOver 𝓕.p 𝓖.p (𝟭 (ArtinianLocalAlgCat.{u, w, w} Λ k)) 𝓕.p 𝓖.p}
     (hbase : P.base ⟶ Q.base) (a : P.x ⟶ Q.x) (b : P.y ⟶ Q.y)
     (ha : 𝓕.p.IsHomLift hbase a) (hb : 𝓖.p.IsHomLift hbase b) :
     (cofiberedProductHom hbase a b ha hb).a = a := rfl
@@ -162,7 +163,7 @@ public theorem cofiberedProductHom_a
 /-- The arrow of `𝓖` of `Deformation.cofiberedProductHom hbase a b ha hb` is `b`. -/
 @[simp]
 public theorem cofiberedProductHom_b
-    {P Q : TwoFibreProductOver 𝓕.p 𝓖.p (𝟭 (ArtinianLocalAlgCat.{u, w, w} Λ k)) 𝓕.p 𝓖.p}
+    {P Q : CategoryTheory.TwoFibreProductOver 𝓕.p 𝓖.p (𝟭 (ArtinianLocalAlgCat.{u, w, w} Λ k)) 𝓕.p 𝓖.p}
     (hbase : P.base ⟶ Q.base) (a : P.x ⟶ Q.x) (b : P.y ⟶ Q.y)
     (ha : 𝓕.p.IsHomLift hbase a) (hb : 𝓖.p.IsHomLift hbase b) :
     (cofiberedProductHom hbase a b ha hb).b = b := rfl
@@ -171,8 +172,8 @@ public theorem cofiberedProductHom_b
 public def cofiberedProductFst (𝓕 : BasedCategory.{v₁, u₁} (ArtinianLocalAlgCat.{u, w, w} Λ k))
     (𝓖 : BasedCategory.{v₂, u₂} (ArtinianLocalAlgCat.{u, w, w} Λ k)) :
     BasedFunctor (cofiberedProduct 𝓕 𝓖) 𝓕 where
-  toFunctor := TwoFibreProductOver.fst 𝓕.p 𝓖.p (𝟭 (ArtinianLocalAlgCat.{u, w, w} Λ k)) 𝓕.p 𝓖.p
-  w := TwoFibreProductOver.fst_comp_eq
+  toFunctor := CategoryTheory.TwoFibreProductOver.fst 𝓕.p 𝓖.p (𝟭 (ArtinianLocalAlgCat.{u, w, w} Λ k)) 𝓕.p 𝓖.p
+  w := CategoryTheory.TwoFibreProductOver.fst_comp_eq
 
 /-- The second projection `𝓕 ×_{𝒞_Λ} 𝓖 → 𝓖` of the product, as a morphism over `𝒞_Λ`. -/
 public def cofiberedProductSnd (𝓕 : BasedCategory.{v₁, u₁} (ArtinianLocalAlgCat.{u, w, w} Λ k))
@@ -192,23 +193,23 @@ public def cofiberedProductLift (φ : BasedFunctor 𝓗 𝓕) (ψ : BasedFunctor
           (BasedFunctor.preserves_isHomLift φ (𝓗.p.map f) f)
           (BasedFunctor.preserves_isHomLift ψ (𝓗.p.map f) f)
       map_id := fun h ↦
-        TwoFibreProductOver.Hom.ext' (φ.toFunctor.map_id h) (ψ.toFunctor.map_id h)
+        CategoryTheory.TwoFibreProductOver.Hom.ext' (φ.toFunctor.map_id h) (ψ.toFunctor.map_id h)
       map_comp := fun f g ↦
-        TwoFibreProductOver.Hom.ext' (φ.toFunctor.map_comp f g) (ψ.toFunctor.map_comp f g) }
+        CategoryTheory.TwoFibreProductOver.Hom.ext' (φ.toFunctor.map_comp f g) (ψ.toFunctor.map_comp f g) }
   w := rfl
 
 /-- The first projection of the lift of a pair of morphisms over `𝒞_Λ` is the first of them. -/
 @[simp]
 public theorem cofiberedProductLift_comp_fst (φ : BasedFunctor 𝓗 𝓕) (ψ : BasedFunctor 𝓗 𝓖) :
     BasedFunctor.comp (cofiberedProductLift φ ψ) (cofiberedProductFst 𝓕 𝓖) = φ :=
-  BasedCategory.BasedFunctor.ext' rfl
+  CategoryTheory.BasedCategory.BasedFunctor.ext' rfl
 
 /-- The second projection of the lift of a pair of morphisms over `𝒞_Λ` is the second of
 them. -/
 @[simp]
 public theorem cofiberedProductLift_comp_snd (φ : BasedFunctor 𝓗 𝓕) (ψ : BasedFunctor 𝓗 𝓖) :
     BasedFunctor.comp (cofiberedProductLift φ ψ) (cofiberedProductSnd 𝓕 𝓖) = ψ :=
-  BasedCategory.BasedFunctor.ext' rfl
+  CategoryTheory.BasedCategory.BasedFunctor.ext' rfl
 
 /-- The product of two categories cofibered in groupoids over `𝒞_Λ` is again cofibered in
 groupoids. -/
@@ -224,7 +225,7 @@ public theorem isCofiberedInGroupoids_cofiberedProduct
 morphism of its source. -/
 public theorem comp_baseProjection (φ : BasedFunctor 𝓗 𝓕) :
     BasedFunctor.comp φ (baseProjection 𝓕.p) = baseProjection 𝓗.p :=
-  BasedCategory.BasedFunctor.ext' φ.w
+  CategoryTheory.BasedCategory.BasedFunctor.ext' φ.w
 
 /-- Given morphisms `p₁ : 𝓗 → 𝓕` and `p₂ : 𝓖 → 𝓕` of categories cofibered in groupoids over `𝒞_Λ`,
 the `2`-fibre product of `𝓗` and `𝓖` formed over `𝒞_Λ` — that is, over the two composites of `p₁`
@@ -259,3 +260,4 @@ end Product
 end Deformation
 
 end
+end Stacks

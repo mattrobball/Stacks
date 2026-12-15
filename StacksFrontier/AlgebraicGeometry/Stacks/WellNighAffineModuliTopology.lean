@@ -60,15 +60,17 @@ over `M` and the category of elements of `h_M`
 * [Stacks Project, Tag 03BL](https://stacks.math.columbia.edu/tag/03BL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Morphisms
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Morphisms
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A well-nigh affine algebraic stack is separated over `S`**, read off the groupoid
 presentation of Stacks 0DUM. -/
@@ -89,10 +91,10 @@ theorem chart_comp_moduliMap_eq :
       BasedFunctor.comp (schemeFibredCategoryMap B S hS K.quotientMap).hom
         (sliceElementsComparison B S hS K.moduliObject) := by
   rw [K.chart_comp_moduliMap]
-  have : (fibredCategory B S hS K.moduliSpace.obj).val.p.IsFiberedInSets :=
-    inferInstanceAs (PresheafOfCategories.discreteProjection K.moduliSpace.obj).IsFiberedInSets
-  refine BasedCategory.BasedFunctor.ext' ?_
-  refine Functor.IsFiberedInSets.eq_of_obj_eq _ _ _ _
+  have : (CategoryTheory.Functor.IsFiberedInSets (fibredCategory B S hS K.moduliSpace.obj).val.p) :=
+    inferInstanceAs (CategoryTheory.Functor.IsFiberedInSets (CategoryTheory.PresheafOfCategories.discreteProjection K.moduliSpace.obj))
+  refine CategoryTheory.BasedCategory.BasedFunctor.ext' ?_
+  refine CategoryTheory.Functor.IsFiberedInSets.eq_of_obj_eq _ _ _ _
     (BasedFunctor.comp (sliceElementsComparison B S hS K.U)
       (associatedMap B S hS (yoneda.map K.quotientMap)).val.hom).w
     (BasedFunctor.comp (schemeFibredCategoryMap B S hS K.quotientMap).hom
@@ -127,7 +129,7 @@ theorem hasRelativeProperty_chart_comp_moduliMap (P : MorphismProperty (Algebrai
 
 /-- The quotient map `U ⟶ M` is integral (Stacks 03BJ). -/
 instance isIntegralHom_toScheme_map_quotientMap :
-    IsIntegralHom ((BigFppfOver.toScheme B S hS).map K.quotientMap) := by
+    AlgebraicGeometry.IsIntegralHom ((BigFppfOver.toScheme B S hS).map K.quotientMap) := by
   rw [toScheme_map_quotientMap]
   exact GroupoidScheme.isIntegralHom_objectsToInvariantSpectrum K.groupoidScheme
 
@@ -219,3 +221,4 @@ end WellNighAffineChart
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

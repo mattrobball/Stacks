@@ -28,6 +28,7 @@ a basis of `Sym^n M` is given by the monomials indexed by the multisets `s : Sym
 * `symmetricPower_free`: The same for `Sym[R]^n M`, over a ring `R : Type`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open SymmetricPower
@@ -401,3 +402,4 @@ theorem symmetricPower_ulift_fin_free (R : Type u) [CommSemiring R] (M : Type*)
   symmetricPower_free_of_finite R _ M
 
 end
+end Stacks

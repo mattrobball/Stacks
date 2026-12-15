@@ -63,9 +63,10 @@ which `Z` is closed.
 * [Stacks Project, Tag 060A](https://stacks.math.columbia.edu/tag/060A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -101,8 +102,9 @@ theorem Subfunctor.preimageIsoOfLe_hom_ι
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An isomorphism of algebraic spaces identifies conormal modules.**  Let `e : Y₁ ≅ Y₂` be an
 isomorphism of algebraic spaces, `W₂ ⊆ Y₂` a closed subspace and `W₁ = e⁻¹(W₂)`.  Two morphisms
@@ -200,11 +202,11 @@ noncomputable def infinitesimalNeighbourhoodThickening
   toBase := ObjectProperty.homMk (N.val.ι ≫ U.ι)
   sub := Z.val.preimage N.val.ι
   isUniversal := isUniversalFirstOrderThickening_infinitesimalNeighbourhood B S hS hU Z N hN
-  sourceIso := Subfunctor.preimageIsoOfLe (le_of_ker_eq_ker_pow B S hS Z N hN)
+  sourceIso := CategoryTheory.Subfunctor.preimageIsoOfLe (le_of_ker_eq_ker_pow B S hS Z N hN)
   sourceIso_ι_toBase := by
-    change (Subfunctor.preimageIsoOfLe (le_of_ker_eq_ker_pow B S hS Z N hN)).hom ≫
+    change (CategoryTheory.Subfunctor.preimageIsoOfLe (le_of_ker_eq_ker_pow B S hS Z N hN)).hom ≫
       (Z.val.preimage N.val.ι).ι ≫ N.val.ι ≫ U.ι = Z.val.ι ≫ U.ι
-    rw [Subfunctor.preimageIsoOfLe_hom_ι_assoc, Subfunctor.homOfLe_ι_assoc]
+    rw [CategoryTheory.Subfunctor.preimageIsoOfLe_hom_ι_assoc, Subfunctor.homOfLe_ι_assoc]
 
 include hN in
 /-- **The conormal sheaf of a universal first order thickening of an immersion is the conormal
@@ -221,10 +223,10 @@ noncomputable def conormalSheafIsoConormalModuleOfKerEqKerSq
   let Zn := preimageSubspace B S hS (subspaceInclusion B S hS ⟨U.toFunctor, hU.1⟩ N) Z
   let s₂ : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶
       ⟨Zn.val.toFunctor, Zn.property.1⟩ :=
-    ObjectProperty.homMk (Subfunctor.preimageIsoOfLe hZN).hom
+    ObjectProperty.homMk (CategoryTheory.Subfunctor.preimageIsoOfLe hZN).hom
   let f := preimageProjection B S hS (subspaceInclusion B S hS ⟨U.toFunctor, hU.1⟩ N) Z
   have hsf : s₂ ≫ f = 𝟙 _ :=
-    ObjectProperty.hom_ext _ (Subfunctor.preimageIsoOfLe hZN).hom_inv_id
+    ObjectProperty.hom_ext _ (CategoryTheory.Subfunctor.preimageIsoOfLe hZN).hom_inv_id
   have hW : t.closedSub =
       preimageSubspace B S hS (UniversalFirstOrderThickening.canonicalIso t tN).hom Zn :=
     UniversalFirstOrderThickening.closedSub_eq_preimageSubspace t tN
@@ -268,3 +270,4 @@ noncomputable def conormalSheafIsoConormalModule {X : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

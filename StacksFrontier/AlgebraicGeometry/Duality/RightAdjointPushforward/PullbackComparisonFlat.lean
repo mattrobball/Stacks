@@ -22,7 +22,7 @@ Let `f : X ⟶ Y` be proper, flat and of finite presentation. Then `a` commutes 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -39,10 +39,10 @@ invertible, `a` commuting with direct sums ([Stacks, Tag 0E4I]); along `B ≅ Sp
 theorem isIso_comparisonMap_of_isAffine_of_flat {A B : Scheme.{u}} (q : A ⟶ B) [IsProper q]
     [Flat q] [LocallyOfFinitePresentation q] [IsAffine B] [CompactSpace A] [QuasiSeparatedSpace A]
     (K L : quasiCoherentDerivedCategory B) :
-    IsIso ((quasiCoherentDerivedAdjunction q (isQuasicoherent_homology_derivedPullback' q)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs q)).comparisonMap
+    IsIso ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction q (isQuasicoherent_homology_derivedPullback' q)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs q))
       (twistedInverseImageAdjunction q (isQuasicoherent_homology_derivedPushforward_of_qcqs q))
-        K L) := by
+        K L)) := by
   let e := B.isoSpec
   let q' := q ≫ e.hom
   have hq : q = q' ≫ e.inv := by simp [q']
@@ -76,17 +76,17 @@ theorem isIso_map_comparisonMap_baseChange_iff_of_flat (sq : IsPullback j' f' f 
     haveI : QuasiSeparatedSpace V := j.isOpenEmbedding.quasiSeparatedSpace
     haveI : QuasiSeparatedSpace U := j'.isOpenEmbedding.quasiSeparatedSpace
     IsIso (H.map ((quasiCoherentDerivedPullback' j').map
-        ((quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
-          (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).comparisonMap
+        ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
+          (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
           (twistedInverseImageAdjunction f
-            (isQuasicoherent_homology_derivedPushforward_of_qcqs f)) K L))) ↔
-      IsIso (H.map ((quasiCoherentDerivedAdjunction f'
+            (isQuasicoherent_homology_derivedPushforward_of_qcqs f)) K L)))) ↔
+      IsIso (H.map ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction f'
           (isQuasicoherent_homology_derivedPullback' f')
-          (isQuasicoherent_homology_derivedPushforward_of_qcqs f')).comparisonMap
+          (isQuasicoherent_homology_derivedPushforward_of_qcqs f'))
           (twistedInverseImageAdjunction f'
             (isQuasicoherent_homology_derivedPushforward_of_qcqs f'))
           ((quasiCoherentDerivedPullback' j).obj K)
-          ((quasiCoherentDerivedPullback' j).obj L))) := by
+          ((quasiCoherentDerivedPullback' j).obj L)))) := by
   have : IsOpenImmersion j' := MorphismProperty.of_isPullback sq.flip inferInstance
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace j
@@ -118,8 +118,8 @@ theorem isIso_map_comparisonMap_baseChange_iff_of_flat (sq : IsPullback j' f' f 
     (quasiCoherentDerivedPullbackCompIso f' j)
     (quasiCoherentDerivedPullbackCompIso j' f ≪≫ quasiCoherentDerivedPullbackCongr sq.w)
     (Stacks.CategoryTheory.BaseChange.squareComposite_δ_compat _ _
-      (NatTrans.IsMonoidal.δ_comp_tensorHom (quasiCoherentDerivedPullbackCompIso f' j).hom)
-      (NatTrans.IsMonoidal.δ_comp_tensorHom
+      (CategoryTheory.NatTrans.IsMonoidal.δ_comp_tensorHom (quasiCoherentDerivedPullbackCompIso f' j).hom)
+      (CategoryTheory.NatTrans.IsMonoidal.δ_comp_tensorHom
         (quasiCoherentDerivedPullbackCompIso j' f ≪≫ quasiCoherentDerivedPullbackCongr sq.w).hom))
     (twistedInverseImageAdjunction f (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
     (twistedInverseImageAdjunction f' (isQuasicoherent_homology_derivedPushforward_of_qcqs f'))
@@ -138,10 +138,10 @@ finite presentation over a quasi-compact quasi-separated base: invertibility is 
 theorem isIso_comparisonMap_of_flat (K L : quasiCoherentDerivedCategory Y) :
     haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
     haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-    IsIso ((quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).comparisonMap
+    IsIso ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
       (twistedInverseImageAdjunction f (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
-        K L) := by
+        K L)) := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
   refine isIso_of_forall_isIso_quasiCoherentDerivedPullback (fun V : Y.affineOpens => f ⁻¹ᵁ V.val)

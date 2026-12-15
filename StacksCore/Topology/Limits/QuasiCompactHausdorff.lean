@@ -43,11 +43,13 @@ as a local instance. That local instance becomes unnecessary once Mathlib states
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 universe u v w
 
 namespace TopCat
+open scoped _root_.TopCat
 
 /-- **Stacks 08ZV.** Let `F : J ⥤ TopCat` be a diagram such that every `F.obj j` is quasi-compact
 (`CompactSpace`) and Hausdorff (`T2Space`). Then the point of any limit cone over `F` is
@@ -85,3 +87,4 @@ instance compactSpace_limit
   compactSpace_of_isLimit F _ (limit.isLimit F)
 
 end TopCat
+end Stacks

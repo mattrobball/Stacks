@@ -30,14 +30,16 @@ map of the corresponding affine-scheme morphism.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private lemma isPullback_image_preimage_eq
-    {X Y X' Y' : Scheme.{u}}
+    {X Y X' Y' : AlgebraicGeometry.Scheme.{u}}
     {f' : X' ⟶ Y'} {i₁ : X' ⟶ X} {i₂ : Y' ⟶ Y} {f : X ⟶ Y}
     (hp : IsPullback f' i₁ i₂ f) (V : Set X) :
     f' '' (i₁ ⁻¹' V) = i₂ ⁻¹' (f '' V) := by
@@ -45,14 +47,14 @@ private lemma isPullback_image_preimage_eq
   constructor
   · rintro ⟨x', hx, rfl⟩
     refine ⟨i₁ x', hx, ?_⟩
-    simpa only [← Scheme.Hom.comp_apply] using (congr($(hp.w) x')).symm
+    simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply] using (congr($(hp.w) x')).symm
   · rintro ⟨x, hx, hxy⟩
-    obtain ⟨z, hzy, hzx⟩ := Scheme.Pullback.exists_preimage_pullback y x hxy.symm
+    obtain ⟨z, hzy, hzx⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback y x hxy.symm
     refine ⟨hp.isoPullback.inv z, ?_, ?_⟩
     · change i₁ (hp.isoPullback.inv z) ∈ V
-      rw [← Scheme.Hom.comp_apply, hp.isoPullback_inv_snd]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hp.isoPullback_inv_snd]
       simpa only [hzx] using hx
-    · rw [← Scheme.Hom.comp_apply, hp.isoPullback_inv_fst]
+    · rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hp.isoPullback_inv_fst]
       exact hzy
 
 private lemma tensor_eq_sum_of_span_generators
@@ -161,7 +163,7 @@ principal open defined by a universal linear combination of module generators. -
 theorem universallyOpen_iff_isOpen_image_basicOpen_linearCombination
     (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
     (d : ℕ) (b : Fin d → B) (hb : Submodule.span A (Set.range b) = ⊤) :
-    UniversallyOpen (Spec.map (CommRingCat.ofHom (algebraMap A B))) ↔
+    AlgebraicGeometry.UniversallyOpen (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) ↔
       IsOpen (PrimeSpectrum.comap (MvPolynomial.map (σ := Fin d) (algebraMap A B)) ''
         (PrimeSpectrum.basicOpen
           (∑ i : Fin d, MvPolynomial.C (b i) * MvPolynomial.X i) :
@@ -181,10 +183,10 @@ theorem universallyOpen_iff_isOpen_image_basicOpen_linearCombination
       CommRingCat.ofHom (algebraMap B S)
     have hpush : IsPushout f₁ g₁ i₁ j₁ :=
       CommRingCat.isPushout_of_isPushout A R B S
-    have hp : IsPullback (Spec.map i₁) (Spec.map j₁) (Spec.map f₁) (Spec.map g₁) :=
-      isPullback_SpecMap_of_isPushout f₁ g₁ i₁ j₁ hpush
-    have hopen : IsOpenMap (Spec.map i₁) :=
-      h.universally_isOpenMap (Spec.map j₁) (Spec.map f₁) (Spec.map i₁) hp
+    have hp : IsPullback (AlgebraicGeometry.Spec.map i₁) (AlgebraicGeometry.Spec.map j₁) (AlgebraicGeometry.Spec.map f₁) (AlgebraicGeometry.Spec.map g₁) :=
+      AlgebraicGeometry.isPullback_SpecMap_of_isPushout f₁ g₁ i₁ j₁ hpush
+    have hopen : IsOpenMap (AlgebraicGeometry.Spec.map i₁) :=
+      h.universally_isOpenMap (AlgebraicGeometry.Spec.map j₁) (AlgebraicGeometry.Spec.map f₁) (AlgebraicGeometry.Spec.map i₁) hp
     change IsOpen (PrimeSpectrum.comap (MvPolynomial.map (algebraMap A B)) ''
         (PrimeSpectrum.basicOpen
           (∑ i : Fin d, MvPolynomial.C (b i) * MvPolynomial.X i) :
@@ -192,19 +194,19 @@ theorem universallyOpen_iff_isOpen_image_basicOpen_linearCombination
     exact hopen _ PrimeSpectrum.isOpen_basicOpen
   · intro hU
     refine ⟨MorphismProperty.universally_mk' _ _ fun {T} f _ ↦ ?_⟩
-    wlog hT : ∃ C, T = Spec C generalizing T
-    · refine (IsZariskiLocalAtTarget.iff_of_openCover T.affineCover).mpr fun i ↦ ?_
+    wlog hT : ∃ C, T = AlgebraicGeometry.Spec C generalizing T
+    · refine (AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_openCover T.affineCover).mpr fun i ↦ ?_
       refine (MorphismProperty.cancel_left_of_respectsIso _
         ((CategoryTheory.Limits.pullbackRightPullbackFstIso ..).inv ≫
           (CategoryTheory.Limits.pullbackSymmetry ..).hom) _).mp ?_
-      simpa [Scheme.Cover.pullbackHom] using! this _ _ ⟨_, rfl⟩
+      simpa [AlgebraicGeometry.Scheme.Cover.pullbackHom] using! this _ _ ⟨_, rfl⟩
     obtain ⟨C, rfl⟩ := hT
-    obtain ⟨ψ, rfl⟩ := Spec.map_surjective f
+    obtain ⟨ψ, rfl⟩ := AlgebraicGeometry.Spec.map_surjective f
     algebraize [ψ.hom]
-    refine (MorphismProperty.cancel_left_of_respectsIso _ (pullbackSpecIso A C B).inv _).mp ?_
-    convert_to! topologically _ (Spec.map (CommRingCat.ofHom
+    refine (MorphismProperty.cancel_left_of_respectsIso _ (AlgebraicGeometry.pullbackSpecIso A C B).inv _).mp ?_
+    convert_to! AlgebraicGeometry.topologically _ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.includeLeft : C →ₐ[A] C ⊗[A] B).toRingHom))
-    · exact pullbackSpecIso_inv_fst ..
+    · exact AlgebraicGeometry.pullbackSpecIso_inv_fst ..
     change IsOpenMap (PrimeSpectrum.comap
       (Algebra.TensorProduct.includeLeft : C →ₐ[A] C ⊗[A] B).toRingHom)
     rw [PrimeSpectrum.isTopologicalBasis_basic_opens.isOpenMap_iff]
@@ -232,14 +234,14 @@ theorem universallyOpen_iff_isOpen_image_basicOpen_linearCombination
         Algebra.TensorProduct.includeLeft_apply, Algebra.TensorProduct.tmul_mul_tmul,
         one_mul, mul_one]
     have hp : IsPullback
-        (Spec.map (CommRingCat.ofHom
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Algebra.TensorProduct.includeLeft : C →ₐ[A] D).toRingHom))
-        (Spec.map (CommRingCat.ofHom q))
-        (Spec.map (CommRingCat.ofHom φ.toRingHom))
-        (Spec.map (CommRingCat.ofHom (MvPolynomial.map (algebraMap A B)))) :=
-      isPullback_SpecMap_of_isPushout _ _ _ _ (eval_polynomial_square_isPushout d a)
-    let hV : Set (Spec (CommRingCat.of S)) := by
-      rw [Spec_carrier]
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom q))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.map (algebraMap A B)))) :=
+      AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _ (eval_polynomial_square_isPushout d a)
+    let hV : Set (AlgebraicGeometry.Spec (CommRingCat.of S)) := by
+      rw [AlgebraicGeometry.Spec_carrier]
       exact ↑(PrimeSpectrum.basicOpen (show ↑(CommRingCat.of S) from p))
     have himage := isPullback_image_preimage_eq hp hV
     have hpre : PrimeSpectrum.comap q ⁻¹' ↑(PrimeSpectrum.basicOpen p) =
@@ -253,7 +255,7 @@ theorem universallyOpen_iff_isOpen_image_basicOpen_linearCombination
           congrArg SetLike.coe (PrimeSpectrum.comap_basicOpen q p)
         _ = ↑(PrimeSpectrum.basicOpen g) := by rw [hq]
     have hmap (R S : CommRingCat) (f : R ⟶ S) :
-        ⇑(Spec.map f) = PrimeSpectrum.comap f.hom := funext (Spec.map_apply f)
+        ⇑(AlgebraicGeometry.Spec.map f) = PrimeSpectrum.comap f.hom := funext (AlgebraicGeometry.Spec.map_apply f)
     have hset :
         PrimeSpectrum.comap
             (Algebra.TensorProduct.includeLeft : C →ₐ[A] D).toRingHom ''
@@ -274,3 +276,4 @@ theorem universallyOpen_iff_isOpen_image_basicOpen_linearCombination
     exact (PrimeSpectrum.continuous_comap φ.toRingHom).isOpen_preimage _ hU
 
 end AlgebraicGeometry
+end Stacks

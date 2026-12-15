@@ -65,7 +65,8 @@ space, while the affine criteria use the components on affine opens.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory TopologicalSpace
 
 universe v u w
 
@@ -95,6 +96,7 @@ theorem Module.FaithfullyFlat.isSMulRegular_algebraMap_iff {A C : Type*} [CommRi
     isSMulRegular_of_isSMulRegular_algebraMap (FaithfulSMul.algebraMap_injective A C)⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (O : Cᵒᵖ ⥤ CommRingCat.{w})
@@ -187,7 +189,7 @@ theorem isRegularSection_iff_forall_isSMulRegular_obj
 /-- A section of the structure sheaf of a sheafed space is regular if and only if
 multiplication by its component on every open is a regular element there. -/
 theorem isRegularSection_iff_forall_isSMulRegular
-    (X : SheafedSpace CommRingCat.{u})
+    (X : AlgebraicGeometry.SheafedSpace CommRingCat.{u})
     (f : (SheafOfModules.unit
       ((sheafCompose (Opens.grothendieckTopology X)
         (forget₂ CommRingCat.{u} RingCat.{u})).obj X.sheaf)).sections) :
@@ -214,7 +216,7 @@ theorem isRegularSection_iff_forall_isSMulRegular
 /-- The components of a global section of the structure sheaf are compatible with
 restriction. -/
 theorem SheafedSpace.structureSection_map
-    (X : SheafedSpace CommRingCat.{u})
+    (X : AlgebraicGeometry.SheafedSpace CommRingCat.{u})
     (f : (SheafOfModules.unit
       ((sheafCompose (Opens.grothendieckTopology X)
         (forget₂ CommRingCat.{u} RingCat.{u})).obj X.sheaf)).sections)
@@ -224,7 +226,7 @@ theorem SheafedSpace.structureSection_map
 /-- Every germ of a global section of the structure sheaf is the germ of its component on the
 whole space. -/
 theorem SheafedSpace.germ_structureSection
-    (X : SheafedSpace CommRingCat.{u})
+    (X : AlgebraicGeometry.SheafedSpace CommRingCat.{u})
     (f : (SheafOfModules.unit
       ((sheafCompose (Opens.grothendieckTopology X)
         (forget₂ CommRingCat.{u} RingCat.{u})).obj X.sheaf)).sections)
@@ -239,7 +241,7 @@ end SheafedSpace
 /-- A section over an open of a sheafed space is a nonzerodivisor as soon as its germ at every
 point of the open is one. -/
 private theorem isSMulRegular_of_forall_isSMulRegular_germ_of_mem
-    (X : SheafedSpace CommRingCat.{u}) (U : Opens X) (s : X.presheaf.obj (.op U))
+    (X : AlgebraicGeometry.SheafedSpace CommRingCat.{u}) (U : Opens X) (s : X.presheaf.obj (.op U))
     (h : ∀ (x : X) (hx : x ∈ U), IsSMulRegular (X.presheaf.stalk x) (X.presheaf.germ U x hx s)) :
     IsSMulRegular (X.presheaf.obj (.op U)) s := by
   apply IsSMulRegular.of_right_eq_zero_of_smul
@@ -255,7 +257,7 @@ private theorem isSMulRegular_of_forall_isSMulRegular_germ_of_mem
 nonzerodivisor. -/
 @[stacks 01WZ "conditions (1) and (2)"]
 theorem isRegularSection_iff_stalk
-    (X : LocallyRingedSpace.{u})
+    (X : AlgebraicGeometry.LocallyRingedSpace.{u})
     (f : (SheafOfModules.unit
       ((sheafCompose (Opens.grothendieckTopology X)
         (forget₂ CommRingCat.{u} RingCat.{u})).obj X.sheaf)).sections) :
@@ -288,7 +290,7 @@ theorem isRegularSection_iff_stalk
 
 /-- A regular element of the ring of sections on an affine open has regular germs. -/
 theorem isSMulRegular_germ_of_isAffineOpen
-    (X : Scheme.{u}) {U : X.Opens} (hU : IsAffineOpen U)
+    (X : AlgebraicGeometry.Scheme.{u}) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     {s : Γ(X, U)} (hs : IsSMulRegular Γ(X, U) s) (x : U) :
     IsSMulRegular (X.presheaf.stalk x) (X.presheaf.germ U x x.property s) := by
   have := hU.isLocalization_stalk x
@@ -298,14 +300,14 @@ theorem isSMulRegular_germ_of_isAffineOpen
 to every affine open is a nonzerodivisor. -/
 @[stacks 01WZ "conditions (1) and (3)"]
 theorem isRegularSection_iff_affineOpen
-    (X : Scheme.{u})
+    (X : AlgebraicGeometry.Scheme.{u})
     (f : (SheafOfModules.unit
       ((sheafCompose (Opens.grothendieckTopology X)
         (forget₂ CommRingCat.{u} RingCat.{u})).obj X.sheaf)).sections) :
     IsRegularSection X.presheaf
         ((Presheaf.isSheaf_iff_isSheaf_comp _ X.presheaf
           (forget₂ CommRingCat.{u} RingCat.{u})).mp X.IsSheaf) f ↔
-      ∀ U : X.Opens, IsAffineOpen U →
+      ∀ U : X.Opens, AlgebraicGeometry.IsAffineOpen U →
         IsSMulRegular Γ(X, U) (show Γ(X, U) from f.val (.op U)) := by
   refine ⟨fun h U _ ↦ (isRegularSection_iff_forall_isSMulRegular X.toSheafedSpace f).mp h U,
     fun h ↦ (isRegularSection_iff_stalk X.toLocallyRingedSpace f).mpr fun x ↦ ?_⟩
@@ -317,7 +319,7 @@ theorem isRegularSection_iff_affineOpen
 are nonzerodivisors on the members of some affine open covering. -/
 @[stacks 01WZ "conditions (1) and (4)"]
 theorem isRegularSection_iff_exists_affineOpenCover
-    (X : Scheme.{u})
+    (X : AlgebraicGeometry.Scheme.{u})
     (f : (SheafOfModules.unit
       ((sheafCompose (Opens.grothendieckTopology X)
         (forget₂ CommRingCat.{u} RingCat.{u})).obj X.sheaf)).sections) :
@@ -325,7 +327,7 @@ theorem isRegularSection_iff_exists_affineOpenCover
         ((Presheaf.isSheaf_iff_isSheaf_comp _ X.presheaf
           (forget₂ CommRingCat.{u} RingCat.{u})).mp X.IsSheaf) f ↔
       ∃ (I : Type u) (U : I → X.Opens), IsOpenCover U ∧
-        (∀ i, IsAffineOpen (U i) ∧
+        (∀ i, AlgebraicGeometry.IsAffineOpen (U i) ∧
           IsSMulRegular Γ(X, U i) (show Γ(X, U i) from f.val (.op (U i)))) := by
   refine ⟨fun h ↦ ⟨X.affineOpens, fun U ↦ U.val, X.isBasis_affineOpens.isOpenCover,
     fun U ↦ ⟨U.property, (isRegularSection_iff_affineOpen X f).mp h U U.property⟩⟩, ?_⟩
@@ -340,7 +342,7 @@ theorem isRegularSection_iff_exists_affineOpenCover
 /-- A global function on a scheme, read as a global section of the structure sheaf regarded
 as a sheaf of modules over itself: its component on an open is the restriction of the
 function to that open. -/
-noncomputable def globalFunctionSections (T : Scheme.{u}) (a : Γ(T, ⊤)) :
+noncomputable def globalFunctionSections (T : AlgebraicGeometry.Scheme.{u}) (a : Γ(T, ⊤)) :
     (SheafOfModules.unit
       ((sheafCompose (Opens.grothendieckTopology T)
         (forget₂ CommRingCat.{u} RingCat.{u})).obj T.sheaf)).sections :=
@@ -355,7 +357,7 @@ noncomputable def globalFunctionSections (T : Scheme.{u}) (a : Γ(T, ⊤)) :
 /-- The component of `AlgebraicGeometry.globalFunctionSections` on the whole scheme is the
 given function. -/
 @[simp]
-theorem globalFunctionSections_val_top (T : Scheme.{u}) (a : Γ(T, ⊤)) :
+theorem globalFunctionSections_val_top (T : AlgebraicGeometry.Scheme.{u}) (a : Γ(T, ⊤)) :
     (globalFunctionSections T a).val (.op ⊤) = a := by
   change T.presheaf.map (𝟙 (Opposite.op (⊤ : T.Opens))) a = a
   rw [T.presheaf.map_id]
@@ -363,10 +365,11 @@ theorem globalFunctionSections_val_top (T : Scheme.{u}) (a : Γ(T, ⊤)) :
 
 /-- A global function on a scheme is a nonzerodivisor as soon as its germ at every point
 is one. -/
-theorem isSMulRegular_of_forall_isSMulRegular_germ (T : Scheme.{u}) (a : Γ(T, ⊤))
+theorem isSMulRegular_of_forall_isSMulRegular_germ (T : AlgebraicGeometry.Scheme.{u}) (a : Γ(T, ⊤))
     (h : ∀ z : T, IsSMulRegular (T.presheaf.stalk z)
       (T.presheaf.germ ⊤ z trivial a)) :
     IsSMulRegular Γ(T, ⊤) a := by
   exact isSMulRegular_of_forall_isSMulRegular_germ_of_mem T.toSheafedSpace ⊤ a fun z _ ↦ h z
 
 end AlgebraicGeometry
+end Stacks

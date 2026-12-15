@@ -57,9 +57,10 @@ Section 54.12 rather than as a numbered clause of [Stacks, Tag 0B64], and `G` is
 * [Stacks Project, Tag 0AVL](https://stacks.math.columbia.edu/tag/0AVL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.HyperplaneTwistSequence
 
 attribute [local instance 2000] HasDerivedCategory.standard
@@ -67,6 +68,7 @@ attribute [local instance 2000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.BlowUpDualizing
+open scoped _root_.AlgebraicGeometry
 
 /-- **`ω_A ≅ A` implies `ω_X ≅ 𝒪_X`.** In Situation [Stacks, Tag 0B4W] with `A` not regular, let
 `ω_A` be a dualizing module for `A` isomorphic to `A` itself and let `ω_X` be the dualizing
@@ -81,23 +83,23 @@ theorem nonempty_iso_structureModule_of_iso_self (S : RationalSingularitySituati
     (hnot : ¬ IsRegularLocalRing S.A) (ωA : ModuleCat.{u} S.A)
     (hωA : Stacks.Duality.IsDualizingRingModule S.A ωA)
     (e : ωA ≅ ModuleCat.of S.A S.A) (ωX : (blowUpScheme S.A).Modules)
-    (N : letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+    (N : letI : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
         isLocallyNoetherian_blowUpScheme S.A
       (rationalSingularitySituationBlowUp S).NormalizedDualizingModule ωA ωX)
     (G : SheafOfModules.GeneratingSections
-      ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX)) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX)) :
     Nonempty (ωX ≅ Stacks.Divisors.structureModule (blowUpScheme S.A)) := by
-  let : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+  let : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
     isLocallyNoetherian_blowUpScheme S.A
-  let : IsLocallyNoetherian (blowUpScheme S.A) := isLocallyNoetherian_blowUpScheme S.A
-  have : IsIntegral (blowUpScheme S.A) :=
+  let : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme S.A) := isLocallyNoetherian_blowUpScheme S.A
+  have : AlgebraicGeometry.IsIntegral (blowUpScheme S.A) :=
     (rationalSingularitySituationBlowUp S).source_isIntegral
   -- `f^*ω̃_A ≅ 𝒪_X`, because `ω_A ≅ A`
   have α : Stacks.Divisors.structureModule (blowUpScheme S.A) ≅
-      (Scheme.Modules.pullback (rationalSingularitySituationBlowUp S).f).obj (tilde ωA) :=
+      (AlgebraicGeometry.Scheme.Modules.pullback (rationalSingularitySituationBlowUp S).f).obj (AlgebraicGeometry.tilde ωA) :=
     (Scheme.Modules.pullbackUnitIso (rationalSingularitySituationBlowUp S).f).symm ≪≫
-      (Scheme.Modules.pullback (rationalSingularitySituationBlowUp S).f).mapIso
-        (tildeSelf.symm ≪≫ ((tilde.functor (CommRingCat.of S.A)).mapIso e).symm)
+      (AlgebraicGeometry.Scheme.Modules.pullback (rationalSingularitySituationBlowUp S).f).mapIso
+        (AlgebraicGeometry.tildeSelf.symm ≪≫ ((AlgebraicGeometry.tilde.functor (CommRingCat.of S.A)).mapIso e).symm)
   have : IsIso α.hom := α.isIso_hom
   let φ := α.hom ≫ (rationalSingularitySituationBlowUp S).dualizingPullbackMap ωA hωA ωX
     N.isDualizing ((rationalSingularitySituationBlowUp S).dualizingTraceSequenceOfNormalized N)
@@ -109,3 +111,4 @@ theorem nonempty_iso_structureModule_of_iso_self (S : RationalSingularitySituati
 end AlgebraicGeometry.BlowUpDualizing
 
 end
+end Stacks

@@ -71,7 +71,7 @@ attribute [local instance] etaleModuleInverseImage_preservesFiniteLimits
   etaleModuleInverseImage_preservesFiniteColimits
 
 variable {k : Type u} [Field k] {V : Scheme.{u}} (g : V ⟶ Spec (.of k))
-  (jc : CompactificationOf (Over.mk g)) (N : ℕ)
+  (jc : AlgebraicGeometry.CompactificationOf (Over.mk g)) (N : ℕ)
 
 /-- **The transpose is additive.** -/
 theorem unitHomEquivLowerShriek_add {M : DerivedCategory.Plus (EtaleModules.{u, 0} (ZMod N) V)}

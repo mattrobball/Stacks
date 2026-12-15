@@ -51,7 +51,7 @@ A global section of `𝒪_X` in the sense of [Stacks, Tag 06UN] is the same thin
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry AlgebraicGeometry.RingedSite
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.RingedSite
 
 universe u
 
@@ -62,7 +62,7 @@ variable (X : RingedSpace.{u}) {r : ℕ} (f : Fin r → X.presheaf.obj (op (⊤ 
 /-- The global sections of `𝒪_X` named by sections over `⊤`, as global sections of the structure
 sheaf of the small Zariski site of `X`. -/
 def siteGenerators (i : Fin r) :
-    Presheaf.globalSections
+    CategoryTheory.Presheaf.globalSections
       ((Stacks.SheafOfModules.opensRingedSite X.sheaf).O.obj ⋙ forget CommRingCat.{u}) :=
   globalSectionOfTerminalSection (X := Stacks.SheafOfModules.opensRingedSite X.sheaf)
     isTerminalTop (f i)

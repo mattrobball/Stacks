@@ -130,7 +130,7 @@ predicate: both say that tensoring with the complex preserves acyclicity, one sp
 `Stacks.SheafOfModules.Tensor.tensorComplex` and the other through
 `CochainComplex.KFlatBifunctor.KFlat` at `Stacks.SheafOfModules.Tensor.sheafTensor`, and those
 are one term. -/
-theorem isKFlat_iff_kFlat (K : CochainComplex (Mod R) ℤ) :
+theorem isKFlat_iff_kFlat (K : CochainComplex (SheafOfModules.DerivedMonoidal.Mod R) ℤ) :
     Stacks.SheafOfModules.IsKFlat R K ↔ KFlat R K :=
   Iff.rfl
 
@@ -153,13 +153,13 @@ local instance additiveSheafTensorSpace :
     (J := Opens.grothendieckTopology X.carrier) X.sheaf
 
 /-- `ℱ ⊗_{O_X} -` is additive, pinned for the same reason. -/
-local instance additiveSheafTensorObjSpace (M : Mod X.sheaf) :
+local instance additiveSheafTensorObjSpace (M : SheafOfModules.DerivedMonoidal.Mod X.sheaf) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).obj M).Additive :=
   Stacks.SheafOfModules.Tensor.sheafTensor_obj_additive
     (J := Opens.grothendieckTopology X.carrier) X.sheaf M
 
 /-- The total complexes of the tensor double complexes exist, pinned for the same reason. -/
-local instance hasMapBifunctorSpace (K₁ K₂ : CochainComplex (Mod X.sheaf) ℤ) :
+local instance hasMapBifunctorSpace (K₁ K₂ : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.sheaf) ℤ) :
     HomologicalComplex.HasMapBifunctor K₁ K₂
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf) (ComplexShape.up ℤ) :=
   Stacks.SheafOfModules.Tensor.hasMapBifunctor_sheafTensor
@@ -174,8 +174,8 @@ This is `AlgebraicGeometry.RingedSpace.exists_isKFlat_isFlat_quasiIso_epi` read 
 `Stacks.Cohomology.LeftDualPerfect.exists_local_complexMap_coevaluation`: that step needs a
 K-flat representative of each of the two objects, and needs the terms of the second one flat,
 which is exactly what Stacks 06YF supplies. -/
-theorem exists_kFlat_quasiIso_epi (G : CochainComplex (Mod X.sheaf) ℤ) :
-    ∃ (K : CochainComplex (Mod X.sheaf) ℤ) (s : K ⟶ G),
+theorem exists_kFlat_quasiIso_epi (G : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.sheaf) ℤ) :
+    ∃ (K : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.sheaf) ℤ) (s : K ⟶ G),
       KFlat X.sheaf K ∧ QuasiIso s ∧ ∀ i : ℤ, Epi (s.f i) := by
   obtain ⟨K, s, hK, -, hqi, hepi⟩ :=
     AlgebraicGeometry.RingedSpace.exists_isKFlat_isFlat_quasiIso_epi X G

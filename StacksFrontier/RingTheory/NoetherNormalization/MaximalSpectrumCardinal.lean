@@ -26,6 +26,7 @@ the contraction of a maximal ideal `Q_c` of `T`. Since `y₁ - c ∈ P_c`, the i
 * [Stacks Project, Tag 00GQ](https://stacks.math.columbia.edu/tag/00GQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -74,3 +75,4 @@ theorem Algebra.FiniteType.cardinalMk_le_maximalSpectrum {k T : Type u} [Field k
   exact Cardinal.mk_le_of_injective hF
 
 end
+end Stacks

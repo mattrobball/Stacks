@@ -50,13 +50,13 @@ statement is an existence statement: the isomorphism is not compared with
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HigherDirectImage Stacks.AlgebraicGeometry.SchemeHigherDirectImage
 
 universe w u
@@ -69,24 +69,24 @@ variable (S : ClosedQuotientMorphismOfRingedSpaces.{u}) (U : Opens S.X)
 
 /-- **Restriction to an open subspace preserves K-injective complexes** ([Stacks, Tag 08BJ]):
 it is right adjoint to extension by zero, which is exact. -/
-theorem isKInjective_moduleRestriction_mapHomologicalComplex (X : RingedSpace.{u, u})
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.isKInjective_moduleRestriction_mapHomologicalComplex (X : RingedSpace.{u, u})
     (V : Opens X)
-    (J : CochainComplex (SheafOfModules.{u} (structureSheafRing X)) ℤ) [J.IsKInjective] :
+    (J : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing X)) ℤ) [J.IsKInjective] :
     CochainComplex.IsKInjective
       (((moduleRestriction X V).mapHomologicalComplex (ComplexShape.up ℤ)).obj J) :=
-  @CochainComplex.isKInjective_mapHomologicalComplex_of_exact _ _ _ _ _ _ (moduleRestriction X V)
-    (ExtensionByZeroModules.jShriek V (structureSheafRing X)) _
-    (ExtensionByZeroModules.jShriek_additive V (structureSheafRing X))
-    (ExtensionByZeroModules.jShriekAdjunction V (structureSheafRing X))
-    (ExtensionByZeroModules.jShriek_preservesFiniteLimits V (structureSheafRing X))
+  @Stacks.CochainComplex.isKInjective_mapHomologicalComplex_of_exact _ _ _ _ _ _ (moduleRestriction X V)
+    (Stacks.ExtensionByZeroModules.jShriek V (Stacks.structureSheafRing X)) _
+    (Stacks.ExtensionByZeroModules.jShriek_additive V (Stacks.structureSheafRing X))
+    (Stacks.ExtensionByZeroModules.jShriekAdjunction V (Stacks.structureSheafRing X))
+    (Stacks.ExtensionByZeroModules.jShriek_preservesFiniteLimits V (Stacks.structureSheafRing X))
     (@PreservesColimitsOfSize.preservesFiniteColimits _ _ _ _ _
-      (ExtensionByZeroModules.jShriek_preservesColimitsOfSizeZero V (structureSheafRing X)))
+      (Stacks.ExtensionByZeroModules.jShriek_preservesColimitsOfSizeZero V (Stacks.structureSheafRing X)))
     J _
 
-variable [HasDerivedCategory.{w} (SheafOfModules.{u} (structureSheafRing S.X))]
-  [HasDerivedCategory.{w} (SheafOfModules.{u} (structureSheafRing S.Z))]
-  [HasDerivedCategory.{w} (SheafOfModules.{u} (structureSheafRing (S.restrict U).X))]
-  [HasDerivedCategory.{w} (SheafOfModules.{u} (structureSheafRing (S.restrict U).Z))]
+variable [HasDerivedCategory.{w} (SheafOfModules.{u} (Stacks.structureSheafRing S.X))]
+  [HasDerivedCategory.{w} (SheafOfModules.{u} (Stacks.structureSheafRing S.Z))]
+  [HasDerivedCategory.{w} (SheafOfModules.{u} (Stacks.structureSheafRing (S.restrict U).X))]
+  [HasDerivedCategory.{w} (SheafOfModules.{u} (Stacks.structureSheafRing (S.restrict U).Z))]
 
 /-- **Derived sheaf Hom with exact support commutes with restriction to an open subspace**, at
 any chosen models of the four derived categories:
@@ -94,8 +94,8 @@ any chosen models of the four derived categories:
 `K ⟶ J`, both sides are represented by `ℰom(𝒪_Z, J)|_{i⁻¹U} ≅ ℰom(𝒪_{Z|_{i⁻¹U}}, J|_U)`, the
 termwise underived isomorphism: restriction to an open is exact and carries K-injective
 complexes to K-injective complexes (`isKInjective_moduleRestriction_mapHomologicalComplex`). -/
-theorem nonempty_derivedSheafHomExactSupport_restrict_iso
-    (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X))) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.nonempty_derivedSheafHomExactSupport_restrict_iso
+    (K : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X))) :
     Nonempty ((moduleRestriction S.Z (preimageOpen S.i U)).mapDerivedCategory.obj
         ((Stacks.Duality.AnyModel.derivedSheafHomExactSupport.{w} S).obj K) ≅
       (Stacks.Duality.AnyModel.derivedSheafHomExactSupport.{w} (S.restrict U)).obj
@@ -105,7 +105,7 @@ theorem nonempty_derivedSheafHomExactSupport_restrict_iso
   obtain ⟨J, s, hJ, hs⟩ := Stacks.DerivedFunctor.exists_quasiIso_isKInjective K'
   let resX := moduleRestriction S.X U
   let resZ := moduleRestriction S.Z (preimageOpen S.i U)
-  have hJ' := isKInjective_moduleRestriction_mapHomologicalComplex S.X U J
+  have hJ' := Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.isKInjective_moduleRestriction_mapHomologicalComplex S.X U J
   have hs' : QuasiIso ((resX.mapHomologicalComplex (ComplexShape.up ℤ)).map s) := inferInstance
   let e := asIso (S.sheafHomExactSupportRestrictComparison U)
   have : (S.restrict U).sheafHomExactSupport.Additive :=
@@ -132,11 +132,11 @@ namespace RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 /-- `R ℰom(𝒪_Z, -)` depends on a closed quotient morphism only through its underlying morphism of
 ringed spaces: replacing the morphism by an equal one does not change the functor up to
 isomorphism. -/
-theorem nonempty_derivedSheafHomExactSupport_congr_i (S : ClosedQuotientMorphismOfRingedSpaces.{u})
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.nonempty_derivedSheafHomExactSupport_congr_i (S : ClosedQuotientMorphismOfRingedSpaces.{u})
     (g : S.Z ⟶ S.X) (hg : S.i = g) (h₁ h₂)
-    [HasDerivedCategory.{w} (SheafOfModules.{u} (structureSheafRing S.X))]
-    [HasDerivedCategory.{w} (SheafOfModules.{u} (structureSheafRing S.Z))]
-    (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X))) :
+    [HasDerivedCategory.{w} (SheafOfModules.{u} (Stacks.structureSheafRing S.X))]
+    [HasDerivedCategory.{w} (SheafOfModules.{u} (Stacks.structureSheafRing S.Z))]
+    (K : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X))) :
     Nonempty ((Stacks.Duality.AnyModel.derivedSheafHomExactSupport.{w} S).obj K ≅
       (Stacks.Duality.AnyModel.derivedSheafHomExactSupport.{w}
         ⟨S.X, S.Z, g, h₁, h₂⟩).obj K) := by

@@ -69,23 +69,25 @@ constructible topology, so a disjoint cover by them has only finitely many nonem
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.ModuleSheaf
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite Stacks.ModuleSheaf
 
 universe w v u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (Λ : Type v) [CommRing Λ] (I : Ideal Λ)
+variable (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type v) [CommRing Λ] (I : Ideal Λ)
 
-local instance hasWeakSheafify_proEt_over_moduleCat (Y : Scheme.{u}) (R : Type v) [Ring R]
+local instance hasWeakSheafify_proEt_over_moduleCat (Y : AlgebraicGeometry.Scheme.{u}) (R : Type v) [Ring R]
     (U : Y.ProEt) :
-    HasWeakSheafify ((Scheme.ProEt.topology Y).over U) (ModuleCat.{max (u + 1) v w} R) :=
-  have := hasSheafify_moduleCat.{u + 1, u, max v w, v} ((Scheme.ProEt.topology Y).over U) R
+    HasWeakSheafify ((AlgebraicGeometry.Scheme.ProEt.topology Y).over U) (ModuleCat.{max (u + 1) v w} R) :=
+  have := hasSheafify_moduleCat.{u + 1, u, max v w, v} ((AlgebraicGeometry.Scheme.ProEt.topology Y).over U) R
   inferInstance
 
-local instance hasWeakSheafify_proEt_moduleCat (Y : Scheme.{u}) (R : Type v) [Ring R] :
-    HasWeakSheafify (Scheme.ProEt.topology Y) (ModuleCat.{max (u + 1) v w} R) :=
-  have := hasSheafify_moduleCat.{u + 1, u, max v w, v} (Scheme.ProEt.topology Y) R
+local instance hasWeakSheafify_proEt_moduleCat (Y : AlgebraicGeometry.Scheme.{u}) (R : Type v) [Ring R] :
+    HasWeakSheafify (AlgebraicGeometry.Scheme.ProEt.topology Y) (ModuleCat.{max (u + 1) v w} R) :=
+  have := hasSheafify_moduleCat.{u + 1, u, max v w, v} (AlgebraicGeometry.Scheme.ProEt.topology Y) R
   inferInstance
 
 /-- **Stacks 09BT (1).** A sheaf of `Λ`-modules on the small pro-étale site is a *constructible
@@ -93,15 +95,15 @@ local instance hasWeakSheafify_proEt_moduleCat (Y : Scheme.{u}) (R : Type v) [Ri
 is, as a sheaf of `Λ ⧸ Iⁿ`-modules, constructible. -/
 @[stacks 09BT "part (1): constructible Λ-sheaves"]
 def IsConstructibleAdicModuleSheaf [IsNoetherianRing Λ]
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)) : Prop :=
-  ∃ (Q : ℕᵒᵖ ⥤ Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ))
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)) : Prop :=
+  ∃ (Q : ℕᵒᵖ ⥤ Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ))
       (q : (Functor.const ℕᵒᵖ).obj F ⟶ Q),
     Nonempty (IsLimit (Cone.mk F q)) ∧
-      ∀ n : ℕ, IsQuotientBy.{u + 1, u, max (u + 1) v w} (Scheme.ProEt.topology X) Λ (I ^ n) F
+      ∀ n : ℕ, IsQuotientBy.{u + 1, u, max (u + 1) v w} (AlgebraicGeometry.Scheme.ProEt.topology X) Λ (I ^ n) F
           (Q.obj (op n)) (q.app (op n)) ∧
-        ∃ G : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} (Λ ⧸ I ^ n)),
+        ∃ G : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} (Λ ⧸ I ^ n)),
           Nonempty (Q.obj (op n) ≅
-            (restrictQuotientScalars.{u + 1, u, max (u + 1) v w} (Scheme.ProEt.topology X) Λ
+            (restrictQuotientScalars.{u + 1, u, max (u + 1) v w} (AlgebraicGeometry.Scheme.ProEt.topology X) Λ
               (I ^ n)).obj G) ∧
             IsConstructibleModuleSheaf'.{u, v, w} X (Λ ⧸ I ^ n) G
 
@@ -109,23 +111,23 @@ def IsConstructibleAdicModuleSheaf [IsNoetherianRing Λ]
 power of `I` is a locally constant sheaf of `Λ ⧸ Iⁿ`-modules. -/
 @[stacks 09BT "part (2): lisse"]
 def IsLisseAdicModuleSheaf [IsNoetherianRing Λ]
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)) : Prop :=
-  ∃ (Q : ℕᵒᵖ ⥤ Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ))
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)) : Prop :=
+  ∃ (Q : ℕᵒᵖ ⥤ Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ))
       (q : (Functor.const ℕᵒᵖ).obj F ⟶ Q),
     Nonempty (IsLimit (Cone.mk F q)) ∧
-      ∀ n : ℕ, IsQuotientBy.{u + 1, u, max (u + 1) v w} (Scheme.ProEt.topology X) Λ (I ^ n) F
+      ∀ n : ℕ, IsQuotientBy.{u + 1, u, max (u + 1) v w} (AlgebraicGeometry.Scheme.ProEt.topology X) Λ (I ^ n) F
           (Q.obj (op n)) (q.app (op n)) ∧
-        ∃ G : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} (Λ ⧸ I ^ n)),
+        ∃ G : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} (Λ ⧸ I ^ n)),
           Nonempty (Q.obj (op n) ≅
-            (restrictQuotientScalars.{u + 1, u, max (u + 1) v w} (Scheme.ProEt.topology X) Λ
+            (restrictQuotientScalars.{u + 1, u, max (u + 1) v w} (AlgebraicGeometry.Scheme.ProEt.topology X) Λ
               (I ^ n)).obj G) ∧
             IsConstructibleModuleSheaf'.{u, v, w} X (Λ ⧸ I ^ n) G ∧
-              Stacks.ConstantSheaf.IsLocallyConstant (Scheme.ProEt.topology X) G
+              Stacks.ConstantSheaf.IsLocallyConstant (AlgebraicGeometry.Scheme.ProEt.topology X) G
 
 variable {X Λ I} in
 /-- A lisse constructible `Λ`-sheaf is a constructible `Λ`-sheaf. -/
 theorem IsLisseAdicModuleSheaf.isConstructibleAdicModuleSheaf [IsNoetherianRing Λ]
-    {F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)}
+    {F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)}
     (hF : IsLisseAdicModuleSheaf.{w} X Λ I F) : IsConstructibleAdicModuleSheaf.{w} X Λ I F := by
   obtain ⟨Q, q, hlim, hQ⟩ := hF
   exact ⟨Q, q, hlim, fun n => ⟨(hQ n).1, (hQ n).2.elim fun G hG => ⟨G, hG.1, hG.2.1⟩⟩⟩
@@ -135,10 +137,11 @@ constructible* if every affine open of `X` decomposes into constructible locally
 subschemes on each of which the inverse image of the sheaf is adic lisse. -/
 @[stacks 09BT "part (4): adic constructible"]
 def IsAdicConstructibleModuleSheaf
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)) : Prop :=
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)) : Prop :=
   ∀ U : X.affineOpens,
     ∃ s : Scheme.ConstructibleStratification X U.val,
       ∀ i, IsAdicLisse (s.piece i) Λ I
         ((proetaleModuleInverseImage.{u, v, w} (s.inclusion i) Λ).obj F)
 
 end AlgebraicGeometry.ProEtale
+end Stacks

@@ -117,7 +117,7 @@ abbrev tensorHomBijection
     (A B C : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z)) :
     (A ⟶ ((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).obj (op B)).obj C) ≃
       ((internalHomTensorUncurried Z).obj (A, B) ⟶ C) :=
-  (RingedSite.derivedCurryHomEquiv (Stacks.SheafOfModules.ringedSite Z.sheaf) A B C).toEquiv
+  (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (Stacks.SheafOfModules.ringedSite Z.sheaf) A B C).toEquiv
 
 /-- **Tag 08J8 in the source variable.**  This is
 `Stacks.Cohomology.DerivedInternalHomPullback.tensorHomEquivNaturalLeft_ringedSpace`, whose
@@ -148,11 +148,11 @@ theorem derivedCurryHomEquiv_naturality_target_ringedSpace
     {C C' : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z)}
     (φ : C ⟶ C')
     (ψ : A ⟶ ((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).obj (op B)).obj C) :
-    RingedSite.derivedCurryHomEquiv (Stacks.SheafOfModules.ringedSite Z.sheaf) A B C'
+    AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (Stacks.SheafOfModules.ringedSite Z.sheaf) A B C'
         (ψ ≫ ((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).obj (op B)).map φ) =
-      RingedSite.derivedCurryHomEquiv
+      AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
         (Stacks.SheafOfModules.ringedSite Z.sheaf) A B C ψ ≫ φ := by
-  convert RingedSite.derivedCurryHomEquiv_naturality_target
+  convert AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_naturality_target
     (Stacks.SheafOfModules.ringedSite Z.sheaf) φ ψ using 1
 
 /-- `derivedCurryHomEquiv_naturality_target_ringedSpace` with the additive equivalence of Tag 08DI
@@ -167,17 +167,17 @@ theorem derivedCurryHomEquiv_naturality_target_ringedSpace_toEquiv
     {C C' : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z)}
     (φ : C ⟶ C')
     (ψ : A ⟶ ((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).obj (op B)).obj C) :
-    (RingedSite.derivedCurryHomEquiv
+    (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
         (Stacks.SheafOfModules.ringedSite Z.sheaf) A B C').toEquiv
         (ψ ≫ ((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).obj (op B)).map φ) =
-      (RingedSite.derivedCurryHomEquiv
+      (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
         (Stacks.SheafOfModules.ringedSite Z.sheaf) A B C).toEquiv ψ ≫ φ :=
-  (congrFun (AddEquiv.coe_toEquiv (RingedSite.derivedCurryHomEquiv
+  (congrFun (AddEquiv.coe_toEquiv (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
         (Stacks.SheafOfModules.ringedSite Z.sheaf) A B C'))
       (ψ ≫ ((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).obj (op B)).map φ)).trans
     ((derivedCurryHomEquiv_naturality_target_ringedSpace Z A B φ ψ).trans
       (congrArg (· ≫ φ)
-        (congrFun (AddEquiv.coe_toEquiv (RingedSite.derivedCurryHomEquiv
+        (congrFun (AddEquiv.coe_toEquiv (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
           (Stacks.SheafOfModules.ringedSite Z.sheaf) A B C)) ψ).symm))
 
 /-- **Tag 08J8 in the target variable.**  This is
@@ -200,24 +200,24 @@ open Stacks.Cohomology.DerivedInternalHomPullback.EquivalenceTranspose
 universe v w
 
 variable {R : Type u} [CommRing R] [HasDerivedCategory.{w} (ModuleCat.{v} R)]
-  (d : DerivedHomAdjunction R)
+  (d : Stacks.StacksDraft.DerivedHom.DerivedHomAdjunction R)
 
 /-- The bijection of Tag 0A63 read as a bijection rather than as an isomorphism of abelian
 groups. -/
-abbrev homBijection (A B C : DerivedCategory (ModuleCat.{v} R)) :
+abbrev _root_.Stacks.StacksDraft.DerivedHom.DerivedHomAdjunction.homBijection (A B C : DerivedCategory (ModuleCat.{v} R)) :
     (A ⟶ d.hom.obj (op B, C)) ≃ (d.tensor.obj (A, B) ⟶ C) :=
   (d.homEquiv A B C).toEquiv
 
 /-- **Tag 0A63 in the source variable**: the field `homEquiv_naturality_left`. -/
-theorem sourceNatural : SourceNatural d.hom d.tensor d.homBijection :=
+theorem _root_.Stacks.StacksDraft.DerivedHom.DerivedHomAdjunction.sourceNatural : SourceNatural d.hom d.tensor d.homBijection :=
   fun _ _ _ _ φ ψ => d.homEquiv_naturality_left φ ψ
 
 /-- **Tag 0A63 in the internal-hom variable**: the field `homEquiv_dinaturality`. -/
-theorem homDinatural : HomDinatural d.hom d.tensor d.homBijection :=
+theorem _root_.Stacks.StacksDraft.DerivedHom.DerivedHomAdjunction.homDinatural : HomDinatural d.hom d.tensor d.homBijection :=
   fun _ _ _ _ φ ψ => d.homEquiv_dinaturality φ ψ
 
 /-- **Tag 0A63 in the target variable**: the field `homEquiv_naturality_right`. -/
-theorem targetNatural : TargetNatural d.hom d.tensor d.homBijection :=
+theorem _root_.Stacks.StacksDraft.DerivedHom.DerivedHomAdjunction.targetNatural : TargetNatural d.hom d.tensor d.homBijection :=
   fun _ _ _ _ φ ψ => d.homEquiv_naturality_right φ ψ
 
 end StacksDraft.DerivedHom.DerivedHomAdjunction

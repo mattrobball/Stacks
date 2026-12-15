@@ -174,10 +174,10 @@ variable {A σ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
 parts (1) and (2) for the quotient of a graded ring by a homogeneous ideal, and the first step of
 the proof of Tag 0801. -/
 @[ega "II 2.9.2" "(i), special case", ega "II 3.6.2" "(i), special case"]
-theorem isClosedImmersion_map_quotientMk :
+theorem _root_.Stacks.AlgebraicGeometry.Proj.isClosedImmersion_map_quotientMk :
     IsClosedImmersion (Proj.map (quotientMk I)
-      (irrelevant_le_map_of_surjective (quotientMk I) (surjective_quotientMk I))) :=
-  isClosedImmersion_map_of_surjective _ (surjective_quotientMk I)
+      (Stacks.AlgebraicGeometry.Proj.irrelevant_le_map_of_surjective (quotientMk I) (surjective_quotientMk I))) :=
+  Stacks.AlgebraicGeometry.Proj.isClosedImmersion_map_of_surjective _ (surjective_quotientMk I)
 
 end AlgebraicGeometry.Proj
 

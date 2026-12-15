@@ -47,6 +47,7 @@ The two independent conclusions drawn from unique closed specialization are stat
 
 @[expose] public section
 
+namespace Stacks
 open Set TopologicalSpace
 open scoped Function
 
@@ -196,7 +197,7 @@ private lemma closedPoints_bijective {X : Type*} [TopologicalSpace X] [SpectralS
     (hunique : ∀ x : X, ∃! x₀ : closedPoints X, Specializes x x₀.val) :
     Function.Bijective (fun x₀ : closedPoints X ↦ ConnectedComponents.mk x₀.val) := by
   have hspectral : SpectralSpace (closedPoints X) :=
-    spectralSpace_of_isClosed_constructibleTopology _ hclosed.isClosed_constructibleTopology
+    spectralSpace_of_isClosed_constructibleTopology _ (IsClosed.isClosed_constructibleTopology hclosed)
   have ht1 : T1Space (closedPoints X) := ⟨fun x => by
     refine (isClosed_induced_iff).2 ⟨{(x : X)}, mem_closedPoints_iff.mp x.property, ?_⟩
     ext z
@@ -277,3 +278,4 @@ theorem closedPoints_to_connectedComponents_bijective_of_unique_specialization
   closedPoints_bijective hclosed hunique
 
 end AlgebraicGeometry.ProEtale
+end Stacks

@@ -85,9 +85,10 @@ obtained by composing that closed immersion with the one of the ambient object.
 * [Stacks Project, Tag 0AIN](https://stacks.math.columbia.edu/tag/0AIN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -167,7 +168,7 @@ noncomputable def siteReductionMap (T : BigFppfOver B S hS) :
 /-- The underlying scheme of the reduction of an object of the big fppf site of `S` is
 reduced. -/
 theorem isReduced_toScheme_obj_siteReduction (T : BigFppfOver B S hS) :
-    IsReduced ((BigFppfOver.toScheme B S hS).obj (siteReduction B S hS T)) :=
+    AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj (siteReduction B S hS T)) :=
   isReduced_nilradical_subscheme ((BigFppfOver.toScheme B S hS).obj T)
 
 /-- The inclusion of the reduction of an object of the big fppf site of `S` is a thickening of
@@ -203,11 +204,11 @@ private theorem hasSchemePropertyULift_of_isoSource
 /-- On the subcanonical big fppf site, the sheafified Yoneda embedding agrees with the
 universe-lifted Yoneda embedding after including sheaves into presheaves. -/
 private noncomputable def sheafifiedYonedaCompSheafToPresheafIso :
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) ⋙
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) ⋙
         sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)) ≅
       uliftYoneda.{u + 1} (C := BigFppfOver B S hS) :=
   let _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
-  Functor.isoWhiskerRight (Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS))
+  Functor.isoWhiskerRight (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS))
       (sheafToPresheaf _ (Type (u + 1))) ≪≫
     (BigFppfOver.topology B S hS).uliftYonedaCompSheafToPresheaf
 
@@ -221,14 +222,14 @@ private theorem relative_uliftYoneda_of_sheafifiedYoneda
     (P : MorphismProperty (BigFppfOver B S hS)) [P.RespectsIso]
     {X Y : FppfSheaf B S hS} {f : X ⟶ Y}
     (h : MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) P f) :
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) P f) :
     MorphismProperty.relative (uliftYoneda.{u + 1} (C := BigFppfOver B S hS)) P f.hom := by
   let JT := BigFppfOver.topology B S hS
   let _ : JT.Subcanonical := bigFppfOver_subcanonical B S hS
   let ε := sheafifiedYonedaCompSheafToPresheafIso B S hS
   apply MorphismProperty.relative.of_exists
   intro a g
-  let g' : (Sheaf.sheafifiedYoneda JT).obj a ⟶ Y := ⟨(ε.app a).hom ≫ g⟩
+  let g' : (CategoryTheory.Sheaf.sheafifiedYoneda JT).obj a ⟶ Y := ⟨(ε.app a).hom ≫ g⟩
   obtain ⟨b, snd, fst, sq⟩ := h.rep g'
   refine ⟨b, (ε.app b).inv ≫ fst.hom, snd, ?_, h.property g' fst snd sq⟩
   exact (sq.map (sheafToPresheaf JT (Type (u + 1)))).of_iso
@@ -259,7 +260,7 @@ theorem exists_isReduction_uliftYoneda_of_isAffineFormalAlgebraicSpace
   obtain ⟨I, _, _, _, D, hD, ⟨e⟩⟩ := hX.2
   let JT := BigFppfOver.topology B S hS
   let _ : JT.Subcanonical := bigFppfOver_subcanonical B S hS
-  let F := Sheaf.sheafifiedYoneda JT
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda JT
   let P := MorphismProperty.inverseImage
     (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
     (BigFppfOver.toScheme B S hS)
@@ -269,7 +270,7 @@ theorem exists_isReduction_uliftYoneda_of_isAffineFormalAlgebraicSpace
   let _ : F.Full := inferInstance
   let _ : F.Faithful := inferInstance
   let _ : PreservesLimitsOfShape WalkingCospan F := by
-    dsimp [F, Sheaf.sheafifiedYoneda]
+    dsimp [F, CategoryTheory.Sheaf.sheafifiedYoneda]
     infer_instance
   let i₀ : I := Classical.arbitrary I
   let T₀ : BigFppfOver B S hS := (BigAffineFppf.inclusion B S hS).obj (D.obj i₀)
@@ -324,3 +325,4 @@ theorem exists_isReduction_of_isAffineFormalAlgebraicSpace
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

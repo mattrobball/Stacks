@@ -46,9 +46,10 @@ where finite generation of stalks is used.
 * [Stacks Project, Tag 03S8](https://stacks.math.columbia.edu/tag/03S8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CoproductsFromFiniteFiltered
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CoproductsFromFiniteFiltered
 
 universe u r
 
@@ -57,6 +58,7 @@ attribute [local implicit_reducible] CoproductsFromFiniteFiltered.liftToFinsetOb
   CoproductsFromFiniteFiltered.finiteSubcoproductsCocone
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Instances
 
@@ -119,7 +121,7 @@ def moduleShriekConstantCoyonedaIsoOfRing (U : SmallEtale B X.obj X.property) :
         forget (ModuleCat.{max (u + 1) r} Λ) := by
   letI := SmallEtale.hasSheafify_moduleCat.{u, r, r} B X Λ
   letI := SmallEtale.hasSheafify_moduleCat.{u, r, r} B U.obj.left Λ
-  refine (Sheaf.coyonedaSheafPullbackConstantSheafIso.{u, u + 1, u, u + 1, r, r}
+  refine (CategoryTheory.Sheaf.coyonedaSheafPullbackConstantSheafIso.{u, u + 1, u, u + 1, r, r}
     (smallEtalePostcompose B X.obj X.property U)
     (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
     (SmallEtale.topology B X.obj X.property) Λ
@@ -142,7 +144,7 @@ theorem exists_epi_sigma_moduleShriekConstant_qcqs_of_ring (B : BigEtaleSite.{u}
     ∃ (A : Type max (u + 1) r) (U : A → SmallEtale B X.obj X.property),
       (∀ a, IsQCQSEtaleObject B X (U a)) ∧
         ∃ p : (∐ fun a => moduleShriekConstant.{u, r, r} B X Λ (U a)) ⟶ F, Epi p :=
-  Sheaf.exists_epi_sigma_of_coyonedaSections.{u, u + 1, r, r}
+  CategoryTheory.Sheaf.exists_epi_sigma_of_coyonedaSections.{u, u + 1, r, r}
     (SmallEtale.quasiCompactObjectsSituation B X)
     (SmallEtale.hasEnoughObjects_quasiCompactObjectsSituation B X) Λ
     (fun U => moduleShriekConstant.{u, r, r} B X Λ U)
@@ -155,16 +157,16 @@ def moduleShriekConstantIsoCopowerOfRing (U : SmallEtale B X.obj X.property) :
     moduleShriekConstant.{u, r, r} B X Λ U ≅
       (Sheaf.composeAndSheafify (SmallEtale.topology B X.obj X.property)
           (ModuleCat.copower (ModuleCat.of Λ (ULift.{max (u + 1) r} Λ)))).obj
-        ((Sheaf.sheafifiedUliftYoneda.{r} (SmallEtale.topology B X.obj X.property)).obj U) := by
+        ((CategoryTheory.Sheaf.sheafifiedUliftYoneda.{r} (SmallEtale.topology B X.obj X.property)).obj U) := by
   letI := SmallEtale.hasSheafify_moduleCat.{u, r, r} B X Λ
   letI := SmallEtale.hasSheafify_moduleCat.{u, r, r} B U.obj.left Λ
-  exact (Sheaf.sheafPullbackConstantSheafIsoComposeAndSheafifyCopowerUlift.{r, u, u + 1, u, u + 1}
+  exact (CategoryTheory.Sheaf.sheafPullbackConstantSheafIsoComposeAndSheafifyCopowerUlift.{r, u, u + 1, u, u + 1}
       (smallEtalePostcompose B X.obj X.property U) _ _ Λ
       (ModuleCat.of Λ (ULift.{max (u + 1) r} Λ))
       (SmallEtale.finalIsTerminal B U.obj.left.obj U.obj.left.property)).trans
     ((Sheaf.composeAndSheafify (SmallEtale.topology B X.obj X.property)
       (ModuleCat.copower (ModuleCat.of Λ (ULift.{max (u + 1) r} Λ)))).mapIso
-        ((Sheaf.sheafifiedUliftYoneda.{r} (SmallEtale.topology B X.obj X.property)).mapIso
+        ((CategoryTheory.Sheaf.sheafifiedUliftYoneda.{r} (SmallEtale.topology B X.obj X.property)).mapIso
           (smallEtalePostcomposeFinalIso B X U)))
 
 attribute [local instance] isRightAdjoint_sheafPushforwardContinuous_type_uliftSmallEtale in
@@ -184,12 +186,12 @@ theorem isConstructibleFlatModuleSheaf_composeAndSheafify_copower_of_ring (B : B
   obtain ⟨s, hs⟩ := hF U
   refine ⟨s, fun i ↦ ?_⟩
   refine Stacks.ConstantSheaf.isFiniteProjectiveLocallyConstant_congr Λ _
-    ((Sheaf.composeAndSheafifyModuleCopowerSheafPullbackIso
+    ((CategoryTheory.Sheaf.composeAndSheafifyModuleCopowerSheafPullbackIso
       (SmallEtale.topology B X.obj X.property) M
       (SmallEtale.topology B (s.piece i).obj (s.piece i).property)
       (smallEtaleBaseChange B (s.inclusion i))).app F).symm ?_
   have : EssentiallySmall.{max (u + 1) r} (SmallEtale B (s.piece i).obj (s.piece i).property) :=
-    essentiallySmall_lift.{max (u + 1) r, u, u + 1, u} _
+    CategoryTheory.essentiallySmall_lift.{max (u + 1) r, u, u + 1, u} _
   have hV : ∀ V : SmallEtale B (s.piece i).obj (s.piece i).property,
       HasWeakSheafify ((SmallEtale.topology B (s.piece i).obj (s.piece i).property).over V)
         (Type (max (u + 1) r)) := fun V ↦
@@ -377,13 +379,13 @@ private theorem range_moduleStalkRing_map_sigma_desc_le
     (M : A → Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ))
     (Ψ : (∐ M) ⟶ F) (t : GeometricPoint X.obj) {s s' : Finset (Discrete A)} (h : s ≤ s') :
     LinearMap.range ((moduleStalkRing B X Λ t).map
-        ((Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ)).hom ≤
+        ((Limits.Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ)).hom ≤
       LinearMap.range ((moduleStalkRing B X Λ t).map
-        ((Sigma.desc fun a : {a // a ∈ s'} => Sigma.ι M a.val.as) ≫ Ψ)).hom := by
-  have hw : ((Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ) =
-      (Sigma.desc fun a : {a // a ∈ s} =>
+        ((Limits.Sigma.desc fun a : {a // a ∈ s'} => Sigma.ι M a.val.as) ≫ Ψ)).hom := by
+  have hw : ((Limits.Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ) =
+      (Limits.Sigma.desc fun a : {a // a ∈ s} =>
           Sigma.ι (fun a : {a // a ∈ s'} => M a.val.as) ⟨a.val, h a.property⟩) ≫
-        ((Sigma.desc fun a : {a // a ∈ s'} => Sigma.ι M a.val.as) ≫ Ψ) := by
+        ((Limits.Sigma.desc fun a : {a // a ∈ s'} => Sigma.ι M a.val.as) ≫ Ψ) := by
     rw [← Category.assoc]
     congr 1
     apply Sigma.hom_ext
@@ -419,7 +421,7 @@ private theorem exists_finset_epi_moduleStalkRing_map_sigma
     (Ψ : (∐ G) ⟶ F) [Epi Ψ] (t : GeometricPoint X.obj)
     (hfg : ModuleCat.isFG Λ ((moduleStalkRing B X Λ t).obj F)) :
     ∃ s : Finset (Discrete A), Epi ((moduleStalkRing B X Λ t).map
-      ((Sigma.desc fun a : {a // a ∈ s} => Sigma.ι G a.val.as) ≫ Ψ)) := by
+      ((Limits.Sigma.desc fun a : {a // a ∈ s} => Sigma.ι G a.val.as) ≫ Ψ)) := by
   classical
   have := preservesFilteredColimits_forget_moduleCatMax_of_ring.{u, r} Λ
   have hpres := preservesColimitsOfSize_moduleStalkRing B X Λ t
@@ -431,15 +433,15 @@ private theorem exists_finset_epi_moduleStalkRing_map_sigma
   obtain ⟨T, hT⟩ := Module.finite_def.1 hfg
   have hmem : ∀ y : ToType ((moduleStalkRing B X Λ t).obj F), ∃ s : Finset (Discrete A),
       y ∈ LinearMap.range ((moduleStalkRing B X Λ t).map
-        ((Sigma.desc fun a : {a // a ∈ s} => Sigma.ι G a.val.as) ≫ Ψ)).hom := by
+        ((Limits.Sigma.desc fun a : {a // a ∈ s} => Sigma.ι G a.val.as) ≫ Ψ)).hom := by
     intro y
     obtain ⟨n, hn⟩ := hsurjΨ y
     obtain ⟨s, z, hz⟩ := Concrete.isColimit_exists_rep _ hcolim n
     refine ⟨s, z, ?_⟩
     have hz' : ((moduleStalkRing B X Λ t).map
-        (Sigma.desc fun a : {a // a ∈ s} => Sigma.ι G a.val.as)) z = n := hz
+        (Limits.Sigma.desc fun a : {a // a ∈ s} => Sigma.ι G a.val.as)) z = n := hz
     have hcomp : ((moduleStalkRing B X Λ t).map
-        ((Sigma.desc fun a : {a // a ∈ s} => Sigma.ι G a.val.as) ≫ Ψ)) z = y := by
+        ((Limits.Sigma.desc fun a : {a // a ∈ s} => Sigma.ι G a.val.as) ≫ Ψ)) z = y := by
       rw [Functor.map_comp, ConcreteCategory.comp_apply, hz', hn]
     exact hcomp
   refine ⟨T.sup fun y => (hmem y).choose, ?_⟩
@@ -457,7 +459,7 @@ private abbrev constructibleModuleSheavesMaxRing (B : BigEtaleSite.{u}) (X : B.S
   fun F => IsConstructibleModuleSheaf B X Λ F
 
 private instance isWeakSerreClass_constructibleModuleSheavesMaxRing :
-    (constructibleModuleSheavesMaxRing B X Λ).IsWeakSerreClass :=
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (constructibleModuleSheavesMaxRing B X Λ)) :=
   SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, r, r} B X Λ
 
 private instance isClosedUnderFiniteCoproducts_constructibleModuleSheavesMaxRing :
@@ -500,17 +502,17 @@ theorem exists_finset_epi_sigma_desc_of_isFG_of_isConstructible
     (hcons : ∀ s : Finset (Discrete A), Topology.IsConstructible
       {x : X.obj | ∃ t : GeometricPoint X.obj, t.LiesOver x ∧
         ¬ IsZero (etaleStalk B X.obj X.property t
-          (cokernel ((Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ)).obj)}) :
+          (cokernel ((Limits.Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ)).obj)}) :
     ∃ s : Finset (Discrete A),
-      Epi ((Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ) := by
+      Epi ((Limits.Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ) := by
   classical
   let T : Finset (Discrete A) → Set X.obj := fun s =>
     {x : X.obj | ∃ t : GeometricPoint X.obj, t.LiesOver x ∧
       ¬ IsZero (etaleStalk B X.obj X.property t
-        (cokernel ((Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ)).obj)}
+        (cokernel ((Limits.Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ)).obj)}
   have hTiff : ∀ (s : Finset (Discrete A)) (x : X.obj), x ∈ T s ↔ ∃ t : GeometricPoint X.obj,
       t.LiesOver x ∧ ¬ Epi ((moduleStalkRing B X Λ t).map
-        ((Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ)) := fun s x =>
+        ((Limits.Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ)) := fun s x =>
     exists_congr fun t => and_congr_right fun _ =>
       not_congr (isZero_etaleStalk_cokernel_iff_ring B X Λ _ t)
   have hanti : ∀ {s s' : Finset (Discrete A)}, s ≤ s' → T s' ⊆ T s := by
@@ -529,7 +531,7 @@ theorem exists_finset_epi_sigma_desc_of_isFG_of_isConstructible
     exact surjective_map_of_natIsoOfCoefficients (ModuleCat.{max (u + 1) r} Λ)
       (etaleStalkPresheafFunctorIsoOfEqBase B X.obj X.property
         (ht.trans (GeometricPoint.ofPoint_liesOver X.obj x).symm) (ModuleCat.{max (u + 1) r} Λ))
-      ((Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ).hom
+      ((Limits.Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ).hom
       ((ModuleCat.epi_iff_surjective _).1 hs)
   obtain ⟨s, hs⟩ : ∃ s : Finset (Discrete A), T s = ∅ := by
     by_contra hcon
@@ -554,7 +556,7 @@ theorem exists_finset_epi_sigma_desc_of_isFG_of_isConstructible
   refine ⟨s, ?_⟩
   have hstalk : ∀ t : GeometricPoint X.obj, Function.Surjective
       ((etaleStalkPresheafFunctor B X.obj X.property t (ModuleCat.{max (u + 1) r} Λ)).map
-        ((Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ).hom) := by
+        ((Limits.Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ).hom) := by
     intro t
     by_contra hcon
     have hx : t.hom default ∈ T s :=
@@ -581,7 +583,7 @@ theorem exists_finset_epi_sigma_desc_of_isConstructibleModuleSheaf_of_ring
     (Ψ : (∐ M) ⟶ F) [Epi Ψ] (hM : ∀ a, IsConstructibleModuleSheaf B X Λ (M a))
     (hF : IsConstructibleModuleSheaf B X Λ F) :
     ∃ s : Finset (Discrete A),
-      Epi ((Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ) :=
+      Epi ((Limits.Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ) :=
   exists_finset_epi_sigma_desc_of_isFG_of_isConstructible B X Λ F M Ψ
     (fun t => isFG_moduleStalkRing_of_isConstructibleModuleSheaf B X Λ F hF t)
     (fun _s => isConstructible_setOf_not_isZero_etaleStalk_cokernel_ring B X Λ _
@@ -625,7 +627,7 @@ theorem exists_finite_epi_comp_sigma_moduleShriekConstant_qcqs_of_ring (B : BigE
     (Sigma.reindex s.equivFin.symm
         (fun a : {a // a ∈ s} =>
           moduleShriekConstant.{u, r, r} B X Λ (U a.val.as))).hom ≫
-      (Sigma.desc fun a : {a // a ∈ s} =>
+      (Limits.Sigma.desc fun a : {a // a ∈ s} =>
         Sigma.ι (fun a => moduleShriekConstant.{u, r, r} B X Λ (U a)) a.val.as) ≫ q, ?_⟩
   rw [Category.assoc, Category.assoc]
   infer_instance
@@ -698,3 +700,4 @@ end Biproducts
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -84,15 +84,17 @@ statement and not a clause of any tag.
 * [Stacks Project, Tag 01R4](https://stacks.math.columbia.edu/tag/01R4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
 
 /-! ### The unit of a first-order thickening is bijective on the sections over a chart -/
@@ -190,7 +192,7 @@ theorem exists_firstOrderConormalModuleι_app_eq
 /-- Membership in the defining ideal at a chart is vanishing of pullback to `Z ×_X V`. -/
 private theorem mem_definingIdealAt_iff_appTop_eq_zero (U : SmallEtale B S hS X.obj)
     (y : (structureRingSheaf B S hS X).obj.obj (op U)) :
-    y ∈ definingIdealAt B S hS X Z (op U) ↔ (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    y ∈ definingIdealAt B S hS X Z (op U) ↔ (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       (Z.property.2.rep.snd U.obj.hom)).op).hom y = 0 := by
   rw [definingIdealAt_eq_ker B S hS X Z U]
   exact RingHom.mem_ker
@@ -209,7 +211,7 @@ theorem mem_range_firstOrderConormalModuleι_app_iff_appTop_eq_zero
     (hZ : IsFirstOrderThickening B S hS X Z.val) (U : SmallEtale B S hS X.obj)
     (y : (structureRingSheaf B S hS X).obj.obj (op U)) :
     y ∈ Set.range ((firstOrderConormalModuleι B S hS Z hZ).val.app (op U)) ↔
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (Z.property.2.rep.snd U.obj.hom)).op).hom y = 0 := by
   exact (mem_range_firstOrderConormalModuleι_app_iff B S hS Z hZ (op U) y).trans
     (mem_definingIdealAt_iff_appTop_eq_zero B S hS Z U y)
@@ -225,7 +227,7 @@ This is the form in which a scheme-level conormal element is turned into a secti
 theorem existsUnique_firstOrderConormalModuleι_app_eq_of_mem_ker
     (hZ : IsFirstOrderThickening B S hS X Z.val) (U : SmallEtale B S hS X.obj)
     {y : (structureRingSheaf B S hS X).obj.obj (op U)}
-    (hy : (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    (hy : (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       (Z.property.2.rep.snd U.obj.hom)).op).hom y = 0) :
     ∃! c, (firstOrderConormalModuleι B S hS Z hZ).val.app (op U) c = y := by
   exact exists_firstOrderConormalModuleι_app_eq B S hS Z hZ (op U)
@@ -234,3 +236,4 @@ theorem existsUnique_firstOrderConormalModuleι_app_eq_of_mem_ker
 end AlgebraicGeometry.Space
 
 end
+end Stacks

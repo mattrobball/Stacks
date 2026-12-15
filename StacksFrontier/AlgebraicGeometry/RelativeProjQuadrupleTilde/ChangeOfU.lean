@@ -110,10 +110,10 @@ theorem pushforwardModuleMap_fracElt (n : ℤ) (x : sectionModulePieces ℳ U.va
     Stacks.ProjModuleComparison.fibreMap (gradedSectionRestriction s U'.val U.val hUU')
         (irrelevant_le_map_gradedSectionRestriction s U'.val U.val hUU' U'.property U.property)
         (sectionModuleRestrictₛₗ ℳ hUU') y
-        (moduleToFiber (M := sectionModule ℳ U.val) (s.sectionRingGrading U.val) (cHom U.val c)
+        (ProjectiveSpectrum.Proj.moduleToFiber (M := sectionModule ℳ U.val) (s.sectionRingGrading U.val) (cHom U.val c)
           ⟨ProjectiveSpectrum.comapFun _ (irrelevant_le_map_gradedSectionRestriction s U'.val U.val
             hUU' U'.property U.property) y, hy₁⟩ (fracElt ℳ U.val c n x).val) =
-      moduleToFiber (M := sectionModule ℳ U'.val) (s.sectionRingGrading U'.val)
+      ProjectiveSpectrum.Proj.moduleToFiber (M := sectionModule ℳ U'.val) (s.sectionRingGrading U'.val)
         (cHom U'.val (resC hUU' c)) ⟨y, hy₂⟩
         (fracElt ℳ U'.val (resC hUU' c) n (sectionModuleRestrictPiece ℳ hUU' (n * d) x)).val := by
   have e1 := fracElt_val ℳ U.val c n x
@@ -122,12 +122,12 @@ theorem pushforwardModuleMap_fracElt (n : ℤ) (x : sectionModulePieces ℳ U.va
     (gradedSectionRestriction s U'.val U.val hUU')
     (irrelevant_le_map_gradedSectionRestriction s U'.val U.val hUU' U'.property U.property)
     (sectionModuleRestrictₛₗ ℳ hUU') y
-    (moduleToFiber (M := sectionModule ℳ U.val) (s.sectionRingGrading U.val) (cHom U.val c)
+    (ProjectiveSpectrum.Proj.moduleToFiber (M := sectionModule ℳ U.val) (s.sectionRingGrading U.val) (cHom U.val c)
       ⟨ProjectiveSpectrum.comapFun _ (irrelevant_le_map_gradedSectionRestriction s U'.val U.val
         hUU' U'.property U.property) y, hy₁⟩ z)) e1).trans ?_
-  refine Eq.trans ?_ (congrArg (moduleToFiber (M := sectionModule ℳ U'.val)
+  refine Eq.trans ?_ (congrArg (ProjectiveSpectrum.Proj.moduleToFiber (M := sectionModule ℳ U'.val)
     (s.sectionRingGrading U'.val) (cHom U'.val (resC hUU' c)) ⟨y, hy₂⟩) e2).symm
-  rw [moduleToFiber_mk, moduleToFiber_mk]
+  rw [ProjectiveSpectrum.Proj.moduleToFiber_mk, ProjectiveSpectrum.Proj.moduleToFiber_mk]
   refine (Stacks.ProjModuleComparison.fibreMap_mk _ _ _ y _ _).trans ?_
   have hc := restrict_cHom hUU' c
   have hnum : sectionModuleRestrictₛₗ ℳ hUU'

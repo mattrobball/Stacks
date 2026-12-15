@@ -39,19 +39,21 @@ affine étale chart. From it they derive the surjectivity hypotheses `hpi` and `
 * [Stacks Project, Tag 03M1](https://stacks.math.columbia.edu/tag/03M1)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-! ### Split epimorphisms -/
@@ -86,11 +88,11 @@ theorem surjective_val_app_factorThruImage_of_h03DW
     {M N : Modules.{u, u} B S hS F hF} (f : M ⟶ N)
     (h03DW : ∀ {P Q : Modules.{u, u} B S hS F hF} (q : P ⟶ Q), Epi q →
       IsCartesianOnAffineCharts (kernel q) → ∀ W : SmallEtale B S hS F,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
           Function.Surjective (q.val.app (op W)))
     (hM : IsCartesianOnAffineCharts M) (hN : IsCartesianOnAffineCharts N)
     (U : SmallEtale B S hS F)
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     Function.Surjective ((Abelian.factorThruImage f).val.app (op U)) :=
   h03DW (Abelian.factorThruImage f) inferInstance
     (isCartesianOnAffineCharts_kernel_factorThruImage f hM hN) U hU
@@ -102,7 +104,7 @@ theorem isCartesianOnAffineCharts_image_of_h03DW
     {M N : Modules.{u, u} B S hS F hF} (f : M ⟶ N)
     (h03DW : ∀ {P Q : Modules.{u, u} B S hS F hF} (q : P ⟶ Q), Epi q →
       IsCartesianOnAffineCharts (kernel q) → ∀ W : SmallEtale B S hS F,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
           Function.Surjective (q.val.app (op W)))
     (hM : IsCartesianOnAffineCharts M) (hN : IsCartesianOnAffineCharts N) :
     IsCartesianOnAffineCharts (Abelian.image f) := by
@@ -127,11 +129,11 @@ theorem surjective_val_app_cokernel_π_of_h03DW
     {M N : Modules.{u, u} B S hS F hF} (f : M ⟶ N)
     (h03DW : ∀ {P Q : Modules.{u, u} B S hS F hF} (q : P ⟶ Q), Epi q →
       IsCartesianOnAffineCharts (kernel q) → ∀ W : SmallEtale B S hS F,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
           Function.Surjective (q.val.app (op W)))
     (hM : IsCartesianOnAffineCharts M) (hN : IsCartesianOnAffineCharts N)
     (U : SmallEtale B S hS F)
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     Function.Surjective ((cokernel.π f).val.app (op U)) :=
   h03DW (cokernel.π f) inferInstance
     (isCartesianOnAffineCharts_image_of_h03DW f h03DW hM hN) U hU
@@ -143,10 +145,10 @@ theorem surjective_g_val_app_of_shortExact_of_h03DW
     (T : ShortComplex (Modules.{u, u} B S hS F hF)) (hT : T.ShortExact)
     (h03DW : ∀ {P Q : Modules.{u, u} B S hS F hF} (q : P ⟶ Q), Epi q →
       IsCartesianOnAffineCharts (kernel q) → ∀ W : SmallEtale B S hS F,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
           Function.Surjective (q.val.app (op W)))
     (h₁ : IsCartesianOnAffineCharts T.X₁) (U : SmallEtale B S hS F)
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     Function.Surjective (T.g.val.app (op U)) := by
   obtain ⟨e, -⟩ := SheafOfModules.exists_isKernelIso_of_shortExact hT
   exact h03DW T.g hT.epi_g (IsCartesianOnAffineCharts.of_iso e h₁) U hU
@@ -159,10 +161,10 @@ surjective on the sections over affine étale charts, then the cokernel of a mor
 theorem isQuasicoherentOnSite_cokernel_of_h03DW {M N : Modules.{u, u} B S hS F hF} (f : M ⟶ N)
     (h03DW : ∀ {P Q : Modules.{u, u} B S hS F hF} (q : P ⟶ Q), Epi q →
       IsCartesianOnAffineCharts (kernel q) → ∀ W : SmallEtale B S hS F,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
           Function.Surjective (q.val.app (op W)))
     (hM : IsCartesianOnAffineCharts M) (hN : IsCartesianOnAffineCharts N) :
-    (cokernel f).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (cokernel f)) :=
   isQuasicoherentOnSite_cokernel_of_isCartesian B S hS F hF f hM hN
     (surjective_val_app_cokernel_π_of_h03DW f h03DW hM hN)
     (surjective_val_app_factorThruImage_of_h03DW f h03DW hM hN)
@@ -170,3 +172,4 @@ theorem isQuasicoherentOnSite_cokernel_of_h03DW {M N : Modules.{u, u} B S hS F h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

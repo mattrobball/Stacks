@@ -8,6 +8,7 @@ public import Mathlib.LinearAlgebra.Matrix.Module
 
 @[expose] public section
 
+namespace Stacks
 variable {ι R M N P : Type*} [Ring R] [Fintype ι] [DecidableEq ι] [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P]
 
@@ -21,3 +22,4 @@ lemma LinearMap.smul_mapMatrixModule {R₀ : Type*} [CommRing R₀] [Algebra R�
     (r : R₀) (f : M →ₗ[R] N) [IsScalarTower R₀ R N] :
     (r • f).mapMatrixModule ι = r • (f.mapMatrixModule ι) := by
   ext; simp
+end Stacks

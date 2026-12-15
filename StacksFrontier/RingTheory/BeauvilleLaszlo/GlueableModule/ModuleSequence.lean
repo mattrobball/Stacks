@@ -60,12 +60,13 @@ agree by `IsLocalizedModule`, which is what the middle-exactness argument exploi
 * [Stacks Project, Tag 0BNW](https://stacks.math.columbia.edu/tag/0BNW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace BeauvilleLaszlo
 section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 
 universe u v w
@@ -179,7 +180,7 @@ end
 
 section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 
 universe u v w
@@ -205,7 +206,7 @@ end
 
 section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 
 universe u w
@@ -274,7 +275,7 @@ end
 
 section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 
 universe u v w
@@ -307,7 +308,7 @@ end
 
 section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 
 
@@ -782,3 +783,4 @@ end
 end BeauvilleLaszlo
 
 end
+end Stacks

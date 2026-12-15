@@ -48,11 +48,12 @@ Tor-amplitude bound, no choice of representative and no projection formula enter
 * [Stacks Project, Tag 0E2H](https://stacks.math.columbia.edu/tag/0E2H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CochainComplex.DerivedExtensionScalars
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -229,3 +230,4 @@ end
 end Dualizing
 
 end
+end Stacks

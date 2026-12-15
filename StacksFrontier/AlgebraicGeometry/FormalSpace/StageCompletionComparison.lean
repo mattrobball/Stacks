@@ -51,9 +51,10 @@ morphism of the stage base change to `Spf R`.
 * [Stacks Project, Tag 0ALI](https://stacks.math.columbia.edu/tag/0ALI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -390,12 +391,12 @@ transported along `AlgebraicGeometry.FormalSpace.isoStageBaseChange`. -/
 theorem stageCompletionSheafIso_naturality {J K : WeakIdealsBelow R J₀} (g : J ⟶ K) :
     (stageBaseChangeDiagram D v).map ((weakIdealsBelowInclusion R J₀).map g) ≫
         ((isoStageBaseChange D v hY hV hv K.val).inv ≫
-          (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+          (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
             (stageCompletionSiteIso D v hY hV hv J₀ E c hc K).hom) =
       ((isoStageBaseChange D v hY hV hv J.val).inv ≫
-          (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+          (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
             (stageCompletionSiteIso D v hY hV hv J₀ E c hc J).hom) ≫
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
           ((BigAffineFppf.inclusion 𝔅 S hS).map (E.diagram.map
             ((kerProjectionDiagram (algebraMap R (stageLiftAlgebra D v hY hV hv J₀))).map
               ((weakIdealsBelowInclusion R J₀).map g)))) := by
@@ -404,14 +405,14 @@ theorem stageCompletionSheafIso_naturality {J K : WeakIdealsBelow R J₀} (g : J
   refine Eq.trans (congrArg (fun z => (isoStageBaseChange D v hY hV hv J.val).inv ≫ z)
     (Category.assoc _ _ _).symm) ?_
   refine Eq.trans (congrArg (fun z => (isoStageBaseChange D v hY hV hv J.val).inv ≫
-      (z ≫ (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+      (z ≫ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
         (stageCompletionSiteIso D v hY hV hv J₀ E c hc K).hom))
     (map_stageBaseChangeModelDiagram_map D v hY hV hv
       ((weakIdealsBelowInclusion R J₀).map g)).symm) ?_
   refine Eq.trans (congrArg (fun z => (isoStageBaseChange D v hY hV hv J.val).inv ≫ z)
     (CategoryTheory.Functor.map_comp _ _ _).symm) ?_
   refine Eq.trans (congrArg (fun z => (isoStageBaseChange D v hY hV hv J.val).inv ≫
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map z)
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map z)
     (stageCompletionSiteIso_naturality D v hY hV hv J₀ E c hc g)) ?_
   refine Eq.trans (congrArg (fun z => (isoStageBaseChange D v hY hV hv J.val).inv ≫ z)
     (CategoryTheory.Functor.map_comp _ _ _)) ?_
@@ -427,7 +428,7 @@ noncomputable def stageCompletionNatIso :
           formalSpectrumDiagram E) :=
   NatIso.ofComponents
     (fun J => (isoStageBaseChange D v hY hV hv J.val).symm.trans
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).mapIso
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).mapIso
         (stageCompletionSiteIso D v hY hV hv J₀ E c hc J)))
     (fun g => stageCompletionSheafIso_naturality D v hY hV hv J₀ E c hc g)
 
@@ -437,7 +438,7 @@ of `AlgebraicGeometry.FormalSpace.isoStageBaseChange` followed by the sheafified
 theorem stageCompletionNatIso_hom_app (J : WeakIdealsBelow R J₀) :
     (stageCompletionNatIso D v hY hV hv J₀ E c hc).hom.app J =
       (isoStageBaseChange D v hY hV hv J.val).inv ≫
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
           (stageCompletionSiteIso D v hY hV hv J₀ E c hc J).hom := rfl
 
 /-- **The stagewise identification is over `Spf R`.** The composite of a stage of
@@ -452,15 +453,15 @@ theorem stageCompletionNatIso_hom_app_comp (hR : TopologicalRing.IsWeaklyAdmissi
               (algebraMap R (stageLiftAlgebra D v hY hV hv J₀))).obj J.val) ≫
         formalSpectrumMap hR c =
       pullback.fst (formalSpectrumInclusion D J.val) v ≫ formalSpectrumInclusion D J.val := by
-  have h2 : (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+  have h2 : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
         (stageCompletionSiteIso D v hY hV hv J₀ E c hc J).hom ≫
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
         (completionStageProj D v hY hV hv J₀ E c hc J) =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
         (stageBaseChangeModel D v hY hV hv J.val).proj := by
     rw [← Functor.map_comp, stageCompletionSiteIso_hom_comp]
   have h3 : (isoStageBaseChange D v hY hV hv J.val).inv ≫
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
         (stageBaseChangeModel D v hY hV hv J.val).proj =
       pullback.fst (formalSpectrumInclusion D J.val) v :=
     (congrArg (fun z => (isoStageBaseChange D v hY hV hv J.val).inv ≫ z)
@@ -468,10 +469,10 @@ theorem stageCompletionNatIso_hom_app_comp (hR : TopologicalRing.IsWeaklyAdmissi
       (Iso.inv_hom_id_assoc (isoStageBaseChange D v hY hV hv J.val)
         (pullback.fst (formalSpectrumInclusion D J.val) v))
   have h1 : (stageCompletionNatIso D v hY hV hv J₀ E c hc).hom.app J ≫
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
         (completionStageProj D v hY hV hv J₀ E c hc J) =
       pullback.fst (formalSpectrumInclusion D J.val) v :=
-    (congrArg (fun z => z ≫ (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+    (congrArg (fun z => z ≫ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
           (completionStageProj D v hY hV hv J₀ E c hc J))
         (stageCompletionNatIso_hom_app D v hY hV hv J₀ E c hc J)).trans
       ((Category.assoc _ _ _).trans
@@ -489,3 +490,4 @@ theorem stageCompletionNatIso_hom_app_comp (hR : TopologicalRing.IsWeaklyAdmissi
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

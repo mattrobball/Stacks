@@ -116,9 +116,10 @@ composite `AlgebraicGeometry.Space.composeMor`, by `untwistAmbient_snd_composeMo
 * [Stacks Project, Tag 06K5](https://stacks.math.columbia.edu/tag/06K5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
@@ -164,7 +165,7 @@ private theorem subfunctor_eq_preimage_of_isPullback {D : Type v} [Category.{w} 
 a second one along the morphism of the bases. -/
 private theorem isPullback_fst_of_ambient {D : Type v} [Category.{w} D]
     [HasPullbacks D] {T T' A A' : D} (a : T ⟶ A') (b : T' ⟶ A')
-    (f : A ⟶ A') (g : T' ⟶ T) (m : pullback b f ⟶ pullback a f)
+    (f : A ⟶ A') (g : T' ⟶ T) (m : Limits.pullback b f ⟶ Limits.pullback a f)
     (hb : b = g ≫ a)
     (hm₁ : m ≫ pullback.fst a f = pullback.fst b f ≫ g)
     (hm₂ : m ≫ pullback.snd a f = pullback.snd b f) :
@@ -192,7 +193,7 @@ morphism of the bases on the first component and the identity on the second. -/
 private def ambientBaseMap {D : Type v} [Category.{w} D]
     [HasPullbacks D] {T T' A A' : D} (a : T ⟶ A') (b : T' ⟶ A')
     (f : A ⟶ A') (g : T' ⟶ T) (hb : b = g ≫ a) :
-    pullback b f ⟶ pullback a f :=
+    Limits.pullback b f ⟶ Limits.pullback a f :=
   pullback.lift (pullback.fst b f ≫ g) (pullback.snd b f)
     (by rw [Category.assoc, ← hb, pullback.condition])
 
@@ -222,7 +223,7 @@ private theorem isPullback_ambientBaseMap {D : Type v} [Category.{w} D]
 
 /-- A section of an ambient fibre product is the one determined by its two components. -/
 private theorem eq_pullback_lift {D : Type v} [Category.{w} D] [HasPullbacks D]
-    {W A A' A'' : D} {f : A ⟶ A''} {g : A' ⟶ A''} (M : W ⟶ pullback f g)
+    {W A A' A'' : D} {f : A ⟶ A''} {g : A' ⟶ A''} (M : W ⟶ Limits.pullback f g)
     (φ : W ⟶ A) (ψ : W ⟶ A')
     (hφ : M ≫ pullback.fst f g = φ) (hψ : M ≫ pullback.snd f g = ψ)
     (hc : φ ≫ f = ψ ≫ g) : M = pullback.lift φ ψ hc := by
@@ -287,7 +288,7 @@ private theorem pair_eq_of_subspace_eq (B : BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     {U : AlgebraicSpaces B S hS} (q r : FiniteOpenSubspace B S hS f U)
     (hb : q.toBase = r.toBase)
-    (κ : pullback q.toBase.hom f.hom ⟶ pullback r.toBase.hom f.hom)
+    (κ : Limits.pullback q.toBase.hom f.hom ⟶ Limits.pullback r.toBase.hom f.hom)
     (hκ₁ : κ ≫ pullback.fst r.toBase.hom f.hom = pullback.fst q.toBase.hom f.hom)
     (hκ₂ : κ ≫ pullback.snd r.toBase.hom f.hom = pullback.snd q.toBase.hom f.hom)
     (hz : q.subspace = r.subspace.preimage κ) : q = r := by
@@ -296,7 +297,7 @@ private theorem pair_eq_of_subspace_eq (B : BigFppfSite.{u}) (S : Scheme.{u})
   obtain rfl : aq = ar := hb
   have h₁ : κ ≫ pullback.fst aq.hom f.hom = pullback.fst aq.hom f.hom := hκ₁
   have h₂ : κ ≫ pullback.snd aq.hom f.hom = pullback.snd aq.hom f.hom := hκ₂
-  have hid : κ = 𝟙 (pullback aq.hom f.hom) := by
+  have hid : κ = 𝟙 (Limits.pullback aq.hom f.hom) := by
     apply pullback.hom_ext
     · rw [h₁, Category.id_comp]
     · rw [h₂, Category.id_comp]
@@ -796,3 +797,4 @@ end FinitePartUniversalOpen
 end AlgebraicGeometry.Space
 
 end
+end Stacks

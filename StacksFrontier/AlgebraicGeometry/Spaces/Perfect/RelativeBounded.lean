@@ -62,6 +62,7 @@ Restriction to a slice and restriction of scalars are exact, so both commute wit
 * [Stacks Project, Tag 090H](https://stacks.math.columbia.edu/tag/090H)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -72,13 +73,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u d e
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- **Restriction of scalars along `f⁻¹𝒪_Y ⟶ 𝒪_X` detects zero modules.** -/
@@ -162,3 +164,4 @@ theorem isBounded_of_isPerfectRelativeTo (hqc : IsQuasiCompactSpace B S hS X.obj
 end AlgebraicGeometry.Space
 
 end
+end Stacks

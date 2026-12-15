@@ -49,13 +49,14 @@ with the elements of `J` generate the unit ideal of `B`, the elements of `J` bec
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u
 
 namespace Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 section Localization
 
@@ -270,7 +271,7 @@ end Crystalline
 
 namespace Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 section Assembly
 
@@ -708,3 +709,4 @@ theorem bijective_envelopeBaseChangeHom_of_smooth_ker {p : ℕ} (hp : p.Prime)
 end SmoothKernel
 
 end Crystalline
+end Stacks

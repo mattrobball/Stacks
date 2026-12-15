@@ -88,11 +88,13 @@ content of a tag, since nothing here is sheafified.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite
 
 universe v u w a
 
 namespace TensorAlgebra
+open scoped _root_.TensorAlgebra
 
 /-! ### The homogeneous pieces, indexed by the integers -/
 
@@ -152,19 +154,19 @@ theorem algebraMap_mem_intPiece_zero (r : R) :
 /-- A degree-zero element of the tensor algebra is the image of a scalar, and
 `TensorAlgebra.algebraMapInv` names that scalar. -/
 theorem algebraMap_algebraMapInv_of_mem_intPiece_zero {x : TensorAlgebra R M}
-    (hx : x ∈ intPiece R M 0) : algebraMap R (TensorAlgebra R M) (algebraMapInv x) = x := by
+    (hx : x ∈ intPiece R M 0) : algebraMap R (TensorAlgebra R M) (_root_.TensorAlgebra.algebraMapInv x) = x := by
   rw [intPiece_zero] at hx
   obtain ⟨r, rfl⟩ := Submodule.mem_one.1 hx
-  exact congrArg (algebraMap R (TensorAlgebra R M)) (algebraMap_leftInverse M r)
+  exact congrArg (algebraMap R (TensorAlgebra R M)) (_root_.TensorAlgebra.algebraMap_leftInverse M r)
 
 /-- **Base change on degree zero is the ring homomorphism itself**, read through
 `TensorAlgebra.algebraMapInv`. This is what makes the degree-zero piece of the sectionwise
 tensor algebra the structure presheaf. -/
 theorem algebraMapInv_mapₛₗ_of_mem_intPiece_zero {S : Type*} [CommRing S] {N : Type*}
     [AddCommGroup N] [Module S N] (φ : R →+* S) (u : M →ₛₗ[φ] N) {x : TensorAlgebra R M}
-    (hx : x ∈ intPiece R M 0) : algebraMapInv (mapₛₗ φ u x) = φ (algebraMapInv x) := by
+    (hx : x ∈ intPiece R M 0) : _root_.TensorAlgebra.algebraMapInv (mapₛₗ φ u x) = φ (_root_.TensorAlgebra.algebraMapInv x) := by
   conv_lhs => rw [← algebraMap_algebraMapInv_of_mem_intPiece_zero R M hx]
-  rw [mapₛₗ_algebraMap, algebraMap_leftInverse]
+  rw [mapₛₗ_algebraMap, _root_.TensorAlgebra.algebraMap_leftInverse]
 
 /-- A degree-one generator lies in degree one. -/
 theorem ι_mem_intPiece_one (m : M) : TensorAlgebra.ι R m ∈ intPiece R M 1 :=
@@ -223,6 +225,7 @@ theorem intPowMapₛₗ_coe {R S : Type*} [CommRing R] [CommRing S] {M : Type*} 
 end TensorAlgebra
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 /-! ### The presheaf of sectionwise homogeneous pieces -/
 
@@ -261,7 +264,7 @@ noncomputable def tensorAlgebraPieceAb (n : ℤ)
       (fun r => congrArg (fun φ : (O ⋙ forget₂ _ RingCat).obj X ⟶
         (O ⋙ forget₂ _ RingCat).obj X => (ConcreteCategory.hom φ) r)
         ((O ⋙ forget₂ _ RingCat).map_id X))
-      (fun m => F.map_id_apply_ungraded X m) x
+      (fun m => (map_id_apply_ungraded F X m)) x
   map_comp {X _ Z} f g := by
     refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun x => Subtype.ext ?_)
     exact TensorAlgebra.mapₛₗ_eq_comp (F.restrictₛₗ f) (F.restrictₛₗ g) (F.restrictₛₗ (f ≫ g))
@@ -472,3 +475,4 @@ noncomputable def tensorAlgebraGenEquiv (X : Cᵒᵖ) :
 end GradedAlgebra
 
 end PresheafOfModules
+end Stacks

@@ -19,9 +19,10 @@ sufficiently large stages.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-! ### Base change to the colimit of a cartesian directed system -/
 
@@ -170,6 +171,7 @@ end ModuleComparison
 /-! ### Cartesian directed systems of finitely presented models -/
 
 namespace Module.Flat.DirectedModel
+open scoped _root_.Module _root_.Module.Flat
 
 variable {ι : Type*} [Preorder ι] [Nonempty ι] [IsDirected ι (· ≤ ·)]
   {A B : ι → Type v} [∀ i, CommRing (A i)] [∀ i, CommRing (B i)] [∀ i, Algebra (A i) (B i)]
@@ -801,10 +803,10 @@ theorem Module.Flat.eventually_flat_of_directed {R S : Type u} [CommRing R] [Com
     (hpush : ∀ i j (h : i ≤ j), CategoryTheory.IsPushout (CommRingCat.ofHom (a i j h))
       (CommRingCat.ofHom (algebraMap (A i) (B i))) (CommRingCat.ofHom (algebraMap (A j) (B j)))
       (CommRingCat.ofHom (b i j h)))
-    (hbc : ∀ i j (h : i ≤ j), letI := algebraB b h
+    (hbc : ∀ i j (h : i ≤ j), letI := DirectedModel.algebraB b h
       letI := Module.compHom (N j) (b i j h)
       haveI : IsScalarTower (B i) (B j) (N j) := .of_algebraMap_smul fun _ _ => rfl
-      IsBaseChange (B j) (transLinear b n h))
+      IsBaseChange (B j) (DirectedModel.transLinear b n h))
     (hfp : ∀ i, Algebra.FinitePresentation (A i) (B i))
     (hfpN : ∀ i, Module.FinitePresentation (B i) (N i)) :
     ∃ i, ∀ j, i ≤ j →
@@ -812,15 +814,16 @@ theorem Module.Flat.eventually_flat_of_directed {R S : Type u} [CommRing R] [Com
   obtain ⟨i₀, T, P, _, _, _, _, _, _, _, _, _, _, _, _, f, _, _, _, _, hf⟩ :=
     Module.Flat.exists_finitePresentation_model_of_directed (R := R) (S := S) M a ρ hρ hρs hρz
   let : Algebra (A i₀) R := (ρ i₀).toAlgebra
-  obtain ⟨i₁, h₁, χ, hχS, hχA⟩ := exists_lift_stage a b hab ρ σ hρ hσ hρσ hσs hσz T
+  obtain ⟨i₁, h₁, χ, hχS, hχA⟩ := DirectedModel.exists_lift_stage a b hab ρ σ hρ hσ hρσ hσs hσz T
     fun x => IsScalarTower.algebraMap_apply (A i₀) R S x
-  obtain ⟨μ, hμ, hmodel⟩ := exists_isStageModel a b hab ρ σ hρ hσ hρσ hσs hσz hρs hρz hpush
+  obtain ⟨μ, hμ, hmodel⟩ := DirectedModel.exists_isStageModel a b hab ρ σ hρ hσ hρσ hσs hσz hρs hρz hpush
     hfp T rfl h₁ χ hχS hχA
-  obtain ⟨ν', hν'⟩ := exists_flat_of_isStageModel a b hab n σ hσ hσs hσz ν hν hνs hνz hbc hfpN
+  obtain ⟨ν', hν'⟩ := DirectedModel.exists_flat_of_isStageModel a b hab n σ hσ hσs hσz ν hν hνs hνz hbc hfpN
     hpush T P f hf (h₁.trans hμ) ((b i₁ μ hμ).comp χ)
     (RingHom.ext fun t => (hσ i₁ μ hμ (χ t)).trans (DFunLike.congr_fun hχS t))
     (RingHom.ext fun x => by
       simp only [RingHom.comp_apply]
       rw [← RingHom.comp_apply χ, hχA, RingHom.comp_apply, ← RingHom.comp_apply (b i₁ μ hμ), hab,
         RingHom.comp_apply, DirectedSystem.map_map' (fun i j h => a i j h)]) hmodel
-  exact ⟨ν', fun j hj => flat_of_le a b hab n hpush hbc hj hν'⟩
+  exact ⟨ν', fun j hj => DirectedModel.flat_of_le a b hab n hpush hbc hj hν'⟩
+end Stacks

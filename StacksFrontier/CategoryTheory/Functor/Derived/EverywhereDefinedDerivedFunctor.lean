@@ -57,12 +57,14 @@ shift only on the right derived functor.
   defined at an object Tag 05S9, the morphisms Tag 05SA, and exactness Tag 05SE.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
-  CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Category _root_.CategoryTheory.Limits
+  _root_.CategoryTheory.Pretriangulated
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -77,8 +79,8 @@ class of morphisms with a left calculus of fractions has a total right derived f
 `RF : W⁻¹𝒞 ⥤ ℋ`. -/
 @[stacks 05SW "existence of `RF : S⁻¹𝒟 ⥤ 𝒟'` for a right derivable `F`"]
 theorem hasRightDerivedFunctor_of_isRightDerivable [W.HasLeftCalculusOfFractions]
-    (h : F.IsRightDerivable W) : F.HasRightDerivedFunctor W :=
-  have := F.hasPointwiseRightDerivedFunctor_of_isRightDerivable W h
+    (h : (IsRightDerivable F W)) : F.HasRightDerivedFunctor W :=
+  have := (hasPointwiseRightDerivedFunctor_of_isRightDerivable F W h)
   inferInstance
 
 /-- **Stacks 05SW**, existence of `LF`: a functor that is left derivable (Tag 05SV) relative to a
@@ -86,20 +88,20 @@ class of morphisms with a right calculus of fractions has a total left derived f
 `LF : W⁻¹𝒞 ⥤ ℋ`. -/
 @[stacks 05SW "existence of `LF : S⁻¹𝒟 ⥤ 𝒟'` for a left derivable `F`"]
 theorem hasLeftDerivedFunctor_of_isLeftDerivable [W.HasRightCalculusOfFractions]
-    (h : F.IsLeftDerivable W) : F.HasLeftDerivedFunctor W :=
-  have := F.hasPointwiseLeftDerivedFunctor_of_isLeftDerivable W h
+    (h : (IsLeftDerivable F W)) : F.HasLeftDerivedFunctor W :=
+  have := (hasPointwiseLeftDerivedFunctor_of_isLeftDerivable F W h)
   inferInstance
 
 /-- The value of `RF` at `X` (Tag 05S9), for any value cocone `c`, is the total right derived
 functor at `L(X)`: the canonical isomorphism of the two colimit cocones. -/
 noncomputable def totalRightDerivedObjIso [W.HasLeftCalculusOfFractions]
-    (h : F.IsRightDerivable W) {X : C}
+    (h : (IsRightDerivable F W)) {X : C}
     {c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F)}
-    (hc : F.IsRightDerivedValueAt W X c) :
-    haveI := F.hasRightDerivedFunctor_of_isRightDerivable W h
+    (hc : (IsRightDerivedValueAt F W X c)) :
+    haveI := (hasRightDerivedFunctor_of_isRightDerivable F W h)
     c.pt ≅ (F.totalRightDerived L W).obj (L.obj X) :=
-  haveI := F.hasRightDerivedFunctor_of_isRightDerivable W h
-  haveI := F.hasPointwiseRightDerivedFunctor_of_isRightDerivable W h
+  haveI := (hasRightDerivedFunctor_of_isRightDerivable F W h)
+  haveI := (hasPointwiseRightDerivedFunctor_of_isRightDerivable F W h)
   hc.isColimit.coconePointUniqueUpToIso
     (isColimitDerivedUnitCocone F W L (F.totalRightDerived L W) (F.totalRightDerivedUnit L W) X)
 
@@ -108,28 +110,28 @@ coprojections: it carries the coprojection of `c` at `(s : X ⟶ X')` to
 `F(X') ⟶ RF(L(X')) ≅ RF(L(X))`. -/
 @[reassoc]
 lemma ι_app_totalRightDerivedObjIso_hom [W.HasLeftCalculusOfFractions]
-    (h : F.IsRightDerivable W) {X : C}
+    (h : (IsRightDerivable F W)) {X : C}
     {c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F)}
-    (hc : F.IsRightDerivedValueAt W X c) (s : W.Under ⊤ X) :
-    haveI := F.hasRightDerivedFunctor_of_isRightDerivable W h
-    c.ι.app s ≫ (F.totalRightDerivedObjIso W L h hc).hom =
+    (hc : (IsRightDerivedValueAt F W X c)) (s : W.Under ⊤ X) :
+    haveI := (hasRightDerivedFunctor_of_isRightDerivable F W h)
+    c.ι.app s ≫ ((totalRightDerivedObjIso F W L h hc)).hom =
       (F.totalRightDerivedUnit L W).app s.right ≫
-        (F.totalRightDerived L W).map (W.underIso L X s).inv :=
-  haveI := F.hasRightDerivedFunctor_of_isRightDerivable W h
-  haveI := F.hasPointwiseRightDerivedFunctor_of_isRightDerivable W h
+        (F.totalRightDerived L W).map ((CategoryTheory.MorphismProperty.underIso W L X s)).inv :=
+  haveI := (hasRightDerivedFunctor_of_isRightDerivable F W h)
+  haveI := (hasPointwiseRightDerivedFunctor_of_isRightDerivable F W h)
   hc.isColimit.comp_coconePointUniqueUpToIso_hom
     (isColimitDerivedUnitCocone F W L (F.totalRightDerived L W) (F.totalRightDerivedUnit L W) X) s
 
 /-- The value of `LF` at `X` (Tag 05S9), for any value cone `c`, is the total left derived
 functor at `L(X)`: the canonical isomorphism of the two limit cones. -/
 noncomputable def totalLeftDerivedObjIso [W.HasRightCalculusOfFractions]
-    (h : F.IsLeftDerivable W) {X : C}
+    (h : (IsLeftDerivable F W)) {X : C}
     {c : Cone (MorphismProperty.Over.forget W ⊤ X ⋙ Over.forget X ⋙ F)}
-    (hc : F.IsLeftDerivedValueAt W X c) :
-    haveI := F.hasLeftDerivedFunctor_of_isLeftDerivable W h
+    (hc : (IsLeftDerivedValueAt F W X c)) :
+    haveI := (hasLeftDerivedFunctor_of_isLeftDerivable F W h)
     c.pt ≅ (F.totalLeftDerived L W).obj (L.obj X) :=
-  haveI := F.hasLeftDerivedFunctor_of_isLeftDerivable W h
-  haveI := F.hasPointwiseLeftDerivedFunctor_of_isLeftDerivable W h
+  haveI := (hasLeftDerivedFunctor_of_isLeftDerivable F W h)
+  haveI := (hasPointwiseLeftDerivedFunctor_of_isLeftDerivable F W h)
   hc.isLimit.conePointUniqueUpToIso
     (isLimitDerivedCounitCone F W L (F.totalLeftDerived L W) (F.totalLeftDerivedCounit L W) X)
 
@@ -138,15 +140,15 @@ projections: it carries the projection of `c` at `(s : X' ⟶ X)` to
 `LF(L(X)) ≅ LF(L(X')) ⟶ F(X')`. -/
 @[reassoc]
 lemma totalLeftDerivedObjIso_inv_π_app [W.HasRightCalculusOfFractions]
-    (h : F.IsLeftDerivable W) {X : C}
+    (h : (IsLeftDerivable F W)) {X : C}
     {c : Cone (MorphismProperty.Over.forget W ⊤ X ⋙ Over.forget X ⋙ F)}
-    (hc : F.IsLeftDerivedValueAt W X c) (s : W.Over ⊤ X) :
-    haveI := F.hasLeftDerivedFunctor_of_isLeftDerivable W h
-    (F.totalLeftDerivedObjIso W L h hc).inv ≫ c.π.app s =
-      (F.totalLeftDerived L W).map (W.overIso L X s).inv ≫
+    (hc : (IsLeftDerivedValueAt F W X c)) (s : W.Over ⊤ X) :
+    haveI := (hasLeftDerivedFunctor_of_isLeftDerivable F W h)
+    ((totalLeftDerivedObjIso F W L h hc)).inv ≫ c.π.app s =
+      (F.totalLeftDerived L W).map ((CategoryTheory.MorphismProperty.overIso W L X s)).inv ≫
         (F.totalLeftDerivedCounit L W).app s.left :=
-  haveI := F.hasLeftDerivedFunctor_of_isLeftDerivable W h
-  haveI := F.hasPointwiseLeftDerivedFunctor_of_isLeftDerivable W h
+  haveI := (hasLeftDerivedFunctor_of_isLeftDerivable F W h)
+  haveI := (hasPointwiseLeftDerivedFunctor_of_isLeftDerivable F W h)
   hc.isLimit.conePointUniqueUpToIso_inv_comp
     (isLimitDerivedCounitCone F W L (F.totalLeftDerived L W) (F.totalLeftDerivedCounit L W) X) s
 
@@ -157,13 +159,13 @@ right derived functor of `F` in Mathlib's sense (a left Kan extension of `F` alo
 isomorphic to `F.totalRightDerived L W`. -/
 theorem isRightDerivedFunctor_of_forall_isRightDerivedValueAt [W.HasLeftCalculusOfFractions]
     (RF : D ⥤ H) (α : F ⟶ L ⋙ RF)
-    (hv : ∀ X, F.IsRightDerivedValueAt W X (derivedUnitCocone F W L RF α X)) :
+    (hv : ∀ X, (IsRightDerivedValueAt F W X (derivedUnitCocone F W L RF α X))) :
     RF.IsRightDerivedFunctor α W := by
   have := Localization.essSurj L W
-  have hpt : (LeftExtension.mk RF α).IsPointwiseLeftKanExtension := fun Y =>
-    letI := W.final_underToCostructuredArrow L (L.objPreimage Y)
-    (LeftExtension.mk RF α).isPointwiseLeftKanExtensionAtEquivOfIso' (L.objObjPreimageIso Y)
-      ((Functor.Final.isColimitWhiskerEquiv (W.underToCostructuredArrow L (L.objPreimage Y))
+  have hpt : (Functor.LeftExtension.mk RF α).IsPointwiseLeftKanExtension := fun Y =>
+    letI := (CategoryTheory.MorphismProperty.final_underToCostructuredArrow W L (L.objPreimage Y))
+    (Functor.LeftExtension.mk RF α).isPointwiseLeftKanExtensionAtEquivOfIso' (L.objObjPreimageIso Y)
+      ((Functor.Final.isColimitWhiskerEquiv ((CategoryTheory.MorphismProperty.underToCostructuredArrow W L (L.objPreimage Y)))
         _) (hv (L.objPreimage Y)).isColimit)
   exact ⟨hpt.isLeftKanExtension⟩
 
@@ -173,13 +175,13 @@ projections `LF(L(X)) ≅ LF(L(X')) ⟶ F(X')` is a value of `LF` at `X` (Tag 05
 left derived functor of `F` in Mathlib's sense, hence isomorphic to `F.totalLeftDerived L W`. -/
 theorem isLeftDerivedFunctor_of_forall_isLeftDerivedValueAt [W.HasRightCalculusOfFractions]
     (LF : D ⥤ H) (α : L ⋙ LF ⟶ F)
-    (hv : ∀ X, F.IsLeftDerivedValueAt W X (derivedCounitCone F W L LF α X)) :
+    (hv : ∀ X, (IsLeftDerivedValueAt F W X (derivedCounitCone F W L LF α X))) :
     LF.IsLeftDerivedFunctor α W := by
   have := Localization.essSurj L W
-  have hpt : (RightExtension.mk LF α).IsPointwiseRightKanExtension := fun Y =>
-    letI := W.initial_overToStructuredArrow L (L.objPreimage Y)
-    (RightExtension.mk LF α).isPointwiseRightKanExtensionAtEquivOfIso' (L.objObjPreimageIso Y)
-      ((Functor.Initial.isLimitWhiskerEquiv (W.overToStructuredArrow L (L.objPreimage Y))
+  have hpt : (Functor.RightExtension.mk LF α).IsPointwiseRightKanExtension := fun Y =>
+    letI := (CategoryTheory.MorphismProperty.initial_overToStructuredArrow W L (L.objPreimage Y))
+    (Functor.RightExtension.mk LF α).isPointwiseRightKanExtensionAtEquivOfIso' (L.objObjPreimageIso Y)
+      ((Functor.Initial.isLimitWhiskerEquiv ((CategoryTheory.MorphismProperty.overToStructuredArrow W L (L.objPreimage Y)))
         _) (hv (L.objPreimage Y)).isLimit)
   exact ⟨hpt.isRightKanExtension⟩
 
@@ -212,14 +214,14 @@ comparison `α = F.totalRightDerivedUnit L W : F ⟶ L ⋙ RF`, exists
 constant ind-object, `RF(f)` the map of 05SA"]
 theorem totalRightDerived_isTriangulated_and_isRightDerivedValueAt
     (F : C ⥤ H) [F.CommShift ℤ] [F.IsTriangulated]
-    (W : MorphismProperty C) (hW : W.IsSaturated) [W.IsCompatibleWithTriangulation]
+    (W : MorphismProperty C) (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) [W.IsCompatibleWithTriangulation]
     (L : C ⥤ D) [L.IsLocalization W] [L.CommShift ℤ] [L.IsTriangulated]
-    (h : F.IsRightDerivable W) :
+    (h : (IsRightDerivable F W)) :
     haveI := hW.hasLeftCalculusOfFractions
-    haveI := F.hasRightDerivedFunctor_of_isRightDerivable W h
+    haveI := (hasRightDerivedFunctor_of_isRightDerivable F W h)
     (F.totalRightDerived L W).IsTriangulated ∧
-      (∀ X : C, F.IsRightDerivedValueAt W X
-        (derivedUnitCocone F W L (F.totalRightDerived L W) (F.totalRightDerivedUnit L W) X)) ∧
+      (∀ X : C, (IsRightDerivedValueAt F W X
+        (derivedUnitCocone F W L (F.totalRightDerived L W) (F.totalRightDerivedUnit L W) X))) ∧
       ∀ {X Y : C} (f : X ⟶ Y)
         (u : (F.totalRightDerived L W).obj (L.obj X) ⟶ (F.totalRightDerived L W).obj (L.obj Y)),
         (∀ (s : W.Under ⊤ X) (t : W.Under ⊤ Y) (g : s.right ⟶ t.right),
@@ -230,8 +232,8 @@ theorem totalRightDerived_isTriangulated_and_isRightDerivedValueAt
                 (F.totalRightDerivedUnit L W) Y).ι.app t) ↔
           u = (L ⋙ F.totalRightDerived L W).map f := by
   have := hW.hasLeftCalculusOfFractions
-  have := F.hasRightDerivedFunctor_of_isRightDerivable W h
-  have := F.hasPointwiseRightDerivedFunctor_of_isRightDerivable W h
+  have := (hasRightDerivedFunctor_of_isRightDerivable F W h)
+  have := (hasPointwiseRightDerivedFunctor_of_isRightDerivable F W h)
   refine ⟨isTriangulated_of_isRightDerivable F W L (F.totalRightDerived L W)
       (F.totalRightDerivedUnit L W) hW h,
     isRightDerivedValueAt_derivedUnitCocone F W L (F.totalRightDerived L W)
@@ -263,16 +265,16 @@ localization functor for `W`, if `F` is left derivable (Tag 05SV), the total lef
 constant pro-object, `LF(f)` the map of 05SA"]
 theorem totalLeftDerived_isTriangulated_and_isLeftDerivedValueAt
     (F : C ⥤ H) [F.CommShift ℤ] [F.IsTriangulated]
-    (W : MorphismProperty C) (hW : W.IsSaturated) [W.IsCompatibleWithTriangulation]
+    (W : MorphismProperty C) (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) [W.IsCompatibleWithTriangulation]
     (L : C ⥤ D) [L.IsLocalization W] [L.CommShift ℤ] [L.IsTriangulated]
-    (h : F.IsLeftDerivable W) :
+    (h : (IsLeftDerivable F W)) :
     haveI := hW.hasRightCalculusOfFractions
-    haveI := F.hasLeftDerivedFunctor_of_isLeftDerivable W h
+    haveI := (hasLeftDerivedFunctor_of_isLeftDerivable F W h)
     letI := StacksDraft.PseudoCoherence.leftDerivedCommShift (F.totalLeftDerived L W)
       (F.totalLeftDerivedCounit L W) W ℤ
     (F.totalLeftDerived L W).IsTriangulated ∧
-      (∀ X : C, F.IsLeftDerivedValueAt W X
-        (derivedCounitCone F W L (F.totalLeftDerived L W) (F.totalLeftDerivedCounit L W) X)) ∧
+      (∀ X : C, (IsLeftDerivedValueAt F W X
+        (derivedCounitCone F W L (F.totalLeftDerived L W) (F.totalLeftDerivedCounit L W) X))) ∧
       ∀ {X Y : C} (f : X ⟶ Y)
         (u : (F.totalLeftDerived L W).obj (L.obj X) ⟶ (F.totalLeftDerived L W).obj (L.obj Y)),
         (∀ (s : W.Over ⊤ X) (t : W.Over ⊤ Y) (g : s.left ⟶ t.left),
@@ -283,8 +285,8 @@ theorem totalLeftDerived_isTriangulated_and_isLeftDerivedValueAt
                 (F.totalLeftDerivedCounit L W) X).π.app s ≫ F.map g) ↔
           u = (L ⋙ F.totalLeftDerived L W).map f := by
   have := hW.hasRightCalculusOfFractions
-  have := F.hasLeftDerivedFunctor_of_isLeftDerivable W h
-  have := F.hasPointwiseLeftDerivedFunctor_of_isLeftDerivable W h
+  have := (hasLeftDerivedFunctor_of_isLeftDerivable F W h)
+  have := (hasPointwiseLeftDerivedFunctor_of_isLeftDerivable F W h)
   let := StacksDraft.PseudoCoherence.leftDerivedCommShift (F.totalLeftDerived L W)
     (F.totalLeftDerivedCounit L W) W ℤ
   have := IsLeftDerivedFunctor.natTrans_commShift (F.totalLeftDerived L W)
@@ -308,3 +310,4 @@ end Triangulated
 end CategoryTheory.Functor
 
 end
+end Stacks

@@ -29,15 +29,17 @@ and it is also exactly what the componentwise argument consumes.
 * [Stacks Project, Tag 02XS](https://stacks.math.columbia.edu/tag/02XS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory.Bicategory
 
 namespace CategoryTheory.CatFiberedInGroupoids
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ u₁ u₂
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞]
 
 /-- **Right whiskering by a 1-morphism with faithful underlying functor is injective on
 2-morphisms.** A 2-morphism of categories fibred in groupoids is a morphism of the underlying
@@ -47,10 +49,11 @@ agreeing in every component are equal. -/
 theorem hom₂_ext_of_whiskerRight_faithful
     {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{v₁, v₂, u₁, u₂} 𝒞} {u v : 𝒳 ⟶ 𝒴} (h : 𝒴 ⟶ 𝒵)
     [(homFunctor h).Faithful] {η θ : u ⟶ v} (e : η ▷ h = θ ▷ h) : η = θ := by
-  refine Bicategory.InducedBicategory.hom₂_ext (BasedNatTrans.ext _ _ (NatTrans.ext ?_))
+  refine InducedBicategory.hom₂_ext (CategoryTheory.BasedNatTrans.ext _ _ (CategoryTheory.NatTrans.ext ?_))
   funext z
   exact (homFunctor h).map_injective (congrArg (fun t => t.hom.toNatTrans.app z) e)
 
 end CategoryTheory.CatFiberedInGroupoids
 
 end
+end Stacks

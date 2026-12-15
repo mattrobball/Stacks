@@ -88,6 +88,7 @@ identification.
 * [Stacks Project, Tag 08B3](https://stacks.math.columbia.edu/tag/08B3)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.hasCokernels_coherentAdicSystems
 attribute [local instance] AlgebraicGeometry.Space.hasFiniteBiproducts_coherentAdicSystems
@@ -98,17 +99,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hN : IsNoetherian B S hS hZ F)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hN : IsNoetherian B S hS hZ F)
     (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
     {E E' : CoherentAdicSystems B S hS F hF 𝓘}
 
@@ -192,7 +194,7 @@ projection onto the cokernel of the first up to `AlgebraicGeometry.Space.cokerne
 theorem exact_app_coherentAdicCokernelπ (α : E ⟶ E') (n : ℕᵒᵖ) :
     (ShortComplex.mk (α.hom.app n) ((coherentAdicCokernelπ B S hS F hF 𝓘 α).hom.app n)
       (coherentAdicCokernelπ_app_comp B S hS F hF 𝓘 α n)).Exact :=
-  Abelian.exact_of_comp_iso_eq_cokernel_π (α.hom.app n)
+  CategoryTheory.Abelian.exact_of_comp_iso_eq_cokernel_π (α.hom.app n)
     ((coherentAdicCokernelπ B S hS F hF 𝓘 α).hom.app n) (cokernelObjIso B S hS F hF α.hom n)
     (app_comp_cokernelObjIso_hom B S hS F hF α.hom n) _
 
@@ -213,7 +215,7 @@ theorem coherentAdicCokernelπKernelLift_ι (α : E ⟶ E') (m : ℕ) :
 projection is surjective**, that kernel being the levelwise image of `α_m`. -/
 theorem epi_coherentAdicCokernelπKernelLift (α : E ⟶ E') (m : ℕ) :
     Epi (coherentAdicCokernelπKernelLift B S hS F hF 𝓘 α m) :=
-  Abelian.epi_kernelLift_of_exact _ (exact_app_coherentAdicCokernelπ B S hS F hF 𝓘 α (op m))
+  CategoryTheory.Abelian.epi_kernelLift_of_exact _ (exact_app_coherentAdicCokernelπ B S hS F hF 𝓘 α (op m))
 
 /-! ### The stable kernel images of the cokernel projection -/
 
@@ -447,3 +449,4 @@ theorem isIso_coimageImageComparison (α : E ⟶ E') :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

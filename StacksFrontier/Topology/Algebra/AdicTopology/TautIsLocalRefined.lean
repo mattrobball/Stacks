@@ -25,6 +25,7 @@ the target, and that it is a local property in the sense of `PropertyIsLocal'`.
 * `TopologicalRing.isTaut_propertyIsLocal'`: tautness is a local property.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -113,3 +114,4 @@ end Local
 end TopologicalRing
 
 end
+end Stacks

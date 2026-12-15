@@ -76,7 +76,7 @@ identification is no longer blocked; it is simply not needed by anything here.
 open CategoryTheory TopologicalSpace Opposite
 open scoped TensorProduct
 open _root_.AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.PullbackUnitGenerators
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 open Stacks.Tag01VSPullbackTensor
@@ -128,7 +128,7 @@ theorem relativeSquareTransport_app_apply (F : Modules W.toRingedSpace)
 the composite of the pullback and the direct image along `p`. -/
 private def legStep₁ (F : X.Modules) (V : X.Opensᵒᵖ) (s : F.val.obj V) :
     (((pushforward (toInverseImageBase a)).obj
-      ((_root_.pullback p.toLRSHom.toShHom ⋙
+      ((pullback p.toLRSHom.toShHom ⋙
         pushforward p.toLRSHom.toShHom).obj F)).val.obj V) :=
   modulesPullbackUnit p F V.unop s
 
@@ -136,7 +136,7 @@ private def legStep₁ (F : X.Modules) (V : X.Opensᵒᵖ) (s : F.val.obj V) :
 `(W, 𝒪_W) ⟶ (X, 𝒪_X) ⟶ (X, a^{-1}𝒪_S)`. -/
 private def legStep₂ (F : X.Modules) (V : X.Opensᵒᵖ) (s : F.val.obj V) :
     (((pushforward (p.toLRSHom.toShHom ≫ toInverseImageBase a)).obj
-      ((_root_.pullback p.toLRSHom.toShHom).obj F)).val.obj V) :=
+      ((pullback p.toLRSHom.toShHom).obj F)).val.obj V) :=
   modulesPullbackUnit p F V.unop s
 
 /-- The pullback-unit section of `s`, in the direct image along the other factorization
@@ -144,7 +144,7 @@ private def legStep₂ (F : X.Modules) (V : X.Opensᵒᵖ) (s : F.val.obj V) :
 private def legStep₃ (F : X.Modules) (V : X.Opensᵒᵖ) (s : F.val.obj V) :
     (((pushforward (toInverseImageBase (p ≫ a) ≫
       relativeInverseImageProjection p a)).obj
-        ((_root_.pullback p.toLRSHom.toShHom).obj F)).val.obj V) :=
+        ((pullback p.toLRSHom.toShHom).obj F)).val.obj V) :=
   modulesPullbackUnit p F V.unop s
 
 /-- The pullback-unit section of `s`, in the iterated direct image of `p^*𝓕` that is the target
@@ -152,7 +152,7 @@ of `Stacks.DeRhamDirectImage.relativeToPullbackLeg`. -/
 private def legStep₄ (F : X.Modules) (V : X.Opensᵒᵖ) (s : F.val.obj V) :
     (((relativeInverseImagePushforward p a).obj
       ((pushforward (toInverseImageBase (p ≫ a))).obj
-        ((_root_.pullback p.toLRSHom.toShHom).obj F))).val.obj V) :=
+        ((pullback p.toLRSHom.toShHom).obj F))).val.obj V) :=
   modulesPullbackUnit p F V.unop s
 
 /-- **The unit of `p^* ⊣ p_*` read through the square is that unit on local sections.** The
@@ -161,32 +161,32 @@ section of `s`, because it lies in a direct image spelled at an iterated preimag
 theorem relativeToPullbackLeg_val_app (F : X.Modules) (V : X.Opensᵒᵖ) (s : F.val.obj V)
     (t : (((relativeInverseImagePushforward p a).obj
         ((pushforward (toInverseImageBase (p ≫ a))).obj
-          ((_root_.pullback p.toLRSHom.toShHom).obj F))).val.obj V))
+          ((pullback p.toLRSHom.toShHom).obj F))).val.obj V))
     (hst : HEq (modulesPullbackUnit p F V.unop s) t) :
     ((relativeToPullbackLeg p a F).val.app V).hom s = t := by
   have e₁ : ((((pushforward (toInverseImageBase a)).map
-        ((_root_.pullbackPushforwardAdjunction p.toLRSHom.toShHom).unit.app F)).val.app V).hom s)
+        ((pullbackPushforwardAdjunction p.toLRSHom.toShHom).unit.app F)).val.app V).hom s)
       = legStep₁ p a F V s := rfl
   have e₂ : ((((pushforwardComp p.toLRSHom.toShHom (toInverseImageBase a)).inv.app
-        ((_root_.pullback p.toLRSHom.toShHom).obj F)).val.app V).hom (legStep₁ p a F V s))
+        ((pullback p.toLRSHom.toShHom).obj F)).val.app V).hom (legStep₁ p a F V s))
       = legStep₂ p a F V s := rfl
   have e₃ : (((relativeSquareTransport p a
-        ((_root_.pullback p.toLRSHom.toShHom).obj F)).val.app V).hom (legStep₂ p a F V s))
+        ((pullback p.toLRSHom.toShHom).obj F)).val.app V).hom (legStep₂ p a F V s))
       = legStep₃ p a F V s :=
     relativeSquareTransport_app_apply p a _ V _ _ HEq.rfl
   have e₄ : ((((pushforwardComp (toInverseImageBase (p ≫ a))
           (relativeInverseImageProjection p a)).hom.app
-        ((_root_.pullback p.toLRSHom.toShHom).obj F)).val.app V).hom (legStep₃ p a F V s))
+        ((pullback p.toLRSHom.toShHom).obj F)).val.app V).hom (legStep₃ p a F V s))
       = legStep₄ p a F V s := rfl
   exact comp4_val_app_apply_of (inverseImageBase a)
     ((pushforward (toInverseImageBase a)).map
-      ((_root_.pullbackPushforwardAdjunction p.toLRSHom.toShHom).unit.app F))
+      ((pullbackPushforwardAdjunction p.toLRSHom.toShHom).unit.app F))
     ((pushforwardComp p.toLRSHom.toShHom (toInverseImageBase a)).inv.app
-      ((_root_.pullback p.toLRSHom.toShHom).obj F))
-    (relativeSquareTransport p a ((_root_.pullback p.toLRSHom.toShHom).obj F))
+      ((pullback p.toLRSHom.toShHom).obj F))
+    (relativeSquareTransport p a ((pullback p.toLRSHom.toShHom).obj F))
     ((pushforwardComp (toInverseImageBase (p ≫ a))
         (relativeInverseImageProjection p a)).hom.app
-      ((_root_.pullback p.toLRSHom.toShHom).obj F))
+      ((pullback p.toLRSHom.toShHom).obj F))
     V s e₁ e₂ e₃ (e₄.trans (eq_of_heq (HEq.trans HEq.rfl hst)))
 
 /-- **The comparison `p^{-1}𝓕 ⟶ p^*𝓕` on a pullback-unit section.** It carries the section of
@@ -196,7 +196,7 @@ theorem relativeInverseImageToPullback_pullbackUnitSection (F : X.Modules) (V : 
     (s : ((pushforward (toInverseImageBase a)).obj F).val.obj V)
     (t : (((relativeInverseImagePushforward p a).obj
         ((pushforward (toInverseImageBase (p ≫ a))).obj
-          ((_root_.pullback p.toLRSHom.toShHom).obj F))).val.obj V))
+          ((pullback p.toLRSHom.toShHom).obj F))).val.obj V))
     (hst : HEq (modulesPullbackUnit p F V.unop s) t) :
     ((relativeInverseImageToPullback p a F).val.app
         ((opensMap (relativeInverseImageProjection p a)).op.obj V)).hom
@@ -228,7 +228,7 @@ def inverseImageTensorLax (M N : Modules X.toRingedSpace) :
           ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (M)).obj (N))) :=
   Stacks.SheafOfModules.TensorRestrictScalars.laxComparison
     ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf) X.sheaf
-    (inverseImageStructureMap f) M N
+    (AlgebraicGeometry.inverseImageStructureMap f) M N
 
 /-- **The lax comparison on the canonical sections of a tensor product sheaf.** It carries the
 section attached to a pure tensor over `f^{-1}𝒪_S` to the section attached to the same pure
@@ -248,7 +248,7 @@ theorem inverseImageTensorLax_toTensorSheafSection (M N : Modules X.toRingedSpac
   cases hy
   exact Stacks.SheafOfModules.TensorRestrictScalars.laxComparison_toTensorSheafSection
     ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf) X.sheaf
-    (inverseImageStructureMap f) M N U _
+    (AlgebraicGeometry.inverseImageStructureMap f) M N U _
 
 end Lax
 

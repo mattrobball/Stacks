@@ -87,6 +87,7 @@ morphisms `f` and `f₀`, since the hypothesis and the conclusion are relative p
 * [Stacks Project, Definition 74.9.1 (03ZM)](https://stacks.math.columbia.edu/tag/03ZM)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -94,10 +95,11 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u e
 
@@ -122,7 +124,7 @@ theorem exists_mem_inter_zeroLocus_of_isClosed {R : Type u} [CommRing R]
 
 /-! ### The specialization step of Stacks 0DL5 -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X₀ 𝒮 𝒮₀ : AlgebraicSpaces B S hS}
 
 attribute [local instance] pointTopology
@@ -290,3 +292,4 @@ theorem isPerfectRelativeTo_of_isPerfectRelativeTo_closedFibre (i : X₀ ⟶ X) 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

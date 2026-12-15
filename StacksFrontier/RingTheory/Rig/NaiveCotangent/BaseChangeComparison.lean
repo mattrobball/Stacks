@@ -61,9 +61,10 @@ degree-`1` term `X₁` and the free module `⨁ B dxᵢ` is the degree-`0` term 
 * [Stacks Project, Tag 0AL5](https://stacks.math.columbia.edu/tag/0AL5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace Rig
 
@@ -388,3 +389,4 @@ end CompletedBaseChange
 end Rig
 
 end
+end Stacks

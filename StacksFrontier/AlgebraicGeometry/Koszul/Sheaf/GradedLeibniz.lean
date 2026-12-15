@@ -70,11 +70,12 @@ which is the idiom of
 * [Stacks Project, Tag 0622](https://stacks.math.columbia.edu/tag/0622)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
-open scoped ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 universe v u w a
 
@@ -112,6 +113,7 @@ theorem contraction_mul_of_mem_intPiece (φ : Module.Dual R E) (n : ℤ)
 end Koszul
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] {O : Cᵒᵖ ⥤ CommRingCat.{w}}
   {F : PresheafOfModules.{max w a} (O ⋙ forget₂ _ RingCat)}
@@ -127,7 +129,7 @@ noncomputable def exteriorKoszulDOf {p q : ℤ} (h : q + 1 = p) :
 /-- **On local sections `PresheafOfModules.exteriorKoszulDOf` is contraction.** -/
 theorem exteriorAlgebraPieceVal_exteriorKoszulDOf {p q : ℤ} (h : q + 1 = p) (X : Cᵒᵖ)
     (z : (exteriorAlgebraPiece p F).obj X) :
-    exteriorAlgebraPieceVal q F X (Hom.app (exteriorKoszulDOf φ h) X z) =
+    exteriorAlgebraPieceVal q F X (PresheafOfModules.Hom.app (exteriorKoszulDOf φ h) X z) =
       Koszul.contraction (φ.dual X) (exteriorAlgebraPieceVal p F X z) := by
   subst h
   exact exteriorAlgebraPieceVal_exteriorKoszulD F φ q X z
@@ -150,7 +152,7 @@ theorem exteriorAlgebraPieceVal_exteriorKoszulDOf_mul (p q : ℤ) {m n : ℤ} (h
     (z : (exteriorAlgebraPiece m F).obj X)
     (hz : exteriorAlgebraPieceVal m F X z =
       exteriorAlgebraPieceVal p F X x * exteriorAlgebraPieceVal q F X y) :
-    exteriorAlgebraPieceVal n F X (Hom.app (exteriorKoszulDOf φ h) X z) =
+    exteriorAlgebraPieceVal n F X (PresheafOfModules.Hom.app (exteriorKoszulDOf φ h) X z) =
       Koszul.contraction (φ.dual X) (exteriorAlgebraPieceVal p F X x) *
           exteriorAlgebraPieceVal q F X y +
         (Int.negOnePow p : ℤ) • (exteriorAlgebraPieceVal p F X x *
@@ -161,3 +163,4 @@ theorem exteriorAlgebraPieceVal_exteriorKoszulDOf_mul (p q : ℤ) {m n : ℤ} (h
 end PresheafOfModules
 
 end
+end Stacks

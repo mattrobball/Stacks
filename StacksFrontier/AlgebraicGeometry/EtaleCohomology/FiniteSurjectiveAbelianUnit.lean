@@ -38,13 +38,15 @@ complex `0 → ℱ → ℱ₀ → ℱ₁ → ⋯` of [Stacks, Tag 09Z2](https://
 * [Stacks Project, Tag 03PU](https://stacks.math.columbia.edu/tag/03PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
 
@@ -53,7 +55,7 @@ point of the source with the same residue field: a point of the source over the 
 exists by surjectivity, and the residue field extension there is finite, so the chosen
 algebraically closed field receives it. -/
 public theorem exists_geometricPoint_map_eq_of_isFinite
-    [IsFinite (B.inclusion.map f)] [Surjective (B.inclusion.map f)] (y : GeometricPoint Y.obj) :
+    [AlgebraicGeometry.IsFinite (B.inclusion.map f)] [AlgebraicGeometry.Surjective (B.inclusion.map f)] (y : GeometricPoint Y.obj) :
     ∃ x : GeometricPoint X.obj, x.map (B.inclusion.map f) = y := by
   obtain ⟨x₀, hx₀⟩ := (B.inclusion.map f).surjective (y.hom default)
   obtain ⟨g, -⟩ := exists_geometricLift_of_mem_fiber (B.inclusion.map f) y x₀ hx₀
@@ -99,7 +101,7 @@ is injectivity of the augmentation `ℱ ⟶ ℱ₀`. -/
 `ℱ ⟶ ℱ₀ = f_*f^{-1}ℱ`; exactness in the higher degrees and the spectral sequence are not proved
 here"]
 public theorem mono_smallEtaleUnitAb_of_isFinite_of_surjective
-    [IsFinite (B.inclusion.map f)] [Surjective (B.inclusion.map f)]
+    [AlgebraicGeometry.IsFinite (B.inclusion.map f)] [AlgebraicGeometry.Surjective (B.inclusion.map f)]
     (G : Sheaf (SmallEtale.topology B Y.obj Y.property) AddCommGrpCat.{u + 1}) :
     Mono (((smallEtaleBaseChange B f).sheafAdjunctionContinuous AddCommGrpCat.{u + 1}
       (SmallEtale.topology B Y.obj Y.property)
@@ -117,3 +119,4 @@ public theorem mono_smallEtaleUnitAb_of_isFinite_of_surjective
 end AlgebraicGeometry
 
 end
+end Stacks

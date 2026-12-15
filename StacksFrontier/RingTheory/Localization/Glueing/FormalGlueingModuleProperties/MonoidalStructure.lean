@@ -29,13 +29,14 @@ universe equality. Its symmetry is identified with the usual flip of tensor fact
 
 /-! ### Properties and tensor products under formal glueing -/
 
+namespace Stacks
 @[expose] public section
 
 namespace FormalGlueing
 
 universe u v w
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits MonoidalCategory
 open FormalGlueing
 
 /-- The usual symmetric tensor-product monoidal structure on modules, allowing the modules to
@@ -786,3 +787,4 @@ private theorem scalarComparison_isMonoidal
 end FormalGlueing
 
 end
+end Stacks

@@ -17,18 +17,20 @@ along `m` of the fibre of `f` over `v`, formed over `T`.
   isomorphism of `AlgebraicGeometry.Space.restrictedFibre` with restriction along `m`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
-variable (f : X ⟶ Y) {T T' : Scheme.{u}} (hT : B.Contains T) (hT' : B.Contains T')
+variable (f : X ⟶ Y) {T T' : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hT' : B.Contains T')
   (g : B.obj hT ⟶ B.obj hS) (m : B.obj hT' ⟶ B.obj hT) (v : Y.obj (op (Over.mk g)))
 
 /-- The fibre over a section restricted along `m` is isomorphic to the restriction along `m` of
@@ -36,9 +38,10 @@ the fibre: restriction preserves fibre products, and it carries the tautological
 over `T` to the tautological section over `T'`. -/
 theorem nonempty_restrictedFibre_iso_relocalizeRestrict :
     Nonempty (restrictedFibre B S hS f hT' (m ≫ g) (Y.map (Over.homMk m rfl).op v) ≅
-      (OverShriek.relocalizeRestrict m).obj (restrictedFibre B S hS f hT g v)) :=
+      (CategoryTheory.OverShriek.relocalizeRestrict m).obj (restrictedFibre B S hS f hT g v)) :=
   ⟨restrictedFibreRestrictIso B S hS f hT hT' g m v⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

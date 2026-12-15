@@ -96,13 +96,15 @@ closures, and a criterion for a localization to be a discrete valuation ring.
 
 @[expose] public section
 
+namespace Stacks
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 section
 
 universe uA uB uK uL uK₁ uL₁ uA₁ uB₁
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 
 noncomputable section
@@ -130,7 +132,7 @@ private theorem surjective_of_artinian_range_of_localization
         rw [← map_mul, ← hs, IsLocalization.mk'_spec]
   exact hz ▸ (av / bv).property
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 def residueTensorMap
     (A B D C : Type*) [CommRing A] [CommRing B] [CommRing D] [CommRing C]
     [IsLocalRing A] [IsLocalRing B] [IsLocalRing D] [IsLocalRing C]
@@ -146,7 +148,7 @@ def residueTensorMap
     (IsScalarTower.toAlgHom (ResidueField A) (ResidueField B) (ResidueField C))
     (fun _ _ => Commute.all _ _)
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 private theorem residueTensorMap_tmul
     (A B D C : Type*) [CommRing A] [CommRing B] [CommRing D] [CommRing C]
     [IsLocalRing A] [IsLocalRing B] [IsLocalRing D] [IsLocalRing C]
@@ -159,7 +161,7 @@ private theorem residueTensorMap_tmul
       residue C (algebraMap D C d * algebraMap B C b) := by
   simp [residueTensorMap]
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 theorem residueTensorMap_surjective
     (A B A₁ B₁ D C : Type*)
     [CommRing A] [CommRing B] [CommRing A₁] [CommRing B₁] [CommRing D] [CommRing C]
@@ -245,7 +247,7 @@ theorem separable_of_surjective_from_tensor
     Algebra.IsGeometricallyReduced.of_injective e.symm.toAlgHom e.symm.injective
   exact ((Algebra.isTranscendentalSeparable_tfae E G (ringExpChar E)).out 4 1).mp this
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 theorem isLocalHom_of_integral_localization
     (A R D : Type*) [CommRing A] [IsLocalRing A] [CommRing R] [CommRing D]
     [IsLocalRing D] [Algebra A R] [Algebra R D] [Algebra A D]
@@ -258,7 +260,7 @@ theorem isLocalHom_of_integral_localization
   rw [IsLocalization.AtPrime.under_maximalIdeal D q]
   exact eq_maximalIdeal (inferInstance : (q.under A).IsMaximal)
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 private theorem finite_residueField_of_quasiFinite
     (A D : Type*) [CommRing A] [CommRing D] [IsLocalRing A] [IsLocalRing D]
     [Algebra A D] [IsLocalHom (algebraMap A D)] [Algebra.QuasiFinite A D] :
@@ -270,7 +272,7 @@ private theorem finite_residueField_of_quasiFinite
     Algebra.QuasiFinite.of_restrictScalars A (ResidueField A) (ResidueField D)
   exact Module.Finite.of_quasiFinite
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 private theorem quasiFinite_equivalent_integralClosure
     (A K L R : Type*) [CommRing A] [IsDomain A] [IsNoetherianRing A]
     [Ring.DimensionLEOne A] [Field K] [Field L] [CommRing R]
@@ -282,7 +284,7 @@ private theorem quasiFinite_equivalent_integralClosure
       A K L (integralClosure A L)).2.2
   exact (Algebra.QuasiFinite.iff_of_algEquiv e).mpr this
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 theorem finite_residueField_localized_integralClosure
     (A K L R : Type*) [CommRing A] [IsDomain A] [IsNoetherianRing A]
     [Ring.DimensionLEOne A] [IsLocalRing A] [Field K] [Field L] [CommRing R]
@@ -300,7 +302,7 @@ theorem finite_residueField_localized_integralClosure
     Algebra.QuasiFinite.of_isLocalization q.primeCompl
   exact finite_residueField_of_quasiFinite A (Localization.AtPrime q)
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 theorem dvr_of_regular_principal_and_field_away
     (R : Type*) [CommRing R] [IsLocalRing R] (π : R)
     (hreg : π ∈ nonZeroDivisors R) (hmax : IsLocalRing.maximalIdeal R = Ideal.span {π})
@@ -325,3 +327,4 @@ end
 end
 
 end IsDiscreteValuationRing
+end Stacks

@@ -99,8 +99,8 @@ universe u v w m n t
 
 namespace Stacks.Modules
 
-open AlgebraicGeometry
-open PresheafOfModules (tensorObj)
+open _root_.AlgebraicGeometry
+open _root_.Stacks.PresheafOfModules (tensorObj)
 
 variable {C : Type v} [Category.{w} C] {J : GrothendieckTopology C}
 
@@ -162,15 +162,15 @@ in `max u m n`, with `u` the universe of the coefficient rings. -/
 public noncomputable def toTensorSheafMixed :
     BilinearMap R F G
       ((PresheafOfModules.sheafification α ⋙ SheafOfModules.forget Rsh ⋙
-        PresheafOfModules.restrictScalars α).obj ((tensorObj F G).uliftSections.{u})) :=
+        PresheafOfModules.restrictScalars α).obj ((Stacks.PresheafOfModules.uliftSections.{u} (Stacks.PresheafOfModules.tensorObj F G)))) :=
   BilinearMap.ofUliftTensorHom
-    ((PresheafOfModules.sheafificationAdjunction α).unit.app ((tensorObj F G).uliftSections.{u}))
+    ((PresheafOfModules.sheafificationAdjunction α).unit.app ((Stacks.PresheafOfModules.uliftSections.{u} (Stacks.PresheafOfModules.tensorObj F G))))
 
 /-- The morphism out of the objectwise tensor product with raised sections associated with the
 pure-tensor bilinear map is the sheafification unit itself. -/
 public theorem uliftTensorHom_toTensorSheafMixed :
     (toTensorSheafMixed α F G).uliftTensorHom =
-      (PresheafOfModules.sheafificationAdjunction α).unit.app ((tensorObj F G).uliftSections.{u}) :=
+      (PresheafOfModules.sheafificationAdjunction α).unit.app ((Stacks.PresheafOfModules.uliftSections.{u} (Stacks.PresheafOfModules.tensorObj F G))) :=
   BilinearMap.uliftHomEquiv.left_inv _
 
 /-- The comparison of the objectwise tensor product with raised sections with its
@@ -198,7 +198,7 @@ public theorem existsUnique_hom_toTensorSheafMixed {K : GrothendieckTopology C} 
     {H : PresheafOfModules.{max u m n} (R ⋙ forget₂ CommRingCat RingCat)}
     (hH : Presheaf.IsSheaf K (sectionTypes H)) (b : BilinearMap R F G H) :
     ∃! f : (PresheafOfModules.sheafification α ⋙ SheafOfModules.forget Rsh ⋙
-        PresheafOfModules.restrictScalars α).obj ((tensorObj F G).uliftSections.{u}) ⟶ H,
+        PresheafOfModules.restrictScalars α).obj ((Stacks.PresheafOfModules.uliftSections.{u} (Stacks.PresheafOfModules.tensorObj F G))) ⟶ H,
       ∀ (U : Cᵒᵖ) (x : F.obj U) (y : G.obj U),
         f.app U ((toTensorSheafMixed α F G).app U x y) = b.app U x y :=
   existsUnique_hom_ulift_of_le hJK (toTensorSheafMixed α F G)
@@ -214,93 +214,93 @@ namespace AlgebraicGeometry.FibredSite
 open Stacks.Modules
 open Stacks.SheafOfModules.TensorSheafification (structureRingPresheaf)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The comparison of the ring presheaf underlying the commutative structure sheaf of an
 associated site of the fibred category with the coefficient sheaf of rings of that site.  Both
 are the ring presheaf obtained by restricting the global-functions presheaf of the big site
 along the structure functor, so the comparison is the identity. -/
-public noncomputable abbrev structureComparison (τ : SiteKind) :
-    (structureSheaf B S hS p hp τ).obj ⋙ forget₂ CommRingCat.{u} RingCat.{u} ⟶
-      (ringStructureSheafCore B S hS p hp τ).obj :=
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.FibredSite.structureComparison (τ : Stacks.AlgebraicGeometry.SiteKind) :
+    (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp τ).obj ⋙ forget₂ CommRingCat.{u} RingCat.{u} ⟶
+      (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp τ).obj :=
   𝟙 _
 
 /-- The comparison of coefficient rings on an associated site is locally injective. -/
-public theorem isLocallyInjective_structureComparison (τ : SiteKind) :
-    Presheaf.IsLocallyInjective (BigFppfOver.associatedTopology B S hS p τ)
-      (structureComparison B S hS p hp τ) :=
+public theorem _root_.Stacks.AlgebraicGeometry.FibredSite.isLocallyInjective_structureComparison (τ : Stacks.AlgebraicGeometry.SiteKind) :
+    Presheaf.IsLocallyInjective (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p τ)
+      (Stacks.AlgebraicGeometry.FibredSite.structureComparison B S hS p hp τ) :=
   Presheaf.isLocallyInjective_of_injective _ _ fun _ _ _ h ↦ h
 
 /-- The comparison of coefficient rings on an associated site is locally surjective. -/
-public theorem isLocallySurjective_structureComparison (τ : SiteKind) :
-    Presheaf.IsLocallySurjective (BigFppfOver.associatedTopology B S hS p τ)
-      (structureComparison B S hS p hp τ) :=
+public theorem _root_.Stacks.AlgebraicGeometry.FibredSite.isLocallySurjective_structureComparison (τ : Stacks.AlgebraicGeometry.SiteKind) :
+    Presheaf.IsLocallySurjective (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p τ)
+      (Stacks.AlgebraicGeometry.FibredSite.structureComparison B S hS p hp τ) :=
   Presheaf.isLocallySurjective_of_surjective _ _ fun _ x ↦ ⟨x, rfl⟩
 
 variable [EssentiallySmall.{u} 𝒳]
 
 /-- An essentially `u`-small category is essentially `max u t`-small. -/
-private theorem essentiallySmall_max (𝒳 : Type v) [Category.{u} 𝒳] [EssentiallySmall.{u} 𝒳] :
+private theorem _root_.Stacks.AlgebraicGeometry.FibredSite.essentiallySmall_max (𝒳 : Type v) [Category.{u} 𝒳] [EssentiallySmall.{u} 𝒳] :
     EssentiallySmall.{max u t} 𝒳 :=
-  essentiallySmall_lift.{t, u, v, u} 𝒳
+  Stacks.CategoryTheory.essentiallySmall_lift.{t, u, v, u} 𝒳
 
 /-- Sheafification into abelian groups with sections in any universe containing that of the
 coefficient rings exists on each associated site of an essentially small category fibred in
 groupoids over the big fppf category of schemes over `S`.  The universe of the sections need not
 contain the universe of the objects of the fibred category. -/
-public theorem hasWeakSheafify_associatedTopology_above (τ : SiteKind) :
-    HasWeakSheafify (BigFppfOver.associatedTopology B S hS p τ) AddCommGrpCat.{max u t} :=
-  have := essentiallySmall_max.{u, v, t} 𝒳
-  hasWeakSheafify_addCommGrpCat_of_essentiallySmall.{max u t, v, u} _
+public theorem _root_.Stacks.AlgebraicGeometry.FibredSite.hasWeakSheafify_associatedTopology_above (τ : Stacks.AlgebraicGeometry.SiteKind) :
+    HasWeakSheafify (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p τ) AddCommGrpCat.{max u t} :=
+  have := Stacks.AlgebraicGeometry.FibredSite.essentiallySmall_max.{u, v, t} 𝒳
+  Stacks.CategoryTheory.hasWeakSheafify_addCommGrpCat_of_essentiallySmall.{max u t, v, u} _
 
 /-- Weak equivalences of presheaves of abelian groups with sections in any universe containing
 that of the coefficient rings are the locally bijective maps, on each associated site of an
 essentially small category fibred in groupoids.  The universe of the sections need not contain
 the universe of the objects of the fibred category. -/
-public theorem wEqualsLocallyBijective_associatedTopology_above (τ : SiteKind) :
-    (BigFppfOver.associatedTopology B S hS p τ).WEqualsLocallyBijective
+public theorem _root_.Stacks.AlgebraicGeometry.FibredSite.wEqualsLocallyBijective_associatedTopology_above (τ : Stacks.AlgebraicGeometry.SiteKind) :
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p τ).WEqualsLocallyBijective
       AddCommGrpCat.{max u t} :=
-  have := essentiallySmall_max.{u, v, t} 𝒳
-  wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall.{max u t, v, u} _
+  have := Stacks.AlgebraicGeometry.FibredSite.essentiallySmall_max.{u, v, t} 𝒳
+  Stacks.CategoryTheory.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall.{max u t, v, u} _
 
 /-- The tensor product of presheaves of modules with sections in independent universes on an
 associated site of the fibred category, as a bifunctor landing in sheaves of modules: the
 sheafification, for the inherited topology, of the universe lift of the objectwise tensor
 product.  The two sources have sections in independent universes `m` and `n` and the result has
 sections in `max u m n`, where `u` is the universe of the coefficient rings. -/
-public noncomputable def tensorSheafBifunctorMixed (τ : SiteKind) :
-    PresheafOfModules.{m} (ringStructureSheafCore B S hS p hp τ).obj ⥤
-      PresheafOfModules.{n} (ringStructureSheafCore B S hS p hp τ).obj ⥤
-        SheafOfModules.{max u m n} (ringStructureSheafCore B S hS p hp τ) :=
-  have := isLocallyInjective_structureComparison B S hS p hp τ
-  have := isLocallySurjective_structureComparison B S hS p hp τ
-  have := hasWeakSheafify_associatedTopology_above.{u, v, max m n} B S hS p τ
-  have := wEqualsLocallyBijective_associatedTopology_above.{u, v, max m n} B S hS p τ
-  Stacks.Modules.tensorSheafBifunctorMixed (structureComparison B S hS p hp τ)
+public noncomputable def _root_.Stacks.AlgebraicGeometry.FibredSite.tensorSheafBifunctorMixed (τ : Stacks.AlgebraicGeometry.SiteKind) :
+    PresheafOfModules.{m} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp τ).obj ⥤
+      PresheafOfModules.{n} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp τ).obj ⥤
+        SheafOfModules.{max u m n} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp τ) :=
+  have := Stacks.AlgebraicGeometry.FibredSite.isLocallyInjective_structureComparison B S hS p hp τ
+  have := Stacks.AlgebraicGeometry.FibredSite.isLocallySurjective_structureComparison B S hS p hp τ
+  have := Stacks.AlgebraicGeometry.FibredSite.hasWeakSheafify_associatedTopology_above.{u, v, max m n} B S hS p τ
+  have := Stacks.AlgebraicGeometry.FibredSite.wEqualsLocallyBijective_associatedTopology_above.{u, v, max m n} B S hS p τ
+  Stacks.Modules.tensorSheafBifunctorMixed (Stacks.AlgebraicGeometry.FibredSite.structureComparison B S hS p hp τ)
 
 /-- The tensor product of two sheaves of modules with sections in independent universes on an
 associated site of the fibred category: the sheafification, for the inherited topology, of the
 universe lift of their objectwise tensor product. -/
-public noncomputable def tensorSheafMixed (τ : SiteKind)
-    (F : SheafOfModules.{m} (ringStructureSheafCore B S hS p hp τ))
-    (G : SheafOfModules.{n} (ringStructureSheafCore B S hS p hp τ)) :
-    SheafOfModules.{max u m n} (ringStructureSheafCore B S hS p hp τ) :=
-  ((tensorSheafBifunctorMixed B S hS p hp τ).obj F.val).obj G.val
+public noncomputable def _root_.Stacks.AlgebraicGeometry.FibredSite.tensorSheafMixed (τ : Stacks.AlgebraicGeometry.SiteKind)
+    (F : SheafOfModules.{m} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp τ))
+    (G : SheafOfModules.{n} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp τ)) :
+    SheafOfModules.{max u m n} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp τ) :=
+  ((Stacks.AlgebraicGeometry.FibredSite.tensorSheafBifunctorMixed B S hS p hp τ).obj F.val).obj G.val
 
 /-- The pure-tensor bilinear map of two sheaves of modules with sections in independent
 universes on an associated site of the fibred category into their tensor product. -/
-public noncomputable def toTensorSheafMixed (τ : SiteKind)
-    (F : SheafOfModules.{m} (ringStructureSheafCore B S hS p hp τ))
-    (G : SheafOfModules.{n} (ringStructureSheafCore B S hS p hp τ)) :
-    Stacks.Modules.BilinearMap (structureSheaf B S hS p hp τ).obj F.val G.val
-      (tensorSheafMixed B S hS p hp τ F G).val :=
-  have := isLocallyInjective_structureComparison B S hS p hp τ
-  have := isLocallySurjective_structureComparison B S hS p hp τ
-  have := hasWeakSheafify_associatedTopology_above.{u, v, max m n} B S hS p τ
-  have := wEqualsLocallyBijective_associatedTopology_above.{u, v, max m n} B S hS p τ
-  Stacks.Modules.toTensorSheafMixed (structureComparison B S hS p hp τ) F.val G.val
+public noncomputable def _root_.Stacks.AlgebraicGeometry.FibredSite.toTensorSheafMixed (τ : Stacks.AlgebraicGeometry.SiteKind)
+    (F : SheafOfModules.{m} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp τ))
+    (G : SheafOfModules.{n} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp τ)) :
+    Stacks.Modules.BilinearMap (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp τ).obj F.val G.val
+      (Stacks.AlgebraicGeometry.FibredSite.tensorSheafMixed B S hS p hp τ F G).val :=
+  have := Stacks.AlgebraicGeometry.FibredSite.isLocallyInjective_structureComparison B S hS p hp τ
+  have := Stacks.AlgebraicGeometry.FibredSite.isLocallySurjective_structureComparison B S hS p hp τ
+  have := Stacks.AlgebraicGeometry.FibredSite.hasWeakSheafify_associatedTopology_above.{u, v, max m n} B S hS p τ
+  have := Stacks.AlgebraicGeometry.FibredSite.wEqualsLocallyBijective_associatedTopology_above.{u, v, max m n} B S hS p τ
+  Stacks.Modules.toTensorSheafMixed (Stacks.AlgebraicGeometry.FibredSite.structureComparison B S hS p hp τ) F.val G.val
 
 /-- **Stacks 06WN(2).**  The tensor product of two sheaves of modules with sections in
 independent universes, formed on any one of the five associated sites of the fibred category, is
@@ -310,32 +310,32 @@ finer topology factors through the pure-tensor map uniquely.  The coefficient ri
 the same for all five topologies, so the two sides of the factorization are stated over one and
 the same presheaf of rings.  The sources have sections in `m` and `n` and the tensor product has
 sections in `max u m n`, where `u` is the universe of the coefficient rings. -/
-public theorem existsUnique_hom_tensorSheafMixed (τ : SiteKind)
-    {K : GrothendieckTopology 𝒳} (hJK : BigFppfOver.associatedTopology B S hS p τ ≤ K)
-    (F : SheafOfModules.{m} (ringStructureSheafCore B S hS p hp τ))
-    (G : SheafOfModules.{n} (ringStructureSheafCore B S hS p hp τ))
+public theorem _root_.Stacks.AlgebraicGeometry.FibredSite.existsUnique_hom_tensorSheafMixed (τ : Stacks.AlgebraicGeometry.SiteKind)
+    {K : GrothendieckTopology 𝒳} (hJK : Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p τ ≤ K)
+    (F : SheafOfModules.{m} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp τ))
+    (G : SheafOfModules.{n} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp τ))
     {H : PresheafOfModules.{max u m n}
-      (structureRingPresheaf (structureSheaf B S hS p hp τ).obj)}
+      (structureRingPresheaf (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp τ).obj)}
     (hH : Presheaf.IsSheaf K (Stacks.Modules.sectionTypes H))
-    (b : Stacks.Modules.BilinearMap (structureSheaf B S hS p hp τ).obj F.val G.val H) :
-    ∃! f : (tensorSheafMixed B S hS p hp τ F G).val ⟶ H,
+    (b : Stacks.Modules.BilinearMap (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp τ).obj F.val G.val H) :
+    ∃! f : (Stacks.AlgebraicGeometry.FibredSite.tensorSheafMixed B S hS p hp τ F G).val ⟶ H,
       ∀ (U : 𝒳ᵒᵖ) (x : F.val.obj U) (y : G.val.obj U),
-        f.app U ((toTensorSheafMixed B S hS p hp τ F G).app U x y) = b.app U x y :=
-  have := isLocallyInjective_structureComparison B S hS p hp τ
-  have := isLocallySurjective_structureComparison B S hS p hp τ
-  have := hasWeakSheafify_associatedTopology_above.{u, v, max m n} B S hS p τ
-  have := wEqualsLocallyBijective_associatedTopology_above.{u, v, max m n} B S hS p τ
-  Stacks.Modules.existsUnique_hom_toTensorSheafMixed (structureComparison B S hS p hp τ)
+        f.app U ((Stacks.AlgebraicGeometry.FibredSite.toTensorSheafMixed B S hS p hp τ F G).app U x y) = b.app U x y :=
+  have := Stacks.AlgebraicGeometry.FibredSite.isLocallyInjective_structureComparison B S hS p hp τ
+  have := Stacks.AlgebraicGeometry.FibredSite.isLocallySurjective_structureComparison B S hS p hp τ
+  have := Stacks.AlgebraicGeometry.FibredSite.hasWeakSheafify_associatedTopology_above.{u, v, max m n} B S hS p τ
+  have := Stacks.AlgebraicGeometry.FibredSite.wEqualsLocallyBijective_associatedTopology_above.{u, v, max m n} B S hS p τ
+  Stacks.Modules.existsUnique_hom_toTensorSheafMixed (Stacks.AlgebraicGeometry.FibredSite.structureComparison B S hS p hp τ)
     F.val G.val hJK hH b
 
 /-- The presheaf of sections of a sheaf of abelian groups on an associated site of an
 essentially small category fibred in groupoids is a sheaf of sets, at any universe of sections
 containing that of the coefficient rings. -/
-public theorem hasSheafCompose_associatedTopology_above (τ : SiteKind) :
-    (BigFppfOver.associatedTopology B S hS p τ).HasSheafCompose
+public theorem _root_.Stacks.AlgebraicGeometry.FibredSite.hasSheafCompose_associatedTopology_above (τ : Stacks.AlgebraicGeometry.SiteKind) :
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p τ).HasSheafCompose
       (forget AddCommGrpCat.{max u t}) :=
-  have := essentiallySmall_max.{u, v, t} 𝒳
-  hasSheafCompose_forget_addCommGrpCat_of_essentiallySmall.{max u t, v, u} _
+  have := Stacks.AlgebraicGeometry.FibredSite.essentiallySmall_max.{u, v, t} 𝒳
+  Stacks.CategoryTheory.hasSheafCompose_forget_addCommGrpCat_of_essentiallySmall.{max u t, v, u} _
 
 /-- **Stacks 06WN(2).**  The tensor product of two sheaves of modules with sections in
 independent universes, formed on an associated site of the fibred category, is their tensor
@@ -343,19 +343,19 @@ product in the category of sheaves of modules on that same site: every bilinear 
 of modules there factors through the pure-tensor map uniquely, by a morphism of sheaves of
 modules.  The sources have sections in `m` and `n` and the tensor product has sections in
 `max u m n`, where `u` is the universe of the coefficient rings. -/
-public theorem existsUnique_hom_tensorSheafMixed_sheaf (τ : SiteKind)
-    (F : SheafOfModules.{m} (ringStructureSheafCore B S hS p hp τ))
-    (G : SheafOfModules.{n} (ringStructureSheafCore B S hS p hp τ))
-    (H : SheafOfModules.{max u m n} (ringStructureSheafCore B S hS p hp τ))
-    (b : Stacks.Modules.BilinearMap (structureSheaf B S hS p hp τ).obj F.val G.val H.val) :
-    ∃! f : tensorSheafMixed B S hS p hp τ F G ⟶ H,
+public theorem _root_.Stacks.AlgebraicGeometry.FibredSite.existsUnique_hom_tensorSheafMixed_sheaf (τ : Stacks.AlgebraicGeometry.SiteKind)
+    (F : SheafOfModules.{m} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp τ))
+    (G : SheafOfModules.{n} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp τ))
+    (H : SheafOfModules.{max u m n} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp τ))
+    (b : Stacks.Modules.BilinearMap (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp τ).obj F.val G.val H.val) :
+    ∃! f : Stacks.AlgebraicGeometry.FibredSite.tensorSheafMixed B S hS p hp τ F G ⟶ H,
       ∀ (U : 𝒳ᵒᵖ) (x : F.val.obj U) (y : G.val.obj U),
-        f.val.app U ((toTensorSheafMixed B S hS p hp τ F G).app U x y) = b.app U x y := by
-  have hH : Presheaf.IsSheaf (BigFppfOver.associatedTopology B S hS p τ)
+        f.val.app U ((Stacks.AlgebraicGeometry.FibredSite.toTensorSheafMixed B S hS p hp τ F G).app U x y) = b.app U x y := by
+  have hH : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p τ)
       (Stacks.Modules.sectionTypes H.val) :=
-    (hasSheafCompose_associatedTopology_above.{u, v, max m n} B S hS p τ).isSheaf _ H.isSheaf
+    (Stacks.AlgebraicGeometry.FibredSite.hasSheafCompose_associatedTopology_above.{u, v, max m n} B S hS p τ).isSheaf _ H.isSheaf
   obtain ⟨g, hg, huniq⟩ :=
-    existsUnique_hom_tensorSheafMixed B S hS p hp τ le_rfl F G hH b
+    Stacks.AlgebraicGeometry.FibredSite.existsUnique_hom_tensorSheafMixed B S hS p hp τ le_rfl F G hH b
   exact ⟨⟨g⟩, hg, fun f hf ↦ SheafOfModules.hom_ext (huniq f.val hf)⟩
 
 /-- **Stacks 06WN(2).**  Restricted to a pair of quasi-coherent modules with sections in
@@ -366,20 +366,20 @@ This is the universal property the source asserts of the common tensor product o
 étale and fppf sites; it is proved here for all five associated sites, and the factorization is
 tested against every sheaf of modules, not only the quasi-coherent ones. -/
 @[stacks 06WN "tensor_products", stacks 06WV "tensor_product"]
-public theorem existsUnique_hom_tensorSheafMixed_quasicoherent (τ : SiteKind)
-    (F : quasicoherentModules.{u, v, u, m} B S hS p hp)
-    (G : quasicoherentModules.{u, v, u, n} B S hS p hp)
-    (H : SheafOfModules.{max u m n} (ringStructureSheafCore B S hS p hp τ))
-    (b : Stacks.Modules.BilinearMap (structureSheaf B S hS p hp τ).obj
+public theorem _root_.Stacks.AlgebraicGeometry.FibredSite.existsUnique_hom_tensorSheafMixed_quasicoherent (τ : Stacks.AlgebraicGeometry.SiteKind)
+    (F : Stacks.AlgebraicGeometry.FibredSite.quasicoherentModules.{u, v, u, m} B S hS p hp)
+    (G : Stacks.AlgebraicGeometry.FibredSite.quasicoherentModules.{u, v, u, n} B S hS p hp)
+    (H : SheafOfModules.{max u m n} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp τ))
+    (b : Stacks.Modules.BilinearMap (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp τ).obj
       F.obj.val G.obj.val H.val) :
-    ∃! f : tensorSheafMixed B S hS p hp τ ((toSiteModules B S hS p hp τ).obj F)
-        ((toSiteModules B S hS p hp τ).obj G) ⟶ H,
+    ∃! f : Stacks.AlgebraicGeometry.FibredSite.tensorSheafMixed B S hS p hp τ ((Stacks.AlgebraicGeometry.FibredSite.toSiteModules B S hS p hp τ).obj F)
+        ((Stacks.AlgebraicGeometry.FibredSite.toSiteModules B S hS p hp τ).obj G) ⟶ H,
       ∀ (U : 𝒳ᵒᵖ) (x : F.obj.val.obj U) (y : G.obj.val.obj U),
-        f.val.app U ((toTensorSheafMixed B S hS p hp τ
-          ((toSiteModules B S hS p hp τ).obj F)
-          ((toSiteModules B S hS p hp τ).obj G)).app U x y) = b.app U x y :=
-  existsUnique_hom_tensorSheafMixed_sheaf B S hS p hp τ
-    ((toSiteModules B S hS p hp τ).obj F) ((toSiteModules B S hS p hp τ).obj G) H b
+        f.val.app U ((Stacks.AlgebraicGeometry.FibredSite.toTensorSheafMixed B S hS p hp τ
+          ((Stacks.AlgebraicGeometry.FibredSite.toSiteModules B S hS p hp τ).obj F)
+          ((Stacks.AlgebraicGeometry.FibredSite.toSiteModules B S hS p hp τ).obj G)).app U x y) = b.app U x y :=
+  Stacks.AlgebraicGeometry.FibredSite.existsUnique_hom_tensorSheafMixed_sheaf B S hS p hp τ
+    ((Stacks.AlgebraicGeometry.FibredSite.toSiteModules B S hS p hp τ).obj F) ((Stacks.AlgebraicGeometry.FibredSite.toSiteModules B S hS p hp τ).obj G) H b
 
 end AlgebraicGeometry.FibredSite
 

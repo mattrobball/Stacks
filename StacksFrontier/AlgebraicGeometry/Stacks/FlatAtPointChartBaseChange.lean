@@ -98,23 +98,25 @@ a chart produces.
 * [Stacks Project, Tag 0CID](https://stacks.math.columbia.edu/tag/0CID)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
   {U V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (hU : IsAlgebraicSpace B S hS U) (hV : IsAlgebraicSpace B S hS V)
   {b : Stack.fibredCategory B S hS V ⟶ 𝒴.val}
-  {Q : Bicategory.TwoCommSq b f.hom}
+  {Q : CategoryTheory.Bicategory.TwoCommSq b f.hom}
   (eU : StacksRepresentableCFG.EquivalenceOver Q.pt.val.p
-    (presheafOfCategories (U ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (U ⋙ typeToCat)).p)
 
 /-! ### The top horizontal morphism of a represented base change -/
 
@@ -174,7 +176,7 @@ comparison to `Q` itself being the backward 1-morphism of the representing equiv
 `AlgebraicGeometry.Stack.AlgebraicStacks.isFlatAt_spacePointMap_iff_of_smoothDiagram`, which is
 both directions of **Stacks 0CIC**. -/
 theorem isFlatAt_spacePointMap_iff_of_representedTwoFibreProduct
-    (hbsm : Stack.IsRelativelySmooth B S hS b) (hQ : Bicategory.IsTwoFibreProduct Q)
+    (hbsm : Stack.IsRelativelySmooth B S hS b) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (u : Space.points B S hS U) :
     IsFlatAt B S hS f
         (Stack.spacePointMap B S hS U 𝒳.val
@@ -201,7 +203,7 @@ direction of
 if `f` is flat at a point of `|𝒳|`, then the base change of `f` along a smooth chart of `𝒴`,
 read as a morphism of algebraic spaces, is flat at every point of `|U|` above it. -/
 theorem isFlatAt_representingMap_of_isFlatAt
-    (hbsm : Stack.IsRelativelySmooth B S hS b) (hQ : Bicategory.IsTwoFibreProduct Q)
+    (hbsm : Stack.IsRelativelySmooth B S hS b) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (u : Space.points B S hS U) (x : points B S hS 𝒳)
     (hx : Stack.spacePointMap B S hS U 𝒳.val
       (Stack.equivalenceOverInvMap B S hS U eU ≫ Q.snd).hom u = x)
@@ -222,7 +224,7 @@ is flat at a point `u` of `|U|`, then `f` is flat at the image of `u` in `|𝒳|
 This is the statement that turns flatness produced *on a chart* into flatness at a point over
 the stack itself. -/
 theorem isFlatAt_of_isFlatAt_representingMap
-    (hbsm : Stack.IsRelativelySmooth B S hS b) (hQ : Bicategory.IsTwoFibreProduct Q)
+    (hbsm : Stack.IsRelativelySmooth B S hS b) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (u : Space.points B S hS U) (x : points B S hS 𝒳)
     (hx : Stack.spacePointMap B S hS U 𝒳.val
       (Stack.equivalenceOverInvMap B S hS U eU ≫ Q.snd).hom u = x)
@@ -235,3 +237,4 @@ theorem isFlatAt_of_isFlatAt_representingMap
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

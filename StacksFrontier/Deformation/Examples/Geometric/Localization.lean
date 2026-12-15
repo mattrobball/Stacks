@@ -64,7 +64,8 @@ functor, which is what the `cast` expresses.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 universe u w
@@ -516,3 +517,4 @@ noncomputable def localizationFunctor (S : Submonoid P) :
     exact (localizedHomMap_algebraMap S g q).symm
 
 end Deformation.Examples
+end Stacks

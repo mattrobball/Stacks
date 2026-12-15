@@ -58,8 +58,8 @@ theorem baseRingChange_comp_inverseImageBaseProjection :
 theorem toInverseImageBase_comp_baseRingChange :
     toInverseImageBase f' ≫ baseRingChange f' g = toInverseImageBase (f' ≫ g) := by
   have key : ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} (f' ≫ g).base).homEquiv
-      _ _).symm (baseRingChangeAdj f' g) ≫ inverseImageStructureMap f' =
-        inverseImageStructureMap (f' ≫ g) := by
+      _ _).symm (baseRingChangeAdj f' g) ≫ AlgebraicGeometry.inverseImageStructureMap f' =
+        AlgebraicGeometry.inverseImageStructureMap (f' ≫ g) := by
     apply ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} (f' ≫ g).base).homEquiv
       _ _).injective
     rw [Adjunction.homEquiv_naturality_right, Equiv.apply_symm_apply]
@@ -67,7 +67,7 @@ theorem toInverseImageBase_comp_baseRingChange :
       CommRingCat.{u} (f' ≫ g).base).homEquiv S.sheaf X'.sheaf)
         (⟨(f' ≫ g).c⟩ : S.sheaf ⟶ (TopCat.Sheaf.pushforward CommRingCat.{u} (f' ≫ g).base).obj
           X'.sheaf)).symm
-    have h1 := Scheme.Hom.unit_comp_pushforward_inverseImageStructureMap f'
+    have h1 := AlgebraicGeometry.Scheme.Hom.unit_comp_pushforward_inverseImageStructureMap f'
     exact (Category.assoc _ _ _).trans (congrArg (fun t => (⟨g.c⟩ : S.sheaf ⟶
       (TopCat.Sheaf.pushforward CommRingCat.{u} g.base).obj S'.sheaf) ≫
         (TopCat.Sheaf.pushforward CommRingCat.{u} g.base).map t) h1)
@@ -102,7 +102,7 @@ theorem relativeBaseOfEq_comp_inverseImageBaseProjection {h : X' ⟶ S} (hh : g'
     relativeBaseOfEq g' f hh ≫ inverseImageBaseProjection f = inverseImageBaseProjection h := by
   subst hh
   rw [relativeBaseOfEq_rfl]
-  exact RingedSpace.inverseImageCompProjection_comp S.toRingedSpace f.base g'.base
+  exact AlgebraicGeometry.RingedSpace.inverseImageCompProjection_comp S.toRingedSpace f.base g'.base
 
 /-- The canonical morphism over `g'` is compatible with the structural maps. -/
 theorem toInverseImageBase_comp_relativeBaseOfEq {h : X' ⟶ S} (hh : g' ≫ f = h) :

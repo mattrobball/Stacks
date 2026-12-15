@@ -61,15 +61,15 @@ universe u
 
 namespace Stacks.Etale
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable {S₀ S : Scheme.{u}}
 
 /-- A closed immersion which is surjective on points is a universal homeomorphism: it is integral
 and universally injective, being a closed immersion, and surjective by hypothesis. -/
 theorem universalHomeomorphism_of_isClosedImmersion_of_surjective (i : S₀ ⟶ S)
-    [IsClosedImmersion i] (hi : Function.Surjective i.base) : UniversalHomeomorphism i :=
-  (universalHomeomorphism_iff_integral_universallyInjective_surjective i).2
+    [IsClosedImmersion i] (hi : Function.Surjective i.base) : AlgebraicGeometry.UniversalHomeomorphism i :=
+  (AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective i).2
     ⟨inferInstance, inferInstance, ⟨hi⟩⟩
 
 /-- **Étale schemes over a thickening lift.** Let `i : S₀ ⟶ S` be a closed immersion which is
@@ -81,7 +81,7 @@ theorem exists_etale_pullback_iso_of_isClosedImmersion_of_surjective (i : S₀ �
     ∃ (V : Scheme.{u}) (q : V ⟶ S) (_ : Etale q) (e : pullback q i ≅ U),
       e.hom ≫ p = pullback.snd q i := by
   have : Etale p := hp
-  have : UniversalHomeomorphism i :=
+  have : AlgebraicGeometry.UniversalHomeomorphism i :=
     universalHomeomorphism_of_isClosedImmersion_of_surjective i hi
   obtain ⟨𝒲, V, g, hg, hiso⟩ :=
     exists_etale_openCover_isomorphic_pullback_of_isClosedImmersion.{u, u} i p
@@ -106,7 +106,7 @@ theorem etalePullback_isEquivalence_of_surjective_isClosedImmersion (i : S₀ �
     (show S.Etale ⥤ S₀.Etale from
       MorphismProperty.Over.pullback
         (@Etale : MorphismProperty Scheme.{u}) ⊤ i).IsEquivalence :=
-  have : UniversalHomeomorphism i :=
+  have : AlgebraicGeometry.UniversalHomeomorphism i :=
     universalHomeomorphism_of_isClosedImmersion_of_surjective i hi
   etalePullback_isEquivalence_of_forall_exists_pullback_iso i
     (exists_etale_pullback_iso_of_isClosedImmersion_of_surjective i hi)

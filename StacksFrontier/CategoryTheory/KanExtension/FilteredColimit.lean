@@ -24,7 +24,8 @@ content of Stacks 0FWY, assembled in `StacksFrontier.CategoryTheory.KanExtension
 
 @[expose] public section
 
-open CategoryTheory Category Limits ObjectProperty
+namespace Stacks
+open _root_.CategoryTheory Category Limits ObjectProperty
 
 universe w v v' u u'
 
@@ -196,3 +197,4 @@ theorem hasPointwiseLeftKanExtension_ι [HasFilteredColimitsOfSize.{w, w} D]
 end ObjectProperty
 
 end CategoryTheory
+end Stacks

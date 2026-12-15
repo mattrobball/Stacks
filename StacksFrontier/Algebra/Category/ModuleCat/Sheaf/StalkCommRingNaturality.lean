@@ -63,7 +63,7 @@ naturality squares pasted together.  It is recorded because the coefficient comp
 set-valued one, where naturality of an isomorphism of stalk functors is available. -/
 theorem commRingFiber_map_ringStalkComparison
     (z : (Φ.sheafFiber (A := Type w)).obj
-      (Sheaf.ringSheaf ((sheafCompose J (forget₂ CommRingCat.{w} RingCat.{w})).obj O))) :
+      (CategoryTheory.Sheaf.ringSheaf ((sheafCompose J (forget₂ CommRingCat.{w} RingCat.{w})).obj O))) :
     ((Φ.sheafFiber (A := CommRingCat.{w})).map α).hom
         ((Stacks.commRingPresheafFiberIso Φ O.obj).ringCatIsoToRingEquiv
           (ringStalkComparison Φ

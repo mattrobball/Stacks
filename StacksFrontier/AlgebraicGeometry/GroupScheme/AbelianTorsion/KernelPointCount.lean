@@ -50,7 +50,7 @@ variable {k : Type u} [Field k] (A : Over (Spec (.of k))) [GrpObj A]
 fibre of `[d]` over the unit point. -/
 noncomputable def kernelPointsEquivSections (d : ℤ) :
     {p : 𝟙_ (Over (Spec (.of k))) ⟶ A // p ≫ (𝟙 A : A ⟶ A) ^ d = η[A]} ≃
-      {σ : Spec (.of k) ⟶ pullback ((𝟙 A : A ⟶ A) ^ d).left (η[A]).left //
+      {σ : Spec (.of k) ⟶ Limits.pullback ((𝟙 A : A ⟶ A) ^ d).left (η[A]).left //
         σ ≫ pullback.snd ((𝟙 A : A ⟶ A) ^ d).left (η[A]).left = 𝟙 _} where
   toFun p := ⟨pullback.lift p.val.left (𝟙 _) (by
       rw [Category.id_comp, ← Over.comp_left, p.property]), pullback.lift_snd _ _ _⟩

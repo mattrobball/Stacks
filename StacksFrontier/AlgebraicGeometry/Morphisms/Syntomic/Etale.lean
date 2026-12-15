@@ -39,14 +39,16 @@ presentation are then inherited from the corresponding properties of syntomic mo
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of schemes which is étale at a point is syntomic at that point. -/
-lemma syntomicAt_of_etaleAt {X S : Scheme.{u}} (f : X ⟶ S) (x : X) (h : EtaleAt f x) :
+lemma syntomicAt_of_etaleAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) (h : EtaleAt f x) :
     SyntomicAt f x := by
   obtain ⟨U, hU, hx, V, hV, hUV, hEtale⟩ := h
   refine ⟨⟨U, hU⟩, hx, ⟨V, hV⟩, hUV, ?_⟩
@@ -56,27 +58,28 @@ lemma syntomicAt_of_etaleAt {X S : Scheme.{u}} (f : X ⟶ S) (x : X) (h : EtaleA
 
 /-- An étale morphism of schemes is syntomic. -/
 @[stacks 02GQ]
-lemma syntomic_of_etale {X S : Scheme.{u}} (f : X ⟶ S) [Etale f] : Syntomic f := fun x =>
+lemma syntomic_of_etale {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Etale f] : Syntomic f := fun x =>
   syntomicAt_of_etaleAt f x ((etale_iff_forall_etaleAt f).mp inferInstance x)
 
 /-- An étale morphism of schemes is locally of finite presentation. -/
 @[stacks 02GR]
-lemma locallyOfFinitePresentation_of_etale {X S : Scheme.{u}} (f : X ⟶ S) [Etale f] :
-    LocallyOfFinitePresentation f :=
+lemma locallyOfFinitePresentation_of_etale {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Etale f] :
+    AlgebraicGeometry.LocallyOfFinitePresentation f :=
   locallyOfFinitePresentation (syntomic_of_etale f)
 
 /-- An étale morphism of schemes is flat. -/
 @[stacks 02GS]
-lemma flat_of_etale {X S : Scheme.{u}} (f : X ⟶ S) [Etale f] : Flat f :=
+lemma flat_of_etale {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Etale f] : AlgebraicGeometry.Flat f :=
   flat (syntomic_of_etale f)
 
 /-- Every étale covering family is a syntomic covering family, an étale morphism of schemes being
 syntomic. -/
 theorem Scheme.etalePrecoverage_le_syntomicPrecoverage :
-    Scheme.etalePrecoverage.{u} ≤
-      Scheme.precoverage (@Syntomic.{u} : MorphismProperty Scheme.{u}) :=
-  Scheme.precoverage_mono fun _ _ f hf ↦
-    have : Etale f := hf
+    AlgebraicGeometry.Scheme.etalePrecoverage.{u} ≤
+      AlgebraicGeometry.Scheme.precoverage (@Syntomic.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+  AlgebraicGeometry.Scheme.precoverage_mono fun _ _ f hf ↦
+    have : AlgebraicGeometry.Etale f := hf
     syntomic_of_etale f
 
 end AlgebraicGeometry
+end Stacks

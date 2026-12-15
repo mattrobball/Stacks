@@ -82,14 +82,16 @@ variable, `sheafTensorObjAdditive`, is the wrong one.
 * [Stacks Project, Tag 0G0E](https://stacks.math.columbia.edu/tag/0G0E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.DerivedTensor.RingedSite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 -- Tensoring with a fixed module in the *first* variable is additive.  The declaration is
 -- `AlgebraicGeometry.sheafTensorFlipObjAdditive` of
@@ -100,7 +102,7 @@ attribute [local instance] Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTenso
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable (W : Scheme.{u})
+variable (W : AlgebraicGeometry.Scheme.{u})
 
 /-- **The cohomology of a derived tensor product with a flat module in degree zero**:
 
@@ -160,3 +162,4 @@ theorem isGE_tensorSingleFlat (K : DerivedCategory W.Modules) (N : W.Modules)
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -38,19 +38,21 @@ along `f ≫ g`.
   `AlgebraicGeometry.SmallEtale.compChartInclusion_naturality` — both are natural in `W`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Chart
 
 variable (B : BigEtaleSite.{u}) {X Y Z X' Y' : B.Scheme}
   (f : X ⟶ Y) (g : Y ⟶ Z) (jX : X' ⟶ X) (jY : Y' ⟶ Y) (f' : X' ⟶ Y')
-  [IsOpenImmersion (B.inclusion.map jX)] [IsOpenImmersion (B.inclusion.map jY)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jX)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jY)]
 
 /-- The object `W ×_Z Y'` of the small étale site of `Y`, through the open immersion `jY`. -/
 public abbrev compChartBase (W : SmallEtale B Z.obj Z.property) :
@@ -67,7 +69,7 @@ public def compChartMap (sq : f' ≫ jY = jX ≫ f) (W : SmallEtale B Z.obj Z.pr
       rw [(isPullback_fiberProjection B (jX ≫ f ≫ g) W).w, Category.assoc,
         reassoc_of% sq])
 
-omit [IsOpenImmersion (B.inclusion.map jX)] [IsOpenImmersion (B.inclusion.map jY)] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jX)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jY)] in
 /-- The chart map `W ×_Z X' ⟶ W ×_Z Y'` commutes with the projections to `W`. -/
 @[reassoc (attr := simp)]
 public theorem compChartMap_fst (sq : f' ≫ jY = jX ≫ f) (W : SmallEtale B Z.obj Z.property) :
@@ -75,7 +77,7 @@ public theorem compChartMap_fst (sq : f' ≫ jY = jX ≫ f) (W : SmallEtale B Z.
       fiberProjection B (jX ≫ f ≫ g) W :=
   IsPullback.lift_fst _ _ _ _
 
-omit [IsOpenImmersion (B.inclusion.map jX)] [IsOpenImmersion (B.inclusion.map jY)] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jX)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jY)] in
 /-- The chart map `W ×_Z X' ⟶ W ×_Z Y'` lies over `f' : X' ⟶ Y'`. -/
 @[reassoc (attr := simp)]
 public theorem compChartMap_snd (sq : f' ≫ jY = jX ≫ f) (W : SmallEtale B Z.obj Z.property) :
@@ -83,7 +85,7 @@ public theorem compChartMap_snd (sq : f' ≫ jY = jX ≫ f) (W : SmallEtale B Z.
       (baseChange B (jX ≫ f ≫ g) W).obj.hom ≫ f' :=
   IsPullback.lift_snd _ _ _ _
 
-omit [IsOpenImmersion (B.inclusion.map jX)] [IsOpenImmersion (B.inclusion.map jY)] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jX)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jY)] in
 /-- The chart square `W ×_Z X' ⟶ W ×_Z Y'` over `X' ⟶ Y'` is cartesian. -/
 public theorem isPullback_compChartMap (sq : f' ≫ jY = jX ≫ f)
     (W : SmallEtale B Z.obj Z.property) :
@@ -94,7 +96,7 @@ public theorem isPullback_compChartMap (sq : f' ≫ jY = jX ≫ f)
   rw [compChartMap_fst, show f' ≫ jY ≫ g = jX ≫ f ≫ g by rw [reassoc_of% sq]]
   exact isPullback_fiberProjection B (jX ≫ f ≫ g) W
 
-omit [IsOpenImmersion (B.inclusion.map jX)] [IsOpenImmersion (B.inclusion.map jY)] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jX)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jY)] in
 /-- The composite chart square, over `f : X ⟶ Y`, is cartesian. -/
 public theorem isPullback_compChartMap_comp (sq : f' ≫ jY = jX ≫ f)
     (hsq : IsPullback f' jX jY f) (W : SmallEtale B Z.obj Z.property) :
@@ -147,7 +149,7 @@ public def compChartIso (sq : f' ≫ jY = jX ≫ f) (hsq : IsPullback f' jX jY f
   haveI := isIso_compChartHom B g sq hsq W
   asIso (compChartHom B g sq W)
 
-omit [IsOpenImmersion (B.inclusion.map jX)] [IsOpenImmersion (B.inclusion.map jY)] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jX)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jY)] in
 /-- The chart morphism is natural in the test object. -/
 @[reassoc]
 public theorem compChartMap_naturality (sq : f' ≫ jY = jX ≫ f)
@@ -224,10 +226,10 @@ public theorem compChartInclusion_toScheme (sq : f' ≫ jY = jX ≫ f)
 /-- The chart inclusion is an open immersion. -/
 public theorem isOpenImmersion_compChartInclusion (sq : f' ≫ jY = jX ≫ f)
     (hsq : IsPullback f' jX jY f) (W : SmallEtale B Z.obj Z.property) :
-    IsOpenImmersion ((SmallEtale.toScheme B X.obj X.property).map
+    AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B X.obj X.property).map
       (compChartInclusion B g sq hsq W)) := by
   rw [compChartInclusion_toScheme]
-  exact MorphismProperty.comp_mem @IsOpenImmersion _ _ (IsOpenImmersion.of_isIso _)
+  exact MorphismProperty.comp_mem @AlgebraicGeometry.IsOpenImmersion _ _ (AlgebraicGeometry.IsOpenImmersion.of_isIso _)
     (openBaseChangeHom_isOpenImmersion B jX (f ≫ g) W)
 
 /-- The inverse image under the chart inclusion of the image of a subset of `W ×_Z X'` in
@@ -243,8 +245,8 @@ public theorem compChartInclusion_preimage_image (sq : f' ≫ jY = jX ≫ f)
   set e := (SmallEtale.toScheme B X.obj X.property).mapIso (compChartIso B g sq hsq W)
   have hinj : Function.Injective (openBaseChangeHom B jX (f ≫ g) W) :=
     (openBaseChangeHom B jX (f ≫ g) W).isOpenEmbedding.injective
-  have hinv (y) : e.hom (e.inv y) = y := by rw [← Scheme.Hom.comp_apply, e.inv_hom_id]; rfl
-  have hinv' (x) : e.inv (e.hom x) = x := by rw [← Scheme.Hom.comp_apply, e.hom_inv_id]; rfl
+  have hinv (y) : e.hom (e.inv y) = y := by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, e.inv_hom_id]; rfl
+  have hinv' (x) : e.inv (e.hom x) = x := by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, e.hom_inv_id]; rfl
   refine Eq.trans ?_ (congrFun (Set.image_eq_preimage_of_inverse hinv' hinv) T).symm
   exact congrArg (e.inv ⁻¹' ·) (Set.preimage_image_eq T hinj)
 
@@ -253,3 +255,4 @@ end Chart
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

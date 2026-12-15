@@ -47,10 +47,11 @@ which `AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex` is stated.
 * [Stacks Project, Tag 0A77](https://stacks.math.columbia.edu/tag/0A77)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite StrictlyPerfect
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite StrictlyPerfect
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -59,11 +60,12 @@ section StandardModel
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- **Rigidity of the diagonal condition.** If `R ℰom(𝒪_X, L pr₁^*K|_W) ≅ 𝒪_X[0]` and `ξ` is a
 free generator of `Hom(Δ_*𝒪_X, L pr₁^*K|_W)` over `End(Δ_*𝒪_X)`, then `ξ` defines an
 isomorphism `Δ_*𝒪_X ≅ R SheafHom_{𝒪_W}(Δ_*𝒪_X, L pr₁^*K|_W)`. -/
-theorem DiagonalOpen.isIso_diagonalAction_of_generator {X S : Scheme.{u}} {f : X ⟶ S}
+theorem DiagonalOpen.isIso_diagonalAction_of_generator {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     (D : DiagonalOpen f) (K : DerivedCategory X.Modules)
     (h : Nonempty (D.diagonalExactSupport K ≅ structureSingle X))
     (ξ : D.diagonalObject ⟶ D.derivedPullbackProj K)
@@ -79,7 +81,7 @@ theorem DiagonalOpen.isIso_diagonalAction_of_generator {X S : Scheme.{u}} {f : X
 `Δ_* ⊣ R ℰom(𝒪_X, -)` of Stacks 0A76 defines an isomorphism
 `Δ_*𝒪_X ≅ R SheafHom_{𝒪_W}(Δ_*𝒪_X, L pr₁^*K|_W)`, which is the remark after Stacks 0E2T read
 through Stacks 0A77. -/
-theorem DiagonalOpen.isIso_diagonalAction_diagonalGenerator {X S : Scheme.{u}} {f : X ⟶ S}
+theorem DiagonalOpen.isIso_diagonalAction_diagonalGenerator {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     (D : DiagonalOpen f) (K : DerivedCategory X.Modules)
     (e : D.diagonalExactSupport K ≅ structureSingle X) :
     IsIso (D.diagonalAction K (D.diagonalGenerator K e)) :=
@@ -88,21 +90,21 @@ theorem DiagonalOpen.isIso_diagonalAction_diagonalGenerator {X S : Scheme.{u}} {
 
 /-- If `R ℰom(𝒪_X, L pr₁^*K|_W) ≅ 𝒪_X[0]`, some `ξ : Δ_*𝒪_X ⟶ L pr₁^*K|_W` defines an
 isomorphism `Δ_*𝒪_X ≅ R SheafHom_{𝒪_W}(Δ_*𝒪_X, L pr₁^*K|_W)`. -/
-theorem DiagonalOpen.exists_isIso_diagonalAction {X S : Scheme.{u}} {f : X ⟶ S}
+theorem DiagonalOpen.exists_isIso_diagonalAction {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     (D : DiagonalOpen f) (K : DerivedCategory X.Modules)
     (h : Nonempty (D.diagonalExactSupport K ≅ structureSingle X)) :
     ∃ ξ : D.diagonalObject ⟶ D.derivedPullbackProj K, IsIso (D.diagonalAction K ξ) :=
   let ⟨e⟩ := h
   ⟨D.diagonalGenerator K e, D.isIso_diagonalAction_diagonalGenerator K e⟩
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Relative dualizing complexes exist for a morphism of affine schemes**, relative to any open
 `W ⊆ X ×_S X` through which the diagonal factors as a closed immersion: the first step of the
 proof of Stacks 0E2X, with `K = K_A^~` for a relative dualizing complex `K_A` of
 `Γ(S, ⊤) → Γ(X, ⊤)` (Stacks 0E2F). -/
-theorem exists_isRelativeDualizingComplex_of_isAffine (g : X ⟶ S) [IsAffine X] [IsAffine S]
-    [Flat g] [LocallyOfFinitePresentation g] (D : DiagonalOpen g) :
+theorem exists_isRelativeDualizingComplex_of_isAffine (g : X ⟶ S) [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S]
+    [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFinitePresentation g] (D : DiagonalOpen g) :
     ∃ (K : DerivedCategory X.Modules) (ξ : D.diagonalObject ⟶ D.derivedPullbackProj K),
       IsRelativeDualizingComplex g
         (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
@@ -127,24 +129,24 @@ Stacks 0E2U. Being `V`-perfect is being `S`-perfect, and `U ×_V U = U ×_S U`.
 
 `S`-perfectness is read at the derived tensor product of Stacks 06YU on the open subspaces of
 `(U, f|_U⁻¹𝒪_S)`, as in Stacks 0DI2 and Stacks 0E2U. -/
-theorem exists_isRelativeDualizingComplex_chart {Y : Scheme.{u}} (f : Y ⟶ S) [Flat f]
-    [LocallyOfFinitePresentation f] {U : Y.Opens} (hU : IsAffineOpen U) {V : S.Opens}
-    (hV : IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V) (D' : DiagonalOpen (U.ι ≫ f)) :
+theorem exists_isRelativeDualizingComplex_chart {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ S) [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] {U : Y.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : S.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V) (D' : DiagonalOpen (U.ι ≫ f)) :
     ∃ (K : DerivedCategory (OXMod.{u, u} U.toScheme.toRingedSpace))
       (ξ : D'.diagonalObject ⟶ D'.derivedPullbackProj K),
       IsRelativeDualizingComplex (U.ι ≫ f)
         (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
           (RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base)) D' K ξ := by
-  have : IsAffine U.toScheme := hU
-  have : IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
   let g := f.resLE V U hUV
-  suffices H : ∀ (h : U.toScheme ⟶ S) (hh : g ≫ V.ι = h) [Flat h] [LocallyOfFinitePresentation h]
+  suffices H : ∀ (h : U.toScheme ⟶ S) (hh : g ≫ V.ι = h) [AlgebraicGeometry.Flat h] [AlgebraicGeometry.LocallyOfFinitePresentation h]
       (D' : DiagonalOpen h), ∃ (K : DerivedCategory (OXMod.{u, u} U.toScheme.toRingedSpace))
         (ξ : D'.diagonalObject ⟶ D'.derivedPullbackProj K),
         IsRelativeDualizingComplex h
           (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
             (RingedSpace.inverseImage S.toRingedSpace h.base)) D' K ξ from
-    H _ (Scheme.Hom.resLE_comp_ι f hUV) D'
+    H _ (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hUV) D'
   rintro h rfl _ _ D'
   obtain ⟨K, ξ, hK⟩ := exists_isRelativeDualizingComplex_of_isAffine g D'.ofComp
   exact ⟨K, DiagonalOpen.exists_isRelativeDualizingComplex_of_ofComp _ _ D' K ξ hK
@@ -155,3 +157,4 @@ end AlgebraicGeometry.Scheme.Hom
 end StandardModel
 
 end
+end Stacks

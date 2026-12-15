@@ -54,6 +54,7 @@ two `Fin.append_left` / `Fin.append_right` simp lemmas.
 * [Stacks Project, Tag 07JW](https://stacks.math.columbia.edu/tag/07JW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace NaiveCotangent
@@ -211,3 +212,4 @@ end Diagram
 end NaiveCotangent
 
 end
+end Stacks

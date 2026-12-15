@@ -43,13 +43,16 @@ derivation.
   on homology.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category Limits
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits
 
 namespace ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 universe u
 
@@ -59,16 +62,16 @@ variable {A : Type u} [CommRing A]
 endomorphism of a short complex of `A`-modules becomes a morphism of short complexes. -/
 abbrev forgetToAddCommGrp (A : Type u) [CommRing A] :
     ModuleCat.{u} A ⥤ AddCommGrpCat.{u} :=
-  forget₂ (ModuleCat.{u} A) AddCommGrpCat
+  CategoryTheory.forget₂ (ModuleCat.{u} A) AddCommGrpCat
 
-variable (S : ShortComplex (ModuleCat.{u} A))
+variable (S : CategoryTheory.ShortComplex (ModuleCat.{u} A))
 
 /-- **The additive endomorphism of cycles induced by an additive endomorphism of `S`.** The
 operator `φ` is a morphism of the underlying short complexes of abelian groups, and the
 forgetful functor preserves cycles, so `φ` acts on `S.cycles`. -/
 def additiveCyclesMap (φ : S.map (forgetToAddCommGrp A) ⟶ S.map (forgetToAddCommGrp A)) :
     S.cycles →+ S.cycles :=
-  ((S.mapCyclesIso (forgetToAddCommGrp A)).inv ≫ cyclesMap φ ≫
+  ((S.mapCyclesIso (forgetToAddCommGrp A)).inv ≫ CategoryTheory.ShortComplex.cyclesMap φ ≫
     (S.mapCyclesIso (forgetToAddCommGrp A)).hom).hom
 
 /-- The induced operator on cycles is computed by the middle component of `φ`, through the
@@ -76,19 +79,19 @@ inclusion of cycles. -/
 lemma additiveCyclesMap_i
     (φ : S.map (forgetToAddCommGrp A) ⟶ S.map (forgetToAddCommGrp A)) (z : S.cycles) :
     S.iCycles (additiveCyclesMap S φ z) = φ.τ₂ (S.iCycles z) := by
-  have h : (S.mapCyclesIso (forgetToAddCommGrp A)).inv ≫ cyclesMap φ ≫
+  have h : (S.mapCyclesIso (forgetToAddCommGrp A)).inv ≫ CategoryTheory.ShortComplex.cyclesMap φ ≫
       (S.mapCyclesIso (forgetToAddCommGrp A)).hom ≫
         (forgetToAddCommGrp A).map S.iCycles =
       (forgetToAddCommGrp A).map S.iCycles ≫ φ.τ₂ := by
-    rw [mapCyclesIso_hom_iCycles, cyclesMap_i,
-      ← mapCyclesIso_hom_iCycles S (forgetToAddCommGrp A)]
-    simp only [assoc, Iso.inv_hom_id_assoc]
+    rw [CategoryTheory.ShortComplex.mapCyclesIso_hom_iCycles, CategoryTheory.ShortComplex.cyclesMap_i,
+      ← CategoryTheory.ShortComplex.mapCyclesIso_hom_iCycles S (forgetToAddCommGrp A)]
+    simp only [assoc, CategoryTheory.Iso.inv_hom_id_assoc]
   exact congr($h z)
 
 /-- **The additive endomorphism of homology induced by an additive endomorphism of `S`.** -/
 def additiveHomologyMap (φ : S.map (forgetToAddCommGrp A) ⟶ S.map (forgetToAddCommGrp A)) :
     S.homology →+ S.homology :=
-  ((S.mapHomologyIso (forgetToAddCommGrp A)).inv ≫ homologyMap φ ≫
+  ((S.mapHomologyIso (forgetToAddCommGrp A)).inv ≫ CategoryTheory.ShortComplex.homologyMap φ ≫
     (S.mapHomologyIso (forgetToAddCommGrp A)).hom).hom
 
 /-- The induced operator on homology sends the class of a cycle to the class of its image under
@@ -98,12 +101,12 @@ lemma additiveHomologyMap_π
     additiveHomologyMap S φ (S.homologyπ z) =
       S.homologyπ (additiveCyclesMap S φ z) := by
   have h : (forgetToAddCommGrp A).map S.homologyπ ≫
-        (S.mapHomologyIso (forgetToAddCommGrp A)).inv ≫ homologyMap φ ≫
+        (S.mapHomologyIso (forgetToAddCommGrp A)).inv ≫ CategoryTheory.ShortComplex.homologyMap φ ≫
           (S.mapHomologyIso (forgetToAddCommGrp A)).hom =
-      (S.mapCyclesIso (forgetToAddCommGrp A)).inv ≫ cyclesMap φ ≫
+      (S.mapCyclesIso (forgetToAddCommGrp A)).inv ≫ CategoryTheory.ShortComplex.cyclesMap φ ≫
         (S.mapCyclesIso (forgetToAddCommGrp A)).hom ≫
           (forgetToAddCommGrp A).map S.homologyπ := by
-    rw [π_comp_mapHomologyIso_inv_assoc, homologyπ_naturality_assoc,
+    rw [π_comp_mapHomologyIso_inv_assoc, CategoryTheory.ShortComplex.homologyπ_naturality_assoc,
       homologyπ_comp_mapHomologyIso_hom]
   exact congr($h z)
 
@@ -131,23 +134,23 @@ lemma additiveHomologyMap_leibniz
 /-- **Naturality of the induced operator on homology.** A morphism `k : S ⟶ T` of short complexes
 of `A`-modules intertwining two additive endomorphisms intertwines the operators they induce on
 homology. -/
-lemma additiveHomologyMap_naturality (T : ShortComplex (ModuleCat.{u} A))
+lemma additiveHomologyMap_naturality (T : CategoryTheory.ShortComplex (ModuleCat.{u} A))
     (φ : S.map (forgetToAddCommGrp A) ⟶ S.map (forgetToAddCommGrp A))
     (ψ : T.map (forgetToAddCommGrp A) ⟶ T.map (forgetToAddCommGrp A)) (k : S ⟶ T)
     (hk : φ ≫ (forgetToAddCommGrp A).mapShortComplex.map k =
       (forgetToAddCommGrp A).mapShortComplex.map k ≫ ψ)
     (x : S.homology) :
-    additiveHomologyMap T ψ (homologyMap k x) = homologyMap k (additiveHomologyMap S φ x) := by
-  have h : (forgetToAddCommGrp A).map (homologyMap k) ≫
-        (T.mapHomologyIso (forgetToAddCommGrp A)).inv ≫ homologyMap ψ ≫
+    additiveHomologyMap T ψ (CategoryTheory.ShortComplex.homologyMap k x) = CategoryTheory.ShortComplex.homologyMap k (additiveHomologyMap S φ x) := by
+  have h : (forgetToAddCommGrp A).map (CategoryTheory.ShortComplex.homologyMap k) ≫
+        (T.mapHomologyIso (forgetToAddCommGrp A)).inv ≫ CategoryTheory.ShortComplex.homologyMap ψ ≫
           (T.mapHomologyIso (forgetToAddCommGrp A)).hom =
-      (S.mapHomologyIso (forgetToAddCommGrp A)).inv ≫ homologyMap φ ≫
+      (S.mapHomologyIso (forgetToAddCommGrp A)).inv ≫ CategoryTheory.ShortComplex.homologyMap φ ≫
         (S.mapHomologyIso (forgetToAddCommGrp A)).hom ≫
-          (forgetToAddCommGrp A).map (homologyMap k) := by
-    rw [mapHomologyIso_inv_naturality_assoc, ← assoc (homologyMap _), ← homologyMap_comp,
-      ← hk, homologyMap_comp]
+          (forgetToAddCommGrp A).map (CategoryTheory.ShortComplex.homologyMap k) := by
+    rw [CategoryTheory.ShortComplex.mapHomologyIso_inv_naturality_assoc, ← assoc (CategoryTheory.ShortComplex.homologyMap _), ← CategoryTheory.ShortComplex.homologyMap_comp,
+      ← hk, CategoryTheory.ShortComplex.homologyMap_comp]
     simp only [assoc]
-    rw [mapHomologyIso_hom_naturality]
+    rw [CategoryTheory.ShortComplex.mapHomologyIso_hom_naturality]
   exact congr($h x)
 
 end ShortComplex
@@ -155,3 +158,4 @@ end ShortComplex
 end CategoryTheory
 
 end
+end Stacks

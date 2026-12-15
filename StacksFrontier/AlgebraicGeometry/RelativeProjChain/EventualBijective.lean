@@ -324,7 +324,7 @@ denominators and applying `mk_eq_zero_of_map_mk_eq_zero` makes `m / s` vanish at
 public theorem eq_zero_of_fibreMap_eq_zero (ψ : 𝒜 →+*ᵍ ℬ) {N : ℕ}
     (hN : ∀ d, N ≤ d → Function.Bijective (GradedRingHom.gradedAddHom ψ d))
     (n : ℤ) (U : (AlgebraicGeometry.Proj 𝒜).Opens)
-    (a : (twistingSheaf 𝒜 n).val.obj (op U)) (x : ↥(unop (op U)))
+    (a : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op U)) (x : ↥(unop (op U)))
     {y : ProjectiveSpectrum ℬ}
     (hxy : (x.val : ProjectiveSpectrum 𝒜).asHomogeneousIdeal = y.asHomogeneousIdeal.comap ψ)
     (hval : fibreMap 𝒜 ℬ ψ x.val y hxy (a.val x) = 0) :
@@ -338,11 +338,11 @@ public theorem eq_zero_of_fibreMap_eq_zero (ψ : 𝒜 →+*ᵍ ℬ) {N : ℕ}
   refine hax.trans ?_
   by_cases hk : 0 ≤ (k : ℤ) + n
   · have hmk : m ∈ 𝒜 ((k : ℤ) + n).toNat := by
-      simpa [twistGrading, integerGrading, hk] using hm
+      simpa [AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading, AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading, hk] using hm
     exact mk_eq_zero_of_mk_one_eq_zero m ⟨s, hsx⟩
       (mk_eq_zero_of_map_mk_eq_zero 𝒜 ℬ ψ hN x.val y hxy hmk
         (mk_one_eq_zero_of_mk_eq_zero (ψ m) ⟨ψ s, hψs⟩ hψvanish))
-  · rw [show m = 0 by simpa [twistGrading, integerGrading, hk] using hm, LocalizedModule.zero_mk]
+  · rw [show m = 0 by simpa [AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading, AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading, hk] using hm, LocalizedModule.zero_mk]
 
 /-- **The adjoint form of the comparison map on twists has trivial kernel on sections** when `ψ`
 is bijective in all large degrees and the induced morphism of schemes is surjective: surjectivity
@@ -351,7 +351,7 @@ public theorem eq_zero_of_twistPushforwardMap_app_eq_zero (ψ : 𝒜 →+*ᵍ �
     (hN : ∀ d, N ≤ d → Function.Bijective (GradedRingHom.gradedAddHom ψ d))
     (hsurj : Function.Surjective (mapHom 𝒜 ℬ ψ).base)
     (n : ℤ) (U : (AlgebraicGeometry.Proj 𝒜).Opens)
-    (a : (twistingSheaf 𝒜 n).val.obj (op U))
+    (a : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op U))
     (ha : ((twistPushforwardMap 𝒜 ℬ ψ n).val.app (op U)).hom' a = 0) : a = 0 := by
   refine Subtype.ext (funext fun x => ?_)
   obtain ⟨z₀, hz₀⟩ := hsurj x.val
@@ -364,7 +364,7 @@ public theorem eq_zero_of_twistPushforwardMap_app_eq_zero (ψ : 𝒜 →+*ᵍ �
   have hval : twistFibreMap 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ zz)
       (a.val ⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ zz), liftPt_mem 𝒜 ℬ ψ zz⟩) = 0 :=
     (twistPushforwardMap_app_val 𝒜 ℬ ψ n (op U) a zz).symm.trans
-      (congrArg (fun t : (twistingSheaf ℬ n).val.obj
+      (congrArg (fun t : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℬ n).val.obj
         (op ((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U))) => t.val zz) ha)
   have hpt : (⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ zz), liftPt_mem 𝒜 ℬ ψ zz⟩ :
       ↥(unop (op U))) = x := Subtype.ext hz₀
@@ -400,18 +400,18 @@ public theorem isIso_projMapData_twistMap_of_eventually_bijective (ψ : 𝒜 →
     exact sub_eq_zero.mp (eq_zero_of_twistPushforwardMap_app_eq_zero 𝒜 ℬ ψ hN hsurj n W.unop
       (p - q) hz)
   have hunit : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction (mapHom 𝒜 ℬ ψ)).unit.app
-      (twistingSheaf 𝒜 n)) :=
-    isIso_pullbackPushforwardAdjunction_unit_app (mapHom 𝒜 ℬ ψ) (twistingSheaf 𝒜 n)
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)) :=
+    isIso_pullbackPushforwardAdjunction_unit_app (mapHom 𝒜 ℬ ψ) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)
   have hmonoComp : Mono ((Scheme.Modules.pullbackPushforwardAdjunction (mapHom 𝒜 ℬ ψ)).unit.app
-      (twistingSheaf 𝒜 n) ≫
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
         (Scheme.Modules.pushforward (mapHom 𝒜 ℬ ψ)).map (twistMap 𝒜 ℬ ψ n)) := by
     have hisoApp : IsIso ((Scheme.Modules.restrictFunctorIsoPullback
-        (mapDomain 𝒜 ℬ ψ).ι).hom.app (twistingSheaf ℬ n)) :=
+        (mapDomain 𝒜 ℬ ψ).ι).hom.app (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℬ n)) :=
       ((Scheme.Modules.restrictFunctorIsoPullback (mapDomain 𝒜 ℬ ψ).ι).app
-        (twistingSheaf ℬ n)).isIso_hom
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℬ n)).isIso_hom
     have hisoPush : IsIso ((Scheme.Modules.pushforward (mapHom 𝒜 ℬ ψ)).map
         ((Scheme.Modules.restrictFunctorIsoPullback (mapDomain 𝒜 ℬ ψ).ι).hom.app
-          (twistingSheaf ℬ n))) :=
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℬ n))) :=
       Functor.map_isIso _ _
     rw [unit_comp_map_twistMap 𝒜 ℬ ψ n]
     exact mono_comp' hmonoAdj (IsIso.mono_of_iso _)

@@ -19,7 +19,7 @@ sheaf of the target to the structure sheaf of the source, i.e. `f^*O_D ≅ O_C`.
 
 @[expose] public section
 
-open CategoryTheory Limits Opposite CategoryTheory.Sheaf AlgebraicGeometry
+open CategoryTheory Limits Opposite CategoryTheory.Sheaf _root_.Stacks.AlgebraicGeometry
 
 universe w w' v u v' u'
 
@@ -31,7 +31,7 @@ corepresent one functor `F` by `Y` and `Y'`, then composing the comparison isomo
 
 `(e.uniqueUpToIso e').hom ≫ q = e.homEquiv.symm (e'.homEquiv q)`. -/
 @[ega "0 8.1.11" "partial"]
-theorem uniqueUpToIso_hom_comp {C : Type u} [Category.{v} C] {F : C ⥤ Type v} {Y Y' : C}
+theorem _root_.Stacks.CategoryTheory.Functor.CorepresentableBy.uniqueUpToIso_hom_comp {C : Type u} [Category.{v} C] {F : C ⥤ Type v} {Y Y' : C}
     (e : F.CorepresentableBy Y) (e' : F.CorepresentableBy Y') {Z : C} (q : Y' ⟶ Z) :
     (e.uniqueUpToIso e').hom ≫ q = e.homEquiv.symm (e'.homEquiv q) := by
   rw [Functor.CorepresentableBy.uniqueUpToIso_hom]
@@ -61,11 +61,11 @@ noncomputable def pushforwardModulesUnitHomEquiv (f : RingedToposHom X Y)
     (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ⟶
         (pushforwardModules f).obj N) ≃
       (⊤_ (Sheaf X.J (Type w)) ⟶
-        moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) :=
-  (unitTerminalHomEquiv (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+        CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) :=
+  (CategoryTheory.Sheaf.unitTerminalHomEquiv (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
       ((pushforwardModules f).obj N)).trans
     (f.toToposHom.pushforwardTerminalHomEquiv
-      (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N))
+      (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N))
 
 omit [HasWeakSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] in
 /-- `pushforwardModulesUnitHomEquiv` is natural in the sheaf of modules. -/
@@ -75,14 +75,14 @@ lemma pushforwardModulesUnitHomEquiv_comp (f : RingedToposHom X Y)
       (pushforwardModules f).obj N) :
     pushforwardModulesUnitHomEquiv f N' (b ≫ (pushforwardModules f).map q) =
       pushforwardModulesUnitHomEquiv f N b ≫
-        (moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map q :=
+        (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map q :=
   (congrArg (f.toToposHom.pushforwardTerminalHomEquiv
-        (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N'))
-      (unitTerminalHomEquiv_comp (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) b
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N'))
+      (CategoryTheory.Sheaf.unitTerminalHomEquiv_comp (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) b
         ((pushforwardModules f).map q))).trans
     (MorphismOfTopoi.pushforwardTerminalHomEquiv_comp f.toToposHom
-      ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map q)
-      (unitTerminalHomEquiv (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map q)
+      (CategoryTheory.Sheaf.unitTerminalHomEquiv (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
         ((pushforwardModules f).obj N) b))
 
 /-- The pullback of the free sheaf of modules of rank one over `O_D` corepresents the functor
@@ -95,15 +95,15 @@ noncomputable def pullbackModulesObjUnitCorepresentableBy (f : RingedToposHom X 
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) where
   homEquiv {N} := ((pullbackAdjPushforwardModules f).homEquiv _ N).trans
     ((pushforwardModulesUnitHomEquiv f N).trans
-      (unitTerminalHomEquiv (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N).symm)
+      (CategoryTheory.Sheaf.unitTerminalHomEquiv (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N).symm)
   homEquiv_comp {N N'} q h :=
-    (congrArg (fun t ↦ (unitTerminalHomEquiv (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N').symm
+    (congrArg (fun t ↦ (CategoryTheory.Sheaf.unitTerminalHomEquiv (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N').symm
         (pushforwardModulesUnitHomEquiv f N' t))
       ((pullbackAdjPushforwardModules f).homEquiv_naturality_right h q)).trans
-      ((congrArg (unitTerminalHomEquiv (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N').symm
+      ((congrArg (CategoryTheory.Sheaf.unitTerminalHomEquiv (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N').symm
           (pushforwardModulesUnitHomEquiv_comp f q
             ((pullbackAdjPushforwardModules f).homEquiv _ N h))).trans
-        (unitTerminalHomEquiv_symm_comp (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+        (CategoryTheory.Sheaf.unitTerminalHomEquiv_symm_comp (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
           (pushforwardModulesUnitHomEquiv f N
             ((pullbackAdjPushforwardModules f).homEquiv _ N h)) q))
 
@@ -129,7 +129,7 @@ theorem pullbackModulesObjUnitIso_hom_comp (f : RingedToposHom X Y)
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ⟶ N) :
     (pullbackModulesObjUnitIso f).hom ≫ q
       = (pullbackModulesObjUnitCorepresentableBy f).homEquiv q :=
-  Functor.CorepresentableBy.uniqueUpToIso_hom_comp _ _ q
+  CategoryTheory.Functor.CorepresentableBy.uniqueUpToIso_hom_comp _ _ q
 
 end Stacks.Sheaves.RingedToposModules
 

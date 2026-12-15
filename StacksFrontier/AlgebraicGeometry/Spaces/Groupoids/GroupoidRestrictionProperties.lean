@@ -88,15 +88,17 @@ are already registered elsewhere in this library. The declarations are left unre
 * [Stacks Project, Tag 02X2](https://stacks.math.columbia.edu/tag/02X2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {Bs : AlgebraicSpaces C S hS}
 
 /-- The second projection of a fibre product of algebraic spaces has any base-change-stable
@@ -153,7 +155,7 @@ public theorem prop_restrictionTarget
 category of algebraic spaces over `S`. This is `Stacks 03XG` with the algebraicity of the three
 objects supplied by the objects themselves. -/
 public theorem isLocallyOfFiniteType_isStableUnderComposition
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S) :
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S) :
     MorphismProperty.IsStableUnderComposition
       (fun ⦃F G : AlgebraicSpaces C S hS⦄ (f : F ⟶ G) =>
         Space.IsLocallyOfFiniteType C S hS f.hom) :=
@@ -164,7 +166,7 @@ public theorem isLocallyOfFiniteType_isStableUnderComposition
 of the category of algebraic spaces over `S`. This is `Stacks 03XQ` with the algebraicity of the
 three objects supplied by the objects themselves. -/
 public theorem isLocallyOfFinitePresentation_isStableUnderComposition
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S) :
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S) :
     MorphismProperty.IsStableUnderComposition
       (fun ⦃F G : AlgebraicSpaces C S hS⦄ (f : F ⟶ G) =>
         Space.IsLocallyOfFinitePresentation C S hS f.hom) :=
@@ -240,3 +242,4 @@ public theorem isFlat_restrictionTarget
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

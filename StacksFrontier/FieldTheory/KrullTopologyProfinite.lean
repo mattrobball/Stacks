@@ -23,6 +23,7 @@ characterisation of the Krull topology that the statement uses as its definition
 
 @[expose] public section
 
+namespace Stacks
 namespace krullTopology
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
@@ -75,3 +76,4 @@ theorem isGreatest_and_continuous_and_profinite [IsGalois K L] :
   · exact continuous_krullTopology <| (continuous_action_iff f).mp hf
 
 end krullTopology
+end Stacks

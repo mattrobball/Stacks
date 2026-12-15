@@ -72,9 +72,10 @@ one of `AlgebraicGeometry.isZero_cohomologyOverField_iff_isZero_hgroup`, read th
 * [Stacks Project, Tag 01Y1](https://stacks.math.columbia.edu/tag/01Y1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules (nonvanishingOpen nonvanishingLocus)
 open Stacks.SheafOfModules.Invertible (tensorPower tensorPower_isInvertible)
 open Stacks.Cohomology.TwistedGradedModule (twist)
@@ -82,31 +83,32 @@ open Stacks.Cohomology.TwistedGradedModule (twist)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **A section of an invertible module on a proper curve with nonempty affine nonvanishing open
 makes that module ample.** This is the criterion of [Stacks, Tag 0B5P] fed by the `H¹` vanishing
 of `../SectionPowerCohomology/CurveVanishing.lean`, which the section supplies for every
 quasi-coherent sheaf of ideals. -/
-public theorem isAmple_of_isAffineOpen_nonvanishingOpen_of_isCurve [IsCurve k f] [IsProper f]
+public theorem isAmple_of_isAffineOpen_nonvanishingOpen_of_isCurve [IsCurve k f] [AlgebraicGeometry.IsProper f]
     (P : X.Modules)
     [hP : SheafOfModules.IsInvertible X.toRingedSpace.presheaf
       (structureSheafRing X.toRingedSpace).property P]
     (s : P.sections)
     (hne : ∃ x : X, x ∈ nonvanishingLocus (X := X.toRingedSpace) P s)
-    (hU : IsAffineOpen (nonvanishingOpen (X := X.toRingedSpace) P s)) :
+    (hU : AlgebraicGeometry.IsAffineOpen (nonvanishingOpen (X := X.toRingedSpace) P s)) :
     Scheme.Modules.IsAmple X P := by
-  have _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have _ : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have _ : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
+  have _ : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have _ : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have _ : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   have _ : Stacks.SheafOfModules.IsInvertible X.presheaf
       (structureSheafRing X.toRingedSpace).property P :=
     Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ P hP
   have hdim : topologicalKrullDim X ≤ 1 := le_of_eq (IsCurve.topologicalKrullDim_eq_one f)
   refine Scheme.Modules.isAmple_of_forall_isZero_h1_quasicoherentIdeal P
     fun J ι hmono hJ => ?_
-  have hJcoh : _root_.SheafOfModules.IsCoherent J :=
+  have hJcoh : Root.SheafOfModules.IsCoherent J :=
     @Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_mono X _
       (SheafOfModules.unit (structureSheafRing X.toRingedSpace)) J
       (Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X) hJ ι hmono
@@ -120,7 +122,7 @@ public theorem isAmple_of_isAffineOpen_nonvanishingOpen_of_isCurve [IsCurve k f]
 module itself ample.** The power is ample by
 `AlgebraicGeometry.isAmple_of_isAffineOpen_nonvanishingOpen_of_isCurve`, and ampleness descends
 along positive tensor powers by [Stacks, Tag 01PT]. -/
-public theorem isAmple_of_exists_tensorPower_section_of_isCurve [IsCurve k f] [IsProper f]
+public theorem isAmple_of_exists_tensorPower_section_of_isCurve [IsCurve k f] [AlgebraicGeometry.IsProper f]
     (L : X.Modules)
     [SheafOfModules.IsInvertible X.toRingedSpace.presheaf
       (structureSheafRing X.toRingedSpace).property L]
@@ -129,7 +131,7 @@ public theorem isAmple_of_exists_tensorPower_section_of_isCurve [IsCurve k f] [I
       (∃ x : X, x ∈ nonvanishingLocus (X := X.toRingedSpace)
           (tensorPower X.toRingedSpace.presheaf
             (structureSheafRing X.toRingedSpace).property L (n : ℤ)) s) ∧
-        IsAffineOpen (nonvanishingOpen (X := X.toRingedSpace)
+        AlgebraicGeometry.IsAffineOpen (nonvanishingOpen (X := X.toRingedSpace)
           (tensorPower X.toRingedSpace.presheaf
             (structureSheafRing X.toRingedSpace).property L (n : ℤ)) s)) :
     Scheme.Modules.IsAmple X L := by
@@ -151,7 +153,7 @@ which enters through `AlgebraicGeometry.isAmple_of_exists_tensorPower_section_of
 dimension bound as one; on a curve it is `le_of_eq (IsCurve.topologicalKrullDim_eq_one f)`, and it
 is an unused argument of that definition, so any two proofs of it give the same degree. -/
 @[stacks 0B5X "both directions, for a proper curve over a field"]
-public theorem isAmple_iff_invertibleCurveDegree_pos [IsCurve k f] [IsProper f]
+public theorem isAmple_iff_invertibleCurveDegree_pos [IsCurve k f] [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     Scheme.Modules.IsAmple X L ↔ 0 < invertibleCurveDegree k f hdim L :=
@@ -162,3 +164,4 @@ public theorem isAmple_iff_invertibleCurveDegree_pos [IsCurve k f] [IsProper f]
 end AlgebraicGeometry
 
 end
+end Stacks

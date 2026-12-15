@@ -89,7 +89,7 @@ in this repository. The rectangle needs no third such input, by
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -120,9 +120,9 @@ private theorem twoSquare_vcomp_of_iso
     {Bu : E ⥤ F} {Lo : A ⥤ E} {Ro : B ⥤ F}
     (So : Tl ⋙ Ro ≅ Lo ⋙ Bu) (Sl : Tl ⋙ Rl ≅ Ll ⋙ Tu) (Su : Tu ⋙ Ru ≅ Lu ⋙ Bu)
     (cL : Ll ⋙ Lu ≅ Lo) (cR : Rl ⋙ Ru ≅ Ro)
-    (h : So = isoWhiskerLeft Tl cR.symm ≪≫ (associator Tl Rl Ru).symm ≪≫
-      isoWhiskerRight Sl Ru ≪≫ associator Ll Tu Ru ≪≫ isoWhiskerLeft Ll Su ≪≫
-      (associator Ll Lu Bu).symm ≪≫ isoWhiskerRight cL Bu) :
+    (h : So = isoWhiskerLeft Tl cR.symm ≪≫ (Functor.associator Tl Rl Ru).symm ≪≫
+      isoWhiskerRight Sl Ru ≪≫ Functor.associator Ll Tu Ru ≪≫ isoWhiskerLeft Ll Su ≪≫
+      (Functor.associator Ll Lu Bu).symm ≪≫ isoWhiskerRight cL Bu) :
     TwoSquare.mk Tl Lo Ro Bu So.hom =
       ((TwoSquare.mk Tl Ll Rl Tu Sl.hom ≫ᵥ
         TwoSquare.mk Tu Lu Ru Bu Su.hom).whiskerLeft cL.hom).whiskerRight cR.inv := by
@@ -141,8 +141,8 @@ whiskerings read in opposite order, so the identity is componentwise immediate. 
 private theorem hComp_whiskered_hom_inv_id (w : TwoSquare T Lb R Bm) (w' : TwoSquare T' R R' B')
     (dL : To ≅ T ⋙ T') (dR : Bm ⋙ B' ≅ Bo) [IsIso w] [IsIso w'] :
     (((w ≫ₕ w').whiskerTop dL.hom).whiskerBottom dR.hom) ≫
-        ((TwoSquare.mk Lb T Bm R (inv w) ≫ᵥ
-          TwoSquare.mk R T' B' R' (inv w')).whiskerRight dR.inv).whiskerLeft
+        ((TwoSquare.mk Lb T Bm R (CategoryTheory.inv w) ≫ᵥ
+          TwoSquare.mk R T' B' R' (CategoryTheory.inv w')).whiskerRight dR.inv).whiskerLeft
             dL.inv = 𝟙 _ := by
   refine NatTrans.ext (funext fun Xa => ?_)
   simp [TwoSquare.whiskerTop, TwoSquare.whiskerBottom, TwoSquare.whiskerLeft,
@@ -151,8 +151,8 @@ private theorem hComp_whiskered_hom_inv_id (w : TwoSquare T Lb R Bm) (w' : TwoSq
 /-- The second half of `Stacks.Duality.hComp_whiskered_hom_inv_id`. -/
 private theorem hComp_whiskered_inv_hom_id (w : TwoSquare T Lb R Bm) (w' : TwoSquare T' R R' B')
     (dL : To ≅ T ⋙ T') (dR : Bm ⋙ B' ≅ Bo) [IsIso w] [IsIso w'] :
-    ((TwoSquare.mk Lb T Bm R (inv w) ≫ᵥ
-          TwoSquare.mk R T' B' R' (inv w')).whiskerRight dR.inv).whiskerLeft
+    ((TwoSquare.mk Lb T Bm R (CategoryTheory.inv w) ≫ᵥ
+          TwoSquare.mk R T' B' R' (CategoryTheory.inv w')).whiskerRight dR.inv).whiskerLeft
             dL.inv ≫ (((w ≫ₕ w').whiskerTop dL.hom).whiskerBottom dR.hom) = 𝟙 _ := by
   refine NatTrans.ext (funext fun Xa => ?_)
   simp [TwoSquare.whiskerTop, TwoSquare.whiskerBottom, TwoSquare.whiskerLeft,
@@ -335,7 +335,7 @@ private theorem mateEquiv_twistedInverseImageBaseChangeMap (sq : IsPullback k f'
         (quasiCoherentDerivedAdjunction k (isQuasicoherent_homology_derivedPullback' k) hpushk)
         (TwoSquare.mk _ _ _ _ (twistedInverseImageBaseChangeMap k f' f l hpushk hpushf hpushf'
           hpushl sq)) =
-      TwoSquare.mk _ _ _ _ (inv (twistedInverseImagePushforwardBaseChange k f' f l hpushk hpushf
+      TwoSquare.mk _ _ _ _ (CategoryTheory.inv (twistedInverseImagePushforwardBaseChange k f' f l hpushk hpushf
         hpushf' hpushl sq)) := by
   rw [twistedInverseImageBaseChangeMap_eq_mateEquiv_symm]
   exact Equiv.apply_symm_apply _ _
@@ -394,11 +394,11 @@ theorem twistedInverseImageBaseChangeMap_vcomp (sq₁ : IsPullback k f' f l)
   let := isIso_twistedInverseImagePushforwardBaseChange_vcomp k f' f l g' g m hpushk hpushf
     hpushf' hpushl hpushg hpushg' hpushm hpushfg hpushf'g' sq₁ sq₂
   have hinv : TwoSquare.mk _ _ _ _
-        (inv (twistedInverseImagePushforwardBaseChange k (f' ≫ g') (f ≫ g) m hpushk hpushfg
+        (CategoryTheory.inv (twistedInverseImagePushforwardBaseChange k (f' ≫ g') (f ≫ g) m hpushk hpushfg
           hpushf'g' hpushm (sq₁.paste_vert sq₂))) =
-      ((TwoSquare.mk _ _ _ _ (inv (twistedInverseImagePushforwardBaseChange l g' g m hpushl
+      ((TwoSquare.mk _ _ _ _ (CategoryTheory.inv (twistedInverseImagePushforwardBaseChange l g' g m hpushl
             hpushg hpushg' hpushm sq₂)) ≫ᵥ
-        TwoSquare.mk _ _ _ _ (inv (twistedInverseImagePushforwardBaseChange k f' f l hpushk
+        TwoSquare.mk _ _ _ _ (CategoryTheory.inv (twistedInverseImagePushforwardBaseChange k f' f l hpushk
           hpushf hpushf' hpushl sq₁))).whiskerRight
           (twistedInverseImageCompIso f g hpushf hpushg hpushfg).hom).whiskerLeft
         (twistedInverseImageCompIso f' g' hpushf' hpushg' hpushf'g').inv := by
@@ -414,9 +414,9 @@ theorem twistedInverseImageBaseChangeMap_vcomp (sq₁ : IsPullback k f' f l)
             hpushm sq₂) ≫ₕ
           TwoSquare.mk _ _ _ _ (twistedInverseImageBaseChangeMap k f' f l hpushk hpushf hpushf'
             hpushl sq₁)) =
-      TwoSquare.mk _ _ _ _ (inv (twistedInverseImagePushforwardBaseChange l g' g m hpushl hpushg
+      TwoSquare.mk _ _ _ _ (CategoryTheory.inv (twistedInverseImagePushforwardBaseChange l g' g m hpushl hpushg
           hpushg' hpushm sq₂)) ≫ᵥ
-        TwoSquare.mk _ _ _ _ (inv (twistedInverseImagePushforwardBaseChange k f' f l hpushk
+        TwoSquare.mk _ _ _ _ (CategoryTheory.inv (twistedInverseImagePushforwardBaseChange k f' f l hpushk
           hpushf hpushf' hpushl sq₁)) := by
     rw [mateEquiv_vcomp
       (quasiCoherentDerivedAdjunction m (isQuasicoherent_homology_derivedPullback' m) hpushm)

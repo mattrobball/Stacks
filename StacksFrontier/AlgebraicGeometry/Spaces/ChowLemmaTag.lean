@@ -23,6 +23,6 @@ file attaches the tag to it.
 @[expose] public section
 
 add_to_stacks 088U
-  AlgebraicGeometry.Space.C1573.exists_isAdmissibleBlowup_isImmersion_projectiveSpace
+  Stacks.AlgebraicGeometry.Space.C1573.exists_isAdmissibleBlowup_isImmersion_projectiveSpace
 
 end

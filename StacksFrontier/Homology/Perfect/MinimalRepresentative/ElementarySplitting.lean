@@ -28,7 +28,8 @@ in one degree (`cochainComplex_exists_iso_biprod_mappingCone_single`).
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 open scoped TensorProduct ChangeOfRings
 
@@ -761,3 +762,4 @@ theorem cochainComplex_exists_iso_biprod_mappingCone_single
     simp
 
 end StacksDraft.Perfect
+end Stacks

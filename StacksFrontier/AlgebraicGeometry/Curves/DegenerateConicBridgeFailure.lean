@@ -110,14 +110,14 @@ This is the mechanism by which
 disjoint-union conclusion of [Stacks, Tag 0E65]: over `k = ℝ` the inverse image in `X_ℂ` of the
 conic component of `V(T₂(T₀² + T₁²))` is two lines meeting in a point, connected and not
 integral. -/
-theorem not_exists_iso_sigma_isRationalBridge_of_not_isIntegral
+theorem _root_.Stacks.AlgebraicGeometry.not_exists_iso_sigma_isRationalBridge_of_not_isIntegral
     (K : Type u) [Field K] (Y : Scheme.{u}) [Y.Over (Spec (.of K))]
     [IsProper (Y ↘ Spec (.of K))] (C : Y.IdealSheafData) [ConnectedSpace C.subscheme]
     (hC : ¬ IsIntegral C.subscheme) :
     ¬ ∃ (ι : Type u) (_ : Finite ι) (D : ι → Y.IdealSheafData)
-        (_ : ∀ n, IsRationalBridge K Y (D n))
+        (_ : ∀ n, Stacks.AlgebraicGeometry.IsRationalBridge K Y (D n))
         (e : (∐ fun n ↦ (D n).subscheme) ≅ C.subscheme),
-      e.hom ≫ C.subschemeι = Sigma.desc (fun n ↦ (D n).subschemeι) := by
+      e.hom ≫ C.subschemeι = Limits.Sigma.desc (fun n ↦ (D n).subschemeι) := by
   rintro ⟨ι, -, D, hD, e, -⟩
   have hint : ∀ n, IsIntegral (D n).subscheme := fun n ↦ (hD n).isIntegral
   have hredX : ∀ n, IsReduced ((sigmaOpenCover (fun n ↦ (D n).subscheme)).X n) := by
@@ -129,7 +129,7 @@ theorem not_exists_iso_sigma_isRationalBridge_of_not_isIntegral
   have hconn : ConnectedSpace (∐ fun n ↦ (D n).subscheme : Scheme.{u}) :=
     e.symm.hom.homeomorph.connectedSpace_iff.mp inferInstance
   have hirr : IrreducibleSpace (∐ fun n ↦ (D n).subscheme : Scheme.{u}) :=
-    irreducibleSpace_coproduct_of_connectedSpace _
+    Stacks.AlgebraicGeometry.irreducibleSpace_coproduct_of_connectedSpace _
   exact hC (ObjectProperty.prop_of_iso (AlgebraicGeometry.IsIntegral (X := ·)) e
     (isIntegral_of_irreducibleSpace_of_isReduced _))
 
@@ -143,15 +143,15 @@ one-dimensional over the base field (`planeCurveGlobalSectionsEquiv`), so the st
 `k ⟶ Γ(Z, 𝒪_Z)` is an isomorphism: it is injective because `k` is a field, and surjective
 because a one-dimensional algebra is spanned by `1`. Irreducibility of the equation is not
 assumed. -/
-theorem isIso_globalSections_planeCurve {k : Type u} [Field k] (C : PlaneCurveData k) :
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.isIso_globalSections_planeCurve {k : Type u} [Field k] (C : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.PlaneCurveData k) :
     IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ C.toSpec.appTop) := by
   have hiC := C.isClosedImmersion
   obtain ⟨z⟩ := C.nonempty
   have hne : Nonempty ((⊤ : C.Z.Opens) : Type u) := ⟨⟨z, trivial⟩⟩
   have hnt : Nontrivial Γ(C.Z, ⊤) := inferInstance
   refine Stacks.Models.isIso_constants_of_finrank_globalSections_eq_one C.toSpec ?_
-  rw [← finrank_structureSheafCohomology_zero_eq_finrank_globalSections k C.toSpec,
-    (planeCurveGlobalSectionsEquiv C).finrank_eq, Module.finrank_self]
+  rw [← Stacks.AlgebraicGeometry.finrank_structureSheafCohomology_zero_eq_finrank_globalSections k C.toSpec,
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.planeCurveGlobalSectionsEquiv C).finrank_eq, Module.finrank_self]
 
 /-- **A plane curve is connected.** Its global functions are the constants
 (`isIso_globalSections_planeCurve`), and a scheme over a field with only constant global
@@ -160,10 +160,10 @@ functions is connected by [Stacks, Tag 0BY5].
 The hypotheses are those of [Stacks, Tag 0BYB] and do not include irreducibility of the equation:
 the conic `V(T₀² + T₁²)` over a field containing a square root of `-1` is two distinct lines, and
 this says that they meet. -/
-theorem connectedSpace_planeCurve {k : Type u} [Field k] (C : PlaneCurveData k) :
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.connectedSpace_planeCurve {k : Type u} [Field k] (C : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.PlaneCurveData k) :
     ConnectedSpace C.Z :=
-  have := isIso_globalSections_planeCurve C
-  connectedSpace_of_isIso_globalSections k C.toSpec
+  have := Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.isIso_globalSections_planeCurve C
+  Stacks.AlgebraicGeometry.connectedSpace_of_isIso_globalSections k C.toSpec
 
 end ProjectiveSpectrum.Proj
 
@@ -171,7 +171,7 @@ end AlgebraicGeometry
 
 namespace Stacks.Curves.DegenerateConic
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (connectedSpace_planeCurve
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (connectedSpace_planeCurve
   isIso_globalSections_planeCurve projectivePlane_isVariety_of_isIntegral)
 
 attribute [local instance] MvPolynomial.gradedAlgebra
@@ -185,11 +185,11 @@ and `not_isCurve_conic` says it is not, because `T₀² + T₁² = (T₀ + iT₁
 over `K`. -/
 theorem not_isIntegral_conic {K : Type u} [Field K] (i : K) (hi : i ^ 2 = -1)
     {W : Scheme.{u}} [Nonempty W]
-    (iW : W ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) K)) [IsClosedImmersion iW]
+    (iW : W ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) K)) [IsClosedImmersion iW]
     (hdimW : ∀ V ∈ irreducibleComponents W, topologicalKrullDim V = 1)
     (hIW : idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin 3) K) iW =
       Ideal.span {conicForm K}) :
-    ¬ IsIntegral W := fun _ =>
+    ¬ AlgebraicGeometry.IsIntegral W := fun _ =>
   not_isCurve_conic i hi iW hdimW hIW
     { toIsVariety := projectivePlane_isVariety_of_isIntegral K iW
       topologicalKrullDim_eq_one :=
@@ -208,25 +208,25 @@ disjoint decomposition genuinely fails for this bridge. -/
 theorem not_geometricallyIntegral_toSpecΓ_conic {k : Type u} [Field k] (hk : ∀ c : k, c ^ 2 ≠ -1)
     (K : Type u) [Field K] [Algebra k K] (i : K) (hi : i ^ 2 = -1)
     {Z : Scheme.{u}} [Nonempty Z]
-    (iZ : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion iZ]
-    (hno : HasNoEmbeddedPoints Z)
+    (iZ : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion iZ]
+    (hno : AlgebraicGeometry.HasNoEmbeddedPoints Z)
     (hdim : ∀ V ∈ irreducibleComponents Z, topologicalKrullDim V = 1)
     (hI : idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin 3) k) iZ =
       Ideal.span {conicForm k}) :
-    ¬ GeometricallyIntegral Z.toSpecΓ := by
+    ¬ AlgebraicGeometry.GeometricallyIntegral Z.toSpecΓ := by
   intro hgi
-  have : MorphismProperty.RespectsIso (@GeometricallyIntegral) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.GeometricallyIntegral) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   set f : Z ⟶ Spec (.of k) := iZ ≫ projToSpecCoeff k 2 with hf
   have hconst : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) :=
     isIso_globalSections_planeCurve (conicData iZ hno hdim hI)
   have : IsIso f.appTop := IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (.of k)).inv f.appTop
-  have hcomp : GeometricallyIntegral (Z.toSpecΓ ≫ Spec.map f.appTop) :=
-    (MorphismProperty.cancel_right_of_respectsIso (@GeometricallyIntegral) Z.toSpecΓ
+  have hcomp : AlgebraicGeometry.GeometricallyIntegral (Z.toSpecΓ ≫ Spec.map f.appTop) :=
+    (MorphismProperty.cancel_right_of_respectsIso (@AlgebraicGeometry.GeometricallyIntegral) Z.toSpecΓ
       (Spec.map f.appTop)).mpr hgi
   rw [← Scheme.toSpecΓ_naturality f] at hcomp
   exact not_geometricallyIntegral_conic hk K i hi iZ hI
-    ((MorphismProperty.cancel_right_of_respectsIso (@GeometricallyIntegral) f
+    ((MorphismProperty.cancel_right_of_respectsIso (@AlgebraicGeometry.GeometricallyIntegral) f
       (Spec (.of k)).toSpecΓ).mp hcomp)
 
 /-! ### The refutation -/
@@ -266,18 +266,18 @@ theorem not_exists_iso_sigma_isRationalBridge_degenerateConic
     {K : Type u} [Field K] (i : K) (hi : i ^ 2 = -1)
     (Y : Scheme.{u}) [Y.Over (Spec (.of K))] [IsProper (Y ↘ Spec (.of K))]
     (C : Y.IdealSheafData) [Nonempty C.subscheme]
-    (iC : C.subscheme ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) K))
+    (iC : C.subscheme ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) K))
     [IsClosedImmersion iC]
-    (hno : HasNoEmbeddedPoints C.subscheme)
+    (hno : AlgebraicGeometry.HasNoEmbeddedPoints C.subscheme)
     (hdim : ∀ V ∈ irreducibleComponents C.subscheme, topologicalKrullDim V = 1)
     (hI : idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin 3) K) iC =
       Ideal.span {conicForm K}) :
     ¬ ∃ (ι : Type u) (_ : Finite ι) (D : ι → Y.IdealSheafData)
-        (_ : ∀ n, IsRationalBridge K Y (D n))
+        (_ : ∀ n, AlgebraicGeometry.IsRationalBridge K Y (D n))
         (e : (∐ fun n ↦ (D n).subscheme) ≅ C.subscheme),
-      e.hom ≫ C.subschemeι = Sigma.desc (fun n ↦ (D n).subschemeι) :=
+      e.hom ≫ C.subschemeι = Limits.Sigma.desc (fun n ↦ (D n).subschemeι) :=
   have : ConnectedSpace C.subscheme := connectedSpace_planeCurve (conicData iC hno hdim hI)
-  not_exists_iso_sigma_isRationalBridge_of_not_isIntegral K Y C
+  AlgebraicGeometry.not_exists_iso_sigma_isRationalBridge_of_not_isIntegral K Y C
     (not_isIntegral_conic i hi iC hdim hI)
 
 end Stacks.Curves.DegenerateConic

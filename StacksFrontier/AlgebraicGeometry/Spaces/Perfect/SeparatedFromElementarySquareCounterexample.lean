@@ -80,9 +80,10 @@ at its origin.
 * [Stacks Project, Tag 06QZ](https://stacks.math.columbia.edu/tag/06QZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -128,6 +129,7 @@ theorem isIso_pullback_mapDesc_of_isPullback {U X Y W V : C} {e : U ⟶ W} {i : 
 end CategoryTheory.Limits
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 /-- A morphism between subfunctors compatible with the two inclusions gives an inequality. -/
 private theorem le_of_comp_ι_eq {C : Type*} [Category C] {F : C ⥤ Type*} {G H : Subfunctor F}
@@ -147,8 +149,9 @@ theorem eq_of_iso {C : Type*} [Category C] {F : C ⥤ Type*} {G H : Subfunctor F
 end CategoryTheory.Subfunctor
 
 namespace AlgebraicGeometry.AffineLineInvolution
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
 
 /-- The inclusion of the punctured affine line into the restricted functor of points of the
 affine line. -/
@@ -198,16 +201,16 @@ theorem puncturedPointsInclusion_eq :
 
 /-- The punctured affine line is an open subspace of the affine line. -/
 theorem isOpenSubspace_puncturedSubfunctor :
-    Space.IsOpenSubspace B (Spec (.of k)) hk (puncturedSubfunctor k B hk) := by
+    Space.IsOpenSubspace B (AlgebraicGeometry.Spec (.of k)) hk (puncturedSubfunctor k B hk) := by
   have hr := isIso_toRange_puncturedPointsInclusion k B hk
-  refine ⟨(isAlgebraicSpace_yoneda B (Spec (.of k)) hk (puncturedAffineLineChart k B hk)).of_iso
+  refine ⟨(isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of k)) hk (puncturedAffineLineChart k B hk)).of_iso
     ((puncturedPointsIso k B hk).symm ≪≫
       @asIso _ _ _ _ (Subfunctor.toRange (puncturedPointsInclusion k B hk)) hr), ?_⟩
   have hfac : (puncturedSubfunctor k B hk).ι =
       inv (Subfunctor.toRange (puncturedPointsInclusion k B hk)) ≫
         puncturedPointsInclusion k B hk := by
     rw [IsIso.eq_inv_comp, Subfunctor.toRange_ι]
-  have hopen : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B (Spec (.of k)) hk).map
+  have hopen : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map
       (puncturedChartInclusion k B hk)) := by
     have h := congrArg Over.Hom.left ((Over.post (X := B.obj hk) B.inclusion).map_preimage
       (X := puncturedAffineLineChart k B hk) (Y := affineLineChart k B hk)
@@ -216,19 +219,19 @@ theorem isOpenSubspace_puncturedSubfunctor :
       ((Over.post (X := B.obj hk) B.inclusion).preimage (X := puncturedAffineLineChart k B hk)
         (Y := affineLineChart k B hk) (puncturedAffineLineInclusion k))).left
     rw [h, puncturedAffineLineInclusion_left]
-    exact Scheme.Opens.instIsOpenImmersionι _
+    exact AlgebraicGeometry.Scheme.Opens.instIsOpenImmersionι _
   rw [hfac]
-  refine Space.isOpenImmersion_comp B (Spec (.of k)) hk _ _ ?_ ?_
-  · exact Space.isOpenImmersion_of_isIso B (Spec (.of k)) hk _
+  refine Space.isOpenImmersion_comp B (AlgebraicGeometry.Spec (.of k)) hk _ _ ?_ ?_
+  · exact Space.isOpenImmersion_of_isIso B (AlgebraicGeometry.Spec (.of k)) hk _
   rw [puncturedPointsInclusion_eq]
-  refine Space.isOpenImmersion_comp B (Spec (.of k)) hk _ _ ?_ ?_
-  · exact @Space.isOpenImmersion_of_isIso B (Spec (.of k)) hk _ _ _
+  refine Space.isOpenImmersion_comp B (AlgebraicGeometry.Spec (.of k)) hk _ _ ?_ ?_
+  · exact @Space.isOpenImmersion_of_isIso B (AlgebraicGeometry.Spec (.of k)) hk _ _ _
       (Iso.isIso_hom (puncturedPointsIso k B hk))
-  refine Space.isOpenImmersion_comp B (Spec (.of k)) hk _ _ ?_ ?_
-  · exact Space.isOpenImmersion_yoneda_map B (Spec (.of k)) hk _ hopen
-  · exact Space.isOpenImmersion_of_isIso B (Spec (.of k)) hk _
+  refine Space.isOpenImmersion_comp B (AlgebraicGeometry.Spec (.of k)) hk _ _ ?_ ?_
+  · exact Space.isOpenImmersion_yoneda_map B (AlgebraicGeometry.Spec (.of k)) hk _ hopen
+  · exact Space.isOpenImmersion_of_isIso B (AlgebraicGeometry.Spec (.of k)) hk _
 
-variable [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)]
+variable [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)]
 
 /-- The open subspace of the involution quotient lying over the punctured affine line under the
 squaring map. -/
@@ -241,7 +244,7 @@ theorem isIso_fromPreimage_squaringMap (hchar : (2 : k) ≠ 0) :
     IsIso ((puncturedSubfunctor k B hk).fromPreimage (squaringMap k B hk)) := by
   have hiso := isIso_squaringMap_pullback_puncturedAffineLine k hchar B hk
   have hr := isIso_toRange_puncturedPointsInclusion k B hk
-  have h1 := Subfunctor.isPullback_preimage (squaringMap k B hk) (puncturedSubfunctor k B hk)
+  have h1 := CategoryTheory.Subfunctor.isPullback_preimage (squaringMap k B hk) (puncturedSubfunctor k B hk)
   have h2 : IsPullback
       (pullback.snd (squaringMap k B hk) (puncturedPointsInclusion k B hk) ≫
         Subfunctor.toRange (puncturedPointsInclusion k B hk))
@@ -264,39 +267,39 @@ theorem mono_puncturedQuotient_ι_comp_squaringMap (hchar : (2 : k) ≠ 0) :
 /-- A point of the involution quotient lies in the part over the punctured affine line exactly
 when its image under the squaring map is not the origin. -/
 theorem mem_range_pointsMap_puncturedQuotient_iff
-    (x : Space.points B (Spec (.of k)) hk (involutionQuotient k B hk).obj) :
-    x ∈ Set.range (Space.pointsMap B (Spec (.of k)) hk _ (puncturedQuotient k B hk).ι) ↔
-      Space.pointsMap B (Spec (.of k)) hk _ (squaringMap k B hk) x ≠ originPoint k B hk := by
+    (x : Space.points B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotient k B hk).obj) :
+    x ∈ Set.range (Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hk _ (puncturedQuotient k B hk).ι) ↔
+      Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hk _ (squaringMap k B hk) x ≠ originPoint k B hk := by
   rw [← mem_range_pointsMap_puncturedAffineLineInclusion_iff]
-  have hsq := Subfunctor.isPullback_preimage (squaringMap k B hk) (puncturedSubfunctor k B hk)
+  have hsq := CategoryTheory.Subfunctor.isPullback_preimage (squaringMap k B hk) (puncturedSubfunctor k B hk)
   have hr := isIso_toRange_puncturedPointsInclusion k B hk
   constructor
   · rintro ⟨z, rfl⟩
-    obtain ⟨y, hy⟩ := @Space.pointsMap_surjective_of_isIso B (Spec (.of k)) hk _ _
+    obtain ⟨y, hy⟩ := @Space.pointsMap_surjective_of_isIso B (AlgebraicGeometry.Spec (.of k)) hk _ _
       (Subfunctor.toRange (puncturedPointsInclusion k B hk)) hr
-      (Space.pointsMap B (Spec (.of k)) hk _
+      (Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hk _
         ((puncturedSubfunctor k B hk).fromPreimage (squaringMap k B hk)) z)
     refine ⟨y, ?_⟩
     rw [← Space.pointsMap_comp_apply, ← hsq.w, Space.pointsMap_comp_apply, ← hy,
       ← Space.pointsMap_comp_apply, Subfunctor.toRange_ι]
   · rintro ⟨y, hy⟩
-    obtain ⟨w, -, hw⟩ := Space.exists_point_of_isPullback_presheaf B (Spec (.of k)) hk hsq
-      (Space.pointsMap B (Spec (.of k)) hk _
+    obtain ⟨w, -, hw⟩ := Space.exists_point_of_isPullback_presheaf B (AlgebraicGeometry.Spec (.of k)) hk hsq
+      (Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hk _
         (Subfunctor.toRange (puncturedPointsInclusion k B hk)) y) x
       (by rw [← Space.pointsMap_comp_apply, Subfunctor.toRange_ι, hy])
     exact ⟨w, hw⟩
 
 /-- The origin of the affine line, as a field-valued point of its restricted functor of points:
 the zero section over the ground field itself. -/
-noncomputable def originFieldPoint : Space.FieldValuedPoint B (Spec (.of k)) hk
+noncomputable def originFieldPoint : Space.FieldValuedPoint B (AlgebraicGeometry.Spec (.of k)) hk
     (Stacks.Groupoids.points (Over.post (X := B.obj hk) B.inclusion) (affineLine k)) where
   carrier := k
   contained := hk
-  toBase := 𝟙 (Spec (.of k))
+  toBase := 𝟙 (AlgebraicGeometry.Spec (.of k))
   value := affineLineZero k _
 
 /-- The object of the site carrying the origin: the ground field itself. -/
-noncomputable abbrev originObject : BigFppfOver B (Spec (.of k)) hk :=
+noncomputable abbrev originObject : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk :=
   (originFieldPoint k B hk).siteObject
 
 /-- The origin of the affine line, as a morphism of the site from the ground field. -/
@@ -312,22 +315,22 @@ noncomputable abbrev originChartPoint :
 
 /-- The unique point of the ground field, as a point of the presheaf it represents. -/
 noncomputable def originObjectPoint :
-    Space.points B (Spec (.of k)) hk (yoneda.obj (originObject k B hk)) :=
-  Space.FieldValuedPoint.class B (Spec (.of k)) hk _
+    Space.points B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj (originObject k B hk)) :=
+  Space.FieldValuedPoint.class B (AlgebraicGeometry.Spec (.of k)) hk _
     { carrier := k
       contained := hk
-      toBase := 𝟙 (Spec (.of k))
+      toBase := 𝟙 (AlgebraicGeometry.Spec (.of k))
       value := 𝟙 _ }
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- The point of the ground field is carried to the origin of the affine line. -/
 theorem pointsMap_originChartPoint :
-    Space.pointsMap B (Spec (.of k)) hk _
+    Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hk _
         (originChartPoint k B hk ≫ (affineLinePointsIso k B hk).inv)
         (originObjectPoint k B hk) = originPoint k B hk := by
   rw [originObjectPoint, Space.pointsMap_class]
-  refine Space.FieldValuedPoint.class_eq_class_of_hasCommonExtension B (Spec (.of k)) hk _
-    ⟨_, Space.FieldValuedPoint.dominates_refl B (Spec (.of k)) hk _ _, 𝟙 _, ?_⟩
+  refine Space.FieldValuedPoint.class_eq_class_of_hasCommonExtension B (AlgebraicGeometry.Spec (.of k)) hk _
+    ⟨_, Space.FieldValuedPoint.dominates_refl B (AlgebraicGeometry.Spec (.of k)) hk _ _, 𝟙 _, ?_⟩
   change (Over.post (X := B.obj hk) B.inclusion).map (𝟙 _) ≫ affineLineZero k _ =
     (Over.post (X := B.obj hk) B.inclusion).map (𝟙 _ ≫ originChart k B hk)
   rw [CategoryTheory.Functor.map_id, Category.id_comp, Category.id_comp, originChart]
@@ -346,8 +349,8 @@ theorem quotientChart_comp_squaringMap' :
 
 /-- The origin of the involution quotient lies over the origin of the affine line. -/
 theorem pointsMap_squaringMap_origin :
-    Space.pointsMap B (Spec (.of k)) hk _ (squaringMap k B hk)
-        (Space.pointsMap B (Spec (.of k)) hk _ (originChartPoint k B hk ≫ quotientChart k B hk)
+    Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hk _ (squaringMap k B hk)
+        (Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hk _ (originChartPoint k B hk ≫ quotientChart k B hk)
           (originObjectPoint k B hk)) = originPoint k B hk := by
   rw [← Space.pointsMap_comp_apply, Category.assoc, quotientChart_comp_squaringMap',
     ← Category.assoc, Space.pointsMap_comp_apply, pointsMap_originChartPoint,
@@ -357,15 +360,15 @@ attribute [local instance] Space.pointTopology
 
 /-- The origin of the involution quotient: the image of the origin of the affine line. -/
 noncomputable abbrev quotientOrigin :
-    Space.points B (Spec (.of k)) hk (involutionQuotient k B hk).obj :=
-  Space.pointsMap B (Spec (.of k)) hk _ (originChartPoint k B hk ≫ quotientChart k B hk)
+    Space.points B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotient k B hk).obj :=
+  Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hk _ (originChartPoint k B hk ≫ quotientChart k B hk)
     (originObjectPoint k B hk)
 
 /-- The origin of the involution quotient is its only point over the origin of the affine
 line. -/
 theorem pointsMap_squaringMap_eq_originPoint_iff
-    (x : Space.points B (Spec (.of k)) hk (involutionQuotient k B hk).obj) :
-    Space.pointsMap B (Spec (.of k)) hk _ (squaringMap k B hk) x = originPoint k B hk ↔
+    (x : Space.points B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotient k B hk).obj) :
+    Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hk _ (squaringMap k B hk) x = originPoint k B hk ↔
       x = quotientOrigin k B hk :=
   ⟨fun h => (existsUnique_pointsMap_squaringMap_eq_originPoint k B hk).unique h
       (pointsMap_squaringMap_origin k B hk),
@@ -374,15 +377,15 @@ theorem pointsMap_squaringMap_eq_originPoint_iff
 /-- The complement of the part of the involution quotient over the punctured affine line is the
 origin. -/
 theorem compl_range_pointsMap_puncturedQuotient :
-    (Set.range (Space.pointsMap B (Spec (.of k)) hk _ (puncturedQuotient k B hk).ι))ᶜ =
+    (Set.range (Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hk _ (puncturedQuotient k B hk).ι))ᶜ =
       {quotientOrigin k B hk} := by
   ext x
   rw [Set.mem_compl_iff, mem_range_pointsMap_puncturedQuotient_iff, not_not,
     pointsMap_squaringMap_eq_originPoint_iff, Set.mem_singleton_iff]
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- Every morphism of the site into the ground field over itself is the structure morphism. -/
-theorem hom_originObject_ext {T : BigFppfOver B (Spec (.of k)) hk}
+theorem hom_originObject_ext {T : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk}
     (a b : T ⟶ originObject k B hk) : a = b := by
   have ha : a.left.hom ≫ 𝟙 _ = T.hom.hom := congrArg (fun c => c.hom) (Over.w a)
   have hb : b.left.hom ≫ 𝟙 _ = T.hom.hom := congrArg (fun c => c.hom) (Over.w b)
@@ -390,16 +393,16 @@ theorem hom_originObject_ext {T : BigFppfOver B (Spec (.of k)) hk}
   apply ObjectProperty.hom_ext
   rw [← Category.comp_id a.left.hom, ← Category.comp_id b.left.hom, ha, hb]
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- The presheaf represented by the ground field has a single point. -/
 theorem subsingleton_points_originObject :
-    Subsingleton (Space.points B (Spec (.of k)) hk (yoneda.obj (originObject k B hk))) :=
-  Space.subsingleton_points_yoneda_of_isoSpec_toScheme B (Spec (.of k)) hk _
-    (Iso.refl (Spec (.of k)))
+    Subsingleton (Space.points B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj (originObject k B hk))) :=
+  Space.subsingleton_points_yoneda_of_isoSpec_toScheme B (AlgebraicGeometry.Spec (.of k)) hk _
+    (Iso.refl (AlgebraicGeometry.Spec (.of k)))
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- Every morphism out of the presheaf represented by the ground field is a monomorphism. -/
-theorem mono_of_yoneda_originObject {G : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+theorem mono_of_yoneda_originObject {G : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
     (φ : yoneda.obj (originObject k B hk) ⟶ G) : Mono φ :=
   ⟨fun a b _ => by
     ext T x
@@ -407,15 +410,15 @@ theorem mono_of_yoneda_originObject {G : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ
 
 /-- The involution quotient is locally Noetherian, its chart being the affine line. -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian_involutionQuotient (hchar : (2 : k) ≠ 0) :
-    Space.HasEtaleLocalProperty B (Spec (.of k)) hk (involutionQuotient k B hk).obj
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+    Space.HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotient k B hk).obj
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
   ⟨affineLineChart k B hk, quotientChart k B hk, presheafSurjective_quotientChart k B hk hchar,
     presheafEtale_quotientChart k B hk hchar, isLocallyNoetherian_affineLine k⟩
 
 /-- The image of the origin of the affine line is a residual space of the involution quotient at
 its origin. -/
 theorem isResidualSpaceAt_range_quotientOrigin :
-    Space.IsResidualSpaceAt B (Spec (.of k)) hk (involutionQuotient k B hk).obj
+    Space.IsResidualSpaceAt B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotient k B hk).obj
       (quotientOrigin k B hk)
       (Subfunctor.range (originChartPoint k B hk ≫ quotientChart k B hk)).ι := by
   have hm := mono_of_yoneda_originObject k B hk (originChartPoint k B hk ≫ quotientChart k B hk)
@@ -423,34 +426,34 @@ theorem isResidualSpaceAt_range_quotientOrigin :
     inferInstance
   let e := @asIso _ _ _ _ (Subfunctor.toRange (originChartPoint k B hk ≫ quotientChart k B hk)) hr
   have hsub := subsingleton_points_originObject k B hk
-  refine ⟨(isAlgebraicSpace_yoneda B (Spec (.of k)) hk (originObject k B hk)).of_iso e,
+  refine ⟨(isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of k)) hk (originObject k B hk)).of_iso e,
     inferInstance,
-    Space.hasEtaleLocalProperty_of_representable B (Spec (.of k)) hk _ _ (originObject k B hk)
-      e.symm (inferInstanceAs (IsReduced (Spec (.of k)))),
-    Space.hasEtaleLocalProperty_of_representable B (Spec (.of k)) hk _ _ (originObject k B hk)
-      e.symm (inferInstanceAs (IsLocallyNoetherian (Spec (.of k)))),
-    ⟨Space.pointsMap B (Spec (.of k)) hk _ e.hom (originObjectPoint k B hk)⟩,
-    (Space.pointsEquivOfIso B (Spec (.of k)) hk e).symm.injective.subsingleton, ?_⟩
+    Space.hasEtaleLocalProperty_of_representable B (AlgebraicGeometry.Spec (.of k)) hk _ _ (originObject k B hk)
+      e.symm (inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of k)))),
+    Space.hasEtaleLocalProperty_of_representable B (AlgebraicGeometry.Spec (.of k)) hk _ _ (originObject k B hk)
+      e.symm (inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of k)))),
+    ⟨Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hk _ e.hom (originObjectPoint k B hk)⟩,
+    (Space.pointsEquivOfIso B (AlgebraicGeometry.Spec (.of k)) hk e).symm.injective.subsingleton, ?_⟩
   intro z
-  obtain ⟨y, rfl⟩ := @Space.pointsMap_surjective_of_isIso B (Spec (.of k)) hk _ _ e.hom hr z
+  obtain ⟨y, rfl⟩ := @Space.pointsMap_surjective_of_isIso B (AlgebraicGeometry.Spec (.of k)) hk _ _ e.hom hr z
   rw [← Space.pointsMap_comp_apply]
-  change Space.pointsMap B (Spec (.of k)) hk _
+  change Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hk _
     (Subfunctor.toRange (originChartPoint k B hk ≫ quotientChart k B hk) ≫
       (Subfunctor.range (originChartPoint k B hk ≫ quotientChart k B hk)).ι) y = _
   rw [Subfunctor.toRange_ι, Subsingleton.elim y (originObjectPoint k B hk)]
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] in
 /-- The restricted functor of points of the affine line is an algebraic space. -/
 theorem isAlgebraicSpace_affineLinePoints :
-    IsAlgebraicSpace B (Spec (.of k)) hk
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk
       (Stacks.Groupoids.points (Over.post (X := B.obj hk) B.inclusion) (affineLine k)) :=
-  (isAlgebraicSpace_yoneda B (Spec (.of k)) hk (affineLineChart k B hk)).of_iso
+  (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of k)) hk (affineLineChart k B hk)).of_iso
     (affineLinePointsIso k B hk).symm
 
 /-- The part of the involution quotient over the punctured affine line is an open subspace. -/
 theorem isOpenSubspace_puncturedQuotient (hchar : (2 : k) ≠ 0) :
-    Space.IsOpenSubspace B (Spec (.of k)) hk (puncturedQuotient k B hk) :=
-  Space.isOpenSubspace_preimage B (Spec (.of k)) hk (squaringMap k B hk)
+    Space.IsOpenSubspace B (AlgebraicGeometry.Spec (.of k)) hk (puncturedQuotient k B hk) :=
+  Space.isOpenSubspace_preimage B (AlgebraicGeometry.Spec (.of k)) hk (squaringMap k B hk)
     (puncturedSubfunctor k B hk) (isAlgebraicSpace_affineLinePoints k B hk)
     (isAlgebraicSpace_involutionQuotient_of_isAffineHom k B hk hchar)
     (isOpenSubspace_puncturedSubfunctor k B hk)
@@ -459,51 +462,51 @@ theorem isOpenSubspace_puncturedQuotient (hchar : (2 : k) ≠ 0) :
 `𝐀¹_k ⟶ X`, is an elementary distinguished square: the complement of the open part is the
 origin, and the chart carries the origin of the affine line isomorphically onto it. -/
 theorem isElementaryDistinguishedSquare_puncturedQuotient (hchar : (2 : k) ≠ 0) :
-    Space.IsElementaryDistinguishedSquare B (Spec (.of k)) hk
+    Space.IsElementaryDistinguishedSquare B (AlgebraicGeometry.Spec (.of k)) hk
       (isAlgebraicSpace_involutionQuotient_of_isAffineHom k B hk hchar)
       (puncturedQuotient k B hk) (quotientChart k B hk) := by
   have hX := isAlgebraicSpace_involutionQuotient_of_isAffineHom k B hk hchar
   have hU := isOpenSubspace_puncturedQuotient k B hk hchar
-  have hq : Space.IsEtale B (Spec (.of k)) hk (quotientChart k B hk) :=
-    (Space.isEtale_iff_presheaf_of_yoneda B (Spec (.of k)) hk _).2
+  have hq : Space.IsEtale B (AlgebraicGeometry.Spec (.of k)) hk (quotientChart k B hk) :=
+    (Space.isEtale_iff_presheaf_of_yoneda B (AlgebraicGeometry.Spec (.of k)) hk _).2
       (presheafEtale_quotientChart k B hk hchar)
   have hc : IsClosed
-      (Set.range (Space.pointsMap B (Spec (.of k)) hk _ (puncturedQuotient k B hk).ι))ᶜ :=
-    (Space.isOpen_range_pointsMap_of_isOpenImmersion B (Spec (.of k)) hk _ hU.2).isClosed_compl
-  refine ⟨isAlgebraicSpace_yoneda B (Spec (.of k)) hk _, hU, hq, hc, ?_⟩
+      (Set.range (Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hk _ (puncturedQuotient k B hk).ι))ᶜ :=
+    (Space.isOpen_range_pointsMap_of_isOpenImmersion B (AlgebraicGeometry.Spec (.of k)) hk _ hU.2).isClosed_compl
+  refine ⟨isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of k)) hk _, hU, hq, hc, ?_⟩
   have h0 : IsClosed ({quotientOrigin k B hk} :
-      Set (Space.points B (Spec (.of k)) hk (involutionQuotient k B hk).obj)) :=
+      Set (Space.points B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotient k B hk).obj)) :=
     compl_range_pointsMap_puncturedQuotient k B hk ▸ hc
-  have key : ∀ (s t : Set (Space.points B (Spec (.of k)) hk (involutionQuotient k B hk).obj))
+  have key : ∀ (s t : Set (Space.points B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotient k B hk).obj))
       (_ : s = t) (hs : IsClosed s) (ht : IsClosed t),
-      Space.reducedClosedSubspace B (Spec (.of k)) hk _ hX s hs =
-        Space.reducedClosedSubspace B (Spec (.of k)) hk _ hX t ht := by
+      Space.reducedClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk _ hX s hs =
+        Space.reducedClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk _ hX t ht := by
     rintro s _ rfl _ _
     rfl
   rw [key _ _ (compl_range_pointsMap_puncturedQuotient k B hk) hc h0]
-  obtain ⟨e, he, -⟩ := Space.existsUnique_iso_of_isResidualSpaceAt B (Spec (.of k)) hk hX
-    (Space.reducedClosedSubspace B (Spec (.of k)) hk _ hX {quotientOrigin k B hk} h0).ι
+  obtain ⟨e, he, -⟩ := Space.existsUnique_iso_of_isResidualSpaceAt B (AlgebraicGeometry.Spec (.of k)) hk hX
+    (Space.reducedClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk _ hX {quotientOrigin k B hk} h0).ι
     (Subfunctor.range (originChartPoint k B hk ≫ quotientChart k B hk)).ι
-    (Space.isResidualSpaceAt_ι_reducedClosedSubspace B (Spec (.of k)) hk hX
+    (Space.isResidualSpaceAt_ι_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk hX
       (hasEtaleLocalProperty_isLocallyNoetherian_involutionQuotient k B hk hchar) _ h0)
     (isResidualSpaceAt_range_quotientOrigin k B hk)
-  rw [← Subfunctor.eq_of_iso e he]
-  refine Space.isIso_fromPreimage_range_of_isEtale B (Spec (.of k)) hk
-    (isAlgebraicSpace_yoneda B (Spec (.of k)) hk _) hX _ hq
-    (inferInstanceAs (IsReduced (Spec (.of k))))
-    (inferInstanceAs (IsLocallyNoetherian (Spec (.of k))))
+  rw [← CategoryTheory.Subfunctor.eq_of_iso e he]
+  refine Space.isIso_fromPreimage_range_of_isEtale B (AlgebraicGeometry.Spec (.of k)) hk
+    (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of k)) hk _) hX _ hq
+    (inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of k))))
+    (inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of k))))
     (subsingleton_points_originObject k B hk) ⟨originObjectPoint k B hk⟩
     (originChartPoint k B hk) (mono_of_yoneda_originObject k B hk _) (fun w z hwz => ?_)
   have hsub := subsingleton_points_originObject k B hk
   rw [Subsingleton.elim z (originObjectPoint k B hk)] at hwz ⊢
-  have h1 : Space.pointsMap B (Spec (.of k)) hk _ (affineLinePointsIso k B hk).inv w =
+  have h1 : Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hk _ (affineLinePointsIso k B hk).inv w =
       originPoint k B hk := by
     rw [← pointsMap_affineLineSquare_eq_originPoint_iff, ← Space.pointsMap_comp_apply,
       ← quotientChart_comp_squaringMap', Space.pointsMap_comp_apply, hwz]
     exact pointsMap_squaringMap_origin k B hk
   have h2 := pointsMap_originChartPoint k B hk
   rw [Space.pointsMap_comp_apply] at h2
-  exact (Space.pointsEquivOfIso B (Spec (.of k)) hk (affineLinePointsIso k B hk).symm).injective
+  exact (Space.pointsEquivOfIso B (AlgebraicGeometry.Spec (.of k)) hk (affineLinePointsIso k B hk).symm).injective
     (h1.trans h2.symm)
 
 /-- **The hypotheses of Stacks 0F45 as published do not imply separatedness.** Over a field in
@@ -513,33 +516,34 @@ line and `f : 𝐀¹_k ⟶ X` the chart, `(U ⊆ X, f)` is an elementary disting
 and `𝐀¹_k ⟶ 𝐀¹_k` are separated and `U ×_X 𝐀¹_k ⟶ U ×_{𝐀¹_k} 𝐀¹_k` is closed, yet `g` is not
 separated. -/
 theorem exists_isElementaryDistinguishedSquare_not_isSeparated (hchar : (2 : k) ≠ 0) :
-    ∃ (X V Y : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
-      (hX : IsAlgebraicSpace B (Spec (.of k)) hk X) (_ : IsAlgebraicSpace B (Spec (.of k)) hk Y)
+    ∃ (X V Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+      (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X) (_ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk Y)
       (g : X ⟶ Y) (U : Subfunctor X) (f : V ⟶ X),
-      Space.IsElementaryDistinguishedSquare B (Spec (.of k)) hk hX U f ∧
-      Space.IsSeparated B (Spec (.of k)) hk (U.ι ≫ g) ∧
-      Space.IsSeparated B (Spec (.of k)) hk (f ≫ g) ∧
-      Space.IsClosedMorphism B (Spec (.of k)) hk (pullback.mapDesc U.ι f g) ∧
-      ¬ Space.IsSeparated B (Spec (.of k)) hk g := by
+      Space.IsElementaryDistinguishedSquare B (AlgebraicGeometry.Spec (.of k)) hk hX U f ∧
+      Space.IsSeparated B (AlgebraicGeometry.Spec (.of k)) hk (U.ι ≫ g) ∧
+      Space.IsSeparated B (AlgebraicGeometry.Spec (.of k)) hk (f ≫ g) ∧
+      Space.IsClosedMorphism B (AlgebraicGeometry.Spec (.of k)) hk (pullback.mapDesc U.ι f g) ∧
+      ¬ Space.IsSeparated B (AlgebraicGeometry.Spec (.of k)) hk g := by
   have hiso := isIso_fromPreimage_squaringMap k B hk hchar
   have : Mono ((puncturedSubfunctor k B hk).fromPreimage (squaringMap k B hk)) :=
     @IsIso.mono_of_iso _ _ _ _ _ hiso
-  have hmd := isIso_pullback_mapDesc_of_isPullback
-    (Subfunctor.isPullback_preimage (squaringMap k B hk) (puncturedSubfunctor k B hk))
+  have hmd := CategoryTheory.Limits.isIso_pullback_mapDesc_of_isPullback
+    (CategoryTheory.Subfunctor.isPullback_preimage (squaringMap k B hk) (puncturedSubfunctor k B hk))
     (quotientChart k B hk)
   refine ⟨_, _, _, isAlgebraicSpace_involutionQuotient_of_isAffineHom k B hk hchar,
     isAlgebraicSpace_affineLinePoints k B hk, squaringMap k B hk, puncturedQuotient k B hk,
     quotientChart k B hk, isElementaryDistinguishedSquare_puncturedQuotient k B hk hchar,
-    Space.isSeparated_of_mono B (Spec (.of k)) hk _
+    Space.isSeparated_of_mono B (AlgebraicGeometry.Spec (.of k)) hk _
       (mono_puncturedQuotient_ι_comp_squaringMap k B hk hchar),
-    Space.isSeparated_of_scheme_isSeparated B (Spec (.of k)) hk
-      (inferInstanceAs (Scheme.IsSeparated (affineLine k).left)) _,
-    @Space.isClosedMorphism_of_isIso B (Spec (.of k)) hk _ _ _ hmd,
+    Space.isSeparated_of_scheme_isSeparated B (AlgebraicGeometry.Spec (.of k)) hk
+      (inferInstanceAs (AlgebraicGeometry.Scheme.IsSeparated (affineLine k).left)) _,
+    @Space.isClosedMorphism_of_isIso B (AlgebraicGeometry.Spec (.of k)) hk _ _ _ hmd,
     not_isSeparated_squaringMap k B hk hchar⟩
 
 end AlgebraicGeometry.AffineLineInvolution
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0F45 as published is false.** It is not true that a morphism `g : X ⟶ Y` of
 algebraic spaces over `S` is separated as soon as an elementary distinguished square
@@ -551,14 +555,14 @@ is `AlgebraicGeometry.Space.isSeparated_of_elementaryDistinguishedSquare`. -/
 @[stacks 0F45 "counterexample: the statement as published is false; the corrected statement, \
 with V ×_X V ⟶ V ×_Y V also closed, is isSeparated_of_elementaryDistinguishedSquare"]
 theorem not_forall_isSeparated_of_isElementaryDistinguishedSquare :
-    ¬ ∀ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    ¬ ∀ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
       {X V Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
       (_hY : IsAlgebraicSpace B S hS Y) (g : X ⟶ Y) (U : Subfunctor X) (f : V ⟶ X),
       IsElementaryDistinguishedSquare B S hS hX U f →
       IsSeparated B S hS (U.ι ≫ g) → IsSeparated B S hS (f ≫ g) →
       IsClosedMorphism B S hS (pullback.mapDesc U.ι f g) → IsSeparated B S hS g := by
   intro h
-  obtain ⟨B, hB⟩ := BigFppfSite.exists_contains (Spec (.of (ULift.{u} ℚ)))
+  obtain ⟨B, hB⟩ := BigFppfSite.exists_contains (AlgebraicGeometry.Spec (.of (ULift.{u} ℚ)))
   have := BigFppfOver.hasSheafify_type B _ hB
   have hchar : (2 : ULift.{u} ℚ) ≠ 0 := fun h2 => by
     have := congrArg ULift.down h2
@@ -571,3 +575,4 @@ theorem not_forall_isSeparated_of_isElementaryDistinguishedSquare :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

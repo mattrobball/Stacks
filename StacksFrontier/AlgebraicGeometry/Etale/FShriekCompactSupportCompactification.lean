@@ -44,13 +44,15 @@ agree after restriction along the graph.
 * [Stacks Project, Tag 0F75](https://stacks.math.columbia.edu/tag/0F75)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Base change of the final object -/
 
@@ -87,7 +89,7 @@ end FinalObject
 section Transport
 
 variable (k : Type u) [Field k] (B : BigEtaleSite.{u}) (X : B.Scheme)
-  (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
+  (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f]
   {F G : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v}}
 
 /-- An isomorphism of abelian sheaves preserves compact support, so it restricts to an additive
@@ -125,7 +127,7 @@ end Transport
 section GraphRestriction
 
 variable (B : BigEtaleSite.{u}) {X : B.Scheme} (U : SmallEtale B X.obj X.property)
-  [IsOpenImmersion (B.inclusion.map U.obj.hom)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.obj.hom)]
   (F : Sheaf (SmallEtale.topology B U.obj.left.obj U.obj.left.property) AddCommGrpCat.{u + 1})
 
 /-- Along an open immersion the extension-by-zero unit, composed with the identification of the
@@ -205,8 +207,8 @@ end GraphRestriction
 section Compactification
 
 variable (k : Type u) [Field k] (B : BigEtaleSite.{u}) (Xbar : B.Scheme)
-  (fbar : Xbar.obj ⟶ Spec (.of k)) [IsProper fbar]
-  (U : SmallEtale B Xbar.obj Xbar.property) [IsOpenImmersion (B.inclusion.map U.obj.hom)]
+  (fbar : Xbar.obj ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper fbar]
+  (U : SmallEtale B Xbar.obj Xbar.property) [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.obj.hom)]
   (F : Sheaf (SmallEtale.topology B U.obj.left.obj U.obj.left.property) AddCommGrpCat.{u + 1})
 
 /-- Extension by zero on compactly supported global sections: transport along the identification
@@ -313,8 +315,8 @@ public theorem extensionByZeroCompactSupportMap_surjective :
   let extToPushW := (extToPush.app F).hom.app (op Xf)
   let qIso := baseChangeFinalIso B j
   let schemeIso := (SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).mapIso qIso
-  have hfbarProper : IsProper fbar := inferInstance
-  have hfbarLFT : LocallyOfFiniteType fbar := inferInstance
+  have hfbarProper : AlgebraicGeometry.IsProper fbar := inferInstance
+  have hfbarLFT : AlgebraicGeometry.LocallyOfFiniteType fbar := inferInstance
   intro t
   obtain ⟨a, ha⟩ : extToPushW t.val ∈ Set.range (Gsrc.arrow.hom.app (op Xf)) :=
     (abelianExtensionByZeroToPushforward_range_eq_fShriekSubsheaf
@@ -326,15 +328,15 @@ public theorem extensionByZeroCompactSupportMap_surjective :
   let Zb : Closeds ((SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).obj Q) :=
     (zeroOpen B U.obj.left.obj U.obj.left.property F Q b).compl
   let pQ := B.inclusion.map (pullback.fst Xf.obj.hom j)
-  have hpQ : LocallyOfFiniteType pQ := locallyOfFiniteType_baseChangeProjection B j Xf
-  have hbp : IsProper ((Scheme.IdealSheafData.vanishingIdeal Zb).subschemeι ≫ pQ) := hbproper
-  have hpQf : LocallyOfFiniteType (pQ ≫ fbar) :=
-    MorphismProperty.comp_mem (W := @LocallyOfFiniteType) pQ fbar hpQ hfbarLFT
+  have hpQ : AlgebraicGeometry.LocallyOfFiniteType pQ := locallyOfFiniteType_baseChangeProjection B j Xf
+  have hbp : AlgebraicGeometry.IsProper ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Zb).subschemeι ≫ pQ) := hbproper
+  have hpQf : AlgebraicGeometry.LocallyOfFiniteType (pQ ≫ fbar) :=
+    MorphismProperty.comp_mem (W := @AlgebraicGeometry.LocallyOfFiniteType) pQ fbar hpQ hfbarLFT
   have hIproper :
-      IsProper ((Scheme.IdealSheafData.vanishingIdeal Zb).subschemeι ≫ pQ ≫ fbar) :=
-    Category.assoc (Scheme.IdealSheafData.vanishingIdeal Zb).subschemeι pQ fbar ▸
-      MorphismProperty.comp_mem (W := @IsProper)
-        ((Scheme.IdealSheafData.vanishingIdeal Zb).subschemeι ≫ pQ) fbar hbp hfbarProper
+      AlgebraicGeometry.IsProper ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Zb).subschemeι ≫ pQ ≫ fbar) :=
+    Category.assoc (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Zb).subschemeι pQ fbar ▸
+      MorphismProperty.comp_mem (W := @AlgebraicGeometry.IsProper)
+        ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Zb).subschemeι ≫ pQ) fbar hbp hfbarProper
   have hproj : schemeIso.inv ≫ pQ = B.inclusion.map j := baseChangeFinalIso_inv_comp_fst B j
   let sigma := F.obj.map qIso.inv.op b
   have hZ : Zb.preimage schemeIso.symm.hom.continuous =
@@ -398,3 +400,4 @@ end Compactification
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

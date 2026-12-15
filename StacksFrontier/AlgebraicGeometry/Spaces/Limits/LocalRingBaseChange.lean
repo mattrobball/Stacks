@@ -66,25 +66,28 @@ family indexed below the cofinality of the site's cutoff that
 * [Stacks Project, Tag 084R](https://stacks.math.columbia.edu/tag/084R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-! ### Affine open neighbourhoods of a point -/
 
-variable (S : Scheme.{u}) (s : S)
+variable (S : AlgebraicGeometry.Scheme.{u}) (s : S)
 
 /-- The affine open neighbourhoods of a point `s` of a scheme `S`, ordered by reverse
 inclusion: `U ≤ V` means `V ⊆ U`. With this order the index set is directed, the affine opens
 being a basis of the topology. -/
 abbrev AffineNhds : Type u :=
-  {U : (S.Opens)ᵒᵈ // IsAffineOpen (OrderDual.ofDual U) ∧ s ∈ OrderDual.ofDual U}
+  {U : (S.Opens)ᵒᵈ // AlgebraicGeometry.IsAffineOpen (OrderDual.ofDual U) ∧ s ∈ OrderDual.ofDual U}
 
 namespace AffineNhds
 
@@ -130,7 +133,7 @@ theorem inclusion_final : (inclusion S s).Final := by
   exact ⟨⟨U, hU, hsU⟩, ⟨(homOfLE hUV).op⟩⟩
 
 /-- The inverse system of affine open neighbourhoods of `s`, as schemes. -/
-noncomputable def diagram : (AffineNhds S s)ᵒᵖ ⥤ Scheme.{u} where
+noncomputable def diagram : (AffineNhds S s)ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} where
   obj i := i.unop.opens.toScheme
   map {i j} f := S.homOfLE (show i.unop.opens ≤ j.unop.opens from leOfHom f.unop)
   map_id _ := by simp
@@ -141,21 +144,21 @@ end AffineNhds
 /-- The cone over the affine open neighbourhoods of `s` with vertex `Spec(𝒪_{S, s})`, whose
 leg at `U` is the canonical morphism `Spec(𝒪_{S, s}) ⟶ U`. -/
 noncomputable def affineNhdsSpecStalkCone : Cone (AffineNhds.diagram S s) where
-  pt := Spec (S.presheaf.stalk s)
+  pt := AlgebraicGeometry.Spec (S.presheaf.stalk s)
   π :=
     { app i := i.unop.opens.fromSpecStalkOfMem s i.unop.property.2
       naturality := by
         intro i j f
         apply (cancel_mono j.unop.opens.ι).mp
-        simp [AffineNhds.diagram, Scheme.homOfLE_ι, Category.assoc] }
+        simp [AffineNhds.diagram, AlgebraicGeometry.Scheme.homOfLE_ι, Category.assoc] }
 
 /-- The inverse system of affine open neighbourhoods of `s` is, stage by stage, the spectrum
 of the ring of sections, by `AlgebraicGeometry.IsAffineOpen.isoSpec`. -/
 noncomputable def affineNhdsSpecDiagramIso :
     AffineNhds.diagram S s ≅
-      (AffineNhds.inclusion S s ⋙ (OpenNhds.inclusion s).op ⋙ S.presheaf).op ⋙ Scheme.Spec :=
+      (AffineNhds.inclusion S s ⋙ (OpenNhds.inclusion s).op ⋙ S.presheaf).op ⋙ AlgebraicGeometry.Scheme.Spec :=
   NatIso.ofComponents (fun i => i.unop.property.1.isoSpec) fun {i j} f =>
-    (Scheme.Opens.toSpecΓ_SpecMap_presheaf_map _ _
+    (AlgebraicGeometry.Scheme.Opens.toSpecΓ_SpecMap_presheaf_map _ _
       (show i.unop.opens ≤ j.unop.opens from leOfHom f.unop)).symm
 
 /-- **The limit identity used in Stacks 0B80.** `Spec(𝒪_{S, s})` is the cofiltered limit of
@@ -171,13 +174,13 @@ noncomputable def isLimitAffineNhdsSpecStalkCone : IsLimit (affineNhdsSpecStalkC
     (Functor.Final.isColimitWhiskerEquiv (AffineNhds.inclusion S s) _).symm
       (colimit.isColimit ((OpenNhds.inclusion s).op ⋙ S.presheaf))
   apply (IsLimit.postcomposeHomEquiv (affineNhdsSpecDiagramIso S s) _).toFun
-  apply IsLimit.ofIsoLimit (isLimitOfPreserves Scheme.Spec hc.op)
+  apply IsLimit.ofIsoLimit (isLimitOfPreserves AlgebraicGeometry.Scheme.Spec hc.op)
   refine Cone.ext (Iso.refl _) ?_
   intro i
-  change Spec.map (S.presheaf.germ i.unop.opens s i.unop.property.2) =
+  change AlgebraicGeometry.Spec.map (S.presheaf.germ i.unop.opens s i.unop.property.2) =
     𝟙 _ ≫ i.unop.opens.fromSpecStalkOfMem s i.unop.property.2 ≫ i.unop.property.1.isoSpec.hom
-  simpa only [Category.id_comp, IsAffineOpen.isoSpec_hom] using
-    (Scheme.Opens.fromSpecStalkOfMem_toSpecΓ i.unop.opens s i.unop.property.2).symm
+  simpa only [Category.id_comp, AlgebraicGeometry.IsAffineOpen.isoSpec_hom] using
+    (AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_toSpecΓ i.unop.opens s i.unop.property.2).symm
 
 end Scheme
 
@@ -185,7 +188,7 @@ namespace Space
 
 /-! ### The same limit inside the big fppf site -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : S)
 
 /-- An affine open neighbourhood of `s`, as an object of the big fppf site of `S`. -/
 noncomputable def affineNhdsSiteObject (U : Scheme.AffineNhds S s) : BigFppfOver B S hS :=
@@ -223,7 +226,7 @@ variable {B S hS s}
 /-- The cone in the big fppf site of `S` over the affine open neighbourhoods of `s`, with
 vertex an object `T` of the site identified with `Spec(𝒪_{S, s})` over `S`. -/
 noncomputable def affineNhdsSiteConeOfStalkIso (T : BigFppfOver B S hS)
-    (e : T.left.obj ≅ Spec (S.presheaf.stalk s))
+    (e : T.left.obj ≅ AlgebraicGeometry.Spec (S.presheaf.stalk s))
     (he : B.inclusion.map T.hom = e.hom ≫ S.fromSpecStalk s) :
     Cone (affineNhdsSiteSystem B S hS s) where
   pt := T
@@ -234,7 +237,7 @@ noncomputable def affineNhdsSiteConeOfStalkIso (T : BigFppfOver B S hS)
           apply ObjectProperty.hom_ext
           change (e.hom ≫ i.unop.opens.fromSpecStalkOfMem s i.unop.property.2) ≫ i.unop.opens.ι =
             B.inclusion.map T.hom
-          simpa only [Category.assoc, Scheme.Opens.fromSpecStalkOfMem_ι] using he.symm)
+          simpa only [Category.assoc, AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι] using he.symm)
       naturality := by
         intro i j f
         apply Over.OverMorphism.ext
@@ -246,7 +249,7 @@ noncomputable def affineNhdsSiteConeOfStalkIso (T : BigFppfOver B S hS)
         change (e.hom ≫ j.unop.opens.fromSpecStalkOfMem s j.unop.property.2) ≫ j.unop.opens.ι =
           ((e.hom ≫ i.unop.opens.fromSpecStalkOfMem s i.unop.property.2) ≫
             S.homOfLE (show i.unop.opens ≤ j.unop.opens from leOfHom f.unop)) ≫ j.unop.opens.ι
-        simp [Scheme.homOfLE_ι, Scheme.Opens.fromSpecStalkOfMem_ι] }
+        simp [AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι] }
 
 /-- **The limit identity of Stacks 0B80, inside the big fppf site.** An object of the site
 identified with `Spec(𝒪_{S, s})` over `S` is the limit of the affine open neighbourhoods of
@@ -255,10 +258,10 @@ identified with `Spec(𝒪_{S, s})` over `S` is the limit of the affine open nei
 The forgetful functors from the site to schemes reflect limits over a connected index
 category, so this is `AlgebraicGeometry.Scheme.isLimitAffineNhdsSpecStalkCone`. -/
 noncomputable def isLimitAffineNhdsSiteConeOfStalkIso (T : BigFppfOver B S hS)
-    (e : T.left.obj ≅ Spec (S.presheaf.stalk s))
+    (e : T.left.obj ≅ AlgebraicGeometry.Spec (S.presheaf.stalk s))
     (he : B.inclusion.map T.hom = e.hom ≫ S.fromSpecStalk s) :
     IsLimit (affineNhdsSiteConeOfStalkIso T e he) := by
-  letI : IsConnected (Scheme.AffineNhds S s)ᵒᵖ := IsCofiltered.isConnected _
+  letI : CategoryTheory.IsConnected (Scheme.AffineNhds S s)ᵒᵖ := IsCofiltered.isConnected _
   apply isLimitOfReflects (Over.forget (B.obj hS))
   apply isLimitOfReflects B.inclusion
   exact IsLimit.ofIsoLimit (Scheme.isLimitAffineNhdsSpecStalkCone S s)
@@ -306,7 +309,7 @@ fixed morphism to the terminal presheaf. What makes it work is the same mechanis
 is a right adjoint followed by a functor creating connected limits. -/
 noncomputable def isLimitBaseChangeMapCone
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS))))
-    {I : Type v} [Category.{v} I] [IsConnected I] {D : I ⥤ BigFppfOver B S hS} {c : Cone D}
+    {I : Type v} [Category.{v} I] [CategoryTheory.IsConnected I] {D : I ⥤ BigFppfOver B S hS} {c : Cone D}
     (hc : IsLimit c) : IsLimit ((baseChangeSiteFunctor f).mapCone c) := by
   change IsLimit ((Over.pullback f ⋙ Over.forget X).mapCone
     ((Over.lift yoneda (yonedaStructure B S hS)).mapCone c))
@@ -318,10 +321,10 @@ on: the base change of `X` to the local ring of `S` at `s` is the limit of its b
 the affine open neighbourhoods of `s`. -/
 noncomputable def isLimitBaseChangeAffineNhdsCone
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS))))
-    (T : BigFppfOver B S hS) (e : T.left.obj ≅ Spec (S.presheaf.stalk s))
+    (T : BigFppfOver B S hS) (e : T.left.obj ≅ AlgebraicGeometry.Spec (S.presheaf.stalk s))
     (he : B.inclusion.map T.hom = e.hom ≫ S.fromSpecStalk s) :
     IsLimit ((baseChangeSiteFunctor f).mapCone (affineNhdsSiteConeOfStalkIso T e he)) :=
-  letI : IsConnected (Scheme.AffineNhds S s)ᵒᵖ := IsCofiltered.isConnected _
+  letI : CategoryTheory.IsConnected (Scheme.AffineNhds S s)ᵒᵖ := IsCofiltered.isConnected _
   isLimitBaseChangeMapCone f (isLimitAffineNhdsSiteConeOfStalkIso T e he)
 
 end BaseChange
@@ -331,3 +334,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

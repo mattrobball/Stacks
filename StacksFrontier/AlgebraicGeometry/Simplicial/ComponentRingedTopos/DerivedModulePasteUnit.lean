@@ -24,12 +24,13 @@ simplex map on either side is `u`.
 * `CategoryTheory.SimplicialSiteSituation.derivedModulePasteIsoOfEq_id_comp`: left unit law.
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.hasLeftDerivedFunctor_transitionPullbackOnHomotopy
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Simplicial
 
 universe u
@@ -207,3 +208,5 @@ theorem exists_iso_pairDerivedModuleTransition_comp_inv (Pr : S.DerivedModuleCoc
   exact eq_of_heq (HEq.trans (by heq_congr_full) (HEq.trans (heq_of_eq hj) (by heq_congr_full)))
 
 end CategoryTheory.SimplicialSiteSituation
+end
+end Stacks

@@ -46,8 +46,9 @@ their principal opens, and restriction to this open is pullback along its inclus
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open scoped AlgebraicGeometry
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory TopologicalSpace Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -283,3 +284,4 @@ public theorem acyclic_on_equationsComplement
   exact (ShortComplex.exact_iff_of_iso eS).2 hOrig
 
 end AlgebraicGeometry.ExtendedAlternatingCech
+end Stacks

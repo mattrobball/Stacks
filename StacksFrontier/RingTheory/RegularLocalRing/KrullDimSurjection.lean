@@ -23,6 +23,7 @@ contained in `𝔪_A ^ 2`. Lifting a minimal generating set of `𝔪_B` along `�
   is a regular local ring.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open IsLocalRing Submodule
@@ -80,3 +81,4 @@ theorem ringKrullDim_le_of_surjective_of_ker_le_maximalIdeal_sq [IsNoetherianRin
 end IsLocalRing
 
 end
+end Stacks

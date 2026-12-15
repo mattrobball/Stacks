@@ -76,15 +76,17 @@ statements here concern the local notions only.
 * [Stacks Project, Tag 06Q7](https://stacks.math.columbia.edu/tag/06Q7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- **Stacks 06FV.** An immersion of algebraic stacks over `S` is locally of finite type.
@@ -147,3 +149,4 @@ theorem isLocallyOfFinitePresentation_of_isOpenImmersion
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

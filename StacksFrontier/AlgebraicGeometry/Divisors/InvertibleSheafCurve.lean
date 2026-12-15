@@ -46,9 +46,10 @@ The conclusion is the multiplicative one of
 * [Stacks Project, Tag 01PS](https://stacks.math.columbia.edu/tag/01PS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite MonoidalCategory
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace Opposite MonoidalCategory
 open Stacks.Ample
 
 universe u
@@ -98,3 +99,4 @@ theorem exists_effectiveCartierDivisors_tensor_invertibleSheaf_of_isReduced
 end AlgebraicGeometry.InvertibleSheafGeneral
 
 end
+end Stacks

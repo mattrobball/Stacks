@@ -41,9 +41,10 @@ identity off the equation of morphisms
 * [Stacks Project, Tag 04CQ](https://stacks.math.columbia.edu/tag/04CQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -101,10 +102,11 @@ theorem incl_transportKernel {N : SheafOfModules.{u}
 end Deformation.AlgebraExtension
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **The inclusion of the kernel of the extension of a first-order thickening** is the inclusion
 `𝒞_{Z/X} ⟶ i⁻¹𝒪_X` of `AlgebraicGeometry.Space.conormalInverseImageι`, on sections. -/
-theorem firstOrderAlgebraExtension_incl (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem firstOrderAlgebraExtension_incl (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
     (hZ : IsFirstOrderThickening B S hS X Z.val) (g : X ⟶ Y)
     {U : (SmallEtale B S hS Z.val.toFunctor)ᵒᵖ}
@@ -120,14 +122,15 @@ theorem firstOrderAlgebraExtension_incl (B : BigFppfSite.{u}) (S : Scheme.{u})
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.Artin
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S}
   {y₀ : CartesianProperFlatSpaces B S hS}
   {hy₀ : (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj y₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
   (x : DeformationObject iΛ (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion) y₀ hy₀)
   (hsq : RingHom.ker (residueMap x.algebra) ^ 2 = ⊥)
 
@@ -395,3 +398,4 @@ theorem baseRingTensorSection_deformationTensorLinearIdealIso_inv
 end AlgebraicGeometry.Space
 
 end
+end Stacks

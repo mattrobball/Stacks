@@ -116,15 +116,17 @@ with the same value.
 * [Stacks Project, Tag 04CK](https://stacks.math.columbia.edu/tag/04CK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe z m u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 namespace SmallEtale
@@ -153,17 +155,17 @@ them, so that instance search, which does not unfold the projection, succeeds th
 theorem exists_affine_family_overlaps_ringedSite (hF : IsAlgebraicSpace B S hS F)
     {V : (smallEtaleRingedSite B S hS F hF).C} {T : Over V}
     {ι : Type*} (Y : ι → Over V) (g : ∀ i, Y i ⟶ T)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj T.left)))
-    (hY : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hY : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj (Y i).left))) :
     ∃ (Pb : ι → ι → Over V) (Pb₃ : ι → ι → ι → Over V)
       (pr₁ : ∀ i j, Pb i j ⟶ Y i) (pr₂ : ∀ i j, Pb i j ⟶ Y j) (δ : ∀ i, Y i ⟶ Pb i i)
       (q : ∀ i j k, Pb₃ i j k ⟶ Y i) (t₁₂ : ∀ i j k, Pb₃ i j k ⟶ Pb i j)
       (t₁₃ : ∀ i j k, Pb₃ i j k ⟶ Pb i k) (t₂₃ : ∀ i j k, Pb₃ i j k ⟶ Pb j k),
-      (∀ i j, IsAffine ((BigFppfOver.toScheme B S hS).obj
+      (∀ i j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((SmallEtale.toOver B S hS F).obj (Pb i j).left))) ∧
-      (∀ i j k, IsAffine ((BigFppfOver.toScheme B S hS).obj
+      (∀ i j k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((SmallEtale.toOver B S hS F).obj (Pb₃ i j k).left))) ∧
       (∀ i j, IsPullback (pr₁ i j) (pr₂ i j) (g i) (g j)) ∧
       (∀ i j k, IsPullback (q i j k) (t₂₃ i j k) (g i) (pr₁ j k ≫ g j)) ∧
@@ -194,14 +196,14 @@ theorem bijective_liftBaseChange_gamma_of_hasGlobalPresentation_overChart
     (hF : IsAlgebraicSpace B S hS F)
     (M : SheafOfModules.{m}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)))
-    {V V' : (smallEtaleRingedSite B S hS F hF).C} (hM : (M.over V').HasGlobalPresentation)
+    {V V' : (smallEtaleRingedSite B S hS F hF).C} (hM : (SheafOfModules.HasGlobalPresentation (M.over V')))
     (N : SheafOfModules.{m}
       (((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).over V))
     (hN : N = M.over V)
     {T W : Over V} (cT : T.left ⟶ V') (cW : W.left ⟶ V') (h : W ⟶ T)
     (hcl : h.left ≫ cT = cW)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj T.left)))
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj T.left)))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj W.left))) :
     let _mT : Module Γ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS F).obj T.left), ⊤) (N.val.obj (op T)) :=
@@ -277,9 +279,9 @@ theorem bijective_liftBaseChange_mem_of_hasGlobalPresentation_family
     (N : SheafOfModules.{m}
       (((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).over V))
     (hN : N = M.over V)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)))
     {ι : Type z} [Finite ι] (Y : ι → Over V) (g : ∀ i, Y i ⟶ Over.mk (𝟙 V))
-    (hYaff : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hYaff : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj (Y i).left)))
     (hcov : Sieve.ofArrows Y g ∈ ((smallEtaleRingedSite B S hS F hF).J.over V) (Over.mk (𝟙 V)))
     (hfppf : Presieve.ofArrows
@@ -287,10 +289,10 @@ theorem bijective_liftBaseChange_mem_of_hasGlobalPresentation_family
           ((SmallEtale.toOver B S hS F).obj (Y i).left))
         (fun i => (BigFppfOver.toScheme B S hS).map
           ((SmallEtale.toOver B S hS F).map (g i).left)) ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS F).obj (Over.mk (𝟙 V) : Over V).left)))
     (V' : ι → (smallEtaleRingedSite B S hS F hF).C) (c : ∀ i, (Y i).left ⟶ V' i)
-    (hpres : ∀ i, (M.over (V' i)).HasGlobalPresentation) :
+    (hpres : ∀ i, (SheafOfModules.HasGlobalPresentation (M.over (V' i)))) :
     let _mSheaf : ∀ Z : Over V, Module Γ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS F).obj Z.left), ⊤) (N.val.obj (op Z)) := fun Z =>
       inferInstanceAs (Module
@@ -602,14 +604,14 @@ theorem exists_hasSectionBaseChangeOn_of_isQuasicoherentOnSite
     (hF : IsAlgebraicSpace B S hS F)
     (M : SheafOfModules.{m}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)))
-    (hM : M.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (V : (smallEtaleRingedSite B S hS F hF).C)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V))) :
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V))) :
     ∃ (k : ℕ) (Y : Fin k → Over V) (g : ∀ j, Y j ⟶ Over.mk (𝟙 V)),
       Sieve.ofArrows Y g ∈ ((smallEtaleRingedSite B S hS F hF).J.over V) (Over.mk (𝟙 V)) ∧
         HasSectionBaseChangeOn B S hS F hF
           (SheafOfModules.uliftForPresentation.{u + 1, u, u, m, u + 1} (M.over V))
-          fun W => IsAffine ((BigFppfOver.toScheme B S hS).obj
+          fun W => AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
             ((SmallEtale.toOver B S hS F).obj W.left)) ∧ ∃ j, Nonempty (W ⟶ Y j) := by
   classical
   obtain ⟨N, hNeq⟩ : ∃ N : SheafOfModules.{m}
@@ -728,7 +730,7 @@ theorem exists_hasSectionBaseChangeOn_of_isQuasicoherentOnSite
   have hcomp : ∀ n, ρW n = ρ₂W (ρmem n) := fun n =>
     show N.val.restrictₛₗ (Over.mkIdTerminal.from W).op n =
         N.val.restrictₛₗ bb.op (N.val.restrictₛₗ (g jj).op n) by
-      rw [N.val.restrictₛₗ_restrictₛₗ_op, hfacW]
+      rw [(PresheafOfModules.restrictₛₗ_restrictₛₗ_op N.val), hfacW]
   have htrans : Function.Bijective (ρW.liftBaseChange
       Γ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS F).obj W.left), ⊤)) :=
@@ -792,10 +794,10 @@ theorem hasAffineChartSurjectivePresentations :
   intro V hV N I K P Q ι κ hP hQ a b hab hb
   have _ : HasSheafify ((smallEtaleRingedSite B S hS F hF).J.over V)
       AddCommGrpCat.{max (u + 1) m} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat ((smallEtaleRingedSite B S hS F hF).J.over V)
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat ((smallEtaleRingedSite B S hS F hF).J.over V)
   have _ : ((smallEtaleRingedSite B S hS F hF).J.over V).WEqualsLocallyBijective
       AddCommGrpCat.{max (u + 1) m} :=
-    GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
+    CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
       ((smallEtaleRingedSite B S hS F hF).J.over V)
   have _ : Epi b := Cofork.IsColimit.epi hb
   exact SmallEtale.surjective_val_app_of_isColimit_of_isAffineOver B S hS F hF κ ι hQ hP a b
@@ -867,10 +869,10 @@ theorem existsUnique_quasicoherentSubobject_of_isClosedUnderKernels
     [ObjectProperty.IsClosedUnderKernels
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, max (u + 1) m}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)))]
-    (M : Modules.{u, m} B S hS F hF) [M.IsQuasicoherentOnSite] (G : Subobject M) :
+    (M : Modules.{u, m} B S hS F hF) [(SheafOfModules.IsQuasicoherentOnSite M)] (G : Subobject M) :
     ∃! G' : { G' : Subobject (G : Modules.{u, m} B S hS F hF) //
-        (G' : Modules.{u, m} B S hS F hF).IsQuasicoherentOnSite },
-      ∀ (H : Modules.{u, m} B S hS F hF) [H.IsQuasicoherentOnSite],
+        (SheafOfModules.IsQuasicoherentOnSite (G' : Modules.{u, m} B S hS F hF)) },
+      ∀ (H : Modules.{u, m} B S hS F hF) [(SheafOfModules.IsQuasicoherentOnSite H)],
         Function.Bijective
           (fun f : H ⟶ (G'.val : Modules.{u, m} B S hS F hF) ↦ f ≫ G'.val.arrow) :=
   have _ := isClosedUnderCokernels B S hS F hF
@@ -887,11 +889,11 @@ theorem exists_greatest_quasicoherentSubobject_of_isClosedUnderKernels
     [ObjectProperty.IsClosedUnderKernels
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, max (u + 1) m}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)))]
-    (M : Modules.{u, m} B S hS F hF) [M.IsQuasicoherentOnSite] (G : Subobject M) :
+    (M : Modules.{u, m} B S hS F hF) [(SheafOfModules.IsQuasicoherentOnSite M)] (G : Subobject M) :
     ∃ G' : Subobject (G : Modules.{u, m} B S hS F hF),
-      (G' : Modules.{u, m} B S hS F hF).IsQuasicoherentOnSite ∧
+      (SheafOfModules.IsQuasicoherentOnSite (G' : Modules.{u, m} B S hS F hF)) ∧
         ∀ K : Subobject (G : Modules.{u, m} B S hS F hF),
-          (K : Modules.{u, m} B S hS F hF).IsQuasicoherentOnSite → K ≤ G' :=
+          (SheafOfModules.IsQuasicoherentOnSite (K : Modules.{u, m} B S hS F hF)) → K ≤ G' :=
   have _ := isClosedUnderCokernels B S hS F hF
   exists_greatest_quasicoherentSubobject_of_closure B S hS F hF
     (isClosedUnderDirectSumsQuasicoherent B S hS F hF) M G
@@ -899,3 +901,4 @@ theorem exists_greatest_quasicoherentSubobject_of_isClosedUnderKernels
 end AlgebraicGeometry.Space
 
 end
+end Stacks

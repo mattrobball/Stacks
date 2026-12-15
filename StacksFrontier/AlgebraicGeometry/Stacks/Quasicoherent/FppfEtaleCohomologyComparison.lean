@@ -90,7 +90,8 @@ proved, into that property.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Stack
 
@@ -103,7 +104,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 section
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 variable [HasSheafify (BigFppfOver.associatedTopology B S hS p .fppf) AddCommGrpCat.{u}]
   [(BigFppfOver.associatedTopology B S hS p .fppf).WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -154,7 +155,7 @@ affine schemes, which is an étale covering by **Stacks 0H0B**
 theorem isZero_rightDerived_etaleComparisonPushforward_of_isZero_affine
     (ℱ : fppfSiteModules B S hS p hp)
     (hℱ : ∀ x : 𝒳, IsAffineObject B S hS p x → ∀ i : ℕ, 0 < i →
-      IsZero (((SheafOfModules.evaluation (fppfSiteRingSheaf B S hS p hp) (op x)).rightDerived
+      IsZero (((_root_.SheafOfModules.evaluation (fppfSiteRingSheaf B S hS p hp) (op x)).rightDerived
         i).obj ℱ))
     (i : ℕ) (hi : 0 < i) :
     IsZero (((etaleComparisonPushforward B S hS p hp).rightDerived i).obj ℱ) := by
@@ -207,14 +208,14 @@ def rightDerivedEvaluationIsoOfIsZero (ℱ : fppfSiteModules B S hS p hp)
     (hℱ : ∀ i : ℕ, 0 < i →
       IsZero (((etaleComparisonPushforward B S hS p hp).rightDerived i).obj ℱ))
     (x : 𝒳) (n : ℕ) :
-    ((SheafOfModules.evaluation (fppfSiteRingSheaf B S hS p hp) (op x)).rightDerived n).obj ℱ ≅
-      ((SheafOfModules.evaluation (etaleSiteRingSheaf B S hS p hp) (op x)).rightDerived n).obj
+    ((_root_.SheafOfModules.evaluation (fppfSiteRingSheaf B S hS p hp) (op x)).rightDerived n).obj ℱ ≅
+      ((_root_.SheafOfModules.evaluation (etaleSiteRingSheaf B S hS p hp) (op x)).rightDerived n).obj
         ((etaleComparisonPushforward B S hS p hp).obj ℱ) :=
   letI := preservesFiniteLimits_etaleComparisonPushforward B S hS p hp
   letI := preservesInjectiveObjects_etaleComparisonPushforward B S hS p hp
   letI := Stacks.Cohomology.AcyclicCover.evaluation_additive (etaleSiteRingSheaf B S hS p hp) x
   Stacks.RightDerivedComp.objIso (etaleComparisonPushforward B S hS p hp)
-    (injectiveResolution ℱ) hℱ (SheafOfModules.evaluation (etaleSiteRingSheaf B S hS p hp) (op x)) n
+    (injectiveResolution ℱ) hℱ (_root_.SheafOfModules.evaluation (etaleSiteRingSheaf B S hS p hp) (op x)) n
 
 /-- `ε_*` carries the structure sheaf of the fppf site to that of the étale site. -/
 def etaleComparisonUnitIso :
@@ -263,7 +264,7 @@ end
 section Bridge
 
 variable {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **Affine flat base change gives cartesianness along flat morphisms of affines**: a sheaf of
 modules on the fppf site whose restriction maps along arrows over flat morphisms of affine
@@ -343,9 +344,9 @@ morphisms of affines, every object `x` and every `n`. -/
 def rightDerivedEvaluationIsoOfIsCartesianAlongFlatAffines (F : fppfModules B S hS 𝒳)
     (hF : FibredSite.IsCartesianAlongFlatAffines B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids F)
     (x : 𝒳.val.val.obj) (n : ℕ) :
-    ((SheafOfModules.evaluation (fppfSiteRingSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids)
+    ((_root_.SheafOfModules.evaluation (fppfSiteRingSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids)
         (op x)).rightDerived n).obj F ≅
-      ((SheafOfModules.evaluation (etaleSiteRingSheaf B S hS 𝒳.val.val.p
+      ((_root_.SheafOfModules.evaluation (etaleSiteRingSheaf B S hS 𝒳.val.val.p
           𝒳.val.isFiberedInGroupoids) (op x)).rightDerived n).obj
         ((etaleComparisonPushforward B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids).obj F) :=
   rightDerivedEvaluationIsoOfIsZero B S hS _ _ F
@@ -370,3 +371,4 @@ def rightDerivedCoyonedaUnitIsoOfIsCartesianAlongFlatAffines (F : fppfModules B 
 end AlgebraicStack
 
 end AlgebraicGeometry.Stack
+end Stacks

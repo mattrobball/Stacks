@@ -35,13 +35,15 @@ The irreducible component is a minimal prime `p` of the ideal `(g₁, g₂)` wit
 * [Stacks Project, Tag 0G4E](https://stacks.math.columbia.edu/tag/0G4E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u v
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- The local dimension of `Spec R` at a minimal prime `p` is the dimension of `R ⧸ p`. -/
 private theorem localKrullDim_eq_quotient_of_minimalPrime
@@ -103,7 +105,7 @@ private lemma topologicalKrullDimAt_zeroLocus_minimalPrime
     Ideal.Quotient.mk_surjective).toHomeomorph.trans (Homeomorph.setCongr hrange)
   have hex : e x = ⟨p, hp.1.2⟩ := Subtype.ext (PrimeSpectrum.ext hqp)
   rw [← hex, ← topologicalKrullDimAt_eq_of_homeomorph,
-    topologicalKrullDimAt_eq_localKrullDim,
+    TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim,
     localKrullDim_eq_quotient_of_minimalPrime k q hq, ← hqp]
   exact (ringKrullDim_quotient_comap _ Ideal.Quotient.mk_surjective q).symm
 
@@ -386,3 +388,4 @@ public theorem exists_algebraicIndependent_linearCombinations
 end Algebra
 
 end
+end Stacks

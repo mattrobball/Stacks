@@ -100,24 +100,24 @@ a Cohen ring; that power series ring is regular local, hence Gorenstein, so it i
 dualizing complex, and a dualizing complex is carried along a finite ring map by
 `Dualizing.isDualizingComplex_derivedHom_of_finite`. -/
 @[stacks 0BFR "Noetherian complete local rings"]
-public theorem exists_isDualizingComplex_of_isAdicComplete (A : Type u) [CommRing A]
+public theorem _root_.Stacks.Dualizing.exists_isDualizingComplex_of_isAdicComplete (A : Type u) [CommRing A]
     [IsNoetherianRing A] [IsLocalRing A] [IsAdicComplete (maximalIdeal A) A] :
-    ∃ K : DerivedCategory (ModuleCat.{u} A), IsDualizingComplex K := by
+    ∃ K : DerivedCategory (ModuleCat.{u} A), Stacks.Dualizing.IsDualizingComplex K := by
   obtain ⟨n, Λ, _, _, hΛ, f, hf⟩ :=
-    (IsLocalRing.exists_isCoefficientRing_and_exists_surjective_mvPowerSeries A).2
+    (Stacks.IsLocalRing.exists_isCoefficientRing_and_exists_surjective_mvPowerSeries A).2
       (Ideal.fg_of_isNoetherianRing _)
   have : IsRegularLocalRing Λ := by
     rcases hΛ with hΛ | hΛ
     · let : Field Λ := hΛ.toField
       infer_instance
-    · have : IsCohenRing Λ := hΛ
+    · have : Stacks.IsCohenRing Λ := hΛ
       infer_instance
-  have : IsRegularLocalRing (MvPowerSeries (Fin n) Λ) := MvPowerSeries.isRegularLocalRing Λ n
-  refine ⟨(derivedHom.{u, u, u} f).obj
+  have : IsRegularLocalRing (MvPowerSeries (Fin n) Λ) := Stacks.MvPowerSeries.isRegularLocalRing Λ n
+  refine ⟨(Stacks.Dualizing.derivedHom.{u, u, u} f).obj
     ((DerivedCategory.singleFunctor (ModuleCat.{u} (MvPowerSeries (Fin n) Λ)) 0).obj
       (ModuleCat.of (MvPowerSeries (Fin n) Λ) (MvPowerSeries (Fin n) Λ))), ?_⟩
-  exact isDualizingComplex_derivedHom_of_finite.{u, u} f (RingHom.Finite.of_surjective f hf) _
-    (IsRegularLocalRing.isGorensteinLocalRing (MvPowerSeries (Fin n) Λ))
+  exact Stacks.Dualizing.isDualizingComplex_derivedHom_of_finite.{u, u} f (RingHom.Finite.of_surjective f hf) _
+    (Stacks.Dualizing.IsRegularLocalRing.isGorensteinLocalRing (MvPowerSeries (Fin n) Λ))
 
 end Dualizing
 

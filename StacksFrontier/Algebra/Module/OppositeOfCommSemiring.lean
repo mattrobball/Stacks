@@ -28,9 +28,11 @@ transparency used by instance search and `rw`/`simp`. Sharing this named constru
 keeps lemmas about `TrivSqZeroExt R M` compatible across those instances.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Module
+open scoped _root_.Module
 
 variable (R M : Type*) [CommSemiring R] [AddCommMonoid M] [Module R M]
 
@@ -52,3 +54,4 @@ theorem isCentralScalar_oppositeOfCommSemiring : IsCentralScalar R M :=
 end Module
 
 end
+end Stacks

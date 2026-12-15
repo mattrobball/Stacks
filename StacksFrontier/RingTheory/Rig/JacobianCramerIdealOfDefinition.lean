@@ -41,9 +41,11 @@ each.
 * [Stacks Project, Tag 0GDL](https://stacks.math.columbia.edu/tag/0GDL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace RingHom
+open scoped _root_.RingHom
 
 universe u
 
@@ -168,3 +170,4 @@ theorem isRigEtale_tfae_jacobianCramer (φ : A →+* C) (hφ : Continuous φ)
 end RingHom
 
 end
+end Stacks

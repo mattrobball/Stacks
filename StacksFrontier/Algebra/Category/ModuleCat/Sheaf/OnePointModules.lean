@@ -79,7 +79,7 @@ exactly the sheaf condition (`TopCat.Presheaf.isSheaf_on_punit_of_isTerminal`). 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopCat TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open scoped TensorProduct
 
 universe u v
@@ -97,7 +97,7 @@ zero, since the structure sheaf there is the zero ring, and on a one-point space
 empty open is the whole of the sheaf condition. -/
 theorem isSheaf_of_presheafOfModules_coefficientPoint
     (N : PresheafOfModules.{v} (structureSheafRing (coefficientPoint Rc)).obj) :
-    Presheaf.IsSheaf (Opens.grothendieckTopology (coefficientPoint Rc).carrier) N.presheaf := by
+    CategoryTheory.Presheaf.IsSheaf (Opens.grothendieckTopology (coefficientPoint Rc).carrier) N.presheaf := by
   have h : Subsingleton (N.presheaf.obj (op (⊥ : Opens (TopCat.of PUnit.{u + 1})))) :=
     subsingleton_obj_of_notMem N (by simp)
   exact TopCat.Presheaf.isSheaf_on_punit_of_isTerminal N.presheaf

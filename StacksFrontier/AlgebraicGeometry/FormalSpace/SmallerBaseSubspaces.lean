@@ -31,19 +31,21 @@ open subspaces and completions behave under this identification.
 * [Stacks Project, Tag 0AMC](https://stacks.math.columbia.edu/tag/0AMC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 section Completion
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The morphism `X_{/T} ⟶ X` from a completion into the universe lift of a sheaf `X` is the
 identification of the completion with the completion subfunctor followed by the inclusion. -/
@@ -131,7 +133,7 @@ end Completion
 
 section SmallerBase
 
-variable (B : BigFppfSite.{u}) (V S : Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (V S : AlgebraicGeometry.Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
   (g : B.obj hV ⟶ B.obj hS)
 
 /-- The morphism `(A ⟶ V ⟶ S) ⟶ (V ⟶ S)` of the big fppf site of `S` underlying an object `A` of
@@ -269,7 +271,7 @@ theorem smallerBaseSheafFunctor_map_comp_completionSheafToAmbient
 @[reassoc]
 theorem smallerBaseInverseRelocalizeIso_hom_naturality
     {X Y : Over (yoneda.obj (Over.mk g) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)} (f : X ⟶ Y) :
-    (OverShriek.relocalizePresheafFunctor g).map
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map
         ((smallerBasePresheafEquivalence B V S hV hS g).inverse.map f) ≫
         (smallerBaseInverseRelocalizeIso B V S hV hS g Y).hom =
       (smallerBaseInverseRelocalizeIso B V S hV hS g X).hom ≫ f.left := by
@@ -376,3 +378,4 @@ end SmallerBase
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -48,11 +48,13 @@ structural morphism reads off the factorization,
 * [Stacks Project, Tag 06D7](https://stacks.math.columbia.edu/tag/06D7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -60,36 +62,36 @@ universe u v w
 `y` of `𝒴` over `U`, built from the chosen pullbacks of `𝒴` along the iterated-slice
 identification of the big fppf site of `U` with the slice of that of `S` over `U`. -/
 private noncomputable def sliceSectionOfObject
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (U : BigFppfOver B S hS) (y : 𝒴.val.obj) (hy : 𝒴.val.p.obj y = U) :
     BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj :=
   letI : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
-  (Over.iteratedSliceEquiv U).inverse ⋙ 𝒴.val.p.chosenPullbacks.sliceFunctor ⟨y, hy⟩
+  (Over.iteratedSliceEquiv U).inverse ⋙ (CategoryTheory.Functor.chosenPullbacks 𝒴.val.p).sliceFunctor ⟨y, hy⟩
 
 /-- `AlgebraicGeometry.Stack.sliceSectionOfObject` is a section: composing it with the structure
 functor of `𝒴` gives the structure functor of the big fppf site of `U` over that of `S`. -/
 private theorem sliceSectionOfObject_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (U : BigFppfOver B S hS) (y : 𝒴.val.obj) (hy : 𝒴.val.p.obj y = U) :
     sliceSectionOfObject B S hS U y hy ⋙ 𝒴.val.p = Over.map U.hom := by
   let : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
-  let c := 𝒴.val.p.chosenPullbacks
+  let c := (CategoryTheory.Functor.chosenPullbacks 𝒴.val.p)
   let y₀ : 𝒴.val.p.Fiber U := ⟨y, hy⟩
   change (Over.iteratedSliceEquiv U).inverse ⋙ c.sliceFunctor y₀ ⋙ 𝒴.val.p = _
   calc
     _ = (Over.iteratedSliceEquiv U).inverse ⋙ Over.forget U := by
       rw [← Functor.assoc]
       exact congrArg ((Over.iteratedSliceEquiv U).inverse ⋙ ·)
-        (Functor.ChoiceOfPullbacks.sliceFunctor_comp c y₀)
+        (CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor_comp c y₀)
     _ = Over.map U.hom := Over.iteratedSliceBackward_forget U
 
 /-- Surjectivity of the map on points of Stacks 03BU, read on field-valued representatives: the
 induced map is surjective exactly when every field-valued point of the target is dominated by the
 image of one of the source. -/
 private theorem pointsMap_surjective_iff_fieldPoint_lift
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (α : F ⟶ G) :
     Function.Surjective (Space.pointsMap B S hS F α) ↔
       ∀ q : Space.FieldValuedPoint B S hS G,
@@ -110,7 +112,7 @@ private theorem pointsMap_surjective_iff_fieldPoint_lift
 
 /-- Being a field object only depends on the underlying scheme of an object of a big fppf site. -/
 private theorem isFieldObject_of_left_eq
-    (B : BigFppfSite.{u}) {S S' : Scheme.{u}} {hS : B.Contains S} {hS' : B.Contains S'}
+    (B : BigFppfSite.{u}) {S S' : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {hS' : B.Contains S'}
     {W : BigFppfOver B S hS} {V : BigFppfOver B S' hS'} (h : W.left = V.left)
     (hW : IsFieldObject B S hS W) : IsFieldObject B S' hS' V := by
   obtain ⟨k, hk, e⟩ := hW
@@ -123,7 +125,7 @@ private theorem isFieldObject_of_left_eq
 presheaf it represents, and the corresponding object of the big fppf site of that field object is
 again a field object. -/
 private theorem fieldPoint_of_isFieldObject
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS) (hU : IsFieldObject B S hS U) :
     ∃ (q : Space.FieldValuedPoint B S hS (yoneda.obj (Over.mk U.hom)))
       (V : BigFppfOver B U.left.obj U.left.property),
@@ -132,8 +134,8 @@ private theorem fieldPoint_of_isFieldObject
       IsFieldObject B U.left.obj U.left.property V := by
   obtain ⟨k, hk, ⟨e⟩⟩ := hU
   let : Field k := hk
-  have hK : B.Contains (Spec (.of k)) := by
-    change (Spec (.of k)).size < B.cutoff
+  have hK : B.Contains (AlgebraicGeometry.Spec (.of k)) := by
+    change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of k))) < B.cutoff
     rw [← Scheme.size_congr e]
     exact U.left.property
   let e' : B.obj hK ≅ U.left := B.inclusion.preimageIso e.symm
@@ -150,7 +152,7 @@ private theorem fieldPoint_of_isFieldObject
 field-valued point of the associated algebraic space over `S`, whose image under the structural
 morphism to the representable space of `U` is the restriction of the tautological point. -/
 private theorem pointsMap_surjective_fiberSection
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F)
@@ -186,7 +188,7 @@ private theorem pointsMap_surjective_fiberSection
     calc
       W'.hom = q₀.value.left ≫ (V.hom ≫ U.hom) := by simp [W', V']
       _ = q₀.siteObject.hom := Over.w q₀.value
-  let t : ((OverShriek.relocalizePresheafFunctor U.hom).obj F).obj
+  let t : ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj F).obj
       (Opposite.op q₀.siteObject) := ⟨⟨V'.hom, F.map g.op s⟩, hhom⟩
   let p : Space.FieldValuedPoint B S hS Fy.obj.left := {
     carrier := q₀.carrier
@@ -224,47 +226,47 @@ private theorem pointsMap_surjective_fiberSection
 /-- A section of the presheaf representing the 2-fibre product names an object of that 2-fibre
 product lying over the same object of the site. -/
 private theorem equivalenceOver_section_has_fiberProduct_object
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (p : 𝒳 ⟶ 𝒴)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor p))
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor p))
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (V : BigFppfOver B U.left.obj U.left.property)
     (s : F.obj (Opposite.op V)) :
-    ∃ z : TwoFibreProductOver (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor p),
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor p)).obj z = V ∧
+    ∃ z : CategoryTheory.TwoFibreProductOver (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor p),
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor p)).obj z = V ∧
       Nonempty (e.hom.functor.obj z ≅
-        (PresheafOfCategories.objEquiv (F ⋙ typeToCat)).symm
+        (CategoryTheory.PresheafOfCategories.objEquiv (F ⋙ typeToCat)).symm
           ⟨V, Discrete.mk s⟩) := by
-  let z' := (PresheafOfCategories.objEquiv (F ⋙ typeToCat)).symm ⟨V, Discrete.mk s⟩
+  let z' := (CategoryTheory.PresheafOfCategories.objEquiv (F ⋙ typeToCat)).symm ⟨V, Discrete.mk s⟩
   exact ⟨e.inv.functor.obj z', congrArg (fun G => G.obj z') e.inv.w, ⟨e.counitIso.app z'⟩⟩
 
 /-- An object of the 2-fibre product names a section of the presheaf representing it, over the
 object of the site it lies above. -/
 private theorem equivalenceOver_fiberProduct_object_has_section
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (p : 𝒳 ⟶ 𝒴)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor p))
-      (presheafOfCategories (F ⋙ typeToCat)).p)
-    (z : TwoFibreProductOver (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-      (CatFiberedInGroupoids.homFunctor p)) :
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor p))
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
+    (z : CategoryTheory.TwoFibreProductOver (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor p)) :
     ∃ (V : BigFppfOver B U.left.obj U.left.property) (s : F.obj (Opposite.op V)),
       HEq (e.hom.functor.obj z).fiber (Discrete.mk s) ∧
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor p)).obj z = V := by
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor p)).obj z = V := by
   let t := e.hom.functor.obj z
   refine ⟨t.base, t.fiber.as, HEq.rfl, ?_⟩
   have h := congrArg (fun G => G.obj z) e.hom.w
@@ -275,15 +277,15 @@ private theorem equivalenceOver_fiberProduct_object_has_section
 `U`, produce a field object of the big fppf site of `S`, an object of `𝒳` above it and a morphism
 of `𝒴` to the chosen object `y`. -/
 private theorem sourceLift_of_relativeSection
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (p : 𝒳 ⟶ 𝒴) (U : BigFppfOver B S hS)
     (y : 𝒴.val.obj) (hy : 𝒴.val.p.obj y = U)
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p
-        (sliceSectionOfObject B S hS U y hy) (CatFiberedInGroupoids.homFunctor p))
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p
+        (sliceSectionOfObject B S hS U y hy) (CategoryTheory.CatFiberedInGroupoids.homFunctor p))
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (V : BigFppfOver B U.left.obj U.left.property)
     (hV : IsFieldObject B U.left.obj U.left.property V)
     (s : F.obj (Opposite.op V)) :
@@ -291,7 +293,7 @@ private theorem sourceLift_of_relativeSection
       IsFieldObject B S hS W ∧
       ∃ (f : W ⟶ U) (x : 𝒳.val.obj),
         𝒳.val.p.obj x = W ∧
-        ∃ α : (CatFiberedInGroupoids.homFunctor p).obj x ⟶ y, 𝒴.val.p.IsHomLift f α := by
+        ∃ α : (CategoryTheory.CatFiberedInGroupoids.homFunctor p).obj x ⟶ y, 𝒴.val.p.IsHomLift f α := by
   classical
   obtain ⟨z, hzbase, hsection⟩ :=
     equivalenceOver_section_has_fiberProduct_object B S hS U p
@@ -310,7 +312,7 @@ private theorem sourceLift_of_relativeSection
   have hW : IsFieldObject B S hS W :=
     isFieldObject_of_left_eq B (congrArg (·.left) hWbase).symm hzfield
   let : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
-  let c := 𝒴.val.p.chosenPullbacks
+  let c := (CategoryTheory.Functor.chosenPullbacks 𝒴.val.p)
   let y₀ : 𝒴.val.p.Fiber U := ⟨y, hy⟩
   let : 𝒴.val.p.IsHomLift (𝟙 z.base) z.iso.hom := z.vertical
   let : IsIso z.iso.hom := z.iso.isIso_hom
@@ -318,17 +320,17 @@ private theorem sourceLift_of_relativeSection
     (IsIso.eq_inv_of_hom_inv_id z.iso.hom_inv_id).symm ▸
       IsHomLift.lift_id_inv_isIso 𝒴.val.p z.base z.iso.hom
   have hInv : 𝒴.val.p.IsHomLift (𝟙 W) z.iso.inv := by
-    have hdom : 𝒴.val.p.obj ((CatFiberedInGroupoids.homFunctor p).obj z.y) = W :=
+    have hdom : 𝒴.val.p.obj ((CategoryTheory.CatFiberedInGroupoids.homFunctor p).obj z.y) = W :=
       (IsHomLift.domain_eq 𝒴.val.p (𝟙 z.base) z.iso.inv).trans hzW
     have hcod : 𝒴.val.p.obj ((sliceSectionOfObject B S hS U y hy).obj z.x) = W :=
       (IsHomLift.codomain_eq 𝒴.val.p (𝟙 z.base) z.iso.inv).trans hzW
     apply IsHomLift.of_fac' 𝒴.val.p (𝟙 W) z.iso.inv hdom hcod
     simpa [hdom, hcod] using (IsHomLift.fac' 𝒴.val.p (𝟙 z.base) z.iso.inv)
   have hCart : 𝒴.val.p.IsHomLift f ((c.sliceFunctor y₀).map a) :=
-    Functor.ChoiceOfPullbacks.sliceFunctor_map_isHomLift c y₀ a
+    CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor_map_isHomLift c y₀ a
   let β := c.map (𝟙 U) y₀
   have hβ : 𝒴.val.p.IsHomLift (𝟙 U) β := (c.isStronglyCartesian (𝟙 U) y₀).toIsHomLift
-  let α : (CatFiberedInGroupoids.homFunctor p).obj z.y ⟶ y :=
+  let α : (CategoryTheory.CatFiberedInGroupoids.homFunctor p).obj z.y ⟶ y :=
     (z.iso.inv ≫ (c.sliceFunctor y₀).map a) ≫ β
   have hα : 𝒴.val.p.IsHomLift f α := by
     have hfirst : 𝒴.val.p.IsHomLift f (z.iso.inv ≫ (c.sliceFunctor y₀).map a) :=
@@ -341,21 +343,21 @@ private theorem sourceLift_of_relativeSection
 /-- A lift of an object of `𝒴` through `p` over a morphism of the big fppf site of `U` names an
 object of the 2-fibre product of `p` with that section of `𝒴`. -/
 private theorem fiberProductObject_of_lift
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (p : 𝒳 ⟶ 𝒴)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
     (hy : y ⋙ 𝒴.val.p = Over.map U.hom)
     {V W : BigFppfOver B U.left.obj U.left.property}
     (f : V ⟶ W) (x : 𝒳.val.obj)
     (hx : 𝒳.val.p.obj x = (Over.map U.hom).obj V)
-    (α : (CatFiberedInGroupoids.homFunctor p).obj x ⟶ y.obj W)
+    (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor p).obj x ⟶ y.obj W)
     (hα : 𝒴.val.p.IsHomLift ((Over.map U.hom).map f) α) :
-    ∃ z : TwoFibreProductOver (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        (CatFiberedInGroupoids.homFunctor p),
+    ∃ z : CategoryTheory.TwoFibreProductOver (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor p),
       z.base = (Over.map U.hom).obj V ∧ z.x = V ∧ z.y = x := by
-  let : 𝒴.val.p.IsFiberedInGroupoids := 𝒴.isFiberedInGroupoids
+  let : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.val.p) := 𝒴.isFiberedInGroupoids
   let : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
   let fS := (Over.map U.hom).map f
   let b := y.map f
@@ -370,7 +372,7 @@ private theorem fiberProductObject_of_lift
   let : 𝒴.val.p.IsStronglyCartesian fS α :=
     𝒴.isFiberedInGroupoids.isStronglyCartesian_homLift fS α
   have hbase : fS = (Iso.refl ((Over.map U.hom).obj V)).hom ≫ fS := by simp
-  let e : (CatFiberedInGroupoids.homFunctor p).obj x ≅ y.obj V :=
+  let e : (CategoryTheory.CatFiberedInGroupoids.homFunctor p).obj x ≅ y.obj V :=
     Functor.IsStronglyCartesian.domainIsoOfBaseIso 𝒴.val.p hbase b α
   exact ⟨{
     base := (Over.map U.hom).obj V
@@ -389,10 +391,10 @@ exactly when it has the relative property of Stacks 03YK for surjectivity of mor
 algebraic spaces. -/
 @[stacks 06D7]
 theorem isSurjectiveOnObjects_iff_isRelativelySurjective
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (p : 𝒳 ⟶ 𝒴) (hp : IsRepresentableByAlgebraicSpaces B S hS p.hom) :
-    IsSurjectiveOnObjects B S hS 𝒳.val.p 𝒴.val.p (CatFiberedInGroupoids.homFunctor p) ↔
+    IsSurjectiveOnObjects B S hS 𝒳.val.p 𝒴.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor p) ↔
       HasRelativeProperty B S hS (Space.surjectiveMorphismProperty B S hS) p hp := by
   constructor
   · intro h U y hy F hF hEquiv
@@ -492,3 +494,4 @@ theorem isSurjectiveOnObjects_iff_isRelativelySurjective
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

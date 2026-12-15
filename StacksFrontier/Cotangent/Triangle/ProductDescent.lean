@@ -59,13 +59,15 @@ come out as the display's own, because
 * [Stacks Project, Tag 08SD](https://stacks.math.columbia.edu/tag/08SD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section DerivedFactors
 
@@ -93,6 +95,7 @@ end DerivedFactors
 end CategoryTheory.Functor
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 section Flat
 
@@ -262,8 +265,8 @@ theorem productDisplayMor₁_eq_fundamentalMor₁ :
           (ModuleCat.extendScalars.{u, u, u} (RingHom.snd B C)).mapDerivedCategory.map
             (fundamentalMor₁.{u} A B (B × C)) ≫ (descentIso₂ A B C).hom =
       fundamentalMor₁.{u} A B C := by
-  have hkey := (ModuleCat.extendScalars.{u, u, u}
-      (RingHom.snd B C)).mapDerivedCategoryFactors_hom_app_comp
+  have hkey := (CategoryTheory.Functor.mapDerivedCategoryFactors_hom_app_comp (ModuleCat.extendScalars.{u, u, u}
+      (RingHom.snd B C)))
     (cotangentExtendScalarsComplexMap (A := A) (A' := A) (B := CommAlgCat.of A B)
       (B' := CommAlgCat.of A (B × C)) (IsScalarTower.toAlgHom A B (B × C)))
     (prodSndBaseMap A B C)
@@ -294,8 +297,8 @@ theorem productDisplayMor₂_eq_fundamentalMor₂ :
           (ModuleCat.extendScalars.{u, u, u} (RingHom.snd B C)).mapDerivedCategory.map
             (fundamentalMor₂.{u} A B (B × C)) ≫ (descentIso₃ B C).hom =
       fundamentalMor₂.{u} A B C := by
-  have hkey := (ModuleCat.extendScalars.{u, u, u}
-      (RingHom.snd B C)).mapDerivedCategoryFactors_hom_app_comp
+  have hkey := (CategoryTheory.Functor.mapDerivedCategoryFactors_hom_app_comp (ModuleCat.extendScalars.{u, u, u}
+      (RingHom.snd B C)))
     (cotangentComplexBaseRingMap A B (B × C)) (prodSndTopMap B C)
   rw [Iso.inv_comp_eq, descentIso₂, descentIso₃, fundamentalMor₂, fundamentalMor₂]
   simp only [Iso.trans_hom, asIso_hom, Iso.app_hom, Category.assoc]
@@ -420,3 +423,4 @@ end Tower
 end CommAlgCat
 
 end
+end Stacks

@@ -87,7 +87,7 @@ a route that does not use this file.
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
 open DerivedCategory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
   (derivedPushforward derivedPushforwardUnit exists_quasiIso_isKInjective)
@@ -238,13 +238,13 @@ theorem cohomologyIsoPushforwardOverOpen_hom_eq_lerayComparison (haff : IsAffine
                       (homologyFunctor (ModuleCat.{u} ((structureSheafRing
                               (V : Scheme).toSheafedSpace).obj.obj (op ⊤))) (n : ℤ)).map
                           ((derivedSectionsOverOpen (V : Scheme).toSheafedSpace ⊤).map
-                            ((modulePushforward (f ∣_ V).toLRSHom.toShHom).singleCollapse
+                            ((CategoryTheory.Functor.singleCollapse (modulePushforward (f ∣_ V).toLRSHom.toShHom)
                               (derivedPushforward (f ∣_ V).toLRSHom.toShHom)
                               (derivedPushforwardUnit (f ∣_ V).toLRSHom.toShHom)
                               (exists_quasiIso_isKInjective (f ⁻¹ᵁ V : Scheme).toSheafedSpace)
                               ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F)
                               (rightAcyclic_pushforward_of_isAffineHom (f ∣_ V)
-                                ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F)))) ≫
+                                ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F))))) ≫
                         (Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived
                             (sectionsOverOpen (V : Scheme).toSheafedSpace ⊤)
                             (derivedSectionsOverOpen (V : Scheme).toSheafedSpace ⊤)
@@ -297,13 +297,13 @@ theorem cohomologyIsoPushforwardOverOpen_inv_eq_lerayComparison (haff : IsAffine
           ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F))}
     (hc : haveI := haff
       haveI := hF
-      c ≫ (modulePushforward (f ∣_ V).toLRSHom.toShHom).singleCollapse
+      c ≫ (CategoryTheory.Functor.singleCollapse (modulePushforward (f ∣_ V).toLRSHom.toShHom)
           (derivedPushforward (f ∣_ V).toLRSHom.toShHom)
           (derivedPushforwardUnit (f ∣_ V).toLRSHom.toShHom)
           (exists_quasiIso_isKInjective (f ⁻¹ᵁ V : Scheme).toSheafedSpace)
           ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F)
           (rightAcyclic_pushforward_of_isAffineHom (f ∣_ V)
-            ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F)) = 𝟙 _)
+            ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F))) = 𝟙 _)
     {lInv : (homologyFunctor (ModuleCat.{u} ((structureSheafRing
             (V : Scheme).toSheafedSpace).obj.obj (op ⊤))) (n : ℤ)).obj
           ((derivedSectionsOverOpen (V : Scheme).toSheafedSpace ⊤).obj

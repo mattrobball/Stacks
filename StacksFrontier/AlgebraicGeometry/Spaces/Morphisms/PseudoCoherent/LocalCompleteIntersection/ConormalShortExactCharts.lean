@@ -48,18 +48,20 @@ writes the short complex out in full, so that one elaboration of each arrow serv
 * [Stacks Project, Tag 06BA](https://stacks.math.columbia.edu/tag/06BA)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y' Z' : AlgebraicSpaces B S hS} {Y : Subfunctor Y'.obj} {Z : Subfunctor Z'.obj}
     {pY : Y' ⟶ X} {pZ : Z' ⟶ X} (i : Z.toFunctor ⟶ Y.toFunctor)
@@ -78,10 +80,10 @@ public theorem mono_universalThickeningCompConormalLeftMap_of_chart'
     (U : BigFppfOver B S hS)
     (a : yoneda.obj U ⟶ (universalThickeningCompConormalBase B S hS i hZ hY hfac).obj)
     (haEtale : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (haSurj : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hm : Mono ((modulePullback B S hS (ObjectProperty.homMk a :
         schemeSpace U ⟶ universalThickeningCompConormalBase B S hS i hZ hY hfac)).map
@@ -118,10 +120,10 @@ public theorem exact_universalThickeningConormalMapComp_of_chart
     (U : BigFppfOver B S hS)
     (a : yoneda.obj U ⟶ (universalThickeningCompConormalBase B S hS i hZ hY hfac).obj)
     (haEtale : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (haSurj : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (h : ((modulePullback B S hS (ObjectProperty.homMk a :
           schemeSpace U ⟶
@@ -145,10 +147,10 @@ public theorem exact_universalThickeningCompConormalSequence_of_forall_chart
     (h : ∀ (U : BigFppfOver B S hS)
       (a : yoneda.obj U ⟶ (universalThickeningCompConormalBase B S hS i hZ hY hfac).obj),
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a →
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a →
       ((modulePullback B S hS (ObjectProperty.homMk a :
             schemeSpace U ⟶
@@ -198,10 +200,10 @@ public theorem shortExact_universalThickeningCompConormalSequence_of_chart
     (U : BigFppfOver B S hS)
     (a : yoneda.obj U ⟶ (universalThickeningCompConormalBase B S hS i hZ hY hfac).obj)
     (haEtale : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (haSurj : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (h : ((modulePullback B S hS (ObjectProperty.homMk a :
           schemeSpace U ⟶
@@ -237,3 +239,4 @@ public theorem universalThickeningCompConormalSequence_shortExact'
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -133,7 +133,7 @@ theorem traceMap_derivedExtensionByZero_extPlus {B : Type*} [Category* B] [Abeli
     {M M' : EtaleModules.{u, 0} (ZMod N) U} {L : DerivedCategory B} {c₀ : ℤ}
     (t : ShiftedHom (((etaleModuleDerivedExtensionByZero.{u, 0} (ZMod N) j ⋙ R) ⋙
       DerivedCategory.Plus.ι).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj M')) L c₀) (m : ℕ)
-    {c : ℤ} (h : c₀ + (m : ℤ) = c) (y : Ext M M' m) :
+    {c : ℤ} (h : c₀ + (m : ℤ) = c) (y : Abelian.Ext M M' m) :
     traceMap ((etaleModuleDerivedExtensionByZero.{u, 0} (ZMod N) j ⋙ R) ⋙ DerivedCategory.Plus.ι) t
         ((DerivedCategory.Plus.singleFunctor _ 0).obj M) m c h (Stacks.TopTruncationExt.extPlus y) =
       (ShiftedHom.mk₀ (0 : ℤ) rfl ((R ⋙ DerivedCategory.Plus.ι).map
@@ -144,7 +144,7 @@ theorem traceMap_derivedExtensionByZero_extPlus {B : Type*} [Category* B] [Abeli
           ((DerivedCategory.Plus.singleFunctor _ 0).obj
             ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).obj M)) m c h
           (Stacks.TopTruncationExt.extPlus
-            (y.mapExactFunctor (etaleModuleExtensionByZero.{u, 0} (ZMod N) j) : Ext _ _ m)))
+            (y.mapExactFunctor (etaleModuleExtensionByZero.{u, 0} (ZMod N) j) : Abelian.Ext _ _ m)))
         (add_zero c) := by
   let := etaleModules_enoughInjectives.{u, 0} (ZMod N) U
   have k := HomologicalDuality.extPlus_map_degreeZeroIso
@@ -154,7 +154,7 @@ theorem traceMap_derivedExtensionByZero_extPlus {B : Type*} [Category* B] [Abeli
       (etaleModuleDerivedExtensionByZero.{u, 0} (ZMod N) j) =
       (ShiftedHom.mk₀ (0 : ℤ) rfl (derivedExtensionByZeroDegreeZeroIso N j M).hom).comp
         ((Stacks.TopTruncationExt.extPlus
-            (y.mapExactFunctor (etaleModuleExtensionByZero.{u, 0} (ZMod N) j) : Ext _ _ m)).comp
+            (y.mapExactFunctor (etaleModuleExtensionByZero.{u, 0} (ZMod N) j) : Abelian.Ext _ _ m)).comp
           (ShiftedHom.mk₀ (0 : ℤ) rfl (derivedExtensionByZeroDegreeZeroIso N j M').inv)
           (zero_add _)) (add_zero _) := by
     rw [ShiftedHom.mk₀_comp, ShiftedHom.comp_mk₀, ← Category.assoc, ← k, Category.assoc,
@@ -181,18 +181,18 @@ theorem bijective_comp_extensionByZero_counit (F₀ : EtaleModules.{u, 0} (ZMod 
         ((etaleModuleExtensionByZeroAdj.{u, 0} (ZMod N) j).counit.app F₀))) (zero_add _)) := by
   let adj := etaleModuleExtensionByZeroAdj.{u, 0} (ZMod N) j
   let M := (etaleModuleRestriction.{u, 0} (ZMod N) j).obj F₀
-  have hExt : Function.Bijective (fun y : Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).obj M)
+  have hExt : Function.Bijective (fun y : Abelian.Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).obj M)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).obj M) m =>
         y.comp (Ext.mk₀ (adj.counit.app F₀)) (add_zero m)) := by
     have h₁ := Stacks.ExtAdjunction.extMap_bijective adj M F₀ m
     have h₂ := Stacks.ExtAdjunction.mapExtAddHom_bijective adj M M m
     have hfac : ⇑(Stacks.ExtAdjunction.extMap adj M F₀ m) =
-        (fun y : Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).obj M)
+        (fun y : Abelian.Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).obj M)
           ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).obj M) m =>
             y.comp (Ext.mk₀ (adj.counit.app F₀)) (add_zero m)) ∘
           ⇑((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).mapExtAddHom M M m) := rfl
     exact (Function.Bijective.of_comp_iff _ h₂).1 (hfac ▸ h₁)
-  have key : ∀ y : Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).obj M)
+  have key : ∀ y : Abelian.Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).obj M)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).obj M) m,
       (Stacks.TopTruncationExt.extPlus y).comp (ShiftedHom.mk₀ (0 : ℤ) rfl
         ((DerivedCategory.Plus.singleFunctor _ 0).map (adj.counit.app F₀))) (zero_add _) =
@@ -207,7 +207,7 @@ theorem bijective_comp_extensionByZero_counit (F₀ : EtaleModules.{u, 0} (ZMod 
       z.comp (ShiftedHom.mk₀ (0 : ℤ) rfl ((DerivedCategory.Plus.singleFunctor _ 0).map
         (adj.counit.app F₀))) (zero_add _)) ∘ Stacks.TopTruncationExt.extPlus =
       Stacks.TopTruncationExt.extPlus ∘
-        (fun y : Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).obj M)
+        (fun y : Abelian.Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).obj M)
           ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).obj M) m =>
           y.comp (Ext.mk₀ (adj.counit.app F₀)) (add_zero m)) :=
     funext key
@@ -220,7 +220,7 @@ end ExtensionByZero
 
 section TopTrace
 
-variable {U S : Scheme.{u}} (f : U ⟶ S) (jf : CompactificationOf (Over.mk f)) (N : ℕ) [NeZero N]
+variable {U S : Scheme.{u}} (f : U ⟶ S) (jf : AlgebraicGeometry.CompactificationOf (Over.mk f)) (N : ℕ) [NeZero N]
   (hf : ∀ y : S, topologicalKrullDim (jf.toBase.fiber y) ≤ 1)
   (ν : etaleModuleInverseImage.{u, 0} (ZMod N) f ⋙ DerivedCategory.Plus.singleFunctor _ 0 ⋙
     derivedLowerShriek.{u, 0} f jf (ZMod N) ⋙ DerivedCategory.Plus.homologyFunctor _ 2 ≅
@@ -263,7 +263,7 @@ variable {U S : Scheme.{u}} (f : U ⟶ S) [CompactSpace S] [QuasiSeparatedSpace 
 /-- **The trace map of `Rf_!` along one compactification is that along another, up to an
 isomorphism of `Rf_!(B)` composed into the trace** (Tag 0F7I; the comparison of the two
 compactifications need not commute with the shifts, its defect is absorbed into the trace). -/
-theorem exists_bijective_traceMap_iff_of_compactification (jf jc : CompactificationOf (Over.mk f))
+theorem exists_bijective_traceMap_iff_of_compactification (jf jc : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (B : DerivedCategory.Plus (EtaleModules.{u, 0} (ZMod N) U))
     {L : DerivedCategory (EtaleModules.{u, 0} (ZMod N) S)} {c₀ : ℤ}
     (t : ShiftedHom ((derivedLowerShriek.{u, 0} f jf (ZMod N) ⋙ DerivedCategory.Plus.ι).obj B) L c₀)
@@ -494,7 +494,7 @@ integer `m` (`Rf̄_* Λ ≅ R𝓗om(Rf̄_* Λ, Λ)[-2]` on global sections). -/
 def ProperCurveRelativeDualityInput : Prop :=
   IsUnit (ℓ : k) → ∀ (S Xbar : Scheme.{u}) (q : S ⟶ Spec (.of k)) (e : ℕ)
     [SmoothOfRelativeDimension e q] [IsAffine S] (fbar : Xbar ⟶ S)
-    [SmoothOfRelativeDimension 1 fbar] [GeometricallyIrreducible fbar], IsProjectiveMorphism fbar →
+    [SmoothOfRelativeDimension 1 fbar] [AlgebraicGeometry.GeometricallyIrreducible fbar], AlgebraicGeometry.IsProjectiveMorphism fbar →
     ∀ t : ShiftedHom ((etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar ⋙
         DerivedCategory.Plus.ι).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj
           ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) fbar).obj (unitSheaf (X := S) ℓ))))
@@ -513,8 +513,8 @@ for every integer `m`. By cohomological purity `Hom_X̄(i_* Λ_Z, Λ[m]) ≅ H^{
 def BoundaryDivisorDualityInput : Prop :=
   IsUnit (ℓ : k) → ∀ (S Xbar Z : Scheme.{u}) (q : S ⟶ Spec (.of k)) (e : ℕ)
     [SmoothOfRelativeDimension e q] [IsAffine S] (fbar : Xbar ⟶ S) (i : Z ⟶ Xbar)
-    [SmoothOfRelativeDimension 1 fbar] [GeometricallyIrreducible fbar] [IsClosedImmersion i]
-    [IsFinite (i ≫ fbar)] [Etale (i ≫ fbar)], IsProjectiveMorphism fbar →
+    [SmoothOfRelativeDimension 1 fbar] [AlgebraicGeometry.GeometricallyIrreducible fbar] [IsClosedImmersion i]
+    [IsFinite (i ≫ fbar)] [Etale (i ≫ fbar)], AlgebraicGeometry.IsProjectiveMorphism fbar →
     ∀ t : ShiftedHom ((etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar ⋙
         DerivedCategory.Plus.ι).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj
           ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) fbar).obj (unitSheaf (X := S) ℓ))))
@@ -542,14 +542,14 @@ theorem relativeCurveDualityInput_of_inputs (hd : BoundaryDivisorDualityInput �
   have := hi
   have := hfin
   have := het
-  have : IsProper fbar := isProper_of_isProjectiveMorphism fbar hproj
+  have : IsProper fbar := AlgebraicGeometry.isProper_of_isProjectiveMorphism fbar hproj
   have : Smooth q := SmoothOfRelativeDimension.smooth e q
   have : IsLocallyNoetherian S := LocallyOfFiniteType.isLocallyNoetherian q
-  have : IsNoetherian S := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian S := ⟨⟩
   have : CompactSpace Xbar := ⟨by
     simpa using QuasiCompact.isCompact_preimage (f := fbar) Set.univ isOpen_univ isCompact_univ⟩
   have : IsLocallyNoetherian Xbar := LocallyOfFiniteType.isLocallyNoetherian fbar
-  have : IsNoetherian Xbar := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian Xbar := ⟨⟩
   have : TopologicalSpace.NoetherianSpace U := j.isOpenEmbedding.isInducing.noetherianSpace
   have : QuasiCompact f := by rw [← hjf]; infer_instance
   have : IsSeparated f := by rw [← hjf]; infer_instance

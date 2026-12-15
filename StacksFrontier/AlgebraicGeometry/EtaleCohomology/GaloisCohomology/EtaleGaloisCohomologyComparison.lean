@@ -61,18 +61,20 @@ site of `Spec K` for `K : Type u`.
 * [Stacks Project, Tag 015M](https://stacks.math.columbia.edu/tag/015M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian Opposite
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (Spec (.of K)))
-  (sbar : GeometricPoint (Spec (.of K)))
+variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+  (sbar : GeometricPoint (AlgebraicGeometry.Spec (.of K)))
 
 /-! ### Abelian sheaves and Galois modules at the coefficient universe `u + 1` -/
 
@@ -81,14 +83,14 @@ with coefficients in the universe of the objects of that site, form a Grothendie
 category. -/
 theorem isGrothendieckAbelian_etaleSheaf_objectUniverse :
     IsGrothendieckAbelian.{u + 1}
-      (Sheaf (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{u + 1}) :=
+      (Sheaf (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{u + 1}) :=
   Sheaf.isGrothendieckAbelian_of_essentiallySmall _ _
 
 /-- Abelian sheaves on the small étale site `AlgebraicGeometry.SmallEtale.topology` of `Spec K`,
 with coefficients in the universe of the objects of that site, have enough injectives. -/
 theorem enoughInjectives_etaleSheaf_objectUniverse :
     EnoughInjectives
-      (Sheaf (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{u + 1}) :=
+      (Sheaf (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{u + 1}) :=
   have := isGrothendieckAbelian_etaleSheaf_objectUniverse B K hK
   CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 
@@ -97,7 +99,7 @@ theorem enoughInjectives_etaleSheaf_objectUniverse :
 site. -/
 theorem hasExt_etaleSheaf_objectUniverse :
     HasExt.{u + 1}
-      (Sheaf (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{u + 1}) :=
+      (Sheaf (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{u + 1}) :=
   have := enoughInjectives_etaleSheaf_objectUniverse B K hK
   hasExt_of_enoughInjectives _
 
@@ -110,7 +112,7 @@ theorem enoughInjectives_continuousGModule_objectUniverse :
 
 /-- Global sections of abelian étale sheaves are additive, being a right adjoint. -/
 theorem additive_etaleGlobalSectionsFunctor :
-    (Sheaf.Γ (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{u + 1}).Additive :=
+    (Sheaf.Γ (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{u + 1}).Additive :=
   Functor.additive_of_preserves_binary_products _
 
 /-- The stalk equivalence `AlgebraicGeometry.etaleContinuousGModuleEquivalence` is additive. -/
@@ -134,11 +136,11 @@ cohomology functor of the absolute Galois group. -/
 @[stacks 03QU "part (3), as an isomorphism of functors, with étale cohomology as the right \
 derived functor of global sections"]
 def etaleRightDerivedGammaIsoContinuousGroupCohomologyFunctor (q : ℕ) :
-    (Sheaf.Γ (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{u + 1}).rightDerived q ≅
+    (Sheaf.Γ (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{u + 1}).rightDerived q ≅
       (etaleContinuousGModuleEquivalence.{u, u + 1} B K hK sbar).functor ⋙
         continuousGroupCohomologyFunctor.{u, u + 1}
           (GeometricPoint.absoluteGaloisGroup sbar) q :=
-  Functor.rightDerivedIsoOfNatIso
+  CategoryTheory.Functor.rightDerivedIsoOfNatIso
       (etaleGammaIsoContinuousGModuleInvariants.{u, u + 1} B K hK sbar) q ≪≫
     Stacks.Cohomology.CompositeRightDerived.compRightDerivedNatIso
         (etaleContinuousGModuleEquivalence.{u, u + 1} B K hK sbar).functor
@@ -159,7 +161,7 @@ cohomology on the small étale site of the spectrum of a field is the stalk equi
 followed by the continuous group cohomology functor of 04JR"]
 def etaleSheafCohomologyIsoContinuousGroupCohomologyFunctor (q : ℕ) :
     Sheaf.functorH.{u + 1, u + 1, u, u + 1}
-        (SmallEtale.topology B (Spec (.of K)) hK) q ≅
+        (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) q ≅
       (etaleContinuousGModuleEquivalence.{u, u + 1} B K hK sbar).functor ⋙
         continuousGroupCohomologyFunctor.{u, u + 1}
           (GeometricPoint.absoluteGaloisGroup sbar) q :=
@@ -175,7 +177,7 @@ and let `F` be an abelian sheaf on the small étale site of `Spec K`, correspond
 field with coefficients in an abelian sheaf is the degree-q continuous group cohomology of the \
 absolute Galois group with coefficients in the sheaf's module of 04JQ"]
 def etaleSheafCohomologyAddEquivContinuousGroupCohomology
-    (F : Sheaf (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{u + 1}) (q : ℕ) :
+    (F : Sheaf (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{u + 1}) (q : ℕ) :
     Sheaf.H.{u + 1, u + 1} F q ≃+
       continuousGroupCohomology.{u, u + 1} (GeometricPoint.absoluteGaloisGroup sbar) q
         ((etaleContinuousGModuleEquivalence.{u, u + 1} B K hK sbar).functor.obj F) :=
@@ -190,7 +192,7 @@ private theorem subsingleton_iff_isZero_of_iso {A B : AddCommGrpCat.{u + 1}} (e 
 /-- The degree-`q` étale cohomology of `Spec K` with coefficients in `F` vanishes exactly when the
 degree-`q` continuous group cohomology of the Galois module of `F` does. -/
 theorem subsingleton_etaleSheafH_iff_isZero_continuousGroupCohomology
-    (F : Sheaf (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{u + 1}) (q : ℕ) :
+    (F : Sheaf (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{u + 1}) (q : ℕ) :
     Subsingleton (Sheaf.H.{u + 1, u + 1} F q) ↔
       IsZero (continuousGroupCohomology.{u, u + 1}
         (GeometricPoint.absoluteGaloisGroup sbar) q
@@ -211,9 +213,9 @@ between the derived global sections of `F` and the derived `G`-invariants of `M`
 on bounded below derived categories and mapped to the unbounded one by `DerivedCategory.Plus.ι`. -/
 @[stacks 03QU "part (1)"]
 def etaleDerivedGlobalSectionsIsoDerivedGaloisInvariants
-    (F : Sheaf (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{u + 1}) :
+    (F : Sheaf (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{u + 1}) :
     DerivedCategory.Plus.ι.obj
-        ((Sheaf.Γ (SmallEtale.topology B (Spec (.of K)) hK)
+        ((Sheaf.Γ (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK)
           AddCommGrpCat.{u + 1}).rightDerivedFunctorPlus.obj
             ((DerivedCategory.Plus.singleFunctor _ 0).obj F)) ≅
       DerivedCategory.Plus.ι.obj
@@ -222,7 +224,7 @@ def etaleDerivedGlobalSectionsIsoDerivedGaloisInvariants
             ((DerivedCategory.Plus.singleFunctor _ 0).obj
               ((etaleContinuousGModuleEquivalence.{u, u + 1} B K hK sbar).functor.obj F))) :=
   DerivedCategory.Plus.ι.mapIso
-    ((Functor.rightDerivedFunctorPlusNatIso
+    ((CategoryTheory.Functor.rightDerivedFunctorPlusNatIso
         (etaleGammaIsoContinuousGModuleInvariants.{u, u + 1} B K hK sbar)).app _ ≪≫
       (Stacks.DerivedIndexing.rightDerivedPlusCompIso
         (etaleContinuousGModuleEquivalence.{u, u + 1} B K hK sbar).functor
@@ -230,16 +232,16 @@ def etaleDerivedGlobalSectionsIsoDerivedGaloisInvariants
           (GeometricPoint.absoluteGaloisGroup sbar))).app _ ≪≫
       (continuousGModuleInvariants.{u, u + 1}
         (GeometricPoint.absoluteGaloisGroup sbar)).rightDerivedFunctorPlus.mapIso
-        ((Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
+        ((CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
             (etaleContinuousGModuleEquivalence.{u, u + 1} B K hK sbar).functor).app _ ≪≫
-          Functor.mapDerivedCategoryPlusObjSingleIso
+          CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso
             (etaleContinuousGModuleEquivalence.{u, u + 1} B K hK sbar).functor F))
 
 /-! ### On Mathlib's small étale site -/
 
 /-- The `Ext`-groups of abelian sheaves on Mathlib's small étale site of a scheme lie in the
 universe of the objects of that site. -/
-theorem hasExt_smallEtaleSheaf_objectUniverse (X : Scheme.{u}) :
+theorem hasExt_smallEtaleSheaf_objectUniverse (X : AlgebraicGeometry.Scheme.{u}) :
     HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) :=
   hasExt_of_enoughInjectives _
 
@@ -247,8 +249,8 @@ theorem hasExt_smallEtaleSheaf_objectUniverse (X : Scheme.{u}) :
 shapes needed to restrict a sheaf along the embedding
 `AlgebraicGeometry.SmallEtale.toEtaleSite`, those comma categories being essentially small. -/
 local instance hasLimitsOfShape_structuredArrow_toEtaleSite
-    (X : (((Spec (.of K) : Scheme.{u})).Etale)ᵒᵖ) :
-    HasLimitsOfShape (StructuredArrow X (SmallEtale.toEtaleSite B (Spec (.of K)) hK).op)
+    (X : (((AlgebraicGeometry.Spec (.of K) : AlgebraicGeometry.Scheme.{u})).Etale)ᵒᵖ) :
+    HasLimitsOfShape (StructuredArrow X (SmallEtale.toEtaleSite B (AlgebraicGeometry.Spec (.of K)) hK).op)
       AddCommGrpCat.{u + 1} :=
   hasLimitsOfShape_of_essentiallySmall.{u} _ _
 
@@ -259,11 +261,11 @@ site `AlgebraicGeometry.SmallEtale.topology`, along the embedding
 `AlgebraicGeometry.SmallEtale.toEtaleSite`; it is the quasi-inverse direction of the equivalence
 `AlgebraicGeometry.SmallEtale.sheafEquiv`. -/
 abbrev smallEtaleSheafRestriction :
-    Sheaf ((Spec (.of K) : Scheme.{u})).smallEtaleTopology AddCommGrpCat.{u + 1} ⥤
-      Sheaf (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{u + 1} :=
-  (SmallEtale.toEtaleSite B (Spec (.of K)) hK).sheafPushforwardContinuous
-    AddCommGrpCat.{u + 1} (SmallEtale.topology B (Spec (.of K)) hK)
-    ((Spec (.of K) : Scheme.{u})).smallEtaleTopology
+    Sheaf ((AlgebraicGeometry.Spec (.of K) : AlgebraicGeometry.Scheme.{u})).smallEtaleTopology AddCommGrpCat.{u + 1} ⥤
+      Sheaf (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{u + 1} :=
+  (SmallEtale.toEtaleSite B (AlgebraicGeometry.Spec (.of K)) hK).sheafPushforwardContinuous
+    AddCommGrpCat.{u + 1} (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK)
+    ((AlgebraicGeometry.Spec (.of K) : AlgebraicGeometry.Scheme.{u})).smallEtaleTopology
 
 /-- For every `q`, Mathlib's degree-`q` sheaf cohomology functor on its small étale site of
 `Spec K` is the restriction `AlgebraicGeometry.smallEtaleSheafRestriction` to the site
@@ -275,15 +277,15 @@ field: sheaf cohomology there is restriction to the site of 021B followed by the
 equivalence of 04JQ and the continuous group cohomology functor of 04JR"]
 def smallEtaleSheafCohomologyIsoContinuousGroupCohomologyFunctor (q : ℕ) :
     Sheaf.functorH.{u + 1, u + 1, u, u + 1}
-        ((Spec (.of K) : Scheme.{u})).smallEtaleTopology q ≅
+        ((AlgebraicGeometry.Spec (.of K) : AlgebraicGeometry.Scheme.{u})).smallEtaleTopology q ≅
       smallEtaleSheafRestriction B K hK ⋙
         ((etaleContinuousGModuleEquivalence.{u, u + 1} B K hK sbar).functor ⋙
           continuousGroupCohomologyFunctor.{u, u + 1}
             (GeometricPoint.absoluteGaloisGroup sbar) q) :=
   (Stacks.Cohomology.SiteEquivalenceGlobal.sheafCohomologyIsoOfIsEquivalence.{u + 1}
-      (SmallEtale.topology B (Spec (.of K)) hK)
-      ((Spec (.of K) : Scheme.{u})).smallEtaleTopology
-      (SmallEtale.toEtaleSite B (Spec (.of K)) hK) q).symm ≪≫
+      (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK)
+      ((AlgebraicGeometry.Spec (.of K) : AlgebraicGeometry.Scheme.{u})).smallEtaleTopology
+      (SmallEtale.toEtaleSite B (AlgebraicGeometry.Spec (.of K)) hK) q).symm ≪≫
     Functor.isoWhiskerLeft _
       (etaleSheafCohomologyIsoContinuousGroupCohomologyFunctor B K hK sbar q)
 
@@ -298,7 +300,7 @@ cohomology group of the spectrum of a field with coefficients in an abelian shea
 degree-q continuous group cohomology of the absolute Galois group with coefficients in the \
 sheaf's Galois module"]
 def smallEtaleSheafCohomologyAddEquivContinuousGroupCohomology
-    (F : Sheaf ((Spec (.of K) : Scheme.{u})).smallEtaleTopology AddCommGrpCat.{u + 1})
+    (F : Sheaf ((AlgebraicGeometry.Spec (.of K) : AlgebraicGeometry.Scheme.{u})).smallEtaleTopology AddCommGrpCat.{u + 1})
     (q : ℕ) :
     Sheaf.H.{u + 1, u + 1} F q ≃+
       continuousGroupCohomology.{u, u + 1} (GeometricPoint.absoluteGaloisGroup sbar) q
@@ -311,7 +313,7 @@ def smallEtaleSheafCohomologyAddEquivContinuousGroupCohomology
 in `F` vanishes exactly when the degree-`q` continuous group cohomology of the Galois module of
 the restriction of `F` does. -/
 theorem subsingleton_smallEtaleSheafH_iff_isZero_continuousGroupCohomology
-    (F : Sheaf ((Spec (.of K) : Scheme.{u})).smallEtaleTopology AddCommGrpCat.{u + 1})
+    (F : Sheaf ((AlgebraicGeometry.Spec (.of K) : AlgebraicGeometry.Scheme.{u})).smallEtaleTopology AddCommGrpCat.{u + 1})
     (q : ℕ) :
     Subsingleton (Sheaf.H.{u + 1, u + 1} F q) ↔
       IsZero (continuousGroupCohomology.{u, u + 1}
@@ -324,3 +326,4 @@ theorem subsingleton_smallEtaleSheafH_iff_isZero_continuousGroupCohomology
 end AlgebraicGeometry
 
 end
+end Stacks

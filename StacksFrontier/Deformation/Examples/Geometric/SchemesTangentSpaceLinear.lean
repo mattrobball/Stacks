@@ -25,11 +25,12 @@ finite-dimensional `k`-vector space `V`, acting by postcomposition with `(𝒪_X
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -41,18 +42,18 @@ variable {k : Type u} [Field k] (X : Over (Spec (CommRingCat.of k)))
 
 /-- The `k`-linear structure on `𝒪_X`-modules, in the spelling of the coefficients of
 `AlgebraicGeometry.Scheme.naiveCotangentExt`. -/
-abbrev schemeModulesLinear : Linear k (RingedSpace.siteModules X.left.toRingedSpace) :=
-  modulesLinear k (Over.mk X.hom)
+abbrev schemeModulesLinear : Linear k (AlgebraicGeometry.RingedSpace.siteModules X.left.toRingedSpace) :=
+  AlgebraicGeometry.modulesLinear k (Over.mk X.hom)
 
 /-- **The `k`-vector space structure on `Ext¹_{𝒪_X}(NL_{X/k}, 𝒢)`**: `Ext¹` is a group of
 morphisms of the derived category of `𝒪_X`-modules, which is `k`-linear because `𝒪_X`-modules
 are. -/
 @[instance_reducible]
 def schemeTangentExtModule (G : X.left.Modules) :
-    Module k (Scheme.naiveCotangentExt X.hom G 1) :=
+    Module k (AlgebraicGeometry.Scheme.naiveCotangentExt X.hom G 1) :=
   letI := schemeModulesLinear X
   (inferInstance : Linear k
-    (DerivedCategory (RingedSpace.siteModules X.left.toRingedSpace))).homModule _ _
+    (DerivedCategory (AlgebraicGeometry.RingedSpace.siteModules X.left.toRingedSpace))).homModule _ _
 
 section Standard
 
@@ -62,9 +63,9 @@ attribute [local instance 10000] HasDerivedCategory.standard
 derived category, the model of the acting group of [Stacks Project, Tag 08UC]. -/
 @[instance_reducible]
 def schemeTangentExtStdModule (G : SheafOfModules.{u} (structureSheafRing X.left.toRingedSpace)) :
-    Module k (RingedSpaceThickening.extOneNaiveCotangent X.hom.toLRSHom.toShHom G) :=
+    Module k (AlgebraicGeometry.RingedSpaceThickening.extOneNaiveCotangent X.hom.toLRSHom.toShHom G) :=
   letI : Linear k (SheafOfModules.{u} (structureSheafRing X.left.toRingedSpace)) :=
-    modulesLinear k (Over.mk X.hom)
+    AlgebraicGeometry.modulesLinear k (Over.mk X.hom)
   (inferInstance : Linear k
     (DerivedCategory (SheafOfModules.{u} (structureSheafRing X.left.toRingedSpace)))).homModule _ _
 
@@ -72,51 +73,51 @@ def schemeTangentExtStdModule (G : SheafOfModules.{u} (structureSheafRing X.left
 abbrev schemeTangentCoefficientShiftFunctor :
     FGModuleCat.{u} k ⥤
       DerivedCategory (SheafOfModules.{u} (structureSheafRing X.left.toRingedSpace)) :=
-  coefficientSheafFunctor X.hom ⋙
+  AlgebraicGeometry.coefficientSheafFunctor X.hom ⋙
     DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X.left.toRingedSpace)) 0 ⋙
       shiftFunctor _ (1 : ℤ)
 
 /-- The functor `V ↦ (𝒪_X ⊗_k V)[1]` is `k`-linear. -/
 theorem schemeTangentCoefficientShiftFunctor_linear :
     letI : Linear k (SheafOfModules.{u} (structureSheafRing X.left.toRingedSpace)) :=
-      modulesLinear k (Over.mk X.hom)
+      AlgebraicGeometry.modulesLinear k (Over.mk X.hom)
     (schemeTangentCoefficientShiftFunctor X).Linear k := by
   let : Linear k (SheafOfModules.{u} (structureSheafRing X.left.toRingedSpace)) :=
-    modulesLinear k (Over.mk X.hom)
-  have := coefficientSheafFunctor_linear (k := k) X.hom
+    AlgebraicGeometry.modulesLinear k (Over.mk X.hom)
+  have := AlgebraicGeometry.coefficientSheafFunctor_linear (k := k) X.hom
   infer_instance
 
 /-- `Ext¹_{𝒪_X}(NL_{X/k}, 𝒪_X ⊗_k V)` at the standard model. -/
 abbrev schemeTangentExtAt (V : FGModuleCat.{u} k) : Type (u + 1) :=
-  RingedSpaceThickening.extOneNaiveCotangent X.hom.toLRSHom.toShHom
-    ((coefficientSheafFunctor X.hom).obj V)
+  AlgebraicGeometry.RingedSpaceThickening.extOneNaiveCotangent X.hom.toLRSHom.toShHom
+    ((AlgebraicGeometry.coefficientSheafFunctor X.hom).obj V)
 
 /-- The map of `Ext¹` groups induced by a map of coefficient modules. -/
 def schemeTangentExtMap {V W : FGModuleCat.{u} k} (g : V ⟶ W) :
-    letI := schemeTangentExtStdModule X ((coefficientSheafFunctor X.hom).obj V)
-    letI := schemeTangentExtStdModule X ((coefficientSheafFunctor X.hom).obj W)
+    letI := schemeTangentExtStdModule X ((AlgebraicGeometry.coefficientSheafFunctor X.hom).obj V)
+    letI := schemeTangentExtStdModule X ((AlgebraicGeometry.coefficientSheafFunctor X.hom).obj W)
     schemeTangentExtAt X V →ₗ[k] schemeTangentExtAt X W :=
   letI : Linear k (SheafOfModules.{u} (structureSheafRing X.left.toRingedSpace)) :=
-    modulesLinear k (Over.mk X.hom)
+    AlgebraicGeometry.modulesLinear k (Over.mk X.hom)
   Linear.rightComp k _ ((schemeTangentCoefficientShiftFunctor X).map g)
 
 /-- **`V ↦ Ext¹_{𝒪_X}(NL_{X/k}, 𝒪_X ⊗_k V)` as a functor of the coefficient module.** -/
 def schemeTangentExtFunctor : FGModuleCat.{u} k ⥤ ModuleCat.{u + 1} k where
   obj V := @ModuleCat.of k _ (schemeTangentExtAt X V) _
-    (schemeTangentExtStdModule X ((coefficientSheafFunctor X.hom).obj V))
+    (schemeTangentExtStdModule X ((AlgebraicGeometry.coefficientSheafFunctor X.hom).obj V))
   map {V W} g :=
-    letI := schemeTangentExtStdModule X ((coefficientSheafFunctor X.hom).obj V)
-    letI := schemeTangentExtStdModule X ((coefficientSheafFunctor X.hom).obj W)
+    letI := schemeTangentExtStdModule X ((AlgebraicGeometry.coefficientSheafFunctor X.hom).obj V)
+    letI := schemeTangentExtStdModule X ((AlgebraicGeometry.coefficientSheafFunctor X.hom).obj W)
     ModuleCat.ofHom (schemeTangentExtMap X g)
   map_id V := by
-    let := schemeTangentExtStdModule X ((coefficientSheafFunctor X.hom).obj V)
+    let := schemeTangentExtStdModule X ((AlgebraicGeometry.coefficientSheafFunctor X.hom).obj V)
     refine ModuleCat.hom_ext (LinearMap.ext fun e => ?_)
     change (e : _ ⟶ _) ≫ (schemeTangentCoefficientShiftFunctor X).map (𝟙 V) = e
     rw [CategoryTheory.Functor.map_id]
     exact Category.comp_id _
   map_comp {V W Z} g h := by
-    let := schemeTangentExtStdModule X ((coefficientSheafFunctor X.hom).obj V)
-    let := schemeTangentExtStdModule X ((coefficientSheafFunctor X.hom).obj Z)
+    let := schemeTangentExtStdModule X ((AlgebraicGeometry.coefficientSheafFunctor X.hom).obj V)
+    let := schemeTangentExtStdModule X ((AlgebraicGeometry.coefficientSheafFunctor X.hom).obj Z)
     refine ModuleCat.hom_ext (LinearMap.ext fun e => ?_)
     change (e : _ ⟶ _) ≫ (schemeTangentCoefficientShiftFunctor X).map (g ≫ h) =
       ((e : _ ⟶ _) ≫ (schemeTangentCoefficientShiftFunctor X).map g) ≫
@@ -129,14 +130,14 @@ theorem schemeTangentExtFunctor_map_apply {V W : FGModuleCat.{u} k} (g : V ⟶ W
     (e : schemeTangentExtAt X V) :
     (schemeTangentExtFunctor X).map g e =
       (e : _ ⟶ _) ≫ ((DerivedCategory.singleFunctor _ 0).map
-        ((coefficientSheafFunctor X.hom).map g))⟦(1 : ℤ)⟧' :=
+        ((AlgebraicGeometry.coefficientSheafFunctor X.hom).map g))⟦(1 : ℤ)⟧' :=
   rfl
 
 /-- The functor `V ↦ Ext¹_{𝒪_X}(NL_{X/k}, 𝒪_X ⊗_k V)` is additive. -/
 instance : (schemeTangentExtFunctor X).Additive where
   map_add {V W g h} := by
-    let := schemeTangentExtStdModule X ((coefficientSheafFunctor X.hom).obj V)
-    let := schemeTangentExtStdModule X ((coefficientSheafFunctor X.hom).obj W)
+    let := schemeTangentExtStdModule X ((AlgebraicGeometry.coefficientSheafFunctor X.hom).obj V)
+    let := schemeTangentExtStdModule X ((AlgebraicGeometry.coefficientSheafFunctor X.hom).obj W)
     refine ModuleCat.hom_ext (LinearMap.ext fun e => ?_)
     change (e : _ ⟶ _) ≫ (schemeTangentCoefficientShiftFunctor X).map (g + h) =
       (e : _ ⟶ _) ≫ (schemeTangentCoefficientShiftFunctor X).map g +
@@ -147,10 +148,10 @@ instance : (schemeTangentExtFunctor X).Additive where
 /-- The functor `V ↦ Ext¹_{𝒪_X}(NL_{X/k}, 𝒪_X ⊗_k V)` is `k`-linear. -/
 instance : (schemeTangentExtFunctor X).Linear k where
   map_smul {V W} g c := by
-    let := schemeTangentExtStdModule X ((coefficientSheafFunctor X.hom).obj V)
-    let := schemeTangentExtStdModule X ((coefficientSheafFunctor X.hom).obj W)
+    let := schemeTangentExtStdModule X ((AlgebraicGeometry.coefficientSheafFunctor X.hom).obj V)
+    let := schemeTangentExtStdModule X ((AlgebraicGeometry.coefficientSheafFunctor X.hom).obj W)
     let : Linear k (SheafOfModules.{u} (structureSheafRing X.left.toRingedSpace)) :=
-      modulesLinear k (Over.mk X.hom)
+      AlgebraicGeometry.modulesLinear k (Over.mk X.hom)
     have := schemeTangentCoefficientShiftFunctor_linear X
     refine ModuleCat.hom_ext (LinearMap.ext fun e => ?_)
     change (e : _ ⟶ _) ≫ (schemeTangentCoefficientShiftFunctor X).map (c • g) =
@@ -175,23 +176,24 @@ on a class by postcomposition with the shifted single complex of the scalar mult
 identity of `𝒢`, and the comparison commutes with postcomposition with such maps
 (`AlgebraicGeometry.RingedSpace.extOneNaiveCotangentAddEquiv_comp_singleFunctor_map`). -/
 theorem extOneNaiveCotangentAddEquiv_smul (G : X.left.Modules)
-    (c : k) (x : RingedSpaceThickening.extOneNaiveCotangent X.hom.toLRSHom.toShHom G) :
+    (c : k) (x : AlgebraicGeometry.RingedSpaceThickening.extOneNaiveCotangent X.hom.toLRSHom.toShHom G) :
     letI := schemeTangentExtStdModule X G
     letI := schemeTangentExtModule X G
-    Scheme.extOneNaiveCotangentAddEquiv X.hom G (c • x) =
-      c • Scheme.extOneNaiveCotangentAddEquiv X.hom G x := by
+    AlgebraicGeometry.Scheme.extOneNaiveCotangentAddEquiv X.hom G (c • x) =
+      c • AlgebraicGeometry.Scheme.extOneNaiveCotangentAddEquiv X.hom G x := by
   let : Linear k (SheafOfModules.{u} (structureSheafRing X.left.toRingedSpace)) :=
-    modulesLinear k (Over.mk X.hom)
+    AlgebraicGeometry.modulesLinear k (Over.mk X.hom)
   let := schemeModulesLinear X
   have h1 := @smul_eq_comp_singleFunctor_map k _ _ _ _ _
     (HasDerivedCategory.standard (SheafOfModules.{u} (structureSheafRing X.left.toRingedSpace)))
     _ G x c
-  have h2 := smul_eq_comp_singleFunctor_map (C := RingedSpace.siteModules X.left.toRingedSpace)
-    (Scheme.extOneNaiveCotangentAddEquiv X.hom G x) c
-  refine (congrArg (Scheme.extOneNaiveCotangentAddEquiv X.hom G) h1).trans ?_
+  have h2 := smul_eq_comp_singleFunctor_map (C := AlgebraicGeometry.RingedSpace.siteModules X.left.toRingedSpace)
+    (AlgebraicGeometry.Scheme.extOneNaiveCotangentAddEquiv X.hom G x) c
+  refine (congrArg (AlgebraicGeometry.Scheme.extOneNaiveCotangentAddEquiv X.hom G) h1).trans ?_
   refine Eq.trans ?_ h2.symm
-  exact RingedSpace.extOneNaiveCotangentAddEquiv_comp_singleFunctor_map _ _ x
+  exact AlgebraicGeometry.RingedSpace.extOneNaiveCotangentAddEquiv_comp_singleFunctor_map _ _ x
 
 end Deformation.Examples
 
 end
+end Stacks

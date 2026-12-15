@@ -147,12 +147,12 @@ attribute [local instance]
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Opposite
 open Stacks.SheafOfModules (opensRingedSite)
-open AlgebraicGeometry.RingedSite (restrictModulesToSlice overIdeal derivedCompletion)
+open _root_.Stacks.AlgebraicGeometry.RingedSite (restrictModulesToSlice overIdeal derivedCompletion)
 open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -202,7 +202,7 @@ def adicQuotientSliceDerivedTowerIso :
 
 /-! ### The slice's own canonical maps onto its own tower -/
 
-variable [IsLocallyNoetherian X] [ℱ.IsCoherent]
+variable [IsLocallyNoetherian X] [(Root.SheafOfModules.IsCoherent ℱ)]
 
 attribute [local instance]
   isRightAdjoint_ι_isDerivedComplete_overIdeal_idealSheafSiteSubmodule
@@ -236,7 +236,7 @@ def completionToAdicQuotientSliceTower (n : ℕ) :
   restrictCompletionToAdicQuotient I ℱ V n ≫
     (adicQuotientSliceDerivedTowerIso I ℱ V).hom.app ⟨n⟩
 
-omit [ℱ.IsCoherent] in
+omit [(Root.SheafOfModules.IsCoherent ℱ)] in
 /-- Undoing the identification of the towers returns the slice's canonical maps onto the
 restricted tower. This is the one equation the transport below needs, and it is an `Eq.trans`
 chain rather than a rewrite: `rw` builds its motive at a transparency at which the structure

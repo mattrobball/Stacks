@@ -94,7 +94,7 @@ same reason the two invertibility hypotheses of
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.SheafOfModules
 
@@ -153,7 +153,7 @@ abbrev openSubspacePushComplex :
           (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite (openSubspace U).sheaf).O)) ℤ :=
   letI := openSubspaceEquivalenceFunctorIsContinuous U
   letI := openSubspaceEquivalenceInverseIsContinuous U
-  RingedSite.pushComplex U.overEquivalence.symm (openSubspacePhi U)
+  AlgebraicGeometry.RingedSite.pushComplex U.overEquivalence.symm (openSubspacePhi U)
 
 /-- The transport of complexes is the degreewise image under
 `Stacks.SheafOfModules.openSubspaceEquiv`. -/
@@ -176,12 +176,12 @@ def sheafHomComplexOpenSubspaceIso
       (_root_.SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf ((ringedSite X.sheaf).over U).O)) ℤ) :
     (openSubspacePushComplex U).obj
-        (RingedSite.sheafHomComplex ((ringedSite X.sheaf).over U) A B).obj ≅
-      (RingedSite.sheafHomComplex (ringedSite (openSubspace U).sheaf)
+        (AlgebraicGeometry.RingedSite.sheafHomComplex ((ringedSite X.sheaf).over U) A B).obj ≅
+      (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite (openSubspace U).sheaf)
         ((openSubspacePushComplex U).obj A) ((openSubspacePushComplex U).obj B)).obj :=
   letI := openSubspaceEquivalenceFunctorIsContinuous U
   letI := openSubspaceEquivalenceInverseIsContinuous U
-  RingedSite.siteEquivSheafHomComplexIsoOfIso
+  AlgebraicGeometry.RingedSite.siteEquivSheafHomComplexIsoOfIso
     (X := (ringedSite X.sheaf).over U) (Y := ringedSite (openSubspace U).sheaf)
     U.overEquivalence.symm (openSubspacePhi U) (hφ := isIso_openSubspacePhi U) A B
 
@@ -193,14 +193,14 @@ theorem sheafHomComplexOpenSubspaceIso_natural
         (Stacks.SheafOfModules.Tensor.ringSheaf ((ringedSite X.sheaf).over U).O)) ℤ}
     (f : A' ⟶ A) (g : B ⟶ B') :
     (openSubspacePushComplex U).map
-          (RingedSite.homMap ((ringedSite X.sheaf).over U) f g) ≫
+          (AlgebraicGeometry.RingedSite.homMap ((ringedSite X.sheaf).over U) f g) ≫
         (sheafHomComplexOpenSubspaceIso U A' B').hom =
       (sheafHomComplexOpenSubspaceIso U A B).hom ≫
-        RingedSite.homMap (ringedSite (openSubspace U).sheaf)
+        AlgebraicGeometry.RingedSite.homMap (ringedSite (openSubspace U).sheaf)
           ((openSubspacePushComplex U).map f) ((openSubspacePushComplex U).map g) :=
   have := openSubspaceEquivalenceFunctorIsContinuous U
   have := openSubspaceEquivalenceInverseIsContinuous U
-  RingedSite.siteEquivSheafHomComplexIsoOfIso_natural
+  AlgebraicGeometry.RingedSite.siteEquivSheafHomComplexIsoOfIso_natural
     (X := (ringedSite X.sheaf).over U) (Y := ringedSite (openSubspace U).sheaf)
     U.overEquivalence.symm (openSubspacePhi U) (hφ := isIso_openSubspacePhi U) f g
 
@@ -222,20 +222,20 @@ def openSubspaceHomologyGradedAlgebraHom
     (P : CochainComplex
       (_root_.SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf ((ringedSite X.sheaf).over U).O)) ℤ) :
-    _root_.SheafOfModules.GradedAlgebra.UnitalHom
-      (_root_.SheafOfModules.GradedAlgebra.pushforward (openSubspacePhi U)
-        (RingedSite.homologyGradedAlgebra ((ringedSite X.sheaf).over U) P))
-      (RingedSite.homologyGradedAlgebra (ringedSite (openSubspace U).sheaf)
+    GradedAlgebra.UnitalHom
+      (GradedAlgebra.pushforward (openSubspacePhi U)
+        (AlgebraicGeometry.RingedSite.homologyGradedAlgebra ((ringedSite X.sheaf).over U) P))
+      (AlgebraicGeometry.RingedSite.homologyGradedAlgebra (ringedSite (openSubspace U).sheaf)
         ((openSubspacePushComplex U).obj P)) :=
   letI := openSubspaceEquivalenceFunctorIsContinuous U
   letI := openSubspaceEquivalenceInverseIsContinuous U
-  RingedSite.homologyGradedAlgebraSiteEquivHomOfIso
+  AlgebraicGeometry.RingedSite.homologyGradedAlgebraSiteEquivHomOfIso
     (X := (ringedSite X.sheaf).over U) (Y := ringedSite (openSubspace U).sheaf)
     (hφ := isIso_openSubspacePhi U)
-    (hlim := RingedSite.pushforward_preservesFiniteLimitsOfIso
+    (hlim := AlgebraicGeometry.RingedSite.pushforward_preservesFiniteLimitsOfIso
       (X := (ringedSite X.sheaf).over U) (Y := ringedSite (openSubspace U).sheaf)
       U.overEquivalence.symm (openSubspacePhi U) (hφ := isIso_openSubspacePhi U))
-    (hcolim := RingedSite.pushforward_preservesFiniteColimitsOfIso
+    (hcolim := AlgebraicGeometry.RingedSite.pushforward_preservesFiniteColimitsOfIso
       (X := (ringedSite X.sheaf).over U) (Y := ringedSite (openSubspace U).sheaf)
       U.overEquivalence.symm (openSubspacePhi U) (hφ := isIso_openSubspacePhi U))
     U.overEquivalence.symm (openSubspacePhi U) P
@@ -252,13 +252,13 @@ theorem isIso_openSubspaceHomologyGradedAlgebraHom_app
     IsIso ((openSubspaceHomologyGradedAlgebraHom U P).app n) :=
   letI := openSubspaceEquivalenceFunctorIsContinuous U
   letI := openSubspaceEquivalenceInverseIsContinuous U
-  RingedSite.isIso_homologyGradedAlgebraSiteEquivHomOfIso_app
+  AlgebraicGeometry.RingedSite.isIso_homologyGradedAlgebraSiteEquivHomOfIso_app
     (X := (ringedSite X.sheaf).over U) (Y := ringedSite (openSubspace U).sheaf)
     (hφ := isIso_openSubspacePhi U)
-    (hlim := RingedSite.pushforward_preservesFiniteLimitsOfIso
+    (hlim := AlgebraicGeometry.RingedSite.pushforward_preservesFiniteLimitsOfIso
       (X := (ringedSite X.sheaf).over U) (Y := ringedSite (openSubspace U).sheaf)
       U.overEquivalence.symm (openSubspacePhi U) (hφ := isIso_openSubspacePhi U))
-    (hcolim := RingedSite.pushforward_preservesFiniteColimitsOfIso
+    (hcolim := AlgebraicGeometry.RingedSite.pushforward_preservesFiniteColimitsOfIso
       (X := (ringedSite X.sheaf).over U) (Y := ringedSite (openSubspace U).sheaf)
       U.overEquivalence.symm (openSubspacePhi U) (hφ := isIso_openSubspacePhi U))
     U.overEquivalence.symm (openSubspacePhi U) P n
@@ -275,9 +275,9 @@ omit [HasSheafify (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}]
 structure map of the equivalence of ringed sites: the two spellings of the source of the
 identification are the same object. -/
 theorem openSubspaceGradedAlgebra_eq_sitePushforward
-    (A : _root_.SheafOfModules.GradedAlgebra.{u, u} ((structureSheafRing X).over U)) :
+    (A : GradedAlgebra.{u, u} ((structureSheafRing X).over U)) :
     openSubspaceGradedAlgebra U A =
-      _root_.SheafOfModules.GradedAlgebra.pushforward (openSubspacePhi U) A :=
+      GradedAlgebra.pushforward (openSubspacePhi U) A :=
   rfl
 
 /-- The restriction of a complex of `O_X`-modules to the open subspace `U`: its restriction to
@@ -287,7 +287,7 @@ abbrev openSubspaceRestrictComplex
     CochainComplex
       (_root_.SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite (openSubspace U).sheaf).O)) ℤ :=
-  (openSubspacePushComplex U).obj (RingedSite.restrictComplex (ringedSite X.sheaf) Q U)
+  (openSubspacePushComplex U).obj (AlgebraicGeometry.RingedSite.restrictComplex (ringedSite X.sheaf) Q U)
 
 /-- **The identification the local-to-global step of [Stacks, Tag 0BQY] needs.** For a complex
 `Q` of `O_X`-modules, the graded algebra of the cohomology sheaves of `SheafHom^•(Q, Q)`,
@@ -300,27 +300,27 @@ the graded algebra of the restricted complex on the slice site, pushed off the s
 followed by `Stacks.SheafOfModules.openSubspaceHomologyGradedAlgebraHom`. -/
 def openSubspaceHomologyGradedAlgebraOfSpaceHom
     (Q : CochainComplex (_root_.SheafOfModules.{u} (structureSheafRing X)) ℤ) :
-    _root_.SheafOfModules.GradedAlgebra.UnitalHom
+    GradedAlgebra.UnitalHom
       (openSubspaceGradedAlgebra U
-        ((RingedSite.homologyGradedAlgebra (ringedSite X.sheaf) Q).over U))
-      (RingedSite.homologyGradedAlgebra (ringedSite (openSubspace U).sheaf)
+        ((AlgebraicGeometry.RingedSite.homologyGradedAlgebra (ringedSite X.sheaf) Q).over U))
+      (AlgebraicGeometry.RingedSite.homologyGradedAlgebra (ringedSite (openSubspace U).sheaf)
         (openSubspaceRestrictComplex U Q)) :=
-  ((RingedSite.homologyGradedAlgebraOverHom (ringedSite X.sheaf) U Q).sitePushforward
+  ((AlgebraicGeometry.RingedSite.homologyGradedAlgebraOverHom (ringedSite X.sheaf) U Q).sitePushforward
       (openSubspacePhi U)).comp
     (openSubspaceHomologyGradedAlgebraHom U
-      (RingedSite.restrictComplex (ringedSite X.sheaf) Q U))
+      (AlgebraicGeometry.RingedSite.restrictComplex (ringedSite X.sheaf) Q U))
 
 /-- **Every degree of that identification is an isomorphism.** -/
 instance isIso_openSubspaceHomologyGradedAlgebraOfSpaceHom_app
     (Q : CochainComplex (_root_.SheafOfModules.{u} (structureSheafRing X)) ℤ) (n : ℤ) :
     IsIso ((openSubspaceHomologyGradedAlgebraOfSpaceHom U Q).app n) := by
-  have h1 : IsIso ((RingedSite.homologyGradedAlgebraOverHom (ringedSite X.sheaf) U Q).app n) :=
-    RingedSite.isIso_homologyGradedAlgebraOverHom_app (ringedSite X.sheaf) U Q n
+  have h1 : IsIso ((AlgebraicGeometry.RingedSite.homologyGradedAlgebraOverHom (ringedSite X.sheaf) U Q).app n) :=
+    AlgebraicGeometry.RingedSite.isIso_homologyGradedAlgebraOverHom_app (ringedSite X.sheaf) U Q n
   have h2 : IsIso ((openSubspaceHomologyGradedAlgebraHom U
-      (RingedSite.restrictComplex (ringedSite X.sheaf) Q U)).app n) :=
+      (AlgebraicGeometry.RingedSite.restrictComplex (ringedSite X.sheaf) Q U)).app n) :=
     isIso_openSubspaceHomologyGradedAlgebraHom_app U _ n
   have h3 : IsIso
-      (((RingedSite.homologyGradedAlgebraOverHom (ringedSite X.sheaf) U Q).sitePushforward
+      (((AlgebraicGeometry.RingedSite.homologyGradedAlgebraOverHom (ringedSite X.sheaf) U Q).sitePushforward
         (openSubspacePhi U)).app n) :=
     ((_root_.SheafOfModules.pushforward.{u} (openSubspacePhi U)).mapIso
       (@asIso _ _ _ _ _ h1)).isIso_hom

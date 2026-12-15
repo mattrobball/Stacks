@@ -49,11 +49,13 @@ reduced tensor product or integral closures.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe uA uB uK uL uK₁ uL₁ uA₁ uB₁
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 /-- An extension of discrete valuation rings is an injective local algebra map. -/
 @[stacks 09E4]
@@ -205,6 +207,7 @@ end IntegralClosureBaseChange
 end IsDiscreteValuationRing
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 /-- The ramification index is positive, is the unique positive exponent expressing the extended
 maximal ideal as a power of the maximal ideal upstairs, and is the exponent relating any choices
@@ -459,3 +462,4 @@ theorem isDiscreteValuationRing_sSup_chain
   exact isDiscreteValuationRing_of_directed_union S hmono hcover πU hmem hπS
 
 end IsDiscreteValuationRing
+end Stacks

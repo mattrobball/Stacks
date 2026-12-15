@@ -40,15 +40,17 @@ in `StacksFrontier/AlgebraicGeometry/Spaces/Morphisms/Flat.lean`.
 * [Stacks Project, Tag 04RE](https://stacks.math.columbia.edu/tag/04RE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X X' Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Flatness at a point is unchanged by restricting the source along an open immersion.** Let
@@ -86,3 +88,4 @@ theorem isFlatAt_comp_iff_of_isOpenImmersion (hX : IsAlgebraicSpace B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

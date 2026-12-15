@@ -126,25 +126,25 @@ variable [HasExt.{u + 1} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})]
 `ℤ`**: read through `res_ℤ Hⁱ(Y, -) ≅ Hⁱ(Y, res_ℤ -)` over `R` and over `Λ`, it is `Hⁱ(Y, -)` of
 the identity on sections `res_ℤ N ≅ res_ℤ (res_ψ N)`. -/
 theorem rightDerivedPlusRestrictScalarsIntIso_restrictScalars (N : EtaleModules.{u, 0} Λ Y) (i : ℕ)
-    (y : ((etaleModuleGlobalSections.{u, 0} Λ Y).rightDerivedPlus (i : ℤ)).obj N) :
+    (y : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Y) (i : ℤ))).obj N) :
     (rightDerivedPlusRestrictScalarsIntIso Y ((etaleModuleRestrictScalars ψ Y).obj N) i).hom.hom
         (etaleModuleCohomologyRestrictScalars ψ Y N i y) =
-      (((etaleModuleGlobalSections.{u, 0} ℤ Y).rightDerivedPlus (i : ℤ)).map
+      (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} ℤ Y) (i : ℤ))).map
         (restrictScalarsIntCompIso ψ Y N).hom).hom
           ((rightDerivedPlusRestrictScalarsIntIso Y N i).hom.hom y) := by
   let E : ∀ P : EtaleModules.{u, 0} ℤ Y,
-      ((etaleModuleGlobalSections.{u, 0} ℤ Y).rightDerivedPlus (i : ℤ)).obj P ≃+
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} ℤ Y) (i : ℤ))).obj P ≃+
         Sheaf.H.{u + 1} ((etaleModuleUnderlyingAbelian Y ℤ).obj P) i := fun P =>
     ((forget₂ (ModuleCat.{u + 1} ℤ) AddCommGrpCat.{u + 1}).mapIso (Iso.refl _) ≪≫
       etaleModuleRightDerivedPlusIsoExt ℤ Y P i).addCommGroupIsoToAddEquiv.trans
       (extConstantIntAddEquivSheafH Y P i)
   have hE : ∀ (S : Type) [Ring S] (P : EtaleModules.{u, 0} S Y)
-      (z : ((etaleModuleGlobalSections.{u, 0} S Y).rightDerivedPlus (i : ℤ)).obj P),
+      (z : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} S Y) (i : ℤ))).obj P),
       etaleModuleCohomologyAddEquivSheafH Y P i z =
         E _ ((rightDerivedPlusRestrictScalarsIntIso Y P i).hom.hom z) := fun _ _ _ _ => rfl
   have hEn : ∀ {P P' : EtaleModules.{u, 0} ℤ Y} (g : P ⟶ P')
-      (z : ((etaleModuleGlobalSections.{u, 0} ℤ Y).rightDerivedPlus (i : ℤ)).obj P),
-      E P' ((((etaleModuleGlobalSections.{u, 0} ℤ Y).rightDerivedPlus (i : ℤ)).map g).hom z) =
+      (z : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} ℤ Y) (i : ℤ))).obj P),
+      E P' ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} ℤ Y) (i : ℤ))).map g).hom z) =
         Sheaf.H.map ((etaleModuleUnderlyingAbelian Y ℤ).map g) i (E P z) := by
     intro P P' g z
     have hB := congrArg (fun f => f.hom z)
@@ -161,22 +161,22 @@ end IntComparison
 section Bridge
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   {R Λ : Type} [Ring R] [Ring Λ] (ψ : R →+* Λ)
 
 /-- **The map `res_ψ((j_! F)|_{X̄_k̄}) ⟶ (j_! G)|_{X̄_k̄}` induced by
 `φ : res_ψ(F|_{X_k̄}) ⟶ G|_{X_k̄}`**: `(j_! F)|_{X̄_k̄} ≅ j'_!(F|_{X_k̄})` (Tag 03S6),
 `res_ψ j'_! ≅ j'_! res_ψ`, `j'_!(φ)`, and `j'_!(G|_{X_k̄}) ≅ (j_! G)|_{X̄_k̄}`. -/
 def compactSupportCoefficientMap (F : EtaleModules.{u, 0} Λ X) (G : EtaleModules.{u, 0} R X)
-    (φ : (etaleModuleRestrictScalars ψ (pullback f (specAlgebraMap k kbar))).obj
+    (φ : (etaleModuleRestrictScalars ψ (Limits.pullback f (specAlgebraMap k kbar))).obj
         ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).obj F) ⟶
       (etaleModuleInverseImage.{u, 0} R (pullback.fst f (specAlgebraMap k kbar))).obj G) :
-    (etaleModuleRestrictScalars ψ (pullback j.toBase (specAlgebraMap k kbar))).obj
+    (etaleModuleRestrictScalars ψ (Limits.pullback j.toBase (specAlgebraMap k kbar))).obj
         ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
           ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F)) ⟶
       (etaleModuleInverseImage.{u, 0} R (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
         ((etaleModuleExtensionByZero.{u, 0} R j.immersion).obj G) :=
-  (etaleModuleRestrictScalars ψ (pullback j.toBase (specAlgebraMap k kbar))).map
+  (etaleModuleRestrictScalars ψ (Limits.pullback j.toBase (specAlgebraMap k kbar))).map
       ((compactificationFieldBaseChangeExtensionByZeroIso Λ f j kbar).inv.app F) ≫
     (etaleModuleExtensionByZeroRestrictScalars ψ
         (compactificationFieldBaseChangeImmersion f j kbar)).inv.app
@@ -191,7 +191,7 @@ def compactSupportCoefficientMap (F : EtaleModules.{u, 0} Λ X) (G : EtaleModule
 `H²(X̄_k̄, N) ≃+ H²(X̄_k̄, res_ψ N)` through the underlying abelian sheaf, and `H²(X̄_k̄, θ)`. -/
 def galoisCompactSupportRestrictScalarsMapOfBar (F : EtaleModules.{u, 0} Λ X)
     (G : EtaleModules.{u, 0} R X)
-    (θ : (etaleModuleRestrictScalars ψ (pullback j.toBase (specAlgebraMap k kbar))).obj
+    (θ : (etaleModuleRestrictScalars ψ (Limits.pullback j.toBase (specAlgebraMap k kbar))).obj
         ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
           ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F)) ⟶
       (etaleModuleInverseImage.{u, 0} R (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
@@ -201,9 +201,9 @@ def galoisCompactSupportRestrictScalarsMapOfBar (F : EtaleModules.{u, 0} Λ X)
       galoisCompactSupportCohomologyGroup.{u, 0} R f j kbar
         ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj G) ((2 : ℕ) : ℤ) where
   toFun x := (galoisCompactSupportSingleIso f j kbar R G ((2 : ℕ) : ℤ)).inv.hom
-    ((((etaleModuleGlobalSections.{u, 0} R
-        (pullback j.toBase (specAlgebraMap k kbar))).rightDerivedPlus ((2 : ℕ) : ℤ)).map θ).hom
-      (etaleModuleCohomologyRestrictScalars ψ (pullback j.toBase (specAlgebraMap k kbar)) _ 2
+    ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} R
+        (Limits.pullback j.toBase (specAlgebraMap k kbar))) ((2 : ℕ) : ℤ))).map θ).hom
+      (etaleModuleCohomologyRestrictScalars ψ (Limits.pullback j.toBase (specAlgebraMap k kbar)) _ 2
         ((galoisCompactSupportSingleIso f j kbar Λ F ((2 : ℕ) : ℤ)).hom.hom x)))
   map_zero' := by rw [map_zero, map_zero, map_zero, map_zero]
   map_add' a b := by rw [map_add, map_add, map_add, map_add]
@@ -213,7 +213,7 @@ by `θ` is `H²(X̄_k̄, θ)` applied to the coefficient change of the image of 
 `H²(X̄_k̄, (j_! F)|_{X̄_k̄})`. -/
 theorem galoisCompactSupportRestrictScalarsMapOfBar_apply (F : EtaleModules.{u, 0} Λ X)
     (G : EtaleModules.{u, 0} R X)
-    (θ : (etaleModuleRestrictScalars ψ (pullback j.toBase (specAlgebraMap k kbar))).obj
+    (θ : (etaleModuleRestrictScalars ψ (Limits.pullback j.toBase (specAlgebraMap k kbar))).obj
         ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
           ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F)) ⟶
       (etaleModuleInverseImage.{u, 0} R (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
@@ -222,9 +222,9 @@ theorem galoisCompactSupportRestrictScalarsMapOfBar_apply (F : EtaleModules.{u, 
         ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj F) ((2 : ℕ) : ℤ)) :
     (galoisCompactSupportSingleIso f j kbar R G ((2 : ℕ) : ℤ)).hom.hom
         (galoisCompactSupportRestrictScalarsMapOfBar f j kbar ψ F G θ x) =
-      (((etaleModuleGlobalSections.{u, 0} R
-          (pullback j.toBase (specAlgebraMap k kbar))).rightDerivedPlus ((2 : ℕ) : ℤ)).map θ).hom
-        (etaleModuleCohomologyRestrictScalars ψ (pullback j.toBase (specAlgebraMap k kbar)) _ 2
+      (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} R
+          (Limits.pullback j.toBase (specAlgebraMap k kbar))) ((2 : ℕ) : ℤ))).map θ).hom
+        (etaleModuleCohomologyRestrictScalars ψ (Limits.pullback j.toBase (specAlgebraMap k kbar)) _ 2
           ((galoisCompactSupportSingleIso f j kbar Λ F ((2 : ℕ) : ℤ)).hom.hom x)) := by
   change (galoisCompactSupportSingleIso f j kbar R G ((2 : ℕ) : ℤ)).hom.hom
       ((galoisCompactSupportSingleIso f j kbar R G ((2 : ℕ) : ℤ)).inv.hom _) = _
@@ -240,54 +240,54 @@ resolutions.** Through `H²_c(X_k̄, -) = H²(X̄_k̄, (j_! -)|_{X̄_k̄})` and 
 (`Stacks.EtaleCohomology.restrictScalarsIntCompIso`) followed by `res_ℤ θ`. -/
 theorem galoisCompactSupportRestrictScalarsMapOfBar_int (F : EtaleModules.{u, 0} Λ X)
     (G : EtaleModules.{u, 0} R X)
-    (θ : (etaleModuleRestrictScalars ψ (pullback j.toBase (specAlgebraMap k kbar))).obj
+    (θ : (etaleModuleRestrictScalars ψ (Limits.pullback j.toBase (specAlgebraMap k kbar))).obj
         ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
           ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F)) ⟶
       (etaleModuleInverseImage.{u, 0} R (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
         ((etaleModuleExtensionByZero.{u, 0} R j.immersion).obj G))
     (x : galoisCompactSupportCohomologyGroup.{u, 0} Λ f j kbar
         ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj F) ((2 : ℕ) : ℤ)) :
-    (rightDerivedPlusRestrictScalarsIntIso (pullback j.toBase (specAlgebraMap k kbar))
+    (rightDerivedPlusRestrictScalarsIntIso (Limits.pullback j.toBase (specAlgebraMap k kbar))
         ((etaleModuleInverseImage.{u, 0} R (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
           ((etaleModuleExtensionByZero.{u, 0} R j.immersion).obj G)) 2).hom.hom
         ((galoisCompactSupportSingleIso f j kbar R G ((2 : ℕ) : ℤ)).hom.hom
           (galoisCompactSupportRestrictScalarsMapOfBar f j kbar ψ F G θ x)) =
-      (((etaleModuleGlobalSections.{u, 0} ℤ
-          (pullback j.toBase (specAlgebraMap k kbar))).rightDerivedPlus
-        ((2 : ℕ) : ℤ)).map ((restrictScalarsIntCompIso ψ (pullback j.toBase (specAlgebraMap k kbar))
+      (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} ℤ
+          (Limits.pullback j.toBase (specAlgebraMap k kbar)))
+        ((2 : ℕ) : ℤ))).map ((restrictScalarsIntCompIso ψ (Limits.pullback j.toBase (specAlgebraMap k kbar))
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F))).hom ≫
           (etaleModuleRestrictScalars (Int.castRingHom R)
-            (pullback j.toBase (specAlgebraMap k kbar))).map θ)).hom
-        ((rightDerivedPlusRestrictScalarsIntIso (pullback j.toBase (specAlgebraMap k kbar))
+            (Limits.pullback j.toBase (specAlgebraMap k kbar))).map θ)).hom
+        ((rightDerivedPlusRestrictScalarsIntIso (Limits.pullback j.toBase (specAlgebraMap k kbar))
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F)) 2).hom.hom
           ((galoisCompactSupportSingleIso f j kbar Λ F ((2 : ℕ) : ℤ)).hom.hom x)) := by
   rw [galoisCompactSupportRestrictScalarsMapOfBar_apply]
   generalize (galoisCompactSupportSingleIso f j kbar Λ F ((2 : ℕ) : ℤ)).hom.hom x = y
   have hn := congrArg (fun g => g.hom
-      (etaleModuleCohomologyRestrictScalars ψ (pullback j.toBase (specAlgebraMap k kbar)) _ 2 y))
+      (etaleModuleCohomologyRestrictScalars ψ (Limits.pullback j.toBase (specAlgebraMap k kbar)) _ 2 y))
     (rightDerivedPlusRestrictScalarsIntIso_hom_naturality
-      (pullback j.toBase (specAlgebraMap k kbar)) θ ((2 : ℕ) : ℤ))
+      (Limits.pullback j.toBase (specAlgebraMap k kbar)) θ ((2 : ℕ) : ℤ))
   have h2 := rightDerivedPlusRestrictScalarsIntIso_restrictScalars ψ
-    (pullback j.toBase (specAlgebraMap k kbar))
+    (Limits.pullback j.toBase (specAlgebraMap k kbar))
     ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
       ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F)) 2 y
-  exact hn.trans ((congrArg (((etaleModuleGlobalSections.{u, 0} ℤ
-      (pullback j.toBase (specAlgebraMap k kbar))).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+  exact hn.trans ((congrArg (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} ℤ
+      (Limits.pullback j.toBase (specAlgebraMap k kbar))) ((2 : ℕ) : ℤ))).map
         ((etaleModuleRestrictScalars (Int.castRingHom R)
-          (pullback j.toBase (specAlgebraMap k kbar))).map θ)).hom h2).trans
+          (Limits.pullback j.toBase (specAlgebraMap k kbar))).map θ)).hom h2).trans
     (congrArg (fun g => ModuleCat.Hom.hom g ((rightDerivedPlusRestrictScalarsIntIso
-        (pullback j.toBase (specAlgebraMap k kbar))
+        (Limits.pullback j.toBase (specAlgebraMap k kbar))
         ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
           ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F)) 2).hom.hom y))
-      (Functor.map_comp ((etaleModuleGlobalSections.{u, 0} ℤ
-          (pullback j.toBase (specAlgebraMap k kbar))).rightDerivedPlus ((2 : ℕ) : ℤ))
-        (restrictScalarsIntCompIso ψ (pullback j.toBase (specAlgebraMap k kbar))
+      (Functor.map_comp ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} ℤ
+          (Limits.pullback j.toBase (specAlgebraMap k kbar))) ((2 : ℕ) : ℤ)))
+        (restrictScalarsIntCompIso ψ (Limits.pullback j.toBase (specAlgebraMap k kbar))
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F))).hom
         ((etaleModuleRestrictScalars (Int.castRingHom R)
-          (pullback j.toBase (specAlgebraMap k kbar))).map θ))).symm)
+          (Limits.pullback j.toBase (specAlgebraMap k kbar))).map θ))).symm)
 
 /-- **The `ℤ`-form for a `ℤ`-linear map on `X̄_k̄`.** For `ℤ →+* R` surjective and a `ℤ`-linear
 `θ : res_ℤ((j_! F)|_{X̄_k̄}) ⟶ res_ℤ((j_! G)|_{X̄_k̄})`, the map induced by its `R`-linear lift
@@ -297,24 +297,24 @@ theorem galoisCompactSupportRestrictScalarsMapOfBar_int_lift
     (hR : Function.Surjective (Int.castRingHom R)) (F : EtaleModules.{u, 0} Λ X)
     (G : EtaleModules.{u, 0} R X)
     (θ : (etaleModuleRestrictScalars (Int.castRingHom Λ)
-          (pullback j.toBase (specAlgebraMap k kbar))).obj
+          (Limits.pullback j.toBase (specAlgebraMap k kbar))).obj
         ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
           ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F)) ⟶
       (etaleModuleRestrictScalars (Int.castRingHom R)
-          (pullback j.toBase (specAlgebraMap k kbar))).obj
+          (Limits.pullback j.toBase (specAlgebraMap k kbar))).obj
         ((etaleModuleInverseImage.{u, 0} R (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
           ((etaleModuleExtensionByZero.{u, 0} R j.immersion).obj G)))
     (x : galoisCompactSupportCohomologyGroup.{u, 0} Λ f j kbar
         ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj F) ((2 : ℕ) : ℤ)) :
-    (rightDerivedPlusRestrictScalarsIntIso (pullback j.toBase (specAlgebraMap k kbar))
+    (rightDerivedPlusRestrictScalarsIntIso (Limits.pullback j.toBase (specAlgebraMap k kbar))
         ((etaleModuleInverseImage.{u, 0} R (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
           ((etaleModuleExtensionByZero.{u, 0} R j.immersion).obj G)) 2).hom.hom
         ((galoisCompactSupportSingleIso f j kbar R G ((2 : ℕ) : ℤ)).hom.hom
           (galoisCompactSupportRestrictScalarsMapOfBar f j kbar ψ F G
             (restrictScalarsIntLift ψ _ hR θ) x)) =
-      (((etaleModuleGlobalSections.{u, 0} ℤ
-          (pullback j.toBase (specAlgebraMap k kbar))).rightDerivedPlus ((2 : ℕ) : ℤ)).map θ).hom
-        ((rightDerivedPlusRestrictScalarsIntIso (pullback j.toBase (specAlgebraMap k kbar))
+      (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} ℤ
+          (Limits.pullback j.toBase (specAlgebraMap k kbar))) ((2 : ℕ) : ℤ))).map θ).hom
+        ((rightDerivedPlusRestrictScalarsIntIso (Limits.pullback j.toBase (specAlgebraMap k kbar))
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F)) 2).hom.hom
           ((galoisCompactSupportSingleIso f j kbar Λ F ((2 : ℕ) : ℤ)).hom.hom x)) := by
@@ -325,7 +325,7 @@ theorem galoisCompactSupportRestrictScalarsMapOfBar_int_lift
 `Stacks.EtaleCohomology.compactSupportCoefficientMap`. -/
 abbrev galoisCompactSupportRestrictScalarsMap (F : EtaleModules.{u, 0} Λ X)
     (G : EtaleModules.{u, 0} R X)
-    (φ : (etaleModuleRestrictScalars ψ (pullback f (specAlgebraMap k kbar))).obj
+    (φ : (etaleModuleRestrictScalars ψ (Limits.pullback f (specAlgebraMap k kbar))).obj
         ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).obj F) ⟶
       (etaleModuleInverseImage.{u, 0} R (pullback.fst f (specAlgebraMap k kbar))).obj G) :
     galoisCompactSupportCohomologyGroup.{u, 0} Λ f j kbar
@@ -339,25 +339,25 @@ abbrev galoisCompactSupportRestrictScalarsMap (F : EtaleModules.{u, 0} Λ X)
 `Stacks.EtaleCohomology.galoisCompactSupportRestrictScalarsMap`. -/
 theorem galoisCompactSupportRestrictScalarsMap_int (F : EtaleModules.{u, 0} Λ X)
     (G : EtaleModules.{u, 0} R X)
-    (φ : (etaleModuleRestrictScalars ψ (pullback f (specAlgebraMap k kbar))).obj
+    (φ : (etaleModuleRestrictScalars ψ (Limits.pullback f (specAlgebraMap k kbar))).obj
         ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).obj F) ⟶
       (etaleModuleInverseImage.{u, 0} R (pullback.fst f (specAlgebraMap k kbar))).obj G)
     (x : galoisCompactSupportCohomologyGroup.{u, 0} Λ f j kbar
         ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj F) ((2 : ℕ) : ℤ)) :
-    (rightDerivedPlusRestrictScalarsIntIso (pullback j.toBase (specAlgebraMap k kbar))
+    (rightDerivedPlusRestrictScalarsIntIso (Limits.pullback j.toBase (specAlgebraMap k kbar))
         ((etaleModuleInverseImage.{u, 0} R (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
           ((etaleModuleExtensionByZero.{u, 0} R j.immersion).obj G)) 2).hom.hom
         ((galoisCompactSupportSingleIso f j kbar R G ((2 : ℕ) : ℤ)).hom.hom
           (galoisCompactSupportRestrictScalarsMap f j kbar ψ F G φ x)) =
-      (((etaleModuleGlobalSections.{u, 0} ℤ
-          (pullback j.toBase (specAlgebraMap k kbar))).rightDerivedPlus
-        ((2 : ℕ) : ℤ)).map ((restrictScalarsIntCompIso ψ (pullback j.toBase (specAlgebraMap k kbar))
+      (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} ℤ
+          (Limits.pullback j.toBase (specAlgebraMap k kbar)))
+        ((2 : ℕ) : ℤ))).map ((restrictScalarsIntCompIso ψ (Limits.pullback j.toBase (specAlgebraMap k kbar))
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F))).hom ≫
           (etaleModuleRestrictScalars (Int.castRingHom R)
-            (pullback j.toBase (specAlgebraMap k kbar))).map
+            (Limits.pullback j.toBase (specAlgebraMap k kbar))).map
             (compactSupportCoefficientMap f j kbar ψ F G φ))).hom
-        ((rightDerivedPlusRestrictScalarsIntIso (pullback j.toBase (specAlgebraMap k kbar))
+        ((rightDerivedPlusRestrictScalarsIntIso (Limits.pullback j.toBase (specAlgebraMap k kbar))
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F)) 2).hom.hom
           ((galoisCompactSupportSingleIso f j kbar Λ F ((2 : ℕ) : ℤ)).hom.hom x)) :=

@@ -54,7 +54,8 @@ family is prepared by adding its elements one at a time, glueing local preparati
 
 @[expose] public section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 universe u v
 
@@ -820,3 +821,4 @@ noncomputable def tameSymbolPreparation
       { extension := CommAlgCat.of A B, preparation := preparation })
 
 end AlgebraicGeometry
+end Stacks

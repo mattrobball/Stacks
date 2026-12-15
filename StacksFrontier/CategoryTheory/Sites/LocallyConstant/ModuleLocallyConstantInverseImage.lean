@@ -126,7 +126,7 @@ one.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
-open CategoryTheory.Sites Opposite
+open _root_.Stacks.CategoryTheory.Sites Opposite
 open Stacks.ConstantSheaf Stacks.ModuleCatLift
 
 universe w r
@@ -152,7 +152,7 @@ section SideConditions
 /-- Two commuting squares side by side commute. Used below both for the naturality and for the
 `Λ`-equivariance of a comparison built as a composite of three factors: each is assembled out of
 the corresponding property of the factors, with no composite ever unfolded. -/
-private lemma comp_square {A : Type*} [Category A] {X₁ X₂ Y₁ Y₂ Z₁ Z₂ : A}
+private lemma _root_.Stacks.comp_square {A : Type*} [Category A] {X₁ X₂ Y₁ Y₂ Z₁ Z₂ : A}
     {p : X₁ ⟶ X₂} (q : Y₁ ⟶ Y₂) {r : Z₁ ⟶ Z₂} {u₁ : X₁ ⟶ Y₁} {u₂ : X₂ ⟶ Y₂}
     {v₁ : Y₁ ⟶ Z₁} {v₂ : Y₂ ⟶ Z₂} (hu : p ≫ u₂ = u₁ ≫ q) (hv : q ≫ v₂ = v₁ ≫ r) :
     p ≫ u₂ ≫ v₂ = (u₁ ≫ v₁) ≫ r := by
@@ -290,20 +290,20 @@ namespace CategoryTheory.Sites
 
 variable {C : Type w} [SmallCategory C] {D : Type w} [SmallCategory D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D}
-  (f : MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w))) (Λ : Type r) [Ring Λ]
+  (f : Stacks.MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w))) (Λ : Type r) [Ring Λ]
 
 /-- **The inverse image of sheaves of `Λ`-modules attached to a morphism of topoi.** A sheaf of
 `Λ`-modules is its underlying abelian sheaf together with multiplication by the scalars; the
 abelian inverse image `CategoryTheory.Sites.abelianInverseImage` is additive, so it carries
 multiplication by a scalar to multiplication by that scalar, and
 `Stacks.ModuleCatLift.moduleLift` assembles the result. -/
-public def moduleInverseImage : Sheaf K (ModuleCat.{w} Λ) ⥤ Sheaf J (ModuleCat.{w} Λ) :=
+public def _root_.Stacks.CategoryTheory.Sites.moduleInverseImage : Sheaf K (ModuleCat.{w} Λ) ⥤ Sheaf J (ModuleCat.{w} Λ) :=
   moduleLift Λ K J (abelianInverseImage f)
 
 /-- **Forgetting the `Λ`-module structure recovers the abelian inverse image**, naturally in the
 sheaf. The isomorphism is the identity: the two composites are the same functor, by
 `Stacks.ModuleCatLift.moduleLift_comp_sheafCompose`. -/
-public def moduleInverseImage_forgetIso :
+public def _root_.Stacks.CategoryTheory.Sites.moduleInverseImage_forgetIso :
     moduleInverseImage f Λ ⋙ sheafCompose J (forget₂ (ModuleCat.{w} Λ) AddCommGrpCat.{w}) ≅
       sheafCompose K (forget₂ (ModuleCat.{w} Λ) AddCommGrpCat.{w}) ⋙ abelianInverseImage f :=
   moduleLiftForgetIso Λ K J (abelianInverseImage f)
@@ -315,7 +315,7 @@ functor. Both halves are identities: forgetting the `Λ`-module structure of the
 `Stacks.ModuleCatLift.moduleLift_comp_sheafCompose`, an equality of functors, and forgetting the
 abelian group operations of the abelian inverse image is
 `CategoryTheory.Sites.abelianInverseImage_forgetIso`, which is `Iso.refl`. -/
-public def moduleInverseImage_forgetTypesIso :
+public def _root_.Stacks.CategoryTheory.Sites.moduleInverseImage_forgetTypesIso :
     (moduleInverseImage f Λ ⋙ sheafCompose J (forget₂ (ModuleCat.{w} Λ) AddCommGrpCat.{w})) ⋙
         sheafCompose J (forget AddCommGrpCat.{w}) ≅
       sheafCompose K (forget₂ (ModuleCat.{w} Λ) AddCommGrpCat.{w}) ⋙
@@ -331,7 +331,7 @@ namespace MorphismOfTopoi
 
 variable {C : Type w} [SmallCategory C] {D : Type w} [SmallCategory D]
   (J : GrothendieckTopology C) (K : GrothendieckTopology D)
-  (f : MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w)))
+  (f : Stacks.MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w)))
 
 section Relocalization
 
@@ -344,30 +344,30 @@ variable {V : C} {Y : D}
 relocalization `MorphismOfTopoi.abelianSectionRelocalization` is additive, so it carries
 multiplication by a scalar on the underlying abelian sheaf to multiplication by that scalar, and
 `Stacks.ModuleCatLift.moduleLift` assembles the result. -/
-public def moduleSectionRelocalization :
+public def _root_.Stacks.MorphismOfTopoi.moduleSectionRelocalization :
     Sheaf (K.over Y) (ModuleCat.{w} Λ) ⥤ Sheaf (J.over V) (ModuleCat.{w} Λ) :=
-  moduleLift Λ (K.over Y) (J.over V) (abelianSectionRelocalization J K f σ)
+  moduleLift Λ (K.over Y) (J.over V) (Stacks.MorphismOfTopoi.abelianSectionRelocalization J K f σ)
 
 /-- Restricting a sheaf of `Λ`-modules to `Y` and then relocalizing is the lift of the composite
 of the abelian restriction with the abelian relocalization: restriction commutes with the lift by
 `Stacks.ModuleCatLift.moduleLift_overPullback` and composition by
 `Stacks.ModuleCatLift.moduleLift_comp`, both on the nose. -/
-public lemma overPullback_comp_moduleSectionRelocalization :
-    K.overPullback (ModuleCat.{w} Λ) Y ⋙ moduleSectionRelocalization J K f σ Λ =
+public lemma _root_.Stacks.MorphismOfTopoi.overPullback_comp_moduleSectionRelocalization :
+    K.overPullback (ModuleCat.{w} Λ) Y ⋙ Stacks.MorphismOfTopoi.moduleSectionRelocalization J K f σ Λ =
       moduleLift Λ K (J.over V)
-        (K.overPullback AddCommGrpCat.{w} Y ⋙ abelianSectionRelocalization J K f σ) := by
+        (K.overPullback AddCommGrpCat.{w} Y ⋙ Stacks.MorphismOfTopoi.abelianSectionRelocalization J K f σ) := by
   change moduleLift Λ K (K.over Y) (K.overPullback AddCommGrpCat.{w} Y) ⋙
-    moduleLift Λ (K.over Y) (J.over V) (abelianSectionRelocalization J K f σ) = _
+    moduleLift Λ (K.over Y) (J.over V) (Stacks.MorphismOfTopoi.abelianSectionRelocalization J K f σ) = _
   rw [← moduleLift_comp]
 
 /-- Taking the inverse image of a sheaf of `Λ`-modules and then restricting to `V` is the lift of
 the composite of the abelian inverse image with the abelian restriction, for the same two
 reasons. -/
-public lemma moduleInverseImage_comp_overPullback :
-    CategoryTheory.Sites.moduleInverseImage f Λ ⋙ J.overPullback (ModuleCat.{w} Λ) V =
+public lemma _root_.Stacks.MorphismOfTopoi.moduleInverseImage_comp_overPullback :
+    Stacks.CategoryTheory.Sites.moduleInverseImage f Λ ⋙ J.overPullback (ModuleCat.{w} Λ) V =
       moduleLift Λ K (J.over V)
-        (CategoryTheory.Sites.abelianInverseImage f ⋙ J.overPullback AddCommGrpCat.{w} V) := by
-  change moduleLift Λ K J (CategoryTheory.Sites.abelianInverseImage f) ⋙
+        (abelianInverseImage f ⋙ J.overPullback AddCommGrpCat.{w} V) := by
+  change moduleLift Λ K J (abelianInverseImage f) ⋙
     moduleLift Λ J (J.over V) (J.overPullback AddCommGrpCat.{w} V) = _
   rw [← moduleLift_comp]
 
@@ -379,13 +379,13 @@ This is the lift of `MorphismOfTopoi.abelianSectionRelocalizationOverPullbackIso
 already lifts of the two sides of the abelian isomorphism, by
 `MorphismOfTopoi.overPullback_comp_moduleSectionRelocalization` and
 `MorphismOfTopoi.moduleInverseImage_comp_overPullback`. -/
-public def moduleSectionRelocalizationOverPullbackIso :
-    K.overPullback (ModuleCat.{w} Λ) Y ⋙ moduleSectionRelocalization J K f σ Λ ≅
-      CategoryTheory.Sites.moduleInverseImage f Λ ⋙ J.overPullback (ModuleCat.{w} Λ) V :=
-  eqToIso (overPullback_comp_moduleSectionRelocalization J K f σ Λ) ≪≫
+public def _root_.Stacks.MorphismOfTopoi.moduleSectionRelocalizationOverPullbackIso :
+    K.overPullback (ModuleCat.{w} Λ) Y ⋙ Stacks.MorphismOfTopoi.moduleSectionRelocalization J K f σ Λ ≅
+      Stacks.CategoryTheory.Sites.moduleInverseImage f Λ ⋙ J.overPullback (ModuleCat.{w} Λ) V :=
+  eqToIso (Stacks.MorphismOfTopoi.overPullback_comp_moduleSectionRelocalization J K f σ Λ) ≪≫
     moduleLiftNatIso Λ K (J.over V) (G := _) (G' := _)
-      (abelianSectionRelocalizationOverPullbackIso J K f σ) ≪≫
-    eqToIso (moduleInverseImage_comp_overPullback J K f Λ).symm
+      (Stacks.MorphismOfTopoi.abelianSectionRelocalizationOverPullbackIso J K f σ) ≪≫
+    eqToIso (Stacks.MorphismOfTopoi.moduleInverseImage_comp_overPullback J K f Λ).symm
 
 /-- **The relocalization carries the constant sheaf of `Λ`-modules on a module to the constant
 sheaf of `Λ`-modules on the same module**, naturally in the module.
@@ -393,11 +393,11 @@ sheaf of `Λ`-modules on the same module**, naturally in the module.
 This is `Stacks.ModuleCatLift.moduleLiftConstantSheafIso` fed the abelian comparison
 `MorphismOfTopoi.abelianSectionRelocalizationConstantSheafIso`. The trivializing module is
 unchanged. -/
-public def moduleSectionRelocalizationConstantSheafIso :
-    constantSheaf (K.over Y) (ModuleCat.{w} Λ) ⋙ moduleSectionRelocalization J K f σ Λ ≅
+public def _root_.Stacks.MorphismOfTopoi.moduleSectionRelocalizationConstantSheafIso :
+    constantSheaf (K.over Y) (ModuleCat.{w} Λ) ⋙ Stacks.MorphismOfTopoi.moduleSectionRelocalization J K f σ Λ ≅
       constantSheaf (J.over V) (ModuleCat.{w} Λ) :=
-  moduleLiftConstantSheafIso Λ (K.over Y) (J.over V) (abelianSectionRelocalization J K f σ)
-    (abelianSectionRelocalizationConstantSheafIso J K f σ)
+  moduleLiftConstantSheafIso Λ (K.over Y) (J.over V) (Stacks.MorphismOfTopoi.abelianSectionRelocalization J K f σ)
+    (Stacks.MorphismOfTopoi.abelianSectionRelocalizationConstantSheafIso J K f σ)
 
 /-- **A trivialization of a sheaf of `Λ`-modules survives the inverse image along a section, with
 the same value.** If `G` restricted to `Y` is the constant sheaf of `Λ`-modules on a module `E`,
@@ -407,16 +407,16 @@ constant sheaf of `Λ`-modules on the same `E`.
 Apply `MorphismOfTopoi.moduleSectionRelocalization` to the trivialization and read the two sides
 with `MorphismOfTopoi.moduleSectionRelocalizationConstantSheafIso` and
 `MorphismOfTopoi.moduleSectionRelocalizationOverPullbackIso`. -/
-public def moduleConstantIsoOverPullbackInverseImageOfSection
+public def _root_.Stacks.MorphismOfTopoi.moduleConstantIsoOverPullbackInverseImageOfSection
     (G : Sheaf K (ModuleCat.{w} Λ)) (E : ModuleCat.{w} Λ)
     (c : (constantSheaf (K.over Y) (ModuleCat.{w} Λ)).obj E ≅
       (K.overPullback (ModuleCat.{w} Λ) Y).obj G) :
     (constantSheaf (J.over V) (ModuleCat.{w} Λ)).obj E ≅
       (J.overPullback (ModuleCat.{w} Λ) V).obj
-        ((CategoryTheory.Sites.moduleInverseImage f Λ).obj G) :=
-  ((moduleSectionRelocalizationConstantSheafIso J K f σ Λ).app E).symm ≪≫
-    (moduleSectionRelocalization J K f σ Λ).mapIso c ≪≫
-    (moduleSectionRelocalizationOverPullbackIso J K f σ Λ).app G
+        ((Stacks.CategoryTheory.Sites.moduleInverseImage f Λ).obj G) :=
+  ((Stacks.MorphismOfTopoi.moduleSectionRelocalizationConstantSheafIso J K f σ Λ).app E).symm ≪≫
+    (Stacks.MorphismOfTopoi.moduleSectionRelocalization J K f σ Λ).mapIso c ≪≫
+    (Stacks.MorphismOfTopoi.moduleSectionRelocalizationOverPullbackIso J K f σ Λ).app G
 
 end Relocalization
 
@@ -432,9 +432,9 @@ of it the section it carries trivializes the inverse image over `V`, with the sa
 module, by `MorphismOfTopoi.moduleConstantIsoOverPullbackInverseImageOfSection`. -/
 @[stacks 093R "locally constant sheaves of modules over a fixed ring, for an arbitrary morphism \
   of topoi between the topoi of sheaves of sets on two small sites"]
-public lemma isLocallyConstant_moduleInverseImage_of_smallSites (Λ : Type r) [Ring Λ]
-    (G : Sheaf K (ModuleCat.{w} Λ)) [hG : IsLocallyConstant K G] :
-    IsLocallyConstant J ((CategoryTheory.Sites.moduleInverseImage f Λ).obj G) where
+public lemma _root_.Stacks.MorphismOfTopoi.isLocallyConstant_moduleInverseImage_of_smallSites (Λ : Type r) [Ring Λ]
+    (G : Sheaf K (ModuleCat.{w} Λ)) [hG : Stacks.ConstantSheaf.IsLocallyConstant K G] :
+    Stacks.ConstantSheaf.IsLocallyConstant J ((Stacks.CategoryTheory.Sites.moduleInverseImage f Λ).obj G) where
   exists_cover U := by
     obtain ⟨T, hT⟩ := Stacks.Topos.exists_cover_inverseImage_sections f
       (Stacks.Topos.representedFamily K
@@ -450,7 +450,7 @@ public lemma isLocallyConstant_moduleInverseImage_of_smallSites (Λ : Type r) [R
     have := i.property
     obtain ⟨E, ⟨c⟩⟩ := Sheaf.mem_essImage_of_isConstant (K.over i.val)
       ((K.overPullback (ModuleCat.{w} Λ) i.val).obj G)
-    exact ⟨E, ⟨moduleConstantIsoOverPullbackInverseImageOfSection J K f
+    exact ⟨E, ⟨Stacks.MorphismOfTopoi.moduleConstantIsoOverPullbackInverseImageOfSection J K f
       (Stacks.Topos.sectionHom J _ x) Λ G E c⟩⟩
 
 end MorphismOfTopoi

@@ -99,9 +99,10 @@ the ambient category, while `WalkingCospan` and the matching category of a coske
 * [Stacks Project, Tag 01GE](https://stacks.math.columbia.edu/tag/01GE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w₂ w₁ w v u
 
@@ -123,21 +124,22 @@ lemma prodConstFunctor_eq : prodConstFunctor T = Limits.prod.functor.obj T := rf
 
 /-- **`T ⨯ -` preserves connected limits**, this being
 `CategoryTheory.Limits.prod_preservesConnectedLimits` at the `prodConstFunctor` spelling. -/
-lemma preservesLimitsOfShape_prodConstFunctor {L : Type v} [SmallCategory L] [IsConnected L] :
+lemma preservesLimitsOfShape_prodConstFunctor {L : Type v} [SmallCategory L] [CategoryTheory.IsConnected L] :
     PreservesLimitsOfShape L (prodConstFunctor T) :=
   prod_preservesConnectedLimits T
 
 /-- **`T ⨯ -` preserves connected limits of small shape**, which is the shape of a fibre product
 and of the matching category of a coskeleton. -/
 lemma preservesLimitsOfShape_prodConstFunctor_of_small {L : Type} [SmallCategory L]
-    [IsConnected L] : PreservesLimitsOfShape L (prodConstFunctor T) := by
-  have : IsConnected (AsSmall.{v} L) := isConnected_of_equivalent AsSmall.equiv
+    [CategoryTheory.IsConnected L] : PreservesLimitsOfShape L (prodConstFunctor T) := by
+  have : CategoryTheory.IsConnected (AsSmall.{v} L) := isConnected_of_equivalent AsSmall.equiv
   have := preservesLimitsOfShape_prodConstFunctor T (L := AsSmall.{v} L)
   exact preservesLimitsOfShape_of_equiv AsSmall.equiv.symm _
 
 end CategoryTheory.Limits
 
 namespace CategoryTheory.SimplicialObject.Augmented
+open scoped _root_.CategoryTheory.SimplicialObject _root_.CategoryTheory.SimplicialObject.Augmented
 
 variable {C : Type u} [Category.{v} C] (T : Cᵒᵖ ⥤ Type w)
 
@@ -167,7 +169,7 @@ def prodConst (A : SimplicialObject.Augmented (Cᵒᵖ ⥤ Type w)) :
 
 /-- The simplicial presheaf underlying `T × A` is `A` followed by `T ⨯ -`. -/
 lemma prodConst_left (A : SimplicialObject.Augmented (Cᵒᵖ ⥤ Type w)) :
-    (prodConst T A).left = A.left ⋙ prodConstFunctor T :=
+    (prodConst T A).left = A.left ⋙ Limits.prodConstFunctor T :=
   rfl
 
 /-- The augmentation of `T × A` in each degree is the augmentation of `A` times the identity. -/
@@ -201,13 +203,13 @@ theorem isLocallySurjective_edgesToFiberProduct_prodConst (J : GrothendieckTopol
     (A : SimplicialObject.Augmented (Cᵒᵖ ⥤ Type w))
     (h₁ : Presheaf.IsLocallySurjective J (edgesToFiberProduct A)) :
     Presheaf.IsLocallySurjective J (edgesToFiberProduct (prodConst T A)) := by
-  have := preservesLimitsOfShape_prodConstFunctor_of_small T (L := WalkingCospan)
+  have := Limits.preservesLimitsOfShape_prodConstFunctor_of_small T (L := WalkingCospan)
   set f₀ := A.hom.app (op (SimplexCategory.mk 0)) with hf₀
   have hP : IsPullback (Limits.prod.map (𝟙 T) (Limits.pullback.fst f₀ f₀))
       (Limits.prod.map (𝟙 T) (Limits.pullback.snd f₀ f₀))
       ((prodConst T A).hom.app (op (SimplexCategory.mk 0)))
       ((prodConst T A).hom.app (op (SimplexCategory.mk 0))) :=
-    (IsPullback.of_hasPullback f₀ f₀).map (prodConstFunctor T)
+    (IsPullback.of_hasPullback f₀ f₀).map (Limits.prodConstFunctor T)
   have := isLocallySurjective_prod_map_id T J (edgesToFiberProduct A)
   have h0 : edgesToFiberProduct A ≫ Limits.pullback.fst f₀ f₀ = A.left.δ 0 :=
     Limits.pullback.lift_fst _ _ _
@@ -244,13 +246,13 @@ theorem isLocallySurjective_coskAdj_unit_app_prodConst (J : GrothendieckTopology
       (((SimplicialObject.coskAdj n).unit.app (prodConst T A).left).app
         (op (SimplexCategory.mk (n + 1)))) := by
   have : NeZero n := ⟨by omega⟩
-  have : (prodConstFunctor T).PreservesPointwiseRightKanExtensions
+  have : (Limits.prodConstFunctor T).PreservesPointwiseRightKanExtensions
       (SimplexCategory.Truncated.inclusion n).op :=
     Functor.preservesPointwiseRightKanExtensions_of_final _ _
-      fun _ _ _ => preservesLimitsOfShape_prodConstFunctor_of_small T
+      fun _ _ _ => Limits.preservesLimitsOfShape_prodConstFunctor_of_small T
   obtain ⟨e, he⟩ := Stacks.CategoryTheory.Hypercovering.exists_iso_map_coskAdj_unit_app'
-    n A.left (prodConstFunctor T) (op (SimplexCategory.mk (n + 1)))
-  have : Presheaf.IsLocallySurjective J ((prodConstFunctor T).map
+    n A.left (Limits.prodConstFunctor T) (op (SimplexCategory.mk (n + 1)))
+  have : Presheaf.IsLocallySurjective J ((Limits.prodConstFunctor T).map
       (((SimplicialObject.coskAdj n).unit.app A.left).app (op (SimplexCategory.mk (n + 1))))) :=
     isLocallySurjective_prod_map_id T J _
   rw [prodConst_left, ← he]
@@ -259,6 +261,7 @@ theorem isLocallySurjective_coskAdj_unit_app_prodConst (J : GrothendieckTopology
 end CategoryTheory.SimplicialObject.Augmented
 
 namespace CategoryTheory.SimplicialObject.Augmented
+open scoped _root_.CategoryTheory.SimplicialObject _root_.CategoryTheory.SimplicialObject.Augmented
 
 variable {C : Type u} [SmallCategory C] (J : GrothendieckTopology C) (T : Cᵒᵖ ⥤ Type u)
   (A : SimplicialObject.Augmented (Cᵒᵖ ⥤ Type u))
@@ -287,3 +290,4 @@ theorem quasiIso_freeAbelianSheafResolutionAugmentation_prodConst
 end CategoryTheory.SimplicialObject.Augmented
 
 end
+end Stacks

@@ -20,9 +20,10 @@ morphism of the big fppf site of `Spec k` (`doubledCoordHom`, `doubledOriginFini
 `chartSection`).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
@@ -42,12 +43,13 @@ local instance (priority := high) AlgebraicGeometry.Space.hasPullback_presheaf_p
   (AlgebraicGeometry.Space.hasPullbacks_presheaf_pairsOnSchemes B S hS).has_limit _
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Base change of pairs, read through factorizations -/
 
 namespace FiniteOpenSubspace
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
 
 /-- Two pairs of Stacks 04PC over the same algebraic space with the same morphism to the target
@@ -78,7 +80,7 @@ theorem toBase_hom_eq (hpq : IsBaseChange B S hS f h p q) :
 /-- The canonical morphism `T' ×_Y X ⟶ T ×_Y X` of ambient fibre products underlying a base
 change of pairs: `h` on the first factor and the identity on `X`. -/
 noncomputable def ambientMap (hpq : IsBaseChange B S hS f h p q) :
-    pullback q.toBase.hom f.hom ⟶ pullback p.toBase.hom f.hom :=
+    Limits.pullback q.toBase.hom f.hom ⟶ Limits.pullback p.toBase.hom f.hom :=
   pullback.map _ _ _ _ (schemeSpaceMap h).hom (𝟙 _) (𝟙 _)
     (by rw [Category.comp_id, hpq.toBase_hom_eq]) (by rw [Category.id_comp, Category.comp_id])
 
@@ -99,7 +101,7 @@ theorem ambientMap_snd (hpq : IsBaseChange B S hS f h p q) :
 through factorizations: a morphism into `T' ×_Y X` factors through the new open subspace exactly
 when its composite with the canonical morphism to `T ×_Y X` factors through the original one. -/
 theorem exists_comp_ι_eq_iff (hpq : IsBaseChange B S hS f h p q)
-    {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (s : G ⟶ pullback q.toBase.hom f.hom) :
+    {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (s : G ⟶ Limits.pullback q.toBase.hom f.hom) :
     (∃ l, l ≫ q.subspace.ι = s) ↔ ∃ l, l ≫ p.subspace.ι = s ≫ hpq.ambientMap := by
   obtain ⟨j, sq₀, hj⟩ := hpq.2
   have sq : IsPullback (q.subspace.ι ≫ pullback.fst q.toBase.hom f.hom) j
@@ -139,7 +141,7 @@ end FiniteOpenSubspace
 
 section SchemeSpaceMap
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The morphism of presheaves underlying `AlgebraicGeometry.schemeSpaceMap` is functorial. -/
 @[reassoc]
@@ -158,7 +160,7 @@ end SchemeSpaceMap
 
 /-- A morphism factors through the inclusion of the range of a monomorphism exactly when it
 factors through the monomorphism. -/
-theorem _root_.CategoryTheory.Subfunctor.exists_comp_range_ι_eq_iff {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Subfunctor.exists_comp_range_ι_eq_iff {C : Type*} [Category C]
     {F F' G : C ⥤ Type u} (g : F' ⟶ F) [Mono g] (t : G ⟶ F) :
     (∃ l, l ≫ (Subfunctor.range g).ι = t) ↔ ∃ l, l ≫ g = t := by
   constructor
@@ -176,7 +178,7 @@ section Represent
 attribute [local instance] BigFppfSite.hasPullbacks_schemes
   Space.preservesLimitsOfShape_walkingCospan_toScheme
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {Xs Ys : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {Xs Ys : BigFppfOver B S hS}
   (fs : Xs ⟶ Ys)
 
 /-- The pullback square of the site, read as a square of algebraic spaces, is a pullback of
@@ -190,7 +192,7 @@ theorem isPullback_schemeSpaceMap_pullback {T : BigFppfOver B S hS} (b : T ⟶ Y
 ambient fibre product of a pair whose morphism to the target is `b`. -/
 noncomputable def ambientIso {T : BigFppfOver B S hS} (b : T ⟶ Ys)
     {α : schemeSpace T ⟶ schemeSpace Ys} (hα : α = schemeSpaceMap b) :
-    (schemeSpace (pullback b fs)).obj ≅ pullback α.hom (schemeSpaceMap fs).hom :=
+    (schemeSpace (Limits.pullback b fs)).obj ≅ Limits.pullback α.hom (schemeSpaceMap fs).hom :=
   (show IsPullback (schemeSpaceMap (pullback.fst b fs)).hom
       (schemeSpaceMap (pullback.snd b fs)).hom α.hom (schemeSpaceMap fs).hom by
     subst hα
@@ -214,7 +216,7 @@ theorem ambientIso_hom_snd {T : BigFppfOver B S hS} (b : T ⟶ Ys)
 
 /-- A monomorphism of the site gives a monomorphism of presheaves into the ambient fibre product. -/
 private theorem mono_schemeSpaceMap_hom_comp_ambientIso {T W : BigFppfOver B S hS}
-    (b : T ⟶ Ys) (j : W ⟶ pullback b fs) [Mono j] {α : schemeSpace T ⟶ schemeSpace Ys}
+    (b : T ⟶ Ys) (j : W ⟶ Limits.pullback b fs) [Mono j] {α : schemeSpace T ⟶ schemeSpace Ys}
     (hα : α = schemeSpaceMap b) : Mono ((schemeSpaceMap j).hom ≫ (ambientIso fs b hα).hom) :=
   have : Mono (yoneda.map j) := inferInstance
   @mono_comp _ _ _ _ _ (yoneda.map j) _ _ (IsIso.mono_of_iso (ambientIso fs b hα).hom)
@@ -226,10 +228,10 @@ over `T`. -/
 theorem FiniteOpenSubspace.exists_eq_range {T : BigFppfOver B S hS}
     (z : FiniteOpenSubspace B S hS (schemeSpaceMap fs) (schemeSpace T)) (b : T ⟶ Ys)
     (hz : z.toBase = schemeSpaceMap b) :
-    ∃ (W : BigFppfOver B S hS) (j : W ⟶ pullback b fs),
+    ∃ (W : BigFppfOver B S hS) (j : W ⟶ Limits.pullback b fs),
       _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j) ∧
       z.subspace = Subfunctor.range ((schemeSpaceMap j).hom ≫ (ambientIso fs b hz).hom) ∧
-      (IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+      (AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
         _root_.AlgebraicGeometry.IsFinite
           ((BigFppfOver.toScheme B S hS).map (j ≫ pullback.fst b fs))) := by
   set e := ambientIso fs b hz
@@ -295,7 +297,7 @@ noncomputable def wholeFiniteOpenSubspace {T : BigFppfOver B S hS} (b : T ⟶ Ys
   toBase := schemeSpaceMap b
   subspace := ⊤
   isOpen := ⟨AlgebraicGeometry.isAlgebraicSpace_of_iso B S hS
-      (asIso (⊤ : Subfunctor (pullback (schemeSpaceMap b).hom (schemeSpaceMap fs).hom)).ι)
+      (asIso (⊤ : Subfunctor (Limits.pullback (schemeSpaceMap b).hom (schemeSpaceMap fs).hom)).ι)
       (isAlgebraicSpace_pullback B S hS _ _ (schemeSpace T).property
         (schemeSpace Xs).property (schemeSpace Ys).property),
     isOpenImmersion_top_ι _⟩
@@ -305,11 +307,11 @@ noncomputable def wholeFiniteOpenSubspace {T : BigFppfOver B S hS} (b : T ⟶ Ys
         pullback.fst (schemeSpaceMap b).hom (schemeSpaceMap fs).hom :=
       (Iso.inv_comp_eq e).mpr (ambientIso_hom_fst fs b _).symm
     have hk : IsIso
-        ((⊤ : Subfunctor (pullback (schemeSpaceMap b).hom (schemeSpaceMap fs).hom)).ι ≫ e.inv) :=
+        ((⊤ : Subfunctor (Limits.pullback (schemeSpaceMap b).hom (schemeSpaceMap fs).hom)).ι ≫ e.inv) :=
       inferInstance
     exact isFinite_of_isPullback B S hS (f := (schemeSpaceMap (pullback.fst b fs)).hom)
       (g := 𝟙 (schemeSpace T).obj)
-      (k := (⊤ : Subfunctor (pullback (schemeSpaceMap b).hom (schemeSpaceMap fs).hom)).ι ≫ e.inv)
+      (k := (⊤ : Subfunctor (Limits.pullback (schemeSpaceMap b).hom (schemeSpaceMap fs).hom)).ι ≫ e.inv)
       (IsPullback.of_horiz_isIso
         ⟨(Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) he).trans (Category.comp_id _).symm)⟩)
       (isFinite_yoneda_map_of_isFinite hb)
@@ -337,16 +339,16 @@ over `T` with morphism `b` to the target, whose open subspace is the range of a 
 as soon as the corresponding morphism of presheaves factors through the open subspace. -/
 theorem FiniteOpenSubspace.exists_comp_eq_of_exists {T : BigFppfOver B S hS}
     {z : FiniteOpenSubspace B S hS (schemeSpaceMap fs) (schemeSpace T)} {b : T ⟶ Ys}
-    (hz : z.toBase = schemeSpaceMap b) {W : BigFppfOver B S hS} {j : W ⟶ pullback b fs}
+    (hz : z.toBase = schemeSpaceMap b) {W : BigFppfOver B S hS} {j : W ⟶ Limits.pullback b fs}
     [Mono j]
     (hzj : z.subspace = Subfunctor.range ((schemeSpaceMap j).hom ≫ (ambientIso fs b hz).hom))
-    {A : BigFppfOver B S hS} (y : A ⟶ pullback b fs)
+    {A : BigFppfOver B S hS} (y : A ⟶ Limits.pullback b fs)
     (hy : ∃ l, l ≫ z.subspace.ι = (schemeSpaceMap y).hom ≫ (ambientIso fs b hz).hom) :
     ∃ g : A ⟶ W, g ≫ j = y := by
   set e := ambientIso fs b hz
   rw [hzj] at hy
   have := mono_schemeSpaceMap_hom_comp_ambientIso fs b j hz
-  obtain ⟨m', hm'⟩ := (Subfunctor.exists_comp_range_ι_eq_iff _ _).mp hy
+  obtain ⟨m', hm'⟩ := (CategoryTheory.Subfunctor.exists_comp_range_ι_eq_iff _ _).mp hy
   have hm'' : m' ≫ (schemeSpaceMap j).hom = (schemeSpaceMap y).hom := by
     rw [← Iso.cancel_iso_hom_right _ _ e, Category.assoc, hm']
   refine ⟨yoneda.preimage m', yoneda.map_injective ?_⟩
@@ -362,8 +364,8 @@ theorem exists_comp_eq_of_range_subset {A W P : BigFppfOver B S hS} (j : W ⟶ P
       Set.range ((BigFppfOver.toScheme B S hS).map j)) :
     ∃ m : A ⟶ W, m ≫ j = y := by
   let q := BigFppfOver.toScheme B S hS
-  let m₀ := IsOpenImmersion.lift (q.map j) (q.map y) hy
-  have hm₀ : m₀ ≫ q.map j = q.map y := IsOpenImmersion.lift_fac _ _ _
+  let m₀ := AlgebraicGeometry.IsOpenImmersion.lift (q.map j) (q.map y) hy
+  have hm₀ : m₀ ≫ q.map j = q.map y := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have hw : ObjectProperty.homMk m₀ ≫ W.hom = A.hom := by
     refine ObjectProperty.hom_ext _ ?_
     have h1 := congrArg (fun φ => φ.hom) (Over.w j)
@@ -379,10 +381,10 @@ immersion `j : W ⟶ T ×_Y X` of the site. A morphism `y : A ⟶ T ×_Y X` of t
 through the open subspace exactly when its image lies in the image of `j`. -/
 theorem FiniteOpenSubspace.exists_comp_ι_eq_iff_range_subset {T : BigFppfOver B S hS}
     {z : FiniteOpenSubspace B S hS (schemeSpaceMap fs) (schemeSpace T)} {b : T ⟶ Ys}
-    (hz : z.toBase = schemeSpaceMap b) {W : BigFppfOver B S hS} {j : W ⟶ pullback b fs}
+    (hz : z.toBase = schemeSpaceMap b) {W : BigFppfOver B S hS} {j : W ⟶ Limits.pullback b fs}
     [_root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j)]
     (hzj : z.subspace = Subfunctor.range ((schemeSpaceMap j).hom ≫ (ambientIso fs b hz).hom))
-    {A : BigFppfOver B S hS} (y : A ⟶ pullback b fs) :
+    {A : BigFppfOver B S hS} (y : A ⟶ Limits.pullback b fs) :
     (∃ l, l ≫ z.subspace.ι = (schemeSpaceMap y).hom ≫ (ambientIso fs b hz).hom) ↔
       Set.range ((BigFppfOver.toScheme B S hS).map y) ⊆
         Set.range ((BigFppfOver.toScheme B S hS).map j) := by
@@ -391,12 +393,12 @@ theorem FiniteOpenSubspace.exists_comp_ι_eq_iff_range_subset {T : BigFppfOver B
   · intro h
     obtain ⟨g, rfl⟩ := FiniteOpenSubspace.exists_comp_eq_of_exists fs hz hzj y h
     rintro _ ⟨a, rfl⟩
-    exact ⟨_, (Scheme.Hom.comp_apply _ _ a).symm.trans
+    exact ⟨_, (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ a).symm.trans
       (congrArg (fun f => f a) ((BigFppfOver.toScheme B S hS).map_comp g j).symm)⟩
   · intro h
     obtain ⟨m, rfl⟩ := exists_comp_eq_of_range_subset j y h
     have := mono_schemeSpaceMap_hom_comp_ambientIso fs b j hz
-    rw [hzj, Subfunctor.exists_comp_range_ι_eq_iff]
+    rw [hzj, CategoryTheory.Subfunctor.exists_comp_range_ι_eq_iff]
     exact ⟨(schemeSpaceMap m).hom, by rw [← Category.assoc, schemeSpaceMap_hom_comp]⟩
 
 /-- Two pairs of Stacks 04PC over `T` with the same morphism `b` to the target are equal as soon
@@ -404,7 +406,7 @@ as the same morphisms `y : A ⟶ T ×_Y X` of the site factor through their open
 theorem FiniteOpenSubspace.ext_of_iff {T : BigFppfOver B S hS}
     {z z' : FiniteOpenSubspace B S hS (schemeSpaceMap fs) (schemeSpace T)} {b : T ⟶ Ys}
     (hz : z.toBase = schemeSpaceMap b) (hz' : z'.toBase = schemeSpaceMap b)
-    (h : ∀ (A : BigFppfOver B S hS) (y : A ⟶ pullback b fs),
+    (h : ∀ (A : BigFppfOver B S hS) (y : A ⟶ Limits.pullback b fs),
       (∃ l, l ≫ z.subspace.ι = (schemeSpaceMap y).hom ≫ (ambientIso fs b hz).hom) ↔
         ∃ l, l ≫ z'.subspace.ι = (schemeSpaceMap y).hom ≫ (ambientIso fs b hz').hom) :
     z = z' := by
@@ -416,12 +418,12 @@ theorem FiniteOpenSubspace.ext_of_iff {T : BigFppfOver B S hS}
     refine Subfunctor.ext (funext fun A => Set.ext fun x => ?_)
     obtain ⟨A⟩ := A
     let e := ambientIso fs b (rfl : schemeSpaceMap b = schemeSpaceMap b)
-    let y : A ⟶ pullback b fs := yoneda.preimage
-      (show yoneda.obj A ⟶ yoneda.obj (pullback b fs) from yonedaEquiv.symm x ≫ e.inv)
+    let y : A ⟶ Limits.pullback b fs := yoneda.preimage
+      (show yoneda.obj A ⟶ yoneda.obj (Limits.pullback b fs) from yonedaEquiv.symm x ≫ e.inv)
     have hy : yonedaEquiv ((schemeSpaceMap y).hom ≫ e.hom) = x := by
       have h1 : (schemeSpaceMap y).hom = yonedaEquiv.symm x ≫ e.inv := yoneda.map_preimage _
       rw [h1, Category.assoc, Iso.inv_hom_id, Category.comp_id, Equiv.apply_symm_apply]
-    rw [← hy, Subfunctor.mem_obj_iff_exists, Subfunctor.mem_obj_iff_exists]
+    rw [← hy, CategoryTheory.Subfunctor.mem_obj_iff_exists, CategoryTheory.Subfunctor.mem_obj_iff_exists]
     exact h A y
   subst hZZ
   rfl
@@ -429,7 +431,7 @@ theorem FiniteOpenSubspace.ext_of_iff {T : BigFppfOver B S hS}
 /-- The pair of Stacks 04PC over `T` with morphism `b` to the target whose open subspace is the
 range of an open immersion `j : W ⟶ T ×_Y X` of the site with `W` finite over `T`. -/
 noncomputable def FiniteOpenSubspace.ofOpenImmersion {T W : BigFppfOver B S hS} (b : T ⟶ Ys)
-    (j : W ⟶ pullback b fs)
+    (j : W ⟶ Limits.pullback b fs)
     [_root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j)]
     (hfin : _root_.AlgebraicGeometry.IsFinite
       ((BigFppfOver.toScheme B S hS).map (j ≫ pullback.fst b fs))) :
@@ -459,7 +461,7 @@ noncomputable def FiniteOpenSubspace.ofOpenImmersion {T W : BigFppfOver B S hS} 
 /-- The morphism to the target of `FiniteOpenSubspace.ofOpenImmersion fs b j hfin` is the one
 underlying `b`. -/
 theorem FiniteOpenSubspace.ofOpenImmersion_toBase {T W : BigFppfOver B S hS} (b : T ⟶ Ys)
-    (j : W ⟶ pullback b fs)
+    (j : W ⟶ Limits.pullback b fs)
     [_root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j)]
     (hfin : _root_.AlgebraicGeometry.IsFinite
       ((BigFppfOver.toScheme B S hS).map (j ≫ pullback.fst b fs))) :
@@ -469,7 +471,7 @@ theorem FiniteOpenSubspace.ofOpenImmersion_toBase {T W : BigFppfOver B S hS} (b 
 /-- The open subspace of `FiniteOpenSubspace.ofOpenImmersion fs b j hfin` is the range of `j`,
 transported along `ambientIso`. -/
 theorem FiniteOpenSubspace.ofOpenImmersion_subspace {T W : BigFppfOver B S hS} (b : T ⟶ Ys)
-    (j : W ⟶ pullback b fs)
+    (j : W ⟶ Limits.pullback b fs)
     [_root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j)]
     (hfin : _root_.AlgebraicGeometry.IsFinite
       ((BigFppfOver.toScheme B S hS).map (j ≫ pullback.fst b fs))) :
@@ -484,18 +486,18 @@ end Represent
 
 section Objects
 
-variable (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (n : ℕ)
+variable (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (n : ℕ)
 
 include hk in
 /-- Affine `n`-space over `k` with its origin doubled belongs to every big fppf site containing
 `Spec k`: it is covered by two affine charts and is locally of finite type over affine space. -/
 theorem contains_affineSpaceWithDoubledZero : B.Contains (affineSpaceWithDoubledZero k n) := by
-  have : LocallyOfFiniteType (coordinateMorphism k n) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType (coordinateMorphism k n) := by
     have := locallyOfFinitePresentation_coordinateMorphism k n
     infer_instance
   refine Scheme.size_lt_of_locallyOfFiniteType_of_affineCover B.aleph0_lt_cutoff
     B.cutoff_isStrongPrelimit (coordinateMorphism k n) (I := ULift.{u} (Fin 2))
-    (fun i => ⟨(chartInclusion k n i.down).opensRange, isAffineOpen_opensRange _⟩) ?_ ?_
+    (fun i => ⟨(chartInclusion k n i.down).opensRange, AlgebraicGeometry.isAffineOpen_opensRange _⟩) ?_ ?_
     (contains_spec_of_finiteType B (R' := MvPolynomial (Fin n) k) hk)
   · refine top_unique (fun x _ => ?_)
     obtain ⟨i, y, hy⟩ := (doubledZeroGlueData k n).ι_jointly_surjective x
@@ -504,26 +506,26 @@ theorem contains_affineSpaceWithDoubledZero : B.Contains (affineSpaceWithDoubled
       ((Scheme.aleph0_le_size _).trans (Cardinal.self_le_power _ Cardinal.one_le_aleph0))
 
 /-- The structure morphism of affine `n`-space over `k`. -/
-noncomputable abbrev affineSpaceStructure : Spec (.of (MvPolynomial (Fin n) k)) ⟶ Spec (.of k) :=
-  Spec.map (CommRingCat.ofHom (algebraMap k (MvPolynomial (Fin n) k)))
+noncomputable abbrev affineSpaceStructure : AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) k)) ⟶ AlgebraicGeometry.Spec (.of k) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (MvPolynomial (Fin n) k)))
 
 /-- Affine `n`-space over `k`, as an object of the big fppf site of `Spec k`. -/
-noncomputable abbrev affineSpaceObj : BigFppfOver B (Spec (.of k)) hk :=
-  BigFppfOver.mk B (Spec (.of k)) hk
+noncomputable abbrev affineSpaceObj : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk :=
+  BigFppfOver.mk B (AlgebraicGeometry.Spec (.of k)) hk
     (contains_spec_of_finiteType B (R' := MvPolynomial (Fin n) k) hk)
     (affineSpaceStructure k n)
 
 /-- Affine `n`-space over `k` with its origin doubled, as an object of the big fppf site of
 `Spec k`. -/
-noncomputable abbrev doubledOriginAffineSpaceObj : BigFppfOver B (Spec (.of k)) hk :=
-  BigFppfOver.mk B (Spec (.of k)) hk (contains_affineSpaceWithDoubledZero B k hk n)
+noncomputable abbrev doubledOriginAffineSpaceObj : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk :=
+  BigFppfOver.mk B (AlgebraicGeometry.Spec (.of k)) hk (contains_affineSpaceWithDoubledZero B k hk n)
     (coordinateMorphism k n ≫ affineSpaceStructure k n)
 
 /-- The coordinate morphism of affine space with doubled origin, as a morphism of the big fppf
 site of `Spec k`. -/
 noncomputable abbrev doubledCoordHom :
     doubledOriginAffineSpaceObj B k hk n ⟶ affineSpaceObj B k hk n :=
-  BigFppfOver.homMk B (Spec (.of k)) hk
+  BigFppfOver.homMk B (AlgebraicGeometry.Spec (.of k)) hk
     (contains_spec_of_finiteType B (R' := MvPolynomial (Fin n) k) hk)
     (affineSpaceStructure k n) (coordinateMorphism k n) rfl
 
@@ -531,62 +533,62 @@ noncomputable abbrev doubledCoordHom :
 fppf site of `Spec k`. -/
 noncomputable abbrev chartHom (i : Fin 2) :
     affineSpaceObj B k hk n ⟶ doubledOriginAffineSpaceObj B k hk n :=
-  BigFppfOver.homMk B (Spec (.of k)) hk (contains_affineSpaceWithDoubledZero B k hk n)
+  BigFppfOver.homMk B (AlgebraicGeometry.Spec (.of k)) hk (contains_affineSpaceWithDoubledZero B k hk n)
     (coordinateMorphism k n ≫ affineSpaceStructure k n) (chartInclusion k n i)
     (by exact (reassoc_of% ((coordinateMorphismData k n).property i)) (affineSpaceStructure k n))
 
 /-- The morphism of schemes underlying `doubledCoordHom` is `coordinateMorphism k n`. -/
 @[simp]
 theorem toScheme_map_doubledCoordHom :
-    (BigFppfOver.toScheme B (Spec (.of k)) hk).map (doubledCoordHom B k hk n) =
+    (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (doubledCoordHom B k hk n) =
       coordinateMorphism k n :=
   rfl
 
 /-- The morphism of schemes underlying `chartHom B k hk n i` is `chartInclusion k n i`. -/
 @[simp]
 theorem toScheme_map_chartHom (i : Fin 2) :
-    (BigFppfOver.toScheme B (Spec (.of k)) hk).map (chartHom B k hk n i) = chartInclusion k n i :=
+    (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (chartHom B k hk n i) = chartInclusion k n i :=
   rfl
 
 /-- Each chart inclusion is a section of the coordinate morphism. -/
 @[reassoc (attr := simp)]
 theorem chartHom_doubledCoordHom (i : Fin 2) :
     chartHom B k hk n i ≫ doubledCoordHom B k hk n = 𝟙 _ :=
-  (BigFppfOver.toScheme B (Spec (.of k)) hk).map_injective (by
+  (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map_injective (by
     rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_id]
     exact (coordinateMorphismData k n).property i)
 
 
 /-- `Spec k`, as an object of the big fppf site of `Spec k`. -/
-noncomputable abbrev pointObj : BigFppfOver B (Spec (.of k)) hk :=
-  BigFppfOver.mk B (Spec (.of k)) hk hk (𝟙 _)
+noncomputable abbrev pointObj : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk :=
+  BigFppfOver.mk B (AlgebraicGeometry.Spec (.of k)) hk hk (𝟙 _)
 
 /-- The origin of affine `n`-space over `k`, as a `k`-point. -/
 noncomputable abbrev originHom : pointObj B k hk ⟶ affineSpaceObj B k hk n :=
-  BigFppfOver.homMk B (Spec (.of k)) hk
+  BigFppfOver.homMk B (AlgebraicGeometry.Spec (.of k)) hk
     (contains_spec_of_finiteType B (R' := MvPolynomial (Fin n) k) hk)
     (affineSpaceStructure k n)
-    (Spec.map (CommRingCat.ofHom (MvPolynomial.aeval fun _ : Fin n => (0 : k)).toRingHom)) (by
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.aeval fun _ : Fin n => (0 : k)).toRingHom)) (by
       have h : CommRingCat.ofHom (algebraMap k (MvPolynomial (Fin n) k)) ≫
           CommRingCat.ofHom (MvPolynomial.aeval fun _ : Fin n => (0 : k)).toRingHom = 𝟙 _ := by
         ext x
         simp
-      exact (Spec.map_comp _ _).symm.trans ((congrArg Spec.map h).trans (Spec.map_id _)))
+      exact (AlgebraicGeometry.Spec.map_comp _ _).symm.trans ((congrArg AlgebraicGeometry.Spec.map h).trans (AlgebraicGeometry.Spec.map_id _)))
 
 /-- A morphism to affine space given by a ring map sending every coordinate to a nilpotent
 element maps every point off the complement of the origin. -/
 theorem spec_map_notMem_puncturedAffineSpace {R : CommRingCat.{u}}
     (φ : CommRingCat.of (MvPolynomial (Fin n) k) ⟶ R)
-    (hφ : ∀ i, IsNilpotent (φ (MvPolynomial.X i))) (x : Spec R) :
-    Spec.map φ x ∉ puncturedAffineSpace k n := by
+    (hφ : ∀ i, IsNilpotent (φ (MvPolynomial.X i))) (x : AlgebraicGeometry.Spec R) :
+    AlgebraicGeometry.Spec.map φ x ∉ puncturedAffineSpace k n := by
   intro hx
   obtain ⟨i, hi⟩ := Opens.mem_iSup.mp hx
   exact (PrimeSpectrum.mem_basicOpen _ _).mp hi (nilpotent_iff_mem_prime.mp (hφ i) _ x.isPrime)
 
 /-- The origin is mapped off the complement of the origin. -/
 theorem originHom_notMem_puncturedAffineSpace
-    (x : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj (pointObj B k hk)) :
-    (BigFppfOver.toScheme B (Spec (.of k)) hk).map (originHom B k hk n) x ∉
+    (x : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj (pointObj B k hk)) :
+    (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (originHom B k hk n) x ∉
       puncturedAffineSpace k n :=
   spec_map_notMem_puncturedAffineSpace k n _ (fun i => by simp) x
 
@@ -594,52 +596,52 @@ theorem originHom_notMem_puncturedAffineSpace
 include hk in
 /-- The `m`-th infinitesimal neighbourhood of a rational point belongs to every big fppf site
 containing `Spec k`. -/
-theorem contains_spec_thickeningRing (m : ℕ) : B.Contains (Spec (.of (thickeningRing k m))) :=
+theorem contains_spec_thickeningRing (m : ℕ) : B.Contains (AlgebraicGeometry.Spec (.of (thickeningRing k m))) :=
   Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit k _ hk
 
 /-- `Spec k[t]/(t^(m+1))`, as an object of the big fppf site of `Spec k`. -/
-noncomputable abbrev thickeningObj (m : ℕ) : BigFppfOver B (Spec (.of k)) hk :=
-  BigFppfOver.mk B (Spec (.of k)) hk (contains_spec_thickeningRing B k hk m)
-    (Spec.map (CommRingCat.ofHom (algebraMap k (thickeningRing k m))))
+noncomputable abbrev thickeningObj (m : ℕ) : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk :=
+  BigFppfOver.mk B (AlgebraicGeometry.Spec (.of k)) hk (contains_spec_thickeningRing B k hk m)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (thickeningRing k m))))
 
 /-- The morphism `Spec k[t]/(t^(m+1)) ⟶ Y` given by sending every coordinate to `t`. -/
 noncomputable abbrev thickeningHom (m : ℕ) : thickeningObj B k hk m ⟶ affineSpaceObj B k hk n :=
-  BigFppfOver.homMk B (Spec (.of k)) hk
+  BigFppfOver.homMk B (AlgebraicGeometry.Spec (.of k)) hk
     (contains_spec_of_finiteType B (R' := MvPolynomial (Fin n) k) hk)
     (affineSpaceStructure k n)
-    (Spec.map (CommRingCat.ofHom (thickeningCoordinates n m).toRingHom)) (by
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (thickeningCoordinates n m).toRingHom)) (by
       have h : CommRingCat.ofHom (algebraMap k (MvPolynomial (Fin n) k)) ≫
           CommRingCat.ofHom (thickeningCoordinates (k := k) n m).toRingHom =
             CommRingCat.ofHom (algebraMap k (thickeningRing k m)) := by
         ext x
         simp
-      exact (Spec.map_comp _ _).symm.trans (congrArg Spec.map h))
+      exact (AlgebraicGeometry.Spec.map_comp _ _).symm.trans (congrArg AlgebraicGeometry.Spec.map h))
 
 /-- The rational point `Spec k ⟶ Spec k[t]/(t^(m+1))`. -/
 noncomputable abbrev thickeningInclusion (m : ℕ) : pointObj B k hk ⟶ thickeningObj B k hk m :=
-  BigFppfOver.homMk B (Spec (.of k)) hk (contains_spec_thickeningRing B k hk m)
-    (Spec.map (CommRingCat.ofHom (algebraMap k (thickeningRing k m))))
-    (Spec.map (CommRingCat.ofHom (thickeningResidue (k := k) m).toRingHom)) (by
+  BigFppfOver.homMk B (AlgebraicGeometry.Spec (.of k)) hk (contains_spec_thickeningRing B k hk m)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (thickeningRing k m))))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (thickeningResidue (k := k) m).toRingHom)) (by
       have h : CommRingCat.ofHom (algebraMap k (thickeningRing k m)) ≫
           CommRingCat.ofHom (thickeningResidue (k := k) m).toRingHom = 𝟙 _ := by
         ext x
         simp
-      exact (Spec.map_comp _ _).symm.trans ((congrArg Spec.map h).trans (Spec.map_id _)))
+      exact (AlgebraicGeometry.Spec.map_comp _ _).symm.trans ((congrArg AlgebraicGeometry.Spec.map h).trans (AlgebraicGeometry.Spec.map_id _)))
 
 /-- The rational point of `Spec k[t]/(t^(m+1))` lies over the origin. -/
 theorem thickeningInclusion_thickeningHom (m : ℕ) :
     thickeningInclusion B k hk m ≫ thickeningHom B k hk n m = originHom B k hk n :=
-  (BigFppfOver.toScheme B (Spec (.of k)) hk).map_injective (by
+  (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map_injective (by
     rw [CategoryTheory.Functor.map_comp]
-    refine (Spec.map_comp _ _).symm.trans (congrArg Spec.map ?_)
+    refine (AlgebraicGeometry.Spec.map_comp _ _).symm.trans (congrArg AlgebraicGeometry.Spec.map ?_)
     ext1
     exact congrArg AlgHom.toRingHom (thickeningResidue_comp_thickeningCoordinates n m))
 
 /-- The infinitesimal neighbourhoods of the origin are mapped off the complement of the
 origin. -/
 theorem thickeningHom_notMem_puncturedAffineSpace (m : ℕ)
-    (x : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj (thickeningObj B k hk m)) :
-    (BigFppfOver.toScheme B (Spec (.of k)) hk).map (thickeningHom B k hk n m) x ∉
+    (x : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj (thickeningObj B k hk m)) :
+    (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (thickeningHom B k hk n m) x ∉
       puncturedAffineSpace k n :=
   spec_map_notMem_puncturedAffineSpace k n _
     (fun i => by simpa using isNilpotent_thickeningParameter m) x
@@ -647,26 +649,26 @@ theorem thickeningHom_notMem_puncturedAffineSpace (m : ℕ)
 /-- The finite part `(X/Y)_fin` of the coordinate morphism of affine space with doubled origin,
 over the big fppf site of `Spec k`. -/
 noncomputable abbrev doubledOriginFinitePart :
-    FinitePartPresheaf B (Spec (.of k)) hk (schemeSpaceMap (doubledCoordHom B k hk n)) :=
-  finiteOpenSubspacePresheaf B (Spec (.of k)) hk (schemeSpaceMap (doubledCoordHom B k hk n))
+    FinitePartPresheaf B (AlgebraicGeometry.Spec (.of k)) hk (schemeSpaceMap (doubledCoordHom B k hk n)) :=
+  finiteOpenSubspacePresheaf B (AlgebraicGeometry.Spec (.of k)) hk (schemeSpaceMap (doubledCoordHom B k hk n))
 
 variable {B k hk n}
 
 /-- The `i`-th chart section of the ambient fibre product `T ×_Y X` of a pair of Stacks 04PC for
 the coordinate morphism: its component in `T` is the identity and its component in `X` is the
 morphism to `Y` followed by the `i`-th chart inclusion. -/
-noncomputable def chartSection {T : BigFppfOver B (Spec (.of k)) hk}
-    (z : FiniteOpenSubspace B (Spec (.of k)) hk (schemeSpaceMap (doubledCoordHom B k hk n))
+noncomputable def chartSection {T : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk}
+    (z : FiniteOpenSubspace B (AlgebraicGeometry.Spec (.of k)) hk (schemeSpaceMap (doubledCoordHom B k hk n))
       (schemeSpace T)) (i : Fin 2) :
-    (schemeSpace T).obj ⟶ pullback z.toBase.hom (schemeSpaceMap (doubledCoordHom B k hk n)).hom :=
+    (schemeSpace T).obj ⟶ Limits.pullback z.toBase.hom (schemeSpaceMap (doubledCoordHom B k hk n)).hom :=
   pullback.lift (𝟙 _) (z.toBase.hom ≫ (schemeSpaceMap (chartHom B k hk n i)).hom) (by
     rw [Category.id_comp, Category.assoc, schemeSpaceMap_hom_comp, chartHom_doubledCoordHom,
       schemeSpaceMap_hom_id, Category.comp_id])
 
 /-- The first projection of `chartSection z i` is the identity. -/
 @[reassoc (attr := simp)]
-theorem chartSection_fst {T : BigFppfOver B (Spec (.of k)) hk}
-    (z : FiniteOpenSubspace B (Spec (.of k)) hk (schemeSpaceMap (doubledCoordHom B k hk n))
+theorem chartSection_fst {T : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk}
+    (z : FiniteOpenSubspace B (AlgebraicGeometry.Spec (.of k)) hk (schemeSpaceMap (doubledCoordHom B k hk n))
       (schemeSpace T)) (i : Fin 2) :
     chartSection z i ≫ pullback.fst _ _ = 𝟙 _ :=
   pullback.lift_fst _ _ _
@@ -674,8 +676,8 @@ theorem chartSection_fst {T : BigFppfOver B (Spec (.of k)) hk}
 /-- The second projection of `chartSection z i` is the morphism to the target followed by the
 `i`-th chart. -/
 @[reassoc (attr := simp)]
-theorem chartSection_snd {T : BigFppfOver B (Spec (.of k)) hk}
-    (z : FiniteOpenSubspace B (Spec (.of k)) hk (schemeSpaceMap (doubledCoordHom B k hk n))
+theorem chartSection_snd {T : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk}
+    (z : FiniteOpenSubspace B (AlgebraicGeometry.Spec (.of k)) hk (schemeSpaceMap (doubledCoordHom B k hk n))
       (schemeSpace T)) (i : Fin 2) :
     chartSection z i ≫ pullback.snd _ _ =
       z.toBase.hom ≫ (schemeSpaceMap (chartHom B k hk n i)).hom :=
@@ -683,12 +685,12 @@ theorem chartSection_snd {T : BigFppfOver B (Spec (.of k)) hk}
 
 /-- Base change of pairs carries chart sections to chart sections. -/
 theorem FiniteOpenSubspace.IsBaseChange.chartSection_ambientMap
-    {T T' : BigFppfOver B (Spec (.of k)) hk} {h : T' ⟶ T}
-    {p : FiniteOpenSubspace B (Spec (.of k)) hk (schemeSpaceMap (doubledCoordHom B k hk n))
+    {T T' : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk} {h : T' ⟶ T}
+    {p : FiniteOpenSubspace B (AlgebraicGeometry.Spec (.of k)) hk (schemeSpaceMap (doubledCoordHom B k hk n))
       (schemeSpace T)}
-    {q : FiniteOpenSubspace B (Spec (.of k)) hk (schemeSpaceMap (doubledCoordHom B k hk n))
+    {q : FiniteOpenSubspace B (AlgebraicGeometry.Spec (.of k)) hk (schemeSpaceMap (doubledCoordHom B k hk n))
       (schemeSpace T')}
-    (hpq : FiniteOpenSubspace.IsBaseChange B (Spec (.of k)) hk _ h p q) (i : Fin 2) :
+    (hpq : FiniteOpenSubspace.IsBaseChange B (AlgebraicGeometry.Spec (.of k)) hk _ h p q) (i : Fin 2) :
     chartSection q i ≫ hpq.ambientMap = (schemeSpaceMap h).hom ≫ chartSection p i := by
   refine pullback.hom_ext ?_ ?_
   · rw [Category.assoc, FiniteOpenSubspace.IsBaseChange.ambientMap_fst, chartSection_fst_assoc,
@@ -701,3 +703,4 @@ end Objects
 end AlgebraicGeometry.Space
 
 end
+end Stacks

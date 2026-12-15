@@ -44,13 +44,15 @@ morphism of schemes (`AlgebraicGeometry.Space.isQuasiCompact_yoneda_map`,
 * [Stacks Project, Tag 0E0E](https://stacks.math.columbia.edu/tag/0E0E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -81,8 +83,8 @@ theorem curvesH01_isOpenSubstack_and_factors_iff_and_over_field_iff :
           z ⋙ ObjectProperty.ι (IsH01CurveFamily B hZ) = y) ↔
         IsH01CurveFamily B hZ (y.obj (Over.mk (𝟙 U.left))))) ∧
     (∀ {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W) (k : Type u) [Field k]
-      (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-      (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+      (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+      (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
       (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
       (U : BigFppfOver B integerBase hZ)
       (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ),
@@ -107,3 +109,4 @@ theorem curvesH01_isOpenSubstack_and_factors_iff_and_over_field_iff :
 end AlgebraicGeometry
 
 end
+end Stacks

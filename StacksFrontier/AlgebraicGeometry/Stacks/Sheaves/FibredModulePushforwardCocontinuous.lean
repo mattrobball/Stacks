@@ -70,17 +70,19 @@ universe because the categories are essentially small.
 * [Stacks Project, Tag 00XO](https://stacks.math.columbia.edu/tag/00XO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u v w v' w' v'' w''
 
 attribute [local instance] AlgebraicGeometry.hasSheafCompose_forget_ringCat
   Stacks.hasSheafCompose_forget₂_commRingCat
-  Functor.hasPointwiseRightKanExtension_of_essentiallySmall_of_locallySmall
+  CategoryTheory.Functor.hasPointwiseRightKanExtension_of_essentiallySmall_of_locallySmall
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type*} [Category C] {J : GrothendieckTopology C} {A : Type*} [Category A]
 
@@ -98,8 +100,8 @@ namespace AlgebraicGeometry.FibredSite
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-  (F : 𝒳 ⥤ 𝒴) (hF : p.IsFibredOneMorphism q F) (τ : SiteKind)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+  (F : 𝒳 ⥤ 𝒴) (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q F)) (τ : SiteKind)
 
 include hp hq hF in
 /-- A 1-morphism `F` of categories fibred in groupoids over `S` is cocontinuous for the topologies
@@ -179,7 +181,7 @@ theorem canonicalStructureMap_leg (V : 𝒴ᵒᵖ) (j : StructuredArrow V F.op)
 theorem canonicalStructureMap_compat (V : 𝒴ᵒᵖ) (j : StructuredArrow V F.op)
     (r : (ringStructureSheafCore B S hS q hq .etale).obj.obj V) :
     Stacks.SheafOfModules.ranπ F.op
-        (Sheaf.ringSheaf (ringStructureSheafCore B S hS p hp .etale)).obj V j
+        (CategoryTheory.Sheaf.ringSheaf (ringStructureSheafCore B S hS p hp .etale)).obj V j
         (((RingedToposHom.structureRingMap
           (ringedToposMorphism B S hS p q hp hq F hF .etale)).hom.app V).hom r) =
       (Stacks.SheafOfModules.ranπ F.op (ringStructureSheafCore B S hS p hp .etale).obj V j).hom
@@ -256,7 +258,7 @@ theorem pushforwardCocontinuous_leg_smul
           ((Stack.ringStructureSheafCore B S hS q hq (B.baseTopology .etale)
             (B.baseTopology_le_topology .etale)).obj.map j.hom r) := by
     refine (canonicalStructureMap_leg B S hS p q hp hq F hF .etale V j r).trans ?_
-    rw [Sheaf.eqToHom_hom_app, eqToHom_app]
+    rw [CategoryTheory.Sheaf.eqToHom_hom_app, eqToHom_app]
     rfl
   exact congrArg (fun (a : (Stack.ringStructureSheafCore B S hS p hp (B.baseTopology .etale)
       (B.baseTopology_le_topology .etale)).obj.obj j.right) => a • (show M.val.obj j.right from
@@ -273,9 +275,9 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒴 : Type (u + 1)} [Category.{u} 𝒴]
   (p𝒳 : 𝒳 ⥤ BigFppfOver B S hS) (p𝒴' : 𝒴' ⥤ BigFppfOver B S hS)
   (p𝒴 : 𝒴 ⥤ BigFppfOver B S hS) (f : 𝒳 ⥤ 𝒴) (g : 𝒴' ⥤ 𝒴)
-  (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴' : p𝒴'.IsFiberedInGroupoids)
-  (h𝒴 : p𝒴.IsFiberedInGroupoids) (hfc : f ⋙ p𝒴 = p𝒳) (hgc : g ⋙ p𝒴 = p𝒴')
-  [EssentiallySmall.{u} 𝒳] [EssentiallySmall.{u} (TwoFibreProductOver p𝒳 p𝒴' p𝒴 f g)]
+  (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒳)) (h𝒴' : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴'))
+  (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴)) (hfc : f ⋙ p𝒴 = p𝒳) (hgc : g ⋙ p𝒴 = p𝒴')
+  [EssentiallySmall.{u} 𝒳] [EssentiallySmall.{u} (CategoryTheory.TwoFibreProductOver p𝒳 p𝒴' p𝒴 f g)]
 
 /-- **Stacks 075B for sheaves of modules at the module universe of the étale sites.** For the
 canonical 2-cartesian square of categories fibred in groupoids, with `g' = fst` and `f' = snd`,
@@ -285,23 +287,23 @@ Stacks 06TW. It is `Stacks.SheafOfModules.directImageBaseChange`, read through
 `pushforwardModulesIsoPushforwardCocontinuous`. -/
 def pushforwardModulesBaseChangeIso :
     Stack.modulePullback.{u, u + 1, u, u, u + 1, u} B S hS
-        (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
-        (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒳
-        (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) TwoFibreProductOver.fst_comp_eq
+        (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒳
+        (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒳
+        (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) CategoryTheory.TwoFibreProductOver.fst_comp_eq
         (B.baseTopology .etale) (B.baseTopology_le_topology .etale) ⋙
       RingedToposHom.pushforwardModules.{u, u + 1, u, u, u + 1, u}
-        (ringedToposMorphism B S hS (TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
-          (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒴'
-          (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g)
-          (h𝒴'.isFibredOneMorphism TwoFibreProductOver.snd_comp_eq) .etale) ≅
+        (ringedToposMorphism B S hS (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒴' p𝒴 f g) p𝒴'
+          (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc) h𝒴'
+          (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g)
+          (h𝒴'.isFibredOneMorphism CategoryTheory.TwoFibreProductOver.snd_comp_eq) .etale) ≅
     RingedToposHom.pushforwardModules.{u, u + 1, u, u, u + 1, u}
         (ringedToposMorphism B S hS p𝒳 p𝒴 h𝒳 h𝒴 f (h𝒴.isFibredOneMorphism hfc) .etale) ⋙
       Stack.modulePullback.{u, u + 1, u, u, u + 1, u} B S hS p𝒴' p𝒴 h𝒴' h𝒴 g hgc
         (B.baseTopology .etale) (B.baseTopology_le_topology .etale) := by
-  have hA := TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc
-  have hfst := h𝒳.isFibredOneMorphism (TwoFibreProductOver.fst_comp_eq (p𝒳 := p𝒳) (p𝒴 := p𝒴')
+  have hA := CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc
+  have hfst := h𝒳.isFibredOneMorphism (CategoryTheory.TwoFibreProductOver.fst_comp_eq (p𝒳 := p𝒳) (p𝒴 := p𝒴')
     (p𝒮 := p𝒴) (F := f) (G := g))
-  have hsnd := h𝒴'.isFibredOneMorphism (TwoFibreProductOver.snd_comp_eq (p𝒳 := p𝒳) (p𝒴 := p𝒴')
+  have hsnd := h𝒴'.isFibredOneMorphism (CategoryTheory.TwoFibreProductOver.snd_comp_eq (p𝒳 := p𝒳) (p𝒴 := p𝒴')
     (p𝒮 := p𝒴) (F := f) (G := g))
   have hf := h𝒴.isFibredOneMorphism hfc
   have hg := h𝒴.isFibredOneMorphism hgc
@@ -310,7 +312,7 @@ def pushforwardModulesBaseChangeIso :
   letI := isCocontinuous_associatedTopology B S hS _ _ hA h𝒴' _ hsnd .etale
   letI := isCocontinuous_associatedTopology B S hS _ _ h𝒳 h𝒴 _ hf .etale
   have : (Stack.baseChangeTwoSquare p𝒳 p𝒴' p𝒴 f g).GuitartExact :=
-    TwoFibreProductOver.guitartExact_twoFibreProductSquare p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc
+    CategoryTheory.TwoFibreProductOver.guitartExact_twoFibreProductSquare p𝒳 p𝒴' p𝒴 f g h𝒳 h𝒴' h𝒴 hfc hgc
   have : (Stack.baseChangeTwoSquare p𝒳 p𝒴' p𝒴 f g).op.GuitartExact := inferInstance
   have hI := Stacks.SheafOfModules.isIso_directImageBaseChange.{u}
     (Stack.baseChangeTwoSquare p𝒳 p𝒴' p𝒴 f g)
@@ -319,14 +321,14 @@ def pushforwardModulesBaseChangeIso :
     (Stack.ringStructureSheafCore_obj_eq B S hS p𝒴' p𝒴 h𝒴' h𝒴 g hgc (B.baseTopology .etale)
       (B.baseTopology_le_topology .etale))
     (Stack.ringStructureSheafCore_obj_eq B S hS _ p𝒴' hA h𝒴'
-      (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) TwoFibreProductOver.snd_comp_eq
+      (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) CategoryTheory.TwoFibreProductOver.snd_comp_eq
       (B.baseTopology .etale) (B.baseTopology_le_topology .etale))
     (Stack.ringStructureSheafCore_obj_eq B S hS _ p𝒳 hA h𝒳
-      (TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) TwoFibreProductOver.fst_comp_eq
+      (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒴' p𝒴 f g) CategoryTheory.TwoFibreProductOver.fst_comp_eq
       (B.baseTopology .etale) (B.baseTopology_le_topology .etale))
     (Stacks.SheafOfModules.pushforwardCocontinuous.{u} f
       (canonicalStructureMap B S hS p𝒳 p𝒴 h𝒳 h𝒴 f hf .etale))
-    (Stacks.SheafOfModules.pushforwardCocontinuous.{u} (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g)
+    (Stacks.SheafOfModules.pushforwardCocontinuous.{u} (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g)
       (canonicalStructureMap B S hS _ p𝒴' hA h𝒴' _ hsnd .etale))
     (Iso.refl _) (Iso.refl _)
     (fun M y j r s => pushforwardCocontinuous_leg_smul B S hS p𝒳 p𝒴 h𝒳 h𝒴 f hf M y j r s)
@@ -334,7 +336,7 @@ def pushforwardModulesBaseChangeIso :
     (Stack.structureSheaf_baseChange_scalar B S hS p𝒳 p𝒴' p𝒴 f g (B.baseTopology .etale)
       (B.baseTopology_le_topology .etale) h𝒳 h𝒴' h𝒴 hfc hgc)
   have e1 := pushforwardModulesIsoPushforwardCocontinuous B S hS _ _ hA h𝒴'
-    (TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) hsnd
+    (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒴' p𝒴 f g) hsnd
   have e2 := pushforwardModulesIsoPushforwardCocontinuous B S hS p𝒳 p𝒴 h𝒳 h𝒴 f hf
   refine ?_ ≪≫ (@asIso _ _ _ _ _ hI).symm ≪≫ ?_
   · refine Functor.isoWhiskerLeft _ ?_
@@ -345,3 +347,4 @@ def pushforwardModulesBaseChangeIso :
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

@@ -39,11 +39,13 @@ A finite morphism is locally of finite type (`AlgebraicGeometry.IsFinite`'s inst
 * [Stacks Project, Tag 01T6](https://stacks.math.columbia.edu/tag/01T6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 01T6 "locally Noetherian case: `f` locally of finite type, `S` locally Noetherian"
   AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
@@ -55,17 +57,18 @@ add_to_ega "IV 1.3.5" "identity base change"
 add_to_ega "IV 4.7.3" "partial" AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
 
 /-- The source of a finite morphism with locally Noetherian target is locally Noetherian. -/
-theorem isLocallyNoetherian_of_isFinite {X S : Scheme.{u}} (f : X ⟶ S) [IsFinite f]
-    [IsLocallyNoetherian S] : IsLocallyNoetherian X :=
-  LocallyOfFiniteType.isLocallyNoetherian f
+theorem isLocallyNoetherian_of_isFinite {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsFinite f]
+    [AlgebraicGeometry.IsLocallyNoetherian S] : AlgebraicGeometry.IsLocallyNoetherian X :=
+  AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
 
 /-- The source of a finite morphism with Noetherian target is Noetherian. -/
-theorem isNoetherian_of_isFinite {X S : Scheme.{u}} (f : X ⟶ S) [IsFinite f]
-    [IsNoetherian S] : IsNoetherian X :=
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+theorem isNoetherian_of_isFinite {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsFinite f]
+    [AlgebraicGeometry.IsNoetherian S] : AlgebraicGeometry.IsNoetherian X :=
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   ⟨⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

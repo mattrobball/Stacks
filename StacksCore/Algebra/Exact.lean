@@ -30,11 +30,13 @@ in that universe.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
-open CategoryTheory Limits ShortComplex Opposite
+open _root_.CategoryTheory Limits ShortComplex Opposite
 
 namespace LinearMap
+open scoped _root_.LinearMap
 
 variable {R : Type u} [Ring R] {M₁ M₂ M₃ : Type v}
   [AddCommGroup M₁] [Module R M₁] [AddCommGroup M₂] [Module R M₂]
@@ -45,11 +47,11 @@ variable {R : Type u} [Ring R] {M₁ M₂ M₃ : Type v}
 theorem exact_iff_homLeft_of_comp_eq_zero (w : g.comp f = 0) :
     (Function.Injective f ∧ Function.Exact f g) ↔
       ∀ (N : Type v) [AddCommGroup N] [Module R N],
-        Function.Injective (compRight (M := N) ℕ f) ∧
-        Function.Exact (compRight (M := N) ℕ f) (compRight (M := N) ℕ g) := by
+        Function.Injective (LinearMap.compRight (M := N) ℕ f) ∧
+        Function.Exact (LinearMap.compRight (M := N) ℕ f) (LinearMap.compRight (M := N) ℕ g) := by
   have key := exact_iff_homLeft (.mk (ModuleCat.ofHom f) (ModuleCat.ofHom g) (ModuleCat.hom_ext w))
-  simp only [ShortComplex.moduleCat_exact_map_preadditiveCoyoneda_iff,
-    ShortComplex.moduleCat_mono_map_preadditiveCoyoneda_iff,
+  simp only [CategoryTheory.ShortComplex.moduleCat_exact_map_preadditiveCoyoneda_iff,
+    CategoryTheory.ShortComplex.moduleCat_mono_map_preadditiveCoyoneda_iff,
     ShortComplex.ShortExact.moduleCat_exact_iff_function_exact,
     ModuleCat.mono_iff_injective] at key
   exact ⟨fun h N _ _ => (key.1 h.symm (ModuleCat.of R N)).symm,
@@ -58,8 +60,8 @@ theorem exact_iff_homLeft_of_comp_eq_zero (w : g.comp f = 0) :
 @[stacks 0582 "part 2"]
 theorem exact_iff_homLeft : (Function.Injective f ∧ Function.Exact f g) ↔
     ∀ (N : Type v) [AddCommGroup N] [Module R N],
-      Function.Injective (compRight (M := N) ℕ f) ∧
-      Function.Exact (compRight (M := N) ℕ f) (compRight (M := N) ℕ g) :=
+      Function.Injective (LinearMap.compRight (M := N) ℕ f) ∧
+      Function.Exact (LinearMap.compRight (M := N) ℕ f) (LinearMap.compRight (M := N) ℕ g) :=
   ⟨fun h => (exact_iff_homLeft_of_comp_eq_zero f g h.2.linearMap_comp_eq_zero).1 h,
   fun h => (exact_iff_homLeft_of_comp_eq_zero f g <| ((h M₁).2 f).2 ⟨LinearMap.id, by simp⟩).2 h⟩
 
@@ -68,10 +70,10 @@ theorem exact_iff_homLeft : (Function.Injective f ∧ Function.Exact f g) ↔
 theorem exact_iff_homRight_of_comp_eq_zero (w : g.comp f = 0) :
     (Function.Exact f g ∧ Function.Surjective g) ↔
       ∀ (N : Type v) [AddCommGroup N] [Module R N],
-        Function.Injective (lcomp ℕ N g) ∧ Function.Exact (lcomp ℕ N g) (lcomp ℕ N f) := by
+        Function.Injective (LinearMap.lcomp ℕ N g) ∧ Function.Exact (LinearMap.lcomp ℕ N g) (LinearMap.lcomp ℕ N f) := by
   have key := exact_iff_homRight (.mk (ModuleCat.ofHom f) (ModuleCat.ofHom g) (ModuleCat.hom_ext w))
-  simp only [ShortComplex.moduleCat_exact_op_map_preadditiveYoneda_iff,
-    ShortComplex.moduleCat_mono_op_map_preadditiveYoneda_iff,
+  simp only [CategoryTheory.ShortComplex.moduleCat_exact_op_map_preadditiveYoneda_iff,
+    CategoryTheory.ShortComplex.moduleCat_mono_op_map_preadditiveYoneda_iff,
     ShortComplex.ShortExact.moduleCat_exact_iff_function_exact,
     ModuleCat.epi_iff_surjective] at key
   exact ⟨fun h N _ _ => (key.1 h (ModuleCat.of R N)).symm,
@@ -79,9 +81,10 @@ theorem exact_iff_homRight_of_comp_eq_zero (w : g.comp f = 0) :
 
 @[stacks 0582 "part 1"]
 theorem exact_iff_homRight : (Function.Exact f g ∧ Function.Surjective g) ↔ ∀ (N : Type v)
-    [AddCommGroup N] [Module R N], Function.Injective (lcomp ℕ N g) ∧
-    Function.Exact (lcomp ℕ N g) (lcomp ℕ N f) := ⟨fun h ↦ (exact_iff_homRight_of_comp_eq_zero f g
+    [AddCommGroup N] [Module R N], Function.Injective (LinearMap.lcomp ℕ N g) ∧
+    Function.Exact (LinearMap.lcomp ℕ N g) (LinearMap.lcomp ℕ N f) := ⟨fun h ↦ (exact_iff_homRight_of_comp_eq_zero f g
   h.1.linearMap_comp_eq_zero).1 h, fun h ↦ (exact_iff_homRight_of_comp_eq_zero f g <|
-  ((h M₃).2 g).2 ⟨LinearMap.id, by rw [lcomp_apply', id_comp]⟩).2 h⟩
+  ((h M₃).2 g).2 ⟨LinearMap.id, by rw [LinearMap.lcomp_apply', LinearMap.id_comp]⟩).2 h⟩
 
 end LinearMap
+end Stacks

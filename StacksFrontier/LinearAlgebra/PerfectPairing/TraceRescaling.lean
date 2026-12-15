@@ -36,7 +36,9 @@ are the cup products in complementary bidegrees.
 
 @[expose] public section
 
+namespace Stacks
 namespace LinearMap
+open scoped _root_.LinearMap
 
 variable {k R V : Type*} [Field k] [CommRing R] [Algebra k R]
   [AddCommGroup V] [Module k V] [Module R V] [IsScalarTower k R V]
@@ -63,7 +65,7 @@ theorem smulPairing_eq_comp (t : V →ₗ[k] k) (g : R) :
 `v ↦ t (g • v)` for exactly one `g ∈ R`. -/
 theorem existsUnique_smulPairing_eq (t : V →ₗ[k] k) [(smulPairing (R := R) t).IsPerfPair]
     (t' : V →ₗ[k] k) : ∃! g : R, smulPairing t g = t' :=
-  (IsPerfPair.bijective_left (smulPairing (R := R) t)).existsUnique t'
+  (LinearMap.IsPerfPair.bijective_left (smulPairing (R := R) t)).existsUnique t'
 
 /-- The action of a unit `u` of `R` on an `R`-module, as a `k`-linear automorphism. -/
 noncomputable def unitSMulEquiv (M : Type*) [AddCommGroup M] [Module k M] [Module R M]
@@ -89,7 +91,7 @@ pairing `t ∘ c i₀` is perfect exactly when `smulPairing t` is. -/
 theorem isPerfPair_smulPairing_of_compr₂ (c : ∀ i, A i →ₗ[k] B i →ₗ[k] V) {i₀ : ι}
     (eA : R ≃ₗ[k] A i₀) (eB : V ≃ₗ[k] B i₀) (h₀ : ∀ (g : R) (v : V), c i₀ (eA g) (eB v) = g • v)
     (t : V →ₗ[k] k) [((c i₀).compr₂ t).IsPerfPair] : (smulPairing (R := R) t).IsPerfPair :=
-  IsPerfPair.congr ((c i₀).compr₂ t) eA eB _
+  LinearMap.IsPerfPair.congr ((c i₀).compr₂ t) eA eB _
     (by ext a b; simpa using congrArg t (h₀ (eA.symm a) (eB.symm b)).symm)
 
 /-- **Linear forms making a family of pairings perfect are unique up to a unit.** Let
@@ -117,9 +119,9 @@ theorem isPerfPair_compr₂_iff_existsUnique_unit (c : ∀ i, A i →ₗ[k] B i 
       ext v
       simp [← hg, smul_smul]
     have hmul : Function.Bijective (fun a : R ↦ g * a) := by
-      have h := IsPerfPair.bijective_left (smulPairing (R := R) t')
+      have h := LinearMap.IsPerfPair.bijective_left (smulPairing (R := R) t')
       rw [hcomp] at h
-      exact (Function.Bijective.of_comp_iff' (IsPerfPair.bijective_left _) _).1 h
+      exact (Function.Bijective.of_comp_iff' (LinearMap.IsPerfPair.bijective_left _) _).1 h
     obtain ⟨a, ha⟩ := hmul.2 1
     let u : Rˣ := ⟨g, a, ha, by rw [mul_comm]; exact ha⟩
     refine ⟨u, by rw [← hg]; rfl, fun u' hu' ↦ Units.ext
@@ -137,3 +139,4 @@ theorem isPerfPair_compr₂_iff_existsUnique_unit (c : ∀ i, A i →ₗ[k] B i 
 end Family
 
 end LinearMap
+end Stacks

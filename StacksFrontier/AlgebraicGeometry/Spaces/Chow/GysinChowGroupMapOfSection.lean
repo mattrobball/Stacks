@@ -81,13 +81,15 @@ proved below in the source's two cases.
 * [Stacks Project, Tag 0ERA](https://stacks.math.columbia.edu/tag/0ERA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -269,3 +271,4 @@ theorem exists_sectionGysinChowGroupMap :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

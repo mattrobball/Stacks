@@ -32,6 +32,7 @@ is a boundary, which is how the nonvanishing above is checked in practice.
 * [Stacks Project, Tag 09PU](https://stacks.math.columbia.edu/tag/09PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace DividedPowers.TateResolution
@@ -96,3 +97,4 @@ public theorem homologyπ_eq_zero_iff_exists_boundary
 end DividedPowers.TateResolution
 
 end
+end Stacks

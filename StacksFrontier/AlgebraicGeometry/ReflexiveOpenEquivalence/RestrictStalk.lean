@@ -85,8 +85,8 @@ public theorem module_isReflexive_modStalk_restrict (j : W ⟶ X) [IsOpenImmersi
 /-- **Coherence passes to the restriction along an open immersion.**  Restriction is the pullback
 along the immersion, and coherence of a pullback needs only local Noetherianity of the source. -/
 public theorem isCoherent_restrict_of_isOpenImmersion (j : W ⟶ X) [IsOpenImmersion j]
-    [IsLocallyNoetherian X] (F : X.Modules) (hFcoh : F.IsCoherent) :
-    (F.restrict j).IsCoherent :=
+    [IsLocallyNoetherian X] (F : X.Modules) (hFcoh : (Root.SheafOfModules.IsCoherent F)) :
+    (Root.SheafOfModules.IsCoherent (F.restrict j)) :=
   let : IsLocallyNoetherian W := isLocallyNoetherian_of_isOpenImmersion j
   let := hFcoh
   let := AlgebraicGeometry.isCoherent_pullback j F
@@ -97,11 +97,11 @@ public theorem isCoherent_restrict_of_isOpenImmersion (j : W ⟶ X) [IsOpenImmer
 hypothesis.  Reflexivity of a coherent module is a condition on stalks ([Stacks, Tag 0AY3]), and
 the stalks of `F|_W` are the stalks of `F` at the points of the image. -/
 public theorem isReflexive_restrict_of_isOpenImmersion (j : W ⟶ X) [IsOpenImmersion j]
-    [IsLocallyNoetherian X] (F : X.Modules) (hFcoh : F.IsCoherent) (hF : IsReflexive F) :
+    [IsLocallyNoetherian X] (F : X.Modules) (hFcoh : (Root.SheafOfModules.IsCoherent F)) (hF : IsReflexive F) :
     IsReflexive (F.restrict j) := by
   have := hFcoh
   have hWN : IsLocallyNoetherian W := isLocallyNoetherian_of_isOpenImmersion j
-  have hWcoh : (F.restrict j).IsCoherent := isCoherent_restrict_of_isOpenImmersion j F hFcoh
+  have hWcoh : (Root.SheafOfModules.IsCoherent (F.restrict j)) := isCoherent_restrict_of_isOpenImmersion j F hFcoh
   have hstalk := ((isReflexive_tfae X F).out 1 2).mp hF
   exact ((isReflexive_tfae W (F.restrict j)).out 1 2).mpr fun w =>
     module_isReflexive_modStalk_restrict j F w (hstalk (j w))

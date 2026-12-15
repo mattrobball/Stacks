@@ -82,18 +82,20 @@ groupoid to a stage, a composition at a later stage with the laws of a groupoid
 (`AlgebraicGeometry.Stack.ConventionalStackDescentSystem.StageMaps.nonempty_stageGroupoid`).
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
 
 section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.ConventionalStackDescentSystem
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
     [Nonempty I] (C : ConventionalStackDescentSystem B S hS hZ I)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -149,9 +151,9 @@ include hW hX in
 theorem isSmooth_pullback_map_left {Y Z : Over X} (hY : IsAlgebraicSpace B S hS Y.left)
     (hZ' : IsAlgebraicSpace B S hS Z.left) (y : Y ⟶ Z) (hy : Space.IsSmooth B S hS y.left) :
     Space.IsSmooth B S hS ((Over.pullback g).map y).left := by
-  have hPY : IsAlgebraicSpace B S hS (pullback Y.hom g) :=
+  have hPY : IsAlgebraicSpace B S hS (Limits.pullback Y.hom g) :=
     isAlgebraicSpace_pullback B S hS _ _ hY hW hX
-  have hPZ : IsAlgebraicSpace B S hS (pullback Z.hom g) :=
+  have hPZ : IsAlgebraicSpace B S hS (Limits.pullback Z.hom g) :=
     isAlgebraicSpace_pullback B S hS _ _ hZ' hW hX
   have hp : ((Over.pullback g).map y).left ≫ pullback.fst Z.hom g =
       pullback.fst Y.hom g ≫ y.left := pullback.lift_fst _ _ _
@@ -210,13 +212,13 @@ theorem isSmooth_pullback_map_left_iff {Y Z : Over X} (hY : IsAlgebraicSpace B S
     Space.IsSmooth B S hS (pullback.lift (pullback.fst g Y.hom)
         (pullback.snd g Y.hom ≫ y.left) w) ↔
       Space.IsSmooth B S hS ((Over.pullback g).map y).left := by
-  have hPY : IsAlgebraicSpace B S hS (pullback Y.hom g) :=
+  have hPY : IsAlgebraicSpace B S hS (Limits.pullback Y.hom g) :=
     isAlgebraicSpace_pullback B S hS _ _ hY hW hX
-  have hPZ : IsAlgebraicSpace B S hS (pullback Z.hom g) :=
+  have hPZ : IsAlgebraicSpace B S hS (Limits.pullback Z.hom g) :=
     isAlgebraicSpace_pullback B S hS _ _ hZ' hW hX
-  have hPY' : IsAlgebraicSpace B S hS (pullback g Y.hom) :=
+  have hPY' : IsAlgebraicSpace B S hS (Limits.pullback g Y.hom) :=
     isAlgebraicSpace_pullback B S hS _ _ hW hY hX
-  have hPZ' : IsAlgebraicSpace B S hS (pullback g Z.hom) :=
+  have hPZ' : IsAlgebraicSpace B S hS (Limits.pullback g Z.hom) :=
     isAlgebraicSpace_pullback B S hS _ _ hW hZ' hX
   have key := pullbackSymmetry_hom_comp_pullback_map_left g y w
   constructor
@@ -244,7 +246,7 @@ namespace StageMaps
 variable {G} (M : C.StageMaps G)
 
 /-- The composable pairs of arrows at the stage. -/
-noncomputable abbrev pairs : Over (C.diagram.obj M.stage) := pullback M.source M.target
+noncomputable abbrev pairs : Over (C.diagram.obj M.stage) := Limits.pullback M.source M.target
 
 /-- The first arrow of a composable pair at the stage. -/
 noncomputable abbrev pairFst : M.pairs ⟶ M.arrows := pullback.fst M.source M.target
@@ -253,7 +255,7 @@ noncomputable abbrev pairFst : M.pairs ⟶ M.arrows := pullback.fst M.source M.t
 noncomputable abbrev pairSnd : M.pairs ⟶ M.arrows := pullback.snd M.source M.target
 
 /-- The composable triples of arrows at the stage. -/
-noncomputable abbrev triples : Over (C.diagram.obj M.stage) := pullback M.pairSnd M.pairFst
+noncomputable abbrev triples : Over (C.diagram.obj M.stage) := Limits.pullback M.pairSnd M.pairFst
 
 /-- The first pair of a composable triple at the stage. -/
 noncomputable abbrev tripleFst : M.triples ⟶ M.pairs := pullback.fst M.pairSnd M.pairFst
@@ -491,16 +493,16 @@ theorem isSmooth_map_left_of_le {j l : Iᵒᵖ} (g : j ⟶ M.stage) (d : l ⟶ j
     Space.IsSmooth B S hS ((Over.pullback (C.diagram.map E)).map y).left := by
   have w : C.diagram.map d ≫ C.diagram.map g = C.diagram.map E := by
     rw [← Functor.map_comp, index_hom_eq (d ≫ g) E]
-  rw [← Over.transportHom_map (C.diagram.map d) (C.diagram.map g) _ w y]
+  rw [← CategoryTheory.Over.transportHom_map (C.diagram.map d) (C.diagram.map g) _ w y]
   have hY₁ := hY.pullback C E
   have hZ₁ := hZ'.pullback C E
   have hY₂ := (hY.pullback C g).pullback C d
   have hZ₂ := (hZ'.pullback C g).pullback C d
   have hb := isSmooth_pullback_map_left (C.stage_isAlgebraicSpace l) (C.stage_isAlgebraicSpace j)
     (C.diagram.map d) (hY.pullback C g).1 (hZ'.pullback C g).1 _ h
-  let e₁ := (Over.forget _).mapIso ((Over.pullbackPasteIso (C.diagram.map d) (C.diagram.map g)
+  let e₁ := (Over.forget _).mapIso ((CategoryTheory.Over.pullbackPasteIso (C.diagram.map d) (C.diagram.map g)
     (C.diagram.map E) w).app Y)
-  let e₂ := (Over.forget _).mapIso ((Over.pullbackPasteIso (C.diagram.map d) (C.diagram.map g)
+  let e₂ := (Over.forget _).mapIso ((CategoryTheory.Over.pullbackPasteIso (C.diagram.map d) (C.diagram.map g)
     (C.diagram.map E) w).app Z)
   exact isSmooth_comp_comp_of_isIso hY₁.1 hY₂.1 hZ₂.1 hZ₁.1 e₁.inv _ e₂.hom hb
 
@@ -559,9 +561,9 @@ theorem isSmooth_left_conj {L N : Over (limit C.diagram)} {Y Z : Over (C.diagram
     (ιY : L ≅ (Over.pullback (limit.π C.diagram M.stage)).obj Y)
     (ιZ : N ≅ (Over.pullback (limit.π C.diagram M.stage)).obj Z) (f : L ⟶ N)
     (hf : Space.IsSmooth B S hS f.left) : Space.IsSmooth B S hS (ιY.inv ≫ f ≫ ιZ.hom).left := by
-  have hY' : IsAlgebraicSpace B S hS (pullback Y.hom (limit.π C.diagram M.stage)) :=
+  have hY' : IsAlgebraicSpace B S hS (Limits.pullback Y.hom (limit.π C.diagram M.stage)) :=
     isAlgebraicSpace_pullback B S hS _ _ hY.1 C.limit_isAlgebraicSpace (C.stage_isAlgebraicSpace _)
-  have hZ'' : IsAlgebraicSpace B S hS (pullback Z.hom (limit.π C.diagram M.stage)) :=
+  have hZ'' : IsAlgebraicSpace B S hS (Limits.pullback Z.hom (limit.π C.diagram M.stage)) :=
     isAlgebraicSpace_pullback B S hS _ _ hZ'.1 C.limit_isAlgebraicSpace (C.stage_isAlgebraicSpace _)
   exact isSmooth_comp_comp_of_isIso hY' hL hN hZ'' ((Over.forget _).mapIso ιY).inv f.left
     ((Over.forget _).mapIso ιZ).hom hf
@@ -742,3 +744,4 @@ end AlgebraicGeometry.Stack.ConventionalStackDescentSystem
 end
 
 end
+end Stacks

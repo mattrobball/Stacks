@@ -43,65 +43,67 @@ over `X`, and that morphism is itself finite étale. These are the data out of w
 * [Stacks Project, Tag 034E](https://stacks.math.columbia.edu/tag/034E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Geometrically reduced fibres along an étale morphism -/
 
 /-- The source of a smooth morphism to a reduced scheme is reduced: reducedness is local for the
 smooth topology, and a smooth morphism together with the identity of the target is a smooth cover
 of the target. -/
-theorem isReduced_of_smooth_of_isReduced {W Z : Scheme.{u}} (g : W ⟶ Z)
-    [Smooth g] [IsReduced Z] : IsReduced W := by
-  have : ObjectProperty.IsLocal (fun T : Scheme.{u} ↦ IsReduced T)
-      (Scheme.precoverage @Smooth) := AlgebraicGeometry.isReduced_isLocal_smooth
-  let V : Bool → Scheme.{u} := fun b ↦ match b with | true => W | false => Z
+theorem isReduced_of_smooth_of_isReduced {W Z : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ Z)
+    [AlgebraicGeometry.Smooth g] [AlgebraicGeometry.IsReduced Z] : AlgebraicGeometry.IsReduced W := by
+  have : ObjectProperty.IsLocal (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced T)
+      (AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Smooth) := AlgebraicGeometry.isReduced_isLocal_smooth
+  let V : Bool → AlgebraicGeometry.Scheme.{u} := fun b ↦ match b with | true => W | false => Z
   let q : ∀ b, V b ⟶ Z := fun b ↦ match b with | true => g | false => 𝟙 Z
-  have hq : Presieve.ofArrows V q ∈ Scheme.precoverage @Smooth Z := by
-    rw [Scheme.ofArrows_mem_precoverage_iff (P := @Smooth)]
+  have hq : Presieve.ofArrows V q ∈ AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Smooth Z := by
+    rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Smooth)]
     refine ⟨fun z ↦ ⟨false, z, by simp [q, V]⟩, fun b ↦ ?_⟩
     cases b <;> infer_instance
-  exact ObjectProperty.IsLocal.component (P := fun T : Scheme.{u} ↦ IsReduced T)
+  exact ObjectProperty.IsLocal.component (P := fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced T)
     hq g (Presieve.ofArrows.mk (Y := V) (f := q) true) inferInstance
 
 /-- Composing an étale morphism with a morphism having geometrically reduced fibres again gives a
 morphism with geometrically reduced fibres: a geometric fibre of the composite is the base change
 along an étale morphism of the corresponding geometric fibre of the second morphism, hence is
 reduced. -/
-theorem geometricallyReduced_comp_etale {W X S : Scheme.{u}} (e : W ⟶ X) (f : X ⟶ S)
-    [Etale e] [GeometricallyReduced f] : GeometricallyReduced (e ≫ f) := by
-  rw [GeometricallyReduced.eq_geometrically, geometrically_iff_of_isClosedUnderIsomorphisms]
+theorem geometricallyReduced_comp_etale {W X S : AlgebraicGeometry.Scheme.{u}} (e : W ⟶ X) (f : X ⟶ S)
+    [AlgebraicGeometry.Etale e] [AlgebraicGeometry.GeometricallyReduced f] : AlgebraicGeometry.GeometricallyReduced (e ≫ f) := by
+  rw [AlgebraicGeometry.GeometricallyReduced.eq_geometrically, AlgebraicGeometry.geometrically_iff_of_isClosedUnderIsomorphisms]
   intro K _ y
-  have : IsReduced (pullback f y) :=
-    GeometricallyReduced.geometrically_isReduced (f := f) y
+  have : AlgebraicGeometry.IsReduced (Limits.pullback f y) :=
+    AlgebraicGeometry.GeometricallyReduced.geometrically_isReduced (f := f) y
       (pullback.fst f y) (pullback.snd f y) (.of_hasPullback _ _)
-  exact ObjectProperty.prop_of_iso (P := fun Z : Scheme.{u} ↦ IsReduced Z)
+  exact ObjectProperty.prop_of_iso (P := fun Z : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced Z)
     (pullbackRightPullbackFstIso f y e)
     (isReduced_of_smooth_of_isReduced (pullback.snd e (pullback.fst f y)))
 
 /-! ### The Stein image of a finite étale cover -/
 
-variable {W X S : Scheme.{u}} (f : X ⟶ S) [IsProper f] [Flat f] [GeometricallyReduced f]
-  (hfp : FinitePresentation f) (v : W ⟶ X) [IsFinite v] [Etale v]
+variable {W X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.GeometricallyReduced f]
+  (hfp : FinitePresentation f) (v : W ⟶ X) [AlgebraicGeometry.IsFinite v] [AlgebraicGeometry.Etale v]
 
-omit [Flat f] [GeometricallyReduced f] in
+omit [AlgebraicGeometry.Flat f] [AlgebraicGeometry.GeometricallyReduced f] in
 include hfp in
 /-- The composite of a finite étale morphism with a morphism of finite presentation is of finite
 presentation. -/
 theorem finitePresentation_comp_of_finiteEtale : FinitePresentation (v ≫ f) :=
-  let : LocallyOfFinitePresentation f := hfp.1
+  let : AlgebraicGeometry.LocallyOfFinitePresentation f := hfp.1
   ⟨inferInstance, inferInstance, inferInstance⟩
 
 /-- **The Stein image of a finite étale cover.** For `f : X ⟶ S` proper, flat, of finite
 presentation with geometrically reduced fibres and `v : W ⟶ X` finite étale, the second factor of
 the Stein factorization of `v ≫ f` is a finite étale cover of `S`. -/
 def steinImage : FiniteEtaleOver S :=
-  letI : GeometricallyReduced (v ≫ f) := geometricallyReduced_comp_etale v f
+  letI : AlgebraicGeometry.GeometricallyReduced (v ≫ f) := geometricallyReduced_comp_etale v f
   MorphismProperty.Over.mk ⊤ (v ≫ f).fromNormalization
     ⟨Stacks.SteinFactorization.isFinite_fromNormalization_of_properFlat (v ≫ f)
         (finitePresentation_comp_of_finiteEtale f hfp v),
@@ -116,9 +118,9 @@ theorem steinImage_hom : (steinImage f hfp v).hom = (v ≫ f).fromNormalization 
 /-- **The comparison morphism to the base change of the Stein image.** The first factor of the
 Stein factorization of `v ≫ f` together with `v` itself determines a morphism `W ⟶ T ×_S X`,
 where `T` is the Stein image. -/
-def steinComparison : W ⟶ pullback (steinImage f hfp v).hom f :=
+def steinComparison : W ⟶ Limits.pullback (steinImage f hfp v).hom f :=
   pullback.lift (v ≫ f).toNormalization v
-    (Scheme.Hom.toNormalization_fromNormalization (v ≫ f))
+    (AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization (v ≫ f))
 
 /-- The comparison morphism `W ⟶ T ×_S X` followed by the projection `T ×_S X ⟶ X` is `v`. -/
 @[reassoc (attr := simp)]
@@ -147,9 +149,10 @@ theorem finiteEtale_steinComparison : finiteEtale (steinComparison f hfp v) := b
   have := hs.2
   have := hc.1
   have := hc.2
-  exact ⟨IsFinite.of_comp _ (pullback.snd (steinImage f hfp v).hom f),
-    Etale.of_comp _ (pullback.snd (steinImage f hfp v).hom f)⟩
+  exact ⟨AlgebraicGeometry.IsFinite.of_comp _ (pullback.snd (steinImage f hfp v).hom f),
+    AlgebraicGeometry.Etale.of_comp _ (pullback.snd (steinImage f hfp v).hom f)⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

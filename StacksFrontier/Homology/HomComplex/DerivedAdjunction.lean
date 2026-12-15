@@ -133,11 +133,12 @@ covering set for tag 06Y8. Tag 064J rests on that tag here, and tag 06Y2 -- and 
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace StacksDraft.DerivedHom
 
 section HomComplexAux
 
-open CategoryTheory MonoidalCategory CochainComplex CochainComplex.HomComplex
+open _root_.CategoryTheory MonoidalCategory _root_.CochainComplex CochainComplex.HomComplex
 
 universe u
 
@@ -157,7 +158,7 @@ public lemma phiv_v_apply {R : Type u} [CommRing R]
 complexes is the image of its differential. -/
 public lemma homComplexMap_δ {R : Type u} [CommRing R]
     {K L K' L' : CochainComplex (ModuleCat R) ℤ}
-    (f : HomComplexR R K L ⟶ HomComplexR R K' L') (n m : ℤ) (z : Cochain K L n) :
+    (f : Stacks.CochainComplex.HomComplexR R K L ⟶ Stacks.CochainComplex.HomComplexR R K' L') (n m : ℤ) (z : Cochain K L n) :
     δ n m ((f.f n).hom z) = (f.f m).hom (δ n m z) :=
   ConcreteCategory.congr_hom (f.comm n m) z
 
@@ -166,7 +167,7 @@ Currying sends a map from an acyclic complex to a zero-cocycle out of its tensor
 with the K-flat complex. K-injectivity makes this a boundary, and inverse currying
 transports the boundary back to a null homotopy. -/
 public theorem homComplex_isKInjective_of_kFlat {R : Type u} [CommRing R]
-    (L I : CochainComplex (ModuleCat.{u} R) ℤ) (hL : L.KFlat) [I.IsKInjective] :
+    (L I : CochainComplex (ModuleCat.{u} R) ℤ) (hL : (Stacks.CochainComplex.KFlat L)) [I.IsKInjective] :
     (CochainComplex.HomComplexR R L I).IsKInjective := by
   refine ⟨fun {A} f hA ↦ ?_⟩
   let e := Stacks.HomComplex.Currying.curryIso A L I
@@ -192,7 +193,7 @@ module universe equal to the ring's, where large-universe K-flatness is `Cochain
 private theorem exists_kFlat_resolution {R : Type u} [CommRing R]
     (M : CochainComplex (ModuleCat.{u} R) ℤ) :
     ∃ (K : CochainComplex (ModuleCat.{u} R) ℤ) (f : K ⟶ M),
-      K.KFlat ∧ (∀ n : ℤ, Module.Flat R (K.X n)) ∧ QuasiIso f ∧
+      (Stacks.CochainComplex.KFlat K) ∧ (∀ n : ℤ, Module.Flat R (K.X n)) ∧ QuasiIso f ∧
         ∀ n : ℤ, Function.Surjective (f.f n).hom := by
   obtain ⟨K, f, hK, hflat, hqis, hsurj⟩ :=
     CochainComplex.KFlat.exists_kFlat_resolution.{u, u} M
@@ -206,7 +207,7 @@ universe u v t w w'
 
 open CochainComplex.KFlatHomotopyTensor
 
-open CategoryTheory CategoryTheory.Functor MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Functor MonoidalCategory
 
 
 /-- The tensor--Hom adjunction on the derived category, with the natural associativity and
@@ -382,20 +383,20 @@ public theorem internalCurryMor_naturality_middle {K L L' M : DerivedCategory (M
 end DerivedHomAdjunction
 
 namespace Model
-open CochainComplex HomComplex
+open _root_.CochainComplex _root_.CochainComplex.HomComplex
 
 set_option backward.isDefEq.respectTransparency false
 variable (R : Type u) [CommRing R]
 /-- The cochain complexes used for the concrete models. -/
 abbrev Complex := CochainComplex (ModuleCat.{u} R) ℤ
 /-- The full subcategory of K-flat tensor representatives. -/
-abbrev KFlatComplexes : ObjectProperty (Complex R) := fun K => K.KFlat
+abbrev KFlatComplexes : ObjectProperty (Complex R) := fun K => (Stacks.CochainComplex.KFlat K)
 /-- The full subcategory of K-injective target representatives. -/
 abbrev KInjectiveComplexes : ObjectProperty (Complex R) := fun K => K.IsKInjective
 
 /-- The ordinary Hom-complex bifunctor, with the pre/postcomposition maps of 0A62. -/
 def homComplexFunctor : (Complex R)ᵒᵖ × Complex R ⥤ Complex R where
-  obj X := HomComplexR R X.1.unop X.2
+  obj X := Stacks.CochainComplex.HomComplexR R X.1.unop X.2
   map {X Y} f := Stacks.HomComplex.TensorHomMap.precomp R Y.1.unop X.1.unop X.2 f.1.unop ≫
     Stacks.HomComplex.TensorHomMap.postcomp R Y.1.unop X.2 Y.2 f.2
   map_id X := by
@@ -478,7 +479,7 @@ public lemma homComplexFunctorFlip_additive (R : Type u) [CommRing R]
 as a map `Hom^n(Y, I) ⟶ Hom^n(X, I)`; the family need not commute with the differentials. -/
 public abbrev cochainPrecomp {X Y I : CochainComplex (ModuleCat.{u} R) ℤ}
     (f : ∀ p, X.X p ⟶ Y.X p) (n : ℤ) :
-    (HomComplexR R Y I).X n ⟶ (HomComplexR R X I).X n :=
+    (Stacks.CochainComplex.HomComplexR R Y I).X n ⟶ (Stacks.CochainComplex.HomComplexR R X I).X n :=
   ModuleCat.ofHom
     { toFun := fun z ↦ Cochain.mk (fun p q hpq ↦ f p ≫ z.v p q hpq)
       map_add' := by intros; ext; simp [Preadditive.comp_add]
@@ -558,14 +559,14 @@ public structure DerivedHomData (R : Type u) [CommRing R]
   homComparison : Model.homSource R ⋙ hom ≅ Model.homToDerived R
   /-- The tensor symmetry is the localized signed interchange map. -/
   tensorSwap_comparison (K L : CochainComplex (ModuleCat R) ℤ)
-      (hK : K.KFlat) (hL : L.KFlat) :
+      (hK : (Stacks.CochainComplex.KFlat K)) (hL : (Stacks.CochainComplex.KFlat L)) :
     (tensorSwap (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)).hom ≫
       (tensorComparison.app (L, ⟨K, hK⟩)).hom =
       (tensorComparison.app (K, ⟨L, hL⟩)).hom ≫
         DerivedCategory.Q.map (Model.complexSwap R K L).hom
   /-- On K-flat/K-injective models, the inverse equivalence is the concrete transpose defined
   by the tensor--Hom unit `Stacks.HomComplex.TensorHomMap.Phi`. -/
-  homEquiv_symm_map_eq (K L I : CochainComplex (ModuleCat R) ℤ) (hL : L.KFlat)
+  homEquiv_symm_map_eq (K L I : CochainComplex (ModuleCat R) ℤ) (hL : (Stacks.CochainComplex.KFlat L))
       [I.IsKInjective] (h : K ⊗ L ⟶ I) :
     (homEquiv (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
         (DerivedCategory.Q.obj I)).symm
@@ -578,7 +579,7 @@ public structure DerivedHomData (R : Type u) [CommRing R]
   /-- The adjunction-defined internalized evaluation is computed by the chain-level map of
   Stacks 0A60 on K-flat/K-injective representatives. -/
   internalCurryMor_comparison
-      (K L M : CochainComplex (ModuleCat R) ℤ) (hK : K.KFlat)
+      (K L M : CochainComplex (ModuleCat R) ℤ) (hK : (Stacks.CochainComplex.KFlat K))
       [L.IsKInjective] [M.IsKInjective] :
     toDerivedHomAdjunction.internalCurryMor (DerivedCategory.Q.obj K)
         (DerivedCategory.Q.obj L) (DerivedCategory.Q.obj M) =
@@ -600,7 +601,7 @@ public structure DerivedHomData (R : Type u) [CommRing R]
 namespace DerivedHomData
 variable {R : Type u} [CommRing R] [HasDerivedCategory.{w} (ModuleCat.{u} R)] (d : DerivedHomData R)
 /-- The component of the natural tensor comparison at a K-flat second representative. -/
-def tensorIso (K L : Model.Complex R) (hL : L.KFlat) :
+def tensorIso (K L : Model.Complex R) (hL : (Stacks.CochainComplex.KFlat L)) :
     d.tensor.obj (DerivedCategory.Q.obj K, DerivedCategory.Q.obj L) ≅
       DerivedCategory.Q.obj (K ⊗ L) := d.tensorComparison.app (K, ⟨L, hL⟩)
 /-- The component of the natural Hom comparison at a K-injective target. -/
@@ -610,7 +611,7 @@ def homIso (L I : Model.Complex R) [I.IsKInjective] :
   d.homComparison.app (Opposite.op L, ⟨I, inferInstance⟩)
 /-- The tensor comparison is natural in both chain maps. -/
 theorem tensorIso_naturality {K K' L L' : Model.Complex R} (f : K ⟶ K') (g : L ⟶ L')
-    (hL : L.KFlat) (hL' : L'.KFlat) :
+    (hL : (Stacks.CochainComplex.KFlat L)) (hL' : (Stacks.CochainComplex.KFlat L')) :
     d.tensor.map (DerivedCategory.Q.map f, DerivedCategory.Q.map g) ≫
       (d.tensorIso K' L' hL').hom =
       (d.tensorIso K L hL).hom ≫ DerivedCategory.Q.map (f ⊗ₘ g) :=
@@ -635,7 +636,7 @@ abbrev tensorRightUnit : DerivedCategory (ModuleCat.{u} R) ⥤
   (curry.obj d.tensor).flip.obj (DerivedCategory.Q.obj (𝟙_ (Model.Complex R)))
 omit [HasDerivedCategory.{w} (ModuleCat.{u} R)] in
 /-- The ordinary complex tensor unit is K-flat. -/
-lemma unit_kFlat : (𝟙_ (Model.Complex R)).KFlat := by
+lemma unit_kFlat : (Stacks.CochainComplex.KFlat (𝟙_ (Model.Complex R))) := by
   intro M hM
   exact HomologicalComplex.Acyclic.of_iso (ρ_ M).symm hM
 
@@ -681,7 +682,7 @@ theorem tensorUnitLeft_naturality {K K' : DerivedCategory (ModuleCat.{u} R)}
     (d.tensorRightUnitor.hom.naturality f)
 
 /-- The derived left unitor agrees with the ordinary left unitor on K-flat representatives. -/
-theorem tensorUnitLeft_comparison (K : Model.Complex R) (hK : K.KFlat) :
+theorem tensorUnitLeft_comparison (K : Model.Complex R) (hK : (Stacks.CochainComplex.KFlat K)) :
     (d.tensorIso (𝟙_ (Model.Complex R)) K hK).hom ≫
       DerivedCategory.Q.map (λ_ K).hom = (d.tensorUnitLeft (DerivedCategory.Q.obj K)).hom := by
   dsimp only [tensorUnitLeft, Iso.trans_hom]
@@ -706,7 +707,7 @@ def homZeroEquiv (K M : DerivedCategory (ModuleCat R)) :
 
 /-- The unit identification on representatives is the transpose defined by
   `Stacks.HomComplex.TensorHomMap.Phi`. -/
-theorem homZeroEquiv_symm_map (L I : Model.Complex R) (hL : L.KFlat)
+theorem homZeroEquiv_symm_map (L I : Model.Complex R) (hL : (Stacks.CochainComplex.KFlat L))
     [I.IsKInjective] (f : L ⟶ I) :
     (d.homZeroEquiv (DerivedCategory.Q.obj L) (DerivedCategory.Q.obj I)).symm
         (DerivedCategory.Q.map f) =
@@ -738,7 +739,7 @@ private lemma homotopy_quasiIso_iff_isIso_Qh {R : Type u} [CommRing R]
   (DerivedCategory.isIso_Qh_map_iff f).symm
 
 private lemma kFlat_tright_preserves_quasiIso {R : Type u} [CommRing R]
-    (K : C R) (hK : K.KFlat) :
+    (K : C R) (hK : (Stacks.CochainComplex.KFlat K)) :
     HomotopyCategory.quasiIso (ModuleCat.{u} R) (ComplexShape.up ℤ) ≤
       (HomotopyCategory.quasiIso (ModuleCat.{u} R) (ComplexShape.up ℤ)).inverseImage
         (Tright K) := by
@@ -832,7 +833,7 @@ private noncomputable def derivedTensorComparisonIso (R : Type u) [CommRing R]
 
 private noncomputable def derivedTensorComparison {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{u} R)]
-    [SymmetricCategory (C R)] (K L : C R) (hK : K.KFlat) (hL : L.KFlat) :
+    [SymmetricCategory (C R)] (K L : C R) (hK : (Stacks.CochainComplex.KFlat K)) (hL : (Stacks.CochainComplex.KFlat L)) :
     ((derivedTensor R).obj (DerivedCategory.Q.obj K)).obj (DerivedCategory.Q.obj L) ≅
       DerivedCategory.Q.obj (K ⊗ L) :=
   (((derivedTensor R).mapIso
@@ -995,7 +996,7 @@ private lemma derivedTensorBraiding_naturality {R : Type u} [CommRing R]
 
 private lemma derivedTensorComparison_braiding {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{u} R)]
-    [SymmetricCategory (C R)] (K L : C R) (hK : K.KFlat) (hL : L.KFlat) :
+    [SymmetricCategory (C R)] (K L : C R) (hK : (Stacks.CochainComplex.KFlat K)) (hL : (Stacks.CochainComplex.KFlat L)) :
     ((derivedTensorBraiding R).hom.app (DerivedCategory.Q.obj K)).app
         (DerivedCategory.Q.obj L) ≫ (derivedTensorComparison L K hL hK).hom =
       (derivedTensorComparison K L hK hL).hom ≫ DerivedCategory.Q.map (β_ K L).hom := by
@@ -1055,11 +1056,11 @@ private noncomputable def kInjectiveEquivalence (R : Type u) [CommRing R]
     ⟨inferInstance, inferInstance, inferInstance⟩
   (kInjectiveQ R).asEquivalence
 
-open CochainComplex HomComplex
+open _root_.CochainComplex _root_.CochainComplex.HomComplex
 
 /-- The map on cocycles induced by a morphism of Hom complexes. -/
 public def homCocyclesMap {R : Type u} [CommRing R] {K L K' L' : CochainComplex (ModuleCat.{u} R) ℤ}
-    (f : HomComplexR R K L ⟶ HomComplexR R K' L') (n : ℤ) :
+    (f : Stacks.CochainComplex.HomComplexR R K L ⟶ Stacks.CochainComplex.HomComplexR R K' L') (n : ℤ) :
     Cocycle K L n →+ Cocycle K' L' n where
   toFun z := ⟨(f.f n).hom (z : Cochain K L n), by
     change δ n (n + 1) ((f.f n).hom (z : Cochain K L n)) = 0
@@ -1070,7 +1071,7 @@ public def homCocyclesMap {R : Type u} [CommRing R] {K L K' L' : CochainComplex 
 
 /-- The map on cohomology classes induced by a morphism of Hom complexes. -/
 public def homClassesMap {R : Type u} [CommRing R] {K L K' L' : CochainComplex (ModuleCat.{u} R) ℤ}
-    (f : HomComplexR R K L ⟶ HomComplexR R K' L') (n : ℤ) :
+    (f : Stacks.CochainComplex.HomComplexR R K L ⟶ Stacks.CochainComplex.HomComplexR R K' L') (n : ℤ) :
     CohomologyClass K L n →+ CohomologyClass K' L' n :=
   CohomologyClass.descAddMonoidHom
     ((CohomologyClass.mkAddMonoidHom K' L' n).comp (homCocyclesMap f n)) (by
@@ -1086,7 +1087,7 @@ abelian groups induced by a morphism of Hom complexes; it is given by `homCocycl
 `homClassesMap`. -/
 public def homLeftHomologyMapData {R : Type u} [CommRing R]
     {K L K' L' : CochainComplex (ModuleCat.{u} R) ℤ}
-    (f : HomComplexR R K L ⟶ HomComplexR R K' L') (n : ℤ) :
+    (f : Stacks.CochainComplex.HomComplexR R K L ⟶ Stacks.CochainComplex.HomComplexR R K' L') (n : ℤ) :
     ShortComplex.LeftHomologyMapData
       ((HomologicalComplex.shortComplexFunctor AddCommGrpCat (.up ℤ) n).map
         (((forget₂ (ModuleCat R) AddCommGrpCat).mapHomologicalComplex (.up ℤ)).map f))
@@ -1142,7 +1143,7 @@ public lemma homClassesMap_postcomp_toHom {R : Type u} [CommRing R]
 cohomology classes is bijective in every degree. -/
 public lemma homComplex_quasiIso_iff {R : Type u} [CommRing R]
     {K L K' L' : CochainComplex (ModuleCat.{u} R) ℤ}
-    (f : HomComplexR R K L ⟶ HomComplexR R K' L') :
+    (f : Stacks.CochainComplex.HomComplexR R K L ⟶ Stacks.CochainComplex.HomComplexR R K' L') :
     QuasiIso f ↔ ∀ n, Function.Bijective (homClassesMap f n) := by
   rw [← HomologicalComplex.quasiIso_map_iff_of_preservesHomology f
     (forget₂ (ModuleCat R) AddCommGrpCat), quasiIso_iff]
@@ -1156,14 +1157,14 @@ public lemma homComplex_quasiIso_iff {R : Type u} [CommRing R]
 lemma precomp_bijective {D : Type*} [Category* D] {A B : D}
     (f : A ⟶ B) [IsIso f] (T : D) :
     Function.Bijective (fun g : B ⟶ T => f ≫ g) := by
-  refine ⟨fun g h eq => (cancel_epi f).1 eq, fun g => ⟨inv f ≫ g, ?_⟩⟩
+  refine ⟨fun g h eq => (cancel_epi f).1 eq, fun g => ⟨CategoryTheory.inv f ≫ g, ?_⟩⟩
   simp
 
 /-- Postcomposition with an isomorphism is bijective on morphisms. -/
 lemma postcomp_bijective {D : Type*} [Category* D] {A B : D}
     (f : A ⟶ B) [IsIso f] (T : D) :
     Function.Bijective (fun g : T ⟶ A => g ≫ f) := by
-  refine ⟨fun g h eq => (cancel_mono f).1 eq, fun g => ⟨g ≫ inv f, ?_⟩⟩
+  refine ⟨fun g h eq => (cancel_mono f).1 eq, fun g => ⟨g ≫ CategoryTheory.inv f, ?_⟩⟩
   simp
 
 private lemma homClassesMap_precomp_bijective {R : Type u} [CommRing R] {K K' I : C R}
@@ -1425,7 +1426,7 @@ private noncomputable def derivedHomClassEquiv {R : Type u} [CommRing R]
 
 private noncomputable def modelHomEquiv {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] [SymmetricCategory (C R)]
-    (K L I : C R) (hL : L.KFlat) [I.IsKInjective] :
+    (K L I : C R) (hL : (Stacks.CochainComplex.KFlat L)) [I.IsKInjective] :
     (DerivedCategory.Q.obj K ⟶
       ((derivedHom R).obj (Opposite.op (DerivedCategory.Q.obj L))).obj
         (DerivedCategory.Q.obj I)) ≃+
@@ -1437,7 +1438,7 @@ private noncomputable def modelHomEquiv {R : Type u} [CommRing R]
     ((homComplex_quasiIso_iff e.hom).1 (by infer_instance) 0)
   exact (addHomCongr (Iso.refl _)
       ((homComparison R).app (Opposite.op L, ⟨I, inferInstance⟩))).trans
-    ((derivedHomClassEquiv K (HomComplexR R L I)).symm.trans
+    ((derivedHomClassEquiv K (Stacks.CochainComplex.HomComplexR R L I)).symm.trans
       (c.trans ((derivedHomClassEquiv (K ⊗ L) I).trans
         (addHomCongr ((tensorComparison R).app (K, ⟨L, hL⟩)).symm (Iso.refl _)))))
 
@@ -1479,7 +1480,7 @@ private lemma chainTranspose_apply {R : Type u} [CommRing R] {K L I : C R}
   exact congrArg (h.f t).hom (phiv_v_apply K L r x s t hrs y)
 
 private lemma ofHom_homComplex_apply {R : Type u} [CommRing R]
-    {K L I : C R} (f : K ⟶ HomComplexR R L I)
+    {K L I : C R} (f : K ⟶ Stacks.CochainComplex.HomComplexR R L I)
     (r q s t : ℤ) (hrq : r + 0 = q) (hqt : s + q = t) (x : K.X r) (y : L.X s) :
     ((((Cochain.ofHom f).v r q hrq).hom x).v s t hqt).hom y =
       (((f.f r).hom x).v s t (by omega)).hom y := by
@@ -1517,7 +1518,7 @@ private lemma homClassesMap_curry_chainTranspose {R : Type u} [CommRing R] {K L 
 
 private lemma modelHomEquiv_transpose {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] [SymmetricCategory (C R)]
-    (K L I : C R) (hL : L.KFlat) [I.IsKInjective] (h : K ⊗ L ⟶ I) :
+    (K L I : C R) (hL : (Stacks.CochainComplex.KFlat L)) [I.IsKInjective] (h : K ⊗ L ⟶ I) :
     modelHomEquiv K L I hL
       (DerivedCategory.Q.map (chainTranspose h) ≫
         ((homComparison R).app (Opposite.op L, ⟨I, inferInstance⟩)).inv) =
@@ -1529,14 +1530,14 @@ private lemma modelHomEquiv_transpose {R : Type u} [CommRing R]
   change (tensorComparison R).hom.app (K, ⟨L, hL⟩) ≫
     derivedHomClassEquiv (K ⊗ L) I
       (homClassesMap (Stacks.HomComplex.Currying.curryIso K L I).hom 0
-        ((derivedHomClassEquiv K (HomComplexR R L I)).symm
+        ((derivedHomClassEquiv K (Stacks.CochainComplex.HomComplexR R L I)).symm
           (DerivedCategory.Q.map (chainTranspose h)))) = _
   rw [← derivedHomClassEquiv_mk (chainTranspose h), AddEquiv.symm_apply_apply,
     homClassesMap_curry_chainTranspose, derivedHomClassEquiv_mk]
 
 private lemma modelHomEquiv_symm_map_eq {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] [SymmetricCategory (C R)]
-    (K L I : C R) (hL : L.KFlat) [I.IsKInjective] (h : K ⊗ L ⟶ I) :
+    (K L I : C R) (hL : (Stacks.CochainComplex.KFlat L)) [I.IsKInjective] (h : K ⊗ L ⟶ I) :
     (modelHomEquiv K L I hL).symm
       (((tensorComparison R).app (K, ⟨L, hL⟩)).hom ≫ DerivedCategory.Q.map h) =
     DerivedCategory.Q.map (chainTranspose h) ≫
@@ -1603,7 +1604,7 @@ lemma Q_map_surjective_of_isKInjective
 
 private lemma tensorComparison_naturality {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] [SymmetricCategory (C R)]
-    {K K' L L' : C R} (f : K ⟶ K') (g : L ⟶ L') (hL : L.KFlat) (hL' : L'.KFlat) :
+    {K K' L L' : C R} (f : K ⟶ K') (g : L ⟶ L') (hL : (Stacks.CochainComplex.KFlat L)) (hL' : (Stacks.CochainComplex.KFlat L')) :
     (uncurry.obj (derivedTensor R)).map (DerivedCategory.Q.map f, DerivedCategory.Q.map g) ≫
       ((tensorComparison R).app (K', ⟨L', hL'⟩)).hom =
     ((tensorComparison R).app (K, ⟨L, hL⟩)).hom ≫ DerivedCategory.Q.map (f ⊗ₘ g) :=
@@ -1627,7 +1628,7 @@ private lemma homComparison_inv_naturality {R : Type u} [CommRing R]
 
 private lemma modelHomEquiv_symm_naturality {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] [SymmetricCategory (C R)]
-    {K K' L L' I I' : C R} (hL : L.KFlat) (hL' : L'.KFlat)
+    {K K' L L' I I' : C R} (hL : (Stacks.CochainComplex.KFlat L)) (hL' : (Stacks.CochainComplex.KFlat L'))
     [I.IsKInjective] [I'.IsKInjective]
     (f : K' ⟶ K) (g : L' ⟶ L) (h : I ⟶ I')
     (a : ((derivedTensor R).obj (DerivedCategory.Q.obj K)).obj (DerivedCategory.Q.obj L) ⟶
@@ -1887,7 +1888,7 @@ private noncomputable def homEquiv (R : Type u) [CommRing R]
 
 private lemma homEquiv_model (R : Type u) [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] [SymmetricCategory (C R)]
-    (K L I : C R) (hL : L.KFlat) [I.IsKInjective] :
+    (K L I : C R) (hL : (Stacks.CochainComplex.KFlat L)) [I.IsKInjective] :
     homEquiv R (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L) (DerivedCategory.Q.obj I) =
       modelHomEquiv K L I hL := by
   have h := adjunctionIso_model R
@@ -1927,7 +1928,7 @@ private lemma derivedTensorMixedComparison_app (R : Type u) [CommRing R]
 
 private lemma tensorComparison_eq (R : Type u) [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] [SymmetricCategory (C R)]
-    (K L : C R) (hK : K.KFlat) (hL : L.KFlat) :
+    (K L : C R) (hK : (Stacks.CochainComplex.KFlat K)) (hL : (Stacks.CochainComplex.KFlat L)) :
     (tensorComparison R).app (K, ⟨L, hL⟩) = derivedTensorComparison K L hK hL := by
   apply Iso.ext
   let q := DerivedCategory.quotientCompQhIso (ModuleCat.{u} R)
@@ -1945,7 +1946,7 @@ private lemma tensorComparison_eq (R : Type u) [CommRing R]
   erw [reassoc_of% (derivedTensorMixedComparison_app R Kh Lh)]
 
 private lemma kFlat_tensor {R : Type u} [CommRing R] (K L : C R)
-    (hK : K.KFlat) (hL : L.KFlat) : (K ⊗ L).KFlat := by
+    (hK : (Stacks.CochainComplex.KFlat K)) (hL : (Stacks.CochainComplex.KFlat L)) : (Stacks.CochainComplex.KFlat (K ⊗ L)) := by
   intro N hN
   exact HomologicalComplex.Acyclic.of_iso (α_ N K L) (hL (N ⊗ K) (hK N hN))
 
@@ -2100,7 +2101,7 @@ private noncomputable def adjunctionCore (R : Type u) [CommRing R]
 
 private lemma adjunctionCore_symm_map_eq (R : Type u) [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] [SymmetricCategory (C R)]
-    (K L I : C R) (hL : L.KFlat) [I.IsKInjective] (h : K ⊗ L ⟶ I) :
+    (K L I : C R) (hL : (Stacks.CochainComplex.KFlat L)) [I.IsKInjective] (h : K ⊗ L ⟶ I) :
     ((adjunctionCore R).homEquiv (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
         (DerivedCategory.Q.obj I)).symm
       (((tensorComparison R).app (K, ⟨L, hL⟩)).hom ≫ DerivedCategory.Q.map h) =
@@ -2166,7 +2167,7 @@ private lemma tensorAssociator_model (R : Type u) [CommRing R]
 
 private lemma adjunctionCore_braiding_comparison (R : Type u) [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] [SymmetricCategory (C R)]
-    (K L : C R) (hK : K.KFlat) (hL : L.KFlat) :
+    (K L : C R) (hK : (Stacks.CochainComplex.KFlat K)) (hL : (Stacks.CochainComplex.KFlat L)) :
     ((adjunctionCore R).tensorSwap (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)).hom ≫
         ((tensorComparison R).app (L, ⟨K, hK⟩)).hom =
       ((tensorComparison R).app (K, ⟨L, hL⟩)).hom ≫ DerivedCategory.Q.map (β_ K L).hom := by
@@ -2175,12 +2176,12 @@ private lemma adjunctionCore_braiding_comparison (R : Type u) [CommRing R]
 
 
 private def chainUntranspose {R : Type u} [CommRing R] {K L I : C R}
-    (f : K ⟶ HomComplexR R L I) : K ⊗ L ⟶ I :=
+    (f : K ⟶ Stacks.CochainComplex.HomComplexR R L I) : K ⊗ L ⟶ I :=
   Cocycle.homOf (homCocyclesMap (Stacks.HomComplex.Currying.curryIso K L I).hom 0
     (Cocycle.ofHom f))
 
 private lemma chainTranspose_untranspose {R : Type u} [CommRing R] {K L I : C R}
-    (f : K ⟶ HomComplexR R L I) : chainTranspose (chainUntranspose f) = f := by
+    (f : K ⟶ Stacks.CochainComplex.HomComplexR R L I) : chainTranspose (chainUntranspose f) = f := by
   apply Cochain.ofHom_injective
   apply (ConcreteCategory.bijective_of_isIso
     ((HomologicalComplex.eval _ _ 0).map (Stacks.HomComplex.Currying.curryIso K L I).hom)).injective
@@ -2189,7 +2190,7 @@ private lemma chainTranspose_untranspose {R : Type u} [CommRing R] {K L I : C R}
   exact (curry_chainTranspose _).trans (Cocycle.cochain_ofHom_homOf_eq_coe _)
 
 private lemma chainUntranspose_apply {R : Type u} [CommRing R] {K L I : C R}
-    (f : K ⟶ HomComplexR R L I) (r s t : ℤ) (hrs : r + s = t)
+    (f : K ⟶ Stacks.CochainComplex.HomComplexR R L I) (r s t : ℤ) (hrs : r + s = t)
     (x : K.X r) (y : L.X s) :
     ((chainUntranspose f).f t).hom
       ((HomologicalComplex.ιTensorObj K L r s t hrs).hom (x ⊗ₜ[R] y)) =
@@ -2199,7 +2200,7 @@ private lemma chainUntranspose_apply {R : Type u} [CommRing R] {K L I : C R}
 
 private lemma adjunctionCore_map_eq {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] [SymmetricCategory (C R)]
-    {P L I : C R} (hL : L.KFlat) [I.IsKInjective] (f : P ⟶ HomComplexR R L I) :
+    {P L I : C R} (hL : (Stacks.CochainComplex.KFlat L)) [I.IsKInjective] (f : P ⟶ Stacks.CochainComplex.HomComplexR R L I) :
     (adjunctionCore R).homEquiv (DerivedCategory.Q.obj P) (DerivedCategory.Q.obj L)
       (DerivedCategory.Q.obj I)
       (DerivedCategory.Q.map f ≫ ((homComparison R).app (Opposite.op L, ⟨I, inferInstance⟩)).inv) =
@@ -2213,7 +2214,7 @@ private lemma adjunctionCore_map_eq {R : Type u} [CommRing R]
 
 private lemma evaluation_model {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] [SymmetricCategory (C R)]
-    {P L I : C R} (hL : L.KFlat) [I.IsKInjective] (f : P ⟶ HomComplexR R L I) :
+    {P L I : C R} (hL : (Stacks.CochainComplex.KFlat L)) [I.IsKInjective] (f : P ⟶ Stacks.CochainComplex.HomComplexR R L I) :
     (adjunctionCore R).tensor.map
       (DerivedCategory.Q.map f ≫ ((homComparison R).app (Opposite.op L, ⟨I, inferInstance⟩)).inv,
         𝟙 (DerivedCategory.Q.obj L)) ≫ (adjunctionCore R).evaluation _ _ =
@@ -2225,7 +2226,7 @@ private lemma evaluation_model {R : Type u} [CommRing R]
 
 private lemma associator_comparison {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] [SymmetricCategory (C R)]
-    (P K T : C R) (hP : P.KFlat) (hK : K.KFlat) (hT : T.KFlat) :
+    (P K T : C R) (hP : (Stacks.CochainComplex.KFlat P)) (hK : (Stacks.CochainComplex.KFlat K)) (hT : (Stacks.CochainComplex.KFlat T)) :
     ((adjunctionCore R).tensorAssoc (DerivedCategory.Q.obj P) (DerivedCategory.Q.obj K)
       (DerivedCategory.Q.obj T)).hom ≫
       (adjunctionCore R).tensor.map (show
@@ -2288,7 +2289,7 @@ private lemma chainTranspose_injective {R : Type u} [CommRing R] {P L I : C R} :
   rw [← curry_chainTranspose a, ← curry_chainTranspose b, h]
 
 private lemma chainUntranspose_precomp {R : Type u} [CommRing R] {P F L I : C R}
-    (f : P ⟶ HomComplexR R L I) (g : F ⟶ L) :
+    (f : P ⟶ Stacks.CochainComplex.HomComplexR R L I) (g : F ⟶ L) :
     chainUntranspose (f ≫ Stacks.HomComplex.TensorHomMap.precomp R F L I g) =
       (P ◁ g) ≫ chainUntranspose f := by
   apply chainTranspose_injective
@@ -2299,10 +2300,10 @@ private lemma chainUntranspose_precomp {R : Type u} [CommRing R] {P F L I : C R}
     id_tensorHom] using h.symm
 
 private lemma chain_internalCurry {R : Type u} [CommRing R] (P K T L M : C R)
-    (f : P ⟶ HomComplexR R L M) (g : T ⟶ HomComplexR R K L) :
+    (f : P ⟶ Stacks.CochainComplex.HomComplexR R L M) (g : T ⟶ Stacks.CochainComplex.HomComplexR R K L) :
     chainUntranspose ((f ▷ K) ≫
       (ChainEvaluation.chainEvaluation K L M) ≫
-      Stacks.HomComplex.TensorHomMap.precomp R T (HomComplexR R K L) M g) =
+      Stacks.HomComplex.TensorHomMap.precomp R T (Stacks.CochainComplex.HomComplexR R K L) M g) =
       (α_ P K T).hom ≫ (P ◁ (Model.complexSwap R K T).hom) ≫
         (P ◁ chainUntranspose g) ≫ chainUntranspose f := by
   apply HomologicalComplex.hom_ext
@@ -2339,11 +2340,11 @@ private lemma chain_internalCurry {R : Type u} [CommRing R] (P K T L M : C R)
       ((f.f t).hom p) k ((g.f (a - r)).hom z)
     simp only [ModuleCat.comp_apply]
     change ((((ChainEvaluation.chainEvaluation K L M).f
-      (t + r)).hom ((HomologicalComplex.ιTensorObj (HomComplexR R L M) K t r
+      (t + r)).hom ((HomologicalComplex.ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) K t r
         (t + r) rfl).hom ((f.f t).hom p ⊗ₜ[R] k))).v (a - r) (a + t) (by omega)).hom
         ((g.f (a - r)).hom z) = _
     rw [show ((((ChainEvaluation.chainEvaluation K L M).f
-      (t + r)).hom ((HomologicalComplex.ιTensorObj (HomComplexR R L M) K t r
+      (t + r)).hom ((HomologicalComplex.ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) K t r
         (t + r) rfl).hom ((f.f t).hom p ⊗ₜ[R] k))).v (a - r) (a + t) (by omega)).hom
         ((g.f (a - r)).hom z) = _ from he]
     change _ = ((chainUntranspose f).f (a + t)).hom
@@ -2386,18 +2387,18 @@ transpose, under the tensor–Hom adjunction of Stacks 0A5Y, of the arrow
 applies the evaluation maps `Hom^•(K, L) ⊗ K ⟶ L` and `Hom^•(L, M) ⊗ L ⟶ M`. -/
 @[stacks 0A61 "the monoidal construction of the evaluation map of 0A60 (Koszul swap of the last \
 two factors, two evaluations, transpose) equals chainEvaluation"]
-theorem _root_.ChainEvaluation.chainEvaluation_eq_tensorHomEquiv_symm {R : Type u} [CommRing R]
+theorem _root_.Stacks.ChainEvaluation.chainEvaluation_eq_tensorHomEquiv_symm {R : Type u} [CommRing R]
     (K L M : CochainComplex (ModuleCat.{u} R) ℤ) :
     ChainEvaluation.chainEvaluation K L M =
-      (Stacks.HomComplex.MonoidalClosed.tensorHomEquiv (HomComplexR R L M ⊗ K)
-        (HomComplexR R K L) M).symm
-        ((α_ (HomComplexR R L M) K (HomComplexR R K L)).hom ≫
-          (HomComplexR R L M ◁ (Model.complexSwap R K (HomComplexR R K L)).hom) ≫
-          (HomComplexR R L M ◁
-            Stacks.HomComplex.MonoidalClosed.tensorHomEquiv (HomComplexR R K L) K L (𝟙 _)) ≫
-          Stacks.HomComplex.MonoidalClosed.tensorHomEquiv (HomComplexR R L M) L M (𝟙 _)) := by
+      (Stacks.HomComplex.MonoidalClosed.tensorHomEquiv (Stacks.CochainComplex.HomComplexR R L M ⊗ K)
+        (Stacks.CochainComplex.HomComplexR R K L) M).symm
+        ((α_ (Stacks.CochainComplex.HomComplexR R L M) K (Stacks.CochainComplex.HomComplexR R K L)).hom ≫
+          (Stacks.CochainComplex.HomComplexR R L M ◁ (Model.complexSwap R K (Stacks.CochainComplex.HomComplexR R K L)).hom) ≫
+          (Stacks.CochainComplex.HomComplexR R L M ◁
+            Stacks.HomComplex.MonoidalClosed.tensorHomEquiv (Stacks.CochainComplex.HomComplexR R K L) K L (𝟙 _)) ≫
+          Stacks.HomComplex.MonoidalClosed.tensorHomEquiv (Stacks.CochainComplex.HomComplexR R L M) L M (𝟙 _)) := by
   rw [Equiv.eq_symm_apply]
-  have h := chain_internalCurry (HomComplexR R L M) K (HomComplexR R K L) L M (𝟙 _) (𝟙 _)
+  have h := chain_internalCurry (Stacks.CochainComplex.HomComplexR R L M) K (Stacks.CochainComplex.HomComplexR R K L) L M (𝟙 _) (𝟙 _)
   simp only [MonoidalCategory.id_whiskerRight, Category.id_comp,
     Stacks.HomComplex.TensorHomMap.precomp_id, Category.comp_id] at h
   exact h
@@ -2426,8 +2427,8 @@ private lemma internalCurry_test {R : Type u} [CommRing R]
 
 private lemma evaluation_model_comp {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] [SymmetricCategory (C R)]
-    {P F L I : C R} (hF : F.KFlat) [I.IsKInjective]
-    (f : P ⟶ HomComplexR R L I) (g : F ⟶ L) :
+    {P F L I : C R} (hF : (Stacks.CochainComplex.KFlat F)) [I.IsKInjective]
+    (f : P ⟶ Stacks.CochainComplex.HomComplexR R L I) (g : F ⟶ L) :
     (adjunctionCore R).tensor.map (show
       (DerivedCategory.Q.obj P, DerivedCategory.Q.obj F) ⟶
       ((adjunctionCore R).hom.obj (Opposite.op (DerivedCategory.Q.obj L), DerivedCategory.Q.obj I),
@@ -2464,7 +2465,7 @@ private lemma evaluation_model_comp {R : Type u} [CommRing R]
 
 private abbrev tensorModelIso {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] [SymmetricCategory (C R)]
-    (K L : C R) (hL : L.KFlat) :
+    (K L : C R) (hL : (Stacks.CochainComplex.KFlat L)) :
     (adjunctionCore R).tensor.obj (DerivedCategory.Q.obj K, DerivedCategory.Q.obj L) ≅
       DerivedCategory.Q.obj (K ⊗ L) := (tensorComparison R).app (K, ⟨L, hL⟩)
 
@@ -2472,14 +2473,14 @@ private abbrev homModelIso {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] [SymmetricCategory (C R)]
     (L I : C R) [I.IsKInjective] :
     (adjunctionCore R).hom.obj (Opposite.op (DerivedCategory.Q.obj L), DerivedCategory.Q.obj I) ≅
-      DerivedCategory.Q.obj (HomComplexR R L I) :=
+      DerivedCategory.Q.obj (Stacks.CochainComplex.HomComplexR R L I) :=
   (homComparison R).app (Opposite.op L, ⟨I, inferInstance⟩)
 
 private lemma internalCurry_model_test {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{u} R)]
-    (P K T L M : C R) (hP : P.KFlat) (hK : K.KFlat) (hT : T.KFlat)
+    (P K T L M : C R) (hP : (Stacks.CochainComplex.KFlat P)) (hK : (Stacks.CochainComplex.KFlat K)) (hT : (Stacks.CochainComplex.KFlat T))
     [L.IsKInjective] [M.IsKInjective]
-    (f : P ⟶ HomComplexR R L M) (g : T ⟶ HomComplexR R K L) :
+    (f : P ⟶ Stacks.CochainComplex.HomComplexR R L M) (g : T ⟶ Stacks.CochainComplex.HomComplexR R K L) :
     letI := CochainComplex.Koszul.koszulSymmetric R
     let d := adjunctionCore R
     d.homEquiv (d.tensor.obj (DerivedCategory.Q.obj P, DerivedCategory.Q.obj K))
@@ -2493,7 +2494,7 @@ private lemma internalCurry_model_test {R : Type u} [CommRing R]
         (tensorModelIso (P ⊗ K) T hT).hom ≫
         DerivedCategory.Q.map (chainUntranspose ((f ▷ K) ≫
           ChainEvaluation.chainEvaluation K L M ≫
-          Stacks.HomComplex.TensorHomMap.precomp R T (HomComplexR R K L) M g)) := by
+          Stacks.HomComplex.TensorHomMap.precomp R T (Stacks.CochainComplex.HomComplexR R K L) M g)) := by
   let := CochainComplex.Koszul.koszulSymmetric R
   let d := adjunctionCore R
   let p := DerivedCategory.Q.map f ≫ (homModelIso L M).inv
@@ -2540,20 +2541,20 @@ private lemma internalCurry_model_test {R : Type u} [CommRing R]
 
 private lemma internalCurry_comparison {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{u} R)]
-    (K L M : C R) (hK : K.KFlat) [L.IsKInjective] [M.IsKInjective] :
+    (K L M : C R) (hK : (Stacks.CochainComplex.KFlat K)) [L.IsKInjective] [M.IsKInjective] :
     letI := CochainComplex.Koszul.koszulSymmetric R
     let d := adjunctionCore R
     d.internalCurryMor (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L) (DerivedCategory.Q.obj
       M) =
       d.tensor.map ((homModelIso L M).hom, 𝟙 (DerivedCategory.Q.obj K)) ≫
-        (tensorModelIso (HomComplexR R L M) K hK).hom ≫
+        (tensorModelIso (Stacks.CochainComplex.HomComplexR R L M) K hK).hom ≫
         DerivedCategory.Q.map (ChainEvaluation.chainEvaluation K L M) ≫
-        (homModelIso (HomComplexR R K L) M).inv ≫
+        (homModelIso (Stacks.CochainComplex.HomComplexR R K L) M).inv ≫
         d.hom.map ((homModelIso K L).hom.op, 𝟙 (DerivedCategory.Q.obj M)) := by
   let := CochainComplex.Koszul.koszulSymmetric R
   let d := adjunctionCore R
-  obtain ⟨P, f, hP, _, hf, _⟩ := exists_kFlat_resolution (HomComplexR R L M)
-  obtain ⟨T, g, hT, _, hg, _⟩ := exists_kFlat_resolution (HomComplexR R K L)
+  obtain ⟨P, f, hP, _, hf, _⟩ := exists_kFlat_resolution (Stacks.CochainComplex.HomComplexR R L M)
+  obtain ⟨T, g, hT, _, hg, _⟩ := exists_kFlat_resolution (Stacks.CochainComplex.HomComplexR R K L)
   let := hf
   let := hg
   let p : DerivedCategory.Q.obj P ≅ d.hom.obj (Opposite.op (DerivedCategory.Q.obj L),
@@ -2586,7 +2587,7 @@ private lemma internalCurry_comparison {R : Type u} [CommRing R]
   rw [homComplexFunctor_map_left, CategoryTheory.Functor.map_id] at hhom
   have hpair :
       d.hom.map (show
-        (Opposite.op (DerivedCategory.Q.obj (HomComplexR R K L)), DerivedCategory.Q.obj M) ⟶
+        (Opposite.op (DerivedCategory.Q.obj (Stacks.CochainComplex.HomComplexR R K L)), DerivedCategory.Q.obj M) ⟶
         (Opposite.op (d.hom.obj (Opposite.op (DerivedCategory.Q.obj K), DerivedCategory.Q.obj L)),
           DerivedCategory.Q.obj M) from
         ((homModelIso K L).hom.op, 𝟙 (DerivedCategory.Q.obj M))) ≫
@@ -2596,7 +2597,7 @@ private lemma internalCurry_comparison {R : Type u} [CommRing R]
           (Opposite.op (DerivedCategory.Q.obj T), DerivedCategory.Q.obj M) from
           (b.hom.op, 𝟙 (DerivedCategory.Q.obj M))) =
       d.hom.map (show
-        (Opposite.op (DerivedCategory.Q.obj (HomComplexR R K L)), DerivedCategory.Q.obj M) ⟶
+        (Opposite.op (DerivedCategory.Q.obj (Stacks.CochainComplex.HomComplexR R K L)), DerivedCategory.Q.obj M) ⟶
         (Opposite.op (DerivedCategory.Q.obj T), DerivedCategory.Q.obj M) from
         ((DerivedCategory.Q.map g).op, 𝟙 (DerivedCategory.Q.obj M))) := by
     rw [← d.hom.map_comp]
@@ -2610,10 +2611,10 @@ private lemma internalCurry_comparison {R : Type u} [CommRing R]
       d.tensor.map (show
         (d.hom.obj (Opposite.op (DerivedCategory.Q.obj L), DerivedCategory.Q.obj M),
           DerivedCategory.Q.obj K) ⟶
-        (DerivedCategory.Q.obj (HomComplexR R L M), DerivedCategory.Q.obj K) from
+        (DerivedCategory.Q.obj (Stacks.CochainComplex.HomComplexR R L M), DerivedCategory.Q.obj K) from
         ((homModelIso L M).hom, 𝟙 (DerivedCategory.Q.obj K))) =
     d.tensor.map (show (DerivedCategory.Q.obj P, DerivedCategory.Q.obj K) ⟶
-      (DerivedCategory.Q.obj (HomComplexR R L M), DerivedCategory.Q.obj K) from
+      (DerivedCategory.Q.obj (Stacks.CochainComplex.HomComplexR R L M), DerivedCategory.Q.obj K) from
       (DerivedCategory.Q.map f, 𝟙 (DerivedCategory.Q.obj K))) := by
     rw [d.tensor_map_comp]
     simp only [Iso.trans_hom, asIso_hom, Iso.symm_hom, Iso.app_inv, Iso.app_hom, Category.assoc,
@@ -2635,7 +2636,7 @@ private lemma internalCurry_comparison {R : Type u} [CommRing R]
   have htensor := tensorComparison_naturality (R := R) f (𝟙 K) hK hK
   rw [CategoryTheory.Functor.map_id] at htensor
   change d.tensor.map (DerivedCategory.Q.map f, 𝟙 (DerivedCategory.Q.obj K)) ≫
-    (tensorModelIso (HomComplexR R L M) K hK).hom =
+    (tensorModelIso (Stacks.CochainComplex.HomComplexR R L M) K hK).hom =
     (tensorModelIso P K hK).hom ≫ DerivedCategory.Q.map (f ▷ K) at htensor
   rw [reassoc_of% htensor]
   simp only [← CategoryTheory.Functor.map_comp_assoc]
@@ -2662,7 +2663,7 @@ using the canonical tensor comparisons and any proof that `K ⊗ T` is K-flat. -
 public theorem derivedHomAdjunction_tensorAssoc_comparison {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{u} R)]
     (P K T : CochainComplex (ModuleCat.{u} R) ℤ)
-    (hP : P.KFlat) (hK : K.KFlat) (hT : T.KFlat) (hKT : (K ⊗ T).KFlat) :
+    (hP : (Stacks.CochainComplex.KFlat P)) (hK : (Stacks.CochainComplex.KFlat K)) (hT : (Stacks.CochainComplex.KFlat T)) (hKT : (Stacks.CochainComplex.KFlat (K ⊗ T))) :
     let d := derivedHomAdjunction (R := R)
     (d.tensorAssoc (DerivedCategory.Q.obj P) (DerivedCategory.Q.obj K)
       (DerivedCategory.Q.obj T)).hom ≫
@@ -2891,7 +2892,7 @@ public def derivedHomULiftIso :
 
 /-- A K-flat tensor model, transported to `D(R)` by restriction of scalars. -/
 public def derivedTensorModelIso (K L : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ)
-    (hL : L.KFlat) :
+    (hL : (Stacks.CochainComplex.KFlat L)) :
     (derivedHomAdjunctionOverRing R).tensor.obj
       ((derivedScalarEquivalence R).functor.obj (DerivedCategory.Q.obj K),
         (derivedScalarEquivalence R).functor.obj (DerivedCategory.Q.obj L)) ≅
@@ -2942,13 +2943,13 @@ end Adjunction
 
 section Currying
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 universe u v w
 
 section
 
-open CochainComplex HomComplex
+open _root_.CochainComplex _root_.CochainComplex.HomComplex
 
 
 /-- The canonical currying isomorphism for a derived-Hom adjunction, characterized on
@@ -2982,7 +2983,7 @@ public structure DerivedHomCurrying {R : Type u} [CommRing R]
   /-- On a K-flat second source and a K-injective target, currying is the image of the
   Hom-complex currying map of 0A5Y under localization, after the derived-Hom and tensor
   comparisons. The first source complex is arbitrary. -/
-  representative_comparison (K L I : CochainComplex (ModuleCat R) ℤ) (hL : L.KFlat)
+  representative_comparison (K L I : CochainComplex (ModuleCat R) ℤ) (hL : (Stacks.CochainComplex.KFlat L))
       [I.IsKInjective] :
     letI := homComplex_isKInjective_of_kFlat L I hL
     (iso (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
@@ -3022,7 +3023,7 @@ public theorem tensorUnitLeft_naturality (_c : DerivedHomCurrying d)
 
 /-- The unit used by currying agrees with the ordinary unit on K-flat representatives. -/
 public theorem tensorUnitLeft_comparison (_c : DerivedHomCurrying d)
-    (K : CochainComplex (ModuleCat R) ℤ) (hK : K.KFlat) :
+    (K : CochainComplex (ModuleCat R) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) :
     (d.tensorIso (𝟙_ (CochainComplex (ModuleCat R) ℤ)) K hK).hom ≫
       (DerivedCategory.Q.mapIso (λ_ K)).hom = (d.tensorUnitLeft (DerivedCategory.Q.obj K)).hom :=
   d.tensorUnitLeft_comparison K hK
@@ -3190,7 +3191,7 @@ private theorem curryIso_naturality_right (d : DerivedHomData R)
   rw [h, d.homEquiv_naturality_right, Category.assoc]
 
 private def modelCurryIso (d : DerivedHomData R)
-    (K L I : CochainComplex (ModuleCat R) ℤ) (hL : L.KFlat) [I.IsKInjective] :
+    (K L I : CochainComplex (ModuleCat R) ℤ) (hL : (Stacks.CochainComplex.KFlat L)) [I.IsKInjective] :
     d.hom.obj (Opposite.op (DerivedCategory.Q.obj K),
       d.hom.obj (Opposite.op (DerivedCategory.Q.obj L), DerivedCategory.Q.obj I)) ≅
     d.hom.obj (Opposite.op (d.tensor.obj (DerivedCategory.Q.obj K,
@@ -3203,7 +3204,7 @@ private def modelCurryIso (d : DerivedHomData R)
     d.hom.mapIso ((d.tensorIso K L hL).op.prod (Iso.refl _))
 
 private theorem modelCurryIso_comparison (d : DerivedHomData R)
-    (K L I : CochainComplex (ModuleCat R) ℤ) (hL : L.KFlat) [I.IsKInjective] :
+    (K L I : CochainComplex (ModuleCat R) ℤ) (hL : (Stacks.CochainComplex.KFlat L)) [I.IsKInjective] :
     letI := homComplex_isKInjective_of_kFlat L I hL
     (modelCurryIso d K L I hL).hom ≫
       d.hom.map ((d.tensorIso K L hL).inv.op, 𝟙 (DerivedCategory.Q.obj I)) ≫
@@ -3218,7 +3219,7 @@ private theorem modelCurryIso_comparison (d : DerivedHomData R)
 private theorem exists_kFlat_right_fraction
     {K L : CochainComplex (ModuleCat R) ℤ}
     (f : DerivedCategory.Q.obj K ⟶ DerivedCategory.Q.obj L) :
-    ∃ (P : CochainComplex (ModuleCat R) ℤ) (_ : P.KFlat)
+    ∃ (P : CochainComplex (ModuleCat R) ℤ) (_ : (Stacks.CochainComplex.KFlat P))
       (s : P ⟶ K) (_ : IsIso (DerivedCategory.Q.map s)) (g : P ⟶ L),
       f = inv (DerivedCategory.Q.map s) ≫ DerivedCategory.Q.map g := by
   obtain ⟨A, s, hs, g, rfl⟩ := DerivedCategory.right_fac f
@@ -3231,7 +3232,7 @@ private theorem exists_kFlat_right_fraction
   · simp [CategoryTheory.Functor.map_comp]
 
 private theorem exists_kFlat_model (X : DerivedCategory (ModuleCat R)) :
-    ∃ (P : CochainComplex (ModuleCat R) ℤ), P.KFlat ∧
+    ∃ (P : CochainComplex (ModuleCat R) ℤ), (Stacks.CochainComplex.KFlat P) ∧
       Nonempty (DerivedCategory.Q.obj P ≅ X) := by
   obtain ⟨P, p, hP, _, hp, _⟩ :=
       exists_kFlat_resolution (DerivedCategory.Q.objPreimage X)
@@ -3309,7 +3310,7 @@ private theorem homIso_naturality_right (d : DerivedHomData R)
   exact h
 
 private theorem modelCurryIso_naturality_left (d : DerivedHomData R)
-    {K K' L I : CochainComplex (ModuleCat R) ℤ} (hL : L.KFlat) [I.IsKInjective]
+    {K K' L I : CochainComplex (ModuleCat R) ℤ} (hL : (Stacks.CochainComplex.KFlat L)) [I.IsKInjective]
     (f : K' ⟶ K) :
     d.hom.map ((DerivedCategory.Q.map f).op,
         𝟙 (d.hom.obj (Opposite.op (DerivedCategory.Q.obj L), DerivedCategory.Q.obj I))) ≫
@@ -3437,7 +3438,7 @@ private theorem inverse_naturality {C : Type*} [Category* C]
 
 private theorem modelCurryIso_naturality_middle (d : DerivedHomData R)
     {K L L' I : CochainComplex (ModuleCat R) ℤ}
-    (hL : L.KFlat) (hL' : L'.KFlat) [I.IsKInjective] (f : L' ⟶ L) :
+    (hL : (Stacks.CochainComplex.KFlat L)) (hL' : (Stacks.CochainComplex.KFlat L')) [I.IsKInjective] (f : L' ⟶ L) :
     homMap d (𝟙 (DerivedCategory.Q.obj K)) (homMap d (DerivedCategory.Q.map f)
       (𝟙 (DerivedCategory.Q.obj I))) ≫ (modelCurryIso d K L' I hL').hom =
     (modelCurryIso d K L I hL).hom ≫ homMap d
@@ -3479,7 +3480,7 @@ private theorem modelCurryIso_naturality_middle (d : DerivedHomData R)
 
 private theorem modelCurryIso_naturality_right (d : DerivedHomData R)
     {K L I I' : CochainComplex (ModuleCat R) ℤ}
-    (hL : L.KFlat) [I.IsKInjective] [I'.IsKInjective] (f : I ⟶ I') :
+    (hL : (Stacks.CochainComplex.KFlat L)) [I.IsKInjective] [I'.IsKInjective] (f : I ⟶ I') :
     homMap d (𝟙 (DerivedCategory.Q.obj K))
       (homMap d (𝟙 (DerivedCategory.Q.obj L)) (DerivedCategory.Q.map f)) ≫
         (modelCurryIso d K L I' hL).hom =
@@ -3525,7 +3526,7 @@ private abbrev firstVariable (L M : DerivedCategory (ModuleCat R)) :
   (𝟭 _).prod' ((CategoryTheory.Functor.const _).obj (Opposite.op L, M))
 
 private def modelCurryLeft (d : DerivedHomData R)
-    (L I : CochainComplex (ModuleCat R) ℤ) (hL : L.KFlat) [I.IsKInjective] :
+    (L I : CochainComplex (ModuleCat R) ℤ) (hL : (Stacks.CochainComplex.KFlat L)) [I.IsKInjective] :
     firstVariable (DerivedCategory.Q.obj L) (DerivedCategory.Q.obj I) ⋙ iteratedHomFunctor d ≅
       firstVariable (DerivedCategory.Q.obj L) (DerivedCategory.Q.obj I) ⋙ tensorHomFunctor d := by
   let F := firstVariable (DerivedCategory.Q.obj L) (DerivedCategory.Q.obj I) ⋙
@@ -3543,7 +3544,7 @@ private def modelCurryLeft (d : DerivedHomData R)
   exact Localization.liftNatIso Q W (Q ⋙ F) (Q ⋙ G) F G e
 
 private theorem modelCurryLeft_app (d : DerivedHomData R)
-    (K L I : CochainComplex (ModuleCat R) ℤ) (hL : L.KFlat) [I.IsKInjective] :
+    (K L I : CochainComplex (ModuleCat R) ℤ) (hL : (Stacks.CochainComplex.KFlat L)) [I.IsKInjective] :
     (modelCurryLeft d L I hL).hom.app (Opposite.op (DerivedCategory.Q.obj K)) =
       (modelCurryIso d K L I hL).hom := by
   dsimp only [modelCurryLeft, Localization.liftNatIso]
@@ -3562,7 +3563,7 @@ private theorem naturality_comp_inv {C D : Type*} [Category* C] [Category* D]
   rw [← hg, ← Category.assoc (inv (F.map g)), IsIso.inv_hom_id, Category.id_comp, hf]
 
 private theorem modelCurryIso_naturality_left_derived (d : DerivedHomData R)
-    {K K' L I : CochainComplex (ModuleCat R) ℤ} (hL : L.KFlat) [I.IsKInjective]
+    {K K' L I : CochainComplex (ModuleCat R) ℤ} (hL : (Stacks.CochainComplex.KFlat L)) [I.IsKInjective]
     (f : DerivedCategory.Q.obj K' ⟶ DerivedCategory.Q.obj K) :
     homMap d f
         (𝟙 (d.hom.obj (Opposite.op (DerivedCategory.Q.obj L), DerivedCategory.Q.obj I))) ≫
@@ -3583,7 +3584,7 @@ private abbrev middleVariable (K M : DerivedCategory (ModuleCat R)) :
 
 private theorem modelCurryIso_naturality_middle_derived (d : DerivedHomData R)
     {K L L' I : CochainComplex (ModuleCat R) ℤ}
-    (hL : L.KFlat) (hL' : L'.KFlat) [I.IsKInjective]
+    (hL : (Stacks.CochainComplex.KFlat L)) (hL' : (Stacks.CochainComplex.KFlat L')) [I.IsKInjective]
     (f : DerivedCategory.Q.obj L' ⟶ DerivedCategory.Q.obj L) :
     homMap d (𝟙 (DerivedCategory.Q.obj K)) (homMap d f (𝟙 (DerivedCategory.Q.obj I))) ≫
         (modelCurryIso d K L' I hL').hom =
@@ -3611,7 +3612,7 @@ private theorem modelCurryIso_naturality_middle_derived (d : DerivedHomData R)
 
 private theorem modelCurryIso_naturality_right_derived (d : DerivedHomData R)
     {K L I I' : CochainComplex (ModuleCat R) ℤ}
-    (hL : L.KFlat) [I.IsKInjective] [I'.IsKInjective]
+    (hL : (Stacks.CochainComplex.KFlat L)) [I.IsKInjective] [I'.IsKInjective]
     (f : DerivedCategory.Q.obj I ⟶ DerivedCategory.Q.obj I') :
     homMap d (𝟙 (DerivedCategory.Q.obj K))
       (homMap d (𝟙 (DerivedCategory.Q.obj L)) f) ≫ (modelCurryIso d K L I' hL).hom =
@@ -3622,7 +3623,7 @@ private theorem modelCurryIso_naturality_right_derived (d : DerivedHomData R)
 
 private theorem modelCurryIso_naturality (d : DerivedHomData R)
     {K K' L L' I I' : CochainComplex (ModuleCat R) ℤ}
-    (hL : L.KFlat) (hL' : L'.KFlat) [I.IsKInjective] [I'.IsKInjective]
+    (hL : (Stacks.CochainComplex.KFlat L)) (hL' : (Stacks.CochainComplex.KFlat L')) [I.IsKInjective] [I'.IsKInjective]
     (f : DerivedCategory.Q.obj K' ⟶ DerivedCategory.Q.obj K)
     (g : DerivedCategory.Q.obj L' ⟶ DerivedCategory.Q.obj L)
     (h : DerivedCategory.Q.obj I ⟶ DerivedCategory.Q.obj I') :
@@ -3644,7 +3645,7 @@ private theorem modelCurryIso_naturality (d : DerivedHomData R)
 
 private abbrev complexModels (R : Type u) [CommRing R] :=
   CochainComplex (ModuleCat.{u} R) ℤ ×
-    {L : CochainComplex (ModuleCat.{u} R) ℤ // L.KFlat} ×
+    {L : CochainComplex (ModuleCat.{u} R) ℤ // (Stacks.CochainComplex.KFlat L)} ×
     {I : CochainComplex (ModuleCat.{u} R) ℤ // I.IsKInjective}
 
 private abbrev modelObject (X : complexModels R) := modelTriple X.1 X.2.1.val X.2.2.val
@@ -3674,7 +3675,7 @@ private def canonicalCurryIso (d : DerivedHomData R) :
       modelCurryIso_naturality d X.2.1.property Y.2.1.property f.1.unop f.2.1.unop f.2.2
 
 private theorem canonicalCurryIso_app (d : DerivedHomData R)
-    (K L I : CochainComplex (ModuleCat R) ℤ) (hL : L.KFlat) [I.IsKInjective] :
+    (K L I : CochainComplex (ModuleCat R) ℤ) (hL : (Stacks.CochainComplex.KFlat L)) [I.IsKInjective] :
     (canonicalCurryIso d).hom.app (modelTriple K L I) = (modelCurryIso d K L I hL).hom := by
   let := modelsFunctor_essSurj (R := R)
   unfold canonicalCurryIso
@@ -3686,7 +3687,7 @@ private theorem canonicalCurryIso_app (d : DerivedHomData R)
     homMap] using
     modelCurryIso_naturality d X.2.1.property Y.2.1.property f.1.unop f.2.1.unop f.2.2
 
-open CochainComplex HomComplex HomologicalComplex
+open _root_.CochainComplex _root_.CochainComplex.HomComplex _root_.HomologicalComplex
 
 omit [HasDerivedCategory.{v} (ModuleCat.{u} R)] in
 private theorem chainTranspose_apply {K L I : CochainComplex (ModuleCat R) ℤ}
@@ -3700,7 +3701,7 @@ private abbrev chainZero {K I : CochainComplex (ModuleCat R) ℤ} (f : K ⟶ I) 
 
 omit [HasDerivedCategory.{v} (ModuleCat.{u} R)] in
 private theorem tensor_kFlat {K L : CochainComplex (ModuleCat R) ℤ}
-    (hK : K.KFlat) (hL : L.KFlat) : (K ⊗ L).KFlat :=
+    (hK : (Stacks.CochainComplex.KFlat K)) (hL : (Stacks.CochainComplex.KFlat L)) : (Stacks.CochainComplex.KFlat (K ⊗ L)) :=
   Construction.kFlat_tensor K L hK hL
 
 omit [HasDerivedCategory.{v} (ModuleCat.{u} R)] in
@@ -3742,7 +3743,7 @@ private theorem chainZero_apply {K I : CochainComplex (ModuleCat R) ℤ}
 
 omit [HasDerivedCategory.{v} (ModuleCat.{u} R)] in
 private theorem ofHom_homComplex_apply
-    {K L I : CochainComplex (ModuleCat R) ℤ} (f : K ⟶ HomComplexR R L I)
+    {K L I : CochainComplex (ModuleCat R) ℤ} (f : K ⟶ Stacks.CochainComplex.HomComplexR R L I)
     (r q s t : ℤ) (hrq : r + 0 = q) (hqt : s + q = t) (x : K.X r) (y : L.X s) :
     ((((Cochain.ofHom f).v r q hrq).hom x).v s t hqt).hom y =
       (((f.f r).hom x).v s t (by omega)).hom y := by
@@ -3830,7 +3831,7 @@ private theorem homEquiv_naturality (d : DerivedHomData R)
   simp only [← Category.assoc, d.tensor_map_comp, Category.id_comp, Category.comp_id]
 
 private theorem modelCurryIso_homZero_map (d : DerivedHomData R)
-    (K L I : CochainComplex (ModuleCat R) ℤ) (hK : K.KFlat) (hL : L.KFlat)
+    (K L I : CochainComplex (ModuleCat R) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) (hL : (Stacks.CochainComplex.KFlat L))
     [I.IsKInjective] (h : K ⊗ L ⟶ I) :
     (d.homZeroEquiv (DerivedCategory.Q.obj K)
         (d.hom.obj (Opposite.op (DerivedCategory.Q.obj L), DerivedCategory.Q.obj I))).symm
@@ -3859,7 +3860,7 @@ private theorem modelCurryIso_homZero_map (d : DerivedHomData R)
     CategoryTheory.Functor.map_comp, Category.assoc] using hc
 
 private theorem modelCurryIso_homZero (d : DerivedHomData R)
-    (K L I : CochainComplex (ModuleCat R) ℤ) (hK : K.KFlat) (hL : L.KFlat)
+    (K L I : CochainComplex (ModuleCat R) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) (hL : (Stacks.CochainComplex.KFlat L))
     [I.IsKInjective]
     (a : DerivedCategory.Q.obj K ⟶
       d.hom.obj (Opposite.op (DerivedCategory.Q.obj L), DerivedCategory.Q.obj I)) :
@@ -3982,7 +3983,7 @@ end
 
 section
 
-open CochainComplex HomComplex
+open _root_.CochainComplex _root_.CochainComplex.HomComplex
 
 /-- Currying in an arbitrary larger universe of modules. Lifting the ring allows use of
 Mathlib's monoidal module category, whose ring and module universes must agree. The ring
@@ -4019,7 +4020,7 @@ section Evaluation
 
 universe u
 
-open CategoryTheory MonoidalCategory CochainComplex
+open _root_.CategoryTheory MonoidalCategory _root_.CochainComplex
 
 
 variable {R : Type u} [CommRing R] [HasDerivedCategory (ModuleCat R)]
@@ -4047,12 +4048,12 @@ public theorem exists_evaluationToIteratedDerivedHom :
         D.tensor.map (D.hom.map (𝟙 (Opposite.op L), f), 𝟙 K) ≫ e K L M' =
           e K L M ≫ D.hom.map
             (𝟙 (Opposite.op (D.hom.obj (Opposite.op K, L))), f)) ∧
-      (∀ (K L M : CochainComplex (ModuleCat R) ℤ) (hK : K.KFlat)
+      (∀ (K L M : CochainComplex (ModuleCat R) ℤ) (hK : (Stacks.CochainComplex.KFlat K))
           [L.IsKInjective] [M.IsKInjective],
         D.tensor.map ((D.homIso L M).hom, 𝟙 (DerivedCategory.Q.obj K)) ≫
-              (D.tensorIso (HomComplexR R L M) K hK).hom ≫
+              (D.tensorIso (Stacks.CochainComplex.HomComplexR R L M) K hK).hom ≫
               DerivedCategory.Q.map (e₀ K L M) ≫
-              (D.homIso (HomComplexR R K L) M).inv ≫
+              (D.homIso (Stacks.CochainComplex.HomComplexR R K L) M).inv ≫
               D.hom.map ((D.homIso K L).hom.op, 𝟙 (DerivedCategory.Q.obj M)) =
             e (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
               (DerivedCategory.Q.obj M)) := by
@@ -4085,9 +4086,9 @@ distinguishedness they rest on is about no derived category at all and lives in
 
 universe u v w
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CochainComplex HomComplex
-open Model (homComplexFunctorFlip homComplexFunctorFlip_additive
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CochainComplex _root_.CochainComplex.HomComplex
+open _root_.Stacks.StacksDraft.DerivedHom.Model (homComplexFunctorFlip homComplexFunctorFlip_additive
   homComplex_shortExact_of_degreewiseSplit)
 
 /-- Derived Hom into a fixed second argument, as a contravariant functor of the first. -/
@@ -4152,7 +4153,7 @@ private lemma exists_distinguished_derivedHom_of_isKInjective
     rw [← Category.assoc, ← H.map_comp, ← op_comp, ← hpq, op_comp, H.map_comp]
     simp only [Category.assoc]
     exact congrArg (H.map q.op ≫ ·) (c.hom.naturality g.op)
-  apply exists_distinguished_of_iso _ _ _ (DerivedCategory.triangleOfSES_distinguished hS)
+  apply CategoryTheory.Pretriangulated.exists_distinguished_of_iso _ _ _ (DerivedCategory.triangleOfSES_distinguished hS)
     a₃ a₂ a₁
   · exact key T.mor₂ _ _ S.g e'.inv.comm₂
   · exact key T.mor₁ _ _ S.f e'.inv.comm₁
@@ -4169,7 +4170,7 @@ public lemma exists_distinguished_derivedHom
   let := hI
   obtain ⟨δ, hδ⟩ := exists_distinguished_derivedHom_of_isKInjective d I T hT
   let c := (CategoryTheory.Functor.curry.obj d.hom).flip.mapIso e.symm
-  exact exists_distinguished_of_iso _ _ _ hδ
+  exact CategoryTheory.Pretriangulated.exists_distinguished_of_iso _ _ _ hδ
     (c.app (Opposite.op T.obj₃)) (c.app (Opposite.op T.obj₂))
     (c.app (Opposite.op T.obj₁))
     (c.hom.naturality T.mor₂.op) (c.hom.naturality T.mor₁.op)
@@ -4177,3 +4178,4 @@ public lemma exists_distinguished_derivedHom
 end FirstVariableTriangulated
 
 end StacksDraft.DerivedHom
+end Stacks

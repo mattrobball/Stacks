@@ -12,9 +12,10 @@ the structure sheaf `𝒪 = 𝒪 ⧸ 0`. It also records that a morphism out of 
 vanishes in degree zero is zero.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 open scoped Simplicial
 
 universe u
@@ -98,3 +99,4 @@ end
 end CategoryTheory.PointSimplicialSite
 
 end
+end Stacks

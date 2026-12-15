@@ -31,7 +31,7 @@ scheme.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
 
 namespace Stacks.Cohomology.PerfectComplexes
 
@@ -41,7 +41,7 @@ universe u d
 ring and module universes. -/
 theorem isPerfectComplex_iff_ringedSpace {X : RingedSpace.{u, u}}
     (E : CochainComplex (OXMod.{u, u, u} X) ℤ) :
-    IsPerfectComplex E ↔ RingedSpace.IsPerfectComplex E :=
+    IsPerfectComplex E ↔ AlgebraicGeometry.RingedSpace.IsPerfectComplex E :=
   Iff.rfl
 
 /-- The two spellings of perfectness of an object of the derived category of `𝒪_X`-modules
@@ -49,7 +49,7 @@ agree at coinciding space, ring and module universes. -/
 theorem isPerfect_iff_ringedSpace {X : RingedSpace.{u, u}}
     [HasDerivedCategory.{d} (OXMod.{u, u, u} X)]
     (K : DerivedCategory (OXMod.{u, u, u} X)) :
-    IsPerfect K ↔ RingedSpace.IsPerfect K :=
+    IsPerfect K ↔ AlgebraicGeometry.RingedSpace.IsPerfect K :=
   Iff.rfl
 
 end Stacks.Cohomology.PerfectComplexes
@@ -61,15 +61,15 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 /-- `ApproximationHolds` and `HasPerfectApproximation` agree on a triple `(T, E, m)`. -/
-theorem approximationHolds_iff_hasPerfectApproximation (X : Scheme.{u}) (T : Set X)
+theorem _root_.Stacks.AlgebraicGeometry.PerfectApproximation.approximationHolds_iff_hasPerfectApproximation (X : Scheme.{u}) (T : Set X)
     (E : DerivedCategory.{u + 1} X.Modules) (m : ℤ) :
-    ApproximationHolds X T E m ↔ HasPerfectApproximation X T E m :=
+    Stacks.AlgebraicGeometry.PerfectApproximation.ApproximationHolds X T E m ↔ Stacks.AlgebraicGeometry.HasPerfectApproximation X T E m :=
   Iff.rfl
 
 /-- `ApproximationByPerfectComplexes` and `HasApproximationByPerfectComplexes` agree on a
 scheme. -/
-theorem approximationByPerfectComplexes_iff (X : Scheme.{u}) :
-    ApproximationByPerfectComplexes X ↔ HasApproximationByPerfectComplexes X :=
+theorem _root_.Stacks.AlgebraicGeometry.PerfectApproximation.approximationByPerfectComplexes_iff (X : Scheme.{u}) :
+    Stacks.AlgebraicGeometry.PerfectApproximation.ApproximationByPerfectComplexes X ↔ Stacks.AlgebraicGeometry.HasApproximationByPerfectComplexes X :=
   Iff.rfl
 
 end AlgebraicGeometry.PerfectApproximation

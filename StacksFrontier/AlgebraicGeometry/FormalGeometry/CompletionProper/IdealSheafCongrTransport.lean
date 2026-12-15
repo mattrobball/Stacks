@@ -131,7 +131,7 @@ unfolded statement `IsProper ((vanishingIdeal Z).subschemeι ≫ f)` carries no 
 and the rewrite is performed there. -/
 public theorem isProperOver_of_eq {X S : Scheme.{u}} {f g : X ⟶ S}
     [LocallyOfFiniteType f] [LocallyOfFiniteType g] (h : f = g) {Z : Closeds X}
-    (hZ : IsProperOver f Z) : IsProperOver g Z := by
+    (hZ : AlgebraicGeometry.IsProperOver f Z) : AlgebraicGeometry.IsProperOver g Z := by
   have h' : IsProper ((Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ f) := hZ
   rw [h] at h'
   exact h'
@@ -182,10 +182,10 @@ public theorem exists_hasProperSupport_iso_coherentAdicPullback_of_isOpenImmersi
     (U : X.Opens) (hiso : IsIso (π₀ ∣_ U)) :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
     letI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-    letI : IsNoetherian X := { }
+    letI : AlgebraicGeometry.IsNoetherian X := { }
     ∀ 𝓕 : CoherentAdicSystems (baseIdealSheaf A I f),
       HasProperSupport f (𝓕.obj.obj (op 0)) →
-        ∃ (Y : Scheme.{u}) (π : Y ⟶ X) (_ : IsProper π) (_ : IsNoetherian Y),
+        ∃ (Y : Scheme.{u}) (π : Y ⟶ X) (_ : IsProper π) (_ : AlgebraicGeometry.IsNoetherian Y),
           IsIso (π ∣_ U) ∧
             ∃ G : AlgebraicGeometry.SheafOfModules.CoherentModules Y.ringCatSheaf,
               HasProperSupport (π ≫ f) G.obj ∧
@@ -193,10 +193,10 @@ public theorem exists_hasProperSupport_iso_coherentAdicPullback_of_isOpenImmersi
                   (completionFunctor Y ((baseIdealSheaf A I f).comap π)).obj G) := by
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   let : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  let : IsNoetherian X := { }
+  let : AlgebraicGeometry.IsNoetherian X := { }
   have := hπ₀
   have := hj
-  have : IsProper p := isProper_of_isProjectiveMorphism p hp
+  have : IsProper p := AlgebraicGeometry.isProper_of_isProjectiveMorphism p hp
   let : IsLocallyNoetherian Y' := LocallyOfFiniteType.isLocallyNoetherian p
   intro 𝓕 h𝓕
   -- the open subscheme of `Y'` cut out by the image of `j`, and the modification inside it
@@ -206,7 +206,7 @@ public theorem exists_hasProperSupport_iso_coherentAdicPullback_of_isOpenImmersi
   have : IsProper π := by rw [hπ]; infer_instance
   let : IsLocallyNoetherian (V : Scheme.{u}) := inferInstance
   let : CompactSpace (V : Scheme.{u}) := QuasiCompact.compactSpace_of_compactSpace π
-  let : IsNoetherian (V : Scheme.{u}) := { }
+  let : AlgebraicGeometry.IsNoetherian (V : Scheme.{u}) := { }
   -- the two base morphisms agree, so the two ideal sheaves do
   have hej : e.inv ≫ j = V.ι := Scheme.Hom.isoOpensRange_inv_comp j
   have hcomp : π ≫ f = V.ι ≫ p := by
@@ -221,9 +221,9 @@ public theorem exists_hasProperSupport_iso_coherentAdicPullback_of_isOpenImmersi
     rw [← hideal]
     exact ((coherentAdicPullback π (baseIdealSheaf A I f)).obj 𝓕).property
   -- its first term has support proper over `A`, because `π` is proper
-  have : _root_.SheafOfModules.IsCoherent.{u} (𝓕.obj.obj (op 0)) := 𝓕.property.isCoherent 0
+  have : Root.SheafOfModules.IsCoherent.{u} (𝓕.obj.obj (op 0)) := 𝓕.property.isCoherent 0
   have : (𝓕.obj.obj (op 0)).IsFiniteType :=
-    _root_.SheafOfModules.IsCoherent.isFiniteType (M := 𝓕.obj.obj (op 0))
+    Root.SheafOfModules.IsCoherent.isFiniteType (M := 𝓕.obj.obj (op 0))
   obtain ⟨W, hWeq, hWp⟩ :=
     hasProperSupport_pullback_of_isProper π f (𝓕.obj.obj (op 0)) h𝓕
   -- the algebraization over `V`, by the projective case on the compactification
@@ -260,10 +260,10 @@ public theorem exists_hasProperSupport_iso_coherentAdicPullback_of_denseChowModi
     [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
     letI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-    letI : IsNoetherian X := { }
+    letI : AlgebraicGeometry.IsNoetherian X := { }
     ∀ 𝓕 : CoherentAdicSystems (baseIdealSheaf A I f),
       HasProperSupport f (𝓕.obj.obj (op 0)) →
-        ∃ (Y : Scheme.{u}) (π : Y ⟶ X) (_ : IsProper π) (_ : IsNoetherian Y) (U : X.Opens),
+        ∃ (Y : Scheme.{u}) (π : Y ⟶ X) (_ : IsProper π) (_ : AlgebraicGeometry.IsNoetherian Y) (U : X.Opens),
           IsIso (π ∣_ U) ∧ Dense (U : Set X) ∧
             ∃ G : AlgebraicGeometry.SheafOfModules.CoherentModules Y.ringCatSheaf,
               HasProperSupport (π ≫ f) G.obj ∧
@@ -271,7 +271,7 @@ public theorem exists_hasProperSupport_iso_coherentAdicPullback_of_denseChowModi
                   (completionFunctor Y ((baseIdealSheaf A I f).comap π)).obj G) := by
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   let : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  let : IsNoetherian X := { }
+  let : AlgebraicGeometry.IsNoetherian X := { }
   obtain ⟨Y₀, Y', π₀, j, p, U, hπ₀, -, hj, hp, hjp, hU, hiso⟩ :=
     exists_isOpenImmersion_isProjectiveMorphism_denseChowModification f
   intro 𝓕 h𝓕
@@ -310,7 +310,7 @@ public theorem isProper_systemAnnihilatorIdeal_of_join
     (h088B : IsDirectImageComparison.{u})
     (hJoin : letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
       letI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-      letI : IsNoetherian X := { }
+      letI : AlgebraicGeometry.IsNoetherian X := { }
       ∀ (K : X.IdealSheafData) (𝓕 : CoherentAdicSystems (baseIdealSheaf A I f)),
         IsSystemAnnihilatedBy K 𝓕.obj → HasProperSupport f (𝓕.obj.obj (op 0)) →
           IsProper ((systemAnnihilatorIdeal 𝓕).subschemeι ≫ f) ∨
@@ -323,7 +323,7 @@ public theorem isProper_systemAnnihilatorIdeal_of_join
         IsProper ((systemAnnihilatorIdeal 𝓖).subschemeι ≫ f) := by
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   let : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  let : IsNoetherian X := { }
+  let : AlgebraicGeometry.IsNoetherian X := { }
   refine isProper_systemAnnihilatorIdeal_of_transport A I f h088B (fun K 𝓕 hK h𝓕 => ?_)
   rcases hJoin K 𝓕 hK h𝓕 with hdone | hjoin
   · -- the degenerate disjunct is the left disjunct of `hTransport` verbatim

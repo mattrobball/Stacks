@@ -74,13 +74,15 @@ equivalence there admits families indexed by the integral closed subspaces of `Y
 * [Stacks Project, Tag 0EQ6](https://stacks.math.columbia.edu/tag/0EQ6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u v
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 /-- For an isomorphism `e : P ≅ Q` and a morphism `b : P ⟶ R`, the inverse image of a subfunctor
 `A ⊆ R` along `e⁻¹ ≫ b` is isomorphic to its inverse image along `b`, through `e⁻¹`. -/
@@ -119,6 +121,7 @@ theorem preimageIsoPreimageComp_hom_comp_ι {C : Type*} [Category C] {P Q R : C 
 end CategoryTheory.Subfunctor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -469,10 +472,10 @@ theorem cycleClosedPushforward_vanishingLocus_closedSubspaceComponentImageSectio
     exact hgW
   have key := cycleGroupClosedPushforward_closedSubspaceCycle_eq_of_iso D sX hX hj₁ hj₂ _ hWg _
     hVg rfl (Category.assoc _ _ _) _ _ _ _
-    (Subfunctor.preimageIsoPreimageComp φ V.subspace.ι
+    (CategoryTheory.Subfunctor.preimageIsoPreimageComp φ V.subspace.ι
       (vanishingLocus D (Y.val.ι ≫ sX) hYg (closedSubspaceModuleRestrict D sX hX L Y) s).val)
     (by
-      rw [← Category.assoc, Subfunctor.preimageIsoPreimageComp_hom_comp_ι, Category.assoc,
+      rw [← Category.assoc, CategoryTheory.Subfunctor.preimageIsoPreimageComp_hom_comp_ι, Category.assoc,
         hgW'])
     k hd₁' hd₂'
   have e₁ := closedSubspaceCycle_congr D _ hWg (congrArg Subtype.val h₁) _ _ k hd₁ hd₁'
@@ -733,3 +736,4 @@ end RegularSection
 end AlgebraicGeometry.Space
 
 end
+end Stacks

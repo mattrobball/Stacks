@@ -30,7 +30,8 @@ isomorphism exists.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace Deformation.GroupoidInFunctors
 
@@ -250,3 +251,4 @@ public noncomputable def completionRestrictIso
     exact ⟨e, rfl, rfl⟩
 
 end Deformation.GroupoidInFunctors
+end Stacks

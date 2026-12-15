@@ -65,12 +65,12 @@ theorem reducedTopChernCap_step (C : ChowSituation.{u}) (r : ℕ)
     (hZ : schemeDeltaDimension C ((zeroSchemeOfSection X F s).subschemeι ≫ q) ≤
       ((n - ((r + 2 : ℕ) : ℤ) : ℤ) : EInt))
     (hreg : IsRegularZeroSchemeSequence C q F s (r + 2) (n - ((r + 2 : ℕ) : ℤ)))
-    (hhyp : ∀ (y : P) (hyD : y ∈ (hyperplane τ (pullbackGlobalSections π F s)).support),
+    (hhyp : ∀ (y : P) (hyD : y ∈ (hyperplane τ (AlgebraicGeometry.pullbackGlobalSections π F s)).support),
       relativeDimension C.dimensionFunction (π ≫ q) y ≤ n + r ∧
         (relativeDimension C.dimensionFunction (π ≫ q) y = n + r →
           ∃ a ∈ nonZeroDivisors (P.presheaf.stalk y),
             a ∈ Stacks.AlgebraicGeometry.stalkIdeal
-              (hyperplane τ (pullbackGlobalSections π F s)) y hyD)) :
+              (hyperplane τ (AlgebraicGeometry.pullbackGlobalSections π F s)) y hyD)) :
     GenuineChern.chernCap C (r + 2) q F n (Fin.last (r + 2))
         (QuotientAddGroup.mk' (rationalEquivalences C q n)
           (cycleAssociatedToClosedSubscheme C q (𝟙 X) n)) =
@@ -88,8 +88,8 @@ theorem reducedTopChernCap_step (C : ChowSituation.{u}) (r : ℕ)
       (kernel τ : P.Modules) (r + 1) :=
     Stacks.ProjectiveBundleSplitting.isFiniteLocallyFreeOfRank_kernel_of_epi_isInvertible τ
       inferInstance hL r hE
-  have hK' := isFiniteLocallyFreeOfRank_liftModule τ (pullbackGlobalSections π F s) r
-  set σ := pullbackGlobalSections π F s with hσdef
+  have hK' := isFiniteLocallyFreeOfRank_liftModule τ (AlgebraicGeometry.pullbackGlobalSections π F s) r
+  set σ := AlgebraicGeometry.pullbackGlobalSections π F s with hσdef
   set D := hyperplane τ σ with hDdef
   set j := D.subschemeι with hjdef
   set N : ℤ := n + ((r + 1 : ℕ) : ℤ) with hN

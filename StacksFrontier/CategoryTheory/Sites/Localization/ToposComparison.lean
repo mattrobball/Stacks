@@ -52,16 +52,18 @@ small site, are `CategoryTheory.Sheaf.exists_over_equiv_sheaf` and
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.OverShriek
+open scoped _root_.CategoryTheory
 
-open Limits Opposite MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.MonoidalCategory _root_.CategoryTheory.CartesianMonoidalCategory
 
 universe v u
 
-variable {C : Type u} [Category.{v} C] {U : C} (J : GrothendieckTopology C)
-  [HasWeakSheafify J (Type v)] [J.WEqualsLocallyBijective (Type v)]
-  [HasWeakSheafify (J.over U) (Type v)]
-  [((Over.forget U).sheafPushforwardContinuous (Type v) (J.over U) J).IsRightAdjoint]
+variable {C : Type u} [CategoryTheory.Category.{v} C] {U : C} (J : CategoryTheory.GrothendieckTopology C)
+  [CategoryTheory.HasWeakSheafify J (Type v)] [J.WEqualsLocallyBijective (Type v)]
+  [CategoryTheory.HasWeakSheafify (J.over U) (Type v)]
+  [((CategoryTheory.Over.forget U).sheafPushforwardContinuous (Type v) (J.over U) J).IsRightAdjoint]
 
 noncomputable section
 
@@ -72,8 +74,8 @@ being an equivalence it is left exact.
 Taking `Φ_U` as the *pushforward* and its inverse as the *inverse image* is the convention forced
 by `MorphismOfTopoi`, in which the inverse image runs against the direction of the morphism. -/
 def sheafSliceMorphismOfTopoi :
-    MorphismOfTopoi (Sheaf (J.over U) (Type v))
-      (Over ((presheafToSheaf J (Type v)).obj (yoneda.obj U))) where
+    MorphismOfTopoi (CategoryTheory.Sheaf (J.over U) (Type v))
+      (CategoryTheory.Over ((CategoryTheory.presheafToSheaf J (Type v)).obj (CategoryTheory.yoneda.obj U))) where
   pushforward := sheafFunctorToOver (U := U) J
   inverseImage := (sheafEquivalence (U := U) J).inverse
   adj := (sheafEquivalence (U := U) J).symm.toAdjunction
@@ -89,64 +91,64 @@ The lower shriek of the localization morphism `j_F` of Stacks 04GZ is the forget
 @[stacks 04IQ "j_{F!} = j_{U!} for F = h_U^#: the lower shrieks agree"]
 def sheafFunctorToOverCompForgetIso :
     sheafFunctorToOver (U := U) J ⋙
-        Over.forget ((presheafToSheaf J (Type v)).obj (yoneda.obj U)) ≅
-      (Over.forget U).sheafPullback (Type v) (J.over U) J :=
+        CategoryTheory.Over.forget ((CategoryTheory.presheafToSheaf J (Type v)).obj (CategoryTheory.yoneda.obj U)) ≅
+      (CategoryTheory.Over.forget U).sheafPullback (Type v) (J.over U) J :=
   sheafFunctorToOverForgetIso J
 
 /-- `Φ_U^{-1} ⋙ j_{U!} ≅ Over.forget (h_U^#)`: the lower shriek identity of Stacks 04IQ read
 through the inverse of the equivalence. -/
 def inverseCompShriekIso :
     (sheafEquivalence (U := U) J).inverse ⋙
-        (Over.forget U).sheafPullback (Type v) (J.over U) J ≅
-      Over.forget ((presheafToSheaf J (Type v)).obj (yoneda.obj U)) :=
-  Functor.isoWhiskerLeft _ (sheafFunctorToOverCompForgetIso J).symm ≪≫
-    (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerRight (sheafEquivalence (U := U) J).counitIso _ ≪≫
-    Functor.leftUnitor _
+        (CategoryTheory.Over.forget U).sheafPullback (Type v) (J.over U) J ≅
+      CategoryTheory.Over.forget ((CategoryTheory.presheafToSheaf J (Type v)).obj (CategoryTheory.yoneda.obj U)) :=
+  CategoryTheory.Functor.isoWhiskerLeft _ (sheafFunctorToOverCompForgetIso J).symm ≪≫
+    (CategoryTheory.Functor.associator _ _ _).symm ≪≫
+    CategoryTheory.Functor.isoWhiskerRight (sheafEquivalence (U := U) J).counitIso _ ≪≫
+    CategoryTheory.Functor.leftUnitor _
 
 /-- **Stacks 04IQ**, on inverse images: `j_F^{-1} = j_U^{-1}` for `F = h_U^#`, i.e.
 `j_U^{-1} ⋙ Φ_U ≅ toOver F`. -/
 @[stacks 04IQ "j_F^{-1} = j_U^{-1} for F = h_U^#: the inverse images agree"]
 def overPullbackCompSheafFunctorToOverIso :
     J.overPullback (Type v) U ⋙ sheafFunctorToOver (U := U) J ≅
-      toOver ((presheafToSheaf J (Type v)).obj (yoneda.obj U)) :=
-  Adjunction.rightAdjointUniq
+      CategoryTheory.toOver ((CategoryTheory.presheafToSheaf J (Type v)).obj (CategoryTheory.yoneda.obj U)) :=
+  CategoryTheory.Adjunction.rightAdjointUniq
     ((((sheafEquivalence (U := U) J).symm.toAdjunction).comp
-        ((Over.forget U).sheafAdjunctionContinuous (Type v) (J.over U) J)).ofNatIsoLeft
+        ((CategoryTheory.Over.forget U).sheafAdjunctionContinuous (Type v) (J.over U) J)).ofNatIsoLeft
       (inverseCompShriekIso J))
-    (forgetAdjToOver _)
+    (CategoryTheory.forgetAdjToOver _)
 
 /-- The counit isomorphism `Φ_U^{-1} ⋙ Φ_U ≅ 𝟭` of the equivalence of Stacks 00Y1, with `Φ_U`
 spelled as `sheafFunctorToOver`. -/
 def counitIsoOfSheafFunctorToOver :
     (sheafEquivalence (U := U) J).inverse ⋙ sheafFunctorToOver (U := U) J ≅
-      𝟭 (Over ((presheafToSheaf J (Type v)).obj (yoneda.obj U))) :=
+      𝟭 (CategoryTheory.Over ((CategoryTheory.presheafToSheaf J (Type v)).obj (CategoryTheory.yoneda.obj U))) :=
   (sheafEquivalence (U := U) J).counitIso
 
 /-- The components of `inverseCompShriekIso`, in terms of `sheafFunctorToOverForgetIso` and the
 counit of the equivalence. -/
-theorem inverseCompShriekIso_hom_app (X : Over ((presheafToSheaf J (Type v)).obj (yoneda.obj U))) :
+theorem inverseCompShriekIso_hom_app (X : CategoryTheory.Over ((CategoryTheory.presheafToSheaf J (Type v)).obj (CategoryTheory.yoneda.obj U))) :
     (inverseCompShriekIso J).hom.app X =
       (sheafFunctorToOverForgetIso (U := U) J).inv.app
           ((sheafEquivalence (U := U) J).inverse.obj X) ≫
-        (Over.forget ((presheafToSheaf J (Type v)).obj (yoneda.obj U))).map
+        (CategoryTheory.Over.forget ((CategoryTheory.presheafToSheaf J (Type v)).obj (CategoryTheory.yoneda.obj U))).map
           ((counitIsoOfSheafFunctorToOver J).hom.app X) := by
   dsimp [inverseCompShriekIso, sheafFunctorToOverCompForgetIso, counitIsoOfSheafFunctorToOver]
-  rw [Category.id_comp]
+  rw [CategoryTheory.Category.id_comp]
   refine congrArg (fun z => (sheafFunctorToOverForgetIso (U := U) J).inv.app
     ((sheafEquivalence (U := U) J).inverse.obj X) ≫ z) ?_
-  exact Category.comp_id _
+  exact CategoryTheory.Category.comp_id _
 
 /-- The inverse form of `inverseCompShriekIso_hom_app`. -/
-theorem inverseCompShriekIso_inv_app (X : Over ((presheafToSheaf J (Type v)).obj (yoneda.obj U))) :
+theorem inverseCompShriekIso_inv_app (X : CategoryTheory.Over ((CategoryTheory.presheafToSheaf J (Type v)).obj (CategoryTheory.yoneda.obj U))) :
     (inverseCompShriekIso J).inv.app X =
-      (Over.forget ((presheafToSheaf J (Type v)).obj (yoneda.obj U))).map
+      (CategoryTheory.Over.forget ((CategoryTheory.presheafToSheaf J (Type v)).obj (CategoryTheory.yoneda.obj U))).map
           ((counitIsoOfSheafFunctorToOver J).inv.app X) ≫
         (sheafFunctorToOverForgetIso (U := U) J).hom.app
           ((sheafEquivalence (U := U) J).inverse.obj X) := by
-  refine Iso.inv_ext (f := (inverseCompShriekIso J).app X) ?_
-  rw [Iso.app_hom, inverseCompShriekIso_hom_app]
-  simp only [Category.assoc, ← Functor.map_comp_assoc, Iso.hom_inv_id_app]
+  refine CategoryTheory.Iso.inv_ext (f := (inverseCompShriekIso J).app X) ?_
+  rw [CategoryTheory.Iso.app_hom, inverseCompShriekIso_hom_app]
+  simp only [CategoryTheory.Category.assoc, ← CategoryTheory.Functor.map_comp_assoc, CategoryTheory.Iso.hom_inv_id_app]
   simp
 
 /-- **Stacks 04IQ identifies the first projection with the counit of `j_{U!} ⊣ j_U^{-1}`.**
@@ -155,47 +157,47 @@ The isomorphism `j_U^{-1} ⋙ Φ_U ≅ toOver h_U^#` of Stacks 04IQ is a morphis
 its underlying map followed by the projection `A ⊗ h_U^# ⟶ A` is, through Stacks 00Y1's
 identification of the sheaf underlying `Φ_U G` with `j_{U!}G`, the counit of `j_{U!} ⊣ j_U^{-1}`.
 -/
-theorem left_overPullbackCompSheafFunctorToOverIso_hom_app_comp_fst (A : Sheaf J (Type v)) :
+theorem left_overPullbackCompSheafFunctorToOverIso_hom_app_comp_fst (A : CategoryTheory.Sheaf J (Type v)) :
     ((overPullbackCompSheafFunctorToOverIso J).hom.app A).left ≫
-        fst A ((presheafToSheaf J (Type v)).obj (yoneda.obj U)) =
+        fst A ((CategoryTheory.presheafToSheaf J (Type v)).obj (CategoryTheory.yoneda.obj U)) =
       (sheafFunctorToOverForgetIso (U := U) J).hom.app ((J.overPullback (Type v) U).obj A) ≫
-        ((Over.forget U).sheafAdjunctionContinuous (Type v) (J.over U) J).counit.app A := by
+        ((CategoryTheory.Over.forget U).sheafAdjunctionContinuous (Type v) (J.over U) J).counit.app A := by
   have key : ((overPullbackCompSheafFunctorToOverIso J).hom.app A).left ≫
-        fst A ((presheafToSheaf J (Type v)).obj (yoneda.obj U)) =
+        fst A ((CategoryTheory.presheafToSheaf J (Type v)).obj (CategoryTheory.yoneda.obj U)) =
       ((((sheafEquivalence (U := U) J).symm.toAdjunction).comp
-          ((Over.forget U).sheafAdjunctionContinuous (Type v) (J.over U) J)).ofNatIsoLeft
+          ((CategoryTheory.Over.forget U).sheafAdjunctionContinuous (Type v) (J.over U) J)).ofNatIsoLeft
         (inverseCompShriekIso J)).counit.app A := by
-    rw [← forgetAdjToOver.homEquiv_symm]
-    exact Adjunction.homEquiv_symm_rightAdjointUniq_hom_app _ _ A
-  rw [key, Adjunction.ofNatIsoLeft_counit]
-  simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Adjunction.comp_counit_app,
+    rw [← CategoryTheory.forgetAdjToOver.homEquiv_symm]
+    exact CategoryTheory.Adjunction.homEquiv_symm_rightAdjointUniq_hom_app _ _ A
+  rw [key, CategoryTheory.Adjunction.ofNatIsoLeft_counit]
+  simp only [CategoryTheory.NatTrans.comp_app, CategoryTheory.Functor.whiskerLeft_app, CategoryTheory.Adjunction.comp_counit_app,
     inverseCompShriekIso_inv_app]
-  slice_lhs 2 3 => rw [← NatTrans.naturality]
-  slice_lhs 1 2 => rw [Functor.comp_map, ← Functor.map_comp]
+  slice_lhs 2 3 => rw [← CategoryTheory.NatTrans.naturality]
+  slice_lhs 1 2 => rw [CategoryTheory.Functor.comp_map, ← CategoryTheory.Functor.map_comp]
   have htri : (counitIsoOfSheafFunctorToOver J).inv.app
-        ((((Over.forget U).sheafPushforwardContinuous (Type v) (J.over U) J) ⋙
+        ((((CategoryTheory.Over.forget U).sheafPushforwardContinuous (Type v) (J.over U) J) ⋙
           (sheafEquivalence (U := U) J).symm.inverse).obj A) ≫
       (sheafFunctorToOver (U := U) J).map
         (((sheafEquivalence (U := U) J).symm.toAdjunction).counit.app
-          (((Over.forget U).sheafPushforwardContinuous (Type v) (J.over U) J).obj A)) = 𝟙 _ :=
+          (((CategoryTheory.Over.forget U).sheafPushforwardContinuous (Type v) (J.over U) J).obj A)) = 𝟙 _ :=
     (sheafEquivalence (U := U) J).counitInv_functor_comp _
   rw [htri]
-  simp only [Category.assoc]
-  exact Category.id_comp ((sheafFunctorToOverForgetIso (U := U) J).hom.app
-      (((Over.forget U).sheafPushforwardContinuous (Type v) (J.over U) J).obj A) ≫
-    ((Over.forget U).sheafAdjunctionContinuous (Type v) (J.over U) J).counit.app A)
+  simp only [CategoryTheory.Category.assoc]
+  exact CategoryTheory.Category.id_comp ((sheafFunctorToOverForgetIso (U := U) J).hom.app
+      (((CategoryTheory.Over.forget U).sheafPushforwardContinuous (Type v) (J.over U) J).obj A) ≫
+    ((CategoryTheory.Over.forget U).sheafAdjunctionContinuous (Type v) (J.over U) J).counit.app A)
 
 /-- The inverse image identity of Stacks 04IQ read through the inverse of the equivalence:
 `j_F^{-1} ⋙ Φ_U^{-1} ≅ j_U^{-1}`.  This is the form which says that the inverse image of the
 composite morphism of topoi `j_F ∘ sheafSliceMorphismOfTopoi` is `j_U^{-1}`. -/
 def toOverCompInverseIso :
-    toOver ((presheafToSheaf J (Type v)).obj (yoneda.obj U)) ⋙
+    CategoryTheory.toOver ((CategoryTheory.presheafToSheaf J (Type v)).obj (CategoryTheory.yoneda.obj U)) ⋙
         (sheafEquivalence (U := U) J).inverse ≅
       J.overPullback (Type v) U :=
-  Functor.isoWhiskerRight (overPullbackCompSheafFunctorToOverIso J).symm _ ≪≫
-    Functor.associator _ _ _ ≪≫
-    Functor.isoWhiskerLeft _ (sheafEquivalence (U := U) J).unitIso.symm ≪≫
-    Functor.rightUnitor _
+  CategoryTheory.Functor.isoWhiskerRight (overPullbackCompSheafFunctorToOverIso J).symm _ ≪≫
+    CategoryTheory.Functor.associator _ _ _ ≪≫
+    CategoryTheory.Functor.isoWhiskerLeft _ (sheafEquivalence (U := U) J).unitIso.symm ≪≫
+    CategoryTheory.Functor.rightUnitor _
 
 /-- **Stacks 04IQ**, on pushforwards: `j_{F,*} = j_{U,*}` for `F = h_U^#`, i.e.
 `Φ_U ⋙ j_{F,*} ≅ j_{U,*}`.
@@ -204,19 +206,20 @@ Both pushforwards are taken as data, as in `MorphismOfTopoi.overLocalization` an
 04IR: `p` is a right adjoint of `j_F^{-1} = toOver F` and `q` a right adjoint of `j_U^{-1}`. -/
 @[stacks 04IQ "j_{F,*} = j_{U,*} for F = h_U^#: the pushforwards agree"]
 def sheafFunctorToOverCompPushforwardIso
-    {p : Over ((presheafToSheaf J (Type v)).obj (yoneda.obj U)) ⥤ Sheaf J (Type v)}
-    (adjp : toOver ((presheafToSheaf J (Type v)).obj (yoneda.obj U)) ⊣ p)
-    {q : Sheaf (J.over U) (Type v) ⥤ Sheaf J (Type v)}
+    {p : CategoryTheory.Over ((CategoryTheory.presheafToSheaf J (Type v)).obj (CategoryTheory.yoneda.obj U)) ⥤ CategoryTheory.Sheaf J (Type v)}
+    (adjp : CategoryTheory.toOver ((CategoryTheory.presheafToSheaf J (Type v)).obj (CategoryTheory.yoneda.obj U)) ⊣ p)
+    {q : CategoryTheory.Sheaf (J.over U) (Type v) ⥤ CategoryTheory.Sheaf J (Type v)}
     (adjq : J.overPullback (Type v) U ⊣ q) :
     sheafFunctorToOver (U := U) J ⋙ p ≅ q :=
-  Functor.isoWhiskerLeft _
-      (Adjunction.rightAdjointUniq
+  CategoryTheory.Functor.isoWhiskerLeft _
+      (CategoryTheory.Adjunction.rightAdjointUniq
         (adjp.ofNatIsoLeft (overPullbackCompSheafFunctorToOverIso J).symm)
         (adjq.comp (sheafEquivalence (U := U) J).toAdjunction)) ≪≫
-    (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerRight (sheafEquivalence (U := U) J).unitIso.symm q ≪≫
-    Functor.leftUnitor _
+    (CategoryTheory.Functor.associator _ _ _).symm ≪≫
+    CategoryTheory.Functor.isoWhiskerRight (sheafEquivalence (U := U) J).unitIso.symm q ≪≫
+    CategoryTheory.Functor.leftUnitor _
 
 end
 
 end CategoryTheory.OverShriek
+end Stacks

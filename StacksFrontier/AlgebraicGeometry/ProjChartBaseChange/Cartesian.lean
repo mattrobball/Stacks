@@ -106,7 +106,7 @@ public theorem isPushout_awayMap (ha : a ∈ 𝒜 d) :
       (CommRingCat.ofHom (algebraMap (𝒜 0) (Away 𝒜 a)))
       (CommRingCat.ofHom
         (algebraMap (grading 𝒜 S 0) (Away (grading 𝒜 S) ((1 : S) ⊗ₜ[R] a))))
-      (CommRingCat.ofHom (awayMap 𝒜 S a)) := by
+      (CommRingCat.ofHom (ProjBaseChange.awayMap 𝒜 S a)) := by
   refine (CommRingCat.isPushout_tensorProduct (𝒜 0) (grading 𝒜 S 0) (Away 𝒜 a)).of_iso
     (Iso.refl _) (Iso.refl _) (Iso.refl _) (chartEquiv 𝒜 S ha).toCommRingCatIso
     (by simp) (by simp) ?_ ?_ <;>
@@ -115,7 +115,7 @@ public theorem isPushout_awayMap (ha : a ∈ 𝒜 d) :
   · change chartEquiv 𝒜 S ha (s ⊗ₜ[𝒜 0] (1 : Away 𝒜 a)) =
       algebraMap (grading 𝒜 S 0) (Away (grading 𝒜 S) ((1 : S) ⊗ₜ[R] a)) s
     rw [chartEquiv_tmul, map_one, Algebra.smul_def, mul_one]
-  · change chartEquiv 𝒜 S ha ((1 : grading 𝒜 S 0) ⊗ₜ[𝒜 0] s) = awayMap 𝒜 S a s
+  · change chartEquiv 𝒜 S ha ((1 : grading 𝒜 S 0) ⊗ₜ[𝒜 0] s) = ProjBaseChange.awayMap 𝒜 S a s
     rw [chartEquiv_tmul, one_smul]
 
 /-- **The chart square of the base change is a cartesian square of affine schemes.** -/
@@ -123,7 +123,7 @@ public theorem isPullback_specAwayMap (ha : a ∈ 𝒜 d) :
     IsPullback
       (Spec.map (CommRingCat.ofHom
         (algebraMap (grading 𝒜 S 0) (Away (grading 𝒜 S) ((1 : S) ⊗ₜ[R] a)))))
-      (Spec.map (CommRingCat.ofHom (awayMap 𝒜 S a)))
+      (Spec.map (CommRingCat.ofHom (ProjBaseChange.awayMap 𝒜 S a)))
       (Spec.map (CommRingCat.ofHom (gradedZeroMap 𝒜 S)))
       (Spec.map (CommRingCat.ofHom (algebraMap (𝒜 0) (Away 𝒜 a)))) :=
   isPullback_SpecMap_of_isPushout _ _ _ _ (isPushout_awayMap 𝒜 S ha)
@@ -221,11 +221,11 @@ public theorem exists_isIso_chartCompare (hd : 0 < d) (ha : a ∈ 𝒜 d) :
   -- the chart square of the morphism of projective spectra
   have hA0 : IsPullback
       (Proj.awayι (grading 𝒜 S) ((1 : S) ⊗ₜ[R] a) (tmul_one_mem 𝒜 S ha) hd)
-      (Spec.map (CommRingCat.ofHom (awayMap 𝒜 S a)))
+      (Spec.map (CommRingCat.ofHom (ProjBaseChange.awayMap 𝒜 S a)))
       (Stacks.ProjBaseChange.map 𝒜 S) (Proj.awayι 𝒜 a ha hd) :=
     ProjBaseChange.isPullback_awayι_projMap 𝒜 (grading 𝒜 S) (includeRight 𝒜 S)
-      (irrelevant_le_map 𝒜 S) hd ha (tmul_one_mem 𝒜 S ha) rfl (awayMap 𝒜 S a)
-      fun k b hb _ => awayMap_mk 𝒜 S ha k b hb
+      (irrelevant_le_map 𝒜 S) hd ha (tmul_one_mem 𝒜 S ha) rfl (ProjBaseChange.awayMap 𝒜 S a)
+      fun k b hb _ => ProjBaseChange.awayMap_mk 𝒜 S ha k b hb
   have hA : IsPullback
       (Proj.awayι (grading 𝒜 S) ((1 : S) ⊗ₜ[R] a) (tmul_one_mem 𝒜 S ha) hd)
       (((isPullback_specAwayMap 𝒜 S ha).isoIsPullback _ _ hZ).hom ≫

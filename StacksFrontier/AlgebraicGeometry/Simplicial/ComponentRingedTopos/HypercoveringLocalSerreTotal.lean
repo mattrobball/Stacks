@@ -49,7 +49,7 @@ into `A_total`, and every object of `A_total` is `a^*` of an object of `A`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open CategoryTheory.SimplicialSiteSituation CategoryTheory.SimplicialSemiRepresentable
+open _root_.Stacks.CategoryTheory.SimplicialSiteSituation _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable
 open Stacks.Cohomology.CohomologicalDescent
 open scoped ZeroObject
 
@@ -58,30 +58,30 @@ universe u
 namespace CategoryTheory.ObjectProperty
 
 variable {C : Type*} [Category* C] [Abelian C] {ι : Type*} {D : ι → Type*} [∀ i, Category* (D i)]
-  [∀ i, Abelian (D i)] (Q : ∀ i, ObjectProperty (D i)) [∀ i, (Q i).IsWeakSerreClass]
+  [∀ i, Abelian (D i)] (Q : ∀ i, ObjectProperty (D i)) [∀ i, (Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass (Q i))]
   (F : ∀ i, C ⥤ D i) [∀ i, PreservesFiniteLimits (F i)] [∀ i, PreservesFiniteColimits (F i)]
 
 /-- The objects `X` with `Q_i (F_i X)` for every `i`. -/
-def forallInverseImage : ObjectProperty C := fun X ↦ ∀ i, Q i ((F i).obj X)
+def _root_.Stacks.CategoryTheory.ObjectProperty.forallInverseImage : ObjectProperty C := fun X ↦ ∀ i, Q i ((F i).obj X)
 
 /-- **An intersection of inverse images of weak Serre classes under exact functors is a weak
 Serre class**: the objects `X` with `Q_i (F_i X)` for every `i`. Each closure condition is checked
 one index at a time, where it is the corresponding condition of the inverse image of `Q_i`. -/
-theorem isWeakSerreClass_forall_inverseImage :
-    (forallInverseImage Q F).IsWeakSerreClass := by
-  have : (forallInverseImage Q F).IsClosedUnderIsomorphisms :=
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.isWeakSerreClass_forall_inverseImage :
+    (Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass (Stacks.CategoryTheory.ObjectProperty.forallInverseImage Q F)) := by
+  have : (Stacks.CategoryTheory.ObjectProperty.forallInverseImage Q F).IsClosedUnderIsomorphisms :=
     { of_iso := fun e h i ↦ ((Q i).inverseImage (F i)).prop_of_iso e (h i) }
-  have : (forallInverseImage Q F).ContainsZero :=
+  have : (Stacks.CategoryTheory.ObjectProperty.forallInverseImage Q F).ContainsZero :=
     ⟨0, isZero_zero _, fun i ↦ ((Q i).inverseImage (F i)).prop_of_isZero (isZero_zero _)⟩
-  have : (forallInverseImage Q F).IsClosedUnderKernels :=
+  have : (Stacks.CategoryTheory.ObjectProperty.forallInverseImage Q F).IsClosedUnderKernels :=
     { kernels_le := by
         rintro _ ⟨f, k, hk, hf⟩ i
         exact ((Q i).inverseImage (F i)).prop_of_isLimit_kernelFork hk (hf.1 i) (hf.2 i) }
-  have : (forallInverseImage Q F).IsClosedUnderCokernels :=
+  have : (Stacks.CategoryTheory.ObjectProperty.forallInverseImage Q F).IsClosedUnderCokernels :=
     { cokernels_le := by
         rintro _ ⟨f, k, hk, hf⟩ i
         exact ((Q i).inverseImage (F i)).prop_of_isColimit_cokernelCofork hk (hf.1 i) (hf.2 i) }
-  have : (forallInverseImage Q F).IsClosedUnderExtensions :=
+  have : (Stacks.CategoryTheory.ObjectProperty.forallInverseImage Q F).IsClosedUnderExtensions :=
     { prop_X₂_of_shortExact := fun hS h₁ h₃ i ↦
         ((Q i).inverseImage (F i)).prop_X₂_of_shortExact hS (h₁ i) (h₃ i) }
   exact {}
@@ -149,7 +149,7 @@ instance hypercoveringSummandRestriction_preservesFiniteColimits (n : SimplexCat
 /-- **`A_{K_n}` is a weak Serre subcategory of `Mod(O_n)`**, the summand restrictions being exact
 and each `A_{U_{n,i}}` a weak Serre subcategory. -/
 theorem isWeakSerreClass_componentLocalSerre (n : SimplexCategory) :
-    (componentLocalSerre J H OC T n).IsWeakSerreClass := by
+    (ObjectProperty.IsWeakSerreClass (componentLocalSerre J H OC T n)) := by
   have := fun i : (H.toSimplicialObject.obj (op n)).I ↦
     T.weakSerre ((H.toSimplicialObject.obj (op n)).obj i)
   exact ObjectProperty.isWeakSerreClass_forall_inverseImage
@@ -161,7 +161,7 @@ theorem isWeakSerreClass_componentLocalSerre (n : SimplexCategory) :
 `O = a⁻¹O_C` is cartesian (Stacks 0D9W), so the structure maps of the face transitions are
 invertible and pullback along them is exact — and the degreewise conditions are inverse images of
 the weak Serre subcategories `A_{K_n}` under the exact restrictions `g_n^*`. -/
-theorem isWeakSerreClass_totalLocalSerre : (totalLocalSerre J H OC T).IsWeakSerreClass :=
+theorem isWeakSerreClass_totalLocalSerre : (ObjectProperty.IsWeakSerreClass (totalLocalSerre J H OC T)) :=
   isWeakSerreClass_cartesianDegreewiseModules (hypercoveringSituation J H)
     (hypercoveringRingedAugmentation J H OC).O _
     (fun _ i ↦
@@ -169,7 +169,7 @@ theorem isWeakSerreClass_totalLocalSerre : (totalLocalSerre J H OC T).IsWeakSerr
         (hypercoveringRingedAugmentation J H OC).O
         (RingedAugmentation.isCartesianSheaf_underlyingO (hypercoveringRingedAugmentation J H OC))
         (SimplexCategory.δ i)
-      RingedToposHom.pullbackModules_preservesFiniteLimits_of_isIso_fSharp
+      AlgebraicGeometry.RingedToposHom.pullbackModules_preservesFiniteLimits_of_isIso_fSharp
         ((hypercoveringSituation J H).transitionRingedToposHom
           (hypercoveringRingedAugmentation J H OC).O (SimplexCategory.δ i)))
     (isWeakSerreClass_componentLocalSerre J H OC T)

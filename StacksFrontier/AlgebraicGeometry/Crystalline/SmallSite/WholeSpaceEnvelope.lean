@@ -66,6 +66,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07KQ](https://stacks.math.columbia.edu/tag/07KQ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -76,8 +77,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
-open AlgebraicTopology Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
+open _root_.AlgebraicTopology Opposite Simplicial
 
 universe u
 
@@ -97,10 +98,10 @@ variable [WholeSpacePresentation S hp]
 `Crystalline.canonicalPresentation` of `Γ(X, ⊤)` over `Γ(S, ⊤)`, from which the system
 `(X, T(n)_e, δ(n))` of `wholeSpaceSystem` is built. -/
 def wholeSpaceEnvelope :
-    _root_.Crystalline.CosimplicialEnvelope (affineSituation S hp)
+    CosimplicialEnvelope (affineSituation S hp)
       (wholeSpacePresentation S hp)
       (wholeSpacePresentation_surjective S hp) :=
-  _root_.Crystalline.cosimplicialEnvelope (affineSituation S hp)
+  cosimplicialEnvelope (affineSituation S hp)
     (wholeSpacePresentation S hp)
     (wholeSpacePresentation_surjective S hp)
 
@@ -109,15 +110,15 @@ degree `n` the `p`-adically completed divided power envelope of the kernel of
 `P ⊗_A ⋯ ⊗_A P → Γ(X, ⊤)` out of the `(n + 1)`-fold tensor power of
 `Crystalline.canonicalPresentation`. -/
 abbrev wholeSpaceEnvelopeRing : CosimplicialObject CommRingCat.{u} :=
-  _root_.Crystalline.cosimplicialEnvelopeRing (affineSituation S hp)
+  cosimplicialEnvelopeRing (affineSituation S hp)
     (wholeSpacePresentation S hp)
     (wholeSpacePresentation_surjective S hp)
 
 /-- The cosimplicial module `Ω_{D(0)} → Ω_{D(1)} → ⋯` of `p`-adically completed divided power
 differentials over `wholeSpaceEnvelopeRing`. -/
 abbrev wholeSpaceEnvelopeDifferentials :
-    _root_.Crystalline.CosimplicialModule (wholeSpaceEnvelopeRing hp) :=
-  _root_.Crystalline.cosimplicialEnvelopeDifferentials (affineSituation S hp)
+    CosimplicialModule (wholeSpaceEnvelopeRing hp) :=
+  cosimplicialEnvelopeDifferentials (affineSituation S hp)
     (wholeSpacePresentation S hp)
     (wholeSpacePresentation_surjective S hp)
 
@@ -125,65 +126,65 @@ abbrev wholeSpaceEnvelopeDifferentials :
 own `D(*)`: the `p`-adic completion of the degreewise tensor product of `M_*` with the `p`-adic
 completion of the `i`-th exterior power of `Ω_{D(*)}`. -/
 def wholeSpaceCompletedForms
-    (M : _root_.Crystalline.CosimplicialModule (wholeSpaceEnvelopeRing hp)) (i : ℕ) :
-    _root_.Crystalline.CosimplicialModule (wholeSpaceEnvelopeRing hp) :=
-  (_root_.Crystalline.pAdicCosimplicialIdeal (wholeSpaceEnvelopeRing hp)
+    (M : CosimplicialModule (wholeSpaceEnvelopeRing hp)) (i : ℕ) :
+    CosimplicialModule (wholeSpaceEnvelopeRing hp) :=
+  (pAdicCosimplicialIdeal (wholeSpaceEnvelopeRing hp)
       (affineSituation S hp).p).completion
-    (M ⊗ (_root_.Crystalline.pAdicCosimplicialIdeal (wholeSpaceEnvelopeRing hp)
+    (M ⊗ (pAdicCosimplicialIdeal (wholeSpaceEnvelopeRing hp)
         (affineSituation S hp).p).completion
-      ((_root_.Crystalline.exteriorPowerFunctor (wholeSpaceEnvelopeRing hp) i).functor.obj
+      ((exteriorPowerFunctor (wholeSpaceEnvelopeRing hp) i).functor.obj
         (wholeSpaceEnvelopeDifferentials hp)))
 
 /-- [Stacks, Tag 07L9] at the situation's own envelope: the identity endomorphism of
 `Ω_{D(*)}` is homotopic to its zero endomorphism. -/
 theorem homotopic_id_wholeSpaceDifferentials_zero :
-    _root_.Crystalline.Homotopic (𝟙 (wholeSpaceEnvelopeDifferentials hp)) 0 :=
-  _root_.Crystalline.cosimplicialEnvelope_differentials_homotopic_zero _ _ _
+    Homotopic (𝟙 (wholeSpaceEnvelopeDifferentials hp)) 0 :=
+  cosimplicialEnvelope_differentials_homotopic_zero _ _ _
 
 /-- [Stacks, Tag 07LA] at the situation's own envelope: for every cosimplicial `D(*)`-module
 `M_*` and every `i > 0` the cosimplicial module `M_* ⊗̂_{D(*)} Ω^i_{D(*)}` is homotopic to
 zero. -/
 theorem homotopic_id_wholeSpaceCompletedForms_zero
-    (M : _root_.Crystalline.CosimplicialModule (wholeSpaceEnvelopeRing hp)) {i : ℕ}
+    (M : CosimplicialModule (wholeSpaceEnvelopeRing hp)) {i : ℕ}
     (hi : 0 < i) :
-    _root_.Crystalline.Homotopic (𝟙 (wholeSpaceCompletedForms hp M i)) 0 :=
-  _root_.Crystalline.cosimplicialEnvelope_completedForms_homotopic_zero _ _ _ M hi
+    Homotopic (𝟙 (wholeSpaceCompletedForms hp M i)) 0 :=
+  cosimplicialEnvelope_completedForms_homotopic_zero _ _ _ M hi
 
 /-- The Moore complex of `M_* ⊗̂_{D(*)} Ω^i_{D(*)}` is acyclic for `i > 0`, after the universe
 lift to the coefficient universe `u + 1` in which the cohomology of `Cris(X/S)` lives. -/
 theorem isZero_homology_alternatingCofaceMapComplex_wholeSpaceCompletedForms
-    (M : _root_.Crystalline.CosimplicialModule (wholeSpaceEnvelopeRing hp)) {i : ℕ}
+    (M : CosimplicialModule (wholeSpaceEnvelopeRing hp)) {i : ℕ}
     (hi : 0 < i) (j : ℕ) :
     IsZero (((alternatingCofaceMapComplex AddCommGrpCat.{u + 1}).obj
-      ((_root_.Crystalline.cosimplicialModuleForget (wholeSpaceEnvelopeRing hp)).obj
+      ((cosimplicialModuleForget (wholeSpaceEnvelopeRing hp)).obj
           (wholeSpaceCompletedForms hp M i) ⋙
         AddCommGrpCat.uliftFunctor.{u + 1, u})).homology j) :=
-  _root_.Crystalline.isZero_homology_alternatingCofaceMapComplex_uliftFunctor_of_homotopic_id_zero
+  isZero_homology_alternatingCofaceMapComplex_uliftFunctor_of_homotopic_id_zero
     (homotopic_id_wholeSpaceCompletedForms_zero hp M hi) j
 
 /-- The cosimplicial module `L_* ⊗_{D(*)} Ω^i_{D(*)}`, with the tensor product uncompleted, is
 homotopic to zero for every cosimplicial `D(*)`-module `L_*` and every `i > 0`. -/
 theorem homotopic_id_tensor_wholeSpaceForms_zero
-    (L : _root_.Crystalline.CosimplicialModule (wholeSpaceEnvelopeRing hp)) {i : ℕ}
+    (L : CosimplicialModule (wholeSpaceEnvelopeRing hp)) {i : ℕ}
     (hi : 0 < i) :
-    _root_.Crystalline.Homotopic (𝟙 (L ⊗
-      (_root_.Crystalline.exteriorPowerFunctor (wholeSpaceEnvelopeRing hp) i).functor.obj
+    Homotopic (𝟙 (L ⊗
+      (exteriorPowerFunctor (wholeSpaceEnvelopeRing hp) i).functor.obj
         (wholeSpaceEnvelopeDifferentials hp))) 0 :=
-  _root_.Crystalline.homotopic_id_tensor_zero
-    (_root_.Crystalline.homotopic_id_exteriorPower_zero hi
+  homotopic_id_tensor_zero
+    (homotopic_id_exteriorPower_zero hi
       (homotopic_id_wholeSpaceDifferentials_zero hp)) L
 
 /-- The Moore complex of `L_* ⊗_{D(*)} Ω^i_{D(*)}` is acyclic for `i > 0`, after the universe
 lift to the coefficient universe `u + 1` of the cohomology of `Cris(X/S)`. -/
 theorem isZero_homology_alternatingCofaceMapComplex_tensor_wholeSpaceForms
-    (L : _root_.Crystalline.CosimplicialModule (wholeSpaceEnvelopeRing hp)) {i : ℕ}
+    (L : CosimplicialModule (wholeSpaceEnvelopeRing hp)) {i : ℕ}
     (hi : 0 < i) (j : ℕ) :
     IsZero (((alternatingCofaceMapComplex AddCommGrpCat.{u + 1}).obj
-      ((_root_.Crystalline.cosimplicialModuleForget (wholeSpaceEnvelopeRing hp)).obj
-          (L ⊗ (_root_.Crystalline.exteriorPowerFunctor (wholeSpaceEnvelopeRing hp) i).functor.obj
+      ((cosimplicialModuleForget (wholeSpaceEnvelopeRing hp)).obj
+          (L ⊗ (exteriorPowerFunctor (wholeSpaceEnvelopeRing hp) i).functor.obj
             (wholeSpaceEnvelopeDifferentials hp)) ⋙
         AddCommGrpCat.uliftFunctor.{u + 1, u})).homology j) :=
-  _root_.Crystalline.isZero_homology_alternatingCofaceMapComplex_uliftFunctor_of_homotopic_id_zero
+  isZero_homology_alternatingCofaceMapComplex_uliftFunctor_of_homotopic_id_zero
     (homotopic_id_tensor_wholeSpaceForms_zero hp L hi) j
 
 /-! ### The level-wise step of the source's proof -/
@@ -212,15 +213,15 @@ is acyclic. -/
 theorem isZero_homology_levelCosimplicialSections_of_iso
     (T : SimplicialObject (ℕ ⥤ CrystallineThickening S))
     (G : (CrystallineThickening S)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) (e : ℕ)
-    (L : _root_.Crystalline.CosimplicialModule (wholeSpaceEnvelopeRing hp)) {i : ℕ} (hi : 0 < i)
+    (L : CosimplicialModule (wholeSpaceEnvelopeRing hp)) {i : ℕ} (hi : 0 < i)
     (ε : levelCosimplicialSections T G e ≅
-      (_root_.Crystalline.cosimplicialModuleForget (wholeSpaceEnvelopeRing hp)).obj
-          (L ⊗ (_root_.Crystalline.exteriorPowerFunctor (wholeSpaceEnvelopeRing hp) i).functor.obj
+      (cosimplicialModuleForget (wholeSpaceEnvelopeRing hp)).obj
+          (L ⊗ (exteriorPowerFunctor (wholeSpaceEnvelopeRing hp) i).functor.obj
             (wholeSpaceEnvelopeDifferentials hp)) ⋙
         AddCommGrpCat.uliftFunctor.{u + 1, u}) (j : ℕ) :
     IsZero (((alternatingCofaceMapComplex AddCommGrpCat.{u + 1}).obj
       (levelCosimplicialSections T G e)).homology j) :=
-  _root_.Crystalline.isZero_homology_alternatingCofaceMapComplex_of_iso ε j
+  isZero_homology_alternatingCofaceMapComplex_of_iso ε j
     (isZero_homology_alternatingCofaceMapComplex_tensor_wholeSpaceForms hp L hi j)
 
 end Presentation
@@ -243,19 +244,19 @@ sheaf and the universe lift of `M_* ⊗̂_{D(*)} Ω^i_{D(*)}`. -/
 theorem vanishing07LF_of_cosimplicialSectionsIso
     (hiso : ∀ F : SheafOfModules.{u} (structureSheaf S), IsLocallyQuasiCoherent F →
       CohomologyRestriction.IsSurjectiveComparison F.val → ∀ i : ℕ, 0 < i →
-        ∃ M : _root_.Crystalline.CosimplicialModule
+        ∃ M : CosimplicialModule
             (wholeSpaceEnvelopeRing (isNilpotent_prime_sections_of_isAffine S)),
           Nonempty (cosimplicialSections
               (wholeSpaceSystem S (isNilpotent_prime_sections_of_isAffine S))
               (tensorDifferentialFormsSheaf F i).obj ≅
-            (_root_.Crystalline.cosimplicialModuleForget
+            (cosimplicialModuleForget
                   (wholeSpaceEnvelopeRing (isNilpotent_prime_sections_of_isAffine S))).obj
                 (wholeSpaceCompletedForms (isNilpotent_prime_sections_of_isAffine S) M i) ⋙
               AddCommGrpCat.uliftFunctor.{u + 1, u})) :
     Vanishing07LF S := by
   refine vanishing07LF_of_isZero_homology_sectionsComplex' fun F hF hM i hi j ↦ ?_
   obtain ⟨M, ⟨e⟩⟩ := hiso F hF hM i hi
-  exact _root_.Crystalline.isZero_homology_alternatingCofaceMapComplex_of_iso e j
+  exact isZero_homology_alternatingCofaceMapComplex_of_iso e j
     (isZero_homology_alternatingCofaceMapComplex_wholeSpaceCompletedForms
       (isNilpotent_prime_sections_of_isAffine S) M hi j)
 
@@ -266,3 +267,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

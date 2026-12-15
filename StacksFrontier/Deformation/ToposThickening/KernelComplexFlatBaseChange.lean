@@ -40,7 +40,8 @@ nothing about `b`, while exactness of extension of scalars on complexes is flatn
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.ExtendScalars
 
 universe u
@@ -113,3 +114,4 @@ theorem isZero_homology_mapCochainComplex
       ((mapCochainComplex b).map q ≫ kernelComplexBaseChangeMap fR hfR fS hfS a b hcomm) i))
 
 end Deformation.Obstruction
+end Stacks

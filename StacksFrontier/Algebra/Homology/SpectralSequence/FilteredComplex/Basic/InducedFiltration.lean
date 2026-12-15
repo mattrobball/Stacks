@@ -21,11 +21,12 @@ The subobject lemmas behind [Stacks, Tag 012Q], the induced filtration on cohomo
 criterion for weak convergence of the spectral sequence of a filtered complex in one bidegree.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
-open CategoryTheory Limits Preadditive Opposite
+open _root_.CategoryTheory Limits Preadditive Opposite
 
 section Filtrations
 
@@ -104,7 +105,7 @@ lemma isLUB_le_isGLB_of_comp_eq_zero (hd : d₁ ≫ d₂ = 0)
   rintro _ ⟨r, rfl⟩
   refine hZ.2 ?_
   rintro _ ⟨r', rfl⟩
-  exact sup_le_sup_right (inf_le_inf_left _ (Subobject.exists_le_pullback_of_comp_eq_zero hd _ _)) _
+  exact sup_le_sup_right (inf_le_inf_left _ (CategoryTheory.Subobject.exists_le_pullback_of_comp_eq_zero hd _ _)) _
 
 /-- The least upper bound of the subobjects `G ⊓ d₁(P r) ⊔ G'` is contained in
 `Im(d₁) ⊓ G ⊔ G'`: this is the source's `B_∞^{p, q} ≤ Im(d^{n - 1}) ∩ F^pK^n + F^{p + 1}K^n`. -/
@@ -123,7 +124,7 @@ lemma isGLB_factors_of_comp_eq_zero
     {T : C} (x : T ⟶ X) [Mono x] (hxG : G.Factors x) (hxd : x ≫ d₂ = 0) : Z.Factors x := by
   refine Subobject.factors_of_le _ (hZ.2 ?_) (Subobject.mk_factors_self x)
   rintro _ ⟨r, rfl⟩
-  refine Subobject.mk_le_of_factors _ (Subobject.sup_factors_of_factors_left
+  refine CategoryTheory.Subobject.mk_le_of_factors _ (Subobject.sup_factors_of_factors_left
     ((Subobject.inf_factors _).2 ⟨hxG, ?_⟩))
   rw [pullback_factors_iff, hxd]
   exact Subobject.factors_zero
@@ -235,7 +236,7 @@ lemma comp_cokernel_π_image_preComp_eq_zero_of_factors_sup
   have hDd : D.arrow ≫ X.d n (n + 1) = 0 := by
     rw [← hl₀, Category.assoc, HomologicalComplex.iCycles_d, comp_zero]
   -- split the cycle into a boundary and a morphism through `M^n`
-  obtain ⟨T', z, hz, δ, γ, fac⟩ := Subobject.exists_refinement_of_factors_sup _ hy
+  obtain ⟨T', z, hz, δ, γ, fac⟩ := CategoryTheory.Subobject.exists_refinement_of_factors_sup _ hy
   have hγd : (γ ≫ (Subobject.mk (h.f n)).arrow) ≫ X.d n (n + 1) = 0 := by
     have hγ : γ ≫ (Subobject.mk (h.f n)).arrow = z ≫ y ≫ X.iCycles n - δ ≫ D.arrow := by
       rw [fac]; abel
@@ -274,7 +275,7 @@ private lemma imageSubobject_epi_comp {X I Y : C} (e : X ⟶ I) [Epi e] (g : I �
   have h0 : (imageSubobject (e ≫ g)).Factors (e ≫ g) := by
     simpa using imageSubobject_factors_comp_self (e ≫ g) (𝟙 X)
   exact imageSubobject_le g _
-    (Subobject.factorThru_arrow _ _ (Subobject.factors_of_epi_comp _ _ h0))
+    (Subobject.factorThru_arrow _ _ (CategoryTheory.Subobject.factors_of_epi_comp _ _ h0))
 
 /-- Pushing a factorisation forward along `f`. -/
 lemma exists_factors {X Y : C} (f : X ⟶ Y) {S : Subobject X} {T : C} {u : T ⟶ X}
@@ -285,16 +286,16 @@ lemma exists_factors {X Y : C} (f : X ⟶ Y) {S : Subobject X} {T : C} {u : T �
 /-- The pushforward of a monomorphism's whole source is the subobject it cuts out. -/
 private lemma exists_top {X Y : C} (m : X ⟶ Y) [Mono m] :
     (Subobject.exists m).obj ⊤ = Subobject.mk m := by
-  rw [Subobject.exists_obj_top, imageSubobject_mono]
+  rw [CategoryTheory.Subobject.exists_obj_top, imageSubobject_mono]
 
 /-- The engine of the correspondence: a morphism whose composite with `f` factors through the
 image of `U` factors through `U + Ker(f)`. -/
 lemma factors_sup_kernelSubobject {X Y W : C} (f : X ⟶ Y) (U : Subobject X) (g : W ⟶ X)
     (h : ((Subobject.exists f).obj U).Factors (g ≫ f)) :
     (U ⊔ kernelSubobject f).Factors g := by
-  rw [Subobject.exists_eq_imageSubobject, Subobject.imageSubobject_factors_iff] at h
+  rw [Subobject.exists_eq_imageSubobject, CategoryTheory.Subobject.imageSubobject_factors_iff] at h
   obtain ⟨T, z, _, x, hx⟩ := h
-  refine Subobject.factors_of_epi_comp z g ?_
+  refine CategoryTheory.Subobject.factors_of_epi_comp z g ?_
   rw [show z ≫ g = (z ≫ g - x ≫ U.arrow) + x ≫ U.arrow by abel]
   refine Subobject.factors_add _ _ (Subobject.sup_factors_of_factors_right ?_)
     (Subobject.sup_factors_of_factors_left (Subobject.factors_comp_arrow x))
@@ -310,7 +311,7 @@ private lemma kernelSubobject_eq_imageSubobject_of_isColimit {W X Y : C} (t : W 
     kernelSubobject_arrow_comp π
   obtain ⟨A', z, hz, x, fac⟩ :=
     (CokernelCofork.IsColimit.comp_π_eq_zero_iff_up_to_refinements hc _).1 h0
-  refine Subobject.factors_of_epi_comp z _ ?_
+  refine CategoryTheory.Subobject.factors_of_epi_comp z _ ?_
   rw [fac]
   exact imageSubobject_factors_comp_self t x
 
@@ -397,7 +398,7 @@ unchanged. -/
 private lemma exists_pullback_exists_pullback_eq_self (S : Subobject H) :
     (Subobject.exists π).obj ((Subobject.pullback w).obj
         ((Subobject.exists w).obj ((Subobject.pullback π).obj S))) = S := by
-  rw [Subobject.pullback_exists_eq_self_of_mono, Abelian.Subobject.exists_pullback_eq_self_of_epi]
+  rw [Subobject.pullback_exists_eq_self_of_mono, CategoryTheory.Abelian.Subobject.exists_pullback_eq_self_of_epi]
 
 omit [Epi π] in
 /-- **The correspondence the other way round.** Reading a subobject `T` of `X` inside the quotient
@@ -407,7 +408,7 @@ private lemma exists_pullback_exists_pullback_eq_sup (T : Subobject X) :
     (Subobject.exists w).obj ((Subobject.pullback π).obj
         ((Subobject.exists π).obj ((Subobject.pullback w).obj T)))
       = Subobject.mk w ⊓ T ⊔ (Subobject.exists w).obj (kernelSubobject π) := by
-  rw [Abelian.Subobject.pullback_exists_eq_sup, (Subobject.existsPullbackAdj w).gc.l_sup,
+  rw [CategoryTheory.Abelian.Subobject.pullback_exists_eq_sup, (Subobject.existsPullbackAdj w).gc.l_sup,
     Subobject.exists_pullback_eq_inf_of_mono, inf_comm]
 
 omit [Mono w] [Epi π] in
@@ -415,7 +416,7 @@ omit [Mono w] [Epi π] in
 private lemma exists_pullback_bot :
     (Subobject.exists w).obj ((Subobject.pullback π).obj ⊥)
       = (Subobject.exists w).obj (kernelSubobject π) := by
-  rw [Subobject.pullback_bot]
+  rw [CategoryTheory.Subobject.pullback_bot]
 
 omit [Epi π] in
 /-- The whole of `H`, read inside `X`, is `Y` itself. -/
@@ -436,7 +437,7 @@ private lemma exists_kernelSubobject_le_exists_pullback (S : Subobject H) :
     (Subobject.exists w).obj (kernelSubobject π)
       ≤ (Subobject.exists w).obj ((Subobject.pullback π).obj S) := by
   refine (Subobject.exists w).monotone ?_
-  rw [← Subobject.exists_le_iff_le_pullback, Subobject.exists_kernelSubobject]
+  rw [← CategoryTheory.Subobject.exists_le_iff_le_pullback, CategoryTheory.Subobject.exists_kernelSubobject]
   exact bot_le
 
 /-- Separatedness of a family of subobjects of a quotient `H` of `Y`, read inside `X`: the family
@@ -555,7 +556,7 @@ private lemma kernelSubobject_homologyπ (L : CochainComplex C ℤ) (n : ℤ) :
 lemma exists_iCycles_kernelSubobject_homologyπ (L : CochainComplex C ℤ) (n : ℤ) :
     (Subobject.exists (L.iCycles n)).obj (kernelSubobject (L.homologyπ n))
       = imageSubobject (L.d (n - 1) n) := by
-  rw [kernelSubobject_homologyπ, ← Subobject.imageSubobject_comp_eq_exists,
+  rw [kernelSubobject_homologyπ, ← CategoryTheory.Subobject.imageSubobject_comp_eq_exists,
       HomologicalComplex.toCycles_i]
 
 variable (K : FilteredObject (CochainComplex (C) ℤ) ℤᵒᵖ) (n : ℤ)
@@ -573,7 +574,7 @@ private lemma imageSubobject_cyclesMap (p' : ℤ) :
         (imageSubobject (HomologicalComplex.cyclesMap (K.filtration.ι.app (op p')) n))
       = (Subobject.exists (K.X.iCycles n)).obj ((Subobject.pullback (K.X.iCycles n)).obj
           (Subobject.mk ((K.filtration.ι.app (op p')).f n))) := by
-    rw [← Subobject.imageSubobject_comp_eq_exists, hc, Subobject.imageSubobject_comp_eq_exists,
+    rw [← CategoryTheory.Subobject.imageSubobject_comp_eq_exists, hc, CategoryTheory.Subobject.imageSubobject_comp_eq_exists,
         imageSubobject_mono,
       mk_iCycles, exists_obj_kernelSubobject_d, Subobject.exists_pullback_eq_inf_of_mono,
           mk_iCycles]
@@ -592,7 +593,7 @@ private lemma mk_image_ι_homologyMap (p' : ℤ) :
       HomologicalComplex.homologyMap (K.filtration.ι.app (op p')) n
       = HomologicalComplex.cyclesMap (K.filtration.ι.app (op p')) n ≫ K.X.homologyπ n :=
     HomologicalComplex.homologyπ_naturality _ _
-  rw [← imageSubobject_cyclesMap, ← Subobject.imageSubobject_comp_eq_exists, ← hn]
+  rw [← imageSubobject_cyclesMap, ← CategoryTheory.Subobject.imageSubobject_comp_eq_exists, ← hn]
   exact (imageSubobject_epi_comp _ _).symm
 
 /-- **Stacks 012R.** The step `F^{p'}H^n(K^•)` of the induced filtration on cohomology, read as a
@@ -604,7 +605,7 @@ lemma sub_image_homologyMap (F : ℤ → ∀ m : ℤ, Subobject (K.X.X m))
         (Subobject.mk (image.ι (HomologicalComplex.homologyMap
           (K.filtration.ι.app (op p')) n))))
       = kernelSubobject (K.X.d n (n + 1)) ⊓ F p' n ⊔ imageSubobject (K.X.d (n - 1) n) := by
-  rw [mk_image_ι_homologyMap, Abelian.Subobject.pullback_exists_eq_sup,
+  rw [mk_image_ι_homologyMap, CategoryTheory.Abelian.Subobject.pullback_exists_eq_sup,
     (Subobject.existsPullbackAdj (K.X.iCycles n)).gc.l_sup,
         Subobject.exists_pullback_eq_inf_of_mono, inf_comm,
     exists_iCycles_kernelSubobject_homologyπ, mk_iCycles, hF p' n]
@@ -683,7 +684,7 @@ private lemma exists_iso_cokernel_gr_homology (L : CochainComplex C ℤ) (n : �
     have hjχ : j ≫ (cokernel.π j ≫ g) = 0 := by
       rw [← Category.assoc, cokernel.condition, zero_comp]
     have haχ : a ≫ (cokernel.π j ≫ g) = 0 := by rw [← Category.assoc]; exact hg
-    obtain ⟨T', z, hz, β, γ, fac⟩ := Subobject.exists_refinement_of_factors_sup
+    obtain ⟨T', z, hz, β, γ, fac⟩ := CategoryTheory.Subobject.exists_refinement_of_factors_sup
       (x := Subobject.mk (A.arrow ≫ L.iCycles n)) (y := Fp1) Nn.arrow
       (by rw [show Subobject.mk (A.arrow ≫ L.iCycles n) ⊔ Fp1 = Nn from by rw [hAmk, hN]]
           exact Subobject.factors_self Nn)
@@ -718,7 +719,7 @@ private lemma exists_iso_cokernel_gr_homology (L : CochainComplex C ℤ) (n : �
       rwa [Category.assoc, ha] at this
     have hgA : (kernelSubobject (L.d n (n + 1)) ⊓ Fp).Factors (k ≫ A.arrow ≫ L.iCycles n) :=
       Subobject.factors_of_factors_right k ((Subobject.inf_factors _).2 ⟨hAKd, hAFp⟩)
-    obtain ⟨T', z, hz, β, γ, fac⟩ := Subobject.exists_refinement_of_factors_sup
+    obtain ⟨T', z, hz, β, γ, fac⟩ := CategoryTheory.Subobject.exists_refinement_of_factors_sup
       (k ≫ A.arrow ≫ L.iCycles n)
       (Subobject.factors_of_le _ hmod ((Subobject.inf_factors _).2 ⟨hgA, hgD⟩))
     obtain ⟨l₁, hl₁, hl₁π⟩ := exists_liftCycles_comp_homologyπ_eq_zero
@@ -745,7 +746,7 @@ private lemma exists_iso_cokernel_gr_homology (L : CochainComplex C ℤ) (n : �
       rw [hπw, ← key]
       simp
     obtain ⟨s, hs⟩ := exists_comp_eq_of_factors_mk m'
-      (Subobject.factors_of_epi_comp z _ (mk_factors_of_fac m' hshape))
+      (CategoryTheory.Subobject.factors_of_epi_comp z _ (mk_factors_of_fac m' hshape))
     have hsι : s ≫ ιm = k ≫ b := by
       rw [← cancel_mono m]
       simp only [Category.assoc]
@@ -780,7 +781,7 @@ private lemma exists_iso_cokernel_gr_homology (L : CochainComplex C ℤ) (n : �
             - (z' ≫ ω) ≫ (W.arrow ≫ L.iCycles n) := by
         simp [Preadditive.sub_comp, Preadditive.comp_sub]
       rw [hshape]
-      exact Subobject.factors_sub _ _ (Subobject.factors_of_factors_right _ hAFp)
+      exact CategoryTheory.Subobject.factors_sub _ _ (Subobject.factors_of_factors_right _ hAFp)
         (Subobject.factors_of_factors_right _ (Subobject.factors_of_le _ hFp hWFp1))
     have hDfac1 : Dd.Factors ((z' ≫ (z ≫ k ≫ A.arrow - ω ≫ W.arrow)) ≫ L.iCycles n) :=
       Subobject.factors_of_le _ (by rw [hD]; exact le_sup_left)
@@ -795,7 +796,7 @@ private lemma exists_iso_cokernel_gr_homology (L : CochainComplex C ℤ) (n : �
       rw [hshape]
       exact Subobject.factors_add _ _ hDfac1 hDfac2
     have hDk : Dd.Factors (k ≫ A.arrow ≫ L.iCycles n) :=
-      Subobject.factors_of_epi_comp z _ (Subobject.factors_of_epi_comp z' _ hDfin)
+      CategoryTheory.Subobject.factors_of_epi_comp z _ (CategoryTheory.Subobject.factors_of_epi_comp z' _ hDfin)
     obtain ⟨s, hs⟩ : ∃ s : _ ⟶ (Dd : C), s ≫ Dd.arrow = k ≫ A.arrow ≫ L.iCycles n :=
       ⟨Dd.factorThru _ hDk, Dd.factorThru_arrow _ hDk⟩
     have hsj : s ≫ j = k ≫ a := by
@@ -803,7 +804,7 @@ private lemma exists_iso_cokernel_gr_homology (L : CochainComplex C ℤ) (n : �
       simp only [Category.assoc]
       rw [hj, hs, ha]
     rw [← Category.assoc, ← hsj, Category.assoc, cokernel.condition, comp_zero]
-  obtain ⟨e, he⟩ := Subobject.exists_iso_of_epi_of_kernel (a ≫ cokernel.π j) (b ≫ cokernel.π ιm)
+  obtain ⟨e, he⟩ := CategoryTheory.Subobject.exists_iso_of_epi_of_kernel (a ≫ cokernel.π j) (b ≫ cokernel.π ιm)
     (hkeru _ (kernel.condition _)) (hkerv _ (kernel.condition _))
   exact ⟨e, by rw [← Category.assoc]; exact he⟩
 
@@ -849,7 +850,7 @@ lemma weakly_converges_iff {C : Type u} [Category.{v} C] [Abelian C]
     rintro s ⟨r, rfl⟩
     rw [hN]
     refine sup_le_sup_right (le_inf inf_le_right (inf_le_left.trans ?_)) _
-    rw [← Subobject.exists_le_iff_le_pullback, Subobject.exists_kernelSubobject]
+    rw [← CategoryTheory.Subobject.exists_le_iff_le_pullback, CategoryTheory.Subobject.exists_kernelSubobject]
     exact bot_le
   have hDN : D ≤ N := by
     rw [hD, hN]
@@ -932,7 +933,7 @@ lemma weakly_converges_iff {C : Type u} [Category.{v} C] [Abelian C]
     have hnat : K.filtration.diagram.map
         (homOfLE (Int.le_add_one le_rfl) : (p : ℤ) ⟶ p + 1).op ≫ K.filtration.ι.app (op p)
         = K.filtration.ι.app (op (p + 1)) :=
-      K.filtration.diagram_map_comp_ι_app _
+      (CategoryTheory.Filtration.diagram_map_comp_ι_app K.filtration _)
     have hFple : F (p + 1) n ≤ F p n := by
       rw [hF (p + 1) n, hF p n]
       refine Subobject.mk_le_mk_of_comm ((K.filtration.diagram.map
@@ -961,3 +962,4 @@ lemma weakly_converges_iff {C : Type u} [Category.{v} C] [Abelian C]
       himg hm' (image.preComp _ _) (image.preComp_ι _ _) a ha b hb
 
 end
+end Stacks

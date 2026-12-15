@@ -30,13 +30,15 @@ intersections, the base case being the affineness of a single member of the cove
 * [Stacks Project, Tag 0FXS](https://stacks.math.columbia.edu/tag/0FXS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 open Stacks.SheafOfModules
 
@@ -103,3 +105,4 @@ theorem isAffineHom_diagonal_of_affine_nonvanishingOpen_cover (X : Scheme.{u})
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

@@ -212,7 +212,7 @@ conclusions for `J`. -/
 `I` and `J`, and finite generation and local freeness of rank `1` follow from invertibility. The
 source's `I ≠ 0` and `J ≠ 0` are consequences of the hypothesis on `f` and are omitted. See
 the module docstring."]
-public theorem invertible_of_mul_eq_span_singleton {A : Type*} [CommRing A] {I J : Ideal A}
+public theorem _root_.Stacks.Ideal.invertible_of_mul_eq_span_singleton {A : Type*} [CommRing A] {I J : Ideal A}
     {f : A} (hf : f ∈ nonZeroDivisors A) (hIJ : I * J = Ideal.span {f}) :
     Module.Invertible A I := by exact Stacks.IdealTheory.InvertibleFactor.solution (f := f) (J := J)
                                   hf hIJ

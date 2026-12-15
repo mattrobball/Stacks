@@ -67,15 +67,17 @@ of `𝒪_U`-modules.
 * [Stacks Project, Tag 044S](https://stacks.math.columbia.edu/tag/044S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w' v'' w''
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U V : AlgebraicSpaces B S hS}
   {𝒰 : Type v} [Category.{w} 𝒰] {𝒱 : Type v'} [Category.{w'} 𝒱]
   {𝒳 : Type v''} [Category.{w''} 𝒳]
@@ -91,11 +93,11 @@ Restriction of modules along the functor `U_étale ⥤ 𝒳` of
 `AlgebraicGeometry.Space.etaleChartToFibred` is a functor, and this is its action on morphisms;
 over an étale chart `W` of `U` the component of the restricted morphism is the component of `ψ`
 over the object `f(u_U W)` of `𝒳`. -/
-noncomputable def etaleRestrictedModuleInverseImageMap (hp : p.IsFiberedInGroupoids)
-    (hr : r.IsFiberedInGroupoids)
+noncomputable def etaleRestrictedModuleInverseImageMap (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
     (eU : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (U.obj ⋙ typeToCat)).p)
-    (f : 𝒰 ⥤ 𝒳) (hf : p.IsFibredOneMorphism r f)
+      (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    (f : 𝒰 ⥤ 𝒳) (hf : (CategoryTheory.Functor.IsFibredOneMorphism p r f))
     {ℱ ℋ : inheritedEtaleModules B S hS r hr} (ψ : ℱ ⟶ ℋ) :
     etaleRestrictedModuleInverseImage B S hS p r hp hr eU f hf ℱ ⟶
       etaleRestrictedModuleInverseImage B S hS p r hp hr eU f hf ℋ :=
@@ -104,11 +106,11 @@ noncomputable def etaleRestrictedModuleInverseImageMap (hp : p.IsFiberedInGroupo
 
 /-- The component over an étale chart `W` of `U` of the restriction of a morphism `ψ` of
 `𝒪_𝒳`-modules is the component of `ψ` over the object `f(u_U W)` of `𝒳`. -/
-theorem etaleRestrictedModuleInverseImageMap_app (hp : p.IsFiberedInGroupoids)
-    (hr : r.IsFiberedInGroupoids)
+theorem etaleRestrictedModuleInverseImageMap_app (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
     (eU : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (U.obj ⋙ typeToCat)).p)
-    (f : 𝒰 ⥤ 𝒳) (hf : p.IsFibredOneMorphism r f)
+      (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    (f : 𝒰 ⥤ 𝒳) (hf : (CategoryTheory.Functor.IsFibredOneMorphism p r f))
     {ℱ ℋ : inheritedEtaleModules B S hS r hr} (ψ : ℱ ⟶ ℋ) (W : SmallEtale B S hS U.obj)
     (s : (etaleRestrictedModuleInverseImage B S hS p r hp hr eU f hf ℱ).val.obj (op W)) :
     (etaleRestrictedModuleInverseImageMap B S hS p r hp hr eU f hf ψ).val.app (op W) s =
@@ -119,17 +121,17 @@ theorem etaleRestrictedModuleInverseImageMap_app (hp : p.IsFiberedInGroupoids)
 
 section Triangle
 
-variable (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (eU : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
   (eV : StacksRepresentableCFG.EquivalenceOver q
-    (presheafOfCategories (V.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (V.obj ⋙ typeToCat)).p)
   (a : 𝒰 ⥤ 𝒱) (f : 𝒰 ⥤ 𝒳) (g : 𝒱 ⥤ 𝒳)
-  (hf : p.IsFibredOneMorphism r f) (hg : q.IsFibredOneMorphism r g)
+  (hf : (CategoryTheory.Functor.IsFibredOneMorphism p r f)) (hg : (CategoryTheory.Functor.IsFibredOneMorphism q r g))
   (φ : a ⋙ g ≅ f) (aSpace : U ⟶ V)
   (ha : schemeChartFunctor B S hS U.obj p eU ⋙ a ≅
     CostructuredArrow.map aSpace.hom ⋙ schemeChartFunctor B S hS V.obj q eV)
-  (hr : r.IsFiberedInGroupoids)
+  (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
   (hφ : ∀ X : 𝒰, r.IsHomLift (𝟙 (r.obj (f.obj X))) (φ.inv.app X))
   (hab : ∀ Z : CostructuredArrow yoneda U.obj,
     q.IsHomLift (𝟙 (q.obj (a.obj ((schemeChartFunctor B S hS U.obj p eU).obj Z))))
@@ -255,14 +257,14 @@ section Presentation
 variable {R : AlgebraicSpaces B S hS}
   {ℛ : Type v} [Category.{w} ℛ]
   (pR : ℛ ⥤ BigFppfOver B S hS) (pU : 𝒰 ⥤ BigFppfOver B S hS)
-  (hpR : pR.IsFiberedInGroupoids) (hpU : pU.IsFiberedInGroupoids)
-  (hr : r.IsFiberedInGroupoids)
+  (hpR : (CategoryTheory.Functor.IsFiberedInGroupoids pR)) (hpU : (CategoryTheory.Functor.IsFiberedInGroupoids pU))
+  (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
   (eR : StacksRepresentableCFG.EquivalenceOver pR
-    (presheafOfCategories (R.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p)
   (eU : StacksRepresentableCFG.EquivalenceOver pU
-    (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
   (sLeg tLeg : ℛ ⥤ 𝒰) (x : 𝒰 ⥤ 𝒳) (xs : ℛ ⥤ 𝒳)
-  (hx : pU.IsFibredOneMorphism r x) (hxs : pR.IsFibredOneMorphism r xs)
+  (hx : (CategoryTheory.Functor.IsFibredOneMorphism pU r x)) (hxs : (CategoryTheory.Functor.IsFibredOneMorphism pR r xs))
   (φs : sLeg ⋙ x ≅ xs) (φt : tLeg ⋙ x ≅ xs)
   (sSpace tSpace : R ⟶ U)
   (has : schemeChartFunctor B S hS R.obj pR eR ⋙ sLeg ≅
@@ -327,3 +329,4 @@ end Presentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

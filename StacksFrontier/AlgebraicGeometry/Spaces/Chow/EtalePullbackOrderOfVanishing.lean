@@ -38,23 +38,25 @@ affine elementary étale neighbourhood of the generic point of `Z` is, through `
 * [Stacks Project, Tag 0EQA](https://stacks.math.columbia.edu/tag/0EQA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section EtaleOrd
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hdecX : IsDecentSpace B S hS X) (hdecY : IsDecentSpace B S hS Y)
     (hintX : IsIntegralSpace B S hS X) (hintY : IsIntegralSpace B S hS Y)
-    (hNX : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hNY : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hNX : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hNY : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     {f : X ⟶ Y} (hetale : IsEtale B S hS f)
 
 /-- An étale chart of `X` is an étale chart of `Y` along an étale morphism `f : X ⟶ Y`: the
@@ -129,12 +131,12 @@ theorem ord_rationalFunctionMap_eq_ord_of_isEtale
         (Units.map (rationalFunctionMap B S hS hX hY hintX hintY f hgen).toMonoidHom g) ZX =
       (genericFractionEmbedding B S hS hY hdecY hintY hNY).ord g ZY := by
   set V := ZX.genericEtaleChart B S hS hX hdecX with hVdef
-  have : IsAffine V.obj.left.left.obj := ZX.isAffine_genericChart B S hS hX hdecX
-  have : IsReduced V.obj.left.left.obj :=
-    (exists_atlas_iff_forall_etale B S hS X (fun T : Scheme.{u} => IsReduced T) hX).mp hintX.1
+  have : AlgebraicGeometry.IsAffine V.obj.left.left.obj := ZX.isAffine_genericChart B S hS hX hdecX
+  have : AlgebraicGeometry.IsReduced V.obj.left.left.obj :=
+    (exists_atlas_iff_forall_etale B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) hX).mp hintX.1
       V.obj.left V.obj.hom V.property
-  have : IsLocallyNoetherian V.obj.left.left.obj :=
-    (exists_atlas_iff_forall_etale B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T) hX).mp
+  have : AlgebraicGeometry.IsLocallyNoetherian V.obj.left.left.obj :=
+    (exists_atlas_iff_forall_etale B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) hX).mp
       hNX V.obj.left V.obj.hom V.property
   obtain ⟨v, hvdef⟩ : ∃ v : V.obj.left.left.obj, v = (ZX.genericChart B S hS hX hdecX).point :=
     ⟨_, rfl⟩
@@ -143,9 +145,9 @@ theorem ord_rationalFunctionMap_eq_ord_of_isEtale
     exact ZX.chartSchemeToPoints_genericEtaleChart_point B S hS hX hdecX
   have := ZX.krullDimLE_chartStalk B S hS hX hdecX V v hvX
   set W := etaleChartComp B S hS hetale V with hWdef
-  have : IsAffine W.obj.left.left.obj := ‹IsAffine V.obj.left.left.obj›
-  have : IsReduced W.obj.left.left.obj := ‹IsReduced V.obj.left.left.obj›
-  have : IsLocallyNoetherian W.obj.left.left.obj := ‹IsLocallyNoetherian V.obj.left.left.obj›
+  have : AlgebraicGeometry.IsAffine W.obj.left.left.obj := ‹AlgebraicGeometry.IsAffine V.obj.left.left.obj›
+  have : AlgebraicGeometry.IsReduced W.obj.left.left.obj := ‹AlgebraicGeometry.IsReduced V.obj.left.left.obj›
+  have : AlgebraicGeometry.IsLocallyNoetherian W.obj.left.left.obj := ‹AlgebraicGeometry.IsLocallyNoetherian V.obj.left.left.obj›
   have hvY : chartSchemeToPoints B S hS Y W v = ZY.genericPoint B S hS Y :=
     (chartSchemeToPoints_etaleChartComp B S hS hetale V v).trans (by rw [hvX, hZ])
   have : Ring.KrullDimLE 1 (W.obj.left.left.obj.presheaf.stalk v) :=
@@ -165,7 +167,7 @@ theorem ord_rationalFunctionMap_eq_ord_of_isEtale
         (rationalFunctionMap B S hS hX hY hintX hintY f hgen
           (g : rationalFunctions B S hS hY)) =
       chartPointRationalFunctionMap B S hS hY W v (g : rationalFunctions B S hS hY) :=
-    congrArg (V.obj.left.left.obj.totalFractionRingToStalkFractionRing v) (by rw [key]; rfl)
+    congrArg ((AlgebraicGeometry.Scheme.totalFractionRingToStalkFractionRing V.obj.left.left.obj v)) (by rw [key]; rfl)
   rw [ZX.ord_eq_ordTotalFracInt_chartPointRationalFunctionMap B S hS hX hdecX hintX hNX V v hvX
       (Units.map (rationalFunctionMap B S hS hX hY hintX hintY f hgen).toMonoidHom g),
     ZY.ord_eq_ordTotalFracInt_chartPointRationalFunctionMap B S hS hY hdecY hintY hNY W v hvY g]
@@ -176,3 +178,4 @@ end EtaleOrd
 end AlgebraicGeometry.Space
 
 end
+end Stacks

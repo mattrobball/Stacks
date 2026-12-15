@@ -37,15 +37,17 @@ product, and in particular to the canonical one of Stacks 04T2.
 * [Stacks Project, Tag 0CHR](https://stacks.math.columbia.edu/tag/0CHR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒵 𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴}
 
 /-- **Stacks 0CHR.** Let `f : 𝒳 ⟶ 𝒴` be a 1-morphism of algebraic stacks over `S` and let
@@ -56,7 +58,7 @@ product of the cospan `(g, f)`, then the base change `P.snd : 𝒵 ×_𝒴 𝒳 
 sense of Stacks 04XB. -/
 @[stacks 0CHR]
 theorem isRepresentableByAlgebraicSpaces_and_isAffineHom_snd
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hg_rep : IsRepresentableByAlgebraicSpaces B S hS g.hom.hom)
     (hg_aff : Stack.IsAffineHom B S hS g.hom) :
     IsRepresentableByAlgebraicSpaces B S hS P.snd.hom.hom ∧
@@ -67,3 +69,4 @@ theorem isRepresentableByAlgebraicSpaces_and_isAffineHom_snd
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

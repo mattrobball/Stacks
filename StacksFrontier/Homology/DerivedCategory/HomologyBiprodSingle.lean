@@ -23,6 +23,7 @@ The statement is over any model `[HasDerivedCategory C]` of the derived category
 * [Stacks Project, Tag 0E1J](https://stacks.math.columbia.edu/tag/0E1J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -30,17 +31,19 @@ open CategoryTheory CategoryTheory.Limits
 universe w v u
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 
 /-- **`H^n(A[0] ⊕ M[-n]) ≅ M` for `n > 0`.** -/
 def homologyBiprodSingleIso (A M : C) {n : ℤ} (hn : 0 < n) :
-    (homologyFunctor C n).obj ((singleFunctor C 0).obj A ⊞ (singleFunctor C n).obj M) ≅ M :=
-  haveI := preservesBinaryBiproducts_of_preservesBiproducts (homologyFunctor C n)
-  (homologyFunctor C n).mapBiprod _ _ ≪≫
-    (isoZeroBiprod (((singleFunctor C 0).obj A).isZero_of_isLE 0 n hn)).symm ≪≫
-    (singleFunctorCompHomologyFunctorIso C n).app M
+    (DerivedCategory.homologyFunctor C n).obj ((DerivedCategory.singleFunctor C 0).obj A ⊞ (DerivedCategory.singleFunctor C n).obj M) ≅ M :=
+  haveI := preservesBinaryBiproducts_of_preservesBiproducts (DerivedCategory.homologyFunctor C n)
+  (DerivedCategory.homologyFunctor C n).mapBiprod _ _ ≪≫
+    (isoZeroBiprod (((DerivedCategory.singleFunctor C 0).obj A).isZero_of_isLE 0 n hn)).symm ≪≫
+    (DerivedCategory.singleFunctorCompHomologyFunctorIso C n).app M
 
 end DerivedCategory
 
 end
+end Stacks

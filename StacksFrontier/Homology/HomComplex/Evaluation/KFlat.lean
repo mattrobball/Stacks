@@ -69,7 +69,7 @@ lemma acyclic_of_homotopyEquiv
 /-- A cochain complex of `R`-modules homotopy equivalent to a K-flat complex is K-flat. -/
 lemma kFlat_of_homotopyEquiv {R : Type u} [CommRing R]
     {K L : CochainComplex (ModuleCat.{u} R) ℤ} (e : HomotopyEquiv K L)
-    (hK : K.KFlat) : L.KFlat := by
+    (hK : (Stacks.CochainComplex.KFlat K)) : (Stacks.CochainComplex.KFlat L) := by
   intro M hM
   exact acyclic_of_homotopyEquiv (tensorLeftHomotopyEquiv M e) (hK M hM)
 
@@ -139,8 +139,8 @@ private noncomputable def homComplexPrecompHomotopy
 
 private lemma homComplex_kFlat_of_homotopyEquiv
     {R : Type u} [CommRing R] {P Q K : CochainComplex (ModuleCat.{u} R) ℤ}
-    (e : HomotopyEquiv P Q) (h : (CochainComplex.HomComplexR R Q K).KFlat) :
-    (CochainComplex.HomComplexR R P K).KFlat := by
+    (e : HomotopyEquiv P Q) (h : (Stacks.CochainComplex.KFlat (CochainComplex.HomComplexR R Q K))) :
+    (Stacks.CochainComplex.KFlat (CochainComplex.HomComplexR R P K)) := by
   let he : HomotopyEquiv (CochainComplex.HomComplexR R Q K)
       (CochainComplex.HomComplexR R P K) :=
     { hom := Stacks.HomComplex.TensorHomComparison.HomCxMap Q P K K e.hom (𝟙 K)
@@ -162,7 +162,7 @@ end
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.MonoidalCategory CochainComplex
-  CochainComplex.HomComplex ChainEvaluation
+  CochainComplex.HomComplex _root_.Stacks.ChainEvaluation
 
 namespace Stacks.DerivedHom.KFlatHomComplex
 
@@ -185,7 +185,7 @@ private lemma acyclic_shift {M : CochainComplex (ModuleCat.{u} R) ℤ} (hM : M.A
 
 private lemma homComplex_acyclic_of_isKProjective
     (Q M : CochainComplex (ModuleCat.{u} R) ℤ) [Q.IsKProjective] (hM : M.Acyclic) :
-    (HomComplexR R Q M).Acyclic := by
+    (Stacks.CochainComplex.HomComplexR R Q M).Acyclic := by
   intro n
   rw [HomologicalComplex.exactAt_iff' _ (n - 1) n (n + 1) (by simp) (by simp),
     ShortComplex.moduleCat_exact_iff]
@@ -242,7 +242,7 @@ private lemma unitEvalLin_bijective (I : CochainComplex (ModuleCat.{u} R) ℤ) (
 set_option backward.isDefEq.respectTransparency false in
 /-- The canonical morphism `Hom^•(R[0], I) ⟶ I`, evaluation at `1`. -/
 private noncomputable def unitEval (I : CochainComplex (ModuleCat.{u} R) ℤ) :
-    HomComplexR R (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)) I ⟶ I :=
+    Stacks.CochainComplex.HomComplexR R (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)) I ⟶ I :=
   HomologicalComplex.Hom.mk (fun n => ModuleCat.ofHom (unitEvalLin I n)) (by
     rintro i j rfl
     apply ModuleCat.hom_ext
@@ -258,7 +258,7 @@ private noncomputable def unitEval (I : CochainComplex (ModuleCat.{u} R) ℤ) :
 
 /-- `Hom^•(R[0], I) ≅ I`. -/
 private noncomputable def unitHomIso (I : CochainComplex (ModuleCat.{u} R) ℤ) :
-    HomComplexR R (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)) I ≅ I :=
+    Stacks.CochainComplex.HomComplexR R (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)) I ≅ I :=
   have (n : ℤ) : IsIso ((unitEval I).f n) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr (unitEvalLin_bijective I n)
   have : IsIso (unitEval I) := HomologicalComplex.Hom.isIso_of_components _
@@ -286,17 +286,17 @@ private noncomputable def dualCochainEquiv (Q : CochainComplex (ModuleCat.{u} R)
 
 private lemma dual_X_finite (Q : CochainComplex (ModuleCat.{u} R) ℤ)
     [∀ i, Module.Finite R (Q.X i)] [∀ i, Module.Projective R (Q.X i)] (n : ℤ) :
-    Module.Finite R ((HomComplexR R Q (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ))).X n) :=
+    Module.Finite R ((Stacks.CochainComplex.HomComplexR R Q (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ))).X n) :=
   Module.Finite.equiv (dualCochainEquiv Q n).symm
 
 private lemma dual_X_projective (Q : CochainComplex (ModuleCat.{u} R) ℤ)
     [∀ i, Module.Finite R (Q.X i)] [∀ i, Module.Projective R (Q.X i)] (n : ℤ) :
-    Module.Projective R ((HomComplexR R Q (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ))).X n) :=
+    Module.Projective R ((Stacks.CochainComplex.HomComplexR R Q (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ))).X n) :=
   Module.Projective.of_equiv (dualCochainEquiv Q n).symm
 
 private lemma dual_isZero_X (Q : CochainComplex (ModuleCat.{u} R) ℤ) (n : ℤ)
     (hQ : Limits.IsZero (Q.X (-n))) :
-    Limits.IsZero ((HomComplexR R Q (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ))).X n) := by
+    Limits.IsZero ((Stacks.CochainComplex.HomComplexR R Q (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ))).X n) := by
   have : Subsingleton (Q.X (-n)) := ModuleCat.isZero_iff_subsingleton.mp hQ
   have : Subsingleton (Module.Dual R (Q.X (-n))) :=
     ⟨fun f g => LinearMap.ext fun x => by rw [Subsingleton.elim x 0, map_zero, map_zero]⟩
@@ -305,13 +305,13 @@ private lemma dual_isZero_X (Q : CochainComplex (ModuleCat.{u} R) ℤ) (n : ℤ)
 
 private lemma dual_isStrictlyGE (Q : CochainComplex (ModuleCat.{u} R) ℤ) (b : ℤ)
     [Q.IsStrictlyLE b] :
-    (HomComplexR R Q (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ))).IsStrictlyGE (-b) := by
+    (Stacks.CochainComplex.HomComplexR R Q (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ))).IsStrictlyGE (-b) := by
   rw [CochainComplex.isStrictlyGE_iff]
   exact fun i hi => dual_isZero_X Q i (Q.isZero_of_isStrictlyLE b (-i) (by omega))
 
 private lemma dual_isStrictlyLE (Q : CochainComplex (ModuleCat.{u} R) ℤ) (a : ℤ)
     [Q.IsStrictlyGE a] :
-    (HomComplexR R Q (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ))).IsStrictlyLE (-a) := by
+    (Stacks.CochainComplex.HomComplexR R Q (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ))).IsStrictlyLE (-a) := by
   rw [CochainComplex.isStrictlyLE_iff]
   exact fun i hi => dual_isZero_X Q i (Q.isZero_of_isStrictlyGE a (-i) (by omega))
 
@@ -320,7 +320,7 @@ private lemma dual_isStrictlyLE (Q : CochainComplex (ModuleCat.{u} R) ℤ) (a : 
 /-- The Hom complex is contravariantly functorial in its first argument. -/
 private noncomputable def homCxIsoOfIsoLeft {M M' : CochainComplex (ModuleCat.{u} R) ℤ}
     (e : M' ≅ M) (L : CochainComplex (ModuleCat.{u} R) ℤ) :
-    HomComplexR R M L ≅ HomComplexR R M' L where
+    Stacks.CochainComplex.HomComplexR R M L ≅ Stacks.CochainComplex.HomComplexR R M' L where
   hom := Stacks.HomComplex.TensorHomComparison.HomCxMap M M' L L e.hom (𝟙 L)
   inv := Stacks.HomComplex.TensorHomComparison.HomCxMap M' M L L e.inv (𝟙 L)
   hom_inv_id := by
@@ -334,7 +334,7 @@ private noncomputable def homCxIsoOfIsoLeft {M M' : CochainComplex (ModuleCat.{u
 private noncomputable def reflIso (Q : CochainComplex (ModuleCat.{u} R) ℤ) (a b : ℤ)
     [Q.IsStrictlyGE a] [Q.IsStrictlyLE b]
     [∀ i, Module.Finite R (Q.X i)] [∀ i, Module.Projective R (Q.X i)] :
-    Q ≅ HomComplexR R (HomComplexR R Q (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)))
+    Q ≅ Stacks.CochainComplex.HomComplexR R (Stacks.CochainComplex.HomComplexR R Q (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)))
       (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)) :=
   have : IsIso (chainEvaluation Q (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ))
       (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ))) :=
@@ -350,20 +350,20 @@ private noncomputable def evalHomIso (Q : CochainComplex (ModuleCat.{u} R) ℤ) 
     [Q.IsStrictlyGE a] [Q.IsStrictlyLE b]
     [∀ i, Module.Finite R (Q.X i)] [∀ i, Module.Projective R (Q.X i)]
     (A : CochainComplex (ModuleCat.{u} R) ℤ) :
-    A ⊗ HomComplexR R Q (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)) ≅ HomComplexR R Q A :=
+    A ⊗ Stacks.CochainComplex.HomComplexR R Q (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)) ≅ Stacks.CochainComplex.HomComplexR R Q A :=
   have _hfin (i : ℤ) :
-      Module.Finite R ((HomComplexR R Q (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ))).X i) :=
+      Module.Finite R ((Stacks.CochainComplex.HomComplexR R Q (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ))).X i) :=
     dual_X_finite Q i
   have _hproj (i : ℤ) :
-      Module.Projective R ((HomComplexR R Q (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ))).X i) :=
+      Module.Projective R ((Stacks.CochainComplex.HomComplexR R Q (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ))).X i) :=
     dual_X_projective Q i
   have _hGE := dual_isStrictlyGE Q b
   have _hLE := dual_isStrictlyLE Q a
-  have : IsIso (chainEvaluation (HomComplexR R Q (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)))
+  have : IsIso (chainEvaluation (Stacks.CochainComplex.HomComplexR R Q (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)))
       (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)) A) :=
     chainEvaluation_isIso_of_bounded _ _ _ (-b) (-a)
   whiskerRightIso (unitHomIso A).symm _ ≪≫
-    asIso (chainEvaluation (HomComplexR R Q (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)))
+    asIso (chainEvaluation (Stacks.CochainComplex.HomComplexR R Q (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)))
       (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)) A) ≪≫
     homCxIsoOfIsoLeft (reflIso Q a b) A
 
@@ -373,13 +373,13 @@ K-flat: it is isomorphic to `K ⊗ Q^∨`, and tensoring that with an acyclic co
 private lemma homComplex_kFlat_of_bounded (Q K : CochainComplex (ModuleCat.{u} R) ℤ) (a b : ℤ)
     [Q.IsStrictlyGE a] [Q.IsStrictlyLE b]
     [∀ i, Module.Finite R (Q.X i)] [∀ i, Module.Projective R (Q.X i)]
-    (hK : K.KFlat) : (HomComplexR R Q K).KFlat := by
+    (hK : (Stacks.CochainComplex.KFlat K)) : (Stacks.CochainComplex.KFlat (Stacks.CochainComplex.HomComplexR R Q K)) := by
   have : Q.IsKProjective := CochainComplex.isKProjective_of_projective Q b
   refine CochainComplex.KFlat.of_iso (evalHomIso Q a b K) ?_
   intro M hM
   exact HomologicalComplex.Acyclic.of_iso
     ((evalHomIso Q a b (M ⊗ K)).symm ≪≫
-      α_ M K (HomComplexR R Q (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ))))
+      α_ M K (Stacks.CochainComplex.HomComplexR R Q (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ))))
     (homComplex_acyclic_of_isKProjective Q (M ⊗ K) (hK M hM))
 
 /-! ### The main result -/
@@ -393,8 +393,8 @@ map sending a degree-`n` cohomology class of `Hom^•(P, K)` to the correspondin
 theorem homComplex_kFlat_and_represents_RHom [HasDerivedCategory.{w} (ModuleCat.{u} R)]
     (P K : CochainComplex (ModuleCat.{u} R) ℤ) (d : ℤ) [P.IsStrictlyLE d]
     [∀ i, Module.Projective R (P.X i)]
-    (hP : StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj P)) (hK : K.KFlat) :
-    (HomComplexR R P K).KFlat ∧
+    (hP : StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj P)) (hK : (Stacks.CochainComplex.KFlat K)) :
+    (Stacks.CochainComplex.KFlat (Stacks.CochainComplex.HomComplexR R P K)) ∧
       ∀ n : ℤ, Function.Bijective
         (fun (c : CohomologyClass P K n) =>
           DerivedCategory.Qh.map (CohomologyClass.homAddEquiv c)) := by

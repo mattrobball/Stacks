@@ -47,22 +47,24 @@ cover `X` because the affine opens of `Y` cover `Y`.
 * [Stacks Project, Tag 01PB](https://stacks.math.columbia.edu/tag/01PB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 open Stacks.AlgebraicGeometry.CoherentTFAE
 open Stacks.AlgebraicGeometry.ClosedImmersionCoherence
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The preimages of the affine opens of the target cover the source. -/
-private theorem isOpenCover_preimage_affineOpens' {X Y : Scheme.{u}} (f : X ⟶ Y) :
+private theorem isOpenCover_preimage_affineOpens' {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     IsOpenCover (fun V : Y.affineOpens => f ⁻¹ᵁ (V : Y.Opens)) := by
   refine IsOpenCover.mk ?_
-  rw [← Scheme.Hom.preimage_iSup]
-  simp [iSup_affineOpens_eq_top Y]
+  rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup]
+  simp [AlgebraicGeometry.iSup_affineOpens_eq_top Y]
 
 /-- **Finite type ascends along a finite morphism.** This is
 `AlgebraicGeometry.isFiniteType_pushforward_of_isFinite` without the locally Noetherian
@@ -73,9 +75,9 @@ alias isFiniteType_pushforward_of_isFinite' :=
 /-- **Finite type descends along an affine morphism.** This is
 `Stacks.AlgebraicGeometry.ClosedImmersionCoherence.isFiniteType_of_isFiniteType_pushforward`
 without the locally Noetherian hypothesis on the target, which that proof does not use. -/
-theorem isFiniteType_of_isFiniteType_pushforward' {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsAffineHom f] (F : X.Modules) [F.IsQuasicoherent]
-    (h : ((Scheme.Modules.pushforward f).obj F).IsFiniteType) : F.IsFiniteType := by
+theorem isFiniteType_of_isFiniteType_pushforward' {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsAffineHom f] (F : X.Modules) [F.IsQuasicoherent]
+    (h : ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).IsFiniteType) : F.IsFiniteType := by
   have := h
   refine isFiniteType_of_cover_isFiniteTildeOn F (fun V : Y.affineOpens => f ⁻¹ᵁ (V : Y.Opens))
     (isOpenCover_preimage_affineOpens' f) (fun V => V.property.preimage f) fun V => ?_
@@ -84,7 +86,7 @@ theorem isFiniteType_of_isFiniteType_pushforward' {X Y : Scheme.{u}} (f : X ⟶ 
       ((ModuleCat.restrictScalars (f.app (V : Y.Opens)).hom).obj
         (specModule F (V.property.preimage f))) :=
     have : Module.Finite Γ(Y, (V : Y.Opens))
-        (specModule ((Scheme.Modules.pushforward f).obj F)
+        (specModule ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F)
             V.property) := finite_specModule _ V.property
     Module.Finite.equiv (specModulePushforwardIso f F V.property
         (V.property.preimage f)).toLinearEquiv
@@ -93,3 +95,4 @@ theorem isFiniteType_of_isFiniteType_pushforward' {X Y : Scheme.{u}} (f : X ⟶ 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -86,9 +86,10 @@ canonical spelling in
 * [Stacks Project, Tag 08GV](https://stacks.math.columbia.edu/tag/08GV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄ w₁ w₂ w₃ w₄
 
@@ -170,7 +171,7 @@ the two comparisons for the identity and for a composite. -/
 private theorem unit_mapHomologicalComplex_key (adj : L ⊣ R) (K : CochainComplex C ℤ) :
     (NatTrans.mapHomologicalComplex adj.unit (ComplexShape.up ℤ)).app K =
       (Functor.mapHomologicalComplexIdIso C (ComplexShape.up ℤ)).hom.app K ≫
-        (adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app K ≫
+        ((Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app K ≫
         (Functor.mapHomologicalComplexCompIso (Iso.refl (L ⋙ R))
           (ComplexShape.up ℤ)).hom.app K := by
   ext i
@@ -401,7 +402,7 @@ private theorem mapDerivedCategory_factorUnit (adj' : L' ⊣ R) :
       Adjunction.factorUnit R.mapDerivedCategory Q.mapDerivedCategory T.mapDerivedCategory
         ((Functor.mapDerivedCategoryComp R Q).symm ≪≫
           asIso (NatTrans.mapDerivedCategory e.hom))
-        adj'.mapDerivedCategory := by
+        (Adjunction.mapDerivedCategory adj') := by
   have h6 : (Functor.mapDerivedCategoryComp (R ⋙ L') (R ⋙ Q)).inv ≫
       NatTrans.mapDerivedCategory (Functor.whiskerLeft (R ⋙ L') e.hom) =
       Functor.whiskerLeft (R ⋙ L').mapDerivedCategory
@@ -470,7 +471,7 @@ private theorem mapDerivedCategory_factorUnit (adj' : L' ⊣ R) :
   rw [Adjunction.factorUnit_eq R Q T e adj',
     Adjunction.factorUnit_eq R.mapDerivedCategory Q.mapDerivedCategory T.mapDerivedCategory
       ((Functor.mapDerivedCategoryComp R Q).symm ≪≫
-        asIso (NatTrans.mapDerivedCategory e.hom)) adj'.mapDerivedCategory,
+        asIso (NatTrans.mapDerivedCategory e.hom)) (Adjunction.mapDerivedCategory adj'),
     NatTrans.mapDerivedCategory_comp, NatTrans.mapDerivedCategory_comp,
     h7', h8'', h6']
   simp only [Functor.whiskerLeft_comp, Category.assoc, hww]
@@ -492,7 +493,7 @@ private theorem whiskerLeft_derivedUnit_comp (adj : L ⊣ T) (adj' : L' ⊣ R) :
       Adjunction.factorUnit R.mapDerivedCategory Q.mapDerivedCategory T.mapDerivedCategory
         ((Functor.mapDerivedCategoryComp R Q).symm ≪≫
           asIso (NatTrans.mapDerivedCategory e.hom))
-        adj'.mapDerivedCategory := by
+        (Adjunction.mapDerivedCategory adj') := by
   have hd := Adjunction.whiskerLeft_unit_comp_whiskerRight_factorLeftAdjointComparison
     R Q T e adj adj'
   have hwl : (Functor.mapDerivedCategoryComp T (𝟭 E)).inv ≫
@@ -545,9 +546,9 @@ theorem Adjunction.mapDerivedCategory_factorLeftAdjointComparison
         T.mapDerivedCategory
         ((Functor.mapDerivedCategoryComp R Q).symm ≪≫
           asIso (NatTrans.mapDerivedCategory e.hom))
-        adj.mapDerivedCategory adj'.mapDerivedCategory := by
+        (mapDerivedCategory adj) (mapDerivedCategory adj') := by
   ext F
-  apply (adj.mapDerivedCategory.homEquiv (T.mapDerivedCategory.obj F)
+  apply ((mapDerivedCategory adj).homEquiv (T.mapDerivedCategory.obj F)
     ((R.mapDerivedCategory ⋙ L'.mapDerivedCategory).obj F)).injective
   rw [Adjunction.homEquiv_factorLeftAdjointComparison_app, Adjunction.homEquiv_unit]
   exact NatTrans.congr_app (whiskerLeft_derivedUnit_comp R Q T e adj adj') F
@@ -562,7 +563,7 @@ theorem mapDerivedCategory_factorLeftAdjointComparison_app_eq_mayerVietorisGlueM
         NatTrans.mapDerivedCategory
           (Adjunction.factorLeftAdjointComparison R Q T e adj adj') ≫
         (Functor.mapDerivedCategoryComp R L').hom).app F =
-      mayerVietorisGlueMap adj.mapDerivedCategory adj'.mapDerivedCategory
+      mayerVietorisGlueMap (Adjunction.mapDerivedCategory adj) (Adjunction.mapDerivedCategory adj')
         ((Functor.mapDerivedCategoryComp R Q).symm ≪≫
           asIso (NatTrans.mapDerivedCategory e.hom)) F := by
   rw [mayerVietorisGlueMap_eq_factorLeftAdjointComparison_app,
@@ -573,13 +574,14 @@ end DerivedFactorComparison
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {W : AlgebraicSpaces B S hS} {Ve : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {Uo : Subfunctor W.obj} {fV : Ve ⟶ W.obj}
   (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV)
@@ -611,16 +613,16 @@ theorem mapDerivedCategory_edsShriekOpenComparison_app
     (adjU : shriekU ⊣ edsRestrictOpen B S hS hsq)
     (adjP : shriekP ⊣ edsRestrictInter B S hS hsq)
     (F : DerivedCategory (Modules.{u, u} B S hS W.obj W.property)) :
-    ((Functor.mapDerivedCategoryComp (edsRestrictInter B S hS hsq) shriekP).inv ≫
+    ((CategoryTheory.Functor.mapDerivedCategoryComp (edsRestrictInter B S hS hsq) shriekP).inv ≫
         NatTrans.mapDerivedCategory
           (edsShriekOpenComparison B S hS hsq adjU adjP) ≫
-        (Functor.mapDerivedCategoryComp (edsRestrictOpen B S hS hsq) shriekU).hom).app F =
-      mayerVietorisGlueMap adjP.mapDerivedCategory adjU.mapDerivedCategory
-        ((Functor.mapDerivedCategoryComp (edsRestrictOpen B S hS hsq)
+        (CategoryTheory.Functor.mapDerivedCategoryComp (edsRestrictOpen B S hS hsq) shriekU).hom).app F =
+      CategoryTheory.mayerVietorisGlueMap (CategoryTheory.Adjunction.mapDerivedCategory adjP) (CategoryTheory.Adjunction.mapDerivedCategory adjU)
+        ((CategoryTheory.Functor.mapDerivedCategoryComp (edsRestrictOpen B S hS hsq)
             (edsRestrictFst B S hS hsq)).symm ≪≫
           asIso (NatTrans.mapDerivedCategory (edsFactorIsoOpen B S hS hsq).hom)) F := by
   rw [edsShriekOpenComparison]
-  exact mapDerivedCategory_factorLeftAdjointComparison_app_eq_mayerVietorisGlueMap
+  exact CategoryTheory.mapDerivedCategory_factorLeftAdjointComparison_app_eq_mayerVietorisGlueMap
     _ _ _ _ adjP adjU F
 
 end Open
@@ -643,16 +645,16 @@ theorem mapDerivedCategory_edsShriekEtaleComparison_app
     (adjV : shriekV ⊣ edsRestrictEtale B S hS hsq)
     (adjP : shriekP ⊣ edsRestrictInter B S hS hsq)
     (F : DerivedCategory (Modules.{u, u} B S hS W.obj W.property)) :
-    ((Functor.mapDerivedCategoryComp (edsRestrictInter B S hS hsq) shriekP).inv ≫
+    ((CategoryTheory.Functor.mapDerivedCategoryComp (edsRestrictInter B S hS hsq) shriekP).inv ≫
         NatTrans.mapDerivedCategory
           (edsShriekEtaleComparison B S hS hsq adjV adjP) ≫
-        (Functor.mapDerivedCategoryComp (edsRestrictEtale B S hS hsq) shriekV).hom).app F =
-      mayerVietorisGlueMap adjP.mapDerivedCategory adjV.mapDerivedCategory
-        ((Functor.mapDerivedCategoryComp (edsRestrictEtale B S hS hsq)
+        (CategoryTheory.Functor.mapDerivedCategoryComp (edsRestrictEtale B S hS hsq) shriekV).hom).app F =
+      CategoryTheory.mayerVietorisGlueMap (CategoryTheory.Adjunction.mapDerivedCategory adjP) (CategoryTheory.Adjunction.mapDerivedCategory adjV)
+        ((CategoryTheory.Functor.mapDerivedCategoryComp (edsRestrictEtale B S hS hsq)
             (edsRestrictSnd B S hS hsq)).symm ≪≫
           asIso (NatTrans.mapDerivedCategory (edsFactorIsoEtale B S hS hsq).hom)) F := by
   rw [edsShriekEtaleComparison]
-  exact mapDerivedCategory_factorLeftAdjointComparison_app_eq_mayerVietorisGlueMap
+  exact CategoryTheory.mapDerivedCategory_factorLeftAdjointComparison_app_eq_mayerVietorisGlueMap
     _ _ _ _ adjP adjV F
 
 end Etale
@@ -660,3 +662,4 @@ end Etale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

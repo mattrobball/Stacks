@@ -42,23 +42,25 @@ proved here by hand.
 * [Stacks Project, Tag 0D6D](https://stacks.math.columbia.edu/tag/0D6D)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : AlgebraicSpaces B S hS}
 
 /-- The projections `X_V ⟶ X` out of the base changes of `f : X ⟶ Y` along the algebraic spaces
 `V` over `Y`, as a cone from the base change functor `V ↦ X_V` to `X`. -/
 def overBaseChangeCone (f : X ⟶ Y) :
-    PullbackData.ConeTo (overBaseChangeFunctor f ⋙ Over.forget X) X where
+    CategoryTheory.PullbackData.ConeTo (overBaseChangeFunctor f ⋙ Over.forget X) X where
   leg V := overProjection f V
   w g := overBaseChangeMap_comp_projection f g
 
@@ -96,3 +98,5 @@ theorem relativeDerivedHom_obj (f : X ⟶ Y) (K E : derivedModules B S hS X) (T 
   rfl
 
 end AlgebraicGeometry.Space
+end
+end Stacks

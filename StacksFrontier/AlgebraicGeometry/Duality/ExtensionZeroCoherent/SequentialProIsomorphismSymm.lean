@@ -47,9 +47,10 @@ transition morphism. So a levelwise pro-isomorphism is an isomorphism
 * [Stacks Project, Tag 0G2X](https://stacks.math.columbia.edu/tag/0G2X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 attribute [-instance] CategoryTheory.Limits.instCategoryULiftHomULiftOfSmallCategory
@@ -194,3 +195,4 @@ public def isoOfProIso {F G : ℕᵒᵖ ⥤ 𝒟} (e : InverseSequence.ProIso F 
 end CategoryTheory.ProSeq
 
 end
+end Stacks

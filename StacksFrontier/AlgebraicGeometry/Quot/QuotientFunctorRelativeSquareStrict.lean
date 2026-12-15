@@ -57,8 +57,9 @@ problems on their sites do not resolve.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor inverseImageCommRingFunctor
   commRingImageAdjunction)
 open Stacks.Sheaves.ToposPullback (pullbackCommRingSheafFunctorId)
@@ -214,10 +215,11 @@ end RelativeBaseStrict
 end Deformation.ToposThickening
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section ChartSection
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- The arrow into the cartesian base change `X ×_Y U` attached to a morphism of étale scheme
@@ -235,7 +237,7 @@ theorem fSharpInverseImage_chartPullbackInverseImageSection (W : SmallEtale B S 
     (b : (smallEtaleRingedTopos B S hS Y).O.obj.obj (Opposite.op U)) :
     (smallEtaleRingedToposHom B S hS f).fSharpInverseImage.hom.app (Opposite.op W)
         ((chartPullbackInverseImageSection B S hS f U (chartArrowOfMap B S hS f W U p hp)).hom b) =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map p).op).hom b := by
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map p).op).hom b := by
   have h1 := Deformation.ToposThickening.forget_map_homEquiv_symm
     (smallEtaleRingedToposHom B S hS f).toToposHom (smallEtaleRingedTopos B S hS Y).O
     (smallEtaleRingedTopos B S hS X).O (smallEtaleRingedToposHom B S hS f).fSharp
@@ -355,7 +357,7 @@ theorem exists_inverseImageBaseReduction_eq_zero {S₀ : RingedSite.{u + 1, u, u
       (Deformation.ToposThickening.inverseImageBaseReduction t
         (smallEtaleRingedToposHom B S hS f)).hom.app (Opposite.op W) s = 0 ∧
       (Deformation.ToposThickening.relBaseRight (smallEtaleRingedToposHom B S hS f)).fSharp.hom.app
-        (Opposite.op W) s = (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map p).op).hom b :=
+        (Opposite.op W) s = (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map p).op).hom b :=
   ⟨_, inverseImage_map_chartPullbackInverseImageSection_eq_zero B S hS f W U p hp t.fSharp b hb,
     (relBaseRight_fSharp_app B S hS f _ _).trans
       (fSharpInverseImage_chartPullbackInverseImageSection B S hS f W U p hp b)⟩
@@ -364,7 +366,7 @@ end ChartSection
 
 section ChartsOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Affine charts of the source lying over affine charts of the target, around every point.**
 Every point of an étale chart `V` of `X` lies in the image of an affine étale chart `W ⟶ V` of `X`
@@ -374,8 +376,8 @@ theorem exists_affine_chart_over (Y X : AlgebraicSpaces B S hS) (f : X ⟶ Y)
     (z : (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V)) :
     ∃ (W : SmallEtale B S hS X.obj) (g : W ⟶ V) (U : SmallEtale B S hS Y.obj)
       (p : W.obj.left ⟶ U.obj.left),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) ∧
       yoneda.map p ≫ U.obj.hom = W.obj.hom ≫ f.hom ∧
       ∃ z' : (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj W),
         (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map g) z' = z := by
@@ -391,8 +393,8 @@ theorem exists_affine_chart_over (Y X : AlgebraicSpaces B S hS) (f : X ⟶ Y)
     ?_, w₃, ?_⟩
   · rw [Functor.map_comp, Category.assoc, hp₂, ← Category.assoc]
     exact congrArg (fun φ => φ ≫ f.hom) (CostructuredArrow.w (π₃.hom))
-  · rw [Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply,
-      Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply, hw₃, hw₂, hz₁]
+  · rw [Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply,
+      Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hw₃, hw₂, hz₁]
 
 /-- **A sieve containing every affine chart lying over an affine chart of the target is a
 covering sieve** of the small étale site. -/
@@ -400,8 +402,8 @@ theorem sieve_mem_of_affine_chart_over (Y X : AlgebraicSpaces B S hS) (f : X ⟶
     (V : (smallEtaleRingedTopos B S hS X).C) (R : Sieve V)
     (hR : ∀ (W : (smallEtaleRingedTopos B S hS X).C) (g : W ⟶ V) (U : SmallEtale B S hS Y.obj)
       (p : W.obj.left ⟶ U.obj.left),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
       yoneda.map p ≫ U.obj.hom = W.obj.hom ≫ f.hom → R g) :
     R ∈ (smallEtaleRingedTopos B S hS X).J V := by
   refine smallEtale_sieve_of_pointwise_covering B S hS X.obj V R (fun z => ?_)
@@ -414,10 +416,11 @@ end ChartsOver
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.QuotientSituation
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.ToposThickening
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : QuotientSituation B S hS) {T T' : SchemesOver D.Y} (h : T ⟶ T')
   (hh : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h.left))
 
@@ -442,8 +445,8 @@ of a function in that ideal is such an image. -/
 theorem mem_span_of_mem_definingIdealAt_relativeMap (W : SmallEtale B S hS (D.space T').obj)
     (U : SmallEtale B S hS ((schemeSpaceFunctor B S hS).obj T'.left).obj) (p : W.obj.left ⟶
         U.obj.left)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)]
     (hp : yoneda.map p ≫ U.obj.hom = W.obj.hom ≫ (D.projection T').hom)
     (y : (smallEtaleRingedTopos B S hS (D.space T')).O.obj.obj (Opposite.op W))
     (hy : y ∈ definingIdealAt B S hS (D.space T')
@@ -487,8 +490,8 @@ theorem mem_span_of_fSharp_eq_zero_relativeMap
     (W : (smallEtaleRingedTopos B S hS (D.space T')).C) (g : W ⟶ V.unop)
     (U : SmallEtale B S hS ((schemeSpaceFunctor B S hS).obj T'.left).obj) (p : W.obj.left ⟶
         U.obj.left)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)]
     (hp : yoneda.map p ≫ U.obj.hom = W.obj.hom ≫ (D.projection T').hom) :
     (smallEtaleRingedTopos B S hS (D.space T')).O.obj.map g.op x ∈
       Ideal.span {y' : (smallEtaleRingedTopos B S hS (D.space T')).O.obj.obj (Opposite.op W) |
@@ -557,3 +560,4 @@ theorem isStrict_relativeSquare :
   D.relBaseIsStrict_relativeSquare h hh
 
 end AlgebraicGeometry.Space.QuotientSituation
+end Stacks

@@ -62,15 +62,17 @@ the universal property of the normalization, Tag 0BB4 part (4), as explained in 
 * [Stacks Project, Tag 047X](https://stacks.math.columbia.edu/tag/047X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The reduction of an algebraic space is an algebraic space. -/
 theorem isAlgebraicSpace_reduction {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -188,3 +190,4 @@ theorem normalizationDataOfReduction_hom {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

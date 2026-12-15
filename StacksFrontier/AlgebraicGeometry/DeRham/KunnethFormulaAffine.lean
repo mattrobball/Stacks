@@ -91,15 +91,15 @@ complexes (`boundedDerivedPushforwardIso`).
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
+open _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 open AlgebraicGeometry.Scheme.Hom
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedSectionsLeftAdjoint
 open Stacks.Cohomology.DerivedGlobalCupProduct
@@ -121,8 +121,8 @@ de Rham complex of `a^{-1}𝒪_S`-modules: the terms are the same, and the diffe
 local sections. -/
 def deRhamComplexInverseImageIso :
     ((toInverseImageModules a).mapHomologicalComplex (ComplexShape.up ℕ)).obj
-        (deRhamDiffOpComplex a) ≅
-      (show CochainComplex (Modules (inverseImageBase a)) ℕ from Scheme.Hom.deRhamComplex a) :=
+        (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex a) ≅
+      (show CochainComplex (Modules (inverseImageBase a)) ℕ from AlgebraicGeometry.Scheme.Hom.deRhamComplex a) :=
   HomologicalComplex.Hom.isoOfComponents (fun p => Iso.refl _) (by
     rintro p _ rfl
     simp only [Iso.refl_hom]
@@ -131,13 +131,13 @@ def deRhamComplexInverseImageIso :
     intro U
     apply ModuleCat.hom_ext
     refine LinearMap.ext fun s => ?_
-    exact (deRhamDiffOpComplex_d_apply a p U s).symm)
+    exact (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex_d_apply a p U s).symm)
 
 /-- The `ℤ`-indexed complex of `a^{-1}𝒪_S`-modules that the Künneth maps push forward is the
 extension by zero of the de Rham complex of `a^{-1}𝒪_S`-modules. -/
-def leftComplexDeRhamIso : leftComplex a (deRhamDiffOpCochainComplex a) ≅ deRhamCochainComplex a :=
+def leftComplexDeRhamIso : leftComplex a (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a) ≅ deRhamCochainComplex a :=
   (Stacks.DerivedIndexing.mapExtendIso (toInverseImageModules a) ComplexShape.embeddingUpNat
-    (deRhamDiffOpComplex a)).symm ≪≫
+    (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex a)).symm ≪≫
     (ComplexShape.embeddingUpNat.extendFunctor _).mapIso (deRhamComplexInverseImageIso a)
 
 /-- The derived direct image `Rp_*Ω^•_{X/S}` of [Stacks, Tag 0FLX], formed on `D⁺`, is the
@@ -145,7 +145,7 @@ unbounded derived direct image of the complex that the Künneth maps push forwar
 def derivedDeRhamDirectImageIso :
     DerivedCategory.Plus.ι.obj (derivedDeRhamDirectImage a) ≅
       (derivedPushforward (inverseImageBaseProjection a)).obj
-        (DerivedCategory.Q.obj (leftComplex a (deRhamDiffOpCochainComplex a))) :=
+        (DerivedCategory.Q.obj (leftComplex a (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a))) :=
   (boundedDerivedPushforwardIso (inverseImageBaseProjection a)).app
       (DerivedCategory.Plus.Q.obj
         ⟨deRhamCochainComplex a, 0, isStrictlyGE_deRhamCochainComplex a⟩) ≪≫
@@ -161,7 +161,7 @@ theorem isQuasicoherent_homology_derivedPushforward_leftComplex [QuasiCompact a]
     ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) j).obj
       ((derivedPushforward (inverseImageBaseProjection a)).obj
-        (DerivedCategory.Q.obj (leftComplex a (deRhamDiffOpCochainComplex a))))).IsQuasicoherent :=
+        (DerivedCategory.Q.obj (leftComplex a (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a))))).IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent S.ringCatSheaf).prop_of_iso
     ((DerivedCategory.homologyFunctor _ j).mapIso (derivedDeRhamDirectImageIso a))
     (isQuasicoherent_homology_derivedDeRhamDirectImage a j)
@@ -171,8 +171,8 @@ end Stacks.Cohomology.BoxKunneth
 namespace Stacks.Cohomology.BoxKunneth
 
 variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
-  (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-  (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+  (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+  (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
   (n₁ n₂ : ℤ) [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂]
 
 /-- **The global Künneth map of the box product is `RΓ(S, -)` of the relative one**, preceded
@@ -251,16 +251,16 @@ theorem isIso_deRhamGlobalKunnethMap_of_isIso_relative [IsAffine S] [QuasiCompac
   let e := DerivedCategory.Q.mapIso
     (((toInverseImageModules (pullback.fst a b ≫ a)).mapHomologicalComplex
       (ComplexShape.up ℤ)).mapIso (deRhamBoxTotalKunnethIso a b))
-  have hrel : IsIso (relativeBoxKunnethMap a b (deRhamDiffOpCochainComplex a)
-      (deRhamDiffOpCochainComplex b) 0 0) :=
+  have hrel : IsIso (relativeBoxKunnethMap a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)
+      (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0) :=
     @IsIso.of_isIso_comp_right _ _ _ _ _ _
       ((derivedPushforward (inverseImageBaseProjection (pullback.fst a b ≫ a))).map e.hom)
       ((_ : _ ⥤ _).mapIso e).isIso_hom h
   have hκ := AlgebraicGeometry.FlatKunneth.isIso_globalCupProductCanonical_app S _ _
     (isQuasicoherent_homology_derivedPushforward_leftComplex a)
     (isQuasicoherent_homology_derivedPushforward_leftComplex b)
-  have hmap := isIso_globalBoxKunnethMap_of_isIso_relative a b (deRhamDiffOpCochainComplex a)
-    (deRhamDiffOpCochainComplex b) 0 0 _ hκ hrel
+  have hmap := isIso_globalBoxKunnethMap_of_isIso_relative a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)
+    (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0 _ hκ hrel
   exact @IsIso.comp_isIso _ _ _ _ _ _ _ hmap
     ((sectionsOverBase (inverseImageBaseProjection (pullback.fst a b ≫ a))).mapIso e).isIso_hom
 
@@ -276,7 +276,7 @@ variable {X S : Scheme.{u}} (a : X ⟶ S)
 absolute diagonal of `X` factors as the diagonal of `a : X ⟶ S` followed by a base change of the
 diagonal of `S`. That base change is a monomorphism, hence separated, so affineness of the
 composite descends to the first factor. -/
-theorem isAffineHom_diagonal_of_isAffine [IsAffine S]
+theorem _root_.Stacks.AlgebraicGeometry.isAffineHom_diagonal_of_isAffine [IsAffine S]
     [IsAffineHom (pullback.diagonal (terminal.from X))] : IsAffineHom (pullback.diagonal a) := by
   have : IsAffineHom (pullback.diagonal (a ≫ terminal.from S)) := by
     rw [show a ≫ terminal.from S = terminal.from X from terminal.hom_ext _ _]
@@ -287,7 +287,7 @@ theorem isAffineHom_diagonal_of_isAffine [IsAffine S]
 
 /-- A scheme with affine diagonal is quasi-separated, so every morphism out of it is
 quasi-separated. -/
-theorem quasiSeparated_of_isAffineHom_diagonal_terminal
+theorem _root_.Stacks.AlgebraicGeometry.quasiSeparated_of_isAffineHom_diagonal_terminal
     [IsAffineHom (pullback.diagonal (terminal.from X))] : QuasiSeparated a := by
   have : QuasiSeparated (terminal.from X) := (quasiSeparated_iff _).2 inferInstance
   have := (quasiSeparatedSpace_iff_quasiSeparated X).2 this

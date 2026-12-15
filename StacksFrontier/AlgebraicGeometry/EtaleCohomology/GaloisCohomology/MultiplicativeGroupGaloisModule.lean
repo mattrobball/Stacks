@@ -45,13 +45,15 @@ when the Brauer group of every finite extension of `K` is trivial.
 * [Stacks Project, Tag 03R8](https://stacks.math.columbia.edu/tag/03R8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] GeometricPoint.residueFieldAlgebra
 
@@ -59,14 +61,14 @@ attribute [local instance] preservesFilteredColimitsOfSize_forget_addCommGrpCat
 
 /-- Abelian sheaves on the small étale site of `X : Scheme.{u}` with coefficients in
 `AddCommGrpCat.{u + 1}` form a Grothendieck abelian category relative to `u + 1`. -/
-local instance isGrothendieckAbelian_sheaf_smallEtale_pinnedCoefficients (X : Scheme.{u}) :
+local instance isGrothendieckAbelian_sheaf_smallEtale_pinnedCoefficients (X : AlgebraicGeometry.Scheme.{u}) :
     IsGrothendieckAbelian.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) :=
   Stacks.EtaleCohomology.isGrothendieckAbelian_sheaf_smallEtale.{u, u + 1} X
 
 section Comparison
 
-variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (Spec (.of K)))
-  (sbar : GeometricPoint (Spec (.of K)))
+variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+  (sbar : GeometricPoint (AlgebraicGeometry.Spec (.of K)))
 
 /-! ### The discrete Galois module of the units of the separable closure -/
 
@@ -76,14 +78,14 @@ field at the image of the geometric point, raised to `u + 1`. -/
 abbrev sepClosureUnitsGModule :
     ContinuousGModule.{u, u + 1} (GeometricPoint.absoluteGaloisGroup sbar) :=
   Stacks.GaloisCohomology.unitsContinuousGModuleLift.{u, u + 1}
-    ((Spec (CommRingCat.of K)).residueField (sbar.hom default))
+    ((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField (sbar.hom default))
     ↥(GeometricPoint.separableClosure sbar)
 
 /-- The discrete Galois module `(Kˢᵉᵖ)ˣ` in the abelian-group encoding of discrete Galois
 modules. -/
 abbrev sepClosureUnitsGAddCommGrp :
-    ContinuousGAddCommGrp.{u, u + 1} (GeometricPoint.absoluteGaloisGroup sbar) :=
-  (continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1}
+    CategoryTheory.ContinuousGAddCommGrp.{u, u + 1} (GeometricPoint.absoluteGaloisGroup sbar) :=
+  (CategoryTheory.continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1}
     (GeometricPoint.absoluteGaloisGroup sbar)).functor.obj (sepClosureUnitsGModule K sbar)
 
 /-! ### Germ evaluation on the abelian stalk -/
@@ -91,21 +93,21 @@ abbrev sepClosureUnitsGAddCommGrp :
 /-- The germ of a section of `𝐆_m` in the abelian-group-valued stalk is its germ as an element
 of the fiber of the point of the site attached to the geometric point. -/
 theorem abelianEtaleStalkGerm_eq_toPresheafFiber
-    (F : Sheaf (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{u + 1})
-    (U : SmallEtale B (Spec (.of K)) hK)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U)
+    (F : Sheaf (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{u + 1})
+    (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U)
     (t : ((sheafToPresheaf _ _).obj F).obj (op U)) :
-    abelianEtaleStalkGerm.{u, u + 1} B (Spec (.of K)) hK sbar F ⟨p⟩ t =
+    abelianEtaleStalkGerm.{u, u + 1} B (AlgebraicGeometry.Spec (.of K)) hK sbar F ⟨p⟩ t =
       ConcreteCategory.hom ((fieldSitePoint B K hK sbar).toPresheafFiber U p
         ((sheafToPresheaf _ _).obj F)) t := rfl
 
 /-- The comparison of the stalk of `𝐆_m` with the units of the separable closure, on the germ of
 a section, is germ evaluation. -/
-theorem multiplicativeStalkToUnits_abelianEtaleStalkGerm (U : SmallEtale B (Spec (.of K)) hK)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U)
+theorem multiplicativeStalkToUnits_abelianEtaleStalkGerm (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U)
     (t : ((multiplicativeSheafRestriction B K hK).obj.obj (op U) : _)) :
     ConcreteCategory.hom (multiplicativeStalkToUnits B K hK sbar)
-        (abelianEtaleStalkGerm.{u, u + 1} B (Spec (.of K)) hK sbar
+        (abelianEtaleStalkGerm.{u, u + 1} B (AlgebraicGeometry.Spec (.of K)) hK sbar
           (multiplicativeSheafRestriction B K hK) ⟨p⟩ t) =
       ConcreteCategory.hom (multiplicativeSectionEval B K hK sbar U p) t :=
   ConcreteCategory.congr_hom
@@ -125,8 +127,8 @@ abbrev multiplicativeGaloisModuleIsoUnits :
 /-- The identification of the stalk of `𝐆_m` with the units of the separable closure is Galois
 equivariant, on the germ of a section. -/
 theorem multiplicativeStalkToUnits_rho_abelianEtaleStalkGerm
-    (σ : GeometricPoint.absoluteGaloisGroup sbar) (U : SmallEtale B (Spec (.of K)) hK)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U)
+    (σ : GeometricPoint.absoluteGaloisGroup sbar) (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U)
     (t : ((multiplicativeSheafRestriction B K hK).obj.obj (op U) : _)) :
     ConcreteCategory.hom (multiplicativeStalkToUnits B K hK sbar)
         (etaleGaloisModuleAddEquivStalk.{u, u + 1} B K hK sbar
@@ -135,11 +137,11 @@ theorem multiplicativeStalkToUnits_rho_abelianEtaleStalkGerm
               (multiplicativeSheafRestriction B K hK)).obj.obj.ρ σ).asHom
             ((etaleGaloisModuleAddEquivStalk.{u, u + 1} B K hK sbar
                 (multiplicativeSheafRestriction B K hK)).symm
-              (abelianEtaleStalkGerm.{u, u + 1} B (Spec (.of K)) hK sbar
+              (abelianEtaleStalkGerm.{u, u + 1} B (AlgebraicGeometry.Spec (.of K)) hK sbar
                 (multiplicativeSheafRestriction B K hK) ⟨p⟩ t)))) =
       ConcreteCategory.hom (sepClosureUnitsSmul K sbar σ)
         (ConcreteCategory.hom (multiplicativeStalkToUnits B K hK sbar)
-          (abelianEtaleStalkGerm.{u, u + 1} B (Spec (.of K)) hK sbar
+          (abelianEtaleStalkGerm.{u, u + 1} B (AlgebraicGeometry.Spec (.of K)) hK sbar
             (multiplicativeSheafRestriction B K hK) ⟨p⟩ t)) := by
   rw [etaleGaloisModuleAddEquivStalk_rho_abelianEtaleStalkGerm.{u, u + 1} B K hK sbar
       (multiplicativeSheafRestriction B K hK) σ ⟨p⟩ t,
@@ -152,7 +154,7 @@ theorem multiplicativeStalkToUnits_rho_abelianEtaleStalkGerm
 equivariant, written on an arbitrary element of the abelian stalk. -/
 theorem multiplicativeStalkToUnits_rho_symm
     (σ : GeometricPoint.absoluteGaloisGroup sbar)
-    (y : ((abelianEtaleStalkFunctor.{u, u + 1} B (Spec (.of K)) hK sbar).obj
+    (y : ((abelianEtaleStalkFunctor.{u, u + 1} B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj
       (multiplicativeSheafRestriction B K hK) : _)) :
     ConcreteCategory.hom (multiplicativeStalkToUnits B K hK sbar)
         (etaleGaloisModuleAddEquivStalk.{u, u + 1} B K hK sbar
@@ -233,10 +235,10 @@ coefficient category of continuous group cohomology. -/
 def multiplicativeContinuousGModuleIso :
     (etaleContinuousGModuleEquivalence.{u, u + 1} B K hK sbar).functor.obj
         (multiplicativeSheafRestriction B K hK) ≅ sepClosureUnitsGModule K sbar :=
-  (continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1}
+  (CategoryTheory.continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1}
         (GeometricPoint.absoluteGaloisGroup sbar)).inverse.mapIso
       (multiplicativeGaloisModuleIso B K hK sbar) ≪≫
-    ((continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1}
+    ((CategoryTheory.continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1}
       (GeometricPoint.absoluteGaloisGroup sbar)).unitIso.app
         (sepClosureUnitsGModule K sbar)).symm
 
@@ -259,11 +261,11 @@ Nothing is assumed of the field and nothing is carried. NOT proved here: parts (
 the tag, which are separate registrations"]
 def multiplicativeSheafHAddEquivContinuousGroupCohomology (q : ℕ) :
     Sheaf.H.{u + 1, u + 1}
-        (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (Spec (.of K))) q ≃+
+        (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (AlgebraicGeometry.Spec (.of K))) q ≃+
       continuousGroupCohomology.{u, u + 1} (GeometricPoint.absoluteGaloisGroup sbar) q
         (sepClosureUnitsGModule K sbar) :=
   (smallEtaleSheafCohomologyAddEquivContinuousGroupCohomology B K hK sbar
-      (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (Spec (.of K))) q).trans
+      (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (AlgebraicGeometry.Spec (.of K))) q).trans
     (((continuousGroupCohomologyFunctor.{u, u + 1}
       (GeometricPoint.absoluteGaloisGroup sbar) q).mapIso
         (multiplicativeContinuousGModuleIso B K hK sbar)).addCommGroupIsoToAddEquiv)
@@ -273,11 +275,11 @@ include B hK in
 units of the separable closure. -/
 theorem subsingleton_multiplicativeSheafH_iff_isZero (q : ℕ) :
     Subsingleton (Sheaf.H.{u + 1, u + 1}
-        (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (Spec (.of K))) q) ↔
+        (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (AlgebraicGeometry.Spec (.of K))) q) ↔
       IsZero (continuousGroupCohomology.{u, u + 1}
         (GeometricPoint.absoluteGaloisGroup sbar) q (sepClosureUnitsGModule K sbar)) := by
   rw [subsingleton_smallEtaleSheafH_iff_isZero_continuousGroupCohomology B K hK sbar
-    (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (Spec (.of K))) q]
+    (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (AlgebraicGeometry.Spec (.of K))) q]
   exact ⟨fun h ↦ h.of_iso (((continuousGroupCohomologyFunctor.{u, u + 1}
       (GeometricPoint.absoluteGaloisGroup sbar) q).mapIso
         (multiplicativeContinuousGModuleIso B K hK sbar)).symm),
@@ -291,7 +293,7 @@ include B hK sbar in
 /-- `H^1_étale(Spec K, 𝐆_m) = 0` for an arbitrary field. -/
 theorem subsingleton_multiplicativeSheafH_one :
     Subsingleton (Sheaf.H.{u + 1, u + 1}
-      (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (Spec (.of K))) 1) :=
+      (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (AlgebraicGeometry.Spec (.of K))) 1) :=
   (subsingleton_multiplicativeSheafH_iff_isZero B K hK sbar 1).mpr
     (Stacks.GaloisCohomology.isZero_continuousGroupCohomology_unitsLift_one.{u, u + 1} _ _)
 
@@ -299,10 +301,10 @@ include B hK in
 /-- `H^2_étale(Spec K, 𝐆_m) = 0` when the Brauer group of the residue field at the image of the
 geometric point is trivial. -/
 theorem subsingleton_multiplicativeSheafH_two
-    (hBr : ∀ y : BrauerGroup ↥((Spec (CommRingCat.of K)).residueField (sbar.hom default)),
+    (hBr : ∀ y : BrauerGroup ↥((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField (sbar.hom default)),
       y = 1) :
     Subsingleton (Sheaf.H.{u + 1, u + 1}
-      (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (Spec (.of K))) 2) :=
+      (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (AlgebraicGeometry.Spec (.of K))) 2) :=
   (subsingleton_multiplicativeSheafH_iff_isZero B K hK sbar 2).mpr
     (Stacks.GaloisCohomology.isZero_continuousGroupCohomology_unitsLift_two.{u, u + 1} _ _ hBr)
 
@@ -311,19 +313,19 @@ the algebraically closed field of the point, is separably closed. -/
 instance isSepClosed_separableClosure :
     IsSepClosed ↥(GeometricPoint.separableClosure sbar) :=
   (separableClosure.isSepClosure
-    ((Spec (CommRingCat.of K)).residueField (sbar.hom default)) sbar.residueField).sep_closed
+    ((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField (sbar.hom default)) sbar.residueField).sep_closed
 
 include B hK in
 /-- `H^q_étale(Spec K, 𝐆_m) = 0` in every degree `q ≥ 1` when the Brauer group of every finite
 extension of the residue field at the image of the geometric point is trivial. -/
 theorem subsingleton_multiplicativeSheafH_of_forall_brauer
     (hBr : ∀ (L : Type u) [Field L]
-      [Algebra ↥((Spec (CommRingCat.of K)).residueField (sbar.hom default)) L]
-      [Module.Finite ↥((Spec (CommRingCat.of K)).residueField (sbar.hom default)) L]
+      [Algebra ↥((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField (sbar.hom default)) L]
+      [Module.Finite ↥((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField (sbar.hom default)) L]
       (y : BrauerGroup L), y = 1)
     (q : ℕ) (hq : 1 ≤ q) :
     Subsingleton (Sheaf.H.{u + 1, u + 1}
-      (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (Spec (.of K))) q) :=
+      (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (AlgebraicGeometry.Spec (.of K))) q) :=
   (subsingleton_multiplicativeSheafH_iff_isZero B K hK sbar q).mpr
     (Stacks.GaloisCohomology.isZero_continuousGroupCohomology_unitsLift_of_forall_brauer.{u, u + 1}
       _ _ hBr q hq)
@@ -337,48 +339,48 @@ section Absolute
 variable (K : Type u) [Field K]
 
 /-- The ring isomorphism between `K` and the residue field of `Spec K` at a point. -/
-def residueFieldSpecRingEquiv (x : Spec (CommRingCat.of K)) :
-    K ≃+* ↥((Spec (CommRingCat.of K)).residueField x) :=
+def residueFieldSpecRingEquiv (x : AlgebraicGeometry.Spec (CommRingCat.of K)) :
+    K ≃+* ↥((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField x) :=
   haveI : x.asIdeal.IsPrime := x.isPrime
   (Ideal.algEquivResidueFieldOfField x.asIdeal).toRingEquiv.trans
-    ((Scheme.Spec.residueFieldIso (CommRingCat.of K) x).symm.commRingCatIsoToRingEquiv)
+    ((AlgebraicGeometry.Scheme.Spec.residueFieldIso (CommRingCat.of K) x).symm.commRingCatIsoToRingEquiv)
 
 /-- The Brauer group of every finite extension of the residue field of `Spec K` at a point is
 trivial as soon as the Brauer group of every finite extension of `K` is. -/
-private theorem brauerGroup_eq_one_of_finite_residueField (x : Spec (CommRingCat.of K))
+private theorem brauerGroup_eq_one_of_finite_residueField (x : AlgebraicGeometry.Spec (CommRingCat.of K))
     (hBr : ∀ (K' : Type u) [Field K'] [Algebra K K'] [Module.Finite K K']
       (y : BrauerGroup K'), y = 1) :
-    ∀ (L : Type u) [Field L] [Algebra ↥((Spec (CommRingCat.of K)).residueField x) L]
-      [Module.Finite ↥((Spec (CommRingCat.of K)).residueField x) L]
+    ∀ (L : Type u) [Field L] [Algebra ↥((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField x) L]
+      [Module.Finite ↥((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField x) L]
       (y : BrauerGroup L), y = 1 := by
   intro L _ _ _ y
-  let : Algebra K ↥((Spec (CommRingCat.of K)).residueField x) :=
+  let : Algebra K ↥((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField x) :=
     (residueFieldSpecRingEquiv K x).toRingHom.toAlgebra
-  have : Module.Finite K ↥((Spec (CommRingCat.of K)).residueField x) :=
+  have : Module.Finite K ↥((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField x) :=
     Module.Finite.of_surjective (Algebra.linearMap K _)
       (residueFieldSpecRingEquiv K x).surjective
   let : Algebra K L :=
-    ((algebraMap ↥((Spec (CommRingCat.of K)).residueField x) L).comp
-      (algebraMap K ↥((Spec (CommRingCat.of K)).residueField x))).toAlgebra
-  have : IsScalarTower K ↥((Spec (CommRingCat.of K)).residueField x) L :=
+    ((algebraMap ↥((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField x) L).comp
+      (algebraMap K ↥((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField x))).toAlgebra
+  have : IsScalarTower K ↥((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField x) L :=
     .of_algebraMap_eq' rfl
   have : Module.Finite K L :=
-    Module.Finite.trans ↥((Spec (CommRingCat.of K)).residueField x) L
+    Module.Finite.trans ↥((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField x) L
   exact hBr L y
 
 /-- The Brauer group of the residue field of `Spec K` at a point is trivial as soon as the
 Brauer group of every finite extension of `K` is. -/
-theorem forall_brauerGroup_residueField_eq_one (x : Spec (CommRingCat.of K))
+theorem forall_brauerGroup_residueField_eq_one (x : AlgebraicGeometry.Spec (CommRingCat.of K))
     (hBr : ∀ (K' : Type u) [Field K'] [Algebra K K'] [Module.Finite K K']
       (y : BrauerGroup K'), y = 1) :
-    ∀ y : BrauerGroup ↥((Spec (CommRingCat.of K)).residueField x), y = 1 :=
+    ∀ y : BrauerGroup ↥((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField x), y = 1 :=
   brauerGroup_eq_one_of_finite_residueField K x hBr _
 
 /-- Hilbert's theorem 90: `H^1_étale(Spec K, 𝐆_m) = 0` for an arbitrary field. -/
 theorem subsingleton_sheafH_multiplicativeSheaf_one :
     Subsingleton (Sheaf.H.{u + 1, u + 1}
-      (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (Spec (.of K))) 1) :=
-  subsingleton_multiplicativeSheafH_one (BigEtaleSite.containing (Spec (.of K))) K
+      (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (AlgebraicGeometry.Spec (.of K))) 1) :=
+  subsingleton_multiplicativeSheafH_one (BigEtaleSite.containing (AlgebraicGeometry.Spec (.of K))) K
     (BigEtaleSite.contains_containing _) (GeometricPoint.ofAlgebraicClosure K)
 
 /-- `H^2_étale(Spec K, 𝐆_m) = 0` when the Brauer group of every finite extension of `K` is
@@ -387,18 +389,18 @@ theorem subsingleton_sheafH_multiplicativeSheaf_two
     (hBr : ∀ (K' : Type u) [Field K'] [Algebra K K'] [Module.Finite K K']
       (y : BrauerGroup K'), y = 1) :
     Subsingleton (Sheaf.H.{u + 1, u + 1}
-      (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (Spec (.of K))) 2) :=
-  subsingleton_multiplicativeSheafH_two (BigEtaleSite.containing (Spec (.of K))) K
+      (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (AlgebraicGeometry.Spec (.of K))) 2) :=
+  subsingleton_multiplicativeSheafH_two (BigEtaleSite.containing (AlgebraicGeometry.Spec (.of K))) K
     (BigEtaleSite.contains_containing _) (GeometricPoint.ofAlgebraicClosure K)
     (forall_brauerGroup_residueField_eq_one K _ hBr)
 
 /-- The Brauer group of every finite extension of the residue field of `Spec K` at a point is
 trivial as soon as the Brauer group of every finite extension of `K` is. -/
-theorem forall_forall_brauerGroup_residueField_eq_one (x : Spec (CommRingCat.of K))
+theorem forall_forall_brauerGroup_residueField_eq_one (x : AlgebraicGeometry.Spec (CommRingCat.of K))
     (hBr : ∀ (K' : Type u) [Field K'] [Algebra K K'] [Module.Finite K K']
       (y : BrauerGroup K'), y = 1) :
-    ∀ (L : Type u) [Field L] [Algebra ↥((Spec (CommRingCat.of K)).residueField x) L]
-      [Module.Finite ↥((Spec (CommRingCat.of K)).residueField x) L]
+    ∀ (L : Type u) [Field L] [Algebra ↥((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField x) L]
+      [Module.Finite ↥((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField x) L]
       (y : BrauerGroup L), y = 1 :=
   brauerGroup_eq_one_of_finite_residueField K x hBr
 
@@ -409,8 +411,8 @@ theorem subsingleton_sheafH_multiplicativeSheaf_of_forall_brauer
       (y : BrauerGroup K'), y = 1)
     (q : ℕ) (hq : 1 ≤ q) :
     Subsingleton (Sheaf.H.{u + 1, u + 1}
-      (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (Spec (.of K))) q) :=
-  subsingleton_multiplicativeSheafH_of_forall_brauer (BigEtaleSite.containing (Spec (.of K))) K
+      (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (AlgebraicGeometry.Spec (.of K))) q) :=
+  subsingleton_multiplicativeSheafH_of_forall_brauer (BigEtaleSite.containing (AlgebraicGeometry.Spec (.of K))) K
     (BigEtaleSite.contains_containing _) (GeometricPoint.ofAlgebraicClosure K)
     (forall_forall_brauerGroup_residueField_eq_one K _ hBr) q hq
 
@@ -419,3 +421,4 @@ end Absolute
 end AlgebraicGeometry
 
 end
+end Stacks

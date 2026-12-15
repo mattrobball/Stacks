@@ -49,15 +49,17 @@ ext lemma is stated with no reference to `C`, `D`, `B`: it is the case of the th
 sections themselves, with the restriction maps installed as the structure maps.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y S T : Scheme.{u}} {f : T ⟶ S} {g : Y ⟶ X} {iX : X ⟶ S} {iY : Y ⟶ T}
+variable {X Y S T : AlgebraicGeometry.Scheme.{u}} {f : T ⟶ S} {g : Y ⟶ X} {iX : X ⟶ S} {iY : Y ⟶ T}
   {US : S.Opens} {UT : T.Opens} {UX : X.Opens} {UY : Y.Opens}
 
 /-- A chart of a fibre product cut out by a chart of `T` and a chart of `X` lies over the former.
@@ -74,7 +76,7 @@ section Equiv
 
 variable (H : IsPullback g iY iX f)
   (hUST : UT ≤ f ⁻¹ᵁ US) (hUSX : UX ≤ iX ⁻¹ᵁ US) (hUY : UY = g ⁻¹ᵁ UX ⊓ iY ⁻¹ᵁ UT)
-  (hUS : IsAffineOpen US) (hUT : IsAffineOpen UT) (hUX : IsAffineOpen UX)
+  (hUS : AlgebraicGeometry.IsAffineOpen US) (hUT : AlgebraicGeometry.IsAffineOpen UT) (hUX : AlgebraicGeometry.IsAffineOpen UX)
   {C D B : Type u} [CommRing C] [CommRing D] [CommRing B] [Algebra C D] [Algebra C B]
   (eC : Γ(S, US) ≃+* C) (eD : Γ(T, UT) ≃+* D) (eB : Γ(X, UX) ≃+* B)
   (hD : ∀ x : Γ(S, US), eD ((f.appLE US UT hUST).hom x) = algebraMap C D (eC x))
@@ -145,7 +147,7 @@ two chart rings over the chart ring of the base, by `sectionsTensorEquiv`, and a
 is generated as a ring by the two factors. -/
 theorem sectionsTensor_hom_ext (H : IsPullback g iY iX f)
     (hUST : UT ≤ f ⁻¹ᵁ US) (hUSX : UX ≤ iX ⁻¹ᵁ US) (hUY : UY = g ⁻¹ᵁ UX ⊓ iY ⁻¹ᵁ UT)
-    (hUS : IsAffineOpen US) (hUT : IsAffineOpen UT) (hUX : IsAffineOpen UX)
+    (hUS : AlgebraicGeometry.IsAffineOpen US) (hUT : AlgebraicGeometry.IsAffineOpen UT) (hUX : AlgebraicGeometry.IsAffineOpen UX)
     {R : Type*} [CommRing R] (φ ψ : Γ(Y, UY) →+* R)
     (hright : ∀ y : Γ(T, UT),
       φ ((iY.appLE UT UY (chart_le_preimage_right hUY)).hom y) =
@@ -204,7 +206,7 @@ section Naturality
 variable (H : IsPullback g iY iX f) {UX' : X.Opens} {UY' : Y.Opens}
   (hUST : UT ≤ f ⁻¹ᵁ US) (hUSX : UX ≤ iX ⁻¹ᵁ US)
   (hUY : UY = g ⁻¹ᵁ UX ⊓ iY ⁻¹ᵁ UT)
-  (hUS : IsAffineOpen US) (hUT : IsAffineOpen UT) (hUX : IsAffineOpen UX)
+  (hUS : AlgebraicGeometry.IsAffineOpen US) (hUT : AlgebraicGeometry.IsAffineOpen UT) (hUX : AlgebraicGeometry.IsAffineOpen UX)
   {C D B B' : Type u} [CommRing C] [CommRing D] [CommRing B] [CommRing B']
   [Algebra C D] [Algebra C B] [Algebra C B']
   (eC : Γ(S, US) ≃+* C) (eD : Γ(T, UT) ≃+* D) (eB : Γ(X, UX) ≃+* B)
@@ -221,7 +223,7 @@ Both sides are ring maps out of the chart ring, so it suffices to compare them o
 pulled back from `T` and from `X`, which is `AlgebraicGeometry.sectionsTensor_hom_ext`. -/
 theorem sectionsTensorEquiv_naturality
     (hUXX : UX' ≤ UX) (hUSX' : UX' ≤ iX ⁻¹ᵁ US)
-    (hUX' : IsAffineOpen UX') (eB' : Γ(X, UX') ≃+* B')
+    (hUX' : AlgebraicGeometry.IsAffineOpen UX') (eB' : Γ(X, UX') ≃+* B')
     (hB' : ∀ x : Γ(S, US), eB' ((iX.appLE US UX' hUSX').hom x) = algebraMap C B' (eC x))
     (hUY' : UY' = g ⁻¹ᵁ UX' ⊓ iY ⁻¹ᵁ UT) (hUYY : UY' ≤ UY)
     (res : B →ₐ[C] B')
@@ -244,7 +246,7 @@ theorem sectionsTensorEquiv_naturality
         ((iY.appLE UT UY (chart_le_preimage_right hUY)).hom y) =
         (iY.appLE UT UY' (chart_le_preimage_right hUY')).hom y := by
       rw [← CommRingCat.comp_apply,
-        Scheme.Hom.appLE_map iY (chart_le_preimage_right hUY) (homOfLE hUYY).op]
+        AlgebraicGeometry.Scheme.Hom.appLE_map iY (chart_le_preimage_right hUY) (homOfLE hUYY).op]
     simp only [RingHom.coe_comp, Function.comp_apply, hrestr, RingEquiv.coe_toRingHom]
     rw [sectionsTensorEquiv_appLE_right H hUST hUSX' hUY' hUS hUT hUX' eC eD eB' hD hB' y,
       sectionsTensorEquiv_appLE_right H hUST hUSX hUY hUS hUT hUX eC eD eB hD hB y]
@@ -255,8 +257,8 @@ theorem sectionsTensorEquiv_naturality
         (g.appLE UX' UY' (chart_le_preimage_left hUY')).hom
           (X.presheaf.map (homOfLE hUXX).op x) := by
       rw [← CommRingCat.comp_apply, ← CommRingCat.comp_apply,
-        Scheme.Hom.appLE_map g (chart_le_preimage_left hUY) (homOfLE hUYY).op,
-        Scheme.Hom.map_appLE g (chart_le_preimage_left hUY') (homOfLE hUXX).op]
+        AlgebraicGeometry.Scheme.Hom.appLE_map g (chart_le_preimage_left hUY) (homOfLE hUYY).op,
+        AlgebraicGeometry.Scheme.Hom.map_appLE g (chart_le_preimage_left hUY') (homOfLE hUXX).op]
     simp only [RingHom.coe_comp, Function.comp_apply, hrestr, RingEquiv.coe_toRingHom]
     rw [sectionsTensorEquiv_appLE_left H hUST hUSX' hUY' hUS hUT hUX' eC eD eB' hD hB'
         (X.presheaf.map (homOfLE hUXX).op x),
@@ -270,3 +272,4 @@ end Naturality
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -4,6 +4,7 @@ public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.RingTheory.Etale.LiftSmoothMap
 public import StacksFrontier.RingTheory.Henselian.Pair.Criteria
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -25,7 +26,7 @@ section `A' → A ⧸ I`.
 * [Stacks: Tag 0H74](https://stacks.math.columbia.edu/tag/0H74)
 -/
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -76,3 +77,4 @@ theorem exists_lift_of_smooth_of_henselianPair
   exact hfBs.symm
 
 end
+end Stacks

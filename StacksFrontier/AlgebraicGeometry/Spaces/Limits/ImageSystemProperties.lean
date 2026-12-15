@@ -140,18 +140,20 @@ previous paragraph carry neither restriction, which is why they are kept.
 * [Stacks Project, Tag 0CP9](https://stacks.math.columbia.edu/tag/0CP9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance (priority := high) hasPullback_presheaf_ImageSystemProperties
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -160,7 +162,7 @@ local instance (priority := high) hasPullback_presheaf_ImageSystemProperties
 
 /-- **An affine morphism of algebraic spaces over `S` is quasi-separated.** It is separated by
 Stacks 0CZ1, and a separated morphism is quasi-separated by Stacks 03KK. -/
-theorem isQuasiSeparated_of_isAffineHom (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isQuasiSeparated_of_isAffineHom (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (hf : IsAffineHom B S hS f) : IsQuasiSeparated B S hS f :=
@@ -170,8 +172,8 @@ theorem isQuasiSeparated_of_isAffineHom (B : BigFppfSite.{u}) (S : Scheme.{u})
 
 section SmallIndex
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
     [IsDirectedOrder I]
 
 /-- **The limit of a directed inverse system of Noetherian algebraic spaces with affine
@@ -204,8 +206,8 @@ namespace GoodDiagram
 
 section Properties
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [Nonempty I]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [Nonempty I]
     [IsDirectedOrder I] {D : NoetherianLimitSystem B S hS hZ I}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ D.limitCone.pt}
     (G : GoodDiagram B S hS hZ D f)
@@ -228,7 +230,7 @@ lemma isPullback_stageTargetMap {j k : Over (op G.index)} (a : j ⟶ k) :
 /-- The projection `B_{i'} ×_{B_i} W ⟶ B_{i'}` of a base-changed model is quasi-compact with
 quasi-compact target, so the base-changed model is a quasi-compact algebraic space over `S`. -/
 lemma isQuasiCompactSpace_stageTarget (j : Over (op G.index)) :
-    IsQuasiCompactSpace B S hS (pullback (D.system.map j.hom) G.modelMap) :=
+    IsQuasiCompactSpace B S hS (Limits.pullback (D.system.map j.hom) G.modelMap) :=
   G.isFiniteType.2 (D.system.obj j.left) (D.system_isAlgebraicSpace j.left.unop)
     (D.noetherian j.left.unop).1 (D.system.map j.hom)
 
@@ -283,7 +285,7 @@ type, being a closed immersion followed by a base change of the finite-type morp
 and the stage `B_{i'}` is locally Noetherian; this is Stacks 04ZK. -/
 theorem imageSystem_isLocallyNoetherian (j : Over (op G.index)) :
     HasEtaleLocalProperty B S hS ((imageSystem G).obj j)
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
   isLocallyNoetherian_of_isLocallyOfFiniteType B S hS (imageSystem_isAlgebraicSpace G j)
     (D.system_isAlgebraicSpace j.left.unop)
     ((stageImage G j).ι ≫ pullback.fst (D.system.map j.hom) G.modelMap)
@@ -302,9 +304,9 @@ Stacks 0BB9. -/
 theorem imageSystem_hasFiniteEtaleIrreducibleComponents (j : Over (op G.index)) :
     HasFiniteEtaleIrreducibleComponents B S hS ((imageSystem G).obj j) := by
   intro U a hUcompact ha
-  have hloc : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
+  have hloc : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
     (exists_atlas_iff_forall_etale B S hS ((imageSystem G).obj j)
-        (fun T : Scheme.{u} => IsLocallyNoetherian T)
+        (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
         (imageSystem_isAlgebraicSpace G j)).1 (imageSystem_isLocallyNoetherian G j) U a
       ((isEtale_iff_presheaf_of_yoneda B S hS a).1 ha)
   have : _root_.AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B S hS).obj U) := {}
@@ -349,8 +351,8 @@ end Properties
 
 section SmallIndex
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
     [IsDirectedOrder I] {D : NoetherianLimitSystem B S hS hZ I}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ D.limitCone.pt}
     (G : GoodDiagram B S hS hZ D f)
@@ -373,7 +375,7 @@ theorem imageSystem_hasMonomorphicCodimensionZeroPoints
   have hqcp : IsQuasiCompact B S hS (fieldMorphism B S hS X p) :=
     isQuasiCompact_of_isQuasiCompactSpace B S hS (hZ := hZ) hX hqs
       (isQuasiCompactSpace_yoneda_of_isAffine B S hS (p.siteObject B S hS X)
-        (inferInstanceAs (IsAffine (Spec (CommRingCat.of p.carrier)))))
+        (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))))
       (fieldMorphism B S hS X p)
   have hqci : IsQuasiCompact B S hS (toSchemeTheoreticImage B S hS (stageMap G j)) :=
     isQuasiCompact_of_comp_mono B S hS _ _
@@ -417,3 +419,4 @@ end GoodDiagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -57,10 +57,11 @@ lemmas, which no other module can use; they are proved again here, publicly, as
 * [Stacks Project, Tag 08ML](https://stacks.math.columbia.edu/tag/08ML)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v' u' w' e
@@ -84,8 +85,8 @@ on the quotient module and a map `k` of kernel modules intertwines the two actio
 action of the source extension followed by `k` is the action of the target extension. -/
 theorem extensionActionMap_comp_of_hom (hi : FirstOrderThickening i)
     {F K L : SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i))}
-    (E : Abelian.YonedaExtension ((structureRestrict i).obj F) ((structureRestrict i).obj K) 0)
-    (E' : Abelian.YonedaExtension ((structureRestrict i).obj F) ((structureRestrict i).obj L) 0)
+    (E : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj F) ((structureRestrict i).obj K) 0)
+    (E' : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj F) ((structureRestrict i).obj L) 0)
     (k : K ⟶ L) (u : E.Z.left ⟶ E'.Z.left)
     (hf : E.f ≫ u = (structureRestrict i).map k ≫ E'.f) (hg : u ≫ E'.g = E.g) :
     (extensionActionMap hi E).val ≫ k = (extensionActionMap hi E').val := by
@@ -121,14 +122,14 @@ pushed forward along `γ` is the class of `E'`, there is a map of middle terms o
 `γ` on the kernel modules. -/
 private lemma exists_hom_of_extensionClass_comp_eq'
     {Q L : SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i))}
-    (E : Abelian.YonedaExtension ((structureRestrict i).obj F) ((structureRestrict i).obj Q) 0)
-    (E' : Abelian.YonedaExtension ((structureRestrict i).obj F) ((structureRestrict i).obj L) 0)
+    (E : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj F) ((structureRestrict i).obj Q) 0)
+    (E' : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj F) ((structureRestrict i).obj L) 0)
     (γ : Q ⟶ L)
     (h : (extensionClass F Q E).comp
       (Abelian.Ext.mk₀ ((structureRestrict i).map γ)) (add_zero 1) = extensionClass F L E') :
     ∃ u : E.Z.left ⟶ E'.Z.left,
       E.f ≫ u = (structureRestrict i).map γ ≫ E'.f ∧ u ≫ E'.g = E.g := by
-  obtain ⟨E'', u, hu, hg⟩ := Abelian.shortExact_pushout (yonedaExtension_shortExact E)
+  obtain ⟨E'', u, hu, hg⟩ := CategoryTheory.Abelian.shortExact_pushout (yonedaExtension_shortExact E)
     ((structureRestrict i).map γ)
   have hcl : extensionClass F L E'' = extensionClass F L E' := by
     refine Eq.trans ?_ h
@@ -138,7 +139,7 @@ private lemma exists_hom_of_extensionClass_comp_eq'
         τ₂ := u, τ₃ := 𝟙 _
         comm₁₂ := hu.symm, comm₂₃ := by simpa using hg }
     simpa only [extensionClass, Abelian.Ext.mk₀_id_comp] using hnat.symm
-  obtain ⟨φ, hφ₁, hφ₂⟩ := ((Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
+  obtain ⟨φ, hφ₁, hφ₂⟩ := ((CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
     (SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
     ((structureRestrict i).obj F) ((structureRestrict i).obj L)).2.1 _ _ _ _ _ _ _ _
     (yonedaExtension_shortExact E'') (yonedaExtension_shortExact E')).1 hcl
@@ -154,21 +155,21 @@ classes pushed into the biproduct of the two kernel modules by an extension; it 
 extensions, because each projection of the biproduct kills the other summand. -/
 theorem exists_extension_hom_pair_of_extensions
     {Q₁ Q₂ : SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i))}
-    (E₁ : Abelian.YonedaExtension ((structureRestrict i).obj F) ((structureRestrict i).obj Q₁) 0)
-    (E₂ : Abelian.YonedaExtension ((structureRestrict i).obj F)
+    (E₁ : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj F) ((structureRestrict i).obj Q₁) 0)
+    (E₂ : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj F)
       ((structureRestrict i).obj Q₂) 0) :
-    ∃ (E₃ : Abelian.YonedaExtension ((structureRestrict i).obj F)
+    ∃ (E₃ : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj F)
         ((structureRestrict i).obj (Q₁ ⊞ Q₂)) 0)
       (u₁ : E₃.Z.left ⟶ E₁.Z.left) (u₂ : E₃.Z.left ⟶ E₂.Z.left),
       (E₃.f ≫ u₁ = (structureRestrict i).map biprod.fst ≫ E₁.f ∧ u₁ ≫ E₁.g = E₃.g) ∧
         E₃.f ≫ u₂ = (structureRestrict i).map biprod.snd ≫ E₂.f ∧ u₂ ≫ E₂.g = E₃.g := by
   obtain ⟨M, f, g, z, h, hx⟩ :=
-    (Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum _ _ _).1
+    (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum _ _ _).1
       ((extensionClass F Q₁ E₁).comp
           (Abelian.Ext.mk₀ ((structureRestrict i).map biprod.inl)) (add_zero 1) +
         (extensionClass F Q₂ E₂).comp
           (Abelian.Ext.mk₀ ((structureRestrict i).map biprod.inr)) (add_zero 1))
-  let E₃ := Abelian.shortExactYonedaExtension h
+  let E₃ := CategoryTheory.Abelian.shortExactYonedaExtension h
   have hE₃ : extensionClass F (Q₁ ⊞ Q₂) E₃ = _ := hx
   refine (fun ⟨u₁, hu₁, hg₁⟩ ⟨u₂, hu₂, hg₂⟩ => ⟨E₃, u₁, u₂, ⟨hu₁, hg₁⟩, hu₂, hg₂⟩)
     (exists_hom_of_extensionClass_comp_eq' E₃ E₁ biprod.fst ?_)
@@ -227,11 +228,11 @@ theorem boundary_underlyingExtensionClass_of_pushout (hS : S.IsComplex) (π : Tr
     (hK : (ShortComplex.mk k₃₂ k₂₁ hk).ShortExact)
     (hc₃₂ : c₃ ≫ k₃₂ =
       ((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj F).map S.idealMap₃₂ ≫ c₂)
-    (E₂ : Abelian.YonedaExtension
+    (E₂ : CategoryTheory.Abelian.YonedaExtension
       ((structureRestrict (reshapeHom i S.lower.O₂ S.lower.fSharp₂)).obj F)
       ((structureRestrict (reshapeHom i S.lower.O₂ S.lower.fSharp₂)).obj K₂) 0)
     (hE₂ : (extensionActionMap S.lower.second E₂).val = c₂)
-    (E₁ : Abelian.YonedaExtension ((structureRestrict i).obj F)
+    (E₁ : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj F)
       ((structureRestrict i).obj K₁) 0)
     (u : E₂.Z.left ⟶ (S.lower.restrictedExtension E₁).Z.left)
     (hu : E₂.f ≫ u =
@@ -329,3 +330,4 @@ end FirstOrderThickeningComplex
 end Deformation.ToposThickening
 
 end
+end Stacks

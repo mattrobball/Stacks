@@ -10,15 +10,17 @@ chart: the chart comparison of the direct images, followed by the restriction al
 identification of the two base changes.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section RepresentedSq
 
@@ -49,3 +51,4 @@ end RepresentedSq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

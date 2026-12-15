@@ -169,7 +169,7 @@ system of sheaves `F` and a family `ι_i : f_i⁻¹ℱ_i ⟶ 𝓕`: every family
 images compatible with the maps of the diagram factors uniquely through the `ι_i`. -/
 abbrev IsSheafPullbackColimitPresentation (𝓕 : Sheaf (smallEtaleTopology c.pt) A)
     (ι : ∀ i : Iᵒᵖ, (smallEtaleSheafPullback A (X := c.pt) (c.π.app i)).obj (F.obj i) ⟶ 𝓕) : Prop :=
-  IsSystemColimit (fun i => (smallEtaleSheafPullback A (X := c.pt) (c.π.app i)).obj (F.obj i))
+  CategoryTheory.Limits.IsSystemColimit (fun i => (smallEtaleSheafPullback A (X := c.pt) (c.π.app i)).obj (F.obj i))
     (fun {i j} a => F.sheafPullbackDiagramMap c (i := i) (j := j) a) 𝓕 ι
 
 end EtaleSheafSystem

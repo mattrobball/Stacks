@@ -37,9 +37,10 @@ Tags covered: 04H1.
 
 @[expose] public section
 
+namespace Stacks
 namespace MorphismOfTopoi
 
-open CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory
 
 universe v v' u u'
 
@@ -96,3 +97,4 @@ noncomputable def toOverCompPushforwardIso :
     ((forgetAdjToOver G).comp f.adj)
 
 end MorphismOfTopoi
+end Stacks

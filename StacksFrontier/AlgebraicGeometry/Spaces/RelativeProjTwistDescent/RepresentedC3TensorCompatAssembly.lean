@@ -23,13 +23,15 @@ underlying `U`, the identification `(M ⊗ N)_{yoneda U} ≅ M_{yoneda U} ⊗ N_
 * [Stacks Project, Tag 084D](https://stacks.math.columbia.edu/tag/084D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 universe u uC vC uD vD uX vX
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Abstract
 
@@ -172,7 +174,7 @@ end Abstract
 
 attribute [local instance] modulesMonoidalCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The comparison of Stacks 03EL for the Zariski morphism of the small étale site of the scheme
 underlying `U`, at the two spellings `U.left.obj` and `(BigFppfOver.toScheme B S hS).obj U` of
@@ -181,14 +183,14 @@ theorem heq_pullbackTensorIsoTransport_toZariski (U : BigFppfOver B S hS)
     (M N : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
     HEq (Stacks.SheafOfModules.pullbackTensorIsoTransport
-        (_root_.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom
+        (SmallEtale.toZariskiRingedToposModulesHom
           (associatedBigEtaleSite B) U.left.obj U.left.property)
-        (_root_.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso
+        (SmallEtale.pullbackModulesToZariskiIso
           (associatedBigEtaleSite B) U.left.obj U.left.property) M.obj N.obj)
       (Stacks.SheafOfModules.pullbackTensorIsoTransport
-        (_root_.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom
+        (SmallEtale.toZariskiRingedToposModulesHom
           (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
-        (_root_.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso
+        (SmallEtale.pullbackModulesToZariskiIso
           (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
         M.obj N.obj) :=
   HEq.rfl
@@ -200,21 +202,21 @@ theorem heq_pullbackTensorIsoTransport_baseChange {V U : BigFppfOver B S hS} (g 
     (M N : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
     HEq (Stacks.SheafOfModules.pullbackTensorIsoTransport
-        (_root_.AlgebraicGeometry.SmallEtale.baseChangeRingedToposModulesHom
+        (SmallEtale.baseChangeRingedToposModulesHom
           (associatedBigEtaleSite B) g.left)
-        (_root_.AlgebraicGeometry.SmallEtale.pullbackModulesBaseChangeIso
+        (SmallEtale.pullbackModulesBaseChangeIso
           (associatedBigEtaleSite B) g.left)
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           U.left.obj U.left.property).obj M.obj)
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           U.left.obj U.left.property).obj N.obj))
       (Stacks.SheafOfModules.pullbackTensorIsoTransport
         (representedSchemeBaseChangeHom B S hS g)
-        (_root_.AlgebraicGeometry.SmallEtale.pullbackModulesBaseChangeIso
+        (SmallEtale.pullbackModulesBaseChangeIso
           (associatedBigEtaleSite B) g.left)
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj M.obj)
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj N.obj)) :=
   HEq.rfl
 
@@ -223,12 +225,12 @@ scheme underlying `V`, at the two spellings of the scheme morphism underlying `g
 theorem heq_associatedModule_map_pullbackTensorIso {V U : BigFppfOver B S hS} (g : V ⟶ U)
     (M N : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
-    HEq ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    HEq ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           V.left.obj V.left.property).map
         (Stacks.AlgebraicGeometry.ModuleLimits.pullbackTensorIso
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)
+          (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)
           M.obj N.obj).hom)
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map
         (quasicoherentPullbackTensorIso B S hS g M N).hom.hom) :=
   heq_map_of_heq rfl rfl rfl ((heq_hom_of_heq rfl rfl HEq.rfl).trans (heq_of_eq rfl))
@@ -239,20 +241,20 @@ theorem heq_pullbackTensorIsoTransport_toZariski_pullback {V U : BigFppfOver B S
     (M N : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
     HEq (Stacks.SheafOfModules.pullbackTensorIsoTransport
-        (_root_.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom
+        (SmallEtale.toZariskiRingedToposModulesHom
           (associatedBigEtaleSite B) V.left.obj V.left.property)
-        (_root_.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso
+        (SmallEtale.pullbackModulesToZariskiIso
           (associatedBigEtaleSite B) V.left.obj V.left.property)
-        ((Stacks.RingedSpace.pullbackFunctor (LocallyRingedSpace.Hom.toShHom (Scheme.Hom.toLRSHom
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)))).obj
+        ((Stacks.RingedSpace.pullbackFunctor (AlgebraicGeometry.LocallyRingedSpace.Hom.toShHom (AlgebraicGeometry.Scheme.Hom.toLRSHom
+          (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)))).obj
           M.obj)
-        ((Stacks.RingedSpace.pullbackFunctor (LocallyRingedSpace.Hom.toShHom (Scheme.Hom.toLRSHom
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)))).obj
+        ((Stacks.RingedSpace.pullbackFunctor (AlgebraicGeometry.LocallyRingedSpace.Hom.toShHom (AlgebraicGeometry.Scheme.Hom.toLRSHom
+          (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)))).obj
           N.obj))
       (Stacks.SheafOfModules.pullbackTensorIsoTransport
-        (_root_.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom
+        (SmallEtale.toZariskiRingedToposModulesHom
           (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj V) V.left.property)
-        (_root_.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso
+        (SmallEtale.pullbackModulesToZariskiIso
           (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj V) V.left.property)
         (quasicoherentPullbackObj B S hS g M).obj (quasicoherentPullbackObj B S hS g N).obj) :=
   HEq.rfl
@@ -275,16 +277,16 @@ theorem representedC3TensorCompat_reduction_square {V U : BigFppfOver B S hS} (g
     type_of% (tensorCompat_of_readings_of_heq _ _ _ _ _ _ (representedSquareMate B S hS g)
       (isIso_representedSquareMate B S hS g) _ _ _ _ _ _ _ _
       (representedSquare_pullbackTensorIsoTransport_representedSquareMate B S hS g
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj M.obj)
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj N.obj))) :=
   tensorCompat_of_readings_of_heq _ _ _ _ _ _ (representedSquareMate B S hS g)
       (isIso_representedSquareMate B S hS g) _ _ _ _ _ _ _ _
       (representedSquare_pullbackTensorIsoTransport_representedSquareMate B S hS g
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj M.obj)
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj N.obj))
 
 /-- The statement of `representedC3TensorCompat_reduction_square` with the identification
@@ -292,15 +294,15 @@ theorem representedC3TensorCompat_reduction_square {V U : BigFppfOver B S hS} (g
 theorem representedC3TensorCompat_reduction_readingLeft {V U : BigFppfOver B S hS} (g : V ⟶ U)
     (M N : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
-    type_of% (representedC3TensorCompat_reduction_square B S hS g M N ((Scheme.Modules.pullback
-        (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) ⋙
-        _root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B) V.left.obj
+    type_of% (representedC3TensorCompat_reduction_square B S hS g M N ((AlgebraicGeometry.Scheme.Modules.pullback
+        (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) ⋙
+        SmallEtale.associatedModule (associatedBigEtaleSite B) V.left.obj
         V.left.property).obj M.obj) _ _
         (representedSquareMate_app_comp_modulePullbackRepresentedQuasicoherentIso_hom B S hS g M))
         :=
-  representedC3TensorCompat_reduction_square B S hS g M N ((Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) ⋙
-      _root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B) V.left.obj
+  representedC3TensorCompat_reduction_square B S hS g M N ((AlgebraicGeometry.Scheme.Modules.pullback
+      (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) ⋙
+      SmallEtale.associatedModule (associatedBigEtaleSite B) V.left.obj
       V.left.property).obj M.obj) _ _
       (representedSquareMate_app_comp_modulePullbackRepresentedQuasicoherentIso_hom B S hS g M)
 
@@ -309,15 +311,15 @@ theorem representedC3TensorCompat_reduction_readingLeft {V U : BigFppfOver B S h
 theorem representedC3TensorCompat_reduction_readingRight {V U : BigFppfOver B S hS} (g : V ⟶ U)
     (M N : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
-    type_of% (representedC3TensorCompat_reduction_readingLeft B S hS g M N ((Scheme.Modules.pullback
-        (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) ⋙
-        _root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B) V.left.obj
+    type_of% (representedC3TensorCompat_reduction_readingLeft B S hS g M N ((AlgebraicGeometry.Scheme.Modules.pullback
+        (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) ⋙
+        SmallEtale.associatedModule (associatedBigEtaleSite B) V.left.obj
         V.left.property).obj N.obj) _ _
         (representedSquareMate_app_comp_modulePullbackRepresentedQuasicoherentIso_hom B S hS g N))
         :=
-  representedC3TensorCompat_reduction_readingLeft B S hS g M N ((Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) ⋙
-      _root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B) V.left.obj
+  representedC3TensorCompat_reduction_readingLeft B S hS g M N ((AlgebraicGeometry.Scheme.Modules.pullback
+      (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) ⋙
+      SmallEtale.associatedModule (associatedBigEtaleSite B) V.left.obj
       V.left.property).obj N.obj) _ _
       (representedSquareMate_app_comp_modulePullbackRepresentedQuasicoherentIso_hom B S hS g N)
 
@@ -327,14 +329,14 @@ theorem representedC3TensorCompat_reduction_readingTensor {V U : BigFppfOver B S
     (M N : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
     type_of% (representedC3TensorCompat_reduction_readingRight B S hS g M N _
-        ((Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
-        (associatedBigEtaleSite B) g.left) ⋙ _root_.AlgebraicGeometry.SmallEtale.associatedModule
+        ((AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
+        (associatedBigEtaleSite B) g.left) ⋙ SmallEtale.associatedModule
         (associatedBigEtaleSite B) V.left.obj V.left.property).obj (quasicoherentTensorObj B S hS U
         M N).obj) _ _ (representedSquareMate_app_comp_modulePullbackRepresentedQuasicoherentIso_hom
         B S hS g (quasicoherentTensorObj B S hS U M N))) :=
-  representedC3TensorCompat_reduction_readingRight B S hS g M N _ ((Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) ⋙
-      _root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B) V.left.obj
+  representedC3TensorCompat_reduction_readingRight B S hS g M N _ ((AlgebraicGeometry.Scheme.Modules.pullback
+      (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) ⋙
+      SmallEtale.associatedModule (associatedBigEtaleSite B) V.left.obj
       V.left.property).obj (quasicoherentTensorObj B S hS U M N).obj) _ _
       (representedSquareMate_app_comp_modulePullbackRepresentedQuasicoherentIso_hom B S hS g
       (quasicoherentTensorObj B S hS U M N))
@@ -346,14 +348,14 @@ theorem representedC3TensorCompat_reduction_naturality {V U : BigFppfOver B S hS
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
     type_of% (representedC3TensorCompat_reduction_readingTensor B S hS g M N _ _ _ _ _ _
         (pullbackTensorIsoTransport_representedReindex_hom_naturality B S hS V
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso (associatedBigEtaleSite
+        ((SmallEtale.associatedModuleBaseChangeIso (associatedBigEtaleSite
         B) g.left).inv.app M.obj)
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso (associatedBigEtaleSite
+        ((SmallEtale.associatedModuleBaseChangeIso (associatedBigEtaleSite
         B) g.left).inv.app N.obj))) :=
   representedC3TensorCompat_reduction_readingTensor B S hS g M N _ _ _ _ _ _
       (pullbackTensorIsoTransport_representedReindex_hom_naturality B S hS V
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso (associatedBigEtaleSite B)
-      g.left).inv.app M.obj) ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso
+      ((SmallEtale.associatedModuleBaseChangeIso (associatedBigEtaleSite B)
+      g.left).inv.app M.obj) ((SmallEtale.associatedModuleBaseChangeIso
       (associatedBigEtaleSite B) g.left).inv.app N.obj))
 
 /-- The statement of `representedC3TensorCompat_reduction_naturality` with the naturality of Stacks
@@ -372,10 +374,10 @@ theorem representedC3TensorCompat_reduction_zariskiSquare {V U : BigFppfOver B S
     (M N : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
     type_of% (representedC3TensorCompat_reduction_naturality_heq B S hS g M N _ _ _ _ _ _ _ _ _ _ _
-        _ _ _ _ _ _ _ _ _ _ _ _ (_root_.AlgebraicGeometry.SmallEtale.zariskiSquare_pullbackTensorIso
+        _ _ _ _ _ _ _ _ _ _ _ _ (SmallEtale.zariskiSquare_pullbackTensorIso
         (associatedBigEtaleSite B) g.left M.obj N.obj)) :=
   representedC3TensorCompat_reduction_naturality_heq B S hS g M N _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-      _ _ _ _ _ _ (_root_.AlgebraicGeometry.SmallEtale.zariskiSquare_pullbackTensorIso
+      _ _ _ _ _ _ (SmallEtale.zariskiSquare_pullbackTensorIso
       (associatedBigEtaleSite B) g.left M.obj N.obj)
 
 /-- The statement of `representedC3TensorCompat_reduction_zariskiSquare` with the comparison of the
@@ -385,10 +387,10 @@ theorem representedC3TensorCompat_reduction_zariskiSquare_comparison {V U : BigF
     (M N : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
     type_of% (representedC3TensorCompat_reduction_zariskiSquare B S hS g M N _
-        (_root_.AlgebraicGeometry.SmallEtale.factorizationTransportIso_zariskiSquare
+        (SmallEtale.factorizationTransportIso_zariskiSquare
         (associatedBigEtaleSite B) g.left)) :=
   representedC3TensorCompat_reduction_zariskiSquare B S hS g M N _
-      (_root_.AlgebraicGeometry.SmallEtale.factorizationTransportIso_zariskiSquare
+      (SmallEtale.factorizationTransportIso_zariskiSquare
       (associatedBigEtaleSite B) g.left)
 
 /-- The statement of `representedC3TensorCompat_reduction_zariskiSquare_comparison` with the
@@ -524,3 +526,4 @@ theorem representedC3TensorCompat {V U : BigFppfOver B S hS} (g : V ⟶ U)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -52,15 +52,16 @@ Nothing here is registered.
 * [Stacks Project, Tag 0DIZ](https://stacks.math.columbia.edu/tag/0DIZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe d d₀ u
 
 namespace Deformation.ComplexLift
 
-open PresheafOfModules
+open _root_.PresheafOfModules
 
 variable {C : Type (u + 1)} [Category.{u} C] {J : GrothendieckTopology C}
 
@@ -72,7 +73,7 @@ variable (O₀ : Sheaf J CommRingCat.{u})
 sheaf condition: on underlying types it is the product of the two sheaves of types. -/
 theorem isSheaf_sqZeroExtPresheafAnySite
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O₀)) :
-    Presheaf.IsSheaf J (sqZeroExtPresheafAnySite (R := O₀.obj) M.val) := by
+    Presheaf.IsSheaf J (PresheafOfModules.sqZeroExtPresheafAnySite (R := O₀.obj) M.val) := by
   refine Stacks.Sites.isSheaf_commRingCat_of_isSheaf_forget J _ ?_
   rw [← isSheaf_iff_isSheaf_of_type]
   refine Stacks.NoncommChangeOfRings.Silver.isSheaf_of_bijective_pair
@@ -82,16 +83,16 @@ theorem isSheaf_sqZeroExtPresheafAnySite
       (Stacks.SheafOfModules.Tensor.ringSheaf O₀).property)
     ((isSheaf_iff_isSheaf_of_type _ _).2 ((isSheaf_iff_isSheaf_of_type _ _).1
       (Presheaf.isSheaf_comp_of_isSheaf _ _ _ (SheafOfModules.isSheaf M))))
-    (fun _ x => sqZeroExtFstAnySite (M := M.val) x) (fun _ x => sqZeroExtSndAnySite (M := M.val) x)
+    (fun _ x => PresheafOfModules.sqZeroExtFstAnySite (M := M.val) x) (fun _ x => PresheafOfModules.sqZeroExtSndAnySite (M := M.val) x)
     (fun _ _ => rfl) (fun _ _ => rfl)
-    (fun _ => ⟨fun x y h => ?_, fun p => ⟨sqZeroExtMkAnySite (M := M.val) (U := _) p.1 p.2, rfl⟩⟩)
-  exact sqZeroExt_ext_anySite (congrArg Prod.fst h) (congrArg Prod.snd h)
+    (fun _ => ⟨fun x y h => ?_, fun p => ⟨PresheafOfModules.sqZeroExtMkAnySite (M := M.val) (U := _) p.1 p.2, rfl⟩⟩)
+  exact PresheafOfModules.sqZeroExt_ext_anySite (congrArg Prod.fst h) (congrArg Prod.snd h)
 
 /-- **The trivial square-zero extension `O₀[M] = O₀ ⊕ M`** of a sheaf of commutative rings by a
 sheaf of `O₀`-modules, with multiplication `(a, m) (a', m') = (a a', a m' + a' m)`. -/
 def sqZeroExtSheafAnySite (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O₀)) :
     Sheaf J CommRingCat.{u} where
-  obj := sqZeroExtPresheafAnySite (R := O₀.obj) M.val
+  obj := PresheafOfModules.sqZeroExtPresheafAnySite (R := O₀.obj) M.val
   property := isSheaf_sqZeroExtPresheafAnySite O₀ M
 
 variable {O₀}
@@ -102,7 +103,7 @@ def sqZeroExtSheafAnySiteProj
     sqZeroExtSheafAnySite O₀ M ⟶ O₀ :=
   ObjectProperty.homMk
     { app _ := CommRingCat.ofHom
-        { toFun := fun x => sqZeroExtFstAnySite (M := M.val) x
+        { toFun := fun x => PresheafOfModules.sqZeroExtFstAnySite (M := M.val) x
           map_one' := rfl
           map_mul' := fun _ _ => rfl
           map_zero' := rfl
@@ -114,7 +115,7 @@ def sqZeroExtSheafAnySiteProj
 theorem sqZeroExtSheafAnySiteProj_app
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O₀)) (U : Cᵒᵖ)
     (x : (sqZeroExtSheafAnySite O₀ M).obj.obj U) :
-    (sqZeroExtSheafAnySiteProj M).hom.app U x = sqZeroExtFstAnySite (M := M.val) x := rfl
+    (sqZeroExtSheafAnySiteProj M).hom.app U x = PresheafOfModules.sqZeroExtFstAnySite (M := M.val) x := rfl
 
 /-- **The projection of the trivial square-zero extension is surjective**, sectionwise and so
 locally. -/
@@ -122,7 +123,7 @@ theorem isLocallySurjective_sqZeroExtSheafAnySiteProj
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O₀)) :
     Presheaf.IsLocallySurjective J (sqZeroExtSheafAnySiteProj M).hom :=
   Presheaf.isLocallySurjective_of_surjective J _ fun U a =>
-    ⟨sqZeroExtMkAnySite (M := M.val) (U := U) a 0, rfl⟩
+    ⟨PresheafOfModules.sqZeroExtMkAnySite (M := M.val) (U := U) a 0, rfl⟩
 
 /-- **The kernel of the projection has square zero.** -/
 theorem sqZeroExtSheafAnySiteProj_mul_eq_zero
@@ -130,13 +131,13 @@ theorem sqZeroExtSheafAnySiteProj_mul_eq_zero
     (a b : (sqZeroExtSheafAnySite O₀ M).obj.obj U)
     (ha : (sqZeroExtSheafAnySiteProj M).hom.app U a = 0)
     (hb : (sqZeroExtSheafAnySiteProj M).hom.app U b = 0) : a * b = 0 := by
-  have ha' : sqZeroExtFstAnySite (M := M.val) a = 0 := ha
-  have hb' : sqZeroExtFstAnySite (M := M.val) b = 0 := hb
-  refine sqZeroExt_ext_anySite ?_ ?_
-  · change sqZeroExtFstAnySite (M := M.val) a * sqZeroExtFstAnySite (M := M.val) b = 0
+  have ha' : PresheafOfModules.sqZeroExtFstAnySite (M := M.val) a = 0 := ha
+  have hb' : PresheafOfModules.sqZeroExtFstAnySite (M := M.val) b = 0 := hb
+  refine PresheafOfModules.sqZeroExt_ext_anySite ?_ ?_
+  · change PresheafOfModules.sqZeroExtFstAnySite (M := M.val) a * PresheafOfModules.sqZeroExtFstAnySite (M := M.val) b = 0
     rw [ha', zero_mul]
-  · change sqZeroExtFstAnySite (M := M.val) a • sqZeroExtSndAnySite (M := M.val) b +
-      sqZeroExtFstAnySite (M := M.val) b • sqZeroExtSndAnySite (M := M.val) a = 0
+  · change PresheafOfModules.sqZeroExtFstAnySite (M := M.val) a • PresheafOfModules.sqZeroExtSndAnySite (M := M.val) b +
+      PresheafOfModules.sqZeroExtFstAnySite (M := M.val) b • PresheafOfModules.sqZeroExtSndAnySite (M := M.val) a = 0
     simp [ha', hb']
 
 /-- **The map `O₀[M] ⟶ O₀[N]` induced by a morphism `φ : M ⟶ N` of `O₀`-modules**,
@@ -146,25 +147,25 @@ def sqZeroExtSheafAnySiteMap
     sqZeroExtSheafAnySite O₀ M ⟶ sqZeroExtSheafAnySite O₀ N :=
   ObjectProperty.homMk
     { app U := CommRingCat.ofHom
-        { toFun := fun x => sqZeroExtMkAnySite (M := N.val)
-            (sqZeroExtFstAnySite (M := M.val) x) (φ.val.app U (sqZeroExtSndAnySite (M := M.val) x))
-          map_one' := sqZeroExt_ext_anySite rfl (map_zero _)
-          map_mul' := fun x y => sqZeroExt_ext_anySite rfl (by
-            change φ.val.app U (sqZeroExtFstAnySite (M := M.val) x • sqZeroExtSndAnySite y +
-                sqZeroExtFstAnySite (M := M.val) y • sqZeroExtSndAnySite x) =
-              sqZeroExtFstAnySite (M := M.val) x • φ.val.app U (sqZeroExtSndAnySite y) +
-                sqZeroExtFstAnySite (M := M.val) y • φ.val.app U (sqZeroExtSndAnySite x)
+        { toFun := fun x => PresheafOfModules.sqZeroExtMkAnySite (M := N.val)
+            (PresheafOfModules.sqZeroExtFstAnySite (M := M.val) x) (φ.val.app U (PresheafOfModules.sqZeroExtSndAnySite (M := M.val) x))
+          map_one' := PresheafOfModules.sqZeroExt_ext_anySite rfl (map_zero _)
+          map_mul' := fun x y => PresheafOfModules.sqZeroExt_ext_anySite rfl (by
+            change φ.val.app U (PresheafOfModules.sqZeroExtFstAnySite (M := M.val) x • PresheafOfModules.sqZeroExtSndAnySite y +
+                PresheafOfModules.sqZeroExtFstAnySite (M := M.val) y • PresheafOfModules.sqZeroExtSndAnySite x) =
+              PresheafOfModules.sqZeroExtFstAnySite (M := M.val) x • φ.val.app U (PresheafOfModules.sqZeroExtSndAnySite y) +
+                PresheafOfModules.sqZeroExtFstAnySite (M := M.val) y • φ.val.app U (PresheafOfModules.sqZeroExtSndAnySite x)
             rw [map_add]
             exact congrArg₂ (· + ·) ((φ.val.app U).hom.map_smul _ _)
               ((φ.val.app U).hom.map_smul _ _))
-          map_zero' := sqZeroExt_ext_anySite rfl (map_zero _)
-          map_add' := fun x y => sqZeroExt_ext_anySite rfl (map_add _ _ _) }
+          map_zero' := PresheafOfModules.sqZeroExt_ext_anySite rfl (map_zero _)
+          map_add' := fun x y => PresheafOfModules.sqZeroExt_ext_anySite rfl (map_add _ _ _) }
       naturality {U V} i := by
         ext x
-        refine sqZeroExt_ext_anySite rfl ?_
-        change φ.val.app V (M.val.map i (sqZeroExtSndAnySite (M := M.val) x)) =
-          N.val.map i (φ.val.app U (sqZeroExtSndAnySite (M := M.val) x))
-        exact PresheafOfModules.naturality_apply φ.val i (sqZeroExtSndAnySite (M := M.val) x) }
+        refine PresheafOfModules.sqZeroExt_ext_anySite rfl ?_
+        change φ.val.app V (M.val.map i (PresheafOfModules.sqZeroExtSndAnySite (M := M.val) x)) =
+          N.val.map i (φ.val.app U (PresheafOfModules.sqZeroExtSndAnySite (M := M.val) x))
+        exact PresheafOfModules.naturality_apply φ.val i (PresheafOfModules.sqZeroExtSndAnySite (M := M.val) x) }
 
 /-- The map `O₀[M] ⟶ O₀[N]` induced by `φ : M ⟶ N` commutes with the projections to `O₀`. -/
 @[simp]
@@ -201,22 +202,22 @@ def sqZeroExtIdealInclusion :
       SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (sqZeroExtSheafAnySite O₀ M)) :=
   ⟨PresheafOfModules.homMk
     { app U := AddCommGrpCat.ofHom (AddMonoidHom.mk'
-        (fun m => sqZeroExtMkAnySite (M := M.val) (U := U) 0 m)
-        (fun m n => sqZeroExt_ext_anySite (add_zero 0).symm rfl))
+        (fun m => PresheafOfModules.sqZeroExtMkAnySite (M := M.val) (U := U) 0 m)
+        (fun m n => PresheafOfModules.sqZeroExt_ext_anySite (add_zero 0).symm rfl))
       naturality {U V} i := by
         ext m
-        exact sqZeroExt_ext_anySite (M := M.val) (map_zero (O₀.obj.map i).hom).symm rfl }
-    (fun U r m => sqZeroExt_ext_anySite (mul_zero _).symm (by
-      change sqZeroExtFstAnySite (M := M.val) (U := U) r • (show M.val.obj U from m) =
-        sqZeroExtFstAnySite (M := M.val) (U := U) r • (show M.val.obj U from m) +
-          (0 : O₀.obj.obj U) • sqZeroExtSndAnySite (M := M.val) (U := U) r
+        exact PresheafOfModules.sqZeroExt_ext_anySite (M := M.val) (map_zero (O₀.obj.map i).hom).symm rfl }
+    (fun U r m => PresheafOfModules.sqZeroExt_ext_anySite (mul_zero _).symm (by
+      change PresheafOfModules.sqZeroExtFstAnySite (M := M.val) (U := U) r • (show M.val.obj U from m) =
+        PresheafOfModules.sqZeroExtFstAnySite (M := M.val) (U := U) r • (show M.val.obj U from m) +
+          (0 : O₀.obj.obj U) • PresheafOfModules.sqZeroExtSndAnySite (M := M.val) (U := U) r
       rw [zero_smul, add_zero]))⟩
 
 omit [HasSheafify J AddCommGrpCat] [J.WEqualsLocallyBijective AddCommGrpCat] in
 /-- On sections, the ideal inclusion `M ⟶ O₀[M]` sends `m` to `(0, m)`. -/
 @[simp]
 theorem sqZeroExtIdealInclusion_val_app (U : Cᵒᵖ) (m : M.val.obj U) :
-    (sqZeroExtIdealInclusion M).val.app U m = sqZeroExtMkAnySite (M := M.val) (U := U) 0 m :=
+    (sqZeroExtIdealInclusion M).val.app U m = PresheafOfModules.sqZeroExtMkAnySite (M := M.val) (U := U) 0 m :=
   rfl
 
 omit [HasSheafify J AddCommGrpCat] [J.WEqualsLocallyBijective AddCommGrpCat] in
@@ -226,7 +227,7 @@ theorem sqZeroExtSheafAnySiteMap_idealInclusion {N : SheafOfModules.{u}
     (Stacks.SheafOfModules.Tensor.ringSheaf O₀)} (φ : M ⟶ N) (U : Cᵒᵖ) (m : M.val.obj U) :
     (sqZeroExtSheafAnySiteMap φ).hom.app U ((sqZeroExtIdealInclusion M).val.app U m) =
       (sqZeroExtIdealInclusion N).val.app U (φ.val.app U m) :=
-  sqZeroExt_ext_anySite rfl rfl
+  PresheafOfModules.sqZeroExt_ext_anySite rfl rfl
 
 omit [HasSheafify J AddCommGrpCat] [J.WEqualsLocallyBijective AddCommGrpCat] in
 /-- The ideal inclusion `M ⟶ O₀[M]` composed with the map `O₀[M] ⟶ O₀` induced by the projection
@@ -243,15 +244,15 @@ def sqZeroExtIdealKernelIso :
   hom := SheafOfModules.kerLift (sqZeroExtIdealInclusion M) (sqZeroExtIdealInclusion_comp M)
   inv := ⟨PresheafOfModules.homMk
     { app U := AddCommGrpCat.ofHom (AddMonoidHom.mk'
-        (fun x => sqZeroExtSndAnySite (M := M.val) (U := U) x.val) (fun _ _ => rfl))
+        (fun x => PresheafOfModules.sqZeroExtSndAnySite (M := M.val) (U := U) x.val) (fun _ _ => rfl))
       naturality {U V} i := by
         ext x
         rfl }
     (fun U r x => by
-      have hx : sqZeroExtFstAnySite (M := M.val) (U := U) x.val = 0 :=
+      have hx : PresheafOfModules.sqZeroExtFstAnySite (M := M.val) (U := U) x.val = 0 :=
         (structureModuleMap_val_app (sqZeroExtSheafAnySiteProj M) U x.val).symm.trans x.property
-      change sqZeroExtFstAnySite (M := M.val) r • sqZeroExtSndAnySite (M := M.val) x.val +
-        sqZeroExtFstAnySite (M := M.val) x.val • sqZeroExtSndAnySite r = _
+      change PresheafOfModules.sqZeroExtFstAnySite (M := M.val) r • PresheafOfModules.sqZeroExtSndAnySite (M := M.val) x.val +
+        PresheafOfModules.sqZeroExtFstAnySite (M := M.val) x.val • PresheafOfModules.sqZeroExtSndAnySite r = _
       rw [hx, zero_smul, add_zero]
       rfl)⟩
   hom_inv_id := by
@@ -259,9 +260,9 @@ def sqZeroExtIdealKernelIso :
     rfl
   inv_hom_id := by
     ext U x
-    have hx : sqZeroExtFstAnySite (M := M.val) (U := U) x.val = 0 :=
+    have hx : PresheafOfModules.sqZeroExtFstAnySite (M := M.val) (U := U) x.val = 0 :=
       (structureModuleMap_val_app (sqZeroExtSheafAnySiteProj M) U x.val).symm.trans x.property
-    exact Subtype.ext (sqZeroExt_ext_anySite hx.symm rfl)
+    exact Subtype.ext (PresheafOfModules.sqZeroExt_ext_anySite hx.symm rfl)
 
 omit [HasSheafify J AddCommGrpCat] [J.WEqualsLocallyBijective AddCommGrpCat] in
 /-- The isomorphism `M ≅ ker(O₀[M] ⟶ O₀)` composed with the kernel inclusion is the ideal
@@ -310,3 +311,4 @@ end Ideal
 end Deformation.ComplexLift
 
 end
+end Stacks

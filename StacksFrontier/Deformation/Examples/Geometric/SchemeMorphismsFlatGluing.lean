@@ -73,9 +73,10 @@ there to refute joint unsatisfiability, not to stand in for the general facts.
 * [Stacks Project, Tag 0E3T](https://stacks.math.columbia.edu/tag/0E3T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Thickenings
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Thickenings
 
 universe u v
 
@@ -202,3 +203,4 @@ theorem isPullback_source_toBase {P Q : SchemeMorphismFamily.{u, v} Λ k} (f : P
 end Deformation.Examples
 
 end
+end Stacks

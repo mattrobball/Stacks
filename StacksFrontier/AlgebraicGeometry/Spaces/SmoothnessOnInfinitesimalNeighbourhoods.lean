@@ -60,23 +60,25 @@ spaces, `AlgebraicGeometry.Space.isEtaleAt_of_isSmoothAt_of_isUnramifiedAt`, the
 * [Stacks Project, Tag 0APQ](https://stacks.math.columbia.edu/tag/0APQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {Y : AlgebraicSpaces B S hS}
     {U : BigFppfOver B S hS} {φ : yoneda.obj U ⟶ Y.obj}
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
 
 include hs he in
 /-- **Stacks 0APQ, part (1).** Let `f : X ⟶ Y` be a morphism of algebraic spaces over `S` which
@@ -96,7 +98,7 @@ exists_isInvariantIdealSheaf_invariantSubspace_eq and ker_rep_snd_eq_of_invarian
 Xₙ is any fibre product Zₙ ×_Y X"]
 theorem isSmoothAt_of_isSmooth_nthOrderInfinitesimalNeighbourhood
     (hX : IsAlgebraicSpace B S hS X) (f : X ⟶ Y.obj)
-    (hNoeth : HasEtaleLocalProperty B S hS Y.obj (fun W : Scheme.{u} => IsLocallyNoetherian W))
+    (hNoeth : HasEtaleLocalProperty B S hS Y.obj (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W))
     (hFiniteType : IsLocallyOfFiniteType B S hS f)
     (Z : ClosedSubspaces B S hS Y.obj)
     {J : ((BigFppfOver.toScheme B S hS).obj U).IdealSheafData}
@@ -164,7 +166,7 @@ exists_isInvariantIdealSheaf_invariantSubspace_eq and ker_rep_snd_eq_of_invarian
 Xₙ is any fibre product Zₙ ×_Y X"]
 theorem isEtaleAt_of_isEtale_nthOrderInfinitesimalNeighbourhood
     (hX : IsAlgebraicSpace B S hS X) (f : X ⟶ Y.obj)
-    (hNoeth : HasEtaleLocalProperty B S hS Y.obj (fun W : Scheme.{u} => IsLocallyNoetherian W))
+    (hNoeth : HasEtaleLocalProperty B S hS Y.obj (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W))
     (hFiniteType : IsLocallyOfFiniteType B S hS f)
     (Z : ClosedSubspaces B S hS Y.obj)
     {J : ((BigFppfOver.toScheme B S hS).obj U).IdealSheafData}
@@ -200,3 +202,4 @@ theorem isEtaleAt_of_isEtale_nthOrderInfinitesimalNeighbourhood
 end AlgebraicGeometry.Space
 
 end
+end Stacks

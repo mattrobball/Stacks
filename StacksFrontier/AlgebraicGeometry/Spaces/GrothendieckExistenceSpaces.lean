@@ -29,17 +29,19 @@ maximal quasi-coherent sheaf of ideals for which the statement fails, carried ou
 subsets of the Noetherian space `|X|` instead.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))}
+variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
 
 /-- **Stacks 08BE, Grothendieck's existence theorem for algebraic spaces.**  Let `A` be a
 Noetherian ring complete with respect to an ideal `I`, and let `f : X ⟶ Spec A` be a separated
@@ -51,11 +53,11 @@ completion functor
 of Stacks 08B8 is an equivalence of categories. -/
 @[stacks 08BE]
 theorem isEquivalence_completionFunctorProperOver [IsNoetherianRing A] (I : Ideal A)
-    [IsAdicComplete I A] (X : AlgebraicSpaces B (Spec (.of A)) hA)
-    (f : X ⟶ schemeSpace (baseObject A B hA)) (hf : IsFiniteType B (Spec (.of A)) hA f.hom)
-    (hsep : IsSeparated B (Spec (.of A)) hA f.hom) :
+    [IsAdicComplete I A] (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA)
+    (f : X ⟶ schemeSpace (baseObject A B hA)) (hf : IsFiniteType B (AlgebraicGeometry.Spec (.of A)) hA f.hom)
+    (hsep : IsSeparated B (AlgebraicGeometry.Spec (.of A)) hA f.hom) :
     letI := C1573.fact_isLocallyNoetherian_of_baseObject X f hf.1
-    (completionFunctorProperOver B (Spec (.of A)) hA X.obj (schemeSpace (baseObject A B hA)).obj
+    (completionFunctorProperOver B (AlgebraicGeometry.Spec (.of A)) hA X.obj (schemeSpace (baseObject A B hA)).obj
         X.property
       (schemeSpace (baseObject A B hA)).property f.hom hf.1
           (C1573.baseIdealSubmodule X.obj X.property I)
@@ -66,3 +68,4 @@ theorem isEquivalence_completionFunctorProperOver [IsNoetherianRing A] (I : Idea
 end AlgebraicGeometry.Space
 
 end
+end Stacks

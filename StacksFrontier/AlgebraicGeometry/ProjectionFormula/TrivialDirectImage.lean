@@ -29,9 +29,9 @@ gives a vanishing `R^n c_*(c^* 𝒩)`, and `𝒪_Y = c_* 𝒪_X` gives `c_* c^* 
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -53,13 +53,13 @@ theorem isZero_rightDerived_pullback_of_isZero_rightDerived_unit (n : ℕ)
       (SheafOfModules.unit X.ringCatSheaf))) :
     IsZero (((Scheme.Modules.pushforward c).rightDerived n).obj
       ((Scheme.Modules.pullback c).obj N)) := by
-  have h' : IsZero (((Scheme.Modules.pushforward c).rightDerivedPlus (n : ℤ)).obj
+  have h' : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward c) (n : ℤ))).obj
       (SheafOfModules.unit X.ringCatSheaf)) :=
     h.of_iso ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward c) n).app
       _).symm
   refine (((tensorRightInvertible Y N).map_isZero h').of_iso ?_).of_iso
     ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward c) n).app _)
-  exact ((Scheme.Modules.pushforward c).rightDerivedPlus (n : ℤ)).mapIso
+  exact ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward c) (n : ℤ))).mapIso
       (AlgebraicGeometry.tensorSheafUnitLeft X.toRingedSpace _).symm ≪≫
     higherDirectImageProjectionFormulaIso c N (SheafOfModules.unit X.ringCatSheaf) n
 

@@ -181,8 +181,8 @@ with it. -/
 noncomputable def relativeDifferentialsStalkKaehlerEquivₗ (q : X ⟶ S) (x : X)
     [DecidableEq (OrderDual (TopologicalSpace.OpenNhds x))] :
     letI := stalkMapAlgebra q x
-    letI := stalkModule (Scheme.Hom.relativeDifferentials q) x
-    ((Scheme.Hom.relativeDifferentials q).presheaf.stalk x) ≃ₗ[X.presheaf.stalk x]
+    letI := stalkModule (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) x
+    ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials q).presheaf.stalk x) ≃ₗ[X.presheaf.stalk x]
       Ω[(ToType (X.presheaf.stalk x))⁄(ToType (S.presheaf.stalk (q.base x)))] :=
   relativeDifferentialsStalkKaehlerEquiv q x
 
@@ -193,10 +193,10 @@ theorem relativeDifferentialsStalkKaehlerEquivₗ_germ_d (q : X ⟶ S) (x : X)
     [DecidableEq (OrderDual (TopologicalSpace.OpenNhds x))]
     (U : X.Opens) (hx : x ∈ U) (a : Γ(X, U)) :
     letI := stalkMapAlgebra q x
-    letI := stalkModule (Scheme.Hom.relativeDifferentials q) x
+    letI := stalkModule (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) x
     relativeDifferentialsStalkKaehlerEquivₗ q x
-        ((Scheme.Hom.relativeDifferentials q).presheaf.germ U x hx
-          ((Scheme.Hom.universalRelativeDerivation q).d a)) =
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials q).presheaf.germ U x hx
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation q).d a)) =
       KaehlerDifferential.D (ToType (S.presheaf.stalk (q.base x)))
         (ToType (X.presheaf.stalk x)) (X.presheaf.germ U x hx a) :=
   relativeDifferentialsStalkKaehlerEquiv_germ_d q x
@@ -223,13 +223,13 @@ theorem relativeDifferentialsStalkKaehlerEquivₗ_stalkSpecializes (q : X ⟶ S)
     haveI := isScalarTower_stalkMap_stalkSpecializes q h
     haveI := isScalarTower_baseStalkSpecializes q h
     haveI := smulCommClass_stalkMap_stalkSpecializes q h
-    letI := stalkModule (Scheme.Hom.relativeDifferentials q) x
-    letI := stalkModule (Scheme.Hom.relativeDifferentials q) y
-    letI := stalkSpecializesModule (Scheme.Hom.relativeDifferentials q) h
-    haveI := isScalarTower_stalkSpecializes_stalk (Scheme.Hom.relativeDifferentials q) h
+    letI := stalkModule (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) x
+    letI := stalkModule (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) y
+    letI := stalkSpecializesModule (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) h
+    haveI := AlgebraicGeometry.isScalarTower_stalkSpecializes_stalk (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) h
     (relativeDifferentialsStalkKaehlerEquivₗ q y).toLinearMap.restrictScalars
             (X.presheaf.stalk x) ∘ₗ
-          (stalkSpecializesₗ (Scheme.Hom.relativeDifferentials q) h ∘ₗ
+          (stalkSpecializesₗ (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) h ∘ₗ
             (relativeDifferentialsStalkKaehlerEquivₗ q x).symm.toLinearMap) =
       KaehlerDifferential.map (ToType (S.presheaf.stalk (q.base x)))
         (ToType (S.presheaf.stalk (q.base y))) (ToType (X.presheaf.stalk x))
@@ -242,10 +242,10 @@ theorem relativeDifferentialsStalkKaehlerEquivₗ_stalkSpecializes (q : X ⟶ S)
   have := isScalarTower_stalkMap_stalkSpecializes q h
   have := isScalarTower_baseStalkSpecializes q h
   have := smulCommClass_stalkMap_stalkSpecializes q h
-  let := stalkModule (Scheme.Hom.relativeDifferentials q) x
-  let := stalkModule (Scheme.Hom.relativeDifferentials q) y
-  let := stalkSpecializesModule (Scheme.Hom.relativeDifferentials q) h
-  have := isScalarTower_stalkSpecializes_stalk (Scheme.Hom.relativeDifferentials q) h
+  let := stalkModule (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) x
+  let := stalkModule (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) y
+  let := stalkSpecializesModule (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) h
+  have := AlgebraicGeometry.isScalarTower_stalkSpecializes_stalk (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) h
   refine LinearMap.ext_on (KaehlerDifferential.span_range_derivation
     (R := ToType (S.presheaf.stalk (q.base x)))
     (S := ToType (X.presheaf.stalk x))) ?_
@@ -260,7 +260,7 @@ theorem relativeDifferentialsStalkKaehlerEquivₗ_stalkSpecializes (q : X ⟶ S)
     LinearEquiv.coe_toLinearMap, KaehlerDifferential.map_D, halg]
   rw [← hx, LinearEquiv.symm_apply_apply]
   exact (congrArg (relativeDifferentialsStalkKaehlerEquivₗ q y)
-    (stalkSpecializesₗ_germ (Scheme.Hom.relativeDifferentials q) hxU h _)).trans hy
+    (stalkSpecializesₗ_germ (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) hxU h _)).trans hy
 
 end Stacks.RelativeDifferentialStalkMap
 

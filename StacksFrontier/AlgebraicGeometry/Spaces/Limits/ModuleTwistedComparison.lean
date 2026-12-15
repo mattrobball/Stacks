@@ -28,17 +28,19 @@ descent datum of a module given on a chart satisfy the cocycle condition.
 * [Stacks Project, Tag 04W5](https://stacks.math.columbia.edu/tag/04W5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open QuasiCoherentDescent
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X U W : AlgebraicSpaces B S hS} (ell : W ⟶ X) (π : W ⟶ U)
   {P : Modules.{u, u} B S hS X.obj X.property} {G : Modules.{u, u} B S hS U.obj U.property}
   (η : (modulePullback B S hS ell).obj P ≅ (modulePullback B S hS π).obj G)
@@ -167,25 +169,25 @@ variable {Y V : AlgebraicSpaces B S hS} (p : X ⟶ Y) (cm : V ⟶ Y) (πk : W �
 noncomputable def chartIso :
     (modulePullback B S hS ell).obj ((modulePullback B S hS p).obj M) ≅
       (modulePullback B S hS π).obj G :=
-  (pullbackComparison B S hS ell p w hw₁ M).symm ≪≫ pullbackComparison B S hS πk cm w hw₂ M ≪≫
-    (modulePullback B S hS πk).mapIso α ≪≫ (pullbackComparison B S hS πk u π hu G).symm
+  (QuasiCoherentDescent.pullbackComparison B S hS ell p w hw₁ M).symm ≪≫ QuasiCoherentDescent.pullbackComparison B S hS πk cm w hw₂ M ≪≫
+    (modulePullback B S hS πk).mapIso α ≪≫ (QuasiCoherentDescent.pullbackComparison B S hS πk u π hu G).symm
 
 /-- The inverse morphism of `chartIso` as a composite of pullback comparisons and the pullback of
 `α.inv`. -/
 theorem chartIso_inv :
     (chartIso ell π p cm πk u w hw₁ hw₂ hu α).inv =
-      (pullbackComparison B S hS πk u π hu G).hom ≫ (modulePullback B S hS πk).map α.inv ≫
-        (pullbackComparison B S hS πk cm w hw₂ M).inv ≫
-          (pullbackComparison B S hS ell p w hw₁ M).hom := by
+      (QuasiCoherentDescent.pullbackComparison B S hS πk u π hu G).hom ≫ (modulePullback B S hS πk).map α.inv ≫
+        (QuasiCoherentDescent.pullbackComparison B S hS πk cm w hw₂ M).inv ≫
+          (QuasiCoherentDescent.pullbackComparison B S hS ell p w hw₁ M).hom := by
   simp [chartIso]
 
 /-- The forward morphism of `chartIso` as a composite of pullback comparisons and the pullback of
 `α.hom`. -/
 theorem chartIso_hom :
     (chartIso ell π p cm πk u w hw₁ hw₂ hu α).hom =
-      (pullbackComparison B S hS ell p w hw₁ M).inv ≫
-        (pullbackComparison B S hS πk cm w hw₂ M).hom ≫ (modulePullback B S hS πk).map α.hom ≫
-          (pullbackComparison B S hS πk u π hu G).inv := by
+      (QuasiCoherentDescent.pullbackComparison B S hS ell p w hw₁ M).inv ≫
+        (QuasiCoherentDescent.pullbackComparison B S hS πk cm w hw₂ M).hom ≫ (modulePullback B S hS πk).map α.hom ≫
+          (QuasiCoherentDescent.pullbackComparison B S hS πk u π hu G).inv := by
   simp [chartIso]
 
 /-- Composing through `e` and `p` agrees with composing with `w = e ≫ p`. -/
@@ -201,7 +203,7 @@ theorem moduleHomRestrict₂_chartIso_inv {T : AlgebraicSpaces B S hS} (a : T �
     moduleHomRestrict₂ G ((modulePullback B S hS p).obj M) a π ell va t hva ha
         (chartIso ell π p cm πk u w hw₁ hw₂ hu α).inv =
       moduleHomRestrict₂ G M c u cm va t' hcv hc' α.inv ≫
-        (pullbackComparison B S hS t p t' ht' M).hom := by
+        (QuasiCoherentDescent.pullbackComparison B S hS t p t' ht' M).hom := by
   have haw := comp_eq_of_comp_comp hw₁ ha ht'
   rw [chartIso_inv, moduleHomRestrict₂_comp a π πk ell va c t hva hc ha,
     moduleHomRestrict₂_comp a πk πk ell c c t hc hc ha,
@@ -218,7 +220,7 @@ theorem moduleHomRestrict₂_chartIso_hom {T : AlgebraicSpaces B S hS} (b : T �
     (t' : T ⟶ Y) (ht' : t ≫ p = t') (hd' : d ≫ cm = t') (hdv : d ≫ u = vb) :
     moduleHomRestrict₂ ((modulePullback B S hS p).obj M) G b ell π t vb hb hvb
         (chartIso ell π p cm πk u w hw₁ hw₂ hu α).hom =
-      (pullbackComparison B S hS t p t' ht' M).inv ≫
+      (QuasiCoherentDescent.pullbackComparison B S hS t p t' ht' M).inv ≫
         moduleHomRestrict₂ M G d cm u t' vb hd' hdv α.hom := by
   have hbw := comp_eq_of_comp_comp hw₁ hb ht'
   rw [chartIso_hom, moduleHomRestrict₂_comp b ell w π t t' vb hb hbw hvb,
@@ -252,3 +254,4 @@ end Chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -153,65 +153,65 @@ end Stacks.CategoryTheory
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X Y : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-! ### A scheme chart, read as an algebraic space over `X` and as an object of the site -/
 
 /-- A scheme chart of `X`, read as a morphism of algebraic spaces from the space it
 represents. -/
-noncomputable abbrev etaleChartToSpace {T : BigFppfOver B S hS} (b : yoneda.obj T ⟶ X.obj) :
-    yonedaSpace B S hS T ⟶ X :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.etaleChartToSpace {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (b : yoneda.obj T ⟶ X.obj) :
+    Stacks.AlgebraicGeometry.yonedaSpace B S hS T ⟶ X :=
   ObjectProperty.homMk b
 
 /-- An étale scheme chart of `X`, read as an object of the small étale site of `X`. -/
-abbrev etaleChartObj {T : BigFppfOver B S hS} (b : yoneda.obj T ⟶ X.obj)
-    (hb : IsEtale B S hS b) : SmallEtale B S hS X.obj :=
-  ⟨CostructuredArrow.mk b, (isEtale_iff_presheaf_of_yoneda B S hS b).1 hb⟩
+abbrev _root_.Stacks.AlgebraicGeometry.Space.etaleChartObj {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (b : yoneda.obj T ⟶ X.obj)
+    (hb : Stacks.AlgebraicGeometry.Space.IsEtale B S hS b) : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj :=
+  ⟨CostructuredArrow.mk b, (Stacks.AlgebraicGeometry.Space.isEtale_iff_presheaf_of_yoneda B S hS b).1 hb⟩
 
 /-- The morphism of small étale ringed topoi of an étale scheme chart, in the presentation whose
 inverse image is restriction along small étale postcomposition. -/
-noncomputable abbrev chartRestrictionHom {T : BigFppfOver B S hS} (b : yoneda.obj T ⟶ X.obj)
-    (hb : IsEtale B S hS b) :
-    RingedToposHom (smallEtaleRingedTopos B S hS (yonedaSpace B S hS T))
-      (smallEtaleRingedTopos B S hS X) :=
-  smallEtaleRestrictionRingedToposHom B S hS (etaleChartToSpace B S hS b) hb
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.chartRestrictionHom {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (b : yoneda.obj T ⟶ X.obj)
+    (hb : Stacks.AlgebraicGeometry.Space.IsEtale B S hS b) :
+    Stacks.AlgebraicGeometry.RingedToposHom (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (Stacks.AlgebraicGeometry.yonedaSpace B S hS T))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X) :=
+  Stacks.AlgebraicGeometry.Space.smallEtaleRestrictionRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b) hb
 
 /-! ### The chartwise comparison -/
 
-variable (ψ : RingedToposHom (smallEtaleRingedTopos B S hS X) (smallEtaleRingedTopos B S hS Y))
+variable (ψ : Stacks.AlgebraicGeometry.RingedToposHom (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y))
     (l : X ⟶ Y)
 
 /-- **The morphism of ringed topoi of a chart composed with `l`, in the restriction
 presentation.**  It is 2-isomorphic to the morphism of ringed topoi of the composite chart
 `b ≫ l`, by the composition law of Stacks 03G8 and the identity 2-isomorphism between the two
 presentations of the chart. -/
-noncomputable def chartPhiTwoIso {T : BigFppfOver B S hS} (b : yoneda.obj T ⟶ X.obj)
-    (hb : IsEtale B S hS b) :
-    SmallEtaleTwoIso B S hS
-      (smallEtaleComp B S hS (smallEtaleRingedToposHom B S hS l)
-        (chartRestrictionHom B S hS b hb))
-      (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b ≫ l)) :=
-  (RingedToposHom.TwoIso.whiskerRight
-      (twoIsoSmallEtaleRestrictionRingedToposHom B S hS (etaleChartToSpace B S hS b) hb)
-      (smallEtaleRingedToposHom B S hS l)).symm.trans
-    (smallEtaleRingedToposHom_compTwoIso B S hS (etaleChartToSpace B S hS b) l)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartPhiTwoIso {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (b : yoneda.obj T ⟶ X.obj)
+    (hb : Stacks.AlgebraicGeometry.Space.IsEtale B S hS b) :
+    Stacks.AlgebraicGeometry.Space.SmallEtaleTwoIso B S hS
+      (Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS l)
+        (Stacks.AlgebraicGeometry.Space.chartRestrictionHom B S hS b hb))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b ≫ l)) :=
+  (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.whiskerRight
+      (Stacks.AlgebraicGeometry.Space.twoIsoSmallEtaleRestrictionRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b) hb)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS l)).symm.trans
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom_compTwoIso B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b) l)
 
 /-- **A chartwise 2-isomorphism, transported to the restriction presentation of the chart.** -/
-noncomputable def chartTwoIsoOfInduces {T : BigFppfOver B S hS} (b : yoneda.obj T ⟶ X.obj)
-    (hb : IsEtale B S hS b)
-    (t : SmallEtaleTwoIso B S hS
-      (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b ≫ l))
-      (smallEtaleComp B S hS ψ
-        (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b)))) :
-    SmallEtaleTwoIso B S hS
-      (smallEtaleComp B S hS (smallEtaleRingedToposHom B S hS l)
-        (chartRestrictionHom B S hS b hb))
-      (smallEtaleComp B S hS ψ (chartRestrictionHom B S hS b hb)) :=
-  (chartPhiTwoIso B S hS l b hb).trans
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartTwoIsoOfInduces {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (b : yoneda.obj T ⟶ X.obj)
+    (hb : Stacks.AlgebraicGeometry.Space.IsEtale B S hS b)
+    (t : Stacks.AlgebraicGeometry.Space.SmallEtaleTwoIso B S hS
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b ≫ l))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS ψ
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b)))) :
+    Stacks.AlgebraicGeometry.Space.SmallEtaleTwoIso B S hS
+      (Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS l)
+        (Stacks.AlgebraicGeometry.Space.chartRestrictionHom B S hS b hb))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS ψ (Stacks.AlgebraicGeometry.Space.chartRestrictionHom B S hS b hb)) :=
+  (Stacks.AlgebraicGeometry.Space.chartPhiTwoIso B S hS l b hb).trans
     (t.trans
-      (RingedToposHom.TwoIso.whiskerRight
-        (twoIsoSmallEtaleRestrictionRingedToposHom B S hS (etaleChartToSpace B S hS b) hb) ψ))
+      (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.whiskerRight
+        (Stacks.AlgebraicGeometry.Space.twoIsoSmallEtaleRestrictionRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b) hb) ψ))
 
 /-- **The chartwise 2-isomorphism is unique.**  Two 2-isomorphisms between the same pair differ
 by a 2-automorphism of the target, which is 2-isomorphic to the morphism of ringed topoi of the
@@ -219,87 +219,87 @@ morphism of algebraic spaces `b ≫ l`, and [Stacks Project, Tag 04KK] says such
 non-trivial 2-endomorphisms.
 
 So no compatibility of the chartwise data has to be assumed: there is nothing to choose. -/
-theorem chartTwoIso_unique {T : BigFppfOver B S hS} (b : yoneda.obj T ⟶ X.obj)
-    (hb : IsEtale B S hS b)
-    (t t' : SmallEtaleTwoIso B S hS
-      (smallEtaleComp B S hS (smallEtaleRingedToposHom B S hS l)
-        (chartRestrictionHom B S hS b hb))
-      (smallEtaleComp B S hS ψ (chartRestrictionHom B S hS b hb))) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartTwoIso_unique {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (b : yoneda.obj T ⟶ X.obj)
+    (hb : Stacks.AlgebraicGeometry.Space.IsEtale B S hS b)
+    (t t' : Stacks.AlgebraicGeometry.Space.SmallEtaleTwoIso B S hS
+      (Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS l)
+        (Stacks.AlgebraicGeometry.Space.chartRestrictionHom B S hS b hb))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS ψ (Stacks.AlgebraicGeometry.Space.chartRestrictionHom B S hS b hb))) :
     t = t' :=
-  RingedToposHom.TwoIso.eq_of_rigid_of_twoIso
-    (t.symm.trans (chartPhiTwoIso B S hS l b hb))
-    (smallEtaleRingedToposHom_twoMorphism_eq_id B S hS (etaleChartToSpace B S hS b ≫ l)) t t'
+  Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.eq_of_rigid_of_twoIso
+    (t.symm.trans (Stacks.AlgebraicGeometry.Space.chartPhiTwoIso B S hS l b hb))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom_twoMorphism_eq_id B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b ≫ l)) t t'
 
 /-- **The isomorphism of restrictions to a chart contained in a chartwise 2-isomorphism.**  A
 2-isomorphism of morphisms of ringed topoi is a compatible isomorphism of the inverse images, and
 the inverse image of the restriction presentation of the chart is restriction along small étale
 postcomposition, so this is an isomorphism `ψ⁻¹(-)|_T ≅ l_small⁻¹(-)|_T`. -/
-noncomputable def chartInverseImageComparison {T : BigFppfOver B S hS} (b : yoneda.obj T ⟶ X.obj)
-    (hb : IsEtale B S hS b)
-    (t : SmallEtaleTwoIso B S hS
-      (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b ≫ l))
-      (smallEtaleComp B S hS ψ
-        (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b)))) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartInverseImageComparison {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (b : yoneda.obj T ⟶ X.obj)
+    (hb : Stacks.AlgebraicGeometry.Space.IsEtale B S hS b)
+    (t : Stacks.AlgebraicGeometry.Space.SmallEtaleTwoIso B S hS
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b ≫ l))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS ψ
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b)))) :
     ψ.toToposHom.inverseImage ⋙
-        smallEtaleSetRestriction B S hS (etaleChartToSpace B S hS b) hb ≅
-      (smallEtaleRingedToposHom B S hS l).toToposHom.inverseImage ⋙
-        smallEtaleSetRestriction B S hS (etaleChartToSpace B S hS b) hb :=
-  (chartTwoIsoOfInduces B S hS ψ l b hb t).inverseImageIso
+        Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b) hb ≅
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS l).toToposHom.inverseImage ⋙
+        Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b) hb :=
+  (Stacks.AlgebraicGeometry.Space.chartTwoIsoOfInduces B S hS ψ l b hb t).inverseImageIso
 
 /-- `AlgebraicGeometry.Space.chartInverseImageComparison` unfolded, so that the 2-isomorphism
 inside it can be rewritten. -/
-theorem chartInverseImageComparison_def {T : BigFppfOver B S hS} (b : yoneda.obj T ⟶ X.obj)
-    (hb : IsEtale B S hS b)
-    (t : SmallEtaleTwoIso B S hS
-      (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b ≫ l))
-      (smallEtaleComp B S hS ψ
-        (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b)))) :
-    chartInverseImageComparison B S hS ψ l b hb t =
-      (chartTwoIsoOfInduces B S hS ψ l b hb t).inverseImageIso :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartInverseImageComparison_def {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (b : yoneda.obj T ⟶ X.obj)
+    (hb : Stacks.AlgebraicGeometry.Space.IsEtale B S hS b)
+    (t : Stacks.AlgebraicGeometry.Space.SmallEtaleTwoIso B S hS
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b ≫ l))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS ψ
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b)))) :
+    Stacks.AlgebraicGeometry.Space.chartInverseImageComparison B S hS ψ l b hb t =
+      (Stacks.AlgebraicGeometry.Space.chartTwoIsoOfInduces B S hS ψ l b hb t).inverseImageIso :=
   rfl
 
 /-- **The structure-map compatibility of the chartwise comparison.**  Its value at the structure
 sheaf of `Y` carries the restriction of the inverse-image form of `l^♯` to the restriction of that
 of `ψ^♯`. -/
-theorem chartInverseImageComparison_compat {T : BigFppfOver B S hS} (b : yoneda.obj T ⟶ X.obj)
-    (hb : IsEtale B S hS b)
-    (t : SmallEtaleTwoIso B S hS
-      (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b ≫ l))
-      (smallEtaleComp B S hS ψ
-        (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b)))) :
-    (chartInverseImageComparison B S hS ψ l b hb t).hom.app
-          ((smallEtaleRingedTopos B S hS Y).forgetRing.obj (smallEtaleRingedTopos B S hS Y).O) ≫
-        (smallEtaleSetRestriction B S hS (etaleChartToSpace B S hS b) hb).map
-          ((smallEtaleRingedTopos B S hS X).forgetRing.map
-            (smallEtaleRingedToposHom B S hS l).fSharpInverseImage) =
-      (smallEtaleSetRestriction B S hS (etaleChartToSpace B S hS b) hb).map
-        ((smallEtaleRingedTopos B S hS X).forgetRing.map ψ.fSharpInverseImage) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartInverseImageComparison_compat {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (b : yoneda.obj T ⟶ X.obj)
+    (hb : Stacks.AlgebraicGeometry.Space.IsEtale B S hS b)
+    (t : Stacks.AlgebraicGeometry.Space.SmallEtaleTwoIso B S hS
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b ≫ l))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS ψ
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b)))) :
+    (Stacks.AlgebraicGeometry.Space.chartInverseImageComparison B S hS ψ l b hb t).hom.app
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).forgetRing.obj (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O) ≫
+        (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b) hb).map
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).forgetRing.map
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS l).fSharpInverseImage) =
+      (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b) hb).map
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).forgetRing.map ψ.fSharpInverseImage) :=
   ((congrArg
-      (fun z => (chartInverseImageComparison B S hS ψ l b hb t).hom.app
-          ((smallEtaleRingedTopos B S hS Y).forgetRing.obj
-            (smallEtaleRingedTopos B S hS Y).O) ≫ z)
-      (forgetRing_map_comp_smallEtaleRestriction_fSharpInverseImage B S hS
-        (smallEtaleRingedToposHom B S hS l) (etaleChartToSpace B S hS b) hb)).symm.trans
-    (chartTwoIsoOfInduces B S hS ψ l b hb t).inverseImageIso_fSharpInverseImage).trans
-      (forgetRing_map_comp_smallEtaleRestriction_fSharpInverseImage B S hS ψ
-        (etaleChartToSpace B S hS b) hb)
+      (fun z => (Stacks.AlgebraicGeometry.Space.chartInverseImageComparison B S hS ψ l b hb t).hom.app
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).forgetRing.obj
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O) ≫ z)
+      (Stacks.AlgebraicGeometry.Space.forgetRing_map_comp_smallEtaleRestriction_fSharpInverseImage B S hS
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS l) (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b) hb)).symm.trans
+    (Stacks.AlgebraicGeometry.Space.chartTwoIsoOfInduces B S hS ψ l b hb t).inverseImageIso_fSharpInverseImage).trans
+      (Stacks.AlgebraicGeometry.Space.forgetRing_map_comp_smallEtaleRestriction_fSharpInverseImage B S hS ψ
+        (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b) hb)
 
 /-- The whiskering of the chartwise comparison by restriction along a morphism of chart spaces,
 read at a sheaf: it is the restriction of the comparison's value there.  Definitional, and
 recorded so that the compatibility below never has to be unified against the whiskering. -/
-theorem chartInverseImageComparison_whisker_hom_app {T T' : BigFppfOver B S hS}
-    (b : yoneda.obj T ⟶ X.obj) (hb : IsEtale B S hS b) (fl : T' ⟶ T)
-    (hfl : IsEtale B S hS (yoneda.map fl))
-    (t : SmallEtaleTwoIso B S hS
-      (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b ≫ l))
-      (smallEtaleComp B S hS ψ
-        (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b))))
-    (G : Sheaf (SmallEtale.topology B S hS Y.obj) (Type u)) :
-    (Functor.isoWhiskerRight (chartInverseImageComparison B S hS ψ l b hb t)
-        (smallEtaleSetRestriction B S hS
-          (etaleChartToSpace B S hS (yoneda.map fl)) hfl)).hom.app G =
-      (smallEtaleSetRestriction B S hS (etaleChartToSpace B S hS (yoneda.map fl)) hfl).map
-        ((chartInverseImageComparison B S hS ψ l b hb t).hom.app G) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartInverseImageComparison_whisker_hom_app {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    (b : yoneda.obj T ⟶ X.obj) (hb : Stacks.AlgebraicGeometry.Space.IsEtale B S hS b) (fl : T' ⟶ T)
+    (hfl : Stacks.AlgebraicGeometry.Space.IsEtale B S hS (yoneda.map fl))
+    (t : Stacks.AlgebraicGeometry.Space.SmallEtaleTwoIso B S hS
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b ≫ l))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS ψ
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b))))
+    (G : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Type u)) :
+    (Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.chartInverseImageComparison B S hS ψ l b hb t)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS
+          (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS (yoneda.map fl)) hfl)).hom.app G =
+      (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS (yoneda.map fl)) hfl).map
+        ((Stacks.AlgebraicGeometry.Space.chartInverseImageComparison B S hS ψ l b hb t).hom.app G) :=
   rfl
 
 /-- **Restriction along a composite chart is restriction twice**, on morphisms.  Definitional —
@@ -307,14 +307,14 @@ theorem chartInverseImageComparison_whisker_hom_app {T T' : BigFppfOver B S hS}
 postcompositions and restriction along a composite functor is the composite of the restrictions —
 and recorded because the two spellings are not syntactically equal, so
 `CategoryTheory.Functor.map_comp` does not fire across them. -/
-theorem smallEtaleSetRestriction_chart_comp_map {T T' : BigFppfOver B S hS}
-    (b : yoneda.obj T ⟶ X.obj) (hb : IsEtale B S hS b) (fl : T' ⟶ T)
-    (hfl : IsEtale B S hS (yoneda.map fl)) (hb' : IsEtale B S hS (yoneda.map fl ≫ b))
-    {F F' : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)} (h : F ⟶ F') :
-    (smallEtaleSetRestriction B S hS
-        (etaleChartToSpace B S hS (yoneda.map fl ≫ b)) hb').map h =
-      (smallEtaleSetRestriction B S hS (etaleChartToSpace B S hS (yoneda.map fl)) hfl).map
-        ((smallEtaleSetRestriction B S hS (etaleChartToSpace B S hS b) hb).map h) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction_chart_comp_map {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    (b : yoneda.obj T ⟶ X.obj) (hb : Stacks.AlgebraicGeometry.Space.IsEtale B S hS b) (fl : T' ⟶ T)
+    (hfl : Stacks.AlgebraicGeometry.Space.IsEtale B S hS (yoneda.map fl)) (hb' : Stacks.AlgebraicGeometry.Space.IsEtale B S hS (yoneda.map fl ≫ b))
+    {F F' : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Type u)} (h : F ⟶ F') :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS
+        (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS (yoneda.map fl ≫ b)) hb').map h =
+      (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS (yoneda.map fl)) hfl).map
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b) hb).map h) :=
   rfl
 
 /-- **The whiskered chartwise comparison satisfies the structure-map compatibility over the
@@ -322,368 +322,368 @@ smaller chart.**  In the restriction presentation the inverse-image form of the 
 a chart is the identity, so the structure map of a composite is the restriction of the outer one;
 applying the restriction functor to the compatibility over `b` is therefore exactly the
 compatibility over `yoneda.map f ≫ b`. -/
-theorem chartInverseImageComparison_whisker_compat {T T' : BigFppfOver B S hS}
-    (b : yoneda.obj T ⟶ X.obj) (hb : IsEtale B S hS b) (fl : T' ⟶ T)
-    (hfl : IsEtale B S hS (yoneda.map fl)) (hb' : IsEtale B S hS (yoneda.map fl ≫ b))
-    (t : SmallEtaleTwoIso B S hS
-      (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b ≫ l))
-      (smallEtaleComp B S hS ψ
-        (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b)))) :
-    (Functor.isoWhiskerRight (chartInverseImageComparison B S hS ψ l b hb t)
-          (smallEtaleSetRestriction B S hS
-            (etaleChartToSpace B S hS (yoneda.map fl)) hfl)).hom.app
-        ((smallEtaleRingedTopos B S hS Y).forgetRing.obj
-          (smallEtaleRingedTopos B S hS Y).O) ≫
-        (smallEtaleRingedTopos B S hS (yonedaSpace B S hS T')).forgetRing.map
-          (RingedToposHom.comp (smallEtaleRingedToposHom B S hS l)
-            (chartRestrictionHom B S hS (yoneda.map fl ≫ b) hb')).fSharpInverseImage =
-      (smallEtaleRingedTopos B S hS (yonedaSpace B S hS T')).forgetRing.map
-        (RingedToposHom.comp ψ
-          (chartRestrictionHom B S hS (yoneda.map fl ≫ b) hb')).fSharpInverseImage := by
-  rw [chartInverseImageComparison_whisker_hom_app B S hS ψ l b hb fl hfl t,
-    forgetRing_map_comp_smallEtaleRestriction_fSharpInverseImage B S hS
-      (smallEtaleRingedToposHom B S hS l) (etaleChartToSpace B S hS (yoneda.map fl ≫ b)) hb',
-    forgetRing_map_comp_smallEtaleRestriction_fSharpInverseImage B S hS ψ
-      (etaleChartToSpace B S hS (yoneda.map fl ≫ b)) hb',
-    smallEtaleSetRestriction_chart_comp_map B S hS b hb fl hfl hb',
-    smallEtaleSetRestriction_chart_comp_map B S hS b hb fl hfl hb']
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartInverseImageComparison_whisker_compat {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    (b : yoneda.obj T ⟶ X.obj) (hb : Stacks.AlgebraicGeometry.Space.IsEtale B S hS b) (fl : T' ⟶ T)
+    (hfl : Stacks.AlgebraicGeometry.Space.IsEtale B S hS (yoneda.map fl)) (hb' : Stacks.AlgebraicGeometry.Space.IsEtale B S hS (yoneda.map fl ≫ b))
+    (t : Stacks.AlgebraicGeometry.Space.SmallEtaleTwoIso B S hS
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b ≫ l))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS ψ
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b)))) :
+    (Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.chartInverseImageComparison B S hS ψ l b hb t)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS
+            (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS (yoneda.map fl)) hfl)).hom.app
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).forgetRing.obj
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O) ≫
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (Stacks.AlgebraicGeometry.yonedaSpace B S hS T')).forgetRing.map
+          (Stacks.AlgebraicGeometry.RingedToposHom.comp (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS l)
+            (Stacks.AlgebraicGeometry.Space.chartRestrictionHom B S hS (yoneda.map fl ≫ b) hb')).fSharpInverseImage =
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (Stacks.AlgebraicGeometry.yonedaSpace B S hS T')).forgetRing.map
+        (Stacks.AlgebraicGeometry.RingedToposHom.comp ψ
+          (Stacks.AlgebraicGeometry.Space.chartRestrictionHom B S hS (yoneda.map fl ≫ b) hb')).fSharpInverseImage := by
+  rw [Stacks.AlgebraicGeometry.Space.chartInverseImageComparison_whisker_hom_app B S hS ψ l b hb fl hfl t,
+    Stacks.AlgebraicGeometry.Space.forgetRing_map_comp_smallEtaleRestriction_fSharpInverseImage B S hS
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS l) (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS (yoneda.map fl ≫ b)) hb',
+    Stacks.AlgebraicGeometry.Space.forgetRing_map_comp_smallEtaleRestriction_fSharpInverseImage B S hS ψ
+      (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS (yoneda.map fl ≫ b)) hb',
+    Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction_chart_comp_map B S hS b hb fl hfl hb',
+    Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction_chart_comp_map B S hS b hb fl hfl hb']
   exact Stacks.CategoryTheory.isoWhiskerRight_hom_app_comp_map
-    (chartInverseImageComparison B S hS ψ l b hb t)
-    (smallEtaleSetRestriction B S hS (etaleChartToSpace B S hS (yoneda.map fl)) hfl)
-    (chartInverseImageComparison_compat B S hS ψ l b hb t)
+    (Stacks.AlgebraicGeometry.Space.chartInverseImageComparison B S hS ψ l b hb t)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS (yoneda.map fl)) hfl)
+    (Stacks.AlgebraicGeometry.Space.chartInverseImageComparison_compat B S hS ψ l b hb t)
 
 /-- **The restriction of the chartwise comparison along a morphism of charts, read back as a
 2-isomorphism over the smaller chart.**  The retyping of the whiskered comparison as a comparison
 of the inverse images over the composite chart is definitional — restriction along a composite
 chart is restriction twice — and is performed here, in its own declaration. -/
-noncomputable def chartTwoIsoOfWhisker {T T' : BigFppfOver B S hS}
-    (b : yoneda.obj T ⟶ X.obj) (hb : IsEtale B S hS b) (fl : T' ⟶ T)
-    (hfl : IsEtale B S hS (yoneda.map fl)) (hb' : IsEtale B S hS (yoneda.map fl ≫ b))
-    (t : SmallEtaleTwoIso B S hS
-      (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b ≫ l))
-      (smallEtaleComp B S hS ψ
-        (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b)))) :
-    SmallEtaleTwoIso B S hS
-      (smallEtaleComp B S hS (smallEtaleRingedToposHom B S hS l)
-        (chartRestrictionHom B S hS (yoneda.map fl ≫ b) hb'))
-      (smallEtaleComp B S hS ψ (chartRestrictionHom B S hS (yoneda.map fl ≫ b) hb')) :=
-  RingedToposHom.TwoIso.ofInverseImageIso
-    (p := smallEtaleComp B S hS (smallEtaleRingedToposHom B S hS l)
-      (chartRestrictionHom B S hS (yoneda.map fl ≫ b) hb'))
-    (q := smallEtaleComp B S hS ψ (chartRestrictionHom B S hS (yoneda.map fl ≫ b) hb'))
-    (Functor.isoWhiskerRight (chartInverseImageComparison B S hS ψ l b hb t)
-      (smallEtaleSetRestriction B S hS (etaleChartToSpace B S hS (yoneda.map fl)) hfl))
-    (chartInverseImageComparison_whisker_compat B S hS ψ l b hb fl hfl hb' t)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartTwoIsoOfWhisker {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    (b : yoneda.obj T ⟶ X.obj) (hb : Stacks.AlgebraicGeometry.Space.IsEtale B S hS b) (fl : T' ⟶ T)
+    (hfl : Stacks.AlgebraicGeometry.Space.IsEtale B S hS (yoneda.map fl)) (hb' : Stacks.AlgebraicGeometry.Space.IsEtale B S hS (yoneda.map fl ≫ b))
+    (t : Stacks.AlgebraicGeometry.Space.SmallEtaleTwoIso B S hS
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b ≫ l))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS ψ
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b)))) :
+    Stacks.AlgebraicGeometry.Space.SmallEtaleTwoIso B S hS
+      (Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS l)
+        (Stacks.AlgebraicGeometry.Space.chartRestrictionHom B S hS (yoneda.map fl ≫ b) hb'))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS ψ (Stacks.AlgebraicGeometry.Space.chartRestrictionHom B S hS (yoneda.map fl ≫ b) hb')) :=
+  Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.ofInverseImageIso
+    (p := Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS l)
+      (Stacks.AlgebraicGeometry.Space.chartRestrictionHom B S hS (yoneda.map fl ≫ b) hb'))
+    (q := Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS ψ (Stacks.AlgebraicGeometry.Space.chartRestrictionHom B S hS (yoneda.map fl ≫ b) hb'))
+    (Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.chartInverseImageComparison B S hS ψ l b hb t)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS (yoneda.map fl)) hfl))
+    (Stacks.AlgebraicGeometry.Space.chartInverseImageComparison_whisker_compat B S hS ψ l b hb fl hfl hb' t)
 
 /-- The inverse-image form of `AlgebraicGeometry.Space.chartTwoIsoOfWhisker` is the whiskered
 comparison it was built from. -/
-theorem chartTwoIsoOfWhisker_inverseImageIso {T T' : BigFppfOver B S hS}
-    (b : yoneda.obj T ⟶ X.obj) (hb : IsEtale B S hS b) (fl : T' ⟶ T)
-    (hfl : IsEtale B S hS (yoneda.map fl)) (hb' : IsEtale B S hS (yoneda.map fl ≫ b))
-    (t : SmallEtaleTwoIso B S hS
-      (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b ≫ l))
-      (smallEtaleComp B S hS ψ
-        (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b)))) :
-    (chartTwoIsoOfWhisker B S hS ψ l b hb fl hfl hb' t).inverseImageIso =
-      Functor.isoWhiskerRight (chartInverseImageComparison B S hS ψ l b hb t)
-        (smallEtaleSetRestriction B S hS (etaleChartToSpace B S hS (yoneda.map fl)) hfl) :=
-  RingedToposHom.TwoIso.inverseImageIso_ofInverseImageIso
-    (p := smallEtaleComp B S hS (smallEtaleRingedToposHom B S hS l)
-      (chartRestrictionHom B S hS (yoneda.map fl ≫ b) hb'))
-    (q := smallEtaleComp B S hS ψ (chartRestrictionHom B S hS (yoneda.map fl ≫ b) hb'))
-    (Functor.isoWhiskerRight (chartInverseImageComparison B S hS ψ l b hb t)
-      (smallEtaleSetRestriction B S hS (etaleChartToSpace B S hS (yoneda.map fl)) hfl))
-    (chartInverseImageComparison_whisker_compat B S hS ψ l b hb fl hfl hb' t)
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartTwoIsoOfWhisker_inverseImageIso {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    (b : yoneda.obj T ⟶ X.obj) (hb : Stacks.AlgebraicGeometry.Space.IsEtale B S hS b) (fl : T' ⟶ T)
+    (hfl : Stacks.AlgebraicGeometry.Space.IsEtale B S hS (yoneda.map fl)) (hb' : Stacks.AlgebraicGeometry.Space.IsEtale B S hS (yoneda.map fl ≫ b))
+    (t : Stacks.AlgebraicGeometry.Space.SmallEtaleTwoIso B S hS
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b ≫ l))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS ψ
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b)))) :
+    (Stacks.AlgebraicGeometry.Space.chartTwoIsoOfWhisker B S hS ψ l b hb fl hfl hb' t).inverseImageIso =
+      Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.chartInverseImageComparison B S hS ψ l b hb t)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS (yoneda.map fl)) hfl) :=
+  Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.inverseImageIso_ofInverseImageIso
+    (p := Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS l)
+      (Stacks.AlgebraicGeometry.Space.chartRestrictionHom B S hS (yoneda.map fl ≫ b) hb'))
+    (q := Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS ψ (Stacks.AlgebraicGeometry.Space.chartRestrictionHom B S hS (yoneda.map fl ≫ b) hb'))
+    (Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.chartInverseImageComparison B S hS ψ l b hb t)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS (yoneda.map fl)) hfl))
+    (Stacks.AlgebraicGeometry.Space.chartInverseImageComparison_whisker_compat B S hS ψ l b hb fl hfl hb' t)
 
 /-- **The chartwise comparison restricts to the chartwise comparison over a smaller chart.**  The
 restriction of the comparison over `b` along a morphism of charts satisfies the structure-map
 compatibility over the smaller chart, hence *is* a chartwise comparison there, and the chartwise
 comparison is unique. -/
-theorem chartInverseImageComparison_restrict {T T' : BigFppfOver B S hS}
-    (b : yoneda.obj T ⟶ X.obj) (hb : IsEtale B S hS b) (fl : T' ⟶ T)
-    (hfl : IsEtale B S hS (yoneda.map fl)) (hb' : IsEtale B S hS (yoneda.map fl ≫ b))
-    (t : SmallEtaleTwoIso B S hS
-      (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b ≫ l))
-      (smallEtaleComp B S hS ψ
-        (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b))))
-    (t' : SmallEtaleTwoIso B S hS
-      (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS (yoneda.map fl ≫ b) ≫ l))
-      (smallEtaleComp B S hS ψ
-        (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS (yoneda.map fl ≫ b))))) :
-    chartInverseImageComparison B S hS ψ l (yoneda.map fl ≫ b) hb' t' =
-      Functor.isoWhiskerRight (chartInverseImageComparison B S hS ψ l b hb t)
-        (smallEtaleSetRestriction B S hS (etaleChartToSpace B S hS (yoneda.map fl)) hfl) := by
-  conv_lhs => rw [chartInverseImageComparison_def,
-    chartTwoIso_unique B S hS ψ l (yoneda.map fl ≫ b) hb'
-      (chartTwoIsoOfInduces B S hS ψ l (yoneda.map fl ≫ b) hb' t')
-      (chartTwoIsoOfWhisker B S hS ψ l b hb fl hfl hb' t)]
-  exact chartTwoIsoOfWhisker_inverseImageIso B S hS ψ l b hb fl hfl hb' t
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartInverseImageComparison_restrict {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    (b : yoneda.obj T ⟶ X.obj) (hb : Stacks.AlgebraicGeometry.Space.IsEtale B S hS b) (fl : T' ⟶ T)
+    (hfl : Stacks.AlgebraicGeometry.Space.IsEtale B S hS (yoneda.map fl)) (hb' : Stacks.AlgebraicGeometry.Space.IsEtale B S hS (yoneda.map fl ≫ b))
+    (t : Stacks.AlgebraicGeometry.Space.SmallEtaleTwoIso B S hS
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b ≫ l))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS ψ
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b))))
+    (t' : Stacks.AlgebraicGeometry.Space.SmallEtaleTwoIso B S hS
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS (yoneda.map fl ≫ b) ≫ l))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS ψ
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS (yoneda.map fl ≫ b))))) :
+    Stacks.AlgebraicGeometry.Space.chartInverseImageComparison B S hS ψ l (yoneda.map fl ≫ b) hb' t' =
+      Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.chartInverseImageComparison B S hS ψ l b hb t)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS (yoneda.map fl)) hfl) := by
+  conv_lhs => rw [Stacks.AlgebraicGeometry.Space.chartInverseImageComparison_def,
+    Stacks.AlgebraicGeometry.Space.chartTwoIso_unique B S hS ψ l (yoneda.map fl ≫ b) hb'
+      (Stacks.AlgebraicGeometry.Space.chartTwoIsoOfInduces B S hS ψ l (yoneda.map fl ≫ b) hb' t')
+      (Stacks.AlgebraicGeometry.Space.chartTwoIsoOfWhisker B S hS ψ l b hb fl hfl hb' t)]
+  exact Stacks.AlgebraicGeometry.Space.chartTwoIsoOfWhisker_inverseImageIso B S hS ψ l b hb fl hfl hb' t
 
 /-! ### The chartwise comparison on sections over the chart -/
 
 /-- **The chartwise comparison, read on sections over the chart itself.**  Restriction to a chart
 evaluated at the identity chart of the chart space is evaluation at the chart, so this is a
 bijection of the sections of `ψ⁻¹G` and of `l_small⁻¹G` over the chart. -/
-noncomputable def chartSectionsComparison {T : BigFppfOver B S hS} (b : yoneda.obj T ⟶ X.obj)
-    (hb : IsEtale B S hS b)
-    (t : SmallEtaleTwoIso B S hS
-      (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b ≫ l))
-      (smallEtaleComp B S hS ψ
-        (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b))))
-    (G : Sheaf (SmallEtale.topology B S hS Y.obj) (Type u)) :
-    (ψ.toToposHom.inverseImage.obj G).obj.obj (op (etaleChartObj B S hS b hb)) ⟶
-      ((smallEtaleRingedToposHom B S hS l).toToposHom.inverseImage.obj G).obj.obj
-        (op (etaleChartObj B S hS b hb)) :=
-  ((chartInverseImageComparison B S hS ψ l b hb t).hom.app G).hom.app (op (selfChart B S hS T))
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartSectionsComparison {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (b : yoneda.obj T ⟶ X.obj)
+    (hb : Stacks.AlgebraicGeometry.Space.IsEtale B S hS b)
+    (t : Stacks.AlgebraicGeometry.Space.SmallEtaleTwoIso B S hS
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b ≫ l))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS ψ
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b))))
+    (G : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Type u)) :
+    (ψ.toToposHom.inverseImage.obj G).obj.obj (op (Stacks.AlgebraicGeometry.Space.etaleChartObj B S hS b hb)) ⟶
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS l).toToposHom.inverseImage.obj G).obj.obj
+        (op (Stacks.AlgebraicGeometry.Space.etaleChartObj B S hS b hb)) :=
+  ((Stacks.AlgebraicGeometry.Space.chartInverseImageComparison B S hS ψ l b hb t).hom.app G).hom.app (op (Stacks.AlgebraicGeometry.Space.selfChart B S hS T))
 
 /-- `AlgebraicGeometry.Space.chartSectionsComparison` unfolded, so that the chartwise comparison
 inside it can be rewritten. -/
-theorem chartSectionsComparison_eq {T : BigFppfOver B S hS} (b : yoneda.obj T ⟶ X.obj)
-    (hb : IsEtale B S hS b)
-    (t : SmallEtaleTwoIso B S hS
-      (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b ≫ l))
-      (smallEtaleComp B S hS ψ
-        (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b))))
-    (G : Sheaf (SmallEtale.topology B S hS Y.obj) (Type u)) :
-    chartSectionsComparison B S hS ψ l b hb t G =
-      ((chartInverseImageComparison B S hS ψ l b hb t).hom.app G).hom.app
-        (op (selfChart B S hS T)) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartSectionsComparison_eq {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (b : yoneda.obj T ⟶ X.obj)
+    (hb : Stacks.AlgebraicGeometry.Space.IsEtale B S hS b)
+    (t : Stacks.AlgebraicGeometry.Space.SmallEtaleTwoIso B S hS
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b ≫ l))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS ψ
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b))))
+    (G : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Type u)) :
+    Stacks.AlgebraicGeometry.Space.chartSectionsComparison B S hS ψ l b hb t G =
+      ((Stacks.AlgebraicGeometry.Space.chartInverseImageComparison B S hS ψ l b hb t).hom.app G).hom.app
+        (op (Stacks.AlgebraicGeometry.Space.selfChart B S hS T)) :=
   rfl
 
 /-- The inverse of `AlgebraicGeometry.Space.chartSectionsComparison`. -/
-noncomputable def chartSectionsComparisonInv {T : BigFppfOver B S hS} (b : yoneda.obj T ⟶ X.obj)
-    (hb : IsEtale B S hS b)
-    (t : SmallEtaleTwoIso B S hS
-      (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b ≫ l))
-      (smallEtaleComp B S hS ψ
-        (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b))))
-    (G : Sheaf (SmallEtale.topology B S hS Y.obj) (Type u)) :
-    ((smallEtaleRingedToposHom B S hS l).toToposHom.inverseImage.obj G).obj.obj
-        (op (etaleChartObj B S hS b hb)) ⟶
-      (ψ.toToposHom.inverseImage.obj G).obj.obj (op (etaleChartObj B S hS b hb)) :=
-  ((chartInverseImageComparison B S hS ψ l b hb t).inv.app G).hom.app (op (selfChart B S hS T))
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartSectionsComparisonInv {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (b : yoneda.obj T ⟶ X.obj)
+    (hb : Stacks.AlgebraicGeometry.Space.IsEtale B S hS b)
+    (t : Stacks.AlgebraicGeometry.Space.SmallEtaleTwoIso B S hS
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b ≫ l))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS ψ
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b))))
+    (G : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Type u)) :
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS l).toToposHom.inverseImage.obj G).obj.obj
+        (op (Stacks.AlgebraicGeometry.Space.etaleChartObj B S hS b hb)) ⟶
+      (ψ.toToposHom.inverseImage.obj G).obj.obj (op (Stacks.AlgebraicGeometry.Space.etaleChartObj B S hS b hb)) :=
+  ((Stacks.AlgebraicGeometry.Space.chartInverseImageComparison B S hS ψ l b hb t).inv.app G).hom.app (op (Stacks.AlgebraicGeometry.Space.selfChart B S hS T))
 
 /-- **The chartwise comparison on sections is natural in the chart.**  The commutation
 `h_f ≫ b = b'` of a morphism of charts is taken as a hypothesis on a *variable* chart `b'` and
 substituted, after which the statement is the naturality of the chartwise comparison over `b`
 read at the object `h_f` of the small étale site of the chart space, together with
 `AlgebraicGeometry.Space.chartInverseImageComparison_restrict`. -/
-theorem chartSectionsComparison_naturality {T T' : BigFppfOver B S hS}
-    (b : yoneda.obj T ⟶ X.obj) (hb : IsEtale B S hS b)
-    (b' : yoneda.obj T' ⟶ X.obj) (hb' : IsEtale B S hS b')
-    (fl : T' ⟶ T) (hfl : IsEtale B S hS (yoneda.map fl))
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartSectionsComparison_naturality {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    (b : yoneda.obj T ⟶ X.obj) (hb : Stacks.AlgebraicGeometry.Space.IsEtale B S hS b)
+    (b' : yoneda.obj T' ⟶ X.obj) (hb' : Stacks.AlgebraicGeometry.Space.IsEtale B S hS b')
+    (fl : T' ⟶ T) (hfl : Stacks.AlgebraicGeometry.Space.IsEtale B S hS (yoneda.map fl))
     (hbb : yoneda.map fl ≫ b = b')
-    (t : SmallEtaleTwoIso B S hS
-      (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b ≫ l))
-      (smallEtaleComp B S hS ψ
-        (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b))))
-    (t' : SmallEtaleTwoIso B S hS
-      (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b' ≫ l))
-      (smallEtaleComp B S hS ψ
-        (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b'))))
-    (G : Sheaf (SmallEtale.topology B S hS Y.obj) (Type u)) :
-    chartSectionsComparison B S hS ψ l b hb t G ≫
-        ((smallEtaleRingedToposHom B S hS l).toToposHom.inverseImage.obj G).obj.map
+    (t : Stacks.AlgebraicGeometry.Space.SmallEtaleTwoIso B S hS
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b ≫ l))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS ψ
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b))))
+    (t' : Stacks.AlgebraicGeometry.Space.SmallEtaleTwoIso B S hS
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b' ≫ l))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS ψ
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b'))))
+    (G : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Type u)) :
+    Stacks.AlgebraicGeometry.Space.chartSectionsComparison B S hS ψ l b hb t G ≫
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS l).toToposHom.inverseImage.obj G).obj.map
           (ObjectProperty.homMk (CostructuredArrow.homMk fl hbb) :
-            etaleChartObj B S hS b' hb' ⟶ etaleChartObj B S hS b hb).op =
+            Stacks.AlgebraicGeometry.Space.etaleChartObj B S hS b' hb' ⟶ Stacks.AlgebraicGeometry.Space.etaleChartObj B S hS b hb).op =
       (ψ.toToposHom.inverseImage.obj G).obj.map
           (ObjectProperty.homMk (CostructuredArrow.homMk fl hbb) :
-            etaleChartObj B S hS b' hb' ⟶ etaleChartObj B S hS b hb).op ≫
-        chartSectionsComparison B S hS ψ l b' hb' t' G := by
+            Stacks.AlgebraicGeometry.Space.etaleChartObj B S hS b' hb' ⟶ Stacks.AlgebraicGeometry.Space.etaleChartObj B S hS b hb).op ≫
+        Stacks.AlgebraicGeometry.Space.chartSectionsComparison B S hS ψ l b' hb' t' G := by
   subst hbb
-  rw [chartSectionsComparison_eq, chartSectionsComparison_eq,
-    chartInverseImageComparison_restrict B S hS ψ l b hb fl hfl hb' t t']
-  exact (((chartInverseImageComparison B S hS ψ l b hb t).hom.app G).hom.naturality
+  rw [Stacks.AlgebraicGeometry.Space.chartSectionsComparison_eq, Stacks.AlgebraicGeometry.Space.chartSectionsComparison_eq,
+    Stacks.AlgebraicGeometry.Space.chartInverseImageComparison_restrict B S hS ψ l b hb fl hfl hb' t t']
+  exact (((Stacks.AlgebraicGeometry.Space.chartInverseImageComparison B S hS ψ l b hb t).hom.app G).hom.naturality
     (ObjectProperty.homMk (CostructuredArrow.homMk fl (Category.comp_id _)) :
-      etaleChartObj B S hS (X := yonedaSpace B S hS T) (yoneda.map fl) hfl ⟶
-        selfChart B S hS T).op).symm
+      Stacks.AlgebraicGeometry.Space.etaleChartObj B S hS (X := Stacks.AlgebraicGeometry.yonedaSpace B S hS T) (yoneda.map fl) hfl ⟶
+        Stacks.AlgebraicGeometry.Space.selfChart B S hS T).op).symm
 
 /-! ### Gluing over the cofinal family -/
 
 section Glue
 
-variable (P : ∀ T : BigFppfOver B S hS, (yoneda.obj T ⟶ X.obj) → Prop)
-    (τ : ∀ Vc : CofinalChart B S hS P, SmallEtaleTwoIso B S hS
-      (smallEtaleRingedToposHom B S hS
-        (etaleChartToSpace B S hS Vc.obj.obj.hom ≫ l))
-      (smallEtaleComp B S hS ψ
-        (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS Vc.obj.obj.hom))))
+variable (P : ∀ T : Stacks.AlgebraicGeometry.BigFppfOver B S hS, (yoneda.obj T ⟶ X.obj) → Prop)
+    (τ : ∀ Vc : Stacks.AlgebraicGeometry.Space.CofinalChart B S hS P, Stacks.AlgebraicGeometry.Space.SmallEtaleTwoIso B S hS
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
+        (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS Vc.obj.obj.hom ≫ l))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS ψ
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS Vc.obj.obj.hom))))
 
 /-- The étaleness of a chart of the cofinal subcategory, as a morphism of presheaves. -/
-theorem isEtale_cofinalChart_hom (Vc : CofinalChart B S hS P) :
-    IsEtale B S hS Vc.obj.obj.hom :=
-  (isEtale_iff_presheaf_of_yoneda B S hS Vc.obj.obj.hom).2 Vc.obj.property
+theorem _root_.Stacks.AlgebraicGeometry.Space.isEtale_cofinalChart_hom (Vc : Stacks.AlgebraicGeometry.Space.CofinalChart B S hS P) :
+    Stacks.AlgebraicGeometry.Space.IsEtale B S hS Vc.obj.obj.hom :=
+  (Stacks.AlgebraicGeometry.Space.isEtale_iff_presheaf_of_yoneda B S hS Vc.obj.obj.hom).2 Vc.obj.property
 
 /-- The étaleness of the morphism of charts underlying a morphism of the cofinal
 subcategory. -/
-theorem isEtale_yoneda_map_cofinalChart_hom {Vc Vc' : CofinalChart B S hS P} (r : Vc' ⟶ Vc) :
-    IsEtale B S hS (yoneda.map r.hom.hom.left) :=
-  (isEtale_iff_presheaf_of_yoneda B S hS (yoneda.map r.hom.hom.left)).2
-    (SmallEtale.presheaf_etale_yoneda_map B S hS r.hom.hom.left Vc'.obj.property
+theorem _root_.Stacks.AlgebraicGeometry.Space.isEtale_yoneda_map_cofinalChart_hom {Vc Vc' : Stacks.AlgebraicGeometry.Space.CofinalChart B S hS P} (r : Vc' ⟶ Vc) :
+    Stacks.AlgebraicGeometry.Space.IsEtale B S hS (yoneda.map r.hom.hom.left) :=
+  (Stacks.AlgebraicGeometry.Space.isEtale_iff_presheaf_of_yoneda B S hS (yoneda.map r.hom.hom.left)).2
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.presheaf_etale_yoneda_map B S hS r.hom.hom.left Vc'.obj.property
       Vc.obj.property (CostructuredArrow.w r.hom.hom))
 
 /-- **The chartwise comparison on sections, at an object of the cofinal subcategory.** -/
-noncomputable def cofinalChartSections (Vc : CofinalChart B S hS P)
-    (G : Sheaf (SmallEtale.topology B S hS Y.obj) (Type u)) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.cofinalChartSections (Vc : Stacks.AlgebraicGeometry.Space.CofinalChart B S hS P)
+    (G : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Type u)) :
     (ψ.toToposHom.inverseImage.obj G).obj.obj
-        (op ((cofinalChartInclusion B S hS P).obj Vc)) ⟶
-      ((smallEtaleRingedToposHom B S hS l).toToposHom.inverseImage.obj G).obj.obj
-        (op ((cofinalChartInclusion B S hS P).obj Vc)) :=
-  chartSectionsComparison B S hS ψ l Vc.obj.obj.hom
-    (isEtale_cofinalChart_hom B S hS P Vc) (τ Vc) G
+        (op ((Stacks.AlgebraicGeometry.Space.cofinalChartInclusion B S hS P).obj Vc)) ⟶
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS l).toToposHom.inverseImage.obj G).obj.obj
+        (op ((Stacks.AlgebraicGeometry.Space.cofinalChartInclusion B S hS P).obj Vc)) :=
+  Stacks.AlgebraicGeometry.Space.chartSectionsComparison B S hS ψ l Vc.obj.obj.hom
+    (Stacks.AlgebraicGeometry.Space.isEtale_cofinalChart_hom B S hS P Vc) (τ Vc) G
 
 /-- The chartwise comparison on sections is invertible. -/
-theorem isIso_cofinalChartSections (Vc : CofinalChart B S hS P)
-    (G : Sheaf (SmallEtale.topology B S hS Y.obj) (Type u)) :
-    IsIso (cofinalChartSections B S hS ψ l P τ Vc G) := by
-  change IsIso (((chartInverseImageComparison B S hS ψ l Vc.obj.obj.hom
-    (isEtale_cofinalChart_hom B S hS P Vc) (τ Vc)).hom.app G).hom.app
-      (op (selfChart B S hS Vc.obj.obj.left)))
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_cofinalChartSections (Vc : Stacks.AlgebraicGeometry.Space.CofinalChart B S hS P)
+    (G : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Type u)) :
+    IsIso (Stacks.AlgebraicGeometry.Space.cofinalChartSections B S hS ψ l P τ Vc G) := by
+  change IsIso (((Stacks.AlgebraicGeometry.Space.chartInverseImageComparison B S hS ψ l Vc.obj.obj.hom
+    (Stacks.AlgebraicGeometry.Space.isEtale_cofinalChart_hom B S hS P Vc) (τ Vc)).hom.app G).hom.app
+      (op (Stacks.AlgebraicGeometry.Space.selfChart B S hS Vc.obj.obj.left)))
   infer_instance
 
-attribute [local instance] AlgebraicGeometry.Space.isIso_cofinalChartSections
+attribute [local instance] Stacks.AlgebraicGeometry.Space.isIso_cofinalChartSections
 
 /-- **The chartwise comparison on sections is natural in the chart.** -/
-theorem cofinalChartSections_naturality {Vc Vc' : CofinalChart B S hS P} (r : Vc' ⟶ Vc)
-    (G : Sheaf (SmallEtale.topology B S hS Y.obj) (Type u)) :
-    cofinalChartSections B S hS ψ l P τ Vc G ≫
-        ((smallEtaleRingedToposHom B S hS l).toToposHom.inverseImage.obj G).obj.map
-          ((cofinalChartInclusion B S hS P).map r).op =
+theorem _root_.Stacks.AlgebraicGeometry.Space.cofinalChartSections_naturality {Vc Vc' : Stacks.AlgebraicGeometry.Space.CofinalChart B S hS P} (r : Vc' ⟶ Vc)
+    (G : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Type u)) :
+    Stacks.AlgebraicGeometry.Space.cofinalChartSections B S hS ψ l P τ Vc G ≫
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS l).toToposHom.inverseImage.obj G).obj.map
+          ((Stacks.AlgebraicGeometry.Space.cofinalChartInclusion B S hS P).map r).op =
       (ψ.toToposHom.inverseImage.obj G).obj.map
-          ((cofinalChartInclusion B S hS P).map r).op ≫
-        cofinalChartSections B S hS ψ l P τ Vc' G :=
-  chartSectionsComparison_naturality B S hS ψ l Vc.obj.obj.hom
-    (isEtale_cofinalChart_hom B S hS P Vc) Vc'.obj.obj.hom
-    (isEtale_cofinalChart_hom B S hS P Vc') r.hom.hom.left
-    (isEtale_yoneda_map_cofinalChart_hom B S hS P r) (CostructuredArrow.w r.hom.hom)
+          ((Stacks.AlgebraicGeometry.Space.cofinalChartInclusion B S hS P).map r).op ≫
+        Stacks.AlgebraicGeometry.Space.cofinalChartSections B S hS ψ l P τ Vc' G :=
+  Stacks.AlgebraicGeometry.Space.chartSectionsComparison_naturality B S hS ψ l Vc.obj.obj.hom
+    (Stacks.AlgebraicGeometry.Space.isEtale_cofinalChart_hom B S hS P Vc) Vc'.obj.obj.hom
+    (Stacks.AlgebraicGeometry.Space.isEtale_cofinalChart_hom B S hS P Vc') r.hom.hom.left
+    (Stacks.AlgebraicGeometry.Space.isEtale_yoneda_map_cofinalChart_hom B S hS P r) (CostructuredArrow.w r.hom.hom)
     (τ Vc) (τ Vc') G
 
 /-- Equal morphisms of sheaves have equal components. -/
-private theorem sheaf_hom_app_congr {C : Type*} [Category* C] {J : GrothendieckTopology C}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.sheaf_hom_app_congr {C : Type*} [Category* C] {J : GrothendieckTopology C}
     {F G : Sheaf J (Type u)} {m m' : F ⟶ G} (h : m = m') (X : Cᵒᵖ) :
     m.hom.app X = m'.hom.app X := by
   rw [h]
 
 /-- **The chartwise comparison on sections is natural in the sheaf.** -/
-theorem cofinalChartSections_naturality_sheaf (Vc : CofinalChart B S hS P)
-    {G G' : Sheaf (SmallEtale.topology B S hS Y.obj) (Type u)} (g : G ⟶ G') :
+theorem _root_.Stacks.AlgebraicGeometry.Space.cofinalChartSections_naturality_sheaf (Vc : Stacks.AlgebraicGeometry.Space.CofinalChart B S hS P)
+    {G G' : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Type u)} (g : G ⟶ G') :
     (ψ.toToposHom.inverseImage.map g).hom.app
-          (op ((cofinalChartInclusion B S hS P).obj Vc)) ≫
-        cofinalChartSections B S hS ψ l P τ Vc G' =
-      cofinalChartSections B S hS ψ l P τ Vc G ≫
-        ((smallEtaleRingedToposHom B S hS l).toToposHom.inverseImage.map g).hom.app
-          (op ((cofinalChartInclusion B S hS P).obj Vc)) :=
-  sheaf_hom_app_congr
-    ((chartInverseImageComparison B S hS ψ l Vc.obj.obj.hom
-      (isEtale_cofinalChart_hom B S hS P Vc) (τ Vc)).hom.naturality g) _
+          (op ((Stacks.AlgebraicGeometry.Space.cofinalChartInclusion B S hS P).obj Vc)) ≫
+        Stacks.AlgebraicGeometry.Space.cofinalChartSections B S hS ψ l P τ Vc G' =
+      Stacks.AlgebraicGeometry.Space.cofinalChartSections B S hS ψ l P τ Vc G ≫
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS l).toToposHom.inverseImage.map g).hom.app
+          (op ((Stacks.AlgebraicGeometry.Space.cofinalChartInclusion B S hS P).obj Vc)) :=
+  Stacks.AlgebraicGeometry.Space.sheaf_hom_app_congr
+    ((Stacks.AlgebraicGeometry.Space.chartInverseImageComparison B S hS ψ l Vc.obj.obj.hom
+      (Stacks.AlgebraicGeometry.Space.isEtale_cofinalChart_hom B S hS P Vc) (τ Vc)).hom.naturality g) _
 
-variable [hcd : (cofinalChartInclusion B S hS P).IsCoverDense (SmallEtale.topology B S hS X.obj)]
+variable [hcd : (Stacks.AlgebraicGeometry.Space.cofinalChartInclusion B S hS P).IsCoverDense (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)]
 
 /-- **The chartwise comparison, as a morphism of the restrictions of the two inverse images to
 the cofinal subcategory.** -/
-noncomputable def cofinalChartRestrictedHom
-    (G : Sheaf (SmallEtale.topology B S hS Y.obj) (Type u)) :
-    ((cofinalChartInclusion B S hS P).sheafPushforwardContinuous (Type u)
-        (cofinalChartTopology B S hS P) (SmallEtale.topology B S hS X.obj)).obj
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.cofinalChartRestrictedHom
+    (G : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Type u)) :
+    ((Stacks.AlgebraicGeometry.Space.cofinalChartInclusion B S hS P).sheafPushforwardContinuous (Type u)
+        (Stacks.AlgebraicGeometry.Space.cofinalChartTopology B S hS P) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)).obj
         (ψ.toToposHom.inverseImage.obj G) ⟶
-      ((cofinalChartInclusion B S hS P).sheafPushforwardContinuous (Type u)
-        (cofinalChartTopology B S hS P) (SmallEtale.topology B S hS X.obj)).obj
-        ((smallEtaleRingedToposHom B S hS l).toToposHom.inverseImage.obj G) :=
+      ((Stacks.AlgebraicGeometry.Space.cofinalChartInclusion B S hS P).sheafPushforwardContinuous (Type u)
+        (Stacks.AlgebraicGeometry.Space.cofinalChartTopology B S hS P) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)).obj
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS l).toToposHom.inverseImage.obj G) :=
   ObjectProperty.homMk
-    { app := fun Vcop => cofinalChartSections B S hS ψ l P τ Vcop.unop G
+    { app := fun Vcop => Stacks.AlgebraicGeometry.Space.cofinalChartSections B S hS ψ l P τ Vcop.unop G
       naturality := fun _ _ r =>
-        (cofinalChartSections_naturality B S hS ψ l P τ r.unop G).symm }
+        (Stacks.AlgebraicGeometry.Space.cofinalChartSections_naturality B S hS ψ l P τ r.unop G).symm }
 
 /-- The chartwise comparison is invertible as a morphism of restrictions. -/
-instance isIso_cofinalChartRestrictedHom
-    (G : Sheaf (SmallEtale.topology B S hS Y.obj) (Type u)) :
-    IsIso (cofinalChartRestrictedHom B S hS ψ l P τ G) := by
-  have happ : ∀ Vcop : (CofinalChart B S hS P)ᵒᵖ,
-      IsIso ((cofinalChartRestrictedHom B S hS ψ l P τ G).hom.app Vcop) :=
-    fun Vcop => isIso_cofinalChartSections B S hS ψ l P τ Vcop.unop G
+instance _root_.Stacks.AlgebraicGeometry.Space.isIso_cofinalChartRestrictedHom
+    (G : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Type u)) :
+    IsIso (Stacks.AlgebraicGeometry.Space.cofinalChartRestrictedHom B S hS ψ l P τ G) := by
+  have happ : ∀ Vcop : (Stacks.AlgebraicGeometry.Space.CofinalChart B S hS P)ᵒᵖ,
+      IsIso ((Stacks.AlgebraicGeometry.Space.cofinalChartRestrictedHom B S hS ψ l P τ G).hom.app Vcop) :=
+    fun Vcop => Stacks.AlgebraicGeometry.Space.isIso_cofinalChartSections B S hS ψ l P τ Vcop.unop G
   rw [← ObjectProperty.isIso_hom_iff]
   exact NatIso.isIso_of_isIso_app _
 
 /-- **The chartwise comparison, as an isomorphism of the restrictions of the two inverse-image
 functors to the cofinal subcategory.** -/
-noncomputable def cofinalChartRestrictedIso :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.cofinalChartRestrictedIso :
     ψ.toToposHom.inverseImage ⋙
-        (cofinalChartInclusion B S hS P).sheafPushforwardContinuous (Type u)
-          (cofinalChartTopology B S hS P) (SmallEtale.topology B S hS X.obj) ≅
-      (smallEtaleRingedToposHom B S hS l).toToposHom.inverseImage ⋙
-        (cofinalChartInclusion B S hS P).sheafPushforwardContinuous (Type u)
-          (cofinalChartTopology B S hS P) (SmallEtale.topology B S hS X.obj) :=
-  NatIso.ofComponents (fun G => asIso (cofinalChartRestrictedHom B S hS ψ l P τ G))
+        (Stacks.AlgebraicGeometry.Space.cofinalChartInclusion B S hS P).sheafPushforwardContinuous (Type u)
+          (Stacks.AlgebraicGeometry.Space.cofinalChartTopology B S hS P) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) ≅
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS l).toToposHom.inverseImage ⋙
+        (Stacks.AlgebraicGeometry.Space.cofinalChartInclusion B S hS P).sheafPushforwardContinuous (Type u)
+          (Stacks.AlgebraicGeometry.Space.cofinalChartTopology B S hS P) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) :=
+  NatIso.ofComponents (fun G => asIso (Stacks.AlgebraicGeometry.Space.cofinalChartRestrictedHom B S hS ψ l P τ G))
     (fun {_ _} g => ObjectProperty.hom_ext _ (NatTrans.ext (funext fun Vcop =>
-      cofinalChartSections_naturality_sheaf B S hS ψ l P τ Vcop.unop g)))
+      Stacks.AlgebraicGeometry.Space.cofinalChartSections_naturality_sheaf B S hS ψ l P τ Vcop.unop g)))
 
 
 /-- **The glued comparison of the two inverse images.**  Restriction of sheaves to a dense
 subsite is fully faithful, so the chartwise isomorphism of restrictions comes from a unique
 isomorphism `ψ⁻¹ ≅ l_small⁻¹` of functors on all of the small étale site of `X`, naturality in
 the sheaf included. -/
-noncomputable def cofinalChartGlobalComparison :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.cofinalChartGlobalComparison :
     ψ.toToposHom.inverseImage ≅
-      (smallEtaleRingedToposHom B S hS l).toToposHom.inverseImage :=
-  Functor.IsDenseSubsite.natIsoOfRestriction (cofinalChartTopology B S hS P)
-    (SmallEtale.topology B S hS X.obj) (cofinalChartInclusion B S hS P) (Type u)
-    (cofinalChartRestrictedIso B S hS ψ l P τ)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS l).toToposHom.inverseImage :=
+  Stacks.CategoryTheory.Functor.IsDenseSubsite.natIsoOfRestriction (Stacks.AlgebraicGeometry.Space.cofinalChartTopology B S hS P)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Stacks.AlgebraicGeometry.Space.cofinalChartInclusion B S hS P) (Type u)
+    (Stacks.AlgebraicGeometry.Space.cofinalChartRestrictedIso B S hS ψ l P τ)
 
 /-- The glued comparison restricts to the chartwise one. -/
-theorem map_cofinalChartGlobalComparison_hom_app
-    (G : Sheaf (SmallEtale.topology B S hS Y.obj) (Type u)) :
-    ((cofinalChartInclusion B S hS P).sheafPushforwardContinuous (Type u)
-        (cofinalChartTopology B S hS P) (SmallEtale.topology B S hS X.obj)).map
-        ((cofinalChartGlobalComparison B S hS ψ l P τ).hom.app G) =
-      (cofinalChartRestrictedIso B S hS ψ l P τ).hom.app G :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.map_cofinalChartGlobalComparison_hom_app
+    (G : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Type u)) :
+    ((Stacks.AlgebraicGeometry.Space.cofinalChartInclusion B S hS P).sheafPushforwardContinuous (Type u)
+        (Stacks.AlgebraicGeometry.Space.cofinalChartTopology B S hS P) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)).map
+        ((Stacks.AlgebraicGeometry.Space.cofinalChartGlobalComparison B S hS ψ l P τ).hom.app G) =
+      (Stacks.AlgebraicGeometry.Space.cofinalChartRestrictedIso B S hS ψ l P τ).hom.app G :=
   Functor.map_preimage _ _
 
 /-- The glued comparison, read on sections over a chart of the cofinal subcategory, is the
 chartwise comparison there. -/
-theorem cofinalChartGlobalComparison_hom_app_app (Vc : CofinalChart B S hS P)
-    (G : Sheaf (SmallEtale.topology B S hS Y.obj) (Type u)) :
-    ((cofinalChartGlobalComparison B S hS ψ l P τ).hom.app G).hom.app
-        (op ((cofinalChartInclusion B S hS P).obj Vc)) =
-      cofinalChartSections B S hS ψ l P τ Vc G :=
-  sheaf_hom_app_congr (map_cofinalChartGlobalComparison_hom_app B S hS ψ l P τ G) _
+theorem _root_.Stacks.AlgebraicGeometry.Space.cofinalChartGlobalComparison_hom_app_app (Vc : Stacks.AlgebraicGeometry.Space.CofinalChart B S hS P)
+    (G : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Type u)) :
+    ((Stacks.AlgebraicGeometry.Space.cofinalChartGlobalComparison B S hS ψ l P τ).hom.app G).hom.app
+        (op ((Stacks.AlgebraicGeometry.Space.cofinalChartInclusion B S hS P).obj Vc)) =
+      Stacks.AlgebraicGeometry.Space.cofinalChartSections B S hS ψ l P τ Vc G :=
+  Stacks.AlgebraicGeometry.Space.sheaf_hom_app_congr (Stacks.AlgebraicGeometry.Space.map_cofinalChartGlobalComparison_hom_app B S hS ψ l P τ G) _
 
 /-- **The glued comparison satisfies the structure-map compatibility.**  Restriction to the
 cofinal subcategory is faithful, so the identity may be checked over the `P`-charts, where it is
 the chartwise compatibility read on sections. -/
-theorem cofinalChartGlobalComparison_compat :
-    (cofinalChartGlobalComparison B S hS ψ l P τ).hom.app
-          ((smallEtaleRingedTopos B S hS Y).forgetRing.obj
-            (smallEtaleRingedTopos B S hS Y).O) ≫
-        (smallEtaleRingedTopos B S hS X).forgetRing.map
-          (smallEtaleRingedToposHom B S hS l).fSharpInverseImage =
-      (smallEtaleRingedTopos B S hS X).forgetRing.map ψ.fSharpInverseImage := by
-  refine ((cofinalChartInclusion B S hS P).sheafPushforwardContinuous (Type u)
-    (cofinalChartTopology B S hS P) (SmallEtale.topology B S hS X.obj)).map_injective
+theorem _root_.Stacks.AlgebraicGeometry.Space.cofinalChartGlobalComparison_compat :
+    (Stacks.AlgebraicGeometry.Space.cofinalChartGlobalComparison B S hS ψ l P τ).hom.app
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).forgetRing.obj
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O) ≫
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).forgetRing.map
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS l).fSharpInverseImage =
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).forgetRing.map ψ.fSharpInverseImage := by
+  refine ((Stacks.AlgebraicGeometry.Space.cofinalChartInclusion B S hS P).sheafPushforwardContinuous (Type u)
+    (Stacks.AlgebraicGeometry.Space.cofinalChartTopology B S hS P) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)).map_injective
     (ObjectProperty.hom_ext _ (NatTrans.ext (funext fun Vcop => ?_)))
   refine Eq.trans (congrArg
-    (fun z => z ≫ ((smallEtaleRingedTopos B S hS X).forgetRing.map
-        (smallEtaleRingedToposHom B S hS l).fSharpInverseImage).hom.app
-          (op ((cofinalChartInclusion B S hS P).obj Vcop.unop)))
-    (cofinalChartGlobalComparison_hom_app_app B S hS ψ l P τ Vcop.unop
-      ((smallEtaleRingedTopos B S hS Y).forgetRing.obj
-        (smallEtaleRingedTopos B S hS Y).O))) ?_
-  exact sheaf_hom_app_congr
-    (chartInverseImageComparison_compat B S hS ψ l Vcop.unop.obj.obj.hom
-      (isEtale_cofinalChart_hom B S hS P Vcop.unop) (τ Vcop.unop)) _
+    (fun z => z ≫ ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).forgetRing.map
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS l).fSharpInverseImage).hom.app
+          (op ((Stacks.AlgebraicGeometry.Space.cofinalChartInclusion B S hS P).obj Vcop.unop)))
+    (Stacks.AlgebraicGeometry.Space.cofinalChartGlobalComparison_hom_app_app B S hS ψ l P τ Vcop.unop
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).forgetRing.obj
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O))) ?_
+  exact Stacks.AlgebraicGeometry.Space.sheaf_hom_app_congr
+    (Stacks.AlgebraicGeometry.Space.chartInverseImageComparison_compat B S hS ψ l Vcop.unop.obj.obj.hom
+      (Stacks.AlgebraicGeometry.Space.isEtale_cofinalChart_hom B S hS P Vcop.unop) (τ Vcop.unop)) _
 
 include P τ hcd in
 /-- **`ψ` is induced by `l`**, given a chartwise 2-isomorphism over every object of the cofinal
 subcategory. -/
-theorem inducesSmallEtaleRingedToposHom_of_cofinalChartTwoIso :
-    InducesSmallEtaleRingedToposHom B S hS l ψ :=
-  ⟨RingedToposHom.TwoIso.ofInverseImageIso
-    (p := smallEtaleRingedToposHom B S hS l) (q := ψ)
-    (cofinalChartGlobalComparison B S hS ψ l P τ)
-    (cofinalChartGlobalComparison_compat B S hS ψ l P τ)⟩
+theorem _root_.Stacks.AlgebraicGeometry.Space.inducesSmallEtaleRingedToposHom_of_cofinalChartTwoIso :
+    Stacks.AlgebraicGeometry.Space.InducesSmallEtaleRingedToposHom B S hS l ψ :=
+  ⟨Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.ofInverseImageIso
+    (p := Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS l) (q := ψ)
+    (Stacks.AlgebraicGeometry.Space.cofinalChartGlobalComparison B S hS ψ l P τ)
+    (Stacks.AlgebraicGeometry.Space.cofinalChartGlobalComparison_compat B S hS ψ l P τ)⟩
 
 end Glue
 
-attribute [local instance] AlgebraicGeometry.Space.isIso_cofinalChartSections
+attribute [local instance] Stacks.AlgebraicGeometry.Space.isIso_cofinalChartSections
 
 /-- **Gluing chartwise 2-isomorphisms of small étale ringed topoi over a cofinal family of
 charts.**  Let `ψ` be a morphism of the small étale ringed topoi of two algebraic spaces `X` and
@@ -694,19 +694,19 @@ over every affine `P`-chart `b : h_T ⟶ X` the restriction of `ψ` along `b` is
 This is step 6 of the proof of [Stacks Project, Tag 04KL], the descent of the 2-isomorphisms.
 No compatibility of the chartwise 2-isomorphisms is assumed: over a chart the 2-isomorphism is
 unique by the rigidity of [Stacks Project, Tag 04KK]. -/
-theorem inducesSmallEtaleRingedToposHom_of_cofinal
-    (P : ∀ T : BigFppfOver B S hS, (yoneda.obj T ⟶ X.obj) → Prop)
-    (hP : IsCofinalChartFamily B S hS P)
-    (ht : ∀ T : BigFppfOver B S hS, IsAffineOver B S hS T →
-      ∀ b : yoneda.obj T ⟶ X.obj, IsEtale B S hS b → P T b →
-        InducesSmallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b ≫ l)
-          (smallEtaleComp B S hS ψ
-            (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS b)))) :
-    InducesSmallEtaleRingedToposHom B S hS l ψ := by
-  let := isCoverDense_cofinalChartInclusion B S hS P hP
-  exact inducesSmallEtaleRingedToposHom_of_cofinalChartTwoIso B S hS ψ l P
+theorem _root_.Stacks.AlgebraicGeometry.Space.inducesSmallEtaleRingedToposHom_of_cofinal
+    (P : ∀ T : Stacks.AlgebraicGeometry.BigFppfOver B S hS, (yoneda.obj T ⟶ X.obj) → Prop)
+    (hP : Stacks.AlgebraicGeometry.Space.IsCofinalChartFamily B S hS P)
+    (ht : ∀ T : Stacks.AlgebraicGeometry.BigFppfOver B S hS, Stacks.AlgebraicGeometry.IsAffineOver B S hS T →
+      ∀ b : yoneda.obj T ⟶ X.obj, Stacks.AlgebraicGeometry.Space.IsEtale B S hS b → P T b →
+        Stacks.AlgebraicGeometry.Space.InducesSmallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b ≫ l)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleComp B S hS ψ
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.etaleChartToSpace B S hS b)))) :
+    Stacks.AlgebraicGeometry.Space.InducesSmallEtaleRingedToposHom B S hS l ψ := by
+  let := Stacks.AlgebraicGeometry.Space.isCoverDense_cofinalChartInclusion B S hS P hP
+  exact Stacks.AlgebraicGeometry.Space.inducesSmallEtaleRingedToposHom_of_cofinalChartTwoIso B S hS ψ l P
     (fun Vc => (ht Vc.obj.obj.left Vc.property.1 Vc.obj.obj.hom
-      (isEtale_cofinalChart_hom B S hS P Vc) Vc.property.2).some)
+      (Stacks.AlgebraicGeometry.Space.isEtale_cofinalChart_hom B S hS P Vc) Vc.property.2).some)
 
 end AlgebraicGeometry.Space
 

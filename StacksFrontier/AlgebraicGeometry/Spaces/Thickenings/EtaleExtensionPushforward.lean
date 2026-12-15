@@ -47,15 +47,17 @@ relation is formed.
 * [Stacks Project, Tag 0BTY](https://stacks.math.columbia.edu/tag/0BTY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Restricting the point of a presheaf given by a morphism out of a representable presheaf. -/
 theorem map_app_uliftYoneda_up {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)}
@@ -162,7 +164,7 @@ open Classical in
 point of `C₀` given by the morphism `T'' ⟶ C₁ = V ×_T T₀` with components `g ≫ v` and the
 factorization of `g ≫ v ≫ q` through `T₀`, when there is one. -/
 noncomputable def extensionSection [Mono t] {T' : BigFppfOver B S hS} (v : T' ⟶ V) :
-    MonoPushforwardSection i u₀ T' where
+    CategoryTheory.MonoPushforwardSection i u₀ T' where
   base := ξ.app (op T') (ULift.up (v ≫ q) : (uliftYoneda.{u + 1}.obj T).obj (op T'))
   sect T'' g := if h : ∃ τ : T'' ⟶ T₀, τ ≫ t = g ≫ v ≫ q then
       some (c.app (op T'') (ULift.up (hC.lift (g ≫ v) h.choose
@@ -215,19 +217,19 @@ theorem extensionSection_sect_eq_none [Mono t] {T' T'' : BigFppfOver B S hS} (v 
 
 /-- The morphism from the presheaf represented by the étale lift `V` to the pushforward of
 `u₀` along `i`, given on sections by `AlgebraicGeometry.Space.extensionSection`. -/
-noncomputable def extensionHom [Mono t] : uliftYoneda.{u + 1}.obj V ⟶ monoPushforward i u₀ where
+noncomputable def extensionHom [Mono t] : uliftYoneda.{u + 1}.obj V ⟶ CategoryTheory.monoPushforward i u₀ where
   app T' := ↾fun v ↦ extensionSection sq₀ hC sq₁ (T' := T'.unop) v.down
   naturality T₁ T₂ k := by
     ext v
     change extensionSection sq₀ hC sq₁ (k.unop ≫ v.down) =
       (extensionSection sq₀ hC sq₁ v.down).restrict k.unop
-    refine MonoPushforwardSection.ext ?_ ?_
+    refine CategoryTheory.MonoPushforwardSection.ext ?_ ?_
     · change ξ.app _ (ULift.up ((k.unop ≫ v.down) ≫ q) : (uliftYoneda.{u + 1}.obj T).obj _) =
         F.map k (ξ.app _ (ULift.up (v.down ≫ q) : (uliftYoneda.{u + 1}.obj T).obj _))
       rw [Category.assoc]
       exact (map_app_uliftYoneda_up ξ k.unop _).symm
     · funext T'' g
-      rw [MonoPushforwardSection.restrict_sect]
+      rw [CategoryTheory.MonoPushforwardSection.restrict_sect]
       by_cases h : ∃ τ : T'' ⟶ T₀, τ ≫ t = g ≫ (k.unop ≫ v.down) ≫ q
       · obtain ⟨τ, hτ⟩ := h
         have hw : (g ≫ k.unop ≫ v.down) ≫ q = τ ≫ t := by
@@ -254,8 +256,8 @@ let `C₁ ⟶ T₀` be the base change of `u₀`, and let `V ⟶ T` be étale wi
 `V` is the base change of the pushforward of `u₀` along `i` to `T`. -/
 theorem isPullback_extensionHom (hi : uliftYoneda.{u + 1}.relativelyRepresentable i) [Mono i]
     (ht : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map t))
-    (hq : Etale ((BigFppfOver.toScheme B S hS).map q)) [Mono t] :
-    IsPullback (extensionHom sq₀ hC sq₁) (uliftYoneda.{u + 1}.map q) (monoPushforward.π i u₀)
+    (hq : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q)) [Mono t] :
+    IsPullback (extensionHom sq₀ hC sq₁) (uliftYoneda.{u + 1}.map q) (CategoryTheory.monoPushforward.π i u₀)
       ξ := by
   refine IsPullback.of_forall_isPullback_app fun T' ↦ ?_
   rw [Types.isPullback_iff]
@@ -268,7 +270,7 @@ theorem isPullback_extensionHom (hi : uliftYoneda.{u + 1}.relativelyRepresentabl
     obtain ⟨T'₀, a, b, hT'⟩ := exists_isPullback_of_isPullback_of_rep hi sq₀ (v₁ ≫ q)
     have hw₁ : (a ≫ v₁) ≫ q = b ≫ t := by rw [Category.assoc, hT'.w]
     have hw₂ : (a ≫ v₂) ≫ q = b ≫ t := by rw [Category.assoc, ← hq₁₂, hT'.w]
-    have hs := congrArg (fun s : MonoPushforwardSection i u₀ T'.unop ↦ s.sect a) h₁
+    have hs := congrArg (fun s : CategoryTheory.MonoPushforwardSection i u₀ T'.unop ↦ s.sect a) h₁
     rw [extensionSection_sect_eq sq₀ hC sq₁ v₁ a (hC.lift _ b hw₁) (hC.lift_fst _ _ _),
       extensionSection_sect_eq sq₀ hC sq₁ v₂ a (hC.lift _ b hw₂) (hC.lift_fst _ _ _),
       Option.some_inj] at hs
@@ -311,7 +313,7 @@ theorem isPullback_extensionHom (hi : uliftYoneda.{u + 1}.relativelyRepresentabl
       existsUnique_extend_of_isPullback_of_isThickening B S hS ht hq hT' (L ≫ ψ) hn
     refine ⟨(ULift.up v : (uliftYoneda.{u + 1}.obj V).obj T'), ?_, ULift.ext hvq⟩
     change extensionSection sq₀ hC sq₁ v = s
-    refine MonoPushforwardSection.ext ?_ ?_
+    refine CategoryTheory.MonoPushforwardSection.ext ?_ ?_
     · change ξ.app _ (ULift.up (v ≫ q) : (uliftYoneda.{u + 1}.obj T).obj _) = s.base
       rw [hvq, hsk]
     · funext T'' g
@@ -341,17 +343,17 @@ representably by schemes. -/
 theorem hasSchemePropertyULift_etale_monoPushforward_π
     {F₀ F C₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (i : F₀ ⟶ F) [Mono i]
     (hi : IsRepresentableThickeningULift.{u + 1} B S hS i) (u₀ : C₀ ⟶ F₀)
-    (hu₀ : HasSchemePropertyULift.{u + 1} B S hS (@Etale) u₀) :
-    HasSchemePropertyULift.{u + 1} B S hS (@Etale) (monoPushforward.π i u₀) := by
+    (hu₀ : HasSchemePropertyULift.{u + 1} B S hS (@AlgebraicGeometry.Etale) u₀) :
+    HasSchemePropertyULift.{u + 1} B S hS (@AlgebraicGeometry.Etale) (CategoryTheory.monoPushforward.π i u₀) := by
   have : MorphismProperty.RespectsIso
-      (MorphismProperty.inverseImage (@Etale) (BigFppfOver.toScheme B S hS)) :=
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale) (BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.RespectsIso.inverseImage _ _
   refine MorphismProperty.relative.of_exists (fun T ξ ↦ ?_)
   have sq₀ := hi.rep.isPullback ξ
   have ht : Stacks.Thickenings.IsThickening
       ((BigFppfOver.toScheme B S hS).map (hi.rep.snd ξ)) := hi.property_snd ξ
   have sq₁ := hu₀.rep.isPullback (hi.rep.fst ξ)
-  have hp : Etale ((BigFppfOver.toScheme B S hS).map (hu₀.rep.snd (hi.rep.fst ξ))) :=
+  have hp : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (hu₀.rep.snd (hi.rep.fst ξ))) :=
     hu₀.property_snd _
   have : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (hi.rep.snd ξ)) := ht.1
@@ -371,12 +373,13 @@ an étale morphism to `F`, representable by schemes. -/
 theorem exists_etale_isPullback_of_isRepresentableThickeningULift
     {F₀ F C₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (i : F₀ ⟶ F) [Mono i]
     (hi : IsRepresentableThickeningULift.{u + 1} B S hS i) (u₀ : C₀ ⟶ F₀)
-    (hu₀ : HasSchemePropertyULift.{u + 1} B S hS (@Etale) u₀) :
+    (hu₀ : HasSchemePropertyULift.{u + 1} B S hS (@AlgebraicGeometry.Etale) u₀) :
     ∃ (C : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)) (u : C ⟶ F) (j : C₀ ⟶ C),
-      HasSchemePropertyULift.{u + 1} B S hS (@Etale) u ∧ IsPullback j u₀ u i :=
+      HasSchemePropertyULift.{u + 1} B S hS (@AlgebraicGeometry.Etale) u ∧ IsPullback j u₀ u i :=
   ⟨_, _, _, hasSchemePropertyULift_etale_monoPushforward_π B S hS i hi u₀ hu₀,
-    isPullback_monoPushforward_unit i u₀⟩
+    CategoryTheory.isPullback_monoPushforward_unit i u₀⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

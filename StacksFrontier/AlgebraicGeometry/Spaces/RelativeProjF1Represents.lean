@@ -118,14 +118,14 @@ namespace RelativeProjSituation
 open Stacks.AlgebraicGeometry.ProjRepresentsF1
 open Stacks.AlgebraicGeometry.RelativeProjInvertibleMorphism
 
-variable (s : RelativeProjSituation.{u, m})
+variable (s : Stacks.AlgebraicGeometry.Space.RelativeProjSituation.{u, m})
 
 /-- **`𝒜` is generated as an `𝒜₀`-algebra by `𝒜₁`**, read on the étale charts of `X`: for every
 étale chart `u : U → X` (an object of the small étale site of `X`), the restriction `u^*𝒜` of the
 graded algebra to `U` is generated in degree one over every affine open of the scheme `U`, in the
 sense of the case of schemes, Stacks 01O4. -/
-def IsGeneratedInDegreeOneOnCharts : Prop :=
-  ∀ V : SmallEtale s.site s.base s.containsBase s.space.obj,
+def _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.IsGeneratedInDegreeOneOnCharts : Prop :=
+  ∀ V : Stacks.AlgebraicGeometry.Space.SmallEtale s.site s.base s.containsBase s.space.obj,
     IsGeneratedInDegreeOne (s.shrink.pointAlgebra V.obj.left V.obj.hom)
 
 /-! ### The comparison morphism of Stacks 084B and the classifying morphisms -/
@@ -134,13 +134,13 @@ def IsGeneratedInDegreeOneOnCharts : Prop :=
 For `h : Z' ⟶ Z` and a point `x` of `F` of `(g ∘ h)^*𝒜` over a test scheme, the classifying
 morphism of `x` followed by the comparison `Proj_{Z'}((g ∘ h)^*𝒜) ⟶ Proj_Z(g^*𝒜)` is the
 classifying morphism of the base change along `h` of the transport of `x` to `h^*(g^*𝒜)`. -/
-theorem classifyingMorphism_comp_projComparison {Z Z' : BigFppfOver s.site s.base s.containsBase}
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.classifyingMorphism_comp_projComparison {Z Z' : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase}
     (g : yoneda.obj Z ⟶ s.space.obj) (h : Z' ⟶ Z) {W : Scheme.{u}}
     (x : F (situationAlgebra (s.shrink.pointAlgebra Z' (yoneda.map h ≫ g))) W) :
-    F.classifyingMorphism _ x ≫ (BigFppfOver.toScheme s.site s.base s.containsBase).map
+    F.classifyingMorphism _ x ≫ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map
         (s.quadrupleRestriction.projComparison s.shrink.contains_relativeProj_pointAlgebra g h) =
       F.classifyingMorphism (s.shrink.pointAlgebra Z g)
-        (F.baseChangeUp ((BigFppfOver.toScheme s.site s.base s.containsBase).map h)
+        (F.baseChangeUp ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map h)
           (situationAlgebra (s.shrink.pointAlgebra Z g))
           (F.algebraTransport
             (unitalHomInverse (s.quadrupleRestriction.restrict h g _ rfl)
@@ -150,12 +150,12 @@ theorem classifyingMorphism_comp_projComparison {Z Z' : BigFppfOver s.site s.bas
   have h1 := F.classifyingMorphism_comp_relativeProjCongr
     (A₁ := s.shrink.pointAlgebra Z' (yoneda.map h ≫ g))
     (A₂ := (s.shrink.pointAlgebra Z g).pullback
-      ((BigFppfOver.toScheme s.site s.base s.containsBase).map h))
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map h))
     (s.quadrupleRestriction.restrict h g _ rfl)
     (s.quadrupleRestriction.isIso_restrict_app h g _ rfl)
     x
   have h2 := classifyingMorphism_baseChangeUp (s.shrink.pointAlgebra Z g)
-    ((BigFppfOver.toScheme s.site s.base s.containsBase).map h)
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map h)
     (F.algebraTransport
       (unitalHomInverse (s.quadrupleRestriction.restrict h g _ rfl)
         (s.quadrupleRestriction.isIso_restrict_app h g _ rfl))
@@ -167,21 +167,21 @@ theorem classifyingMorphism_comp_projComparison {Z Z' : BigFppfOver s.site s.bas
 /-- **Classifying morphisms into `Proj_Z(g^*𝒜)` over the image of `Z'` lift along the
 comparison.** A class `x` over `a ≫ h` of `F` of `g^*𝒜` is, through the comparison, the
 classifying morphism of a class over `a` of `F` of `(g ∘ h)^*𝒜` of the same degree. -/
-theorem exists_classifyingMorphism_comp_projComparison
-    {Z Z' : BigFppfOver s.site s.base s.containsBase}
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.exists_classifyingMorphism_comp_projComparison
+    {Z Z' : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase}
     (g : yoneda.obj Z ⟶ s.space.obj) (h : Z' ⟶ Z) {W : Scheme.{u}}
-    (a : W ⟶ (BigFppfOver.toScheme s.site s.base s.containsBase).obj Z')
-    (Q : Quadruple (a ≫ (BigFppfOver.toScheme s.site s.base s.containsBase).map h)
+    (a : W ⟶ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).obj Z')
+    (Q : Quadruple (a ≫ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map h)
       (situationAlgebra (s.shrink.pointAlgebra Z g)) 1) :
     ∃ Q' : Quadruple a (situationAlgebra (s.shrink.pointAlgebra Z' (yoneda.map h ≫ g))) 1,
       F.classifyingMorphism _ (F.mk a one_pos Q') ≫
-          (BigFppfOver.toScheme s.site s.base s.containsBase).map
+          (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map
             (s.quadrupleRestriction.projComparison
               s.shrink.contains_relativeProj_pointAlgebra g h) =
         F.classifyingMorphism _ (F.mk _ one_pos Q) := by
-  set y := F.baseChangeDownQ ((BigFppfOver.toScheme s.site s.base s.containsBase).map h)
+  set y := F.baseChangeDownQ ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map h)
     (situationAlgebra (s.shrink.pointAlgebra Z g)) a
-    (Quot.mk (UnionRel (f := a ≫ (BigFppfOver.toScheme s.site s.base s.containsBase).map h)
+    (Quot.mk (UnionRel (f := a ≫ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map h)
       (A := situationAlgebra (s.shrink.pointAlgebra Z g))) ⟨⟨1, one_pos⟩, Q⟩)
   obtain ⟨Q', hQ'⟩ : ∃ Q' : Quadruple a
       (situationAlgebra (s.shrink.pointAlgebra Z' (yoneda.map h ≫ g))) 1,
@@ -190,14 +190,14 @@ theorem exists_classifyingMorphism_comp_projComparison
   refine ⟨Q', ?_⟩
   rw [s.classifyingMorphism_comp_projComparison g h, hQ']
   congr 1
-  exact (congrArg (F.baseChangeUp ((BigFppfOver.toScheme s.site s.base s.containsBase).map h)
+  exact (congrArg (F.baseChangeUp ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map h)
     (situationAlgebra (s.shrink.pointAlgebra Z g)))
     ((F.algebraTransportEquiv _ _ _).symm_apply_apply y)).trans
     (F.baseChangeUp_baseChangeDownQ _ _ _ _)
 
 /-- A degree-one classifying morphism into a relative homogeneous spectrum factors through the
 degree-one open. -/
-theorem classifyingMorphism_mk_eq {Y W : Scheme.{u}} (A : SheafGradedAlgebra.{u} Y) {g : W ⟶ Y}
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.classifyingMorphism_mk_eq {Y W : Scheme.{u}} (A : SheafGradedAlgebra.{u} Y) {g : W ⟶ Y}
     (Q : Quadruple g (situationAlgebra A) 1) :
     F.classifyingMorphism A (F.mk g one_pos Q) =
       Fd.homDegreeOpen A (relativeProj A) Nat.one_pos (Fd.mk g Q) ≫
@@ -210,7 +210,7 @@ theorem classifyingMorphism_mk_eq {Y W : Scheme.{u}} (A : SheafGradedAlgebra.{u}
 everything, so is that of `Proj_{Z'}((g ∘ h)^*𝒜)`, for every `h : Z' ⟶ Z`: the identity of
 `Proj_{Z'}((g ∘ h)^*𝒜)` lifts, through the cartesian comparison square of Stacks 084B, the
 comparison morphism, which factors through `U₁`. -/
-theorem degreeOpen_one_eq_top_comp {Z Z' : BigFppfOver s.site s.base s.containsBase}
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.degreeOpen_one_eq_top_comp {Z Z' : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase}
     (g : yoneda.obj Z ⟶ s.space.obj) (h : Z' ⟶ Z)
     (htop : (relativeProj (s.shrink.pointAlgebra Z g)).degreeOpen 1 = ⊤) :
     (relativeProj (s.shrink.pointAlgebra Z' (yoneda.map h ≫ g))).degreeOpen 1 = ⊤ := by
@@ -218,12 +218,12 @@ theorem degreeOpen_one_eq_top_comp {Z Z' : BigFppfOver s.site s.base s.containsB
     s.shrink.contains_relativeProj_pointAlgebra g h).1
   obtain ⟨⟨g₀, q⟩, hξ⟩ := exists_classifyingHom_eq_of_eq_top _
     (relativeProj (s.shrink.pointAlgebra Z g)) htop
-    ((BigFppfOver.toScheme s.site s.base s.containsBase).map
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map
       (s.quadrupleRestriction.projComparison s.shrink.contains_relativeProj_pointAlgebra g h))
   induction q using Quotient.ind with
   | _ Q =>
   have hg₀ : g₀ = (relativeProj (s.shrink.pointAlgebra Z' (yoneda.map h ≫ g))).toBase ≫
-      (BigFppfOver.toScheme s.site s.base s.containsBase).map h :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map h :=
     (classifyingHom_comp_toBase _ _ _).symm.trans ((congrArg (· ≫ _) hξ).trans hsq.w)
   subst hg₀
   obtain ⟨Q', hQ'⟩ := s.exists_classifyingMorphism_comp_projComparison g h _ Q
@@ -233,20 +233,20 @@ theorem degreeOpen_one_eq_top_comp {Z Z' : BigFppfOver s.site s.base s.containsB
     · exact hQ''.trans (Category.id_comp _).symm
     · exact (F.classifyingMorphism_comp_toBase _ _).trans (Category.id_comp _).symm
   exact degreeOpen_one_eq_top_of_forall _ _ (𝟙 _) _ ((hid.symm.trans
-    (classifyingMorphism_mk_eq _ Q'))) fun x => ⟨x, rfl⟩
+    (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.classifyingMorphism_mk_eq _ Q'))) fun x => ⟨x, rfl⟩
 
 /-- **`U₁ = Proj` descends along surjective base changes.** If `h : Z' ⟶ Z` is surjective and the
 degree-one open of `Proj_{Z'}((g ∘ h)^*𝒜)` is everything, so is that of `Proj_Z(g^*𝒜)`: the
 comparison morphism of Stacks 084B is surjective, being a base change of `h`, and it factors
 through `U₁`. -/
-theorem degreeOpen_one_eq_top_of_comp {Z Z' : BigFppfOver s.site s.base s.containsBase}
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.degreeOpen_one_eq_top_of_comp {Z Z' : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase}
     (g : yoneda.obj Z ⟶ s.space.obj) (h : Z' ⟶ Z)
-    (hh : Surjective ((BigFppfOver.toScheme s.site s.base s.containsBase).map h))
+    (hh : Surjective ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map h))
     (htop : (relativeProj (s.shrink.pointAlgebra Z' (yoneda.map h ≫ g))).degreeOpen 1 = ⊤) :
     (relativeProj (s.shrink.pointAlgebra Z g)).degreeOpen 1 = ⊤ := by
   have hsq := (s.quadrupleRestriction.isPullback_baseChangeHom_restrictProjIso
     s.shrink.contains_relativeProj_pointAlgebra g h).1
-  have hκ : Surjective ((BigFppfOver.toScheme s.site s.base s.containsBase).map
+  have hκ : Surjective ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map
       (s.quadrupleRestriction.projComparison s.shrink.contains_relativeProj_pointAlgebra g h)) :=
     MorphismProperty.of_isPullback (P := @Surjective) hsq.flip hh
   obtain ⟨⟨g₀, q⟩, hξ⟩ := exists_classifyingHom_eq_of_eq_top _
@@ -256,7 +256,7 @@ theorem degreeOpen_one_eq_top_of_comp {Z Z' : BigFppfOver s.site s.base s.contai
   have e := s.classifyingMorphism_comp_projComparison g h (F.mk g₀ one_pos Q')
   have e' := ((congrArg (· ≫ _) ((classifyingHom_relativeProj_mk _ Q').symm.trans hξ)).symm.trans
     e).symm.trans (Category.id_comp _)
-  exact degreeOpen_one_eq_top_of_forall _ _ _ _ (e'.symm.trans (classifyingMorphism_mk_eq _ _))
+  exact degreeOpen_one_eq_top_of_forall _ _ _ _ (e'.symm.trans (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.classifyingMorphism_mk_eq _ _))
     hκ.surj
 
 /-- **`U₁ = Proj_T(f^*𝒜)` at every scheme point**, when `𝒜` is generated in degree one on the
@@ -264,8 +264,8 @@ theorem degreeOpen_one_eq_top_of_comp {Z Z' : BigFppfOver s.site s.base s.contai
 over the surjective base change `T ×_X U ⟶ T` of an étale atlas `U ⟶ X`, through the chart, and
 `degreeOpen_one_eq_top_comp` and `degreeOpen_one_eq_top_of_comp` carry the equality there and
 back. -/
-theorem degreeOpen_one_eq_top (hgen : s.IsGeneratedInDegreeOneOnCharts)
-    (T : BigFppfOver s.site s.base s.containsBase) (f : yoneda.obj T ⟶ s.space.obj) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.degreeOpen_one_eq_top (hgen : s.IsGeneratedInDegreeOneOnCharts)
+    (T : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase) (f : yoneda.obj T ⟶ s.space.obj) :
     (relativeProj (s.shrink.pointAlgebra T f)).degreeOpen 1 = ⊤ := by
   obtain ⟨U, u, huS, huE⟩ := s.space.property.exists_atlas
   have hU : (relativeProj (s.shrink.pointAlgebra U u)).degreeOpen 1 = ⊤ :=
@@ -286,8 +286,8 @@ variable (TA : TensorAlgebras.{u})
 the étale charts of `X`: the section of `Proj_T(f^*𝒜)` attached to a `T`-point of `P` over `f`
 lands in `U₁ = Proj_T(f^*𝒜)` (`degreeOpen_one_eq_top`), so it is a degree-one classifying
 morphism, of a class of quadruples over the identity of `T`, which is the class of a triple. -/
-theorem f1ToPoint_surjective (hgen : s.IsGeneratedInDegreeOneOnCharts)
-    (T : BigFppfOver s.site s.base s.containsBase) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.f1ToPoint_surjective (hgen : s.IsGeneratedInDegreeOneOnCharts)
+    (T : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase) :
     Function.Surjective (s.f1ToPoint TA (T := T)) := by
   intro v
   have hv : v ≫ s.relativeProjπ = yoneda.map (𝟙 T) ≫ (v ≫ s.relativeProjπ) := by
@@ -299,7 +299,7 @@ theorem f1ToPoint_surjective (hgen : s.IsGeneratedInDegreeOneOnCharts)
   have hg₀ : g₀ = 𝟙 _ :=
     (classifyingHom_comp_toBase (s.shrink.pointAlgebra T (v ≫ s.relativeProjπ)) (relativeProj _)
       ⟨g₀, q⟩).symm.trans ((congrArg (· ≫ _) hξ).trans (σ.property.trans
-        ((BigFppfOver.toScheme s.site s.base s.containsBase).map_id T)))
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map_id T)))
   subst hg₀
   obtain ⟨c, rfl⟩ := quadrupleClass_surjective (s.shrink.pointAlgebra T (v ≫ s.relativeProjπ)) TA
     (𝟙 _) q
@@ -328,7 +328,7 @@ lifted to the universe of `F₁`). `TA` is the choice of tensor algebras needed 
 that is `relativeProjIsoF1OfGenerated` of
 `StacksFrontier.AlgebraicGeometry.Spaces.RelativeProjF1Generated`, the form registered for Stacks
 085D (1). -/
-def relativeProjIsoF1 (hgen : s.IsGeneratedInDegreeOneOnCharts) :
+def _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.relativeProjIsoF1 (hgen : s.IsGeneratedInDegreeOneOnCharts) :
     s.relativeProjFunctor ⋙ uliftFunctor.{u + 1} ≅ s.relativeProjF1Functor TA :=
   (NatIso.ofComponents (fun T => Equiv.toIso (Equiv.ofBijective
       (fun x : s.F1Triples TA T.unop => ULift.up (yonedaEquiv (s.f1ToPoint TA x)))
@@ -341,8 +341,8 @@ def relativeProjIsoF1 (hgen : s.IsGeneratedInDegreeOneOnCharts) :
     (fun {_ _} τ => (s.f1ToRelativeProj TA).naturality τ)).symm
 
 /-- The inverse of the isomorphism sends a triple to the point of `P` it classifies. -/
-theorem relativeProjIsoF1_inv_app (hgen : s.IsGeneratedInDegreeOneOnCharts)
-    (T : (BigFppfOver s.site s.base s.containsBase)ᵒᵖ) (x : s.F1Triples TA T.unop) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.relativeProjIsoF1_inv_app (hgen : s.IsGeneratedInDegreeOneOnCharts)
+    (T : (Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase)ᵒᵖ) (x : s.F1Triples TA T.unop) :
     (s.relativeProjIsoF1 TA hgen).inv.app T x = ULift.up (yonedaEquiv (s.f1ToPoint TA x)) :=
   rfl
 

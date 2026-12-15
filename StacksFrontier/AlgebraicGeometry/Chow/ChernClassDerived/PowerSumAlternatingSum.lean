@@ -99,7 +99,7 @@ variable {C : ChowSituation.{u}} {Y : Scheme.{u}} {sY : Y ⟶ C.S} [LocallyOfFin
 /-- **Newton's recursion on the unit class vanishes.** The components of `1` in positive degrees
 are zero, and in degree zero the recursion returns its degree-zero term, here `0`. -/
 theorem newtonPowerSum_one (p : ℕ) :
-    newtonPowerSum (0 : TotalChowClass C sY)
+    AlgebraicGeometry.newtonPowerSum (0 : TotalChowClass C sY)
       (fun i : ℕ+ ↦ homComponent (i : ℕ) (1 : TotalChowClass C sY)) p = 0 := by
   have hc : (fun i : ℕ+ ↦ homComponent (i : ℕ) (1 : TotalChowClass C sY)) =
       fun _ : ℕ+ ↦ (0 : TotalChowClass C sY) := by
@@ -107,8 +107,8 @@ theorem newtonPowerSum_one (p : ℕ) :
     rw [homComponent_one, ite_eq_right i.ne_zero]
   rw [hc]
   cases p with
-  | zero => rw [newtonPowerSum_zero]
-  | succ p => rw [newtonPowerSum_succ]; simp
+  | zero => rw [AlgebraicGeometry.newtonPowerSum_zero]
+  | succ p => rw [AlgebraicGeometry.newtonPowerSum_succ]; simp
 
 /-- **`P_p(u⁻¹) = -P_p(u)`**, the degree-zero term being negated with it. Newton's additivity
 applied to `u u⁻¹ = 1` gives `P_p(u) + P_p(u⁻¹) = P_p(1) = 0`. -/
@@ -116,9 +116,9 @@ theorem newtonPowerSum_inv {u : (TotalChowClass C sY)ˣ}
     (hu : (u : TotalChowClass C sY) 0 = (1 : TotalChowClass C sY) 0)
     (hcomm : CommuteHomComponent (u : TotalChowClass C sY) (u : TotalChowClass C sY))
     (r : TotalChowClass C sY) (p : ℕ) :
-    newtonPowerSum (-r) (fun i : ℕ+ ↦ homComponent (i : ℕ)
+    AlgebraicGeometry.newtonPowerSum (-r) (fun i : ℕ+ ↦ homComponent (i : ℕ)
         ((u⁻¹ : (TotalChowClass C sY)ˣ) : TotalChowClass C sY)) p =
-      -newtonPowerSum r (fun i : ℕ+ ↦ homComponent (i : ℕ) (u : TotalChowClass C sY)) p := by
+      -AlgebraicGeometry.newtonPowerSum r (fun i : ℕ+ ↦ homComponent (i : ℕ) (u : TotalChowClass C sY)) p := by
   have key := newtonPowerSum_mul_of_commute_homComponent hu (inv_apply_zero_eq_one hu)
     (CommuteHomComponent.inv_right hu hcomm) r (-r) p
   rw [add_neg_cancel, ← Units.val_mul, mul_inv_cancel, Units.val_one, newtonPowerSum_one] at key
@@ -131,9 +131,9 @@ theorem newtonPowerSum_zpow {u : (TotalChowClass C sY)ˣ}
     (hu : (u : TotalChowClass C sY) 0 = (1 : TotalChowClass C sY) 0)
     (hcomm : CommuteHomComponent (u : TotalChowClass C sY) (u : TotalChowClass C sY))
     (r : TotalChowClass C sY) (e : ℤˣ) (p : ℕ) :
-    newtonPowerSum ((e : ℤ) • r) (fun i : ℕ+ ↦ homComponent (i : ℕ)
+    AlgebraicGeometry.newtonPowerSum ((e : ℤ) • r) (fun i : ℕ+ ↦ homComponent (i : ℕ)
         ((u ^ (e : ℤ) : (TotalChowClass C sY)ˣ) : TotalChowClass C sY)) p =
-      (e : ℤ) • newtonPowerSum r
+      (e : ℤ) • AlgebraicGeometry.newtonPowerSum r
         (fun i : ℕ+ ↦ homComponent (i : ℕ) (u : TotalChowClass C sY)) p := by
   rcases Int.units_eq_one_or e with he | he
   · rw [he, Units.val_one, one_smul, zpow_one, one_smul]
@@ -150,9 +150,9 @@ theorem newtonPowerSum_listProd {ι : Type*} (f : ι → (TotalChowClass C sY)ˣ
     (∀ n ∈ l, (f n : TotalChowClass C sY) 0 = (1 : TotalChowClass C sY) 0) →
     (∀ m ∈ l, ∀ n ∈ l, CommuteHomComponent (f m : TotalChowClass C sY)
       (f n : TotalChowClass C sY)) →
-    newtonPowerSum ((l.map r).sum) (fun i : ℕ+ ↦ homComponent (i : ℕ)
+    AlgebraicGeometry.newtonPowerSum ((l.map r).sum) (fun i : ℕ+ ↦ homComponent (i : ℕ)
         (((l.map f).prod : (TotalChowClass C sY)ˣ) : TotalChowClass C sY)) p =
-      (l.map fun n ↦ newtonPowerSum (r n)
+      (l.map fun n ↦ AlgebraicGeometry.newtonPowerSum (r n)
         (fun i : ℕ+ ↦ homComponent (i : ℕ) (f n : TotalChowClass C sY)) p).sum := by
   intro l
   induction l with
@@ -202,14 +202,14 @@ def modulePowerSum (F : Y.Modules) (r : ℕ)
     (hF : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r) (p : ℕ) :
     TotalChowClass C sY :=
   letI := hF
-  newtonPowerSum ((r : ℤ) • (1 : TotalChowClass C sY))
+  AlgebraicGeometry.newtonPowerSum ((r : ℤ) • (1 : TotalChowClass C sY))
     (fun i : ℕ+ ↦ TotalChowClass.homComponent (i : ℕ) (totalChern C sY F r)) p
 
 /-- **The degree-zero power sum is the rank**, the rank variable of Stacks 0F9B. -/
 theorem modulePowerSum_zero (F : Y.Modules) (r : ℕ)
     (hF : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r) :
     modulePowerSum C sY F r hF 0 = (r : ℤ) • 1 :=
-  newtonPowerSum_zero _ _
+  AlgebraicGeometry.newtonPowerSum_zero _ _
 
 end Module
 
@@ -244,7 +244,7 @@ theorem newtonPowerSum_complexChernFactor (ρ : ℤ →₀ ℕ)
     (hP : ∀ n, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (P.X n) (ρ n))
     (n : ℤ) (p : ℕ) :
     letI := hP n
-    newtonPowerSum (((n.negOnePow : ℤ)) • ((ρ n : ℤ) • (1 : TotalChowClass C sY)))
+    AlgebraicGeometry.newtonPowerSum (((n.negOnePow : ℤ)) • ((ρ n : ℤ) • (1 : TotalChowClass C sY)))
         (fun i : ℕ+ ↦ TotalChowClass.homComponent (i : ℕ)
           ((complexChernFactor C sY P ρ hP n : (TotalChowClass C sY)ˣ) :
             TotalChowClass C sY)) p =
@@ -264,7 +264,7 @@ which both sides' summands are those of a rank-zero module. -/
 theorem newtonPowerSum_complexChernBounded_eq_sum (ρ : ℤ →₀ ℕ)
     (hP : ∀ n, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (P.X n) (ρ n))
     (p : ℕ) (s : Finset ℤ) :
-    newtonPowerSum
+    AlgebraicGeometry.newtonPowerSum
         (∑ n ∈ s, ((n.negOnePow : ℤ) * (ρ n : ℤ)) • (1 : TotalChowClass C sY))
         (fun i : ℕ+ ↦ TotalChowClass.homComponent (i : ℕ)
           ((complexChernProd C sY P ρ hP s : (TotalChowClass C sY)ˣ) :
@@ -319,7 +319,7 @@ theorem res_complexPowerSum_complexRankLocus (ρ : ℤ →₀ ℕ) (p : ℕ) :
     by_contra hns
     have h0 : ρ n = 0 := Finsupp.notMem_support_iff.1 (by simpa using hns)
     exact hn (by simp [h0])
-  rw [complexPowerSum, map_newtonPowerSum, res_complexRankClass_complexRankLocus,
+  rw [complexPowerSum, AlgebraicGeometry.map_newtonPowerSum, res_complexRankClass_complexRankLocus,
     finsum_eq_finsetSum_of_support_subset _ hsupp, Finset.sum_smul,
     ← newtonPowerSum_complexChernBounded_eq_sum C ((complexRankLocus hP ρ).ι ≫ sY)
       (pullbackComplex (complexRankLocus hP ρ).ι P) ρ

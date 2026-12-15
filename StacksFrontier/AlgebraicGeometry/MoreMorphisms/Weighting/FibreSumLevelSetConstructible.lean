@@ -77,15 +77,17 @@ The level sets of `w` itself are locally constructible by [Stacks, Tag 0F3G].
 * [Stacks Project, Tag 054K](https://stacks.math.columbia.edu/tag/054K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 open scoped Set.Notation
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Level sets of integer-valued functions -/
 
@@ -124,7 +126,7 @@ private theorem isLocallyConstructible_levelSet_of_eq_zero_off
       ext x
       by_cases hx : x ∈ P <;> simp [hx, hG]
     rw [heq]
-    exact (hlevel 0).union hP.compl
+    exact (hlevel 0).union (Topology.IsLocallyConstructible.compl hP)
   · have heq : {x : T | G x = n} = P ∩ {x : T | G x = n} := by
       ext x
       by_cases hx : x ∈ P <;> simp [hx, hG, Ne.symm hn]
@@ -143,7 +145,7 @@ private theorem finite_range_of_eq_zero_or_mem {T : Type*} {G : T → ℤ} {R : 
 /-- At a point of the fibre where the residue-field extension is trivial, the term of a weighted
 fibre sum is the weight itself. -/
 private theorem separableDegreeWeightedFiberTerm_eq_of_isIso_residueFieldMap
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) {y : Y} {x : X} (hxy : f x = y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) {y : Y} {x : X} (hxy : f x = y)
     (hres : IsIso (f.residueFieldMap x)) :
     separableDegreeWeightedFiberTerm f w y x = w x := by
   rw [separableDegreeWeightedFiberTerm_of_mem_fiber f w hxy,
@@ -153,7 +155,7 @@ private theorem separableDegreeWeightedFiberTerm_eq_of_isIso_residueFieldMap
 /-- The weighted fibre sum of a morphism injective on points with trivial residue-field
 extensions is the weight at the unique point of the fibre. -/
 private theorem separableDegreeWeightedFiberSum_apply_of_injective
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (hinj : Function.Injective f)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (hinj : Function.Injective f)
     (hres : ∀ x : X, IsIso (f.residueFieldMap x)) (w : X → ℤ) (x : X) :
     separableDegreeWeightedFiberSum f w (f x) = w x := by
   rw [separableDegreeWeightedFiberSum_eq_finsum_term,
@@ -163,7 +165,7 @@ private theorem separableDegreeWeightedFiberSum_apply_of_injective
 
 /-- The weighted fibre sum vanishes outside the image. -/
 private theorem separableDegreeWeightedFiberSum_eq_zero_of_notMem_range
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) {y : Y} (hy : y ∉ Set.range f) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) {y : Y} (hy : y ∉ Set.range f) :
     separableDegreeWeightedFiberSum f w y = 0 :=
   separableDegreeWeightedFiberSum_eq_zero_of_fiber_eq_empty f w y <| by
     ext x
@@ -173,7 +175,7 @@ private theorem separableDegreeWeightedFiberSum_eq_zero_of_notMem_range
 /-- The weighted fibre sum of a morphism injective on points with trivial residue-field
 extensions takes only the values of the weight and zero. -/
 private theorem finite_range_separableDegreeWeightedFiberSum_of_injective
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (hinj : Function.Injective f)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (hinj : Function.Injective f)
     (hres : ∀ x : X, IsIso (f.residueFieldMap x)) {w : X → ℤ} (hw : (Set.range w).Finite) :
     (Set.range (separableDegreeWeightedFiberSum f w)).Finite := by
   refine finite_range_of_eq_zero_or_mem hw fun y ↦ ?_
@@ -184,12 +186,12 @@ private theorem finite_range_separableDegreeWeightedFiberSum_of_injective
 
 /-- The range of a quasi-compact morphism locally of finite presentation is locally
 constructible. -/
-private theorem isLocallyConstructible_range {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFinitePresentation f] [QuasiCompact f] : IsLocallyConstructible (Set.range f) := by
+private theorem isLocallyConstructible_range {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.QuasiCompact f] : IsLocallyConstructible (Set.range f) := by
   simpa using f.isLocallyConstructible_image (IsLocallyConstructible.univ (X := X))
 
 /-- A section of a morphism is a right inverse on points. -/
-private theorem apply_section {V Z : Scheme.{u}} (q : Z ⟶ V) (s : V ⟶ Z) (hs : s ≫ q = 𝟙 V)
+private theorem apply_section {V Z : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ V) (s : V ⟶ Z) (hs : s ≫ q = 𝟙 V)
     (y : V) : q (s y) = y := by
   simpa using congrArg (fun k : V ⟶ V ↦ k y) hs
 
@@ -201,7 +203,7 @@ level set is the image of a level set of the weight, together with the complemen
 when the value is zero.  Both are locally constructible, by Chevalley's theorem for the images
 and because locally constructible sets are closed under complement. -/
 private theorem isLocallyConstructible_levelSet_of_injective
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFinitePresentation f] [QuasiCompact f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.QuasiCompact f]
     (hinj : Function.Injective f) (hres : ∀ x : X, IsIso (f.residueFieldMap x))
     {w : X → ℤ} (hw : ∀ m : ℤ, IsLocallyConstructible {x : X | w x = m}) (n : ℤ) :
     IsLocallyConstructible {y : Y | separableDegreeWeightedFiberSum f w y = n} := by
@@ -224,7 +226,7 @@ private theorem isLocallyConstructible_levelSet_of_injective
 /-- For a morphism with trivial residue-field extensions the weighted fibre sum is the plain sum
 of the weights over the fibre. -/
 private theorem separableDegreeWeightedFiberSum_eq_finsum_mem_fiber
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ)
     (hres : ∀ x : X, IsIso (f.residueFieldMap x)) (y : Y) :
     separableDegreeWeightedFiberSum f w y = ∑ᶠ x ∈ f ⁻¹' {y}, w x := by
   have hsupp : Function.support (separableDegreeWeightedFiberTerm f w y) ⊆ f ⁻¹' {y} := by
@@ -299,8 +301,8 @@ private theorem finsum_mem_fiber_eq_sum_sections
 /-- Two sections of a morphism agree exactly where the first lands in the image of the second,
 so their agreement locus is locally constructible when the second is of finite presentation. -/
 private theorem isLocallyConstructible_eq_section
-    {V Z : Scheme.{u}} (q : Z ⟶ V) (s t : V ⟶ Z) (hs : s ≫ q = 𝟙 V) (ht : t ≫ q = 𝟙 V)
-    (htfp : LocallyOfFinitePresentation t) (htqc : QuasiCompact t) :
+    {V Z : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ V) (s t : V ⟶ Z) (hs : s ≫ q = 𝟙 V) (ht : t ≫ q = 𝟙 V)
+    (htfp : AlgebraicGeometry.LocallyOfFinitePresentation t) (htqc : AlgebraicGeometry.QuasiCompact t) :
     IsLocallyConstructible {y : V | s y = t y} := by
   let := htfp
   let := htqc
@@ -317,9 +319,9 @@ private theorem isLocallyConstructible_eq_section
 /-- The locus where a section of a morphism passes first is locally constructible when the
 sections are of finite presentation. -/
 private theorem isLocallyConstructible_firstSectionLocus
-    {V Z : Scheme.{u}} (q : Z ⟶ V) {m : ℕ} (s : Fin m → (V ⟶ Z))
-    (hs : ∀ j, s j ≫ q = 𝟙 V) (hfp : ∀ j, LocallyOfFinitePresentation (s j))
-    (hqc : ∀ j, QuasiCompact (s j)) (j : Fin m) :
+    {V Z : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ V) {m : ℕ} (s : Fin m → (V ⟶ Z))
+    (hs : ∀ j, s j ≫ q = 𝟙 V) (hfp : ∀ j, AlgebraicGeometry.LocallyOfFinitePresentation (s j))
+    (hqc : ∀ j, AlgebraicGeometry.QuasiCompact (s j)) (j : Fin m) :
     IsLocallyConstructible (firstSectionLocus (fun k ↦ ⇑(s k)) j) := by
   have heq : firstSectionLocus (fun k ↦ ⇑(s k)) j =
       ⋂ k : Fin m, (if k < j then {y : V | (s j) y = (s k) y}ᶜ else Set.univ) := by
@@ -329,7 +331,7 @@ private theorem isLocallyConstructible_firstSectionLocus
   rw [heq]
   refine IsLocallyConstructible.iInter fun k ↦ ?_
   split_ifs
-  · exact (isLocallyConstructible_eq_section q (s j) (s k) (hs j) (hs k) (hfp k) (hqc k)).compl
+  · exact (Topology.IsLocallyConstructible.compl (isLocallyConstructible_eq_section q (s j) (s k) (hs j) (hs k) (hfp k) (hqc k)))
   · exact IsLocallyConstructible.univ
 
 /-- The level sets of the weighted fibre sum of `i ≫ q` are locally constructible when `i` is an
@@ -345,10 +347,10 @@ is therefore the finite sum over the sections of `F` composed with the section, 
 that section passes first; each summand has locally constructible level sets and finitely many
 values. -/
 private theorem isLocallyConstructible_levelSet_of_sections
-    {A Z V : Scheme.{u}} (i : A ⟶ Z) (q : Z ⟶ V)
-    [IsImmersion i] [LocallyOfFinitePresentation i] [QuasiCompact i]
+    {A Z V : AlgebraicGeometry.Scheme.{u}} (i : A ⟶ Z) (q : Z ⟶ V)
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.LocallyOfFinitePresentation i] [AlgebraicGeometry.QuasiCompact i]
     {m : ℕ} (s : Fin m → (V ⟶ Z)) (hs : ∀ j, s j ≫ q = 𝟙 V)
-    (hfp : ∀ j, LocallyOfFinitePresentation (s j)) (hqc : ∀ j, QuasiCompact (s j))
+    (hfp : ∀ j, AlgebraicGeometry.LocallyOfFinitePresentation (s j)) (hqc : ∀ j, AlgebraicGeometry.QuasiCompact (s j))
     (hcover : ∀ z : Z, ∃ j, z ∈ Set.range (s j))
     {w : A → ℤ} (hlevel : ∀ k : ℤ, IsLocallyConstructible {x : A | w x = k})
     (hwrange : (Set.range w).Finite) (n : ℤ) :
@@ -377,7 +379,7 @@ private theorem isLocallyConstructible_levelSet_of_sections
     exact ⟨j, by rw [← hy, hsbase j y]⟩
   have hrescomp : ∀ x : A, IsIso ((i ≫ q).residueFieldMap x) := by
     intro x
-    rw [Scheme.residueFieldMap_comp]
+    rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
     exact IsIso.comp_isIso' (hresq (i x)) (hresi x)
   have hkey : ∀ y : V, separableDegreeWeightedFiberSum (i ≫ q) w y =
       ∑ j, (firstSectionLocus (fun k ↦ ⇑(s k)) j).indicator (fun y' ↦ F ((s j) y')) y := by
@@ -411,8 +413,8 @@ private theorem isLocallyConstructible_levelSet_of_sections
 /-- The preimage of a level set of a weighted fibre sum under the base change map of a pullback
 square is the level set of the weighted fibre sum of the base change. -/
 private theorem preimage_levelSet_separableDegreeWeightedFiberSum
-    {U U' V V' : Scheme.{u}} (f : U ⟶ V) (h : U' ⟶ U) (f' : U' ⟶ V') (g : V' ⟶ V)
-    (sq : IsPullback h f' f g) [LocallyQuasiFinite f] [QuasiCompact f] (w : U → ℤ) (n : ℤ) :
+    {U U' V V' : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ V) (h : U' ⟶ U) (f' : U' ⟶ V') (g : V' ⟶ V)
+    (sq : IsPullback h f' f g) [AlgebraicGeometry.LocallyQuasiFinite f] [AlgebraicGeometry.QuasiCompact f] (w : U → ℤ) (n : ℤ) :
     g ⁻¹' {y : V | separableDegreeWeightedFiberSum f w y = n} =
       {y : V' | separableDegreeWeightedFiberSum f' (w ∘ h) y = n} := by
   ext y
@@ -432,8 +434,8 @@ constructibility descends along that base change because the weighted fibre sum 
 ([Stacks, Tag 0F39]) and the base change is surjective, quasi-compact and locally of finite
 presentation ([Stacks, Tag 054K]). -/
 private theorem isLocallyConstructible_levelSet_of_isAffine
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffine X] [IsAffine Y]
-    [LocallyQuasiFinite f] [LocallyOfFinitePresentation f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+    [AlgebraicGeometry.LocallyQuasiFinite f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     {w : X → ℤ} (hlevel : ∀ k : ℤ, IsLocallyConstructible {x : X | w x = k}) (n : ℤ) :
     IsLocallyConstructible {y : Y | separableDegreeWeightedFiberSum f w y = n} := by
   obtain ⟨T, j, p, hj, hjqc, hp, hfac⟩ :=
@@ -442,7 +444,7 @@ private theorem isLocallyConstructible_levelSet_of_isAffine
   let := hj
   let := hjqc
   let := hp
-  have : IsAffine T := isAffine_of_isAffineHom p
+  have : AlgebraicGeometry.IsAffine T := AlgebraicGeometry.isAffine_of_isAffineHom p
   obtain ⟨Y', g, hgsurj, hgflf, -, -, Z, q, i₀, hi₀, hi₀q, hqflf, m, s, hsprop, hcov⟩ :=
     Stacks.Morphisms.exists_finiteLocallyFree_cover_closedImmersion p
   let := hgsurj
@@ -450,27 +452,27 @@ private theorem isLocallyConstructible_levelSet_of_isAffine
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation g).mp hgflf
   let := hgfin
   let := hgfp
-  have : IsAffine Y' := isAffine_of_isAffineHom g
+  have : AlgebraicGeometry.IsAffine Y' := AlgebraicGeometry.isAffine_of_isAffineHom g
   obtain ⟨hqfin, -, hqfp⟩ :=
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation q).mp hqflf
   let := hqfin
   let := hqfp
-  have : IsAffine Z := isAffine_of_isAffineHom q
+  have : AlgebraicGeometry.IsAffine Z := AlgebraicGeometry.isAffine_of_isAffineHom q
   let := hi₀
-  have : IsAffine (pullback (j ≫ p) g) := isAffine_of_isAffineHom (pullback.fst (j ≫ p) g)
-  have : IsOpenImmersion (baseChangeFactor j p g) :=
+  have : AlgebraicGeometry.IsAffine (Limits.pullback (j ≫ p) g) := AlgebraicGeometry.isAffine_of_isAffineHom (pullback.fst (j ≫ p) g)
+  have : AlgebraicGeometry.IsOpenImmersion (baseChangeFactor j p g) :=
     MorphismProperty.of_isPullback (isPullback_baseChangeFactor j p g) hj
   have hcomp : (baseChangeFactor j p g ≫ i₀) ≫ q = pullback.snd (j ≫ p) g := by
     rw [Category.assoc, hi₀q, baseChangeFactor_snd]
-  have : LocallyOfFinitePresentation ((baseChangeFactor j p g ≫ i₀) ≫ q) := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((baseChangeFactor j p g ≫ i₀) ≫ q) := by
     rw [hcomp]
     infer_instance
-  have : LocallyOfFinitePresentation (baseChangeFactor j p g ≫ i₀) :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (baseChangeFactor j p g ≫ i₀) :=
     locallyOfFinitePresentation_of_comp (baseChangeFactor j p g ≫ i₀) q
   have hsq : ∀ k, s k ≫ q = 𝟙 Y' := fun k ↦ (hsprop k).2
-  have hsfp : ∀ k, LocallyOfFinitePresentation (s k) := by
+  have hsfp : ∀ k, AlgebraicGeometry.LocallyOfFinitePresentation (s k) := by
     intro k
-    have : LocallyOfFinitePresentation (s k ≫ q) := by
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (s k ≫ q) := by
       rw [hsq k]
       infer_instance
     exact locallyOfFinitePresentation_of_comp (s k) q
@@ -520,7 +522,7 @@ their union and to their intersection have weighted fibre sums related by inclus
 Both sides are sums of the terms of the weighted fibre sum of `f` over the four sets, and those
 terms are supported on the fibre, which is finite. -/
 private theorem separableDegreeWeightedFiberSum_restrict_sup_add_inf
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyQuasiFinite f] [QuasiCompact f] (w : X → ℤ)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyQuasiFinite f] [AlgebraicGeometry.QuasiCompact f] (w : X → ℤ)
     (U V : X.Opens) (y : Y) :
     separableDegreeWeightedFiberSum ((U ⊔ V).ι ≫ f) (w ∘ (U ⊔ V).ι) y +
         separableDegreeWeightedFiberSum ((U ⊓ V).ι ≫ f) (w ∘ (U ⊓ V).ι) y =
@@ -539,7 +541,7 @@ private theorem separableDegreeWeightedFiberSum_restrict_sup_add_inf
 /-- The weighted fibre sum of the restriction of a weight to the whole source is the weighted
 fibre sum itself. -/
 private theorem separableDegreeWeightedFiberSum_restrict_top
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) (y : Y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (w : X → ℤ) (y : Y) :
     separableDegreeWeightedFiberSum ((⊤ : X.Opens).ι ≫ f) (w ∘ (⊤ : X.Opens).ι) y =
       separableDegreeWeightedFiberSum f w y := by
   rw [← finsum_mem_separableDegreeWeightedFiberTerm f ⊤ w y,
@@ -556,19 +558,19 @@ inclusion-exclusion identity for the weighted fibre sums of the restrictions.  E
 functions appearing there takes finitely many values, because the source is quasi-compact and
 their level sets are already known to be locally constructible. -/
 private theorem isLocallyConstructible_levelSet_of_isAffine_target
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffine Y] [LocallyQuasiFinite f]
-    [LocallyOfFinitePresentation f] [QuasiCompact f] [QuasiSeparated f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.LocallyQuasiFinite f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     {w : X → ℤ} (hlevel : ∀ k : ℤ, IsLocallyConstructible {x : X | w x = k}) (n : ℤ) :
     IsLocallyConstructible {y : Y | separableDegreeWeightedFiberSum f w y = n} := by
-  have : CompactSpace X := (quasiCompact_iff_compactSpace f).1 inferInstance
-  have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-  have haffine : ∀ W : X.Opens, IsAffineOpen W → ∀ k : ℤ, IsLocallyConstructible
+  have : CompactSpace X := (AlgebraicGeometry.quasiCompact_iff_compactSpace f).1 inferInstance
+  have : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
+  have haffine : ∀ W : X.Opens, AlgebraicGeometry.IsAffineOpen W → ∀ k : ℤ, IsLocallyConstructible
       {y : Y | separableDegreeWeightedFiberSum (W.ι ≫ f) (w ∘ W.ι) y = k} := by
     intro W hW k
-    have : IsAffine W.toScheme := hW
+    have : AlgebraicGeometry.IsAffine W.toScheme := hW
     exact isLocallyConstructible_levelSet_of_isAffine (W.ι ≫ f)
       (fun l ↦ isLocallyConstructible_preimage W.ι (hlevel l)) k
-  have hsup : ∀ U V : X.Opens, IsCompact (U : Set X) → IsAffineOpen V →
+  have hsup : ∀ U V : X.Opens, IsCompact (U : Set X) → AlgebraicGeometry.IsAffineOpen V →
       (∀ k : ℤ, IsLocallyConstructible
         {y : Y | separableDegreeWeightedFiberSum (U.ι ≫ f) (w ∘ U.ι) y = k}) →
       (∀ k : ℤ, IsLocallyConstructible
@@ -616,7 +618,7 @@ a weighting, by [Stacks, Tag 0F3B], while the weighted fibre sum commutes with t
 [Stacks, Tag 0F39]. -/
 @[stacks 0F3H]
 theorem isLocallyConstructible_separableDegreeWeightedFiberSum_levelSet
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyQuasiFinite f] (hf : FinitePresentation f)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyQuasiFinite f] (hf : FinitePresentation f)
     (w : X → ℤ) (hw : IsWeighting f w) (n : ℤ) :
     Topology.IsLocallyConstructible
       {y : Y | separableDegreeWeightedFiberSum f w y = n} := by
@@ -627,9 +629,9 @@ theorem isLocallyConstructible_separableDegreeWeightedFiberSum_levelSet
   have hlevel : ∀ k : ℤ, IsLocallyConstructible {x : X | w x = k} := fun k ↦
     isLocallyConstructible_weighting_levelSet hw k
   refine (isLocallyConstructible_iff_forall_affineOpens _).mpr fun U ↦ ?_
-  have : IsAffine U.val.toScheme := U.property
+  have : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
   have hsq : IsPullback (f ⁻¹ᵁ U.val).ι (f ∣_ U.val) f U.val.ι :=
-    (isPullback_morphismRestrict f U.val).flip
+    (AlgebraicGeometry.isPullback_morphismRestrict f U.val).flip
   have hlocal := isLocallyConstructible_levelSet_of_isAffine_target (f ∣_ U.val)
     (w := w ∘ (f ⁻¹ᵁ U.val).ι)
     (fun k ↦ isLocallyConstructible_preimage (f ⁻¹ᵁ U.val).ι (hlevel k)) n
@@ -641,3 +643,4 @@ theorem isLocallyConstructible_separableDegreeWeightedFiberSum_levelSet
 end AlgebraicGeometry
 
 end
+end Stacks

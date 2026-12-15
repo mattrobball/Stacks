@@ -56,119 +56,119 @@ local instance : IsScalarTower R K 𝓚 :=
 
 /-- A morphism of schemes of the site which is proper as a morphism of algebraic spaces is proper
 as a morphism of schemes. -/
-theorem isProper_of_space_isProper {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
-    {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U)
-    (h : Space.IsProper B integerBase hZ (yoneda.map g)) :
-    IsProper ((BigFppfOver.toScheme B integerBase hZ).map g) := by
+theorem isProper_of_space_isProper {B : AlgebraicGeometry.BigFppfSite.{u}} {hZ : B.Contains AlgebraicGeometry.integerBase}
+    {T U : AlgebraicGeometry.BigFppfOver B AlgebraicGeometry.integerBase hZ} (g : T ⟶ U)
+    (h : AlgebraicGeometry.Space.IsProper B AlgebraicGeometry.integerBase hZ (yoneda.map g)) :
+    IsProper ((AlgebraicGeometry.BigFppfOver.toScheme B AlgebraicGeometry.integerBase hZ).map g) := by
   have : (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B integerBase hZ)).IsStableUnderBaseChange :=
+      (AlgebraicGeometry.BigFppfOver.toScheme B AlgebraicGeometry.integerBase hZ)).IsStableUnderBaseChange :=
     ⟨fun hsq hg ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (P := @_root_.AlgebraicGeometry.IsProper)
-      (hsq.map (BigFppfOver.toScheme B integerBase hZ)) hg⟩
+      (hsq.map (AlgebraicGeometry.BigFppfOver.toScheme B AlgebraicGeometry.integerBase hZ)) hg⟩
   exact (MorphismProperty.relative_map_iff (F := yoneda)
     (P := MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B integerBase hZ))).mp
-    ((Space.presheaf_isProper_iff B integerBase hZ (yoneda.map g)
-      (isAlgebraicSpace_yoneda B integerBase hZ _) (isAlgebraicSpace_yoneda B integerBase hZ _)
+      (AlgebraicGeometry.BigFppfOver.toScheme B AlgebraicGeometry.integerBase hZ))).mp
+    ((AlgebraicGeometry.Space.presheaf_isProper_iff B AlgebraicGeometry.integerBase hZ (yoneda.map g)
+      (AlgebraicGeometry.isAlgebraicSpace_yoneda B AlgebraicGeometry.integerBase hZ _) (AlgebraicGeometry.isAlgebraicSpace_yoneda B AlgebraicGeometry.integerBase hZ _)
       (Functor.relativelyRepresentable.map yoneda g)).mp h)
 
 /-- **The base change of a stable family of curves with generic fibre `C` to the completion is a
 nodal model of `C_{K^}`.** -/
-theorem hasSemistableReduction_adicCompletion_of_isStableCurveFamily (B : BigFppfSite.{u})
-    (hZ : B.Contains integerBase) (hR : B.Contains (Spec (.of R))) {C : Scheme.{u}}
-    (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c] [IsProper c] (hc : IsProjective c)
+theorem hasSemistableReduction_adicCompletion_of_isStableCurveFamily (B : AlgebraicGeometry.BigFppfSite.{u})
+    (hZ : B.Contains AlgebraicGeometry.integerBase) (hR : B.Contains (Spec (.of R))) {C : Scheme.{u}}
+    (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c] [IsProper c] (hc : AlgebraicGeometry.IsProjective c)
     [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)]
-    (F : CurveFamily B hZ) (ψ : F.base ≅ integerSiteObject B hZ hR)
-    (φ : @curveFamilyOfScheme K _ (Over.mk c) hc.isProper B hZ
+    (F : AlgebraicGeometry.CurveFamily B hZ) (ψ : F.base ≅ AlgebraicGeometry.integerSiteObject B hZ hR)
+    (φ : @AlgebraicGeometry.curveFamilyOfScheme K _ (Over.mk c) hc.isProper B hZ
       (contains_spec_of_isFractionRing hR)
-      (IsCurve.topologicalKrullDim_eq_one (k := K) (f := c)).le ⟶ F)
-    (hφ : φ.baseMap ≫ ψ.hom = integerSiteMap B hZ (contains_spec_of_isFractionRing hR) hR (gR))
-    (hF : IsStableCurveFamily B hZ F) :
-    HasSemistableReduction 𝓡 (pullback.snd c (gK)) (IsProjective.pullback_snd (gK) hc) := by
+      (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := K) (f := c)).le ⟶ F)
+    (hφ : φ.baseMap ≫ ψ.hom = AlgebraicGeometry.integerSiteMap B hZ (contains_spec_of_isFractionRing hR) hR (gR))
+    (hF : AlgebraicGeometry.IsStableCurveFamily B hZ F) :
+    HasSemistableReduction 𝓡 (pullback.snd c (gK)) (AlgebraicGeometry.IsProjective.pullback_snd (gK) hc) := by
   have hK : B.Contains (Spec (.of K)) := contains_spec_of_isFractionRing hR
   have hΛ : B.Contains (Spec (.of 𝓡)) :=
-    BigFppfSite.contains_spec_adicCompletion B hR (maximalIdeal R)
-  let w : integerSiteObject B hZ hΛ ⟶ F.base := integerSiteMap B hZ hΛ hR (gΛ) ≫ ψ.inv
-  obtain ⟨Q, qQ, r, hrQ⟩ := CurveFamily.exists_isPullback_schemeSpace_of_isAdicComplete 𝓡 hΛ hF w
-  have hprop : IsProper ((BigFppfOver.toScheme B integerBase hZ).map qQ) :=
+    AlgebraicGeometry.BigFppfSite.contains_spec_adicCompletion B hR (maximalIdeal R)
+  let w : AlgebraicGeometry.integerSiteObject B hZ hΛ ⟶ F.base := AlgebraicGeometry.integerSiteMap B hZ hΛ hR (gΛ) ≫ ψ.inv
+  obtain ⟨Q, qQ, r, hrQ⟩ := AlgebraicGeometry.CurveFamily.exists_isPullback_schemeSpace_of_isAdicComplete 𝓡 hΛ hF w
+  have hprop : IsProper ((AlgebraicGeometry.BigFppfOver.toScheme B AlgebraicGeometry.integerBase hZ).map qQ) :=
     isProper_of_space_isProper qQ
-      ((Space.isProper_isStableUnderBaseChange B integerBase hZ).of_isPullback hrQ F.proper)
-  have hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map qQ) :=
-    (Space.holdsOnEveryEtaleChart_yoneda_map_iff B integerBase hZ
-      Flat.isEtaleLocalOnSourceAndTarget qQ).1
-      ((Space.isFlat_isStableUnderBaseChange B integerBase hZ).of_isPullback hrQ F.flat)
+      ((AlgebraicGeometry.Space.isProper_isStableUnderBaseChange B AlgebraicGeometry.integerBase hZ).of_isPullback hrQ F.proper)
+  have hflat : Flat ((AlgebraicGeometry.BigFppfOver.toScheme B AlgebraicGeometry.integerBase hZ).map qQ) :=
+    (AlgebraicGeometry.Space.holdsOnEveryEtaleChart_yoneda_map_iff B AlgebraicGeometry.integerBase hZ
+      AlgebraicGeometry.Flat.isEtaleLocalOnSourceAndTarget qQ).1
+      ((AlgebraicGeometry.Space.isFlat_isStableUnderBaseChange B AlgebraicGeometry.integerBase hZ).of_isPullback hrQ F.flat)
   have hnod :
-      IsAtWorstNodalOfRelativeDimensionOne ((BigFppfOver.toScheme B integerBase hZ).map qQ) :=
-    (Space.holdsOnEveryEtaleChart_yoneda_map_iff B integerBase hZ
-      isAtWorstNodalOfRelativeDimensionOne_isEtaleLocalOnSourceAndTarget qQ).1
-      ((Space.isAtWorstNodalOfRelativeDimensionOne_isStableUnderBaseChange B integerBase hZ
+      AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne ((AlgebraicGeometry.BigFppfOver.toScheme B AlgebraicGeometry.integerBase hZ).map qQ) :=
+    (AlgebraicGeometry.Space.holdsOnEveryEtaleChart_yoneda_map_iff B AlgebraicGeometry.integerBase hZ
+      AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_isEtaleLocalOnSourceAndTarget qQ).1
+      ((AlgebraicGeometry.Space.isAtWorstNodalOfRelativeDimensionOne_isStableUnderBaseChange B AlgebraicGeometry.integerBase hZ
         ).of_isPullback hrQ hF.1.1)
   have hK' : B.Contains (Spec (.of 𝓚)) := contains_spec_of_isFractionRing (R := 𝓡) hΛ
-  have hC : B.Contains C := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact c hK
-  have hC' : B.Contains (pullback c (gK)) :=
-    Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (pullback.snd c (gK)) hK'
-  have S1 := isPullback_schemeSpaceMap_integerSiteMap (B := B) (hZ := hZ) (hP := hC') (hQ := hC)
+  have hC : B.Contains C := AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact c hK
+  have hC' : B.Contains (Limits.pullback c (gK)) :=
+    AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (pullback.snd c (gK)) hK'
+  have S1 := AlgebraicGeometry.isPullback_schemeSpaceMap_integerSiteMap (B := B) (hZ := hZ) (hP := hC') (hQ := hC)
     (hR := hK') (hW := hK) (IsPullback.of_hasPullback c (gK))
   have hcart := φ.cartesian
-  change IsPullback φ.totalMap (schemeSpaceMap (integerSiteMap B hZ hC hK c)) F.toBase
-    (schemeSpaceMap φ.baseMap) at hcart
-  have hbase : φ.baseMap = integerSiteMap B hZ hK hR (gR) ≫ ψ.inv := (Iso.eq_comp_inv ψ).2 hφ
-  have hbot : integerSiteMap B hZ hK' hK (gK) ≫ φ.baseMap =
-      integerSiteMap B hZ hK' hΛ (gΛK) ≫ w := by
-    calc integerSiteMap B hZ hK' hK (gK) ≫ φ.baseMap
-        = integerSiteMap B hZ hK' hK (gK) ≫ (integerSiteMap B hZ hK hR (gR) ≫ ψ.inv) := by
+  change IsPullback φ.totalMap (AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ hC hK c)) F.toBase
+    (AlgebraicGeometry.schemeSpaceMap φ.baseMap) at hcart
+  have hbase : φ.baseMap = AlgebraicGeometry.integerSiteMap B hZ hK hR (gR) ≫ ψ.inv := (Iso.eq_comp_inv ψ).2 hφ
+  have hbot : AlgebraicGeometry.integerSiteMap B hZ hK' hK (gK) ≫ φ.baseMap =
+      AlgebraicGeometry.integerSiteMap B hZ hK' hΛ (gΛK) ≫ w := by
+    calc AlgebraicGeometry.integerSiteMap B hZ hK' hK (gK) ≫ φ.baseMap
+        = AlgebraicGeometry.integerSiteMap B hZ hK' hK (gK) ≫ (AlgebraicGeometry.integerSiteMap B hZ hK hR (gR) ≫ ψ.inv) := by
           rw [hbase]
-      _ = integerSiteMap B hZ hK' hR ((gK) ≫ (gR)) ≫ ψ.inv := by
-          rw [← Category.assoc, integerSiteMap_comp]
-      _ = integerSiteMap B hZ hK' hR ((gΛK) ≫ (gΛ)) ≫ ψ.inv := by
+      _ = AlgebraicGeometry.integerSiteMap B hZ hK' hR ((gK) ≫ (gR)) ≫ ψ.inv := by
+          rw [← Category.assoc, AlgebraicGeometry.integerSiteMap_comp]
+      _ = AlgebraicGeometry.integerSiteMap B hZ hK' hR ((gΛK) ≫ (gΛ)) ≫ ψ.inv := by
           rw [spec_map_algebraMap_comp_adicCompletion]
-      _ = integerSiteMap B hZ hK' hΛ (gΛK) ≫ w := by
-          rw [← integerSiteMap_comp (hT' := hΛ), Category.assoc]
-  have hbot' : schemeSpaceMap (integerSiteMap B hZ hK' hK (gK)) ≫ schemeSpaceMap φ.baseMap =
-      schemeSpaceMap (integerSiteMap B hZ hK' hΛ (gΛK)) ≫ schemeSpaceMap w := by
-    change (schemeSpaceFunctor B integerBase hZ).map _ ≫ (schemeSpaceFunctor B integerBase hZ).map _
-      = (schemeSpaceFunctor B integerBase hZ).map _ ≫ (schemeSpaceFunctor B integerBase hZ).map _
-    have := congrArg (fun f => (schemeSpaceFunctor B integerBase hZ).map f) hbot
+      _ = AlgebraicGeometry.integerSiteMap B hZ hK' hΛ (gΛK) ≫ w := by
+          rw [← AlgebraicGeometry.integerSiteMap_comp (hT' := hΛ), Category.assoc]
+  have hbot' : AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ hK' hK (gK)) ≫ AlgebraicGeometry.schemeSpaceMap φ.baseMap =
+      AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ hK' hΛ (gΛK)) ≫ AlgebraicGeometry.schemeSpaceMap w := by
+    change (AlgebraicGeometry.schemeSpaceFunctor B AlgebraicGeometry.integerBase hZ).map _ ≫ (AlgebraicGeometry.schemeSpaceFunctor B AlgebraicGeometry.integerBase hZ).map _
+      = (AlgebraicGeometry.schemeSpaceFunctor B AlgebraicGeometry.integerBase hZ).map _ ≫ (AlgebraicGeometry.schemeSpaceFunctor B AlgebraicGeometry.integerBase hZ).map _
+    have := congrArg (fun f => (AlgebraicGeometry.schemeSpaceFunctor B AlgebraicGeometry.integerBase hZ).map f) hbot
     simp only [Functor.map_comp] at this
     exact this
   have hbig := S1.paste_horiz hcart
   rw [hbot'] at hbig
-  let lsp := hrQ.lift (schemeSpaceMap (integerSiteMap B hZ hC' hC (pullback.fst c (gK))) ≫
-      φ.totalMap) (schemeSpaceMap (integerSiteMap B hZ hC' hK' (pullback.snd c (gK))) ≫
-      schemeSpaceMap (integerSiteMap B hZ hK' hΛ (gΛK))) hbig.w
-  have hl : IsPullback lsp (schemeSpaceMap (integerSiteMap B hZ hC' hK' (pullback.snd c (gK))))
-      (schemeSpaceMap qQ) (schemeSpaceMap (integerSiteMap B hZ hK' hΛ (gΛK))) :=
+  let lsp := hrQ.lift (AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ hC' hC (pullback.fst c (gK))) ≫
+      φ.totalMap) (AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ hC' hK' (pullback.snd c (gK))) ≫
+      AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ hK' hΛ (gΛK))) hbig.w
+  have hl : IsPullback lsp (AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ hC' hK' (pullback.snd c (gK))))
+      (AlgebraicGeometry.schemeSpaceMap qQ) (AlgebraicGeometry.schemeSpaceMap (AlgebraicGeometry.integerSiteMap B hZ hK' hΛ (gΛK))) :=
     IsPullback.of_right (by rw [hrQ.lift_fst]; exact hbig) (hrQ.lift_snd _ _ _) hrQ
-  let hff := schemeSpaceFunctorFullyFaithful B (S := integerBase) hZ
+  let hff := AlgebraicGeometry.schemeSpaceFunctorFullyFaithful B (S := AlgebraicGeometry.integerBase) hZ
   let lsite := hff.preimage lsp
-  have hlsite : schemeSpaceMap lsite = lsp := hff.map_preimage lsp
-  have hsite : IsPullback lsite (integerSiteMap B hZ hC' hK' (pullback.snd c (gK))) qQ
-      (integerSiteMap B hZ hK' hΛ (gΛK)) := by
-    refine IsPullback.of_map (schemeSpaceFunctor B integerBase hZ) ?_ ?_
+  have hlsite : AlgebraicGeometry.schemeSpaceMap lsite = lsp := hff.map_preimage lsp
+  have hsite : IsPullback lsite (AlgebraicGeometry.integerSiteMap B hZ hC' hK' (pullback.snd c (gK))) qQ
+      (AlgebraicGeometry.integerSiteMap B hZ hK' hΛ (gΛK)) := by
+    refine IsPullback.of_map (AlgebraicGeometry.schemeSpaceFunctor B AlgebraicGeometry.integerBase hZ) ?_ ?_
     · apply hff.map_injective
-      change schemeSpaceMap (lsite ≫ qQ) = schemeSpaceMap (_ ≫ _)
-      rw [schemeSpaceMap_comp, schemeSpaceMap_comp, hlsite]
+      change AlgebraicGeometry.schemeSpaceMap (lsite ≫ qQ) = AlgebraicGeometry.schemeSpaceMap (_ ≫ _)
+      rw [AlgebraicGeometry.schemeSpaceMap_comp, AlgebraicGeometry.schemeSpaceMap_comp, hlsite]
       exact hl.w
-    · change IsPullback (schemeSpaceMap lsite) _ _ _
+    · change IsPullback (AlgebraicGeometry.schemeSpaceMap lsite) _ _ _
       rw [hlsite]
       exact hl
-  have hsch : IsPullback ((BigFppfOver.toScheme B integerBase hZ).map lsite)
-      (pullback.snd c (gK)) ((BigFppfOver.toScheme B integerBase hZ).map qQ) (gΛK) :=
-    hsite.map (BigFppfOver.toScheme B integerBase hZ)
+  have hsch : IsPullback ((AlgebraicGeometry.BigFppfOver.toScheme B AlgebraicGeometry.integerBase hZ).map lsite)
+      (pullback.snd c (gK)) ((AlgebraicGeometry.BigFppfOver.toScheme B AlgebraicGeometry.integerBase hZ).map qQ) (gΛK) :=
+    hsite.map (AlgebraicGeometry.BigFppfOver.toScheme B AlgebraicGeometry.integerBase hZ)
   have := hprop
   have := hflat
-  exact ⟨(BigFppfOver.toScheme B integerBase hZ).obj Q,
-    ((BigFppfOver.toScheme B integerBase hZ).map qQ : _ ⟶ Spec (.of 𝓡)), hsch.isoPullback,
+  exact ⟨(AlgebraicGeometry.BigFppfOver.toScheme B AlgebraicGeometry.integerBase hZ).obj Q,
+    ((AlgebraicGeometry.BigFppfOver.toScheme B AlgebraicGeometry.integerBase hZ).map qQ : _ ⟶ Spec (.of 𝓡)), hsch.isoPullback,
     ⟨hflat, hprop.toLocallyOfFiniteType,
-      (inferInstance : QuasiCompact ((BigFppfOver.toScheme B integerBase hZ).map qQ)),
+      (inferInstance : QuasiCompact ((AlgebraicGeometry.BigFppfOver.toScheme B AlgebraicGeometry.integerBase hZ).map qQ)),
       hsch.isoPullback_hom_snd⟩, hprop, hnod⟩
 
 /-- A morphism to the spectrum of a field which is at-worst-nodal of relative dimension one has
 at-worst-nodal singularities over the field. -/
 theorem hasAtWorstNodalSingularities_of_isAtWorstNodal {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (hf : IsAtWorstNodalOfRelativeDimensionOne f) :
+    (f : X ⟶ Spec (.of k)) (hf : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f) :
     letI : X.Over (Spec (.of k)) := ⟨f⟩
     Stacks.Curves.HasAtWorstNodalSingularities k X := by
   let : X.Over (Spec (.of k)) := ⟨f⟩
@@ -177,8 +177,8 @@ theorem hasAtWorstNodalSingularities_of_isAtWorstNodal {k : Type u} [Field k] {X
   have hsurj : Function.Surjective (RingHom.id k) := fun x => ⟨x, rfl⟩
   have hiso : IsIso ((Spec (.of k)).descResidueField
       (Scheme.stalkClosedPointTo (Spec.map (CommRingCat.ofHom (RingHom.id k))))) :=
-    isIso_descResidueField_of_surjective (RingHom.id k) hsurj
-  obtain ⟨E, -, hE⟩ := exists_iso_fiber_pullback_of_isIso_descResidueField f
+    AlgebraicGeometry.isIso_descResidueField_of_surjective (RingHom.id k) hsurj
+  obtain ⟨E, -, hE⟩ := AlgebraicGeometry.exists_iso_fiber_pullback_of_isIso_descResidueField f
     (Spec.map (CommRingCat.ofHom (RingHom.id k)))
   obtain ⟨-, hlfp, hfib⟩ := (Stacks.Curves.hasAtWorstNodalFibresOfDimensionOne_iff f).mpr hf
   have : LocallyOfFinitePresentation f := hlfp
@@ -196,7 +196,7 @@ theorem hasAtWorstNodalSingularities_of_isAtWorstNodal {k : Type u} [Field k] {X
       Spec (.of ((Spec (.of k)).residueField
         ((Spec.map (CommRingCat.ofHom (RingHom.id k))) (IsLocalRing.closedPoint k)))) :=
     f.fiberToSpecResidueField _
-  have : LocallyOfFiniteType f₁ := Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField f _
+  have : LocallyOfFiniteType f₁ := AlgebraicGeometry.Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField f _
   let ψ : CommRingCat.of k ⟶ CommRingCat.of ((Spec (.of k)).residueField
       ((Spec.map (CommRingCat.ofHom (RingHom.id k))) (IsLocalRing.closedPoint k))) :=
     inv ((Spec (.of k)).descResidueField
@@ -208,7 +208,7 @@ theorem hasAtWorstNodalSingularities_of_isAtWorstNodal {k : Type u} [Field k] {X
       rw [← hE, Category.assoc, Category.assoc, ← Spec.map_comp, IsIso.inv_hom_id, Spec.map_id,
         Category.comp_id, Iso.inv_hom_id_assoc]) hnod
   have hdim₂ : topologicalKrullDim
-      (pullback f (Spec.map (CommRingCat.ofHom (RingHom.id k))) : Scheme.{u}) = 1 := by
+      (Limits.pullback f (Spec.map (CommRingCat.ofHom (RingHom.id k))) : Scheme.{u}) = 1 := by
     rw [← (Scheme.homeoOfIso E).isHomeomorph.topologicalKrullDim_eq]
     exact hdim
   refine Stacks.Curves.hasAtWorstNodalSingularities_of_isIso
@@ -221,36 +221,36 @@ theorem hasAtWorstNodalSingularities_of_isAtWorstNodal {k : Type u} [Field k] {X
 over the fraction field `K` of a discrete valuation ring `R`, with `H⁰(C, 𝒪_C) = K`. If `C` is the
 generic fibre of a stable family of curves `F` over `R` — a morphism of families of curves from
 `C ⟶ Spec K` to `F` lying over `Spec K ⟶ Spec R` — then `C` has semistable reduction. -/
-theorem hasSemistableReduction_of_isStableCurveFamily (B : BigFppfSite.{u})
-    (hZ : B.Contains integerBase) (hR : B.Contains (Spec (.of R))) {C : Scheme.{u}}
-    (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c] (hc : IsProjective c)
+theorem hasSemistableReduction_of_isStableCurveFamily (B : AlgebraicGeometry.BigFppfSite.{u})
+    (hZ : B.Contains AlgebraicGeometry.integerBase) (hR : B.Contains (Spec (.of R))) {C : Scheme.{u}}
+    (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c] (hc : AlgebraicGeometry.IsProjective c)
     [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)]
-    (F : CurveFamily B hZ) (ψ : F.base ≅ integerSiteObject B hZ hR)
-    (φ : @curveFamilyOfScheme K _ (Over.mk c) hc.isProper B hZ
+    (F : AlgebraicGeometry.CurveFamily B hZ) (ψ : F.base ≅ AlgebraicGeometry.integerSiteObject B hZ hR)
+    (φ : @AlgebraicGeometry.curveFamilyOfScheme K _ (Over.mk c) hc.isProper B hZ
       (contains_spec_of_isFractionRing hR)
-      (IsCurve.topologicalKrullDim_eq_one (k := K) (f := c)).le ⟶ F)
-    (hφ : φ.baseMap ≫ ψ.hom = integerSiteMap B hZ (contains_spec_of_isFractionRing hR) hR (gR))
-    (hF : IsStableCurveFamily B hZ F) :
+      (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := K) (f := c)).le ⟶ F)
+    (hφ : φ.baseMap ≫ ψ.hom = AlgebraicGeometry.integerSiteMap B hZ (contains_spec_of_isFractionRing hR) hR (gR))
+    (hF : AlgebraicGeometry.IsStableCurveFamily B hZ F) :
     HasSemistableReduction R c hc := by
   have : IsProper c := hc.isProper
   have hss := hasSemistableReduction_adicCompletion_of_isStableCurveFamily B hZ hR c hc F ψ φ hφ hF
   have hH : Stacks.HProjective.IsHProjective c :=
-    (isProjective_iff_isProjectiveMorphism_of_isAffine c).mp hc
+    (AlgebraicGeometry.isProjective_iff_isProjectiveMorphism_of_isAffine c).mp hc
   obtain ⟨Y, q, eY, hY⟩ := exists_isMinimalModel (R := R) c hH inferInstance
   obtain ⟨e', hY'⟩ := isMinimalModel_pullback_adicCompletion c hY
   obtain ⟨M, pM, eM, hM, hnM⟩ := exists_isMinimalModel_isAtWorstNodal_of_hasSemistableReduction
-    (R := 𝓡) (pullback.snd c (gK)) (IsProjective.pullback_snd (gK) hc) hss
-  have hnY' : IsAtWorstNodalOfRelativeDimensionOne (pullback.snd q (gΛ)) :=
+    (R := 𝓡) (pullback.snd c (gK)) (AlgebraicGeometry.IsProjective.pullback_snd (gK) hc) hss
+  have hnY' : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne (pullback.snd q (gΛ)) :=
     forall_of_exists_isMinimalModel (R := 𝓡) (pullback.snd c (gK))
-      (IsProjective.pullback_snd (gK) hc) (fun p ↦ IsAtWorstNodalOfRelativeDimensionOne p)
-      (fun φ p hp ↦ isAtWorstNodalOfRelativeDimensionOne_comp_etale p φ.hom hp)
+      (AlgebraicGeometry.IsProjective.pullback_snd (gK) hc) (fun p ↦ AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne p)
+      (fun φ p hp ↦ AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_comp_etale p φ.hom hp)
       (fun _ _ hn ↦ hn) ⟨M, pM, eM, hM, hnM⟩ _ _ e' hY'
-  have hsnd : IsAtWorstNodalOfRelativeDimensionOne (pullback.snd (pullback.snd q (gΛ))
+  have hsnd : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne (pullback.snd (pullback.snd q (gΛ))
       (Spec.map (CommRingCat.ofHom
         (algebraMap 𝓡 (𝓡 ⧸ (maximalIdeal R).map (algebraMap R 𝓡)))))) :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback _ _) hnY'
   have : MorphismProperty.RespectsIso
-      (@IsAtWorstNodalOfRelativeDimensionOne.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne.{u} : MorphismProperty Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have hsq := isPullback_closedFibre_adicCompletion q
   obtain ⟨hflat, hlft, hqc, hce⟩ := hY.isModel
@@ -263,7 +263,7 @@ theorem hasSemistableReduction_of_isStableCurveFamily (B : BigFppfSite.{u})
       π := π, uniformizer := hπ, curveProjective := hY.curveProjective,
       modelProper := hY.isProper }
   have hsq' : IsPullback _ _ S.X_to_R (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k))) := hsq
-  have hS : IsAtWorstNodalOfRelativeDimensionOne S.specialFiberToSpec := by
+  have hS : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne S.specialFiberToSpec := by
     have he : S.specialFiberToSpec = hsq'.isoPullback.inv ≫
         (pullback.snd (pullback.snd q (gΛ)) (Spec.map (CommRingCat.ofHom
           (algebraMap 𝓡 (𝓡 ⧸ (maximalIdeal R).map (algebraMap R 𝓡))))) ≫
@@ -271,10 +271,10 @@ theorem hasSemistableReduction_of_isStableCurveFamily (B : BigFppfSite.{u})
           (𝓡 ⧸ (maximalIdeal R).map (algebraMap R 𝓡))))) :=
       (Iso.eq_inv_comp _).2 (IsPullback.isoPullback_hom_snd hsq')
     have h₂ := (MorphismProperty.cancel_right_of_respectsIso
-      (@IsAtWorstNodalOfRelativeDimensionOne.{u}) _ (Spec.map (CommRingCat.ofHom
+      (@AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne.{u}) _ (Spec.map (CommRingCat.ofHom
         (algebraMap (R ⧸ maximalIdeal R) (𝓡 ⧸ (maximalIdeal R).map (algebraMap R 𝓡)))))).mpr hsnd
     have h₃ := (MorphismProperty.cancel_left_of_respectsIso
-      (@IsAtWorstNodalOfRelativeDimensionOne.{u}) hsq'.isoPullback.inv _).mpr h₂
+      (@AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne.{u}) hsq'.isoPullback.inv _).mpr h₂
     rw [he]
     exact h₃
   exact ⟨Y, q, eY, hY.isModel, hY.isProper, S.isAtWorstNodalOfRelativeDimensionOne_of_specialFiber

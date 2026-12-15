@@ -86,13 +86,15 @@ on the pure tensors `1 ⊗ m`.
 * [Stacks Project, Tag 06Y5](https://stacks.math.columbia.edu/tag/06Y5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 open CochainComplex.DerivedExtensionScalars
 open scoped TensorProduct ChangeOfRings
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 universe u w
 
@@ -547,3 +549,4 @@ public theorem canonicalBaseChangeComparison_localization
 end RingTheory.TorIndependence
 
 end
+end Stacks

@@ -275,7 +275,7 @@ fibre equals the coefficient, at the image of `v`, of the `r`-cycle of the close
 The hypotheses on the generic point of `V` are not used: they record the situation of the degree
 computation this statement serves, in which `r` is the dimension of the generic fibre. -/
 theorem fiberSubschemeCycle_bot_apply_fiberι {V : Scheme.{u}} (sV : V ⟶ Spec (.of R))
-    [LocallyOfFiniteType sV] [IsIntegral V] {r : ℕ}
+    [LocallyOfFiniteType sV] [AlgebraicGeometry.IsIntegral V] {r : ℕ}
     (ξ : sV.fiber (genericPoint (Spec (.of R))))
     (_hξ : (sV.fiberι (genericPoint (Spec (.of R)))).base ξ = genericPoint V)
     (_hdim : fiberPointDimension sV (genericPoint (Spec (.of R))) ξ = (r : ℤ))

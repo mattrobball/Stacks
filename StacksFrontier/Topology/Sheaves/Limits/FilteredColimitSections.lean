@@ -43,6 +43,7 @@ injective or bijective.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace TopCat Opposite
 
 universe u v w
@@ -513,3 +514,4 @@ lemma hasInjectiveTransitions_of_le
 end DirectedPreorder
 
 end DirectedColimitOfSheaves
+end Stacks

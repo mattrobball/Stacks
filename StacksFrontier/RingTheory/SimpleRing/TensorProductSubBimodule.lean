@@ -26,9 +26,11 @@ factor, i.e. under `LinearMap.rTensor V (LinearMap.mulRight k c)` for every `c :
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 namespace Submodule
+open scoped _root_.Submodule
 
 variable {k D V : Type*} [Field k] [DivisionRing D] [Algebra k D] [AddCommGroup V] [Module k V]
 
@@ -150,3 +152,4 @@ theorem eq_span_inter_range_one_tmul [Algebra.IsCentral k D] (W : Submodule D (D
   exact hker <| (Submodule.mem_bot D).1 <| hbot ▸ Submodule.mem_map_of_mem hx
 
 end Submodule
+end Stacks

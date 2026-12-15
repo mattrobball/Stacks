@@ -51,9 +51,11 @@ coverings produced by the absolute theory enter the slice; it generalizes
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe w u v
 
@@ -73,7 +75,7 @@ theorem Presieve.ofArrows_ulift {C : Type*} [Category C] {X : C} {ι : Type v} (
 
 /-- A V covering remains a V covering when its index type is replaced by its universe lift: the
 family of arrows is unchanged. -/
-theorem IsVCovering.ulift {T : Scheme.{u}} {ι : Type v} {X : ι → Scheme.{u}}
+theorem IsVCovering.ulift {T : AlgebraicGeometry.Scheme.{u}} {ι : Type v} {X : ι → AlgebraicGeometry.Scheme.{u}}
     {f : ∀ i, X i ⟶ T} (hf : IsVCovering X f) :
     IsVCovering (fun j : ULift.{w} ι ↦ X j.down) (fun j ↦ f j.down) := by
   intro U hU
@@ -83,7 +85,7 @@ theorem IsVCovering.ulift {T : Scheme.{u}} {ι : Type v} {X : ι → Scheme.{u}}
 
 /-- A V covering remains a V covering when each of its sources is replaced by an isomorphic
 scheme and each of its members is precomposed with that isomorphism. -/
-theorem IsVCovering.of_iso {T : Scheme.{u}} {I : Type v} {X X' : I → Scheme.{u}}
+theorem IsVCovering.of_iso {T : AlgebraicGeometry.Scheme.{u}} {I : Type v} {X X' : I → AlgebraicGeometry.Scheme.{u}}
     {f : ∀ i, X i ⟶ T} {f' : ∀ i, X' i ⟶ T} (hf : IsVCovering X f)
     (e : ∀ i, X' i ≅ X i) (he : ∀ i, (e i).hom ≫ f i = f' i) :
     IsVCovering X' f' := by
@@ -95,11 +97,11 @@ theorem IsVCovering.of_iso {T : Scheme.{u}} {I : Type v} {X X' : I → Scheme.{u
       h₀ := fun i ↦ (e i).inv
       w₀ := fun i ↦ (congrArg (fun k ↦ (e i).inv ≫ k) (he i).symm).trans
         (Iso.inv_hom_id_assoc (e i) (f i)) }
-  exact ⟨𝒰, hfinite, haffine, hstandard, ⟨s.comp (r.pullback₂ U.ι)⟩⟩
+  exact ⟨𝒰, hfinite, haffine, hstandard, ⟨s.comp ((CategoryTheory.PreZeroHypercover.Hom.pullback₂ (φ := r) U.ι))⟩⟩
 
 namespace ExtendingFunctors
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Objects of `Sch/S` lying over an object of `Sch/S` -/
 
@@ -109,26 +111,26 @@ object `X` of `Sch/S`: its structure morphism is the composite with that of `X`.
 For the inclusion of an open subscheme this is
 `AlgebraicGeometry.ExtendingFunctors.overOpen`. -/
 @[implicit_reducible]
-def overLift (X : Over S) {W : Scheme.{u}} (w : W ⟶ X.left) : Over S := Over.mk (w ≫ X.hom)
+def overLift (X : Over S) {W : AlgebraicGeometry.Scheme.{u}} (w : W ⟶ X.left) : Over S := Over.mk (w ≫ X.hom)
 
 /-- The underlying scheme of `overLift X w` is the source of `w`. -/
 @[simp]
-lemma overLift_left (X : Over S) {W : Scheme.{u}} (w : W ⟶ X.left) :
+lemma overLift_left (X : Over S) {W : AlgebraicGeometry.Scheme.{u}} (w : W ⟶ X.left) :
     (overLift X w).left = W := rfl
 
 /-- The structure morphism of `overLift X w` is `w` followed by the structure morphism of `X`. -/
 @[simp]
-lemma overLift_hom (X : Over S) {W : Scheme.{u}} (w : W ⟶ X.left) :
+lemma overLift_hom (X : Over S) {W : AlgebraicGeometry.Scheme.{u}} (w : W ⟶ X.left) :
     (overLift X w).hom = w ≫ X.hom := rfl
 
 /-- A morphism of schemes into the underlying scheme of an object `X` of `Sch/S`, read as a
 morphism of `Sch/S` with target `X`. -/
 @[implicit_reducible]
-def overLiftι (X : Over S) {W : Scheme.{u}} (w : W ⟶ X.left) : overLift X w ⟶ X := Over.homMk w
+def overLiftι (X : Over S) {W : AlgebraicGeometry.Scheme.{u}} (w : W ⟶ X.left) : overLift X w ⟶ X := Over.homMk w
 
 /-- The underlying morphism of schemes of `overLiftι X w` is `w`. -/
 @[simp]
-lemma overLiftι_left (X : Over S) {W : Scheme.{u}} (w : W ⟶ X.left) :
+lemma overLiftι_left (X : Over S) {W : AlgebraicGeometry.Scheme.{u}} (w : W ⟶ X.left) :
     (overLiftι X w).left = w := rfl
 
 /-- An object of `Sch/S` over `X` is the object attached to the underlying morphism of schemes of
@@ -155,7 +157,7 @@ def IsVSheafOver (G : (Over S)ᵒᵖ ⥤ Type w) : Prop :=
 
 /-- A V covering of the underlying scheme of an object of `Sch/S` lifts to a V covering of that
 object: the underlying family of the lifted family is the given one. -/
-theorem isVCoveringOver_overLiftι {X : Over S} {ι : Type v} {Z : ι → Scheme.{u}}
+theorem isVCoveringOver_overLiftι {X : Over S} {ι : Type v} {Z : ι → AlgebraicGeometry.Scheme.{u}}
     (g : ∀ i, Z i ⟶ X.left) (hg : IsVCovering Z g) :
     IsVCoveringOver (fun i ↦ overLiftι X (g i)) := hg
 
@@ -192,3 +194,4 @@ theorem IsVCoveringOver.of_iso {X : Over S} {ι : Type v} {Y Y' : ι → Over S}
 end ExtendingFunctors
 
 end AlgebraicGeometry
+end Stacks

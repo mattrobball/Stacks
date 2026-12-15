@@ -38,9 +38,11 @@ inseparable.
 
 @[expose] public section
 
+namespace Stacks
 open scoped Pointwise
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 section RamificationHelpers
 
@@ -392,3 +394,4 @@ theorem inertia_fixedSubalgebra_residue_purelyInseparable
     (card_inertia_inertia_and_finSepDegree_eq_one (G := Gal(L/K)) P q).2.2
 
 end IsDiscreteValuationRing
+end Stacks

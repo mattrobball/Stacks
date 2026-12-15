@@ -53,7 +53,7 @@ variable (R : Type u) [CommRing R] (n : ℕ)
 /-- **The coordinate `Tᵢ` as a section of `𝒪(1)`** over an open of `Proj R[T₀, …, Tₙ]`: the
 fraction `Tᵢ / 1`, whose numerator has degree one more than its denominator. -/
 def coordSection (i : Fin (n + 1)) (W : Opens (ProjectiveSpectrum.top (polyGrading R n))) :
-    moduleSections (polyGrading R n) (twistGrading (polyGrading R n) 1) W :=
+    ProjectiveSpectrum.Proj.moduleSections (polyGrading R n) (ProjectiveSpectrum.Proj.twistGrading (polyGrading R n) 1) W :=
   ⟨fun _ => LocalizedModule.mk (MvPolynomial.X i) 1,
     fun x => ⟨W, x.property, 𝟙 _, 0, MvPolynomial.X i, 1,
       mem_integerGrading_natCast (polyGrading R n) (X_mem_one R n i),
@@ -78,23 +78,23 @@ theorem isUnit_mk_X {a : Fin (n + 1)} {x : ProjectiveSpectrum.top (polyGrading R
 /-- Dividing a section of `𝒪(1)` by `Tₐ`, pointwise, on an open contained in `D₊(Tₐ)`. -/
 def divCoordFun (a : Fin (n + 1)) {V : Opens (ProjectiveSpectrum.top (polyGrading R n))}
     (hV : V ≤ ProjectiveSpectrum.basicOpen (polyGrading R n) (MvPolynomial.X a))
-    (t : moduleSections (polyGrading R n) (twistGrading (polyGrading R n) 1) V) (x : V) :
-    ModuleFiber (M := MvPolynomial (Fin (n + 1)) R) (polyGrading R n) x.val :=
+    (t : ProjectiveSpectrum.Proj.moduleSections (polyGrading R n) (ProjectiveSpectrum.Proj.twistGrading (polyGrading R n) 1) V) (x : V) :
+    ProjectiveSpectrum.Proj.ModuleFiber (M := MvPolynomial (Fin (n + 1)) R) (polyGrading R n) x.val :=
   Localization.mk 1 ⟨MvPolynomial.X a, hV x.property⟩ * t.val x
 
 /-- Dividing a section of `𝒪(1)` by `Tₐ` gives a section of `𝒪(0)`. -/
 theorem divCoordFun_mem (a : Fin (n + 1)) {V : Opens (ProjectiveSpectrum.top (polyGrading R n))}
     (hV : V ≤ ProjectiveSpectrum.basicOpen (polyGrading R n) (MvPolynomial.X a))
-    (t : moduleSections (polyGrading R n) (twistGrading (polyGrading R n) 1) V) :
+    (t : ProjectiveSpectrum.Proj.moduleSections (polyGrading R n) (ProjectiveSpectrum.Proj.twistGrading (polyGrading R n) 1) V) :
     divCoordFun R n a hV t ∈
-      moduleSections (polyGrading R n) (twistGrading (polyGrading R n) 0) V := by
+      ProjectiveSpectrum.Proj.moduleSections (polyGrading R n) (ProjectiveSpectrum.Proj.twistGrading (polyGrading R n) 0) V := by
   intro x
   obtain ⟨V', hxV', ιV, k, m, v, hm, hv, hnin, heq⟩ := t.property x
   refine ⟨V', hxV', ιV, 1 + k, m, MvPolynomial.X a * v, ?_,
     SetLike.mul_mem_graded (X_mem_one R n a) hv,
     fun y => y.val.asHomogeneousIdeal.toIdeal.primeCompl.mul_mem (hV (ιV y).property) (hnin y),
     fun y => ?_⟩
-  · change m ∈ integerGrading (polyGrading R n) (((1 + k : ℕ) : ℤ) + 0)
+  · change m ∈ ProjectiveSpectrum.Proj.integerGrading (polyGrading R n) (((1 + k : ℕ) : ℤ) + 0)
     rwa [show ((1 + k : ℕ) : ℤ) + 0 = (k : ℤ) + 1 by push_cast; ring]
   · have hy : t.val (ιV y) = Localization.mk m ⟨v, hnin y⟩ := heq y
     change Localization.mk 1 ⟨MvPolynomial.X a, hV (ιV y).property⟩ * t.val (ιV y) = _
@@ -117,7 +117,7 @@ theorem bijective_smul_coordSection (a : Fin (n + 1))
     rw [smul_sections_apply, smul_sections_apply, coordSection_apply] at hx
     exact (isUnit_mk_X R n (hV x.property)).mul_left_inj.mp hx
   · intro t
-    let τ : moduleSections (polyGrading R n) (twistGrading (polyGrading R n) 0) V :=
+    let τ : ProjectiveSpectrum.Proj.moduleSections (polyGrading R n) (ProjectiveSpectrum.Proj.twistGrading (polyGrading R n) 0) V :=
       ⟨divCoordFun R n a hV t, divCoordFun_mem R n a hV t⟩
     refine ⟨(zeroTwistEquiv (polyGrading R n) V).symm τ, Subtype.ext (funext fun x => ?_)⟩
     have hτ : HomogeneousLocalization.val
@@ -145,7 +145,7 @@ def evalSection {M N : SheafOfModules.{u} (projRingSheaf (polyGrading R n))}
 /-- The `k`-th component of the inclusion of the `j`-th summand. -/
 theorem biproduct_π_ι_app (j k : Fin (n + 1))
     (W : (Opens (ProjectiveSpectrum.top (polyGrading R n)))ᵒᵖ)
-    (s : (twistingSheaf (polyGrading R n) (-1)).val.obj W) :
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) (-1)).val.obj W) :
     (biproduct.π (twistMinusOneFamily R n) k).val.app W
         ((biproduct.ι (twistMinusOneFamily R n) j).val.app W s) = if j = k then s else 0 := by
   by_cases h : j = k
@@ -261,9 +261,9 @@ theorem smul_pderivApp_eq {a b : Fin (n + 1)} (k : Fin (n + 1))
     (congrArg (pderivFiber R n k x.val) (val_of_smul_coordSection R n hVa _ hu x))).trans ?_
   refine (mk_mul_pderivFiber_mk R n x.val (hVa x.property) (hVb x.property)).trans ?_
   change _ = ((if b = k then invCoordSection R n b hVb else 0 :
-      moduleSections (polyGrading R n) (twistGrading (polyGrading R n) (-1)) V)).val x -
+      ProjectiveSpectrum.Proj.moduleSections (polyGrading R n) (ProjectiveSpectrum.Proj.twistGrading (polyGrading R n) (-1)) V)).val x -
     ((if a = k then invCoordSection R n a hVa else 0 :
-      moduleSections (polyGrading R n) (twistGrading (polyGrading R n) (-1)) V)).val x
+      ProjectiveSpectrum.Proj.moduleSections (polyGrading R n) (ProjectiveSpectrum.Proj.twistGrading (polyGrading R n) (-1)) V)).val x
   split_ifs <;> rfl
 
 /-- The components of `∑ⱼ ιⱼ (∂ⱼ g)`. -/

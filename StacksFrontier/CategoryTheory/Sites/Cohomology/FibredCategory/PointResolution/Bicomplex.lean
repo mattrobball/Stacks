@@ -19,7 +19,7 @@ invariant under quasi-isomorphisms of bounded above complexes, evaluation being 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology Simplicial
-open StacksDraft.TotalComplexQuasiIso
+open _root_.Stacks.StacksDraft.TotalComplexQuasiIso
 
 universe uD vD uC vC w
 

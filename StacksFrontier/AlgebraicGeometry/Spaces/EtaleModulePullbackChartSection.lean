@@ -120,15 +120,17 @@ type-correct at `instances` transparency.
 * [Stacks Project, Tag 03LP](https://stacks.math.columbia.edu/tag/03LP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The chart diagram of a single chart of the source -/
@@ -169,9 +171,9 @@ theorem val_app_moduleChartProjection (f : X ⟶ Y)
       = (moduleChartProjection B S hS f d.V (indexOfChartDiagram B S hS f d)).app
           (moduleSetSheaf B S hS X N')
           (((modulePushforward B S hS f).map ψ).val.app (op d.V) x) :=
-  (Functor.natTrans_app_map_apply
+  (CategoryTheory.Functor.natTrans_app_map_apply
     (moduleChartProjection B S hS f d.V (indexOfChartDiagram B S hS f d))
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map ψ) x).symm
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map ψ) x).symm
 
 /-! ### The chart section in the transported spelling of the unit -/
 
@@ -418,3 +420,4 @@ theorem modulePullbackIsoEtaleModulePullback_hom_val_app_chartSection_postcomp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

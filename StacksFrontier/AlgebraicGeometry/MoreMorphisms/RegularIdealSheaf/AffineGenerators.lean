@@ -50,7 +50,7 @@ variable {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R)
 
 /-- **A regular sequence is Koszul-regular.**  Stacks tag 062F, in the family form used by the
 affine conditions of Stacks tag 063I. -/
-theorem isKoszulRegular_of_isRegular_section (h : IsRegular R (List.ofFn f)) :
+theorem isKoszulRegular_of_isRegular_section (h : RingTheory.Sequence.IsRegular R (List.ofFn f)) :
     Koszul.IsKoszulRegular f :=
   (Koszul.isKoszulRegularOn_and_isKoszulRegular_of_regular (M := R) (f := f)).2.2 h
 
@@ -63,7 +63,7 @@ theorem isH1Regular_of_isKoszulRegular_section (h : Koszul.IsKoszulRegular f) :
 /-- **An `H₁`-regular sequence is quasi-regular.**  Stacks tag 062I, in the family form used by
 the affine conditions of Stacks tag 063I. -/
 theorem isQuasiRegular_of_isH1Regular_section (h : Koszul.IsH1Regular f) :
-    IsQuasiRegular R (List.ofFn f) :=
+    RingTheory.Sequence.IsQuasiRegular R (List.ofFn f) :=
   Koszul.isQuasiRegular_of_isH1RegularOn ((Koszul.isH1RegularOn_self_iff f).2 h)
 
 end RingLevel
@@ -84,11 +84,11 @@ sequence, which are again quasi-regular. -/
 theorem exists_span_eq_stalkIdeal_isQuasiRegular_of_affine (J : X.IdealSheafData)
     (U : X.affineOpens) {r : ℕ} (f : Fin r → Γ(X, U.val))
     (hgen : J.ideal U = Ideal.span (Set.range f))
-    (hqr : IsQuasiRegular Γ(X, U.val) (List.ofFn f)) (x : X) (hx : x ∈ J.support)
+    (hqr : RingTheory.Sequence.IsQuasiRegular Γ(X, U.val) (List.ofFn f)) (x : X) (hx : x ∈ J.support)
     (hxU : x ∈ U.val) :
     ∃ (s : ℕ) (g : Fin s → X.presheaf.stalk x),
       stalkIdeal J x hx = Ideal.span (Set.range g) ∧
-        IsQuasiRegular (X.presheaf.stalk x) (List.ofFn g) := by
+        RingTheory.Sequence.IsQuasiRegular (X.presheaf.stalk x) (List.ofFn g) := by
   refine ⟨r, fun i => X.presheaf.germ U.val x hxU (f i), ?_, ?_⟩
   · rw [stalkIdeal_eq_map_germ J x hx U.property hxU, hgen, Ideal.map_span, ← Set.range_comp]
     rfl

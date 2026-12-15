@@ -74,11 +74,11 @@ open Stacks.AlgebraicGeometry.ReflexiveModules
 locally free of rank `d`: it is the dual of `Ω_{X/k}`, which is finite locally free of rank `d`. -/
 @[ega "IV 16.5.8" "special case"]
 theorem SmoothProjectiveScheme.isFiniteLocallyFreeOfRank_tangentSheaf {k : Type u} [Field k]
-    (X : (SmoothProjectiveScheme k).FullSubcategory) {d : ℕ} (hX : RelativeDimension X.obj.hom d) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (SmoothProjectiveScheme.tangentSheaf X)
+    (X : (SmoothProjectiveScheme k).FullSubcategory) {d : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) :
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (SmoothProjectiveScheme.tangentSheaf X)
       d :=
   isFiniteLocallyFreeOfRank_dualSheaf _ d
-    (Scheme.Hom.isFiniteLocallyFreeOfRank_relativeDifferentials_of_relativeDimension _ hX)
+    (AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFreeOfRank_relativeDifferentials_of_relativeDimension _ hX)
 
 /-! ### The conormal sheaf of a diagonal section -/
 
@@ -108,7 +108,7 @@ invariant under that isomorphism (flat base change, Stacks 01R4), and the conorm
 diagonal is `Ω_{X/S}`. -/
 @[sga "6 VIII 2.2" "more general"]
 def conormalModuleIsoRelativeDifferentials [IsImmersion δ] :
-    conormalModule δ ≅ Scheme.Hom.relativeDifferentials s :=
+    conormalModule δ ≅ AlgebraicGeometry.Scheme.Hom.relativeDifferentials s :=
   haveI := Stacks.Immersion.isIso_immersionConormalSheafMap_of_flat δ (pullback.diagonal s)
     (𝟙 X) hpq.isoPullback.hom (isPullback_diagonal_section s hpq δ hδp hδq)
   (asIso (Stacks.Immersion.immersionConormalSheafMap δ (pullback.diagonal s) (𝟙 X)
@@ -144,7 +144,7 @@ theorem codimensionChowGroupCongr_chowGroupToCodimension {X : Scheme.{u}}
 /-- On a scheme smooth over `k` of pure dimension `n`, reading a zero cycle class in `CH^n(X)` is
 injective: `X_n = X` is the only nonempty part. -/
 theorem zeroCycleToCodimension_injective {X : Scheme.{u}} (sX : X ⟶ (fieldChowSituation k).S)
-    [Smooth sX] {n : ℕ} (hX : RelativeDimension sX n) :
+    [Smooth sX] {n : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX n) :
     Function.Injective (zeroCycleToCodimension sX n) := by
   intro a b h
   refine (chowGroupDimPartEquiv k sX 0).injective (funext fun e ↦ ?_)
@@ -163,7 +163,7 @@ theorem zeroCycleToCodimension_injective {X : Scheme.{u}} (sX : X ⟶ (fieldChow
 of pure dimension `n`, the degree of `CH^n(X)` (`Stacks.WeilCohomology.codimensionDegree`) of a
 zero cycle class read in codimension `n` is its degree as a zero cycle (Stacks 0AZ1). -/
 theorem codimensionDegree_zeroCycleToCodimension (X : (SmoothProjectiveScheme k).FullSubcategory)
-    {n : ℕ} (hX : RelativeDimension X.obj.hom n) (s : (fieldChowSituation k).S)
+    {n : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom n) (s : (fieldChowSituation k).S)
     (y : chowGroup (fieldChowSituation k) X.obj.hom 0) :
     codimensionDegree X n (zeroCycleToCodimension X.obj.hom n y) =
       chowDegree (fieldChowSituation k) (fun _ ↦ rfl) X.obj.hom s y := by
@@ -174,7 +174,7 @@ theorem codimensionDegree_zeroCycleToCodimension (X : (SmoothProjectiveScheme k)
 /-- `Stacks.WeilCohomology.codimensionDegree_zeroCycleToCodimension` for a class of `CH_m(X)`,
 `m = 0`, read in codimension `n` through `Stacks.WeilCohomology.chowGroupToCodimension`. -/
 theorem codimensionDegree_chowGroupToCodimension (X : (SmoothProjectiveScheme k).FullSubcategory)
-    {n : ℕ} (hX : RelativeDimension X.obj.hom n) (s : (fieldChowSituation k).S) {m : ℤ} (hm : m = 0)
+    {n : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom n) (s : (fieldChowSituation k).S) {m : ℤ} (hm : m = 0)
     (y : chowGroup (fieldChowSituation k) X.obj.hom m) :
     codimensionDegree X n (chowGroupToCodimension X.obj.hom m n y) =
       chowDegree (fieldChowSituation k) (fun _ ↦ rfl) X.obj.hom s
@@ -204,9 +204,9 @@ theorem codimensionDegree_closedSubschemeClass_mul_self
     {X : Scheme.{u}} (sX : X ⟶ (fieldChowSituation k).S) [IsProper sX] (i : X ⟶ P.obj.left)
     [IsClosedImmersion i] (hi : i ≫ P.obj.hom = sX)
     (hreg : Stacks.AlgebraicGeometry.RegularIdealSheaf.IsRegularImmersion i) {d : ℕ}
-    (hX : RelativeDimension sX d) (hP : RelativeDimension P.obj.hom (d + d)) (E : X.Modules)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E d]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualSheaf (conormalModule i)) d]
+    (hX : AlgebraicGeometry.RelativeDimension sX d) (hP : AlgebraicGeometry.RelativeDimension P.obj.hom (d + d)) (E : X.Modules)
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E d]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualSheaf (conormalModule i)) d]
     (eN : dualSheaf (conormalModule i) ≅ E) (s : (fieldChowSituation k).S) :
     codimensionDegree P (d + d) (codimensionChowGroupCongr P.obj.hom (by push_cast; rfl)
         (codimensionIntersectionProduct k P.obj.hom d d (closedSubschemeClass P.obj.hom i d)
@@ -273,18 +273,18 @@ theorem degree_diagonal_mul_eq_degree_chernCap_tangentSheaf
   have hqS : Smooth q.hom.left := MorphismProperty.of_isPullback hpq inferInstance
   have hreg := Stacks.AlgebraicGeometry.isRegularImmersion_of_smooth_section p.hom.left
     δ.hom.left (congrArg (·.hom.left) hδp)
-  have hP : RelativeDimension P.obj.hom (d + d) := by
-    have h := RelativeDimension.comp_of_flat q.hom.left X.obj.hom
-      (RelativeDimension.of_isPullback hpq hX) hX
-    exact RelativeDimension.congr (Over.w q.hom) h
+  have hP : AlgebraicGeometry.RelativeDimension P.obj.hom (d + d) := by
+    have h := AlgebraicGeometry.RelativeDimension.comp_of_flat q.hom.left X.obj.hom
+      (AlgebraicGeometry.RelativeDimension.of_isPullback hpq hX) hX
+    exact AlgebraicGeometry.RelativeDimension.congr (Over.w q.hom) h
   let eN : dualSheaf (conormalModule δ.hom.left) ≅
       SmoothProjectiveScheme.tangentSheaf ((SmoothProjective.toSchemeCat k).obj X) :=
     dualSheafIsoOfIso
       (conormalModuleIsoRelativeDifferentials X.obj.hom hpq δ.hom.left
         (congrArg (·.hom.left) hδp) (congrArg (·.hom.left) hδq)).symm
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (dualSheaf (conormalModule δ.hom.left)) d :=
-    SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} eN.symm inferInstance
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} eN.symm inferInstance
   exact codimensionDegree_closedSubschemeClass_mul_self ((SmoothProjective.toSchemeCat k).obj P)
     X.obj.hom δ.hom.left (Over.w δ.hom) hreg hX hP
     (SmoothProjectiveScheme.tangentSheaf ((SmoothProjective.toSchemeCat k).obj X)) eN default

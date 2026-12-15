@@ -47,6 +47,7 @@ Mathlib's `TensorProduct.prodRight`; it is the input to `strictTransform.prodEqu
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 open scoped TensorProduct
@@ -316,3 +317,4 @@ theorem Module.FinitePresentation.of_restrictScalars_of_finiteType (R S M : Type
   refine Module.finitePresentation_of_surjective f hf ?_
   rw [hker, hK_def]
   exact Submodule.fg_span ((σ ×ˢ τ : Finset (S × M)).finite_toSet.image _)
+end Stacks

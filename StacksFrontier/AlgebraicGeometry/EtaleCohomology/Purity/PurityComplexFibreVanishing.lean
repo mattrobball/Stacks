@@ -62,15 +62,15 @@ universe u
 
 namespace AlgebraicGeometry.CompactificationOf
 
-variable {X Y : Scheme.{u}} {f : X ⟶ Y} (j : CompactificationOf (Over.mk f))
+variable {X Y : Scheme.{u}} {f : X ⟶ Y} (j : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f))
   [QuasiCompact j.immersion]
 
 /-- **The scheme-theoretic closure of `X` in a compactification `j : X ⟶ X̄` of `f`**, as a
 compactification of `f`: the open immersion of `X` into the scheme-theoretic image of `j`, a closed
 subscheme of `X̄` and hence proper over `Y`. -/
-def schemeTheoreticClosure : CompactificationOf (Over.mk f) :=
+def _root_.Stacks.AlgebraicGeometry.CompactificationOf.schemeTheoreticClosure : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f) :=
   have h : j.immersion.toImage ≫ j.immersion.imageι ≫ j.toBase = f := by
-    rw [Scheme.Hom.toImage_imageι_assoc, immersion_toBase]
+    rw [Scheme.Hom.toImage_imageι_assoc, Stacks.AlgebraicGeometry.CompactificationOf.immersion_toBase]
   ⟨StructuredArrow.mk (Y := Over.mk (j.immersion.imageι ≫ j.toBase))
       (Over.homMk (U := Over.mk f) j.immersion.toImage h),
     ⟨inferInstanceAs (IsOpenImmersion j.immersion.toImage),
@@ -79,17 +79,17 @@ def schemeTheoreticClosure : CompactificationOf (Over.mk f) :=
 /-- The open immersion of the scheme-theoretic closure is the corestriction of `j` to its
 scheme-theoretic image. -/
 @[simp]
-lemma schemeTheoreticClosure_immersion :
+lemma _root_.Stacks.AlgebraicGeometry.CompactificationOf.schemeTheoreticClosure_immersion :
     j.schemeTheoreticClosure.immersion = j.immersion.toImage := rfl
 
 /-- The structure morphism of the scheme-theoretic closure is the inclusion of the
 scheme-theoretic image of `j` followed by the structure morphism of `j`. -/
 @[simp]
-lemma schemeTheoreticClosure_toBase :
+lemma _root_.Stacks.AlgebraicGeometry.CompactificationOf.schemeTheoreticClosure_toBase :
     j.schemeTheoreticClosure.toBase = j.immersion.imageι ≫ j.toBase := rfl
 
 /-- The interior of the scheme-theoretic closure is dense. -/
-lemma denseRange_schemeTheoreticClosure_immersion :
+lemma _root_.Stacks.AlgebraicGeometry.CompactificationOf.denseRange_schemeTheoreticClosure_immersion :
     DenseRange j.schemeTheoreticClosure.immersion.base :=
   j.immersion.toImage.denseRange
 
@@ -98,7 +98,7 @@ end AlgebraicGeometry.CompactificationOf
 namespace AlgebraicGeometry
 
 /-- The range of `f ≫ g` is closed when `f ≫ g ≫ h` is proper and `h` is separated. -/
-private theorem isClosed_range_comp_of_isProper_comp_comp {X Y Z W : Scheme.{u}} (f : X ⟶ Y)
+private theorem _root_.Stacks.AlgebraicGeometry.isClosed_range_comp_of_isProper_comp_comp {X Y Z W : Scheme.{u}} (f : X ⟶ Y)
     (g : Y ⟶ Z) (h : Z ⟶ W) [IsSeparated h] [IsProper (f ≫ g ≫ h)] :
     IsClosed (Set.range (f ≫ g).base) := by
   have : IsProper ((f ≫ g) ≫ h) := by rwa [Category.assoc]
@@ -114,7 +114,7 @@ over `k`: it would be closed in `X`, hence a component of `X`
 `e(U)`; so `e⁻¹ T` is a component of `U`, with at least two points (a closed point of the
 Jacobson scheme `X` in `T ∩ e(U)` and the generic point), meeting `Zs`, which is disjoint
 from `V`. -/
-theorem not_isProper_componentIdealSheafData_compl {k : Type u} [Field k] {X U : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.not_isProper_componentIdealSheafData_compl {k : Type u} [Field k] {X U : Scheme.{u}}
     (p : X ⟶ Spec (.of k)) [IsProper p] (e : U ⟶ X) [IsOpenImmersion e]
     (he : DenseRange e.base) {Zs : Set X} (hfib : ∀ C ∈ irreducibleComponents U,
       (∃ x ∈ C, ∃ y ∈ C, x ≠ y) → (C ∩ e.base ⁻¹' Zs).Nonempty)
@@ -124,16 +124,16 @@ theorem not_isProper_componentIdealSheafData_compl {k : Type u} [Field k] {X U :
       V.ι ≫ p) := by
   intro hP
   set ιT := (Stacks.AffineNoProperComponent.componentIdealSheafData T).subschemeι
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType p
+  have : IsNoetherian X := Stacks.AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType p
   have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace p
   set S : Set X := Subtype.val '' T.val
   have hrange : Set.range (ιT ≫ V.ι).base = S := by
     rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
       Stacks.AffineNoProperComponent.range_subschemeι_componentIdealSheafData]
     rfl
-  have hSc : IsClosed S := hrange ▸ isClosed_range_comp_of_isProper_comp_comp ιT V.ι p
+  have hSc : IsClosed S := hrange ▸ Stacks.AlgebraicGeometry.isClosed_range_comp_of_isProper_comp_comp ιT V.ι p
   have hScomp : S ∈ irreducibleComponents X := by
-    have := closure_image_mem_irreducibleComponents_of_isOpen V.isOpen T.property
+    have := Stacks.closure_image_mem_irreducibleComponents_of_isOpen V.isOpen T.property
     convert this using 1
     exact hSc.closure_eq.symm
   -- the generic point of `S` lies in the dense open `e(U)`
@@ -145,7 +145,7 @@ theorem not_isProper_componentIdealSheafData_compl {k : Type u} [Field k] {X U :
     rw [hη.def]
     exact hScomp
   have hηe : η ∈ Set.range e.base := by
-    have := genericPoints_mem_of_dense e.opensRange
+    have := Stacks.AlgebraicGeometry.genericPoints_mem_of_dense e.opensRange
       (by rw [Scheme.Hom.coe_opensRange]; exact he) ⟨η, hηgen⟩
     rwa [← Scheme.Hom.coe_opensRange]
   have hηS : η ∈ S := hη.mem
@@ -185,7 +185,7 @@ sheaf `F` of `ℤ/N`-modules on `U₀` and every compactification `jg` of `g`,
 `H²(R g_!(R j_* F)) = 0`. -/
 theorem isZero_homology_two_derivedLowerShriek_purityComplex_of_isAlgClosed (Ω : Type u)
     [Field Ω] [IsAlgClosed Ω] {U Z U₀ : Scheme.{u}} (g : U ⟶ Spec (.of Ω)) [IsSeparated g]
-    [LocallyOfFiniteType g] [QuasiCompact g] (jg : CompactificationOf (Over.mk g))
+    [LocallyOfFiniteType g] [QuasiCompact g] (jg : AlgebraicGeometry.CompactificationOf (Over.mk g))
     (i : Z ⟶ U) [IsClosedImmersion i] [IsFinite (i ≫ g)] (j : U₀ ⟶ U) [IsOpenImmersion j]
     (hj : Set.range j.base = (Set.range i.base)ᶜ) (hdim : topologicalKrullDim U ≤ 1)
     (hfib : ∀ C ∈ irreducibleComponents U, (∃ x ∈ C, ∃ y ∈ C, x ≠ y) →
@@ -211,9 +211,9 @@ theorem isZero_homology_two_derivedLowerShriek_purityComplex_of_isAlgClosed (Ω 
   set e := jc.immersion
   have he : DenseRange e.base := jg.denseRange_schemeTheoreticClosure_immersion
   have : IsProper (i ≫ e ≫ jc.toBase) := by
-    rw [CompactificationOf.immersion_toBase]; infer_instance
+    rw [AlgebraicGeometry.CompactificationOf.immersion_toBase]; infer_instance
   set Zs := Set.range (i ≫ e).base
-  have hZs : IsClosed Zs := isClosed_range_comp_of_isProper_comp_comp i e jc.toBase
+  have hZs : IsClosed Zs := AlgebraicGeometry.isClosed_range_comp_of_isProper_comp_comp i e jc.toBase
   let V : jc.space.Opens := ⟨Zsᶜ, hZs.isOpen_compl⟩
   have hD : IsClosed (Set.range e.base)ᶜ := e.isOpenEmbedding.isOpen_range.isClosed_compl
   let ID := Scheme.IdealSheafData.vanishingIdeal
@@ -280,7 +280,7 @@ theorem isZero_homology_two_derivedLowerShriek_purityComplex_of_isAlgClosed (Ω 
     (V.ι.isOpenEmbedding.isInducing.topologicalKrullDim_le).trans hdimX
   have : QuasiCompact (V.ι ≫ jc.toBase) := by
     have : IsLocallyNoetherian jc.space := LocallyOfFiniteType.isLocallyNoetherian jc.toBase
-    have : IsNoetherian jc.space := ⟨⟩
+    have : AlgebraicGeometry.IsNoetherian jc.space := ⟨⟩
     infer_instance
   have hfib' : ∀ C ∈ irreducibleComponents U, (∃ x ∈ C, ∃ y ∈ C, x ≠ y) →
       (C ∩ e.base ⁻¹' Zs).Nonempty := by
@@ -291,7 +291,7 @@ theorem isZero_homology_two_derivedLowerShriek_purityComplex_of_isAlgClosed (Ω 
     refine
       Stacks.AffineNoProperComponent.isAffine_of_topologicalKrullDim_le_one_of_forall_not_isProper
         Ω (V.ι ≫ jc.toBase) hdimV fun T hT => ?_
-    refine not_isProper_componentIdealSheafData_compl jc.toBase e he hfib' V rfl T ?_
+    refine AlgebraicGeometry.not_isProper_componentIdealSheafData_compl jc.toBase e he hfib' V rfl T ?_
     by_contra h
     simp only [not_exists, not_and, not_not] at h
     let ιT := (Stacks.AffineNoProperComponent.componentIdealSheafData T).subschemeι

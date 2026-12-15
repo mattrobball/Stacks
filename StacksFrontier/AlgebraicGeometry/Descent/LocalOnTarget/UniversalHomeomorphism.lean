@@ -37,11 +37,13 @@ known to be fpqc local on the base, so the second statement follows from the fir
 * [Stacks Project, Tag 0CEX](https://stacks.math.columbia.edu/tag/0CEX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory MorphismProperty
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -54,49 +56,49 @@ the base. -/
   sga "3 VIB 2.1.2" "partial",
   sga "4 IV 8.5.5"]
 instance universallyOpen_isLocalAtTarget_fpqc :
-    MorphismProperty.IsLocalAtTarget (@UniversallyOpen : MorphismProperty Scheme.{u})
-      Scheme.fpqcPrecoverage :=
+    MorphismProperty.IsLocalAtTarget (@AlgebraicGeometry.UniversallyOpen : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.fpqcPrecoverage :=
   have := Stacks.Descent.isStableUnderFlatBaseChange_of_isStableUnderBaseChange
-    (@UniversallyOpen : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.UniversallyOpen : MorphismProperty AlgebraicGeometry.Scheme.{u})
   Stacks.Descent.isLocalAtTarget_fpqcPrecoverage _
 
 /-- A morphism of schemes is a universal homeomorphism exactly when it is surjective,
 universally injective and universally open. -/
 @[ega "IV 2.4.5" "(ii)"]
 theorem universalHomeomorphism_iff_surjective_and_universallyInjective_and_universallyOpen
-    {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     UniversalHomeomorphism f ↔
-      Surjective f ∧ UniversallyInjective f ∧ UniversallyOpen f := by
+      AlgebraicGeometry.Surjective f ∧ AlgebraicGeometry.UniversallyInjective f ∧ AlgebraicGeometry.UniversallyOpen f := by
   constructor
   · intro hf
     have h := hf.universally_isHomeomorph
     refine ⟨⟨(h _ _ _ IsPullback.of_id_snd).surjective⟩, ?_, ?_⟩
-    · rw [universallyInjective_iff]
+    · rw [AlgebraicGeometry.universallyInjective_iff]
       intro X' Y' i₁ i₂ f' hp
       exact (h i₁ i₂ f' hp).injective
-    · rw [universallyOpen_iff]
+    · rw [AlgebraicGeometry.universallyOpen_iff]
       intro X' Y' i₁ i₂ f' hp
       exact (h i₁ i₂ f' hp).isOpenMap
   · rintro ⟨hsurj, hinj, hopen⟩
     refine ⟨?_⟩
     intro X' Y' i₁ i₂ f' hp
-    have _ : Surjective f' := MorphismProperty.IsStableUnderBaseChange.of_isPullback hp.flip hsurj
-    have _ : UniversallyInjective f' :=
+    have _ : AlgebraicGeometry.Surjective f' := MorphismProperty.IsStableUnderBaseChange.of_isPullback hp.flip hsurj
+    have _ : AlgebraicGeometry.UniversallyInjective f' :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback hp.flip hinj
-    have _ : UniversallyOpen f' :=
+    have _ : AlgebraicGeometry.UniversallyOpen f' :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback hp.flip hopen
     exact ⟨f'.continuous, f'.isOpenMap,
-      ⟨f'.injective, (show Surjective f' from inferInstance).surj⟩⟩
+      ⟨f'.injective, (show AlgebraicGeometry.Surjective f' from inferInstance).surj⟩⟩
 
 /-- Being a universal homeomorphism is the conjunction of surjectivity, universal injectivity
 and universal openness. -/
 theorem universalHomeomorphism_eq_inf :
-    (show MorphismProperty Scheme.{u} from @UniversalHomeomorphism) =
-      (show MorphismProperty Scheme.{u} from
-        @Surjective ⊓ @UniversallyInjective ⊓ @UniversallyOpen) := by
+    (show MorphismProperty AlgebraicGeometry.Scheme.{u} from @UniversalHomeomorphism) =
+      (show MorphismProperty AlgebraicGeometry.Scheme.{u} from
+        @AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.UniversallyInjective ⊓ @AlgebraicGeometry.UniversallyOpen) := by
   ext X Y f
   change UniversalHomeomorphism f ↔
-    (Surjective f ∧ UniversallyInjective f) ∧ UniversallyOpen f
+    (AlgebraicGeometry.Surjective f ∧ AlgebraicGeometry.UniversallyInjective f) ∧ AlgebraicGeometry.UniversallyOpen f
   simpa only [and_assoc] using
     universalHomeomorphism_iff_surjective_and_universallyInjective_and_universallyOpen f
 
@@ -109,13 +111,14 @@ the base. -/
   sga "4 IV 8.5.5"]
 instance universalHomeomorphism_isLocalAtTarget_fpqc :
     MorphismProperty.IsLocalAtTarget
-      (@UniversalHomeomorphism : MorphismProperty Scheme.{u}) Scheme.fpqcPrecoverage := by
+      (@UniversalHomeomorphism : MorphismProperty AlgebraicGeometry.Scheme.{u}) AlgebraicGeometry.Scheme.fpqcPrecoverage := by
   have : MorphismProperty.IsLocalAtTarget
-      (@Surjective ⊓ @UniversallyInjective : MorphismProperty Scheme.{u})
-      Scheme.fpqcPrecoverage := .inf _ _
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.UniversallyInjective : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.fpqcPrecoverage := .inf _ _
   rw [universalHomeomorphism_eq_inf]
   exact .inf _ _
 
 end AlgebraicGeometry
 
 end
+end Stacks

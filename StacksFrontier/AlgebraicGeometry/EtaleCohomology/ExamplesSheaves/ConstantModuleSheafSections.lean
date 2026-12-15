@@ -37,20 +37,22 @@ module of Zariski locally constant `M`-valued maps on `V`. This is the module fo
 * [Stacks Project, Tag 03P5](https://stacks.math.columbia.edu/tag/03P5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v w r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (R : Type r) [Ring R]
 
 /-- The presheaf of `R`-modules on schemes sending a scheme to the module of locally constant
 `M`-valued maps on it, with pullback of functions on morphisms. -/
 public def locallyConstantMapsModule (M : Type w) [AddCommGroup M] [Module R M] :
-    Scheme.{u}ᵒᵖ ⥤ ModuleCat.{max u w} R where
+    AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ ModuleCat.{max u w} R where
   obj T := ModuleCat.of R (LocallyConstant T.unop M)
   map f := ModuleCat.ofHom (LocallyConstant.comapₗ R f.unop.base.hom)
   map_id T := by
@@ -62,22 +64,22 @@ public def locallyConstantMapsModule (M : Type w) [AddCommGroup M] [Module R M] 
 
 /-- The presheaf of `R`-modules on the small étale site of `X` sending an étale `X`-scheme `V` to
 the module of locally constant `M`-valued maps on `V`. -/
-public abbrev smallEtaleLocallyConstantMapsModule (X : Scheme.{u}) (M : Type w) [AddCommGroup M]
+public abbrev smallEtaleLocallyConstantMapsModule (X : AlgebraicGeometry.Scheme.{u}) (M : Type w) [AddCommGroup M]
     [Module R M] : (X.Etale)ᵒᵖ ⥤ ModuleCat.{max u w} R :=
-  (Scheme.Etale.forget X ⋙ Over.forget X).op ⋙ locallyConstantMapsModule.{u, w} R M
+  (AlgebraicGeometry.Scheme.Etale.forget X ⋙ Over.forget X).op ⋙ locallyConstantMapsModule.{u, w} R M
 
 /-- The underlying presheaf of abelian groups of the presheaf of locally constant maps of modules
 is the presheaf of locally constant maps of abelian groups. -/
-public def smallEtaleLocallyConstantMapsModuleForget₂Iso (X : Scheme.{u}) (M : Type w)
+public def smallEtaleLocallyConstantMapsModuleForget₂Iso (X : AlgebraicGeometry.Scheme.{u}) (M : Type w)
     [AddCommGroup M] [Module R M] :
     smallEtaleLocallyConstantMapsModule.{u, w} R X M ⋙ forget₂ (ModuleCat R) AddCommGrpCat ≅
       smallEtaleLocallyConstantMapsAb.{u, w} X M :=
   NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun _ ↦ rfl)
 
 /-- Locally constant `M`-valued maps form a sheaf of `R`-modules on the small étale site. -/
-public theorem smallEtaleLocallyConstantMapsModule_isSheaf (X : Scheme.{u})
+public theorem smallEtaleLocallyConstantMapsModule_isSheaf (X : AlgebraicGeometry.Scheme.{u})
     (M : Type (max (u + 1) v)) [AddCommGroup M] [Module R M] :
-    Presheaf.IsSheaf (Scheme.smallEtaleTopology X)
+    Presheaf.IsSheaf (AlgebraicGeometry.Scheme.smallEtaleTopology X)
       (smallEtaleLocallyConstantMapsModule.{u, max (u + 1) v} R X M) :=
   Presheaf.isSheaf_of_isSheaf_comp _ _ (forget₂ (ModuleCat R) AddCommGrpCat) <|
     (Presheaf.isSheaf_of_iso_iff
@@ -85,14 +87,14 @@ public theorem smallEtaleLocallyConstantMapsModule_isSheaf (X : Scheme.{u})
     (smallEtaleLocallyConstantMapsAb_isSheaf.{u, v} X M)
 
 /-- Locally constant `M`-valued maps, as a sheaf of `R`-modules on the small étale site. -/
-public abbrev smallEtaleLocallyConstantMapsModuleSheaf (X : Scheme.{u})
+public abbrev smallEtaleLocallyConstantMapsModuleSheaf (X : AlgebraicGeometry.Scheme.{u})
     (M : Type (max (u + 1) v)) [AddCommGroup M] [Module R M] :
-    Sheaf (Scheme.smallEtaleTopology X) (ModuleCat.{max (u + 1) v} R) :=
+    Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology X) (ModuleCat.{max (u + 1) v} R) :=
   ⟨_, smallEtaleLocallyConstantMapsModule_isSheaf.{u, v} R X M⟩
 
 /-- The map of presheaves of `R`-modules on the small étale site of `X` sending `m : M` to the
 constant map with value `m`. -/
-public def constantToSmallEtaleLocallyConstantMapsModule (X : Scheme.{u})
+public def constantToSmallEtaleLocallyConstantMapsModule (X : AlgebraicGeometry.Scheme.{u})
     (M : ModuleCat.{max (u + 1) v} R) :
     (Functor.const (X.Etale)ᵒᵖ).obj M ⟶
       smallEtaleLocallyConstantMapsModule.{u, max (u + 1) v} R X M where
@@ -104,8 +106,8 @@ public def constantToSmallEtaleLocallyConstantMapsModule (X : Scheme.{u})
 /-- The comparison from the constant presheaf of modules to the presheaf of locally constant maps
 is locally injective. -/
 public theorem constantToSmallEtaleLocallyConstantMapsModule_isLocallyInjective
-    (X : Scheme.{u}) (M : ModuleCat.{max (u + 1) v} R) :
-    Presheaf.IsLocallyInjective (Scheme.smallEtaleTopology X)
+    (X : AlgebraicGeometry.Scheme.{u}) (M : ModuleCat.{max (u + 1) v} R) :
+    Presheaf.IsLocallyInjective (AlgebraicGeometry.Scheme.smallEtaleTopology X)
       (constantToSmallEtaleLocallyConstantMapsModule.{u, v} R X M) := by
   classical
   refine ⟨fun {T} a b hab => ?_⟩
@@ -126,8 +128,8 @@ public theorem constantToSmallEtaleLocallyConstantMapsModule_isLocallyInjective
 /-- The comparison from the constant presheaf of modules to the presheaf of locally constant maps
 is locally surjective. -/
 public theorem constantToSmallEtaleLocallyConstantMapsModule_isLocallySurjective
-    (X : Scheme.{u}) (M : ModuleCat.{max (u + 1) v} R) :
-    Presheaf.IsLocallySurjective (Scheme.smallEtaleTopology X)
+    (X : AlgebraicGeometry.Scheme.{u}) (M : ModuleCat.{max (u + 1) v} R) :
+    Presheaf.IsLocallySurjective (AlgebraicGeometry.Scheme.smallEtaleTopology X)
       (constantToSmallEtaleLocallyConstantMapsModule.{u, v} R X M) := by
   classical
   refine ⟨fun {T} s => ?_⟩
@@ -137,37 +139,37 @@ public theorem constantToSmallEtaleLocallyConstantMapsModule_isLocallySurjective
   have hU : TopologicalSpace.IsOpenCover U :=
     top_le_iff.1 fun x _ => TopologicalSpace.Opens.mem_iSup.2 ⟨x, hx x⟩
   obtain ⟨I, W, a, r, hcover, hmaps⟩ := smallEtaleScheme_openCoverData X U hU
-  refine (Scheme.smallEtaleTopology X).superset_covering (fun V f hf => ?_) hcover
+  refine (AlgebraicGeometry.Scheme.smallEtaleTopology X).superset_covering (fun V f hf => ?_) hcover
   obtain ⟨i, g, rfl⟩ := (Sieve.mem_ofArrows_iff W a f).mp hf
   refine (Presheaf.imageSieve
     (constantToSmallEtaleLocallyConstantMapsModule.{u, v} R X M) s).downward_closed ?_ g
   refine ⟨s₀ (r i), ?_⟩
   change LocallyConstant.const (W i).left (s₀ (r i)) =
     LocallyConstant.comapₗ R
-      ((Scheme.Etale.forget X ⋙ Over.forget X).map (a i)).base.hom s₀
+      ((AlgebraicGeometry.Scheme.Etale.forget X ⋙ Over.forget X).map (a i)).base.hom s₀
   refine LocallyConstant.ext fun y => ?_
-  change s₀ (r i) = s₀ ((Scheme.Etale.forget X ⋙ Over.forget X).map (a i) y)
+  change s₀ (r i) = s₀ ((AlgebraicGeometry.Scheme.Etale.forget X ⋙ Over.forget X).map (a i) y)
   exact (hconst (r i) _ (hmaps i y)).symm
 
 /-- The comparison from the constant sheaf of modules to the sheaf of locally constant maps: the
 map out of the sheafification induced by
 `AlgebraicGeometry.constantToSmallEtaleLocallyConstantMapsModule`. -/
-public def constantSheafToSmallEtaleLocallyConstantMapsModule (X : Scheme.{u})
+public def constantSheafToSmallEtaleLocallyConstantMapsModule (X : AlgebraicGeometry.Scheme.{u})
     (M : ModuleCat.{max (u + 1) v} R) :
-    (constantSheaf (Scheme.smallEtaleTopology X) (ModuleCat.{max (u + 1) v} R)).obj M ⟶
+    (constantSheaf (AlgebraicGeometry.Scheme.smallEtaleTopology X) (ModuleCat.{max (u + 1) v} R)).obj M ⟶
       smallEtaleLocallyConstantMapsModuleSheaf.{u, v} R X M :=
-  ⟨sheafifyLift (Scheme.smallEtaleTopology X)
+  ⟨sheafifyLift (AlgebraicGeometry.Scheme.smallEtaleTopology X)
     (constantToSmallEtaleLocallyConstantMapsModule.{u, v} R X M)
     (smallEtaleLocallyConstantMapsModule_isSheaf.{u, v} R X M)⟩
 
 /-- The comparison from the constant sheaf of `R`-modules with value `M` on the small étale site
 of a scheme `X` to the sheaf of locally constant `M`-valued maps is an isomorphism. -/
-public instance isIso_constantSheafToSmallEtaleLocallyConstantMapsModule (X : Scheme.{u})
+public instance isIso_constantSheafToSmallEtaleLocallyConstantMapsModule (X : AlgebraicGeometry.Scheme.{u})
     (M : ModuleCat.{max (u + 1) v} R) :
     IsIso (constantSheafToSmallEtaleLocallyConstantMapsModule.{u, v} R X M) := by
-  have : (Scheme.smallEtaleTopology X).WEqualsLocallyBijective (ModuleCat.{max (u + 1) v} R) :=
+  have : (AlgebraicGeometry.Scheme.smallEtaleTopology X).WEqualsLocallyBijective (ModuleCat.{max (u + 1) v} R) :=
     Stacks.ConstantSheaf.wEqualsLocallyBijective_moduleCat.{u, u + 1, max (u + 1) v} _ R
-  exact Presheaf.isIso_of_toSheafify_comp_eq_of_isLocallyBijective _
+  exact CategoryTheory.Presheaf.isIso_of_toSheafify_comp_eq_of_isLocallyBijective _
     (constantToSmallEtaleLocallyConstantMapsModule.{u, v} R X M) _
     (toSheafify_sheafifyLift _ _ _)
     (constantToSmallEtaleLocallyConstantMapsModule_isLocallyInjective.{u, v} R X M)
@@ -175,24 +177,25 @@ public instance isIso_constantSheafToSmallEtaleLocallyConstantMapsModule (X : Sc
 
 /-- The identification of the constant sheaf of modules on the small étale site with the sheaf of
 locally constant maps. -/
-public abbrev smallEtaleConstantSheafIsoLocallyConstantMapsModule (X : Scheme.{u})
+public abbrev smallEtaleConstantSheafIsoLocallyConstantMapsModule (X : AlgebraicGeometry.Scheme.{u})
     (M : ModuleCat.{max (u + 1) v} R) :
-    (constantSheaf (Scheme.smallEtaleTopology X) (ModuleCat.{max (u + 1) v} R)).obj M ≅
+    (constantSheaf (AlgebraicGeometry.Scheme.smallEtaleTopology X) (ModuleCat.{max (u + 1) v} R)).obj M ≅
       smallEtaleLocallyConstantMapsModuleSheaf.{u, v} R X M :=
   asIso (constantSheafToSmallEtaleLocallyConstantMapsModule.{u, v} R X M)
 
 /-- The comparison from the constant sheaf of modules to the locally constant maps sends the
 sheafification-unit image of `m : M` to the constant map with value `m`. -/
-public theorem constantSheafToSmallEtaleLocallyConstantMapsModule_unit (X : Scheme.{u})
+public theorem constantSheafToSmallEtaleLocallyConstantMapsModule_unit (X : AlgebraicGeometry.Scheme.{u})
     (M : ModuleCat.{max (u + 1) v} R) (T : (X.Etale)ᵒᵖ) (m : M) :
     ((constantSheafToSmallEtaleLocallyConstantMapsModule.{u, v} R X M).hom.app T)
-      ((toSheafify (Scheme.smallEtaleTopology X)
+      ((toSheafify (AlgebraicGeometry.Scheme.smallEtaleTopology X)
         ((Functor.const (X.Etale)ᵒᵖ).obj M)).app T m) =
       (LocallyConstant.const T.unop.left m : LocallyConstant T.unop.left M) :=
-  congrArg (fun f ↦ (f.app T).hom m) (toSheafify_sheafifyLift (Scheme.smallEtaleTopology X)
+  congrArg (fun f ↦ (f.app T).hom m) (toSheafify_sheafifyLift (AlgebraicGeometry.Scheme.smallEtaleTopology X)
     (constantToSmallEtaleLocallyConstantMapsModule.{u, v} R X M)
     (smallEtaleLocallyConstantMapsModule_isSheaf.{u, v} R X M))
 
 end AlgebraicGeometry
 
 end
+end Stacks

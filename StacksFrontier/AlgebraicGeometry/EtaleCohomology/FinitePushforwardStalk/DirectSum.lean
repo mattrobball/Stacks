@@ -11,9 +11,10 @@ The abelian version of Tag 03QP, part (1): for a finite morphism, the stalk of t
 of an abelian sheaf at a geometric point is the direct sum of the stalks over its lifts.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -703,3 +704,4 @@ end Abelian
 end AlgebraicGeometry
 
 end
+end Stacks

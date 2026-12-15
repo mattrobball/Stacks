@@ -51,13 +51,15 @@ transfers along an equality of functors.
 * [Stacks Project, Lemma 32.14.1 (0BPA)](https://stacks.math.columbia.edu/tag/0BPA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.GlueingNearPoint
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Generalities on over-categories and full subcategories -/
 
@@ -84,32 +86,32 @@ private alias isIso_pullback_snd := CategoryTheory.Over.isIso_pullback_snd
 
 /-- The preimage in `Spec 𝒪_{S, s}` of the complement of `s` is the complement of the closed
 point, that is, the punctured spectrum of the local ring at `s`. -/
-theorem preimage_puncturedOpen {S : Scheme.{u}} {s : S} (hs : IsClosed ({s} : Set S)) :
+theorem preimage_puncturedOpen {S : AlgebraicGeometry.Scheme.{u}} {s : S} (hs : IsClosed ({s} : Set S)) :
     (S.fromSpecStalk s) ⁻¹ᵁ (puncturedOpen hs) =
       ⟨{IsLocalRing.closedPoint (S.presheaf.stalk s)}ᶜ,
         (IsLocalRing.isClosed_singleton_closedPoint _).isOpen_compl⟩ := by
   ext p
   change S.fromSpecStalk s p ∈ ({s} : Set S)ᶜ ↔
     p ∈ ({IsLocalRing.closedPoint (S.presheaf.stalk s)}ᶜ :
-      Set (Spec (S.presheaf.stalk s)))
+      Set (AlgebraicGeometry.Spec (S.presheaf.stalk s)))
   simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
   constructor
   · rintro h rfl
-    exact h Scheme.fromSpecStalk_closedPoint
+    exact h AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint
   · intro h hp
     exact h ((S.fromSpecStalk s).isEmbedding.injective
-      (hp.trans Scheme.fromSpecStalk_closedPoint.symm))
+      (hp.trans AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint.symm))
 
 /-! ### The base-change functor -/
 
 /-- The property of an object of `Over S` that its restriction to the open `U` is an
 isomorphism. -/
-private def openAwayProperty (S : Scheme.{u}) (U : S.Opens) : ObjectProperty (Over S) :=
+private def openAwayProperty (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) : ObjectProperty (Over S) :=
   fun X ↦ IsIso ((Over.pullback U.ι).obj X).hom
 
 /-- Modifications away from `U` are the finitely presented objects of `Over S` which are
 isomorphisms over `U`. -/
-private noncomputable def finitePresentationAwayEquivalence (S : Scheme.{u}) (U : S.Opens) :
+private noncomputable def finitePresentationAwayEquivalence (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) :
     FinitePresentationAway U ≌
       ((openAwayProperty S U).inverseImage (isFinitePresentationOver S).ι).FullSubcategory :=
   ((nestedFullSubcategoryEquivalence (isFinitePresentationOver S) (openAwayProperty S U)).trans
@@ -119,13 +121,13 @@ private noncomputable def finitePresentationAwayEquivalence (S : Scheme.{u}) (U 
 
 /-- Base change of a finitely presented morphism which is an isomorphism over `U` is a finitely
 presented morphism which is an isomorphism over the preimage of `U`. -/
-theorem isFinitePresentationAway_pullback {S T : Scheme.{u}} (g : T ⟶ S) (U : S.Opens)
+theorem isFinitePresentationAway_pullback {S T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (U : S.Opens)
     (X : Over S) (hX : IsFinitePresentationAway U X) :
     IsFinitePresentationAway (g ⁻¹ᵁ U) ((Over.pullback g).obj X) := by
   refine ⟨?_, ?_⟩
-  · have : LocallyOfFinitePresentation X.hom := hX.1.1
-    have : QuasiCompact X.hom := hX.1.2.1
-    have : QuasiSeparated X.hom := hX.1.2.2
+  · have : AlgebraicGeometry.LocallyOfFinitePresentation X.hom := hX.1.1
+    have : AlgebraicGeometry.QuasiCompact X.hom := hX.1.2.1
+    have : AlgebraicGeometry.QuasiSeparated X.hom := hX.1.2.2
     change FinitePresentation (pullback.snd X.hom g)
     exact ⟨inferInstance, inferInstance, inferInstance⟩
   · have : IsIso ((Over.pullback U.ι).obj X).hom := hX.2
@@ -140,13 +142,13 @@ theorem isFinitePresentationAway_pullback {S T : Scheme.{u}} (g : T ⟶ S) (U : 
       (Over.pullbackComp (g ⁻¹ᵁ U).ι g).app X
     let isoW : (Over.pullback ((g ∣_ U) ≫ U.ι)).obj X ≅
         (Over.pullback ((g ⁻¹ᵁ U).ι ≫ g)).obj X :=
-      (eqToIso (congrArg (fun f ↦ Over.pullback f) (morphismRestrict_ι g U))).app X
+      (eqToIso (congrArg (fun f ↦ Over.pullback f) (AlgebraicGeometry.morphismRestrict_ι g U))).app X
     exact (over_isIso_hom_iff_of_iso (iso₁.symm ≪≫ isoW ≪≫ iso₂)).mp hB
 
 /-- **Stacks Project, Tag 0B3X**, the functor.  Base change along `Spec 𝒪_{S, s} ⟶ S` takes a
 finitely presented morphism to `S` which is an isomorphism over `S ∖ {s}` to a finitely
 presented morphism to `Spec 𝒪_{S, s}` which is an isomorphism over the punctured spectrum. -/
-noncomputable def finitePresentationAwayBaseChange (S : Scheme.{u}) (s : S)
+noncomputable def finitePresentationAwayBaseChange (S : AlgebraicGeometry.Scheme.{u}) (s : S)
     (hs : IsClosed ({s} : Set S)) :
     FinitePresentationAway (puncturedOpen hs) ⥤
       FinitePresentationAway ((S.fromSpecStalk s) ⁻¹ᵁ (puncturedOpen hs)) :=
@@ -159,24 +161,24 @@ noncomputable def finitePresentationAwayBaseChange (S : Scheme.{u}) (s : S)
 
 /-- The property of a glueing datum near `s` that its component over `U` is trivial, that is,
 that the structure morphism of its component over `U` is an isomorphism. -/
-private def trivialOpenProperty (S : Scheme.{u}) (U : S.Opens) (s : S) :
+private def trivialOpenProperty (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     ObjectProperty (glueingDataNearPoint S U s) :=
   fun Z ↦ IsIso ((openComponent S U s).obj Z).hom
 
-private instance trivialOpenProperty_isClosedUnderIsomorphisms (S : Scheme.{u}) (U : S.Opens)
+private instance trivialOpenProperty_isClosedUnderIsomorphisms (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens)
     (s : S) : (trivialOpenProperty S U s).IsClosedUnderIsomorphisms where
   of_iso e h := (over_isIso_hom_iff_of_iso ((openComponent S U s).mapIso e)).mp h
 
 /-- The property of a finitely presented scheme over `Spec 𝒪_{S, s}` that its restriction to the
 preimage of `U` is an isomorphism. -/
-private def localAwayProperty (S : Scheme.{u}) (U : S.Opens) (s : S) :
-    ObjectProperty (FinitePresentationOver (Spec (S.presheaf.stalk s))) :=
-  (openAwayProperty (Spec (S.presheaf.stalk s)) ((S.fromSpecStalk s) ⁻¹ᵁ U)).inverseImage
-    (isFinitePresentationOver (Spec (S.presheaf.stalk s))).ι
+private def localAwayProperty (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
+    ObjectProperty (FinitePresentationOver (AlgebraicGeometry.Spec (S.presheaf.stalk s))) :=
+  (openAwayProperty (AlgebraicGeometry.Spec (S.presheaf.stalk s)) ((S.fromSpecStalk s) ⁻¹ᵁ U)).inverseImage
+    (isFinitePresentationOver (AlgebraicGeometry.Spec (S.presheaf.stalk s))).ι
 
 /-- The projection of a glueing datum with trivial component over `U` to its component over
 `Spec 𝒪_{S, s}`. -/
-private noncomputable def localAwayProjection (S : Scheme.{u}) (U : S.Opens) (s : S) :
+private noncomputable def localAwayProjection (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     (trivialOpenProperty S U s).FullSubcategory ⥤ (localAwayProperty S U s).FullSubcategory where
   obj X := ⟨X.obj.obj.right, by
     have : IsIso X.obj.obj.left.obj.hom := X.property
@@ -187,7 +189,7 @@ private noncomputable def localAwayProjection (S : Scheme.{u}) (U : S.Opens) (s 
     exact (over_isIso_hom_iff_of_iso (asIso X.obj.obj.hom.hom)).mp hA⟩
   map f := ObjectProperty.homMk f.hom.hom.right
 
-private theorem localAwayProjection_faithful (S : Scheme.{u}) (U : S.Opens) (s : S) :
+private theorem localAwayProjection_faithful (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     (localAwayProjection S U s).Faithful := by
   constructor
   intro X Y f g h
@@ -200,7 +202,7 @@ private theorem localAwayProjection_faithful (S : Scheme.{u}) (U : S.Opens) (s :
     exact over_hom_ext_of_isIso_hom f.hom.hom.left.hom g.hom.hom.left.hom
   · exact congrArg (fun k ↦ k.hom) h
 
-private theorem localAwayProjection_full (S : Scheme.{u}) (U : S.Opens) (s : S) :
+private theorem localAwayProjection_full (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     (localAwayProjection S U s).Full := by
   constructor
   intro X Y f
@@ -220,13 +222,13 @@ private theorem localAwayProjection_full (S : Scheme.{u}) (U : S.Opens) (s : S) 
   rfl
 
 /-- The identity, as a finitely presented scheme over `U`. -/
-private noncomputable def trivialOpenObject {S : Scheme.{u}} (U : S.Opens) :
+private noncomputable def trivialOpenObject {S : AlgebraicGeometry.Scheme.{u}} (U : S.Opens) :
     FinitePresentationOver U.toScheme :=
   ⟨Over.mk (𝟙 U.toScheme), by
     change FinitePresentation (𝟙 U.toScheme)
     exact ⟨inferInstance, inferInstance, inferInstance⟩⟩
 
-private theorem localAwayProjection_essSurj (S : Scheme.{u}) (U : S.Opens) (s : S) :
+private theorem localAwayProjection_essSurj (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     (localAwayProjection S U s).EssSurj := by
   constructor
   intro X
@@ -246,7 +248,7 @@ private theorem localAwayProjection_essSurj (S : Scheme.{u}) (U : S.Opens) (s : 
   exact ⟨⟨Z, show IsIso O.obj.hom from hId⟩,
     ⟨ObjectProperty.isoMk (localAwayProperty S U s) (Iso.refl X.obj)⟩⟩
 
-private theorem localAwayProjection_isEquivalence (S : Scheme.{u}) (U : S.Opens) (s : S) :
+private theorem localAwayProjection_isEquivalence (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     (localAwayProjection S U s).IsEquivalence :=
   Functor.IsEquivalence.mk (localAwayProjection_faithful S U s)
     (localAwayProjection_full S U s) (localAwayProjection_essSurj S U s)
@@ -255,8 +257,8 @@ private theorem localAwayProjection_isEquivalence (S : Scheme.{u}) (U : S.Opens)
 
 /-- The category of modifications of `S` at the closed point `s` is the category of glueing data
 of Stacks Tag 0BPA whose component over `S ∖ {s}` is trivial. -/
-private noncomputable def globalToTrivialOpenGlueing (S : Scheme.{u}) (s : S)
-    (hs : IsClosed ({s} : Set S)) (hqc : QuasiCompact (puncturedOpen hs).ι) :
+private noncomputable def globalToTrivialOpenGlueing (S : AlgebraicGeometry.Scheme.{u}) (s : S)
+    (hs : IsClosed ({s} : Set S)) (hqc : AlgebraicGeometry.QuasiCompact (puncturedOpen hs).ι) :
     FinitePresentationAway (puncturedOpen hs) ≌
       (trivialOpenProperty S (puncturedOpen hs) s).FullSubcategory := by
   have hF := restrictionFunctorAtPoint_isEquivalence S s hs hqc
@@ -274,15 +276,15 @@ private noncomputable def globalToTrivialOpenGlueing (S : Scheme.{u}) (s : S)
 
 /-- Finitely presented schemes over `Spec 𝒪_{S, s}` which are isomorphisms over the preimage of
 `U` are the modifications of `Spec 𝒪_{S, s}` away from that preimage. -/
-private noncomputable def localAwayToAwayEquivalence (S : Scheme.{u}) (U : S.Opens) (s : S) :
+private noncomputable def localAwayToAwayEquivalence (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens) (s : S) :
     (localAwayProperty S U s).FullSubcategory ≌
       FinitePresentationAway ((S.fromSpecStalk s) ⁻¹ᵁ U) :=
   (finitePresentationAwayEquivalence _ _).symm
 
 /-- The equivalence of Stacks Tag 0B3X, obtained from the glueing theorem of Stacks Tag 0BPA by
 discarding the trivial component of a glueing datum. -/
-private noncomputable def awayBaseChangeEquivalence (S : Scheme.{u}) (s : S)
-    (hs : IsClosed ({s} : Set S)) (hqc : QuasiCompact (puncturedOpen hs).ι) :
+private noncomputable def awayBaseChangeEquivalence (S : AlgebraicGeometry.Scheme.{u}) (s : S)
+    (hs : IsClosed ({s} : Set S)) (hqc : AlgebraicGeometry.QuasiCompact (puncturedOpen hs).ι) :
     FinitePresentationAway (puncturedOpen hs) ≌
       FinitePresentationAway ((S.fromSpecStalk s) ⁻¹ᵁ (puncturedOpen hs)) :=
   have : (localAwayProjection S (puncturedOpen hs) s).IsEquivalence :=
@@ -293,8 +295,8 @@ private noncomputable def awayBaseChangeEquivalence (S : Scheme.{u}) (s : S)
 
 /-- The equivalence constructed from Stacks Tag 0BPA is base change along
 `Spec 𝒪_{S, s} ⟶ S`. -/
-private theorem awayBaseChangeEquivalence_functor (S : Scheme.{u}) (s : S)
-    (hs : IsClosed ({s} : Set S)) (hqc : QuasiCompact (puncturedOpen hs).ι) :
+private theorem awayBaseChangeEquivalence_functor (S : AlgebraicGeometry.Scheme.{u}) (s : S)
+    (hs : IsClosed ({s} : Set S)) (hqc : AlgebraicGeometry.QuasiCompact (puncturedOpen hs).ι) :
     (awayBaseChangeEquivalence S s hs hqc).functor =
       finitePresentationAwayBaseChange S s hs :=
   rfl
@@ -305,8 +307,8 @@ complement `U = S ∖ {s}` has quasi-compact inclusion.  Base change along
 which are isomorphisms over `U` onto the category of finitely presented morphisms to
 `Spec 𝒪_{S, s}` which are isomorphisms over the punctured spectrum. -/
 @[stacks 0B3X]
-theorem finitePresentationAwayBaseChange_isEquivalence (S : Scheme.{u}) (s : S)
-    (hs : IsClosed ({s} : Set S)) (hqc : QuasiCompact (puncturedOpen hs).ι) :
+theorem finitePresentationAwayBaseChange_isEquivalence (S : AlgebraicGeometry.Scheme.{u}) (s : S)
+    (hs : IsClosed ({s} : Set S)) (hqc : AlgebraicGeometry.QuasiCompact (puncturedOpen hs).ι) :
     (finitePresentationAwayBaseChange S s hs).IsEquivalence := by
   rw [← awayBaseChangeEquivalence_functor S s hs hqc]
   exact (awayBaseChangeEquivalence S s hs hqc).isEquivalence_functor
@@ -314,3 +316,4 @@ theorem finitePresentationAwayBaseChange_isEquivalence (S : Scheme.{u}) (s : S)
 end AlgebraicGeometry.GlueingNearPoint
 
 end
+end Stacks

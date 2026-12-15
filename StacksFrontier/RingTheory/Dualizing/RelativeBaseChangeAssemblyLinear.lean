@@ -63,10 +63,11 @@ instead of a K-injective target.
 * [Stacks Project, Tag 0A66](https://stacks.math.columbia.edu/tag/0A66)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 open CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
@@ -344,3 +345,4 @@ end
 end Dualizing
 
 end
+end Stacks

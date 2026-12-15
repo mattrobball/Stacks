@@ -45,19 +45,21 @@ is a global regular function on `U` restricting to `a₀`.
   if `U ×_T T₀` is affine, then `Γ(U, 𝒪_U) → Γ(U ×_T T₀, 𝒪)` is surjective.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 namespace FirstOrderGlobalFunctions
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T T₀ : BigFppfOver B S hS} (π : U ⟶ yoneda.obj T)
   (k : T₀ ⟶ T)
 
@@ -126,29 +128,29 @@ theorem isSurjective_pullback_fst_of_isFirstOrderThickening
     (hk : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map k)) :
     IsSurjective B S hS (pullback.fst π (yoneda.map k)) := by
   have _ := preservesLimitsOfShape_walkingCospan_toScheme B S hS
-  have : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
-    MorphismProperty.inverseImage_isStableUnderBaseChange _ _
+    CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange _ _
   have := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   exact isSurjective_of_presheafSurjective B S hS _
     (MorphismProperty.of_isPullback (IsPullback.of_hasPullback π (yoneda.map k)).flip
       ((MorphismProperty.relative_map_iff (F := yoneda)
-        (P := MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (P := MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))).2 ⟨hk.isThickening.2⟩))
 
 /-- A morphism `ρ : W ×_T T₀ ⟶ X₀` to a represented model `X₀` of `U ×_T T₀` has every
 base-change-stable property of the chart `w : h_W ⟶ U`. -/
 theorem property_map_of_levelChartMap {W X₀ : BigFppfOver B S hS} {w : yoneda.obj W ⟶ U}
-    (e : pullback π (yoneda.map k) ≅ yoneda.obj X₀) {ρ : levelChart π w k ⟶ X₀}
-    (hρ : yoneda.map ρ = levelChartMap π w k ≫ e.hom) (P : MorphismProperty Scheme.{u})
+    (e : Limits.pullback π (yoneda.map k) ≅ yoneda.obj X₀) {ρ : levelChart π w k ⟶ X₀}
+    (hρ : yoneda.map ρ = levelChartMap π w k ≫ e.hom) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderBaseChange]
     (hw : (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf w) :
     P ((BigFppfOver.toScheme B S hS).map ρ) := by
   have _ := preservesLimitsOfShape_walkingCospan_toScheme B S hS
   have : (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
-    MorphismProperty.inverseImage_isStableUnderBaseChange _ _
+    CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange _ _
   have := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
     (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS))
   refine (MorphismProperty.relative_map_iff (F := yoneda)
@@ -191,15 +193,15 @@ model `X₀` of `U ×_T T₀` lifts to a regular function on the affine chart `W
 under the kernel pair `s, t : R ⟶ W` of `w`. -/
 theorem exists_lift_of_kernelPair
     (hk : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map k))
-    {W R X₀ : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj X₀)] {w : yoneda.obj W ⟶ U}
-    (hwE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    {W R X₀ : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X₀)] {w : yoneda.obj W ⟶ U}
+    (hwE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf w)
     {s t : R ⟶ W} (hR : IsPullback (yoneda.map s) (yoneda.map t) w w)
-    (e : pullback π (yoneda.map k) ≅ yoneda.obj X₀) {ρ : levelChart π w k ⟶ X₀}
+    (e : Limits.pullback π (yoneda.map k) ≅ yoneda.obj X₀) {ρ : levelChart π w k ⟶ X₀}
     (hρ : yoneda.map ρ = levelChartMap π w k ≫ e.hom)
-    (hρS : Surjective ((BigFppfOver.toScheme B S hS).map ρ))
-    (hρE : Etale ((BigFppfOver.toScheme B S hS).map ρ))
+    (hρS : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map ρ))
+    (hρE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ρ))
     (b : Γ((BigFppfOver.toScheme B S hS).obj X₀, ⊤)) :
     ∃ A : Γ((BigFppfOver.toScheme B S hS).obj W, ⊤),
       ((BigFppfOver.toScheme B S hS).map (pullback.fst (levelChartBase π w) k)).appTop A =
@@ -207,11 +209,11 @@ theorem exists_lift_of_kernelPair
       ((BigFppfOver.toScheme B S hS).map s).appTop A =
         ((BigFppfOver.toScheme B S hS).map t).appTop A := by
   have _ := preservesLimitsOfShape_walkingCospan_toScheme B S hS
-  have : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
-    MorphismProperty.inverseImage_isStableUnderBaseChange _ _
+    CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange _ _
   have := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   obtain ⟨R₃, d₀, p₃, hR₃p⟩ := hwE.1 (yoneda.map s ≫ w)
   obtain ⟨q, rfl⟩ := yoneda.map_surjective p₃
@@ -231,13 +233,13 @@ theorem exists_lift_of_kernelPair
     refine IsPullback.of_map_of_faithful yoneda ?_
     rw [Functor.map_comp, hρ, ← Category.assoc, levelMap_levelChartMap]
     exact FormalSpace.DependentProduct.isPullback_comp_mono (isPullback_level π k hR₃) e.hom
-  have hd₀E : Etale ((BigFppfOver.toScheme B S hS).map d₀) :=
+  have hd₀E : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map d₀) :=
     (MorphismProperty.relative_map_iff (F := yoneda) (P := MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))).1
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))).1
       (MorphismProperty.of_isPullback hR₃ hwE)
   have hπW := isFirstOrderThickening_map_pullback_fst_levelChartBase π k hk w
   have := hπW.1
-  obtain ⟨a, ha⟩ := (IsClosedImmersion.isAffine_surjective_of_isAffine
+  obtain ⟨a, ha⟩ := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
     ((BigFppfOver.toScheme B S hS).map (pullback.fst (levelChartBase π w) k))).2
     (((BigFppfOver.toScheme B S hS).map ρ).appTop b)
   obtain ⟨m, hm, hmeq⟩ := exists_sub_appTop_eq_of_isPullback hπW
@@ -279,13 +281,13 @@ theorem chartFunctions_ext_of_iso {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 /-- A family `E` on the charts of `U` descended from a function `A` on the chart `W` restricts on
 `U ×_T T₀` to `ē`, as soon as `A` and `ē` restrict to the same function on `W ×_T T₀`. -/
 theorem chartFunctionsMap_eq_of_isDescent {W X₀ : BigFppfOver B S hS} {w : yoneda.obj W ⟶ U}
-    (e : pullback π (yoneda.map k) ≅ yoneda.obj X₀) {ρ : levelChart π w k ⟶ X₀}
+    (e : Limits.pullback π (yoneda.map k) ≅ yoneda.obj X₀) {ρ : levelChart π w k ⟶ X₀}
     (hρ : yoneda.map ρ = levelChartMap π w k ≫ e.hom)
-    (hρS : Surjective ((BigFppfOver.toScheme B S hS).map ρ))
-    (hρE : Etale ((BigFppfOver.toScheme B S hS).map ρ))
+    (hρS : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map ρ))
+    (hρE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ρ))
     {A : Γ((BigFppfOver.toScheme B S hS).obj W, ⊤)} {E : chartFunctions B S hS U}
     (hE : ∀ j, IsDescent (w := w) A j (E.val (op j)))
-    {ē : chartFunctions B S hS (pullback π (yoneda.map k))}
+    {ē : chartFunctions B S hS (Limits.pullback π (yoneda.map k))}
     (hA : ((BigFppfOver.toScheme B S hS).map (pullback.fst (levelChartBase π w) k)).appTop A =
       ((BigFppfOver.toScheme B S hS).map ρ).appTop (ē.val (op (CostructuredArrow.mk e.inv)))) :
     chartFunctionsMap B S hS (pullback.fst π (yoneda.map k)) E = ē := by
@@ -297,7 +299,7 @@ theorem chartFunctionsMap_eq_of_isDescent {W X₀ : BigFppfOver B S hS} {w : yon
     CostructuredArrow.homMk ρ hjW
   have h₁ := (chartFunctionsMap B S hS (pullback.fst π (yoneda.map k)) E).property fW.op
   have h₂ := ē.property fW.op
-  change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map ρ).op).hom _ = _ at h₁ h₂
+  change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map ρ).op).hom _ = _ at h₁ h₂
   rw [h₁, h₂]
   change E.val (op (CostructuredArrow.mk (levelChartMap π w k ≫ pullback.fst π (yoneda.map k))))
     = _
@@ -321,27 +323,27 @@ be an algebraic space with a morphism `π : U ⟶ h_T`, let `k : T₀ ⟶ T` be 
 and suppose `U ×_T T₀` is affine.  Then pullback of global regular functions along the projection
 `U ×_T T₀ ⟶ U` is surjective. -/
 theorem surjective_globalFunctionsMap_pullback_of_isFirstOrderThickening
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hU : IsAlgebraicSpace B S hS U)
     {T₀ T : BigFppfOver B S hS} (k : T₀ ⟶ T)
     (hk : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map k))
-    (π : U ⟶ yoneda.obj T) (hU₀ : IsAffineSpace B S hS (pullback π (yoneda.map k))) :
+    (π : U ⟶ yoneda.obj T) (hU₀ : IsAffineSpace B S hS (Limits.pullback π (yoneda.map k))) :
     Function.Surjective (globalFunctionsMap B S hS
-      (V := ⟨pullback π (yoneda.map k), IsAffineSpace.isAlgebraicSpace hU₀⟩)
+      (V := ⟨Limits.pullback π (yoneda.map k), IsAffineSpace.isAlgebraicSpace hU₀⟩)
       (U := ⟨U, hU⟩) (ObjectProperty.homMk (pullback.fst π (yoneda.map k)))) := by
   intro ā
   obtain ⟨X₀, hX₀, ⟨e⟩⟩ := id hU₀
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj X₀) := hX₀
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X₀) := hX₀
   have hcpt : IsCompact (Set.univ : Set (points B S hS U)) := by
-    have : CompactSpace (points B S hS (pullback π (yoneda.map k))) :=
+    have : CompactSpace (points B S hS (Limits.pullback π (yoneda.map k))) :=
       (isQuasiCompactSpace_iff_compactSpace_points B S hS _
         (IsAffineSpace.isAlgebraicSpace hU₀)).1 (IsAffineSpace.isQuasiCompactSpace hU₀)
     rw [← Set.image_univ_of_surjective
       (isSurjective_pullback_fst_of_isFirstOrderThickening π k hk)]
     exact isCompact_univ.image (continuous_pointsMap B S hS _)
   obtain ⟨W, w, hW, hwE, hwrange⟩ := exists_affine_etale_chart_of_isCompact B S hS U hU hcpt
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hW
-  have hwS : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hW
+  have hwS : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf w :=
     (presheafSurjective_iff_isSurjective_yoneda B S hS U hU W w).2
       fun x => hwrange (Set.mem_univ x)
@@ -349,13 +351,13 @@ theorem surjective_globalFunctionsMap_pullback_of_isFirstOrderThickening
   obtain ⟨s, rfl⟩ := yoneda.map_surjective p
   have hR : IsPullback (yoneda.map s) (yoneda.map t) w w := hRp
   obtain ⟨ρ, hρ⟩ := yoneda.map_surjective (levelChartMap π w k ≫ e.hom)
-  have hρE : Etale ((BigFppfOver.toScheme B S hS).map ρ) :=
+  have hρE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ρ) :=
     property_map_of_levelChartMap π k e hρ _ hwE
-  have hρS : Surjective ((BigFppfOver.toScheme B S hS).map ρ) :=
+  have hρS : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map ρ) :=
     property_map_of_levelChartMap π k e hρ _ hwS
   obtain ⟨A, hA, hAst⟩ := exists_lift_of_kernelPair π k hk hwE hR e hρ hρS hρE
     (((globalFunctionsChartEquiv B S hS
-      ⟨pullback π (yoneda.map k), IsAffineSpace.isAlgebraicSpace hU₀⟩).val ā).val
+      ⟨Limits.pullback π (yoneda.map k), IsAffineSpace.isAlgebraicSpace hU₀⟩).val ā).val
         (op (CostructuredArrow.mk e.inv)))
   obtain ⟨E, hE⟩ := exists_chartFunctions_of_kernelPair hwE hwS hR A hAst
   refine ⟨chartFunctionsToSmall B S hS U E, ?_⟩
@@ -371,3 +373,4 @@ theorem surjective_globalFunctionsMap_pullback_of_isFirstOrderThickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

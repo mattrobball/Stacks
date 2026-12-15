@@ -70,7 +70,7 @@ open AlgebraicGeometry
 
 @[expose] public section
 
-open CategoryTheory DifferentialGraded
+open CategoryTheory _root_.Stacks.DifferentialGraded
 open scoped DirectSum TensorProduct
 
 universe u v w t
@@ -79,7 +79,7 @@ namespace ExternallyGradedAlgebra
 
 /-- Heterogeneously equal right factors of equal degrees have heterogeneously equal products with
 a common left factor. -/
-theorem mul_congr_right_heq {R : Type v} [CommRing R] {A : ExternallyGradedAlgebra.{v, w} R}
+theorem _root_.Stacks.ExternallyGradedAlgebra.mul_congr_right_heq {R : Type v} [CommRing R] {A : Stacks.ExternallyGradedAlgebra.{v, w} R}
     {i j j' : ℤ} (h : j = j') (x : A.piece i) {y : A.piece j} {y' : A.piece j'} (hyy : y ≍ y') :
     A.mul i j x y ≍ A.mul i j' x y' := by
   subst h
@@ -223,7 +223,7 @@ theorem integration_mul_kunnethCoordinate_pushforward_one
         (show i + (2 * (S.dimension X : ℤ) - i) = 2 * (S.dimension X : ℤ) by omega)
         ((S.H X).mul i (2 * (S.dimension X : ℤ) - i) (e j) (e' j'))) =
       gradedSign F i * (if j = j' then 1 else 0) := by
-  have : IsIntegral X.obj.left := X.property.1.toIsIntegral
+  have : AlgebraicGeometry.IsIntegral X.obj.left := X.property.1.toIsIntegral
   refine S.integration_mul_dualBasis X inferInstance
     (TopologicalSpace.Equidimensional.of_preirreducibleSpace _) i e e' ?_ j j'
   intro a b

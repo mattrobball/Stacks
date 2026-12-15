@@ -56,15 +56,17 @@ smoothness in Stacks 0429.
 * [Stacks Project, Tag 0DFQ](https://stacks.math.columbia.edu/tag/0DFQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Surjectivity of morphisms of algebraic spaces over `S` (**Stacks 03ME**), as a property of
 morphisms of the category `AlgebraicGeometry.AlgebraicSpaces`. -/
@@ -137,36 +139,36 @@ private theorem exists_point_of_fpqcCovering
   induction y using Quot.inductionOn with
   | _ p =>
     let T : BigAffineFppf B S hS :=
-      ⟨p.siteObject, inferInstanceAs (IsAffine (Spec (.of p.carrier)))⟩
+      ⟨p.siteObject, inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of p.carrier)))⟩
     let η : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj T) ⟶ Y := yonedaEquiv.symm p.value
     obtain ⟨U, _, hfpqc, hfac⟩ := hc.2 T η
     let TS := (BigAffineFppf.toScheme B S hS).obj T
     have : Unique TS := by
-      change Unique (Spec (.of p.carrier))
+      change Unique (AlgebraicGeometry.Spec (.of p.carrier))
       infer_instance
     let xT : TS := default
     have hfamily : Presieve.ofArrows
         (fun i => (BigAffineFppf.toScheme B S hS).obj (U.X i))
         (fun i => (BigAffineFppf.toScheme B S hS).map (U.f i)) ∈
-        Scheme.precoverage @Flat TS := by
+        AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Flat TS := by
       have hmap : Presieve.map (BigAffineFppf.toScheme B S hS) U.presieve₀ =
           Presieve.ofArrows
             (fun i => (BigAffineFppf.toScheme B S hS).obj (U.X i))
             (fun i => (BigAffineFppf.toScheme B S hS).map (U.f i)) := by
         simp [PreZeroHypercover.presieve₀]
       change Presieve.map (BigAffineFppf.toScheme B S hS) U.presieve₀ ∈
-          Scheme.qcPrecoverage TS ∧
+          AlgebraicGeometry.Scheme.qcPrecoverage TS ∧
         Presieve.map (BigAffineFppf.toScheme B S hS) U.presieve₀ ∈
-          Scheme.precoverage @Flat TS at hfpqc
+          AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Flat TS at hfpqc
       rw [hmap] at hfpqc
       exact hfpqc.2
     change Presieve.ofArrows
         (fun i => (BigAffineFppf.toScheme B S hS).obj (U.X i))
         (fun i => (BigAffineFppf.toScheme B S hS).map (U.f i)) ∈
-          Scheme.jointlySurjectivePrecoverage TS ∧ _ at hfamily
+          AlgebraicGeometry.Scheme.jointlySurjectivePrecoverage TS ∧ _ at hfamily
     obtain ⟨j, z, hz⟩ :=
       (Presieve.ofArrows_mem_comap_jointlySurjectivePrecoverage_iff
-        Scheme.forget).mp hfamily.1 xT
+        AlgebraicGeometry.Scheme.forget).mp hfamily.1 xT
     obtain ⟨i, a, hafac⟩ := hfac j
     let Wj := (BigAffineFppf.inclusion B S hS).obj (U.X j)
     let z' : (BigFppfOver.toScheme B S hS).obj Wj := z
@@ -257,3 +259,4 @@ instance surjective_isLocalAtTarget_fppf :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

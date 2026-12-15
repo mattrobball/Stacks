@@ -71,9 +71,10 @@ property is restated at that universe so that instance search finds it.
 * [Stacks Project, Tag 06ZI](https://stacks.math.columbia.edu/tag/06ZI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t c d u v w
 
@@ -92,7 +93,7 @@ differential factors through the previous differential as soon as `Ext ⁿ(G, Y)
 private lemma exists_comp_eq_of_subsingleton_zExt
     {C : Type c} [Category.{d} C] [Abelian C] [HasDerivedCategory.{max c d} C]
     {Y : C} (I : InjectiveResolution Y) {G : C} {n : ℕ} (hn : 0 < n)
-    (hExt : Subsingleton (Abelian.zExt G Y (n : ℤ)))
+    (hExt : Subsingleton (CategoryTheory.Abelian.zExt G Y (n : ℤ)))
     (f : G ⟶ I.cocomplex.X n) (hf : f ≫ I.cocomplex.d n (n + 1) = 0) :
     ∃ g : G ⟶ I.cocomplex.X (n - 1), g ≫ I.cocomplex.d (n - 1) n = f := by
   let _ : HasExt.{max c d} C := HasExt.standard C
@@ -113,7 +114,7 @@ private lemma exactAt_mapHomologicalComplex_of_cover
     {Q : C ⥤ P.FullSubcategory} [Q.Additive] (adj : P.ι ⊣ Q)
     {Y : C} (I : InjectiveResolution Y) (n : ℕ) (hn : 0 < n)
     (hcover : ∀ K : C, P K → ∃ (J : Type t) (L : J → C) (g : ∀ j, L j ⟶ K),
-      (∀ j, P (L j)) ∧ (∀ j, Subsingleton (Abelian.zExt (L j) Y (n : ℤ))) ∧
+      (∀ j, P (L j)) ∧ (∀ j, Subsingleton (CategoryTheory.Abelian.zExt (L j) Y (n : ℤ))) ∧
         ∀ {Z : C} (a b : K ⟶ Z), (∀ j, g j ≫ a = g j ≫ b) → a = b) :
     ((Q.mapHomologicalComplex (ComplexShape.up ℕ)).obj I.cocomplex).ExactAt n := by
   classical
@@ -174,21 +175,21 @@ private lemma rightAcyclic_kernel_of_coreflection
     [P.IsClosedUnderCokernels] [P.IsClosedUnderFiniteProducts]
     [HasDerivedCategory P.FullSubcategory] (Q : C ⥤ P.FullSubcategory) [Q.Additive]
     [PreservesFiniteLimits Q] (adj : P.ι ⊣ Q) {X Y : C} (f : X ⟶ Y) (hX : P X) (hY : P Y)
-    (hQX : Q.rightAcyclic X) (hQY : Q.rightAcyclic Y)
-    (hQc : Q.rightAcyclic (cokernel f)) : Q.rightAcyclic (kernel f) := by
+    (hQX : (CategoryTheory.Functor.rightAcyclic Q X)) (hQY : (CategoryTheory.Functor.rightAcyclic Q Y))
+    (hQc : (CategoryTheory.Functor.rightAcyclic Q (cokernel f))) : (CategoryTheory.Functor.rightAcyclic Q (kernel f)) := by
   have hc : P (cokernel f) := P.prop_cokernel f hX hY
   have hi : P (Abelian.image f) := P.prop_kernel (cokernel.π f) hY hc
-  have hQi : Q.rightAcyclic (Abelian.image f) :=
-    ((Q.rightAcyclic_and_shortExact_map_of_shortExact
+  have hQi : (CategoryTheory.Functor.rightAcyclic Q (Abelian.image f)) :=
+    (((CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact Q
       (ShortComplex.mk (kernel.ι (cokernel.π f)) (cokernel.π f) (kernel.condition _))
-      ⟨ShortComplex.exact_kernel _⟩).2.2 hQY hQc
+      ⟨ShortComplex.exact_kernel _⟩)).2.2 hQY hQc
       (epi_map_of_coreflection P Q adj (cokernel.π f) hY hc)).1
-  have hk : Q.rightAcyclic (kernel (Abelian.factorThruImage f)) :=
-    ((Q.rightAcyclic_and_shortExact_map_of_shortExact
+  have hk : (CategoryTheory.Functor.rightAcyclic Q (kernel (Abelian.factorThruImage f))) :=
+    (((CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact Q
       (ShortComplex.mk (kernel.ι (Abelian.factorThruImage f)) (Abelian.factorThruImage f)
-        (kernel.condition _)) ⟨ShortComplex.exact_kernel _⟩).2.2 hQX hQi
+        (kernel.condition _)) ⟨ShortComplex.exact_kernel _⟩)).2.2 hQX hQi
       (epi_map_of_coreflection P Q adj (Abelian.factorThruImage f) hX hi)).1
-  exact ObjectProperty.prop_of_iso Q.rightAcyclic
+  exact ObjectProperty.prop_of_iso (CategoryTheory.Functor.rightAcyclic Q)
     ((kernelCompMono (Abelian.factorThruImage f) (Abelian.image.ι f)).symm ≪≫
       kernelIsoOfEq (Abelian.image.fac f)) hk
 
@@ -234,14 +235,14 @@ public theorem subsingleton_zExt_one_of_isLinearlyAdequate
     (L F : PresheafOfModules.{max u v w} (algebraRingDiagram.{v} A))
     (hL : IsLinearlyAdequate (𝟭 _) L)
     (hF : IsAdequate (𝟭 _) F) :
-    Subsingleton (Abelian.zExt L F 1) := by
+    Subsingleton (CategoryTheory.Abelian.zExt L F 1) := by
   let _ : HasExt.{max (u + 1) (v + 1) (w + 1)}
       (PresheafOfModules.{max u v w} (algebraRingDiagram.{v} A)) :=
     HasExt.standard (PresheafOfModules.{max u v w} (algebraRingDiagram.{v} A))
   have hE : Subsingleton (Abelian.Ext.{max (u + 1) (v + 1) (w + 1)} L F 1) := by
     refine subsingleton_of_forall_eq 0 fun x => ?_
     obtain ⟨E, i, p, hw, hS, rfl⟩ :=
-      (Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum _ L F).1 x
+      (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum _ L F).1 x
     obtain ⟨r, hr⟩ := exists_retraction_of_shortExact_large i p hw hS hF hL
     calc hS.extClass = hS.extClass.comp (Abelian.Ext.mk₀ (𝟙 F)) (add_zero 1) := by simp
       _ = hS.extClass.comp (Abelian.Ext.mk₀ (i ≫ r)) (add_zero 1) := by rw [hr]
@@ -257,8 +258,8 @@ private lemma isZero_rightDerivedPlus_adequateCoreflection_of_subsingleton_zExt
     (F : PresheafOfModules.{max (u + 1) (v + 1) w} (algebraRingDiagram.{v} A)) (n : ℕ) (hn : 0 < n)
     (h : ∀ L : PresheafOfModules.{max (u + 1) (v + 1) w} (algebraRingDiagram.{v} A),
         IsLinearlyAdequate (𝟭 _) L →
-      Subsingleton (Abelian.zExt L F (n : ℤ))) :
-    IsZero (((adequateCoreflection.{u, v, w} A).rightDerivedPlus (n : ℤ)).obj F) := by
+      Subsingleton (CategoryTheory.Abelian.zExt L F (n : ℤ))) :
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (adequateCoreflection.{u, v, w} A) (n : ℤ))).obj F) := by
   rw [Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff _ (m := (n : ℤ)) (n := n) rfl]
   refine IsZero.of_iso ?_ ((InjectiveResolution.of F).isoRightDerivedObj _ n)
   refine HomologicalComplex.ExactAt.isZero_homology ?_
@@ -278,7 +279,7 @@ adequate functors cover every adequate functor by Tag 06UX. -/
 public theorem isZero_rightDerivedPlus_one_adequateCoreflection
     (F : PresheafOfModules.{max (u + 1) (v + 1) w} (algebraRingDiagram.{v} A))
     (hF : IsAdequate (𝟭 _) F) :
-    IsZero (((adequateCoreflection.{u, v, w} A).rightDerivedPlus 1).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (adequateCoreflection.{u, v, w} A) 1)).obj F) := by
   exact isZero_rightDerivedPlus_adequateCoreflection_of_subsingleton_zExt.{u, v, w} A F 1
     one_pos fun L hL => subsingleton_zExt_one_of_isLinearlyAdequate.{u, v, max (u + 1) (v + 1) w}
       A L F hL hF
@@ -288,16 +289,16 @@ adequate functors, relative to the vanishing of the positive extension groups be
 of modules one of which is finitely presented. -/
 public theorem rightAcyclic_moduleExtension
     (hFP : ∀ M P : ModuleCat.{max (u + 1) (v + 1) w} A, Module.FinitePresentation A P →
-      ∀ j : ℤ, 0 < j → Subsingleton (Abelian.zExt
+      ∀ j : ℤ, 0 < j → Subsingleton (CategoryTheory.Abelian.zExt
         (moduleExtension.{max (u + 1) (v + 1) w, v} A P)
         (moduleExtension.{max (u + 1) (v + 1) w, v} A M) j))
     (M : ModuleCat.{max (u + 1) (v + 1) w} A) :
-    (adequateCoreflection.{u, v, w} A).rightAcyclic
-      (moduleExtension.{max (u + 1) (v + 1) w, v} A M) := by
+    (CategoryTheory.Functor.rightAcyclic (adequateCoreflection.{u, v, w} A)
+      (moduleExtension.{max (u + 1) (v + 1) w, v} A M)) := by
   have hlim : PreservesFiniteLimits (adequateCoreflection.{u, v, w} A) :=
     preservesFiniteLimits_adequateCoreflection.{u, v, w} A
-  refine (((adequateCoreflection.{u, v, w} A).rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
-    (moduleExtension.{max (u + 1) (v + 1) w, v} A M)).2 inferInstance).2 ?_
+  refine (((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus (adequateCoreflection.{u, v, w} A)
+    (moduleExtension.{max (u + 1) (v + 1) w, v} A M))).2 inferInstance).2 ?_
   intro p hp
   obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hp.le
   have hn : 0 < n := by omega
@@ -310,12 +311,12 @@ functors: it is the kernel of a morphism of extensions of modules, and right acy
 from the two extensions and the extension of the cokernel to that kernel. -/
 public theorem rightAcyclic_adequateCoreflection_of_isAdequate
     (hFP : ∀ M P : ModuleCat.{max (u + 1) (v + 1) w} A, Module.FinitePresentation A P →
-      ∀ j : ℤ, 0 < j → Subsingleton (Abelian.zExt
+      ∀ j : ℤ, 0 < j → Subsingleton (CategoryTheory.Abelian.zExt
         (moduleExtension.{max (u + 1) (v + 1) w, v} A P)
         (moduleExtension.{max (u + 1) (v + 1) w, v} A M) j))
     (F : PresheafOfModules.{max (u + 1) (v + 1) w} (algebraRingDiagram.{v} A))
     (hF : IsAdequate (𝟭 _) F) :
-    (adequateCoreflection.{u, v, w} A).rightAcyclic F := by
+    (CategoryTheory.Functor.rightAcyclic (adequateCoreflection.{u, v, w} A) F) := by
   have hlim : PreservesFiniteLimits (adequateCoreflection.{u, v, w} A) :=
     preservesFiniteLimits_adequateCoreflection.{u, v, w} A
   have hcolim : PreservesFiniteColimits (moduleExtensionFunctor.{max (u + 1) (v + 1) w, v} A) :=
@@ -340,19 +341,20 @@ modules, one finitely presented, is a hypothesis: that is Tag 06ZG, which is abs
 library."]
 public theorem isZero_rightDerivedPlus_adequateCoreflection
     (hFP : ∀ M P : ModuleCat.{max (u + 1) (v + 1) w} A, Module.FinitePresentation A P →
-      ∀ j : ℤ, 0 < j → Subsingleton (Abelian.zExt
+      ∀ j : ℤ, 0 < j → Subsingleton (CategoryTheory.Abelian.zExt
         (moduleExtension.{max (u + 1) (v + 1) w, v} A P)
         (moduleExtension.{max (u + 1) (v + 1) w, v} A M) j))
     (F : PresheafOfModules.{max (u + 1) (v + 1) w} (algebraRingDiagram.{v} A))
     (hF : IsAdequate (𝟭 _) F)
     (p : ℤ) (hp : 0 < p) :
-    IsZero (((adequateCoreflection.{u, v, w} A).rightDerivedPlus p).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (adequateCoreflection.{u, v, w} A) p)).obj F) := by
   have hlim : PreservesFiniteLimits (adequateCoreflection.{u, v, w} A) :=
     preservesFiniteLimits_adequateCoreflection.{u, v, w} A
-  exact (((adequateCoreflection.{u, v, w} A).rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
-    F).2 inferInstance).1
+  exact (((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus (adequateCoreflection.{u, v, w} A)
+    F)).2 inferInstance).1
     (rightAcyclic_adequateCoreflection_of_isAdequate.{u, v, w} A hFP F hF) p hp
 
 end AdequateFunctor
 
 end
+end Stacks

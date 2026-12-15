@@ -64,17 +64,19 @@ does not see through the copy.
 * [Stacks Project, Tag 02MP](https://stacks.math.columbia.edu/tag/02MP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 open scoped ZeroObject
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-! ### Exactness of the inclusion of the quasi-coherent modules -/
 
@@ -82,13 +84,13 @@ variable (X : Scheme.{u})
 limits: the quasi-coherent modules are a weak Serre subcategory. -/
 instance preservesFiniteLimits_quasicoherentι :
     PreservesFiniteLimits (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι :=
-  ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
+  CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
 
 /-- The inclusion of the quasi-coherent `𝒪_X`-modules into all `𝒪_X`-modules preserves finite
 colimits: the quasi-coherent modules are a weak Serre subcategory. -/
 instance preservesFiniteColimits_quasicoherentι :
     PreservesFiniteColimits (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι :=
-  ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
+  CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
 
 /-- The inclusion of the quasi-coherent `𝒪_X`-modules into all `𝒪_X`-modules preserves
 monomorphisms, being left exact. -/
@@ -108,7 +110,7 @@ instance preservesEpimorphisms_quasicoherentι :
 `𝒪_X`-modules. -/
 abbrev coherentInQuasicoherent :
     ObjectProperty (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory :=
-  fun M => M.obj.IsCoherent
+  fun M => (Root.SheafOfModules.IsCoherent M.obj)
 
 /-- **Stacks Project, Tag 02MP.** The inclusion `Coh(𝒪_X) ⥤ QCoh(𝒪_X)` of the coherent
 `𝒪_X`-modules into the quasi-coherent ones, available because a coherent module is
@@ -117,7 +119,7 @@ def coherentToQuasicoherent :
     SheafOfModules.CoherentModules X.ringCatSheaf ⥤
       (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory :=
   ObjectProperty.ιOfLE fun M hM =>
-    have : M.IsCoherent := hM
+    have : (Root.SheafOfModules.IsCoherent M) := hM
     isQuasicoherent_of_isCoherent M
 
 /-- The inclusion `Coh(𝒪_X) ⥤ QCoh(𝒪_X)` preserves finite limits: it does so after composing
@@ -128,7 +130,7 @@ instance preservesFiniteLimits_coherentToQuasicoherent :
   have : PreservesFiniteLimits (coherentToQuasicoherent X ⋙
       (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι) := by
     change PreservesFiniteLimits
-      (ObjectProperty.ι (fun M : _root_.SheafOfModules.{u} X.ringCatSheaf => M.IsCoherent))
+      (ObjectProperty.ι (fun M : _root_.SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M)))
     infer_instance
   preservesFiniteLimits_of_reflects_of_preserves (coherentToQuasicoherent X)
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι
@@ -141,7 +143,7 @@ instance preservesFiniteColimits_coherentToQuasicoherent :
   have : PreservesFiniteColimits (coherentToQuasicoherent X ⋙
       (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι) := by
     change PreservesFiniteColimits
-      (ObjectProperty.ι (fun M : _root_.SheafOfModules.{u} X.ringCatSheaf => M.IsCoherent))
+      (ObjectProperty.ι (fun M : _root_.SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M)))
     infer_instance
   preservesFiniteColimits_of_reflects_of_preserves (coherentToQuasicoherent X)
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι
@@ -164,12 +166,12 @@ instance containsZero_coherentInQuasicoherent :
     (coherentInQuasicoherent X).ContainsZero := by
   refine ⟨0, isZero_zero _, ?_⟩
   exact ObjectProperty.prop_of_isZero
-    (fun M : _root_.SheafOfModules.{u} X.ringCatSheaf => M.IsCoherent)
+    (fun M : _root_.SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M))
     (Functor.map_isZero (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι (isZero_zero _))
 
 /-- **Stacks Project, Tag 01Y1.** On a locally Noetherian scheme a quasi-coherent submodule of
 a coherent module is coherent. -/
-instance isClosedUnderSubobjects_coherentInQuasicoherent [IsLocallyNoetherian X] :
+instance isClosedUnderSubobjects_coherentInQuasicoherent [AlgebraicGeometry.IsLocallyNoetherian X] :
     (coherentInQuasicoherent X).IsClosedUnderSubobjects where
   prop_of_mono {M N} f _ hN :=
     have hm : Mono ((SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.map f) :=
@@ -179,7 +181,7 @@ instance isClosedUnderSubobjects_coherentInQuasicoherent [IsLocallyNoetherian X]
 
 /-- **Stacks Project, Tag 01Y1.** On a locally Noetherian scheme a quasi-coherent quotient of a
 coherent module is coherent. -/
-instance isClosedUnderQuotients_coherentInQuasicoherent [IsLocallyNoetherian X] :
+instance isClosedUnderQuotients_coherentInQuasicoherent [AlgebraicGeometry.IsLocallyNoetherian X] :
     (coherentInQuasicoherent X).IsClosedUnderQuotients where
   prop_of_epi {M N} f _ hM :=
     have he : Epi ((SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.map f) :=
@@ -194,12 +196,12 @@ instance isClosedUnderExtensions_coherentInQuasicoherent :
     (coherentInQuasicoherent X).IsClosedUnderExtensions where
   prop_X₂_of_shortExact hS h₁ h₃ :=
     ObjectProperty.prop_X₂_of_shortExact
-      (P := fun M : _root_.SheafOfModules.{u} X.ringCatSheaf => M.IsCoherent)
+      (P := fun M : _root_.SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M))
       (hS.map_of_exact (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι) h₁ h₃
 
 /-- **Stacks Project, Tag 02MP.** On a locally Noetherian scheme the coherent modules are a
 Serre class in the category of quasi-coherent modules. -/
-instance coherentInQuasicoherent_isSerreClass [IsLocallyNoetherian X] :
+instance coherentInQuasicoherent_isSerreClass [AlgebraicGeometry.IsLocallyNoetherian X] :
     (coherentInQuasicoherent X).IsSerreClass where
 
 /-! ### Enough coherent subobjects -/
@@ -313,8 +315,8 @@ The source is the filtered colimit of its quasi-coherent submodules of finite ty
 target. The target is coherent, hence of finite type, so one stage of that filtered system
 already surjects onto it ([Stacks, Tag 01BB]). -/
 @[sga "6 II 2.1.1" "a)"]
-theorem exists_finiteTypeQuasicoherentSubobject_epi_comp [IsNoetherian X]
-    {G F : X.Modules} [G.IsQuasicoherent] [F.IsCoherent] (f : G ⟶ F) [Epi f] :
+theorem exists_finiteTypeQuasicoherentSubobject_epi_comp [AlgebraicGeometry.IsNoetherian X]
+    {G F : X.Modules} [G.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent F)] (f : G ⟶ F) [Epi f] :
     ∃ S : FiniteTypeQuasicoherentSubobject G, Epi (S.obj.arrow ≫ f) := by
   classical
   have : Nonempty (FiniteTypeQuasicoherentSubobject G) := IsFiltered.nonempty
@@ -326,7 +328,7 @@ theorem exists_finiteTypeQuasicoherentSubobject_epi_comp [IsNoetherian X]
       rw [← Subobject.ofLE_arrow (leOfHom h.hom)]
       exact imageSubobject_comp_le _ _
   have : F.IsFiniteType := (show F.IsQuasicoherent ∧ F.IsFiniteType from
-    ((Stacks.AlgebraicGeometry.CoherenceCriteria.coherent_tfae X F).out 1 2).mp ‹F.IsCoherent›).2
+    ((Stacks.AlgebraicGeometry.CoherenceCriteria.coherent_tfae X F).out 1 2).mp ‹(Root.SheafOfModules.IsCoherent F)›).2
   obtain ⟨S, hS⟩ := top_mem_of_directedOn_of_sSup_eq_top X (s := Set.range img)
     (Set.range_nonempty img)
     (by
@@ -345,7 +347,7 @@ theorem exists_finiteTypeQuasicoherentSubobject_epi_comp [IsNoetherian X]
 coherent submodule of its source: the coherent modules have enough subobjects in `QCoh(𝒪_X)`.
 This is the hypothesis under which the inclusion induces an equivalence of bounded above
 derived categories. -/
-theorem exists_coherent_epi_comp [IsNoetherian X]
+theorem exists_coherent_epi_comp [AlgebraicGeometry.IsNoetherian X]
     ⦃M N : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory⦄ (f : M ⟶ N)
     (hf : Epi f) (hN : coherentInQuasicoherent X N) :
     ∃ (M' : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) (g : M' ⟶ M),
@@ -356,7 +358,7 @@ theorem exists_coherent_epi_comp [IsNoetherian X]
   have hg : Epi g := Functor.map_epi (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι f
   obtain ⟨S, hS⟩ := @exists_finiteTypeQuasicoherentSubobject_epi_comp X _ G F'
     M.property hN g hg
-  have hSc : (S.obj : X.Modules).IsCoherent :=
+  have hSc : (Root.SheafOfModules.IsCoherent (S.obj : X.Modules)) :=
     @Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isQuasicoherent_of_isFiniteType
       X _ (S.obj : X.Modules) S.property.1 S.property.2
   refine ⟨⟨(S.obj : X.Modules), S.property.1⟩, ObjectProperty.homMk S.obj.arrow, hSc, ?_⟩
@@ -365,3 +367,4 @@ theorem exists_coherent_epi_comp [IsNoetherian X]
 end AlgebraicGeometry
 
 end
+end Stacks

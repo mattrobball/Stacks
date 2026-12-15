@@ -48,6 +48,7 @@ the subfamily to a member of the family is an fpqc covering, hence an epimorphic
 * [Stacks Project, Tag 02VU](https://stacks.math.columbia.edu/tag/02VU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -55,12 +56,13 @@ noncomputable section
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- Morphisms out of a scheme are determined by their restrictions along an fpqc covering. -/
-theorem hom_ext_of_mem_fpqcPrecoverage {T Z : Scheme.{u}} {J : Type w} {Y : J → Scheme.{u}}
-    (g : ∀ j, Y j ⟶ T) (hg : Presieve.ofArrows Y g ∈ Scheme.fpqcPrecoverage T)
+theorem hom_ext_of_mem_fpqcPrecoverage {T Z : AlgebraicGeometry.Scheme.{u}} {J : Type w} {Y : J → AlgebraicGeometry.Scheme.{u}}
+    (g : ∀ j, Y j ⟶ T) (hg : Presieve.ofArrows Y g ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T)
     {a b : T ⟶ Z} (h : ∀ j, g j ≫ a = g j ≫ b) : a = b := by
   have hs : Presieve.IsSheafFor (yoneda.obj Z) (Presieve.ofArrows Y g) :=
     (GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable _).isSheafFor _
@@ -71,13 +73,13 @@ theorem hom_ext_of_mem_fpqcPrecoverage {T Z : Scheme.{u}} {J : Type w} {Y : J �
 
 /-- A covering family for the quasi-compact precoverage attached to a property of morphisms
 admits a covering subfamily indexed in the universe of the schemes. -/
-theorem exists_small_subfamily_propQC {P : MorphismProperty Scheme.{u}} {S : Scheme.{u}}
-    {I : Type v} {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S)
-    (hf : Presieve.ofArrows X f ∈ Scheme.propQCPrecoverage P S) :
+theorem exists_small_subfamily_propQC {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} {S : AlgebraicGeometry.Scheme.{u}}
+    {I : Type v} {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.propQCPrecoverage P S) :
     ∃ (I' : Type u) (r : I' → I),
       Presieve.ofArrows (fun i' ↦ X (r i')) (fun i' ↦ f (r i')) ∈
-        Scheme.propQCPrecoverage P S := by
-  let E : (Scheme.propQCPrecoverage P).ZeroHypercover.{v} S := ⟨⟨I, X, f⟩, hf⟩
+        AlgebraicGeometry.Scheme.propQCPrecoverage P S := by
+  let E : (AlgebraicGeometry.Scheme.propQCPrecoverage P).ZeroHypercover.{v} S := ⟨⟨I, X, f⟩, hf⟩
   have hES : Precoverage.ZeroHypercover.Small.{u} E := inferInstance
   exact ⟨Precoverage.ZeroHypercover.Small.Index E,
     Precoverage.ZeroHypercover.Small.restrictFun E,
@@ -85,15 +87,15 @@ theorem exists_small_subfamily_propQC {P : MorphismProperty Scheme.{u}} {S : Sch
 
 /-- An fpqc covering family admits a covering subfamily indexed in the universe of the
 schemes. -/
-theorem exists_small_subfamily {S : Scheme.{u}} {I : Type v} {X : I → Scheme.{u}}
-    (f : ∀ i, X i ⟶ S) (hf : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage S) :
+theorem exists_small_subfamily {S : AlgebraicGeometry.Scheme.{u}} {I : Type v} {X : I → AlgebraicGeometry.Scheme.{u}}
+    (f : ∀ i, X i ⟶ S) (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) :
     ∃ (I' : Type u) (r : I' → I),
-      Presieve.ofArrows (fun i' ↦ X (r i')) (fun i' ↦ f (r i')) ∈ Scheme.fpqcPrecoverage S :=
+      Presieve.ofArrows (fun i' ↦ X (r i')) (fun i' ↦ f (r i')) ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S :=
   exists_small_subfamily_propQC f hf
 
 namespace DescentData
 
-variable {ι : Type v} {S : Scheme.{u}} {X : ι → Scheme.{u}} {f : ∀ i, X i ⟶ S}
+variable {ι : Type v} {S : AlgebraicGeometry.Scheme.{u}} {X : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ S}
 
 /-- The restriction of a chart along a map of index types. -/
 def Chart.reindex {D : DescentData f} (C : D.Chart) {J : Type w} (m : J → ι) :
@@ -116,31 +118,31 @@ lemma Chart.reindex_proj {D : DescentData f} (C : D.Chart) {J : Type w} (m : J �
 
 /-- **Effectivity along an fpqc covering family indexed in an arbitrary universe, reduced to
 the subfamilies indexed in the universe of the schemes.** -/
-theorem isFamilyEffective_of_forall_reindex {I : Type v} {S : Scheme.{u}} {X : I → Scheme.{u}}
-    (f : ∀ i, X i ⟶ S) (hf : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage S)
+theorem isFamilyEffective_of_forall_reindex {I : Type v} {S : AlgebraicGeometry.Scheme.{u}} {X : I → AlgebraicGeometry.Scheme.{u}}
+    (f : ∀ i, X i ⟶ S) (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S)
     (D : DescentData f)
     (H : ∀ (J : Type u) (m : J → I),
-      Presieve.ofArrows (fun j ↦ X (m j)) (fun j ↦ f (m j)) ∈ Scheme.fpqcPrecoverage S →
+      Presieve.ofArrows (fun j ↦ X (m j)) (fun j ↦ f (m j)) ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S →
         (D.reindex m).IsFamilyEffective) :
     D.IsFamilyEffective := by
   classical
   obtain ⟨I', r, hr⟩ := exists_small_subfamily f hf
-  have hflat : ∀ i, Flat (f i) := fun i ↦ ((Scheme.ofArrows_mem_precoverage_iff _).1 hf.2).2 i
+  have hflat : ∀ i, AlgebraicGeometry.Flat (f i) := fun i ↦ ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).1 hf.2).2 i
   have hcov : ∀ {K : Type u} (k : K → I),
       Presieve.ofArrows (fun x ↦ X (Sum.elim r k x)) (fun x ↦ f (Sum.elim r k x)) ∈
-        Scheme.fpqcPrecoverage S := by
+        AlgebraicGeometry.Scheme.fpqcPrecoverage S := by
     intro K k
     refine ⟨?_, ?_⟩
-    · have hsub : QuasiCompactCover (⟨I', fun i' ↦ X (r i'), fun i' ↦ f (r i')⟩ :
-          PreZeroHypercover.{u} S) := Scheme.presieve₀_mem_qcPrecoverage_iff.1 hr.1
-      exact Scheme.presieve₀_mem_qcPrecoverage_iff.2
-        (QuasiCompactCover.of_hom
+    · have hsub : AlgebraicGeometry.QuasiCompactCover (⟨I', fun i' ↦ X (r i'), fun i' ↦ f (r i')⟩ :
+          PreZeroHypercover.{u} S) := AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff.1 hr.1
+      exact AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff.2
+        (AlgebraicGeometry.QuasiCompactCover.of_hom
           (𝒰 := (⟨I' ⊕ K, fun x ↦ X (Sum.elim r k x),
             fun x ↦ f (Sum.elim r k x)⟩ : PreZeroHypercover.{u} S))
           (𝒱 := (⟨I', fun i' ↦ X (r i'), fun i' ↦ f (r i')⟩ : PreZeroHypercover.{u} S))
           ⟨Sum.inl, fun _ ↦ 𝟙 _, by simp⟩)
-    · refine (Scheme.ofArrows_mem_precoverage_iff _).2 ⟨fun x ↦ ?_, fun x ↦ hflat _⟩
-      obtain ⟨i', hi'⟩ := ((Scheme.ofArrows_mem_precoverage_iff _).1 hr.2).1 x
+    · refine (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).2 ⟨fun x ↦ ?_, fun x ↦ hflat _⟩
+      obtain ⟨i', hi'⟩ := ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).1 hr.2).1 x
       exact ⟨Sum.inl i', hi'⟩
   obtain ⟨C₀⟩ := nonempty_chart_of_isFamilyEffective _ (H I' r hr)
   let ch : ∀ (K : Type u) (k : K → I), (D.reindex (Sum.elim r k)).Chart := fun K k ↦
@@ -174,7 +176,7 @@ theorem isFamilyEffective_of_forall_reindex {I : Type v} {S : Scheme.{u}} {X : I
   have hcovobj : ∀ i : I, Presieve.ofArrows
       (fun i' : I' ↦ pullback ((D.obj i).hom ≫ f i) (f (r i')))
       (fun i' ↦ pullback.fst ((D.obj i).hom ≫ f i) (f (r i'))) ∈
-        Scheme.fpqcPrecoverage (D.obj i).left := fun i ↦
+        AlgebraicGeometry.Scheme.fpqcPrecoverage (D.obj i).left := fun i ↦
     Precoverage.mem_coverings_of_isPullback (fun i' ↦ f (r i')) hr ((D.obj i).hom ≫ f i)
       _ (fun i' ↦ pullback.snd _ _) fun i' ↦ IsPullback.of_hasPullback _ _
   let proj : ∀ i : I, (D.obj i).left ⟶ C₀.base.left := fun i ↦
@@ -208,10 +210,10 @@ indexed by a type in an arbitrary universe, and let `D` be a descent datum relat
 all of whose structure morphisms `V i ⟶ X i` are affine. Then `D` is effective: it is isomorphic to
 the canonical descent datum of a scheme over `S`. -/
 @[stacks 0245 "for a covering family indexed in an arbitrary universe", sga "3 IX 2.3" "partial"]
-theorem isFamilyEffective_of_isAffineHom_of_anyIndex {I : Type v} {S : Scheme.{u}}
-    {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage S) (D : DescentData f)
-    (hD : ∀ i, IsAffineHom (D.obj i).hom) : D.IsFamilyEffective :=
+theorem isFamilyEffective_of_isAffineHom_of_anyIndex {I : Type v} {S : AlgebraicGeometry.Scheme.{u}}
+    {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) (D : DescentData f)
+    (hD : ∀ i, AlgebraicGeometry.IsAffineHom (D.obj i).hom) : D.IsFamilyEffective :=
   isFamilyEffective_of_forall_reindex f hf D fun _ m hm ↦
     isFamilyEffective_of_isAffineHom (fun j ↦ f (m j)) hm (D.reindex m) fun j ↦ hD (m j)
 
@@ -222,3 +224,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

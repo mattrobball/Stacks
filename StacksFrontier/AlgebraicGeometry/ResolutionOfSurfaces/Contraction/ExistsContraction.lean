@@ -37,13 +37,15 @@ factorization (`AlgebraicGeometry.isContractionOfExceptionalCurve_toNormalizatio
 * [Stacks Project, Tag 0C2L](https://stacks.math.columbia.edu/tag/0C2L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 /-- **The first factor of the Stein factorization contracts an exceptional curve of the first
@@ -53,9 +55,9 @@ curve of the first kind cut out by `D` and presented as `𝐏¹_k` by `e`, and `
 morphism to a Noetherian scheme carrying `E` to a point `y` and quasi-finite at every point off
 `E`. Then `f.toNormalization` is a contraction of `E`. -/
 public theorem isContractionOfExceptionalCurve_toNormalization
-    {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y] {D : X.IdealSheafData} {k : Type u}
-    [Field k] {e : projectiveLineProj k ≅ D.subscheme} (hE : D.IsExceptionalCurveOfFirstKind k e)
-    (f : X ⟶ Y) [IsProper f] (y : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] {D : X.IdealSheafData} {k : Type u}
+    [Field k] {e : projectiveLineProj k ≅ D.subscheme} (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e))
+    (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] (y : Y)
     (hmaps : ∀ z : D.subscheme, f.base (D.subschemeι.base z) = y)
     (hqf : ∀ x ∉ (D.support : Set X), quasiFiniteAt f x) :
     IsContractionOfExceptionalCurve D f.toNormalization := by
@@ -63,15 +65,15 @@ public theorem isContractionOfExceptionalCurve_toNormalization
   have hA :=
     Scheme.IdealSheafData.isRegularLocalRing_formalNeighborhoodRing_of_isExceptionalCurveOfFirstKind
       hE
-  open Scheme.IdealSheafData in
-  have h₂ := ringKrullDim_formalNeighborhoodRing_eq_two_of_isExceptionalCurveOfFirstKind hE
+  open _root_.AlgebraicGeometry.Scheme.IdealSheafData in
+  have h₂ := AlgebraicGeometry.Scheme.IdealSheafData.ringKrullDim_formalNeighborhoodRing_eq_two_of_isExceptionalCurveOfFirstKind hE
   refine isContractionOfExceptionalCurve_toNormalization_of_steinSetup hE f y hmaps hqf
     (fun Y' f' y' hs ↦ ?_) (fun Y' f' y' hs ↦ ?_) (fun Y' f' y' hs hy' ↦ ?_)
     (fun Y' f' y' hs hy' g hg ↦
       isIso_blowUpClassifying_of_steinSetup_of_isNoetherian hE f' y' hs hy' ?_ ?_ ?_ g hg)
   all_goals
     have hmaps' : ∀ x ∈ (D.support : Set X), f'.base x = y' :=
-      (D.forall_subschemeι_base_eq_iff_forall_mem_support f' y').1 hs.base_eq
+      ((AlgebraicGeometry.Scheme.IdealSheafData.forall_subschemeι_base_eq_iff_forall_mem_support D f' y')).1 hs.base_eq
     have hfib' := preimage_singleton_subset_support_of_steinSetup e f' y' hs
     first
     | exact Scheme.IdealSheafData.isRegularLocalRing_stalk_of_steinSetup e f' y' hs hmaps' hfib' hA
@@ -89,15 +91,15 @@ is the Stein factorization of `f`: `f = b ≫ π` with `𝒪_Z ⟶ b_* 𝒪_X` a
 integral, which characterises the Stein factorization ([Stacks, Tag 03H0]). -/
 @[stacks 0C2L]
 public theorem exists_isContractionOfExceptionalCurve_isSteinFactorization
-    {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y] {D : X.IdealSheafData} {k : Type u}
-    [Field k] {e : projectiveLineProj k ≅ D.subscheme} (hE : D.IsExceptionalCurveOfFirstKind k e)
-    (f : X ⟶ Y) [IsProper f] (y : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] {D : X.IdealSheafData} {k : Type u}
+    [Field k] {e : projectiveLineProj k ≅ D.subscheme} (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e))
+    (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] (y : Y)
     (hmaps : ∀ z : D.subscheme, f.base (D.subschemeι.base z) = y)
     (hqf : ∀ x ∉ (D.support : Set X), quasiFiniteAt f x) :
-    ∃ (Z : Scheme.{u}) (b : X ⟶ Z) (π : Z ⟶ Y), b ≫ π = f ∧ IsIso b.c ∧ IsIntegralHom π ∧
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (b : X ⟶ Z) (π : Z ⟶ Y), b ≫ π = f ∧ IsIso b.c ∧ AlgebraicGeometry.IsIntegralHom π ∧
       IsContractionOfExceptionalCurve D b :=
   ⟨f.normalization, f.toNormalization, f.fromNormalization,
-    Scheme.Hom.toNormalization_fromNormalization f,
+    AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization f,
     Stacks.SteinFactorization.isIso_c_toNormalization_of_isProper f,
     Stacks.SteinFactorization.isIntegralHom_fromNormalization f,
     isContractionOfExceptionalCurve_toNormalization hE f y hmaps hqf⟩
@@ -105,3 +107,4 @@ public theorem exists_isContractionOfExceptionalCurve_isSteinFactorization
 end AlgebraicGeometry
 
 end
+end Stacks

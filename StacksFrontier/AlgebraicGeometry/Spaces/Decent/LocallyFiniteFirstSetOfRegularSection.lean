@@ -58,17 +58,19 @@ hypothesis can be stated.  The two proofs of it agree by proof irrelevance.
 * [Stacks Project, Tag 0AD4](https://stacks.math.columbia.edu/tag/0AD4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X)
     (RR : PrimeDivisor B S hS X → Type u) [∀ Z, CommRing (RR Z)] [∀ Z, IsLocalRing (RR Z)]
@@ -81,7 +83,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
       (IsLocalRing.ResidueField
         ((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.stalk
           (Z.genericChart B S hS hX hdec).point)) (RR Z)]
-    (hRR : ∀ Z : PrimeDivisor B S hS X, B.Contains (Spec (.of (RR Z))))
+    (hRR : ∀ Z : PrimeDivisor B S hS X, B.Contains (AlgebraicGeometry.Spec (.of (RR Z))))
 
 include hX hdec in
 /-- **Stacks 0EPS, the first set.**  Let `S` be a scheme, let `X` be a locally Noetherian
@@ -92,7 +94,7 @@ meromorphic section of `ℒ`.  Then the prime divisors `Z` of `X` whose generic 
   finite -- unconditionally, at the hypotheses of the source, the nonempty open subspace of the
   source's first sentence being produced rather than assumed"]
 theorem locallyFinite_primeDivisor_not_memGenericModuleStalk_of_isIntegral
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
     (hint : IsIntegralSpace B S hS X) (L : Modules.{u, u} B S hS X hX)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible
       (structureCommRings B S hS (⟨X, hX⟩ : AlgebraicSpaces B S hS))
@@ -138,3 +140,4 @@ theorem locallyFinite_primeDivisor_not_memGenericModuleStalk_of_isIntegral
 end AlgebraicGeometry.Space
 
 end
+end Stacks

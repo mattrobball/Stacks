@@ -34,13 +34,14 @@ algebras are commutative, as in the Stacks Project convention (Tag 0006).
 * [Stacks Project, Tag 05EU](https://stacks.math.columbia.edu/tag/05EU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace FormalGlueing
 
 universe u v w
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits MonoidalCategory
 open FormalGlueing
 
 open scoped TensorProduct
@@ -759,3 +760,4 @@ public theorem formalGlueing_preserves_moduleProperties_tensor_and_algebras :
 end FormalGlueing
 
 end
+end Stacks

@@ -28,9 +28,11 @@ This is the topological reduction in the proof of Stacks 0E96.
 
 @[expose] public section
 
+namespace Stacks
 open Set
 
 namespace TopologicalSpace
+open scoped _root_.TopologicalSpace
 
 /-- **A subset of a quasi-compact subset of a locally Noetherian space is Noetherian.** Let `X`
 be locally Noetherian and `K ⊆ X` quasi-compact. Every point of `K` has a Noetherian open
@@ -38,17 +40,18 @@ neighbourhood, finitely many of them cover `K`, and their union is Noetherian by
 any `T ⊆ K` lies in that union, so it is Noetherian by Stacks 0052. -/
 theorem noetherianSpace_of_subset_of_isCompact {X : Type*} [TopologicalSpace X]
     (hX : IsLocallyNoetherianSpace X) {K T : Set X} (hK : IsCompact K) (hTK : T ⊆ K) :
-    NoetherianSpace T := by
+    TopologicalSpace.NoetherianSpace T := by
   choose U hUopen hxU hUnoeth using hX
   obtain ⟨t, ht⟩ : ∃ t : Finset X, K ⊆ ⋃ x ∈ t, U x :=
     hK.elim_finite_subcover U hUopen fun x _ => mem_iUnion.mpr ⟨x, hxU x⟩
-  have hunion : NoetherianSpace (⋃ x : (t : Set X), U x.val) := by
-    have : ∀ x : (t : Set X), NoetherianSpace (U x.val) := fun x => hUnoeth x.val
-    exact NoetherianSpace.iUnion (fun x : (t : Set X) => U x.val)
+  have hunion : TopologicalSpace.NoetherianSpace (⋃ x : (t : Set X), U x.val) := by
+    have : ∀ x : (t : Set X), TopologicalSpace.NoetherianSpace (U x.val) := fun x => hUnoeth x.val
+    exact TopologicalSpace.NoetherianSpace.iUnion (fun x : (t : Set X) => U x.val)
   have hsub : T ⊆ ⋃ x : (t : Set X), U x.val := by
     intro y hy
     obtain ⟨x, hx, hyx⟩ := mem_iUnion₂.mp (ht (hTK hy))
     exact mem_iUnion.mpr ⟨⟨x, hx⟩, hyx⟩
-  exact NoetherianSpace.of_subset hsub
+  exact TopologicalSpace.NoetherianSpace.of_subset hsub
 
 end TopologicalSpace
+end Stacks

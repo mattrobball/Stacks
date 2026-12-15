@@ -22,7 +22,7 @@ open CategoryTheory CategoryTheory.Limits
 
 universe u
 
-attribute [instance] AlgebraicGeometry.Scheme.etalePrecoverage_isStableUnderComposition
+attribute [instance] Stacks.AlgebraicGeometry.Scheme.etalePrecoverage_isStableUnderComposition
 
 namespace AlgebraicGeometry
 

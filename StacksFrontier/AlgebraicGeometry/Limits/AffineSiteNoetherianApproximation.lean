@@ -29,35 +29,37 @@ Axioms, Definition 07XL). Every stage is affine, Noetherian and of finite type o
 * [Stacks Project, Tag 07XL](https://stacks.math.columbia.edu/tag/07XL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
 /-- The unique morphism from a scheme of the site to `Spec(ℤ)`. -/
 noncomputable def toIntegerBaseSite (X : B.Schemes) : X ⟶ B.obj hZ :=
-  B.inclusion.preimage (specULiftZIsTerminal.from (B.inclusion.obj X))
+  B.inclusion.preimage (AlgebraicGeometry.specULiftZIsTerminal.from (B.inclusion.obj X))
 
 /-- Any two morphisms from a scheme of the site to `Spec(ℤ)` agree. -/
 theorem toIntegerBaseSite_ext {X : B.Schemes} (f g : X ⟶ B.obj hZ) : f = g :=
-  B.inclusion.map_injective (specULiftZIsTerminal.hom_ext _ _)
+  B.inclusion.map_injective (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)
 
 variable (T : BigFppfOver B integerBase hZ)
-  [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj T)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj T)]
 
 /-- **The stages are contained in the site.** A subalgebra of the ring of global sections of a
 contained affine scheme has fewer elements than the cutoff. -/
 theorem contains_spec_adjoinFinset
     (i : Finset Γ((BigFppfOver.toScheme B integerBase hZ).obj T, ⊤)) :
-    B.Contains (Spec (CommRingCat.of (Algebra.adjoin ℤ
+    B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (Algebra.adjoin ℤ
       (i : Set Γ((BigFppfOver.toScheme B integerBase hZ).obj T, ⊤))))) := by
   set X := (BigFppfOver.toScheme B integerBase hZ).obj T
-  have hX : X.size < B.cutoff := T.left.property
+  have hX : (Scheme.size X) < B.cutoff := T.left.property
   have hR : Cardinal.mk Γ(X, ⊤) < B.cutoff := by
     have h := Scheme.size_congr X.isoSpec
     rw [Scheme.size_Spec] at h
@@ -91,7 +93,7 @@ theorem affineSiteStageDiagram_toScheme_obj
 
 /-- `T` as an object of the big affine fppf category. -/
 abbrev affineSiteObj : BigAffineFppf B integerBase hZ :=
-  ⟨T, (inferInstance : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj T))⟩
+  ⟨T, (inferInstance : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj T))⟩
 
 /-- **The cone with vertex `T` over the stages.** Its legs are those of
 `AlgebraicGeometry.affineStageCone`. -/
@@ -120,10 +122,11 @@ noncomputable def isLimit_affineSiteStageCone :
 /-- Every stage is a Noetherian scheme. -/
 instance isNoetherian_affineSiteStageDiagram_obj
     (i : (Finset Γ((BigFppfOver.toScheme B integerBase hZ).obj T, ⊤))ᵒᵖ) :
-    IsNoetherian ((BigAffineFppf.toScheme B integerBase hZ).obj
+    AlgebraicGeometry.IsNoetherian ((BigAffineFppf.toScheme B integerBase hZ).obj
       ((affineSiteStageDiagram B hZ T).obj i)) :=
   isNoetherian_specAdjoinFinsetDiagram_obj _ i
 
 end AlgebraicGeometry
 
 end
+end Stacks

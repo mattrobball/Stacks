@@ -38,13 +38,15 @@ derived pullback `Lg^* : D(A, d) ⥤ D(A', d)` and its restriction `QC(A, d) ⥤
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe u
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
   GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
@@ -165,7 +167,7 @@ instance pullbackHomotopyFunctor_linear : (pullbackHomotopyFunctor φ).Linear R 
 K-projective, which reach every object of `D(A, d)`, and there it is the pullback, which is
 `R`-linear. -/
 instance chaoticDerivedPullback_linear : (chaoticDerivedPullback φ).Linear R := by
-  refine Functor.linear_of_map_smul_id_of_resolving (toDerivedCategory.{u, u, u} A)
+  refine CategoryTheory.Functor.linear_of_map_smul_id_of_resolving (toDerivedCategory.{u, u, u} A)
     (chaoticDerivedPullback φ) (sectionGoodProperty A) (fun X => ?_) (fun Y hY r => ?_)
   · obtain ⟨Y, hY, s, hs⟩ :=
       exists_sectionGoodProperty A ((toDerivedCategory.{u, u, u} A).objPreimage X)
@@ -190,3 +192,4 @@ instance chaoticQCPullback_linear : (chaoticQCPullback φ).Linear R where
     exact (chaoticDerivedPullback φ).map_smul r f.hom
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

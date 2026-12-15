@@ -79,7 +79,7 @@ public theorem isIso_comparisonMap_of_associatedPointsClosureDimensionBound
     {A : Type u} [CommRing A] [IsNoetherianRing A] (I a : Ideal A) (hIa : I ≤ a)
     (hcomplete : IsAdicComplete I A)
     (hdualizing : ∃ K : DerivedCategory (ModuleCat.{u} A), Dualizing.IsDualizingComplex K)
-    (F : (complementZeroLocus A a : Scheme).Modules) [F.IsCoherent]
+    (F : (complementZeroLocus A a : Scheme).Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hdim : AssociatedPointsClosureDimensionBound A I a F) :
     IsIso (comparisonMap A I a F) :=
   isIso_comparisonMap_of_bootstrapHypotheses_of_completedComplement A I a

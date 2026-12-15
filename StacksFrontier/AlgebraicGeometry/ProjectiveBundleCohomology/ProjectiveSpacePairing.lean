@@ -114,18 +114,18 @@ variable (A : Type u) [CommRing A] (m : ℕ)
 /-- **`Hᵠ(ℙⁿ_A, 𝒪(e)) = 0` for `q < n` and `e < 0`**, `n = m + 1`. -/
 theorem isZero_Hgroup_twistingSheaf_of_lt (e : ℤ) (he : e < 0) (q : ℕ) (hq : q < m + 1) :
     IsZero (Hgroup (projRingSheaf (polyGrading A (m + 1))) ⊤ q
-      (twistingSheaf (polyGrading A (m + 1)) e)) := by
+      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A (m + 1)) e)) := by
   have h0 : IsZero (Stacks.ProjectiveSpace.Cohomology.twistCohomology A (m + 1) e q) :=
     Stacks.ProjectiveSpace.Cohomology.isZero_twistCohomology A (m + 1) e q (by omega)
   have h1 : IsZero (((Stacks.Cohomology.sectionsFunctor
       (AlgebraicGeometry.Proj (polyGrading A (m + 1))) ⊤).rightDerived q).obj
-      (twistingSheaf (polyGrading A (m + 1)) e)) := by
+      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A (m + 1)) e)) := by
     have hs : Subsingleton (Stacks.ProjectiveSpace.Cohomology.twistCohomology A (m + 1) e q) :=
       ModuleCat.subsingleton_of_isZero h0
     rw [ModuleCat.isZero_iff_subsingleton]
     exact hs
   exact (Stacks.Cohomology.CechAcyclic.isZero_rightDerived_evaluation_iff_isZero_Hgroup
-    (projRingSheaf (polyGrading A (m + 1))) ⊤ q (twistingSheaf (polyGrading A (m + 1)) e)).mp h1
+    (projRingSheaf (polyGrading A (m + 1))) ⊤ q (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A (m + 1)) e)).mp h1
 
 /-- The degree `j` of a nonempty term of the Koszul complex on `m + 2` coordinates satisfies
 `0 ≤ j ≤ m + 2`. -/
@@ -222,7 +222,7 @@ variable {A m}
 /-- On top cohomology, the projection of an element included into a summand of a term of the
 Koszul complex is the element itself. -/
 private theorem topH_π_ι_self (a j : ℤ) (l : koszulIndex (m + 1 + 1) j)
-    (x : (topH A m).obj (twistingSheaf (polyGrading A (m + 1)) (a + j))) :
+    (x : (topH A m).obj (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A (m + 1)) (a + j))) :
     ((topH A m).map (biproduct.π (koszulFamily A (m + 1) a j) l)).hom
       (((topH A m).map (biproduct.ι (koszulFamily A (m + 1) a j) l)).hom x) = x := by
   rw [← ConcreteCategory.comp_apply, ← Functor.map_comp, biproduct.ι_π_self,
@@ -233,7 +233,7 @@ private theorem topH_π_ι_self (a j : ℤ) (l : koszulIndex (m + 1 + 1) j)
 `koszulCoeff A (m + 1) a j l u`. -/
 private theorem topH_π_koszulDiff_ι (a j : ℤ) (l : koszulIndex (m + 1 + 1) j)
     (u : koszulIndex (m + 1 + 1) (j + 1))
-    (x : (topH A m).obj (twistingSheaf (polyGrading A (m + 1)) (a + j))) :
+    (x : (topH A m).obj (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A (m + 1)) (a + j))) :
     ((topH A m).map (biproduct.π (koszulFamily A (m + 1) a (j + 1)) u)).hom
       (((topH A m).map ((koszulComplex A (m + 1) a).d j (j + 1))).hom
         (((topH A m).map (biproduct.ι (koszulFamily A (m + 1) a j) l)).hom x)) =
@@ -247,7 +247,7 @@ private theorem topH_π_koszulDiff_ι (a j : ℤ) (l : koszulIndex (m + 1 + 1) j
 
 /-- **A top cohomology class of `𝒪(d)`, `d ≤ -n - 2`, killed by every coordinate vanishes.** -/
 theorem eq_zero_of_mulX {d e : ℤ} (he : 1 + d = e) (hd : d + (m + 2) < 0)
-    (c : (topH A m).obj (twistingSheaf (polyGrading A (m + 1)) d))
+    (c : (topH A m).obj (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A (m + 1)) d))
     (hc : ∀ i, ((topH A m).map (twistMulX A (m + 1) i d e he)).hom c = 0) : c = 0 := by
   obtain ⟨a, rfl⟩ : ∃ a, d = a + 0 := ⟨d, (add_zero d).symm⟩
   obtain rfl : e = a + (0 + 1) := by omega
@@ -311,20 +311,20 @@ theorem koszulCoeff_singleIndex_of_notMem (a : ℤ) (u : koszulIndex (m + 1 + 1)
 every class to zero when the coordinate of `l` does not lie in `u`. -/
 theorem topH_map_koszulCoeff_eq_zero (a : ℤ) (u : koszulIndex (m + 1 + 1) 2)
     (l : koszulIndex (m + 1 + 1) 1) (hl : singleIndexElt l ∉ u.val)
-    (x : (topH A m).obj (twistingSheaf (polyGrading A (m + 1)) (a + 1))) :
+    (x : (topH A m).obj (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A (m + 1)) (a + 1))) :
     ((topH A m).map (koszulCoeff A (m + 1) a 1 l u)).hom x = 0 := by
   rw [koszulCoeff_singleIndex_of_notMem a u l hl, Functor.map_zero]
   rfl
 
 /-- The family `(cᵢ)` placed in the summands of the first term of the Koszul complex. -/
 def koszulOneElement (a : ℤ)
-    (c : Fin (m + 1 + 1) → (topH A m).obj (twistingSheaf (polyGrading A (m + 1)) (a + 1))) :
+    (c : Fin (m + 1 + 1) → (topH A m).obj (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A (m + 1)) (a + 1))) :
     (topH A m).obj ((koszulComplex A (m + 1) a).X 1) :=
   ∑ l, ((topH A m).map (biproduct.ι (koszulFamily A (m + 1) a 1) l)).hom (c (singleIndexElt l))
 
 /-- The component of `koszulOneElement a c` at the index `t` is `c` at the coordinate of `t`. -/
 theorem π_koszulOneElement (a : ℤ)
-    (c : Fin (m + 1 + 1) → (topH A m).obj (twistingSheaf (polyGrading A (m + 1)) (a + 1)))
+    (c : Fin (m + 1 + 1) → (topH A m).obj (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A (m + 1)) (a + 1)))
     (t : koszulIndex (m + 1 + 1) 1) :
     ((topH A m).map (biproduct.π (koszulFamily A (m + 1) a 1) t)).hom (koszulOneElement a c) =
       c (singleIndexElt t) :=
@@ -333,7 +333,7 @@ theorem π_koszulOneElement (a : ℤ)
 /-- For a compatible family `(cᵢ)` of top cohomology classes, `Xⱼ cᵢ = Xᵢ cⱼ`, and
 `u = {i, j}`, the two components of the second Koszul differential landing in `u` cancel. -/
 private theorem topH_map_koszulCoeff_pair_add_eq_zero (a : ℤ) (hf : 1 + (a + 1) = a + (1 + 1))
-    (c : Fin (m + 1 + 1) → (topH A m).obj (twistingSheaf (polyGrading A (m + 1)) (a + 1)))
+    (c : Fin (m + 1 + 1) → (topH A m).obj (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A (m + 1)) (a + 1)))
     (hc : ∀ i j, ((topH A m).map (twistMulX A (m + 1) j (a + 1) (a + (1 + 1)) hf)).hom (c i) =
       ((topH A m).map (twistMulX A (m + 1) i (a + 1) (a + (1 + 1)) hf)).hom (c j))
     (u : koszulIndex (m + 1 + 1) 2) {i j : Fin (m + 1 + 1)} (hij : i ≠ j) (hu : u.val = {i, j}) :
@@ -387,7 +387,7 @@ private theorem topH_map_koszulCoeff_pair_add_eq_zero (a : ℤ) (hf : 1 + (a + 1
 /-- For a compatible family `(cᵢ)` of top cohomology classes, `Xⱼ cᵢ = Xᵢ cⱼ`, the second
 Koszul differential kills `koszulOneElement a c`. -/
 theorem d_koszulOneElement (a : ℤ) (hf : 1 + (a + 1) = a + (1 + 1))
-    (c : Fin (m + 1 + 1) → (topH A m).obj (twistingSheaf (polyGrading A (m + 1)) (a + 1)))
+    (c : Fin (m + 1 + 1) → (topH A m).obj (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A (m + 1)) (a + 1)))
     (hc : ∀ i j, ((topH A m).map (twistMulX A (m + 1) j (a + 1) (a + (1 + 1)) hf)).hom (c i) =
       ((topH A m).map (twistMulX A (m + 1) i (a + 1) (a + (1 + 1)) hf)).hom (c j)) :
     ((topH A m).map ((koszulComplex A (m + 1) a).d 1 2)).hom (koszulOneElement a c) = 0 := by
@@ -435,7 +435,7 @@ theorem topH_map_twistMulX_π_emptyIndex (a : ℤ) (he : 1 + (a + 0) = a + 1)
 /-- **A compatible family of top cohomology classes of `𝒪(d+1)`, `d ≤ -n - 2`, is the family of
 products of one class of `𝒪(d)` with the coordinates.** -/
 theorem exists_mulX_eq {d e f : ℤ} (he : 1 + d = e) (hf : 1 + e = f) (hd : d + (m + 2) < 0)
-    (c : Fin (m + 1 + 1) → (topH A m).obj (twistingSheaf (polyGrading A (m + 1)) e))
+    (c : Fin (m + 1 + 1) → (topH A m).obj (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A (m + 1)) e))
     (hc : ∀ i j, ((topH A m).map (twistMulX A (m + 1) j e f hf)).hom (c i) =
       ((topH A m).map (twistMulX A (m + 1) i e f hf)).hom (c j)) :
     ∃ x, ∀ i, ((topH A m).map (twistMulX A (m + 1) i d e he)).hom x = c i := by
@@ -470,8 +470,8 @@ def monomialElt {k : ℕ} (α : Monomials m k) : polyGrading A (m + 1) k :=
 
 /-- **Multiplication by `X^α`**, `𝒪(d) ⟶ 𝒪(e)` for `e = k + d`. -/
 def mulMonomial {k : ℕ} (α : Monomials m k) (d e : ℤ) (he : (k : ℤ) + d = e) :
-    twistingSheaf (polyGrading A (m + 1)) d ⟶ twistingSheaf (polyGrading A (m + 1)) e :=
-  twistMulLeftIntOf (polyGrading A (m + 1)) (monomialElt α) d e he
+    ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A (m + 1)) d ⟶ ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A (m + 1)) e :=
+  ProjectiveSpectrum.Proj.twistMulLeftIntOf (polyGrading A (m + 1)) (monomialElt α) d e he
 
 /-- `α + eᵢ`, a monomial of degree `k + 1`. -/
 def Monomials.addSingle {k : ℕ} (α : Monomials m k) (i : Fin (m + 1 + 1)) :
@@ -485,10 +485,10 @@ theorem mulMonomial_comp_twistMulX {k : ℕ} (β : Monomials m k) (i : Fin (m + 
     twistMulX A (m + 1) i d e he ≫ mulMonomial β e g hg =
       mulMonomial (β.addSingle i) d g (by push_cast; omega) := by
   have he' : ((1 : ℕ) : ℤ) + d = e := by rw [Nat.cast_one]; exact he
-  refine (twistMulLeftIntOf_comp (polyGrading A (m + 1)) ⟨MvPolynomial.X i, X_mem_one A (m + 1) i⟩
+  refine (ProjectiveSpectrum.Proj.twistMulLeftIntOf_comp (polyGrading A (m + 1)) ⟨MvPolynomial.X i, X_mem_one A (m + 1) i⟩
     (monomialElt β) d e g he' hg).trans ?_
   refine congrArg (fun x : polyGrading A (m + 1) (k + 1) =>
-    twistMulLeftIntOf (polyGrading A (m + 1)) x d g _) (Subtype.ext ?_)
+    ProjectiveSpectrum.Proj.twistMulLeftIntOf (polyGrading A (m + 1)) x d g _) (Subtype.ext ?_)
   change MvPolynomial.monomial β.val (1 : A) * MvPolynomial.X i =
     MvPolynomial.monomial (β.val + Finsupp.single i 1) 1
   rw [MvPolynomial.X, MvPolynomial.monomial_mul_monomial, one_mul]
@@ -503,7 +503,7 @@ theorem mulMonomial_zero (d : ℤ) (he : ((0 : ℕ) : ℤ) + d = d)
     refine LinearMap.ext fun x => ?_
     change MvPolynomial.monomial α.val 1 * x = x
     rw [hα, MvPolynomial.monomial_zero', MvPolynomial.C_1, one_mul]
-  unfold mulMonomial twistMulLeftIntOf
+  unfold mulMonomial ProjectiveSpectrum.Proj.twistMulLeftIntOf
   rw [← Stacks.AlgebraicGeometry.ProjSheafFunctoriality.associatedModuleSheafMap_id]
   congr 1
 
@@ -516,14 +516,14 @@ variable (A m) in
 /-- **The multiplication pairing on the top cohomology of `𝒪(d)`**, `k = -n - 1 - d`:
 `c ↦ (X^α · c)_α`. -/
 def monomialPairing (k : ℕ) (d : ℤ) (hd : (k : ℤ) + d = -((m + 1 : ℕ) : ℤ) - 1)
-    (c : (topH A m).obj (twistingSheaf (polyGrading A (m + 1)) d)) :
+    (c : (topH A m).obj (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A (m + 1)) d)) :
     Monomials m k →
-      (topH A m).obj (twistingSheaf (polyGrading A (m + 1)) (-((m + 1 : ℕ) : ℤ) - 1)) :=
+      (topH A m).obj (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A (m + 1)) (-((m + 1 : ℕ) : ℤ) - 1)) :=
   fun α => ((topH A m).map (mulMonomial α d _ hd)).hom c
 
 /-- The multiplication pairing commutes with subtraction. -/
 theorem monomialPairing_add (k : ℕ) (d : ℤ) (hd : (k : ℤ) + d = -((m + 1 : ℕ) : ℤ) - 1)
-    (c c' : (topH A m).obj (twistingSheaf (polyGrading A (m + 1)) d)) :
+    (c c' : (topH A m).obj (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A (m + 1)) d)) :
     monomialPairing A m k d hd (c - c') =
       monomialPairing A m k d hd c - monomialPairing A m k d hd c' :=
   funext fun _ => map_sub _ _ _
@@ -533,7 +533,7 @@ theorem monomialPairing_add (k : ℕ) (d : ℤ) (hd : (k : ℤ) + d = -((m + 1 :
 theorem monomialPairing_twistMulX (k : ℕ) (d : ℤ)
     (hd : ((k + 1 : ℕ) : ℤ) + d = -((m + 1 : ℕ) : ℤ) - 1)
     (hd' : (k : ℤ) + (d + 1) = -((m + 1 : ℕ) : ℤ) - 1) (i : Fin (m + 1 + 1))
-    (c : (topH A m).obj (twistingSheaf (polyGrading A (m + 1)) d)) (β : Monomials m k) :
+    (c : (topH A m).obj (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A (m + 1)) d)) (β : Monomials m k) :
     monomialPairing A m k (d + 1) hd'
         (((topH A m).map (twistMulX A (m + 1) i d (d + 1) (by ring))).hom c) β =
       monomialPairing A m (k + 1) d hd c (β.addSingle i) := by
@@ -566,7 +566,7 @@ theorem addSingle_comm {k : ℕ} (γ : Monomials m k) (i j : Fin (m + 1 + 1)) :
 
 /-- For `k = 0`, the pairing sends `c` to `c` at the unique monomial of degree `0`. -/
 theorem monomialPairing_zero (d : ℤ) (hd : ((0 : ℕ) : ℤ) + d = -((m + 1 : ℕ) : ℤ) - 1)
-    (c : (topH A m).obj (twistingSheaf (polyGrading A (m + 1)) d)) (α : Monomials m 0) :
+    (c : (topH A m).obj (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A (m + 1)) d)) (α : Monomials m 0) :
     HEq (monomialPairing A m 0 d hd c α) c := by
   obtain rfl : d = -((m + 1 : ℕ) : ℤ) - 1 := by omega
   unfold monomialPairing
@@ -619,7 +619,7 @@ theorem surjective_monomialPairing (k : ℕ) :
       intro i j
       cases k with
       | zero =>
-        have h0 : IsZero ((topH A m).obj (twistingSheaf (polyGrading A (m + 1)) (d + 1 + 1))) :=
+        have h0 : IsZero ((topH A m).obj (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A (m + 1)) (d + 1 + 1))) :=
           isZero_Hgroup_twistingSheaf_top A m (d + 1 + 1) (by push_cast at hd ⊢; omega)
         exact (eq_zero_of_isZero h0 _).trans (eq_zero_of_isZero h0 _).symm
       | succ k =>

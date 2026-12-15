@@ -117,7 +117,7 @@ hypothesis is sectionwise flatness of the underlying presheaf of modules, which 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology
-open StacksDraft.TotalComplexQuasiIso
+open _root_.Stacks.StacksDraft.TotalComplexQuasiIso
 open Stacks.PresheafOfModules.ChangeOfRings (ringPresheaf)
 
 universe u
@@ -131,11 +131,11 @@ variable {D : Type u} [SmallCategory D] {R : Dᵒᵖ ⥤ CommRingCat.{u}}
 /-- The commutative ring structure on a section ring of the presheaf of rings underlying a
 presheaf of *commutative* rings, which instance search does not see through
 `AlgebraicGeometry.SheafOfModules.ringPresheaf`. -/
-instance commRing_ringPresheaf_obj (X : Dᵒᵖ) : CommRing ↥((ringPresheaf R).obj X) :=
+instance _root_.Stacks.PresheafOfModules.commRing_ringPresheaf_obj (X : Dᵒᵖ) : CommRing ↥((ringPresheaf R).obj X) :=
   inferInstanceAs (CommRing ↥(R.obj X))
 
 /-- **The sections of a free presheaf of modules are a free module**, hence flat. -/
-lemma flat_free_obj (F : Dᵒᵖ ⥤ Type u) (X : Dᵒᵖ) :
+lemma _root_.Stacks.PresheafOfModules.flat_free_obj (F : Dᵒᵖ ⥤ Type u) (X : Dᵒᵖ) :
     Module.Flat ↥((ringPresheaf R).obj X)
       ↥(((PresheafOfModules.free (ringPresheaf R)).obj F).obj X) :=
   inferInstanceAs (Module.Flat ↥((ringPresheaf R).obj X)
@@ -145,8 +145,8 @@ lemma flat_free_obj (F : Dᵒᵖ ⥤ Type u) (X : Dᵒᵖ) :
 presheaves of modules on universe-lifted representables, evaluation at an object preserves that
 coproduct, and the sections of a free presheaf of modules are a free module. This is the flatness
 that the row direction of [Stacks, Tag 08RX] consumes on the terms of a resolution. -/
-lemma flat_stdCover_obj (N : PresheafOfModules.{u} (ringPresheaf R)) (X : Dᵒᵖ) :
-    Module.Flat ↥((ringPresheaf R).obj X) ↥((N.stdCover').obj X) := by
+lemma _root_.Stacks.PresheafOfModules.flat_stdCover_obj (N : PresheafOfModules.{u} (ringPresheaf R)) (X : Dᵒᵖ) :
+    Module.Flat ↥((ringPresheaf R).obj X) ↥(((Stacks.PresheafOfModules.stdCover' N)).obj X) := by
   classical
   have e := Limits.PreservesCoproduct.iso (PresheafOfModules.evaluation (ringPresheaf R) X)
     (fun m : N.Elements => (PresheafOfModules.free (ringPresheaf R)).obj
@@ -155,14 +155,14 @@ lemma flat_stdCover_obj (N : PresheafOfModules.{u} (ringPresheaf R)) (X : Dᵒ�
       ↥(∐ fun m : N.Elements => (PresheafOfModules.evaluation (ringPresheaf R) X).obj
         ((PresheafOfModules.free (ringPresheaf R)).obj (uliftYoneda.{u}.obj m.obj.unop))) :=
     Stacks.SimplicialModules.flat_sigma _
-      (fun m => flat_free_obj (uliftYoneda.{u}.obj m.obj.unop) X)
+      (fun m => Stacks.PresheafOfModules.flat_free_obj (uliftYoneda.{u}.obj m.obj.unop) X)
   exact Module.Flat.of_linearEquiv e.toLinearEquiv
 
 /-- **An object of a resolution by standard covers has flat sections.** A zero object has
 subsingleton sections, and a standard cover has flat ones
 (`PresheafOfModules.flat_stdCover_obj`). -/
-lemma flat_obj_of_isStdCover {N : PresheafOfModules.{u} (ringPresheaf R)}
-    (hN : PresheafOfModules.IsStdCover N) (X : Dᵒᵖ) :
+lemma _root_.Stacks.PresheafOfModules.flat_obj_of_isStdCover {N : PresheafOfModules.{u} (ringPresheaf R)}
+    (hN : Stacks.PresheafOfModules.IsStdCover N) (X : Dᵒᵖ) :
     Module.Flat ↥((ringPresheaf R).obj X) ↥(N.obj X) := by
   obtain hz | ⟨N', ⟨e⟩⟩ := hN
   · have : Subsingleton ↥(N.obj X) :=
@@ -170,15 +170,15 @@ lemma flat_obj_of_isStdCover {N : PresheafOfModules.{u} (ringPresheaf R)}
         (Functor.map_isZero (PresheafOfModules.evaluation (ringPresheaf R) X) hz)
     infer_instance
   · have : Module.Flat ↥((ringPresheaf R).obj X)
-        ↥((PresheafOfModules.evaluation (ringPresheaf R) X).obj N'.stdCover') :=
-      flat_stdCover_obj N' X
+        ↥((PresheafOfModules.evaluation (ringPresheaf R) X).obj (Stacks.PresheafOfModules.stdCover' N')) :=
+      Stacks.PresheafOfModules.flat_stdCover_obj N' X
     exact Module.Flat.of_linearEquiv
       ((PresheafOfModules.evaluation (ringPresheaf R) X).mapIso e).toLinearEquiv
 
 /-- **A presheaf of modules with flat sections, placed in degree zero, has flat sections in every
 degree of the resulting complex**: in degree `0` they are its own, and elsewhere they are a
 subsingleton. -/
-lemma flat_single_obj {M : PresheafOfModules.{u} (ringPresheaf R)}
+lemma _root_.Stacks.PresheafOfModules.flat_single_obj {M : PresheafOfModules.{u} (ringPresheaf R)}
     (hM : ∀ X, Module.Flat ↥((ringPresheaf R).obj X) ↥(M.obj X)) (p : ℤ) (X : Dᵒᵖ) :
     Module.Flat ↥((ringPresheaf R).obj X)
       ↥((((HomologicalComplex.single (PresheafOfModules.{u} (ringPresheaf R))
@@ -305,7 +305,7 @@ def baseChangedMooreSheafCochainCompEvalIso (n : ℕ) :
     (Functor.isoWhiskerLeft
       (changeOfRings θ ⋙ PresheafOfModules.toPresheaf (ringPresheaf O') ⋙
         simplicialCurry AddCommGrpCat.{u})
-      (alternatingFaceMapCochainComplexCompEvalIso (Cᵒᵖ ⥤ AddCommGrpCat.{u}) n))
+      (AlgebraicTopology.alternatingFaceMapCochainComplexCompEvalIso (Cᵒᵖ ⥤ AddCommGrpCat.{u}) n))
     (presheafToSheaf J AddCommGrpCat.{u})
 
 /-- The row `q` of the base-changed double complex of a map of complexes of presheaves of modules
@@ -324,7 +324,7 @@ complexes of presheaves of modules on `Δ × C`, both bounded above by `0` and b
 sections, stays a quasi-isomorphism on the total complexes of the base-changed double complexes.
 
 This is [Stacks, Tag 0133] on the rows; the row `q = -n` is base change followed by exact
-functors, so it is `Stacks.PresheafOfModules.ChangeOfRings.quasiIso_changeOfRings_toPresheaf_map`
+                                                                             functors, so it is `Stacks.PresheafOfModules.ChangeOfRings.quasiIso_changeOfRings_toPresheaf_map`
 transported along `Stacks.SimplicialModules.baseChangedMooreSheafCochainCompEvalIso`, and the rows
 with `q > 0` vanish. This is the hypothesis `hrow` of
 `Stacks.SimplicialModules.quasiIso_totalSingleColumn_baseChangedMooreSheafCochain`. -/
@@ -372,7 +372,7 @@ theorem quasiIso_total_map_baseChangedMooreSheafBicomplex
           (simplicialCurry AddCommGrpCat.{u} ⋙
             ((evaluation SimplexCategoryᵒᵖ (Cᵒᵖ ⥤ AddCommGrpCat.{u})).obj
               (op (SimplexCategory.mk n)) ⋙ presheafToSheaf J AddCommGrpCat.{u}))
-      have hE := Functor.mapHomologicalComplexIso (ComplexShape.up ℤ)
+      have hE := CategoryTheory.Functor.mapHomologicalComplexIso (ComplexShape.up ℤ)
         (baseChangedMooreSheafCochainCompEvalIso J θ n)
       have hcomp : QuasiIso ((((changeOfRings θ ⋙ mooreSheafCochain J O') ⋙
           HomologicalComplex.eval (Sheaf J AddCommGrpCat.{u}) (ComplexShape.up ℤ)

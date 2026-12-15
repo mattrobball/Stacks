@@ -51,9 +51,10 @@ covers a tag.
 * [Stacks Project, Tag 0E1X](https://stacks.math.columbia.edu/tag/0E1X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Functor StacksDraft.DerivedHom
 open CochainComplex.DerivedExtensionScalars
 open CochainComplex.DerivedTensor
 
@@ -151,3 +152,4 @@ theorem tensorBaseChangeMor_eq_iff_natIso_inv
 end Dualizing
 
 end
+end Stacks

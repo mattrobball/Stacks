@@ -60,7 +60,8 @@ base change of the fibre square along a ring map `B' ⟶ D'`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct ChangeOfRings
 
 universe u
@@ -697,3 +698,4 @@ theorem IsRelativeSquare.exists_eq_of_surjective
 end Relative
 
 end MilnorPatching
+end Stacks

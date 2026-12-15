@@ -44,6 +44,7 @@ reason is recorded at greater length in the implementation notes of
   the image of the degreewise comparison `CategoryTheory.NatIso.mapHomologicalComplex`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -167,3 +168,4 @@ theorem factorIso_inv_app_quotient {V W W' : Type*} [Category* V] [Category* W] 
 end StacksDraft.ComparisonSquare
 
 end
+end Stacks

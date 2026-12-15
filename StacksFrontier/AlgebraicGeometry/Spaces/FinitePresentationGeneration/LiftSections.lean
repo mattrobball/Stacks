@@ -41,6 +41,7 @@ module `G` of finite presentation mapping to `F`.
    covering charts.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -52,13 +53,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Helpers
 
@@ -115,8 +117,8 @@ theorem val_app_restrictₛₗ {M N : Modules.{u, u} B S hS X hX} (f : M ⟶ N)
 quasi-coherent module with a map to the source, killed by the morphism, through which every
 section killed by the morphism lifts. -/
 theorem exists_kernel_data {G F : Modules.{u, u} B S hS X hX} (ψ : G ⟶ F)
-    (hG : G.IsQuasicoherentOnSite) (hF : F.IsQuasicoherentOnSite) :
-    ∃ (K : Modules.{u, u} B S hS X hX) (_ : K.IsQuasicoherentOnSite) (ι : K ⟶ G),
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    ∃ (K : Modules.{u, u} B S hS X hX) (_ : (SheafOfModules.IsQuasicoherentOnSite K)) (ι : K ⟶ G),
       ι ≫ ψ = 0 ∧ ∀ (Y : (SmallEtale B S hS X)ᵒᵖ) (x : G.val.obj Y), ψ.val.app Y x = 0 →
         ∃ y : K.val.obj Y, ι.val.app Y y = x := by
   refine ⟨kernel ψ, (isQuasicoherentOnSite_kernel_and_cokernel B S hS X hX ψ hG hF).1,
@@ -154,9 +156,9 @@ private theorem val_app_comp_apply_of_comp_eq {M₁ M₂ M₃ : Modules.{u, u} B
 by modules of finite presentation, every section of `M` over an affine étale chart `W` is the
 image of a section over `W` of a single module of finite presentation mapping to `M`. -/
 theorem exists_isFinitePresentation_lift_of_isAffine (M : Modules.{u, u} B S hS X hX)
-    (hM : M.IsQuasicoherentOnSite) (hgen : IsLocallyFpGenerated B S hS hX M)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hgen : IsLocallyFpGenerated B S hS hX M)
     {W : SmallEtale B S hS X}
-    (hW : IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj W))
     (s : M.val.obj (op W)) :
     ∃ (G : Modules.{u, u} B S hS X hX) (_ : G.IsFinitePresentation) (ψ : G ⟶ M)
       (t : G.val.obj (op W)), ψ.val.app (op W) t = s := by
@@ -232,10 +234,10 @@ global section of `F|_P`, for `F` quasi-coherent on `U`, is the image of a globa
 for some `𝒪_U`-module `G` of finite presentation mapping to `F`. -/
 theorem exists_isFinitePresentation_lift_sections
     {U P : AlgebraicSpaces B S hS} (q : P ⟶ U) (hq : IsEtale B S hS q.hom)
-    (hgen : ∀ K : Modules.{u, u} B S hS U.obj U.property, K.IsQuasicoherentOnSite →
+    (hgen : ∀ K : Modules.{u, u} B S hS U.obj U.property, (SheafOfModules.IsQuasicoherentOnSite K) →
       IsLocallyFpGenerated B S hS U.property K)
     (C : FiniteAffineChartCover B S hS P)
-    (F : Modules.{u, u} B S hS U.obj U.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS U.obj U.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (m : ((etaleModulePullback.{u, u} B S hS q hq).obj F).val.sections) :
     ∃ (G : Modules.{u, u} B S hS U.obj U.property) (_ : G.IsFinitePresentation) (ψ : G ⟶ F)
       (g : ((etaleModulePullback.{u, u} B S hS q hq).obj G).val.sections),
@@ -270,7 +272,7 @@ theorem exists_isFinitePresentation_lift_sections
     refine (hmap ψ k l).trans (sub_eq_zero.2 ?_)
     exact ((congrArg (F.val.restrictₛₗ (Φ.map (C.p₁ k l)).op) (hg k)).trans (hm _)).trans
       ((congrArg (F.val.restrictₛₗ (Φ.map (C.p₂ k l)).op) (hg l)).trans (hm _)).symm
-  have hGqc : G.IsQuasicoherentOnSite :=
+  have hGqc : (SheafOfModules.IsQuasicoherentOnSite G) :=
     (have := hG; Stacks.SheafOfModules.isQuasicoherentOnSite_of_isFinitePresentation G)
   obtain ⟨K, hK, ι, hι, hlift⟩ := exists_kernel_data B S hS U.property ψ hGqc hF
   choose e he using fun k l => hlift _ (d k l) (hd k l)
@@ -308,3 +310,4 @@ theorem exists_isFinitePresentation_lift_sections
 end AlgebraicGeometry.Space
 
 end
+end Stacks

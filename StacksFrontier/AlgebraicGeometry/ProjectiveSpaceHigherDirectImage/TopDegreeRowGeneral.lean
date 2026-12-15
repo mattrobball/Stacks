@@ -265,7 +265,7 @@ theorem pushKoszulIso_inv_d_hom (m : ℕ) (S : Scheme.{u}) (a j : ℤ) :
     (push m S (m + 1)).map ((koszulOver (m + 1) S a).d j (j + 1)) ≫
       (Functor.mapBiproduct (pullPush m S (m + 1)) (koszulFamilyOver.{u} m a (j + 1))).hom = _
   rw [koszulOver_d]
-  exact Functor.mapBiproduct_inv_map_matrix (pullPush m S (m + 1))
+  exact CategoryTheory.Functor.mapBiproduct_inv_map_matrix (pullPush m S (m + 1))
     (koszulCoeff (ULift.{u} ℤ) (m + 1) a j)
 
 /-- **The comparison morphisms of the degree-`n` row intertwine the Koszul differential with its
@@ -300,14 +300,14 @@ theorem pushKoszul_square (m : ℕ) (S : Scheme.{u}) (a j j' tj tj' : ℤ) (hj :
           simp only [Category.assoc]
       _ = biproduct.matrix fun s u =>
             pushKoszulCoeff m S a j s u ≫ pairing m S (a + (j + 1)) tj' htj' := by
-          rw [pushKoszulIso_inv_d_hom, biproduct.matrix_comp_map]
+          rw [pushKoszulIso_inv_d_hom, CategoryTheory.Limits.biproduct.matrix_comp_map]
       _ = biproduct.matrix fun s u =>
             pairing m S (a + j) tj htj ≫ dualCoeff m S j (j + 1) hjj s u :=
           congrArg biproduct.matrix (funext fun s => funext fun u =>
             koszulCoeff_comp_pairing m S a j tj tj' htj htj' hjj s u)
       _ = biproduct.map (f := pushKoszulFamily.{u} m S a j)
               (fun _ => pairing m S (a + j) tj htj) ≫ dualDiff m S j (j + 1) rfl hjj := by
-          rw [dualDiff, biproduct.map_comp_matrix]
+          rw [dualDiff, CategoryTheory.Limits.biproduct.map_comp_matrix]
   simp only [pushKoszulCompare, Category.assoc]
   exact (Iso.inv_comp_eq (pushKoszulIso m S a j)).1 hinv
 
@@ -406,7 +406,7 @@ theorem isIso_pairing_step (m : ℕ) (S : Scheme.{u}) (d t : ℤ)
   have : IsIso (pairing m S (d + 1) (t - 1) h1) := hi1
   have : IsIso (pairing m S (d + 2) (t - 2) h2) := hi2
   have hφ : IsIso (pushKoszulCompare m S d 0 t h0) :=
-    isIso_of_isKernel_of_isKernel (isLimit_pushKoszul m S d (by omega))
+    CategoryTheory.isIso_of_isKernel_of_isKernel (isLimit_pushKoszul m S d (by omega))
       (isLimit_dualDiff m S ht1 hA1 hA2 hj0 hj1
         (dualDiff_comp_dualDiff m S hA1 hA2 hj0 hj1))
       (pushKoszulCompareIso m S d 1 (t - 1) h1) (pushKoszulCompareIso m S d 2 (t - 2) h2)
@@ -471,8 +471,8 @@ degree `-n-1-d` is multiplication by `T^b` followed by the trace isomorphism, co
 identification `monomialSumIsoDual` of the direct sum of copies of `𝒪_S` indexed by those
 multidegrees with the `𝒪_S`-dual of `(𝒪_S[T₀, …, Tₙ])_{-n-1-d}`. -/
 def rightDerivedPlusTopIsoDualBaseDegreeSheaf (m : ℕ) (S : Scheme.{u}) (d : ℤ) :
-    (((Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S)).rightDerivedPlus
-        ((m + 1 : ℕ) : ℤ)).obj (twistOver (m + 1) S d)) ≅
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S))
+        ((m + 1 : ℕ) : ℤ))).obj (twistOver (m + 1) S d)) ≅
       dualSheaf (baseDegreeSheaf (m + 1) S (-((m + 1 : ℕ) : ℤ) - 1 - d)) :=
   haveI := isIso_pairing m S d (-((m + 1 : ℕ) : ℤ) - 1 - d) (by ring)
   ((Stacks.DerivedIndexing.rightDerivedIso

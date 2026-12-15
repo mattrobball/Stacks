@@ -147,20 +147,20 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFini
 
 /-- **Stacks Tag 0EBF for the zero section.** The zero fibre of a coherent sheaf on
 `X ×_S 𝐏¹_S` is a coherent sheaf on `X`, so its cycle is defined. -/
-theorem isCoherent_zeroFibreModule (F : (projectiveLineProduct f).Modules) [F.IsCoherent] :
-    (zeroFibreModule f F).IsCoherent :=
+theorem isCoherent_zeroFibreModule (F : (projectiveLineProduct f).Modules) [(Root.SheafOfModules.IsCoherent F)] :
+    (Root.SheafOfModules.IsCoherent (zeroFibreModule f F)) :=
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  isCoherent_pullback (zeroSection f) F
+  AlgebraicGeometry.isCoherent_pullback (zeroSection f) F
 
 /-- **Stacks Tag 0EBF for the infinity section.** The infinity fibre of a coherent sheaf on
 `X ×_S 𝐏¹_S` is a coherent sheaf on `X`, so its cycle is defined. -/
-theorem isCoherent_infinityFibreModule (F : (projectiveLineProduct f).Modules) [F.IsCoherent] :
-    (infinityFibreModule f F).IsCoherent :=
+theorem isCoherent_infinityFibreModule (F : (projectiveLineProduct f).Modules) [(Root.SheafOfModules.IsCoherent F)] :
+    (Root.SheafOfModules.IsCoherent (infinityFibreModule f F)) :=
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  isCoherent_pullback (infinitySection f) F
+  AlgebraicGeometry.isCoherent_pullback (infinitySection f) F
 
 variable (F : (projectiveLineProduct f).Modules)
-  [(zeroFibreModule f F).IsCoherent] [(infinityFibreModule f F).IsCoherent]
+  [(Root.SheafOfModules.IsCoherent (zeroFibreModule f F))] [(Root.SheafOfModules.IsCoherent (infinityFibreModule f F))]
 
 /-! ### The claim in the proof of the tag -/
 
@@ -178,7 +178,7 @@ def CoherentFibreCycleDecomposition
     (hInf : schemeDeltaDimension C ((reducedSupport (infinityFibreModule f F)).subschemeι ≫ f)
       ≤ (k : EInt)) : Prop :=
   ∃ (J : Type u) (W : J → (projectiveLineProduct f).IdealSheafData),
-    (∀ j, IsIntegral (W j).subscheme) ∧
+    (∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme) ∧
     (∀ j, ∀ ξ : genericPoints (W j).subscheme,
       relativeDimension C.dimensionFunction (familyBase f (W j)) ξ.val = k + 1) ∧
     (∀ j, ¬ Set.range (W j).subschemeι ⊆ Set.range (zeroSection f)) ∧
@@ -205,7 +205,7 @@ theorem coherentFibreCycleDecomposition_of_apply_of_relativeDimension_eq
     (hInf : schemeDeltaDimension C ((reducedSupport (infinityFibreModule f F)).subschemeι ≫ f)
       ≤ (k : EInt))
     {J : Type u} (W : J → (projectiveLineProduct f).IdealSheafData)
-    (hInt : ∀ j, IsIntegral (W j).subscheme)
+    (hInt : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, ∀ ξ : genericPoints (W j).subscheme,
       relativeDimension C.dimensionFunction (familyBase f (W j)) ξ.val = k + 1)
     (hz : ∀ j, ¬ Set.range (W j).subschemeι ⊆ Set.range (zeroSection f))
@@ -238,8 +238,8 @@ a family of integral closed subschemes.
 The hypotheses are those of the tag; in particular the condition is on *associated* points, not
 on embedded ones, for the reason recorded in the module documentation. -/
 def CoherentFibreCycleDecompositionRule : Prop :=
-  ∀ (G : (projectiveLineProduct f).Modules) (_ : G.IsCoherent)
-    (_ : (zeroFibreModule f G).IsCoherent) (_ : (infinityFibreModule f G).IsCoherent)
+  ∀ (G : (projectiveLineProduct f).Modules) (_ : (Root.SheafOfModules.IsCoherent G))
+    (_ : (Root.SheafOfModules.IsCoherent (zeroFibreModule f G))) (_ : (Root.SheafOfModules.IsCoherent (infinityFibreModule f G)))
     (h₀ : schemeDeltaDimension C ((reducedSupport (zeroFibreModule f G)).subschemeι ≫ f)
       ≤ (k : EInt))
     (hInf : schemeDeltaDimension C ((reducedSupport (infinityFibreModule f G)).subschemeι ≫ f)
@@ -343,7 +343,7 @@ published statement of the tag quantifies (3) over the embedded associated point
 reading is false, by the counterexample in the module documentation, so it is not what is \
 registered here"]
 theorem cycleAssociatedToCoherentFibres_rationallyEquivalent_of_decompositionRule
-    [F.IsCoherent]
+    [(Root.SheafOfModules.IsCoherent F)]
     (hSupp : ∀ ξ : projectiveLineProduct f, ξ ∈ SheafOfModules.supp F →
       relativeDimension C.dimensionFunction (productBase f) ξ ≤ k + 1)
     (h₀ : schemeDeltaDimension C ((reducedSupport (zeroFibreModule f F)).subschemeι ≫ f)
@@ -357,8 +357,8 @@ theorem cycleAssociatedToCoherentFibres_rationallyEquivalent_of_decompositionRul
       (cycleAssociatedToCoherentSheaf C f (zeroFibreModule f F) k h₀)
       (cycleAssociatedToCoherentSheaf C f (infinityFibreModule f F) k hInf) :=
   cycleAssociatedToCoherentFibres_rationallyEquivalent_of_decomposition C f k F h₀ hInf
-    (coherentFibreCycleDecompositionRule C f k F ‹F.IsCoherent›
-      ‹(zeroFibreModule f F).IsCoherent› ‹(infinityFibreModule f F).IsCoherent› h₀ hInf hSupp
+    (coherentFibreCycleDecompositionRule C f k F ‹(Root.SheafOfModules.IsCoherent F)›
+      ‹(Root.SheafOfModules.IsCoherent (zeroFibreModule f F))› ‹(Root.SheafOfModules.IsCoherent (infinityFibreModule f F))› h₀ hInf hSupp
       hAssociated)
 
 end Stacks.Chow

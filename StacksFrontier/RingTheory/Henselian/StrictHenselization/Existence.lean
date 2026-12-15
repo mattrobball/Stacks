@@ -90,7 +90,7 @@ model, which is what `ObjectProperty.ind.{u}` asks for.
 -/
 
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open CategoryTheory CategoryTheory.Limits _root_.IsLocalRing
 
 
 /-! ### Primes of an étale algebra lying over the maximal ideal -/
@@ -280,14 +280,14 @@ attribute [local instance] isFiltered_pairs
 
 omit [IsLocalRing R] [IsLocalHom (algebraMap R L)] in
 /-- The category of étale `R`-algebras augmented to a field `L` is filtered. -/
-theorem _root_.CommAlgCat.isFiltered_costructuredArrow_etale :
+theorem _root_.Stacks.CommAlgCat.isFiltered_costructuredArrow_etale :
     IsFiltered (CostructuredArrow (CommAlgCat.etale.{u} R).ι (CommAlgCat.of R L)) :=
   isFiltered_pairs R L
 
 omit [IsLocalRing R] [IsLocalHom (algebraMap R L)] in
 /-- If the augmentation of `g` is nonzero, then `A` maps to an augmented étale algebra in which `g`
 becomes a unit. -/
-theorem _root_.CommAlgCat.exists_costructuredArrow_etale_hom_isUnit
+theorem _root_.Stacks.CommAlgCat.exists_costructuredArrow_etale_hom_isUnit
     (A : CostructuredArrow (CommAlgCat.etale.{u} R).ι (CommAlgCat.of R L))
     (g : (A.left.obj : Type u)) (hg : A.hom.hom g ≠ 0) :
     ∃ (C : CostructuredArrow (CommAlgCat.etale.{u} R).ι (CommAlgCat.of R L)) (h : A ⟶ C),
@@ -892,7 +892,7 @@ such that (1) `Rh → Rsh` is a local ring map, (2) `Rsh` is strictly henselian,
 filtered colimit of étale `R`-algebras, (4) `𝔪 Rsh` is the maximal ideal of `Rsh`, and (5) the
 residue field of `Rsh` is `κ^sep`. -/
 @[ega "IV 18.8.8" "(i), part of (iii)"]
-public theorem IsLocalRing.exists_strictHenselization (R : Type u) [CommRing R] [IsLocalRing R]
+public theorem _root_.Stacks.IsLocalRing.exists_strictHenselization (R : Type u) [CommRing R] [IsLocalRing R]
     (Rh : Type u) [CommRing Rh] [IsLocalRing Rh] [Algebra R Rh] [IsLocalHom (algebraMap R Rh)]
     (hRh : (CommAlgCat.etale.{u} R).ind.{u} (CommAlgCat.of R Rh))
     (hRhres : Function.Surjective (ResidueField.map (algebraMap R Rh)))

@@ -38,15 +38,17 @@ localities being combined.
 * [Stacks Project, Tag 041V](https://stacks.math.columbia.edu/tag/041V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Quasi-compactness together with quasi-separatedness, as a property of morphisms of algebraic
 spaces over `S`, is local on the base for the fpqc topology of Stacks 03YH: it is the infimum of
@@ -81,3 +83,4 @@ instance finitePresentation_isLocalAtTarget_fpqc :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

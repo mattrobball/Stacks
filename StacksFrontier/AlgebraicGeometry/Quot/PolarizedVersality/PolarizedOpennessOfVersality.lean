@@ -39,13 +39,15 @@ all schemes over the base, which fails over a bounded big fppf site.
 * [Stacks Project, Tag 0D1N](https://stacks.math.columbia.edu/tag/0D1N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Deformation.Artin
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The stack in groupoids `𝒫olarized` of polarized proper flat families of finite presentation
 (Stacks 0D1M), over the big fppf site of `Spec(ℤ)`, satisfies openness of versality: if an object
@@ -53,7 +55,7 @@ over a scheme `U` locally of finite type over `Spec(ℤ)` is versal at a finite 
 is versal at every finite type point of an open neighbourhood of `u₀`. -/
 @[stacks 0D4V "openness of versality for `𝒫olarized` over `Spec(ℤ)`"]
 theorem hasOpenVersality_polarizedStackUnconditional (B : BigFppfSite.{u})
-    (hZ : B.Contains (Spec (CommRingCat.of (ULift.{u} ℤ)))) :
+    (hZ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)))) :
     HasOpenVersality
       ((polarizedStackUnconditional B hZ (isTerminal_obj_specULiftZ B hZ)).val.p ⋙
         Over.post B.inclusion) :=
@@ -69,8 +71,8 @@ site of `S` satisfies openness of versality: if an object over a scheme `U` loca
 over `S` is versal at a finite type point `u₀`, it is versal at every finite type point of an open
 neighbourhood of `u₀`. -/
 @[stacks 0D4V "openness of versality for `S-𝒫olarized` over a Noetherian base scheme `S`"]
-theorem hasOpenVersality_polarizedOverNoetherian (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) [IsNoetherian S] :
+theorem hasOpenVersality_polarizedOverNoetherian (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) [AlgebraicGeometry.IsNoetherian S] :
     HasOpenVersality
       ((PolarizedVersality.PolarizedOver.stack B S hS).val.p ⋙ Over.post B.inclusion) :=
   isOpenVersality_of_isSquareZeroEffective B S hS _
@@ -82,3 +84,4 @@ theorem hasOpenVersality_polarizedOverNoetherian (B : BigFppfSite.{u}) (S : Sche
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -72,13 +72,15 @@ vanish, so only the translation
   which presents `μ_n` as the kernel of the `n`-th power map.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] GeometricPoint.residueFieldAlgebra
 
@@ -88,8 +90,8 @@ attribute [local instance]
 
 section Comparison
 
-variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (Spec (.of K)))
-  (sbar : GeometricPoint (Spec (.of K))) (n : ℕ)
+variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+  (sbar : GeometricPoint (AlgebraicGeometry.Spec (.of K))) (n : ℕ)
 
 /-! ### The discrete Galois module of the `n`-th roots of unity of the separable closure -/
 
@@ -101,14 +103,14 @@ computed. -/
 abbrev sepClosureRootsOfUnityGModule :
     ContinuousGModule.{u, u + 1} (GeometricPoint.absoluteGaloisGroup sbar) :=
   Stacks.GaloisCohomology.rootsOfUnityContinuousGModuleLift.{u, u + 1}
-    ((Spec (CommRingCat.of K)).residueField (sbar.hom default))
+    ((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField (sbar.hom default))
     ↥(GeometricPoint.separableClosure sbar) n
 
 /-- The same module in the abelian-group encoding of discrete Galois modules, which is the
 encoding the stalk equivalence of Tag 04JQ produces. -/
 abbrev sepClosureRootsOfUnityGAddCommGrp :
-    ContinuousGAddCommGrp.{u, u + 1} (GeometricPoint.absoluteGaloisGroup sbar) :=
-  (continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1}
+    CategoryTheory.ContinuousGAddCommGrp.{u, u + 1} (GeometricPoint.absoluteGaloisGroup sbar) :=
+  (CategoryTheory.continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1}
     (GeometricPoint.absoluteGaloisGroup sbar)).functor.obj
       (sepClosureRootsOfUnityGModule K sbar n)
 
@@ -117,11 +119,11 @@ abbrev sepClosureRootsOfUnityGAddCommGrp :
 /-- The comparison of the stalk of `μ_n` with the `n`-th roots of unity of the separable closure,
 on the germ of a section, is germ evaluation. -/
 theorem rootsOfUnityStalkToRootsOfUnity_abelianEtaleStalkGerm
-    (U : SmallEtale B (Spec (.of K)) hK)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U)
+    (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U)
     (t : ((rootsOfUnitySheafRestriction B K hK n).obj.obj (op U) : _)) :
     ConcreteCategory.hom (rootsOfUnityStalkToRootsOfUnity B K hK sbar n)
-        (abelianEtaleStalkGerm.{u, u + 1} B (Spec (.of K)) hK sbar
+        (abelianEtaleStalkGerm.{u, u + 1} B (AlgebraicGeometry.Spec (.of K)) hK sbar
           (rootsOfUnitySheafRestriction B K hK n) (Functor.elementsMk _ U p) t) =
       ConcreteCategory.hom (rootsOfUnitySectionEval B K hK sbar n U p) t :=
   ConcreteCategory.congr_hom
@@ -144,8 +146,8 @@ closure is Galois equivariant, on the germ of a section.**  The action of Tag 04
 to the germ at the translated lift, where germ evaluation is germ evaluation followed by the
 automorphism. -/
 theorem rootsOfUnityStalkToRootsOfUnity_rho_abelianEtaleStalkGerm
-    (σ : GeometricPoint.absoluteGaloisGroup sbar) (U : SmallEtale B (Spec (.of K)) hK)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U)
+    (σ : GeometricPoint.absoluteGaloisGroup sbar) (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U)
     (t : ((rootsOfUnitySheafRestriction B K hK n).obj.obj (op U) : _)) :
     ConcreteCategory.hom (rootsOfUnityStalkToRootsOfUnity B K hK sbar n)
         (etaleGaloisModuleAddEquivStalk.{u, u + 1} B K hK sbar
@@ -154,11 +156,11 @@ theorem rootsOfUnityStalkToRootsOfUnity_rho_abelianEtaleStalkGerm
               (rootsOfUnitySheafRestriction B K hK n)).obj.obj.ρ σ).asHom
             ((etaleGaloisModuleAddEquivStalk.{u, u + 1} B K hK sbar
                 (rootsOfUnitySheafRestriction B K hK n)).symm
-              (abelianEtaleStalkGerm.{u, u + 1} B (Spec (.of K)) hK sbar
+              (abelianEtaleStalkGerm.{u, u + 1} B (AlgebraicGeometry.Spec (.of K)) hK sbar
                 (rootsOfUnitySheafRestriction B K hK n) (Functor.elementsMk _ U p) t)))) =
       ConcreteCategory.hom (sepClosureRootsOfUnitySmul K sbar n σ)
         (ConcreteCategory.hom (rootsOfUnityStalkToRootsOfUnity B K hK sbar n)
-          (abelianEtaleStalkGerm.{u, u + 1} B (Spec (.of K)) hK sbar
+          (abelianEtaleStalkGerm.{u, u + 1} B (AlgebraicGeometry.Spec (.of K)) hK sbar
             (rootsOfUnitySheafRestriction B K hK n) (Functor.elementsMk _ U p) t)) := by
   rw [etaleGaloisModuleAddEquivStalk_rho_abelianEtaleStalkGerm.{u, u + 1} B K hK sbar
       (rootsOfUnitySheafRestriction B K hK n) σ (Functor.elementsMk _ U p) t,
@@ -172,7 +174,7 @@ closure is Galois equivariant**, written on an arbitrary element of the abelian 
 such element is the germ of a section, so this is the germwise statement. -/
 theorem rootsOfUnityStalkToRootsOfUnity_rho_symm
     (σ : GeometricPoint.absoluteGaloisGroup sbar)
-    (y : ((abelianEtaleStalkFunctor.{u, u + 1} B (Spec (.of K)) hK sbar).obj
+    (y : ((abelianEtaleStalkFunctor.{u, u + 1} B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj
       (rootsOfUnitySheafRestriction B K hK n) : _)) :
     ConcreteCategory.hom (rootsOfUnityStalkToRootsOfUnity B K hK sbar n)
         (etaleGaloisModuleAddEquivStalk.{u, u + 1} B K hK sbar
@@ -261,10 +263,10 @@ Tag 03QU part (3) needs to be evaluated at `μ_n`. -/
 def rootsOfUnityContinuousGModuleIso :
     (etaleContinuousGModuleEquivalence.{u, u + 1} B K hK sbar).functor.obj
         (rootsOfUnitySheafRestriction B K hK n) ≅ sepClosureRootsOfUnityGModule K sbar n :=
-  (continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1}
+  (CategoryTheory.continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1}
         (GeometricPoint.absoluteGaloisGroup sbar)).inverse.mapIso
       (rootsOfUnityGaloisModuleIso B K hK sbar n) ≪≫
-    ((continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1}
+    ((CategoryTheory.continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1}
       (GeometricPoint.absoluteGaloisGroup sbar)).unitIso.app
         (sepClosureRootsOfUnityGModule K sbar n)).symm
 
@@ -281,11 +283,11 @@ module identified at `μ_n` by `AlgebraicGeometry.rootsOfUnityContinuousGModuleI
 clause (4) of Tag 03QV. -/
 def rootsOfUnitySheafHAddEquivContinuousGroupCohomology (q : ℕ) :
     Sheaf.H.{u + 1, u + 1}
-        (Stacks.Kummer.rootsOfUnitySheaf.{u, u + 1} (Spec (.of K)) n) q ≃+
+        (Stacks.Kummer.rootsOfUnitySheaf.{u, u + 1} (AlgebraicGeometry.Spec (.of K)) n) q ≃+
       continuousGroupCohomology.{u, u + 1} (GeometricPoint.absoluteGaloisGroup sbar) q
         (sepClosureRootsOfUnityGModule K sbar n) :=
   (smallEtaleSheafCohomologyAddEquivContinuousGroupCohomology B K hK sbar
-      (Stacks.Kummer.rootsOfUnitySheaf.{u, u + 1} (Spec (.of K)) n) q).trans
+      (Stacks.Kummer.rootsOfUnitySheaf.{u, u + 1} (AlgebraicGeometry.Spec (.of K)) n) q).trans
     (((continuousGroupCohomologyFunctor.{u, u + 1}
       (GeometricPoint.absoluteGaloisGroup sbar) q).mapIso
         (rootsOfUnityContinuousGModuleIso B K hK sbar n)).addCommGroupIsoToAddEquiv)
@@ -295,12 +297,12 @@ include B hK in
 `μ_n(Kˢᵉᵖ)`. -/
 theorem subsingleton_rootsOfUnitySheafH_iff_isZero (q : ℕ) :
     Subsingleton (Sheaf.H.{u + 1, u + 1}
-        (Stacks.Kummer.rootsOfUnitySheaf.{u, u + 1} (Spec (.of K)) n) q) ↔
+        (Stacks.Kummer.rootsOfUnitySheaf.{u, u + 1} (AlgebraicGeometry.Spec (.of K)) n) q) ↔
       IsZero (continuousGroupCohomology.{u, u + 1}
         (GeometricPoint.absoluteGaloisGroup sbar) q
         (sepClosureRootsOfUnityGModule K sbar n)) := by
   rw [subsingleton_smallEtaleSheafH_iff_isZero_continuousGroupCohomology B K hK sbar
-    (Stacks.Kummer.rootsOfUnitySheaf.{u, u + 1} (Spec (.of K)) n) q]
+    (Stacks.Kummer.rootsOfUnitySheaf.{u, u + 1} (AlgebraicGeometry.Spec (.of K)) n) q]
   exact ((continuousGroupCohomologyFunctor.{u, u + 1}
     (GeometricPoint.absoluteGaloisGroup sbar) q).mapIso
       (rootsOfUnityContinuousGModuleIso B K hK sbar n)).isZero_iff
@@ -310,3 +312,4 @@ end Comparison
 end AlgebraicGeometry
 
 end
+end Stacks

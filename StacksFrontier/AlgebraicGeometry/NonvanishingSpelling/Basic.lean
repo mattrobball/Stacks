@@ -126,7 +126,7 @@ variable (X : Scheme.{u}) (M : X.Modules)
 `SheafOfModules X.ringCatSheaf`, and `structureSheaf X.toRingedSpace.sheaf` is `X.ringCatSheaf`,
 both sides being `(sheafCompose _ (forget₂ CommRingCat RingCat)).obj X.sheaf`. It exists only so
 that the ringed-space declarations can be applied without a type ascription at every use. -/
-abbrev toSheafOfModules : SheafOfModules.{u} (_root_.structureSheaf X.toRingedSpace.sheaf) := M
+abbrev toSheafOfModules : SheafOfModules.{u} (structureSheaf X.toRingedSpace.sheaf) := M
 
 /-- **Invertibility at the ringed-space spelling.** `Stacks.Ample.IsInvertibleModule X M` asks
 for `IsInvertible X.presheaf _ M` and the ringed-space statement of Stacks Tag 01CY asks for
@@ -135,7 +135,7 @@ search does not see it. A `scoped instance`, so that only a file opening this na
 extra step; see the implementation notes. -/
 scoped instance isInvertible_toRingedSpace [Stacks.Ample.IsInvertibleModule X M] :
     AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.sheaf.obj
-      (_root_.structureSheaf X.toRingedSpace.sheaf).property (toSheafOfModules X M) := ‹_›
+      (structureSheaf X.toRingedSpace.sheaf).property (toSheafOfModules X M) := ‹_›
 
 
 /-! ### Sections against global sections -/

@@ -65,7 +65,7 @@ variable {s : Situation.{u}} {Y : Scheme.{u}} (c : relativeProj s ⟶ Y)
   (Nt : Y.Modules)
   (dt : ∀ W : s.base.affineOpens, AlgebraicGeometry.Proj (Bt W) ⟶ Y)
   [∀ W, IsOpenImmersion (dt W)] (n : ℤ)
-  (et : ∀ W : s.base.affineOpens, Nt.restrict (dt W) ≅ twistingSheaf (Bt W) n)
+  (et : ∀ W : s.base.affineOpens, Nt.restrict (dt W) ≅ ProjectiveSpectrum.Proj.twistingSheaf (Bt W) n)
   (rt : ∀ {W W' : s.base.affineOpens}, W' ≤ W → (Bt W →+*ᵍ Bt W'))
   (hrt : ∀ {W W' : s.base.affineOpens} (h : W' ≤ W), (Bt W')₊ ≤ (Bt W)₊.map (rt h))
   (htr : ∀ {W W' : s.base.affineOpens} (h : W' ≤ W),

@@ -35,6 +35,7 @@ presheaf-level adjunction of Tag 008U for `f_p`
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Stacks.PresheafOfModules.Pullback
 
 universe u
@@ -113,3 +114,4 @@ noncomputable def inverseImageModulesHomEquiv (G : SheafOfModules.{u} O)
   (inverseImageModulesAdjunction f O).homEquiv G F
 
 end InverseImageModules
+end Stacks

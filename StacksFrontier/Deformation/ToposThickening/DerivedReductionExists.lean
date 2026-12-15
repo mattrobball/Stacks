@@ -34,9 +34,10 @@ sections of `O`. The derived-category universe stays independent of both.
 * [Stacks Project, Tag 0DIY](https://stacks.math.columbia.edu/tag/0DIY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe d u u'
 
@@ -76,3 +77,4 @@ theorem nonempty_derivedTensorProductRingedSiteOf :
 end Deformation.ComplexLift
 
 end
+end Stacks

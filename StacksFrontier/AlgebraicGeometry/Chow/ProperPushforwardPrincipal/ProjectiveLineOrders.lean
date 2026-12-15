@@ -190,11 +190,11 @@ variable (k : Type u) [Field k] [DecidableEq k]
 /-- For `p` a monic irreducible polynomial over a field `k` and `x` the point of `Spec k[X]` cut
 out by `p`, the order of vanishing at `x` of a rational function on the affine line is
 `Stacks.Chow.ordAt p` of the corresponding element of `RatFunc k`. -/
-theorem ord_spec_polynomial_eq_ordAt {p : Polynomial k} (hp : Irreducible p)
+theorem _root_.Stacks.AlgebraicGeometry.ord_spec_polynomial_eq_ordAt {p : Polynomial k} (hp : Irreducible p)
     (hpm : p.Monic) (x : Spec (.of (Polynomial k))) (hxId : x.asIdeal = Ideal.span {p})
     (g : (Spec (.of (Polynomial k))).functionField) :
     (Spec (.of (Polynomial k))).ord g x =
-      Stacks.Chow.ordAt p (affineLineFunctionFieldEquiv k g) := by
+      Stacks.Chow.ordAt p (Stacks.AlgebraicGeometry.affineLineFunctionFieldEquiv k g) := by
   by_cases hg : g = 0
   · subst hg; simp
   have hxp : x.asIdeal.IsPrime := x.isPrime
@@ -262,7 +262,7 @@ theorem ord_spec_polynomial_eq_ordAt {p : Polynomial k} (hp : Irreducible p)
     rw [h] at habg
     simp at habg
     exact hg habg.symm
-  have hE : affineLineFunctionFieldEquiv k g
+  have hE : Stacks.AlgebraicGeometry.affineLineFunctionFieldEquiv k g
       = algebraMap (Polynomial k) (RatFunc k) a / algebraMap (Polynomial k) (RatFunc k) b := by
     rw [← habg, map_div₀, AlgEquiv.commutes, AlgEquiv.commutes]
   rw [hE, Stacks.Chow.ordAt_div p ha0 hb0, Stacks.Chow.ord_eq_ordInt x hcoh g hg]
@@ -273,21 +273,21 @@ theorem ord_spec_polynomial_eq_ordAt {p : Polynomial k} (hp : Irreducible p)
 /-- For `p` a monic irreducible polynomial over a field `k`, the order of vanishing of a rational
 function on the affine line at the point of `Spec k[X]` with prime ideal `(p)` is
 `Stacks.Chow.ordAt p` of the corresponding element of `RatFunc k`. -/
-theorem ord_spec_polynomial_span_eq_ordAt {p : Polynomial k} (hp : Irreducible p)
+theorem _root_.Stacks.AlgebraicGeometry.ord_spec_polynomial_span_eq_ordAt {p : Polynomial k} (hp : Irreducible p)
     (hpm : p.Monic) (g : (Spec (.of (Polynomial k))).functionField) :
     (Spec (.of (Polynomial k))).ord g
         ⟨Ideal.span {p}, (Ideal.span_singleton_prime hp.ne_zero).2 hp.prime⟩ =
-      Stacks.Chow.ordAt p (affineLineFunctionFieldEquiv k g) :=
-  ord_spec_polynomial_eq_ordAt k hp hpm _ rfl g
+      Stacks.Chow.ordAt p (Stacks.AlgebraicGeometry.affineLineFunctionFieldEquiv k g) :=
+  Stacks.AlgebraicGeometry.ord_spec_polynomial_eq_ordAt k hp hpm _ rfl g
 
 omit [DecidableEq k] in
 /-- For `p` an irreducible polynomial over a field `k` and `x` the point of `Spec k[X]` cut out
 by `p`, the residue degree of the structure morphism `Spec k[X] ⟶ Spec k` at `x` is
 `p.natDegree`. -/
-theorem residueDegree_projectiveLineAffineStructureMorphism_eq_natDegree
+theorem _root_.Stacks.AlgebraicGeometry.residueDegree_projectiveLineAffineStructureMorphism_eq_natDegree
     {p : Polynomial k} (hp : Irreducible p) (x : Spec (.of (Polynomial k)))
     (hxId : x.asIdeal = Ideal.span {p}) :
-    (projectiveLineAffineStructureMorphism k).residueDegree x = p.natDegree := by
+    (Stacks.AlgebraicGeometry.projectiveLineAffineStructureMorphism k).residueDegree x = p.natDegree := by
   have hmax : (Ideal.span {p} : Ideal (Polynomial k)).IsMaximal := by
     simpa [← Ideal.submodule_span_eq] using PrincipalIdealRing.isMaximal_of_irreducible hp
   let _ : Field (Polynomial k ⧸ Ideal.span {p}) := Ideal.Quotient.field _
@@ -305,21 +305,21 @@ theorem residueDegree_projectiveLineAffineStructureMorphism_eq_natDegree
     change z.asIdeal.comap (Ideal.Quotient.mk (Ideal.span {p})) = x.asIdeal
     rw [hzb, hxId, ← RingHom.ker_eq_comap_bot, Ideal.mk_ker]
   have hq := Stacks.Chow.residueDegree_of_bijective_residueFieldMap_comp (Spec.map φ)
-    (projectiveLineAffineStructureMorphism k) z
+    (Stacks.AlgebraicGeometry.projectiveLineAffineStructureMorphism k) z
     (Stacks.Chow.bijective_residueFieldMap_of_isClosedImmersion (Spec.map φ) z)
   rw [hbase] at hq
   let _ : Algebra k Γ(Spec (.of (Polynomial k ⧸ Ideal.span {p})), ⊤) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫
-      (Spec.map φ ≫ projectiveLineAffineStructureMorphism k).appTop).hom.toAlgebra
+      (Spec.map φ ≫ Stacks.AlgebraicGeometry.projectiveLineAffineStructureMorphism k).appTop).hom.toAlgebra
   rw [← hq, Stacks.Chow.residueDegree_eq_finrank_globalSections k _ z]
   refine Eq.trans (Algebra.finrank_eq_of_equiv_equiv (RingEquiv.refl k)
     (Scheme.ΓSpecIso (.of (Polynomial k ⧸ Ideal.span {p}))).commRingCatIsoToRingEquiv ?_)
     finrank_quotient_span_eq_natDegree
   have hmor : (Scheme.ΓSpecIso (.of k)).inv ≫
-      (Spec.map φ ≫ projectiveLineAffineStructureMorphism k).appTop ≫
+      (Spec.map φ ≫ Stacks.AlgebraicGeometry.projectiveLineAffineStructureMorphism k).appTop ≫
         (Scheme.ΓSpecIso (.of (Polynomial k ⧸ Ideal.span {p}))).hom
       = CommRingCat.ofHom (Polynomial.C : k →+* Polynomial k) ≫ φ := by
-    rw [show Spec.map φ ≫ projectiveLineAffineStructureMorphism k
+    rw [show Spec.map φ ≫ Stacks.AlgebraicGeometry.projectiveLineAffineStructureMorphism k
         = Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* Polynomial k) ≫ φ) from
       (Spec.map_comp _ _).symm, Scheme.ΓSpecIso_naturality, Iso.inv_hom_id_assoc]
   ext a
@@ -327,12 +327,12 @@ theorem residueDegree_projectiveLineAffineStructureMorphism_eq_natDegree
 
 /-- The order of vanishing of a rational function on the projective line at the closed point of
 the first chart cut out by a monic irreducible `p` is `Stacks.Chow.ordAt p`. -/
-theorem ord_projectiveLine_xChart_eq_ordAt {p : Polynomial k} (hp : Irreducible p) (hpm : p.Monic)
+theorem _root_.Stacks.AlgebraicGeometry.ord_projectiveLine_xChart_eq_ordAt {p : Polynomial k} (hp : Irreducible p) (hpm : p.Monic)
     (y : Spec (.of (Polynomial k))) (hyId : y.asIdeal = Ideal.span {p})
-    (g : (projectiveLine k).functionField) :
-    (projectiveLine k).ord g ((projectiveLineXChart k).base y) =
-      Stacks.Chow.ordAt p (projectiveLineFunctionFieldEquiv k g) := by
-  rw [ord_projectiveLine_xChart k g y, ord_spec_polynomial_eq_ordAt k hp hpm y hyId]
+    (g : (Stacks.AlgebraicGeometry.projectiveLine k).functionField) :
+    (Stacks.AlgebraicGeometry.projectiveLine k).ord g ((Stacks.AlgebraicGeometry.projectiveLineXChart k).base y) =
+      Stacks.Chow.ordAt p (Stacks.AlgebraicGeometry.projectiveLineFunctionFieldEquiv k g) := by
+  rw [Stacks.AlgebraicGeometry.ord_projectiveLine_xChart k g y, Stacks.AlgebraicGeometry.ord_spec_polynomial_eq_ordAt k hp hpm y hyId]
   rfl
 
 end AlgebraicGeometry

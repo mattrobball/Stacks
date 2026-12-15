@@ -94,23 +94,25 @@ spellings is needed.
 * [Stacks Project, Tag 01CE](https://stacks.math.columbia.edu/tag/01CE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.SmallZariski
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- `id_{small, Zar, Zar} : (S_Zar, 𝒪) ⟶ (S_Zar, 𝒪_S)` as the four-field morphism of ringed
 topoi over which pullback and pushforward of sheaves of modules are constructed. -/
 public abbrev opensRingedToposModulesHom :
     Stacks.Sheaves.RingedToposModules.RingedToposHom
       (RingedSite.toRingedTopos (smallZariskiRingedSite B S hS))
-      (RingedSite.toRingedTopos S.zariskiRingedSite) :=
+      (RingedSite.toRingedTopos (AlgebraicGeometry.Scheme.zariskiRingedSite S)) :=
   (toOpensRingedSiteHom B S hS).toRingedToposHom.toRingedToposModulesHom
 
 /-- The pullback of sheaves of modules along the four-field morphism of ringed topoi attached to
@@ -203,3 +205,4 @@ public def associatedModuleOfSectionsTensorObjIso (F G : S.Modules)
 end AlgebraicGeometry.SmallZariski
 
 end
+end Stacks

@@ -49,20 +49,22 @@ reaches this through finiteness, Stacks 0A4W), and the scheme case Stacks 0D2N a
   form consumed by the proof of Stacks 0D3D.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_structureSheaf
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.CategoryTheory.MonoidalCategory
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The value at a terminal chart of the global section with a prescribed value there. -/
 theorem spaceModuleSections_sectionsEvalAddEquiv_symm_val {Z : AlgebraicSpaces B S hS}
@@ -74,21 +76,21 @@ theorem spaceModuleSections_sectionsEvalAddEquiv_symm_val {Z : AlgebraicSpaces B
 /-- **A residue-field point through an open immersion.**  If `g : K ⟶ A` followed by an open
 immersion `i : A ⟶ B` is `K ≅ Spec κ(b) ⟶ B`, then `g` is `K ≅ Spec κ(a) ⟶ A` for every `a` over
 `b`: the open immersion identifies the residue fields. -/
-theorem exists_iso_comp_fromSpecResidueField_of_isOpenImmersion {A B K : Scheme.{u}} (i : A ⟶ B)
+theorem exists_iso_comp_fromSpecResidueField_of_isOpenImmersion {A B K : AlgebraicGeometry.Scheme.{u}} (i : A ⟶ B)
     [_root_.AlgebraicGeometry.IsOpenImmersion i] (a : A) (b : B) (hab : i a = b)
-        (e : K ≅ Spec (B.residueField b))
+        (e : K ≅ AlgebraicGeometry.Spec (B.residueField b))
     (g : K ⟶ A) (hg : g ≫ i = e.hom ≫ B.fromSpecResidueField b) :
-    ∃ e' : K ≅ Spec (A.residueField a), e'.hom ≫ A.fromSpecResidueField a = g := by
+    ∃ e' : K ≅ AlgebraicGeometry.Spec (A.residueField a), e'.hom ≫ A.fromSpecResidueField a = g := by
   let ψ : A.residueField a ⟶ B.residueField b :=
     inv (i.residueFieldMap a) ≫ (B.residueFieldCongr hab).hom
-  refine ⟨e ≪≫ asIso (Spec.map ψ), ?_⟩
+  refine ⟨e ≪≫ asIso (AlgebraicGeometry.Spec.map ψ), ?_⟩
   rw [← cancel_mono i, Iso.trans_hom, asIso_hom, Category.assoc, Category.assoc,
-    ← Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField, ← Category.assoc (Spec.map ψ),
-    ← Spec.map_comp, hg]
+    ← AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField, ← Category.assoc (AlgebraicGeometry.Spec.map ψ),
+    ← AlgebraicGeometry.Spec.map_comp, hg]
   congr 1
   have : i.residueFieldMap a ≫ ψ = (B.residueFieldCongr hab).hom := by
     simp [ψ]
-  rw [this, Scheme.residueFieldCongr_fromSpecResidueField]
+  rw [this, AlgebraicGeometry.Scheme.residueFieldCongr_fromSpecResidueField]
 
 /-- **Lifting finitely many fibre sections at once**, from the monotone lifting clause of Stacks
 0D39 for one section: over the intersection of the neighbourhoods attached to each section, all
@@ -188,7 +190,7 @@ theorem exists_fibreSections_lift (h0D39 : AmpleSchemeFibreTwistStatement B S hS
                     representedAlgebraicSpace B S hS U ⟶ X)).obj
                         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
             (smallEtaleRingedSite B S hS X.obj X.property).O) ⊗ tensorPow B S hS L (d + 1)))
-                  (idEtaleChart B S hS U) (Scheme.Modules.Hom.app E.inv ⊤ (t i)) := by
+                  (idEtaleChart B S hS U) (AlgebraicGeometry.Scheme.Modules.Hom.app E.inv ⊤ (t i)) := by
   obtain ⟨hN, hampN⟩ := hamp
   -- the fibre `U ⟶ Spec κ(y)` is proper
   have hpq : IsProper B S hS (yoneda.map q) :=
@@ -202,7 +204,7 @@ theorem exists_fibreSections_lift (h0D39 : AmpleSchemeFibreTwistStatement B S hS
     exists_generatesStalks_isImmersion_toProjectiveSpaceOver_of_isAmple
       ((BigFppfOver.toScheme B S hS).map q) (baseChangeModule B S hS L U p) hampN
   -- Stacks 0D39 for the structure sheaf
-  have : Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
+  have : Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :=
     ⟨isLocallyNoetherian_of_isLocallyOfFiniteType B S hS X.property
         (isAlgebraicSpace_yoneda B S hS Y)
       f.hom hf.2.1.1 (hasEtaleLocalProperty_of_representable B S hS _ _ Y (Iso.refl _)
@@ -225,10 +227,10 @@ theorem exists_fibreSections_lift (h0D39 : AmpleSchemeFibreTwistStatement B S hS
             representedAlgebraicSpace B S hS U ⟶ X)).obj
                 (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS X.obj X.property).O) ⊗ tensorPow B S hS L (max d₀ d₁ + 1)))
-          (idEtaleChart B S hS U) (Scheme.Modules.Hom.app E.inv ⊤ (t i)) :=
+          (idEtaleChart B S hS U) (AlgebraicGeometry.Scheme.Modules.Hom.app E.inv ⊤ (t i)) :=
     ⟨fun i ↦ (sectionsEvalAddEquiv _ (isTerminalIdEtaleChart B S hS U)).symm
       (restrictToChartSchemeTopSectionsAddEquiv B S hS (representedAlgebraicSpace B S hS U) _
-        (idEtaleChart B S hS U) (Scheme.Modules.Hom.app E.inv ⊤ (t i))),
+        (idEtaleChart B S hS U) (AlgebraicGeometry.Scheme.Modules.Hom.app E.inv ⊤ (t i))),
       fun i ↦ spaceModuleSections_sectionsEvalAddEquiv_symm_val _ (isTerminalIdEtaleChart B S hS U)
         _⟩
   refine ⟨hN, max d₀ d₁, r, E, t, ht, himm', ?_⟩
@@ -237,7 +239,7 @@ theorem exists_fibreSections_lift (h0D39 : AmpleSchemeFibreTwistStatement B S hS
       (smallEtaleRingedSite B S hS X.obj X.property).O) ⊗
           tensorPow B S hS L (max d₀ d₁ + 1)) hconc t'
     (fun i ↦ restrictToChartSchemeTopSectionsAddEquiv B S hS (representedAlgebraicSpace B S hS U)
-      _ (idEtaleChart B S hS U) (Scheme.Modules.Hom.app E.inv ⊤ (t i))) ht'
+      _ (idEtaleChart B S hS U) (AlgebraicGeometry.Scheme.Modules.Hom.app E.inv ⊤ (t i))) ht'
 
 /-- **`X` is a scheme near the fibre** (the step of the proof of Stacks 0D3A after the
 construction of `φ`).  Over `V₀` the lifted sections define `φ : U ⟶ ℙʳ_{V₀}` on the open subspace
@@ -289,7 +291,7 @@ theorem exists_mem_isRepresentable_of_fibreSections {Y : BigFppfOver B S hS}
               (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite B S hS X.obj X.property).O) ⊗ tensorPow B S hS L
           (d + 1))) (idEtaleChart B S hS U)
-        (Scheme.Modules.Hom.app E.inv ⊤ (t i)))
+        (AlgebraicGeometry.Scheme.Modules.Hom.app E.inv ⊤ (t i)))
     (k : (BigFppfOver.toScheme B S hS).obj (residuePointObject Y y)) :
     ∃ V : ((BigFppfOver.toScheme B S hS).obj T₀).Opens,
       (BigFppfOver.toScheme B S hS).map κ₀ k ∈ V ∧
@@ -353,8 +355,8 @@ theorem exists_mem_isRepresentable_of_fibreSections {Y : BigFppfOver B S hS}
   have hψ : IsLocallyQuasiFinite B S hS (yoneda.map (projectiveSpaceOverSiteHom B S hS r q
       (Stacks.ProjectiveFromSections.toProjectiveSpaceAtUniverse t ht))) := by
     rw [isLocallyQuasiFinite_yoneda_map_iff]
-    change ((@_root_.AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-      (@_root_.AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+    change ((@_root_.AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+      (@_root_.AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
         (Stacks.ProjectiveFromSections.toProjectiveSpaceOver t ht
           ((BigFppfOver.toScheme B S hS).map q))
     exact ⟨inferInstance, inferInstance⟩
@@ -455,7 +457,7 @@ theorem exists_mem_isRelativelyAmpleOver_of_isRepresentable_openSub {T₀ : BigF
     (hsq : IsPullback j (yoneda.map q) fV.hom (yoneda.map κ₀))
     (k : (BigFppfOver.toScheme B S hS).obj K)
     (eK : (BigFppfOver.toScheme B S hS).obj K ≅
-      Spec (((BigFppfOver.toScheme B S hS).obj T₀).residueField
+      AlgebraicGeometry.Spec (((BigFppfOver.toScheme B S hS).obj T₀).residueField
         ((BigFppfOver.toScheme B S hS).map κ₀ k)))
     (heK : eK.hom ≫ ((BigFppfOver.toScheme B S hS).obj T₀).fromSpecResidueField
         ((BigFppfOver.toScheme B S hS).map κ₀ k) = (BigFppfOver.toScheme B S hS).map κ₀)
@@ -483,7 +485,7 @@ theorem exists_mem_isRelativelyAmpleOver_of_isRepresentable_openSub {T₀ : BigF
   have hall : ∀ x, (BigFppfOver.toScheme B S hS).map κ₀ x ∈ VQ := by
     intro x
     have : eK.hom x = eK.hom k := Subsingleton.elim _ _
-    rwa [← heK, Scheme.Hom.comp_apply, this, ← Scheme.Hom.comp_apply, heK]
+    rwa [← heK, AlgebraicGeometry.Scheme.Hom.comp_apply, this, ← AlgebraicGeometry.Scheme.Hom.comp_apply, heK]
   let κ₁ : K ⟶ openSub T₀ VQ := openSubLift T₀ VQ κ₀ hall
   have hκ₁ : κ₁ ≫ openSubHom T₀ VQ = κ₀ := openSubLift_comp_openSubHom T₀ VQ κ₀ hall
   have hι₁ : yoneda.map κ₁ ≫ ι₁.hom = yoneda.map κ₀ :=
@@ -518,10 +520,10 @@ theorem exists_mem_isRelativelyAmpleOver_of_isRepresentable_openSub {T₀ : BigF
   have : _root_.AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map (openSubHom T₀ VQ)) := by
     rw [toScheme_map_openSubHom]
-    exact Scheme.Opens.instIsOpenImmersionι VQ
+    exact AlgebraicGeometry.Scheme.Opens.instIsOpenImmersionι VQ
   have hab : (BigFppfOver.toScheme B S hS).map (openSubHom T₀ VQ)
       ((BigFppfOver.toScheme B S hS).map κ₁ k) = (BigFppfOver.toScheme B S hS).map κ₀ k := by
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hκ₁]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hκ₁]
   obtain ⟨eK₁, heK₁⟩ := exists_iso_comp_fromSpecResidueField_of_isOpenImmersion
     ((BigFppfOver.toScheme B S hS).map (openSubHom T₀ VQ)) _ _ hab eK
     ((BigFppfOver.toScheme B S hS).map κ₁) (by rw [← Functor.map_comp, hκ₁, heK])
@@ -642,10 +644,10 @@ theorem exists_mem_isRelativelyAmple_openSub_of_fibreSquare
   have : _root_.AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map (openSubHom Y V₀)) := by
     rw [toScheme_map_openSubHom]
-    exact Scheme.Opens.instIsOpenImmersionι V₀
+    exact AlgebraicGeometry.Scheme.Opens.instIsOpenImmersionι V₀
   have hab : (BigFppfOver.toScheme B S hS).map (openSubHom Y V₀)
       ((BigFppfOver.toScheme B S hS).map κ₀ k) = y := by
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hκ₀]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hκ₀]
     exact hpt k
   obtain ⟨eK, heK⟩ := exists_iso_comp_fromSpecResidueField_of_isOpenImmersion
     ((BigFppfOver.toScheme B S hS).map (openSubHom Y V₀)) _ _ hab
@@ -711,7 +713,7 @@ theorem exists_mem_isRelativelyAmple_openSub_of_isRelativelyAmple_residueField
     exact (Category.id_comp _).symm
   -- on which `ℒ` is ample
   obtain ⟨hN, hA⟩ := isAmple_baseChangeModule_of_isRelativelyAmple hamp₀ _ U
-    (inferInstanceAs (IsAffine (Spec (((BigFppfOver.toScheme B S hS).obj Y).residueField y))))
+    (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (((BigFppfOver.toScheme B S hS).obj Y).residueField y))))
     (𝟙 _) j q hj
   exact exists_mem_isRelativelyAmple_openSub_of_fibreSquare h0D39 f hf L y U _ q hsqU
     ((exists_isAmple_baseChangeModule_iff
@@ -721,3 +723,4 @@ theorem exists_mem_isRelativelyAmple_openSub_of_isRelativelyAmple_residueField
 end AlgebraicGeometry.Space
 
 end
+end Stacks

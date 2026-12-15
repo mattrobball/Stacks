@@ -51,6 +51,7 @@ application every stage is affine, and that is where they come from.
 * [Stacks Project, Tag 05F4](https://stacks.math.columbia.edu/tag/05F4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -58,6 +59,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Directed
 
@@ -112,11 +114,11 @@ public instance (i : I) : (aboveToOver i).IsEquivalence where
 public def aboveOverEquiv (i : I) : {k : I // i ≤ k}ᵒᵖ ≌ Over (op i) :=
   (aboveToOver i).asEquivalence
 
-variable (D : Iᵒᵖ ⥤ Scheme.{u}) (i : I) {P : Scheme.{u}} (w : P ⟶ D.obj (op i))
+variable (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) (i : I) {P : AlgebraicGeometry.Scheme.{u}} (w : P ⟶ D.obj (op i))
 
 /-- The base change of the inverse system `D` along `w`, reindexed by the indices above `i`:
 its value at `k ≥ i` is `P ×_{S_i} S_k`. -/
-public def directedBaseChangeDiagram : {k : I // i ≤ k}ᵒᵖ ⥤ Scheme.{u} :=
+public def directedBaseChangeDiagram : {k : I // i ≤ k}ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} :=
   (aboveOverEquiv i).functor ⋙ Scheme.baseChangeDiagram D (op i) (Over.mk w)
 
 /-- The value of the reindexed base-changed system at `k ≥ i` is `P ×_{S_i} S_k`. -/
@@ -148,8 +150,8 @@ public theorem directedBaseChangeDiagram_map_snd {k k' : {k : I // i ≤ k}ᵒ�
 
 /-- The transition morphisms of the reindexed base-changed system are affine. -/
 public theorem isAffineHom_directedBaseChangeDiagram_map
-    [∀ {a b : Iᵒᵖ} (e : a ⟶ b), IsAffineHom (D.map e)] {k k' : {k : I // i ≤ k}ᵒᵖ}
-    (e : k ⟶ k') : IsAffineHom ((directedBaseChangeDiagram D i w).map e) :=
+    [∀ {a b : Iᵒᵖ} (e : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map e)] {k k' : {k : I // i ≤ k}ᵒᵖ}
+    (e : k ⟶ k') : AlgebraicGeometry.IsAffineHom ((directedBaseChangeDiagram D i w).map e) :=
   Scheme.isAffineHom_baseChangeDiagram_map D (op i) (Over.mk w)
     ((aboveOverEquiv i).functor.map e)
 
@@ -194,11 +196,11 @@ packaged as a `DescentSituation` over the directed set of indices above `i`, wit
 chosen base stage `j ≥ i`. -/
 public def directedBaseChangeDescentSituation
     [IsDirected I (· ≤ ·)] [Nonempty I]
-    [∀ {a b : Iᵒᵖ} (e : a ⟶ b), IsAffineHom (D.map e)] (hc : IsLimit c)
+    [∀ {a b : Iᵒᵖ} (e : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map e)] (hc : IsLimit c)
     (hcpt : ∀ k : {k : I // i ≤ k},
-      CompactSpace (pullback (D.map (homOfLE k.property).op) w : Scheme.{u}))
+      CompactSpace (pullback (D.map (homOfLE k.property).op) w : AlgebraicGeometry.Scheme.{u}))
     (hqs : ∀ k : {k : I // i ≤ k},
-      QuasiSeparatedSpace (pullback (D.map (homOfLE k.property).op) w : Scheme.{u}))
+      QuasiSeparatedSpace (pullback (D.map (homOfLE k.property).op) w : AlgebraicGeometry.Scheme.{u}))
     (j : {k : I // i ≤ k}) :
     DescentSituation.{u, u} {k : I // i ≤ k} where
   system := directedBaseChangeDiagram D i w
@@ -214,11 +216,11 @@ stage `j` of the base change which contains the image of `P ×_{S_i} S` already 
 image of the stage `k` for some `k ≥ j`. -/
 public theorem exists_stage_range_subset_of_isLocallyConstructible
     [IsDirected I (· ≤ ·)] [Nonempty I]
-    [∀ {a b : Iᵒᵖ} (e : a ⟶ b), IsAffineHom (D.map e)] (hc : IsLimit c)
+    [∀ {a b : Iᵒᵖ} (e : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map e)] (hc : IsLimit c)
     (hcpt : ∀ k : {k : I // i ≤ k},
-      CompactSpace (pullback (D.map (homOfLE k.property).op) w : Scheme.{u}))
+      CompactSpace (pullback (D.map (homOfLE k.property).op) w : AlgebraicGeometry.Scheme.{u}))
     (hqs : ∀ k : {k : I // i ≤ k},
-      QuasiSeparatedSpace (pullback (D.map (homOfLE k.property).op) w : Scheme.{u}))
+      QuasiSeparatedSpace (pullback (D.map (homOfLE k.property).op) w : AlgebraicGeometry.Scheme.{u}))
     (j : {k : I // i ≤ k}) (Ej : Set ((directedBaseChangeDiagram D i w).obj (op j)))
     (hEj : Topology.IsLocallyConstructible Ej)
     (hlim : Set.range ⇑((directedBaseChangeCone D i w c).π.app (op j)) ⊆ Ej) :
@@ -234,3 +236,4 @@ end Directed
 end AlgebraicGeometry
 
 end
+end Stacks

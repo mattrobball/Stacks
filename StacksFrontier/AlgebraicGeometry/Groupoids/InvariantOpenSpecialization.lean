@@ -42,13 +42,13 @@ namespace AlgebraicGeometry
 
 /-- **An open set is stable under generization.** If a point of the closure of `x` lies in an
 open set, then so does `x`. -/
-theorem mem_of_isOpen_of_mem_closure {X : Type*} [TopologicalSpace X] {V : Set X} (hV : IsOpen V)
+theorem _root_.Stacks.AlgebraicGeometry.mem_of_isOpen_of_mem_closure {X : Type*} [TopologicalSpace X] {V : Set X} (hV : IsOpen V)
     {x y : X} (hy : y ∈ closure ({x} : Set X)) (hyV : y ∈ V) : x ∈ V := by
   obtain ⟨_, hz, hzx⟩ := mem_closure_iff.mp hy V hV hyV
   rwa [Set.mem_singleton_iff.mp hzx] at hz
 
 /-- **A nonempty closed subset of the spectrum of a local ring contains the closed point.** -/
-theorem closedPoint_mem_of_isClosed_of_nonempty {R : CommRingCat.{u}} [IsLocalRing R]
+theorem _root_.Stacks.AlgebraicGeometry.closedPoint_mem_of_isClosed_of_nonempty {R : CommRingCat.{u}} [IsLocalRing R]
     {Z : Set (Spec R)} (hZ : IsClosed Z) (hne : Z.Nonempty) :
     (IsLocalRing.closedPoint R : Spec R) ∈ Z := by
   by_contra hmem
@@ -62,13 +62,13 @@ theorem closedPoint_mem_of_isClosed_of_nonempty {R : CommRingCat.{u}} [IsLocalRi
 
 /-- **For a closed morphism to the spectrum of a local ring, every point specializes into the
 fibre over the closed point.** -/
-theorem exists_mem_closure_fibre_closedPoint {X : Scheme.{u}} {R : CommRingCat.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.exists_mem_closure_fibre_closedPoint {X : Scheme.{u}} {R : CommRingCat.{u}}
     [IsLocalRing R] (g : X ⟶ Spec R) (hg : IsClosedMap g.base) (x : X) :
     ∃ w ∈ closure ({x} : Set X), g.base w = (IsLocalRing.closedPoint R : Spec R) := by
   have hcl : IsClosed (g.base '' closure ({x} : Set X)) := hg _ isClosed_closure
   have hne : (g.base '' closure ({x} : Set X)).Nonempty :=
     ⟨g.base x, x, subset_closure rfl, rfl⟩
-  obtain ⟨w, hw, hwg⟩ := closedPoint_mem_of_isClosed_of_nonempty hcl hne
+  obtain ⟨w, hw, hwg⟩ := Stacks.AlgebraicGeometry.closedPoint_mem_of_isClosed_of_nonempty hcl hne
   exact ⟨w, hw, hwg⟩
 
 end AlgebraicGeometry
@@ -107,28 +107,28 @@ namespace AlgebraicGeometry.GroupoidScheme
 variable {S : Scheme.{u}}
 
 /-- The source map of a groupoid scheme with finite locally free source is a closed map. -/
-theorem isClosedMap_source (G : GroupoidScheme S) [IsFiniteLocallyFree G.source.left] :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.isClosedMap_source (G : GroupoidScheme S) [IsFiniteLocallyFree G.source.left] :
     IsClosedMap G.source.left.base := by
   have := IsFiniteLocallyFree.isFinite G.source.left
   exact G.source.left.isClosedMap
 
 /-- The target map of a groupoid scheme with finite locally free target is a closed map. -/
-theorem isClosedMap_target (G : GroupoidScheme S) [IsFiniteLocallyFree G.target.left] :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.isClosedMap_target (G : GroupoidScheme S) [IsFiniteLocallyFree G.target.left] :
     IsClosedMap G.target.left.base := by
   have := IsFiniteLocallyFree.isFinite G.target.left
   exact G.target.left.isClosedMap
 
 /-- **The fibre of the quotient morphism over a point of the invariant spectrum is invariant.** -/
-theorem isInvariantSet_fibre_objectsToInvariantSpectrum (G : GroupoidScheme S)
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.isInvariantSet_fibre_objectsToInvariantSpectrum (G : GroupoidScheme S)
     [IsAffine G.objects.left] [IsAffine G.arrows.left] [IsFiniteLocallyFree G.source.left]
-    [IsFiniteLocallyFree G.target.left] (p : Spec (.of (invariantRing G))) :
-    IsInvariantSet G {u : G.objects.left | (objectsToInvariantSpectrum G).base u = p} := by
+    [IsFiniteLocallyFree G.target.left] (p : Spec (.of (Stacks.AlgebraicGeometry.invariantRing G))) :
+    IsInvariantSet G {u : G.objects.left | (Stacks.AlgebraicGeometry.GroupoidScheme.objectsToInvariantSpectrum G).base u = p} := by
   intro r hr
-  have h : (objectsToInvariantSpectrum G).base (G.target.left.base r) =
-      (objectsToInvariantSpectrum G).base (G.source.left.base r) := by
-    change (G.target.left ≫ objectsToInvariantSpectrum G).base r =
-      (G.source.left ≫ objectsToInvariantSpectrum G).base r
-    rw [source_comp_objectsToInvariantSpectrum]
+  have h : (Stacks.AlgebraicGeometry.GroupoidScheme.objectsToInvariantSpectrum G).base (G.target.left.base r) =
+      (Stacks.AlgebraicGeometry.GroupoidScheme.objectsToInvariantSpectrum G).base (G.source.left.base r) := by
+    change (G.target.left ≫ Stacks.AlgebraicGeometry.GroupoidScheme.objectsToInvariantSpectrum G).base r =
+      (G.source.left ≫ Stacks.AlgebraicGeometry.GroupoidScheme.objectsToInvariantSpectrum G).base r
+    rw [Stacks.AlgebraicGeometry.GroupoidScheme.source_comp_objectsToInvariantSpectrum]
   exact h.trans hr
 
 end AlgebraicGeometry.GroupoidScheme

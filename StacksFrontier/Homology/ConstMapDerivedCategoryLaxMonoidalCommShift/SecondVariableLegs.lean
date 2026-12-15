@@ -10,9 +10,10 @@ The legs of the reassociated chain computing the tensorator of
 the shift-compatibility of the whole chain.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits MonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory
 open CochainComplex.KFlatMonoidal CochainComplex.KFlatBifunctor
 
 universe w w' v u v₁ u₁ v₂ u₂
@@ -717,3 +718,4 @@ theorem hchainSnd (K : (kFlatComplexes (curriedTensor D)).FullSubcategory) :
 end CategoryTheory
 
 end
+end Stacks

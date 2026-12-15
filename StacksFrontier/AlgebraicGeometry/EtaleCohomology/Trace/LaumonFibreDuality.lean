@@ -28,7 +28,7 @@ The compactly supported cohomology lives in the standard model of the derived ca
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale Matrix
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Matrix
 open Stacks.Frobenius
 
 universe u
@@ -39,16 +39,16 @@ section Compactification
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  {X : B.Scheme} [IsNoetherian X.obj] {k : Type u} [Field k] [Fintype k]
+  {X : B.Scheme} [AlgebraicGeometry.IsNoetherian X.obj] {k : Type u} [Field k] [Fintype k]
   (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
   (kbar : Type u) [Field kbar] [Algebra k kbar]
   {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O] (F : LAdicSheaf.CoefficientSheaf B X ℓ O) (i : ℤ)
@@ -61,7 +61,7 @@ namespace LAdicSheaf.CoefficientSheaf
 /-- **The `E`-linear Frobenius characteristic polynomial on `Hⁱ_c(X_k̄, F ⊗ ℚ_ℓ)` does not
 depend on the compactification.** -/
 theorem charpoly_rationalGeometricCompactlySupportedFrobenius_eq_of_compactification'
-    (j₁ j₂ : CompactificationOf (Over.mk f)) :
+    (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     letI := F.rationalCohomologyModule f j₁ kbar i E
     letI := F.rationalCohomologyModule f j₂ kbar i E
     ∀ [Module.Finite E (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f j₁ kbar

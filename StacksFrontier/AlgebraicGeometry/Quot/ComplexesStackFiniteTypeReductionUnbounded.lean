@@ -42,13 +42,15 @@ has no hypothesis `h08K0`.
 * [Stacks Project, Tag 0DLN](https://stacks.math.columbia.edu/tag/0DLN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u z
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}}
 
@@ -57,12 +59,12 @@ attribute [local instance] complexesCategory
 /-- Pullbacks of presheaves on the big fppf site over the terminal scheme (instance search
 times out without this shortcut). -/
 local instance hasPullbacks_presheaf_ComplexesStackFiniteTypeReductionUnbounded
-    (hZ : B.Contains (⊤_ Scheme.{u})) :
-    HasPullbacks ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) := inferInstance
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) :
+    HasPullbacks ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_ComplexesStackFiniteTypeReductionUnbounded
-    {hZ : B.Contains (⊤_ Scheme.{u})}
-    {X Y Z : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
+    {X Y Z : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
@@ -73,8 +75,8 @@ hypothesis `h08K1` also asked only of the systems `adjoinSiteDiagram B hZ A hA �
 `AlgebraicGeometry.Space.exists_adjoinRing_model_unbounded_of_adjoinDescent`. The hypothesis
 `h08K1` is put first. -/
 theorem isAlgebraicStack_spec_of_finiteType_case_unbounded_of_adjoinDescent
-    (h08K1 : ∀ (A : Type u) [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
-      (hZ : B.Contains (⊤_ Scheme.{u})) (i : (Finset A)ᵒᵖ)
+    (h08K1 : ∀ (A : Type u) [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
+      (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (i : (Finset A)ᵒᵖ)
       {X Y : Over ((adjoinSiteDiagram B hZ A hA ⋙ yoneda).obj i)} (f : X ⟶ Y),
       IsQuasiCompactSpace B _ hZ ((adjoinSiteDiagram B hZ A hA ⋙ yoneda).obj i) →
       IsAbsolutelyQuasiSeparated B _ hZ hZ ((adjoinSiteDiagram B hZ A hA ⋙ yoneda).obj i) →
@@ -87,8 +89,8 @@ theorem isAlgebraicStack_spec_of_finiteType_case_unbounded_of_adjoinDescent
       ∃ (j : (Finset A)ᵒᵖ) (e : j ⟶ i),
         IsProper B _ hZ
           ((Over.pullback ((adjoinSiteDiagram B hZ A hA ⋙ yoneda).map e)).map f).left)
-    (h08K0 : ∀ (A : Type u) [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
-      (hZ : B.Contains (⊤_ Scheme.{u})) (i : (Finset A)ᵒᵖ)
+    (h08K0 : ∀ (A : Type u) [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
+      (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (i : (Finset A)ᵒᵖ)
       {X Y : Over ((adjoinSiteDiagram B hZ A hA ⋙ yoneda).obj i)} (f : X ⟶ Y),
       IsQuasiCompactSpace B _ hZ ((adjoinSiteDiagram B hZ A hA ⋙ yoneda).obj i) →
       IsAbsolutelyQuasiSeparated B _ hZ hZ ((adjoinSiteDiagram B hZ A hA ⋙ yoneda).obj i) →
@@ -101,29 +103,29 @@ theorem isAlgebraicStack_spec_of_finiteType_case_unbounded_of_adjoinDescent
       ∃ (j : (Finset A)ᵒᵖ) (e : j ⟶ i),
         IsFlat B _ hZ ((Over.pullback ((adjoinSiteDiagram B hZ A hA ⋙ yoneda).map e)).map f).left)
     (hcomp : ChangeOfBaseComparison.{u, z} B)
-    (h0DLF : ∀ {S : Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
-      (complexesFunctor D).IsFiberedInGroupoids)
-    (h0DLG : ∀ {S : Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
+    (h0DLF : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
+      (CategoryTheory.Functor.IsFiberedInGroupoids (complexesFunctor D)))
+    (h0DLG : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
       Stack.HasRepresentableDiagonal B S hS
-        (CatFiberedInGroupoids.mk (complexesBasedCategory D) (h0DLF hS D)))
-    (h0DLI : ∀ {S : Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS)
+        (CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D) (h0DLF hS D)))
+    (h0DLI : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS)
       {Y' : AlgebraicSpaces B S hS} (g : Y' ⟶ D.Y),
       ∃ (q : complexesBasedCategory D ⟶ baseBasedCategory D.Y)
         (t : complexesBasedCategory (D.baseChange g) ⟶ complexesBasedCategory D)
         (q' : complexesBasedCategory (D.baseChange g) ⟶ baseBasedCategory Y')
         (e : t ≫ q ≅ q' ≫ baseBasedMap g),
-        Nonempty (Bicategory.IsTwoFibreProduct
+        Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct
           (⟨complexesBasedCategory (D.baseChange g), t, q', e⟩ :
-            @Bicategory.TwoCommSq (BasedCategory.{u + 1, u + 1} (BigFppfOver B S hS)) _
+            @CategoryTheory.Bicategory.TwoCommSq (BasedCategory.{u + 1, u + 1} (BigFppfOver B S hS)) _
               _ _ _ q (baseBasedMap g))))
     (hcase : ∀ (Λ : Type u) [CommRing Λ] [Algebra.FiniteType ℤ Λ]
-        (hΛ : B.Contains (Spec (CommRingCat.of Λ))) (D' : ComplexesSituation B _ hΛ),
+        (hΛ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ))) (D' : ComplexesSituation B _ hΛ),
         Nonempty (IsTerminal D'.Y) →
           Stack.IsAlgebraicStack.{u, z, u + 1, u + 1} B _ hΛ (complexesBasedCategory D'))
-    (A : Type u) [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
+    (A : Type u) [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
     (D : ComplexesSituation B _ hA) (hD : Nonempty (IsTerminal D.Y)) :
     Stack.IsAlgebraicStack.{u, z, u + 1, u + 1} B _ hA (complexesBasedCategory D) := by
-  have hZ : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
+  have hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
   let gA := toTerminalSite B hZ hA
   let P := (spacesOverSmallerBaseFunctor B _ _ hA hZ gA).obj D.X
   -- `X ⟶ Spec A`, read over the final scheme, is proper, flat and of finite presentation
@@ -170,8 +172,8 @@ giving
 `AlgebraicGeometry.Space.ComplexesSituation.isAlgebraicStack_spec_of_finiteType_case_unbounded'`.
 -/
 theorem isAlgebraicStack_spec_of_finiteType_case_unbounded_of_flatDescent
-    (h08K0 : ∀ (A : Type u) [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
-      (hZ : B.Contains (⊤_ Scheme.{u})) (i : (Finset A)ᵒᵖ)
+    (h08K0 : ∀ (A : Type u) [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
+      (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (i : (Finset A)ᵒᵖ)
       {X Y : Over ((adjoinSiteDiagram B hZ A hA ⋙ yoneda).obj i)} (f : X ⟶ Y),
       IsQuasiCompactSpace B _ hZ ((adjoinSiteDiagram B hZ A hA ⋙ yoneda).obj i) →
       IsAbsolutelyQuasiSeparated B _ hZ hZ ((adjoinSiteDiagram B hZ A hA ⋙ yoneda).obj i) →
@@ -183,7 +185,7 @@ theorem isAlgebraicStack_spec_of_finiteType_case_unbounded_of_flatDescent
       IsLocallyOfFinitePresentation B _ hZ f.left →
       ∃ (j : (Finset A)ᵒᵖ) (e : j ⟶ i),
         IsFlat B _ hZ ((Over.pullback ((adjoinSiteDiagram B hZ A hA ⋙ yoneda).map e)).map f).left)
-    (h08K1 : ∀ {S : Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (h08K1 : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
       {I : Type u} [Category.{u} I] [IsCofiltered I]
       (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u),
       (∀ (i : I) (Z : BigAffineFppf B S hS)
@@ -206,26 +208,26 @@ theorem isAlgebraicStack_spec_of_finiteType_case_unbounded_of_flatDescent
         IsLocallyOfFiniteType B S hS f.left →
         ∃ (j : I) (e : j ⟶ i), IsProper B S hS ((Over.pullback (D.map e)).map f).left)
     (hcomp : ChangeOfBaseComparison.{u, z} B)
-    (h0DLF : ∀ {S : Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
-      (complexesFunctor D).IsFiberedInGroupoids)
-    (h0DLG : ∀ {S : Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
+    (h0DLF : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
+      (CategoryTheory.Functor.IsFiberedInGroupoids (complexesFunctor D)))
+    (h0DLG : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
       Stack.HasRepresentableDiagonal B S hS
-        (CatFiberedInGroupoids.mk (complexesBasedCategory D) (h0DLF hS D)))
-    (h0DLI : ∀ {S : Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS)
+        (CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D) (h0DLF hS D)))
+    (h0DLI : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS)
       {Y' : AlgebraicSpaces B S hS} (g : Y' ⟶ D.Y),
       ∃ (q : complexesBasedCategory D ⟶ baseBasedCategory D.Y)
         (t : complexesBasedCategory (D.baseChange g) ⟶ complexesBasedCategory D)
         (q' : complexesBasedCategory (D.baseChange g) ⟶ baseBasedCategory Y')
         (e : t ≫ q ≅ q' ≫ baseBasedMap g),
-        Nonempty (Bicategory.IsTwoFibreProduct
+        Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct
           (⟨complexesBasedCategory (D.baseChange g), t, q', e⟩ :
-            @Bicategory.TwoCommSq (BasedCategory.{u + 1, u + 1} (BigFppfOver B S hS)) _
+            @CategoryTheory.Bicategory.TwoCommSq (BasedCategory.{u + 1, u + 1} (BigFppfOver B S hS)) _
               _ _ _ q (baseBasedMap g))))
     (hcase : ∀ (Λ : Type u) [CommRing Λ] [Algebra.FiniteType ℤ Λ]
-        (hΛ : B.Contains (Spec (CommRingCat.of Λ))) (D' : ComplexesSituation B _ hΛ),
+        (hΛ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ))) (D' : ComplexesSituation B _ hΛ),
         Nonempty (IsTerminal D'.Y) →
           Stack.IsAlgebraicStack.{u, z, u + 1, u + 1} B _ hΛ (complexesBasedCategory D'))
-    (A : Type u) [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
+    (A : Type u) [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
     (D : ComplexesSituation B _ hA) (hD : Nonempty (IsTerminal D.Y)) :
     Stack.IsAlgebraicStack.{u, z, u + 1, u + 1} B _ hA (complexesBasedCategory D) :=
   isAlgebraicStack_spec_of_finiteType_case_unbounded_of_adjoinDescent
@@ -255,7 +257,7 @@ The hypotheses, apart from `hcase`, are each an input of the proof, stated at it
 * `h0DLF`, `h0DLG`, `h0DLI`: Stacks 0DLF, 0DLG and Remark 0DLI, over every base scheme;
 * `hcase`: the case `S = B = Spec Λ` with `Λ` of finite type over `ℤ`. -/
 theorem isAlgebraicStack_spec_of_finiteType_case_unbounded
-    (h08K0 : ∀ {S : Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (h08K0 : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
       {I : Type u} [Category.{u} I] [IsCofiltered I]
       (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u),
       (∀ (i : I) (Z : BigAffineFppf B S hS)
@@ -277,7 +279,7 @@ theorem isAlgebraicStack_spec_of_finiteType_case_unbounded
         IsFlat B S hS ((Over.pullback (limit.π D i)).map f).left →
         IsLocallyOfFinitePresentation B S hS f.left →
         ∃ (j : I) (e : j ⟶ i), IsFlat B S hS ((Over.pullback (D.map e)).map f).left)
-    (h08K1 : ∀ {S : Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (h08K1 : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
       {I : Type u} [Category.{u} I] [IsCofiltered I]
       (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u),
       (∀ (i : I) (Z : BigAffineFppf B S hS)
@@ -300,26 +302,26 @@ theorem isAlgebraicStack_spec_of_finiteType_case_unbounded
         IsLocallyOfFiniteType B S hS f.left →
         ∃ (j : I) (e : j ⟶ i), IsProper B S hS ((Over.pullback (D.map e)).map f).left)
     (hcomp : ChangeOfBaseComparison.{u, z} B)
-    (h0DLF : ∀ {S : Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
-      (complexesFunctor D).IsFiberedInGroupoids)
-    (h0DLG : ∀ {S : Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
+    (h0DLF : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
+      (CategoryTheory.Functor.IsFiberedInGroupoids (complexesFunctor D)))
+    (h0DLG : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
       Stack.HasRepresentableDiagonal B S hS
-        (CatFiberedInGroupoids.mk (complexesBasedCategory D) (h0DLF hS D)))
-    (h0DLI : ∀ {S : Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS)
+        (CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D) (h0DLF hS D)))
+    (h0DLI : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS)
       {Y' : AlgebraicSpaces B S hS} (g : Y' ⟶ D.Y),
       ∃ (q : complexesBasedCategory D ⟶ baseBasedCategory D.Y)
         (t : complexesBasedCategory (D.baseChange g) ⟶ complexesBasedCategory D)
         (q' : complexesBasedCategory (D.baseChange g) ⟶ baseBasedCategory Y')
         (e : t ≫ q ≅ q' ≫ baseBasedMap g),
-        Nonempty (Bicategory.IsTwoFibreProduct
+        Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct
           (⟨complexesBasedCategory (D.baseChange g), t, q', e⟩ :
-            @Bicategory.TwoCommSq (BasedCategory.{u + 1, u + 1} (BigFppfOver B S hS)) _
+            @CategoryTheory.Bicategory.TwoCommSq (BasedCategory.{u + 1, u + 1} (BigFppfOver B S hS)) _
               _ _ _ q (baseBasedMap g))))
     (hcase : ∀ (Λ : Type u) [CommRing Λ] [Algebra.FiniteType ℤ Λ]
-        (hΛ : B.Contains (Spec (CommRingCat.of Λ))) (D' : ComplexesSituation B _ hΛ),
+        (hΛ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ))) (D' : ComplexesSituation B _ hΛ),
         Nonempty (IsTerminal D'.Y) →
           Stack.IsAlgebraicStack.{u, z, u + 1, u + 1} B _ hΛ (complexesBasedCategory D'))
-    (A : Type u) [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
+    (A : Type u) [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
     (D : ComplexesSituation B _ hA) (hD : Nonempty (IsTerminal D.Y)) :
     Stack.IsAlgebraicStack.{u, z, u + 1, u + 1} B _ hA (complexesBasedCategory D) :=
   isAlgebraicStack_spec_of_finiteType_case_unbounded_of_flatDescent
@@ -339,7 +341,7 @@ Stacks 08K0 under the convention 07SD on the base. The other hypotheses are thos
 `AlgebraicGeometry.Space.ComplexesSituation.isAlgebraicStack_spec_of_finiteType_case_unbounded`;
 `h08K1` (Stacks 08K1) remains a hypothesis. -/
 theorem isAlgebraicStack_spec_of_finiteType_case_unbounded'
-    (h08K1 : ∀ {S : Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (h08K1 : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
       {I : Type u} [Category.{u} I] [IsCofiltered I]
       (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u),
       (∀ (i : I) (Z : BigAffineFppf B S hS)
@@ -362,26 +364,26 @@ theorem isAlgebraicStack_spec_of_finiteType_case_unbounded'
         IsLocallyOfFiniteType B S hS f.left →
         ∃ (j : I) (e : j ⟶ i), IsProper B S hS ((Over.pullback (D.map e)).map f).left)
     (hcomp : ChangeOfBaseComparison.{u, z} B)
-    (h0DLF : ∀ {S : Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
-      (complexesFunctor D).IsFiberedInGroupoids)
-    (h0DLG : ∀ {S : Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
+    (h0DLF : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
+      (CategoryTheory.Functor.IsFiberedInGroupoids (complexesFunctor D)))
+    (h0DLG : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
       Stack.HasRepresentableDiagonal B S hS
-        (CatFiberedInGroupoids.mk (complexesBasedCategory D) (h0DLF hS D)))
-    (h0DLI : ∀ {S : Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS)
+        (CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D) (h0DLF hS D)))
+    (h0DLI : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS)
       {Y' : AlgebraicSpaces B S hS} (g : Y' ⟶ D.Y),
       ∃ (q : complexesBasedCategory D ⟶ baseBasedCategory D.Y)
         (t : complexesBasedCategory (D.baseChange g) ⟶ complexesBasedCategory D)
         (q' : complexesBasedCategory (D.baseChange g) ⟶ baseBasedCategory Y')
         (e : t ≫ q ≅ q' ≫ baseBasedMap g),
-        Nonempty (Bicategory.IsTwoFibreProduct
+        Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct
           (⟨complexesBasedCategory (D.baseChange g), t, q', e⟩ :
-            @Bicategory.TwoCommSq (BasedCategory.{u + 1, u + 1} (BigFppfOver B S hS)) _
+            @CategoryTheory.Bicategory.TwoCommSq (BasedCategory.{u + 1, u + 1} (BigFppfOver B S hS)) _
               _ _ _ q (baseBasedMap g))))
     (hcase : ∀ (Λ : Type u) [CommRing Λ] [Algebra.FiniteType ℤ Λ]
-        (hΛ : B.Contains (Spec (CommRingCat.of Λ))) (D' : ComplexesSituation B _ hΛ),
+        (hΛ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ))) (D' : ComplexesSituation B _ hΛ),
         Nonempty (IsTerminal D'.Y) →
           Stack.IsAlgebraicStack.{u, z, u + 1, u + 1} B _ hΛ (complexesBasedCategory D'))
-    (A : Type u) [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
+    (A : Type u) [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
     (D : ComplexesSituation B _ hA) (hD : Nonempty (IsTerminal D.Y)) :
     Stack.IsAlgebraicStack.{u, z, u + 1, u + 1} B _ hA (complexesBasedCategory D) :=
   isAlgebraicStack_spec_of_finiteType_case_unbounded_of_flatDescent
@@ -394,3 +396,4 @@ theorem isAlgebraicStack_spec_of_finiteType_case_unbounded'
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

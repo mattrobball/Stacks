@@ -68,15 +68,17 @@ indexed by `ℕ` — the indexing a Čech complex comes in — as well as to one
 * [Stacks Project, Tag 0754](https://stacks.math.columbia.edu/tag/0754)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {ι : Type*} {c : ComplexShape ι}
 
 /-- **The cohomology of a complex of quasi-coherent `𝒪`-modules on the small étale site is
@@ -86,9 +88,9 @@ complex with terms in a weak Serre subcategory lies in it, by
 `CategoryTheory.ObjectProperty.prop_homology`. -/
 theorem isQuasicoherentOnSite_homology
     (C : HomologicalComplex (SheafOfModules.{u} (structureSheaf B S hS)) c)
-    (hC : ∀ m, (C.X m).IsQuasicoherentOnSite) (j : ι) [C.HasHomology j] :
-    (C.homology j).IsQuasicoherentOnSite :=
-  ObjectProperty.prop_homology (qcohOnSite B S hS) C j hC
+    (hC : ∀ m, (SheafOfModules.IsQuasicoherentOnSite (C.X m))) (j : ι) [C.HasHomology j] :
+    (SheafOfModules.IsQuasicoherentOnSite (C.homology j)) :=
+  CategoryTheory.ObjectProperty.prop_homology (qcohOnSite B S hS) C j hC
 
 /-- **The cohomology of a complex of quasi-coherent `𝒪`-modules on the small étale site is
 cartesian on the affine objects.**  This is
@@ -96,7 +98,7 @@ cartesian on the affine objects.**  This is
 `AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_iff_isCartesianOnAffines`. -/
 theorem isCartesianOnAffines_homology
     (C : HomologicalComplex (SheafOfModules.{u} (structureSheaf B S hS)) c)
-    (hC : ∀ m, (C.X m).IsQuasicoherentOnSite) (j : ι) [C.HasHomology j] :
+    (hC : ∀ m, (SheafOfModules.IsQuasicoherentOnSite (C.X m))) (j : ι) [C.HasHomology j] :
     IsCartesianOnAffines B S hS (C.homology j) :=
   (isQuasicoherentOnSite_iff_isCartesianOnAffines B S hS _).1
     (isQuasicoherentOnSite_homology B S hS C hC j)
@@ -111,8 +113,8 @@ for the direct images along the affine morphisms of a cover. -/
 theorem isQuasicoherentOnSite_of_iso_homology
     {G : SheafOfModules.{u} (structureSheaf B S hS)}
     (C : HomologicalComplex (SheafOfModules.{u} (structureSheaf B S hS)) c)
-    (hC : ∀ m, (C.X m).IsQuasicoherentOnSite) (j : ι) [C.HasHomology j]
-    (e : G ≅ C.homology j) : G.IsQuasicoherentOnSite :=
+    (hC : ∀ m, (SheafOfModules.IsQuasicoherentOnSite (C.X m))) (j : ι) [C.HasHomology j]
+    (e : G ≅ C.homology j) : (SheafOfModules.IsQuasicoherentOnSite G) :=
   (qcohOnSite B S hS).prop_of_iso e.symm (isQuasicoherentOnSite_homology B S hS C hC j)
 
 /-- **An `𝒪`-module on the small étale site isomorphic to the cohomology of a complex of
@@ -124,7 +126,7 @@ consumes. -/
 theorem isCartesianOnAffines_of_iso_homology
     {G : SheafOfModules.{u} (structureSheaf B S hS)}
     (C : HomologicalComplex (SheafOfModules.{u} (structureSheaf B S hS)) c)
-    (hC : ∀ m, (C.X m).IsQuasicoherentOnSite) (j : ι) [C.HasHomology j]
+    (hC : ∀ m, (SheafOfModules.IsQuasicoherentOnSite (C.X m))) (j : ι) [C.HasHomology j]
     (e : G ≅ C.homology j) : IsCartesianOnAffines B S hS G :=
   (isQuasicoherentOnSite_iff_isCartesianOnAffines B S hS _).1
     (isQuasicoherentOnSite_of_iso_homology B S hS C hC j e)
@@ -132,3 +134,4 @@ theorem isCartesianOnAffines_of_iso_homology
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -64,56 +64,56 @@ namespace AlgebraicGeometry.Space
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X Y X' Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X Y X' Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
 
 /-- **The projection formula map is compatible with étale base change.**  For a cartesian
 square whose bottom arrow `g` is étale and representable, the pullback along `g` of the
 projection formula map of `f` at `(E, K)` is invertible if and only if the projection formula
 map of `f'` at `(L(g')^*E, Lg^*K)` is. -/
-theorem isIso_map_smallEtaleProjectionFormulaMap_iff (sq : IsPullback g' f' f g)
-    (hg : IsEtale B S hS g.hom) (hrep : yoneda.relativelyRepresentable g.hom)
-    (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
-    (K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))) :
-    IsIso ((smallEtaleDerivedModulePullback B S hS g).map
-        (smallEtaleProjectionFormulaMap B S hS f E K)) ↔
-      IsIso (smallEtaleProjectionFormulaMap B S hS f'
-        ((smallEtaleDerivedModulePullback B S hS g').obj E)
-        ((smallEtaleDerivedModulePullback B S hS g).obj K)) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_map_smallEtaleProjectionFormulaMap_iff (sq : IsPullback g' f' f g)
+    (hg : Stacks.AlgebraicGeometry.Space.IsEtale B S hS g.hom) (hrep : yoneda.relativelyRepresentable g.hom)
+    (E : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)))
+    (K : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y))) :
+    IsIso ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g).map
+        (Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaMap B S hS f E K)) ↔
+      IsIso (Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaMap B S hS f'
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj E)
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g).obj K)) := by
   have hex := Stacks.AffineProjectionFormula.adjunctionTensorMap_baseChange_square
-    (smallEtaleDerivedModuleAdjunction B S hS f) (smallEtaleDerivedModuleAdjunction B S hS f')
-    (smallEtaleDerivedModulePullbackCompIso B S hS f' g)
-    (smallEtaleDerivedModulePullbackSquareIso B S hS f g f' g' sq.w)
-    (Functor.uncurry.obj (smallEtaleDerivedTensor B S hS Y))
-    (Functor.uncurry.obj (smallEtaleDerivedTensor B S hS Y'))
-    (Functor.uncurry.obj (smallEtaleDerivedTensor B S hS X))
-    (Functor.uncurry.obj (smallEtaleDerivedTensor B S hS X'))
-    (smallEtaleDerivedPullbackTensorIso f).hom (smallEtaleDerivedPullbackTensorIso f').hom
-    (smallEtaleDerivedPullbackTensorIso g).hom (smallEtaleDerivedPullbackTensorIso g').hom E K
-    (tensorComparisonCompatible_smallEtaleDerivedPullbackTensorIso f g f' g' sq.w _ K)
-  have h₁ := isIso_smallEtaleDerivedBaseChangeMap_of_isEtale B S hS f g f' g' sq hg hrep E
-  have h₂ := isIso_smallEtaleDerivedBaseChangeMap_of_isEtale B S hS f g f' g' sq hg hrep
-    (((smallEtaleDerivedTensor B S hS X).obj E).obj
-      ((smallEtaleDerivedModulePullback B S hS f).obj K))
-  unfold smallEtaleDerivedModuleBaseChangeMap at h₁ h₂
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS f) (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS f')
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f' g)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackSquareIso B S hS f g f' g' sq.w)
+    (Functor.uncurry.obj (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS Y))
+    (Functor.uncurry.obj (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS Y'))
+    (Functor.uncurry.obj (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X))
+    (Functor.uncurry.obj (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X'))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso f).hom (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso f').hom
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso g).hom (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso g').hom E K
+    (Stacks.AlgebraicGeometry.Space.tensorComparisonCompatible_smallEtaleDerivedPullbackTensorIso f g f' g' sq.w _ K)
+  have h₁ := Stacks.AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeMap_of_isEtale B S hS f g f' g' sq hg hrep E
+  have h₂ := Stacks.AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeMap_of_isEtale B S hS f g f' g' sq hg hrep
+    (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj E).obj
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS f).obj K))
+  unfold Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleBaseChangeMap at h₁ h₂
   have h₃ : IsIso (Stacks.CategoryTheory.BaseChange.map
-      (smallEtaleDerivedModuleAdjunction B S hS f) (smallEtaleDerivedModuleAdjunction B S hS f')
-      (smallEtaleDerivedModulePullbackCompIso B S hS f' g)
-      (smallEtaleDerivedModulePullbackSquareIso B S hS f g f' g' sq.w) E ×ₘ
-        𝟙 ((smallEtaleDerivedModulePullback B S hS g).obj K)) :=
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS f) (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS f')
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f' g)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackSquareIso B S hS f g f' g' sq.w) E ×ₘ
+        𝟙 ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g).obj K)) :=
     (isIso_prod_iff _ _).mpr ⟨h₁, inferInstance⟩
-  have h₄ : IsIso (𝟙 ((smallEtaleDerivedModulePullback B S hS g').obj E) ×ₘ
+  have h₄ : IsIso (𝟙 ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj E) ×ₘ
       (Stacks.AffineProjectionFormula.squareCompositeIso
-        (smallEtaleDerivedModulePullbackCompIso B S hS f' g)
-        (smallEtaleDerivedModulePullbackSquareIso B S hS f g f' g' sq.w)).inv.app K) :=
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f' g)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackSquareIso B S hS f g f' g' sq.w)).inv.app K) :=
     (isIso_prod_iff _ _).mpr ⟨inferInstance, inferInstance⟩
   have h₅ : IsIso (Stacks.CategoryTheory.BaseChange.map
-      (smallEtaleDerivedModuleAdjunction B S hS f) (smallEtaleDerivedModuleAdjunction B S hS f')
-      (smallEtaleDerivedModulePullbackCompIso B S hS f' g)
-      (smallEtaleDerivedModulePullbackSquareIso B S hS f g f' g' sq.w)
-      ((Functor.uncurry.obj (smallEtaleDerivedTensor B S hS X)).obj
-        (E, (smallEtaleDerivedModulePullback B S hS f).obj K))) := h₂
-  unfold smallEtaleProjectionFormulaMap
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS f) (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS f')
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f' g)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackSquareIso B S hS f g f' g' sq.w)
+      ((Functor.uncurry.obj (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X)).obj
+        (E, (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS f).obj K))) := h₂
+  unfold Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaMap
   exact Stacks.CategoryTheory.isIso_iff_isIso_of_comp₃_eq hex inferInstance
     (Functor.map_isIso _ _) h₅ (Functor.map_isIso _ _)
 
@@ -121,28 +121,28 @@ theorem isIso_map_smallEtaleProjectionFormulaMap_iff (sq : IsPullback g' f' f g)
 algebraic spaces, `E ∈ D_QCoh(𝒪_X)` and `K ∈ D_QCoh(𝒪_Y)`.  Then the projection formula map
 `Rf_*(E) ⊗^L K ⟶ Rf_*(E ⊗^L Lf^*K)` is an isomorphism. -/
 @[stacks 08IN]
-theorem isIso_smallEtaleProjectionFormulaMap (hfqc : IsQuasiCompact B S hS f.hom)
-    (hfqs : IsQuasiSeparated B S hS f.hom)
-    (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
-    (hE : QcohDerived B S hS X E)
-    (K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)))
-    (hK : QcohDerived B S hS Y K) :
-    IsIso (smallEtaleProjectionFormulaMap B S hS f E K) := by
-  refine isIso_of_isIso_smallEtaleDerivedModulePullback_chartToSpace B S hS
-    (SmallEtale.coversTop_affineCharts B S hS Y.obj) _ fun V => ?_
-  have sq := isPullback_chartBaseChangeInclusion B S hS f V.val
-  refine (isIso_map_smallEtaleProjectionFormulaMap_iff B S hS f (chartToSpace B S hS Y V.val)
-    (chartBaseChangeProjection B S hS f V.val) (chartBaseChangeInclusion B S hS f V.val) sq
-    (isEtale_chartToSpace B S hS Y V.val) (relativelyRepresentable_chartToSpace B S hS Y V.val)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_smallEtaleProjectionFormulaMap (hfqc : Stacks.AlgebraicGeometry.Space.IsQuasiCompact B S hS f.hom)
+    (hfqs : Stacks.AlgebraicGeometry.Space.IsQuasiSeparated B S hS f.hom)
+    (E : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)))
+    (hE : Stacks.AlgebraicGeometry.Space.QcohDerived B S hS X E)
+    (K : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y)))
+    (hK : Stacks.AlgebraicGeometry.Space.QcohDerived B S hS Y K) :
+    IsIso (Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaMap B S hS f E K) := by
+  refine Stacks.AlgebraicGeometry.Space.isIso_of_isIso_smallEtaleDerivedModulePullback_chartToSpace B S hS
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.coversTop_affineCharts B S hS Y.obj) _ fun V => ?_
+  have sq := Stacks.AlgebraicGeometry.Space.isPullback_chartBaseChangeInclusion B S hS f V.val
+  refine (Stacks.AlgebraicGeometry.Space.isIso_map_smallEtaleProjectionFormulaMap_iff B S hS f (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS Y V.val)
+    (Stacks.AlgebraicGeometry.Space.chartBaseChangeProjection B S hS f V.val) (Stacks.AlgebraicGeometry.Space.chartBaseChangeInclusion B S hS f V.val) sq
+    (Stacks.AlgebraicGeometry.Space.isEtale_chartToSpace B S hS Y V.val) (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_chartToSpace B S hS Y V.val)
     E K).2 ?_
-  exact isIso_smallEtaleProjectionFormulaMap_of_isAffineSpace
-    (chartBaseChangeProjection B S hS f V.val)
-    (isQuasiCompact_chartBaseChangeProjection B S hS f V.val hfqc)
-    (isQuasiSeparated_chartBaseChangeProjection B S hS f V.val hfqs)
-    (isAffineSpace_chartSpace B S hS Y V.val V.property) _
-    (derivedQuasicoherent_smallEtaleDerivedModulePullback _ _ _
-      (chartBaseChangeInclusion B S hS f V.val) E hE) _
-    (derivedQuasicoherent_smallEtaleDerivedModulePullback _ _ _ (chartToSpace B S hS Y V.val) K hK)
+  exact Stacks.AlgebraicGeometry.Space.isIso_smallEtaleProjectionFormulaMap_of_isAffineSpace
+    (Stacks.AlgebraicGeometry.Space.chartBaseChangeProjection B S hS f V.val)
+    (Stacks.AlgebraicGeometry.Space.isQuasiCompact_chartBaseChangeProjection B S hS f V.val hfqc)
+    (Stacks.AlgebraicGeometry.Space.isQuasiSeparated_chartBaseChangeProjection B S hS f V.val hfqs)
+    (Stacks.AlgebraicGeometry.Space.isAffineSpace_chartSpace B S hS Y V.val V.property) _
+    (Stacks.AlgebraicGeometry.Space.derivedQuasicoherent_smallEtaleDerivedModulePullback _ _ _
+      (Stacks.AlgebraicGeometry.Space.chartBaseChangeInclusion B S hS f V.val) E hE) _
+    (Stacks.AlgebraicGeometry.Space.derivedQuasicoherent_smallEtaleDerivedModulePullback _ _ _ (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS Y V.val) K hK)
 
 end AlgebraicGeometry.Space
 

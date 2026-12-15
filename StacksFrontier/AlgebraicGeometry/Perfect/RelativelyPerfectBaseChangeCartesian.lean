@@ -58,14 +58,16 @@ sides.
 * [Stacks Project, Lemma 20.48.8 (Tag 09U9)](https://stacks.math.columbia.edu/tag/09U9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 open StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -79,7 +81,7 @@ The proof is that of `AlgebraicGeometry.derivedPullback_hasTorAmplitudeOver` car
 point: on a K-flat representative of `E` derived pullback is degreewise pullback, and the
 transfer at the point is `AlgebraicGeometry.relativeStalkAmplitude_pullback_of_kFlat`. -/
 public theorem hasTorAmplitudeCanonical_derivedStalk_derivedPullback_of_isPullback
-    {X' X S' S : Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S}
+    {X' X S' S : AlgebraicGeometry.Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S}
     (hpb : IsPullback g' f' f g) (htor : TorIndependent f g)
     (E : DerivedCategory X.Modules) (a b : ℤ) (x' : X')
     (hE : HasTorAmplitudeCanonical (ToType (S.presheaf.stalk (f.base (g'.base x'))))
@@ -106,7 +108,7 @@ public theorem hasTorAmplitudeCanonical_derivedStalk_derivedPullback_of_isPullba
   let eK : DerivedCategory.Q.obj K ≅ E :=
     asIso (DerivedCategory.Q.map q) ≪≫ DerivedCategory.Q.objObjPreimageIso E
   let eK' : DerivedCategory.Q.obj
-      (((Scheme.Modules.pullback g').mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≅
+      (((AlgebraicGeometry.Scheme.Modules.pullback g').mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≅
       (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         g'.toLRSHom.toShHom).obj E :=
     (Stacks.Cohomology.derivedPullbackIsoPullbackOfKFlat g'.toLRSHom.toShHom K hK).symm ≪≫
@@ -124,6 +126,7 @@ public theorem hasTorAmplitudeCanonical_derivedStalk_derivedPullback_of_isPullba
     ((hasTorAmplitudeCanonical_iff_lift _ _ a b).2 hup)
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- **Stacks 0DI5.** Let `f : X ⟶ S` be a morphism of schemes which is flat and locally of finite
 presentation, let `g : S' ⟶ S` be a morphism of schemes, and let `X'` with `g' : X' ⟶ X` and
@@ -136,19 +139,19 @@ derived tensor product of Stacks 06YU, on both sides. `Flat f'` and
 changes of the corresponding properties of `f` along `g`. -/
 @[stacks 0DI5]
 public theorem isRelativelyPerfect_derivedPullback_of_isPullback
-    {X S S' X' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
-    (hpb : IsPullback g' f' f g) [Flat f] [LocallyOfFinitePresentation f]
+    {X S S' X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
+    (hpb : IsPullback g' f' f g) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
-    haveI : Flat f' := MorphismProperty.of_isPullback (P := @Flat) hpb inferInstance
-    haveI : LocallyOfFinitePresentation f' :=
-      MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) hpb inferInstance
-    f.IsRelativelyPerfect K →
-      f'.IsRelativelyPerfect
+    haveI : AlgebraicGeometry.Flat f' := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) hpb inferInstance
+    haveI : AlgebraicGeometry.LocallyOfFinitePresentation f' :=
+      MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFinitePresentation) hpb inferInstance
+    (IsRelativelyPerfect f) K →
+      (IsRelativelyPerfect f'
         ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
-          g'.toLRSHom.toShHom).obj K) := by
-  have : Flat f' := MorphismProperty.of_isPullback (P := @Flat) hpb inferInstance
-  have : LocallyOfFinitePresentation f' :=
-    MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) hpb inferInstance
+          g'.toLRSHom.toShHom).obj K)) := by
+  have : AlgebraicGeometry.Flat f' := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) hpb inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f' :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFinitePresentation) hpb inferInstance
   intro hK
   refine ⟨isPseudoCoherent_derivedPullback g' K hK.1, ?_⟩
   obtain ⟨I, U, hUtop, hbnd⟩ :=
@@ -174,3 +177,4 @@ end Scheme.Hom
 end AlgebraicGeometry
 
 end
+end Stacks

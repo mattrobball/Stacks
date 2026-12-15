@@ -90,9 +90,10 @@ two objects rather than the image of the restriction functor.
 * [Stacks Project, Tag 0D2J](https://stacks.math.columbia.edu/tag/0D2J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Frobenius
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Frobenius
 
 universe v u u₂ u₃
 
@@ -107,19 +108,19 @@ Tag 0EXA is natural in `E`, by `CategoryTheory.EndoColim.shiftStepHom_naturality
 step. -/
 lemma objShiftIso_hom_naturality (F : C ⥤ C) (n : ℕ) :
     ∀ (k : ℕ) {E G : C} (g : E ⟶ G),
-      stageHomOf F (n + k) ((F.endoIter k).map g) ≫ (objShiftIso F n k G).hom =
+      stageHomOf F (n + k) (((Functor.endoIter F k)).map g) ≫ (objShiftIso F n k G).hom =
         (objShiftIso F n k E).hom ≫ stageHomOf F n g
   | 0, E, G, g => by
       change stageHomOf F n g ≫ 𝟙 _ = 𝟙 _ ≫ stageHomOf F n g
       rw [Category.comp_id, Category.id_comp]
   | k + 1, E, G, g => by
       have ih := objShiftIso_hom_naturality F n k g
-      have hstep := shiftStepHom_naturality' F (n + k) ((F.endoIter k).map g)
+      have hstep := shiftStepHom_naturality' F (n + k) (((Functor.endoIter F k)).map g)
       rw [objShiftIso_succ, Iso.trans_hom, shiftStepIso_hom, objShiftIso_succ, Iso.trans_hom,
         shiftStepIso_hom]
-      change stageHomOf F (n + k + 1) (F.map ((F.endoIter k).map g)) ≫
-            shiftStepHom F (n + k) ((F.endoIter k).obj G) ≫ (objShiftIso F n k G).hom =
-          (shiftStepHom F (n + k) ((F.endoIter k).obj E) ≫ (objShiftIso F n k E).hom) ≫
+      change stageHomOf F (n + k + 1) (F.map (((Functor.endoIter F k)).map g)) ≫
+            shiftStepHom F (n + k) (((Functor.endoIter F k)).obj G) ≫ (objShiftIso F n k G).hom =
+          (shiftStepHom F (n + k) (((Functor.endoIter F k)).obj E) ≫ (objShiftIso F n k E).hom) ≫
             stageHomOf F n g
       rw [← Category.assoc, hstep, Category.assoc, ih, Category.assoc]
 
@@ -132,7 +133,7 @@ its image placed at the same stage.** This is `CategoryTheory.EndoColim.map_map_
 lemma map_stageHomOf (F : C ⥤ C) (F' : C' ⥤ C') (Φ : C ⥤ C') (α : F ⋙ Φ ≅ Φ ⋙ F') (n : ℕ)
     {E G : C} (g : E ⟶ G) :
     (map F F' Φ α).map (stageHomOf F n g) = stageHomOf F' n (Φ.map g) := by
-  rw [stageHomOf, map_map_of F F' Φ α n 0 ((F.endoIter (n + 0)).map g), stageHomOf]
+  rw [stageHomOf, map_map_of F F' Φ α n 0 (((Functor.endoIter F (n + 0))).map g), stageHomOf]
   refine congrArg (Hom.of 0) ?_
   rw [transportHom, ← Category.assoc, ← squareIter_hom_naturality F F' Φ α (n + 0) g,
     Category.assoc, Iso.hom_inv_id, Category.comp_id]
@@ -153,12 +154,12 @@ hypotheses are the two identifications in `C` which make that comparison work: `
 higher stage, after `N` applications of `F₃`, and `H2` over the lower one. -/
 theorem chainCompatPure {C₃ : Type u₃} [Category.{v} C₃] (F₃ : C₃ ⥤ C₃) (m k N : ℕ)
     {X P₀ P P₂ P' Z Q₀ Q Q₂ Q' : C₃}
-    (a₁ : X ⟶ P₀) (a₂ : P₀ ⟶ (F₃.endoIter N).obj P)
-    (d₁ : P ⟶ P₂) (d₂ : P₂ ⟶ (F₃.endoIter (m + k)).obj P')
-    (hh : (F₃.endoIter (m + k)).obj P' ⟶ (F₃.endoIter (m + k)).obj Q')
-    (sqv : X ⟶ Z) (b₁ : Z ⟶ Q₀) (b₂ : Q₀ ⟶ (F₃.endoIter N).obj Q)
-    (e₁ : Q ⟶ Q₂) (e₂ : Q₂ ⟶ (F₃.endoIter (m + k)).obj Q') (ϑ : P ⟶ Q)
-    (H1 : (a₁ ≫ a₂) ≫ (F₃.endoIter N).map ϑ = sqv ≫ b₁ ≫ b₂)
+    (a₁ : X ⟶ P₀) (a₂ : P₀ ⟶ ((Functor.endoIter F₃ N)).obj P)
+    (d₁ : P ⟶ P₂) (d₂ : P₂ ⟶ ((Functor.endoIter F₃ (m + k))).obj P')
+    (hh : ((Functor.endoIter F₃ (m + k))).obj P' ⟶ ((Functor.endoIter F₃ (m + k))).obj Q')
+    (sqv : X ⟶ Z) (b₁ : Z ⟶ Q₀) (b₂ : Q₀ ⟶ ((Functor.endoIter F₃ N)).obj Q)
+    (e₁ : Q ⟶ Q₂) (e₂ : Q₂ ⟶ ((Functor.endoIter F₃ (m + k))).obj Q') (ϑ : P ⟶ Q)
+    (H1 : (a₁ ≫ a₂) ≫ ((Functor.endoIter F₃ N)).map ϑ = sqv ≫ b₁ ≫ b₂)
     (H2 : (d₁ ≫ d₂) ≫ hh = ϑ ≫ e₁ ≫ e₂) :
     (stageHomOf F₃ (m + (m + k) + N) a₁ ≫
           (stageHomOf F₃ (m + (m + k) + N) a₂ ≫
@@ -176,7 +177,7 @@ theorem chainCompatPure {C₃ : Type u₃} [Category.{v} C₃] (F₃ : C₃ ⥤ 
       stageHomOf F₃ (m + (m + k)) hh ≫ (objShiftIso F₃ m (m + k) Q').hom := by
     rw [← objShiftIso_conj F₃ m k hh, Iso.hom_inv_id_assoc]
   have t2 : (objShiftIso F₃ (m + (m + k)) N P).hom ≫ stageHomOf F₃ (m + (m + k)) ϑ =
-      stageHomOf F₃ (m + (m + k) + N) ((F₃.endoIter N).map ϑ) ≫
+      stageHomOf F₃ (m + (m + k) + N) (((Functor.endoIter F₃ N)).map ϑ) ≫
         (objShiftIso F₃ (m + (m + k)) N Q).hom :=
     (objShiftIso_hom_naturality F₃ (m + (m + k)) N ϑ).symm
   simp only [Category.assoc]
@@ -197,12 +198,12 @@ theorem stageChainCompat {C₁ : Type u} [Category.{v} C₁] {C₂ : Type u₂} 
     (F₁ : C₁ ⥤ C₁) (F₂ : C₂ ⥤ C₂) (F₃ : C₃ ⥤ C₃) (Φ₁ : C₁ ⥤ C₃) (Φ₂ : C₂ ⥤ C₃)
     (α₁ : F₁ ⋙ Φ₁ ≅ Φ₁ ⋙ F₃) (α₂ : F₂ ⋙ Φ₂ ≅ Φ₂ ⋙ F₃) (m k N : ℕ)
     {X₁ Zv E₁ : C₁} {X₂ Mv E₂ : C₂}
-    (aT : X₁ ⟶ (F₁.endoIter N).obj Zv) (ε₂ : Zv ⟶ (F₁.endoIter (m + k)).obj E₁)
-    (bT : X₂ ⟶ (F₂.endoIter N).obj Mv) (ε₁ : Mv ⟶ (F₂.endoIter (m + k)).obj E₂)
-    (u : Φ₁.obj ((F₁.endoIter (m + k)).obj E₁) ≅ Φ₂.obj ((F₂.endoIter (m + k)).obj E₂))
+    (aT : X₁ ⟶ ((Functor.endoIter F₁ N)).obj Zv) (ε₂ : Zv ⟶ ((Functor.endoIter F₁ (m + k))).obj E₁)
+    (bT : X₂ ⟶ ((Functor.endoIter F₂ N)).obj Mv) (ε₁ : Mv ⟶ ((Functor.endoIter F₂ (m + k))).obj E₂)
+    (u : Φ₁.obj (((Functor.endoIter F₁ (m + k))).obj E₁) ≅ Φ₂.obj (((Functor.endoIter F₂ (m + k))).obj E₂))
     (θ : Φ₂.obj Mv ≅ Φ₁.obj Zv) (sqv : Φ₁.obj X₁ ⟶ Φ₂.obj X₂)
     (hw : Φ₁.map ε₂ ≫ u.hom = θ.inv ≫ Φ₂.map ε₁)
-    (hfin : Φ₁.map aT ≫ (squareIter F₁ F₃ Φ₁ α₁ N Zv).inv ≫ (F₃.endoIter N).map θ.inv =
+    (hfin : Φ₁.map aT ≫ (squareIter F₁ F₃ Φ₁ α₁ N Zv).inv ≫ ((Functor.endoIter F₃ N)).map θ.inv =
       sqv ≫ Φ₂.map bT ≫ (squareIter F₂ F₃ Φ₂ α₂ N Mv).inv) :
     ((map F₁ F₃ Φ₁ α₁).map (stageHomOf F₁ (m + (m + k) + N) aT ≫
               (objShiftIso F₁ (m + (m + k)) N Zv).hom ≫
@@ -216,7 +217,7 @@ theorem stageChainCompat {C₁ : Type u} [Category.{v} C₁] {C₂ : Type u₂} 
             (objShiftIso F₂ (m + (m + k)) N Mv).hom ≫
               stageHomOf F₂ (m + (m + k)) ε₁ ≫ (objShiftIso F₂ m (m + k) E₂).hom) :
           (⟨Φ₂.obj X₂, m + (m + k) + N⟩ : EndoColim F₃) ⟶ ⟨Φ₂.obj E₂, m⟩) := by
-  have H1 : (Φ₁.map aT ≫ (squareIter F₁ F₃ Φ₁ α₁ N Zv).inv) ≫ (F₃.endoIter N).map θ.inv =
+  have H1 : (Φ₁.map aT ≫ (squareIter F₁ F₃ Φ₁ α₁ N Zv).inv) ≫ ((Functor.endoIter F₃ N)).map θ.inv =
       sqv ≫ Φ₂.map bT ≫ (squareIter F₂ F₃ Φ₂ α₂ N Mv).inv :=
     (Category.assoc _ _ _).trans hfin
   have H2 : (Φ₁.map ε₂ ≫ (squareIter F₁ F₃ Φ₁ α₁ (m + k) E₁).inv) ≫
@@ -235,6 +236,7 @@ theorem stageChainCompat {C₁ : Type u} [Category.{v} C₁] {C₂ : Type u₂} 
 end CategoryTheory.EndoColim
 
 namespace AlgebraicGeometry.OneGeneratorSquare
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The two reductions of a finite projective module -/
 
@@ -242,7 +244,7 @@ namespace AlgebraicGeometry.OneGeneratorSquare
 on the centre `Spec (A ⧸ fA)`. -/
 abbrev vectOfFinProjCentre (A : Type u) [CommRing A] (f : A) (J : Ideal A)
     (L : FinProj (CommRingCat.of (A ⧸ (J ⊓ Ideal.span {f})))) :
-    (Spec (CommRingCat.of (A ⧸ Ideal.span {f}))).Vect :=
+    (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ Ideal.span {f})))) :=
   (tildeVect (CommRingCat.of (A ⧸ Ideal.span {f}))).obj
     ((FinProj.extendScalars (CommRingCat.ofHom (Ideal.Quotient.factor
       (inf_le_right : J ⊓ Ideal.span {f} ≤ Ideal.span {f})))).obj L)
@@ -251,7 +253,7 @@ abbrev vectOfFinProjCentre (A : Type u) [CommRing A] (f : A) (J : Ideal A)
 bundle on the modification `Spec (A ⧸ J)`. -/
 abbrev vectOfFinProjModification (A : Type u) [CommRing A] (f : A) (J : Ideal A)
     (L : FinProj (CommRingCat.of (A ⧸ (J ⊓ Ideal.span {f})))) :
-    (Spec (CommRingCat.of (A ⧸ J))).Vect :=
+    (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ J)))) :=
   (tildeVect (CommRingCat.of (A ⧸ J))).obj
     ((FinProj.extendScalars (CommRingCat.ofHom (Ideal.Quotient.factor
       (inf_le_left : J ⊓ Ideal.span {f} ≤ J)))).obj L)
@@ -264,12 +266,13 @@ abbrev finProjCornerIso (A : Type u) [CommRing A] (f : A) (J : Ideal A)
     (L : FinProj (CommRingCat.of (A ⧸ (J ⊓ Ideal.span {f})))) :
     (vectModExc A f J).obj (vectOfFinProjModification A f J L) ≅
       (vectCtrExc A f J).obj (vectOfFinProjCentre A f J L) :=
-  ((CategoricalPullback.mapCospan (tildeCornerCospanTransform A f J)).obj
+  ((CategoryTheory.Limits.CategoricalPullback.mapCospan (tildeCornerCospanTransform A f J)).obj
     ((MilnorPatching.OneGeneratorFrobenius.finProjComparison A f J).obj L)).iso
 
 end AlgebraicGeometry.OneGeneratorSquare
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open OneGeneratorSquare
 
@@ -300,19 +303,19 @@ theorem colimVectComparison_essSurj_of_corner_compat
           (vectModExc A f J).map
               (betaGluedVectModificationTwistIso A f J n hann p hp N hN L).hom ≫
             (modCornerSquareIter A f J p hp N (vectOfFinProjModification A f J L)).inv ≫
-              ((frobExc A f J p hp).endoIter N).map (finProjCornerIso A f J L).hom) :
+              ((CategoryTheory.Functor.endoIter (frobExc A f J p hp) N)).map (finProjCornerIso A f J L).hom) :
     (colimVectComparison A f J p hp).EssSurj where
   mem_essImage Y := by
     obtain ⟨m, k, E₁, E₂, σ₁, σ₂, u, hu⟩ := exists_presented_compatible_pair A f J p hp Y
     obtain ⟨L, ⟨e⟩⟩ := exists_finProj_of_vect_pair A f J
-      { fst := ((frobMod A J p hp).endoIter (m + k)).obj E₂
-        snd := ((frobCtr A f p hp).endoIter (m + k)).obj E₁
+      { fst := ((CategoryTheory.Functor.endoIter (frobMod A J p hp) (m + k))).obj E₂
+        snd := ((CategoryTheory.Functor.endoIter (frobCtr A f p hp) (m + k))).obj E₁
         iso := u.symm }
     obtain ⟨ε₁, hε₁⟩ : ∃ ε₁ : vectOfFinProjModification A f J L ≅
-        ((frobMod A J p hp).endoIter (m + k)).obj E₂, ε₁.hom = e.hom.fst :=
+        ((CategoryTheory.Functor.endoIter (frobMod A J p hp) (m + k))).obj E₂, ε₁.hom = e.hom.fst :=
       ⟨(CategoricalPullback.π₁ _ _).mapIso e, rfl⟩
     obtain ⟨ε₂, hε₂⟩ : ∃ ε₂ : vectOfFinProjCentre A f J L ≅
-        ((frobCtr A f p hp).endoIter (m + k)).obj E₁, ε₂.hom = e.hom.snd :=
+        ((CategoryTheory.Functor.endoIter (frobCtr A f p hp) (m + k))).obj E₁, ε₂.hom = e.hom.snd :=
       ⟨(CategoricalPullback.π₂ _ _).mapIso e, rfl⟩
     have hw : (vectModExc A f J).map ε₁.hom ≫ u.inv =
         (finProjCornerIso A f J L).hom ≫ (vectCtrExc A f J).map ε₂.hom := by
@@ -324,7 +327,7 @@ theorem colimVectComparison_essSurj_of_corner_compat
     have hfin' : (vectCtrExc A f J).map
             (betaGluedVectCentreTwistIso A f J n hann p hp N hN L).hom ≫
           (ctrCornerSquareIter A f J p hp N (vectOfFinProjCentre A f J L)).inv ≫
-            ((frobExc A f J p hp).endoIter N).map (finProjCornerIso A f J L).inv =
+            ((CategoryTheory.Functor.endoIter (frobExc A f J p hp) N)).map (finProjCornerIso A f J L).inv =
         (squareVectIso A f J).inv.app (betaGluedVect A f J n hann p hp N hN L) ≫
           (vectModExc A f J).map
               (betaGluedVectModificationTwistIso A f J n hann p hp N hN L).hom ≫
@@ -332,7 +335,7 @@ theorem colimVectComparison_essSurj_of_corner_compat
       rw [← Category.assoc, hcompat L, Category.assoc, Category.assoc, Category.assoc,
         ← CategoryTheory.Functor.map_comp, Iso.hom_inv_id, CategoryTheory.Functor.map_id,
         Category.comp_id]
-    have key := EndoColim.stageChainCompat (frobCtr A f p hp) (frobMod A J p hp)
+    have key := CategoryTheory.EndoColim.stageChainCompat (frobCtr A f p hp) (frobMod A J p hp)
       (frobExc A f J p hp) (vectCtrExc A f J) (vectModExc A f J)
       (frobVectIsoCtrExc A f J p hp) (frobVectIsoModExc A f J p hp) m k N
       (betaGluedVectCentreTwistIso A f J n hann p hp N hN L).hom ε₂.hom
@@ -341,14 +344,14 @@ theorem colimVectComparison_essSurj_of_corner_compat
       ((squareVectIso A f J).inv.app (betaGluedVect A f J n hann p hp N hN L)) hw' hfin'
     have hXiso : ((colimVectComparison A f J p hp).obj
           ⟨betaGluedVect A f J n hann p hp N hN L, m + (m + k) + N⟩).iso.hom =
-        EndoColim.stageHomOf (frobExc A f J p hp) (m + (m + k) + N)
+        CategoryTheory.EndoColim.stageHomOf (frobExc A f J p hp) (m + (m + k) + N)
           ((squareVectIso A f J).inv.app (betaGluedVect A f J n hann p hp N hN L)) :=
       squareColimVectIso_hom_app A f J p hp (betaGluedVect A f J n hann p hp N hN L)
         (m + (m + k) + N)
     obtain ⟨ϑ, hϑ⟩ : ∃ ϑ : (centreToExceptional A f J p hp).obj
           (⟨E₁, m⟩ : colimVectCentre A f p hp) ≅
         (modificationToExceptional A f J p hp).obj (⟨E₂, m⟩ : colimVectModification A J p hp),
-        ϑ.hom = EndoColim.Hom.of k ((ctrCornerSquareIter A f J p hp (m + k) E₁).hom ≫ u.hom ≫
+        ϑ.hom = CategoryTheory.EndoColim.Hom.of k ((ctrCornerSquareIter A f J p hp (m + k) E₁).hom ≫ u.hom ≫
           (modCornerSquareIter A f J p hp (m + k) E₂).inv) :=
       ⟨(centreToExceptional A f J p hp).mapIso σ₁ ≪≫ Y.iso ≪≫
         ((modificationToExceptional A f J p hp).mapIso σ₂).symm, hu⟩
@@ -361,18 +364,18 @@ theorem colimVectComparison_essSurj_of_corner_compat
           (y := { fst := (⟨E₁, m⟩ : colimVectCentre A f p hp)
                   snd := (⟨E₂, m⟩ : colimVectModification A J p hp)
                   iso := ϑ })
-          ((EndoColim.stageFunctor (frobCtr A f p hp) (m + (m + k) + N)).mapIso
+          ((CategoryTheory.EndoColim.stageFunctor (frobCtr A f p hp) (m + (m + k) + N)).mapIso
                 (betaGluedVectCentreTwistIso A f J n hann p hp N hN L) ≪≫
-              EndoColim.objShiftIso (frobCtr A f p hp) (m + (m + k)) N
+              CategoryTheory.EndoColim.objShiftIso (frobCtr A f p hp) (m + (m + k)) N
                   (vectOfFinProjCentre A f J L) ≪≫
-                (EndoColim.stageFunctor (frobCtr A f p hp) (m + (m + k))).mapIso ε₂ ≪≫
-                  EndoColim.objShiftIso (frobCtr A f p hp) m (m + k) E₁)
-          ((EndoColim.stageFunctor (frobMod A J p hp) (m + (m + k) + N)).mapIso
+                (CategoryTheory.EndoColim.stageFunctor (frobCtr A f p hp) (m + (m + k))).mapIso ε₂ ≪≫
+                  CategoryTheory.EndoColim.objShiftIso (frobCtr A f p hp) m (m + k) E₁)
+          ((CategoryTheory.EndoColim.stageFunctor (frobMod A J p hp) (m + (m + k) + N)).mapIso
                 (betaGluedVectModificationTwistIso A f J n hann p hp N hN L) ≪≫
-              EndoColim.objShiftIso (frobMod A J p hp) (m + (m + k)) N
+              CategoryTheory.EndoColim.objShiftIso (frobMod A J p hp) (m + (m + k)) N
                   (vectOfFinProjModification A f J L) ≪≫
-                (EndoColim.stageFunctor (frobMod A J p hp) (m + (m + k))).mapIso ε₁ ≪≫
-                  EndoColim.objShiftIso (frobMod A J p hp) m (m + k) E₂) ?_ ≪≫
+                (CategoryTheory.EndoColim.stageFunctor (frobMod A J p hp) (m + (m + k))).mapIso ε₁ ≪≫
+                  CategoryTheory.EndoColim.objShiftIso (frobMod A J p hp) m (m + k) E₂) ?_ ≪≫
         CategoricalPullback.mkIso
           (x := { fst := (⟨E₁, m⟩ : colimVectCentre A f p hp)
                   snd := (⟨E₂, m⟩ : colimVectModification A J p hp)
@@ -383,3 +386,4 @@ theorem colimVectComparison_essSurj_of_corner_compat
 end AlgebraicGeometry
 
 end
+end Stacks

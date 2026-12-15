@@ -47,7 +47,7 @@ local notation3 "gen " Y:max => Scheme.IdealSheafData.subschemeι Y
 
 /-- **The generic point of a one-dimensional integral closed subscheme is not a closed point.** -/
 public theorem not_isClosed_genericPoint_of_topologicalKrullDim_eq_one {W : Scheme.{u}}
-    (Y : W.IdealSheafData) [IsIntegral Y.subscheme] (hd : topologicalKrullDim Y.subscheme = 1) :
+    (Y : W.IdealSheafData) [AlgebraicGeometry.IsIntegral Y.subscheme] (hd : topologicalKrullDim Y.subscheme = 1) :
     ¬ IsClosed ({gen Y} : Set W) := by
   intro hcl
   have hpre : Y.subschemeι.base ⁻¹' {gen Y} = {_root_.genericPoint Y.subscheme} := by
@@ -82,7 +82,7 @@ The centres are the images of the centres of `P ⟶ C`; the strict transform of 
 `J` at the corresponding point ([Stacks, Tag 080E]). -/
 public theorem exists_pointBlowupChain_lift {C P : Scheme.{u}} {g : P ⟶ C}
     (t : PointBlowupChain C Set.univ P g) :
-    ∀ (W : Scheme.{u}) [IsNoetherian W], AlgebraicGeometry.IsRegular W →
+    ∀ (W : Scheme.{u}) [AlgebraicGeometry.IsNoetherian W], AlgebraicGeometry.IsRegular W →
       topologicalKrullDim W = 2 → ∀ (F : Finset W.IdealSheafData), (∀ Y ∈ F, IsConfigCurve Y) →
       ∀ J ∈ F, topologicalKrullDim J.subscheme = 1 → Nonempty (C ≅ J.subscheme) →
       ∃ (V : Scheme.{u}) (f : V ⟶ W) (F' : Finset V.IdealSheafData)
@@ -101,7 +101,7 @@ public theorem exists_pointBlowupChain_lift {C P : Scheme.{u}} {g : P ⟶ C}
       intro W _ hW hdim F hF J hJ hJd hCJ
       obtain ⟨V₀, f₀, F₀, Φ₀, hc₀, hF₀, hU₀, hreg₀, hJ₀, hJ₀d, ⟨e⟩⟩ :=
         ih W hW hdim F hF J hJ hJd hCJ
-      have : IsNoetherian V₀ := isNoetherian_of_pointBlowupChain hc₀
+      have : AlgebraicGeometry.IsNoetherian V₀ := isNoetherian_of_pointBlowupChain hc₀
       obtain ⟨hV₀reg, hV₀dim⟩ := hc₀.isRegular_and_topologicalKrullDim hW hdim
       set K := Φ₀ J with hK
       have hK : IsConfigCurve K := hF₀ K hJ₀
@@ -121,16 +121,16 @@ public theorem exists_pointBlowupChain_lift {C P : Scheme.{u}} {g : P ⟶ C}
       have hdimF₀ : ∀ Y ∈ F₀, w ∈ (Y.support : Set V₀) → topologicalKrullDim Y.subscheme = 1 :=
         fun Y hY hwY => (hF₀ Y hY).topologicalKrullDim_eq_one_of_ringKrullDim_eq_two hV₀dim hwdim
           hwY
-      obtain ⟨d⟩ := nonempty_transformIdeal_subscheme_iso_blowUp K (e.hom v) hq hw
-      have hcomap : (centerIdeal (e.hom v) hq).comap e.hom = centerIdeal v hv :=
-        comap_centerIdeal_of_isClosedImmersion e.hom v hv hq
-      obtain ⟨b⟩ := nonempty_blowUp_comap_iso_of_isIso e.hom (centerIdeal (e.hom v) hq)
+      obtain ⟨d⟩ := AlgebraicGeometry.nonempty_transformIdeal_subscheme_iso_blowUp K (e.hom v) hq hw
+      have hcomap : (AlgebraicGeometry.centerIdeal (e.hom v) hq).comap e.hom = AlgebraicGeometry.centerIdeal v hv :=
+        AlgebraicGeometry.comap_centerIdeal_of_isClosedImmersion e.hom v hv hq
+      obtain ⟨b⟩ := AlgebraicGeometry.nonempty_blowUp_comap_iso_of_isIso e.hom (AlgebraicGeometry.centerIdeal (e.hom v) hq)
       rw [hcomap] at b
-      refine ⟨blowUp (centerIdeal w hw), blowUpToBase (centerIdeal w hw) ≫ f₀,
-        blowupFamily F₀ w hw, fun Y => transformIdeal (Φ₀ Y) w hw,
+      refine ⟨AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal w hw), AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal w hw) ≫ f₀,
+        blowupFamily F₀ w hw, fun Y => AlgebraicGeometry.transformIdeal (Φ₀ Y) w hw,
         hc₀.step w hw (Set.mem_univ _),
         isConfigCurve_of_mem_blowupFamily hV₀reg hV₀dim F₀ hF₀ w hw hwdim hdimF₀, ?_, ?_, ?_,
-        (transformIdeal_integral_curve K hJ₀d w hw).2, ⟨b ≪≫ d.symm⟩⟩
+        (AlgebraicGeometry.transformIdeal_integral_curve K hJ₀d w hw).2, ⟨b ≪≫ d.symm⟩⟩
       · rw [iUnion_support_blowupFamily F₀ w hw ⟨K, hJ₀, hwK⟩, hU₀, Scheme.Hom.comp_base,
           TopCat.coe_comp, Set.preimage_comp]
       · intro A hA hAreg
@@ -147,7 +147,7 @@ made regular by finitely many blowups at closed points**, the family being repla
 transforms of its members together with the exceptional divisors created, whose union is the
 inverse image of the union of the family. -/
 public theorem exists_pointBlowupChain_forall_isRegular :
-    ∀ (n : ℕ) (W : Scheme.{u}) [IsNoetherian W], AlgebraicGeometry.IsRegular W →
+    ∀ (n : ℕ) (W : Scheme.{u}) [AlgebraicGeometry.IsNoetherian W], AlgebraicGeometry.IsRegular W →
       topologicalKrullDim W = 2 → ∀ (F : Finset W.IdealSheafData), (∀ Y ∈ F, IsConfigCurve Y) →
       (F.filter fun Y => ¬ AlgebraicGeometry.IsRegular Y.subscheme).card = n →
       ∃ (V : Scheme.{u}) (f : V ⟶ W) (F' : Finset V.IdealSheafData),
@@ -165,9 +165,9 @@ public theorem exists_pointBlowupChain_forall_isRegular :
   obtain ⟨hJd, P, g, t, hPreg⟩ := (hF J hJ).isRegular_or.resolve_left hJreg
   obtain ⟨V₀, f₀, F₀, Φ₀, hc₀, hF₀, hU₀, hreg₀, hJ₀, -, ⟨e⟩⟩ :=
     exists_pointBlowupChain_lift t W hW hdim F hF J hJ hJd ⟨Iso.refl _⟩
-  have : IsNoetherian V₀ := isNoetherian_of_pointBlowupChain hc₀
+  have : AlgebraicGeometry.IsNoetherian V₀ := isNoetherian_of_pointBlowupChain hc₀
   obtain ⟨hV₀reg, hV₀dim⟩ := hc₀.isRegular_and_topologicalKrullDim hW hdim
-  have hΦJ : AlgebraicGeometry.IsRegular (Φ₀ J).subscheme := isRegular_of_isIso e.inv hPreg
+  have hΦJ : AlgebraicGeometry.IsRegular (Φ₀ J).subscheme := AlgebraicGeometry.isRegular_of_isIso e.inv hPreg
   have hsub : (F₀.filter fun A => ¬ AlgebraicGeometry.IsRegular A.subscheme) ⊆
       ((F.filter fun Y => ¬ AlgebraicGeometry.IsRegular Y.subscheme).erase J).image Φ₀ := by
     intro A hA

@@ -277,7 +277,7 @@ fields.** Let `X` be a scheme over a field `k` and `K/k` an extension with `#K` 
 lies in the base change of an affine open of `X`, whose ring of sections is smaller than `K`. -/
 theorem isAlgebraicResidue_of_mem_closedPoints_of_size_lt
     (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (CommRingCat.of k))
-    (K : Type u) [Field K] [Algebra k K] (hK : X.size < Cardinal.mk K)
+    (K : Type u) [Field K] [Algebra k K] (hK : (AlgebraicGeometry.Scheme.size X) < Cardinal.mk K)
     (x : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}))
     (hx : x ∈ closedPoints
       (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})) :
@@ -303,7 +303,7 @@ theorem isAlgebraicResidue_of_mem_closedPoints_of_size_lt
     preimage_closedPoints_subset (f := j.base) j.isOpenEmbedding.injective
       j.base.hom.continuous (by simpa [hjy] using hx)
   have hcard : Cardinal.mk Γ(X, (W : X.Opens)) < Cardinal.mk K :=
-    (X.mk_sections_le_size W).trans_lt hK
+    ((AlgebraicGeometry.Scheme.mk_sections_le_size X W)).trans_lt hK
   have h := (isAlgebraicResidue_iff_of_comp_eq _ _ j hj y).mp
     (isAlgebraicResidue_pullback_opens f W.property hcard y hyclosed)
   rwa [hjy] at h
@@ -319,9 +319,9 @@ theorem exists_isAlgebraicResidue_of_mem_closedPoints
             (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) →
           IsAlgebraicResidue
             (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) x :=
-  ⟨Order.succ X.size, fun K _ _ hK =>
+  ⟨Order.succ (AlgebraicGeometry.Scheme.size X), fun K _ _ hK =>
     isAlgebraicResidue_of_mem_closedPoints_of_size_lt k X f K
-      (lt_of_lt_of_le (Order.lt_succ X.size) hK)⟩
+      (lt_of_lt_of_le (Order.lt_succ (AlgebraicGeometry.Scheme.size X)) hK)⟩
 
 /-- For every scheme over a field, after extending the field to one of sufficiently large
 cardinality, the residue field of every closed point of the base change is algebraic over the

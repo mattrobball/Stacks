@@ -80,7 +80,7 @@ clause of its statement.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 
 namespace Stacks.DerivedGlueing
 

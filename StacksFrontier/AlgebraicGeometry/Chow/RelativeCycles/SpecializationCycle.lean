@@ -175,7 +175,7 @@ theorem fiberSubschemeCycle_integralComponentAt_self {X S : Scheme.{u}} (f : X �
     [LocallyOfFiniteType f] (s : S) (r : ℕ) (x : f.fiber s)
     (hx : fiberPointDimension f s x = (r : ℤ)) :
     (fiberSubschemeCycle f s r (integralComponentAt x)).val x = 1 := by
-  have hint : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
+  have hint : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
   have hgen : (integralComponentAt x).subschemeι.base
       (genericPoint (integralComponentAt x).subscheme) = x := by
     simpa [genericPointOf] using genericPointOf_integralComponentAt x
@@ -456,7 +456,7 @@ theorem specializationCycle_unique
 
 /-- On a reduced scheme the reduced closure of a dense point is the whole scheme: its support is
 everything, and on a reduced scheme the only ideal sheaf with full support is the zero one. -/
-private theorem integralComponentAt_eq_bot_of_closure_eq_univ {Y : Scheme.{u}} [IsReduced Y]
+private theorem integralComponentAt_eq_bot_of_closure_eq_univ {Y : Scheme.{u}} [AlgebraicGeometry.IsReduced Y]
     (y : Y) (hy : closure ({y} : Set Y) = Set.univ) : integralComponentAt y = ⊥ := by
   rw [← Scheme.IdealSheafData.support_eq_top_iff]
   exact TopologicalSpace.Closeds.ext (by rw [coe_support_integralComponentAt, hy]; rfl)
@@ -465,7 +465,7 @@ omit [IsDiscreteValuationRing R] [LocallyOfFiniteType f] in
 /-- If `ξ` is a point of the generic fibre lying over the generic point of an irreducible reduced
 `X`, then the scheme-theoretic image of the reduced closure of `ξ` is the whole of `X`: that
 image is supported on the closure of the image of `ξ`, which is everything. -/
-theorem specializationClosure_eq_bot [IsReduced X] [IrreducibleSpace X]
+theorem specializationClosure_eq_bot [AlgebraicGeometry.IsReduced X] [IrreducibleSpace X]
     (ξ : f.fiber (genericPoint (Spec (.of R))))
     (hξ : f.fiberι (genericPoint (Spec (.of R))) ξ = genericPoint X) :
     specializationClosure f ξ = ⊥ := by
@@ -477,7 +477,7 @@ theorem specializationClosure_eq_bot [IsReduced X] [IrreducibleSpace X]
 omit [LocallyOfFiniteType f] in
 /-- For such a `ξ` the special fibre of the scheme-theoretic image of the reduced closure of `ξ`
 is the whole special fibre `X_κ`. -/
-theorem specializationSpecialFibre_eq_bot [IsReduced X] [IrreducibleSpace X]
+theorem specializationSpecialFibre_eq_bot [AlgebraicGeometry.IsReduced X] [IrreducibleSpace X]
     (ξ : f.fiber (genericPoint (Spec (.of R))))
     (hξ : f.fiberι (genericPoint (Spec (.of R))) ξ = genericPoint X) :
     specializationSpecialFibre f ξ = ⊥ := by
@@ -502,7 +502,7 @@ omit [IsDiscreteValuationRing R] in
 then the fundamental cycle of the reduced closure of `ξ` is the cycle `[X_K]_r` of the whole
 generic fibre. -/
 theorem integralGenericCycle_eq_fiberSubschemeCycle_bot [IrreducibleSpace X]
-    [IsReduced (f.fiber (genericPoint (Spec (.of R))))]
+    [AlgebraicGeometry.IsReduced (f.fiber (genericPoint (Spec (.of R))))]
     (ξ : f.fiber (genericPoint (Spec (.of R))))
     (hξ : f.fiberι (genericPoint (Spec (.of R))) ξ = genericPoint X) :
     integralGenericCycle f r ξ = fiberSubschemeCycle f (genericPoint (Spec (.of R))) r ⊥ := by
@@ -523,8 +523,8 @@ Tag 0H4I; that general statement is
 `Stacks.Chow.specializationCycle_familyAssociatedToClosedSubscheme_of_genericFibre`. Here
 `W = X` is reduced and irreducible, so every multiplicity in sight is one and no length
 computation is needed. -/
-theorem specializationCycle_fiberSubschemeCycle_bot [IsReduced X] [IrreducibleSpace X]
-    [IsReduced (f.fiber (genericPoint (Spec (.of R))))]
+theorem specializationCycle_fiberSubschemeCycle_bot [AlgebraicGeometry.IsReduced X] [IrreducibleSpace X]
+    [AlgebraicGeometry.IsReduced (f.fiber (genericPoint (Spec (.of R))))]
     (ξ : f.fiber (genericPoint (Spec (.of R))))
     (hξ : f.fiberι (genericPoint (Spec (.of R))) ξ = genericPoint X)
     (hdim : fiberPointDimension f (genericPoint (Spec (.of R))) ξ = (r : ℤ)) :
@@ -556,8 +556,8 @@ generic point of `X_K` has dimension `r`, then `sp_{X/R}([X_K]_r) = [X_κ]_r`.
 
 Flatness is used only to place the generic point of `X` on the generic fibre; the statement
 above it imposes no flatness and asks instead for a point of `X_K` over that generic point. -/
-theorem specializationCycle_fiberSubschemeCycle_bot_of_flat [Flat f] [IsReduced X]
-    [IrreducibleSpace X] [IsIntegral (f.fiber (genericPoint (Spec (.of R))))]
+theorem specializationCycle_fiberSubschemeCycle_bot_of_flat [Flat f] [AlgebraicGeometry.IsReduced X]
+    [IrreducibleSpace X] [AlgebraicGeometry.IsIntegral (f.fiber (genericPoint (Spec (.of R))))]
     (hdim : fiberPointDimension f (genericPoint (Spec (.of R)))
       (genericPoint (f.fiber (genericPoint (Spec (.of R))))) = (r : ℤ)) :
     specializationCycle f r (fiberSubschemeCycle f (genericPoint (Spec (.of R))) r ⊥) =

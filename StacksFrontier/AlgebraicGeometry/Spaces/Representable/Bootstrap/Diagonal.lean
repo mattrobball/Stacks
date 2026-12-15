@@ -98,9 +98,10 @@ particular does not pass through the bootstrap theorem Stacks 04S6.
 * [Stacks Project, Tag 02W8](https://stacks.math.columbia.edu/tag/02W8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
@@ -125,7 +126,7 @@ private theorem pullback_fst_comp_prod_snd_diag {T F : C} (p : T ⟶ F ⨯ F) :
 /-- The fibre product of the absolute diagonal of `F` with the product `f × g` of two
 morphisms `f : A ⟶ F` and `g : B ⟶ F` is the fibre product `A ×_F B`. -/
 noncomputable def pullbackProdMapDiagIso {A B F : C} (f : A ⟶ F) (g : B ⟶ F) :
-    pullback (prod.map f g) (diag F) ≅ pullback f g := by
+    Limits.pullback (prod.map f g) (diag F) ≅ Limits.pullback f g := by
   have hc := pullback.condition (f := prod.map f g) (g := diag F)
   have hfst : pullback.fst (prod.map f g) (diag F) ≫ prod.fst ≫ f =
       pullback.snd (prod.map f g) (diag F) := by
@@ -201,7 +202,7 @@ Both fibre products are `T ×_Y X ×_Y F`.  The square is obtained by pasting th
 squares of the left-hand one vertically and cancelling the defining square of `T ×_Y F`. -/
 theorem exists_isPullback_pullback_fst_pullback_fst {X Y F T : C}
     (k : X ⟶ Y) (d : F ⟶ Y) (η : T ⟶ Y) :
-    ∃ m : pullback (pullback.snd η k) (pullback.fst k d) ⟶ pullback η d,
+    ∃ m : Limits.pullback (pullback.snd η k) (pullback.fst k d) ⟶ Limits.pullback η d,
       IsPullback (pullback.fst (pullback.snd η k) (pullback.fst k d)) m
         (pullback.fst η k) (pullback.fst η d) := by
   have hpaste : IsPullback (pullback.fst (pullback.snd η k) (pullback.fst k d))
@@ -223,8 +224,8 @@ theorem exists_isPullback_pullback_fst_pullback_fst {X Y F T : C}
 product of the absolute diagonal of `F` with `⟨a, b⟩ : T ⟶ F × F`, is the fibre product of
 the absolute diagonal of `T` with the canonical morphism `T ×_F T ⟶ T × T`. -/
 noncomputable def pullbackProdLiftDiagIso {T F : C} (a b : T ⟶ F) :
-    pullback (prod.lift a b) (diag F) ≅
-      pullback (prod.lift (pullback.fst a b) (pullback.snd a b)) (diag T) := by
+    Limits.pullback (prod.lift a b) (diag F) ≅
+      Limits.pullback (prod.lift (pullback.fst a b) (pullback.snd a b)) (diag T) := by
   have hc := pullback.condition (f := prod.lift a b) (g := diag F)
   have hla : pullback.fst (prod.lift a b) (diag F) ≫ a =
       pullback.snd (prod.lift a b) (diag F) := by
@@ -305,8 +306,8 @@ diagonal of an algebraic space is. -/
 theorem isRepresentableByAlgebraicSpaces_diag_yoneda (T : BigFppfOver B S hS) :
     IsRepresentableByAlgebraicSpaces B S hS (diag (yoneda.obj T)) := by
   intro U ξ
-  have hrepr : (pullback ξ (diag (yoneda.obj T))).IsRepresentable := by
-    simpa using (yoneda_relativelyRepresentable_iff_pullback_representable
+  have hrepr : (Limits.pullback ξ (diag (yoneda.obj T))).IsRepresentable := by
+    simpa using (CategoryTheory.yoneda_relativelyRepresentable_iff_pullback_representable
       (diag (yoneda.obj T))).mp
       (isAlgebraicSpace_yoneda B S hS T).diagonal_representable U (yonedaEquiv ξ)
   exact isAlgebraicSpace_of_isRepresentable B S hS _
@@ -323,7 +324,7 @@ theorem isRepresentableByAlgebraicSpaces_diag_iff_forall_yoneda
   refine ⟨fun h T f U ξ => ?_, fun h T η => ?_⟩
   · exact (isAlgebraicSpace_pullback_of_isRepresentableByAlgebraicSpaces B S hS (diag F)
       (prod.map ξ f) h (isAlgebraicSpace_prod_yoneda B S hS U T)).of_iso
-      (pullbackProdMapDiagIso ξ f)
+      (CategoryTheory.Limits.pullbackProdMapDiagIso ξ f)
   · have hη : prod.lift (η ≫ prod.fst) (η ≫ prod.snd) = η := by apply prod.hom_ext <;> simp
     have key := isAlgebraicSpace_pullback_of_isRepresentableByAlgebraicSpaces B S hS
       (diag (yoneda.obj T))
@@ -331,7 +332,7 @@ theorem isRepresentableByAlgebraicSpaces_diag_iff_forall_yoneda
         (pullback.snd (η ≫ prod.fst) (η ≫ prod.snd)))
       (isRepresentableByAlgebraicSpaces_diag_yoneda B S hS T)
       (h T (η ≫ prod.snd) T (η ≫ prod.fst))
-    exact key.of_iso ((pullbackProdLiftDiagIso (η ≫ prod.fst) (η ≫ prod.snd)).symm ≪≫
+    exact key.of_iso ((CategoryTheory.Limits.pullbackProdLiftDiagIso (η ≫ prod.fst) (η ≫ prod.snd)).symm ≪≫
       pullback.congrHom hη rfl)
 
 /-- **Stacks 03Y2, conditions (2) and (3).** Representability by algebraic spaces of every
@@ -388,12 +389,12 @@ private theorem isSeparated_isLocallyQuasiFinite_kernelPair
     (hfLfp : HasProperty B S hS (locallyOfFinitePresentationProperty B S hS) f hf) :
     IsSeparated B S hS (pullback.fst (prod.map f f) (diag F)) ∧
       IsLocallyQuasiFinite B S hS (pullback.fst (prod.map f f) (diag F)) := by
-  have hsq := isPullback_pullbackProdMapDiag f f
-  have hmono := mono_pullback_fst_prodMap_diag f f
-  have hR : IsAlgebraicSpace B S hS (pullback f f) :=
+  have hsq := CategoryTheory.Limits.isPullback_pullbackProdMapDiag f f
+  have hmono := CategoryTheory.Limits.mono_pullback_fst_prodMap_diag f f
+  have hR : IsAlgebraicSpace B S hS (Limits.pullback f f) :=
     isAlgebraicSpace_pullback_of_isRepresentableByAlgebraicSpaces B S hS f f hf hX
   have hXX : IsAlgebraicSpace B S hS (X ⨯ X) := isAlgebraicSpace_prod B S hS hX hX
-  have hW : IsAlgebraicSpace B S hS (pullback (prod.map f f) (diag F)) :=
+  have hW : IsAlgebraicSpace B S hS (Limits.pullback (prod.map f f) (diag F)) :=
     hR.of_iso hsq.isoPullback.symm
   have hlft : IsLocallyOfFiniteType B S hS (pullback.fst f f) :=
     isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS
@@ -406,13 +407,13 @@ private theorem isSeparated_isLocallyQuasiFinite_kernelPair
     have : Pl.IsStableUnderBaseChange := isLocallyOfFiniteType_isStableUnderBaseChange B S hS
     have : Pl.RespectsIso := MorphismProperty.IsStableUnderBaseChange.respectsIso
     have heq : (ObjectProperty.homMk (pullback.fst (prod.map f f) (diag F) ≫ prod.fst) :
-        (⟨pullback (prod.map f f) (diag F), hW⟩ : AlgebraicSpaces B S hS) ⟶ ⟨X, hX⟩) =
+        (⟨Limits.pullback (prod.map f f) (diag F), hW⟩ : AlgebraicSpaces B S hS) ⟶ ⟨X, hX⟩) =
         (ObjectProperty.isoMk (fun Z => IsAlgebraicSpace B S hS Z)
-          (X := ⟨pullback (prod.map f f) (diag F), hW⟩) (Y := ⟨pullback f f, hR⟩)
+          (X := ⟨Limits.pullback (prod.map f f) (diag F), hW⟩) (Y := ⟨Limits.pullback f f, hR⟩)
           hsq.isoPullback).hom ≫ ObjectProperty.homMk (pullback.fst f f) :=
       ObjectProperty.hom_ext _ hsq.isoPullback_hom_fst.symm
     change Pl (ObjectProperty.homMk (pullback.fst (prod.map f f) (diag F) ≫ prod.fst) :
-      (⟨pullback (prod.map f f) (diag F), hW⟩ : AlgebraicSpaces B S hS) ⟶ ⟨X, hX⟩)
+      (⟨Limits.pullback (prod.map f f) (diag F), hW⟩ : AlgebraicSpaces B S hS) ⟶ ⟨X, hX⟩)
     rw [heq]
     exact MorphismProperty.RespectsIso.precomp Pl _ _ hlft
   have hft : IsLocallyOfFiniteType B S hS (pullback.fst (prod.map f f) (diag F)) :=
@@ -483,10 +484,10 @@ theorem relativelyRepresentable_diag_of_flat_presentation
   have hkLfp := hasProperty_prod_map.{u, u + 1} B S hS (locallyOfFinitePresentationProperty B S hS)
     f f hf hf hfLfp hfLfp
   -- The kernel pair of `f`, as the base change of `Δ_F` along the chart.
-  have hR : IsAlgebraicSpace B S hS (pullback f f) :=
+  have hR : IsAlgebraicSpace B S hS (Limits.pullback f f) :=
     isAlgebraicSpace_pullback_of_isRepresentableByAlgebraicSpaces B S hS f f hf hX
-  have hW : IsAlgebraicSpace B S hS (pullback (prod.map f f) (diag F)) :=
-    hR.of_iso (isPullback_pullbackProdMapDiag f f).isoPullback.symm
+  have hW : IsAlgebraicSpace B S hS (Limits.pullback (prod.map f f) (diag F)) :=
+    hR.of_iso (CategoryTheory.Limits.isPullback_pullbackProdMapDiag f f).isoPullback.symm
   obtain ⟨hWSep, hWLqf⟩ :=
     isSeparated_isLocallyQuasiFinite_kernelPair.{u + 1, u} B S hS hX f hf hfLfp
   have hWSep' := hasProperty_of_isAlgebraicSpace B S hS (separatedProperty B S hS) hW hXX
@@ -497,8 +498,8 @@ theorem relativelyRepresentable_diag_of_flat_presentation
   intro T η
   have hTsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (yoneda.obj T) :=
     (isAlgebraicSpace_yoneda B S hS T).isSheaf
-  have hZ : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (pullback η (diag F)) :=
-    Presheaf.isSheaf_pullback _ η (diag F) hTsheaf hF (isSheaf_prod_self B S hS hF)
+  have hZ : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (Limits.pullback η (diag F)) :=
+    CategoryTheory.Presheaf.isSheaf_pullback _ η (diag F) hTsheaf hF (isSheaf_prod_self B S hS hF)
   -- The base change of the chart along `η`, by Stacks 046F.
   have hηsq : IsPullback (pullback.snd η (prod.map f f)) (pullback.fst η (prod.map f f))
       (prod.map f f) η := (IsPullback.of_hasPullback η (prod.map f f)).flip
@@ -515,7 +516,7 @@ theorem relativelyRepresentable_diag_of_flat_presentation
     (isRepresentableByAlgebraicSpaces_of_isAlgebraicSpace B S hS hW hXX _)
   -- Stacks 046J, applied to the cartesian square the two base changes sit in.
   obtain ⟨m, hsquare⟩ :=
-    exists_isPullback_pullback_fst_pullback_fst (prod.map f f) (diag F) η
+    CategoryTheory.Limits.exists_isPullback_pullback_fst_pullback_fst (prod.map f f) (diag F) η
   obtain ⟨-, hbRep, -, -⟩ :=
     relativelyRepresentable_separated_locallyQuasiFinite_of_isPullback B S hS
       (pullback.fst (pullback.snd η (prod.map f f)) (pullback.fst (prod.map f f) (diag F)))
@@ -532,3 +533,4 @@ theorem relativelyRepresentable_diag_of_flat_presentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

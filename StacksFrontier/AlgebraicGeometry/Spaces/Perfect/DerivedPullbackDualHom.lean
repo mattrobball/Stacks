@@ -32,6 +32,7 @@ Stacks 0DKL.
   isomorphism on cohomology in high degrees.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -41,11 +42,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -53,7 +55,7 @@ attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preserves
 
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {Y Y' : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {Y Y' : AlgebraicSpaces B S hS}
 
 /-- **The derived pullback of a perfect object and of its dual form an exact pairing**: the image
 under the strong monoidal functor `Lg^*` of the exact pairing of `K` and `K^∨`. -/
@@ -64,7 +66,7 @@ def smallEtaleDerivedPullbackDualExactPairing (g : Y' ⟶ Y)
     @ExactPairing _ _ (smallEtaleDerivedMonoidal Y')
       ((smallEtaleDerivedModulePullback B S hS g).obj K)
       ((smallEtaleDerivedModulePullback B S hS g).obj (smallEtaleDerivedDual B S hS Y K)) :=
-  @ExactPairing.map _ _ _ _ (smallEtaleDerivedMonoidal Y) (smallEtaleDerivedMonoidal Y')
+  @CategoryTheory.ExactPairing.map _ _ _ _ (smallEtaleDerivedMonoidal Y) (smallEtaleDerivedMonoidal Y')
     (smallEtaleDerivedModulePullback B S hS g) (smallEtaleDerivedPullbackMonoidal g) K _
     (smallEtaleDerivedDualExactPairing Y K hK)
 
@@ -109,3 +111,4 @@ def smallEtaleDerivedPullbackDualIso (g : Y' ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

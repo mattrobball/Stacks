@@ -134,23 +134,25 @@ reintroduced as a local instance at the projected spelling.
 * [Stacks Project, Tag 073M](https://stacks.math.columbia.edu/tag/073M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
 attribute [local instance] hasSheafCompose_forget_ringCat
   Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hF : IsAlgebraicSpace B S hS F)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hF : IsAlgebraicSpace B S hS F)
   (e : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (F ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
 
 /-! ### The covering half of Section 03DG's condition (3) for `π_F` -/
 
@@ -180,7 +182,7 @@ theorem coversTop_restrictionFunctor_obj {I : Type*} {W : I → SmallEtale B S h
 /-- The size and sheafification instances on the two sites, which hold on the nose for `π_F`,
 may be assumed when proving a `Prop`. -/
 private theorem instances_of_equivalenceOver
-    (e : StacksRepresentableCFG.EquivalenceOver p (presheafOfCategories (F ⋙ typeToCat)).p)
+    (e : StacksRepresentableCFG.EquivalenceOver p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     {P : Prop}
     (h : ∀ [EssentiallySmall.{u} 𝒳]
       [EssentiallySmall.{u} (FibredSite.ringedSite B S hS p hp .etale).C]
@@ -264,7 +266,7 @@ universe of the sections of its structure sheaf. -/
 theorem isQuasicoherentOnSite_projectionPullbackToposGeneral
     (G : SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))
-    (hG : G.IsQuasicoherentOnSite) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
     letI : EssentiallySmall.{u} 𝒳 := essentiallySmall_of_equivalenceOver B S hS F p e
     letI : EssentiallySmall.{u} (FibredSite.ringedSite B S hS p hp .etale).C :=
       essentiallySmall_of_equivalenceOver B S hS F p e
@@ -279,8 +281,8 @@ theorem isQuasicoherentOnSite_projectionPullbackToposGeneral
     letI : (FibredSite.ringedSite B S hS p hp .etale).J.WEqualsLocallyBijective
         AddCommGrpCat.{u} :=
       FibredSite.wEqualsLocallyBijective_associatedTopology B S hS p .etale
-    (((projectionRingedSiteHomGeneral B S hS F p hp hF e).toRingedToposSiteHom
-      ).pullbackToposGeneral.obj G).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite (((projectionRingedSiteHomGeneral B S hS F p hp hF e).toRingedToposSiteHom
+      ).pullbackToposGeneral.obj G)) := by
   refine instances_of_equivalenceOver B S hS F p hp hF e ?_
   exact isQuasicoherentOnSite_pullbackToposGeneral_of_coversTop
     ((projectionRingedSiteHomGeneral B S hS F p hp hF e).toRingedToposSiteHom)
@@ -307,7 +309,7 @@ of left adjoints identifies them. -/
 theorem isQuasicoherentOnSite_projectionPullbackModules
     (G : SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))
-    (hG : G.IsQuasicoherentOnSite) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
     letI : EssentiallySmall.{u} 𝒳 := essentiallySmall_of_equivalenceOver B S hS F p e
     letI : EssentiallySmall.{u} (FibredSite.ringedSite B S hS p hp .etale).C :=
       essentiallySmall_of_equivalenceOver B S hS F p e
@@ -329,8 +331,8 @@ theorem isQuasicoherentOnSite_projectionPullbackModules
     letI : (FibredSite.associatedRingedTopos B S hS p hp .etale).J.WEqualsLocallyBijective
         AddCommGrpCat.{u} :=
       FibredSite.wEqualsLocallyBijective_associatedTopology B S hS p .etale
-    (((projectionRingedToposHom B S hS F p hp hF e).toModulesHom.pullbackModules).obj
-      G).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite (((projectionRingedToposHom B S hS F p hp hF e).toModulesHom.pullbackModules).obj
+      G)) := by
   refine instances_of_equivalenceOver B S hS F p hp hF e ?_
   refine SheafOfModules.IsQuasicoherentOnSite.of_iso
     ((Adjunction.leftAdjointUniq
@@ -344,3 +346,4 @@ theorem isQuasicoherentOnSite_projectionPullbackModules
 end AlgebraicGeometry.Space
 
 end
+end Stacks

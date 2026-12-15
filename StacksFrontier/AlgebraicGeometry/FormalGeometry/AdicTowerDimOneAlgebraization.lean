@@ -69,13 +69,13 @@ morphism `X ⟶ Spec A` and morphisms `kₙ : Xₙ ⟶ X`, compatible with the `
 `Xₙ` as `X ×_{Spec A} Sₙ`. See the module documentation for the proof. -/
 public theorem exists_isProjectiveMorphism_of_topologicalKrullDim_le_one
     (hcomplete : IsAdicComplete I A)
-    {Xn : ℕ → Scheme.{u}} (q : ∀ n, Xn n ⟶ adicThickening A I n)
+    {Xn : ℕ → Scheme.{u}} (q : ∀ n, Xn n ⟶ AlgebraicGeometry.adicThickening A I n)
     (i : ∀ n, Xn n ⟶ Xn (n + 1))
-    (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1)) (adicThickeningSucc A I n))
+    (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1)) (AlgebraicGeometry.adicThickeningSucc A I n))
     (hproper : IsProper (q 0)) (hdim : topologicalKrullDim (Xn 0 : Type u) ≤ 1) :
-    ∃ (X : Scheme.{u}) (fX : X ⟶ Spec (.of A)), IsProjectiveMorphism fX ∧
+    ∃ (X : Scheme.{u}) (fX : X ⟶ Spec (.of A)), AlgebraicGeometry.IsProjectiveMorphism fX ∧
       ∃ k : ∀ n, Xn n ⟶ X, (∀ n, i n ≫ k (n + 1) = k n) ∧
-        ∀ n, IsPullback (k n) (q n) fX (adicThickeningι A I n) := by
+        ∀ n, IsPullback (k n) (q n) fX (AlgebraicGeometry.adicThickeningι A I n) := by
   have := hproper
   have : ∀ n, IsClosedImmersion (i n) := fun n =>
     Stacks.AdicTower.isClosedImmersion_transition q i hcart n

@@ -75,8 +75,8 @@ jointly reflect isomorphisms
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -316,7 +316,7 @@ public theorem exists_distTriang_of_isPullback_of_cohomologyCommutesWithBaseChan
     refine isIso_of_isIso_etaleAbelianDerivedInverseImage_of_range_eq_compl i o hio φ' ?_ ?_
     · -- over the closed subscheme
       have hK' : ((etaleAbelianDerivedInverseImage.{u, v} b).obj K).IsGE n :=
-        Functor.isGE_obj_mapDerivedCategory (etaleAbelianInverseImage.{u, v} b) K n hK
+        CategoryTheory.Functor.isGE_obj_mapDerivedCategory (etaleAbelianInverseImage.{u, v} b) K n hK
       have hβ := isIso_etaleAbelianDerivedBaseChange_of_cohomologyCommutesWithBaseChange.{u, v}
         hb sq _ n hK' (torsionCohomologyProperty_etaleAbelianDerivedInverseImage.{u, v} b K hT)
       have : IsIso ((etaleAbelianDerivedInverseImage.{u, v} i).map
@@ -325,7 +325,7 @@ public theorem exists_distTriang_of_isPullback_of_cohomologyCommutesWithBaseChan
           etaleAbelianDerivedUnitCompMap_app_eq_baseChange.{u, v} i b j π sq.w c hcj hcπ K]
         simp only [Functor.map_comp]
         infer_instance
-      have hfst := isIso_map_mor₁_comp_biprod_fst_of_isIso
+      have hfst := CategoryTheory.Pretriangulated.isIso_map_mor₁_comp_biprod_fst_of_isIso
         (etaleAbelianDerivedInverseImage.{u, v} i) α
         ((etaleAbelianDerivedUnitCompMap.{u, v} π i c hcπ).app K)
         (-(etaleAbelianDerivedUnitCompMap.{u, v} j b c hcj).app K) δ' hT'
@@ -337,7 +337,7 @@ public theorem exists_distTriang_of_isPullback_of_cohomologyCommutesWithBaseChan
         IsZero.of_iso (isZero_etaleAbelianDerivedInverseImage_derivedDirectImage.{u, v} i o hio _)
           ((etaleAbelianDerivedInverseImage.{u, v} o).mapIso
             ((etaleAbelianDerivedDirectImageCompIso'.{u, v} π i c hcπ).app _))
-      have hsnd := isIso_map_mor₁_comp_biprod_snd_of_isZero
+      have hsnd := CategoryTheory.Pretriangulated.isIso_map_mor₁_comp_biprod_snd_of_isZero
         (etaleAbelianDerivedInverseImage.{u, v} o) α _ δ' hT'
         (isZero_etaleAbelianDerivedInverseImage_derivedDirectImage.{u, v} i o hio _) hC
       have hηb := isIso_map_etaleAbelianDerivedAdjunction_unit_of_isPullback_of_isIso.{u, v} b o o'

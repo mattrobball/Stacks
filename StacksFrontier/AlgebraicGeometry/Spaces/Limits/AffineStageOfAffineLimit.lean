@@ -46,19 +46,19 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}}
 
 section Stage
 
-variable (Y : AlgebraicSpaces B (⊤_ Scheme.{u}) B.contains_terminal)
-  {V : BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal}
-  [IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).obj V)]
+variable (Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B (⊤_ Scheme.{u}) B.contains_terminal)
+  {V : Stacks.AlgebraicGeometry.BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal}
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).obj V)]
   {φ : yoneda.obj V ⟶ Y.obj}
   (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
     (@Etale.{u} : MorphismProperty Scheme.{u})
-    (BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal))) φ)
-  {R : BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal}
-  [IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).obj R)] {t s : R ⟶ V}
+    (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal))) φ)
+  {R : Stacks.AlgebraicGeometry.BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal}
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).obj R)] {t s : R ⟶ V}
   (hts : yoneda.map t ≫ φ = yoneda.map s ≫ φ)
 
 /-- **A closed subspace carrying the data of a cartesian square of Stacks 084U is affine.** Let
@@ -66,25 +66,25 @@ variable (Y : AlgebraicSpaces B (⊤_ Scheme.{u}) B.contains_terminal)
 `Γ(V)`, and let `P` be an étale `A'`-algebra with surjective spectrum map. Suppose
 `α : A' → C ⧸ K_Z` and `ψ : P → C ⧸ K_Z` agree on `A'`, and that
 `(C ⧸ K_Z) ⊗_{A'} P → E ⧸ K_Z E`, `c ⊗ p ↦ s̄ c · t̄ (ψ p)`, is bijective. Then `Z` is affine. -/
-theorem isAffineSpace_of_closedChartData {Z : ClosedSubspaces B _ B.contains_terminal Y.obj}
-    (D : ClosedChartData Y he hts Z) {A' P : Type u} [CommRing A'] [CommRing P] [Algebra A' P]
+theorem _root_.Stacks.AlgebraicGeometry.Space.isAffineSpace_of_closedChartData {Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B _ B.contains_terminal Y.obj}
+    (D : Stacks.AlgebraicGeometry.Space.ClosedChartData Y he hts Z) {A' P : Type u} [CommRing A'] [CommRing P] [Algebra A' P]
     [Algebra.Etale A' P] (hsurjP : Function.Surjective (PrimeSpectrum.comap (algebraMap A' P)))
-    (hA' : #A' ≤ #Γ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).obj V, ⊤))
-    (α : A' →+* Γ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).obj V, ⊤) ⧸
-      chartIdealAt B _ _ Y he Z)
-    (ψ : P →+* Γ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).obj V, ⊤) ⧸
-      chartIdealAt B _ _ Y he Z) (hψ : ψ.comp (algebraMap A' P) = α)
+    (hA' : #A' ≤ #Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).obj V, ⊤))
+    (α : A' →+* Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).obj V, ⊤) ⧸
+      Stacks.AlgebraicGeometry.Space.chartIdealAt B _ _ Y he Z)
+    (ψ : P →+* Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).obj V, ⊤) ⧸
+      Stacks.AlgebraicGeometry.Space.chartIdealAt B _ _ Y he Z) (hψ : ψ.comp (algebraMap A' P) = α)
     (hbij : letI := α.toAlgebra
       ∃ h, Function.Bijective (Stacks.AffineStageCore.tensorLift (A := A')
         (Stacks.AffineStageCore.sBar
-          ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).map s).appTop.hom
-          (chartIdealAt B _ _ Y he Z))
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).map s).appTop.hom
+          (Stacks.AlgebraicGeometry.Space.chartIdealAt B _ _ Y he Z))
         ((Stacks.AffineStageCore.tBar
-          ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).map s).appTop.hom
-          ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).map t).appTop.hom
-          (chartIdealAt B _ _ Y he Z) (map_chartIdealAt_eq Y he hts Z)).comp ψ) h)) :
-    IsAffineSpace B _ B.contains_terminal Z.val.toFunctor := by
-  let Gm := BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).map s).appTop.hom
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).map t).appTop.hom
+          (Stacks.AlgebraicGeometry.Space.chartIdealAt B _ _ Y he Z) (Stacks.AlgebraicGeometry.Space.map_chartIdealAt_eq Y he hts Z)).comp ψ) h)) :
+    Stacks.AlgebraicGeometry.Space.IsAffineSpace B _ B.contains_terminal Z.val.toFunctor := by
+  let Gm := Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal
   have hV' := D.isAffine_V'
   have hR' := D.isAffine_R'
   let X := Gm.obj D.V'
@@ -92,45 +92,45 @@ theorem isAffineSpace_of_closedChartData {Z : ClosedSubspaces B _ B.contains_ter
   let ψV : P →+* Γ(X, ⊤) := D.eV.symm.toRingHom.comp ψ
   -- the spectra of `A'` and `P` are objects of the site
   have hA'c : B.Contains (Spec (CommRingCat.of A')) := by
-    refine lt_of_le_of_lt ?_ (show (Gm.obj V).size < B.cutoff from V.left.property)
-    rw [Scheme.size_Spec, Scheme.size_of_isAffine (Gm.obj V)]
+    refine lt_of_le_of_lt ?_ (show (Stacks.AlgebraicGeometry.Scheme.size (Gm.obj V)) < B.cutoff from V.left.property)
+    rw [Stacks.AlgebraicGeometry.Scheme.size_Spec, Stacks.AlgebraicGeometry.Scheme.size_of_isAffine (Gm.obj V)]
     exact max_le_max le_rfl hA'
   have hPc : B.Contains (Spec (CommRingCat.of P)) :=
-    Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit A' P hA'c
-  let SA := terminalObj B B.contains_terminal hA'c
-  let SP := terminalObj B B.contains_terminal hPc
+    Stacks.AlgebraicGeometry.Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit A' P hA'c
+  let SA := Stacks.AlgebraicGeometry.Space.terminalObj B B.contains_terminal hA'c
+  let SP := Stacks.AlgebraicGeometry.Space.terminalObj B B.contains_terminal hPc
   let π : SP ⟶ SA :=
-    terminalHomMk B B.contains_terminal (Spec.map (CommRingCat.ofHom (algebraMap A' P)))
+    Stacks.AlgebraicGeometry.Space.terminalHomMk B B.contains_terminal (Spec.map (CommRingCat.ofHom (algebraMap A' P)))
   let a : D.V' ⟶ SA :=
-    terminalHomMk B B.contains_terminal (X.toSpecΓ ≫ Spec.map (CommRingCat.ofHom αV))
+    Stacks.AlgebraicGeometry.Space.terminalHomMk B B.contains_terminal (X.toSpecΓ ≫ Spec.map (CommRingCat.ofHom αV))
   let b : D.V' ⟶ SP :=
-    terminalHomMk B B.contains_terminal (X.toSpecΓ ≫ Spec.map (CommRingCat.ofHom ψV))
+    Stacks.AlgebraicGeometry.Space.terminalHomMk B B.contains_terminal (X.toSpecΓ ≫ Spec.map (CommRingCat.ofHom ψV))
   have h2 : ∀ x, ψV (algebraMap A' P x) = αV x := fun x => by simp [αV, ψV, ← hψ]
   have hψV : CommRingCat.ofHom (algebraMap A' P) ≫ CommRingCat.ofHom ψV = CommRingCat.ofHom αV :=
     CommRingCat.hom_ext (RingHom.ext h2)
   have hab : b ≫ π = a := by
-    apply BigFppfOver.map_toScheme_injective
+    apply Stacks.AlgebraicGeometry.BigFppfOver.map_toScheme_injective
     change (X.toSpecΓ ≫ Spec.map (CommRingCat.ofHom ψV)) ≫
       Spec.map (CommRingCat.ofHom (algebraMap A' P)) = X.toSpecΓ ≫ Spec.map (CommRingCat.ofHom αV)
     rw [Category.assoc, ← Spec.map_comp, hψV]
   -- the two projections agree on `A'`
   let : Algebra A'
-      (Γ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).obj V, ⊤) ⧸
-        chartIdealAt B _ _ Y he Z) :=
+      (Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).obj V, ⊤) ⧸
+        Stacks.AlgebraicGeometry.Space.chartIdealAt B _ _ Y he Z) :=
     α.toAlgebra
   obtain ⟨h, hb⟩ := hbij
   have hst' :
       CommRingCat.ofHom αV ≫
-          ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).map D.s'').appTop =
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).map D.s'').appTop =
         CommRingCat.ofHom αV ≫
-          ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).map D.t'').appTop := by
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).map D.t'').appTop := by
     ext x
     apply D.eR.injective
     change D.eR
-        (((BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).map D.s'').appTop.hom
+        (((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).map D.s'').appTop.hom
           (D.eV.symm (α x))) =
       D.eR
-        (((BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).map D.t'').appTop.hom
+        (((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).map D.t'').appTop.hom
           (D.eV.symm (α x)))
     rw [D.eR_s, D.eR_t, RingEquiv.apply_symm_apply]
     have h1 := congrArg (fun f => f x) h
@@ -139,7 +139,7 @@ theorem isAffineSpace_of_closedChartData {Z : ClosedSubspaces B _ B.contains_ter
     refine h1.trans ?_
     rw [← RingHom.comp_apply ψ, hψ]
   have hsa : D.s'' ≫ a = D.t'' ≫ a := by
-    apply BigFppfOver.map_toScheme_injective
+    apply Stacks.AlgebraicGeometry.BigFppfOver.map_toScheme_injective
     change Gm.map D.s'' ≫ X.toSpecΓ ≫ Spec.map (CommRingCat.ofHom αV) =
       Gm.map D.t'' ≫ X.toSpecΓ ≫ Spec.map (CommRingCat.ofHom αV)
     rw [Scheme.toSpecΓ_naturality_assoc, Scheme.toSpecΓ_naturality_assoc, ← Spec.map_comp,
@@ -154,7 +154,7 @@ theorem isAffineSpace_of_closedChartData {Z : ClosedSubspaces B _ B.contains_ter
   -- the square is cartesian on the chart
   have hτ : ∀ p, D.eR ((Gm.map D.t'').appTop.hom (ψV p)) =
       ((Stacks.AffineStageCore.tBar (Gm.map s).appTop.hom (Gm.map t).appTop.hom
-        (chartIdealAt B _ _ Y he Z) (map_chartIdealAt_eq Y he hts Z)).comp ψ) p := by
+        (Stacks.AlgebraicGeometry.Space.chartIdealAt B _ _ Y he Z) (Stacks.AlgebraicGeometry.Space.map_chartIdealAt_eq Y he hts Z)).comp ψ) p := by
     intro p
     change D.eR ((Gm.map D.t'').appTop.hom (D.eV.symm (ψ p))) = _
     rw [D.eR_t, RingEquiv.apply_symm_apply]
@@ -171,9 +171,9 @@ theorem isAffineSpace_of_closedChartData {Z : ClosedSubspaces B _ B.contains_ter
       (Gm.map D.s'').appTop.hom ((Gm.map D.t'').appTop.hom.comp ψV) h') :=
     Stacks.AffineStageCore.bijective_tensorLift_of_ringEquiv D.eV
       (fun a => RingEquiv.apply_symm_apply _ _) D.eR _ _ _ _ (fun x => D.eR_s x) hτ h h' hb
-  have hiso := isIso_lift_of_bijective (Gm.map D.s'') (Gm.map D.t'')
+  have hiso := Stacks.AlgebraicGeometry.Space.isIso_lift_of_bijective (Gm.map D.s'') (Gm.map D.t'')
     (CommRingCat.ofHom αV) (CommRingCat.ofHom ψV) hψV hst' ⟨h', hbV⟩
-  exact isAffineSpace_of_isIso_lift Z.property.1 D.f D.t'' D.s'' D.isPullback D.surj D.etale π a
+  exact Stacks.AlgebraicGeometry.Space.isAffineSpace_of_isIso_lift Z.property.1 D.f D.t'' D.s'' D.isPullback D.surj D.etale π a
     b hab
     hsa hV' (inferInstanceAs (IsAffine (Spec _))) (inferInstanceAs (IsAffine (Spec _))) hiso
 
@@ -181,33 +181,33 @@ theorem isAffineSpace_of_closedChartData {Z : ClosedSubspaces B _ B.contains_ter
 a quasi-compact separated algebraic space and `(Zᵢ)` a directed antitone family of closed
 subspaces of `Y`. If the intersection `⋂ Zᵢ`, which is the limit of the family, is affine, then
 some `Zᵢ` beyond any given index is affine. No bound on the index is needed. -/
-theorem exists_isAffineSpace_of_closedSubspaces_terminal
-    (Y : AlgebraicSpaces B (⊤_ Scheme.{u}) B.contains_terminal)
-    (hYqc : IsQuasiCompactSpace B _ B.contains_terminal Y.obj)
-    (hYsep : IsAbsolutelySeparated B _ B.contains_terminal B.contains_terminal Y.obj)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_isAffineSpace_of_closedSubspaces_terminal
+    (Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B (⊤_ Scheme.{u}) B.contains_terminal)
+    (hYqc : Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B _ B.contains_terminal Y.obj)
+    (hYsep : Stacks.AlgebraicGeometry.Space.IsAbsolutelySeparated B _ B.contains_terminal B.contains_terminal Y.obj)
     {ι : Type u} [Preorder ι] [IsDirected ι (· ≤ ·)] (i₀ : ι)
-    (Z : ι → ClosedSubspaces B _ B.contains_terminal Y.obj) (hZ : ∀ ⦃i j⦄,
+    (Z : ι → Stacks.AlgebraicGeometry.Space.ClosedSubspaces B _ B.contains_terminal Y.obj) (hZ : ∀ ⦃i j⦄,
         i ≤ j → (Z j).val ≤ (Z i).val)
-    (haff : IsAffineSpace B _ B.contains_terminal (⨅ i, (Z i).val).toFunctor) :
-    ∃ i, i₀ ≤ i ∧ IsAffineSpace B _ B.contains_terminal (Z i).val.toFunctor := by
+    (haff : Stacks.AlgebraicGeometry.Space.IsAffineSpace B _ B.contains_terminal (⨅ i, (Z i).val).toFunctor) :
+    ∃ i, i₀ ≤ i ∧ Stacks.AlgebraicGeometry.Space.IsAffineSpace B _ B.contains_terminal (Z i).val.toFunctor := by
   have : Nonempty ι := ⟨i₀⟩
-  let Gm := BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal
+  let Gm := Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal
   obtain ⟨V, R, φ, t, s, _, _, hsurj, het, hR⟩ :=
-    exists_affine_chart_affine_relation Y B.contains_terminal hYqc hYsep
-  let K : ι → Ideal Γ(Gm.obj V, ⊤) := fun i => chartIdealAt B _ _ Y het (Z i)
+    Stacks.AlgebraicGeometry.Space.exists_affine_chart_affine_relation Y B.contains_terminal hYqc hYsep
+  let K : ι → Ideal Γ(Gm.obj V, ⊤) := fun i => Stacks.AlgebraicGeometry.Space.chartIdealAt B _ _ Y het (Z i)
   have hK : Monotone K := fun i j hij =>
-    definingIdealAt_antitone B _ _ Y (Z j) (Z i) (hZ hij) _
+    Stacks.AlgebraicGeometry.Space.definingIdealAt_antitone B _ _ Y (Z j) (Z i) (hZ hij) _
   have hinv : ∀ i, (K i).map (Gm.map t).appTop.hom = (K i).map (Gm.map s).appTop.hom :=
-    fun i => map_chartIdealAt_eq Y het hR.w (Z i)
-  have hcl : IsClosedSubspace B _ B.contains_terminal (⨅ i, (Z i).val) :=
-    isClosedSubspace_sInf B _ _ Y.property (Set.range fun i => (Z i).val)
+    fun i => Stacks.AlgebraicGeometry.Space.map_chartIdealAt_eq Y het hR.w (Z i)
+  have hcl : Stacks.AlgebraicGeometry.Space.IsClosedSubspace B _ B.contains_terminal (⨅ i, (Z i).val) :=
+    Stacks.AlgebraicGeometry.Space.isClosedSubspace_sInf B _ _ Y.property (Set.range fun i => (Z i).val)
       (Set.forall_mem_range.2 fun i => (Z i).property)
-  let Zinf : ClosedSubspaces B _ B.contains_terminal Y.obj := ⟨⨅ i, (Z i).val, hcl⟩
-  have hKinf : chartIdealAt B _ _ Y het Zinf = ⨆ i, K i :=
-    le_antisymm (chartIdealAt_iInf_le Y het Z hcl)
-      (iSup_le fun i => definingIdealAt_antitone B _ _ Y Zinf (Z i) (iInf_le _ i) _)
+  let Zinf : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B _ B.contains_terminal Y.obj := ⟨⨅ i, (Z i).val, hcl⟩
+  have hKinf : Stacks.AlgebraicGeometry.Space.chartIdealAt B _ _ Y het Zinf = ⨆ i, K i :=
+    le_antisymm (Stacks.AlgebraicGeometry.Space.chartIdealAt_iInf_le Y het Z hcl)
+      (iSup_le fun i => Stacks.AlgebraicGeometry.Space.definingIdealAt_antitone B _ _ Y Zinf (Z i) (iInf_le _ i) _)
   obtain ⟨A, _, _, hEt, hFF, hst, hb⟩ :=
-    exists_effective_of_isAffineSpace hR.w (nonempty_closedChartData hsurj hR Zinf).some haff
+    Stacks.AlgebraicGeometry.Space.exists_effective_of_isAffineSpace hR.w (Stacks.AlgebraicGeometry.Space.nonempty_closedChartData hsurj hR Zinf).some haff
   -- `E` is étale, hence of finite presentation, over `C` through `s`
   have hfp : @Algebra.FinitePresentation Γ(Gm.obj V, ⊤) Γ(Gm.obj R, ⊤) _ _
       (Gm.map s).appTop.hom.toAlgebra := by
@@ -217,13 +217,13 @@ theorem exists_isAffineSpace_of_closedSubspaces_terminal
     infer_instance
   obtain ⟨m, k, hi₀m, hmk, P, _, _, α, ψ, hEtP, hsurjP, -, hψ, h, hbk⟩ :=
     Stacks.AffineStageCore.exists_stage_data_of_eq (Gm.map s).appTop.hom (Gm.map t).appTop.hom
-      K hK hinv (chartIdealAt B _ _ Y het Zinf) hKinf (map_chartIdealAt_eq Y het hR.w Zinf) A hst hb
+      K hK hinv (Stacks.AlgebraicGeometry.Space.chartIdealAt B _ _ Y het Zinf) hKinf (Stacks.AlgebraicGeometry.Space.map_chartIdealAt_eq Y het hR.w Zinf) A hst hb
       hfp i₀
   have hA' : #(Stacks.AffineStageCore.eqStage (Gm.map s).appTop.hom (Gm.map t).appTop.hom (K m)
       (hinv m)) ≤ #Γ(Gm.obj V, ⊤) :=
     (Cardinal.mk_subtype_le _).trans (Cardinal.mk_le_of_surjective Ideal.Quotient.mk_surjective)
-  exact ⟨k, hi₀m.trans hmk, isAffineSpace_of_closedChartData Y het hR.w
-    (nonempty_closedChartData hsurj hR (Z k)).some hsurjP hA' α ψ hψ ⟨h, hbk⟩⟩
+  exact ⟨k, hi₀m.trans hmk, Stacks.AlgebraicGeometry.Space.isAffineSpace_of_closedChartData Y het hR.w
+    (Stacks.AlgebraicGeometry.Space.nonempty_closedChartData hsurj hR (Z k)).some hsurjP hA' α ψ hψ ⟨h, hbk⟩⟩
 
 end Stage
 

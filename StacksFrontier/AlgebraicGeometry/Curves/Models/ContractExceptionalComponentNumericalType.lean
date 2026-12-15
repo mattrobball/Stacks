@@ -33,7 +33,7 @@ divisibility `w'ᵢ ∣ wₙ` is therefore stated for the components meeting `C�
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.NumericalType
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.NumericalType
 
 universe u
 
@@ -67,10 +67,10 @@ divisibility is stated for the components meeting `C_n`. -/
 gives the maps; a component missing C_n keeps w'_i = w_i, which need not divide w_n"]
 public theorem associatedNumericalType_contraction_comparison
     [DecidableEq (irreducibleComponents S.specialFiber)]
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     [DecidableEq (irreducibleComponents (S.contractedSituation hf).specialFiber)]
-    (κ : Type u) [Field κ] {ε : projectiveLineProj κ ≅ (S.specialFiberComponentIdeal N).subscheme}
-    (hE : (S.specialFiberComponentIdeal N).IsExceptionalCurveOfFirstKind κ ε)
+    (κ : Type u) [Field κ] {ε : AlgebraicGeometry.projectiveLineProj κ ≅ (S.specialFiberComponentIdeal N).subscheme}
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal N) κ ε))
     (n : ℕ) (e : Fin n ≃ irreducibleComponents S.specialFiber)
     (e' : Fin (n - 1) ≃ irreducibleComponents (S.contractedSituation hf).specialFiber)
     (hN : e (lastIndex (S.associatedNumericalType n e)) = N)
@@ -107,7 +107,7 @@ public theorem associatedNumericalType_contraction_comparison
         ((contractLast T h).val.weight
           (Fin.cast (contractLast T h).property.componentCount_eq.symm i))) ∧
       -- injectivity on Picard groups for smaller weights
-      ∀ (T'' : NumericalType) (hT'' : IsContractionUpToWeight T T''),
+      ∀ (T'' : AlgebraicGeometry.NumericalType) (hT'' : IsContractionUpToWeight T T''),
         Function.Injective (hT''.picardMap h) := by
   intro T T'
   obtain ⟨h, hT, hdvd, heq⟩ :=

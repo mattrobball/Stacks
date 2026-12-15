@@ -74,11 +74,13 @@ source-locality hypothesis.
 * [Stacks Project, Tag 06EV](https://stacks.math.columbia.edu/tag/06EV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -92,12 +94,12 @@ Stacks 03MO and Stacks 03XR; joint surjectivity holds because a point of the new
 point of a member lying over the same point of the old base are the images of a point of the
 pullback. -/
 theorem isFppfCovering_pullback_fst
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {Y : AlgebraicSpaces B S hS} (Yi : I → AlgebraicSpaces B S hS)
     (g : ∀ i, Yi i ⟶ Y)
     (hcover : IsFppfCovering B S hS (fun i => (Yi i).obj) (fun i => (g i).hom))
     (X : AlgebraicSpaces B S hS) (f : X ⟶ Y) :
-    IsFppfCovering B S hS (fun i => (pullback f (g i)).obj)
+    IsFppfCovering B S hS (fun i => (Limits.pullback f (g i)).obj)
       (fun i => (pullback.fst f (g i)).hom) := by
   let Pflat : MorphismProperty (AlgebraicSpaces B S hS) :=
     fun ⦃A C⦄ (q : A ⟶ C) => IsFlat B S hS q.hom
@@ -105,7 +107,7 @@ theorem isFppfCovering_pullback_fst
     fun ⦃A C⦄ (q : A ⟶ C) => IsLocallyOfFinitePresentation B S hS q.hom
   have : Pflat.IsStableUnderBaseChange := isFlat_isStableUnderBaseChange B S hS
   have : Pfp.IsStableUnderBaseChange := isLocallyOfFinitePresentation_isStableUnderBaseChange B S hS
-  refine ⟨X.property, fun i => (pullback f (g i)).property,
+  refine ⟨X.property, fun i => (Limits.pullback f (g i)).property,
     fun i => MorphismProperty.pullback_fst (P := Pflat) f (g i) (hcover.flat i),
     fun i => MorphismProperty.pullback_fst (P := Pfp) f (g i)
       (hcover.locallyOfFinitePresentation i), Set.eq_univ_of_forall fun x => ?_⟩
@@ -120,3 +122,4 @@ theorem isFppfCovering_pullback_fst
 end AlgebraicGeometry.Space
 
 end
+end Stacks

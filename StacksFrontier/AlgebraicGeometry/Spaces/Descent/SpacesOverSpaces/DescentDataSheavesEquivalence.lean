@@ -116,15 +116,17 @@ rather than by transport.
 * [Stacks Project, Tag 0469](https://stacks.math.columbia.edu/tag/0469)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space.Descent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {ι : Type v} {X : ι → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 variable (f : ∀ i, X i ⟶ T)
@@ -308,10 +310,10 @@ variable (hT : IsAlgebraicSpace B S hS T) (hX : ∀ i, IsAlgebraicSpace B S hS (
 /-- The move operation of a family transport is recovered from its gluing isomorphism by
 lifting to the pairwise product and taking the second projection. -/
 private lemma move_eq_lift_gluing {C : Type*} [Category C] [HasBinaryProducts C] {I : Type*}
-    {A Bb : I → C} {p : ∀ i, A i ⟶ Bb i} (t : FamilyTransport A Bb p) {i j : I} {Z : C}
+    {A Bb : I → C} {p : ∀ i, A i ⟶ Bb i} (t : CategoryTheory.FamilyTransport A Bb p) {i j : I} {Z : C}
     (v : Z ⟶ A i) (y : Z ⟶ Bb j) :
     prod.lift v y ≫ (t.gluing i j).hom.left ≫ prod.snd = t.move v y := by
-  rw [FamilyTransport.gluing_hom, prod.lift_snd, t.comp_move, prod.lift_fst, prod.lift_snd]
+  rw [CategoryTheory.FamilyTransport.gluing_hom, prod.lift_snd, t.comp_move, prod.lift_fst, prod.lift_snd]
 
 /-- The move operation of the descent datum of a sheaf over `T` is the move operation of its
 fibre products. -/
@@ -546,7 +548,7 @@ public lemma canComponentIso_comm (i j : ι) :
   rw [← DescentData.transport_gluing (canDatum f hT hX U).datum i j,
     ← DescentData.transport_gluing
       (fibreDescentData f hT hX ((algebraicSpacesOverToSheaves f hT hX).obj U)) i j]
-  exact FamilyTransport.gluing_comm (canDatum f hT hX U).datum.transport
+  exact CategoryTheory.FamilyTransport.gluing_comm (canDatum f hT hX U).datum.transport
     (fibreDescentData f hT hX ((algebraicSpacesOverToSheaves f hT hX).obj U)).transport
     (fun k ↦ (Over.map (f k)).map (canComponentIso f hT hX U k).hom)
     (fun k ↦ structureMap_naturality (f k) (canComponentIso f hT hX U k).hom)
@@ -595,3 +597,4 @@ public theorem isAlgebraicSpace_iff_isEffective_fibreDescentData
 end AlgebraicGeometry.Space.Descent
 
 end
+end Stacks

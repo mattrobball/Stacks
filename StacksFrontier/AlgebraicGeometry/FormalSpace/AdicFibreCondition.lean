@@ -67,9 +67,10 @@ immersions, by `AlgebraicGeometry.FormalSpace.quotientSystem_transition_isThicke
 * [Stacks Project, Tag 0GB9](https://stacks.math.columbia.edu/tag/0GB9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -170,17 +171,17 @@ theorem exists_factor_through_closedImmersion_stage (B : BigFppfSite.{u})
       _root_.AlgebraicGeometry.IsClosedImmersion ((BigAffineFppf.toScheme B S hS).map (D.map g)))
     (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (e : X ≅ colimit (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_hY : IsAlgebraicSpace B S hS Y)
     (hYqc : Space.IsQuasiCompactSpace B S hS Y)
     (f : (presheafToSheaf (BigFppfOver.topology B S hS)
       (Type (u + 1))).obj (Y ⋙ uliftFunctor.{u + 1, u}) ⟶ X) :
     ∃ i : I, ∃ g : (presheafToSheaf (BigFppfOver.topology B S hS)
         (Type (u + 1))).obj (Y ⋙ uliftFunctor.{u + 1, u}) ⟶
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
           ((BigAffineFppf.inclusion B S hS).obj (D.obj i)),
       g ≫ colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.inv = f :=
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.inv = f :=
   exists_factor_through_thickening' B S hS I D hD X e Y hYqc f
 
 /-- The weak ideals of definition of a topological ring are directed under reverse
@@ -209,7 +210,7 @@ private theorem formalSpectrumInclusion_isThickening {R : Type u} [CommRing R]
     [Nonempty { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I }]
     (D : QuotientSystem B S hS R)
     (J : OrderDual { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I }) :
-    (MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    (MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
         (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS))) (formalSpectrumInclusion D J) :=
@@ -225,11 +226,11 @@ private theorem exists_isPullback_upliftedSheaf
     (hZ : IsAlgebraicSpace B S hS Z) (U W : BigFppfOver B S hS) (i : W ⟶ U)
     (z : yoneda.obj W ⟶ Z) (j : Z ⟶ X) (m : upliftedSheaf Z hZ ⟶ upliftedSheaf X hX)
     (hm : m.hom = Functor.whiskerRight j uliftFunctor.{u + 1})
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ upliftedSheaf X hX)
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ upliftedSheaf X hX)
     (hz : IsPullback z (yoneda.map i) j
-      (yonedaEquiv.symm (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down)) :
-    ∃ z' : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ upliftedSheaf Z hZ,
-      IsPullback z' ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map i) m g := by
+      (yonedaEquiv.symm (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down)) :
+    ∃ z' : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ upliftedSheaf Z hZ,
+      IsPullback z' ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map i) m g := by
   let 𝒥 := BigFppfOver.topology B S hS
   have hmj : m = (ObjectProperty.homMk (Functor.whiskerRight j uliftFunctor.{u + 1}) :
       upliftedSheaf Z hZ ⟶ upliftedSheaf X hX) :=
@@ -248,12 +249,12 @@ private theorem exists_isPullback_upliftedSheaf
   let eZ := asIso (adj.counit.app Z')
   let eX := asIso (adj.counit.app X')
   let j' : Z' ⟶ X' := ObjectProperty.homMk (L.map j)
-  let g₀ : yoneda.obj U ⟶ X := yonedaEquiv.symm (Sheaf.sectionEquiv 𝒥 g).down
+  let g₀ : yoneda.obj U ⟶ X := yonedaEquiv.symm (CategoryTheory.Sheaf.sectionEquiv 𝒥 g).down
   have hcanon : A.map (L.map g₀) ≫ adj.counit.app X' = g := by
     change (adj.homEquiv _ X').symm (L.map g₀) = g
     apply (adj.homEquiv _ X').symm_apply_eq.mpr
     apply uliftYonedaEquiv.injective
-    change ULift.up (yonedaEquiv g₀) = Sheaf.sectionEquiv 𝒥 g
+    change ULift.up (yonedaEquiv g₀) = CategoryTheory.Sheaf.sectionEquiv 𝒥 g
     exact ULift.ext (yonedaEquiv.apply_symm_apply _)
   refine ⟨H.map z ≫ eZ.hom, ?_⟩
   apply (hz.map H).of_iso (Iso.refl _) eZ (Iso.refl _) eX
@@ -309,7 +310,7 @@ public theorem pointsToScheme_eq_closedPoint_of_pointsMap_mem {R : Type u} [Comm
     (T : Set (Space.points B S hS X)) (hT : IsClosed T)
     {P : formalSpectrum D ⟶ Space.completionSheaf B S hS X T}
     (hPadic : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS P.hom)
-    {g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    {g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         ((BigAffineFppf.inclusion B S hS).obj (specOver hRS q)) ⟶ upliftedSheaf X hX}
     (hg : formalSpectrumToSpec D hRS q hq ≫ g = P ≫ ObjectProperty.homMk
       (Space.completionSheafToAmbient B S hS X (upliftedSheaf X hX).property T))
@@ -317,13 +318,13 @@ public theorem pointsToScheme_eq_closedPoint_of_pointsMap_mem {R : Type u} [Comm
       (yoneda.obj ((BigAffineFppf.inclusion B S hS).obj (specOver hRS q))))
     (hw : Space.pointsMap B S hS
         (yoneda.obj ((BigAffineFppf.inclusion B S hS).obj (specOver hRS q)))
-        (yonedaEquiv.symm (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down) w ∈ T) :
+        (yonedaEquiv.symm (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down) w ∈ T) :
     Space.pointsToScheme B S hS ((BigAffineFppf.inclusion B S hS).obj (specOver hRS q)) w =
       @IsLocalRing.closedPoint R _ hR.isLocal := by
   classical
   let _ : IsLocalRing R := hR.isLocal
   let _ : IsNoetherianRing R := hR.isNoetherian
-  let 𝒴 := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let 𝒴 := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let G := BigFppfOver.toScheme B S hS
   let U := (BigAffineFppf.inclusion B S hS).obj (specOver hRS q)
   let c : Space.completionSheaf B S hS X T ⟶ upliftedSheaf X hX :=
@@ -331,7 +332,7 @@ public theorem pointsToScheme_eq_closedPoint_of_pointsMap_mem {R : Type u} [Comm
       (Space.completionSheafToAmbient B S hS X (upliftedSheaf X hX).property T)
   let r := formalSpectrumToSpec D hRS q hq
   let g₀ : yoneda.obj U ⟶ X :=
-    yonedaEquiv.symm (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down
+    yonedaEquiv.symm (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down
   let Zs := Space.reducedClosedSubspace B S hS X hX T hT
   have hZcl : Space.IsClosedSubspace B S hS Zs :=
     Space.isClosedSubspace_reducedClosedSubspace B S hS X hX T hT
@@ -377,7 +378,7 @@ public theorem pointsToScheme_eq_closedPoint_of_pointsMap_mem {R : Type u} [Comm
       (show Mono c.hom from
         Space.mono_completionSheafToAmbient B S hS X (upliftedSheaf X hX).property T)
   let _ := hcmono
-  let F := pullback P Zc
+  let F := Limits.pullback P Zc
   have hpb : IsPullback (pullback.fst P Zc) (pullback.snd P Zc) (P ≫ c) (Zc ≫ c) := by
     simpa only [Category.comp_id] using (IsPullback.of_hasPullback P Zc).paste_vert
       (IsPullback.of_vert_isIso_mono (fst := Zc) (snd := 𝟙 _) (f := c) (g := Zc ≫ c)
@@ -400,14 +401,14 @@ public theorem pointsToScheme_eq_closedPoint_of_pointsMap_mem {R : Type u} [Comm
     have hZ' : Space.IsAlgebraicSpaceULift.{u + 1} B S hS
         (reducedClosedSubsetSheaf B S hS hX T hT).obj :=
       (Space.isAlgebraicSpaceULift_comp_uliftFunctor_iff B S hS Zs.toFunctor).mpr hZcl.1
-    have hpbalg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback Zc.hom P.hom) :=
+    have hpbalg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback Zc.hom P.hom) :=
       Space.isAlgebraicSpaceULift_pullback_of_isRepresentableULift B S hS P.hom Zc.hom
         hPadic hZ'
     exact Space.isAlgebraicSpaceULift_of_iso B S hS
       (hsq.flip.isoIsPullback _ _ (IsPullback.of_hasPullback Zc.hom P.hom)).symm hpbalg
   -- A representable thickening into `F` from the affine scheme `Spec (R / (Ii + K))`.
   have hYpres : PreservesLimitsOfShape WalkingCospan 𝒴 := by
-    dsimp [𝒴, Sheaf.sheafifiedYoneda]
+    dsimp [𝒴, CategoryTheory.Sheaf.sheafifiedYoneda]
     infer_instance
   let _ := hYpres
   let kk : ∀ L : { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I }, _ ⟶ U :=
@@ -417,14 +418,14 @@ public theorem pointsToScheme_eq_closedPoint_of_pointsMap_mem {R : Type u} [Comm
     fun L => formalSpectrumToSpec_spec D hRS q hq L
   -- The pullback of `Spec (R / (Ii + L))` over `Spec (R / Ii)` maps to `F` over the stage `L`.
   have hdex : ∀ L : { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I },
-      ∃ d : 𝒴.obj (pullback i (kk L)) ⟶ F,
+      ∃ d : 𝒴.obj (Limits.pullback i (kk L)) ⟶ F,
         d ≫ pullback.fst P Zc = 𝒴.map (pullback.snd i (kk L)) ≫
           formalSpectrumInclusion D (OrderDual.toDual L) ∧
         IsPullback (𝒴.map (pullback.snd i (kk L))) d
           (formalSpectrumInclusion D (OrderDual.toDual L)) (pullback.fst P Zc) := by
     intro L
     have hv := (IsPullback.of_hasPullback i (kk L)).map 𝒴
-    let d : 𝒴.obj (pullback i (kk L)) ⟶ F :=
+    let d : 𝒴.obj (Limits.pullback i (kk L)) ⟶ F :=
       hb.lift (𝒴.map (pullback.snd i (kk L)) ≫ formalSpectrumInclusion D (OrderDual.toDual L))
         (𝒴.map (pullback.fst i (kk L))) (by
           refine (Category.assoc _ _ _).trans ?_
@@ -436,7 +437,7 @@ public theorem pointsToScheme_eq_closedPoint_of_pointsMap_mem {R : Type u} [Comm
     rw [hb.lift_snd _ _ _]
     exact hlr L ▸ hv.flip
   obtain ⟨d, -, hd⟩ := hdex K
-  let V := pullback i (kk K)
+  let V := Limits.pullback i (kk K)
   have hstage := formalSpectrumInclusion_isThickening' B S hS D (OrderDual.toDual K)
   have hdt : (MorphismProperty.relative 𝒴 (MorphismProperty.inverseImage
       (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u}) G)) d :=
@@ -481,9 +482,9 @@ public theorem pointsToScheme_eq_closedPoint_of_pointsMap_mem {R : Type u} [Comm
     exact (congrArg (fun t => eF.inv ≫ t) h₁).trans (eF.inv_hom_id_assoc _)
   -- Each quotient stage of `Spec (R / Ii)` maps to `Spec (R / M)` over `Spec R`.
   have _ : 𝒴.Full :=
-    (Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).full
+    (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).full
   have _ : 𝒴.Faithful :=
-    (Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).faithful
+    (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).faithful
   have key : ∀ L : { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I },
       ∃ f : Spec (.of (R ⧸ (Ii ⊔ L.val))) ⟶ Spec (.of (R ⧸ (OrderDual.ofDual M).val)),
         f ≫ Spec.map (CommRingCat.ofHom
@@ -491,7 +492,7 @@ public theorem pointsToScheme_eq_closedPoint_of_pointsMap_mem {R : Type u} [Comm
           Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ii ⊔ L.val))) := by
     intro L
     obtain ⟨dL, hdL, -⟩ := hdex L
-    let vL : pullback i (kk L) ⟶
+    let vL : Limits.pullback i (kk L) ⟶
         (BigAffineFppf.inclusion B S hS).obj (D.stage (OrderDual.ofDual M)) :=
       𝒴.preimage (dL ≫ tF)
     let kM := (BigAffineFppf.inclusion B S hS).map
@@ -525,7 +526,7 @@ public theorem pointsToScheme_eq_closedPoint_of_pointsMap_mem {R : Type u} [Comm
       rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
       congr 2
     have hsL := (IsPullback.of_hasPullback i (kk L)).map G
-    let jL : Spec (.of (R ⧸ (Ii ⊔ L.val))) ⟶ G.obj (pullback i (kk L)) :=
+    let jL : Spec (.of (R ⧸ (Ii ⊔ L.val))) ⟶ G.obj (Limits.pullback i (kk L)) :=
       hsL.lift (qI ≫ eI.inv) qL (by
         have h₁ : (qI ≫ eI.inv) ≫ G.map i =
             qI ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk Ii)) :=
@@ -552,3 +553,4 @@ public theorem pointsToScheme_eq_closedPoint_of_pointsMap_mem {R : Type u} [Comm
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

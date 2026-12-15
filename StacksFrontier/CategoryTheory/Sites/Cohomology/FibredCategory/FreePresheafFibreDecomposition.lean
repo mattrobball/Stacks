@@ -111,50 +111,50 @@ variable {p : 𝒳 ⥤ 𝒮}
 /-- The morphism of the base underlying a morphism `a : x ⟶ x'` between objects of the fibres of
 `p` over `V` and over `W`: the image `p(a)`, read through the structure equalities of the two
 fibres. -/
-def Fiber.baseHom {V W : 𝒮} (x : p.Fiber V) (x' : p.Fiber W) (a : x.val ⟶ x'.val) : V ⟶ W :=
+def _root_.Stacks.CategoryTheory.Functor.Fiber.baseHom {V W : 𝒮} (x : p.Fiber V) (x' : p.Fiber W) (a : x.val ⟶ x'.val) : V ⟶ W :=
   eqToHom x.property.symm ≫ p.map a ≫ eqToHom x'.property
 
 /-- A morphism between objects of fibres lies over the morphism of the base it induces. -/
-instance Fiber.isHomLift_baseHom {V W : 𝒮} (x : p.Fiber V) (x' : p.Fiber W) (a : x.val ⟶ x'.val) :
-    p.IsHomLift (Fiber.baseHom x x' a) a :=
+instance _root_.Stacks.CategoryTheory.Functor.Fiber.isHomLift_baseHom {V W : 𝒮} (x : p.Fiber V) (x' : p.Fiber W) (a : x.val ⟶ x'.val) :
+    p.IsHomLift (Stacks.CategoryTheory.Functor.Fiber.baseHom x x' a) a :=
   inferInstanceAs (p.IsHomLift (eqToHom x.property.symm ≫ p.map a ≫ eqToHom x'.property) a)
 
 /-- The morphism of the base underlying a morphism that lies over a given morphism is that
 morphism. -/
-lemma Fiber.baseHom_eq_of_isHomLift {V W : 𝒮} (x : p.Fiber V) (x' : p.Fiber W) {a : x.val ⟶ x'.val}
-    (h : V ⟶ W) [p.IsHomLift h a] : Fiber.baseHom x x' a = h :=
+lemma _root_.Stacks.CategoryTheory.Functor.Fiber.baseHom_eq_of_isHomLift {V W : 𝒮} (x : p.Fiber V) (x' : p.Fiber W) {a : x.val ⟶ x'.val}
+    (h : V ⟶ W) [p.IsHomLift h a] : Stacks.CategoryTheory.Functor.Fiber.baseHom x x' a = h :=
   (IsHomLift.fac p h a).symm
 
 namespace ChoiceOfPullbacks
 
-variable (c : p.ChoiceOfPullbacks)
+variable (c : (Stacks.CategoryTheory.Functor.ChoiceOfPullbacks p))
 
 /-- The chosen pullback `h^* U'` of an object `U'` of the total category along a morphism
 `h : V ⟶ p(U')` of the base, as an object of the fibre at `V`. -/
-abbrev pullbackObj (U' : 𝒳) {V : 𝒮} (h : V ⟶ p.obj U') : p.Fiber V :=
+abbrev _root_.Stacks.CategoryTheory.Functor.ChoiceOfPullbacks.pullbackObj (U' : 𝒳) {V : 𝒮} (h : V ⟶ p.obj U') : p.Fiber V :=
   c.obj h (Fiber.mk rfl)
 
 /-- The chosen strongly cartesian lift `h^* U' ⟶ U'` of a morphism `h : V ⟶ p(U')` of the base. -/
-abbrev pullbackHom (U' : 𝒳) {V : 𝒮} (h : V ⟶ p.obj U') : (c.pullbackObj U' h).val ⟶ U' :=
+abbrev _root_.Stacks.CategoryTheory.Functor.ChoiceOfPullbacks.pullbackHom (U' : 𝒳) {V : 𝒮} (h : V ⟶ p.obj U') : (c.pullbackObj U' h).val ⟶ U' :=
   c.map h (Fiber.mk rfl)
 
 /-- The first factor of the unique factorisation of `a : x ⟶ x'` through the chosen cartesian
 lift of the base morphism that `a` lies over: a morphism of the fibre at `V`. -/
-def fiberFactor {V W : 𝒮} (x : p.Fiber V) (x' : p.Fiber W) (a : x.val ⟶ x'.val) :
-    x ⟶ c.obj (Fiber.baseHom x x' a) x' :=
-  ⟨IsStronglyCartesian.map p (Fiber.baseHom x x' a) (c.map (Fiber.baseHom x x' a) x')
+def _root_.Stacks.CategoryTheory.Functor.ChoiceOfPullbacks.fiberFactor {V W : 𝒮} (x : p.Fiber V) (x' : p.Fiber W) (a : x.val ⟶ x'.val) :
+    x ⟶ c.obj (Stacks.CategoryTheory.Functor.Fiber.baseHom x x' a) x' :=
+  ⟨IsStronglyCartesian.map p (Stacks.CategoryTheory.Functor.Fiber.baseHom x x' a) (c.map (Stacks.CategoryTheory.Functor.Fiber.baseHom x x' a) x')
     (Category.id_comp _).symm a, inferInstance⟩
 
 /-- The factorisation defining `CategoryTheory.Functor.ChoiceOfPullbacks.fiberFactor`. -/
 @[reassoc (attr := simp)]
-lemma fiberFactor_fac {V W : 𝒮} (x : p.Fiber V) (x' : p.Fiber W) (a : x.val ⟶ x'.val) :
-    Fiber.fiberInclusion.map (c.fiberFactor x x' a) ≫ c.map (Fiber.baseHom x x' a) x' = a :=
-  IsStronglyCartesian.fac p (Fiber.baseHom x x' a) (c.map (Fiber.baseHom x x' a) x')
+lemma _root_.Stacks.CategoryTheory.Functor.ChoiceOfPullbacks.fiberFactor_fac {V W : 𝒮} (x : p.Fiber V) (x' : p.Fiber W) (a : x.val ⟶ x'.val) :
+    Fiber.fiberInclusion.map (c.fiberFactor x x' a) ≫ c.map (Stacks.CategoryTheory.Functor.Fiber.baseHom x x' a) x' = a :=
+  IsStronglyCartesian.fac p (Stacks.CategoryTheory.Functor.Fiber.baseHom x x' a) (c.map (Stacks.CategoryTheory.Functor.Fiber.baseHom x x' a) x')
     (Category.id_comp _).symm a
 
 /-- A morphism of the fibre at `V` followed by the chosen cartesian lift of `h : V ⟶ W` lies over
 `h`. -/
-instance isHomLift_comp_map {V W : 𝒮} {x : p.Fiber V} {x' : p.Fiber W} (h : V ⟶ W)
+instance _root_.Stacks.CategoryTheory.Functor.ChoiceOfPullbacks.isHomLift_comp_map {V W : 𝒮} {x : p.Fiber V} {x' : p.Fiber W} (h : V ⟶ W)
     (β : x ⟶ c.obj h x') :
     p.IsHomLift h (Fiber.fiberInclusion.map β ≫ c.map h x') :=
   have : p.IsHomLift (𝟙 V) (Fiber.fiberInclusion.map β) := β.property
@@ -165,31 +165,31 @@ instance isHomLift_comp_map {V W : 𝒮} {x : p.Fiber V} {x' : p.Fiber W} (h : V
 into the chosen pullback `h^* x'`, followed by the chosen cartesian lift `h^* x' ⟶ x'`, is the
 factorisation of its own composite: the composite lies over `h`, and the universal property of the
 cartesian lift determines the first factor. -/
-lemma sigma_baseHom_fiberFactor_eq {V W : 𝒮} {x : p.Fiber V} {x' : p.Fiber W} (a : x.val ⟶ x'.val)
+lemma _root_.Stacks.CategoryTheory.Functor.ChoiceOfPullbacks.sigma_baseHom_fiberFactor_eq {V W : 𝒮} {x : p.Fiber V} {x' : p.Fiber W} (a : x.val ⟶ x'.val)
     {h : V ⟶ W} (β : x ⟶ c.obj h x')
     (hβ : Fiber.fiberInclusion.map β ≫ c.map h x' = a) :
-    (⟨Fiber.baseHom x x' a, c.fiberFactor x x' a⟩ :
+    (⟨Stacks.CategoryTheory.Functor.Fiber.baseHom x x' a, c.fiberFactor x x' a⟩ :
       (k : V ⟶ W) × (x ⟶ c.obj k x')) = ⟨h, β⟩ := by
-  have hb : Fiber.baseHom x x' a = h := by
+  have hb : Stacks.CategoryTheory.Functor.Fiber.baseHom x x' a = h := by
     rw [← hβ]
-    exact Fiber.baseHom_eq_of_isHomLift x x' h
+    exact Stacks.CategoryTheory.Functor.Fiber.baseHom_eq_of_isHomLift x x' h
   subst hb
   have huniq : Fiber.fiberInclusion.map β =
       Fiber.fiberInclusion.map (c.fiberFactor x x' a) :=
-    IsStronglyCartesian.map_uniq p (Fiber.baseHom x x' a)
-      (c.map (Fiber.baseHom x x' a) x') (Category.id_comp _).symm a
+    IsStronglyCartesian.map_uniq p (Stacks.CategoryTheory.Functor.Fiber.baseHom x x' a)
+      (c.map (Stacks.CategoryTheory.Functor.Fiber.baseHom x x' a) x') (Category.id_comp _).symm a
       (Fiber.fiberInclusion.map β) hβ
   exact congrArg
-    (fun y : x ⟶ c.obj (Fiber.baseHom x x' a) x' =>
-      (⟨Fiber.baseHom x x' a, y⟩ : (k : V ⟶ W) × (x ⟶ c.obj k x')))
+    (fun y : x ⟶ c.obj (Stacks.CategoryTheory.Functor.Fiber.baseHom x x' a) x' =>
+      (⟨Stacks.CategoryTheory.Functor.Fiber.baseHom x x' a, y⟩ : (k : V ⟶ W) × (x ⟶ c.obj k x')))
     (Fiber.hom_ext huniq.symm)
 
 /-- **The unique factorisation through the chosen cartesian lifts, as a bijection.** Morphisms
 `x ⟶ x'` from an object of the fibre at `V` to an object of the fibre at `W` are in bijection with
 pairs of a morphism `h : V ⟶ W` of the base and a morphism `x ⟶ h^* x'` of the fibre at `V`. -/
-def homEquivSigma {V W : 𝒮} (x : p.Fiber V) (x' : p.Fiber W) :
+def _root_.Stacks.CategoryTheory.Functor.ChoiceOfPullbacks.homEquivSigma {V W : 𝒮} (x : p.Fiber V) (x' : p.Fiber W) :
     (x.val ⟶ x'.val) ≃ ((h : V ⟶ W) × (x ⟶ c.obj h x')) where
-  toFun a := ⟨Fiber.baseHom x x' a, c.fiberFactor x x' a⟩
+  toFun a := ⟨Stacks.CategoryTheory.Functor.Fiber.baseHom x x' a, c.fiberFactor x x' a⟩
   invFun t := Fiber.fiberInclusion.map t.2 ≫ c.map t.1 x'
   left_inv a := c.fiberFactor_fac x x' a
   right_inv t := c.sigma_baseHom_fiberFactor_eq _ t.2 rfl
@@ -197,12 +197,12 @@ def homEquivSigma {V W : 𝒮} (x : p.Fiber V) (x' : p.Fiber W) :
 /-- The bijection of `CategoryTheory.Functor.ChoiceOfPullbacks.homEquivSigma` is natural in the
 source: precomposing with a morphism of the fibre at `V` leaves the base morphism unchanged and
 precomposes the first factor. -/
-lemma homEquivSigma_naturality {V W : 𝒮} {y x : p.Fiber V} (f : y ⟶ x) (x' : p.Fiber W)
+lemma _root_.Stacks.CategoryTheory.Functor.ChoiceOfPullbacks.homEquivSigma_naturality {V W : 𝒮} {y x : p.Fiber V} (f : y ⟶ x) (x' : p.Fiber W)
     (a : x.val ⟶ x'.val) :
     c.homEquivSigma y x' (Fiber.fiberInclusion.map f ≫ a) =
       ⟨(c.homEquivSigma x x' a).1, f ≫ (c.homEquivSigma x x' a).2⟩ :=
   c.sigma_baseHom_fiberFactor_eq _ (f ≫ c.fiberFactor x x' a) (by
-    rw [Functor.map_comp, Category.assoc, fiberFactor_fac])
+    rw [Functor.map_comp, Category.assoc, Stacks.CategoryTheory.Functor.ChoiceOfPullbacks.fiberFactor_fac])
 
 end ChoiceOfPullbacks
 
@@ -238,7 +238,7 @@ open CategoryHomology
 universe uC uD vD v
 
 variable {C : Type uC} [SmallCategory C] {D : Type uD} [Category.{vD} D] {p : C ⥤ D}
-  (c : p.ChoiceOfPullbacks)
+  (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
 
 -- `Fiber` and `Fiber.fiberInclusion` are plain `def`s, so goals mentioning an object of a fibre or
 -- its image in `C` are not type-correct at `implicit` transparency and `rw`/`simp` refuse them.
@@ -456,7 +456,7 @@ theorem categoryHomology_fiberRestriction_isZero [p.IsFibered] (U' : C) (V : D) 
         uliftFreeRepresentablePresheaf.{uC, max vD v} U') (n + 1)) := by
   classical
   refine categoryHomology_isZero_of_iso.{uC, max vD v}
-    (freePresheafFiberDecomposition.{uC, uD, vD, v} (Functor.chosenPullbacks p) U' V)
+    (freePresheafFiberDecomposition.{uC, uD, vD, v} (CategoryTheory.Functor.chosenPullbacks p) U' V)
     (n + 1) ?_
   refine categoryHomology_isZero_of_replacementComplex_homology_isZero.{uC, max vD v} _
     (n + 1) ?_

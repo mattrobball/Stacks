@@ -122,7 +122,7 @@ public instance locallyOfFinitePresentation_isLocalAtTarget_fppf :
 local on the base. -/
 @[sga "4 IV 8.5.5" "special case"]
 public instance finitePresentation_isLocalAtTarget_fppf :
-    MorphismProperty.IsLocalAtTarget (@FinitePresentation : MorphismProperty Scheme.{u})
+    MorphismProperty.IsLocalAtTarget (@AlgebraicGeometry.FinitePresentation : MorphismProperty Scheme.{u})
       Scheme.fppfPrecoverage :=
   isLocalAtTarget_fppfPrecoverage _
 
@@ -131,7 +131,7 @@ public instance finitePresentation_isLocalAtTarget_fppf :
 /-- **Stacks 02WH**, entry (13). Being locally of finite type of relative dimension `d` is fppf
 local on the base. -/
 public instance locallyOfFiniteTypeRelativeDimension_isLocalAtTarget_fppf (d : ℕ) :
-    MorphismProperty.IsLocalAtTarget (locallyOfFiniteTypeRelativeDimension.{u} d)
+    MorphismProperty.IsLocalAtTarget (AlgebraicGeometry.locallyOfFiniteTypeRelativeDimension.{u} d)
       Scheme.fppfPrecoverage :=
   isLocalAtTarget_fppfPrecoverage _
 

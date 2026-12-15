@@ -46,6 +46,7 @@ statement so that it applies to any proofs of them.
 * [Stacks Project, Tag 0EA9](https://stacks.math.columbia.edu/tag/0EA9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -147,3 +148,4 @@ theorem periodicLength_quotient_mul_eq_zero {c : A} (a b : A) (ha : a ∈ nonZer
 end AlgebraicGeometry
 
 end
+end Stacks

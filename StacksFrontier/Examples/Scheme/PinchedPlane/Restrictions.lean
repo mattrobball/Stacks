@@ -62,7 +62,7 @@ variable (k : Type u) [Field k]
 
 /-- The function `(x + y)(x + y³)` on the affine plane. Both punctured coordinate axes lie in
 the standard open where it is invertible. -/
-def pinchingDenominator : affinePlaneRing k :=
+def pinchingDenominator : AlgebraicGeometry.affinePlaneRing k :=
   (MvPolynomial.X 0 + MvPolynomial.X 1) * (MvPolynomial.X 0 + MvPolynomial.X 1 ^ 3)
 
 /-- The coordinate ring `k[x, y, 1/((x + y)(x + y³))]` of the affine chart of the punctured
@@ -73,9 +73,9 @@ section Units
 
 /-- The factor `x + y` of the denominator is invertible on the chart. -/
 theorem isUnit_algebraMap_sum :
-    IsUnit (algebraMap (affinePlaneRing k) (pinchingRing k)
+    IsUnit (algebraMap (AlgebraicGeometry.affinePlaneRing k) (pinchingRing k)
       (MvPolynomial.X 0 + MvPolynomial.X 1)) := by
-  have h : IsUnit (algebraMap (affinePlaneRing k) (pinchingRing k)
+  have h : IsUnit (algebraMap (AlgebraicGeometry.affinePlaneRing k) (pinchingRing k)
       ((MvPolynomial.X 0 + MvPolynomial.X 1) * (MvPolynomial.X 0 + MvPolynomial.X 1 ^ 3))) :=
     IsLocalization.Away.algebraMap_isUnit (pinchingDenominator k)
   rw [map_mul] at h
@@ -83,9 +83,9 @@ theorem isUnit_algebraMap_sum :
 
 /-- The factor `x + y³` of the denominator is invertible on the chart. -/
 theorem isUnit_algebraMap_cubic :
-    IsUnit (algebraMap (affinePlaneRing k) (pinchingRing k)
+    IsUnit (algebraMap (AlgebraicGeometry.affinePlaneRing k) (pinchingRing k)
       (MvPolynomial.X 0 + MvPolynomial.X 1 ^ 3)) := by
-  have h : IsUnit (algebraMap (affinePlaneRing k) (pinchingRing k)
+  have h : IsUnit (algebraMap (AlgebraicGeometry.affinePlaneRing k) (pinchingRing k)
       ((MvPolynomial.X 0 + MvPolynomial.X 1) * (MvPolynomial.X 0 + MvPolynomial.X 1 ^ 3))) :=
     IsLocalization.Away.algebraMap_isUnit (pinchingDenominator k)
   rw [map_mul] at h
@@ -107,9 +107,9 @@ theorem isUnit_pinchingParameter : IsUnit (pinchingParameter k) :=
 `x + y³`. -/
 theorem pinchingParameter_mul_sum_sq :
     pinchingParameter k *
-        algebraMap (affinePlaneRing k) (pinchingRing k)
+        algebraMap (AlgebraicGeometry.affinePlaneRing k) (pinchingRing k)
           (MvPolynomial.X 0 + MvPolynomial.X 1) ^ 2 =
-      algebraMap (affinePlaneRing k) (pinchingRing k)
+      algebraMap (AlgebraicGeometry.affinePlaneRing k) (pinchingRing k)
         (MvPolynomial.X 0 + MvPolynomial.X 1 ^ 3) := by
   rw [pinchingParameter, pinchingParameterUnit, Units.val_mul, Units.val_pow_eq_pow_val,
     mul_assoc, ← mul_pow, IsUnit.val_inv_mul, one_pow, mul_one, IsUnit.unit_spec]
@@ -120,12 +120,12 @@ section Axes
 
 /-- Restriction of a polynomial to the first punctured axis `x = 0`, parametrized by
 `(0, t)`. -/
-def restrictToFirstAxisBase : affinePlaneRing k →ₐ[k] LaurentPolynomial k :=
+def restrictToFirstAxisBase : AlgebraicGeometry.affinePlaneRing k →ₐ[k] LaurentPolynomial k :=
   MvPolynomial.aeval fun i : Fin 2 => if i = 0 then 0 else LaurentPolynomial.T 1
 
 /-- Restriction of a polynomial to the second punctured axis `y = 0`, parametrized by
 `(t⁻¹, 0)`. -/
-def restrictToSecondAxisBase : affinePlaneRing k →ₐ[k] LaurentPolynomial k :=
+def restrictToSecondAxisBase : AlgebraicGeometry.affinePlaneRing k →ₐ[k] LaurentPolynomial k :=
   MvPolynomial.aeval fun i : Fin 2 => if i = 0 then LaurentPolynomial.T (-1) else 0
 
 /-- The first coordinate vanishes on the first axis. -/
@@ -215,16 +215,16 @@ def restrictToSecondAxis : pinchingRing k →ₐ[k] LaurentPolynomial k :=
 /-- Restricting a polynomial to the first axis agrees with
 restricting the function it defines on the chart. -/
 @[simp]
-theorem restrictToFirstAxis_algebraMap (f : affinePlaneRing k) :
-    restrictToFirstAxis k (algebraMap (affinePlaneRing k) (pinchingRing k) f) =
+theorem restrictToFirstAxis_algebraMap (f : AlgebraicGeometry.affinePlaneRing k) :
+    restrictToFirstAxis k (algebraMap (AlgebraicGeometry.affinePlaneRing k) (pinchingRing k) f) =
       restrictToFirstAxisBase k f := by
   simp [restrictToFirstAxis, IsLocalization.Away.liftAlgHom]
 
 /-- Restricting a polynomial to the second axis agrees with
 restricting the function it defines on the chart. -/
 @[simp]
-theorem restrictToSecondAxis_algebraMap (f : affinePlaneRing k) :
-    restrictToSecondAxis k (algebraMap (affinePlaneRing k) (pinchingRing k) f) =
+theorem restrictToSecondAxis_algebraMap (f : AlgebraicGeometry.affinePlaneRing k) :
+    restrictToSecondAxis k (algebraMap (AlgebraicGeometry.affinePlaneRing k) (pinchingRing k) f) =
       restrictToSecondAxisBase k f := by
   simp [restrictToSecondAxis, IsLocalization.Away.liftAlgHom]
 
@@ -240,18 +240,18 @@ theorem pinchingRestrictions_apply (f : pinchingRing k) :
 
 /-- The pair of restrictions of a polynomial on the plane to the two punctured axes. -/
 def axisRestrictions :
-    affinePlaneRing k →ₐ[k] LaurentPolynomial k × LaurentPolynomial k :=
+    AlgebraicGeometry.affinePlaneRing k →ₐ[k] LaurentPolynomial k × LaurentPolynomial k :=
   AlgHom.prod (restrictToFirstAxisBase k) (restrictToSecondAxisBase k)
 
 /-- The components of the pair of restrictions of a polynomial. -/
 @[simp]
-theorem axisRestrictions_apply (f : affinePlaneRing k) :
+theorem axisRestrictions_apply (f : AlgebraicGeometry.affinePlaneRing k) :
     axisRestrictions k f = (restrictToFirstAxisBase k f, restrictToSecondAxisBase k f) := rfl
 
 /-- Restricting a polynomial to the two axes is the same as viewing it as a function on the
 chart and restricting that. -/
 theorem pinchingRestrictions_toRingHom_comp_algebraMap :
-    (pinchingRestrictions k).toRingHom.comp (algebraMap (affinePlaneRing k) (pinchingRing k)) =
+    (pinchingRestrictions k).toRingHom.comp (algebraMap (AlgebraicGeometry.affinePlaneRing k) (pinchingRing k)) =
       (axisRestrictions k).toRingHom := by
   refine RingHom.ext fun f => ?_
   simp
@@ -295,9 +295,9 @@ private theorem eq_mul_T_neg_of_mul_T_eq {z w : LaurentPolynomial k} {n : ℤ}
 to `tᵇ⁻²ᵃ`. -/
 private theorem apply_pinchingParameter_eq_T (φ : pinchingRing k →ₐ[k] LaurentPolynomial k)
     {a b : ℤ}
-    (hs : φ (algebraMap (affinePlaneRing k) (pinchingRing k)
+    (hs : φ (algebraMap (AlgebraicGeometry.affinePlaneRing k) (pinchingRing k)
       (MvPolynomial.X 0 + MvPolynomial.X 1)) = LaurentPolynomial.T a)
-    (hc : φ (algebraMap (affinePlaneRing k) (pinchingRing k)
+    (hc : φ (algebraMap (AlgebraicGeometry.affinePlaneRing k) (pinchingRing k)
       (MvPolynomial.X 0 + MvPolynomial.X 1 ^ 3)) = LaurentPolynomial.T b) :
     φ (pinchingParameter k) = LaurentPolynomial.T (b - 2 * a) := by
   have h := congrArg φ (pinchingParameter_mul_sum_sq k)
@@ -379,15 +379,15 @@ section Surjective
 /-- The function `y/(x + y)` on the chart: it is `1` on the first axis and `0` on the second,
 so it separates them. -/
 def axisSeparator : pinchingRing k :=
-  algebraMap (affinePlaneRing k) (pinchingRing k) (MvPolynomial.X 1) *
+  algebraMap (AlgebraicGeometry.affinePlaneRing k) (pinchingRing k) (MvPolynomial.X 1) *
     ↑((isUnit_algebraMap_sum k).unit⁻¹)
 
 /-- The defining equation of the separator: `y/(x + y)` times `x + y` is `y`. -/
 theorem axisSeparator_mul_sum :
     axisSeparator k *
-        algebraMap (affinePlaneRing k) (pinchingRing k)
+        algebraMap (AlgebraicGeometry.affinePlaneRing k) (pinchingRing k)
           (MvPolynomial.X 0 + MvPolynomial.X 1) =
-      algebraMap (affinePlaneRing k) (pinchingRing k) (MvPolynomial.X 1) := by
+      algebraMap (AlgebraicGeometry.affinePlaneRing k) (pinchingRing k) (MvPolynomial.X 1) := by
   rw [axisSeparator, mul_assoc, IsUnit.val_inv_mul, mul_one]
 
 /-- The separator restricts to `1` on the first axis. -/
@@ -422,15 +422,15 @@ end Surjective
 section Constants
 
 /-- Restriction of a polynomial to the first axis, before inverting the coordinate. -/
-def firstAxisPolynomial : affinePlaneRing k →ₐ[k] Polynomial k :=
+def firstAxisPolynomial : AlgebraicGeometry.affinePlaneRing k →ₐ[k] Polynomial k :=
   MvPolynomial.aeval fun i : Fin 2 => if i = 0 then 0 else Polynomial.X
 
 /-- Restriction of a polynomial to the second axis, before inverting the coordinate. -/
-def secondAxisPolynomial : affinePlaneRing k →ₐ[k] Polynomial k :=
+def secondAxisPolynomial : AlgebraicGeometry.affinePlaneRing k →ₐ[k] Polynomial k :=
   MvPolynomial.aeval fun i : Fin 2 => if i = 0 then Polynomial.X else 0
 
 /-- The restriction to the first axis only involves non-negative powers of the coordinate. -/
-theorem restrictToFirstAxisBase_eq_toLaurent (p : affinePlaneRing k) :
+theorem restrictToFirstAxisBase_eq_toLaurent (p : AlgebraicGeometry.affinePlaneRing k) :
     restrictToFirstAxisBase k p = Polynomial.toLaurent (firstAxisPolynomial k p) := by
   have h : Polynomial.toLaurentAlg.comp (firstAxisPolynomial k) = restrictToFirstAxisBase k := by
     refine MvPolynomial.algHom_ext fun i => ?_
@@ -438,7 +438,7 @@ theorem restrictToFirstAxisBase_eq_toLaurent (p : affinePlaneRing k) :
   exact (DFunLike.congr_fun h p).symm
 
 /-- The restriction to the second axis only involves non-positive powers of the coordinate. -/
-theorem restrictToSecondAxisBase_eq_invert_toLaurent (p : affinePlaneRing k) :
+theorem restrictToSecondAxisBase_eq_invert_toLaurent (p : AlgebraicGeometry.affinePlaneRing k) :
     restrictToSecondAxisBase k p =
       LaurentPolynomial.invert (Polynomial.toLaurent (secondAxisPolynomial k p)) := by
   have h : (LaurentPolynomial.invert.toAlgHom.comp Polynomial.toLaurentAlg).comp
@@ -450,7 +450,7 @@ theorem restrictToSecondAxisBase_eq_invert_toLaurent (p : affinePlaneRing k) :
 /-- **The functions on the pinched plane are the constants.** A polynomial whose restrictions
 to the two axes agree restricts to a constant: one restriction has only non-negative powers of
 the coordinate and the other only non-positive ones. -/
-theorem exists_algebraMap_eq_of_restrictions_eq (p : affinePlaneRing k)
+theorem exists_algebraMap_eq_of_restrictions_eq (p : AlgebraicGeometry.affinePlaneRing k)
     (h : restrictToFirstAxisBase k p = restrictToSecondAxisBase k p) :
     ∃ c : k, restrictToFirstAxisBase k p = algebraMap k (LaurentPolynomial k) c := by
   rw [restrictToFirstAxisBase_eq_toLaurent, restrictToSecondAxisBase_eq_invert_toLaurent] at h

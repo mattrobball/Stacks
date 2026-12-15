@@ -275,19 +275,19 @@ variable {R : Type u} {σ : Type w} [CommRing R] [SetLike σ R] [AddSubgroupClas
 /-- **Restriction in a twisting sheaf pushed forward along a morphism out of the projective
 spectrum reindexes the family of values**, and does nothing else. -/
 public theorem push_resLE_val (n : ℤ) {V V' : X.Opens} (hV : V' ≤ V)
-    (x : (pushforwardVal g (twistingSheaf 𝒜 n)).obj (op V)) (y : ↥(g ⁻¹ᵁ V')) :
-    ((pushforwardVal g (twistingSheaf 𝒜 n)).resLE hV x).val y = x.val ⟨y.val, hV y.property⟩ := rfl
+    (x : (pushforwardVal g (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)).obj (op V)) (y : ↥(g ⁻¹ᵁ V')) :
+    ((Stacks.PresheafOfModules.resLE (pushforwardVal g (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)) hV x)).val y = x.val ⟨y.val, hV y.property⟩ := rfl
 
 /-- **The canonical product of two absolute twist sections commutes with restriction in the
 pushforward.** Both sides have, at every point, the product of the two values. -/
 public theorem push_resLE_product (i j : ℤ) {V V' : X.Opens} (hV : V' ≤ V)
-    (a : (twistingSheaf 𝒜 i).val.obj (op (g ⁻¹ᵁ V)))
-    (b : (twistingSheaf 𝒜 j).val.obj (op (g ⁻¹ᵁ V))) :
-    (pushforwardVal g (twistingSheaf 𝒜 (i + j))).resLE hV
-        (absoluteTwistProduct 𝒜 i j (g ⁻¹ᵁ V) a b)
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 i).val.obj (op (g ⁻¹ᵁ V)))
+    (b : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 j).val.obj (op (g ⁻¹ᵁ V))) :
+    (Stacks.PresheafOfModules.resLE (pushforwardVal g (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (i + j))) hV
+        (absoluteTwistProduct 𝒜 i j (g ⁻¹ᵁ V) a b))
       = absoluteTwistProduct 𝒜 i j (g ⁻¹ᵁ V')
-          ((pushforwardVal g (twistingSheaf 𝒜 i)).resLE hV a)
-          ((pushforwardVal g (twistingSheaf 𝒜 j)).resLE hV b) := by
+          ((Stacks.PresheafOfModules.resLE (pushforwardVal g (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 i)) hV a))
+          ((Stacks.PresheafOfModules.resLE (pushforwardVal g (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 j)) hV b)) := by
   refine Subtype.ext (funext fun y => ?_)
   refine Eq.trans (push_resLE_val 𝒜 g (i + j) hV _ y) ?_
   refine Eq.trans (TwistRigidity.absoluteTwistProduct_apply 𝒜 i j (g ⁻¹ᵁ V) a b
@@ -298,7 +298,7 @@ public theorem push_resLE_product (i j : ℤ) {V V' : X.Opens} (hV : V' ≤ V)
 /-- **The unit section commutes with restriction in the pushforward.** Both sides have the value
 `1` at every point. -/
 public theorem push_resLE_unit {V V' : X.Opens} (hV : V' ≤ V) :
-    (pushforwardVal g (twistingSheaf 𝒜 0)).resLE hV (absoluteTwistUnit 𝒜 (g ⁻¹ᵁ V))
+    (Stacks.PresheafOfModules.resLE (pushforwardVal g (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 0)) hV (absoluteTwistUnit 𝒜 (g ⁻¹ᵁ V)))
       = absoluteTwistUnit 𝒜 (g ⁻¹ᵁ V') := by
   refine Subtype.ext (funext fun y => ?_)
   refine Eq.trans (push_resLE_val 𝒜 g 0 hV _ y) ?_
@@ -320,7 +320,7 @@ isomorphism on the pullback: one delta step, taken at the level of morphisms. -/
 public theorem restrictTwistIso_hom_eq (n : ℤ) :
     (restrictTwistIso A W U h hW hU n).hom =
       ((Scheme.Modules.restrictFunctorIsoPullback
-            (projInclusionMap A W U h hW hU)).app (twistingSheaf (A.grading U) n)).hom ≫
+            (projInclusionMap A W U h hW hU)).app (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n)).hom ≫
         (projInclusionTwistIso A W U h hW hU n).hom := rfl
 
 set_option maxHeartbeats 800000 in
@@ -331,14 +331,14 @@ public theorem restrictTwistIso_val_app_preimage (n : ℤ)
     (T₀ : (AlgebraicGeometry.Proj (A.grading U)).Opens)
     (i : projInclusionMap A W U h hW hU ''ᵁ
       (projInclusionMap A W U h hW hU ⁻¹ᵁ T₀) ⟶ T₀)
-    (s : (twistingSheaf (A.grading U) n).val.obj (op T₀))
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.obj (op T₀))
     (y : ↥(projInclusionMap A W U h hW hU ⁻¹ᵁ T₀))
     (hm : (y.val : AlgebraicGeometry.Proj (A.grading W)) ∈
       mapDomain (A.grading U) (A.grading W) (A.res h))
     (hbp : basePoint (A.grading U) (A.grading W) (A.res h) ⟨y.val, hm⟩ ∈ T₀) :
     ((restrictTwistIso A W U h hW hU n).hom.val.app
           (op (projInclusionMap A W U h hW hU ⁻¹ᵁ T₀))
-          ((twistingSheaf (A.grading U) n).val.map i.op s)).val y
+          ((ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.map i.op s)).val y
       = twistFibreMap (A.grading U) (A.grading W) (A.res h) ⟨y.val, hm⟩
           (s.val ⟨basePoint (A.grading U) (A.grading W) (A.res h) ⟨y.val, hm⟩, hbp⟩) := by
   have h1 := restrict_val_app_eq_transpose (projInclusionMap A W U h hW hU)
@@ -361,7 +361,7 @@ public theorem chartLeg_val_preimage (n : ℤ)
     (T₀ : (AlgebraicGeometry.Proj (A.grading U)).Opens)
     (i : projInclusionMap A W U h hW hU ''ᵁ
       (projInclusionMap A W U h hW hU ⁻¹ᵁ T₀) ⟶ T₀)
-    (s : (twistingSheaf (A.grading U) n).val.obj (op T₀))
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.obj (op T₀))
     (y : ↥(projInclusionMap A W U h hW hU ⁻¹ᵁ T₀))
     (hm : (y.val : AlgebraicGeometry.Proj (A.grading W)) ∈
       mapDomain (A.grading U) (A.grading W) (A.res h))
@@ -371,9 +371,9 @@ public theorem chartLeg_val_preimage (n : ℤ)
       = twistFibreMap (A.grading U) (A.grading W) (A.res h) ⟨y.val, hm⟩
           (s.val ⟨basePoint (A.grading U) (A.grading W) (A.res h) ⟨y.val, hm⟩, hbp⟩) := by
   -- the two readings of the restricted section, met before the comparison is applied to it
-  have hs : (twistingSheaf (A.grading U) n :
+  have hs : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n :
         (AlgebraicGeometry.Proj (A.grading U)).Modules).val.map i.op s =
-      (twistingSheaf (A.grading U) n).val.map i.op s := rfl
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.map i.op s := rfl
   exact (TwistRigidity.twist_val_congr (A.grading W)
       ((chartLeg_apply (projInclusionMap A W U h hW hU)
         (restrictTwistIso A W U h hW hU n) i s).trans
@@ -394,7 +394,7 @@ public theorem chartLeg_val (n : ℤ)
     {T₀ : (AlgebraicGeometry.Proj (A.grading U)).Opens}
     (hq : T = projInclusionMap A W U h hW hU ⁻¹ᵁ T₀)
     (j : projInclusionMap A W U h hW hU ''ᵁ T ⟶ T₀)
-    (s : (twistingSheaf (A.grading U) n).val.obj (op T₀)) (y : ↥T)
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.obj (op T₀)) (y : ↥T)
     (hm : (y.val : AlgebraicGeometry.Proj (A.grading W)) ∈
       mapDomain (A.grading U) (A.grading W) (A.res h))
     (hbp : basePoint (A.grading U) (A.grading W) (A.res h) ⟨y.val, hm⟩ ∈ T₀) :
@@ -429,8 +429,8 @@ public theorem chartLeg_mul (i j : ℤ)
     {T₀ : (AlgebraicGeometry.Proj (A.grading U)).Opens}
     (hq : T = projInclusionMap A W U h hW hU ⁻¹ᵁ T₀)
     (k : projInclusionMap A W U h hW hU ''ᵁ T ⟶ T₀)
-    (a : (twistingSheaf (A.grading U) i).val.obj (op T₀))
-    (b : (twistingSheaf (A.grading U) j).val.obj (op T₀)) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) i).val.obj (op T₀))
+    (b : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) j).val.obj (op T₀)) :
     chartLeg (projInclusionMap A W U h hW hU) (restrictTwistIso A W U h hW hU (i + j)) k
         (absoluteTwistProduct (A.grading U) i j T₀ a b)
       = absoluteTwistProduct (A.grading W) i j T
@@ -487,9 +487,9 @@ sections over every open of the relative projective spectrum inside the inverse 
 smaller affine open. -/
 public theorem cmpNested_mul (i j : ℤ) (V : (relativeProj A).scheme.Opens)
     (hV : V ≤ (relativeProj A).toBase ⁻¹ᵁ W)
-    (a : (twistingSheaf (A.grading U) i).val.obj
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) i).val.obj
       (op ((relativeProj A).chart U hU ⁻¹ᵁ V)))
-    (b : (twistingSheaf (A.grading U) j).val.obj
+    (b : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) j).val.obj
       (op ((relativeProj A).chart U hU ⁻¹ᵁ V))) :
     (cmpNested A W U h hW hU (i + j)).app V hV
         (absoluteTwistProduct (A.grading U) i j ((relativeProj A).chart U hU ⁻¹ᵁ V) a b)
@@ -531,9 +531,9 @@ for the two nested pairs `m ⊆ U` and `m ⊆ W`. -/
 public theorem meetLoc_mul (i j : ℤ) (m : meetIndex W U)
     (V : (relativeProj A).scheme.Opens)
     (hV : V ≤ (relativeProj A).toBase ⁻¹ᵁ (m.val.val : S.Opens))
-    (a : (twistingSheaf (A.grading U) i).val.obj
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) i).val.obj
       (op ((relativeProj A).chart U hU ⁻¹ᵁ V)))
-    (b : (twistingSheaf (A.grading U) j).val.obj
+    (b : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) j).val.obj
       (op ((relativeProj A).chart U hU ⁻¹ᵁ V))) :
     (meetLoc A W U hW hU (i + j) m).app V hV
         (absoluteTwistProduct (A.grading U) i j ((relativeProj A).chart U hU ⁻¹ᵁ V) a b)
@@ -600,13 +600,13 @@ public theorem resLE_cmpGen_eq_meetLoc (n : ℤ) (hcoc : IsNestedCocycle A n)
     (p : S.affineOpens) (hpW : (p.val : S.Opens) ≤ W) (hpU : (p.val : S.Opens) ≤ U)
     (V V₀ : (relativeProj A).scheme.Opens) (hV : V ≤ (relativeProj A).toBase ⁻¹ᵁ W)
     (hV₀ : V₀ ≤ V) (hV₀p : V₀ ≤ (relativeProj A).toBase ⁻¹ᵁ (p.val : S.Opens))
-    (t : (twistingSheaf (A.grading U) n).val.obj
+    (t : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.obj
       (op ((relativeProj A).chart U hU ⁻¹ᵁ V))) :
-    (pushforwardVal ((relativeProj A).chart W hW) (twistingSheaf (A.grading W) n)).resLE hV₀
-        ((cmpGen A W U hW hU n hpre hcoc).app V hV t)
+    (Stacks.PresheafOfModules.resLE (pushforwardVal ((relativeProj A).chart W hW) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n)) hV₀
+        ((cmpGen A W U hW hU n hpre hcoc).app V hV t))
       = (meetLoc A W U hW hU n ⟨p, le_inf hpW hpU⟩).app V₀ hV₀p
-          ((pushforwardVal ((relativeProj A).chart U hU)
-            (twistingSheaf (A.grading U) n)).resLE hV₀ t) := by
+          ((Stacks.PresheafOfModules.resLE (pushforwardVal ((relativeProj A).chart U hU)
+            (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n)) hV₀ t)) := by
   refine Eq.trans ((cmpGen A W U hW hU n hpre hcoc).naturality hV hV₀ t).symm ?_
   exact cmpGen_agreeOn_meetLoc A W U hW hU n hpre hcoc p hpW hpU V₀ (hV₀.trans hV) hV₀p _
 
@@ -621,16 +621,16 @@ public theorem resLE_cmpGen_mul (i j : ℤ) (hci : IsNestedCocycle A i) (hcj : I
     (hpU : (p.val : S.Opens) ≤ U) (V V₀ : (relativeProj A).scheme.Opens)
     (hV : V ≤ (relativeProj A).toBase ⁻¹ᵁ W) (hV₀ : V₀ ≤ V)
     (hV₀p : V₀ ≤ (relativeProj A).toBase ⁻¹ᵁ (p.val : S.Opens))
-    (a : (twistingSheaf (A.grading U) i).val.obj
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) i).val.obj
       (op ((relativeProj A).chart U hU ⁻¹ᵁ V)))
-    (b : (twistingSheaf (A.grading U) j).val.obj
+    (b : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) j).val.obj
       (op ((relativeProj A).chart U hU ⁻¹ᵁ V))) :
-    (pushforwardVal ((relativeProj A).chart W hW)
-          (twistingSheaf (A.grading W) (i + j))).resLE hV₀
+    (Stacks.PresheafOfModules.resLE (pushforwardVal ((relativeProj A).chart W hW)
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) (i + j))) hV₀)
         ((cmpGen A W U hW hU (i + j) hpre hcij).app V hV
           (absoluteTwistProduct (A.grading U) i j ((relativeProj A).chart U hU ⁻¹ᵁ V) a b))
-      = (pushforwardVal ((relativeProj A).chart W hW)
-          (twistingSheaf (A.grading W) (i + j))).resLE hV₀
+      = (Stacks.PresheafOfModules.resLE (pushforwardVal ((relativeProj A).chart W hW)
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) (i + j))) hV₀)
           (absoluteTwistProduct (A.grading W) i j ((relativeProj A).chart W hW ⁻¹ᵁ V)
             ((cmpGen A W U hW hU i hpre hci).app V hV a)
             ((cmpGen A W U hW hU j hpre hcj).app V hV b)) := by
@@ -643,8 +643,8 @@ public theorem resLE_cmpGen_mul (i j : ℤ) (hci : IsNestedCocycle A i) (hcj : I
     ((cmpGen A W U hW hU i hpre hci).app V hV a)
     ((cmpGen A W U hW hU j hpre hcj).app V hV b)
   have hmeet := meetLoc_mul A W U hW hU i j ⟨p, le_inf hpW hpU⟩ V₀ hV₀p
-    ((pushforwardVal ((relativeProj A).chart U hU) (twistingSheaf (A.grading U) i)).resLE hV₀ a)
-    ((pushforwardVal ((relativeProj A).chart U hU) (twistingSheaf (A.grading U) j)).resLE hV₀ b)
+    ((Stacks.PresheafOfModules.resLE (pushforwardVal ((relativeProj A).chart U hU) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) i)) hV₀ a))
+    ((Stacks.PresheafOfModules.resLE (pushforwardVal ((relativeProj A).chart U hU) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) j)) hV₀ b))
   refine h₀.trans ?_
   refine Eq.trans (congrArg
     (fun z => (meetLoc A W U hW hU (i + j) ⟨p, le_inf hpW hpU⟩).app V₀ hV₀p z) hprodU) ?_
@@ -657,13 +657,13 @@ public theorem resLE_cmpGen_mul (i j : ℤ) (hci : IsNestedCocycle A i) (hcj : I
 inverse images of the affine opens of the base below both `W` and `U` are. -/
 private theorem eq_of_resLE_eq (n : ℤ) (V : (relativeProj A).scheme.Opens)
     (hV : V ≤ (relativeProj A).toBase ⁻¹ᵁ W) (hVU : V ≤ (relativeProj A).toBase ⁻¹ᵁ U)
-    (x y : (pushforwardVal ((relativeProj A).chart W hW) (twistingSheaf (A.grading W) n)).obj
+    (x y : (pushforwardVal ((relativeProj A).chart W hW) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n)).obj
       (op V))
     (h : ∀ r : {r : S.affineOpens // (r.val : S.Opens) ≤ W ⊓ U},
-      (pushforwardVal ((relativeProj A).chart W hW) (twistingSheaf (A.grading W) n)).resLE
-          (inf_le_left : V ⊓ (relativeProj A).toBase ⁻¹ᵁ (r.val.val : S.Opens) ≤ V) x
-        = (pushforwardVal ((relativeProj A).chart W hW) (twistingSheaf (A.grading W) n)).resLE
-          (inf_le_left : V ⊓ (relativeProj A).toBase ⁻¹ᵁ (r.val.val : S.Opens) ≤ V) y) :
+      (Stacks.PresheafOfModules.resLE (pushforwardVal ((relativeProj A).chart W hW) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n))
+          (inf_le_left : V ⊓ (relativeProj A).toBase ⁻¹ᵁ (r.val.val : S.Opens) ≤ V) x)
+        = (Stacks.PresheafOfModules.resLE (pushforwardVal ((relativeProj A).chart W hW) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n))
+          (inf_le_left : V ⊓ (relativeProj A).toBase ⁻¹ᵁ (r.val.val : S.Opens) ≤ V) y)) :
     x = y :=
   TopCat.Sheaf.eq_of_locally_eq_of_isSheafPresheaf (isSheaf_pushChart A W hW n)
     (fun r : {r : S.affineOpens // (r.val : S.Opens) ≤ W ⊓ U} =>
@@ -679,9 +679,9 @@ with `resLE_cmpGen_mul` supplying the equation over each member. -/
 public theorem cmpGen_mul (i j : ℤ) (hci : IsNestedCocycle A i) (hcj : IsNestedCocycle A j)
     (hcij : IsNestedCocycle A (i + j)) (V : (relativeProj A).scheme.Opens)
     (hV : V ≤ (relativeProj A).toBase ⁻¹ᵁ W)
-    (a : (twistingSheaf (A.grading U) i).val.obj
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) i).val.obj
       (op ((relativeProj A).chart U hU ⁻¹ᵁ V)))
-    (b : (twistingSheaf (A.grading U) j).val.obj
+    (b : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) j).val.obj
       (op ((relativeProj A).chart U hU ⁻¹ᵁ V))) :
     (cmpGen A W U hW hU (i + j) hpre hcij).app V hV
         (absoluteTwistProduct (A.grading U) i j ((relativeProj A).chart U hU ⁻¹ᵁ V) a b)
@@ -699,11 +699,11 @@ public theorem resLE_cmpGen_one (hcoc : IsNestedCocycle A 0) (p : S.affineOpens)
     (hpW : (p.val : S.Opens) ≤ W) (hpU : (p.val : S.Opens) ≤ U)
     (V V₀ : (relativeProj A).scheme.Opens) (hV : V ≤ (relativeProj A).toBase ⁻¹ᵁ W)
     (hV₀ : V₀ ≤ V) (hV₀p : V₀ ≤ (relativeProj A).toBase ⁻¹ᵁ (p.val : S.Opens)) :
-    (pushforwardVal ((relativeProj A).chart W hW) (twistingSheaf (A.grading W) 0)).resLE hV₀
+    (Stacks.PresheafOfModules.resLE (pushforwardVal ((relativeProj A).chart W hW) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) 0)) hV₀
         ((cmpGen A W U hW hU 0 hpre hcoc).app V hV
-          (absoluteTwistUnit (A.grading U) ((relativeProj A).chart U hU ⁻¹ᵁ V)))
-      = (pushforwardVal ((relativeProj A).chart W hW)
-          (twistingSheaf (A.grading W) 0)).resLE hV₀
+          (absoluteTwistUnit (A.grading U) ((relativeProj A).chart U hU ⁻¹ᵁ V))))
+      = (Stacks.PresheafOfModules.resLE (pushforwardVal ((relativeProj A).chart W hW)
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) 0)) hV₀)
           (absoluteTwistUnit (A.grading W) ((relativeProj A).chart W hW ⁻¹ᵁ V)) := by
   have h₀ := resLE_cmpGen_eq_meetLoc A W U hW hU hpre 0 hcoc p hpW hpU V V₀ hV hV₀ hV₀p
     (absoluteTwistUnit (A.grading U) ((relativeProj A).chart U hU ⁻¹ᵁ V))

@@ -6,6 +6,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.CoherentCompletionLeftExac
 public import StacksFrontier.AlgebraicGeometry.Spaces.SliceAffineComparison
 public import StacksFrontier.AlgebraicGeometry.Spaces.FiniteDirectImageChartSections
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_ι_coherentModules
 attribute [local instance] AlgebraicGeometry.Space.epi_completionTermProjection
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
@@ -17,6 +18,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheaf
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -64,20 +66,21 @@ by the formal-glueing descent of Stacks 0889 (the affine case of the source's pr
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /- The site-generic abelian structure on sheaves of modules, which the import of
 `StacksFrontier.AlgebraicGeometry.Spaces.FiniteDirectImageChartSections` brings into scope, is
 universe polymorphic, as is its Grothendieck abelian structure, and both leave universe
 constraints stuck when instance search tries them on
 `AlgebraicGeometry.Space.Modules`; the instance of Mathlib is the one used throughout. -/
-open _root_.AlgebraicGeometry.Space.C1573
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
@@ -106,7 +109,7 @@ chart is an isomorphism.**  The affine charts are cover dense in the small étal
 and locally surjective. -/
 theorem C1573.isIso_modules_of_bijective_app_affineChart {M N : Modules.{u, u} B S hS F hF}
     (φ : M ⟶ N)
-    (h : ∀ V : SmallEtale B S hS F, IsAffine (chartScheme V) →
+    (h : ∀ V : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme V) →
       Function.Bijective (φ.val.app (op V)).hom) :
     IsIso φ := by
   have hcov := (SmallEtale.isCoverDense_affineEtaleInclusion B S hS F hF).is_cover
@@ -141,7 +144,7 @@ every product of a section of `𝓘 ^ k` with a section of `M` dies under it. -/
 theorem C1573.idealPowerMultiple_eq_bot_of_isAffine
     (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
     (M : Modules.{u, u} B S hS F hF) (hMcart : IsCartesianOnAffineCharts M) (k : ℕ)
-    (h : ∀ V : SmallEtale B S hS F, IsAffine (chartScheme V) →
+    (h : ∀ V : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme V) →
       ∀ r ∈ chartSectionIdeal B S hS F hF 𝓘 V ^ k, ∀ x : M.val.obj (op V), r • x = 0) :
     idealPowerMultiple B S hS F hF 𝓘 k M = ⊥ := by
   have hiso : IsIso (cokernel.π (idealPowerMultiple B S hS F hF 𝓘 k M).ι) := by
@@ -155,7 +158,7 @@ theorem C1573.idealPowerMultiple_eq_bot_of_isAffine
     (Submodule.smul_mem_smul hr (Submodule.mem_top : x ∈ ⊤))
   have h0 := (cokernel_π_app_eq_zero_iff B S hS F hF _ (op U) (r • x)).2 hmem
   have hbij := ConcreteCategory.bijective_of_isIso
-    ((SheafOfModules.evaluation
+    ((_root_.SheafOfModules.evaluation
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)) (op U)).map
         (cokernel.π (idealPowerMultiple B S hS F hF 𝓘 k M).ι))
   exact hbij.1 (h0.trans
@@ -168,7 +171,7 @@ private theorem val_app_apply_congr {M N : Modules.{u, u} B S hS F hF} {f g : M 
 
 /-! ### The formal pullback is coherent -/
 
-variable [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+variable [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
     {E : ℕᵒᵖ ⥤ Modules.{u, u} B S hS F hF} (hE : IsCoherentAdicSystem B S hS F hF 𝓘 E)
     (G : Modules.{u, u} B S hS F hF) (hG : IsCoherent B S hS F hF G)
@@ -186,7 +189,7 @@ theorem C1573.isCoherent_formalPullback :
     fun _A hA => moduleFinite_formalPullback_sections B S hS F hF 𝓘 hIcart hE G hG α
       (isNoetherianAffineChart_of_isAffine B S hS F hF hA) hα
 
-omit [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+omit [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
   hIcart hE in
 /-- **`𝓘 ^ t` annihilates the kernel of the projection of the formal pullback to `G`.** -/
 theorem C1573.idealPowerMultiple_kernel_formalPullbackMap_eq_bot {t : ℕ}
@@ -225,7 +228,7 @@ theorem C1573.idealPowerMultiple_cokernel_formalPullbackMap_eq_bot {t : ℕ}
 
 /-! ### The comparison of the completion of the formal pullback with `E` -/
 
-omit [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+omit [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
   hIcart hG in
 /-- The map `P / 𝓘 ⁿ⁺¹ P ⟶ E_n` induced by the projection of the formal pullback onto level
 `n`, which kills `𝓘 ⁿ⁺¹ P` because `E_n` is annihilated by `𝓘 ⁿ⁺¹`. -/
@@ -234,7 +237,7 @@ def C1573.formalPullbackCompletionLevel (n : ℕ) :
   cokernel.desc _ (formalPullbackLevel B S hS F hF 𝓘 G α n)
     (idealPowerMultiple_ι_comp_eq_zero_of_eq_bot B S hS F hF 𝓘 (n + 1) _ (hE.2.1 n))
 
-omit [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+omit [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
   hIcart hG in
 /-- The composite of the projection `P ⟶ P / 𝓘 ⁿ⁺¹ P` with the map `P / 𝓘 ⁿ⁺¹ P ⟶ E_n` is the
 projection of the formal pullback onto level `n`. -/
@@ -244,7 +247,7 @@ theorem C1573.π_formalPullbackCompletionLevel (n : ℕ) :
       formalPullbackLevel B S hS F hF 𝓘 G α n :=
   cokernel.π_desc _ _ _
 
-omit [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+omit [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
   hIcart hG in
 /-- The maps `P / 𝓘 ⁿ⁺¹ P ⟶ E_n` are compatible with the transition maps. -/
 theorem C1573.idealPowerQuotientMapOfLE_formalPullbackCompletionLevel {j k : ℕ} (h : j ≤ k) :
@@ -258,7 +261,7 @@ theorem C1573.idealPowerQuotientMapOfLE_formalPullbackCompletionLevel {j k : ℕ
     ← Category.assoc, π_formalPullbackCompletionLevel, Category.assoc]
   exact congrArg (formalPullbackProj B S hS F hF 𝓘 G α ≫ ·) (limit.w E (homOfLE h).op).symm
 
-omit [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+omit [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
   hIcart hG in
 /-- The maps `P / 𝓘 ⁿ⁺¹ P ⟶ E_n` form a morphism of inverse systems. -/
 def C1573.formalPullbackCompletionMap :
@@ -300,7 +303,7 @@ theorem C1573.isIso_formalPullbackCompletionLevel (n : ℕ) :
 
 /-! ### Stacks 08BB, existence -/
 
-omit [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+omit [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
   hIcart hE hG hα in
 /-- The defining square of the formal pullback, read at level `n`: the projection to `E_n`
 followed by `α_n` is the projection to `G` followed by the reduction modulo `𝓘 ⁿ⁺¹`. -/
@@ -329,7 +332,7 @@ of `a` are annihilated by the exponent annihilating the levelwise kernels and co
 The source assumes `F` Noetherian; only the local Noetherianity of its étale charts, which the
 completion functor of Stacks 08B4 is stated with, is used.  The uniqueness half of Stacks 08BB is
 `AlgebraicGeometry.Space.existsUnique_iso_of_algebraization_of_isNoetherian`. -/
-theorem C1573.exists_algebraization (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
+theorem C1573.exists_algebraization (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
     {G : CoherentModules.{u, u} B S hS F hF} {E : CoherentAdicSystems B S hS F hF 𝓘}
     (α : E ⟶ (completionFunctor B S hS F hF 𝓘 hI).obj G)
     (hα : IsSystemKernelCokernelAnnihilatedByPower B S hS F hF 𝓘 α.hom) :
@@ -383,3 +386,4 @@ theorem C1573.exists_algebraization (hI : 𝓘.toSheafOfModules.IsQuasicoherentO
 end AlgebraicGeometry.Space
 
 end
+end Stacks

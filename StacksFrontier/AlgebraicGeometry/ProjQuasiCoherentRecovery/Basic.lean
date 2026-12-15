@@ -129,7 +129,7 @@ map `M_n → Γ(X, M̃(n))` of Tag 0AG3 is not even defined without it.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace DirectSum
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj
   (associatedModuleSheaf twistingSheaf twistSheafOfModules)
 open Stacks.AlgebraicGeometry.ProjTwistedSections
   (TwistedGlobalSectionsModule twistedGlobalSectionsGrading twistedGlobalSectionsAssociatedSheaf

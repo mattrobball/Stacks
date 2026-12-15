@@ -58,6 +58,7 @@ passage from the hypothesis to that statement is the surjectivity of
 * [Stacks Project, Tag 03N0](https://stacks.math.columbia.edu/tag/03N0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -65,21 +66,22 @@ open CategoryTheory CategoryTheory.Limits
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The map from the topological sum of the sources of a family of morphisms of schemes with
 common target to the underlying space of that target. -/
-private def sigmaPointMap {I : Type v} {T : Scheme.{u}} {X : I → Scheme.{u}}
+private def sigmaPointMap {I : Type v} {T : AlgebraicGeometry.Scheme.{u}} {X : I → AlgebraicGeometry.Scheme.{u}}
     (f : ∀ i, X i ⟶ T) : (Σ i, (X i : Type u)) → T :=
   fun p ↦ (f p.1) p.2
 
-private lemma continuous_sigmaPointMap {I : Type v} {T : Scheme.{u}} {X : I → Scheme.{u}}
+private lemma continuous_sigmaPointMap {I : Type v} {T : AlgebraicGeometry.Scheme.{u}} {X : I → AlgebraicGeometry.Scheme.{u}}
     (f : ∀ i, X i ⟶ T) : Continuous (sigmaPointMap f) :=
   continuous_sigma fun i ↦ (f i).continuous
 
 /-- An fpqc covering of an *affine* scheme is jointly submersive. -/
-private theorem isQuotientMap_sigmaPointMap_of_isAffine {I : Type v} {T : Scheme.{u}}
-    [IsAffine T] (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ T)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage T) :
+private theorem isQuotientMap_sigmaPointMap_of_isAffine {I : Type v} {T : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine T] (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ T)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T) :
     Topology.IsQuotientMap (sigmaPointMap f) := by
   classical
   let 𝒰 : PreZeroHypercover.{v} T := { I₀ := I, X := X, f := f }
@@ -87,44 +89,44 @@ private theorem isQuotientMap_sigmaPointMap_of_isAffine {I : Type v} {T : Scheme
   -- Move the finite index type of the refining family into the universe of the schemes.
   let e : ULift.{u} (Fin n) ≃ 𝒱.I₀ := Equiv.ulift.trans (Equiv.cast hn.symm)
   let R : ULift.{u} (Fin n) → CommRingCat.{u} := fun k ↦ 𝒱.X (e k)
-  let h : ∀ k, Spec (R k) ⟶ T := fun k ↦ 𝒱.f (e k)
-  have hhflat (k : ULift.{u} (Fin n)) : Flat (h k) := 𝒱.map_prop (e k)
-  have haff : IsAffine (∐ fun k ↦ Spec (R k)) := .of_isIso (sigmaSpec R)
-  set g : (∐ fun k ↦ Spec (R k)) ⟶ T := Sigma.desc h with hg
-  have hgsurj : Surjective g := by
+  let h : ∀ k, AlgebraicGeometry.Spec (R k) ⟶ T := fun k ↦ 𝒱.f (e k)
+  have hhflat (k : ULift.{u} (Fin n)) : AlgebraicGeometry.Flat (h k) := 𝒱.map_prop (e k)
+  have haff : AlgebraicGeometry.IsAffine (∐ fun k ↦ AlgebraicGeometry.Spec (R k)) := .of_isIso (AlgebraicGeometry.sigmaSpec R)
+  set g : (∐ fun k ↦ AlgebraicGeometry.Spec (R k)) ⟶ T := Sigma.desc h with hg
+  have hgsurj : AlgebraicGeometry.Surjective g := by
     refine ⟨fun t ↦ ?_⟩
     obtain ⟨y, hy⟩ : t ∈ Set.range (h (e.symm (𝒱.idx t))) := by
       change t ∈ Set.range (𝒱.f (e (e.symm (𝒱.idx t))))
       rw [e.apply_symm_apply]
       exact 𝒱.covers t
-    refine ⟨Sigma.ι (fun k ↦ Spec (R k)) (e.symm (𝒱.idx t)) y, ?_⟩
-    rw [hg, ← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
+    refine ⟨Sigma.ι (fun k ↦ AlgebraicGeometry.Spec (R k)) (e.symm (𝒱.idx t)) y, ?_⟩
+    rw [hg, ← AlgebraicGeometry.Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
     exact hy
-  have hgq : Topology.IsQuotientMap g.base := Flat.isQuotientMap_of_surjective g
-  set p : (Σ k, (Spec (R k) : Type u)) → (Σ i, (X i : Type u)) :=
+  have hgq : Topology.IsQuotientMap g.base := AlgebraicGeometry.Flat.isQuotientMap_of_surjective g
+  set p : (Σ k, (AlgebraicGeometry.Spec (R k) : Type u)) → (Σ i, (X i : Type u)) :=
     fun q ↦ ⟨φ.s₀ (e q.1), (φ.h₀ (e q.1)) q.2⟩ with hp
   have hcont : Continuous p := by
     refine continuous_sigma fun k ↦ ?_
     exact (continuous_sigmaMk (σ := fun i ↦ (X i : Type u))
       (i := φ.s₀ (e k))).comp (φ.h₀ (e k)).continuous
   refine Topology.IsQuotientMap.of_comp hcont (continuous_sigmaPointMap f) ?_
-  have he : sigmaPointMap f ∘ p = g.base ∘ (sigmaMk fun k ↦ Spec (R k)) := by
+  have he : sigmaPointMap f ∘ p = g.base ∘ (AlgebraicGeometry.sigmaMk fun k ↦ AlgebraicGeometry.Spec (R k)) := by
     refine funext fun q ↦ ?_
     obtain ⟨k, y⟩ := q
     have hw : (𝒰.f (φ.s₀ (e k))) ((φ.h₀ (e k)) y) = (𝒱.f (e k)) y :=
       congrFun (congrArg (fun m : 𝒱.cover.X (e k) ⟶ T ↦ (⇑m : _ → _)) (φ.w₀ (e k))) y
-    have h₂ : g.base ((sigmaMk fun k ↦ Spec (R k)) ⟨k, y⟩) = (h k) y := by
-      rw [sigmaMk_mk, hg, ← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
+    have h₂ : g.base ((AlgebraicGeometry.sigmaMk fun k ↦ AlgebraicGeometry.Spec (R k)) ⟨k, y⟩) = (h k) y := by
+      rw [AlgebraicGeometry.sigmaMk_mk, hg, ← AlgebraicGeometry.Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
     exact hw.trans h₂.symm
   rw [he]
-  exact hgq.comp (sigmaMk _).isQuotientMap
+  exact hgq.comp (AlgebraicGeometry.sigmaMk _).isQuotientMap
 
 /-- The members of an fpqc covering family are jointly surjective and flat. -/
-private theorem jointly_surjective_and_flat_of_mem_fpqcPrecoverage {I : Type v} {T : Scheme.{u}}
-    {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ T}
-    (hf : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage T) :
-    (∀ t : T, ∃ i, t ∈ Set.range (f i)) ∧ ∀ i, Flat (f i) :=
-  (Scheme.ofArrows_mem_precoverage_iff (P := (@Flat : MorphismProperty Scheme.{u}))).mp hf.2
+private theorem jointly_surjective_and_flat_of_mem_fpqcPrecoverage {I : Type v} {T : AlgebraicGeometry.Scheme.{u}}
+    {X : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ T}
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T) :
+    (∀ t : T, ∃ i, t ∈ Set.range (f i)) ∧ ∀ i, AlgebraicGeometry.Flat (f i) :=
+  (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}))).mp hf.2
 
 /-- **An fpqc covering is jointly submersive.** The map from the topological sum of the sources
 of an fpqc covering of schemes to its target is a quotient map: it is surjective, and a subset
@@ -134,26 +136,26 @@ For a single surjective flat quasi-compact morphism this is Stacks 02JY,
 `AlgebraicGeometry.Flat.isQuotientMap_of_surjective`; the passage to a family is the first half
 of the proof of Stacks 03N0. -/
 @[sga "1 IX 2.2" "Submersivity", sga "1 VIII 4.3" "more general"]
-theorem isQuotientMap_sigma_of_mem_fpqcPrecoverage {I : Type v} {T : Scheme.{u}}
-    (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ T)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage T) :
+theorem isQuotientMap_sigma_of_mem_fpqcPrecoverage {I : Type v} {T : AlgebraicGeometry.Scheme.{u}}
+    (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ T)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T) :
     Topology.IsQuotientMap (fun p : Σ i, (X i : Type u) ↦ (f p.1) p.2) := by
   classical
   let 𝒰 : PreZeroHypercover.{v} T := { I₀ := I, X := X, f := f }
-  have hqc : QuasiCompactCover 𝒰 := Scheme.presieve₀_mem_qcPrecoverage_iff.mp hf.1
+  have hqc : AlgebraicGeometry.QuasiCompactCover 𝒰 := AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff.mp hf.1
   obtain ⟨hjs, hfl⟩ := jointly_surjective_and_flat_of_mem_fpqcPrecoverage hf
   -- The base change of the family along any morphism is again an fpqc covering.
-  have hbc : ∀ {Z : Scheme.{u}} (q : Z ⟶ T),
+  have hbc : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ T),
       Presieve.ofArrows (fun i ↦ pullback (f i) q) (fun i ↦ pullback.snd (f i) q) ∈
-        Scheme.fpqcPrecoverage Z := by
+        AlgebraicGeometry.Scheme.fpqcPrecoverage Z := by
     intro Z q
     refine ⟨?_, ?_⟩
-    · have : QuasiCompactCover (𝒰.pullback₂ q) := inferInstance
-      exact Scheme.presieve₀_mem_qcPrecoverage_iff.mpr this
-    · refine (Scheme.ofArrows_mem_precoverage_iff
-        (P := (@Flat : MorphismProperty Scheme.{u}))).mpr ⟨fun z ↦ ?_, fun i ↦ ?_⟩
+    · have : AlgebraicGeometry.QuasiCompactCover (𝒰.pullback₂ q) := inferInstance
+      exact AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff.mpr this
+    · refine (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+        (P := (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}))).mpr ⟨fun z ↦ ?_, fun i ↦ ?_⟩
       · obtain ⟨i, x, hx⟩ := hjs (q z)
-        obtain ⟨w, -, hw⟩ := Scheme.Pullback.exists_preimage_pullback x z hx
+        obtain ⟨w, -, hw⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x z hx
         exact ⟨i, w, hw⟩
       · have := hfl i
         infer_instance
@@ -164,7 +166,7 @@ theorem isQuotientMap_sigma_of_mem_fpqcPrecoverage {I : Type v} {T : Scheme.{u}}
   · let 𝒲 := T.affineCover
     rw [𝒲.isOpenCover_opensRange.isOpen_iff_inter]
     intro k
-    rw [Scheme.Hom.coe_opensRange, ← Set.image_preimage_eq_inter_range]
+    rw [AlgebraicGeometry.Scheme.Hom.coe_opensRange, ← Set.image_preimage_eq_inter_range]
     refine (𝒲.f k).isOpenEmbedding.isOpenMap _ ?_
     have hqm := isQuotientMap_sigmaPointMap_of_isAffine
       (fun i ↦ pullback (f i) (𝒲.f k)) (fun i ↦ pullback.snd (f i) (𝒲.f k)) (hbc (𝒲.f k))
@@ -177,7 +179,7 @@ theorem isQuotientMap_sigma_of_mem_fpqcPrecoverage {I : Type v} {T : Scheme.{u}}
       obtain ⟨i, z⟩ := p
       have : (𝒲.f k) ((pullback.snd (f i) (𝒲.f k)) z) =
           (f i) ((pullback.fst (f i) (𝒲.f k)) z) := by
-        rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, pullback.condition]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.condition]
       simp only [Set.mem_preimage, sigmaPointMap, this]
     rw [he]
     exact hs.preimage (continuous_sigma fun i ↦
@@ -187,9 +189,9 @@ theorem isQuotientMap_sigma_of_mem_fpqcPrecoverage {I : Type v} {T : Scheme.{u}}
     exact ⟨⟨i, x⟩, hx⟩
 
 /-- A single surjective quasi-compact flat morphism, as a one-member fpqc covering family. -/
-theorem ofArrows_unit_mem_fpqcPrecoverage {X S : Scheme.{u}} (f : X ⟶ S) [Surjective f]
-    [QuasiCompact f] [Flat f] :
-    Presieve.ofArrows (fun _ : Unit ↦ X) (fun _ ↦ f) ∈ Scheme.fpqcPrecoverage S := by
+theorem ofArrows_unit_mem_fpqcPrecoverage {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Surjective f]
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.Flat f] :
+    Presieve.ofArrows (fun _ : Unit ↦ X) (fun _ ↦ f) ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S := by
   rw [show Presieve.ofArrows (fun _ : Unit ↦ X) (fun _ ↦ f) = Presieve.singleton f from
     Presieve.ofArrows_pUnit.{0} f]
   exact f.singleton_mem_fpqcPrecoverage
@@ -199,9 +201,9 @@ open subset of `X i` for each `i`, such that the two projections of `X i ×_T X 
 `W j` back to the same open subset for all `i` and `j`. Then there is a unique open subset `V`
 of `T` whose inverse image in `X i` is `W i` for every `i`. -/
 @[stacks 03N0, sga "1 VIII 4.4" "more general"]
-theorem existsUnique_isOpen_preimage_eq_of_mem_fpqcPrecoverage {I : Type v} {T : Scheme.{u}}
-    (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ T)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage T)
+theorem existsUnique_isOpen_preimage_eq_of_mem_fpqcPrecoverage {I : Type v} {T : AlgebraicGeometry.Scheme.{u}}
+    (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ T)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T)
     (W : ∀ i, (X i).Opens)
     (hW : ∀ i j, pullback.fst (f i) (f j) ⁻¹ᵁ W i = pullback.snd (f i) (f j) ⁻¹ᵁ W j) :
     ∃! V : T.Opens, ∀ i, f i ⁻¹ᵁ V = W i := by
@@ -211,10 +213,10 @@ theorem existsUnique_isOpen_preimage_eq_of_mem_fpqcPrecoverage {I : Type v} {T :
   -- together.
   have hsat : ∀ (i j : I) (x : X i) (y : X j), (f i) x = (f j) y → (x ∈ W i ↔ y ∈ W j) := by
     intro i j x y hxy
-    obtain ⟨z, hzx, hzy⟩ := Scheme.Pullback.exists_preimage_pullback x y hxy
+    obtain ⟨z, hzx, hzy⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x y hxy
     have hz : (z ∈ pullback.fst (f i) (f j) ⁻¹ᵁ W i) ↔
         (z ∈ pullback.snd (f i) (f j) ⁻¹ᵁ W j) := by rw [hW i j]
-    rw [Scheme.Hom.mem_preimage, Scheme.Hom.mem_preimage, hzx, hzy] at hz
+    rw [AlgebraicGeometry.Scheme.Hom.mem_preimage, AlgebraicGeometry.Scheme.Hom.mem_preimage, hzx, hzy] at hz
     exact hz
   set Z : Set T := ⋃ i, (f i) '' (W i : Set (X i)) with hZ
   have hpre : ∀ i, (f i) ⁻¹' Z = (W i : Set (X i)) := by
@@ -237,18 +239,19 @@ theorem existsUnique_isOpen_preimage_eq_of_mem_fpqcPrecoverage {I : Type v} {T :
   refine TopologicalSpace.Opens.ext (Set.ext fun t ↦ ?_)
   obtain ⟨i, x, hx⟩ := hjs t
   have h₁ : t ∈ V ↔ x ∈ W i := by
-    rw [← hV i, Scheme.Hom.mem_preimage, hx]
+    rw [← hV i, AlgebraicGeometry.Scheme.Hom.mem_preimage, hx]
   have h₂ : t ∈ Z ↔ x ∈ W i := by rw [← hx]; exact hmem i x
   exact h₁.trans h₂.symm
 
 /-- The members of an fpqc covering family are jointly surjective: an fpqc covering family is in
 particular a family of flat morphisms which is jointly surjective and quasi-compact. -/
-theorem fpqc_jointly_surjective {Y : Scheme.{u}} {I : Type v} {X : I → Scheme.{u}}
+theorem fpqc_jointly_surjective {Y : AlgebraicGeometry.Scheme.{u}} {I : Type v} {X : I → AlgebraicGeometry.Scheme.{u}}
     (f : ∀ i, X i ⟶ Y)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage Y) :
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage Y) :
     ∀ y : Y, ∃ i, y ∈ Set.range (f i) :=
   (jointly_surjective_and_flat_of_mem_fpqcPrecoverage hf).1
 
 end AlgebraicGeometry
 
 end
+end Stacks

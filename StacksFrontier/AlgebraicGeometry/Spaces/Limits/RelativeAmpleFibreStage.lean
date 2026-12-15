@@ -43,15 +43,17 @@ schemes.
 * [Stacks Project, Tag 09MT](https://stacks.math.columbia.edu/tag/09MT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] [Nonempty I]
   {X Y : Iᵒᵖ ⥤ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)} {φ : X ⟶ Y} {cY : Cone Y}
   {V : BigFppfOver B S hS}
@@ -83,7 +85,7 @@ and the scheme-limit property `hSF` for situations satisfying the convention `Co
 for the system of fibres `X_j ×_{Y_j} h_V`, the pullback of `Lᵢ` is ample on every base change
 of some `φ_j`, `j ≥ i`, along `h_V ⟶ cY.pt ⟶ Y_j`. -/
 theorem exists_le_isRelativelyAmple_fibre_of_isRelativelyAmple_fibre
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (Conv : ∀ {J : Type u} [Category.{u} J], (J ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) → Prop)
     (h07SR : ∀ {I' : Type u} [Preorder I'] [IsDirected I' (· ≤ ·)]
       (D : DescentSituation B S hS hZ I'), Conv D.system →
@@ -102,7 +104,7 @@ theorem exists_le_isRelativelyAmple_fibre_of_isRelativelyAmple_fibre
     {cX : Cone X} (hcX : IsLimit cX) (hcY : IsLimit cY) (hXlim : IsAlgebraicSpace B S hS cX.pt)
     (hYlim : IsAlgebraicSpace B S hS cY.pt)
     (f : cX.pt ⟶ cY.pt) (hf : ∀ i, f ≫ cY.π.app i = cX.π.app i ≫ φ.app i)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) (k : yoneda.obj V ⟶ cY.pt)
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) (k : yoneda.obj V ⟶ cY.pt)
     (hconv : Conv (constantBaseChangeSystem φ k))
     (i : I) (Lᵢ : Modules.{u, u} B S hS (X.obj (op i)) (hX i))
     (hLᵢ : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS (X.obj (op i)))
@@ -131,7 +133,7 @@ theorem exists_le_isRelativelyAmple_fibre_of_isRelativelyAmple_fibre
     (Classical.arbitrary I)
   have hEalg : ∀ j : I, IsAlgebraicSpace B S hS (E.obj (op j)) := D.algebraicSpace
   have hElim : IsAlgebraicSpace B S hS (limit E) := D.limitAlgebraicSpace
-  let eL : limit E ≅ pullback f k := constantBaseChangeSystemLimitIso hcX hcY f hf
+  let eL : limit E ≅ Limits.pullback f k := constantBaseChangeSystemLimitIso hcX hcY f hf
   have hsqL : ∀ i' : I, IsPullback
       (ObjectProperty.homMk (eL.hom ≫ pullback.fst f k) :
         (⟨limit E, hElim⟩ : AlgebraicSpaces B S hS) ⟶ ⟨cX.pt, hXlim⟩)
@@ -149,7 +151,7 @@ theorem exists_le_isRelativelyAmple_fibre_of_isRelativelyAmple_fibre
   have hlimrep : (limit E).IsRepresentable := by
     have h₀ := (hamp _ _ (hsqL i)).1
     have _ : (yoneda.obj V).IsRepresentable := inferInstance
-    exact Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable _ h₀
+    exact CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable _ h₀
   -- Stacks 07SR: a stage of the system of fibres is a scheme
   obtain ⟨i₁, hrep₁⟩ := h07SR D hconv hlimrep
   obtain ⟨i₂, hi₂, hi₁₂⟩ := exists_ge_ge i i₁
@@ -236,3 +238,4 @@ theorem exists_le_isRelativelyAmple_fibre_of_isRelativelyAmple_fibre
 end AlgebraicGeometry.Space
 
 end
+end Stacks

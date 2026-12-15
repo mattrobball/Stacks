@@ -69,16 +69,18 @@ propagate the module universe into the binders of the additivity and the scalar 
 * [Stacks Project, Tag 09VN](https://stacks.math.columbia.edu/tag/09VN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {V U : SimplicialObject Scheme.{u}}
+variable {V U : SimplicialObject AlgebraicGeometry.Scheme.{u}}
 
 /-- **The morphism of Zariski ringed topoi of a morphism of simplicial schemes, presented by
 the morphism of the underlying sites.** The functor is the degreewise inverse image of opens
@@ -98,8 +100,8 @@ is the sections functor at `f⁻¹Z`, on the nose. The transformation is the ide
 sections. -/
 public def zariskiPushforwardSectionsComparison (f : V ⟶ U) (Z : (zariskiRingedTopos U).Cᵒᵖ) :
     ((zariskiRingedToposHom f).toToposHom.pushforward ⋙
-        Sheaf.sectionsFunctor (zariskiRingedTopos U).J Z) ⟶
-      Sheaf.sectionsFunctor (zariskiRingedTopos V).J ((zariskiPullback f).op.obj Z) where
+        CategoryTheory.Sheaf.sectionsFunctor (zariskiRingedTopos U).J Z) ⟶
+      CategoryTheory.Sheaf.sectionsFunctor (zariskiRingedTopos V).J ((zariskiPullback f).op.obj Z) where
   app _ := 𝟙 _
   naturality _ _ _ := rfl
 
@@ -114,14 +116,14 @@ public def zariskiPushforwardToposObjIso (f : V ⟶ U)
       (zariskiRingedToposSiteHom f).pushforwardTopos.obj F where
   hom := ofSheafHom.{u, 0, u} (𝟙 _)
     (fun Z x y ↦
-      Sheaf.app_moduleAddObj _ F (zariskiPushforwardSectionsComparison f Z) x y)
+      CategoryTheory.Sheaf.app_moduleAddObj _ F (zariskiPushforwardSectionsComparison f Z) x y)
     (fun Z _ x ↦
-      Sheaf.app_moduleSMulObj _ F (zariskiPushforwardSectionsComparison f Z) _ x)
+      CategoryTheory.Sheaf.app_moduleSMulObj _ F (zariskiPushforwardSectionsComparison f Z) _ x)
   inv := ofSheafHom.{u, 0, u} (𝟙 _)
     (fun Z x y ↦
-      (Sheaf.app_moduleAddObj _ F (zariskiPushforwardSectionsComparison f Z) x y).symm)
+      (CategoryTheory.Sheaf.app_moduleAddObj _ F (zariskiPushforwardSectionsComparison f Z) x y).symm)
     (fun Z _ x ↦
-      (Sheaf.app_moduleSMulObj _ F (zariskiPushforwardSectionsComparison f Z) _ x).symm)
+      (CategoryTheory.Sheaf.app_moduleSMulObj _ F (zariskiPushforwardSectionsComparison f Z) _ x).symm)
   hom_inv_id := hom_ext_moduleSheafFunctor.{u, 0, u} rfl
   inv_hom_id := hom_ext_moduleSheafFunctor.{u, 0, u} rfl
 
@@ -156,3 +158,4 @@ public def modulePullbackToposGeneralIso (f : V ⟶ U) :
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

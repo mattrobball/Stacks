@@ -46,9 +46,10 @@ that this functor is fully faithful, preserves kernels and reflects epimorphisms
 * [Stacks Project, Tag 040N](https://stacks.math.columbia.edu/tag/040N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
 
@@ -290,3 +291,4 @@ public lemma kummerSequence_shortExact_of_isLocallySurjective
 end AlgebraicGeometry
 
 end
+end Stacks

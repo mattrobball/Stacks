@@ -61,13 +61,15 @@ assembles `P f`.
 * [Stacks Project, Tag 0228](https://stacks.math.columbia.edu/tag/0228)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Descent along surjective `R`-morphisms of affine schemes upgrades to descent along
 surjective `Q`-morphisms of affine schemes, for a property `P` that is Zariski local on the
@@ -78,54 +80,54 @@ affine schemes with structure morphisms in `R`.
 This is the engine behind the three cases of Tag 036I: taking `R` to be the morphisms in
 standard form, it says that condition (4) of Tag 036H only has to be checked along morphisms in
 standard form. -/
-theorem affine_descent_of_standardRefinement (P Q R : MorphismProperty Scheme.{u})
-    [IsZariskiLocalAtSource P]
-    (hdesc : ∀ {X' X Y : Scheme.{u}} [IsAffine X'] [IsAffine X] [IsAffine Y]
-      (g : X' ⟶ X) (f : X ⟶ Y), Surjective g → R g → P (g ≫ f) → P f)
-    (hRbase : ∀ {U S W : Scheme.{u}} [IsAffine U] [IsAffine S] [IsAffine W]
+theorem affine_descent_of_standardRefinement (P Q R : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsZariskiLocalAtSource P]
+    (hdesc : ∀ {X' X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+      (g : X' ⟶ X) (f : X ⟶ Y), AlgebraicGeometry.Surjective g → R g → P (g ≫ f) → P f)
+    (hRbase : ∀ {U S W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine W]
       (g : U ⟶ S) (w : W ⟶ S), R g → R (pullback.fst w g))
-    (hRopen : ∀ {U S : Scheme.{u}} [IsAffine U] [IsAffine S]
+    (hRopen : ∀ {U S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsAffine S]
       (g : U ⟶ S), R g → IsOpenMap g)
-    (hrefine : ∀ {T : Scheme.{u}} [IsAffine T] (W : T.Cover.{u} (Scheme.precoverage Q)),
-      ∃ (V : T.Cover.{u} (Scheme.precoverage Q))
+    (hrefine : ∀ {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (W : T.Cover.{u} (AlgebraicGeometry.Scheme.precoverage Q)),
+      ∃ (V : T.Cover.{u} (AlgebraicGeometry.Scheme.precoverage Q))
         (r : V.toPreZeroHypercover.Hom W.toPreZeroHypercover),
-        (∀ j, IsAffine (V.X j)) ∧ (∀ j, R (V.f j)) ∧
-          ∀ j, IsOpenImmersion (r.h₀ j))
-    {X' X Y : Scheme.{u}} [IsAffine X'] [IsAffine X] [IsAffine Y]
-    (g : X' ⟶ X) (f : X ⟶ Y) (hgsurj : Surjective g) (hgQ : Q g) (hgf : P (g ≫ f)) : P f := by
-  let W : X.Cover.{u} (Scheme.precoverage Q) :=
-    Scheme.Cover.mkOfCovers (P := Q) PUnit.{u + 1} (fun _ ↦ X') (fun _ ↦ g)
-      (fun x ↦ ⟨⟨⟩, ((surjective_iff g).mp hgsurj x).choose,
-        ((surjective_iff g).mp hgsurj x).choose_spec⟩) (fun _ ↦ hgQ)
+        (∀ j, AlgebraicGeometry.IsAffine (V.X j)) ∧ (∀ j, R (V.f j)) ∧
+          ∀ j, AlgebraicGeometry.IsOpenImmersion (r.h₀ j))
+    {X' X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+    (g : X' ⟶ X) (f : X ⟶ Y) (hgsurj : AlgebraicGeometry.Surjective g) (hgQ : Q g) (hgf : P (g ≫ f)) : P f := by
+  let W : X.Cover.{u} (AlgebraicGeometry.Scheme.precoverage Q) :=
+    AlgebraicGeometry.Scheme.Cover.mkOfCovers (P := Q) PUnit.{u + 1} (fun _ ↦ X') (fun _ ↦ g)
+      (fun x ↦ ⟨⟨⟩, ((AlgebraicGeometry.surjective_iff g).mp hgsurj x).choose,
+        ((AlgebraicGeometry.surjective_iff g).mp hgsurj x).choose_spec⟩) (fun _ ↦ hgQ)
   obtain ⟨V, r, hVaffine, hVR, hVopen⟩ := hrefine W
   choose e he hef using fun j : V.I₀ ↦
     (⟨r.h₀ j, hVopen j, r.w₀ j⟩ :
-      ∃ e : V.X j ⟶ X', IsOpenImmersion e ∧ e ≫ g = V.f j)
+      ∃ e : V.X j ⟶ X', AlgebraicGeometry.IsOpenImmersion e ∧ e ≫ g = V.f j)
   have hVP (j : V.I₀) : P (V.f j ≫ f) := by
-    have : IsOpenImmersion (e j) := he j
+    have : AlgebraicGeometry.IsOpenImmersion (e j) := he j
     rw [← hef j, Category.assoc]
-    exact IsZariskiLocalAtSource.comp hgf (e j)
+    exact AlgebraicGeometry.IsZariskiLocalAtSource.comp hgf (e j)
   let O (j : V.I₀) : X.Opens := by
-    have : IsAffine (V.X j) := hVaffine j
+    have : AlgebraicGeometry.IsAffine (V.X j) := hVaffine j
     exact ⟨Set.range (V.f j).base, (hRopen (V.f j) (hVR j)).isOpen_range⟩
   have hO (x : X) : x ∈ O (V.idx x) := V.covers x
   choose D hDaffine hxD hDle using fun x : X ↦
-    exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := O (V.idx x)) (hO x)
-  refine IsZariskiLocalAtSource.of_iSup_eq_top (P := P) (f := f) D ?_ fun x ↦ ?_
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := O (V.idx x)) (hO x)
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_iSup_eq_top (P := P) (f := f) D ?_ fun x ↦ ?_
   · refine eq_top_iff.mpr fun x _ ↦ ?_
     simpa only [TopologicalSpace.Opens.mem_iSup] using ⟨x, hxD x⟩
-  · have : IsAffine (D x).toScheme := hDaffine x
-    have : IsAffine (V.X (V.idx x)) := hVaffine (V.idx x)
-    have hsurj : Surjective (pullback.fst (D x).ι (V.f (V.idx x))) := by
-      rw [surjective_iff]
+  · have : AlgebraicGeometry.IsAffine (D x).toScheme := hDaffine x
+    have : AlgebraicGeometry.IsAffine (V.X (V.idx x)) := hVaffine (V.idx x)
+    have hsurj : AlgebraicGeometry.Surjective (pullback.fst (D x).ι (V.f (V.idx x))) := by
+      rw [AlgebraicGeometry.surjective_iff]
       intro a
       obtain ⟨y, hy⟩ := hDle x a.property
-      obtain ⟨z, hz, -⟩ := Scheme.exists_preimage_of_isPullback
+      obtain ⟨z, hz, -⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback
         (IsPullback.of_hasPullback (D x).ι (V.f (V.idx x))) a y hy.symm
       exact ⟨z, hz⟩
     have hcomp : P (pullback.fst (D x).ι (V.f (V.idx x)) ≫ (D x).ι ≫ f) := by
       rw [← Category.assoc, pullback.condition, Category.assoc]
-      exact IsZariskiLocalAtSource.comp (hVP (V.idx x))
+      exact AlgebraicGeometry.IsZariskiLocalAtSource.comp (hVP (V.idx x))
         (pullback.snd (D x).ι (V.f (V.idx x)))
     exact hdesc _ _ hsurj (hRbase (V.f (V.idx x)) (D x).ι (hVR (V.idx x))) hcomp
 
@@ -133,23 +135,23 @@ theorem affine_descent_of_standardRefinement (P Q R : MorphismProperty Scheme.{u
 surjective morphisms of affine schemes satisfying an affine predicate `Std`, when `Std` is
 stable under base change, consists of open maps, and every `Q`-covering of an affine scheme is
 refined by a covering by affine schemes with `Std` structure morphisms. -/
-private theorem affine_descent_of_standard (P Q : MorphismProperty Scheme.{u})
-    [IsZariskiLocalAtSource P]
-    (Std : ∀ {A B : Scheme.{u}} [IsAffine A] [IsAffine B], (A ⟶ B) → Prop)
-    (hdesc : ∀ {X' X Y : Scheme.{u}} [IsAffine X'] [IsAffine X] [IsAffine Y]
-      (g : X' ⟶ X) (f : X ⟶ Y), Surjective g → Std g → P (g ≫ f) → P f)
-    (hbase : ∀ {U S W : Scheme.{u}} [IsAffine U] [IsAffine S] [IsAffine W]
+private theorem affine_descent_of_standard (P Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsZariskiLocalAtSource P]
+    (Std : ∀ {A B : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine A] [AlgebraicGeometry.IsAffine B], (A ⟶ B) → Prop)
+    (hdesc : ∀ {X' X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+      (g : X' ⟶ X) (f : X ⟶ Y), AlgebraicGeometry.Surjective g → Std g → P (g ≫ f) → P f)
+    (hbase : ∀ {U S W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine W]
       (g : U ⟶ S) (w : W ⟶ S), Std g → Std (pullback.fst w g))
-    (hopen : ∀ {U S : Scheme.{u}} [IsAffine U] [IsAffine S] (g : U ⟶ S), Std g → IsOpenMap g)
-    (hrefine : ∀ {T : Scheme.{u}} [IsAffine T] (W : T.Cover.{u} (Scheme.precoverage Q)),
-      ∃ (V : T.Cover.{u} (Scheme.precoverage Q))
+    (hopen : ∀ {U S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsAffine S] (g : U ⟶ S), Std g → IsOpenMap g)
+    (hrefine : ∀ {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (W : T.Cover.{u} (AlgebraicGeometry.Scheme.precoverage Q)),
+      ∃ (V : T.Cover.{u} (AlgebraicGeometry.Scheme.precoverage Q))
         (r : V.toPreZeroHypercover.Hom W.toPreZeroHypercover),
-        (∀ j, IsAffine (V.X j)) ∧ (∀ j (_ : IsAffine (V.X j)) (_ : IsAffine T), Std (V.f j)) ∧
-          ∀ j, IsOpenImmersion (r.h₀ j))
-    {X' X Y : Scheme.{u}} [IsAffine X'] [IsAffine X] [IsAffine Y]
-    (g : X' ⟶ X) (f : X ⟶ Y) (hgsurj : Surjective g) (hgQ : Q g) (hgf : P (g ≫ f)) : P f :=
+        (∀ j, AlgebraicGeometry.IsAffine (V.X j)) ∧ (∀ j (_ : AlgebraicGeometry.IsAffine (V.X j)) (_ : AlgebraicGeometry.IsAffine T), Std (V.f j)) ∧
+          ∀ j, AlgebraicGeometry.IsOpenImmersion (r.h₀ j))
+    {X' X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+    (g : X' ⟶ X) (f : X ⟶ Y) (hgsurj : AlgebraicGeometry.Surjective g) (hgQ : Q g) (hgf : P (g ≫ f)) : P f :=
   affine_descent_of_standardRefinement P Q
-    (fun {A B} g ↦ ∀ (_ : IsAffine A) (_ : IsAffine B), Std g)
+    (fun {A B} g ↦ ∀ (_ : AlgebraicGeometry.IsAffine A) (_ : AlgebraicGeometry.IsAffine B), Std g)
     (fun {_ _ _} _ _ _ g f hgs hg hgf ↦ hdesc g f hgs (hg inferInstance inferInstance) hgf)
     (fun {_ _ _} _ _ _ g w hg _ _ ↦ hbase g w (hg inferInstance inferInstance))
     (fun {_ _} _ _ g hg ↦ hopen g (hg inferInstance inferInstance)) hrefine g f hgsurj hgQ hgf
@@ -162,21 +164,21 @@ smooth morphisms, is smooth local on the source as soon as it descends along sur
 This strengthens condition (4) of the smooth case of Tag 036H,
 `AlgebraicGeometry.isLocalAtSource_smooth_of_affine_descent`, where descent is assumed along
 every surjective smooth morphism of affine schemes. -/
-theorem isLocalAtSource_smooth_of_standard_descent (P : MorphismProperty Scheme.{u})
-    [P.RespectsLeft (@Smooth.{u})] [IsZariskiLocalAtSource P] [IsZariskiLocalAtTarget P]
-    (hAffine : ∀ {X' X Y : Scheme.{u}} [IsAffine X'] [IsAffine X] [IsAffine Y]
-      (g : X' ⟶ X) (f : X ⟶ Y), Surjective g → IsStandardSmooth g → P (g ≫ f) → P f) :
-    P.IsLocalAtSource (Scheme.precoverage (@Smooth.{u})) := by
+theorem isLocalAtSource_smooth_of_standard_descent (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.RespectsLeft (@AlgebraicGeometry.Smooth.{u})] [AlgebraicGeometry.IsZariskiLocalAtSource P] [AlgebraicGeometry.IsZariskiLocalAtTarget P]
+    (hAffine : ∀ {X' X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+      (g : X' ⟶ X) (f : X ⟶ Y), AlgebraicGeometry.Surjective g → IsStandardSmooth g → P (g ≫ f) → P f) :
+    P.IsLocalAtSource (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth.{u})) := by
   refine isLocalAtSource_smooth_of_affine_descent P
-    (affine_descent_of_standard P (@Smooth.{u}) @IsStandardSmooth hAffine
+    (affine_descent_of_standard P (@AlgebraicGeometry.Smooth.{u}) @IsStandardSmooth hAffine
       isStandardSmooth_pullback_fst
       (fun {_ _} _ _ g hg ↦ ?_) (fun {_} _ W ↦ ?_))
-  · have : Smooth g :=
-      (HasRingHomProperty.iff_of_isAffine (P := @Smooth)).2
+  · have : AlgebraicGeometry.Smooth g :=
+      (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Smooth)).2
         (RingHom.IsStandardSmooth.smooth hg)
     exact g.isOpenMap
   · obtain ⟨V, r, -, hstd, hopen⟩ := exists_finite_affine_standardSmooth_refinement W
-    exact ⟨V.cover, r, fun j ↦ inferInstanceAs (IsAffine (Spec (V.X j))),
+    exact ⟨V.cover, r, fun j ↦ inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (V.X j))),
       fun j _ _ ↦ hstd j, hopen⟩
 
 /-- **Stacks Project, Tag 036I, syntomic case.** A property of morphisms of schemes which is
@@ -187,26 +189,26 @@ syntomic morphisms, is syntomic local on the source as soon as it descends along
 This strengthens condition (4) of the syntomic case of Tag 036H,
 `AlgebraicGeometry.isLocalAtSource_syntomic_of_affine_descent`, where descent is assumed along
 every surjective syntomic morphism of affine schemes. -/
-theorem isLocalAtSource_syntomic_of_standard_descent (P : MorphismProperty Scheme.{u})
-    [P.RespectsLeft (@Syntomic.{u})] [IsZariskiLocalAtSource P] [IsZariskiLocalAtTarget P]
-    (hAffine : ∀ {X' X Y : Scheme.{u}} [IsAffine X'] [IsAffine X] [IsAffine Y]
-      (g : X' ⟶ X) (f : X ⟶ Y), Surjective g → IsStandardSyntomic g → P (g ≫ f) → P f) :
-    P.IsLocalAtSource (Scheme.precoverage (@Syntomic.{u})) := by
+theorem isLocalAtSource_syntomic_of_standard_descent (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.RespectsLeft (@Syntomic.{u})] [AlgebraicGeometry.IsZariskiLocalAtSource P] [AlgebraicGeometry.IsZariskiLocalAtTarget P]
+    (hAffine : ∀ {X' X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+      (g : X' ⟶ X) (f : X ⟶ Y), AlgebraicGeometry.Surjective g → IsStandardSyntomic g → P (g ≫ f) → P f) :
+    P.IsLocalAtSource (AlgebraicGeometry.Scheme.precoverage (@Syntomic.{u})) := by
   refine isLocalAtSource_syntomic_of_affine_descent P
     (affine_descent_of_standard P (@Syntomic.{u}) @IsStandardSyntomic hAffine
       isStandardSyntomic_pullback_fst
       (fun {_ _} _ _ g hg ↦ ?_) (fun {_} _ W ↦ ?_))
-  · have : UniversallyOpen g :=
+  · have : AlgebraicGeometry.UniversallyOpen g :=
       universallyOpen_of_syntomic
         (syntomic_of_standardSyntomic hg)
     exact g.isOpenMap
   · have hcover : IsSyntomicCovering W.X W.f := by
       obtain ⟨hcov, hsyn⟩ :=
-        (Scheme.presieve₀_mem_precoverage_iff W.toPreZeroHypercover).mp W.mem₀
+        (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff W.toPreZeroHypercover).mp W.mem₀
       exact ⟨hsyn, Set.eq_univ_iff_forall.mpr fun x ↦ Set.mem_iUnion.mpr (hcov x)⟩
     obtain ⟨V, r, -, hstd, hopen⟩ :=
       exists_finite_affine_standardSyntomic_refinement W.toPreZeroHypercover hcover
-    exact ⟨V.cover, r, fun j ↦ inferInstanceAs (IsAffine (Spec (V.X j))),
+    exact ⟨V.cover, r, fun j ↦ inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (V.X j))),
       fun j _ _ ↦ hstd j, hopen⟩
 
 /-- **Stacks Project, Tag 036I, étale case.** A property of morphisms of schemes which is
@@ -217,20 +219,20 @@ Zariski local on the source and on the target, and which is preserved by precomp
 This strengthens condition (4) of the étale case of Tag 036H,
 `AlgebraicGeometry.isLocalAtSource_etale_of_affine_descent`, where descent is assumed along
 every surjective étale morphism of affine schemes. -/
-theorem isLocalAtSource_etale_of_standard_descent (P : MorphismProperty Scheme.{u})
-    [P.RespectsLeft (@Etale.{u})] [IsZariskiLocalAtSource P] [IsZariskiLocalAtTarget P]
-    (hAffine : ∀ {X' X Y : Scheme.{u}} [IsAffine X'] [IsAffine X] [IsAffine Y]
-      (g : X' ⟶ X) (f : X ⟶ Y), Surjective g → IsStandardEtale g → P (g ≫ f) → P f) :
-    P.IsLocalAtSource Scheme.etalePrecoverage := by
+theorem isLocalAtSource_etale_of_standard_descent (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.RespectsLeft (@AlgebraicGeometry.Etale.{u})] [AlgebraicGeometry.IsZariskiLocalAtSource P] [AlgebraicGeometry.IsZariskiLocalAtTarget P]
+    (hAffine : ∀ {X' X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+      (g : X' ⟶ X) (f : X ⟶ Y), AlgebraicGeometry.Surjective g → IsStandardEtale g → P (g ≫ f) → P f) :
+    P.IsLocalAtSource AlgebraicGeometry.Scheme.etalePrecoverage := by
   refine isLocalAtSource_etale_of_affine_descent P
-    (affine_descent_of_standard P (@Etale.{u}) @IsStandardEtale hAffine
+    (affine_descent_of_standard P (@AlgebraicGeometry.Etale.{u}) @IsStandardEtale hAffine
       isStandardEtale_pullback_fst
       (fun {U S} _ _ g hg ↦ ?_) (fun {_} _ W ↦ ?_))
   · let : Algebra Γ(S, ⊤) Γ(U, ⊤) := g.appTop.hom.toAlgebra
     let : Algebra.IsStandardEtale Γ(S, ⊤) Γ(U, ⊤) := hg
     have hring : g.appTop.hom.Etale :=
       RingHom.etale_algebraMap.mpr (inferInstance : Algebra.Etale _ _)
-    have : Etale g := (HasRingHomProperty.iff_of_isAffine (P := @Etale)).2 hring
+    have : AlgebraicGeometry.Etale g := (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Etale)).2 hring
     exact g.isOpenMap
   · exact exists_affine_standardEtale_refinement W
 
@@ -246,21 +248,21 @@ condition (4) so strengthened; they are
 `AlgebraicGeometry.isLocalAtSource_etale_of_standard_descent`. -/
 @[stacks 036I]
 theorem isLocalAtSource_of_standard_descent :
-    (∀ (P : MorphismProperty Scheme.{u}) [P.RespectsLeft (@Smooth.{u})]
-        [IsZariskiLocalAtSource P] [IsZariskiLocalAtTarget P],
-        (∀ {X' X Y : Scheme.{u}} [IsAffine X'] [IsAffine X] [IsAffine Y]
-          (g : X' ⟶ X) (f : X ⟶ Y), Surjective g → IsStandardSmooth g → P (g ≫ f) → P f) →
-        P.IsLocalAtSource (Scheme.precoverage (@Smooth.{u}))) ∧
-      (∀ (P : MorphismProperty Scheme.{u}) [P.RespectsLeft (@Syntomic.{u})]
-        [IsZariskiLocalAtSource P] [IsZariskiLocalAtTarget P],
-        (∀ {X' X Y : Scheme.{u}} [IsAffine X'] [IsAffine X] [IsAffine Y]
-          (g : X' ⟶ X) (f : X ⟶ Y), Surjective g → IsStandardSyntomic g → P (g ≫ f) → P f) →
-        P.IsLocalAtSource (Scheme.precoverage (@Syntomic.{u}))) ∧
-      ∀ (P : MorphismProperty Scheme.{u}) [P.RespectsLeft (@Etale.{u})]
-        [IsZariskiLocalAtSource P] [IsZariskiLocalAtTarget P],
-        (∀ {X' X Y : Scheme.{u}} [IsAffine X'] [IsAffine X] [IsAffine Y]
-          (g : X' ⟶ X) (f : X ⟶ Y), Surjective g → IsStandardEtale g → P (g ≫ f) → P f) →
-        P.IsLocalAtSource Scheme.etalePrecoverage :=
+    (∀ (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsLeft (@AlgebraicGeometry.Smooth.{u})]
+        [AlgebraicGeometry.IsZariskiLocalAtSource P] [AlgebraicGeometry.IsZariskiLocalAtTarget P],
+        (∀ {X' X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+          (g : X' ⟶ X) (f : X ⟶ Y), AlgebraicGeometry.Surjective g → IsStandardSmooth g → P (g ≫ f) → P f) →
+        P.IsLocalAtSource (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth.{u}))) ∧
+      (∀ (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsLeft (@Syntomic.{u})]
+        [AlgebraicGeometry.IsZariskiLocalAtSource P] [AlgebraicGeometry.IsZariskiLocalAtTarget P],
+        (∀ {X' X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+          (g : X' ⟶ X) (f : X ⟶ Y), AlgebraicGeometry.Surjective g → IsStandardSyntomic g → P (g ≫ f) → P f) →
+        P.IsLocalAtSource (AlgebraicGeometry.Scheme.precoverage (@Syntomic.{u}))) ∧
+      ∀ (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsLeft (@AlgebraicGeometry.Etale.{u})]
+        [AlgebraicGeometry.IsZariskiLocalAtSource P] [AlgebraicGeometry.IsZariskiLocalAtTarget P],
+        (∀ {X' X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+          (g : X' ⟶ X) (f : X ⟶ Y), AlgebraicGeometry.Surjective g → IsStandardEtale g → P (g ≫ f) → P f) →
+        P.IsLocalAtSource AlgebraicGeometry.Scheme.etalePrecoverage :=
   ⟨fun P _ _ _ ↦ isLocalAtSource_smooth_of_standard_descent P,
     fun P _ _ _ ↦ isLocalAtSource_syntomic_of_standard_descent P,
     fun P _ _ _ ↦ isLocalAtSource_etale_of_standard_descent P⟩
@@ -268,3 +270,4 @@ theorem isLocalAtSource_of_standard_descent :
 end AlgebraicGeometry
 
 end
+end Stacks

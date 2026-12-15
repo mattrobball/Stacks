@@ -336,10 +336,10 @@ above — the part marked *not* machine-checked — carried out in Lean.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
-open CochainComplex.DerivedExtensionScalars
-open RingTheory.TorIndependence
-open StacksDraft.DerivedRingIso
+open _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.RingTheory.TorIndependence
+open _root_.Stacks.StacksDraft.DerivedRingIso
 
 noncomputable section
 

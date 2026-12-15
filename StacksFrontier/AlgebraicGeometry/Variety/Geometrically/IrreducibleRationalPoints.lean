@@ -41,48 +41,50 @@ Hence there is only one component.
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The fibre of the base change `X_K ⟶ X` over a rational point of `X` is a single point. -/
 private lemma baseChange_fiber_unique
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    (s : Spec (.of k) ⟶ X) (hs : s ≫ f = 𝟙 (Spec (.of k)))
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (s : AlgebraicGeometry.Spec (.of k) ⟶ X) (hs : s ≫ f = 𝟙 (AlgebraicGeometry.Spec (.of k)))
     (x : X) (hx : x = s (IsLocalRing.closedPoint k))
-    (y z : ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))))
-    (hy : (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y = x)
-    (hz : (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base z = x) :
+    (y z : ↥(pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))))
+    (hy : (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y = x)
+    (hz : (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base z = x) :
     y = z := by
-  let g := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let e := Scheme.Pullback.carrierEquiv (f := f) (g := g)
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let e := AlgebraicGeometry.Scheme.Pullback.carrierEquiv (f := f) (g := g)
   let Ty := (e y).1
   let Tz := (e z).1
   have hT (w : ↥(pullback f g)) (hw : (pullback.fst f g).base w = x) : (e w).1.x = x := by
-    simpa [e, Scheme.Pullback.carrierEquiv, Scheme.Pullback.Triplet.ofPoint] using hw
+    simpa [e, AlgebraicGeometry.Scheme.Pullback.carrierEquiv, AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint] using hw
   have hTz : Tz.x = x := hT z hz
   have hTyTz : Ty = Tz :=
-    Scheme.Pullback.Triplet.ext ((hT y hy).trans hTz.symm) (Subsingleton.elim _ _)
+    AlgebraicGeometry.Scheme.Pullback.Triplet.ext ((hT y hy).trans hTz.symm) (Subsingleton.elim _ _)
   have hfieldTz : IsIso Tz.tensorInr := by
     have : IsIso (f.residueFieldMap Tz.x) := by
       rw [hTz, hx]
       exact isIso_residueFieldMap_of_mem_range_section f s hs (IsLocalRing.closedPoint k)
-    have : IsIso (((Spec (.of k)).residueFieldCongr Tz.hx.symm).hom ≫
+    have : IsIso (((AlgebraicGeometry.Spec (.of k)).residueFieldCongr Tz.hx.symm).hom ≫
         f.residueFieldMap Tz.x) := inferInstance
-    dsimp [Scheme.Pullback.Triplet.tensorInr]
+    dsimp [AlgebraicGeometry.Scheme.Pullback.Triplet.tensorInr]
     exact (IsPushout.of_hasPushout _ _).isIso_inr_of_isIso
   let : Field (Tz.tensor : Type u) :=
     ((asIso Tz.tensorInr).commRingCatIsoToRingEquiv.symm.toMulEquiv.isField
-      (Field.toIsField ((Spec (.of K)).residueField Tz.y))).toField
+      (Field.toIsField ((AlgebraicGeometry.Spec (.of K)).residueField Tz.y))).toField
   have hpoint :
-      Spec.map (Scheme.Pullback.Triplet.tensorCongr hTyTz).inv (e y).2 = (e z).2 := by
+      AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Pullback.Triplet.tensorCongr hTyTz).inv (e y).2 = (e z).2 := by
     let : Unique (PrimeSpectrum (Tz.tensor : Type u)) := inferInstance
     change PrimeSpectrum.comap _ _ = _
     exact Subsingleton.elim _ _
-  exact e.injective (Scheme.Pullback.carrierEquiv_eq_iff.mpr ⟨hTyTz, hpoint⟩)
+  exact e.injective (AlgebraicGeometry.Scheme.Pullback.carrierEquiv_eq_iff.mpr ⟨hTyTz, hpoint⟩)
 
 /-- The intersection of two distinct irreducible components of a topological space is nowhere
 dense. -/
@@ -105,20 +107,20 @@ private lemma nowhereDense_inter_of_distinct_irreducibleComponents
 the ground field stays irreducible. -/
 private theorem irreducibleSpace_baseChange_of_dense_rationalPoints
     (k K : Type u) [Field k] [Field K] [Algebra k K] [FiniteDimensional k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IrreducibleSpace X]
-    (h : Dense {x : X | ∃ (s : Spec (.of k) ⟶ X),
-      s ≫ f = 𝟙 (Spec (.of k)) ∧ x ∈ Set.range s.base}) :
-    IrreducibleSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) := by
-  let g := Spec.map (CommRingCat.ofHom (algebraMap k K))
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IrreducibleSpace X]
+    (h : Dense {x : X | ∃ (s : AlgebraicGeometry.Spec (.of k) ⟶ X),
+      s ≫ f = 𝟙 (AlgebraicGeometry.Spec (.of k)) ∧ x ∈ Set.range s.base}) :
+    IrreducibleSpace ↥(pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) := by
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
   let Y := ↥(pullback f g)
   let p := pullback.fst f g
   obtain ⟨x₀, hx₀⟩ := h.nonempty
-  obtain ⟨y₀, -, -⟩ := Scheme.Pullback.exists_preimage_pullback
+  obtain ⟨y₀, -, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
     (f := f) (g := g) x₀ (IsLocalRing.closedPoint K) (Subsingleton.elim _ _)
   let C := irreducibleComponent y₀
   have hC : C ∈ irreducibleComponents Y := irreducibleComponent_mem_irreducibleComponents y₀
-  have : IsFinite g := by
-    rw [IsFinite.SpecMap_iff]
+  have : AlgebraicGeometry.IsFinite g := by
+    rw [AlgebraicGeometry.IsFinite.SpecMap_iff]
     exact RingHom.finite_algebraMap.mpr inferInstance
   have himage (E : Set Y) (hE : E ∈ irreducibleComponents Y) : p.base '' E = Set.univ := by
     simpa [irreducibleComponents_eq_singleton] using
@@ -149,14 +151,15 @@ private theorem irreducibleSpace_baseChange_of_dense_rationalPoints
 rational points is geometrically irreducible. -/
 @[stacks 0G69]
 theorem geometricallyIrreducible_of_irreducibleSpace_of_dense_rationalPoints
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     [IrreducibleSpace X]
-    (h : Dense {x : X | ∃ (s : Spec (.of k) ⟶ X),
-      s ≫ f = 𝟙 (Spec (.of k)) ∧ x ∈ Set.range s.base}) :
-    GeometricallyIrreducible f := by
+    (h : Dense {x : X | ∃ (s : AlgebraicGeometry.Spec (.of k) ⟶ X),
+      s ≫ f = 𝟙 (AlgebraicGeometry.Spec (.of k)) ∧ x ∈ Set.range s.base}) :
+    AlgebraicGeometry.GeometricallyIrreducible f := by
   apply ((geometricallyIrreducible_tfae_of_isSepClosure
     k X f (SeparableClosure k)).out 2 1).mp
   intro K _ hK _ hsepK
   exact irreducibleSpace_baseChange_of_dense_rationalPoints k K X f h
 
 end AlgebraicGeometry
+end Stacks

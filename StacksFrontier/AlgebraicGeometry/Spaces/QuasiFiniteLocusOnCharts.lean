@@ -90,17 +90,19 @@ the library's point API can be used together without translation.
 * [Stacks Project, Tag 0ABM](https://stacks.math.columbia.edu/tag/0ABM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Point sets of inverse images, and descent of open subspaces -/
 
@@ -124,7 +126,7 @@ theorem mem_pointsRange_preimage_iff (g : Y ⟶ X) (Z : Subfunctor X) (x : point
     rw [← pointsMap_comp_apply, ← pointsMap_comp_apply, Subfunctor.fromPreimage_ι]
   · rintro ⟨z, hz⟩
     obtain ⟨w, -, hw⟩ :=
-      exists_points_of_isPullback B S hS (Subfunctor.isPullback_preimage g Z) z x hz
+      exists_points_of_isPullback B S hS (CategoryTheory.Subfunctor.isPullback_preimage g Z) z x hz
     exact ⟨w, hw⟩
 
 /-- The point set of the inverse image of a subfunctor is the preimage of its point set. -/
@@ -258,7 +260,7 @@ theorem subspaceOfOpens_preimage_yoneda_map (m : W ⟶ V)
     range_pointsMap_subspaceOfOpens, ← Set.preimage_comp,
     pointsToScheme_comp_pointsMap_yoneda, Set.preimage_comp,
     Set.image_preimage_eq _ (surjective_pointsToScheme B S hS W),
-    Set.image_preimage_eq _ (surjective_pointsToScheme B S hS W), Scheme.Hom.coe_preimage]
+    Set.image_preimage_eq _ (surjective_pointsToScheme B S hS W), AlgebraicGeometry.Scheme.Hom.coe_preimage]
 
 end Charts
 
@@ -296,7 +298,7 @@ underlying morphism of schemes is locally of finite type, the induced morphism o
 presheaves is quasi-finite at a point exactly when the morphism of schemes is quasi-finite at the
 corresponding scheme point. -/
 theorem isQuasiFiniteAt_yoneda_map_iff {V W : BigFppfOver B S hS} (k : W ⟶ V)
-    [LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k)]
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k)]
     (x : points B S hS (yoneda.obj W)) :
     IsQuasiFiniteAt B S hS (yoneda.map k) x ↔
       ((BigFppfOver.toScheme B S hS).map k).QuasiFiniteAt (pointsToScheme B S hS W x) := by
@@ -313,7 +315,7 @@ underlying morphism of schemes is locally of finite type, the quasi-finite locus
 morphism of represented presheaves is the open subspace cut out by Mathlib's
 `AlgebraicGeometry.Scheme.Hom.quasiFiniteLocus`. -/
 theorem quasiFiniteLocusSubspace_yoneda_map {V W : BigFppfOver B S hS} (k : W ⟶ V)
-    [LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k)] :
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k)] :
     quasiFiniteLocusSubspace B S hS (yoneda.map k) =
       subspaceOfOpens B S hS W ((BigFppfOver.toScheme B S hS).map k).quasiFiniteLocus :=
   congrArg (openSubspaceOfPoints B S hS (yoneda.obj W))
@@ -358,3 +360,4 @@ end FromPreimage
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -287,7 +287,7 @@ maximal ideal `𝔪` of `R`, every module over the localization `R_𝔪` has pro
 Taking `∃ n` on both sides gives the source's statement that `R` has finite global dimension iff
 the global dimensions of the `R_𝔪` are bounded. -/
 @[stacks 00O9]
-public theorem Ring.forall_hasProjectiveDimensionLE_iff_forall_isLocalization_maximal
+public theorem _root_.Stacks.Ring.forall_hasProjectiveDimensionLE_iff_forall_isLocalization_maximal
     {R : Type u} [CommRing R] [IsNoetherianRing R] (n : ℕ)
     (Rₘ : (𝔪 : Ideal R) → [𝔪.IsMaximal] → Type v)
     [∀ (𝔪 : Ideal R) [𝔪.IsMaximal], CommRing (Rₘ 𝔪)]

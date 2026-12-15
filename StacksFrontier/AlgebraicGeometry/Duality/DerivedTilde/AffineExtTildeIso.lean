@@ -72,9 +72,10 @@ requires that priority of its importers.
 * [Stacks Project, Tag 0A63](https://stacks.math.columbia.edu/tag/0A63)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
@@ -118,6 +119,7 @@ def derivedHomAdjunctionHomObjCompare (A : Type u) [CommRing A]
 end StacksDraft.DerivedHom
 
 namespace AlgebraicGeometry.AffineExt
+open scoped _root_.AlgebraicGeometry
 
 -- Standard model only: `StacksDraft.DerivedHom.derivedHomAdjunction`,
 --   `AlgebraicGeometry.AffineExt.cohomologySheaf`.
@@ -137,12 +139,12 @@ def cohomologySheafIsoTilde (R : CommRingCat.{u}) (K L : DerivedCategory (Module
     (hK : StacksDraft.PseudoCoherence.IsPseudoCoherent K)
     (hL : (DerivedCategory.TStructure.t).plus L) (n : ℤ) :
     cohomologySheaf R K L n ≅
-      (tilde.functor R).obj
+      (AlgebraicGeometry.tilde.functor R).obj
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) n).obj
           ((StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).hom.obj (Opposite.op K, L))) :=
   (DerivedCategory.homologyFunctor _ n).mapIso
       (affinePseudoCoherentDerivedSheafHomIso R K L hK hL) ≪≫
-    (StacksDraft.DerivedCategoryHomology.mapDerivedCategoryHomologyIso (tilde.functor R) n).app
+    (StacksDraft.DerivedCategoryHomology.mapDerivedCategoryHomologyIso (AlgebraicGeometry.tilde.functor R) n).app
       ((StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).hom.obj (Opposite.op K, L))
 
 /-- **The cohomology sheaves of `R𝓗om(K̃, L̃)` on `Spec R` are the sheafified `Ext` modules**, as
@@ -153,7 +155,7 @@ theorem nonempty_cohomologySheaf_iso_tilde (R : CommRingCat.{u})
     (hK : StacksDraft.PseudoCoherence.IsPseudoCoherent K)
     (hL : (DerivedCategory.TStructure.t).plus L) (n : ℤ) :
     Nonempty (AlgebraicGeometry.AffineExt.cohomologySheaf R K L n ≅
-      (tilde.functor R).obj
+      (AlgebraicGeometry.tilde.functor R).obj
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) n).obj
           ((StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).hom.obj (Opposite.op K, L)))) :=
   ⟨cohomologySheafIsoTilde R K L hK hL n⟩
@@ -180,3 +182,4 @@ def extLinearEquivHomologyDerivedHom (R : CommRingCat.{u})
 end AlgebraicGeometry.AffineExt
 
 end
+end Stacks

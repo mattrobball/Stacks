@@ -17,9 +17,10 @@ the algebra in the proof of Stacks 0DK7: Stacks 0DJF for `B → B'`, then Stacks
 `A → R'`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing StacksDraft.TorAmplitude
+open _root_.CategoryTheory _root_.IsLocalRing StacksDraft.TorAmplitude
 
 universe u v
 
@@ -37,7 +38,7 @@ flat base change.**  If `R'` is the strict henselization of `A` in a henselizati
 complex `P` of `B`-modules has Tor amplitude in `[a, b]` over `A` exactly when `P ⊗_B B'` has
 Tor amplitude in `[a, b]` over `R'`. -/
 theorem hasTorAmplitudeCanonical_restrictScalars_iff_extendScalars_of_henselizationTower
-    (H : HenselizationTower A κ) (e : H.strictHenselization ≃+* R')
+    (H : IsLocalRing.HenselizationTower A κ) (e : H.strictHenselization ≃+* R')
     (α : A →+* B) (β : B →+* B') (hβ : β.FaithfullyFlat) (γ : R' →+* B')
     (hcomm : γ.comp (e.toRingHom.comp (algebraMap A H.strictHenselization)) = β.comp α)
     (P : CochainComplex (ModuleCat.{u} B) ℤ) (a b : ℤ) :
@@ -79,3 +80,4 @@ theorem hasTorAmplitudeCanonical_restrictScalars_iff_extendScalars_of_henselizat
 end StacksDraft.TorAmplitude
 
 end
+end Stacks

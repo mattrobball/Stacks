@@ -28,16 +28,18 @@ presentation, and it is quasi-coherent.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FibredSite.hasWeakSheafify_associatedTopology
   FibredSite.wEqualsLocallyBijective_associatedTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (U : BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (U : BigFppfOver B S hS)
 
 local notation "𝒪[" Y "]" => AlgebraicStacks.fppfStructureRingSheaf _ _ _ Y
 
@@ -60,7 +62,7 @@ small. -/
 instance hasSheafify_schemeStack :
     HasSheafify (AlgebraicStacks.fppfSiteTopology B S hS (schemeStack.{u, w} B S hS U))
       AddCommGrpCat.{u} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} _
 
 /-- **`(A^{(ι)})~ ≅ 𝒪_U^{(ι)}`**: `M ↦ M~` carries free modules to free sheaves of modules. -/
 noncomputable def tildeFinsupp (ι : Type u) :
@@ -110,8 +112,9 @@ noncomputable def tildePresentation {M : Type u} [AddCommGroup M] [Module (schem
 variable {U} in
 /-- **`M~` is quasi-coherent** for every module `M` over the global functions of `U`. -/
 theorem isQuasicoherentOnSite_tilde (M : ModuleCat.{u} (schemeGlobalRing U)) :
-    ((tildeFunctor.{u, w} U).obj M).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((tildeFunctor.{u, w} U).obj M)) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_presentation
     (tildePresentation (M := M) Set.univ (by simp) _ (Submodule.span_eq _))
 
 end AlgebraicGeometry.Stack
+end Stacks

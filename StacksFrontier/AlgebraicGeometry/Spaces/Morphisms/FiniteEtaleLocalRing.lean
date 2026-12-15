@@ -56,13 +56,15 @@ under composition with a surjection.
 * [Stacks Project, Tag 05WR](https://stacks.math.columbia.edu/tag/05WR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The map of strict henselizations along a finite ring map -/
 
@@ -70,16 +72,16 @@ namespace AlgebraicGeometry
 residue field, with separably closed residue field, and the structure map is local. -/
 private theorem strictHenselization_properties {R K : Type u} [CommRing R] [IsLocalRing R]
     [Field K] [Algebra (ResidueField R) K] [IsSepClosure (ResidueField R) K]
-    (T : HenselizationTower R K) :
+    (T : IsLocalRing.HenselizationTower R K) :
     ∃ _ : IsLocalHom (algebraMap R T.strictHenselization),
       letI : Algebra (ResidueField R) (ResidueField T.strictHenselization) :=
         ResidueField.instAlgebra
-      IsHenselization R (ResidueField T.strictHenselization) T.strictHenselization ∧
+      IsLocalRing.IsHenselization R (ResidueField T.strictHenselization) T.strictHenselization ∧
         IsSepClosure (ResidueField R) (ResidueField T.strictHenselization) := by
   have : IsLocalHom (algebraMap R T.strictHenselization) := by
     rw [IsScalarTower.algebraMap_eq R T.henselization T.strictHenselization]
     infer_instance
-  obtain ⟨k, hk, hsep, he⟩ := IsHenselization.exists_residueFieldAlgebra
+  obtain ⟨k, hk, hsep, he⟩ := IsLocalRing.IsHenselization.exists_residueFieldAlgebra
     (R := R) (L := K) (Rh := T.strictHenselization)
   let k₀ : Algebra (ResidueField R) (ResidueField T.strictHenselization) :=
     ResidueField.instAlgebra
@@ -105,7 +107,7 @@ private theorem finite_of_henselizationTower_square
     [IsLocalization.AtPrime Rp p] [IsLocalization.AtPrime Aq q]
     [Algebra (ResidueField Rp) K] [IsSepClosure (ResidueField Rp) K]
     [Algebra (ResidueField Aq) L] [IsSepClosure (ResidueField Aq) L]
-    (T : HenselizationTower Rp K) (N : HenselizationTower Aq L)
+    (T : IsLocalRing.HenselizationTower Rp K) (N : IsLocalRing.HenselizationTower Aq L)
     (ψ : T.strictHenselization →+* N.strictHenselization) [IsLocalHom ψ]
     (hψ : ∀ r : R, ψ (algebraMap Rp T.strictHenselization (algebraMap R Rp r)) =
       algebraMap Aq N.strictHenselization (algebraMap A Aq (algebraMap R A r))) :
@@ -128,7 +130,7 @@ private theorem finite_of_henselizationTower_square
   let : Algebra (ResidueField Aq) (ResidueField N.strictHenselization) := ResidueField.instAlgebra
   obtain ⟨_, _⟩ := hT
   obtain ⟨_, _⟩ := hN
-  exact (IsHenselization.finite_and_isPurelyInseparable_of_quasiFiniteAt
+  exact (IsLocalRing.IsHenselization.finite_and_isPurelyInseparable_of_quasiFiniteAt
     (Rp := Rp) (Sq := Aq) (Rsh := T.strictHenselization)
     (Ssh := N.strictHenselization) p q).1
 
@@ -141,14 +143,14 @@ morphism being finite says exactly that the global sections upstairs are a finit
 `AlgebraicGeometry.finite_of_henselizationTower_square` applies; the germ condition pins the
 homomorphism down because the germs of global sections of an affine scheme generate the local
 ring. -/
-private theorem finite_of_strictHenselization_germs {Z W : Scheme.{u}} [IsAffine Z] [IsAffine W]
-    (k : Z ⟶ W) [IsFinite k] (z : Z) (w : W) (hzw : k z = w) {K L : Type u} [Field K]
+private theorem finite_of_strictHenselization_germs {Z W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z] [AlgebraicGeometry.IsAffine W]
+    (k : Z ⟶ W) [AlgebraicGeometry.IsFinite k] (z : Z) (w : W) (hzw : k z = w) {K L : Type u} [Field K]
     [Algebra (ResidueField (W.presheaf.stalk w)) K]
     [IsSepClosure (ResidueField (W.presheaf.stalk w)) K] [Field L]
     [Algebra (ResidueField (Z.presheaf.stalk z)) L]
     [IsSepClosure (ResidueField (Z.presheaf.stalk z)) L]
-    (T : HenselizationTower (W.presheaf.stalk w) K)
-    (N : HenselizationTower (Z.presheaf.stalk z) L) {C D : Type*} [CommRing C] [CommRing D]
+    (T : IsLocalRing.HenselizationTower (W.presheaf.stalk w) K)
+    (N : IsLocalRing.HenselizationTower (Z.presheaf.stalk z) L) {C D : Type*} [CommRing C] [CommRing D]
     (eW : T.strictHenselization ≃+* C) (eZ : N.strictHenselization ≃+* D) (φ : C →+* D)
     (hφ : IsLocalHom φ)
     (hc : ∀ a : Γ(W, ⊤),
@@ -169,17 +171,17 @@ private theorem finite_of_strictHenselization_germs {Z W : Scheme.{u}} [IsAffine
     TopCat.Presheaf.algebra_section_stalk Z.presheaf (⟨z, trivial⟩ : (⊤ : Z.Opens))
   let : Algebra Γ(W, ⊤) Γ(Z, ⊤) := k.appTop.hom.toAlgebra
   have hfin : Module.Finite Γ(W, ⊤) Γ(Z, ⊤) := k.finite_appTop
-  set p := ((isAffineOpen_top W).primeIdealOf (⟨k z, trivial⟩ : (⊤ : W.Opens))).asIdeal
-  set q := ((isAffineOpen_top Z).primeIdealOf (⟨z, trivial⟩ : (⊤ : Z.Opens))).asIdeal
+  set p := ((AlgebraicGeometry.isAffineOpen_top W).primeIdealOf (⟨k z, trivial⟩ : (⊤ : W.Opens))).asIdeal
+  set q := ((AlgebraicGeometry.isAffineOpen_top Z).primeIdealOf (⟨z, trivial⟩ : (⊤ : Z.Opens))).asIdeal
   have : IsLocalization.AtPrime (W.presheaf.stalk (k z)) p :=
-    (isAffineOpen_top W).isLocalization_stalk (⟨k z, trivial⟩ : (⊤ : W.Opens))
+    (AlgebraicGeometry.isAffineOpen_top W).isLocalization_stalk (⟨k z, trivial⟩ : (⊤ : W.Opens))
   have : IsLocalization.AtPrime (Z.presheaf.stalk z) q :=
-    (isAffineOpen_top Z).isLocalization_stalk (⟨z, trivial⟩ : (⊤ : Z.Opens))
+    (AlgebraicGeometry.isAffineOpen_top Z).isLocalization_stalk (⟨z, trivial⟩ : (⊤ : Z.Opens))
   have : q.LiesOver p := ⟨by
     change p = Ideal.comap k.appTop.hom q
-    have he := IsAffineOpen.comap_primeIdealOf_appLE (f := k) (⊤ : W.Opens)
-      (isAffineOpen_top W) (⊤ : Z.Opens) (isAffineOpen_top Z) le_top (Set.mem_univ z)
-    simpa [p, q, Scheme.Hom.appTop, Scheme.Hom.app_eq_appLE] using
+    have he := AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE (f := k) (⊤ : W.Opens)
+      (AlgebraicGeometry.isAffineOpen_top W) (⊤ : Z.Opens) (AlgebraicGeometry.isAffineOpen_top Z) le_top (Set.mem_univ z)
+    simpa [p, q, AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.app_eq_appLE] using
       (congrArg PrimeSpectrum.asIdeal he).symm⟩
   have hψfin : ψ.Finite := by
     refine finite_of_henselizationTower_square p q T N ψ fun r => ?_
@@ -196,7 +198,7 @@ private theorem finite_of_strictHenselization_germs {Z W : Scheme.{u}} [IsAffine
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### A finite affine chart square over a finite morphism -/
@@ -215,7 +217,7 @@ theorem exists_compatible_finite_affine_chart_square (hY : IsAlgebraicSpace B S 
     ∃ (U : SmallEtaleNeighborhood x) (V : SmallEtaleNeighborhood (geometricPointMap f x))
       (g : U.chart.obj.left ⟶ V.chart.obj.left),
       U.chart.obj.hom ≫ f = yoneda.map g ≫ V.chart.obj.hom ∧ U.point ≫ g = V.point ∧
-      IsAffine (chartScheme U.chart) ∧ IsAffine (chartScheme V.chart) ∧
+      AlgebraicGeometry.IsAffine (chartScheme U.chart) ∧ AlgebraicGeometry.IsAffine (chartScheme V.chart) ∧
       _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map g) := by
   obtain ⟨N⟩ := nonempty_smallEtaleNeighborhood hY (geometricPointMap f x)
   obtain ⟨V, hV⟩ := exists_affine_smallEtaleNeighborhood N
@@ -236,10 +238,10 @@ theorem exists_compatible_finite_affine_chart_square (hY : IsAlgebraicSpace B S 
     exact h1.symm.trans ((congrArg yonedaEquiv he).trans (yonedaEquiv.apply_symm_apply _))
   have hr₂ : r ≫ g = V.point :=
     yoneda.map_injective (by rw [yoneda.map_comp, hr]; exact hsq.lift_snd _ _ hw)
-  let : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  let : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
-  have ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a :=
     MorphismProperty.of_isPullback hsq.flip V.chart.property
   exact ⟨⟨⟨CostructuredArrow.mk a, ha⟩, r, hr₁⟩, V, g, hsq.w, hr₂, hU, hV, hg⟩
@@ -262,8 +264,8 @@ theorem finite_etaleLocalRingMap (hX : IsAlgebraicSpace B S hS X)
     (etaleLocalRingMap hX f x).Finite := by
   obtain ⟨U, V, g, hcomm, hpoint, hUaffine, hVaffine, hgfinite⟩ :=
     exists_compatible_finite_affine_chart_square hY f hf x
-  have : IsAffine (chartScheme U.chart) := hUaffine
-  have : IsAffine (chartScheme V.chart) := hVaffine
+  have : AlgebraicGeometry.IsAffine (chartScheme U.chart) := hUaffine
+  have : AlgebraicGeometry.IsAffine (chartScheme V.chart) := hVaffine
   set k : chartScheme U.chart ⟶ chartScheme V.chart :=
     (BigFppfOver.toScheme B S hS).map g
   have : _root_.AlgebraicGeometry.IsFinite k := hgfinite
@@ -273,10 +275,10 @@ theorem finite_etaleLocalRingMap (hX : IsAlgebraicSpace B S hS X)
     congrArg (fun m ↦ ((BigFppfOver.toScheme B S hS).map m)
       (show (BigFppfOver.toScheme B S hS).obj x.val.siteObject from
         closedPoint x.val.carrier)) hpoint
-  set TV := henselizationTower ((chartScheme V.chart).presheaf.stalk v)
+  set TV := IsLocalRing.henselizationTower ((chartScheme V.chart).presheaf.stalk v)
     (separableClosure (ResidueField ((chartScheme V.chart).presheaf.stalk v))
       (chartGeometricPoint V).residueField)
-  set TU := henselizationTower ((chartScheme U.chart).presheaf.stalk u)
+  set TU := IsLocalRing.henselizationTower ((chartScheme U.chart).presheaf.stalk u)
     (separableClosure (ResidueField ((chartScheme U.chart).presheaf.stalk u))
       (chartGeometricPoint U).residueField)
   refine finite_of_strictHenselization_germs k u v huv TV TU
@@ -290,15 +292,16 @@ theorem finite_etaleLocalRingMap (hX : IsAlgebraicSpace B S hS X)
           (etaleLocalRingGerm B S hS Y (geometricPointMap f x) (Opposite.op V) a) :=
       congrArg _ (strictHenselizationEquivEtaleLocalRing_germ hY V
         (bigEtaleSiteOfFppfSite B) V.chart.obj.left.left.property TV a)
-    _ = etaleLocalRingGerm B S hS X x (Opposite.op U) ((Scheme.Γ.map k.op).hom a) :=
+    _ = etaleLocalRingGerm B S hS X x (Opposite.op U) ((AlgebraicGeometry.Scheme.Γ.map k.op).hom a) :=
       (congrArg (fun m ↦ m a)
         (etaleLocalRingMap_isEtaleLocalRingMap hX f x U V g hcomm hpoint)).symm
     _ = _ := (strictHenselizationEquivEtaleLocalRing_germ hX U
       (bigEtaleSiteOfFppfSite B) U.chart.obj.left.left.property TU
-      ((Scheme.Γ.map k.op).hom a)).symm
+      ((AlgebraicGeometry.Scheme.Γ.map k.op).hom a)).symm
 
 end Space
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -68,15 +68,17 @@ and Stacks 041X.
 * [Stacks Project, Tag 0DFQ](https://stacks.math.columbia.edu/tag/0DFQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of algebraic spaces over `S` is an isomorphism exactly when it is an open
 immersion (**Stacks 02YU**, part (1)) and surjective on the point sets of Stacks 03BU.
@@ -140,3 +142,4 @@ instance isomorphisms_isLocalAtTarget_fppf :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

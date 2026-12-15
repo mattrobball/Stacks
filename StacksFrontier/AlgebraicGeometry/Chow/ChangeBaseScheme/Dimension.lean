@@ -146,25 +146,25 @@ of the image is integral of delta-dimension the relative dimension of that image
 applies to it. -/
 private theorem relativeDimension_baseChange_genericPoint (B : FlatBaseChangeSituation.{u})
     {Y : Scheme.{u}} (h : Y ⟶ B.base.S) [LocallyOfFiniteType h]
-    (y' : (pullback h B.g : Scheme.{u}))
-    (hy' : y' ∈ genericPoints (pullback h B.g : Scheme.{u})) :
+    (y' : (Limits.pullback h B.g : Scheme.{u}))
+    (hy' : y' ∈ genericPoints (Limits.pullback h B.g : Scheme.{u})) :
     relativeDimension B.baseChange.dimensionFunction (pullback.snd h B.g) y' =
       relativeDimension B.base.dimensionFunction h ((pullback.fst h B.g) y') + B.c := by
-  set p : (pullback h B.g : Scheme.{u}) ⟶ Y := pullback.fst h B.g with hp
+  set p : (Limits.pullback h B.g : Scheme.{u}) ⟶ Y := pullback.fst h B.g with hp
   set y : Y := p y' with hy
   set I : Y.IdealSheafData := integralComponentAt y with hI
-  have _ : IsIntegral I.subscheme := isIntegral_integralComponentAt y
+  have _ : AlgebraicGeometry.IsIntegral I.subscheme := isIntegral_integralComponentAt y
   have hrange : y' ∈ Set.range (I.comap p).subschemeι := by
     rw [Scheme.IdealSheafData.range_subschemeι]
     rw [Scheme.IdealSheafData.support_comap]
     exact mem_support_integralComponentAt (p y')
   obtain ⟨w, hw⟩ := hrange
   have hwgen : w ∈ genericPoints (I.comap p).subscheme :=
-    genericPoints_preimage_of_isClosedImmersion (I.comap p).subschemeι (by rw [hw]; exact hy')
-  set Z : Scheme.{u} := pullback (I.subschemeι ≫ h) B.g with hZ
+    AlgebraicGeometry.genericPoints_preimage_of_isClosedImmersion (I.comap p).subschemeι (by rw [hw]; exact hy')
+  set Z : Scheme.{u} := Limits.pullback (I.subschemeι ≫ h) B.g with hZ
   set e : (I.comap p).subscheme ≅ Z := I.comapIso p ≪≫ pullbackSymmetry _ _ ≪≫
     pullbackRightPullbackFstIso h B.g I.subschemeι with he
-  set j : Z ⟶ (pullback h B.g : Scheme.{u}) := e.inv ≫ (I.comap p).subschemeι with hj
+  set j : Z ⟶ (Limits.pullback h B.g : Scheme.{u}) := e.inv ≫ (I.comap p).subschemeι with hj
   have _ : IsClosedImmersion j := by rw [hj]; infer_instance
   have hjsnd : j ≫ pullback.snd h B.g = pullback.snd (I.subschemeι ≫ h) B.g := by
     simp only [hj, he, Iso.trans_inv, Category.assoc,
@@ -215,7 +215,7 @@ private theorem relativeDimension_baseChange_le_of_mem_range (B : FlatBaseChange
     {X Z : Scheme.{u}} (f : X ⟶ B.base.S) [LocallyOfFiniteType f] (i : Z ⟶ X)
     [IsClosedImmersion i] {k : ℤ}
     (hZ : schemeDeltaDimension B.base (i ≫ f) ≤ (k : EInt))
-    (x' : (pullback f B.g : Scheme.{u}))
+    (x' : (Limits.pullback f B.g : Scheme.{u}))
     (hx' : (pullback.fst f B.g) x' ∈ Set.range i) :
     relativeDimension B.baseChange.dimensionFunction (pullback.snd f B.g) x' ≤ k + B.c := by
   obtain ⟨w, hw⟩ : x' ∈ Set.range (pullback.snd i (pullback.fst f B.g)) := by
@@ -252,7 +252,7 @@ theorem schemeDeltaDimension_baseChange_closedSubscheme_le (B : FlatBaseChangeSi
     (pullback.snd i (pullback.fst f B.g)) fun w =>
       relativeDimension_baseChange_le_of_mem_range B f i hZ _
         ⟨pullback.fst i (pullback.fst f B.g) w,
-          congrArg (fun m : pullback i (pullback.fst f B.g) ⟶ X => m w) pullback.condition⟩
+          congrArg (fun m : Limits.pullback i (pullback.fst f B.g) ⟶ X => m w) pullback.condition⟩
 
 /-- **Stacks 0FVI, part (2), dimension bound.** In the flat base-change situation of Stacks
 0FVG, if a coherent sheaf on `X` has support of delta-dimension at most `k`, then the support of
@@ -263,18 +263,18 @@ for the reduced support bounds the relative dimension there. -/
 @[stacks 0FVI "part (2): support dimension bound"]
 theorem schemeDeltaDimension_baseChange_support_le (B : FlatBaseChangeSituation.{u})
     {X : Scheme.{u}} (f : X ⟶ B.base.S) [LocallyOfFiniteType f] (F : X.Modules)
-    [F.IsCoherent] {k : ℤ}
+    [(Root.SheafOfModules.IsCoherent F)] {k : ℤ}
     (hFk : schemeDeltaDimension B.base ((reducedSupport F).subschemeι ≫ f) ≤ (k : EInt)) :
-    letI : IsLocallyNoetherian (pullback f B.g : Scheme.{u}) :=
+    letI : IsLocallyNoetherian (Limits.pullback f B.g : Scheme.{u}) :=
       LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f B.g)
-    letI : ((Scheme.Modules.pullback (pullback.fst f B.g)).obj F).IsCoherent :=
+    letI : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (pullback.fst f B.g)).obj F)) :=
       AlgebraicGeometry.isCoherent_pullback (pullback.fst f B.g) F
     schemeDeltaDimension B.baseChange
         ((reducedSupport ((Scheme.Modules.pullback (pullback.fst f B.g)).obj F)).subschemeι ≫
           pullback.snd f B.g) ≤ ((k + B.c : ℤ) : EInt) := by
-  have _ : IsLocallyNoetherian (pullback f B.g : Scheme.{u}) :=
+  have _ : IsLocallyNoetherian (Limits.pullback f B.g : Scheme.{u}) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f B.g)
-  have _ : ((Scheme.Modules.pullback (pullback.fst f B.g)).obj F).IsCoherent :=
+  have _ : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (pullback.fst f B.g)).obj F)) :=
     AlgebraicGeometry.isCoherent_pullback (pullback.fst f B.g) F
   have _ : F.IsFiniteType := isFiniteType_of_isCoherent F
   refine schemeDeltaDimension_le_of_forall_relativeDimension_le B.baseChange
@@ -295,10 +295,10 @@ the reduced closure of its image, an integral closed subscheme whose delta-dimen
 that relative dimension. -/
 private theorem relativeDimension_baseChange_le (B : FlatBaseChangeSituation.{u})
     {X : Scheme.{u}} (f : X ⟶ B.base.S) [LocallyOfFiniteType f]
-    (x' : (pullback f B.g : Scheme.{u})) :
+    (x' : (Limits.pullback f B.g : Scheme.{u})) :
     relativeDimension B.baseChange.dimensionFunction (pullback.snd f B.g) x' ≤
       relativeDimension B.base.dimensionFunction f ((pullback.fst f B.g) x') + B.c := by
-  have _ : IsIntegral (integralComponentAt ((pullback.fst f B.g) x')).subscheme :=
+  have _ : AlgebraicGeometry.IsIntegral (integralComponentAt ((pullback.fst f B.g) x')).subscheme :=
     isIntegral_integralComponentAt _
   refine relativeDimension_baseChange_le_of_mem_range B f
     (integralComponentAt ((pullback.fst f B.g) x')).subschemeι
@@ -316,22 +316,22 @@ passing to the base change adds at most `c`. This is the base-change counterpart
 which plays the same role for a flat morphism of fixed relative dimension over one base. -/
 private theorem exists_genericPoints_comap_integralComponentAt_baseChange
     (B : FlatBaseChangeSituation.{u}) {X : Scheme.{u}} (f : X ⟶ B.base.S)
-    [LocallyOfFiniteType f] (x' : (pullback f B.g : Scheme.{u}))
+    [LocallyOfFiniteType f] (x' : (Limits.pullback f B.g : Scheme.{u}))
     (hdim : relativeDimension B.baseChange.dimensionFunction (pullback.snd f B.g) x' =
       relativeDimension B.base.dimensionFunction f ((pullback.fst f B.g) x') + B.c) :
     ∃ ξ : genericPoints ((integralComponentAt ((pullback.fst f B.g) x')).comap
         (pullback.fst f B.g)).subscheme,
       ((integralComponentAt ((pullback.fst f B.g) x')).comap
         (pullback.fst f B.g)).subschemeι.base ξ.val = x' := by
-  set q : (pullback f B.g : Scheme.{u}) ⟶ X := pullback.fst f B.g
+  set q : (Limits.pullback f B.g : Scheme.{u}) ⟶ X := pullback.fst f B.g
   set x : X := q.base x'
   set I : X.IdealSheafData := integralComponentAt x
-  have hsupp : (((I.comap q)).support : Set (pullback f B.g : Scheme.{u})) =
+  have hsupp : (((I.comap q)).support : Set (Limits.pullback f B.g : Scheme.{u})) =
       q.base ⁻¹' (I.support : Set X) := by
     rw [Scheme.IdealSheafData.support_comap]
     rfl
   have hclosure : (I.support : Set X) = closure {x} := coe_support_integralComponentAt x
-  have hxmem : x' ∈ ((I.comap q).support : Set (pullback f B.g : Scheme.{u})) := by
+  have hxmem : x' ∈ ((I.comap q).support : Set (Limits.pullback f B.g : Scheme.{u})) := by
     rw [hsupp]
     exact mem_support_integralComponentAt _
   obtain ⟨ξ₀, hξ₀⟩ : ∃ z : (I.comap q).subscheme, (I.comap q).subschemeι.base z = x' := by
@@ -377,20 +377,20 @@ dimension of `x'` exceeds it by at most `c`; the two multiplicities are then
 and `M = F_x`, equal by Stacks 02M1. -/
 @[stacks 0FVI "part (2): cycle identity"]
 theorem baseChangeCyclePullback_cycleAssociatedToCoherentSheaf (B : FlatBaseChangeSituation.{u})
-    {X : Scheme.{u}} (f : X ⟶ B.base.S) [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent]
+    {X : Scheme.{u}} (f : X ⟶ B.base.S) [LocallyOfFiniteType f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (k : ℤ) (hFk : schemeDeltaDimension B.base ((reducedSupport F).subschemeι ≫ f) ≤ (k : EInt)) :
-    letI : IsLocallyNoetherian (pullback f B.g : Scheme.{u}) :=
+    letI : IsLocallyNoetherian (Limits.pullback f B.g : Scheme.{u}) :=
       LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f B.g)
-    letI : ((Scheme.Modules.pullback (pullback.fst f B.g)).obj F).IsCoherent :=
+    letI : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (pullback.fst f B.g)).obj F)) :=
       AlgebraicGeometry.isCoherent_pullback (pullback.fst f B.g) F
     baseChangeCyclePullback B f k (cycleAssociatedToCoherentSheaf B.base f F k hFk) =
       cycleAssociatedToCoherentSheaf B.baseChange (pullback.snd f B.g)
         ((Scheme.Modules.pullback (pullback.fst f B.g)).obj F) (k + B.c)
         (schemeDeltaDimension_baseChange_support_le B f F hFk) := by
   classical
-  have _ : IsLocallyNoetherian (pullback f B.g : Scheme.{u}) :=
+  have _ : IsLocallyNoetherian (Limits.pullback f B.g : Scheme.{u}) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f B.g)
-  have _ : ((Scheme.Modules.pullback (pullback.fst f B.g)).obj F).IsCoherent :=
+  have _ : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (pullback.fst f B.g)).obj F)) :=
     AlgebraicGeometry.isCoherent_pullback (pullback.fst f B.g) F
   have _ : F.IsFiniteType := isFiniteType_of_isCoherent F
   have hsupp : SheafOfModules.supp ((Scheme.Modules.pullback (pullback.fst f B.g)).obj F) =
@@ -445,8 +445,8 @@ induces an isomorphism of stalks hence preserves multiplicities; elsewhere both 
 Variant of `Stacks.Chow.cycleAssociatedToCoherentSheaf_eq_of_iso` with explicit modules and the
 isomorphism last. -/
 theorem cycleAssociatedToCoherentSheaf_eq_of_iso' (C : ChowSituation.{u})
-    {X : Scheme.{u}} (q : X ⟶ C.S) [LocallyOfFiniteType q] (F G : X.Modules) [F.IsCoherent]
-    [G.IsCoherent] (k : ℤ)
+    {X : Scheme.{u}} (q : X ⟶ C.S) [LocallyOfFiniteType q] (F G : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    [(Root.SheafOfModules.IsCoherent G)] (k : ℤ)
     (hF : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ q) ≤ (k : EInt))
     (hG : schemeDeltaDimension C ((reducedSupport G).subschemeι ≫ q) ≤ (k : EInt)) (e : F ≅ G) :
     cycleAssociatedToCoherentSheaf C q F k hF = cycleAssociatedToCoherentSheaf C q G k hG := by
@@ -473,7 +473,7 @@ noncomputable def pullbackPushforwardStructureSheafIso_of_flat {X X' Z : Scheme.
     (q : X' ⟶ X) [Flat q] (i : Z ⟶ X) [IsClosedImmersion i] :
     (Scheme.Modules.pullback q).obj ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z)) ≅
       (Scheme.Modules.pushforward (pullback.snd i q)).obj
-        (Ample.unitModule (pullback i q : Scheme.{u})) :=
+        (Ample.unitModule (Limits.pullback i q : Scheme.{u})) :=
   have : IsIso ((Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans
       (IsPullback.of_hasPullback i q).w).app (Ample.unitModule Z)) :=
     Stacks.AlgebraicGeometry.FlatBaseChangeCohomology.isIso_baseChangeNatTrans_of_flat
@@ -501,10 +501,10 @@ theorem baseChangeCyclePullback_cycleAssociatedToClosedSubscheme (B : FlatBaseCh
       cycleAssociatedToClosedSubscheme B.baseChange (pullback.snd f B.g)
         (pullback.snd i (pullback.fst f B.g)) (k + B.c) := by
   let _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let _ : IsLocallyNoetherian (pullback f B.g : Scheme.{u}) :=
+  let _ : IsLocallyNoetherian (Limits.pullback f B.g : Scheme.{u}) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f B.g)
-  let _ : ((Scheme.Modules.pullback (pullback.fst f B.g)).obj
-      ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z))).IsCoherent :=
+  let _ : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (pullback.fst f B.g)).obj
+      ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z)))) :=
     AlgebraicGeometry.isCoherent_pullback (pullback.fst f B.g)
       ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z))
   have hZ' := schemeDeltaDimension_baseChange_closedSubscheme_le B f i hZ

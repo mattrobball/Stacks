@@ -120,15 +120,17 @@ isomorphism is being inverted at that step.
   is the second arrow.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Z Bb : AlgebraicSpaces B S hS}
 
 /-- **The conormal module of an immersion is `i^*𝓘_i`.**  For an immersion `i : Z ⟶ X` of
@@ -188,3 +190,4 @@ theorem conormalSequenceFirstMapOfImmersion_comp_pullbackDifferentialsMap_eq_zer
 end AlgebraicGeometry.Space
 
 end
+end Stacks

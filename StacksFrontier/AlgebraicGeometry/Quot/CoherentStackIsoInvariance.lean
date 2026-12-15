@@ -39,17 +39,19 @@ comparison of the two base changes replaced by `e_T`.
 * [Stacks Project, Tag 08LP](https://stacks.math.columbia.edu/tag/08LP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The base change `X_T` of `f : X ⟶ Y` along a test scheme is a fibre product. -/
 theorem isPullback_baseChangeSpace {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
@@ -211,10 +213,10 @@ the comparison of modules conjugated by the comparison of base changes. -/
 def isoHom {A A' : CoherentObject (isoSituation D f' hf')} (m : CoherentHom A A') :
     CoherentHom (isoObject hf' e he hst A) (isoObject hf' e he hst A') where
   base := m.base
-  fibre := Functor.conjFibre (isoModuleSquare e he m.base) m.fibre
+  fibre := CategoryTheory.Functor.conjFibre (isoModuleSquare e he m.base) m.fibre
   isIso_fibre := by
     have := m.isIso_fibre
-    exact Functor.isIso_conjFibre (isoModuleSquare e he m.base) m.fibre
+    exact CategoryTheory.Functor.isIso_conjFibre (isoModuleSquare e he m.base) m.fibre
 
 /-- The transported morphism has the same base map. -/
 @[simp]
@@ -224,7 +226,7 @@ theorem isoHom_base {A A' : CoherentObject (isoSituation D f' hf')} (m : Coheren
 
 /-- The module map of the transported morphism is the conjugate by `isoModuleSquare`. -/
 theorem isoHom_fibre {A A' : CoherentObject (isoSituation D f' hf')} (m : CoherentHom A A') :
-    (isoHom hf' e he hst m).fibre = Functor.conjFibre (isoModuleSquare e he m.base) m.fibre :=
+    (isoHom hf' e he hst m).fibre = CategoryTheory.Functor.conjFibre (isoModuleSquare e he m.base) m.fibre :=
   rfl
 
 /-- The unit comparison of `D` at the test scheme of a transported object is that at the original
@@ -244,9 +246,9 @@ theorem isoHom_id (A : CoherentObject (isoSituation D f' hf')) :
     exact HEq.rfl
   refine coherentHom_eq_of_heq rfl ?_
   refine HEq.trans (heq_of_eq ((isoHom_fibre hf' e he hst (CoherentHom.id hc A)).trans
-      ((congrArg (Functor.conjFibre (isoModuleSquare e he (𝟙 A.T)))
+      ((congrArg (CategoryTheory.Functor.conjFibre (isoModuleSquare e he (𝟙 A.T)))
           (CoherentHom.id_fibre hc A)).trans
-        (Functor.conjFibre_id (isoModuleSquare e he (𝟙 A.T))
+        (CategoryTheory.Functor.conjFibre_id (isoModuleSquare e he (𝟙 A.T))
           ((isoSituation D f' hf').idComparison hc A.T)
           (D.idComparison hc A.T)
           (isoModuleSquare_id hf' e he hc A.T) A.F)))) ?_
@@ -259,12 +261,12 @@ theorem isoHom_comp {A A' A'' : CoherentObject (isoSituation D f' hf')} (m : Coh
     isoHom hf' e he hst (m.comp n) = (isoHom hf' e he hst m).comp (isoHom hf' e he hst n) := by
   refine coherentHom_eq_of_heq rfl (heq_of_eq ?_)
   refine (isoHom_fibre hf' e he hst (m.comp n)).trans ?_
-  refine (congrArg (Functor.conjFibre (isoModuleSquare e he (m.base ≫ n.base)))
+  refine (congrArg (CategoryTheory.Functor.conjFibre (isoModuleSquare e he (m.base ≫ n.base)))
     (CoherentHom.comp_fibre m n)).trans ?_
-  refine (congrArg (fun σ => Functor.conjFibre σ
-      (Functor.fibreComp ((isoSituation D f' hf').compComparison m.base n.base) m.fibre n.fibre))
+  refine (congrArg (fun σ => CategoryTheory.Functor.conjFibre σ
+      (CategoryTheory.Functor.fibreComp ((isoSituation D f' hf').compComparison m.base n.base) m.fibre n.fibre))
     (isoModuleSquare_comp_eq e he m.base n.base)).trans ?_
-  refine (Functor.conjFibre_fibreComp ((isoSituation D f' hf').compComparison m.base n.base)
+  refine (CategoryTheory.Functor.conjFibre_fibreComp ((isoSituation D f' hf').compComparison m.base n.base)
     (D.compComparison m.base n.base)
     (isoModuleSquare e he m.base) (isoModuleSquare e he n.base) _
     (modulePullbackSquare_comp hc
@@ -274,10 +276,10 @@ theorem isoHom_comp {A A' A'' : CoherentObject (isoSituation D f' hf')} (m : Coh
       (isoSpaceIso_inv_naturality e he n.base) rfl
       (isoSpaceIso_inv_naturality e he (m.base ≫ n.base)))
     m.fibre n.fibre).trans ?_
-  refine (congrArg (fun a => Functor.fibreComp (D.compComparison m.base n.base) a
-      (Functor.conjFibre (isoModuleSquare e he n.base) n.fibre))
+  refine (congrArg (fun a => CategoryTheory.Functor.fibreComp (D.compComparison m.base n.base) a
+      (CategoryTheory.Functor.conjFibre (isoModuleSquare e he n.base) n.fibre))
     (isoHom_fibre hf' e he hst m).symm).trans ?_
-  refine (congrArg (fun b => Functor.fibreComp (D.compComparison m.base n.base)
+  refine (congrArg (fun b => CategoryTheory.Functor.fibreComp (D.compComparison m.base n.base)
       (isoHom hf' e he hst m).fibre b)
     (isoHom_fibre hf' e he hst n).symm).trans ?_
   exact (CoherentHom.comp_fibre (isoHom hf' e he hst m) (isoHom hf' e he hst n)).symm
@@ -287,7 +289,7 @@ theorem isoHom_comp {A A' A'' : CoherentObject (isoSituation D f' hf')} (m : Coh
 /-- **The functor `Coh_{X'/Y} ⥤ Coh_{X/Y}`** of the comparison `X'_T ≅ X_T`. -/
 def isoFunctor (cd : CoherentCategoryData hc D)
     (cd' : CoherentCategoryData hc (isoSituation D f' hf')) :
-    @Functor (CoherentObject (isoSituation D f' hf')) cd'.category (CoherentObject D)
+    @CategoryTheory.Functor (CoherentObject (isoSituation D f' hf')) cd'.category (CoherentObject D)
       cd.category :=
   letI : Category.{u + 1} (CoherentObject (isoSituation D f' hf')) := cd'.category
   letI : Category.{u + 1} (CoherentObject D) := cd.category
@@ -342,7 +344,7 @@ theorem isoHom_injective {A A' : CoherentObject (isoSituation D f' hf')} :
   change mb = nb at hb
   subst hb
   refine coherentHom_eq_of_heq rfl (heq_of_eq ?_)
-  refine Functor.conjFibre_injective (isoModuleSquare e he mb)
+  refine CategoryTheory.Functor.conjFibre_injective (isoModuleSquare e he mb)
     (fullyFaithful_modulePullback_isoSpaceIso e he hc A.T) ?_
   have hmid : (isoHom hf' e he hst (⟨mb, mf, mi⟩ : CoherentHom A A')).fibre =
       (isoHom hf' e he hst (⟨mb, nf, ni⟩ : CoherentHom A A')).fibre :=
@@ -357,11 +359,11 @@ theorem exists_isoHom {A A' : CoherentObject (isoSituation D f' hf')}
     ∃ k : CoherentHom A A', isoHom hf' e he hst k = m := by
   obtain ⟨mb, mf, mi⟩ := m
   have hE := fullyFaithful_modulePullback_isoSpaceIso e he hc A.T
-  refine ⟨⟨mb, Functor.conjFibreInv (isoModuleSquare e he mb) hE mf,
-    Functor.isIso_conjFibreInv (isoModuleSquare e he mb) hE mf mi⟩, ?_⟩
+  refine ⟨⟨mb, CategoryTheory.Functor.conjFibreInv (isoModuleSquare e he mb) hE mf,
+    CategoryTheory.Functor.isIso_conjFibreInv (isoModuleSquare e he mb) hE mf mi⟩, ?_⟩
   refine coherentHom_eq_of_heq rfl (heq_of_eq ?_)
   refine (isoHom_fibre hf' e he hst _).trans ?_
-  exact Functor.conjFibre_conjFibreInv (isoModuleSquare e he mb) hE mf
+  exact CategoryTheory.Functor.conjFibre_conjFibreInv (isoModuleSquare e he mb) hE mf
 
 /-- The functor `Coh_{X'/Y} ⥤ Coh_{X/Y}` is faithful. -/
 theorem isoFunctor_faithful (cd : CoherentCategoryData hc D)
@@ -431,13 +433,13 @@ theorem nonempty_isEquivalenceOver_isoFunctor (cd : CoherentCategoryData hc D)
     (cd' : CoherentCategoryData hc (isoSituation D f' hf')) :
     letI : Category.{u + 1} (CoherentObject (isoSituation D f' hf')) := cd'.category
     letI : Category.{u + 1} (CoherentObject D) := cd.category
-    Nonempty (IsEquivalenceOver (coherentSiteProjection cd')
+    Nonempty (CategoryTheory.IsEquivalenceOver (coherentSiteProjection cd')
       (coherentSiteProjection cd) (isoFunctor hf' e he hc hst cd cd')) := by
   let _ : Category.{u + 1} (CoherentObject (isoSituation D f' hf')) := cd'.category
   let _ : Category.{u + 1} (CoherentObject D) := cd.category
   have := isoFunctor_full hf' e he hc hst cd cd'
   have := isoFunctor_faithful hf' e he hc hst cd cd'
-  refine nonempty_isEquivalenceOver_of_forall_verticalObjPreimage _ _ _
+  refine CategoryTheory.nonempty_isEquivalenceOver_of_forall_verticalObjPreimage _ _ _
     (isoFunctor_comp_projection hf' e he hc hst cd cd') fun y => ?_
   let φ : y ⟶ (isoFunctor hf' e he hc hst cd cd').obj (isoPreimage hf' e he hst y) :=
     cd.homEquiv.symm (isoPreimageHom hf' e he hc hst y)
@@ -446,7 +448,7 @@ theorem nonempty_isEquivalenceOver_isoFunctor (cd : CoherentCategoryData hc D)
       (isoPreimageHom hf' e he hc hst y))).base.left = _
     rw [Equiv.apply_symm_apply]
     rfl
-  have hfib : Functor.IsFiberedInGroupoids (coherentSiteProjection cd) := by
+  have hfib : CategoryTheory.Functor.IsFiberedInGroupoids (coherentSiteProjection cd) := by
     rw [← coherentSiteProjection_eq cd]
     exact coherentProjection_isFiberedInGroupoids' hc cd
   have hvert : (coherentSiteProjection cd).IsHomLift (𝟙 ((coherentSiteProjection cd).obj y)) φ :=
@@ -454,7 +456,7 @@ theorem nonempty_isEquivalenceOver_isoFunctor (cd : CoherentCategoryData hc D)
       rw [hφ]
       simp only [eqToHom_refl, Category.id_comp]
       exact (eqToHom_refl _ _).symm)
-  have hiso : IsIso φ := Functor.isIso_of_isHomLift_id' (coherentSiteProjection cd) hfib φ hvert
+  have hiso : IsIso φ := CategoryTheory.Functor.isIso_of_isHomLift_id' (coherentSiteProjection cd) hfib φ hvert
   refine ⟨isoPreimage hf' e he hst y, rfl, asIso φ, ?_⟩
   change (coherentSiteProjection cd).map φ = _
   rw [hφ]
@@ -485,3 +487,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

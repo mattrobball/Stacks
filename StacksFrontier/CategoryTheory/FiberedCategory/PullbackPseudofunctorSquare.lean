@@ -60,16 +60,18 @@ contracting a threefold chosen pullback.
 * [Stacks Project, Tag 02XO](https://stacks.math.columbia.edu/tag/02XO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₁ u₁ v₂ u₂
 
-variable {𝒮 : Type u₁} {𝒳 : Type u₂} [Category.{v₁} 𝒮] [Category.{v₂} 𝒳]
+variable {𝒮 : Type u₁} {𝒳 : Type u₂} [CategoryTheory.Category.{v₁} 𝒮] [CategoryTheory.Category.{v₂} 𝒳]
 variable {p : 𝒳 ⥤ 𝒮} [p.IsFibered]
 
-attribute [local implicit_reducible] Fiber Fiber.fiberInclusion IsFibered.fiberPullback
+attribute [local implicit_reducible] CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.fiberInclusion IsFibered.fiberPullback
 
 /-- Two morphisms between the chosen pullbacks of `x` and `y` along `F` whose base changes along
 `g` over a named composite agree have equal base changes in the `pullbackFiberHom` sense.
@@ -81,7 +83,7 @@ public theorem pullbackFiberHom_eq_of_baseChangeFiberMor_eq {U V W : 𝒮} {x y 
     (hmx : g ≫ F = mx)
     (h : baseChangeFiberMor m g mx hmx mx hmx = baseChangeFiberMor m' g mx hmx mx hmx) :
     pullbackFiberHom m g = pullbackFiberHom m' g := by
-  rw [baseChangeFiberMor, baseChangeFiberMor, cancel_epi, cancel_mono] at h
+  rw [baseChangeFiberMor, baseChangeFiberMor, CategoryTheory.cancel_epi, CategoryTheory.cancel_mono] at h
   exact h
 
 /-- The converse of `CategoryTheory.Functor.pullbackFiberHom_eq_of_baseChangeFiberMor_eq`: equal
@@ -111,12 +113,12 @@ public theorem baseChangeFiberMor_conj {U V V' Z : 𝒮} {x y : p.Fiber U} {F : 
       (pullbackFiberCompIso' (pullbackFiber p w F) g ε q hq).hom ≫
         (pullbackFiberCompIso' w F q r hr).hom ≫
           (pullbackFiberCompIso' w F' ε r hr').inv := by
-    rw [← Category.assoc, Iso.eq_comp_inv]
+    rw [← CategoryTheory.Category.assoc, CategoryTheory.Iso.eq_comp_inv]
     exact pullbackFiberCompIso'_pentagon w F g ε F' hF' q hq r hr
   have hyiso : pullbackFiberIso (pullbackFiberCompIso' y F g F' hF') ε =
       (pullbackFiberCompIso' (pullbackFiber p y F) g ε q hq) ≪≫
         (pullbackFiberCompIso' y F q r hr) ≪≫ (pullbackFiberCompIso' y F' ε r hr').symm :=
-    Iso.ext (by simpa using key y)
+    CategoryTheory.Iso.ext (by simpa using key y)
   have hy : pullbackFiberHom (pullbackFiberCompIso' y F g F' hF').inv ε =
       (pullbackFiberCompIso' y F' ε r hr').hom ≫
         (pullbackFiberCompIso' y F q r hr).inv ≫
@@ -130,6 +132,7 @@ public theorem baseChangeFiberMor_conj {U V V' Z : 𝒮} {x y : p.Fiber U} {F : 
   simp
 
 namespace IsFibered
+open scoped _root_.CategoryTheory.Functor.IsFibered
 
 namespace CartStruct
 
@@ -154,7 +157,7 @@ vertical by construction. -/
 public theorem cmpMor_cartPullbackOfEq_eq_of_fac {T V Z : 𝒮} {f : V ⟶ T} {ε : Z ⟶ V} {q : Z ⟶ T}
     (hq : ε ≫ f = q) {F : p.Fiber T ⥤ p.Fiber Z} (cA : CartStruct p (ε ≫ f) F) (w : p.Fiber T)
     (m : F.obj w ⟶ (fiberPullback (p := p) q).obj w)
-    (hm : Fiber.fiberInclusion.map m ≫ IsPreFibered.pullbackMap w.property q = cA.proj w) :
+    (hm : CategoryTheory.Functor.Fiber.fiberInclusion.map m ≫ CategoryTheory.Functor.IsPreFibered.pullbackMap w.property q = cA.proj w) :
     cmpMor cA (cartPullbackOfEq hq) w = m := by
   refine fiberHom_ext_pullback q _ _ ?_
   rw [cmpMor_incl, hm]
@@ -175,3 +178,4 @@ public theorem fiberPullback_map_eq_pullbackFiberHom {U V : 𝒮} (f : V ⟶ U) 
 end CategoryTheory.Functor
 
 end
+end Stacks

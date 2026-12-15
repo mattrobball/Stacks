@@ -20,9 +20,11 @@ complex the map induced by `r • f` is `F(r • fᵖ, K₂ᑫ) = r • F(fᵖ, 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable (R : Type*) [Semiring R] {C₁ C₂ D : Type*} [Category* C₁] [Category* C₂] [Category* D]
   [Preadditive C₁] [HasZeroMorphisms C₂] [Preadditive D]
@@ -37,11 +39,11 @@ induced by `f`.** -/
 theorem mapBifunctorMap_smul_left {K₁ L₁ : HomologicalComplex C₁ c₁}
     (K₂ : HomologicalComplex C₂ c₂) [K₁.HasMapBifunctor K₂ F c] [L₁.HasMapBifunctor K₂ F c]
     (f : K₁ ⟶ L₁) (r : R) :
-    mapBifunctorMap (r • f) (𝟙 K₂) F c = r • mapBifunctorMap f (𝟙 K₂) F c := by
+    _root_.HomologicalComplex.mapBifunctorMap (r • f) (𝟙 K₂) F c = r • _root_.HomologicalComplex.mapBifunctorMap f (𝟙 K₂) F c := by
   ext j i₁ i₂ h
   have hlin : (F.map (r • f.f i₁)).app (K₂.X i₂) = r • (F.map (f.f i₁)).app (K₂.X i₂) :=
     (F.flip.obj (K₂.X i₂)).map_smul r (f.f i₁)
-  rw [smul_f_apply, Linear.comp_smul, ι_mapBifunctorMap, ι_mapBifunctorMap, smul_f_apply, hlin,
+  rw [_root_.HomologicalComplex.smul_f_apply, Linear.comp_smul, _root_.HomologicalComplex.ι_mapBifunctorMap, _root_.HomologicalComplex.ι_mapBifunctorMap, _root_.HomologicalComplex.smul_f_apply, hlin,
     Linear.smul_comp]
 
 /-- **The total complex `K₁ ↦ Tot(F(K₁, K₂))` is `R`-linear in its first variable.** -/
@@ -52,3 +54,4 @@ theorem linear_map₂HomologicalComplex_flip_obj (K₂ : HomologicalComplex C₂
   map_smul f r := mapBifunctorMap_smul_left R F c K₂ f r
 
 end HomologicalComplex
+end Stacks

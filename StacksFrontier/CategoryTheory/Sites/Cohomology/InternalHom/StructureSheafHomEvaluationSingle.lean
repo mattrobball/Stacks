@@ -71,7 +71,7 @@ section `t` of the internal Hom sheaf out of the structure sheaf over `U` is a m
 over the terminal object of the slice site over `U`. -/
 theorem internalHomSheafUnitIso_hom_val_app_internalHomSheafHom
     (G : SheafOfModules.{u} (structureSheaf Rc)) (U : Opens Y)
-    (t : (RingedSite.internalHomSheaf (ringedSite Rc)
+    (t : (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc)
       (SheafOfModules.unit (structureSheaf Rc)) G).val.obj (op U)) :
     (internalHomSheafUnitIso Rc G).hom.val.app (op U) t =
       ((internalHomSheafHom Rc (SheafOfModules.unit (structureSheaf Rc)) G).sectionsEquiv U
@@ -91,9 +91,9 @@ theorem internalHomSheafUnitIso_hom_val_app_internalHomSheafHom
 complexes, followed by `Hom_{O_X}(O_X, O_X) ≅ O_X`.** Both morphisms of complexes identify
 `SheafHom(O_X[0], O_X[0])` with `O_X[0]`, and they are the same morphism. -/
 theorem structureSheafHomEvaluation_eq_sheafHomComplexSingleIso :
-    RingedSite.structureSheafHomEvaluation (ringedSite Rc)
-        (RingedSite.structureSheafComplex (ringedSite Rc)) =
-      (RingedSite.sheafHomComplexSingleIso (ringedSite Rc)
+    AlgebraicGeometry.RingedSite.structureSheafHomEvaluation (ringedSite Rc)
+        (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc)) =
+      (AlgebraicGeometry.RingedSite.sheafHomComplexSingleIso (ringedSite Rc)
           (SheafOfModules.unit (structureSheaf Rc))
           (SheafOfModules.unit (structureSheaf Rc))).hom ≫
         (HomologicalComplex.single
@@ -103,9 +103,9 @@ theorem structureSheafHomEvaluation_eq_sheafHomComplexSingleIso :
   apply HomologicalComplex.to_single_hom_ext
   ext U s
   exact (internalHomSheafUnitIso_hom_val_app_internalHomSheafHom Rc
-    (SheafOfModules.unit (structureSheaf Rc)) U.unop ((RingedSite.homComponent (ringedSite Rc)
-      (E := RingedSite.structureSheafComplex (ringedSite Rc))
-      (F := RingedSite.structureSheafComplex (ringedSite Rc)) 0 0).val.app U s)).symm
+    (SheafOfModules.unit (structureSheaf Rc)) U.unop ((AlgebraicGeometry.RingedSite.homComponent (ringedSite Rc)
+      (E := AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))
+      (F := AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc)) 0 0).val.app U s)).symm
 
 end Stacks.SheafOfModules
 

@@ -24,14 +24,16 @@ the derived base change `X ⊗ᴸ_R R'` back to `R` is computed by the ordinary 
 * [Stacks Project, Tag 06Y6](https://stacks.math.columbia.edu/tag/06Y6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open scoped TensorProduct
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -71,10 +73,10 @@ def restrictExtendScalarsTensorIso :
         (LinearMap.map_add _ x y).symm)
     | tmul s m => rfl
 
-variable (F : CochainComplex (ModuleCat.{u} R) ℤ) (hF : F.KFlat)
+variable (F : CochainComplex (ModuleCat.{u} R) ℤ) (hF : (Stacks.CochainComplex.KFlat F))
 
 /-- Tensoring on the right with a K-flat complex inverts quasi-isomorphisms. -/
-theorem tensorRight_inverts_of_kFlat (F : CochainComplex (ModuleCat.{u} R) ℤ) (hF : F.KFlat) :
+theorem tensorRight_inverts_of_kFlat (F : CochainComplex (ModuleCat.{u} R) ℤ) (hF : (Stacks.CochainComplex.KFlat F)) :
     (HomologicalComplex.quasiIso (ModuleCat.{u} R) (ComplexShape.up ℤ)).IsInvertedBy
       (tensorRight F ⋙ DerivedCategory.Q) := by
   intro X Y f hf
@@ -230,10 +232,11 @@ def resolutionHomologyIso
     Functor.isoWhiskerLeft DerivedCategory.Q (Functor.associator _ _ _) ≪≫
     Functor.isoWhiskerLeft DerivedCategory.Q (Functor.isoWhiskerLeft
       (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u} g).functor
-      ((ModuleCat.restrictScalars.{u} g).mapDerivedCategoryHomologyIso n))
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} g) n)))
 
 end Resolution
 
 end RingTheory.TorIndependence
 
 end
+end Stacks

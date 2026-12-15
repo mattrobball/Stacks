@@ -44,15 +44,17 @@ isomorphism: the symmetry of the fibre product exchanges `pr_{W₀}` for
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.DescentData
+open scoped _root_.AlgebraicGeometry
 
-variable {S X : Scheme.{u}} {g : X ⟶ S}
+variable {S X : AlgebraicGeometry.Scheme.{u}} {g : X ⟶ S}
 
 /-- **An effective descent datum relative to `g : X ⟶ S` is the canonical datum of a base
 change, compatibly with the projection to the descended scheme.** There are a scheme `W₀`, a
@@ -63,7 +65,7 @@ Unlike `AlgebraicGeometry.DescentData.exists_descent_of_isEffective`, no invaria
 of `V` is required as input: the projection to the descended scheme is one. -/
 theorem exists_descent_proj_of_isEffective (D : DescentDatum g)
     (hEff : DescentData.IsEffective D) :
-    ∃ (W₀ : Scheme.{u}) (w₀ : W₀ ⟶ S) (α₀ : pullback g w₀ ≅ D.over.left),
+    ∃ (W₀ : AlgebraicGeometry.Scheme.{u}) (w₀ : W₀ ⟶ S) (α₀ : pullback g w₀ ≅ D.over.left),
       α₀.hom ≫ D.over.hom = pullback.fst g w₀ ∧
       ∀ {Z : Over S} (v : Z ⟶ (Over.map g).obj D.over) (x : Z ⟶ Over.mk g),
         (D.act v x).left ≫ α₀.inv ≫ pullback.snd g w₀ =
@@ -115,3 +117,4 @@ theorem exists_descent_proj_of_isEffective (D : DescentDatum g)
 end AlgebraicGeometry.DescentData
 
 end
+end Stacks

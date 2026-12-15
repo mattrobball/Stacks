@@ -47,6 +47,7 @@ Nothing here carries a `@[stacks]` attribute: Stacks 0DLH is registered once the
 pending results (0DLG, 0DLA, 0DLD(b) and 0DLC(1)) land.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -58,13 +59,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {D : ComplexesSituation B S hS}
 
 attribute [local instance 2000] inverseImageRingedSite_hasWeakSheafify_over
@@ -163,14 +165,15 @@ The hypotheses are the pending results, each at its Stacks content:
 * `hfib`: Stacks 0DLC(1), not yet proved here. -/
 theorem complexesFunctor_isStackInGroupoids_of_remaining_pending
     (h0DLG : Stack.HasRepresentableDiagonal B S hS
-      (CatFiberedInGroupoids.mk (complexesBasedCategory D)
+      (CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D)
         (complexesFunctor_isFiberedInGroupoids D)))
     (h0DLA : D.CechDescent) (h0DLDb : D.HasNoNegativeSelfExt)
     (hfib : D.NoNegativeFibreExtDescends) :
-    (complexesFunctor D).IsStackInGroupoids.{u + 1} (BigFppfOver.topology B S hS) :=
+    (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} (complexesFunctor D) (BigFppfOver.topology B S hS)) :=
   complexesFunctor_isStackInGroupoids_of_pending h0DLG h0DLA h0DLDb
     (relativelyPerfectDescends D) hfib
 
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

@@ -58,15 +58,17 @@ be for the quotient of [Stacks 071S] — a sheafification — to be formed at al
 * [Stacks Project, Tag 03G0](https://stacks.math.columbia.edu/tag/03G0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {G : Type u} [Group G]
     {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} [∀ T, MulAction G (W.obj T)]
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
@@ -88,7 +90,7 @@ This is `CategoryTheory.characterTwistOfQuotient` at the spaces-étale site of `
 of `G` on `W` is free there and the quotient morphism exhibits the final object as `W/G`. -/
 @[stacks 0727]
 def characterTwistOfOrbitQuotient (χ : G →* ℤˣ) :
-    CharacterTwistOfQuotient (orbitQuotientEtaleSource hnat hW hfree)
+    CategoryTheory.CharacterTwistOfQuotient (orbitQuotientEtaleSource hnat hW hfree)
       (orbitQuotientAut hnat hW hfree) χ
       (SpacesEtale.topology B S hS (orbitQuotientSpace hnat hW hfree))
       (SpacesEtale.final B S hS (orbitQuotientSpace hnat hW hfree)) :=
@@ -99,3 +101,4 @@ def characterTwistOfOrbitQuotient (χ : G →* ℤˣ) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

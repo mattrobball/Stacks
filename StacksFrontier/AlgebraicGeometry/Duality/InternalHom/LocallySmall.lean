@@ -48,13 +48,13 @@ statements are transported from the standard model object by object.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
-open AlgebraicGeometry.PerfectApproximation
+open _root_.Stacks.AlgebraicGeometry.PerfectApproximation
 
 universe u
 
@@ -87,7 +87,7 @@ abbrev standardTensor (X : Scheme.{u}) :
 abbrev standardTensorSheafHomAdjunction (X : Scheme.{u})
     (P : @DerivedCategory X.Modules _ _ (standardModel X)) :
     (standardTensor X).flip.obj P ⊣ (standardSheafHom X).obj (op P) :=
-  RingedSite.derivedTensorSheafHomAdjunction (Stacks.SheafOfModules.ringedSite X.sheaf) P
+  AlgebraicGeometry.RingedSite.derivedTensorSheafHomAdjunction (Stacks.SheafOfModules.ringedSite X.sheaf) P
 
 end StandardTensor
 
@@ -110,7 +110,7 @@ theorem derivedSheafHom_obj (P E : DerivedCategory X.Modules) :
 /-- **[Stacks, Tag 0A6H] part (1) at the locally small model.** For `P` pseudo-coherent and `E`
 in `D⁺_QCoh(𝒪_X)`, the cohomology sheaves of `R𝓗om(P, E)` are quasi-coherent. -/
 theorem isQuasicoherent_homology_derivedSheafHom_of_isPseudoCoherent
-    (P E : DerivedCategory X.Modules) (hP : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) P)
+    (P E : DerivedCategory X.Modules) (hP : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) P)
     (hE : DerivedCategoryB.derivedCategoryBPlus (A := X.Modules)
       (SheafOfModules.isQuasicoherent X.ringCatSheaf) E)
     (i : ℤ) :
@@ -178,7 +178,7 @@ private theorem isZero_stalk_standardSheafHom (W : X.Opens)
       fun v' => (hE k v').of_iso
         (Stacks.Duality.OpenImmersion.stalkHomologyDerivedRestrictIso W.ι E k v')
   exact (IsZero.iff_id_eq_zero _).2
-    (((RingedSite.derivedTensorSheafHomAdjunction
+    (((AlgebraicGeometry.RingedSite.derivedTensorSheafHomAdjunction
       (Stacks.SheafOfModules.ringedSite W.toScheme.sheaf) _).homEquiv _ _).symm.injective
         (hEW.eq_of_tgt _ _))
 
@@ -235,10 +235,10 @@ theorem derivedCategoryB_derivedSheafHom_of_isPerfect_spec (R : CommRingCat.{u})
       (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf) F) :
     DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)
       (((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj (op E)).obj F) := by
-  have hE' : RingedSpace.IsPerfect (X := (Spec R).toRingedSpace) E := hE
+  have hE' : AlgebraicGeometry.RingedSpace.IsPerfect (X := (Spec R).toRingedSpace) E := hE
   have hEq : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj
       E).IsQuasicoherent :=
-    isQuasicoherentDerived_of_isPseudoCoherent (Spec R) E hE'.isPseudoCoherent
+    AlgebraicGeometry.isQuasicoherentDerived_of_isPseudoCoherent (Spec R) E hE'.isPseudoCoherent
   obtain ⟨K, ⟨eK⟩⟩ := AlgebraicGeometry.StandardModel.exists_iso_mapDerivedCategory R E hEq
   obtain ⟨L, ⟨eL⟩⟩ := AlgebraicGeometry.StandardModel.exists_iso_mapDerivedCategory R F hF
   have hK : StacksDraft.Perfect.IsPerfect K :=

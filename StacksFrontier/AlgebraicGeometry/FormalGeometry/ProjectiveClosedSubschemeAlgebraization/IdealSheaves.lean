@@ -30,26 +30,28 @@ a closed subscheme exists exactly when the ideal sheaf is killed
   `K` satisfies `K ⊔ ker pₙ = ker (jₙ ≫ pₙ)` meets `Xₙ` in `Zₙ`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.FormalFunctions (baseIdealSheaf baseIdealSheaf_pow)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The projection `X ×_{Spec A} Spec (A / I ^ (n + 1)) ⟶ X` is a closed immersion. -/
 public instance isClosedImmersion_pullback_fst_adicThickeningι (A : Type u) [CommRing A]
-    (I : Ideal A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (n : ℕ) :
-    IsClosedImmersion (pullback.fst f (adicThickeningι A I n)) := by
-  have : IsClosedImmersion (adicThickeningι A I n) :=
-    IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+    (I : Ideal A) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (n : ℕ) :
+    AlgebraicGeometry.IsClosedImmersion (pullback.fst f (adicThickeningι A I n)) := by
+  have : AlgebraicGeometry.IsClosedImmersion (adicThickeningι A I n) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   infer_instance
 
 /-- **The ideal sheaf of `Xₙ` in `X` is `𝓘 ^ (n + 1)`**, where `𝓘 = I · 𝒪_X`. -/
 public theorem ker_pullback_fst_adicThickeningι (A : Type u) [CommRing A] (I : Ideal A)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (n : ℕ) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (n : ℕ) :
     (pullback.fst f (adicThickeningι A I n)).ker = baseIdealSheaf A I f ^ (n + 1) := by
   rw [← baseIdealSheaf_pow, Stacks.PuncturedSpectrumPicard.baseIdealSheaf_eq_ker_pullback_fst]
   rfl
@@ -58,38 +60,38 @@ public theorem ker_pullback_fst_adicThickeningι (A : Type u) [CommRing A] (I : 
 the fibre product of two closed immersions `a : Z₁ ⟶ X` and `b : Z₂ ⟶ X`, the ideal sheaf of
 `P ⟶ X` is contained in `ker a ⊔ ker b`: the closed subscheme cut out by the join maps to both
 factors, hence to `P`. -/
-public theorem ker_le_ker_comp_of_isPullback {P Z₁ Z₂ X : Scheme.{u}} {u : P ⟶ Z₁} {v : P ⟶ Z₂}
-    {a : Z₁ ⟶ X} {b : Z₂ ⟶ X} [IsClosedImmersion a] [IsClosedImmersion b]
+public theorem ker_le_ker_comp_of_isPullback {P Z₁ Z₂ X : AlgebraicGeometry.Scheme.{u}} {u : P ⟶ Z₁} {v : P ⟶ Z₂}
+    {a : Z₁ ⟶ X} {b : Z₂ ⟶ X} [AlgebraicGeometry.IsClosedImmersion a] [AlgebraicGeometry.IsClosedImmersion b]
     (h : IsPullback u v a b) : (u ≫ a).ker ≤ a.ker ⊔ b.ker := by
   let T := a.ker ⊔ b.ker
-  have hT : T.subschemeι.ker = T := Scheme.IdealSheafData.ker_subschemeι T
+  have hT : T.subschemeι.ker = T := AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι T
   have hTa : a.ker ≤ T.subschemeι.ker := le_sup_left.trans_eq hT.symm
   have hTb : b.ker ≤ T.subschemeι.ker := le_sup_right.trans_eq hT.symm
-  let la := IsClosedImmersion.lift a T.subschemeι hTa
-  let lb := IsClosedImmersion.lift b T.subschemeι hTb
+  let la := AlgebraicGeometry.IsClosedImmersion.lift a T.subschemeι hTa
+  let lb := AlgebraicGeometry.IsClosedImmersion.lift b T.subschemeι hTb
   have hw : la ≫ a = lb ≫ b := by
-    rw [IsClosedImmersion.lift_fac, IsClosedImmersion.lift_fac]
+    rw [AlgebraicGeometry.IsClosedImmersion.lift_fac, AlgebraicGeometry.IsClosedImmersion.lift_fac]
   have hm : h.lift la lb hw ≫ u ≫ a = T.subschemeι := by
-    rw [← Category.assoc, h.lift_fst, IsClosedImmersion.lift_fac]
-  calc (u ≫ a).ker ≤ (h.lift la lb hw ≫ u ≫ a).ker := Scheme.Hom.le_ker_comp _ _
+    rw [← Category.assoc, h.lift_fst, AlgebraicGeometry.IsClosedImmersion.lift_fac]
+  calc (u ≫ a).ker ≤ (h.lift la lb hw ≫ u ≫ a).ker := AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
     _ = T := by rw [hm, hT]
 
 /-- **A closed subscheme of `X` cut out by `K` meets a closed subscheme `Y` in `Z`** when the
 ideal sheaf of `Z` is `K ⊔ ker (Y ⟶ X)`: given closed immersions `i : Z ⟶ X`, `g : W ⟶ X`,
 `p : Y ⟶ X` with `ker i = ker g ⊔ ker p`, and factorizations `k ≫ g = i`, `j ≫ p = i`, the square
 formed by `k`, `j`, `g`, `p` is cartesian. -/
-public theorem isPullback_of_ker_eq_sup {Z W Y X : Scheme.{u}} (i : Z ⟶ X) (g : W ⟶ X)
-    (p : Y ⟶ X) [IsClosedImmersion i] [IsClosedImmersion g] [IsClosedImmersion p]
+public theorem isPullback_of_ker_eq_sup {Z W Y X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (g : W ⟶ X)
+    (p : Y ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsClosedImmersion g] [AlgebraicGeometry.IsClosedImmersion p]
     (k : Z ⟶ W) (j : Z ⟶ Y) (hk : k ≫ g = i) (hj : j ≫ p = i)
     (hker : i.ker = g.ker ⊔ p.ker) : IsPullback k j g p := by
   have hcomp : k ≫ g = j ≫ p := hk.trans hj.symm
   have hle (s : PullbackCone g p) : i.ker ≤ (s.snd ≫ p).ker := by
     rw [hker]
-    refine sup_le ?_ (Scheme.Hom.le_ker_comp _ _)
+    refine sup_le ?_ (AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _)
     rw [← s.condition]
-    exact Scheme.Hom.le_ker_comp _ _
-  let lift (s : PullbackCone g p) : s.pt ⟶ Z := IsClosedImmersion.lift i (s.snd ≫ p) (hle s)
-  have hfac (s : PullbackCone g p) : lift s ≫ i = s.snd ≫ p := IsClosedImmersion.lift_fac _ _ _
+    exact AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
+  let lift (s : PullbackCone g p) : s.pt ⟶ Z := AlgebraicGeometry.IsClosedImmersion.lift i (s.snd ≫ p) (hle s)
+  have hfac (s : PullbackCone g p) : lift s ≫ i = s.snd ≫ p := AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
   have hfst (s : PullbackCone g p) : lift s ≫ k = s.fst := by
     apply (cancel_mono g).1
     rw [Category.assoc, hk, hfac, s.condition]
@@ -102,15 +104,15 @@ public theorem isPullback_of_ker_eq_sup {Z W Y X : Scheme.{u}} (i : Z ⟶ X) (g 
     rw [hfac, ← hj, ← Category.assoc, hm₂]
   exact IsPullback.of_isLimit (PullbackCone.IsLimit.mk hcomp lift hfst hsnd huniq)
 
-variable (A : Type u) [CommRing A] (I : Ideal A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable (A : Type u) [CommRing A] (I : Ideal A) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- **The ideal sheaves of a cartesian system of closed subschemes.** In a system of closed
 immersions `jₙ : Zₙ ⟶ Xₙ` with cartesian squares over the transition maps `Xₙ ⟶ X_{n+1}`, the
 ideal sheaf `Jₙ` of `Zₙ` in `X` is `J_{n+1} ⊔ 𝓘 ^ (n + 1)`. -/
-public theorem ker_adicSystem_eq_sup {Z : ℕ → Scheme.{u}} (j : ∀ n, Z n ⟶ adicBaseChange A I f n)
+public theorem ker_adicSystem_eq_sup {Z : ℕ → AlgebraicGeometry.Scheme.{u}} (j : ∀ n, Z n ⟶ adicBaseChange A I f n)
     (t : ∀ n, Z n ⟶ Z (n + 1))
     (hcart : ∀ n, IsPullback (t n) (j n) (j (n + 1)) (adicBaseChangeSucc A I f n))
-    (hclosed : ∀ n, IsClosedImmersion (j n)) (n : ℕ) :
+    (hclosed : ∀ n, AlgebraicGeometry.IsClosedImmersion (j n)) (n : ℕ) :
     (j n ≫ pullback.fst f (adicThickeningι A I n)).ker =
       (j (n + 1) ≫ pullback.fst f (adicThickeningι A I (n + 1))).ker ⊔
         baseIdealSheaf A I f ^ (n + 1) := by
@@ -121,7 +123,7 @@ public theorem ker_adicSystem_eq_sup {Z : ℕ → Scheme.{u}} (j : ∀ n, Z n �
   have ht : t n ≫ j (n + 1) ≫ p' = j n ≫ p := by
     rw [← Category.assoc, (hcart n).w, Category.assoc, adicBaseChangeSucc_fst]
   rw [← ker_pullback_fst_adicThickeningι A I f n]
-  refine le_antisymm ?_ (sup_le ?_ (Scheme.Hom.le_ker_comp _ _))
+  refine le_antisymm ?_ (sup_le ?_ (AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _))
   · -- the square `Zₙ = Z_{n+1} ×_X Xₙ` is cartesian
     have hsq : IsPullback (adicBaseChangeSucc A I f n) (𝟙 _) p' p :=
       IsPullback.of_vert_isIso_mono ⟨by rw [Category.id_comp, adicBaseChangeSucc_fst]⟩
@@ -130,8 +132,9 @@ public theorem ker_adicSystem_eq_sup {Z : ℕ → Scheme.{u}} (j : ∀ n, Z n �
     rw [← ht]
     exact ker_le_ker_comp_of_isPullback hP
   · rw [← ht]
-    exact Scheme.Hom.le_ker_comp _ _
+    exact AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
 
 end AlgebraicGeometry
 
 end
+end Stacks

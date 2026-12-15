@@ -216,14 +216,16 @@ order, which holds by definition.
 * [Stacks Project, Tag 0B55](https://stacks.math.columbia.edu/tag/0B55)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.Perfect.CechDerivedSupport Stacks.Perfect.SupportedFraction
 
 universe u
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 variable {C : Type*} [Category* C] {J : GrothendieckTopology C} {R : Sheaf J RingCat}
 
@@ -255,8 +257,9 @@ theorem leftMul_app_apply (A : SheafOfModules.GradedAlgebra R) (p q : ℤ)
 end SheafOfModules.GradedAlgebra
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S Z : Scheme.{u}}
+variable {X S Z : AlgebraicGeometry.Scheme.{u}}
 
 attribute [local instance] isQuasicoherent_relativeDifferentialForms
 
@@ -359,7 +362,7 @@ Gysin class of one. -/
 theorem gysin_formRestriction_eq_wedge_supportedGysinUnitClass (i : Z ⟶ X) (π : X ⟶ S)
     (f : Fin (d + 1) → Γ(X, ⊤)) (p : ℕ) {T : Set X} (hT : IsClosed T)
     (hTf : equationsClosedSet f ⊆ T)
-    (γ : (Scheme.Modules.pushforward i).obj (relativeDifferentialForms (i ≫ π) (p : ℤ)) ⟶
+    (γ : (AlgebraicGeometry.Scheme.Modules.pushforward i).obj (relativeDifferentialForms (i ≫ π) (p : ℤ)) ⟶
       supportCohomologySheaf hT
         (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))) ((d + 1 : ℕ) : ℤ))
     (hγ : formRestriction i π (p : ℤ) ≫ γ = supportedGysinFormulaHom π f p hT hTf)
@@ -376,3 +379,4 @@ theorem gysin_formRestriction_eq_wedge_supportedGysinUnitClass (i : Z ⟶ X) (π
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

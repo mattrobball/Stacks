@@ -61,7 +61,7 @@ theorem stageMap_trans_univ {T₁ T₂ T₃ : Finset F} (h₁ : T₁ ≤ T₂) (
 
 /-- The cofiltered system of **affine planes** over the rings `stageUniv F T`. -/
 def planeDiagramUniv : (Finset F)ᵒᵖ ⥤ Scheme.{u} where
-  obj T := affinePlane (stageUniv F T.unop)
+  obj T := AlgebraicGeometry.affinePlane (stageUniv F T.unop)
   map {_ _} f := specPlaneMap (stageMapUniv F (leOfHom f.unop))
   map_id T := by
     rw [show stageMapUniv F (leOfHom (𝟙 T).unop) = RingHom.id _ from stageMap_self_univ F _,
@@ -73,7 +73,7 @@ def planeDiagramUniv : (Finset F)ᵒᵖ ⥤ Scheme.{u} where
 
 /-- The plane system at `T` is the affine plane over `stageUniv F T`. -/
 @[simp] theorem planeDiagram_obj_univ (T : Finset F) :
-    (planeDiagramUniv F).obj (op T) = affinePlane (stageUniv F T) := rfl
+    (planeDiagramUniv F).obj (op T) = AlgebraicGeometry.affinePlane (stageUniv F T) := rfl
 
 /-- The transition morphisms of the plane system are induced by `stageMapUniv`. -/
 @[simp] theorem planeDiagram_map_univ {T T' : (Finset F)ᵒᵖ} (f : T ⟶ T') :

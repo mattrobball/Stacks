@@ -140,7 +140,7 @@ theorem smoothOfRelativeDimension_line (S : Scheme.{u}) :
         Spec.map (CommRingCat.ofHom MvPolynomial.C) ≫
           (specULiftZIsTerminal.{u}.uniqueUpToIso terminalIsTerminal).hom from
       terminal.hom_ext _ _]
-    exact SmoothOfRelativeDimension.comp_relativeDimension_zero 1 _ _
+    exact AlgebraicGeometry.SmoothOfRelativeDimension.comp_relativeDimension_zero 1 _ _
   exact (smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)).of_isPullback
     (IsPullback.of_hasPullback (terminal.from S)
       (terminal.from (Spec (CommRingCat.of (MvPolynomial PUnit.{u + 1} (ULift.{u} ℤ)))))).flip h1

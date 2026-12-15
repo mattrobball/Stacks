@@ -49,13 +49,15 @@ site of an algebraic space is a weak Serre class, and no
 * [Stacks Project, Tag 071X](https://stacks.math.columbia.edu/tag/071X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -64,7 +66,7 @@ category of `𝒪_F`-modules whose objects have quasi-coherent cohomology sheave
 degree. -/
 @[stacks 071X]
 noncomputable abbrev QuasicoherentDerivedCategory
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     [HasSheafify (smallEtaleRingedSite B S hS F hF).J AddCommGrpCat.{m}]
     [(smallEtaleRingedSite B S hS F hF).J.WEqualsLocallyBijective AddCommGrpCat.{m}] :=
@@ -76,3 +78,4 @@ noncomputable abbrev QuasicoherentDerivedCategory
 end AlgebraicGeometry.Space
 
 end
+end Stacks

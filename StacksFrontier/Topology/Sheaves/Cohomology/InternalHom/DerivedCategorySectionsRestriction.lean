@@ -89,14 +89,14 @@ theorem derivedSheafHomSectionsEquiv_restriction
     (L M : DerivedCategory (StructureSheafModules Rc))
     (ξ : ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).obj
       ((derivedModuleGlobalSections (ringedSite Rc)).obj
-        (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M)) : Type u)) :
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M)) : Type u)) :
     derivedSheafHomSectionsEquiv Rc U L M
         ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
           ((derivedSectionsRestriction (ringedSite Rc) U).app
-            (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M)) ξ) =
+            (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M)) ξ) =
       (SheafOfModules.overFunctor.{u} (structureSheaf Rc) U).mapDerivedCategory.map
         (derivedSheafHomGlobalSectionsEquiv Rc L M ξ) :=
-  RingedSite.derivedSheafHomSectionsEquiv_restriction (ringedSite Rc) U L M ξ
+  AlgebraicGeometry.RingedSite.derivedSheafHomSectionsEquiv_restriction (ringedSite Rc) U L M ξ
 
 end Stacks.SheafOfModules
 

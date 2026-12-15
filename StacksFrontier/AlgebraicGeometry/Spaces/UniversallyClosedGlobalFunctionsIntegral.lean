@@ -97,15 +97,17 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 08AJ](https://stacks.math.columbia.edu/tag/08AJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of schemes over `S` between the schemes underlying two objects of the big fppf
 category over `S`, read as a morphism of that category. -/
@@ -302,9 +304,9 @@ theorem isSurjective_of_universallyClosed_of_denseRange
 A scheme with a morphism locally of finite type and quasi-compact to the scheme underlying an
 object `V` of the category is isomorphic to the scheme underlying an object of the category
 over `V`. -/
-theorem exists_siteObject_of_locallyOfFiniteType {V : BigFppfOver B S hS} {T : Scheme.{u}}
+theorem exists_siteObject_of_locallyOfFiniteType {V : BigFppfOver B S hS} {T : AlgebraicGeometry.Scheme.{u}}
     (zv : T ⟶ (BigFppfOver.toScheme B S hS).obj V)
-    [LocallyOfFiniteType zv] [QuasiCompact zv] :
+    [AlgebraicGeometry.LocallyOfFiniteType zv] [AlgebraicGeometry.QuasiCompact zv] :
     ∃ (Z : BigFppfOver B S hS) (z : Z ⟶ V) (e : T ≅ (BigFppfOver.toScheme B S hS).obj Z),
       e.hom ≫ (BigFppfOver.toScheme B S hS).map z = zv := by
   have hsize : B.Contains T :=
@@ -323,18 +325,18 @@ theorem exists_siteObject_of_locallyOfFiniteType {V : BigFppfOver B S hS} {T : S
 its functions has dense image.**  The morphism is the isomorphism `Pz ≅ Spec Γ(Pz, ⊤)`
 followed by the spectrum of an injective ring homomorphism, whose image is dense because its
 kernel is zero. -/
-theorem denseRange_base_specMapOfGlobalHom {Pz : Scheme.{u}} [IsAffine Pz] {C : Type u}
+theorem denseRange_base_specMapOfGlobalHom {Pz : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Pz] {C : Type u}
     [CommRing C] (χ : C →+* Γ(Pz, ⊤)) (hχ : Function.Injective χ) :
     DenseRange (specMapOfGlobalHom C χ).base := by
-  have hd : DenseRange (Spec.map (CommRingCat.ofHom χ)).base := by
+  have hd : DenseRange (AlgebraicGeometry.Spec.map (CommRingCat.ofHom χ)).base := by
     refine (PrimeSpectrum.denseRange_comap_iff_ker_le_nilRadical χ).2 ?_
     rw [show RingHom.ker χ = ⊥ from (RingHom.injective_iff_ker_eq_bot χ).1 hχ]
     exact bot_le
-  have hsurj : Function.Surjective Pz.toSpecΓ.base := Scheme.Hom.surjective Pz.toSpecΓ
-  have hfun : ((Pz.toSpecΓ ≫ Spec.map (CommRingCat.ofHom χ)).base : Pz → _) =
-      (Spec.map (CommRingCat.ofHom χ)).base ∘ Pz.toSpecΓ.base :=
-    funext fun x => Scheme.Hom.comp_apply _ _ x
-  change Dense (Set.range ((Pz.toSpecΓ ≫ Spec.map (CommRingCat.ofHom χ)).base : Pz → _))
+  have hsurj : Function.Surjective Pz.toSpecΓ.base := AlgebraicGeometry.Scheme.Hom.surjective Pz.toSpecΓ
+  have hfun : ((Pz.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom χ)).base : Pz → _) =
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom χ)).base ∘ Pz.toSpecΓ.base :=
+    funext fun x => AlgebraicGeometry.Scheme.Hom.comp_apply _ _ x
+  change Dense (Set.range ((Pz.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom χ)).base : Pz → _))
   rw [hfun, Set.range_comp, hsurj.range_eq, Set.image_univ]
   exact hd
 
@@ -343,17 +345,17 @@ morphism.**  Let `Vz` be affine, let `ρ : Γ(Vz, ⊤) →+* C` and `χ : C →+
 homomorphisms and let `m : Pz ⟶ Vz` be a morphism of schemes whose map on global functions is
 `χ ∘ ρ`.  Then the morphism `Pz ⟶ Spec C` attached to `χ`, followed by the morphism
 `Spec C ⟶ Vz` attached to `ρ`, is `m`. -/
-theorem specMapOfGlobalHom_comp_specMap_comp_isoSpec_inv {Pz Vz : Scheme.{u}} [IsAffine Vz]
+theorem specMapOfGlobalHom_comp_specMap_comp_isoSpec_inv {Pz Vz : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Vz]
     {C : Type u} [CommRing C] (ρ : Γ(Vz, ⊤) →+* C) (χ : C →+* Γ(Pz, ⊤))
     (m : Pz ⟶ Vz) (hm : m.appTop.hom = χ.comp ρ) :
-    specMapOfGlobalHom C χ ≫ Spec.map (CommRingCat.ofHom ρ) ≫ Vz.isoSpec.inv = m := by
-  have h1 : specMapOfGlobalHom C χ ≫ Spec.map (CommRingCat.ofHom ρ) =
-      Pz.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (χ.comp ρ)) := by
-    rw [specMapOfGlobalHom, Category.assoc, ← Spec.map_comp]
+    specMapOfGlobalHom C χ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ) ≫ Vz.isoSpec.inv = m := by
+  have h1 : specMapOfGlobalHom C χ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ) =
+      Pz.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (χ.comp ρ)) := by
+    rw [specMapOfGlobalHom, Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
     rfl
-  have h2 : m ≫ Vz.toSpecΓ = Pz.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (χ.comp ρ)) := by
-    rw [Scheme.toSpecΓ_naturality]
-    refine congrArg (fun k => Pz.toSpecΓ ≫ Spec.map k) (CommRingCat.hom_ext ?_)
+  have h2 : m ≫ Vz.toSpecΓ = Pz.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (χ.comp ρ)) := by
+    rw [AlgebraicGeometry.Scheme.toSpecΓ_naturality]
+    refine congrArg (fun k => Pz.toSpecΓ ≫ AlgebraicGeometry.Spec.map k) (CommRingCat.hom_ext ?_)
     rw [hm]
     rfl
   rw [← Category.assoc, h1, ← h2, Category.assoc, ← Vz.isoSpec_hom, Iso.hom_inv_id,
@@ -374,7 +376,7 @@ closed and contains the image of an affine surjective étale chart of `W`, which
 closed, and an affine universally closed morphism of schemes is integral. -/
 theorem isIntegral_of_universallyClosed_of_injective_of_finiteType
     {W : AlgebraicSpaces B S hS} {V : BigFppfOver B S hS}
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (p : W.obj ⟶ yoneda.obj V) (huc : UniversallyClosed B S hS p)
     (C : Type u) [CommRing C]
     (ρ : Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) →+* C)
@@ -385,12 +387,12 @@ theorem isIntegral_of_universallyClosed_of_injective_of_finiteType
         ((BigFppfOver.toScheme B S hS).map (smallEtaleChartMapToBase B S hS p c)).appTop.hom) :
     ρ.IsIntegral := by
   have := hV
-  let : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom ρ)) :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).2 hρ
-  set zv : Spec (CommRingCat.of C) ⟶ (BigFppfOver.toScheme B S hS).obj V :=
-    Spec.map (CommRingCat.ofHom ρ) ≫ ((BigFppfOver.toScheme B S hS).obj V).isoSpec.inv
+  let : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ)) :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)).2 hρ
+  set zv : AlgebraicGeometry.Spec (CommRingCat.of C) ⟶ (BigFppfOver.toScheme B S hS).obj V :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ) ≫ ((BigFppfOver.toScheme B S hS).obj V).isoSpec.inv
     with hzvdef
-  have : LocallyOfFiniteType zv := by rw [hzvdef]; infer_instance
+  have : AlgebraicGeometry.LocallyOfFiniteType zv := by rw [hzvdef]; infer_instance
   have hzvaff : _root_.AlgebraicGeometry.IsAffineHom zv := by rw [hzvdef]; infer_instance
   obtain ⟨Z, z, e, he⟩ := exists_siteObject_of_locallyOfFiniteType B S hS zv
   have hzeq : (BigFppfOver.toScheme B S hS).map z = e.inv ≫ zv := by
@@ -407,7 +409,7 @@ theorem isIntegral_of_universallyClosed_of_injective_of_finiteType
       (isAlgebraicSpace_yoneda B S hS V) p huc
   obtain ⟨c₀, hc₀aff, hc₀surj, hc₀etale⟩ :
       ∃ c : SmallEtale B S hS W.obj,
-        IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj c)) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj c)) ∧
           (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
             (BigFppfOver.toScheme B S hS)).presheaf c.obj.hom ∧
           (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
@@ -439,7 +441,7 @@ theorem isIntegral_of_universallyClosed_of_injective_of_finiteType
     rw [yonedaEquiv_comp, yonedaEquiv_yoneda_map]
     exact yonedaToSchemePoints_app B S hS _ _ g
   -- the canonical morphism on the chart, followed by a morphism out of `Spec C`
-  have hchartπ : ∀ {T : Scheme.{u}} (f : Spec (CommRingCat.of C) ⟶ T),
+  have hchartπ : ∀ {T : AlgebraicGeometry.Scheme.{u}} (f : AlgebraicGeometry.Spec (CommRingCat.of C) ⟶ T),
       yonedaEquiv (c₀.obj.hom ≫ π₀ ≫ schemePointsMap B S hS f) = specMapOfGlobalHom C χ ≫ f :=
     fun f => by
     rw [← Category.assoc, yonedaEquiv_comp_schemePointsMap]
@@ -471,7 +473,7 @@ theorem isIntegral_of_universallyClosed_of_injective_of_finiteType
   -- the chart has dense image in `Spec C`
   have hdense : DenseRange ((BigFppfOver.toScheme B S hS).map g).base := by
     rw [hgs]
-    exact ((Scheme.Hom.surjective e.hom).denseRange).comp
+    exact ((AlgebraicGeometry.Scheme.Hom.surjective e.hom).denseRange).comp
       (denseRange_base_specMapOfGlobalHom χ hχinj) e.hom.base.hom.continuous
   -- the canonical morphism is universally closed and surjective
   have hπuc : UniversallyClosed B S hS π :=
@@ -487,10 +489,10 @@ theorem isIntegral_of_universallyClosed_of_injective_of_finiteType
   have hint : _root_.AlgebraicGeometry.IsIntegralHom zv :=
     _root_.AlgebraicGeometry.IsIntegralHom.iff_universallyClosed_and_isAffineHom.2
       ⟨huczv, hzvaff⟩
-  have h2 : Spec.map (CommRingCat.ofHom ρ) =
+  have h2 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ) =
       zv ≫ ((BigFppfOver.toScheme B S hS).obj V).isoSpec.hom := by
     rw [hzvdef, Category.assoc, Iso.inv_hom_id, Category.comp_id]
-  have : _root_.AlgebraicGeometry.IsIntegralHom (Spec.map (CommRingCat.ofHom ρ)) := by
+  have : _root_.AlgebraicGeometry.IsIntegralHom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ)) := by
     rw [h2]; infer_instance
   exact (_root_.AlgebraicGeometry.IsIntegralHom.SpecMap_iff
     (φ := CommRingCat.ofHom ρ)).1 inferInstance
@@ -510,7 +512,7 @@ integral over `Γ(V, ⊤)`, and `h` is the image of the variable. -/
 @[ega "II 7.3.11" "Integrality of Γ(X"]
 theorem isIntegral_globalFunctions_of_universallyClosed
     {W : AlgebraicSpaces B S hS} {V : BigFppfOver B S hS}
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (p : W.obj ⟶ yoneda.obj V) (huc : UniversallyClosed B S hS p)
     (ψ : Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) →+* globalFunctions B S hS W.obj)
     (hψ : ∀ c : SmallEtale B S hS W.obj,
@@ -549,3 +551,4 @@ theorem isIntegral_globalFunctions_of_universallyClosed
 end AlgebraicGeometry.Space
 
 end
+end Stacks

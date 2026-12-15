@@ -46,20 +46,22 @@ morphisms of `𝒳` alone.
 * [Stacks Project, Tag 050Q](https://stacks.math.columbia.edu/tag/050Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.RelativeInertia
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {𝒮 : Type u₁} [Category.{v₁} 𝒮]
-  {𝒳 : BasedCategory.{v₂, u₂} 𝒮} {𝒴 : BasedCategory.{v₃, u₃} 𝒮}
+variable {𝒮 : Type u₁} [CategoryTheory.Category.{v₁} 𝒮]
+  {𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒮} {𝒴 : CategoryTheory.BasedCategory.{v₃, u₃} 𝒮}
 
 /-- The relative inertia `I_{𝒳/𝒴}` of a 1-morphism `f : 𝒳 ⥤ᵇ 𝒴` of categories over `𝒮`, as a
 category over `𝒮`. Its objects are the pairs `(x, α)` with `x` an object of `𝒳` and `α` an
 automorphism of `x` with `f α = 𝟙`, and it lies over `𝒮` by `(x, α) ↦ 𝒳.p x`. -/
-def basedCategory (f : 𝒳 ⥤ᵇ 𝒴) : BasedCategory.{v₂, max u₂ v₂} 𝒮 :=
-  BasedCategory.ofFunctor (RelativeInertia.π f.toFunctor ⋙ 𝒳.p)
+def basedCategory (f : 𝒳 ⥤ᵇ 𝒴) : CategoryTheory.BasedCategory.{v₂, max u₂ v₂} 𝒮 :=
+  CategoryTheory.BasedCategory.ofFunctor (RelativeInertia.π f.toFunctor ⋙ 𝒳.p)
 
 /-- The forgetful functor `π : I_{𝒳/𝒴} ⥤ 𝒳`, `(x, α) ↦ x`, as a 1-morphism of categories over
 `𝒮`. It is strictly over `𝒮`: the structure functor of `basedCategory f` is by definition
@@ -83,3 +85,4 @@ lemma basedCategory_p (f : 𝒳 ⥤ᵇ 𝒴) :
 end CategoryTheory.RelativeInertia
 
 end
+end Stacks

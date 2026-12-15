@@ -102,7 +102,7 @@ germ of a section to the germ of its image, so they agree on every element of th
 theorem modulesStalkFunctor_map_eq_stalkLinearMap {M N : X.Modules} (φ : M ⟶ N) (x : X)
     (m : (modulesStalkFunctor X x).obj M) :
     ((modulesStalkFunctor X x).map (C := X.Modules) φ).hom m =
-      AlgebraicGeometry.stalkLinearMap M N φ x m := by
+      Root.AlgebraicGeometry.stalkLinearMap M N φ x m := by
   obtain ⟨U, hx, m₀, rfl⟩ := M.presheaf.exists_germ_eq m
   rw [AlgebraicGeometry.stalkLinearMap_germ M N φ U x hx m₀]
   exact modulesStalkFunctor_map_germ x φ U hx m₀
@@ -147,7 +147,7 @@ is `ℐ_x F_{k+2,x} ⊔ ℐ_x ᵏ⁺² F_{k+2,x} = ℐ_x F_{k+2,x}`. -/
 theorem ker_stalk_map_zero (hF : IsCoherentAdicSystem I F) (x : X) (k : ℕ) :
     LinearMap.ker ((modulesStalkFunctor X x).map (C := X.Modules)
         (F.map (homOfLE (Nat.zero_le (k + 1))).op)).hom =
-      IdealSheafData.stalk I x •
+      AlgebraicGeometry.IdealSheafData.stalk I x •
         (⊤ : Submodule (X.presheaf.stalk x)
           ((modulesStalkFunctor X x).obj (F.obj (op (k + 1))))) := by
   induction k with
@@ -155,7 +155,7 @@ theorem ker_stalk_map_zero (hF : IsCoherentAdicSystem I F) (x : X) (k : ℕ) :
     have hhom : (homOfLE (Nat.zero_le (0 + 1))).op = (homOfLE (Nat.le_succ 0)).op :=
       Subsingleton.elim _ _
     have h := Stacks.Algebraization.ker_stalk_coherentAdicTransition (J := I) ⟨F, hF⟩ x 0
-    have hpow : IdealSheafData.stalk I x ^ (0 + 1) = IdealSheafData.stalk I x := pow_one _
+    have hpow : AlgebraicGeometry.IdealSheafData.stalk I x ^ (0 + 1) = AlgebraicGeometry.IdealSheafData.stalk I x := pow_one _
     rw [hhom]
     exact h.trans (by rw [hpow])
   | succ k ih =>
@@ -169,9 +169,9 @@ theorem ker_stalk_map_zero (hF : IsCoherentAdicSystem I F) (x : X) (k : ℕ) :
       Stacks.Algebraization.surjective_stalk_coherentAdicTransition (J := I) ⟨F, hF⟩ x (k + 1)
     have hmap : Submodule.map ((modulesStalkFunctor X x).map (C := X.Modules)
           (F.map (homOfLE (Nat.le_succ (k + 1))).op)).hom
-        (IdealSheafData.stalk I x • (⊤ : Submodule (X.presheaf.stalk x)
+        (AlgebraicGeometry.IdealSheafData.stalk I x • (⊤ : Submodule (X.presheaf.stalk x)
           ((modulesStalkFunctor X x).obj (F.obj (op (k + 1 + 1)))))) =
-        IdealSheafData.stalk I x • (⊤ : Submodule (X.presheaf.stalk x)
+        AlgebraicGeometry.IdealSheafData.stalk I x • (⊤ : Submodule (X.presheaf.stalk x)
           ((modulesStalkFunctor X x).obj (F.obj (op (k + 1))))) := by
       rw [Submodule.map_smul'', Submodule.map_top, LinearMap.range_eq_top.mpr hsurj]
     have hker := Stacks.Algebraization.ker_stalk_coherentAdicTransition (J := I) ⟨F, hF⟩ x (k + 1)
@@ -204,15 +204,15 @@ theorem stalk_principalRaise_stalk_mapFamily (hF : IsCoherentAdicSystem I F) (t 
 `ℐ_x ⁿ⁺¹ F_{n+1,x}`, which is the kernel of the transition map. -/
 theorem injective_stalk_principalRaise (hF : IsCoherentAdicSystem I F) (t : Γ(X, ⊤))
     (ht : ∀ V : X.affineOpens, restrictTop t V.val ∈ I.ideal V) (n : ℕ) (x : X)
-    (hgen : IdealSheafData.stalk I x = Ideal.span {(X.presheaf.Γgerm x).hom t})
+    (hgen : AlgebraicGeometry.IdealSheafData.stalk I x = Ideal.span {(X.presheaf.Γgerm x).hom t})
     (hreg : (X.presheaf.Γgerm x).hom t ∈ nonZeroDivisors (X.presheaf.stalk x))
     (hfree : ∃ r : ℕ, Nonempty ((modulesStalkFunctor X x).obj (F.obj (op (n + 1)))
       ≃ₗ[X.presheaf.stalk x]
-        (Fin r → (X.presheaf.stalk x ⧸ IdealSheafData.stalk I x ^ (n + 1 + 1))))) :
+        (Fin r → (X.presheaf.stalk x ⧸ AlgebraicGeometry.IdealSheafData.stalk I x ^ (n + 1 + 1))))) :
     Function.Injective ((modulesStalkFunctor X x).map (C := X.Modules)
       (principalRaise hF t ht n)).hom := by
   obtain ⟨r, ⟨e⟩⟩ := hfree
-  have hJ : IdealSheafData.stalk I x ^ (n + 1 + 1) =
+  have hJ : AlgebraicGeometry.IdealSheafData.stalk I x ^ (n + 1 + 1) =
       Ideal.span {(X.presheaf.Γgerm x).hom t ^ (n + 1 + 1)} := by
     rw [hgen, Ideal.span_singleton_pow]
   have hsurj : Function.Surjective ((modulesStalkFunctor X x).map (C := X.Modules)
@@ -227,7 +227,7 @@ theorem injective_stalk_principalRaise (hF : IsCoherentAdicSystem I F) (t : Γ(X
     exact hzero
   obtain ⟨y, hy⟩ :=
     Stacks.AdicTorsion.exists_eq_pow_smul_of_smul_eq_zero_of_linearEquiv hreg (n + 1) r hJ e hTb
-  have hmem : b ∈ IdealSheafData.stalk I x ^ (n + 1) •
+  have hmem : b ∈ AlgebraicGeometry.IdealSheafData.stalk I x ^ (n + 1) •
       (⊤ : Submodule (X.presheaf.stalk x)
         ((modulesStalkFunctor X x).obj (F.obj (op (n + 1))))) := by
     rw [hy]
@@ -241,7 +241,7 @@ theorem injective_stalk_principalRaise (hF : IsCoherentAdicSystem I F) (t : Γ(X
 `ι_n` of the class of `b`. -/
 theorem ker_stalk_proj_le_range_stalk_principalRaise (hF : IsCoherentAdicSystem I F)
     (t : Γ(X, ⊤)) (ht : ∀ V : X.affineOpens, restrictTop t V.val ∈ I.ideal V) (n : ℕ) (x : X)
-    (hgen : IdealSheafData.stalk I x = Ideal.span {(X.presheaf.Γgerm x).hom t}) :
+    (hgen : AlgebraicGeometry.IdealSheafData.stalk I x = Ideal.span {(X.presheaf.Γgerm x).hom t}) :
     LinearMap.ker ((modulesStalkFunctor X x).map (C := X.Modules)
         (proj (objFamily F) (mapFamily F) (n + 1))).hom ≤
       LinearMap.range ((modulesStalkFunctor X x).map (C := X.Modules)
@@ -269,11 +269,11 @@ This is the step left open by the reduction of
 two hypotheses of [Stacks, Tag 0DXW] on `t` and on `F_m` are used. -/
 theorem shortExact_principalShortComplex (hF : IsCoherentAdicSystem I F) (t : Γ(X, ⊤))
     (ht : ∀ V : X.affineOpens, restrictTop t V.val ∈ I.ideal V)
-    (hgen : ∀ x : X, IdealSheafData.stalk I x = Ideal.span {(X.presheaf.Γgerm x).hom t})
+    (hgen : ∀ x : X, AlgebraicGeometry.IdealSheafData.stalk I x = Ideal.span {(X.presheaf.Γgerm x).hom t})
     (hreg : ∀ x : X, (X.presheaf.Γgerm x).hom t ∈ nonZeroDivisors (X.presheaf.stalk x))
     (hfree : ∀ (m : ℕ) (x : X), ∃ r : ℕ,
       Nonempty ((modulesStalkFunctor X x).obj (F.obj (op m)) ≃ₗ[X.presheaf.stalk x]
-        (Fin r → (X.presheaf.stalk x ⧸ IdealSheafData.stalk I x ^ (m + 1)))))
+        (Fin r → (X.presheaf.stalk x ⧸ AlgebraicGeometry.IdealSheafData.stalk I x ^ (m + 1)))))
     (n : ℕ) :
     (ShortComplex.mk (principalRaise hF t ht n) (proj (objFamily F) (mapFamily F) (n + 1))
       (principalRaise_comp_proj hF t ht n)).ShortExact := by
@@ -304,7 +304,7 @@ The stalk is the image of `I` under `A → Γ(U, 𝒪_U) → 𝒪_{U,x}`
 is principal on the image of its generator. -/
 theorem stalk_idealOnOpen_eq_span_germOfBase {f : S.A} (hI : S.I = Ideal.span {f})
     (x : S.U.toScheme) :
-    IdealSheafData.stalk (idealOnOpen S) x = Ideal.span {germOfBase S x f} := by
+    AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) x = Ideal.span {germOfBase S x f} := by
   rw [stalk_idealOnOpen_eq_map_scalarMap S x, hI, Ideal.map_span, Set.image_singleton]
   rfl
 
@@ -322,7 +322,7 @@ theorem shortExact_principalShortComplex {f : S.A} (hf : f ∈ S.I)
       Nonempty ((Stacks.ModuleSkyscraper.modulesStalkFunctor S.U.toScheme x).obj (systemObj S F m)
         ≃ₗ[S.U.toScheme.presheaf.stalk x]
         (Fin r → (S.U.toScheme.presheaf.stalk x ⧸
-          IdealSheafData.stalk (idealOnOpen S) x ^ (m + 1)))))
+          AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) x ^ (m + 1)))))
     (n : ℕ) :
     (principalShortComplex S F hf n).ShortExact :=
   Stacks.Coherent.IsCoherentAdicSystem.shortExact_principalShortComplex F.property
@@ -345,7 +345,7 @@ theorem hasPrincipalShortExactSequences_of_principal {f : S.A} (hI : S.I = Ideal
       Nonempty ((Stacks.ModuleSkyscraper.modulesStalkFunctor S.U.toScheme x).obj (systemObj S F m)
         ≃ₗ[S.U.toScheme.presheaf.stalk x]
         (Fin r → (S.U.toScheme.presheaf.stalk x ⧸
-          IdealSheafData.stalk (idealOnOpen S) x ^ (m + 1))))) :
+          AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) x ^ (m + 1))))) :
     HasPrincipalShortExactSequences S F f :=
   have hf : f ∈ S.I := hI ▸ Ideal.mem_span_singleton_self f
   hasPrincipalShortExactSequences_of_shortExact S F hf

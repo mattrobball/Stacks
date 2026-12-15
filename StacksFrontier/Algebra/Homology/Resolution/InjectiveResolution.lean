@@ -62,9 +62,10 @@ complexes with both squares commuting.
 
 @[expose] public section
 
+namespace Stacks
 universe w v u
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 section Homotopy
 
@@ -77,14 +78,15 @@ injective object and `α ≫ β₀` is homotopic to `γ`, then `γ = α ≫ β` 
 private lemma Homotopy.exists_comp_eq [∀ n, Injective (I.X n)] {α : K ⟶ L} [∀ n, Mono (α.f n)]
     {β₀ : L ⟶ I} {γ : K ⟶ I} (h : Homotopy (α ≫ β₀) γ) :
     ∃ β : L ⟶ I, α ≫ β = γ :=
-  ⟨β₀ - nullHomotopicMap fun i j ↦ Injective.factorThru (h.hom i j) (α.f i), by
-    rw [Preadditive.comp_sub, comp_nullHomotopicMap,
+  ⟨β₀ - _root_.Homotopy.nullHomotopicMap fun i j ↦ Injective.factorThru (h.hom i j) (α.f i), by
+    rw [Preadditive.comp_sub, _root_.Homotopy.comp_nullHomotopicMap,
       funext₂ fun i j ↦ Injective.comp_factorThru (h.hom i j) (α.f i),
       ← h.sub_eq_nullHomotopicMap, sub_sub_cancel]⟩
 
 end Homotopy
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-- Let `C` be a category with zero morphisms, a zero object and homology for every short complex,
 and let `K` be a cochain complex of `C`. The cohomology of `K` vanishes in all degrees `< n` if and
@@ -109,13 +111,13 @@ monomorphisms. -/
 @[stacks 013K, sga "4½ Etat_0 3.2.3" "(4) existence", sga "4½ Etat_0 4.2.3.1" "Corollary 1"]
 public theorem exists_injectiveResolution_isStrictlyGE [EnoughInjectives A] (a : ℤ)
     (K : CochainComplex A ℤ) [K.IsGE a] :
-    ∃ (R : K.InjectiveResolution) (_ : K.IsStrictlyGE a → ∀ n, Mono (R.ι.f n)),
+    ∃ (R : (InjectiveResolution K)) (_ : K.IsStrictlyGE a → ∀ n, Mono (R.ι.f n)),
       R.cocomplex.IsStrictlyGE a := by
   obtain ⟨L, f, hf, hinj, hmono, hLGE⟩ :=
     exists_quasiIso_prop_isStrictlyGE (isInjective A)
       (fun X ↦ ⟨Injective.under X, inferInstance, Injective.ι X, inferInstance⟩) a K
   exact ⟨{ cocomplex := L
-           boundedBelow := (plus_iff A L).2 ⟨a, hLGE⟩
+           boundedBelow := (_root_.CochainComplex.plus_iff A L).2 ⟨a, hLGE⟩
            injective := hinj
            ι := f
            quasiIso := hf }, hmono, hLGE⟩
@@ -132,7 +134,7 @@ lemma bijective_precomp_quotient_map [I.IsKInjective] (α : K ⟶ L) [QuasiIso �
     Function.Bijective (fun β : (HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj L ⟶
         (HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I =>
       (HomotopyCategory.quotient A (ComplexShape.up ℤ)).map α ≫ β) := by
-  have hI := IsKInjective.rightOrthogonal I
+  have hI := _root_.CochainComplex.IsKInjective.rightOrthogonal I
   rw [← ObjectProperty.isLocal_trW] at hI
   refine hI _ ?_
   rw [← HomotopyCategory.quasiIso_eq_trW_subcategoryAcyclic,
@@ -163,7 +165,7 @@ public theorem IsKInjective.exists_factorization_of_quasiIso [I.IsKInjective] (�
   refine ⟨exists_nonempty_homotopy_comp α γ, ?_⟩
   intro _ _
   obtain ⟨_, ⟨h⟩⟩ := exists_nonempty_homotopy_comp α γ
-  exact h.exists_comp_eq
+  exact (Stacks.Homotopy.exists_comp_eq h)
 
 /-- Let `A` be an abelian category, let `α : K ⟶ L` be a quasi-isomorphism of cochain complexes of
 `A` and let `I` be a K-injective cochain complex of `A`. Then two morphisms `β₁, β₂ : L ⟶ I` with
@@ -191,7 +193,7 @@ section FiveLemma
 variable {V : Type u} [Category.{v} V] [Abelian V] {ι : Type*} {c : ComplexShape ι}
   {S₁ S₂ : ShortComplex (HomologicalComplex V c)}
 
-open HomologicalComplex HomologySequence ComposableArrows
+open _root_.HomologicalComplex HomologySequence ComposableArrows
 
 /-- The exact sequence `H_i(X₃) ⟶ H_j(X₁) ⟶ H_j(X₂) ⟶ H_j(X₃) ⟶ H_k(X₁)` attached to a short
 exact sequence `S` of homological complexes and to degrees `i`, `j`, `k` with `c.Rel i j` and
@@ -215,10 +217,10 @@ private noncomputable def mapComposableArrows₄ (φ : S₁ ⟶ S₂) (hS₁ : S
   homMk₄ (HomologicalComplex.homologyMap φ.τ₃ i) (HomologicalComplex.homologyMap φ.τ₁ j)
     (HomologicalComplex.homologyMap φ.τ₂ j) (HomologicalComplex.homologyMap φ.τ₃ j)
     (HomologicalComplex.homologyMap φ.τ₁ k)
-    (δ_naturality φ hS₁ hS₂ i j hij)
+    (HomologySequence.δ_naturality φ hS₁ hS₂ i j hij)
     (naturality' (mapComposableArrows₂ φ j) 0 1)
     (naturality' (mapComposableArrows₂ φ j) 1 2)
-    (δ_naturality φ hS₁ hS₂ j k hjk)
+    (HomologySequence.δ_naturality φ hS₁ hS₂ j k hjk)
 
 /-- The five lemma for the middle term: if `φ : S₁ ⟶ S₂` is a morphism of short exact sequences of
 homological complexes whose degrees each have a predecessor and a successor, and if `φ.τ₁` and
@@ -391,8 +393,8 @@ monomorphism in every degree. Then there is a morphism `δ : I₃ ⟶ I₁⟦1�
 0 ⟶ I₁ ⟶ CochainComplex.twist δ ⟶ I₃ ⟶ 0
 ```
 commute, the outer verticals being `R₁.ι` and `R₃.ι`. -/
-private lemma exists_hom_twist (hS : S.ShortExact) (R₁ : S.X₁.InjectiveResolution)
-    (R₃ : S.X₃.InjectiveResolution) [∀ n, Mono (R₃.ι.f n)] :
+private lemma exists_hom_twist (hS : S.ShortExact) (R₁ : (Stacks.CochainComplex.InjectiveResolution S.X₁))
+    (R₃ : (Stacks.CochainComplex.InjectiveResolution S.X₃)) [∀ n, Mono (R₃.ι.f n)] :
     ∃ (δ : R₃.cocomplex ⟶ R₁.cocomplex⟦(1 : ℤ)⟧) (ι₂ : S.X₂ ⟶ CochainComplex.twist δ),
       R₁.ι ≫ CochainComplex.twistι δ = S.f ≫ ι₂ ∧ ι₂ ≫ CochainComplex.twistπ δ = S.g ≫ R₃.ι := by
   have hmono : ∀ n, Mono (S.f.f n) := fun n =>
@@ -419,6 +421,7 @@ private lemma exists_hom_twist (hS : S.ShortExact) (R₁ : S.X₁.InjectiveResol
 end Horseshoe
 
 namespace CategoryTheory.ShortComplex.ShortExact
+open scoped _root_.CategoryTheory.ShortComplex _root_.CategoryTheory.ShortComplex.ShortExact
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
@@ -433,8 +436,8 @@ then `I₂` and `I₃` may be chosen to do so as well. -/
   assertion follows by resolving the first term with 013K"]
 public theorem exists_shortExact_injectiveResolution [EnoughInjectives A] (a : ℤ)
     {S : ShortComplex (CochainComplex A ℤ)} (hS : S.ShortExact) [S.X₂.IsStrictlyGE a]
-    (R₁ : S.X₁.InjectiveResolution) :
-    ∃ (R₂ : S.X₂.InjectiveResolution) (R₃ : S.X₃.InjectiveResolution)
+    (R₁ : (Stacks.CochainComplex.InjectiveResolution S.X₁)) :
+    ∃ (R₂ : (Stacks.CochainComplex.InjectiveResolution S.X₂)) (R₃ : (Stacks.CochainComplex.InjectiveResolution S.X₃))
       (f : R₁.cocomplex ⟶ R₂.cocomplex) (g : R₂.cocomplex ⟶ R₃.cocomplex)
       (w : f ≫ g = 0) (_ : (ShortComplex.mk f g w).ShortExact)
       (_ : R₁.cocomplex.IsStrictlyGE a →
@@ -472,3 +475,4 @@ add_to_stacks 013R "the conclusion at one morphism, the source's sentence: a mor
 add_to_stacks 013R "the conclusion in `K(A)`: a K-injective complex is right orthogonal to the \
   acyclic complexes, i.e. every morphism `K ⟶ I` of `K(A)` with `K` acyclic is zero"
   CochainComplex.IsKInjective.rightOrthogonal
+end Stacks

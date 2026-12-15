@@ -46,13 +46,15 @@ then agree on `X ×_X Y` by Stacks 0EQR along `X ×_X Y ⟶ Y`.
 * [Stacks Project, Tag 0EQR](https://stacks.math.columbia.edu/tag/0EQR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open PrivateChern
 
@@ -105,7 +107,7 @@ include hL in
 an invertible module: the tautological surjection `π^*ℒ ⟶ 𝒪_P(1)` is an isomorphism
 (`AlgebraicGeometry.Space.PrivateChern.isIso_projectiveBundleTautological`), and
 `g'^*π^*ℒ ≅ (π ∘ g')^*ℒ = (g ∘ π')^*ℒ ≅ π'^*g^*ℒ`. -/
-def rankOneTestTwistIso [L.IsQuasicoherentOnSite]
+def rankOneTestTwistIso [(SheafOfModules.IsQuasicoherentOnSite L)]
     (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite L)
     {Y : D.Ambient} (g : Y ⟶ X) (hY : D.IsGood (g ≫ sX)) :
     (modulePullback D.site D.base D.base_mem
@@ -233,7 +235,7 @@ theorem chernClass_rank_one_cap
 theorem homMk_pullbackSnd_comp_goodSpaceHom {Y : D.Ambient} (g : Y ⟶ X)
     (hY : D.IsGood (g ≫ sX)) (hXg : D.IsGood (pullback.fst (𝟙 X) g ≫ sX)) :
     (ObjectProperty.homMk (pullback.snd (𝟙 X) g) :
-        (⟨pullback (𝟙 X) g, hXg.1⟩ : AlgebraicSpaces D.site D.base D.base_mem) ⟶ ⟨Y, hY.1⟩) ≫
+        (⟨Limits.pullback (𝟙 X) g, hXg.1⟩ : AlgebraicSpaces D.site D.base D.base_mem) ⟶ ⟨Y, hY.1⟩) ≫
       goodSpaceHom D sX hX g hY = firstChernBivariantFst D sX hX g hXg :=
   ObjectProperty.hom_ext _ (pullback.condition.symm.trans (Category.comp_id _))
 
@@ -242,7 +244,7 @@ def testSpaceLineIso {Y : D.Ambient} (g : Y ⟶ X) (hY : D.IsGood (g ≫ sX))
     (hXg : D.IsGood (pullback.fst (𝟙 X) g ≫ sX)) :
     (modulePullback D.site D.base D.base_mem
       (ObjectProperty.homMk (pullback.snd (𝟙 X) g) :
-        (⟨pullback (𝟙 X) g, hXg.1⟩ : AlgebraicSpaces D.site D.base D.base_mem) ⟶
+        (⟨Limits.pullback (𝟙 X) g, hXg.1⟩ : AlgebraicSpaces D.site D.base D.base_mem) ⟶
           ⟨Y, hY.1⟩)).obj (pullbackLine D (g ≫ sX) hY sX hX g L) ≅
       (modulePullback D.site D.base D.base_mem (firstChernBivariantFst D sX hX g hXg)).obj L :=
   (modulePullbackCompIso D.site D.base D.base_mem _ (goodSpaceHom D sX hX g hY)).app L ≪≫
@@ -380,3 +382,4 @@ end RankOne
 end AlgebraicGeometry.Space
 
 end
+end Stacks

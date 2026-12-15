@@ -350,7 +350,7 @@ theorem hp_tmul (W : V.toScheme.Opens) (hxW : x ∈ W)
           (stalkAlgEquiv V x ((V.toScheme.presheaf.germ W x hxW).hom s) ⊗ₜ[Γ(X, V)] m)))
     (wholeStepMap_f_negOne V (naiveCotangentModules f) (nlSelfModD f hVU)
       (descDatumNegOne f hVU) (descDatumZero f hVU) (descDatum_comm f hVU)
-      (Scheme.naiveCotangentComplex_isZero_X f 1 (by decide) (by decide))))) ?_
+      (AlgebraicGeometry.Scheme.naiveCotangentComplex_isZero_X f 1 (by decide) (by decide))))) ?_
   refine Eq.trans (congrArg (vNegOne V x f) (Eq.trans
     (stalkFunctor_map_hom_desc_symm_tmul V x
       (HomologicalComplex.doubleXIso₀
@@ -512,7 +512,7 @@ theorem hq_tmul (W : V.toScheme.Opens) (hxW : x ∈ W)
           (stalkAlgEquiv V x ((V.toScheme.presheaf.germ W x hxW).hom s) ⊗ₜ[Γ(X, V)] m)))
     (wholeStepMap_f_zero V (naiveCotangentModules f) (nlSelfModD f hVU)
       (descDatumNegOne f hVU) (descDatumZero f hVU) (descDatum_comm f hVU)
-      (Scheme.naiveCotangentComplex_isZero_X f 1 (by decide) (by decide))))) ?_
+      (AlgebraicGeometry.Scheme.naiveCotangentComplex_isZero_X f 1 (by decide) (by decide))))) ?_
   refine Eq.trans (congrArg (vZero V x f) (Eq.trans
     (stalkFunctor_map_hom_desc_symm_tmul V x
       (HomologicalComplex.doubleXIso₁

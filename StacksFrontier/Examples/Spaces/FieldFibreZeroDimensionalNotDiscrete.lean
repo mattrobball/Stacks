@@ -83,25 +83,27 @@ on `f` suffices; the repaired forms are in
 * [Stacks Project, Tag 0ACK](https://stacks.math.columbia.edu/tag/0ACK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_fieldFibreZeroDimensionalNotDiscrete
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_fieldFibreZeroDimensionalNotDiscrete
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf_fieldFibreZeroDimensionalNotDiscrete B S hS).has_limit _
@@ -112,7 +114,7 @@ variable (D : FiniteTypeOverField.{u})
 
 /-- The field-valued point of the base of a space locally of finite type over a field given by
 the identity section over the spectrum of that field. -/
-def tautologicalBasePoint : FieldValuedPoint D.B (Spec (.of D.k)) D.base_mem
+def tautologicalBasePoint : FieldValuedPoint D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem
     (yoneda.obj (Over.mk (𝟙 (D.B.obj D.base_mem)))) where
   carrier := D.k
   contained := D.base_mem
@@ -121,13 +123,13 @@ def tautologicalBasePoint : FieldValuedPoint D.B (Spec (.of D.k)) D.base_mem
 
 /-- The morphism presented by the tautological point of the base is the identity of the base. -/
 theorem fieldMorphism_tautologicalBasePoint :
-    fieldMorphism D.B (Spec (.of D.k)) D.base_mem
+    fieldMorphism D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem
       (yoneda.obj (Over.mk (𝟙 (D.B.obj D.base_mem)))) (tautologicalBasePoint D) = 𝟙 _ :=
   (Equiv.symm_apply_eq yonedaEquiv).mpr rfl
 
 /-- The morphism presented by the tautological point of the base is an isomorphism. -/
 theorem isIso_fieldMorphism_tautologicalBasePoint :
-    IsIso (fieldMorphism D.B (Spec (.of D.k)) D.base_mem
+    IsIso (fieldMorphism D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem
       (yoneda.obj (Over.mk (𝟙 (D.B.obj D.base_mem)))) (tautologicalBasePoint D)) := by
   rw [fieldMorphism_tautologicalBasePoint]
   exact IsIso.id _
@@ -135,22 +137,22 @@ theorem isIso_fieldMorphism_tautologicalBasePoint :
 /-- The point space of the field fibre at the tautological point of the base is homeomorphic to
 the point space of the space itself: that fibre is a pullback along an isomorphism. -/
 def homeoTautologicalFieldFibre :
-    points D.B (Spec (.of D.k)) D.base_mem
-        (fieldFibre D.B (Spec (.of D.k)) D.base_mem D.X.hom (tautologicalBasePoint D)) ≃ₜ
-      points D.B (Spec (.of D.k)) D.base_mem D.X.left :=
+    points D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem
+        (fieldFibre D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem D.X.hom (tautologicalBasePoint D)) ≃ₜ
+      points D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem D.X.left :=
   haveI := isIso_fieldMorphism_tautologicalBasePoint D
   haveI := pullback_fst_iso_of_right_iso D.X.hom
-    (fieldMorphism D.B (Spec (.of D.k)) D.base_mem
+    (fieldMorphism D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem
       (yoneda.obj (Over.mk (𝟙 (D.B.obj D.base_mem)))) (tautologicalBasePoint D))
-  pointsHomeomorphOfIso D.B (Spec (.of D.k)) D.base_mem
+  pointsHomeomorphOfIso D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem
     (asIso (pullback.fst D.X.hom
-      (fieldMorphism D.B (Spec (.of D.k)) D.base_mem
+      (fieldMorphism D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem
         (yoneda.obj (Over.mk (𝟙 (D.B.obj D.base_mem)))) (tautologicalBasePoint D))))
 
 /-- At the tautological point of the base, condition (6) of Stacks 0ACK is condition (3) of
 Stacks 0ACA for the space itself. -/
 theorem isZeroDimensionalFieldFibrePoints_tautologicalBasePoint_iff :
-    IsZeroDimensionalFieldFibrePoints D.B (Spec (.of D.k)) D.base_mem D.X.hom
+    IsZeroDimensionalFieldFibrePoints D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem D.X.hom
         (tautologicalBasePoint D) ↔ D.ZeroTopologicalDimension :=
   iff_of_eq (congrArg (fun d ↦ d = (0 : WithBot ℕ∞))
     (IsHomeomorph.topologicalKrullDim_eq _ (homeoTautologicalFieldFibre D).isHomeomorph))
@@ -158,7 +160,7 @@ theorem isZeroDimensionalFieldFibrePoints_tautologicalBasePoint_iff :
 /-- At the tautological point of the base, condition (5) of Stacks 0ACK is condition (2) of
 Stacks 0ACA for the space itself. -/
 theorem isDiscreteFieldFibrePoints_tautologicalBasePoint_iff :
-    IsDiscreteFieldFibrePoints D.B (Spec (.of D.k)) D.base_mem D.X.hom
+    IsDiscreteFieldFibrePoints D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem D.X.hom
         (tautologicalBasePoint D) ↔ D.DiscretePoints :=
   (homeoTautologicalFieldFibre D).discreteTopology_iff
 
@@ -167,10 +169,10 @@ theorem isDiscreteFieldFibrePoints_tautologicalBasePoint_iff :
 /-- The set-theoretic fibre over the tautological point of the base is the whole point space,
 the base having a single point. -/
 theorem setFibre_tautologicalBasePoint :
-    setFibre D.B (Spec (.of D.k)) D.base_mem D.X.hom (tautologicalBasePoint D) = Set.univ := by
-  have hsub : Subsingleton (points D.B (Spec (.of D.k)) D.base_mem
+    setFibre D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem D.X.hom (tautologicalBasePoint D) = Set.univ := by
+  have hsub : Subsingleton (points D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem
       (yoneda.obj (Over.mk (𝟙 (D.B.obj D.base_mem))))) :=
-    subsingleton_points_yoneda_siteObject D.B (Spec (.of D.k)) D.base_mem
+    subsingleton_points_yoneda_siteObject D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem
       (tautologicalBasePoint D)
   exact Set.eq_univ_of_forall fun _ ↦ hsub.elim _ _
 
@@ -182,7 +184,7 @@ Every refutation below therefore holds with the nonemptiness hypothesis in force
 shows the Kolmogorov hypothesis of the repaired statements to be forced: those statements
 already assume a nonempty fibre, so nonemptiness alone does not repair them. -/
 theorem nonempty_setFibre_tautologicalBasePoint :
-    (setFibre D.B (Spec (.of D.k)) D.base_mem D.X.hom (tautologicalBasePoint D)).Nonempty := by
+    (setFibre D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem D.X.hom (tautologicalBasePoint D)).Nonempty := by
   have := D.nonempty
   rw [setFibre_tautologicalBasePoint D]
   exact Set.univ_nonempty
@@ -195,7 +197,7 @@ and a field-valued point of the target, whose field fibre has point space of Kru
 zero and not discrete. -/
 @[stacks 0ACK "the unrestricted (6) => (5) is false, even for a decent target"]
 theorem not_forall_isDiscreteFieldFibrePoints_of_isZeroDimensionalFieldFibrePoints :
-    ¬ ∀ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    ¬ ∀ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
         (X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B S hS X →
         IsAlgebraicSpace B S hS Y → IsDecentSpace B S hS Y → ∀ f : X ⟶ Y,
         IsLocallyOfFiniteType B S hS f → ∀ p : FieldValuedPoint B S hS Y,
@@ -206,7 +208,7 @@ theorem not_forall_isDiscreteFieldFibrePoints_of_isZeroDimensionalFieldFibrePoin
   obtain ⟨D, h6, h5, -, -⟩ :=
     Stacks.Examples.DimensionVersusPointSet.exists_zeroTopologicalDimension_not_discretePoints.{u}
   exact h5 ((isDiscreteFieldFibrePoints_tautologicalBasePoint_iff D).mp
-    (h D.B (Spec (.of D.k)) D.base_mem _ _ D.isAlgebraicSpace (isAlgebraicSpace_yoneda _ _ _ _)
+    (h D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem _ _ D.isAlgebraicSpace (isAlgebraicSpace_yoneda _ _ _ _)
       (isDecentSpace_yoneda _ _ _ _) D.X.hom D.locallyOfFiniteType _
       (nonempty_setFibre_tautologicalBasePoint D)
       ((isZeroDimensionalFieldFibrePoints_tautologicalBasePoint_iff D).mpr h6)))
@@ -215,7 +217,7 @@ theorem not_forall_isDiscreteFieldFibrePoints_of_isZeroDimensionalFieldFibrePoin
 Condition (7) implies condition (5) with no further hypothesis, which condition (6) does not. -/
 @[stacks 0ACK "the source's unrestricted (6) => (7) is false, even for a decent target"]
 theorem not_forall_isZeroDimensionalFieldFibre_of_isZeroDimensionalFieldFibrePoints :
-    ¬ ∀ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    ¬ ∀ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
         (X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
         (hY : IsAlgebraicSpace B S hS Y), IsDecentSpace B S hS Y → ∀ f : X ⟶ Y,
         IsLocallyOfFiniteType B S hS f → ∀ p : FieldValuedPoint B S hS Y,
@@ -233,7 +235,7 @@ Conditions (5) and (8) are equivalent with no further hypothesis, and condition 
 neither. -/
 @[stacks 0ACK "the source's unrestricted (6) => (8) is false, even for a decent target"]
 theorem not_forall_isQuasiFiniteAboveFieldValuedPoint_of_isZeroDimensionalFieldFibrePoints :
-    ¬ ∀ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    ¬ ∀ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
         (X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B S hS X →
         IsAlgebraicSpace B S hS Y → IsDecentSpace B S hS Y → ∀ f : X ⟶ Y,
         IsLocallyOfFiniteType B S hS f → ∀ p : FieldValuedPoint B S hS Y,
@@ -250,7 +252,7 @@ theorem not_forall_isQuasiFiniteAboveFieldValuedPoint_of_isZeroDimensionalFieldF
 that equivalence, in the source's own vocabulary. -/
 @[stacks 0ACK "the row (5) <=> (6) <=> (7) <=> (8) is false as stated"]
 theorem not_forall_isDiscreteFieldFibrePoints_iff_isZeroDimensionalFieldFibrePoints :
-    ¬ ∀ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    ¬ ∀ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
         (X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B S hS X →
         IsAlgebraicSpace B S hS Y → IsDecentSpace B S hS Y → ∀ f : X ⟶ Y,
         IsLocallyOfFiniteType B S hS f → ∀ p : FieldValuedPoint B S hS Y,
@@ -266,14 +268,14 @@ theorem not_forall_isDiscreteFieldFibrePoints_iff_isZeroDimensionalFieldFibrePoi
 /-- The set-theoretic fibre over the tautological point of the base is homeomorphic to the point
 space of the space itself. -/
 def homeoSetFibreTautologicalBasePoint :
-    setFibre D.B (Spec (.of D.k)) D.base_mem D.X.hom (tautologicalBasePoint D) ≃ₜ
-      points D.B (Spec (.of D.k)) D.base_mem D.X.left :=
+    setFibre D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem D.X.hom (tautologicalBasePoint D) ≃ₜ
+      points D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem D.X.left :=
   (Homeomorph.setCongr (setFibre_tautologicalBasePoint D)).trans (Homeomorph.Set.univ _)
 
 /-- At the tautological point of the base, condition (3) of Stacks 0ACK is condition (3) of
 Stacks 0ACA for the space itself. -/
 theorem isZeroDimensionalSetFibre_tautologicalBasePoint_iff :
-    IsZeroDimensionalSetFibre D.B (Spec (.of D.k)) D.base_mem D.X.hom
+    IsZeroDimensionalSetFibre D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem D.X.hom
         (tautologicalBasePoint D) ↔ D.ZeroTopologicalDimension :=
   iff_of_eq (congrArg (fun d ↦ d = (0 : WithBot ℕ∞))
     (IsHomeomorph.topologicalKrullDim_eq _ (homeoSetFibreTautologicalBasePoint D).isHomeomorph))
@@ -281,7 +283,7 @@ theorem isZeroDimensionalSetFibre_tautologicalBasePoint_iff :
 /-- At the tautological point of the base, condition (2) of Stacks 0ACK is condition (2) of
 Stacks 0ACA for the space itself. -/
 theorem isDiscreteSetFibre_tautologicalBasePoint_iff :
-    IsDiscreteSetFibre D.B (Spec (.of D.k)) D.base_mem D.X.hom
+    IsDiscreteSetFibre D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem D.X.hom
         (tautologicalBasePoint D) ↔ D.DiscretePoints :=
   (homeoSetFibreTautologicalBasePoint D).discreteTopology_iff
 
@@ -291,7 +293,7 @@ space, and a field-valued point of the target, whose set-theoretic fibre has Kru
 zero and is not discrete. -/
 @[stacks 0ACK "the decent-target clause's (3) => (2) is false"]
 theorem not_forall_isDiscreteSetFibre_of_isZeroDimensionalSetFibre :
-    ¬ ∀ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    ¬ ∀ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
         (X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B S hS X →
         IsAlgebraicSpace B S hS Y → IsDecentSpace B S hS Y → ∀ f : X ⟶ Y,
         IsLocallyOfFiniteType B S hS f → ∀ p : FieldValuedPoint B S hS Y,
@@ -301,7 +303,7 @@ theorem not_forall_isDiscreteSetFibre_of_isZeroDimensionalSetFibre :
   obtain ⟨D, h3, h2, -, -⟩ :=
     Stacks.Examples.DimensionVersusPointSet.exists_zeroTopologicalDimension_not_discretePoints.{u}
   exact h2 ((isDiscreteSetFibre_tautologicalBasePoint_iff D).mp
-    (h D.B (Spec (.of D.k)) D.base_mem _ _ D.isAlgebraicSpace (isAlgebraicSpace_yoneda _ _ _ _)
+    (h D.B (AlgebraicGeometry.Spec (.of D.k)) D.base_mem _ _ D.isAlgebraicSpace (isAlgebraicSpace_yoneda _ _ _ _)
       (isDecentSpace_yoneda _ _ _ _) D.X.hom D.locallyOfFiniteType _
       (nonempty_setFibre_tautologicalBasePoint D)
       ((isZeroDimensionalSetFibre_tautologicalBasePoint_iff D).mpr h3)))
@@ -310,7 +312,7 @@ theorem not_forall_isDiscreteSetFibre_of_isZeroDimensionalSetFibre :
 the negation of that equivalence, in the source's own vocabulary. -/
 @[stacks 0ACK "the decent-target clause's (2) <=> (3) is false as stated"]
 theorem not_forall_isDiscreteSetFibre_iff_isZeroDimensionalSetFibre :
-    ¬ ∀ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    ¬ ∀ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
         (X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B S hS X →
         IsAlgebraicSpace B S hS Y → IsDecentSpace B S hS Y → ∀ f : X ⟶ Y,
         IsLocallyOfFiniteType B S hS f → ∀ p : FieldValuedPoint B S hS Y,
@@ -323,3 +325,4 @@ theorem not_forall_isDiscreteSetFibre_iff_isZeroDimensionalSetFibre :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

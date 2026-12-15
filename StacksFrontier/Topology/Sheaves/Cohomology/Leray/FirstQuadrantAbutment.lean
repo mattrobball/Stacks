@@ -93,23 +93,23 @@ as a raw family of steps and inclusions; `toFirstQuadrantAbutment` passes betwee
 @[ega "0 11.1.1" "(e), special case"]
 structure FirstQuadrantAbutsTo (E : E₂CohomologicalSpectralSequenceNat A) (H : ℕ → A) where
   /-- The spectral sequence stabilizes at every bidegree. -/
-  hasPageInfinityAt (p q : ℕ) : E.HasPageInfinityAt (p, q)
+  hasPageInfinityAt (p q : ℕ) : (CategoryTheory.SpectralSequence.HasPageInfinityAt E (p, q))
   /-- The filtration of the abutment in each total degree. -/
   filtration (n : ℕ) : FilteredObject A ℤᵒᵖ
   /-- The underlying object of the filtration is the asserted abutment. -/
   abutmentIso (n : ℕ) : (filtration n).X ≅ H n
   /-- The filtration of every abutment object is finite. -/
-  isFinite (n : ℕ) : Filtration.IsFinite (filtration n).filtration
+  isFinite (n : ℕ) : CategoryTheory.Filtration.IsFinite (filtration n).filtration
   /-- In total degree `n`, the zeroth filtration step is the whole abutment. -/
   isTop (n : ℕ) :
-    (filtration n).filtration.subobject (op (0 : ℤ)) = ⊤
+    (CategoryTheory.Filtration.subobject (filtration n).filtration (op (0 : ℤ))) = ⊤
   /-- In total degree `n`, the `(n + 1)`-st filtration step is zero. -/
   isBot (n : ℕ) :
-    (filtration n).filtration.subobject (op ((n : ℤ) + 1)) = ⊥
+    (CategoryTheory.Filtration.subobject (filtration n).filtration (op ((n : ℤ) + 1))) = ⊥
   /-- The infinity term is the corresponding associated graded object. -/
   gradedIso (p q : ℕ) :
-    E.pageInfinity (p, q) ≅
-      (FilteredObject.gr (p : ℤ)).obj (filtration (p + q))
+    (CategoryTheory.SpectralSequence.pageInfinity E (p, q)) ≅
+      (CategoryTheory.FilteredObject.gr (p : ℤ)).obj (filtration (p + q))
 
 namespace FunctorialFirstQuadrantAbutsTo
 
@@ -157,13 +157,13 @@ Consequently the five-term exact sequence of `FirstQuadrantAbutment` -- `inflati
 def toFirstQuadrantAbutment (h : FirstQuadrantAbutsTo E H) :
     FirstQuadrantAbutment E H where
   obj n p := (h.filtration n).filtration.obj (op (p : ℤ))
-  ι n p := (h.filtration n).filtration.step (FilteredObject.succHom (p : ℤ))
+  ι n p := (CategoryTheory.Filtration.step (h.filtration n).filtration (CategoryTheory.FilteredObject.succHom (p : ℤ)))
   mono_ι _ _ := inferInstance
   topIso n :=
     have : IsIso ((h.filtration n).filtration.ι.app (op (0 : ℤ))) :=
-      (Filtration.subobject_eq_top_iff _ _).1 (h.isTop n)
+      (CategoryTheory.Filtration.subobject_eq_top_iff _ _).1 (h.isTop n)
     asIso ((h.filtration n).filtration.ι.app (op (0 : ℤ))) ≪≫ h.abutmentIso n
-  isZero_bot n := ((Filtration.subobject_eq_bot_iff _ _).1 (h.isBot n)).some.isZero
+  isZero_bot n := ((CategoryTheory.Filtration.subobject_eq_bot_iff _ _).1 (h.isBot n)).some.isZero
   gradedIso p q := h.gradedIso p q
 
 /-- **An abutment transports along an isomorphism of the abutment.**  The structure mentions `H`

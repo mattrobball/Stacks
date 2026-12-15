@@ -162,7 +162,7 @@ theorem exists_isPullback_of_gradedIso
     Stacks.ProjectiveCohomology.irrelevant_le_map_of_gradedRightInverse w w' hw'w
   have hw' : (projGrading (baseChange K S))₊ ≤ ℳ₊.map w' :=
     Stacks.ProjectiveCohomology.irrelevant_le_map_of_gradedRightInverse w' w hww'
-  have hiso : IsIso (Proj.map w hw) := Proj.isIso_map hw hw' hww' hw'w
+  have hiso : IsIso (Proj.map w hw) := AlgebraicGeometry.Proj.isIso_map hw hw' hww' hw'w
   refine ⟨Proj.map w hw ≫ Proj.map ((baseChangeGradedHom K S).comp
       (Stacks.ProjBaseChange.includeRight (projGrading K) S))
     (irrelevant_le_map_baseChangeComp K S), ?_⟩

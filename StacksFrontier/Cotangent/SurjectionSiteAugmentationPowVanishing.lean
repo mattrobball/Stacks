@@ -129,79 +129,79 @@ variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A) (κ : Cardinal.{u})
 
 /-- **The inclusion `𝒦ᵐ ⊆ 𝒦ⁿ`** for `n ≤ m`, as a morphism of presheaves of `B`-modules on the
 small model of the polynomial site. -/
-def smallPolynomialAugmentationIdealPowMap {n m : ℕ} (h : n ≤ m) :
-    smallPolynomialAugmentationIdealPow A B κ m ⟶ smallPolynomialAugmentationIdealPow A B κ n :=
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowMap {n m : ℕ} (h : n ≤ m) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B κ m ⟶ Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B κ n :=
   Stacks.submoduleFunctorIncl _ _ _ _ _
-    (smallPolynomialAugmentationIdealPowSubmodule_antitone A B κ h)
+    (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule_antitone A B κ h)
 
 /-- The inclusion of `𝒦ⁿ` into itself is the identity. -/
 @[simp]
-lemma smallPolynomialAugmentationIdealPowMap_self (n : ℕ) (h : n ≤ n) :
-    smallPolynomialAugmentationIdealPowMap A B κ h = 𝟙 _ :=
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowMap_self (n : ℕ) (h : n ≤ n) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowMap A B κ h = 𝟙 _ :=
   NatTrans.ext (funext fun _ => ModuleCat.hom_ext (LinearMap.ext fun _ => Subtype.ext rfl))
 
 /-- The inclusions `𝒦ᵐ ⊆ 𝒦ⁿ` compose. -/
 @[simp]
-lemma smallPolynomialAugmentationIdealPowMap_comp {n m p : ℕ} (h : n ≤ m) (h' : m ≤ p) :
-    smallPolynomialAugmentationIdealPowMap A B κ h' ≫
-        smallPolynomialAugmentationIdealPowMap A B κ h =
-      smallPolynomialAugmentationIdealPowMap A B κ (h.trans h') :=
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowMap_comp {n m p : ℕ} (h : n ≤ m) (h' : m ≤ p) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowMap A B κ h' ≫
+        Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowMap A B κ h =
+      Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowMap A B κ (h.trans h') :=
   NatTrans.ext (funext fun _ => ModuleCat.hom_ext (LinearMap.ext fun _ => Subtype.ext rfl))
 
 /-- The inclusion `𝒦ⁿ⁺¹ ⊆ 𝒦ⁿ` of the filtration is the case `m = n + 1`. -/
-lemma smallPolynomialAugmentationIdealPowMap_succ (n : ℕ) :
-    smallPolynomialAugmentationIdealPowMap A B κ (Nat.le_succ n) =
-      smallPolynomialAugmentationIdealPowIncl A B κ n :=
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowMap_succ (n : ℕ) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowMap A B κ (Nat.le_succ n) =
+      Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowIncl A B κ n :=
   rfl
 
 /-! ### The short exact sequence `0 → 𝒦ⁿ⁺¹ → 𝒦ⁿ → 𝒦ⁿ/𝒦ⁿ⁺¹ → 0` -/
 
 /-- The composite `𝒦ⁿ⁺¹ ⊆ 𝒦ⁿ → 𝒦ⁿ/𝒦ⁿ⁺¹` vanishes: a section of `𝒦ⁿ⁺¹` is by definition killed
 in the quotient. -/
-lemma smallPolynomialAugmentationIdealPowIncl_comp_gradedπ (n : ℕ) :
-    smallPolynomialAugmentationIdealPowIncl A B κ n ≫
-      smallPolynomialAugmentationGradedπ A B κ n = 0 := by
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowIncl_comp_gradedπ (n : ℕ) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowIncl A B κ n ≫
+      Stacks.CommAlgCat.smallPolynomialAugmentationGradedπ A B κ n = 0 := by
   refine NatTrans.ext (funext fun X => ModuleCat.hom_ext (LinearMap.ext fun x => ?_))
   change Submodule.Quotient.mk (Submodule.inclusion
-    (smallPolynomialAugmentationIdealPowSubmodule_antitone A B κ (Nat.le_succ n) X) x) = 0
+    (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule_antitone A B κ (Nat.le_succ n) X) x) = 0
   rw [Submodule.Quotient.mk_eq_zero]
   exact x.property
 
 /-- **The sequence `0 → 𝒦ⁿ⁺¹ → 𝒦ⁿ → 𝒦ⁿ/𝒦ⁿ⁺¹ → 0`** of presheaves of `B`-modules on the small
 model of the polynomial site, as a short complex. It is short exact by
 `CommAlgCat.shortExact_smallPolynomialAugmentationGradedShortComplex`. -/
-def smallPolynomialAugmentationGradedShortComplex (n : ℕ) :
-    ShortComplex ((smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} (B : Type u)) :=
-  ShortComplex.mk (smallPolynomialAugmentationIdealPowIncl A B κ n)
-    (smallPolynomialAugmentationGradedπ A B κ n)
-    (smallPolynomialAugmentationIdealPowIncl_comp_gradedπ A B κ n)
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationGradedShortComplex (n : ℕ) :
+    ShortComplex ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} (B : Type u)) :=
+  ShortComplex.mk (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowIncl A B κ n)
+    (Stacks.CommAlgCat.smallPolynomialAugmentationGradedπ A B κ n)
+    (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowIncl_comp_gradedπ A B κ n)
 
 /-- **The sequence `0 → 𝒦ⁿ⁺¹ → 𝒦ⁿ → 𝒦ⁿ/𝒦ⁿ⁺¹ → 0` is short exact over every object of the
 site**: the inclusion of submodules is injective with image the submodule the quotient is taken
 by, and the projection onto a quotient is surjective with that submodule as its kernel. -/
-theorem shortExact_smallPolynomialAugmentationGradedShortComplex_map_evaluation (n : ℕ)
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    ((smallPolynomialAugmentationGradedShortComplex A B κ n).map
-      ((evaluation ((smallBoundedPolynomialSite A B κ)ᵒᵖ)
+theorem _root_.Stacks.CommAlgCat.shortExact_smallPolynomialAugmentationGradedShortComplex_map_evaluation (n : ℕ)
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    ((Stacks.CommAlgCat.smallPolynomialAugmentationGradedShortComplex A B κ n).map
+      ((evaluation ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)
         (ModuleCat.{u} (B : Type u))).obj X)).ShortExact :=
-  have hle := smallPolynomialAugmentationIdealPowSubmodule_antitone A B κ (Nat.le_succ n) X
+  have hle := Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule_antitone A B κ (Nat.le_succ n) X
   { mono_f := (ModuleCat.mono_iff_injective _).2 (Submodule.inclusion_injective hle)
     epi_g := (ModuleCat.epi_iff_surjective _).2
-      (surjective_smallPolynomialAugmentationGradedπ A B κ n X)
+      (Stacks.CommAlgCat.surjective_smallPolynomialAugmentationGradedπ A B κ n X)
     exact := by
       rw [ShortComplex.moduleCat_exact_iff_range_eq_ker]
-      change LinearMap.range ((smallPolynomialAugmentationIdealPowIncl A B κ n).app X).hom =
-        LinearMap.ker ((smallPolynomialAugmentationGradedπ A B κ n).app X).hom
-      rw [ker_smallPolynomialAugmentationGradedπ A B κ n X]
+      change LinearMap.range ((Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowIncl A B κ n).app X).hom =
+        LinearMap.ker ((Stacks.CommAlgCat.smallPolynomialAugmentationGradedπ A B κ n).app X).hom
+      rw [Stacks.CommAlgCat.ker_smallPolynomialAugmentationGradedπ A B κ n X]
       exact Submodule.range_inclusion _ _ hle }
 
 /-- **The sequence `0 → 𝒦ⁿ⁺¹ → 𝒦ⁿ → 𝒦ⁿ/𝒦ⁿ⁺¹ → 0` is short exact.** Short exactness of a
 sequence of presheaves of modules is objectwise, and over each object of the site it is
 `CommAlgCat.shortExact_smallPolynomialAugmentationGradedShortComplex_map_evaluation`. -/
-theorem shortExact_smallPolynomialAugmentationGradedShortComplex (n : ℕ) :
-    (smallPolynomialAugmentationGradedShortComplex A B κ n).ShortExact :=
+theorem _root_.Stacks.CommAlgCat.shortExact_smallPolynomialAugmentationGradedShortComplex (n : ℕ) :
+    (Stacks.CommAlgCat.smallPolynomialAugmentationGradedShortComplex A B κ n).ShortExact :=
   Stacks.shortExact_of_evaluation' _
-    (shortExact_smallPolynomialAugmentationGradedShortComplex_map_evaluation A B κ n)
+    (Stacks.CommAlgCat.shortExact_smallPolynomialAugmentationGradedShortComplex_map_evaluation A B κ n)
 
 /-! ### The dévissage: the transition maps are surjective on homology -/
 
@@ -209,16 +209,16 @@ theorem shortExact_smallPolynomialAugmentationGradedShortComplex (n : ℕ) :
 inclusion `𝒦ⁿ⁺¹ ⊆ 𝒦ⁿ` induces a surjection on `H_i(C_{B/A}, -)`: the long exact sequence of
 `0 → 𝒦ⁿ⁺¹ → 𝒦ⁿ → 𝒦ⁿ/𝒦ⁿ⁺¹ → 0` is exact at `H_i(C_{B/A}, 𝒦ⁿ)`, and the term after it
 vanishes. -/
-theorem epi_leftDerivedColim_map_smallPolynomialAugmentationIdealPowIncl (n i : ℕ)
-    (hgr : IsZero (((colim : ((smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤
+theorem _root_.Stacks.CommAlgCat.epi_leftDerivedColim_map_smallPolynomialAugmentationIdealPowIncl (n i : ℕ)
+    (hgr : IsZero (((colim : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤
             ModuleCat.{u} (B : Type u)) ⥤ ModuleCat.{u} (B : Type u)).leftDerived i).obj
-      (smallPolynomialAugmentationGraded A B κ n))) :
-    Epi (((colim : ((smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} (B : Type u)) ⥤
+      (Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B κ n))) :
+    Epi (((colim : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} (B : Type u)) ⥤
         ModuleCat.{u} (B : Type u)).leftDerived i).map
-      (smallPolynomialAugmentationIdealPowIncl A B κ n)) :=
-  ((colim : ((smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} (B : Type u)) ⥤
-      ModuleCat.{u} (B : Type u)).leftDerived_exact
-    (shortExact_smallPolynomialAugmentationGradedShortComplex A B κ n) i).epi_f
+      (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowIncl A B κ n)) :=
+  ((Stacks.CategoryTheory.Functor.leftDerived_exact (colim : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} (B : Type u)) ⥤
+      ModuleCat.{u} (B : Type u))
+    (Stacks.CommAlgCat.shortExact_smallPolynomialAugmentationGradedShortComplex A B κ n) i)).epi_f
       (hgr.eq_zero_of_tgt _)
 
 /-- **The dévissage.** Suppose the graded pieces vanish in low degree: `H_i(C_{B/A},
@@ -230,22 +230,22 @@ This is the source's dévissage step of [Stacks, Tag 08RF], with the quotient pr
 presheaves are assembled from, each step being
 `CommAlgCat.epi_leftDerivedColim_map_smallPolynomialAugmentationIdealPowIncl` applied with
 `i < n ≤ m`. -/
-theorem epi_leftDerivedColim_map_smallPolynomialAugmentationIdealPowMap
-    (hgr : ∀ k i : ℕ, i < k → IsZero (((colim : ((smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤
+theorem _root_.Stacks.CommAlgCat.epi_leftDerivedColim_map_smallPolynomialAugmentationIdealPowMap
+    (hgr : ∀ k i : ℕ, i < k → IsZero (((colim : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤
             ModuleCat.{u} (B : Type u)) ⥤ ModuleCat.{u} (B : Type u)).leftDerived i).obj
-      (smallPolynomialAugmentationGraded A B κ k)))
+      (Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B κ k)))
     (i n m : ℕ) (hi : i < n) (h : n ≤ m) :
-    Epi (((colim : ((smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} (B : Type u)) ⥤
+    Epi (((colim : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} (B : Type u)) ⥤
         ModuleCat.{u} (B : Type u)).leftDerived i).map
-      (smallPolynomialAugmentationIdealPowMap A B κ h)) := by
+      (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowMap A B κ h)) := by
   induction m, h using Nat.le_induction with
   | base =>
-    rw [smallPolynomialAugmentationIdealPowMap_self, CategoryTheory.Functor.map_id]
+    rw [Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowMap_self, CategoryTheory.Functor.map_id]
     infer_instance
   | succ m hnm ih =>
-    rw [← smallPolynomialAugmentationIdealPowMap_comp A B κ hnm (Nat.le_succ m),
-      CategoryTheory.Functor.map_comp, smallPolynomialAugmentationIdealPowMap_succ]
-    exact epi_comp' (epi_leftDerivedColim_map_smallPolynomialAugmentationIdealPowIncl A B κ m i
+    rw [← Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowMap_comp A B κ hnm (Nat.le_succ m),
+      CategoryTheory.Functor.map_comp, Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowMap_succ]
+    exact epi_comp' (Stacks.CommAlgCat.epi_leftDerivedColim_map_smallPolynomialAugmentationIdealPowIncl A B κ m i
       (hgr m i (hi.trans_le hnm))) ih
 
 /-! ### The pro-nilpotence of the filtration on homology -/
@@ -453,11 +453,11 @@ module it is `TensorProduct.AlgebraTensorModule.assoc` at `R := A`, `A := A[E]`.
 
 `CommAlgCat.isZero_leftDerivedColim_smallPolynomialAugmentationIdealPow` derives the footnote
 vanishing from this together with the vanishing of the graded pieces. -/
-def SmallPolynomialAugmentationProNilpotent : Prop :=
+def _root_.Stacks.CommAlgCat.SmallPolynomialAugmentationProNilpotent : Prop :=
   ∀ k : ℕ, ∃ c : ℕ, ∀ n i : ℕ, i < k →
-    ((colim : ((smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} (B : Type u)) ⥤
+    ((colim : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} (B : Type u)) ⥤
         ModuleCat.{u} (B : Type u)).leftDerived i).map
-      (smallPolynomialAugmentationIdealPowMap A B κ (Nat.le_add_right n c)) = 0
+      (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowMap A B κ (Nat.le_add_right n c)) = 0
 
 /-! ### The footnote vanishing -/
 
@@ -475,17 +475,17 @@ the resulting integer. The map `H_i(C_{B/A}, 𝒦^{n+c}) → H_i(C_{B/A}, 𝒦�
 and is an epimorphism by the dévissage
 `CommAlgCat.epi_leftDerivedColim_map_smallPolynomialAugmentationIdealPowMap`, which applies
 because `i < n ≤ n + c`. An epimorphism which is the zero morphism has a zero target. -/
-theorem isZero_leftDerivedColim_smallPolynomialAugmentationIdealPow
-    (hgr : ∀ k i : ℕ, i < k → IsZero (((colim : ((smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤
+theorem _root_.Stacks.CommAlgCat.isZero_leftDerivedColim_smallPolynomialAugmentationIdealPow
+    (hgr : ∀ k i : ℕ, i < k → IsZero (((colim : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤
             ModuleCat.{u} (B : Type u)) ⥤ ModuleCat.{u} (B : Type u)).leftDerived i).obj
-      (smallPolynomialAugmentationGraded A B κ k)))
-    (hpro : SmallPolynomialAugmentationProNilpotent A B κ)
+      (Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B κ k)))
+    (hpro : Stacks.CommAlgCat.SmallPolynomialAugmentationProNilpotent A B κ)
     (i n : ℕ) (hi : i < n) :
-    IsZero (((colim : ((smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} (B : Type u)) ⥤
+    IsZero (((colim : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} (B : Type u)) ⥤
         ModuleCat.{u} (B : Type u)).leftDerived i).obj
-      (smallPolynomialAugmentationIdealPow A B κ n)) := by
+      (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B κ n)) := by
   obtain ⟨c, hc⟩ := hpro n
-  have hepi := epi_leftDerivedColim_map_smallPolynomialAugmentationIdealPowMap A B κ hgr i n
+  have hepi := Stacks.CommAlgCat.epi_leftDerivedColim_map_smallPolynomialAugmentationIdealPowMap A B κ hgr i n
     (n + c) hi (Nat.le_add_right n c)
   exact IsZero.of_epi_eq_zero _ (hc n i hi)
 

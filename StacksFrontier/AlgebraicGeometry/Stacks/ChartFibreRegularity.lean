@@ -58,19 +58,21 @@ the identity isomorphism.
 * [Stacks Project, Tag 075W](https://stacks.math.columbia.edu/tag/075W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
-  (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+  (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
 
 variable (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
   (g : schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase) ⟶ 𝒳)
@@ -83,13 +85,13 @@ theorem isSmooth_fibreStructureMorphism (hfsm : AlgebraicStacks.IsSmooth B S hS 
       (fibreStructureMorphism B S hS 𝒳 U hU k hk toBase f g) :=
   AlgebraicStacks.isSmooth_baseChange B S hS f g
     (twoFibreProductSquareAlgebraicStacks B S hS f g).swap
-    (Bicategory.isTwoFibreProduct_swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f g)) hfsm
 
 variable (Fsp : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hFsp : IsAlgebraicSpace B S hS Fsp)
   (eF : StacksRepresentableCFG.EquivalenceOver
     (fibreOverFieldPoint B S hS 𝒳 U hU k hk toBase f g).val.val.p
-    (presheafOfCategories (Fsp ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Fsp ⋙ typeToCat)).p)
 
 include hFsp eF in
 /-- **Stacks 06M1 at the fibre of a smooth chart over a field-valued point.** The algebraic space
@@ -102,12 +104,12 @@ Regularity is stated as `AlgebraicGeometry.Space.HasEtaleLocalProperty` at
 and the form `AlgebraicGeometry.Space.isRegularLocalRing_chartLocalRing` consumes. -/
 theorem hasEtaleLocalProperty_isRegular_fibreSpace
     (hfsm : AlgebraicStacks.IsSmooth B S hS f) :
-    Space.HasEtaleLocalProperty B S hS Fsp (fun X : Scheme.{u} => IsRegular X) := by
+    Space.HasEtaleLocalProperty B S hS Fsp (fun X : AlgebraicGeometry.Scheme.{u} => IsRegular X) := by
   have hq := isSmooth_representingMap_of_isSmooth B S hS
     (Space.isSmoothLocalOnSourceAndTarget_smooth B S hS) Fsp
     (yoneda.obj (fieldPointObject B S hS k hk toBase)) hFsp
     (isAlgebraicSpace_yoneda B S hS (fieldPointObject B S hS k hk toBase)) eF
-    (PresheafOfCategories.sliceElementsEquivalenceOver _)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
     (fibreStructureMorphism B S hS 𝒳 U hU k hk toBase f g)
     (isSmooth_fibreStructureMorphism B S hS 𝒳 U hU k hk toBase f g hfsm)
   exact Space.hasEtaleLocalProperty_isRegular_of_isSmooth_over_fieldSpectrum B S hS k
@@ -142,3 +144,4 @@ theorem exists_point_fibreOverFieldPoint_of_range_eq_singleton
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

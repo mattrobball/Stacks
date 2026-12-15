@@ -73,9 +73,10 @@ composed, which is the `O|_U`-linearity of that section.
 * [Stacks Project, Tag 0A91](https://stacks.math.columbia.edu/tag/0A91)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory Opposite
+open _root_.CategoryTheory MonoidalCategory Opposite
 
 universe u
 
@@ -246,3 +247,4 @@ end Pairing
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

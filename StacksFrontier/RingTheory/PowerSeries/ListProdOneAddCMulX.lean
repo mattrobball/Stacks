@@ -27,38 +27,40 @@ where the Chern classes `c_n` are the coefficients and the degree is recorded by
   `∏ (1 + x_i)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace PowerSeries
+open scoped _root_.PowerSeries
 
 variable {R : Type*} [Ring R]
 
 /-- The coefficient of `X ^ (n + 1)` in `(1 + x X) φ`. -/
 private theorem coeff_succ_one_add_C_mul_X_mul (x : R) (φ : R⟦X⟧) (n : ℕ) :
-    coeff (n + 1) ((1 + C x * X) * φ) = coeff (n + 1) φ + x * coeff n φ := by
-  rw [add_mul, one_mul, mul_assoc, map_add, coeff_C_mul, coeff_succ_X_mul]
+    PowerSeries.coeff (n + 1) ((1 + PowerSeries.C x * PowerSeries.X) * φ) = PowerSeries.coeff (n + 1) φ + x * PowerSeries.coeff n φ := by
+  rw [add_mul, one_mul, mul_assoc, map_add, PowerSeries.coeff_C_mul, PowerSeries.coeff_succ_X_mul]
 
 /-- **Multiplication by `1 + x X` on coefficients.** If `a 0 = b 0` and
 `a (n + 1) = b (n + 1) + x * b n` for all `n`, then `a = (1 + x X) b` as power series. -/
 theorem mk_eq_one_add_C_mul_X_mul {a b : ℕ → R} {x : R} (h0 : a 0 = b 0)
     (h : ∀ n, a (n + 1) = b (n + 1) + x * b n) :
-    PowerSeries.mk a = (1 + C x * X) * PowerSeries.mk b := by
+    PowerSeries.mk a = (1 + PowerSeries.C x * PowerSeries.X) * PowerSeries.mk b := by
   ext n
   cases n with
   | zero => simp [h0]
-  | succ n => rw [coeff_succ_one_add_C_mul_X_mul, coeff_mk, coeff_mk, coeff_mk, h]
+  | succ n => rw [coeff_succ_one_add_C_mul_X_mul, PowerSeries.coeff_mk, PowerSeries.coeff_mk, PowerSeries.coeff_mk, h]
 
 /-- The coefficients of `(1 + x X) φ`. -/
 theorem coeff_one_add_C_mul_X_mul (x : R) (φ : R⟦X⟧) (n : ℕ) :
-    coeff (n + 1) ((1 + C x * X) * φ) = coeff (n + 1) φ + x * coeff n φ :=
+    PowerSeries.coeff (n + 1) ((1 + PowerSeries.C x * PowerSeries.X) * φ) = PowerSeries.coeff (n + 1) φ + x * PowerSeries.coeff n φ :=
   coeff_succ_one_add_C_mul_X_mul x φ n
 
 /-- **A product of `r` factors `1 + x_i X` has no coefficients in degrees above `r`.** -/
 theorem coeff_list_prod_one_add_C_mul_X_of_length_lt :
-    ∀ (l : List R) {n : ℕ}, l.length < n → coeff n (l.map fun x ↦ 1 + C x * X).prod = 0
+    ∀ (l : List R) {n : ℕ}, l.length < n → PowerSeries.coeff n (l.map fun x ↦ 1 + PowerSeries.C x * PowerSeries.X).prod = 0
   | [], n, hn => by
       obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_lt hn
-      simp [coeff_one]
+      simp [PowerSeries.coeff_one]
   | x :: l, n, hn => by
       obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by simp at hn; omega⟩
       simp only [List.map_cons, List.prod_cons]
@@ -70,23 +72,24 @@ theorem coeff_list_prod_one_add_C_mul_X_of_length_lt :
 `x_1, …, x_r` of elements of a ring, `∑_{n ≤ r} coeff n ((1 + x_1 X) ⋯ (1 + x_r X))` equals
 `(1 + x_1) ⋯ (1 + x_r)`. -/
 theorem sum_coeff_list_prod_one_add_C_mul_X :
-    ∀ l : List R, ∑ n ∈ Finset.range (l.length + 1), coeff n (l.map fun x ↦ 1 + C x * X).prod =
+    ∀ l : List R, ∑ n ∈ Finset.range (l.length + 1), PowerSeries.coeff n (l.map fun x ↦ 1 + PowerSeries.C x * PowerSeries.X).prod =
       (l.map fun x ↦ 1 + x).prod
-  | [] => by simp [coeff_one]
+  | [] => by simp [PowerSeries.coeff_one]
   | x :: l => by
       simp only [List.map_cons, List.prod_cons, List.length_cons]
       have ih := sum_coeff_list_prod_one_add_C_mul_X l
       have hz := coeff_list_prod_one_add_C_mul_X_of_length_lt l (Nat.lt_succ_self _)
-      set p := (l.map fun x ↦ 1 + C x * X).prod
-      have hS : ∑ n ∈ Finset.range (l.length + 1), coeff n p =
-          ∑ k ∈ Finset.range l.length, coeff (k + 1) p + constantCoeff p := by
-        rw [Finset.sum_range_succ', coeff_zero_eq_constantCoeff_apply]
-      have h₀ : constantCoeff (1 + C x * X : R⟦X⟧) = 1 := by simp
-      rw [Finset.sum_range_succ', coeff_zero_eq_constantCoeff_apply, map_mul, h₀, one_mul]
+      set p := (l.map fun x ↦ 1 + PowerSeries.C x * PowerSeries.X).prod
+      have hS : ∑ n ∈ Finset.range (l.length + 1), PowerSeries.coeff n p =
+          ∑ k ∈ Finset.range l.length, PowerSeries.coeff (k + 1) p + PowerSeries.constantCoeff p := by
+        rw [Finset.sum_range_succ', PowerSeries.coeff_zero_eq_constantCoeff_apply]
+      have h₀ : PowerSeries.constantCoeff (1 + PowerSeries.C x * PowerSeries.X : R⟦X⟧) = 1 := by simp
+      rw [Finset.sum_range_succ', PowerSeries.coeff_zero_eq_constantCoeff_apply, map_mul, h₀, one_mul]
       simp only [coeff_one_add_C_mul_X_mul]
-      rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_range_succ (fun k ↦ coeff (k + 1) p),
+      rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_range_succ (fun k ↦ PowerSeries.coeff (k + 1) p),
         hz, add_zero, add_assoc, add_left_comm, ← hS, ih, add_mul, one_mul, add_comm]
 
 end PowerSeries
 
 end
+end Stacks

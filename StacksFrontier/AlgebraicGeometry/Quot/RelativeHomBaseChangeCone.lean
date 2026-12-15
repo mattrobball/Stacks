@@ -28,15 +28,17 @@ construction.
 * [Stacks Project, Tag 08JY](https://stacks.math.columbia.edu/tag/08JY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- The base changes `X_T` of `f` along the test schemes over `Y`, as a functor to the algebraic
@@ -45,12 +47,12 @@ abbrev baseChangeSpaces : SchemesOver Y ⥤ AlgebraicSpaces B S hS :=
   baseChangeOver f ⋙ Over.forget X
 
 /-- **The projections `X_T ⟶ X`, as a cone of test objects over `X`.** -/
-def baseChangeProjectionCone : PullbackData.ConeTo (baseChangeSpaces f) X where
+def baseChangeProjectionCone : CategoryTheory.PullbackData.ConeTo (baseChangeSpaces f) X where
   leg T := baseChangeProjection f T
   w g := baseChangeMap_comp_projection f g
 
 /-- The composites `X_T ⟶ X ⟶ Y`, as a cone of test objects over `Y`. -/
-def baseChangeProjectionConeOverBase : PullbackData.ConeTo (baseChangeSpaces f) Y where
+def baseChangeProjectionConeOverBase : CategoryTheory.PullbackData.ConeTo (baseChangeSpaces f) Y where
   leg T := baseChangeProjection f T ≫ f
   w g := by
     change baseChangeMap f g ≫ baseChangeProjection f _ ≫ f = baseChangeProjection f _ ≫ f
@@ -70,7 +72,7 @@ theorem baseChangeInclusion_comp_hom (T : SchemesOver Y) :
   (AlgebraicSpaces.isPullback_fiberProduct B S hS f ((schemesOverToOver Y).obj T).hom).w.symm
 
 variable {D : AlgebraicSpaces B S hS → Type*} [∀ a, Category* (D a)]
-  (P : PullbackData (AlgebraicSpaces B S hS) D)
+  (P : CategoryTheory.PullbackData (AlgebraicSpaces B S hS) D)
 
 /-- **Pullback along the projections `f_T : X_T ⟶ T`.**  A morphism `α : g^*M ⟶ g^*N` over a
 test scheme `g : T ⟶ Y` goes to `f_T^*α`, read through the comparisons of the datum as a
@@ -88,10 +90,11 @@ def relHomBaseChange (hP : P.IsCoherent) (M N : D Y) :
 theorem relHomBaseChange_app (hP : P.IsCoherent) (M N : D Y) (T : SchemesOver Y)
     (α : P.relHomObj (schemesOverCone Y) M N T) :
     (relHomBaseChange f P hP M N).app (Opposite.op T) α =
-      Functor.transportHom (P.triangle (rfl : baseChangeProjection f T ≫ f = _)).symm
-        (Functor.conjHom (P.triangle (baseChangeInclusion_comp_hom f T)) α) :=
+      CategoryTheory.Functor.transportHom (P.triangle (rfl : baseChangeProjection f T ≫ f = _)).symm
+        (CategoryTheory.Functor.conjHom (P.triangle (baseChangeInclusion_comp_hom f T)) α) :=
   rfl
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

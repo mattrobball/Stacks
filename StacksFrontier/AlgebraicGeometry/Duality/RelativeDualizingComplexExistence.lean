@@ -72,7 +72,7 @@ which the chart step, the restriction of relative dualizing complexes and Stacks
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite StrictlyPerfect
+open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite _root_.Stacks.StrictlyPerfect
 open Stacks.Duality.TwistedInverseImageDuality
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
@@ -271,7 +271,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace DiagonalOpen
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} (D : DiagonalOpen f)
+variable {X S : Scheme.{u}} {f : X ⟶ S} (D : Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen f)
 
 /-! ### Two facts about a single diagonal open -/
 
@@ -279,11 +279,11 @@ variable {X S : Scheme.{u}} {f : X ⟶ S} (D : DiagonalOpen f)
 isomorphism `Δ_*𝒪_X ≅ R SheafHom(Δ_*𝒪_X, L pr₁^*K|_W)`, so does `a ≫ ξ` for every automorphism
 `a` of `Δ_*𝒪_X`: `a` is multiplication by a unit of `Γ(X, 𝒪_X)`, and the map defined by `ξ` is
 `Γ(X, 𝒪_X)`-linear. -/
-theorem isIso_diagonalAction_iso_comp {K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_diagonalAction_iso_comp {K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
     {ξ : D.diagonalObject ⟶ D.derivedPullbackProj K} (hξ : IsIso (D.diagonalAction K ξ))
     (a : D.diagonalObject ≅ D.diagonalObject) :
     IsIso (D.diagonalAction K (a.hom ≫ ξ)) := by
-  let := D.proj.linearStructureSheafModules
+  let := (Stacks.AlgebraicGeometry.Scheme.Hom.linearStructureSheafModules D.proj)
   obtain ⟨s, hs⟩ := D.exists_eq_smul_id_diagonalObject a.hom
   have h : D.diagonalAction K (a.hom ≫ ξ) = a.hom ≫ D.diagonalAction K ξ :=
     calc D.diagonalAction K (a.hom ≫ ξ) = D.diagonalAction K (s • ξ) := by
@@ -297,16 +297,16 @@ theorem isIso_diagonalAction_iso_comp {K : DerivedCategory (OXMod.{u, u} X.toRin
 `Δ_*𝒪_X ≅ R SheafHom(Δ_*𝒪_X, L pr₁^*K|_W)`: by the adjunction `Δ_* ⊣ R ℰom(𝒪_X, -)` of
 Stacks 0A76, `Ext^n(Δ_*𝒪_X, L pr₁^*K|_W) = Ext^n(𝒪_X, R ℰom(𝒪_X, L pr₁^*K|_W))`, and
 `R ℰom(𝒪_X, L pr₁^*K|_W) ≅ 𝒪_X[0]`. -/
-theorem subsingleton_shiftedHom_diagonalObject
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.subsingleton_shiftedHom_diagonalObject
     {K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
     {ξ : D.diagonalObject ⟶ D.derivedPullbackProj K} (hξ : IsIso (D.diagonalAction K ξ))
     {n : ℤ} (hn : n < 0) :
     Subsingleton (ShiftedHom D.diagonalObject (D.derivedPullbackProj K) n) := by
   obtain ⟨e⟩ := D.nonempty_diagonalExactSupport_iso K ξ hξ
-  let F := (RingedSpaceModuleAdjunction.modulePushforward D.diagQuotient.i).mapDerivedCategory
+  let F := (Stacks.RingedSpaceModuleAdjunction.modulePushforward D.diagQuotient.i).mapDerivedCategory
   let adj := D.diagQuotient.derivedModulePushforwardSheafHomExactSupportAdjunction
   let L := D.derivedPullbackProj K
-  let O := structureSingle X
+  let O := Stacks.AlgebraicGeometry.Scheme.structureSingle X
   let e₁ : (D.diagonalObject ⟶ L⟦n⟧) ≃ (F.obj O ⟶ L⟦n⟧) :=
     D.diagonalObjectIso.homCongr (Iso.refl _)
   let e₂ : (F.obj O ⟶ L⟦n⟧) ≃ ((F.obj O)⟦-n⟧ ⟶ L) :=
@@ -321,16 +321,16 @@ theorem subsingleton_shiftedHom_diagonalObject
 
 /-- `Lg^*(L pr₁^*K|_W) ≅ L pr₁'^*(Lj^*K)|_{W'}` through the comparisons attached to the two
 factorisations of `g ≫ pr₁ = pr₁' ≫ j`. -/
-theorem projPullIso_eq_schemeFactorIso {X' S' : Scheme.{u}} {f' : X' ⟶ S'} (D' : DiagonalOpen f')
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.projPullIso_eq_schemeFactorIso {X' S' : Scheme.{u}} {f' : X' ⟶ S'} (D' : Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen f')
     (j : X' ⟶ X) (g : D'.W ⟶ D.W) (hproj : g ≫ D.proj = D'.proj ≫ j) (K : Std X) :
     D.projPullIso D' j g hproj K =
       (Stacks.DerivedPullback.schemeFactorIso g D.proj _ hproj).app K ≪≫
         ((Stacks.DerivedPullback.schemeFactorIso D'.proj j _ rfl).app K).symm := by
-  simp only [projPullIso, Stacks.Duality.UpperShriekDuality.pullCompIso_eq_schemeFactorIso]
+  simp only [Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.projPullIso, Stacks.Duality.UpperShriekDuality.pullCompIso_eq_schemeFactorIso]
   rfl
 
 /-- `Lg^*(L pr₁^*K|_W) ≅ L pr₁'^*(Lj^*K)|_{W'}` is natural in `K`. -/
-theorem projPullIso_hom_naturality {X' S' : Scheme.{u}} {f' : X' ⟶ S'} (D' : DiagonalOpen f')
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.projPullIso_hom_naturality {X' S' : Scheme.{u}} {f' : X' ⟶ S'} (D' : Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen f')
     (j : X' ⟶ X) (g : D'.W ⟶ D.W) (hproj : g ≫ D.proj = D'.proj ≫ j) {K L : Std X}
     (φ : K ⟶ L) :
     (pull g).map ((pull D.proj).map φ) ≫ (D.projPullIso D' j g hproj L).hom =
@@ -338,15 +338,15 @@ theorem projPullIso_hom_naturality {X' S' : Scheme.{u}} {f' : X' ⟶ S'} (D' : D
   have h₁ := (Stacks.Duality.UpperShriekDuality.pullCompIso g D.proj _ hproj).hom.naturality φ
   have h₂ := (Stacks.Duality.UpperShriekDuality.pullCompIso D'.proj j _ rfl).inv.naturality φ
   dsimp only [Functor.comp_map] at h₁ h₂
-  simp only [projPullIso, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv]
+  simp only [Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.projPullIso, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv]
   rw [reassoc_of% h₁, h₂]
   exact (Category.assoc _ _ _).symm
 
 /-- **The comparisons `Lg^* L pr₁^* ≅ L pr₁'^* Lj^*` of two stacked squares of diagonal opens
 paste** to that of the composite square, up to the composition isomorphisms of derived
 pullback. -/
-theorem projPullIso_paste {X₂ X₃ S₂ S₃ : Scheme.{u}} {f₂ : X₂ ⟶ S₂} {f₃ : X₃ ⟶ S₃}
-    (D₂ : DiagonalOpen f₂) (D₃ : DiagonalOpen f₃) (j₂₁ : X₂ ⟶ X) (j₃₂ : X₃ ⟶ X₂)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.projPullIso_paste {X₂ X₃ S₂ S₃ : Scheme.{u}} {f₂ : X₂ ⟶ S₂} {f₃ : X₃ ⟶ S₃}
+    (D₂ : Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen f₂) (D₃ : Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen f₃) (j₂₁ : X₂ ⟶ X) (j₃₂ : X₃ ⟶ X₂)
     (j₃₁ : X₃ ⟶ X) (hj : j₃₂ ≫ j₂₁ = j₃₁) (g₂₁ : D₂.W ⟶ D.W) (g₃₂ : D₃.W ⟶ D₂.W)
     (g₃₁ : D₃.W ⟶ D.W) (hg : g₃₂ ≫ g₂₁ = g₃₁) (h₂₁ : g₂₁ ≫ D.proj = D₂.proj ≫ j₂₁)
     (h₃₂ : g₃₂ ≫ D₂.proj = D₃.proj ≫ j₃₂) (h₃₁ : g₃₁ ≫ D.proj = D₃.proj ≫ j₃₁) (M : Std X) :
@@ -385,87 +385,87 @@ theorem projPullIso_paste {X₂ X₃ S₂ S₃ : Scheme.{u}} {f₂ : X₂ ⟶ S�
 
 /-! ### Restricting to the charts `W ∩ (U ×_S U)` and transporting between them -/
 
-open Scheme.DerivedPullbackOpensGlueing (resComp pullbackLE pullbackLEComp)
+open _root_.Stacks.AlgebraicGeometry.Scheme.DerivedPullbackOpensGlueing (resComp pullbackLE pullbackLEComp)
 
 /-- `Lι^*(Δ_*𝒪_X) ≅ Δ_{U*}𝒪_U` on `W ∩ (U ×_S U)`, at the base change square of `Δ`. -/
-def squareDiagonalIso (U : X.Opens) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareDiagonalIso (U : X.Opens) :
     (pull (D.squareOpens U).ι).obj D.diagonalObject ≅ (D.opensRestrict U).diagonalObject :=
   D.diagonalObjectPullIso (D.opensRestrict U) (D.squareOpens U).ι U.ι
     (D.isPullback_opensRestrictDiag U)
 
 /-- `Lι^*(L pr₁^*K|_W) ≅ L pr₁^*(K|_U)|_{W ∩ (U ×_S U)}`. -/
-def squareProjIso (U : X.Opens) (M : Std X) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareProjIso (U : X.Opens) (M : Std X) :
     (pull (D.squareOpens U).ι).obj ((pull D.proj).obj M) ≅
       (pull (D.opensRestrict U).proj).obj ((pull U.ι).obj M) :=
   D.projPullIso (D.opensRestrict U) U.ι (D.squareOpens U).ι (D.opensRestrict_proj_ι U).symm M
 
 /-- For `V ⊆ U`, the identification of the two diagonal objects on `W ∩ (V ×_S V)` obtained by
 restricting from `W` in one or in two steps. -/
-def transitionDiagonalIso {U V : X.Opens} (h : V ≤ U) :
-    (pull (D.W.homOfLE (squareOpens_mono h))).obj (D.opensRestrict U).diagonalObject ≅
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.transitionDiagonalIso {U V : X.Opens} (h : V ≤ U) :
+    (pull (D.W.homOfLE (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono h))).obj (D.opensRestrict U).diagonalObject ≅
       (D.opensRestrict V).diagonalObject :=
-  (pull (D.W.homOfLE (squareOpens_mono h))).mapIso (D.squareDiagonalIso U).symm ≪≫
-    resComp (X := D.W) (squareOpens_mono h) D.diagonalObject ≪≫ D.squareDiagonalIso V
+  (pull (D.W.homOfLE (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono h))).mapIso (D.squareDiagonalIso U).symm ≪≫
+    resComp (X := D.W) (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono h) D.diagonalObject ≪≫ D.squareDiagonalIso V
 
 /-- For `V ⊆ U`, `L(W_V ⊆ W_U)^* L pr₁^*M ≅ L pr₁^*(M|_V)`. -/
-def transitionProjIso {U V : X.Opens} (h : V ≤ U) (M : Std U) :
-    (pull (D.W.homOfLE (squareOpens_mono h))).obj ((pull (D.opensRestrict U).proj).obj M) ≅
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.transitionProjIso {U V : X.Opens} (h : V ≤ U) (M : Std U) :
+    (pull (D.W.homOfLE (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono h))).obj ((pull (D.opensRestrict U).proj).obj M) ≅
       (pull (D.opensRestrict V).proj).obj ((pull (X.homOfLE h)).obj M) :=
   (D.opensRestrict U).projPullIso (D.opensRestrict V) (X.homOfLE h)
-    (D.W.homOfLE (squareOpens_mono h)) (D.homOfLE_opensRestrict_proj h) M
+    (D.W.homOfLE (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono h)) (D.homOfLE_opensRestrict_proj h) M
 
 /-- **Transport between charts**: for `V ⊆ U` and `ζ : Δ_{U*}𝒪_U ⟶ L pr₁^*M`, the map
 `Δ_{V*}𝒪_V ⟶ L pr₁^*(M|_V)` it induces on `W ∩ (V ×_S V)`. -/
-def squareTransport {U V : X.Opens} (h : V ≤ U) {M : Std U}
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareTransport {U V : X.Opens} (h : V ≤ U) {M : Std U}
     (ζ : ((D.opensRestrict U).diagonalObject : Std (D.opensRestrict U).W) ⟶
       (pull (D.opensRestrict U).proj).obj M) :
     ((D.opensRestrict V).diagonalObject : Std (D.opensRestrict V).W) ⟶
       (pull (D.opensRestrict V).proj).obj ((pull (X.homOfLE h)).obj M) :=
-  (D.transitionDiagonalIso h).inv ≫ (pull (D.W.homOfLE (squareOpens_mono h))).map ζ ≫
+  (D.transitionDiagonalIso h).inv ≫ (pull (D.W.homOfLE (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono h))).map ζ ≫
     (D.transitionProjIso h M).hom
 
 /-- Transport between charts is natural in `M`. -/
-theorem squareTransport_comp {U V : X.Opens} (h : V ≤ U) {M N : Std U}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareTransport_comp {U V : X.Opens} (h : V ≤ U) {M N : Std U}
     (ζ : ((D.opensRestrict U).diagonalObject : Std (D.opensRestrict U).W) ⟶
       (pull (D.opensRestrict U).proj).obj M) (φ : M ⟶ N) :
     D.squareTransport h (ζ ≫ (pull (D.opensRestrict U).proj).map φ) =
       D.squareTransport h ζ ≫ (pull (D.opensRestrict V).proj).map ((pull (X.homOfLE h)).map φ) := by
-  have hn : (pull (D.W.homOfLE (squareOpens_mono h))).map ((pull (D.opensRestrict U).proj).map φ) ≫
+  have hn : (pull (D.W.homOfLE (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono h))).map ((pull (D.opensRestrict U).proj).map φ) ≫
       (D.transitionProjIso h N).hom = (D.transitionProjIso h M).hom ≫
         (pull (D.opensRestrict V).proj).map ((pull (X.homOfLE h)).map φ) :=
     (D.opensRestrict U).projPullIso_hom_naturality (D.opensRestrict V) (X.homOfLE h)
-      (D.W.homOfLE (squareOpens_mono h)) (D.homOfLE_opensRestrict_proj h) φ
+      (D.W.homOfLE (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono h)) (D.homOfLE_opensRestrict_proj h) φ
   exact Stacks.DerivedPullback.conj_map_comp _ _ _ _ _ _ _ hn
 
 /-- **Transporting twice between charts is transporting once**, up to the composition
 isomorphism of the restrictions `W ⊆ V ⊆ U`. -/
-theorem squareTransport_squareTransport {U V W : X.Opens} (h₁ : V ≤ U) (h₂ : W ≤ V) {M : Std U}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareTransport_squareTransport {U V W : X.Opens} (h₁ : V ≤ U) (h₂ : W ≤ V) {M : Std U}
     (ζ : ((D.opensRestrict U).diagonalObject : Std (D.opensRestrict U).W) ⟶
       (pull (D.opensRestrict U).proj).obj M) :
     D.squareTransport h₂ (D.squareTransport h₁ ζ) ≫
         (pull (D.opensRestrict W).proj).map (pullbackLEComp h₂ h₁ M).hom =
       D.squareTransport (h₂.trans h₁) ζ := by
-  let g₁ := D.W.homOfLE (squareOpens_mono h₁)
-  let g₂ := D.W.homOfLE (squareOpens_mono h₂)
-  let g₃ := D.W.homOfLE (squareOpens_mono (h₂.trans h₁))
+  let g₁ := D.W.homOfLE (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono h₁)
+  let g₂ := D.W.homOfLE (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono h₂)
+  let g₃ := D.W.homOfLE (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono (h₂.trans h₁))
   have hg : g₂ ≫ g₁ = g₃ := D.W.homOfLE_homOfLE _ _
   have hj : X.homOfLE h₂ ≫ X.homOfLE h₁ = X.homOfLE (h₂.trans h₁) := X.homOfLE_homOfLE _ _
   exact Stacks.DerivedPullback.transport_comp_chase (pull g₁) (pull g₂) (pull g₃)
     (Stacks.DerivedPullback.schemeFactorIso g₂ g₁ g₃ hg) (pull (D.opensRestrict W).proj)
     (D.squareDiagonalIso U) (D.squareDiagonalIso V) (D.squareDiagonalIso W)
-    (resComp (X := D.W) (squareOpens_mono h₁) D.diagonalObject)
-    (resComp (X := D.W) (squareOpens_mono h₂) D.diagonalObject)
-    (resComp (X := D.W) (squareOpens_mono (h₂.trans h₁)) D.diagonalObject)
-    (pullbackLEComp (X := D.W) (squareOpens_mono h₂) (squareOpens_mono h₁)
+    (resComp (X := D.W) (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono h₁) D.diagonalObject)
+    (resComp (X := D.W) (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono h₂) D.diagonalObject)
+    (resComp (X := D.W) (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono (h₂.trans h₁)) D.diagonalObject)
+    (pullbackLEComp (X := D.W) (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono h₂) (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono h₁)
       ((pull (D.squareOpens U).ι).obj D.diagonalObject))
-    (Scheme.DerivedPullbackOpensGlueing.derivedPullbackCompObj_trans_congrObj _ _ _ _ _)
-    (Scheme.DerivedPullbackOpensGlueing.pullbackLEComp_hom_resComp_hom (X := D.W)
-      (squareOpens_mono h₂) (squareOpens_mono h₁) D.diagonalObject)
+    (Stacks.AlgebraicGeometry.Scheme.DerivedPullbackOpensGlueing.derivedPullbackCompObj_trans_congrObj _ _ _ _ _)
+    (Stacks.AlgebraicGeometry.Scheme.DerivedPullbackOpensGlueing.pullbackLEComp_hom_resComp_hom (X := D.W)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono h₂) (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono h₁) D.diagonalObject)
     (D.transitionProjIso h₁ M) (D.transitionProjIso h₂ ((pull (X.homOfLE h₁)).obj M))
     (D.transitionProjIso (h₂.trans h₁) M) (pullbackLEComp h₂ h₁ M)
     ((Stacks.DerivedPullback.schemeFactorIso (X.homOfLE h₂) (X.homOfLE h₁)
       (X.homOfLE (h₂.trans h₁)) hj).app M)
-    (Scheme.DerivedPullbackOpensGlueing.derivedPullbackCompObj_trans_congrObj _ _ _ _ _)
+    (Stacks.AlgebraicGeometry.Scheme.DerivedPullbackOpensGlueing.derivedPullbackCompObj_trans_congrObj _ _ _ _ _)
     ((D.opensRestrict U).projPullIso_paste (D.opensRestrict V) (D.opensRestrict W)
       (X.homOfLE h₁) (X.homOfLE h₂) (X.homOfLE (h₂.trans h₁)) hj g₁ g₂ g₃ hg
       (D.homOfLE_opensRestrict_proj h₁) (D.homOfLE_opensRestrict_proj h₂)
@@ -473,31 +473,31 @@ theorem squareTransport_squareTransport {U V W : X.Opens} (h₁ : V ≤ U) (h₂
 
 /-- **Restricting a morphism on `W ∩ (U ×_S U)` to `W ∩ (V ×_S V)` is transporting it between
 the charts**, read through the identifications with `Δ_{U*}𝒪_U` and `L pr₁^*(K|_U)`. -/
-theorem squareTransport_restrict {U V : X.Opens} (h : V ≤ U) (K : Std X)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareTransport_restrict {U V : X.Opens} (h : V ≤ U) (K : Std X)
     (α : (pull (D.squareOpens U).ι).obj D.diagonalObject ⟶
       (pull (D.squareOpens U).ι).obj ((pull D.proj).obj K)) :
     D.squareTransport h ((D.squareDiagonalIso U).inv ≫ α ≫ (D.squareProjIso U K).hom) ≫
         (pull (D.opensRestrict V).proj).map (resComp h K).hom =
       (D.squareDiagonalIso V).inv ≫
-        ((resComp (X := D.W) (squareOpens_mono h) D.diagonalObject).inv ≫
-          (pull (D.W.homOfLE (squareOpens_mono h))).map α ≫
-          (resComp (X := D.W) (squareOpens_mono h) ((pull D.proj).obj K)).hom) ≫
+        ((resComp (X := D.W) (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono h) D.diagonalObject).inv ≫
+          (pull (D.W.homOfLE (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono h))).map α ≫
+          (resComp (X := D.W) (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono h) ((pull D.proj).obj K)).hom) ≫
         (D.squareProjIso V K).hom := by
-  let g := D.W.homOfLE (squareOpens_mono h)
+  let g := D.W.homOfLE (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono h)
   have hg : g ≫ (D.squareOpens U).ι = (D.squareOpens V).ι := D.W.homOfLE_ι _
   have hj : X.homOfLE h ≫ U.ι = V.ι := X.homOfLE_ι _
   exact Stacks.DerivedPullback.restrict_transport_chase (pull g) (D.squareDiagonalIso U)
-    (D.squareDiagonalIso V) (resComp (X := D.W) (squareOpens_mono h) D.diagonalObject)
-    (resComp (X := D.W) (squareOpens_mono h) ((pull D.proj).obj K))
+    (D.squareDiagonalIso V) (resComp (X := D.W) (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono h) D.diagonalObject)
+    (resComp (X := D.W) (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono h) ((pull D.proj).obj K))
     ((Stacks.DerivedPullback.schemeFactorIso g (D.squareOpens U).ι (D.squareOpens V).ι hg).app
       ((pull D.proj).obj K))
-    (Scheme.DerivedPullbackOpensGlueing.derivedPullbackCompObj_trans_congrObj _ _ _ _ _)
+    (Stacks.AlgebraicGeometry.Scheme.DerivedPullbackOpensGlueing.derivedPullbackCompObj_trans_congrObj _ _ _ _ _)
     (D.squareProjIso U K) (D.squareProjIso V K) (D.transitionProjIso h ((pull U.ι).obj K))
     ((pull (D.opensRestrict V).proj).mapIso (resComp h K))
     ((pull (D.opensRestrict V).proj).mapIso
       ((Stacks.DerivedPullback.schemeFactorIso (X.homOfLE h) U.ι V.ι hj).app K))
     (congrArg (pull (D.opensRestrict V).proj).mapIso
-      (Scheme.DerivedPullbackOpensGlueing.derivedPullbackCompObj_trans_congrObj _ _ _ _ _))
+      (Stacks.AlgebraicGeometry.Scheme.DerivedPullbackOpensGlueing.derivedPullbackCompObj_trans_congrObj _ _ _ _ _))
     (D.projPullIso_paste (D.opensRestrict U) (D.opensRestrict V) U.ι (X.homOfLE h) V.ι hj
       (D.squareOpens U).ι g (D.squareOpens V).ι hg (D.opensRestrict_proj_ι U).symm
       (D.homOfLE_opensRestrict_proj h) (D.opensRestrict_proj_ι V).symm K) α
@@ -506,20 +506,20 @@ theorem squareTransport_restrict {U V : X.Opens} (h : V ≤ U) (K : Std X)
 
 /-- The covering of `W` used to glue morphisms out of `Δ_*𝒪_X`: the opens missing `Δ(X)`, and the
 charts `W ∩ (U ×_S U)` for `U` an affine open of `X` lying over an affine open of `S`. -/
-def chartCover : Set D.W.Opens :=
-  {P | (∀ x : X, D.diag.base x ∉ P) ∨ ∃ U, U ∈ chartOpens f ∧ D.squareOpens U = P}
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.chartCover : Set D.W.Opens :=
+  {P | (∀ x : X, D.diag.base x ∉ P) ∨ ∃ U, U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f ∧ D.squareOpens U = P}
 
 /-- The complement of `Δ(X)` in `W`. -/
-def offDiagonal : D.W.Opens :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.offDiagonal : D.W.Opens :=
   haveI := D.isClosedImmersion
   ⟨(Set.range D.diag.base)ᶜ, D.diag.isClosedEmbedding.isClosed_range.isOpen_compl⟩
 
 /-- No point of the diagonal `Δ(X)` lies in the complement `offDiagonal` of `Δ(X)` in `W`. -/
-theorem not_mem_offDiagonal (x : X) : D.diag.base x ∉ D.offDiagonal := fun h => h ⟨x, rfl⟩
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.not_mem_offDiagonal (x : X) : D.diag.base x ∉ D.offDiagonal := fun h => h ⟨x, rfl⟩
 
 /-- Every point of `W` lies in a member of the covering inside a given intersection of
 members. -/
-theorem exists_mem_chartCover {P Q : D.W.Opens} (hP : P ∈ D.chartCover) (hQ : Q ∈ D.chartCover)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.exists_mem_chartCover {P Q : D.W.Opens} (hP : P ∈ D.chartCover) (hQ : Q ∈ D.chartCover)
     {w : D.W} (hw : w ∈ P ⊓ Q) : ∃ R ∈ D.chartCover, R ≤ P ⊓ Q ∧ w ∈ R := by
   by_cases hr : w ∈ Set.range D.diag.base
   · obtain ⟨y, rfl⟩ := hr
@@ -527,31 +527,31 @@ theorem exists_mem_chartCover {P Q : D.W.Opens} (hP : P ∈ D.chartCover) (hQ : 
     obtain ⟨U', hU', rfl⟩ := hQ.resolve_left fun h => h y hw.2
     have hy : y ∈ U ⊓ U' := ⟨(D.diag_mem_squareOpens_iff y).1 hw.1,
       (D.diag_mem_squareOpens_iff y).1 hw.2⟩
-    obtain ⟨U'', hU'', hyU'', hle⟩ := Opens.isBasis_iff_nbhd.mp (isBasis_chartOpens f) hy
+    obtain ⟨U'', hU'', hyU'', hle⟩ := Opens.isBasis_iff_nbhd.mp (Stacks.AlgebraicGeometry.Scheme.Hom.isBasis_chartOpens f) hy
     exact ⟨D.squareOpens U'', Or.inr ⟨U'', hU'', rfl⟩,
-      le_inf (squareOpens_mono (hle.trans inf_le_left)) (squareOpens_mono (hle.trans inf_le_right)),
+      le_inf (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono (hle.trans inf_le_left)) (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono (hle.trans inf_le_right)),
       (D.diag_mem_squareOpens_iff y).2 hyU''⟩
   · exact ⟨P ⊓ Q ⊓ D.offDiagonal, Or.inl fun x hx => D.not_mem_offDiagonal x hx.2, inf_le_left,
       ⟨hw, hr⟩⟩
 
 /-- Every point of `X` lies in a chart. -/
-private theorem exists_mem_chartOpens (x : X) : ∃ U ∈ chartOpens f, x ∈ U :=
-  let ⟨U, hU, hxU, _⟩ := Opens.isBasis_iff_nbhd.mp (isBasis_chartOpens f)
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.exists_mem_chartOpens (x : X) : ∃ U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f, x ∈ U :=
+  let ⟨U, hU, hxU, _⟩ := Opens.isBasis_iff_nbhd.mp (Stacks.AlgebraicGeometry.Scheme.Hom.isBasis_chartOpens f)
     (show x ∈ (⊤ : X.Opens) from trivial)
   ⟨U, hU, hxU⟩
 
 /-- The opens of `chartCover` cover `W`. -/
-theorem sSup_chartCover : sSup D.chartCover = ⊤ := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.sSup_chartCover : sSup D.chartCover = ⊤ := by
   refine top_le_iff.mp fun w _ => Opens.mem_sSup.mpr ?_
   by_cases hr : w ∈ Set.range D.diag.base
   · obtain ⟨y, rfl⟩ := hr
-    obtain ⟨U, hU, hyU⟩ := exists_mem_chartOpens (f := f) y
+    obtain ⟨U, hU, hyU⟩ := Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.exists_mem_chartOpens (f := f) y
     exact ⟨D.squareOpens U, Or.inr ⟨U, hU, rfl⟩, (D.diag_mem_squareOpens_iff y).2 hyU⟩
   · exact ⟨D.offDiagonal, Or.inl D.not_mem_offDiagonal, hr⟩
 
 /-- The intersection of two members of `chartCover` is the union of the members of `chartCover`
 contained in it. -/
-theorem chartCover_inf_eq {P Q : D.W.Opens} (hP : P ∈ D.chartCover) (hQ : Q ∈ D.chartCover) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.chartCover_inf_eq {P Q : D.W.Opens} (hP : P ∈ D.chartCover) (hQ : Q ∈ D.chartCover) :
     P ⊓ Q = sSup {R | R ∈ D.chartCover ∧ R ≤ P ⊓ Q} := by
   refine le_antisymm (fun w hw => Opens.mem_sSup.mpr ?_) (sSup_le fun R hR => hR.2)
   obtain ⟨R, hR, hle, hwR⟩ := D.exists_mem_chartCover hP hQ hw
@@ -562,27 +562,27 @@ every open of `W` missing `Δ(X)`. A family of morphisms `A|_{W_U} ⟶ L|_{W_U}`
 `W_U = W ∩ (U ×_S U)`, compatible with restriction along `W_V ⊆ W_U` and with no negative `Ext`
 on the charts, comes from a morphism `A ⟶ L` (Stacks 0D66 on the covering of `W` by the charts and
 the opens missing `Δ(X)`). -/
-theorem exists_hom_of_squareOpens {A L : DerivedCategory D.W.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.exists_hom_of_squareOpens {A L : DerivedCategory D.W.Modules}
     (hA : ∀ P : D.W.Opens, (∀ x : X, D.diag.base x ∉ P) →
       IsZero ((derivedPullback P.ι.toLRSHom.toShHom).obj A))
-    (φ' : ∀ U ∈ chartOpens f, (derivedPullback (D.squareOpens U).ι.toLRSHom.toShHom).obj A ⟶
+    (φ' : ∀ U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f, (derivedPullback (D.squareOpens U).ι.toLRSHom.toShHom).obj A ⟶
       (derivedPullback (D.squareOpens U).ι.toLRSHom.toShHom).obj L)
-    (hφ' : ∀ (U : X.Opens) (hU : U ∈ chartOpens f) (V : X.Opens) (hV : V ∈ chartOpens f)
-      (h : V ≤ U), (resComp (squareOpens_mono (D := D) h) A).inv ≫
-        (pullbackLE (squareOpens_mono (D := D) h)).map (φ' U hU) ≫
-          (resComp (squareOpens_mono (D := D) h) L).hom = φ' V hV)
-    (hExt : ∀ U ∈ chartOpens f, ∀ n : ℤ, n < 0 → Subsingleton (ShiftedHom
+    (hφ' : ∀ (U : X.Opens) (hU : U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f) (V : X.Opens) (hV : V ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f)
+      (h : V ≤ U), (resComp (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono (D := D) h) A).inv ≫
+        (pullbackLE (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono (D := D) h)).map (φ' U hU) ≫
+          (resComp (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono (D := D) h) L).hom = φ' V hV)
+    (hExt : ∀ U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f, ∀ n : ℤ, n < 0 → Subsingleton (ShiftedHom
       ((derivedPullback (D.squareOpens U).ι.toLRSHom.toShHom).obj A)
       ((derivedPullback (D.squareOpens U).ι.toLRSHom.toShHom).obj L) n)) :
-    ∃ ψ : A ⟶ L, ∀ (U : X.Opens) (hU : U ∈ chartOpens f),
+    ∃ ψ : A ⟶ L, ∀ (U : X.Opens) (hU : U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f),
       (derivedPullback (D.squareOpens U).ι.toLRSHom.toShHom).map ψ = φ' U hU := by
   classical
-  let φc : ∀ (P : D.W.Opens) (U : X.Opens), U ∈ chartOpens f → D.squareOpens U = P →
+  let φc : ∀ (P : D.W.Opens) (U : X.Opens), U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f → D.squareOpens U = P →
       ((derivedPullback P.ι.toLRSHom.toShHom).obj A ⟶
         (derivedPullback P.ι.toLRSHom.toShHom).obj L) :=
     fun P U hU h => h ▸ φ' U hU
-  have hφc : ∀ (P : D.W.Opens) (U₁ U₂ : X.Opens) (h₁ : U₁ ∈ chartOpens f)
-      (h₂ : U₂ ∈ chartOpens f) (e₁ : D.squareOpens U₁ = P) (e₂ : D.squareOpens U₂ = P),
+  have hφc : ∀ (P : D.W.Opens) (U₁ U₂ : X.Opens) (h₁ : U₁ ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f)
+      (h₂ : U₂ ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f) (e₁ : D.squareOpens U₁ = P) (e₂ : D.squareOpens U₂ = P),
       U₁ = U₂ → φc P U₁ h₁ e₁ = φc P U₂ h₂ e₂ := by
     rintro P U₁ _ _ _ _ _ rfl
     rfl
@@ -591,16 +591,16 @@ theorem exists_hom_of_squareOpens {A L : DerivedCategory D.W.Modules}
     if hd : ∀ x : X, D.diag.base x ∉ P then 0 else
       φc P (Classical.choose (hP.resolve_left hd)) (Classical.choose_spec (hP.resolve_left hd)).1
         (Classical.choose_spec (hP.resolve_left hd)).2
-  have hφ : ∀ (P : D.W.Opens) (hP : P ∈ D.chartCover) (U : X.Opens) (hU : U ∈ chartOpens f)
+  have hφ : ∀ (P : D.W.Opens) (hP : P ∈ D.chartCover) (U : X.Opens) (hU : U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f)
       (hPU : D.squareOpens U = P), φ P hP = φc P U hU hPU := by
     intro P hP U hU hPU
     by_cases hd : ∀ x : X, D.diag.base x ∉ P
     · exact (hA P hd).eq_of_src _ _
     · refine (dite_eq_right hd).trans (hφc P _ U _ hU _ hPU ?_)
       have hc := Classical.choose_spec (hP.resolve_left hd)
-      exact le_antisymm (le_of_squareOpens_le (hc.2.trans hPU.symm).le)
-        (le_of_squareOpens_le (hPU.trans hc.2.symm).le)
-  obtain ⟨ψ, hψ, -⟩ := Scheme.DerivedPullbackOpensGlueing.existsUnique_hom_of_derivedPullback_opens
+      exact le_antisymm (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.le_of_squareOpens_le (hc.2.trans hPU.symm).le)
+        (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.le_of_squareOpens_le (hPU.trans hc.2.symm).le)
+  obtain ⟨ψ, hψ, -⟩ := Stacks.AlgebraicGeometry.Scheme.DerivedPullbackOpensGlueing.existsUnique_hom_of_derivedPullback_opens
     D.chartCover D.sSup_chartCover (fun P hP Q hQ => D.chartCover_inf_eq hP hQ)
     (fun P hP n hn => by
       by_cases hd : ∀ x : X, D.diag.base x ∉ P
@@ -614,26 +614,26 @@ theorem exists_hom_of_squareOpens {A L : DerivedCategory D.W.Modules}
         obtain ⟨U, hU, rfl⟩ := hP.resolve_left hd
         obtain ⟨U', hU', rfl⟩ := hP'.resolve_left hd'
         rw [hφ _ hP U hU rfl, hφ _ hP' U' hU' rfl]
-        exact hφ' U hU U' hU' (le_of_squareOpens_le hle))
+        exact hφ' U hU U' hU' (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.le_of_squareOpens_le hle))
   exact ⟨ψ, fun U hU => (hψ _ (Or.inr ⟨U, hU, rfl⟩)).trans (hφ _ (Or.inr ⟨U, hU, rfl⟩) U hU rfl)⟩
 
 end DiagonalOpen
 
 variable {X S : Scheme.{u}} {f : X ⟶ S} [Flat f] [LocallyOfFinitePresentation f]
-  (D : DiagonalOpen f)
+  (D : Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen f)
 
 /-- **Transport between charts preserves relative dualizing complexes.** -/
-theorem IsRelativeDualizingComplex.squareTransport {U V : X.Opens} (h : V ≤ U) {M : Std U}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex.squareTransport {U V : X.Opens} (h : V ≤ U) {M : Std U}
     {ζ : ((D.opensRestrict U).diagonalObject : Std (D.opensRestrict U).W) ⟶
       (pull (D.opensRestrict U).proj).obj M}
-    (hM : IsRelativeDualizingComplex (U.ι ≫ f)
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base)) (D.opensRestrict U) M ζ) :
-    IsRelativeDualizingComplex (V.ι ≫ f)
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace (V.ι ≫ f).base)) (D.opensRestrict V)
+    (hM : Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex (U.ι ≫ f)
+      (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base)) (D.opensRestrict U) M ζ) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex (V.ι ≫ f)
+      (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace (V.ι ≫ f).base)) (D.opensRestrict V)
       ((pull (X.homOfLE h)).obj M) (D.squareTransport h ζ) := by
-  let g := D.W.homOfLE (DiagonalOpen.squareOpens_mono (D := D) h)
+  let g := D.W.homOfLE (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono (D := D) h)
   let eΔ := (D.opensRestrict U).diagonalObjectPullIso (D.opensRestrict V) g (X.homOfLE h)
     (D.isPullback_opensRestrictDiag_homOfLE h)
   have h₀ := hM.transport_of (D.opensRestrict V) (X.homOfLE h) (Scheme.homOfLE_ι_assoc _ _ _) g
@@ -653,8 +653,8 @@ theorem IsRelativeDualizingComplex.squareTransport {U V : X.Opens} (h : V ≤ U)
 omit [Flat f] [LocallyOfFinitePresentation f] in
 /-- An affine open lying over an affine open of `S` is a chart of itself: `⊤` is an affine open
 of `V` mapping into an affine open of `S`. -/
-theorem top_mem_chartOpens_comp {V : X.Opens} (hV : V ∈ chartOpens f) :
-    (⊤ : V.toScheme.Opens) ∈ chartOpens (V.ι ≫ f) := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.top_mem_chartOpens_comp {V : X.Opens} (hV : V ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f) :
+    (⊤ : V.toScheme.Opens) ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens (V.ι ≫ f) := by
   obtain ⟨hVa, V', hV', hVV'⟩ := hV
   have : IsAffine V.toScheme := hVa
   refine ⟨isAffineOpen_top V.toScheme, V', hV', ?_⟩
@@ -664,30 +664,30 @@ theorem top_mem_chartOpens_comp {V : X.Opens} (hV : V ∈ chartOpens f) :
 /-- **Two relative dualizing complexes on a chart are isomorphic**: for `V` an affine open lying
 over an affine open of `S`, any two relative dualizing complexes for `V ⟶ S` have isomorphic
 underlying objects (Stacks 0E2U and Stacks 0E2D, through `⊤ ⊆ V`). -/
-theorem IsRelativeDualizingComplex.nonempty_iso_of_mem_chartOpens {V : X.Opens}
-    (hV : V ∈ chartOpens f) {D' : DiagonalOpen (V.ι ≫ f)} {K L : DerivedCategory V.toScheme.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex.nonempty_iso_of_mem_chartOpens {V : X.Opens}
+    (hV : V ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f) {D' : Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen (V.ι ≫ f)} {K L : DerivedCategory V.toScheme.Modules}
     {ξ : D'.diagonalObject ⟶ D'.derivedPullbackProj K}
     {η : D'.diagonalObject ⟶ D'.derivedPullbackProj L}
-    (hK : IsRelativeDualizingComplex (V.ι ≫ f)
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace (V.ι ≫ f).base)) D' K ξ)
-    (hL : IsRelativeDualizingComplex (V.ι ≫ f)
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace (V.ι ≫ f).base)) D' L η) :
+    (hK : Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex (V.ι ≫ f)
+      (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace (V.ι ≫ f).base)) D' K ξ)
+    (hL : Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex (V.ι ≫ f)
+      (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace (V.ι ≫ f).base)) D' L η) :
     Nonempty (K ≅ L) :=
-  let ⟨e⟩ := hK.nonempty_iso_restrict_of_mem_chartOpens hL (top_mem_chartOpens_comp hV)
-  ⟨(Scheme.DerivedPullbackOpensGlueing.topFullyFaithful V.toScheme).preimageIso e⟩
+  let ⟨e⟩ := hK.nonempty_iso_restrict_of_mem_chartOpens hL (Stacks.AlgebraicGeometry.Scheme.Hom.top_mem_chartOpens_comp hV)
+  ⟨(Stacks.AlgebraicGeometry.Scheme.DerivedPullbackOpensGlueing.topFullyFaithful V.toScheme).preimageIso e⟩
 
 /-- **A relative dualizing complex has no negative self-`Ext`**, as an object of `D(𝒪_X)` itself:
 the case `W = ⊤` of `subsingleton_shiftedHom_preimageRestrict`, through the faithfulness of
 restriction to `⊤`. -/
-theorem IsRelativeDualizingComplex.subsingleton_shiftedHom_self {D : DiagonalOpen f}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex.subsingleton_shiftedHom_self {D : Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen f}
     {K : DerivedCategory X.Modules} {ξ : D.diagonalObject ⟶ D.derivedPullbackProj K}
-    (hK : IsRelativeDualizingComplex f
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace f.base)) D K ξ) {n : ℤ} (hn : n < 0) :
+    (hK : Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex f
+      (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base)) D K ξ) {n : ℤ} (hn : n < 0) :
     Subsingleton (ShiftedHom K K n) := by
-  let O := structureSheafRing X.toRingedSpace
+  let O := Stacks.structureSheafRing X.toRingedSpace
   exact Stacks.DerivedGlueing.subsingleton_shiftedHom_of_overTop O K K n
     (hK.subsingleton_shiftedHom_preimageRestrict ⊤ hn)
 
@@ -695,49 +695,49 @@ theorem IsRelativeDualizingComplex.subsingleton_shiftedHom_self {D : DiagonalOpe
 and relative dualizing complexes `(K_U, ξ_U)`, `(K_V, ξ_V)` on `W ∩ (U ×_S U)` and
 `W ∩ (V ×_S V)`, there is a unique isomorphism `K_U|_V ≅ K_V` carrying the transport of `ξ_U` to
 `ξ_V` (Stacks 0E2W on `V`). -/
-theorem existsUnique_transition_iso {U V : X.Opens} (hV : V ∈ chartOpens f) (h : V ≤ U)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.existsUnique_transition_iso {U V : X.Opens} (hV : V ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f) (h : V ≤ U)
     {KU : Std U} {ξU : ((D.opensRestrict U).diagonalObject : Std (D.opensRestrict U).W) ⟶
       (pull (D.opensRestrict U).proj).obj KU}
-    (hKU : IsRelativeDualizingComplex (U.ι ≫ f)
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base)) (D.opensRestrict U) KU ξU)
+    (hKU : Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex (U.ι ≫ f)
+      (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base)) (D.opensRestrict U) KU ξU)
     {KV : Std V} {ξV : ((D.opensRestrict V).diagonalObject : Std (D.opensRestrict V).W) ⟶
       (pull (D.opensRestrict V).proj).obj KV}
-    (hKV : IsRelativeDualizingComplex (V.ι ≫ f)
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace (V.ι ≫ f).base)) (D.opensRestrict V) KV ξV) :
+    (hKV : Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex (V.ι ≫ f)
+      (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace (V.ι ≫ f).base)) (D.opensRestrict V) KV ξV) :
     ∃! ρ : (pull (X.homOfLE h)).obj KU ≅ KV,
       D.squareTransport h ξU ≫ (pull (D.opensRestrict V).proj).map ρ.hom = ξV := by
   have hT := hKU.squareTransport D h
   obtain ⟨α⟩ := hT.nonempty_iso_of_mem_chartOpens hV hKV
-  obtain ⟨β, hβ⟩ := IsRelativeDualizingComplex.exists_iso_comp_eq_of_isIso
+  obtain ⟨β, hβ⟩ := Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex.exists_iso_comp_eq_of_isIso
     hT.isIso_diagonalAction hKV.isIso_diagonalAction α
-  exact ⟨β, hβ, fun γ hγ => IsRelativeDualizingComplex.iso_ext_of_comp_eq hT hγ hβ⟩
+  exact ⟨β, hβ, fun γ hγ => Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex.iso_ext_of_comp_eq hT hγ hβ⟩
 
-open Scheme.DerivedPullbackOpensGlueing (resComp pullbackLE pullbackLEComp) in
+open _root_.Stacks.AlgebraicGeometry.Scheme.DerivedPullbackOpensGlueing (resComp pullbackLE pullbackLEComp) in
 /-- **Glueing the chart complexes** (proof of Stacks 0E2X, BBD step): given relative dualizing
 complexes `(K_U, ξ_U)` on the charts `W ∩ (U ×_S U)`, `U ∈ ℬ`, there are `K ∈ D(𝒪_X)` and
 isomorphisms `σ_U : K|_U ≅ K_U` such that, for `V ⊆ U` in `ℬ`, the isomorphism
 `K_U|_V ≅ K|_V ≅ K_V` they induce carries the transport of `ξ_U` to `ξ_V`. -/
-theorem exists_glueing_chart
-    (KU : ∀ U ∈ chartOpens f, Std U)
-    (ξU : ∀ (U : X.Opens) (hU : U ∈ chartOpens f),
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.exists_glueing_chart
+    (KU : ∀ U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f, Std U)
+    (ξU : ∀ (U : X.Opens) (hU : U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f),
       ((D.opensRestrict U).diagonalObject : Std (D.opensRestrict U).W) ⟶
         (pull (D.opensRestrict U).proj).obj (KU U hU))
-    (hKU : ∀ (U : X.Opens) (hU : U ∈ chartOpens f), IsRelativeDualizingComplex (U.ι ≫ f)
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base)) (D.opensRestrict U)
+    (hKU : ∀ (U : X.Opens) (hU : U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f), Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex (U.ι ≫ f)
+      (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base)) (D.opensRestrict U)
         (KU U hU) (ξU U hU)) :
-    ∃ (K : Std X) (σ : ∀ (U : X.Opens) (hU : U ∈ chartOpens f), (pull U.ι).obj K ≅ KU U hU),
-      ∀ (V U : X.Opens) (h : V ≤ U) (hU : U ∈ chartOpens f) (hV : V ∈ chartOpens f),
+    ∃ (K : Std X) (σ : ∀ (U : X.Opens) (hU : U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f), (pull U.ι).obj K ≅ KU U hU),
+      ∀ (V U : X.Opens) (h : V ≤ U) (hU : U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f) (hV : V ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f),
         D.squareTransport h (ξU U hU) ≫ (pull (D.opensRestrict V).proj).map
           ((pull (X.homOfLE h)).map (σ U hU).inv ≫ (resComp h K).hom ≫ (σ V hV).hom) =
           ξU V hV := by
-  choose ρ hρ using fun (V U : X.Opens) (h : V ≤ U) (hU : U ∈ chartOpens f)
-    (hV : V ∈ chartOpens f) =>
-      (existsUnique_transition_iso D hV h (hKU U hU) (hKU V hV)).exists
-  have hcocycle : ∀ (W V U : X.Opens) (hWV : W ≤ V) (hVU : V ≤ U) (hU : U ∈ chartOpens f)
-      (hV : V ∈ chartOpens f) (hW : W ∈ chartOpens f),
+  choose ρ hρ using fun (V U : X.Opens) (h : V ≤ U) (hU : U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f)
+    (hV : V ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f) =>
+      (Stacks.AlgebraicGeometry.Scheme.Hom.existsUnique_transition_iso D hV h (hKU U hU) (hKU V hV)).exists
+  have hcocycle : ∀ (W V U : X.Opens) (hWV : W ≤ V) (hVU : V ≤ U) (hU : U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f)
+      (hV : V ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f) (hW : W ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f),
       (ρ W U (hWV.trans hVU) hU hW).hom = (pullbackLEComp hWV hVU (KU U hU)).inv ≫
         (pullbackLE hWV).map (ρ V U hVU hU hV).hom ≫ (ρ W V hWV hV hW).hom := by
     intro W V U hWV hVU hU hV hW
@@ -755,10 +755,10 @@ theorem exists_glueing_chart
           (ρ V U hVU hU hV).hom).symm.trans
             (congrArg (D.squareTransport hWV) (hρ V U hVU hU hV)))
         (hρ W V hWV hV hW)
-    exact congrArg Iso.hom ((existsUnique_transition_iso D hW (hWV.trans hVU) (hKU U hU)
+    exact congrArg Iso.hom ((Stacks.AlgebraicGeometry.Scheme.Hom.existsUnique_transition_iso D hW (hWV.trans hVU) (hKU U hU)
       (hKU W hW)).unique (hρ W U (hWV.trans hVU) hU hW) hR)
-  obtain ⟨K, σ, hσ⟩ := Scheme.DerivedPullbackOpensGlueing.exists_glueing_of_derivedPullback_opens
-    (chartOpens f) KU ρ (sSup_chartOpens f) (fun U _ V _ => eq_sSup_chartOpens f (U ⊓ V))
+  obtain ⟨K, σ, hσ⟩ := Stacks.AlgebraicGeometry.Scheme.DerivedPullbackOpensGlueing.exists_glueing_of_derivedPullback_opens
+    (Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f) KU ρ (Stacks.AlgebraicGeometry.Scheme.Hom.sSup_chartOpens f) (fun U _ V _ => Stacks.AlgebraicGeometry.Scheme.Hom.eq_sSup_chartOpens f (U ⊓ V))
     hcocycle (fun U hU n hn => (hKU U hU).subsingleton_shiftedHom_self hn)
   exact ⟨K, σ, fun V U h hU hV => (congrArg (fun m => D.squareTransport h (ξU U hU) ≫
     (pull (D.opensRestrict V).proj).map m)
@@ -767,11 +767,11 @@ theorem exists_glueing_chart
 
 namespace DiagonalOpen
 
-open Scheme.DerivedPullbackOpensGlueing (resComp pullbackLE)
+open _root_.Stacks.AlgebraicGeometry.Scheme.DerivedPullbackOpensGlueing (resComp pullbackLE)
 
 omit [Flat f] [LocallyOfFinitePresentation f] in
 /-- `Δ_*𝒪_X` vanishes on every open of `W` missing `Δ(X)`. -/
-theorem isZero_pull_diagonalObject (P : D.W.Opens) (hP : ∀ x : X, D.diag.base x ∉ P) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isZero_pull_diagonalObject (P : D.W.Opens) (hP : ∀ x : X, D.diag.base x ∉ P) :
     IsZero ((pull P.ι).obj D.diagonalObject) :=
   IsZero.of_iso (D.isZero_derivedPullback_pushforward P.ι
     (fun z hz => by
@@ -780,12 +780,12 @@ theorem isZero_pull_diagonalObject (P : D.W.Opens) (hP : ∀ x : X, D.diag.base 
         have := Set.mem_range_self (f := P.ι.base) z
         rwa [Scheme.Opens.range_ι] at this
       exact hP x (by rwa [hx]))
-    (structureSingle X)) ((pull P.ι).mapIso D.diagonalObjectIso)
+    (Stacks.AlgebraicGeometry.Scheme.structureSingle X)) ((pull P.ι).mapIso D.diagonalObjectIso)
 
 omit [Flat f] [LocallyOfFinitePresentation f] in
 /-- **The chart map** `Δ_*𝒪_X|_{W_U} ⟶ L pr₁^*K|_{W_U}` on `W_U = W ∩ (U ×_S U)` defined by a map
 `ξ_U : Δ_{U*}𝒪_U ⟶ L pr₁^*K_U` and an identification `σ : K|_U ≅ K_U`. -/
-def chartHom (U : X.Opens) (K : Std X) {KU : Std U}
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.chartHom (U : X.Opens) (K : Std X) {KU : Std U}
     (ξ : ((D.opensRestrict U).diagonalObject : Std (D.opensRestrict U).W) ⟶
       (pull (D.opensRestrict U).proj).obj KU) (σ : (pull U.ι).obj K ≅ KU) :
     (pull (D.squareOpens U).ι).obj D.diagonalObject ⟶
@@ -796,7 +796,7 @@ def chartHom (U : X.Opens) (K : Std X) {KU : Std U}
 omit [Flat f] [LocallyOfFinitePresentation f] in
 /-- Conjugating `chartHom U K ξ σ` by `squareDiagonalIso U` and `squareProjIso U K` recovers
 `ξ` followed by the map induced by `σ⁻¹`. -/
-theorem chartHom_cancel (U : X.Opens) (K : Std X) {KU : Std U}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.chartHom_cancel (U : X.Opens) (K : Std X) {KU : Std U}
     (ξ : ((D.opensRestrict U).diagonalObject : Std (D.opensRestrict U).W) ⟶
       (pull (D.opensRestrict U).proj).obj KU) (σ : (pull U.ι).obj K ≅ KU) :
     (D.squareDiagonalIso U).inv ≫ D.chartHom U K ξ σ ≫ (D.squareProjIso U K).hom =
@@ -807,7 +807,7 @@ theorem chartHom_cancel (U : X.Opens) (K : Std X) {KU : Std U}
 omit [Flat f] [LocallyOfFinitePresentation f] in
 /-- **The chart maps are compatible with shrinking the chart**, when the identifications `σ`
 carry the transported `ξ_U` to `ξ_V`. -/
-theorem chartHom_restrict {U V : X.Opens} (h : V ≤ U) (K : Std X) {KU : Std U} {KV : Std V}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.chartHom_restrict {U V : X.Opens} (h : V ≤ U) (K : Std X) {KU : Std U} {KV : Std V}
     (ξU : ((D.opensRestrict U).diagonalObject : Std (D.opensRestrict U).W) ⟶
       (pull (D.opensRestrict U).proj).obj KU)
     (ξV : ((D.opensRestrict V).diagonalObject : Std (D.opensRestrict V).W) ⟶
@@ -815,9 +815,9 @@ theorem chartHom_restrict {U V : X.Opens} (h : V ≤ U) (K : Std X) {KU : Std U}
     (σU : (pull U.ι).obj K ≅ KU) (σV : (pull V.ι).obj K ≅ KV)
     (hσ : D.squareTransport h ξU ≫ (pull (D.opensRestrict V).proj).map
       ((pull (X.homOfLE h)).map σU.inv ≫ (resComp h K).hom ≫ σV.hom) = ξV) :
-    (resComp (squareOpens_mono (D := D) h) D.diagonalObject).inv ≫
-        (pullbackLE (squareOpens_mono (D := D) h)).map (D.chartHom U K ξU σU) ≫
-          (resComp (squareOpens_mono (D := D) h) ((pull D.proj).obj K)).hom =
+    (resComp (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono (D := D) h) D.diagonalObject).inv ≫
+        (pullbackLE (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono (D := D) h)).map (D.chartHom U K ξU σU) ≫
+          (resComp (Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.squareOpens_mono (D := D) h) ((pull D.proj).obj K)).hom =
       D.chartHom V K ξV σV :=
   Stacks.DerivedPullback.chart_compat_chase (pull (D.opensRestrict V).proj)
     (D.squareDiagonalIso V) (D.squareProjIso V K) _
@@ -832,12 +832,12 @@ end DiagonalOpen
 
 /-- No negative `Ext` between the restrictions of `Δ_*𝒪_X` and of `L pr₁^*K|_W` to a chart on
 which `K` restricts to a relative dualizing complex. -/
-theorem IsRelativeDualizingComplex.subsingleton_shiftedHom_squareOpens (U : X.Opens) (K : Std X)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex.subsingleton_shiftedHom_squareOpens (U : X.Opens) (K : Std X)
     {KU : Std U} {ξ : ((D.opensRestrict U).diagonalObject : Std (D.opensRestrict U).W) ⟶
       (pull (D.opensRestrict U).proj).obj KU}
-    (hKU : IsRelativeDualizingComplex (U.ι ≫ f)
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base)) (D.opensRestrict U) KU ξ)
+    (hKU : Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex (U.ι ≫ f)
+      (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base)) (D.opensRestrict U) KU ξ)
     (σ : (pull U.ι).obj K ≅ KU) {n : ℤ} (hn : n < 0) :
     Subsingleton (ShiftedHom ((pull (D.squareOpens U).ι).obj D.diagonalObject)
       ((pull (D.squareOpens U).ι).obj ((pull D.proj).obj K)) n) :=
@@ -846,35 +846,40 @@ theorem IsRelativeDualizingComplex.subsingleton_shiftedHom_squareOpens (U : X.Op
     ((D.opensRestrict U).subsingleton_shiftedHom_diagonalObject hKU.isIso_diagonalAction hn)
 
 /-- Relative perfectness of `K|_U` from an identification with a relative dualizing complex. -/
-theorem IsRelativeDualizingComplex.isPerfectRelativeTo_of_iso (U : X.Opens) (K : Std X)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex.isPerfectRelativeTo_of_iso (U : X.Opens) (K : Std X)
     {KU : Std U} {ξ : ((D.opensRestrict U).diagonalObject : Std (D.opensRestrict U).W) ⟶
       (pull (D.opensRestrict U).proj).obj KU}
-    (hKU : IsRelativeDualizingComplex (U.ι ≫ f)
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base)) (D.opensRestrict U) KU ξ)
+    (hKU : Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex (U.ι ≫ f)
+      (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base)) (D.opensRestrict U) KU ξ)
     (σ : (pull U.ι).obj K ≅ KU) :
-    (U.ι ≫ f).IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base))
-      ((derivedPullback U.ι.toLRSHom.toShHom).obj K) := by
-  obtain ⟨⟨P, hP, ⟨g⟩⟩, h₂⟩ := hKU.isPerfectRelativeTo
-  exact ⟨⟨P, hP, ⟨g ≪≫ σ.symm⟩⟩,
+    (Stacks.AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo (U.ι ≫ f) (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base))
+      ((derivedPullback U.ι.toLRSHom.toShHom).obj K)) := by
+  obtain ⟨h₁, h₂⟩ := hKU.isPerfectRelativeTo
+  have key : ∀ E E' : DerivedCategory (OXMod.{u, u} (U : Scheme.{u}).toRingedSpace),
+      (E ≅ E') → Stacks.AlgebraicGeometry.RingedSpace.IsPseudoCoherent.{u, u + 1} E →
+        Stacks.AlgebraicGeometry.RingedSpace.IsPseudoCoherent.{u, u + 1} E' := by
+    rintro E E' e ⟨P, hP, ⟨g⟩⟩
+    exact ⟨P, hP, ⟨g ≪≫ e⟩⟩
+  exact ⟨key _ _ σ.symm h₁,
     Stacks.Cohomology.TorAmplitude.locallyHasFiniteTorDimension_of_iso
-      ((Scheme.Hom.derivedScalarRestriction (U.ι ≫ f)).mapIso σ.symm) h₂⟩
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.derivedScalarRestriction (U.ι ≫ f)).mapIso σ.symm) h₂⟩
 
 /-- The map defined by a glued `ψ` is invertible on a chart on which `ψ` restricts to the chart map
 of a relative dualizing complex. -/
-theorem IsRelativeDualizingComplex.isIso_pull_diagonalAction_of_chartHom (U : X.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex.isIso_pull_diagonalAction_of_chartHom (U : X.Opens)
     (K : Std X) {KU : Std U}
     {ξ : ((D.opensRestrict U).diagonalObject : Std (D.opensRestrict U).W) ⟶
       (pull (D.opensRestrict U).proj).obj KU}
-    (hKU : IsRelativeDualizingComplex (U.ι ≫ f)
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base)) (D.opensRestrict U) KU ξ)
+    (hKU : Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex (U.ι ≫ f)
+      (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base)) (D.opensRestrict U) KU ξ)
     (σ : (pull U.ι).obj K ≅ KU) (ψ : D.diagonalObject ⟶ D.derivedPullbackProj K)
     (hψ : (pull (D.squareOpens U).ι).map ψ = D.chartHom U K ξ σ) :
     IsIso ((derivedPullback (D.squareOpens U).ι.toLRSHom.toShHom).map
       (D.diagonalAction K ψ)) := by
-  have h₁ := IsRelativeDualizingComplex.isIso_diagonalAction_comp hKU.isIso_diagonalAction σ.symm
+  have h₁ := Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex.isIso_diagonalAction_comp hKU.isIso_diagonalAction σ.symm
   have h₂ : (D.squareDiagonalIso U).inv ≫ (pull (D.squareOpens U).ι).map ψ ≫
       (D.squareProjIso U K).hom =
       ξ ≫ (D.opensRestrict U).derivedPullbackProjMap σ.symm.hom :=
@@ -889,59 +894,59 @@ theorem IsRelativeDualizingComplex.isIso_pull_diagonalAction_of_chartHom (U : X.
 
 /-- Relative perfectness of an object identified on the charts with relative dualizing
 complexes. -/
-theorem isPerfectRelativeTo_of_charts (K : Std X) {KU : ∀ U ∈ chartOpens f, Std U}
-    {ξU : ∀ (U : X.Opens) (hU : U ∈ chartOpens f),
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isPerfectRelativeTo_of_charts (K : Std X) {KU : ∀ U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f, Std U}
+    {ξU : ∀ (U : X.Opens) (hU : U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f),
       ((D.opensRestrict U).diagonalObject : Std (D.opensRestrict U).W) ⟶
         (pull (D.opensRestrict U).proj).obj (KU U hU)}
-    (hKU : ∀ (U : X.Opens) (hU : U ∈ chartOpens f), IsRelativeDualizingComplex (U.ι ≫ f)
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base)) (D.opensRestrict U)
+    (hKU : ∀ (U : X.Opens) (hU : U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f), Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex (U.ι ≫ f)
+      (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base)) (D.opensRestrict U)
         (KU U hU) (ξU U hU))
-    (σ : ∀ (U : X.Opens) (hU : U ∈ chartOpens f), (pull U.ι).obj K ≅ KU U hU) :
-    f.IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-      (RingedSpace.inverseImage S.toRingedSpace f.base)) K := by
-  refine isPerfectRelativeTo_of_openImmersion_cover f (fun U : chartOpens f => U.val.toScheme)
+    (σ : ∀ (U : X.Opens) (hU : U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f), (pull U.ι).obj K ≅ KU U hU) :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+      (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base)) K) := by
+  refine Stacks.AlgebraicGeometry.Scheme.Hom.isPerfectRelativeTo_of_openImmersion_cover f (fun U : Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f => U.val.toScheme)
     (fun U => U.val.ι) (fun x => ?_) K (fun U =>
       (hKU U.val U.property).isPerfectRelativeTo_of_iso D U.val K (σ U.val U.property))
-  obtain ⟨U, hU, hxU⟩ := DiagonalOpen.exists_mem_chartOpens (f := f) x
+  obtain ⟨U, hU, hxU⟩ := Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.exists_mem_chartOpens (f := f) x
   exact ⟨⟨U, hU⟩, by rw [Scheme.Opens.range_ι]; exact hxU⟩
 
 /-- The diagonal condition for a morphism restricting on the charts to chart maps of relative
 dualizing complexes. -/
-theorem isIso_diagonalAction_of_charts (K : Std X) {KU : ∀ U ∈ chartOpens f, Std U}
-    {ξU : ∀ (U : X.Opens) (hU : U ∈ chartOpens f),
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isIso_diagonalAction_of_charts (K : Std X) {KU : ∀ U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f, Std U}
+    {ξU : ∀ (U : X.Opens) (hU : U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f),
       ((D.opensRestrict U).diagonalObject : Std (D.opensRestrict U).W) ⟶
         (pull (D.opensRestrict U).proj).obj (KU U hU)}
-    (hKU : ∀ (U : X.Opens) (hU : U ∈ chartOpens f), IsRelativeDualizingComplex (U.ι ≫ f)
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base)) (D.opensRestrict U)
+    (hKU : ∀ (U : X.Opens) (hU : U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f), Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex (U.ι ≫ f)
+      (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base)) (D.opensRestrict U)
         (KU U hU) (ξU U hU))
-    (σ : ∀ (U : X.Opens) (hU : U ∈ chartOpens f), (pull U.ι).obj K ≅ KU U hU)
+    (σ : ∀ (U : X.Opens) (hU : U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f), (pull U.ι).obj K ≅ KU U hU)
     (ψ : D.diagonalObject ⟶ D.derivedPullbackProj K)
-    (hψ : ∀ (U : X.Opens) (hU : U ∈ chartOpens f),
+    (hψ : ∀ (U : X.Opens) (hU : U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f),
       (pull (D.squareOpens U).ι).map ψ = D.chartHom U K (ξU U hU) (σ U hU)) :
     IsIso (D.diagonalAction K ψ) := by
-  refine D.isIso_diagonalAction_of_cover K ψ (fun U : chartOpens f => (D.squareOpens U.val).ι)
+  refine D.isIso_diagonalAction_of_cover K ψ (fun U : Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f => (D.squareOpens U.val).ι)
     (fun x => ?_) (fun U => (hKU U.val U.property).isIso_pull_diagonalAction_of_chartHom D U.val K
       (σ U.val U.property) ψ (hψ U.val U.property))
-  obtain ⟨U, hU, hxU⟩ := DiagonalOpen.exists_mem_chartOpens (f := f) x
+  obtain ⟨U, hU, hxU⟩ := Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen.exists_mem_chartOpens (f := f) x
   exact ⟨⟨U, hU⟩, by rw [Scheme.Opens.range_ι]; exact (D.diag_mem_squareOpens_iff x).2 hxU⟩
 
 /-- Glueing the chart maps on `W`. -/
-theorem exists_hom_of_charts (K : Std X) {KU : ∀ U ∈ chartOpens f, Std U}
-    {ξU : ∀ (U : X.Opens) (hU : U ∈ chartOpens f),
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.exists_hom_of_charts (K : Std X) {KU : ∀ U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f, Std U}
+    {ξU : ∀ (U : X.Opens) (hU : U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f),
       ((D.opensRestrict U).diagonalObject : Std (D.opensRestrict U).W) ⟶
         (pull (D.opensRestrict U).proj).obj (KU U hU)}
-    (hKU : ∀ (U : X.Opens) (hU : U ∈ chartOpens f), IsRelativeDualizingComplex (U.ι ≫ f)
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base)) (D.opensRestrict U)
+    (hKU : ∀ (U : X.Opens) (hU : U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f), Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex (U.ι ≫ f)
+      (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base)) (D.opensRestrict U)
         (KU U hU) (ξU U hU))
-    (σ : ∀ (U : X.Opens) (hU : U ∈ chartOpens f), (pull U.ι).obj K ≅ KU U hU)
-    (hσ : ∀ (V U : X.Opens) (h : V ≤ U) (hU : U ∈ chartOpens f) (hV : V ∈ chartOpens f),
+    (σ : ∀ (U : X.Opens) (hU : U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f), (pull U.ι).obj K ≅ KU U hU)
+    (hσ : ∀ (V U : X.Opens) (h : V ≤ U) (hU : U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f) (hV : V ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f),
       D.squareTransport h (ξU U hU) ≫ (pull (D.opensRestrict V).proj).map
         ((pull (X.homOfLE h)).map (σ U hU).inv ≫
-          (Scheme.DerivedPullbackOpensGlueing.resComp h K).hom ≫ (σ V hV).hom) = ξU V hV) :
-    ∃ ψ : D.diagonalObject ⟶ D.derivedPullbackProj K, ∀ (U : X.Opens) (hU : U ∈ chartOpens f),
+          (Stacks.AlgebraicGeometry.Scheme.DerivedPullbackOpensGlueing.resComp h K).hom ≫ (σ V hV).hom) = ξU V hV) :
+    ∃ ψ : D.diagonalObject ⟶ D.derivedPullbackProj K, ∀ (U : X.Opens) (hU : U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f),
       (pull (D.squareOpens U).ι).map ψ = D.chartHom U K (ξU U hU) (σ U hU) :=
   D.exists_hom_of_squareOpens D.isZero_pull_diagonalObject
     (fun U hU => D.chartHom U K (ξU U hU) (σ U hU))
@@ -952,24 +957,24 @@ theorem exists_hom_of_charts (K : Std X) {KU : ∀ U ∈ chartOpens f, Std U}
 /-- **Assembling a relative dualizing complex from relative dualizing complexes on the charts**
 (proof of Stacks 0E2X): glue the `K_U` by the BBD lemma, glue the maps `ξ_U` on `W` along the
 charts `W ∩ (U ×_S U)`, and check both conditions locally. -/
-theorem exists_isRelativeDualizingComplex_of_charts
-    (KU : ∀ U ∈ chartOpens f, Std U)
-    (ξU : ∀ (U : X.Opens) (hU : U ∈ chartOpens f),
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.exists_isRelativeDualizingComplex_of_charts
+    (KU : ∀ U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f, Std U)
+    (ξU : ∀ (U : X.Opens) (hU : U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f),
       ((D.opensRestrict U).diagonalObject : Std (D.opensRestrict U).W) ⟶
         (pull (D.opensRestrict U).proj).obj (KU U hU))
-    (hKU : ∀ (U : X.Opens) (hU : U ∈ chartOpens f), IsRelativeDualizingComplex (U.ι ≫ f)
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base)) (D.opensRestrict U)
+    (hKU : ∀ (U : X.Opens) (hU : U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f), Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex (U.ι ≫ f)
+      (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base)) (D.opensRestrict U)
         (KU U hU) (ξU U hU)) :
     ∃ (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
       (ξ : D.diagonalObject ⟶ D.derivedPullbackProj K),
-      IsRelativeDualizingComplex f
-        (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage S.toRingedSpace f.base)) D K ξ := by
-  obtain ⟨K, σ, hσ⟩ := exists_glueing_chart D KU ξU hKU
-  obtain ⟨ψ, hψ⟩ := exists_hom_of_charts D K hKU σ hσ
-  have h₁ := isPerfectRelativeTo_of_charts D K hKU σ
-  have h₂ := isIso_diagonalAction_of_charts D K hKU σ ψ hψ
+      Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex f
+        (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+          (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base)) D K ξ := by
+  obtain ⟨K, σ, hσ⟩ := Stacks.AlgebraicGeometry.Scheme.Hom.exists_glueing_chart D KU ξU hKU
+  obtain ⟨ψ, hψ⟩ := Stacks.AlgebraicGeometry.Scheme.Hom.exists_hom_of_charts D K hKU σ hσ
+  have h₁ := Stacks.AlgebraicGeometry.Scheme.Hom.isPerfectRelativeTo_of_charts D K hKU σ
+  have h₂ := Stacks.AlgebraicGeometry.Scheme.Hom.isIso_diagonalAction_of_charts D K hKU σ ψ hψ
   refine ⟨K, ψ, ?_⟩
   constructor
   · exact h₁
@@ -978,24 +983,24 @@ theorem exists_isRelativeDualizingComplex_of_charts
 /-- **Stacks 0E2X at the canonical families**: a flat, locally finitely presented morphism has a
 relative dualizing complex relative to every diagonal open, `S`-perfectness being read at the
 derived tensor product of Stacks 06YU. -/
-theorem exists_isRelativeDualizingComplex_canonicalFamily :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.exists_isRelativeDualizingComplex_canonicalFamily :
     ∃ (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
       (ξ : D.diagonalObject ⟶ D.derivedPullbackProj K),
-      IsRelativeDualizingComplex f
-        (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage S.toRingedSpace f.base)) D K ξ := by
-  choose KU ξU hKU using fun U (hU : U ∈ chartOpens f) =>
+      Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex f
+        (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+          (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base)) D K ξ := by
+  choose KU ξU hKU using fun U (hU : U ∈ Stacks.AlgebraicGeometry.Scheme.Hom.chartOpens f) =>
     let ⟨hUa, V, hV, hUV⟩ := hU
-    exists_isRelativeDualizingComplex_chart f hUa hV hUV (D.opensRestrict U)
-  exact exists_isRelativeDualizingComplex_of_charts D KU ξU hKU
+    Stacks.AlgebraicGeometry.Scheme.Hom.exists_isRelativeDualizingComplex_chart f hUa hV hUV (D.opensRestrict U)
+  exact Stacks.AlgebraicGeometry.Scheme.Hom.exists_isRelativeDualizingComplex_of_charts D KU ξU hKU
 
 /-- `exists_isRelativeDualizingComplex_canonicalFamily`, unfolded: `K` is relatively perfect in the
 sense of Stacks 0DI0 and `ξ` satisfies the diagonal condition. -/
-theorem exists_isRelativelyPerfect_isIso_diagonalAction :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.exists_isRelativelyPerfect_isIso_diagonalAction :
     ∃ (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
       (ξ : D.diagonalObject ⟶ D.derivedPullbackProj K),
-      f.IsRelativelyPerfect K ∧ IsIso (D.diagonalAction K ξ) := by
-  obtain ⟨K, ξ, hK⟩ := exists_isRelativeDualizingComplex_canonicalFamily D
+      (Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativelyPerfect f K) ∧ IsIso (D.diagonalAction K ξ) := by
+  obtain ⟨K, ξ, hK⟩ := Stacks.AlgebraicGeometry.Scheme.Hom.exists_isRelativeDualizingComplex_canonicalFamily D
   exact ⟨K, ξ, hK.isPerfectRelativeTo, hK.isIso_diagonalAction⟩
 
 end AlgebraicGeometry.Scheme.Hom
@@ -1024,17 +1029,17 @@ dualizing complexes and Stacks 0E2W are stated. They cannot be left arbitrary: t
 `D(f⁻¹𝒪_S)`, and carrying it from one model to another needs the comparison of the two models of
 the derived category, which the library does not provide. -/
 @[stacks 0E2X]
-theorem exists_isRelativeDualizingComplex [Flat f] [LocallyOfFinitePresentation f]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.exists_isRelativeDualizingComplex [Flat f] [LocallyOfFinitePresentation f]
     (Dten : ∀ U : TopologicalSpace.Opens
-        (RingedSpace.inverseImage S.toRingedSpace f.base).carrier,
-      RingedSpace.CertifiedDerivedSheafTensoring
-        ((RingedSpace.inverseImage S.toRingedSpace f.base).restrict U.isOpenEmbedding))
-    (hD : IsGenuineRelativeTensorFamily f Dten) (D : DiagonalOpen f) :
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base).carrier,
+      Stacks.AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring
+        ((Stacks.AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base).restrict U.isOpenEmbedding))
+    (hD : Stacks.AlgebraicGeometry.Scheme.Hom.IsGenuineRelativeTensorFamily f Dten) (D : Stacks.AlgebraicGeometry.Scheme.Hom.DiagonalOpen f) :
     ∃ (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
       (ξ : D.diagonalObject ⟶ D.derivedPullbackProj K),
-      IsRelativeDualizingComplex f Dten D K ξ := by
-  obtain ⟨K, ξ, hK⟩ := exists_isRelativeDualizingComplex_canonicalFamily D
-  exact ⟨K, ξ, (isRelativeDualizingComplex_iff_canonicalFamily f Dten hD D K ξ).2 hK⟩
+      Stacks.AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex f Dten D K ξ := by
+  obtain ⟨K, ξ, hK⟩ := Stacks.AlgebraicGeometry.Scheme.Hom.exists_isRelativeDualizingComplex_canonicalFamily D
+  exact ⟨K, ξ, (Stacks.AlgebraicGeometry.Scheme.Hom.isRelativeDualizingComplex_iff_canonicalFamily f Dten hD D K ξ).2 hK⟩
 
 end AlgebraicGeometry.Scheme.Hom
 

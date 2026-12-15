@@ -36,41 +36,43 @@ into the forbidden equation.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Sections of a product are the product of the sections**, for a product indexed by a type
 in the universe of the module sections. -/
 theorem bijective_piSections {C : Type*} [Category C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{u}} {ι : Type u} (f : ι → SheafOfModules.{u} R) (U : Cᵒᵖ) :
     Function.Bijective
-      (fun (s : ((SheafOfModules.evaluation R U).obj (∏ᶜ f) : Type u)) (i : ι) =>
-        ((SheafOfModules.evaluation R U).map (Pi.π f i) s :
-          ((SheafOfModules.evaluation R U).obj (f i) : Type u))) := by
+      (fun (s : ((_root_.SheafOfModules.evaluation R U).obj (∏ᶜ f) : Type u)) (i : ι) =>
+        ((_root_.SheafOfModules.evaluation R U).map (Pi.π f i) s :
+          ((_root_.SheafOfModules.evaluation R U).obj (f i) : Type u))) := by
   have key :
-      (fun (s : ((SheafOfModules.evaluation R U).obj (∏ᶜ f) : Type u)) (i : ι) =>
-        ((SheafOfModules.evaluation R U).map (Pi.π f i) s :
-          ((SheafOfModules.evaluation R U).obj (f i) : Type u))) =
-      fun s => (piComparison (SheafOfModules.evaluation R U) f ≫
-        (ModuleCat.piIsoPi (fun i => (SheafOfModules.evaluation R U).obj (f i))).hom) s := by
+      (fun (s : ((_root_.SheafOfModules.evaluation R U).obj (∏ᶜ f) : Type u)) (i : ι) =>
+        ((_root_.SheafOfModules.evaluation R U).map (Pi.π f i) s :
+          ((_root_.SheafOfModules.evaluation R U).obj (f i) : Type u))) =
+      fun s => (piComparison (_root_.SheafOfModules.evaluation R U) f ≫
+        (ModuleCat.piIsoPi (fun i => (_root_.SheafOfModules.evaluation R U).obj (f i))).hom) s := by
     funext s i
-    have h2 : piComparison (SheafOfModules.evaluation R U) f ≫ Pi.π _ i =
-        (SheafOfModules.evaluation R U).map (Pi.π f i) := by simp [piComparison]
+    have h2 : piComparison (_root_.SheafOfModules.evaluation R U) f ≫ Pi.π _ i =
+        (_root_.SheafOfModules.evaluation R U).map (Pi.π f i) := by simp [piComparison]
     have h1 := congrArg (fun φ => ModuleCat.Hom.hom φ
-        ((ModuleCat.Hom.hom (piComparison (SheafOfModules.evaluation R U) f)) s))
+        ((ModuleCat.Hom.hom (piComparison (_root_.SheafOfModules.evaluation R U) f)) s))
       (ModuleCat.piIsoPi_hom_ker_subtype
-        (fun i => (SheafOfModules.evaluation R U).obj (f i)) i)
+        (fun i => (_root_.SheafOfModules.evaluation R U).obj (f i)) i)
     rw [ModuleCat.comp_apply, ← h2, ModuleCat.comp_apply]
     exact h1.symm
   rw [key]
   exact ConcreteCategory.bijective_of_isIso _
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
 
 /-- The product `∏_{n ≥ 0} 𝒪_F` of countably many copies of the structure sheaf, in the category
@@ -103,9 +105,9 @@ def piUnitCoordinate {U V : SmallEtale B S hS F} (φ : V ⟶ U) (n : ℕ) :
 /-- **`∏_{n ≥ 0} 𝒪_F` is not quasi-coherent** as soon as some affine étale chart `U` of `F`
 carries a regular function `t` admitting no equation `t^j = t^{j+1} b`. -/
 theorem not_isQuasicoherentOnSite_piUnit (U : SmallEtale B S hS F)
-    (hU : IsAffine (chartScheme U)) (t : chartRing B S hS F hF U)
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) (t : chartRing B S hS F hF U)
     (ht : ∀ (j : ℕ) (b : chartRing B S hS F hF U), t ^ j ≠ t ^ (j + 1) * b) :
-    ¬ (piUnit hF).IsQuasicoherentOnSite := by
+    ¬ (Stacks.SheafOfModules.IsQuasicoherentOnSite (piUnit hF)) := by
   intro hqc
   let O := SheafOfModules.unit
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)
@@ -134,3 +136,4 @@ theorem not_isQuasicoherentOnSite_piUnit (U : SmallEtale B S hS F)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

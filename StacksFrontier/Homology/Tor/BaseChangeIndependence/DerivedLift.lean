@@ -52,9 +52,10 @@ made `implicit_reducible` locally; without that, instance search finds the
 * [Stacks Project, Tag 0DZ1](https://stacks.math.columbia.edu/tag/0DZ1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open scoped TensorProduct ChangeOfRings
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
@@ -293,7 +294,7 @@ private lemma isIso_comparison_app_of_torIndependent
 private lemma kFlat_of_iso_single {R : Type u} [CommRing R]
     {X : CochainComplex (ModuleCat.{max u v} R) ℤ} {N : ModuleCat.{max u v} R}
     [Module.Flat R N] (e : X ≅ (CochainComplex.singleFunctor (ModuleCat.{max u v} R) 0).obj N) :
-    X.KFlat := by
+    (Stacks.CochainComplex.KFlat X) := by
   have : X.IsStrictlyLE 0 := CochainComplex.isStrictlyLE_of_iso e.symm 0
   let Y := (CochainComplex.singleFunctor (ModuleCat.{max u v} R) 0).obj N
   have hflat : ∀ i : ℤ, Module.Flat R (Y.X i) := by
@@ -650,3 +651,4 @@ public theorem exists_flat_lift_iff_exists_derived_lift
 end Deformation.Examples.DerivedLift
 
 end
+end Stacks

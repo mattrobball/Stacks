@@ -81,7 +81,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}]
@@ -90,15 +90,15 @@ variable {X Y : RingedSite.{u, u, u}}
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, u, u} Y) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} Y) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
       (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y) (hmos : f.u.IsMorphismOfSites Y.J X.J)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
 
 variable [(pullbackOnHomotopy f).HasLeftDerivedFunctor
   (HomotopyCategory.quasiIso
@@ -116,7 +116,7 @@ additive; and a complex of that shape has Tor amplitude in `[a, b]` by the direc
 08G1 which takes no input. -/
 theorem hasTorAmplitude_derivedPullback_of_le
     (T : DerivedTensorProduct Y) (T' : DerivedTensorProduct X)
-    (E : RingedSite.DerivedModules Y) (a b : ℤ) (hab : a ≤ b)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules Y) (a b : ℤ) (hab : a ≤ b)
     (hamp : HasTorAmplitude T E a b) :
     HasTorAmplitude T' ((derivedPullback f).obj E) a b := by
   obtain ⟨K, hflat, hzero, ⟨e⟩⟩ := exists_flatRepresentative_of_hasTorAmplitude T E a b hab hamp
@@ -127,7 +127,7 @@ theorem hasTorAmplitude_derivedPullback_of_le
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K)) :=
     isIso_derivedPullbackComparison_app_boundedAbove f hmos K ⟨b, hKLE⟩ hflat
   refine hasTorAmplitude_of_flatRepresentative T' _ a b ((pullbackComplex f).obj K)
-    (fun i => isFlat_pullbackComplex_X f hmos (RingedToposSiteHom.pullbackPreservesIsFlat f) K
+    (fun i => isFlat_pullbackComplex_X f hmos (AlgebraicGeometry.RingedToposSiteHom.pullbackPreservesIsFlat f) K
       hflat i)
     (fun i hi => Functor.map_isZero f.pullbackTopos (hzero i hi)) ?_
   refine ?_ ≪≫ (derivedPullback f).mapIso
@@ -151,7 +151,7 @@ vanish in *every* degree, so in particular `E` has Tor amplitude in the one-poin
 @[stacks 08H5]
 theorem hasTorAmplitude_derivedPullback
     (T : DerivedTensorProduct Y) (T' : DerivedTensorProduct X)
-    (E : RingedSite.DerivedModules Y) (a b : ℤ)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules Y) (a b : ℤ)
     (hamp : HasTorAmplitude T E a b) :
     HasTorAmplitude T' ((derivedPullback f).obj E) a b := by
   by_cases hab : a ≤ b
@@ -168,7 +168,7 @@ Stacks 08FZ (2): an interval containing the Tor amplitude of `E` contains that o
 @[sga "6 I 5.6.1" "a)"]
 theorem hasFiniteTorDimension_derivedPullback
     (T : DerivedTensorProduct Y) (T' : DerivedTensorProduct X)
-    (E : RingedSite.DerivedModules Y) (h : HasFiniteTorDimension T E) :
+    (E : AlgebraicGeometry.RingedSite.DerivedModules Y) (h : HasFiniteTorDimension T E) :
     HasFiniteTorDimension T' ((derivedPullback f).obj E) := by
   obtain ⟨a, b, hamp⟩ := h
   exact ⟨a, b, hasTorAmplitude_derivedPullback f hmos T T' E a b hamp⟩

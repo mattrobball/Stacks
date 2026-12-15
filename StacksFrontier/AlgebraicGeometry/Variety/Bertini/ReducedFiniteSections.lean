@@ -30,6 +30,7 @@ reduced subscheme on two closed points.
 * [Stacks Project, Tag 0FH7](https://stacks.math.columbia.edu/tag/0FH7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -37,17 +38,18 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **On a reduced scheme finite over an algebraically closed field, the dimension of the
 global functions is at most the number of points.** -/
 theorem finrank_globalSections_le_natCard_of_isReduced (k : Type u) [Field k] [IsAlgClosed k]
-    {Z : Scheme.{u}} (g : Z ⟶ Spec (.of k)) [IsFinite g] [IsReduced Z] [Finite Z] :
-    letI : Algebra k Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
+    {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsFinite g] [AlgebraicGeometry.IsReduced Z] [Finite Z] :
+    letI : Algebra k Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
     Module.finrank k Γ(Z, ⊤) ≤ Nat.card Z := by
-  let : Algebra k Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
+  let : Algebra k Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
   have : Module.Finite k Γ(Z, ⊤) := finite_globalSections_of_isFinite_over_field k g
   have : IsArtinianRing Γ(Z, ⊤) := IsArtinianRing.of_finite k Γ(Z, ⊤)
-  have : IsAffine Z := isAffine_of_isAffineHom g
+  have : AlgebraicGeometry.IsAffine Z := AlgebraicGeometry.isAffine_of_isAffineHom g
   let A := Γ(Z, ⊤)
   have hres : ∀ m : MaximalSpectrum A, Module.finrank k (A ⧸ m.asIdeal) = 1 := by
     intro m
@@ -73,3 +75,4 @@ theorem finrank_globalSections_le_natCard_of_isReduced (k : Type u) [Field k] [I
 end AlgebraicGeometry
 
 end
+end Stacks

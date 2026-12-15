@@ -55,9 +55,10 @@ again, along an arbitrary morphism.
 * [Stacks Project, Tag 09ZX](https://stacks.math.columbia.edu/tag/09ZX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
@@ -309,7 +310,7 @@ theorem IsThickeningHom.of_isPullback_hom {X X' Xi X'i : AlgebraicSpaces B S hS}
   have : Mono f.hom := hf.mono
   have : Mono fi.hom := hsq.mono_snd_of_mono
   refine ⟨inferInstance, ?_⟩
-  rw [Subfunctor.range_eq_preimage_of_isPullback hsq.flip]
+  rw [CategoryTheory.Subfunctor.range_eq_preimage_of_isPullback hsq.flip]
   exact isThickening_preimage B S hS (Subfunctor.range f.hom) g hf.2
 
 /-- A base change of a first-order thickening of algebraic spaces, presented by a cartesian
@@ -320,7 +321,7 @@ theorem IsFirstOrderThickeningHom.of_isPullback {X X' Xi X'i : AlgebraicSpaces B
     (hf : IsFirstOrderThickeningHom B S hS f) :
     IsFirstOrderThickeningHom B S hS fi := by
   refine ⟨(IsThickeningHom.of_isPullback_hom B S hS hsq hf.isThickeningHom).1, ?_⟩
-  rw [Subfunctor.range_eq_preimage_of_isPullback hsq.flip]
+  rw [CategoryTheory.Subfunctor.range_eq_preimage_of_isPullback hsq.flip]
   exact isFirstOrderThickening_preimage B S hS (Subfunctor.range f.hom) g hf.2
 
 /-! ### Descent along the covering -/
@@ -365,7 +366,7 @@ theorem isFirstOrderThickeningHom_of_isFpqcCovering {I : Type v}
     isThickeningHom_of_isFpqcCovering B S hS f g fi p hsq hg fun i ↦ (h i).isThickeningHom
   refine ⟨hf.1, isFirstOrderThickening_of_isFpqcCovering B S hS (Subfunctor.range f.hom) hf.2
     g hg fun i ↦ ?_⟩
-  rw [← Subfunctor.range_eq_preimage_of_isPullback (hsq i).flip]
+  rw [← CategoryTheory.Subfunctor.range_eq_preimage_of_isPullback (hsq i).flip]
   exact (h i).2
 
 /-! ### Locality on the base -/
@@ -459,3 +460,4 @@ theorem isFirstOrderThickeningHom_iff_forall_of_isFpqcCovering {I : Type v}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -74,15 +74,17 @@ used rather than re-derived.
 * [Stacks Project, Tag 0DS2](https://stacks.math.columbia.edu/tag/0DS2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A property of schemes inherited along morphisms locally of finite type passes to the
 source of a 1-morphism of algebraic stacks locally of finite type**, read through the
@@ -95,24 +97,24 @@ base change of `f`, hence locally of finite type. A smooth surjective scheme atl
 `c : V ⟶ 𝒳 ×_𝒴 U` composed with the second projection is then locally of finite type, so it
 comes from a morphism `V ⟶ U` of the site which is locally of finite type on schemes, and `P V`
 follows from `hP`; composing `c` with the first projection is the required atlas of `𝒳`. -/
-theorem hasPropertyOnSomeSchemeAtlas_of_isLocallyOfFiniteType (P : ObjectProperty Scheme.{u})
-    (hP : ∀ {X Y : Scheme.{u}} (g : X ⟶ Y), LocallyOfFiniteType g → P Y → P X)
+theorem hasPropertyOnSomeSchemeAtlas_of_isLocallyOfFiniteType (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
+    (hP : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y), AlgebraicGeometry.LocallyOfFiniteType g → P Y → P X)
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     (hf : AlgebraicStacks.IsLocallyOfFiniteType B S hS f)
     (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS P 𝒴) :
     HasPropertyOnSomeSchemeAtlas B S hS P 𝒳 := by
   obtain ⟨U, a, haSurj, haSmooth, hU⟩ := h𝒴
-  set Q : Bicategory.TwoCommSq f a := twoFibreProductSquareAlgebraicStacks B S hS f a
-  have hQ : Bicategory.IsTwoFibreProduct Q :=
+  set Q : CategoryTheory.Bicategory.TwoCommSq f a := twoFibreProductSquareAlgebraicStacks B S hS f a
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f a
   have hfstSmooth : AlgebraicStacks.IsSmooth B S hS Q.fst :=
     AlgebraicStacks.isSmooth_baseChange B S hS a f Q hQ haSmooth
   have hfstSurj : IsSurjective B S hS Q.fst :=
     isSurjective_of_isTwoFibreProduct B S hS Q.swap
-      (Bicategory.isTwoFibreProduct_swap hQ) haSurj
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) haSurj
   have hsndType : AlgebraicStacks.IsLocallyOfFiniteType B S hS Q.snd :=
     AlgebraicStacks.isLocallyOfFiniteType_baseChange B S hS f a Q.swap
-      (Bicategory.isTwoFibreProduct_swap hQ) hf
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) hf
   obtain ⟨V, c, hcSmooth, hcSurj⟩ := exists_smooth_surjective_schemeStack B S hS Q.pt
   obtain ⟨g, hg⟩ := exists_schemeMap_locallyOfFiniteType_of_schemeStackHom B S hS (c ≫ Q.snd)
     (AlgebraicStacks.isLocallyOfFiniteType_comp B S hS c Q.snd
@@ -133,8 +135,8 @@ Stacks 04YF along a 1-morphism locally of finite type applies. -/
 theorem isJacobson_of_isImmersion {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (j : 𝒳 ⟶ 𝒴)
     (hj : IsImmersion B S hS j) (h𝒴 : IsJacobson B S hS 𝒴) : IsJacobson B S hS 𝒳 :=
   hasPropertyOnSomeSchemeAtlas_of_isLocallyOfFiniteType B S hS
-    (fun X : Scheme.{u} => JacobsonSpace X)
-    (fun g _ _ => LocallyOfFiniteType.jacobsonSpace g)
+    (fun X : AlgebraicGeometry.Scheme.{u} => JacobsonSpace X)
+    (fun g _ _ => AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace g)
     j (isLocallyOfFiniteType_of_isImmersion B S hS j hj) h𝒴
 
 /-- **The source of an immersion of algebraic stacks over `S` with pseudo-catenary target is
@@ -153,3 +155,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

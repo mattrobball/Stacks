@@ -49,15 +49,17 @@ interacts with morphisms and with étale charts.
 * [Stacks Project, Tag 03FT](https://stacks.math.columbia.edu/tag/03FT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 
 /-- The closed immersion of the representing scheme of a closed subspace is a monomorphism of
@@ -154,7 +156,7 @@ theorem exists_isPullback_representedClosedHom {T T' : BigFppfOver B S hS} (l : 
   refine ⟨Yoneda.fullyFaithful.preimage
     (eF.hom ≫ Y.val.fromPreimage (yoneda.map l) ≫ eY.inv), ?_⟩
   refine IsPullback.of_map_of_faithful (F := yoneda) ?_
-  refine (Subfunctor.isPullback_preimage (yoneda.map l) Y.val).of_iso eF.symm eY.symm
+  refine (CategoryTheory.Subfunctor.isPullback_preimage (yoneda.map l) Y.val).of_iso eF.symm eY.symm
     (Iso.refl _) (Iso.refl _) ?_ ?_ ?_ ?_
   · rw [Functor.FullyFaithful.map_preimage, Iso.symm_hom, Iso.symm_hom]
     exact (eF.inv_hom_id_assoc _).symm
@@ -204,7 +206,7 @@ private theorem presheaf_representedPreimageProjection
     (P : MorphismProperty (BigFppfOver B S hS)) (hc : P.presheaf c.hom) :
     P.presheaf (representedPreimageProjection B S hS c W).hom := by
   have hbc := (MorphismProperty.relative_isStableUnderBaseChange P (F := yoneda)).of_isPullback
-    (Subfunctor.isPullback_preimage c.hom W.val).flip hc
+    (CategoryTheory.Subfunctor.isPullback_preimage c.hom W.val).flip hc
   exact @MorphismProperty.RespectsIso.precomp _ _ _ _ _ _ _
     (representedClosedMap B S hS V (preimageSubspace B S hS c W)).hom
     (isIso_representedClosedMap_hom B S hS V _) _ hbc
@@ -339,3 +341,4 @@ end Copy
 end AlgebraicGeometry.Space
 
 end
+end Stacks

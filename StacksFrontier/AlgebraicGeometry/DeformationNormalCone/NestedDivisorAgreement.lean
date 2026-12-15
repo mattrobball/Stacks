@@ -34,7 +34,7 @@ theorem ker_innerBase :
   have h1 : (innerBase DY DZ hZY).ker =
       ((innerBase DY DZ hZY).ker.map DZ.subschemeι.coborderRange.ι).comap
         DZ.subschemeι.coborderRange.ι :=
-    (Scheme.IdealSheafData.comap_map_of_isIso _ _).symm
+    (AlgebraicGeometry.Scheme.IdealSheafData.comap_map_of_isIso _ _).symm
   rw [h1, Scheme.IdealSheafData.map_ker, coborderMap_ι, Scheme.Hom.ker_comp_of_isIso,
     Scheme.IdealSheafData.ker_subschemeι]
   change _ = (coborderIdeal DY.subschemeι).comap _
@@ -275,7 +275,7 @@ theorem comap_ι_eq_of_ideal_eq {T : Scheme.{u}} {I J : T.IdealSheafData} (W : T
 `Z(t⁻¹)` has an affine neighbourhood on which the two ideals coincide. -/
 theorem exists_affineOpen_ker_nestedInnerMap_eq (x : deformationSpace (idealZX DZ))
     (hx : x ∉ (Stacks.Divisors.zeroScheme (deformationSpace (idealZX DZ))
-      (Scheme.unitModule (deformationSpace (idealZX DZ))) (paramGlobal (idealZX DZ))).support) :
+      (AlgebraicGeometry.Scheme.unitModule (deformationSpace (idealZX DZ))) (paramGlobal (idealZX DZ))).support) :
     ∃ W : (deformationSpace (idealZX DZ)).affineOpens, x ∈ W.val ∧
       (nestedInnerMap DY DZ hZY).ker.ideal W = (nestedDivisor DY DZ hZY).ideal W := by
   obtain ⟨c, hc⟩ := Opens.mem_iSup.1 ((iSup_nestedAffine_eq_top DY DZ).ge (Set.mem_univ x))
@@ -284,7 +284,7 @@ theorem exists_affineOpen_ker_nestedInnerMap_eq (x : deformationSpace (idealZX D
   have hz := zeroScheme_paramGlobal_ideal (idealZX DZ) (c.baseAffine DY DZ)
   change x ∉ (deformationSpace (idealZX DZ)).zeroLocus (U := (c.nestedAffine DY DZ).val)
     ((Stacks.Divisors.zeroScheme (deformationSpace (idealZX DZ))
-      (Scheme.unitModule (deformationSpace (idealZX DZ))) (paramGlobal (idealZX DZ))).ideal
+      (AlgebraicGeometry.Scheme.unitModule (deformationSpace (idealZX DZ))) (paramGlobal (idealZX DZ))).ideal
         (c.nestedAffine DY DZ)) at hx
   rw [hz, Scheme.zeroLocus_span, Scheme.zeroLocus_singleton] at hx
   simpa using hx

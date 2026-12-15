@@ -75,15 +75,17 @@ global regular functions is functorial.
 * [Stacks Project, Tag 0DG9](https://stacks.math.columbia.edu/tag/0DG9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 /-! ### The two ringed sites -/
 
@@ -282,3 +284,4 @@ theorem bigSmallEtale_restrictPushforwardModulesIso_hom_app_val_app (f : Y ⟶ X
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

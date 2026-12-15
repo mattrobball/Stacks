@@ -63,6 +63,7 @@ already do, and the idempotents of the remaining degrees vanish.
 * [Stacks Project, Tag 01BH](https://stacks.math.columbia.edu/tag/01BH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -231,3 +232,4 @@ def submoduleRetract :
 end ProjectiveDeterminant
 
 end
+end Stacks

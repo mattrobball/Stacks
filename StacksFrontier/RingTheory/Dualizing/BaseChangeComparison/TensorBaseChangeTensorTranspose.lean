@@ -128,9 +128,10 @@ is presented as one.
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Functor StacksDraft.DerivedHom
 open CochainComplex.DerivedExtensionScalars
 open CochainComplex.DerivedTensor
 
@@ -278,7 +279,7 @@ remaining obligation, every factor of whose two determinate sides is named by
 `CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction_unit_app_eq_of_kFlat`
 and `Dualizing.tensorBaseChangeMor_comp_eq_q_obj`. -/
 theorem tensorBaseChangeMor_eq_of_kFlat_tensorTranspose
-    (h : ∀ K L : CochainComplex (ModuleCat.{max uR uA uM} R) ℤ, K.KFlat → L.KFlat →
+    (h : ∀ K L : CochainComplex (ModuleCat.{max uR uA uM} R) ℤ, (CochainComplex.KFlat K) → (CochainComplex.KFlat L) →
       (derivedHomAdjunctionOverRing.{uR, max uR uA uM, max uR uA uM + 1} R).tensor.map
             (((derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).unit.app
                   (DerivedCategory.Q.obj K) ≫
@@ -335,3 +336,4 @@ theorem tensorBaseChangeMor_eq_of_kFlat_tensorTranspose
 end Dualizing
 
 end
+end Stacks

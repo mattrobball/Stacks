@@ -52,15 +52,17 @@ covering of that inverse image by itself finishes the comparison.
 * [Stacks Project, Tag 083R](https://stacks.math.columbia.edu/tag/083R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on the big fppf site of `S` (instance search times out without
@@ -114,10 +116,10 @@ an object of the site with affine underlying scheme has quasi-compact source: th
 presheaf is a quasi-compact algebraic space, so it is an admissible test object for
 quasi-compactness in the sense of Stacks 03HE. -/
 private theorem isQuasiCompactSpace_pullback_of_isQuasiCompact (f : X ⟶ Y)
-    (W : BigFppfOver B S hS) (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    (W : BigFppfOver B S hS) (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
     (g : yoneda.obj W ⟶ Y) (h : IsQuasiCompact B S hS (pullback.fst g f)) :
-    IsQuasiCompactSpace B S hS (pullback g f) := by
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hW
+    IsQuasiCompactSpace B S hS (Limits.pullback g f) := by
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hW
   exact isQuasiCompactSpace_of_iso B S hS
     (asIso (pullback.snd (𝟙 (yoneda.obj W)) (pullback.fst g f)))
     (h (yoneda.obj W) (isAlgebraicSpace_yoneda B S hS W)
@@ -137,8 +139,8 @@ private theorem isLocallyOfFiniteType_of_isZariskiCover (hX : IsAlgebraicSpace B
     IsLocallyOfFiniteType B S hS f := by
   refine ((isLocallyOfFiniteType_tfae B S hS hX hY f).out 9 1).mp ?_
   refine ⟨I, U, hU, fun i ↦ ?_⟩
-  have hsq := Subfunctor.isPullback_preimage f (U i)
-  have hPB : IsAlgebraicSpace B S hS (pullback (U i).ι f) :=
+  have hsq := CategoryTheory.Subfunctor.isPullback_preimage f (U i)
+  have hPB : IsAlgebraicSpace B S hS (Limits.pullback (U i).ι f) :=
     isAlgebraicSpace_pullback B S hS (U i).ι f (hU.1 i).1 hX hY
   have hP : IsAlgebraicSpace B S hS ((U i).preimage f).toFunctor :=
     hPB.of_iso hsq.isoPullback.symm
@@ -166,7 +168,7 @@ theorem isProper_tfae (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B 
         ∀ (W : BigFppfOver B S hS) (g : yoneda.obj W ⟶ Y),
           IsProper B S hS (pullback.fst g f),
         ∀ (W : BigFppfOver B S hS) (g : yoneda.obj W ⟶ Y),
-          IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
             IsProper B S hS (pullback.fst g f),
         ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
           IsSurjective B S hS g ∧ IsEtale B S hS g ∧
@@ -222,3 +224,4 @@ theorem isProper_tfae (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

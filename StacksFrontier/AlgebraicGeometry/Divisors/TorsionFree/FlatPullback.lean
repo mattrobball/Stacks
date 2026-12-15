@@ -40,7 +40,7 @@ source.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction TopologicalSpace
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction TopologicalSpace
 
 universe u
 
@@ -49,7 +49,7 @@ namespace Stacks.AlgebraicGeometry.ReflexiveModules
 /-- The stalk of the flat pullback of a torsion-free quasi-coherent module is torsion free over
 the local ring of the source: it is the base change of the stalk along a flat homomorphism. -/
 private theorem isTorsionFree_stalk_modulePullback {X Y : Scheme.{u}}
-    [IsIntegral X] [IsIntegral Y] (f : X ⟶ Y) [Flat f]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ Y) [Flat f]
     (G : Y.Modules) [G.IsQuasicoherent] (hG : IsTorsionFree G) (x : X) :
     letI : Module (X.presheaf.stalk x)
       ↑(TopCat.Presheaf.stalk (C := AddCommGrpCat)
@@ -87,7 +87,7 @@ private theorem isTorsionFree_stalk_modulePullback {X Y : Scheme.{u}}
 integral scheme is torsion free. -/
 @[stacks 0AXV, ega "IV 9.4.9" "partial"]
 theorem isTorsionFree_modulePullback {X Y : Scheme.{u}}
-    [IsIntegral X] [IsIntegral Y] (f : X ⟶ Y) [Flat f]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ Y) [Flat f]
     (G : Y.Modules) [G.IsQuasicoherent] (hG : IsTorsionFree G) :
     letI : ((Scheme.Modules.pullback f).obj G).IsQuasicoherent :=
       @AlgebraicGeometry.SheafOfModules.modulePullback_isQuasicoherent X.toRingedSpace

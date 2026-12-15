@@ -142,13 +142,13 @@ open Stacks.Groupoids
 
 section CartesianOver
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S) (P : CartesianOver G)
-  (V : EquivariantScheme G)
-  (c : (cartesianOverEquivalenceEquivariantScheme G).functor.obj P ≅ V)
+variable {S : Scheme.{u}} (G : GroupoidScheme S) (P : Stacks.AlgebraicGeometry.CartesianOver G)
+  (V : Stacks.AlgebraicGeometry.EquivariantScheme G)
+  (c : (Stacks.AlgebraicGeometry.cartesianOverEquivalenceEquivariantScheme G).functor.obj P ≅ V)
 
 /-- The action of an equivariant scheme does not change when the point acted on is replaced by
 an equal one. -/
-theorem EquivariantScheme.action_congr {T : Over S} {v w : T ⟶ V.obj.left} (b : T ⟶ G.arrows)
+theorem _root_.Stacks.AlgebraicGeometry.EquivariantScheme.action_congr {T : Over S} {v w : T ⟶ V.obj.left} (b : T ⟶ G.arrows)
     (hv : v ≫ V.obj.hom = b ≫ G.target) (hw : w ≫ V.obj.hom = b ≫ G.target) (h : v = w) :
     V.action v b hv = V.action w b hw := by
   subst h
@@ -157,21 +157,21 @@ theorem EquivariantScheme.action_congr {T : Over S} {v w : T ⟶ V.obj.left} (b 
 /-- The comparison from the object scheme of a groupoid scheme cartesian over `G` to the scheme
 of an equivariant scheme presenting it, induced by an isomorphism with the equivariant scheme
 that the equivalence of Tag 0APE produces. -/
-def cartesianOverObjectsComparison : P.left.objects ⟶ V.obj.left :=
-  (eqToHom (cartesianOverEquivalenceEquivariantScheme_obj_eq G P).symm).left ≫ c.hom.hom.left
+def _root_.Stacks.AlgebraicGeometry.cartesianOverObjectsComparison : P.left.objects ⟶ V.obj.left :=
+  (eqToHom (Stacks.AlgebraicGeometry.cartesianOverEquivalenceEquivariantScheme_obj_eq G P).symm).left ≫ c.hom.hom.left
 
 /-- The comparison lies over the object scheme of `G`. -/
-theorem cartesianOverObjectsComparison_comp :
-    cartesianOverObjectsComparison G P V c ≫ V.obj.hom = P.hom.mapObjects := by
-  rw [cartesianOverObjectsComparison, Category.assoc, Over.w, Over.w]
+theorem _root_.Stacks.AlgebraicGeometry.cartesianOverObjectsComparison_comp :
+    Stacks.AlgebraicGeometry.cartesianOverObjectsComparison G P V c ≫ V.obj.hom = P.hom.mapObjects := by
+  rw [Stacks.AlgebraicGeometry.cartesianOverObjectsComparison, Category.assoc, Over.w, Over.w]
   rfl
 
 /-- The target of an arrow, read in the equivariant scheme, lies over the target of the image
 of that arrow in `G`. -/
-theorem cartesianOverTarget_comp_comparison_comp :
-    (P.left.target ≫ cartesianOverObjectsComparison G P V c) ≫ V.obj.hom =
+theorem _root_.Stacks.AlgebraicGeometry.cartesianOverTarget_comp_comparison_comp :
+    (P.left.target ≫ Stacks.AlgebraicGeometry.cartesianOverObjectsComparison G P V c) ≫ V.obj.hom =
       P.hom.mapArrows ≫ G.target := by
-  rw [Category.assoc, cartesianOverObjectsComparison_comp]
+  rw [Category.assoc, Stacks.AlgebraicGeometry.cartesianOverObjectsComparison_comp]
   exact P.hom.map_target.symm
 
 /-- **The source map of a groupoid scheme cartesian over `G` is the action.** Read in the
@@ -179,25 +179,25 @@ equivariant scheme presenting it, the source of an arrow is the action of the im
 arrow in `G` on its target.
 
 **Stacks Project, Tag 0APE.** -/
-theorem cartesianOverSource_comp_comparison :
-    P.left.source ≫ cartesianOverObjectsComparison G P V c =
-      V.action (P.left.target ≫ cartesianOverObjectsComparison G P V c) P.hom.mapArrows
-        (cartesianOverTarget_comp_comparison_comp G P V c) := by
-  have heq := cartesianOverEquivalenceEquivariantScheme_obj_eq G P
+theorem _root_.Stacks.AlgebraicGeometry.cartesianOverSource_comp_comparison :
+    P.left.source ≫ Stacks.AlgebraicGeometry.cartesianOverObjectsComparison G P V c =
+      V.action (P.left.target ≫ Stacks.AlgebraicGeometry.cartesianOverObjectsComparison G P V c) P.hom.mapArrows
+        (Stacks.AlgebraicGeometry.cartesianOverTarget_comp_comparison_comp G P V c) := by
+  have heq := Stacks.AlgebraicGeometry.cartesianOverEquivalenceEquivariantScheme_obj_eq G P
   have w : (P.left.target ≫ (eqToHom heq.symm).left) ≫
-      ((cartesianOverEquivalenceEquivariantScheme G).functor.obj P).obj.hom =
+      ((Stacks.AlgebraicGeometry.cartesianOverEquivalenceEquivariantScheme G).functor.obj P).obj.hom =
       P.hom.mapArrows ≫ G.target := by
     simpa only [Category.assoc, Over.w, Over.mk_hom] using P.hom.map_target.symm
-  have hA : ((cartesianOverEquivalenceEquivariantScheme G).functor.obj P).action
+  have hA : ((Stacks.AlgebraicGeometry.cartesianOverEquivalenceEquivariantScheme G).functor.obj P).action
         (P.left.target ≫ (eqToHom heq.symm).left) P.hom.mapArrows w =
       P.left.source ≫ (eqToHom heq.symm).left := by
-    rw [EquivariantScheme.action, ← Category.assoc,
-      cartesianOverEquivalenceEquivariantScheme_descentIso_hom G P, pullback.lift_snd]
+    rw [Stacks.AlgebraicGeometry.EquivariantScheme.action, ← Category.assoc,
+      Stacks.AlgebraicGeometry.cartesianOverEquivalenceEquivariantScheme_descentIso_hom G P, pullback.lift_snd]
   have hB := c.hom.comm P.left.arrows (P.left.target ≫ (eqToHom heq.symm).left)
     P.hom.mapArrows w
   rw [hA] at hB
   exact (Category.assoc P.left.source (eqToHom heq.symm).left c.hom.hom.left).symm.trans
-    (hB.trans (EquivariantScheme.action_congr G V P.hom.mapArrows _ _
+    (hB.trans (Stacks.AlgebraicGeometry.EquivariantScheme.action_congr G V P.hom.mapArrows _ _
       (Category.assoc P.left.target (eqToHom heq.symm).left c.hom.hom.left)))
 
 end CartesianOver
@@ -206,10 +206,10 @@ end CartesianOver
 
 namespace DescentData
 
-variable {S X : Scheme.{u}} {a : X ⟶ S} (D : DescentData (fun _ : Unit ↦ a))
+variable {S X : Scheme.{u}} {a : X ⟶ S} (D : Stacks.AlgebraicGeometry.DescentData (fun _ : Unit ↦ a))
 
 /-- The gluing action is the action on the two projections of `V ×_S X`. -/
-theorem actOn_eq_act :
+theorem _root_.Stacks.AlgebraicGeometry.DescentData.actOn_eq_act :
     D.actOn = D.act (pullback.fst ((D.obj ()).hom ≫ a) a)
       (pullback.snd ((D.obj ()).hom ≫ a) a) pullback.condition := by
   simpa using D.comp_actOn (𝟙 _)
@@ -217,26 +217,26 @@ theorem actOn_eq_act :
 /-- The involution of `V ×_S X` carrying a pair `(v, x)` to the pair consisting of the action of
 `x` on `v` and the image of `v` in `X`. It is the inversion of the groupoid scheme that the
 descent datum presents, read on `V ×_S X`. -/
-def actSwap : pullback ((D.obj ()).hom ≫ a) a ⟶ pullback ((D.obj ()).hom ≫ a) a :=
+def _root_.Stacks.AlgebraicGeometry.DescentData.actSwap : pullback ((D.obj ()).hom ≫ a) a ⟶ pullback ((D.obj ()).hom ≫ a) a :=
   pullback.lift D.actOn (pullback.fst ((D.obj ()).hom ≫ a) a ≫ (D.obj ()).hom)
     (by rw [← Category.assoc, D.actOn_hom, Category.assoc, pullback.condition])
 
 /-- The first component of the involution of `V ×_S X` is the gluing action. -/
 @[reassoc (attr := simp)]
-theorem actSwap_fst : D.actSwap ≫ pullback.fst ((D.obj ()).hom ≫ a) a = D.actOn :=
+theorem _root_.Stacks.AlgebraicGeometry.DescentData.actSwap_fst : D.actSwap ≫ pullback.fst ((D.obj ()).hom ≫ a) a = D.actOn :=
   pullback.lift_fst _ _ _
 
 /-- The second component of the involution of `V ×_S X` is the image in `X` of the point of
 `V`. -/
 @[reassoc (attr := simp)]
-theorem actSwap_snd :
+theorem _root_.Stacks.AlgebraicGeometry.DescentData.actSwap_snd :
     D.actSwap ≫ pullback.snd ((D.obj ()).hom ≫ a) a =
       pullback.fst ((D.obj ()).hom ≫ a) a ≫ (D.obj ()).hom :=
   pullback.lift_snd _ _ _
 
 /-- The involution exchanges the gluing action with the projection to `V`. -/
 @[reassoc (attr := simp)]
-theorem actSwap_actOn : D.actSwap ≫ D.actOn = pullback.fst ((D.obj ()).hom ≫ a) a := by
+theorem _root_.Stacks.AlgebraicGeometry.DescentData.actSwap_actOn : D.actSwap ≫ D.actOn = pullback.fst ((D.obj ()).hom ≫ a) a := by
   have hc : D.actOn ≫ (D.obj ()).hom ≫ a =
       (pullback.fst ((D.obj ()).hom ≫ a) a ≫ (D.obj ()).hom) ≫ a := by
     rw [← Category.assoc, D.actOn_hom, Category.assoc, pullback.condition]
@@ -253,7 +253,7 @@ theorem actSwap_actOn : D.actSwap ≫ D.actOn = pullback.fst ((D.obj ()).hom ≫
 
 /-- The map `AlgebraicGeometry.DescentData.actSwap` is an involution. -/
 @[simp]
-theorem actSwap_actSwap : D.actSwap ≫ D.actSwap = 𝟙 _ := by
+theorem _root_.Stacks.AlgebraicGeometry.DescentData.actSwap_actSwap : D.actSwap ≫ D.actSwap = 𝟙 _ := by
   apply pullback.hom_ext
   · rw [Category.assoc, D.actSwap_fst, D.actSwap_actOn, Category.id_comp]
   · rw [Category.assoc, D.actSwap_snd, ← Category.assoc, D.actSwap_fst, D.actOn_hom,
@@ -265,12 +265,12 @@ inverse image in `X ×_S V`, set-theoretically. This is the condition `φ(E ×_S
 the source, for a subset which need not be open.
 
 **Stacks Project, Tag 023W.** -/
-def IsInvariantSet (E : Set (D.obj ()).left) : Prop :=
+def _root_.Stacks.AlgebraicGeometry.DescentData.IsInvariantSet (E : Set (D.obj ()).left) : Prop :=
   ⇑D.actOn ⁻¹' E = ⇑(pullback.fst ((D.obj ()).hom ≫ a) a) ⁻¹' E
 
 /-- Invariance of a subset only has to be checked in one direction: the reverse inclusion
 follows by applying it to `AlgebraicGeometry.DescentData.actSwap`. -/
-theorem isInvariantSet_iff_subset (E : Set (D.obj ()).left) :
+theorem _root_.Stacks.AlgebraicGeometry.DescentData.isInvariantSet_iff_subset (E : Set (D.obj ()).left) :
     D.IsInvariantSet E ↔
       ⇑D.actOn ⁻¹' E ⊆ ⇑(pullback.fst ((D.obj ()).hom ≫ a) a) ⁻¹' E := by
   refine ⟨fun h ↦ h.subset, fun h ↦ Set.eq_of_subset_of_subset h fun z hz ↦ ?_⟩
@@ -286,12 +286,12 @@ subschemes is set-theoretic invariance of the one open subscheme it consists of.
 indexed by `Unit`, so no generality is lost in taking it constant.
 
 **Stacks Project, Tag 023W.** -/
-theorem isInvariantOpens_iff_isInvariantSet (W : (D.obj ()).left.Opens) :
+theorem _root_.Stacks.AlgebraicGeometry.DescentData.isInvariantOpens_iff_isInvariantSet (W : (D.obj ()).left.Opens) :
     D.IsInvariantOpens (fun _ ↦ W) ↔ D.IsInvariantSet (W : Set (D.obj ()).left) := by
-  rw [IsInvariantSet, ← Scheme.Hom.coe_preimage, ← Scheme.Hom.coe_preimage,
+  rw [Stacks.AlgebraicGeometry.DescentData.IsInvariantSet, ← Scheme.Hom.coe_preimage, ← Scheme.Hom.coe_preimage,
     ← TopologicalSpace.Opens.ext_iff]
   refine ⟨fun h ↦ ?_, fun h _ _ ↦ ?_⟩
-  · rw [DescentData.actOn, Scheme.Hom.comp_preimage]
+  · rw [Stacks.AlgebraicGeometry.DescentData.actOn, Scheme.Hom.comp_preimage]
     exact h () ()
   · rw [← Scheme.Hom.comp_preimage]
     exact h
@@ -302,13 +302,13 @@ end DescentData
 
 section Translation
 
-variable {S : Scheme.{u}} {X Y : Over S} (f : X ⟶ Y) (D : DescentDatum f.left)
+variable {S : Scheme.{u}} {X Y : Over S} (f : X ⟶ Y) (D : Stacks.AlgebraicGeometry.DescentDatum f.left)
 
 /-- The two projections of the kernel pair of `f`, read at a generalized point of it, lie over
 the same point of `Y`. -/
-theorem comp_cechKernelPair_condition {W : Over S} (b : W ⟶ pullback f f) :
+theorem _root_.Stacks.AlgebraicGeometry.comp_cechKernelPair_condition {W : Over S} (b : W ⟶ pullback f f) :
     (b ≫ pullback.fst f f) ≫ f = (b ≫ pullback.snd f f) ≫ f := by
-  rw [Category.assoc, cechKernelPair_condition, Category.assoc]
+  rw [Category.assoc, Stacks.AlgebraicGeometry.cechKernelPair_condition, Category.assoc]
 
 /-- **The object scheme of the cartesian groupoid scheme of a descent datum is `V`**, as a
 scheme over the base. This is
@@ -316,279 +316,279 @@ scheme over the base. This is
 schemes over `X`.
 
 **Stacks Project, Tag 0APF.** -/
-def cechDescentObjectsIso :
-    (cechDescentCartesianOver f D).left.objects ≅ cechDescentObject f D :=
-  (Over.forget X).mapIso (cechDescentCartesianOverObjectsIso f D)
+def _root_.Stacks.AlgebraicGeometry.cechDescentObjectsIso :
+    (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.objects ≅ Stacks.AlgebraicGeometry.cechDescentObject f D :=
+  (Over.forget X).mapIso (Stacks.AlgebraicGeometry.cechDescentCartesianOverObjectsIso f D)
 
 /-- The structure morphism to `X` of the object scheme of the cartesian groupoid scheme of a
 descent datum. -/
-def cechDescentObjectsBase : (cechDescentCartesianOver f D).left.objects ⟶ X :=
-  (cechDescentCartesianOver f D).hom.mapObjects
+def _root_.Stacks.AlgebraicGeometry.cechDescentObjectsBase : (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.objects ⟶ X :=
+  (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).hom.mapObjects
 
 /-- The image in the kernel pair of `f` of an arrow of the cartesian groupoid scheme of a
 descent datum. -/
-def cechDescentArrowBase : (cechDescentCartesianOver f D).left.arrows ⟶ pullback f f :=
-  (cechDescentCartesianOver f D).hom.mapArrows
+def _root_.Stacks.AlgebraicGeometry.cechDescentArrowBase : (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.arrows ⟶ pullback f f :=
+  (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).hom.mapArrows
 
 /-- The point of `X` under the source of the image in the Čech groupoid of an arrow of the
 cartesian groupoid scheme of a descent datum. -/
-def cechDescentArrowSourceBase : (cechDescentCartesianOver f D).left.arrows ⟶ X :=
-  cechDescentArrowBase f D ≫ pullback.snd f f
+def _root_.Stacks.AlgebraicGeometry.cechDescentArrowSourceBase : (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.arrows ⟶ X :=
+  Stacks.AlgebraicGeometry.cechDescentArrowBase f D ≫ pullback.snd f f
 
 /-- The point of `X` under the target of the image in the Čech groupoid of an arrow of the
 cartesian groupoid scheme of a descent datum. -/
-def cechDescentArrowTargetBase : (cechDescentCartesianOver f D).left.arrows ⟶ X :=
-  cechDescentArrowBase f D ≫ pullback.fst f f
+def _root_.Stacks.AlgebraicGeometry.cechDescentArrowTargetBase : (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.arrows ⟶ X :=
+  Stacks.AlgebraicGeometry.cechDescentArrowBase f D ≫ pullback.fst f f
 
 /-- The source and the target of the image of an arrow in the Čech groupoid lie over the same
 point of `Y`. -/
-theorem cechDescentArrowBase_comp :
-    cechDescentArrowTargetBase f D ≫ f = cechDescentArrowSourceBase f D ≫ f :=
-  comp_cechKernelPair_condition f (cechDescentArrowBase f D)
+theorem _root_.Stacks.AlgebraicGeometry.cechDescentArrowBase_comp :
+    Stacks.AlgebraicGeometry.cechDescentArrowTargetBase f D ≫ f = Stacks.AlgebraicGeometry.cechDescentArrowSourceBase f D ≫ f :=
+  Stacks.AlgebraicGeometry.comp_cechKernelPair_condition f (Stacks.AlgebraicGeometry.cechDescentArrowBase f D)
 
 /-- The identification of the object scheme with `V` lies over `X`. -/
-theorem cechDescentObjectsIso_hom_comp_base :
-    (cechDescentObjectsIso f D).hom ≫ cechDescentStructure f D = cechDescentObjectsBase f D :=
-  Over.w (cechDescentCartesianOverObjectsIso f D).hom
+theorem _root_.Stacks.AlgebraicGeometry.cechDescentObjectsIso_hom_comp_base :
+    (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom ≫ Stacks.AlgebraicGeometry.cechDescentStructure f D = Stacks.AlgebraicGeometry.cechDescentObjectsBase f D :=
+  Over.w (Stacks.AlgebraicGeometry.cechDescentCartesianOverObjectsIso f D).hom
 
 /-- The inverse identification carries the structure morphism of the object scheme to the
 structure morphism of `V`. -/
-theorem cechDescentObjectsIso_inv_comp_base :
-    (cechDescentObjectsIso f D).inv ≫ cechDescentObjectsBase f D = cechDescentStructure f D := by
-  rw [← cechDescentObjectsIso_hom_comp_base, ← Category.assoc,
-    (cechDescentObjectsIso f D).inv_hom_id, Category.id_comp]
+theorem _root_.Stacks.AlgebraicGeometry.cechDescentObjectsIso_inv_comp_base :
+    (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).inv ≫ Stacks.AlgebraicGeometry.cechDescentObjectsBase f D = Stacks.AlgebraicGeometry.cechDescentStructure f D := by
+  rw [← Stacks.AlgebraicGeometry.cechDescentObjectsIso_hom_comp_base, ← Category.assoc,
+    (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).inv_hom_id, Category.id_comp]
 
 /-- The inverse identification carries the structure morphism of the object scheme to the
 structure morphism of `V`, on underlying schemes. -/
-theorem cechDescentObjectsIso_inv_comp_base_left :
-    (cechDescentObjectsIso f D).inv.left ≫ (cechDescentObjectsBase f D).left =
+theorem _root_.Stacks.AlgebraicGeometry.cechDescentObjectsIso_inv_comp_base_left :
+    (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).inv.left ≫ (Stacks.AlgebraicGeometry.cechDescentObjectsBase f D).left =
       (D.obj ()).hom :=
-  congrArg Over.Hom.left (cechDescentObjectsIso_inv_comp_base f D)
+  congrArg Over.Hom.left (Stacks.AlgebraicGeometry.cechDescentObjectsIso_inv_comp_base f D)
 
 /-- The target of an arrow, read in `V`, lies over the target of its image in the Čech
 groupoid. -/
-theorem cechDescentTarget_comp_objectsIso_comp_structure :
-    ((cechDescentCartesianOver f D).left.target ≫ (cechDescentObjectsIso f D).hom) ≫
-        cechDescentStructure f D =
-      cechDescentArrowTargetBase f D := by
-  rw [Category.assoc, cechDescentObjectsIso_hom_comp_base]
-  exact ((cechDescentCartesianOver f D).hom.map_target).symm
+theorem _root_.Stacks.AlgebraicGeometry.cechDescentTarget_comp_objectsIso_comp_structure :
+    ((Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.target ≫ (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom) ≫
+        Stacks.AlgebraicGeometry.cechDescentStructure f D =
+      Stacks.AlgebraicGeometry.cechDescentArrowTargetBase f D := by
+  rw [Category.assoc, Stacks.AlgebraicGeometry.cechDescentObjectsIso_hom_comp_base]
+  exact ((Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).hom.map_target).symm
 
 /-- The target of an arrow, read in `V`, and the source of its image in the Čech groupoid lie
 over the same point of `Y`. -/
-theorem cechDescentTarget_arrow_condition :
-    ((cechDescentCartesianOver f D).left.target ≫ (cechDescentObjectsIso f D).hom) ≫
-        cechDescentStructure f D ≫ f =
-      cechDescentArrowSourceBase f D ≫ f :=
-  cechDescentPoint_condition f D
-    ((cechDescentCartesianOver f D).left.target ≫ (cechDescentObjectsIso f D).hom)
-    (cechDescentArrowBase f D) (cechDescentTarget_comp_objectsIso_comp_structure f D)
+theorem _root_.Stacks.AlgebraicGeometry.cechDescentTarget_arrow_condition :
+    ((Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.target ≫ (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom) ≫
+        Stacks.AlgebraicGeometry.cechDescentStructure f D ≫ f =
+      Stacks.AlgebraicGeometry.cechDescentArrowSourceBase f D ≫ f :=
+  Stacks.AlgebraicGeometry.cechDescentPoint_condition f D
+    ((Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.target ≫ (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom)
+    (Stacks.AlgebraicGeometry.cechDescentArrowBase f D) (Stacks.AlgebraicGeometry.cechDescentTarget_comp_objectsIso_comp_structure f D)
 
 /-- **The source map of the cartesian groupoid scheme of a descent datum is the gluing
 action.**
 
 **Stacks Project, Tag 0APF.** -/
-theorem cechDescentSource_comp_objectsIso :
-    (cechDescentCartesianOver f D).left.source ≫ (cechDescentObjectsIso f D).hom =
-      cechDescentAct f D
-        ((cechDescentCartesianOver f D).left.target ≫ (cechDescentObjectsIso f D).hom)
-        (cechDescentArrowSourceBase f D) (cechDescentTarget_arrow_condition f D) := by
-  have h1 : (cechDescentCartesianOver f D).left.source ≫ (cechDescentObjectsIso f D).hom =
-      (cechDescentEquivariantScheme f D).action
-        ((cechDescentCartesianOver f D).left.target ≫ (cechDescentObjectsIso f D).hom)
-        (cechDescentArrowBase f D)
-        (cechDescentTarget_comp_objectsIso_comp_structure f D) :=
-    cartesianOverSource_comp_comparison (cechGroupoid f) (cechDescentCartesianOver f D)
-      (cechDescentEquivariantScheme f D)
-      ((cartesianOverEquivalenceEquivariantScheme (cechGroupoid f)).counitIso.app
-        (cechDescentEquivariantScheme f D))
+theorem _root_.Stacks.AlgebraicGeometry.cechDescentSource_comp_objectsIso :
+    (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.source ≫ (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom =
+      Stacks.AlgebraicGeometry.cechDescentAct f D
+        ((Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.target ≫ (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom)
+        (Stacks.AlgebraicGeometry.cechDescentArrowSourceBase f D) (Stacks.AlgebraicGeometry.cechDescentTarget_arrow_condition f D) := by
+  have h1 : (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.source ≫ (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom =
+      (Stacks.AlgebraicGeometry.cechDescentEquivariantScheme f D).action
+        ((Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.target ≫ (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom)
+        (Stacks.AlgebraicGeometry.cechDescentArrowBase f D)
+        (Stacks.AlgebraicGeometry.cechDescentTarget_comp_objectsIso_comp_structure f D) :=
+    Stacks.AlgebraicGeometry.cartesianOverSource_comp_comparison (Stacks.AlgebraicGeometry.cechGroupoid f) (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D)
+      (Stacks.AlgebraicGeometry.cechDescentEquivariantScheme f D)
+      ((Stacks.AlgebraicGeometry.cartesianOverEquivalenceEquivariantScheme (Stacks.AlgebraicGeometry.cechGroupoid f)).counitIso.app
+        (Stacks.AlgebraicGeometry.cechDescentEquivariantScheme f D))
   rw [h1]
-  exact cechDescentEquivariantScheme_action f D _ _ _ (cechDescentTarget_arrow_condition f D)
+  exact Stacks.AlgebraicGeometry.cechDescentEquivariantScheme_action f D _ _ _ (Stacks.AlgebraicGeometry.cechDescentTarget_arrow_condition f D)
 
 /-- The source of an arrow, read in `V`, lies over the source of its image in the Čech
 groupoid. -/
-theorem cechDescentSource_comp_objectsIso_comp_structure :
-    ((cechDescentCartesianOver f D).left.source ≫ (cechDescentObjectsIso f D).hom) ≫
-        cechDescentStructure f D =
-      cechDescentArrowSourceBase f D := by
-  rw [cechDescentSource_comp_objectsIso, cechDescentAct_comp_structure]
+theorem _root_.Stacks.AlgebraicGeometry.cechDescentSource_comp_objectsIso_comp_structure :
+    ((Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.source ≫ (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom) ≫
+        Stacks.AlgebraicGeometry.cechDescentStructure f D =
+      Stacks.AlgebraicGeometry.cechDescentArrowSourceBase f D := by
+  rw [Stacks.AlgebraicGeometry.cechDescentSource_comp_objectsIso, Stacks.AlgebraicGeometry.cechDescentAct_comp_structure]
 
 /-- The source of an arrow, read in `V`, and the target of its image in the Čech groupoid lie
 over the same point of `Y`. -/
-theorem cechDescentSource_arrow_condition :
-    ((cechDescentCartesianOver f D).left.source ≫ (cechDescentObjectsIso f D).hom) ≫
-        cechDescentStructure f D ≫ f =
-      cechDescentArrowTargetBase f D ≫ f :=
-  calc ((cechDescentCartesianOver f D).left.source ≫ (cechDescentObjectsIso f D).hom) ≫
-          cechDescentStructure f D ≫ f
-      = (((cechDescentCartesianOver f D).left.source ≫ (cechDescentObjectsIso f D).hom) ≫
-          cechDescentStructure f D) ≫ f := (Category.assoc _ _ _).symm
-    _ = cechDescentArrowSourceBase f D ≫ f := by
-        rw [cechDescentSource_comp_objectsIso_comp_structure]
-    _ = cechDescentArrowTargetBase f D ≫ f := (cechDescentArrowBase_comp f D).symm
+theorem _root_.Stacks.AlgebraicGeometry.cechDescentSource_arrow_condition :
+    ((Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.source ≫ (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom) ≫
+        Stacks.AlgebraicGeometry.cechDescentStructure f D ≫ f =
+      Stacks.AlgebraicGeometry.cechDescentArrowTargetBase f D ≫ f :=
+  calc ((Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.source ≫ (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom) ≫
+          Stacks.AlgebraicGeometry.cechDescentStructure f D ≫ f
+      = (((Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.source ≫ (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom) ≫
+          Stacks.AlgebraicGeometry.cechDescentStructure f D) ≫ f := (Category.assoc _ _ _).symm
+    _ = Stacks.AlgebraicGeometry.cechDescentArrowSourceBase f D ≫ f := by
+        rw [Stacks.AlgebraicGeometry.cechDescentSource_comp_objectsIso_comp_structure]
+    _ = Stacks.AlgebraicGeometry.cechDescentArrowTargetBase f D ≫ f := (Stacks.AlgebraicGeometry.cechDescentArrowBase_comp f D).symm
 
 /-- An arrow of the cartesian groupoid scheme of a descent datum, read as a point of
 `V ×_Y X`: its target in `V`, together with the source of its image in the Čech groupoid. -/
-def cechDescentArrowComparison :
-    (cechDescentCartesianOver f D).left.arrows.left ⟶
+def _root_.Stacks.AlgebraicGeometry.cechDescentArrowComparison :
+    (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.arrows.left ⟶
       pullback ((D.obj ()).hom ≫ f.left) f.left :=
   pullback.lift
-    ((cechDescentCartesianOver f D).left.target ≫ (cechDescentObjectsIso f D).hom).left
-    (cechDescentArrowSourceBase f D).left
-    (cechDescentStructure_comp_left f D
-      ((cechDescentCartesianOver f D).left.target ≫ (cechDescentObjectsIso f D).hom)
-      (cechDescentArrowSourceBase f D) (cechDescentTarget_arrow_condition f D))
+    ((Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.target ≫ (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom).left
+    (Stacks.AlgebraicGeometry.cechDescentArrowSourceBase f D).left
+    (Stacks.AlgebraicGeometry.cechDescentStructure_comp_left f D
+      ((Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.target ≫ (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom)
+      (Stacks.AlgebraicGeometry.cechDescentArrowSourceBase f D) (Stacks.AlgebraicGeometry.cechDescentTarget_arrow_condition f D))
 
 /-- The first component of the comparison is the target of the arrow, read in `V`. -/
 @[reassoc (attr := simp)]
-theorem cechDescentArrowComparison_fst :
-    cechDescentArrowComparison f D ≫ pullback.fst ((D.obj ()).hom ≫ f.left) f.left =
-      ((cechDescentCartesianOver f D).left.target ≫ (cechDescentObjectsIso f D).hom).left :=
+theorem _root_.Stacks.AlgebraicGeometry.cechDescentArrowComparison_fst :
+    Stacks.AlgebraicGeometry.cechDescentArrowComparison f D ≫ pullback.fst ((D.obj ()).hom ≫ f.left) f.left =
+      ((Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.target ≫ (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom).left :=
   pullback.lift_fst _ _ _
 
 /-- The second component of the comparison is the point of `X` under the source of the image of
 the arrow in the Čech groupoid. -/
 @[reassoc (attr := simp)]
-theorem cechDescentArrowComparison_snd :
-    cechDescentArrowComparison f D ≫ pullback.snd ((D.obj ()).hom ≫ f.left) f.left =
-      (cechDescentArrowSourceBase f D).left :=
+theorem _root_.Stacks.AlgebraicGeometry.cechDescentArrowComparison_snd :
+    Stacks.AlgebraicGeometry.cechDescentArrowComparison f D ≫ pullback.snd ((D.obj ()).hom ≫ f.left) f.left =
+      (Stacks.AlgebraicGeometry.cechDescentArrowSourceBase f D).left :=
   pullback.lift_snd _ _ _
 
 /-- The comparison carries the gluing action to the source map. -/
 @[reassoc (attr := simp)]
-theorem cechDescentArrowComparison_actOn :
-    cechDescentArrowComparison f D ≫ D.actOn =
-      ((cechDescentCartesianOver f D).left.source ≫ (cechDescentObjectsIso f D).hom).left := by
-  rw [cechDescentSource_comp_objectsIso, cechDescentAct_left]
+theorem _root_.Stacks.AlgebraicGeometry.cechDescentArrowComparison_actOn :
+    Stacks.AlgebraicGeometry.cechDescentArrowComparison f D ≫ D.actOn =
+      ((Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.source ≫ (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom).left := by
+  rw [Stacks.AlgebraicGeometry.cechDescentSource_comp_objectsIso, Stacks.AlgebraicGeometry.cechDescentAct_left]
   rfl
 
 /-- The comparison carries the projection to `V`, followed by the structure morphism, to the
 target of the image of the arrow in the Čech groupoid. -/
-theorem cechDescentArrowComparison_comp_fst_comp_structure :
-    (cechDescentArrowComparison f D ≫ pullback.fst ((D.obj ()).hom ≫ f.left) f.left) ≫
+theorem _root_.Stacks.AlgebraicGeometry.cechDescentArrowComparison_comp_fst_comp_structure :
+    (Stacks.AlgebraicGeometry.cechDescentArrowComparison f D ≫ pullback.fst ((D.obj ()).hom ≫ f.left) f.left) ≫
         (D.obj ()).hom =
-      (cechDescentArrowTargetBase f D).left := by
-  have h0 : ((cechDescentCartesianOver f D).left.target ≫
-        (cechDescentObjectsIso f D).hom).left ≫ (cechDescentStructure f D).left =
-      (cechDescentArrowTargetBase f D).left := by
+      (Stacks.AlgebraicGeometry.cechDescentArrowTargetBase f D).left := by
+  have h0 : ((Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.target ≫
+        (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom).left ≫ (Stacks.AlgebraicGeometry.cechDescentStructure f D).left =
+      (Stacks.AlgebraicGeometry.cechDescentArrowTargetBase f D).left := by
     rw [← Over.comp_left]
-    exact congrArg Over.Hom.left (cechDescentTarget_comp_objectsIso_comp_structure f D)
-  rw [cechDescentArrowComparison_fst]
+    exact congrArg Over.Hom.left (Stacks.AlgebraicGeometry.cechDescentTarget_comp_objectsIso_comp_structure f D)
+  rw [Stacks.AlgebraicGeometry.cechDescentArrowComparison_fst]
   exact h0
 
 /-- The comparison, composed with the involution of `V ×_Y X`: the source map together with the
 target of the image of the arrow in the Čech groupoid. -/
-theorem cechDescentArrowComparison_actSwap :
-    cechDescentArrowComparison f D ≫ D.actSwap =
+theorem _root_.Stacks.AlgebraicGeometry.cechDescentArrowComparison_actSwap :
+    Stacks.AlgebraicGeometry.cechDescentArrowComparison f D ≫ D.actSwap =
       pullback.lift
-        ((cechDescentCartesianOver f D).left.source ≫ (cechDescentObjectsIso f D).hom).left
-        (cechDescentArrowTargetBase f D).left
-        (cechDescentStructure_comp_left f D
-          ((cechDescentCartesianOver f D).left.source ≫ (cechDescentObjectsIso f D).hom)
-          (cechDescentArrowTargetBase f D) (cechDescentSource_arrow_condition f D)) := by
+        ((Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.source ≫ (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom).left
+        (Stacks.AlgebraicGeometry.cechDescentArrowTargetBase f D).left
+        (Stacks.AlgebraicGeometry.cechDescentStructure_comp_left f D
+          ((Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.source ≫ (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom)
+          (Stacks.AlgebraicGeometry.cechDescentArrowTargetBase f D) (Stacks.AlgebraicGeometry.cechDescentSource_arrow_condition f D)) := by
   apply pullback.hom_ext
-  · rw [Category.assoc, D.actSwap_fst, cechDescentArrowComparison_actOn, pullback.lift_fst]
+  · rw [Category.assoc, D.actSwap_fst, Stacks.AlgebraicGeometry.cechDescentArrowComparison_actOn, pullback.lift_fst]
   · rw [Category.assoc, D.actSwap_snd, ← Category.assoc,
-      cechDescentArrowComparison_comp_fst_comp_structure, pullback.lift_snd]
+      Stacks.AlgebraicGeometry.cechDescentArrowComparison_comp_fst_comp_structure, pullback.lift_snd]
 
 /-- The arrow of the Čech groupoid attached to a point of `V ×_Y X`: the given point of `X`
 together with the image in `X` of the given point of `V`. -/
-def cechDescentSectionArrow :
+def _root_.Stacks.AlgebraicGeometry.cechDescentSectionArrow :
     pullback ((D.obj ()).hom ≫ f.left) f.left ⟶ (pullback f f).left :=
   pullback.lift (pullback.snd ((D.obj ()).hom ≫ f.left) f.left)
       (pullback.fst ((D.obj ()).hom ≫ f.left) f.left ≫ (D.obj ()).hom)
       (by rw [Category.assoc]; exact pullback.condition.symm) ≫
-    (overPullbackLeftIso f f).inv
+    (Stacks.AlgebraicGeometry.overPullbackLeftIso f f).inv
 
 /-- The first projection of the Čech arrow attached to a point of `V ×_Y X` is its point of
 `X`. -/
-theorem cechDescentSectionArrow_comp_fst :
-    cechDescentSectionArrow f D ≫ (pullback.fst f f).left =
+theorem _root_.Stacks.AlgebraicGeometry.cechDescentSectionArrow_comp_fst :
+    Stacks.AlgebraicGeometry.cechDescentSectionArrow f D ≫ (pullback.fst f f).left =
       pullback.snd ((D.obj ()).hom ≫ f.left) f.left := by
-  rw [cechDescentSectionArrow, Category.assoc, overPullbackLeftIso_inv_fst, pullback.lift_fst]
+  rw [Stacks.AlgebraicGeometry.cechDescentSectionArrow, Category.assoc, Stacks.AlgebraicGeometry.overPullbackLeftIso_inv_fst, pullback.lift_fst]
 
 /-- The second projection of the Čech arrow attached to a point of `V ×_Y X` is the image in `X`
 of its point of `V`. -/
-theorem cechDescentSectionArrow_comp_snd :
-    cechDescentSectionArrow f D ≫ (pullback.snd f f).left =
+theorem _root_.Stacks.AlgebraicGeometry.cechDescentSectionArrow_comp_snd :
+    Stacks.AlgebraicGeometry.cechDescentSectionArrow f D ≫ (pullback.snd f f).left =
       pullback.fst ((D.obj ()).hom ≫ f.left) f.left ≫ (D.obj ()).hom := by
-  rw [cechDescentSectionArrow, Category.assoc, overPullbackLeftIso_inv_snd, pullback.lift_snd]
+  rw [Stacks.AlgebraicGeometry.cechDescentSectionArrow, Category.assoc, Stacks.AlgebraicGeometry.overPullbackLeftIso_inv_snd, pullback.lift_snd]
 
 /-- The second projection of the Čech arrow attached to a point of `V ×_Y X` is the structure
 morphism to `X` of its point of `V`, read in the object scheme. -/
-theorem cechDescentSectionArrow_condition :
-    cechDescentSectionArrow f D ≫ (pullback.snd f f).left =
+theorem _root_.Stacks.AlgebraicGeometry.cechDescentSectionArrow_condition :
+    Stacks.AlgebraicGeometry.cechDescentSectionArrow f D ≫ (pullback.snd f f).left =
       (pullback.fst ((D.obj ()).hom ≫ f.left) f.left ≫
-          (cechDescentObjectsIso f D).inv.left) ≫ (cechDescentObjectsBase f D).left := by
-  rw [cechDescentSectionArrow_comp_snd, Category.assoc,
-    cechDescentObjectsIso_inv_comp_base_left]
+          (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).inv.left) ≫ (Stacks.AlgebraicGeometry.cechDescentObjectsBase f D).left := by
+  rw [Stacks.AlgebraicGeometry.cechDescentSectionArrow_comp_snd, Category.assoc,
+    Stacks.AlgebraicGeometry.cechDescentObjectsIso_inv_comp_base_left]
 
 /-- A point of `V ×_Y X` determines an arrow of the cartesian groupoid scheme of `D` whose
 source is the given point of `V` and whose image in the Čech groupoid is the pair consisting of
 the given point of `X` and the image of the given point of `V`. -/
-def cechDescentArrowSection :
+def _root_.Stacks.AlgebraicGeometry.cechDescentArrowSection :
     pullback ((D.obj ()).hom ≫ f.left) f.left ⟶
-      (cechDescentCartesianOver f D).left.arrows.left :=
-  (cechDescentCartesianOver f D).isCartesian.lift (cechDescentSectionArrow f D)
-    (pullback.fst ((D.obj ()).hom ≫ f.left) f.left ≫ (cechDescentObjectsIso f D).inv.left)
-    (cechDescentSectionArrow_condition f D)
+      (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.arrows.left :=
+  (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).isCartesian.lift (Stacks.AlgebraicGeometry.cechDescentSectionArrow f D)
+    (pullback.fst ((D.obj ()).hom ≫ f.left) f.left ≫ (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).inv.left)
+    (Stacks.AlgebraicGeometry.cechDescentSectionArrow_condition f D)
 
 /-- The image in the Čech groupoid of the arrow attached to a point of `V ×_Y X` is
 `AlgebraicGeometry.cechDescentSectionArrow`. -/
-theorem cechDescentArrowSection_comp_arrowBase :
-    cechDescentArrowSection f D ≫ (cechDescentArrowBase f D).left =
-      cechDescentSectionArrow f D :=
-  (cechDescentCartesianOver f D).isCartesian.lift_fst _ _ _
+theorem _root_.Stacks.AlgebraicGeometry.cechDescentArrowSection_comp_arrowBase :
+    Stacks.AlgebraicGeometry.cechDescentArrowSection f D ≫ (Stacks.AlgebraicGeometry.cechDescentArrowBase f D).left =
+      Stacks.AlgebraicGeometry.cechDescentSectionArrow f D :=
+  (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).isCartesian.lift_fst _ _ _
 
 /-- The source of the arrow attached to a point of `V ×_Y X` is its point of `V`, read in the
 object scheme. -/
-theorem cechDescentArrowSection_comp_sourceLeft :
-    cechDescentArrowSection f D ≫ (cechDescentCartesianOver f D).left.source.left =
+theorem _root_.Stacks.AlgebraicGeometry.cechDescentArrowSection_comp_sourceLeft :
+    Stacks.AlgebraicGeometry.cechDescentArrowSection f D ≫ (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.source.left =
       pullback.fst ((D.obj ()).hom ≫ f.left) f.left ≫
-        (cechDescentObjectsIso f D).inv.left :=
-  (cechDescentCartesianOver f D).isCartesian.lift_snd _ _ _
+        (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).inv.left :=
+  (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).isCartesian.lift_snd _ _ _
 
 /-- The source, read in `V`, of the arrow attached to a point of `V ×_Y X` is its point of `V`. -/
-theorem cechDescentArrowSection_comp_source :
-    cechDescentArrowSection f D ≫ (cechDescentCartesianOver f D).left.source.left ≫
-        (cechDescentObjectsIso f D).hom.left =
+theorem _root_.Stacks.AlgebraicGeometry.cechDescentArrowSection_comp_source :
+    Stacks.AlgebraicGeometry.cechDescentArrowSection f D ≫ (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.source.left ≫
+        (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom.left =
       pullback.fst ((D.obj ()).hom ≫ f.left) f.left := by
-  rw [← Category.assoc, cechDescentArrowSection_comp_sourceLeft, Category.assoc,
-    ← Over.comp_left, (cechDescentObjectsIso f D).inv_hom_id]
+  rw [← Category.assoc, Stacks.AlgebraicGeometry.cechDescentArrowSection_comp_sourceLeft, Category.assoc,
+    ← Over.comp_left, (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).inv_hom_id]
   simp
 
 /-- An arrow is recovered from its source and the target of its image in the Čech groupoid. -/
-theorem cechDescentArrowSection_comp_comparison_actSwap :
-    cechDescentArrowSection f D ≫ cechDescentArrowComparison f D ≫ D.actSwap = 𝟙 _ := by
-  rw [cechDescentArrowComparison_actSwap]
+theorem _root_.Stacks.AlgebraicGeometry.cechDescentArrowSection_comp_comparison_actSwap :
+    Stacks.AlgebraicGeometry.cechDescentArrowSection f D ≫ Stacks.AlgebraicGeometry.cechDescentArrowComparison f D ≫ D.actSwap = 𝟙 _ := by
+  rw [Stacks.AlgebraicGeometry.cechDescentArrowComparison_actSwap]
   apply pullback.hom_ext
   · rw [Category.assoc, pullback.lift_fst, Category.id_comp, Over.comp_left]
-    exact cechDescentArrowSection_comp_source f D
-  · rw [Category.assoc, pullback.lift_snd, Category.id_comp, cechDescentArrowTargetBase,
-      Over.comp_left, ← Category.assoc, cechDescentArrowSection_comp_arrowBase]
-    exact cechDescentSectionArrow_comp_fst f D
+    exact Stacks.AlgebraicGeometry.cechDescentArrowSection_comp_source f D
+  · rw [Category.assoc, pullback.lift_snd, Category.id_comp, Stacks.AlgebraicGeometry.cechDescentArrowTargetBase,
+      Over.comp_left, ← Category.assoc, Stacks.AlgebraicGeometry.cechDescentArrowSection_comp_arrowBase]
+    exact Stacks.AlgebraicGeometry.cechDescentSectionArrow_comp_fst f D
 
 /-- The arrow attached to a point of `V ×_Y X`, followed by the comparison, is the involution
 `AlgebraicGeometry.DescentData.actSwap`. -/
-theorem cechDescentArrowSection_comp_comparison :
-    cechDescentArrowSection f D ≫ cechDescentArrowComparison f D = D.actSwap := by
-  calc _ = (cechDescentArrowSection f D ≫ cechDescentArrowComparison f D) ≫
+theorem _root_.Stacks.AlgebraicGeometry.cechDescentArrowSection_comp_comparison :
+    Stacks.AlgebraicGeometry.cechDescentArrowSection f D ≫ Stacks.AlgebraicGeometry.cechDescentArrowComparison f D = D.actSwap := by
+  calc _ = (Stacks.AlgebraicGeometry.cechDescentArrowSection f D ≫ Stacks.AlgebraicGeometry.cechDescentArrowComparison f D) ≫
         (D.actSwap ≫ D.actSwap) := by rw [D.actSwap_actSwap, Category.comp_id]
     _ = D.actSwap := by
-      rw [← Category.assoc, Category.assoc (cechDescentArrowSection f D),
-        cechDescentArrowSection_comp_comparison_actSwap, Category.id_comp]
+      rw [← Category.assoc, Category.assoc (Stacks.AlgebraicGeometry.cechDescentArrowSection f D),
+        Stacks.AlgebraicGeometry.cechDescentArrowSection_comp_comparison_actSwap, Category.id_comp]
 
 /-- The comparison is a split epimorphism. -/
-theorem cechDescentArrowComparison_section :
-    (D.actSwap ≫ cechDescentArrowSection f D) ≫ cechDescentArrowComparison f D = 𝟙 _ := by
-  rw [Category.assoc, cechDescentArrowSection_comp_comparison, D.actSwap_actSwap]
+theorem _root_.Stacks.AlgebraicGeometry.cechDescentArrowComparison_section :
+    (D.actSwap ≫ Stacks.AlgebraicGeometry.cechDescentArrowSection f D) ≫ Stacks.AlgebraicGeometry.cechDescentArrowComparison f D = 𝟙 _ := by
+  rw [Category.assoc, Stacks.AlgebraicGeometry.cechDescentArrowSection_comp_comparison, D.actSwap_actSwap]
 
 /-- Every point of `V ×_Y X` comes from an arrow of the cartesian groupoid scheme of `D`. -/
-theorem cechDescentArrowComparison_surjective :
-    Function.Surjective ⇑(cechDescentArrowComparison f D) := by
+theorem _root_.Stacks.AlgebraicGeometry.cechDescentArrowComparison_surjective :
+    Function.Surjective ⇑(Stacks.AlgebraicGeometry.cechDescentArrowComparison f D) := by
   intro z
-  refine ⟨(D.actSwap ≫ cechDescentArrowSection f D) z, ?_⟩
-  rw [← Scheme.Hom.comp_apply, cechDescentArrowComparison_section]
+  refine ⟨(D.actSwap ≫ Stacks.AlgebraicGeometry.cechDescentArrowSection f D) z, ?_⟩
+  rw [← Scheme.Hom.comp_apply, Stacks.AlgebraicGeometry.cechDescentArrowComparison_section]
   simp
 
 /-- **The translation between the two notions of invariance, for subsets.** A subset of `V` is
@@ -597,61 +597,61 @@ if and only if it is set-theoretically invariant for the descent datum. This is 
 set-theoretic half of step 4 of the proof of Tag 0APK.
 
 **Stacks Project, Tag 0APK.** -/
-theorem isInvariantSet_cechDescent_iff (E : Set (D.obj ()).left) :
-    Stacks.Groupoids.IsInvariantSet (cechDescentCartesianOver f D).left
-        (⇑(cechDescentObjectsIso f D).hom.left ⁻¹' E) ↔ D.IsInvariantSet E := by
-  have key : ∀ (a : (cechDescentCartesianOver f D).left.arrows.left ⟶
-        (cechDescentCartesianOver f D).left.objects.left) (k : pullback ((D.obj ()).hom ≫ f.left)
+theorem _root_.Stacks.AlgebraicGeometry.isInvariantSet_cechDescent_iff (E : Set (D.obj ()).left) :
+    Stacks.Groupoids.IsInvariantSet (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left
+        (⇑(Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom.left ⁻¹' E) ↔ D.IsInvariantSet E := by
+  have key : ∀ (a : (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.arrows.left ⟶
+        (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.objects.left) (k : pullback ((D.obj ()).hom ≫ f.left)
         f.left ⟶ (D.obj ()).left),
-      a ≫ (cechDescentObjectsIso f D).hom.left = cechDescentArrowComparison f D ≫ k →
-      ⇑a ⁻¹' (⇑(cechDescentObjectsIso f D).hom.left ⁻¹' E) =
-        ⇑(cechDescentArrowComparison f D) ⁻¹' (⇑k ⁻¹' E) := fun a k h ↦
+      a ≫ (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom.left = Stacks.AlgebraicGeometry.cechDescentArrowComparison f D ≫ k →
+      ⇑a ⁻¹' (⇑(Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom.left ⁻¹' E) =
+        ⇑(Stacks.AlgebraicGeometry.cechDescentArrowComparison f D) ⁻¹' (⇑k ⁻¹' E) := fun a k h ↦
     Set.ext fun r ↦ by simp only [Set.mem_preimage, ← Scheme.Hom.comp_apply, h]
-  have hs := key (cechDescentCartesianOver f D).left.source.left D.actOn (by
-    rw [← Over.comp_left, ← cechDescentArrowComparison_actOn])
-  have ht := key (cechDescentCartesianOver f D).left.target.left
+  have hs := key (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.source.left D.actOn (by
+    rw [← Over.comp_left, ← Stacks.AlgebraicGeometry.cechDescentArrowComparison_actOn])
+  have ht := key (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.target.left
     (pullback.fst ((D.obj ()).hom ≫ f.left) f.left) (by
-    rw [← Over.comp_left, ← cechDescentArrowComparison_fst])
-  rw [Stacks.Groupoids.isInvariantSet_iff_preimage_eq, hs, ht, DescentData.IsInvariantSet]
-  exact (cechDescentArrowComparison_surjective f D).preimage_injective.eq_iff
+    rw [← Over.comp_left, ← Stacks.AlgebraicGeometry.cechDescentArrowComparison_fst])
+  rw [Stacks.Groupoids.isInvariantSet_iff_preimage_eq, hs, ht, Stacks.AlgebraicGeometry.DescentData.IsInvariantSet]
+  exact (Stacks.AlgebraicGeometry.cechDescentArrowComparison_surjective f D).preimage_injective.eq_iff
 
 /-- **The translation between the two notions of invariance, for opens.** An open subscheme of
 `V` is invariant under the cartesian groupoid scheme that a descent datum presents if and only
 if it is invariant for the descent datum. This is step 4 of the proof of Tag 0APK.
 
 **Stacks Project, Tag 0APK.** -/
-theorem isInvariantOpen_cechDescent_iff (W : (D.obj ()).left.Opens) :
-    Stacks.Groupoids.IsInvariantOpen (cechDescentCartesianOver f D).left
-        ((cechDescentObjectsIso f D).hom.left ⁻¹ᵁ W) ↔
+theorem _root_.Stacks.AlgebraicGeometry.isInvariantOpen_cechDescent_iff (W : (D.obj ()).left.Opens) :
+    Stacks.Groupoids.IsInvariantOpen (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left
+        ((Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom.left ⁻¹ᵁ W) ↔
       D.IsInvariantOpens (fun _ ↦ W) := by
-  rw [DescentData.isInvariantOpens_iff_isInvariantSet, ← isInvariantSet_cechDescent_iff f D]
+  rw [Stacks.AlgebraicGeometry.DescentData.isInvariantOpens_iff_isInvariantSet, ← Stacks.AlgebraicGeometry.isInvariantSet_cechDescent_iff f D]
   exact Iff.rfl
 
 /-- Every subset of the object scheme of the cartesian groupoid scheme of `D` is the inverse
 image of a subset of `V`. -/
 @[simp]
-theorem cechDescentObjectsIso_hom_preimage_inv_preimage
-    (E : Set (cechDescentCartesianOver f D).left.objects.left) :
-    ⇑(cechDescentObjectsIso f D).hom.left ⁻¹' (⇑(cechDescentObjectsIso f D).inv.left ⁻¹' E) =
+theorem _root_.Stacks.AlgebraicGeometry.cechDescentObjectsIso_hom_preimage_inv_preimage
+    (E : Set (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.objects.left) :
+    ⇑(Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom.left ⁻¹' (⇑(Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).inv.left ⁻¹' E) =
       E := by
   rw [← Set.preimage_comp]
   refine Set.ext fun r ↦ ?_
-  have h : (cechDescentObjectsIso f D).inv.left
-      ((cechDescentObjectsIso f D).hom.left r) = r := by
+  have h : (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).inv.left
+      ((Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom.left r) = r := by
     rw [← Scheme.Hom.comp_apply, ← Over.comp_left,
-      (cechDescentObjectsIso f D).hom_inv_id]
+      (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom_inv_id]
     simp
   rw [Set.mem_preimage, Function.comp_apply, h]
 
 /-- Every open of the object scheme of the cartesian groupoid scheme of `D` is the inverse
 image of an open of `V`. -/
 @[simp]
-theorem cechDescentObjectsIso_hom_preimage_inv_preimage_opens
-    (W : (cechDescentCartesianOver f D).left.objects.left.Opens) :
-    (cechDescentObjectsIso f D).hom.left ⁻¹ᵁ
-        ((cechDescentObjectsIso f D).inv.left ⁻¹ᵁ W) = W :=
-  TopologicalSpace.Opens.ext (cechDescentObjectsIso_hom_preimage_inv_preimage f D
-    (W : Set (cechDescentCartesianOver f D).left.objects.left))
+theorem _root_.Stacks.AlgebraicGeometry.cechDescentObjectsIso_hom_preimage_inv_preimage_opens
+    (W : (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.objects.left.Opens) :
+    (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).hom.left ⁻¹ᵁ
+        ((Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).inv.left ⁻¹ᵁ W) = W :=
+  TopologicalSpace.Opens.ext (Stacks.AlgebraicGeometry.cechDescentObjectsIso_hom_preimage_inv_preimage f D
+    (W : Set (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.objects.left))
 
 /-- **The translation, for an arbitrary subset of the object scheme.** This is the form in
 which step 4 of the proof of Tag 0APK uses it: a set-theoretically invariant subset of the
@@ -659,24 +659,24 @@ object scheme of the cartesian groupoid scheme becomes a set-theoretically invar
 of `V`, and conversely.
 
 **Stacks Project, Tag 0APK.** -/
-theorem isInvariantSet_cechDescentCartesianOver_iff
-    (E : Set (cechDescentCartesianOver f D).left.objects.left) :
-    Stacks.Groupoids.IsInvariantSet (cechDescentCartesianOver f D).left E ↔
-      D.IsInvariantSet (⇑(cechDescentObjectsIso f D).inv.left ⁻¹' E) := by
-  rw [← isInvariantSet_cechDescent_iff f D (⇑(cechDescentObjectsIso f D).inv.left ⁻¹' E),
-    cechDescentObjectsIso_hom_preimage_inv_preimage]
+theorem _root_.Stacks.AlgebraicGeometry.isInvariantSet_cechDescentCartesianOver_iff
+    (E : Set (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.objects.left) :
+    Stacks.Groupoids.IsInvariantSet (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left E ↔
+      D.IsInvariantSet (⇑(Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).inv.left ⁻¹' E) := by
+  rw [← Stacks.AlgebraicGeometry.isInvariantSet_cechDescent_iff f D (⇑(Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).inv.left ⁻¹' E),
+    Stacks.AlgebraicGeometry.cechDescentObjectsIso_hom_preimage_inv_preimage]
 
 /-- **The translation, for an arbitrary open of the object scheme.** This is the form in which
 step 4 of the proof of Tag 0APK uses it: an invariant open of the object scheme of the
 cartesian groupoid scheme becomes an invariant open of `V`, and conversely.
 
 **Stacks Project, Tag 0APK.** -/
-theorem isInvariantOpen_cechDescentCartesianOver_iff
-    (W : (cechDescentCartesianOver f D).left.objects.left.Opens) :
-    Stacks.Groupoids.IsInvariantOpen (cechDescentCartesianOver f D).left W ↔
-      D.IsInvariantOpens (fun _ ↦ (cechDescentObjectsIso f D).inv.left ⁻¹ᵁ W) := by
-  rw [← isInvariantOpen_cechDescent_iff f D ((cechDescentObjectsIso f D).inv.left ⁻¹ᵁ W),
-    cechDescentObjectsIso_hom_preimage_inv_preimage_opens]
+theorem _root_.Stacks.AlgebraicGeometry.isInvariantOpen_cechDescentCartesianOver_iff
+    (W : (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left.objects.left.Opens) :
+    Stacks.Groupoids.IsInvariantOpen (Stacks.AlgebraicGeometry.cechDescentCartesianOver f D).left W ↔
+      D.IsInvariantOpens (fun _ ↦ (Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).inv.left ⁻¹ᵁ W) := by
+  rw [← Stacks.AlgebraicGeometry.isInvariantOpen_cechDescent_iff f D ((Stacks.AlgebraicGeometry.cechDescentObjectsIso f D).inv.left ⁻¹ᵁ W),
+    Stacks.AlgebraicGeometry.cechDescentObjectsIso_hom_preimage_inv_preimage_opens]
 
 end Translation
 

@@ -61,13 +61,15 @@ identify the witness open of the subscheme with its image, and then
 * [Stacks Project, Tag 05MP](https://stacks.math.columbia.edu/tag/05MP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Generic points of subspaces -/
 
@@ -92,7 +94,7 @@ theorem isGenericPoint_univ_preimage_of_isEmbedding {Y Z : Type*} [TopologicalSp
   exact h hb
 
 /-- A generic point of a fibre, read in the fibre through its own image, is again generic. -/
-theorem isGenericPoint_asFiber {X S : Scheme.{u}} (f : X ⟶ S) (s : S) (ξ : f.fiber s)
+theorem isGenericPoint_asFiber {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (s : S) (ξ : f.fiber s)
     (hξ : IsGenericPoint ξ (Set.univ : Set (f.fiber s))) :
     IsGenericPoint (f.asFiber (f.fiberι s ξ)) (Set.univ : Set (f.fiber (f (f.fiberι s ξ)))) := by
   have hbase : f (f.fiberι s ξ) = s := by simpa using (f.fiberHomeo s ξ).property
@@ -109,7 +111,7 @@ theorem isGenericPoint_asFiber {X S : Scheme.{u}} (f : X ⟶ S) (s : S) (ξ : f.
 /-- A point of an open subscheme which is generic in its fibre for the ambient morphism is generic
 in its fibre for the restricted morphism: that fibre is the part of the ambient fibre lying in the
 open subscheme. -/
-theorem isGenericPoint_asFiber_comp_ι {X S : Scheme.{u}} (f : X ⟶ S) (W : X.Opens)
+theorem isGenericPoint_asFiber_comp_ι {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (W : X.Opens)
     (x : W.toScheme)
     (h : IsGenericPoint (f.asFiber (W.ι x)) (Set.univ : Set (f.fiber (f (W.ι x))))) :
     IsGenericPoint ((W.ι ≫ f).asFiber x) (Set.univ : Set ((W.ι ≫ f).fiber ((W.ι ≫ f) x))) := by
@@ -137,39 +139,39 @@ theorem isGenericPoint_asFiber_comp_ι {X S : Scheme.{u}} (f : X ⟶ S) (W : X.O
 
 /-- The local ring of a reduced irreducible scheme at a generic point is a field. -/
 @[ega "IV 20.1.3.1" "partial", sga "3 VIA 2.5.4" "special case", sga "3 VIB 3.11" "partial"]
-theorem isField_stalk_of_isGenericPoint {Y : Scheme.{u}} [IsReduced Y]
+theorem isField_stalk_of_isGenericPoint {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced Y]
     [IrreducibleSpace Y] (ξ : Y) (hξ : IsGenericPoint ξ (Set.univ : Set Y)) :
     IsField (Y.presheaf.stalk ξ) := by
   have hcomp : closure ({ξ} : Set Y) ∈ irreducibleComponents Y := by
     rw [hξ, irreducibleComponents_eq_singleton]
     simp
-  exact isField_stalk_of_closure_mem_irreducibleComponents Y ξ hcomp
+  exact AlgebraicGeometry.isField_stalk_of_closure_mem_irreducibleComponents Y ξ hcomp
 
 /-- For a smooth morphism, the restriction of any module to a fibre has flat stalk at a generic
 point of that fibre: the fibre is smooth over a field, hence reduced, and it is irreducible
 because it is the closure of that point, so its local ring there is a field. -/
-theorem flat_fiber_stalk_of_isGenericPoint {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f]
+theorem flat_fiber_stalk_of_isGenericPoint {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Smooth f]
     (x : X) (hξ : IsGenericPoint (f.asFiber x) (Set.univ : Set (f.fiber (f x))))
     (F : X.Modules) :
     letI := Stacks.Flatness.stalkModule
-      ((Scheme.Modules.pullback (f.fiberι (f x))).obj F) (f.asFiber x)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F) (f.asFiber x)
     Module.Flat (ToType ((f.fiber (f x)).presheaf.stalk (f.asFiber x)))
       (ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-        ((Scheme.Modules.pullback (f.fiberι (f x))).obj F).val.presheaf (f.asFiber x))) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F).val.presheaf (f.asFiber x))) := by
   let Y := f.fiber (f x)
   let g := f.fiberToSpecResidueField (f x)
-  let G := (Scheme.Modules.pullback (f.fiberι (f x))).obj F
+  let G := (AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F
   let y := f.asFiber x
   have : IrreducibleSpace Y := by
     rw [irreducibleSpace_def, Set.top_eq_univ, ← hξ]
     exact isIrreducible_singleton.closure
-  have hSmooth : Smooth g := by
-    change Smooth (pullback.snd f (S.fromSpecResidueField (f x)))
+  have hSmooth : AlgebraicGeometry.Smooth g := by
+    change AlgebraicGeometry.Smooth (pullback.snd f (S.fromSpecResidueField (f x)))
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (IsPullback.of_hasPullback f (S.fromSpecResidueField (f x))) ‹Smooth f›
-  have : IsReduced Y :=
+      (IsPullback.of_hasPullback f (S.fromSpecResidueField (f x))) ‹AlgebraicGeometry.Smooth f›
+  have : AlgebraicGeometry.IsReduced Y :=
     (geometricallyReduced_of_smooth g).geometrically_isReduced
-      (y := 𝟙 (Spec (.of (S.residueField (f x))))) (fst := 𝟙 Y) (snd := g) IsPullback.of_id_fst
+      (y := 𝟙 (AlgebraicGeometry.Spec (.of (S.residueField (f x))))) (fst := 𝟙 Y) (snd := g) IsPullback.of_id_fst
   let A := ToType (Y.presheaf.stalk y)
   let M := ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) G.val.presheaf y)
   let _ : Module A M := Stacks.Flatness.stalkModule G y
@@ -181,18 +183,18 @@ theorem flat_fiber_stalk_of_isGenericPoint {X S : Scheme.{u}} (f : X ⟶ S) [Smo
 
 /-- A trivialisation of a module over an open neighbourhood of a point exhibits it as free of that
 rank near the point. -/
-theorem freeAtPointOfRank_of_over_iso_free {X : Scheme.{u}} (F : X.Modules)
+theorem freeAtPointOfRank_of_over_iso_free {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     {x : X} {U : X.Opens} (hU : x ∈ U) (n : ℕ)
     (e : F.over U ≅ SheafOfModules.free.{u} (ULift.{u} (Fin n))) :
     FreeAtPointOfRank F x n := by
   have e1 : F.restrict U.ι ≅ SheafOfModules.free.{u} (ULift.{u} (Fin n)) :=
     (Stacks.AlgebraicGeometry.IrreducibleDevissage.restrictFunctorIsoOfOverIso
         U (ULift.{u} (Fin n)) F e).symm ≪≫
-      _root_.restrictFunctor_obj_free_iso U.ι _
+      restrictFunctor_obj_free_iso U.ι _
   have h3 : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback U.ι).obj F) n :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) n :=
     SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
-      ((Scheme.Modules.restrictFunctorIsoPullback U.ι).app F)
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).app F)
       (SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} e1.symm
         (SheafOfModules.isFiniteLocallyFreeOfRank_free.{u, u, u} n))
   exact ⟨U, hU, { exists_isFiniteLocallyFreeOfRankData :=
@@ -201,7 +203,7 @@ theorem freeAtPointOfRank_of_over_iso_free {X : Scheme.{u}} (F : X.Modules)
 /-- **Stacks Project, Tag 080Q** at a generic point of a fibre of a smooth morphism: a finitely
 presented module flat over the base at such a point is free of some finite rank near it. The
 fibre hypothesis of the source is automatic there. -/
-theorem exists_freeAtPointOfRank_of_isFlatOverAt {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f]
+theorem exists_freeAtPointOfRank_of_isFlatOverAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Smooth f]
     (hf : AlgebraicGeometry.FinitePresentation f) (F : X.Modules)
     [F.IsFinitePresentation] (x : X)
     (hξ : IsGenericPoint (f.asFiber x) (Set.univ : Set (f.fiber (f x))))
@@ -214,18 +216,19 @@ theorem exists_freeAtPointOfRank_of_isFlatOverAt {X S : Scheme.{u}} (f : X ⟶ S
 
 /-- Freeness of a fixed rank near a point of an open subscheme is freeness of that rank near the
 corresponding point of the ambient scheme: the witness open transports to its image. -/
-theorem freeAtPointOfRank_of_opens {X : Scheme.{u}} (F : X.Modules) (W : X.Opens)
+theorem freeAtPointOfRank_of_opens {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (W : X.Opens)
     (x : W.toScheme) (n : ℕ)
-    (h : FreeAtPointOfRank ((Scheme.Modules.pullback W.ι).obj F) x n) :
+    (h : FreeAtPointOfRank ((AlgebraicGeometry.Scheme.Modules.pullback W.ι).obj F) x n) :
     FreeAtPointOfRank F (W.ι x) n := by
   obtain ⟨U, hxU, hU⟩ := h
-  refine ⟨W.ι ''ᵁ U, (Scheme.Hom.apply_mem_image_iff W.ι).mpr hxU, ?_⟩
+  refine ⟨W.ι ''ᵁ U, (AlgebraicGeometry.Scheme.Hom.apply_mem_image_iff W.ι).mpr hxU, ?_⟩
   refine invertibleRank_pullback_comp F n (a := (W.ι.isoImage U).inv) (b := U.ι ≫ W.ι)
     (d := (W.ι ''ᵁ U).ι) ?_
-    (invertibleRank_of_moduleIso ((Scheme.Modules.pullbackComp U.ι W.ι).app F) n hU)
-  rw [← Scheme.Hom.isoImage_hom_ι]
+    (invertibleRank_of_moduleIso ((AlgebraicGeometry.Scheme.Modules.pullbackComp U.ι W.ι).app F) n hU)
+  rw [← AlgebraicGeometry.Scheme.Hom.isoImage_hom_ι]
   simp
 
 end AlgebraicGeometry
 
 end
+end Stacks

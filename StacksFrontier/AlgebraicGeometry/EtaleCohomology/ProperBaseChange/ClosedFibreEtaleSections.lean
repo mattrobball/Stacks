@@ -169,11 +169,11 @@ morphism.  Then the only open of `X` containing the closed fibre `f ⁻¹' V(I)`
 The complement of such an open is closed with closed image in `Spec A`, and a nonempty closed
 subset of `Spec A` meets `V(I)` because `I` lies in the Jacobson radical of `A`
 ([Stacks, Tag 09XD]);  a point of the complement over `V(I)` would then lie in the open. -/
-public theorem eq_top_of_preimage_zeroLocus_subset_of_henselianPair (hI : HenselianPair A I)
+public theorem _root_.Stacks.AlgebraicGeometry.eq_top_of_preimage_zeroLocus_subset_of_henselianPair (hI : Stacks.HenselianPair A I)
     {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A)) (hf : IsClosedMap f.base) {U : X.Opens}
     (hU : f ⁻¹' PrimeSpectrum.zeroLocus (I : Set A) ⊆ (U : Set X.carrier)) : U = ⊤ :=
   top_le_iff.mp fun x _ ↦
-    subset_of_isClosed_of_forall_mem_zeroLocus I hI f hf isClosed_univ U.isOpen
+    Stacks.AlgebraicGeometry.subset_of_isClosed_of_forall_mem_zeroLocus I hI f hf isClosed_univ U.isOpen
       (fun _ hx _ ↦ hU hx) (Set.mem_univ x)
 
 /-- **Over a henselian pair there is no room outside the closed fibre, for the closed fibre as a
@@ -181,15 +181,15 @@ fibre product.**  The version of
 `AlgebraicGeometry.eq_top_of_preimage_zeroLocus_subset_of_henselianPair` phrased for the image of
 the closed immersion `X ×_{Spec A} Spec (A ⧸ I) ⟶ X`, which is the presentation of the closed
 fibre used by [Stacks, Tag 0A0B] and [Stacks, Tag 0A0C]. -/
-public theorem eq_top_of_range_closedFibre_subset_of_henselianPair (hI : HenselianPair A I)
+public theorem _root_.Stacks.AlgebraicGeometry.eq_top_of_range_closedFibre_subset_of_henselianPair (hI : Stacks.HenselianPair A I)
     {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A)) (hf : IsClosedMap f.base) (U : X.Opens)
     (hU : Set.range (pullback.fst f
         (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))).base ⊆ (U : Set X.carrier)) :
     U = ⊤ := by
-  refine eq_top_of_preimage_zeroLocus_subset_of_henselianPair I hI f hf ?_
+  refine Stacks.AlgebraicGeometry.eq_top_of_preimage_zeroLocus_subset_of_henselianPair I hI f hf ?_
   rw [show f ⁻¹' PrimeSpectrum.zeroLocus (I : Set A)
       = Set.range (pullback.fst f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))).base from
-    by rw [Scheme.Pullback.range_fst, range_spec_map_quotient_mk I]]
+    by rw [Scheme.Pullback.range_fst, Stacks.AlgebraicGeometry.range_spec_map_quotient_mk I]]
   exact hU
 
 end AlgebraicGeometry
@@ -217,7 +217,7 @@ public theorem injective_smallEtaleGlobalSectionPullback_closedFibre_of_henselia
     Function.Injective (smallEtaleGlobalSectionPullback.{u, v}
       (pullback.fst f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))) g F) :=
   injective_smallEtaleGlobalSectionPullback_of_eq_top.{u, v} _ g F
-    (eq_top_of_range_closedFibre_subset_of_henselianPair I hI f f.isClosedMap)
+    (AlgebraicGeometry.eq_top_of_range_closedFibre_subset_of_henselianPair I hI f f.isClosedMap)
 
 /-- **The injectivity half of [Stacks, Tag 0A0C].**  Let `(A, I)` be a henselian pair and let
 `f : X ⟶ Spec A` be proper.  The comparison map from global sections of a sheaf of sets on the
@@ -232,7 +232,7 @@ public theorem injective_smallEtaleGlobalSectionsMapAt_closedFibre_of_henselianP
     Function.Injective (smallEtaleGlobalSectionsMapAt.{u, v}
       (pullback.fst f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))) g F) :=
   injective_smallEtaleGlobalSectionsMapAt_of_eq_top.{u, v} _ g F
-    (eq_top_of_range_closedFibre_subset_of_henselianPair I hI f f.isClosedMap)
+    (AlgebraicGeometry.eq_top_of_range_closedFibre_subset_of_henselianPair I hI f f.isClosedMap)
 
 /-- **The injectivity half of [Stacks, Tag 0A0C], for the canonical comparison.**  For a
 henselian pair `(A, I)` and a proper `f : X ⟶ Spec A`, the component at `F` of

@@ -90,7 +90,7 @@ local instance hypercoverCochainInt_preservesZeroMorphisms :
 private lemma exact_sections_of_isWeaklyContractible
     [Small.{v} C] [HasSheafify J.toGrothendieck (Type v)]
     [HasSheafify J.toGrothendieck AddCommGrpCat.{max u v w}]
-    (hU : J.toGrothendieck.IsWeaklyContractible U) :
+    (hU : (GrothendieckTopology.IsWeaklyContractible J.toGrothendieck U)) :
     exactFunctor (Sheaf J.toGrothendieck AddCommGrpCat.{max u v w}) AddCommGrpCat.{max u v w}
       (sheafSectionsFunctor J U) :=
   Stacks.WeaklyContractible.exact_sheafSections_of_isWeaklyContractible J.toGrothendieck U
@@ -130,7 +130,7 @@ public lemma quasiIso_total_map_of_bounded
 
 section AbelianComparison
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
@@ -278,7 +278,7 @@ end AbelianComparison
 /-- The complex of free abelian sheaves attached to a simplicial formal coproduct over `U`. -/
 private abbrev freeHypercoverComplex
     [HasSheafify J.toGrothendieck AddCommGrpCat.{max u v w}] :=
-  (_root_.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor
+  (CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor
     J.toGrothendieck).obj (SectionsOver.associatedSimplicialPresheaf.{w} K)
 
 /-- **[Stacks, Tag 01GX]**: the `Hom(-, F)` complex of the complex of free abelian sheaves of `K`
@@ -503,7 +503,7 @@ private lemma exact_hypercoverDegree
     [HasSheafify J.toGrothendieck AddCommGrpCat.{max u v w}]
     (n : ℕ)
     (hweak : ∀ i : (K.obj (op ⦋n⦌)).I,
-      J.toGrothendieck.IsWeaklyContractible ((K.obj (op ⦋n⦌)).obj i).left) :
+      (GrothendieckTopology.IsWeaklyContractible J.toGrothendieck ((K.obj (op ⦋n⦌)).obj i).left)) :
     exactFunctor _ _ (hypercoverCochainIntFunctor J U K ⋙
       HomologicalComplex.eval _ (up ℤ) n) := by
   let : AB4StarOfSize.{w} AddCommGrpCat.{max u v w} := AB4StarOfSize_shrink _
@@ -575,7 +575,7 @@ private lemma quasiIso_hypercoverTotalMap
     [Small.{v} C] [HasSheafify J.toGrothendieck (Type v)]
     [HasSheafify J.toGrothendieck AddCommGrpCat.{max u v w}]
     (hweak : ∀ n : ℕ, ∀ i : (K.obj (op ⦋n⦌)).I,
-      J.toGrothendieck.IsWeaklyContractible ((K.obj (op ⦋n⦌)).obj i).left)
+      (GrothendieckTopology.IsWeaklyContractible J.toGrothendieck ((K.obj (op ⦋n⦌)).obj i).left))
     {E E' : CochainComplex.Plus (Sheaf J.toGrothendieck AddCommGrpCat.{max u v w})}
     (f : E ⟶ E') [QuasiIso f.hom] (n : ℤ) [E.obj.IsStrictlyGE n] [E'.obj.IsStrictlyGE n] :
     QuasiIso (hypercoverTotalMap J U K f) := by
@@ -691,7 +691,7 @@ public noncomputable def derivedSectionsIsoHypercoverTotalComplex
     [EnoughInjectives (Sheaf J.toGrothendieck AddCommGrpCat.{max u v w})]
     (hK : IsHypercovering J K)
     (hweak : ∀ n : ℕ, ∀ i : (K.obj (op ⦋n⦌)).I,
-      J.toGrothendieck.IsWeaklyContractible ((K.obj (op ⦋n⦌)).obj i).left)
+      (GrothendieckTopology.IsWeaklyContractible J.toGrothendieck ((K.obj (op ⦋n⦌)).obj i).left))
     (E : CochainComplex.Plus (Sheaf J.toGrothendieck AddCommGrpCat.{max u v w})) :
     DerivedCategory.Plus.ι.obj
       ((sheafSectionsFunctor J U).rightDerivedFunctorPlus.obj
@@ -891,7 +891,7 @@ private abbrev freeHypercoverComplexMap
     [HasSheafify J.toGrothendieck AddCommGrpCat.{max u v w}]
     {L : SimplicialObject (FormalCoproduct.{w} (Over U))} (ρ : L ⟶ K) :
     freeHypercoverComplex J U L ⟶ freeHypercoverComplex J U K :=
-  (_root_.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor
+  (CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor
     J.toGrothendieck).map
     (((_root_.CategoryTheory.SimplicialObject.whiskering _ _).obj
       (associatedPresheafFunctorOver.{w} (X := U))).map ρ)

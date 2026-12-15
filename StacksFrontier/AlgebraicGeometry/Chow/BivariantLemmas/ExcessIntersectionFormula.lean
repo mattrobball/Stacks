@@ -129,9 +129,9 @@ theorem VirtualNormalBundle.isFiniteLocallyFreeOfRank_excessNormalSheaf_of_add {
 /-- The base change of a virtual normal sheaf of constant rank has the same constant rank. -/
 private instance isFiniteLocallyFreeOfRank_baseChange_bundle {Z X Z' Y : Scheme.{u}} {i : Z ⟶ X}
     [IsClosedImmersion i] (𝒩 : VirtualNormalBundle i) (m : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle m] {g : Y ⟶ X} {i' : Z' ⟶ Y}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle m] {g : Y ⟶ X} {i' : Z' ⟶ Y}
     [IsClosedImmersion i'] {g' : Z' ⟶ Z} (sq : IsPullback i' g' g i) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.baseChange i i' g' g sq).bundle m :=
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.baseChange i i' g' g sq).bundle m :=
   isFiniteLocallyFreeOfRank_modulePullback g' 𝒩.bundle m inferInstance
 
 section Reduction
@@ -139,12 +139,12 @@ section Reduction
 variable (C : ChowSituation.{u}) {Z X Z' Y : Scheme.{u}} (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ]
   (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (i : Z ⟶ X) [IsClosedImmersion i]
   (hi : i ≫ sX = sZ) (𝒩 : VirtualNormalBundle i) (m : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle m]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle m]
 
 /-- The identification `Z' ×_Y Y ≅ Z ×_X Y` of the base change of `Z' ⟶ Y` along `𝟙 Y` with the
 chosen fibre product, for a cartesian square `Z' = Z ×_X Y`. -/
 abbrev subschemeIdentityTestIso {i : Z ⟶ X} {g : Y ⟶ X} {i' : Z' ⟶ Y} {g' : Z' ⟶ Z}
-    (sq : IsPullback i' g' g i) : pullback i' (𝟙 Y) ⟶ pullback i g :=
+    (sq : IsPullback i' g' g i) : Limits.pullback i' (𝟙 Y) ⟶ Limits.pullback i g :=
   pullback.fst i' (𝟙 Y) ≫ sq.flip.isoPullback.hom
 
 /-- The morphism `subschemeIdentityTestIso sq : Z' ×_Y Y ⟶ Z ×_X Y` is an isomorphism. -/
@@ -193,7 +193,7 @@ theorem virtualNormalGysinClass_cap_eq_chowPushforwardOfIso_cap_id (g : Y ⟶ X)
     [LocallyOfFiniteType g] (i' : Z' ⟶ Y) [IsClosedImmersion i'] (g' : Z' ⟶ Z)
     (sq : IsPullback i' g' g i) (sZ' : Z' ⟶ C.S) [LocallyOfFiniteType sZ']
     (hi' : i' ≫ (g ≫ sX) = sZ') (k : ℤ) (α : chowGroup C (g ≫ sX) k) :
-    haveI : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.baseChange i i' g' g sq).bundle
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.baseChange i i' g' g sq).bundle
         m :=
       isFiniteLocallyFreeOfRank_modulePullback g' 𝒩.bundle m inferInstance
     (virtualNormalBundleClass C sZ sX i hi 𝒩 m).cap g k α =
@@ -219,7 +219,7 @@ section Vanishing
 variable (C : ChowSituation.{u}) {Z X Z' Y : Scheme.{u}} (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ]
   (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (i : Z ⟶ X) [IsClosedImmersion i]
   (hi : i ≫ sX = sZ) (𝒩 : VirtualNormalBundle i) (r : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
 
 /-- **Stacks 0FBM at vanishing excess.** Let `i : Z ⟶ X` be a closed immersion of schemes locally
 of finite type over the base with a virtual normal sheaf `𝒩` of constant rank `r`, and let
@@ -242,7 +242,7 @@ theorem virtualNormalBundleClass_cap_fundamentalChowClass {G : GysinSystem C}
     (g : Y ⟶ X) [LocallyOfFiniteType g] (i' : Z' ⟶ Y) [IsClosedImmersion i'] (g' : Z' ⟶ Z)
     (sq : IsPullback i' g' g i) (sZ' : Z' ⟶ C.S) [LocallyOfFiniteType sZ']
     (hi' : i' ≫ (g ≫ sX) = sZ') (hreg : IsRegularImmersion i')
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule i') r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule i') r]
     (n : ℤ) (hY : schemeDeltaDimension C (g ≫ sX) ≤ (n : EInt)) :
     c.cap g n (fundamentalChowClass C (g ≫ sX) n) =
       fundamentalChowClass C (pullback.fst i g ≫ sZ) (n - (r : ℤ)) := by
@@ -264,7 +264,7 @@ section Excess
 variable (C : ChowSituation.{u}) {Z X Z' Y : Scheme.{u}} (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ]
   (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (i : Z ⟶ X) [IsClosedImmersion i]
   (hi : i ≫ sX = sZ) (𝒩 : VirtualNormalBundle i) (r e : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle (r + e)]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle (r + e)]
 
 /-- **Stacks 0FBM at constant rank, the excess intersection formula.** Let `i : Z ⟶ X` be a
 closed immersion of schemes locally of finite type over the base with a virtual normal sheaf `𝒩` of
@@ -292,9 +292,9 @@ theorem virtualNormalBundleClass_cap_fundamentalChowClass_excess {G : GysinSyste
     (g : Y ⟶ X) [LocallyOfFiniteType g] (i' : Z' ⟶ Y) [IsClosedImmersion i'] (g' : Z' ⟶ Z)
     (sq : IsPullback i' g' g i) (sZ' : Z' ⟶ C.S) [LocallyOfFiniteType sZ']
     (hi' : i' ≫ (g ≫ sX) = sZ') (hreg : IsRegularImmersion i')
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule i') r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule i') r]
     (n : ℤ) (hY : schemeDeltaDimension C (g ≫ sX) ≤ (n : EInt)) :
-    haveI : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.baseChange i i' g' g sq).bundle
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.baseChange i i' g' g sq).bundle
         (r + e) :=
       isFiniteLocallyFreeOfRank_modulePullback g' 𝒩.bundle (r + e) inferInstance
     haveI := (𝒩.baseChange i i' g' g sq).isFiniteLocallyFreeOfRank_excessNormalSheaf_of_add r e
@@ -309,8 +309,8 @@ theorem virtualNormalBundleClass_cap_fundamentalChowClass_excess {G : GysinSyste
   set 𝒩' := 𝒩.baseChange i i' g' g sq
   set ℰ := 𝒩'.excessNormalSheaf
   set p := pullback.fst i' (𝟙 Y)
-  have hC : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (conormalModule i') :=
-    SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ r
+  have hC : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (conormalModule i') :=
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ r
   have hL := virtualNormalBundleClass_cap_eq_chernCap_comp C sZ' (g ≫ sX) i' hi' 𝒩'
     (VirtualNormalBundle.ofIsRegularImmersion i' hreg) r e ℰ 𝒩'.excessInclusion
     𝒩'.excessProjection (gysinSystemOfInvertible C) 𝒩'.excessInclusion_comp_excessProjection

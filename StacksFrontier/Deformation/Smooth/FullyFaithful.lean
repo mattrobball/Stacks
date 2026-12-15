@@ -58,7 +58,8 @@ universes.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe uι u v w v₁ u₁ v₂ u₂ v₃ u₃
 
@@ -122,3 +123,4 @@ public theorem essSurj_of_isSmooth
     ⟨eG.functor.preimageIso (eqToIso (Subsingleton.elim _ _))⟩⟩⟩
 
 end Deformation
+end Stacks

@@ -105,15 +105,17 @@ begin with `Stacks`, so the relative name resolves to the root class.
 * [Stacks Project, Tag 0BEM](https://stacks.math.columbia.edu/tag/0BEM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
   (T : ℕ → X.Modules)
 
 /-! ### A power of a twist is a resolving module -/
@@ -127,13 +129,13 @@ finite-dimensional in every degree — which is the hypothesis
 Coherence of the power is `SheafOfModules.isCoherent_biprodPow` and finite dimensionality of its
 cohomology is `finiteDimensional_cohomologyOverField_biprodPow`; there is no hypothesis on `f`. -/
 theorem exists_isCoherent_and_forall_finiteDimensional_and_epi_of_epi_biprodPow
-    (hTcoh : ∀ d : ℕ, SheafOfModules.IsCoherent (T d))
+    (hTcoh : ∀ d : ℕ, Root.SheafOfModules.IsCoherent (T d))
     (hTfin : ∀ d n : ℕ, FiniteDimensional k (cohomologyOverField k f (T d) n))
-    (G : X.Modules) (hG : ∃ d r : ℕ, ∃ φ : (T d).biprodPow r ⟶ G, Epi φ) :
-    ∃ E : X.Modules, SheafOfModules.IsCoherent E ∧
+    (G : X.Modules) (hG : ∃ d r : ℕ, ∃ φ : (AlgebraicGeometry.Scheme.Modules.biprodPow (T d) r) ⟶ G, Epi φ) :
+    ∃ E : X.Modules, Root.SheafOfModules.IsCoherent E ∧
       (∀ n : ℕ, FiniteDimensional k (cohomologyOverField k f E n)) ∧ ∃ φ : E ⟶ G, Epi φ := by
   obtain ⟨d, r, φ, hφ⟩ := hG
-  exact ⟨(T d).biprodPow r, SheafOfModules.isCoherent_biprodPow (T d) (hTcoh d) r,
+  exact ⟨(AlgebraicGeometry.Scheme.Modules.biprodPow (T d) r), SheafOfModules.isCoherent_biprodPow (T d) (hTcoh d) r,
     fun n => finiteDimensional_cohomologyOverField_biprodPow k f (T d) r n (hTfin d n), φ, hφ⟩
 
 /-! ### The descending induction on a family of twists -/
@@ -141,11 +143,11 @@ theorem exists_isCoherent_and_forall_finiteDimensional_and_epi_of_epi_biprodPow
 /-- Every coherent module is a quotient of a coherent module with finite-dimensional cohomology,
 given that it is a quotient of a power of a member of the family. -/
 private theorem exists_resolving_of_epi_biprodPow
-    (hTcoh : ∀ d : ℕ, SheafOfModules.IsCoherent (T d))
+    (hTcoh : ∀ d : ℕ, Root.SheafOfModules.IsCoherent (T d))
     (hTfin : ∀ d n : ℕ, FiniteDimensional k (cohomologyOverField k f (T d) n))
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∃ d r : ℕ, ∃ φ : (T d).biprodPow r ⟶ G, Epi φ) :
-    ∀ G : X.Modules, SheafOfModules.IsCoherent G → ∃ E : X.Modules, SheafOfModules.IsCoherent E ∧
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∃ d r : ℕ, ∃ φ : (AlgebraicGeometry.Scheme.Modules.biprodPow (T d) r) ⟶ G, Epi φ) :
+    ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G → ∃ E : X.Modules, Root.SheafOfModules.IsCoherent E ∧
       (∀ n : ℕ, FiniteDimensional k (cohomologyOverField k f E n)) ∧ ∃ φ : E ⟶ G, Epi φ :=
   fun G hG => exists_isCoherent_and_forall_finiteDimensional_and_epi_of_epi_biprodPow
     k f T hTcoh hTfin G (hgen G hG)
@@ -159,13 +161,13 @@ cohomology in every degree, and every coherent module is a quotient of a power o
 There is no hypothesis on `f`: properness enters only through `N`, which is discharged in
 `forall_finiteDimensional_cohomologyOverField_of_epi_biprodPow`. -/
 theorem forall_finiteDimensional_cohomologyOverField_of_epi_biprodPow_of_le (N : ℕ)
-    (hN : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (hN : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ n : ℕ, N ≤ n → FiniteDimensional k (cohomologyOverField k f G n))
-    (hTcoh : ∀ d : ℕ, SheafOfModules.IsCoherent (T d))
+    (hTcoh : ∀ d : ℕ, Root.SheafOfModules.IsCoherent (T d))
     (hTfin : ∀ d n : ℕ, FiniteDimensional k (cohomologyOverField k f (T d) n))
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∃ d r : ℕ, ∃ φ : (T d).biprodPow r ⟶ G, Epi φ) :
-    ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∃ d r : ℕ, ∃ φ : (AlgebraicGeometry.Scheme.Modules.biprodPow (T d) r) ⟶ G, Epi φ) :
+    ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ n : ℕ, FiniteDimensional k (cohomologyOverField k f G n) :=
   forall_finiteDimensional_cohomologyOverField_of_exists_epi_of_le k f N hN
     (exists_resolving_of_epi_biprodPow k f T hTcoh hTfin hgen)
@@ -181,19 +183,19 @@ On `ℙⁿ` the family is the twists `𝒪(-d)`: the first hypothesis is the Če
 vanishing degree is supplied by
 `exists_forall_finiteDimensional_cohomologyOverField_of_le_of_isProper`, which needs only
 properness, and a coherent module is quasi-coherent by [Stacks, Tag 01BW]. -/
-theorem forall_finiteDimensional_cohomologyOverField_of_epi_biprodPow [IsProper f]
-    (hTcoh : ∀ d : ℕ, SheafOfModules.IsCoherent (T d))
+theorem forall_finiteDimensional_cohomologyOverField_of_epi_biprodPow [AlgebraicGeometry.IsProper f]
+    (hTcoh : ∀ d : ℕ, Root.SheafOfModules.IsCoherent (T d))
     (hTfin : ∀ d n : ℕ, FiniteDimensional k (cohomologyOverField k f (T d) n))
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∃ d r : ℕ, ∃ φ : (T d).biprodPow r ⟶ G, Epi φ) :
-    ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∃ d r : ℕ, ∃ φ : (AlgebraicGeometry.Scheme.Modules.biprodPow (T d) r) ⟶ G, Epi φ) :
+    ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ n : ℕ, FiniteDimensional k (cohomologyOverField k f G n) :=
   forall_finiteDimensional_cohomologyOverField_of_exists_epi_of_isProper k f
     (exists_resolving_of_epi_biprodPow k f T hTcoh hTfin hgen)
 
 /-! ### Transport to a closed subscheme -/
 
-variable {Z : Scheme.{u}}
+variable {Z : AlgebraicGeometry.Scheme.{u}}
 
 /-- **[Stacks, Tag 02O6] over a field for a closed subscheme of a proper scheme carrying a family
 of twists.** A proper scheme over a field need not be projective, so the family cannot in general
@@ -205,13 +207,13 @@ every degree, over the structure morphism `g` presented as the composite.
 `Spec k` is not terminal in the category of schemes, so the factorisation `i ≫ f = g` is a
 hypothesis and not automatic. -/
 theorem forall_finiteDimensional_cohomologyOverField_of_isClosedImmersion_of_twists
-    [IsLocallyNoetherian X] [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i]
-    (g : Z ⟶ Spec (.of k)) (hg : i ≫ f = g)
-    (hTcoh : ∀ d : ℕ, SheafOfModules.IsCoherent (T d))
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
+    (g : Z ⟶ AlgebraicGeometry.Spec (.of k)) (hg : i ≫ f = g)
+    (hTcoh : ∀ d : ℕ, Root.SheafOfModules.IsCoherent (T d))
     (hTfin : ∀ d n : ℕ, FiniteDimensional k (cohomologyOverField k f (T d) n))
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∃ d r : ℕ, ∃ φ : (T d).biprodPow r ⟶ G, Epi φ) :
-    ∀ G : Z.Modules, SheafOfModules.IsCoherent G →
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∃ d r : ℕ, ∃ φ : (AlgebraicGeometry.Scheme.Modules.biprodPow (T d) r) ⟶ G, Epi φ) :
+    ∀ G : Z.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ n : ℕ, FiniteDimensional k (cohomologyOverField k g G n) :=
   forall_finiteDimensional_cohomologyOverField_of_isClosedImmersion_of_exists_epi_of_eq k f i g hg
     (exists_resolving_of_epi_biprodPow k f T hTcoh hTfin hgen)
@@ -232,15 +234,15 @@ closure, and the structure sheaf of a locally Noetherian scheme is coherent by
 That local-Noetherianness theorem is deliberately not an instance — its source is determined
 only by the morphism `i` — so it is applied by name. -/
 theorem forall_finiteDimensional_cohomologyOverField_unit_of_isClosedImmersion_of_twists
-    [IsLocallyNoetherian X] [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i]
-    (g : Z ⟶ Spec (.of k)) (hg : i ≫ f = g)
-    (hTcoh : ∀ d : ℕ, SheafOfModules.IsCoherent (T d))
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
+    (g : Z ⟶ AlgebraicGeometry.Spec (.of k)) (hg : i ≫ f = g)
+    (hTcoh : ∀ d : ℕ, Root.SheafOfModules.IsCoherent (T d))
     (hTfin : ∀ d n : ℕ, FiniteDimensional k (cohomologyOverField k f (T d) n))
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∃ d r : ℕ, ∃ φ : (T d).biprodPow r ⟶ G, Epi φ) :
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∃ d r : ℕ, ∃ φ : (AlgebraicGeometry.Scheme.Modules.biprodPow (T d) r) ⟶ G, Epi φ) :
     ∀ n : ℕ,
       FiniteDimensional k (cohomologyOverField k g (SheafOfModules.unit Z.ringCatSheaf) n) :=
-  have : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+  have : AlgebraicGeometry.IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
   forall_finiteDimensional_cohomologyOverField_of_isClosedImmersion_of_twists k f T i g hg
     hTcoh hTfin hgen (SheafOfModules.unit Z.ringCatSheaf) inferInstance
 
@@ -258,17 +260,17 @@ the scheme carries a family of twists in the sense of
 [Stacks, Tag 02O6] as its one remaining hypothesis; this discharges it. The two families are
 independent: `𝓛` is the tuple of invertible modules the tag twists by, and `𝒯` is the family that
 resolves coherent modules. -/
-theorem exists_eulerPolynomial_twistedSheaf_of_epi_biprodPow [IsProper f]
+theorem exists_eulerPolynomial_twistedSheaf_of_epi_biprodPow [AlgebraicGeometry.IsProper f]
     (L : Fin r → X.Modules)
     [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
-    (hTcoh : ∀ d : ℕ, SheafOfModules.IsCoherent (T d))
+    (hTcoh : ∀ d : ℕ, Root.SheafOfModules.IsCoherent (T d))
     (hTfin : ∀ d n : ℕ, FiniteDimensional k (cohomologyOverField k f (T d) n))
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∃ d s : ℕ, ∃ φ : (T d).biprodPow s ⟶ G, Epi φ)
-    (F : X.Modules) (hF : SheafOfModules.IsCoherent F) :
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∃ d s : ℕ, ∃ φ : (AlgebraicGeometry.Scheme.Modules.biprodPow (T d) s) ⟶ G, Epi φ)
+    (F : X.Modules) (hF : Root.SheafOfModules.IsCoherent F) :
     ∃ P : MvPolynomial (Fin r) ℚ,
       (P = 0 ∨ (P.totalDegree : WithBot ℕ∞) ≤
-        topologicalKrullDim (_root_.SheafOfModules.supp F)) ∧
+        topologicalKrullDim (SheafOfModules.supp F)) ∧
       ∀ n : Fin r → ℤ, MvPolynomial.eval (fun j => (n j : ℚ)) P
         = (@eulerCharacteristic k _ X f _ (twistedSheaf F L n)
             (@twistedSheaf_isCoherent X r F L _ hF n) : ℚ) :=
@@ -283,18 +285,18 @@ Properness of `g` is a hypothesis rather than a consequence: a closed immersion 
 scheme is proper, but the factorisation `i ≫ f = g` is itself a hypothesis here, since `Spec k` is
 not terminal in the category of schemes. -/
 theorem exists_eulerPolynomial_twistedSheaf_of_isClosedImmersion_of_twists
-    [IsLocallyNoetherian X] [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i]
-    (g : Z ⟶ Spec (.of k)) (hg : i ≫ f = g) [IsProper g]
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
+    (g : Z ⟶ AlgebraicGeometry.Spec (.of k)) (hg : i ≫ f = g) [AlgebraicGeometry.IsProper g]
     (M : Fin r → Z.Modules)
     [∀ j, SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property (M j)]
-    (hTcoh : ∀ d : ℕ, SheafOfModules.IsCoherent (T d))
+    (hTcoh : ∀ d : ℕ, Root.SheafOfModules.IsCoherent (T d))
     (hTfin : ∀ d n : ℕ, FiniteDimensional k (cohomologyOverField k f (T d) n))
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∃ d s : ℕ, ∃ φ : (T d).biprodPow s ⟶ G, Epi φ)
-    (F : Z.Modules) (hF : SheafOfModules.IsCoherent F) :
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
+      ∃ d s : ℕ, ∃ φ : (AlgebraicGeometry.Scheme.Modules.biprodPow (T d) s) ⟶ G, Epi φ)
+    (F : Z.Modules) (hF : Root.SheafOfModules.IsCoherent F) :
     ∃ P : MvPolynomial (Fin r) ℚ,
       (P = 0 ∨ (P.totalDegree : WithBot ℕ∞) ≤
-        topologicalKrullDim (_root_.SheafOfModules.supp F)) ∧
+        topologicalKrullDim (SheafOfModules.supp F)) ∧
       ∀ n : Fin r → ℤ, MvPolynomial.eval (fun j => (n j : ℚ)) P
         = (@eulerCharacteristic k _ Z g _ (twistedSheaf F M n)
             (@twistedSheaf_isCoherent Z r F M _ hF n) : ℚ) :=
@@ -305,3 +307,4 @@ theorem exists_eulerPolynomial_twistedSheaf_of_isClosedImmersion_of_twists
 end AlgebraicGeometry
 
 end
+end Stacks

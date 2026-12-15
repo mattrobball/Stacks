@@ -110,10 +110,10 @@ def locallyConstantCoinductionEquiv (W : Type u) [TopologicalSpace W]
 /-- **The sheaf of locally constant maps into a coinduced module is the coinduced sheaf of
 locally constant maps.** -/
 def locallyConstantMapsCoinductionIso (X : Scheme.{u}) (N₀ : ModuleCat.{u + 1} k₀) :
-    smallEtaleLocallyConstantMapsModuleSheaf.{u, 0} (MonoidAlgebra k₀ G) X
+    AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, 0} (MonoidAlgebra k₀ G) X
         ((groupRingCoinduction k₀ G).obj N₀) ≅
       (etaleModuleCoinduction k₀ G X).obj
-        (smallEtaleLocallyConstantMapsModuleSheaf.{u, 0} k₀ X N₀) :=
+        (AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, 0} k₀ X N₀) :=
   (fullyFaithfulSheafToPresheaf _ _).preimageIso
     (NatIso.ofComponents
       (fun T => (locallyConstantCoinductionEquiv k₀ G T.unop.left N₀).toModuleIso)
@@ -131,8 +131,8 @@ variable {Λ : Type} [Ring Λ] {X : Scheme.{u}}
 `U`. -/
 def smallEtaleToSlice (U : X.Etale) [Etale U.hom] : U.left.Etale ⥤ Over U where
   obj V := Over.mk (MorphismProperty.Over.homMk V.hom rfl trivial :
-    (Scheme.Etale.smallEtaleCompose U.hom).obj V ⟶ U)
-  map g := Over.homMk ((Scheme.Etale.smallEtaleCompose U.hom).map g) (by
+    (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose U.hom).obj V ⟶ U)
+  map g := Over.homMk ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose U.hom).map g) (by
     apply MorphismProperty.Over.Hom.ext
     exact MorphismProperty.Over.w g)
 
@@ -158,9 +158,9 @@ end Restriction
 /-- **Locally constant maps into a flat `ℤ/ℓᴹ`-module form a flat sheaf.** -/
 theorem powExact_locallyConstantMaps {ℓ M : ℕ} [Fact ℓ.Prime] (X : Scheme.{u})
     (N₀ : ModuleCat.{u + 1} (ZMod (ℓ ^ M))) (h : IsPowExact ℓ M N₀) :
-    PowExact ℓ M (smallEtaleLocallyConstantMapsModuleSheaf.{u, 0} (ZMod (ℓ ^ M)) X N₀) := by
+    CategoryTheory.Abelian.PowExact ℓ M (AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, 0} (ZMod (ℓ ^ M)) X N₀) := by
   classical
-  refine powExact_of_exact (etaleModules_pow_nsmul_id _) (fun a ha => ?_)
+  refine CategoryTheory.Abelian.powExact_of_exact (etaleModules_pow_nsmul_id _) (fun a ha => ?_)
   refine shortComplex_exact_of_sections _ (fun U x hx => ?_)
   let s : N₀ → N₀ := fun c => if hc : ℓ ^ a • c = 0 then Classical.choose (h a ha c hc) else 0
   let x' : LocallyConstant U.unop.left N₀ := x
@@ -224,7 +224,7 @@ section Twist
 variable (ℓ M : ℕ) [Fact ℓ.Prime] (G : Type) [Group G] [Fintype G] (Λ : Type) [CommRing Λ]
   [Algebra (ZMod (ℓ ^ M)) Λ] (E : Type (u + 1)) [AddCommGroup E] [Module Λ E]
   [Module (ZMod (ℓ ^ M)) E] [IsScalarTower (ZMod (ℓ ^ M)) Λ E] (ρ : Representation Λ G E)
-  [Finite E] {X : Scheme.{u}} {H : Type*} [Group H] (C : EtaleGaloisCovering X H)
+  [Finite E] {X : Scheme.{u}} {H : Type*} [Group H] (C : AlgebraicGeometry.EtaleGaloisCovering X H)
 
 /-- Locally constant maps into isomorphic modules. -/
 def locallyConstantCongrRight {R : Type*} [Ring R] {W N N' : Type*} [TopologicalSpace W]
@@ -245,28 +245,28 @@ theorem rightAcyclic_twistFunctor_descentSheaf [Finite G] (N : Type (u + 1)) [Ad
     (ρ' : H →* Module.End (MonoidAlgebra (ZMod (ℓ ^ M)) G) N)
     (N₀ : ModuleCat.{u + 1} (ZMod (ℓ ^ M))) (hN₀ : IsPowExact ℓ M N₀)
     (eN : N ≃ₗ[MonoidAlgebra (ZMod (ℓ ^ M)) G] (groupRingCoinduction (ZMod (ℓ ^ M)) G).obj N₀) :
-    (sheafCompose X.smallEtaleTopology (twistFunctor (ZMod (ℓ ^ M)) G Λ E ρ)).rightAcyclic
-      (EtaleGaloisCovering.descentSheaf.{u, 0, _, 0} C (MonoidAlgebra (ZMod (ℓ ^ M)) G) N ρ') := by
+    (CategoryTheory.Functor.rightAcyclic (sheafCompose X.smallEtaleTopology (twistFunctor (ZMod (ℓ ^ M)) G Λ E ρ))
+      (AlgebraicGeometry.EtaleGaloisCovering.descentSheaf.{u, 0, _, 0} C (MonoidAlgebra (ZMod (ℓ ^ M)) G) N ρ')) := by
   have := Fintype.ofFinite G
   have : Etale C.cover.hom := C.cover.prop
   let R := MonoidAlgebra (ZMod (ℓ ^ M)) G
-  let J := smallEtaleLocallyConstantMapsModuleSheaf.{u, 0} (ZMod (ℓ ^ M)) X N₀
-  let eL : smallEtaleLocallyConstantMapsModuleSheaf.{u, 0} R X (ModuleCat.of R N) ≅
+  let J := AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, 0} (ZMod (ℓ ^ M)) X N₀
+  let eL : AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, 0} R X (ModuleCat.of R N) ≅
       (etaleModuleCoinduction (ZMod (ℓ ^ M)) G X).obj J :=
     ((fullyFaithfulSheafToPresheaf _ _).preimageIso
       (NatIso.ofComponents (fun T => (locallyConstantCongrRight (W := T.unop.left) eN).toModuleIso)
         (fun _ => rfl)) :
-        smallEtaleLocallyConstantMapsModuleSheaf.{u, 0} R X (ModuleCat.of R N) ≅
-          smallEtaleLocallyConstantMapsModuleSheaf.{u, 0} R X
+        AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, 0} R X (ModuleCat.of R N) ≅
+          AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, 0} R X
             ((groupRingCoinduction (ZMod (ℓ ^ M)) G).obj N₀)) ≪≫
       locallyConstantMapsCoinductionIso (ZMod (ℓ ^ M)) G X N₀
   let e : (etaleModuleInverseImage.{u, 0} R C.cover.hom).obj
-        (EtaleGaloisCovering.descentSheaf.{u, 0, _, 0} C R N ρ') ≅
+        (AlgebraicGeometry.EtaleGaloisCovering.descentSheaf.{u, 0, _, 0} C R N ρ') ≅
       (etaleModuleInverseImage.{u, 0} R C.cover.hom).obj
         ((etaleModuleCoinduction (ZMod (ℓ ^ M)) G X).obj J) :=
     (etaleModuleInverseImageRestrictionIso.{u, 0} R C.cover.hom).app _ ≪≫
       etaleModuleRestrictionIsoOfOverPullbackIso C.cover
-        (EtaleGaloisCovering.restrictIso.{u, 0, _, 0} C R N ρ' ≪≫
+        (AlgebraicGeometry.EtaleGaloisCovering.restrictIso.{u, 0, _, 0} C R N ρ' ≪≫
           (X.smallEtaleTopology.overPullback (ModuleCat.{u + 1} R) C.cover).mapIso eL) ≪≫
       ((etaleModuleInverseImageRestrictionIso.{u, 0} R C.cover.hom).app _).symm
   refine rightAcyclic_twistFunctor_of_inverseImage ℓ M G Λ E ρ C.cover.hom _ ?_
@@ -281,9 +281,9 @@ group ring. -/
 theorem rightAcyclic_twistFunctor_descentSheaf_groupRing [Finite G]
     (ρ' : H →* Module.End (MonoidAlgebra (ZMod (ℓ ^ M)) G)
       (ULift.{u + 1} (MonoidAlgebra (ZMod (ℓ ^ M)) G))) :
-    (sheafCompose X.smallEtaleTopology (twistFunctor (ZMod (ℓ ^ M)) G Λ E ρ)).rightAcyclic
-      (EtaleGaloisCovering.descentSheaf.{u, 0, _, 0} C (MonoidAlgebra (ZMod (ℓ ^ M)) G)
-        (ULift.{u + 1} (MonoidAlgebra (ZMod (ℓ ^ M)) G)) ρ') :=
+    (CategoryTheory.Functor.rightAcyclic (sheafCompose X.smallEtaleTopology (twistFunctor (ZMod (ℓ ^ M)) G Λ E ρ))
+      (AlgebraicGeometry.EtaleGaloisCovering.descentSheaf.{u, 0, _, 0} C (MonoidAlgebra (ZMod (ℓ ^ M)) G)
+        (ULift.{u + 1} (MonoidAlgebra (ZMod (ℓ ^ M)) G)) ρ')) :=
   have := Fintype.ofFinite G
   rightAcyclic_twistFunctor_descentSheaf ℓ M G Λ E ρ C _ ρ' _
     (IsPowExact.of_addEquiv AddEquiv.ulift.symm (isPowExact_of_baer baer_self))
@@ -293,8 +293,8 @@ theorem rightAcyclic_twistFunctor_descentSheaf_groupRing [Finite G]
 is. -/
 theorem rightAcyclic_singleFunctor_obj_X {C D : Type*} [Category* C] [Category* D] [Abelian C]
     [Abelian D] [HasDerivedCategory C] [HasDerivedCategory D] [EnoughInjectives C] (F : C ⥤ D)
-    [F.Additive] [PreservesFiniteLimits F] {A : C} (hA : F.rightAcyclic A) (n : ℤ) :
-    F.rightAcyclic (((CochainComplex.singleFunctor C 0).obj A).X n) := by
+    [F.Additive] [PreservesFiniteLimits F] {A : C} (hA : (CategoryTheory.Functor.rightAcyclic F A)) (n : ℤ) :
+    (CategoryTheory.Functor.rightAcyclic F (((CochainComplex.singleFunctor C 0).obj A).X n)) := by
   by_cases hn : n = 0
   · subst hn
     exact Stacks.RightAcyclicProduct.rightAcyclic_of_iso F
@@ -307,10 +307,10 @@ omit [Fintype G] in
 theorem rightAcyclic_twistFunctor_single_descentSheaf_groupRing [Finite G]
     (ρ' : H →* Module.End (MonoidAlgebra (ZMod (ℓ ^ M)) G)
       (ULift.{u + 1} (MonoidAlgebra (ZMod (ℓ ^ M)) G))) (n : ℤ) :
-    (sheafCompose X.smallEtaleTopology (twistFunctor (ZMod (ℓ ^ M)) G Λ E ρ)).rightAcyclic
+    (CategoryTheory.Functor.rightAcyclic (sheafCompose X.smallEtaleTopology (twistFunctor (ZMod (ℓ ^ M)) G Λ E ρ))
       (((CochainComplex.singleFunctor _ 0).obj
-        (EtaleGaloisCovering.descentSheaf.{u, 0, _, 0} C (MonoidAlgebra (ZMod (ℓ ^ M)) G)
-          (ULift.{u + 1} (MonoidAlgebra (ZMod (ℓ ^ M)) G)) ρ')).X n) :=
+        (AlgebraicGeometry.EtaleGaloisCovering.descentSheaf.{u, 0, _, 0} C (MonoidAlgebra (ZMod (ℓ ^ M)) G)
+          (ULift.{u + 1} (MonoidAlgebra (ZMod (ℓ ^ M)) G)) ρ')).X n)) :=
   rightAcyclic_singleFunctor_obj_X _
     (rightAcyclic_twistFunctor_descentSheaf_groupRing ℓ M G Λ E ρ C ρ') n
 

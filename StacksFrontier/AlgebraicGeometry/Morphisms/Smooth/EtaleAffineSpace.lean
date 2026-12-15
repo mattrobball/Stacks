@@ -48,19 +48,21 @@ together with `AlgebraicGeometry.AffineSpace.isoOfIsAffine_inv_over`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of affine schemes whose map on global sections is standard smooth factors as an
 étale morphism to an affine space over the target followed by the projection. -/
 theorem exists_etale_affineSpace_of_isStandardSmooth
-    {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S)
+    {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S)
     (hf : f.appTop.hom.IsStandardSmooth) :
-    ∃ (d : ℕ) (π : X ⟶ AffineSpace (ULift.{u} (Fin d)) S),
-      Etale π ∧ π ≫ (AffineSpace (ULift.{u} (Fin d)) S ↘ S) = f := by
+    ∃ (d : ℕ) (π : X ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin d)) S),
+      AlgebraicGeometry.Etale π ∧ π ≫ (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin d)) S ↘ S) = f := by
   obtain ⟨d, g, hgC, hgE⟩ := hf.exists_etale_mvPolynomial
   set n := ULift.{u} (Fin d) with hn
   let ρ : MvPolynomial n Γ(S, ⊤) ≃ₐ[Γ(S, ⊤)] MvPolynomial (Fin d) Γ(S, ⊤) :=
@@ -74,21 +76,21 @@ theorem exists_etale_affineSpace_of_isStandardSmooth
     ext a
     simp [g', ρ]
   let φ : CommRingCat.of (MvPolynomial n Γ(S, ⊤)) ⟶ Γ(X, ⊤) := CommRingCat.ofHom g'
-  refine ⟨d, X.isoSpec.hom ≫ Spec.map φ ≫ (AffineSpace.isoOfIsAffine n S).inv, ?_, ?_⟩
-  · have : Etale (Spec.map φ) := HasRingHomProperty.Spec_iff (P := @Etale).mpr hg'E
+  refine ⟨d, X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map φ ≫ (AlgebraicGeometry.AffineSpace.isoOfIsAffine n S).inv, ?_, ?_⟩
+  · have : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map φ) := AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale).mpr hg'E
     infer_instance
   · have hC : CommRingCat.ofHom (MvPolynomial.C (σ := n) (R := Γ(S, ⊤))) ≫ φ = f.appTop :=
       CommRingCat.hom_ext hg'C
-    calc X.isoSpec.hom ≫ Spec.map φ ≫ (AffineSpace.isoOfIsAffine n S).inv ≫
-          (AffineSpace n S ↘ S)
-        = X.isoSpec.hom ≫ (Spec.map φ ≫ Spec.map (CommRingCat.ofHom MvPolynomial.C)) ≫
+    calc X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map φ ≫ (AlgebraicGeometry.AffineSpace.isoOfIsAffine n S).inv ≫
+          (AlgebraicGeometry.AffineSpace n S ↘ S)
+        = X.isoSpec.hom ≫ (AlgebraicGeometry.Spec.map φ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom MvPolynomial.C)) ≫
             S.isoSpec.inv := by
-          rw [AffineSpace.isoOfIsAffine_inv_over]; simp only [Category.assoc]
-      _ = X.isoSpec.hom ≫ Spec.map f.appTop ≫ S.isoSpec.inv := by
-          rw [← Spec.map_comp, hC]
+          rw [AlgebraicGeometry.AffineSpace.isoOfIsAffine_inv_over]; simp only [Category.assoc]
+      _ = X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map f.appTop ≫ S.isoSpec.inv := by
+          rw [← AlgebraicGeometry.Spec.map_comp, hC]
       _ = f := by
-          rw [← Category.assoc, Scheme.isoSpec_hom, ← Scheme.toSpecΓ_naturality]
-          simp [Scheme.isoSpec]
+          rw [← Category.assoc, AlgebraicGeometry.Scheme.isoSpec_hom, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality]
+          simp [AlgebraicGeometry.Scheme.isoSpec]
 
 /-- A morphism of schemes which is smooth at a point is, over any affine open neighbourhood `V`
 of the image of that point, étale-locally an affine space over `V`: there is an affine open
@@ -97,20 +99,21 @@ space over `V` commuting with the morphism. -/
 @[stacks 054L,
   stacks 039Q "smooth at a point is étale-locally an affine space",
   ega "IV 17.11.4" "smooth ⇒ étale/A^d"]
-theorem exists_affine_open_etale_affineSpace {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
-    (V : Y.Opens) (hV : IsAffineOpen V) (hxV : x ∈ f ⁻¹ᵁ V)
+theorem exists_affine_open_etale_affineSpace {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X)
+    (V : Y.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) (hxV : x ∈ f ⁻¹ᵁ V)
     (hf : InfinitesimalLifting.SmoothAt f x) :
-    ∃ (d : ℕ) (U : X.Opens) (_ : IsAffineOpen U) (_ : x ∈ U) (hUV : U ≤ f ⁻¹ᵁ V)
-      (π : U.toScheme ⟶ AffineSpace (ULift.{u} (Fin d)) V.toScheme),
-      Etale π ∧
-        π ≫ (AffineSpace (ULift.{u} (Fin d)) V.toScheme ↘ V.toScheme) =
+    ∃ (d : ℕ) (U : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U) (_ : x ∈ U) (hUV : U ≤ f ⁻¹ᵁ V)
+      (π : U.toScheme ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin d)) V.toScheme),
+      AlgebraicGeometry.Etale π ∧
+        π ≫ (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin d)) V.toScheme ↘ V.toScheme) =
           f.resLE V U hUV := by
   obtain ⟨U, hU, hxU, hUV, hstd⟩ :=
     (InfinitesimalLifting.smoothAt_iff_exists_affine_isStandardSmooth f x V hV hxV).mp hf
-  have : IsAffine U.toScheme := hU
-  have : IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
   obtain ⟨d, π, hπ, hcomp⟩ :=
     exists_etale_affineSpace_of_isStandardSmooth (f.resLE V U hUV) hstd
   exact ⟨d, U, hU, hxU, hUV, π, hπ, hcomp⟩
 
 end AlgebraicGeometry
+end Stacks

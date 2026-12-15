@@ -40,10 +40,11 @@ shared with `StacksFrontier.Homology.Perfect.Duality.TensorHom`.
 * [Stacks Project, Tag 0A66](https://stacks.math.columbia.edu/tag/0A66)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory CochainComplex CochainComplex.HomComplex
-  HomologicalComplex
+open _root_.CategoryTheory MonoidalCategory _root_.CochainComplex CochainComplex.HomComplex
+  _root_.HomologicalComplex
 
 universe u v w
 
@@ -96,12 +97,12 @@ variable {S : Type u} [CommRing S]
 set_option backward.isDefEq.respectTransparency false
 /-- The transpose of `f : A ⟶ Hom^•(P, M)`: the adjunction of [stacks 0A5Y]. -/
 noncomputable abbrev uncurryComplex
-    {A P M : CochainComplex (ModuleCat S) ℤ} (f : A ⟶ HomComplexR S P M) :
+    {A P M : CochainComplex (ModuleCat S) ℤ} (f : A ⟶ Stacks.CochainComplex.HomComplexR S P M) :
     A ⊗ P ⟶ M :=
   Stacks.HomComplex.MonoidalClosed.tensorHomEquiv A P M f
 
 theorem uncurryComplex_apply
-    {A P M : CochainComplex (ModuleCat S) ℤ} (f : A ⟶ HomComplexR S P M)
+    {A P M : CochainComplex (ModuleCat S) ℤ} (f : A ⟶ Stacks.CochainComplex.HomComplexR S P M)
     (r s t : ℤ) (h : r + s = t) (x : A.X r) (y : P.X s) :
     (uncurryComplex f).f t ((ιTensorObj A P r s t h).hom (x ⊗ₜ[S] y)) =
       (((f.f r).hom x).v s t (by omega)).hom y := by
@@ -119,7 +120,7 @@ theorem uncurryComplex_apply
   exact he.trans (hf (r + 0) rfl (by omega))
 
 private theorem transpose_uncurryComplex
-    {A P M : CochainComplex (ModuleCat S) ℤ} (f : A ⟶ HomComplexR S P M) :
+    {A P M : CochainComplex (ModuleCat S) ℤ} (f : A ⟶ Stacks.CochainComplex.HomComplexR S P M) :
     Stacks.HomComplex.TensorHomMap.Phi S A P ≫ Stacks.HomComplex.TensorHomMap.postcomp S P (A ⊗ P) M
       (uncurryComplex f) = f := by
   apply HomologicalComplex.Hom.ext
@@ -166,7 +167,7 @@ variable [HasDerivedCategory.{w} (ModuleCat.{u} S)]
 
 private theorem homEquiv_projective_model
     (A P M : CochainComplex (ModuleCat S) ℤ) (b : ℤ) [P.IsStrictlyLE b]
-    [∀ n, Module.Projective S (P.X n)] (hP : P.KFlat) (h : A ⊗ P ⟶ M) :
+    [∀ n, Module.Projective S (P.X n)] (hP : (Stacks.CochainComplex.KFlat P)) (h : A ⊗ P ⟶ M) :
     let D := derivedHomAdjunction (R := S)
     let p := projectiveHomComparison (R := S)
     D.homEquiv (DerivedCategory.Q.obj A) (DerivedCategory.Q.obj P) (DerivedCategory.Q.obj M)
@@ -195,7 +196,7 @@ private theorem homEquiv_projective_model
 
 theorem homEquiv_uncurryComplex
     (A P M : CochainComplex (ModuleCat S) ℤ) (b : ℤ) [P.IsStrictlyLE b]
-    [∀ n, Module.Projective S (P.X n)] (hP : P.KFlat) (f : A ⟶ HomComplexR S P M) :
+    [∀ n, Module.Projective S (P.X n)] (hP : (Stacks.CochainComplex.KFlat P)) (f : A ⟶ Stacks.CochainComplex.HomComplexR S P M) :
     let D := derivedHomAdjunction (R := S)
     let p := projectiveHomComparison (R := S)
     D.homEquiv (DerivedCategory.Q.obj A) (DerivedCategory.Q.obj P) (DerivedCategory.Q.obj M)
@@ -207,16 +208,16 @@ theorem homEquiv_uncurryComplex
 private theorem biduality_model_of_uncurry
     (P M : CochainComplex (ModuleCat S) ℤ) (b c : ℤ)
     [P.IsStrictlyLE b] [∀ n, Module.Projective S (P.X n)]
-    [(HomComplexR S P M).IsStrictlyLE c]
-    [∀ n, Module.Projective S ((HomComplexR S P M).X n)]
-    (hP : P.KFlat) (hE : (HomComplexR S P M).KFlat)
-    (f : P ⟶ HomComplexR S (HomComplexR S P M) M)
-    (hf : uncurryComplex f = (Model.complexSwap S P (HomComplexR S P M)).hom ≫
-      uncurryComplex (𝟙 (HomComplexR S P M))) :
+    [(Stacks.CochainComplex.HomComplexR S P M).IsStrictlyLE c]
+    [∀ n, Module.Projective S ((Stacks.CochainComplex.HomComplexR S P M).X n)]
+    (hP : (Stacks.CochainComplex.KFlat P)) (hE : (Stacks.CochainComplex.KFlat (Stacks.CochainComplex.HomComplexR S P M)))
+    (f : P ⟶ Stacks.CochainComplex.HomComplexR S (Stacks.CochainComplex.HomComplexR S P M) M)
+    (hf : uncurryComplex f = (Model.complexSwap S P (Stacks.CochainComplex.HomComplexR S P M)).hom ≫
+      uncurryComplex (𝟙 (Stacks.CochainComplex.HomComplexR S P M))) :
     let D := derivedHomAdjunction (R := S)
     let p := projectiveHomComparison (R := S)
     let α := (p.iso P M b).hom
-    DerivedCategory.Q.map f ≫ (p.iso (HomComplexR S P M) M c).inv ≫
+    DerivedCategory.Q.map f ≫ (p.iso (Stacks.CochainComplex.HomComplexR S P M) M c).inv ≫
       D.hom.map (α.op, 𝟙 (DerivedCategory.Q.obj M)) =
       (D.homEquiv (DerivedCategory.Q.obj P)
         (D.hom.obj (Opposite.op (DerivedCategory.Q.obj P), DerivedCategory.Q.obj M))
@@ -225,7 +226,7 @@ private theorem biduality_model_of_uncurry
             (D.hom.obj (Opposite.op (DerivedCategory.Q.obj P), DerivedCategory.Q.obj M))).hom ≫
             D.evaluation (DerivedCategory.Q.obj P) (DerivedCategory.Q.obj M)) := by
   intro D p α
-  let E := HomComplexR S P M
+  let E := Stacks.CochainComplex.HomComplexR S P M
   apply (D.homEquiv _ _ _).injective
   rw [AddEquiv.apply_symm_apply, ← Category.assoc, D.homEquiv_dinaturality,
     homEquiv_uncurryComplex P E M c hE f, hf, Functor.map_comp]
@@ -323,7 +324,7 @@ private theorem bidualityComplex_apply
     (((unitToEndComplex (R := R) ▷ P).f n).hom ((λ_ P).inv.f n x))).v
       (-n) 0 (by omega)).hom ψ = _
   rw [leftUnitor_inv_f_apply]
-  have ht := CochainComplex.ιTensorObj_whiskerRight (K := U) (L := HomComplexR S U U)
+  have ht := CochainComplex.ιTensorObj_whiskerRight (K := U) (L := Stacks.CochainComplex.HomComplexR S U U)
     (unitToEndComplex (R := R)) P 0 n n (zero_add n)
   have ht' := ConcreteCategory.congr_hom ht (one ⊗ₜ[S] x)
   simp only [ModuleCat.comp_apply] at ht'
@@ -356,8 +357,8 @@ private theorem uncurryComplex_bidualityComplex
     (P : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ) :
     uncurryComplex (bidualityComplex P) =
       (Model.complexSwap (ULift.{v} R) P
-        (HomComplexR (ULift.{v} R) P (unitComplex (R := R)))).hom ≫
-          uncurryComplex (𝟙 (HomComplexR (ULift.{v} R) P (unitComplex (R := R)))) := by
+        (Stacks.CochainComplex.HomComplexR (ULift.{v} R) P (unitComplex (R := R)))).hom ≫
+          uncurryComplex (𝟙 (Stacks.CochainComplex.HomComplexR (ULift.{v} R) P (unitComplex (R := R)))) := by
   apply HomologicalComplex.Hom.ext
   funext n
   by_cases hn : n = 0
@@ -393,7 +394,7 @@ private theorem biduality_representation
     [∀ n, Module.Finite (ULift.{v} R) (P.X n)]
     [∀ n, Module.Projective (ULift.{v} R) (P.X n)]
     (i : K ≅ DerivedCategory.Q.obj P) :
-    let E := HomComplexR (ULift.{v} R) P (unitComplex (R := R))
+    let E := Stacks.CochainComplex.HomComplexR (ULift.{v} R) P (unitComplex (R := R))
     let D := derivedHomData (R := R)
     let p := projectiveHomComparisonULift (R := R)
     let α := D.hom.map (i.inv.op, 𝟙 (unitObject (R := R))) ≫
@@ -413,8 +414,8 @@ private theorem biduality_representation
   have hEp : ∀ n, Module.Projective (ULift.{v} R) (E.X n) :=
     fun n => (homComplex_unit_finite_projective P n).2
   refine ⟨-b, -a, hEa, hEb, hEf, hEp, ?_⟩
-  have hP : P.KFlat := kFlatOfFlat P b
-  have hE : E.KFlat := kFlatOfFlat E (-a)
+  have hP : (Stacks.CochainComplex.KFlat P) := kFlatOfFlat P b
+  have hE : (Stacks.CochainComplex.KFlat E) := kFlatOfFlat E (-a)
   have hm := biduality_model_of_uncurry P (unitComplex (R := R)) b (-a) hP hE
     (bidualityComplex P) (uncurryComplex_bidualityComplex P)
   change DerivedCategory.Q.map (bidualityComplex P) ≫
@@ -455,7 +456,7 @@ private theorem bidualityComplex_isIso
     IsIso (bidualityComplex P) := by
   have hn (n : ℤ) : IsIso ((bidualityComplex P).f n) := by
     let S := ULift.{v} R
-    let E := HomComplexR S P (unitComplex (R := R))
+    let E := Stacks.CochainComplex.HomComplexR S P (unitComplex (R := R))
     obtain ⟨eP, heP⟩ := exists_cochainSingleEquiv P (-n) n (by omega)
     obtain ⟨eE, heE⟩ := exists_cochainSingleEquiv E n (-n) (by omega)
     let e := (Module.evalEquiv S (P.X n)).trans eP.dualMap
@@ -496,16 +497,16 @@ theorem biduality_isIso
   let α := D.hom.mapIso (i.symm.op.prod (Iso.refl (unitObject (R := R)))) ≪≫
     p.iso P (unitComplex (R := R)) b
   have : IsIso (show (Opposite.op (DerivedCategory.Q.obj
-      (HomComplexR (ULift.{v} R) P (unitComplex (R := R)))), unitObject (R := R)) ⟶
+      (Stacks.CochainComplex.HomComplexR (ULift.{v} R) P (unitComplex (R := R)))), unitObject (R := R)) ⟶
       (Opposite.op (derivedDual K), unitObject (R := R)) from
       (α.hom.op, 𝟙 (unitObject (R := R)))) :=
     (isIso_prod_iff _ _).mpr ⟨inferInstance, inferInstance⟩
   rw [← he]
   change IsIso (i.hom ≫ DerivedCategory.Q.map (bidualityComplex P) ≫
-    (p.iso (HomComplexR (ULift.{v} R) P (unitComplex (R := R)))
+    (p.iso (Stacks.CochainComplex.HomComplexR (ULift.{v} R) P (unitComplex (R := R)))
       (unitComplex (R := R)) bE).inv ≫
       D.hom.map (show (Opposite.op (DerivedCategory.Q.obj
-          (HomComplexR (ULift.{v} R) P (unitComplex (R := R)))), unitObject (R := R)) ⟶
+          (Stacks.CochainComplex.HomComplexR (ULift.{v} R) P (unitComplex (R := R)))), unitObject (R := R)) ⟶
           (Opposite.op (derivedDual K), unitObject (R := R)) from
         (α.hom.op, 𝟙 (unitObject (R := R)))))
   infer_instance
@@ -513,3 +514,4 @@ theorem biduality_isIso
 end StacksDraft.Perfect
 
 end
+end Stacks

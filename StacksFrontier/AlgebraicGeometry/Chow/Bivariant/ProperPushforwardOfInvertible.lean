@@ -211,7 +211,7 @@ theorem bivariantProperPushforwardOfInvertible_id (g : Y ⟶ Z) [LocallyOfFinite
   rw [bivariantProperPushforwardOfInvertible_cap, bivariantProperPushforwardCap_apply,
     BivariantClass.congrHom_cap]
   have hmor : (pullback.congrHom (Category.id_comp g).symm rfl).hom ≫
-      bivariantPushforwardBaseChange (𝟙 Y) g t = 𝟙 (pullback g t) := by
+      bivariantPushforwardBaseChange (𝟙 Y) g t = 𝟙 (Limits.pullback g t) := by
     refine pullback.hom_ext ?_ ?_ <;> simp
   refine (chowPush_chowPushforwardOfIso C _ _ _ _ _ _ _ (by rw [Category.assoc,
     bivariantPushforwardBaseChange_comp_structure (Category.id_comp sY) g t,

@@ -41,93 +41,96 @@ the affine line with the affine plane, made by comparing coordinates.
 * [Stacks Project, Tag 07AJ](https://stacks.math.columbia.edu/tag/07AJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe t
 
 /-! ### The affine plane as the affine line over the affine line -/
 
 namespace AffineSpace
+open scoped _root_.AlgebraicGeometry.AffineSpace
 
-variable (S : Scheme.{t})
+variable (S : AlgebraicGeometry.Scheme.{t})
 
 /-- The comparison of the affine line over the affine line over `S` with the affine plane over
 `S`: the two coordinates are the coordinate of the upper affine line and the pullback of the
 coordinate of the lower one. -/
 noncomputable def planeHom :
     𝔸(PUnit.{t + 1}; 𝔸(PUnit.{t + 1}; S)) ⟶ 𝔸(AffinePlaneIndex.{t}; S) :=
-  homOfVector ((𝔸(PUnit.{t + 1}; 𝔸(PUnit.{t + 1}; S)) ↘ 𝔸(PUnit.{t + 1}; S)) ≫
+  AlgebraicGeometry.AffineSpace.homOfVector ((𝔸(PUnit.{t + 1}; 𝔸(PUnit.{t + 1}; S)) ↘ 𝔸(PUnit.{t + 1}; S)) ≫
       (𝔸(PUnit.{t + 1}; S) ↘ S))
-    fun i ↦ cond i.down (coord (𝔸(PUnit.{t + 1}; S)) PUnit.unit)
+    fun i ↦ cond i.down (AlgebraicGeometry.AffineSpace.coord (𝔸(PUnit.{t + 1}; S)) PUnit.unit)
       ((𝔸(PUnit.{t + 1}; 𝔸(PUnit.{t + 1}; S)) ↘ 𝔸(PUnit.{t + 1}; S)).appTop
-        (coord S PUnit.unit))
+        (AlgebraicGeometry.AffineSpace.coord S PUnit.unit))
 
 /-- The projection of the affine plane over `S` onto the affine line over `S` given by the first
 coordinate. -/
 noncomputable def planeInvBase : 𝔸(AffinePlaneIndex.{t}; S) ⟶ 𝔸(PUnit.{t + 1}; S) :=
-  homOfVector (𝔸(AffinePlaneIndex.{t}; S) ↘ S) fun _ ↦ coord S (ULift.up false)
+  AlgebraicGeometry.AffineSpace.homOfVector (𝔸(AffinePlaneIndex.{t}; S) ↘ S) fun _ ↦ AlgebraicGeometry.AffineSpace.coord S (ULift.up false)
 
 /-- The comparison of the affine plane over `S` with the affine line over the affine line over
 `S`: the second coordinate is read as the coordinate of the upper affine line over the first. -/
 noncomputable def planeInv :
     𝔸(AffinePlaneIndex.{t}; S) ⟶ 𝔸(PUnit.{t + 1}; 𝔸(PUnit.{t + 1}; S)) :=
-  homOfVector (planeInvBase S) fun _ ↦ coord S (ULift.up true)
+  AlgebraicGeometry.AffineSpace.homOfVector (planeInvBase S) fun _ ↦ AlgebraicGeometry.AffineSpace.coord S (ULift.up true)
 
 /-- The comparison with the affine plane lies over `S`. -/
 lemma planeHom_over : planeHom S ≫ (𝔸(AffinePlaneIndex.{t}; S) ↘ S) =
     (𝔸(PUnit.{t + 1}; 𝔸(PUnit.{t + 1}; S)) ↘ 𝔸(PUnit.{t + 1}; S)) ≫ (𝔸(PUnit.{t + 1}; S) ↘ S) :=
-  homOfVector_over _ _
+  AlgebraicGeometry.AffineSpace.homOfVector_over _ _
 
 /-- The first coordinate of the affine plane pulls back to the coordinate of the lower affine
 line. -/
 lemma planeHom_appTop_coord_false :
-    (planeHom S).appTop (coord S (ULift.up false)) =
+    (planeHom S).appTop (AlgebraicGeometry.AffineSpace.coord S (ULift.up false)) =
       (𝔸(PUnit.{t + 1}; 𝔸(PUnit.{t + 1}; S)) ↘ 𝔸(PUnit.{t + 1}; S)).appTop
-        (coord S PUnit.unit) :=
-  homOfVector_appTop_coord _ _ _
+        (AlgebraicGeometry.AffineSpace.coord S PUnit.unit) :=
+  AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord _ _ _
 
 /-- The second coordinate of the affine plane pulls back to the coordinate of the upper affine
 line. -/
 lemma planeHom_appTop_coord_true :
-    (planeHom S).appTop (coord S (ULift.up true)) =
-      coord (𝔸(PUnit.{t + 1}; S)) PUnit.unit :=
-  homOfVector_appTop_coord _ _ _
+    (planeHom S).appTop (AlgebraicGeometry.AffineSpace.coord S (ULift.up true)) =
+      AlgebraicGeometry.AffineSpace.coord (𝔸(PUnit.{t + 1}; S)) PUnit.unit :=
+  AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord _ _ _
 
 /-- The comparison with the affine line over the affine line lies over the affine line. -/
 lemma planeInv_over :
     planeInv S ≫ (𝔸(PUnit.{t + 1}; 𝔸(PUnit.{t + 1}; S)) ↘ 𝔸(PUnit.{t + 1}; S)) =
       planeInvBase S :=
-  homOfVector_over _ _
+  AlgebraicGeometry.AffineSpace.homOfVector_over _ _
 
 /-- The coordinate of the upper affine line pulls back to the second coordinate of the affine
 plane. -/
 lemma planeInv_appTop_coord (i : PUnit.{t + 1}) :
-    (planeInv S).appTop (coord (𝔸(PUnit.{t + 1}; S)) i) = coord S (ULift.up true) :=
-  homOfVector_appTop_coord _ _ i
+    (planeInv S).appTop (AlgebraicGeometry.AffineSpace.coord (𝔸(PUnit.{t + 1}; S)) i) = AlgebraicGeometry.AffineSpace.coord S (ULift.up true) :=
+  AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord _ _ i
 
 /-- The first projection of the affine plane lies over `S`. -/
 lemma planeInvBase_over : planeInvBase S ≫ (𝔸(PUnit.{t + 1}; S) ↘ S) =
     𝔸(AffinePlaneIndex.{t}; S) ↘ S :=
-  homOfVector_over _ _
+  AlgebraicGeometry.AffineSpace.homOfVector_over _ _
 
 /-- The coordinate of the affine line pulls back to the first coordinate of the affine plane. -/
 lemma planeInvBase_appTop_coord (i : PUnit.{t + 1}) :
-    (planeInvBase S).appTop (coord S i) = coord S (ULift.up false) :=
-  homOfVector_appTop_coord _ _ i
+    (planeInvBase S).appTop (AlgebraicGeometry.AffineSpace.coord S i) = AlgebraicGeometry.AffineSpace.coord S (ULift.up false) :=
+  AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord _ _ i
 
 /-- The two comparisons compose to the identity of the affine plane. -/
 lemma planeInv_comp_planeHom : planeInv S ≫ planeHom S = 𝟙 _ := by
-  refine AffineSpace.hom_ext ?_ fun i ↦ ?_
+  refine AlgebraicGeometry.AffineSpace.hom_ext ?_ fun i ↦ ?_
   · rw [Category.assoc, planeHom_over, ← Category.assoc, planeInv_over, planeInvBase_over,
       Category.id_comp]
   · obtain ⟨b⟩ := i
-    simp only [Scheme.Hom.comp_appTop, ConcreteCategory.comp_apply]
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop, ConcreteCategory.comp_apply]
     cases b
-    · rw [planeHom_appTop_coord_false, ← ConcreteCategory.comp_apply, ← Scheme.Hom.comp_appTop,
+    · rw [planeHom_appTop_coord_false, ← ConcreteCategory.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_appTop,
         planeInv_over, planeInvBase_appTop_coord]
       simp
     · rw [planeHom_appTop_coord_true, planeInv_appTop_coord]
@@ -135,13 +138,13 @@ lemma planeInv_comp_planeHom : planeInv S ≫ planeHom S = 𝟙 _ := by
 
 /-- The two comparisons compose to the identity of the affine line over the affine line. -/
 lemma planeHom_comp_planeInv : planeHom S ≫ planeInv S = 𝟙 _ := by
-  refine AffineSpace.hom_ext ?_ fun i ↦ ?_
-  · rw [Category.assoc, planeInv_over, Category.id_comp, planeInvBase, comp_homOfVector,
+  refine AlgebraicGeometry.AffineSpace.hom_ext ?_ fun i ↦ ?_
+  · rw [Category.assoc, planeInv_over, Category.id_comp, planeInvBase, AlgebraicGeometry.AffineSpace.comp_homOfVector,
       planeHom_over]
-    refine AffineSpace.hom_ext ?_ fun j ↦ ?_
-    · rw [homOfVector_over]
-    · rw [homOfVector_appTop_coord, Function.comp_apply, planeHom_appTop_coord_false]
-  · simp only [Scheme.Hom.comp_appTop, ConcreteCategory.comp_apply, planeInv_appTop_coord]
+    refine AlgebraicGeometry.AffineSpace.hom_ext ?_ fun j ↦ ?_
+    · rw [AlgebraicGeometry.AffineSpace.homOfVector_over]
+    · rw [AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord, Function.comp_apply, planeHom_appTop_coord_false]
+  · simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop, ConcreteCategory.comp_apply, planeInv_appTop_coord]
     rw [planeHom_appTop_coord_true]
     simp
 
@@ -156,31 +159,31 @@ noncomputable def affinePlaneIso :
   inv_hom_id := planeInv_comp_planeHom S
 
 /-- An isomorphism of base schemes induces an isomorphism of the affine spaces over them. -/
-noncomputable def affineSpaceIsoOfBaseIso (n : Type t) {S T : Scheme.{t}} (e : S ≅ T) :
+noncomputable def affineSpaceIsoOfBaseIso (n : Type t) {S T : AlgebraicGeometry.Scheme.{t}} (e : S ≅ T) :
     𝔸(n; S) ≅ 𝔸(n; T) where
-  hom := AffineSpace.map n e.hom
-  inv := AffineSpace.map n e.inv
-  hom_inv_id := by rw [← AffineSpace.map_comp, Iso.hom_inv_id, AffineSpace.map_id]
-  inv_hom_id := by rw [← AffineSpace.map_comp, Iso.inv_hom_id, AffineSpace.map_id]
+  hom := AlgebraicGeometry.AffineSpace.map n e.hom
+  inv := AlgebraicGeometry.AffineSpace.map n e.inv
+  hom_inv_id := by rw [← AlgebraicGeometry.AffineSpace.map_comp, Iso.hom_inv_id, AlgebraicGeometry.AffineSpace.map_id]
+  inv_hom_id := by rw [← AlgebraicGeometry.AffineSpace.map_comp, Iso.inv_hom_id, AlgebraicGeometry.AffineSpace.map_id]
 
 /-- Identifying a scheme `Y` with the affine line over `S` and then the affine line over `Y` with
 the affine plane over `S` is, over `S`, the structure morphism of the affine line over `Y`
 followed by the identification of `Y`. -/
-lemma affineSpaceIsoOfBaseIso_trans_affinePlaneIso_hom_over {Y : Scheme.{t}}
+lemma affineSpaceIsoOfBaseIso_trans_affinePlaneIso_hom_over {Y : AlgebraicGeometry.Scheme.{t}}
     (e : Y ≅ 𝔸(PUnit.{t + 1}; S)) :
     (affineSpaceIsoOfBaseIso PUnit.{t + 1} e ≪≫ affinePlaneIso S).hom ≫
         (𝔸(AffinePlaneIndex.{t}; S) ↘ S) =
       (𝔸(PUnit.{t + 1}; Y) ↘ Y) ≫ e.hom ≫ (𝔸(PUnit.{t + 1}; S) ↘ S) := by
-  change (AffineSpace.map PUnit.{t + 1} e.hom ≫ planeHom S) ≫ _ = _
-  rw [Category.assoc, planeHom_over, ← Category.assoc, AffineSpace.map_over, Category.assoc]
+  change (AlgebraicGeometry.AffineSpace.map PUnit.{t + 1} e.hom ≫ planeHom S) ≫ _ = _
+  rw [Category.assoc, planeHom_over, ← Category.assoc, AlgebraicGeometry.AffineSpace.map_over, Category.assoc]
 
 end AffineSpace
 
 /-! ### Closure of a full subcategory under the affine line -/
 
-open AffineSpace
+open AffineSpace _root_.AlgebraicGeometry.AffineSpace
 
-variable {B : BigFppfSite.{t}} {X : Scheme.{t}} {hX : B.Contains X}
+variable {B : BigFppfSite.{t}} {X : AlgebraicGeometry.Scheme.{t}} {hX : B.Contains X}
 
 /-- A full subcategory of the big fppf category over `X` contains the affine line over each of
 its objects: for an object `U` of the subcategory there is an object of the subcategory whose
@@ -256,10 +259,11 @@ under the morphism property by which every covering sieve is refinable. -/
 
 add_to_stacks 07AJ "part (a), full faithfulness" ObjectProperty.fullyFaithfulιOfLE
 
-add_to_stacks 07AJ "part (a), continuity" ObjectProperty.isContinuous_ιOfLE_inheritedTopology
+add_to_stacks 07AJ "part (a), continuity" CategoryTheory.ObjectProperty.isContinuous_ιOfLE_inheritedTopology
 
-add_to_stacks 07AJ "part (a), cocontinuity" ObjectProperty.isCocontinuous_ιOfLE_inheritedTopology
+add_to_stacks 07AJ "part (a), cocontinuity" CategoryTheory.ObjectProperty.isCocontinuous_ιOfLE_inheritedTopology
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -31,6 +31,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 00XK](https://stacks.math.columbia.edu/tag/00XK)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -43,7 +44,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -79,7 +80,7 @@ theorem crisDirectImage_obj_obj_hom_ext (ℋ : Sheaf (smallTopology S₂) AddCom
             ((CrystallineThickening.ι S₂).op.obj d'.right) ≫
             ((CrystallineThickening.ι S₂).op.ranCounit.app ℋ.obj).app d'.right) :
     α = β :=
-  Functor.ran_comp_obj_obj_hom_ext (CrystallineThickening.ι S₂).op
+  CategoryTheory.Functor.ran_comp_obj_obj_hom_ext (CrystallineThickening.ι S₂).op
     (changeBase S₂ S₁ f₁S f₁X h₁).op ℋ.obj ((CrystallineThickening.ι S₁).op.obj C) h
 
 /-- Pasting of the commuting squares and cells used in `crisZariskiCellComp`, in an abstract
@@ -190,3 +191,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

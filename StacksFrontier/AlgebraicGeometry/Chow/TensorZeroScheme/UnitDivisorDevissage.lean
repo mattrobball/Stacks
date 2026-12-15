@@ -151,7 +151,7 @@ include h in
 `Stacks.Divisors.tensorModules` that the zero scheme of [Stacks, Tag
 02OQ] is formed at and that the first module is `AlgebraicGeometry.Scheme.unitModule X`. -/
 def unitTensorUnitor :
-    Stacks.Divisors.tensorModules (Scheme.unitModule X) L ≅ L :=
+    Stacks.Divisors.tensorModules (AlgebraicGeometry.Scheme.unitModule X) L ≅ L :=
   Stacks.SheafOfModules.Invertible.tensorProductLeftUnitor X.sheaf.obj X.ringCatSheaf.property L
 
 include h in
@@ -159,7 +159,7 @@ include h in
 [Stacks, Tag 0F97] takes as input, and so the shape in which the divisor of [Stacks, Tag 0F99]
 is handed to it. -/
 def unitTensorSection (s : Γ(L, ⊤)) :
-    Γ(Stacks.Divisors.tensorModules (Scheme.unitModule X) L, ⊤) :=
+    Γ(Stacks.Divisors.tensorModules (AlgebraicGeometry.Scheme.unitModule X) L, ⊤) :=
   Scheme.Modules.Hom.app (unitTensorUnitor X L).inv ⊤ s
 
 include h in
@@ -172,11 +172,11 @@ This is what makes instantiating [Stacks, Tag 0F97] at `ℒ₁ = 𝒪_X`, `ℒ�
 instantiated diagram, `Stacks.Chow.TensorZeroScheme.zeroIdeal`, is the given `D = Z(s)`. -/
 theorem zeroScheme_unitTensorSection (s : Γ(L, ⊤)) :
     AlgebraicGeometry.zeroScheme X
-        (Stacks.Divisors.tensorModules (Scheme.unitModule X) L)
+        (Stacks.Divisors.tensorModules (AlgebraicGeometry.Scheme.unitModule X) L)
         (unitTensorSection X L s) =
       AlgebraicGeometry.zeroScheme X L s :=
   AlgebraicGeometry.zeroScheme_eq_of_iso (unitTensorUnitor X L)
-    (Scheme.Modules.app_inv_app (unitTensorUnitor X L).symm ⊤ s)
+    (AlgebraicGeometry.Scheme.Modules.app_inv_app (unitTensorUnitor X L).symm ⊤ s)
 
 end Unitor
 
@@ -187,9 +187,9 @@ end Unitor
 `Stacks.Chow.TensorZeroScheme.branch₁_eq_zeroScheme_unitModule_of_iso` survives arbitrary base
 change. This is the observation the tag's closing assertion rests on. -/
 def pullbackIsoUnitModule {Y Y' : Scheme.{u}} (g : Y' ⟶ Y) {L₁ : Y.Modules}
-    (ε : L₁ ≅ Scheme.unitModule Y) :
-    (Scheme.Modules.pullback g).obj L₁ ≅ Scheme.unitModule Y' :=
-  ((Scheme.Modules.pullback g).mapIso ε).trans (Scheme.Modules.pullbackUnitIso g)
+    (ε : L₁ ≅ AlgebraicGeometry.Scheme.unitModule Y) :
+    (Scheme.Modules.pullback g).obj L₁ ≅ AlgebraicGeometry.Scheme.unitModule Y' :=
+  ((Scheme.Modules.pullback g).mapIso ε).trans (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g)
 
 end Stacks.Chow.TensorZeroScheme
 

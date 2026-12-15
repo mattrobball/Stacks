@@ -11,9 +11,10 @@ identity blocks, the identification of the tensorator with it, and hence
 `CategoryTheory.commShift_muNatTransFst_constMapDerivedCategory_kFlat`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits MonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory
 open CochainComplex.KFlatMonoidal CochainComplex.KFlatBifunctor
 
 universe w w' v u v₁ u₁ v₂ u₂
@@ -751,3 +752,4 @@ theorem commShift_muNatTransFst_constMapDerivedCategory_kFlat
 end CategoryTheory
 
 end
+end Stacks

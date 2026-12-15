@@ -224,7 +224,7 @@ theorem closedSubschemeCycleCoeff_comap_eq_one_of_geometricallyReduced {k K : Ty
     [Field K] {Y Y' : Scheme.{u}} (q : Y ⟶ Spec (.of k)) (q' : Y' ⟶ Spec (.of K))
     [LocallyOfFiniteType q] [LocallyOfFiniteType q'] (m : Y' ⟶ Y)
     (φ : Spec (.of K) ⟶ Spec (.of k)) (hPB : IsPullback m q' q φ)
-    (hφ : GeometricallyReduced φ) (r : ℕ) (y : Y')
+    (hφ : AlgebraicGeometry.GeometricallyReduced φ) (r : ℕ) (y : Y')
     (hx : relativeDimension (fieldChowSituation k).dimensionFunction q (m y) = (r : ℤ))
     (hy : relativeDimension (fieldChowSituation K).dimensionFunction q' y = (r : ℤ)) :
     closedSubschemeCycleCoeff (fieldChowSituation K) q'
@@ -232,7 +232,7 @@ theorem closedSubschemeCycleCoeff_comap_eq_one_of_geometricallyReduced {k K : Ty
           (Closeds.closure ({m y} : Set Y))).comap m).subschemeι) (r : ℤ) y = 1 := by
   have := isReduced_comap_of_isPullback_of_geometricallyReduced hPB hφ
     (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({m y} : Set Y)))
-    (Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _)
+    (AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _)
   have hne := closedSubschemeCycleCoeff_comap_ne_zero q q' m φ hPB r y
     (trdeg_eq_of_relativeDimension q inferInstance r (m y) hx)
     (trdeg_eq_of_relativeDimension q' inferInstance r y hy)
@@ -252,7 +252,7 @@ theorem exists_fieldCycle_matching_lifts {k K : Type u} [Field k] [Field K]
     {Y Y' : Scheme.{u}} (q : Y ⟶ Spec (.of k)) (q' : Y' ⟶ Spec (.of K))
     [LocallyOfFiniteType q] [LocallyOfFiniteType q'] (m : Y' ⟶ Y)
     (φ : Spec (.of K) ⟶ Spec (.of k)) (hPB : IsPullback m q' q φ)
-    (hφ : GeometricallyReduced φ) [Surjective φ] [QuasiCompact m] (r : ℕ)
+    (hφ : AlgebraicGeometry.GeometricallyReduced φ) [Surjective φ] [QuasiCompact m] (r : ℕ)
     (c' : CycleGroup (fieldChowSituation K) q' (r : ℤ)) :
     ∃ c : CycleGroup (fieldChowSituation k) q (r : ℤ),
       ∀ x : Y, ∃ y : Y', m y = x ∧ residueTrdeg q' y = residueTrdeg q x ∧
@@ -324,29 +324,29 @@ theorem exists_fiberCycle_matching_lifts {X S S' : Scheme.{u}} (f : X ⟶ S)
   subst s
   let : LocallyOfFiniteType (f.fiberToSpecResidueField (g t)) := inferInstance
   let : LocallyOfFiniteType ((pullback.snd f g).fiberToSpecResidueField t) := inferInstance
-  have hPB : IsPullback (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
+  have hPB : IsPullback (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
       pullback.condition t) ((pullback.snd f g).fiberToSpecResidueField t)
       (f.fiberToSpecResidueField (g t)) (residueFieldBaseChangeSituation g t).g :=
     isPullback_restrictedFiberMap_baseChange f g t
-  have hφ : GeometricallyReduced (residueFieldBaseChangeSituation g t).g :=
+  have hφ : AlgebraicGeometry.GeometricallyReduced (residueFieldBaseChangeSituation g t).g :=
     @geometricallyReduced_specMap_algebraMap_of_isTranscendentalSeparable
       ↥(S.residueField (g t)) ↥(S'.residueField t) _ _ (g.residueFieldMap t).hom.toAlgebra hsep
   have : Surjective (residueFieldBaseChangeSituation g t).g :=
     ⟨fun _ ↦ ⟨⟨⊥, Ideal.isPrime_bot⟩, Subsingleton.elim _ _⟩⟩
-  have : QuasiCompact (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
+  have : QuasiCompact (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
       pullback.condition t) :=
     MorphismProperty.of_isPullback hPB.flip (P := @QuasiCompact) inferInstance
   obtain ⟨c, hc⟩ := @exists_fieldCycle_matching_lifts ↥(S.residueField (g t))
     ↥(S'.residueField t) _ _ (f.fiber (g t)) ((pullback.snd f g).fiber t)
     (f.fiberToSpecResidueField (g t)) ((pullback.snd f g).fiberToSpecResidueField t)
     inferInstance inferInstance
-    (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t)
+    (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t)
     (residueFieldBaseChangeSituation g t).g hPB hφ inferInstance inferInstance r (α' t)
   refine ⟨c, fun x ↦ ?_⟩
   obtain ⟨y, hy, hydim, hcy⟩ := hc x
   refine ⟨t, y, ?_, ?_, ?_⟩
   · change ((pullback.snd f g).fiberι t ≫ pullback.fst f g) y = _
-    rw [← restrictedFiberMap_fiberι f (pullback.snd f g) (pullback.fst f g) g
+    rw [← AlgebraicGeometry.restrictedFiberMap_fiberι f (pullback.snd f g) (pullback.fst f g) g
       pullback.condition t]
     exact congrArg (f.fiberι (g t)) hy
   · exact (residueTrdeg_fiberToSpecResidueField (pullback.snd f g) t y).symm.trans
@@ -372,12 +372,12 @@ theorem baseChangeFamily_coeff_eq_zero_iff (f : X ⟶ S) [LocallyOfFiniteType f]
       familyCoeff f r α (pullback.fst f g ((pullback.snd f g).fiberι t y)) = 0 := by
   have hPB := isPullback_restrictedFiberMap_baseChange f g t
   have hmx : residueTrdeg (f.fiberToSpecResidueField (g t))
-      (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t y)
+      (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t y)
       = r := by
     rw [residueTrdeg_fiberToSpecResidueField]
-    change residueTrdeg f ((restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
+    change residueTrdeg f ((AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
       pullback.condition t ≫ f.fiberι (g t)) y) = r
-    rwa [restrictedFiberMap_fiberι f (pullback.snd f g) (pullback.fst f g) g
+    rwa [AlgebraicGeometry.restrictedFiberMap_fiberι f (pullback.snd f g) (pullback.fst f g) g
       pullback.condition t]
   have hmy : residueTrdeg ((pullback.snd f g).fiberToSpecResidueField t) y = r :=
     (residueTrdeg_fiberToSpecResidueField (pullback.snd f g) t y).trans hy
@@ -385,7 +385,7 @@ theorem baseChangeFamily_coeff_eq_zero_iff (f : X ⟶ S) [LocallyOfFiniteType f]
     ↥(S'.residueField t) _ _ (f.fiber (g t)) ((pullback.snd f g).fiber t)
     (f.fiberToSpecResidueField (g t)) ((pullback.snd f g).fiberToSpecResidueField t)
     inferInstance inferInstance
-    (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t)
+    (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t)
     (residueFieldBaseChangeSituation g t).g hPB r y hmx hmy
   rw [baseChangeFamily_apply, familyCoeff_restrictedFiberMap]
   exact mul_eq_zero.trans (or_iff_left hc)
@@ -394,18 +394,18 @@ theorem baseChangeFamily_coeff_eq_zero_iff (f : X ⟶ S) [LocallyOfFiniteType f]
 lift of every point of `X` of matching residue transcendence degree has all coefficients zero. -/
 theorem familyCoeff_eq_zero_of_overlap_of_zero_lifts (f : X ⟶ S) [LocallyOfFiniteType f]
     (g : S' ⟶ S) (r : ℕ) (β : FamilyOfCycles (pullback.snd f g) r)
-    (hβ : ∀ (t : (pullback g g : Scheme.{u}))
+    (hβ : ∀ (t : (Limits.pullback g g : Scheme.{u}))
       (v : (pullback.snd (pullback.snd f g) (pullback.fst g g)).fiber t),
       (baseChangeFamily (pullback.snd f g) (pullback.fst g g) r β t :
           AlgebraicCycle ((pullback.snd (pullback.snd f g) (pullback.fst g g)).fiber t) ℤ) v =
         (baseChangeFamily (pullback.snd f g) (pullback.snd g g) r β t :
             AlgebraicCycle ((pullback.snd (pullback.snd f g) (pullback.snd g g)).fiber t) ℤ)
           ((overlapFiberComparison f g t).hom v))
-    (hzero : ∀ x : X, ∃ (n : ℕ) (y : (pullback f g : Scheme.{u})),
+    (hzero : ∀ x : X, ∃ (n : ℕ) (y : (Limits.pullback f g : Scheme.{u})),
       residueTrdeg f x = n ∧ pullback.fst f g y = x ∧
         residueTrdeg (pullback.snd f g) y = n ∧
         familyCoeff (pullback.snd f g) r β y = 0) :
-    ∀ z : (pullback f g : Scheme.{u}), familyCoeff (pullback.snd f g) r β z = 0 := by
+    ∀ z : (Limits.pullback f g : Scheme.{u}), familyCoeff (pullback.snd f g) r β z = 0 := by
   classical
   intro z
   by_contra hnz
@@ -455,14 +455,14 @@ that image. `AlgebraicGeometry.exists_common_preimage_of_preserved_trdeg` then p
 of `z`; the overlap condition at `w` equates a vanishing coefficient with a nonvanishing one. -/
 theorem family_eq_zero_of_overlap_of_zero_lifts (f : X ⟶ S) [LocallyOfFiniteType f]
     (g : S' ⟶ S) (r : ℕ) (β : FamilyOfCycles (pullback.snd f g) r)
-    (hβ : ∀ (t : (pullback g g : Scheme.{u}))
+    (hβ : ∀ (t : (Limits.pullback g g : Scheme.{u}))
       (v : (pullback.snd (pullback.snd f g) (pullback.fst g g)).fiber t),
       (baseChangeFamily (pullback.snd f g) (pullback.fst g g) r β t :
           AlgebraicCycle ((pullback.snd (pullback.snd f g) (pullback.fst g g)).fiber t) ℤ) v =
         (baseChangeFamily (pullback.snd f g) (pullback.snd g g) r β t :
             AlgebraicCycle ((pullback.snd (pullback.snd f g) (pullback.snd g g)).fiber t) ℤ)
           ((overlapFiberComparison f g t).hom v))
-    (hzero : ∀ x : X, ∃ (n : ℕ) (y : (pullback f g : Scheme.{u})),
+    (hzero : ∀ x : X, ∃ (n : ℕ) (y : (Limits.pullback f g : Scheme.{u})),
       residueTrdeg f x = n ∧ pullback.fst f g y = x ∧
         residueTrdeg (pullback.snd f g) y = n ∧
         familyCoeff (pullback.snd f g) r β y = 0) :
@@ -485,7 +485,7 @@ the fibres of `X / S` with `g^*α = α'`. -/
 theorem existsUnique_familyOfCycles_baseChangeFamily_eq (f : X ⟶ S) [LocallyOfFiniteType f]
     (g : S' ⟶ S) (hg : HasSeparableResidueFieldPoints g) (r : ℕ)
     (α' : FamilyOfCycles (pullback.snd f g) r)
-    (hα' : ∀ (t : (pullback g g : Scheme.{u}))
+    (hα' : ∀ (t : (Limits.pullback g g : Scheme.{u}))
       (x : (pullback.snd (pullback.snd f g) (pullback.fst g g)).fiber t),
       (baseChangeFamily (pullback.snd f g) (pullback.fst g g) r α' t :
           AlgebraicCycle ((pullback.snd (pullback.snd f g) (pullback.fst g g)).fiber t) ℤ) x =

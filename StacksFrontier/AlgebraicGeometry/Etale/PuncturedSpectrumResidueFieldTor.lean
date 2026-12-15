@@ -59,7 +59,7 @@ and [Stacks, Tag 0AWS]; for a Noetherian local ring such a `d` exists
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open Stacks.LocalCohomology Stacks.SpectralSequence CochainComplex.DerivedTensor
+open Stacks.LocalCohomology Stacks.SpectralSequence _root_.Stacks.CochainComplex.DerivedTensor
 
 universe u
 

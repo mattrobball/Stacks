@@ -78,9 +78,10 @@ cartesian structure.
 * [Stacks Project, Tag 0A4K](https://stacks.math.columbia.edu/tag/0A4K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 5000] CategoryTheory.SemiCartesianMonoidalCategory.toMonoidalCategory
 
@@ -161,11 +162,11 @@ noncomputable def abelianBaseChangeIso
     (CategoryTheory.Sites.AbelianSheaf.equivalence J₃).symm
   let E₄ : CommGrp (Sheaf J₄ (Type w)) ≌ Sheaf J₄ AddCommGrpCat.{w} :=
     (CategoryTheory.Sites.AbelianSheaf.equivalence J₄).symm
-  Equivalence.conjugateCompIso E₁ E₂ E₄ (Stacks.Topos.AbelianInverseImage.commGrpInverseImage J₂ a)
+  CategoryTheory.Equivalence.conjugateCompIso E₁ E₂ E₄ (Stacks.Topos.AbelianInverseImage.commGrpInverseImage J₂ a)
       (Stacks.Topos.AbelianInverseImage.commGrpPushforward J₂ b) ≪≫
     Functor.isoWhiskerLeft E₁.inverse
       (Functor.isoWhiskerRight (commGrpBaseChangeIso a b c d α) E₄.functor) ≪≫
-    (Equivalence.conjugateCompIso E₁ E₃ E₄
+    (CategoryTheory.Equivalence.conjugateCompIso E₁ E₃ E₄
       (Stacks.Topos.AbelianInverseImage.commGrpPushforward J₁ c)
       (Stacks.Topos.AbelianInverseImage.commGrpInverseImage J₄ d)).symm
 
@@ -201,7 +202,7 @@ noncomputable def rightDerivedBaseChangeIso [HasInjectiveResolutions A]
     R ⋙ F'.rightDerived n ≅ F.rightDerived n ⋙ R' :=
   letI : R'.PreservesHomology := Functor.preservesHomologyOfExact R'
   (Stacks.Cohomology.CompositeRightDerived.compRightDerivedNatIso R F' n).symm ≪≫
-    Functor.rightDerivedIsoOfNatIso α n ≪≫ Functor.rightDerivedCompIso F R' n
+    CategoryTheory.Functor.rightDerivedIsoOfNatIso α n ≪≫ CategoryTheory.Functor.rightDerivedCompIso F R' n
 
 /-- **Base change for higher right derived functors, derived-category convention.**  The same
 statement as `StacksTag03LR.rightDerivedBaseChangeIso` for
@@ -214,7 +215,7 @@ noncomputable def rightDerivedPlusBaseChangeIso [HasInjectiveResolutions A]
     [R.PreservesInjectiveObjects] (F : A ⥤ D) [F.Additive] (F' : A' ⥤ D') [F'.Additive]
     (R' : D ⥤ D') [R'.Additive] [PreservesFiniteLimits R'] [PreservesFiniteColimits R']
     (α : R ⋙ F' ≅ F ⋙ R') (n : ℕ) :
-    R ⋙ F'.rightDerivedPlus (n : ℤ) ≅ F.rightDerivedPlus (n : ℤ) ⋙ R' :=
+    R ⋙ (CategoryTheory.Functor.rightDerivedPlus F' (n : ℤ)) ≅ (CategoryTheory.Functor.rightDerivedPlus F (n : ℤ)) ⋙ R' :=
   Functor.isoWhiskerLeft R
       (Stacks.Cohomology.HigherDirectImagePresheaf.derivedPlusToStandard F' n) ≪≫
     rightDerivedBaseChangeIso R F F' R' α n ≪≫
@@ -228,10 +229,11 @@ end StacksTag03LR
 /-! ### The cartesian square of algebraic spaces -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' Y Y' : AlgebraicSpaces B S hS} (i : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
 
 /-- **Stacks 03LR, part (1), for abelian sheaves.**  For a cartesian square of algebraic spaces
@@ -283,10 +285,10 @@ noncomputable def smallEtaleHigherPushforwardPlusBaseChangeIso (sq : IsPullback 
     (h03F3 : (CategoryTheory.Sites.abelianInverseImage
       (smallToposMorphism B S hS i)).PreservesInjectiveObjects) (n : ℕ) :
     CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS i) ⋙
-        (Stacks.Topos.AbelianPushforward.abelianPushforward (SmallEtale.topology B S hS X'.obj)
-          (smallToposMorphism B S hS f')).rightDerivedPlus (n : ℤ) ≅
-      (Stacks.Topos.AbelianPushforward.abelianPushforward (SmallEtale.topology B S hS X.obj)
-          (smallToposMorphism B S hS f)).rightDerivedPlus (n : ℤ) ⋙
+        (CategoryTheory.Functor.rightDerivedPlus (Stacks.Topos.AbelianPushforward.abelianPushforward (SmallEtale.topology B S hS X'.obj)
+          (smallToposMorphism B S hS f')) (n : ℤ)) ≅
+      (CategoryTheory.Functor.rightDerivedPlus (Stacks.Topos.AbelianPushforward.abelianPushforward (SmallEtale.topology B S hS X.obj)
+          (smallToposMorphism B S hS f)) (n : ℤ)) ⋙
         CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS g) :=
   haveI := h03F3
   haveI := StacksTag03LR.abelianInverseImage_additive (smallToposMorphism B S hS i)
@@ -297,3 +299,4 @@ noncomputable def smallEtaleHigherPushforwardPlusBaseChangeIso (sq : IsPullback 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

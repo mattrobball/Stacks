@@ -114,15 +114,17 @@ is what makes it applicable there, and the index type of the direct sum is accor
 * [Stacks Project, Tag 0GNB](https://stacks.math.columbia.edu/tag/0GNB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
 
 /-- **Stacks 03DX for the small étale ringed site of an algebraic space**, in the module universe
@@ -136,10 +138,10 @@ presentation in the sense of Stacks 03DE(6).  The restriction is restriction to 
 small étale site at the chart, as in
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_iff_forall_affine_over`. -/
 def HasAffineChartPresentations : Prop :=
-  ∀ M : Modules.{u, max (u + 1) m} B S hS X hX, M.IsQuasicoherentOnSite →
+  ∀ M : Modules.{u, max (u + 1) m} B S hS X hX, (SheafOfModules.IsQuasicoherentOnSite M) →
     ∀ V : (smallEtaleRingedSite B S hS X hX).C,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X).obj V)) →
-      (M.over V).HasGlobalPresentation
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X).obj V)) →
+      (SheafOfModules.HasGlobalPresentation (M.over V))
 
 /-- **Stacks 03DX in the shape the faithfully-flat-descent engine delivers it in**: every
 quasi-coherent module on the *slice* of the small étale site at an étale chart with affine
@@ -151,10 +153,10 @@ This is the small étale counterpart of
 slice at an affine object in the same way. -/
 def HasAffineSlicePresentations : Prop :=
   ∀ V : (smallEtaleRingedSite B S hS X hX).C,
-    IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X).obj V)) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X).obj V)) →
     ∀ N : SheafOfModules.{max (u + 1) m}
       (((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X hX).O)).over V),
-      N.IsQuasicoherentOnSite → N.HasGlobalPresentation
+      (SheafOfModules.IsQuasicoherentOnSite N) → (SheafOfModules.HasGlobalPresentation N)
 
 /-- Stacks 03DX on the slices gives Stacks 03DX for the restrictions of the modules on the whole
 site: the restriction of a quasi-coherent module to a chart is quasi-coherent on the slice at
@@ -177,10 +179,10 @@ modules is globally presented; see
 theorem hasGlobalPresentation_over_of_isColimit_cofan
     (h : HasAffineChartPresentations.{u, m} B S hS X hX)
     {I : Type (max (u + 1) m)} {F : I → Modules.{u, max (u + 1) m} B S hS X hX}
-    {c : Cofan F} (hc : IsColimit c) (hF : ∀ i, (F i).IsQuasicoherentOnSite)
+    {c : Cofan F} (hc : IsColimit c) (hF : ∀ i, (SheafOfModules.IsQuasicoherentOnSite (F i)))
     (V : (smallEtaleRingedSite B S hS X hX).C)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X).obj V))) :
-    (c.pt.over V).HasGlobalPresentation :=
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X).obj V))) :
+    (SheafOfModules.HasGlobalPresentation (c.pt.over V)) :=
   Stacks.SheafOfModules.hasGlobalPresentation_over_of_isColimit_cofan.{u + 1, u, u, m} V hc
     fun i ↦ h (F i) (hF i) V hV
 
@@ -215,7 +217,7 @@ lift of `SheafOfModules.HasGlobalPresentation.of_isColimit_cokernelCofork_of_lif
 second affine input of the cokernel clause of Stacks 03M1, beyond Stacks 03DX. -/
 def HasAffineChartSurjectivePresentations : Prop :=
   ∀ V : (smallEtaleRingedSite B S hS X hX).C,
-    IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X).obj V)) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X).obj V)) →
     Stacks.SheafOfModules.HasSurjectivePresentations.{u + 1, u, u, m}
       (((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X hX).O)).over V)
       (Over.mk (𝟙 V))
@@ -235,8 +237,8 @@ theorem isQuasicoherentOnSite_of_isColimit_cokernelCofork
     (hsurj : HasAffineChartSurjectivePresentations.{u, m} B S hS X hX)
     {M N T : Modules.{u, max (u + 1) m} B S hS X hX} {f : M ⟶ N} {π : N ⟶ T}
     (hfπ : f ≫ π = 0) (hπ : IsColimit (CokernelCofork.ofπ π hfπ))
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) :
-    T.IsQuasicoherentOnSite :=
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
+    (SheafOfModules.IsQuasicoherentOnSite T) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_coversTop_isColimit_cokernelCofork.{u + 1,
       u, u, m}
     (SmallEtale.coversTop_affineCharts B S hS X) (fun V ↦ hsurj V.val V.property) hfπ hπ
@@ -276,8 +278,8 @@ theorem isQuasicoherentOnSite_of_isColimit
     (hsurj : HasAffineChartSurjectivePresentations.{u, m} B S hS X hX)
     {K : Type (max (u + 1) m)} [Category.{max (u + 1) m} K]
     {D : K ⥤ Modules.{u, max (u + 1) m} B S hS X hX} {c : Cocone D} (hc : IsColimit c)
-    (hD : ∀ k, (D.obj k).IsQuasicoherentOnSite) :
-    c.pt.IsQuasicoherentOnSite :=
+    (hD : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (D.obj k))) :
+    (SheafOfModules.IsQuasicoherentOnSite c.pt) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_coversTop_isColimit.{u + 1, u, u, m}
     (SmallEtale.coversTop_affineCharts B S hS X) (fun V ↦ hsurj V.val V.property) hc
     fun V k ↦ h (D.obj k) (hD k) V.val V.property
@@ -302,3 +304,4 @@ theorem isClosedUnderColimitsOfShape_of_hasAffineChartPresentations
 end AlgebraicGeometry.Space
 
 end
+end Stacks

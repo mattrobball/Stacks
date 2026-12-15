@@ -49,13 +49,15 @@ resolution.
 * [Stacks Project, Tag 0794](https://stacks.math.columbia.edu/tag/0794)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -219,3 +221,4 @@ def cotangentComplexIsoDerivedLowerShriekDerivedPullback :
 end CommAlgCat
 
 end
+end Stacks

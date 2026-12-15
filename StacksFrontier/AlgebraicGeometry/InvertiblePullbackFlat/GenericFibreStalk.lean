@@ -66,18 +66,20 @@ specialization below fail to elaborate.
 * [Stacks Project, Tag 0C0X](https://stacks.math.columbia.edu/tag/0C0X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The local ring of a fibre over a point whose local ring is a field.** The fibre is cut out
 by the maximal ideal of the target's local ring, so when that ideal vanishes the fibre has the
 local ring of the source at the same point. -/
-noncomputable def stalkEquivFiberStalk {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
+noncomputable def stalkEquivFiberStalk {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X)
     (h : IsLocalRing.maximalIdeal (Y.presheaf.stalk (f x)) = ⊥) :
     X.presheaf.stalk x ≃+* (f.fiber (f x)).presheaf.stalk (f.asFiber x) :=
   (RingEquiv.quotientBot _).symm.trans
@@ -86,7 +88,7 @@ noncomputable def stalkEquivFiberStalk {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
 
 /-- The identification of the fibre's local ring with the source's is the canonical map on
 stalks, transported along `f.fiberι _ (f.asFiber x) = x`. -/
-theorem stalkEquivFiberStalk_apply {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
+theorem stalkEquivFiberStalk_apply {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X)
     (h : IsLocalRing.maximalIdeal (Y.presheaf.stalk (f x)) = ⊥) (b : X.presheaf.stalk x) :
     stalkEquivFiberStalk f x h b =
       ((f.fiberι (f x)).stalkMap (f.asFiber x)).hom
@@ -95,7 +97,7 @@ theorem stalkEquivFiberStalk_apply {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
 
 /-- The canonical map from a local ring of the source to the corresponding local ring of the
 fibre is bijective, over a point whose local ring is a field. -/
-theorem bijective_stalkMap_fiberι {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
+theorem bijective_stalkMap_fiberι {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X)
     (h : IsLocalRing.maximalIdeal (Y.presheaf.stalk (f x)) = ⊥) :
     Function.Bijective ((f.fiberι (f x)).stalkMap (f.asFiber x)).hom := by
   have hc : Function.Bijective
@@ -111,7 +113,7 @@ theorem bijective_stalkMap_fiberι {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
 
 /-- The canonical map from a local ring of the source to the corresponding local ring of the
 fibre is an isomorphism, over a point whose local ring is a field. -/
-theorem isIso_stalkMap_fiberι {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
+theorem isIso_stalkMap_fiberι {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X)
     (h : IsLocalRing.maximalIdeal (Y.presheaf.stalk (f x)) = ⊥) :
     IsIso ((f.fiberι (f x)).stalkMap (f.asFiber x)) :=
   (ConcreteCategory.isIso_iff_bijective _).mpr (bijective_stalkMap_fiberι f x h)
@@ -119,7 +121,7 @@ theorem isIso_stalkMap_fiberι {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
 /-- The local ring of an integral scheme at its generic point is the function field, so its
 maximal ideal vanishes. This witnesses the hypothesis of the results above. -/
 @[ega "I 8.2.1" "partial"]
-theorem maximalIdeal_stalk_genericPoint_eq_bot (Y : Scheme.{u}) [IsIntegral Y] :
+theorem maximalIdeal_stalk_genericPoint_eq_bot (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral Y] :
     IsLocalRing.maximalIdeal (Y.presheaf.stalk (genericPoint Y)) = ⊥ := by
   let : Field (Y.presheaf.stalk (genericPoint Y)) :=
     (inferInstance : Field Y.functionField)
@@ -130,7 +132,7 @@ scheme and a point of the source lying over the generic point of the target, the
 from the local ring of the source to the local ring of the generic fibre is an isomorphism.
 This is what lets the first paragraph of Stacks Tag 0BD7 read a trivializing section of the
 generic fibre as a meromorphic section of the original module. -/
-theorem isIso_stalkMap_fiberι_genericPoint {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral Y] (x : X)
+theorem isIso_stalkMap_fiberι_genericPoint {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral Y] (x : X)
     (hx : f.base x = genericPoint Y) :
     IsIso ((f.fiberι (f x)).stalkMap (f.asFiber x)) :=
   isIso_stalkMap_fiberι f x (by
@@ -147,8 +149,8 @@ assumption `𝔮ᵢ = 𝔭ᵢ A` is a prime" — **at the single prime `𝔭 = �
 at *every* prime of `𝒪_{Y, f x}`, and the primes other than the maximal one correspond to points
 `y'` of `Y` with `f x` in their closure; for those the relevant ring is not the local ring of a
 fibre but a localization of one, so this result does not reach them. -/
-theorem isPrime_map_maximalIdeal_stalkMap_of_isIntegral_fiber {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (x : X) [IsIntegral (f.fiber (f x))] :
+theorem isPrime_map_maximalIdeal_stalkMap_of_isIntegral_fiber {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (x : X) [AlgebraicGeometry.IsIntegral (f.fiber (f x))] :
     (Ideal.map (f.stalkMap x).hom
       (IsLocalRing.maximalIdeal (Y.presheaf.stalk (f x)))).IsPrime :=
   (Ideal.Quotient.isDomain_iff_prime _).mp
@@ -158,8 +160,8 @@ theorem isPrime_map_maximalIdeal_stalkMap_of_isIntegral_fiber {X Y : Scheme.{u}}
 `Algebra` structure that the stalk map induces, which is the spelling the ring-theoretic results
 of `StacksFrontier/AlgebraicGeometry/InvertiblePullbackFlat/StalkGenerator.lean` are stated at. The
 two agree by `rfl`, `RingHom.toAlgebra` taking the given map as its `algebraMap`. -/
-theorem isPrime_map_algebraMap_maximalIdeal_of_isIntegral_fiber {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (x : X) [IsIntegral (f.fiber (f x))] :
+theorem isPrime_map_algebraMap_maximalIdeal_of_isIntegral_fiber {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (x : X) [AlgebraicGeometry.IsIntegral (f.fiber (f x))] :
     letI : Algebra (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) :=
       (f.stalkMap x).hom.toAlgebra
     (Ideal.map (algebraMap (Y.presheaf.stalk (f x)) (X.presheaf.stalk x))
@@ -169,3 +171,4 @@ theorem isPrime_map_algebraMap_maximalIdeal_of_isIntegral_fiber {X Y : Scheme.{u
 end AlgebraicGeometry
 
 end
+end Stacks

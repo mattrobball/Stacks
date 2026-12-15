@@ -122,7 +122,7 @@ theorem exists_etale_separated_scheme_split
     (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains D.S)
     (hU : C.Contains D.groupoid.objects.left)
     (hR : C.Contains D.groupoid.arrows.left)
-    (hP : C.Contains (pullback D.groupoid.source D.groupoid.target).left)
+    (hP : C.Contains (Limits.pullback D.groupoid.source D.groupoid.target).left)
     (hK : C.Contains (Spec (D.groupoid.objects.left.residueField D.u)))
     (hflat : AlgebraicGeometry.Flat D.groupoid.source.left)
     (hfp : AlgebraicGeometry.LocallyOfFinitePresentation D.groupoid.source.left) :
@@ -132,40 +132,40 @@ theorem exists_etale_separated_scheme_split
       AlgebraicGeometry.Space.IsEtale C D.S hS g.hom ∧
       AlgebraicGeometry.Space.IsSeparated C D.S hS g.hom ∧
       ∃ v : U'.obj.obj (Opposite.op
-          (schemeSiteObject C hS (X := residueOver D.groupoid D.u) hK)),
-        (yonedaSchemePointEquiv C hS hU (Opposite.op
-            (schemeSiteObject C hS (X := residueOver D.groupoid D.u) hK))
+          (AlgebraicGeometry.Space.schemeSiteObject C hS (X := AlgebraicGeometry.Space.residueOver D.groupoid D.u) hK)),
+        (AlgebraicGeometry.Space.yonedaSchemePointEquiv C hS hU (Opposite.op
+            (AlgebraicGeometry.Space.schemeSiteObject C hS (X := AlgebraicGeometry.Space.residueOver D.groupoid D.u) hK))
             (g.hom.app _ v)).left =
           D.groupoid.objects.left.fromSpecResidueField D.u ∧
-        IsSplitAt
-          (restrict (D.groupoid.realization C hS hU hR hP) g).groupoid
-          ((residueSectionValuedPoint D.groupoid C hS D.u hK U' v).class C D.S hS U'.obj) := by
+        AlgebraicGeometry.GroupoidInAlgebraicSpaces.IsSplitAt
+          (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (D.groupoid.realization C hS hU hR hP) g).groupoid
+          ((AlgebraicGeometry.Space.residueSectionValuedPoint D.groupoid C hS D.u hK U' v).class C D.S hS U'.obj) := by
   obtain ⟨W, hWstab, -, -, hWfin⟩ := D.exists_fiberOpens_stabilizer
   have hsep' : IsSeparated C D.S hS (D.groupoid.realization C hS hU hR hP).source.hom :=
-    isSeparated_realization_source D.groupoid C hS hU hR hP
+    AlgebraicGeometry.Space.isSeparated_realization_source D.groupoid C hS hU hR hP
   have hflat' : AlgebraicGeometry.Space.IsFlat C D.S hS
       (D.groupoid.realization C hS hU hR hP).source.hom := by
     rw [D.groupoid.realization_source C hS hU hR hP]
-    exact isFlat_yoneda_map C D.S hS _ hflat
-  have hfp' : IsLocallyOfFinitePresentation C D.S hS
+    exact AlgebraicGeometry.Space.isFlat_yoneda_map C D.S hS _ hflat
+  have hfp' : AlgebraicGeometry.Space.IsLocallyOfFinitePresentation C D.S hS
       (D.groupoid.realization C hS hU hR hP).source.hom := by
     rw [D.groupoid.realization_source C hS hU hR hP]
-    exact isLocallyOfFinitePresentation_yoneda_map C D.S hS _ hfp
+    exact AlgebraicGeometry.Space.isLocallyOfFinitePresentation_yoneda_map C D.S hS _ hfp
   have hUrep : (D.groupoid.realization C hS hU hR hP).objects.obj.IsRepresentable :=
-    inferInstanceAs (yoneda.obj (schemeSiteObject C hS hU)).IsRepresentable
-  set F := realizationFinitePart D.groupoid C hS hU hR hP
+    inferInstanceAs (yoneda.obj (AlgebraicGeometry.Space.schemeSiteObject C hS hU)).IsRepresentable
+  set F := AlgebraicGeometry.Space.realizationFinitePart D.groupoid C hS hU hR hP
   refine ⟨F.objects, F.objectProjection, ?_, F.objectProjection_etale, ?_,
-    etaleLocalStabilizerFibrePoint D.groupoid C hS hU hR D.u hK hP W hWfin hWstab F,
-    lies_over_stabilizerFibrePoint D.groupoid C hS hU hR D.u hK hP W hWfin hWstab F,
-    isSplitAt_stabilizerFibreValuedPoint D.groupoid C hS hU hR D.u hK hP W hWfin hWstab F⟩
-  · have := isRepresentable_finitePartWithSection C D.S hS _ F.unit F.unit_source
+    AlgebraicGeometry.Space.etaleLocalStabilizerFibrePoint D.groupoid C hS hU hR D.u hK hP W hWfin hWstab F,
+    AlgebraicGeometry.Space.lies_over_stabilizerFibrePoint D.groupoid C hS hU hR D.u hK hP W hWfin hWstab F,
+    AlgebraicGeometry.Space.isSplitAt_stabilizerFibreValuedPoint D.groupoid C hS hU hR D.u hK hP W hWfin hWstab F⟩
+  · have := AlgebraicGeometry.Space.isRepresentable_finitePartWithSection C D.S hS _ F.unit F.unit_source
       hsep' hflat' hfp' hUrep
     exact Functor.IsRepresentable.mk'
-      ((finitePartWithSection C D.S hS (D.groupoid.realization C hS hU hR hP).source
+      ((AlgebraicGeometry.Space.finitePartWithSection C D.S hS (D.groupoid.realization C hS hU hR hP).source
         F.unit F.unit_source).toSubfunctor.toFunctor.reprW ≪≫ F.objectsEquiv.symm)
   · rw [F.objectProjection_spec]
-    exact isSeparated_comp C D.S hS _ _ (isSeparated_of_isIso C D.S hS F.objectsEquiv.hom)
-      (isSeparated_ι_comp_baseMap_finitePartWithSection C D.S hS _ F.unit F.unit_source
+    exact AlgebraicGeometry.Space.isSeparated_comp C D.S hS _ _ (AlgebraicGeometry.Space.isSeparated_of_isIso C D.S hS F.objectsEquiv.hom)
+      (AlgebraicGeometry.Space.isSeparated_ι_comp_baseMap_finitePartWithSection C D.S hS _ F.unit F.unit_source
         hsep' hflat' hfp')
 
 end Stacks.Groupoids.GroupoidScheme

@@ -43,9 +43,10 @@ the sense of `Deformation.ToposThickening.FlatLift`.
 * [Stacks Project, Tag 08WA](https://stacks.math.columbia.edu/tag/08WA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits ZeroObject
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Deformation.ToposThickening
 
@@ -56,10 +57,11 @@ attribute [local instance 5000] Abelian.has_kernels Abelian.has_cokernels
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
 
 /-- **The situation of the functor of quotients carrying the morphism of `D`.** Its module is
 zero; nothing below uses it. The relative square of
@@ -83,9 +85,9 @@ structure ThickeningLift (ξ : CoherentObject D) {T' : SchemesOver D.Y} (h : ξ.
   /-- The lifted module on `X_{T'}`. -/
   F : Modules.{u, u} B S hS (D.space T').obj (D.space T').property
   /-- It is quasi-coherent (Stacks 03G9). -/
-  quasicoherent : F.IsQuasicoherentOnSite
+  quasicoherent : (SheafOfModules.IsQuasicoherentOnSite F)
   /-- It is of finite presentation (Stacks 03DL). -/
-  finitePresentation : F.IsFinitePresentationOnSite
+  finitePresentation : (SheafOfModules.IsFinitePresentationOnSite F)
   /-- It is flat over `T'` (Stacks 05VV). -/
   flat : IsFlatOver B S hS (D.space T').property (D.projection T').hom F
   /-- Its support is a closed subset proper over `T'` (Stacks 0CZD). -/
@@ -220,7 +222,7 @@ attribute [local instance] AlgebraicGeometry.Space.CoherentSituation.ThickeningL
 /-- The isomorphism classes of lifts of `ξ` across `h`. -/
 abbrev ThickeningLiftClass (ξ : CoherentObject D) {T' : SchemesOver D.Y} (h : ξ.T ⟶ T') :
     Type _ :=
-  Quotient (ThickeningLift.setoid D ξ h)
+  _root_.Quotient (ThickeningLift.setoid D ξ h)
 
 section FlatLift
 
@@ -314,3 +316,4 @@ end FlatLift
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

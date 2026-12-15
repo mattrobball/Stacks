@@ -88,17 +88,18 @@ which leaves the algebra universes free.
   [Tag 0A8D](https://stacks.math.columbia.edu/tag/0A8D) for the exactness of a right adjoint.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory'
 
 namespace DifferentialGraded.Bimodule
 
-open DifferentialGradedAlgebra DifferentialGradedModule CategoryTheory.ObjectProperty
+open DifferentialGradedAlgebra DifferentialGradedModule _root_.CategoryTheory.ObjectProperty
 
 variable {R : Type u} [CommRing R]
 
@@ -168,7 +169,7 @@ instance derivedExtensionEquivalence_inverse_isTriangulated (φ : A.Hom B)
 /-- The functor `- ⊗_A^𝐋 N : D(A, d) ⥤ D(B, d)` of
 `derivedTensorEquivalence N h2 h3` is additive. -/
 instance derivedTensorEquivalence_functor_additive (N : Bimodule A B)
-    [IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
+    [CategoryTheory.IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
     (h2 : ∀ X : derivedCategory' B,
       (∀ (n : ℤ) (f : (toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule ⟶
         X⟦n⟧), f = 0) → IsZero X)
@@ -179,7 +180,7 @@ instance derivedTensorEquivalence_functor_additive (N : Bimodule A B)
 /-- The functor `- ⊗_A^𝐋 N : D(A, d) ⥤ D(B, d)` of
 `derivedTensorEquivalence N h2 h3` commutes with shifts. -/
 instance derivedTensorEquivalence_functor_commShift (N : Bimodule A B)
-    [IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
+    [CategoryTheory.IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
     (h2 : ∀ X : derivedCategory' B,
       (∀ (n : ℤ) (f : (toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule ⟶
         X⟦n⟧), f = 0) → IsZero X)
@@ -190,7 +191,7 @@ instance derivedTensorEquivalence_functor_commShift (N : Bimodule A B)
 /-- The functor `- ⊗_A^𝐋 N : D(A, d) ⥤ D(B, d)` of
 `derivedTensorEquivalence N h2 h3` is `R`-linear. -/
 instance derivedTensorEquivalence_functor_linear (N : Bimodule A B)
-    [IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
+    [CategoryTheory.IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
     (h2 : ∀ X : derivedCategory' B,
       (∀ (n : ℤ) (f : (toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule ⟶
         X⟦n⟧), f = 0) → IsZero X)
@@ -201,7 +202,7 @@ instance derivedTensorEquivalence_functor_linear (N : Bimodule A B)
 /-- The functor `- ⊗_A^𝐋 N : D(A, d) ⥤ D(B, d)` of
 `derivedTensorEquivalence N h2 h3` is a triangulated functor. -/
 instance derivedTensorEquivalence_functor_isTriangulated (N : Bimodule A B)
-    [IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
+    [CategoryTheory.IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
     (h2 : ∀ X : derivedCategory' B,
       (∀ (n : ℤ) (f : (toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule ⟶
         X⟦n⟧), f = 0) → IsZero X)
@@ -231,7 +232,7 @@ theorem exists_derivedEquivalence_of_quasiIso_pair (A B E' E : DifferentialGrade
     (θ : E'.Hom A) (hθ : ∀ k : ℤ, Function.Bijective (θ.cohomologyMap k))
     (ψ : E'.Hom E) (hψ : ∀ k : ℤ, Function.Bijective (ψ.cohomologyMap k))
     (NE : Bimodule E B)
-    [IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj NE.rightModule)]
+    [CategoryTheory.IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj NE.rightModule)]
     (h2 : ∀ X : derivedCategory' B,
       (∀ (n : ℤ) (f : (toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj NE.rightModule ⟶
         X⟦n⟧), f = 0) → IsZero X)
@@ -298,7 +299,7 @@ together with the source's final clause that the equivalence constructed in (2) 
 theorem exists_derivedEquivalence_of_isCompactObject_and_isWeakGenerator
     (A B : DifferentialGradedAlgebra.{u, u} R)
     (hA : ∀ i : ℤ, i ≠ 0 → A.grading i = ⊥)
-    (P : derivedCategory' B) (hcompact : IsCompactObject.{u} P)
+    (P : derivedCategory' B) (hcompact : CategoryTheory.IsCompactObject.{u} P)
     (hgen : ∀ N : derivedCategory' B, (∀ (i : ℤ) (f : P ⟶ N⟦i⟧), f = 0) → IsZero N)
     (hvan : ∀ i : ℤ, i ≠ 0 → ∀ f : P ⟶ P⟦i⟧, f = 0)
     (hend : Nonempty (A.A ≃ₐ[R] End P)) :
@@ -308,24 +309,24 @@ theorem exists_derivedEquivalence_of_isCompactObject_and_isWeakGenerator
           Nonempty (G.functor.obj ((toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj
             (regularModule A)) ≅ P) := by
   obtain ⟨Q, hQ, ⟨eQ⟩⟩ := exists_propertyPFiltration_model B P
-  have hwQ := isWeakTriangulatedGenerator_singleton_of_iso eQ.symm
-    ((isWeakTriangulatedGenerator_singleton_iff_forall_hom_eq_zero P).2 hgen)
+  have hwQ := CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_of_iso eQ.symm
+    ((CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_iff_forall_hom_eq_zero P).2 hgen)
   have hvanish : ∀ k : ℤ, k ≠ 0 →
       ∀ f : (toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj Q ⟶
         (toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj (Q.shift k), f = 0 := fun k hk f =>
     (Iso.homCongr eQ (shiftCompare Q k ≪≫
-      (shiftFunctor (derivedCategory' B) k).mapIso eQ)).injective
+      (CategoryTheory.shiftFunctor (derivedCategory' B) k).mapIso eQ)).injective
       ((hvan k hk _).trans (hvan k hk _).symm)
   obtain ⟨ea⟩ := hend
   obtain ⟨θ, hθ⟩ := exists_hom_nonpositiveEndomorphismDGA_to_concentrated A B hA Q hQ hvanish
-    (ea.trans (Iso.endAlgEquiv (R := R) eQ.symm))
+    (ea.trans (CategoryTheory.Iso.endAlgEquiv (R := R) eQ.symm))
   obtain ⟨ψ, hψ⟩ := exists_hom_nonpositiveEndomorphismDGA_bijective_cohomologyMap B Q hQ
     (fun k hk => hvanish k hk.ne')
-  have : IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj
-      (endomorphism B Q).rightModule) := isCompactObject_of_iso eQ hcompact
+  have : CategoryTheory.IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj
+      (endomorphism B Q).rightModule) := CategoryTheory.isCompactObject_of_iso eQ hcompact
   obtain ⟨G, hadd, hlin, hsh, ⟨eG⟩⟩ := exists_derivedEquivalence_of_quasiIso_pair A B _ _ θ hθ ψ hψ
     (endomorphism B Q)
-    ((isWeakTriangulatedGenerator_singleton_iff_forall_hom_eq_zero _).1 hwQ)
+    ((CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_iff_forall_hom_eq_zero _).1 hwQ)
     (bijective_cohomologyEndomorphismComparison_endomorphism B Q hQ)
   exact ⟨G, hadd, hlin, hsh, ⟨eG.trans eQ⟩⟩
 
@@ -358,7 +359,7 @@ theorem derivedEquivalence_iff_exists_isCompactObject_and_isWeakGenerator
         G.functor.Additive ∧ G.functor.Linear R ∧
           ∃ hs : G.functor.CommShift ℤ, letI := hs; G.functor.IsTriangulated) ↔
       ∃ P : derivedCategory' B,
-        IsCompactObject.{u} P ∧
+        CategoryTheory.IsCompactObject.{u} P ∧
           (∀ N : derivedCategory' B, (∀ (i : ℤ) (f : P ⟶ N⟦i⟧), f = 0) → IsZero N) ∧
             (∀ i : ℤ, i ≠ 0 → ∀ f : P ⟶ P⟦i⟧, f = 0) ∧ Nonempty (A.A ≃ₐ[R] End P) := by
   constructor
@@ -374,3 +375,4 @@ theorem derivedEquivalence_iff_exists_isCompactObject_and_isWeakGenerator
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

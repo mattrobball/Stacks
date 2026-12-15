@@ -54,11 +54,11 @@ noncomputable section
 
 namespace SpectralDiagram.AbelianSystem
 
-variable {J : Type u} [SmallCategory J] [IsCofiltered J] {D : SpectralDiagram.{u, u} J}
+variable {J : Type u} [SmallCategory J] [IsCofiltered J] {D : Stacks.SpectralDiagram.{u, u} J}
 
 /-- The stage sheaves of the bundled reading `A.toSpectralAbelianSheafSystem` of a system `A` are
 the sheaves `A.sheaf j`. -/
-theorem toSpectralAbelianSheafSystem_E_obj_sheaf (A : D.AbelianSystem) (j : J) :
+theorem _root_.Stacks.SpectralDiagram.AbelianSystem.toSpectralAbelianSheafSystem_E_obj_sheaf (A : D.AbelianSystem) (j : J) :
     (A.toSpectralAbelianSheafSystem.E.obj j).sheaf = A.sheaf j := rfl
 
 end SpectralDiagram.AbelianSystem

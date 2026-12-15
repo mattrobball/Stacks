@@ -148,10 +148,10 @@ attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget�
 
 /-- `Hʲ(Lf^*g)` is invertible if and only if `f^*Hʲ(g)` is. -/
 private theorem isIso_homologyFunctor_map_derivedPullback_map_iff
-    {X Y : RingedSite.{u, u, u}}
+    {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
     [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-    (f : RingedToposSiteHom X Y)
+    (f : AlgebraicGeometry.RingedToposSiteHom X Y)
     [PreservesFiniteLimits f.pullbackTopos] [PreservesFiniteColimits f.pullbackTopos]
     [(pullbackOnHomotopy f).HasLeftDerivedFunctor
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
@@ -174,7 +174,7 @@ therefore stated for a morphism of ringed topoi, so that either may feed it. -/
 
 section Truncation
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}]
@@ -183,10 +183,10 @@ variable {X Y : RingedSite.{u, u, u}}
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [EnoughInjectives (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
   [EnoughInjectives (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
   (A : ObjectProperty (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
   (A' : ObjectProperty (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
-  [A.IsWeakSerreClass] [A'.IsWeakSerreClass]
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass A')]
   [PreservesFiniteLimits f.pullbackTopos] [PreservesFiniteColimits f.pullbackTopos]
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
@@ -241,14 +241,14 @@ comparison.** Fix a degree `j` and truncate at `-n ≤ j`. The truncation map is
 `j`. -/
 theorem isIso_derivedCounit_app_of_derivedCategoryB_of_truncation
     (hCounitPlus : DerivedCategoryB.derivedCategoryBPlus A ≤
-      (derivedPullbackPushforwardAdjunctionOfExact f).counitIsIso)
+      (CategoryTheory.Adjunction.counitIsIso (derivedPullbackPushforwardAdjunctionOfExact f)))
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (hK : DerivedCategoryB.derivedCategoryB A K) :
     IsIso ((derivedPullbackPushforwardAdjunctionOfExact f).counit.app K) := by
   rw [DerivedCategory.isIso_iff]
   intro j
   obtain ⟨n, hn⟩ : ∃ n : ℕ, -(n : ℤ) ≤ j := ⟨(-j).toNat, by omega⟩
-  have hπ := DerivedCategory.isIso_homologyMap_truncGEπ_app (-(n : ℤ)) j hn K
+  have hπ := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app (-(n : ℤ)) j hn K
   have hε : IsIso ((derivedPullbackPushforwardAdjunctionOfExact f).counit.app
       ((DerivedCategory.TStructure.t.truncGE (-(n : ℤ))).obj K)) :=
     hCounitPlus _ (OlssonLaszlo.truncGETower_obj_mem_plus A K hK n)
@@ -300,7 +300,7 @@ of the unit is invertible. Degreewise this says that `f^*Hʲ` of the unit is inv
 reflects isomorphisms between objects of `𝒜'`, which both `Hʲ(K)` and `Hʲ(Rf_*Lf^*K)` are. -/
 theorem isIso_derivedUnit_app_of_derivedCategoryB_of_truncation
     (hCounitPlus : DerivedCategoryB.derivedCategoryBPlus A ≤
-      (derivedPullbackPushforwardAdjunctionOfExact f).counitIsIso)
+      (CategoryTheory.Adjunction.counitIsIso (derivedPullbackPushforwardAdjunctionOfExact f)))
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
     (hK : DerivedCategoryB.derivedCategoryB A' K) :
     IsIso ((derivedPullbackPushforwardAdjunctionOfExact f).unit.app K) := by
@@ -353,20 +353,20 @@ the restricted right adjoint because `D_𝒜(𝒪)` lies in the subcategory of T
 counit is invertible; an adjunction whose two adjoints are fully faithful is an equivalence. -/
 def derivedPullbackEquivalenceUnboundedOfTruncation
     (hCounitPlus : DerivedCategoryB.derivedCategoryBPlus A ≤
-      (derivedPullbackPushforwardAdjunctionOfExact f).counitIsIso) :
+      (CategoryTheory.Adjunction.counitIsIso (derivedPullbackPushforwardAdjunctionOfExact f))) :
     (DerivedCategoryB.derivedCategoryB A').FullSubcategory ≌
       (DerivedCategoryB.derivedCategoryB A).FullSubcategory :=
   have hUnitB : DerivedCategoryB.derivedCategoryB A' ≤
-      (derivedPullbackPushforwardAdjunctionOfExact f).unitIsIso := fun K hK ↦
+      (CategoryTheory.Adjunction.unitIsIso (derivedPullbackPushforwardAdjunctionOfExact f)) := fun K hK ↦
     isIso_derivedUnit_app_of_derivedCategoryB_of_truncation f A A' hTrunc hA hEquiv hUnit
       hCounitPlus K hK
   have hCounitB : DerivedCategoryB.derivedCategoryB A ≤
-      (derivedPullbackPushforwardAdjunctionOfExact f).counitIsIso := fun K hK ↦
+      (CategoryTheory.Adjunction.counitIsIso (derivedPullbackPushforwardAdjunctionOfExact f)) := fun K hK ↦
     isIso_derivedCounit_app_of_derivedCategoryB_of_truncation f A hTrunc hCounitPlus K hK
-  letI hL := (derivedPullbackPushforwardAdjunctionOfExact f).fullyFaithfulιCompLeftAdjointOfLE
-    hUnitB
-  letI hR := (derivedPullbackPushforwardAdjunctionOfExact f).fullyFaithfulιCompRightAdjointOfLE
-    hCounitB
+  letI hL := (CategoryTheory.Adjunction.fullyFaithfulιCompLeftAdjointOfLE (derivedPullbackPushforwardAdjunctionOfExact f)
+    hUnitB)
+  letI hR := (CategoryTheory.Adjunction.fullyFaithfulιCompRightAdjointOfLE (derivedPullbackPushforwardAdjunctionOfExact f)
+    hCounitB)
   letI := hL.full
   letI := hL.faithful
   letI := hR.full
@@ -379,19 +379,19 @@ end Truncation
 
 section Relative
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [EnoughInjectives (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
   [EnoughInjectives (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))]
-  (f : RingedSite.Hom X Y)
-  (hf : SheafOfModules.IsFlatMapULift.{u, u, u}
+  (f : AlgebraicGeometry.RingedSite.Hom X Y)
+  (hf : AlgebraicGeometry.SheafOfModules.IsFlatMapULift.{u, u, u}
     (StacksPullbackFactorization.auxHomH f.toRingedToposSiteHom).fSharp)
   (A : ObjectProperty (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
   (A' : ObjectProperty (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
-  [A.IsWeakSerreClass] [A'.IsWeakSerreClass]
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass A')]
   (hA : ∀ M, A' M → A (f.toRingedToposSiteHom.pullbackTopos.obj M))
   (hEquiv : (A.lift (A'.ι ⋙ f.toRingedToposSiteHom.pullbackTopos)
     (fun N ↦ hA N.obj N.property)).IsEquivalence)
@@ -419,7 +419,7 @@ variable {X Y : RingedSite.{u, u, u}}
 include hf hA in
 omit [EnoughInjectives (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
   [EnoughInjectives (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))]
-  [A'.IsWeakSerreClass] in
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass A')] in
 /-- **Stacks 0D7W**, the assertion that derived pullback restricts. Let `f` be a flat morphism of
 ringed sites and let `𝒜 ⊂ Mod(𝒪)`, `𝒜' ⊂ Mod(𝒪')` be weak Serre subcategories with
 `f^*𝒜' ⊂ 𝒜`. Then `Lf^*` carries `D_{𝒜'}(𝒪')` into `D_𝒜(𝒪)`. Neither standing hypothesis is
@@ -443,7 +443,7 @@ theorem derivedCategoryB_derivedPullback_obj_relative :
 
 include hf hA hEquiv basisCover vanishing basisCover' vanishing' in
 omit [EnoughInjectives (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))]
-  [A'.IsWeakSerreClass] in
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass A')] in
 /-- **The truncation comparison of Tag 0D6W, in the form the equivalence consumes.** For `K` in
 `D_𝒜(𝒪)` the canonical map `Hʲ(Rf_*K) ⟶ Hʲ(Rf_*(τ_{≥ -n}K))` is invertible whenever `j ≥ -n`.
 

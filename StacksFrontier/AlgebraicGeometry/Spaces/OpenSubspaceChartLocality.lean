@@ -33,13 +33,15 @@ those charts vanish.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} {U : Subfunctor X.obj}
   {ι : Type v}
 
@@ -198,23 +200,23 @@ restricts to a module of finite presentation on `U`. -/
 theorem isFinitePresentationOnSite_modulePullback_openSubspaceHom_of_forall
     (hcU : ∀ j, chartPointsRange (c j) ⊆ Set.range (pointsMap B S hS U.toFunctor U.ι))
     (hUc : Set.range (pointsMap B S hS U.toFunctor U.ι) ⊆ ⋃ j, chartPointsRange (c j))
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (h : ∀ (j : ι) (T : SmallEtale B S hS X.obj),
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj T) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj T) →
         (T ⟶ c j) →
             Module.FinitePresentation (chartRing B S hS X.obj X.property T) (M.val.obj (op T))) :
-    ((modulePullback B S hS (openSubspaceHom B S hS U hU)).obj M).IsFinitePresentationOnSite := by
+    (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS (openSubspaceHom B S hS U hU)).obj M)) := by
   classical
   set Us := openSubspaceSpace B S hS U hU
   set f := openSubspaceHom B S hS U hU
   set hf := isEtale_openSubspaceHom B S hS U hU
   set P := (modulePullback B S hS f).obj M
-  have hPq : P.IsQuasicoherentOnSite :=
+  have hPq : (SheafOfModules.IsQuasicoherentOnSite P) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS f M hM
   have hPc : IsCartesianOnAffineCharts P :=
     isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS Us.obj Us.property P hPq
   have hfp : ∀ (A : SmallEtale B S hS Us.obj)
-      (_ : IsAffine ((SmallEtale.toOver B S hS Us.obj ⋙ BigFppfOver.toScheme B S hS).obj A))
+      (_ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Us.obj ⋙ BigFppfOver.toScheme B S hS).obj A))
       (j : ι), (A ⟶ liftChart hU hcU j) →
         Module.FinitePresentation (chartRing B S hS Us.obj Us.property A) (P.val.obj (op A)) := by
     intro A hA j g
@@ -232,7 +234,7 @@ theorem isFinitePresentationOnSite_modulePullback_openSubspaceHom_of_forall
   choose I Y a hYaff hY _ using fun (Z : SmallEtale B S hS Us.obj) =>
     SmallEtale.exists_affine_etale_ofArrows B S hS Us.obj Z
   let ι' := {q : Σ (A : SmallEtale B S hS Us.obj), (A ⟶ V) //
-    IsAffine ((SmallEtale.toOver B S hS Us.obj ⋙ BigFppfOver.toScheme B S hS).obj q.1) ∧
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Us.obj ⋙ BigFppfOver.toScheme B S hS).obj q.1) ∧
       ∃ j, Nonempty (q.1 ⟶ liftChart hU hcU j)}
   refine ⟨ι', fun q => q.val.1, fun q => q.val.2, ?_, fun q => ?_⟩
   · refine (SmallEtale.topology B S hS Us.obj).superset_covering ?_
@@ -248,3 +250,4 @@ theorem isFinitePresentationOnSite_modulePullback_openSubspaceHom_of_forall
     exact hasFiniteGlobalPresentation_over_of_finitePresentation P hPc hA
 
 end AlgebraicGeometry.Space
+end Stacks

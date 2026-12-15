@@ -56,40 +56,42 @@ intersection of the local rings at the points of `U` inside the function field,
 * [Stacks Project, Tag 0AXL](https://stacks.math.columbia.edu/tag/0AXL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SeparableGoUp
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (π : Y ⟶ X)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (π : Y ⟶ X)
 
 /-- The extension of function fields induced by a dominant morphism of integral schemes, as an
 algebra. -/
-abbrev functionFieldAlgebra [IsIntegral X] [IsIntegral Y] [IsDominant π] :
+abbrev functionFieldAlgebra [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant π] :
     Algebra X.functionField Y.functionField :=
   (dominantFunctionFieldMap π).toAlgebra
 
 /-- A dominant morphism of integral schemes sends the generic point to the generic point. -/
-theorem map_genericPoint [IsIntegral X] [IsIntegral Y] [IsDominant π] :
+theorem map_genericPoint [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant π] :
     π (genericPoint Y) = genericPoint X :=
-  ((tfae_isDominant_of_isIntegral π).out 1 2).mp ‹IsDominant π›
+  ((tfae_isDominant_of_isIntegral π).out 1 2).mp ‹AlgebraicGeometry.IsDominant π›
 
 /-- The inverse image of an open containing the generic point contains the generic point. -/
-theorem genericPoint_mem_preimage [IsIntegral X] [IsIntegral Y] [IsDominant π] (U : X.Opens)
+theorem genericPoint_mem_preimage [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant π] (U : X.Opens)
     (hU : genericPoint X ∈ U) : genericPoint Y ∈ π ⁻¹ᵁ U := by
   change π (genericPoint Y) ∈ U
   rwa [map_genericPoint π]
 
 /-- An open whose inverse image contains the generic point contains the generic point. -/
-theorem genericPoint_mem_of_mem_preimage [IsIntegral X] [IsIntegral Y] [IsDominant π]
+theorem genericPoint_mem_of_mem_preimage [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant π]
     (U : X.Opens) (hU : genericPoint Y ∈ π ⁻¹ᵁ U) : genericPoint X ∈ U := by
   rwa [← map_genericPoint π]
 
 /-- The function field map sends the germ of a section to the germ of its pullback. -/
-theorem dominantFunctionFieldMap_germ [IsIntegral X] [IsIntegral Y] [IsDominant π]
+theorem dominantFunctionFieldMap_germ [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant π]
     (U : X.Opens) (hU : genericPoint X ∈ U) (s : Γ(X, U)) :
     dominantFunctionFieldMap π (X.presheaf.germ U (genericPoint X) hU s) =
       Y.presheaf.germ (π ⁻¹ᵁ U) (genericPoint Y) (genericPoint_mem_preimage π U hU)
@@ -98,16 +100,16 @@ theorem dominantFunctionFieldMap_germ [IsIntegral X] [IsIntegral Y] [IsDominant 
   have : Nonempty (π ⁻¹ᵁ U) := ⟨⟨_, genericPoint_mem_preimage π U hU⟩⟩
   have h := dominantFunctionFieldMap_germToFunctionField_of_mem π (genericPoint Y) U
     (genericPoint_mem_preimage π U hU) (π ⁻¹ᵁ U) (genericPoint_mem_preimage π U hU) le_rfl s
-  rwa [Scheme.Hom.appLE_eq_app] at h
+  rwa [AlgebraicGeometry.Scheme.Hom.appLE_eq_app] at h
 
 /-- Two sections of the structure sheaf of an integral scheme with the same germ at the generic
 point are equal; over the empty open there is nothing to check. -/
-theorem sections_ext [IsIntegral X] {U : X.Opens} (s t : Γ(X, U))
+theorem sections_ext [AlgebraicGeometry.IsIntegral X] {U : X.Opens} (s t : Γ(X, U))
     (h : ∀ hU : genericPoint X ∈ U,
       X.presheaf.germ U (genericPoint X) hU s = X.presheaf.germ U (genericPoint X) hU t) :
     s = t := by
   by_cases hU : genericPoint X ∈ U
-  · exact germ_injective_of_isIntegral X (genericPoint X) hU (h hU)
+  · exact AlgebraicGeometry.germ_injective_of_isIntegral X (genericPoint X) hU (h hU)
   · obtain rfl : U = ⊥ := by
       refine SetLike.ext' (Set.eq_empty_iff_forall_notMem.2 fun x hx => hU ?_)
       have : Nonempty U := ⟨⟨x, hx⟩⟩
@@ -118,8 +120,8 @@ theorem sections_ext [IsIntegral X] {U : X.Opens} (s t : Γ(X, U))
 finite.** Over a nonempty affine open `V` of `X` the ring `Γ(Y, π⁻¹ V)` is a finite
 `Γ(X, V)`-algebra, and the two function fields are the fraction fields of these rings. -/
 @[sga "1 I 10.1" "partial"]
-theorem finiteDimensional_functionField [IsIntegral X] [IsIntegral Y] [IsFinite π]
-    [Surjective π] :
+theorem finiteDimensional_functionField [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsFinite π]
+    [AlgebraicGeometry.Surjective π] :
     letI := functionFieldAlgebra π
     FiniteDimensional X.functionField Y.functionField := by
   let := functionFieldAlgebra π
@@ -129,8 +131,8 @@ theorem finiteDimensional_functionField [IsIntegral X] [IsIntegral Y] [IsFinite 
   have : Nonempty (π ⁻¹ᵁ U) := ⟨⟨_, genericPoint_mem_preimage π U hηU⟩⟩
   let A := Γ(X, U)
   let B := Γ(Y, π ⁻¹ᵁ U)
-  have : IsDomain A := IsIntegral.component_integral U
-  have : IsDomain B := IsIntegral.component_integral (π ⁻¹ᵁ U)
+  have : IsDomain A := AlgebraicGeometry.IsIntegral.component_integral U
+  have : IsDomain B := AlgebraicGeometry.IsIntegral.component_integral (π ⁻¹ᵁ U)
   let : Algebra A B := (π.app U).hom.toAlgebra
   have : Module.Finite A B := π.finite_app U hU
   have hcompat : ∀ a : A, dominantFunctionFieldMap π (X.germToFunctionField U a) =
@@ -146,16 +148,16 @@ theorem finiteDimensional_functionField [IsIntegral X] [IsIntegral Y] [IsFinite 
   let : Algebra A L := ((dominantFunctionFieldMap π).comp (X.germToFunctionField U).hom).toAlgebra
   have : IsScalarTower A K L := IsScalarTower.of_algebraMap_eq' rfl
   have : IsScalarTower A B L := IsScalarTower.of_algebraMap_eq' (RingHom.ext hcompat)
-  have : IsFractionRing A K := functionField_isFractionRing_of_isAffineOpen X U hU
+  have : IsFractionRing A K := AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen X U hU
   have : IsFractionRing B L :=
-    functionField_isFractionRing_of_isAffineOpen Y (π ⁻¹ᵁ U) (hU.preimage π)
+    AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen Y (π ⁻¹ᵁ U) (hU.preimage π)
   apply Module.rank_lt_aleph0_iff.mp
   rw [Algebra.IsAlgebraic.rank_of_isFractionRing A K B L]
   exact Module.rank_lt_aleph0 A B
 
 section Trace
 
-variable [IsIntegral X] [IsIntegral Y] [IsFinite π] [Surjective π]
+variable [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsFinite π] [AlgebraicGeometry.Surjective π]
 
 /-- The germ at the generic point of a section of `𝒪_Y` over `π⁻¹ U`. -/
 abbrev germY (U : X.Opens) (hU : genericPoint X ∈ U) (s : Γ(Y, π ⁻¹ᵁ U)) : Y.functionField :=
@@ -197,7 +199,7 @@ theorem isIntegral_trace_germY (U : X.Opens) (hU : genericPoint X ∈ U) (s : Γ
   let : Algebra A (X.presheaf.stalk x) :=
     TopCat.Presheaf.algebra_section_stalk X.presheaf (⟨x, hxV⟩ : V)
   have : IsScalarTower A (X.presheaf.stalk x) K :=
-    functionField_isScalarTower X V ⟨x, hxV⟩
+    AlgebraicGeometry.functionField_isScalarTower X V ⟨x, hxV⟩
   exact h2.tower_top
 
 variable [IsNormal X]
@@ -269,7 +271,7 @@ def traceAddHom (U : X.Opens) : Γ(Y, π ⁻¹ᵁ U) →+ Γ(X, U) where
 /-- **The trace `π_* 𝒪_Y ⟶ 𝒪_X`** of a finite surjective morphism of integral schemes onto a
 normal scheme: on sections over `U` it is the field trace `Trace_{R(Y)/R(X)}`, which carries
 `Γ(Y, π⁻¹ U)` into `Γ(X, U)`. -/
-def traceHom : (Scheme.Modules.pushforward π).obj (SheafOfModules.unit Y.ringCatSheaf) ⟶
+def traceHom : (AlgebraicGeometry.Scheme.Modules.pushforward π).obj (SheafOfModules.unit Y.ringCatSheaf) ⟶
     (SheafOfModules.unit X.ringCatSheaf : X.Modules) :=
   ⟨PresheafOfModules.homMk
     { app U := AddCommGrpCat.ofHom (traceAddHom π U.unop)
@@ -286,14 +288,14 @@ end Trace
 
 section Multiplication
 
-variable [IsIntegral X] [IsIntegral Y] [IsDominant π]
+variable [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant π]
 
 /-- The restriction of a global function to an open. -/
-abbrev resTop (Z : Scheme.{u}) (V : Z.Opens) (e : Γ(Z, ⊤)) : Γ(Z, V) :=
+abbrev resTop (Z : AlgebraicGeometry.Scheme.{u}) (V : Z.Opens) (e : Γ(Z, ⊤)) : Γ(Z, V) :=
   Z.presheaf.map (homOfLE le_top).op e
 
 /-- The germ at the generic point of a restricted global function is its global germ. -/
-theorem germ_resTop (Z : Scheme.{u}) (V : Z.Opens) (e : Γ(Z, ⊤)) (x : Z) (hx : x ∈ V) :
+theorem germ_resTop (Z : AlgebraicGeometry.Scheme.{u}) (V : Z.Opens) (e : Γ(Z, ⊤)) (x : Z) (hx : x ∈ V) :
     Z.presheaf.germ V x hx (resTop Z V e) = Z.presheaf.germ ⊤ x trivial e :=
   Z.presheaf.germ_res_apply _ _ _ _
 
@@ -329,7 +331,7 @@ theorem mulApp_res (e : Γ(Y, ⊤)) {U V : X.Opens} (i : V ⟶ U) (t : Γ(X, U))
   rw [Y.presheaf.germ_res_apply, mulApp, mulApp, map_mul, map_mul, germ_resTop, germ_resTop,
     germ_app π V hXV, germ_app π U (i.le hXV), X.presheaf.germ_res_apply]
 
-omit [IsIntegral X] [IsDominant π] in
+omit [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsDominant π] in
 /-- `s ↦ b s` commutes with restriction along an inclusion of opens of `X`. -/
 theorem pushMulApp_res (b : Γ(Y, ⊤)) {U V : X.Opens} (i : V ⟶ U) (s : Γ(Y, π ⁻¹ᵁ U)) :
     pushMulApp π b V (Y.presheaf.map ((Opens.map π.base).map i).op s) =
@@ -338,13 +340,13 @@ theorem pushMulApp_res (b : Γ(Y, ⊤)) {U V : X.Opens} (i : V ⟶ U) (s : Γ(Y,
   rw [Y.presheaf.germ_res_apply, pushMulApp, pushMulApp, map_mul, map_mul, germ_resTop,
     germ_resTop, Y.presheaf.germ_res_apply]
 
-omit [IsIntegral X] [IsIntegral Y] [IsDominant π] in
+omit [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant π] in
 /-- `t ↦ t e` is linear over the sections of `𝒪_X`. -/
 theorem mulApp_mul (e : Γ(Y, ⊤)) (U : X.Opens) (r t : Γ(X, U)) :
     mulApp π e U (r * t) = π.app U r * mulApp π e U t := by
   rw [mulApp, mulApp, map_mul, mul_assoc]
 
-omit [IsIntegral X] [IsIntegral Y] [IsDominant π] in
+omit [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant π] in
 /-- `s ↦ b s` is linear over the sections of `𝒪_X`. -/
 theorem pushMulApp_mul (b : Γ(Y, ⊤)) (U : X.Opens) (r : Γ(X, U)) (s : Γ(Y, π ⁻¹ᵁ U)) :
     pushMulApp π b U (π.app U r * s) = π.app U r * pushMulApp π b U s := by
@@ -364,7 +366,7 @@ def pushMulAddHom (b : Γ(Y, ⊤)) (U : X.Opens) : Γ(Y, π ⁻¹ᵁ U) →+ Γ(
 
 /-- **Multiplication by a global function of `Y`, `𝒪_X ⟶ π_* 𝒪_Y`, `t ↦ t e`.** -/
 def mulHom (e : Γ(Y, ⊤)) : (SheafOfModules.unit X.ringCatSheaf : X.Modules) ⟶
-    (Scheme.Modules.pushforward π).obj (SheafOfModules.unit Y.ringCatSheaf) :=
+    (AlgebraicGeometry.Scheme.Modules.pushforward π).obj (SheafOfModules.unit Y.ringCatSheaf) :=
   ⟨PresheafOfModules.homMk
     { app U := AddCommGrpCat.ofHom (mulAddHom π e U.unop)
       naturality {U V} i := by
@@ -374,8 +376,8 @@ def mulHom (e : Γ(Y, ⊤)) : (SheafOfModules.unit X.ringCatSheaf : X.Modules) �
 
 /-- **Multiplication by a global function of `Y` on `π_* 𝒪_Y`.** -/
 def pushMulHom (b : Γ(Y, ⊤)) :
-    (Scheme.Modules.pushforward π).obj (SheafOfModules.unit Y.ringCatSheaf) ⟶
-      (Scheme.Modules.pushforward π).obj (SheafOfModules.unit Y.ringCatSheaf) :=
+    (AlgebraicGeometry.Scheme.Modules.pushforward π).obj (SheafOfModules.unit Y.ringCatSheaf) ⟶
+      (AlgebraicGeometry.Scheme.Modules.pushforward π).obj (SheafOfModules.unit Y.ringCatSheaf) :=
   ⟨PresheafOfModules.homMk
     { app U := AddCommGrpCat.ofHom (pushMulAddHom π b U.unop)
       naturality {U V} i := by
@@ -385,30 +387,30 @@ def pushMulHom (b : Γ(Y, ⊤)) :
 
 /-- On sections over `U`, `mulHom π e` sends `t` to `t e`. -/
 @[simp] theorem mulHom_app (e : Γ(Y, ⊤)) (U : X.Opens) (t : Γ(X, U)) :
-    Scheme.Modules.Hom.app (mulHom π e) U t = π.app U t * resTop Y (π ⁻¹ᵁ U) e := rfl
+    AlgebraicGeometry.Scheme.Modules.Hom.app (mulHom π e) U t = π.app U t * resTop Y (π ⁻¹ᵁ U) e := rfl
 
-omit [IsIntegral X] [IsDominant π] in
+omit [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsDominant π] in
 /-- On sections over `U`, `pushMulHom π b` sends `s` to `b s`. -/
 @[simp] theorem pushMulHom_app (b : Γ(Y, ⊤)) (U : X.Opens) (s : Γ(Y, π ⁻¹ᵁ U)) :
-    Scheme.Modules.Hom.app (pushMulHom π b) U s = resTop Y (π ⁻¹ᵁ U) b * s := rfl
+    AlgebraicGeometry.Scheme.Modules.Hom.app (pushMulHom π b) U s = resTop Y (π ⁻¹ᵁ U) b * s := rfl
 
 end Multiplication
 
 section Identity
 
-variable [IsIntegral X] [IsIntegral Y] [IsFinite π] [Surjective π] [IsNormal X]
+variable [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsFinite π] [AlgebraicGeometry.Surjective π] [IsNormal X]
 
-omit [IsIntegral X] [IsNormal X] in
+omit [AlgebraicGeometry.IsIntegral X] [IsNormal X] in
 /-- The value on sections of a finite sum of morphisms of `𝒪_X`-modules is the sum of the values.
 -/
 theorem sum_app {M N : X.Modules} {ι : Type*} (s : Finset ι) (f : ι → (M ⟶ N)) (U : X.Opens)
     (x : Γ(M, U)) :
-    Scheme.Modules.Hom.app (∑ i ∈ s, f i) U x = ∑ i ∈ s, Scheme.Modules.Hom.app (f i) U x := by
+    AlgebraicGeometry.Scheme.Modules.Hom.app (∑ i ∈ s, f i) U x = ∑ i ∈ s, AlgebraicGeometry.Scheme.Modules.Hom.app (f i) U x := by
   classical
   induction s using Finset.induction_on with
   | empty => simp
   | insert a s ha ih =>
-    rw [Finset.sum_insert ha, Finset.sum_insert ha, Scheme.Modules.Hom.add_app,
+    rw [Finset.sum_insert ha, Finset.sum_insert ha, AlgebraicGeometry.Scheme.Modules.Hom.add_app,
       AddCommGrpCat.hom_add_apply, ih]
 
 /-- **The trace identity on `π_* 𝒪_Y`.** If global functions `bᵢ, eᵢ` of `Y` and `d` of `X`
@@ -422,10 +424,10 @@ theorem sum_traceHom_comp_mulHom {n : ℕ} (b e : Fin n → Γ(Y, ⊤)) (d : Γ(
             (Y.presheaf.germ ⊤ (genericPoint Y) trivial (b i) * σ)) *
               Y.presheaf.germ ⊤ (genericPoint Y) trivial (e i)) :
     ∑ i, pushMulHom π (b i) ≫ traceHom π ≫ mulHom π (e i) =
-      (Scheme.smulEnd X d).asHom.app ((Scheme.Modules.pushforward π).obj
+      (Scheme.smulEnd X d).asHom.app ((AlgebraicGeometry.Scheme.Modules.pushforward π).obj
         (SheafOfModules.unit Y.ringCatSheaf)) := by
   let := functionFieldAlgebra π
-  refine Scheme.Modules.hom_ext _ _ fun U => ?_
+  refine AlgebraicGeometry.Scheme.Modules.hom_ext _ _ fun U => ?_
   ext s₀
   rw [sum_app]
   let s : Γ(Y, π ⁻¹ᵁ U) := s₀
@@ -441,3 +443,4 @@ end Identity
 end AlgebraicGeometry.SeparableGoUp
 
 end
+end Stacks

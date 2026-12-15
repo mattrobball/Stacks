@@ -37,29 +37,31 @@ zero-dimensional, contradicting `dim W > 0`.
 * [Stacks Project, Tag 01X0](https://stacks.math.columbia.edu/tag/01X0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A scheme proper over a field and affine is zero-dimensional.** Properness plus affineness
 of the structure morphism is finiteness ([Stacks, Tag 01WN]), a finite morphism to a field is
 locally quasi-finite, and a locally Artinian scheme is discrete. -/
 public theorem topologicalKrullDim_le_zero_of_isAffine_of_isProper (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [IsAffine X] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsAffine X] :
     topologicalKrullDim X ≤ 0 := by
-  have : IsFinite f :=
-    (IsFinite.iff_isProper_and_isAffineHom (f := f)).2 ⟨inferInstance, inferInstance⟩
-  have : IsLocallyArtinian X := IsLocallyArtinian.of_locallyQuasiFinite f
+  have : AlgebraicGeometry.IsFinite f :=
+    (AlgebraicGeometry.IsFinite.iff_isProper_and_isAffineHom (f := f)).2 ⟨inferInstance, inferInstance⟩
+  have : AlgebraicGeometry.IsLocallyArtinian X := AlgebraicGeometry.IsLocallyArtinian.of_locallyQuasiFinite f
   exact topologicalKrullDim_zero_of_discreteTopology X
 
 /-- **A positive power of an ample invertible module on an integral scheme proper over a field
 and of positive dimension is the sheaf of a nonempty effective Cartier divisor.** -/
 public theorem exists_effectiveCartierDivisor_tensorPower_of_isAmple (k : Type u) [Field k]
-    {W : Scheme.{u}} (g : W ⟶ Spec (.of k)) [IsProper g] [IsIntegral W]
+    {W : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.IsIntegral W]
     (hdim : 0 < topologicalKrullDim W) (M : W.Modules)
     [Stacks.Ample.IsInvertibleModule W M] (hM : Scheme.Modules.IsAmple W M) :
     ∃ (n : ℕ) (D : W.IdealSheafData), 1 ≤ n ∧
@@ -67,8 +69,8 @@ public theorem exists_effectiveCartierDivisor_tensorPower_of_isAmple (k : Type u
       Nonempty (Scheme.Modules.tensorPowerModules M (n : ℤ) ≅
         Stacks.Divisors.invertibleSheaf D) := by
   classical
-  have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian g
-  have : CompactSpace W := QuasiCompact.compactSpace_of_compactSpace g
+  have : AlgebraicGeometry.IsLocallyNoetherian W := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
+  have : CompactSpace W := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace g
   obtain ⟨x₀⟩ : Nonempty W := inferInstance
   -- [Stacks, Tag 09NV]: an affine `W_s` containing `x₀`
   obtain ⟨n, hn, s, haff, hTs, -⟩ :=
@@ -99,7 +101,7 @@ public theorem exists_effectiveCartierDivisor_tensorPower_of_isAmple (k : Type u
     have hsupp : (zeroScheme W (Stacks.Ample.tensorPowModule W M (n : ℤ)) t).supportSet
         = (∅ : Set W) := by
       rw [show ∀ D : W.IdealSheafData, D.supportSet = (D.support : Set W) from fun _ => rfl,
-        ← Scheme.IdealSheafData.range_subschemeι]
+        ← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
       exact Set.range_eq_empty _
     have hcompl := nonvanishingLocus_eq_compl_supportSet_zeroScheme
       (Stacks.Ample.tensorPowModule W M (n : ℤ)) _ hne0'
@@ -112,8 +114,8 @@ public theorem exists_effectiveCartierDivisor_tensorPower_of_isAmple (k : Type u
     have htop : Stacks.AmpleTheory.powNonvanishingOpen W M n s = (⊤ : W.Opens) :=
       Opens.ext ((Stacks.AmpleTheory.coe_powNonvanishingOpen W M n s).trans huniv)
     rw [htop] at haff
-    have : IsAffine (⊤ : W.Opens).toScheme := haff
-    have : IsAffine W := IsAffine.of_isIso W.topIso.inv
+    have : AlgebraicGeometry.IsAffine (⊤ : W.Opens).toScheme := haff
+    have : AlgebraicGeometry.IsAffine W := AlgebraicGeometry.IsAffine.of_isIso W.topIso.inv
     exact absurd hdim (not_lt_of_ge (topologicalKrullDim_le_zero_of_isAffine_of_isProper k g))
   · obtain ⟨e, -⟩ := (existsUnique_invertibleSheafIso_zeroScheme W _ _ hreg).exists
     exact ⟨(Stacks.PowerFamilyBridge.invertibleTensorPowerModuleIso W M (n : ℤ)).trans e.symm⟩
@@ -121,3 +123,4 @@ public theorem exists_effectiveCartierDivisor_tensorPower_of_isAmple (k : Type u
 end AlgebraicGeometry
 
 end
+end Stacks

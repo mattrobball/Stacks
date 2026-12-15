@@ -43,11 +43,13 @@ Definition 0309 as `IsDomain` plus `IsIntegrallyClosed`.
 * [Stacks Project, Tag 031T](https://stacks.math.columbia.edu/tag/031T)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- In a Noetherian normal domain, an element `x` which becomes divisible by a nonzero `a` in
 every localization at a prime of height one is already divisible by `a`.
@@ -98,3 +100,4 @@ theorem mem_span_singleton_iff_forall_height_one
 end Ideal
 
 end
+end Stacks

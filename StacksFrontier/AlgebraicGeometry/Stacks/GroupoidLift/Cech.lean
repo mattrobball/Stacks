@@ -27,6 +27,7 @@ leftmost factor is the last vertex.
 * `card_cech_lt`: the nerve stays below an uncountable cardinal.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -227,3 +228,4 @@ theorem codeg_comp_vₗ (n : ℕ) : (codeg A' C' n).comp (vₗ A' C' (n + 1)) = 
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

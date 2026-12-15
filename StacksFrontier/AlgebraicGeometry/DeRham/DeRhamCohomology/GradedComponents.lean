@@ -45,9 +45,11 @@ equivalence by simplification.
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 universe u v w
 
@@ -122,3 +124,4 @@ theorem exteriorPower_oneEquiv_mem_gradedDifferentialComponent
   simp [gradedDifferentialComponent, Submodule.mem_map]
 
 end KaehlerDifferential
+end Stacks

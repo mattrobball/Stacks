@@ -67,13 +67,15 @@ calculation on the legs; the isomorphism in the stated direction is its inverse.
 * [Stacks Project, Tag 0D70](https://stacks.math.columbia.edu/tag/0D70)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace CategoryTheory.CosimplicialObject
+open scoped _root_.CategoryTheory.CosimplicialObject
 
 variable {A : Type u} [Category.{v} A] (X : SimplexCategory ⥤ A)
 
@@ -235,3 +237,4 @@ end CocontinuousSimplicialSite
 end CategoryTheory
 
 end
+end Stacks

@@ -33,7 +33,8 @@ this module cites it rather than carrying a second copy.
 * [The Stacks Project, Lemma 15.82.9 (0677)](https://stacks.math.columbia.edu/tag/0677)
 -/
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open StacksDraft.PseudoCoherence
 
 namespace PseudoCoherence
@@ -75,3 +76,4 @@ public theorem relativelyPseudoCoherentFrom_and_relativelyPseudoCoherent_of_boun
   exact ⟨hmain, fun hterms m => hmain m fun i => hterms i (m - i)⟩
 
 end PseudoCoherence
+end Stacks

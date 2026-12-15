@@ -11,15 +11,16 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 09DT "the relative normal closure" IntermediateField.normalClosure
 add_to_stacks 0BMG "relative normal closure (covers 1 and 2)" IntermediateField.normalClosure
 add_to_stacks 09DT "normal" normalClosure.normal
 add_to_stacks 09DT "finite dimensional" normalClosure.is_finiteDimensional
 add_to_stacks 09DT "unique" IsNormalClosure.equiv
 
-open IntermediateField
+open _root_.IntermediateField
 
-attribute [mk_iff] IsNormalClosure
+attribute [mk_iff isNormalClosure_iff] IsNormalClosure
 
 /-- Auxiliary definition for `AlgHom.liftNormalClosure`. -/
 noncomputable def AlgHom.liftNormalClosureAux
@@ -44,21 +45,21 @@ noncomputable def AlgHom.liftNormalClosure
     {F E N L : Type*} [Field F] [Field E] [Field N] [Field L]
     [Algebra F E] [Algebra F N] [Algebra F L]
     [IsNormalClosure F E N] [Normal F L]
-    (i : E →ₐ[F] L) (j : E →ₐ[F] N) : N →ₐ[F] L := (i.liftNormalClosureAux j).val
+    (i : E →ₐ[F] L) (j : E →ₐ[F] N) : N →ₐ[F] L := ((liftNormalClosureAux i j)).val
 
 theorem AlgHom.liftNormalClosure_commutes
     {F E N L : Type*} [Field F] [Field E] [Field N] [Field L]
     [Algebra F E] [Algebra F N] [Algebra F L]
     [IsNormalClosure F E N] [Normal F L]
     (i : E →ₐ[F] L) (j : E →ₐ[F] N) :
-    (i.liftNormalClosure j).comp j = i := (i.liftNormalClosureAux j).property
+    ((liftNormalClosure i j)).comp j = i := ((liftNormalClosureAux i j)).property
 
 @[simp] theorem AlgHom.liftNormalClosure_commutes'
     {F E N L : Type*} [Field F] [Field E] [Field N] [Field L]
     [Algebra F E] [Algebra F N] [Algebra F L]
     [IsNormalClosure F E N] [Normal F L]
     (i : E →ₐ[F] L) (j : E →ₐ[F] N) (x : E) :
-    i.liftNormalClosure j (j x) = i x := congr($(liftNormalClosure_commutes i j) x)
+    (liftNormalClosure i j (j x)) = i x := congr($(liftNormalClosure_commutes i j) x)
 
 /-- An even more relative version of `normalClosure`. Given `L/N/M` and `L/K` and `N/K`,
 the normal closure of `N/K` in `L/K` is actually an `M`-subalgebra of `L`. -/
@@ -104,7 +105,7 @@ theorem finiteDimensional_normalClosure_of_tower (K M N L : Type*)
     rw [adjoin_toSubalgebra_of_isAlgebraic fun _ _ ↦ Algebra.IsAlgebraic.isAlgebraic _,
       ← Algebra.adjoin_span, b.span_eq, Submodule.top_coe, Algebra.adjoin_univ]
   replace hmb := congr(($hmb).restrictScalars K)
-  rw [restrictScalars_adjoin', restrictScalars_top] at hmb
+  rw [IntermediateField.restrictScalars_adjoin', restrictScalars_top] at hmb
   let roots := Finset.univ.biUnion fun i ↦ ((minpoly K (b i)).aroots L).toFinset
   have hroots (x) (hx : x ∈ roots) : IsIntegral K x := by
     obtain ⟨p, hp1, hp2⟩ := by simpa [roots] using hx
@@ -115,7 +116,7 @@ theorem finiteDimensional_normalClosure_of_tower (K M N L : Type*)
     simp_rw [Set.range_subset_iff]
     refine ⟨fun x ↦ ?_, fun i ↦ subset_adjoin _ _ ?_⟩
     · change f.comp (Algebra.algHom K M N) x ∈ C
-      obtain ⟨y, hy⟩ := (f.comp (Algebra.algHom K M N)).exists_algebraMap_of_normal x
+      obtain ⟨y, hy⟩ := (AlgHom.exists_algebraMap_of_normal (f.comp (Algebra.algHom K M N)) x)
       rw [hy]
       exact _root_.algebraMap_mem _ _
     · simpa [roots] using ⟨i, by simp [minpoly.ne_zero (Algebra.IsIntegral.isIntegral _)]⟩
@@ -135,7 +136,7 @@ theorem normal_iff_comp_surjective
   simp_rw [e.transfer_normal, normal_iff_forall_fieldRange_le,
     (e.arrowCongr .refl).surjective.forall, h.forall,
     (Algebra.IsAlgebraic.algEquivEquivAlgHom F E).surjective.forall]
-  simp [fieldRange_comp, ← AlgHom.fieldRange_eq_map]
+  simp [IntermediateField.fieldRange_comp, ← AlgHom.fieldRange_eq_map]
 
 theorem normal_iff_comp_bijective
     {F E N : Type*} [Field F] [Field E] [Field N]
@@ -144,7 +145,7 @@ theorem normal_iff_comp_bijective
   have : Function.Injective (i.comp (A := E)) := fun _ _ ↦ (AlgHom.cancel_left i.injective).mp
   simp_rw [normal_iff_comp_surjective i, Function.Bijective, this, true_and]
 
-open TensorProduct PiTensorProduct
+open TensorProduct _root_.PiTensorProduct
 
 /-- **Stacks 0EXL** (the underlying map).
 The canonical `F`-algebra map `(⨂[F] _ : K →ₐ[F] L, K) →ₐ[F] L` whose restriction to the tensor
@@ -155,7 +156,7 @@ factor indexed by an embedding `f : K →ₐ[F] L` is `f` itself; equivalently, 
 def piTensorProductEmbeddings (F K L : Type*)
     [CommSemiring F] [Semiring K] [CommSemiring L] [Algebra F K] [Algebra F L]
     [Fintype (K →ₐ[F] L)] : (⨂[F] _ : K →ₐ[F] L, K) →ₐ[F] L :=
-  productMap id
+  PiTensorProduct.productMap id
 
 @[simp] theorem piTensorProductEmbeddings_tprod {F K L : Type*}
     [CommSemiring F] [Semiring K] [CommSemiring L] [Algebra F K] [Algebra F L]
@@ -170,7 +171,7 @@ theorem piTensorProductEmbeddings_singleAlgHom {F K L : Type*}
     [CommSemiring F] [Semiring K] [CommSemiring L] [Algebra F K] [Algebra F L]
     [Fintype (K →ₐ[F] L)] [DecidableEq (K →ₐ[F] L)] (f : K →ₐ[F] L) (x : K) :
     piTensorProductEmbeddings F K L (singleAlgHom f x) = f x :=
-  productMap_singleAlgHom id f x
+  PiTensorProduct.productMap_singleAlgHom id f x
 
 /-- **Stacks 0EXL** (range).
 For an algebraic extension `K/F`, the range of `piTensorProductEmbeddings F K L` as a subalgebra
@@ -182,8 +183,8 @@ theorem range_piTensorProductEmbeddings (F K L : Type*)
     (piTensorProductEmbeddings F K L).range = (normalClosure F K L).toSubalgebra := by
   have (f : K →ₐ[F] L) : Algebra.IsAlgebraic F f.fieldRange :=
     (AlgEquiv.ofInjectiveField f).isAlgebraic
-  simp [piTensorProductEmbeddings, range_productMap, normalClosure,
-    iSup_toSubalgebra_of_isAlgebraic]
+  simp [piTensorProductEmbeddings, PiTensorProduct.range_productMap, normalClosure,
+    IntermediateField.iSup_toSubalgebra_of_isAlgebraic]
 
 instance (F E N : Type*) [Field F] [Field E] [Field N]
     [Algebra F E] [Algebra F N] [Algebra.IsAlgebraic F E] [IsNormalClosure F E N] :
@@ -223,3 +224,4 @@ theorem IsNormalClosure.piTensorProductEmbeddings_surjective
     Function.Surjective (piTensorProductEmbeddings F K L) := by
   rw [← AlgHom.range_eq_top, range_piTensorProductEmbeddings, normalClosure_eq_top,
     top_toSubalgebra]
+end Stacks

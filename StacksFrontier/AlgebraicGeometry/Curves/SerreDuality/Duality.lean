@@ -106,11 +106,12 @@ sheaf, which is coherent because properness makes `X` locally Noetherian.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -261,7 +262,7 @@ theorem finrank_structureSheafCohomology_eq_finrank_cohomologyOverField_relative
   let : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   let : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
   have : FiniteDimensional k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1) :=
     finiteDimensional_cohomologyOverField_of_isProper k f _ 1
@@ -307,3 +308,4 @@ theorem genus_eq_finrank_structureSheafCohomology_and_eq_finrank_relativeDualizi
 end AlgebraicGeometry.CurveDuality
 
 end
+end Stacks

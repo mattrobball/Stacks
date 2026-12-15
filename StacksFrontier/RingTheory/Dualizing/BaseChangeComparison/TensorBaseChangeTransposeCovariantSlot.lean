@@ -66,9 +66,10 @@ abstract move instantiates at whichever isomorphism it was handed.
 * [Stacks Project, Tag 06XZ](https://stacks.math.columbia.edu/tag/06XZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open CochainComplex.DerivedTensor
 open CochainComplex.DerivedExtensionScalars
 
@@ -198,3 +199,4 @@ theorem tensorBaseChangeMor_transpose_eq_covariant_slot
 end Dualizing
 
 end
+end Stacks

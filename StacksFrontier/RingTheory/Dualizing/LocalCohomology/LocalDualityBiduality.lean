@@ -54,9 +54,10 @@ no completion to undo.
 * [Stacks Project, Tag 0ATK](https://stacks.math.columbia.edu/tag/0ATK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StacksDraft.DerivedHom
 open Stacks.LocalCohomology.CechFormula
 
 attribute [local instance] HasDerivedCategory.standard
@@ -229,3 +230,4 @@ end LocalDuality
 end Dualizing
 
 end
+end Stacks

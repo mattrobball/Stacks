@@ -125,13 +125,15 @@ affine charts only.
 * [Stacks Project, Tag 04CO](https://stacks.math.columbia.edu/tag/04CO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 variable {C : Type*} [Category C] {F : C ⥤ Type u}
 
@@ -149,14 +151,15 @@ theorem image_preimage_ι (Z G : Subfunctor F) : (Z.preimage G.ι).image G.ι = 
 /-- The range of the composite of the inclusion of the inverse image `G⁻¹ Z` into `G` with the
 inclusion of `G` into `F` is the intersection `Z ⊓ G`. -/
 theorem range_preimage_ι_comp_ι (Z G : Subfunctor F) :
-    range ((Z.preimage G.ι).ι ≫ G.ι) = Z ⊓ G := by
-  rw [range_comp, range_ι, image_preimage_ι]
+    CategoryTheory.Subfunctor.range ((Z.preimage G.ι).ι ≫ G.ι) = Z ⊓ G := by
+  rw [CategoryTheory.Subfunctor.range_comp, CategoryTheory.Subfunctor.range_ι, image_preimage_ι]
 
 end CategoryTheory.Subfunctor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U X : AlgebraicSpaces B S hS}
 
 /-! ### Restriction of global regular functions along an étale morphism -/
@@ -199,9 +202,9 @@ theorem vanishingIdealAt_restrict (φ : U ⟶ X) (hφ : IsEtale B S hS φ.hom) {
 postcomposition is: the two have the same underlying scheme. -/
 theorem isAffine_smallEtalePostcomp_obj_iff (φ : U ⟶ X) (hφ : IsEtale B S hS φ.hom)
     (V : SmallEtale B S hS U.obj) :
-    IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj
+    AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj
         ((smallEtalePostcomp B S hS φ hφ).obj V)).obj ↔
-      IsAffine ((SmallEtale.toSchemes B S hS U.obj).obj V).obj :=
+      AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS U.obj).obj V).obj :=
   Iff.rfl
 
 /-! ### The zero locus of the restricted functions -/
@@ -242,10 +245,10 @@ theorem definingIdealAt_vanishingSubspace_eq (X : AlgebraicSpaces B S hS) {r : �
     (f : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS X)).sections)
     (Z : ClosedSubspaces B S hS X.obj)
     (hZ : ∀ W : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj W).obj →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj W).obj →
       definingIdealAt B S hS X Z (op W) = vanishingIdealAt B S hS X f W)
     (W : SmallEtale B S hS X.obj)
-    (hW : IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj W).obj) :
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj W).obj) :
     definingIdealAt B S hS X (vanishingSubspace B S hS X f) (op W) =
       vanishingIdealAt B S hS X f W := by
   rw [show vanishingSubspace B S hS X f = Z from
@@ -282,7 +285,7 @@ needs; see the implementation notes. -/
 theorem preimage_vanishingSubfunctor_le_restrict (φ : U ⟶ X) (hφ : IsEtale B S hS φ.hom) {r : ℕ}
     (f : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS X)).sections)
     (h : ∀ W : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj W).obj →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj W).obj →
       definingIdealAt B S hS X (vanishingSubspace B S hS X f) (op W) =
         vanishingIdealAt B S hS X f W) :
     (vanishingSubfunctor B S hS X f).preimage φ.hom ≤
@@ -308,7 +311,7 @@ hypothesis at all; the hypothesis is used only for the other one, by
 theorem vanishingSubfunctor_restrict_eq_preimage (φ : U ⟶ X) (hφ : IsEtale B S hS φ.hom) {r : ℕ}
     (f : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS X)).sections)
     (h : ∀ W : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj W).obj →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj W).obj →
       definingIdealAt B S hS X (vanishingSubspace B S hS X f) (op W) =
         vanishingIdealAt B S hS X f W) :
     vanishingSubfunctor B S hS U (fun i ↦ unitSectionsRestrict B S hS φ hφ (f i)) =
@@ -347,7 +350,7 @@ theorem vanishingSubfunctor_inf_eq_preimage_of_isOpenSubspace (X : AlgebraicSpac
     {r : ℕ} (f : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS X)).sections)
     (W : Subfunctor X.obj) (hW : IsOpenSubspace B S hS W)
     (h : ∀ V : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj V).obj →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj V).obj →
       definingIdealAt B S hS X (vanishingSubspace B S hS X f) (op V) =
         vanishingIdealAt B S hS X f V) :
     vanishingSubfunctor B S hS X f ⊓ W =
@@ -358,8 +361,9 @@ theorem vanishingSubfunctor_inf_eq_preimage_of_isOpenSubspace (X : AlgebraicSpac
   rw [vanishingSubfunctor_restrict_eq_preimage B S hS
       (ObjectProperty.homMk W.ι : (⟨W.toFunctor, hW.1⟩ : AlgebraicSpaces B S hS) ⟶ X)
       (isEtale_of_isOpenImmersion B S hS hW.2) f h,
-    ObjectProperty.homMk_hom, Subfunctor.range_preimage_ι_comp_ι]
+    ObjectProperty.homMk_hom, CategoryTheory.Subfunctor.range_preimage_ι_comp_ι]
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

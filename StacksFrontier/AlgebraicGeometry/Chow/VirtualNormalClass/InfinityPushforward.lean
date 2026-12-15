@@ -55,7 +55,7 @@ variable (C : ChowSituation.{u}) {X X' W W' U U' : Scheme.{u}} (f : X ⟶ C.S) (
   (φ : W' ⟶ W) (hφ : φ ≫ π = π' ≫ h) (e : U' ⟶ U) (he : e ≫ j = j' ≫ φ)
 
 /-- The base change `φ_T : W' ×_{X'} T ⟶ W ×_X T` of `φ` to a test scheme `g : T ⟶ X'`. -/
-abbrev testMapOver {T : Scheme.{u}} (g : T ⟶ X') : pullback π' g ⟶ pullback π (g ≫ h) :=
+abbrev testMapOver {T : Scheme.{u}} (g : T ⟶ X') : Limits.pullback π' g ⟶ Limits.pullback π (g ≫ h) :=
   pullback.map π' g π (g ≫ h) φ (𝟙 T) h hφ.symm (by simp)
 
 include he hφ in
@@ -65,7 +65,7 @@ theorem openMapOver_eq : (j' ≫ π') ≫ h = e ≫ (j ≫ π) := by
 
 /-- The base change `U' ×_{X'} T ⟶ U ×_X T` of `e` to a test scheme `g : T ⟶ X'`. -/
 abbrev openMapOver {T : Scheme.{u}} (g : T ⟶ X') :
-    pullback (j' ≫ π') g ⟶ pullback (j ≫ π) (g ≫ h) :=
+    Limits.pullback (j' ≫ π') g ⟶ Limits.pullback (j ≫ π) (g ≫ h) :=
   pullback.map (j' ≫ π') g (j ≫ π) (g ≫ h) e (𝟙 T) h (openMapOver_eq h π j π' j' φ hφ e he)
     (by simp)
 
@@ -87,7 +87,7 @@ theorem openMapOver_snd {T : Scheme.{u}} (g : T ⟶ X') :
   simp
 
 /-- The map `W ×_X T ⟶ W ×_X X'` induced by a test scheme `g : T ⟶ X'`. -/
-abbrev pullbackTestMap {T : Scheme.{u}} (g : T ⟶ X') : pullback π (g ≫ h) ⟶ pullback π h :=
+abbrev pullbackTestMap {T : Scheme.{u}} (g : T ⟶ X') : Limits.pullback π (g ≫ h) ⟶ Limits.pullback π h :=
   pullback.lift (pullback.fst π (g ≫ h)) (pullback.snd π (g ≫ h) ≫ g)
     (by rw [pullback.condition, Category.assoc])
 
@@ -189,7 +189,7 @@ variable (C : ChowSituation.{u}) {X W U : Scheme.{u}} (f : X ⟶ C.S) [LocallyOf
 `Z(s) ×_X T`. -/
 def testDivisorIso :
     (gysinTripleDivisor L s (pullback.fst π g)).subscheme ⟶
-      pullback (gysinTripleInclusion L s ≫ π) g :=
+      Limits.pullback (gysinTripleInclusion L s ≫ π) g :=
   (gysinDivisorBaseChangeIso L s (pullback.fst π g)).hom ≫
     (pullbackRightPullbackFstIso π g (gysinTripleInclusion L s)).hom
 
@@ -225,7 +225,7 @@ theorem testDivisorIso_snd :
     gysinDivisorBaseChangeIso_hom_snd_assoc]
 
 /-- The closed immersion `Z(s) ×_X T ⟶ W ×_X T`. -/
-abbrev testDivisorIncl : pullback (gysinTripleInclusion L s ≫ π) g ⟶ pullback π g :=
+abbrev testDivisorIncl : Limits.pullback (gysinTripleInclusion L s ≫ π) g ⟶ Limits.pullback π g :=
   pullback.map _ _ _ _ (gysinTripleInclusion L s) (𝟙 T) (𝟙 X) (by simp) (by simp)
 
 /-- The map `Z(s) ×_X T ⟶ W ×_X T` is a closed immersion. -/
@@ -311,9 +311,9 @@ theorem infinityMapOver_eq :
 /-- The base change `Z(φ^*s) ×_{X'} T ⟶ Z(s) ×_X T` of the map of divisors to a test scheme
 `g : T ⟶ X'`. -/
 abbrev infinityMapOver {T : Scheme.{u}} (g : T ⟶ X') :
-    pullback (gysinTripleInclusion ((Scheme.Modules.pullback φ).obj L)
+    Limits.pullback (gysinTripleInclusion ((Scheme.Modules.pullback φ).obj L)
         (AlgebraicGeometry.pullbackGlobalSections φ L s) ≫ π') g ⟶
-      pullback (gysinTripleInclusion L s ≫ π) (g ≫ h) :=
+      Limits.pullback (gysinTripleInclusion L s ≫ π) (g ≫ h) :=
   pullback.map _ g _ (g ≫ h) (zeroSchemePullbackHom φ L s) (𝟙 T) h
     (infinityMapOver_eq h π π' φ hφ L s) (by simp)
 
@@ -346,7 +346,7 @@ theorem infinityMapOver_comp_incl {T : Scheme.{u}} (g : T ⟶ X') :
 omit [LocallyOfFiniteType π] [LocallyOfFiniteType π'] in
 /-- The map of zero schemes induced by `φ_T`, read on `Z(s) ×_X T`. -/
 theorem zeroSchemePullbackHom_testDivisorIso {T : Scheme.{u}} (g : T ⟶ X')
-    (E : Stacks.Divisors.zeroScheme (pullback π' g)
+    (E : Stacks.Divisors.zeroScheme (Limits.pullback π' g)
         ((Scheme.Modules.pullback (testMapOver h π π' φ hφ g)).obj
           (gysinTripleModule L (pullback.fst π (g ≫ h))))
         (AlgebraicGeometry.pullbackGlobalSections (testMapOver h π π' φ hφ g)
@@ -522,7 +522,7 @@ theorem divisorChangeMap_eq :
 
 /-- The identification `Z(s) ×_X T = Z(s₂) ×_X T` of two equal divisors base changed to `T`. -/
 abbrev divisorChangeMap {T : Scheme.{u}} (g : T ⟶ X) :
-    pullback (gysinTripleInclusion L s ≫ π) g ⟶ pullback (gysinTripleInclusion L₂ s₂ ≫ π) g :=
+    Limits.pullback (gysinTripleInclusion L s ≫ π) g ⟶ Limits.pullback (gysinTripleInclusion L₂ s₂ ≫ π) g :=
   pullback.map _ _ _ _ (eqToHom (congrArg Scheme.IdealSheafData.subscheme hz)) (𝟙 T) (𝟙 X)
     (by rw [Category.comp_id]; exact divisorChangeMap_eq π L L₂ s s₂ hz) (by simp)
 

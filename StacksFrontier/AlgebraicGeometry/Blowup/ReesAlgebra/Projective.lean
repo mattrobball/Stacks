@@ -48,17 +48,19 @@ algebra with three inputs:
 * [Stacks Project, Tag 01W8](https://stacks.math.columbia.edu/tag/01W8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.SheafSymmetricAlgebra
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} (I : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
 
 /-- **The Rees algebra of a quasi-coherent ideal sheaf is generated in degree one**, in the
 adjoin form: over every affine open of the base the graded ring of homogeneous sections is
@@ -73,7 +75,7 @@ public theorem isGeneratedInDegreeOne_reesSheafGradedAlgebra :
 /-- The blowup of a scheme in a quasi-coherent sheaf of ideals of finite type is a projective
 morphism. -/
 @[stacks 02NS "part (1): `b : X' ⟶ X` is a projective morphism", ega "IV 19.4.1"]
-public theorem isProjective_blowUpToBase (hI : I.IsFiniteType) :
+public theorem isProjective_blowUpToBase (hI : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I)) :
     IsProjective (blowUpToBase I) := by
   obtain ⟨e, he⟩ := Stacks.Blowup.exists_iso_relativeProj_reesSheafGradedAlgebra_blowUp I
   have hfin : ((Stacks.Blowup.reesSheafGradedAlgebra I).piece 1).IsFiniteType := by
@@ -87,3 +89,4 @@ public theorem isProjective_blowUpToBase (hI : I.IsFiniteType) :
 end AlgebraicGeometry
 
 end
+end Stacks

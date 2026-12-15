@@ -61,7 +61,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
 
 attribute [local instance 2000] HasDerivedCategory.standard in
 /-- `Lf^* : D_QCoh(S) ⥤ D_Adeq(𝒪)`, for the morphism `f` of [Stacks, Tag 070U]. -/
@@ -69,7 +69,7 @@ abbrev BigSite.derivedQuasicoherentPullback :
     (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent S.ringCatSheaf :
       ObjectProperty (SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf
-          S.zariskiRingedSite.toRingedTopos.O)))).FullSubcategory ⥤
+          (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O)))).FullSubcategory ⥤
       (DerivedCategoryB.derivedCategoryB (adequate.{u, u} B : ObjectProperty (SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf B.ringedSite.toRingedTopos.O)))).FullSubcategory :=
   DerivedCategoryB.liftLeft B.derivedZariskiPullback
@@ -83,7 +83,7 @@ abbrev BigSite.derivedAdequateDirectImage :
       (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent S.ringCatSheaf :
         ObjectProperty (SheafOfModules.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf
-            S.zariskiRingedSite.toRingedTopos.O)))).FullSubcategory :=
+            (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O)))).FullSubcategory :=
   DerivedCategoryB.liftRight B.derivedZariskiPushforward
     fun K hK n ↦ B.isQuasicoherent_homology_derivedZariskiPushforward K hK n
 

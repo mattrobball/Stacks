@@ -335,7 +335,7 @@ theorem exists_zsmul_eq_zero_of_pointwiseWeightOperator {ℓ : ℚ} (hℓ : 1 < 
         relativeDimension C.dimensionFunction f ξ = k →
         rationalCycleCoeff C f k ξ (supportedCoherentKZeroRatCycle C f Z k hZ ((ψ.app Z).hom x)) =
           ℓ ^ w ξ * rationalCycleCoeff C f k ξ (supportedCoherentKZeroRatCycle C f Z k hZ x))
-    (b : CoherentKZero X)
+    (b : AlgebraicGeometry.CoherentKZero X)
     (hb : ∀ k : ℤ, ∃ m : ℤ, m ≠ 0 ∧ m • b ∈ coherentKZeroFiltration C f k) :
     ∃ m : ℤ, m ≠ 0 ∧ m • b = 0 := by
   obtain ⟨m₀, hm₀⟩ := hw
@@ -370,7 +370,7 @@ end Separation
 section Composite
 
 variable (C : ChowSituation.{u}) {X Y : Scheme.{u}} (a : Y ⟶ C.S) [LocallyOfFiniteType a]
-  (i : X ⟶ Y) [IsClosedImmersion i] (hY : IsRegular Y) [CompactSpace Y]
+  (i : X ⟶ Y) [IsClosedImmersion i] (hY : AlgebraicGeometry.IsRegular Y) [CompactSpace Y]
 
 /-- **Injectivity in Stacks 0FEW, given an operator with codimension weights.** Let
 `i : X ⟶ Y` be a closed immersion with `Y` regular and quasi-compact, and let `ℓ > 1`. Suppose

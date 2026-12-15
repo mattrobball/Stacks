@@ -52,7 +52,7 @@ namespace AlgebraicGeometry
 
 /-- A flat morphism carries a generic point of an irreducible component (a point of coheight zero)
 to a generic point of an irreducible component. -/
-theorem coheight_eq_zero_map_of_flat {U Y : Scheme.{u}} (g : U ⟶ Y) [Flat g] {η : U}
+theorem _root_.Stacks.AlgebraicGeometry.coheight_eq_zero_map_of_flat {U Y : Scheme.{u}} (g : U ⟶ Y) [Flat g] {η : U}
     (hη : coheight η = 0) : coheight (g η) = 0 := by
   rw [Order.coheight_eq_zero] at hη ⊢
   intro y hy
@@ -61,7 +61,7 @@ theorem coheight_eq_zero_map_of_flat {U Y : Scheme.{u}} (g : U ⟶ Y) [Flat g] {
 
 /-- Every point of a scheme is a specialization of a point of coheight zero, the generic point of
 an irreducible component containing it. -/
-theorem exists_coheight_eq_zero_specializes {U : Scheme.{u}} (x : U) :
+theorem _root_.Stacks.AlgebraicGeometry.exists_coheight_eq_zero_specializes {U : Scheme.{u}} (x : U) :
     ∃ η : U, coheight η = 0 ∧ η ⤳ x := by
   obtain ⟨W, hW, hxW⟩ := exists_mem_irreducibleComponents_subset_of_isIrreducible
     (closure ({x} : Set U)) isIrreducible_singleton.closure
@@ -94,7 +94,7 @@ theorem relativeDimension_eq_add_of_coheight_eq_zero (C : ChowSituation.{u}) {U 
       relativeDimension C.dimensionFunction sY (g η) + d := by
   rw [relativeDimension_comp_eq_add_trdeg]
   congr 2
-  have hf := topologicalKrullDimAt_fiber_eq_ringKrullDim_stalk_add_trdeg g η
+  have hf := AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_ringKrullDim_stalk_add_trdeg g η
   have h0 : coheight (g.asFiber η) = 0 := by
     rw [Order.coheight_eq_zero] at hη ⊢
     intro y hy
@@ -125,7 +125,7 @@ theorem relativeDimension_eq_of_closedImmersion_of_smooth (C : ChowSituation.{u}
     (d : ℕ) (hd : topologicalKrullDimAt (g.fiber (g (i ξ))) (g.asFiber (i ξ)) = (d : WithBot ℕ∞)) :
     relativeDimension C.dimensionFunction (i ≫ g ≫ sY) ξ = m + d - r := by
   rw [relativeDimension_comp_closedImmersion]
-  have hloc := isLocallyConstant_fiberDimensionAt_of_smooth g
+  have hloc := AlgebraicGeometry.isLocallyConstant_fiberDimensionAt_of_smooth g
   have hdim : ∀ η : U, coheight η = 0 → η ⤳ i ξ →
       relativeDimension C.dimensionFunction (g ≫ sY) η = m + d := by
     intro η hη hsp
@@ -134,11 +134,11 @@ theorem relativeDimension_eq_of_closedImmersion_of_smooth (C : ChowSituation.{u}
       obtain ⟨V, hVo, hxV, hV⟩ := (IsLocallyConstant.iff_exists_open _).1 hloc (i ξ)
       exact hV η ((specializes_iff_forall_open.1 hsp) V hVo hxV)
     rw [relativeDimension_eq_add_of_coheight_eq_zero C sY g hη d hdη,
-      hY _ (coheight_eq_zero_map_of_flat g hη) (hsp.map g.continuous)]
-  obtain ⟨η, hη, hsp⟩ := exists_coheight_eq_zero_specializes (i ξ)
+      hY _ (AlgebraicGeometry.coheight_eq_zero_map_of_flat g hη) (hsp.map g.continuous)]
+  obtain ⟨η, hη, hsp⟩ := AlgebraicGeometry.exists_coheight_eq_zero_specializes (i ξ)
   refine relativeDimension_eq_sub_of_coheight C (g ≫ sY) (i ξ) (m + d) (fun z hz => ?_) hsp
     (hdim η hη hsp) hr
-  obtain ⟨η', hη', hsp'⟩ := exists_coheight_eq_zero_specializes z
+  obtain ⟨η', hη', hsp'⟩ := AlgebraicGeometry.exists_coheight_eq_zero_specializes z
   exact (relativeDimension_le_of_specializes C (g ≫ sY) hsp').trans
     (hdim η' hη' (hsp'.trans hz)).le
 
@@ -165,7 +165,7 @@ theorem coheight_eq_componentRank_ofIsRegularImmersion {X U : Scheme.{u}} [IsLoc
   have h1 := (VirtualNormalBundle.ofIsRegularImmersion i hi).fiberRank_eq_componentRank
     (ConnectedComponents.mk ξ) ξ rfl
   rw [← h1]
-  change ((r : ℕ) : ℕ∞) = (Scheme.Modules.fiberRank
+  change ((r : ℕ) : ℕ∞) = (AlgebraicGeometry.Scheme.Modules.fiberRank
     (Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf (conormalModule i)) ξ : ℕ∞)
   rw [AlgebraicGeometry.Scheme.Modules.fiberRank_dualSheaf _ hC ξ]
   exact_mod_cast (Stacks.Conormal.fiberRank_conormalSheaf_eq_of_isQuasiRegular i V.property

@@ -125,11 +125,13 @@ iterated-slice comparison, so no naturality of the whole square has to be assemb
 * [Stacks Project, Tag 04YP](https://stacks.math.columbia.edu/tag/04YP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 universe v₁ u₁
 
@@ -149,13 +151,14 @@ def iteratedSliceBackwardMapIso {C : Type u₁} [Category.{v₁} C] {X : C} {U V
 end CategoryTheory.Over
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂ u₃
 
 variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
   (p : 𝒳 ⥤ 𝒮) {U V : 𝒮}
 
-attribute [local implicit_reducible] Fiber Fiber.fiberInclusion
+attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
 
 /-- Conjugation by an isomorphism `a ≅ b` of a fibre identifies the endomorphisms of `a` with
 those of `b`. -/
@@ -179,7 +182,7 @@ include hm
 /-- The chosen cartesian lift of `g` at `x'`, followed by a cartesian morphism `x' ⟶ x` over `e`,
 is a cartesian lift of `g ≫ e` at `x`. -/
 lemma isCartesian_pullbackMap_comp_hom (g : Over V) :
-    p.IsCartesian (g.hom ≫ e) (IsPreFibered.pullbackMap x'.property g.hom ≫ m) := by
+    p.IsCartesian (g.hom ≫ e) (Functor.IsPreFibered.pullbackMap x'.property g.hom ≫ m) := by
   have := hm
   infer_instance
 
@@ -187,59 +190,59 @@ lemma isCartesian_pullbackMap_comp_hom (g : Over V) :
 the chosen pullback of `x` along `g ≫ e`: both carry a cartesian morphism to `x` over `g ≫ e`. -/
 noncomputable def pullbackFiberBaseChangeIso (g : Over V) :
     pullbackFiber p x' g.hom ≅ pullbackFiber p x (g.hom ≫ e) :=
-  fiberIsoOfCartesian (g.hom ≫ e) (IsPreFibered.pullbackMap x'.property g.hom ≫ m)
-    (IsPreFibered.pullbackMap x.property (g.hom ≫ e))
+  fiberIsoOfCartesian (g.hom ≫ e) (Functor.IsPreFibered.pullbackMap x'.property g.hom ≫ m)
+    (Functor.IsPreFibered.pullbackMap x.property (g.hom ≫ e))
     (isCartesian_pullbackMap_comp_hom p e m hm g)
-    (IsPreFibered.pullbackMap.IsCartesian x.property (g.hom ≫ e))
+    (Functor.IsPreFibered.pullbackMap.IsCartesian x.property (g.hom ≫ e))
 
 /-- `CategoryTheory.Functor.pullbackFiberBaseChangeIso` followed by the chosen cartesian lift of
 `g ≫ e` at `x` is the chosen cartesian lift of `g` at `x'` followed by `m`. -/
 @[reassoc]
 lemma pullbackFiberBaseChangeIso_hom_fac (g : Over V) :
-    Fiber.fiberInclusion.map (pullbackFiberBaseChangeIso p e m hm g).hom ≫
-        IsPreFibered.pullbackMap x.property (g.hom ≫ e) =
-      IsPreFibered.pullbackMap x'.property g.hom ≫ m :=
+    Functor.Fiber.fiberInclusion.map (pullbackFiberBaseChangeIso p e m hm g).hom ≫
+        Functor.IsPreFibered.pullbackMap x.property (g.hom ≫ e) =
+      Functor.IsPreFibered.pullbackMap x'.property g.hom ≫ m :=
   fiberIsoOfCartesian_hom_fac _ _ _ _ _
 
 /-- The inverse of `CategoryTheory.Functor.pullbackFiberBaseChangeIso`, followed by the chosen
 cartesian lift of `g` at `x'` and by `m`, is the chosen cartesian lift of `g ≫ e` at `x`. -/
 @[reassoc]
 lemma pullbackFiberBaseChangeIso_inv_fac (g : Over V) :
-    Fiber.fiberInclusion.map (pullbackFiberBaseChangeIso p e m hm g).inv ≫
-        IsPreFibered.pullbackMap x'.property g.hom ≫ m =
-      IsPreFibered.pullbackMap x.property (g.hom ≫ e) :=
+    Functor.Fiber.fiberInclusion.map (pullbackFiberBaseChangeIso p e m hm g).inv ≫
+        Functor.IsPreFibered.pullbackMap x'.property g.hom ≫ m =
+      Functor.IsPreFibered.pullbackMap x.property (g.hom ≫ e) :=
   fiberIsoOfCartesian_inv_fac _ _ _ _ _
 
 /-- The comparisons of `CategoryTheory.Functor.pullbackFiberBaseChangeIso` are compatible with
 the restriction maps of the chosen pullbacks. -/
 @[reassoc]
 lemma pullbackFiberBaseChangeIso_naturality {g₁ g₂ : Over V} (h : g₁ ⟶ g₂) :
-    Fiber.fiberInclusion.map (pullbackFiberBaseChangeIso p e m hm g₁).hom ≫
+    Functor.Fiber.fiberInclusion.map (pullbackFiberBaseChangeIso p e m hm g₁).hom ≫
         pullbackFiberMap p x ((Over.map e).map h) =
       pullbackFiberMap p x' h ≫
-        Fiber.fiberInclusion.map (pullbackFiberBaseChangeIso p e m hm g₂).hom := by
+        Functor.Fiber.fiberInclusion.map (pullbackFiberBaseChangeIso p e m hm g₂).hom := by
   have h2 : p.IsHomLift h.left (pullbackFiberMap p x ((Over.map e).map h)) :=
     pullbackFiberMap_isHomLift p x ((Over.map e).map h)
   have hl : p.IsHomLift h.left
-      (Fiber.fiberInclusion.map (pullbackFiberBaseChangeIso p e m hm g₁).hom ≫
+      (Functor.Fiber.fiberInclusion.map (pullbackFiberBaseChangeIso p e m hm g₁).hom ≫
         pullbackFiberMap p x ((Over.map e).map h)) := by
     have h0 : p.IsHomLift (𝟙 g₁.left ≫ h.left)
-        (Fiber.fiberInclusion.map (pullbackFiberBaseChangeIso p e m hm g₁).hom ≫
+        (Functor.Fiber.fiberInclusion.map (pullbackFiberBaseChangeIso p e m hm g₁).hom ≫
           pullbackFiberMap p x ((Over.map e).map h)) := inferInstance
     rwa [Category.id_comp] at h0
   have hr : p.IsHomLift h.left
       (pullbackFiberMap p x' h ≫
-        Fiber.fiberInclusion.map (pullbackFiberBaseChangeIso p e m hm g₂).hom) := by
+        Functor.Fiber.fiberInclusion.map (pullbackFiberBaseChangeIso p e m hm g₂).hom) := by
     have h0 : p.IsHomLift (h.left ≫ 𝟙 g₂.left)
         (pullbackFiberMap p x' h ≫
-          Fiber.fiberInclusion.map (pullbackFiberBaseChangeIso p e m hm g₂).hom) :=
+          Functor.Fiber.fiberInclusion.map (pullbackFiberBaseChangeIso p e m hm g₂).hom) :=
       inferInstance
     rwa [Category.comp_id] at h0
-  refine IsStronglyCartesian.ext p (g₂.hom ≫ e)
-    (IsPreFibered.pullbackMap x.property (g₂.hom ≫ e)) h.left ?_
+  refine Functor.IsStronglyCartesian.ext p (g₂.hom ≫ e)
+    (Functor.IsPreFibered.pullbackMap x.property (g₂.hom ≫ e)) h.left ?_
   rw [Category.assoc, Category.assoc, show pullbackFiberMap p x ((Over.map e).map h) ≫
-      IsPreFibered.pullbackMap x.property (g₂.hom ≫ e) =
-      IsPreFibered.pullbackMap x.property (g₁.hom ≫ e) from pullbackFiberMap_fac p x _,
+      Functor.IsPreFibered.pullbackMap x.property (g₂.hom ≫ e) =
+      Functor.IsPreFibered.pullbackMap x.property (g₁.hom ≫ e) from pullbackFiberMap_fac p x _,
     pullbackFiberBaseChangeIso_hom_fac, pullbackFiberBaseChangeIso_hom_fac,
     ← Category.assoc, pullbackFiberMap_fac]
 
@@ -248,13 +251,13 @@ comparisons. -/
 @[reassoc]
 lemma pullbackFiberBaseChangeIso_inv_naturality {g₁ g₂ : Over V} (h : g₁ ⟶ g₂) :
     pullbackFiberMap p x ((Over.map e).map h) ≫
-        Fiber.fiberInclusion.map (pullbackFiberBaseChangeIso p e m hm g₂).inv =
-      Fiber.fiberInclusion.map (pullbackFiberBaseChangeIso p e m hm g₁).inv ≫
+        Functor.Fiber.fiberInclusion.map (pullbackFiberBaseChangeIso p e m hm g₂).inv =
+      Functor.Fiber.fiberInclusion.map (pullbackFiberBaseChangeIso p e m hm g₁).inv ≫
         pullbackFiberMap p x' h := by
-  rw [show Fiber.fiberInclusion.map (pullbackFiberBaseChangeIso p e m hm g₂).inv =
-      (Fiber.fiberInclusion.mapIso (pullbackFiberBaseChangeIso p e m hm g₂)).inv from rfl,
-    show Fiber.fiberInclusion.map (pullbackFiberBaseChangeIso p e m hm g₁).inv =
-      (Fiber.fiberInclusion.mapIso (pullbackFiberBaseChangeIso p e m hm g₁)).inv from rfl,
+  rw [show Functor.Fiber.fiberInclusion.map (pullbackFiberBaseChangeIso p e m hm g₂).inv =
+      (Functor.Fiber.fiberInclusion.mapIso (pullbackFiberBaseChangeIso p e m hm g₂)).inv from rfl,
+    show Functor.Fiber.fiberInclusion.map (pullbackFiberBaseChangeIso p e m hm g₁).inv =
+      (Functor.Fiber.fiberInclusion.mapIso (pullbackFiberBaseChangeIso p e m hm g₁)).inv from rfl,
     Iso.comp_inv_eq, Category.assoc, Iso.eq_inv_comp]
   exact pullbackFiberBaseChangeIso_naturality p e m hm h
 
@@ -269,13 +272,13 @@ lemma fiberEndConj_morRestrict {g₁ g₂ : Over V} (h : g₁ ⟶ g₂)
     (fiberEndConj p (pullbackFiberBaseChangeIso p e m hm g₂) φ)
     (fiberEndConj p (pullbackFiberBaseChangeIso p e m hm g₁)
       (morRestrict p x' x' h φ)) ?_
-  change Fiber.fiberInclusion.map ((pullbackFiberBaseChangeIso p e m hm g₁).inv ≫
+  change Functor.Fiber.fiberInclusion.map ((pullbackFiberBaseChangeIso p e m hm g₁).inv ≫
         morRestrict p x' x' h φ ≫ (pullbackFiberBaseChangeIso p e m hm g₁).hom) ≫
-      IsPreFibered.pullbackMap x.property (g₁.hom ≫ e) =
+      Functor.IsPreFibered.pullbackMap x.property (g₁.hom ≫ e) =
     pullbackFiberMap p x ((Over.map e).map h) ≫
-      Fiber.fiberInclusion.map ((pullbackFiberBaseChangeIso p e m hm g₂).inv ≫ φ ≫
+      Functor.Fiber.fiberInclusion.map ((pullbackFiberBaseChangeIso p e m hm g₂).inv ≫ φ ≫
         (pullbackFiberBaseChangeIso p e m hm g₂).hom) ≫
-        IsPreFibered.pullbackMap x.property (g₂.hom ≫ e)
+        Functor.IsPreFibered.pullbackMap x.property (g₂.hom ≫ e)
   simp only [Functor.map_comp, Category.assoc, pullbackFiberBaseChangeIso_hom_fac,
     morRestrict_fac_assoc, pullbackFiberBaseChangeIso_inv_naturality_assoc]
 
@@ -284,7 +287,7 @@ morphism of a fibred category over `e : V ⟶ U`, then the presheaf of automorph
 `𝒮/V` is the restriction along `CategoryTheory.Over.map e` of the presheaf of automorphisms of
 `x` on `𝒮/U`. -/
 noncomputable def isomPresheafBaseChange :
-    p.isomPresheaf x' x' ≅ (Over.map e).op ⋙ p.isomPresheaf x x :=
+    (isomPresheaf p x' x') ≅ (Over.map e).op ⋙ (isomPresheaf p x x) :=
   NatIso.ofComponents
     (fun g => Equiv.toIso (Equiv.subtypeEquiv
       (fiberEndConj p (pullbackFiberBaseChangeIso p e m hm g.unop))
@@ -323,10 +326,10 @@ lemma mapPullbackFiberIso_comp_map_pullbackFiberBaseChangeIso (g : Over V) :
       (mapPullbackFiberBaseChangeIso p e m hm hG g).hom ≫
         (hG.mapPullbackFiberIso x (g.hom ≫ e)).hom := by
   have hcart : r.IsCartesian (g.hom ≫ e)
-      (G.map (IsPreFibered.pullbackMap x.property (g.hom ≫ e))) :=
+      (G.map (Functor.IsPreFibered.pullbackMap x.property (g.hom ≫ e))) :=
     hG.isCartesian_map_pullbackMap x (g.hom ≫ e)
-  apply Fiber.hom_ext
-  refine IsCartesian.ext r (g.hom ≫ e) (G.map (IsPreFibered.pullbackMap x.property (g.hom ≫ e)))
+  apply Functor.Fiber.hom_ext
+  refine Functor.IsCartesian.ext r (g.hom ≫ e) (G.map (Functor.IsPreFibered.pullbackMap x.property (g.hom ≫ e)))
     _ _ ?_
   rw [Functor.map_comp, Functor.map_comp, Category.assoc, Category.assoc,
     fiberInclusion_map_fiberFunctorOfCompEq_map, ← Functor.map_comp,
@@ -367,6 +370,7 @@ end OneMorphism
 end CategoryTheory.Functor
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 universe v₃ u₄
 
@@ -390,12 +394,13 @@ theorem bijective_app_of_iso {𝒞 : Type u₄} [Category.{v₃} 𝒞] {F G : �
 end CategoryTheory.Presheaf
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 universe u
 
-variable (B : BigFppfSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : BigFppfSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
 
 /-- **A morphism of fpqc sheaves on the big fppf site of `X` which is bijective on the sections
 over every object lying over a surjective, flat and quasi-compact object `d` is an
@@ -405,13 +410,13 @@ sections. -/
 theorem isIso_of_bijective_app_over_of_isSheaf_fpqc
     {F G : (BigFppfOver B X hX)ᵒᵖ ⥤ Type u}
     (hF : Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B X hX)).toGrothendieck) F)
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B X hX)).toGrothendieck) F)
     (hG : Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B X hX)).toGrothendieck) G)
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B X hX)).toGrothendieck) G)
     (φ : F ⟶ G) (d : BigFppfOver B X hX)
-    (hds : Surjective (B.inclusion.map d.hom))
-    (hdf : Flat (B.inclusion.map d.hom))
-    (hdc : QuasiCompact (B.inclusion.map d.hom))
+    (hds : AlgebraicGeometry.Surjective (B.inclusion.map d.hom))
+    (hdf : AlgebraicGeometry.Flat (B.inclusion.map d.hom))
+    (hdc : AlgebraicGeometry.QuasiCompact (B.inclusion.map d.hom))
     (hbij : ∀ (T : BigFppfOver B X hX) (_ : T ⟶ d),
       Function.Bijective (φ.app (Opposite.op T))) :
     IsIso φ := by
@@ -431,9 +436,9 @@ theorem isIso_of_bijective_app_over_of_isSheaf_fpqc
   have hqmap : (BigFppfOver.toScheme B X hX).map q =
       B.inclusion.map (Limits.pullback.fst T.hom d.hom) := rfl
   have hcov := sieve_generate_singleton_mem_fpqcTopology_over B X hX q
-    (by rw [hqmap]; exact MorphismProperty.of_isPullback (P := @Surjective) hsq.flip hds)
-    (by rw [hqmap]; exact MorphismProperty.of_isPullback (P := @Flat) hsq.flip hdf)
-    (by rw [hqmap]; exact MorphismProperty.of_isPullback (P := @QuasiCompact) hsq.flip hdc)
+    (by rw [hqmap]; exact MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Surjective) hsq.flip hds)
+    (by rw [hqmap]; exact MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) hsq.flip hdf)
+    (by rw [hqmap]; exact MorphismProperty.of_isPullback (P := @AlgebraicGeometry.QuasiCompact) hsq.flip hdc)
   refine Stacks.Cohomology.Torsors.Generators.bijective_of_bijective_on_cover
     _ hF hG _ hcov φ ?_
   rintro W a ⟨Y, a₁, a₂, ⟨⟩, rfl⟩
@@ -442,12 +447,13 @@ theorem isIso_of_bijective_app_over_of_isSheaf_fpqc
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Base change of the Isom algebraic space.** If `m : x' ⟶ x` is a cartesian morphism of a
 category fibred in groupoids over `e : V ⟶ U`, then `Isom_𝒳(x', x')`, as an algebraic space over
@@ -462,7 +468,7 @@ noncomputable def isomSpaceBaseChange
   Functor.isoWhiskerLeft (Over.iteratedSliceBackward V).op
       (Functor.isomPresheafBaseChange 𝒳.val.p e m hm) ≪≫
     (Functor.isoWhiskerRight (NatIso.op (Over.iteratedSliceBackwardMapIso e))
-      (𝒳.val.p.isomPresheaf x x)).symm
+      ((Functor.isomPresheaf 𝒳.val.p x x))).symm
 
 /-- The automorphism group algebraic space `G_x/k` of a field-valued point `x : Spec k → 𝒳`: the
 algebraic space `Isom_𝒳(x, x)` over `Spec k`, by `AlgebraicGeometry.Stack.isomSpace`. -/
@@ -490,8 +496,8 @@ def IsInvariantUnderGroundFieldExtension
     (P : ∀ U : BigFppfOver B S hS, ((BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u) → Prop) :
     Prop :=
   ∀ {k l : Type u} [Field k] [Field l] (U V : BigFppfOver B S hS)
-    (_hU : (BigFppfOver.toScheme B S hS).obj U ≅ Spec (.of k))
-    (_hV : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of l)) (e : V ⟶ U)
+    (_hU : (BigFppfOver.toScheme B S hS).obj U ≅ AlgebraicGeometry.Spec (.of k))
+    (_hV : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of l)) (e : V ⟶ U)
     (G : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (G' : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
     (_hG : IsAlgebraicSpace B U.left.obj U.left.property G)
@@ -639,20 +645,20 @@ and quasi-compact: it is a morphism of spectra of fields. -/
 lemma surjective_flat_quasiCompact_fieldValuedPointBaseMap
     {𝒳 : AlgebraicStacks.{u, w} B S hS} {p t : FieldValuedPoint B S hS 𝒳.val.val}
     (a : t.obj ⟶ p.obj) :
-    Surjective (B.inclusion.map (fieldValuedPointBaseMap B S hS a).left) ∧
-      Flat (B.inclusion.map (fieldValuedPointBaseMap B S hS a).left) ∧
-      QuasiCompact (B.inclusion.map (fieldValuedPointBaseMap B S hS a).left) := by
-  set sm : Spec (.of t.carrier) ⟶ Spec (.of p.carrier) :=
+    AlgebraicGeometry.Surjective (B.inclusion.map (fieldValuedPointBaseMap B S hS a).left) ∧
+      AlgebraicGeometry.Flat (B.inclusion.map (fieldValuedPointBaseMap B S hS a).left) ∧
+      AlgebraicGeometry.QuasiCompact (B.inclusion.map (fieldValuedPointBaseMap B S hS a).left) := by
+  set sm : AlgebraicGeometry.Spec (.of t.carrier) ⟶ AlgebraicGeometry.Spec (.of p.carrier) :=
     t.isSpec.inv ≫ B.inclusion.map (fieldValuedPointBaseMap B S hS a).left ≫ p.isSpec.hom
     with hsm
-  obtain ⟨ψ, hψ⟩ := Spec.map_surjective sm
-  have hs : Surjective sm := by
+  obtain ⟨ψ, hψ⟩ := AlgebraicGeometry.Spec.map_surjective sm
+  have hs : AlgebraicGeometry.Surjective sm := by
     rw [← hψ]
     infer_instance
-  have hf : Flat sm := by
+  have hf : AlgebraicGeometry.Flat sm := by
     rw [← hψ]
     infer_instance
-  have hc : QuasiCompact sm := by
+  have hc : AlgebraicGeometry.QuasiCompact sm := by
     rw [← hψ]
     infer_instance
   have heq : B.inclusion.map (fieldValuedPointBaseMap B S hS a).left =
@@ -719,3 +725,4 @@ end AutomorphismGroupMap
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

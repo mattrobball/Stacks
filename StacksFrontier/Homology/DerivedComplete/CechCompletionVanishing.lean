@@ -4,6 +4,7 @@ public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.Homology.DerivedComplete.CechCompletion
 public import StacksFrontier.Homology.DerivedComplete.DerivedHomCompletionVanishing
 
+namespace Stacks
 section
 
 
@@ -38,7 +39,7 @@ isomorphism is expressed by `IsIso (x • 𝟙 K)`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -52,7 +53,7 @@ section
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -66,7 +67,7 @@ private lemma hom_subsingleton_of_isIso_smul_of_derivedLimit_isZero
     [HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{u} A))]
     (x : A) [IsIso (x • 𝟙 K)]
     (hE : ∃ L : DerivedCategory (ModuleCat.{u} A),
-      IsDerivedLimit (Functor.ofOpSequence (X := fun _ : ℕ => E) (fun _ => x • 𝟙 E)) L ∧
+      CategoryTheory.Pretriangulated.IsDerivedLimit (Functor.ofOpSequence (X := fun _ : ℕ => E) (fun _ => x • 𝟙 E)) L ∧
         IsZero L) :
     Subsingleton (K ⟶ E) := by
   let d : (∏ᶜ fun _ : ℕ => E) ⟶ (∏ᶜ fun _ : ℕ => E) := Pi.lift fun n : ℕ =>
@@ -115,7 +116,7 @@ section
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -140,3 +141,4 @@ end
 
 
 end
+end Stacks

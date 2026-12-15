@@ -40,7 +40,7 @@ variable (R : Type u) [CommRing R] (n : ℕ)
 abbrev P : Scheme.{u} := AlgebraicGeometry.Proj (polyGrading R n)
 
 /-- The twisting sheaf `𝒪(d)` on `ℙⁿ_R`. -/
-abbrev O (d : ℤ) : (P R n).Modules := ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d
+abbrev O (d : ℤ) : (P R n).Modules := AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d
 
 /-- The twisting sheaf `𝒪(d)` is invertible. -/
 instance (d : ℤ) : IsInvertibleModule (P R n) (O R n d) := inferInstance

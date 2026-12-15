@@ -48,8 +48,8 @@ namespace Stacks.EtaleCohomology
 
 attribute [-instance] hasSheafifyEtale
 
-attribute [local instance] moduleCat_hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+attribute [local instance] moduleCat_hasLimitsOfSize AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 attribute [local instance 10000] hasColimit_discrete_fin_etaleModules
 
@@ -72,12 +72,12 @@ variable [IsNoetherianRing Λ]
 /-- **Stacks 03S8 for an étale scheme over a member of a big étale site**: for a
 quasi-compact quasi-separated `V` étale over `Y` and a big étale site containing both, `j_!Λ̲`
 is constructible. -/
-theorem isConstructibleEtaleModule_etaleModuleShriekConstant_of_contains (B : BigEtaleSite.{u})
+theorem isConstructibleEtaleModule_etaleModuleShriekConstant_of_contains (B : AlgebraicGeometry.BigEtaleSite.{u})
     {V Y : Scheme.{u}} (hV : B.Contains V) (hY : B.Contains Y) (j : V ⟶ Y) [Etale j]
     [CompactSpace Y] [QuasiSeparatedSpace Y] [CompactSpace V] [QuasiSeparatedSpace V] :
     IsBigSiteConstructibleEtaleModule B (B.obj Y hY) Λ ((etaleModuleShriekConstant.{u, r} Λ j).obj
       (ModuleCat.of Λ (ULift.{max (u + 1) r} Λ))) := by
-  let U : SmallEtale B Y hY := ⟨Over.mk (ObjectProperty.homMk j : B.obj V hV ⟶ B.obj Y hY),
+  let U : AlgebraicGeometry.SmallEtale B Y hY := ⟨Over.mk (ObjectProperty.homMk j : B.obj V hV ⟶ B.obj Y hY),
     (inferInstance : Etale j)⟩
   have : CompactSpace (B.obj Y hY).obj := inferInstanceAs (CompactSpace Y)
   have : QuasiSeparatedSpace (B.obj Y hY).obj := inferInstanceAs (QuasiSeparatedSpace Y)
@@ -89,16 +89,16 @@ theorem isConstructibleEtaleModule_etaleModuleShriekConstant_of_contains (B : Bi
 quasi-compact quasi-separated member `X` of a big étale site `B`, and `g : Y ⟶ X` a quasi-compact
 quasi-separated morphism from a quasi-compact quasi-separated scheme. Then `g⁻¹ F` is
 constructible on some big étale site containing `Y`. -/
-theorem exists_isConstructibleEtaleModule_inverseImage (B : BigEtaleSite.{u}) (X : B.Scheme)
+theorem exists_isConstructibleEtaleModule_inverseImage (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
     [CompactSpace X.obj] [QuasiSeparatedSpace X.obj] {Y : Scheme.{u}} (g : Y ⟶ X.obj)
     [QuasiCompact g] [QuasiSeparated g] [CompactSpace Y] [QuasiSeparatedSpace Y]
     (F : EtaleModules.{u, r} Λ X.obj) (hF : IsBigSiteConstructibleEtaleModule B X Λ F) :
-    ∃ (B' : BigEtaleSite.{u}) (hY : B'.Contains Y),
+    ∃ (B' : AlgebraicGeometry.BigEtaleSite.{u}) (hY : B'.Contains Y),
       IsBigSiteConstructibleEtaleModule B' (B'.obj Y hY) Λ
         ((etaleModuleInverseImage.{u, r} Λ g).obj F) := by
   classical
   have hS := isWeakSerreClass_isBigSiteConstructibleEtaleModule B X Λ
-  have hgen : ∀ V : SmallEtale B X.obj X.property, IsAffine V.obj.left.obj →
+  have hgen : ∀ V : AlgebraicGeometry.SmallEtale B X.obj X.property, IsAffine V.obj.left.obj →
       IsBigSiteConstructibleEtaleModule B X Λ (smallEtaleShriekGenerator B X Λ V) := fun V hV => by
     have := hV
     exact isConstructibleEtaleModule_etaleModuleShriekConstant B X Λ V
@@ -121,33 +121,33 @@ theorem exists_isConstructibleEtaleModule_inverseImage (B : BigEtaleSite.{u}) (X
   let jw : ∀ i, (W i).obj.left.obj ⟶ X.obj := fun i => B.inclusion.map (W i).obj.hom
   let s : Option (Fin n ⊕ Fin n') → Scheme.{u} := fun o => match o with
     | none => Y
-    | some (Sum.inl i) => pullback (jv i) g
-    | some (Sum.inr i) => pullback (jw i) g
-  obtain ⟨B', hB'⟩ := BigEtaleSite.exists_contains_of_small (Set.range s)
+    | some (Sum.inl i) => Limits.pullback (jv i) g
+    | some (Sum.inr i) => Limits.pullback (jw i) g
+  obtain ⟨B', hB'⟩ := AlgebraicGeometry.BigEtaleSite.exists_contains_of_small (Set.range s)
   have hY : B'.Contains Y := hB' _ ⟨none, rfl⟩
-  have hVc : ∀ i, B'.Contains (pullback (jv i) g) := fun i => hB' _ ⟨some (Sum.inl i), rfl⟩
-  have hWc : ∀ i, B'.Contains (pullback (jw i) g) := fun i => hB' _ ⟨some (Sum.inr i), rfl⟩
+  have hVc : ∀ i, B'.Contains (Limits.pullback (jv i) g) := fun i => hB' _ ⟨some (Sum.inl i), rfl⟩
+  have hWc : ∀ i, B'.Contains (Limits.pullback (jw i) g) := fun i => hB' _ ⟨some (Sum.inr i), rfl⟩
   refine ⟨B', hY, ?_⟩
   have hS' := isWeakSerreClass_isBigSiteConstructibleEtaleModule B' (B'.obj Y hY) Λ
   let E := etaleModuleInverseImage.{u, r} Λ g
   have : PreservesColimitsOfSize.{0, 0} E :=
     (etaleModuleInverseImageAdj.{u, r} Λ g).leftAdjoint_preservesColimits
-  have hgen' : ∀ (T : SmallEtale B X.obj X.property) (hT : IsAffine T.obj.left.obj),
-      B'.Contains (pullback (B.inclusion.map T.obj.hom) g) →
+  have hgen' : ∀ (T : AlgebraicGeometry.SmallEtale B X.obj X.property) (hT : IsAffine T.obj.left.obj),
+      B'.Contains (Limits.pullback (B.inclusion.map T.obj.hom) g) →
       IsBigSiteConstructibleEtaleModule B' (B'.obj Y hY) Λ
         (E.obj (smallEtaleShriekGenerator B X Λ T)) := fun T hT hc => by
     have : IsAffine (B.inclusion.obj T.obj.left) := hT
     have : Etale (B.inclusion.map T.obj.hom) := T.property
-    have : CompactSpace ↥(pullback (B.inclusion.map T.obj.hom) g : Scheme.{u}) :=
+    have : CompactSpace ↥(Limits.pullback (B.inclusion.map T.obj.hom) g : Scheme.{u}) :=
       QuasiCompact.compactSpace_of_compactSpace (pullback.fst (B.inclusion.map T.obj.hom) g)
-    have : QuasiSeparatedSpace ↥(pullback (B.inclusion.map T.obj.hom) g : Scheme.{u}) :=
+    have : QuasiSeparatedSpace ↥(Limits.pullback (B.inclusion.map T.obj.hom) g : Scheme.{u}) :=
       quasiSeparatedSpace_of_quasiSeparated (pullback.fst (B.inclusion.map T.obj.hom) g)
     exact (IsBigSiteConstructibleEtaleModule B' (B'.obj Y hY) Λ).prop_of_iso
       (etaleModuleInverseImageShriekConstantIso Λ _ g _).symm
       (isConstructibleEtaleModule_etaleModuleShriekConstant_of_contains Λ B' hc hY _)
-  have hESum : ∀ {m : ℕ} (T : Fin m → SmallEtale B X.obj X.property),
+  have hESum : ∀ {m : ℕ} (T : Fin m → AlgebraicGeometry.SmallEtale B X.obj X.property),
       (∀ i, IsAffine (T i).obj.left.obj) →
-      (∀ i, B'.Contains (pullback (B.inclusion.map (T i).obj.hom) g)) →
+      (∀ i, B'.Contains (Limits.pullback (B.inclusion.map (T i).obj.hom) g)) →
       IsBigSiteConstructibleEtaleModule B' (B'.obj Y hY) Λ
         (E.obj (∐ fun i => smallEtaleShriekGenerator B X Λ (T i))) := fun {m} T hT hc => by
     have : (IsBigSiteConstructibleEtaleModule B' (B'.obj Y hY) Λ).IsClosedUnderFiniteCoproducts :=

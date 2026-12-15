@@ -53,13 +53,15 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v v' w u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {J : Type v} [Category.{v'} J] {F G : J ⥤ Type w}
 
@@ -102,8 +104,9 @@ def equalizerSubtypeEquivOfIso (e : F ≅ G) {a b : J} (f g : a ⟶ b) :
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : AlgebraicSpaces B S hS}
 
 /-- **Stacks 03M8 for a sheaf of sets on the small étale site.**  Let `X` be an algebraic space,
@@ -136,9 +139,9 @@ noncomputable def smallEtaleSectionsEquivEqualizer
   let e : (comparisonFunctor B S hS X).op ⋙ P.obj ≅ G.obj :=
     (sheafToPresheaf (SmallEtale.topology B S hS X.obj) (Type u)).mapIso
       ((smallEtaleComparisonRestriction B S hS X).asEquivalence.counitIso.app G)
-  ((Functor.sectionsEquivOfIso e).symm.trans
+  ((CategoryTheory.Functor.sectionsEquivOfIso e).symm.trans
       (sectionsComparisonEquivEqualizer B S hS P.obj P.property hU hR)).trans
-    (Functor.equalizerSubtypeEquivOfIso e t.op s.op)
+    (CategoryTheory.Functor.equalizerSubtypeEquivOfIso e t.op s.op)
 
 /-- **Stacks 03M8 on the global sections of an `𝒪`-module.**  In the situation of
 `AlgebraicGeometry.Space.smallEtaleSectionsEquivEqualizer`, for an `𝒪_X`-module `M` of
@@ -155,18 +158,18 @@ noncomputable def moduleSectionsEquivEqualizer (M : Modules.{u, u} B S hS X.obj 
     (hR : IsPullback ((comparisonFunctor B S hS X).map t) ((comparisonFunctor B S hS X).map s)
       ((SpacesEtale.isTerminal_idObj B S hS X).from ((comparisonFunctor B S hS X).obj U))
       ((SpacesEtale.isTerminal_idObj B S hS X).from ((comparisonFunctor B S hS X).obj U))) :
-    (Sheaf.moduleSheaf.{u, u, u + 1}
+    (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))
         M).obj.sections ≃
-      {y : (Sheaf.moduleSheaf.{u, u, u + 1}
+      {y : (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1}
           ((Stacks.SheafOfModules.Tensor.ringSheaf
               (smallEtaleRingedSite B S hS X.obj X.property).O))
           M).obj.obj (op U) //
-        (Sheaf.moduleSheaf.{u, u, u + 1}
+        (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1}
             ((Stacks.SheafOfModules.Tensor.ringSheaf
                 (smallEtaleRingedSite B S hS X.obj X.property).O))
             M).obj.map t.op y =
-          (Sheaf.moduleSheaf.{u, u, u + 1}
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1}
             ((Stacks.SheafOfModules.Tensor.ringSheaf
                 (smallEtaleRingedSite B S hS X.obj X.property).O))
             M).obj.map s.op y} :=
@@ -175,3 +178,4 @@ noncomputable def moduleSectionsEquivEqualizer (M : Modules.{u, u} B S hS X.obj 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

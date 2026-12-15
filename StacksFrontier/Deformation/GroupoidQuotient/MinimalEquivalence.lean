@@ -66,10 +66,11 @@ just that the functor of the given `1`-morphism is an equivalence of categories.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 /-- A morphism whose composites with a morphism in the opposite direction are both isomorphisms
 is an isomorphism: the retraction supplied by the one composite and the section supplied by the
@@ -97,7 +98,7 @@ end
 /-! ### Equivalences between the quotients of two minimal groupoids in functors -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -157,7 +158,7 @@ end
 /-! ### Rectifying a quasi-inverse to lie over the base -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -195,8 +196,8 @@ noncomputable def inverseMorphismOver
     StacksRepresentableCFG.MorphismOver
       (Grothendieck.forget (evaluationFunctor H))
       (Grothendieck.forget (evaluationFunctor G)) where
-  functor := Grothendieck.rectify Φ.functor.inv (inverseOverIso G H Φ)
-  w := Grothendieck.rectify_comp_forget _ _
+  functor := CategoryTheory.Grothendieck.rectify Φ.functor.inv (inverseOverIso G H Φ)
+  w := CategoryTheory.Grothendieck.rectify_comp_forget _ _
 
 /-- The functor of `inverseMorphismOver G H Φ` is an equivalence of categories. -/
 instance isEquivalence_inverseMorphismOver_functor
@@ -205,7 +206,7 @@ instance isEquivalence_inverseMorphismOver_functor
       (Grothendieck.forget (evaluationFunctor H))) [Φ.functor.IsEquivalence] :
     (inverseMorphismOver G H Φ).functor.IsEquivalence :=
   Functor.isEquivalence_of_iso
-    (Grothendieck.rectifyIso Φ.functor.inv (inverseOverIso G H Φ)).symm
+    (CategoryTheory.Grothendieck.rectifyIso Φ.functor.inv (inverseOverIso G H Φ)).symm
 
 /-! ### Invertibility up to 2-isomorphism -/
 
@@ -296,3 +297,4 @@ end GroupoidInFunctors
 end
 
 end Deformation
+end Stacks

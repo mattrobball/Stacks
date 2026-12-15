@@ -37,15 +37,17 @@ of `V` to `T'`. The resulting morphism of schemes lies over `S`, so
 * [Stacks Project, Tag 0BTY](https://stacks.math.columbia.edu/tag/0BTY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0BTY in the big fppf site.** Let `t : T₀ ⟶ T` be a morphism of the site whose
 underlying morphism of schemes is a thickening, let `q : V ⟶ T` be étale, and let `a : T'₀ ⟶ T'`
@@ -54,7 +56,7 @@ to a morphism `T' ⟶ V` over `T`. -/
 theorem existsUnique_extend_of_isPullback_of_isThickening
     {T₀ T V T' T'₀ : BigFppfOver B S hS} {t : T₀ ⟶ T}
     (ht : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map t))
-    {q : V ⟶ T} (hq : Etale ((BigFppfOver.toScheme B S hS).map q))
+    {q : V ⟶ T} (hq : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q))
     {k : T' ⟶ T} {a : T'₀ ⟶ T'} {b : T'₀ ⟶ T₀} (hT' : IsPullback a b k t)
     (n : T'₀ ⟶ V) (hn : n ≫ q = a ≫ k) :
     ∃! v : T' ⟶ V, v ≫ q = k ∧ a ≫ v = n := by
@@ -70,7 +72,7 @@ theorem existsUnique_extend_of_isPullback_of_isThickening
     rw [universalHomeomorphism_iff]
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq.flip
       ((universalHomeomorphism_iff _).mp hut)
-  have _ : Etale (H.map q) := hq
+  have _ : AlgebraicGeometry.Etale (H.map q) := hq
   have hnk : H.map n ≫ H.map q = H.map a ≫ H.map k := by
     rw [← H.map_comp, ← H.map_comp, hn]
   obtain ⟨σ, ⟨hσ1, hσ2⟩, hσu⟩ := Stacks.Etale.existsUnique_section_of_universalHomeomorphism
@@ -105,3 +107,4 @@ theorem existsUnique_extend_of_isPullback_of_isThickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

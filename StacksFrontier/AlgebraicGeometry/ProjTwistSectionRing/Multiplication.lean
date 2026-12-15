@@ -85,8 +85,8 @@ omit [GradedRing 𝒮] in
 /-- An element lies in the degree-`p` piece of the `n`-th shift of the regular graded module
 exactly when it is homogeneous of degree `p + n`, for natural numbers `p` and `n`. -/
 public theorem mem_twistGrading_natCast (n p : ℕ) (a : S) :
-    a ∈ twistGrading (S := S) 𝒮 (n : ℤ) (p : ℤ) ↔ a ∈ 𝒮 (p + n) := by
-  rw [twistGrading_apply, ← Nat.cast_add, integerGrading_natCast, mem_homogeneousSubmodule]
+    a ∈ ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (n : ℤ) (p : ℤ) ↔ a ∈ 𝒮 (p + n) := by
+  rw [ProjectiveSpectrum.Proj.twistGrading_apply, ← Nat.cast_add, ProjectiveSpectrum.Proj.integerGrading_natCast, ProjectiveSpectrum.Proj.mem_homogeneousSubmodule]
 
 /-! ### The pointwise product -/
 
@@ -96,32 +96,32 @@ public alias mul_mem_moduleSections :=
 
 /-- The pointwise product of a global section of `𝒪(n)` and a global section of `𝒪(m)`, as a
 global section of `𝒪(n + m)`. -/
-public def mul (n m : ℕ) (s : twistGlobalSections 𝒮 n) (t : twistGlobalSections 𝒮 m) :
-    twistGlobalSections 𝒮 (n + m) :=
-  (associatedModuleSheafSectionsEquiv 𝒮
-      (twistGrading (S := S) 𝒮 ((n + m : ℕ) : ℤ)) ⊤).symm
-    ⟨fun x => (associatedModuleSheafSectionsEquiv 𝒮
-          (twistGrading (S := S) 𝒮 (n : ℤ)) ⊤ s).val x *
-        (associatedModuleSheafSectionsEquiv 𝒮
-          (twistGrading (S := S) 𝒮 (m : ℤ)) ⊤ t).val x,
+public def mul (n m : ℕ) (s : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n) (t : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 m) :
+    ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 (n + m) :=
+  (ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮
+      (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((n + m : ℕ) : ℤ)) ⊤).symm
+    ⟨fun x => (ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮
+          (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (n : ℤ)) ⊤ s).val x *
+        (ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮
+          (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (m : ℤ)) ⊤ t).val x,
       mul_mem_moduleSections 𝒮 n m _ _⟩
 
 /-- The value of `mul 𝒮 n m s t` at a point is the product of the values of `s` and `t`. -/
-@[simp] public theorem mul_apply (n m : ℕ) (s : twistGlobalSections 𝒮 n)
-    (t : twistGlobalSections 𝒮 m) (x : (⊤ : Opens (ProjectiveSpectrum.top 𝒮))) :
+@[simp] public theorem mul_apply (n m : ℕ) (s : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n)
+    (t : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 m) (x : (⊤ : Opens (ProjectiveSpectrum.top 𝒮))) :
     (mul 𝒮 n m s t).val x = s.val x * t.val x := rfl
 
 /-- Two global sections of `𝒪(n)` with the same value at every point are equal. -/
-public theorem section_ext {n : ℕ} {s t : twistGlobalSections 𝒮 n}
+public theorem section_ext {n : ℕ} {s t : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n}
     (h : ∀ x : (⊤ : Opens (ProjectiveSpectrum.top 𝒮)), s.val x = t.val x) : s = t :=
-  (associatedModuleSheafSectionsEquiv 𝒮 (twistGrading (S := S) 𝒮 (n : ℤ)) ⊤).injective
+  (ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (n : ℤ)) ⊤).injective
     (Subtype.ext (funext h))
 
 /-! ### The unit section -/
 
 /-- The global section of `𝒪(0)` attached to the homogeneous element `1` of degree `0`. -/
-public def one : twistGlobalSections 𝒮 0 :=
-  degreeSection 𝒮 0 ⟨1, SetLike.one_mem_graded 𝒮⟩
+public def one : ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 0 :=
+  ProjectiveSpectrum.Proj.degreeSection 𝒮 0 ⟨1, SetLike.one_mem_graded 𝒮⟩
 
 /-- The section `one 𝒮` takes the value `1` at every point. -/
 @[simp] public theorem one_apply (x : (⊤ : Opens (ProjectiveSpectrum.top 𝒮))) :
@@ -134,8 +134,8 @@ public def one : twistGlobalSections 𝒮 0 :=
 /-- The product of the global sections attached to two homogeneous elements is the global
 section attached to their product. -/
 public theorem mul_degreeSection (n m : ℕ) (a : 𝒮 n) (b : 𝒮 m) :
-    mul 𝒮 n m (degreeSection 𝒮 n a) (degreeSection 𝒮 m b) =
-      degreeSection 𝒮 (n + m) ⟨(a : S) * (b : S),
+    mul 𝒮 n m (ProjectiveSpectrum.Proj.degreeSection 𝒮 n a) (ProjectiveSpectrum.Proj.degreeSection 𝒮 m b) =
+      ProjectiveSpectrum.Proj.degreeSection 𝒮 (n + m) ⟨(a : S) * (b : S),
           SetLike.mul_mem_graded a.property b.property⟩ := by
   refine section_ext 𝒮 fun x => ?_
   rw [mul_apply, degreeSection_apply, degreeSection_apply, degreeSection_apply]

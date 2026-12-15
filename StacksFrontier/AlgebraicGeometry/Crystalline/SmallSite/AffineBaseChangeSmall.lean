@@ -66,6 +66,7 @@ level drops of the cosimplicial system of [Stacks, Proposition 60.20.1, Tag 07JN
 * [Stacks Project, Tag 07IS](https://stacks.math.columbia.edu/tag/07IS)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -75,8 +76,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry TensorProduct
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct
 
 universe u
 
@@ -309,3 +310,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

@@ -75,15 +75,17 @@ present.  Term-level composition is checked at default transparency and goes thr
 * [Stacks Project, Tag 0BPA](https://stacks.math.columbia.edu/tag/0BPA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
+variable {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
   (hs : ∀ i, s i ∈ closedPoints S)
 
 /-- **The commuting square of an isomorphism of gluing data, from joint cartesianness.**  Let
@@ -99,7 +101,7 @@ are morphisms over the punctured local scheme.  The `fst` component is an equati
 into the datum's local member, and `jB i` is assumed monic, so it is decided by
 `CategoryTheory.cancel_mono` from the compatibility equations and the `.2` field of
 `AlgebraicGeometry.canonicalRestrictionComparison`. -/
-theorem gluingData_square_of_jointly_cartesian (G : glueingData s hs) {X : Scheme.{u}}
+theorem gluingData_square_of_jointly_cartesian (G : glueingData s hs) {X : AlgebraicGeometry.Scheme.{u}}
     (q : X ⟶ S) (hq : FinitePresentation q)
     (lo : (restrictToComplementOfClosedPoints s hs).obj ⟨Over.mk q, hq⟩ ≅ G.obj.left)
     (ro : (restrictToLocalSchemes s).obj ⟨Over.mk q, hq⟩ ≅ G.obj.right)
@@ -122,7 +124,7 @@ theorem gluingData_square_of_jointly_cartesian (G : glueingData s hs) {X : Schem
     refine Eq.trans (Category.assoc _ _ _) ?_
     refine Eq.trans (_ ≫= hkey i) ?_
     refine Eq.trans (Category.assoc _ _ _).symm ?_
-    refine Eq.trans (Over.pullback_map_left_comp_fst _ lo.hom.hom =≫ jA) ?_
+    refine Eq.trans (CategoryTheory.Over.pullback_map_left_comp_fst _ lo.hom.hom =≫ jA) ?_
     refine Eq.trans (Category.assoc _ _ _) ?_
     refine Eq.trans (_ ≫= hlo) ?_
     refine Eq.symm ?_
@@ -130,7 +132,7 @@ theorem gluingData_square_of_jointly_cartesian (G : glueingData s hs) {X : Schem
     refine Eq.trans (Category.assoc _ _ _) ?_
     refine Eq.trans (_ ≫= (Category.assoc _ _ _).symm) ?_
     refine Eq.trans
-      (_ ≫= (Over.pullback_map_left_comp_fst _ (ro.hom i).hom =≫ jB i)) ?_
+      (_ ≫= (CategoryTheory.Over.pullback_map_left_comp_fst _ (ro.hom i).hom =≫ jB i)) ?_
     refine Eq.trans (_ ≫= Category.assoc _ _ _) ?_
     refine Eq.trans (_ ≫= (_ ≫= hro i)) ?_
     exact (canonicalRestrictionComparison s hs).property ⟨Over.mk q, hq⟩ i
@@ -153,10 +155,10 @@ gluing and the isomorphism of gluing data are what this theorem supplies. -/
 theorem essSurj_canonicalRestrictionFunctor_of_charts
     (hdata : ∀ (G : glueingData s hs) (i : I),
       ∃ (W : S.Opens) (hiW : s i ∈ W), (∀ j, j ≠ i → s j ∉ W) ∧
-        ∃ (Z : Scheme.{u}) (z : Z ⟶ (W : Scheme.{u})), FinitePresentation z ∧
+        ∃ (Z : AlgebraicGeometry.Scheme.{u}) (z : Z ⟶ (W : AlgebraicGeometry.Scheme.{u})), FinitePresentation z ∧
         ∃ g : (G.obj.right i).obj.left ⟶ Z,
           IsPullback g (G.obj.right i).obj.hom z
-            (Scheme.Opens.fromSpecStalkOfMem (X := S) W (s i) hiW) ∧
+            (AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem (X := S) W (s i) hiW) ∧
           ∃ (ψ : (Over.pullback (S.homOfLE (inf_le_left :
                 complementOfClosedPoints s hs ⊓ W ≤ complementOfClosedPoints s hs))).obj
               (Over.mk G.obj.left.obj.hom) ≅
@@ -184,7 +186,7 @@ theorem essSurj_canonicalRestrictionFunctor_of_charts
       (S.fromSpecStalk (s i)) := by
     intro i
     have h := (hg i).flip.paste_vert (sqZ i)
-    rw [Scheme.Opens.fromSpecStalkOfMem_ι] at h
+    rw [AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι] at h
     exact h.flip
   have hmono : ∀ i, Mono (g i ≫ jZ i) := by
     intro i
@@ -214,3 +216,4 @@ theorem essSurj_canonicalRestrictionFunctor_of_charts
 end AlgebraicGeometry
 
 end
+end Stacks

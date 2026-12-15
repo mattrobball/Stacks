@@ -65,7 +65,7 @@ theorem unit_comp_map_smallEtaleAbStageLeg (H : Sheaf (smallEtaleTopology Z) Ab.
       (smallEtaleAdjunctionAb gf).unit.app H ≫
         (smallEtalePushforwardAbComp' g f gf hgf).inv.app ((smallEtalePullbackAb gf).obj H) := by
   simp only [smallEtaleAbStageLeg, smallEtalePullbackAbComp'_eq_leftAdjointCompIso]
-  exact Adjunction.unit_comp_map_leftAdjointCompIso_hom _ _ _ _ H
+  exact CategoryTheory.Adjunction.unit_comp_map_leftAdjointCompIso_hom _ _ _ _ H
 
 end Stacks.EtaleCohomology
 
@@ -73,51 +73,51 @@ namespace AlgebraicGeometry.SmallEtale
 
 open Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u})
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u})
   [∀ (S T : B.Scheme) (f : T ⟶ S),
-    ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-      (topology B S.obj S.property) (topology B T.obj T.property)).IsRightAdjoint]
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
 
 /-- Restriction of abelian sheaves along the embedding of the small étale site of Stacks 021B
 into Mathlib's. -/
-abbrev abRestriction (S : B.Scheme) :
+abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.abRestriction (S : B.Scheme) :
     Sheaf S.obj.smallEtaleTopology AddCommGrpCat.{u + 1} ⥤
-      Sheaf (topology B S.obj S.property) AddCommGrpCat.{u + 1} :=
-  (toEtaleSite B S.obj S.property).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-    (topology B S.obj S.property) S.obj.smallEtaleTopology
+      Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) AddCommGrpCat.{u + 1} :=
+  (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B S.obj S.property).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) S.obj.smallEtaleTopology
 
 /-- The comparison of inverse images of abelian sheaves along the restriction functors, for the
 inverse images of `AlgebraicGeometry.smallEtaleSheafPullback` and
 `Stacks.EtaleCohomology.smallEtalePullbackAb`. -/
-abbrev abRestrictionPullbackIso {S T : B.Scheme} (f : T ⟶ S) :
-    abRestriction B S ⋙ smallEtaleSheafPullback B AddCommGrpCat.{u + 1} f ≅
-      smallEtalePullbackAb (B.inclusion.map f) ⋙ abRestriction B T :=
-  restrictionPullbackBaseChangeIso B AddCommGrpCat.{u + 1} f
+abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.abRestrictionPullbackIso {S T : B.Scheme} (f : T ⟶ S) :
+    Stacks.AlgebraicGeometry.SmallEtale.abRestriction B S ⋙ Stacks.AlgebraicGeometry.smallEtaleSheafPullback B AddCommGrpCat.{u + 1} f ≅
+      smallEtalePullbackAb (B.inclusion.map f) ⋙ Stacks.AlgebraicGeometry.SmallEtale.abRestriction B T :=
+  Stacks.AlgebraicGeometry.SmallEtale.restrictionPullbackBaseChangeIso B AddCommGrpCat.{u + 1} f
     (smallEtaleAdjunctionAb (B.inclusion.map f))
-    (smallEtaleSheafAdjunction B AddCommGrpCat.{u + 1} f)
+    (Stacks.AlgebraicGeometry.smallEtaleSheafAdjunction B AddCommGrpCat.{u + 1} f)
 
 /-- **The unit equation of the comparison of inverse images along the restriction functors.** -/
-theorem unit_comp_map_abRestrictionPullbackIso_hom {S T : B.Scheme} (f : T ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.unit_comp_map_abRestrictionPullbackIso_hom {S T : B.Scheme} (f : T ⟶ S)
     (H : Sheaf S.obj.smallEtaleTopology AddCommGrpCat.{u + 1}) :
-    (smallEtaleSheafAdjunction B AddCommGrpCat.{u + 1} f).unit.app ((abRestriction B S).obj H) ≫
-        (smallEtaleSheafPushforward B AddCommGrpCat.{u + 1} f).map
-          ((abRestrictionPullbackIso B f).hom.app H) =
-      (abRestriction B S).map ((smallEtaleAdjunctionAb (B.inclusion.map f)).unit.app H) ≫
-        (toEtaleSitePushforwardBaseChangeIso B f AddCommGrpCat.{u + 1}).hom.app
+    (Stacks.AlgebraicGeometry.smallEtaleSheafAdjunction B AddCommGrpCat.{u + 1} f).unit.app ((Stacks.AlgebraicGeometry.SmallEtale.abRestriction B S).obj H) ≫
+        (Stacks.AlgebraicGeometry.smallEtaleSheafPushforward B AddCommGrpCat.{u + 1} f).map
+          ((Stacks.AlgebraicGeometry.SmallEtale.abRestrictionPullbackIso B f).hom.app H) =
+      (Stacks.AlgebraicGeometry.SmallEtale.abRestriction B S).map ((smallEtaleAdjunctionAb (B.inclusion.map f)).unit.app H) ≫
+        (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso B f AddCommGrpCat.{u + 1}).hom.app
           ((smallEtalePullbackAb (B.inclusion.map f)).obj H) := by
   have h := unit_mateEquiv (smallEtaleAdjunctionAb (B.inclusion.map f))
-    (smallEtaleSheafAdjunction B AddCommGrpCat.{u + 1} f)
-    (restrictionPullbackBaseChange B AddCommGrpCat.{u + 1} f
+    (Stacks.AlgebraicGeometry.smallEtaleSheafAdjunction B AddCommGrpCat.{u + 1} f)
+    (Stacks.AlgebraicGeometry.SmallEtale.restrictionPullbackBaseChange B AddCommGrpCat.{u + 1} f
       (smallEtaleAdjunctionAb (B.inclusion.map f))
-      (smallEtaleSheafAdjunction B AddCommGrpCat.{u + 1} f)) H
-  have hm := NatTrans.congr_app (mateEquiv_restrictionPullbackBaseChange B AddCommGrpCat.{u + 1} f
+      (Stacks.AlgebraicGeometry.smallEtaleSheafAdjunction B AddCommGrpCat.{u + 1} f)) H
+  have hm := NatTrans.congr_app (Stacks.AlgebraicGeometry.SmallEtale.mateEquiv_restrictionPullbackBaseChange B AddCommGrpCat.{u + 1} f
     (smallEtaleAdjunctionAb (B.inclusion.map f))
-    (smallEtaleSheafAdjunction B AddCommGrpCat.{u + 1} f))
+    (Stacks.AlgebraicGeometry.smallEtaleSheafAdjunction B AddCommGrpCat.{u + 1} f))
     ((smallEtalePullbackAb (B.inclusion.map f)).obj H)
   exact h.symm.trans (congrArg (_ ≫ ·) hm)
 
 /-- The inverse of the comparison of direct images along a composite, on sections. -/
-theorem smallEtalePushforwardAbComp'_inv_app_hom_app {X Y Z : Scheme.{u}} (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.smallEtalePushforwardAbComp'_inv_app_hom_app {X Y Z : Scheme.{u}} (f : X ⟶ Y)
     (g : Y ⟶ Z) (fg : X ⟶ Z) (hfg : fg = f ≫ g)
     (F : Sheaf (smallEtaleTopology X) Ab.{u + 1}) (U : (Z.Etale)ᵒᵖ) :
     ((smallEtalePushforwardAbComp' f g fg hfg).inv.app F).hom.app U =
@@ -125,79 +125,79 @@ theorem smallEtalePushforwardAbComp'_inv_app_hom_app {X Y Z : Scheme.{u}} (f : X
   Category.comp_id _
 
 omit [∀ (S T : B.Scheme) (f : T ⟶ S),
-    ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-      (topology B S.obj S.property) (topology B T.obj T.property)).IsRightAdjoint] in
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint] in
 /-- Restriction along the embedding, on sections of a morphism. -/
-theorem abRestriction_map_hom_app {S : B.Scheme}
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.abRestriction_map_hom_app {S : B.Scheme}
     {K K' : Sheaf S.obj.smallEtaleTopology AddCommGrpCat.{u + 1}} (φ : K ⟶ K')
-    (V : SmallEtale B S.obj S.property) :
-    ((abRestriction B S).map φ).hom.app (op V) =
-      φ.hom.app (op ((toEtaleSite B S.obj S.property).obj V)) :=
+    (V : Stacks.AlgebraicGeometry.SmallEtale B S.obj S.property) :
+    ((Stacks.AlgebraicGeometry.SmallEtale.abRestriction B S).map φ).hom.app (op V) =
+      φ.hom.app (op ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B S.obj S.property).obj V)) :=
   rfl
 
 omit [∀ (S T : B.Scheme) (f : T ⟶ S),
-    ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-      (topology B S.obj S.property) (topology B T.obj T.property)).IsRightAdjoint] in
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint] in
 /-- Direct image on the bounded site, on sections of a morphism. -/
-theorem smallEtaleSheafPushforward_map_hom_app {S T : B.Scheme} (g : T ⟶ S)
-    {K K' : Sheaf (topology B T.obj T.property) AddCommGrpCat.{u + 1}} (φ : K ⟶ K')
-    (V : SmallEtale B S.obj S.property) :
-    ((smallEtaleSheafPushforward B AddCommGrpCat.{u + 1} g).map φ).hom.app (op V) =
-      φ.hom.app (op ((AlgebraicGeometry.smallEtaleBaseChange B g).obj V)) :=
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.smallEtaleSheafPushforward_map_hom_app {S T : B.Scheme} (g : T ⟶ S)
+    {K K' : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) AddCommGrpCat.{u + 1}} (φ : K ⟶ K')
+    (V : Stacks.AlgebraicGeometry.SmallEtale B S.obj S.property) :
+    ((Stacks.AlgebraicGeometry.smallEtaleSheafPushforward B AddCommGrpCat.{u + 1} g).map φ).hom.app (op V) =
+      φ.hom.app (op ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B g).obj V)) :=
   rfl
 
 omit [∀ (S T : B.Scheme) (f : T ⟶ S),
-    ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-      (topology B S.obj S.property) (topology B T.obj T.property)).IsRightAdjoint] in
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint] in
 /-- **The comparisons of direct images along the restriction functors are compatible with
 composition.** -/
-theorem abRestriction_pushforwardComp_compat {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.abRestriction_pushforwardComp_compat {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
     (h : X ⟶ Z) (e : f ≫ g = h) (K : Sheaf X.obj.smallEtaleTopology AddCommGrpCat.{u + 1}) :
-    (abRestriction B Z).map ((smallEtalePushforwardAbComp' (B.inclusion.map f)
+    (Stacks.AlgebraicGeometry.SmallEtale.abRestriction B Z).map ((smallEtalePushforwardAbComp' (B.inclusion.map f)
         (B.inclusion.map g) (B.inclusion.map h)
         ((congrArg B.inclusion.map e).symm.trans (B.inclusion.map_comp f g))).inv.app K) ≫
-      (toEtaleSitePushforwardBaseChangeIso B g AddCommGrpCat.{u + 1}).hom.app
+      (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso B g AddCommGrpCat.{u + 1}).hom.app
         (((Stacks.EtaleCohomology.smallEtaleBaseChange
             (B.inclusion.map f)).sheafPushforwardContinuous
           AddCommGrpCat.{u + 1} Y.obj.smallEtaleTopology X.obj.smallEtaleTopology).obj K) ≫
-      (smallEtaleSheafPushforward B AddCommGrpCat.{u + 1} g).map
-        ((toEtaleSitePushforwardBaseChangeIso B f AddCommGrpCat.{u + 1}).hom.app K) =
-    (toEtaleSitePushforwardBaseChangeIso B h AddCommGrpCat.{u + 1}).hom.app K ≫
-      (smallEtalePushforwardCompHom B AddCommGrpCat.{u + 1} f g h e).app
-        ((abRestriction B X).obj K) := by
+      (Stacks.AlgebraicGeometry.smallEtaleSheafPushforward B AddCommGrpCat.{u + 1} g).map
+        ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso B f AddCommGrpCat.{u + 1}).hom.app K) =
+    (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso B h AddCommGrpCat.{u + 1}).hom.app K ≫
+      (Stacks.AlgebraicGeometry.smallEtalePushforwardCompHom B AddCommGrpCat.{u + 1} f g h e).app
+        ((Stacks.AlgebraicGeometry.SmallEtale.abRestriction B X).obj K) := by
   refine Sheaf.hom_ext (NatTrans.ext (funext fun U => ?_))
   induction U with | op V => ?_
   simp only [ObjectProperty.FullSubcategory.comp_hom, NatTrans.comp_app,
-    abRestriction_map_hom_app, smallEtalePushforwardAbComp'_inv_app_hom_app,
-    toEtaleSitePushforwardBaseChangeIso_hom_app_app,
-    smallEtalePushforwardCompHom, AlgebraicGeometry.sheafPushforwardContinuousComp'_inv_app_hom_app]
-  have hmor : (toEtaleSiteBaseChangeIso B f).hom.app
-        ((AlgebraicGeometry.smallEtaleBaseChange B g).obj V) ≫
+    Stacks.AlgebraicGeometry.SmallEtale.abRestriction_map_hom_app, Stacks.AlgebraicGeometry.SmallEtale.smallEtalePushforwardAbComp'_inv_app_hom_app,
+    Stacks.AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso_hom_app_app,
+    Stacks.AlgebraicGeometry.smallEtalePushforwardCompHom, Stacks.AlgebraicGeometry.sheafPushforwardContinuousComp'_inv_app_hom_app]
+  have hmor : (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteBaseChangeIso B f).hom.app
+        ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B g).obj V) ≫
       (Stacks.EtaleCohomology.smallEtaleBaseChange (B.inclusion.map f)).map
-        ((toEtaleSiteBaseChangeIso B g).hom.app V) ≫
+        ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteBaseChangeIso B g).hom.app V) ≫
       (smallEtaleBaseChangeComp' (B.inclusion.map f) (B.inclusion.map g) (B.inclusion.map h)
         ((congrArg B.inclusion.map e).symm.trans (B.inclusion.map_comp f g))).inv.app
-        ((toEtaleSite B Z.obj Z.property).obj V) =
-      (toEtaleSite B X.obj X.property).map
-          ((smallEtaleBaseChange_factoredCompIso B X Y Z f g h e).hom.app V) ≫
-        (toEtaleSiteBaseChangeIso B h).hom.app V := by
-    rw [toEtaleSiteBaseChangeIso_hom_app_comp' B f g h e.symm V]
+        ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B Z.obj Z.property).obj V) =
+      (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).map
+          ((Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso B X Y Z f g h e).hom.app V) ≫
+        (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteBaseChangeIso B h).hom.app V := by
+    rw [Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteBaseChangeIso_hom_app_comp' B f g h e.symm V]
     simp only [← Functor.map_comp_assoc, Iso.hom_inv_id_app]
-    exact ((congrArg (· ≫ _) ((toEtaleSite B X.obj X.property).map_id _)).trans
+    exact ((congrArg (· ≫ _) ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).map_id _)).trans
       (Category.id_comp _)).symm
-  have hmid : ((toEtaleSitePushforwardBaseChangeIso B g AddCommGrpCat.{u + 1}).hom.app
+  have hmid : ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso B g AddCommGrpCat.{u + 1}).hom.app
         (((Stacks.EtaleCohomology.smallEtaleBaseChange
             (B.inclusion.map f)).sheafPushforwardContinuous
           AddCommGrpCat.{u + 1} Y.obj.smallEtaleTopology X.obj.smallEtaleTopology).obj K) ≫
-      (smallEtaleSheafPushforward B AddCommGrpCat.{u + 1} g).map
-        ((toEtaleSitePushforwardBaseChangeIso B f AddCommGrpCat.{u + 1}).hom.app K)).hom.app
+      (Stacks.AlgebraicGeometry.smallEtaleSheafPushforward B AddCommGrpCat.{u + 1} g).map
+        ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso B f AddCommGrpCat.{u + 1}).hom.app K)).hom.app
           (op V) =
       K.obj.map ((Stacks.EtaleCohomology.smallEtaleBaseChange (B.inclusion.map f)).map
-          ((toEtaleSiteBaseChangeIso B g).hom.app V)).op ≫
-        K.obj.map ((toEtaleSiteBaseChangeIso B f).hom.app
-          ((AlgebraicGeometry.smallEtaleBaseChange B g).obj V)).op :=
-    congrArg₂ (· ≫ ·) (toEtaleSitePushforwardBaseChangeIso_hom_app_app B g _ V)
-      (toEtaleSitePushforwardBaseChangeIso_hom_app_app B f K _)
+          ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteBaseChangeIso B g).hom.app V)).op ≫
+        K.obj.map ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteBaseChangeIso B f).hom.app
+          ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B g).obj V)).op :=
+    congrArg₂ (· ≫ ·) (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso_hom_app_app B g _ V)
+      (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso_hom_app_app B f K _)
   refine (congrArg (K.obj.map _ ≫ ·) hmid).trans ?_
   have hK := congrArg (fun m => K.obj.map m.op) hmor
   simp only [op_comp, Functor.map_comp, Category.assoc] at hK
@@ -208,36 +208,36 @@ theorem abRestriction_pushforwardComp_compat {X Y Z : B.Scheme} (f : X ⟶ Y) (g
 leg `g⁻¹ρH ⟶ f_* h⁻¹ρH` of the bounded presentation, read through the comparisons of inverse
 images along the restriction functors `ρ`, is the restriction of the leg of Mathlib's
 presentation, read through the comparison of direct images. -/
-theorem smallEtaleStageLeg_restriction {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z) (h : X ⟶ Z)
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStageLeg_restriction {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z) (h : X ⟶ Z)
     (e : f ≫ g = h) (H : Sheaf Z.obj.smallEtaleTopology AddCommGrpCat.{u + 1}) :
-    (abRestrictionPullbackIso B g).hom.app H ≫
-        (abRestriction B Y).map (smallEtaleAbStageLeg (B.inclusion.map f) (B.inclusion.map g)
+    (Stacks.AlgebraicGeometry.SmallEtale.abRestrictionPullbackIso B g).hom.app H ≫
+        (Stacks.AlgebraicGeometry.SmallEtale.abRestriction B Y).map (smallEtaleAbStageLeg (B.inclusion.map f) (B.inclusion.map g)
           (B.inclusion.map h) ((congrArg B.inclusion.map e).symm.trans (B.inclusion.map_comp f g))
           H) ≫
-        (toEtaleSitePushforwardBaseChangeIso B f AddCommGrpCat.{u + 1}).hom.app
+        (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso B f AddCommGrpCat.{u + 1}).hom.app
           ((smallEtalePullbackAb (B.inclusion.map h)).obj H) =
-      smallEtaleStageLeg B AddCommGrpCat.{u + 1} f g h e ((abRestriction B Z).obj H) ≫
-        (smallEtaleSheafPushforward B AddCommGrpCat.{u + 1} f).map
-          ((abRestrictionPullbackIso B h).hom.app H) :=
-  Adjunction.unitCharacterized_transport (smallEtaleSheafAdjunction B AddCommGrpCat.{u + 1} g)
-    (smallEtaleSheafAdjunction B AddCommGrpCat.{u + 1} h)
-    (smallEtalePushforwardCompHom B AddCommGrpCat.{u + 1} f g h e)
+      Stacks.AlgebraicGeometry.smallEtaleStageLeg B AddCommGrpCat.{u + 1} f g h e ((Stacks.AlgebraicGeometry.SmallEtale.abRestriction B Z).obj H) ≫
+        (Stacks.AlgebraicGeometry.smallEtaleSheafPushforward B AddCommGrpCat.{u + 1} f).map
+          ((Stacks.AlgebraicGeometry.SmallEtale.abRestrictionPullbackIso B h).hom.app H) :=
+  Stacks.CategoryTheory.Adjunction.unitCharacterized_transport (Stacks.AlgebraicGeometry.smallEtaleSheafAdjunction B AddCommGrpCat.{u + 1} g)
+    (Stacks.AlgebraicGeometry.smallEtaleSheafAdjunction B AddCommGrpCat.{u + 1} h)
+    (Stacks.AlgebraicGeometry.smallEtalePushforwardCompHom B AddCommGrpCat.{u + 1} f g h e)
     (smallEtaleAdjunctionAb (B.inclusion.map g)) (smallEtaleAdjunctionAb (B.inclusion.map h))
     (smallEtalePushforwardAbComp' (B.inclusion.map f) (B.inclusion.map g) (B.inclusion.map h)
       ((congrArg B.inclusion.map e).symm.trans (B.inclusion.map_comp f g))).inv
-    (abRestriction B Z) (abRestriction B Y) (abRestriction B X)
-    (toEtaleSitePushforwardBaseChangeIso B g AddCommGrpCat.{u + 1}).hom
-    (toEtaleSitePushforwardBaseChangeIso B h AddCommGrpCat.{u + 1}).hom
-    (toEtaleSitePushforwardBaseChangeIso B f AddCommGrpCat.{u + 1}).hom
-    (smallEtaleStageLeg B AddCommGrpCat.{u + 1} f g h e)
-    (unit_comp_map_smallEtaleStageLeg B AddCommGrpCat.{u + 1} f g h e)
+    (Stacks.AlgebraicGeometry.SmallEtale.abRestriction B Z) (Stacks.AlgebraicGeometry.SmallEtale.abRestriction B Y) (Stacks.AlgebraicGeometry.SmallEtale.abRestriction B X)
+    (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso B g AddCommGrpCat.{u + 1}).hom
+    (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso B h AddCommGrpCat.{u + 1}).hom
+    (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso B f AddCommGrpCat.{u + 1}).hom
+    (Stacks.AlgebraicGeometry.smallEtaleStageLeg B AddCommGrpCat.{u + 1} f g h e)
+    (Stacks.AlgebraicGeometry.unit_comp_map_smallEtaleStageLeg B AddCommGrpCat.{u + 1} f g h e)
     (smallEtaleAbStageLeg (B.inclusion.map f) (B.inclusion.map g) (B.inclusion.map h)
       ((congrArg B.inclusion.map e).symm.trans (B.inclusion.map_comp f g)))
     (unit_comp_map_smallEtaleAbStageLeg _ _ _ _)
-    (fun H => (abRestrictionPullbackIso B g).hom.app H)
-    (unit_comp_map_abRestrictionPullbackIso_hom B g)
-    (fun H => (abRestrictionPullbackIso B h).hom.app H)
-    (unit_comp_map_abRestrictionPullbackIso_hom B h)
-    (abRestriction_pushforwardComp_compat B f g h e) H
+    (fun H => (Stacks.AlgebraicGeometry.SmallEtale.abRestrictionPullbackIso B g).hom.app H)
+    (Stacks.AlgebraicGeometry.SmallEtale.unit_comp_map_abRestrictionPullbackIso_hom B g)
+    (fun H => (Stacks.AlgebraicGeometry.SmallEtale.abRestrictionPullbackIso B h).hom.app H)
+    (Stacks.AlgebraicGeometry.SmallEtale.unit_comp_map_abRestrictionPullbackIso_hom B h)
+    (Stacks.AlgebraicGeometry.SmallEtale.abRestriction_pushforwardComp_compat B f g h e) H
 
 end AlgebraicGeometry.SmallEtale

@@ -90,10 +90,11 @@ only fires for the former spelling.
 * [Stacks Project, Tag 08L9](https://stacks.math.columbia.edu/tag/08L9) — the ringed space form
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open PresheafOfModules (sqZeroExtObj sqZeroExtMap sqZeroExtPresheaf sqZeroExtProj sqZeroExtInl
+open _root_.CategoryTheory
+open _root_.Stacks.PresheafOfModules (sqZeroExtObj sqZeroExtMap sqZeroExtPresheaf sqZeroExtProj sqZeroExtInl
   sqZeroExtMk sqZeroExtFst sqZeroExtSnd sqZeroExt_ext)
 
 universe u
@@ -542,3 +543,4 @@ theorem moduleEquivalence_functor :
 end Deformation.ToposThickening.TrivializedThickening
 
 end
+end Stacks

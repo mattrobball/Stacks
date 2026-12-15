@@ -29,17 +29,19 @@ of the restricted structure sheaf with the structure sheaf.
 * [Stacks Project, Tag 03G7](https://stacks.math.columbia.edu/tag/03G7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SiteEnlargement
+open scoped _root_.AlgebraicGeometry
 
 open Space
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- The transport of étale charts is continuous. This is registered as an instance on its own,
@@ -105,3 +107,4 @@ example : ((chartTransport B B' h S hS X).sheafPushforwardContinuous CommRingCat
 end AlgebraicGeometry.SiteEnlargement
 
 end
+end Stacks

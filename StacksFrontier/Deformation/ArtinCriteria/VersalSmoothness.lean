@@ -48,16 +48,18 @@ change of a versal object asks for it.
 * [Stacks Project, Tag 06EK](https://stacks.math.columbia.edu/tag/06EK)
 * [Stacks Project, Tag 0CXI](https://stacks.math.columbia.edu/tag/0CXI)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open CategoryTheory.TwoFibreProductOver.DiagonalFibre
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (W : Scheme.{u}) (hW : B.Contains W)
+variable (B : BigFppfSite.{u}) (W : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W)
 
 section SmoothFromFiniteTypePoints
 
@@ -92,7 +94,7 @@ theorem locallyOfFiniteType_fieldValuedPoint_toBase
       (terminal.from F : F ⟶ ⊤_ ((BigFppfOver B W hW)ᵒᵖ ⥤ Type u)))
     (p : FieldValuedPoint B W hW F)
     (hp : IsLocallyOfFiniteType B W hW (yonedaEquiv.symm p.value)) :
-    LocallyOfFiniteType p.toBase := by
+    AlgebraicGeometry.LocallyOfFiniteType p.toBase := by
   have hcomp := isLocallyOfFiniteType_comp B W hW
     (isAlgebraicSpace_yoneda B W hW (p.siteObject B W hW F)) hF (isAlgebraicSpace_terminal B W hW)
     (yonedaEquiv.symm p.value) (terminal.from F) hp hFlft
@@ -107,11 +109,12 @@ theorem locallyOfFiniteType_fieldValuedPoint_toBase
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (BigFppfOver B S hS))
 
 /-- **The every-étale-chart condition for the structural morphism of a representing algebraic
 space, read over `S` or over `V`.** The relative property of Stacks 03YK asks for a property of
@@ -119,7 +122,7 @@ the morphism `AlgebraicGeometry.algebraicSpaceMap` of algebraic spaces over `S`;
 every-étale-chart condition that is the same as the condition on the structural morphism of the
 presheaf over `V` itself, by
 `AlgebraicGeometry.Space.holdsOnEveryEtaleChart_relocalizeToYoneda_iff`. -/
-theorem holdsOnEveryEtaleChart_algebraicSpaceMap_iff (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChart_algebraicSpaceMap_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (V : BigFppfOver B S hS) (F : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B V.left.obj V.left.property F) :
     Space.HoldsOnEveryEtaleChart B S hS P
@@ -162,7 +165,7 @@ theorem isLocallyOfFiniteType_terminal_of_isLocallyOfFiniteType_diagonal
       (G : (BigFppfOver B T.left.obj T.left.property)ᵒᵖ ⥤ Type u),
       IsAlgebraicSpace B T.left.obj T.left.property G →
       Nonempty (G ⋙ uliftFunctor.{max u v, u} ≅
-        ((Over.iteratedSliceBackward T).op ⋙ 𝒳.val.p.isomPresheaf a b) ⋙
+        ((Over.iteratedSliceBackward T).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p a b)) ⋙
           uliftFunctor.{u, max u v}) →
       Space.IsLocallyOfFiniteType B T.left.obj T.left.property
         (terminal.from G : G ⟶ ⊤_ ((BigFppfOver B T.left.obj T.left.property)ᵒᵖ ⥤ Type u)) := by
@@ -173,17 +176,17 @@ theorem isLocallyOfFiniteType_terminal_of_isLocallyOfFiniteType_diagonal
       (P := Space.locallyOfFiniteTypeProperty B S hS)
   intro T a b G hG ⟨i⟩
   -- the point of `𝒳 × 𝒳` over `T` whose two components are `a` and `b`
-  have h₁ := Functor.backward_pullbackSliceFunctor_comp 𝒳.val.p T a
-  have h₂ := Functor.backward_pullbackSliceFunctor_comp 𝒳.val.p T b
+  have h₁ := CategoryTheory.Functor.backward_pullbackSliceFunctor_comp 𝒳.val.p T a
+  have h₂ := CategoryTheory.Functor.backward_pullbackSliceFunctor_comp 𝒳.val.p T b
   have hY : pairFunctor h₁ h₂ ⋙ ProdP 𝒳.val.p = Over.map T.hom := pairFunctor_comp h₁ h₂
   -- the base change of the diagonal along it is `Isom(a, b)` (Stacks 045G)
   have c : vertHomPresheaf hp hY ≅
-      (Over.iteratedSliceBackward T).op ⋙ 𝒳.val.p.isomPresheaf a b :=
-    Functor.vertHomPresheafIsoIsomPresheaf 𝒳.val.p T a b hp
+      (Over.iteratedSliceBackward T).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p a b) :=
+    CategoryTheory.Functor.vertHomPresheafIsoIsomPresheaf 𝒳.val.p T a b hp
   have hE : Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map T.hom) 𝒳.val.p (ProdP 𝒳.val.p)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map T.hom) 𝒳.val.p (ProdP 𝒳.val.p)
         (pairFunctor h₁ h₂) (Diag 𝒳.val.p))
-      (presheafOfCategories (G ⋙ typeToCat)).p) :=
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) :=
     (nonempty_equivalenceOver_fst_iff hp hY G).2
       ⟨(Functor.isoWhiskerRight c uliftFunctor.{u, max u v}).trans i.symm⟩
   exact (holdsOnEveryEtaleChart_algebraicSpaceMap_iff B S hS
@@ -222,19 +225,19 @@ point of `F`, because such a point lies over a point of `U` which is again of fi
 projection `F ⟶ U` being locally of finite type by local finite type of the diagonal, Stacks
 0CXI — and smoothness at every finite type point is smoothness, by Stacks 06EK. -/
 theorem isRelativelySmooth_of_isVersalAt_finiteTypePoints
-    [IsLocallyNoetherian S]
+    [AlgebraicGeometry.IsLocallyNoetherian S]
     (hdiag : HasRepresentableDiagonal B S hS 𝒳)
     (hRS : Deformation.Artin.SatisfiesRS B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids)
     (hlimit : Deformation.Artin.IsLimitPreserving.{u, u, u,
       max (u + 1) v w, max u v} B S hS 𝒳)
     (x : 𝒳.val.obj)
-    (hfinite : LocallyOfFiniteType ((𝒳.val.p ⋙ Over.post B.inclusion).obj x).hom)
+    (hfinite : AlgebraicGeometry.LocallyOfFiniteType ((𝒳.val.p ⋙ Over.post B.inclusion).obj x).hom)
     (hversal : ∀ u₀ : ((𝒳.val.p ⋙ Over.post B.inclusion).obj x).left,
       AlgebraicGeometry.IsFiniteTypePoint u₀ →
       Deformation.Artin.IsVersalAt ((𝒳.val.p ⋙ Over.post B.inclusion).obj x)
         (𝒳.val.p ⋙ Over.post B.inclusion) u₀ x rfl) :
     ∃ f : (schemeFibredCategory B S hS (𝒳.val.p.obj x)).val ⥤ᵇ 𝒳.val,
-      Nonempty ((Functor.twoYonedaEvaluation 𝒳.val.p (𝒳.val.p.obj x)).obj f ≅
+      Nonempty ((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.p (𝒳.val.p.obj x)).obj f ≅
           (⟨x, rfl⟩ : 𝒳.val.p.Fiber (𝒳.val.p.obj x))) ∧
       ∃ hf : IsRepresentableByAlgebraicSpaces B S hS f,
         HasRelativePropertyBased.{u, u, u + 1, max u v, max (u + 1) v w, u} B S hS
@@ -242,11 +245,11 @@ theorem isRelativelySmooth_of_isVersalAt_finiteTypePoints
   classical
   let : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   set U : BigFppfOver B S hS := 𝒳.val.p.obj x
-  let hUlft : LocallyOfFiniteType (B.inclusion.map U.hom) := hfinite
+  let hUlft : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.hom) := hfinite
   let a : 𝒳.val.p.Fiber U := ⟨x, rfl⟩
   -- the 1-morphism of the 2-Yoneda lemma attached to `x`
   let f : (schemeFibredCategory B S hS U).val ⥤ᵇ 𝒳.val :=
-    Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U a
+    CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U a
   -- it is representable by algebraic spaces, by Stacks 045G
   have hrep : IsRepresentableByAlgebraicSpaces B S hS f :=
     (isAlgebraicSpaceIsomPresheaf_iff_isRepresentableFromSchemes B S hS 𝒳).mp
@@ -254,14 +257,14 @@ theorem isRelativelySmooth_of_isVersalAt_finiteTypePoints
   -- the diagonal is locally of finite type, in the isomorphism-sheaf form Stacks 0CXM asks for
   have hΔlft := isLocallyOfFiniteType_terminal_of_isLocallyOfFiniteType_diagonal B S hS 𝒳 hdiag
     (isLocallyOfFiniteType_diagonal_univ.{u, v, w} B S hS 𝒳 hdiag hlimit)
-  refine ⟨f, ⟨Functor.TwoYoneda.liftBasedEvaluationIso 𝒳.val.p 𝒳.isFiberedInGroupoids U a⟩,
+  refine ⟨f, ⟨CategoryTheory.Functor.TwoYoneda.liftBasedEvaluationIso 𝒳.val.p 𝒳.isFiberedInGroupoids U a⟩,
     hrep, ?_⟩
   refine hasRelativeProperty_of_affine_locallyOfFinitePresentation_univ B S hS
     (Space.smoothMorphismProperty B S hS) f hrep
     (isLimitPreservingOverTerminal_of_isLimitPreserving B S hS 𝒳 hlimit) ?_
   intro V _hVaff hVlfp y hy F hF ⟨eF⟩
-  let : LocallyOfFinitePresentation (B.inclusion.map V.hom) := hVlfp
-  let : LocallyOfFiniteType (B.inclusion.map V.hom) := inferInstance
+  let : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map V.hom) := hVlfp
+  let : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map V.hom) := inferInstance
   refine (holdsOnEveryEtaleChart_algebraicSpaceMap_iff B S hS
     (@AlgebraicGeometry.Smooth.{u}) V F hF).mpr ?_
   -- the base change is represented by `F` over `V`
@@ -274,11 +277,11 @@ theorem isRelativelySmooth_of_isVersalAt_finiteTypePoints
   rintro z ⟨z₀, rfl, hz₀lft⟩
   -- the image of `z₀` under the projection to `U`
   let η := Deformation.Artin.BaseChange.baseChangeProjection B S hS 𝒳 U V x rfl y F e
-  let s : (presheafOfCategories (F ⋙ typeToCat)).obj :=
+  let s : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj :=
     ⟨z₀.siteObject B V.left.obj V.left.property F, Discrete.mk z₀.value⟩
   have hP : (e.inv.functor.obj s).x = z₀.siteObject B V.left.obj V.left.property F :=
     congrArg (fun G => G.obj s) e.inv.w
-  let g : Spec (.of z₀.carrier) ⟶ U.left.obj := B.inclusion.map (η.app s).left
+  let g : AlgebraicGeometry.Spec (.of z₀.carrier) ⟶ U.left.obj := B.inclusion.map (η.app s).left
   -- it is a finite type point of `U`, because `g` is locally of finite type
   have hw : g ≫ B.inclusion.map U.hom = z₀.toBase ≫ B.inclusion.map V.hom := by
     calc g ≫ B.inclusion.map U.hom
@@ -286,12 +289,12 @@ theorem isRelativelySmooth_of_isVersalAt_finiteTypePoints
       _ = B.inclusion.map ((z₀.siteObject B V.left.obj V.left.property F).hom ≫ V.hom) :=
             congrArg B.inclusion.map (Over.w (η.app s))
       _ = z₀.toBase ≫ B.inclusion.map V.hom := B.inclusion.map_comp _ _
-  have : LocallyOfFiniteType z₀.toBase :=
+  have : AlgebraicGeometry.LocallyOfFiniteType z₀.toBase :=
     Space.locallyOfFiniteType_fieldValuedPoint_toBase B V.left.obj V.left.property hF hZV z₀ hz₀lft
-  have : LocallyOfFiniteType (g ≫ B.inclusion.map U.hom) := hw ▸ inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType (g ≫ B.inclusion.map U.hom) := hw ▸ inferInstance
   have hu₀ : AlgebraicGeometry.IsFiniteTypePoint (g (IsLocalRing.closedPoint z₀.carrier)) :=
     isFiniteTypePoint_of_locallyOfFiniteType g
-      (locallyOfFiniteType_of_comp g (B.inclusion.map U.hom))
+      (AlgebraicGeometry.locallyOfFiniteType_of_comp g (B.inclusion.map U.hom))
   -- Stacks 0CXM at that point
   exact Deformation.Artin.BaseChange.isSmoothAt_baseChange_of_isVersalAt B S hS 𝒳 hdiag hΔlft
     hRS U V x rfl _ hu₀ y hy F hF e z₀ ⟨z₀, rfl, hz₀lft⟩
@@ -304,3 +307,4 @@ end Versal
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

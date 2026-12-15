@@ -44,22 +44,24 @@ change map of Stacks 0DDJ (2) on `D⁺` is an isomorphism
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.ComparingTopologies
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.ComparingTopologies
 open Stacks.Cohomology.Localization
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 variable (B : BigPHSite.{u})
-  (h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
-    (sq : IsPullback g' f' f g), IsProper f →
+  (h0A3U : ∀ {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+    (sq : IsPullback g' f' f g), AlgebraicGeometry.IsProper f →
       IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w))
-  (h095T : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f],
+  (h095T : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsProper f],
     Stacks.EtaleCohomology.CohomologyCommutesWithBaseChange.{u, 0} f)
 
 /-- The category of abelian sheaves on the small étale site of `X` is Grothendieck abelian. -/
@@ -112,7 +114,7 @@ isomorphism for all `i`; the map is `AlgebraicGeometry.higherSmallEtaleFineBaseC
 `i` cohomology of the derived base change map of part (4). -/
 public theorem isIso_phHigherSmallEtaleBaseChange
     {X Y : (phAssociatedBigEtaleSite B).Scheme} (f : X ⟶ Y)
-    (hf : IsProper ((phAssociatedBigEtaleSite B).inclusion.map f))
+    (hf : AlgebraicGeometry.IsProper ((phAssociatedBigEtaleSite B).inclusion.map f))
     (F : Sheaf (SmallEtale.topology (phAssociatedBigEtaleSite B) X.obj X.property) Ab.{u + 1})
     (hF : Stacks.Torsion.torsionSheafProperty.{u + 1}
       (SmallEtale.topology (phAssociatedBigEtaleSite B) X.obj X.property) F)
@@ -134,9 +136,9 @@ public theorem isIso_phDerivedComparisonUnit_app (X : (phAssociatedBigEtaleSite 
       (SmallEtale.topology (phAssociatedBigEtaleSite B) X.obj X.property)
       ((DerivedCategory.Plus.homologyFunctor _ i).obj L)) :
     IsIso ((derivedComparisonUnit (phEtaleCohomologyComparison B h0A3U h095T) X).app
-      (((SmallEtale.inclusion (phAssociatedBigEtaleSite B) X.obj X.property).sheafPullback
+      ((CategoryTheory.Functor.mapDerivedCategoryPlus ((SmallEtale.inclusion (phAssociatedBigEtaleSite B) X.obj X.property).sheafPullback
         Ab.{u + 1} (SmallEtale.topology (phAssociatedBigEtaleSite B) X.obj X.property)
-        ((phAssociatedBigEtaleSite B).topology.over X)).mapDerivedCategoryPlus.obj L)) :=
+        ((phAssociatedBigEtaleSite B).topology.over X))).obj L)) :=
   isIso_derivedComparisonUnit_app_smallEtaleInclusion
       (phAssociatedBigEtaleSite B) B.precoverage
     (BigPHSite.etalePrecoverage_le_precoverage B)
@@ -150,7 +152,7 @@ cohomology sheaves, the base change map `a_Y⁻¹(Rf_{small,*}L) ⟶ Rf_{big,ph,
 `AlgebraicGeometry.derivedSmallEtaleFineBaseChange`, is an isomorphism. -/
 public theorem isIso_phDerivedSmallEtaleBaseChange
     {X Y : (phAssociatedBigEtaleSite B).Scheme} (f : X ⟶ Y)
-    (hf : IsProper ((phAssociatedBigEtaleSite B).inclusion.map f))
+    (hf : AlgebraicGeometry.IsProper ((phAssociatedBigEtaleSite B).inclusion.map f))
     (L : DerivedCategory.Plus
       (Sheaf (SmallEtale.topology (phAssociatedBigEtaleSite B) X.obj X.property) Ab.{u + 1}))
     (hL : ∀ i : ℤ, Stacks.Torsion.torsionSheafProperty.{u + 1}
@@ -216,13 +218,13 @@ public def phCohomologyComparisonPlusIso
         ((Stacks.globalSectionsOver
             (phEtaleCohomologyComparison B h0A3U h095T).fineCoverage.toGrothendieck
             X).rightDerivedFunctorPlus.obj
-          ((abelianComparisonPullback (phEtaleCohomologyComparison B h0A3U h095T).fineCoverage
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus (abelianComparisonPullback (phEtaleCohomologyComparison B h0A3U h095T).fineCoverage
               (phEtaleCohomologyComparison B h0A3U h095T).coarseCoverage
-              X).mapDerivedCategoryPlus.obj
-            (((SmallEtale.inclusion (phAssociatedBigEtaleSite B) X.obj X.property).sheafPullback
+              X)).obj
+            ((CategoryTheory.Functor.mapDerivedCategoryPlus ((SmallEtale.inclusion (phAssociatedBigEtaleSite B) X.obj X.property).sheafPullback
               AddCommGrpCat.{u + 1}
               (SmallEtale.topology (phAssociatedBigEtaleSite B) X.obj X.property)
-              ((phAssociatedBigEtaleSite B).topology.over X)).mapDerivedCategoryPlus.obj K))) :=
+              ((phAssociatedBigEtaleSite B).topology.over X))).obj K))) :=
   (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u + 1} q).mapIso
     (derivedGlobalSectionsFineComparisonIso (phAssociatedBigEtaleSite B) B.precoverage _ _
       (properDirectImageComparison_of_cohomologyCommutesWithBaseChange _ h095T) _ X K
@@ -276,3 +278,4 @@ public theorem isIso_phDerivedSmallEtaleUnit (X : (phAssociatedBigEtaleSite B).S
 end AlgebraicGeometry
 
 end
+end Stacks

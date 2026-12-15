@@ -41,15 +41,17 @@ are fully faithful.
 * [Stacks Project, Tag 0GZW](https://stacks.math.columbia.edu/tag/0GZW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Restriction of sheaves of modules from the small Zariski site of `S` to its small affine
 Zariski site, taken over the restricted structure sheaf. -/
@@ -99,3 +101,4 @@ public theorem smallAffineZariski_iso_of_associatedModuleQcoh_restriction_iso
 end AlgebraicGeometry
 
 end
+end Stacks

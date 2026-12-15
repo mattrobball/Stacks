@@ -15,13 +15,15 @@ with base change. The maps of pushforward algebras induced by the relative-Spec 
 are those of `StacksFrontier.AlgebraicGeometry.RelativeSpec.BaseChangeOverBase`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 open Stacks.AffineAlgebraEquivalence Stacks.SymAlgSheaf Stacks.RelativeSpec.AlgebraSheaf
 
@@ -129,7 +131,7 @@ variable {T S : Scheme.{u}} (g : T ⟶ S) (M : S.Modules) [_root_.SheafOfModules
 /-- **The morphism `𝐕(g^* M) ⟶ 𝐕(M)` over `S`**, the projection of `𝐕(M) ×_S T` read through
 `𝐕(M) ×_S T ≅ 𝐕(g^* M)`. -/
 def vectorBundlePullbackProjection :
-    (Over.map g).obj (vectorBundleOver T (F := (pullback g).obj M)) ⟶
+    (Over.map g).obj (vectorBundleOver T (F := (AlgebraicGeometry.Scheme.Modules.pullback g).obj M)) ⟶
       vectorBundleOver S (F := M) :=
   (Over.map g).map (vectorBundlePullbackOverIso g M).inv ≫
     baseChangeProjection g (vectorBundleOver S (F := M))
@@ -146,18 +148,18 @@ private theorem pushforwardAlgebraMap_vectorBundlePullbackProjection :
     pushforwardAlgebraMap (vectorBundlePullbackProjection g M) =
       (pushforwardAlgebraIso (symmetricAlgebraSheaf S M)).hom ≫
         algebraLift ((algebraPushforward g).obj
-            (symmetricAlgebraSheaf T ((pullback g).obj M))) M
-          ((pullbackPushforwardAdjunction g).unit.app M ≫
-            (pushforward g).map (symmetricAlgebraSheafι ((pullback g).obj M))) ≫
+            (symmetricAlgebraSheaf T ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M))) M
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M ≫
+            (AlgebraicGeometry.Scheme.Modules.pushforward g).map (symmetricAlgebraSheafι ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M))) ≫
         (algebraPushforward g).map
-          (pushforwardAlgebraIso (symmetricAlgebraSheaf T ((pullback g).obj M))).inv := by
+          (pushforwardAlgebraIso (symmetricAlgebraSheaf T ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M))).inv := by
   have : Stacks.RelativeSpec.AlgebraSheaf.IsQuasicoherent
       ((algebraPullback g).obj (symmetricAlgebraSheaf S M)) :=
     Stacks.AlgebraPullbackQcoh.algebraPullback_isQuasicoherent g _ inferInstance
   have h1 : pushforwardAlgebraMap (vectorBundlePullbackOverIso g M).inv =
       (pullbackAlgebraIso g (symmetricAlgebraSheaf S M)).hom ≫
         (symmetricAlgebraSheafPullbackIso g M).hom ≫
-          (pushforwardAlgebraIso (symmetricAlgebraSheaf T ((pullback g).obj M))).inv :=
+          (pushforwardAlgebraIso (symmetricAlgebraSheaf T ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M))).inv :=
     have := isAffineHom_vectorBundleOver S (F := M)
     have : IsAffineHom (Limits.pullback.snd (vectorBundleOver S (F := M)).hom g) :=
       isAffineHom_overPullback_hom g _
@@ -166,7 +168,7 @@ private theorem pushforwardAlgebraMap_vectorBundlePullbackProjection :
       pushforwardAlgebraMap (vectorBundlePullbackOverIso g M).inv =
       (algebraPullback g).map (pushforwardAlgebraIso (symmetricAlgebraSheaf S M)).hom ≫
         (symmetricAlgebraSheafPullbackIso g M).hom ≫
-          (pushforwardAlgebraIso (symmetricAlgebraSheaf T ((pullback g).obj M))).inv :=
+          (pushforwardAlgebraIso (symmetricAlgebraSheaf T ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M))).inv :=
     (congrArg (_ ≫ ·) h1).trans ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ _)
       (baseChangeAlgebraHom_comp_pullbackAlgebraIso_hom g _)))
   refine (homEquiv_baseChangeAlgebraHom_comp g (vectorBundleOver S (F := M))
@@ -179,35 +181,35 @@ private theorem pushforwardAlgebraMap_vectorBundlePullbackProjection :
 the direct image of the generator of `Sym(g^* M)`. -/
 theorem vectorBundleClassifyingMap_vectorBundlePullbackProjection :
     vectorBundleClassifyingMap M (vectorBundlePullbackProjection g M) =
-      ((pullbackPushforwardAdjunction g).unit.app M :
-        M ⟶ (pushforward g).obj ((pullback g).obj M)) ≫
-        (pushforward g).map (symmetricAlgebraSheafι ((pullback g).obj M) ≫
-          underlyingModuleMap (vectorBundlePushforwardIso T (F := (pullback g).obj M)).inv) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M :
+        M ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward g).obj ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward g).map (symmetricAlgebraSheafι ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M) ≫
+          underlyingModuleMap (vectorBundlePushforwardIso T (F := (AlgebraicGeometry.Scheme.Modules.pullback g).obj M)).inv) := by
   have h4 : (vectorBundlePushforwardIso S (F := M)).inv ≫
       pushforwardAlgebraMap (vectorBundlePullbackProjection g M) =
       algebraLift ((algebraPushforward g).obj
-            (symmetricAlgebraSheaf T ((pullback g).obj M))) M
-          ((pullbackPushforwardAdjunction g).unit.app M ≫
-            (pushforward g).map (symmetricAlgebraSheafι ((pullback g).obj M))) ≫
+            (symmetricAlgebraSheaf T ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M))) M
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M ≫
+            (AlgebraicGeometry.Scheme.Modules.pushforward g).map (symmetricAlgebraSheafι ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M))) ≫
         (algebraPushforward g).map
-          (pushforwardAlgebraIso (symmetricAlgebraSheaf T ((pullback g).obj M))).inv :=
+          (pushforwardAlgebraIso (symmetricAlgebraSheaf T ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M))).inv :=
     (congrArg (_ ≫ ·) (pushforwardAlgebraMap_vectorBundlePullbackProjection g M)).trans
       (Iso.inv_hom_id_assoc _ _)
   refine (congrArg (fun k => symmetricAlgebraSheafι M ≫ underlyingModuleMap k) h4).trans ?_
   have h5 := symmetricAlgebraSheafι_comp_algebraLift ((algebraPushforward g).obj
-      (symmetricAlgebraSheaf T ((pullback g).obj M))) M
-    ((pullbackPushforwardAdjunction g).unit.app M ≫
-      (pushforward g).map (symmetricAlgebraSheafι ((pullback g).obj M)))
+      (symmetricAlgebraSheaf T ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M))) M
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M ≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward g).map (symmetricAlgebraSheafι ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M)))
   have h6 := underlyingModuleMap_comp' (algebraLift ((algebraPushforward g).obj
-            (symmetricAlgebraSheaf T ((pullback g).obj M))) M
-          ((pullbackPushforwardAdjunction g).unit.app M ≫
-            (pushforward g).map (symmetricAlgebraSheafι ((pullback g).obj M))))
+            (symmetricAlgebraSheaf T ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M))) M
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M ≫
+            (AlgebraicGeometry.Scheme.Modules.pushforward g).map (symmetricAlgebraSheafι ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M))))
         ((algebraPushforward g).map
-          (pushforwardAlgebraIso (symmetricAlgebraSheaf T ((pullback g).obj M))).inv)
+          (pushforwardAlgebraIso (symmetricAlgebraSheaf T ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M))).inv)
   have h7 := underlyingModuleMap_algebraPushforward_map g
-    (pushforwardAlgebraIso (symmetricAlgebraSheaf T ((pullback g).obj M))).inv
-  have h8 := (pushforward g).map_comp (symmetricAlgebraSheafι ((pullback g).obj M))
-    (underlyingModuleMap (pushforwardAlgebraIso (symmetricAlgebraSheaf T ((pullback g).obj M))).inv)
+    (pushforwardAlgebraIso (symmetricAlgebraSheaf T ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M))).inv
+  have h8 := (AlgebraicGeometry.Scheme.Modules.pushforward g).map_comp (symmetricAlgebraSheafι ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M))
+    (underlyingModuleMap (pushforwardAlgebraIso (symmetricAlgebraSheaf T ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M))).inv)
   refine (congrArg (symmetricAlgebraSheafι M ≫ ·) h6).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
   refine (congrArg (· ≫ _) h5).trans ?_
@@ -219,10 +221,10 @@ theorem vectorBundleClassifyingMap_vectorBundlePullbackProjection :
 the classifying map of `Y ⟶ 𝐕(g^* M) ⟶ 𝐕(M)` over `S` is the transpose, under `g^* ⊣ g_*`, of the
 classifying map of `m`: the unit followed by its direct image. -/
 theorem vectorBundleClassifyingMap_map_comp_vectorBundlePullbackProjection {Y : Over T}
-    (m : Y ⟶ vectorBundleOver T (F := (pullback g).obj M)) :
+    (m : Y ⟶ vectorBundleOver T (F := (AlgebraicGeometry.Scheme.Modules.pullback g).obj M)) :
     vectorBundleClassifyingMap M ((Over.map g).map m ≫ vectorBundlePullbackProjection g M) =
-      (pullbackPushforwardAdjunction g).unit.app M ≫
-        (pushforward g).map (vectorBundleClassifyingMap ((pullback g).obj M) m) := by
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward g).map (vectorBundleClassifyingMap ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M) m) := by
   refine (vectorBundleClassifyingMap_comp M _ _).trans ?_
   rw [← algebraPushforward_map_pushforwardAlgebraMap_overMap g m]
   refine (congrArg (· ≫ _)
@@ -230,7 +232,7 @@ theorem vectorBundleClassifyingMap_map_comp_vectorBundlePullbackProjection {Y : 
   refine (Category.assoc _ _ _).trans (congrArg (_ ≫ ·) ?_)
   refine (congrArg (_ ≫ ·)
     (underlyingModuleMap_algebraPushforward_map g (pushforwardAlgebraMap m))).trans ?_
-  refine ((pushforward g).map_comp _ _).symm.trans (congrArg (pushforward g).map ?_)
+  refine ((AlgebraicGeometry.Scheme.Modules.pushforward g).map_comp _ _).symm.trans (congrArg (AlgebraicGeometry.Scheme.Modules.pushforward g).map ?_)
   refine (Category.assoc _ _ _).trans (congrArg (_ ≫ ·) ?_)
   exact (underlyingModuleMap_comp' _ _).symm
 
@@ -239,3 +241,4 @@ end BaseChange
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

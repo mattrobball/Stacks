@@ -31,7 +31,8 @@ into the choice-free language of `CategoryTheory.Functor.SquareSpan`:
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor CategoryTheory.Limits
 
 namespace Deformation.Artin
 
@@ -45,7 +46,7 @@ attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Limits.CategoricalPullback.π₂
 
 variable {C : Type u₁} [Category.{v₁} C] {X : Type u₂} [Category.{v₂} X]
-variable {q : X ⥤ C} (hq : q.IsFiberedInGroupoids) (c : q.ChoiceOfPullbacks)
+variable {q : X ⥤ C} (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (c : (CategoryTheory.Functor.ChoiceOfPullbacks q))
 variable {U V W Z : C} (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z)
 variable (h : f ≫ i = g ≫ j)
 
@@ -75,7 +76,7 @@ include hq in
 /-- **Essential surjectivity of the comparison from cocones.** If every span over `(f, g)` has a
 cocone for `(i, j)`, the comparison at the square is essentially surjective. -/
 public theorem essSurj_fiberSquareComparison_of_nonempty_cocone
-    (hcoc : ∀ s : SquareSpan q f g, Nonempty (s.Cocone i j)) :
+    (hcoc : ∀ s : CategoryTheory.Functor.SquareSpan q f g, Nonempty (s.Cocone i j)) :
     (fiberSquareComparison q c f g i j h).EssSurj where
   mem_essImage T := by
     have hα : q.IsHomLift f (c.map f T.fst) := inferInstance
@@ -107,7 +108,7 @@ public theorem essSurj_fiberSquareComparison_of_nonempty_cocone
         (T.iso.hom ≫ (c.pullbackFunctor g).map ey.hom)) := inferInstance
     refine hq.hom_ext (f := g ≫ j) (𝟙 U) (c.map g (c.obj j zF) ≫ c.map j zF) ?_
     simp only [Functor.map_comp, Category.assoc, fiberSquareComparison_obj_iso_hom_fac,
-      ChoiceOfPullbacks.pullbackFunctor_map]
+      CategoryTheory.Functor.ChoiceOfPullbacks.pullbackFunctor_map]
     calc Fiber.fiberInclusion.map (c.homMap f ex.hom) ≫ c.map f (c.obj i zF) ≫ c.map i zF
         = (Fiber.fiberInclusion.map (c.homMap f ex.hom) ≫ c.map f (c.obj i zF)) ≫
             c.map i zF := (Category.assoc _ _ _).symm
@@ -129,7 +130,7 @@ square is fully faithful, any two cocones over one span are related by exactly o
 cocones. -/
 public theorem hasUniqueSquareCocones_of_fullyFaithful
     (hF : (fiberSquareComparison q c f g i j h).FullyFaithful) :
-    HasUniqueSquareCocones q f g i j := by
+    CategoryTheory.Functor.HasUniqueSquareCocones q f g i j := by
   intro s K K'
   let xF : q.Fiber V := Fiber.mk (IsHomLift.codomain_eq q f s.α)
   let yF : q.Fiber W := Fiber.mk (IsHomLift.codomain_eq q g s.β)
@@ -270,3 +271,4 @@ public theorem hasUniqueSquareCocones_of_fullyFaithful
 
 end Deformation.Artin
 
+end Stacks

@@ -221,7 +221,7 @@ def oInv : ULift.{max u v w x, max u w x} (DegreeOne.P1 p) →ₐ[p.A] term p 1 
 
 /-- `toPolyAux` sends a constant `r ∈ A` to the constant polynomial on its image in `P₀`. -/
 theorem toPolyAux_C (r : p.A) :
-    toPolyAux p (C r) = C (algebraMap p.A (term p 0) r) := by
+    toPolyAux p (C r) = C (Algebra.algebraMap p.A (term p 0) r) := by
   rw [← MvPolynomial.algebraMap_eq, AlgHom.commutes, MvPolynomial.algebraMap_apply]
 
 /-- `toPolyAux` sends the variable `u_i` to the constant polynomial `C u_i`. -/

@@ -97,12 +97,12 @@ usable for the other without transport.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
-  TopologicalSpace WeakSerre
+  TopologicalSpace _root_.Stacks.WeakSerre
 
 universe w u
 
@@ -117,20 +117,20 @@ variable {X : TopCat.{u}} (𝒪 : Sheaf (Opens.grothendieckTopology X) RingCat.{
 /-- A sheaf of `𝒪`-modules is supported on `T` when its stalk at every point outside `T`
 vanishes. -/
 def supportedModules : ObjectProperty (SheafOfModules.{u} 𝒪) :=
-  fun M => ∀ x : X, x ∉ T → IsZero ((SheafOfModules.stalkAddCommGroupFunctor 𝒪 x).obj M)
+  fun M => ∀ x : X, x ∉ T → IsZero ((AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor 𝒪 x).obj M)
 
 /-- A sheaf of `𝒪`-modules `M` is supported on `T` if and only if its stalk at every point
 outside `T` is zero. -/
 theorem supportedModules_iff (M : SheafOfModules.{u} 𝒪) :
     supportedModules 𝒪 T M ↔
-      ∀ x : X, x ∉ T → IsZero ((SheafOfModules.stalkAddCommGroupFunctor 𝒪 x).obj M) :=
+      ∀ x : X, x ∉ T → IsZero ((AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor 𝒪 x).obj M) :=
   Iff.rfl
 
 /-- Support on `T` is invariant under isomorphism of sheaves of modules. -/
 instance supportedModules_isClosedUnderIsomorphisms :
     (supportedModules 𝒪 T).IsClosedUnderIsomorphisms where
   of_iso e hM x hx :=
-    (hM x hx).of_iso ((SheafOfModules.stalkAddCommGroupFunctor 𝒪 x).mapIso e.symm)
+    (hM x hx).of_iso ((AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor 𝒪 x).mapIso e.symm)
 
 /-- A zero sheaf of modules is supported on every subset. -/
 theorem supportedModules_of_isZero (M : SheafOfModules.{u} 𝒪) (hM : IsZero M) :
@@ -149,7 +149,7 @@ theorem supportedModules_isWeakSerre : IsWeakSerre (supportedModules 𝒪 T) whe
       supportedModules_of_isZero 𝒪 T _
         (inferInstance : HasZeroObject (SheafOfModules.{u} 𝒪)).zero.choose_spec⟩
   mem_of_exact5 E _ h₁ h₃ _ := fun x hx =>
-    (((SheafOfModules.exact_iff_stalkShortComplex_exact 𝒪
+    (((AlgebraicGeometry.SheafOfModules.exact_iff_stalkShortComplex_exact 𝒪
       (ShortComplex.mk E.f₁ E.f₂ E.zero₁)).1 E.exact₂) x).isZero_of_both_isZero
       (h₁ x hx) (h₃ x hx)
 
@@ -173,7 +173,7 @@ abbrev derivedSupported : ObjectProperty (DerivedCategory (SheafOfModules.{u} �
 `n`-th cohomology sheaf at every point outside `T` is zero. -/
 theorem derivedSupported_iff (K : DerivedCategory (SheafOfModules.{u} 𝒪)) :
     derivedSupported 𝒪 T K ↔
-      ∀ (n : ℤ) (x : X), x ∉ T → IsZero ((SheafOfModules.stalkAddCommGroupFunctor 𝒪 x).obj
+      ∀ (n : ℤ) (x : X), x ∉ T → IsZero ((AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor 𝒪 x).obj
         ((DerivedCategory.homologyFunctor (SheafOfModules.{u} 𝒪) n).obj K)) :=
   Iff.rfl
 
@@ -275,18 +275,18 @@ content; with `HasDerivedCategory.standard` the morphisms live in `Type (u + 1)`
 sums Brown representability asks for do not exist. -/
 theorem specQuasiCoherentSupported_isTriangulated :
     (quasiCoherentSupported.{u, u} (Spec R) T).IsTriangulated :=
-  quasiCoherentSupported_isTriangulated _ _ (isQuasicoherent_isWeakSerre R)
+  quasiCoherentSupported_isTriangulated _ _ (AlgebraicGeometry.isQuasicoherent_isWeakSerre R)
 
 /-- `D_{QCoh,T}(𝒪_{Spec R})` is strictly full. -/
 theorem specQuasiCoherentSupported_isClosedUnderIsomorphisms :
     (quasiCoherentSupported.{u, u} (Spec R) T).IsClosedUnderIsomorphisms :=
-  quasiCoherentSupported_isClosedUnderIsomorphisms _ _ (isQuasicoherent_isWeakSerre R)
+  quasiCoherentSupported_isClosedUnderIsomorphisms _ _ (AlgebraicGeometry.isQuasicoherent_isWeakSerre R)
 
 /-- `D_{QCoh,T}(𝒪_{Spec R})` is saturated: a direct summand of a complex with quasi-coherent
 cohomology supported on `T` is again one. -/
 theorem specQuasiCoherentSupported_isStableUnderRetracts :
     (quasiCoherentSupported.{u, u} (Spec R) T).IsStableUnderRetracts :=
-  quasiCoherentSupported_isStableUnderRetracts _ _ (isQuasicoherent_isWeakSerre R)
+  quasiCoherentSupported_isStableUnderRetracts _ _ (AlgebraicGeometry.isQuasicoherent_isWeakSerre R)
 
 end Affine
 

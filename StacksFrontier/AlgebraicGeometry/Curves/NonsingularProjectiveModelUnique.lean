@@ -63,15 +63,17 @@ with the one of `AlgebraicGeometry.functionFieldAlgebra` used by the model
 * [Stacks Project, Tag 0BY2](https://stacks.math.columbia.edu/tag/0BY2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} {sX : X ⟶ Spec (.of k)} [IsCurve k sX]
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} {sX : X ⟶ AlgebraicGeometry.Spec (.of k)} [IsCurve k sX]
 
 /-- The comparison of function fields of a nonsingular projective model, as a ring isomorphism. -/
 def NonsingularProjectiveModel.functionFieldRingEquiv (M : NonsingularProjectiveModel k X sX) :
@@ -96,8 +98,8 @@ theorem NonsingularProjectiveModel.functionFieldRingEquiv_germ
     letI : IsCurve k M.structureMap := M.isCurve
     letI : Nonempty (⊤ : M.Y.Opens) := ⟨⟨genericPoint M.Y, trivial⟩⟩
     M.functionFieldRingEquiv
-        (((Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop ≫ X.germToFunctionField ⊤).hom a) =
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ M.structureMap.appTop ≫
+        (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop ≫ X.germToFunctionField ⊤).hom a) =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ M.structureMap.appTop ≫
         M.Y.germToFunctionField ⊤).hom a :=
   M.functionFieldEquiv_algebraMap a
 
@@ -155,9 +157,9 @@ theorem NonsingularProjectiveModel.existsUnique_iso (M₁ M₂ : NonsingularProj
   have : IsCurve k V₂.structureMap := M₂.isCurve
   have : IsNormal V₁.toScheme := isNormal_of_isRegular _ M₁.isRegular
   have : IsNormal V₂.toScheme := isNormal_of_isRegular _ M₂.isRegular
-  have : IsProper V₁.structureMap :=
+  have : AlgebraicGeometry.IsProper V₁.structureMap :=
     isProper_of_isProjectiveMorphism _ M₁.isProjectiveVariety.isProjective
-  have : IsProper V₂.structureMap :=
+  have : AlgebraicGeometry.IsProper V₂.structureMap :=
     isProper_of_isProjectiveMorphism _ M₂.isProjectiveVariety.isProjective
   let : Algebra k V₁.toScheme.functionField := varietyFunctionFieldAlgebra V₁
   let : Algebra k V₂.toScheme.functionField := varietyFunctionFieldAlgebra V₂
@@ -183,7 +185,7 @@ theorem NonsingularProjectiveModel.existsUnique_iso (M₁ M₂ : NonsingularProj
   rintro e ⟨he, hefun⟩
   apply Iso.ext
   let g' : Over.mk V₁.structureMap ⟶ Over.mk V₂.structureMap := Over.homMk e.hom he
-  have : IsDominant g'.left := inferInstanceAs (IsDominant e.hom)
+  have : AlgebraicGeometry.IsDominant g'.left := inferInstanceAs (AlgebraicGeometry.IsDominant e.hom)
   have hgg' : g' = g := by
     refine over_hom_ext_of_functionFieldMap V₁ V₂ g' g ?_
     ext b
@@ -268,15 +270,15 @@ theorem not_formallySmooth_polynomial_sqrtExtension :
       ⟨inferInstance, inferInstance⟩)
 
 /-- The affine line over `𝔽₂(√t)`, as a scheme over `𝔽₂(t)`. -/
-abbrev sqrtAffineLine : Scheme.{u} := Spec (.of (Polynomial sqrtExtension.{u}))
+abbrev sqrtAffineLine : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of (Polynomial sqrtExtension.{u}))
 
 /-- The structure morphism of the affine line over `𝔽₂(√t)` to `Spec 𝔽₂(t)`. -/
-abbrev sqrtAffineLineStructureMap : sqrtAffineLine.{u} ⟶ Spec (.of imperfectRatFunc.{u}) :=
-  Spec.map (CommRingCat.ofHom (algebraMap imperfectRatFunc.{u} (Polynomial sqrtExtension.{u})))
+abbrev sqrtAffineLineStructureMap : sqrtAffineLine.{u} ⟶ AlgebraicGeometry.Spec (.of imperfectRatFunc.{u}) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap imperfectRatFunc.{u} (Polynomial sqrtExtension.{u})))
 
 /-- The affine line over `𝔽₂(√t)` is not smooth over `𝔽₂(t)`. -/
-theorem not_smooth_sqrtAffineLineStructureMap : ¬ Smooth sqrtAffineLineStructureMap.{u} := by
-  rw [HasRingHomProperty.Spec_iff (P := @Smooth)]
+theorem not_smooth_sqrtAffineLineStructureMap : ¬ AlgebraicGeometry.Smooth sqrtAffineLineStructureMap.{u} := by
+  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Smooth)]
   change ¬ (algebraMap imperfectRatFunc.{u} (Polynomial sqrtExtension.{u})).Smooth
   rw [RingHom.smooth_algebraMap]
   exact fun h ↦ not_formallySmooth_polynomial_sqrtExtension h.formallySmooth
@@ -290,7 +292,7 @@ instance isCurve_sqrtAffineLineStructureMap :
         inferInstance
       toIsSeparated := inferInstance
       toLocallyOfFiniteType := by
-        rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+        rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)]
         change (algebraMap imperfectRatFunc.{u} (Polynomial sqrtExtension.{u})).FiniteType
         rw [RingHom.finiteType_algebraMap]
         exact Algebra.FiniteType.trans (S := sqrtExtension.{u}) inferInstance inferInstance
@@ -312,15 +314,15 @@ any other model, all models being isomorphic over `k`. -/
 @[stacks 0BXX "the warning after Definition 0BY2, its first half: the nonsingular projective \
 model of a curve need not be smooth over k"]
 theorem exists_forall_not_smooth_nonsingularProjectiveModel :
-    ∃ (k : Type u) (_ : Field k) (X : Scheme.{u}) (sX : X ⟶ Spec (.of k)) (_ : IsCurve k sX),
+    ∃ (k : Type u) (_ : Field k) (X : AlgebraicGeometry.Scheme.{u}) (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) (_ : IsCurve k sX),
       Nonempty (NonsingularProjectiveModel k X sX) ∧
-        ∀ M : NonsingularProjectiveModel k X sX, ¬ Smooth M.structureMap := by
+        ∀ M : NonsingularProjectiveModel k X sX, ¬ AlgebraicGeometry.Smooth M.structureMap := by
   obtain ⟨Y, q, j, hj, hjq, hcurve, hproj, hreg, -, -⟩ :=
     exists_isRegular_isProjectiveMorphism_compactification imperfectRatFunc.{u}
       sqrtAffineLineStructureMap.{u} isRegular_sqrtAffineLine
-  have : IsOpenImmersion j := hj
+  have : AlgebraicGeometry.IsOpenImmersion j := hj
   have : IsCurve imperfectRatFunc.{u} q := hcurve
-  have hq : ¬ Smooth q := fun h ↦ not_smooth_sqrtAffineLineStructureMap (hjq ▸ inferInstance)
+  have hq : ¬ AlgebraicGeometry.Smooth q := fun h ↦ not_smooth_sqrtAffineLineStructureMap (hjq ▸ inferInstance)
   let M₀ : NonsingularProjectiveModel imperfectRatFunc.{u} Y q :=
     { Y := Y
       structureMap := q
@@ -332,7 +334,7 @@ theorem exists_forall_not_smooth_nonsingularProjectiveModel :
         AlgEquiv.refl }
   refine ⟨imperfectRatFunc.{u}, inferInstance, Y, q, hcurve, ⟨M₀⟩, fun M hM ↦ ?_⟩
   obtain ⟨e, ⟨he, -⟩, -⟩ := NonsingularProjectiveModel.existsUnique_iso M₀ M
-  have : Smooth (e.hom ≫ M.structureMap) := inferInstance
+  have : AlgebraicGeometry.Smooth (e.hom ≫ M.structureMap) := inferInstance
   have he' : e.hom ≫ M.structureMap = q := he
   exact hq (he' ▸ this)
 
@@ -341,3 +343,4 @@ end NotSmooth
 end AlgebraicGeometry
 
 end
+end Stacks

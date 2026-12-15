@@ -60,23 +60,23 @@ namespace Stacks.Thickenings
 unramifiedness of `f` implies that of `f'`. -/
 private theorem unramified_of_isPullback_of_isThickening {X X' Y Y' : Scheme.{u}} {i : X ⟶ X'}
     {f : X ⟶ Y} {f' : X' ⟶ Y'} {j : Y ⟶ Y'} [LocallyOfFiniteType f'] (hj : IsThickening j)
-    (h : IsPullback i f f' j) (hf : Unramified f) : Unramified f' := by
-  have : MorphismProperty.RespectsIso (@Unramified.{u}) :=
+    (h : IsPullback i f f' j) (hf : AlgebraicGeometry.Unramified f) : AlgebraicGeometry.Unramified f' := by
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Unramified.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  refine unramified_of_fibres f' fun y' => ?_
+  refine AlgebraicGeometry.unramified_of_fibres f' fun y' => ?_
   obtain ⟨y, rfl⟩ := hj.2 y'
-  exact (unramified_iff_iso_coproduct_spectra_finite_separable
+  exact (AlgebraicGeometry.unramified_iff_iso_coproduct_spectra_finite_separable
     (Y'.residueField (j y)) (f'.fiberToSpecResidueField (j y))).1
-    ((prop_fiberToSpecResidueField_iff_of_isPullback hj h (@Unramified.{u}) y).1
+    ((prop_fiberToSpecResidueField_iff_of_isPullback hj h (@AlgebraicGeometry.Unramified.{u}) y).1
       (MorphismProperty.of_isPullback
         (IsPullback.of_hasPullback f (Y.fromSpecResidueField y)) hf))
 
 /-- Unramifiedness is invariant under a flat deformation diagram. -/
 @[stacks 0CF4 "unramified"]
 theorem FlatDeformationDiagram.unramified_iff (D : FlatDeformationDiagram.{u}) :
-    Unramified D.f ↔ Unramified D.f' := by
+    AlgebraicGeometry.Unramified D.f ↔ AlgebraicGeometry.Unramified D.f' := by
   refine ⟨fun hf => ?_, fun hf' =>
-    unramified_isStableUnderBaseChange.of_isPullback D.isPullback_f hf'⟩
+    AlgebraicGeometry.unramified_isStableUnderBaseChange.of_isPullback D.isPullback_f hf'⟩
   have : LocallyOfFinitePresentation (D.f' ≫ D.g') := D.finitePresentation_X'
   have : LocallyOfFiniteType D.f' := locallyOfFiniteType_of_comp D.f' D.g'
   exact unramified_of_isPullback_of_isThickening D.iY_thickening D.isPullback_f hf
@@ -85,8 +85,8 @@ theorem FlatDeformationDiagram.unramified_iff (D : FlatDeformationDiagram.{u}) :
 deformation with flat ambient source. -/
 @[stacks 06AG "unramified"]
 theorem CartesianFiniteOrderDeformationDiagram.unramified_iff
-    (D : CartesianFiniteOrderDeformationDiagram.{u}) : Unramified D.f ↔ Unramified D.f' := by
-  refine ⟨fun hf => ?_, property_of_baseChange @Unramified.{u} D⟩
+    (D : CartesianFiniteOrderDeformationDiagram.{u}) : AlgebraicGeometry.Unramified D.f ↔ AlgebraicGeometry.Unramified D.f' := by
+  refine ⟨fun hf => ?_, property_of_baseChange @AlgebraicGeometry.Unramified.{u} D⟩
   have : LocallyOfFiniteType D.f' := D.locallyOfFiniteType_iff.1 inferInstance
   exact unramified_of_isPullback_of_isThickening D.iY_thickening D.isPullback_f hf
 

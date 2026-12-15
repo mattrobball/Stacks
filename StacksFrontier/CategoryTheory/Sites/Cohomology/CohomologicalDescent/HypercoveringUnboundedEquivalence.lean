@@ -72,7 +72,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.RingedToposHom
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -81,22 +81,22 @@ variable {X Y : RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}] [HasSheafify Y.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposHom X Y) [IsIso f.fSharpInverseImage]
+  (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) [IsIso f.fSharpInverseImage]
 
-attribute [local instance] pullbackModules_preservesFiniteLimits_of_isIso_fSharp
-  pullbackModules_preservesFiniteColimits_of_adjunction
+attribute [local instance] Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_preservesFiniteLimits_of_isIso_fSharp
+  Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_preservesFiniteColimits_of_adjunction
 
 /-- **`H^q(Lf^*-) = f^*H^q(-)`, naturally**, for a morphism of ringed topoi with invertible
 structure map. -/
-def derivedPullbackCompHomologyIsoOfIsIsoFSharp (q : ℤ) :
-    (leftDerivedPullbackOfIsIsoFSharp f).functor ⋙
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.derivedPullbackCompHomologyIsoOfIsIsoFSharp (q : ℤ) :
+    (Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).functor ⋙
         DerivedCategory.homologyFunctor
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) q ≅
       DerivedCategory.homologyFunctor
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) q ⋙
         f.toModulesHom.pullbackModules :=
-  Functor.isoWhiskerRight (derivedPullbackNatIsoOfIsIsoFSharp f) _ ≪≫
-    StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
+  Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.RingedToposHom.derivedPullbackNatIsoOfIsIsoFSharp f) _ ≪≫
+    Stacks.StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
       f.toModulesHom.pullbackModules q
 
 end AlgebraicGeometry.RingedToposHom
@@ -141,9 +141,9 @@ def derivedPushforwardSingleIsoOfTotalLocalSerre
       (Y := (hypercoveringRingedAugmentation J H OC).augmentationRingedTopos)
       (hypercoveringRingedAugmentation J H OC).totalRingedHom).mapIso
       ((DerivedCategory.singleFunctor _ 0).mapIso e.symm ≪≫
-        (RingedToposHom.derivedPullbackSingleFunctorObjIso
+        (AlgebraicGeometry.RingedToposHom.derivedPullbackSingleFunctorObjIso
           (hypercoveringRingedAugmentation J H OC).totalRingedHom N).symm) ≪≫
-    (@asIso _ _ _ _ ((RingedToposHom.derivedAdjunctionOfIsIsoFSharp
+    (@asIso _ _ _ _ ((AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp
       (hypercoveringRingedAugmentation J H OC).totalRingedHom).unit.app _)
       (isIso_derivedPullbackPushforwardUnit_app_of_hypercoveringOfTerminal J H OC
         ((DerivedCategory.singleFunctor
@@ -166,12 +166,12 @@ is the restriction of the derived pullback `La^*` and whose inverse is the restr
 derived direct image `Ra_*`. -/
 @[stacks 0DC7]
 theorem exists_derivedPullbackEquivalence_localSerreFamily :
-    (totalLocalSerre J H OC T).IsWeakSerreClass ∧
+    (ObjectProperty.IsWeakSerreClass (totalLocalSerre J H OC T)) ∧
       ∃ e : (DerivedCategoryB.derivedCategoryB (baseLocalSerre J OC T)).FullSubcategory ≌
           (DerivedCategoryB.derivedCategoryB (totalLocalSerre J H OC T)).FullSubcategory,
         e.functor ⋙ (DerivedCategoryB.derivedCategoryB (totalLocalSerre J H OC T)).ι =
             (DerivedCategoryB.derivedCategoryB (baseLocalSerre J OC T)).ι ⋙
-              (RingedToposHom.leftDerivedPullbackOfIsIsoFSharp
+              (AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp
                 (hypercoveringRingedAugmentation J H OC).totalRingedHom).functor ∧
           e.inverse ⋙ (DerivedCategoryB.derivedCategoryB (baseLocalSerre J OC T)).ι =
             (DerivedCategoryB.derivedCategoryB (totalLocalSerre J H OC T)).ι ⋙
@@ -201,16 +201,16 @@ theorem exists_derivedPullbackEquivalence_localSerreFamily :
   refine ⟨inferInstance,
     equivalenceOfAdjunctionUnbounded (totalOlssonLaszloSituation J H OC T)
       (baseOlssonLaszloSituation J OC T)
-      (RingedToposHom.derivedAdjunctionOfIsIsoFSharp
+      (AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp
         (hypercoveringRingedAugmentation J H OC).totalRingedHom)
-      (hRC := RingedToposHom.commShift_derivedPushforward
+      (hRC := AlgebraicGeometry.RingedToposHom.commShift_derivedPushforward
         (hypercoveringRingedAugmentation J H OC).totalRingedHom)
-      (hRT := RingedToposHom.isTriangulated_derivedPushforward
+      (hRT := AlgebraicGeometry.RingedToposHom.isTriangulated_derivedPushforward
         (hypercoveringRingedAugmentation J H OC).totalRingedHom)
       (hypercoveringRingedAugmentation J H OC).totalRingedHom.toModulesHom.pullbackModules
-      (RingedToposHom.derivedPullbackCompHomologyIsoOfIsIsoFSharp
+      (AlgebraicGeometry.RingedToposHom.derivedPullbackCompHomologyIsoOfIsIsoFSharp
         (hypercoveringRingedAugmentation J H OC).totalRingedHom)
-      (RingedToposHom.isGE_derivedPushforward_obj
+      (AlgebraicGeometry.RingedToposHom.isGE_derivedPushforward_obj
         (hypercoveringRingedAugmentation J H OC).totalRingedHom)
       (totalLocalSerre_pullbackModules J H OC T) (fun M hM ↦ by
         obtain ⟨N, -, ⟨e⟩⟩ := hex M hM
@@ -228,7 +228,7 @@ theorem exists_derivedPullbackEquivalence_localSerreFamily :
               (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf OC)) 0).obj N) 0 (p : ℤ)
             (by omega)).of_iso eH))
       (fun K _ ↦ isIso_derivedPullbackPushforwardUnit_app_of_hypercoveringOfTerminal J H OC K)
-      (fun E hE ↦ RingedToposHom.isIso_derivedCounit_app_of_property
+      (fun E hE ↦ AlgebraicGeometry.RingedToposHom.isIso_derivedCounit_app_of_property
         (hypercoveringRingedAugmentation J H OC).totalRingedHom (totalLocalSerre J H OC T)
         (isIso_derivedPullbackPushforwardUnit_app_of_hypercoveringOfTerminal J H OC) hsurj E hE),
     rfl, rfl⟩

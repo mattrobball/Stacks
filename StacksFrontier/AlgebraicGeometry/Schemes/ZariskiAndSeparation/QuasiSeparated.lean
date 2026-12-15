@@ -49,11 +49,13 @@ covering of `X ×_S X` (Stacks 01JS) is already carried out inside
 * [Stacks Project, Tag 01KO](https://stacks.math.columbia.edu/tag/01KO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe w v u
 
@@ -61,16 +63,16 @@ universe w v u
 
 section Transport
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- An open contained in `W` is the image of its preimage in the open subscheme `W`. -/
 private lemma ι_image_preimage_of_le {W U : X.Opens} (h : U ≤ W) : W.ι ''ᵁ (W.ι ⁻¹ᵁ U) = U := by
-  rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι, inf_eq_right.mpr h]
+  rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι, inf_eq_right.mpr h]
 
 /-- An open contained in `W` is affine exactly when its preimage in `W` is. -/
 private lemma isAffineOpen_preimage_ι_iff {W U : X.Opens} (h : U ≤ W) :
-    IsAffineOpen (W.ι ⁻¹ᵁ U) ↔ IsAffineOpen U := by
-  rw [← Scheme.Hom.isAffineOpen_iff_of_isOpenImmersion W.ι, ι_image_preimage_of_le h]
+    AlgebraicGeometry.IsAffineOpen (W.ι ⁻¹ᵁ U) ↔ AlgebraicGeometry.IsAffineOpen U := by
+  rw [← AlgebraicGeometry.Scheme.Hom.isAffineOpen_iff_of_isOpenImmersion W.ι, ι_image_preimage_of_le h]
 
 /-- Compactness of the intersection of two opens of an open subscheme is the same question as
 compactness of the intersection of their images, the inclusion being an embedding. -/
@@ -92,11 +94,11 @@ end Transport
 
 /-- An open subscheme `W` of `X` is a quasi-separated space exactly when any two affine opens of
 `X` contained in `W` meet in a compact set. -/
-public theorem quasiSeparatedSpace_opens_iff {X : Scheme.{u}} (W : X.Opens) :
+public theorem quasiSeparatedSpace_opens_iff {X : AlgebraicGeometry.Scheme.{u}} (W : X.Opens) :
     QuasiSeparatedSpace W.toScheme ↔
-      ∀ U ≤ W, ∀ V ≤ W, IsAffineOpen U → IsAffineOpen V →
+      ∀ U ≤ W, ∀ V ≤ W, AlgebraicGeometry.IsAffineOpen U → AlgebraicGeometry.IsAffineOpen V →
         IsCompact ((U ⊓ V : X.Opens) : Set X) := by
-  rw [quasiSeparatedSpace_iff_forall_affineOpens]
+  rw [AlgebraicGeometry.quasiSeparatedSpace_iff_forall_affineOpens]
   constructor
   · intro H U hU V hV hUa hVa
     exact (isCompact_inf_preimage_iff hU hV).mp
@@ -109,11 +111,11 @@ public theorem quasiSeparatedSpace_opens_iff {X : Scheme.{u}} (W : X.Opens) :
 
 /-- A morphism is quasi-separated exactly when the preimage of every affine open of the base is
 a quasi-separated space. -/
-public theorem quasiSeparated_iff_forall_affineOpens {X S : Scheme.{u}} (f : X ⟶ S) :
-    QuasiSeparated f ↔ ∀ W : S.affineOpens, QuasiSeparatedSpace (f ⁻¹ᵁ W.val).toScheme :=
-  @HasAffineProperty.iff_of_iSup_eq_top @QuasiSeparated (fun X _ _ _ ↦ QuasiSeparatedSpace X)
-    instHasAffinePropertyQuasiSeparatedQuasiSeparatedSpaceCarrierCarrierCommRingCat
-    _ _ _ _ id (iSup_affineOpens_eq_top S)
+public theorem quasiSeparated_iff_forall_affineOpens {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
+    AlgebraicGeometry.QuasiSeparated f ↔ ∀ W : S.affineOpens, QuasiSeparatedSpace (f ⁻¹ᵁ W.val).toScheme :=
+  @AlgebraicGeometry.HasAffineProperty.iff_of_iSup_eq_top @AlgebraicGeometry.QuasiSeparated (fun X _ _ _ ↦ QuasiSeparatedSpace X)
+    AlgebraicGeometry.instHasAffinePropertyQuasiSeparatedQuasiSeparatedSpaceCarrierCarrierCommRingCat
+    _ _ _ _ id (AlgebraicGeometry.iSup_affineOpens_eq_top S)
 
 /-! ### Conditions (1) and (2) -/
 
@@ -121,25 +123,25 @@ public theorem quasiSeparated_iff_forall_affineOpens {X S : Scheme.{u}} (f : X �
 `V` of `X` which map into a common affine open `W` of `S`, the intersection `U ∩ V` is
 quasi-compact. -/
 @[stacks 01KO "conditions (1) and (2)"]
-public theorem quasiSeparated_iff_isCompact_inf {X S : Scheme.{u}} (f : X ⟶ S) :
-    QuasiSeparated f ↔
-      ∀ (W : S.Opens), IsAffineOpen W → ∀ U ≤ f ⁻¹ᵁ W, ∀ V ≤ f ⁻¹ᵁ W,
-        IsAffineOpen U → IsAffineOpen V → IsCompact ((U ⊓ V : X.Opens) : Set X) := by
+public theorem quasiSeparated_iff_isCompact_inf {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
+    AlgebraicGeometry.QuasiSeparated f ↔
+      ∀ (W : S.Opens), AlgebraicGeometry.IsAffineOpen W → ∀ U ≤ f ⁻¹ᵁ W, ∀ V ≤ f ⁻¹ᵁ W,
+        AlgebraicGeometry.IsAffineOpen U → AlgebraicGeometry.IsAffineOpen V → IsCompact ((U ⊓ V : X.Opens) : Set X) := by
   rw [quasiSeparated_iff_forall_affineOpens]
-  simp only [quasiSeparatedSpace_opens_iff, Scheme.affineOpens, Subtype.forall,
+  simp only [quasiSeparatedSpace_opens_iff, AlgebraicGeometry.Scheme.affineOpens, Subtype.forall,
     Set.mem_ofPred_eq]
 
 /-- A morphism `f : X ⟶ S` is quasi-separated if and only if for every pair of affine opens `U`,
 `V` of `X` which map into a common affine open of `S`, the intersection `U ∩ V` is a finite union
 of affine opens of `X`. -/
 @[stacks 01KO "condition (2), as a finite union of affine opens"]
-public theorem quasiSeparated_iff_finite_iSup_affineOpens {X S : Scheme.{u}} (f : X ⟶ S) :
-    QuasiSeparated f ↔
-      ∀ (W : S.Opens), IsAffineOpen W → ∀ U ≤ f ⁻¹ᵁ W, ∀ V ≤ f ⁻¹ᵁ W,
-        IsAffineOpen U → IsAffineOpen V →
+public theorem quasiSeparated_iff_finite_iSup_affineOpens {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
+    AlgebraicGeometry.QuasiSeparated f ↔
+      ∀ (W : S.Opens), AlgebraicGeometry.IsAffineOpen W → ∀ U ≤ f ⁻¹ᵁ W, ∀ V ≤ f ⁻¹ᵁ W,
+        AlgebraicGeometry.IsAffineOpen U → AlgebraicGeometry.IsAffineOpen V →
         ∃ s : Set X.affineOpens, s.Finite ∧ (U ⊓ V : X.Opens) = ⨆ i ∈ s, (i : X.Opens) := by
   rw [quasiSeparated_iff_isCompact_inf]
-  simp only [isCompact_iff_finite_and_eq_biUnion_affineOpens]
+  simp only [AlgebraicGeometry.isCompact_iff_finite_and_eq_biUnion_affineOpens]
 
 /-! ### Condition (3) -/
 
@@ -147,56 +149,57 @@ public theorem quasiSeparated_iff_finite_iSup_affineOpens {X S : Scheme.{u}} (f 
 `f ⁻¹ U i`, if every fibre product `V j ×_{U i} V k` is quasi-compact then `f` is
 quasi-separated. -/
 @[stacks 01KO "condition (3) implies (1)"]
-public theorem quasiSeparated_of_openCover {X S : Scheme.{u}} (f : X ⟶ S)
-    (𝒰 : Scheme.OpenCover.{v} S) [∀ i, IsAffine (𝒰.X i)]
-    (𝒱 : ∀ i, Scheme.OpenCover.{w} (pullback f (𝒰.f i))) [∀ i j, IsAffine ((𝒱 i).X j)]
-    (h : ∀ i j k, CompactSpace (pullback ((𝒱 i).f j) ((𝒱 i).f k) : Scheme.{u})) :
-    QuasiSeparated f := by
-  rw [quasiSeparated_eq_diagonal_is_quasiCompact]
-  exact @HasAffineProperty.diagonal_of_openCover @QuasiCompact _
-    instHasAffinePropertyQuasiCompactCompactSpaceCarrierCarrierCommRingCat
+public theorem quasiSeparated_of_openCover {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (𝒰 : AlgebraicGeometry.Scheme.OpenCover.{v} S) [∀ i, AlgebraicGeometry.IsAffine (𝒰.X i)]
+    (𝒱 : ∀ i, AlgebraicGeometry.Scheme.OpenCover.{w} (pullback f (𝒰.f i))) [∀ i j, AlgebraicGeometry.IsAffine ((𝒱 i).X j)]
+    (h : ∀ i j k, CompactSpace (pullback ((𝒱 i).f j) ((𝒱 i).f k) : AlgebraicGeometry.Scheme.{u})) :
+    AlgebraicGeometry.QuasiSeparated f := by
+  rw [AlgebraicGeometry.quasiSeparated_eq_diagonal_is_quasiCompact]
+  exact @AlgebraicGeometry.HasAffineProperty.diagonal_of_openCover @AlgebraicGeometry.QuasiCompact _
+    AlgebraicGeometry.instHasAffinePropertyQuasiCompactCompactSpaceCarrierCarrierCommRingCat
     _ _ f 𝒰 _ 𝒱 _ h
 
 /-- Given an affine open covering `S = ⋃ i, W i` and for each `i` an affine open covering
 `f ⁻¹ (W i) = ⋃ j, V i j`, if each intersection `V i j ∩ V i k` is quasi-compact then `f` is
 quasi-separated. -/
 @[stacks 01KO "condition (3) implies (1), for families of opens"]
-public theorem quasiSeparated_of_isOpenCover {X S : Scheme.{u}} (f : X ⟶ S)
-    {ι : Type*} (W : ι → S.Opens) (hW : IsOpenCover W) (hWaff : ∀ i, IsAffineOpen (W i))
+public theorem quasiSeparated_of_isOpenCover {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    {ι : Type*} (W : ι → S.Opens) (hW : IsOpenCover W) (hWaff : ∀ i, AlgebraicGeometry.IsAffineOpen (W i))
     {κ : ι → Type*} (V : ∀ i, κ i → X.Opens) (hV : ∀ i, ⨆ j, V i j = f ⁻¹ᵁ W i)
-    (hVaff : ∀ i j, IsAffineOpen (V i j))
+    (hVaff : ∀ i j, AlgebraicGeometry.IsAffineOpen (V i j))
     (hVcompact : ∀ i j k, IsCompact ((V i j ⊓ V i k : X.Opens) : Set X)) :
-    QuasiSeparated f := by
+    AlgebraicGeometry.QuasiSeparated f := by
   have hle : ∀ i j, V i j ≤ f ⁻¹ᵁ W i := fun i j ↦ (hV i) ▸ le_iSup (V i) j
-  refine @HasAffineProperty.of_iSup_eq_top @QuasiSeparated (fun X _ _ _ ↦ QuasiSeparatedSpace X)
-    instHasAffinePropertyQuasiSeparatedQuasiSeparatedSpaceCarrierCarrierCommRingCat
+  refine @AlgebraicGeometry.HasAffineProperty.of_iSup_eq_top @AlgebraicGeometry.QuasiSeparated (fun X _ _ _ ↦ QuasiSeparatedSpace X)
+    AlgebraicGeometry.instHasAffinePropertyQuasiSeparatedQuasiSeparatedSpaceCarrierCarrierCommRingCat
     _ _ f ι (fun i ↦ ⟨W i, hWaff i⟩) hW (fun i ↦ ?_)
-  refine Scheme.quasiSeparatedSpace_of_isOpenCover
+  refine AlgebraicGeometry.Scheme.quasiSeparatedSpace_of_isOpenCover
     (fun j ↦ (f ⁻¹ᵁ W i).ι ⁻¹ᵁ V i j) ?_ (fun j ↦ (isAffineOpen_preimage_ι_iff (hle i j)).mpr
       (hVaff i j)) (fun j k ↦ ?_)
   · refine IsOpenCover.mk ?_
-    rw [← Scheme.Hom.preimage_iSup, hV i, Scheme.Opens.ι_preimage_self]
+    rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup, hV i, AlgebraicGeometry.Scheme.Opens.ι_preimage_self]
   · exact (isCompact_inf_preimage_iff (hle i j) (hle i k)).mpr (hVcompact i j k)
 
 /-- A quasi-separated morphism admits an affine open covering of the base and an affine open
 covering of each preimage whose pairwise intersections are quasi-compact; one may take all the
 affine opens there are. -/
 @[stacks 01KO "condition (1) implies (3)"]
-public theorem exists_isOpenCover_of_quasiSeparated {X S : Scheme.{u}} (f : X ⟶ S)
-    [QuasiSeparated f] :
-    ∃ (ι : Type u) (W : ι → S.Opens), IsOpenCover W ∧ (∀ i, IsAffineOpen (W i)) ∧
+public theorem exists_isOpenCover_of_quasiSeparated {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.QuasiSeparated f] :
+    ∃ (ι : Type u) (W : ι → S.Opens), IsOpenCover W ∧ (∀ i, AlgebraicGeometry.IsAffineOpen (W i)) ∧
       ∃ (κ : ι → Type u) (V : ∀ i, κ i → X.Opens),
-        (∀ i, ⨆ j, V i j = f ⁻¹ᵁ W i) ∧ (∀ i j, IsAffineOpen (V i j)) ∧
+        (∀ i, ⨆ j, V i j = f ⁻¹ᵁ W i) ∧ (∀ i j, AlgebraicGeometry.IsAffineOpen (V i j)) ∧
         (∀ i j k, IsCompact ((V i j ⊓ V i k : X.Opens) : Set X)) := by
-  refine ⟨S.affineOpens, fun i ↦ i.val, iSup_affineOpens_eq_top S, fun i ↦ i.property,
+  refine ⟨S.affineOpens, fun i ↦ i.val, AlgebraicGeometry.iSup_affineOpens_eq_top S, fun i ↦ i.property,
     fun i ↦ (f ⁻¹ᵁ (i : S.Opens)).toScheme.affineOpens,
     fun i j ↦ (f ⁻¹ᵁ (i : S.Opens)).ι ''ᵁ j.val, fun i ↦ ?_, fun i j ↦ ?_, fun i j k ↦ ?_⟩
-  · rw [← Scheme.Hom.image_iSup, iSup_affineOpens_eq_top, Scheme.Opens.ι_image_top]
+  · rw [← AlgebraicGeometry.Scheme.Hom.image_iSup, AlgebraicGeometry.iSup_affineOpens_eq_top, AlgebraicGeometry.Scheme.Opens.ι_image_top]
   · exact j.property.image_of_isOpenImmersion _
   · exact (quasiSeparated_iff_isCompact_inf f).mp ‹_› i.val i.property _
-      (Scheme.Opens.ι_image_le _ _) _ (Scheme.Opens.ι_image_le _ _)
+      (AlgebraicGeometry.Scheme.Opens.ι_image_le _ _) _ (AlgebraicGeometry.Scheme.Opens.ι_image_le _ _)
       (j.property.image_of_isOpenImmersion _) (k.property.image_of_isOpenImmersion _)
 
 end AlgebraicGeometry
 
 end
+end Stacks

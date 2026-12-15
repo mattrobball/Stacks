@@ -38,7 +38,7 @@ for every `k`, in particular for `k = 0`.
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf twistedGlobalSections)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf twistedGlobalSections)
 open Stacks.AlgebraicGeometry.ProjTrivialization (projRingSheaf)
 open Stacks.AlgebraicGeometry.ProjTwistedSections (twistedGlobalSectionsGrading
   twistedGlobalSectionsModule twistedGlobalSectionsAssociatedSheaf)

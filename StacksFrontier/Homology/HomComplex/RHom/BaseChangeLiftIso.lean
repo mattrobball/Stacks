@@ -46,7 +46,7 @@ isomorphism of these two left adjoints.  This file defines it and computes its c
 
 section ScalarLiftComparison
 
-open CategoryTheory StacksDraft.DerivedHom
+open CategoryTheory _root_.Stacks.StacksDraft.DerivedHom
 
 namespace Stacks.DerivedHom.BaseChange
 
@@ -219,7 +219,7 @@ public theorem derivedExtensionScalarsLiftIso_inv_app
           S.functor.map (a.counit.app (S.inverse.obj (T.B.obj (E.functor.obj K)))) ≫
             S.toAdjunction.counit.app (T.B.obj (E.functor.obj K)) := by
   intro F comparison hF K a E S f' U V T a' δ eF
-  exact Adjunction.leftAdjointUniq_comp_ofNatIsoRight_inv_app E.toAdjunction a' a
+  exact CategoryTheory.Adjunction.leftAdjointUniq_comp_ofNatIsoRight_inv_app E.toAdjunction a' a
     S.toAdjunction δ K
 
 /-- **The component formula for `Stacks.DerivedHom.BaseChange.derivedExtensionScalarsLiftIso`,
@@ -277,7 +277,7 @@ public theorem derivedExtensionScalarsLiftIso_hom_app
             T.B.map (E.toAdjunction.counit.app (V.obj (S.functor.obj (F.obj K)))) ≫
               a'.counit.app (S.functor.obj (F.obj K)) := by
   intro F comparison hF K a E S f' U V T a' δ eF
-  exact Adjunction.leftAdjointUniq_comp_ofNatIsoRight_hom_app E.toAdjunction a' a
+  exact CategoryTheory.Adjunction.leftAdjointUniq_comp_ofNatIsoRight_hom_app E.toAdjunction a' a
     S.toAdjunction δ K
 
 end Stacks.DerivedHom.BaseChange

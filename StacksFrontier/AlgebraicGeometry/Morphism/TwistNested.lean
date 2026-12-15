@@ -86,11 +86,11 @@ public theorem twistMapAt_eq_comp₅ (φ : 𝒜 →+*ᵍ ℬ) (n : ℤ) {W : Sch
     {d : W ⟶ AlgebraicGeometry.Proj 𝒜} (hd : q ≫ mapHom 𝒜 ℬ φ = d)
     {i : W ⟶ AlgebraicGeometry.Proj ℬ} (hi : q ≫ (mapDomain 𝒜 ℬ φ).ι = i) :
     twistMapAt 𝒜 ℬ φ n q hd hi =
-      (Scheme.Modules.pullbackCongr hd).inv.app (twistingSheaf 𝒜 n) ≫
-        (Scheme.Modules.pullbackComp q (mapHom 𝒜 ℬ φ)).inv.app (twistingSheaf 𝒜 n) ≫
+      (Scheme.Modules.pullbackCongr hd).inv.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
+        (Scheme.Modules.pullbackComp q (mapHom 𝒜 ℬ φ)).inv.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
         (Scheme.Modules.pullback q).map (twistMap 𝒜 ℬ φ n) ≫
-        (Scheme.Modules.pullbackComp q (mapDomain 𝒜 ℬ φ).ι).hom.app (twistingSheaf ℬ n) ≫
-        (Scheme.Modules.pullbackCongr hi).hom.app (twistingSheaf ℬ n) :=
+        (Scheme.Modules.pullbackComp q (mapDomain 𝒜 ℬ φ).ι).hom.app (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) ≫
+        (Scheme.Modules.pullbackCongr hi).hom.app (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) :=
   rfl
 
 end Legs
@@ -115,7 +115,7 @@ public theorem projInclusionTwistMap_eq_twistMapAt (A : SheafGradedAlgebra S) (U
           (projInclusionTopSection_comp_mapHom A U V h hU hV)
           (projInclusionTopSection_ι A U V h hU hV) ≫
         (Scheme.Modules.pullbackId
-          (AlgebraicGeometry.Proj (A.grading U))).hom.app (twistingSheaf (A.grading U) n) :=
+          (AlgebraicGeometry.Proj (A.grading U))).hom.app (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) :=
   (ProjInclusionTwist.projInclusionTwistMap_eq_mapHom A U V h hU hV n).trans
     (comp_congr (twistMapAt_eq_comp₅ (A.grading V) (A.grading U) (A.res h) n
       (projInclusionTopSection A U V h hU hV)
@@ -132,7 +132,7 @@ public theorem projInclusionTwistIso_hom_eq_twistMapAt (A : SheafGradedAlgebra S
           (projInclusionTopSection_comp_mapHom A U V h hU hV)
           (projInclusionTopSection_ι A U V h hU hV) ≫
         (Scheme.Modules.pullbackId
-          (AlgebraicGeometry.Proj (A.grading U))).hom.app (twistingSheaf (A.grading U) n) :=
+          (AlgebraicGeometry.Proj (A.grading U))).hom.app (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) :=
   (ProjInclusionTwist.projInclusionTwistIso_hom A U V h hU hV n).trans
     (projInclusionTwistMap_eq_twistMapAt A U V h hU hV n)
 
@@ -158,7 +158,7 @@ public theorem chartTwistIso_hom_eq_twistMapAt (A : SheafGradedAlgebra S) (n : �
                 U.property) ≫
           (Scheme.Modules.pullbackId
               (AlgebraicGeometry.Proj (A.grading (T.val : S.Opens)))).hom.app
-            (twistingSheaf (A.grading (T.val : S.Opens)) n)) =
+            (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (T.val : S.Opens)) n)) =
       (chartTwistIso A n T).hom :=
   (comp_congr rfl (comp_congr rfl (comp_congr rfl
       (projInclusionTwistIso_hom_eq_twistMapAt A (T.val : S.Opens) (U.val : S.Opens) h T.property
@@ -191,7 +191,7 @@ public theorem chartTwistIso_hom_eq_twistMapAt' (A : SheafGradedAlgebra S) (n : 
                 U.property) ≫
           (Scheme.Modules.pullbackId
               (AlgebraicGeometry.Proj (A.grading (T.val : S.Opens)))).hom.app
-            (twistingSheaf (A.grading (T.val : S.Opens)) n)) =
+            (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (T.val : S.Opens)) n)) =
       (chartTwistIso A n T).hom :=
   (comp₃_comp _ _ _ _).trans (chartTwistIso_hom_eq_twistMapAt A n T U h)
 
@@ -230,7 +230,7 @@ public theorem chartTwistIso_hom_nested (A : SheafGradedAlgebra S) (n : ℤ) (T 
                 ((relativeProj A).chart (U.val : S.Opens) U.property)).inv.app (relativeTwist A n) ≫
             (Scheme.Modules.pullback d).map (chartTwistIso A n U).hom) ≫
         (Scheme.Modules.pullbackComp k d).hom.app
-          (twistingSheaf (A.grading (U.val : S.Opens)) n) ≫
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (U.val : S.Opens)) n) ≫
         twistMapAt (A.grading (U.val : S.Opens)) (A.grading (T.val : S.Opens)) (A.res h) n p hpd
           hpi :=
   three_comp_leg_nested_proj (A.grading (U.val : S.Opens)) (A.grading (T.val : S.Opens)) (A.res h) n

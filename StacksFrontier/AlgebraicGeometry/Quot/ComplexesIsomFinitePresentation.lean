@@ -52,19 +52,21 @@ Nothing here is registered.
 * [Stacks Project, Tag 0DLC](https://stacks.math.columbia.edu/tag/0DLC)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **The two models of the relative derived Hom functor on the test schemes agree.**  The
@@ -78,7 +80,7 @@ def relativeDerivedHomIsoFunctor (f : X ⟶ Y) (K E : derivedModules B S hS X) :
     relativeDerivedHom f K E ≅ relativeDerivedHomFunctor f K E :=
   (smallEtaleDerivedPullbackData B S hS).relHomFunctorConeIso
     (smallEtaleDerivedPullbackData_isCoherent B S hS)
-    (PullbackData.ConeTo.ofOver (baseChangeOver f)) (overBaseChangeCone f) (schemesOverToOver Y)
+    (CategoryTheory.PullbackData.ConeTo.ofOver (baseChangeOver f)) (overBaseChangeCone f) (schemesOverToOver Y)
     (Functor.associator _ _ _) (fun _ => Category.id_comp _) K E
 
 /-- **A test scheme with vanishing negative fibre extensions factors through the locus of
@@ -184,7 +186,7 @@ conclusions of Stacks 0DLC discharged; the only remaining input is
 theorem complexesIsom_corrected (hW : D.NegativeExtLociQuasiCompact)
     (A : ComplexesObject D) (E' : derivedModules B S hS (D.space A.T))
     (h₁ : D.IsRelativelyPerfect A.T E') (h₂ : D.HasNoNegativeFibreExt A.T E') :
-    Nonempty ((complexesFunctor D).isomPresheaf ⟨A, rfl⟩ ⟨sameTest A E' h₁ h₂, rfl⟩ ≅
+    Nonempty ((CategoryTheory.Functor.isomPresheaf (complexesFunctor D) ⟨A, rfl⟩ ⟨sameTest A E' h₁ h₂, rfl⟩) ≅
       (overSchemeTest A.T.left).op ⋙ relativeDerivedIsomFunctor (D.projection A.T) A.E E') ∧
     ∃ (W : AlgebraicSpaces B S hS) (ι : W ⟶ (schemeSpaceFunctor B S hS).obj A.T.left),
       IsOpenImmersion B S hS ι.hom ∧ IsQuasiCompact B S hS ι.hom ∧
@@ -224,3 +226,4 @@ end ComplexesSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

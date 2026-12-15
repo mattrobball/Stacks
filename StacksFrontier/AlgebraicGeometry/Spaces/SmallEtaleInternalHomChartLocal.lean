@@ -176,8 +176,8 @@ end FirstVariable
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F}
 
 /-! ### Transfer of the base change comparison along an isomorphism of restrictions -/
 
@@ -190,18 +190,18 @@ the values of the restrictions at `𝟙 U` and at `f`.
 This is strictly more general than
 `AlgebraicGeometry.Space.bijective_sectionsBaseChange_of_bijective`, which asks for an
 isomorphism of the `𝒪_F`-modules themselves. -/
-theorem bijective_sectionsBaseChange_of_overIso {G G' : Modules.{u, m} B S hS F hF}
-    {U V : (smallEtaleRingedSite B S hS F hF).C} (f : V ⟶ U)
+theorem _root_.Stacks.AlgebraicGeometry.Space.bijective_sectionsBaseChange_of_overIso {G G' : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF}
+    {U V : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C} (f : V ⟶ U)
     (ε : G.over U ≅ G'.over U)
-    (hG : Function.Bijective (sectionsBaseChange G f)) :
-    Function.Bijective (sectionsBaseChange G' f) :=
-  bijective_sectionsBaseChange_of_bijective_app f
+    (hG : Function.Bijective (Stacks.AlgebraicGeometry.Space.sectionsBaseChange G f)) :
+    Function.Bijective (Stacks.AlgebraicGeometry.Space.sectionsBaseChange G' f) :=
+  Stacks.AlgebraicGeometry.Space.bijective_sectionsBaseChange_of_bijective_app f
     (ε.hom.val.app (op (Over.mk (𝟙 U)))) (ε.hom.val.app (op (Over.mk f)))
     (fun x => PresheafOfModules.naturality_apply ε.hom.val
       (Over.homMk f (Category.comp_id f) :
         (Over.mk f : Over U) ⟶ Over.mk (𝟙 U)).op x)
-    (SheafOfModules.bijective_iso_hom_val_app ε _)
-    (SheafOfModules.bijective_iso_hom_val_app ε _) hG
+    (Stacks.SheafOfModules.bijective_iso_hom_val_app ε _)
+    (Stacks.SheafOfModules.bijective_iso_hom_val_app ε _) hG
 
 /-! ### The internal Hom on a slice depends only on the restrictions -/
 
@@ -212,14 +212,14 @@ depends, in the first variable, only on that restriction: an isomorphism `P|_U �
 
 This is `Stacks.PresheafOfModules.InternalHom.internalHomMapLeftIso` for the restricted
 structure sheaf, read through the fully faithful forgetful functor from sheaves of modules. -/
-noncomputable def smallEtaleInternalHomOverCongrLeft
-    {M P : Modules.{u, m} B S hS F hF} (U : (smallEtaleRingedSite B S hS F hF).C)
-    (e : P.over U ≅ M.over U) (N : Modules.{u, m} B S hS F hF) :
-    smallEtaleInternalHomOver B S hS F hF M N U ≅
-      smallEtaleInternalHomOver B S hS F hF P N U :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomOverCongrLeft
+    {M P : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF} (U : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C)
+    (e : P.over U ≅ M.over U) (N : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) :
+    Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomOver B S hS F hF M N U ≅
+      Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomOver B S hS F hF P N U :=
   (SheafOfModules.fullyFaithfulForget _).preimageIso
     (Stacks.PresheafOfModules.InternalHom.internalHomMapLeftIso
-      ((smallEtaleRingedSite B S hS F hF).O.over U).obj (N.over U).val
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O.over U).obj (N.over U).val
       ((SheafOfModules.forget _).mapIso e))
 
 /-- **The restriction of the internal Hom of `𝒪_F`-modules to the slice at an étale chart depends,
@@ -232,14 +232,14 @@ by Stacks 0E8H on the small étale ringed site in both directions and
 `AlgebraicGeometry.Space.smallEtaleInternalHomOverCongrLeft` in between.  It differs from that
 declaration in the object it is a congruence of: there the internal Hom formed *on the slice*,
 here the *restriction* of the internal Hom formed on the small étale site of `F`. -/
-noncomputable def smallEtaleInternalHomRestrictionCongrLeft
-    {M P : Modules.{u, m} B S hS F hF} (U : (smallEtaleRingedSite B S hS F hF).C)
-    (e : P.over U ≅ M.over U) (N : Modules.{u, m} B S hS F hF) :
-    (smallEtaleInternalHom B S hS F hF M N).over U ≅
-      (smallEtaleInternalHom B S hS F hF P N).over U :=
-  smallEtaleInternalHomOverIso B S hS F hF M N U ≪≫
-    smallEtaleInternalHomOverCongrLeft U e N ≪≫
-      (smallEtaleInternalHomOverIso B S hS F hF P N U).symm
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomRestrictionCongrLeft
+    {M P : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF} (U : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C)
+    (e : P.over U ≅ M.over U) (N : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHom B S hS F hF M N).over U ≅
+      (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHom B S hS F hF P N).over U :=
+  Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomOverIso B S hS F hF M N U ≪≫
+    Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomOverCongrLeft U e N ≪≫
+      (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomOverIso B S hS F hF P N U).symm
 
 /-! ### Chart-local hypotheses for the base change criterion -/
 
@@ -251,15 +251,15 @@ affine charts.
 
 The models are taken as a family rather than existentially, so that nothing geometric is hidden
 in an existential quantifier; a user with one model per chart supplies it directly. -/
-theorem isCartesianOnAffineCharts_smallEtaleInternalHom_of_overIso
-    {M N : Modules.{u, m} B S hS F hF}
-    (P : (smallEtaleRingedSite B S hS F hF).C → Modules.{u, m} B S hS F hF)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_smallEtaleInternalHom_of_overIso
+    {M N : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF}
+    (P : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C → Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF)
     (e : ∀ U, (P U).over U ≅ M.over U)
-    (hP : ∀ U, IsCartesianOnAffineCharts (smallEtaleInternalHom B S hS F hF (P U) N)) :
-    IsCartesianOnAffineCharts (smallEtaleInternalHom B S hS F hF M N) :=
+    (hP : ∀ U, Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHom B S hS F hF (P U) N)) :
+    Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHom B S hS F hF M N) :=
   fun U V hU hV f =>
-    bijective_sectionsBaseChange_of_overIso f
-      (smallEtaleInternalHomRestrictionCongrLeft U (e U) N).symm (hP U U V hU hV f)
+    Stacks.AlgebraicGeometry.Space.bijective_sectionsBaseChange_of_overIso f
+      (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomRestrictionCongrLeft U (e U) N).symm (hP U U V hU hV f)
 
 /-- **The base case of Stacks 03M1(6) with a chart-local hypothesis.**  If `N` is cartesian on
 affine charts and `M` restricts, on the slice at every étale chart `U`, to the restriction of a
@@ -268,16 +268,16 @@ different finite rank `n U` — then `𝓗om_{𝒪_F}(M, N)` is cartesian on aff
 
 This is `AlgebraicGeometry.Space.isCartesianOnAffineCharts_smallEtaleInternalHom_free` with its
 global hypothesis on `M` made chart-local. -/
-theorem isCartesianOnAffineCharts_smallEtaleInternalHom_of_overIso_free
-    {n : (smallEtaleRingedSite B S hS F hF).C → ℕ}
-    {M N : Modules.{u, max (u + 1) m} B S hS F hF}
-    (P : (smallEtaleRingedSite B S hS F hF).C → Modules.{u, max (u + 1) m} B S hS F hF)
-    (ι : ∀ U, ∀ _ : Fin (n U), smallEtaleUliftUnit.{u, m} B S hS F hF ⟶ P U)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_smallEtaleInternalHom_of_overIso_free
+    {n : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C → ℕ}
+    {M N : Stacks.AlgebraicGeometry.Space.Modules.{u, max (u + 1) m} B S hS F hF}
+    (P : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C → Stacks.AlgebraicGeometry.Space.Modules.{u, max (u + 1) m} B S hS F hF)
+    (ι : ∀ U, ∀ _ : Fin (n U), Stacks.AlgebraicGeometry.Space.smallEtaleUliftUnit.{u, m} B S hS F hF ⟶ P U)
     (hι : ∀ U, IsColimit (Cofan.mk (P U) (ι U)))
-    (e : ∀ U, (P U).over U ≅ M.over U) (hN : IsCartesianOnAffineCharts N) :
-    IsCartesianOnAffineCharts (smallEtaleInternalHom B S hS F hF M N) :=
-  isCartesianOnAffineCharts_smallEtaleInternalHom_of_overIso P e
-    (fun U => isCartesianOnAffineCharts_smallEtaleInternalHom_free (ι U) (hι U) hN)
+    (e : ∀ U, (P U).over U ≅ M.over U) (hN : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts N) :
+    Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHom B S hS F hF M N) :=
+  Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_smallEtaleInternalHom_of_overIso P e
+    (fun U => Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_smallEtaleInternalHom_free (ι U) (hι U) hN)
 
 /-- **The base change criterion of Stacks 03M1(6) with a chart-local finite presentation.**  If
 `N` is cartesian on affine charts and for every étale chart `U` the restriction `M|_U` is
@@ -293,24 +293,24 @@ It is **not** the hypothesis of Stacks 03DL(7), in two ways: that one asks for a
 `M|_{U_i}` for the members of some étale covering `{U_i → U}` of each chart rather than at the
 chart itself, and it asks for a presentation on the slice rather than for the restriction of one
 on the small étale site of `F`.  See the implementation notes. -/
-theorem isCartesianOnAffineCharts_smallEtaleInternalHom_of_overIso_presentation
-    {p q : (smallEtaleRingedSite B S hS F hF).C → ℕ}
-    {M N : Modules.{u, max (u + 1) m} B S hS F hF}
-    (Mloc Ploc Qloc : (smallEtaleRingedSite B S hS F hF).C →
-      Modules.{u, max (u + 1) m} B S hS F hF)
-    (ιP : ∀ U, ∀ _ : Fin (p U), smallEtaleUliftUnit.{u, m} B S hS F hF ⟶ Ploc U)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_smallEtaleInternalHom_of_overIso_presentation
+    {p q : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C → ℕ}
+    {M N : Stacks.AlgebraicGeometry.Space.Modules.{u, max (u + 1) m} B S hS F hF}
+    (Mloc Ploc Qloc : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C →
+      Stacks.AlgebraicGeometry.Space.Modules.{u, max (u + 1) m} B S hS F hF)
+    (ιP : ∀ U, ∀ _ : Fin (p U), Stacks.AlgebraicGeometry.Space.smallEtaleUliftUnit.{u, m} B S hS F hF ⟶ Ploc U)
     (hιP : ∀ U, IsColimit (Cofan.mk (Ploc U) (ιP U)))
-    (ιQ : ∀ U, ∀ _ : Fin (q U), smallEtaleUliftUnit.{u, m} B S hS F hF ⟶ Qloc U)
+    (ιQ : ∀ U, ∀ _ : Fin (q U), Stacks.AlgebraicGeometry.Space.smallEtaleUliftUnit.{u, m} B S hS F hF ⟶ Qloc U)
     (hιQ : ∀ U, IsColimit (Cofan.mk (Qloc U) (ιQ U)))
     (a : ∀ U, Qloc U ⟶ Ploc U) (b : ∀ U, Ploc U ⟶ Mloc U)
     (hab : ∀ U, a U ≫ b U = 0)
     (hb : ∀ U, IsColimit (CokernelCofork.ofπ (b U) (hab U)))
-    (e : ∀ U, (Mloc U).over U ≅ M.over U) (hN : IsCartesianOnAffineCharts N) :
-    IsCartesianOnAffineCharts (smallEtaleInternalHom B S hS F hF M N) :=
-  isCartesianOnAffineCharts_smallEtaleInternalHom_of_overIso Mloc e
-    (fun U => isCartesianOnAffineCharts_smallEtaleInternalHom (hab U) (hb U) N
-      (isCartesianOnAffineCharts_smallEtaleInternalHom_free (ιP U) (hιP U) hN)
-      (isCartesianOnAffineCharts_smallEtaleInternalHom_free (ιQ U) (hιQ U) hN))
+    (e : ∀ U, (Mloc U).over U ≅ M.over U) (hN : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts N) :
+    Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHom B S hS F hF M N) :=
+  Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_smallEtaleInternalHom_of_overIso Mloc e
+    (fun U => Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_smallEtaleInternalHom (hab U) (hb U) N
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_smallEtaleInternalHom_free (ιP U) (hιP U) hN)
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_smallEtaleInternalHom_free (ιQ U) (hιQ U) hN))
 
 end AlgebraicGeometry.Space
 

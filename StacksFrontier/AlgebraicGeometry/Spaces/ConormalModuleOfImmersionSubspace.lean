@@ -72,17 +72,19 @@ constructions on their common ground.
 * [Stacks Project, Tag 09RR](https://stacks.math.columbia.edu/tag/09RR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The inclusion of a closed subspace is an immersion.**  It is a closed immersion by part (4)
 of [Stacks Project, Tag 02YU], read off the bundled `AlgebraicGeometry.Space.ClosedSubspaces` as
@@ -121,3 +123,4 @@ noncomputable def conormalModuleOfImmersionSubspaceIso (X : AlgebraicSpaces B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

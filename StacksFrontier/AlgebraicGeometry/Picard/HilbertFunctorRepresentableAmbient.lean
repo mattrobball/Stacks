@@ -152,7 +152,7 @@ closed; and that is the footnote to the proof of Stacks Tag 0B9A
 whose composite with the second projection is the identity, hence finite, and whose fibres are
 single points — so the affine open that argument asks for has to contain two points of a fibre
 and nothing more. -/
-theorem isSeparated_of_exists_isAffineOpen_pair {X S : Scheme.{u}} (f : X ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.isSeparated_of_exists_isAffineOpen_pair {X S : Scheme.{u}} (f : X ⟶ S)
     (h : ∀ (s : S) (x y : X), f.base x = s → f.base y = s →
       ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U ∧ y ∈ U) :
     IsSeparated f := by
@@ -217,7 +217,7 @@ theorem nonempty_representsHilbertFunctorOfRank_of_exists_isAffineOpen_forall_me
       ∃ U : X.left.Opens, IsAffineOpen U ∧ ∀ i, x i ∈ U) :
     Nonempty (Σ H : Over S, RepresentsHilbertFunctorOfRank X H d) := by
   have : IsSeparated X.hom := by
-    refine isSeparated_of_exists_isAffineOpen_pair X.hom fun s x y hx hy => ?_
+    refine AlgebraicGeometry.isSeparated_of_exists_isAffineOpen_pair X.hom fun s x y hx hy => ?_
     obtain ⟨U, hU, hmem⟩ := hX s (fun i => if (i : ℕ) = 0 then x else y) (by
       intro i
       by_cases hi : (i : ℕ) = 0 <;> simp [hi, hx, hy])

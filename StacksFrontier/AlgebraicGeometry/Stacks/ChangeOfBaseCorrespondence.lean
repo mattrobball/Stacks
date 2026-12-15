@@ -97,11 +97,13 @@ fppf site of `Scheme.{u}`, with `w` the descent universe of the stack clause.
 * [Stacks Project, Tag 04WV](https://stacks.math.columbia.edu/tag/04WV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 universe v₂ u₂ v₁ u₁
 
@@ -164,10 +166,11 @@ theorem comp_iteratedSliceForward_comp_map {Y : Type u₂} [Category.{v₂} Y] {
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-! ### The right-hand 2-category -/
@@ -247,13 +250,13 @@ with the iterated-slice equivalence is fibred in groupoids over the big fppf sit
 Constructions A and B for categories fibred in groupoids. -/
 lemma isFiberedInGroupoids_of_pair_aux {X₀ : Type (u + 1)} [Category.{u} X₀]
     (A : X₀ ⥤ Over (Over.mk g)) (q : X₀ ⥤ BigFppfOver B S' hS')
-    (hw : A ⋙ Over.forget (Over.mk g) = q) (hq : q.IsFiberedInGroupoids) :
-    (A ⋙ Over.iteratedSliceForward (Over.mk g)).IsFiberedInGroupoids := by
+    (hw : A ⋙ Over.forget (Over.mk g) = q) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) :
+    (CategoryTheory.Functor.IsFiberedInGroupoids (A ⋙ Over.iteratedSliceForward (Over.mk g))) := by
   subst hw
-  have h : ((A ⋙ Over.iteratedSliceForward (Over.mk g)) ⋙ Over.map g).IsFiberedInGroupoids := by
-    rw [Over.comp_iteratedSliceForward_comp_map]
+  have h : (CategoryTheory.Functor.IsFiberedInGroupoids ((A ⋙ Over.iteratedSliceForward (Over.mk g)) ⋙ Over.map g)) := by
+    rw [CategoryTheory.Over.comp_iteratedSliceForward_comp_map]
     exact hq
-  exact (Functor.isFiberedInGroupoids_comp_overMap_iff g
+  exact (CategoryTheory.Functor.isFiberedInGroupoids_comp_overMap_iff g
     (A ⋙ Over.iteratedSliceForward (Over.mk g))).1 h
 
 /-- Construction B produces an algebraic stack, with the data of the pair spelled out so that the
@@ -272,7 +275,7 @@ lemma isAlgebraicStack_of_pair_aux {X₀ : Type (u + 1)}
     ⟨X₀, instX, A ⋙ Over.iteratedSliceForward (Over.mk g)⟩).1 ?_
   change IsAlgebraicStack.{u, w} B S' hS'
     ⟨X₀, instX, (A ⋙ Over.iteratedSliceForward (Over.mk g)) ⋙ Over.map g⟩
-  rw [Over.comp_iteratedSliceForward_comp_map]
+  rw [CategoryTheory.Over.comp_iteratedSliceForward_comp_map]
   exact hq
 
 /-- **Construction B of Stacks, Section 04WT on objects of the 2-category of algebraic stacks.**
@@ -306,14 +309,14 @@ equivalence strict. -/
 lemma algebraicStackConstructionA_algebraicStackConstructionB_aux {X₀ : Type (u + 1)}
     [instX : Category.{u} X₀] (A : X₀ ⥤ Over (Over.mk g))
     (q : X₀ ⥤ BigFppfOver B S' hS') (hw : A ⋙ Over.forget (Over.mk g) = q)
-    (hfib : q.IsFiberedInGroupoids) (halg : IsAlgebraicStack.{u, w} B S' hS' ⟨X₀, instX, q⟩) :
+    (hfib : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (halg : IsAlgebraicStack.{u, w} B S' hS' ⟨X₀, instX, q⟩) :
     algebraicStackConstructionA B S S' hS hS' g (algebraicStackConstructionB B S S' hS hS' g
         ⟨⟨⟨⟨X₀, instX, q⟩, hfib⟩, halg⟩, Bicategory.InducedBicategory.mkHom ⟨A, hw⟩⟩) =
       ⟨⟨⟨⟨X₀, instX, q⟩, hfib⟩, halg⟩, Bicategory.InducedBicategory.mkHom ⟨A, hw⟩⟩ := by
   subst hw
   obtain ⟨P, rfl⟩ : ∃ P : X₀ ⥤ BigFppfOver B S hS,
       P ⋙ Over.iteratedSliceBackward (Over.mk g) = A :=
-    ⟨_, Over.comp_iteratedSliceForward_comp_iteratedSliceBackward (Over.mk g) A⟩
+    ⟨_, CategoryTheory.Over.comp_iteratedSliceForward_comp_iteratedSliceBackward (Over.mk g) A⟩
   rfl
 
 /-- **Constructions A and B of Stacks 04X5 are mutually inverse on objects.** An algebraic stack
@@ -352,7 +355,7 @@ def algebraicStackConstructionHomEquiv (𝒳 𝒴 : AlgebraicStacks.{u, w} B S h
     ⟨Bicategory.InducedBicategory.mkHom
         { toFunctor := φ.hom.hom.toFunctor
           w := congrArg (fun F ↦ F ⋙ Over.map g) φ.hom.hom.w },
-      Bicategory.InducedBicategory.hom_ext (BasedCategory.BasedFunctor.ext'
+      Bicategory.InducedBicategory.hom_ext (CategoryTheory.BasedCategory.BasedFunctor.ext'
         (congrArg (fun F ↦ F ⋙ Over.iteratedSliceBackward (Over.mk g)) φ.hom.hom.w))⟩
   invFun f :=
     Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
@@ -402,13 +405,13 @@ def algebraicStackConstructionHom₂Equiv {𝒳 𝒴 : AlgebraicStacks.{u, w} B 
   toFun η :=
     ⟨{ toNatTrans := η.hom.hom.toNatTrans
        isHomLift' := fun x ↦
-        (Functor.isHomLift_overMap_iff 𝒴.val.val.p g (𝟙 (𝒳.val.val.p.obj x))
+        (CategoryTheory.Functor.isHomLift_overMap_iff 𝒴.val.val.p g (𝟙 (𝒳.val.val.p.obj x))
           (η.hom.hom.toNatTrans.app x) (BasedFunctor.w_obj φ.hom.hom x)
           (BasedFunctor.w_obj ψ.hom.hom x)).2 (η.hom.hom.isHomLift' x) }⟩
   invFun η :=
     ⟨⟨{ toNatTrans := η.hom.toNatTrans
         isHomLift' := fun x ↦
-          (Functor.isHomLift_overMap_iff 𝒴.val.val.p g (𝟙 (𝒳.val.val.p.obj x))
+          (CategoryTheory.Functor.isHomLift_overMap_iff 𝒴.val.val.p g (𝟙 (𝒳.val.val.p.obj x))
             (η.hom.toNatTrans.app x) (BasedFunctor.w_obj φ.hom.hom x)
             (BasedFunctor.w_obj ψ.hom.hom x)).1 (η.hom.isHomLift' x) }⟩⟩
   left_inv _ := rfl
@@ -473,7 +476,7 @@ the bijections with identities, composition and the two whiskerings. Both the ho
 respectively, which is what makes the two 2-categories isomorphic rather than merely
 equivalent. -/
 structure AlgebraicStackCorrespondence
-    (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+    (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
     (g : B.obj hS ⟶ B.obj hS') where
   /-- the base of the right-hand 2-category is an algebraic stack over `S'` -/
   representedBaseIsAlgebraic :
@@ -556,3 +559,4 @@ noncomputable def categoryOfAlgebraicStacksOverSmallerBaseScheme :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

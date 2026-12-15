@@ -48,7 +48,7 @@ canonical map into the limit of the power-quotient tower is an isomorphism.
 
 public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits PrincipalTorsionTower
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.PrincipalTorsionTower
 
 universe u v
 

@@ -8,6 +8,7 @@ public import Mathlib.LinearAlgebra.TensorProduct.Tower
 # Two copies of the variables of a polynomial ring
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -15,6 +16,7 @@ open scoped TensorProduct
 universe u v w
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-- The ring map `A[E] → A[E][E']` sending the variable `X e` to `X e + C (X e)`, i.e. the
 "diagonal" embedding of the first copy of the variables shifted by the second. -/
@@ -36,15 +38,15 @@ noncomputable def unshift :
     MvPolynomial E (MvPolynomial E A) ≃ₐ[MvPolynomial E A]
       MvPolynomial E (MvPolynomial E A) :=
   AlgEquiv.ofAlgHom
-    (aeval fun e => (X e : MvPolynomial E (MvPolynomial E A)) - C (X e : MvPolynomial E A))
-    (aeval fun e => (X e : MvPolynomial E (MvPolynomial E A)) + C (X e : MvPolynomial E A))
+    (_root_.MvPolynomial.aeval fun e => (_root_.MvPolynomial.X e : MvPolynomial E (MvPolynomial E A)) - _root_.MvPolynomial.C (_root_.MvPolynomial.X e : MvPolynomial E A))
+    (_root_.MvPolynomial.aeval fun e => (_root_.MvPolynomial.X e : MvPolynomial E (MvPolynomial E A)) + _root_.MvPolynomial.C (_root_.MvPolynomial.X e : MvPolynomial E A))
     (by ext e; simp) (by ext e; simp)
 
 /-- `unshift` undoes `diagShift`: the composite is the coefficient map `A[E] → A[E][E']`
 sending `X e` to `X e`. -/
 theorem unshift_comp_diagShift :
     (unshift A E).toAlgHom.toRingHom.comp (diagShift A E) =
-      map (MvPolynomial.C : A →+* MvPolynomial E A) := by
+      _root_.MvPolynomial.map (MvPolynomial.C : A →+* MvPolynomial E A) := by
   refine MvPolynomial.ringHom_ext (fun a => ?_) (fun e => ?_) <;> simp [diagShift, unshift]
 
 /-- `A[E][E'] ≃ A[E] ⊗[A] A[E]`, the second factor carrying the variables, composed with
@@ -52,17 +54,17 @@ theorem unshift_comp_diagShift :
 noncomputable def twoCopy :
     MvPolynomial E (MvPolynomial E A) ≃ₐ[MvPolynomial E A]
       MvPolynomial E A ⊗[A] MvPolynomial E A :=
-  (unshift A E).trans (algebraTensorAlgEquiv (σ := E) A (MvPolynomial E A)).symm
+  (unshift A E).trans (_root_.MvPolynomial.algebraTensorAlgEquiv (σ := E) A (MvPolynomial E A)).symm
 
 /-- `twoCopy` carries `diagShift t` to `1 ⊗ₜ t`. -/
 theorem twoCopy_diagShift (t : MvPolynomial E A) :
     twoCopy A E (diagShift A E t) = 1 ⊗ₜ t := by
   have h := RingHom.congr_fun (unshift_comp_diagShift A E) t
   simp only [twoCopy, AlgEquiv.trans_apply]
-  rw [show (unshift A E) (diagShift A E t) = map (MvPolynomial.C : A →+* MvPolynomial E A) t from h,
+  rw [show (unshift A E) (diagShift A E t) = _root_.MvPolynomial.map (MvPolynomial.C : A →+* MvPolynomial E A) t from h,
     show (MvPolynomial.C : A →+* MvPolynomial E A) =
       algebraMap A (MvPolynomial E A) from rfl,
-    algebraTensorAlgEquiv_symm_map]
+    _root_.MvPolynomial.algebraTensorAlgEquiv_symm_map]
 
 variable (V : Type w) [AddCommGroup V] [Module A V] [Module (MvPolynomial E A) V]
   [IsScalarTower A (MvPolynomial E A) V]
@@ -142,3 +144,4 @@ theorem exists_diagShift_tensorEquiv (A : Type u) [CommRing A] (E : Type v)
 end MvPolynomial
 
 end
+end Stacks

@@ -86,11 +86,13 @@ what puts them in the scope of the categorical fact above.
 * [Stacks Project, Tag 0D1H](https://stacks.math.columbia.edu/tag/0D1H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.CostructuredArrow
+open scoped _root_.CategoryTheory.CostructuredArrow
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -104,35 +106,35 @@ identity, which is the only vertical one because the bottom functor of the squar
 identity. -/
 def toTwoFibreProductOver :
     CostructuredArrow (p ⋙ L) D ⥤
-      TwoFibreProductOver p (proj L D) (𝟭 𝒞) p (proj L D) :=
-  TwoFibreProductOver.lift p (proj L D) (𝟭 𝒞) p (proj L D) (proj (p ⋙ L) D ⋙ p)
-    (proj (p ⋙ L) D) (pre p L D) rfl rfl (Iso.refl _) fun _ => IsHomLift.id rfl
+      TwoFibreProductOver p (CostructuredArrow.proj L D) (𝟭 𝒞) p (CostructuredArrow.proj L D) :=
+  TwoFibreProductOver.lift p (CostructuredArrow.proj L D) (𝟭 𝒞) p (CostructuredArrow.proj L D) (CostructuredArrow.proj (p ⋙ L) D ⋙ p)
+    (CostructuredArrow.proj (p ⋙ L) D) (CostructuredArrow.pre p L D) rfl rfl (Iso.refl _) fun _ => IsHomLift.id rfl
 
 /-- The comparison respects the first projection on the nose: the object of `𝒳` underlying the
 image of `(x, h)` is `x`. -/
 theorem toTwoFibreProductOver_comp_fst :
-    toTwoFibreProductOver p L D ⋙ TwoFibreProductOver.fst p (proj L D) (𝟭 𝒞) p (proj L D) =
-      proj (p ⋙ L) D := by
+    toTwoFibreProductOver p L D ⋙ TwoFibreProductOver.fst p (CostructuredArrow.proj L D) (𝟭 𝒞) p (CostructuredArrow.proj L D) =
+      CostructuredArrow.proj (p ⋙ L) D := by
   apply CategoryTheory.Functor.hext <;> intros <;> rfl
 
 /-- The comparison respects the second projection on the nose: the costructured arrow on `L`
 underlying the image of `(x, h)` is `(p x, h)`. -/
 theorem toTwoFibreProductOver_comp_snd :
-    toTwoFibreProductOver p L D ⋙ TwoFibreProductOver.snd p (proj L D) (𝟭 𝒞) p (proj L D) =
-      pre p L D := by
+    toTwoFibreProductOver p L D ⋙ TwoFibreProductOver.snd p (CostructuredArrow.proj L D) (𝟭 𝒞) p (CostructuredArrow.proj L D) =
+      CostructuredArrow.pre p L D := by
   apply CategoryTheory.Functor.hext <;> intros <;> rfl
 
 /-- The comparison is a functor over `𝒞`, on the nose. -/
 theorem toTwoFibreProductOver_comp_structureFunctor :
     toTwoFibreProductOver p L D ⋙
-        TwoFibreProductOver.structureFunctor p (proj L D) (𝟭 𝒞) p (proj L D) =
-      proj (p ⋙ L) D ⋙ p := by
+        TwoFibreProductOver.structureFunctor p (CostructuredArrow.proj L D) (𝟭 𝒞) p (CostructuredArrow.proj L D) =
+      CostructuredArrow.proj (p ⋙ L) D ⋙ p := by
   apply CategoryTheory.Functor.hext <;> intros <;> rfl
 
 /-- The canonical comparison is faithful: a morphism of the 2-fibre product is determined by its
 `𝒳`-component. -/
 theorem faithful_toTwoFibreProductOver : (toTwoFibreProductOver p L D).Faithful :=
-  ⟨fun h => hom_ext _ _ (congrArg TwoFibreProductOver.Hom.a h)⟩
+  ⟨fun h => CostructuredArrow.hom_ext _ _ (congrArg TwoFibreProductOver.Hom.a h)⟩
 
 /-- The canonical comparison is full: the two components of a morphism of the 2-fibre product
 agree, so the `𝒳`-component is already a morphism of costructured arrows on `p ⋙ L`. -/
@@ -141,11 +143,11 @@ theorem full_toTwoFibreProductOver : (toTwoFibreProductOver p L D).Full where
     have hleft : p.map m.a = m.b.left := by
       have hw : p.map m.a ≫ 𝟙 _ = 𝟙 _ ≫ m.b.left := m.w
       simpa only [Category.comp_id, Category.id_comp] using hw
-    refine ⟨homMk m.a ?_, ?_⟩
+    refine ⟨CostructuredArrow.homMk m.a ?_, ?_⟩
     · change L.map (p.map m.a) ≫ Y.hom = X.hom
       rw [hleft]
       exact CostructuredArrow.w m.b
-    · exact TwoFibreProductOver.Hom.ext' rfl (hom_ext _ _ hleft)
+    · exact TwoFibreProductOver.Hom.ext' rfl (CostructuredArrow.hom_ext _ _ hleft)
 
 /-- The canonical comparison is essentially surjective: the comparison isomorphism of an object
 of the 2-fibre product is vertical over the identity, hence is the identity, so the object is
@@ -160,7 +162,7 @@ theorem essSurj_toTwoFibreProductOver : (toTwoFibreProductOver p L D).EssSurj wh
     have : (𝟭 𝒞).IsHomLift (𝟙 (p.obj x)) iso.hom := vertical
     cases (Iso.ext (IsHomLift.eq_of_isHomLift (𝟭 𝒞) (𝟙 (p.obj x)) iso.hom).symm :
       iso = Iso.refl (p.obj x))
-    exact ⟨mk yhom, ⟨Iso.refl _⟩⟩
+    exact ⟨CostructuredArrow.mk yhom, ⟨Iso.refl _⟩⟩
 
 /-- Costructured arrows on a composite `p ⋙ L` at `D` are the 2-fibre product over `𝒞` of `p`
 with the costructured arrows on `L` at `D`: the canonical comparison is an equivalence. -/
@@ -174,10 +176,11 @@ theorem isEquivalence_toTwoFibreProductOver :
 end CategoryTheory.CostructuredArrow
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (Z : AlgebraicSpaces B S hS)
 
 /-- The category `(Sch/Z)_{fppf}` of schemes of the big fppf site of `S` carrying a morphism to a
@@ -213,10 +216,10 @@ over `Z` to the 2-fibre product, over the big fppf site of `S`, of the finite-ty
 Stacks 0D1D with the schemes over `Z`. -/
 abbrev cartesianFiniteTypeSpacesOverToTwoFibreProduct :
     CartesianFiniteTypeSpacesOver B S hS Z ⥤
-      TwoFibreProductOver (cartesianFiniteTypeProjection B S hS)
+      CategoryTheory.TwoFibreProductOver (cartesianFiniteTypeProjection B S hS)
         (bigFppfOverSpaceProjection B S hS Z) (𝟭 (BigFppfOver B S hS))
         (cartesianFiniteTypeProjection B S hS) (bigFppfOverSpaceProjection B S hS Z) :=
-  CostructuredArrow.toTwoFibreProductOver (cartesianFiniteTypeProjection B S hS)
+  CategoryTheory.CostructuredArrow.toTwoFibreProductOver (cartesianFiniteTypeProjection B S hS)
     (schemeSpaceFunctor B S hS) Z
 
 /-- **Stacks 0D1H** for finite-type families. The absolute and the relative categories of
@@ -226,7 +229,7 @@ the finite-type families with the schemes over `Z` is an equivalence. -/
 @[stacks 0D1H "the 2-fibre product square for finite-type families"]
 theorem isEquivalence_cartesianFiniteTypeSpacesOverToTwoFibreProduct :
     (cartesianFiniteTypeSpacesOverToTwoFibreProduct B S hS Z).IsEquivalence :=
-  CostructuredArrow.isEquivalence_toTwoFibreProductOver
+  CategoryTheory.CostructuredArrow.isEquivalence_toTwoFibreProductOver
     (cartesianFiniteTypeProjection B S hS) (schemeSpaceFunctor B S hS) Z
 
 /-- **Stacks 0D1H.** The category `Z-Spaces'_{fp, flat, proper}` of finitely presented, flat and
@@ -254,10 +257,10 @@ from such families over `Z` to the 2-fibre product, over the big fppf site of `S
 finitely presented, flat and proper families of Stacks 0D1D with the schemes over `Z`. -/
 abbrev cartesianProperFlatSpacesOverToTwoFibreProduct :
     CartesianProperFlatSpacesOver B S hS Z ⥤
-      TwoFibreProductOver (cartesianProperFlatProjection B S hS)
+      CategoryTheory.TwoFibreProductOver (cartesianProperFlatProjection B S hS)
         (bigFppfOverSpaceProjection B S hS Z) (𝟭 (BigFppfOver B S hS))
         (cartesianProperFlatProjection B S hS) (bigFppfOverSpaceProjection B S hS Z) :=
-  CostructuredArrow.toTwoFibreProductOver (cartesianProperFlatProjection B S hS)
+  CategoryTheory.CostructuredArrow.toTwoFibreProductOver (cartesianProperFlatProjection B S hS)
     (schemeSpaceFunctor B S hS) Z
 
 /-- **Stacks 0D1H** for finitely presented, flat and proper families. The absolute and the
@@ -267,9 +270,10 @@ over `Z` to the 2-fibre product of such families with the schemes over `Z` is an
 @[stacks 0D1H "the 2-fibre product square for finitely presented, flat and proper families"]
 theorem isEquivalence_cartesianProperFlatSpacesOverToTwoFibreProduct :
     (cartesianProperFlatSpacesOverToTwoFibreProduct B S hS Z).IsEquivalence :=
-  CostructuredArrow.isEquivalence_toTwoFibreProductOver
+  CategoryTheory.CostructuredArrow.isEquivalence_toTwoFibreProductOver
     (cartesianProperFlatProjection B S hS) (schemeSpaceFunctor B S hS) Z
 
 end AlgebraicGeometry
 
 end
+end Stacks

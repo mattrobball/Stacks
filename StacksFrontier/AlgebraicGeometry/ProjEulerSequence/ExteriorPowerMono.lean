@@ -67,14 +67,14 @@ namespace SheafOfModules
 section Naturality
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {M N : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  {A B : GradedAlgebra.{u, u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {M N : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {A B : Stacks.SheafOfModules.GradedAlgebra.{u, u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
   (gen : M ⟶ A.piece 1) (gen' : N ⟶ B.piece 1)
 
 /-- A finite family of germs at `x` is a family of germs of sections over one common
 neighbourhood of `x`. -/
-theorem exists_germ_eq_family (K : SheafOfModules.{u}
-    (toRingCat (Opens.grothendieckTopology ↥X) Osharp)) (x : ↥X) (p : ℕ)
+theorem _root_.Stacks.SheafOfModules.exists_germ_eq_family (K : SheafOfModules.{u}
+    (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) (x : ↥X) (p : ℕ)
     (v : Fin p → ↑(TopCat.Presheaf.stalk K.val.presheaf x)) :
     ∃ (U : Opens ↥X) (hx : x ∈ U) (s : Fin p → K.val.obj (op U)),
       ∀ i, TopCat.Presheaf.germ K.val.presheaf U x hx (s i) = v i := by
@@ -88,116 +88,116 @@ theorem exists_germ_eq_family (K : SheafOfModules.{u}
 
 /-- The stalk of `⋀ᵖ f` carries the germ of `s₀ ∧ ⋯ ∧ s_{p-1}` to the wedge of the germs of the
 `f sᵢ`, read through the comparison isomorphism of Tag 01CH in degree `p` on the target. -/
-theorem exteriorPowerStalkEquiv_stalkMapL_pieceMap_germ
-    (hA : GradedAlgebra.IsExteriorAlgebra A gen) (hB : GradedAlgebra.IsExteriorAlgebra B gen')
+theorem _root_.Stacks.SheafOfModules.exteriorPowerStalkEquiv_stalkMapL_pieceMap_germ
+    (hA : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A gen) (hB : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra B gen')
     (f : M ⟶ N) (p : ℕ) (x : ↥X) (U : Opens ↥X) (hx : x ∈ U)
     (s : Fin p → M.val.obj (op U)) :
-    exteriorPowerStalkEquiv B gen' hB p x
-        (PresheafOfModules.stalkMapL x (hA.pieceMap hB f (p : ℤ)).val
+    Stacks.SheafOfModules.exteriorPowerStalkEquiv B gen' hB p x
+        (Stacks.PresheafOfModules.stalkMapL x (hA.pieceMap hB f (p : ℤ)).val
           (TopCat.Presheaf.germ (A.piece (p : ℤ)).val.presheaf U x hx
             (A.toPresheafGradedAlgebra.homogeneousProd (op U) p
               fun i => gen.val.app (op U) (s i)))) =
       exteriorPower.ιMulti ↑(TopCat.Presheaf.stalk Osharp.obj x) p
-        fun i => PresheafOfModules.stalkMapL x f.val
+        fun i => Stacks.PresheafOfModules.stalkMapL x f.val
           (TopCat.Presheaf.germ M.val.presheaf U x hx (s i)) := by
   have happ : (hA.pieceMap hB f (p : ℤ)).val.app (op U)
         (A.toPresheafGradedAlgebra.homogeneousProd (op U) p fun i => gen.val.app (op U) (s i)) =
       B.toPresheafGradedAlgebra.homogeneousProd (op U) p
         fun i => gen'.val.app (op U) (f.val.app (op U) (s i)) :=
-    GradedAlgebra.UnitalHom.app_homogeneousProd_comp (hA.map hB f) f (hA.map_app_one hB f)
+    Stacks.SheafOfModules.GradedAlgebra.UnitalHom.app_homogeneousProd_comp (hA.map hB f) f (hA.map_app_one hB f)
       (op U) p s
-  refine Eq.trans (congrArg (exteriorPowerStalkEquiv B gen' hB p x)
-    (PresheafOfModules.stalkMapL_germ x (hA.pieceMap hB f (p : ℤ)).val U hx
+  refine Eq.trans (congrArg (Stacks.SheafOfModules.exteriorPowerStalkEquiv B gen' hB p x)
+    (Stacks.PresheafOfModules.stalkMapL_germ x (hA.pieceMap hB f (p : ℤ)).val U hx
       (A.toPresheafGradedAlgebra.homogeneousProd (op U) p
         fun i => gen.val.app (op U) (s i)))) ?_
-  refine Eq.trans (congrArg (fun y => exteriorPowerStalkEquiv B gen' hB p x
+  refine Eq.trans (congrArg (fun y => Stacks.SheafOfModules.exteriorPowerStalkEquiv B gen' hB p x
     (TopCat.Presheaf.germ (B.piece (p : ℤ)).val.presheaf U x hx y)) happ) ?_
-  refine Eq.trans (exteriorPowerStalkEquiv_germ_homogeneousProd B gen' hB p x U hx
+  refine Eq.trans (Stacks.SheafOfModules.exteriorPowerStalkEquiv_germ_homogeneousProd B gen' hB p x U hx
     fun i => f.val.app (op U) (s i)) ?_
   exact congrArg (exteriorPower.ιMulti ↑(TopCat.Presheaf.stalk Osharp.obj x) p)
-    (funext fun i => (PresheafOfModules.stalkMapL_germ x f.val U hx (s i)).symm)
+    (funext fun i => (Stacks.PresheafOfModules.stalkMapL_germ x f.val U hx (s i)).symm)
 
 /-- The stalk of the functorial exterior power of a morphism is the exterior power of its stalk
 map, in the form read on the inverse of the comparison of Tag 01CH on the source. -/
-theorem exteriorPowerStalkEquiv_stalkMapL_pieceMap_symm
-    (hA : GradedAlgebra.IsExteriorAlgebra A gen) (hB : GradedAlgebra.IsExteriorAlgebra B gen')
+theorem _root_.Stacks.SheafOfModules.exteriorPowerStalkEquiv_stalkMapL_pieceMap_symm
+    (hA : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A gen) (hB : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra B gen')
     (f : M ⟶ N) (p : ℕ) (x : ↥X)
     (w : ⋀[↑(TopCat.Presheaf.stalk Osharp.obj x)]^p ↑(TopCat.Presheaf.stalk M.val.presheaf x)) :
-    exteriorPowerStalkEquiv B gen' hB p x
-        (PresheafOfModules.stalkMapL x (hA.pieceMap hB f (p : ℤ)).val
-          ((exteriorPowerStalkEquiv A gen hA p x).symm w)) =
-      exteriorPower.map p (PresheafOfModules.stalkMapL x f.val) w := by
+    Stacks.SheafOfModules.exteriorPowerStalkEquiv B gen' hB p x
+        (Stacks.PresheafOfModules.stalkMapL x (hA.pieceMap hB f (p : ℤ)).val
+          ((Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA p x).symm w)) =
+      exteriorPower.map p (Stacks.PresheafOfModules.stalkMapL x f.val) w := by
   have hgen : ∀ v : Fin p → ↑(TopCat.Presheaf.stalk M.val.presheaf x),
-      exteriorPowerStalkEquiv B gen' hB p x
-          (PresheafOfModules.stalkMapL x (hA.pieceMap hB f (p : ℤ)).val
-            ((exteriorPowerStalkEquiv A gen hA p x).symm
+      Stacks.SheafOfModules.exteriorPowerStalkEquiv B gen' hB p x
+          (Stacks.PresheafOfModules.stalkMapL x (hA.pieceMap hB f (p : ℤ)).val
+            ((Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA p x).symm
               (exteriorPower.ιMulti ↑(TopCat.Presheaf.stalk Osharp.obj x) p v))) =
-        exteriorPower.map p (PresheafOfModules.stalkMapL x f.val)
+        exteriorPower.map p (Stacks.PresheafOfModules.stalkMapL x f.val)
           (exteriorPower.ιMulti ↑(TopCat.Presheaf.stalk Osharp.obj x) p v) := by
     intro v
-    refine (exists_germ_eq_family M x p v).elim fun U h1 => h1.elim fun hx h2 =>
+    refine (Stacks.SheafOfModules.exists_germ_eq_family M x p v).elim fun U h1 => h1.elim fun hx h2 =>
       h2.elim fun s hs => ?_
     have hv : v = fun i => TopCat.Presheaf.germ M.val.presheaf U x hx (s i) :=
       funext fun i => (hs i).symm
     subst hv
-    have hsymm : (exteriorPowerStalkEquiv A gen hA p x).symm
+    have hsymm : (Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA p x).symm
           (exteriorPower.ιMulti ↑(TopCat.Presheaf.stalk Osharp.obj x) p
             fun i => TopCat.Presheaf.germ M.val.presheaf U x hx (s i)) =
         TopCat.Presheaf.germ (A.piece (p : ℤ)).val.presheaf U x hx
           (A.toPresheafGradedAlgebra.homogeneousProd (op U) p
             fun i => gen.val.app (op U) (s i)) :=
       (LinearEquiv.symm_apply_eq _).2
-        (exteriorPowerStalkEquiv_germ_homogeneousProd A gen hA p x U hx s).symm
-    refine Eq.trans (congrArg (fun y => exteriorPowerStalkEquiv B gen' hB p x
-      (PresheafOfModules.stalkMapL x (hA.pieceMap hB f (p : ℤ)).val y)) hsymm) ?_
-    refine Eq.trans (exteriorPowerStalkEquiv_stalkMapL_pieceMap_germ gen gen' hA hB f p x U hx s)
+        (Stacks.SheafOfModules.exteriorPowerStalkEquiv_germ_homogeneousProd A gen hA p x U hx s).symm
+    refine Eq.trans (congrArg (fun y => Stacks.SheafOfModules.exteriorPowerStalkEquiv B gen' hB p x
+      (Stacks.PresheafOfModules.stalkMapL x (hA.pieceMap hB f (p : ℤ)).val y)) hsymm) ?_
+    refine Eq.trans (Stacks.SheafOfModules.exteriorPowerStalkEquiv_stalkMapL_pieceMap_germ gen gen' hA hB f p x U hx s)
       ?_
-    exact (exteriorPower.map_apply_ιMulti (PresheafOfModules.stalkMapL x f.val)
+    exact (exteriorPower.map_apply_ιMulti (Stacks.PresheafOfModules.stalkMapL x f.val)
       (fun i => TopCat.Presheaf.germ M.val.presheaf U x hx (s i))).symm
-  have hL : (exteriorPowerStalkEquiv B gen' hB p x).toLinearMap ∘ₗ
-        (PresheafOfModules.stalkMapL x (hA.pieceMap hB f (p : ℤ)).val ∘ₗ
-          (exteriorPowerStalkEquiv A gen hA p x).symm.toLinearMap) =
-      exteriorPower.map p (PresheafOfModules.stalkMapL x f.val) :=
+  have hL : (Stacks.SheafOfModules.exteriorPowerStalkEquiv B gen' hB p x).toLinearMap ∘ₗ
+        (Stacks.PresheafOfModules.stalkMapL x (hA.pieceMap hB f (p : ℤ)).val ∘ₗ
+          (Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA p x).symm.toLinearMap) =
+      exteriorPower.map p (Stacks.PresheafOfModules.stalkMapL x f.val) :=
     LinearMap.ext_on_range (exteriorPower.ιMulti_span _ p _) hgen
   exact DFunLike.congr_fun hL w
 
 /-- The stalk of the functorial exterior power of a morphism is the exterior power of its stalk
 map: the comparison isomorphism `(⋀ᵖ M)_x ≅ ⋀ᵖ(M_x)` of Tag 01CH in degree `p` is natural in the
 module. -/
-theorem exteriorPowerStalkEquiv_stalkMapL_pieceMap
-    (hA : GradedAlgebra.IsExteriorAlgebra A gen) (hB : GradedAlgebra.IsExteriorAlgebra B gen')
+theorem _root_.Stacks.SheafOfModules.exteriorPowerStalkEquiv_stalkMapL_pieceMap
+    (hA : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A gen) (hB : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra B gen')
     (f : M ⟶ N) (p : ℕ) (x : ↥X)
     (z : ↑(TopCat.Presheaf.stalk (A.piece (p : ℤ)).val.presheaf x)) :
-    exteriorPowerStalkEquiv B gen' hB p x
-        (PresheafOfModules.stalkMapL x (hA.pieceMap hB f (p : ℤ)).val z) =
-      exteriorPower.map p (PresheafOfModules.stalkMapL x f.val)
-        (exteriorPowerStalkEquiv A gen hA p x z) :=
-  (congrArg (fun y => exteriorPowerStalkEquiv B gen' hB p x
-      (PresheafOfModules.stalkMapL x (hA.pieceMap hB f (p : ℤ)).val y))
-    ((exteriorPowerStalkEquiv A gen hA p x).symm_apply_apply z).symm).trans
-    (exteriorPowerStalkEquiv_stalkMapL_pieceMap_symm gen gen' hA hB f p x _)
+    Stacks.SheafOfModules.exteriorPowerStalkEquiv B gen' hB p x
+        (Stacks.PresheafOfModules.stalkMapL x (hA.pieceMap hB f (p : ℤ)).val z) =
+      exteriorPower.map p (Stacks.PresheafOfModules.stalkMapL x f.val)
+        (Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA p x z) :=
+  (congrArg (fun y => Stacks.SheafOfModules.exteriorPowerStalkEquiv B gen' hB p x
+      (Stacks.PresheafOfModules.stalkMapL x (hA.pieceMap hB f (p : ℤ)).val y))
+    ((Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA p x).symm_apply_apply z).symm).trans
+    (Stacks.SheafOfModules.exteriorPowerStalkEquiv_stalkMapL_pieceMap_symm gen gen' hA hB f p x _)
 
 /-- A morphism of sheaves of modules whose stalk map is a split injection at every point has
 monomorphic exterior powers. -/
-theorem mono_pieceMap_of_stalkMapL_retraction
-    (hA : GradedAlgebra.IsExteriorAlgebra A gen) (hB : GradedAlgebra.IsExteriorAlgebra B gen')
+theorem _root_.Stacks.SheafOfModules.mono_pieceMap_of_stalkMapL_retraction
+    (hA : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A gen) (hB : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra B gen')
     (f : M ⟶ N) (p : ℕ)
     (hf : ∀ x : ↥X, ∃ r : ↑(TopCat.Presheaf.stalk N.val.presheaf x)
         →ₗ[↑(TopCat.Presheaf.stalk Osharp.obj x)] ↑(TopCat.Presheaf.stalk M.val.presheaf x),
-      r ∘ₗ PresheafOfModules.stalkMapL x f.val = LinearMap.id) :
+      r ∘ₗ Stacks.PresheafOfModules.stalkMapL x f.val = LinearMap.id) :
     Mono (hA.pieceMap hB f (p : ℤ)) := by
-  rw [AlgebraicGeometry.SheafOfModules.mono_iff_injective_stalkMap]
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.mono_iff_injective_stalkMap]
   intro x z z' hzz'
   refine (hf x).elim fun r hr => ?_
-  have hstalk : PresheafOfModules.stalkMapL x (hA.pieceMap hB f (p : ℤ)).val z =
-      PresheafOfModules.stalkMapL x (hA.pieceMap hB f (p : ℤ)).val z' :=
-    ((stalkMap_hom_eq_stalkMapL x (hA.pieceMap hB f (p : ℤ)) z).symm.trans hzz').trans
-      (stalkMap_hom_eq_stalkMapL x (hA.pieceMap hB f (p : ℤ)) z')
-  exact (exteriorPowerStalkEquiv A gen hA p x).injective <|
+  have hstalk : Stacks.PresheafOfModules.stalkMapL x (hA.pieceMap hB f (p : ℤ)).val z =
+      Stacks.PresheafOfModules.stalkMapL x (hA.pieceMap hB f (p : ℤ)).val z' :=
+    ((Stacks.SheafOfModules.stalkMap_hom_eq_stalkMapL x (hA.pieceMap hB f (p : ℤ)) z).symm.trans hzz').trans
+      (Stacks.SheafOfModules.stalkMap_hom_eq_stalkMapL x (hA.pieceMap hB f (p : ℤ)) z')
+  exact (Stacks.SheafOfModules.exteriorPowerStalkEquiv A gen hA p x).injective <|
     exteriorPower.map_injective (n := p) r hr
-      (((exteriorPowerStalkEquiv_stalkMapL_pieceMap gen gen' hA hB f p x z).symm.trans
-        (congrArg (exteriorPowerStalkEquiv B gen' hB p x) hstalk)).trans
-        (exteriorPowerStalkEquiv_stalkMapL_pieceMap gen gen' hA hB f p x z'))
+      (((Stacks.SheafOfModules.exteriorPowerStalkEquiv_stalkMapL_pieceMap gen gen' hA hB f p x z).symm.trans
+        (congrArg (Stacks.SheafOfModules.exteriorPowerStalkEquiv B gen' hB p x) hstalk)).trans
+        (Stacks.SheafOfModules.exteriorPowerStalkEquiv_stalkMapL_pieceMap gen gen' hA hB f p x z'))
 
 end Naturality
 
@@ -211,7 +211,7 @@ section Euler
 
 open Stacks.AlgebraicGeometry.ProjPolyChart
 open Stacks.AlgebraicGeometry.ProjTrivialization
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 

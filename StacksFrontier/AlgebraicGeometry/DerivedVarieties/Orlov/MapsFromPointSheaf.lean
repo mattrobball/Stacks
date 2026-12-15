@@ -56,7 +56,7 @@ coherent sheaf supported at `x`. Here the duality is applied at the stalk instea
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
 open Stacks.Cohomology.PerfectComplexes
 open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
 
@@ -253,7 +253,7 @@ def derivedStalkDualPointSheafIso (hP : IsPerfect (X := X.toRingedSpace) (pointS
 /-- **[Stacks, Tag 0G03] part (2) at the stalk**: on a regular Noetherian scheme, a perfect
 complex `K` with `Hom(𝒪_x, K[i]) = 0` for every `i ∈ ℤ`, `x` a closed point, has zero derived
 stalk at `x`. -/
-theorem isZero_derivedStalk_of_forall_pointSheaf_hom_shift (hX : IsRegular X) [IsNoetherian X]
+theorem isZero_derivedStalk_of_forall_pointSheaf_hom_shift (hX : IsRegular X) [AlgebraicGeometry.IsNoetherian X]
     (hx : IsClosed ({x} : Set X)) (K : DerivedCategory X.Modules)
     (hK : IsPerfect (X := X.toRingedSpace) K)
     (h : ∀ i : ℤ, Subsingleton (pointSheaf X x ⟶ K⟦i⟧)) :
@@ -312,7 +312,7 @@ theorem isZero_derivedStalk_of_forall_pointSheaf_hom_shift (hX : IsRegular X) [I
 /-- **A perfect complex on a Noetherian scheme with zero derived stalk at `x` is zero on a
 neighbourhood of `x`**: its finitely many nonzero cohomology sheaves are coherent with zero stalk
 at `x`, so each vanishes near `x` ([Stacks, Tag 01Y3]). -/
-theorem exists_mem_forall_isZero_stalkObj_of_isZero_derivedStalk [IsNoetherian X]
+theorem exists_mem_forall_isZero_stalkObj_of_isZero_derivedStalk [AlgebraicGeometry.IsNoetherian X]
     (K : DerivedCategory X.Modules) (hK : IsPerfect (X := X.toRingedSpace) K)
     (hx : IsZero ((derivedStalk X x).obj K)) :
     ∃ U : TopologicalSpace.Opens X, x ∈ U ∧ ∀ y : X, y ∈ U → ∀ i : ℤ,
@@ -333,7 +333,7 @@ theorem exists_mem_forall_isZero_stalkObj_of_isZero_derivedStalk [IsNoetherian X
     have hxi : IsZero (SheafOfModules.stalkObj X.ringCatSheaf x
         ((DerivedCategory.homologyFunctor X.Modules i).obj K)) :=
       (Functor.map_isZero (DerivedCategory.homologyFunctor _ i) hx).of_iso
-        (((SheafOfModules.stalkFunctor X.ringCatSheaf x).mapDerivedCategoryHomologyIso i).app
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (SheafOfModules.stalkFunctor X.ringCatSheaf x) i)).app
           K).symm
     obtain ⟨U, hxU, hU⟩ :=
       Stacks.AlgebraicGeometry.Tag01Y3LocalIso.exists_forall_stalk_isZero_of_stalk_isZero
@@ -358,7 +358,7 @@ over a field, the source's hypothesis, is one) and `K` perfect: `K` being zero i
 neighbourhood of `x` is read as the vanishing of every cohomology stalk at every point of the \
 neighbourhood"]
 theorem exists_mem_forall_stalkHomology_isZero_of_pointSheaf_hom_shift (hX : IsRegular X)
-    [IsNoetherian X] (hx : IsClosed ({x} : Set X)) (K : DerivedCategory X.Modules)
+    [AlgebraicGeometry.IsNoetherian X] (hx : IsClosed ({x} : Set X)) (K : DerivedCategory X.Modules)
     (hK : IsPerfect (X := X.toRingedSpace) K)
     (h : ∀ i : ℤ, Subsingleton (pointSheaf X x ⟶ K⟦i⟧)) :
     ∃ U : TopologicalSpace.Opens X, x ∈ U ∧ ∀ y : X, y ∈ U → ∀ i : ℤ,
@@ -369,7 +369,7 @@ theorem exists_mem_forall_stalkHomology_isZero_of_pointSheaf_hom_shift (hX : IsR
 
 /-- **[Stacks, Tag 0G03] part (2), globally**: on a regular Noetherian scheme, a perfect complex
 `K` with `Hom(𝒪_x, K[i]) = 0` for every closed point `x` and every `i ∈ ℤ` is zero. -/
-theorem isZero_of_forall_pointSheaf_hom_shift (hX : IsRegular X) [IsNoetherian X]
+theorem isZero_of_forall_pointSheaf_hom_shift (hX : IsRegular X) [AlgebraicGeometry.IsNoetherian X]
     (K : DerivedCategory X.Modules) (hK : IsPerfect (X := X.toRingedSpace) K)
     (h : ∀ x : X, IsClosed ({x} : Set X) → ∀ i : ℤ, Subsingleton (pointSheaf X x ⟶ K⟦i⟧)) :
     IsZero K :=
@@ -380,7 +380,7 @@ theorem isZero_of_forall_pointSheaf_hom_shift (hX : IsRegular X) [IsNoetherian X
 perfect complex receiving no nonzero map from any shift of any closed-point skyscraper is zero.
 This is hypothesis (2) of [Stacks, Tag 0G24] in
 `fullyFaithful_iff_bijective_ext_perfectPointSheaf`. -/
-theorem isZero_of_forall_perfectPointSheaf_hom_shift (hX : IsRegular X) [IsNoetherian X]
+theorem isZero_of_forall_perfectPointSheaf_hom_shift (hX : IsRegular X) [AlgebraicGeometry.IsNoetherian X]
     (K : PerfectDerivedCategory X)
     (h : ∀ (x : X) (hx : IsClosed ({x} : Set X)) (i : ℤ),
       Subsingleton (perfectPointSheaf X hX x hx ⟶ K⟦i⟧)) :

@@ -54,13 +54,15 @@ from the geometry need not identify its vertex with the chosen pullback.
 * [Stacks Project, Tag 09Y9](https://stacks.math.columbia.edu/tag/09Y9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Two surjections give a finite coequalizer presentation.** If a finite coproduct of sheaves
 represented by quasi-compact quasi-separated objects of the small étale site surjects onto `F`,
@@ -89,15 +91,15 @@ public theorem hasFiniteQCSRepresentableCoequalizerPresentation_of_epi
           (Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1))) :=
         HasFiniteColimits.out _
       ∃ p : (∐ fun i ↦
-          (Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (U i)) ⟶ F,
+          (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (U i)) ⟶ F,
         Epi p ∧ ∃ (c : PullbackCone p p) (_ : IsLimit c)
           (q : (∐ fun j ↦
-              (Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (V j)) ⟶ c.pt),
+              (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (V j)) ⟶ c.pt),
             Epi q) :
     HasFiniteQCSRepresentableCoequalizerPresentation B X F := by
   obtain ⟨p, hp, c, hc, q, hq⟩ := hpq
   exact ⟨n, m, U, V, hU, hV, q ≫ c.fst, q ≫ c.snd,
-    Sheaf.nonempty_coequalizer_iso_of_epi_of_epi p c hc q⟩
+    CategoryTheory.Sheaf.nonempty_coequalizer_iso_of_epi_of_epi p c hc q⟩
 
 /-- **A finite coproduct of quasi-compact quasi-separated representables has a finite coequalizer
 presentation**, namely the one with no relations: it is the coequalizer of the identity of that
@@ -118,7 +120,7 @@ public theorem hasFiniteQCSRepresentableCoequalizerPresentation_of_iso_sigma
           (Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1))) :=
         HasFiniteColimits.out _
       Nonempty (F ≅ ∐ fun i ↦
-        (Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (U i))) :
+        (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj (U i))) :
     HasFiniteQCSRepresentableCoequalizerPresentation B X F := by
   obtain ⟨e⟩ := hF
   exact ⟨n, n, U, U, hU, hU, 𝟙 _, 𝟙 _,
@@ -127,3 +129,4 @@ public theorem hasFiniteQCSRepresentableCoequalizerPresentation_of_iso_sigma
 end AlgebraicGeometry
 
 end
+end Stacks

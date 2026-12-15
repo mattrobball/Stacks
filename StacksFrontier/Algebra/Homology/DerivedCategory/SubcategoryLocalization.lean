@@ -49,6 +49,7 @@ This is the pattern Mathlib uses for the bounded below derived category, in
 the boundedness property to an arbitrary isomorphism-closed one.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits HomologicalComplex HomotopicalAlgebra
@@ -56,6 +57,7 @@ open CategoryTheory CategoryTheory.Limits HomologicalComplex HomotopicalAlgebra
 universe w v u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
   (P : ObjectProperty (HomotopyCategory C (ComplexShape.up ℤ)))
@@ -84,7 +86,7 @@ omit [P.IsClosedUnderIsomorphisms] in
 theorem complexSubcategoryQuotient_obj_surjective :
     Function.Surjective (complexSubcategoryQuotient P).obj := fun X ↦ by
   obtain ⟨L, hL⟩ := HomotopyCategory.quotient_obj_surjective X.obj
-  refine ⟨⟨L, ?_⟩, FullSubcategory.ext hL⟩
+  refine ⟨⟨L, ?_⟩, ObjectProperty.FullSubcategory.ext hL⟩
   change P ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj L)
   rw [hL]
   exact X.property
@@ -171,3 +173,4 @@ theorem ι_comp_Q_isLocalization
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

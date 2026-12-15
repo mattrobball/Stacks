@@ -114,9 +114,10 @@ category of elements, whose `base` fields no rewrite reaches either.
 * [Stacks Project, Tag 03YK](https://stacks.math.columbia.edu/tag/03YK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -465,7 +466,7 @@ instance essSurj_toBaseChangeElements : (toBaseChangeElements a m F).EssSurj whe
 
 /-- The projection of the category of elements of `F` to `C/X` is fibered in groupoids. -/
 private theorem isFiberedInGroupoids_discreteProjection_comp_overMap :
-    (discreteProjection F ⋙ Over.map a).IsFiberedInGroupoids :=
+    (Functor.IsFiberedInGroupoids (discreteProjection F ⋙ Over.map a)) :=
   Functor.IsFiberedInGroupoids.comp _ _
     (isFiberedInSetoids_discreteProjection F).isFiberedInGroupoids
     (Functor.IsFiberedInGroupoids.over_map a)
@@ -473,8 +474,8 @@ private theorem isFiberedInGroupoids_discreteProjection_comp_overMap :
 /-- The first projection of the base change of `El F` along `Over.map m` is fibered in
 groupoids. -/
 private theorem isFiberedInGroupoids_fst_discreteProjection :
-    (TwoFibreProductOver.fst (Over.map (m ≫ a)) (discreteProjection F ⋙ Over.map a)
-      (Over.map a) (Over.map m) (discreteProjection F)).IsFiberedInGroupoids :=
+    (Functor.IsFiberedInGroupoids (TwoFibreProductOver.fst (Over.map (m ≫ a)) (discreteProjection F ⋙ Over.map a)
+      (Over.map a) (Over.map m) (discreteProjection F))) :=
   isFiberedInGroupoids_fst_overMap_of (m ≫ a)
     (isFiberedInGroupoids_discreteProjection_comp_overMap a F)
     (Functor.IsFiberedInGroupoids.over_map a) (Over.mapComp_eq m a).symm rfl
@@ -486,7 +487,7 @@ theorem nonempty_equivalenceOver_toBaseChangeElements :
       (discreteProjection ((OverShriek.relocalizeRestrict m).obj F))
       (TwoFibreProductOver.fst (Over.map (m ≫ a)) (discreteProjection F ⋙ Over.map a)
         (Over.map a) (Over.map m) (discreteProjection F))) := by
-  have h₁ : (discreteProjection ((OverShriek.relocalizeRestrict m).obj F)).IsFiberedInGroupoids :=
+  have h₁ : (Functor.IsFiberedInGroupoids (discreteProjection ((OverShriek.relocalizeRestrict m).obj F))) :=
     (isFiberedInSetoids_discreteProjection _).isFiberedInGroupoids
   exact StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence h₁
     (isFiberedInGroupoids_fst_discreteProjection a m F)
@@ -507,15 +508,15 @@ restriction of `F` along `CategoryTheory.Over.map m` represents, over `C/A'`, th
 theorem nonempty_equivalenceOver_relocalizeRestrict
     (y : Over A ⥤ 𝒴) (Gf : 𝒳 ⥤ 𝒴)
     (hy : y ⋙ p𝒴 = Over.map a) (hG : Gf ⋙ p𝒴 = p𝒳)
-    (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴 : p𝒴.IsFiberedInGroupoids)
+    (h𝒳 : (Functor.IsFiberedInGroupoids p𝒳)) (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴))
     (E : StacksRepresentableCFG.EquivalenceOver
       (TwoFibreProductOver.fst (Over.map a) p𝒳 p𝒴 y Gf) (discreteProjection F)) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
       (TwoFibreProductOver.fst (Over.map (m ≫ a)) p𝒳 p𝒴 (Over.map m ⋙ y) Gf)
       (discreteProjection ((OverShriek.relocalizeRestrict m).obj F))) := by
   have hp𝒜 := isFiberedInGroupoids_discreteProjection_comp_overMap a F
-  have hp𝒜' : (TwoFibreProductOver.structureFunctor (Over.map a) p𝒳 p𝒴 y Gf
-      ).IsFiberedInGroupoids :=
+  have hp𝒜' : (Functor.IsFiberedInGroupoids (TwoFibreProductOver.structureFunctor (Over.map a) p𝒳 p𝒴 y Gf
+      )) :=
     TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
       (Functor.IsFiberedInGroupoids.over_map a) h𝒳 h𝒴 hy hG
   have hA : E.hom.functor ⋙ (discreteProjection F ⋙ Over.map a) =
@@ -550,3 +551,4 @@ end Restrict
 end CategoryTheory.PresheafOfCategories
 
 end
+end Stacks

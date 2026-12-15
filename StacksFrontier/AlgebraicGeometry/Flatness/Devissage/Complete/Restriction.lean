@@ -49,20 +49,22 @@ dimension is unchanged because the point realizing the maximum is in the open.
 * [Stacks Project, Tag 030E](https://stacks.math.columbia.edu/tag/030E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Restriction of morphisms and modules to opens -/
 
 section ResLE
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- The square exhibiting the restriction of a morphism to the inverse image of an open is
 cartesian.
@@ -73,37 +75,37 @@ exchanged. -/
 lemma isPullback_resLE' (V : S.Opens) (U : X.Opens) (hU : U = f ⁻¹ᵁ V) :
     IsPullback U.ι (f.resLE V U hU.le) f V.ι := by
   subst U
-  simpa only [Scheme.Hom.resLE_eq_morphismRestrict] using (isPullback_morphismRestrict f V).flip
+  simpa only [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] using (AlgebraicGeometry.isPullback_morphismRestrict f V).flip
 
 /-- A surjective restriction of a morphism with geometrically irreducible fibres again has
 geometrically irreducible fibres. -/
-lemma geometricallyIrreducible_resLE [GeometricallyIrreducible f] (V : S.Opens) (U : X.Opens)
-    (hUV : U ≤ f ⁻¹ᵁ V) [Surjective (f.resLE V U hUV)] :
-    GeometricallyIrreducible (f.resLE V U hUV) := by
-  have : GeometricallyIrreducible (f ∣_ V) :=
+lemma geometricallyIrreducible_resLE [AlgebraicGeometry.GeometricallyIrreducible f] (V : S.Opens) (U : X.Opens)
+    (hUV : U ≤ f ⁻¹ᵁ V) [AlgebraicGeometry.Surjective (f.resLE V U hUV)] :
+    AlgebraicGeometry.GeometricallyIrreducible (f.resLE V U hUV) := by
+  have : AlgebraicGeometry.GeometricallyIrreducible (f ∣_ V) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (isPullback_morphismRestrict f V).flip inferInstance
-  have : Surjective (X.homOfLE hUV ≫ f ∣_ V) := ‹Surjective (f.resLE V U hUV)›
-  change GeometricallyIrreducible (X.homOfLE hUV ≫ f ∣_ V)
+      (AlgebraicGeometry.isPullback_morphismRestrict f V).flip inferInstance
+  have : AlgebraicGeometry.Surjective (X.homOfLE hUV ≫ f ∣_ V) := ‹AlgebraicGeometry.Surjective (f.resLE V U hUV)›
+  change AlgebraicGeometry.GeometricallyIrreducible (X.homOfLE hUV ≫ f ∣_ V)
   infer_instance
 
 end ResLE
 
 section Restrict
 
-variable {X : Scheme.{u}} (F : X.Modules) (U : X.Opens)
+variable {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (U : X.Opens)
 
 /-- The restriction of a quasi-coherent module to an open is quasi-coherent. -/
 lemma isQuasicoherent_restrict [F.IsQuasicoherent] : (F.restrict U.ι).IsQuasicoherent :=
-  inferInstanceAs ((Scheme.Modules.restrictFunctor U.ι).obj F).IsQuasicoherent
+  inferInstanceAs ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj F).IsQuasicoherent
 
 /-- The restriction of a module of finite type to an open is of finite type.
 
 This is the special case of `AlgebraicGeometry.isFiniteType_restrict`, which allows an
 arbitrary open immersion in place of the inclusion of an open. -/
 lemma isFiniteType_restrict' [F.IsFiniteType] : (F.restrict U.ι).IsFiniteType :=
-  SheafOfModules.isFiniteType_of_iso
-    ((Scheme.Modules.restrictFunctorIsoPullback U.ι).app F).symm
+  Root.SheafOfModules.isFiniteType_of_iso
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).app F).symm
     (SheafOfModules.pullback_isFiniteType U.ι.toLRSHom.toShHom F)
 
 /-- The support of the restriction of a module of finite type to an open is the part of its
@@ -112,22 +114,22 @@ lemma supp_restrict [F.IsFiniteType] :
     SheafOfModules.supp (F.restrict U.ι) = U.ι ⁻¹' SheafOfModules.supp F := by
   ext p
   rw [SheafOfModules.mem_supp_iff_of_iso
-    ((Scheme.Modules.restrictFunctorIsoPullback U.ι).app F) p, Stacks.Modules.supp_pullback]
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).app F) p, Stacks.Modules.supp_pullback]
 
 /-- The direct image along an affine morphism commutes with restriction to an open of the
 target and its full inverse image. -/
-def restrictPushforwardIso {Z : Scheme.{u}} (i : Z ⟶ X) [IsAffineHom i] (G : Z.Modules)
+def restrictPushforwardIso {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsAffineHom i] (G : Z.Modules)
     [G.IsQuasicoherent] (X' : X.Opens) (Z' : Z.Opens) (hZ : Z' = i ⁻¹ᵁ X') :
-    (Scheme.Modules.pullback X'.ι).obj ((Scheme.Modules.pushforward i).obj G) ≅
-      (Scheme.Modules.pushforward (i.resLE X' Z' (by rw [hZ]))).obj (G.restrict Z'.ι) := by
+    (AlgebraicGeometry.Scheme.Modules.pullback X'.ι).obj ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G) ≅
+      (AlgebraicGeometry.Scheme.Modules.pushforward (i.resLE X' Z' (by rw [hZ]))).obj (G.restrict Z'.ι) := by
   subst Z'
   have hsq : IsPullback (i ⁻¹ᵁ X').ι (i.resLE X' (i ⁻¹ᵁ X') le_rfl) i X'.ι :=
     isPullback_resLE' i X' (i ⁻¹ᵁ X') rfl
   have : IsIso ((AffinePushforward.baseChangeNatTrans hsq.w).app G) :=
     AffineBaseChangeIso.isIso_baseChangeNatTrans_of_isAffineHom hsq G
   exact asIso ((AffinePushforward.baseChangeNatTrans hsq.w).app G) ≪≫
-    (Scheme.Modules.pushforward (i.resLE X' (i ⁻¹ᵁ X') le_rfl)).mapIso
-      ((Scheme.Modules.restrictFunctorIsoPullback (i ⁻¹ᵁ X').ι).app G).symm
+    (AlgebraicGeometry.Scheme.Modules.pushforward (i.resLE X' (i ⁻¹ᵁ X') le_rfl)).mapIso
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (i ⁻¹ᵁ X').ι).app G).symm
 
 end Restrict
 
@@ -135,9 +137,9 @@ end Restrict
 
 /-- The support of the module on a fibre is the set of points of the source lying over the
 base point and in the support of the module. -/
-def fiberSupportHomeo {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) [F.IsFiniteType]
+def fiberSupportHomeo {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) [F.IsFiniteType]
     (s : S) :
-    SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι s)).obj F) ≃ₜ
+    SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F) ≃ₜ
       {p : X // f p = s ∧ p ∈ SheafOfModules.supp F} where
   toFun p := ⟨f.fiberι s p, (f.fiberHomeo s p).property, by
     simpa only [Stacks.Modules.supp_pullback, Set.mem_preimage] using p.property⟩
@@ -161,13 +163,13 @@ lemma dim_eq_of_isOpenEmbedding {A B : Type*} [TopologicalSpace A] [TopologicalS
   have hle : topologicalKrullDimAt A a ≤ topologicalKrullDim A := by
     refine (topologicalKrullDimAt_isLeast A a).2 ⟨Set.univ, Set.mem_univ _, isOpen_univ, ?_⟩
     exact (IsHomeomorph.topologicalKrullDim_eq _ (Homeomorph.Set.univ A).isHomeomorph).symm
-  have he := hj.topologicalKrullDimAt_eq a
+  have he := (Topology.IsOpenEmbedding.topologicalKrullDimAt_eq hj a)
   have hg := le_antisymm hj.isEmbedding.isInducing.topologicalKrullDim_le
     ((hd.symm.trans he).le.trans hle)
   exact ⟨hg, he.symm.trans (hd.trans hg.symm)⟩
 
 /-- The two descriptions of the points of a restricted fibre lying in the support agree. -/
-def restrictedSupportHomeo {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) [F.IsFiniteType]
+def restrictedSupportHomeo {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) [F.IsFiniteType]
     (V : S.Opens) (U : X.Opens) (hUV : U ≤ f ⁻¹ᵁ V) [(F.restrict U.ι).IsFiniteType] (s : V) :
     {p : U.toScheme // f.resLE V U hUV p = s ∧
         p ∈ SheafOfModules.supp (F.restrict U.ι)} ≃ₜ
@@ -175,37 +177,37 @@ def restrictedSupportHomeo {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) [F.I
   (Homeomorph.refl _).subtype fun p ↦ by
     rw [supp_restrict F U]
     exact ⟨fun h ↦
-        ⟨(Scheme.Hom.coe_resLE_apply f hUV p).symm.trans (congrArg Subtype.val h.1), h.2⟩,
-      fun h ↦ ⟨Subtype.ext ((Scheme.Hom.coe_resLE_apply f hUV p).trans h.1), h.2⟩⟩
+        ⟨(AlgebraicGeometry.Scheme.Hom.coe_resLE_apply f hUV p).symm.trans (congrArg Subtype.val h.1), h.2⟩,
+      fun h ↦ ⟨Subtype.ext ((AlgebraicGeometry.Scheme.Hom.coe_resLE_apply f hUV p).trans h.1), h.2⟩⟩
 
 /-- Restricting to an open containing a point of maximal local dimension in the support on
 its fibre keeps both the dimension of that support and the maximality at the point. -/
-lemma restrictedSupportDimension {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+lemma restrictedSupportDimension {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
     [F.IsFiniteType] (V : S.Opens) (U : X.Opens) (hUV : U ≤ f ⁻¹ᵁ V)
     [(F.restrict U.ι).IsFiniteType] (x : X) (hx : x ∈ U)
     (hm : f.asFiber x ∈
-      SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F))
+      SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F))
     (hd : topologicalKrullDimAt
-        (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F))
+        (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F))
         ⟨f.asFiber x, hm⟩ =
       topologicalKrullDim
-        (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)))
+        (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)))
     (hm' : (f.resLE V U hUV).asFiber ⟨x, hx⟩ ∈ SheafOfModules.supp
-      ((Scheme.Modules.pullback ((f.resLE V U hUV).fiberι
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((f.resLE V U hUV).fiberι
         ((f.resLE V U hUV) ⟨x, hx⟩))).obj (F.restrict U.ι))) :
     topologicalKrullDim (SheafOfModules.supp
-        ((Scheme.Modules.pullback ((f.resLE V U hUV).fiberι
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((f.resLE V U hUV).fiberι
           ((f.resLE V U hUV) ⟨x, hx⟩))).obj (F.restrict U.ι))) =
       topologicalKrullDim
-        (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)) ∧
+        (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)) ∧
     topologicalKrullDimAt (SheafOfModules.supp
-        ((Scheme.Modules.pullback ((f.resLE V U hUV).fiberι
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((f.resLE V U hUV).fiberι
           ((f.resLE V U hUV) ⟨x, hx⟩))).obj (F.restrict U.ι)))
         ⟨(f.resLE V U hUV).asFiber ⟨x, hx⟩, hm'⟩ =
       topologicalKrullDim (SheafOfModules.supp
-        ((Scheme.Modules.pullback ((f.resLE V U hUV).fiberι
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((f.resLE V U hUV).fiberι
           ((f.resLE V U hUV) ⟨x, hx⟩))).obj (F.restrict U.ι))) := by
-  have hs : ((f.resLE V U hUV) ⟨x, hx⟩).val = f x := Scheme.Hom.coe_resLE_apply _ _ _
+  have hs : ((f.resLE V U hUV) ⟨x, hx⟩).val = f x := AlgebraicGeometry.Scheme.Hom.coe_resLE_apply _ _ _
   set P : Set X := {p | f p = f x ∧ p ∈ SheafOfModules.supp F} with hP
   set e := fiberSupportHomeo f F (f x) with he
   set e' := (fiberSupportHomeo (f.resLE V U hUV) (F.restrict U.ι)
@@ -227,7 +229,7 @@ lemma restrictedSupportDimension {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules
     apply Subtype.ext
     apply (f.fiberι (f x)).isEmbedding.injective
     change f.fiberι (f x) ((f.fiberHomeo (f x)).symm _) = _
-    rw [Scheme.Hom.fiberι_fiberHomeo_symm]
+    rw [AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm]
     change U.ι ((f.resLE V U hUV).fiberι ((f.resLE V U hUV) ⟨x, hx⟩)
       ((f.resLE V U hUV).asFiber ⟨x, hx⟩)) = _
     refine Eq.trans (congrArg (fun p : U.toScheme ↦ U.ι p)
@@ -237,29 +239,29 @@ lemma restrictedSupportDimension {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules
 
 /-- The points of a restricted fibre are the points of the original fibre lying in the open
 subscheme. -/
-def restrictedFiberHomeo {X S : Scheme.{u}} (f : X ⟶ S) (V : S.Opens) (U : X.Opens)
+def restrictedFiberHomeo {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (V : S.Opens) (U : X.Opens)
     (hUV : U ≤ f ⁻¹ᵁ V) (s : V.toScheme) :
     (f.resLE V U hUV).fiber s ≃ₜ {p : f.fiber s.val // f.fiberι s.val p ∈ U} where
   toFun p := ⟨(f.fiberHomeo s.val).symm
     ⟨((f.resLE V U hUV).fiberι s p).val, by
       simp only [Set.mem_preimage, Set.mem_singleton_iff]
-      exact (Scheme.Hom.coe_resLE_apply f hUV ((f.resLE V U hUV).fiberι s p)).symm.trans
+      exact (AlgebraicGeometry.Scheme.Hom.coe_resLE_apply f hUV ((f.resLE V U hUV).fiberι s p)).symm.trans
         (congrArg Subtype.val ((f.resLE V U hUV).fiberHomeo s p).property)⟩, by
-    simpa only [Scheme.Hom.fiberι_fiberHomeo_symm] using
+    simpa only [AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm] using
       ((f.resLE V U hUV).fiberι s p).property⟩
   invFun p := ((f.resLE V U hUV).fiberHomeo s).symm
     ⟨⟨f.fiberι s.val p, p.property⟩, by
       apply Subtype.ext
-      simpa only [Scheme.Hom.coe_resLE_apply, Scheme.Hom.fiberHomeo_apply, Set.mem_preimage,
+      simpa only [AlgebraicGeometry.Scheme.Hom.coe_resLE_apply, AlgebraicGeometry.Scheme.Hom.fiberHomeo_apply, Set.mem_preimage,
         Set.mem_singleton_iff] using (f.fiberHomeo s.val p).property⟩
   left_inv p := by
     apply ((f.resLE V U hUV).fiberι s).isEmbedding.injective
-    simp only [Scheme.Hom.fiberι_fiberHomeo_symm]
+    simp only [AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm]
     rfl
   right_inv p := by
     apply Subtype.ext
     apply (f.fiberι s.val).isEmbedding.injective
-    simp only [Scheme.Hom.fiberι_fiberHomeo_symm]
+    simp only [AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm]
   continuous_toFun := Continuous.subtype_mk ((f.fiberHomeo s.val).symm.continuous.comp
     ((continuous_subtypeVal.comp ((f.resLE V U hUV).fiberι s).continuous).subtype_mk _)) _
   continuous_invFun := ((f.resLE V U hUV).fiberHomeo s).symm.continuous.comp
@@ -267,12 +269,12 @@ def restrictedFiberHomeo {X S : Scheme.{u}} (f : X ⟶ S) (V : S.Opens) (U : X.O
 
 /-- A nonempty open part of a fibre of a morphism locally of finite type with geometrically
 irreducible fibres has the dimension of the whole fibre. -/
-lemma restrictedFiberDimension {X S : Scheme.{u}} (g : X ⟶ S) [LocallyOfFiniteType g]
-    [GeometricallyIrreducible g] (V : S.Opens) (U : X.Opens) (hUV : U ≤ g ⁻¹ᵁ V)
-    [Surjective (g.resLE V U hUV)] (s : V.toScheme) :
+lemma restrictedFiberDimension {X S : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType g]
+    [AlgebraicGeometry.GeometricallyIrreducible g] (V : S.Opens) (U : X.Opens) (hUV : U ≤ g ⁻¹ᵁ V)
+    [AlgebraicGeometry.Surjective (g.resLE V U hUV)] (s : V.toScheme) :
     topologicalKrullDim ((g.resLE V U hUV).fiber s) = topologicalKrullDim (g.fiber s.val) := by
-  have : LocallyOfFiniteType (g.fiberToSpecResidueField s.val) :=
-    inferInstanceAs (LocallyOfFiniteType (Limits.pullback.snd _ _))
+  have : AlgebraicGeometry.LocallyOfFiniteType (g.fiberToSpecResidueField s.val) :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback.snd _ _))
   have hne : Nonempty ((g.resLE V U hUV).fiber s) := by
     rw [((g.resLE V U hUV).fiberHomeo s).nonempty_congr]
     obtain ⟨p, hp⟩ := (g.resLE V U hUV).surjective s
@@ -320,7 +322,7 @@ extension survives restriction to opens.
 This states the hypothesis on the base point with the subtype projection `x.val`;
 `AlgebraicGeometry.purelyTranscendental_resLE` is the same statement written with the open
 immersion `U.ι x` instead. -/
-lemma purelyTranscendental_resLE' {X S : Scheme.{u}} (f : X ⟶ S) (V : S.Opens) (U : X.Opens)
+lemma purelyTranscendental_resLE' {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (V : S.Opens) (U : X.Opens)
     (hUV : U ≤ f ⁻¹ᵁ V) (x : U.toScheme) (s : S) (hs : f x.val = s) (s' : V.toScheme)
     (hs' : (f.resLE V U hUV) x = s')
     (H : letI := ((S.residueFieldCongr hs).inv ≫ f.residueFieldMap x.val).hom.toAlgebra
@@ -337,20 +339,21 @@ lemma purelyTranscendental_resLE' {X S : Scheme.{u}} (f : X ⟶ S) (V : S.Opens)
   change PurelyTranscendental (V.toScheme.residueField ((f.resLE V U hUV) x))
     (U.toScheme.residueField x)
   refine purelyTranscendental_of_ringEquiv
-    ((S.residueFieldCongr (Scheme.Hom.coe_resLE_apply f hUV x)).symm ≪≫
+    ((S.residueFieldCongr (AlgebraicGeometry.Scheme.Hom.coe_resLE_apply f hUV x)).symm ≪≫
       (asIso (V.ι.residueFieldMap ((f.resLE V U hUV) x)) :
         S.residueField (V.ι ((f.resLE V U hUV) x)) ≅
           V.toScheme.residueField ((f.resLE V U hUV) x))).commRingCatIsoToRingEquiv
     (asIso (U.ι.residueFieldMap x)).commRingCatIsoToRingEquiv ?_
-  have hcomm := Scheme.Hom.residueFieldMap_congr (Scheme.Hom.resLE_comp_ι f hUV) x
-  rw [Scheme.residueFieldMap_comp, Scheme.residueFieldMap_comp] at hcomm
+  have hcomm := AlgebraicGeometry.Scheme.Hom.residueFieldMap_congr (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hUV) x
+  rw [AlgebraicGeometry.Scheme.residueFieldMap_comp, AlgebraicGeometry.Scheme.residueFieldMap_comp] at hcomm
   refine congrArg CommRingCat.Hom.hom ?_
-  change ((S.residueFieldCongr (Scheme.Hom.coe_resLE_apply f hUV x)).inv ≫
+  change ((S.residueFieldCongr (AlgebraicGeometry.Scheme.Hom.coe_resLE_apply f hUV x)).inv ≫
       V.ι.residueFieldMap ((f.resLE V U hUV) x)) ≫ (f.resLE V U hUV).residueFieldMap x =
     f.residueFieldMap (U.ι x) ≫ U.ι.residueFieldMap x
   exact (Category.assoc _ _ _).trans
-    ((Iso.inv_comp_eq (S.residueFieldCongr (Scheme.Hom.coe_resLE_apply f hUV x))).mpr hcomm)
+    ((Iso.inv_comp_eq (S.residueFieldCongr (AlgebraicGeometry.Scheme.Hom.coe_resLE_apply f hUV x))).mpr hcomm)
 
 end AlgebraicGeometry
 
 end
+end Stacks

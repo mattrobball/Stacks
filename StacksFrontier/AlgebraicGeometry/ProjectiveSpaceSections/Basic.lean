@@ -77,27 +77,27 @@ namespace AlgebraicGeometry.projectiveSpaceOver
 /-- The morphism `X ⟶ ℙⁿ_S` determined by a morphism `f : X ⟶ S` and a morphism `g` to the
 integral model of projective space in the universe of the base, given by the universal property
 of the pullback defining `projectiveSpaceOver`. -/
-noncomputable def liftAtUniverse {X S : Scheme.{u}} (n : ℕ) (f : X ⟶ S)
-    (g : X ⟶ projectiveSpaceAtUniverse.{u} n) : X ⟶ projectiveSpaceOver n S :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.projectiveSpaceOver.liftAtUniverse {X S : Scheme.{u}} (n : ℕ) (f : X ⟶ S)
+    (g : X ⟶ Stacks.AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) : X ⟶ Stacks.AlgebraicGeometry.projectiveSpaceOver n S :=
   pullback.lift f g (by simp)
 
 /-- The lift is a morphism over the base. -/
-@[simp] theorem liftAtUniverse_fst {X S : Scheme.{u}} (n : ℕ) (f : X ⟶ S)
-    (g : X ⟶ projectiveSpaceAtUniverse.{u} n) :
-    liftAtUniverse n f g ≫ pullback.fst _ _ = f :=
+@[simp] theorem _root_.Stacks.AlgebraicGeometry.projectiveSpaceOver.liftAtUniverse_fst {X S : Scheme.{u}} (n : ℕ) (f : X ⟶ S)
+    (g : X ⟶ Stacks.AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) :
+    Stacks.AlgebraicGeometry.projectiveSpaceOver.liftAtUniverse n f g ≫ pullback.fst _ _ = f :=
   pullback.lift_fst _ _ _
 
 /-- The lift recovers the given morphism to the integral model. -/
-@[simp] theorem liftAtUniverse_toIntegralAtUniverse {X S : Scheme.{u}} (n : ℕ) (f : X ⟶ S)
-    (g : X ⟶ projectiveSpaceAtUniverse.{u} n) :
-    liftAtUniverse n f g ≫ toIntegralAtUniverse n S = g :=
+@[simp] theorem _root_.Stacks.AlgebraicGeometry.projectiveSpaceOver.liftAtUniverse_toIntegralAtUniverse {X S : Scheme.{u}} (n : ℕ) (f : X ⟶ S)
+    (g : X ⟶ Stacks.AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) :
+    Stacks.AlgebraicGeometry.projectiveSpaceOver.liftAtUniverse n f g ≫ Stacks.AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S = g :=
   pullback.lift_snd _ _ _
 
 /-- At universe zero the two lifts agree, the morphism to the integral model being transported
 along `projectiveSpaceIntegralIso`. -/
-theorem lift_eq_liftAtUniverse {X S : Scheme.{0}} (n : ℕ) (f : X ⟶ S)
-    (g : X ⟶ projectiveSpace n) :
-    lift n f g = liftAtUniverse n f (g ≫ (projectiveSpaceIntegralIso n).hom) :=
+theorem _root_.Stacks.AlgebraicGeometry.projectiveSpaceOver.lift_eq_liftAtUniverse {X S : Scheme.{0}} (n : ℕ) (f : X ⟶ S)
+    (g : X ⟶ Stacks.AlgebraicGeometry.projectiveSpace n) :
+    Stacks.AlgebraicGeometry.projectiveSpaceOver.lift n f g = Stacks.AlgebraicGeometry.projectiveSpaceOver.liftAtUniverse n f (g ≫ (Stacks.AlgebraicGeometry.projectiveSpaceIntegralIso n).hom) :=
   rfl
 
 end AlgebraicGeometry.projectiveSpaceOver
@@ -168,7 +168,7 @@ theorem map_irrelevant_chartHom_eq_top {n : ℕ} (s : Fin (n + 1) → L.sections
 `s₀/sᵢ, …, sₙ/sᵢ`, namely `AlgebraicGeometry.Proj.fromOfGlobalSections` for the ring
 homomorphism `chartHom`. -/
 noncomputable def chartMorphism {n : ℕ} (s : Fin (n + 1) → L.sections) (i : Fin (n + 1)) :
-    (nonvanishingChart L (s i)).toScheme ⟶ projectiveSpaceAtUniverse.{u} n :=
+    (nonvanishingChart L (s i)).toScheme ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n :=
   Proj.fromOfGlobalSections (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ))
     (chartHom L s i) (map_irrelevant_chartHom_eq_top L s i)
 

@@ -190,12 +190,12 @@ public theorem exists_degree_bound (x : GL (Fin (n + 1)) (AdeleRing K)) :
     have hdet := (Matrix.isUnit_iff_isUnit_det _).1 (γ⁻¹).isUnit
     rw [det_eq_zero_of_column_eq_zero 0 h, isUnit_zero_iff] at hdet
     exact adeleRing_one_ne_zero k hdet.symm
-  obtain ⟨c, hc⟩ := (show _ ∈ (diag k K).range by rw [range_diag k]; exact hγK i 0)
+  obtain ⟨c, hc⟩ := (show _ ∈ (GlobalFunctionField.diag k K).range by rw [range_diag k]; exact hγK i 0)
   have hc0 : c ≠ 0 := by
     rintro rfl
     rw [map_zero] at hc
     exact hi hc.symm
-  have hmem : diag k K c ∈ adeleLattice K (E - idelDiv k K (a 0)) := by
+  have hmem : GlobalFunctionField.diag k K c ∈ adeleLattice K (E - idelDiv k K (a 0)) := by
     rw [hc, hcol]
     exact (idele_mul_mem_adeleLattice_iff k (a 0)).2 (hcolE i)
   have hle : ¬ divNorm K (E - idelDiv k K (a 0)) < divNorm K 0 := fun hlt =>

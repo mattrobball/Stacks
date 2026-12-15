@@ -63,9 +63,10 @@ back to the universal object.
 * [Stacks Project, Tag 051F](https://stacks.math.columbia.edu/tag/051F)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
   AlgebraicGeometry.FiniteFreeAlgebra
 
 universe u
@@ -155,9 +156,10 @@ private theorem Algebra.exists_basis_lift_of_ringEquiv_quotient
   exact hx i
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open scoped BigOperators
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- The polynomial expressing associativity of the universal structure constants at one index. -/
 private noncomputable def associativityRelation (d : ℕ) [NeZero d]
@@ -197,8 +199,8 @@ theorem universalRing_finitePresentation (d : ℕ) [NeZero d] :
 
 /-- The base `X_d` is locally of finite presentation over the terminal scheme. -/
 theorem scheme_locallyOfFinitePresentation (d : ℕ) [NeZero d] :
-    LocallyOfFinitePresentation
-      (specULiftZIsTerminal.from (scheme.{u} d)) := by
+    AlgebraicGeometry.LocallyOfFinitePresentation
+      (AlgebraicGeometry.specULiftZIsTerminal.from (scheme.{u} d)) := by
   have : Algebra.FinitePresentation ℤ (universalRing d) :=
     universalRing_finitePresentation d
   have : Algebra.FinitePresentation ℤ (ULift.{u} (universalRing d)) :=
@@ -211,23 +213,23 @@ theorem scheme_locallyOfFinitePresentation (d : ℕ) [NeZero d] :
       ULift.ringEquiv.toRingHom).FinitePresentation
     exact (RingHom.finitePresentation_algebraMap.mpr inferInstance).comp
       (RingHom.FinitePresentation.of_bijective ULift.ringEquiv.bijective)
-  rw [show specULiftZIsTerminal.from (scheme.{u} d) =
-      Spec.map
+  rw [show AlgebraicGeometry.specULiftZIsTerminal.from (scheme.{u} d) =
+      AlgebraicGeometry.Spec.map
         (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) (ULift.{u} (universalRing d)))) from
-      specULiftZIsTerminal.hom_ext _ _, LocallyOfFinitePresentation.SpecMap_iff]
+      AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _, AlgebraicGeometry.LocallyOfFinitePresentation.SpecMap_iff]
   exact hfp
 
 /-- The open `U_d` is locally of finite presentation over the terminal scheme, being an open
 subscheme of `X_d`. -/
 private theorem universalSyntomicOpen_locallyOfFinitePresentation
     (d : ℕ) [NeZero d] :
-    LocallyOfFinitePresentation
-      (specULiftZIsTerminal.from (universalSyntomicOpen.{u} d).toScheme) := by
+    AlgebraicGeometry.LocallyOfFinitePresentation
+      (AlgebraicGeometry.specULiftZIsTerminal.from (universalSyntomicOpen.{u} d).toScheme) := by
   have := scheme_locallyOfFinitePresentation.{u} d
-  rw [show specULiftZIsTerminal.from (universalSyntomicOpen.{u} d).toScheme =
+  rw [show AlgebraicGeometry.specULiftZIsTerminal.from (universalSyntomicOpen.{u} d).toScheme =
       (universalSyntomicOpen.{u} d).ι ≫
-        specULiftZIsTerminal.from (scheme.{u} d) from
-      specULiftZIsTerminal.hom_ext _ _]
+        AlgebraicGeometry.specULiftZIsTerminal.from (scheme.{u} d) from
+      AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _]
   infer_instance
 
 /-- **Stacks Project, Tag 0FL1.** The open subscheme `U_d` of the base of the universal finite
@@ -235,7 +237,7 @@ free family of rank `d` over which that family is syntomic (Tag 0FL0) is smooth 
 terminal scheme `Spec(ULift ZZ)`, which is `Spec(ZZ)` in the universe of the test schemes. -/
 @[stacks 0FL1]
 public instance universalSyntomicOpen_smooth_uLift (d : ℕ) [NeZero d] :
-    Smooth (specULiftZIsTerminal.from (universalSyntomicOpen.{u} d).toScheme) := by
+    AlgebraicGeometry.Smooth (AlgebraicGeometry.specULiftZIsTerminal.from (universalSyntomicOpen.{u} d).toScheme) := by
   rw [Stacks.Smooth.smooth_iff_locallyOfFinitePresentation_and_formallySmooth]
   refine ⟨universalSyntomicOpen_locallyOfFinitePresentation d, ?_⟩
   intro T T' hT hT' i hi g h hgf
@@ -244,24 +246,24 @@ public instance universalSyntomicOpen_smooth_uLift (d : ℕ) [NeZero d] :
   let := s.ring
   let F := universalFamily.{u} d s
   let fT : T ⟶ scheme.{u} d := g ≫ (universalSyntomicOpen.{u} d).ι
-  have : IsAffine (universalTotalScheme.{u} d s) := by
+  have : AlgebraicGeometry.IsAffine (universalTotalScheme.{u} d s) := by
     dsimp [universalTotalScheme]
     infer_instance
-  have : IsClosedImmersion i := hi.1
+  have : AlgebraicGeometry.IsClosedImmersion i := hi.1
   let : Algebra Γ(scheme.{u} d, ⊤) Γ(universalTotalScheme.{u} d s, ⊤) := F.appTop.hom.toAlgebra
   let : Algebra Γ(T, ⊤) Γ(pullback F fT, ⊤) := (pullback.snd F fT).appTop.hom.toAlgebra
   let : Algebra Γ(T', ⊤) Γ(T, ⊤) := i.appTop.hom.toAlgebra
   have hsurj : Function.Surjective (algebraMap Γ(T', ⊤) Γ(T, ⊤)) :=
-    Scheme.Hom.app_surjective i ⊤ (isAffineOpen_top T')
+    AlgebraicGeometry.Scheme.Hom.app_surjective i ⊤ (AlgebraicGeometry.isAffineOpen_top T')
   obtain ⟨A, _, _, hSyn, e, he⟩ := Stacks.Smoothing.exists_syntomic_lift_of_surjective _ _ _ hsurj
     (algebraSyntomic_of_affineSyntomic (pullback.snd F fT)
       ((factorsThrough_universalSyntomicOpen_iff d T fT).mp ⟨g, rfl⟩))
-  have hI : IsNilpotent (RingHom.ker (CommRingCat.Hom.hom (Scheme.Hom.app i ⊤))) := by
+  have hI : IsNilpotent (RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.app i ⊤))) := by
     refine ⟨2, ?_⟩
     have hh := congrArg (fun J : T'.IdealSheafData =>
-      J.ideal ⟨⊤, isAffineOpen_top T'⟩) hi.2
-    rw [Scheme.IdealSheafData.ideal_pow] at hh
-    simpa [Scheme.Hom.ker_apply, Scheme.Hom.appTop] using hh
+      J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top T'⟩) hi.2
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_pow] at hh
+    simpa [AlgebraicGeometry.Scheme.Hom.ker_apply, AlgebraicGeometry.Scheme.Hom.appTop] using hh
   have : Module.Flat Γ(T', ⊤) A := hSyn.flat
   obtain ⟨b, hb₀, hb⟩ := Algebra.exists_basis_lift_of_ringEquiv_quotient hsurj hI e he
     (affinePullbackGammaBasis F fT (Fin d) (universalTotalGammaBasis.{u} d))
@@ -278,9 +280,9 @@ public instance universalSyntomicOpen_smooth_uLift (d : ℕ) [NeZero d] :
     rintro _ ⟨t', rfl⟩
     obtain ⟨t, rfl⟩ := hi.isThickening.2 t'
     exact ⟨g t, (congrArg (fun f : T ⟶ scheme.{u} d => f t) hcomm).symm⟩
-  refine ⟨IsOpenImmersion.lift (universalSyntomicOpen.{u} d).ι fT' hrange,
-    specULiftZIsTerminal.hom_ext _ _, ?_⟩
-  rw [← cancel_mono (universalSyntomicOpen.{u} d).ι, Category.assoc, IsOpenImmersion.lift_fac]
+  refine ⟨AlgebraicGeometry.IsOpenImmersion.lift (universalSyntomicOpen.{u} d).ι fT' hrange,
+    AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _, ?_⟩
+  rw [← cancel_mono (universalSyntomicOpen.{u} d).ι, Category.assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac]
   exact hcomm
 
 /-- **Stacks Project, Tag 0FL1.** The open subscheme `U_d` of Tag 0FL0 is smooth over
@@ -288,18 +290,19 @@ public instance universalSyntomicOpen_smooth_uLift (d : ℕ) [NeZero d] :
 integers themselves. -/
 @[stacks 0FL1]
 public instance universalSyntomicOpen_smooth (d : ℕ) [NeZero d] :
-    Smooth (specZIsTerminal.from (universalSyntomicOpen d).toScheme) := by
-  let e : Spec (.of (ULift.{0} ℤ)) ⟶ Spec (.of ℤ) := specZIsTerminal.from _
-  have : IsIso e := isIso_of_isTerminal specULiftZIsTerminal specZIsTerminal e
-  have : Smooth e := inferInstance
-  have : Smooth (specULiftZIsTerminal.from
+    AlgebraicGeometry.Smooth (AlgebraicGeometry.specZIsTerminal.from (universalSyntomicOpen d).toScheme) := by
+  let e : AlgebraicGeometry.Spec (.of (ULift.{0} ℤ)) ⟶ AlgebraicGeometry.Spec (.of ℤ) := AlgebraicGeometry.specZIsTerminal.from _
+  have : IsIso e := isIso_of_isTerminal AlgebraicGeometry.specULiftZIsTerminal AlgebraicGeometry.specZIsTerminal e
+  have : AlgebraicGeometry.Smooth e := inferInstance
+  have : AlgebraicGeometry.Smooth (AlgebraicGeometry.specULiftZIsTerminal.from
       (universalSyntomicOpen d).toScheme) :=
     universalSyntomicOpen_smooth_uLift.{0} d
-  rw [show specZIsTerminal.from (universalSyntomicOpen d).toScheme =
-      specULiftZIsTerminal.from (universalSyntomicOpen d).toScheme ≫ e from
-    specZIsTerminal.hom_ext _ _]
+  rw [show AlgebraicGeometry.specZIsTerminal.from (universalSyntomicOpen d).toScheme =
+      AlgebraicGeometry.specULiftZIsTerminal.from (universalSyntomicOpen d).toScheme ≫ e from
+    AlgebraicGeometry.specZIsTerminal.hom_ext _ _]
   infer_instance
 
 end AlgebraicGeometry
 
 end
+end Stacks

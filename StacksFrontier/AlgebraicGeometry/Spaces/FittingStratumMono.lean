@@ -71,9 +71,10 @@ needs; on the Fitting chain of a module it is supplied by
 * [Stacks Project, Tag 02WO](https://stacks.math.columbia.edu/tag/02WO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
@@ -121,7 +122,7 @@ theorem Sheaf.injective_app_of_isColimit_cofan {I : Type*} (J : GrothendieckTopo
       NatTrans.naturality_apply φ.hom t.op y, hxy]
   rcases eq_or_ne i j with rfl | hij
   · rw [← hz, ← hz', hinj i T hkey]
-  · exact (hPsheaf.subsingleton_obj_of_bot_mem _ (hdisj i j hij T z z' hkey)).elim _ _
+  · exact ((Presieve.IsSheaf.subsingleton_obj_of_bot_mem (hA := hPsheaf) _ (hdisj i j hij T z z' hkey))).elim _ _
 
 /-- **A factorisation through a morphism of sheaves injective on sections is unique, and exists
 as soon as it exists locally.**  No compatibility hypothesis is asked of the local
@@ -170,8 +171,9 @@ end Abstract
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-! ### The structural morphism of the disjoint union of the strata -/
 
@@ -204,7 +206,7 @@ theorem injective_app_fittingRankStratificationHom (Z : ℕ → ClosedSubspaces 
       (Φ.map (fittingRankStratificationHom B S hS X Z)).hom.app (op T)
           ((Φ.map (leg r)).hom.app (op T) z) = (z : X.obj.obj (op T)) := fun r T z ↦
     congrArg (fun k : (fittingRankStratum B S hS X Z r).toFunctor ⟶ X.obj ↦ k.app (op T) z) (hres r)
-  refine Sheaf.injective_app_of_isColimit_cofan (BigFppfOver.topology B S hS)
+  refine CategoryTheory.Sheaf.injective_app_of_isColimit_cofan (BigFppfOver.topology B S hS)
     (fun r ↦ Φ.map (leg r)) hsheaf (Φ.map (fittingRankStratificationHom B S hS X Z))
     (fun r T z z' h ↦ ?_) (fun r s hrs T z z' h ↦ ?_) W
   · exact Subtype.ext ((hresapp r T z).symm.trans (h.trans (hresapp r T z')))
@@ -253,7 +255,7 @@ theorem existsUnique_lift_fittingRankStratification_of_local
         (fittingRankStratificationHom B S hS X Z).hom.app (op Y) y = X.obj.map f.op a) :
     ∃! τ : (fittingRankStratification B S hS X Z).obj.obj (op T),
       (fittingRankStratificationHom B S hS X Z).hom.app (op T) τ = a :=
-  Presieve.IsSheaf.existsUnique_section_of_injective (BigFppfOver.topology B S hS)
+  CategoryTheory.Presieve.IsSheaf.existsUnique_section_of_injective (BigFppfOver.topology B S hS)
     ((isSheaf_iff_isSheaf_of_type _ _).1 (fittingRankStratification B S hS X Z).property.isSheaf)
     ((isSheaf_iff_isSheaf_of_type _ _).1 X.property.isSheaf)
     (fittingRankStratificationHom B S hS X Z).hom
@@ -291,3 +293,4 @@ theorem existsUnique_lift_fittingRankStratification_of_openCover
 end AlgebraicGeometry.Space
 
 end
+end Stacks

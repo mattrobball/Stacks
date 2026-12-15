@@ -88,7 +88,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.AdicCompletion
 
@@ -321,7 +321,7 @@ public theorem exists_affineKernelImageProjection_eq (Y : Scheme.{u}) [IsAffine 
 global sections of the inclusion of `Stacks.Coherent.stableKernelImage` into `F_m` is the image
 under `Stacks.Coherent.affineLevelProjection` of the kernel of the induced map of completed
 modules. -/
-public theorem affineStableKernelImage_range (Y : Scheme.{u}) [IsAffine Y] [IsNoetherian Y]
+public theorem affineStableKernelImage_range (Y : Scheme.{u}) [IsAffine Y] [AlgebraicGeometry.IsNoetherian Y]
     [IsNoetherianRing Γ(Y, ⊤)] (J : Ideal Γ(Y, ⊤))
     {F G : CoherentAdicSystems (Scheme.IdealSheafData.ofIdealTop J)} (α : F ⟶ G) (m : ℕ) :
     LinearMap.range ((SheafOfModules.evaluation Y.ringCatSheaf (op ⊤)).map
@@ -336,9 +336,9 @@ public theorem affineStableKernelImage_range (Y : Scheme.{u}) [IsAffine Y] [IsNo
   have hstab : kernelStableLevel I α m ≤ l := Nat.le_add_right _ _
   have hAR : m + c ≤ l := Nat.le_add_left _ _
   have hml : m ≤ l := (le_kernelStableLevel I α m).trans hstab
-  have hcohF : ∀ n : ℕ, (F.obj.obj (op n)).IsCoherent := F.property.isCoherent
-  have hcohG : ∀ n : ℕ, (G.obj.obj (op n)).IsCoherent := G.property.isCoherent
-  have hcohker : ∀ n : ℕ, (kernel (α.hom.app (op n))).IsCoherent := fun n =>
+  have hcohF : ∀ n : ℕ, (Root.SheafOfModules.IsCoherent (F.obj.obj (op n))) := F.property.isCoherent
+  have hcohG : ∀ n : ℕ, (Root.SheafOfModules.IsCoherent (G.obj.obj (op n))) := G.property.isCoherent
+  have hcohker : ∀ n : ℕ, (Root.SheafOfModules.IsCoherent (kernel (α.hom.app (op n)))) := fun n =>
     AlgebraicGeometry.CoherentAbelian.isCoherent_kernel (α.hom.app (op n))
   have hzero : E.PreservesZeroMorphisms := ⟨fun _ _ => rfl⟩
   have hfl : PreservesFiniteLimits E :=
@@ -355,14 +355,15 @@ public theorem affineStableKernelImage_range (Y : Scheme.{u}) [IsAffine Y] [IsNo
   have himg : LinearMap.range (E.map (kernelImageAtIncl I α m l hml)).hom =
       LinearMap.range (E.map (kernel.ι (α.hom.app (op l)) ≫
         F.obj.map (homOfLE hml).op)).hom :=
-    range_image_ι_app_top (kernel.ι (α.hom.app (op l)) ≫ F.obj.map (homOfLE hml).op)
+    @range_image_ι_app_top Y inferInstance _ _ (hcohker l) (hcohF m)
+      (kernel.ι (α.hom.app (op l)) ≫ F.obj.map (homOfLE hml).op)
   exact hrange.trans (himg.trans
     ((range_map_kernel_ι_comp E (α.hom.app (op l)) (F.obj.map (homOfLE hml).op)).trans
       (hc l hAR)))
 
 /-- The global sections of the stable kernel image at level `m`, as a module over the ring of
 global sections of the ambient affine scheme. -/
-public abbrev stableKernelImageSections (Y : Scheme.{u}) [IsAffine Y] [IsNoetherian Y]
+public abbrev stableKernelImageSections (Y : Scheme.{u}) [IsAffine Y] [AlgebraicGeometry.IsNoetherian Y]
     [IsNoetherianRing Γ(Y, ⊤)] (J : Ideal Γ(Y, ⊤))
     {F G : CoherentAdicSystems (Scheme.IdealSheafData.ofIdealTop J)} (α : F ⟶ G) (m : ℕ) :
     ModuleCat.{u} Γ(Y, ⊤) :=
@@ -373,7 +374,7 @@ public abbrev stableKernelImageSections (Y : Scheme.{u}) [IsAffine Y] [IsNoether
 scheme the global sections of `Stacks.Coherent.stableKernelImage` are the image of the kernel of
 the induced map of completed modules under
 `Stacks.Coherent.affineLevelProjection`, through the map induced by the inclusion into `F_m`. -/
-public def affineStableKernelImageSectionsIso (Y : Scheme.{u}) [IsAffine Y] [IsNoetherian Y]
+public def affineStableKernelImageSectionsIso (Y : Scheme.{u}) [IsAffine Y] [AlgebraicGeometry.IsNoetherian Y]
     [IsNoetherianRing Γ(Y, ⊤)] (J : Ideal Γ(Y, ⊤))
     {F G : CoherentAdicSystems (Scheme.IdealSheafData.ofIdealTop J)} (α : F ⟶ G) (m : ℕ) :
     stableKernelImageSections Y J α m ≃ₗ[Γ(Y, ⊤)]

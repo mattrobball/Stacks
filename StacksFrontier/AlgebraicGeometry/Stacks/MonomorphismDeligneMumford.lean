@@ -85,15 +85,17 @@ structure morphism to the terminal scheme and not a reading of the relative ones
 * [Stacks Project, Tag 06MZ](https://stacks.math.columbia.edu/tag/06MZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒵 𝒳 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- **Stacks 06MY, the Deligne–Mumford assertion for monomorphisms.** A monomorphism of
@@ -153,7 +155,7 @@ theorem isSeparated_of_isImmersion (j : 𝒵 ⟶ 𝒳) (hj : IsImmersion B S hS 
   isSeparated_of_isMonomorphism.{u, w} B S hS j
     (isMonomorphism_of_isImmersion.{u, w} B S hS j hj)
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Stacks 06MZ, the Deligne–Mumford clause.** The source of a monomorphism into a
 Deligne–Mumford algebraic stack is Deligne–Mumford.
@@ -208,3 +210,4 @@ theorem isAbsolutelyQuasiSeparated_of_isMonomorphism (f : 𝒵 ⟶ 𝒳)
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

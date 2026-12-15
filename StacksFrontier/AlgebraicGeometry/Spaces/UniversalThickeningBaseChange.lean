@@ -116,16 +116,18 @@ uniqueness in the mapping property of the fibre product.
 * [Stacks Project, Tag 04JB](https://stacks.math.columbia.edu/tag/04JB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y W' : AlgebraicSpaces B S hS}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
@@ -213,7 +215,7 @@ theorem formallyUnramified_baseChangeSub (closedW : IsClosedSubspace B S hS W)
     IsPullback.of_map_of_faithful
       (F := ObjectProperty.ι (fun T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
         IsAlgebraicSpace B S hS T))
-      (Subfunctor.isPullback_preimage (baseChangeThickeningSnd B S hS q g).hom W).flip
+      (CategoryTheory.Subfunctor.isPullback_preimage (baseChangeThickeningSnd B S hS q g).hom W).flip
   exact formallyUnramified_of_isPullback B S hS
     ((ObjectProperty.homMk W.ι : Ws ⟶ W') ≫ q) g _ _
     (hleft.paste_horiz (AlgebraicSpaces.isPullback_fiberProduct B S hS g q)) unramified
@@ -429,3 +431,4 @@ theorem isIso_universalThickeningConormalMap_baseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

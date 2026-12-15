@@ -44,12 +44,12 @@ attribute [local instance] HasDerivedCategory.standard
 
 variable {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
   [Algebra k kbar] (Λ : Type) [CommRing Λ] (M : ModuleCat.{u + 1} Λ)
 
 /-- The reduced closed complement of `X_k̄` in `X̄_k̄`. -/
 abbrev compactificationFieldBaseChangeComplement :
-    Scheme.IdealSheafData (pullback j.toBase (specAlgebraMap k kbar)) :=
+    Scheme.IdealSheafData (Limits.pullback j.toBase (specAlgebraMap k kbar)) :=
   Scheme.IdealSheafData.vanishingIdeal
     (⟨(Set.range (compactificationFieldBaseChangeImmersion f j kbar).base)ᶜ,
       (compactificationFieldBaseChangeImmersion f j kbar).isOpenEmbedding.isOpen_range
@@ -69,7 +69,7 @@ omit [Fintype k] [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [IsAlg
 /-- **`H⁰_c(X_k̄, M) = 0` for a constant sheaf `M`** as soon as every nonempty clopen subset of
 `X̄_k̄` meets the complement of `X_k̄`. -/
 theorem isZero_compactSupportFrobeniusCohomologyGroup_zero_constant
-    (hY : ∀ Z : Set ↥(pullback j.toBase (specAlgebraMap k kbar) : Scheme.{u}), IsClopen Z →
+    (hY : ∀ Z : Set ↥(Limits.pullback j.toBase (specAlgebraMap k kbar) : Scheme.{u}), IsClopen Z →
       Z.Nonempty → ∃ y ∈ Z, y ∉ Set.range (compactificationFieldBaseChangeImmersion f j kbar)) :
     IsZero (compactSupportFrobeniusCohomologyGroup.{u, 0} Λ f j kbar
       ⟨(CochainComplex.singleFunctor _ 0).obj
@@ -77,14 +77,14 @@ theorem isZero_compactSupportFrobeniusCohomologyGroup_zero_constant
         CochainComplex.plus_singleFunctor_obj _⟩ 0) := by
   let i := (compactificationFieldBaseChangeComplement f j kbar).subschemeι
   have hij := range_compactificationFieldBaseChangeImmersion_eq f j kbar
-  have hY' : ∀ Z : Set ↥(pullback j.toBase (specAlgebraMap k kbar) : Scheme.{u}), IsClopen Z →
+  have hY' : ∀ Z : Set ↥(Limits.pullback j.toBase (specAlgebraMap k kbar) : Scheme.{u}), IsClopen Z →
       Z.Nonempty → ∃ w, i w ∈ Z := by
     intro Z hZ hne
     obtain ⟨y, hyZ, hy⟩ := hY Z hZ hne
     obtain ⟨w, rfl⟩ : y ∈ Set.range i.base := by
       rwa [← compl_compl (Set.range i.base), ← hij]
     exact ⟨w, hyZ⟩
-  let MYb := (constantSheaf (pullback j.toBase (specAlgebraMap k kbar)).smallEtaleTopology
+  let MYb := (constantSheaf (Limits.pullback j.toBase (specAlgebraMap k kbar)).smallEtaleTopology
     (ModuleCat.{u + 1} Λ)).obj M
   let G := (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj (Over.mk j.toBase) kbar)).obj
     ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj
@@ -103,30 +103,30 @@ theorem isZero_compactSupportFrobeniusCohomologyGroup_zero_constant
           (etaleModuleInverseImageRestrictionIso.{u, 0} Λ
             (compactificationFieldBaseChangeImmersion f j kbar)).app MYb)
   have hG : IsZero
-      (G.obj.obj (op (smallEtaleIdObject (pullback j.toBase (specAlgebraMap k kbar))))) :=
+      (G.obj.obj (op (smallEtaleIdObject (Limits.pullback j.toBase (specAlgebraMap k kbar))))) :=
     (isZero_extensionByZero_constant_smallEtaleIdObject Λ M i
         (compactificationFieldBaseChangeImmersion f j kbar) hij hY').of_iso
       ((sheafToPresheaf _ _ ⋙ (CategoryTheory.evaluation _ _).obj
-        (op (smallEtaleIdObject (pullback j.toBase (specAlgebraMap k kbar))))).mapIso e)
+        (op (smallEtaleIdObject (Limits.pullback j.toBase (specAlgebraMap k kbar))))).mapIso e)
   refine IsZero.of_iso ?_ ((DerivedCategory.homologyFunctor _ ((0 : ℕ) : ℤ)).mapIso
     (compactSupportFrobeniusCohomologySingleIso f j kbar
       ((constantSheaf X.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj M)))
   refine isZero_homology_derivedDirectImageSections_of_subsingleton_sheafH Λ _ G 0 ?_
   have hs : Subsingleton
-      (((etaleModuleUnderlyingAbelian (pullback j.toBase (specAlgebraMap k kbar)) Λ).obj G).obj.obj
-        (op (smallEtaleIdObject (pullback j.toBase (specAlgebraMap k kbar))))) :=
+      (((etaleModuleUnderlyingAbelian (Limits.pullback j.toBase (specAlgebraMap k kbar)) Λ).obj G).obj.obj
+        (op (smallEtaleIdObject (Limits.pullback j.toBase (specAlgebraMap k kbar))))) :=
     have := ModuleCat.subsingleton_of_isZero hG
     ⟨fun a b => Subsingleton.elim
-      (α := G.obj.obj (op (smallEtaleIdObject (pullback j.toBase (specAlgebraMap k kbar))))) a b⟩
+      (α := G.obj.obj (op (smallEtaleIdObject (Limits.pullback j.toBase (specAlgebraMap k kbar))))) a b⟩
   exact @Equiv.subsingleton _ _
     (Sheaf.H.equiv₀ _
-      (isTerminalSmallEtaleIdObject (pullback j.toBase (specAlgebraMap k kbar)))).toEquiv hs
+      (isTerminalSmallEtaleIdObject (Limits.pullback j.toBase (specAlgebraMap k kbar)))).toEquiv hs
 
 section Cover
 
 variable {k : Type u} [Field k] {U Ub V : Scheme.{u}} {pU : U ⟶ Spec (.of k)}
   {pUb : Ub ⟶ Spec (.of k)} {jU : U ⟶ Ub} (hjU : jU ≫ pUb = pU) {f : V ⟶ U}
-  (C : CoverCompactification k pUb jU f) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
+  (C : AlgebraicGeometry.CoverCompactification k pUb jU f) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
   [Algebra k kbar] (Λ : Type) [CommRing Λ] (M : ModuleCat.{u + 1} Λ)
 
 omit [IsAlgClosed kbar] in
@@ -146,7 +146,7 @@ theorem isZero_compactSupportFrobeniusCohomologyGroup_zero_constant_of_isAffine 
     (smoothOfRelativeDimension_isStableUnderBaseChange 1).of_isPullback
       (IsPullback.of_hasPullback _ _) (inferInstanceAs (SmoothOfRelativeDimension 1 C.q))
   by_contra! hcon
-  exact hne.ne_empty (eq_empty_of_isClopen_of_subset_range_of_isAffine
+  exact hne.ne_empty (AlgebraicGeometry.eq_empty_of_isClopen_of_subset_range_of_isAffine
     (pullback.snd (C.compactification hjU).toBase (specAlgebraMap k kbar))
     (compactificationFieldBaseChangeImmersion (f ≫ pU) (C.compactification hjU) kbar) Z hZ hcon)
 

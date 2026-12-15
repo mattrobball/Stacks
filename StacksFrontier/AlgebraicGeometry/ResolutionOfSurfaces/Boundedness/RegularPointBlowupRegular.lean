@@ -29,22 +29,24 @@ This is the relative form of the regularity of the blowup of `Spec A` at the clo
 * [Stacks Project, Tag 0AGR](https://stacks.math.columbia.edu/tag/0AGR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The blowup of a locally Noetherian scheme with regular local rings at a closed point whose
 local ring has dimension two is a regular scheme. -/
 @[ega "IV 19.4.11" "(iii), special case"]
-theorem isRegular_blowUp_vanishingIdeal_of_forall_isRegularLocalRing {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (hreg : ∀ y : X, IsRegularLocalRing (X.presheaf.stalk y)) (w : X)
+theorem isRegular_blowUp_vanishingIdeal_of_forall_isRegularLocalRing {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (hreg : ∀ y : X, IsRegularLocalRing (X.presheaf.stalk y)) (w : X)
     (hw : IsClosed ({w} : Set X)) (hdim : ringKrullDim (X.presheaf.stalk w) = 2) :
-    IsRegular (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X))) :=
-  (isRegular_iff_regular_stalks _).mpr ⟨LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase _),
+    IsRegular (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X))) :=
+  (isRegular_iff_regular_stalks _).mpr ⟨AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase _),
     isRegularLocalRing_stalk_blowUp w hw hreg hdim _ rfl⟩
 
 /-- The blowup of a regular scheme at a closed point whose local ring is regular of dimension two
@@ -54,13 +56,14 @@ and `w` its closed point, is `AlgebraicGeometry.isRegular_blowUp_maximalIdeal`. 
 local ring is regular of dimension two is regular. The absolute statement, for Spec of a \
 two-dimensional regular local ring, is isRegular_blowUp_maximalIdeal",
   ega "IV 19.4.11" "(iii), special case"]
-theorem isRegular_blowUp_vanishingIdeal_of_isRegular {X : Scheme.{u}} (hX : IsRegular X) (w : X)
+theorem isRegular_blowUp_vanishingIdeal_of_isRegular {X : AlgebraicGeometry.Scheme.{u}} (hX : IsRegular X) (w : X)
     (hw : IsClosed ({w} : Set X)) (hdim : ringKrullDim (X.presheaf.stalk w) = 2) :
-    IsRegular (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X))) :=
+    IsRegular (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X))) :=
   have h := (isRegular_iff_regular_stalks X).mp hX
-  have : IsLocallyNoetherian X := h.1
+  have : AlgebraicGeometry.IsLocallyNoetherian X := h.1
   isRegular_blowUp_vanishingIdeal_of_forall_isRegularLocalRing h.2 w hw hdim
 
 end AlgebraicGeometry
 
 end
+end Stacks

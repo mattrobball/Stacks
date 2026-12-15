@@ -114,8 +114,8 @@ theorem lciGraphEquiv_symm_natural' {h' : MvPolynomial (Fin n) A}
     χ ((lciGraphEquiv e σ h f ψ a).symm (lciMk _ _ q)) =
       χ' ((lciGraphEquiv e σ h' f' ψ' a).symm (lciMk _ _ (MvPolynomial.map ε q))) := by
   subst hh
-  obtain rfl : (fun i ↦ MvPolynomial.map ε (f i)) = f' := funext hf
-  obtain rfl : (fun j ↦ MvPolynomial.map ε (ψ j)) = ψ' := funext hψ
+  obtain rfl : (fun i ↦ MvPolynomial.map ε (f i)) = f' := _root_.funext hf
+  obtain rfl : (fun j ↦ MvPolynomial.map ε (ψ j)) = ψ' := _root_.funext hψ
   exact lciGraphEquiv_symm_natural ε e σ h f ψ a χ χ' H q
 
 end Graph
@@ -174,7 +174,7 @@ theorem lciGlobalEquiv_symm_natural' {H' : MvPolynomial (Fin n) A}
     χ ((lciGlobalEquiv H f).symm (lciMk _ _ q)) =
       χ' ((lciGlobalEquiv H' f').symm (lciMk _ _ (MvPolynomial.map ε q))) := by
   subst hH
-  obtain rfl : (fun i ↦ MvPolynomial.map ε (f i)) = f' := funext hf
+  obtain rfl : (fun i ↦ MvPolynomial.map ε (f i)) = f' := _root_.funext hf
   exact lciGlobalEquiv_symm_natural ε H f χ χ' hχ q
 
 end Global

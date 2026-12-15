@@ -60,19 +60,19 @@ theorem stalkGeneratedBy_tfae [IsLocallyNoetherian X] (J : X.IdealSheafData) (x 
     List.TFAE
       [∃ (r : ℕ) (g : Fin r → X.presheaf.stalk x),
           stalkIdeal J x hx = Ideal.span (Set.range g) ∧
-            IsRegular (X.presheaf.stalk x) (List.ofFn g),
+            RingTheory.Sequence.IsRegular (X.presheaf.stalk x) (List.ofFn g),
         ∃ (r : ℕ) (g : Fin r → X.presheaf.stalk x),
           stalkIdeal J x hx = Ideal.span (Set.range g) ∧ Koszul.IsKoszulRegular g,
         ∃ (r : ℕ) (g : Fin r → X.presheaf.stalk x),
           stalkIdeal J x hx = Ideal.span (Set.range g) ∧ Koszul.IsH1Regular g,
         ∃ (r : ℕ) (g : Fin r → X.presheaf.stalk x),
           stalkIdeal J x hx = Ideal.span (Set.range g) ∧
-            IsQuasiRegular (X.presheaf.stalk x) (List.ofFn g)] := by
+            RingTheory.Sequence.IsQuasiRegular (X.presheaf.stalk x) (List.ofFn g)] := by
   have key : ∀ {r : ℕ} (g : Fin r → X.presheaf.stalk x),
       stalkIdeal J x hx = Ideal.span (Set.range g) →
       List.TFAE
-        [IsRegular (X.presheaf.stalk x) (List.ofFn g), Koszul.IsKoszulRegular g,
-          Koszul.IsH1Regular g, IsQuasiRegular (X.presheaf.stalk x) (List.ofFn g)] :=
+        [RingTheory.Sequence.IsRegular (X.presheaf.stalk x) (List.ofFn g), Koszul.IsKoszulRegular g,
+          Koszul.IsH1Regular g, RingTheory.Sequence.IsQuasiRegular (X.presheaf.stalk x) (List.ofFn g)] :=
     fun g hspan => (Koszul.regular_koszulRegular_h1Regular_quasiRegular_tfae
       (M := X.presheaf.stalk x) g
       (mem_maximalIdeal_of_span_eq_stalkIdeal J x hx hspan)).2

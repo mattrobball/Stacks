@@ -85,13 +85,13 @@ variable {C : ChowSituation.{u}}
 
 /-- Every point of a base as in section 42.63 has an integral open neighbourhood. -/
 theorem exists_isIntegral_opens (hS : IsDedekindChowBase C) (s : C.S) :
-    ∃ U : C.S.Opens, s ∈ U ∧ IsIntegral (U : Scheme.{u}) := by
+    ∃ U : C.S.Opens, s ∈ U ∧ AlgebraicGeometry.IsIntegral (U : Scheme.{u}) := by
   obtain ⟨U, hsU, hU, hded⟩ := hS.1 s
   have _ : Nonempty U := ⟨⟨s, hsU⟩⟩
   exact ⟨U, hsU, isIntegral_of_isOpenImmersion hU.isoSpec.hom⟩
 
 /-- The generic point of an integral open of the base specializes to every point of it. -/
-theorem genericPoint_specializes_of_isIntegral (U : C.S.Opens) [IsIntegral (U : Scheme.{u})]
+theorem genericPoint_specializes_of_isIntegral (U : C.S.Opens) [AlgebraicGeometry.IsIntegral (U : Scheme.{u})]
     {x : C.S} (hx : x ∈ U) : U.ι.base (genericPoint (U : Scheme.{u})) ⤳ x := by
   change _ ⤳ U.ι.base ⟨x, hx⟩
   exact ((genericPoint_spec (U : Scheme.{u})).specializes (Set.mem_univ _)).map U.ι.continuous
@@ -100,10 +100,10 @@ theorem genericPoint_specializes_of_isIntegral (U : C.S.Opens) [IsIntegral (U : 
 integral open neighbourhood. -/
 theorem exists_isIntegral_opens_eq_singleton (hS : IsDedekindChowBase C) {s : C.S}
     (hc : IsClosed ({s} : Set C.S)) (hg : s ∈ genericPoints C.S) :
-    ∃ U : C.S.Opens, (U : Set C.S) = {s} ∧ IsIntegral (U : Scheme.{u}) := by
+    ∃ U : C.S.Opens, (U : Set C.S) = {s} ∧ AlgebraicGeometry.IsIntegral (U : Scheme.{u}) := by
   obtain ⟨U, hsU, _⟩ := hS.exists_isIntegral_opens s
   have hη : U.ι.base (genericPoint (U : Scheme.{u})) = s :=
-    (mem_genericPoints_iff_forall_specializes_eq s).1 hg _
+    (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq s).1 hg _
       (genericPoint_specializes_of_isIntegral U hsU)
   refine ⟨U, Set.Subset.antisymm (fun x hx ↦ ?_) (Set.singleton_subset_iff.mpr hsU), ‹_›⟩
   have h := specializes_iff_mem_closure.mp (genericPoint_specializes_of_isIntegral U hx)
@@ -113,7 +113,7 @@ theorem exists_isIntegral_opens_eq_singleton (hS : IsDedekindChowBase C) {s : C.
 is closed and has no proper generalization. -/
 theorem mem_zeroDimensionalLocus_iff (hS : IsDedekindChowBase C) {s : C.S} :
     s ∈ zeroDimensionalLocus C ↔ IsClosed ({s} : Set C.S) ∧ s ∈ genericPoints C.S := by
-  refine ⟨fun h ↦ ⟨h.2, (mem_genericPoints_iff_forall_specializes_eq s).2 fun t hts ↦ ?_⟩,
+  refine ⟨fun h ↦ ⟨h.2, (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq s).2 fun t hts ↦ ?_⟩,
     fun h ↦ ?_⟩
   · exact (hts.mem_open h.1 rfl : t ∈ ({s} : Set C.S))
   · obtain ⟨U, hU, _⟩ := hS.exists_isIntegral_opens_eq_singleton h.1 h.2
@@ -229,7 +229,7 @@ private theorem schemeDeltaDimension_opens_ι_le_zero {C : ChowSituation.{u}}
 
 /-- Every point of `X ×_S S₀` lies over the zero-dimensional locus. -/
 private theorem fst_comp_base_mem_zeroDimensionalLocus {C : ChowSituation.{u}} {X : Scheme.{u}}
-    (sX : X ⟶ C.S) (x : (pullback sX (zeroDimensionalLocus C).ι : Scheme.{u})) :
+    (sX : X ⟶ C.S) (x : (Limits.pullback sX (zeroDimensionalLocus C).ι : Scheme.{u})) :
     (pullback.fst sX (zeroDimensionalLocus C).ι ≫ sX).base x ∈ zeroDimensionalLocus C := by
   rw [pullback.condition, Scheme.Hom.comp_apply]
   exact ((pullback.snd sX (zeroDimensionalLocus C).ι).base x).property
@@ -282,7 +282,7 @@ integral scheme `T` over the base whose generic point lies over the zero-dimensi
 theorem cap_fundamentalChowClass_eq_zero_of_mem_zeroDimensionalLocus (hS : IsDedekindChowBase C)
     (c : BivariantClass C G sX (𝟙 C.S) sX (Category.comp_id sX) p)
     (hc : bivariantCapZeroDimensionalLocus C G sX p c = 0)
-    {T : Scheme.{u}} (g : T ⟶ C.S) [LocallyOfFiniteType g] [IsIntegral T]
+    {T : Scheme.{u}} (g : T ⟶ C.S) [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral T]
     (hg : g.base (genericPoint T) ∈ zeroDimensionalLocus C) (k : ℤ) :
     c.cap g k (fundamentalChowClass C (g ≫ 𝟙 C.S) k) = 0 := by
   set s := g.base (genericPoint T) with hs
@@ -337,7 +337,7 @@ theorem chowGroupRestrict_bivariantCapBaseFundamentalClass_eq_zero (hS : IsDedek
     chowGroupRestrict C sX ((sX ⁻¹ᵁ zeroDimensionalLocus C).ι ≫ sX)
         (sX ⁻¹ᵁ zeroDimensionalLocus C).ι rfl (1 - p)
         (bivariantCapBaseFundamentalClass C G sX p c) = 0 := by
-  set e' : X ⟶ pullback sX (𝟙 C.S) := pullback.lift (𝟙 X) sX (by simp) with he'
+  set e' : X ⟶ Limits.pullback sX (𝟙 C.S) := pullback.lift (𝟙 X) sX (by simp) with he'
   have hee' : e' ≫ pullback.fst sX (𝟙 C.S) = 𝟙 X := pullback.lift_fst _ _ _
   have _ : IsIso e' := by
     have : IsIso (e' ≫ pullback.fst sX (𝟙 C.S)) := by
@@ -521,17 +521,17 @@ theorem exists_mem_centralOverBaseSubgroup_restrict_eq (hS : IsDedekindChowBase 
       exact ⟨P, hK _ hP, hPy⟩
     · set Zs := fun j ↦ (integralComponentAt (y j)).subscheme with hZs
       set v : ∀ j, Zs j ⟶ X := fun j ↦ (integralComponentAt (y j)).subschemeι with hv
-      have _ : ∀ j, IsIntegral (Zs j) := fun j ↦ isIntegral_integralComponentAt _
-      have _ : IsProper (Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite Zs v hlf
+      have _ : ∀ j, AlgebraicGeometry.IsIntegral (Zs j) := fun j ↦ isIntegral_integralComponentAt _
+      have _ : IsProper (Limits.Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite Zs v hlf
       have hπ : ∀ j, (v j).base (genericPoint (Zs j)) = y j := fun j ↦
         genericPointOf_integralComponentAt _
-      refine ⟨properPushforward C (Sigma.desc v ≫ sX) sX (Sigma.desc v) rfl (1 - p)
+      refine ⟨properPushforward C (Limits.Sigma.desc v ≫ sX) sX (Limits.Sigma.desc v) rfl (1 - p)
         (fundamentalCycle C _ (1 - p)), ⟨0, ⟨0, zero_mem _, map_zero _⟩, ?_⟩,
         fun x ↦ properPushforward_fundamentalCycle_sigma_apply C sX Zs v y hπ (1 - p) hδ x⟩
       rw [map_zero, hres, chowGroupRestrict_mk]
       have h0 : cycleGroupRestrict C sX ((sX ⁻¹ᵁ hS.positiveDimensionalLocus).ι ≫ sX)
           (sX ⁻¹ᵁ hS.positiveDimensionalLocus).ι rfl (1 - p)
-          (properPushforward C (Sigma.desc v ≫ sX) sX (Sigma.desc v) rfl (1 - p)
+          (properPushforward C (Limits.Sigma.desc v ≫ sX) sX (Limits.Sigma.desc v) rfl (1 - p)
             (fundamentalCycle C _ (1 - p))) = 0 := by
         refine Subtype.ext (Function.locallyFinsuppWithin.ext fun x ↦ ?_)
         rw [cycleGroupRestrict_apply,
@@ -562,7 +562,7 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFin
 zero-dimensional locus. Then the cycle `∑_j [y_j]` is `d ∩ [S₀]₀` for a central class
 `d ∈ A^{-r}(X → S)` with `d ∩ [S]₁ = 0`. -/
 theorem exists_cycle_mem_bivariantCapZeroDimensionalLocus_of_sigma (hS : IsDedekindChowBase C)
-    {J : Type u} (y : J → (pullback sX (zeroDimensionalLocus C).ι : Scheme.{u}))
+    {J : Type u} (y : J → (Limits.pullback sX (zeroDimensionalLocus C).ι : Scheme.{u}))
     (hlf : LocallyFinite fun j ↦ Set.range (integralComponentAt (y j)).subschemeι) (r : ℕ)
     (hδ : ∀ j, relativeDimension C.dimensionFunction
       (pullback.fst sX (zeroDimensionalLocus C).ι ≫ sX) (y j) = 0 - -(r : ℤ)) :
@@ -575,17 +575,17 @@ theorem exists_cycle_mem_bivariantCapZeroDimensionalLocus_of_sigma (hS : IsDedek
         ∀ x, P.val x = ∑ᶠ j ∈ y ⁻¹' {x}, (1 : ℤ) := by
   have _ := hS.isClosedImmersion_zeroDimensionalLocus_ι
   set Zs := fun j ↦ (integralComponentAt (y j)).subscheme with hZs
-  set v : ∀ j, Zs j ⟶ pullback sX (zeroDimensionalLocus C).ι :=
+  set v : ∀ j, Zs j ⟶ Limits.pullback sX (zeroDimensionalLocus C).ι :=
     fun j ↦ (integralComponentAt (y j)).subschemeι with hv
-  have _ : ∀ j, IsIntegral (Zs j) := fun j ↦ isIntegral_integralComponentAt _
-  have _ : IsProper (Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite Zs v hlf
+  have _ : ∀ j, AlgebraicGeometry.IsIntegral (Zs j) := fun j ↦ isIntegral_integralComponentAt _
+  have _ : IsProper (Limits.Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite Zs v hlf
   have hπ : ∀ j, (v j).base (genericPoint (Zs j)) = y j := fun j ↦
     genericPointOf_integralComponentAt _
   have hpt := fst_comp_base_mem_zeroDimensionalLocus sX
   have hgen : ∀ j, (pullback.fst sX (zeroDimensionalLocus C).ι ≫ sX).base (y j) ∈
       genericPoints C.S := fun j ↦ ((hS.mem_zeroDimensionalLocus_iff).1 (hpt _)).2
   obtain ⟨g, hg⟩ : ∃ g : (∐ Zs : Scheme.{u}) ⟶ X,
-      g = Sigma.desc v ≫ pullback.fst sX (zeroDimensionalLocus C).ι := ⟨_, rfl⟩
+      g = Limits.Sigma.desc v ≫ pullback.fst sX (zeroDimensionalLocus C).ι := ⟨_, rfl⟩
   have _ : IsProper g := by
     rw [hg]
     infer_instance
@@ -597,7 +597,7 @@ theorem exists_cycle_mem_bivariantCapZeroDimensionalLocus_of_sigma (hS : IsDedek
     refine hS.flat_of_mem_genericPoints _ ?_
     rw [Scheme.Hom.comp_apply, subschemeι_genericPoint_integralComponentAt]
     exact hgen j
-  have hdesc : g ≫ sX = Sigma.desc fun j ↦
+  have hdesc : g ≫ sX = Limits.Sigma.desc fun j ↦
       v j ≫ (pullback.fst sX (zeroDimensionalLocus C).ι ≫ sX) :=
     Sigma.hom_ext _ _ fun j ↦ by rw [hιj, Sigma.ι_comp_desc]
   have _ : Flat (g ≫ sX) := by
@@ -656,9 +656,9 @@ theorem exists_cycle_mem_bivariantCapZeroDimensionalLocus_of_sigma (hS : IsDedek
     rw [Subsingleton.elim (fundamentalChowClass C (g ≫ sX) (1 - -(r : ℤ))) 0, map_zero]
   have hS0 := schemeDeltaDimension_opens_ι_le_zero hS (le_refl (zeroDimensionalLocus C))
   have _ : IsIso (pullback.fst (g ≫ sX) (zeroDimensionalLocus C).ι) :=
-    isIso_pullbackFst_of_comp_eq _ _ (Sigma.desc v ≫ pullback.snd sX _) (by
+    isIso_pullbackFst_of_comp_eq _ _ (Limits.Sigma.desc v ≫ pullback.snd sX _) (by
       rw [hg, Category.assoc, Category.assoc, ← pullback.condition])
-  have hcomp : pullback.fst (g ≫ sX) (zeroDimensionalLocus C).ι ≫ Sigma.desc v =
+  have hcomp : pullback.fst (g ≫ sX) (zeroDimensionalLocus C).ι ≫ Limits.Sigma.desc v =
       bivariantPushforwardBaseChange g sX (zeroDimensionalLocus C).ι := by
     refine pullback.hom_ext ?_ ?_
     · rw [bivariantPushforwardBaseChange_fst, Category.assoc, ← hg]
@@ -667,12 +667,12 @@ theorem exists_cycle_mem_bivariantCapZeroDimensionalLocus_of_sigma (hS : IsDedek
       rw [← pullback.condition, Category.assoc, Category.assoc, ← pullback.condition, hg]
       simp only [Category.assoc]
   have hu : pullback.fst (g ≫ sX) (zeroDimensionalLocus C).ι ≫
-      (Sigma.desc v ≫ (pullback.fst sX (zeroDimensionalLocus C).ι ≫ sX)) =
+      (Limits.Sigma.desc v ≫ (pullback.fst sX (zeroDimensionalLocus C).ι ≫ sX)) =
       pullback.fst (g ≫ sX) (zeroDimensionalLocus C).ι ≫ (g ≫ sX) := by
     rw [hg]
     simp only [Category.assoc]
-  refine ⟨properPushforward C (Sigma.desc v ≫ (pullback.fst sX (zeroDimensionalLocus C).ι ≫ sX))
-    _ (Sigma.desc v) rfl (0 - -(r : ℤ)) (fundamentalCycle C _ (0 - -(r : ℤ))),
+  refine ⟨properPushforward C (Limits.Sigma.desc v ≫ (pullback.fst sX (zeroDimensionalLocus C).ι ≫ sX))
+    _ (Limits.Sigma.desc v) rfl (0 - -(r : ℤ)) (fundamentalCycle C _ (0 - -(r : ℤ))),
     ⟨d, ⟨hdc, hd1⟩, ?_⟩, fun x ↦ properPushforward_fundamentalCycle_sigma_apply C _ Zs v y hπ _
       hδ x⟩
   rw [bivariantCapZeroDimensionalLocus_apply, hd,
@@ -680,8 +680,8 @@ theorem exists_cycle_mem_bivariantCapZeroDimensionalLocus_of_sigma (hS : IsDedek
     bivariantProperPushforwardCap_apply,
     hξφ.cap_fundamentalChowClass (zeroDimensionalLocus C).ι 0 hS0,
     properChowPushforward_comp_apply C _
-      (Sigma.desc v ≫ (pullback.fst sX (zeroDimensionalLocus C).ι ≫ sX)) _
-      (pullback.fst (g ≫ sX) (zeroDimensionalLocus C).ι) (Sigma.desc v) _ hcomp hu rfl _ _
+      (Limits.Sigma.desc v ≫ (pullback.fst sX (zeroDimensionalLocus C).ι ≫ sX)) _
+      (pullback.fst (g ≫ sX) (zeroDimensionalLocus C).ι) (Limits.Sigma.desc v) _ hcomp hu rfl _ _
       (properPushforwardDescends C _ _ _ _ _) (properPushforwardDescends C _ _ _ _ _),
     properChowPushforward_eq_chowPushforwardOfIso C _ _
       (pullback.fst (g ≫ sX) (zeroDimensionalLocus C).ι) hu,
@@ -727,7 +727,7 @@ theorem exists_mem_centralOverBaseSubgroup_bivariantCapZeroDimensionalLocus_eq
               ℤ) then (M ⟨x, h⟩ : ℤ) else 0 := by
     intro M
     let y : (Σ i : ↥(Function.support (a.val : _ → ℤ)), Fin (M i)) →
-        (pullback sX (zeroDimensionalLocus C).ι : Scheme.{u}) := fun j ↦ j.1.val
+        (Limits.pullback sX (zeroDimensionalLocus C).ι : Scheme.{u}) := fun j ↦ j.1.val
     have hlf : LocallyFinite fun j ↦ Set.range (integralComponentAt (y j)).subschemeι :=
       locallyFinite_sigma_fst (locallyFinite_range_subschemeι_support C _ _ a)
     obtain ⟨P, hP, hPy⟩ := exists_cycle_mem_bivariantCapZeroDimensionalLocus_of_sigma C sX hS y hlf

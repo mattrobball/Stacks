@@ -67,193 +67,193 @@ variable {R : Type u} [CommRing R] {X Y : ℕᵒᵖ ⥤ ModuleCat.{u} R} (f : X 
 
 /-- The kernels of a map of inverse systems of modules are *pro-zero* when every element of the
 kernel at a sufficiently high level dies at a given level. -/
-public def KernelsProZero : Prop :=
-  ∀ n : ℕ, ∃ m, ∃ h : n ≤ m, ∀ x, f.app (op m) x = 0 → tr X h x = 0
+public def _root_.Stacks.InverseSequence.ProIso.KernelsProZero : Prop :=
+  ∀ n : ℕ, ∃ m, ∃ h : n ≤ m, ∀ x, f.app (op m) x = 0 → Stacks.InverseSequence.tr X h x = 0
 
 /-- The cokernels of a map of inverse systems of modules are *pro-zero* when the image of a
 sufficiently high level lies in the image of the map at a given level. -/
-public def CokernelsProZero : Prop :=
-  ∀ n : ℕ, ∃ m, ∃ h : n ≤ m, ∀ y, ∃ x, f.app (op n) x = tr Y h y
+public def _root_.Stacks.InverseSequence.ProIso.CokernelsProZero : Prop :=
+  ∀ n : ℕ, ∃ m, ∃ h : n ≤ m, ∀ y, ∃ x, f.app (op n) x = Stacks.InverseSequence.tr Y h y
 
 variable {f}
 
 /-- A map of inverse systems commutes with the transition maps. -/
-theorem app_tr (f : X ⟶ Y) {n m : ℕ} (h : n ≤ m) (x : X.obj (op m)) :
-    f.app (op n) (tr X h x) = tr Y h (f.app (op m) x) := by
-  rw [← ConcreteCategory.comp_apply, ← ConcreteCategory.comp_apply, tr, tr, f.naturality]
+theorem _root_.Stacks.InverseSequence.ProIso.app_tr (f : X ⟶ Y) {n m : ℕ} (h : n ≤ m) (x : X.obj (op m)) :
+    f.app (op n) (Stacks.InverseSequence.tr X h x) = Stacks.InverseSequence.tr Y h (f.app (op m) x) := by
+  rw [← ConcreteCategory.comp_apply, ← ConcreteCategory.comp_apply, Stacks.InverseSequence.tr, Stacks.InverseSequence.tr, f.naturality]
 
 /-- The composite of two transition maps is the transition map. -/
-theorem tr_tr (Z : ℕᵒᵖ ⥤ ModuleCat.{u} R) {k n m : ℕ} (h : k ≤ n)
-    (h' : n ≤ m) (x : Z.obj (op m)) : tr Z h (tr Z h' x) = tr Z (h.trans h') x := by
-  rw [← ConcreteCategory.comp_apply, ProIso.tr_trans]
+theorem _root_.Stacks.InverseSequence.ProIso.tr_tr (Z : ℕᵒᵖ ⥤ ModuleCat.{u} R) {k n m : ℕ} (h : k ≤ n)
+    (h' : n ≤ m) (x : Z.obj (op m)) : Stacks.InverseSequence.tr Z h (Stacks.InverseSequence.tr Z h' x) = Stacks.InverseSequence.tr Z (h.trans h') x := by
+  rw [← ConcreteCategory.comp_apply, Stacks.InverseSequence.ProIso.tr_trans]
 
 /-- If the kernel of `f` at level `m` dies at level `n`, so does the kernel at any level
 `m' ≥ m`. -/
-theorem kernelsProZero_mono {n m m' : ℕ} (h : n ≤ m) (hm' : m ≤ m')
-    (hm : ∀ x, f.app (op m) x = 0 → tr X h x = 0) :
-    ∀ x, f.app (op m') x = 0 → tr X (h.trans hm') x = 0 := fun x hx => by
-  rw [← tr_tr X h hm']
-  exact hm _ (by rw [app_tr, hx, map_zero])
+theorem _root_.Stacks.InverseSequence.ProIso.kernelsProZero_mono {n m m' : ℕ} (h : n ≤ m) (hm' : m ≤ m')
+    (hm : ∀ x, f.app (op m) x = 0 → Stacks.InverseSequence.tr X h x = 0) :
+    ∀ x, f.app (op m') x = 0 → Stacks.InverseSequence.tr X (h.trans hm') x = 0 := fun x hx => by
+  rw [← Stacks.InverseSequence.ProIso.tr_tr X h hm']
+  exact hm _ (by rw [Stacks.InverseSequence.ProIso.app_tr, hx, map_zero])
 
 /-- If the image of level `m` of `Y` at level `n` lies in the image of `f`, so does the image of
 any level `m' ≥ m`. -/
-theorem cokernelsProZero_mono {n m m' : ℕ} (h : n ≤ m) (hm' : m ≤ m')
-    (hm : ∀ y, ∃ x, f.app (op n) x = tr Y h y) :
-    ∀ y, ∃ x, f.app (op n) x = tr Y (h.trans hm') y := fun y =>
-  (hm (tr Y hm' y)).imp fun _ hx => hx.trans (tr_tr Y h hm' y)
+theorem _root_.Stacks.InverseSequence.ProIso.cokernelsProZero_mono {n m m' : ℕ} (h : n ≤ m) (hm' : m ≤ m')
+    (hm : ∀ y, ∃ x, f.app (op n) x = Stacks.InverseSequence.tr Y h y) :
+    ∀ y, ∃ x, f.app (op n) x = Stacks.InverseSequence.tr Y (h.trans hm') y := fun y =>
+  (hm (Stacks.InverseSequence.tr Y hm' y)).imp fun _ hx => hx.trans (Stacks.InverseSequence.ProIso.tr_tr Y h hm' y)
 
 /-- The function `n ↦ max (b 0, …, b n, n)`, a monotone function dominating both `b` and the
 identity. -/
-def monotoneBound (b : ℕ → ℕ) (n : ℕ) : ℕ := (Finset.range (n + 1)).sup b ⊔ n
+def _root_.Stacks.InverseSequence.ProIso.monotoneBound (b : ℕ → ℕ) (n : ℕ) : ℕ := (Finset.range (n + 1)).sup b ⊔ n
 
 /-- `monotoneBound b` dominates `b`. -/
-theorem le_monotoneBound (b : ℕ → ℕ) (n : ℕ) : b n ≤ monotoneBound b n :=
+theorem _root_.Stacks.InverseSequence.ProIso.le_monotoneBound (b : ℕ → ℕ) (n : ℕ) : b n ≤ Stacks.InverseSequence.ProIso.monotoneBound b n :=
   le_sup_of_le_left (Finset.le_sup (Finset.mem_range.mpr (Nat.lt_succ_self n)))
 
 /-- `monotoneBound b` dominates the identity. -/
-theorem self_le_monotoneBound (b : ℕ → ℕ) (n : ℕ) : n ≤ monotoneBound b n := le_sup_right
+theorem _root_.Stacks.InverseSequence.ProIso.self_le_monotoneBound (b : ℕ → ℕ) (n : ℕ) : n ≤ Stacks.InverseSequence.ProIso.monotoneBound b n := le_sup_right
 
 /-- `monotoneBound b` is monotone. -/
-theorem monotone_monotoneBound (b : ℕ → ℕ) : Monotone (monotoneBound b) := fun _ _ h =>
+theorem _root_.Stacks.InverseSequence.ProIso.monotone_monotoneBound (b : ℕ → ℕ) : Monotone (Stacks.InverseSequence.ProIso.monotoneBound b) := fun _ _ h =>
   sup_le_sup (Finset.sup_mono (Finset.range_mono (Nat.succ_le_succ h))) h
 
-variable (hk : KernelsProZero f) (hc : CokernelsProZero f)
+variable (hk : Stacks.InverseSequence.ProIso.KernelsProZero f) (hc : Stacks.InverseSequence.ProIso.CokernelsProZero f)
 
 /-- A monotone choice of level, for each `n`, whose kernel under `f` dies at level `n`. -/
-def kerBound (n : ℕ) : ℕ := monotoneBound (fun n => (hk n).choose) n
+def _root_.Stacks.InverseSequence.ProIso.kerBound (n : ℕ) : ℕ := Stacks.InverseSequence.ProIso.monotoneBound (fun n => (hk n).choose) n
 
 /-- `kerBound hk n` is at least `n`. -/
-theorem le_kerBound (n : ℕ) : n ≤ kerBound hk n := self_le_monotoneBound _ n
+theorem _root_.Stacks.InverseSequence.ProIso.le_kerBound (n : ℕ) : n ≤ Stacks.InverseSequence.ProIso.kerBound hk n := Stacks.InverseSequence.ProIso.self_le_monotoneBound _ n
 
 /-- The kernel of `f` at level `kerBound hk n` dies at level `n`. -/
-theorem kerBound_spec (n : ℕ) :
-    ∀ x, f.app (op (kerBound hk n)) x = 0 → tr X (le_kerBound hk n) x = 0 :=
-  kernelsProZero_mono (hk n).choose_spec.choose (le_monotoneBound (fun n => (hk n).choose) n)
+theorem _root_.Stacks.InverseSequence.ProIso.kerBound_spec (n : ℕ) :
+    ∀ x, f.app (op (Stacks.InverseSequence.ProIso.kerBound hk n)) x = 0 → Stacks.InverseSequence.tr X (Stacks.InverseSequence.ProIso.le_kerBound hk n) x = 0 :=
+  Stacks.InverseSequence.ProIso.kernelsProZero_mono (hk n).choose_spec.choose (Stacks.InverseSequence.ProIso.le_monotoneBound (fun n => (hk n).choose) n)
     (hk n).choose_spec.choose_spec
 
 /-- A monotone choice of level, for each `n`, whose image at level `n` lies in the image of
 `f`. -/
-def cokBound (n : ℕ) : ℕ := monotoneBound (fun n => (hc n).choose) n
+def _root_.Stacks.InverseSequence.ProIso.cokBound (n : ℕ) : ℕ := Stacks.InverseSequence.ProIso.monotoneBound (fun n => (hc n).choose) n
 
 /-- `cokBound hc n` is at least `n`. -/
-theorem le_cokBound (n : ℕ) : n ≤ cokBound hc n := self_le_monotoneBound _ n
+theorem _root_.Stacks.InverseSequence.ProIso.le_cokBound (n : ℕ) : n ≤ Stacks.InverseSequence.ProIso.cokBound hc n := Stacks.InverseSequence.ProIso.self_le_monotoneBound _ n
 
 /-- The image of level `cokBound hc n` of `Y` at level `n` lies in the image of `f`. -/
-theorem cokBound_spec (n : ℕ) :
-    ∀ y, ∃ x, f.app (op n) x = tr Y (le_cokBound hc n) y :=
-  cokernelsProZero_mono (hc n).choose_spec.choose (le_monotoneBound (fun n => (hc n).choose) n)
+theorem _root_.Stacks.InverseSequence.ProIso.cokBound_spec (n : ℕ) :
+    ∀ y, ∃ x, f.app (op n) x = Stacks.InverseSequence.tr Y (Stacks.InverseSequence.ProIso.le_cokBound hc n) y :=
+  Stacks.InverseSequence.ProIso.cokernelsProZero_mono (hc n).choose_spec.choose (Stacks.InverseSequence.ProIso.le_monotoneBound (fun n => (hc n).choose) n)
     (hc n).choose_spec.choose_spec
 
 /-- The level `cokBound hc (kerBound hk n)`, the source level of the inverse map to level `n`. -/
-abbrev invLevel (n : ℕ) : ℕ := cokBound hc (kerBound hk n)
+abbrev _root_.Stacks.InverseSequence.ProIso.invLevel (n : ℕ) : ℕ := Stacks.InverseSequence.ProIso.cokBound hc (Stacks.InverseSequence.ProIso.kerBound hk n)
 
 /-- `invLevel hk hc n` is at least `n`. -/
-theorem le_invLevel (n : ℕ) : n ≤ invLevel hk hc n :=
-  (le_kerBound hk n).trans (le_cokBound hc _)
+theorem _root_.Stacks.InverseSequence.ProIso.le_invLevel (n : ℕ) : n ≤ Stacks.InverseSequence.ProIso.invLevel hk hc n :=
+  (Stacks.InverseSequence.ProIso.le_kerBound hk n).trans (Stacks.InverseSequence.ProIso.le_cokBound hc _)
 
 /-- `invLevel hk hc` is monotone. -/
-theorem monotone_invLevel : Monotone (invLevel hk hc) :=
-  (monotone_monotoneBound _).comp (monotone_monotoneBound _)
+theorem _root_.Stacks.InverseSequence.ProIso.monotone_invLevel : Monotone (Stacks.InverseSequence.ProIso.invLevel hk hc) :=
+  (Stacks.InverseSequence.ProIso.monotone_monotoneBound _).comp (Stacks.InverseSequence.ProIso.monotone_monotoneBound _)
 
 /-- The image of an element of `Y` at level `invLevel hk hc n` in level `kerBound hk n` lies in
 the range of `f`. -/
-theorem invMap_range (n : ℕ) (y : Y.obj (op (invLevel hk hc n))) :
-    (tr Y (le_cokBound hc (kerBound hk n))).hom y ∈
-      LinearMap.range (f.app (op (kerBound hk n))).hom := by
-  obtain ⟨x, hx⟩ := cokBound_spec hc (kerBound hk n) y
+theorem _root_.Stacks.InverseSequence.ProIso.invMap_range (n : ℕ) (y : Y.obj (op (Stacks.InverseSequence.ProIso.invLevel hk hc n))) :
+    (Stacks.InverseSequence.tr Y (Stacks.InverseSequence.ProIso.le_cokBound hc (Stacks.InverseSequence.ProIso.kerBound hk n))).hom y ∈
+      LinearMap.range (f.app (op (Stacks.InverseSequence.ProIso.kerBound hk n))).hom := by
+  obtain ⟨x, hx⟩ := Stacks.InverseSequence.ProIso.cokBound_spec hc (Stacks.InverseSequence.ProIso.kerBound hk n) y
   exact ⟨x, hx⟩
 
 /-- The kernel of `f` at level `kerBound hk n` lies in the kernel of the transition map to level
 `n`. -/
-theorem invMap_ker (n : ℕ) :
-    LinearMap.ker (f.app (op (kerBound hk n))).hom ≤
-      LinearMap.ker (tr X (le_kerBound hk n)).hom :=
-  fun x hx => kerBound_spec hk n x hx
+theorem _root_.Stacks.InverseSequence.ProIso.invMap_ker (n : ℕ) :
+    LinearMap.ker (f.app (op (Stacks.InverseSequence.ProIso.kerBound hk n))).hom ≤
+      LinearMap.ker (Stacks.InverseSequence.tr X (Stacks.InverseSequence.ProIso.le_kerBound hk n)).hom :=
+  fun x hx => Stacks.InverseSequence.ProIso.kerBound_spec hk n x hx
 
 /-- The linear map `Y_{β n} → X_n` inverting `f` up to refinement: lift the image of `y` at the
 kernel level through `f`, then drop to level `n`. -/
-def invMapLinear (n : ℕ) : Y.obj (op (invLevel hk hc n)) →ₗ[R] X.obj (op n) :=
-  ((LinearMap.ker (f.app (op (kerBound hk n))).hom).liftQ (tr X (le_kerBound hk n)).hom
-      (invMap_ker hk n)).comp
-    ((LinearMap.quotKerEquivRange (f.app (op (kerBound hk n))).hom).symm.toLinearMap.comp
-      ((tr Y (le_cokBound hc (kerBound hk n))).hom.codRestrict _ (invMap_range hk hc n)))
+def _root_.Stacks.InverseSequence.ProIso.invMapLinear (n : ℕ) : Y.obj (op (Stacks.InverseSequence.ProIso.invLevel hk hc n)) →ₗ[R] X.obj (op n) :=
+  ((LinearMap.ker (f.app (op (Stacks.InverseSequence.ProIso.kerBound hk n))).hom).liftQ (Stacks.InverseSequence.tr X (Stacks.InverseSequence.ProIso.le_kerBound hk n)).hom
+      (Stacks.InverseSequence.ProIso.invMap_ker hk n)).comp
+    ((LinearMap.quotKerEquivRange (f.app (op (Stacks.InverseSequence.ProIso.kerBound hk n))).hom).symm.toLinearMap.comp
+      ((Stacks.InverseSequence.tr Y (Stacks.InverseSequence.ProIso.le_cokBound hc (Stacks.InverseSequence.ProIso.kerBound hk n))).hom.codRestrict _ (Stacks.InverseSequence.ProIso.invMap_range hk hc n)))
 
 /-- The map `Y_{β n} → X_n` inverting `f` up to refinement. -/
-def invMap (n : ℕ) : Y.obj (op (invLevel hk hc n)) ⟶ X.obj (op n) :=
-  ModuleCat.ofHom (invMapLinear hk hc n)
+def _root_.Stacks.InverseSequence.ProIso.invMap (n : ℕ) : Y.obj (op (Stacks.InverseSequence.ProIso.invLevel hk hc n)) ⟶ X.obj (op n) :=
+  ModuleCat.ofHom (Stacks.InverseSequence.ProIso.invMapLinear hk hc n)
 
 /-- `invMap hk hc n y` is the image at level `n` of any `x` with `f x` equal to the image of `y`
 at level `kerBound hk n`. -/
-theorem invMap_eq (n : ℕ) (y : Y.obj (op (invLevel hk hc n))) (x : X.obj (op (kerBound hk n)))
-    (hx : f.app (op (kerBound hk n)) x = tr Y (le_cokBound hc _) y) :
-    invMap hk hc n y = tr X (le_kerBound hk n) x := by
-  set e := LinearMap.quotKerEquivRange (f.app (op (kerBound hk n))).hom
-  have he : e.symm ((tr Y (le_cokBound hc (kerBound hk n))).hom.codRestrict _
-      (invMap_range hk hc n) y) = Submodule.Quotient.mk x := by
+theorem _root_.Stacks.InverseSequence.ProIso.invMap_eq (n : ℕ) (y : Y.obj (op (Stacks.InverseSequence.ProIso.invLevel hk hc n))) (x : X.obj (op (Stacks.InverseSequence.ProIso.kerBound hk n)))
+    (hx : f.app (op (Stacks.InverseSequence.ProIso.kerBound hk n)) x = Stacks.InverseSequence.tr Y (Stacks.InverseSequence.ProIso.le_cokBound hc _) y) :
+    Stacks.InverseSequence.ProIso.invMap hk hc n y = Stacks.InverseSequence.tr X (Stacks.InverseSequence.ProIso.le_kerBound hk n) x := by
+  set e := LinearMap.quotKerEquivRange (f.app (op (Stacks.InverseSequence.ProIso.kerBound hk n))).hom
+  have he : e.symm ((Stacks.InverseSequence.tr Y (Stacks.InverseSequence.ProIso.le_cokBound hc (Stacks.InverseSequence.ProIso.kerBound hk n))).hom.codRestrict _
+      (Stacks.InverseSequence.ProIso.invMap_range hk hc n) y) = Submodule.Quotient.mk x := by
     apply e.injective
     rw [LinearEquiv.apply_symm_apply]
     ext
     simp only [e, LinearMap.quotKerEquivRange_apply_mk, LinearMap.codRestrict_apply]
     exact hx.symm
-  have key : invMapLinear hk hc n y =
-      (LinearMap.ker (f.app (op (kerBound hk n))).hom).liftQ (tr X (le_kerBound hk n)).hom
-        (invMap_ker hk n) (e.symm ((tr Y (le_cokBound hc (kerBound hk n))).hom.codRestrict _
-          (invMap_range hk hc n) y)) := rfl
-  change invMapLinear hk hc n y = _
+  have key : Stacks.InverseSequence.ProIso.invMapLinear hk hc n y =
+      (LinearMap.ker (f.app (op (Stacks.InverseSequence.ProIso.kerBound hk n))).hom).liftQ (Stacks.InverseSequence.tr X (Stacks.InverseSequence.ProIso.le_kerBound hk n)).hom
+        (Stacks.InverseSequence.ProIso.invMap_ker hk n) (e.symm ((Stacks.InverseSequence.tr Y (Stacks.InverseSequence.ProIso.le_cokBound hc (Stacks.InverseSequence.ProIso.kerBound hk n))).hom.codRestrict _
+          (Stacks.InverseSequence.ProIso.invMap_range hk hc n) y)) := rfl
+  change Stacks.InverseSequence.ProIso.invMapLinear hk hc n y = _
   rw [key, he]
   rfl
 
 /-- **A map of inverse systems of modules with pro-zero kernels and cokernels is a
 pro-isomorphism.** The pro-isomorphism goes from the target to the source; its backward maps are
 the components of `f`. -/
-public def ofProZero : ProIso Y X where
-  α := invLevel hk hc
+public def _root_.Stacks.InverseSequence.ProIso.ofProZero : Stacks.InverseSequence.ProIso Y X where
+  α := Stacks.InverseSequence.ProIso.invLevel hk hc
   β := id
-  αmono := monotone_invLevel hk hc
+  αmono := Stacks.InverseSequence.ProIso.monotone_invLevel hk hc
   βmono := monotone_id
-  αle := le_invLevel hk hc
+  αle := Stacks.InverseSequence.ProIso.le_invLevel hk hc
   βle := fun _ => le_rfl
-  φ := invMap hk hc
+  φ := Stacks.InverseSequence.ProIso.invMap hk hc
   ψ := fun n => f.app (op n)
   φnat := by
     intro m m' h
     ext y
-    obtain ⟨x', hx'⟩ := cokBound_spec hc (kerBound hk m') y
-    obtain ⟨x, hx⟩ := cokBound_spec hc (kerBound hk m) (tr Y (monotone_invLevel hk hc h) y)
-    change invMap hk hc m (tr Y _ y) = tr X h (invMap hk hc m' y)
-    rw [invMap_eq hk hc m _ x hx, invMap_eq hk hc m' y x' hx']
-    have hkm : kerBound hk m ≤ kerBound hk m' := monotone_monotoneBound _ h
-    have hzero : f.app (op (kerBound hk m)) (x - tr X hkm x') = 0 := by
-      rw [map_sub, hx, app_tr, hx', tr_tr, tr_tr, sub_self]
-    have := kerBound_spec hk m _ hzero
+    obtain ⟨x', hx'⟩ := Stacks.InverseSequence.ProIso.cokBound_spec hc (Stacks.InverseSequence.ProIso.kerBound hk m') y
+    obtain ⟨x, hx⟩ := Stacks.InverseSequence.ProIso.cokBound_spec hc (Stacks.InverseSequence.ProIso.kerBound hk m) (Stacks.InverseSequence.tr Y (Stacks.InverseSequence.ProIso.monotone_invLevel hk hc h) y)
+    change Stacks.InverseSequence.ProIso.invMap hk hc m (Stacks.InverseSequence.tr Y _ y) = Stacks.InverseSequence.tr X h (Stacks.InverseSequence.ProIso.invMap hk hc m' y)
+    rw [Stacks.InverseSequence.ProIso.invMap_eq hk hc m _ x hx, Stacks.InverseSequence.ProIso.invMap_eq hk hc m' y x' hx']
+    have hkm : Stacks.InverseSequence.ProIso.kerBound hk m ≤ Stacks.InverseSequence.ProIso.kerBound hk m' := Stacks.InverseSequence.ProIso.monotone_monotoneBound _ h
+    have hzero : f.app (op (Stacks.InverseSequence.ProIso.kerBound hk m)) (x - Stacks.InverseSequence.tr X hkm x') = 0 := by
+      rw [map_sub, hx, Stacks.InverseSequence.ProIso.app_tr, hx', Stacks.InverseSequence.ProIso.tr_tr, Stacks.InverseSequence.ProIso.tr_tr, sub_self]
+    have := Stacks.InverseSequence.ProIso.kerBound_spec hk m _ hzero
     rw [map_sub, sub_eq_zero] at this
-    rw [this, tr_tr, tr_tr]
+    rw [this, Stacks.InverseSequence.ProIso.tr_tr, Stacks.InverseSequence.ProIso.tr_tr]
   ψnat h := f.naturality (homOfLE h).op
   ψφ := by
     intro m
     ext y
-    obtain ⟨x, hx⟩ := cokBound_spec hc (kerBound hk m) y
-    change f.app (op m) (invMap hk hc m y) = tr Y _ y
-    rw [invMap_eq hk hc m y x hx, app_tr, hx, tr_tr]
+    obtain ⟨x, hx⟩ := Stacks.InverseSequence.ProIso.cokBound_spec hc (Stacks.InverseSequence.ProIso.kerBound hk m) y
+    change f.app (op m) (Stacks.InverseSequence.ProIso.invMap hk hc m y) = Stacks.InverseSequence.tr Y _ y
+    rw [Stacks.InverseSequence.ProIso.invMap_eq hk hc m y x hx, Stacks.InverseSequence.ProIso.app_tr, hx, Stacks.InverseSequence.ProIso.tr_tr]
   φψ := by
     intro m
     ext x
-    obtain ⟨x', hx'⟩ := cokBound_spec hc (kerBound hk m) (f.app (op (invLevel hk hc m)) x)
-    change invMap hk hc m (f.app (op (invLevel hk hc m)) x) = tr X _ x
-    rw [invMap_eq hk hc m _ x' hx']
-    have hzero : f.app (op (kerBound hk m)) (x' - tr X (le_cokBound hc _) x) = 0 := by
-      rw [map_sub, hx', app_tr, sub_self]
-    have := kerBound_spec hk m _ hzero
+    obtain ⟨x', hx'⟩ := Stacks.InverseSequence.ProIso.cokBound_spec hc (Stacks.InverseSequence.ProIso.kerBound hk m) (f.app (op (Stacks.InverseSequence.ProIso.invLevel hk hc m)) x)
+    change Stacks.InverseSequence.ProIso.invMap hk hc m (f.app (op (Stacks.InverseSequence.ProIso.invLevel hk hc m)) x) = Stacks.InverseSequence.tr X _ x
+    rw [Stacks.InverseSequence.ProIso.invMap_eq hk hc m _ x' hx']
+    have hzero : f.app (op (Stacks.InverseSequence.ProIso.kerBound hk m)) (x' - Stacks.InverseSequence.tr X (Stacks.InverseSequence.ProIso.le_cokBound hc _) x) = 0 := by
+      rw [map_sub, hx', Stacks.InverseSequence.ProIso.app_tr, sub_self]
+    have := Stacks.InverseSequence.ProIso.kerBound_spec hk m _ hzero
     rw [map_sub, sub_eq_zero] at this
-    rw [this, tr_tr]
+    rw [this, Stacks.InverseSequence.ProIso.tr_tr]
 
 /-- The forward map of `ofProZero hk hc` at level `n` sends `y` to the image at level `n` of any
 `x` with `f x` equal to the image of `y` at level `kerBound hk n`. -/
-theorem ofProZero_φ_eq (n : ℕ) (y : Y.obj (op ((ofProZero hk hc).α n)))
-    (x : X.obj (op (kerBound hk n)))
-    (hx : f.app (op (kerBound hk n)) x = tr Y (le_cokBound hc _) y) :
-    (ofProZero hk hc).φ n y = tr X (le_kerBound hk n) x :=
-  invMap_eq hk hc n y x hx
+theorem _root_.Stacks.InverseSequence.ProIso.ofProZero_φ_eq (n : ℕ) (y : Y.obj (op ((Stacks.InverseSequence.ProIso.ofProZero hk hc).α n)))
+    (x : X.obj (op (Stacks.InverseSequence.ProIso.kerBound hk n)))
+    (hx : f.app (op (Stacks.InverseSequence.ProIso.kerBound hk n)) x = Stacks.InverseSequence.tr Y (Stacks.InverseSequence.ProIso.le_cokBound hc _) y) :
+    (Stacks.InverseSequence.ProIso.ofProZero hk hc).φ n y = Stacks.InverseSequence.tr X (Stacks.InverseSequence.ProIso.le_kerBound hk n) x :=
+  Stacks.InverseSequence.ProIso.invMap_eq hk hc n y x hx
 
 end InverseSequence.ProIso
 
@@ -261,14 +261,14 @@ end InverseSequence.ProIso
 
 namespace Stacks.AdicSystem
 
-open InverseSequence InverseSequence.ProIso
+open _root_.InverseSequence _root_.InverseSequence.ProIso
 
 variable {R : Type u} [CommRing R]
 
 /-- The module of compatible families of an inverse system of modules: its inverse limit. -/
 public def compatibleFamilies (P : ℕᵒᵖ ⥤ ModuleCat.{u} R) :
     Submodule R (∀ n : ℕ, P.obj (op n)) where
-  carrier := {x | ∀ (n m : ℕ) (h : n ≤ m), tr P h (x m) = x n}
+  carrier := {x | ∀ (n m : ℕ) (h : n ≤ m), InverseSequence.tr P h (x m) = x n}
   add_mem' {x y} hx hy n m h := by
     simp only [Pi.add_apply, map_add, hx n m h, hy n m h]
   zero_mem' n m h := by simp
@@ -288,17 +288,17 @@ public theorem compatibleFamiliesπ_apply (P : ℕᵒᵖ ⥤ ModuleCat.{u} R) (n
 
 /-- The transition maps send the components of a compatible family to one another. -/
 theorem tr_compatibleFamilies (P : ℕᵒᵖ ⥤ ModuleCat.{u} R) (x : compatibleFamilies P) {n m : ℕ}
-    (h : n ≤ m) : tr P h (x.val m) = x.val n :=
+    (h : n ≤ m) : InverseSequence.tr P h (x.val m) = x.val n :=
   x.property n m h
 
 /-- A family of elements with compatible successive transitions is compatible. -/
 theorem mem_compatibleFamilies_of_succ (P : ℕᵒᵖ ⥤ ModuleCat.{u} R) (x : ∀ n : ℕ, P.obj (op n))
-    (hx : ∀ n, tr P (Nat.le_succ n) (x (n + 1)) = x n) : x ∈ compatibleFamilies P := by
+    (hx : ∀ n, InverseSequence.tr P (Nat.le_succ n) (x (n + 1)) = x n) : x ∈ compatibleFamilies P := by
   intro n m h
   induction m, h using Nat.le_induction with
-  | base => rw [ProIso.tr_refl]; rfl
+  | base => rw [InverseSequence.ProIso.tr_refl]; rfl
   | succ m hnm ih =>
-    rw [← ih, ← hx m, tr_tr P hnm (Nat.le_succ m)]
+    rw [← ih, ← hx m, InverseSequence.ProIso.tr_tr P hnm (Nat.le_succ m)]
 
 variable (I : Ideal R)
 
@@ -334,7 +334,7 @@ theorem adicQuotientMap_mk (N : Type u) [AddCommGroup N] [Module R N] {n m : ℕ
 /-- The transition maps of `adicQuotientTower I N` are the maps `adicQuotientMap I N`. -/
 theorem tr_adicQuotientTower (N : Type u) [AddCommGroup N] [Module R N] {n m : ℕ} (h : n ≤ m)
     (q : (adicQuotientTower I N).obj (op m)) :
-    tr (adicQuotientTower I N) h q = adicQuotientMap I N h q :=
+    InverseSequence.tr (adicQuotientTower I N) h q = adicQuotientMap I N h q :=
   rfl
 
 /-! ### The extension data -/
@@ -353,7 +353,7 @@ public structure ExtensionData (P : ℕᵒᵖ ⥤ ModuleCat.{u} R) (M : Type u) 
   /-- The maps `M → Pₙ`. -/
   μ : ∀ n : ℕ, M →ₗ[R] P.obj (op n)
   /-- The maps `μₙ` are compatible with the transition maps. -/
-  μ_tr : ∀ {n m : ℕ} (h : n ≤ m) (x : M), tr P h (μ m x) = μ n x
+  μ_tr : ∀ {n m : ℕ} (h : n ≤ m) (x : M), InverseSequence.tr P h (μ m x) = μ n x
   /-- `Pₙ` is annihilated by `I^{n+1}`. -/
   ann : ∀ n : ℕ, I ^ (n + 1) • (⊤ : Submodule R (P.obj (op n))) = ⊥
   /-- The common part of the kernels. -/
@@ -381,7 +381,7 @@ variable {I} {P : ℕᵒᵖ ⥤ ModuleCat.{u} R} {M : Type u} [AddCommGroup M] [
 
 /-- The transition maps of `P` carry the image of `μₘ` into the image of `μₙ`. -/
 theorem tr_range {n m : ℕ} (h : n ≤ m) :
-    LinearMap.range (μ D m) ≤ (LinearMap.range (μ D n)).comap (tr P h).hom := by
+    LinearMap.range (μ D m) ≤ (LinearMap.range (μ D n)).comap (InverseSequence.tr P h).hom := by
   rintro _ ⟨x, rfl⟩
   exact ⟨x, (D.μ_tr h x).symm⟩
 
@@ -404,7 +404,7 @@ public def quotientSystem : ℕᵒᵖ ⥤ ModuleCat.{u} R where
 
 /-- The transition maps of the quotient system are induced by those of `P`. -/
 theorem tr_quotientSystem_mk {n m : ℕ} (h : n ≤ m) (y : P.obj (op m)) :
-    tr D.quotientSystem h (Submodule.Quotient.mk y) = Submodule.Quotient.mk (tr P h y) :=
+    InverseSequence.tr D.quotientSystem h (Submodule.Quotient.mk y) = Submodule.Quotient.mk (InverseSequence.tr P h y) :=
   rfl
 
 /-- The quotient maps `Pₙ → Pₙ/Qₙ`. -/
@@ -422,7 +422,7 @@ theorem toQuotient_surjective (n : ℕ) : Function.Surjective (D.toQuotient n) :
 
 /-- The quotient maps `Pₙ → Pₙ/Qₙ` commute with the transition maps. -/
 theorem tr_toQuotient {n m : ℕ} (h : n ≤ m) (y : P.obj (op m)) :
-    tr D.quotientSystem h (D.toQuotient m y) = D.toQuotient n (tr P h y) :=
+    InverseSequence.tr D.quotientSystem h (D.toQuotient m y) = D.toQuotient n (InverseSequence.tr P h y) :=
   rfl
 
 /-- The map `M → lim P`. -/
@@ -468,7 +468,7 @@ include hc
 omit hc in
 /-- The projections of the cone point commute with the transition maps to level `0`. -/
 theorem cone_π_eq (n : ℕ) (z : c.pt) :
-    tr D.quotientSystem (Nat.zero_le n) (c.π.app (op n) z) = c.π.app (op 0) z := by
+    InverseSequence.tr D.quotientSystem (Nat.zero_le n) (c.π.app (op n) z) = c.π.app (op 0) z := by
   rw [← c.w (homOfLE (Nat.zero_le n)).op]
   rfl
 
@@ -478,7 +478,7 @@ private theorem s_π_apply (z : c.pt) : s (c.π.app (op i) z) = z := by
 
 /-- Every compatible family in the quotient system is the image of a point of the value. -/
 theorem eq_π_s (y : ∀ n, D.quotientSystem.obj (op n))
-    (hy : ∀ n m (h : n ≤ m), tr D.quotientSystem h (y m) = y n) (n : ℕ) :
+    (hy : ∀ n m (h : n ≤ m), InverseSequence.tr D.quotientSystem h (y m) = y n) (n : ℕ) :
     c.π.app (op n) (s (y i)) = y n := by
   obtain ⟨k, σ, τ, hk⟩ := hc.cofinal (op n)
   have h1 := congrArg (fun g => g.hom (y k.unop)) hk
@@ -506,7 +506,7 @@ level, it dies in the quotient at every level. -/
 theorem toQuotient_eq_zero_of_level (x : compatibleFamilies P) {m : ℕ} (hm : i ≤ m)
     (hx : D.toQuotient m (x.val m) = 0) (n : ℕ) : D.toQuotient n (x.val n) = 0 := by
   have hy : ∀ n m (h : n ≤ m),
-      tr D.quotientSystem h (D.toQuotient m (x.val m)) = D.toQuotient n (x.val n) :=
+      InverseSequence.tr D.quotientSystem h (D.toQuotient m (x.val m)) = D.toQuotient n (x.val n) :=
     fun n m h => by rw [D.tr_toQuotient, tr_compatibleFamilies]
   have hyi : D.toQuotient i (x.val i) = 0 := by
     rw [← hy i m hm, hx, map_zero]
@@ -534,7 +534,7 @@ variable (c : Cone D.quotientSystem)
 
 /-- The projections of a cone over the quotient system commute with the transition maps. -/
 theorem tr_cone_π {n m : ℕ} (h : n ≤ m) (z : c.pt) :
-    tr D.quotientSystem h (c.π.app (op m) z) = c.π.app (op n) z := by
+    InverseSequence.tr D.quotientSystem h (c.π.app (op m) z) = c.π.app (op n) z := by
   rw [← c.w (homOfLE h).op]
   rfl
 
@@ -543,9 +543,9 @@ theorem tr_cone_π {n m : ℕ} (h : n ≤ m) (z : c.pt) :
 theorem exists_lift_succ (z : c.pt) (n : ℕ) (y : P.obj (op n))
     (hy : D.toQuotient n y = c.π.app (op n) z) :
     ∃ y' : P.obj (op (n + 1)), D.toQuotient (n + 1) y' = c.π.app (op (n + 1)) z ∧
-      tr P (Nat.le_succ n) y' = y := by
+      InverseSequence.tr P (Nat.le_succ n) y' = y := by
   obtain ⟨w, hw⟩ := D.toQuotient_surjective (n + 1) (c.π.app (op (n + 1)) z)
-  have h0 : D.toQuotient n (tr P (Nat.le_succ n) w - y) = 0 := by
+  have h0 : D.toQuotient n (InverseSequence.tr P (Nat.le_succ n) w - y) = 0 := by
     rw [map_sub, ← D.tr_toQuotient, hw, hy, D.tr_cone_π c, sub_self]
   obtain ⟨m, hm⟩ := (D.toQuotient_eq_zero_iff n _).1 h0
   refine ⟨w - D.μ (n + 1) m, ?_, ?_⟩
@@ -562,7 +562,7 @@ noncomputable def liftSeq (z : c.pt) :
 
 /-- Successive terms of `liftSeq` are compatible under the transition maps. -/
 theorem tr_liftSeq (z : c.pt) (n : ℕ) :
-    tr P (Nat.le_succ n) (D.liftSeq c z (n + 1)).val = (D.liftSeq c z n).val :=
+    InverseSequence.tr P (Nat.le_succ n) (D.liftSeq c z (n + 1)).val = (D.liftSeq c z n).val :=
   (D.exists_lift_succ c z n (D.liftSeq c z n).val (D.liftSeq c z n).property).choose_spec.2
 
 /-- **Points of a cone over the quotient system lift to `lim P`.** -/
@@ -656,7 +656,7 @@ theorem mem_pow_smul_of_eq_zero (x : compatibleFamilies P) {n m : ℕ} (hm : i �
   exact D.ι_pow_smul_top_le (n + 1) ⟨r, hr, rfl⟩
 
 /-- **The kernels of the comparison are pro-zero.** -/
-theorem kernelsProZero_comparison : KernelsProZero D.comparison := by
+theorem kernelsProZero_comparison : InverseSequence.ProIso.KernelsProZero D.comparison := by
   intro n
   refine ⟨n + D.kerLevel n + i, by omega, fun q hq => ?_⟩
   obtain ⟨x, rfl⟩ := Submodule.mkQ_surjective
@@ -667,18 +667,18 @@ theorem kernelsProZero_comparison : KernelsProZero D.comparison := by
     (by omega) hq
 
 /-- **The cokernels of the comparison are pro-zero.** -/
-theorem cokernelsProZero_comparison : CokernelsProZero D.comparison := by
+theorem cokernelsProZero_comparison : InverseSequence.ProIso.CokernelsProZero D.comparison := by
   intro n
   obtain ⟨k, σ, τ, hk⟩ := hc.cofinal (op n)
   refine ⟨k.unop, leOfHom τ.unop, fun y => ?_⟩
   set z : c.pt := s (D.quotientSystem.map σ (D.toQuotient k.unop y)) with hz
-  have hyz : D.toQuotient n (tr P (leOfHom τ.unop) y) = c.π.app (op n) z := by
+  have hyz : D.toQuotient n (InverseSequence.tr P (leOfHom τ.unop) y) = c.π.app (op n) z := by
     have h1 := congrArg (fun g => g.hom (D.toQuotient k.unop y)) hk
     simp only [ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply] at h1
     rw [← D.tr_toQuotient]
     exact h1
   obtain ⟨x₁, hx₁⟩ := D.exists_lift c z
-  have h0 : D.toQuotient n (tr P (leOfHom τ.unop) y - x₁.val n) = 0 := by
+  have h0 : D.toQuotient n (InverseSequence.tr P (leOfHom τ.unop) y - x₁.val n) = 0 := by
     rw [map_sub, hyz, hx₁, sub_self]
   obtain ⟨m, hm⟩ := (D.toQuotient_eq_zero_iff n _).1 h0
   refine ⟨Submodule.Quotient.mk (x₁ + D.ι m), ?_⟩
@@ -686,8 +686,8 @@ theorem cokernelsProZero_comparison : CokernelsProZero D.comparison := by
   simp only [Submodule.coe_add, Pi.add_apply, ι_apply_coe, hm, add_sub_cancel]
 
 /-- **The pro-isomorphism `(Pₙ) ≅ {lim P / I^{n+1} lim P}`.** -/
-public def replacementProIso : ProIso P (adicQuotientTower I (compatibleFamilies P)) :=
-  ofProZero (D.kernelsProZero_comparison hc) (D.cokernelsProZero_comparison hc)
+public def replacementProIso : InverseSequence.ProIso P (adicQuotientTower I (compatibleFamilies P)) :=
+  InverseSequence.ProIso.ofProZero (D.kernelsProZero_comparison hc) (D.cokernelsProZero_comparison hc)
 
 /-- The backward maps of the pro-isomorphism are the comparison maps. -/
 theorem replacementProIso_ψ (n : ℕ) : (D.replacementProIso hc).ψ n = D.comparison.app (op n) :=
@@ -697,8 +697,8 @@ theorem replacementProIso_ψ (n : ℕ) : (D.replacementProIso hc).ψ n = D.compa
 theorem replacementProIso_φ_μ (n : ℕ) (m : M) :
     (D.replacementProIso hc).φ n (D.μ ((D.replacementProIso hc).α n) m) =
       Submodule.Quotient.mk (D.ι m) := by
-  refine (ofProZero_φ_eq _ _ n _ (Submodule.Quotient.mk (D.ι m)) ?_).trans rfl
-  change D.μ _ m = tr P _ (D.μ _ m)
+  refine (InverseSequence.ProIso.ofProZero_φ_eq _ _ n _ (Submodule.Quotient.mk (D.ι m)) ?_).trans rfl
+  change D.μ _ m = InverseSequence.tr P _ (D.μ _ m)
   rw [D.μ_tr]
 
 /-- **The cokernels of `M/I^{n+1}M → lim P / I^{n+1} lim P` are annihilated by `I^{i+1}`.** -/
@@ -773,7 +773,7 @@ end EssentiallyConstant
 section Levels
 
 variable (Fm : ℕᵒᵖ ⥤ ModuleCat.{u} R) (π : ∀ n : ℕ, M →ₗ[R] Fm.obj (op n))
-  (hπ_tr : ∀ {n m : ℕ} (h : n ≤ m) (x : M), tr Fm h (π m x) = π n x)
+  (hπ_tr : ∀ {n m : ℕ} (h : n ≤ m) (x : M), InverseSequence.tr Fm h (π m x) = π n x)
   (hπ_surj : ∀ n, Function.Surjective (π n))
   (hπ_ker : ∀ n, LinearMap.ker (π n) = I ^ (n + 1) • (⊤ : Submodule R M))
 
@@ -841,7 +841,7 @@ public theorem map_comp_replacementProIso_φ (κ : Fm ⟶ P)
   intro y
   obtain ⟨x, rfl⟩ := hπ_surj ((D.replacementProIso hc).α n) y
   change (D.replacementProIso hc).φ n (κ.app (op _) (π _ x)) =
-    (D.levelsMap Fm π hπ_tr hπ_surj hπ_ker).app (op n) (tr Fm _ (π _ x))
+    (D.levelsMap Fm π hπ_tr hπ_surj hπ_ker).app (op n) (InverseSequence.tr Fm _ (π _ x))
   rw [hκ, D.replacementProIso_φ_μ hc n x, hπ_tr, D.levelsMap_app_π]
 
 include hc in

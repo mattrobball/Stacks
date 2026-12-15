@@ -91,20 +91,20 @@ namespace Stacks.SheafOfModules
 /-- Finite freeness depends only on the isomorphism class of a sheaf of modules. -/
 theorem isFiniteFree_of_iso {C : Type u₁} [Category.{v} C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{u}} {F G : _root_.SheafOfModules.{u} R} (e : F ≅ G)
-    (hF : _root_.SheafOfModules.IsFiniteFree R F) :
-    _root_.SheafOfModules.IsFiniteFree R G := by
-  obtain ⟨n, ι, ⟨hc⟩⟩ := (_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit R F).1 hF
-  exact (_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit R G).2
+    (hF : IsFiniteFree R F) :
+    IsFiniteFree R G := by
+  obtain ⟨n, ι, ⟨hc⟩⟩ := (isFiniteFree_iff_exists_isColimit R F).1 hF
+  exact (isFiniteFree_iff_exists_isColimit R G).2
     ⟨n, fun i => ι i ≫ e.hom, ⟨hc.ofIsoColimit (Cocone.ext e (fun _ => rfl))⟩⟩
 
 /-- A finite free sheaf of modules restricts to a finite free sheaf on every slice:
 restriction is additive, so it preserves the finite coproduct witnessing finite freeness. -/
 theorem isFiniteFree_over {C : Type u₁} [Category.{v} C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{u}} (M : _root_.SheafOfModules.{u} R) (U : C)
-    (h : _root_.SheafOfModules.IsFiniteFree R M) :
-    _root_.SheafOfModules.IsFiniteFree (R.over U) (M.over U) := by
-  obtain ⟨n, ι, ⟨hc⟩⟩ := (_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit R M).1 h
-  refine (_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).2
+    (h : IsFiniteFree R M) :
+    IsFiniteFree (R.over U) (M.over U) := by
+  obtain ⟨n, ι, ⟨hc⟩⟩ := (isFiniteFree_iff_exists_isColimit R M).1 h
+  refine (isFiniteFree_iff_exists_isColimit _ _).2
     ⟨n, fun i => (_root_.SheafOfModules.overFunctor R U).map (ι i), ⟨?_⟩⟩
   let T := _root_.SheafOfModules.overFunctor R U
   let : T.Additive := ⟨rfl⟩
@@ -114,9 +114,9 @@ theorem isFiniteFree_over {C : Type u₁} [Category.{v} C] {J : GrothendieckTopo
 theorem isFiniteFree_freeULift {C : Type u₁} [Category.{v} C] {J : GrothendieckTopology C}
     [HasWeakSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     (R : Sheaf J RingCat.{u}) (n : ℕ) :
-    _root_.SheafOfModules.IsFiniteFree R
+    IsFiniteFree R
       (_root_.SheafOfModules.free.{u} (R := R) (ULift.{u} (Fin n))) :=
-  (_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).2
+  (isFiniteFree_iff_exists_isColimit _ _).2
     ⟨n, _, ⟨Cofan.isColimitEquivOfEquiv Equiv.ulift.symm _
       (_root_.SheafOfModules.isColimitFreeCofan _)⟩⟩
 
@@ -204,10 +204,10 @@ theorem isFiniteFree_pullback {C : Type u₁} [Category.{v} C] {D : Type u₂} [
     [HasWeakSheafify J AddCommGrpCat.{u}] [HasWeakSheafify K AddCommGrpCat.{u}]
     [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [K.WEqualsLocallyBijective AddCommGrpCat.{u}] [F.Final]
-    (M : _root_.SheafOfModules.{u} S) (h : _root_.SheafOfModules.IsFiniteFree S M) :
-    _root_.SheafOfModules.IsFiniteFree R ((_root_.SheafOfModules.pullback φ).obj M) := by
-  obtain ⟨n, hn⟩ := (_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).1 h
-  exact (_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).2
+    (M : _root_.SheafOfModules.{u} S) (h : IsFiniteFree S M) :
+    IsFiniteFree R ((_root_.SheafOfModules.pullback φ).obj M) := by
+  obtain ⟨n, hn⟩ := (isFiniteFree_iff_exists_isColimit _ _).1 h
+  exact (isFiniteFree_iff_exists_isColimit _ _).2
     ⟨n, exists_isColimitCofan_fin_iff_ulift.2
       (exists_isColimitCofan_pullback φ M (exists_isColimitCofan_fin_iff_ulift.1 hn))⟩
 
@@ -234,27 +234,27 @@ theorem schemePullback_isQuasicoherent {Y Z : Scheme.{u}} (f : Y ⟶ Z) (M : Z.M
 /-- A finite free module on a scheme is finite locally free: the top open alone trivializes it.
 -/
 theorem isFiniteLocallyFree_of_isFiniteFree {S : Scheme.{u}} (M : S.Modules)
-    (h : _root_.SheafOfModules.IsFiniteFree S.ringCatSheaf M) :
+    (h : IsFiniteFree S.ringCatSheaf M) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} M := by
   refine AlgebraicGeometry.SheafOfModules.isFiniteLocallyFree_of_isFiniteLocallyFreeOnSite M ?_
   refine (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_iff_exists_cover_isFiniteFree
-      S.zariskiRingedSite M).2
+      (AlgebraicGeometry.Scheme.zariskiRingedSite S) M).2
     ⟨PUnit.{u + 1}, fun _ => (⊤ : S.Opens), coversTop_top S, fun _ => ?_⟩
-  exact (_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).1
+  exact (isFiniteFree_iff_exists_isColimit _ _).1
     (isFiniteFree_over M (⊤ : S.Opens) h)
 
 end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The associated module of a free module is free.**  `𝓕 ↦ 𝓕^a` is a pullback of sheaves of
 modules, and the small Zariski site of `S` is a final subcategory of its small étale site. -/
-noncomputable def associatedModuleFreeIso (I : Type u) :
-    (associatedModule B S hS).obj (_root_.SheafOfModules.free.{u} (R := S.ringCatSheaf) I) ≅
+noncomputable def _root_.Stacks.AlgebraicGeometry.SmallEtale.associatedModuleFreeIso (I : Type u) :
+    (Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj (_root_.SheafOfModules.free.{u} (R := S.ringCatSheaf) I) ≅
       _root_.SheafOfModules.free.{u} I :=
-  _root_.SheafOfModules.pullbackObjFreeIso.{u} (structureMap B S hS) I
+  _root_.SheafOfModules.pullbackObjFreeIso.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureMap B S hS) I
 
 /-- **Finite freeness descends along `𝓕 ↦ 𝓕^a` on the small étale site.**  If the associated
 module of a quasi-coherent `𝒪_S`-module is finite free, the module is finite free.
@@ -263,71 +263,71 @@ The associated module carries a free module to a free module, so a finite free `
 isomorphic to the associated module of a free `𝒪_S`-module; both are quasi-coherent, and
 `𝓕 ↦ 𝓕^a` is fully faithful on the quasi-coherent modules by Stacks 03DX (2) at `τ = étale`,
 so the isomorphism descends. -/
-theorem isFiniteFree_of_isFiniteFree_associatedModule (M : S.Modules) [M.IsQuasicoherent]
-    (h : _root_.SheafOfModules.IsFiniteFree (structureSheaf B S hS)
-      ((associatedModule B S hS).obj M)) :
-    _root_.SheafOfModules.IsFiniteFree S.ringCatSheaf M := by
-  obtain ⟨n, hn⟩ := (_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).1 h
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFiniteFree_of_isFiniteFree_associatedModule (M : S.Modules) [M.IsQuasicoherent]
+    (h : Stacks.SheafOfModules.IsFiniteFree (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS)
+      ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj M)) :
+    Stacks.SheafOfModules.IsFiniteFree S.ringCatSheaf M := by
+  obtain ⟨n, hn⟩ := (Stacks.SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).1 h
   let I := ULift.{u} (Fin n)
   obtain ⟨e⟩ := Stacks.SheafOfModules.nonempty_iso_free_of_exists_isColimitCofan
     (Stacks.SheafOfModules.exists_isColimitCofan_fin_iff_ulift.1 hn)
-  have := isEquivalence_associatedModuleQcohOnSite' B S hS
+  have := Stacks.AlgebraicGeometry.SmallEtale.isEquivalence_associatedModuleQcohOnSite' B S hS
   let Mq : (_root_.SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory :=
     ⟨M, inferInstance⟩
   let Fq : (_root_.SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory :=
     ⟨_root_.SheafOfModules.free.{u} I,
       Stacks.AlgebraicGeometry.AffineQcohEquivalence.isQuasicoherent_free I⟩
-  have eobj : (associatedModuleQcohOnSite B S hS).obj Fq ≅
-      (associatedModuleQcohOnSite B S hS).obj Mq :=
-    (ObjectProperty.ι _).preimageIso (associatedModuleFreeIso B S hS I ≪≫ e)
+  have eobj : (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleQcohOnSite B S hS).obj Fq ≅
+      (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleQcohOnSite B S hS).obj Mq :=
+    (ObjectProperty.ι _).preimageIso (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleFreeIso B S hS I ≪≫ e)
   exact Stacks.SheafOfModules.isFiniteFree_of_iso
-    ((ObjectProperty.ι _).mapIso ((associatedModuleQcohOnSite B S hS).preimageIso eobj))
+    ((ObjectProperty.ι _).mapIso ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleQcohOnSite B S hS).preimageIso eobj))
     (Stacks.SheafOfModules.isFiniteFree_freeULift S.ringCatSheaf n)
 
 /-- **Finite freeness of a quasi-coherent module is detected by its associated module on the
 small étale site.** -/
-theorem isFiniteFree_associatedModule_iff (M : S.Modules) [M.IsQuasicoherent] :
-    _root_.SheafOfModules.IsFiniteFree (structureSheaf B S hS)
-        ((associatedModule B S hS).obj M) ↔
-      _root_.SheafOfModules.IsFiniteFree S.ringCatSheaf M :=
-  ⟨isFiniteFree_of_isFiniteFree_associatedModule B S hS M,
-    Stacks.SheafOfModules.isFiniteFree_pullback (structureMap B S hS) M⟩
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFiniteFree_associatedModule_iff (M : S.Modules) [M.IsQuasicoherent] :
+    Stacks.SheafOfModules.IsFiniteFree (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS)
+        ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj M) ↔
+      Stacks.SheafOfModules.IsFiniteFree S.ringCatSheaf M :=
+  ⟨Stacks.AlgebraicGeometry.SmallEtale.isFiniteFree_of_isFiniteFree_associatedModule B S hS M,
+    Stacks.SheafOfModules.isFiniteFree_pullback (Stacks.AlgebraicGeometry.SmallEtale.structureMap B S hS) M⟩
 
 /-- The Zariski pullback of `𝓕` to the scheme of an object `U` of the small étale site is
 finite locally free as soon as `𝓕^a` is finite free on the slice at `U`. -/
-theorem isFiniteLocallyFree_pullback_objHom (𝓕 : S.Modules) [𝓕.IsQuasicoherent]
-    (U : SmallEtale B S hS)
-    (h : _root_.SheafOfModules.IsFiniteFree ((structureSheaf B S hS).over U)
-      (((associatedModule B S hS).obj 𝓕).over U)) :
-    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      ((Scheme.Modules.pullback (objHom B S hS U)).obj 𝓕) := by
-  have hYc : B.Contains (objScheme B S hS U) := contains_objScheme B S hS U
-  have hcross : _root_.SheafOfModules.IsFiniteFree (structureSheaf B (objScheme B S hS U) hYc)
-      ((objRestrict B S hS U).obj ((associatedModule B S hS).obj 𝓕)) :=
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFiniteLocallyFree_pullback_objHom (𝓕 : S.Modules) [𝓕.IsQuasicoherent]
+    (U : Stacks.AlgebraicGeometry.SmallEtale B S hS)
+    (h : Stacks.SheafOfModules.IsFiniteFree ((Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS).over U)
+      (((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj 𝓕).over U)) :
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+      ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.SmallEtale.objHom B S hS U)).obj 𝓕) := by
+  have hYc : B.Contains (Stacks.AlgebraicGeometry.SmallEtale.objScheme B S hS U) := Stacks.AlgebraicGeometry.SmallEtale.contains_objScheme B S hS U
+  have hcross : Stacks.SheafOfModules.IsFiniteFree (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B (Stacks.AlgebraicGeometry.SmallEtale.objScheme B S hS U) hYc)
+      ((Stacks.AlgebraicGeometry.SmallEtale.objRestrict B S hS U).obj ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj 𝓕)) :=
     (Stacks.SheafOfModules.isFiniteFree_reindex_iff
-      (localizationEquivalence B S hS U) ((structureSheaf B S hS).over U) _).2 h
-  have := Stacks.SheafOfModules.schemePullback_isQuasicoherent (objHom B S hS U) 𝓕
+      (Stacks.AlgebraicGeometry.SmallEtale.localizationEquivalence B S hS U) ((Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS).over U) _).2 h
+  have := Stacks.SheafOfModules.schemePullback_isQuasicoherent (Stacks.AlgebraicGeometry.SmallEtale.objHom B S hS U) 𝓕
   exact Stacks.SheafOfModules.isFiniteLocallyFree_of_isFiniteFree _
-    (isFiniteFree_of_isFiniteFree_associatedModule B (objScheme B S hS U) hYc _
+    (Stacks.AlgebraicGeometry.SmallEtale.isFiniteFree_of_isFiniteFree_associatedModule B (Stacks.AlgebraicGeometry.SmallEtale.objScheme B S hS U) hYc _
       (Stacks.SheafOfModules.isFiniteFree_of_iso
-        (associatedModuleObjRestrictObjIso B S hS U 𝓕).symm hcross))
+        (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleObjRestrictObjIso B S hS U 𝓕).symm hcross))
 
 /-- **Stacks 05VG for the clause 03DL (2) at `τ = étale`, the reflection half.**  A
 quasi-coherent `𝒪_S`-module whose associated module on the small étale site of `S` is finite
 locally free is finite locally free. -/
 @[stacks 05VG "finite locally free, τ = étale, small sites: the reflection half"]
-theorem isFiniteLocallyFree_of_isFiniteLocallyFreeOnSite_associatedModule
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFiniteLocallyFree_of_isFiniteLocallyFreeOnSite_associatedModule
     (𝓕 : S.Modules) [𝓕.IsQuasicoherent]
-    (h : SheafOfModules.IsFiniteLocallyFreeOnSite ((associatedModule B S hS).obj 𝓕)) :
-    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} 𝓕 := by
+    (h : Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj 𝓕)) :
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} 𝓕 := by
   obtain ⟨I, U, hU, hfree⟩ :=
     (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_iff_exists_cover_isFiniteFree
-      (smallEtaleRingedSite B S hS) ((associatedModule B S hS).obj 𝓕)).1 h
-  refine isFiniteLocallyFree_of_pullback_fpqcCover 𝓕
-    { toPreZeroHypercover := coveringHypercover B S hS U
-      mem₀ := presieve₀_mem_fpqcPrecoverage_coveringHypercover B S hS U hU } fun i => ?_
-  exact isFiniteLocallyFree_pullback_objHom B S hS 𝓕 (U i)
-    ((_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).2 (hfree i))
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS) ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj 𝓕)).1 h
+  refine Stacks.AlgebraicGeometry.isFiniteLocallyFree_of_pullback_fpqcCover 𝓕
+    { toPreZeroHypercover := Stacks.AlgebraicGeometry.SmallEtale.coveringHypercover B S hS U
+      mem₀ := Stacks.AlgebraicGeometry.SmallEtale.presieve₀_mem_fpqcPrecoverage_coveringHypercover B S hS U hU } fun i => ?_
+  exact Stacks.AlgebraicGeometry.SmallEtale.isFiniteLocallyFree_pullback_objHom B S hS 𝓕 (U i)
+    ((Stacks.SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).2 (hfree i))
 
 /-- **Stacks 05VG for the clause 03DL (2) at `τ = étale`, the forward half.**  The associated
 module on the small étale site of a finite locally free `𝒪_S`-module is finite locally free.
@@ -340,22 +340,22 @@ the pullback of `𝓕|_V` along the localized comparison of structure sheaves by
 (`AlgebraicGeometry.SmallEtale.associatedModuleOverObjIso`), which is finite free because a
 pullback of modules carries a finite free module to a finite free one. -/
 @[stacks 05VG "finite locally free, τ = étale, small sites: the forward half"]
-theorem isFiniteLocallyFreeOnSite_associatedModule (𝓕 : S.Modules)
-    (h : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} 𝓕) :
-    SheafOfModules.IsFiniteLocallyFreeOnSite ((associatedModule B S hS).obj 𝓕) := by
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFiniteLocallyFreeOnSite_associatedModule (𝓕 : S.Modules)
+    (h : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} 𝓕) :
+    Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj 𝓕) := by
   obtain ⟨K, V, hV, hfree⟩ :=
     (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_iff_exists_cover_isFiniteFree
-        S.zariskiRingedSite 𝓕).1
+        (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S) 𝓕).1
       (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_of_isFiniteLocallyFree 𝓕 h)
   refine (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_iff_exists_cover_isFiniteFree
-    (smallEtaleRingedSite B S hS) _).2
-    ⟨ULift.{u + 1} K, fun i => (opensToSmallEtale B S hS).obj (V i.down),
-      coversTop_opensToSmallEtale_ulift B S hS V hV, fun i => ?_⟩
-  refine (_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).1 ?_
+    (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS) _).2
+    ⟨ULift.{u + 1} K, fun i => (Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B S hS).obj (V i.down),
+      Stacks.AlgebraicGeometry.SmallEtale.coversTop_opensToSmallEtale_ulift B S hS V hV, fun i => ?_⟩
+  refine (Stacks.SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).1 ?_
   refine Stacks.SheafOfModules.isFiniteFree_of_iso
-    (associatedModuleOverObjIso B S hS (V i.down) 𝓕) ?_
-  exact Stacks.SheafOfModules.isFiniteFree_pullback (sliceStructureMap B S hS (V i.down)) _
-    ((_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).2 (hfree i.down))
+    (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleOverObjIso B S hS (V i.down) 𝓕) ?_
+  exact Stacks.SheafOfModules.isFiniteFree_pullback (Stacks.AlgebraicGeometry.SmallEtale.sliceStructureMap B S hS (V i.down)) _
+    ((Stacks.SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).2 (hfree i.down))
 
 /-- **Stacks 05VG for the rank clause of Stacks 0409 at `τ = étale`, the forward half.**  If an
 `𝒪_S`-module has rank `r` on the small Zariski site of `S`, its associated module has rank `r` on
@@ -374,32 +374,32 @@ copies of the structure sheaf to a coproduct of `r` copies of it, by
 `Stacks.SheafOfModules.exists_isColimitCofan_pullback` — rather than with the index replaced by a
 natural number quantified away.  The index of the free model lives in the universe of the
 sections, so `Fin r` is raised and lowered across the transport. -/
-theorem isFiniteLocallyFreeOfRank_associatedModule (𝓕 : S.Modules) (r : ℕ)
-    (h : RingedSite.IsFiniteLocallyFreeOfRank S.zariskiRingedSite 𝓕 r) :
-    RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS)
-      ((associatedModule B S hS).obj 𝓕) r := by
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFiniteLocallyFreeOfRank_associatedModule (𝓕 : S.Modules) (r : ℕ)
+    (h : Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S) 𝓕 r) :
+    Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS)
+      ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj 𝓕) r := by
   obtain ⟨K, V, hV, hfree⟩ :=
-    (RingedSite.isFiniteLocallyFreeOfRank_iff_exists_cover_isColimit
-      S.zariskiRingedSite 𝓕 r).1 h
-  refine (RingedSite.isFiniteLocallyFreeOfRank_iff_exists_cover_isColimit
-    (smallEtaleRingedSite B S hS) _ r).2
-    ⟨ULift.{u + 1} K, fun i => (opensToSmallEtale B S hS).obj (V i.down),
-      coversTop_opensToSmallEtale_ulift B S hS V hV, fun i => ?_⟩
+    (Stacks.AlgebraicGeometry.RingedSite.isFiniteLocallyFreeOfRank_iff_exists_cover_isColimit
+      (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S) 𝓕 r).1 h
+  refine (Stacks.AlgebraicGeometry.RingedSite.isFiniteLocallyFreeOfRank_iff_exists_cover_isColimit
+    (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS) _ r).2
+    ⟨ULift.{u + 1} K, fun i => (Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B S hS).obj (V i.down),
+      Stacks.AlgebraicGeometry.SmallEtale.coversTop_opensToSmallEtale_ulift B S hS V hV, fun i => ?_⟩
   exact Stacks.SheafOfModules.exists_isColimitCofan_fin_iff_ulift.2
     (Stacks.SheafOfModules.exists_isColimitCofan_of_iso
-      (associatedModuleOverObjIso B S hS (V i.down) 𝓕)
+      (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleOverObjIso B S hS (V i.down) 𝓕)
       (Stacks.SheafOfModules.exists_isColimitCofan_pullback
-        (sliceStructureMap B S hS (V i.down)) _
+        (Stacks.AlgebraicGeometry.SmallEtale.sliceStructureMap B S hS (V i.down)) _
         (Stacks.SheafOfModules.exists_isColimitCofan_fin_iff_ulift.1 (hfree i.down))))
 
 /-- **Stacks 05VG for the clause 03DL (2) at `τ = étale`.**  A quasi-coherent `𝒪_S`-module is
 finite locally free if and only if its associated module on the small étale site of `S` is. -/
 @[stacks 05VG "finite locally free, τ = étale, small sites"]
-theorem isFiniteLocallyFreeOnSite_associatedModule_iff (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
-    SheafOfModules.IsFiniteLocallyFreeOnSite ((associatedModule B S hS).obj 𝓕) ↔
-      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} 𝓕 :=
-  ⟨isFiniteLocallyFree_of_isFiniteLocallyFreeOnSite_associatedModule B S hS 𝓕,
-    isFiniteLocallyFreeOnSite_associatedModule B S hS 𝓕⟩
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFiniteLocallyFreeOnSite_associatedModule_iff (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
+    Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj 𝓕) ↔
+      Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} 𝓕 :=
+  ⟨Stacks.AlgebraicGeometry.SmallEtale.isFiniteLocallyFree_of_isFiniteLocallyFreeOnSite_associatedModule B S hS 𝓕,
+    Stacks.AlgebraicGeometry.SmallEtale.isFiniteLocallyFreeOnSite_associatedModule B S hS 𝓕⟩
 
 end AlgebraicGeometry.SmallEtale
 

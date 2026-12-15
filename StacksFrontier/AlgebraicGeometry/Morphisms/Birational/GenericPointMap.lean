@@ -56,20 +56,22 @@ along the equality of the two points of `S`.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 open CategoryTheory TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 
 /-- The context in which rational maps are evaluated at the generic points of
 the finitely many irreducible components of their source. -/
 public structure GenericPointMapContext where
-  S : Scheme.{u}
-  X : Scheme.{u}
-  Y : Scheme.{u}
+  S : AlgebraicGeometry.Scheme.{u}
+  X : AlgebraicGeometry.Scheme.{u}
+  Y : AlgebraicGeometry.Scheme.{u}
   toBaseSource : X ⟶ S
   toBaseTarget : Y ⟶ S
   numberOfComponents : ℕ
@@ -163,14 +165,14 @@ public lemma stalkCongr_hom_eqToHom {T : TopCat.{u}} (F : T.Presheaf CommRingCat
   subst y
   simp [TopCat.Presheaf.stalkCongr_hom, TopCat.Presheaf.stalkSpecializes_refl]
 
-private lemma heq_of_stalkCongr_eq {Y : Scheme.{u}} {x y : Y} {R : CommRingCat}
+private lemma heq_of_stalkCongr_eq {Y : AlgebraicGeometry.Scheme.{u}} {x y : Y} {R : CommRingCat}
     {f : Y.presheaf.stalk x ⟶ R} {g : Y.presheaf.stalk y ⟶ R}
     (h : x = y)
     (H : f = (Y.presheaf.stalkCongr (.of_eq h)).hom ≫ g) : HEq f g := by
   cases h
   simpa using H
 
-private lemma heq_of_stalkCongr_right {Y : Scheme.{u}} {x y : Y} {R : CommRingCat}
+private lemma heq_of_stalkCongr_right {Y : AlgebraicGeometry.Scheme.{u}} {x y : Y} {R : CommRingCat}
     {f : R ⟶ Y.presheaf.stalk y} {g : R ⟶ Y.presheaf.stalk x}
     (h : x = y)
     (H : g ≫ (Y.presheaf.stalkCongr (.of_eq h)).hom = f) : HEq f g := by
@@ -179,7 +181,7 @@ private lemma heq_of_stalkCongr_right {Y : Scheme.{u}} {x y : Y} {R : CommRingCa
 
 /-- Two maps into stalks at equal points are heterogeneously equal when one factors
 through the other along `eqToHom`. -/
-public lemma heq_of_eqToHom_right {X : Scheme.{u}} {x y : X} {R : CommRingCat}
+public lemma heq_of_eqToHom_right {X : AlgebraicGeometry.Scheme.{u}} {x y : X} {R : CommRingCat}
     {f : R ⟶ X.presheaf.stalk x} {g : R ⟶ X.presheaf.stalk y}
     (h : x = y)
     (H : f = g ≫ eqToHom (congrArg X.presheaf.stalk h.symm)) : HEq f g := by
@@ -192,17 +194,17 @@ public lemma heq_apply_of_eq {α : Sort u} {β : α → Sort v}
   cases h
   rfl
 
-private lemma homOfLE_stalkMap_stalkIso_eq {X : Scheme.{u}} (U V : X.Opens)
+private lemma homOfLE_stalkMap_stalkIso_eq {X : AlgebraicGeometry.Scheme.{u}} (U V : X.Opens)
     (h : U ≤ V) (x : U) :
     HEq ((X.homOfLE h).stalkMap x ≫ (U.stalkIso x).hom)
       ((V.stalkIso (X.homOfLE h x)).hom) := by
   let r := (𝟙 X : X ⟶ X).resLE V U h
-  have hres : r = X.homOfLE h := Scheme.Hom.resLE_id h
+  have hres : r = X.homOfLE h := AlgebraicGeometry.Scheme.Hom.resLE_id h
   let iso := (𝟙 X : X ⟶ X).resLEStalkMap (U := V) (V := U) h x
   have hp' : V.ι (X.homOfLE h x) = (x : X) := by
     have hp' := congrArg (fun q : U.toScheme ⟶ X => q x) (X.homOfLE_ι h)
     change V.ι (X.homOfLE h x) = U.ι x at hp'
-    simpa only [Scheme.Opens.ι_apply] using hp'
+    simpa only [AlgebraicGeometry.Scheme.Opens.ι_apply] using hp'
   have hx : r x = X.homOfLE h x :=
     congrArg (fun k : U.toScheme ⟶ V.toScheme => k x) hres
   have hp : V.ι (r x) = (x : X) := (congrArg V.ι hx).trans hp'
@@ -214,17 +216,17 @@ private lemma homOfLE_stalkMap_stalkIso_eq {X : Scheme.{u}} (U V : X.Opens)
     change
       (V.stalkIso (r x)).hom ≫
           (X.presheaf.stalkCongr (.of_eq hp)).hom ≫
-            (Scheme.Hom.stalkMap (𝟙 X) (x : X)) =
+            (AlgebraicGeometry.Scheme.Hom.stalkMap (𝟙 X) (x : X)) =
         r.stalkMap x ≫ (U.stalkIso x).hom
       at hw
-    rw [Scheme.Hom.stalkMap_id] at hw
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_id] at hw
     calc
       _ = ((V.stalkIso (r x)).hom ≫
           (X.presheaf.stalkCongr (.of_eq hp)).hom) ≫
             𝟙 (X.presheaf.stalk (x : X)) := (Category.comp_id _).symm
       _ = _ := hw
   have hmain := heq_of_stalkCongr_right hp hcomp
-  have hmap := Scheme.Hom.stalkMap_congr_hom r (X.homOfLE h) hres x
+  have hmap := AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom r (X.homOfLE h) hres x
   have hmap' : r.stalkMap x ≫ (U.stalkIso x).hom =
       (V.toScheme.presheaf.stalkCongr (.of_eq hx)).hom ≫
         ((X.homOfLE h).stalkMap x ≫ (U.stalkIso x).hom) := by
@@ -237,17 +239,17 @@ private lemma homOfLE_stalkMap_stalkIso_eq {X : Scheme.{u}} (U V : X.Opens)
 
 /-- The stalk map of a partial map restricted to a smaller open, at a point over `x`, agrees
 with the stalk map of the partial map at `x`. -/
-private lemma stalkMap_homOfLE_comp_heq {X Y : Scheme.{u}} (f : X.PartialMap Y) (W : X.Opens)
+private lemma stalkMap_homOfLE_comp_heq {X Y : AlgebraicGeometry.Scheme.{u}} (f : X.PartialMap Y) (W : X.Opens)
     (hW : W ≤ f.domain) (z : W) (x : f.domain) (h : X.homOfLE hW z = x) :
     HEq ((X.homOfLE hW ≫ f.hom).stalkMap z ≫ (W.stalkIso z).hom)
       (f.hom.stalkMap x ≫ (f.domain.stalkIso x).hom) := by
   subst h
   have hp : f.domain.ι (X.homOfLE hW z) = W.ι z :=
-    (Scheme.Hom.comp_apply (X.homOfLE hW) f.domain.ι z).symm.trans
+    (AlgebraicGeometry.Scheme.Hom.comp_apply (X.homOfLE hW) f.domain.ι z).symm.trans
       (congrArg (fun k : W.toScheme ⟶ X ↦ k z) (X.homOfLE_ι hW))
   have hs : (X.homOfLE hW ≫ f.hom).stalkMap z =
       f.hom.stalkMap (X.homOfLE hW z) ≫ (X.homOfLE hW).stalkMap z :=
-    Scheme.Hom.stalkMap_comp _ _ _
+    AlgebraicGeometry.Scheme.Hom.stalkMap_comp _ _ _
   rw [hs]
   refine (heq_of_eq (Category.assoc _ _ _)).trans (CategoryTheory.heq_comp
     (f := f.hom.stalkMap (X.homOfLE hW z))
@@ -290,18 +292,18 @@ private noncomputable def genericPointLocalMapOfPartial
   -- Both `stalkMap_comp` instances are introduced as separately annotated equations, so their
   -- statements are elaborated (at full transparency) in the spelling the goal uses, and the
   -- rewrites below never have to bridge `↥g.domain` against `↥g.domain.toScheme`.
-  have h := Scheme.Hom.stalkMap_congr_hom
+  have h := AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom
     (g.hom ≫ C.toBaseTarget) (g.domain.ι ≫ C.toBaseSource) over ⟨C.genericPoint i, hx⟩
   have hcompL : (g.hom ≫ C.toBaseTarget).stalkMap ⟨C.genericPoint i, hx⟩ =
       C.toBaseTarget.stalkMap (g.hom ⟨C.genericPoint i, hx⟩) ≫
         g.hom.stalkMap ⟨C.genericPoint i, hx⟩ :=
-    Scheme.Hom.stalkMap_comp _ _ _
+    AlgebraicGeometry.Scheme.Hom.stalkMap_comp _ _ _
   have hcompR : (g.domain.ι ≫ C.toBaseSource).stalkMap ⟨C.genericPoint i, hx⟩ =
       C.toBaseSource.stalkMap (C.genericPoint i) ≫
         (g.domain.stalkIso ⟨C.genericPoint i, hx⟩).inv :=
-    (Scheme.Hom.stalkMap_comp _ _ _).trans
+    (AlgebraicGeometry.Scheme.Hom.stalkMap_comp _ _ _).trans
       (congrArg (fun q ↦ C.toBaseSource.stalkMap (C.genericPoint i) ≫ q)
-        (Scheme.Opens.stalkIso_inv g.domain ⟨C.genericPoint i, hx⟩).symm)
+        (AlgebraicGeometry.Scheme.Opens.stalkIso_inv g.domain ⟨C.genericPoint i, hx⟩).symm)
   rw [hcompL, hcompR] at h
   have hiso : (C.toBaseSource.stalkMap (C.genericPoint i) ≫
         (g.domain.stalkIso ⟨C.genericPoint i, hx⟩).inv) ≫
@@ -370,7 +372,7 @@ private lemma stalkMap_heq_of_equiv (f g : C.X.PartialMap C.Y) (h : f.equiv g)
   have hpoint :
       (C.X.homOfLE hWf ≫ f.hom) z = (C.X.homOfLE hWg ≫ g.hom) z :=
     congrArg (fun k : W.toScheme ⟶ C.Y ↦ k z) e
-  have he := Scheme.Hom.stalkMap_congr_hom
+  have he := AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom
     (C.X.homOfLE hWf ≫ f.hom) (C.X.homOfLE hWg ≫ g.hom) e z
   have he' := congrArg (fun q ↦ q ≫ (W.stalkIso z).hom) he
   have heqW : HEq
@@ -390,21 +392,21 @@ private lemma stalkMap_heq_of_equiv (f g : C.X.PartialMap C.Y) (h : f.equiv g)
 /-- A chosen partial-map representative, over the base, of a rational map over the base. -/
 public noncomputable def representativeOver (f : C.RationalMapsOver) :
     C.X.PartialMap C.Y := by
-  let : f.val.IsOver C.toBaseSource C.toBaseTarget := (Scheme.RationalMap.isOver_iff).mpr f.property
+  let : f.val.IsOver C.toBaseSource C.toBaseTarget := (AlgebraicGeometry.Scheme.RationalMap.isOver_iff).mpr f.property
   exact Classical.choose (f.val.exists_partialMap_over C.toBaseSource C.toBaseTarget)
 
 /-- The chosen representative of a rational map over the base is itself over the base. -/
 public lemma representativeOver_base (f : C.RationalMapsOver) :
     (representativeOver C f).hom ≫ C.toBaseTarget =
       (representativeOver C f).domain.ι ≫ C.toBaseSource := by
-  let : f.val.IsOver C.toBaseSource C.toBaseTarget := (Scheme.RationalMap.isOver_iff).mpr f.property
-  exact (Scheme.PartialMap.isOver_iff).mp
+  let : f.val.IsOver C.toBaseSource C.toBaseTarget := (AlgebraicGeometry.Scheme.RationalMap.isOver_iff).mpr f.property
+  exact (AlgebraicGeometry.Scheme.PartialMap.isOver_iff).mp
     (Classical.choose_spec (f.val.exists_partialMap_over C.toBaseSource C.toBaseTarget)).1
 
 /-- The chosen representative of a rational map over the base induces that rational map. -/
 public lemma representativeOver_toRationalMap (f : C.RationalMapsOver) :
     (representativeOver C f).toRationalMap = f.val := by
-  let : f.val.IsOver C.toBaseSource C.toBaseTarget := (Scheme.RationalMap.isOver_iff).mpr f.property
+  let : f.val.IsOver C.toBaseSource C.toBaseTarget := (AlgebraicGeometry.Scheme.RationalMap.isOver_iff).mpr f.property
   exact (Classical.choose_spec (f.val.exists_partialMap_over C.toBaseSource C.toBaseTarget)).2
 
 /-- The generic-point map exists with its specified values on every
@@ -413,7 +415,7 @@ public theorem nonempty_genericPointMap : Nonempty C.GenericPointMap := by
   classical
   have he : ∀ (f : C.RationalMapsOver) (g : C.X.PartialMap C.Y), g.toRationalMap = f.val →
       (representativeOver C f).equiv g := fun f g represents ↦
-    (Scheme.PartialMap.toRationalMap_eq_iff).mp
+    (AlgebraicGeometry.Scheme.PartialMap.toRationalMap_eq_iff).mp
       ((representativeOver_toRationalMap C f).trans represents.symm)
   refine ⟨{
     toFun := fun f i =>
@@ -436,3 +438,4 @@ end GenericPointMapContext
 
 
 end AlgebraicGeometry
+end Stacks

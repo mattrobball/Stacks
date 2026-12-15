@@ -97,15 +97,17 @@ object is an object of it whatever the sizes of the glued pieces.
 * [Stacks Project, Tag 0EUW](https://stacks.math.columbia.edu/tag/0EUW)
 * [Stacks Project, Tag 01LH](https://stacks.math.columbia.edu/tag/01LH)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.ExtendingFunctors
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Two Cartesian squares of sets over one cospan -/
 
@@ -176,7 +178,7 @@ If the restriction of `a'` to the locally Noetherian objects is representable at
 which is affine of finite type over `S` and maps into an affine open of `S`, then for every affine
 object `W` of `Sch/S` lying over an affine open of `S` and every section of `G'` over `W` the
 fibre product of `F'` and `W` over `G'` is represented by an object of `Sch/S`. -/
-theorem exists_isPullback_of_isAffineOverAffineOpen [IsLocallyNoetherian S]
+theorem exists_isPullback_of_isAffineOverAffineOpen [AlgebraicGeometry.IsLocallyNoetherian S]
     {F' G' : (Over S)ᵒᵖ ⥤ Type (max w (u + 1))} {a' : F' ⟶ G'}
     (haF' : IsZariskiSheaf F') (haG' : IsZariskiSheaf G')
     (hbF' : PreservesAffineLimits F') (hbG' : PreservesAffineLimits G')
@@ -196,7 +198,7 @@ theorem exists_isPullback_of_isAffineOverAffineOpen [IsLocallyNoetherian S]
   -- the stage of the presentation through which the section factors, as a test object
   let V : (lfpPart (IsLocallyNoetherianOver (S := S))).FullSubcategory := D.obj (op l)
   let Vp : (IsLocallyNoetherianOver (S := S)).FullSubcategory := ⟨V.obj, V.property.1⟩
-  have hVlfp : LocallyOfFinitePresentation V.obj.hom := V.property.2
+  have hVlfp : AlgebraicGeometry.LocallyOfFinitePresentation V.obj.hom := V.property.2
   have hVtest : IsAffineFiniteTypeOverAffineOpen Vp.obj :=
     isAffineFiniteTypeOverAffineOpen_of_finitePresentation (haff (op l)) U (g (op l))
       (hgfac (op l)) (hgfp (op l))
@@ -206,7 +208,7 @@ theorem exists_isPullback_of_isAffineOverAffineOpen [IsLocallyNoetherian S]
   obtain ⟨x, rfl⟩ := (uliftYonedaEquiv.{max w (u + 1)} (X := Xs)
     (F := (IsLocallyNoetherianOver (S := S)).ι.op ⋙ F')).symm.surjective fst
   -- Stacks 0GE4: the representing object is locally of finite presentation over `S`
-  have hXslfp : LocallyOfFinitePresentation Xs.obj.hom :=
+  have hXslfp : AlgebraicGeometry.LocallyOfFinitePresentation Xs.obj.hom :=
     locallyOfFinitePresentation_of_preservesAffineLimitsOnSubcategory Xs
       (preservesAffineLimitsOnSubcategory_of_isPullback hpb
         (preservesAffineLimitsOnSubcategory_of_preservesAffineLimits hbF')
@@ -311,7 +313,7 @@ noncomputable def overOpenRestrict {A T : Over S} (m : A ⟶ T) (V : T.left.Open
     overOpen A (m.left ⁻¹ᵁ V) ⟶ overOpen T V :=
   Over.homMk (m.left.resLE V (m.left ⁻¹ᵁ V) le_rfl) (by
     simp only [overOpen_hom]
-    rw [← Category.assoc, Scheme.Hom.resLE_comp_ι, Category.assoc, Over.w m])
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, Category.assoc, Over.w m])
 
 /-- The restriction of `m` over `V`, followed by the inclusion of `V` into `T`, is the inclusion of
 the preimage of `V` into `A` followed by `m`. -/
@@ -320,7 +322,7 @@ lemma overOpenRestrict_comp_overOpenι {A T : Over S} (m : A ⟶ T) (V : T.left.
     overOpenRestrict m V ≫ overOpenι T V = overOpenι A (m.left ⁻¹ᵁ V) ≫ m := by
   refine Over.OverMorphism.ext ?_
   rw [Over.comp_left, Over.comp_left, overOpenι_left, overOpenι_left]
-  exact Scheme.Hom.resLE_comp_ι m.left _
+  exact AlgebraicGeometry.Scheme.Hom.resLE_comp_ι m.left _
 
 /-- The section of `G'` over an open subobject of `T` cut out by a section over `T`, read as a
 transformation out of the functor of points of that open subobject. -/
@@ -468,7 +470,7 @@ noncomputable def gluingData : Scheme.BasisGluingData T.left (GluingOpens T) whe
 
 /-- The scheme glued from the local representing objects, by Stacks 01LH. -/
 @[implicit_reducible]
-noncomputable def glued : Scheme.{u} :=
+noncomputable def glued : AlgebraicGeometry.Scheme.{u} :=
   L.gluingData.glued (isBasis_gluingOpens T)
 
 /-- Its structure morphism to the underlying scheme of `T`. -/
@@ -528,8 +530,8 @@ lemma chartOver_comp_toOver (V : GluingOpens T) :
 
 /-- Each chart of the glued object is an open immersion. -/
 instance isOpenImmersion_chartOver (V : GluingOpens T) :
-    IsOpenImmersion (L.chartOver V).left := by
-  have hι : IsOpenImmersion (overOpenι T V.val).left := by
+    AlgebraicGeometry.IsOpenImmersion (L.chartOver V).left := by
+  have hι : AlgebraicGeometry.IsOpenImmersion (overOpenι T V.val).left := by
     rw [overOpenι_left]
     infer_instance
   exact MorphismProperty.of_isPullback (L.isPullback_chartOver_left V) hι
@@ -553,7 +555,7 @@ lemma mem_chartRange_apply {V : GluingOpens T} {A : Over S} (k : A ⟶ L.obj V) 
     (k ≫ L.chartOver V).left z ∈ L.chartRange V := by
   refine ⟨k.left z, ?_⟩
   rw [Over.comp_left]
-  exact (Scheme.Hom.comp_apply k.left (L.chartOver V).left z).symm
+  exact (AlgebraicGeometry.Scheme.Hom.comp_apply k.left (L.chartOver V).left z).symm
 
 /-- A point of `chartRange V` maps into `V` under the morphism to `T`. -/
 lemma toOver_mem_of_mem_chartRange {V : GluingOpens T} {z : L.gluedOver.left}
@@ -561,14 +563,14 @@ lemma toOver_mem_of_mem_chartRange {V : GluingOpens T} {z : L.gluedOver.left}
   obtain ⟨y, rfl⟩ := hz
   have h := congrArg Over.Hom.left (L.chartOver_comp_toOver V)
   rw [Over.comp_left, Over.comp_left] at h
-  rw [← Scheme.Hom.comp_apply, h, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h, AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact ((L.proj V).left y).property
 
 /-- A point of the glued object which maps into `V` under the morphism to `T` lies in
 `chartRange V`. -/
 lemma mem_chartRange_of_toOver_mem (V : GluingOpens T) (z : L.gluedOver.left)
     (hz : L.toOver.left z ∈ V.val) : z ∈ L.chartRange V := by
-  obtain ⟨y, -, hy⟩ := Scheme.exists_preimage_of_isPullback
+  obtain ⟨y, -, hy⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback
     (L.isPullback_chartOver_left V) ⟨L.toOver.left z, hz⟩ z rfl
   exact ⟨y, hy⟩
 
@@ -587,14 +589,14 @@ over `V` factors through that chart. -/
 private lemma exists_comp_chartOver_eq {A : Over S} (V : GluingOpens T) (p : A ⟶ L.gluedOver)
     (hr : Set.range (⇑p.left) ⊆ Set.range (⇑(L.chartOver V).left)) :
     ∃ q : A ⟶ L.obj V, q ≫ L.chartOver V = p := by
-  refine ⟨Over.homMk (IsOpenImmersion.lift (L.chartOver V).left p.left hr) ?_, ?_⟩
+  refine ⟨Over.homMk (AlgebraicGeometry.IsOpenImmersion.lift (L.chartOver V).left p.left hr) ?_, ?_⟩
   · have h1 : (L.obj V).hom = (L.chartOver V).left ≫ L.gluedOver.hom :=
       (Over.w (L.chartOver V)).symm
-    rw [h1, ← Category.assoc, IsOpenImmersion.lift_fac]
+    rw [h1, ← Category.assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac]
     exact Over.w p
   · refine Over.OverMorphism.ext ?_
     rw [Over.comp_left]
-    exact IsOpenImmersion.lift_fac _ _ hr
+    exact AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ hr
 
 /-- Over an open of `A` whose image in the glued object lies in the chart of `W`, two morphisms
 into the local representing objects which become equal in the glued object both factor through
@@ -747,7 +749,7 @@ lemma eq_of_hom_over_basis
       refine L.mem_chartRange_of_toOver_mem V (p.left y) ?_
       have h := congrArg Over.Hom.left hp
       rw [Over.comp_left, Over.comp_left, overOpenι_left] at h
-      rw [← Scheme.Hom.comp_apply, h, Scheme.Hom.comp_apply]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h, AlgebraicGeometry.Scheme.Hom.comp_apply]
       exact (k.left y).property
     exact L.exists_comp_chartOver_eq V p hrange
   have hmono : ∀ {c c' : A' ⟶ overOpen T V.val},
@@ -801,7 +803,7 @@ lemma existsUnique_hom_gluedOver (haF' : IsZariskiSheaf F')
     ∃! n : A' ⟶ L.gluedOver, F'.map n.op xF = xb ∧ n ≫ L.toOver = m := by
   classical
   have hcov : ⨆ V : GluingOpens T, m.left ⁻¹ᵁ (V.val : T.left.Opens) = ⊤ := by
-    rw [← Scheme.Hom.preimage_iSup, iSup_gluingOpens, Scheme.Hom.preimage_top]
+    rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup, iSup_gluingOpens, AlgebraicGeometry.Scheme.Hom.preimage_top]
   have hlocb : ∀ V : GluingOpens T,
       a'.app (op (overOpen A' (m.left ⁻¹ᵁ V.val)))
           (F'.map (overOpenι A' (m.left ⁻¹ᵁ V.val)).op xb)
@@ -916,7 +918,7 @@ end LocalRepData
 the basis of opens of `T` which are affine and lie over an affine open of `S`, the fibre product
 of `F'` and that member over `G'` is representable by the affine case
 `AlgebraicGeometry.ExtendingFunctors.exists_isPullback_of_isAffineOverAffineOpen`. -/
-theorem nonempty_localRepData [IsLocallyNoetherian S]
+theorem nonempty_localRepData [AlgebraicGeometry.IsLocallyNoetherian S]
     {F' G' : (Over S)ᵒᵖ ⥤ Type (max w (u + 1))} {a' : F' ⟶ G'}
     (haF' : IsZariskiSheaf F') (haG' : IsZariskiSheaf G')
     (hbF' : PreservesAffineLimits F') (hbG' : PreservesAffineLimits G')
@@ -949,7 +951,7 @@ product at every object of `Sch/S`, both the existence and the uniqueness being 
 object. -/
 @[stacks 0GE5 "implication (3) ⇒ (1)", sga "3 XI 3.4" "special case"]
 theorem relativelyRepresentable_of_isRepresentableOnAffineFiniteType
-    (τ : CoveringTopology) [IsLocallyNoetherian S]
+    (τ : CoveringTopology) [AlgebraicGeometry.IsLocallyNoetherian S]
     {F' G' : (Over S)ᵒᵖ ⥤ Type (max w (u + 1))} (a' : F' ⟶ G')
     (hF' : IsLimitPreservingSheaf τ F') (hG' : IsLimitPreservingSheaf τ G')
     (h3 : IsRepresentableOnAffineFiniteType.{w}
@@ -972,7 +974,7 @@ subcategory of locally Noetherian objects over `S`, the following are equivalent
 3. `a` is representable at every test object which is affine of finite type over `S` and maps into
    an affine open of `S`. -/
 @[stacks 0GE5]
-theorem relativelyRepresentable_tfae (τ : CoveringTopology) [IsLocallyNoetherian S]
+theorem relativelyRepresentable_tfae (τ : CoveringTopology) [AlgebraicGeometry.IsLocallyNoetherian S]
     {F' G' : (Over S)ᵒᵖ ⥤ Type (max w (u + 1))} (a' : F' ⟶ G')
     (hF' : IsLimitPreservingSheaf τ F') (hG' : IsLimitPreservingSheaf τ G') :
     List.TFAE
@@ -991,3 +993,4 @@ theorem relativelyRepresentable_tfae (τ : CoveringTopology) [IsLocallyNoetheria
 end AlgebraicGeometry.ExtendingFunctors
 
 end
+end Stacks

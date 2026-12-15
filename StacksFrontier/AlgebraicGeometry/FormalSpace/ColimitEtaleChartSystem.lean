@@ -29,16 +29,18 @@ transition morphisms and an étale chart system with such a bound is a formal al
 * [Stacks Project, Tag 0AIU](https://stacks.math.columbia.edu/tag/0AIU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
-open AlgebraicGeometry.FormalSpace.CartesianColimit (equifibered_colimit_isPullback)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
+open _root_.Stacks.AlgebraicGeometry.FormalSpace.CartesianColimit (equifibered_colimit_isPullback)
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A functor preserves a commuting square of morphisms. -/
 private theorem map_comp_eq_map_comp {C D : Type*} [Category C] [Category D] (F : C ⥤ D)
@@ -55,22 +57,22 @@ of the site is represented by an object `W` of the site, étale over `U`, with
 theorem isRepresentableEtale_of_etale_over_affinePoints
     {X Z : FppfSheaf B S hS} (Φ : X ⟶ Z) (f : Cardinal.{u} → Cardinal.{u})
     (hfmono : Monotone f) (hf : ∀ s < B.cutoff, f s < B.cutoff)
-    (h : ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+    (h : ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
       ∀ ξ : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj U ⟶ Z,
       ∃ (W : BigFppfOver B S hS) (p : W ⟶ U)
         (r : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj W ⟶ X),
         IsPullback r ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map p) Φ ξ ∧
-        Etale ((BigFppfOver.toScheme B S hS).map p) ∧
-        ((BigFppfOver.toScheme B S hS).obj W).size ≤
-          f ((BigFppfOver.toScheme B S hS).obj U).size) :
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) ∧
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W)) ≤
+          f (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U))) :
     IsRepresentableEtale B S hS Φ := by
   classical
   have hkey : ∀ (T : BigFppfOver B S hS) (ξ : (uliftYoneda.{u + 1}).obj T ⟶ Z.obj),
       ∃ (V : BigFppfOver B S hS) (q : V ⟶ T) (Wt : BigFppfOver B S hS) (m : Wt ⟶ V)
-        (e : (uliftYoneda.{u + 1}).obj Wt ≅ pullback ((uliftYoneda.{u + 1}).map q ≫ ξ) Φ.hom),
-        Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
-        Etale ((BigFppfOver.toScheme B S hS).map q) ∧
-        Etale ((BigFppfOver.toScheme B S hS).map m) ∧
+        (e : (uliftYoneda.{u + 1}).obj Wt ≅ Limits.pullback ((uliftYoneda.{u + 1}).map q ≫ ξ) Φ.hom),
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map m) ∧
         e.hom ≫ pullback.fst ((uliftYoneda.{u + 1}).map q ≫ ξ) Φ.hom =
           (uliftYoneda.{u + 1}).map m := by
     intro T ξ
@@ -82,9 +84,9 @@ theorem isRepresentableEtale_of_etale_over_affinePoints
     set ξV : J.uliftYoneda.{u + 1}.obj V ⟶ Z := ⟨(uliftYoneda.{u + 1}).map q ≫ ξ⟩ with hξV
     choose W p r hpb hpet hpsize using fun i =>
       h (Xf i) (hXaff i) (J.uliftYoneda.{u + 1}.map (j i) ≫ ξV)
-    have hWsize : ∀ i, ((BigFppfOver.toScheme B S hS).obj (W i)).size ≤
-        max ((BigFppfOver.toScheme B S hS).obj T).size
-          (f ((BigFppfOver.toScheme B S hS).obj T).size) := fun i =>
+    have hWsize : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W i))) ≤
+        max (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T))
+          (f (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T))) := fun i =>
       (hpsize i).trans ((hfmono (hXsize i)).trans (le_max_right _ _))
     obtain ⟨Wt, jw, hjwopen, hjwcov, -, ⟨hWsite⟩, ⟨hWsheaf⟩⟩ :=
       BigFppfOver.exists_isColimitUliftYoneda_of_size_le B S hS W
@@ -92,27 +94,27 @@ theorem isRepresentableEtale_of_etale_over_affinePoints
         (hιsize.trans (le_max_left _ _)) hWsize
     set m : Wt ⟶ V := Cofan.IsColimit.desc hWsite (fun i => p i ≫ j i) with hm
     have hmfac : ∀ i, jw i ≫ m = p i ≫ j i := fun i => Cofan.IsColimit.fac hWsite _ i
-    have hmet : Etale ((BigFppfOver.toScheme B S hS).map m) := by
+    have hmet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map m) := by
       let 𝒰 : ((BigFppfOver.toScheme B S hS).obj Wt).OpenCover.{u} :=
         { I₀ := ι
           X := fun i => (BigFppfOver.toScheme B S hS).obj (W i)
           f := fun i => (BigFppfOver.toScheme B S hS).map (jw i)
           mem₀ := by
-            rw [Scheme.presieve₀_mem_precoverage_iff]
+            rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
             exact ⟨hjwcov, hjwopen⟩ }
-      have _ : IsZariskiLocalAtSource (@Etale.{u}) :=
-        HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale.{u}) (Q := RingHom.Etale)
-      refine IsZariskiLocalAtSource.of_openCover 𝒰 fun i => ?_
+      have _ : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale.{u}) :=
+        AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale.{u}) (Q := RingHom.Etale)
+      refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover 𝒰 fun i => ?_
       rw [show 𝒰.f i ≫ (BigFppfOver.toScheme B S hS).map m = _ from
         map_comp_eq_map_comp (BigFppfOver.toScheme B S hS) (hmfac i)]
-      have _ : Etale ((BigFppfOver.toScheme B S hS).map (p i)) := hpet i
+      have _ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (p i)) := hpet i
       have _ : _root_.AlgebraicGeometry.IsOpenImmersion
         ((BigFppfOver.toScheme B S hS).map (j i)) := hjopen i
       infer_instance
     have ht : IsPullback (pullback.snd ξV Φ) (pullback.fst ξV Φ) Φ ξV :=
       (IsPullback.of_hasPullback ξV Φ).flip
     have hleft := fun i => IsPullback.of_right' (hpb i) ht
-    obtain ⟨hPcol⟩ := Sheaf.nonempty_isColimit_cofanMk_of_isPullback J
+    obtain ⟨hPcol⟩ := CategoryTheory.Sheaf.nonempty_isColimit_cofanMk_of_isPullback J
       (fun i => J.uliftYoneda.{u + 1}.map (j i)) hsheaf (pullback.fst ξV Φ) _
       (fun i => J.uliftYoneda.{u + 1}.map (p i)) hleft
     set eW := IsColimit.coconePointUniqueUpToIso hWsheaf hPcol with heW
@@ -123,7 +125,7 @@ theorem isRepresentableEtale_of_etale_over_affinePoints
           J.uliftYoneda.{u + 1}.map (p i) ≫ J.uliftYoneda.{u + 1}.map (j i) := by
         rw [← Category.assoc]
         rw [show J.uliftYoneda.{u + 1}.map (jw i) ≫ eW.hom =
-          (Cofan.mk (pullback ξV Φ)
+          (Cofan.mk (Limits.pullback ξV Φ)
             fun k ↦ ht.lift (r k) (J.uliftYoneda.{u + 1}.map (p k) ≫
               J.uliftYoneda.{u + 1}.map (j k))
               (by rw [(hpb k).w, Category.assoc])).ι.app ⟨i⟩ from h1]
@@ -186,19 +188,19 @@ theorem isFormalAlgebraicSpace_of_etaleChartSystem
     (f : I → Cardinal.{u} → Cardinal.{u}) (hfmono : ∀ k, Monotone (f k))
     (hf : ∀ k, ∀ s < B.cutoff, f k s < B.cutoff)
     (hαet : ∀ (k : I) (i : Λ) (U : BigFppfOver B S hS),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
       ∀ ξ : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj U ⟶ E.obj i,
       ∃ (W : BigFppfOver B S hS) (pr : W ⟶ U)
         (c : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj W ⟶ (G k).obj i),
         IsPullback c ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map pr)
           ((α k).app i) ξ ∧
-        Etale ((BigFppfOver.toScheme B S hS).map pr) ∧
-        ((BigFppfOver.toScheme B S hS).obj W).size ≤
-          f k ((BigFppfOver.toScheme B S hS).obj U).size)
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map pr) ∧
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W)) ≤
+          f k (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)))
     (hα : ∀ k, (α k).Equifibered)
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      ∀ i : Λ, Sheaf.IsLocallySurjective (Sigma.desc (fun k ↦ (α k).app i)))
+      ∀ i : Λ, Sheaf.IsLocallySurjective (Limits.Sigma.desc (fun k ↦ (α k).app i)))
     (Z : FppfSheaf B S hS) (hZset : SatisfiesSetTheoreticCondition B S hS Z)
     (hZ : Nonempty (Z ≅ colimit E)) :
     IsFormalAlgebraicSpace B S hS Z := by
@@ -209,13 +211,13 @@ theorem isFormalAlgebraicSpace_of_etaleChartSystem
   have hsq : ∀ (k : I) (i : Λ),
       IsPullback (colimit.ι (G k) i) ((α k).app i) (colimMap (α k)) (colimit.ι E i) := by
     intro k i
-    have _ : IsConnected (Under i) := IsFiltered.isConnected _
+    have _ : CategoryTheory.IsConnected (Under i) := IsFiltered.isConnected _
     exact equifibered_colimit_isPullback (α k) (hα k) i
   refine ⟨hZset, I, (fun k ↦ colimit (G k)), (fun k ↦ colimMap (α k) ≫ eZ.inv), haff, ?_, ?_⟩
   · intro k
     refine isRepresentableEtale_of_etale_over_affinePoints B S hS
       (colimMap (α k) ≫ eZ.inv) (f k) (hfmono k) (hf k) fun U hU ξ ↦ ?_
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
     have : CompactSpace ((BigFppfOver.toScheme B S hS).obj U) := inferInstance
     obtain ⟨i, ξ', hξ'⟩ :=
       exists_factor_through_stage_of_compact B S hS E hmono U (ξ ≫ eZ.hom)
@@ -237,9 +239,9 @@ theorem isFormalAlgebraicSpace_of_etaleChartSystem
       simpa using h
     have hcolim : eZ.inv ≫ k = eZ.inv ≫ l := by
       refine colimit.hom_ext (fun i ↦ ?_)
-      have hepi : Epi (Sigma.desc (fun m ↦ (α m).app i)) :=
+      have hepi : Epi (Limits.Sigma.desc (fun m ↦ (α m).app i)) :=
         (Sheaf.isLocallySurjective_iff_epi _).mp (hcov i)
-      refine (cancel_epi (Sigma.desc (fun m ↦ (α m).app i))).1 (Sigma.hom_ext _ _ (fun m ↦ ?_))
+      refine (cancel_epi (Limits.Sigma.desc (fun m ↦ (α m).app i))).1 (Sigma.hom_ext _ _ (fun m ↦ ?_))
       have hm := hζkl m
       simp only [Category.assoc] at hm
       have hm2 := congrArg (fun t ↦ colimit.ι (G m) i ≫ t) hm
@@ -250,3 +252,4 @@ theorem isFormalAlgebraicSpace_of_etaleChartSystem
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

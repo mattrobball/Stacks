@@ -93,13 +93,13 @@ end Stacks.Thickenings
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- A universal first order thickening over `X` stays universal over `X'` after composing its
 structure morphism with an isomorphism `X ≅ X'`. -/
-theorem IsUniversalFirstOrderThickening.comp_iso {X X' Z' : AlgebraicSpaces B S hS}
-    {Z : Subfunctor Z'.obj} {p : Z' ⟶ X} (hp : IsUniversalFirstOrderThickening B S hS Z p)
-    (ψ : X ≅ X') : IsUniversalFirstOrderThickening B S hS Z (p ≫ ψ.hom) where
+theorem _root_.Stacks.AlgebraicGeometry.Space.IsUniversalFirstOrderThickening.comp_iso {X X' Z' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    {Z : Subfunctor Z'.obj} {p : Z' ⟶ X} (hp : Stacks.AlgebraicGeometry.Space.IsUniversalFirstOrderThickening B S hS Z p)
+    (ψ : X ≅ X') : Stacks.AlgebraicGeometry.Space.IsUniversalFirstOrderThickening B S hS Z (p ≫ ψ.hom) where
   firstOrder := hp.firstOrder
   existsUnique_lift := by
     intro T' T hT a b hab
@@ -117,25 +117,25 @@ theorem IsUniversalFirstOrderThickening.comp_iso {X X' Z' : AlgebraicSpaces B S 
 
 /-- The ambient scheme of the universal first order thickening of a morphism of the site, as an
 object of the site. -/
-noncomputable abbrev siteThickeningObj {V₀ U₀ : BigFppfOver B S hS} (q : V₀ ⟶ U₀)
-    [_root_.AlgebraicGeometry.FormallyUnramified ((BigFppfOver.toScheme B S hS).map q)] :
-    BigFppfOver B S hS :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.siteThickeningObj {V₀ U₀ : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (q : V₀ ⟶ U₀)
+    [_root_.AlgebraicGeometry.FormallyUnramified ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q)] :
+    Stacks.AlgebraicGeometry.BigFppfOver B S hS :=
   Over.mk (Y := ⟨(Stacks.Thickenings.universalFirstOrderThickening
-      ((BigFppfOver.toScheme B S hS).map q)).ambient,
-      contains_ambient_of_isUniversalFirstOrderThickening B V₀.left.property U₀.left.property _ _ _
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q)).ambient,
+      Stacks.AlgebraicGeometry.Space.contains_ambient_of_isUniversalFirstOrderThickening B V₀.left.property U₀.left.property _ _ _
         (Stacks.Thickenings.universalFirstOrderThickening_isUniversal _)⟩)
     (ObjectProperty.homMk (Stacks.Thickenings.universalFirstOrderThickening
-      ((BigFppfOver.toScheme B S hS).map q)).toBase ≫ U₀.hom)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q)).toBase ≫ U₀.hom)
 
 /-- The inclusion of the source into the ambient scheme of its universal first order thickening,
 as a morphism of the site. -/
-noncomputable abbrev siteThickeningInclusion {V₀ U₀ : BigFppfOver B S hS} (q : V₀ ⟶ U₀)
-    [_root_.AlgebraicGeometry.FormallyUnramified ((BigFppfOver.toScheme B S hS).map q)] :
-    V₀ ⟶ siteThickeningObj B S hS q :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.siteThickeningInclusion {V₀ U₀ : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (q : V₀ ⟶ U₀)
+    [_root_.AlgebraicGeometry.FormallyUnramified ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q)] :
+    V₀ ⟶ Stacks.AlgebraicGeometry.Space.siteThickeningObj B S hS q :=
   Over.homMk (ObjectProperty.homMk (Stacks.Thickenings.universalFirstOrderThickening
-      ((BigFppfOver.toScheme B S hS).map q)).inclusion) (by
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q)).inclusion) (by
     have h := Stacks.Thickenings.universalFirstOrderThickening_inclusion_comp_toBase
-      ((BigFppfOver.toScheme B S hS).map q)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q)
     have hw := Over.w q
     refine Eq.trans ?_ hw
     change _ ≫ (_ ≫ _) = _
@@ -145,19 +145,19 @@ noncomputable abbrev siteThickeningInclusion {V₀ U₀ : BigFppfOver B S hS} (q
 
 /-- The structure morphism of the universal first order thickening of a morphism of the site, as a
 morphism of the site. -/
-noncomputable abbrev siteThickeningToBase {V₀ U₀ : BigFppfOver B S hS} (q : V₀ ⟶ U₀)
-    [_root_.AlgebraicGeometry.FormallyUnramified ((BigFppfOver.toScheme B S hS).map q)] :
-    siteThickeningObj B S hS q ⟶ U₀ :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.siteThickeningToBase {V₀ U₀ : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (q : V₀ ⟶ U₀)
+    [_root_.AlgebraicGeometry.FormallyUnramified ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q)] :
+    Stacks.AlgebraicGeometry.Space.siteThickeningObj B S hS q ⟶ U₀ :=
   Over.homMk (ObjectProperty.homMk (Stacks.Thickenings.universalFirstOrderThickening
-      ((BigFppfOver.toScheme B S hS).map q)).toBase) rfl
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q)).toBase) rfl
 
 /-- The ambient object `AlgebraicGeometry.Space.siteThickeningObj` of the site is a universal
 first order thickening of the morphism of schemes underlying `q`. -/
-theorem isUniversal_siteThickening {V₀ U₀ : BigFppfOver B S hS} (q : V₀ ⟶ U₀)
-    [_root_.AlgebraicGeometry.FormallyUnramified ((BigFppfOver.toScheme B S hS).map q)] :
-    Stacks.Thickenings.IsUniversalFirstOrderThickening ((BigFppfOver.toScheme B S hS).map q)
-      ((BigFppfOver.toScheme B S hS).map (siteThickeningInclusion B S hS q))
-      ((BigFppfOver.toScheme B S hS).map (siteThickeningToBase B S hS q)) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isUniversal_siteThickening {V₀ U₀ : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (q : V₀ ⟶ U₀)
+    [_root_.AlgebraicGeometry.FormallyUnramified ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q)] :
+    Stacks.Thickenings.IsUniversalFirstOrderThickening ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.siteThickeningInclusion B S hS q))
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.siteThickeningToBase B S hS q)) :=
   Stacks.Thickenings.universalFirstOrderThickening_isUniversal _
 
 /-- **Comparison of the conormal sheaves of a morphism of schemes and of the morphism of algebraic
@@ -175,41 +175,41 @@ a universal first order thickening of algebraic spaces
 module is read on the representing scheme by
 `AlgebraicGeometry.Space.isFiniteLocallyFreeOnSite_conormalModule_of_representable`, and the
 closed immersion there is identified with the inclusion of the scheme-level thickening. -/
-theorem isFiniteLocallyFreeOnSite_conormalSheaf_of_scheme {V₀ U₀ : BigFppfOver B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFiniteLocallyFreeOnSite_conormalSheaf_of_scheme {V₀ U₀ : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     (q : V₀ ⟶ U₀)
-    [_root_.AlgebraicGeometry.FormallyUnramified ((BigFppfOver.toScheme B S hS).map q)]
-    (s : UniversalFirstOrderThickening B S hS ((schemeSpaceFunctor B S hS).map q))
-    (hF : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      (Stacks.Thickenings.universalConormalSheaf ((BigFppfOver.toScheme B S hS).map q))) :
-    SheafOfModules.IsFiniteLocallyFreeOnSite (conormalSheaf B S hS s) := by
-  let i := siteThickeningInclusion B S hS q
-  let s₁ := UniversalFirstOrderThickening.ofSite s.formallyUnramified i
-    (siteThickeningToBase B S hS q) (isUniversal_siteThickening B S hS q)
-  refine SheafOfModules.IsFiniteLocallyFreeOnSite.of_iso
-    (UniversalFirstOrderThickening.conormalSheafIso s₁ s) ?_
-  refine (isFiniteLocallyFreeOnSite_conormalSheaf_iff B S hS s₁).2 ?_
-  let V' := siteThickeningObj B S hS q
-  let Zc : ClosedSubspaces B S hS (yoneda.obj V') := s₁.closedSub
-  let j₀ := representedClosedHom B S hS V' Zc
-  let eI : yoneda.obj (representedClosedObj B S hS V' Zc) ≅ Zc.val.toFunctor :=
-    @asIso _ _ _ _ (Zc.property.2.rep.fst (idEtaleChart B S hS V').obj.hom)
-      (isIso_representedClosedMap_hom B S hS V' Zc)
-  let aY : yoneda.obj (representedClosedObj B S hS V' Zc) ≅ yoneda.obj V₀ :=
+    [_root_.AlgebraicGeometry.FormallyUnramified ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q)]
+    (s : Stacks.AlgebraicGeometry.Space.UniversalFirstOrderThickening B S hS ((Stacks.AlgebraicGeometry.schemeSpaceFunctor B S hS).map q))
+    (hF : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+      (Stacks.Thickenings.universalConormalSheaf ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q))) :
+    Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite (Stacks.AlgebraicGeometry.Space.conormalSheaf B S hS s) := by
+  let i := Stacks.AlgebraicGeometry.Space.siteThickeningInclusion B S hS q
+  let s₁ := Stacks.AlgebraicGeometry.Space.UniversalFirstOrderThickening.ofSite s.formallyUnramified i
+    (Stacks.AlgebraicGeometry.Space.siteThickeningToBase B S hS q) (Stacks.AlgebraicGeometry.Space.isUniversal_siteThickening B S hS q)
+  refine Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite.of_iso
+    (Stacks.AlgebraicGeometry.Space.UniversalFirstOrderThickening.conormalSheafIso s₁ s) ?_
+  refine (Stacks.AlgebraicGeometry.Space.isFiniteLocallyFreeOnSite_conormalSheaf_iff B S hS s₁).2 ?_
+  let V' := Stacks.AlgebraicGeometry.Space.siteThickeningObj B S hS q
+  let Zc : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS (yoneda.obj V') := s₁.closedSub
+  let j₀ := Stacks.AlgebraicGeometry.Space.representedClosedHom B S hS V' Zc
+  let eI : yoneda.obj (Stacks.AlgebraicGeometry.Space.representedClosedObj B S hS V' Zc) ≅ Zc.val.toFunctor :=
+    @asIso _ _ _ _ (Zc.property.2.rep.fst (Stacks.AlgebraicGeometry.Space.idEtaleChart B S hS V').obj.hom)
+      (Stacks.AlgebraicGeometry.Space.isIso_representedClosedMap_hom B S hS V' Zc)
+  let aY : yoneda.obj (Stacks.AlgebraicGeometry.Space.representedClosedObj B S hS V' Zc) ≅ yoneda.obj V₀ :=
     eI ≪≫ s₁.sourceIso.symm
-  let a : representedClosedObj B S hS V' Zc ≅ V₀ := yoneda.preimageIso aY
+  let a : Stacks.AlgebraicGeometry.Space.representedClosedObj B S hS V' Zc ≅ V₀ := yoneda.preimageIso aY
   have haY : yoneda.map a.hom = aY.hom := yoneda.map_preimage aY.hom
   have ha : a.hom ≫ i = j₀ := by
     apply yoneda.map_injective
-    rw [yoneda.map_comp, haY, yoneda_map_representedClosedHom]
+    rw [yoneda.map_comp, haY, Stacks.AlgebraicGeometry.Space.yoneda_map_representedClosedHom]
     change eI.hom ≫ s₁.sourceIso.inv ≫ yoneda.map i = eI.hom ≫ Zc.val.ι
     congr 1
     refine (Iso.inv_comp_eq _).2 ?_
     exact (Subfunctor.toRange_ι (yoneda.map i)).symm
-  refine isFiniteLocallyFreeOnSite_conormalModule_of_representable B S hS V' Zc ?_
+  refine Stacks.AlgebraicGeometry.Space.isFiniteLocallyFreeOnSite_conormalModule_of_representable B S hS V' Zc ?_
   exact Stacks.Thickenings.isFiniteLocallyFree_schemeConormalSheaf_of_iso _ _
-    ((BigFppfOver.toScheme B S hS).mapIso a) (Iso.refl _)
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).mapIso a) (Iso.refl _)
     ((Category.comp_id _).trans
-      (((BigFppfOver.toScheme B S hS).congr_map ha.symm).trans (Functor.map_comp _ _ _))) hF
+      (((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).congr_map ha.symm).trans (Functor.map_comp _ _ _))) hF
 
 end AlgebraicGeometry.Space
 

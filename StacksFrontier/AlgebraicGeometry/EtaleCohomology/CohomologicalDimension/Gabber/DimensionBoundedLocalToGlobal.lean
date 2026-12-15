@@ -45,13 +45,15 @@ dimension hypothesis carried along.
 * [Stacks Project, Tag 06LK](https://stacks.math.columbia.edu/tag/06LK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TopologicalSpace _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 open Stacks.EtaleCohomology
 
@@ -75,7 +77,7 @@ theorem PuncturedSpectrumVanishingBound.upTo {n : ℕ} (h : PuncturedSpectrumVan
 `AlgebraicGeometry.Scheme.PuncturedStalkVanishing`, for maximal points `η` of `X ∖ U` with
 `dim 𝒪_{X,η} ≤ D`. -/
 def PuncturedStalkVanishingUpTo (n D : ℕ) : Prop :=
-  ∀ (X : Scheme.{u}) [IsNoetherian X], IsUnit (n : Γ(X, ⊤)) →
+  ∀ (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X], IsUnit (n : Γ(X, ⊤)) →
     ∀ (U : X.Opens) (η : X), η ∉ U → (∀ x : X, η ∈ closure ({x} : Set X) → x ∉ U → x = η) →
       ringKrullDim (X.presheaf.stalk η) ≤ D →
       ∀ G : Sheaf U.toScheme.smallEtaleTopology AddCommGrpCat.{u + 1},
@@ -89,10 +91,10 @@ def PuncturedStalkVanishingUpTo (n D : ℕ) : Prop :=
 `AlgebraicGeometry.Scheme.GenericPointSupportKilling`, for maximal points `η` of `X ∖ U` with
 `dim 𝒪_{X,η} ≤ D`. -/
 def GenericPointSupportKillingUpTo (n D : ℕ) : Prop :=
-  ∀ (X : Scheme.{u}) [IsNoetherian X], IsUnit (n : Γ(X, ⊤)) →
+  ∀ (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X], IsUnit (n : Γ(X, ⊤)) →
     ∀ (U : X.Opens) (η : X), η ∉ U → (∀ x : X, η ∈ closure ({x} : Set X) → x ∉ U → x = η) →
       ringKrullDim (X.presheaf.stalk η) ≤ D →
-      ∀ c : WithBot ℕ∞, IsTorsionVanishingBound (Spec (.of (X.residueField η))) n c →
+      ∀ c : WithBot ℕ∞, IsTorsionVanishingBound (AlgebraicGeometry.Spec (.of (X.residueField η))) n c →
         ∀ F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1},
           (∀ (T : X.Etale) (x : F.obj.obj (op T)), n • x = 0) →
             ∀ i : ℕ, c + 2 * ringKrullDim (X.presheaf.stalk η) < i →
@@ -108,7 +110,7 @@ variable {n : ℕ}
 the local ring at the image of `s` has dimension at most `D`: the strict henselization then has
 dimension at most `D` (Stacks 06LK). -/
 theorem exists_isTorsionVanishingBound_puncturedSpectrum_etaleLocalRing_of_le {D : ℕ}
-    (h : PuncturedSpectrumVanishingBoundUpTo.{u} n D) (B : BigEtaleSite.{u}) {X : Scheme.{u}}
+    (h : PuncturedSpectrumVanishingBoundUpTo.{u} n D) (B : BigEtaleSite.{u}) {X : AlgebraicGeometry.Scheme.{u}}
     (hS : B.Contains X) (s : GeometricPoint X)
     [IsNoetherianRing ↥(X.presheaf.stalk (s.hom (closedPoint s.residueField)))]
     (hD : ringKrullDim ↥(X.presheaf.stalk (s.hom (closedPoint s.residueField))) ≤ D)
@@ -155,14 +157,14 @@ theorem puncturedStalkVanishingUpTo_of_puncturedSpectrumVanishingBoundUpTo {D : 
   let B := BigEtaleSite.containing X
   have hS : B.Contains X := BigEtaleSite.contains_containing _
   -- instance search for these goals wanders off in the present import closure
-  have : QuasiCompact U.ι := @instQuasiCompactOfIsLocallyNoetherianOfIsOpenImmersion X U.toScheme
-    IsNoetherian.toIsLocallyNoetherian U.ι (Scheme.Opens.instIsOpenImmersionι U)
-  have : QuasiSeparated U.ι := @IsSeparated.instQuasiSeparated _ _ U.ι
-    (@IsSeparated.isSeparated_of_mono _ _ U.ι
-      (@IsOpenImmersion.mono _ _ U.ι (Scheme.Opens.instIsOpenImmersionι U)))
+  have : AlgebraicGeometry.QuasiCompact U.ι := @AlgebraicGeometry.instQuasiCompactOfIsLocallyNoetherianOfIsOpenImmersion X U.toScheme
+    AlgebraicGeometry.IsNoetherian.toIsLocallyNoetherian U.ι (AlgebraicGeometry.Scheme.Opens.instIsOpenImmersionι U)
+  have : AlgebraicGeometry.QuasiSeparated U.ι := @AlgebraicGeometry.IsSeparated.instQuasiSeparated _ _ U.ι
+    (@AlgebraicGeometry.IsSeparated.isSeparated_of_mono _ _ U.ι
+      (@AlgebraicGeometry.IsOpenImmersion.mono _ _ U.ι (AlgebraicGeometry.Scheme.Opens.instIsOpenImmersionι U)))
   have : IsNoetherianRing ↥(X.presheaf.stalk (s.hom (closedPoint s.residueField))) :=
-    @instIsNoetherianRingCarrierStalkCommRingCatPresheafOfIsLocallyNoetherian X
-      IsNoetherian.toIsLocallyNoetherian _
+    @AlgebraicGeometry.instIsNoetherianRingCarrierStalkCommRingCatPresheafOfIsLocallyNoetherian X
+      AlgebraicGeometry.IsNoetherian.toIsLocallyNoetherian _
   refine (isZero_stalk_rightDerived_iff_subsingleton_sheafH B hS U.ι s G m).2 ?_
   have hnO : IsUnit (n : ↥(etaleLocalRing B X hS s)) := by
     have := hn.map ((structureSheafStalkFromLocalRing B X hS s).comp
@@ -224,10 +226,10 @@ of whose local rings have dimension at most `D`, `H^i_{X∖U}(X, 𝓕) = 0` as s
 `i > sup_{t ∉ U} (c(t) + 2 dim 𝒪_{X,t})`. The Noetherian induction of
 `AlgebraicGeometry.Scheme.isZero_rightDerived_opensSupport_of_genericPointSupportKilling`. -/
 theorem isZero_rightDerived_opensSupport_of_genericPointSupportKillingUpTo {D : ℕ}
-    (h : GenericPointSupportKillingUpTo.{u} n D) (X : Scheme.{u}) [IsNoetherian X]
+    (h : GenericPointSupportKillingUpTo.{u} n D) (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (hn : IsUnit (n : Γ(X, ⊤))) (hD : ∀ x : X, ringKrullDim (X.presheaf.stalk x) ≤ D)
     (c : X → WithBot ℕ∞)
-    (hc : ∀ x, IsTorsionVanishingBound (Spec (.of (X.residueField x))) n (c x))
+    (hc : ∀ x, IsTorsionVanishingBound (AlgebraicGeometry.Spec (.of (X.residueField x))) n (c x))
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hF : ∀ (T : X.Etale) (x : F.obj.obj (op T)), n • x = 0) (U : X.Opens) :
     ∀ i : ℕ, (⨆ (x : X) (_ : x ∉ U), (c x + 2 * ringKrullDim (X.presheaf.stalk x))) < i →
@@ -283,10 +285,10 @@ henselian Noetherian local rings of dimension at most `D`, every Noetherian sche
 with coefficients killed by `n` vanishing above `sup_x (c(x) + 2 dim 𝒪_{X,x})`, for bounds `c(x)`
 of the residue fields. -/
 theorem isTorsionVanishingBound_of_puncturedSpectrumVanishingBoundUpTo {D : ℕ}
-    (h : PuncturedSpectrumVanishingBoundUpTo.{u} n D) (X : Scheme.{u}) [IsNoetherian X]
+    (h : PuncturedSpectrumVanishingBoundUpTo.{u} n D) (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (hn : IsUnit (n : Γ(X, ⊤))) (hD : ∀ x : X, ringKrullDim (X.presheaf.stalk x) ≤ D)
     (c : X → WithBot ℕ∞)
-    (hc : ∀ x, IsTorsionVanishingBound (Spec (.of (X.residueField x))) n (c x)) :
+    (hc : ∀ x, IsTorsionVanishingBound (AlgebraicGeometry.Spec (.of (X.residueField x))) n (c x)) :
     IsTorsionVanishingBound X n (⨆ x : X, (c x + 2 * ringKrullDim (X.presheaf.stalk x))) := by
   intro G hG p hp
   apply subsingleton_sheafH_of_isZero_rightDerived_opensSupport_bot
@@ -300,3 +302,4 @@ theorem isTorsionVanishingBound_of_puncturedSpectrumVanishingBoundUpTo {D : ℕ}
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

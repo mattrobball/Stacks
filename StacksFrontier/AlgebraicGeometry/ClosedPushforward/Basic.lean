@@ -89,14 +89,14 @@ universe u
 
 namespace RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 
-variable (S : ClosedQuotientMorphismOfRingedSpaces.{u})
+variable (S : Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.{u})
 
 /-- The comorphism of a closed quotient morphism is locally surjective as a morphism of sheaves
 of rings. This is the defining field `isLocallySurjective` read through the forgetful functor
 `CommRingCat ⥤ RingCat`, which changes neither the underlying sheaves of sets nor therefore
 local surjectivity. -/
-theorem structureSheafHom_isLocallySurjective :
-    Sheaf.IsLocallySurjective (structureSheafHom S.i) := by
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.structureSheafHom_isLocallySurjective :
+    Sheaf.IsLocallySurjective (Stacks.RingedSpaceModuleAdjunction.structureSheafHom S.i) := by
   have h0 : Presheaf.IsLocallySurjective (Opens.grothendieckTopology S.X.carrier)
       (((AlgebraicGeometry.SheafedSpace.forgetToPresheafedSpace
         (C := CommRingCat)).map S.i).c) := S.isLocallySurjective
@@ -107,14 +107,14 @@ theorem structureSheafHom_isLocallySurjective :
 morphism of sheaves of rings. The two are the same subset of the same ring: `kernelIdeal` is
 the kernel of the `CommRingCat`-valued comorphism and the forgetful functor to `RingCat`
 changes no carrier. -/
-theorem mem_kernelIdeal_iff_mem_ker_structureSheafHom {U : (Opens S.X)ᵒᵖ}
-    (a : (structureSheafRing S.X).obj.obj U) :
-    a ∈ RingHom.ker ((structureSheafHom S.i).hom.app U).hom ↔ a ∈ S.kernelIdeal U.unop :=
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.mem_kernelIdeal_iff_mem_ker_structureSheafHom {U : (Opens S.X)ᵒᵖ}
+    (a : (Stacks.structureSheafRing S.X).obj.obj U) :
+    a ∈ RingHom.ker ((Stacks.RingedSpaceModuleAdjunction.structureSheafHom S.i).hom.app U).hom ↔ a ∈ S.kernelIdeal U.unop :=
   Iff.rfl
 
 /-- The counit of `opensMap i ⊣ opensFunctor i` is an isomorphism: `i⁻¹(i_! V) = V`, and
 `Opens Z` is a partial order, so the inverse and the two coherence squares are forced. -/
-theorem isIso_opensAdjunction_counit (V : Opens S.Z) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.isIso_opensAdjunction_counit (V : Opens S.Z) :
     IsIso (S.opensAdjunction.counit.app V) :=
   ⟨eqToHom (S.opensMap_opensFunctor_obj V).symm, Subsingleton.elim _ _, Subsingleton.elim _ _⟩
 
@@ -122,11 +122,11 @@ theorem isIso_opensAdjunction_counit (V : Opens S.Z) :
 presheaf of modules `N` and an open `V` of `Z` is `N.map` of the counit of
 `opensMap i ⊣ opensFunctor i` at `V`, which is an isomorphism; and
 `PresheafOfModules.toPresheaf` reflects isomorphisms. -/
-theorem isIso_descendPresheafAdjunction_unit :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.isIso_descendPresheafAdjunction_unit :
     IsIso S.descendPresheafAdjunction.{u, u}.unit := by
   rw [NatTrans.isIso_iff_isIso_app]
   intro N
-  have : IsIso ((PresheafOfModules.toPresheaf (structureSheafRing S.Z).obj).map
+  have : IsIso ((PresheafOfModules.toPresheaf (Stacks.structureSheafRing S.Z).obj).map
       (S.descendPresheafAdjunction.unit.app N)) := by
     rw [NatTrans.isIso_iff_isIso_app]
     intro V
@@ -136,28 +136,28 @@ theorem isIso_descendPresheafAdjunction_unit :
     have := S.isIso_opensAdjunction_counit V.unop
     exact inferInstanceAs (IsIso
       (N.presheaf.mapIso (asIso (S.opensAdjunction.counit.app V.unop)).op).hom)
-  exact isIso_of_reflects_iso _ (PresheafOfModules.toPresheaf (structureSheafRing S.Z).obj)
+  exact isIso_of_reflects_iso _ (PresheafOfModules.toPresheaf (Stacks.structureSheafRing S.Z).obj)
 
 /-- Pushforward of presheaves of modules from `Z` to `X`, over the ring `i_* 𝒪_Z`, is fully
 faithful: it is a left adjoint whose unit is an isomorphism. -/
-noncomputable def fullyFaithfulPushPresheaf : S.pushPresheaf.{u, u}.FullyFaithful :=
+noncomputable def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.fullyFaithfulPushPresheaf : S.pushPresheaf.{u, u}.FullyFaithful :=
   have := S.isIso_descendPresheafAdjunction_unit
   Adjunction.fullyFaithfulLOfIsIsoUnit S.descendPresheafAdjunction
 
 /-- Pushforward of sheaves of modules from `Z` to `X`, over the ring `i_* 𝒪_Z`, is fully
 faithful. It agrees with `pushPresheaf` under the fully faithful forgetful functors to
 presheaves of modules, so full faithfulness transfers along those. -/
-noncomputable def fullyFaithfulModulePushforwardPushedRing :
+noncomputable def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.fullyFaithfulModulePushforwardPushedRing :
     S.modulePushforwardPushedRing.{u, u}.FullyFaithful := by
   have h := S.fullyFaithfulPushPresheaf
   have := h.full
   have := h.faithful
   have hc : (S.modulePushforwardPushedRing.{u, u} ⋙
       SheafOfModules.forget S.pushedRingSheaf).Faithful :=
-    inferInstanceAs (SheafOfModules.forget (structureSheafRing S.Z) ⋙ S.pushPresheaf).Faithful
+    inferInstanceAs (SheafOfModules.forget (Stacks.structureSheafRing S.Z) ⋙ S.pushPresheaf).Faithful
   have hcf : (S.modulePushforwardPushedRing.{u, u} ⋙
       SheafOfModules.forget S.pushedRingSheaf).Full :=
-    inferInstanceAs (SheafOfModules.forget (structureSheafRing S.Z) ⋙ S.pushPresheaf).Full
+    inferInstanceAs (SheafOfModules.forget (Stacks.structureSheafRing S.Z) ⋙ S.pushPresheaf).Full
   have := Functor.Faithful.of_comp S.modulePushforwardPushedRing.{u, u}
     (SheafOfModules.forget S.pushedRingSheaf)
   have := Functor.Full.of_comp_faithful S.modulePushforwardPushedRing.{u, u}
@@ -167,30 +167,30 @@ noncomputable def fullyFaithfulModulePushforwardPushedRing :
 /-- Pushforward of sheaves of modules over the ring `i_* 𝒪_Z` is essentially surjective: the
 counit of the descent adjunction is an isomorphism, so every `i_* 𝒪_Z`-module on `X` is the
 pushforward of its descent. -/
-instance essSurj_modulePushforwardPushedRing : S.modulePushforwardPushedRing.{u, u}.EssSurj where
+instance _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.essSurj_modulePushforwardPushedRing : S.modulePushforwardPushedRing.{u, u}.EssSurj where
   mem_essImage M := ⟨S.moduleDescend.obj M, ⟨S.moduleDescendCompPushforwardIso.app M⟩⟩
 
 /-- The direct image is fully faithful, as the composite of the two fully faithful factors. -/
-private noncomputable def fullyFaithfulModulePushforwardAux :
-    (modulePushforward S.i).FullyFaithful :=
+private noncomputable def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.fullyFaithfulModulePushforwardAux :
+    (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).FullyFaithful :=
   have := S.structureSheafHom_isLocallySurjective
   S.fullyFaithfulModulePushforwardPushedRing.comp
     (Stacks.SheafOfModules.ChangeOfRings.fullyFaithfulOfIsLocallySurjective
-      (structureSheafHom S.i))
+      (Stacks.RingedSpaceModuleAdjunction.structureSheafHom S.i))
 
 /-- **[Stacks, Tag 08KS], full faithfulness** (faithfulness half). -/
-theorem faithful_modulePushforward : (modulePushforward S.i).Faithful :=
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.faithful_modulePushforward : (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).Faithful :=
   S.fullyFaithfulModulePushforwardAux.faithful
 
 /-- **[Stacks, Tag 08KS], full faithfulness** (fullness half). -/
-theorem full_modulePushforward : (modulePushforward S.i).Full :=
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.full_modulePushforward : (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).Full :=
   S.fullyFaithfulModulePushforwardAux.full
 
 /-- **[Stacks, Tag 08KS], full faithfulness.** The direct image
 `i_* : Mod(𝒪_Z) ⥤ Mod(𝒪_X)` along a homeomorphism onto a closed subset with surjective
 comorphism is fully faithful. -/
 @[stacks 08KS "full faithfulness"]
-noncomputable def fullyFaithfulModulePushforward : (modulePushforward S.i).FullyFaithful :=
+noncomputable def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.fullyFaithfulModulePushforward : (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).FullyFaithful :=
   have := S.full_modulePushforward
   have := S.faithful_modulePushforward
   .ofFullyFaithful _
@@ -199,17 +199,17 @@ noncomputable def fullyFaithfulModulePushforward : (modulePushforward S.i).Fully
 `i_* ℱ` exactly when `ℐ𝒢 = 0`, i.e. when every section of the kernel ideal `ℐ = ker i^♯` over
 an open `U` annihilates every section of `𝒢` over `U`. -/
 @[stacks 08KS "the essential image"]
-theorem modulePushforward_essImage_iff (M : SheafOfModules.{u} (structureSheafRing S.X)) :
-    (modulePushforward S.i).essImage M ↔
-      ∀ (U : Opens S.X) (a : (structureSheafRing S.X).obj.obj (op U)), a ∈ S.kernelIdeal U →
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.modulePushforward_essImage_iff (M : SheafOfModules.{u} (Stacks.structureSheafRing S.X)) :
+    (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).essImage M ↔
+      ∀ (U : Opens S.X) (a : (Stacks.structureSheafRing S.X).obj.obj (op U)), a ∈ S.kernelIdeal U →
         ∀ m : M.val.obj (op U), a • m = 0 := by
   have := S.structureSheafHom_isLocallySurjective
-  rw [show (modulePushforward S.i).essImage M ↔ _ from
+  rw [show (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).essImage M ↔ _ from
     Iff.of_eq (congrFun (Functor.essImage_comp_of_essSurj
       (F := S.modulePushforwardPushedRing.{u, u})
-      (G := SheafOfModules.restrictScalars (structureSheafHom S.i))) M)]
-  refine (Deformation.ToposThickening.essImage_restrictScalars_iff
-    (structureSheafHom S.i) M).trans ?_
+      (G := SheafOfModules.restrictScalars (Stacks.RingedSpaceModuleAdjunction.structureSheafHom S.i))) M)]
+  refine (Stacks.Deformation.ToposThickening.essImage_restrictScalars_iff
+    (Stacks.RingedSpaceModuleAdjunction.structureSheafHom S.i) M).trans ?_
   exact ⟨fun h U a ha m => h (op U) a ha m, fun h U a ha m => h U.unop a ha m⟩
 
 end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces

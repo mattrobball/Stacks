@@ -99,11 +99,13 @@ is defined on the unbounded quotient `D_QCoh`; it is read on `D⁺_QCoh` through
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
@@ -113,7 +115,7 @@ attribute [local instance] FlatFppf.isWeakSerreClass_sheafFlatBaseChangeFppfModu
 /-- The derived category of the fppf modules at module universe `u + 1`, read on the spelling
 `SheafOfModules (FlatFppf.ambientRingStructureSheaf ..)` of `Mod(𝒪_𝒵)` on which the coherator and
 the cohomology functor of **Stacks 07B7** are stated. -/
-abbrev hasDerivedCategoryAmbientSucc (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev hasDerivedCategoryAmbientSucc (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (𝒵 : AlgebraicStacks.{u, w} B S hS)
     [i : HasDerivedCategory.{u + 2} (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒵)] :
     HasDerivedCategory.{u + 2}
@@ -122,7 +124,7 @@ abbrev hasDerivedCategoryAmbientSucc (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS 
 attribute [local instance] hasDerivedCategoryAmbientSucc
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
   [HasDerivedCategory.{u + 2} (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒳)]
   [HasDerivedCategory.{u + 2} (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒴)]
@@ -336,3 +338,4 @@ def toSerreQuotient_comp_quasicoherentDerivedPushforwardPlusCohomologyIso (i : �
 end FinalAssertion
 
 end AlgebraicGeometry.Stack
+end Stacks

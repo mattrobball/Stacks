@@ -28,7 +28,7 @@ module re-exports.
 * [Stacks Project, Tag 04HS](https://stacks.math.columbia.edu/tag/04HS)
 -/
 
-add_to_stacks 03DU "small Zariski structure sheaf" AlgebraicGeometry.SmallZariski.structure_isSheaf
+add_to_stacks 03DU "small Zariski structure sheaf" Stacks.AlgebraicGeometry.SmallZariski.structure_isSheaf
 add_to_stacks 03DU "small Zariski structure sheaf construction"
-  AlgebraicGeometry.SmallZariski.structureSheaf
-add_to_stacks 04HS "small Zariski structure sheaf" AlgebraicGeometry.SmallZariski.structureSheaf
+  Stacks.AlgebraicGeometry.SmallZariski.structureSheaf
+add_to_stacks 04HS "small Zariski structure sheaf" Stacks.AlgebraicGeometry.SmallZariski.structureSheaf

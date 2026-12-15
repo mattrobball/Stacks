@@ -124,7 +124,7 @@ associated with a presheaf on `Δ × C` be verified one object of `C` at a time.
 lemma simplicialCurry_obj_comp_evaluation (A : Type*) [Category* A]
     (F : (SimplexCategory × C)ᵒᵖ ⥤ A) (V : Cᵒᵖ) :
     (simplicialCurry A).obj F ⋙ (evaluation Cᵒᵖ A).obj V =
-      (Functor.prodSectionFst V.unop).op ⋙ F :=
+      (CategoryTheory.Functor.prodSectionFst V.unop).op ⋙ F :=
   rfl
 
 /-! ### The Moore complex of a simplicial abelian presheaf and its sheafification -/
@@ -136,7 +136,7 @@ that `L π_! A_• ⟶ L π_! B_•` be invertible — is read. -/
 abbrev mooreAbPresheafCochain :
     ((SimplexCategory × C)ᵒᵖ ⥤ AddCommGrpCat.{u}) ⥤
       CochainComplex (Cᵒᵖ ⥤ AddCommGrpCat.{u}) ℤ :=
-  simplicialCurry AddCommGrpCat.{u} ⋙ alternatingFaceMapCochainComplex (Cᵒᵖ ⥤ AddCommGrpCat.{u})
+  simplicialCurry AddCommGrpCat.{u} ⋙ AlgebraicTopology.alternatingFaceMapCochainComplex (Cᵒᵖ ⥤ AddCommGrpCat.{u})
 
 /-- **The complex `s(F_•)` of an abelian presheaf on `Δ × C`**: its Moore complex, sheafified in
 each degree. The hypothesis of [Stacks, Tag 09D2] is that this invert the homomorphism of
@@ -160,7 +160,7 @@ sheafification. -/
 abbrev moorePresheafCochain :
     PresheafOfModules.{u} (ringPresheaf O) ⥤ CochainComplex (Cᵒᵖ ⥤ AddCommGrpCat.{u}) ℤ :=
   PresheafOfModules.toPresheaf (ringPresheaf O) ⋙ simplicialCurry AddCommGrpCat.{u} ⋙
-    alternatingFaceMapCochainComplex (Cᵒᵖ ⥤ AddCommGrpCat.{u})
+    AlgebraicTopology.alternatingFaceMapCochainComplex (Cᵒᵖ ⥤ AddCommGrpCat.{u})
 
 /-- **The complex `s(F_•)` of the prose preceding [Stacks, Tag 09D2]**: the Moore complex of the
 underlying simplicial abelian presheaf of a simplicial module, sheafified in each degree. -/
@@ -231,7 +231,7 @@ def moorePresheafBaseChange :
     (Functor.whiskerRight (changeOfRingsAdjunction θ).unit
       (PresheafOfModules.toPresheaf (ringPresheaf O)))
     (simplicialCurry AddCommGrpCat.{u} ⋙
-      alternatingFaceMapCochainComplex (Cᵒᵖ ⥤ AddCommGrpCat.{u}))
+      AlgebraicTopology.alternatingFaceMapCochainComplex (Cᵒᵖ ⥤ AddCommGrpCat.{u}))
 
 /-- **The base-change unit on the complexes `s(F_•)`**, the previous morphism sheafified in each
 degree, written as the same whiskering of the unit of
@@ -242,7 +242,7 @@ def mooreSheafBaseChange :
     (Functor.whiskerRight (changeOfRingsAdjunction θ).unit
       (PresheafOfModules.toPresheaf (ringPresheaf O)))
     (simplicialCurry AddCommGrpCat.{u} ⋙
-      alternatingFaceMapCochainComplex (Cᵒᵖ ⥤ AddCommGrpCat.{u}) ⋙
+      AlgebraicTopology.alternatingFaceMapCochainComplex (Cᵒᵖ ⥤ AddCommGrpCat.{u}) ⋙
       (presheafToSheaf J AddCommGrpCat.{u}).mapHomologicalComplex (ComplexShape.up ℤ))
 
 /-- The sheaf-level base-change unit is the presheaf-level one sheafified in each degree. -/

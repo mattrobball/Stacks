@@ -56,17 +56,19 @@ the conclusion becomes: derived restriction of scalars `D(B, d) ⥤ D(A, d)` pre
 * [Stacks Project, Example 22.33.2 (Tag 0BYX)](https://stacks.math.columbia.edu/tag/0BYX)
 -/
 
+namespace Stacks
 attribute [local instance] SheafOfModules.DifferentialGradedModule.Chaotic.qc_isStableUnderRetracts
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a v u
 
 /-! ### Adjoint transposes through fully faithful functors -/
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {𝒜₁ 𝒜₂ ℬ₁ ℬ₂ : Type*} [Category 𝒜₁] [Category 𝒜₂] [Category ℬ₁] [Category ℬ₂]
 
@@ -351,7 +353,7 @@ theorem isIso_homEquiv_symm_square_iff
           (restrictScalarsClassIso ρB PU).hom)) := by
   have := isEquivalence_derivedRestriction_of_bijective φV hV
   have := isEquivalence_derivedRestriction_of_bijective φU hU
-  exact Adjunction.isIso_homEquiv_symm_iff_of_fullyFaithful _ _ _ _
+  exact CategoryTheory.Adjunction.isIso_homEquiv_symm_iff_of_fullyFaithful _ _ _ _
     (derivedRestrictionSquare ρA ρB φV φU hcomm) _ _ (restrictScalarsClassIsoOfIso φV iV)
     (restrictScalarsClassIsoOfIso φU iU)
     (derivedRestrictionSquare_relation ρA ρB φV φU hcomm mB mA iV iU hmod)
@@ -361,6 +363,7 @@ end Square
 end DifferentialGradedModule
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
   GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
@@ -433,7 +436,7 @@ homomorphisms. -/
 theorem Hom.sectionHom_comp_sectionRestriction {U V : Cᵒᵖ} (a : V ⟶ U) :
     (B.sectionRestriction a).comp (φ.sectionHom hφ V) =
       (φ.sectionHom hφ U).comp (A.sectionRestriction a) := by
-  refine _root_.DifferentialGradedAlgebra.Hom.ext_toAlgebraHom (AlgHom.ext fun x ↦ ?_)
+  refine Stacks.DifferentialGradedAlgebra.Hom.ext_toAlgebraHom (AlgHom.ext fun x ↦ ?_)
   change B.sectionRestrictRing a (φ.sectionRing hφ V x) =
     φ.sectionRing hφ U (A.sectionRestrictRing a x)
   have key : (B.sectionRestrictRing a).comp (φ.sectionRing hφ V) =
@@ -473,7 +476,7 @@ theorem restrictionObj_act (U : Cᵒᵖ) (x : (restrictionObj φ hφ N).totalSec
 identity of the group of sections is a homomorphism of differential graded `A(U)`-modules. -/
 def restrictionSectionModuleHom (U : Cᵒᵖ) :
     (restrictionObj φ hφ N).sectionModule U ⟶
-      _root_.DifferentialGradedModule.restrictScalars (φ.sectionHom hφ U) (N.sectionModule U) where
+      Stacks.DifferentialGradedModule.restrictScalars (φ.sectionHom hφ U) (N.sectionModule U) where
   toFun := uliftIntLinear (AddMonoidHom.id _)
   map_smul x s := restrictionObj_act φ hφ N U x s
   map_grading _ _ hx := hx
@@ -481,7 +484,7 @@ def restrictionSectionModuleHom (U : Cᵒᵖ) :
 
 /-- The inverse of `restrictionSectionModuleHom`. -/
 def restrictionSectionModuleInv (U : Cᵒᵖ) :
-    _root_.DifferentialGradedModule.restrictScalars (φ.sectionHom hφ U) (N.sectionModule U) ⟶
+    Stacks.DifferentialGradedModule.restrictScalars (φ.sectionHom hφ U) (N.sectionModule U) ⟶
       (restrictionObj φ hφ N).sectionModule U where
   toFun := uliftIntLinear (AddMonoidHom.id _)
   map_smul x s := (restrictionObj_act φ hφ N U x s).symm
@@ -491,7 +494,7 @@ def restrictionSectionModuleInv (U : Cᵒᵖ) :
 /-- **The sections of the restriction of `N` are the restriction of the sections of `N`.** -/
 def restrictionSectionModuleIso (U : Cᵒᵖ) :
     (restrictionObj φ hφ N).sectionModule U ≅
-      _root_.DifferentialGradedModule.restrictScalars (φ.sectionHom hφ U) (N.sectionModule U) where
+      Stacks.DifferentialGradedModule.restrictScalars (φ.sectionHom hφ U) (N.sectionModule U) where
   hom := restrictionSectionModuleHom φ hφ N U
   inv := restrictionSectionModuleInv φ hφ N U
   hom_inv_id := rfl
@@ -504,13 +507,13 @@ followed by the identification of the class of a restriction of scalars. -/
 theorem derivedSectionRestriction_eq (M : DifferentialGradedModule.{t, a, a} A) {U V : Cᵒᵖ}
     (a : V ⟶ U) :
     derivedSectionRestriction M a =
-      (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
-          ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
+      (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
+          ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
             (M.sectionModuleRestriction a)) ≫
-        (_root_.DifferentialGradedModule.restrictScalarsClassIso (A.sectionRestriction a)
+        (Stacks.DifferentialGradedModule.restrictScalarsClassIso (A.sectionRestriction a)
           (M.sectionModule U)).hom := by
-  have hid : (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
-      ((_root_.DifferentialGradedModule.restrictScalarsHomotopyFunctorIso
+  have hid : (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
+      ((Stacks.DifferentialGradedModule.restrictScalarsHomotopyFunctorIso
         (A.sectionRestriction a)).inv.app (M.sectionModule U)) = 𝟙 _ :=
     CategoryTheory.Functor.map_id _ _
   exact congrArg (_ ≫ ·) ((congrArg (· ≫ _) hid).trans (Category.id_comp _))
@@ -525,13 +528,13 @@ theorem isQCModule_restrictionObj_iff
   refine forall_congr' fun U ↦ forall_congr' fun V ↦ forall_congr' fun a ↦ ?_
   rw [Chaotic.sectionComparison, Chaotic.sectionComparison, Chaotic.derivedSectionRestriction_eq,
     Chaotic.derivedSectionRestriction_eq]
-  exact _root_.DifferentialGradedModule.isIso_homEquiv_symm_square_iff (A.sectionRestriction a)
+  exact Stacks.DifferentialGradedModule.isIso_homEquiv_symm_square_iff (A.sectionRestriction a)
     (B.sectionRestriction a) (φ.sectionHom hφ V) (φ.sectionHom hφ U)
     (fun x ↦ DFunLike.congr_fun
       (congrArg (·.toAlgebraHom) (φ.sectionHom_comp_sectionRestriction hφ a)) x)
     (N.sectionModuleRestriction a) ((restrictionObj φ hφ N).sectionModuleRestriction a)
     (restrictionSectionModuleIso φ hφ N V) (restrictionSectionModuleIso φ hφ N U) (h V) (h U)
-    (_root_.DifferentialGradedModule.Hom.ext (LinearMap.ext fun _ ↦ rfl))
+    (Stacks.DifferentialGradedModule.Hom.ext (LinearMap.ext fun _ ↦ rfl))
 
 /-- A homomorphism of sheaves of differential graded algebras, read as a homomorphism of right
 differential graded `A`-modules from `A` to the restriction of `B`. -/
@@ -562,7 +565,7 @@ theorem regularModule_act (A : DifferentialGradedAlgebra.{t, a} R) (U : Cᵒᵖ)
 /-- **The sections of the regular module are the regular module of the section algebra.** -/
 def regularSectionModuleIso (A : DifferentialGradedAlgebra.{t, a} R) (U : Cᵒᵖ) :
     (regularModule A).sectionModule U ≅
-      _root_.DifferentialGradedModule.regularModule (A.sectionAlgebra U) where
+      Stacks.DifferentialGradedModule.regularModule (A.sectionAlgebra U) where
   hom :=
     { toFun := uliftIntLinear (AddMonoidHom.id _)
       map_smul x s := regularModule_act A U x s
@@ -581,10 +584,10 @@ algebras, read as a homomorphism of regular modules. -/
 theorem sectionMap_regularRestrictionHom (U : Cᵒᵖ) :
     sectionMap (regularRestrictionHom φ hφ) U ≫
         (restrictionSectionModuleIso φ hφ (regularModule B) U).hom ≫
-          _root_.DifferentialGradedModule.restrictScalarsHom (φ.sectionHom hφ U)
+          Stacks.DifferentialGradedModule.restrictScalarsHom (φ.sectionHom hφ U)
             (regularSectionModuleIso B U).hom =
       (regularSectionModuleIso A U).hom ≫ (φ.sectionHom hφ U).toRegularRestriction := by
-  refine _root_.DifferentialGradedModule.Hom.ext (LinearMap.ext fun x ↦ ?_)
+  refine Stacks.DifferentialGradedModule.Hom.ext (LinearMap.ext fun x ↦ ?_)
   change sectionMapAdd (regularRestrictionHom φ hφ) U x = φ.sectionRing hφ U x
   have key : sectionMapAdd (regularRestrictionHom φ hφ) U =
       (φ.sectionRing hφ U).toAddMonoidHom :=
@@ -619,15 +622,15 @@ theorem Hom.IsQuasiIso.bijective_sectionHom_cohomologyMap (hqis : φ.IsQuasiIso)
     (DifferentialGradedModule.regularRestrictionHom φ hφ) U hqis
   have e := DifferentialGradedModule.sectionMap_regularRestrictionHom φ hφ U
   replace h := (quasiIso_iff_of_arrow_mk_iso _ _
-    ((_root_.DifferentialGradedModule.forgetToCochainComplex (A.sectionAlgebra U)).mapArrow.mapIso
+    ((Stacks.DifferentialGradedModule.forgetToCochainComplex (A.sectionAlgebra U)).mapArrow.mapIso
       (Arrow.isoMk (f := Arrow.mk (DifferentialGradedModule.sectionMap
           (DifferentialGradedModule.regularRestrictionHom φ hφ) U))
         (g := Arrow.mk (φ.sectionHom hφ U).toRegularRestriction)
         (DifferentialGradedModule.regularSectionModuleIso A U)
         (DifferentialGradedModule.restrictionSectionModuleIso φ hφ _ U ≪≫
-          (_root_.DifferentialGradedModule.restrictScalarsFunctor (φ.sectionHom hφ U)).mapIso
+          (Stacks.DifferentialGradedModule.restrictScalarsFunctor (φ.sectionHom hφ U)).mapIso
             (DifferentialGradedModule.regularSectionModuleIso B U)) e.symm))).1 h
-  exact _root_.DifferentialGradedAlgebra.Hom.bijective_cohomologyMap_of_quasiIso
+  exact Stacks.DifferentialGradedAlgebra.Hom.bijective_cohomologyMap_of_quasiIso
     (φ.sectionHom hφ U) h k
 
 end Chaotic
@@ -680,3 +683,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

@@ -38,31 +38,33 @@ approximation.
 * [Stacks Project, Tag 09MV](https://stacks.math.columbia.edu/tag/09MV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section RelativeApproximationHelpers
 
 universe v
 
-private def relativeBaseMap {I : Type v} [Category I] {X B : Scheme.{u}}
-    {D : I ⥤ Arrow Scheme.{u}} (f : X ⟶ B) (c : Cone D)
+private def relativeBaseMap {I : Type v} [Category I] {X B : AlgebraicGeometry.Scheme.{u}}
+    {D : I ⥤ Arrow AlgebraicGeometry.Scheme.{u}} (f : X ⟶ B) (c : Cone D)
     (e : c.pt ≅ Arrow.mk f) (i : I) : B ⟶ (D.obj i).right :=
   (e.inv ≫ c.π.app i).right
 
-private theorem relativeBaseMap_apply {I : Type v} [Category I] {X B : Scheme.{u}}
-    {D : I ⥤ Arrow Scheme.{u}} (f : X ⟶ B) (c : Cone D)
+private theorem relativeBaseMap_apply {I : Type v} [Category I] {X B : AlgebraicGeometry.Scheme.{u}}
+    {D : I ⥤ Arrow AlgebraicGeometry.Scheme.{u}} (f : X ⟶ B) (c : Cone D)
     (e : c.pt ≅ Arrow.mk f) (i : I) :
     relativeBaseMap f c e i = e.inv.right ≫ (c.π.app i).right := by
   simp [relativeBaseMap]
 
-private theorem relativeBaseMap_natural {I : Type v} [Category I] {X B : Scheme.{u}}
-    {D : I ⥤ Arrow Scheme.{u}} (f : X ⟶ B) (c : Cone D)
+private theorem relativeBaseMap_natural {I : Type v} [Category I] {X B : AlgebraicGeometry.Scheme.{u}}
+    {D : I ⥤ Arrow AlgebraicGeometry.Scheme.{u}} (f : X ⟶ B) (c : Cone D)
     (e : c.pt ≅ Arrow.mk f) {i j : I} (a : i ⟶ j) :
     relativeBaseMap f c e i ≫ (D.map a).right = relativeBaseMap f c e j := by
   change (e.inv ≫ c.π.app i).right ≫ (D.map a).right =
@@ -70,7 +72,7 @@ private theorem relativeBaseMap_natural {I : Type v} [Category I] {X B : Scheme.
   rw [← Arrow.comp_right, Category.assoc, c.w a]
 
 private noncomputable def relativePullbackTransition {I : Type v} [Category I]
-    {D : I ⥤ Arrow Scheme.{u}} {B : Scheme.{u}}
+    {D : I ⥤ Arrow AlgebraicGeometry.Scheme.{u}} {B : AlgebraicGeometry.Scheme.{u}}
     (q : ∀ i, B ⟶ (D.obj i).right)
     (hq : ∀ {i j} (a : i ⟶ j), q i ≫ (D.map a).right = q j)
     {i j : I} (a : i ⟶ j) :
@@ -80,7 +82,7 @@ private noncomputable def relativePullbackTransition {I : Type v} [Category I]
       simp) (by simpa using hq a)
 
 private theorem relativePullbackTransition_fst {I : Type v} [Category I]
-    {D : I ⥤ Arrow Scheme.{u}} {B : Scheme.{u}}
+    {D : I ⥤ Arrow AlgebraicGeometry.Scheme.{u}} {B : AlgebraicGeometry.Scheme.{u}}
     (q : ∀ i, B ⟶ (D.obj i).right)
     (hq : ∀ {i j} (a : i ⟶ j), q i ≫ (D.map a).right = q j)
     {i j : I} (a : i ⟶ j) :
@@ -89,7 +91,7 @@ private theorem relativePullbackTransition_fst {I : Type v} [Category I]
   simp only [relativePullbackTransition, pullback.map, pullback.lift_fst]
 
 private theorem relativePullbackTransition_snd {I : Type v} [Category I]
-    {D : I ⥤ Arrow Scheme.{u}} {B : Scheme.{u}}
+    {D : I ⥤ Arrow AlgebraicGeometry.Scheme.{u}} {B : AlgebraicGeometry.Scheme.{u}}
     (q : ∀ i, B ⟶ (D.obj i).right)
     (hq : ∀ {i j} (a : i ⟶ j), q i ≫ (D.map a).right = q j)
     {i j : I} (a : i ⟶ j) :
@@ -99,13 +101,13 @@ private theorem relativePullbackTransition_snd {I : Type v} [Category I]
     Category.comp_id]
 
 private theorem relativePullbackTransition_isAffineHom {I : Type v} [Category I]
-    {D : I ⥤ Arrow Scheme.{u}} {B : Scheme.{u}}
+    {D : I ⥤ Arrow AlgebraicGeometry.Scheme.{u}} {B : AlgebraicGeometry.Scheme.{u}}
     (q : ∀ i, B ⟶ (D.obj i).right)
     (hq : ∀ {i j} (a : i ⟶ j), q i ≫ (D.map a).right = q j)
     {i j : I} (a : i ⟶ j)
-    (hleft : IsAffineHom (D.map a).left)
-    (hright : IsAffineHom (D.map a).right) :
-    IsAffineHom (relativePullbackTransition q hq a) := by
+    (hleft : AlgebraicGeometry.IsAffineHom (D.map a).left)
+    (hright : AlgebraicGeometry.IsAffineHom (D.map a).right) :
+    AlgebraicGeometry.IsAffineHom (relativePullbackTransition q hq a) := by
   classical
   let fi := (D.obj i).hom
   let fj := (D.obj j).hom
@@ -130,18 +132,18 @@ private theorem relativePullbackTransition_isAffineHom {I : Type v} [Category I]
   let m₂map : pullback (fi ≫ r) (qi ≫ r) ⟶ pullback fj qj :=
     pullback.map (fi ≫ r) (qi ≫ r) fj qj l (𝟙 B) (𝟙 (D.obj j).right)
       (by simpa using hsq) (by simpa using hqij)
-  have hm₁ : IsAffineHom m₁ := by
-    have : IsAffineHom r := hright
-    have : IsSeparated r := IsSeparated.of_isAffineHom r
-    have : IsClosedImmersion m₁ := inferInstance
+  have hm₁ : AlgebraicGeometry.IsAffineHom m₁ := by
+    have : AlgebraicGeometry.IsAffineHom r := hright
+    have : AlgebraicGeometry.IsSeparated r := AlgebraicGeometry.IsSeparated.of_isAffineHom r
+    have : AlgebraicGeometry.IsClosedImmersion m₁ := inferInstance
     infer_instance
-  have hm₂base : IsAffineHom m₂base := by
+  have hm₂base : AlgebraicGeometry.IsAffineHom m₂base := by
     have : MorphismProperty.IsStableUnderBaseChangeAlong
-        (P := @IsAffineHom) (pullback.snd qj fj) := {
+        (P := @AlgebraicGeometry.IsAffineHom) (pullback.snd qj fj) := {
       of_isPullback := fun pb hp =>
-        (show MorphismProperty.IsStableUnderBaseChange @IsAffineHom
+        (show MorphismProperty.IsStableUnderBaseChange @AlgebraicGeometry.IsAffineHom
           from inferInstance).of_isPullback pb hp }
-    have : IsAffineHom (pullback.fst (pullback.snd qj fj) l) :=
+    have : AlgebraicGeometry.IsAffineHom (pullback.fst (pullback.snd qj fj) l) :=
       MorphismProperty.pullback_fst (pullback.snd qj fj) l hleft
     infer_instance
   have h₂eq : m₂map = iso.hom ≫ m₂base := by
@@ -160,8 +162,8 @@ private theorem relativePullbackTransition_isAffineHom {I : Type v} [Category I]
   infer_instance
 
 private noncomputable def relativePullbackSystem {I : Type v} [Category I]
-    {X B : Scheme.{u}} {D : I ⥤ Arrow Scheme.{u}}
-    (f : X ⟶ B) (c : Cone D) (e : c.pt ≅ Arrow.mk f) : I ⥤ Scheme.{u} :=
+    {X B : AlgebraicGeometry.Scheme.{u}} {D : I ⥤ Arrow AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ B) (c : Cone D) (e : c.pt ≅ Arrow.mk f) : I ⥤ AlgebraicGeometry.Scheme.{u} :=
   { obj i := pullback (D.obj i).hom (relativeBaseMap f c e i)
     map := fun {i j} a => relativePullbackTransition
       (relativeBaseMap f c e) (relativeBaseMap_natural f c e) a
@@ -181,7 +183,7 @@ private noncomputable def relativePullbackSystem {I : Type v} [Category I]
       congr 1 <;> simp [Functor.map_comp] }
 
 private noncomputable def relativePullbackLimitMap {I : Type v} [Category I]
-    {X B : Scheme.{u}} {D : I ⥤ Arrow Scheme.{u}}
+    {X B : AlgebraicGeometry.Scheme.{u}} {D : I ⥤ Arrow AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ B) (c : Cone D) (e : c.pt ≅ Arrow.mk f) (i : I) :
     X ⟶ pullback (D.obj i).hom (relativeBaseMap f c e i) :=
   pullback.lift (e.inv.left ≫ (c.π.app i).left) f (by
@@ -197,7 +199,7 @@ private noncomputable def relativePullbackLimitMap {I : Type v} [Category I]
               rw [relativeBaseMap_apply])
 
 private theorem relativePullbackLimitMap_fst {I : Type v} [Category I]
-    {X B : Scheme.{u}} {D : I ⥤ Arrow Scheme.{u}}
+    {X B : AlgebraicGeometry.Scheme.{u}} {D : I ⥤ Arrow AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ B) (c : Cone D) (e : c.pt ≅ Arrow.mk f) (i : I) :
     relativePullbackLimitMap f c e i ≫
       pullback.fst (D.obj i).hom (relativeBaseMap f c e i) =
@@ -205,14 +207,14 @@ private theorem relativePullbackLimitMap_fst {I : Type v} [Category I]
   pullback.lift_fst _ _ _
 
 private theorem relativePullbackLimitMap_snd {I : Type v} [Category I]
-    {X B : Scheme.{u}} {D : I ⥤ Arrow Scheme.{u}}
+    {X B : AlgebraicGeometry.Scheme.{u}} {D : I ⥤ Arrow AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ B) (c : Cone D) (e : c.pt ≅ Arrow.mk f) (i : I) :
     relativePullbackLimitMap f c e i ≫
       pullback.snd (D.obj i).hom (relativeBaseMap f c e i) = f :=
   pullback.lift_snd _ _ _
 
 private noncomputable def relativePullbackLimitCone {I : Type v} [Category I]
-    {X B : Scheme.{u}} {D : I ⥤ Arrow Scheme.{u}}
+    {X B : AlgebraicGeometry.Scheme.{u}} {D : I ⥤ Arrow AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ B) (c : Cone D) (e : c.pt ≅ Arrow.mk f) :
     Cone (relativePullbackSystem f c e) := by
   refine Cone.mk X {
@@ -242,8 +244,8 @@ private noncomputable def relativePullbackLimitCone {I : Type v} [Category I]
           relativePullbackLimitMap_snd] }
 
 private theorem relativePullbackCone_snd_eq {J : Type v} [Preorder J]
-    [IsDirectedOrder J] [Nonempty J] {X B : Scheme.{u}}
-    {D : Jᵒᵖ ⥤ Arrow Scheme.{u}} (f : X ⟶ B) (c : Cone D)
+    [IsDirectedOrder J] [Nonempty J] {X B : AlgebraicGeometry.Scheme.{u}}
+    {D : Jᵒᵖ ⥤ Arrow AlgebraicGeometry.Scheme.{u}} (f : X ⟶ B) (c : Cone D)
     (e : c.pt ≅ Arrow.mk f) (s : Cone (relativePullbackSystem f c e))
     (i : Jᵒᵖ) :
     s.π.app i ≫ pullback.snd (D.obj i).hom (relativeBaseMap f c e i) =
@@ -271,7 +273,7 @@ private theorem relativePullbackCone_snd_eq {J : Type v} [Preorder J]
   exact (h aᵢ).symm.trans (h a₀)
 
 private noncomputable def relativePullbackConeBase {J : Type v} [Preorder J]
-    [Nonempty J] {X B : Scheme.{u}} {D : Jᵒᵖ ⥤ Arrow Scheme.{u}}
+    [Nonempty J] {X B : AlgebraicGeometry.Scheme.{u}} {D : Jᵒᵖ ⥤ Arrow AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ B) (c : Cone D) (e : c.pt ≅ Arrow.mk f)
     (s : Cone (relativePullbackSystem f c e)) : s.pt ⟶ B :=
   s.π.app (Opposite.op (Classical.choice ‹Nonempty J›)) ≫
@@ -279,8 +281,8 @@ private noncomputable def relativePullbackConeBase {J : Type v} [Preorder J]
       (relativeBaseMap f c e (Opposite.op (Classical.choice ‹Nonempty J›)))
 
 private noncomputable def relativePullbackArrowCone {J : Type v} [Preorder J]
-    [IsDirectedOrder J] [Nonempty J] {X B : Scheme.{u}}
-    {D : Jᵒᵖ ⥤ Arrow Scheme.{u}} (f : X ⟶ B) (c : Cone D)
+    [IsDirectedOrder J] [Nonempty J] {X B : AlgebraicGeometry.Scheme.{u}}
+    {D : Jᵒᵖ ⥤ Arrow AlgebraicGeometry.Scheme.{u}} (f : X ⟶ B) (c : Cone D)
     (e : c.pt ≅ Arrow.mk f) (s : Cone (relativePullbackSystem f c e)) : Cone D := by
   classical
   let i₀ : J := Classical.choice ‹Nonempty J›
@@ -345,8 +347,8 @@ private noncomputable def relativePullbackArrowCone {J : Type v} [Preorder J]
 
 /-- The source component of the factorization of `s` through the limit cone `c`. -/
 private theorem relativePullbackArrowCone_fac_left {J : Type v} [Preorder J]
-    [IsDirectedOrder J] [Nonempty J] {X B : Scheme.{u}}
-    {D : Jᵒᵖ ⥤ Arrow Scheme.{u}} (f : X ⟶ B) (c : Cone D)
+    [IsDirectedOrder J] [Nonempty J] {X B : AlgebraicGeometry.Scheme.{u}}
+    {D : Jᵒᵖ ⥤ Arrow AlgebraicGeometry.Scheme.{u}} (f : X ⟶ B) (c : Cone D)
     (e : c.pt ≅ Arrow.mk f) (hc : IsLimit c) (s : Cone (relativePullbackSystem f c e))
     (i : Jᵒᵖ) :
     (hc.lift (relativePullbackArrowCone f c e s)).left ≫ (c.π.app i).left =
@@ -355,8 +357,8 @@ private theorem relativePullbackArrowCone_fac_left {J : Type v} [Preorder J]
 
 /-- The base component of the factorization of `s` through the limit cone `c`. -/
 private theorem relativePullbackArrowCone_fac_right {J : Type v} [Preorder J]
-    [IsDirectedOrder J] [Nonempty J] {X B : Scheme.{u}}
-    {D : Jᵒᵖ ⥤ Arrow Scheme.{u}} (f : X ⟶ B) (c : Cone D)
+    [IsDirectedOrder J] [Nonempty J] {X B : AlgebraicGeometry.Scheme.{u}}
+    {D : Jᵒᵖ ⥤ Arrow AlgebraicGeometry.Scheme.{u}} (f : X ⟶ B) (c : Cone D)
     (e : c.pt ≅ Arrow.mk f) (hc : IsLimit c) (s : Cone (relativePullbackSystem f c e))
     (i : Jᵒᵖ) :
     (hc.lift (relativePullbackArrowCone f c e s)).right ≫ (c.π.app i).right =
@@ -364,8 +366,8 @@ private theorem relativePullbackArrowCone_fac_right {J : Type v} [Preorder J]
   congrArg Arrow.Hom.right (hc.fac (relativePullbackArrowCone f c e s) i)
 
 private noncomputable def relativePullbackLimitCone_isLimit {J : Type v} [Preorder J]
-    [IsDirectedOrder J] [Nonempty J] {X B : Scheme.{u}}
-    {D : Jᵒᵖ ⥤ Arrow Scheme.{u}} (f : X ⟶ B) (c : Cone D)
+    [IsDirectedOrder J] [Nonempty J] {X B : AlgebraicGeometry.Scheme.{u}}
+    {D : Jᵒᵖ ⥤ Arrow AlgebraicGeometry.Scheme.{u}} (f : X ⟶ B) (c : Cone D)
     (e : c.pt ≅ Arrow.mk f) (hc : IsLimit c) :
     IsLimit (relativePullbackLimitCone f c e) := by
   classical
@@ -381,15 +383,15 @@ private noncomputable def relativePullbackLimitCone_isLimit {J : Type v} [Preord
         s.π.app i ≫ pullback.fst (D.obj i).hom (relativeBaseMap f c e i) :=
       relativePullbackArrowCone_fac_left f c e hc s i
     have hright : l.right = e.inv.right := by
-      let z₁ : Arrow.mk (Scheme.emptyTo B) ⟶ c.pt :=
-        Arrow.homMk (Scheme.emptyTo _) l.right (by apply Scheme.empty_ext)
-      let z₂ : Arrow.mk (Scheme.emptyTo B) ⟶ c.pt :=
-        Arrow.homMk (Scheme.emptyTo _) e.inv.right (by apply Scheme.empty_ext)
+      let z₁ : Arrow.mk (AlgebraicGeometry.Scheme.emptyTo B) ⟶ c.pt :=
+        Arrow.homMk (AlgebraicGeometry.Scheme.emptyTo _) l.right (by apply AlgebraicGeometry.Scheme.empty_ext)
+      let z₂ : Arrow.mk (AlgebraicGeometry.Scheme.emptyTo B) ⟶ c.pt :=
+        Arrow.homMk (AlgebraicGeometry.Scheme.emptyTo _) e.inv.right (by apply AlgebraicGeometry.Scheme.empty_ext)
       have hz : z₁ = z₂ := by
         apply hc.hom_ext
         intro j
         apply Arrow.hom_ext
-        · apply Scheme.empty_ext
+        · apply AlgebraicGeometry.Scheme.empty_ext
         · exact (relativePullbackArrowCone_fac_right f c e hc s j).trans
             (relativeBaseMap_apply f c e j).symm
       have h := congrArg Arrow.Hom.right hz
@@ -473,16 +475,16 @@ quasi-separated base is a directed inverse limit of quasi-compact and quasi-sepa
 finite presentation over that base, with affine transition morphisms over the base. -/
 @[stacks 09MV]
 theorem exists_isLimit_finitePresentation
-    {X S : Scheme.{u}} (f : X ⟶ S)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     [CompactSpace X] [QuasiSeparatedSpace X] [QuasiSeparatedSpace S] :
     ∃ (I : Type u) (_ : Preorder I) (_ : Nonempty I)
-      (_ : IsDirectedOrder I) (D : Iᵒᵖ ⥤ Scheme.{u})
+      (_ : IsDirectedOrder I) (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
       (t : D ⟶ (Functor.const Iᵒᵖ).obj S)
       (p : (Functor.const Iᵒᵖ).obj X ⟶ D) (_ : IsLimit (Cone.mk X p)),
       p ≫ t = (Functor.const Iᵒᵖ).map f ∧
         (∀ i, FinitePresentation (t.app i)) ∧
         (∀ i, CompactSpace (D.obj i) ∧ QuasiSeparatedSpace (D.obj i)) ∧
-        ∀ {i j : Iᵒᵖ} (g : i ⟶ j), IsAffineHom (D.map g) := by
+        ∀ {i j : Iᵒᵖ} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g) := by
   classical
   obtain ⟨U, hUcompact, -, himageU⟩ :=
     exists_compactOpen_covering_range f (W := ⊤) (by simp)
@@ -491,11 +493,11 @@ theorem exists_isLimit_finitePresentation
   have hfU : fU ≫ U.ι = f := by simp [fU]
   have : CompactSpace U.toScheme := isCompact_iff_compactSpace.mp hUcompact
   have hUqs : QuasiSeparatedSpace U.toScheme := by
-    apply (quasiSeparatedSpace_iff_quasiSeparated U.toScheme).2
-    let : QuasiSeparated U.ι := inferInstance
-    have hSqs : QuasiSeparated (terminal.from S) :=
-      (quasiSeparatedSpace_iff_quasiSeparated S).mp inferInstance
-    have : QuasiSeparated (U.ι ≫ terminal.from S) := inferInstance
+    apply (AlgebraicGeometry.quasiSeparatedSpace_iff_quasiSeparated U.toScheme).2
+    let : AlgebraicGeometry.QuasiSeparated U.ι := inferInstance
+    have hSqs : AlgebraicGeometry.QuasiSeparated (terminal.from S) :=
+      (AlgebraicGeometry.quasiSeparatedSpace_iff_quasiSeparated S).mp inferInstance
+    have : AlgebraicGeometry.QuasiSeparated (U.ι ≫ terminal.from S) := inferInstance
     simpa using this
   let : QuasiSeparatedSpace U.toScheme := hUqs
   obtain ⟨I, hIpre, hInonempty, hIdir, D, c, hD, hS, htrans, hc0, he0⟩ :=
@@ -505,7 +507,7 @@ theorem exists_isLimit_finitePresentation
   let : IsDirectedOrder I := hIdir
   let hc : IsLimit c := Classical.choice hc0
   let e : c.pt ≅ Arrow.mk fU := Classical.choice he0
-  let E : Iᵒᵖ ⥤ Scheme.{u} := relativePullbackSystem fU c e
+  let E : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} := relativePullbackSystem fU c e
   let s : Cone E := relativePullbackLimitCone fU c e
   let t : E ⟶ (Functor.const Iᵒᵖ).obj S := {
     app := fun i => pullback.snd (D.obj i).hom (relativeBaseMap fU c e i) ≫ U.ι
@@ -524,38 +526,38 @@ theorem exists_isLimit_finitePresentation
       CompactSpace (E.obj i) ∧ QuasiSeparatedSpace (E.obj i) := by
     change FinitePresentation
         (pullback.snd (D.obj i).hom (relativeBaseMap fU c e i) ≫ U.ι) ∧
-      CompactSpace (pullback (D.obj i).hom (relativeBaseMap fU c e i) : Scheme.{u}) ∧
-      QuasiSeparatedSpace (pullback (D.obj i).hom (relativeBaseMap fU c e i) : Scheme.{u})
-    have : LocallyOfFiniteType (terminal.from (D.obj i).right) := (hS i).1
-    have hcompLft : LocallyOfFiniteType
+      CompactSpace (pullback (D.obj i).hom (relativeBaseMap fU c e i) : AlgebraicGeometry.Scheme.{u}) ∧
+      QuasiSeparatedSpace (pullback (D.obj i).hom (relativeBaseMap fU c e i) : AlgebraicGeometry.Scheme.{u})
+    have : AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj i).right) := (hS i).1
+    have hcompLft : AlgebraicGeometry.LocallyOfFiniteType
         ((D.obj i).hom ≫ terminal.from (D.obj i).right) := by
       simpa using (hD i).1
-    have : LocallyOfFiniteType (D.obj i).hom :=
-      locallyOfFiniteType_of_comp (D.obj i).hom (terminal.from (D.obj i).right)
-    have : IsLocallyNoetherian (⊤_ Scheme.{u}) := by
+    have : AlgebraicGeometry.LocallyOfFiniteType (D.obj i).hom :=
+      AlgebraicGeometry.locallyOfFiniteType_of_comp (D.obj i).hom (terminal.from (D.obj i).right)
+    have : AlgebraicGeometry.IsLocallyNoetherian (⊤_ AlgebraicGeometry.Scheme.{u}) := by
       have : IsNoetherianRing (ULift.{u} ℤ) :=
         isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
-      have : IsLocallyNoetherian (Spec (.of (ULift.{u} ℤ))) := inferInstance
+      have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) := inferInstance
       let eT := AlgebraicGeometry.specULiftZIsTerminal.uniqueUpToIso
         terminalIsTerminal
-      have : IsOpenImmersion eT.inv := inferInstance
-      exact isLocallyNoetherian_of_isOpenImmersion eT.inv
-    have : IsLocallyNoetherian (D.obj i).right :=
-      LocallyOfFiniteType.isLocallyNoetherian (terminal.from (D.obj i).right)
+      have : AlgebraicGeometry.IsOpenImmersion eT.inv := inferInstance
+      exact AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion eT.inv
+    have : AlgebraicGeometry.IsLocallyNoetherian (D.obj i).right :=
+      AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (terminal.from (D.obj i).right)
     have : QuasiSeparatedSpace (D.obj i).right := inferInstance
-    have hcompQC : QuasiCompact
+    have hcompQC : AlgebraicGeometry.QuasiCompact
         ((D.obj i).hom ≫ terminal.from (D.obj i).right) := by
       simpa using (hD i).2
-    have : QuasiCompact (D.obj i).hom :=
-      QuasiCompact.of_comp (D.obj i).hom (terminal.from (D.obj i).right)
+    have : AlgebraicGeometry.QuasiCompact (D.obj i).hom :=
+      AlgebraicGeometry.QuasiCompact.of_comp (D.obj i).hom (terminal.from (D.obj i).right)
     have hfp : FinitePresentation (D.obj i).hom :=
       finitePresentation_of_finiteType (D.obj i).hom
-    have : LocallyOfFinitePresentation (D.obj i).hom := hfp.locallyOfFinitePresentation
-    have : QuasiSeparated (D.obj i).hom := hfp.quasiSeparated
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (D.obj i).hom := hfp.locallyOfFinitePresentation
+    have : AlgebraicGeometry.QuasiSeparated (D.obj i).hom := hfp.quasiSeparated
     refine ⟨FinitePresentation.mk inferInstance inferInstance inferInstance, ?_, ?_⟩
-    · exact QuasiCompact.compactSpace_of_compactSpace
+    · exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
         (pullback.snd (D.obj i).hom (relativeBaseMap fU c e i))
-    · exact quasiSeparatedSpace_of_quasiSeparated
+    · exact AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated
         (pullback.snd (D.obj i).hom (relativeBaseMap fU c e i))
   refine ⟨I, hIpre, hInonempty, hIdir, E, t, p, relativePullbackLimitCone_isLimit fU c e hc, ?_,
     fun i => (happrox i).1, fun i => (happrox i).2, fun a =>
@@ -569,3 +571,4 @@ theorem exists_isLimit_finitePresentation
 end AlgebraicGeometry
 
 end
+end Stacks

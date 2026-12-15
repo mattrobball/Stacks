@@ -6,7 +6,9 @@ public import Mathlib.Algebra.CharP.LinearMaps
 
 @[expose] public section
 
+namespace Stacks
 namespace Module
+open scoped _root_.Module
 
 /-- If `R` is a commutative integral domain of characteristic `p` and `M` is a nontrivial
 torsion-free `R`-module, then the `R`-linear endomorphism ring of `M` also has characteristic
@@ -18,3 +20,4 @@ instance charP_end' (R M : Type*) [CommSemiring R] [IsDomain R] [AddCommMonoid M
   Module.charP_end ⟨x, by simpa⟩
 
 end Module
+end Stacks

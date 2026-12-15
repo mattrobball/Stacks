@@ -184,12 +184,12 @@ private lemma finite_page [Finite Λ] {r₀ : ℤ}
 position at which the starting page is and at which the pages stabilise. -/
 private lemma finite_pageInfinity [Finite Λ] {r₀ : ℤ}
     (E : CohomologicalSpectralSequence (ModuleCat.{w} Λ) r₀) (pq : ℤ × ℤ)
-    [E.HasPageInfinityAt pq] (h : Module.Finite Λ ((E.page r₀ le_rfl).X pq)) :
-    Module.Finite Λ (E.pageInfinity pq) := by
-  have hmono : E.HasEdgeMonoAtFrom pq (E.rMin pq) := ⟨E.rToMin_LE_rMin pq⟩
-  have hepi : E.HasEdgeEpiAtFrom pq (E.rMin pq) := ⟨E.rFromMin_LE_rMin pq⟩
-  have := finite_page E pq h (E.rMin pq) (E.LE_rMin pq)
-  exact Module.Finite.equiv (E.pageInfinityIso pq (E.rMin pq)).symm.toLinearEquiv
+    [(CategoryTheory.SpectralSequence.HasPageInfinityAt E pq)] (h : Module.Finite Λ ((E.page r₀ le_rfl).X pq)) :
+    Module.Finite Λ ((CategoryTheory.SpectralSequence.pageInfinity (C := ModuleCat.{w} Λ) E pq)) := by
+  have hmono : (CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E pq ((CategoryTheory.SpectralSequence.rMin E pq))) := ⟨(CategoryTheory.SpectralSequence.rToMin_LE_rMin E pq)⟩
+  have hepi : (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E pq ((CategoryTheory.SpectralSequence.rMin E pq))) := ⟨(CategoryTheory.SpectralSequence.rFromMin_LE_rMin E pq)⟩
+  have := finite_page E pq h ((CategoryTheory.SpectralSequence.rMin E pq)) ((CategoryTheory.SpectralSequence.LE_rMin E pq))
+  exact Module.Finite.equiv ((CategoryTheory.SpectralSequence.pageInfinityIso E pq ((CategoryTheory.SpectralSequence.rMin E pq)))).symm.toLinearEquiv
 
 /-- An object whose largest subobject is its smallest one is zero. -/
 private lemma isZero_of_top_eq_bot {C : Type*} [Category* C] [Abelian C] {Z : C}
@@ -218,22 +218,22 @@ abutting to it vanishes.** The infinity page then vanishes in that total degree,
 of the finite filtration of the abutment is an equality, and the filtration runs from the whole
 object to the zero subobject. -/
 theorem isZero_homology_of_abutsTo {C : Type*} [Category* C] [Abelian C] {r₀ : ℤ}
-    (E : CohomologicalSpectralSequence C r₀) (H : ℤ → C) (hE : SpectralSequence.AbutsTo E H)
+    (E : CohomologicalSpectralSequence C r₀) (H : ℤ → C) (hE : CategoryTheory.SpectralSequence.AbutsTo E H)
     (n : ℤ) (hz : ∀ p : ℤ, IsZero ((E.page r₀ le_rfl).X (p, n - p))) : IsZero (H n) := by
   obtain ⟨hinf, F, hF, hbounds, hgr⟩ := hE
-  have hinfzero : ∀ p : ℤ, IsZero (E.pageInfinity (p, n - p)) := by
+  have hinfzero : ∀ p : ℤ, IsZero ((CategoryTheory.SpectralSequence.pageInfinity E (p, n - p))) := by
     intro p
     have hpi := hinf p (n - p)
-    have hmono : E.HasEdgeMonoAtFrom (p, n - p) (E.rMin (p, n - p)) := ⟨E.rToMin_LE_rMin _⟩
-    have hepi : E.HasEdgeEpiAtFrom (p, n - p) (E.rMin (p, n - p)) := ⟨E.rFromMin_LE_rMin _⟩
-    exact IsZero.of_iso (E.isZero_page_of_le le_rfl (p, n - p) (hz p) (E.rMin (p, n - p))
-        (E.LE_rMin _) (E.LE_rMin _))
-      (E.pageInfinityIso (p, n - p) (E.rMin (p, n - p)))
-  have hstep₀ : ∀ m p q : ℤ, m = p + q → IsZero (E.pageInfinity (p, q)) →
+    have hmono : (CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E (p, n - p) ((CategoryTheory.SpectralSequence.rMin E (p, n - p)))) := ⟨(CategoryTheory.SpectralSequence.rToMin_LE_rMin E _)⟩
+    have hepi : (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E (p, n - p) ((CategoryTheory.SpectralSequence.rMin E (p, n - p)))) := ⟨(CategoryTheory.SpectralSequence.rFromMin_LE_rMin E _)⟩
+    exact IsZero.of_iso ((CategoryTheory.SpectralSequence.isZero_page_of_le E le_rfl (p, n - p) (hz p) ((CategoryTheory.SpectralSequence.rMin E (p, n - p)))
+        ((CategoryTheory.SpectralSequence.LE_rMin E _)) ((CategoryTheory.SpectralSequence.LE_rMin E _))))
+      ((CategoryTheory.SpectralSequence.pageInfinityIso E (p, n - p) ((CategoryTheory.SpectralSequence.rMin E (p, n - p)))))
+  have hstep₀ : ∀ m p q : ℤ, m = p + q → IsZero ((CategoryTheory.SpectralSequence.pageInfinity E (p, q))) →
       F m (p + 1) = F m p := by
     intro m p q hm hzz
     subst hm
-    exact Subobject.eq_of_isZero_cokernel_ofLE (hF (p + q) (by omega))
+    exact CategoryTheory.Subobject.eq_of_isZero_cokernel_ofLE (hF (p + q) (by omega))
       (hzz.of_iso (hgr p q).some.symm)
   have hstep : ∀ p : ℤ, F n (p + 1) = F n p := fun p =>
     hstep₀ n p (n - p) (by omega) (hinfzero p)
@@ -250,21 +250,21 @@ spectral sequence abutting to it is finite.** The infinity page is then finite i
 degree, and the abutment is a finite iterated extension of those terms. -/
 theorem finite_homology_of_abutsTo [Finite Λ] {r₀ : ℤ}
     (E : CohomologicalSpectralSequence (ModuleCat.{w} Λ) r₀) (H : ℤ → ModuleCat.{w} Λ)
-    (hE : SpectralSequence.AbutsTo E H) (n : ℤ)
+    (hE : CategoryTheory.SpectralSequence.AbutsTo E H) (n : ℤ)
     (hfin : ∀ p : ℤ, Module.Finite Λ ((E.page r₀ le_rfl).X (p, n - p))) :
     Module.Finite Λ (H n) := by
   obtain ⟨hinf, F, hF, hbounds, hgr⟩ := hE
-  have hinffin : ∀ p : ℤ, Module.Finite Λ (E.pageInfinity (p, n - p)) := by
+  have hinffin : ∀ p : ℤ, Module.Finite Λ ((CategoryTheory.SpectralSequence.pageInfinity (C := ModuleCat.{w} Λ) E (p, n - p))) := by
     intro p
     have hpi := hinf p (n - p)
     exact finite_pageInfinity E (p, n - p) (hfin p)
-  have hgrfin₀ : ∀ m p q : ℤ, m = p + q → Module.Finite Λ (E.pageInfinity (p, q)) →
+  have hgrfin₀ : ∀ m p q : ℤ, m = p + q → Module.Finite Λ ((CategoryTheory.SpectralSequence.pageInfinity (C := ModuleCat.{w} Λ) E (p, q))) →
       ∀ h : F m (p + 1) ≤ F m p,
         Module.Finite Λ ((cokernel (Subobject.ofLE (F m (p + 1)) (F m p) h) :
           ModuleCat.{w} Λ)) := by
     intro m p q hm hff h
     subst hm
-    exact Module.Finite.equiv (M := E.pageInfinity (p, q)) (hgr p q).some.toLinearEquiv
+    exact Module.Finite.equiv (M := (CategoryTheory.SpectralSequence.pageInfinity (C := ModuleCat.{w} Λ) E (p, q))) (hgr p q).some.toLinearEquiv
   have hgrfin : ∀ (p q : ℤ), q = p + 1 → ∀ h : F n q ≤ F n p,
       Module.Finite Λ ((cokernel (Subobject.ofLE (F n q) (F n p) h) : ModuleCat.{w} Λ)) := by
     intro p q hq h
@@ -294,25 +294,25 @@ end Abutment
 
 section Sections
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [Ring Λ]
 
 /-- Sheaves of `Λ`-modules on the small étale site of an object of a big étale site. -/
 abbrev SmallEtaleModuleSheaf (Z : B.Scheme) : Type _ :=
-  Sheaf (SmallEtale.topology B Z.obj Z.property) (ModuleCat.{w} Λ)
+  Sheaf (AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property) (ModuleCat.{w} Λ)
 
 /-- Global sections of a sheaf of `Λ`-modules on the small étale site of `Z`: its sections over
 the final object `Z / Z` of that site. -/
 abbrev smallEtaleModuleGlobalSections (Z : B.Scheme) :
     SmallEtaleModuleSheaf.{u, w, r} B Λ Z ⥤ ModuleCat.{w} Λ :=
-  (sheafSections (SmallEtale.topology B Z.obj Z.property) (ModuleCat.{w} Λ)).obj
-    (op (SmallEtale.final B Z.obj Z.property))
+  (sheafSections (AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property) (ModuleCat.{w} Λ)).obj
+    (op (AlgebraicGeometry.SmallEtale.final B Z.obj Z.property))
 
 /-- Global sections on a small étale site are additive in the sheaf. -/
 instance smallEtaleModuleGlobalSections_additive (Z : B.Scheme) :
     (smallEtaleModuleGlobalSections.{u, w, r} B Λ Z).Additive where
   map_add := by intros; rfl
 
-variable [∀ Z : B.Scheme, HasSheafify (SmallEtale.topology B Z.obj Z.property) (ModuleCat.{w} Λ)]
+variable [∀ Z : B.Scheme, HasSheafify (AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property) (ModuleCat.{w} Λ)]
   [∀ Z : B.Scheme, EnoughInjectives (SmallEtaleModuleSheaf.{u, w, r} B Λ Z)]
 
 /-- The derived global sections `RΓ(Z, -)` of sheaves of `Λ`-modules on the small étale site of
@@ -326,7 +326,7 @@ abbrev smallEtaleModuleDerivedGlobalSections (Z : B.Scheme) :
 of global sections on the small étale site of `Z`. -/
 abbrev smallEtaleModuleCohomology (Z : B.Scheme) (i : ℤ) :
     SmallEtaleModuleSheaf.{u, w, r} B Λ Z ⥤ ModuleCat.{w} Λ :=
-  (smallEtaleModuleGlobalSections.{u, w, r} B Λ Z).rightDerivedPlus i
+  (CategoryTheory.Functor.rightDerivedPlus (smallEtaleModuleGlobalSections.{u, w, r} B Λ Z) i)
 
 /-- The derived global sections of a sheaf of `Λ`-modules form a triangulated functor, so they
 commute with shifts. -/
@@ -352,7 +352,7 @@ attribute [local instance] rightDerivedGlobalSectionsUnit_commShift
 /-- Derived global sections are an exact functor of triangulated categories. -/
 private lemma rightDerivedGlobalSections_isTriangulated (Z : B.Scheme) :
     (smallEtaleModuleDerivedGlobalSections.{u, w, r} B Λ Z).IsTriangulated :=
-  Functor.isTriangulated_of_isRightDerivedFunctor_mapHomotopyCategoryPlus _ _
+  CategoryTheory.Functor.isTriangulated_of_isRightDerivedFunctor_mapHomotopyCategoryPlus _ _
     (smallEtaleModuleGlobalSections.{u, w, r} B Λ Z).rightDerivedFunctorPlusUnith
 
 attribute [local instance] rightDerivedGlobalSections_isTriangulated
@@ -383,7 +383,7 @@ def HasHypercohomologySpectralSequence (Z : B.Scheme) : Prop :=
         (smallEtaleModuleCohomology.{u, w, r} B Λ Z i).obj
           ((DerivedCategory.Plus.homologyFunctor
             (SmallEtaleModuleSheaf.{u, w, r} B Λ Z) j).obj M))) ∧
-      SpectralSequence.AbutsTo E (fun n =>
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n =>
         (DerivedCategory.Plus.homologyFunctor (ModuleCat.{w} Λ) n).obj
           ((smallEtaleModuleDerivedGlobalSections.{u, w, r} B Λ Z).obj M))
 
@@ -445,14 +445,14 @@ end Sections
 
 section Constructible
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
-  [∀ Z : B.Scheme, HasSheafify (SmallEtale.topology B Z.obj Z.property) (ModuleCat.{w} Λ)]
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
+  [∀ Z : B.Scheme, HasSheafify (AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property) (ModuleCat.{w} Λ)]
   [∀ Z : B.Scheme, EnoughInjectives (SmallEtaleModuleSheaf.{u, w, r} B Λ Z)]
 
 /-- **Finiteness of the étale cohomology of a constructible sheaf.** Every étale cohomology
@@ -461,7 +461,7 @@ module of every constructible sheaf of `Λ`-modules on the small étale site of 
 
 This is the assertion of [Stacks, Tag 03SB] in this idiom. -/
 def HasFiniteConstructibleCohomology (Z : B.Scheme) : Prop :=
-  ∀ F : SmallEtaleModuleSheaf.{u, w, r} B Λ Z, IsConstructibleModuleSheaf B Z Λ F →
+  ∀ F : SmallEtaleModuleSheaf.{u, w, r} B Λ Z, AlgebraicGeometry.IsConstructibleModuleSheaf B Z Λ F →
     ∀ i : ℤ, Module.Finite Λ ((smallEtaleModuleCohomology.{u, w, r} B Λ Z i).obj F)
 
 /-- The inverse image of sheaves of `Λ`-modules along a morphism of the big étale site, on the
@@ -469,7 +469,7 @@ small étale sites. -/
 abbrev smallEtaleModulePullback {S T : B.Scheme} (g : T ⟶ S) :
     SmallEtaleModuleSheaf.{u, w, r} B Λ S ⥤ SmallEtaleModuleSheaf.{u, w, r} B Λ T :=
   (AlgebraicGeometry.smallEtaleBaseChange B g).sheafPullback (ModuleCat.{w} Λ)
-    (SmallEtale.topology B S.obj S.property) (SmallEtale.topology B T.obj T.property)
+    (AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)
 
 variable [∀ (S T : B.Scheme) (g : T ⟶ S), (smallEtaleModulePullback.{u, w, r} B Λ g).Additive]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
@@ -498,21 +498,21 @@ end Constructible
 
 section ConstructiblePullbackAvailable
 
-attribute [local instance] preservesFiniteLimits_smallEtaleSheafPullback_moduleCat
-  preservesFiniteColimits_smallEtaleSheafPullback_moduleCat
-  additive_smallEtaleSheafPullback_moduleCat
+attribute [local instance] AlgebraicGeometry.preservesFiniteLimits_smallEtaleSheafPullback_moduleCat
+  AlgebraicGeometry.preservesFiniteColimits_smallEtaleSheafPullback_moduleCat
+  AlgebraicGeometry.additive_smallEtaleSheafPullback_moduleCat
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{max (u + 1) w} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{max (u + 1) w} Λ)]
   [∀ Z : B.Scheme,
-    HasSheafify (SmallEtale.topology B Z.obj Z.property) (ModuleCat.{max (u + 1) w} Λ)]
+    HasSheafify (AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property) (ModuleCat.{max (u + 1) w} Λ)]
 
 /-- **Tag 095Y discharges the constructibility of a derived inverse image.** When the module
 sections live in a universe containing the universe of the small étale sites, the derived
@@ -531,14 +531,14 @@ end ConstructiblePullbackAvailable
 
 section FiniteCoefficients
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] [Finite Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] [Finite Λ]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
-  [∀ Z : B.Scheme, HasSheafify (SmallEtale.topology B Z.obj Z.property) (ModuleCat.{w} Λ)]
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
+  [∀ Z : B.Scheme, HasSheafify (AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property) (ModuleCat.{w} Λ)]
   [∀ Z : B.Scheme, EnoughInjectives (SmallEtaleModuleSheaf.{u, w, r} B Λ Z)]
 
 namespace CurveGlobalSections
@@ -552,7 +552,7 @@ cohomology sheaves of `Kbar`, which are constructible, so every term of that pag
 theorem finite_homology (hSS : HasHypercohomologySpectralSequence.{u, w, r} B Λ Y)
     (hFin : HasFiniteConstructibleCohomology.{u, w, r} B Λ Y)
     (Kbar : DerivedCategory.Plus (SmallEtaleModuleSheaf.{u, w, r} B Λ Y))
-    (hKbar : ∀ j : ℤ, IsConstructibleModuleSheaf B Y Λ
+    (hKbar : ∀ j : ℤ, AlgebraicGeometry.IsConstructibleModuleSheaf B Y Λ
       ((DerivedCategory.Plus.homologyFunctor
         (SmallEtaleModuleSheaf.{u, w, r} B Λ Y) j).obj Kbar))
     (n : ℤ) :
@@ -572,10 +572,10 @@ end FiniteCoefficients
 
 section Twists
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ]
-  [∀ Z : B.Scheme, HasSheafify (SmallEtale.topology B Z.obj Z.property) (ModuleCat.{w} Λ)]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [Ring Λ]
+  [∀ Z : B.Scheme, HasSheafify (AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property) (ModuleCat.{w} Λ)]
   [∀ Z : B.Scheme, EnoughInjectives (SmallEtaleModuleSheaf.{u, w, r} B Λ Z)]
-  [∀ Z : B.Scheme, HasSheafify (SmallEtale.topology B Z.obj Z.property) (ModuleCat.{w} ℤ)]
+  [∀ Z : B.Scheme, HasSheafify (AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property) (ModuleCat.{w} ℤ)]
   [∀ Z : B.Scheme, EnoughInjectives (SmallEtaleModuleSheaf.{u, w, 0} B ℤ Z)]
 
 namespace CurveGlobalSections
@@ -620,7 +620,7 @@ namespace CurveGlobalSections
 
 section Main
 
-attribute [local instance] GrothendieckTopology.hasSheafify_addCommGrpCat
+attribute [local instance] CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
   Stacks.hasSheafCompose_forget₂_commRingCat
   AlgebraicGeometry.RingedSite.sliceHasSheafify
@@ -628,41 +628,41 @@ attribute [local instance] GrothendieckTopology.hasSheafify_addCommGrpCat
   AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteLimits
   AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteColimits
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ] [Finite Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ] [Finite Λ]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
-  [∀ Z : B.Scheme, HasSheafify (SmallEtale.topology B Z.obj Z.property) (ModuleCat.{w} Λ)]
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
+  [∀ Z : B.Scheme, HasSheafify (AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property) (ModuleCat.{w} Λ)]
   [∀ Z : B.Scheme, EnoughInjectives (SmallEtaleModuleSheaf.{u, w, r} B Λ Z)]
-  [∀ Z : B.Scheme, HasSheafify (SmallEtale.topology B Z.obj Z.property) (ModuleCat.{w} ℤ)]
+  [∀ Z : B.Scheme, HasSheafify (AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property) (ModuleCat.{w} ℤ)]
   [∀ Z : B.Scheme, EnoughInjectives (SmallEtaleModuleSheaf.{u, w, 0} B ℤ Z)]
   [∀ (S T : B.Scheme) (g : T ⟶ S), (smallEtaleModulePullback.{u, w, r} B Λ g).Additive]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
     PreservesFiniteLimits (smallEtaleModulePullback.{u, w, r} B Λ g)]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
     PreservesFiniteColimits (smallEtaleModulePullback.{u, w, r} B Λ g)]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{u + 1, u, max (u + 1) w r}
-    (constantCoefficientRingedSite.{u, w, r} B X Λ))]
-  [hSliceDerived : ∀ U : (constantCoefficientRingedSite.{u, w, r} B X Λ).C,
-    HasDerivedCategory.{d} (RingedSite.Modules.{u + 1, u, max (u + 1) w r}
-      ((constantCoefficientRingedSite.{u, w, r} B X Λ).over U))]
-  [∀ U : (constantCoefficientRingedSite.{u, w, r} B X Λ).C,
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, max (u + 1) w r}
+    (AlgebraicGeometry.constantCoefficientRingedSite.{u, w, r} B X Λ))]
+  [hSliceDerived : ∀ U : (AlgebraicGeometry.constantCoefficientRingedSite.{u, w, r} B X Λ).C,
+    HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, max (u + 1) w r}
+      ((AlgebraicGeometry.constantCoefficientRingedSite.{u, w, r} B X Λ).over U))]
+  [∀ U : (AlgebraicGeometry.constantCoefficientRingedSite.{u, w, r} B X Λ).C,
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) w r, max (u + 1) w r,
       max (u + 1) w r}
-      ((constantCoefficientRingedSite.{u, w, r} B X Λ).over U).O).Additive]
-  [∀ (U : (constantCoefficientRingedSite.{u, w, r} B X Λ).C) M,
+      ((AlgebraicGeometry.constantCoefficientRingedSite.{u, w, r} B X Λ).over U).O).Additive]
+  [∀ (U : (AlgebraicGeometry.constantCoefficientRingedSite.{u, w, r} B X Λ).C) M,
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, max (u + 1) w r, max (u + 1) w r,
       max (u + 1) w r}
-      ((constantCoefficientRingedSite.{u, w, r} B X Λ).over U).O).obj M).Additive]
-  [∀ (U : (constantCoefficientRingedSite.{u, w, r} B X Λ).C)
-    (K L : CochainComplex (RingedSite.Modules.{u + 1, u, max (u + 1) w r}
-      ((constantCoefficientRingedSite.{u, w, r} B X Λ).over U)) ℤ),
+      ((AlgebraicGeometry.constantCoefficientRingedSite.{u, w, r} B X Λ).over U).O).obj M).Additive]
+  [∀ (U : (AlgebraicGeometry.constantCoefficientRingedSite.{u, w, r} B X Λ).C)
+    (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u + 1, u, max (u + 1) w r}
+      ((AlgebraicGeometry.constantCoefficientRingedSite.{u, w, r} B X Λ).over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor
-        ((constantCoefficientRingedSite.{u, w, r} B X Λ).over U).O) (ComplexShape.up ℤ)]
+        ((AlgebraicGeometry.constantCoefficientRingedSite.{u, w, r} B X Λ).over U).O) (ComplexShape.up ℤ)]
 
 attribute [local instance] Stacks.SheafOfModules.DerivedTensorProduct.sliceDerived
   Stacks.SheafOfModules.DerivedTensorProduct.sliceTensorAdditive
@@ -670,9 +670,9 @@ attribute [local instance] Stacks.SheafOfModules.DerivedTensorProduct.sliceDeriv
   Stacks.SheafOfModules.DerivedTensorProduct.sliceHasMapBifunctor
   AlgebraicGeometry.RingedSite.sliceHasDerivedCategory
 
-variable (T : ∀ U : (constantCoefficientRingedSite.{u, w, r} B X Λ).C,
+variable (T : ∀ U : (AlgebraicGeometry.constantCoefficientRingedSite.{u, w, r} B X Λ).C,
     Stacks.SheafOfModules.DerivedTensorProduct.{u + 1, u, max (u + 1) w r, d}
-      ((constantCoefficientRingedSite.{u, w, r} B X Λ).over U))
+      ((AlgebraicGeometry.constantCoefficientRingedSite.{u, w, r} B X Λ).over U))
 
 /-- **The projection formula and the finite Tor dimension of a constructible complex.** For
 every object `K` of `D_ctf(X_étale, Λ)` and every bounded below complex `M` of sheaves of
@@ -751,7 +751,7 @@ theorem isPerfect (Y : B.Scheme) (f : Y ⟶ X)
     (hPullback : HasConstructibleDerivedPullback.{u, w, r} B Λ)
     (hTwisting : HasGeometricTwisting.{u, w, r, d} B X Λ T Y f Dt)
     {k : Type u} [Field k] (gk : X.obj ⟶ Spec (CommRingCat.of k))
-    (_hcurve : IsCurve k gk) (_hprojective : IsProjective gk)
+    (_hcurve : AlgebraicGeometry.IsCurve k gk) (_hprojective : AlgebraicGeometry.IsProjective gk)
     (_hbase : ∃ e : Y.obj ≅ Stacks.Frobenius.fieldBaseChange (Over.mk gk) (AlgebraicClosure k),
       B.inclusion.map f = e.hom ≫ pullback.fst gk
         (Stacks.Frobenius.specAlgebraMap k (AlgebraicClosure k)))

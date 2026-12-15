@@ -67,14 +67,14 @@ namespace Stacks.SheafOfModules.DerivedTensorProduct
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {Y : RingedSite.{u, v, max u v}}
+variable {Y : AlgebraicGeometry.RingedSite.{u, v, max u v}}
   [HasSheafify Y.J AddCommGrpCat.{max u v}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{u, v, max u v} Y)]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, max u v, max u v, max u v} Y.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, max u v, max u v, max u v}
     Y.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, v, max u v} Y) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
       (ComplexShape.up ℤ)]
 
@@ -88,10 +88,10 @@ represents `E`, and its term in degree `n + 1`, the cokernel of `P^n ⟶ P^{n+1}
 
 This is the local core of Stacks 08G7, with `n = a - 1`. -/
 theorem exists_iso_truncGE_and_isFlat_opcycles (T : DerivedTensorProduct.{u, v, max u v, d} Y)
-    (E : RingedSite.DerivedModules.{u, v, max u v, d} Y) (n b : ℤ)
-    (Ecpx : CochainComplex (RingedSite.Modules.{u, v, max u v} Y) ℤ)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, max u v, d} Y) (n b : ℤ)
+    (Ecpx : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y) ℤ)
     (eE : DerivedCategory.Q.obj Ecpx ≅ E)
-    (P : CochainComplex (RingedSite.Modules.{u, v, max u v} Y) ℤ)
+    (P : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y) ℤ)
     [P.IsStrictlyGE n] [P.IsStrictlyLE b]
     (hflat : ∀ i : ℤ,
       AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, max u v, max u v} (O := Y.O) (P.X i))

@@ -24,9 +24,11 @@ particular there is no triangle of minus-two indices.
 
 @[expose] public section
 
-open Matrix
+namespace Stacks
+open _root_.Matrix
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 private lemma positive_edge_data (T : NumericalType) (hn : 3 < T.componentCount)
     (i j : Fin T.componentCount)
@@ -573,3 +575,4 @@ public theorem exists_ordering_of_three_minus_two_indices
     exact ⟨v, hv, by rw [hrange, Set.pair_comm k j], hconfig⟩
 
 end AlgebraicGeometry.NumericalType
+end Stacks

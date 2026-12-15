@@ -134,7 +134,7 @@ private lemma hasPointwiseRightDerivedFunctor_homotopyToDerived
     [IsGrothendieckAbelian.{wG, vA, uA} A] (F : A ⥤ B) [F.Additive] :
     (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh).HasPointwiseRightDerivedFunctor
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
     vA, wDB, wDA, uA, max uB vB, max uA vA} _
     (Stacks.Injectives.exists_quasiIso_isKInjective_of_isGrothendieckAbelian A)).1
 
@@ -188,7 +188,7 @@ lemma rightDerivedUnit_isIso_app_of_isKInjective
     [RF.IsRightDerivedFunctor α (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))]
     (I : CochainComplex A ℤ) (hI : I.IsKInjective) :
     IsIso (α.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     F (Stacks.Injectives.exists_quasiIso_isKInjective_of_isGrothendieckAbelian A)).2
     DerivedCategory.Qh RF α I hI
 
@@ -538,7 +538,7 @@ private lemma overMapCostructured_hasExactColimits [UnivLE.{max u v, w}]
     Functor.final_comp e₀ (e₁ ⋙ overMapLiftInclusion f V)
   exact hasExactColimitsOfShape_of_final Ab.{w} (e₀ ⋙ e₁ ⋙ overMapLiftInclusion f V)
 
-open CategoryTheory.Limits in
+open _root_.CategoryTheory.Limits in
 private noncomputable def overMapLanEvaluationIsoColim [UnivLE.{max u v, w}]
     {X Y : C} (f : X ⟶ Y) (V : Over Y)
     [∀ H : (Over X)ᵒᵖ ⥤ Ab.{w}, (Over.map f).op.HasLeftKanExtension H]
@@ -568,7 +568,7 @@ private noncomputable def overMapLanEvaluationIsoColim [UnivLE.{max u v, w}]
           ι_colimMap, Functor.whiskerLeft_app]
         rfl)
 
-open CategoryTheory.Limits in
+open _root_.CategoryTheory.Limits in
 private theorem overMap_op_lan_preservesFiniteLimits [UnivLE.{max u v, w}]
     {X Y : C} (f : X ⟶ Y) :
     Limits.PreservesFiniteLimits
@@ -589,7 +589,7 @@ private theorem overMap_op_lan_preservesFiniteLimits [UnivLE.{max u v, w}]
   exact Limits.preservesLimitsOfShape_of_natIso
     (overMapLanEvaluationIsoColim f V.unop hcolim).symm
 
-open CategoryTheory.Limits in
+open _root_.CategoryTheory.Limits in
 /-- **The `Ab`-valued left Kan extension along `(Over.map f).op` preserves finite limits.** The
 value of the Kan extension at `V : Over Y` is a colimit over
 `CostructuredArrow (Over.map f).op (op V)`, and that index category admits a *final* discrete
@@ -778,10 +778,10 @@ noncomputable def derivedOverPushforwardBaseChangeIso
     infer_instance
   let : IsGrothendieckAbelian.{max u v, max u v, max u v + 1}
       (AbelianSheaves J X') := sheaf_isGrothendieckAbelian (J.over X')
-  let : IsIso (J.overMapPushforwardBaseChange Ab.{max u v} h.toCommSq) :=
-    J.isIso_overMapPushforwardBaseChange Ab.{max u v} h
+  let : IsIso ((CategoryTheory.GrothendieckTopology.overMapPushforwardBaseChange J Ab.{max u v}) h.toCommSq) :=
+    (CategoryTheory.GrothendieckTopology.isIso_overMapPushforwardBaseChange J Ab.{max u v}) h
   let under : Fc ⋙ Gd ≅ Ga ⋙ Fb :=
-    asIso (J.overMapPushforwardBaseChange Ab.{max u v} h.toCommSq)
+    asIso ((CategoryTheory.GrothendieckTopology.overMapPushforwardBaseChange J Ab.{max u v}) h.toCommSq)
   let underH :=
     (Functor.mapHomotopyCategoryCompIso (Iso.refl (Fc ⋙ Gd))
       (ComplexShape.up ℤ)).symm ≪≫

@@ -59,15 +59,17 @@ assumed.
 * [Stacks Project, Tag 0BPT](https://stacks.math.columbia.edu/tag/0BPT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0BPT, assertion (1).** An algebraic stack `𝒳'` over `S` is a thickening of its
 reduction `𝒳'_red` (**Stacks 050C**): the inclusion of the reduction is a closed immersion which
@@ -81,26 +83,26 @@ theorem isThickening_stackReduction_inclusion (𝒳' : AlgebraicStacks.{u, w} B 
 /-- The essential image of a composite with a fully faithful functor is the essential image of
 that functor exactly when the first factor is essentially surjective. -/
 private theorem essImage_comp_eq_essImage_iff {𝒵 𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS}
-    (f : 𝒵 ⟶ 𝒳) (i : 𝒳 ⟶ 𝒳') [(CatFiberedInGroupoids.homFunctor i.hom).Full]
-    [(CatFiberedInGroupoids.homFunctor i.hom).Faithful] :
-    (CatFiberedInGroupoids.homFunctor (f ≫ i).hom).essImage =
-        (CatFiberedInGroupoids.homFunctor i.hom).essImage ↔
-      (CatFiberedInGroupoids.homFunctor f.hom).essImage = ⊤ := by
+    (f : 𝒵 ⟶ 𝒳) (i : 𝒳 ⟶ 𝒳') [(CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).Full]
+    [(CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).Faithful] :
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (f ≫ i).hom).essImage =
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage ↔
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).essImage = ⊤ := by
   refine ⟨fun h => ?_, fun h => ?_⟩
   · funext z
     refine propext ⟨fun _ => trivial, fun _ => ?_⟩
-    have hz : (CatFiberedInGroupoids.homFunctor i.hom).essImage
-        ((CatFiberedInGroupoids.homFunctor i.hom).obj z) := ⟨z, ⟨Iso.refl _⟩⟩
+    have hz : (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).obj z) := ⟨z, ⟨Iso.refl _⟩⟩
     rw [← h] at hz
     obtain ⟨x, ⟨e⟩⟩ := hz
-    exact ⟨x, ⟨(CatFiberedInGroupoids.homFunctor i.hom).preimageIso e⟩⟩
+    exact ⟨x, ⟨(CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).preimageIso e⟩⟩
   · funext y
     refine propext ⟨fun ⟨x, ⟨e⟩⟩ => ⟨_, ⟨e⟩⟩, fun ⟨z, ⟨e⟩⟩ => ?_⟩
-    have hz : (CatFiberedInGroupoids.homFunctor f.hom).essImage z := by
+    have hz : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).essImage z := by
       rw [h]
       trivial
     obtain ⟨x, ⟨e'⟩⟩ := hz
-    exact ⟨x, ⟨(CatFiberedInGroupoids.homFunctor i.hom).mapIso e' ≪≫ e⟩⟩
+    exact ⟨x, ⟨(CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).mapIso e' ≪≫ e⟩⟩
 
 /-- **Stacks 0BPT, assertion (2).** Let `i : 𝒳 ⟶ 𝒳'` be a thickening of algebraic stacks over
 `S`. Then `𝒳'_red = 𝒳_red ⊆ 𝒳`: the reduction of `𝒳'` is the substack of `𝒳'` cut out by the
@@ -113,12 +115,12 @@ by uniqueness of the reduction (**Stacks 0509**). -/
 @[stacks 0BPT "assertion (2): a thickening has the same reduction as its ambient stack"]
 theorem essImage_stackReduction_eq_of_isThickening {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS}
     (i : 𝒳 ⟶ 𝒳') (hi : IsThickening i) :
-    (CatFiberedInGroupoids.homFunctor (stackReduction 𝒳').inclusion.hom).essImage =
-        (CatFiberedInGroupoids.homFunctor ((stackReduction 𝒳).inclusion ≫ i).hom).essImage ∧
-      (CatFiberedInGroupoids.homFunctor (stackReduction 𝒳').inclusion.hom).essImage ≤
-        (CatFiberedInGroupoids.homFunctor i.hom).essImage := by
-  have heq : (CatFiberedInGroupoids.homFunctor (stackReduction 𝒳').inclusion.hom).essImage =
-      (CatFiberedInGroupoids.homFunctor ((stackReduction 𝒳).inclusion ≫ i).hom).essImage :=
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (stackReduction 𝒳').inclusion.hom).essImage =
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor ((stackReduction 𝒳).inclusion ≫ i).hom).essImage ∧
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (stackReduction 𝒳').inclusion.hom).essImage ≤
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage := by
+  have heq : (CategoryTheory.CatFiberedInGroupoids.homFunctor (stackReduction 𝒳').inclusion.hom).essImage =
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor ((stackReduction 𝒳).inclusion ≫ i).hom).essImage :=
     IsReduction.unique B S hS (stackReduction 𝒳').isReduction
       (stackReductionOfThickening (stackReduction 𝒳) i hi).isReduction
   refine ⟨heq, ?_⟩
@@ -137,8 +139,8 @@ when the reduction of `𝒳` is all of `𝒳`, which is reducedness of `𝒳` by
 is reduced"]
 theorem essImage_stackReduction_eq_essImage_iff_isReducedStack
     {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} (i : 𝒳 ⟶ 𝒳') (hi : IsThickening i) :
-    (CatFiberedInGroupoids.homFunctor (stackReduction 𝒳').inclusion.hom).essImage =
-        (CatFiberedInGroupoids.homFunctor i.hom).essImage ↔
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (stackReduction 𝒳').inclusion.hom).essImage =
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage ↔
       IsReducedStack B S hS 𝒳 := by
   obtain ⟨_, _⟩ := AlgebraicStacks.full_and_faithful_homFunctor_of_isImmersion i
     (AlgebraicStacks.isImmersion_of_isClosedImmersion B S hS i hi.1)
@@ -148,3 +150,4 @@ theorem essImage_stackReduction_eq_essImage_iff_isReducedStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

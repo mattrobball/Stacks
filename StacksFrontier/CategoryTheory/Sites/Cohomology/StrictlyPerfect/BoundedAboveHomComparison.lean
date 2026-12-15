@@ -74,13 +74,15 @@ is the general form; no transport between the two Hom complexes is needed.
 * [Stacks Project, Tag 0A8Z](https://stacks.math.columbia.edu/tag/0A8Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CochainComplex.HomComplex
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u})
 
@@ -194,7 +196,7 @@ private lemma quasiIsoAt_homMap_ιStupidTrunc
       IsIso ((homMap X (E.ιStupidTrunc (ComplexShape.embeddingUpIntGE k)) (𝟙 F)).f m) := by
     refine isIso_homMap_f_of_isIso_or_isZero X _ m fun p => ?_
     by_cases hp : k ≤ p
-    · exact Or.inl (E.isIso_ιStupidTrunc_embeddingUpIntGE_f k p hp)
+    · exact Or.inl ((HomologicalComplex.isIso_ιStupidTrunc_embeddingUpIntGE_f E k p hp))
     · exact Or.inr (hF (p + m) (by omega))
   rw [quasiIsoAt_iff' _ (n - 1) n (n + 1) (by simp) (by simp)]
   let S := (HomologicalComplex.shortComplexFunctor'
@@ -233,10 +235,10 @@ private lemma quasiIsoAt_homMap_of_boundedAbove (a k n b : ℤ)
     QuasiIsoAt (homMap X (𝟙 E) f) n := by
   have hlo (i : ℤ) (hi : i < k) :
       IsZero ((E.stupidTrunc (ComplexShape.embeddingUpIntGE k)).X i) :=
-    E.isZero_X_stupidTrunc_embeddingUpIntGE k i hi
+    (HomologicalComplex.isZero_X_stupidTrunc_embeddingUpIntGE E k i hi)
   have hι (i : ℤ) (hi : k ≤ i) :
       (E.stupidTrunc (ComplexShape.embeddingUpIntGE k)).X i ≅ E.X i :=
-    haveI := E.isIso_ιStupidTrunc_embeddingUpIntGE_f k i hi
+    haveI := (HomologicalComplex.isIso_ιStupidTrunc_embeddingUpIntGE_f E k i hi)
     asIso ((E.ιStupidTrunc (ComplexShape.embeddingUpIntGE k)).f i)
   have hhi (i : ℤ) (hi : k + ((b - k + 1).toNat : ℤ) ≤ i) :
       IsZero ((E.stupidTrunc (ComplexShape.embeddingUpIntGE k)).X i) :=
@@ -348,3 +350,4 @@ end Main
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

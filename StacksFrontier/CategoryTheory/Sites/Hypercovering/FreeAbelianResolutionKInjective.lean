@@ -64,13 +64,15 @@ arbitrary abelian category.
 * [Stacks Project, Tag 01GY](https://stacks.math.columbia.edu/tag/01GY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.SimplicialObject.Augmented
+open scoped _root_.CategoryTheory.SimplicialObject _root_.CategoryTheory.SimplicialObject.Augmented
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -125,3 +127,4 @@ theorem quasiIso_freeAbelianSheafResolutionAugmentation
 end CategoryTheory.SimplicialObject.Augmented
 
 end
+end Stacks

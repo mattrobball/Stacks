@@ -103,7 +103,7 @@ namespace Stacks.Gysin
 variable {Z X S : Scheme.{u}}
 
 attribute [local instance 10000] HasDerivedCategory.standard
-attribute [local instance] isQuasicoherent_relativeDifferentialForms
+attribute [local instance] AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms
 
 /-! ### Multiplication by a section over an open -/
 
@@ -113,10 +113,10 @@ are the degrees of the global-equation pairing
 `AlgebraicGeometry.Scheme.Hom.formSupportWedgePair`, so no transport of degrees occurs inside the
 pairing.  A reducible abbreviation, so that `rw` sees through it. -/
 abbrev formWedgePair (π : X ⟶ S) (p c : ℕ) :
-    SheafOfModules.BilinearMap (relativeDifferentialForms π (p : ℤ))
-      (relativeDifferentialForms π (c : ℤ))
-      (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) :=
-  (relativeDifferentialFormsAlgebra π).mul (p : ℤ) (c : ℤ)
+    SheafOfModules.BilinearMap (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) :=
+  (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).mul (p : ℤ) (c : ℤ)
 
 variable (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {c : ℕ} (p : ℕ)
 
@@ -124,36 +124,36 @@ variable (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {c : ℕ} (p : ℕ)
 to `V`.**  A section over `V` is a global section of the restriction to `V`, by
 `Stacks.Gysin.localSections`, and multiplication by a global section is
 `Stacks.Cohomology.rightMulHom` of the restricted multiplication. -/
-def localFormWedgeHom (V : X.Opens) (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
+def localFormWedgeHom (V : X.Opens) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
     (Scheme.Modules.restrictFunctor V.ι).obj
-        (relativeDifferentialForms π (c : ℤ)) ⟶
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ)) ⟶
       (Scheme.Modules.restrictFunctor V.ι).obj
-        (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) :=
   Stacks.Cohomology.rightMulHom (restrictBilinear V.ι (formWedgePair π p c)).flip
-    (localSections V (relativeDifferentialForms π (p : ℤ)) ω)
+    (localSections V (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)) ω)
 
 /-- **Multiplication by `ω` on a local section**, in the shape
 `Stacks.Cohomology.rightMulHom_app_apply` delivers it. -/
 theorem localFormWedgeHom_val_app_aux (V : X.Opens)
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) (U : V.toScheme.Opens)
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) (U : V.toScheme.Opens)
     (y : ((Scheme.Modules.restrictFunctor V.ι).obj
-      (relativeDifferentialForms π (c : ℤ))).val.obj (op U)) :
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))).val.obj (op U)) :
     (localFormWedgeHom π p V ω).val.app (op U) y =
       (restrictBilinear V.ι (formWedgePair π p c)).flip.app (op U) y
-        ((localSections V (relativeDifferentialForms π (p : ℤ)) ω).eval (op U)) :=
+        ((localSections V (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)) ω).eval (op U)) :=
   Stacks.Cohomology.rightMulHom_app_apply
     (restrictBilinear V.ι (formWedgePair π p c)).flip
-    (localSections V (relativeDifferentialForms π (p : ℤ)) ω) (op U) y
+    (localSections V (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)) ω) (op U) y
 
 /-- **Multiplication by `ω` on a local section**: the wedge of the restriction of `ω` with the
 section.  Proved by a chain of the three rewriting lemmas rather than by one `rfl`. -/
 theorem localFormWedgeHom_val_app (V : X.Opens)
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) (U : V.toScheme.Opens)
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) (U : V.toScheme.Opens)
     (y : ((Scheme.Modules.restrictFunctor V.ι).obj
-      (relativeDifferentialForms π (c : ℤ))).val.obj (op U)) :
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))).val.obj (op U)) :
     (localFormWedgeHom π p V ω).val.app (op U) y =
       (formWedgePair π p c).app (op (V.ι ''ᵁ U))
-        ((relativeDifferentialForms π (p : ℤ)).presheaf.map
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).presheaf.map
           (homOfLE (Scheme.Opens.ι_image_le V U)).op ω) y := by
   refine Eq.trans (localFormWedgeHom_val_app_aux π p V ω U y) ?_
   rfl
@@ -163,11 +163,11 @@ whose target is the direct image of the restriction to `V`.  Its restriction to 
 multiplication by `ω` again, by `Stacks.Gysin.restrictFunctor_map_openUnit_comp`, and being a
 morphism of sheaves on `X` it is automatically compatible with restriction to every open — which
 is what carries the pairing's naturality. -/
-def localFormWedgeExt (V : X.Opens) (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
-    relativeDifferentialForms π (c : ℤ) ⟶
+def localFormWedgeExt (V : X.Opens) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ) ⟶
       (Scheme.Modules.pushforward V.ι).obj ((Scheme.Modules.restrictFunctor V.ι).obj
-        (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))) :=
-  openUnit V (relativeDifferentialForms π (c : ℤ)) ≫
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))) :=
+  openUnit V (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ)) ≫
     (Scheme.Modules.pushforward V.ι).map (localFormWedgeHom π p V ω)
 
 /-! ### The excision, read as a conjugation -/
@@ -194,7 +194,7 @@ a reducible abbreviation, so a statement mixing it with the excision stays type-
 `CategoryTheory.Limits.getColimitCocone`, which is not exposed, and `rw` cannot see through it. -/
 abbrev conormalTarget (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) (c p : ℕ) : X.Modules :=
   (supportCohomologySheafFunctor (isClosed_range_base i) (c : ℤ)).obj
-    (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
 
 /-- The target `conormalTarget i π c p` is `Stacks.Gysin.gysinTarget i π c p`. -/
 theorem conormalTarget_eq : conormalTarget i π c p = gysinTarget i π c p := rfl
@@ -208,24 +208,24 @@ degree `c` the global-equation pairing
 inside the pairing itself. -/
 abbrev conormalSource (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) (c : ℕ) : X.Modules :=
   (supportCohomologySheafFunctor (isClosed_range_base i) (c : ℤ)).obj
-    (relativeDifferentialForms π (c : ℤ))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))
 
 /-- **The wedge pairing over an open `V`, as a morphism of the restrictions to `V`**: the derived
 excision, multiplication by `ω` on the restrictions, and the derived excision back.  No family of
 equations occurs. -/
-def conormalWedgeHom (V : X.Opens) (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
+def conormalWedgeHom (V : X.Opens) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
     Scheme.Modules.restrict (conormalSource i π c) V.ι ⟶
       Scheme.Modules.restrict (conormalTarget i π c p) V.ι :=
   ((supportCohomologyRestrictIso V (isClosed_range_base i) (isClosed_preimage_range_base i V)
           (c : ℤ)
-          (relativeDifferentialForms π (c : ℤ))).hom ≫
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))).hom ≫
       (supportCohomologySheafFunctor (isClosed_preimage_range_base i V) (c : ℤ)).map
         (localFormWedgeHom π p V ω)) ≫
     (supportCohomologyRestrictIso V (isClosed_range_base i) (isClosed_preimage_range_base i V)
-      (c : ℤ) (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))).inv
+      (c : ℤ) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))).inv
 
 /-- **The value of the wedge pairing on the sections over an open `V`.** -/
-def conormalWedgeVal (V : X.Opens) (ω : Γ(relativeDifferentialForms π (p : ℤ), V))
+def conormalWedgeVal (V : X.Opens) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V))
     (t : Γ(conormalSource i π c, V)) : Γ(conormalTarget i π c p, V) :=
   restrictSections (conormalWedgeHom i π p V ω) V le_rfl t
 
@@ -240,20 +240,20 @@ sides are the excision conjugate of `localFormWedgeHom` followed by the excision
 unit; the unit absorbs the direct image of `localFormWedgeHom` by
 `Stacks.Gysin.restrictFunctor_map_openUnit_comp`. -/
 theorem restrictFunctor_map_supportCohomology_localFormWedgeExt (V : X.Opens)
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
     (Scheme.Modules.restrictFunctor V.ι).map
         ((supportCohomologySheafFunctor (isClosed_range_base i) (c : ℤ)).map
           (localFormWedgeExt π p V ω)) =
       conormalWedgeHom i π p V ω ≫
         (Scheme.Modules.restrictFunctor V.ι).map
           ((supportCohomologySheafFunctor (isClosed_range_base i) (c : ℤ)).map
-            (openUnit V (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))) := by
+            (openUnit V (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))) := by
   refine Eq.trans (restrictFunctor_map_supportCohomologySheafFunctor V (isClosed_range_base i)
     (isClosed_preimage_range_base i V) (c : ℤ) (localFormWedgeExt π p V ω)) ?_
   refine Eq.trans ?_ (congrArg (fun ψ => conormalWedgeHom i π p V ω ≫ ψ)
     (restrictFunctor_map_supportCohomologySheafFunctor V (isClosed_range_base i)
       (isClosed_preimage_range_base i V) (c : ℤ)
-      (openUnit V (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))).symm)
+      (openUnit V (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))).symm)
   simp only [localFormWedgeExt]
   rw [restrictFunctor_map_openUnit_comp, CategoryTheory.Functor.map_comp]
   simp only [conormalWedgeHom]
@@ -262,12 +262,12 @@ theorem restrictFunctor_map_supportCohomology_localFormWedgeExt (V : X.Opens)
 
 /-- The characterisation of `conormalWedgeVal`, on the sections over an open of `V`. -/
 theorem supportCohomology_localFormWedgeExt_app (V : X.Opens)
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) (V' : X.Opens) (hV' : V' ≤ V)
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) (V' : X.Opens) (hV' : V' ≤ V)
     (t : Γ(conormalSource i π c, V')) :
     ((supportCohomologySheafFunctor (isClosed_range_base i) (c : ℤ)).map
           (localFormWedgeExt π p V ω)).app V' t =
       ((supportCohomologySheafFunctor (isClosed_range_base i) (c : ℤ)).map
-          (openUnit V (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))).app V'
+          (openUnit V (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))).app V'
         (restrictSections (conormalWedgeHom i π p V ω) V' hV' t) := by
   refine Eq.trans (restrictSections_restrictFunctor_map V
     ((supportCohomologySheafFunctor (isClosed_range_base i) (c : ℤ)).map
@@ -303,14 +303,14 @@ private theorem val_map_comp_self {M : X.Modules} {A B C : X.Opens} (h₁ : B �
 /-- **Multiplication by `ω`, on the sections over an open of `V`**: the wedge of the restriction
 of `ω` with the given section. -/
 theorem restrictSections_localFormWedgeHom (V : X.Opens)
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) (U : X.Opens) (hU : U ≤ V)
-    (m : Γ(relativeDifferentialForms π (c : ℤ), U)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) (U : X.Opens) (hU : U ≤ V)
+    (m : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ), U)) :
     restrictSections (localFormWedgeHom π p V ω) U hU m =
       (formWedgePair π p c).app (op U)
-        ((relativeDifferentialForms π (p : ℤ)).val.map (homOfLE hU).op ω) m := by
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val.map (homOfLE hU).op ω) m := by
   rw [restrictSections_apply]
   refine Eq.trans (congrArg
-    ((relativeDifferentialForms π ((p : ℤ) + (c : ℤ))).val.map
+    ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))).val.map
       (homOfLE (image_preimage_of_le hU).ge).op)
     (localFormWedgeHom_val_app π p V ω (V.ι ⁻¹ᵁ U) _)) ?_
   refine Eq.trans
@@ -323,32 +323,32 @@ theorem restrictSections_localFormWedgeHom (V : X.Opens)
 /-- **Multiplication by `ω` read on the whole of `X`, on the sections over an open of `V`**: the
 wedge, followed by the restriction the unit performs.  This is the naturality of the
 multiplication of forms. -/
-theorem localFormWedgeExt_val_app (V : X.Opens) (ω : Γ(relativeDifferentialForms π (p : ℤ), V))
+theorem localFormWedgeExt_val_app (V : X.Opens) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V))
     (U : X.Opens) (hU : U ≤ V)
-    (m : Γ(relativeDifferentialForms π (c : ℤ), U)) :
+    (m : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ), U)) :
     (localFormWedgeExt π p V ω).val.app (op U) m =
-      (openUnit V (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))).val.app (op U)
+      (openUnit V (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))).val.app (op U)
         ((formWedgePair π p c).app (op U)
-          ((relativeDifferentialForms π (p : ℤ)).val.map (homOfLE hU).op ω) m) := by
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val.map (homOfLE hU).op ω) m) := by
   have hsplit : (localFormWedgeExt π p V ω).val.app (op U) =
-      (openUnit V (relativeDifferentialForms π (c : ℤ))).val.app (op U) ≫
+      (openUnit V (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))).val.app (op U) ≫
         ((Scheme.Modules.pushforward V.ι).map (localFormWedgeHom π p V ω)).val.app (op U) :=
     PresheafOfModules.comp_app _ _ (op U)
   rw [hsplit]
   refine Eq.trans (pushforward_map_app V (localFormWedgeHom π p V ω) U
-    ((openUnit V (relativeDifferentialForms π (c : ℤ))).val.app (op U) m)) ?_
+    ((openUnit V (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))).val.app (op U) m)) ?_
   refine Eq.trans (localFormWedgeHom_val_app π p V ω (V.ι ⁻¹ᵁ U) _) ?_
   refine Eq.trans ?_ (openUnit_val_app V
-    (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) U
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) U
     ((formWedgePair π p c).app (op U)
-      ((relativeDifferentialForms π (p : ℤ)).val.map (homOfLE hU).op ω) m)).symm
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val.map (homOfLE hU).op ω) m)).symm
   refine Eq.trans ?_ ((formWedgePair π p c).naturality
     (homOfLE (V.ι.image_preimage_le U)).op
-    ((relativeDifferentialForms π (p : ℤ)).val.map (homOfLE hU).op ω) m).symm
+    ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val.map (homOfLE hU).op ω) m).symm
   exact congrArg₂ (fun x y => (formWedgePair π p c).app (op (V.ι ''ᵁ (V.ι ⁻¹ᵁ U))) x y)
     (val_map_comp_self hU (V.ι.image_preimage_le U)
       (Scheme.Opens.ι_image_le V (V.ι ⁻¹ᵁ U)) ω).symm
-    (openUnit_val_app V (relativeDifferentialForms π (c : ℤ)) U m)
+    (openUnit_val_app V (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ)) U m)
 
 /-! ### Multiplication by a section over `V`, restricted to a smaller open -/
 
@@ -358,26 +358,26 @@ is `Stacks.Gysin.restrictFunctor_map_openUnit_comp`; the general case is proved 
 every step is the naturality of the multiplication of forms and the only transport is the
 restriction of `ω` along `W.ι ''ᵁ U' ≤ W ≤ V`. -/
 theorem restrictFunctor_map_localFormWedgeExt {V W : X.Opens} (hWV : W ≤ V)
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
     (Scheme.Modules.restrictFunctor W.ι).map (localFormWedgeExt π p V ω) =
       localFormWedgeHom π p W
-          ((relativeDifferentialForms π (p : ℤ)).val.map (homOfLE hWV).op ω) ≫
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val.map (homOfLE hWV).op ω) ≫
         (Scheme.Modules.restrictFunctor W.ι).map
-          (openUnit V (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))) := by
+          (openUnit V (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))) := by
   refine Scheme.Modules.hom_ext _ _ fun U' => ?_
   refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun m => ?_)
   refine Eq.trans (restrictFunctor_map_val_app W (localFormWedgeExt π p V ω) U' m) ?_
   refine Eq.trans (localFormWedgeExt_val_app π p V ω (W.ι ''ᵁ U')
     ((Scheme.Opens.ι_image_le W U').trans hWV) m) ?_
   refine Eq.trans ?_ (restrictFunctor_map_val_app W
-    (openUnit V (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))) U'
+    (openUnit V (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))) U'
     ((localFormWedgeHom π p W
-      ((relativeDifferentialForms π (p : ℤ)).val.map (homOfLE hWV).op ω)).val.app (op U') m)).symm
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val.map (homOfLE hWV).op ω)).val.app (op U') m)).symm
   refine congrArg
-    ((openUnit V (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))).val.app
+    ((openUnit V (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))).val.app
       (op (W.ι ''ᵁ U'))) ?_
   refine Eq.trans ?_ (localFormWedgeHom_val_app π p W
-    ((relativeDifferentialForms π (p : ℤ)).val.map (homOfLE hWV).op ω) U' m).symm
+    ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val.map (homOfLE hWV).op ω) U' m).symm
   exact congrArg (fun x => (formWedgePair π p c).app (op (W.ι ''ᵁ U')) x m)
     (val_map_comp_self hWV (Scheme.Opens.ι_image_le W U')
       ((Scheme.Opens.ι_image_le W U').trans hWV) ω).symm
@@ -388,22 +388,22 @@ The transpose of the left-hand side under the restriction adjunction of `W` is t
 multiplication by `ω|_W` by `restrictFunctor_map_localFormWedgeExt`; and the transpose of a unit
 composed with a direct image is that direct image's morphism. -/
 theorem localFormWedgeExt_comp_openUnitTransport {V W : X.Opens} (hWV : W ≤ V)
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
     localFormWedgeExt π p V ω ≫
-        openUnitTransport hWV (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) =
+        openUnitTransport hWV (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) =
       localFormWedgeExt π p W
-        ((relativeDifferentialForms π (p : ℤ)).val.map (homOfLE hWV).op ω) := by
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val.map (homOfLE hWV).op ω) := by
   have := isIso_restrictFunctor_map_openUnit hWV
-    (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
   refine Eq.trans ((Scheme.Modules.restrictAdjunction W.ι).homEquiv_naturality_left
     (localFormWedgeExt π p V ω)
     (inv ((Scheme.Modules.restrictFunctor W.ι).map
-      (openUnit V (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))))).symm ?_
+      (openUnit V (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))))).symm ?_
   have hcancel : (Scheme.Modules.restrictFunctor W.ι).map (localFormWedgeExt π p V ω) ≫
       inv ((Scheme.Modules.restrictFunctor W.ι).map
-        (openUnit V (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))) =
+        (openUnit V (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))) =
       localFormWedgeHom π p W
-        ((relativeDifferentialForms π (p : ℤ)).val.map (homOfLE hWV).op ω) := by
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val.map (homOfLE hWV).op ω) := by
     rw [restrictFunctor_map_localFormWedgeExt (c := c) π p hWV ω, Category.assoc,
       IsIso.hom_inv_id, Category.comp_id]
   refine Eq.trans (congrArg ((Scheme.Modules.restrictAdjunction W.ι).homEquiv _ _) hcancel) ?_
@@ -472,18 +472,18 @@ the sections over `W` by `app_injective_of_isIso_restrictFunctor_map`; the two c
 are brought to the same shape by `localFormWedgeExt_comp_openUnitTransport` and
 `openUnit_comp_openUnitTransport`. -/
 theorem restrictSections_conormalWedgeHom_le {V W : X.Opens} (hWV : W ≤ V)
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) (s : Γ(conormalSource i π c, W)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) (s : Γ(conormalSource i π c, W)) :
     restrictSections (conormalWedgeHom i π p W
-          ((relativeDifferentialForms π (p : ℤ)).val.map (homOfLE hWV).op ω)) W le_rfl s =
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val.map (homOfLE hWV).op ω)) W le_rfl s =
       restrictSections (conormalWedgeHom i π p V ω) W hWV s := by
   have := isIso_restrictFunctor_map_supportCohomology_openUnit W (isClosed_range_base i)
     (isClosed_preimage_range_base i W) (c : ℤ)
-    (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
   refine app_injective_of_isIso_restrictFunctor_map W
     ((supportCohomologySheafFunctor (isClosed_range_base i) (c : ℤ)).map
-      (openUnit W (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))) ?_
+      (openUnit W (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))) ?_
   rw [← supportCohomology_localFormWedgeExt_app i π p W
-      ((relativeDifferentialForms π (p : ℤ)).val.map (homOfLE hWV).op ω) W le_rfl s,
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val.map (homOfLE hWV).op ω) W le_rfl s,
     ← localFormWedgeExt_comp_openUnitTransport π p hWV ω, functor_map_comp_app,
     supportCohomology_localFormWedgeExt_app i π p V ω W hWV s, ← functor_map_comp_app,
     openUnit_comp_openUnitTransport hWV]
@@ -491,19 +491,19 @@ theorem restrictSections_conormalWedgeHom_le {V W : X.Opens} (hWV : W ≤ V)
 /-- **Compatibility of the pairing with restriction.**  This is the `naturality` clause of the
 local data the gluing consumes, and it mentions no equations. -/
 theorem conormalWedgeVal_res {V W : X.Opens} (hWV : W ≤ V)
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) (t : Γ(conormalSource i π c, V)) :
-    conormalWedgeVal i π p W ((relativeDifferentialForms π (p : ℤ)).val.resLE hWV ω)
-        ((conormalSource i π c).val.resLE hWV t) =
-      (conormalTarget i π c p).val.resLE hWV (conormalWedgeVal i π p V ω t) :=
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) (t : Γ(conormalSource i π c, V)) :
+    conormalWedgeVal i π p W ((PresheafOfModules.resLE (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val hWV ω))
+        ((PresheafOfModules.resLE (conormalSource i π c).val hWV t)) =
+      (PresheafOfModules.resLE (conormalTarget i π c p).val hWV (conormalWedgeVal i π p V ω t)) :=
   Eq.trans (restrictSections_conormalWedgeHom_le i π p hWV ω
-      ((conormalSource i π c).val.resLE hWV t))
+      ((PresheafOfModules.resLE (conormalSource i π c).val hWV t)))
     (restrictSections_res (conormalWedgeHom i π p V ω) W V hWV le_rfl t)
 
 /-! ### Biadditivity and homogeneity in the second variable -/
 
 /-- The pairing `conormalWedgeVal i π p V ω` is additive in its second variable. -/
 theorem conormalWedgeVal_add_right (V : X.Opens)
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) (t t' : Γ(conormalSource i π c, V)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) (t t' : Γ(conormalSource i π c, V)) :
     conormalWedgeVal i π p V ω (t + t') =
       conormalWedgeVal i π p V ω t + conormalWedgeVal i π p V ω t' :=
   restrictSections_add (conormalWedgeHom i π p V ω) V le_rfl t t'
@@ -511,7 +511,7 @@ theorem conormalWedgeVal_add_right (V : X.Opens)
 /-- The pairing `conormalWedgeVal i π p V ω` commutes with multiplication by a function
 `r ∈ Γ(X, V)` in its second variable. -/
 theorem conormalWedgeVal_smul_right (V : X.Opens) (r : Γ(X, V))
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) (t : Γ(conormalSource i π c, V)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) (t : Γ(conormalSource i π c, V)) :
     conormalWedgeVal i π p V ω (r • t) = r • conormalWedgeVal i π p V ω t :=
   restrictSections_smul (conormalWedgeHom i π p V ω) V le_rfl r t
 
@@ -600,7 +600,7 @@ complement of `Z` and the equation route is unavailable. -/
 
 /-- **Multiplication by a section of `Ω^p_{X/S}` over `V` is additive in that section.** -/
 theorem localFormWedgeHom_add (V : X.Opens)
-    (ω ω' : Γ(relativeDifferentialForms π (p : ℤ), V)) :
+    (ω ω' : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
     localFormWedgeHom π p (c := c) V (ω + ω') =
       localFormWedgeHom π p (c := c) V ω + localFormWedgeHom π p (c := c) V ω' := by
   refine Scheme.Modules.hom_ext _ _ fun U => ?_
@@ -624,7 +624,7 @@ Checked on the sectionwise families, where every scalar is a function on an open
 scheme: `Stacks.Gysin.restrictSections_globalSmul` evaluates the scalar multiple of a morphism
 and `chartScalar_restrictScalarHom` brings the function back. -/
 theorem localFormWedgeHom_smul (V : X.Opens) (r : Γ(X, V))
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
     localFormWedgeHom π p (c := c) V (r • ω) =
       restrictScalarHom V r • localFormWedgeHom π p (c := c) V ω := by
   refine restrictSections_ext fun U hU m => ?_
@@ -632,13 +632,13 @@ theorem localFormWedgeHom_smul (V : X.Opens) (r : Γ(X, V))
     chartScalar_restrictScalarHom, restrictSections_smul, restrictSections_localFormWedgeHom,
     restrictSections_localFormWedgeHom]
   refine Eq.trans (congrArg (fun z => (formWedgePair π p c).app (op U) z m)
-    ((relativeDifferentialForms π (p : ℤ)).val.map_smul (homOfLE hU).op r ω)) ?_
+    ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val.map_smul (homOfLE hU).op r ω)) ?_
   exact (formWedgePair π p c).map_smul_left _ _ _ m
 
 /-- **The pairing over `V` is additive in its first variable.**  The local cohomology functor of
 `V` is additive on morphisms, and the two conjugating excisions are composition. -/
 theorem conormalWedgeHom_add (V : X.Opens)
-    (ω ω' : Γ(relativeDifferentialForms π (p : ℤ), V)) :
+    (ω ω' : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
     conormalWedgeHom i π p (c := c) V (ω + ω') =
       conormalWedgeHom i π p (c := c) V ω + conormalWedgeHom i π p (c := c) V ω' := by
   let : (supportCohomologySheafFunctor (isClosed_preimage_range_base i V) (c : ℤ)).Additive :=
@@ -652,7 +652,7 @@ theorem conormalWedgeHom_add (V : X.Opens)
 of `V` is `Γ(V, ⊤)`-linear on morphisms, and the category of sheaves of modules on `V.toScheme`
 is `Γ(V, ⊤)`-linear, so the scalar passes through the two conjugating excisions. -/
 theorem conormalWedgeHom_smul (V : X.Opens) (r : Γ(X, V))
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
     conormalWedgeHom i π p (c := c) V (r • ω) =
       restrictScalarHom V r • conormalWedgeHom i π p (c := c) V ω := by
   let : (supportCohomologySheafFunctor (isClosed_preimage_range_base i V) (c : ℤ)).Additive :=
@@ -670,7 +670,7 @@ theorem conormalWedgeHom_smul (V : X.Opens) (r : Γ(X, V))
 /-- **The pairing is additive in the first variable**, over every open and at every conormal
 rank. -/
 theorem conormalWedgeVal_add_left (V : X.Opens)
-    (ω ω' : Γ(relativeDifferentialForms π (p : ℤ), V)) (t : Γ(conormalSource i π c, V)) :
+    (ω ω' : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) (t : Γ(conormalSource i π c, V)) :
     conormalWedgeVal i π p V (ω + ω') t =
       conormalWedgeVal i π p V ω t + conormalWedgeVal i π p V ω' t := by
   unfold conormalWedgeVal
@@ -679,7 +679,7 @@ theorem conormalWedgeVal_add_left (V : X.Opens)
 /-- **The pairing is `𝒪_X`-homogeneous in the first variable**, over every open and at every
 conormal rank. -/
 theorem conormalWedgeVal_smul_left (V : X.Opens) (r : Γ(X, V))
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) (t : Γ(conormalSource i π c, V)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) (t : Γ(conormalSource i π c, V)) :
     conormalWedgeVal i π p V (r • ω) t = r • conormalWedgeVal i π p V ω t := by
   unfold conormalWedgeVal
   rw [conormalWedgeHom_smul, AlgebraicGeometry.smul_hom_def, restrictSections_comp,
@@ -717,7 +717,7 @@ the immersion occur**: the five laws of a bilinear map are the five results abov
 over an arbitrary open at an arbitrary `c`, so the pairing is assembled over the one-member
 covering `{⊤}` and exists at every conormal rank, `c = 0` included. -/
 def conormalWedgePair (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) (c p : ℕ) :
-    SheafOfModules.BilinearMap (relativeDifferentialForms π (p : ℤ))
+    SheafOfModules.BilinearMap (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ))
       (conormalSource i π c) (conormalTarget i π c p) :=
   Stacks.AlgebraicGeometry.ModuleBilinearGlue.gluedBilinearMap
     (U := fun _ : PUnit.{u + 1} => (⊤ : X.Opens)) (iSup_const)
@@ -733,7 +733,7 @@ def conormalWedgePair (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) (c p : 
 /-- **Over every open the pairing is the equation-free `Stacks.Gysin.conormalWedgeVal`.** -/
 theorem conormalWedgePair_app (i : Z ⟶ X) [IsClosedImmersion i]
     (π : X ⟶ S) (c p : ℕ)
-    (V : X.Opens) (ω : Γ(relativeDifferentialForms π (p : ℤ), V))
+    (V : X.Opens) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V))
     (t : Γ(conormalSource i π c, V)) :
     (conormalWedgePair i π c p).app (op V) ω t = conormalWedgeVal i π p V ω t :=
   Stacks.AlgebraicGeometry.ModuleBilinearGlue.gluedBilinearMap_app

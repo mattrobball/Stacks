@@ -21,7 +21,7 @@ universe uA uB uK uL
 
 section SharedWild
 
-open IsDiscreteValuationRing
+open _root_.IsDiscreteValuationRing
 
 variable (A : Type uA) (B : Type uB) (K : Type uK) (L : Type uL) (K₁ R : Type uK)
     [CommRing A] [CommRing B] [IsDomain A] [IsDomain B]
@@ -190,7 +190,7 @@ theorem exists_sharedExtension_factorSolutions_of_prepared_wild_or_isWeaklyUnram
   let : ∀ i, IsScalarTower R (Bi i) (integralClosure B (E i)) := instTowerL
   let : ∀ i, IsScalarTower (Bi i) (integralClosure B (E i)) (E i) := instTowerU
   obtain ⟨ K₂, hK₂field, hK₂alg, hK₂algR, hK₂tower, hK₂fin, hK₂gal, htot, rank, hdeg, hsol ⟩ :=
-    exists_shared_orbitExtension_forall_isWeakSolution_of_prepared_wild_laurent
+    IsDiscreteValuationRing.exists_shared_orbitExtension_forall_isWeakSolution_of_prepared_wild_laurent
       R K₁ (fun i : {i : Fin nf // Wild i} => Bi i.val)
       (fun i : {i : Fin nf // Wild i} => integralClosure B (E i.val))
       (fun i : {i : Fin nf // Wild i} => Li i.val) (fun i : {i : Fin nf // Wild i} => E i.val)
@@ -369,7 +369,7 @@ end LayerDescent
 
 section PackageStep
 
-open IsDiscreteValuationRing
+open _root_.IsDiscreteValuationRing
 
 universe uC uM uK₁ uE uL₁ uA₁ uB₁ uM₁ uA₂ uC₁ uN₁ uB₂ uC₂
 
@@ -396,10 +396,10 @@ theorem exists_finiteFieldFactors_of_package
     [Field K] [Field L] [Field K₁]
     [Algebra A B] [Algebra A K] [Algebra A L] [Algebra B L]
     [Algebra K L] [Algebra K K₁] [Algebra A K₁]
-    [IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
+    [IsDiscreteValuationRing.IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
     [IsScalarTower A B L] [IsScalarTower A K L] [IsScalarTower A K K₁]
     [Module.Finite K K₁]
-    (D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A B K L K₁) :
+    (D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A B K L K₁) :
     letI := D.commRingL₁
     letI := D.algebraLL₁
     letI := D.algebraK₁L₁
@@ -424,10 +424,10 @@ theorem exists_finiteSeparableFieldFactors_of_package
     [Field K] [Field L] [Field K₁]
     [Algebra A B] [Algebra A K] [Algebra A L] [Algebra B L]
     [Algebra K L] [Algebra K K₁] [Algebra A K₁]
-    [IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
+    [IsDiscreteValuationRing.IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
     [IsScalarTower A B L] [IsScalarTower A K L] [IsScalarTower A K K₁]
     [Module.Finite K K₁] [Algebra.IsSeparable K K₁]
-    (D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A B K L K₁) :
+    (D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} A B K L K₁) :
     letI := D.commRingL₁
     letI := D.algebraLL₁
     letI := D.algebraK₁L₁
@@ -466,7 +466,7 @@ theorem exists_finiteSeparableFieldFactors_of_package
   let := D.isIntegralClosureB₁
   let eA := IsIntegralClosure.equiv A D.A₁ K₁ (integralClosure A K₁)
   let eB := IsIntegralClosure.equiv B D.B₁ D.L₁ (integralClosure B D.L₁)
-  have hall := integralClosures_after_finite_fraction_field_extension
+  have hall := IsDiscreteValuationRing.integralClosures_after_finite_fraction_field_extension
     A B K L K₁ D.L₁ D.A₁ D.B₁ D.eL₁ eA eB D.eL₁_left D.eL₁_right
     (fun x => IsIntegralClosure.algebraMap_equiv B D.B₁ D.L₁
       (integralClosure B D.L₁) x)
@@ -549,14 +549,14 @@ theorem isWeakSolution_of_prime_layer_of_forall_factor
     [Algebra B L] [Algebra B M] [Algebra C M]
     [Algebra K L] [Algebra K M] [Algebra L M]
     [Algebra K K₁] [Algebra A K₁]
-    [IsExtension A B] [IsExtension B C] [IsExtension A C]
+    [IsDiscreteValuationRing.IsExtension A B] [IsDiscreteValuationRing.IsExtension B C] [IsDiscreteValuationRing.IsExtension A C]
     [IsFractionRing A K] [IsFractionRing B L] [IsFractionRing C M]
     [IsScalarTower A B C] [IsScalarTower A B L] [IsScalarTower A B M]
     [IsScalarTower B C M] [IsScalarTower A C M]
     [IsScalarTower A K L] [IsScalarTower A K M] [IsScalarTower K L M]
     [IsScalarTower B L M] [IsScalarTower A K K₁] [Module.Finite K K₁]
-    (DAB : IntegralClosureBaseChange.{uA, uB, uK, uL, uK₁, uL₁, uA₁, uB₁} A B K L K₁)
-    (DAC : IntegralClosureBaseChange.{uA, uC, uK, uM, uK₁, uM₁, uA₂, uC₁} A C K M K₁)
+    (DAB : IsDiscreteValuationRing.IntegralClosureBaseChange.{uA, uB, uK, uL, uK₁, uL₁, uA₁, uB₁} A B K L K₁)
+    (DAC : IsDiscreteValuationRing.IntegralClosureBaseChange.{uA, uC, uK, uM, uK₁, uM₁, uA₂, uC₁} A C K M K₁)
     (n : ℕ) (E : Fin n → Type uE)
     [∀ i, Field (E i)] [∀ i, Algebra L (E i)] [∀ i, Algebra B (E i)]
     [∀ i, IsScalarTower B L (E i)] [∀ i, Module.Finite L (E i)]
@@ -564,7 +564,7 @@ theorem isWeakSolution_of_prime_layer_of_forall_factor
     letI := DAB.commRingL₁
     letI := DAB.algebraLL₁
     ∀ (_e : DAB.L₁ ≃ₐ[L] ∀ i, E i)
-      (DBC : ∀ i, IntegralClosureBaseChange.{uB, uC, uL, uM, uE, uN₁, uB₂, uC₂} B C L M (E i)),
+      (DBC : ∀ i, IsDiscreteValuationRing.IntegralClosureBaseChange.{uB, uC, uL, uM, uE, uN₁, uB₂, uC₂} B C L M (E i)),
       DAB.IsWeakSolution → (∀ i, (DBC i).IsWeakSolution) → DAC.IsWeakSolution := by
   let := DAB.commRingL₁
   let := DAB.algebraLL₁

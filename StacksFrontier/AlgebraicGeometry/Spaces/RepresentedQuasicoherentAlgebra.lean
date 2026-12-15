@@ -105,15 +105,17 @@ nothing below asserts either.
 * [Stacks Project, Tag 081V](https://stacks.math.columbia.edu/tag/081V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
 
 /-! ### The two structure sheaves of commutative rings -/
@@ -160,7 +162,7 @@ underlying `U`, named at this site:
 abbrev representedSchemeAlgebraModule
     (A : Under (representedSchemeCommRingStructureSheaf B S hS U)) :
     SheafOfModules.{u} (representedSchemeStructureSheaf B S hS U) :=
-  _root_.AlgebraicGeometry.SmallEtale.algebraUnderlyingModule (associatedBigEtaleSite B)
+  SmallEtale.algebraUnderlyingModule (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj U) U.left.property A
 
 /-- Quasi-coherence of a sheaf of commutative algebras on the small étale site of the scheme
@@ -168,7 +170,7 @@ underlying `U`, named at this site:
 `AlgebraicGeometry.SmallEtale.AlgebraIsQuasicoherent` of the scheme underlying `U`. -/
 abbrev representedSchemeAlgebraIsQuasicoherent :
     ObjectProperty (Under (representedSchemeCommRingStructureSheaf B S hS U)) :=
-  _root_.AlgebraicGeometry.SmallEtale.AlgebraIsQuasicoherent (associatedBigEtaleSite B)
+  SmallEtale.AlgebraIsQuasicoherent (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj U) U.left.property
 
 /-! ### The two equivalences -/
@@ -265,9 +267,10 @@ def representedQuasicoherentAlgebraSchemeFunctor :
       Stacks.AffineAlgebraEquivalence.QuasicoherentAlgebra
         ((BigFppfOver.toScheme B S hS).obj U) :=
   (representedQuasicoherentAlgebraEquivalence B S hS U).inverse ⋙
-    _root_.AlgebraicGeometry.SmallEtale.restrictQuasicoherentAlgebraToZariski
+    SmallEtale.restrictQuasicoherentAlgebraToZariski
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

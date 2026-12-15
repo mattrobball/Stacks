@@ -41,15 +41,17 @@ categories of sheaves.
 * [Stacks Project, Tag 04W1](https://stacks.math.columbia.edu/tag/04W1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A square-zero extension transported to an enlarged big fppf site.** For a big fppf site
 `B'` containing `B`: algebraic spaces `X'`, `Y'` and a morphism `f'` over `S` for `B'` whose
@@ -163,3 +165,4 @@ theorem nonempty_siteTransport {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -19,27 +19,29 @@ sections over `W` are `ℱ(j(j⁻¹ W))`.
 * `TopologicalSpace.Opens.toRestrictExtend`: the restriction map `ℱ ⟶ restrictExtend U ℱ`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Topology
+open CategoryTheory Opposite _root_.Topology
 
 universe w v u
 
 namespace TopologicalSpace.Opens
+open scoped _root_.TopologicalSpace _root_.TopologicalSpace.Opens
 
-variable {X : TopCat.{u}} (U : Opens X)
+variable {X : TopCat.{u}} (U : TopologicalSpace.Opens X)
 
 open Stacks.Cohomology.RestrictionCover in
 /-- The open `j(j⁻¹ W)` is contained in `W`. -/
-theorem openIntersection_obj_le (W : Opens X) : (openIntersection U).obj W ≤ W := by
-  change U.isOpenEmbedding.functor.obj ((Opens.map U.inclusion').obj W) ≤ W
-  rw [Opens.functor_map_eq_inf]; exact inf_le_left
+theorem openIntersection_obj_le (W : TopologicalSpace.Opens X) : (openIntersection U).obj W ≤ W := by
+  change U.isOpenEmbedding.functor.obj ((TopologicalSpace.Opens.map U.inclusion').obj W) ≤ W
+  rw [TopologicalSpace.Opens.functor_map_eq_inf]; exact inf_le_left
 
 open Stacks.Cohomology.RestrictionCover in
 /-- The open `j(j⁻¹ W)` is contained in `U`. -/
-theorem openIntersection_obj_le_right (W : Opens X) : (openIntersection U).obj W ≤ U := by
-  change U.isOpenEmbedding.functor.obj ((Opens.map U.inclusion').obj W) ≤ U
-  rw [Opens.functor_map_eq_inf]; exact inf_le_right
+theorem openIntersection_obj_le_right (W : TopologicalSpace.Opens X) : (openIntersection U).obj W ≤ U := by
+  change U.isOpenEmbedding.functor.obj ((TopologicalSpace.Opens.map U.inclusion').obj W) ≤ U
+  rw [TopologicalSpace.Opens.functor_map_eq_inf]; exact inf_le_right
 
 variable (A : Type w) [Category.{v} A]
 
@@ -65,7 +67,7 @@ def toRestrictExtend : 𝟭 (Sheaf (Opens.grothendieckTopology X) A) ⟶ restric
 /-- The component of `toRestrictExtend U A` at `F` over `W` is the restriction map of `F`. -/
 @[simp]
 theorem toRestrictExtend_app_hom_app (F : Sheaf (Opens.grothendieckTopology X) A)
-    (W : (Opens X)ᵒᵖ) :
+    (W : (TopologicalSpace.Opens X)ᵒᵖ) :
     ((toRestrictExtend U A).app F).hom.app W =
       F.obj.map (homOfLE (openIntersection_obj_le U W.unop)).op := rfl
 
@@ -73,7 +75,7 @@ theorem toRestrictExtend_app_hom_app (F : Sheaf (Opens.grothendieckTopology X) A
 `j(j⁻¹ W)`. -/
 @[simp]
 theorem restrictExtend_map_hom_app {F G : Sheaf (Opens.grothendieckTopology X) A} (φ : F ⟶ G)
-    (W : (Opens X)ᵒᵖ) :
+    (W : (TopologicalSpace.Opens X)ᵒᵖ) :
     ((restrictExtend U A).map φ).hom.app W =
       φ.hom.app (op ((Stacks.Cohomology.RestrictionCover.openIntersection U).obj W.unop)) :=
   rfl
@@ -81,3 +83,4 @@ theorem restrictExtend_map_hom_app {F G : Sheaf (Opens.grothendieckTopology X) A
 end TopologicalSpace.Opens
 
 end
+end Stacks

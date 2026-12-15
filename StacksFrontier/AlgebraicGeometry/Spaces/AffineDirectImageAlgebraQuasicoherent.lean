@@ -35,15 +35,17 @@ For an algebraic space `f : Y ⟶ X` affine over an algebraic space `X`, the dir
 * [Stacks Project, Tag 07U8](https://stacks.math.columbia.edu/tag/07U8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- For an algebraic space `T` over `X` whose structure morphism is affine, the `𝒪_X`-algebra
 `T.hom _* 𝒪_{T.left}` is quasi-coherent. -/
@@ -56,7 +58,7 @@ theorem isQuasicoherent_pushforwardAlgebra_of_isAffineHom {X : AlgebraicSpaces B
     underlyingModule_pushforwardAlgebra B S hS T.hom
   rw [AlgebraSheaf.IsQuasicoherent, e]
   exact isQuasicoherentOnSite_modulePushforward_of_isAffineHom_unconditional B S hS T.hom hT _
-    (SheafOfModules.isQuasicoherentOnSite_unit (structureRingSheaf B S hS T.left))
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit (structureRingSheaf B S hS T.left))
 
 /-- The contravariant functor `f ↦ f_* 𝒪_Y` from the algebraic spaces affine over `X` to the
 quasi-coherent sheaves of commutative `𝒪_X`-algebras. -/
@@ -99,3 +101,4 @@ theorem affinePushforwardQuasicoherentAlgebraFunctor_map_right (X : AlgebraicSpa
 end AlgebraicGeometry.Space
 
 end
+end Stacks

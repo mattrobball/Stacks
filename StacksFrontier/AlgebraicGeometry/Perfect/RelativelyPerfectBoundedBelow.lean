@@ -59,13 +59,15 @@ the two readings as one statement.
 * [Stacks Project, Definition 20.48.1 (Tag 08CG)](https://stacks.math.columbia.edu/tag/08CG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 universe d d' u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Exact functors and cohomology -/
 
@@ -77,12 +79,12 @@ theorem isZero_homology_mapDerivedCategory_iff {A B : Type*} [Category A] [Categ
     (i : ℤ) :
     IsZero ((DerivedCategory.homologyFunctor B i).obj (G.mapDerivedCategory.obj E)) ↔
       IsZero (G.obj ((DerivedCategory.homologyFunctor A i).obj E)) :=
-  ⟨fun h => h.of_iso ((G.mapDerivedCategoryHomologyIso i).app E).symm,
-    fun h => h.of_iso ((G.mapDerivedCategoryHomologyIso i).app E)⟩
+  ⟨fun h => h.of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G i)).app E).symm,
+    fun h => h.of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G i)).app E)⟩
 
 /-- Restriction of scalars along `f⁻¹𝒪_S ⟶ 𝒪_X` reflects zero objects after restriction to an
 open subspace: it does not change the underlying sheaf of abelian groups. -/
-private theorem isZero_restrictModules_of_isZero_scalarRestriction {X S : Scheme.{u}}
+private theorem isZero_restrictModules_of_isZero_scalarRestriction {X S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (U : Opens X.carrier) (M : OXMod.{u, u} X.toRingedSpace)
     (hM : IsZero ((RingedSpace.restrictModules
         (RingedSpace.inverseImage S.toRingedSpace f.base) U).obj
@@ -95,10 +97,11 @@ private theorem isZero_restrictModules_of_isZero_scalarRestriction {X S : Scheme
       U.isOpenEmbedding))) hM
 
 namespace RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 /-! ### Local boundedness below -/
 
-variable (X : RingedSpace.{u, u}) [HasDerivedCategory.{d} (OXMod.{u, u} X)]
+variable (X : AlgebraicGeometry.RingedSpace.{u, u}) [HasDerivedCategory.{d} (OXMod.{u, u} X)]
 
 /-- **Locally bounded below.** An object `E` of `D(𝒪_X)` is locally bounded below when every
 point of `X` has an open neighbourhood `U` and an integer `N` such that the cohomology sheaves
@@ -133,7 +136,7 @@ tensor product of the certificate with it is the object itself.
 The certificate is pinned by its underived tensor product; by
 `AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring.hasTorAmplitudeIn_congr` that is
 all the pinning Tor amplitude admits. -/
-public theorem isZero_homology_of_hasTorAmplitudeIn (X : RingedSpace.{u, u})
+public theorem isZero_homology_of_hasTorAmplitudeIn (X : AlgebraicGeometry.RingedSpace.{u, u})
     [HasDerivedCategory.{d} (OXMod.{u, u} X)]
     (D : CertifiedDerivedSheafTensoring.{d, u} X)
     (hD : D.tensor = Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf)
@@ -183,8 +186,8 @@ inverse-image ringed space, pinned by the hypothesis that its underived tensor p
 genuine `- ⊗_{f⁻¹𝒪_S} -`. -/
 @[stacks 0GEH "condition (1) implies the first clause of condition (2): an `S`-perfect object \
 is locally bounded below"]
-public theorem isLocallyBoundedBelow_of_isPerfectRelativeTo {X S : Scheme.{u}} (f : X ⟶ S)
-    [Flat f] [LocallyOfFinitePresentation f]
+public theorem isLocallyBoundedBelow_of_isPerfectRelativeTo {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)]
     [HasDerivedCategory.{d'} (OXMod.{u, u} (RingedSpace.inverseImage S.toRingedSpace f.base))]
     [∀ U : Opens (RingedSpace.inverseImage S.toRingedSpace f.base).carrier,
@@ -198,7 +201,7 @@ public theorem isLocallyBoundedBelow_of_isPerfectRelativeTo {X S : Scheme.{u}} (
       (D U).tensor = Stacks.SheafOfModules.Tensor.sheafTensor
         ((RingedSpace.inverseImage S.toRingedSpace f.base).restrict U.isOpenEmbedding).sheaf)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
-    (hE : f.IsPerfectRelativeTo D E) :
+    (hE : (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f D E)) :
     RingedSpace.IsLocallyBoundedBelow X.toRingedSpace E := by
   obtain ⟨I, U, hU, hTor⟩ := hE.2
   intro x
@@ -217,10 +220,11 @@ public theorem isLocallyBoundedBelow_of_isPerfectRelativeTo {X S : Scheme.{u}} (
     ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj E) ?_
   exact h1.of_iso ((RingedSpace.restrictModules
       (RingedSpace.inverseImage S.toRingedSpace f.base) (U j)).mapIso
-    (((Scheme.Hom.scalarRestriction f).mapDerivedCategoryHomologyIso i).app E)).symm
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Hom.scalarRestriction f) i)).app E)).symm
 
 end Objective
 
 end AlgebraicGeometry
 
 end
+end Stacks

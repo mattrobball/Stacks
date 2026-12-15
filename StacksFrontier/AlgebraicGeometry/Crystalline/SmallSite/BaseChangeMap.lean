@@ -175,6 +175,7 @@ No part of [Stacks, Tag 07MU] is stated here, and 07MU is not tagged.  Neither i
 * [Stacks Project, Tag 07KL](https://stacks.math.columbia.edu/tag/07KL)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -185,7 +186,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -255,7 +256,7 @@ continuous functor, hence a right adjoint; this is the left exact half of [Stack
 `SheafOfModules.preservesFiniteLimits_pushforward`. -/
 instance smallChangeBaseModulePullback_preservesFiniteLimits :
     PreservesFiniteLimits (smallChangeBaseModulePullback S S' f g h) :=
-  SheafOfModules.preservesFiniteLimits_pushforward _
+  Root.SheafOfModules.preservesFiniteLimits_pushforward _
 
 /-- **The pullback preserves finite colimits**, because change of divided power base is
 *co*continuous as well as continuous
@@ -403,3 +404,4 @@ end Scalars
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

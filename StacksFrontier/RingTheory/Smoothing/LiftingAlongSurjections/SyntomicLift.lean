@@ -73,7 +73,7 @@ private theorem syntomic_of_algEquiv
     flat := Module.Flat.of_linearEquiv e.symm.toLinearEquiv
     finitePresentation := Algebra.FinitePresentation.equiv e
     isLocalCompleteIntersection_fiber := fun p _ =>
-      _root_.lci_transport p.ResidueField
+      lci_transport p.ResidueField
         (Algebra.TensorProduct.congr
           (AlgEquiv.refl : p.ResidueField ≃ₐ[p.ResidueField] p.ResidueField) e)
         (Algebra.Syntomic.isLocalCompleteIntersection_fiber p)
@@ -292,7 +292,7 @@ private theorem mvPolynomial_quotientVariablesEquiv_apply
 /-- The variables of a polynomial ring in finitely many variables form a quasi-regular
 sequence. -/
 private theorem mvPolynomial_X_isQuasiRegular (R : Type*) [CommRing R] (m : ℕ) :
-    IsQuasiRegular (MvPolynomial (Fin m) R)
+    RingTheory.Sequence.IsQuasiRegular (MvPolynomial (Fin m) R)
       (List.ofFn (MvPolynomial.X : Fin m → MvPolynomial (Fin m) R)) := by
   let P : Algebra.Presentation R R (Fin m) (Fin m) := {
     val := fun _ => 0
@@ -305,8 +305,8 @@ private theorem mvPolynomial_X_isQuasiRegular (R : Type*) [CommRing R] (m : ℕ)
       rw [mvPolynomial_aeval_zero_eq_constantCoeff R m]
       exact (mvPolynomial_ker_constantCoeff_eq_idealOfVars (Fin m) R).symm
   }
-  have hP : P.IsRelativeGlobalCompleteIntersection :=
-    P.isRelativeGlobalCompleteIntersection_of_card_eq (by simp)
+  have hP : (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P) :=
+    (Stacks.Algebra.Presentation.isRelativeGlobalCompleteIntersection_of_card_eq P (by simp))
   have hkos := RingHom.isKoszulRegular_relation_of_isRelativeGlobalCompleteIntersection P hP
   exact Koszul.isQuasiRegular_of_isH1RegularOn
     ((Koszul.isH1RegularOn_self_iff _).mpr (hkos 1 one_ne_zero))
@@ -317,7 +317,7 @@ private theorem flat_localization_quotient_of_isQuasiRegular
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     [Module.Flat R S] [Algebra.FinitePresentation R S]
     (I : Ideal R) {r : ℕ} (f : Fin r → S)
-    (hqr : IsQuasiRegular (S ⧸ I.map (algebraMap R S))
+    (hqr : RingTheory.Sequence.IsQuasiRegular (S ⧸ I.map (algebraMap R S))
       (List.ofFn (fun i ↦ Ideal.Quotient.mk (I.map (algebraMap R S)) (f i))))
     (hflat : Module.Flat (R ⧸ I)
       ((S ⧸ I.map (algebraMap R S)) ⧸
@@ -348,10 +348,10 @@ private theorem flat_localization_quotient_of_isQuasiRegular
   have hreg := isRegular_fiber (P := P) (T := T) p.primeCompl I hI' f
     (fun i ↦ (IsLocalization.AtPrime.to_map_mem_maximal_iff T Q (f i)).mpr (hf i))
     hqr hflat
-  have hess : (algebraMap P T).EssentiallyOfFinitePresentation :=
+  have hess : (RingHom.EssentiallyOfFinitePresentation (algebraMap P T)) :=
     essentiallyOfFinitePresentation_localization (S := S) p.primeCompl Q.primeCompl
       (by rintro _ ⟨x, hx, rfl⟩; exact hx)
-  have hreg' : IsRegular
+  have hreg' : RingTheory.Sequence.IsRegular
       (T ⧸ ((IsLocalRing.maximalIdeal P).map (algebraMap P T) • (⊤ : Submodule T T)))
       (List.ofFn (fun i ↦ algebraMap S T (f i))) := by
     rwa [Ideal.smul_eq_mul, Ideal.mul_top]
@@ -786,7 +786,7 @@ theorem exists_syntomic_lift_of_surjective
     have hE (i : Fin m) : E (Ideal.Quotient.mk (I.map (algebraMap R D)) (f i)) =
         MvPolynomial.X i :=
       hgen i
-    have hqr : IsQuasiRegular (D ⧸ I.map (algebraMap R D))
+    have hqr : RingTheory.Sequence.IsQuasiRegular (D ⧸ I.map (algebraMap R D))
         (List.ofFn (fun i ↦ Ideal.Quotient.mk (I.map (algebraMap R D)) (f i))) := by
       have h := isQuasiRegular_map_of_flat E.symm.toRingHom
         (RingHom.Flat.of_bijective E.symm.bijective) (mvPolynomial_X_isQuasiRegular A₀ m)
@@ -794,7 +794,7 @@ theorem exists_syntomic_lift_of_surjective
           Ideal.Quotient.mk (I.map (algebraMap R D)) (f i) :=
         E.symm_apply_eq.mpr (hE i).symm
       rw [List.map_ofFn] at h
-      change IsQuasiRegular _ (List.ofFn (fun i ↦ E.symm (MvPolynomial.X i))) at h
+      change RingTheory.Sequence.IsQuasiRegular _ (List.ofFn (fun i ↦ E.symm (MvPolynomial.X i))) at h
       simpa only [he] using h
     let E₂ : ((D ⧸ I.map (algebraMap R D)) ⧸
         Kideal.map (Ideal.Quotient.mk (I.map (algebraMap R D)))) ≃+*

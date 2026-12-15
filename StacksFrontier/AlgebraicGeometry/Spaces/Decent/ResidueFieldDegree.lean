@@ -48,13 +48,15 @@ the two squares over the target.
 * [Stacks Project, Tag 0EMW](https://stacks.math.columbia.edu/tag/0EMW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The degree of the field extension presented by a homomorphism of fields: the dimension of
 the target as a vector space over the source. -/
@@ -72,7 +74,7 @@ theorem degreeOfFieldHom_comp {K L M : Type u} [Field K] [Field L] [Field M]
   have : IsScalarTower K L M := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   exact (Module.finrank_mul_finrank K L M).symm
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- The degree of the residue field extension of a morphism of decent algebraic spaces at a
@@ -108,7 +110,7 @@ theorem residueDegree_comp (hY : IsAlgebraicSpace B S hS Y) (hZ : IsAlgebraicSpa
       (residueFieldHom_spec B S hS X Z hZ hXdec hZdec (f ≫ g) (Quot.mk _ p)) ?_
     refine ⟨cf ≫ cg, ?_, ?_⟩
     · change B.inclusion.map (cf.left ≫ cg.left) = _
-      rw [Functor.map_comp, hcfSpec, hcgSpec, ← Spec.map_comp]
+      rw [Functor.map_comp, hcfSpec, hcgSpec, ← AlgebraicGeometry.Spec.map_comp]
       rfl
     · change yoneda.map (cf ≫ cg) ≫ residueFieldMorphism B S hS Z hZdec
           (pointsMap B S hS Y g (pointsMap B S hS X f (Quot.mk _ p))) =
@@ -134,3 +136,4 @@ theorem residueDegree_comp (hY : IsAlgebraicSpace B S hS Y) (hZ : IsAlgebraicSpa
 end AlgebraicGeometry.Space
 
 end
+end Stacks

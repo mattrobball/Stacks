@@ -112,7 +112,7 @@ theorem completedLocalIdeal_map_chartRingEquiv
         (σ.toRingEquiv : completedLocalRing (idealOnOpen S) y →+* _) =
       (chartLocalIdeal S y f hI).map (algebraMap (chartLocalRing S y f hI)
         (AdicCompletion (chartLocalIdeal S y f hI) (chartLocalRing S y f hI))) := by
-  have h0 : IdealSheafData.stalk (idealOnOpen S) y =
+  have h0 : AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y =
       S.I.map (algebraMap S.A (S.U.toScheme.presheaf.stalk y)) := by
     rw [stalk_idealOnOpen_eq_map, halg]
   have hst : completedLocalIdeal (idealOnOpen S) y =

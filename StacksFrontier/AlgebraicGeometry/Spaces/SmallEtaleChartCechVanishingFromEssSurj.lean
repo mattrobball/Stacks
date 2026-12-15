@@ -45,16 +45,18 @@ module `Mᵃ` of Tag 03DU of a quasi-coherent module `M` on the chart's scheme.
 * [Stacks Project, Tag 070S](https://stacks.math.columbia.edu/tag/070S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (W : SmallEtale B S hS F)
 
@@ -79,8 +81,8 @@ noncomputable def isoAssociatedPresheaf_of_sliceAssociatedModuleIso
 every positive degree on a finite affine covering family of an affine chart `W`, given an
 isomorphism `K|_W ≅ Mᵃ` for a quasi-coherent module `M` on the chart's scheme. -/
 theorem isZero_cechCohomology_of_sliceAssociatedModuleIso
-    [IsAffine (chartScheme W)] (E : PreZeroHypercover.{u} W) (hfin : Finite E.I₀)
-    (haff : ∀ i, IsAffine (chartScheme (E.X i)))
+    [AlgebraicGeometry.IsAffine (chartScheme W)] (E : PreZeroHypercover.{u} W) (hfin : Finite E.I₀)
+    (haff : ∀ i, AlgebraicGeometry.IsAffine (chartScheme (E.X i)))
     (hcov : E.sieve₀ ∈ SmallEtale.topology B S hS F W)
     [hprodE : ∀ (n : ℕ) (i : Fin (n + 1) → E.I₀),
       HasProduct (fun a ↦ Over.mk (E.f (i a)))]
@@ -100,8 +102,9 @@ theorem isZero_cechCohomology_of_sliceAssociatedModuleIso
 end AlgebraicGeometry.Space.SmallEtale
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- Suppose that every module cartesian on affine charts restricts, on the slice at an affine
@@ -110,7 +113,7 @@ first Čech cohomology of the underlying abelian presheaf of a module cartesian 
 vanishes on every finite affine covering family of an affine chart. -/
 theorem isZero_cechCohomology_of_essSurj
     (hEss : ∀ (K : Modules.{u, u} B S hS F hF) (W : SmallEtale B S hS F),
-      IsAffine (chartScheme W) → IsCartesianOnAffineCharts K →
+      AlgebraicGeometry.IsAffine (chartScheme W) → IsCartesianOnAffineCharts K →
       ∃ (M : (chartScheme W).Modules) (_ : M.IsQuasicoherent)
         (hM : Presheaf.IsSheaf ((SmallEtale.topology B S hS F).over W)
           (Stacks.Sites.associatedPresheaf (chartScheme W) M
@@ -119,9 +122,9 @@ theorem isZero_cechCohomology_of_essSurj
           SmallEtale.sliceAssociatedModule B S hS F hF W M hM)) :
     ∀ K : Modules.{u, u} B S hS F hF, IsCartesianOnAffineCharts K →
       ∀ W : SmallEtale B S hS F,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
         ∀ E : PreZeroHypercover.{u} W, Finite E.I₀ →
-          (∀ i, IsAffine
+          (∀ i, AlgebraicGeometry.IsAffine
             ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (E.X i))) →
           E.sieve₀ ∈ SmallEtale.topology B S hS F W →
           letI : HasFiniteLimits (Over W) := hasFiniteLimits_of_hasTerminal_and_pullbacks
@@ -131,7 +134,7 @@ theorem isZero_cechCohomology_of_essSurj
                 (ringSheaf (smallEtaleRingedSite B S hS F hF).O)).obj K)) 1) := by
   intro K hK W hW E hfin haff hcov
   let : HasFiniteLimits (Over W) := hasFiniteLimits_of_hasTerminal_and_pullbacks
-  have : IsAffine (chartScheme W) := hW
+  have : AlgebraicGeometry.IsAffine (chartScheme W) := hW
   have hprodE : ∀ (n : ℕ) (i : Fin (n + 1) → E.I₀),
       HasProduct (fun a ↦ Over.mk (E.f (i a))) := fun _ _ ↦ inferInstance
   obtain ⟨M, hMqc, hM, ⟨e⟩⟩ := hEss K W hW hK
@@ -144,7 +147,7 @@ epimorphism of `𝒪_F`-modules whose kernel is cartesian on affine charts is su
 sections over every affine chart. -/
 theorem surjective_val_app_of_epi_of_kernel_isCartesian_of_essSurj'
     (hEss : ∀ (K : Modules.{u, u} B S hS F hF) (W : SmallEtale B S hS F),
-      IsAffine (chartScheme W) → IsCartesianOnAffineCharts K →
+      AlgebraicGeometry.IsAffine (chartScheme W) → IsCartesianOnAffineCharts K →
       ∃ (M : (chartScheme W).Modules) (_ : M.IsQuasicoherent)
         (hM : Presheaf.IsSheaf ((SmallEtale.topology B S hS F).over W)
           (Stacks.Sites.associatedPresheaf (chartScheme W) M
@@ -153,7 +156,7 @@ theorem surjective_val_app_of_epi_of_kernel_isCartesian_of_essSurj'
           SmallEtale.sliceAssociatedModule B S hS F hF W M hM)) :
     ∀ {P Q : Modules.{u, u} B S hS F hF} (q : P ⟶ Q), Epi q →
       IsCartesianOnAffineCharts (kernel q) → ∀ W : SmallEtale B S hS F,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
           Function.Surjective (q.val.app (op W)) :=
   surjective_val_app_of_epi_of_kernel_isCartesian_univ
     (isZero_cechCohomology_of_essSurj hEss)
@@ -161,3 +164,4 @@ theorem surjective_val_app_of_epi_of_kernel_isCartesian_of_essSurj'
 end AlgebraicGeometry.Space
 
 end
+end Stacks

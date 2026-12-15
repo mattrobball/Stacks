@@ -26,7 +26,8 @@ chart to an affine open inside the preimage, and composes the resulting algebra 
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -65,3 +66,4 @@ instance syntomic_isStableUnderComposition :
   comp_mem _f _g hf hg := syntomic_comp hf hg
 
 end AlgebraicGeometry
+end Stacks

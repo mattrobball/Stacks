@@ -84,9 +84,10 @@ henselian local ring, ind-étale
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- A ring map exhibited as a filtered colimit of étale algebras is ind-étale in the categorical
 sense of `CategoryTheory.ObjectProperty.ind`: the colimit cocone is a colimit presentation, and
@@ -99,6 +100,7 @@ theorem IsFilteredColimitOfEtaleHom.ind_etale {R S : Type u} [CommRing R] [CommR
   exact (CommAlgCat.etale R).ind.prop_of_iso eA ⟨J, instJ, filtJ, ⟨F, c.ι, hc⟩, hEt⟩
 
 namespace IsIntegralClosure
+open scoped _root_.IsIntegralClosure
 
 /-! ### The localization at a prime of the integral closure, as a subring of `L` -/
 
@@ -263,7 +265,7 @@ theorem henselianLocalRing_and_isSepClosed_localizedSubring [IsSepClosed L]
       IsSepClosed (ResidueField (localizedSubring q)) :=
   let := isFractionRing_localizedSubring A K L q
   let := isIntegrallyClosed_localizedSubring A L q
-  _root_.normal_local_domain_sepClosed_fractionField_isStrictlyHenselian
+  normal_local_domain_sepClosed_fractionField_isStrictlyHenselian
     (localizedSubring q) L
 
 /-! ### The inertia action on `B_q` -/
@@ -616,3 +618,4 @@ theorem isHenselization_inertiaInvariants [IsSepClosed L]
 end Galois
 
 end IsIntegralClosure
+end Stacks

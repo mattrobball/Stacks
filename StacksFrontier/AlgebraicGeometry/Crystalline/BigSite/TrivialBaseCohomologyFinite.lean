@@ -37,6 +37,7 @@ while `C` vanishes in de Rham degrees above the relative dimension.
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -49,7 +50,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.AlgebraicTopology
 
 universe v₂ v₃ u
 
@@ -85,7 +86,7 @@ theorem moduleFinite_and_bounded_homology_of_ideal_eq_bot
   obtain ⟨k, U, hUaff, hU, hL⟩ := exists_fin_cover_smoothLift_etaleCoordinates hsm
   have : ∀ i, IsAffine (U i) := hUaff
   choose L d t ht using hL
-  have hN' : N.IsQuasicoherentOnSite := hN.isQuasicoherentOnSite
+  have hN' : (SheafOfModules.IsQuasicoherentOnSite N) := hN.isQuasicoherentOnSite
   obtain ⟨D, hD⟩ := exists_isZero_trivialCechDeRhamDoubleComplex_X N U hN'
   have hfin : ∀ a j : ℕ, Module.Finite Γ(T.S.scheme, ⊤)
       (((alternatingCofaceMapComplex _).obj ((trivialCechDeRhamDoubleComplex U N hN').X a)).homology
@@ -150,3 +151,5 @@ theorem moduleFinite_and_bounded_homology_trivialBaseSituation
 end TrivialBaseSituation
 
 end Crystalline.GlobalCrystallineSituation.CechEnvelope
+end
+end Stacks

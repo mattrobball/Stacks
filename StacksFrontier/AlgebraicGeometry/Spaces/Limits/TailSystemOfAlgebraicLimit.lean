@@ -43,15 +43,17 @@ The forms carrying the bound `#I < B.cutoff.ord.cof` are those of
 * [Stacks Project, Tag 089E](https://stacks.math.columbia.edu/tag/089E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The system of base changes along a flat morphism -/
 
@@ -71,7 +73,7 @@ theorem schemeTheoreticImage_baseChangeCone_π_of_isFlat (c : Cone Ys)
     (dom : ∀ j, schemeTheoreticImageSubfunctor B S hS (c.π.app j) = ⊤) (l : Over m) :
     schemeTheoreticImageSubfunctor B S hS ((baseChangeCone Ys m u c).π.app l) = ⊤ := by
   have sq := isPullback_baseChangeCone_π Ys m u c l
-  have algUl : IsAlgebraicSpace B S hS (pullback (Ys.map l.hom) u) :=
+  have algUl : IsAlgebraicSpace B S hS (Limits.pullback (Ys.map l.hom) u) :=
     isAlgebraicSpace_pullback B S hS _ _ (algYs _) algU (algYs m)
   have flatl : IsFlat B S hS (pullback.fst (Ys.map l.hom) u) :=
     isFlat_of_isPullback_of_isAlgebraicSpace B S hS (IsPullback.of_hasPullback (Ys.map l.hom) u)
@@ -121,7 +123,7 @@ end BaseChangeSystem
 
 namespace GoodDiagram
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
   [IsDirectedOrder I] {D : NoetherianLimitSystem B S hS hZ I}
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {pX : X ⟶ D.limitCone.pt}
   (G : GoodDiagram B S hS hZ D pX) {i₀ : I} (le : G.index ≤ i₀)
@@ -182,3 +184,4 @@ end GoodDiagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

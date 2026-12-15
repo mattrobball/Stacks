@@ -59,11 +59,11 @@ namespace Stacks.AlgebraicGeometry.RegularIdealSheaf
 open Stacks.Sites Stacks.SheafOfModules Stacks.RegularSequence
 open Stacks.AlgebraicGeometry.QuasiRegular
 open Stacks.RingedSpace
-open _root_.SheafOfModules.GradedAlgebra
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {Y : RingedSpace.{u, u}} (J : (structureSheafModule Y).Submodule)
+variable {Y : RingedSpace.{u, u}} (J : (Stacks.RingedSpace.structureSheafModule Y).Submodule)
   [HasSheafify (Opens.grothendieckTopology Y.carrier) AddCommGrpCat.{u}]
   [(Opens.grothendieckTopology Y.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ V : Opens Y.carrier,
@@ -126,7 +126,7 @@ degree-`n` piece is `Extⁿ_{O_Y}(O_X, O_X)` and its multiplication is compositi
 restricted to `O_X` along the quotient map, which is possible because `𝓘` annihilates every
 homogeneous piece. -/
 abbrev koszulRegularSelfExtAlgebra (hJ : IsKoszulRegularIdealSheaf Y J) :
-    _root_.SheafOfModules.GradedAlgebra.{u, u}
+    SheafOfModules.GradedAlgebra.{u, u}
     (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} (quotientRingSheaf.{u, u, u} J)) :=
   descendedSelfExtAlgebra (Osharp := quotientRingSheaf.{u, u, u} J)
     (hαloc := Stacks.Sites.isLocallySurjective_quotientRingHom J)
@@ -136,7 +136,7 @@ abbrev koszulRegularSelfExtAlgebra (hJ : IsKoszulRegularIdealSheaf Y J) :
 
 /-- **The degree-one generator of the self-Ext algebra has square zero.** -/
 theorem squareZero_id_koszulRegularSelfExtAlgebra (hJ : IsKoszulRegularIdealSheaf Y J) :
-    _root_.SheafOfModules.GradedAlgebra.SquareZero
+    SquareZero
       (𝟙 ((koszulRegularSelfExtAlgebra J hJ).piece 1)) :=
   squareZero_id_descend_koszulRegular (Osharp := quotientRingSheaf.{u, u, u} J)
     (hαloc := Stacks.Sites.isLocallySurjective_quotientRingHom J)
@@ -157,10 +157,10 @@ Let `A` be, with its degree-one generator `ι`, the exterior algebra over `O_X` 
 that composition makes — is an isomorphism in every degree `n`. -/
 @[stacks 0BQY]
 theorem isIso_desc_app_isKoszulRegularIdealSheaf (hJ : IsKoszulRegularIdealSheaf Y J)
-    (A : _root_.SheafOfModules.GradedAlgebra.{u, u}
+    (A : SheafOfModules.GradedAlgebra.{u, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} (quotientRingSheaf.{u, u, u} J)))
     (ι : (koszulRegularSelfExtAlgebra J hJ).piece 1 ⟶ A.piece 1)
-    (hA : _root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A ι) (n : ℤ) :
+    (hA : IsExteriorAlgebra A ι) (n : ℤ) :
     IsIso ((hA.desc (koszulRegularSelfExtAlgebra J hJ)
       (𝟙 ((koszulRegularSelfExtAlgebra J hJ).piece 1))
       (squareZero_id_koszulRegularSelfExtAlgebra J hJ)).app n) :=

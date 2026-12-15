@@ -91,15 +91,17 @@ locally of finite presentation and proper, over an affine object space; and Stac
 * [Stacks Project, Tag 06FH](https://stacks.math.columbia.edu/tag/06FH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The terminal scheme lies in every big fppf site.** It is isomorphic to `Spec (ULift ℤ)`,
 which lies in every big fppf site, and an isomorphism is flat and surjective. So the hypothesis
@@ -188,13 +190,13 @@ theorem hasAffineFiniteLocallyFreeGroupoidPresentation_of_isWellNighAffine
     HasAffineFiniteLocallyFreeGroupoidPresentation.{u, w} B S hS 𝒳 := by
   classical
   obtain ⟨U, hU, f, hsurj, hflat, ⟨hrep, hfin⟩, ⟨-, hfp⟩⟩ := h𝒳
-  let 𝒰 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  let 𝒰 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
     schemeFibredCategory B S hS U
   let F : 𝒰 ⟶ 𝒳.val := f.hom
   let Uₛ : AlgebraicSpaces B S hS := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩
   let eU : StacksRepresentableCFG.EquivalenceOver
-      𝒰.val.p (presheafOfCategories (Uₛ.obj ⋙ typeToCat)).p :=
-    PresheafOfCategories.sliceElementsEquivalenceOver U
+      𝒰.val.p (CategoryTheory.presheafOfCategories (Uₛ.obj ⋙ typeToCat)).p :=
+    CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U
   obtain ⟨Robj, hRobj, ⟨eR₀⟩⟩ :=
     SelfIntersection.isRepresentableByAlgebraicSpace_relation_of_isAlgebraicStack
       B S hS 𝒰 𝒳.val F.hom 𝒳.property
@@ -202,7 +204,7 @@ theorem hasAffineFiniteLocallyFreeGroupoidPresentation_of_isWellNighAffine
   let R₀ : AlgebraicSpaces B S hS := ⟨Robj, hRobj⟩
   let eR₀' : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS 𝒰 𝒳.val F.hom).val.p
-      (presheafOfCategories (R₀.obj ⋙ typeToCat)).p := eR₀
+      (CategoryTheory.presheafOfCategories (R₀.obj ⋙ typeToCat)).p := eR₀
   -- the relative properties of the presentation
   have hfinP : HasRelativeProperty.{u, u, u + 1, u} B S hS
       (Space.finiteMorphismProperty B S hS) F hrep := hfin
@@ -222,8 +224,8 @@ theorem hasAffineFiniteLocallyFreeGroupoidPresentation_of_isWellNighAffine
   let Rₛ : AlgebraicSpaces B S hS := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
   let eR : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS 𝒰 𝒳.val F.hom).val.p
-      (presheafOfCategories (Rₛ.obj ⋙ typeToCat)).p :=
-    eR₀'.trans (PresheafOfCategories.equivalenceOverOfIso iV.symm)
+      (CategoryTheory.presheafOfCategories (Rₛ.obj ⋙ typeToCat)).p :=
+    eR₀'.trans (CategoryTheory.PresheafOfCategories.equivalenceOverOfIso iV.symm)
   -- Stacks 04WY: the canonical 1-morphism out of `[U/R]` is an equivalence
   obtain ⟨E⟩ := SelfIntersection.nonempty_isEquivalenceOver_canonicalMap eU eR 𝒳.property
     (fun T y hy G hG he => ⟨hsurjP T y hy G hG he, hflatP T y hy G hG he,
@@ -283,13 +285,13 @@ theorem isWellNighAffine_of_hasAffineFiniteLocallyFreeGroupoidPresentation
     (isLocallyOfFinitePresentation_yonedaMap_of_isFiniteLocallyFree B S hS s hs)
     (isLocallyOfFinitePresentation_yonedaMap_of_isFiniteLocallyFree B S hS t ht)
   -- the algebraic stack of `U` is the algebraic stack of its represented algebraic space
-  let eU := PresheafOfCategories.sliceElementsEquivalenceOver U
+  let eU := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U
   let k : schemeStack.{u, w} B S hS U ⟶
       algebraicSpaceStack.{u, w} B S hS G.objects.obj G.objects.property :=
     Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
       (⟨eU.hom.functor, eU.hom.w⟩ : (schemeStack.{u, w} B S hS U).val.val ⥤ᵇ
         (algebraicSpaceStack.{u, w} B S hS G.objects.obj G.objects.property).val.val))
-  have hk : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor k.hom) :=
+  have hk : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom) :=
     eU.isEquivalence_hom_functor
   have hid𝒳 : Functor.IsEquivalence (BasedFunctor.id 𝒳.val.val).toFunctor :=
     inferInstanceAs (Functor.IsEquivalence (𝟭 𝒳.val.val.obj))
@@ -320,7 +322,7 @@ Construction A, and so is properness (a finite morphism of algebraic spaces bein
 04WY over `Spec ℤ` makes `𝒳` the quotient stack of the self-intersection groupoid of that
 presentation, whose source and target inherit the four properties and whose object space is the
 affine scheme `U`, separated over `Spec ℤ`; Stacks 0DTY (6) over `Spec ℤ` concludes. -/
-theorem isAbsolutelySeparated_of_isWellNighAffine (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isAbsolutelySeparated_of_isWellNighAffine (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (𝒳 : AlgebraicStacks.{u, w} B S hS) (h𝒳 : IsWellNighAffine.{u, w} B S hS 𝒳) :
     AlgebraicStacks.IsAbsolutelySeparated.{u, w} B S hS hZ 𝒳 := by
   classical
@@ -332,97 +334,97 @@ theorem isAbsolutelySeparated_of_isWellNighAffine (hZ : B.Contains (⊤_ Scheme.
     (isProper_and_isLocallyQuasiFinite_of_isFinite_hom B S hS _ (hfin V y hy F hF he)).1
   -- Construction A along `S ⟶ Spec ℤ`
   let g : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
-  let 𝒳Z : AlgebraicStacks.{u, w} B (⊤_ Scheme.{u}) hZ :=
+  let 𝒳Z : AlgebraicStacks.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ :=
     AlgebraicStacks.viewOverIntegers B S hS hZ 𝒳
-  let UZ : BigFppfOver B (⊤_ Scheme.{u}) hZ := (Over.map g).obj U
-  let 𝒰Z := schemeFibredCategory B (⊤_ Scheme.{u}) hZ UZ
-  let fC := changeBaseHom B S (⊤_ Scheme.{u}) hS hZ g f.hom
-  let k := factorSliceInverse B S (⊤_ Scheme.{u}) hS hZ g U
-  let 𝒳C := changeBaseFiberedInGroupoids B S (⊤_ Scheme.{u}) hS hZ g 𝒳.val
-  have h𝒳C : IsAlgebraicStack.{u, w} B (⊤_ Scheme.{u}) hZ 𝒳C.val := 𝒳Z.property
+  let UZ : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := (Over.map g).obj U
+  let 𝒰Z := schemeFibredCategory B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ UZ
+  let fC := changeBaseHom B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g f.hom
+  let k := factorSliceInverse B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g U
+  let 𝒳C := changeBaseFiberedInGroupoids B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g 𝒳.val
+  have h𝒳C : IsAlgebraicStack.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ 𝒳C.val := 𝒳Z.property
   let FZ : 𝒰Z ⟶ 𝒳C := Bicategory.InducedBicategory.mkHom k ≫ fC
-  have hrepZ : IsRepresentableByAlgebraicSpaces B (⊤_ Scheme.{u}) hZ FZ.hom :=
-    isRepresentableByAlgebraicSpaces_of_isAlgebraicStack B (⊤_ Scheme.{u}) hZ h𝒳C
-      (isRepresentableByAlgebraicSpace_schemeFibredCategory B (⊤_ Scheme.{u}) hZ UZ) FZ
+  have hrepZ : IsRepresentableByAlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ FZ.hom :=
+    isRepresentableByAlgebraicSpaces_of_isAlgebraicStack B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ h𝒳C
+      (isRepresentableByAlgebraicSpace_schemeFibredCategory B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ UZ) FZ
   have hid : Functor.IsEquivalence (BasedFunctor.id 𝒳C.val).toFunctor :=
     inferInstanceAs (Functor.IsEquivalence (𝟭 𝒳C.val.obj))
-  have hrepC := (isRepresentableByAlgebraicSpaces_changeBaseFunctor_iff B S (⊤_ Scheme.{u}) hS hZ
+  have hrepC := (isRepresentableByAlgebraicSpaces_changeBaseFunctor_iff B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
     g f.hom.hom).2 hrep
   -- a relative property of `fC` is one of `FZ`, as `k` is an equivalence
-  have hZtrans : ∀ (P : MorphismProperty (AlgebraicSpaces B (⊤_ Scheme.{u}) hZ))
+  have hZtrans : ∀ (P : MorphismProperty (AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ))
       [P.IsStableUnderBaseChange] [P.IsLocalAtTarget
-        (Space.Topology.fppf.precoverage.{u, u} B (⊤_ Scheme.{u}) hZ)],
-      HasRelativeProperty.{u, u, u + 1, u} B (⊤_ Scheme.{u}) hZ P fC hrepC →
-        HasRelativeProperty.{u, u, u + 1, u} B (⊤_ Scheme.{u}) hZ P FZ hrepZ :=
-    fun P _ _ h => relativeProperty_of_equivalences B (⊤_ Scheme.{u}) hZ P FZ.hom fC.hom k
+        (Space.Topology.fppf.precoverage.{u, u} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)],
+      HasRelativeProperty.{u, u, u + 1, u} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ P fC hrepC →
+        HasRelativeProperty.{u, u, u + 1, u} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ P FZ hrepZ :=
+    fun P _ _ h => relativeProperty_of_equivalences B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ P FZ.hom fC.hom k
       (BasedFunctor.id 𝒳C.val) (Iso.refl _) h
-  have hsurjZ : HasRelativeProperty.{u, u, u + 1, u} B (⊤_ Scheme.{u}) hZ
-      (Space.surjectiveMorphismProperty B (⊤_ Scheme.{u}) hZ) FZ hrepZ :=
+  have hsurjZ : HasRelativeProperty.{u, u, u + 1, u} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (Space.surjectiveMorphismProperty B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) FZ hrepZ :=
     hZtrans _
-      ((hasRelativeProperty_surjective_changeBaseHom_iff.{u, u, u + 1, u} B S (⊤_ Scheme.{u}) hS
+      ((hasRelativeProperty_surjective_changeBaseHom_iff.{u, u, u + 1, u} B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS
         hZ g f.hom hrep).2 hsurjP)
-  have hflatBCZ : (spaceProperty B (⊤_ Scheme.{u}) hZ
-      (fun _ _ h => Space.IsFlat B (⊤_ Scheme.{u}) hZ h)).IsStableUnderBaseChange :=
-    Space.isFlat_isStableUnderBaseChange B (⊤_ Scheme.{u}) hZ
-  have hflatLTZ : (spaceProperty B (⊤_ Scheme.{u}) hZ
-      (fun _ _ h => Space.IsFlat B (⊤_ Scheme.{u}) hZ h)).IsLocalAtTarget
-      (Space.Topology.fppf.precoverage.{u, u} B (⊤_ Scheme.{u}) hZ) :=
-    Space.isFlat_isLocalAtTarget_fppf B (⊤_ Scheme.{u}) hZ
-  have hflatZ : HasRelativeProperty.{u, u, u + 1, u} B (⊤_ Scheme.{u}) hZ
-      (spaceProperty B (⊤_ Scheme.{u}) hZ
-        (fun _ _ h => Space.IsFlat B (⊤_ Scheme.{u}) hZ h)) FZ hrepZ :=
+  have hflatBCZ : (spaceProperty B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (fun _ _ h => Space.IsFlat B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ h)).IsStableUnderBaseChange :=
+    Space.isFlat_isStableUnderBaseChange B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+  have hflatLTZ : (spaceProperty B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (fun _ _ h => Space.IsFlat B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ h)).IsLocalAtTarget
+      (Space.Topology.fppf.precoverage.{u, u} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) :=
+    Space.isFlat_isLocalAtTarget_fppf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+  have hflatZ : HasRelativeProperty.{u, u, u + 1, u} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (spaceProperty B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+        (fun _ _ h => Space.IsFlat B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ h)) FZ hrepZ :=
     hZtrans _
-      ((hasRelativeProperty_smooth_changeBaseHom_iff B S (⊤_ Scheme.{u}) hS hZ g
-        (@Flat.{u}) f.hom hrep).2 hflatP)
-  have hlfpZ : HasRelativeProperty.{u, u, u + 1, u} B (⊤_ Scheme.{u}) hZ
-      (fun ⦃X Y : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ⦄ (m : X ⟶ Y) =>
-        Space.IsLocallyOfFinitePresentation B (⊤_ Scheme.{u}) hZ m.hom) FZ hrepZ :=
+      ((hasRelativeProperty_smooth_changeBaseHom_iff B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g
+        (@AlgebraicGeometry.Flat.{u}) f.hom hrep).2 hflatP)
+  have hlfpZ : HasRelativeProperty.{u, u, u + 1, u} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (fun ⦃X Y : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ⦄ (m : X ⟶ Y) =>
+        Space.IsLocallyOfFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ m.hom) FZ hrepZ :=
     hZtrans _
-      ((hasRelativeProperty_smooth_changeBaseHom_iff B S (⊤_ Scheme.{u}) hS hZ g
-        (@LocallyOfFinitePresentation.{u}) f.hom hrep).2
+      ((hasRelativeProperty_smooth_changeBaseHom_iff B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g
+        (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) f.hom hrep).2
         (fun V y hy F hF he => (hfp V y hy F hF he).1))
-  have hpropBCZ : (Space.properProperty B (⊤_ Scheme.{u}) hZ).IsStableUnderBaseChange :=
-    Space.isProper_isStableUnderBaseChange B (⊤_ Scheme.{u}) hZ
-  have hpropLTZ : (Space.properProperty B (⊤_ Scheme.{u}) hZ).IsLocalAtTarget
-      (Space.Topology.fppf.precoverage.{u, u} B (⊤_ Scheme.{u}) hZ) :=
-    Space.proper_isLocalAtTarget_fppf B (⊤_ Scheme.{u}) hZ
-  have hpropZ : HasRelativeProperty.{u, u, u + 1, u} B (⊤_ Scheme.{u}) hZ
-      (Space.properProperty B (⊤_ Scheme.{u}) hZ) FZ hrepZ :=
+  have hpropBCZ : (Space.properProperty B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).IsStableUnderBaseChange :=
+    Space.isProper_isStableUnderBaseChange B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+  have hpropLTZ : (Space.properProperty B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).IsLocalAtTarget
+      (Space.Topology.fppf.precoverage.{u, u} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) :=
+    Space.proper_isLocalAtTarget_fppf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+  have hpropZ : HasRelativeProperty.{u, u, u + 1, u} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (Space.properProperty B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) FZ hrepZ :=
     hZtrans _
-      ((isProper_changeBaseHom_iff B S (⊤_ Scheme.{u}) hS hZ g f.hom).2 hproperP)
+      ((isProper_changeBaseHom_iff B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g f.hom).2 hproperP)
   -- Stacks 04WY over `Spec ℤ`
-  let UZs : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ :=
-    ⟨yoneda.obj UZ, isAlgebraicSpace_yoneda B (⊤_ Scheme.{u}) hZ UZ⟩
+  let UZs : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ :=
+    ⟨yoneda.obj UZ, isAlgebraicSpace_yoneda B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ UZ⟩
   let eUZ : StacksRepresentableCFG.EquivalenceOver
-      𝒰Z.val.p (presheafOfCategories (UZs.obj ⋙ typeToCat)).p :=
-    PresheafOfCategories.sliceElementsEquivalenceOver UZ
+      𝒰Z.val.p (CategoryTheory.presheafOfCategories (UZs.obj ⋙ typeToCat)).p :=
+    CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver UZ
   obtain ⟨Robj, hRobj, ⟨eR₀⟩⟩ :=
     SelfIntersection.isRepresentableByAlgebraicSpace_relation_of_isAlgebraicStack
-      B (⊤_ Scheme.{u}) hZ 𝒰Z 𝒳C FZ.hom 𝒳Z.property
-      (isRepresentableByAlgebraicSpace_schemeFibredCategory B (⊤_ Scheme.{u}) hZ UZ)
-  let Rs : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ := ⟨Robj, hRobj⟩
+      B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ 𝒰Z 𝒳C FZ.hom 𝒳Z.property
+      (isRepresentableByAlgebraicSpace_schemeFibredCategory B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ UZ)
+  let Rs : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := ⟨Robj, hRobj⟩
   let eR : StacksRepresentableCFG.EquivalenceOver
-      (SelfIntersection.relation B (⊤_ Scheme.{u}) hZ 𝒰Z 𝒳C FZ.hom).val.p
-      (presheafOfCategories (Rs.obj ⋙ typeToCat)).p := eR₀
+      (SelfIntersection.relation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ 𝒰Z 𝒳C FZ.hom).val.p
+      (CategoryTheory.presheafOfCategories (Rs.obj ⋙ typeToCat)).p := eR₀
   obtain ⟨E⟩ := SelfIntersection.nonempty_isEquivalenceOver_canonicalMap eUZ eR h𝒳C
     (fun T y hy G hG he => ⟨hsurjZ T y hy G hG he, hflatZ T y hy G hG he,
       hlfpZ T y hy G hG he⟩)
   let e := StacksRepresentableCFG.EquivalenceOver.ofFunctorIsEquivalenceOver
     (SelfIntersection.selfIntersectionPresentation eUZ eR h𝒳C).canonicalMap.w E
   -- the source and target of the groupoid over `Spec ℤ`
-  have hsP := SelfIntersection.prop_relationSource B (⊤_ Scheme.{u}) hZ 𝒰Z 𝒳C FZ UZs Rs
-    eUZ eR (Space.properProperty B (⊤_ Scheme.{u}) hZ) hrepZ hpropZ
-  have htP := SelfIntersection.prop_relationTarget B (⊤_ Scheme.{u}) hZ 𝒰Z 𝒳C FZ UZs Rs
-    eUZ eR (Space.properProperty B (⊤_ Scheme.{u}) hZ) hrepZ hpropZ
+  have hsP := SelfIntersection.prop_relationSource B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ 𝒰Z 𝒳C FZ UZs Rs
+    eUZ eR (Space.properProperty B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) hrepZ hpropZ
+  have htP := SelfIntersection.prop_relationTarget B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ 𝒰Z 𝒳C FZ UZs Rs
+    eUZ eR (Space.properProperty B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) hrepZ hpropZ
   obtain ⟨hsFl, htFl⟩ := SelfIntersection.isFlat_relationSource_and_relationTarget
-    B (⊤_ Scheme.{u}) hZ 𝒰Z 𝒳C FZ UZs Rs eUZ eR hrepZ hflatZ
+    B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ 𝒰Z 𝒳C FZ UZs Rs eUZ eR hrepZ hflatZ
   obtain ⟨hsL, htL⟩ :=
     SelfIntersection.isLocallyOfFinitePresentation_relationSource_and_relationTarget
-      B (⊤_ Scheme.{u}) hZ 𝒰Z 𝒳C FZ UZs Rs eUZ eR hrepZ hlfpZ
+      B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ 𝒰Z 𝒳C FZ UZs Rs eUZ eR hrepZ hlfpZ
   exact isSeparatedOver_of_isProper_source_target.{u, w}
     (SelfIntersection.selfIntersectionPresentation eUZ eR h𝒳C).groupoid 𝒳Z ⟨e⟩
     hsFl htFl hsL htL hsP htP
-    (isSeparated_toTerminalSpace_of_isAffine B (⊤_ Scheme.{u}) hZ UZ hU _)
+    (isSeparated_toTerminalSpace_of_isAffine B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ UZ hU _)
 
 /-- **Stacks 0DUM.** Let `𝒳` be an algebraic stack over `S`. The following are equivalent:
 
@@ -458,3 +460,4 @@ theorem isWellNighAffine_iff_and_isQuasiCompact_isQuasiDM_isSeparated
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

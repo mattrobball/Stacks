@@ -33,37 +33,39 @@ assumptions on each structure morphism.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The restriction of a morphism over the base to the preimage of an open immersion `b` into the
 target, along a morphism `a` into the source, as a morphism over the base into the source of
 `b`. -/
-noncomputable def chartRestriction {S : Scheme.{u}} {X Y : Over S} (f : X ⟶ Y)
-    {V W : Scheme.{u}} (a : V ⟶ X.left) (b : W ⟶ Y.left) [IsOpenImmersion b] :
+noncomputable def chartRestriction {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (f : X ⟶ Y)
+    {V W : AlgebraicGeometry.Scheme.{u}} (a : V ⟶ X.left) (b : W ⟶ Y.left) [AlgebraicGeometry.IsOpenImmersion b] :
     Σ U : V.Opens, (Over.mk (U.ι ≫ a ≫ X.hom) : Over S) ⟶ Over.mk (b ≫ Y.hom) :=
   ⟨(a ≫ f.left) ⁻¹ᵁ b.opensRange,
-    Over.homMk (IsOpenImmersion.lift b (((a ≫ f.left) ⁻¹ᵁ b.opensRange).ι ≫ a ≫ f.left) (by
+    Over.homMk (AlgebraicGeometry.IsOpenImmersion.lift b (((a ≫ f.left) ⁻¹ᵁ b.opensRange).ι ≫ a ≫ f.left) (by
       rintro z ⟨x, rfl⟩
       exact x.property)) (by
       simp only [Over.mk_hom]
-      rw [← Category.assoc (IsOpenImmersion.lift _ _ _), IsOpenImmersion.lift_fac]
+      rw [← Category.assoc (AlgebraicGeometry.IsOpenImmersion.lift _ _ _), AlgebraicGeometry.IsOpenImmersion.lift_fac]
       simp only [Category.assoc, f.w])⟩
 
 /-- The morphism `(chartRestriction f a b).2` followed by `b` is the inclusion of the open
 `(chartRestriction f a b).1` followed by `a ≫ f.left`. -/
-private theorem chartRestriction_fac {S : Scheme.{u}} {X Y : Over S} (f : X ⟶ Y)
-    {V W : Scheme.{u}} (a : V ⟶ X.left) (b : W ⟶ Y.left) [IsOpenImmersion b] :
+private theorem chartRestriction_fac {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (f : X ⟶ Y)
+    {V W : AlgebraicGeometry.Scheme.{u}} (a : V ⟶ X.left) (b : W ⟶ Y.left) [AlgebraicGeometry.IsOpenImmersion b] :
     (chartRestriction f a b).2.left ≫ b = (chartRestriction f a b).1.ι ≫ a ≫ f.left :=
-  IsOpenImmersion.lift_fac b _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac b _ _
 
 /-- A point `x` lies in the open `(chartRestriction f a b).1` if and only if its image under
 `a ≫ f.left` lies in the range of `b`. -/
-private theorem mem_chartRestriction_fst {S : Scheme.{u}} {X Y : Over S} (f : X ⟶ Y)
-    {V W : Scheme.{u}} (a : V ⟶ X.left) (b : W ⟶ Y.left) [IsOpenImmersion b] {x : V} :
+private theorem mem_chartRestriction_fst {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (f : X ⟶ Y)
+    {V W : AlgebraicGeometry.Scheme.{u}} (a : V ⟶ X.left) (b : W ⟶ Y.left) [AlgebraicGeometry.IsOpenImmersion b] {x : V} :
     x ∈ (chartRestriction f a b).1 ↔ (a ≫ f.left) x ∈ b.opensRange :=
   Iff.rfl
 
@@ -72,16 +74,16 @@ the base from open subschemes of the first to the second, indexed by the open, f
 type. -/
 private theorem countable_sigma_open_hom_of_affine_finiteType
     {R : Type u} [CommRing R] [Countable R] [IsNoetherianRing R]
-    (S T : Over (Spec (.of R))) [IsAffine S.left] [IsAffine T.left]
-    [LocallyOfFiniteType S.hom] [QuasiCompact S.hom]
-    [LocallyOfFiniteType T.hom] [QuasiCompact T.hom] :
-    Countable (Σ U : S.left.Opens, (Over.mk (U.ι ≫ S.hom) : Over (Spec (.of R))) ⟶ T) := by
+    (S T : Over (AlgebraicGeometry.Spec (.of R))) [AlgebraicGeometry.IsAffine S.left] [AlgebraicGeometry.IsAffine T.left]
+    [AlgebraicGeometry.LocallyOfFiniteType S.hom] [AlgebraicGeometry.QuasiCompact S.hom]
+    [AlgebraicGeometry.LocallyOfFiniteType T.hom] [AlgebraicGeometry.QuasiCompact T.hom] :
+    Countable (Σ U : S.left.Opens, (Over.mk (U.ι ≫ S.hom) : Over (AlgebraicGeometry.Spec (.of R))) ⟶ T) := by
   have := countable_opens_of_affine_finiteType S
-  have (U : S.left.Opens) : Countable ((Over.mk (U.ι ≫ S.hom) : Over (Spec (.of R))) ⟶ T) := by
+  have (U : S.left.Opens) : Countable ((Over.mk (U.ι ≫ S.hom) : Over (AlgebraicGeometry.Spec (.of R))) ⟶ T) := by
     have := countable_open_hom_of_affine_finiteType S T U ⊤
     exact Countable.of_equiv _
       ((Iso.refl _).homCongr
-        (Over.isoMk (f := Over.mk ((⊤ : T.left.Opens).ι ≫ T.hom)) (Scheme.topIso T.left)))
+        (Over.isoMk (f := Over.mk ((⊤ : T.left.Opens).ι ≫ T.hom)) (AlgebraicGeometry.Scheme.topIso T.left)))
   infer_instance
 
 /-- Countability of the morphisms over the base, proved on a pair of finite affine covers: a
@@ -89,43 +91,43 @@ morphism is coded by, for each pair of charts, the open on which it is defined t
 the induced morphism of open subschemes. -/
 private theorem countable_hom_of_finiteType_aux
     {R : Type u} [CommRing R] [Countable R] [IsNoetherianRing R]
-    (X Y : Over (Spec (.of R)))
-    [LocallyOfFiniteType X.hom] [QuasiCompact X.hom]
-    [LocallyOfFiniteType Y.hom] [QuasiCompact Y.hom] :
+    (X Y : Over (AlgebraicGeometry.Spec (.of R)))
+    [AlgebraicGeometry.LocallyOfFiniteType X.hom] [AlgebraicGeometry.QuasiCompact X.hom]
+    [AlgebraicGeometry.LocallyOfFiniteType Y.hom] [AlgebraicGeometry.QuasiCompact Y.hom] :
     Countable (X ⟶ Y) := by
-  have : IsLocallyNoetherian X.left := LocallyOfFiniteType.isLocallyNoetherian X.hom
-  have : IsLocallyNoetherian Y.left := LocallyOfFiniteType.isLocallyNoetherian Y.hom
-  have : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
-  have : CompactSpace Y.left := QuasiCompact.compactSpace_of_compactSpace Y.hom
+  have : AlgebraicGeometry.IsLocallyNoetherian X.left := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian X.hom
+  have : AlgebraicGeometry.IsLocallyNoetherian Y.left := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian Y.hom
+  have : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
+  have : CompactSpace Y.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace Y.hom
   let A := X.left.affineCover.finiteSubcover
   let B := Y.left.affineCover.finiteSubcover
   have (p : A.I₀ × B.I₀) : Countable (Σ U : (A.X p.1).Opens,
-      (Over.mk (U.ι ≫ A.f p.1 ≫ X.hom) : Over (Spec (.of R))) ⟶ Over.mk (B.f p.2 ≫ Y.hom)) := by
-    let S : Over (Spec (.of R)) := Over.mk (A.f p.1 ≫ X.hom)
-    let T : Over (Spec (.of R)) := Over.mk (B.f p.2 ≫ Y.hom)
-    have : LocallyOfFiniteType S.hom := by
+      (Over.mk (U.ι ≫ A.f p.1 ≫ X.hom) : Over (AlgebraicGeometry.Spec (.of R))) ⟶ Over.mk (B.f p.2 ≫ Y.hom)) := by
+    let S : Over (AlgebraicGeometry.Spec (.of R)) := Over.mk (A.f p.1 ≫ X.hom)
+    let T : Over (AlgebraicGeometry.Spec (.of R)) := Over.mk (B.f p.2 ≫ Y.hom)
+    have : AlgebraicGeometry.LocallyOfFiniteType S.hom := by
       dsimp [S]
       infer_instance
-    have : QuasiCompact S.hom := by
+    have : AlgebraicGeometry.QuasiCompact S.hom := by
       dsimp [S]
       infer_instance
-    have : LocallyOfFiniteType T.hom := by
+    have : AlgebraicGeometry.LocallyOfFiniteType T.hom := by
       dsimp [T]
       infer_instance
-    have : QuasiCompact T.hom := by
+    have : AlgebraicGeometry.QuasiCompact T.hom := by
       dsimp [T]
       infer_instance
-    have : IsAffine S.left := by
+    have : AlgebraicGeometry.IsAffine S.left := by
       dsimp [S, A]
       infer_instance
-    have : IsAffine T.left := by
+    have : AlgebraicGeometry.IsAffine T.left := by
       dsimp [T, B]
       infer_instance
     exact countable_sigma_open_hom_of_affine_finiteType S T
   refine Function.Injective.countable
     (f := fun f : X ⟶ Y => fun p : A.I₀ × B.I₀ => chartRestriction f (A.f p.1) (B.f p.2))
     fun f g hfg => Over.OverMorphism.ext (A.hom_ext _ _ fun i => ?_)
-  refine Scheme.hom_ext_of_forall _ _ fun x => ?_
+  refine AlgebraicGeometry.Scheme.hom_ext_of_forall _ _ fun x => ?_
   obtain ⟨j, y, hy⟩ := B.exists_eq ((A.f i ≫ f.left) x)
   have hp : chartRestriction f (A.f i) (B.f j) = chartRestriction g (A.f i) (B.f j) :=
     congrFun hfg (i, j)
@@ -142,9 +144,10 @@ type form a countable type. -/
 @[stacks 0G0U "countable_hom"]
 public theorem countable_hom_of_finiteType
     {R : Type u} [CommRing R] [Countable R] [IsNoetherianRing R]
-    (X Y : Over (Spec (.of R)))
-    [LocallyOfFiniteType X.hom] [QuasiCompact X.hom]
-    [LocallyOfFiniteType Y.hom] [QuasiCompact Y.hom] :
+    (X Y : Over (AlgebraicGeometry.Spec (.of R)))
+    [AlgebraicGeometry.LocallyOfFiniteType X.hom] [AlgebraicGeometry.QuasiCompact X.hom]
+    [AlgebraicGeometry.LocallyOfFiniteType Y.hom] [AlgebraicGeometry.QuasiCompact Y.hom] :
     Countable (X ⟶ Y) := countable_hom_of_finiteType_aux X Y
 
 end AlgebraicGeometry
+end Stacks

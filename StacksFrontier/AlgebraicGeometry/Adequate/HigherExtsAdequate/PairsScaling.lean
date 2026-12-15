@@ -34,11 +34,12 @@ therefore unchanged by the weight-one projection.
 * `AdequateFunctor.ext_comp_pairsWeightOneProjection`: `ξ ∘ Π = ξ` for `ξ ∈ Ext^n(V, ψ_N^* M̲)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe t w' w v u
 
-open CategoryTheory Opposite TrivSqZeroExt
+open _root_.CategoryTheory Opposite TrivSqZeroExt
 open scoped TensorProduct
 
 namespace AdequateFunctor
@@ -62,17 +63,17 @@ noncomputable abbrev dualScaling :
     PresheafOfModules.{w} (pairRingDiagram.{v} A) ⥤ PresheafOfModules.{w} (pairRingDiagram.{v} A) :=
   PresheafOfModules.pushforward.{w} (dualNumberRingHom.{v} A)
 
-open Stacks.AlgebraicGeometry.RestrictionExact CategoryTheory.Limits in
+open Stacks.AlgebraicGeometry.RestrictionExact _root_.CategoryTheory.Limits in
 /-- `T^*` is additive. -/
 instance dualScaling_additive : (dualScaling.{w, v} A).Additive :=
   additive_presheafPushforward _
 
-open Stacks.AlgebraicGeometry.RestrictionExact CategoryTheory.Limits in
+open Stacks.AlgebraicGeometry.RestrictionExact _root_.CategoryTheory.Limits in
 /-- `T^*` preserves finite limits. -/
 instance dualScaling_preservesFiniteLimits : PreservesFiniteLimits (dualScaling.{w, v} A) :=
   preservesFiniteLimits_presheafPushforward _
 
-open CategoryTheory.Limits in
+open _root_.CategoryTheory.Limits in
 /-- `T^*` preserves finite colimits. -/
 instance dualScaling_preservesFiniteColimits : PreservesFiniteColimits (dualScaling.{w, v} A) :=
   preservesFiniteColimits_presheafPushforward _
@@ -693,7 +694,7 @@ section WeightOneExt
 variable {A : Type u} [CommRing A] (N : Type (max u v)) [AddCommGroup N] [Module A N]
   (M : ModuleCat.{max (u + 1) (v + 1) w} A)
 
-open CategoryTheory.Abelian
+open _root_.CategoryTheory.Abelian
 
 attribute [local instance] moduleValuedFunctor_enoughInjectives in
 /-- **Classes out of `V` see only the weight-one part of `ψ_N^* M̲`.** For every
@@ -713,3 +714,4 @@ end WeightOneExt
 end AdequateFunctor
 
 end
+end Stacks

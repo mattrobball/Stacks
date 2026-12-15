@@ -149,12 +149,12 @@ synthesis.
 * [Stacks Project, Tag 03EA](https://stacks.math.columbia.edu/tag/03EA)
 -/
 
-attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+attribute [local instance 10000] Stacks.AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
@@ -240,8 +240,8 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
 
 /-- The `𝒪_F`-modules on a slice of the small étale site, with sections in the universe of the
 schemes, form an abelian category.
@@ -250,10 +250,10 @@ This is the slice counterpart of `AlgebraicGeometry.Space.modules_abelian`, name
 raised priority for the same reason: left to synthesis the goal is answered by an instance whose
 module universe is the join of the universes of the site, the rings and a free one, which is
 never the universe `u` of the schemes. -/
-noncomputable local instance (priority := high) modules_over_abelian
-    (V : (smallEtaleRingedSite B S hS F hF).C) :
+noncomputable local instance (priority := high) _root_.Stacks.AlgebraicGeometry.Space.modules_over_abelian
+    (V : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C) :
     Abelian (SheafOfModules.{u}
-      (((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).over V)) :=
+      (((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V)) :=
   SheafOfModules.instAbelian _
 
 /-- **The structure sheaf of a locally Noetherian algebraic space is coherent on every slice of
@@ -261,16 +261,16 @@ its small étale site.**  Coherence of the structure sheaf itself is Stacks 07UB
 `AlgebraicGeometry.Space.isCoherent_structureSheaf`, and coherence on a site is hereditary for
 restriction to a slice, `Stacks.SheafOfModules.isCoherentOnSite_over`; the restriction of the
 structure sheaf to a slice is the structure sheaf of the slice on the nose. -/
-theorem isCoherentOnSite_unit_over
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))]
-    (V : (smallEtaleRingedSite B S hS F hF).C) :
-    SheafOfModules.IsCoherentOnSite
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCoherentOnSite_unit_over
+    [Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))]
+    (V : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C) :
+    Stacks.SheafOfModules.IsCoherentOnSite
       (SheafOfModules.unit
-        (((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).over V)) :=
+        (((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over V)) :=
   Stacks.SheafOfModules.isCoherentOnSite_over
     (SheafOfModules.unit
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)))
-    (isCoherent_structureSheaf B S hS F hF).toIsCoherentOnSite V
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)))
+    (Stacks.AlgebraicGeometry.Space.isCoherent_structureSheaf B S hS F hF).toIsCoherentOnSite V
 
 /-- **The cohomology of an `m`-pseudo-coherent object of `D(𝒪_F)` is of finite type above `m`.**
 
@@ -279,14 +279,14 @@ Over every object of the small étale site, pseudo-coherence supplies a covering
 isomorphism when `i > m` and an epimorphism when `i = m`.  On a locally Noetherian algebraic
 space `Hⁱ(P)` is coherent, hence of finite type, and finite type passes along an epimorphism and
 is local on the site. -/
-theorem isFiniteType_homology_of_isPseudoCoherentFrom
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))]
-    (E : DerivedCategory (Modules.{u, u} B S hS F hF)) (m i : ℤ)
-    (hE : (smallEtaleRingedSite B S hS F hF).IsPseudoCoherentFrom E m) (hi : m ≤ i) :
-    PresheafOfModules.IsFiniteType (smallEtaleRingedSite B S hS F hF).J
-      ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS F hF) i).obj E).val := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFiniteType_homology_of_isPseudoCoherentFrom
+    [Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))]
+    (E : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)) (m i : ℤ)
+    (hE : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).IsPseudoCoherentFrom E m) (hi : m ≤ i) :
+    Stacks.PresheafOfModules.IsFiniteType (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J
+      ((DerivedCategory.homologyFunctor (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) i).obj E).val := by
   classical
-  set Y := smallEtaleRingedSite B S hS F hF with hY
+  set Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF with hY
   obtain ⟨K, hK, ⟨e⟩⟩ := hE
   choose T hT happrox using hK
   -- The arrows of all the coverings, as a family of objects of the site.
@@ -297,14 +297,14 @@ theorem isFiniteType_homology_of_isPseudoCoherentFrom
     refine Y.J.superset_covering ?_ (hT W)
     rintro P g ⟨V, h, f, hf, rfl⟩
     exact ⟨⟨W, V, f, hf⟩, ⟨h⟩⟩
-  have hft : PresheafOfModules.IsFiniteType Y.J (K.homology i).val := by
+  have hft : Stacks.PresheafOfModules.IsFiniteType Y.J (K.homology i).val := by
     refine Stacks.SheafOfModules.isFiniteType_of_over (K.homology i) Z hcover fun a ↦ ?_
     obtain ⟨P, hP, α, hiso, hepi⟩ := happrox a.1 a.2.2.val a.2.2.property
     have hhom : (SheafOfModules.overFunctor
         ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (Z a)).PreservesHomology := by
       have : PreservesFiniteLimits (SheafOfModules.overFunctor.{u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (Z a)) :=
-        SheafOfModules.preservesFiniteLimits_overFunctor _ _
+        Stacks.SheafOfModules.preservesFiniteLimits_overFunctor _ _
       have : (SheafOfModules.overFunctor.{u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (Z a)).PreservesEpimorphisms :=
         Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesEpimorphisms (Z a)
@@ -321,7 +321,7 @@ theorem isFiniteType_homology_of_isPseudoCoherentFrom
       (HomologicalComplex.homologyMap α i).val
       (Stacks.SheafOfModules.exists_cover_preimage_of_epi (HomologicalComplex.homologyMap α i))
       (Stacks.SheafOfModules.isCoherentOnSite_homology_of_isStrictlyPerfect
-        (isCoherentOnSite_unit_over B S hS F hF (Z a)) P hP i).isFiniteType
+        (Stacks.AlgebraicGeometry.Space.isCoherentOnSite_unit_over B S hS F hF (Z a)) P hP i).isFiniteType
   exact Stacks.SheafOfModules.presheaf_isFiniteType_of_iso
     ((SheafOfModules.forget ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).mapIso
       ((DerivedCategory.homologyFunctorFactors _ i).symm.app K ≪≫
@@ -339,18 +339,18 @@ single degree in which it is used.  For `i > m` it is automatic, being Stacks 08
 Local Noetherianity rather than Noetherianity is enough, which is a generalization of the
 source; the statement under the source's own hypothesis is
 `AlgebraicGeometry.Space.isCoherentOnSite_homology_of_isPseudoCoherentFrom_of_isNoetherian`. -/
-theorem isCoherentOnSite_homology_of_isPseudoCoherentFrom
-    (hN : HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
-    (E : DerivedCategory (Modules.{u, u} B S hS F hF)) (m i : ℤ)
-    (hE : (smallEtaleRingedSite B S hS F hF).IsPseudoCoherentFrom E m) (hi : m ≤ i)
-    (hqc : ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS F hF) i).obj E).IsQuasicoherentOnSite) :
-    SheafOfModules.IsCoherentOnSite
-      ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS F hF) i).obj E) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCoherentOnSite_homology_of_isPseudoCoherentFrom
+    (hN : Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
+    (E : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)) (m i : ℤ)
+    (hE : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).IsPseudoCoherentFrom E m) (hi : m ≤ i)
+    (hqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) i).obj E))) :
+    Stacks.SheafOfModules.IsCoherentOnSite
+      ((DerivedCategory.homologyFunctor (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) i).obj E) := by
   have := Fact.mk hN
-  exact isCoherentOnSite_of_isCartesian_of_isLocallyNoetherian B S hS F hF _
-    (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF _ hqc)
-    (isFiniteType_homology_of_isPseudoCoherentFrom B S hS F hF E m i hE hi)
+  exact Stacks.AlgebraicGeometry.Space.isCoherentOnSite_of_isCartesian_of_isLocallyNoetherian B S hS F hF _
+    (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF _ hqc)
+    (Stacks.AlgebraicGeometry.Space.isFiniteType_homology_of_isPseudoCoherentFrom B S hS F hF E m i hE hi)
 
 /-- **Above the approximation degree the quasi-coherence hypothesis is not needed.**  Let `F` be
 a locally Noetherian algebraic space over `S` and let `E` be an `m`-pseudo-coherent object of
@@ -359,14 +359,14 @@ pseudo-coherence: quasi-coherence of `Hⁱ(E)` in those degrees is Stacks 08JL.
 
 The hypothesis `E ∈ D_QCoh(𝒪_F)` of Stacks 08IK is therefore used in exactly one degree, `i = m`,
 where the local approximation gives only an epimorphism onto `Hᵐ(E)`. -/
-theorem isCoherentOnSite_homology_of_isPseudoCoherentFrom_of_lt
-    (hN : HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
-    (E : DerivedCategory (Modules.{u, u} B S hS F hF)) (m i : ℤ)
-    (hE : (smallEtaleRingedSite B S hS F hF).IsPseudoCoherentFrom E m) (hi : m < i) :
-    SheafOfModules.IsCoherentOnSite
-      ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS F hF) i).obj E) :=
-  isCoherentOnSite_homology_of_isPseudoCoherentFrom B S hS F hF hN E m i hE hi.le
-    (isQuasicoherentOnSite_homology_of_isPseudoCoherentFrom_unconditional
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCoherentOnSite_homology_of_isPseudoCoherentFrom_of_lt
+    (hN : Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
+    (E : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)) (m i : ℤ)
+    (hE : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).IsPseudoCoherentFrom E m) (hi : m < i) :
+    Stacks.SheafOfModules.IsCoherentOnSite
+      ((DerivedCategory.homologyFunctor (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) i).obj E) :=
+  Stacks.AlgebraicGeometry.Space.isCoherentOnSite_homology_of_isPseudoCoherentFrom B S hS F hF hN E m i hE hi.le
+    (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_homology_of_isPseudoCoherentFrom_unconditional
       B S hS F hF E m i hE hi)
 
 /-- **Stacks 08IK, the coherence clause of (1) derived from (2).**  Let `S` be a scheme, let `F`
@@ -387,15 +387,15 @@ single degree in which it is used, and it is needed only in the degree `i = m`:
 `AlgebraicGeometry.Space.isCoherentOnSite_homology_of_isPseudoCoherentFrom_of_lt` is the same
 conclusion for `i > m` with no hypothesis on `E` beyond pseudo-coherence. -/
 @[stacks 08IK "(2) gives the coherence clause of (1)"]
-theorem isCoherentOnSite_homology_of_isPseudoCoherentFrom_of_isNoetherian
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hFN : IsNoetherian B S hS hZ F)
-    (E : DerivedCategory (Modules.{u, u} B S hS F hF)) (m i : ℤ)
-    (hE : (smallEtaleRingedSite B S hS F hF).IsPseudoCoherentFrom E m) (hi : m ≤ i)
-    (hqc : ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS F hF) i).obj E).IsQuasicoherentOnSite) :
-    SheafOfModules.IsCoherentOnSite
-      ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS F hF) i).obj E) :=
-  isCoherentOnSite_homology_of_isPseudoCoherentFrom B S hS F hF hFN.2.2 E m i hE hi hqc
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCoherentOnSite_homology_of_isPseudoCoherentFrom_of_isNoetherian
+    (hZ : B.Contains (⊤_ Scheme.{u})) (hFN : Stacks.AlgebraicGeometry.Space.IsNoetherian B S hS hZ F)
+    (E : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)) (m i : ℤ)
+    (hE : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).IsPseudoCoherentFrom E m) (hi : m ≤ i)
+    (hqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) i).obj E))) :
+    Stacks.SheafOfModules.IsCoherentOnSite
+      ((DerivedCategory.homologyFunctor (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) i).obj E) :=
+  Stacks.AlgebraicGeometry.Space.isCoherentOnSite_homology_of_isPseudoCoherentFrom B S hS F hF hFN.2.2 E m i hE hi hqc
 
 /-- **Stacks 08IK, the coherence half of the final statement.**  Let `S` be a scheme, let `F` be
 a Noetherian algebraic space over `S` and let `E` be a pseudo-coherent object of `D(𝒪_F)`.  Then
@@ -406,16 +406,16 @@ boundedness half is not proved here, and neither is the converse.  No quasi-cohe
 is needed: a pseudo-coherent object lies in `D_QCoh(𝒪_F)` by Stacks 08JL,
 `AlgebraicGeometry.Space.derivedCategoryB_of_isPseudoCoherent_unconditional`. -/
 @[stacks 08IK "pseudo-coherent gives coherent cohomology"]
-theorem isCoherentOnSite_homology_of_isPseudoCoherent_of_isNoetherian
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hFN : IsNoetherian B S hS hZ F)
-    (E : DerivedCategory (Modules.{u, u} B S hS F hF))
-    (hE : (smallEtaleRingedSite B S hS F hF).IsPseudoCoherent E) (i : ℤ) :
-    SheafOfModules.IsCoherentOnSite
-      ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS F hF) i).obj E) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCoherentOnSite_homology_of_isPseudoCoherent_of_isNoetherian
+    (hZ : B.Contains (⊤_ Scheme.{u})) (hFN : Stacks.AlgebraicGeometry.Space.IsNoetherian B S hS hZ F)
+    (E : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF))
+    (hE : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).IsPseudoCoherent E) (i : ℤ) :
+    Stacks.SheafOfModules.IsCoherentOnSite
+      ((DerivedCategory.homologyFunctor (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) i).obj E) := by
   obtain ⟨K, hK, ⟨e⟩⟩ := hE
-  exact isCoherentOnSite_homology_of_isPseudoCoherentFrom_of_isNoetherian B S hS F hF hZ hFN E
+  exact Stacks.AlgebraicGeometry.Space.isCoherentOnSite_homology_of_isPseudoCoherentFrom_of_isNoetherian B S hS F hF hZ hFN E
     i i ⟨K, hK i, ⟨e⟩⟩ le_rfl
-    (derivedCategoryB_of_isPseudoCoherent_unconditional B S hS F hF E ⟨K, hK, ⟨e⟩⟩ i)
+    (Stacks.AlgebraicGeometry.Space.derivedCategoryB_of_isPseudoCoherent_unconditional B S hS F hF E ⟨K, hK, ⟨e⟩⟩ i)
 
 end AlgebraicGeometry.Space
 

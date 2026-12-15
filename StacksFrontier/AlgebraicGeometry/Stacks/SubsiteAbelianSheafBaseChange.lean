@@ -42,7 +42,8 @@ and reflects isomorphisms.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.SubsitePushforward
 
@@ -107,10 +108,11 @@ theorem isIso_subsiteAbelianSheafBaseChange
 end CategoryTheory.SubsitePushforward
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
 
 attribute [local instance] hasPointwiseRightKanExtension_homFunctor
@@ -139,7 +141,7 @@ theorem isIso_abelianSheafBaseChange :
     letI := isCocontinuous_subsiteFunctor.{u, w} B S hS f hf
     letI := isContinuous_inclusion.{u, w} B S hS 𝒳 (closedUnderSmoothMorphisms.{u, w} B S hS 𝒳)
     letI := isContinuous_inclusion.{u, w} B S hS 𝒴 (closedUnderSmoothMorphisms.{u, w} B S hS 𝒴)
-    IsIso (SubsitePushforward.subsiteAbelianSheafBaseChange.{_, _, _, _, u + 1}
+    IsIso (CategoryTheory.SubsitePushforward.subsiteAbelianSheafBaseChange.{_, _, _, _, u + 1}
       f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳) (smoothObject_map.{u, w} B S hS f hf)
       (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))
       (associatedTopology B S hS 𝒴.val.val.p (etaleTopology B))
@@ -149,7 +151,7 @@ theorem isIso_abelianSheafBaseChange :
   let := isCocontinuous_subsiteFunctor.{u, w} B S hS f hf
   let := isContinuous_inclusion.{u, w} B S hS 𝒳 (closedUnderSmoothMorphisms.{u, w} B S hS 𝒳)
   let := isContinuous_inclusion.{u, w} B S hS 𝒴 (closedUnderSmoothMorphisms.{u, w} B S hS 𝒴)
-  SubsitePushforward.isIso_subsiteAbelianSheafBaseChange _ _ _ _ _ _ _
+  CategoryTheory.SubsitePushforward.isIso_subsiteAbelianSheafBaseChange _ _ _ _ _ _ _
     (fun G y => bijective_subsiteRanBaseChange B S hS f hf _ (isSheaf_comp_forget_of_sheaf G) y)
 
 end LisseEtale
@@ -171,7 +173,7 @@ theorem isIso_abelianSheafBaseChange :
     letI := isCocontinuous_subsiteFunctor B S hS f hf
     letI := isContinuous_inclusion' B S hS 𝒳
     letI := isContinuous_inclusion' B S hS 𝒴
-    IsIso (SubsitePushforward.subsiteAbelianSheafBaseChange.{_, _, _, _, u + 1}
+    IsIso (CategoryTheory.SubsitePushforward.subsiteAbelianSheafBaseChange.{_, _, _, _, u + 1}
       f.hom.hom.toFunctor (flatObject B S hS 𝒳.val) (flatObject_map B S hS f hf)
       (associatedTopology B S hS 𝒳.val.val.p B.topology)
       (associatedTopology B S hS 𝒴.val.val.p B.topology)
@@ -180,9 +182,10 @@ theorem isIso_abelianSheafBaseChange :
   let := isCocontinuous_subsiteFunctor B S hS f hf
   let := isContinuous_inclusion' B S hS 𝒳
   let := isContinuous_inclusion' B S hS 𝒴
-  SubsitePushforward.isIso_subsiteAbelianSheafBaseChange _ _ _ _ _ _ _
+  CategoryTheory.SubsitePushforward.isIso_subsiteAbelianSheafBaseChange _ _ _ _ _ _ _
     (fun G y => bijective_subsiteRanBaseChange B S hS f hf _ (isSheaf_comp_forget_of_sheaf G) y)
 
 end FlatFppf
 
 end AlgebraicGeometry.Stack
+end Stacks

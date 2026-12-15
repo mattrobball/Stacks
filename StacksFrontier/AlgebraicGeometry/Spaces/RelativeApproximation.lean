@@ -115,20 +115,22 @@ the stage itself.
 * [Stacks Project, Tag 002R](https://stacks.math.columbia.edu/tag/002R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Relocalization along the identity -/
 
 /-- Restriction of presheaves along the identity of the base is the identity functor: the
 functor `CategoryTheory.Over.map` of an identity is isomorphic to the identity. -/
 private noncomputable def relocalizeRestrictIdIso {C : Type (u + 1)} [Category.{u} C] (U : C) :
-    OverShriek.relocalizeRestrict (𝟙 U) ≅ 𝟭 ((Over U)ᵒᵖ ⥤ Type u) :=
+    CategoryTheory.OverShriek.relocalizeRestrict (𝟙 U) ≅ 𝟭 ((Over U)ᵒᵖ ⥤ Type u) :=
   (Functor.whiskeringLeft (Over U)ᵒᵖ (Over U)ᵒᵖ (Type u)).mapIso
     (NatIso.op (Over.mapId U)).symm
 
@@ -136,17 +138,17 @@ private noncomputable def relocalizeRestrictIdIso {C : Type (u + 1)} [Category.{
 to restriction along the identity, which is the identity functor, and a left adjoint of the
 identity functor is the identity functor. -/
 private noncomputable def relocalizeIdIso {C : Type (u + 1)} [Category.{u} C] (U : C) :
-    OverShriek.relocalizePresheafFunctor (𝟙 U) ≅ 𝟭 ((Over U)ᵒᵖ ⥤ Type u) :=
-  Adjunction.leftAdjointUniq (OverShriek.relocalizeAdjunction (𝟙 U))
+    CategoryTheory.OverShriek.relocalizePresheafFunctor (𝟙 U) ≅ 𝟭 ((Over U)ᵒᵖ ⥤ Type u) :=
+  Adjunction.leftAdjointUniq (CategoryTheory.OverShriek.relocalizeAdjunction (𝟙 U))
     (Adjunction.id.ofNatIsoRight (relocalizeRestrictIdIso U).symm)
 
 section Terminal
 
-variable (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- The structure morphism of the terminal scheme is its identity. -/
 private theorem integersMap_terminal_eq_id :
-    integersMap B (⊤_ Scheme.{u}) hZ hZ = 𝟙 (B.obj hZ) := by
+    integersMap B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ = 𝟙 (B.obj hZ) := by
   ext
   exact terminal.hom_ext _ _
 
@@ -154,45 +156,45 @@ private theorem integersMap_terminal_eq_id :
 relocalization along the structure morphism of the base, which over the terminal scheme is the
 identity. -/
 private noncomputable def viewOverIntegersTerminalIso
-    (F : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) :
-    viewOverIntegers B (⊤_ Scheme.{u}) hZ hZ F ≅ F :=
-  eqToIso (congrArg (fun m => (OverShriek.relocalizePresheafFunctor m).obj F)
+    (F : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) :
+    viewOverIntegers B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ F ≅ F :=
+  eqToIso (congrArg (fun m => (CategoryTheory.OverShriek.relocalizePresheafFunctor m).obj F)
       (integersMap_terminal_eq_id B hZ)) ≪≫ (relocalizeIdIso (B.obj hZ)).app F
 
 /-! ### The terminal presheaf over `Spec ℤ` -/
 
 /-- The presheaf represented by the identity of the base is terminal: the identity is a terminal
 object of the slice category, and the Yoneda embedding preserves terminal objects. -/
-private noncomputable def terminalObjIso (S : Scheme.{u}) (hS : B.Contains S) :
+private noncomputable def terminalObjIso (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     yoneda.obj (Over.mk (𝟙 (B.obj hS))) ≅ ⊤_ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   ((Over.mkIdTerminal (X := B.obj hS)).isTerminalObj yoneda _).uniqueUpToIso terminalIsTerminal
 
 /-- The terminal scheme is affine: it is isomorphic to the spectrum of the integers. -/
-private theorem isAffine_terminalScheme : IsAffine (⊤_ Scheme.{u}) :=
-  IsAffine.of_isIso (specULiftZIsTerminal.{u}.uniqueUpToIso terminalIsTerminal).inv
+private theorem isAffine_terminalScheme : AlgebraicGeometry.IsAffine (⊤_ AlgebraicGeometry.Scheme.{u}) :=
+  AlgebraicGeometry.IsAffine.of_isIso (AlgebraicGeometry.specULiftZIsTerminal.{u}.uniqueUpToIso terminalIsTerminal).inv
 
 /-- The terminal scheme is locally Noetherian: the integers form a Noetherian ring. -/
-private theorem isLocallyNoetherian_terminalScheme : IsLocallyNoetherian (⊤_ Scheme.{u}) := by
-  have e : (⊤_ Scheme.{u}) ≅ Spec (CommRingCat.of (ULift.{u} ℤ)) :=
-    (specULiftZIsTerminal.{u}.uniqueUpToIso terminalIsTerminal).symm
+private theorem isLocallyNoetherian_terminalScheme : AlgebraicGeometry.IsLocallyNoetherian (⊤_ AlgebraicGeometry.Scheme.{u}) := by
+  have e : (⊤_ AlgebraicGeometry.Scheme.{u}) ≅ AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)) :=
+    (AlgebraicGeometry.specULiftZIsTerminal.{u}.uniqueUpToIso terminalIsTerminal).symm
   have : IsNoetherianRing (ULift.{u} ℤ) :=
     isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
-  exact LocallyOfFiniteType.isLocallyNoetherian e.hom
+  exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian e.hom
 
 /-- The terminal presheaf on the big fppf site of `Spec ℤ` is a quasi-compact algebraic space:
 it is represented by the identity of the base, whose underlying scheme is affine. -/
 private theorem isQuasiCompactSpace_terminalPresheaf :
-    IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ
-      (⊤_ ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) :=
-  isQuasiCompactSpace_of_iso B _ hZ (terminalObjIso B (⊤_ Scheme.{u}) hZ)
+    IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (⊤_ ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) :=
+  isQuasiCompactSpace_of_iso B _ hZ (terminalObjIso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
     (isQuasiCompactSpace_yoneda_of_isAffine B _ hZ (Over.mk (𝟙 (B.obj hZ)))
       isAffine_terminalScheme)
 
 /-- An isomorphism of presheaves on the big fppf site has every relative morphism property
 pulled back from a property of schemes which contains the identities and respects
 isomorphisms. -/
-private theorem presheaf_inverseImage_of_isIso (S : Scheme.{u}) (hS : B.Contains S)
-    (P : MorphismProperty Scheme.{u}) [P.ContainsIdentities] [P.RespectsIso]
+private theorem presheaf_inverseImage_of_isIso (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.ContainsIdentities] [P.RespectsIso]
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ⟶ G) [IsIso e] :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf e :=
   presheaf_of_isIso B S hS (MorphismProperty.RespectsIso.inverseImage _ _)
@@ -203,39 +205,39 @@ private theorem presheaf_inverseImage_of_isIso (S : Scheme.{u}) (hS : B.Contains
 étale-local sense of Stacks 03E6: it is represented by the identity of the base, whose
 underlying scheme is the terminal scheme. -/
 private theorem hasEtaleLocalProperty_isLocallyNoetherian_terminalPresheaf :
-    HasEtaleLocalProperty B (⊤_ Scheme.{u}) hZ
-      (⊤_ ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u))
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) := by
+    HasEtaleLocalProperty B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (⊤_ ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u))
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) := by
   have _ : MorphismProperty.ContainsIdentities
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsMultiplicative.toContainsIdentities
   have _ : MorphismProperty.RespectsIso
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have _ : MorphismProperty.ContainsIdentities
-      (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsMultiplicative.toContainsIdentities
   have _ : MorphismProperty.RespectsIso
-      (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  exact ⟨Over.mk (𝟙 (B.obj hZ)), (terminalObjIso B (⊤_ Scheme.{u}) hZ).hom,
-    presheaf_inverseImage_of_isIso B (⊤_ Scheme.{u}) hZ _ _,
-    presheaf_inverseImage_of_isIso B (⊤_ Scheme.{u}) hZ _ _,
+  exact ⟨Over.mk (𝟙 (B.obj hZ)), (terminalObjIso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).hom,
+    presheaf_inverseImage_of_isIso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ _,
+    presheaf_inverseImage_of_isIso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ _,
     isLocallyNoetherian_terminalScheme⟩
 
 /-! ### Consequences of finite type over `Spec ℤ` -/
 
-variable {F : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+variable {F : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
 
 /-- An algebraic space of finite type over `Spec ℤ` is quasi-compact: the structure morphism is
 quasi-compact, and the base change of it along the identity of the terminal presheaf, which is
 quasi-compact, is the space itself. -/
 private theorem isQuasiCompactSpace_of_isFiniteTypeOverIntegers
-    (h : IsFiniteType B (⊤_ Scheme.{u}) hZ
-      (terminal.from (viewOverIntegers B (⊤_ Scheme.{u}) hZ hZ F))) :
-    IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ F := by
-  have hpb := h.2 (⊤_ ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u))
-    (isAlgebraicSpace_terminal B (⊤_ Scheme.{u}) hZ)
+    (h : IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (terminal.from (viewOverIntegers B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ F))) :
+    IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ F := by
+  have hpb := h.2 (⊤_ ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u))
+    (isAlgebraicSpace_terminal B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
     (isQuasiCompactSpace_terminalPresheaf B hZ) (𝟙 _)
   exact isQuasiCompactSpace_of_iso B _ hZ (viewOverIntegersTerminalIso B hZ F)
     (isQuasiCompactSpace_of_iso B _ hZ (asIso (pullback.snd (𝟙 _) _)) hpb)
@@ -244,12 +246,12 @@ private theorem isQuasiCompactSpace_of_isFiniteTypeOverIntegers
 finite presentation: it is locally of finite type, and the terminal presheaf over `Spec ℤ` is
 locally Noetherian, so Stacks 06G4 applies. -/
 private theorem isLocallyOfFinitePresentation_terminal_of_isFiniteTypeOverIntegers
-    (hF : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ F)
-    (h : IsFiniteType B (⊤_ Scheme.{u}) hZ
-      (terminal.from (viewOverIntegers B (⊤_ Scheme.{u}) hZ hZ F))) :
-    IsLocallyOfFinitePresentation B (⊤_ Scheme.{u}) hZ (terminal.from F) :=
-  isLocallyOfFinitePresentation_of_isLocallyOfFiniteType B (⊤_ Scheme.{u}) hZ hF
-    (isAlgebraicSpace_terminal B (⊤_ Scheme.{u}) hZ) (terminal.from F)
+    (hF : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ F)
+    (h : IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (terminal.from (viewOverIntegers B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ F))) :
+    IsLocallyOfFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (terminal.from F) :=
+  isLocallyOfFinitePresentation_of_isLocallyOfFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hF
+    (isAlgebraicSpace_terminal B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (terminal.from F)
     (hasEtaleLocalProperty_isLocallyNoetherian_terminalPresheaf B hZ)
     ((isLocallyOfFiniteType_terminal_iff_of_iso B _ hZ
       (viewOverIntegersTerminalIso B hZ F)).mp h.1)
@@ -267,8 +269,8 @@ Stacks 07SU asserts that every quasi-compact quasi-separated algebraic space ove
 one; the system it produces is indexed by a set of that size, which is the size the descent
 results for such systems are stated for. That assertion is not proved in this development, and
 a client carries this proposition as a hypothesis. -/
-abbrev HasSmallNoetherianApproximation (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u}))
+abbrev HasSmallNoetherianApproximation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Prop :=
   ∃ A : NoetherianApproximation B S hS hZ X, #A.I < B.cutoff.ord.cof
 
@@ -287,8 +289,8 @@ on the index set, while this hypothesis asks for an index set below the cofinali
 cutoff of the site. Naming the hypothesis lets results be stated against literally the same
 assumption. It is quantified over its own algebraic space, so a single instance of it serves
 both the source and the target of a morphism. -/
-abbrev CLOConstructionOutput (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) : Prop :=
+abbrev CLOConstructionOutput (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) : Prop :=
   ∀ Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u, IsAlgebraicSpace B S hS Z →
     IsQuasiCompactSpace B S hS Z → IsAbsolutelyQuasiSeparated B S hS hZ Z →
       ∃ (I : Type u) (inst : Preorder I),
@@ -300,7 +302,7 @@ abbrev CLOConstructionOutput (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Cont
           (∀ j, IsAlgebraicSpace B S hS (D.obj j)) ∧
           (∀ {j j' : Iᵒᵖ} (g : j ⟶ j'), IsAffineHom B S hS (D.map g)) ∧
           (∀ j, IsAbsolutelyQuasiSeparated B S hS hZ (D.obj j)) ∧
-          (∀ j, IsFiniteType B (⊤_ Scheme.{u}) hZ
+          (∀ j, IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
             (terminal.from (viewOverIntegers B S hS hZ (D.obj j)))) ∧
           ∃ (R R' U : BigFppfOver B S hS) (s t : R ⟶ U) (s' t' : R' ⟶ U)
             (a : yoneda.obj U ⟶ Z) (a' : yoneda.obj U ⟶ limit D) (e : R ≅ R'),
@@ -308,16 +310,16 @@ abbrev CLOConstructionOutput (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Cont
             IsPullback (yoneda.map s') (yoneda.map t') a' a' ∧
             e.hom ≫ s' = s ∧ e.hom ≫ t' = t ∧
             (MorphismProperty.presheaf (MorphismProperty.inverseImage
-              (@Surjective.{u} : MorphismProperty Scheme.{u})
+              (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
               (BigFppfOver.toScheme B S hS))) a ∧
             (MorphismProperty.presheaf (MorphismProperty.inverseImage
-              (@Etale.{u} : MorphismProperty Scheme.{u})
+              (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
               (BigFppfOver.toScheme B S hS))) a ∧
             (MorphismProperty.presheaf (MorphismProperty.inverseImage
-              (@Surjective.{u} : MorphismProperty Scheme.{u})
+              (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
               (BigFppfOver.toScheme B S hS))) a' ∧
             (MorphismProperty.presheaf (MorphismProperty.inverseImage
-              (@Etale.{u} : MorphismProperty Scheme.{u})
+              (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
               (BigFppfOver.toScheme B S hS))) a'
 
 /-- The opposite of a small index set is small: the two are in bijection. -/
@@ -346,8 +348,8 @@ what the descent results of Stacks 0CP4 need and what
 `AlgebraicGeometry.Space.HasNoetherianApproximation`, the conclusion of the library's Stacks 07SU,
 does not record. -/
 theorem hasSmallNoetherianApproximation_of_cloConstructionOutput
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} (hCLO : CLOConstructionOutput B S hS hZ)
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} (hCLO : CLOConstructionOutput B S hS hZ)
     {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hZalg : IsAlgebraicSpace B S hS Z)
     (hqc : IsQuasiCompactSpace B S hS Z)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ Z) :
@@ -374,8 +376,8 @@ quasi-separated and of finite type over `Spec ℤ`, and an identification of `f`
 of that system in the arrow category.
 
 This is the conclusion of Stacks 0GS3. -/
-structure RelativeApproximation (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ Scheme.{u}))
-    {X Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) where
+structure RelativeApproximation (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    {X Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) where
   /-- The directed set indexing the system. -/
   I : Type (u + 1)
   /-- Its order. -/
@@ -386,33 +388,33 @@ structure RelativeApproximation (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ Sch
   [isDirected : IsDirected I (· ≤ ·)]
   /-- The inverse system of morphisms, a functor into the arrow category out of the opposite of
   the index set. -/
-  diagram : Iᵒᵖ ⥤ Arrow ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
+  diagram : Iᵒᵖ ⥤ Arrow ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
   /-- The source of every stage is an algebraic space over `Spec ℤ`. -/
   isAlgebraicSpace_left (j : Iᵒᵖ) :
-    IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (diagram.obj j).left
+    IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (diagram.obj j).left
   /-- The target of every stage is an algebraic space over `Spec ℤ`. -/
   isAlgebraicSpace_right (j : Iᵒᵖ) :
-    IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (diagram.obj j).right
+    IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (diagram.obj j).right
   /-- The transition morphisms of the sources are affine. -/
   isAffineHom_left {j j' : Iᵒᵖ} (g : j ⟶ j') :
-    IsAffineHom B (⊤_ Scheme.{u}) hZ (diagram.map g).left
+    IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (diagram.map g).left
   /-- The transition morphisms of the targets are affine. -/
   isAffineHom_right {j j' : Iᵒᵖ} (g : j ⟶ j') :
-    IsAffineHom B (⊤_ Scheme.{u}) hZ (diagram.map g).right
+    IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (diagram.map g).right
   /-- The source of every stage is quasi-separated. -/
   isAbsolutelyQuasiSeparated_left (j : Iᵒᵖ) :
-    IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ (diagram.obj j).left
+    IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (diagram.obj j).left
   /-- The target of every stage is quasi-separated. -/
   isAbsolutelyQuasiSeparated_right (j : Iᵒᵖ) :
-    IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ (diagram.obj j).right
+    IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (diagram.obj j).right
   /-- The source of every stage is of finite type over `Spec ℤ`. -/
   isFiniteTypeOverIntegers_left (j : Iᵒᵖ) :
-    IsFiniteType B (⊤_ Scheme.{u}) hZ (terminal.from
-      (viewOverIntegers B (⊤_ Scheme.{u}) hZ hZ (diagram.obj j).left))
+    IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (terminal.from
+      (viewOverIntegers B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (diagram.obj j).left))
   /-- The target of every stage is of finite type over `Spec ℤ`. -/
   isFiniteTypeOverIntegers_right (j : Iᵒᵖ) :
-    IsFiniteType B (⊤_ Scheme.{u}) hZ (terminal.from
-      (viewOverIntegers B (⊤_ Scheme.{u}) hZ hZ (diagram.obj j).right))
+    IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (terminal.from
+      (viewOverIntegers B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (diagram.obj j).right))
   /-- The projections from `f` to the stages, a cone in the arrow category. -/
   π : (Functor.const Iᵒᵖ).obj (Arrow.mk f) ⟶ diagram
   /-- They exhibit `f` as the limit of the system. -/
@@ -422,8 +424,8 @@ structure RelativeApproximation (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ Sch
 `Spec ℤ` *has a relative approximation* when it is the limit of a directed inverse system of
 morphisms of algebraic spaces with affine transition morphisms on both sides whose sources and
 targets are quasi-separated and of finite type over `Spec ℤ`. -/
-abbrev HasRelativeApproximation (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ Scheme.{u}))
-    {X Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) : Prop :=
+abbrev HasRelativeApproximation (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    {X Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) : Prop :=
   Nonempty (RelativeApproximation B hZ f)
 
 
@@ -433,8 +435,8 @@ abbrev HasRelativeApproximation (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ Sch
 with affine transition morphisms, over a directed index set, carrying alongside the two
 consequences of the finite-type condition and the limits in the site of its base changes along
 affine points, which is what the descent results of Stacks 0CP4 consume. -/
-private structure StageSystem (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ Scheme.{u}))
-    (X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) where
+private structure StageSystem (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    (X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) where
   /-- The directed set indexing the system. -/
   I : Type u
   /-- Its order. -/
@@ -444,37 +446,37 @@ private structure StageSystem (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ Schem
   /-- A directed set is directed. -/
   [isDirected : IsDirected I (· ≤ ·)]
   /-- The inverse system. -/
-  diagram : Iᵒᵖ ⥤ (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u
+  diagram : Iᵒᵖ ⥤ (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u
   /-- Every stage is an algebraic space over `Spec ℤ`. -/
-  isAlgebraicSpace (j : Iᵒᵖ) : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (diagram.obj j)
+  isAlgebraicSpace (j : Iᵒᵖ) : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (diagram.obj j)
   /-- Every stage is quasi-compact. -/
-  isQuasiCompactSpace (j : Iᵒᵖ) : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ (diagram.obj j)
+  isQuasiCompactSpace (j : Iᵒᵖ) : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (diagram.obj j)
   /-- Every stage is quasi-separated. -/
   isAbsolutelyQuasiSeparated (j : Iᵒᵖ) :
-    IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ (diagram.obj j)
+    IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (diagram.obj j)
   /-- The transition morphisms are affine. -/
-  isAffineHom_map {j j' : Iᵒᵖ} (g : j ⟶ j') : IsAffineHom B (⊤_ Scheme.{u}) hZ (diagram.map g)
+  isAffineHom_map {j j' : Iᵒᵖ} (g : j ⟶ j') : IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (diagram.map g)
   /-- Every stage is of finite type over `Spec ℤ`. -/
-  isFiniteTypeOverIntegers (j : Iᵒᵖ) : IsFiniteType B (⊤_ Scheme.{u}) hZ
-    (terminal.from (viewOverIntegers B (⊤_ Scheme.{u}) hZ hZ (diagram.obj j)))
+  isFiniteTypeOverIntegers (j : Iᵒᵖ) : IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+    (terminal.from (viewOverIntegers B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (diagram.obj j)))
   /-- The structure morphism of every stage is locally of finite presentation. -/
   finitePresentation (j : Iᵒᵖ) :
-    IsLocallyOfFinitePresentation B (⊤_ Scheme.{u}) hZ (terminal.from (diagram.obj j))
+    IsLocallyOfFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (terminal.from (diagram.obj j))
   /-- The projections from `X` to the stages. -/
   π : (Functor.const Iᵒᵖ).obj X ⟶ diagram
   /-- They exhibit `X` as the limit of the system. -/
   isLimit : IsLimit (Cone.mk X π)
   /-- The limits of its base changes along affine points lie in the site, as the descent
   results require. -/
-  siteContainsBaseChangeLimits : SiteContainsBaseChangeLimits B (⊤_ Scheme.{u}) hZ diagram
+  siteContainsBaseChangeLimits : SiteContainsBaseChangeLimits B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ diagram
 
 attribute [instance] StageSystem.preorder StageSystem.nonempty StageSystem.isDirected
 
 /-- A small Noetherian approximation, repackaged with the two consequences of the finite-type
 condition supplied by the lemmas above. -/
-private noncomputable def stageSystem (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ Scheme.{u}))
-    {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-    (A : NoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ X)
+private noncomputable def stageSystem (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    {X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (A : NoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X)
     (hA : #A.I < B.cutoff.ord.cof) :
     StageSystem B hZ X :=
   letI := A.preorder
@@ -500,12 +502,12 @@ private noncomputable def stageSystem (B : BigFppfSite.{u}) (hZ : B.Contains (�
 
 section Compatible
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})}
-  {X Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
+  {X Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
 
 /-- The projections of a stage system are compatible with its transition morphisms. -/
-private theorem StageSystem.π_app_map {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})}
-    {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (S : StageSystem B hZ X)
+private theorem StageSystem.π_app_map {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
+    {X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (S : StageSystem B hZ X)
     {i j : S.Iᵒᵖ} (h : i ⟶ j) : S.π.app i ≫ S.diagram.map h = S.π.app j :=
   (Cone.mk X S.π).w h
 
@@ -515,17 +517,17 @@ some stage of an approximation of `X`: the structure morphism of `Y_j` is locall
 presentation, and the composite lies over the structure morphism of any stage of `X` because
 there is only one morphism to the terminal presheaf. -/
 private theorem exists_compatible_hom (f : X ⟶ Y)
-    (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X)
+    (hX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X)
     (SX : StageSystem B hZ X) (SY : StageSystem B hZ Y) (j : (SY.I)ᵒᵖ) :
     ∃ (i : (SX.I)ᵒᵖ) (g : SX.diagram.obj i ⟶ SY.diagram.obj j),
       SX.π.app i ≫ g = f ≫ SY.π.app j := by
   classical
   obtain ⟨_, t, k, a, _, h₁, _⟩ :=
     exists_stage_map_of_relativelyLimitPreserving_of_siteContainsBaseChangeLimits B
-      (⊤_ Scheme.{u}) hZ hZ SX.diagram (Cone.mk X SX.π) SX.isLimit SX.siteContainsBaseChangeLimits
+      (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ SX.diagram (Cone.mk X SX.π) SX.isLimit SX.siteContainsBaseChangeLimits
       SX.isAlgebraicSpace SX.isQuasiCompactSpace SX.isAbsolutelyQuasiSeparated
       SX.isAffineHom_map hX (SY.isAlgebraicSpace j)
-      (isAlgebraicSpace_terminal B (⊤_ Scheme.{u}) hZ)
+      (isAlgebraicSpace_terminal B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
       (terminal.from (SY.diagram.obj j)) (SY.finitePresentation j)
       (f ≫ SY.π.app j) (op (Classical.arbitrary SX.I))
       (terminal.from (SX.diagram.obj (op (Classical.arbitrary SX.I))))
@@ -536,23 +538,23 @@ private theorem exists_compatible_hom (f : X ⟶ Y)
 stage of an approximation of `X` to a stage of an approximation of `Y` which agree over `X`
 agree after one transition morphism: they agree over the terminal presheaf for free. -/
 private theorem exists_eq_after_transition
-    (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X)
+    (hX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X)
     (SX : StageSystem B hZ X) (SY : StageSystem B hZ Y) {i : (SX.I)ᵒᵖ} {j : (SY.I)ᵒᵖ}
     (r s : SX.diagram.obj i ⟶ SY.diagram.obj j)
     (hlim : SX.π.app i ≫ r = SX.π.app i ≫ s) :
     ∃ (k : (SX.I)ᵒᵖ) (a : k ⟶ i), SX.diagram.map a ≫ r = SX.diagram.map a ≫ s :=
-  exists_stage_eq_of_relativelyLimitPreserving_of_siteContainsBaseChangeLimits B (⊤_ Scheme.{u})
+  exists_stage_eq_of_relativelyLimitPreserving_of_siteContainsBaseChangeLimits B (⊤_ AlgebraicGeometry.Scheme.{u})
     hZ hZ SX.diagram (Cone.mk X SX.π) SX.isLimit SX.siteContainsBaseChangeLimits
     SX.isAlgebraicSpace SX.isQuasiCompactSpace SX.isAbsolutelyQuasiSeparated
     SX.isAffineHom_map hX (SY.isAlgebraicSpace j)
-    (isAlgebraicSpace_terminal B (⊤_ Scheme.{u}) hZ)
+    (isAlgebraicSpace_terminal B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
     (terminal.from (SY.diagram.obj j)) (SY.finitePresentation j) i r s hlim
     (terminal.hom_ext _ _)
 
 /-- A stage of the relative system: a stage of the approximation of `X`, a stage of the
 approximation of `Y`, and a morphism between them compatible with `f` and the two
 projections. -/
-private structure CompatibleStage {X Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+private structure CompatibleStage {X Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
     (f : X ⟶ Y) (SX : StageSystem B hZ X) (SY : StageSystem B hZ Y) where
   /-- The stage of the approximation of the source. -/
   source : (SX.I)ᵒᵖ
@@ -593,7 +595,7 @@ private instance {SX : StageSystem B hZ X} {SY : StageSystem B hZ Y} :
 /-- Every stage of the approximation of `Y` carries a stage of the relative system, so the
 relative system has at least one stage. -/
 private theorem compatibleStage_nonempty (f : X ⟶ Y)
-    (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X)
+    (hX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X)
     (SX : StageSystem B hZ X) (SY : StageSystem B hZ Y) :
     Nonempty (CompatibleStage f SX SY) := by
   classical
@@ -606,7 +608,7 @@ its source below both sources. The two resulting morphisms into each of the give
 over `X`, hence after a transition morphism, and a common refinement of the two witnesses
 refines both given stages. -/
 private theorem compatibleStage_commonRefinement
-    (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X)
+    (hX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X)
     {SX : StageSystem B hZ X} {SY : StageSystem B hZ Y} (a b : CompatibleStage f SX SY) :
     ∃ c : CompatibleStage f SX SY, a ≤ c ∧ b ≤ c := by
   classical
@@ -678,7 +680,7 @@ private theorem refinesSquare {SX : StageSystem B hZ X} {SY : StageSystem B hZ Y
 /-- The inverse system of arrows indexed by the stages of the relative system. -/
 private noncomputable def compatibleDiagram (f : X ⟶ Y)
     (SX : StageSystem B hZ X) (SY : StageSystem B hZ Y) :
-    (CompatibleStage f SX SY)ᵒᵖ ⥤ Arrow ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) where
+    (CompatibleStage f SX SY)ᵒᵖ ⥤ Arrow ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) where
   obj i := Arrow.mk i.unop.hom
   map {i j} h := Arrow.homMk' (SX.diagram.map (refinesSourceMap (leOfHom h.unop)))
     (SY.diagram.map (refinesTargetMap (leOfHom h.unop))) (refinesSquare (leOfHom h.unop))
@@ -721,7 +723,7 @@ private noncomputable def compatibleTargetProjection (f : X ⟶ Y)
 the source is refined by the source of some stage of the relative system, and the morphism
 types of the index sets are subsingletons. -/
 private theorem compatibleSourceProjection_initial (f : X ⟶ Y)
-    (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X)
+    (hX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X)
     (SX : StageSystem B hZ X) (SY : StageSystem B hZ Y)
     [Nonempty (CompatibleStage f SX SY)] [IsDirected (CompatibleStage f SX SY) (· ≤ ·)] :
     (compatibleSourceProjection f SX SY).Initial := by
@@ -742,7 +744,7 @@ private theorem compatibleSourceProjection_initial (f : X ⟶ Y)
 the target carries a stage of the relative system, and the morphism types of the index sets are
 subsingletons. -/
 private theorem compatibleTargetProjection_initial (f : X ⟶ Y)
-    (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X)
+    (hX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X)
     (SX : StageSystem B hZ X) (SY : StageSystem B hZ Y)
     [Nonempty (CompatibleStage f SX SY)] [IsDirected (CompatibleStage f SX SY) (· ≤ ·)] :
     (compatibleTargetProjection f SX SY).Initial := by
@@ -763,7 +765,7 @@ approximations are initial, and the cone in the arrow category whose components 
 families of projections is limiting because its images under the two projections of the arrow
 category are the restrictions of the two limiting cones along initial functors. -/
 private noncomputable def relativeApproximationOfStageSystems (f : X ⟶ Y)
-    (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X)
+    (hX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X)
     (SX : StageSystem B hZ X) (SY : StageSystem B hZ Y) :
     RelativeApproximation B hZ f := by
   classical
@@ -821,3 +823,4 @@ end Compatible
 end AlgebraicGeometry.Space
 
 end
+end Stacks

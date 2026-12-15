@@ -131,13 +131,13 @@ theorem baseChangeCompIso_inv_restriction_of_eq (hg' : g' = k ≫ g)
     (m : (Over.mk g' : Over U) ⟶ Over.mk g)
     (hm : m.left ≫ e.left = e'.left ≫ n.left) :
     (quasiCoherentPresheafBaseChangeIso 𝓕 (Over.mk g)).hom.app (op A) ≫
-        ((quasiCoherentPresheafFunctor W ((Scheme.Modules.pullback g).obj 𝓕)).map n.op ≫
+        ((AlgebraicGeometry.quasiCoherentPresheafFunctor W ((Scheme.Modules.pullback g).obj 𝓕)).map n.op ≫
           (quasiCoherentPresheafBaseChangeIso ((Scheme.Modules.pullback g).obj 𝓕)
             (Over.mk k)).hom.app (op A') ≫
           (pullbackCompSectionsIsoOfEq 𝓕 g k g' hg' A').hom) ≫
         ((quasiCoherentPresheafBaseChangeIso 𝓕 (Over.mk g')).inv.app (op A') ≫
-          (quasiCoherentPresheafFunctor U 𝓕).map e'.op) =
-      (quasiCoherentPresheafFunctor U 𝓕).map (m ≫ e).op := by
+          (AlgebraicGeometry.quasiCoherentPresheafFunctor U 𝓕).map e'.op) =
+      (AlgebraicGeometry.quasiCoherentPresheafFunctor U 𝓕).map (m ≫ e).op := by
   subst hg'
   rw [pullbackCompSectionsIsoOfEq_rfl]
   have key := baseChangeCompIso_inv_restriction 𝓕 g k n e e' m hm
@@ -151,74 +151,74 @@ end Stacks.Sites
 
 namespace AlgebraicGeometry.Stack
 
-variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (E : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
-  (F : PresheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
-    (etaleTopology_le_topology B)).obj)
-  (hlqc : IsLocallyQuasicoherent B E h S hS p hp F)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS) (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p))
+  (F : PresheafOfModules.{u} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+    (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).obj)
+  (hlqc : Stacks.AlgebraicGeometry.Stack.IsLocallyQuasicoherent B E h S hS p hp F)
 
 /-- The composite of the first four factors of `AlgebraicGeometry.Stack.liftedSectionsIso`:
 the sections of `F` at `z` read as the sections of the presheaf of **Stacks 03DS** of `g^*𝓕`
 over the final object of the small étale site of `W`. -/
-noncomputable def liftedSectionsUpper {x z : 𝒳} (φ : z ⟶ x)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Stack.liftedSectionsUpper {x z : 𝒳} (φ : z ⟶ x)
     (𝓕 : (p.obj x).left.obj.Modules) [h𝓕 : 𝓕.IsQuasicoherent]
-    (hMx : Presheaf.IsSheaf (SmallEtale.topology E (p.obj x).left.obj
-        (contains_base B E h S hS p x))
-      (restrictModuleToSmallEtale B E h S hS p hp x (etaleTopology B)
-        (etaleTopology_le_topology B) F).presheaf)
-    (eU : (SmallEtale.associatedModule E (p.obj x).left.obj
-        (contains_base B E h S hS p x)).obj 𝓕 ≅
-      ⟨restrictModuleToSmallEtale B E h S hS p hp x (etaleTopology B)
-        (etaleTopology_le_topology B) F, hMx⟩)
-    (hiso : IsIso (restrictModulePullbackComparison B E h S hS p hp φ (etaleTopology B)
-      (etaleTopology_le_topology B) F)) :
+    (hMx : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology E (p.obj x).left.obj
+        (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x))
+      (Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtale B E h S hS p hp x (Stacks.AlgebraicGeometry.etaleTopology B)
+        (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) F).presheaf)
+    (eU : (Stacks.AlgebraicGeometry.SmallEtale.associatedModule E (p.obj x).left.obj
+        (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x)).obj 𝓕 ≅
+      ⟨Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtale B E h S hS p hp x (Stacks.AlgebraicGeometry.etaleTopology B)
+        (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) F, hMx⟩)
+    (hiso : IsIso (Stacks.AlgebraicGeometry.Stack.restrictModulePullbackComparison B E h S hS p hp φ (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) F)) :
     F.presheaf.obj (op z) ⟶
-      (quasiCoherentPresheafFunctor (p.obj z).left.obj
+      (Stacks.AlgebraicGeometry.quasiCoherentPresheafFunctor (p.obj z).left.obj
           ((Scheme.Modules.pullback (B.inclusion.map (p.map φ).left)).obj 𝓕)).obj
-        (op ((SmallEtale.toOver E (p.obj z).left.obj (contains_base B E h S hS p z)).obj
-          (smallEtaleFinal B E h S hS p z))) :=
-  (restrictModuleToSmallEtaleFinalIso B E h S hS p hp z (etaleTopology B)
-      (etaleTopology_le_topology B) F).inv ≫
-    (liftedSmallEtaleIso B E h S hS p hp F hlqc φ 𝓕 h𝓕 hMx eU hiso).hom.app
-      (op (smallEtaleFinal B E h S hS p z)) ≫
-    (SmallEtale.associatedModulePresheafIso E (p.obj z).left.obj (contains_base B E h S hS p z)
+        (op ((Stacks.AlgebraicGeometry.SmallEtale.toOver E (p.obj z).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z)).obj
+          (Stacks.AlgebraicGeometry.Stack.smallEtaleFinal B E h S hS p z))) :=
+  (Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtaleFinalIso B E h S hS p hp z (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) F).inv ≫
+    (Stacks.AlgebraicGeometry.Stack.liftedSmallEtaleIso B E h S hS p hp F hlqc φ 𝓕 h𝓕 hMx eU hiso).hom.app
+      (op (Stacks.AlgebraicGeometry.Stack.smallEtaleFinal B E h S hS p z)) ≫
+    (Stacks.AlgebraicGeometry.SmallEtale.associatedModulePresheafIso E (p.obj z).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z)
       ((Scheme.Modules.pullback (B.inclusion.map (p.map φ).left)).obj 𝓕)).hom.app
-      (op (smallEtaleFinal B E h S hS p z))
+      (op (Stacks.AlgebraicGeometry.Stack.smallEtaleFinal B E h S hS p z))
 
 /-- `AlgebraicGeometry.Stack.liftedSectionsIso` is
 `AlgebraicGeometry.Stack.liftedSectionsUpper` followed by the base-change identification of
 **Stacks 03DS**, read backwards, and the restriction map along the arrow of `Sch/U` which
 identifies `W / U` with the final object of the small étale site of `W` seen over `U`. -/
-theorem liftedSectionsIso_hom_eq {x z : 𝒳} (φ : z ⟶ x)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.liftedSectionsIso_hom_eq {x z : 𝒳} (φ : z ⟶ x)
     (𝓕 : (p.obj x).left.obj.Modules) (h𝓕 : 𝓕.IsQuasicoherent)
-    (hMx : Presheaf.IsSheaf (SmallEtale.topology E (p.obj x).left.obj
-        (contains_base B E h S hS p x))
-      (restrictModuleToSmallEtale B E h S hS p hp x (etaleTopology B)
-        (etaleTopology_le_topology B) F).presheaf)
-    (eU : (SmallEtale.associatedModule E (p.obj x).left.obj
-        (contains_base B E h S hS p x)).obj 𝓕 ≅
-      ⟨restrictModuleToSmallEtale B E h S hS p hp x (etaleTopology B)
-        (etaleTopology_le_topology B) F, hMx⟩)
-    (hiso : IsIso (restrictModulePullbackComparison B E h S hS p hp φ (etaleTopology B)
-      (etaleTopology_le_topology B) F)) :
+    (hMx : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology E (p.obj x).left.obj
+        (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x))
+      (Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtale B E h S hS p hp x (Stacks.AlgebraicGeometry.etaleTopology B)
+        (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) F).presheaf)
+    (eU : (Stacks.AlgebraicGeometry.SmallEtale.associatedModule E (p.obj x).left.obj
+        (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x)).obj 𝓕 ≅
+      ⟨Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtale B E h S hS p hp x (Stacks.AlgebraicGeometry.etaleTopology B)
+        (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) F, hMx⟩)
+    (hiso : IsIso (Stacks.AlgebraicGeometry.Stack.restrictModulePullbackComparison B E h S hS p hp φ (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) F)) :
     letI := h𝓕
     ∃ e : (Over.mk (B.inclusion.map (p.map φ).left) : Over (p.obj x).left.obj) ⟶
         (Over.map (B.inclusion.map (p.map φ).left)).obj
-          ((SmallEtale.toOver E (p.obj z).left.obj (contains_base B E h S hS p z)).obj
-            (smallEtaleFinal B E h S hS p z)),
+          ((Stacks.AlgebraicGeometry.SmallEtale.toOver E (p.obj z).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z)).obj
+            (Stacks.AlgebraicGeometry.Stack.smallEtaleFinal B E h S hS p z)),
       e.left = 𝟙 _ ∧
-      (liftedSectionsIso B E h S hS p hp F hlqc φ 𝓕 h𝓕 hMx eU hiso).hom =
-        liftedSectionsUpper B E h S hS p hp F hlqc φ 𝓕 hMx eU hiso ≫
+      (Stacks.AlgebraicGeometry.Stack.liftedSectionsIso B E h S hS p hp F hlqc φ 𝓕 h𝓕 hMx eU hiso).hom =
+        Stacks.AlgebraicGeometry.Stack.liftedSectionsUpper B E h S hS p hp F hlqc φ 𝓕 hMx eU hiso ≫
           ((Stacks.Sites.quasiCoherentPresheafBaseChangeIso 𝓕
               (Over.mk (B.inclusion.map (p.map φ).left))).inv.app
-            (op ((SmallEtale.toOver E (p.obj z).left.obj (contains_base B E h S hS p z)).obj
-              (smallEtaleFinal B E h S hS p z))) ≫
-            (quasiCoherentPresheafFunctor (p.obj x).left.obj 𝓕).map e.op) := by
+            (op ((Stacks.AlgebraicGeometry.SmallEtale.toOver E (p.obj z).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z)).obj
+              (Stacks.AlgebraicGeometry.Stack.smallEtaleFinal B E h S hS p z))) ≫
+            (Stacks.AlgebraicGeometry.quasiCoherentPresheafFunctor (p.obj x).left.obj 𝓕).map e.op) := by
   let := h𝓕
   refine ⟨(Over.isoMk (Iso.refl _)
     (by simp)).hom, rfl, ?_⟩
-  unfold liftedSectionsIso liftedSectionsUpper
+  unfold Stacks.AlgebraicGeometry.Stack.liftedSectionsIso Stacks.AlgebraicGeometry.Stack.liftedSectionsUpper
   simp only [Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Category.assoc]
   rfl
 
@@ -236,68 +236,68 @@ of `Sch/W`, base change along the morphism `k` below `ψ`, and the composition i
 pullback pseudofunctor.
 
 No Stacks tag may be registered on anything which carries this. -/
-def LiftedSectionsFactorFourSquareStandIn : Prop :=
-  ∀ (F : PresheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
-      (etaleTopology_le_topology B)).obj)
-    (hlqc : IsLocallyQuasicoherent B E h S hS p hp F) {x : 𝒳}
+def _root_.Stacks.AlgebraicGeometry.Stack.LiftedSectionsFactorFourSquareStandIn : Prop :=
+  ∀ (F : PresheafOfModules.{u} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).obj)
+    (hlqc : Stacks.AlgebraicGeometry.Stack.IsLocallyQuasicoherent B E h S hS p hp F) {x : 𝒳}
     (𝓕 : (p.obj x).left.obj.Modules) (h𝓕 : 𝓕.IsQuasicoherent)
-    (hMx : Presheaf.IsSheaf (SmallEtale.topology E (p.obj x).left.obj
-        (contains_base B E h S hS p x))
-      (restrictModuleToSmallEtale B E h S hS p hp x (etaleTopology B)
-        (etaleTopology_le_topology B) F).presheaf)
-    (eU : (SmallEtale.associatedModule E (p.obj x).left.obj
-        (contains_base B E h S hS p x)).obj 𝓕 ≅
-      ⟨restrictModuleToSmallEtale B E h S hS p hp x (etaleTopology B)
-        (etaleTopology_le_topology B) F, hMx⟩)
+    (hMx : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology E (p.obj x).left.obj
+        (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x))
+      (Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtale B E h S hS p hp x (Stacks.AlgebraicGeometry.etaleTopology B)
+        (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) F).presheaf)
+    (eU : (Stacks.AlgebraicGeometry.SmallEtale.associatedModule E (p.obj x).left.obj
+        (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x)).obj 𝓕 ≅
+      ⟨Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtale B E h S hS p hp x (Stacks.AlgebraicGeometry.etaleTopology B)
+        (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) F, hMx⟩)
     {z' z : 𝒳} (ψ : z' ⟶ z) (φ : z ⟶ x)
     (hkg : B.inclusion.map (p.map (ψ ≫ φ)).left =
       B.inclusion.map (p.map ψ).left ≫ B.inclusion.map (p.map φ).left)
-    (hiso : IsIso (restrictModulePullbackComparison B E h S hS p hp φ (etaleTopology B)
-      (etaleTopology_le_topology B) F))
-    (hiso' : IsIso (restrictModulePullbackComparison B E h S hS p hp (ψ ≫ φ) (etaleTopology B)
-      (etaleTopology_le_topology B) F))
+    (hiso : IsIso (Stacks.AlgebraicGeometry.Stack.restrictModulePullbackComparison B E h S hS p hp φ (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) F))
+    (hiso' : IsIso (Stacks.AlgebraicGeometry.Stack.restrictModulePullbackComparison B E h S hS p hp (ψ ≫ φ) (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) F))
     (n : (Over.map (B.inclusion.map (p.map ψ).left)).obj
-        ((SmallEtale.toOver E (p.obj z').left.obj (contains_base B E h S hS p z')).obj
-          (smallEtaleFinal B E h S hS p z')) ⟶
-      (SmallEtale.toOver E (p.obj z).left.obj (contains_base B E h S hS p z)).obj
-        (smallEtaleFinal B E h S hS p z)),
+        ((Stacks.AlgebraicGeometry.SmallEtale.toOver E (p.obj z').left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z')).obj
+          (Stacks.AlgebraicGeometry.Stack.smallEtaleFinal B E h S hS p z')) ⟶
+      (Stacks.AlgebraicGeometry.SmallEtale.toOver E (p.obj z).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z)).obj
+        (Stacks.AlgebraicGeometry.Stack.smallEtaleFinal B E h S hS p z)),
     n.left = B.inclusion.map (p.map ψ).left →
     letI := h𝓕
-    F.presheaf.map ψ.op ≫ liftedSectionsUpper B E h S hS p hp F hlqc (ψ ≫ φ) 𝓕 hMx eU hiso' =
-      liftedSectionsUpper B E h S hS p hp F hlqc φ 𝓕 hMx eU hiso ≫
-        (quasiCoherentPresheafFunctor (p.obj z).left.obj
+    F.presheaf.map ψ.op ≫ Stacks.AlgebraicGeometry.Stack.liftedSectionsUpper B E h S hS p hp F hlqc (ψ ≫ φ) 𝓕 hMx eU hiso' =
+      Stacks.AlgebraicGeometry.Stack.liftedSectionsUpper B E h S hS p hp F hlqc φ 𝓕 hMx eU hiso ≫
+        (Stacks.AlgebraicGeometry.quasiCoherentPresheafFunctor (p.obj z).left.obj
               ((Scheme.Modules.pullback (B.inclusion.map (p.map φ).left)).obj 𝓕)).map n.op ≫
           (Stacks.Sites.quasiCoherentPresheafBaseChangeIso
               ((Scheme.Modules.pullback (B.inclusion.map (p.map φ).left)).obj 𝓕)
               (Over.mk (B.inclusion.map (p.map ψ).left))).hom.app
-            (op ((SmallEtale.toOver E (p.obj z').left.obj (contains_base B E h S hS p z')).obj
-              (smallEtaleFinal B E h S hS p z'))) ≫
+            (op ((Stacks.AlgebraicGeometry.SmallEtale.toOver E (p.obj z').left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z')).obj
+              (Stacks.AlgebraicGeometry.Stack.smallEtaleFinal B E h S hS p z'))) ≫
           (Stacks.Sites.pullbackCompSectionsIsoOfEq 𝓕 (B.inclusion.map (p.map φ).left)
               (B.inclusion.map (p.map ψ).left) (B.inclusion.map (p.map (ψ ≫ φ)).left) hkg
-              ((SmallEtale.toOver E (p.obj z').left.obj (contains_base B E h S hS p z')).obj
-                (smallEtaleFinal B E h S hS p z'))).hom
+              ((Stacks.AlgebraicGeometry.SmallEtale.toOver E (p.obj z').left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z')).obj
+                (Stacks.AlgebraicGeometry.Stack.smallEtaleFinal B E h S hS p z'))).hom
 
 /-- The arrow of the schemes over `W` from the base change along the morphism below `ψ` of the
 final object of the small étale site of `W'` to the final object of the small étale site of
 `W`: both structure morphisms are identities, so it is the morphism below `ψ` itself. -/
-noncomputable def finalBaseChangeArrow {z' z : 𝒳} (ψ : z' ⟶ z) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Stack.finalBaseChangeArrow {z' z : 𝒳} (ψ : z' ⟶ z) :
     (Over.map (B.inclusion.map (p.map ψ).left)).obj
-        ((SmallEtale.toOver E (p.obj z').left.obj (contains_base B E h S hS p z')).obj
-          (smallEtaleFinal B E h S hS p z')) ⟶
-      (SmallEtale.toOver E (p.obj z).left.obj (contains_base B E h S hS p z)).obj
-        (smallEtaleFinal B E h S hS p z) :=
+        ((Stacks.AlgebraicGeometry.SmallEtale.toOver E (p.obj z').left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z')).obj
+          (Stacks.AlgebraicGeometry.Stack.smallEtaleFinal B E h S hS p z')) ⟶
+      (Stacks.AlgebraicGeometry.SmallEtale.toOver E (p.obj z).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z)).obj
+        (Stacks.AlgebraicGeometry.Stack.smallEtaleFinal B E h S hS p z) :=
   Over.homMk (B.inclusion.map (p.map ψ).left)
-    (by simp [smallEtaleFinal, SmallEtale.final, Over.post])
+    (by simp [Stacks.AlgebraicGeometry.Stack.smallEtaleFinal, Stacks.AlgebraicGeometry.SmallEtale.final, Over.post])
 
 /-- The underlying morphism of `finalBaseChangeArrow` is the morphism below `ψ`. -/
 @[simp]
-theorem finalBaseChangeArrow_left {z' z : 𝒳} (ψ : z' ⟶ z) :
-    (finalBaseChangeArrow B E h S hS p ψ).left = B.inclusion.map (p.map ψ).left :=
+theorem _root_.Stacks.AlgebraicGeometry.Stack.finalBaseChangeArrow_left {z' z : 𝒳} (ψ : z' ⟶ z) :
+    (Stacks.AlgebraicGeometry.Stack.finalBaseChangeArrow B E h S hS p ψ).left = B.inclusion.map (p.map ψ).left :=
   rfl
 
 /-- The arrow of the schemes over `U` below `ψ`, from the morphism below `φ'` to the morphism
 below `φ`. -/
-noncomputable def belowArrow {x z' z : 𝒳} (ψ : z' ⟶ z) (φ : z ⟶ x) (φ' : z' ⟶ x)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Stack.belowArrow {x z' z : 𝒳} (ψ : z' ⟶ z) (φ : z ⟶ x) (φ' : z' ⟶ x)
     (hkg : B.inclusion.map (p.map φ').left =
       B.inclusion.map (p.map ψ).left ≫ B.inclusion.map (p.map φ).left) :
     (Over.mk (B.inclusion.map (p.map φ').left) : Over (p.obj x).left.obj) ⟶
@@ -306,7 +306,7 @@ noncomputable def belowArrow {x z' z : 𝒳} (ψ : z' ⟶ z) (φ : z ⟶ x) (φ'
 
 /-- The arrow of the big fppf site of the scheme below `x` which the cocycle condition compares
 along: the image of `ψ`, from the image of `φ'` to the image of `φ`. -/
-noncomputable def belowArrowSite {x z' z : 𝒳} (ψ : z' ⟶ z) (φ : z ⟶ x) (φ' : z' ⟶ x)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Stack.belowArrowSite {x z' z : 𝒳} (ψ : z' ⟶ z) (φ : z ⟶ x) (φ' : z' ⟶ x)
     (hφ' : φ' = ψ ≫ φ) :
     (Over.mk ((p ⋙ Over.forget (B.obj hS)).map φ') :
         Over ((p ⋙ Over.forget (B.obj hS)).obj x)) ⟶
@@ -315,16 +315,16 @@ noncomputable def belowArrowSite {x z' z : 𝒳} (ψ : z' ⟶ z) (φ : z ⟶ x) 
 
 /-- The underlying morphism of `belowArrow` is the morphism below `ψ`. -/
 @[simp]
-theorem belowArrow_left {x z' z : 𝒳} (ψ : z' ⟶ z) (φ : z ⟶ x) (φ' : z' ⟶ x)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.belowArrow_left {x z' z : 𝒳} (ψ : z' ⟶ z) (φ : z ⟶ x) (φ' : z' ⟶ x)
     (hkg : B.inclusion.map (p.map φ').left =
       B.inclusion.map (p.map ψ).left ≫ B.inclusion.map (p.map φ).left) :
-    (belowArrow B S hS p ψ φ φ' hkg).left = B.inclusion.map (p.map ψ).left :=
+    (Stacks.AlgebraicGeometry.Stack.belowArrow B S hS p ψ φ φ' hkg).left = B.inclusion.map (p.map ψ).left :=
   rfl
 
 /-- The pasting of the two squares, with every object and arrow abstract: the identification
 split as `u` followed by an invertible `dinv` and a tail `ee`, a square `hA` for `u` and a
 square `hB` for the rest. -/
-private theorem paste_squares {C : Type*} [Category C] {P P' Q Q' R T T' : C}
+private theorem _root_.Stacks.AlgebraicGeometry.Stack.paste_squares {C : Type*} [Category C] {P P' Q Q' R T T' : C}
     (fψ : P ⟶ P') (u : P ⟶ Q) (u' : P' ⟶ Q') (v : Q ⟶ Q')
     (dinv : Q ⟶ R) (dhom : R ⟶ Q) (ee : R ⟶ T) (tail' : Q' ⟶ T') (mapme : R ⟶ T')
     (mm : T ⟶ T')
@@ -343,67 +343,67 @@ stand-in.** Pasting the stand-in square of
 `AlgebraicGeometry.Stack.LiftedSectionsCocycle` which
 `StacksFrontier/AlgebraicGeometry/Stacks/Quasicoherent/LiftedFppfFamilySheafCondition.lean`
 carries, with no further compatibility. -/
-theorem liftedSectionsCocycle_at_belowArrowSite
-    (hf4 : LiftedSectionsFactorFourSquareStandIn B E h S hS p hp) {x : 𝒳}
+theorem _root_.Stacks.AlgebraicGeometry.Stack.liftedSectionsCocycle_at_belowArrowSite
+    (hf4 : Stacks.AlgebraicGeometry.Stack.LiftedSectionsFactorFourSquareStandIn B E h S hS p hp) {x : 𝒳}
     (𝓕 : (p.obj x).left.obj.Modules) (h𝓕 : 𝓕.IsQuasicoherent)
-    (hMx : Presheaf.IsSheaf (SmallEtale.topology E (p.obj x).left.obj
-        (contains_base B E h S hS p x))
-      (restrictModuleToSmallEtale B E h S hS p hp x (etaleTopology B)
-        (etaleTopology_le_topology B) F).presheaf)
-    (eU : (SmallEtale.associatedModule E (p.obj x).left.obj
-        (contains_base B E h S hS p x)).obj 𝓕 ≅
-      ⟨restrictModuleToSmallEtale B E h S hS p hp x (etaleTopology B)
-        (etaleTopology_le_topology B) F, hMx⟩)
+    (hMx : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology E (p.obj x).left.obj
+        (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x))
+      (Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtale B E h S hS p hp x (Stacks.AlgebraicGeometry.etaleTopology B)
+        (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) F).presheaf)
+    (eU : (Stacks.AlgebraicGeometry.SmallEtale.associatedModule E (p.obj x).left.obj
+        (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x)).obj 𝓕 ≅
+      ⟨Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtale B E h S hS p hp x (Stacks.AlgebraicGeometry.etaleTopology B)
+        (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) F, hMx⟩)
     {z' z : 𝒳} (ψ : z' ⟶ z) (φ : z ⟶ x) (φ' : z' ⟶ x) (hφ' : φ' = ψ ≫ φ)
-    (hiso : IsIso (restrictModulePullbackComparison B E h S hS p hp φ (etaleTopology B)
-      (etaleTopology_le_topology B) F))
-    (hiso' : IsIso (restrictModulePullbackComparison B E h S hS p hp φ' (etaleTopology B)
-      (etaleTopology_le_topology B) F)) :
+    (hiso : IsIso (Stacks.AlgebraicGeometry.Stack.restrictModulePullbackComparison B E h S hS p hp φ (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) F))
+    (hiso' : IsIso (Stacks.AlgebraicGeometry.Stack.restrictModulePullbackComparison B E h S hS p hp φ' (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) F)) :
     F.presheaf.map ψ.op ≫
-        (liftedSectionsIso B E h S hS p hp F hlqc φ' 𝓕 h𝓕 hMx eU hiso').hom =
-      (liftedSectionsIso B E h S hS p hp F hlqc φ 𝓕 h𝓕 hMx eU hiso).hom ≫
-        (overPostSectionsPresheaf B S hS p x 𝓕 h𝓕).map
-          (belowArrowSite B S hS p ψ φ φ' hφ').op := by
+        (Stacks.AlgebraicGeometry.Stack.liftedSectionsIso B E h S hS p hp F hlqc φ' 𝓕 h𝓕 hMx eU hiso').hom =
+      (Stacks.AlgebraicGeometry.Stack.liftedSectionsIso B E h S hS p hp F hlqc φ 𝓕 h𝓕 hMx eU hiso).hom ≫
+        (Stacks.AlgebraicGeometry.Stack.overPostSectionsPresheaf B S hS p x 𝓕 h𝓕).map
+          (Stacks.AlgebraicGeometry.Stack.belowArrowSite B S hS p ψ φ φ' hφ').op := by
   let := h𝓕
   have hkg : B.inclusion.map (p.map φ').left =
       B.inclusion.map (p.map ψ).left ≫ B.inclusion.map (p.map φ).left := by
     rw [hφ', p.map_comp]
     exact B.inclusion.map_comp _ _
-  obtain ⟨e, he, hfac⟩ := liftedSectionsIso_hom_eq B E h S hS p hp F hlqc φ 𝓕 h𝓕 hMx eU hiso
-  obtain ⟨e', he', hfac'⟩ := liftedSectionsIso_hom_eq B E h S hS p hp F hlqc φ' 𝓕 h𝓕 hMx eU hiso'
-  have hmm : (overPostSectionsPresheaf B S hS p x 𝓕 h𝓕).map
-        (belowArrowSite B S hS p ψ φ φ' hφ').op =
-      (quasiCoherentPresheafFunctor (p.obj x).left.obj 𝓕).map
-        (belowArrow B S hS p ψ φ φ' hkg).op := rfl
+  obtain ⟨e, he, hfac⟩ := Stacks.AlgebraicGeometry.Stack.liftedSectionsIso_hom_eq B E h S hS p hp F hlqc φ 𝓕 h𝓕 hMx eU hiso
+  obtain ⟨e', he', hfac'⟩ := Stacks.AlgebraicGeometry.Stack.liftedSectionsIso_hom_eq B E h S hS p hp F hlqc φ' 𝓕 h𝓕 hMx eU hiso'
+  have hmm : (Stacks.AlgebraicGeometry.Stack.overPostSectionsPresheaf B S hS p x 𝓕 h𝓕).map
+        (Stacks.AlgebraicGeometry.Stack.belowArrowSite B S hS p ψ φ φ' hφ').op =
+      (Stacks.AlgebraicGeometry.quasiCoherentPresheafFunctor (p.obj x).left.obj 𝓕).map
+        (Stacks.AlgebraicGeometry.Stack.belowArrow B S hS p ψ φ φ' hkg).op := rfl
   rw [hfac, hfac', hmm]
   subst hφ'
   have hA := hf4 F hlqc 𝓕 h𝓕 hMx eU ψ φ hkg hiso hiso'
-    (finalBaseChangeArrow B E h S hS p ψ) rfl
+    (Stacks.AlgebraicGeometry.Stack.finalBaseChangeArrow B E h S hS p ψ) rfl
   have hB := Stacks.Sites.baseChangeCompIso_inv_restriction_of_eq 𝓕
     (B.inclusion.map (p.map φ).left) (B.inclusion.map (p.map ψ).left)
     (B.inclusion.map (p.map (ψ ≫ φ)).left) hkg
-    (A := (SmallEtale.toOver E (p.obj z).left.obj (contains_base B E h S hS p z)).obj
-      (smallEtaleFinal B E h S hS p z))
-    (A' := (SmallEtale.toOver E (p.obj z').left.obj (contains_base B E h S hS p z')).obj
-      (smallEtaleFinal B E h S hS p z'))
-    (finalBaseChangeArrow B E h S hS p ψ) e e'
-    (belowArrow B S hS p ψ φ (ψ ≫ φ) hkg)
+    (A := (Stacks.AlgebraicGeometry.SmallEtale.toOver E (p.obj z).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z)).obj
+      (Stacks.AlgebraicGeometry.Stack.smallEtaleFinal B E h S hS p z))
+    (A' := (Stacks.AlgebraicGeometry.SmallEtale.toOver E (p.obj z').left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z')).obj
+      (Stacks.AlgebraicGeometry.Stack.smallEtaleFinal B E h S hS p z'))
+    (Stacks.AlgebraicGeometry.Stack.finalBaseChangeArrow B E h S hS p ψ) e e'
+    (Stacks.AlgebraicGeometry.Stack.belowArrow B S hS p ψ φ (ψ ≫ φ) hkg)
     (by rw [he, he']; exact (Category.comp_id _).trans (Category.id_comp _).symm)
-  have hC : (quasiCoherentPresheafFunctor (p.obj x).left.obj 𝓕).map
-        (belowArrow B S hS p ψ φ (ψ ≫ φ) hkg ≫ e).op =
-      (quasiCoherentPresheafFunctor (p.obj x).left.obj 𝓕).map e.op ≫
-        (quasiCoherentPresheafFunctor (p.obj x).left.obj 𝓕).map
-          (belowArrow B S hS p ψ φ (ψ ≫ φ) hkg).op := by
+  have hC : (Stacks.AlgebraicGeometry.quasiCoherentPresheafFunctor (p.obj x).left.obj 𝓕).map
+        (Stacks.AlgebraicGeometry.Stack.belowArrow B S hS p ψ φ (ψ ≫ φ) hkg ≫ e).op =
+      (Stacks.AlgebraicGeometry.quasiCoherentPresheafFunctor (p.obj x).left.obj 𝓕).map e.op ≫
+        (Stacks.AlgebraicGeometry.quasiCoherentPresheafFunctor (p.obj x).left.obj 𝓕).map
+          (Stacks.AlgebraicGeometry.Stack.belowArrow B S hS p ψ φ (ψ ≫ φ) hkg).op := by
     exact Functor.map_comp _ _ _
-  exact paste_squares _ _ _ _ _ _ _ _ _ _ hA hB hC (Iso.inv_hom_id_app _ _)
+  exact Stacks.AlgebraicGeometry.Stack.paste_squares _ _ _ _ _ _ _ _ _ _ hA hB hC (Iso.inv_hom_id_app _ _)
 
 /-- **The cocycle condition for `AlgebraicGeometry.Stack.liftedSectionsIso`, over the factor-4
 stand-in.** -/
-theorem liftedSectionsCocycle_of_factorFourSquare
-    (hf4 : LiftedSectionsFactorFourSquareStandIn B E h S hS p hp) :
-    LiftedSectionsCocycle B E h S hS p hp := by
+theorem _root_.Stacks.AlgebraicGeometry.Stack.liftedSectionsCocycle_of_factorFourSquare
+    (hf4 : Stacks.AlgebraicGeometry.Stack.LiftedSectionsFactorFourSquareStandIn B E h S hS p hp) :
+    Stacks.AlgebraicGeometry.Stack.LiftedSectionsCocycle B E h S hS p hp := by
   intro F hlqc x 𝓕 h𝓕 hMx eU z' z ψ φ φ' hφ' hiso hiso'
-  exact liftedSectionsCocycle_at_belowArrowSite B E h S hS p hp F hlqc hf4 𝓕 h𝓕 hMx eU ψ φ φ'
+  exact Stacks.AlgebraicGeometry.Stack.liftedSectionsCocycle_at_belowArrowSite B E h S hS p hp F hlqc hf4 𝓕 h𝓕 hMx eU ψ φ φ'
     hφ' hiso hiso'
 
 end AlgebraicGeometry.Stack

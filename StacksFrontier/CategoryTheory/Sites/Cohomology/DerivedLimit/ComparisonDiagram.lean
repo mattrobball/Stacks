@@ -59,7 +59,7 @@ it out keeps the triangle appearing here the one the derived-limit hypothesis of
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry Stacks.Cohomology.SiteCohomologyPresheaf
+open _root_.Stacks.AlgebraicGeometry Stacks.Cohomology.SiteCohomologyPresheaf
 
 namespace Stacks.Cohomology.DerivedLimitDiagram
 

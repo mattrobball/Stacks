@@ -60,8 +60,8 @@ which holds for an arbitrary right adjoint.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -83,7 +83,7 @@ theorem isZero_restrict_tilde_of_le_basicOpen (W : (Spec R).Opens) (r : R)
     (hW : W ≤ PrimeSpectrum.basicOpen r) (M : ModuleCat.{u} R)
     (hM : ∀ m : M, ∃ n : ℕ, r ^ n • m = 0) :
     IsZero ((Scheme.Modules.restrictFunctor W.ι).obj (tilde M)) := by
-  refine (Scheme.Modules.isZero_restrict_iff_forall_isZero_stalk W (tilde M)).mpr fun x hx => ?_
+  refine (AlgebraicGeometry.Scheme.Modules.isZero_restrict_iff_forall_isZero_stalk W (tilde M)).mpr fun x hx => ?_
   let y : PrimeSpectrum.Top R := x
   let g := (tilde.toStalk M y).hom
   have hg (m : M) : g m = 0 := by
@@ -124,11 +124,11 @@ so is `(-)^~`. -/
 def homologyDerivedRestrictDerivedTildeIso (W : (Spec R).Opens)
     (E : DerivedCategory (ModuleCat.{u} R)) (q : ℤ) :
     (DerivedCategory.homologyFunctor W.toScheme.Modules q).obj
-        ((derivedRestrict W.ι).obj ((derivedTilde R).obj E).obj) ≅
+        ((derivedRestrict W.ι).obj ((AlgebraicGeometry.derivedTilde R).obj E).obj) ≅
       (Scheme.Modules.restrictFunctor W.ι).obj
         (tilde ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) q).obj E)) :=
-  ((Scheme.Modules.restrictFunctor W.ι).mapDerivedCategoryHomologyIso q).app _ ≪≫
-    (Scheme.Modules.restrictFunctor W.ι).mapIso (homologyDerivedTildeObjIso R E q)
+  ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor W.ι) q)).app _ ≪≫
+    (Scheme.Modules.restrictFunctor W.ι).mapIso (AlgebraicGeometry.homologyDerivedTildeObjIso R E q)
 
 /-- **If every cohomology class of `E` is `r`-power torsion, then `E^~` restricts to zero on every
 open inside `D(r)`.** -/
@@ -136,7 +136,7 @@ theorem isZero_derivedRestrict_derivedTilde_of_le_basicOpen (W : (Spec R).Opens)
     (hW : W ≤ PrimeSpectrum.basicOpen r) (E : DerivedCategory (ModuleCat.{u} R))
     (hE : ∀ (q : ℤ) (m : (DerivedCategory.homologyFunctor (ModuleCat.{u} R) q).obj E),
       ∃ n : ℕ, r ^ n • m = 0) :
-    IsZero ((derivedRestrict W.ι).obj ((derivedTilde R).obj E).obj) :=
+    IsZero ((derivedRestrict W.ι).obj ((AlgebraicGeometry.derivedTilde R).obj E).obj) :=
   (DerivedCategory.isZero_iff_forall_isZero_homology _).mpr fun q =>
     (isZero_restrict_tilde_of_le_basicOpen W r hW _ (hE q)).of_iso
       (homologyDerivedRestrictDerivedTildeIso W E q)
@@ -145,7 +145,7 @@ theorem isZero_derivedRestrict_derivedTilde_of_le_basicOpen (W : (Spec R).Opens)
 is `r`-power torsion.** -/
 theorem exists_pow_smul_eq_zero_of_isZero_derivedRestrict_derivedTilde (W : (Spec R).Opens)
     (r : R) (hW : PrimeSpectrum.basicOpen r ≤ W) (E : DerivedCategory (ModuleCat.{u} R))
-    (h : IsZero ((derivedRestrict W.ι).obj ((derivedTilde R).obj E).obj)) (q : ℤ)
+    (h : IsZero ((derivedRestrict W.ι).obj ((AlgebraicGeometry.derivedTilde R).obj E).obj)) (q : ℤ)
     (m : (DerivedCategory.homologyFunctor (ModuleCat.{u} R) q).obj E) :
     ∃ n : ℕ, r ^ n • m = 0 :=
   exists_pow_smul_eq_zero_of_isZero_restrict_tilde W r hW _
@@ -183,7 +183,7 @@ instance compactSpace_basicOpenX : CompactSpace (basicOpenX k) :=
 /-- **The object `K = ⨁ₙ Mₙ[n]` of [Stacks, Tag 0A9M]** in `D_QCoh(𝒪_{Spec A})`, the derived
 sheafification of `Stacks.SquareZeroExt.coefficientSum`. -/
 abbrev coefficientSumTilde : quasiCoherentDerivedCategory (Spec (CommRingCat.of (sourceRing k))) :=
-  (derivedTilde (CommRingCat.of (sourceRing k))).obj (coefficientSum k)
+  (AlgebraicGeometry.derivedTilde (CommRingCat.of (sourceRing k))).obj (coefficientSum k)
 
 /-- **`K` restricts to zero on `D(x)`**: every cohomology class of `K` is annihilated by a power
 of `x`. -/
@@ -205,11 +205,11 @@ theorem not_isZero_restrict_rightAdjoint_coefficientSumTilde
     ¬ IsZero ((quasiCoherentDerivedRestrict (specProj k ⁻¹ᵁ basicOpenX k).ι
       (isQuasicoherent_homology_derivedRestrict _)).obj (a.obj (coefficientSumTilde k))) := by
   intro hz
-  have adj' : derivedQuasicoherentPushforward (Spec.map (projHom k)) ⊣ a := adj
-  obtain ⟨e⟩ := derivedTilde_comp_rightAdjoint_derivedQuasicoherentPushforwardIsoDerivedHom
+  have adj' : AlgebraicGeometry.derivedQuasicoherentPushforward (Spec.map (projHom k)) ⊣ a := adj
+  obtain ⟨e⟩ := AlgebraicGeometry.derivedTilde_comp_rightAdjoint_derivedQuasicoherentPushforwardIsoDerivedHom
     (projHom k) adj'
   have hzero : IsZero ((derivedRestrict (specProj k ⁻¹ᵁ basicOpenX k).ι).obj
-      ((derivedTilde (CommRingCat.of (Polynomial k))).obj
+      ((AlgebraicGeometry.derivedTilde (CommRingCat.of (Polynomial k))).obj
         ((Dualizing.AnyModel.derivedHom.{u, u, u, u, u} (proj (Polynomial k))).obj
           (coefficientSum k))).obj) :=
     ((ObjectProperty.ι _).map_isZero hz).of_iso
@@ -231,9 +231,9 @@ theorem isFinite_specProj : IsFinite (specProj k) :=
 /-- **`K = ⨁ₙ Mₙ[n]` lies in `D_Coh(𝒪_{Spec A})`**: its cohomology modules are finite over the
 Noetherian ring `A = k[x][ε]`. -/
 theorem isCoherent_homology_coefficientSumTilde (i : ℤ) :
-    ((DerivedCategory.homologyFunctor (Spec (CommRingCat.of (sourceRing k))).Modules i).obj
-      (coefficientSumTilde k).obj).IsCoherent :=
-  (isCoherent_homologyDerivedTilde_iff (CommRingCat.of (sourceRing k)) inferInstance
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (Spec (CommRingCat.of (sourceRing k))).Modules i).obj
+      (coefficientSumTilde k).obj)) :=
+  (AlgebraicGeometry.isCoherent_homologyDerivedTilde_iff (CommRingCat.of (sourceRing k)) inferInstance
     (coefficientSum k) i).mpr (finite_homology_coefficientSum k i)
 
 /-- **The map of [Stacks, Tag 0A9L] is not an isomorphism at `K`**, for
@@ -274,9 +274,9 @@ same holds over every field, which is
 `Stacks.SquareZeroExt.not_isIso_qcqsTwistedInverseImageRestrictionMap_app`. -/
 @[stacks 0A9M]
 theorem exists_not_isIso_qcqsTwistedInverseImageRestrictionMap_app :
-    ∃ (X Y : Scheme.{u}) (f : X ⟶ Y) (_ : IsFinite f) (_ : IsNoetherian X) (_ : IsNoetherian Y)
+    ∃ (X Y : Scheme.{u}) (f : X ⟶ Y) (_ : IsFinite f) (_ : AlgebraicGeometry.IsNoetherian X) (_ : AlgebraicGeometry.IsNoetherian Y)
       (V : Y.Opens) (_ : CompactSpace V) (K : quasiCoherentDerivedCategory Y),
-      (∀ i : ℤ, ((DerivedCategory.homologyFunctor Y.Modules i).obj K.obj).IsCoherent) ∧
+      (∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor Y.Modules i).obj K.obj))) ∧
         ¬ IsIso ((qcqsTwistedInverseImageRestrictionMap f V).app K) :=
   ⟨_, _, specProj (ULift.{u} ℚ), isFinite_specProj _, inferInstance, inferInstance,
     basicOpenX _, inferInstance, coefficientSumTilde _,

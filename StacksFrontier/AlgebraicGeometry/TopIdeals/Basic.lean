@@ -65,7 +65,7 @@ of the tag's two-out-of-three hypothesis.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits SheafOfModules
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits SheafOfModules _root_.Stacks.AlgebraicGeometry.SheafOfModules
 
 universe u
 
@@ -123,10 +123,10 @@ form so that no hypothesis of the ambient dévissage leaks into this statement. 
 theorem property_pushforward_of_oneIdeal [IsLocallyNoetherian X]
     {Z₀ : Set X}
     (hexact : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       ((P S.X₁ ∧ P S.X₂ → P S.X₃) ∧ (P S.X₁ ∧ P S.X₃ → P S.X₂) ∧
         (P S.X₂ ∧ P S.X₃ → P S.X₁)))
-    (hssub : ∀ F : X.Modules, F.IsCoherent → SheafOfModules.supp F ⊂ Z₀ → P F)
+    (hssub : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → SheafOfModules.supp F ⊂ Z₀ → P F)
     {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
     (I₀ I' : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
     (hI₀ : I₀.toSheafOfModules.IsQuasicoherent)
@@ -147,21 +147,20 @@ theorem property_pushforward_of_oneIdeal [IsLocallyNoetherian X]
   set a := (Scheme.Modules.pushforward i).map I₀.ι with ha_def
   set b := (Scheme.Modules.pushforward i).map I'.ι with hb_def
   -- Coherence of the four modules that appear.
-  have hA : ((Scheme.Modules.pushforward i).obj I₀.toSheafOfModules).IsCoherent :=
+  have hA : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj I₀.toSheafOfModules)) :=
     ClosedImmersionCoherentImage.isCoherent_pushforward_submodule_unit i I₀ hI₀
-  have hB : ((Scheme.Modules.pushforward i).obj I'.toSheafOfModules).IsCoherent :=
+  have hB : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj I'.toSheafOfModules)) :=
     ClosedImmersionCoherentImage.isCoherent_pushforward_submodule_unit i I' hI'
-  have hD : ((Scheme.Modules.pushforward i).obj
-      (SheafOfModules.unit Z.ringCatSheaf)).IsCoherent :=
+  have hD : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj
+      (SheafOfModules.unit Z.ringCatSheaf))) :=
     ClosedImmersionCoherentImage.isCoherent_pushforward_unit i
-  have hCokB : (cokernel b).IsCoherent := IrreducibleDevissage.isCoherent_cokernel' b hB hD
-  have hMeet : (meet a b).IsCoherent :=
-    have := hA
-    have := hCokB
-    AlgebraicGeometry.CoherentAbelian.isCoherent_kernel (a ≫ cokernel.π b)
-  have hQ₁ : (cokernel (meetFst a b)).IsCoherent :=
+  have hCokB : (Root.SheafOfModules.IsCoherent (cokernel b)) := IrreducibleDevissage.isCoherent_cokernel' b hB hD
+  have hMeet : Root.SheafOfModules.IsCoherent (meet a b) :=
+    @Stacks.AlgebraicGeometry.CoherentAbelian.isCoherent_kernel _ _ _ _ _
+      hA hCokB (a ≫ cokernel.π b)
+  have hQ₁ : (Root.SheafOfModules.IsCoherent (cokernel (meetFst a b))) :=
     IrreducibleDevissage.isCoherent_cokernel' _ hMeet hA
-  have hQ₂ : (cokernel (meetSnd a b)).IsCoherent :=
+  have hQ₂ : (Root.SheafOfModules.IsCoherent (cokernel (meetSnd a b))) :=
     IrreducibleDevissage.isCoherent_cokernel' _ hMeet hB
   -- The two quotients are supported strictly inside `Z₀`.
   have hs₁ : SheafOfModules.supp (cokernel (meetFst a b)) ⊂ Z₀ :=
@@ -195,31 +194,31 @@ and `htop`; `hone` is what [Stacks, Tag 01YE] together with the length-one condi
 the tag is for. The quantification over `Z` is kept, because the dévissage meets an arbitrary
 integral closed subscheme with range `Z₀` and this repository does not transport a quasi-coherent
 ideal along the isomorphism identifying two such. -/
-theorem property_of_irreducible_support_of_oneIdeal [IsNoetherian X]
+theorem property_of_irreducible_support_of_oneIdeal [AlgebraicGeometry.IsNoetherian X]
     (hsplit : DevissageNoetherian.HasSupportSplitting X)
     (hirr : ConfinedDevissage.HasIrreducibleDevissageIn X)
     {Z₀ : Set X}
     (hexact : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       ((P S.X₁ ∧ P S.X₂ → P S.X₃) ∧ (P S.X₁ ∧ P S.X₃ → P S.X₂) ∧
         (P S.X₂ ∧ P S.X₃ → P S.X₁)))
     (hproper : ∀ (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i]
-      [IsIntegral Z], Set.range i.base ⊂ Z₀ →
+      [AlgebraicGeometry.IsIntegral Z], Set.range i.base ⊂ Z₀ →
       ∀ (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule)
         [I.toSheafOfModules.IsQuasicoherent],
         P ((Scheme.Modules.pushforward i).obj I.toSheafOfModules))
     (hquot : ∀ (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i]
-      [IsIntegral Z], Set.range i.base = Z₀ →
+      [AlgebraicGeometry.IsIntegral Z], Set.range i.base = Z₀ →
       ∀ (J : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
         J.toSheafOfModules.IsQuasicoherent →
         SheafOfModules.supp (cokernel ((Scheme.Modules.pushforward i).map J.ι)) ⊂ Z₀)
     (hone : ∀ (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i]
-      [IsIntegral Z], Set.range i.base = Z₀ →
+      [AlgebraicGeometry.IsIntegral Z], Set.range i.base = Z₀ →
       ∃ (I₀ : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
         I₀.toSheafOfModules.IsQuasicoherent ∧
         P ((Scheme.Modules.pushforward i).obj I₀.toSheafOfModules))
-    (G : X.Modules) (hG : G.IsCoherent) (hPG : P G) :
-    ∀ F : X.Modules, F.IsCoherent → SheafOfModules.supp F ⊆ Z₀ → P F := by
+    (G : X.Modules) (hG : (Root.SheafOfModules.IsCoherent G)) (hPG : P G) :
+    ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → SheafOfModules.supp F ⊆ Z₀ → P F := by
   refine ConfinedDevissage.property_of_irreducible_support_of_topIdeals P hsplit hirr hexact hproper
     (fun Z i _ _ hrange I hI => ?_) G hG hPG
   obtain ⟨I₀, hI₀, hPI₀⟩ := hone Z i hrange

@@ -32,15 +32,17 @@ finite locally free covers of `AlgebraicGeometry.Stack.finiteCoverCategory`: for
 * [Stacks Project, Tag 02ZI](https://stacks.math.columbia.edu/tag/02ZI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
 
 namespace FiniteCover
 
@@ -48,7 +50,7 @@ namespace FiniteCover
 identification of its two base objects with `U`. -/
 theorem Hom.f_eq_of_fibreHom {P Q : FiniteCover B S hS d} {U : BigFppfOver B S hS}
     (hP : P.U = U) (hQ : Q.U = U) (φ : P ⟶ Q)
-    (hφ : Functor.FibreHom (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d))
+    (hφ : CategoryTheory.Functor.FibreHom (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d))
       P Q hP hQ φ) :
     φ.f = eqToHom hP ≫ eqToHom hQ.symm := by
   have := hφ
@@ -83,15 +85,15 @@ theorem isom_isSheaf_finiteCoverProjection {U : BigFppfOver B S hS}
     (Vij : I → I → BigFppfOver B S hS)
     (pr₁ : ∀ i j, Vij i j ⟶ V i) (pr₂ : ∀ i j, Vij i j ⟶ V j)
     (hVij : ∀ i j, IsPullback (pr₁ i j) (pr₂ i j) (f i) (f j))
-    (xr : ∀ i, Functor.Restriction (finiteCoverProjection (B := B) (S := S) (hS := hS)
+    (xr : ∀ i, CategoryTheory.Functor.Restriction (finiteCoverProjection (B := B) (S := S) (hS := hS)
       (d := d)) (f i) P hP)
-    (yr : ∀ i, Functor.Restriction (finiteCoverProjection (B := B) (S := S) (hS := hS)
+    (yr : ∀ i, CategoryTheory.Functor.Restriction (finiteCoverProjection (B := B) (S := S) (hS := hS)
       (d := d)) (f i) Q hQ)
-    (xrij : ∀ i j, Functor.Restriction (finiteCoverProjection (B := B) (S := S) (hS := hS)
+    (xrij : ∀ i j, CategoryTheory.Functor.Restriction (finiteCoverProjection (B := B) (S := S) (hS := hS)
       (d := d)) (pr₁ i j ≫ f i) P hP)
-    (yrij : ∀ i j, Functor.Restriction (finiteCoverProjection (B := B) (S := S) (hS := hS)
+    (yrij : ∀ i j, CategoryTheory.Functor.Restriction (finiteCoverProjection (B := B) (S := S) (hS := hS)
       (d := d)) (pr₁ i j ≫ f i) Q hQ) :
-    Functor.IsomIsSheafFor (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d))
+    CategoryTheory.Functor.IsomIsSheafFor (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d))
       P Q hP hQ V f Vij pr₁ pr₂ hVij xr yr xrij yrij := by
   intro φ hφ hiso hcompat
   have hP' : P.U = U := hP
@@ -102,20 +104,20 @@ theorem isom_isSheaf_finiteCoverProjection {U : BigFppfOver B S hS}
   let t i := (xr i).pt
   let ν i := (xr i).hom
   let μ i := φ i ≫ (yr i).hom
-  let c i j := Functor.Restriction.compTo (finiteCoverProjection (B := B) (S := S) (hS := hS)
+  let c i j := CategoryTheory.Functor.Restriction.compTo (finiteCoverProjection (B := B) (S := S) (hS := hS)
     (d := d)) (pr₁ i j) (f i) rfl (xr i) (xrij i j)
-  let e i j := Functor.Restriction.compTo (finiteCoverProjection (B := B) (S := S) (hS := hS)
+  let e i j := CategoryTheory.Functor.Restriction.compTo (finiteCoverProjection (B := B) (S := S) (hS := hS)
     (d := d)) (pr₂ i j) (f j) (hVij i j).w (xr j) (xrij i j)
   have hν (i j : I) : c i j ≫ ν i = e i j ≫ ν j := by
     dsimp only [c, e, ν]
-    rw [Functor.Restriction.compTo_hom, Functor.Restriction.compTo_hom]
+    rw [CategoryTheory.Functor.Restriction.compTo_hom, CategoryTheory.Functor.Restriction.compTo_hom]
   have hμ (i j : I) : c i j ≫ μ i = e i j ≫ μ j := by
     obtain ⟨γ, -, hγi, hγj⟩ := hcompat i j
     change γ ≫ _ = c i j ≫ φ i at hγi
     change γ ≫ _ = e i j ≫ φ j at hγj
     dsimp only [μ]
-    rw [← Category.assoc, ← hγi, Category.assoc, Functor.Restriction.compTo_hom,
-      ← Category.assoc, ← hγj, Category.assoc, Functor.Restriction.compTo_hom]
+    rw [← Category.assoc, ← hγi, Category.assoc, CategoryTheory.Functor.Restriction.compTo_hom,
+      ← Category.assoc, ← hγj, Category.assoc, CategoryTheory.Functor.Restriction.compTo_hom]
   have hνf (i : I) : (ν i).f = eqToHom (hxpt i) ≫ f i ≫ eqToHom hP'.symm := by
     have := (xr i).isHomLift_hom
     exact CategoryTheory.IsHomLift.fac'
@@ -127,10 +129,10 @@ theorem isom_isSheaf_finiteCoverProjection {U : BigFppfOver B S hS}
     exact IsPullback.of_vert_isIso ⟨by simp [hνf]⟩
   have hcf (i j : I) : (c i j).f =
       eqToHom (hxptij i j) ≫ pr₁ i j ≫ eqToHom (hxpt i).symm :=
-    Functor.Restriction.compTo_map _ (pr₁ i j) (f i) rfl (xr i) (xrij i j)
+    CategoryTheory.Functor.Restriction.compTo_map _ (pr₁ i j) (f i) rfl (xr i) (xrij i j)
   have hef (i j : I) : (e i j).f =
       eqToHom (hxptij i j) ≫ pr₂ i j ≫ eqToHom (hxpt j).symm :=
-    Functor.Restriction.compTo_map _ (pr₂ i j) (f j) (hVij i j).w (xr j) (xrij i j)
+    CategoryTheory.Functor.Restriction.compTo_map _ (pr₂ i j) (f j) (hVij i j).w (xr j) (xrij i j)
   have sq (i j : I) : IsPullback (c i j).f (e i j).f (ν i).f (ν j).f := by
     rw [hcf i j, hef i j, hνf, hνf]
     exact (hVij i j).of_iso (eqToIso (hxptij i j).symm) (eqToIso (hxpt i).symm)
@@ -179,9 +181,9 @@ theorem isom_isSheaf_finiteCoverProjection {U : BigFppfOver B S hS}
       (d := d)).isStronglyCartesian_homLift g.f g
     exact Functor.IsStronglyCartesian.isIso_of_base_isIso
       (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)) g.f g
-  have hgfibre : Functor.FibreHom (finiteCoverProjection (B := B) (S := S) (hS := hS)
+  have hgfibre : CategoryTheory.Functor.FibreHom (finiteCoverProjection (B := B) (S := S) (hS := hS)
       (d := d)) P Q hP hQ g := by
-    refine Functor.fibreHom_of_isHomLift_id hP hQ ?_
+    refine CategoryTheory.Functor.fibreHom_of_isHomLift_id hP hQ ?_
     refine CategoryTheory.IsHomLift.of_fac'
       (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)) (𝟙 U) g hP' hQ' ?_
     exact hfU.trans (Category.id_comp _).symm
@@ -197,17 +199,17 @@ localized sites are sheaves.** For every object `W` of the big fppf site and obj
 of the fibre of `ℋ_d` over `W`, the presheaf `Mor(x, y)` on the site over `W` is a sheaf. -/
 theorem isMorSheaf_finiteCoverProjection :
     letI : (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).IsFibered :=
-      Functor.IsFiberedInGroupoids.isFibered
+      CategoryTheory.Functor.IsFiberedInGroupoids.isFibered
         (isFiberedInGroupoids_finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d))
     ∀ (W : BigFppfOver B S hS)
       (x y : (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).Fiber W),
-      Functor.IsMorSheaf (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d))
+      CategoryTheory.Functor.IsMorSheaf (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d))
         (BigFppfOver.topology B S hS) W x y := by
   let : (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).IsFibered :=
-    Functor.IsFiberedInGroupoids.isFibered
+    CategoryTheory.Functor.IsFiberedInGroupoids.isFibered
       (isFiberedInGroupoids_finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d))
   exact fun W x y =>
-    Functor.isMorSheaf_of_isomIsSheaf
+    CategoryTheory.Functor.isMorSheaf_of_isomIsSheaf
       (isFiberedInGroupoids_finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d))
       (fun a b ha hb _ V g hg Vij pr₁ pr₂ hVij ar br arij brij =>
         isom_isSheaf_finiteCoverProjection a b ha hb V g hg Vij pr₁ pr₂ hVij ar br arij brij)
@@ -216,3 +218,4 @@ theorem isMorSheaf_finiteCoverProjection :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

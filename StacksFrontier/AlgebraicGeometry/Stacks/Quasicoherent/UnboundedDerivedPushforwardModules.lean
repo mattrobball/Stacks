@@ -44,9 +44,10 @@ because that category is essentially small
 * [Stacks Project, Tag 08BJ](https://stacks.math.columbia.edu/tag/08BJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u w
 
@@ -100,3 +101,4 @@ def fppfModulesDerivedPushforwardObjIsoOfIsKInjective
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

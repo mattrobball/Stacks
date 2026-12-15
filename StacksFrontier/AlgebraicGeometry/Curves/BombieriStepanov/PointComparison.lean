@@ -62,7 +62,7 @@ theorem finite_fieldValuedPoints {k : Type u} [Field k] [Finite k] {X : Scheme.{
 
 section Residue
 
-variable {M : Scheme.{u}} [IsIntegral M] {A : Type u} [CommRing A]
+variable {M : Scheme.{u}} [AlgebraicGeometry.IsIntegral M] {A : Type u} [CommRing A]
   [Algebra A M.functionField] [IsFractionRing A M.functionField]
 
 /-- A homomorphism with kernel `P` factors through the residue field at the place of `P`. -/
@@ -90,7 +90,7 @@ end Residue
 
 /-- Points over a field determine the residue map: two residue embeddings at equal points that
 are heterogeneously equal agree on the image of `A`. -/
-theorem residueEmbeddings_apply_eq_of_heq {k : Type u} [Field k] {X : Scheme.{u}} [IsIntegral X]
+theorem residueEmbeddings_apply_eq_of_heq {k : Type u} [Field k] {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     (f : X ⟶ Spec (.of k)) (K : Type u) [Field K] [Algebra k K]
     {A : Type u} [CommRing A] [Algebra A X.functionField]
     {x x' : X} (h : x = x') (σ : Stacks.EtaleCohomology.residueEmbeddings f K x)
@@ -129,7 +129,7 @@ private theorem finrank_eq_of_natCard_eq {k : Type u} [Field k] [Fintype k] {K :
 /-- A homomorphism `ψ : A → Ω` all of whose values are fixed by `z ↦ z ^ Q`, only finitely many
 elements of `Ω` being so, has nonzero kernel: otherwise `A`, and with it the function field of the
 curve, would be finite, while a uniformizer at a place has valuation `1`. -/
-private theorem ker_ne_bot_of_forall_pow_eq_self {X : Scheme.{u}} [IsIntegral X]
+private theorem ker_ne_bot_of_forall_pow_eq_self {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X]
     (hdvr : ∀ x : X, coheight x = 1 → IsDiscreteValuationRing (X.presheaf.stalk x))
     {A : Type u} [CommRing A] [IsDedekindDomain A] [Algebra A X.functionField]
@@ -159,11 +159,11 @@ open Stacks.EtaleCohomology in
 place `x` of `X` whose local ring is the localization of `A` at that kernel, induces a
 `k`-embedding of the residue field `κ(x)` into the fixed subfield `K` of `Ω`, recovering `ψ`. -/
 private theorem exists_residueEmbeddings_apply_eq {k : Type u} [Field k] {X : Scheme.{u}}
-    [IsIntegral X] [IsLocallyNoetherian X] (p : X ⟶ Spec (.of k)) {A : Type u} [CommRing A]
+    [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] (p : X ⟶ Spec (.of k)) {A : Type u} [CommRing A]
     [IsDedekindDomain A]
     [Algebra k A] [Algebra A X.functionField] [IsFractionRing A X.functionField]
     (hkA : ∀ c : k, algebraMap A X.functionField (algebraMap k A c) =
-      (fieldToStalk p (genericPoint X)).hom c)
+      (AlgebraicGeometry.fieldToStalk p (genericPoint X)).hom c)
     {Ω : Type u} [Field Ω] {ι₀ : k →+* Ω} {Q : ℕ} (K : Subfield Ω) (hι₀K : ∀ c, ι₀ c ∈ K)
     (hmemK : ∀ z, z ∈ K ↔ z ^ Q = z) (ψ : PointsOver A ι₀) (hψ : ∀ a, ψ.val a ^ Q = ψ.val a)
     [(RingHom.ker ψ.val).IsMaximal] {x : X}
@@ -184,7 +184,7 @@ private theorem exists_residueEmbeddings_apply_eq {k : Type u} [Field k] {X : Sc
     exact hψ a
   refine ⟨⟨CommRingCat.ofHom (ψb.codRestrict K hval), ?_⟩, hψb⟩
   ext c
-  change ψb (IsLocalRing.residue _ ((fieldToStalk p x).hom c)) = ι₀ c
+  change ψb (IsLocalRing.residue _ ((AlgebraicGeometry.fieldToStalk p x).hom c)) = ι₀ c
   rw [← toStalk_algebraMap p hkA x (forall_exists_algebraMap_eq hx), hψb]
   exact congrArg (fun F : k →+* Ω => F c) ψ.property
 
@@ -194,12 +194,12 @@ with discrete valuation rings at its places and a Dedekind domain `A` of finite 
 with fraction field `R(X)`, the homomorphisms `ψ : A → Ω` over `ι₀` whose values are fixed by
 `z ↦ z ^ Q` inject into the `K`-valued points of `X`, `K` being the fixed subfield of `Ω`. -/
 private theorem exists_injective_fieldValuedPoints {k : Type u} [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) [IsLocallyNoetherian X] [IsProper p] [IsCurve k p]
+    (p : X ⟶ Spec (.of k)) [IsLocallyNoetherian X] [IsProper p] [AlgebraicGeometry.IsCurve k p]
     (hdvr : ∀ x : X, coheight x = 1 → IsDiscreteValuationRing (X.presheaf.stalk x))
     {A : Type u} [CommRing A] [IsDedekindDomain A] [Algebra k A]
     [Algebra A X.functionField] [IsFractionRing A X.functionField]
     (hkA : ∀ c : k, algebraMap A X.functionField (algebraMap k A c) =
-      (fieldToStalk p (genericPoint X)).hom c)
+      (AlgebraicGeometry.fieldToStalk p (genericPoint X)).hom c)
     {Ω : Type u} [Field Ω] (ι₀ : k →+* Ω) {Q : ℕ} (hQ1 : 1 < Q) (K : Subfield Ω)
     (hι₀K : ∀ c, ι₀ c ∈ K) (hmemK : ∀ z, z ∈ K ↔ z ^ Q = z) :
     letI : Algebra k K := (ι₀.codRestrict K hι₀K).toAlgebra
@@ -214,7 +214,7 @@ private theorem exists_injective_fieldValuedPoints {k : Type u} [Field k] {X : S
   -- a place of `X`, hence `R(X)` is infinite
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace p
   obtain ⟨x₀, -, hx₀⟩ := (isClosed_univ (X := X)).exists_closed_singleton Set.univ_nonempty
-  set P₀ : CurvePlace X := ⟨x₀, coheight_eq_one_of_isCurve k p hx₀⟩
+  set P₀ : CurvePlace X := ⟨x₀, AlgebraicGeometry.coheight_eq_one_of_isCurve k p hx₀⟩
   have hplace : ∀ ψ ∈ T, ∃ x : CurvePlace X, ∀ f : X.functionField,
       (∃ s : X.presheaf.stalk x.val, algebraMap _ X.functionField s = f) ↔
         ∃ a t : A, t ∉ RingHom.ker ψ.val ∧ f = algebraMap A X.functionField a *
@@ -252,12 +252,12 @@ over `k` with fraction field `R(X)`, the homomorphisms `ψ : A → Ω` over `k` 
 algebraically closed field with `ψ ^ (q ^ m) = ψ` number at most `#X(𝔽_{q^m})`. -/
 theorem ncard_frobFixed_le {k : Type u} [Field k] [Fintype k] (pr : ℕ) [Fact pr.Prime]
     [CharP k pr] {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsLocallyNoetherian X] [IsProper p]
-    [IsCurve k p]
+    [AlgebraicGeometry.IsCurve k p]
     (hdvr : ∀ x : X, coheight x = 1 → IsDiscreteValuationRing (X.presheaf.stalk x))
     {A : Type u} [CommRing A] [IsDedekindDomain A] [Algebra k A]
     [Algebra A X.functionField] [IsFractionRing A X.functionField]
     (hkA : ∀ c : k, algebraMap A X.functionField (algebraMap k A c) =
-      (fieldToStalk p (genericPoint X)).hom c)
+      (AlgebraicGeometry.fieldToStalk p (genericPoint X)).hom c)
     {Ω : Type u} [Field Ω] [IsAlgClosed Ω] (ι₀ : k →+* Ω) {m : ℕ} (hm : m ≠ 0) (N : ℕ)
     (hN : ∀ (K : Type u) [Field K] [Algebra k K] [Finite K], Module.finrank k K = m →
       Nat.card (fieldValuedPoints p K) = N) :

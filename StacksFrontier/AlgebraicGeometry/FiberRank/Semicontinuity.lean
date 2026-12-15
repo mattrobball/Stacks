@@ -60,13 +60,15 @@ spellings of a stalk's module structure are definitionally but not syntactically
 * [Stacks Project, Tag 056J](https://stacks.math.columbia.edu/tag/056J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 section Semicontinuity
 
@@ -104,7 +106,7 @@ theorem exists_isOpen_forall_fiberRank_le {X : Scheme.{u}} (F : X.Modules) [F.Is
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := X.presheaf) F.val x
   let : Module.Free A M := hfree x
-  let : Module.Finite A M := _root_.SheafOfModules.finite_stalk X.sheaf F x
+  let : Module.Finite A M := SheafOfModules.finite_stalk X.sheaf F x
   let : IsLocalRing A := X.isLocalRing x
   let I := Module.Free.ChooseBasisIndex A M
   let b : Module.Basis I A M := Module.Free.chooseBasis A M
@@ -183,7 +185,7 @@ theorem fiberRank_eq_of_specializes {X : Scheme.{u}} (F : X.Modules) [F.IsFinite
   have hloc := Stacks.ModuleStalkSpecialization.isLocalizedModule_atPrime_stalkSpecializes F h
   let : Module.Free (ToType (X.presheaf.stalk x)) (ToType (F.presheaf.stalk x)) := hfree x
   let : Module.Finite (ToType (X.presheaf.stalk x)) (ToType (F.presheaf.stalk x)) :=
-    _root_.SheafOfModules.finite_stalk X.sheaf F x
+    SheafOfModules.finite_stalk X.sheaf F x
   let I := Module.Free.ChooseBasisIndex (ToType (X.presheaf.stalk x))
     (ToType (F.presheaf.stalk x))
   let b := Module.Free.chooseBasis (ToType (X.presheaf.stalk x)) (ToType (F.presheaf.stalk x))
@@ -221,7 +223,7 @@ theorem mem_supp_iff_fiberRank_ne_zero {X : Scheme.{u}} (F : X.Modules) [F.IsFin
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := X.presheaf) F.val x
   let : Module.Free A M := hfree
-  let : Module.Finite A M := _root_.SheafOfModules.finite_stalk X.sheaf F x
+  let : Module.Finite A M := SheafOfModules.finite_stalk X.sheaf F x
   let : IsLocalRing A := X.isLocalRing x
   let I := Module.Free.ChooseBasisIndex A M
   let b : Module.Basis I A M := Module.Free.chooseBasis A M
@@ -295,3 +297,4 @@ end LocallyConstant
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

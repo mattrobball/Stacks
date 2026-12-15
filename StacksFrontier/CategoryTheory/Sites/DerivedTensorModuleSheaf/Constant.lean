@@ -42,7 +42,7 @@ modules.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CochainComplex.KFlatBifunctor
+open CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe w v u
 
@@ -175,7 +175,7 @@ theorem nonempty_homology_constantSheaf_tensor_iso (P P' : CochainComplex (Modul
   let T : (c.mapHomologicalComplex (ComplexShape.up ℤ)).obj (P ⊗ P') ≅
       (c.mapHomologicalComplex (ComplexShape.up ℤ)).obj P ⊗
         (c.mapHomologicalComplex (ComplexShape.up ℤ)).obj P' :=
-    Functor.mapBifunctorTotalIso (curriedTensor _) (curriedTensor _) c c c
+    CategoryTheory.Functor.mapBifunctorTotalIso (curriedTensor _) (curriedTensor _) c c c
       (fun M N => (Functor.Monoidal.μIso c M N).symm)
       (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ)
       (fun f N => by simp) (fun M _ _ g => by simp) P P'
@@ -184,7 +184,7 @@ theorem nonempty_homology_constantSheaf_tensor_iso (P P' : CochainComplex (Modul
           (kFlat_of_isStrictlyLE _ b (hf P' hP'))) ≪≫
         DerivedCategory.Q.mapIso T.symm) ≪≫
     (DerivedCategory.homologyFunctorFactors _ n).app _ ≪≫
-    (c.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).app (P ⊗ P')⟩
+    ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso c (ComplexShape.up ℤ) n)).app (P ⊗ P')⟩
 
 /-! ### Bounded complexes of finitely generated modules over a Noetherian ring -/
 

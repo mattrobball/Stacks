@@ -98,15 +98,17 @@ clauses of the definition of an open substack (**Stacks 04YM**, part (1)).
 * [Stacks Project, Tag 0D5A](https://stacks.math.columbia.edu/tag/0D5A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 attribute [local implicit_reducible] AlgebraicGeometry.curvesProjectionOver
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w t
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -119,30 +121,30 @@ of sets identify the two presheaves: both are the presheaf of isomorphism classe
 the fibres. -/
 private def presheafIsoOfEquivalenceOver_ofBaseLocus
     {C : Type (u + 1)} [Category.{u} C] {D : Type t} [Category.{v} D] {p : D ⥤ C}
-    (hp : p.IsFiberedInGroupoids) (F G : Cᵒᵖ ⥤ Type u)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (F G : Cᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (G ⋙ typeToCat)).p) : F ≅ G := by
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) : F ≅ G := by
   letI : p.IsFibered := hp.isFibered
   refine NatIso.ofComponents (fun T =>
-    ((PresheafOfCategories.elementsIsoClassEquiv F eF T.unop).symm.trans
-      (PresheafOfCategories.elementsIsoClassEquiv G eG T.unop)).toIso) ?_
+    ((CategoryTheory.PresheafOfCategories.elementsIsoClassEquiv F eF T.unop).symm.trans
+      (CategoryTheory.PresheafOfCategories.elementsIsoClassEquiv G eG T.unop)).toIso) ?_
   intro T T' f
   ext a
-  let qF := PresheafOfCategories.elementsIsoClassEquiv F eF T.unop
-  let qF' := PresheafOfCategories.elementsIsoClassEquiv F eF T'.unop
-  let qG := PresheafOfCategories.elementsIsoClassEquiv G eG T.unop
-  let qG' := PresheafOfCategories.elementsIsoClassEquiv G eG T'.unop
+  let qF := CategoryTheory.PresheafOfCategories.elementsIsoClassEquiv F eF T.unop
+  let qF' := CategoryTheory.PresheafOfCategories.elementsIsoClassEquiv F eF T'.unop
+  let qG := CategoryTheory.PresheafOfCategories.elementsIsoClassEquiv G eG T.unop
+  let qG' := CategoryTheory.PresheafOfCategories.elementsIsoClassEquiv G eG T'.unop
   let c := qF.symm a
-  have hc : qF'.symm (F.map f a) = p.isoClassPresheaf.map f c := by
+  have hc : qF'.symm (F.map f a) = (CategoryTheory.Functor.isoClassPresheaf p).map f c := by
     apply qF'.injective
     rw [qF'.apply_symm_apply]
     simpa only [c, qF, qF', Quiver.Hom.op_unop, Equiv.apply_symm_apply] using
-      (PresheafOfCategories.elementsIsoClassEquiv_naturality hp F eF f.unop c).symm
+      (CategoryTheory.PresheafOfCategories.elementsIsoClassEquiv_naturality hp F eF f.unop c).symm
   change qG' (qF'.symm (F.map f a)) = G.map f (qG (qF.symm a))
   rw [hc]
-  exact PresheafOfCategories.elementsIsoClassEquiv_naturality hp G eG f.unop c
+  exact CategoryTheory.PresheafOfCategories.elementsIsoClassEquiv_naturality hp G eG f.unop c
 
 /-! ### The locus over a scheme-valued point of the stack -/
 
@@ -321,7 +323,7 @@ private theorem exists_prop_open_over
     (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒟.obj)
     (hy : y ⋙ 𝒟.p = Over.map U.hom) :
     ∃ V : BigFppfOver B U.left.obj U.left.property,
-      IsOpenImmersion (B.inclusion.map V.hom) ∧
+      AlgebraicGeometry.IsOpenImmersion (B.inclusion.map V.hom) ∧
       ∀ T : BigFppfOver B U.left.obj U.left.property,
         Pfam (E.inverse.obj (y.obj T)) ↔ Nonempty (T ⟶ V) := by
   classical
@@ -333,10 +335,10 @@ private theorem exists_prop_open_over
   let β := curveFamilyBaseIsoAt_ofBaseLocus B hZ 𝒟 E hE U y hy
   let j' : V ⟶ U := j ≫ β.hom
   let V' : BigFppfOver B U.left.obj U.left.property := Over.mk j'.left
-  have hj' : IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j') := by
-    change IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map (j ≫ β.hom))
+  have hj' : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j') := by
+    change AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map (j ≫ β.hom))
     rw [Functor.map_comp]
-    let : IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) := hj
+    let : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) := hj
     infer_instance
   exact ⟨V', hj', prop_y_iff_overFactor B hZ Pfam 𝒟 E hE U y hy W hWchar V j e he⟩
 
@@ -405,8 +407,8 @@ def curvesOpenSubstackOfBaseLocus
       let Q := propertyPresheaf.{u} (fun T => P (y.obj T)) (fun f => hpre (y.map f))
       let eQ := fullSubcategoryBaseChangePresheafEquivalence
         𝒳.val.val.p (Over.map U.hom) y hy P hpre
-      have hp : (TwoFibreProductOver.fst (Over.map U.hom)
-          (P.ι ⋙ 𝒳.val.val.p) 𝒳.val.val.p y P.ι).IsFiberedInGroupoids :=
+      have hp : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
+          (P.ι ⋙ 𝒳.val.val.p) 𝒳.val.val.p y P.ι)) :=
         StacksRepresentableCFG.isFiberedInGroupoids_of_equivalenceOver eQ
           (elementsProjection_isFiberedInSetoids Q).isFiberedInGroupoids
       let e : F ≅ Q := presheafIsoOfEquivalenceOver_ofBaseLocus hp F Q (Classical.choice heF) eQ
@@ -463,8 +465,8 @@ fppf site of `Spec(ℤ)`. -/
 def curvesFullSubcategoryFibered
     (Pfam : ObjectProperty (CurveFamily B hZ))
     (hPfam : ∀ {F G : CurveFamily B hZ}, (F ⟶ G) → Pfam G → Pfam F) :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
-  CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (Pfam.ι ⋙ curvesProjectionOver B hZ))
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (Pfam.ι ⋙ curvesProjectionOver B hZ))
     (fullSubcategory_isFiberedInGroupoids (curvesProjectionOver B hZ)
       (curvesFiberedCategory B hZ).isFiberedInGroupoids Pfam (fun a h => hPfam a h))
 
@@ -508,7 +510,7 @@ private theorem exists_prop_open_over_curves
     (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ)
     (hy : y ⋙ curvesProjectionOver B hZ = Over.map U.hom) :
     ∃ V : BigFppfOver B U.left.obj U.left.property,
-      IsOpenImmersion (B.inclusion.map V.hom) ∧
+      AlgebraicGeometry.IsOpenImmersion (B.inclusion.map V.hom) ∧
       ∀ T : BigFppfOver B U.left.obj U.left.property, Pfam (y.obj T) ↔ Nonempty (T ⟶ V) :=
   exists_prop_open_over B hZ Pfam hlocus (BasedCategory.ofFunctor (curvesProjectionOver B hZ))
     (CategoryTheory.Equivalence.refl) (Functor.id_comp _) U y hy
@@ -610,7 +612,7 @@ theorem lifts_curvesFullSubcategoryInclusion_iff
     (hPfam : ∀ {F G : CurveFamily B hZ}, (F ⟶ G) → Pfam G → Pfam F)
     (F : CurveFamily B hZ) :
     (∃ Y : (curvesFullSubcategoryFibered B hZ Pfam hPfam).based.obj,
-        (CatFiberedInGroupoids.homFunctor
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor
           (curvesFullSubcategoryInclusion B hZ Pfam hPfam)).obj Y = F) ↔
       Pfam F :=
   lifts_curvesFullSubcategory_iff B hZ Pfam F
@@ -663,3 +665,4 @@ theorem curvesFiberedOpenSubstackOfBaseLocus_property
 end AlgebraicGeometry
 
 end
+end Stacks

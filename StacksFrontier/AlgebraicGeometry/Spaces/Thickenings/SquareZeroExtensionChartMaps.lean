@@ -42,27 +42,29 @@ local because, composed with the local surjection `𝒜₁,ₓ ⟶ 𝒪_{X₁,x}
 * [Stacks Project, Tag 05ZT](https://stacks.math.columbia.edu/tag/05ZT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 section Map
 
 /-- Restricting a section along `eqToHom rfl` does nothing. -/
-private theorem presheaf_map_eqToHom_rfl_apply {X : Scheme.{u}} {U : X.Opens}
+private theorem presheaf_map_eqToHom_rfl_apply {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
     (a : X.presheaf.obj (op U)) : X.presheaf.map (eqToHom (rfl : U = U)).op a = a := by
   simp
 
-variable {X₁ X₂ : Scheme.{u}} (A₁ : TopCat.Sheaf CommRingCat.{u} X₁) (π₁ : A₁ ⟶ X₁.sheaf)
+variable {X₁ X₂ : AlgebraicGeometry.Scheme.{u}} (A₁ : TopCat.Sheaf CommRingCat.{u} X₁) (π₁ : A₁ ⟶ X₁.sheaf)
   (hπ₁ : TopCat.Presheaf.IsLocallySurjective π₁.hom)
-  (hsq₁ : ∀ (V : (Opens X₁)ᵒᵖ) (a : A₁.presheaf.obj V), π₁.hom.app V a = 0 → a * a = 0)
+  (hsq₁ : ∀ (V : (AlgebraicGeometry.Scheme.Opens X₁)ᵒᵖ) (a : A₁.presheaf.obj V), π₁.hom.app V a = 0 → a * a = 0)
   (A₂ : TopCat.Sheaf CommRingCat.{u} X₂) (π₂ : A₂ ⟶ X₂.sheaf)
   (hπ₂ : TopCat.Presheaf.IsLocallySurjective π₂.hom)
-  (hsq₂ : ∀ (V : (Opens X₂)ᵒᵖ) (a : A₂.presheaf.obj V), π₂.hom.app V a = 0 → a * a = 0)
+  (hsq₂ : ∀ (V : (AlgebraicGeometry.Scheme.Opens X₂)ᵒᵖ) (a : A₂.presheaf.obj V), π₂.hom.app V a = 0 → a * a = 0)
   (f : X₁ ⟶ X₂) (c : A₂.presheaf ⟶ f.base _* A₁.presheaf)
   (hc : ∀ (O : X₂.Opens) (a : A₂.presheaf.obj (op O)),
     π₁.hom.app (op (f ⁻¹ᵁ O)) (c.app (op O) a) = f.app O (π₂.hom.app (op O) a))
@@ -85,18 +87,18 @@ theorem thickenedShMap_stalkMap_comp (x : X₁) :
       (A₂.presheaf.germ O (f x) hxO a)) =
     f.stalkMap x (sheafStalkMap A₂ π₂ (f x) (A₂.presheaf.germ O (f x) hxO a))
   refine (congrArg (sheafStalkMap A₁ π₁ x)
-    (PresheafedSpace.stalkMap_germ_apply (thickenedShMap A₁ A₂ f c).hom O x hxO a)).trans ?_
+    (AlgebraicGeometry.PresheafedSpace.stalkMap_germ_apply (thickenedShMap A₁ A₂ f c).hom O x hxO a)).trans ?_
   refine (TopCat.Presheaf.stalkFunctor_map_germ_apply _ _ _ _ _).trans ?_
   refine Eq.trans ?_ (congrArg (f.stalkMap x)
     (TopCat.Presheaf.stalkFunctor_map_germ_apply _ _ _ _ _)).symm
-  refine Eq.trans ?_ (Scheme.Hom.germ_stalkMap_apply f O x hxO _).symm
+  refine Eq.trans ?_ (AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply f O x hxO _).symm
   exact congrArg _ (hc O a)
 
 /-- The morphism `(X₁, 𝒜₁) ⟶ (X₂, 𝒜₂)` of sheafed spaces over `f` given by a map `c` of
 sheaves of rings `𝒜₂ ⟶ f_*𝒜₁`. -/
 def thickenedMap : thickenedLocallyRingedSpace A₁ π₁ hπ₁ hsq₁ ⟶
     thickenedLocallyRingedSpace A₂ π₂ hπ₂ hsq₂ :=
-  LocallyRingedSpace.homMk (thickenedShMap A₁ A₂ f c) fun x ↦ by
+  AlgebraicGeometry.LocallyRingedSpace.homMk (thickenedShMap A₁ A₂ f c) fun x ↦ by
     let : IsLocalRing ((TopCat.Presheaf.stalkFunctor CommRingCat (f x)).obj A₂.obj) :=
       isLocalRing_stalk_of_squareZero A₂ π₂ hπ₂ hsq₂ (f x)
     let : IsLocalRing ((TopCat.Presheaf.stalkFunctor CommRingCat (f x)).obj X₂.sheaf.obj) :=
@@ -115,7 +117,7 @@ end Map
 
 section RealizedMap
 
-variable {X₁ X₂ T₁ T₂ : Scheme.{u}} {g₁ : X₁ ⟶ T₁} {g₂ : X₂ ⟶ T₂}
+variable {X₁ X₂ T₁ T₂ : AlgebraicGeometry.Scheme.{u}} {g₁ : X₁ ⟶ T₁} {g₂ : X₂ ⟶ T₂}
   (E₁ : Stacks.Thickenings.SquareZeroExtension g₁) (E₂ : Stacks.Thickenings.SquareZeroExtension g₂)
   (f : X₁ ⟶ X₂) (c : E₂.A.presheaf ⟶ f.base _* E₁.A.presheaf)
   (hc : ∀ (O : X₂.Opens) (a : E₂.A.presheaf.obj (op O)),
@@ -124,7 +126,7 @@ variable {X₁ X₂ T₁ T₂ : Scheme.{u}} {g₁ : X₁ ⟶ T₁} {g₂ : X₂ 
 /-- **The morphism of realized thickenings over `f : X₁ ⟶ X₂`** given by a map `c : 𝒜₂ ⟶ f_*𝒜₁`
 lifting `f♯`: it is the identity of `f` on spaces and `c` on sections. -/
 def realizedMap : realizedScheme E₁ ⟶ realizedScheme E₂ :=
-  Scheme.Hom.mk (thickenedMap E₁.A E₁.π E₁.locallySurjective_π
+  AlgebraicGeometry.Scheme.Hom.mk (thickenedMap E₁.A E₁.π E₁.locallySurjective_π
     (squareZeroExtension_mul_self_eq_zero E₁) E₂.A E₂.π E₂.locallySurjective_π
     (squareZeroExtension_mul_self_eq_zero E₂) f c hc)
 
@@ -136,7 +138,7 @@ theorem realizedMap_app (O : (realizedScheme E₂).Opens) :
 /-- `realizedMap` is a morphism of thickenings over `f`. -/
 theorem realizedInclusion_comp_realizedMap :
     realizedInclusion E₁ ≫ realizedMap E₁ E₂ f c hc = f ≫ realizedInclusion E₂ :=
-  Scheme.Hom.ext rfl fun O ↦ by
+  AlgebraicGeometry.Scheme.Hom.ext rfl fun O ↦ by
     ext a
     exact (presheaf_map_eqToHom_rfl_apply _).trans (hc O a)
 
@@ -144,7 +146,7 @@ end RealizedMap
 
 section RealizedMapTo
 
-variable {X₁ T₁ Z : Scheme.{u}} {g₁ : X₁ ⟶ T₁} (E₁ : Stacks.Thickenings.SquareZeroExtension g₁)
+variable {X₁ T₁ Z : AlgebraicGeometry.Scheme.{u}} {g₁ : X₁ ⟶ T₁} (E₁ : Stacks.Thickenings.SquareZeroExtension g₁)
   (f : X₁ ⟶ Z) (c : Z.presheaf ⟶ f.base _* E₁.A.presheaf)
   (hc : ∀ (O : Z.Opens) (a : Z.presheaf.obj (op O)),
     E₁.π.hom.app (op (f ⁻¹ᵁ O)) (c.app (op O) a) = f.app O a)
@@ -164,15 +166,15 @@ theorem realizedShMapTo_stalkMap_comp (x : X₁) :
   change sheafStalkMap E₁.A E₁.π x ((realizedShMapTo E₁ f c).hom.stalkMap x
       (Z.presheaf.germ O (f x) hxO a)) = f.stalkMap x (Z.presheaf.germ O (f x) hxO a)
   refine (congrArg (sheafStalkMap E₁.A E₁.π x)
-    (PresheafedSpace.stalkMap_germ_apply (realizedShMapTo E₁ f c).hom O x hxO a)).trans ?_
+    (AlgebraicGeometry.PresheafedSpace.stalkMap_germ_apply (realizedShMapTo E₁ f c).hom O x hxO a)).trans ?_
   refine (TopCat.Presheaf.stalkFunctor_map_germ_apply _ _ _ _ _).trans ?_
-  refine Eq.trans ?_ (Scheme.Hom.germ_stalkMap_apply f O x hxO _).symm
+  refine Eq.trans ?_ (AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply f O x hxO _).symm
   exact congrArg _ (hc O a)
 
 /-- **The morphism from a realized thickening to a scheme `Z`** extending `f : X₁ ⟶ Z`, given by
 a map `c : 𝒪_Z ⟶ f_*𝒜₁` lifting `f♯`: it is `f` on spaces and `c` on sections. -/
 def realizedMapTo : realizedScheme E₁ ⟶ Z :=
-  Scheme.Hom.mk (LocallyRingedSpace.homMk (realizedShMapTo E₁ f c) fun x ↦ by
+  AlgebraicGeometry.Scheme.Hom.mk (AlgebraicGeometry.LocallyRingedSpace.homMk (realizedShMapTo E₁ f c) fun x ↦ by
     let : IsLocalRing ((TopCat.Presheaf.stalkFunctor CommRingCat x).obj E₁.A.obj) :=
       isLocalRing_stalk_of_squareZero E₁.A E₁.π E₁.locallySurjective_π
         (squareZeroExtension_mul_self_eq_zero E₁) x
@@ -193,7 +195,7 @@ theorem realizedMapTo_app (O : Z.Opens) : (realizedMapTo E₁ f c hc).app O = c.
 
 /-- `realizedMapTo` extends `f`. -/
 theorem realizedInclusion_comp_realizedMapTo : realizedInclusion E₁ ≫ realizedMapTo E₁ f c hc = f :=
-  Scheme.Hom.ext rfl fun O ↦ by
+  AlgebraicGeometry.Scheme.Hom.ext rfl fun O ↦ by
     ext a
     exact (presheaf_map_eqToHom_rfl_apply _).trans (hc O a)
 
@@ -202,8 +204,9 @@ end RealizedMapTo
 end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The morphism of schemes underlying the restriction `V|_{g⁻¹O} ⟶ U|_O` of a morphism of étale
@@ -218,8 +221,9 @@ theorem toScheme_map_chartOpensRestrict {U V : SmallEtale B S hS F} (g : V ⟶ U
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.SquareZeroExtension
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
 variable {U V : SmallEtale B S hS X.obj} (g : V ⟶ U)
 
@@ -260,3 +264,4 @@ theorem chartInclusion_comp_chartRealizedSchemeMap :
 end AlgebraicGeometry.Space.SquareZeroExtension
 
 end
+end Stacks

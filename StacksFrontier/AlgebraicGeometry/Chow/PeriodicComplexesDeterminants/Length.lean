@@ -27,7 +27,9 @@ length is finite. Neither commutativity nor locality of the ring is needed.
 
 @[expose] public section
 
+namespace Stacks
 namespace Module
+open scoped _root_.Module
 
 variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
 
@@ -41,3 +43,4 @@ lemma length_eq_twice_image_length (φ : M →ₗ[R] M) (hφ : Function.Exact φ
     (by rw [LinearMap.exact_iff]; simp), ← hφ.linearMap_ker_eq, two_mul]
 
 end Module
+end Stacks

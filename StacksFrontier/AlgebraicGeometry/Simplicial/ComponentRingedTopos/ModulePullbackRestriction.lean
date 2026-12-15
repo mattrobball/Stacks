@@ -27,9 +27,10 @@ along the restriction functor of sheaves of sets, the scalars being compared alo
 * [Stacks Project, Tag 09WG](https://stacks.math.columbia.edu/tag/09WG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback
 
 universe u
@@ -64,3 +65,4 @@ noncomputable def componentModulePullbackRestrictionIso :
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

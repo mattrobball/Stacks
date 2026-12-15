@@ -62,9 +62,9 @@ theorem pow_card_pow_residueField [Fintype k] (x : X) {ν : ℕ} (hν : p.residu
   rw [pow_mul, hdeg, ← hcard]
   exact FiniteField.pow_card_pow m c
 
-variable [IsIntegral X] [IsLocallyNoetherian X]
+variable [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
   (hdvr : ∀ x : X, coheight x = 1 → IsDiscreteValuationRing (X.presheaf.stalk x))
-  [IsProper p] [IsCurve k p]
+  [IsProper p] [AlgebraicGeometry.IsCurve k p]
 
 include hdvr in
 /-- **The Bombieri–Stepanov bound on a proper curve over a finite field.** Let `P₀` be a closed
@@ -74,7 +74,7 @@ than `P₀` whose degrees divide `ν` has `∑_{x ∈ S} deg x + 1 ≤ q ^ ν + 
 theorem exists_sum_curveDeg_add_one_le [Fintype k] (pr : ℕ) [Fact pr.Prime] [CharP k pr]
     (P₀ : CurvePlace X) (hcl : IsClosed ({P₀.val} : Set X)) (hP₀ : curveDeg k p P₀ = 1)
     (hsurj : Function.Surjective fun c : k =>
-      IsLocalRing.residue (X.presheaf.stalk P₀.val) ((fieldToStalk p P₀.val).hom c)) :
+      IsLocalRing.residue (X.presheaf.stalk P₀.val) ((AlgebraicGeometry.fieldToStalk p P₀.val).hom c)) :
     ∃ γ : ℕ, ∀ e ν : ℕ, Fintype.card k ^ ν = pr ^ e * pr ^ e → γ ^ 2 + 3 * γ + 1 < pr ^ e →
       ∀ S : Finset (CurvePlace X), P₀ ∉ S → (∀ P ∈ S, curveDeg k p P ∣ ν) →
         ∑ P ∈ S, curveDeg k p P + 1 ≤ pr ^ e * pr ^ e + (2 * γ + 1) * pr ^ e := by

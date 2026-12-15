@@ -35,15 +35,17 @@ the scheme realising the pullback is the restriction of the realising scheme to 
 
 noncomputable section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry.DescentData
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 section Trivial
 
-variable {S S' : Scheme.{u}} (h : S' ⟶ S)
+variable {S S' : AlgebraicGeometry.Scheme.{u}} (h : S' ⟶ S)
 
 /-- The pullback of a descent datum relative to `𝟙 S` along the square expressing `h` as a
 base change of `𝟙 S` is the trivial descent datum of `S' ×_S U`. -/
@@ -69,7 +71,7 @@ end Trivial
 
 section Squares
 
-variable {S S' X X' : Scheme.{u}}
+variable {S S' X X' : AlgebraicGeometry.Scheme.{u}}
 
 /-- The pullback functor of the square with vertical arrows `𝟙 S` and `a'` whose horizontal
 arrow is the composite `f ≫ a`. -/
@@ -92,7 +94,7 @@ end Squares
 
 section Square
 
-variable {S S' X X' : Scheme.{u}} {a : X ⟶ S} {a' : X' ⟶ S'} {h : S' ⟶ S} {f : X' ⟶ X}
+variable {S S' X X' : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S} {a' : X' ⟶ S'} {h : S' ⟶ S} {f : X' ⟶ X}
   {comm : f ≫ a = a' ≫ h} (P : PullbackFunctor a a' h f comm)
 
 include comm in
@@ -137,3 +139,4 @@ theorem isEffective_pullback {D : DescentData (fun _ : Unit ↦ a)} (hD : D.IsEf
 end Square
 
 end AlgebraicGeometry.DescentData
+end Stacks

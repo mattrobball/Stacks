@@ -104,7 +104,7 @@ many irreducible components, the `𝒪_X`-module of meromorphic functions is the
 the generic points of the irreducible components, of the structure sheaves of the local schemes
 there, pushed forward to `X`. -/
 @[stacks 02OW "generic-point direct sum"]
-theorem meromorphicFunctions_iso_coproduct_genericPointStalks (X : Scheme.{u}) [IsReduced X]
+theorem meromorphicFunctions_iso_coproduct_genericPointStalks (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hfinite : GenericPointProduct.FiniteComponentsOnCompactOpens X) :
     Nonempty (meromorphicFunctions X ≅
       ∐ fun η : genericPoints X ↦ genericPointStalkModule X η) :=
@@ -129,7 +129,7 @@ theorem meromorphicFunctions_iso_coproduct_of_noEmbeddedPoints (X : Scheme.{u})
 
 /-- Stacks Tag 02OW, label `generic-point direct sum`, in the binder order of the statement and
 with every auxiliary constant replaced by its own defining expression. -/
-example (X : Scheme.{u}) [IsReduced X]
+example (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hfinite : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
     Nonempty ((SheafOfModules.restrictScalars
         ((sheafCompose (Opens.grothendieckTopology X)

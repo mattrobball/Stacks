@@ -21,12 +21,13 @@ shows that a quasi-coherent `𝒪_X`-module placed in degree zero is bounded bel
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
-open StacksDraft.DerivedModel (modelHomologyFunctorIso modelSingleFunctorIso)
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits RingedSpaceModuleAdjunction
+open _root_.Stacks.StacksDraft.DerivedModel (modelHomologyFunctorIso modelSingleFunctorIso)
 open Stacks.AlgebraicGeometry.HyperplaneTwistSequence
 open Stacks.Cohomology.FormalFunctions (cohomologyDeltaFunctor cohomologyDeltaFunctor_functor)
 
@@ -73,3 +74,4 @@ theorem isZero_firstCohomology_dualizingTwist_of_isDualizingRingModule
 end AlgebraicGeometry.BlowUpDualizing
 
 end
+end Stacks

@@ -15,10 +15,11 @@ and the `I`-adic completion of `R` with `R ⧸ I` Noetherian and `I` finitely ge
 Noetherian and `I R^∧`-adically complete (`completion_noetherian`, Stacks 05GH).
 -/
 
+namespace Stacks
 @[expose] public section
 
 
-open AdicCompletion
+open _root_.AdicCompletion
 
 /-- **Leading-form finiteness: the Noetherian core of Stacks 05GH.**
 
@@ -351,3 +352,4 @@ theorem completion_noetherian
     exact completion_quot_noetherian R I h1 h2
 
 end
+end Stacks

@@ -133,7 +133,7 @@ namespace SimplexCategory
 /-- A right inverse of the underlying map of a morphism of `SimplexCategory` is automatically
 monotone, hence a morphism: two elements of the source with distinct images are separated the same
 way round as their images. -/
-def sectionHom {x y : SimplexCategory} (p : x ⟶ y) (g : Fin (y.len + 1) → Fin (x.len + 1))
+def _root_.Stacks.SimplexCategory.sectionHom {x y : SimplexCategory} (p : x ⟶ y) (g : Fin (y.len + 1) → Fin (x.len + 1))
     (hg : ∀ j, p.toOrderHom (g j) = j) : y ⟶ x :=
   mkHom
     { toFun := g
@@ -148,7 +148,7 @@ def sectionHom {x y : SimplexCategory} (p : x ⟶ y) (g : Fin (y.len + 1) → Fi
 /-- **An epimorphism of `SimplexCategory` is determined by its sections.** If every section of an
 epimorphism `p` is also a section of `q`, then `q = p`: a surjection has, through any prescribed
 element of its source, a section passing through that element. -/
-theorem eq_of_forall_section {x y : SimplexCategory} (p q : x ⟶ y) [Epi p]
+theorem _root_.Stacks.SimplexCategory.eq_of_forall_section {x y : SimplexCategory} (p q : x ⟶ y) [Epi p]
     (h : ∀ s : y ⟶ x, s ≫ p = 𝟙 y → s ≫ q = 𝟙 y) : q = p := by
   have hsurj : Function.Surjective p.toOrderHom := epi_iff_surjective.1 ‹Epi p›
   choose r hr using hsurj
@@ -162,17 +162,17 @@ theorem eq_of_forall_section {x y : SimplexCategory} (p q : x ⟶ y) [Epi p]
       rw [hgdef, Function.update_self]
     · rw [hgdef, Function.update_of_ne hj]
       exact hr j
-  have hfac : sectionHom p g hg ≫ q = 𝟙 y :=
+  have hfac : Stacks.SimplexCategory.sectionHom p g hg ≫ q = 𝟙 y :=
     h _ (Hom.ext _ _ (OrderHom.ext _ _ (funext hg)))
   have hid := congr_toOrderHom_apply hfac (p.toOrderHom a)
   rw [comp_toOrderHom, id_toOrderHom] at hid
-  simp only [OrderHom.comp_coe, Function.comp_apply, sectionHom, mkHom, Hom.toOrderHom_mk,
+  simp only [OrderHom.comp_coe, Function.comp_apply, Stacks.SimplexCategory.sectionHom, mkHom, Hom.toOrderHom_mk,
     OrderHom.coe_mk, hgdef, Function.update_self, OrderHom.id_coe, id_eq] at hid
   exact hid
 
 /-- Every epimorphism of `SimplexCategory` has a section, `SimplexCategory` being a split-epi
 category. -/
-theorem exists_comp_eq_id_of_epi {x y : SimplexCategory} (p : x ⟶ y) [Epi p] :
+theorem _root_.Stacks.SimplexCategory.exists_comp_eq_id_of_epi {x y : SimplexCategory} (p : x ⟶ y) [Epi p] :
     ∃ s : y ⟶ x, s ≫ p = 𝟙 y :=
   have := isSplitEpi_of_epi p
   ⟨section_ p, IsSplitEpi.id p⟩
@@ -186,25 +186,25 @@ variable {D : Type u} [Category.{v} D] {𝒜 : Type} (g : 𝒜 → FormalCoprodu
 /-- The explicit coproduct of a family of formal coproducts indexed by a type in the lowest
 universe: its index type is the sigma type of the index types. Mathlib's `FormalCoproduct.cofan`
 asks for an index type in the index universe of the formal coproducts. -/
-def cofanOfType : Cofan g :=
+def _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.cofanOfType : Cofan g :=
   Cofan.mk ⟨(a : 𝒜) × (g a).I, fun p ↦ (g p.1).obj p.2⟩
     fun a ↦ ⟨fun k ↦ ⟨a, k⟩, fun k ↦ 𝟙 ((g a).obj k)⟩
 
 /-- The index map of the coprojection of `cofanOfType g` at `a` sends `k` to `⟨a, k⟩`. -/
-@[simp] theorem cofanOfType_inj_f (a : 𝒜) (k : (g a).I) :
-    ((cofanOfType g).inj a).f k = ⟨a, k⟩ := rfl
+@[simp] theorem _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.cofanOfType_inj_f (a : 𝒜) (k : (g a).I) :
+    ((Stacks.CategoryTheory.Limits.FormalCoproduct.cofanOfType g).inj a).f k = ⟨a, k⟩ := rfl
 
 /-- The component morphisms of the coprojection of `cofanOfType g` at `a` are identities. -/
-@[simp] theorem cofanOfType_inj_φ (a : 𝒜) (k : (g a).I) :
-    ((cofanOfType g).inj a).φ k = 𝟙 ((g a).obj k) := rfl
+@[simp] theorem _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.cofanOfType_inj_φ (a : 𝒜) (k : (g a).I) :
+    ((Stacks.CategoryTheory.Limits.FormalCoproduct.cofanOfType g).inj a).φ k = 𝟙 ((g a).obj k) := rfl
 
 /-- Equal morphisms of formal coproducts have equal index maps. -/
-private theorem congr_f_apply {X Y : FormalCoproduct.{w} D} {f g : X ⟶ Y} (h : f = g) (k : X.I) :
+private theorem _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.congr_f_apply {X Y : FormalCoproduct.{w} D} {f g : X ⟶ Y} (h : f = g) (k : X.I) :
     f.f k = g.f k :=
   congrArg (fun r ↦ Hom.f r k) h
 
 /-- `cofanOfType` is a coproduct. -/
-def isColimitCofanOfType : IsColimit (cofanOfType g) := by
+def _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.isColimitCofanOfType : IsColimit (Stacks.CategoryTheory.Limits.FormalCoproduct.cofanOfType g) := by
   refine Cofan.IsColimit.mk _
     (fun t ↦ ⟨fun p ↦ (t.inj p.1).f p.2, fun p ↦ (t.inj p.1).φ p.2⟩) ?_ ?_
   · intro t j
@@ -224,34 +224,34 @@ variable [HasCoproduct g]
 
 /-- Mathlib's chosen coproduct of a `Type`-indexed family of formal coproducts agrees with the
 explicit one. -/
-noncomputable def coproductIsoCofanOfTypePt : ∐ g ≅ (cofanOfType g).pt :=
-  colimit.isoColimitCocone ⟨_, isColimitCofanOfType g⟩
+noncomputable def _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.coproductIsoCofanOfTypePt : ∐ g ≅ (Stacks.CategoryTheory.Limits.FormalCoproduct.cofanOfType g).pt :=
+  colimit.isoColimitCocone ⟨_, Stacks.CategoryTheory.Limits.FormalCoproduct.isColimitCofanOfType g⟩
 
 /-- The coprojection `Sigma.ι g a` followed by `coproductIsoCofanOfTypePt g` is the coprojection
 of `cofanOfType g` at `a`. -/
-@[reassoc] theorem ι_comp_coproductIsoCofanOfTypePt (a : 𝒜) :
-    Sigma.ι g a ≫ (coproductIsoCofanOfTypePt g).hom = (cofanOfType g).inj a :=
+@[reassoc] theorem _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.ι_comp_coproductIsoCofanOfTypePt (a : 𝒜) :
+    Sigma.ι g a ≫ (Stacks.CategoryTheory.Limits.FormalCoproduct.coproductIsoCofanOfTypePt g).hom = (Stacks.CategoryTheory.Limits.FormalCoproduct.cofanOfType g).inj a :=
   colimit.isoColimitCocone_ι_hom _ _
 
 /-- **Every index of a coproduct of formal coproducts is an index of one of the summands.** -/
-theorem exists_eq_ι_f (z : (∐ g).I) : ∃ (a : 𝒜) (k : (g a).I), (Sigma.ι g a).f k = z := by
+theorem _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.exists_eq_ι_f (z : (∐ g).I) : ∃ (a : 𝒜) (k : (g a).I), (Sigma.ι g a).f k = z := by
   have hinv : ∀ y : (∐ g).I,
-      (coproductIsoCofanOfTypePt g).inv.f ((coproductIsoCofanOfTypePt g).hom.f y) = y :=
-    fun y ↦ congr_f_apply (coproductIsoCofanOfTypePt g).hom_inv_id y
+      (Stacks.CategoryTheory.Limits.FormalCoproduct.coproductIsoCofanOfTypePt g).inv.f ((Stacks.CategoryTheory.Limits.FormalCoproduct.coproductIsoCofanOfTypePt g).hom.f y) = y :=
+    fun y ↦ Stacks.CategoryTheory.Limits.FormalCoproduct.congr_f_apply (Stacks.CategoryTheory.Limits.FormalCoproduct.coproductIsoCofanOfTypePt g).hom_inv_id y
   have hι : ∀ (a : 𝒜) (k : (g a).I),
-      (coproductIsoCofanOfTypePt g).inv.f ⟨a, k⟩ = (Sigma.ι g a).f k := by
+      (Stacks.CategoryTheory.Limits.FormalCoproduct.coproductIsoCofanOfTypePt g).inv.f ⟨a, k⟩ = (Sigma.ι g a).f k := by
     intro a k
-    have h : (coproductIsoCofanOfTypePt g).hom.f ((Sigma.ι g a).f k) = ⟨a, k⟩ :=
-      congr_f_apply (ι_comp_coproductIsoCofanOfTypePt g a) k
+    have h : (Stacks.CategoryTheory.Limits.FormalCoproduct.coproductIsoCofanOfTypePt g).hom.f ((Sigma.ι g a).f k) = ⟨a, k⟩ :=
+      Stacks.CategoryTheory.Limits.FormalCoproduct.congr_f_apply (Stacks.CategoryTheory.Limits.FormalCoproduct.ι_comp_coproductIsoCofanOfTypePt g a) k
     rw [← h, hinv]
   exact ⟨_, _, (hι _ _).symm.trans (hinv z)⟩
 
 /-- The inverse index map of `coproductIsoCofanOfTypePt` is injective. -/
-theorem injective_coproductIsoCofanOfTypePt_inv_f :
-    Function.Injective (coproductIsoCofanOfTypePt g).inv.f := by
+theorem _root_.Stacks.CategoryTheory.Limits.FormalCoproduct.injective_coproductIsoCofanOfTypePt_inv_f :
+    Function.Injective (Stacks.CategoryTheory.Limits.FormalCoproduct.coproductIsoCofanOfTypePt g).inv.f := by
   intro a b hab
-  have h : ∀ y, (coproductIsoCofanOfTypePt g).hom.f ((coproductIsoCofanOfTypePt g).inv.f y) = y :=
-    fun y ↦ congr_f_apply (coproductIsoCofanOfTypePt g).inv_hom_id y
+  have h : ∀ y, (Stacks.CategoryTheory.Limits.FormalCoproduct.coproductIsoCofanOfTypePt g).hom.f ((Stacks.CategoryTheory.Limits.FormalCoproduct.coproductIsoCofanOfTypePt g).inv.f y) = y :=
+    fun y ↦ Stacks.CategoryTheory.Limits.FormalCoproduct.congr_f_apply (Stacks.CategoryTheory.Limits.FormalCoproduct.coproductIsoCofanOfTypePt g).inv_hom_id y
   rw [← h a, ← h b, hab]
 
 end Coproduct
@@ -269,13 +269,13 @@ section Any
 variable {A : Type u} [Category.{v} A]
 
 /-- The identity epimorphism, as an index. -/
-abbrev EpiOut.id (M : ℕ) (x : SimplexCategory.Truncated M) : EpiOut M x.obj :=
+abbrev _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.id (M : ℕ) (x : SimplexCategory.Truncated M) : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M x.obj :=
   ⟨x, 𝟙 x.obj, inferInstance⟩
 
 /-- In the `0`-truncated simplex category the only epimorphism out of an object is its
 identity. -/
-instance uniqueEpiOutZero (x : SimplexCategory.Truncated 0) : Unique (EpiOut 0 x.obj) where
-  default := EpiOut.id 0 x
+instance _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.uniqueEpiOutZero (x : SimplexCategory.Truncated 0) : Unique (Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut 0 x.obj) where
+  default := Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.id 0 x
   uniq j := by
     obtain ⟨t, p, hp⟩ := j
     obtain rfl : t = x := by
@@ -284,13 +284,13 @@ instance uniqueEpiOutZero (x : SimplexCategory.Truncated 0) : Unique (EpiOut 0 x
       have h2 := x.property
       omega
     have hpi : p = 𝟙 _ := SimplexCategory.eq_id_of_epi p
-    simp only [EpiOut.id, hpi]
+    simp only [Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.id, hpi]
     rfl
 
 /-- If an epimorphism `e` out of `x` composed with an index out of its target is the identity
 index, then `e` is a split monomorphism, hence a monomorphism. -/
-theorem mono_of_comp_eq_epiOutId {x z : SimplexCategory.Truncated M} (e : x.obj ⟶ z.obj)
-    [Epi e] (η : EpiOut M z.obj) (h : EpiOut.comp e η = EpiOut.id M x) : Mono e := by
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.mono_of_comp_eq_epiOutId {x z : SimplexCategory.Truncated M} (e : x.obj ⟶ z.obj)
+    [Epi e] (η : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M z.obj) (h : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.comp e η = Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.id M x) : Mono e := by
   obtain ⟨t, p, hp⟩ := η
   obtain rfl : t = x := congrArg Sigma.fst h
   have h2 : (⟨t, ⟨e ≫ p, epi_comp _ _⟩⟩ : (y : SimplexCategory.Truncated M) ×
@@ -305,7 +305,7 @@ being the object itself. This is the base case of the induction of
 [Stacks, Tag 0DAV](https://stacks.math.columbia.edu/tag/0DAV), where the source observes it as an
 instance of [Stacks, Tag 0DAU](https://stacks.math.columbia.edu/tag/0DAU): the colimit condition is
 indexed by the epimorphisms out of `⦋0⦌`, of which there is only the identity. -/
-def splittingOfZero (Y : SimplicialObject.Truncated A 0) : Splitting Y where
+def _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.splittingOfZero (Y : SimplicialObject.Truncated A 0) : Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting Y where
   N x := Y.obj (op x)
   ι _ := 𝟙 _
   isColimit x := by
@@ -326,16 +326,16 @@ def splittingOfZero (Y : SimplicialObject.Truncated A 0) : Splitting Y where
 
 namespace Splitting
 
-variable {Y : SimplicialObject.Truncated A M} (S : Splitting Y)
+variable {Y : SimplicialObject.Truncated A M} (S : Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting Y)
 
 /-- A nondegenerate part read into its own degree along the identity is its inclusion. -/
-theorem incl_id (x : SimplexCategory.Truncated M) : S.incl x (𝟙 x.obj) = S.ι x := by
-  simp only [incl]
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.incl_id (x : SimplexCategory.Truncated M) : S.incl x (𝟙 x.obj) = S.ι x := by
+  simp only [Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.incl]
   rw [show (ObjectProperty.homMk (𝟙 x.obj) : x ⟶ x) = 𝟙 x from rfl, op_id,
     CategoryTheory.Functor.map_id, Category.comp_id]
 
 /-- The summand at the identity index is the inclusion of the nondegenerate part. -/
-theorem inj_epiOutId (x : SimplexCategory.Truncated M) : S.inj (EpiOut.id M x) = S.ι x :=
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.inj_epiOutId (x : SimplexCategory.Truncated M) : S.inj (Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.id M x) = S.ι x :=
   S.incl_id x
 
 end Splitting
@@ -345,67 +345,67 @@ end Any
 namespace Splitting
 
 variable {D : Type u} [Category.{v} D]
-  {Y : SimplicialObject.Truncated (FormalCoproduct.{w} D) M} (S : Splitting Y)
+  {Y : SimplicialObject.Truncated (FormalCoproduct.{w} D) M} (S : Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting Y)
 
 /-- The coproduct of the nondegenerate parts along the epimorphisms out of `x`, with its
 tautological index type. -/
-def slotObj (x : SimplexCategory.Truncated M) : FormalCoproduct.{w} D :=
-  ⟨(η : EpiOut M x.obj) × (S.N η.target).I, fun p ↦ (S.N p.1.target).obj p.2⟩
+def _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.slotObj (x : SimplexCategory.Truncated M) : FormalCoproduct.{w} D :=
+  ⟨(η : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M x.obj) × (S.N η.target).I, fun p ↦ (S.N p.1.target).obj p.2⟩
 
 /-- The identification of `Y_x` with the coproduct of the nondegenerate parts along the
 epimorphisms out of `x`, in the direction that computes indices. -/
-noncomputable def toSlot (x : SimplexCategory.Truncated M) : Y.obj (op x) ⟶ S.slotObj x :=
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.toSlot (x : SimplexCategory.Truncated M) : Y.obj (op x) ⟶ S.slotObj x :=
   Cofan.IsColimit.desc (S.isColimit x) fun η ↦ ⟨fun k ↦ ⟨η, k⟩, fun _ ↦ 𝟙 _⟩
 
 /-- `toSlot x` sends the index `k` of the summand along `η` to `⟨η, k⟩`. -/
-theorem toSlot_inj_f (x : SimplexCategory.Truncated M) (η : EpiOut M x.obj)
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.toSlot_inj_f (x : SimplexCategory.Truncated M) (η : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M x.obj)
     (k : (S.N η.target).I) : (S.toSlot x).f ((S.inj η).f k) = ⟨η, k⟩ :=
-  congr_f_apply (Cofan.IsColimit.fac (S.isColimit x) _ η) k
+  Stacks.CategoryTheory.Limits.FormalCoproduct.congr_f_apply (Cofan.IsColimit.fac (S.isColimit x) _ η) k
 
 /-- The epimorphism out of `x` in whose summand a given index of `Y_x` lies. -/
-noncomputable def slot (x : SimplexCategory.Truncated M) (z : (Y.obj (op x)).I) :
-    EpiOut M x.obj := ((S.toSlot x).f z).1
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.slot (x : SimplexCategory.Truncated M) (z : (Y.obj (op x)).I) :
+    Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M x.obj := ((S.toSlot x).f z).1
 
 /-- The index inside its own summand of a given index of `Y_x`. -/
-noncomputable def slotIndex (x : SimplexCategory.Truncated M) (z : (Y.obj (op x)).I) :
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.slotIndex (x : SimplexCategory.Truncated M) (z : (Y.obj (op x)).I) :
     (S.N (S.slot x z).target).I := ((S.toSlot x).f z).2
 
 /-- **The summand inclusions of a splitting have pairwise disjoint images on indices and are
 injective.** -/
-theorem eq_of_inj_f_eq {x : SimplexCategory.Truncated M} {η η' : EpiOut M x.obj}
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.eq_of_inj_f_eq {x : SimplexCategory.Truncated M} {η η' : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M x.obj}
     {k : (S.N η.target).I} {k' : (S.N η'.target).I} (h : (S.inj η).f k = (S.inj η').f k') :
-    (⟨η, k⟩ : (η : EpiOut M x.obj) × (S.N η.target).I) = ⟨η', k'⟩ := by
+    (⟨η, k⟩ : (η : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M x.obj) × (S.N η.target).I) = ⟨η', k'⟩ := by
   rw [← S.toSlot_inj_f x η k, ← S.toSlot_inj_f x η' k', h]
 
 /-- **A degeneracy of `Y` acts on indices by precomposition of slots.** No surjectivity of the
 summand inclusions on indices is needed: both sides are morphisms out of `Y_z`, so the colimit
 condition compares them. -/
-theorem toSlot_map_f {x z : SimplexCategory.Truncated M} (e : x.obj ⟶ z.obj) [Epi e]
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.toSlot_map_f {x z : SimplexCategory.Truncated M} (e : x.obj ⟶ z.obj) [Epi e]
     (ζ : (Y.obj (op z)).I) :
     (S.toSlot x).f ((Y.map (ObjectProperty.homMk e).op).f ζ)
-      = ⟨EpiOut.comp e (S.slot z ζ), S.slotIndex z ζ⟩ := by
+      = ⟨Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.comp e (S.slot z ζ), S.slotIndex z ζ⟩ := by
   have key : Y.map (ObjectProperty.homMk e).op ≫ S.toSlot x
-      = S.toSlot z ≫ (⟨fun p ↦ ⟨EpiOut.comp e p.1, p.2⟩, fun _ ↦ 𝟙 _⟩ :
+      = S.toSlot z ≫ (⟨fun p ↦ ⟨Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.comp e p.1, p.2⟩, fun _ ↦ 𝟙 _⟩ :
           S.slotObj z ⟶ S.slotObj x) := by
     refine Cofan.IsColimit.hom_ext (S.isColimit z) _ _ fun η ↦ ?_
     change S.inj η ≫ Y.map (ObjectProperty.homMk e).op ≫ S.toSlot x
         = S.inj η ≫ S.toSlot z ≫ _
     have hl : S.inj η ≫ Y.map (ObjectProperty.homMk e).op ≫ S.toSlot x
-        = (⟨fun k ↦ ⟨EpiOut.comp e η, k⟩, fun _ ↦ 𝟙 _⟩ : S.N η.target ⟶ S.slotObj x) := by
-      rw [← Category.assoc, inj, S.incl_comp_map e η.target η.hom]
-      exact Cofan.IsColimit.fac (S.isColimit x) _ (EpiOut.comp e η)
+        = (⟨fun k ↦ ⟨Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.comp e η, k⟩, fun _ ↦ 𝟙 _⟩ : S.N η.target ⟶ S.slotObj x) := by
+      rw [← Category.assoc, Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.inj, S.incl_comp_map e η.target η.hom]
+      exact Cofan.IsColimit.fac (S.isColimit x) _ (Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.comp e η)
     have hr : S.inj η ≫ S.toSlot z
         = (⟨fun k ↦ ⟨η, k⟩, fun _ ↦ 𝟙 _⟩ : S.N η.target ⟶ S.slotObj z) :=
       Cofan.IsColimit.fac (S.isColimit z) _ η
     rw [hl, ← Category.assoc, hr]
     exact FormalCoproduct.hom_ext rfl fun _ ↦ rfl
-  exact congr_f_apply key ζ
+  exact Stacks.CategoryTheory.Limits.FormalCoproduct.congr_f_apply key ζ
 
 /-- **A simplicial operator can carry a nondegenerate index into the nondegenerate part only if it
 is a monomorphism.** If the `k`-th nondegenerate part read into degree `x` along `f` has its index
 in the nondegenerate summand of `Y_x`, then `f` is a monomorphism: the epimorphic half of the image
 factorization of `f` is forced to be a split monomorphism. -/
-theorem mono_of_incl_f_eq_ι_f {x k : SimplexCategory.Truncated M} (f : x.obj ⟶ k.obj)
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.mono_of_incl_f_eq_ι_f {x k : SimplexCategory.Truncated M} (f : x.obj ⟶ k.obj)
     {t : (S.N k).I} {i : (S.N x).I} (h : (S.incl k f).f t = (S.ι x).f i) : Mono f := by
   have hle : (image f).len ≤ M :=
     le_trans (SimplexCategory.len_le_of_epi (factorThruImage f)) x.property
@@ -414,25 +414,25 @@ theorem mono_of_incl_f_eq_ι_f {x k : SimplexCategory.Truncated M} (f : x.obj �
         (Y := (⟨image f, hle⟩ : SimplexCategory.Truncated M)) (factorThruImage f)).op
       = S.incl k f := by
     rw [S.incl_comp_map (y := ⟨image f, hle⟩) (factorThruImage f) k (image.ι f), hfac]
-  have hrhs : (S.toSlot x).f ((S.ι x).f i) = ⟨EpiOut.id M x, i⟩ := by
+  have hrhs : (S.toSlot x).f ((S.ι x).f i) = ⟨Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.id M x, i⟩ := by
     rw [← S.inj_epiOutId x, S.toSlot_inj_f]
   have heq : (S.toSlot x).f ((Y.map (ObjectProperty.homMk
         (Y := (⟨image f, hle⟩ : SimplexCategory.Truncated M)) (factorThruImage f)).op).f
-        ((S.incl k (image.ι f)).f t)) = ⟨EpiOut.id M x, i⟩ := by
+        ((S.incl k (image.ι f)).f t)) = ⟨Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.id M x, i⟩ := by
     rw [← hrhs, ← h, ← hcomp]
     rfl
   rw [S.toSlot_map_f (x := x) (z := ⟨image f, hle⟩)] at heq
-  have h2 : EpiOut.comp (factorThruImage f)
+  have h2 : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.comp (factorThruImage f)
       (S.slot (⟨image f, hle⟩ : SimplexCategory.Truncated M)
-        ((S.incl k (image.ι f)).f t)) = EpiOut.id M x := congrArg Sigma.fst heq
-  have : Mono (factorThruImage f) := mono_of_comp_eq_epiOutId _ _ h2
+        ((S.incl k (image.ι f)).f t)) = Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.id M x := congrArg Sigma.fst heq
+  have : Mono (factorThruImage f) := Stacks.CategoryTheory.SimplicialObject.Truncated.mono_of_comp_eq_epiOutId _ _ h2
   rw [← hfac]
   exact mono_comp _ _
 
 /-- One step of the uniqueness argument: if two summands of the degenerate part of degree `M + 1`
 have the same face family on indices, then along a section of the first index's epimorphism the
 second index's epimorphism becomes a monomorphism. -/
-theorem mono_comp_of_degenLeg_f_eq (j j' : EpiOut M ⦋M + 1⦌) {i : (S.N j.target).I}
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.mono_comp_of_degenLeg_f_eq (j j' : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M ⦋M + 1⦌) {i : (S.N j.target).I}
     {i' : (S.N j'.target).I}
     (key : ∀ (x : SimplexCategory.Truncated M) (m : x.obj ⟶ ⦋M + 1⦌),
       (S.incl j.target (m ≫ j.hom)).f i = (S.incl j'.target (m ≫ j'.hom)).f i')
@@ -444,13 +444,13 @@ theorem mono_comp_of_degenLeg_f_eq (j j' : EpiOut M ⦋M + 1⦌) {i : (S.N j.tar
 /-- **The face family of a summand of the degenerate part of degree `M + 1` determines that
 summand.** This is the uniqueness of the Eilenberg--Zilber decomposition, in the form the covering
 half of [Stacks, Tag 0DAV](https://stacks.math.columbia.edu/tag/0DAV) needs. -/
-theorem eq_of_degenLeg_f_eq (j j' : EpiOut M ⦋M + 1⦌) {i : (S.N j.target).I}
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.eq_of_degenLeg_f_eq (j j' : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M ⦋M + 1⦌) {i : (S.N j.target).I}
     {i' : (S.N j'.target).I}
     (key : ∀ (x : SimplexCategory.Truncated M) (m : x.obj ⟶ ⦋M + 1⦌),
       (S.incl j.target (m ≫ j.hom)).f i = (S.incl j'.target (m ≫ j'.hom)).f i') :
-    (⟨j, i⟩ : (jj : EpiOut M ⦋M + 1⦌) × (S.N jj.target).I) = ⟨j', i'⟩ := by
-  obtain ⟨s, hs⟩ := SimplexCategory.exists_comp_eq_id_of_epi j.hom
-  obtain ⟨s', hs'⟩ := SimplexCategory.exists_comp_eq_id_of_epi j'.hom
+    (⟨j, i⟩ : (jj : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M ⦋M + 1⦌) × (S.N jj.target).I) = ⟨j', i'⟩ := by
+  obtain ⟨s, hs⟩ := Stacks.SimplexCategory.exists_comp_eq_id_of_epi j.hom
+  obtain ⟨s', hs'⟩ := Stacks.SimplexCategory.exists_comp_eq_id_of_epi j'.hom
   have m1 : Mono (s ≫ j'.hom) := S.mono_comp_of_degenLeg_f_eq j j' key s hs
   have m2 : Mono (s' ≫ j.hom) :=
     S.mono_comp_of_degenLeg_f_eq j' j (fun x m ↦ (key x m).symm) s' hs'
@@ -461,13 +461,13 @@ theorem eq_of_degenLeg_f_eq (j j' : EpiOut M ⦋M + 1⦌) {i : (S.N j.target).I}
     · exact SimplexCategory.len_le_of_mono (s' ≫ p)
     · exact SimplexCategory.len_le_of_mono (s ≫ q)
   obtain rfl : q = p := by
-    refine SimplexCategory.eq_of_forall_section p q fun σ hσ ↦ ?_
+    refine Stacks.SimplexCategory.eq_of_forall_section p q fun σ hσ ↦ ?_
     have : Mono (σ ≫ q) := S.mono_comp_of_degenLeg_f_eq _ _ key σ hσ
     exact SimplexCategory.eq_id_of_mono (σ ≫ q)
   have hi : i = i' := by
     have h := key _ s
     rw [hs, S.incl_id] at h
-    have h2 : (S.inj (EpiOut.id M _)).f i = (S.inj (EpiOut.id M _)).f i' := by
+    have h2 : (S.inj (Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.id M _)).f i = (S.inj (Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut.id M _)).f i' := by
       rw [S.inj_epiOutId, h]
     have h3 := S.eq_of_inj_f_eq h2
     simpa only [Sigma.mk.injEq, heq_eq_eq, true_and] using h3
@@ -491,21 +491,21 @@ No description of the index type of the matching object is used, and none is ava
 matching object is an abstract pointwise right Kan extension here. Only the *functorial* direction
 is needed -- equal images have equal face families -- after which the splitting recovers the
 summand from its face family (`Splitting.eq_of_degenLeg_f_eq`). -/
-theorem degenToMatching_injective [HasCoproduct S.degenFamily] :
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.Splitting.degenToMatching_injective [HasCoproduct S.degenFamily] :
     Function.Injective S.degenToMatching.f := by
   intro z z' hz
-  obtain ⟨j, i, rfl⟩ := FormalCoproduct.exists_eq_ι_f S.degenFamily z
-  obtain ⟨j', i', rfl⟩ := FormalCoproduct.exists_eq_ι_f S.degenFamily z'
-  have hleg : ∀ (jj : EpiOut M ⦋M + 1⦌) (ii : (S.N jj.target).I)
+  obtain ⟨j, i, rfl⟩ := Stacks.CategoryTheory.Limits.FormalCoproduct.exists_eq_ι_f S.degenFamily z
+  obtain ⟨j', i', rfl⟩ := Stacks.CategoryTheory.Limits.FormalCoproduct.exists_eq_ι_f S.degenFamily z'
+  have hleg : ∀ (jj : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiOut M ⦋M + 1⦌) (ii : (S.N jj.target).I)
       (x : SimplexCategory.Truncated M) (m : x.obj ⟶ ⦋M + 1⦌),
-      (coskFace Y (𝟙 (matchingObj Y)) x m).f
+      (Stacks.CategoryTheory.SimplicialObject.Truncated.coskFace Y (𝟙 (Stacks.CategoryTheory.SimplicialObject.Truncated.matchingObj Y)) x m).f
           (S.degenToMatching.f ((Sigma.ι S.degenFamily jj).f ii))
         = (S.incl jj.target (m ≫ jj.hom)).f ii := by
     intro jj ii x m
-    have hc : Sigma.ι S.degenFamily jj ≫ S.degenToMatching ≫ coskFace Y (𝟙 (matchingObj Y)) x m
+    have hc : Sigma.ι S.degenFamily jj ≫ S.degenToMatching ≫ Stacks.CategoryTheory.SimplicialObject.Truncated.coskFace Y (𝟙 (Stacks.CategoryTheory.SimplicialObject.Truncated.matchingObj Y)) x m
         = S.incl jj.target (m ≫ jj.hom) := by
-      rw [comp_coskFace, Category.comp_id, comp_coskFace, S.coskFace_degenToMatching]
-    exact congr_f_apply hc ii
+      rw [Stacks.CategoryTheory.SimplicialObject.Truncated.comp_coskFace, Category.comp_id, Stacks.CategoryTheory.SimplicialObject.Truncated.comp_coskFace, S.coskFace_degenToMatching]
+    exact Stacks.CategoryTheory.Limits.FormalCoproduct.congr_f_apply hc ii
   have key : ∀ (x : SimplexCategory.Truncated M) (m : x.obj ⟶ ⦋M + 1⦌),
       (S.incl j.target (m ≫ j.hom)).f i = (S.incl j'.target (m ≫ j'.hom)).f i' := by
     intro x m
@@ -520,7 +520,7 @@ end CategoryTheory.SimplicialObject.Truncated
 
 namespace Stacks.CategoryTheory.Hypercovering
 
-open CategoryTheory.SimplicialObject.Truncated CategoryTheory.Limits.FormalCoproduct
+open _root_.CategoryTheory.SimplicialObject.Truncated _root_.CategoryTheory.Limits.FormalCoproduct
 
 variable {C : Type u} [Category.{v} C] [HasPullbacks C] {M : ℕ} {X : C}
 
@@ -548,16 +548,16 @@ theorem exists_isTruncatedHypercoveringOver_succ_of_splitting
       ∀ {U' : C}, U' ∈ B → ∀ b : U' ⟶ U,
         (fun {_} h ↦ Presieve.ofArrows A a h ∨ Presieve.singleton b h) ∈ J U)
     {Y : SimplicialObject.Truncated (FormalCoproduct.{w} (Over X)) M}
-    (hY : IsTruncatedHypercoveringOver.{w} J B M Y) (S : Splitting Y)
+    (hY : IsTruncatedHypercoveringOver.{w} J B M Y) (S : SimplicialObject.Truncated.Splitting Y)
     (hN : ∀ (x : SimplexCategory.Truncated M) (k : (S.N x).I), ((S.N x).obj k).left ∈ B) :
     ∃ Z : SimplicialObject.Truncated (FormalCoproduct.{w} (Over X)) (M + 1),
       (SimplicialObject.Truncated.trunc (FormalCoproduct.{w} (Over X)) (M + 1) M).obj Z = Y ∧
         IsTruncatedHypercoveringOver.{w} J B (M + 1) Z := by
-  set e := coproductIsoCofanOfTypePt S.degenFamily
+  set e := Limits.FormalCoproduct.coproductIsoCofanOfTypePt S.degenFamily
   obtain ⟨P, u, s', hPB, hu, hsu⟩ := exists_isCoveringOver_objects_in J B hcover hadjoin
-    (matchingObj Y) (cofanOfType S.degenFamily).pt (fun k ↦ hN _ _)
+    (SimplicialObject.Truncated.matchingObj Y) (Limits.FormalCoproduct.cofanOfType S.degenFamily).pt (fun k ↦ hN _ _)
     (e.inv ≫ S.degenToMatching)
-    (S.degenToMatching_injective.comp (injective_coproductIsoCofanOfTypePt_inv_f _))
+    (S.degenToMatching_injective.comp (Limits.FormalCoproduct.injective_coproductIsoCofanOfTypePt_inv_f _))
   refine ⟨_, CategoryTheory.SimplicialObject.Truncated.ExtensionData.trunc_extend _,
     isTruncatedHypercoveringOver_extend_splitting J B hY S u (e.hom ≫ s') ?_ hPB hu⟩
   rw [Category.assoc, hsu, ← Category.assoc, e.hom_inv_id, Category.id_comp]

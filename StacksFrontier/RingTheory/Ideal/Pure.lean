@@ -424,7 +424,7 @@ a common such `y`; (7) `I` localizes to `⊥` or to `⊤` at every prime; (8) th
 complement of `V(I)`; (9) `I` is the kernel of `R → (1 + I)⁻¹R`; (10) `R ⧸ I` is `R`-algebra
 isomorphic to a localization of `R`; (11) `R ⧸ I` is `R`-algebra isomorphic to `(1 + I)⁻¹R`. -/
 @[stacks 04PS]
-public theorem Ideal.pure_tfae {R : Type*} [CommRing R] (I : Ideal R) :
+public theorem _root_.Stacks.Ideal.pure_tfae {R : Type*} [CommRing R] (I : Ideal R) :
     List.TFAE
       [I.Pure,
        ∀ J : Ideal R, I ⊓ J = I * J,
@@ -451,12 +451,12 @@ end
 
 /-- An ideal `I` of a commutative ring `R` is *pure* when the quotient ring `R ⧸ I`
 is flat as an `R`-module. -/
-def Ideal.IsPure {R : Type*} [CommRing R] (I : Ideal R) : Prop :=
+def _root_.Stacks.Ideal.IsPure {R : Type*} [CommRing R] (I : Ideal R) : Prop :=
   Module.Flat R (R ⧸ I)
 
 /-- Unfolding lemma: `I` is pure exactly when `R ⧸ I` is a flat `R`-module. -/
-theorem Ideal.isPure_iff {R : Type*} [CommRing R] (I : Ideal R) :
-    Ideal.IsPure I ↔ Module.Flat R (R ⧸ I) :=
+theorem _root_.Stacks.Ideal.isPure_iff {R : Type*} [CommRing R] (I : Ideal R) :
+    Stacks.Ideal.IsPure I ↔ Module.Flat R (R ⧸ I) :=
   Iff.rfl
 
 end
@@ -465,27 +465,27 @@ end
 
 /-- An ideal `I` of a commutative ring `R` is *pure* if for every `x ∈ I`
 there exists `y ∈ I` with `x * y = x`. -/
-def Ideal.IsPure04PT {R : Type*} [CommRing R] (I : Ideal R) : Prop :=
+def _root_.Stacks.Ideal.IsPure04PT {R : Type*} [CommRing R] (I : Ideal R) : Prop :=
   ∀ x ∈ I, ∃ y ∈ I, x * y = x
 
 /-- If `x * y = x`, then `x * yⁿ = x` for all `n`. -/
-private lemma mul_pow_eq_self {R : Type*} [CommRing R] {x y : R} (h : x * y = x) :
+private lemma _root_.Stacks.mul_pow_eq_self {R : Type*} [CommRing R] {x y : R} (h : x * y = x) :
     ∀ n : ℕ, x * y ^ n = x
   | 0 => by simp
-  | n + 1 => by rw [pow_succ, ← mul_assoc, mul_pow_eq_self h n, h]
+  | n + 1 => by rw [pow_succ, ← mul_assoc, Stacks.mul_pow_eq_self h n, h]
 
 /-- If `I` is pure and `radical I ≤ radical J`, then `I ≤ J`. -/
-lemma Ideal.IsPure04PT.le_of_radical_le {R : Type*} [CommRing R]
-    {I J : Ideal R} (hI : Ideal.IsPure04PT I) (hrad : I.radical ≤ J.radical) :
+lemma _root_.Stacks.Ideal.IsPure04PT.le_of_radical_le {R : Type*} [CommRing R]
+    {I J : Ideal R} (hI : Stacks.Ideal.IsPure04PT I) (hrad : I.radical ≤ J.radical) :
     I ≤ J := by
   intro x hx
   obtain ⟨y, hyI, hxy⟩ := hI x hx
   obtain ⟨n, hyn⟩ := Ideal.mem_radical_iff.mp (hrad (Ideal.le_radical hyI))
-  simpa [mul_pow_eq_self hxy n] using J.mul_mem_left x hyn
+  simpa [Stacks.mul_pow_eq_self hxy n] using J.mul_mem_left x hyn
 
 /-- Pure ideals are determined by their vanishing locus. -/
-theorem Ideal.IsPure04PT.eq_of_zeroLocus_eq {R : Type*} [CommRing R]
-    {I J : Ideal R} (hI : Ideal.IsPure04PT I) (hJ : Ideal.IsPure04PT J)
+theorem _root_.Stacks.Ideal.IsPure04PT.eq_of_zeroLocus_eq {R : Type*} [CommRing R]
+    {I J : Ideal R} (hI : Stacks.Ideal.IsPure04PT I) (hJ : Stacks.Ideal.IsPure04PT J)
     (h : PrimeSpectrum.zeroLocus (I : Set R) = PrimeSpectrum.zeroLocus (J : Set R)) :
     I = J :=
   have hrad : I.radical = J.radical := by grind only [PrimeSpectrum.zeroLocus_eq_iff]
@@ -534,8 +534,8 @@ open PrimeSpectrum
 /-- (Well-defined, Stacks 04PU part 1) For a pure ideal `I`, the vanishing locus
 `V(I)` is closed under generalizations. (It is automatically closed, as the
 vanishing locus of any ideal: see `isClosed_zeroLocus`.) -/
-theorem isPure_zeroLocus_stableUnderGeneralization
-    {R : Type*} [CommRing R] (I : Ideal R) (hI : I.IsPure) :
+theorem _root_.Stacks.isPure_zeroLocus_stableUnderGeneralization
+    {R : Type*} [CommRing R] (I : Ideal R) (hI : (Stacks.Ideal.IsPure I)) :
     StableUnderGeneralization (zeroLocus (I : Set R)) := by
   -- `I.IsPure` is by definition `Module.Flat R (R ⧸ I)`; register it as an instance.
   have : Module.Flat R (R ⧸ I) := hI
@@ -593,9 +593,9 @@ forces, with `y ∈ I` (as `y = 1 - (1-y)` and `x ∈ I` lets us absorb), `x * y
 This is the standard unwinding of `IsTrivialRelation` for a single generator
 (Stacks 04PS, 00HK ⇒ (5)); the witness is `y := ∑ j, a 0 j * z j ∈ I` with
 `x * y = x`. -/
-theorem isPure_imp_isPure04PT
-    {R : Type*} [CommRing R] {I : Ideal R} (hI : I.IsPure) :
-    I.IsPure04PT := by
+theorem _root_.Stacks.isPure_imp_isPure04PT
+    {R : Type*} [CommRing R] {I : Ideal R} (hI : (Stacks.Ideal.IsPure I)) :
+    (Stacks.Ideal.IsPure04PT I) := by
   have : Module.Flat R (R ⧸ I) := hI
   intro x hx
   have hrel : ∑ i, ![x] i • ![Ideal.Quotient.mk I 1] i = 0 := by
@@ -627,9 +627,9 @@ trivial-relation data `a`, `m'` by setting `m' = mk ∘ (the z i)` rescaled by t
 idempotent, giving `∑ i, f i * a i j = 0`. Hence `IsTrivialRelation f (mk ∘ z)`,
 and flatness follows. (The multi-index strengthening of the criterion, 04PS (6),
 follows from (5) by the elementary product trick `1 - e = ∏ (1 - eᵢ)`.) -/
-theorem isPure04PT_imp_isPure
-    {R : Type*} [CommRing R] {I : Ideal R} (hI : I.IsPure04PT) :
-    I.IsPure := by
+theorem _root_.Stacks.isPure04PT_imp_isPure
+    {R : Type*} [CommRing R] {I : Ideal R} (hI : (Stacks.Ideal.IsPure04PT I)) :
+    (Stacks.Ideal.IsPure I) := by
   -- `I.IsPure` is definitionally `Module.Flat R (R ⧸ I)`.
   change Module.Flat R (R ⧸ I)
   -- `I.IsPure04PT` is definitionally `∀ x ∈ I, ∃ y ∈ I, x * y = x`.
@@ -670,18 +670,18 @@ INFORMAL PROOF. Convert both purity hypotheses to the equational criterion via
 `isPure_imp_isPure04PT` (Stacks 04PS), then apply the library reconstruction lemma
 `Ideal.IsPure04PT.eq_of_zeroLocus_eq`, which says that ideals satisfying the
 equational criterion are recovered from their vanishing locus. -/
-theorem isPure_injective_zeroLocus
-    {R : Type*} [CommRing R] {I J : Ideal R} (hI : I.IsPure) (hJ : J.IsPure)
+theorem _root_.Stacks.isPure_injective_zeroLocus
+    {R : Type*} [CommRing R] {I J : Ideal R} (hI : (Stacks.Ideal.IsPure I)) (hJ : (Stacks.Ideal.IsPure J))
     (h : zeroLocus (I : Set R) = zeroLocus (J : Set R)) : I = J :=
   -- This is a one-liner once the 04PS bridge `isPure_imp_isPure04PT` is in place.
-  Ideal.IsPure04PT.eq_of_zeroLocus_eq (isPure_imp_isPure04PT hI)
-    (isPure_imp_isPure04PT hJ) h
+  Stacks.Ideal.IsPure04PT.eq_of_zeroLocus_eq (Stacks.isPure_imp_isPure04PT hI)
+    (Stacks.isPure_imp_isPure04PT hJ) h
 
 /-- The candidate ideal for the surjectivity construction. Given a radical ideal
 `J = vanishingIdeal Z`, set `purifyIdeal J := { x | ∃ f ∈ J, x * f = x }`, i.e. the
 set of `x` that are "fixed" by some element of `J`. This is the ideal `I` of
 Stacks 04PU with `V(I) = V(J)` and `I` pure. -/
-def purifyIdeal {R : Type*} [CommRing R] (J : Ideal R) : Ideal R where
+def _root_.Stacks.purifyIdeal {R : Type*} [CommRing R] (J : Ideal R) : Ideal R where
   carrier := { x : R | ∃ f ∈ J, x * f = x }
   zero_mem' := ⟨0, J.zero_mem, by ring⟩
   add_mem' := by
@@ -698,8 +698,8 @@ def purifyIdeal {R : Type*} [CommRing R] (J : Ideal R) : Ideal R where
     exact ⟨f, hf, by rw [smul_eq_mul]; linear_combination r * haf⟩
 
 /-- `purifyIdeal J ⊆ J`: if `x * f = x` with `f ∈ J`, then `x = x * f ∈ J`. -/
-theorem purifyIdeal_le {R : Type*} [CommRing R] (J : Ideal R) :
-    purifyIdeal J ≤ J := by
+theorem _root_.Stacks.purifyIdeal_le {R : Type*} [CommRing R] (J : Ideal R) :
+    Stacks.purifyIdeal J ≤ J := by
   rintro x ⟨f, hf, hxf⟩
   -- `x = x * f` and `x * f ∈ J` (since `f ∈ J`), so `x ∈ J`.
   exact hxf ▸ J.mul_mem_left _ hf
@@ -726,9 +726,9 @@ LEAN ROUTE: `Ideal.radical_eq_sInf`, `Ideal.mem_sInf`/`Submodule.mem_sInf`;
 relate `p ∈ zeroLocus (purifyIdeal J)` to `Z` via `hZJ : zeroLocus J = Z` and
 `StableUnderGeneralization` of `Z` (`le_iff_specializes`). The specialization link
 `V(purifyIdeal J) ⊆ generalizations of V(J)` is the crux to formalize. -/
-theorem purifyIdeal_radical_ge {R : Type*} [CommRing R] (J : Ideal R)
+theorem _root_.Stacks.purifyIdeal_radical_ge {R : Type*} [CommRing R] (J : Ideal R)
     (hgen : StableUnderGeneralization (zeroLocus (J : Set R))) :
-    J ≤ (purifyIdeal J).radical := by
+    J ≤ (Stacks.purifyIdeal J).radical := by
   rw [Ideal.radical_eq_sInf]
   intro a haJ
   rw [Submodule.mem_sInf]
@@ -792,21 +792,21 @@ INFORMAL PROOF. Let `x ∈ purifyIdeal J`, so `∃ f ∈ J, x * f = x`. By induc
 applies and the exponent is positive): `y ∈ purifyIdeal J` (ideal, and `f^n ∈` it
 implies `f^{max n 1} = f^n · f^{...} ∈` it, or handle `n=0` via `x·1=x`) and
 `x * y = x * f ^ (max n 1) = x`. -/
-theorem purifyIdeal_isPure04PT_of_radical_le {R : Type*} [CommRing R] (J : Ideal R)
-    (hle : J ≤ (purifyIdeal J).radical) :
-    (purifyIdeal J).IsPure04PT := by
+theorem _root_.Stacks.purifyIdeal_isPure04PT_of_radical_le {R : Type*} [CommRing R] (J : Ideal R)
+    (hle : J ≤ (Stacks.purifyIdeal J).radical) :
+    (Stacks.Ideal.IsPure04PT (Stacks.purifyIdeal J)) := by
   intro x hx
   obtain ⟨f, hf, hxf⟩ := hx
   -- `f ∈ J ≤ radical (purifyIdeal J)`, so some power `f ^ n ∈ purifyIdeal J`.
-  have hfrad : f ∈ (purifyIdeal J).radical := hle hf
+  have hfrad : f ∈ (Stacks.purifyIdeal J).radical := hle hf
   rw [Ideal.mem_radical_iff] at hfrad
   obtain ⟨n, hfn⟩ := hfrad
   -- Witness `y := f ^ (max n 1)`.
   refine ⟨f ^ (max n 1), ?_, ?_⟩
   · -- `f ^ (max n 1) = f ^ n * f ^ (max n 1 - n) ∈ purifyIdeal J`.
     rw [← Nat.add_sub_cancel' (le_max_left n 1), pow_add]
-    exact (purifyIdeal J).mul_mem_right _ hfn
-  · exact mul_pow_eq_self hxf _
+    exact (Stacks.purifyIdeal J).mul_mem_right _ hfn
+  · exact Stacks.mul_pow_eq_self hxf _
 
 /-- (D) For a radical ideal `J = vanishingIdeal Z` whose vanishing locus `Z` is
 stable under generalization, the purified ideal has the same vanishing locus as `J`.
@@ -818,17 +818,17 @@ INFORMAL PROOF. Let `J := vanishingIdeal Z` (radical). From (B)
 `radical (purifyIdeal J) = J`, so
 `zeroLocus (purifyIdeal J) = zeroLocus (radical (purifyIdeal J)) = zeroLocus J = Z`
 (`PrimeSpectrum.zeroLocus_radical`, `hZJ`). -/
-theorem purifyIdeal_zeroLocus_eq {R : Type*} [CommRing R] (Z : Set (PrimeSpectrum R))
+theorem _root_.Stacks.purifyIdeal_zeroLocus_eq {R : Type*} [CommRing R] (Z : Set (PrimeSpectrum R))
     (hgen : StableUnderGeneralization Z)
     (hZJ : zeroLocus ((vanishingIdeal Z : Ideal R) : Set R) = Z) :
-    zeroLocus ((purifyIdeal (vanishingIdeal Z) : Ideal R) : Set R) = Z := by
+    zeroLocus ((Stacks.purifyIdeal (vanishingIdeal Z) : Ideal R) : Set R) = Z := by
   set J : Ideal R := vanishingIdeal Z
   have hJrad : J.IsRadical := isRadical_vanishingIdeal Z
   -- (B): the hard inclusion.
-  have hge : J ≤ (purifyIdeal J).radical := purifyIdeal_radical_ge J (hZJ ▸ hgen)
+  have hge : J ≤ (Stacks.purifyIdeal J).radical := Stacks.purifyIdeal_radical_ge J (hZJ ▸ hgen)
   -- easy inclusion: radical (purifyIdeal J) ≤ radical J = J.
-  have hle : (purifyIdeal J).radical ≤ J :=
-    (Ideal.radical_mono (purifyIdeal_le J)).trans_eq hJrad.radical
+  have hle : (Stacks.purifyIdeal J).radical ≤ J :=
+    (Ideal.radical_mono (Stacks.purifyIdeal_le J)).trans_eq hJrad.radical
   -- conclude on zeroLoci.
   rw [← zeroLocus_radical, le_antisymm hle hge, hZJ]
 
@@ -841,38 +841,38 @@ INFORMAL PROOF (Stacks 04PU surjectivity), refactored dependency-correct.
 3. `I.IsPure04PT` from (C) `purifyIdeal_isPure04PT_of_radical_le` applied to step 2;
    hence `I.IsPure` by `isPure04PT_imp_isPure` (PROVEN).
 4. `V(I) = Z` by (D) `purifyIdeal_zeroLocus_eq`. -/
-theorem exists_isPure_zeroLocus_eq
+theorem _root_.Stacks.exists_isPure_zeroLocus_eq
     {R : Type*} [CommRing R] (Z : Set (PrimeSpectrum R))
     (hclosed : IsClosed Z) (hgen : StableUnderGeneralization Z) :
-    ∃ I : Ideal R, I.IsPure ∧ zeroLocus (I : Set R) = Z := by
+    ∃ I : Ideal R, (Stacks.Ideal.IsPure I) ∧ zeroLocus (I : Set R) = Z := by
   -- Step 1: realise `Z` as the vanishing locus of its (radical) vanishing ideal.
   have hZJ : zeroLocus ((vanishingIdeal Z : Ideal R) : Set R) = Z := by
     rw [zeroLocus_vanishingIdeal_eq_closure, hclosed.closure_eq]
   -- Step 2: the keystone radical inclusion (B).
-  have hge := purifyIdeal_radical_ge _ (hZJ ▸ hgen)
+  have hge := Stacks.purifyIdeal_radical_ge _ (hZJ ▸ hgen)
   -- Step 3 (pure, via (C) + 04PS bridge) and Step 4 (vanishing locus, via (D)).
-  exact ⟨_, isPure04PT_imp_isPure (purifyIdeal_isPure04PT_of_radical_le _ hge),
-    purifyIdeal_zeroLocus_eq Z hgen hZJ⟩
+  exact ⟨_, Stacks.isPure04PT_imp_isPure (Stacks.purifyIdeal_isPure04PT_of_radical_le _ hge),
+    Stacks.purifyIdeal_zeroLocus_eq Z hgen hZJ⟩
 
 /-- (Stacks 04PU) The map `I ↦ V(I)` is a bijection between the set of pure
 ideals of `R` and the set of closed subsets of `Spec(R)` that are closed under
 generalizations. This packages the three claims above as a single `Set.BijOn`
 statement. -/
 @[stacks 04PU]
-theorem bijOn_zeroLocus_isPure {R : Type*} [CommRing R] :
+theorem _root_.Stacks.bijOn_zeroLocus_isPure {R : Type*} [CommRing R] :
     Set.BijOn (fun I : Ideal R => zeroLocus (I : Set R))
-      {I : Ideal R | I.IsPure}
+      {I : Ideal R | (Stacks.Ideal.IsPure I)}
       {Z : Set (PrimeSpectrum R) | IsClosed Z ∧ StableUnderGeneralization Z} := by
   refine ⟨?_, ?_, ?_⟩
   · -- `MapsTo`: the vanishing locus of a pure ideal is closed (automatic) and
     -- stable under generalization (part 1).
     intro I hI
-    exact ⟨isClosed_zeroLocus _, isPure_zeroLocus_stableUnderGeneralization I hI⟩
+    exact ⟨isClosed_zeroLocus _, Stacks.isPure_zeroLocus_stableUnderGeneralization I hI⟩
   · -- `InjOn`: injectivity on pure ideals (part 2).
     intro I hI J hJ h
-    exact isPure_injective_zeroLocus hI hJ h
+    exact Stacks.isPure_injective_zeroLocus hI hJ h
   · -- `SurjOn`: surjectivity onto closed generalization-stable subsets (part 3).
-    exact fun Z hZ => exists_isPure_zeroLocus_eq Z hZ.1 hZ.2
+    exact fun Z hZ => Stacks.exists_isPure_zeroLocus_eq Z hZ.1 hZ.2
 
 end
 
@@ -896,7 +896,7 @@ equivalence of all four at once.
 @[expose] public section
 
 /-- The quotient of `R` by the ideal generated by an idempotent is projective. -/
-private lemma projective_quotient_span_of_sq_eq_self {R : Type*} [CommRing R] {e : R}
+private lemma _root_.Stacks.projective_quotient_span_of_sq_eq_self {R : Type*} [CommRing R] {e : R}
     (he : e ^ 2 = e) : Module.Projective R (R ⧸ Ideal.span {e}) := by
   have hee : e * e = e := by rw [← pow_two]; exact he
   -- multiplication by `(1 - e)` as an `R`-linear map `R →ₗ[R] R`
@@ -929,13 +929,13 @@ private lemma projective_quotient_span_of_sq_eq_self {R : Type*} [CommRing R] {e
 finitely generated; `I` is generated by an idempotent; `I` is pure with open vanishing locus;
 `R ⧸ I` is a projective `R`-module. -/
 @[stacks 05KK]
-theorem pure_fg_tfae (R : Type*) [CommRing R] (I : Ideal R) :
+theorem _root_.Stacks.pure_fg_tfae (R : Type*) [CommRing R] (I : Ideal R) :
     [ -- (1) `I` is pure and finitely generated
-      I.IsPure ∧ I.FG,
+      (Stacks.Ideal.IsPure I) ∧ I.FG,
       -- (2) `I` is generated by an idempotent
       ∃ e : R, e ^ 2 = e ∧ I = Ideal.span {e},
       -- (3) `I` is pure and `V(I)` is open in `Spec(R)`
-      I.IsPure ∧ IsOpen (PrimeSpectrum.zeroLocus (I : Set R)),
+      (Stacks.Ideal.IsPure I) ∧ IsOpen (PrimeSpectrum.zeroLocus (I : Set R)),
       -- (4) `R/I` is a projective `R`-module
       Module.Projective R (R ⧸ I) ].TFAE := by
   tfae_have 1 → 2 := by
@@ -999,7 +999,7 @@ theorem pure_fg_tfae (R : Type*) [CommRing R] (I : Ideal R) :
     -- (2) ⇒ (4): given `e² = e` with `I = (e)`, `R ⧸ I ≅ (1-e)·R` is a direct
     -- summand of `R` (since `R ≅ eR ⊕ (1-e)R`), hence a projective `R`-module.
     rintro ⟨e, he, rfl⟩
-    exact projective_quotient_span_of_sq_eq_self he
+    exact Stacks.projective_quotient_span_of_sq_eq_self he
   tfae_have 4 → 1 := by
     -- (4) ⇒ (1): `R ⧸ I` projective ⇒ flat (`Module.Flat.of_projective`), which
     -- is exactly `I.IsPure`. Projective + finite ⇒ finitely presented
@@ -1029,7 +1029,7 @@ theorem pure_fg_tfae (R : Type*) [CommRing R] (I : Ideal R) :
     refine ⟨?_, ?_⟩
     · -- Purity: `R ⧸ span{e}` is projective (replicate S2), hence flat.
       change Module.Flat R (R ⧸ Ideal.span {e})
-      have := projective_quotient_span_of_sq_eq_self he
+      have := Stacks.projective_quotient_span_of_sq_eq_self he
       exact Module.Flat.of_projective
     · -- Openness: `V(span{e}) = V({e}) = basicOpen (1-e)`, which is open.
       rw [PrimeSpectrum.zeroLocus_span,
@@ -1087,9 +1087,9 @@ theorem pure_fg_tfae (R : Type*) [CommRing R] (I : Ideal R) :
     · -- `I ≤ span {e}`: for `x ∈ I`, `x = a*x` with `a ∈ I ⊆ rad(span{e})`, so
       -- `x = aᵐ*x ∈ span{e}`.
       intro x hx
-      obtain ⟨a, haI, hxa⟩ := isPure_imp_isPure04PT hpure x hx
+      obtain ⟨a, haI, hxa⟩ := Stacks.isPure_imp_isPure04PT hpure x hx
       obtain ⟨m, hm⟩ := hrad2 haI
-      rw [← mul_pow_eq_self hxa m]
+      rw [← Stacks.mul_pow_eq_self hxa m]
       exact Ideal.mul_mem_left _ x hm
     · rw [Ideal.span_le, Set.singleton_subset_iff]; exact heI
   tfae_finish

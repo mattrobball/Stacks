@@ -67,13 +67,15 @@ comparison. The three purely diagrammatic steps of that chase are isolated as
 * [Stacks Project, Tag 0F52](https://stacks.math.columbia.edu/tag/0F52)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Restriction along an open immersion, evaluated on a section -/
 
@@ -87,7 +89,7 @@ private theorem map_op_map_op_apply_of_comp_eq_id {C : Type*} [Category C]
 section OpenRestriction
 
 variable (B : BigEtaleSite.{u}) {X' X : B.Scheme} (j : X' ⟶ X)
-  [IsOpenImmersion (B.inclusion.map j)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
 
 /-- The unit of the adjunction between post-composition with an open immersion and base change
 along it is a section of the first projection of the fibre product. -/
@@ -159,7 +161,7 @@ end OpenRestriction
 section OpenRestrictionObject
 
 variable (B : BigEtaleSite.{u}) {X : B.Scheme} (U : SmallEtale B X.obj X.property)
-  [IsOpenImmersion (B.inclusion.map U.obj.hom)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.obj.hom)]
   (H : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
   (W : SmallEtale B U.obj.left.obj U.obj.left.property)
 
@@ -310,8 +312,8 @@ end Diagrams
 section Compactification
 
 variable (B : BigEtaleSite.{u}) {Xbar Y : B.Scheme} (fbar : Xbar ⟶ Y)
-  [IsProper (B.inclusion.map fbar)] (U : SmallEtale B Xbar.obj Xbar.property)
-  [IsOpenImmersion (B.inclusion.map U.obj.hom)]
+  [AlgebraicGeometry.IsProper (B.inclusion.map fbar)] (U : SmallEtale B Xbar.obj Xbar.property)
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.obj.hom)]
   (F : Sheaf (SmallEtale.topology B U.obj.left.obj U.obj.left.property) AddCommGrpCat.{u + 1})
 
 /-- **Stacks 0F52.** The canonical map `f_! F ⟶ f̄_!(j_! F)` for an open immersion `j : X ⟶ X̄`
@@ -320,10 +322,10 @@ with `f = j ≫ f̄`: the extension-by-zero unit, which identifies `F` with the 
 factorisation, which is what pins the map down. -/
 @[stacks 0F52 "canonical comparison"]
 public noncomputable def compactificationFShriekMap :
-    letI : IsSeparated (B.inclusion.map fbar) := inferInstance
-    letI : LocallyOfFiniteType (B.inclusion.map fbar) := inferInstance
-    letI : LocallyOfFiniteType (B.inclusion.map (U.obj.hom ≫ fbar)) := by
-      change LocallyOfFiniteType (B.inclusion.map U.obj.hom ≫ B.inclusion.map fbar)
+    letI : AlgebraicGeometry.IsSeparated (B.inclusion.map fbar) := inferInstance
+    letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map fbar) := inferInstance
+    letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (U.obj.hom ≫ fbar)) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.obj.hom ≫ B.inclusion.map fbar)
       infer_instance
     let Fbar := (abelianExtensionByZero B Xbar.obj Xbar.property U).obj F
     let pull := (smallEtaleBaseChange B U.obj.hom).sheafPullback AddCommGrpCat.{u + 1}
@@ -342,10 +344,10 @@ public noncomputable def compactificationFShriekMap :
         (i.hom ≫ Gpull.arrow = Gsrc.arrow ≫ push.map e) ∧
         (α = i.hom ≫ (openInclusionShriekMap B U.obj.hom fbar Fbar).val)} := by
   classical
-  letI : IsSeparated (B.inclusion.map fbar) := inferInstance
-  letI : LocallyOfFiniteType (B.inclusion.map fbar) := inferInstance
-  letI : LocallyOfFiniteType (B.inclusion.map (U.obj.hom ≫ fbar)) := by
-    change LocallyOfFiniteType (B.inclusion.map U.obj.hom ≫ B.inclusion.map fbar)
+  letI : AlgebraicGeometry.IsSeparated (B.inclusion.map fbar) := inferInstance
+  letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map fbar) := inferInstance
+  letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (U.obj.hom ≫ fbar)) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.obj.hom ≫ B.inclusion.map fbar)
     infer_instance
   let Fbar := (abelianExtensionByZero B Xbar.obj Xbar.property U).obj F
   let pull := (smallEtaleBaseChange B U.obj.hom).sheafPullback AddCommGrpCat.{u + 1}
@@ -425,11 +427,11 @@ private theorem extensionByZeroToPushforward_comp_unit :
 unit of the base-change adjunction, is the inclusion of the proper-support direct image along the
 composite. -/
 private theorem openInclusionShriekMap_comp_unit {X' X : B.Scheme} (j : X' ⟶ X) (f : X ⟶ Y)
-    [IsOpenImmersion (B.inclusion.map j)] [IsSeparated (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (G : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}) :
-    letI : LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
-      change LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
+    letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
       infer_instance
     let adj := (smallEtaleBaseChange B j).sheafAdjunctionContinuous AddCommGrpCat.{u + 1}
       (SmallEtale.topology B X.obj X.property) (SmallEtale.topology B X'.obj X'.property)
@@ -444,8 +446,8 @@ private theorem openInclusionShriekMap_comp_unit {X' X : B.Scheme} (j : X' ⟶ X
     (openInclusionShriekMap B j f G).val ≫ (fShriekSubsheaf B f G).val.arrow ≫
       push.map (adj.unit.app G) ≫ (d.app (pull.obj G)).hom =
       (fShriekSubsheaf B (j ≫ f) (pull.obj G)).val.arrow := by
-  let : LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
-    change LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
+  let : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
     infer_instance
   intro adj pull push d
   ext V a
@@ -476,7 +478,7 @@ private theorem exists_abelianExtensionByZero_iso_fShriekSubsheaf :
 the direct image along `j ≫ f̄`, once extension by zero is identified with the proper-support
 subsheaf of `j_* F`. -/
 private theorem exists_compactificationCompIso
-    [LocallyOfFiniteType (B.inclusion.map (U.obj.hom ≫ fbar))] :
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (U.obj.hom ≫ fbar))] :
     ∃ r : (fShriekSubsheaf B fbar
           ((abelianExtensionByZero B Xbar.obj Xbar.property U).obj F)).val.obj.left ≅
         (fShriekSubsheaf B (U.obj.hom ≫ fbar) F).val.obj.left,
@@ -520,10 +522,10 @@ private theorem exists_compactificationCompIso
 @[stacks 0F52 "isomorphism"]
 public theorem compactificationFShriekMap_isIso :
     IsIso (compactificationFShriekMap B fbar U F).val := by
-  let : IsSeparated (B.inclusion.map fbar) := inferInstance
-  let : LocallyOfFiniteType (B.inclusion.map fbar) := inferInstance
-  let : LocallyOfFiniteType (B.inclusion.map (U.obj.hom ≫ fbar)) := by
-    change LocallyOfFiniteType (B.inclusion.map U.obj.hom ≫ B.inclusion.map fbar)
+  let : AlgebraicGeometry.IsSeparated (B.inclusion.map fbar) := inferInstance
+  let : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map fbar) := inferInstance
+  let : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (U.obj.hom ≫ fbar)) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.obj.hom ≫ B.inclusion.map fbar)
     infer_instance
   classical
   let ext := abelianExtensionByZero B Xbar.obj Xbar.property U
@@ -579,12 +581,12 @@ public theorem compactificationFShriekMap_isIso :
 `f_! F` with the ordinary direct image `f̄_*(j_! F)`. -/
 @[stacks 0F52 "ordinary direct image"]
 public theorem compactificationFShriekMap_to_pushforward_isIso :
-    letI : LocallyOfFiniteType (B.inclusion.map fbar) := inferInstance
+    letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map fbar) := inferInstance
     let Fbar := (abelianExtensionByZero B Xbar.obj Xbar.property U).obj F
     IsIso ((compactificationFShriekMap B fbar U F).val ≫
       (fShriekSubsheaf B fbar Fbar).val.arrow) := by
   let Fbar := (abelianExtensionByZero B Xbar.obj Xbar.property U).obj F
-  let : LocallyOfFiniteType (B.inclusion.map fbar) := inferInstance
+  let : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map fbar) := inferInstance
   let : IsIso (compactificationFShriekMap B fbar U F).val :=
     compactificationFShriekMap_isIso B fbar U F
   let : IsIso (fShriekSubsheaf B fbar Fbar).val.arrow :=
@@ -597,10 +599,10 @@ sheaves, hence identifies the two direct-image functors naturally. -/
 public theorem compactificationFShriekMap_naturality
     (H : Sheaf (SmallEtale.topology B U.obj.left.obj U.obj.left.property) AddCommGrpCat.{u + 1})
     (phi : F ⟶ H) :
-    letI : IsSeparated (B.inclusion.map fbar) := inferInstance
-    letI : LocallyOfFiniteType (B.inclusion.map fbar) := inferInstance
-    letI : LocallyOfFiniteType (B.inclusion.map (U.obj.hom ≫ fbar)) := by
-      change LocallyOfFiniteType (B.inclusion.map U.obj.hom ≫ B.inclusion.map fbar)
+    letI : AlgebraicGeometry.IsSeparated (B.inclusion.map fbar) := inferInstance
+    letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map fbar) := inferInstance
+    letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (U.obj.hom ≫ fbar)) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.obj.hom ≫ B.inclusion.map fbar)
       infer_instance
     let ext := abelianExtensionByZero B Xbar.obj Xbar.property U
     let push := (smallEtaleBaseChange B (U.obj.hom ≫ fbar)).sheafPushforwardContinuous
@@ -619,10 +621,10 @@ public theorem compactificationFShriekMap_naturality
       (a ≫ (compactificationFShriekMap B fbar U H).val =
         (compactificationFShriekMap B fbar U F).val ≫ b) := by
   intro ext push pushbar GF GH GbarF GbarH a b ha hb
-  let : IsSeparated (B.inclusion.map fbar) := inferInstance
-  let : LocallyOfFiniteType (B.inclusion.map fbar) := inferInstance
-  let : LocallyOfFiniteType (B.inclusion.map (U.obj.hom ≫ fbar)) := by
-    change LocallyOfFiniteType (B.inclusion.map U.obj.hom ≫ B.inclusion.map fbar)
+  let : AlgebraicGeometry.IsSeparated (B.inclusion.map fbar) := inferInstance
+  let : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map fbar) := inferInstance
+  let : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (U.obj.hom ≫ fbar)) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.obj.hom ≫ B.inclusion.map fbar)
     infer_instance
   let Fbar := ext.obj F
   let Hbar := ext.obj H
@@ -674,3 +676,4 @@ end Compactification
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

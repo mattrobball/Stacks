@@ -157,9 +157,10 @@ The three inputs to Tag 0EXB are supplied elsewhere:
 * [Stacks Project, Tag 0EXB](https://stacks.math.columbia.edu/tag/0EXB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Frobenius
 
 universe u
@@ -195,16 +196,16 @@ namespace CategoryTheory
 /-- The `k`-fold iterate `F^k = F ⋙ ⋯ ⋙ F` of an endofunctor, with `F^0` the identity. -/
 def Functor.endoIter {A : Type*} [Category A] (F : A ⥤ A) : ℕ → (A ⥤ A)
   | 0 => 𝟭 A
-  | k + 1 => F.endoIter k ⋙ F
+  | k + 1 => (endoIter F k) ⋙ F
 
 /-- No iterate at all is the identity functor. -/
 @[simp]
-lemma Functor.endoIter_zero {A : Type*} [Category A] (F : A ⥤ A) : F.endoIter 0 = 𝟭 A := rfl
+lemma Functor.endoIter_zero {A : Type*} [Category A] (F : A ⥤ A) : (endoIter F 0) = 𝟭 A := rfl
 
 /-- One more iterate than `k` is `k` of them followed by one. -/
 @[simp]
 lemma Functor.endoIter_succ {A : Type*} [Category A] (F : A ⥤ A) (k : ℕ) :
-    F.endoIter (k + 1) = F.endoIter k ⋙ F := rfl
+    (endoIter F (k + 1)) = (endoIter F k) ⋙ F := rfl
 
 /-- **Conjugating a morphism by a whiskered isomorphism.** Let `α : Q ⋙ W ≅ V` and
 `β : P ⋙ V ≅ T` be natural isomorphisms. The isomorphism `(P ⋙ Q) ⋙ W ≅ T` assembled from
@@ -242,30 +243,31 @@ lemma inv_app_comp_map_comp_hom_app_comp {A : Type*} [Category A] {B : Type*} [C
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- `Vect(X)`, the category of finite locally free `𝒪_X`-modules on a scheme `X`. -/
-abbrev Scheme.Vect (X : Scheme.{u}) : Type (u + 1) :=
+abbrev Scheme.Vect (X : AlgebraicGeometry.Scheme.{u}) : Type (u + 1) :=
   ObjectProperty.FullSubcategory
     (fun M : X.Modules ↦ SheafOfModules.IsFiniteLocallyFree.{u, u, u} M)
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
 
 /-- Pullback along the absolute Frobenius of a scheme in characteristic `p`, as an endofunctor
 of the category of finite locally free modules. -/
-noncomputable def frobeniusPullback : X.Vect ⥤ X.Vect :=
+noncomputable def frobeniusPullback : (AlgebraicGeometry.Scheme.Vect X) ⥤ (AlgebraicGeometry.Scheme.Vect X) :=
   ObjectProperty.lift _
-    (ObjectProperty.ι _ ⋙ Scheme.Modules.pullback (absoluteFrobenius X p hX))
+    (ObjectProperty.ι _ ⋙ AlgebraicGeometry.Scheme.Modules.pullback (absoluteFrobenius X p hX))
     (fun M ↦ SheafOfModules.IsFiniteLocallyFree.pullback_scheme
       (absoluteFrobenius X p hX) M.obj M.property)
 
 /-- The sequential diagram `Vect(X) →F* Vect(X) →F* ⋯` whose colimit is `colim_F Vect(X)`,
 formed in the category of small categories. -/
 noncomputable def frobeniusVectDiagram : ℕ ⥤ Cat.{u + 1, u + 1} :=
-  endoSequence (Cat.asSmallFunctor.{u + 1, u, u + 1}.map (frobeniusPullback X p hX).toCatHom)
+  CategoryTheory.Limits.endoSequence (Cat.asSmallFunctor.{u + 1, u, u + 1}.map (frobeniusPullback X p hX).toCatHom)
 
 /-- The sequential diagram `Vect(X) →F* Vect(X) →F* ⋯` has a colimit in `Cat`. -/
 instance : HasColimit (frobeniusVectDiagram X p hX) :=
-  inferInstanceAs (HasColimit (endoSequence _))
+  inferInstanceAs (HasColimit (CategoryTheory.Limits.endoSequence _))
 
 /-- **The category `colim_F Vect(X)` of Stacks Tag 0EXA.** It is the colimit of the sequential
 diagram of categories of finite locally free `𝒪_X`-modules whose transition functors are all
@@ -278,7 +280,7 @@ noncomputable def frobeniusColimitVect : Cat.{u + 1, u + 1} :=
 `AlgebraicGeometry.Scheme.ringCatSheaf`; only its type is spelled differently, so that
 instance resolution, which does not unfold `TopCat.Sheaf`, can see the site and its
 topology. -/
-noncomputable def Scheme.ringSheafOnOpens (X : Scheme.{u}) :
+noncomputable def Scheme.ringSheafOnOpens (X : AlgebraicGeometry.Scheme.{u}) :
     Sheaf (Opens.grothendieckTopology (X : TopCat)) RingCat.{u} :=
   X.ringCatSheaf
 
@@ -292,25 +294,25 @@ noncomputable def frobeniusColimitRingSheaf :
 
 /-- The category of finite locally free modules over the sheaf of rings `colim_F 𝒪_X`. -/
 abbrev frobeniusColimitVectorBundles : Type (u + 1) :=
-  FiniteLocallyFreeModules (frobeniusColimitRingSheaf X p hX)
+  CategoryTheory.Limits.FiniteLocallyFreeModules (frobeniusColimitRingSheaf X p hX)
 
 /-- The coprojection of the structure sheaf into `colim_F 𝒪_X` at stage `n` of the
 diagram. -/
 noncomputable def frobeniusStructureSheafι (n : ℕ) :
     X.ringCatSheaf ⟶ frobeniusColimitRingSheaf X p hX :=
-  ringSheafEndoColimitι (frobeniusRingCatSheafHom X p hX) n
+  CategoryTheory.Limits.ringSheafEndoColimitι (frobeniusRingCatSheafHom X p hX) n
 
 /-- The coprojection at stage `n + 1` absorbs one Frobenius and becomes the coprojection at
 stage `n`. -/
 lemma frobenius_comp_frobeniusStructureSheafι (n : ℕ) :
     frobeniusRingCatSheafHom X p hX ≫ frobeniusStructureSheafι X p hX (n + 1) =
       frobeniusStructureSheafι X p hX n :=
-  comp_ringSheafEndoColimitι_succ (frobeniusRingCatSheafHom X p hX) n
+  CategoryTheory.Limits.comp_ringSheafEndoColimitι_succ (frobeniusRingCatSheafHom X p hX) n
 
 /-- The stage-`n` coprojection `𝒪_X ⟶ colim_F 𝒪_X`, read as the structure map of a morphism
 of ringed spaces whose underlying continuous map is the identity of `X`. -/
 noncomputable def frobeniusStageStructureMap (n : ℕ) :
-    X.ringSheafOnOpens ⟶
+    (AlgebraicGeometry.Scheme.ringSheafOnOpens X) ⟶
       ((Opens.map (𝟙 (X : TopCat))).sheafPushforwardContinuous RingCat.{u} _ _).obj
         (frobeniusColimitRingSheaf X p hX) :=
   frobeniusStructureSheafι X p hX n
@@ -319,7 +321,7 @@ noncomputable def frobeniusStageStructureMap (n : ℕ) :
 Informally it is `ℳ ↦ ℳ ⊗_{𝒪_X} colim_F 𝒪_X`, the scalars being extended along the `n`-th
 coprojection. -/
 noncomputable def frobeniusStageExtendScalars (n : ℕ) :
-    _root_.SheafOfModules.{u} X.ringSheafOnOpens ⥤
+    _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X) ⥤
       _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX) :=
   _root_.SheafOfModules.pullback.{u} (frobeniusStageStructureMap X p hX n)
 
@@ -335,23 +337,23 @@ the finite locally free modules over `colim_F 𝒪_X`. This is the functor out o
 of the diagram whose colimit is `colim_F Vect(X)`; the comparison functor of Stacks Tag 0EXB
 is assembled from these. -/
 noncomputable def frobeniusStageFunctor (n : ℕ) :
-    X.Vect ⥤ frobeniusColimitVectorBundles X p hX :=
+    (AlgebraicGeometry.Scheme.Vect X) ⥤ frobeniusColimitVectorBundles X p hX :=
   ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ frobeniusStageExtendScalars X p hX n)
     (fun M ↦ isFiniteLocallyFree_frobeniusStageExtendScalars X p hX n M.obj M.property)
 
 /-- The Frobenius endomorphism of the structure sheaf, read as the structure map of a
 morphism of ringed spaces whose underlying continuous map is the identity of `X`. -/
 noncomputable def frobeniusSelfStructureMap :
-    X.ringSheafOnOpens ⟶
+    (AlgebraicGeometry.Scheme.ringSheafOnOpens X) ⟶
       ((Opens.map (𝟙 (X : TopCat))).sheafPushforwardContinuous RingCat.{u} _ _).obj
-        X.ringSheafOnOpens :=
+        (AlgebraicGeometry.Scheme.ringSheafOnOpens X) :=
   frobeniusRingCatSheafHom X p hX
 
 /-- Extension of scalars along the Frobenius endomorphism of the structure sheaf. -/
 @[sga "3 VIIA 4.3.3" "partial"]
 noncomputable def frobeniusExtendScalars :
-    _root_.SheafOfModules.{u} X.ringSheafOnOpens ⥤
-      _root_.SheafOfModules.{u} X.ringSheafOnOpens :=
+    _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X) ⥤
+      _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X) :=
   _root_.SheafOfModules.pullback.{u} (frobeniusSelfStructureMap X p hX)
 
 /-- **The comorphism of the absolute Frobenius is the `p`-th power endomorphism of the
@@ -363,7 +365,7 @@ lemma toRingCatSheafHom_absoluteFrobenius :
   apply Sheaf.hom_ext
   ext U g
   have h₁ : (RingCat.Hom.hom
-      ((Scheme.Hom.toRingCatSheafHom (absoluteFrobenius X p hX)).hom.app U)) g = g ^ p :=
+      ((AlgebraicGeometry.Scheme.Hom.toRingCatSheafHom (absoluteFrobenius X p hX)).hom.app U)) g = g ^ p :=
     absoluteFrobenius_app_apply X p hX U.unop g
   have h₂ : (RingCat.Hom.hom ((frobeniusSelfStructureMap X p hX).hom.app U)) g = g ^ p :=
     frobeniusPresheafHom_app_apply X p hX U.unop g
@@ -372,7 +374,7 @@ lemma toRingCatSheafHom_absoluteFrobenius :
 /-- **Pullback along the absolute Frobenius is extension of scalars along the `p`-th power
 endomorphism of the structure sheaf.** -/
 lemma pullback_absoluteFrobenius_eq :
-    Scheme.Modules.pullback (absoluteFrobenius X p hX) = frobeniusExtendScalars X p hX :=
+    AlgebraicGeometry.Scheme.Modules.pullback (absoluteFrobenius X p hX) = frobeniusExtendScalars X p hX :=
   congrArg (fun φ ↦ _root_.SheafOfModules.pullback.{u} φ)
     (toRingCatSheafHom_absoluteFrobenius X p hX)
 
@@ -405,7 +407,7 @@ noncomputable def frobeniusExtendScalarsStageIso (n : ℕ) :
 asks for: pulling back along the absolute Frobenius and then extending scalars along the
 stage-`n + 1` coprojection is extending scalars along the stage-`n` coprojection. -/
 noncomputable def frobeniusPullbackStageIso (n : ℕ) :
-    Scheme.Modules.pullback (absoluteFrobenius X p hX) ⋙
+    AlgebraicGeometry.Scheme.Modules.pullback (absoluteFrobenius X p hX) ⋙
         frobeniusStageExtendScalars X p hX (n + 1) ≅
       frobeniusStageExtendScalars X p hX n :=
   eqToIso (congrArg (fun G ↦ G ⋙ frobeniusStageExtendScalars X p hX (n + 1))
@@ -431,21 +433,21 @@ noncomputable def frobeniusStageFunctorIso (n : ℕ) :
 every stage of the diagram. -/
 noncomputable def frobeniusColimitVectMap :
     frobeniusColimitVect X p hX ⟶ frobeniusColimitVect X p hX :=
-  endoColimitMap (Cat.asSmallFunctor.{u + 1, u, u + 1}.map (frobeniusPullback X p hX).toCatHom)
+  CategoryTheory.Limits.endoColimitMap (Cat.asSmallFunctor.{u + 1, u, u + 1}.map (frobeniusPullback X p hX).toCatHom)
 
 /-- **Frobenius pullback becomes invertible on `colim_F Vect(X)`.** This is the statement that
 the object `(ℰ, n)` of Tag 0EXA is isomorphic to the object `(F^*ℰ, n + 1)`, read as the
 invertibility of the endofunctor the Frobenius induces on the colimit. -/
 theorem isIso_frobeniusColimitVectMap : IsIso (frobeniusColimitVectMap X p hX) :=
-  isIso_endoColimitMap _
+  CategoryTheory.Limits.isIso_endoColimitMap _
 
 /-! ### Iterated Frobenius pullback and the stage functors -/
 
 /-- The `k`-fold pullback along the absolute Frobenius, `F^{k,*}`, as an endofunctor of
 `Vect(X)`. This is the transition functor from stage `n` to stage `n + k` of the diagram whose
 colimit is `colim_F Vect(X)`. -/
-noncomputable def frobeniusPullbackIter : ℕ → (X.Vect ⥤ X.Vect) :=
-  (frobeniusPullback X p hX).endoIter
+noncomputable def frobeniusPullbackIter : ℕ → ((AlgebraicGeometry.Scheme.Vect X) ⥤ (AlgebraicGeometry.Scheme.Vect X)) :=
+  (CategoryTheory.Functor.endoIter (frobeniusPullback X p hX))
 
 /-- No Frobenius pullback at all is the identity functor. -/
 @[simp]
@@ -490,7 +492,7 @@ Hom-set of `colim_F Vect(X)` from `(ℰ, n)` to `(𝒢, n)` presented at level `
 morphism of finite locally free `colim_F 𝒪_X`-modules between the images of `ℰ` and `𝒢` under
 the stage-`n` functor. It is the stage-`n + k` functor applied to the morphism, conjugated by
 `AlgebraicGeometry.frobeniusStageFunctorIterIso`. -/
-noncomputable def frobeniusStageHomMap (n k : ℕ) {E G : X.Vect}
+noncomputable def frobeniusStageHomMap (n k : ℕ) {E G : (AlgebraicGeometry.Scheme.Vect X)}
     (f : (frobeniusPullbackIter X p hX k).obj E ⟶ (frobeniusPullbackIter X p hX k).obj G) :
     (frobeniusStageFunctor X p hX n).obj E ⟶ (frobeniusStageFunctor X p hX n).obj G :=
   (frobeniusStageFunctorIterIso X p hX n k).inv.app E ≫
@@ -502,32 +504,33 @@ morphism presented at level `n + k` and the same morphism presented at level `n 
 is pulled back once more along the absolute Frobenius, have the same image. This is the
 well-definedness of the action of the comparison of Tag 0EXB on
 `Hom_{colim_F Vect(X)}((ℰ, n), (𝒢, n)) = colim_k Hom_X(F^{k,*}ℰ, F^{k,*}𝒢)`. -/
-lemma frobeniusStageHomMap_succ (n k : ℕ) {E G : X.Vect}
+lemma frobeniusStageHomMap_succ (n k : ℕ) {E G : (AlgebraicGeometry.Scheme.Vect X)}
     (f : (frobeniusPullbackIter X p hX k).obj E ⟶ (frobeniusPullbackIter X p hX k).obj G) :
     frobeniusStageHomMap X p hX n (k + 1) ((frobeniusPullback X p hX).map f) =
       frobeniusStageHomMap X p hX n k f := by
   simp only [frobeniusStageHomMap, frobeniusStageFunctorIterIso_succ]
-  exact inv_app_comp_map_comp_hom_app_whiskerLeft (frobeniusStageFunctorIso X p hX (n + k))
+  exact CategoryTheory.inv_app_comp_map_comp_hom_app_whiskerLeft (frobeniusStageFunctorIso X p hX (n + k))
     (frobeniusStageFunctorIterIso X p hX n k) f
 
 /-- **The comparison on Hom-sets takes an identity to an identity.** -/
 @[simp]
-lemma frobeniusStageHomMap_id (n k : ℕ) (E : X.Vect) :
+lemma frobeniusStageHomMap_id (n k : ℕ) (E : (AlgebraicGeometry.Scheme.Vect X)) :
     frobeniusStageHomMap X p hX n k (𝟙 ((frobeniusPullbackIter X p hX k).obj E)) =
       𝟙 ((frobeniusStageFunctor X p hX n).obj E) :=
-  inv_app_comp_map_id_comp_hom_app (frobeniusStageFunctorIterIso X p hX n k) E
+  CategoryTheory.inv_app_comp_map_id_comp_hom_app (frobeniusStageFunctorIterIso X p hX n k) E
 
 /-- **The comparison on Hom-sets is compatible with composition.** With
 `AlgebraicGeometry.frobeniusStageHomMap_id` and
 `AlgebraicGeometry.frobeniusStageHomMap_succ`, this is the whole of the functoriality of the
 comparison of Tag 0EXB on morphisms presented at a fixed level. -/
-lemma frobeniusStageHomMap_comp (n k : ℕ) {E G H : X.Vect}
+lemma frobeniusStageHomMap_comp (n k : ℕ) {E G H : (AlgebraicGeometry.Scheme.Vect X)}
     (f : (frobeniusPullbackIter X p hX k).obj E ⟶ (frobeniusPullbackIter X p hX k).obj G)
     (g : (frobeniusPullbackIter X p hX k).obj G ⟶ (frobeniusPullbackIter X p hX k).obj H) :
     frobeniusStageHomMap X p hX n k f ≫ frobeniusStageHomMap X p hX n k g =
       frobeniusStageHomMap X p hX n k (f ≫ g) :=
-  inv_app_comp_map_comp_hom_app_comp (frobeniusStageFunctorIterIso X p hX n k) f g
+  CategoryTheory.inv_app_comp_map_comp_hom_app_comp (frobeniusStageFunctorIterIso X p hX n k) f g
 
 end AlgebraicGeometry
 
 end
+end Stacks

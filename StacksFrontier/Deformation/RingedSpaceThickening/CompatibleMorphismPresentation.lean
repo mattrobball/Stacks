@@ -34,9 +34,10 @@ composed with the homomorphism `𝒥_X/𝒥_X² ⟶ ℱ` of `𝒪_{X'}`.
 * [Stacks Project, Tag 0GQ0](https://stacks.math.columbia.edu/tag/0GQ0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Sites.Conormal (IdealRestriction kernelIdeal)
 open Stacks.Sites.FreeAlgebra (underlyingPresheaf freeAlgebraSheaf freeAlgebraSheafDesc
@@ -258,7 +259,7 @@ def pullbackPresentationMap :
       (show CochainComplex (SheafOfModules.{u} (structureSheafRing Y)) ℤ from
           PresentedSquareZeroExtension.presentationComplex (g ≫ f) Q.generators
             Q.generatorsMap) :=
-  ((Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction g)
+  ((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction g)
     (ComplexShape.up ℤ)).homEquiv _ _).symm h.presentationPushMap
 
 /-- **The transposed chain map lies over the canonical map** `g^*𝖭𝖫_{X/S} ⟶ 𝖭𝖫_{Y/S}`. -/
@@ -266,7 +267,7 @@ theorem pullbackPresentationMap_comp_comparison :
     h.pullbackPresentationMap ≫ comparisonY Q =
       ((modulePullback g).mapHomologicalComplex (ComplexShape.up ℤ)).map (comparisonX P) ≫
         pullbackNaiveCotangentMap g f := by
-  exact transpose_comp_eq_of_comp_eq (Adjunction.mapHomologicalComplex
+  exact transpose_comp_eq_of_comp_eq (CategoryTheory.Adjunction.mapHomologicalComplex
     (modulePullbackPushforwardAdjunction g) (ComplexShape.up ℤ)) _ _ _ _
     h.presentationPushMap_comp_comparison
 
@@ -300,3 +301,4 @@ end CompatibleMorphism
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

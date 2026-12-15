@@ -39,13 +39,15 @@ obtained by descending `Q ∘ H^i` through that quotient.
   object of `D_QCoh(𝒪_𝒳)` is zero if and only if all its cohomology objects vanish.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe vA uA u w t
 
 namespace CategoryTheory.Localization
+open scoped _root_.CategoryTheory.Localization
 
 end CategoryTheory.Localization
 
@@ -54,7 +56,7 @@ namespace DerivedCategoryB
 section HomologyFunctorB
 
 variable {A : Type*} [Category A] [Abelian A] [HasDerivedCategory.{t} A]
-  (B : ObjectProperty A) [B.IsWeakSerreClass]
+  (B : ObjectProperty A) [(CategoryTheory.ObjectProperty.IsWeakSerreClass B)]
 
 /-- **The cohomology functor `H^i : D_B(𝒜) ⟶ B` of a weak Serre subcategory.**  An object of
 `D_B(𝒜)` has all its cohomology objects in `B` by definition, so the `i`-th cohomology functor
@@ -63,7 +65,7 @@ def homologyFunctorB (i : ℤ) :
     (derivedCategoryB B).FullSubcategory ⥤ B.FullSubcategory :=
   B.lift ((derivedCategoryB B).ι ⋙ DerivedCategory.homologyFunctor A i) fun X => X.property i
 
-omit [B.IsWeakSerreClass] in
+omit [(CategoryTheory.ObjectProperty.IsWeakSerreClass B)] in
 /-- The underlying object of `H^i(X)` in `𝒜` is the `i`-th cohomology object of the underlying
 object of `X` in `D(𝒜)`. -/
 @[simp]
@@ -94,8 +96,8 @@ elaboration time. -/
 instance isHomological_homologyFunctorB [(derivedCategoryB B).IsTriangulated] (i : ℤ) :
     (homologyFunctorB B i).IsHomological where
   exact T hT := by
-    have : PreservesFiniteLimits B.ι := B.preservesFiniteLimits_ι_of_isWeakSerreClass
-    have : PreservesFiniteColimits B.ι := B.preservesFiniteColimits_ι_of_isWeakSerreClass
+    have : PreservesFiniteLimits B.ι := (CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass B)
+    have : PreservesFiniteColimits B.ι := (CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass B)
     have : B.ι.PreservesHomology := ⟨B.preservesKernels_ι, B.preservesCokernels_ι⟩
     refine (ShortComplex.exact_map_iff_of_faithful _ B.ι).mp ?_
     exact Functor.map_distinguished_exact
@@ -106,8 +108,9 @@ end HomologyFunctorB
 end DerivedCategoryB
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
@@ -218,7 +221,7 @@ variable [EssentiallySmall.{u} 𝒳.val.val.obj]
     𝒳.val.isFiberedInGroupoids)]
   [(locallyQuasicoherentFlatBaseChangeFppfModules B E h S hS 𝒳).IsClosedUnderIsomorphisms]
   [(derivedLocallyQuasicoherentFlatBaseChange B E h S hS 𝒳).IsTriangulated]
-  [(parasiticModules.{u, w, u} B S hS 𝒳 .fppf).IsWeakSerreClass]
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass (parasiticModules.{u, w, u} B S hS 𝒳 .fppf))]
   (hinc : ∀ F : FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids,
     IsLocallyQuasicoherentWithFlatBaseChange B E h S hS 𝒳.val.val.p
@@ -520,7 +523,7 @@ theorem cohomologyDerivedCategoryQuasicoherent_uniq' (i : ℤ)
       Functor.whiskerLeft (toDerivedCategoryQuasicoherent B E h S hS 𝒳) e.hom ≫
           (cohomologyDerivedCategoryQuasicoherentFac' B E h S hS 𝒳 hinc hclosed hpres hsep
             i hhom hQker).hom = α.hom :=
-  Localization.existsUnique_isoLift _ _ _ _ G α
+  CategoryTheory.Localization.existsUnique_isoLift _ _ _ _ G α
 
 /-- **The vanishing criterion of Stacks 07B7.**  An object `E` of `D_QCoh(𝒪_𝒳)` is zero if and
 only if `H^i(E) = 0` for every `i : ℤ`.
@@ -556,8 +559,8 @@ theorem isZero_iff_forall_isZero_cohomologyDerivedCategoryQuasicoherent
     rw [← derivedQuasicoherentW_eq_trW_derivedParasiticSubcategory B E h S hS 𝒳]
     infer_instance
   obtain ⟨-, hleast⟩ :=
-    (derivedParasiticSubcategory' B E h S hS
-        𝒳).kernel_iff_exists_isoClosure_biprod_and_isLeast_kernel
+    (CategoryTheory.ObjectProperty.kernel_iff_exists_isoClosure_biprod_and_isLeast_kernel (derivedParasiticSubcategory' B E h S hS
+        𝒳))
       (derivedQuasicoherentW B E h S hS 𝒳).Q
   obtain ⟨Y, ⟨e⟩⟩ : ∃ Y, Nonempty ((toDerivedCategoryQuasicoherent B E h S hS 𝒳).obj Y ≅ X) :=
     ⟨_, ⟨(toDerivedCategoryQuasicoherent B E h S hS 𝒳).objObjPreimageIso X⟩⟩
@@ -578,12 +581,12 @@ theorem isZero_iff_forall_isZero_cohomologyDerivedCategoryQuasicoherent
   · intro hz i
     rw [hdeg i]
     have := hhom i
-    obtain ⟨htri, hsat⟩ := Functor.isTriangulated_and_isSaturated_homologicalKernel
+    obtain ⟨htri, hsat⟩ := CategoryTheory.Functor.isTriangulated_and_isSaturated_homologicalKernel
       (cohomologyQuasicoherent' B E h S hS 𝒳 hinc hclosed hpres hsep i)
     have hsub : (cohomologyQuasicoherent' B E h S hS 𝒳 hinc hclosed hpres hsep i).homologicalKernel
         ∈ {P' : ObjectProperty
             (derivedLocallyQuasicoherentFlatBaseChange B E h S hS 𝒳).FullSubcategory |
-          P'.IsClosedUnderIsomorphisms ∧ P'.IsTriangulated ∧ P'.IsSaturated ∧
+          P'.IsClosedUnderIsomorphisms ∧ P'.IsTriangulated ∧ (CategoryTheory.ObjectProperty.IsSaturated P') ∧
             derivedParasiticSubcategory' B E h S hS 𝒳 ≤ P'} :=
       ⟨inferInstance, htri, hsat, fun Z hZ n =>
         (hQker _).mpr (((derivedParasiticSubcategory' B E h S hS 𝒳).le_shift n Z hZ) i)⟩
@@ -761,3 +764,4 @@ end Cohomology
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

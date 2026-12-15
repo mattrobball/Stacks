@@ -25,20 +25,22 @@ Nothing here is registered.
 * [Stacks Project, Tag 0DIZ](https://stacks.math.columbia.edu/tag/0DIZ)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation.Artin Deformation.ComplexLift
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Deformation.Artin Deformation.ComplexLift
   Stacks.TensorByBaseModule
 
 universe d u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -48,11 +50,11 @@ variable {D : ComplexesSituation B S hS}
 
 attribute [local instance] complexesCategory
 
-variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S}
+variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S}
   {x₀ : ComplexesObject D}
   {hx₀ : (complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
-  {hk : B.Contains (Spec (.of k))} {V : FGModuleCat.{u} k}
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
+  {hk : B.Contains (AlgebraicGeometry.Spec (.of k))} {V : FGModuleCat.{u} k}
 
 section Single
 
@@ -63,11 +65,11 @@ section Data
 
 variable (A : ComplexesObject D) (m : x₀ ⟶ A) (t : A.T ⟶ x₀.T)
   (hbt : m.base ≫ t = 𝟙 x₀.T) (hb : IsSquareZeroClosedImmersion B S hS m.base.left)
-  (hT : A.T.left = squareZeroOver k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
+  (hT : A.T.left = squareZeroOver k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
     ((fgSiteModule B hk).obj V))
   (hβ : eqToHom (fieldPoint_left_eq_algebraOver D iΛ x₀ hx₀ hk).symm ≫ m.base.left ≫
       eqToHom hT =
-    squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
+    squareZeroArrow k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
       ((fgSiteModule B hk).obj V))
   (hK : DerivedCategory.TStructure.t.minus x₀.E)
 
@@ -152,7 +154,7 @@ private theorem exists_comparison_comp_end (nf : ((smallEtaleDerivedPullbackData
     (m.comp (A'' := A) ⟨𝟙 A.T, nf, hnf⟩).isIso_fibre
   have hχ : (⟨m.base, χ, hχi⟩ : ComplexesHom x₀ A) = m.comp (A'' := A) ⟨𝟙 A.T, nf, hnf⟩ :=
     ComplexesHom.ext (Category.comp_id m.base).symm
-      (Functor.eqToHom_comp_eqToIso_inv_app _ A.E _ _)
+      (CategoryTheory.Functor.eqToHom_comp_eqToIso_inv_app _ A.E _ _)
   exact ⟨χ, hχi, hχ,
     D.fibreComp_id_fibre_cancel m.base m.fibre nf hnf _ (ComplexesHom.comp_fibre _ _)⟩
 
@@ -300,13 +302,13 @@ def fibreLiftEndOfAut (y : FibreLift D iΛ x₀ hx₀ hk ((fgSiteModule B hk).ob
         rw [CategoryTheory.Functor.map_id, Category.comp_id,
           show (complexesToBaseObjects D).map n = 𝟙 _ from rfl, Category.id_comp] }
   underFiberHomMk _ (fibreBasePoint_eq_algebraOver D iΛ x₀ hx₀ hk)
-    (squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
+    (squareZeroArrow k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
       ((fgSiteModule B hk).obj V)) (s := y) (t := y) R
     (IsHomLift.of_fac' _ _ _ (congrArg Under.right y.property) (congrArg Under.right y.property) (by
       change 𝟙 _ = _
       rw [Category.id_comp]
       exact (eqToHom_refl _ _).symm.trans (eqToHom_trans _ _).symm))
-    (TwoFibreProductOver.Hom.ext'
+    (CategoryTheory.TwoFibreProductOver.Hom.ext'
       (comp_fibreDataComplexEnd (hDer := hDer) y.val.right.x y.val.hom.a _ _ _ _ _ hK α hα)
       (Category.comp_id _))
 
@@ -339,17 +341,17 @@ theorem exists_fibreLiftEndOfAut_eq (y : FibreLift D iΛ x₀ hx₀ hk ((fgSiteM
           ((coefficientModule (fieldPointCoefficientMap D iΛ x₀ hx₀ hk)).obj V))).baseChange.map
             α.asIso.hom = 𝟙 _),
       fibreLiftEndOfAut y hK α hα = τ := by
-  have hR : (TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
+  have hR : (CategoryTheory.TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
       (baseProj D.Y) (complexesToBaseObjects D)
       (schemePointToBase D.Y x₀.T.left x₀.T.hom)).IsHomLift
-      (𝟙 (squareZeroOver k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
+      (𝟙 (squareZeroOver k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
         ((fgSiteModule B hk).obj V))) τ.val.right :=
     underPost_isHomLift_right _ _ τ.val τ.property
   have hb0 : τ.val.right.hbase = 𝟙 _ := by
-    have e := IsHomLift.fac' (TwoFibreProductOver.structureFunctor (complexesFunctor D)
+    have e := IsHomLift.fac' (CategoryTheory.TwoFibreProductOver.structureFunctor (complexesFunctor D)
       (Over.map x₀.T.left.hom) (baseProj D.Y) (complexesToBaseObjects D)
       (schemePointToBase D.Y x₀.T.left x₀.T.hom))
-      (𝟙 (squareZeroOver k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
+      (𝟙 (squareZeroOver k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
         ((fgSiteModule B hk).obj V))) τ.val.right
     change τ.val.right.hbase = _ at e
     rw [e, Category.id_comp]
@@ -368,13 +370,13 @@ theorem exists_fibreLiftEndOfAut_eq (y : FibreLift D iΛ x₀ hx₀ hk ((fgSiteM
     have e2 := congrArg (fun z => CommaMorphism.left z) e
     exact Over.OverMorphism.ext e2
   have hm : y.val.hom.a ≫ τ.val.right.a = y.val.hom.a :=
-    congrArg TwoFibreProductOver.Hom.a (Under.w τ.val)
+    congrArg CategoryTheory.TwoFibreProductOver.Hom.a (Under.w τ.val)
   obtain ⟨α, hα, hαn⟩ := exists_aut_of_fibreDataComplexEnd (hDer := hDer) y.val.right.x y.val.hom.a
     (fibreLiftRetraction y) (fibreLiftSection_comp_retraction y)
     (isSquareZeroClosedImmersion_fibreLiftSection y) (fibreLiftScheme_left_eq y)
     (fibreLiftSection_conj y) hK τ.val.right.a hab hm
   exact ⟨α, hα, Functor.Fiber.hom_ext (Under.UnderMorphism.ext
-    (TwoFibreProductOver.Hom.ext' hαn hbb.symm))⟩
+    (CategoryTheory.TwoFibreProductOver.Hom.ext' hαn hbb.symm))⟩
 
 end Single
 
@@ -450,41 +452,41 @@ needs the comparison of the lifts of `E₀` of a lift of `w₀` and of its pullb
 change along `𝒪_{X₀}[V] ⟶ 𝒪_{X₀}[W]`, natural in automorphisms (the comparison `chi` of
 0DLL-G23 / 0DLL-G4-2, the same input as
 `AlgebraicGeometry.Space.ComplexesSituation.FibreLiftClassPullback`). -/
-def FibreTrivialAutNatural (hfib : (complexesFunctor D).IsFiberedInGroupoids)
+def FibreTrivialAutNatural (hfib : (CategoryTheory.Functor.IsFiberedInGroupoids (complexesFunctor D)))
     (hK : DerivedCategory.TStructure.t.minus x₀.E) : Prop :=
   ∀ {V W : FGModuleCat.{u} k} (f : V ⟶ W)
     (g : (coefficientHomLinearFunctor.{u + 1} (fieldPointCoefficientMap D iΛ x₀ hx₀ hk)
       x₀.E).obj V),
     fibreLiftUnipotentAut
-        (trivialDeformation k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
-          (TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
+        (trivialDeformation k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
+          (CategoryTheory.TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
             (baseProj D.Y) (complexesToBaseObjects D) (schemePointToBase D.Y x₀.T.left x₀.T.hom))
           (fibreBasePoint D x₀) (fibreBasePoint_eq_algebraOver D iΛ x₀ hx₀ hk)
-          (TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _ hfib
-            (Functor.IsFiberedInGroupoids.over_map x₀.T.left.hom)
+          (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _ hfib
+            (CategoryTheory.Functor.IsFiberedInGroupoids.over_map x₀.T.left.hom)
             (baseProj_isFiberedInGroupoids D.Y) (complexesToBaseObjects_comp D)
             (schemePointToBase_comp D.Y x₀.T.left x₀.T.hom))
           ((fgSiteModule B hk).obj W)) hK
         ((coefficientHomLinearFunctor.{u + 1} (fieldPointCoefficientMap D iΛ x₀ hx₀ hk)
           x₀.E).map f g) =
       (infinitesimalAutomorphismSetFunctor k B S hS
-          (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
-          (TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
+          (CategoryTheory.TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
             (baseProj D.Y) (complexesToBaseObjects D) (schemePointToBase D.Y x₀.T.left x₀.T.hom))
           (fibreBasePoint D x₀) (fibreBasePoint_eq_algebraOver D iΛ x₀ hx₀ hk)
-          (TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _ hfib
-            (Functor.IsFiberedInGroupoids.over_map x₀.T.left.hom)
+          (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _ hfib
+            (CategoryTheory.Functor.IsFiberedInGroupoids.over_map x₀.T.left.hom)
             (baseProj_isFiberedInGroupoids D.Y) (complexesToBaseObjects_comp D)
             (schemePointToBase_comp D.Y x₀.T.left x₀.T.hom))).map
           ((fgSiteModule B hk).map f)
         (fibreLiftUnipotentAut
-          (trivialDeformation k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
-            (TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
+          (trivialDeformation k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
+            (CategoryTheory.TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
               (baseProj D.Y) (complexesToBaseObjects D)
               (schemePointToBase D.Y x₀.T.left x₀.T.hom))
             (fibreBasePoint D x₀) (fibreBasePoint_eq_algebraOver D iΛ x₀ hx₀ hk)
-            (TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _ hfib
-              (Functor.IsFiberedInGroupoids.over_map x₀.T.left.hom)
+            (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _ hfib
+              (CategoryTheory.Functor.IsFiberedInGroupoids.over_map x₀.T.left.hom)
               (baseProj_isFiberedInGroupoids D.Y) (complexesToBaseObjects_comp D)
               (schemePointToBase_comp D.Y x₀.T.left x₀.T.hom))
             ((fgSiteModule B hk).obj V)) hK g)
@@ -496,3 +498,4 @@ end ComplexesSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -96,7 +96,7 @@ theorem surjective_smul_germ_of_surjective_smul {X : Scheme.{u}} (L : X.Modules)
   replace hc : c • L.presheaf.map (homOfLE hVW).op e = g := hc
   refine ⟨X.presheaf.germ V y hyV c, ?_⟩
   change X.presheaf.germ V y hyV c • L.presheaf.germ W y hy e = m
-  rw [← L.presheaf.germ_res_apply (homOfLE hVW) y hyV e, ← Scheme.Modules.germ_smul L hyV, hc, hg]
+  rw [← L.presheaf.germ_res_apply (homOfLE hVW) y hyV e, ← AlgebraicGeometry.Scheme.Modules.germ_smul L hyV, hc, hg]
 
 /-- **A generator of a free rank one stalk is a basis.** If some element of the stalk is a stalk
 basis and multiplication by `m'` is surjective, then `m'` is a stalk basis too: `m'` is a
@@ -142,19 +142,19 @@ namespace AlgebraicGeometry
 
 /-- Multiplication by a meromorphic section, read on the sections over an open set: it is the
 scalar action, typed at the sheaf of meromorphic sections regarded as an `𝒪_X`-module. -/
-private theorem meromorphicSectionMul_app_apply (Y : Scheme.{u}) (L : Y.Modules)
-    (s : MeromorphicSection Y.sheaf L) (V : (Opens Y)ᵒᵖ)
+private theorem _root_.Stacks.AlgebraicGeometry.meromorphicSectionMul_app_apply (Y : Scheme.{u}) (L : Y.Modules)
+    (s : Stacks.AlgebraicGeometry.MeromorphicSection Y.sheaf L) (V : (Opens Y)ᵒᵖ)
     (c : (Stacks.Sheaves.Differentials.ringSheaf
       (J := Opens.grothendieckTopology Y) Y.sheaf).obj.obj V) :
-    ((meromorphicSectionMul Y L s).val.app V).hom c =
-      c • (show (meromorphicSectionSheafAsModule Y L).val.obj V from s.eval V) := rfl
+    ((Stacks.AlgebraicGeometry.meromorphicSectionMul Y L s).val.app V).hom c =
+      c • (show (Stacks.AlgebraicGeometry.meromorphicSectionSheafAsModule Y L).val.obj V from s.eval V) := rfl
 
 /-- Restriction of sections is semilinear, in the spelling the denominator lemmas state the
 normal form `b · s = a · g` in. Both the scalar and the section are restricted inside that
 spelling: writing the restricted scalar as `Y.presheaf.map`, which is the same element read in
 `CommRingCat`, makes the defeq check between the two module structures on the sections blow
 past the heartbeat limit. -/
-private theorem restrictₛₗ_smul (Y : Scheme.{u}) (L : Y.Modules) {V W : Y.Opens} (h : V ≤ W)
+private theorem _root_.Stacks.AlgebraicGeometry.restrictₛₗ_smul (Y : Scheme.{u}) (L : Y.Modules) {V W : Y.Opens} (h : V ≤ W)
     (a : (Stacks.Sheaves.Differentials.ringSheaf
       (J := Opens.grothendieckTopology Y) Y.sheaf).obj.obj (op W))
     (g : L.val.obj (op W)) :
@@ -172,29 +172,29 @@ ring and the germ of `g` is a stalk basis, then so is the germ of that section.
 Stated over an abstract open set and abstract sections, with no restriction map in it: the two
 module structures on the sections of `L` are then never compared under a restriction, which is
 what makes this elaborate at all. -/
-private theorem exists_isStalkBasis_of_isUnit_denominator (Y : Scheme.{u}) (L : Y.Modules)
-    (s : MeromorphicSection Y.sheaf L) {y : Y} {V : Y.Opens} (hyV : y ∈ V)
+private theorem _root_.Stacks.AlgebraicGeometry.exists_isStalkBasis_of_isUnit_denominator (Y : Scheme.{u}) (L : Y.Modules)
+    (s : Stacks.AlgebraicGeometry.MeromorphicSection Y.sheaf L) {y : Y} {V : Y.Opens} (hyV : y ∈ V)
     {b : (Stacks.Sheaves.Differentials.ringSheaf
       (J := Opens.grothendieckTopology Y) Y.sheaf).obj.obj (op V)} (hb : IsUnit b)
     (a : (Stacks.Sheaves.Differentials.ringSheaf
       (J := Opens.grothendieckTopology Y) Y.sheaf).obj.obj (op V))
     (g : L.val.obj (op V))
-    (heq : ((meromorphicSectionMul Y L s).val.app (op V)).hom b =
-      ((toMeromorphicSectionSheafAsModule Y L).val.app (op V)).hom (a • g))
+    (heq : ((Stacks.AlgebraicGeometry.meromorphicSectionMul Y L s).val.app (op V)).hom b =
+      ((Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule Y L).val.app (op V)).hom (a • g))
     (hga : IsUnit (Y.presheaf.germ V y hyV (show Γ(Y, V) from a)))
     (hbasg : Stacks.Divisors.IsStalkBasis L y (L.presheaf.germ V y hyV (show Γ(L, V) from g))) :
     ∃ t : L.val.obj (op V),
-      ((toMeromorphicSectionSheafAsModule Y L).val.app (op V)).hom t = s.val (op V) ∧
+      ((Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule Y L).val.app (op V)).hom t = s.val (op V) ∧
         Stacks.Divisors.IsStalkBasis L y
           (L.presheaf.germ V y hyV (show Γ(L, V) from t)) := by
   obtain ⟨c₀, hc₀⟩ := hb.exists_left_inv
   refine ⟨(c₀ * a) • g, ?_, ?_⟩
   · -- `s` is the meromorphic image of `(b⁻¹ a) · g`
-    have h1 : ((toMeromorphicSectionSheafAsModule Y L).val.app (op V)).hom ((c₀ * a) • g) =
-        c₀ • ((toMeromorphicSectionSheafAsModule Y L).val.app (op V)).hom (a • g) := by
+    have h1 : ((Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule Y L).val.app (op V)).hom ((c₀ * a) • g) =
+        c₀ • ((Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule Y L).val.app (op V)).hom (a • g) := by
       rw [mul_smul]
-      exact ((toMeromorphicSectionSheafAsModule Y L).val.app (op V)).hom.map_smul c₀ _
-    rw [h1, ← heq, meromorphicSectionMul_app_apply Y L s (op V) b, smul_smul, hc₀, one_smul]
+      exact ((Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule Y L).val.app (op V)).hom.map_smul c₀ _
+    rw [h1, ← heq, Stacks.AlgebraicGeometry.meromorphicSectionMul_app_apply Y L s (op V) b, smul_smul, hc₀, one_smul]
   · -- its germ is a unit multiple of the germ of `g`, hence a stalk basis
     have hc₀' : (show Γ(Y, V) from c₀) * (show Γ(Y, V) from b) = 1 := hc₀
     have hgc₀ : IsUnit (Y.presheaf.germ V y hyV (show Γ(Y, V) from c₀)) := by
@@ -207,7 +207,7 @@ private theorem exists_isStalkBasis_of_isUnit_denominator (Y : Scheme.{u}) (L : 
       exact hgc₀.mul hga
     have hsmulbridge : (show Γ(L, V) from (c₀ * a) • g) =
         (show Γ(Y, V) from c₀ * a) • (show Γ(L, V) from g) := rfl
-    rw [hsmulbridge, Scheme.Modules.germ_smul L hyV]
+    rw [hsmulbridge, Stacks.AlgebraicGeometry.Scheme.Modules.germ_smul L hyV]
     exact hbasg.smul_of_isUnit hunit
 
 /-- **Near a generic point of an irreducible component a regular meromorphic section of an
@@ -219,19 +219,19 @@ affine open, and regularity of `s` makes the numerator `a` one as well. The loca
 generic point of an irreducible component has dimension zero, so both germs are units; shrinking
 to the basic open set of `b` makes `b` invertible on sections, and `s` is there the meromorphic
 image of `(b⁻¹ a) · g`, whose germ is a unit multiple of the germ of `g`. -/
-theorem exists_isStalkBasis_toMeromorphicSectionSheafAsModule_eq (Y : Scheme.{u})
+theorem _root_.Stacks.AlgebraicGeometry.exists_isStalkBasis_toMeromorphicSectionSheafAsModule_eq (Y : Scheme.{u})
     (L : Y.Modules)
-    (hL : AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property L)
-    (s : MeromorphicSection Y.sheaf L) (hs : IsRegularMeromorphicSection Y.sheaf L s)
+    (hL : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property L)
+    (s : Stacks.AlgebraicGeometry.MeromorphicSection Y.sheaf L) (hs : Stacks.AlgebraicGeometry.IsRegularMeromorphicSection Y.sheaf L s)
     {y : Y} (hy : y ∈ genericPoints Y) :
     ∃ (V : Y.Opens) (hyV : y ∈ V) (t : L.val.obj (op V)),
-      ((toMeromorphicSectionSheafAsModule Y L).val.app (op V)).hom t = s.val (op V) ∧
+      ((Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule Y L).val.app (op V)).hom t = s.val (op V) ∧
         Stacks.Divisors.IsStalkBasis L y
           (L.presheaf.germ V y hyV (show Γ(L, V) from t)) := by
   obtain ⟨V₀, hyV₀, hV₀, g, hgsurj, b, hb, a, heq⟩ :=
-    exists_isAffineOpen_nhds_denominator_numerator Y L s hL y
+    Stacks.AlgebraicGeometry.exists_isAffineOpen_nhds_denominator_numerator Y L s hL y
   have ha : (show Γ(Y, V₀) from a) ∈ (Γ(Y, V₀))⁰ :=
-    numerator_mem_nonZeroDivisors Y L s hs hb heq
+    Stacks.AlgebraicGeometry.numerator_mem_nonZeroDivisors Y L s hs hb heq
   -- the germs at `y` of the denominator and of the numerator are units
   have hunit : ∀ x : Γ(Y, V₀), x ∈ (Γ(Y, V₀))⁰ → IsUnit (Y.presheaf.germ V₀ y hyV₀ x) :=
     fun x hx => Stacks.AlgebraicGeometry.GenericPointSheaf.isUnit_of_mem_nonZeroDivisors_stalk hy
@@ -246,15 +246,15 @@ theorem exists_isStalkBasis_toMeromorphicSectionSheafAsModule_eq (Y : Scheme.{u}
   have hyb : y ∈ Y.basicOpen b := (Y.mem_basicOpen b y hyV₀).mpr (hunit b hb)
   have hVV₀ : V₀ ⊓ Y.basicOpen b ≤ V₀ := inf_le_left
   have hyV : y ∈ V₀ ⊓ Y.basicOpen b := ⟨hyV₀, hyb⟩
-  have heq2 : ((meromorphicSectionMul Y L s).val.app (op (V₀ ⊓ Y.basicOpen b))).hom
+  have heq2 : ((Stacks.AlgebraicGeometry.meromorphicSectionMul Y L s).val.app (op (V₀ ⊓ Y.basicOpen b))).hom
         ((Y.presheaf.map (homOfLE hVV₀).op).hom b) =
-      ((toMeromorphicSectionSheafAsModule Y L).val.app (op (V₀ ⊓ Y.basicOpen b))).hom
+      ((Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule Y L).val.app (op (V₀ ⊓ Y.basicOpen b))).hom
         (((Stacks.Sheaves.Differentials.ringSheaf
             (J := Opens.grothendieckTopology Y) Y.sheaf).obj.map (homOfLE hVV₀).op).hom a •
           (L.val.restrictₛₗ (homOfLE hVV₀).op g : L.val.obj (op (V₀ ⊓ Y.basicOpen b)))) :=
-    (meromorphicSectionMul_app_res_eq Y L s hVV₀ b (a • g) heq).trans
-      (congrArg (fun z => ((toMeromorphicSectionSheafAsModule Y L).val.app
-        (op (V₀ ⊓ Y.basicOpen b))).hom z) (restrictₛₗ_smul Y L hVV₀ a g))
+    (Stacks.AlgebraicGeometry.meromorphicSectionMul_app_res_eq Y L s hVV₀ b (a • g) heq).trans
+      (congrArg (fun z => ((Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule Y L).val.app
+        (op (V₀ ⊓ Y.basicOpen b))).hom z) (Stacks.AlgebraicGeometry.restrictₛₗ_smul Y L hVV₀ a g))
   have hgermg : L.presheaf.germ (V₀ ⊓ Y.basicOpen b) y hyV
         (show Γ(L, V₀ ⊓ Y.basicOpen b) from
           (L.val.restrictₛₗ (homOfLE hVV₀).op g : L.val.obj (op (V₀ ⊓ Y.basicOpen b)))) =
@@ -266,9 +266,9 @@ theorem exists_isStalkBasis_toMeromorphicSectionSheafAsModule_eq (Y : Scheme.{u}
             (J := Opens.grothendieckTopology Y) Y.sheaf).obj.map (homOfLE hVV₀).op).hom a) =
       Y.presheaf.germ V₀ y hyV₀ (show Γ(Y, V₀) from a) :=
     Y.presheaf.germ_res_apply (homOfLE hVV₀) y hyV (show Γ(Y, V₀) from a)
-  obtain ⟨t, ht1, ht2⟩ := exists_isStalkBasis_of_isUnit_denominator Y L s hyV
+  obtain ⟨t, ht1, ht2⟩ := Stacks.AlgebraicGeometry.exists_isStalkBasis_of_isUnit_denominator Y L s hyV
     (b := (Y.presheaf.map (homOfLE hVV₀).op).hom b)
-    (isUnit_presheaf_map_of_le_basicOpen Y b inf_le_right hVV₀)
+    (Stacks.AlgebraicGeometry.isUnit_presheaf_map_of_le_basicOpen Y b inf_le_right hVV₀)
     (((Stacks.Sheaves.Differentials.ringSheaf
       (J := Opens.grothendieckTopology Y) Y.sheaf).obj.map (homOfLE hVV₀).op).hom a)
     (L.val.restrictₛₗ (homOfLE hVV₀).op g) heq2

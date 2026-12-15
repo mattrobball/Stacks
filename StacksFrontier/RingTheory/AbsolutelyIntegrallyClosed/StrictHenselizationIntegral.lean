@@ -45,9 +45,10 @@ positive-characteristic alternative of **Stacks 0ATF**.
   behind `HenselianLocalRing.isIntegral_val_inv`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v
 
@@ -125,3 +126,4 @@ theorem atPrime_of_indEtale (h : IsAbsoluteIntegralClosure A B)
 end IsAbsoluteIntegralClosure
 
 end
+end Stacks

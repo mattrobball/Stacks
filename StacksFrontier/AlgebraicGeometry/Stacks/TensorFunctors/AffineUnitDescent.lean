@@ -23,14 +23,16 @@ the object with the sections over the members.
 
 @[expose] public section
 
-open CategoryTheory Opposite TensorProduct
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe u v w
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} (hp : p.IsFiberedInGroupoids)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The sections map of a morphism of presheaves of modules, as a linear map over the commutative
 ring of sections. -/
@@ -53,7 +55,7 @@ theorem bijective_app_of_isLocallyBijective_of_isCartesianOnAffines
     [PresheafOfModules.IsLocallySurjective (BigFppfOver.associatedTopology B S hS p .fppf) η]
     (hP : IsCartesianOnAffines hp P) (hN : IsCartesianOnAffines hp N) {x : 𝒳}
     (hx : IsAffineOver B S hS (p.obj x)) : Function.Bijective (η.app (op x)) := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) := hx
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) := hx
   constructor
   · intro m m' hmm'
     have hS' := Presheaf.equalizerSieve_mem (BigFppfOver.associatedTopology B S hS p .fppf)
@@ -62,9 +64,9 @@ theorem bijective_app_of_isLocallyBijective_of_isCartesianOnAffines
       exists_finite_affine_fppf_ofArrows_le B S hS p hp hx hS'
     let : ∀ i, Algebra (sectionRing hp x) (sectionRing hp (z i)) :=
       fun i => sectionAlgebra hp (φ i)
-    have : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (z i))) := haff
+    have : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (z i))) := haff
     have : Module.FaithfullyFlat (sectionRing hp x) (∀ i, sectionRing hp (z i)) :=
-      _root_.AlgebraicGeometry.faithfullyFlat_pi_gamma_of_ofArrows_mem_fppfPrecoverage _ hfppf
+      AlgebraicGeometry.faithfullyFlat_pi_gamma_of_ofArrows_mem_fppfPrecoverage _ hfppf
         (fun _ => rfl)
     let := sectionModule hp P x
     have hinj := PresheafOfModules.injective_map_of_forall_injective_baseChange (N := P) φ
@@ -81,9 +83,9 @@ theorem bijective_app_of_isLocallyBijective_of_isCartesianOnAffines
       exists_finite_affine_fppf_ofArrows_le B S hS p hp hx hS'
     let : ∀ i, Algebra (sectionRing hp x) (sectionRing hp (z i)) :=
       fun i => sectionAlgebra hp (φ i)
-    have : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (z i))) := haff
+    have : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (z i))) := haff
     have : Module.FaithfullyFlat (sectionRing hp x) (∀ i, sectionRing hp (z i)) :=
-      _root_.AlgebraicGeometry.faithfullyFlat_pi_gamma_of_ofArrows_mem_fppfPrecoverage _ hfppf
+      AlgebraicGeometry.faithfullyFlat_pi_gamma_of_ofArrows_mem_fppfPrecoverage _ hfppf
         (fun _ => rfl)
     let := sectionModule hp P x
     let := sectionModule hp N x
@@ -108,3 +110,4 @@ theorem bijective_app_of_isLocallyBijective_of_isCartesianOnAffines
       (n := nx) hmem
 
 end AlgebraicGeometry.FibredSite
+end Stacks

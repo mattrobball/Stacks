@@ -47,15 +47,17 @@ equalities of germs are realized by restriction to one neighbourhood
 * [Stacks Project, Tag 04I6](https://stacks.math.columbia.edu/tag/04I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 /-! ### Evaluation of a transported system -/
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-- Pushing a polynomial system and a point along a ring map commutes with evaluation.  This is
 the computation behind `MvPolynomial.isSolution_comp`, isolated so that it can also be used in
@@ -70,6 +72,7 @@ theorem eval_map_ringHom_comp {R A A' : Type*} [CommRing R] [CommRing A] [CommRi
 end MvPolynomial
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Finitely many equalities of germs are realized on one neighbourhood -/
 
@@ -147,7 +150,7 @@ end RefinementRing
 
 section Germ
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (p : (SmallEtale.topology B S hS).Point.{u})
 
 /-- The germ map `Γ(U, ⊤) ⟶ 𝒪_{S,p}` of the structure sheaf at a point of the small étale site
@@ -239,7 +242,7 @@ end Germ
 
 namespace SolutionPresentation
 
-variable {B : BigEtaleSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigEtaleSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {R : Type u} [CommRing R] {ψ : R →+* ↥Γ(S, ⊤)} {n : ℕ}
   {P : Fin n → MvPolynomial (Fin n) R} (pres : SolutionPresentation B S hS ψ P)
   (p : (SmallEtale.topology B S hS).Point.{u})
@@ -394,3 +397,4 @@ end SolutionPresentation
 end AlgebraicGeometry
 
 end
+end Stacks

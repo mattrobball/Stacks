@@ -13,6 +13,7 @@ maximal-ideal-adic topology.
 
 @[expose] public section
 
+namespace Stacks
 open IsLocalRing
 
 /-- Adic completeness for the maximal ideal transports along a ring isomorphism of local
@@ -24,3 +25,4 @@ theorem isAdicComplete_maximalIdeal_of_ringEquiv {S T : Type*}
     eq_maximalIdeal (Ideal.map_isMaximal_of_equiv e)
   rw [← hmap]
   exact (IsAdicComplete.congr_ringEquiv (maximalIdeal S) e).2 inferInstance
+end Stacks

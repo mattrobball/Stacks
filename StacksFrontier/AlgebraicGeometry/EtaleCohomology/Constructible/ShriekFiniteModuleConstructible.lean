@@ -48,13 +48,15 @@ between free modules rather than through extensions.
 * [Stacks Project, Tag 03S3](https://stacks.math.columbia.edu/tag/03S3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u r w
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- The direct sum of `n` copies of the free rank-one `Λ`-module `ULift Λ`. -/
 public abbrev finFreeSigma (Λ : Type v) [CommRing Λ] (n : ℕ) : ModuleCat.{v} Λ :=
@@ -101,6 +103,7 @@ public theorem exists_cokernel_finFreeSigma_of_finite (Λ : Type v) [CommRing Λ
 end ModuleCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
 
@@ -194,7 +197,7 @@ private abbrev constructibleModuleSheavesFinite :
 /-- The constructible sheaves of `R`-modules form a weak Serre subcategory; this is Stacks 03RZ (3)
 with its coefficient universe pinned to the one of this file. -/
 private instance isWeakSerreClass_constructibleModuleSheavesFinite :
-    (constructibleModuleSheavesFinite B X R).IsWeakSerreClass :=
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (constructibleModuleSheavesFinite B X R)) :=
   SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, u + 1, u + 1} B X R
 
 /-- A weak Serre subcategory is closed under finite coproducts: a binary coproduct is a binary
@@ -248,3 +251,4 @@ public theorem isConstructibleModuleSheaf_moduleShriek
 end AlgebraicGeometry
 
 end
+end Stacks

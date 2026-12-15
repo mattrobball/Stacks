@@ -36,9 +36,10 @@ All names are in the namespace `CategoryTheory.SimplicialSiteSituation`.
 * [Stacks Project, Tag 0D9K](https://stacks.math.columbia.edu/tag/0D9K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 open Stacks.DerivedTensor.AbelianSheaves
 open scoped Simplicial
 
@@ -144,3 +145,4 @@ end AugmentationProjection
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

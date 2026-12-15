@@ -33,6 +33,7 @@ residue-field maps is well typed.
 * [Stacks Project, Tag 04HB](https://stacks.math.columbia.edu/tag/04HB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -40,26 +41,27 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Two morphisms that agree at `x` and induce the same residue-field map there agree after
 composing with the canonical morphism from the spectrum of the residue field at `x`. -/
-public theorem Scheme.fromSpecResidueField_comp_eq_of_residueFieldMap_eq {X Y : Scheme.{u}}
+public theorem Scheme.fromSpecResidueField_comp_eq_of_residueFieldMap_eq {X Y : AlgebraicGeometry.Scheme.{u}}
     (f g : X ⟶ Y) (x : X) (hfg : f x = g x)
     (hκ : f.residueFieldMap x = (Y.residueFieldCongr hfg).hom ≫ g.residueFieldMap x) :
     X.fromSpecResidueField x ≫ f = X.fromSpecResidueField x ≫ g :=
   calc
     X.fromSpecResidueField x ≫ f =
-        Spec.map (f.residueFieldMap x) ≫ Y.fromSpecResidueField (f x) :=
-      (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField f x).symm
-    _ = Spec.map (g.residueFieldMap x) ≫ Y.fromSpecResidueField (g x) := by
-      rw [hκ, Spec.map_comp, Category.assoc, Scheme.residueFieldCongr_fromSpecResidueField hfg]
+        AlgebraicGeometry.Spec.map (f.residueFieldMap x) ≫ Y.fromSpecResidueField (f x) :=
+      (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField f x).symm
+    _ = AlgebraicGeometry.Spec.map (g.residueFieldMap x) ≫ Y.fromSpecResidueField (g x) := by
+      rw [hκ, AlgebraicGeometry.Spec.map_comp, Category.assoc, AlgebraicGeometry.Scheme.residueFieldCongr_fromSpecResidueField hfg]
     _ = X.fromSpecResidueField x ≫ g :=
-      Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField g x
+      AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField g x
 
 /-- Two morphisms over `S` to a scheme unramified over `S` which have the same value and
 induce the same residue-field map at `x` agree on an open neighbourhood of `x`. -/
 @[stacks 04HB, ega "IV 17.4.7" "open nbhd U, f|U=g|U"]
-public theorem exists_open_eq_of_residueFieldMap_eq {S : Scheme.{u}} {X Y : Over S}
+public theorem exists_open_eq_of_residueFieldMap_eq {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S}
     (f g : X ⟶ Y) (x : X.left) [Unramified Y.hom]
     (hfg : f.left x = g.left x)
     (hκ : f.left.residueFieldMap x =
@@ -67,7 +69,7 @@ public theorem exists_open_eq_of_residueFieldMap_eq {S : Scheme.{u}} {X Y : Over
     ∃ U : X.left.Opens, x ∈ U ∧ U.ι ≫ f.left = U.ι ≫ g.left := by
   let q : X.left ⟶ pullback Y.hom Y.hom :=
     pullback.lift f.left g.left (by rw [f.w, g.w])
-  let p : Spec (X.left.residueField x) := IsLocalRing.closedPoint (X.left.residueField x)
+  let p : AlgebraicGeometry.Spec (X.left.residueField x) := IsLocalRing.closedPoint (X.left.residueField x)
   have hdiag : (X.left.fromSpecResidueField x ≫ f.left) ≫ pullback.diagonal Y.hom =
       X.left.fromSpecResidueField x ≫ q := by
     apply pullback.hom_ext
@@ -75,18 +77,18 @@ public theorem exists_open_eq_of_residueFieldMap_eq {S : Scheme.{u}} {X Y : Over
     · simpa only [Category.assoc, pullback.diagonal_snd, Category.comp_id, q, pullback.lift_snd]
         using Scheme.fromSpecResidueField_comp_eq_of_residueFieldMap_eq f.left g.left x hfg hκ
   have hxrange : q x ∈ (pullback.diagonal Y.hom).opensRange := by
-    rw [Scheme.Hom.mem_opensRange]
+    rw [AlgebraicGeometry.Scheme.Hom.mem_opensRange]
     refine ⟨f.left x, ?_⟩
     have h := congrArg (fun m => m p) hdiag
     change pullback.diagonal Y.hom (f.left ((X.left.fromSpecResidueField x) p)) =
       q ((X.left.fromSpecResidueField x) p) at h
-    simpa only [Scheme.fromSpecResidueField_apply x p] using h
+    simpa only [AlgebraicGeometry.Scheme.fromSpecResidueField_apply x p] using h
   let U : X.left.Opens := q ⁻¹ᵁ (pullback.diagonal Y.hom).opensRange
   have hsub : Set.range (U.ι ≫ q) ⊆ Set.range (pullback.diagonal Y.hom) := by
     rintro z ⟨w, rfl⟩
-    exact Scheme.Hom.mem_opensRange.mp w.property
-  let l := IsOpenImmersion.lift (pullback.diagonal Y.hom) (U.ι ≫ q) hsub
-  have hl : l ≫ pullback.diagonal Y.hom = U.ι ≫ q := IsOpenImmersion.lift_fac _ _ _
+    exact AlgebraicGeometry.Scheme.Hom.mem_opensRange.mp w.property
+  let l := AlgebraicGeometry.IsOpenImmersion.lift (pullback.diagonal Y.hom) (U.ι ≫ q) hsub
+  have hl : l ≫ pullback.diagonal Y.hom = U.ι ≫ q := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   refine ⟨U, hxrange, ?_⟩
   calc
     U.ι ≫ f.left = (l ≫ pullback.diagonal Y.hom) ≫ pullback.fst Y.hom Y.hom := by
@@ -100,3 +102,4 @@ public theorem exists_open_eq_of_residueFieldMap_eq {S : Scheme.{u}} {X Y : Over
 end AlgebraicGeometry
 
 end
+end Stacks

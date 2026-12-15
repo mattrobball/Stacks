@@ -79,6 +79,7 @@ function is `φ_{I,M}(n) = length_R (I^n M / I^(n+1) M)`, for `n ≥ 0`.
 
 @[expose] public section
 
+namespace Stacks
 /-- The characteristic function `χ_{I,M}(n) = length_R (M / I^(n+1) M)`, valued in `ℕ∞`, where
 `I^(n+1) M` is the submodule `I ^ (n + 1) • ⊤`. -/
 noncomputable def chi {R : Type*} [CommRing R] (I : Ideal R)
@@ -814,3 +815,6 @@ theorem degree_sub_lt
   exact ⟨h₁, hdeg_eq ▸ h₁⟩
 
 end HilbertSamuel
+end
+end
+end Stacks

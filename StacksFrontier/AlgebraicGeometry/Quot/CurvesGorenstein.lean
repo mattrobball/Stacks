@@ -61,11 +61,13 @@ The open substack itself, and the two characterizations of it, are in
 * [Stacks Project, Tag 0C05](https://stacks.math.columbia.edu/tag/0C05)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -126,16 +128,16 @@ Tag 0E15 it is Gorenstein exactly when the morphism of schemes is flat with Gore
 and over a field the only fibre is the source. -/
 theorem isGorenstein_schemeSpaceMap_iff_of_target_eq_spec
     {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U) (k : Type u) [Field k]
-    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = Spec (.of k))
-    [Flat ((BigFppfOver.toScheme B integerBase hZ).map g)]
+    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g)]
     (hfib : ∀ v : (BigFppfOver.toScheme B integerBase hZ).obj U,
-      IsLocallyNoetherian (((BigFppfOver.toScheme B integerBase hZ).map g).fiber v)) :
+      AlgebraicGeometry.IsLocallyNoetherian (((BigFppfOver.toScheme B integerBase hZ).map g).fiber v)) :
     Space.IsGorenstein B integerBase hZ (schemeSpaceMap g).hom ↔
       IsGorenstein ((BigFppfOver.toScheme B integerBase hZ).obj T) := by
   refine (Space.isGorenstein_yoneda_map_iff B integerBase hZ T U g hfib).trans
-    ((and_iff_right (inferInstanceAs (Flat ((BigFppfOver.toScheme B integerBase hZ).map g)))).trans
+    ((and_iff_right (inferInstanceAs (AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g)))).trans
       ?_)
-  have key : ∀ (Y : Scheme.{u}) (_ : Y = Spec (.of k))
+  have key : ∀ (Y : AlgebraicGeometry.Scheme.{u}) (_ : Y = AlgebraicGeometry.Spec (.of k))
       (h : (BigFppfOver.toScheme B integerBase hZ).obj T ⟶ Y),
       (∀ y : Y, IsGorenstein (h.fiber y)) ↔
         IsGorenstein ((BigFppfOver.toScheme B integerBase hZ).obj T) := by
@@ -151,8 +153,8 @@ most one. Then the family of curves of `g` is Gorenstein exactly when the source
 Gorenstein. -/
 theorem isGorensteinFamily_curveFamilyOfSchemeMorphism_iff
     {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U) (k : Type u) [Field k]
-    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = Spec (.of k))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = AlgebraicGeometry.Spec (.of k))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1) :
     IsGorensteinFamily B hZ
         (curveFamilyOfSchemeMorphism B hZ g
@@ -165,11 +167,11 @@ theorem isGorensteinFamily_curveFamilyOfSchemeMorphism_iff
       IsGorenstein ((BigFppfOver.toScheme B integerBase hZ).obj T) := by
   set F := BigFppfOver.toScheme B integerBase hZ
   have := flat_of_eq_spec_field (F.map g) k hU
-  have hfib : ∀ v : F.obj U, IsLocallyNoetherian ((F.map g).fiber v) := fun v => by
-    have : LocallyOfFiniteType ((F.map g).fiberToSpecResidueField v) := by
-      change LocallyOfFiniteType (pullback.snd (F.map g) ((F.obj U).fromSpecResidueField v))
+  have hfib : ∀ v : F.obj U, AlgebraicGeometry.IsLocallyNoetherian ((F.map g).fiber v) := fun v => by
+    have : AlgebraicGeometry.LocallyOfFiniteType ((F.map g).fiberToSpecResidueField v) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (pullback.snd (F.map g) ((F.obj U).fromSpecResidueField v))
       infer_instance
-    exact LocallyOfFiniteType.isLocallyNoetherian ((F.map g).fiberToSpecResidueField v)
+    exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((F.map g).fiberToSpecResidueField v)
   -- Spell the structure morphism as `schemeSpaceMap g`, as in the lemma applied below; otherwise
   -- `exact` unfolds the `IsGorenstein` abbreviations down to the derived category to compare them.
   dsimp only [IsGorensteinFamily, curveFamilyOfSchemeMorphism]
@@ -178,3 +180,4 @@ theorem isGorensteinFamily_curveFamilyOfSchemeMorphism_iff
 end AlgebraicGeometry
 
 end
+end Stacks

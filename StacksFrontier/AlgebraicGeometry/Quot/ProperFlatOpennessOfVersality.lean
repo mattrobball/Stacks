@@ -41,22 +41,24 @@ Stacks 0CXU to Stacks 0D3X and Stacks 0D59.
 * [Stacks Project, Tag 0CXU](https://stacks.math.columbia.edu/tag/0CXU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Deformation.Artin
+open _root_.CategoryTheory Deformation.Artin
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Openness of versality for `Spaces'_{fp, flat, proper}` from Artin's criterion.** Over a
 locally Noetherian base `S`, if the diagonal of the stack of finitely presented, flat and proper
 families of algebraic spaces is representable by algebraic spaces, the stack has (RS\*), and
 square-zero systems are effective, then the stack satisfies openness of versality: this is
 Stacks 0CXU, with limit preservation from Stacks 0D1I. -/
-theorem openVersalityOf_cartesianProperFlat_of_isSquareZeroEffective [IsLocallyNoetherian S]
+theorem openVersalityOf_cartesianProperFlat_of_isSquareZeroEffective [AlgebraicGeometry.IsLocallyNoetherian S]
     (hΔ : Stack.HasRepresentableDiagonal B S hS (Space.properFlatSpacesStack B S hS))
     (hRS : SatisfiesRSStar B S hS (cartesianProperFlatProjection B S hS)
       (cartesianProperFlatProjection_isFiberedInGroupoids B S hS))
@@ -87,7 +89,7 @@ theorem curves_openVersalityOf_specZ_of_isSquareZeroEffective
 /-- **The second clause of Stacks 0D59 from the hypotheses of Artin's criterion for
 `Spaces'_{fp, flat, proper}` over a Noetherian scheme `S`**: the stack of `S`-curves, the base
 change of Stacks 0D54, satisfies openness of versality over `S`. -/
-theorem curves_openVersalityOf_of_isSquareZeroEffective [IsNoetherian S]
+theorem curves_openVersalityOf_of_isSquareZeroEffective [AlgebraicGeometry.IsNoetherian S]
     (hΔ : Stack.HasRepresentableDiagonal B S hS (Space.properFlatSpacesStack B S hS))
     (hRS : SatisfiesRSStar B S hS (cartesianProperFlatProjection B S hS)
       (cartesianProperFlatProjection_isFiberedInGroupoids B S hS))
@@ -102,3 +104,4 @@ theorem curves_openVersalityOf_of_isSquareZeroEffective [IsNoetherian S]
 end AlgebraicGeometry
 
 end
+end Stacks

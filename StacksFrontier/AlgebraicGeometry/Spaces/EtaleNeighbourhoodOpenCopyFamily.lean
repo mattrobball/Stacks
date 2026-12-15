@@ -43,17 +43,19 @@ two of which meet over `u`.
 * [Stacks Project, Tag 0GUZ](https://stacks.math.columbia.edu/tag/0GUZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 local instance (priority := high) hasPullbacks_presheaf_etaleNeighbourhoodOpenCopyFamily :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
@@ -95,8 +97,8 @@ theorem exists_etale_neighbourhood_forall_pointsMap_eq
     obtain ⟨U₀, hU₀, g₀, u₀, p₀, hg₀e, hg₀y, hp₀c, hp₀u⟩ :=
       ih (fun j => W j.castSucc) (fun j => hW j.castSucc) (fun j => h j.castSucc)
         (fun j => hh j.castSucc) (fun j => w j.castSucc) (fun j => hwy j.castSucc)
-    have hP : IsAlgebraicSpace B S hS (pullback (h (Fin.last n)) g₀) :=
-      _root_.AlgebraicGeometry.isAlgebraicSpace_pullback B S hS (h (Fin.last n)) g₀
+    have hP : IsAlgebraicSpace B S hS (Limits.pullback (h (Fin.last n)) g₀) :=
+      isAlgebraicSpace_pullback B S hS (h (Fin.last n)) g₀
         (hW (Fin.last n)) hU₀ hY
     have hsnd : IsEtale B S hS (pullback.snd (h (Fin.last n)) g₀) :=
       isEtale_pullback_snd B S hS hU₀ hY (hW (Fin.last n)) (h (Fin.last n)) g₀ (hh (Fin.last n))
@@ -114,13 +116,13 @@ theorem exists_etale_neighbourhood_forall_pointsMap_eq
     obtain ⟨u, hu₁, hu₂⟩ :=
       exists_point_of_isPullback B S hS hcart (w (Fin.last n)) u₀
         ((hwy (Fin.last n)).trans hg₀y.symm)
-    change points B S hS (pullback (h (Fin.last n)) g₀) at u
-    change pointsMap B S hS (pullback (h (Fin.last n)) g₀)
+    change points B S hS (Limits.pullback (h (Fin.last n)) g₀) at u
+    change pointsMap B S hS (Limits.pullback (h (Fin.last n)) g₀)
       (pullback.fst (h (Fin.last n)) g₀) u = w (Fin.last n) at hu₁
-    change pointsMap B S hS (pullback (h (Fin.last n)) g₀)
+    change pointsMap B S hS (Limits.pullback (h (Fin.last n)) g₀)
       (pullback.snd (h (Fin.last n)) g₀) u = u₀ at hu₂
-    refine ⟨pullback (h (Fin.last n)) g₀, hP, pullback.snd (h (Fin.last n)) g₀ ≫ g₀, u,
-      Fin.lastCases (motive := fun i => pullback (h (Fin.last n)) g₀ ⟶ W i)
+    refine ⟨Limits.pullback (h (Fin.last n)) g₀, hP, pullback.snd (h (Fin.last n)) g₀ ≫ g₀, u,
+      Fin.lastCases (motive := fun i => Limits.pullback (h (Fin.last n)) g₀ ⟶ W i)
         (pullback.fst (h (Fin.last n)) g₀)
         (fun j => pullback.snd (h (Fin.last n)) g₀ ≫ p₀ j),
       isEtale_comp B S hS hsnd hg₀e, ?_, ?_, ?_⟩
@@ -150,7 +152,7 @@ theorem exists_etale_neighbourhood_isIso_clopenSubspace_family_of_isEtaleAt
     (hxy : ∀ i, pointsMap B S hS X f (x i) = y)
     (hf : ∀ i, IsEtaleAt B S hS f (x i)) :
     ∃ (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B S hS U) (g : U ⟶ Y)
-      (u : points B S hS U) (V : Fin n → Subfunctor (pullback g f)),
+      (u : points B S hS U) (V : Fin n → Subfunctor (Limits.pullback g f)),
       IsEtale B S hS g ∧
       pointsMap B S hS U g u = y ∧
       (∀ i, IsOpenSubspace B S hS (V i)) ∧
@@ -159,10 +161,10 @@ theorem exists_etale_neighbourhood_isIso_clopenSubspace_family_of_isEtaleAt
       (∀ i, ∃ v : points B S hS (V i).toFunctor,
         pointsMap B S hS (V i).toFunctor ((V i).ι ≫ pullback.fst g f) v = u ∧
         pointsMap B S hS (V i).toFunctor ((V i).ι ≫ pullback.snd g f) v = x i) ∧
-      (∀ i j, i ≠ j → ∀ z : points B S hS (pullback g f),
+      (∀ i j, i ≠ j → ∀ z : points B S hS (Limits.pullback g f),
         z ∈ Set.range (pointsMap B S hS (V i).toFunctor (V i).ι) →
         z ∈ Set.range (pointsMap B S hS (V j).toFunctor (V j).ι) →
-        pointsMap B S hS (pullback g f) (pullback.fst g f) z ≠ u) := by
+        pointsMap B S hS (Limits.pullback g f) (pullback.fst g f) z ≠ u) := by
   classical
   choose A hA a ha hAet using hf
   obtain ⟨U, hU, g, u, p, hge, hgy, hpc, hpu⟩ :=
@@ -174,8 +176,8 @@ theorem exists_etale_neighbourhood_isIso_clopenSubspace_family_of_isEtaleAt
     rw [Category.id_comp, Category.assoc, hpc i]
   have htu : ∀ i, pointsMap B S hS U (p i ≫ (A i).ι) u = x i := fun i => by
     rw [pointsMap_comp_apply, hpu i, ha i]
-  have hP : IsAlgebraicSpace B S hS (pullback g f) :=
-    _root_.AlgebraicGeometry.isAlgebraicSpace_pullback B S hS g f hU hX hY
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback g f) :=
+    isAlgebraicSpace_pullback B S hS g f hU hX hY
   have hsnd : IsEtale B S hS (pullback.snd g f) :=
     isEtale_pullback_snd B S hS hX hY hU g f hge
   have htet : ∀ i, IsEtale B S hS (p i ≫ (A i).ι) := fun i =>
@@ -209,12 +211,12 @@ theorem exists_etale_neighbourhood_isIso_clopenSubspace_family_of_isEtaleAt
           ((Subfunctor.range (pullback.lift (𝟙 U) (p i ≫ (A i).ι) (htf i))).ι ≫
             pullback.snd g f) v = x i := fun i =>
     exists_point_range_pullbackLift_id B S hS (htf i) u (x i) (htu i)
-  have himage : ∀ (i : Fin n) (z : points B S hS (pullback g f)),
+  have himage : ∀ (i : Fin n) (z : points B S hS (Limits.pullback g f)),
       z ∈ Set.range (pointsMap B S hS
         (Subfunctor.range (pullback.lift (𝟙 U) (p i ≫ (A i).ι) (htf i))).toFunctor
         (Subfunctor.range (pullback.lift (𝟙 U) (p i ≫ (A i).ι) (htf i))).ι) →
-      pointsMap B S hS (pullback g f) (pullback.fst g f) z = u →
-      pointsMap B S hS (pullback g f) (pullback.snd g f) z = x i := by
+      pointsMap B S hS (Limits.pullback g f) (pullback.fst g f) z = u →
+      pointsMap B S hS (Limits.pullback g f) (pullback.snd g f) z = x i := by
     intro i z hz hzu
     obtain ⟨v, rfl⟩ := hz
     obtain ⟨v₀, hv₀fst, hv₀snd⟩ := hpoint i
@@ -247,7 +249,7 @@ theorem exists_etale_decomposition_isIso_part_of_isEtaleAt
     (f : X ⟶ Y) (x : points B S hS X) (hsep : IsSeparated B S hS f)
     (hf : IsEtaleAt B S hS f x) :
     ∃ (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B S hS U) (g : U ⟶ Y)
-      (u : points B S hS U) (W V : Subfunctor (pullback g f)),
+      (u : points B S hS U) (W V : Subfunctor (Limits.pullback g f)),
       IsEtale B S hS g ∧
       pointsMap B S hS U g u = pointsMap B S hS X f x ∧
       IsOpenSubspace B S hS W ∧
@@ -255,29 +257,29 @@ theorem exists_etale_decomposition_isIso_part_of_isEtaleAt
       IsOpenSubspace B S hS V ∧
       IsClosedSubspace B S hS V ∧
       (W ⊔ V).sheafify (BigFppfOver.topology B S hS) = ⊤ ∧
-      W ⊓ V = (⊥ : Subfunctor (pullback g f)).sheafify (BigFppfOver.topology B S hS) ∧
+      W ⊓ V = (⊥ : Subfunctor (Limits.pullback g f)).sheafify (BigFppfOver.topology B S hS) ∧
       IsIso (V.ι ≫ pullback.fst g f) ∧
       ∃ v : points B S hS V.toFunctor,
         pointsMap B S hS V.toFunctor (V.ι ≫ pullback.fst g f) v = u ∧
         pointsMap B S hS V.toFunctor (V.ι ≫ pullback.snd g f) v = x := by
   obtain ⟨U, hU, g, u, V, hge, hgu, hVo, hVc, hiso, hv⟩ :=
     exists_etale_neighbourhood_isIso_clopenSubspace_of_isEtaleAt B S hS hX hY f x hsep hf
-  have hP : IsAlgebraicSpace B S hS (pullback g f) :=
-    _root_.AlgebraicGeometry.isAlgebraicSpace_pullback B S hS g f hU hX hY
-  obtain ⟨T, hTdef⟩ : ∃ T : Set (points B S hS (pullback g f)),
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback g f) :=
+    isAlgebraicSpace_pullback B S hS g f hU hX hY
+  obtain ⟨T, hTdef⟩ : ∃ T : Set (points B S hS (Limits.pullback g f)),
       T = Set.range (pointsMap B S hS V.toFunctor V.ι) := ⟨_, rfl⟩
   have hTo : IsOpen T :=
     hTdef ▸ isOpen_range_pointsMap_of_isOpenImmersion B S hS V.ι hVo.2
   have hTc : IsClosed T :=
     hTdef ▸ isClosed_range_pointsMap_of_isClosedImmersion B S hS hP V.ι hVc.2
-  have hVeq : V = openSubspaceOfPoints B S hS (pullback g f) T := by
+  have hVeq : V = openSubspaceOfPoints B S hS (Limits.pullback g f) T := by
     refine le_antisymm (le_of_range_pointsMap_ι_subset B S hS
       (isOpenSubspace_openSubspaceOfPoints B S hS hP T hTo) ?_)
       (le_of_range_pointsMap_ι_subset B S hS hVo ?_) <;>
       rw [range_pointsMap_ι_openSubspaceOfPoints, hTdef]
   rw [hVeq] at hVo hVc hiso hv
-  exact ⟨U, hU, g, u, openSubspaceOfPoints B S hS (pullback g f) Tᶜ,
-    openSubspaceOfPoints B S hS (pullback g f) T, hge, hgu,
+  exact ⟨U, hU, g, u, openSubspaceOfPoints B S hS (Limits.pullback g f) Tᶜ,
+    openSubspaceOfPoints B S hS (Limits.pullback g f) T, hge, hgu,
     isOpenSubspace_openSubspaceOfPoints B S hS hP Tᶜ hTc.isOpen_compl,
     isClosedSubspace_openSubspaceOfPoints B S hS hP Tᶜ hTc.isOpen_compl hTo.isClosed_compl,
     hVo, hVc, sheafify_sup_openSubspaceOfPoints_eq_top B S hS T hTo hTc,
@@ -286,3 +288,4 @@ theorem exists_etale_decomposition_isIso_part_of_isEtaleAt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

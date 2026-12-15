@@ -44,7 +44,8 @@ algebraic closure of the residue field is taken to be `SeparableClosure`.
 
 @[expose] public section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 universe u v w
 
@@ -110,3 +111,4 @@ theorem exists_isHenselization_separableClosure (R : Type u) [CommRing R] [IsLoc
     IsHenselization.of_ind_etale hsh hsi hsres⟩
 
 end IsLocalRing
+end Stacks

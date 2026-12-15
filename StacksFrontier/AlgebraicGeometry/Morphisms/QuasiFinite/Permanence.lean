@@ -44,26 +44,28 @@ give the local assertion, so they carry the tag directly.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Finite type at a point, recast as local finite type of the restriction to an affine
 neighbourhood of that point. -/
-private lemma finiteTypeAt_iff_exists_restrict {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
+private lemma finiteTypeAt_iff_exists_restrict {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) :
     AlgebraicGeometry.finiteTypeAt f x ↔
-      ∃ (V : X.affineOpens) (_ : x ∈ V.val), LocallyOfFiniteType (V.val.ι ≫ f) := by
+      ∃ (V : X.affineOpens) (_ : x ∈ V.val), AlgebraicGeometry.LocallyOfFiniteType (V.val.ι ≫ f) := by
   constructor
   · rintro ⟨U, V, hxV, hVU, hft⟩
     refine ⟨V, hxV, ?_⟩
-    rw [← Scheme.Hom.resLE_comp_ι f hVU]
+    rw [← AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hVU]
     have hiso {A B : CommRingCat} (φ : A ⟶ B) [IsIso φ] : φ.hom.FiniteType :=
       .of_surjective _ (ConcreteCategory.bijective_of_isIso _).2
-    have : LocallyOfFiniteType (f.resLE U.val V.val hVU) :=
-      (HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType)).2 (by
-        simp only [Scheme.Hom.appTop, Scheme.Hom.resLE_app_top,
+    have : AlgebraicGeometry.LocallyOfFiniteType (f.resLE U.val V.val hVU) :=
+      (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFiniteType)).2 (by
+        simp only [AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.resLE_app_top,
           CommRingCat.hom_comp, RingHom.comp_assoc]
         exact (hiso _).comp (hft.comp (hiso _)))
     infer_instance
@@ -75,7 +77,7 @@ private lemma finiteTypeAt_iff_exists_restrict {X Y : Scheme.{u}} (f : X ⟶ Y) 
     obtain ⟨_, ⟨W, hW, rfl⟩, hxW, hWU⟩ :=
       V.val.toScheme.isBasis_affineOpens.exists_subset_of_mem_open
         (a := xV) (show f x ∈ U from hfxU) ((V.val.ι ≫ f) ⁻¹ᵁ U).isOpen
-    change IsAffineOpen W at hW
+    change AlgebraicGeometry.IsAffineOpen W at hW
     let W' : X.affineOpens := ⟨V.val.ι ''ᵁ W, hW.image_of_isOpenImmersion V.val.ι⟩
     have hW'U : W'.val ≤ f ⁻¹ᵁ U := by
       rintro _ ⟨z, hz, rfl⟩
@@ -86,7 +88,7 @@ private lemma finiteTypeAt_iff_exists_restrict {X Y : Scheme.{u}} (f : X ⟶ Y) 
     have : IsIso (V.val.ι.appLE W'.val W eW) :=
       inferInstanceAs (IsIso (V.val.ι.app W'.val ≫ V.val.toScheme.presheaf.map
         (eqToHom (V.val.ι.preimage_image_eq W).symm).op))
-    rwa [← Scheme.Hom.appLE_comp_appLE V.val.ι f U W'.val W hW'U eW, CommRingCat.hom_comp,
+    rwa [← AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE V.val.ι f U W'.val W hW'U eW, CommRingCat.hom_comp,
       RingHom.finiteType_respectsIso.cancel_right_isIso] at ht
 
 add_to_stacks 03WR "local finite-type part of locally quasi-finite"
@@ -104,15 +106,15 @@ add_to_stacks 03WR "fiberwise part of locally quasi-finite"
 add_to_ega "II 6.2.4" "(v)" AlgebraicGeometry.LocallyQuasiFinite.of_comp
 
 /-- The stalk map of a composite is the composite of the stalk maps. -/
-private lemma stalkMap_comp_hom {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) (x : X) :
+private lemma stalkMap_comp_hom {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) (x : X) :
     ((f ≫ g).stalkMap x).hom = (f.stalkMap x).hom.comp (g.stalkMap (f x)).hom := by
-  rw [Scheme.Hom.stalkMap_comp]
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
   rfl
 
 /-- **Stacks Project, Tag 03WR.** If a composite is quasi-finite at a point of its
 source, then its first factor is quasi-finite there. -/
 @[stacks 03WR "quasi-finite at a point"]
-public theorem quasiFiniteAt_of_comp {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+public theorem quasiFiniteAt_of_comp {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
     (x : X) (h : quasiFiniteAt (f ≫ g) x) :
     quasiFiniteAt f x := by
   refine ⟨(finiteTypeAt_iff_exists_restrict f x).2 ?_, ?_⟩
@@ -120,14 +122,14 @@ public theorem quasiFiniteAt_of_comp {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y �
     refine ⟨V, hxV, ?_⟩
     rw [← Category.assoc] at hV
     have := hV
-    exact locallyOfFiniteType_of_comp (V.val.ι ≫ f) g
+    exact AlgebraicGeometry.locallyOfFiniteType_of_comp (V.val.ι ≫ f) g
   · have hq : ((f ≫ g).stalkMap x).hom.QuasiFinite := h.2
     rw [stalkMap_comp_hom] at hq
     exact RingHom.QuasiFinite.of_comp hq
 
 /-- A composite is of finite type at a point of its source as soon as the first morphism is
 of finite type there and the second is of finite type at the image of that point. -/
-public theorem finiteTypeAt_comp {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) (x : X)
+public theorem finiteTypeAt_comp {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) (x : X)
     (hf : AlgebraicGeometry.finiteTypeAt f x)
     (hg : AlgebraicGeometry.finiteTypeAt g (f.base x)) :
     AlgebraicGeometry.finiteTypeAt (f ≫ g) x := by
@@ -137,25 +139,25 @@ public theorem finiteTypeAt_comp {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S
     X.isBasis_affineOpens.exists_subset_of_mem_open
       (a := x) (show x ∈ (V.val ⊓ f ⁻¹ᵁ W.val : X.Opens) from ⟨hxV, hfxW⟩)
       (V.val ⊓ f ⁻¹ᵁ W.val).isOpen
-  change IsAffineOpen V₀ at hV₀
+  change AlgebraicGeometry.IsAffineOpen V₀ at hV₀
   have hle₁ : V₀ ≤ V.val := fun _ hz ↦ (hV₀le hz).1
   have hle₂ : V₀ ≤ f ⁻¹ᵁ W.val := fun _ hz ↦ (hV₀le hz).2
   refine (finiteTypeAt_iff_exists_restrict (f ≫ g) x).2 ⟨⟨V₀, hV₀⟩, hxV₀, ?_⟩
-  change LocallyOfFiniteType (Scheme.Opens.ι V₀ ≫ f ≫ g)
-  have : LocallyOfFiniteType (Scheme.Opens.ι V₀ ≫ f) := by
+  change AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Scheme.Opens.ι V₀ ≫ f ≫ g)
+  have : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Scheme.Opens.ι V₀ ≫ f) := by
     have := hV
     rw [← X.homOfLE_ι hle₁, Category.assoc]
     infer_instance
-  have : LocallyOfFiniteType (f.resLE W.val V₀ hle₂ ≫ W.val.ι) := by
-    rwa [Scheme.Hom.resLE_comp_ι]
-  have := locallyOfFiniteType_of_comp (f.resLE W.val V₀ hle₂) W.val.ι
+  have : AlgebraicGeometry.LocallyOfFiniteType (f.resLE W.val V₀ hle₂ ≫ W.val.ι) := by
+    rwa [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
+  have := AlgebraicGeometry.locallyOfFiniteType_of_comp (f.resLE W.val V₀ hle₂) W.val.ι
   have := hW
-  rw [← Category.assoc, ← Scheme.Hom.resLE_comp_ι f hle₂, Category.assoc]
+  rw [← Category.assoc, ← AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hle₂, Category.assoc]
   infer_instance
 
 /-- A composite is quasi-finite at a point of its source as soon as the first morphism is
 quasi-finite there and the second is quasi-finite at the image of that point. -/
-public theorem quasiFiniteAt_comp {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) (x : X)
+public theorem quasiFiniteAt_comp {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) (x : X)
     (hf : quasiFiniteAt f x) (hg : quasiFiniteAt g (f.base x)) :
     quasiFiniteAt (f ≫ g) x := by
   refine ⟨finiteTypeAt_comp f g x hf.1 hg.1, ?_⟩
@@ -167,12 +169,12 @@ public theorem quasiFiniteAt_comp {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ 
 quasi-finite, and `g` is locally of finite type, then `g` is locally quasi-finite. -/
 @[stacks 0GWS]
 public theorem locallyQuasiFinite_of_comp_surjective
-    {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
-    [Surjective f]
-    [LocallyOfFiniteType (f ≫ g)]
-    [LocallyQuasiFinite (f ≫ g)]
-    [LocallyOfFiniteType g] :
-    LocallyQuasiFinite g := by
+    {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+    [AlgebraicGeometry.Surjective f]
+    [AlgebraicGeometry.LocallyOfFiniteType (f ≫ g)]
+    [AlgebraicGeometry.LocallyQuasiFinite (f ≫ g)]
+    [AlgebraicGeometry.LocallyOfFiniteType g] :
+    AlgebraicGeometry.LocallyQuasiFinite g := by
   have hclosed : ∀ y : Y, IsClosed ({g.asFiber y} : Set (g.fiber (g y))) := by
     intro y
     obtain ⟨x, rfl⟩ := f.surjective y
@@ -188,7 +190,7 @@ public theorem locallyQuasiFinite_of_comp_surjective
       IsScalarTower.of_algebraMap_eq fun z ↦ by
         change ((f ≫ g).residueFieldMap x).hom z =
           (f.residueFieldMap x).hom ((g.residueFieldMap (f x)).hom z)
-        rw [Scheme.residueFieldMap_comp]
+        rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
         rfl
     have : Algebra.IsAlgebraic (S.residueField (g (f x))) (X.residueField x) :=
       Algebra.IsAlgebraic.of_finite _ _
@@ -205,7 +207,7 @@ public theorem locallyQuasiFinite_of_comp_surjective
     obtain ⟨z, hz⟩ := z'
     change g z = s at hz
     subst s
-    simpa [Scheme.Hom.asFiber] using hclosed z
+    simpa [AlgebraicGeometry.Scheme.Hom.asFiber] using hclosed z
   refine ((forall_quasiFiniteAt_iff g).mp fun y ↦ ?_).2
   apply (quasiFiniteAt_tfae g y).out 3 1 |>.mp
   refine ⟨hclosed y, ?_⟩
@@ -214,3 +216,4 @@ public theorem locallyQuasiFinite_of_comp_surjective
   exact hy' hspec.symm
 
 end AlgebraicGeometry
+end Stacks

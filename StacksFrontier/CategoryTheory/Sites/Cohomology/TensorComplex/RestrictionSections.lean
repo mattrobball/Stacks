@@ -64,14 +64,16 @@ same reason: they are part of the term and not available to synthesis from outsi
 * [Stacks Project, Tag 06YM](https://stacks.math.columbia.edu/tag/06YM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
 open Stacks.SheafOfModules.Tensor Stacks.SheafOfModules.UliftTensor
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible]
   Stacks.SheafOfModules.Tensor.tensorComplex
@@ -113,7 +115,7 @@ private lemma tensorComplexSection_eq_unit (t r c : ℤ) (htr : t + r = c) {W : 
     tensorComplexSection Y t r c htr k l =
       (HomologicalComplex.ιMapBifunctor K L (sheafTensor Y.O) (ComplexShape.up ℤ) t r c
           (by simpa using htr)).val.app (op W)
-        (((sheafificationAdjunction Y.O).unit.app ((K.X t).val ⊗ (L.X r).val)).app (op W)
+        (((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Y.O).unit.app ((K.X t).val ⊗ (L.X r).val)).app (op W)
           (k ⊗ₜ[(ringSheaf Y.O).obj.obj (op W)] l)) := rfl
 
 /-- The local pure tensor is the inclusion of the summand applied to the image of the pure tensor
@@ -345,3 +347,4 @@ lemma tensorTotalOverIso_hom_tensorTotalSectionAt
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

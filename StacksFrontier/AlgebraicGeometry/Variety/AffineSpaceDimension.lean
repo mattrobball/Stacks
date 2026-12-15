@@ -41,9 +41,10 @@ constructible or merely arbitrary subset `S` this is no stronger than a bound on
 `S` is closed, and it is what the image dimension bound produces directly.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Set TopologicalSpace
+open CategoryTheory Set _root_.TopologicalSpace
 
 universe u
 
@@ -63,15 +64,16 @@ theorem closure_ne_univ_of_topologicalKrullDim_closure_lt {T : Type*} [Topologic
   fun he ↦ not_dense_of_topologicalKrullDim_closure_lt h (dense_iff_closure_eq.mpr he)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The Krull dimension of affine `n`-space over a field is `n`.** -/
 theorem topologicalKrullDim_affineSpace_of_finite (k : Type u) [Field k] (n : Type u) [Finite n] :
-    topologicalKrullDim (AffineSpace n (Spec (.of k))) = (Nat.card n : WithBot ℕ∞) :=
-  calc topologicalKrullDim (AffineSpace n (Spec (.of k)))
+    topologicalKrullDim (AlgebraicGeometry.AffineSpace n (AlgebraicGeometry.Spec (.of k))) = (Nat.card n : WithBot ℕ∞) :=
+  calc topologicalKrullDim (AlgebraicGeometry.AffineSpace n (AlgebraicGeometry.Spec (.of k)))
       = topologicalKrullDim (PrimeSpectrum (MvPolynomial n k)) :=
         IsHomeomorph.topologicalKrullDim_eq _
           (TopCat.homeoOfIso
-            (Scheme.forgetToTop.mapIso (AffineSpace.SpecIso n (.of k)))).isHomeomorph
+            (AlgebraicGeometry.Scheme.forgetToTop.mapIso (AlgebraicGeometry.AffineSpace.SpecIso n (.of k)))).isHomeomorph
     _ = ringKrullDim (MvPolynomial n k) := PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim _
     _ = ringKrullDim k + Nat.card n := by
       rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ENat.card_eq_coe_natCard]; rfl
@@ -79,16 +81,17 @@ theorem topologicalKrullDim_affineSpace_of_finite (k : Type u) [Field k] (n : Ty
 
 /-- **The Krull dimension of affine `r`-space over a field is `r`.** -/
 theorem topologicalKrullDim_affineSpace_fin (k : Type u) [Field k] (r : ℕ) :
-    topologicalKrullDim (AffineSpace (ULift.{u} (Fin r)) (Spec (.of k))) = (r : WithBot ℕ∞) := by
+    topologicalKrullDim (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin r)) (AlgebraicGeometry.Spec (.of k))) = (r : WithBot ℕ∞) := by
   rw [topologicalKrullDim_affineSpace_of_finite]
   simp
 
 namespace AffineSpace
+open scoped _root_.AlgebraicGeometry.AffineSpace
 
 variable (k : Type u) [Field k] (n : Type u) [Finite n]
 
 /-- A subset of `𝔸(n; k)` whose closure has dimension at most `d < n` has proper closure. -/
-private theorem closure_ne_univ_of_le_of_lt_card {S : Set (AffineSpace n (Spec (.of k)))}
+private theorem closure_ne_univ_of_le_of_lt_card {S : Set (AlgebraicGeometry.AffineSpace n (AlgebraicGeometry.Spec (.of k)))}
     {d : WithBot ℕ∞} (hle : topologicalKrullDim (closure S) ≤ d)
     (h : d < (Nat.card n : WithBot ℕ∞)) : closure S ≠ Set.univ :=
   closure_ne_univ_of_topologicalKrullDim_closure_lt
@@ -98,20 +101,20 @@ private theorem closure_ne_univ_of_le_of_lt_card {S : Set (AffineSpace n (Spec (
 Let `f : X ⟶ 𝔸(n; Spec k)` be a morphism of schemes over `k` with `X` locally of finite type
 over `k` and a Noetherian space, and let `A ⊆ X` be closed of dimension `< n`. Then the closure
 of `f '' A` is a proper closed subset. -/
-theorem closure_image_ne_univ_of_topologicalKrullDim_lt {X : Scheme.{u}}
-    (f : X ⟶ AffineSpace n (Spec (.of k))) (sX : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType sX] [NoetherianSpace X]
-    (hf : f ≫ (AffineSpace n (Spec (.of k)) ↘ Spec (.of k)) = sX)
+theorem closure_image_ne_univ_of_topologicalKrullDim_lt {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.AffineSpace n (AlgebraicGeometry.Spec (.of k))) (sX : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType sX] [NoetherianSpace X]
+    (hf : f ≫ (AlgebraicGeometry.AffineSpace n (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) = sX)
     {A : Set X} (hA : IsClosed A)
     (h : topologicalKrullDim A < (Nat.card n : WithBot ℕ∞)) :
     closure (f.base '' A) ≠ Set.univ :=
   closure_ne_univ_of_le_of_lt_card k n (topologicalKrullDim_closure_image_le k f sX _ hf hA) h
 
 /-- **A scheme of dimension `< n` has image in a proper closed subset of `𝔸(n; k)`.** -/
-theorem closure_range_ne_univ_of_topologicalKrullDim_lt {X : Scheme.{u}}
-    (f : X ⟶ AffineSpace n (Spec (.of k))) (sX : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType sX] [NoetherianSpace X]
-    (hf : f ≫ (AffineSpace n (Spec (.of k)) ↘ Spec (.of k)) = sX)
+theorem closure_range_ne_univ_of_topologicalKrullDim_lt {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.AffineSpace n (AlgebraicGeometry.Spec (.of k))) (sX : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType sX] [NoetherianSpace X]
+    (hf : f ≫ (AlgebraicGeometry.AffineSpace n (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) = sX)
     (h : topologicalKrullDim X < (Nat.card n : WithBot ℕ∞)) :
     closure (Set.range f.base) ≠ Set.univ :=
   closure_ne_univ_of_le_of_lt_card k n (topologicalKrullDim_closure_range_le k f sX _ hf) h
@@ -121,3 +124,4 @@ end AffineSpace
 end AlgebraicGeometry
 
 end
+end Stacks

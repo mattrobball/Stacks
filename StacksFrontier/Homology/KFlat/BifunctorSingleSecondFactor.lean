@@ -45,11 +45,13 @@ supplied by `letI` is not seated for a term-mode application and the search does
 * [Stacks Project, Tag 06YQ](https://stacks.math.columbia.edu/tag/06YQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A B D : Type*} [Category A] [Category B] [Category D]
   [Abelian A] [Abelian B] [Abelian D]
@@ -204,3 +206,4 @@ theorem isZero_homology_mapBifunctor_single (K : CochainComplex A ℤ) (M : B) (
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

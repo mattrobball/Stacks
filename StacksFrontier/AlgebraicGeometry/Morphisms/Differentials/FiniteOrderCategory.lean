@@ -48,13 +48,15 @@ local sections.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The global operators between two sheaves of modules on a scheme form an additive group
 under pointwise addition of the additive maps on local sections. -/
@@ -81,7 +83,7 @@ attribute [instance] isQuasicoherent
 noncomputable def homAddSubgroup
     (F G : FiniteOrderDifferentialOperatorCategory a) :
     AddSubgroup (DiffOp.GlobalOp F.module G.module) where
-  carrier := {D | ∃ k, DiffOp.IsGlobalDiffOpOfOrder a.relativeStructureSheafMap k D}
+  carrier := {D | ∃ k, DiffOp.IsGlobalDiffOpOfOrder (Scheme.Hom.relativeStructureSheafMap a) k D}
   zero_mem' := by
     refine ⟨0, fun U => ⟨?_, ?_⟩⟩
     · intro Y Y' h s
@@ -95,20 +97,20 @@ noncomputable def homAddSubgroup
     rintro D E ⟨k, hD⟩ ⟨l, hE⟩
     have promote (n m : ℕ) (h : n ≤ m) {A B : X.Modules}
         (T : DiffOp.GlobalOp A B)
-        (hT : DiffOp.IsGlobalDiffOpOfOrder a.relativeStructureSheafMap n T) :
-        DiffOp.IsGlobalDiffOpOfOrder a.relativeStructureSheafMap m T := by
+        (hT : DiffOp.IsGlobalDiffOpOfOrder (Scheme.Hom.relativeStructureSheafMap a) n T) :
+        DiffOp.IsGlobalDiffOpOfOrder (Scheme.Hom.relativeStructureSheafMap a) m T := by
       induction m, h using Nat.le_induction with
       | base => exact hT
       | succ m hnm ih =>
           exact fun U => DiffOp.RawOp.isDiffOpOfOrder_succ_of_isDiffOpOfOrder
-            a.relativeStructureSheafMap m (T.restrict U) (ih U)
-    exact ⟨max k l, fun U => DiffOp.RawOp.isDiffOpOfOrder_add a.relativeStructureSheafMap _ _ _
+            (Scheme.Hom.relativeStructureSheafMap a) m (T.restrict U) (ih U)
+    exact ⟨max k l, fun U => DiffOp.RawOp.isDiffOpOfOrder_add (Scheme.Hom.relativeStructureSheafMap a) _ _ _
       (promote k _ (Nat.le_max_left _ _) D hD U) (promote l _ (Nat.le_max_right _ _) E hE U)⟩
   neg_mem' := by
     rintro D ⟨k, hD⟩
     let negId : DiffOp.GlobalOp G.module G.module := fun _ => -AddMonoidHom.id _
     have hnegId :
-        DiffOp.IsGlobalDiffOpOfOrder a.relativeStructureSheafMap 0 negId := by
+        DiffOp.IsGlobalDiffOpOfOrder (Scheme.Hom.relativeStructureSheafMap a) 0 negId := by
       intro U
       refine ⟨?_, ?_⟩
       · intro Y Y' h s
@@ -124,7 +126,7 @@ noncomputable def homAddSubgroup
       ext s
       rfl
     rw [← heq]
-    exact DiffOp.isGlobalDiffOpOfOrder_comp a.relativeStructureSheafMap D negId hD hnegId
+    exact DiffOp.isGlobalDiffOpOfOrder_comp (Scheme.Hom.relativeStructureSheafMap a) D negId hD hnegId
 
 /-- Morphisms in the category of finite-order differential operators. -/
 @[stacks 0G46 "category_of_finite_order_differential_operators"]
@@ -144,14 +146,14 @@ noncomputable def comp {F G H : FiniteOrderDifferentialOperatorCategory a}
   refine ⟨DiffOp.GlobalOp.comp g.val f.val, ?_⟩
   obtain ⟨k, hf⟩ := f.property
   obtain ⟨l, hg⟩ := g.property
-  exact ⟨k + l, DiffOp.isGlobalDiffOpOfOrder_comp a.relativeStructureSheafMap f.val g.val hf hg⟩
+  exact ⟨k + l, DiffOp.isGlobalDiffOpOfOrder_comp (Scheme.Hom.relativeStructureSheafMap a) f.val g.val hf hg⟩
 
 /-- A morphism of the underlying sheaves of modules, regarded as a morphism of the category of
 finite-order differential operators: it is a differential operator of order zero. -/
 noncomputable def homOrderZero {F G : FiniteOrderDifferentialOperatorCategory a}
     (f : F.module ⟶ G.module) : Hom F G :=
   ⟨AlgebraicGeometry.SheafOfModules.homGlobalOp f,
-    0, AlgebraicGeometry.SheafOfModules.homGlobalOp_isOrderZero a.relativeStructureSheafMap f⟩
+    0, AlgebraicGeometry.SheafOfModules.homGlobalOp_isOrderZero (Scheme.Hom.relativeStructureSheafMap a) f⟩
 
 /-- Composition of finite-order differential operators makes quasi-coherent modules
 into a category. -/
@@ -202,3 +204,4 @@ noncomputable instance instPreadditive :
 end FiniteOrderDifferentialOperatorCategory
 
 end AlgebraicGeometry
+end Stacks

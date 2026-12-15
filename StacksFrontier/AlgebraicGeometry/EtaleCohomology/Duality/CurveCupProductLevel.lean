@@ -126,28 +126,28 @@ theorem function_exact_ext (n : ℕ) :
 include hS in
 /-- **`Ext^n(O, X₁) → Ext^n(O, X₂)` is injective by counting**, when `Ext^{n+1}(O, X₁) = 0` and
 `#Ext^n(O, X₁) · #Ext^n(O, X₃) ≤ #Ext^n(O, X₂)`. -/
-theorem injective_comp_mk₀_f_of_natCard (n : ℕ) (h : Subsingleton (Ext O S.X₁ (n + 1)))
-    [Finite (Ext O S.X₁ n)] [Finite (Ext O S.X₂ n)]
-    (hcard : Nat.card (Ext O S.X₁ n) * Nat.card (Ext O S.X₃ n) ≤ Nat.card (Ext O S.X₂ n)) :
-    Function.Injective (fun x : Ext O S.X₁ n => x.comp (Ext.mk₀ S.f) (add_zero n)) :=
+theorem injective_comp_mk₀_f_of_natCard (n : ℕ) (h : Subsingleton (CategoryTheory.Abelian.Ext O S.X₁ (n + 1)))
+    [Finite (CategoryTheory.Abelian.Ext O S.X₁ n)] [Finite (CategoryTheory.Abelian.Ext O S.X₂ n)]
+    (hcard : Nat.card (CategoryTheory.Abelian.Ext O S.X₁ n) * Nat.card (CategoryTheory.Abelian.Ext O S.X₃ n) ≤ Nat.card (CategoryTheory.Abelian.Ext O S.X₂ n)) :
+    Function.Injective (fun x : CategoryTheory.Abelian.Ext O S.X₁ n => x.comp (Ext.mk₀ S.f) (add_zero n)) :=
   injective_of_exact_of_surjective (function_exact_ext hS O n)
-    (Ext.surjective_comp_mk₀_g_of_subsingleton hS O n h) hcard
+    (CategoryTheory.Abelian.Ext.surjective_comp_mk₀_g_of_subsingleton hS O n h) hcard
 
 include hS in
 /-- **`Ext^n(O, X₂) → Ext^n(O, X₃)` is onto by counting**, when `Ext^n(O, X₁) → Ext^n(O, X₂)`
 is injective and `#Ext^n(O, X₁) · #Ext^n(O, X₃) ≤ #Ext^n(O, X₂)`. -/
-theorem surjective_comp_mk₀_g_of_natCard (n : ℕ) [Finite (Ext O S.X₂ n)]
-    [Finite (Ext O S.X₃ n)]
-    (hinj : Function.Injective (fun x : Ext O S.X₁ n => x.comp (Ext.mk₀ S.f) (add_zero n)))
-    (hcard : Nat.card (Ext O S.X₁ n) * Nat.card (Ext O S.X₃ n) ≤ Nat.card (Ext O S.X₂ n)) :
-    Function.Surjective (fun x : Ext O S.X₂ n => x.comp (Ext.mk₀ S.g) (add_zero n)) :=
+theorem surjective_comp_mk₀_g_of_natCard (n : ℕ) [Finite (CategoryTheory.Abelian.Ext O S.X₂ n)]
+    [Finite (CategoryTheory.Abelian.Ext O S.X₃ n)]
+    (hinj : Function.Injective (fun x : CategoryTheory.Abelian.Ext O S.X₁ n => x.comp (Ext.mk₀ S.f) (add_zero n)))
+    (hcard : Nat.card (CategoryTheory.Abelian.Ext O S.X₁ n) * Nat.card (CategoryTheory.Abelian.Ext O S.X₃ n) ≤ Nat.card (CategoryTheory.Abelian.Ext O S.X₂ n)) :
+    Function.Surjective (fun x : CategoryTheory.Abelian.Ext O S.X₂ n => x.comp (Ext.mk₀ S.g) (add_zero n)) :=
   surjective_of_exact_of_injective (function_exact_ext hS O n) hinj hcard
 
 include hS in
 /-- For a short exact sequence `0 → X₁ → X₂ → X₃ → 0`, composition with `X₁ → X₂` is injective
 on `Ext⁰(O, X₁)`. -/
 theorem injective_comp_mk₀_f_zero :
-    Function.Injective (fun x : Ext O S.X₁ 0 => x.comp (Ext.mk₀ S.f) (add_zero 0)) := by
+    Function.Injective (fun x : CategoryTheory.Abelian.Ext O S.X₁ 0 => x.comp (Ext.mk₀ S.f) (add_zero 0)) := by
   have := hS.mono_f
   intro x y hxy
   rw [← Ext.mk₀_homEquiv₀_apply x, ← Ext.mk₀_homEquiv₀_apply y] at hxy ⊢
@@ -168,13 +168,13 @@ theorem mk₀_nsmul {A B : 𝒞} (g : A ⟶ B) (m : ℕ) : Ext.mk₀ (m • g) =
 
 /-- The Yoneda product commutes with multiplication by a natural number in the second factor:
 `x.comp (m • y) h = m • x.comp y h`. -/
-theorem comp_nsmul {A B D : 𝒞} {a b c : ℕ} (x : Ext A B a) (y : Ext B D b) (h : a + b = c)
+theorem comp_nsmul {A B D : 𝒞} {a b c : ℕ} (x : CategoryTheory.Abelian.Ext A B a) (y : CategoryTheory.Abelian.Ext B D b) (h : a + b = c)
     (m : ℕ) : x.comp (m • y) h = m • x.comp y h :=
   map_nsmul (Ext.bilinearComp A B D a b c h x) m y
 
 /-- The Yoneda product commutes with multiplication by a natural number in the first factor:
 `(m • x).comp y h = m • x.comp y h`. -/
-theorem nsmul_comp {A B D : 𝒞} {a b c : ℕ} (x : Ext A B a) (y : Ext B D b) (h : a + b = c)
+theorem nsmul_comp {A B D : 𝒞} {a b c : ℕ} (x : CategoryTheory.Abelian.Ext A B a) (y : CategoryTheory.Abelian.Ext B D b) (h : a + b = c)
     (m : ℕ) : (m • x).comp y h = m • x.comp y h :=
   DFunLike.congr_fun (map_nsmul (Ext.bilinearComp A B D a b c h) m x) y
 
@@ -183,14 +183,14 @@ end ExtSmul
 section Curve
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [IsProper f]
+  [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
 
 /-- `#H²(X, ℤ/m) = m`, read as `Ext²_{ℤ/N}(ℤ/N_X, ℤ/m_X)` for `m ∣ N`. -/
 theorem natCard_ext_two_restrict {N m : ℕ} [NeZero N] (hm : m ∣ N) (hmk : IsUnit (m : k))
     (hdiv : ∀ L : Picard.ofScheme X,
-      Picard.picardDegree f (IsCurve.topologicalKrullDim_eq_one (f := f)).le L = 0 →
+      Picard.picardDegree f (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le L = 0 →
         ∃ M : Picard.ofScheme X, m • M = L) :
-    Nat.card (Ext (unitSheaf (X := X) N) ((restrict X hm).obj (unitSheaf m)) 2) = m :=
+    Nat.card (CategoryTheory.Abelian.Ext (unitSheaf (X := X) N) ((restrict X hm).obj (unitSheaf m)) 2) = m :=
   (Nat.card_congr (Equiv.ofBijective _ (extMap_bijective X hm (unitSheaf m) 2))).symm.trans
     (Stacks.Kummer.natCard_ext_two_constantModuleSheaf_of_smoothProperCurve f hmk hdiv)
 
@@ -199,30 +199,30 @@ include f in
 /-- `H³(X, ℤ/m) = 0`, read as `Ext³_{ℤ/N}(ℤ/N_X, ℤ/m_X)` for `m ∣ N`. -/
 theorem subsingleton_ext_three_restrict {N m : ℕ} [NeZero N] (hm : m ∣ N)
     (hmk : IsUnit (m : k)) :
-    Subsingleton (Ext (unitSheaf (X := X) N) ((restrict X hm).obj (unitSheaf m)) 3) :=
+    Subsingleton (CategoryTheory.Abelian.Ext (unitSheaf (X := X) N) ((restrict X hm).obj (unitSheaf m)) 3) :=
   @Equiv.subsingleton _ _ (Equiv.ofBijective _ (extMap_bijective X hm (unitSheaf m) 3)).symm
     (Stacks.Kummer.subsingleton_ext_constantModuleSheaf_of_smoothCurve (n := m) f hmk 3 le_rfl)
 
 /-- Multiplication by `m` on `Ext(A, B)` vanishes when it vanishes on `B`. -/
 theorem nsmul_eq_zero_of_nsmul_id {𝒞 : Type*} [Category 𝒞] [Abelian 𝒞] [HasExt 𝒞] {A B : 𝒞}
-    {m : ℕ} (hm : m • 𝟙 B = 0) {i : ℕ} (x : Ext A B i) : m • x = 0 := by
+    {m : ℕ} (hm : m • 𝟙 B = 0) {i : ℕ} (x : CategoryTheory.Abelian.Ext A B i) : m • x = 0 := by
   rw [← Ext.comp_mk₀_id x, ← comp_nsmul, ← mk₀_nsmul, hm, Ext.mk₀_zero, Ext.comp_zero]
 
 omit [IsAlgClosed k] [Smooth f] in
 /-- `ℓ`-divisibility of `Pic⁰(X)` gives `ℓʲ`-divisibility. -/
 theorem exists_pow_nsmul_eq {ℓ : ℕ} (hℓ0 : ℓ ≠ 0)
     (hdiv : ∀ L : Picard.ofScheme X,
-      Picard.picardDegree f (IsCurve.topologicalKrullDim_eq_one (f := f)).le L = 0 →
+      Picard.picardDegree f (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le L = 0 →
         ∃ M : Picard.ofScheme X, ℓ • M = L) (j : ℕ) :
     ∀ L : Picard.ofScheme X,
-      Picard.picardDegree f (IsCurve.topologicalKrullDim_eq_one (f := f)).le L = 0 →
+      Picard.picardDegree f (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le L = 0 →
         ∃ M : Picard.ofScheme X, ℓ ^ j • M = L := by
   induction j with
   | zero => exact fun L _ => ⟨L, by rw [pow_zero, one_smul]⟩
   | succ j ih =>
     intro L hL
     obtain ⟨M₁, rfl⟩ := hdiv L hL
-    have hM₁ : Picard.picardDegree f (IsCurve.topologicalKrullDim_eq_one (f := f)).le M₁ = 0 := by
+    have hM₁ : Picard.picardDegree f (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le M₁ = 0 := by
       rw [map_nsmul, nsmul_eq_mul] at hL
       exact (mul_eq_zero.1 hL).resolve_left (by exact_mod_cast hℓ0)
     obtain ⟨M₂, rfl⟩ := ih M₁ hM₁
@@ -231,7 +231,7 @@ theorem exists_pow_nsmul_eq {ℓ : ℕ} (hℓ0 : ℓ ≠ 0)
 /-- The `m`-divisibility of `Pic⁰(X)`, in the shape the trace map consumes. -/
 abbrev PicDiv (m : ℕ) : Prop :=
   ∀ L : Picard.ofScheme X,
-    Picard.picardDegree f (IsCurve.topologicalKrullDim_eq_one (f := f)).le L = 0 →
+    Picard.picardDegree f (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le L = 0 →
       ∃ M : Picard.ofScheme X, m • M = L
 
 include f in
@@ -241,25 +241,25 @@ long exact sequence of `0 → ℤ/e → ℤ/N → ℤ/d → 0`. -/
 theorem injective_two_and_surjective_one {N d e : ℕ} [NeZero N] (hde : d * e = N)
     (hd : IsUnit (d : k)) (he : IsUnit (e : k)) (hN : IsUnit (N : k))
     (hdivd : PicDiv f d) (hdive : PicDiv f e) (hdivN : PicDiv f N) :
-    Function.Injective (fun x : Ext (unitSheaf (X := X) N) (inclusionShortComplex X hde).X₁ 2 =>
+    Function.Injective (fun x : CategoryTheory.Abelian.Ext (unitSheaf (X := X) N) (inclusionShortComplex X hde).X₁ 2 =>
         x.comp (Ext.mk₀ (inclusionShortComplex X hde).f) (add_zero 2)) ∧
-      Function.Surjective (fun x : Ext (unitSheaf (X := X) N) (inclusionShortComplex X hde).X₂ 1 =>
+      Function.Surjective (fun x : CategoryTheory.Abelian.Ext (unitSheaf (X := X) N) (inclusionShortComplex X hde).X₂ 1 =>
         x.comp (Ext.mk₀ (inclusionShortComplex X hde).g) (add_zero 1)) := by
   set S := inclusionShortComplex X hde
   have hS : S.ShortExact := inclusionShortComplex_shortExact X hde
-  have c1 : Nat.card (Ext (unitSheaf (X := X) N) S.X₁ 2) = e :=
+  have c1 : Nat.card (CategoryTheory.Abelian.Ext (unitSheaf (X := X) N) S.X₁ 2) = e :=
     natCard_ext_two_restrict f _ he hdive
-  have c2 : Nat.card (Ext (unitSheaf (X := X) N) S.X₂ 2) = N :=
+  have c2 : Nat.card (CategoryTheory.Abelian.Ext (unitSheaf (X := X) N) S.X₂ 2) = N :=
     Stacks.Kummer.natCard_ext_two_constantModuleSheaf_of_smoothProperCurve f hN hdivN
-  have c3 : Nat.card (Ext (unitSheaf (X := X) N) S.X₃ 2) = d :=
+  have c3 : Nat.card (CategoryTheory.Abelian.Ext (unitSheaf (X := X) N) S.X₃ 2) = d :=
     natCard_ext_two_restrict f _ hd hdivd
-  have : Finite (Ext (unitSheaf (X := X) N) S.X₁ 2) :=
+  have : Finite (CategoryTheory.Abelian.Ext (unitSheaf (X := X) N) S.X₁ 2) :=
     Nat.finite_of_card_ne_zero (by rw [c1]; exact (neZero_right_of_mul_eq hde).ne)
-  have : Finite (Ext (unitSheaf (X := X) N) S.X₂ 2) :=
+  have : Finite (CategoryTheory.Abelian.Ext (unitSheaf (X := X) N) S.X₂ 2) :=
     Nat.finite_of_card_ne_zero (by rw [c2]; exact NeZero.ne N)
-  have hcard : Nat.card (Ext (unitSheaf (X := X) N) S.X₁ 2) *
-      Nat.card (Ext (unitSheaf (X := X) N) S.X₃ 2) ≤
-        Nat.card (Ext (unitSheaf (X := X) N) S.X₂ 2) := by
+  have hcard : Nat.card (CategoryTheory.Abelian.Ext (unitSheaf (X := X) N) S.X₁ 2) *
+      Nat.card (CategoryTheory.Abelian.Ext (unitSheaf (X := X) N) S.X₃ 2) ≤
+        Nat.card (CategoryTheory.Abelian.Ext (unitSheaf (X := X) N) S.X₂ 2) := by
     rw [c1, c2, c3, mul_comm, hde]
   have hinj := injective_comp_mk₀_f_of_natCard hS (unitSheaf (X := X) N) 2
     (subsingleton_ext_three_restrict f _ he) hcard
@@ -267,21 +267,21 @@ theorem injective_two_and_surjective_one {N d e : ℕ} [NeZero N] (hde : d * e =
   have hδ : y.comp hS.extClass (rfl : 1 + 1 = 2) = 0 := by
     apply hinj
     change (y.comp hS.extClass rfl).comp (Ext.mk₀ S.f) (add_zero 2) =
-      (0 : Ext (unitSheaf (X := X) N) S.X₁ 2).comp (Ext.mk₀ S.f) (add_zero 2)
+      (0 : CategoryTheory.Abelian.Ext (unitSheaf (X := X) N) S.X₁ 2).comp (Ext.mk₀ S.f) (add_zero 2)
     rw [Ext.zero_comp, Ext.comp_assoc_of_third_deg_zero, hS.extClass_comp, Ext.comp_zero]
   exact Ext.covariant_sequence_exact₃ _ hS y rfl hδ
 
 /-- `#H⁰(Y, ℤ/m) = m` on a connected `Y`, read as `Ext⁰_{ℤ/N}(ℤ/N_Y, ℤ/m_Y)` for `m ∣ N`. -/
 theorem natCard_ext_zero_restrict {Y : Scheme.{u}} [ConnectedSpace Y] {N m : ℕ} [NeZero N]
     (hm : m ∣ N) :
-    Nat.card (Ext (unitSheaf (X := Y) N) ((restrict Y hm).obj (unitSheaf m)) 0) = m := by
+    Nat.card (CategoryTheory.Abelian.Ext (unitSheaf (X := Y) N) ((restrict Y hm).obj (unitSheaf m)) 0) = m := by
   rw [← Nat.card_congr (Equiv.ofBijective _ (extMap_bijective Y hm (unitSheaf m) 0)),
     Nat.card_congr Ext.homEquiv₀, natCard_hom_unitSheaf_unitSheaf,
     natCard_locallyConstant_of_connectedSpace (T := Y), Nat.card_zmod]
 
 /-- `#H⁰(Y, ℤ/N) = N` on a connected `Y`. -/
 theorem natCard_ext_zero_unitSheaf {Y : Scheme.{u}} [ConnectedSpace Y] (N : ℕ) :
-    Nat.card (Ext (unitSheaf (X := Y) N) (unitSheaf N) 0) = N := by
+    Nat.card (CategoryTheory.Abelian.Ext (unitSheaf (X := Y) N) (unitSheaf N) 0) = N := by
   rw [Nat.card_congr Ext.homEquiv₀, natCard_hom_unitSheaf_unitSheaf,
     natCard_locallyConstant_of_connectedSpace (T := Y), Nat.card_zmod]
 
@@ -291,8 +291,8 @@ injective since `H⁰(Y, ℤ/N) → H⁰(Y, ℤ/d)` is onto (all three are const
 by `d` is killed by `π`, hence comes from `ℤ/d_Y --e--> ℤ/N_Y`. -/
 theorem exists_comp_inclusion_eq_of_nsmul_eq_zero {Y : Scheme.{u}} [ConnectedSpace Y]
     {N d e : ℕ} [NeZero N] (hde : d * e = N)
-    (b : Ext (unitSheaf (X := Y) N) (unitSheaf N) 1) (hb : d • b = 0) :
-    ∃ b' : Ext (unitSheaf (X := Y) N)
+    (b : CategoryTheory.Abelian.Ext (unitSheaf (X := Y) N) (unitSheaf N) 1) (hb : d • b = 0) :
+    ∃ b' : CategoryTheory.Abelian.Ext (unitSheaf (X := Y) N)
         (inclusionShortComplex Y ((mul_comm e d).trans hde)).X₁ 1,
       b'.comp (Ext.mk₀ (inclusionShortComplex Y ((mul_comm e d).trans hde)).f) (add_zero 1) =
         b := by
@@ -302,16 +302,16 @@ theorem exists_comp_inclusion_eq_of_nsmul_eq_zero {Y : Scheme.{u}} [ConnectedSpa
   have hT : T.ShortExact := inclusionShortComplex_shortExact Y _
   have := neZero_left_of_mul_eq hde
   have := neZero_right_of_mul_eq hde
-  have c1 : Nat.card (Ext (unitSheaf (X := Y) N) S.X₁ 0) = e := natCard_ext_zero_restrict _
-  have c2 : Nat.card (Ext (unitSheaf (X := Y) N) S.X₂ 0) = N := natCard_ext_zero_unitSheaf N
-  have c3 : Nat.card (Ext (unitSheaf (X := Y) N) S.X₃ 0) = d := natCard_ext_zero_restrict _
-  have : Finite (Ext (unitSheaf (X := Y) N) S.X₂ 0) :=
+  have c1 : Nat.card (CategoryTheory.Abelian.Ext (unitSheaf (X := Y) N) S.X₁ 0) = e := natCard_ext_zero_restrict _
+  have c2 : Nat.card (CategoryTheory.Abelian.Ext (unitSheaf (X := Y) N) S.X₂ 0) = N := natCard_ext_zero_unitSheaf N
+  have c3 : Nat.card (CategoryTheory.Abelian.Ext (unitSheaf (X := Y) N) S.X₃ 0) = d := natCard_ext_zero_restrict _
+  have : Finite (CategoryTheory.Abelian.Ext (unitSheaf (X := Y) N) S.X₂ 0) :=
     Nat.finite_of_card_ne_zero (by rw [c2]; exact NeZero.ne N)
-  have : Finite (Ext (unitSheaf (X := Y) N) S.X₃ 0) :=
+  have : Finite (CategoryTheory.Abelian.Ext (unitSheaf (X := Y) N) S.X₃ 0) :=
     Nat.finite_of_card_ne_zero (by rw [c3]; exact NeZero.ne d)
   have hsurj := surjective_comp_mk₀_g_of_natCard hS (unitSheaf (X := Y) N) 0
     (injective_comp_mk₀_f_zero hS (unitSheaf (X := Y) N)) (by rw [c1, c2, c3, mul_comm, hde])
-  have hinj : ∀ w : Ext (unitSheaf (X := Y) N) S.X₁ 1,
+  have hinj : ∀ w : CategoryTheory.Abelian.Ext (unitSheaf (X := Y) N) S.X₁ 1,
       w.comp (Ext.mk₀ S.f) (add_zero 1) = 0 → w = 0 := by
     intro w hw
     obtain ⟨x₃, rfl⟩ := Ext.covariant_sequence_exact₁ (unitSheaf (X := Y) N) hS w hw (zero_add 1)
@@ -341,13 +341,13 @@ a smooth proper curve over an algebraically closed field `k` and `ℓ` a prime i
 For every nonzero `a ∈ H¹(X, ℤ/ℓⁿ) = Ext¹(ℤ/ℓⁿ_X, ℤ/ℓⁿ_X)` there is `x ∈ H¹(X, ℤ/ℓⁿ)` with
 `x ∪ a = x ∘ a ≠ 0` in `H²(X, ℤ/ℓⁿ)`. -/
 theorem exists_comp_ne_zero_of_ne_zero (hℓ : IsUnit (ℓ : k))
-    (n : ℕ) (a : Ext (unitSheaf (X := X) (ℓ ^ n)) (unitSheaf (ℓ ^ n)) 1) (ha : a ≠ 0) :
-    ∃ x : Ext (unitSheaf (X := X) (ℓ ^ n)) (unitSheaf (ℓ ^ n)) 1,
+    (n : ℕ) (a : CategoryTheory.Abelian.Ext (unitSheaf (X := X) (ℓ ^ n)) (unitSheaf (ℓ ^ n)) 1) (ha : a ≠ 0) :
+    ∃ x : CategoryTheory.Abelian.Ext (unitSheaf (X := X) (ℓ ^ n)) (unitSheaf (ℓ ^ n)) 1,
       x.comp a (by norm_num : 1 + 1 = 2) ≠ 0 := by
   have hdivℓ : PicDiv f ℓ := fun L hL =>
     Stacks.Picard.exists_nsmul_eq_of_picardDegree_eq_zero f _ hℓ L hL
   have hp : ℓ.Prime := Fact.out
-  have : IsIntegral X := IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
+  have : AlgebraicGeometry.IsIntegral X := AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
   have : ConnectedSpace X := inferInstanceAs (ConnectedSpace X)
   have hN0 : (ℓ ^ n) • a = 0 := nsmul_eq_zero_of_nsmul_id (nsmul_id_unitSheaf X) a
   obtain _ | m := n

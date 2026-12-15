@@ -30,15 +30,17 @@ Two formal facts used to bound the isomorphism spaces of one stack by those of a
 * [Stacks Project, Tag 042V](https://stacks.math.columbia.edu/tag/042V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Quasi-compactness descends along a sectionwise surjection.** Let `r : A ⟶ B'` and
 `b : B' ⟶ G` be morphisms of algebraic spaces over `S` with `r` surjective on the sections over
@@ -52,7 +54,7 @@ theorem isQuasiCompact_of_surjective_app_comp {A B' G : (BigFppfOver B S hS)ᵒ�
     (hr : ∀ T, Function.Surjective (r.app T)) (h : IsQuasiCompact B S hS (r ≫ b)) :
     IsQuasiCompact B S hS b := by
   intro Z hZ hZqc g
-  let k : pullback g (r ≫ b) ⟶ pullback g b :=
+  let k : Limits.pullback g (r ≫ b) ⟶ Limits.pullback g b :=
     pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ r) (by simp [pullback.condition])
   have hsq : IsPullback (pullback.snd g (r ≫ b)) k r (pullback.snd g b) := by
     refine IsPullback.of_bot (v₂₁ := pullback.fst g b) (v₂₂ := b) (h₃₁ := g) ?_ ?_
@@ -71,6 +73,7 @@ theorem isQuasiCompact_of_surjective_app_comp {A B' G : (BigFppfOver B S hS)ᵒ�
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u₁ u₂ u₃ vb v v'
 
@@ -83,11 +86,11 @@ Let `F` be a fibred 1-morphism, `a`, `b` objects of the fibre over `U` and `g : 
 morphism between the images under `F` of the chosen pullbacks of `a` and `b` along `g` is the
 image of a morphism, the map `Mor(a, b) ⟶ Mor(F a, F b)` of Stacks 042V is surjective on the
 sections over `g`. -/
-theorem surjective_liftedMorPresheafMap_app (hF : p.IsFibredOneMorphism r F) {U : 𝒞}
+theorem surjective_liftedMorPresheafMap_app (hF : (CategoryTheory.Functor.IsFibredOneMorphism p r F)) {U : 𝒞}
     (a b : p.Fiber U) (g : (Over U)ᵒᵖ)
-    (hfull : ∀ t : F.obj (Functor.pullbackFiber p a g.unop.hom).val ⟶
-        F.obj (Functor.pullbackFiber p b g.unop.hom).val,
-      ∃ m : (Functor.pullbackFiber p a g.unop.hom).val ⟶ (Functor.pullbackFiber p b g.unop.hom).val,
+    (hfull : ∀ t : F.obj (CategoryTheory.Functor.pullbackFiber p a g.unop.hom).val ⟶
+        F.obj (CategoryTheory.Functor.pullbackFiber p b g.unop.hom).val,
+      ∃ m : (CategoryTheory.Functor.pullbackFiber p a g.unop.hom).val ⟶ (CategoryTheory.Functor.pullbackFiber p b g.unop.hom).val,
         F.map m = t) :
     Function.Surjective ((liftedMorPresheafMap.{_, _, _, _, _, v'} hF a b).app g) := by
   intro n
@@ -95,14 +98,14 @@ theorem surjective_liftedMorPresheafMap_app (hF : p.IsFibredOneMorphism r F) {U 
     (hF.mapPullbackFiberIso b g.unop.hom).hom
   obtain ⟨m, hm⟩ := hfull (Functor.Fiber.fiberInclusion.map t)
   have hmv : p.IsHomLift (𝟙 g.unop.left) m :=
-    Functor.isHomLift_of_isHomLift_map_of_comp_eq hF.comp_eq _ m (by rw [hm]; exact t.property)
-  let m' : Functor.pullbackFiber p a g.unop.hom ⟶ Functor.pullbackFiber p b g.unop.hom :=
+    CategoryTheory.Functor.isHomLift_of_isHomLift_map_of_comp_eq hF.comp_eq _ m (by rw [hm]; exact t.property)
+  let m' : CategoryTheory.Functor.pullbackFiber p a g.unop.hom ⟶ CategoryTheory.Functor.pullbackFiber p b g.unop.hom :=
     Functor.Fiber.homMk p _ m
-  have ht : (Functor.fiberFunctorOfCompEq hF.comp_eq g.unop.left).map m' = t := by
+  have ht : (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq g.unop.left).map m' = t := by
     apply Functor.Fiber.fiberInclusion.map_injective
-    rwa [Functor.fiberInclusion_map_fiberFunctorOfCompEq_map]
+    rwa [CategoryTheory.Functor.fiberInclusion_map_fiberFunctorOfCompEq_map]
   have key : (hF.mapPullbackFiberIso a g.unop.hom).hom ≫
-      (Functor.fiberFunctorOfCompEq hF.comp_eq g.unop.left).map m' ≫
+      (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq g.unop.left).map m' ≫
       (hF.mapPullbackFiberIso b g.unop.hom).inv = n := by
     rw [ht]
     simp [t]
@@ -111,3 +114,4 @@ theorem surjective_liftedMorPresheafMap_app (hF : p.IsFibredOneMorphism r F) {U 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

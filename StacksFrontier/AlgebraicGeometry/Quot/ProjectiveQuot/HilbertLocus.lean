@@ -35,20 +35,22 @@ through `Z_P` exactly when `(ℙⁿ_t)^* ℱ_G` is flat over `T` with fibrewise 
 * [Stacks Project, Tag 0DPA](https://stacks.math.columbia.edu/tag/0DPA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveQuot
+open scoped _root_.AlgebraicGeometry
 
 variable (n r : ℕ) (P : Polynomial ℚ)
 
 /-- **The family `ℱ_Z`** on `ℙⁿ_Z` over the flat locus `Z` of `ℱ_G`. -/
 abbrev flatFamily : (projectiveSpaceOver n (flatLocus.{u} n r P).left).Modules :=
-  (Scheme.Modules.pullback (projectiveSpaceOverMap n (flatLocus.{u} n r P).hom)).obj
+  (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n (flatLocus.{u} n r P).hom)).obj
     (universalFamily.{u} n r P)
 
 /-- The family `ℱ_Z` is flat and of finite presentation over the flat locus `Z`. -/
@@ -119,33 +121,33 @@ variable {n r P}
 
 /-- The pullback of `ℱ_G` along `s ≫ (Z ⟶ G)` has the fibrewise Hilbert functions of `ℱ_Z` at
 the images of the points. -/
-theorem fibreHilbert_pullback_comp_flatLocus {T : Scheme.{u}}
+theorem fibreHilbert_pullback_comp_flatLocus {T : AlgebraicGeometry.Scheme.{u}}
     (s : T ⟶ (flatLocus.{u} n r P).left) (t : T) :
-    fibreHilbert ((Scheme.Modules.pullback
+    fibreHilbert ((AlgebraicGeometry.Scheme.Modules.pullback
       (projectiveSpaceOverMap n (s ≫ (flatLocus.{u} n r P).hom))).obj
         (universalFamily.{u} n r P)) t =
       fibreHilbert (flatFamily.{u} n r P) (s t) := by
   rw [← fibreHilbert_pullback s (flatFamily.{u} n r P) t]
   exact fibreHilbert_eq_of_iso
-    ((Scheme.Modules.pullbackCongr (projectiveSpaceOverMap_comp n s _)).symm.app
+    ((AlgebraicGeometry.Scheme.Modules.pullbackCongr (projectiveSpaceOverMap_comp n s _)).symm.app
         (universalFamily.{u} n r P) ≪≫
-      ((Scheme.Modules.pullbackComp (projectiveSpaceOverMap n s)
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp (projectiveSpaceOverMap n s)
         (projectiveSpaceOverMap n (flatLocus.{u} n r P).hom)).app
           (universalFamily.{u} n r P)).symm :
-      (Scheme.Modules.pullback (projectiveSpaceOverMap n (s ≫ (flatLocus.{u} n r P).hom))).obj
+      (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n (s ≫ (flatLocus.{u} n r P).hom))).obj
         (universalFamily.{u} n r P) ≅
-      (Scheme.Modules.pullback (projectiveSpaceOverMap n s)).obj
+      (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n s)).obj
         (flatFamily.{u} n r P)) t
 
 /-- **The `T`-points of `Z_P`**: `t : T ⟶ G` factors through `Z_P` iff `(ℙⁿ_t)^* ℱ_G` is flat
 over `T` with fibrewise Hilbert functions `d ↦ P(d + m)`. -/
-theorem exists_lift_hilbertLocusHom_iff {T : Scheme.{u}} (t : T ⟶ quotGrassmannian.{u} n r P) :
+theorem exists_lift_hilbertLocusHom_iff {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ quotGrassmannian.{u} n r P) :
     (∃ w : T ⟶ (hilbertLocus.{u} n r P).toScheme, w ≫ hilbertLocusHom.{u} n r P = t) ↔
       IsFlatOver (projectiveSpaceOver n T ↘ T).toLRSHom.toShHom
-          ((Scheme.Modules.pullback (projectiveSpaceOverMap n t)).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n t)).obj
             (universalFamily.{u} n r P)) ∧
         ∀ (t' : T) (d : ℤ),
-          (fibreHilbert ((Scheme.Modules.pullback (projectiveSpaceOverMap n t)).obj
+          (fibreHilbert ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n t)).obj
               (universalFamily.{u} n r P)) t' d : ℚ) =
             P.eval ((d : ℚ) + (regularityIndex.{u} n r P : ℚ)) := by
   constructor
@@ -157,13 +159,14 @@ theorem exists_lift_hilbertLocusHom_iff {T : Scheme.{u}} (t : T ⟶ quotGrassman
   · rintro ⟨hflat, hhil⟩
     obtain ⟨s, rfl⟩ := (exists_lift_flatLocus_iff t).2 hflat
     have hrange : Set.range s ⊆ Set.range (hilbertLocus.{u} n r P).ι := by
-      rw [Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       rintro _ ⟨t', rfl⟩ d
       rw [← fibreHilbert_pullback_comp_flatLocus]
       exact hhil t' d
-    refine ⟨IsOpenImmersion.lift (hilbertLocus.{u} n r P).ι s hrange, ?_⟩
-    rw [hilbertLocusHom, ← Category.assoc, IsOpenImmersion.lift_fac]
+    refine ⟨AlgebraicGeometry.IsOpenImmersion.lift (hilbertLocus.{u} n r P).ι s hrange, ?_⟩
+    rw [hilbertLocusHom, ← Category.assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac]
 
 end AlgebraicGeometry.ProjectiveQuot
 
 end
+end Stacks

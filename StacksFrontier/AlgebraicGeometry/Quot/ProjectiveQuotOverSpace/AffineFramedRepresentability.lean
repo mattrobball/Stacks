@@ -32,7 +32,7 @@ the comparison of Hilbert polynomials with respect to `𝓛`), and so is its clo
 * [Stacks Project, Tag 0DP5](https://stacks.math.columbia.edu/tag/0DP5)
 -/
 
-attribute [local instance] AlgebraicGeometry.ProjectiveQuotOverSpace.isInvertible_twistingModule
+attribute [local instance] Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.isInvertible_twistingModule
 
 @[expose] public noncomputable section
 
@@ -40,34 +40,34 @@ open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.ProjectiveQuotOverSpace
 
-open ProjectiveQuot
+open _root_.Stacks.AlgebraicGeometry.ProjectiveQuot
 
 universe u
 
-variable {B : BigFppfSite.{u}} {n : ℕ}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {n : ℕ}
 
-local notation "𝒯" => BigFppfOver.toScheme B integerBase B.contains_integerBase
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
 
 /-- **Stacks 0DPB over an affine base, in terms of representability.** -/
-theorem isRepresentedProper_hilbertPolynomialQuot_twistingModule_of_affine
-    (D : Space.QuotSituation B integerBase B.contains_integerBase) (E : ProjectiveFrame B n D)
-    {W : BigFppfOver B integerBase B.contains_integerBase} (φ : schemeSpace W ≅ D.Y)
-    [IsAffine ((𝒯).obj W)] (hft : SheafOfModules.IsFiniteTypeOnSite D.F)
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.isRepresentedProper_hilbertPolynomialQuot_twistingModule_of_affine
+    (D : Stacks.AlgebraicGeometry.Space.QuotSituation B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase) (E : Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.ProjectiveFrame B n D)
+    {W : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase} (φ : Stacks.AlgebraicGeometry.schemeSpace W ≅ D.Y)
+    [IsAffine ((𝒯).obj W)] (hft : Stacks.SheafOfModules.IsFiniteTypeOnSite D.F)
     {P : ℤ → ℤ} {p : Polynomial ℚ} (hP : ∀ m : ℤ, p.eval (m : ℚ) = (P m : ℚ)) :
-    D.IsRepresentedProper (D.hilbertPolynomialQuot (twistingModule E) P) := by
-  obtain ⟨d, r, hr, F₀, hF₀, c, q, hq⟩ := exists_epi_baseSpaceIso_inv_pullback E φ hft
-  let D'' : Space.QuotSituation B integerBase B.contains_integerBase :=
+    D.IsRepresentedProper (D.hilbertPolynomialQuot (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.twistingModule E) P) := by
+  obtain ⟨d, r, hr, F₀, hF₀, c, q, hq⟩ := Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.exists_epi_baseSpaceIso_inv_pullback E φ hft
+  let D'' : Stacks.AlgebraicGeometry.Space.QuotSituation B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase :=
     { X := D.X
       Y := D.Y
       f := D.f
-      F := framedModule E φ F₀
-      quasicoherent := isQuasicoherentOnSite_framedModule E φ F₀ hF₀
+      F := Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.framedModule E φ F₀
+      quasicoherent := Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.isQuasicoherentOnSite_framedModule E φ F₀ hF₀
       finitePresentation := D.finitePresentation }
-  let E'' : ProjectiveFrame B n D'' := ⟨E.toProjective, E.isPullback⟩
-  have h₁ := isRepresentedProper_hilbertSubfunctor_framed E'' φ F₀ hF₀ (Iso.refl _) hr c p
-  rw [← hilbertPolynomialQuot_twistingModule_eq E'' hP] at h₁
-  exact @Space.QuotSituation.isRepresentedProper_hilbertPolynomialQuot_withModule B integerBase
-    B.contains_integerBase D'' D.F D.quasicoherent q hq (twistingModule E'') _ P h₁
+  let E'' : Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.ProjectiveFrame B n D'' := ⟨E.toProjective, E.isPullback⟩
+  have h₁ := Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.isRepresentedProper_hilbertSubfunctor_framed E'' φ F₀ hF₀ (Iso.refl _) hr c p
+  rw [← Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.hilbertPolynomialQuot_twistingModule_eq E'' hP] at h₁
+  exact @Stacks.AlgebraicGeometry.Space.QuotSituation.isRepresentedProper_hilbertPolynomialQuot_withModule B Stacks.AlgebraicGeometry.integerBase
+    B.contains_integerBase D'' D.F D.quasicoherent q hq (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.twistingModule E'') _ P h₁
 
 end AlgebraicGeometry.ProjectiveQuotOverSpace
 

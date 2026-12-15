@@ -171,7 +171,7 @@ theorem codimensionGysin_prodMap_diagonalClass_of_disjoint
     {V U : (SmoothProjectiveScheme k).FullSubcategory}
     (f : V ⟶ X) (g : U ⟶ X) [IsOpenImmersion f.hom.left] [IsOpenImmersion g.hom.left]
     (hfg : Disjoint (Set.range f.hom.left) (Set.range g.hom.left)) {d e' : ℕ}
-    (hX : IsNonemptyEquidimensional X d) (hVU : RelativeDimension (prod V U).obj.hom e')
+    (hX : IsNonemptyEquidimensional X d) (hVU : AlgebraicGeometry.RelativeDimension (prod V U).obj.hom e')
     (he' : e' = d + d) :
     codimensionGysin (prod V U).obj.hom (prod X X).obj.hom (Over.w (prodMap f g).hom) d
         (diagonalClass X d) = 0 := by
@@ -223,7 +223,7 @@ variable {F : Type w} [Field F] [CharZero F] (𝔚 : WeilChernData k F)
 /-- The contraction of (A6) is additive in the linear map. -/
 theorem traceContract_add (X : (SmoothProjectiveScheme k).FullSubcategory) (d : ℕ)
     (l₁ l₂ : tateTwist F 𝔚.tate (𝔚.grade X (2 * (d : ℤ))) d →ₗ[F] F)
-    (g : tateTwist F 𝔚.tate (𝔚.H (prod X X)) d) :
+    (g : tateTwist F 𝔚.tate (𝔚.H (WeilCohomology.SmoothProjectiveScheme.prod X X)) d) :
     𝔚.traceContract 𝔚.kunneth X d (l₁ + l₂) g =
       𝔚.traceContract 𝔚.kunneth X d l₁ g + 𝔚.traceContract 𝔚.kunneth X d l₂ g := by
   simp [FirstChernClassData.traceContract, FirstChernClassData.untwistTrace,
@@ -247,13 +247,13 @@ theorem pull_traceContract_eq_zero_of_disjoint {V U : (SmoothProjectiveScheme k)
     (hU : IsNonemptyEquidimensional U d)
     (lam : tateTwist F 𝔚.tate (𝔚.grade U (2 * (d : ℤ))) d →ₗ[F] F) :
     𝔚.pull f (𝔚.traceContract 𝔚.kunneth X d (lam ∘ₗ 𝔚.pullGradeTw g (2 * (d : ℤ)) d)
-      (𝔚.γ (prod X X) d (diagonalClass X d))) = 0 := by
+      (𝔚.γ (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d))) = 0 := by
   have h0 := codimensionGysin_prodMap_diagonalClass_of_disjoint f g hfg hX
     (isNonemptyEquidimensional_prod hV hU).relativeDimension rfl
   have hγ := 𝔚.isCohomologicalChernCharacter.codimensionCycleClass_codimensionGysin
     (prodMap f g) d (diagonalClass X d)
   have hT := 𝔚.tensorContractRight_symm_pull_prodMap 𝔚.kunneth f g (𝔚.untwistTrace U d lam)
-    (𝔚.κ (prod X X) d (𝔚.γ (prod X X) d (diagonalClass X d)))
+    (𝔚.κ (WeilCohomology.SmoothProjectiveScheme.prod X X) d (𝔚.γ (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)))
   rw [← FirstChernClassData.κ_pullTw, ← hγ, h0, map_zero, map_zero, map_zero, map_zero] at hT
   rw [FirstChernClassData.traceContract_eq, untwistTrace_comp_pullGradeTw]
   exact hT.symm
@@ -263,9 +263,9 @@ normalised as in (A6) on `Z`. -/
 theorem pull_traceContract_eq_one [IsOpenImmersion i.hom.left] {d : ℕ}
     (hZ : IsNonemptyEquidimensional Z d) (hX : IsNonemptyEquidimensional X d)
     (lam : tateTwist F 𝔚.tate (𝔚.grade Z (2 * (d : ℤ))) d →ₗ[F] F)
-    (hlam : 𝔚.traceContract 𝔚.kunneth Z d lam (𝔚.γ (prod Z Z) d (diagonalClass Z d)) = 1) :
+    (hlam : 𝔚.traceContract 𝔚.kunneth Z d lam (𝔚.γ (WeilCohomology.SmoothProjectiveScheme.prod Z Z) d (diagonalClass Z d)) = 1) :
     𝔚.pull i (𝔚.traceContract 𝔚.kunneth X d (lam ∘ₗ 𝔚.pullGradeTw i (2 * (d : ℤ)) d)
-      (𝔚.γ (prod X X) d (diagonalClass X d))) = 1 := by
+      (𝔚.γ (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d))) = 1 := by
   rw [← 𝔚.traceContract_pullTw_prodMap 𝔚.kunneth i d lam,
     ← 𝔚.isCohomologicalChernCharacter.codimensionCycleClass_codimensionGysin,
     codimensionGysin_prodMap_diagonalClass i hZ hX]
@@ -289,8 +289,8 @@ theorem trace_eq_of_isOpenImmersion_of_normalised {d : ℕ} (hZ : IsNonemptyEqui
     (hX : IsNonemptyEquidimensional X d)
     (lamX : tateTwist F 𝔚.tate (𝔚.grade X (2 * (d : ℤ))) d →ₗ[F] F)
     (lamZ : tateTwist F 𝔚.tate (𝔚.grade Z (2 * (d : ℤ))) d →ₗ[F] F)
-    (hlamX : 𝔚.traceContract 𝔚.kunneth X d lamX (𝔚.γ (prod X X) d (diagonalClass X d)) = 1)
-    (hlamZ : 𝔚.traceContract 𝔚.kunneth Z d lamZ (𝔚.γ (prod Z Z) d (diagonalClass Z d)) = 1)
+    (hlamX : 𝔚.traceContract 𝔚.kunneth X d lamX (𝔚.γ (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)) = 1)
+    (hlamZ : 𝔚.traceContract 𝔚.kunneth Z d lamZ (𝔚.γ (WeilCohomology.SmoothProjectiveScheme.prod Z Z) d (diagonalClass Z d)) = 1)
     (a : tateTwist F 𝔚.tate (𝔚.grade X (2 * (d : ℤ))) d)
     (ha : 𝔚.pullGradeTw (complementι X i.hom.left) (2 * (d : ℤ)) d a = 0) :
     lamX a = lamZ (𝔚.pullGradeTw i (2 * (d : ℤ)) d a) := by
@@ -299,7 +299,7 @@ theorem trace_eq_of_isOpenImmersion_of_normalised {d : ℕ} (hZ : IsNonemptyEqui
     (by exact hcs)).1
   have hdisj := disjoint_range_complementι i
   have huniq := fun μ (hμ : 𝔚.traceContract 𝔚.kunneth X d μ
-      (𝔚.γ (prod X X) d (diagonalClass X d)) = 1) ↦
+      (𝔚.γ (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)) = 1) ↦
     𝔚.isCohomologicalChernCharacter.trace_unique 𝔚.coproduct 𝔚.projectiveBundle 𝔚.divisor
       𝔚.kunneth 𝔚.blowup X d hX lamX μ hlamX hμ
   have hZ1 := 𝔚.pull_traceContract_eq_one i hZ hX lamZ hlamZ
@@ -310,7 +310,7 @@ theorem trace_eq_of_isOpenImmersion_of_normalised {d : ℕ} (hZ : IsNonemptyEqui
     have hsum : 𝔚.traceContract 𝔚.kunneth X d
         (lamZ ∘ₗ 𝔚.pullGradeTw i (2 * (d : ℤ)) d +
           lamW ∘ₗ 𝔚.pullGradeTw (complementι X i.hom.left) (2 * (d : ℤ)) d)
-        (𝔚.γ (prod X X) d (diagonalClass X d)) = 1 := by
+        (𝔚.γ (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)) = 1 := by
       rw [traceContract_add]
       refine hinj ?_
       simp only [map_add, map_one, Prod.mk.injEq]
@@ -324,7 +324,7 @@ theorem trace_eq_of_isOpenImmersion_of_normalised {d : ℕ} (hZ : IsNonemptyEqui
   · have : IsEmpty (complementObj X i.hom.left).obj.left := not_nonempty_iff.mp hWne
     have := 𝔚.coproduct.1 (complementObj X i.hom.left) this
     have hone : 𝔚.traceContract 𝔚.kunneth X d (lamZ ∘ₗ 𝔚.pullGradeTw i (2 * (d : ℤ)) d)
-        (𝔚.γ (prod X X) d (diagonalClass X d)) = 1 :=
+        (𝔚.γ (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)) = 1 :=
       hinj (Prod.ext (by dsimp only; rw [hZ1, map_one]) (Subsingleton.elim _ _))
     exact LinearMap.congr_fun (huniq _ hone) a
 

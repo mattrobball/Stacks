@@ -54,30 +54,30 @@ namespace AlgebraicGeometry
 
 /-- The cone exhibiting an affine scheme `Y` as the limit of the spectra of the finitely
 generated subrings of `Γ(Y, ⊤)`, with vertex `Y` itself. -/
-def affineAdjoinFinsetCone (Y : Scheme.{u}) [IsAffine Y] :
-    Cone (specAdjoinFinsetDiagram Γ(Y, ⊤)) :=
-  (specAdjoinFinsetCone Γ(Y, ⊤)).extend Y.isoSpec.hom
+def _root_.Stacks.AlgebraicGeometry.affineAdjoinFinsetCone (Y : Scheme.{u}) [IsAffine Y] :
+    Cone (Stacks.AlgebraicGeometry.specAdjoinFinsetDiagram Γ(Y, ⊤)) :=
+  (Stacks.AlgebraicGeometry.specAdjoinFinsetCone Γ(Y, ⊤)).extend Y.isoSpec.hom
 
 /-- `AlgebraicGeometry.affineAdjoinFinsetCone` is a limit cone. -/
-def isLimitAffineAdjoinFinsetCone (Y : Scheme.{u}) [IsAffine Y] :
-    IsLimit (affineAdjoinFinsetCone Y) :=
-  IsLimit.ofIsoLimit (isLimit_specAdjoinFinsetCone Γ(Y, ⊤))
-    (Cone.extendIso (specAdjoinFinsetCone Γ(Y, ⊤))
-      (Y.isoSpec.symm : (specAdjoinFinsetCone Γ(Y, ⊤)).pt ≅ Y))
+def _root_.Stacks.AlgebraicGeometry.isLimitAffineAdjoinFinsetCone (Y : Scheme.{u}) [IsAffine Y] :
+    IsLimit (Stacks.AlgebraicGeometry.affineAdjoinFinsetCone Y) :=
+  IsLimit.ofIsoLimit (Stacks.AlgebraicGeometry.isLimit_specAdjoinFinsetCone Γ(Y, ⊤))
+    (Cone.extendIso (Stacks.AlgebraicGeometry.specAdjoinFinsetCone Γ(Y, ⊤))
+      (Y.isoSpec.symm : (Stacks.AlgebraicGeometry.specAdjoinFinsetCone Γ(Y, ⊤)).pt ≅ Y))
 
 /-- The spectrum of a finitely generated subring of a ring of global sections is an object of every
 big étale site, being of finite type over `Spec ℤ`. -/
-theorem BigEtaleSite.contains_specAdjoinFinsetDiagram_obj (B : BigEtaleSite.{u}) {R : Type u}
-    [CommRing R] (i : (Finset R)ᵒᵖ) : B.Contains ((specAdjoinFinsetDiagram R).obj i) := by
-  have := locallyOfFiniteType_terminalFrom_specAdjoinFinsetDiagram_obj R i
-  exact Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
-    (terminal.from ((specAdjoinFinsetDiagram R).obj i)) B.contains_terminal
+theorem _root_.Stacks.AlgebraicGeometry.BigEtaleSite.contains_specAdjoinFinsetDiagram_obj (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {R : Type u}
+    [CommRing R] (i : (Finset R)ᵒᵖ) : B.Contains ((Stacks.AlgebraicGeometry.specAdjoinFinsetDiagram R).obj i) := by
+  have := Stacks.AlgebraicGeometry.locallyOfFiniteType_terminalFrom_specAdjoinFinsetDiagram_obj R i
+  exact Stacks.AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
+    (terminal.from ((Stacks.AlgebraicGeometry.specAdjoinFinsetDiagram R).obj i)) B.contains_terminal
 
 /-- The spectrum of a finitely generated subring of a ring is a Nagata scheme (Stacks 035B). -/
-theorem isNagataScheme_specAdjoinFinsetDiagram_obj {R : Type u} [CommRing R]
-    (i : (Finset R)ᵒᵖ) : IsNagataScheme ((specAdjoinFinsetDiagram R).obj i) := by
-  have := locallyOfFiniteType_terminalFrom_specAdjoinFinsetDiagram_obj R i
-  exact isNagataScheme_of_locallyOfFiniteType_over_uliftInt
+theorem _root_.Stacks.AlgebraicGeometry.isNagataScheme_specAdjoinFinsetDiagram_obj {R : Type u} [CommRing R]
+    (i : (Finset R)ᵒᵖ) : Stacks.IsNagataScheme ((Stacks.AlgebraicGeometry.specAdjoinFinsetDiagram R).obj i) := by
+  have := Stacks.AlgebraicGeometry.locallyOfFiniteType_terminalFrom_specAdjoinFinsetDiagram_obj R i
+  exact Stacks.AlgebraicGeometry.isNagataScheme_of_locallyOfFiniteType_over_uliftInt
     (terminal.from _ ≫ (terminalIsTerminal.uniqueUpToIso specULiftZIsTerminal).hom)
 
 end AlgebraicGeometry
@@ -85,21 +85,21 @@ end AlgebraicGeometry
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
   etaleModuleInverseImage_preservesFiniteLimits etaleModuleInverseImage_preservesFiniteColimits
 
-variable (B : BigEtaleSite.{u})
+variable (B : AlgebraicGeometry.BigEtaleSite.{u})
 
 /-- The pullback of a quasi-compact morphism along a map from a compact space is compact. -/
 private theorem compactSpace_pullback {A S T : Scheme.{u}} (a : A ⟶ S) (P : T ⟶ S)
-    [QuasiCompact P] [CompactSpace A] : CompactSpace ↑(pullback a P) :=
+    [QuasiCompact P] [CompactSpace A] : CompactSpace ↑(Limits.pullback a P) :=
   QuasiCompact.compactSpace_of_compactSpace (pullback.fst a P)
 
 /-- The pullback of a quasi-separated morphism along a map from a quasi-separated space is
 quasi-separated. -/
 private theorem quasiSeparatedSpace_pullback {A S T : Scheme.{u}} (a : A ⟶ S) (P : T ⟶ S)
-    [QuasiSeparated P] [QuasiSeparatedSpace A] : QuasiSeparatedSpace ↑(pullback a P) :=
+    [QuasiSeparated P] [QuasiSeparatedSpace A] : QuasiSeparatedSpace ↑(Limits.pullback a P) :=
   quasiSeparatedSpace_of_quasiSeparated (pullback.fst a P)
 
 /-- **`Rf_! F` is constructible when `f` has a separated model over a stage of the Noetherian
@@ -115,23 +115,23 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_of_separated_mode
     (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] (m : ℕ) (hm : 0 < m) (hΛ : (m : Λ) = 0)
     (h0GKV : ∀ (X S : B.Scheme) (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
       [GeometricallyConnected f], (∀ s, topologicalKrullDim (f.fiber s) ≤ 1) →
-      ∀ [IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
+      ∀ [AlgebraicGeometry.IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
         IsBigSiteConstructibleEtaleModule B S (ZMod ℓ) (rightDerivedConstantUnit f q (ZMod ℓ)))
     (h09YU : ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
       (Dg : Iᵒᵖ ⥤ B.Scheme) (c : Cone (Dg ⋙ B.inclusion)) (hX : B.Contains c.pt), IsLimit c →
       (∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e))) →
       (∀ p : I, CompactSpace (Dg.obj (op p)).obj) →
       (∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) →
-      SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) Dg c hX
-        (fun Z => IsConstructibleModuleSheaf B Z Λ))
-    (R : Type u) [CommRing R] (c₀ : Cone (specAdjoinFinsetDiagram R)) (hc₀ : IsLimit c₀)
+      AlgebraicGeometry.SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) Dg c hX
+        (fun Z => AlgebraicGeometry.IsConstructibleModuleSheaf B Z Λ))
+    (R : Type u) [CommRing R] (c₀ : Cone (AlgebraicGeometry.specAdjoinFinsetDiagram R)) (hc₀ : IsLimit c₀)
     (hY : B.Contains c₀.pt) [CompactSpace c₀.pt] [QuasiSeparatedSpace c₀.pt]
     (X : B.Scheme) (f : X.obj ⟶ c₀.pt) [IsSeparated f]
     [LocallyOfFiniteType f] [QuasiCompact f] (s : Finset R)
-    (P : Over ((specAdjoinFinsetDiagram R).obj (op s))) [IsSeparated P.hom]
+    (P : Over ((AlgebraicGeometry.specAdjoinFinsetDiagram R).obj (op s))) [IsSeparated P.hom]
     [LocallyOfFiniteType P.hom] [QuasiCompact P.hom] (g : X.obj ⟶ P.left)
     (hsq : IsPullback g f P.hom (c₀.π.app (op s)))
-    (j : CompactificationOf (Over.mk f)) (F : EtaleModules.{u, 0} Λ X.obj)
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (F : EtaleModules.{u, 0} Λ X.obj)
     (hF : IsBigSiteConstructibleEtaleModule B X Λ F) (k : ℤ) :
     IsBigSiteConstructibleEtaleModule B (B.obj c₀.pt hY) Λ
       ((DerivedCategory.Plus.homologyFunctor _ k).obj
@@ -142,66 +142,66 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_of_separated_mode
   have : QuasiSeparated P.hom := IsSeparated.instQuasiSeparated _
   let Φ := finsetAboveToOver R s
   let DXs : (FinsetAbove R
-      s)ᵒᵖ ⥤ Scheme.{u} := Φ ⋙ Scheme.baseChangeDiagram (specAdjoinFinsetDiagram R) (op s) P
-  let DYs : (FinsetAbove R s)ᵒᵖ ⥤ Scheme.{u} := Φ ⋙ Over.forget (op s) ⋙ (specAdjoinFinsetDiagram R)
+      s)ᵒᵖ ⥤ Scheme.{u} := Φ ⋙ AlgebraicGeometry.Scheme.baseChangeDiagram (AlgebraicGeometry.specAdjoinFinsetDiagram R) (op s) P
+  let DYs : (FinsetAbove R s)ᵒᵖ ⥤ Scheme.{u} := Φ ⋙ Over.forget (op s) ⋙ (AlgebraicGeometry.specAdjoinFinsetDiagram R)
   -- the stages
-  have hsqt : ∀ t : (FinsetAbove R s)ᵒᵖ, IsPullback (pullback.snd ((specAdjoinFinsetDiagram R).map
+  have hsqt : ∀ t : (FinsetAbove R s)ᵒᵖ, IsPullback (pullback.snd ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map
       (Φ.obj t).hom) P.hom)
-      (pullback.fst ((specAdjoinFinsetDiagram R).map (Φ.obj t).hom)
-          P.hom) P.hom ((specAdjoinFinsetDiagram R).map (Φ.obj t).hom) := fun t =>
-    (IsPullback.of_hasPullback ((specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom).flip
+      (pullback.fst ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj t).hom)
+          P.hom) P.hom ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj t).hom) := fun t =>
+    (IsPullback.of_hasPullback ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom).flip
   have hlft : ∀ t : (FinsetAbove R s)ᵒᵖ,
-      LocallyOfFiniteType (pullback.fst ((specAdjoinFinsetDiagram R).map (Φ.obj t).hom)
+      LocallyOfFiniteType (pullback.fst ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj t).hom)
           P.hom) := fun t =>
     MorphismProperty.of_isPullback (hsqt t) ‹_›
   have hqc : ∀ t : (FinsetAbove R s)ᵒᵖ,
-      QuasiCompact (pullback.fst ((specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom) := fun t =>
+      QuasiCompact (pullback.fst ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom) := fun t =>
     MorphismProperty.of_isPullback (hsqt t) ‹_›
   have hsep : ∀ t : (FinsetAbove R s)ᵒᵖ,
-      IsSeparated (pullback.fst ((specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom) := fun t =>
+      IsSeparated (pullback.fst ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom) := fun t =>
     MorphismProperty.of_isPullback (hsqt t) ‹_›
   have hYB : ∀ t : (FinsetAbove R s)ᵒᵖ, B.Contains (DYs.obj t) := fun t =>
     B.contains_specAdjoinFinsetDiagram_obj _
   have hXB : ∀ t : (FinsetAbove R s)ᵒᵖ, B.Contains (DXs.obj t) := fun t => by
     have := hlft t
     have := hqc t
-    have h := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
-      (pullback.fst ((specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom) (hYB t)
+    have h := AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
+      (pullback.fst ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom) (hYB t)
     exact h
   have hXc : ∀ t : (FinsetAbove R s)ᵒᵖ, CompactSpace (DXs.obj t) := fun t =>
     have := hqc t
-    compactSpace_pullback ((specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom
+    compactSpace_pullback ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom
   have hXq : ∀ t : (FinsetAbove R s)ᵒᵖ, QuasiSeparatedSpace (DXs.obj t) := fun t =>
-    quasiSeparatedSpace_pullback ((specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom
+    quasiSeparatedSpace_pullback ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom
   let DX : (FinsetAbove R s)ᵒᵖ ⥤ B.Scheme := ObjectProperty.lift _ DXs hXB
   let DY : (FinsetAbove R s)ᵒᵖ ⥤ B.Scheme := ObjectProperty.lift _ DYs hYB
   let φ : DX ⟶ DY :=
-    { app := fun t => ObjectProperty.homMk (pullback.fst ((specAdjoinFinsetDiagram R).map (Φ.obj
+    { app := fun t => ObjectProperty.homMk (pullback.fst ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj
         t).hom) P.hom)
       naturality := fun t t' e => B.inclusion.map_injective
-        (by exact Scheme.baseChangeDiagram_map_fst (specAdjoinFinsetDiagram R) (op s) P (Φ.map e)) }
+        (by exact AlgebraicGeometry.Scheme.baseChangeDiagram_map_fst (AlgebraicGeometry.specAdjoinFinsetDiagram R) (op s) P (Φ.map e)) }
   -- the limit cone with vertex `X`
-  let c' : Cone DXs := (Scheme.baseChangeCone (specAdjoinFinsetDiagram R) (op s) P c₀).whisker Φ
+  let c' : Cone DXs := (AlgebraicGeometry.Scheme.baseChangeCone (AlgebraicGeometry.specAdjoinFinsetDiagram R) (op s) P c₀).whisker Φ
   have hc' : IsLimit c' := (Functor.Initial.isLimitWhiskerEquiv Φ _).symm
-    (Scheme.isLimitBaseChangeCone (specAdjoinFinsetDiagram R) (op s) P c₀ hc₀)
-  let eX : X.obj ≅ pullback (c₀.π.app (op s)) P.hom := hsq.flip.isoPullback
+    (AlgebraicGeometry.Scheme.isLimitBaseChangeCone (AlgebraicGeometry.specAdjoinFinsetDiagram R) (op s) P c₀ hc₀)
+  let eX : X.obj ≅ Limits.pullback (c₀.π.app (op s)) P.hom := hsq.flip.isoPullback
   let cX : Cone (DX ⋙ B.inclusion) := c'.extend eX.hom
   have hcX : IsLimit cX := IsLimit.ofIsoLimit hc' (Cone.extendIso c' eX.symm)
   have hleg_fst : ∀ t : (FinsetAbove R s)ᵒᵖ,
-      cX.π.app t ≫ pullback.fst ((specAdjoinFinsetDiagram R).map (Φ.obj
+      cX.π.app t ≫ pullback.fst ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj
           t).hom) P.hom = f ≫ c₀.π.app (Φ.obj t).left := by
     intro t
     exact (Category.assoc _ _ _).trans
-      ((congrArg (eX.hom ≫ ·) (Scheme.baseChangeCone_π_fst _ _ _ _ _)).trans
+      ((congrArg (eX.hom ≫ ·) (AlgebraicGeometry.Scheme.baseChangeCone_π_fst _ _ _ _ _)).trans
         ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ _) hsq.flip.isoPullback_hom_fst)))
   have hleg_snd : ∀ t : (FinsetAbove R s)ᵒᵖ,
-      cX.π.app t ≫ pullback.snd ((specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom = g := by
+      cX.π.app t ≫ pullback.snd ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom = g := by
     intro t
     exact (Category.assoc _ _ _).trans
-      ((congrArg (eX.hom ≫ ·) (Scheme.baseChangeCone_π_snd _ _ _ _ _)).trans
+      ((congrArg (eX.hom ≫ ·) (AlgebraicGeometry.Scheme.baseChangeCone_π_snd _ _ _ _ _)).trans
         hsq.flip.isoPullback_hom_snd)
   have hsqs : ∀ t : FinsetAbove R s, IsPullback (cX.π.app (op t)) f
-      (pullback.fst ((specAdjoinFinsetDiagram R).map (Φ.obj (op t)).hom) P.hom) (c₀.π.app (Φ.obj
+      (pullback.fst ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj (op t)).hom) P.hom) (c₀.π.app (Φ.obj
           (op t)).left) := by
     intro t
     refine IsPullback.of_right ?_ (hleg_fst (op t)) (hsqt (op t))
@@ -209,10 +209,10 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_of_separated_mode
     exact hsq
   have haff : ∀ {t t' : (FinsetAbove R s)ᵒᵖ} (e : t ⟶ t'),
       IsAffineHom (B.inclusion.map (DX.map e)) := fun e =>
-    Scheme.isAffineHom_baseChangeDiagram_map (specAdjoinFinsetDiagram R) (op s) P (Φ.map e)
+    AlgebraicGeometry.Scheme.isAffineHom_baseChangeDiagram_map (AlgebraicGeometry.specAdjoinFinsetDiagram R) (op s) P (Φ.map e)
   exact isConstructibleEtaleModule_homology_derivedLowerShriek_of_stage B Λ m hm hΛ h0GKV DX DY φ
-    cX X.property (fun t => isNoetherian_specAdjoinFinsetDiagram_obj R _)
-    (fun t => isNagataScheme_specAdjoinFinsetDiagram_obj _)
+    cX X.property (fun t => AlgebraicGeometry.isNoetherian_specAdjoinFinsetDiagram_obj R _)
+    (fun t => AlgebraicGeometry.isNagataScheme_specAdjoinFinsetDiagram_obj _)
     (fun t => ⟨hsep (op t), hlft (op t), hqc (op t)⟩) (B.obj c₀.pt hY) f
     (fun t => ObjectProperty.homMk (c₀.π.app (op t.val))) hsqs j
     (h09YU DX cX X.property hcX haff (fun t => hXc (op t)) (fun t => hXq (op t))) F hF k
@@ -231,19 +231,19 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_of_adjoinFinset_l
     (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] (m : ℕ) (hm : 0 < m) (hΛ : (m : Λ) = 0)
     (h0GKV : ∀ (X S : B.Scheme) (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
       [GeometricallyConnected f], (∀ s, topologicalKrullDim (f.fiber s) ≤ 1) →
-      ∀ [IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
+      ∀ [AlgebraicGeometry.IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
         IsBigSiteConstructibleEtaleModule B S (ZMod ℓ) (rightDerivedConstantUnit f q (ZMod ℓ)))
     (h09YU : ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
       (Dg : Iᵒᵖ ⥤ B.Scheme) (c : Cone (Dg ⋙ B.inclusion)) (hX : B.Contains c.pt), IsLimit c →
       (∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e))) →
       (∀ p : I, CompactSpace (Dg.obj (op p)).obj) →
       (∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) →
-      SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) Dg c hX
-        (fun Z => IsConstructibleModuleSheaf B Z Λ))
-    (R : Type u) [CommRing R] (c₀ : Cone (specAdjoinFinsetDiagram R)) (hc₀ : IsLimit c₀)
+      AlgebraicGeometry.SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) Dg c hX
+        (fun Z => AlgebraicGeometry.IsConstructibleModuleSheaf B Z Λ))
+    (R : Type u) [CommRing R] (c₀ : Cone (AlgebraicGeometry.specAdjoinFinsetDiagram R)) (hc₀ : IsLimit c₀)
     (hY : B.Contains c₀.pt) [CompactSpace c₀.pt] [QuasiSeparatedSpace c₀.pt] [c₀.pt.IsSeparated]
     (X : B.Scheme) (f : X.obj ⟶ c₀.pt) [IsSeparated f]
-    [LocallyOfFinitePresentation f] [QuasiCompact f] (j : CompactificationOf (Over.mk f))
+    [LocallyOfFinitePresentation f] [QuasiCompact f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (F : EtaleModules.{u, 0} Λ X.obj) (hF : IsBigSiteConstructibleEtaleModule B X Λ F) (k : ℤ) :
     IsBigSiteConstructibleEtaleModule B (B.obj c₀.pt hY) Λ
       ((DerivedCategory.Plus.homologyFunctor _ k).obj
@@ -254,46 +254,46 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_of_adjoinFinset_l
   have : QuasiSeparated f := IsSeparated.instQuasiSeparated f
   have : CompactSpace X.obj := QuasiCompact.compactSpace_of_compactSpace f
   have : QuasiSeparatedSpace X.obj := quasiSeparatedSpace_of_quasiSeparated f
-  have hfp := finitePresentation_of_compactSpace f inferInstance
+  have hfp := AlgebraicGeometry.finitePresentation_of_compactSpace f inferInstance
   obtain ⟨i, X₀, p, g, hp, hpb⟩ :=
-    LimitDescent.exists_isPullback_of_finitePresentation_of_essentiallySmall
-      (specAdjoinFinsetDiagram R) c₀ hc₀ f hfp
+    AlgebraicGeometry.LimitDescent.exists_isPullback_of_finitePresentation_of_essentiallySmall
+      (AlgebraicGeometry.specAdjoinFinsetDiagram R) c₀ hc₀ f hfp
   let s₀ : Finset R := i.unop
   let Φ := finsetAboveToOver R s₀
-  let P₀ : Over ((specAdjoinFinsetDiagram R).obj (op s₀)) := Over.mk p
+  let P₀ : Over ((AlgebraicGeometry.specAdjoinFinsetDiagram R).obj (op s₀)) := Over.mk p
   have : LocallyOfFinitePresentation P₀.hom := hp.1
   have : LocallyOfFiniteType P₀.hom := inferInstance
   have : QuasiCompact P₀.hom := hp.2.1
   have : QuasiSeparated P₀.hom := hp.2.2
   have hpb' : IsPullback g f P₀.hom (c₀.π.app (op s₀)) := hpb
   have hXc : ∀ t : FinsetAbove R s₀,
-      CompactSpace ((Φ ⋙ Scheme.baseChangeDiagram (specAdjoinFinsetDiagram R) (op s₀) P₀).obj (op
+      CompactSpace ((Φ ⋙ AlgebraicGeometry.Scheme.baseChangeDiagram (AlgebraicGeometry.specAdjoinFinsetDiagram R) (op s₀) P₀).obj (op
           t)) := fun t =>
-    compactSpace_pullback ((specAdjoinFinsetDiagram R).map (Φ.obj (op t)).hom) P₀.hom
+    compactSpace_pullback ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj (op t)).hom) P₀.hom
   have hXq : ∀ t : FinsetAbove R s₀,
-      QuasiSeparatedSpace ((Φ ⋙ Scheme.baseChangeDiagram (specAdjoinFinsetDiagram R) (op s₀)
+      QuasiSeparatedSpace ((Φ ⋙ AlgebraicGeometry.Scheme.baseChangeDiagram (AlgebraicGeometry.specAdjoinFinsetDiagram R) (op s₀)
           P₀).obj (op t)) := fun t =>
-    quasiSeparatedSpace_pullback ((specAdjoinFinsetDiagram R).map (Φ.obj (op t)).hom) P₀.hom
-  let d : DescentSituation.{u, u} (FinsetAbove R s₀) :=
-    { system := Φ ⋙ Scheme.baseChangeDiagram (specAdjoinFinsetDiagram R) (op s₀) P₀
+    quasiSeparatedSpace_pullback ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj (op t)).hom) P₀.hom
+  let d : AlgebraicGeometry.DescentSituation.{u, u} (FinsetAbove R s₀) :=
+    { system := Φ ⋙ AlgebraicGeometry.Scheme.baseChangeDiagram (AlgebraicGeometry.specAdjoinFinsetDiagram R) (op s₀) P₀
       transition_affine := fun e =>
-        Scheme.isAffineHom_baseChangeDiagram_map (specAdjoinFinsetDiagram R) (op s₀) P₀ (Φ.map e)
+        AlgebraicGeometry.Scheme.isAffineHom_baseChangeDiagram_map (AlgebraicGeometry.specAdjoinFinsetDiagram R) (op s₀) P₀ (Φ.map e)
       quasiCompact := hXc
       quasiSeparated := hXq
-      limitCone := (Scheme.baseChangeCone (specAdjoinFinsetDiagram R) (op s₀) P₀ c₀).whisker Φ
+      limitCone := (AlgebraicGeometry.Scheme.baseChangeCone (AlgebraicGeometry.specAdjoinFinsetDiagram R) (op s₀) P₀ c₀).whisker Φ
       isLimit := (Functor.Initial.isLimitWhiskerEquiv Φ _).symm
-        (Scheme.isLimitBaseChangeCone (specAdjoinFinsetDiagram R) (op s₀) P₀ c₀ hc₀)
+        (AlgebraicGeometry.Scheme.isLimitBaseChangeCone (AlgebraicGeometry.specAdjoinFinsetDiagram R) (op s₀) P₀ c₀ hc₀)
       base := ⟨s₀, le_rfl⟩ }
   -- the limit `X ×_{Spec ℤ[s₀]} Y ≅ X` is separated, so a later stage is separated
-  have : X.obj.IsSeparated := Scheme.IsSeparated.of_isSeparated f
-  have : d.limitCone.pt.IsSeparated := Scheme.IsSeparated.of_iso hpb'.flip.isoPullback
-  obtain ⟨t₁, ht₁⟩ := eventually_isSeparated d
+  have : X.obj.IsSeparated := AlgebraicGeometry.Scheme.IsSeparated.of_isSeparated f
+  have : d.limitCone.pt.IsSeparated := AlgebraicGeometry.Scheme.IsSeparated.of_iso hpb'.flip.isoPullback
+  obtain ⟨t₁, ht₁⟩ := AlgebraicGeometry.eventually_isSeparated d
   let h₁ : op t₁.val ⟶ op s₀ := (homOfLE t₁.property).op
-  let P₁ : Over ((specAdjoinFinsetDiagram R).obj (op t₁.val)) :=
-    Over.mk (pullback.fst ((specAdjoinFinsetDiagram R).map h₁) P₀.hom)
+  let P₁ : Over ((AlgebraicGeometry.specAdjoinFinsetDiagram R).obj (op t₁.val)) :=
+    Over.mk (pullback.fst ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map h₁) P₀.hom)
   have : P₁.left.IsSeparated := ht₁ t₁ le_rfl
-  have hsq₁ := (IsPullback.of_hasPullback ((specAdjoinFinsetDiagram R).map h₁) P₀.hom).flip
-  have : IsSeparated P₁.hom := isSeparated_of_isSeparated_source _
+  have hsq₁ := (IsPullback.of_hasPullback ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map h₁) P₀.hom).flip
+  have : IsSeparated P₁.hom := AlgebraicGeometry.isSeparated_of_isSeparated_source _
   have : LocallyOfFiniteType P₁.hom := MorphismProperty.of_isPullback hsq₁ ‹_›
   have : QuasiCompact P₁.hom := MorphismProperty.of_isPullback hsq₁ ‹_›
   let g₁ : X.obj ⟶ P₁.left :=
@@ -315,31 +315,31 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_of_isAffine_base
     (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] (m : ℕ) (hm : 0 < m) (hΛ : (m : Λ) = 0)
     (h0GKV : ∀ (X S : B.Scheme) (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
       [GeometricallyConnected f], (∀ s, topologicalKrullDim (f.fiber s) ≤ 1) →
-      ∀ [IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
+      ∀ [AlgebraicGeometry.IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
         IsBigSiteConstructibleEtaleModule B S (ZMod ℓ) (rightDerivedConstantUnit f q (ZMod ℓ)))
     (h09YU : ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
       (Dg : Iᵒᵖ ⥤ B.Scheme) (c : Cone (Dg ⋙ B.inclusion)) (hX : B.Contains c.pt), IsLimit c →
       (∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e))) →
       (∀ p : I, CompactSpace (Dg.obj (op p)).obj) →
       (∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) →
-      SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) Dg c hX
-        (fun Z => IsConstructibleModuleSheaf B Z Λ))
+      AlgebraicGeometry.SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) Dg c hX
+        (fun Z => AlgebraicGeometry.IsConstructibleModuleSheaf B Z Λ))
     (Y : B.Scheme) [IsAffine Y.obj] (X : B.Scheme) (f : X.obj ⟶ Y.obj) [IsSeparated f]
-    [LocallyOfFinitePresentation f] [QuasiCompact f] (j : CompactificationOf (Over.mk f))
+    [LocallyOfFinitePresentation f] [QuasiCompact f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (F : EtaleModules.{u, 0} Λ X.obj) (hF : IsBigSiteConstructibleEtaleModule B X Λ F) (k : ℤ) :
     IsBigSiteConstructibleEtaleModule B Y Λ ((DerivedCategory.Plus.homologyFunctor _ k).obj
       ((derivedLowerShriek.{u, 0} f j Λ).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj
           F))) := by
-  have : CompactSpace (affineAdjoinFinsetCone Y.obj).pt := inferInstanceAs (CompactSpace Y.obj)
-  have : QuasiSeparatedSpace (affineAdjoinFinsetCone Y.obj).pt :=
+  have : CompactSpace (AlgebraicGeometry.affineAdjoinFinsetCone Y.obj).pt := inferInstanceAs (CompactSpace Y.obj)
+  have : QuasiSeparatedSpace (AlgebraicGeometry.affineAdjoinFinsetCone Y.obj).pt :=
     inferInstanceAs (QuasiSeparatedSpace Y.obj)
-  have : (affineAdjoinFinsetCone Y.obj).pt.IsSeparated := inferInstanceAs Y.obj.IsSeparated
-  have : @IsSeparated X.obj (affineAdjoinFinsetCone Y.obj).pt f := ‹IsSeparated f›
-  have : @LocallyOfFinitePresentation X.obj (affineAdjoinFinsetCone Y.obj).pt f :=
+  have : (AlgebraicGeometry.affineAdjoinFinsetCone Y.obj).pt.IsSeparated := inferInstanceAs Y.obj.IsSeparated
+  have : @IsSeparated X.obj (AlgebraicGeometry.affineAdjoinFinsetCone Y.obj).pt f := ‹IsSeparated f›
+  have : @LocallyOfFinitePresentation X.obj (AlgebraicGeometry.affineAdjoinFinsetCone Y.obj).pt f :=
     ‹LocallyOfFinitePresentation f›
-  have : @QuasiCompact X.obj (affineAdjoinFinsetCone Y.obj).pt f := ‹QuasiCompact f›
+  have : @QuasiCompact X.obj (AlgebraicGeometry.affineAdjoinFinsetCone Y.obj).pt f := ‹QuasiCompact f›
   exact isConstructibleEtaleModule_homology_derivedLowerShriek_of_adjoinFinset_limit B Λ m hm hΛ
-    h0GKV h09YU Γ(Y.obj, ⊤) (affineAdjoinFinsetCone Y.obj) (isLimitAffineAdjoinFinsetCone Y.obj)
+    h0GKV h09YU Γ(Y.obj, ⊤) (AlgebraicGeometry.affineAdjoinFinsetCone Y.obj) (AlgebraicGeometry.isLimitAffineAdjoinFinsetCone Y.obj)
     Y.property X f j F hF k
 
 /-- **Stacks 0GL0 for sheaves, for a torsion coefficient ring, from Stacks 0GKV and Stacks 09YU.**
@@ -353,17 +353,17 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_of_torsion
     (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] (m : ℕ) (hm : 0 < m) (hΛ : (m : Λ) = 0)
     (h0GKV : ∀ (X S : B.Scheme) (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
       [GeometricallyConnected f], (∀ s, topologicalKrullDim (f.fiber s) ≤ 1) →
-      ∀ [IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
+      ∀ [AlgebraicGeometry.IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
         IsBigSiteConstructibleEtaleModule B S (ZMod ℓ) (rightDerivedConstantUnit f q (ZMod ℓ)))
     (h09YU : ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
       (Dg : Iᵒᵖ ⥤ B.Scheme) (c : Cone (Dg ⋙ B.inclusion)) (hX : B.Contains c.pt), IsLimit c →
       (∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e))) →
       (∀ p : I, CompactSpace (Dg.obj (op p)).obj) →
       (∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) →
-      SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) Dg c hX
-        (fun Z => IsConstructibleModuleSheaf B Z Λ))
+      AlgebraicGeometry.SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) Dg c hX
+        (fun Z => AlgebraicGeometry.IsConstructibleModuleSheaf B Z Λ))
     {X Y : B.Scheme} (f : X.obj ⟶ Y.obj) [IsSeparated f] [LocallyOfFinitePresentation f]
-    [QuasiCompact f] (j : CompactificationOf (Over.mk f)) (F : EtaleModules.{u, 0} Λ X.obj)
+    [QuasiCompact f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (F : EtaleModules.{u, 0} Λ X.obj)
     (hF : IsBigSiteConstructibleEtaleModule B X Λ F) (k : ℤ) :
     IsBigSiteConstructibleEtaleModule B Y Λ ((DerivedCategory.Plus.homologyFunctor _ k).obj
       ((derivedLowerShriek.{u, 0} f j Λ).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj
@@ -371,11 +371,11 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_of_torsion
   let H := (DerivedCategory.Plus.homologyFunctor _ k).obj
     ((derivedLowerShriek.{u, 0} f j Λ).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj F))
   have hWB : ∀ W : Y.obj.affineOpens, B.Contains W.val.toScheme := fun W =>
-    (Scheme.size_coe_opens_le Y.obj W.val).trans_lt Y.property
+    (AlgebraicGeometry.Scheme.size_coe_opens_le Y.obj W.val).trans_lt Y.property
   let U : Y.obj.affineOpens → B.Scheme := fun W => B.obj _ (hWB W)
   let ι : ∀ W, U W ⟶ Y := fun W => ObjectProperty.homMk (Scheme.Opens.ι W.val)
-  change IsConstructibleModuleSheaf B Y Λ ((etaleModulesToSmallEtale B Y Λ).obj H)
-  refine isConstructibleModuleSheaf_of_openCover B Λ Y ((etaleModulesToSmallEtale B Y Λ).obj H) U ι
+  change AlgebraicGeometry.IsConstructibleModuleSheaf B Y Λ ((etaleModulesToSmallEtale B Y Λ).obj H)
+  refine AlgebraicGeometry.isConstructibleModuleSheaf_of_openCover B Λ Y ((etaleModulesToSmallEtale B Y Λ).obj H) U ι
     (fun W => inferInstanceAs (IsOpenImmersion (Scheme.Opens.ι W.val))) ?_ (fun W => ?_)
   · refine (Set.eq_univ_of_forall fun y => ?_).symm
     obtain ⟨_, ⟨W, hW, rfl⟩, hyW, -⟩ :=
@@ -392,9 +392,9 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_of_torsion
   have : LocallyOfFinitePresentation fW := MorphismProperty.of_isPullback sq ‹_›
   have : QuasiCompact fW := MorphismProperty.of_isPullback sq ‹_›
   have : LocallyOfFiniteType fW := inferInstance
-  have hXW : B.Contains (pullback f v) :=
-    Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact fW (hWB W)
-  let XW : B.Scheme := B.obj (pullback f v) hXW
+  have hXW : B.Contains (Limits.pullback f v) :=
+    AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact fW (hWB W)
+  let XW : B.Scheme := B.obj (Limits.pullback f v) hXW
   let gB : XW ⟶ X := ObjectProperty.homMk (pullback.fst f v)
   have hFW := isConstructibleEtaleModule_inverseImage B Λ gB hF
   have hc := isConstructibleEtaleModule_homology_derivedLowerShriek_of_isAffine_base B Λ m hm hΛ
@@ -413,7 +413,7 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_of_torsion
     IsBigSiteConstructibleEtaleModule.of_iso B Λ
       (((DerivedCategory.Plus.homologyFunctor _ k).mapIso
         (eBC ≪≫ (derivedLowerShriek.{u, 0} fW (j.baseChange sq) Λ).mapIso e₂)).symm ≪≫ e₁) hc
-  exact isConstructibleModuleSheaf_congr B Λ (U W) (etaleModulesToSmallEtalePullbackIso B Λ (ι W) H)
+  exact AlgebraicGeometry.isConstructibleModuleSheaf_congr B Λ (U W) (etaleModulesToSmallEtalePullbackIso B Λ (ι W) H)
     hU
 
 /-- **`Stacks.EtaleCohomology.LowerShriekConstructibilityInput` from Stacks 0GKV and Stacks
@@ -428,7 +428,7 @@ applies. -/
 theorem lowerShriekConstructibilityInput_of_stages
     (h0GKV : ∀ (X S : B.Scheme) (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
       [GeometricallyConnected f], (∀ s, topologicalKrullDim (f.fiber s) ≤ 1) →
-      ∀ [IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
+      ∀ [AlgebraicGeometry.IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
         IsBigSiteConstructibleEtaleModule B S (ZMod ℓ) (rightDerivedConstantUnit f q (ZMod ℓ)))
     (h09YU : ∀ (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] {I : Type u} [Preorder I] [Nonempty I]
       [IsDirected I (· ≤ ·)] (Dg : Iᵒᵖ ⥤ B.Scheme) (c : Cone (Dg ⋙ B.inclusion))
@@ -436,8 +436,8 @@ theorem lowerShriekConstructibilityInput_of_stages
       (∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e))) →
       (∀ p : I, CompactSpace (Dg.obj (op p)).obj) →
       (∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) →
-      SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) Dg c hX
-        (fun Z => IsConstructibleModuleSheaf B Z Λ)) :
+      AlgebraicGeometry.SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) Dg c hX
+        (fun Z => AlgebraicGeometry.IsConstructibleModuleSheaf B Z Λ)) :
     LowerShriekConstructibilityInput B := by
   intro X Y _ f _ _ _ j Λ _ _ F hF ht n
   have : IsLocallyNoetherian Y.obj := IsNoetherian.toIsLocallyNoetherian

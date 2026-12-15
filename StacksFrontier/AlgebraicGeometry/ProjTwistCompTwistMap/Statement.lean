@@ -103,30 +103,30 @@ public theorem mapDomain_mapHom_twistMap_comp (φ : 𝒜 →+*ᵍ ℬ) (ψ : ℬ
         (mapHom ℬ 𝒞 ψ ∣_ mapDomain 𝒜 ℬ φ) ≫ mapHom 𝒜 ℬ φ ∧
       ∀ n : ℤ,
         (Scheme.Modules.pullbackComp (mapDomainCompIso 𝒜 ℬ 𝒞 φ ψ).hom
-              (mapHom 𝒜 𝒞 (ψ.comp φ))).inv.app (twistingSheaf 𝒜 n) ≫
+              (mapHom 𝒜 𝒞 (ψ.comp φ))).inv.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
             (Scheme.Modules.pullback (mapDomainCompIso 𝒜 ℬ 𝒞 φ ψ).hom).map
               (twistMap 𝒜 𝒞 (ψ.comp φ) n) ≫
             (Scheme.Modules.pullbackComp (mapDomainCompIso 𝒜 ℬ 𝒞 φ ψ).hom
-              (mapDomain 𝒜 𝒞 (ψ.comp φ)).ι).hom.app (twistingSheaf 𝒞 n) =
+              (mapDomain 𝒜 𝒞 (ψ.comp φ)).ι).hom.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒞 n) =
           (Scheme.Modules.pullbackCongr
-              (mapDomainCompIso_hom_mapHom 𝒜 ℬ 𝒞 φ ψ)).hom.app (twistingSheaf 𝒜 n) ≫
+              (mapDomainCompIso_hom_mapHom 𝒜 ℬ 𝒞 φ ψ)).hom.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
             (Scheme.Modules.pullbackComp (mapHom ℬ 𝒞 ψ ∣_ mapDomain 𝒜 ℬ φ)
-              (mapHom 𝒜 ℬ φ)).inv.app (twistingSheaf 𝒜 n) ≫
+              (mapHom 𝒜 ℬ φ)).inv.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
             (Scheme.Modules.pullback (mapHom ℬ 𝒞 ψ ∣_ mapDomain 𝒜 ℬ φ)).map
               (twistMap 𝒜 ℬ φ n) ≫
             (Scheme.Modules.pullbackComp (mapHom ℬ 𝒞 ψ ∣_ mapDomain 𝒜 ℬ φ)
-              (mapDomain 𝒜 ℬ φ).ι).hom.app (twistingSheaf ℬ n) ≫
+              (mapDomain 𝒜 ℬ φ).ι).hom.app (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) ≫
             (Scheme.Modules.pullbackCongr
               (morphismRestrict_ι (mapHom ℬ 𝒞 ψ) (mapDomain 𝒜 ℬ φ))).hom.app
-                (twistingSheaf ℬ n) ≫
+                (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) ≫
             (Scheme.Modules.pullbackComp (mapHom ℬ 𝒞 ψ ⁻¹ᵁ mapDomain 𝒜 ℬ φ).ι
-              (mapHom ℬ 𝒞 ψ)).inv.app (twistingSheaf ℬ n) ≫
+              (mapHom ℬ 𝒞 ψ)).inv.app (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) ≫
             (Scheme.Modules.pullback (mapHom ℬ 𝒞 ψ ⁻¹ᵁ mapDomain 𝒜 ℬ φ).ι).map
               (twistMap ℬ 𝒞 ψ n) ≫
             (Scheme.Modules.pullbackComp (mapHom ℬ 𝒞 ψ ⁻¹ᵁ mapDomain 𝒜 ℬ φ).ι
-              (mapDomain ℬ 𝒞 ψ).ι).hom.app (twistingSheaf 𝒞 n) ≫
+              (mapDomain ℬ 𝒞 ψ).ι).hom.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒞 n) ≫
             (Scheme.Modules.pullbackCongr
-              (mapDomainCompIso_hom_ι 𝒜 ℬ 𝒞 φ ψ)).inv.app (twistingSheaf 𝒞 n) :=
+              (mapDomainCompIso_hom_ι 𝒜 ℬ 𝒞 φ ψ)).inv.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒞 n) :=
   ⟨mapDomain_comp 𝒜 ℬ 𝒞 φ ψ, mapDomainCompIso_hom_mapHom 𝒜 ℬ 𝒞 φ ψ,
     fun n => twistMap_comp 𝒜 ℬ 𝒞 φ ψ n⟩
 

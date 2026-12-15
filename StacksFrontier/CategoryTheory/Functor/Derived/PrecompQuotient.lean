@@ -27,45 +27,48 @@ differential graded modules.
   derived functors**, with the class of morphisms replaced by one that `q ⋙ L` localizes.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
 variable {C : Type u₁} {C' : Type u₂} {D : Type u₃} {H : Type u₄}
-  [Category.{v₁} C] [Category.{v₂} C'] [Category.{v₃} D] [Category.{v₄} H]
+  [CategoryTheory.Category.{v₁} C] [CategoryTheory.Category.{v₂} C'] [CategoryTheory.Category.{v₃} D] [CategoryTheory.Category.{v₄} H]
 
 /-- **A right Kan extension along `L` is a right Kan extension along `q ⋙ L`**, as soon as
 precomposition with `q` is fully faithful on natural transformations with values in `H`. -/
 theorem isRightKanExtension_precomp_whiskering (q : C' ⥤ C)
-    [((whiskeringLeft C' C H).obj q).Full] [((whiskeringLeft C' C H).obj q).Faithful]
+    [((CategoryTheory.Functor.whiskeringLeft C' C H).obj q).Full] [((CategoryTheory.Functor.whiskeringLeft C' C H).obj q).Faithful]
     {L : C ⥤ D} {F : C ⥤ H} (LF : D ⥤ H) (α : L ⋙ LF ⟶ F) [LF.IsRightKanExtension α] :
-    LF.IsRightKanExtension ((associator q L LF).hom ≫ whiskerLeft q α) := by
-  have : (RightExtension.precomp L F q).IsEquivalence := by
-    apply CostructuredArrow.isEquivalenceMap₂
-  let e : (RightExtension.mk LF α).IsUniversal ≃
-      (RightExtension.mk LF ((associator q L LF).hom ≫ whiskerLeft q α)).IsUniversal :=
-    (IsTerminal.isTerminalIffObj (RightExtension.precomp L F q)
-      (RightExtension.mk LF α)).trans
-      (IsTerminal.equivOfIso (CostructuredArrow.isoMk (Iso.refl _)))
-  exact ⟨⟨e (isUniversalOfIsRightKanExtension LF α)⟩⟩
+    LF.IsRightKanExtension ((CategoryTheory.Functor.associator q L LF).hom ≫ CategoryTheory.Functor.whiskerLeft q α) := by
+  have : (CategoryTheory.Functor.RightExtension.precomp L F q).IsEquivalence := by
+    apply CategoryTheory.CostructuredArrow.isEquivalenceMap₂
+  let e : (CategoryTheory.Functor.RightExtension.mk LF α).IsUniversal ≃
+      (CategoryTheory.Functor.RightExtension.mk LF ((CategoryTheory.Functor.associator q L LF).hom ≫ CategoryTheory.Functor.whiskerLeft q α)).IsUniversal :=
+    (IsTerminal.isTerminalIffObj (CategoryTheory.Functor.RightExtension.precomp L F q)
+      (CategoryTheory.Functor.RightExtension.mk LF α)).trans
+      (IsTerminal.equivOfIso (CategoryTheory.CostructuredArrow.isoMk (CategoryTheory.Iso.refl _)))
+  exact ⟨⟨e (CategoryTheory.Functor.isUniversalOfIsRightKanExtension LF α)⟩⟩
 
 /-- **A total left derived functor along `L` is a total left derived functor along `q ⋙ L`**,
 for any class of morphisms of `C'` that `q ⋙ L` localizes, as soon as precomposition with `q`
 is fully faithful on natural transformations with values in `H`. -/
 theorem isLeftDerivedFunctor_precomp_whiskering (q : C' ⥤ C)
-    [((whiskeringLeft C' C H).obj q).Full] [((whiskeringLeft C' C H).obj q).Faithful]
+    [((CategoryTheory.Functor.whiskeringLeft C' C H).obj q).Full] [((CategoryTheory.Functor.whiskeringLeft C' C H).obj q).Faithful]
     {L : C ⥤ D} {F : C ⥤ H} (LF : D ⥤ H) (α : L ⋙ LF ⟶ F)
-    (W : MorphismProperty C) [L.IsLocalization W] [LF.IsLeftDerivedFunctor α W]
-    (W' : MorphismProperty C') [(q ⋙ L).IsLocalization W'] :
-    LF.IsLeftDerivedFunctor ((associator q L LF).hom ≫ whiskerLeft q α) W' := by
-  have := IsLeftDerivedFunctor.isRightKanExtension LF α W
-  rw [isLeftDerivedFunctor_iff_isRightKanExtension]
+    (W : CategoryTheory.MorphismProperty C) [L.IsLocalization W] [LF.IsLeftDerivedFunctor α W]
+    (W' : CategoryTheory.MorphismProperty C') [(q ⋙ L).IsLocalization W'] :
+    LF.IsLeftDerivedFunctor ((CategoryTheory.Functor.associator q L LF).hom ≫ CategoryTheory.Functor.whiskerLeft q α) W' := by
+  have := CategoryTheory.Functor.IsLeftDerivedFunctor.isRightKanExtension LF α W
+  rw [CategoryTheory.Functor.isLeftDerivedFunctor_iff_isRightKanExtension]
   exact isRightKanExtension_precomp_whiskering q LF α
 
 end CategoryTheory.Functor
 
 end
+end Stacks

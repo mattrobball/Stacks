@@ -114,9 +114,10 @@ Noetherian over the spectrum of a field, and it is quasi-compact, so `X` is a No
 * [Stacks Project, Tag 03FD](https://stacks.math.columbia.edu/tag/03FD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.ModuleComparison
   (isZero_rightDerivedSections_iff_isZero_cohomologyPresheaf)
 open Stacks.Cohomology.TerminalCohomology (subsingleton_H_iff_subsingleton_H'_top)
@@ -125,6 +126,7 @@ open Stacks.CohomologyVanishing (subsingleton_sheafCohomology_of_noetherianSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Grothendieck vanishing above the dimension -/
 
@@ -139,12 +141,12 @@ three comparisons listed in the module documentation read that vanishing in the
 scheme proper over a field, read through the comparison of Tag 01F1 (1) with the cohomology of \
 the underlying abelian sheaf"]
 public theorem isZero_cohomologyOverField_of_topologicalKrullDim_le (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (F : X.Modules) {d i : ℕ}
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (F : X.Modules) {d i : ℕ}
     (hdim : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) (hi : d < i) :
     IsZero (cohomologyOverField k f F i) := by
-  have hln : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have hcs : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have hnoeth : IsNoetherian X := { }
+  have hln : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have hcs : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have hnoeth : AlgebraicGeometry.IsNoetherian X := { }
   refine (isZero_cohomologyOverField_iff_isZero_hgroup k f F i).mpr ?_
   refine (isZero_rightDerivedSections_iff_isZero_cohomologyPresheaf
     (J := Opens.grothendieckTopology (X : Type u)) (R := X.ringCatSheaf)
@@ -267,12 +269,12 @@ public theorem surjective_cohomologyOverFieldMap_one_of_exact
     Function.Surjective (cohomologyOverFieldMap S.k S.f α 1) := by
   have h₁ : Function.Surjective (cohomologyOverFieldMap S.k S.f (kernel.ι β) 1) :=
     surjective_cohomologyOverFieldMap_f_of_isZero
-      (ShortComplex.shortExact_mk_kernel_ι β) 1 hQ
+      (CategoryTheory.ShortComplex.shortExact_mk_kernel_ι β) 1 hQ
   have hρ : Epi (kernel.lift β α hαβ) := hex.epi_kernelLift
   have h₂ : Function.Surjective
       (cohomologyOverFieldMap S.k S.f (kernel.lift β α hαβ) 1) :=
     surjective_cohomologyOverFieldMap_g_of_isZero
-      (ShortComplex.shortExact_mk_kernel_ι (kernel.lift β α hαβ)) 1
+      (CategoryTheory.ShortComplex.shortExact_mk_kernel_ι (kernel.lift β α hαβ)) 1
       (hH2 (kernel (kernel.lift β α hαβ)))
   have hfac : α = kernel.lift β α hαβ ≫ kernel.ι β := (kernel.lift_ι β α hαβ).symm
   rw [hfac, cohomologyOverFieldMap_comp]
@@ -349,3 +351,4 @@ end CohenMacaulayCurveSituation
 end AlgebraicGeometry
 
 end
+end Stacks

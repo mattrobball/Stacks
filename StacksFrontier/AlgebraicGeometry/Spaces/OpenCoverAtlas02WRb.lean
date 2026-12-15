@@ -81,15 +81,17 @@ them to be inferred spends more than the default heartbeat budget on a single `i
 * [Stacks Project, Tag 05VM](https://stacks.math.columbia.edu/tag/05VM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits Opposite
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Thinning a covering family against a chart -/
 
@@ -157,7 +159,7 @@ theorem exists_subfamily_le_size
     (hI : ∀ y : (BigFppfOver.toScheme B S hS).obj V,
       ∃ i, y ∈ Set.range ((BigFppfOver.toScheme B S hS).map ((hc i).rep.snd a)).base) :
     ∃ (J : Type u) (ii : J → I),
-      #J ≤ ((BigFppfOver.toScheme B S hS).obj V).size ∧
+      #J ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ∧
       ∀ y : (BigFppfOver.toScheme B S hS).obj V,
         ∃ j, y ∈ Set.range ((BigFppfOver.toScheme B S hS).map ((hc (ii j)).rep.snd a)).base := by
   classical
@@ -175,7 +177,7 @@ theorem exists_subfamily_le_size
       (Scheme.mk_affineOpens_le_size ((BigFppfOver.toScheme B S hS).obj V)), fun y => ?_⟩
   obtain ⟨i, hi⟩ := hI y
   obtain ⟨-, ⟨W, hW, rfl⟩, hyV, hVle⟩ :=
-    (Scheme.isBasis_affineOpens ((BigFppfOver.toScheme B S hS).obj V)).exists_subset_of_mem_open
+    (AlgebraicGeometry.Scheme.isBasis_affineOpens ((BigFppfOver.toScheme B S hS).obj V)).exists_subset_of_mem_open
       hi (hropen i)
   exact ⟨⟨⟨W, hW⟩, i, hVle⟩, (⟨⟨W, hW⟩, i, hVle⟩ :
     {W : ((BigFppfOver.toScheme B S hS).obj V).affineOpens //
@@ -194,17 +196,17 @@ theorem isLocallySurjective_of_presheaf_surjective_etale
     {G : Sheaf (BigFppfOver.topology B S hS) (Type u)} {V : BigFppfOver B S hS}
     {a : yoneda.obj V ⟶ G.obj}
     (hsurjA : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a)
     (hetA : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a) :
     Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) a := by
   let _ : (BigFppfOver.topology B S hS).Subcanonical := BigFppfOver.subcanonical B S hS
   have hprop : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       ((fun _ _ f => _root_.AlgebraicGeometry.Flat f ∧
           _root_.AlgebraicGeometry.LocallyOfFinitePresentation f ∧
-          _root_.AlgebraicGeometry.Surjective f) : MorphismProperty Scheme.{u})
+          _root_.AlgebraicGeometry.Surjective f) : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a := by
     refine ⟨hetA.rep, fun A A' ζ fst snd sq => ?_⟩
     have h1 : _root_.AlgebraicGeometry.Etale
@@ -224,7 +226,7 @@ private theorem exists_subfamily_covering_of_isAlgebraicSpace
     (jj : ∀ i, Fi i ⟶ G) (hcoprod : IsColimit (Cofan.mk G jj))
     (hG : IsAlgebraicSpace B S hS G.obj) :
     ∃ (U : BigFppfOver B S hS) (J : Type u) (ii : J → I),
-      #J ≤ ((BigFppfOver.toScheme B S hS).obj U).size ∧
+      #J ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) ∧
       (⨆ j, Subfunctor.range (jj (ii j)).hom).sheafify (BigFppfOver.topology B S hS) = ⊤ := by
   let _ : (BigFppfOver.topology B S hS).Subcanonical := BigFppfOver.subcanonical B S hS
   have hopenj : ∀ i, (openImmersionOver B S hS).presheaf (jj i).hom := fun i =>
@@ -242,8 +244,8 @@ private theorem size_pullback_le_of_openImmersion
     {Ci G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {c : Ci ⟶ G}
     (hc : (openImmersionOver B S hS).presheaf c) {V : BigFppfOver B S hS}
     (a : yoneda.obj V ⟶ G) :
-    ((BigFppfOver.toScheme B S hS).obj (hc.rep.pullback a)).size ≤
-      ((BigFppfOver.toScheme B S hS).obj V).size := by
+    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (hc.rep.pullback a))) ≤
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) := by
   have _ : _root_.AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map (hc.rep.snd a)) := hc.property_snd a
   exact Scheme.size_le_of_mono_locallyOfFinitePresentation
@@ -259,12 +261,12 @@ private theorem isRepresentable_of_locally_covering_of_size_le
     {X : I → BigFppfOver B S hS}
     (p : ∀ i, yoneda.obj (X i) ⟶ H.obj) (q : ∀ i, yoneda.obj (X i) ⟶ Ci i)
     (hp : ∀ i, IsPullback (p i) (q i) h (c i)) (U T : BigFppfOver B S hS)
-    (hIU : #I ≤ ((BigFppfOver.toScheme B S hS).obj U).size)
-    (hX : ∀ i, ((BigFppfOver.toScheme B S hS).obj (X i)).size ≤
-      ((BigFppfOver.toScheme B S hS).obj T).size) :
+    (hIU : #I ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)))
+    (hX : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (X i))) ≤
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T))) :
     H.obj.IsRepresentable := by
-  rcases le_total ((BigFppfOver.toScheme B S hS).obj U).size
-      ((BigFppfOver.toScheme B S hS).obj T).size with hle | hle
+  rcases le_total (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U))
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T)) with hle | hle
   · exact isRepresentable_of_locally_covering_of_le_power B S hS (K := K) (I := I)
       (Ci := Ci) c hcov hopen H h (X := X) p q hp
       (T := (BigFppfOver.toScheme B S hS).obj T) T.left.property
@@ -300,7 +302,7 @@ theorem relativelyRepresentable_of_openCover_of_isAlgebraicSpace
     isOpenImmersion_coproductInj B S hS I Fi G jj hcoprod i
   obtain ⟨U, J, ii, hJcard, hcovG⟩ := exists_subfamily_covering_of_isAlgebraicSpace B S hS jj
     hcoprod hG
-  rw [yoneda_relativelyRepresentable_iff_pullback_representable]
+  rw [CategoryTheory.yoneda_relativelyRepresentable_iff_pullback_representable]
   intro V ξ
   set γ : yoneda.obj V ⟶ F := yonedaEquiv.symm ξ
   let Fs : Sheaf (BigFppfOver.topology B S hS) (Type u) := ⟨F, hF⟩
@@ -315,8 +317,8 @@ theorem relativelyRepresentable_of_openCover_of_isAlgebraicSpace
   have hdata : ∀ j : J, ∃ (Z : BigFppfOver B S hS) (p₀ : yoneda.obj Z ⟶ H.obj)
       (q₀ : yoneda.obj Z ⟶ (Fi (ii j)).obj),
       IsPullback p₀ q₀ sndH (jj (ii j)).hom ∧
-        ((BigFppfOver.toScheme B S hS).obj Z).size ≤
-          ((BigFppfOver.toScheme B S hS).obj V).size := by
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z)) ≤
+          (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) := by
     intro j
     have hsq : IsPullback ((hopen (ii j)).rep.fst γ)
         (yoneda.map ((hopen (ii j)).rep.snd γ)) ((jj (ii j)).hom ≫ g) γ :=
@@ -374,7 +376,7 @@ theorem relativelyRepresentable_diag_of_openCover_of_isAlgebraicSpace
   have hcovF : (⨆ j, Subfunctor.range ((jj (ii j)).hom ≫ g)).sheafify
       (BigFppfOver.topology B S hS) = ⊤ :=
     sheafify_iSup_range_comp B S hS (fun j => (jj (ii j)).hom) g hcovG hsurj
-  refine ((yoneda_relativelyRepresentable_diag_tfae F).out 3 1).1 ?_
+  refine ((CategoryTheory.yoneda_relativelyRepresentable_diag_tfae F).out 3 1).1 ?_
   intro V W ξ ξ'
   set α : yoneda.obj V ⟶ F := yonedaEquiv.symm ξ
   set β : yoneda.obj W ⟶ F := yonedaEquiv.symm ξ'
@@ -409,8 +411,8 @@ theorem relativelyRepresentable_diag_of_openCover_of_isAlgebraicSpace
   have hdata : ∀ j : J, ∃ (Z : BigFppfOver B S hS) (p₀ : yoneda.obj Z ⟶ H.obj)
       (q₀ : yoneda.obj Z ⟶ (Fi (ii j)).obj),
       IsPullback p₀ q₀ (fstH ≫ α) ((jj (ii j)).hom ≫ g) ∧
-        ((BigFppfOver.toScheme B S hS).obj Z).size ≤
-          ((BigFppfOver.toScheme B S hS).obj T₀).size := by
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z)) ≤
+          (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T₀)) := by
     intro j
     exact ⟨_, yoneda.map ((hopenj (ii j)).rep.snd (t₀ ≫ hgrep.fst α)) ≫ ρ,
       (hopenj (ii j)).rep.fst (t₀ ≫ hgrep.fst α),
@@ -426,3 +428,4 @@ theorem relativelyRepresentable_diag_of_openCover_of_isAlgebraicSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

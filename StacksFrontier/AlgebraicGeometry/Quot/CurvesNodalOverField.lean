@@ -77,13 +77,15 @@ rests on Tag 0C4E over an arbitrary base field.
 * [Stacks Project, Tag 04XW](https://stacks.math.columbia.edu/tag/04XW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -92,9 +94,9 @@ variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 /-- A morphism of schemes locally of finite type whose target is the spectrum of a field is flat
 and locally of finite presentation: a module over a field is free, and a finite type algebra over
 a field is of finite presentation. -/
-theorem flat_and_locallyOfFinitePresentation_of_target_eq_spec {X Y : Scheme.{u}}
-    (q : X ⟶ Y) (k : Type u) [Field k] (hY : Y = Spec (.of k)) [LocallyOfFiniteType q] :
-    Flat q ∧ LocallyOfFinitePresentation q := by
+theorem flat_and_locallyOfFinitePresentation_of_target_eq_spec {X Y : AlgebraicGeometry.Scheme.{u}}
+    (q : X ⟶ Y) (k : Type u) [Field k] (hY : Y = AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType q] :
+    AlgebraicGeometry.Flat q ∧ AlgebraicGeometry.LocallyOfFinitePresentation q := by
   subst hY
   exact ⟨inferInstance, inferInstance⟩
 
@@ -110,12 +112,12 @@ field, and quasi-compactness, separatedness and quasi-separatedness of the induc
 algebraic spaces because that morphism is representable. -/
 def curveFamilyOfProperOverFieldEqSpec {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W)
     (k : Type u) [Field k]
-    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1) :
     CurveFamily B hZ :=
   haveI := hproper
-  haveI : LocallyOfFiniteType ((BigFppfOver.toScheme B integerBase hZ).map g) :=
+  haveI : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B integerBase hZ).map g) :=
     inferInstance
   curveFamilyOfSchemeMorphism B hZ g
     (flat_and_locallyOfFinitePresentation_of_target_eq_spec _ k hW).1 hproper
@@ -136,8 +138,8 @@ the site, and being at-worst-nodal of relative dimension one is étale local on 
 target, so the condition is the scheme-level one itself. -/
 theorem isNodalCurveFamily_curveFamilyOfProperOverField_iff
     {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W) (k : Type u) [Field k]
-    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1) :
     isNodalCurveFamily B hZ (curveFamilyOfProperOverFieldEqSpec B hZ g k hW hproper hdim) ↔
       IsAtWorstNodalOfRelativeDimensionOne ((BigFppfOver.toScheme B integerBase hZ).map g) :=
@@ -149,18 +151,18 @@ of schemes.** The criterion
 `Stacks.Curves.isAtWorstNodalOfRelativeDimensionOne_iff_hasAtWorstNodalSingularities` read for a
 morphism whose target is only identified with the spectrum of the field by an equality, which is
 how the base of a family of curves over a field presents itself. -/
-private theorem isAtWorstNodalOfRelativeDimensionOne_iff_of_target_eq_spec {X Y : Scheme.{u}}
-    (q : X ⟶ Y) (k : Type u) [Field k] (hY : Y = Spec (.of k)) [LocallyOfFiniteType q] :
-    letI : X.Over (Spec (.of k)) := ⟨q ≫ eqToHom hY⟩
+private theorem isAtWorstNodalOfRelativeDimensionOne_iff_of_target_eq_spec {X Y : AlgebraicGeometry.Scheme.{u}}
+    (q : X ⟶ Y) (k : Type u) [Field k] (hY : Y = AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType q] :
+    letI : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨q ≫ eqToHom hY⟩
     (IsAtWorstNodalOfRelativeDimensionOne q ↔
-      (Stacks.Curves.HasAtWorstNodalSingularities k X ∧ Equidimensional X ∧
+      (Stacks.Curves.HasAtWorstNodalSingularities k X ∧ TopologicalSpace.Equidimensional X ∧
         ∀ Z ∈ irreducibleComponents X, topologicalKrullDim Z = (1 : WithBot ℕ∞))) := by
   subst hY
-  let : X.Over (Spec (.of k)) := ⟨q ≫ eqToHom rfl⟩
-  have hq : (X ↘ Spec (.of k)) = q := by
+  let : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨q ≫ eqToHom rfl⟩
+  have hq : (X ↘ AlgebraicGeometry.Spec (.of k)) = q := by
     change q ≫ eqToHom rfl = q
     simp
-  have : LocallyOfFiniteType (X ↘ Spec (.of k)) := hq ▸ ‹LocallyOfFiniteType q›
+  have : AlgebraicGeometry.LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k)) := hq ▸ ‹AlgebraicGeometry.LocallyOfFiniteType q›
   have h :=
     Stacks.Curves.isAtWorstNodalOfRelativeDimensionOne_iff_hasAtWorstNodalSingularities k X
   rwa [hq] at h
@@ -189,16 +191,16 @@ at-worst-nodal families, as in AlgebraicGeometry.lifts_nodalCurves_iff; no part 
 is assumed, and this declaration carries no hypothesis beyond the source's"]
 theorem lifts_nodalCurves_curveFamilyOfProperOverField_iff
     {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W) (k : Type u) [Field k]
-    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1) :
-    letI : ((BigFppfOver.toScheme B integerBase hZ).obj T).Over (Spec (.of k)) :=
+    letI : ((BigFppfOver.toScheme B integerBase hZ).obj T).Over (AlgebraicGeometry.Spec (.of k)) :=
       ⟨(BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW⟩
     ((∃ Y : (isNodalCurveFamily B hZ).FullSubcategory,
         Y.obj = curveFamilyOfProperOverFieldEqSpec B hZ g k hW hproper hdim) ↔
       (Stacks.Curves.HasAtWorstNodalSingularities k
           ((BigFppfOver.toScheme B integerBase hZ).obj T) ∧
-        Equidimensional ((BigFppfOver.toScheme B integerBase hZ).obj T) ∧
+        TopologicalSpace.Equidimensional ((BigFppfOver.toScheme B integerBase hZ).obj T) ∧
         ∀ Z ∈ irreducibleComponents ((BigFppfOver.toScheme B integerBase hZ).obj T),
           topologicalKrullDim Z = (1 : WithBot ℕ∞))) := by
   have := hproper
@@ -235,17 +237,17 @@ Unconditional: no presentation of Curves as an algebraic stack (Tag 0D5A) and no
 Tag 04S6 is assumed, and this declaration carries no hypothesis beyond the source's"]
 theorem lifts_nodalCurvesInclusion_curveFamilyOfProperOverField_iff
     {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W) (k : Type u) [Field k]
-    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1) :
-    letI : ((BigFppfOver.toScheme B integerBase hZ).obj T).Over (Spec (.of k)) :=
+    letI : ((BigFppfOver.toScheme B integerBase hZ).obj T).Over (AlgebraicGeometry.Spec (.of k)) :=
       ⟨(BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW⟩
     ((∃ Y : (nodalCurvesFiberedCategory B hZ).based.obj,
-        (CatFiberedInGroupoids.homFunctor (nodalCurvesInclusion B hZ)).obj Y =
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (nodalCurvesInclusion B hZ)).obj Y =
           curveFamilyOfProperOverFieldEqSpec B hZ g k hW hproper hdim) ↔
       (Stacks.Curves.HasAtWorstNodalSingularities k
           ((BigFppfOver.toScheme B integerBase hZ).obj T) ∧
-        Equidimensional ((BigFppfOver.toScheme B integerBase hZ).obj T) ∧
+        TopologicalSpace.Equidimensional ((BigFppfOver.toScheme B integerBase hZ).obj T) ∧
         ∀ Z ∈ irreducibleComponents ((BigFppfOver.toScheme B integerBase hZ).obj T),
           topologicalKrullDim Z = (1 : WithBot ℕ∞))) := by
   have := hproper
@@ -256,3 +258,4 @@ theorem lifts_nodalCurvesInclusion_curveFamilyOfProperOverField_iff
 end AlgebraicGeometry
 
 end
+end Stacks

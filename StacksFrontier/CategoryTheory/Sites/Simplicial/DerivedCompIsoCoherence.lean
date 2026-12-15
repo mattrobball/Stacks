@@ -24,9 +24,10 @@ compositor.
 * [Stacks Project, Tag 0D9G](https://stacks.math.columbia.edu/tag/0D9G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -156,3 +157,4 @@ end DerivedUnit
 end CategoryTheory
 
 end
+end Stacks

@@ -48,7 +48,7 @@ namespace CategoryTheory.Functor
 
 /-- Continuity of a functor of sites is preserved when the topology on the target is replaced
 by a coarser one. -/
-public theorem isContinuous_of_le {C : Type u₁} [Category.{v₁} C] {D : Type u₂}
+public theorem _root_.Stacks.CategoryTheory.Functor.isContinuous_of_le {C : Type u₁} [Category.{v₁} C] {D : Type u₂}
     [Category.{v₂} D] (F : C ⥤ D) (J : GrothendieckTopology C)
     {K K' : GrothendieckTopology D} [F.IsContinuous J K'] (hK : K' ≤ K) :
     F.IsContinuous J K :=
@@ -61,11 +61,11 @@ namespace AlgebraicGeometry
 
 /-- The forgetful functor from the small étale site of `S` to the schemes over `S` is
 continuous for the localized fpqc topology. -/
-public instance Scheme.Etale.forget_isContinuous_fpqcOver (S : Scheme.{u}) :
+public instance _root_.Stacks.AlgebraicGeometry.Scheme.Etale.forget_isContinuous_fpqcOver (S : Scheme.{u}) :
     (Scheme.Etale.forget S).IsContinuous (Scheme.smallEtaleTopology S)
       (Scheme.fpqcTopology.{u}.over S) :=
-  letI := Scheme.Etale.forget_isContinuous S
-  CategoryTheory.Functor.isContinuous_of_le _ _
+  letI := Stacks.AlgebraicGeometry.Scheme.Etale.forget_isContinuous S
+  Stacks.CategoryTheory.Functor.isContinuous_of_le _ _
     (Stacks.Sites.over_mono Stacks.Sites.etaleTopology_le_fpqcTopology S)
 
 end AlgebraicGeometry

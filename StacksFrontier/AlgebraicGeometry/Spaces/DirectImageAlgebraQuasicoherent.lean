@@ -50,15 +50,17 @@ definitional identity it is, so the two readings of `f_*` need no comparison at 
 * [Stacks Project, Tag 07U8](https://stacks.math.columbia.edu/tag/07U8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y X : AlgebraicSpaces B S hS}
 
 /-- **The direct-image algebra of an affine morphism is quasi-coherent as a module on the
@@ -70,8 +72,8 @@ This is the hypothesis `hA` of Stacks 0H88 at `𝒜 = f_*𝒪_Y`, and a required
 assertion of Stacks 08AI. -/
 theorem isQuasicoherentOnSite_restrictScalars_structureRingSheafDirectImage
     (f : Y ⟶ X) (hf : IsAffineHom B S hS f.hom) :
-    ((SheafOfModules.restrictScalars.{u} (structureSharp B S hS f)).obj
-      (SheafOfModules.unit (structureRingSheafDirectImage B S hS f))).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictScalars.{u} (structureSharp B S hS f)).obj
+      (SheafOfModules.unit (structureRingSheafDirectImage B S hS f)))) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     ((SheafOfModules.restrictScalars.{u} (structureSharp B S hS f)).mapIso
       (Stacks.Sheaves.ToposPullback.pullbackModuleUnitIso
@@ -79,8 +81,9 @@ theorem isQuasicoherentOnSite_restrictScalars_structureRingSheafDirectImage
         (structureRingSheaf B S hS Y))).symm
     (isQuasicoherentOnSite_modulePushforward_of_isAffineHom_unconditional B S hS f hf
       (SheafOfModules.unit (structureRingSheaf B S hS Y))
-      (SheafOfModules.isQuasicoherentOnSite_unit _))
+      (Root.SheafOfModules.isQuasicoherentOnSite_unit _))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -35,7 +35,7 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R]
 
 end WeakIdealIndex
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section StageInclusion
 

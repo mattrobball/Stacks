@@ -50,13 +50,15 @@ semistable fibre locus of every prestable family
 * [Stacks Project, Tag 0BY9](https://stacks.math.columbia.edu/tag/0BY9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Over a field -/
 
@@ -70,47 +72,47 @@ genus and no rational tail then `V_K` has none (Stacks 0E3L); conversely the bas
 rational tail `C ⊂ V` is a finite disjoint union of rational tails of `V_K` (Stacks 0E3I), which
 is nonempty since `V_K → V` is surjective. -/
 theorem hasPositiveGenusNoRationalTail_iff_of_isPullback {k K : Type u} [Field k] [Field K]
-    (φ : k →+* K) {V W : Scheme.{u}} (a : W ⟶ V) (w : W ⟶ Spec (.of K)) (fV : V ⟶ Spec (.of k))
-    (h : IsPullback a w fV (Spec.map (CommRingCat.ofHom φ))) [IsProper fV]
-    (hdim : topologicalKrullDim V = 1) [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ fV.appTop)]
-    (hnodal : letI : V.Over (Spec (.of k)) := ⟨fV⟩
+    (φ : k →+* K) {V W : AlgebraicGeometry.Scheme.{u}} (a : W ⟶ V) (w : W ⟶ AlgebraicGeometry.Spec (.of K)) (fV : V ⟶ AlgebraicGeometry.Spec (.of k))
+    (h : IsPullback a w fV (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))) [AlgebraicGeometry.IsProper fV]
+    (hdim : topologicalKrullDim V = 1) [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ fV.appTop)]
+    (hnodal : letI : V.Over (AlgebraicGeometry.Spec (.of k)) := ⟨fV⟩
       Stacks.Curves.HasAtWorstNodalSingularities k V) :
     HasPositiveGenusNoRationalTail K w ↔ HasPositiveGenusNoRationalTail k fV := by
   let : Algebra k K := φ.toAlgebra
-  set g : Spec (.of K) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k K))
+  set g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
   have h' : IsPullback a w fV g := h
   have hgen : genus w = genus fV := genus_eq_of_isPullback k K φ a w fV h
   change (1 ≤ genus w ∧ _) ↔ (1 ≤ genus fV ∧ _)
   rw [hgen]
   refine and_congr_right fun hg => ?_
-  let : V.Over (Spec (.of k)) := ⟨fV⟩
-  let : W.Over (Spec (.of K)) := ⟨w⟩
-  let : (pullback fV g).Over (Spec (.of K)) := ⟨pullback.snd fV g⟩
-  have : IsProper (V ↘ Spec (.of k)) := inferInstanceAs (IsProper fV)
-  have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (V ↘ Spec (.of k)).appTop) :=
-    inferInstanceAs (IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ fV.appTop))
-  have : IsProper (pullback fV g ↘ Spec (.of K)) :=
+  let : V.Over (AlgebraicGeometry.Spec (.of k)) := ⟨fV⟩
+  let : W.Over (AlgebraicGeometry.Spec (.of K)) := ⟨w⟩
+  let : (Limits.pullback fV g).Over (AlgebraicGeometry.Spec (.of K)) := ⟨pullback.snd fV g⟩
+  have : AlgebraicGeometry.IsProper (V ↘ AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (AlgebraicGeometry.IsProper fV)
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (V ↘ AlgebraicGeometry.Spec (.of k)).appTop) :=
+    inferInstanceAs (IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ fV.appTop))
+  have : AlgebraicGeometry.IsProper (Limits.pullback fV g ↘ AlgebraicGeometry.Spec (.of K)) :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback fV g)
-      (inferInstanceAs (IsProper fV))
+      (inferInstanceAs (AlgebraicGeometry.IsProper fV))
   have hiso := forall_not_isRationalTail_iff_of_isIso (k := K) h'.isoPullback.hom
     h'.isoPullback_hom_snd
   refine ⟨fun hW C hC => ?_,
     fun hV => hiso.1 (forall_not_isRationalTail_baseChange k K fV hdim hnodal hV hg)⟩
   obtain ⟨ι, _, D, hD, e, -⟩ :=
     exists_iso_sigma_isRationalTail_baseChange k K V hdim hnodal C hC
-  have : IsIntegral C.subscheme := hC.isIntegral
+  have : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
   obtain ⟨c⟩ : Nonempty C.subscheme := inferInstance
-  obtain ⟨y₀⟩ : Nonempty (Spec (.of K)) := inferInstance
-  obtain ⟨y, hy, -⟩ := Scheme.Pullback.exists_preimage_pullback (C.subschemeι c) y₀
-    (Subsingleton.elim (α := Spec (.of k)) _ _)
+  obtain ⟨y₀⟩ : Nonempty (AlgebraicGeometry.Spec (.of K)) := inferInstance
+  obtain ⟨y, hy, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (C.subschemeι c) y₀
+    (Subsingleton.elim (α := AlgebraicGeometry.Spec (.of k)) _ _)
   have hmem : y ∈ (C.comap (pullback.fst fV g)).support := by
-    rw [Scheme.IdealSheafData.support_comap]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
     change pullback.fst fV g y ∈ (C.support : Set V)
-    rw [hy, ← Scheme.IdealSheafData.range_subschemeι]
+    rw [hy, ← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
     exact ⟨c, rfl⟩
-  rw [← SetLike.mem_coe, ← Scheme.IdealSheafData.range_subschemeι] at hmem
+  rw [← SetLike.mem_coe, ← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι] at hmem
   obtain ⟨x, -⟩ := hmem
-  exact hiso.2 hW (D ((sigmaMk _).symm (e.inv x)).1) (hD _)
+  exact hiso.2 hW (D ((AlgebraicGeometry.sigmaMk _).symm (e.inv x)).1) (hD _)
 
 /-! ### Fibres of a prestable family at field-valued points -/
 
@@ -131,8 +133,8 @@ theorem exists_isPullback_toScheme_of_dominates (X : CurveFamily B hZ)
         (BigFppfOver.toScheme B integerBase hZ).obj V,
       IsPullback l ((BigFppfOver.toScheme B integerBase hZ).map w)
         ((BigFppfOver.toScheme B integerBase hZ).map v)
-        (Spec.map (CommRingCat.ofHom
-          (Spec.preimage ((BigFppfOver.toScheme B integerBase hZ).map f)).hom)) := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+          (AlgebraicGeometry.Spec.preimage ((BigFppfOver.toScheme B integerBase hZ).map f)).hom)) := by
   set F := BigFppfOver.toScheme B integerBase hZ
   have hr : yonedaEquiv.symm r.value = yoneda.map f ≫ yonedaEquiv.symm p.value := by
     rw [← hf, yonedaEquiv_symm_map]
@@ -153,7 +155,7 @@ theorem exists_isPullback_toScheme_of_dominates (X : CurveFamily B hZ)
     dsimp [F, BigFppfOver.toScheme]
     infer_instance
   have hsqS := hsq₀.map F
-  have hFf : F.map f = Spec.map (CommRingCat.ofHom (Spec.preimage (F.map f)).hom) := by simp
+  have hFf : F.map f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (AlgebraicGeometry.Spec.preimage (F.map f)).hom) := by simp
   exact ⟨F.map l₀, hFf ▸ hsqS⟩
 
 /-- **The semistable fibre condition is insensitive to extension of the field of the point.** For
@@ -283,3 +285,4 @@ theorem prestableSemistableFibresOpen_of_isOpen
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

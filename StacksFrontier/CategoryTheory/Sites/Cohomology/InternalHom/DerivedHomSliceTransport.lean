@@ -30,11 +30,13 @@ internal Hom under an equivalence of ringed sites
 * [Stacks Project, Tag 08JB](https://stacks.math.columbia.edu/tag/08JB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -84,7 +86,7 @@ omit hI in
 theorem sliceEquivTransport_additive : (sliceEquivTransport U eqv φ).Additive :=
   haveI :
       (SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).Additive :=
-    SheafOfModules.overFunctor_additive _ _
+    Root.SheafOfModules.overFunctor_additive _ _
   haveI := pushforward_additive (X := X.over U) (Y := Y) eqv φ
   Functor.instAdditiveComp _ _
 
@@ -134,7 +136,7 @@ def sliceEquivTransportDerivedSheafHomIso
   haveI := pushforward_preservesFiniteColimitsOfIso (X := X.over U) (Y := Y) eqv φ
   haveI :
       (SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U).Additive :=
-    SheafOfModules.overFunctor_additive _ _
+    Root.SheafOfModules.overFunctor_additive _ _
   haveI := pushforward_additive (X := X.over U) (Y := Y) eqv φ
   let c := Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso
     (SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U)
@@ -151,3 +153,4 @@ end SliceTransport
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

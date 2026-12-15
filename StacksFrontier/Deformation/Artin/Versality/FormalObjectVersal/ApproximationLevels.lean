@@ -32,9 +32,10 @@ compatibility with the transition maps, and their underlying morphisms of scheme
 adic thickenings of the closed point.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 namespace Deformation.Artin
 
@@ -50,7 +51,7 @@ public noncomputable def approximationLevelToOriginal
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F]
     (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (xR : Deformation.Artin.CompleteLocalObjects B S hS p)
     (ξ : Deformation.Artin.FormalObject B S hS p)
     (hξ : ξ = (Deformation.Artin.approximationFunctor B S hS p hp).obj xR)
@@ -65,7 +66,7 @@ private theorem approximationLevelToOriginal_cartesian
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F]
     (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (xR : Deformation.Artin.CompleteLocalObjects B S hS p)
     (ξ : Deformation.Artin.FormalObject B S hS p)
     (hξ : ξ = (Deformation.Artin.approximationFunctor B S hS p hp).obj xR)
@@ -81,7 +82,7 @@ public theorem approximationLevelToOriginal_transition
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F]
     (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (xR : Deformation.Artin.CompleteLocalObjects B S hS p)
     (ξ : Deformation.Artin.FormalObject B S hS p)
     (hξ : ξ = (Deformation.Artin.approximationFunctor B S hS p hp).obj xR)
@@ -117,7 +118,7 @@ public theorem approximation_base_eq
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F]
     (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (xR : Deformation.Artin.CompleteLocalObjects B S hS p)
     (ξ : Deformation.Artin.FormalObject B S hS p)
     (hξ : ξ = (Deformation.Artin.approximationFunctor B S hS p hp).obj xR) :
@@ -132,7 +133,7 @@ private theorem approximationLevelToOriginal_base
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F]
     (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (xR : Deformation.Artin.CompleteLocalObjects B S hS p)
     (ξ : Deformation.Artin.FormalObject B S hS p)
     (hξ : ξ = (Deformation.Artin.approximationFunctor B S hS p hp).obj xR)
@@ -162,7 +163,7 @@ public theorem approximationLevelToOriginal_schemeMap
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F]
     (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (xR : Deformation.Artin.CompleteLocalObjects B S hS p)
     (ξ : Deformation.Artin.FormalObject B S hS p)
     (hξ : ξ = (Deformation.Artin.approximationFunctor B S hS p hp).obj xR)
@@ -193,3 +194,4 @@ public theorem closedPoint_comp_eq {X : Scheme.{u}} {T A : CommRingCat.{u}}
 end Deformation.Artin
 
 end
+end Stacks

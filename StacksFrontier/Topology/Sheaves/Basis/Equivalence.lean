@@ -50,6 +50,7 @@ topology induced from `Opens.grothendieckTopology X`.
 
 @[expose] public section
 
+namespace Stacks
 universe w v u
 
 open CategoryTheory TopologicalSpace Topology
@@ -91,3 +92,4 @@ noncomputable def restrictBasisEquivalenceStructures_of_isBasis
   haveI : (inducedFunctor B).IsCoverDense (Opens.grothendieckTopology X) :=
     TopCat.Opens.coverDense_inducedFunctor hB
   restrictBasisEquivalenceStructures B C
+end Stacks

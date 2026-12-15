@@ -96,7 +96,7 @@ coherence of one that does.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedOpenImmersion
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Perfect.SupportedFraction
@@ -234,7 +234,7 @@ is not re-proved here. -/
 private theorem map_comp3 {D E : Type*} [Category* D] [Category* E] (F : D ⥤ E)
     {a b c0 d0 : D} {m : a ⟶ d0} (x : a ⟶ b) (y : b ⟶ c0) (z : c0 ⟶ d0)
     (h : m = x ≫ y ≫ z) : F.map m = F.map x ≫ F.map y ≫ F.map z :=
-  (congrArg F.map h).trans (Functor.map_comp₃ F x y z)
+  (congrArg F.map h).trans (CategoryTheory.Functor.map_comp₃ F x y z)
 
 /-- Splitting a functor over a two-fold composite that equals a three-fold one.  Stated at
 arbitrary categories. -/

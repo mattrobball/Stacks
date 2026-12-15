@@ -49,18 +49,20 @@ affine elementary étale neighbourhood (Tag 055W).
 * [Stacks Project, Tag 0EY5](https://stacks.math.columbia.edu/tag/0EY5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section ProofImplementation
 
-open CategoryTheory.Limits
-open TopologicalSpace
+open _root_.CategoryTheory.Limits
+open _root_.TopologicalSpace
 
 /-- A point of a locally Noetherian, locally connected space has a quasi-compact connected
 open neighbourhood. -/
@@ -82,30 +84,30 @@ private lemma exists_compact_connected_open_neighborhood
 /-- A point of a scheme locally of finite presentation over a field has, in the base change to
 the separable closure, a preimage with a quasi-compact connected open neighbourhood. -/
 private theorem exists_compact_connected_open_after_separable_closure
-    {k : Type u} [Field k] (X : Scheme.{u})
-    (f : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFinitePresentation f] (x : X) :
-    ∃ (V : (pullback f (spectrumMap k (SeparableClosure k))).Opens)
-      (xbar : ↥(pullback f (spectrumMap k (SeparableClosure k)))),
+    {k : Type u} [Field k] (X : AlgebraicGeometry.Scheme.{u})
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) [AlgebraicGeometry.LocallyOfFinitePresentation f] (x : X) :
+    ∃ (V : (Limits.pullback f (spectrumMap k (SeparableClosure k))).Opens)
+      (xbar : ↥(Limits.pullback f (spectrumMap k (SeparableClosure k)))),
       (pullback.fst f (spectrumMap k (SeparableClosure k))) xbar = x ∧
         xbar ∈ V ∧
-          IsCompact (V : Set ↥(pullback f (spectrumMap k (SeparableClosure k)))) ∧
+          IsCompact (V : Set ↥(Limits.pullback f (spectrumMap k (SeparableClosure k)))) ∧
             _root_.IsConnected
-              (V : Set ↥(pullback f (spectrumMap k (SeparableClosure k)))) := by
+              (V : Set ↥(Limits.pullback f (spectrumMap k (SeparableClosure k)))) := by
   let K := SeparableClosure k
   let : Algebra.IsAlgebraic k K := IsSepClosure.separable.isAlgebraic
-  have : Surjective (spectrumMap k (SeparableClosure k)) := by
-    rw [surjective_iff]
+  have : AlgebraicGeometry.Surjective (spectrumMap k (SeparableClosure k)) := by
+    rw [AlgebraicGeometry.surjective_iff]
     change Function.Surjective (PrimeSpectrum.comap (algebraMap k K))
     exact Algebra.IsIntegral.comap_surjective k K
   obtain ⟨xbar, hxbar⟩ :=
-    (inferInstance : Surjective (pullback.fst f (spectrumMap k (SeparableClosure k)))).surj x
-  let P : Scheme.{u} := pullback f (spectrumMap k (SeparableClosure k))
-  let : LocallyOfFinitePresentation
+    (inferInstance : AlgebraicGeometry.Surjective (pullback.fst f (spectrumMap k (SeparableClosure k)))).surj x
+  let P : AlgebraicGeometry.Scheme.{u} := Limits.pullback f (spectrumMap k (SeparableClosure k))
+  let : AlgebraicGeometry.LocallyOfFinitePresentation
       (pullback.snd f (spectrumMap k (SeparableClosure k))) := inferInstance
-  let : LocallyOfFiniteType
+  let : AlgebraicGeometry.LocallyOfFiniteType
       (pullback.snd f (spectrumMap k (SeparableClosure k))) := inferInstance
-  let : IsLocallyNoetherian P :=
-    LocallyOfFiniteType.isLocallyNoetherian
+  let : AlgebraicGeometry.IsLocallyNoetherian P :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
       (pullback.snd f (spectrumMap k (SeparableClosure k)))
   have hP : TopologicalSpace.IsLocallyNoetherianSpace P :=
     AlgebraicGeometry.isLocallyNoetherianSpace_of_isLocallyNoetherian P
@@ -118,30 +120,30 @@ private theorem exists_compact_connected_open_after_separable_closure
 descends to a quasi-compact open over a finite subextension, together with the comparison
 morphism of the two base changes. -/
 private theorem exists_finite_intermediate_open_neighborhood
-    {k : Type u} [Field k] (X : Scheme.{u})
-    (f : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFinitePresentation f] (x : X) :
+    {k : Type u} [Field k] (X : AlgebraicGeometry.Scheme.{u})
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) [AlgebraicGeometry.LocallyOfFinitePresentation f] (x : X) :
     ∃ (E : IntermediateField k (SeparableClosure k)) (_ : FiniteDimensional k E)
-      (V : (pullback f (spectrumMap k E)).Opens)
-      (y : ↥(pullback f (spectrumMap k E)))
-      (Vbar : (pullback f (spectrumMap k (SeparableClosure k))).Opens)
-      (p : pullback f (spectrumMap k (SeparableClosure k)) ⟶
-        pullback f (spectrumMap k E))
+      (V : (Limits.pullback f (spectrumMap k E)).Opens)
+      (y : ↥(Limits.pullback f (spectrumMap k E)))
+      (Vbar : (Limits.pullback f (spectrumMap k (SeparableClosure k))).Opens)
+      (p : Limits.pullback f (spectrumMap k (SeparableClosure k)) ⟶
+        Limits.pullback f (spectrumMap k E))
       (_ : p ≫ pullback.fst f (spectrumMap k E) =
         pullback.fst f (spectrumMap k (SeparableClosure k)))
       (_ : p ≫ pullback.snd f (spectrumMap k E) =
         pullback.snd f (spectrumMap k (SeparableClosure k)) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap E (SeparableClosure k))))
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E (SeparableClosure k))))
       (_ : Vbar = p ⁻¹ᵁ V)
-      (_ : _root_.IsConnected (Vbar : Set ↥(pullback f
+      (_ : _root_.IsConnected (Vbar : Set ↥(Limits.pullback f
         (spectrumMap k (SeparableClosure k))))) ,
-      IsCompact (V : Set ↥(pullback f (spectrumMap k E))) ∧
+      IsCompact (V : Set ↥(Limits.pullback f (spectrumMap k E))) ∧
         y ∈ V ∧ (pullback.fst f (spectrumMap k E)) y = x := by
   let : Algebra.IsAlgebraic k (SeparableClosure k) := IsSepClosure.separable.isAlgebraic
   obtain ⟨Vbar, xbar, hxbar, hxVbar, hcompact, hconnected⟩ :=
     exists_compact_connected_open_after_separable_closure X f x
   obtain ⟨E, hE, V, hV, p, hfst, hsnd, hpreimage⟩ :=
     AlgebraicGeometry.exists_finite_subextension_descending_isCompact_open X f Vbar hcompact
-  let y : ↥(pullback f (spectrumMap k E)) := p xbar
+  let y : ↥(Limits.pullback f (spectrumMap k E)) := p xbar
   have hyV : y ∈ V := by
     change xbar ∈ p ⁻¹ᵁ V
     rw [← hpreimage]
@@ -161,36 +163,36 @@ private theorem separableClosure_over_intermediate_is_separableClosure
 
 /-- Restricting the top left corner of a pullback square along an open of the corner above it
 gives a pullback square. -/
-private theorem isPullback_restrict_comp {P Q S T : Scheme.{u}} {p : P ⟶ Q} {r : P ⟶ S}
+private theorem isPullback_restrict_comp {P Q S T : AlgebraicGeometry.Scheme.{u}} {p : P ⟶ Q} {r : P ⟶ S}
     {q : Q ⟶ T} {i : S ⟶ T} (H : IsPullback p r q i) (V : Q.Opens) :
     IsPullback (p ∣_ V) ((p ⁻¹ᵁ V).ι ≫ r) (V.ι ≫ q) i :=
-  ((isPullback_morphismRestrict p V).flip.paste_horiz H.flip).flip
+  ((AlgebraicGeometry.isPullback_morphismRestrict p V).flip.paste_horiz H.flip).flip
 
 /-- An open of a base change to a finite subextension whose preimage over the separable
 closure is connected is geometrically connected over that subextension. -/
 private theorem descended_open_geometricallyConnected
-    {k : Type u} [Field k] (X : Scheme.{u})
-    (f : X ⟶ Spec (CommRingCat.of k))
+    {k : Type u} [Field k] (X : AlgebraicGeometry.Scheme.{u})
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
     (E : IntermediateField k (SeparableClosure k))
-    (Vbar : (pullback f (spectrumMap k (SeparableClosure k))).Opens)
-    (V : (pullback f (spectrumMap k E)).Opens)
-    (p : pullback f (spectrumMap k (SeparableClosure k)) ⟶
-      pullback f (spectrumMap k E))
+    (Vbar : (Limits.pullback f (spectrumMap k (SeparableClosure k))).Opens)
+    (V : (Limits.pullback f (spectrumMap k E)).Opens)
+    (p : Limits.pullback f (spectrumMap k (SeparableClosure k)) ⟶
+      Limits.pullback f (spectrumMap k E))
     (hp₁ : p ≫ pullback.fst f (spectrumMap k E) =
       pullback.fst f (spectrumMap k (SeparableClosure k)))
     (hp₂ : p ≫ pullback.snd f (spectrumMap k E) =
       pullback.snd f (spectrumMap k (SeparableClosure k)) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap E (SeparableClosure k))))
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E (SeparableClosure k))))
     (hpre : Vbar = p ⁻¹ᵁ V)
-    (hconn : _root_.IsConnected (Vbar : Set ↥(pullback f
+    (hconn : _root_.IsConnected (Vbar : Set ↥(Limits.pullback f
       (spectrumMap k (SeparableClosure k))))) :
-    GeometricallyConnected (V.ι ≫ pullback.snd f (spectrumMap k E)) := by
+    AlgebraicGeometry.GeometricallyConnected (V.ι ≫ pullback.snd f (spectrumMap k E)) := by
   let K := SeparableClosure k
   let : Algebra.IsAlgebraic k K := IsSepClosure.separable.isAlgebraic
   let : IsSepClosure E K :=
     separableClosure_over_intermediate_is_separableClosure E
   have hcomp : spectrumMap E K ≫ spectrumMap k E = spectrumMap k K := by
-    rw [← Spec.map_comp, Spec.map_inj]
+    rw [← AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_inj]
     rw [← CommRingCat.ofHom_comp]
     apply CommRingCat.hom_ext
     apply RingHom.ext
@@ -204,16 +206,16 @@ private theorem descended_open_geometricallyConnected
     exact IsPullback.of_hasPullback f (spectrumMap k K)
   subst hpre
   exact (geometricallyConnected_iff_connectedSpace_baseChange E K _).2
-    ((Scheme.Hom.homeomorph (isPullback_restrict_comp H V).isoPullback.hom).connectedSpace_iff.mp
+    ((AlgebraicGeometry.Scheme.Hom.homeomorph (isPullback_restrict_comp H V).isoPullback.hom).connectedSpace_iff.mp
       (isConnected_iff_connectedSpace.mp hconn))
 
 /-- Geometric connectedness of an open of the target, as a scheme over the base, transfers
 along an isomorphism of total spaces compatible with an isomorphism of bases. -/
 private theorem geometricallyConnected_preimage_of_iso
-    {P Q S T : Scheme.{u}} (p : P ⟶ S) (q : Q ⟶ T) (i : S ⟶ T)
+    {P Q S T : AlgebraicGeometry.Scheme.{u}} (p : P ⟶ S) (q : Q ⟶ T) (i : S ⟶ T)
     [IsIso i] (e : P ≅ Q) (he : e.hom ≫ q = p ≫ i)
-    (V : Q.Opens) (hV : GeometricallyConnected (V.ι ≫ q)) :
-    GeometricallyConnected ((e.hom ⁻¹ᵁ V).ι ≫ p) :=
+    (V : Q.Opens) (hV : AlgebraicGeometry.GeometricallyConnected (V.ι ≫ q)) :
+    AlgebraicGeometry.GeometricallyConnected ((e.hom ⁻¹ᵁ V).ι ≫ p) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (isPullback_restrict_comp (IsPullback.of_horiz_isIso (CommSq.mk he)) V) hV
 
@@ -221,15 +223,15 @@ private theorem geometricallyConnected_preimage_of_iso
 over an étale neighbourhood of the base point, to a quasi-compact open with geometrically
 connected fibres containing a point above that point. -/
 private theorem exists_open_piece_after_fiber_open
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [GeometricallyReduced f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.GeometricallyReduced f]
     (hfp : FinitePresentation f) (s : S) (T : (f.fiber s).Opens)
-    [GeometricallyConnected (T.ι ≫ f.fiberToSpecResidueField s)]
+    [AlgebraicGeometry.GeometricallyConnected (T.ι ≫ f.fiberToSpecResidueField s)]
     (y : f.fiber s) (hy : y ∈ T) (x : X) (hx : f.fiberι s y = x) :
     ∃ (U : AlgebraicGeometry.EtaleNeighborhood S s)
-      (V : (pullback f U.toBase).Opens),
-      QuasiCompact V.ι ∧
-        GeometricallyConnected (V.ι ≫ pullback.snd f U.toBase) ∧
-          ∃ z : ↥(pullback f U.toBase), z ∈ V ∧
+      (V : (Limits.pullback f U.toBase).Opens),
+      AlgebraicGeometry.QuasiCompact V.ι ∧
+        AlgebraicGeometry.GeometricallyConnected (V.ι ≫ pullback.snd f U.toBase) ∧
+          ∃ z : ↥(Limits.pullback f U.toBase), z ∈ V ∧
             pullback.fst f U.toBase z = x := by
   obtain ⟨U, hElementary, hAffine, V, hVqc, hVconn, hViff⟩ :=
     AlgebraicGeometry.exists_etaleNeighborhood_geometricallyConnected
@@ -243,60 +245,60 @@ private theorem exists_open_piece_after_fiber_open
     have h : (e.hom ≫ f.fiberι s) z =
         (fU.fiberι U.point ≫ pullback.fst f U.toBase) z :=
       congrArg (fun g => g z) (ConnectedComponentSection.elementaryFiberIso_hom_fiberι f U)
-    rw [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, hz] at h
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply, hz] at h
     exact h.symm
   exact ⟨U, V, hVqc, hVconn, _, (hViff z).2 ⟨y, hy, hproject.symm⟩, hproject.trans hx⟩
 
 /-- Restricting a morphism with geometrically reduced fibres to an open of its source leaves
 the fibres geometrically reduced. -/
 private theorem geometricallyReduced_comp_of_isOpenImmersion
-    {W Y S : Scheme.{u}} (i : W ⟶ Y) [IsOpenImmersion i] (q : Y ⟶ S)
-    [GeometricallyReduced q] : GeometricallyReduced (i ≫ q) := by
-  rw [GeometricallyReduced.eq_geometrically]
+    {W Y S : AlgebraicGeometry.Scheme.{u}} (i : W ⟶ Y) [AlgebraicGeometry.IsOpenImmersion i] (q : Y ⟶ S)
+    [AlgebraicGeometry.GeometricallyReduced q] : AlgebraicGeometry.GeometricallyReduced (i ≫ q) := by
+  rw [AlgebraicGeometry.GeometricallyReduced.eq_geometrically]
   intro K hK y Z fst snd h
   let r := pullback.map (i ≫ q) y q y i (𝟙 _) (𝟙 _)
     (by simp) (by simp)
-  have : IsReduced (pullback q y) :=
-    GeometricallyReduced.geometrically_isReduced (f := q) y
+  have : AlgebraicGeometry.IsReduced (Limits.pullback q y) :=
+    AlgebraicGeometry.GeometricallyReduced.geometrically_isReduced (f := q) y
       (pullback.fst q y) (pullback.snd q y) (.of_hasPullback q y)
-  exact ObjectProperty.prop_of_iso IsReduced h.isoPullback.symm (isReduced_of_isOpenImmersion r)
+  exact ObjectProperty.prop_of_iso AlgebraicGeometry.IsReduced h.isoPullback.symm (AlgebraicGeometry.isReduced_of_isOpenImmersion r)
 
 /-- A morphism locally of finite presentation restricted to affine opens of source and target
 is of finite presentation. -/
 private theorem finitePresentation_resLE_of_affine_opens
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f]
-    (U : S.Opens) (hU : IsAffineOpen U) (V : X.Opens) (hV : IsAffineOpen V)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f]
+    (U : S.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (V : X.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
     (e : V ≤ f ⁻¹ᵁ U) : FinitePresentation (f.resLE U V e) := by
-  let : IsAffine V := hV
-  let : IsAffine U := hU
+  let : AlgebraicGeometry.IsAffine V := hV
+  let : AlgebraicGeometry.IsAffine U := hU
   exact ⟨inferInstance, inferInstance, inferInstance⟩
 
 /-- The local datum produced at a point `x` of the source: an étale morphism to the source
 whose image contains `x`, factoring through an étale morphism to the base so that the first
 factor is flat of finite presentation with geometrically connected and reduced fibres. -/
-private structure LocalGoodPiece {X S : Scheme.{u}} (f : X ⟶ S) (x : X) where
+private structure LocalGoodPiece {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) where
   /-- The intermediate base, étale over `S`. -/
-  base : Scheme.{u}
+  base : AlgebraicGeometry.Scheme.{u}
   /-- The étale structure morphism of the intermediate base. -/
   toBase : base ⟶ S
   /-- The member of the covering. -/
-  source : Scheme.{u}
+  source : AlgebraicGeometry.Scheme.{u}
   /-- The étale morphism from the member of the covering to the source. -/
   toSource : source ⟶ X
   /-- The factoring morphism to the intermediate base. -/
   toBaseScheme : source ⟶ base
   /-- The intermediate base is étale over `S`. -/
-  etaleBase : Etale toBase
+  etaleBase : AlgebraicGeometry.Etale toBase
   /-- The member of the covering is étale over the source. -/
-  etaleSource : Etale toSource
+  etaleSource : AlgebraicGeometry.Etale toSource
   /-- The factoring morphism is flat. -/
-  flat : Flat toBaseScheme
+  flat : AlgebraicGeometry.Flat toBaseScheme
   /-- The factoring morphism is of finite presentation. -/
   finitePresentation : FinitePresentation toBaseScheme
   /-- The factoring morphism has geometrically connected fibres. -/
-  geometricallyConnected : GeometricallyConnected toBaseScheme
+  geometricallyConnected : AlgebraicGeometry.GeometricallyConnected toBaseScheme
   /-- The factoring morphism has geometrically reduced fibres. -/
-  geometricallyReduced : GeometricallyReduced toBaseScheme
+  geometricallyReduced : AlgebraicGeometry.GeometricallyReduced toBaseScheme
   /-- The two composites to `S` agree. -/
   factors : toSource ≫ f = toBaseScheme ≫ toBase
   /-- The member of the covering hits the given point. -/
@@ -305,30 +307,30 @@ private structure LocalGoodPiece {X S : Scheme.{u}} (f : X ⟶ S) (x : X) where
 /-- After an étale base change there is a geometrically connected open of the fibre over the
 distinguished point containing a point above `x`. -/
 private theorem exists_geometricallyConnected_open_after_etale
-    {X S : Scheme.{u}} (f : X ⟶ S) (hfp : FinitePresentation f) (x : X) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (hfp : FinitePresentation f) (x : X) :
     ∃ (U : AlgebraicGeometry.EtaleNeighborhood S (f x))
       (T : ((pullback.snd f U.toBase).fiber U.point).Opens),
     (∃ y : (pullback.snd f U.toBase).fiber U.point,
         y ∈ T ∧ pullback.fst f U.toBase
           ((pullback.snd f U.toBase).fiberι U.point y) = x) ∧
-        GeometricallyConnected
+        AlgebraicGeometry.GeometricallyConnected
           (T.ι ≫ (pullback.snd f U.toBase).fiberToSpecResidueField U.point) := by
   let k := S.residueField (f x)
   let p := f.fiberToSpecResidueField (f x)
   let z : f.fiber (f x) := f.asFiber x
   let : Field k := inferInstance
-  let : LocallyOfFinitePresentation f :=
+  let : AlgebraicGeometry.LocallyOfFinitePresentation f :=
     FinitePresentation.locallyOfFinitePresentation hfp
-  let : LocallyOfFinitePresentation p := by
-    dsimp [p, Scheme.Hom.fiberToSpecResidueField, Scheme.Hom.fiber]
+  let : AlgebraicGeometry.LocallyOfFinitePresentation p := by
+    dsimp [p, AlgebraicGeometry.Scheme.Hom.fiberToSpecResidueField, AlgebraicGeometry.Scheme.Hom.fiber]
     infer_instance
   obtain ⟨E, hE, V, y, Vbar, pbar, hfst, hsnd, hpre, hconnected,
       hVcompact, hyV, hyx⟩ :=
     @exists_finite_intermediate_open_neighborhood k inferInstance
       (f.fiber (f x)) p (by
-        dsimp [p, Scheme.Hom.fiberToSpecResidueField, Scheme.Hom.fiber]
+        dsimp [p, AlgebraicGeometry.Scheme.Hom.fiberToSpecResidueField, AlgebraicGeometry.Scheme.Hom.fiber]
         infer_instance) z
-  have hVconn : GeometricallyConnected (V.ι ≫
+  have hVconn : AlgebraicGeometry.GeometricallyConnected (V.ι ≫
       pullback.snd p (spectrumMap k E)) :=
     @descended_open_geometricallyConnected k inferInstance (f.fiber (f x)) p
       E Vbar V pbar hfst hsnd hpre hconnected
@@ -360,16 +362,16 @@ private theorem exists_geometricallyConnected_open_after_etale
           rw [hres]
           simp
         _ = (algebraMap k E) (c.inv.hom a) := e.commutes (c.inv.hom a))
-  let iField : Spec (CommRingCat.of (U.scheme.residueField U.point)) ⟶
-      Spec (CommRingCat.of E) :=
-    Spec.map e'.symm.toRingEquiv.toCommRingCatIso.hom
-  let iBase : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of k₁) :=
-    Spec.map c.inv
+  let iField : AlgebraicGeometry.Spec (CommRingCat.of (U.scheme.residueField U.point)) ⟶
+      AlgebraicGeometry.Spec (CommRingCat.of E) :=
+    AlgebraicGeometry.Spec.map e'.symm.toRingEquiv.toCommRingCatIso.hom
+  let iBase : AlgebraicGeometry.Spec (CommRingCat.of k) ⟶ AlgebraicGeometry.Spec (CommRingCat.of k₁) :=
+    AlgebraicGeometry.Spec.map c.inv
   let pE0 := spectrumMap k E
   let pE1 := spectrumMap k₁ E
-  have hiField : Spec.map raw = iField ≫ pE1 := by
+  have hiField : AlgebraicGeometry.Spec.map raw = iField ≫ pE1 := by
     dsimp [iField, pE1, spectrumMap]
-    rw [← Spec.map_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp]
     congr 1
     ext a
     change raw.hom a = e'.symm ((algebraMap k₁ E) a)
@@ -383,12 +385,12 @@ private theorem exists_geometricallyConnected_open_after_etale
       U.map_point.symm).symm
   have heqField : pE0 ≫ iBase = pE1 := by
     dsimp [pE0, pE1, iBase, spectrumMap]
-    rw [← Spec.map_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp]
     congr 1
   let : IsIso eEq.hom := by infer_instance
   let : IsIso iBase := by dsimp [iBase]; infer_instance
-  let qE0 := pullback q0 pE0
-  let qE1 := pullback q1 pE1
+  let qE0 := Limits.pullback q0 pE0
+  let qE1 := Limits.pullback q1 pE1
   let mChange := pullback.map q0 pE0 q1 pE1 eEq.hom (𝟙 _) iBase heqBase heqField
   have : IsIso mChange := by
     dsimp [mChange]
@@ -407,14 +409,14 @@ private theorem exists_geometricallyConnected_open_after_etale
           inv mChange ≫ (mChange ≫ pullback.snd q1 pE1) := by rw [hSnd]
       _ = pullback.snd q1 pE1 := by simp
   let V₁ : qE1.Opens := eChange.inv ⁻¹ᵁ V
-  have hV₁ : GeometricallyConnected (V₁.ι ≫ pullback.snd q1 pE1) :=
+  have hV₁ : AlgebraicGeometry.GeometricallyConnected (V₁.ι ≫ pullback.snd q1 pE1) :=
     geometricallyConnected_preimage_of_iso (pullback.snd q1 pE1)
       (pullback.snd q0 pE0) (𝟙 _) eChange.symm
       (by simpa using heChange) V hVconn
-  let pU := Spec.map raw
-  let qU := pullback q1 pU
+  let pU := AlgebraicGeometry.Spec.map raw
+  let qU := Limits.pullback q1 pU
   let eFib : fU.fiber U.point ≅ qU :=
-    (isPullback_fiberToSpecResidueField_of_isPullback
+    (AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback
       (IsPullback.of_hasPullback f U.toBase) U.point).flip.isoIsPullback _ _
       (IsPullback.of_hasPullback q1 pU).flip
   let eField : qU ≅ qE1 := asIso
@@ -423,7 +425,7 @@ private theorem exists_geometricallyConnected_open_after_etale
   let eTotal := eFib.trans eField
   have heTotal : eTotal.hom ≫ pullback.snd q1 pE1 =
       fU.fiberToSpecResidueField U.point ≫ iField := by
-    have hFibPB := isPullback_fiberToSpecResidueField_of_isPullback
+    have hFibPB := AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback
       (IsPullback.of_hasPullback f U.toBase) U.point
     have hFibSnd : eFib.hom ≫ pullback.snd q1 pU =
         fU.fiberToSpecResidueField U.point :=
@@ -442,7 +444,7 @@ private theorem exists_geometricallyConnected_open_after_etale
       _ = fU.fiberToSpecResidueField U.point ≫ iField :=
             congrArg (fun t => t ≫ iField) hFibSnd
   let T : (fU.fiber U.point).Opens := eTotal.hom ⁻¹ᵁ V₁
-  have hTconn : GeometricallyConnected (T.ι ≫ fU.fiberToSpecResidueField U.point) :=
+  have hTconn : AlgebraicGeometry.GeometricallyConnected (T.ι ≫ fU.fiberToSpecResidueField U.point) :=
     geometricallyConnected_preimage_of_iso
       (fU.fiberToSpecResidueField U.point) (pullback.snd q1 pE1)
       iField eTotal heTotal V₁ hV₁
@@ -471,7 +473,7 @@ private theorem exists_geometricallyConnected_open_after_etale
       eTotal.hom ≫ pullback.fst q1 pE1 ≫ f.fiberι s₁ := by
     have hFib : eFib.hom ≫ pullback.fst q1 pU =
         baseChangeFiberMap f U.toBase U.point := by
-      have hFibPB := isPullback_fiberToSpecResidueField_of_isPullback
+      have hFibPB := AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback
         (IsPullback.of_hasPullback f U.toBase) U.point
       exact hFibPB.flip.isoIsPullback_hom_snd _ _
         (IsPullback.of_hasPullback q1 pU).flip
@@ -500,13 +502,13 @@ private theorem exists_geometricallyConnected_open_after_etale
       _ = x := by
             change f.fiberι (f x) ((pullback.fst q0 pE0) y) = x
             rw [hyx]
-            simp [z, Scheme.Hom.fiberι_asFiber]
+            simp [z, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
   exact ⟨U, T, ⟨yU, hyU, hpoint⟩, hTconn⟩
 
 /-- Every point of the source admits a local datum as in `LocalGoodPiece`. -/
 private theorem exists_localGoodPiece
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f] [Flat f]
-    [GeometricallyReduced f] (x : X) : Nonempty (LocalGoodPiece f x) := by
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.GeometricallyReduced f] (x : X) : Nonempty (LocalGoodPiece f x) := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hsU, -⟩ :=
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f x)) isOpen_univ
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
@@ -516,104 +518,104 @@ private theorem exists_localGoodPiece
     exact hVU hy
   let f₀ := f.resLE U V hVU'
   let x₀ : ↥(V : Set X) := ⟨x, hxV⟩
-  have : LocallyOfFinitePresentation f₀ := by
-    change LocallyOfFinitePresentation (f.resLE U V hVU')
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f₀ := by
+    change AlgebraicGeometry.LocallyOfFinitePresentation (f.resLE U V hVU')
     infer_instance
-  have : Flat f₀ := by
-    change Flat (f.resLE U V hVU')
+  have : AlgebraicGeometry.Flat f₀ := by
+    change AlgebraicGeometry.Flat (f.resLE U V hVU')
     infer_instance
-  have : GeometricallyReduced f₀ :=
+  have : AlgebraicGeometry.GeometricallyReduced f₀ :=
     geometricallyReduced_comp_of_isOpenImmersion
       (X.homOfLE hVU') (f ∣_ U)
   have hfp₀ : FinitePresentation f₀ :=
     finitePresentation_resLE_of_affine_opens f U hU V hV hVU'
   obtain ⟨U₁, T, ⟨y, hyT, hyx⟩, hTconn⟩ :=
     exists_geometricallyConnected_open_after_etale f₀ hfp₀ x₀
-  have : QuasiCompact f₀ := hfp₀.quasiCompact
-  have : QuasiSeparated f₀ := hfp₀.quasiSeparated
+  have : AlgebraicGeometry.QuasiCompact f₀ := hfp₀.quasiCompact
+  have : AlgebraicGeometry.QuasiSeparated f₀ := hfp₀.quasiSeparated
   let f₁ := pullback.snd f₀ U₁.toBase
-  have : LocallyOfFinitePresentation f₁ := inferInstance
-  have : Flat f₁ := inferInstance
-  have : GeometricallyReduced f₁ := inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f₁ := inferInstance
+  have : AlgebraicGeometry.Flat f₁ := inferInstance
+  have : AlgebraicGeometry.GeometricallyReduced f₁ := inferInstance
   have hfp₁ : FinitePresentation f₁ := ⟨inferInstance, inferInstance, inferInstance⟩
-  have : QuasiCompact f₁ := hfp₁.quasiCompact
-  have : QuasiSeparated f₁ := hfp₁.quasiSeparated
-  let : GeometricallyConnected (T.ι ≫ f₁.fiberToSpecResidueField U₁.point) := hTconn
+  have : AlgebraicGeometry.QuasiCompact f₁ := hfp₁.quasiCompact
+  have : AlgebraicGeometry.QuasiSeparated f₁ := hfp₁.quasiSeparated
+  let : AlgebraicGeometry.GeometricallyConnected (T.ι ≫ f₁.fiberToSpecResidueField U₁.point) := hTconn
   obtain ⟨U₂, W, hWqc, hWconn, z, hzW, hzx⟩ :=
     exists_open_piece_after_fiber_open f₁ hfp₁ U₁.point T y hyT
       (f₁.fiberι U₁.point y) rfl
   let g := W.ι ≫ pullback.snd f₁ U₂.toBase
   let j := W.ι ≫ pullback.fst f₁ U₂.toBase ≫
-    pullback.fst f₀ U₁.toBase ≫ Scheme.Opens.ι V
-  let h := U₂.toBase ≫ U₁.toBase ≫ Scheme.Opens.ι U
-  have hEtaleBase : Etale h := by
+    pullback.fst f₀ U₁.toBase ≫ AlgebraicGeometry.Scheme.Opens.ι V
+  let h := U₂.toBase ≫ U₁.toBase ≫ AlgebraicGeometry.Scheme.Opens.ι U
+  have hEtaleBase : AlgebraicGeometry.Etale h := by
     dsimp [h]
     infer_instance
-  have hEtaleSource : Etale j := by
+  have hEtaleSource : AlgebraicGeometry.Etale j := by
     dsimp [j]
     infer_instance
-  have : Flat g := by
+  have : AlgebraicGeometry.Flat g := by
     dsimp [g]
     infer_instance
   have hfpW : FinitePresentation W.ι := ⟨inferInstance, hWqc, inferInstance⟩
-  have : LocallyOfFinitePresentation W.ι := hfpW.locallyOfFinitePresentation
-  have : QuasiCompact W.ι := hfpW.quasiCompact
-  have : QuasiSeparated W.ι := hfpW.quasiSeparated
+  have : AlgebraicGeometry.LocallyOfFinitePresentation W.ι := hfpW.locallyOfFinitePresentation
+  have : AlgebraicGeometry.QuasiCompact W.ι := hfpW.quasiCompact
+  have : AlgebraicGeometry.QuasiSeparated W.ι := hfpW.quasiSeparated
   have hfpPullback : FinitePresentation (pullback.snd f₁ U₂.toBase) :=
     ⟨inferInstance, inferInstance, inferInstance⟩
-  have : LocallyOfFinitePresentation (pullback.snd f₁ U₂.toBase) :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (pullback.snd f₁ U₂.toBase) :=
     hfpPullback.locallyOfFinitePresentation
-  have : QuasiCompact (pullback.snd f₁ U₂.toBase) := hfpPullback.quasiCompact
-  have : QuasiSeparated (pullback.snd f₁ U₂.toBase) := hfpPullback.quasiSeparated
+  have : AlgebraicGeometry.QuasiCompact (pullback.snd f₁ U₂.toBase) := hfpPullback.quasiCompact
+  have : AlgebraicGeometry.QuasiSeparated (pullback.snd f₁ U₂.toBase) := hfpPullback.quasiSeparated
   have hfpG : FinitePresentation g := by
     dsimp [g]
     exact ⟨inferInstance, inferInstance, inferInstance⟩
-  have hGR : GeometricallyReduced g := by
+  have hGR : AlgebraicGeometry.GeometricallyReduced g := by
     dsimp [g]
     exact geometricallyReduced_comp_of_isOpenImmersion W.ι
       (pullback.snd f₁ U₂.toBase)
   have hfactor : j ≫ f = g ≫ h := by
-    have hres : f₀ ≫ Scheme.Opens.ι U = Scheme.Opens.ι V ≫ f :=
-      Scheme.Hom.resLE_comp_ι f hVU'
+    have hres : f₀ ≫ AlgebraicGeometry.Scheme.Opens.ι U = AlgebraicGeometry.Scheme.Opens.ι V ≫ f :=
+      AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hVU'
     have hpb₁ : pullback.fst f₀ U₁.toBase ≫ f₀ =
         pullback.snd f₀ U₁.toBase ≫ U₁.toBase := pullback.condition
     have hpb₂ : pullback.fst f₁ U₂.toBase ≫ f₁ =
         pullback.snd f₁ U₂.toBase ≫ U₂.toBase := pullback.condition
     calc
       j ≫ f = W.ι ≫ pullback.fst f₁ U₂.toBase ≫
-          pullback.fst f₀ U₁.toBase ≫ (Scheme.Opens.ι V ≫ f) := by
+          pullback.fst f₀ U₁.toBase ≫ (AlgebraicGeometry.Scheme.Opens.ι V ≫ f) := by
             simp only [j, Category.assoc]
       _ = W.ι ≫ pullback.fst f₁ U₂.toBase ≫
-          pullback.fst f₀ U₁.toBase ≫ f₀ ≫ Scheme.Opens.ι U := by
+          pullback.fst f₀ U₁.toBase ≫ f₀ ≫ AlgebraicGeometry.Scheme.Opens.ι U := by
             rw [hres]
       _ = W.ι ≫ pullback.fst f₁ U₂.toBase ≫
-          (pullback.fst f₀ U₁.toBase ≫ f₀) ≫ Scheme.Opens.ι U := by
+          (pullback.fst f₀ U₁.toBase ≫ f₀) ≫ AlgebraicGeometry.Scheme.Opens.ι U := by
             simp only [Category.assoc]
       _ = W.ι ≫ pullback.fst f₁ U₂.toBase ≫
-          (pullback.snd f₀ U₁.toBase ≫ U₁.toBase) ≫ Scheme.Opens.ι U := by
+          (pullback.snd f₀ U₁.toBase ≫ U₁.toBase) ≫ AlgebraicGeometry.Scheme.Opens.ι U := by
             rw [hpb₁]
       _ = W.ι ≫ (pullback.fst f₁ U₂.toBase ≫ f₁) ≫
-          U₁.toBase ≫ Scheme.Opens.ι U := by
+          U₁.toBase ≫ AlgebraicGeometry.Scheme.Opens.ι U := by
             dsimp only [f₁]
             simp only [Category.assoc]
       _ = W.ι ≫ (pullback.snd f₁ U₂.toBase ≫ U₂.toBase) ≫
-          U₁.toBase ≫ Scheme.Opens.ι U := by
+          U₁.toBase ≫ AlgebraicGeometry.Scheme.Opens.ι U := by
             rw [hpb₂]
       _ = W.ι ≫ pullback.snd f₁ U₂.toBase ≫ U₂.toBase ≫
-          U₁.toBase ≫ Scheme.Opens.ι U := by
+          U₁.toBase ≫ AlgebraicGeometry.Scheme.Opens.ι U := by
             simp only [Category.assoc]
       _ = g ≫ h := rfl
   have hPoint : ∃ w : W, j w = x := by
     refine ⟨⟨z, hzW⟩, ?_⟩
-    change Scheme.Opens.ι V ((pullback.fst f₀ U₁.toBase)
+    change AlgebraicGeometry.Scheme.Opens.ι V ((pullback.fst f₀ U₁.toBase)
       ((pullback.fst f₁ U₂.toBase) z)) = x
     calc
-      _ = Scheme.Opens.ι V ((pullback.fst f₀ U₁.toBase)
+      _ = AlgebraicGeometry.Scheme.Opens.ι V ((pullback.fst f₀ U₁.toBase)
           (f₁.fiberι U₁.point y)) := by rw [hzx]
-      _ = Scheme.Opens.ι V x₀ := by rw [hyx]
+      _ = AlgebraicGeometry.Scheme.Opens.ι V x₀ := by rw [hyx]
       _ = x := rfl
   exact ⟨⟨U₂.scheme, h, W, j, g, hEtaleBase, hEtaleSource,
-    ‹Flat g›, hfpG, hWconn, hGR, hfactor, hPoint⟩⟩
+    ‹AlgebraicGeometry.Flat g›, hfpG, hWconn, hGR, hfactor, hPoint⟩⟩
 
 end ProofImplementation
 
@@ -623,17 +625,17 @@ factors through an étale morphism to the base, the first factor being flat of f
 presentation with geometrically connected and geometrically reduced fibres. -/
 @[stacks 0EY5]
 theorem exists_etaleCover_factors_geometricallyConnected
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f] [Flat f]
-    [GeometricallyReduced f] :
-    ∃ 𝒰 : X.Cover.{u} Scheme.etalePrecoverage, ∀ i : 𝒰.I₀,
-      ∃ (Sᵢ : Scheme.{u}) (h : Sᵢ ⟶ S) (g : 𝒰.X i ⟶ Sᵢ),
-        Etale h ∧ Flat g ∧ FinitePresentation g ∧
-          GeometricallyConnected g ∧ GeometricallyReduced g ∧
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.GeometricallyReduced f] :
+    ∃ 𝒰 : X.Cover.{u} AlgebraicGeometry.Scheme.etalePrecoverage, ∀ i : 𝒰.I₀,
+      ∃ (Sᵢ : AlgebraicGeometry.Scheme.{u}) (h : Sᵢ ⟶ S) (g : 𝒰.X i ⟶ Sᵢ),
+        AlgebraicGeometry.Etale h ∧ AlgebraicGeometry.Flat g ∧ FinitePresentation g ∧
+          AlgebraicGeometry.GeometricallyConnected g ∧ AlgebraicGeometry.GeometricallyReduced g ∧
             g ≫ h = 𝒰.f i ≫ f := by
   let P : (x : X) → LocalGoodPiece f x :=
     fun x => Classical.choice (exists_localGoodPiece f x)
-  let 𝒰 : X.Cover Scheme.etalePrecoverage :=
-    Scheme.Cover.mkOfCovers (P := @Etale) X
+  let 𝒰 : X.Cover AlgebraicGeometry.Scheme.etalePrecoverage :=
+    AlgebraicGeometry.Scheme.Cover.mkOfCovers (P := @AlgebraicGeometry.Etale) X
       (fun x => (P x).source)
       (fun x => (P x).toSource)
       (fun x => by
@@ -647,3 +649,4 @@ theorem exists_etaleCover_factors_geometricallyConnected
 end AlgebraicGeometry
 
 end
+end Stacks

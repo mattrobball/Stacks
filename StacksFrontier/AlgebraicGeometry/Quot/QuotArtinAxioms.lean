@@ -53,19 +53,21 @@ proves the conditions which do not involve deformation theory.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The comparison functor of a category fibred in sets -/
 
 section FibredSets
 
-open Deformation.Artin Functor
+open Deformation.Artin _root_.Functor _root_.CategoryTheory.Functor
 
 /-- **The comparison functor of `𝒮_F` at a square is an equivalence as soon as `F` glues
 uniquely across it**: the fibres of `𝒮_F` are discrete, so the comparison functor
@@ -80,11 +82,11 @@ theorem isEquivalence_fiberSquareComparison_fibredCategory
     letI : (Stack.fibredCategory B S hS F).val.p.IsFibered :=
       (Stack.fibredCategory B S hS F).isFiberedInGroupoids.isFibered
     (fiberSquareComparison (Stack.fibredCategory B S hS F).val.p
-      (Stack.fibredCategory B S hS F).val.p.chosenPullbacks j i j' i' w.symm).IsEquivalence := by
+      (CategoryTheory.Functor.chosenPullbacks (Stack.fibredCategory B S hS F).val.p) j i j' i' w.symm).IsEquivalence := by
   let : (Stack.fibredCategory B S hS F).val.p.IsFibered :=
     (Stack.fibredCategory B S hS F).isFiberedInGroupoids.isFibered
   let p := (Stack.fibredCategory B S hS F).val.p
-  let c := p.chosenPullbacks
+  let c := (CategoryTheory.Functor.chosenPullbacks p)
   let G := fiberSquareComparison p c j i j' i' w.symm
   have hcomp : ∀ t : F.obj (op Y'), F.map j.op (F.map j'.op t) = F.map i.op (F.map i'.op t) := by
     intro t
@@ -275,10 +277,10 @@ immersion `X ⟶ X'` is a thickening and `X ⟶ Y` is affine, so this is
 theorem satisfiesRSFunctor_quotSitePresheaf :
     Deformation.Artin.SatisfiesRSFunctor B S hS D.quotSitePresheaf := by
   intro X X' Y Y' i j i' j' _ hX hX' hYa _ _ _ _ _ hi hpo a b hab
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj X) := hX.1
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj Y) := hYa.1
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X) := hX.1
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y) := hYa.1
   exact D.existsUnique_quotSitePresheaf_of_isPushout ι i j i' j'
-    (Deformation.Artin.isThickening_of_isArtinianLocal hX hX' i hi) (isAffineHom_of_isAffine _)
+    (Deformation.Artin.isThickening_of_isArtinianLocal hX hX' i hi) (AlgebraicGeometry.isAffineHom_of_isAffine _)
     hpo a b hab
 
 end QuotSituation
@@ -357,7 +359,7 @@ theorem isRepresentableByAlgebraicSpaces_diag
     IsRepresentableByAlgebraicSpaces B S hS (diag M.presheaf) := by
   have _ : (MorphismProperty.inverseImage (@AlgebraicGeometry.IsClosedImmersion.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso := MorphismProperty.RespectsIso.inverseImage _ _
-  have h := MorphismProperty.presheaf_pullbackDiagonal_of_equalizerLoci
+  have h := CategoryTheory.MorphismProperty.presheaf_pullbackDiagonal_of_equalizerLoci
     (MorphismProperty.inverseImage (@AlgebraicGeometry.IsClosedImmersion.{u})
       (BigFppfOver.toScheme B S hS)) (terminal.from M.presheaf)
     (fun a x y _ => M.exists_equalizerLocus hY a x y)
@@ -432,7 +434,7 @@ theorem exists_stage_eq (hY : ∀ a : BigFppfOver B S hS, Subsingleton (D.Y.obj.
     (hFt : SheafOfModules.IsFiniteTypeOnSite D.F)
     {I : Type u} [Category.{u} I] [IsCofiltered I] (E : I ⥤ BigFppfOver B S hS) (c : Cone E)
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
-    (haff : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
+    (haff : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
     (i : I) (x y : M.presheaf.obj (op (E.obj i)))
     (h : M.presheaf.map (c.π.app i).op x = M.presheaf.map (c.π.app i).op y) :
     ∃ (j : I) (g : j ⟶ i), M.presheaf.map (E.map g).op x = M.presheaf.map (E.map g).op y := by
@@ -442,9 +444,9 @@ theorem exists_stage_eq (hY : ∀ a : BigFppfOver B S hS, Subsingleton (D.Y.obj.
     (fun _ Z hZ hfp => presheaf_closedImmersionFinitePresentation_of_isClosedSubspace Z hZ
       (hfp hFt)) hY (E.obj i) x y
   obtain ⟨r, hr⟩ := (hloc c.pt (c.π.app i)).1 h
-  have : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map s) := hs.2
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map s) := hs.2
   let V := BigFppfOver.toScheme B S hS
-  let D' : Over i ⥤ Scheme.{u} := Over.forget i ⋙ E ⋙ V
+  let D' : Over i ⥤ AlgebraicGeometry.Scheme.{u} := Over.forget i ⋙ E ⋙ V
   let t : D' ⟶ (Functor.const _).obj (V.obj (E.obj i)) :=
     { app := fun j => V.map (E.map j.hom)
       naturality := fun j k f => by
@@ -452,10 +454,10 @@ theorem exists_stage_eq (hY : ∀ a : BigFppfOver B S hS, Subsingleton (D.Y.obj.
         rw [Category.comp_id, ← V.map_comp, ← E.map_comp, Over.w f] }
   let c' : Cone D' := (V.mapCone c).whisker (Over.forget i)
   have hc' : IsLimit c' := (Functor.Initial.isLimitWhiskerEquiv (Over.forget i) _).symm hc
-  have : ∀ j, IsAffine (D'.obj j) := fun j => haff j.left
+  have : ∀ j, AlgebraicGeometry.IsAffine (D'.obj j) := fun j => haff j.left
   have : ∀ {j k : Over i} (f : j ⟶ k), AlgebraicGeometry.IsAffineHom (D'.map f) :=
-    fun _ => isAffineHom_of_isAffine _
-  obtain ⟨j, g, -, hg⟩ := Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation D' t
+    fun _ => AlgebraicGeometry.isAffineHom_of_isAffine _
+  obtain ⟨j, g, -, hg⟩ := AlgebraicGeometry.Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation D' t
     (V.map s) c' hc' (V.map r) (by
       ext j
       change V.map (c.π.app j.left) ≫ V.map (E.map j.hom) = V.map r ≫ V.map s
@@ -508,7 +510,7 @@ Stacks 09TR with base `B = S`. -/
 def quotOverBase (X : AlgebraicSpaces B S hS)
     (f : X ⟶ schemeSpace (BigFppfOver.terminalObj B S hS))
     (hf : IsFinitePresentation B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) : QuotSituation B S hS where
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) : QuotSituation B S hS where
   X := X
   Y := schemeSpace (BigFppfOver.terminalObj B S hS)
   f := f
@@ -518,7 +520,7 @@ def quotOverBase (X : AlgebraicSpaces B S hS)
 
 variable (X : AlgebraicSpaces B S hS) (f : X ⟶ schemeSpace (BigFppfOver.terminalObj B S hS))
   (hf : IsFinitePresentation B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-  (hF : F.IsQuasicoherentOnSite)
+  (hF : (SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- **`Quot_{F/X/S}`**, the canonical model in the universe of the site of the Quot functor of
 `F/X/S`: its sections over a scheme `T` of the site are the quotients of `F_T` which are of
@@ -590,3 +592,4 @@ theorem satisfiesRSStar_quotOverBase :
 end OverBase
 
 end AlgebraicGeometry.Space
+end Stacks

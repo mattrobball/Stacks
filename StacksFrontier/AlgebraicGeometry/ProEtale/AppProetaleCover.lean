@@ -100,28 +100,30 @@ either.
 * [Stacks Project, Tag 09BL](https://stacks.math.columbia.edu/tag/09BL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-! ## From the scheme level to the ring level -/
 
 /-- A morphism of affine schemes is weakly étale iff the spectrum of its map on global sections
 is. -/
-private theorem weaklyEtale_iff_specMap_appTop {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
-    (f : X ⟶ Y) : WeaklyEtale f ↔ WeaklyEtale (Spec.map f.appTop) :=
-  MorphismProperty.arrow_mk_iso_iff (P := @WeaklyEtale) (arrowIsoSpecΓOfIsAffine f)
+private theorem weaklyEtale_iff_specMap_appTop {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+    (f : X ⟶ Y) : AlgebraicGeometry.WeaklyEtale f ↔ AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map f.appTop) :=
+  MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.WeaklyEtale) (AlgebraicGeometry.arrowIsoSpecΓOfIsAffine f)
 
 /-- A weakly étale morphism of affine schemes is weakly étale on global sections. -/
-public theorem weaklyEtale_appTop_of_isAffine {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
-    (f : X ⟶ Y) [WeaklyEtale f] :
+public theorem weaklyEtale_appTop_of_isAffine {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+    (f : X ⟶ Y) [AlgebraicGeometry.WeaklyEtale f] :
     @Algebra.WeaklyEtale ↥Γ(Y, ⊤) ↥Γ(X, ⊤) _ _ f.appTop.hom.toAlgebra := by
   rw [← weaklyEtale_specMap_iff]
-  exact (weaklyEtale_iff_specMap_appTop f).mp ‹WeaklyEtale f›
+  exact (weaklyEtale_iff_specMap_appTop f).mp ‹AlgebraicGeometry.WeaklyEtale f›
 
 /-! ## Proposition 097Z at the level of the small pro-étale site -/
 
@@ -129,7 +131,7 @@ public theorem weaklyEtale_appTop_of_isAffine {X Y : Scheme.{u}} [IsAffine X] [I
 faithfully flat ind-étale `B → B'` with `Γ(S, ⊤) → B'` ind-étale. Then every affine object of
 the small pro-étale site of `S` is covered, in the pro-étale topology, by a single affine
 ind-étale object; that is, `AlgebraicGeometry.ProEtale.HasAppCover S` holds. -/
-public theorem hasAppCover_of_exists_faithfullyFlat_indEtale (S : Scheme.{u}) [IsAffine S]
+public theorem hasAppCover_of_exists_faithfullyFlat_indEtale (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S]
     (h097Z : ∀ (B : Type u) [CommRing B] [Algebra ↥Γ(S, ⊤) B],
       Algebra.WeaklyEtale ↥Γ(S, ⊤) B →
       ∃ (B' : Type u) (_ : CommRing B') (_ : Algebra B B') (_ : Algebra ↥Γ(S, ⊤) B'),
@@ -137,57 +139,57 @@ public theorem hasAppCover_of_exists_faithfullyFlat_indEtale (S : Scheme.{u}) [I
           StacksDraft.IndEtale B B' ∧ StacksDraft.IndEtale ↥Γ(S, ⊤) B') :
     HasAppCover S := by
   intro V hV
-  have hleft : IsAffine ((𝟭 Scheme.{u}).obj V.left) := hV
-  have hright : IsAffine ((Functor.fromPUnit S).obj V.right) := ‹IsAffine S›
+  have hleft : AlgebraicGeometry.IsAffine ((𝟭 AlgebraicGeometry.Scheme.{u}).obj V.left) := hV
+  have hright : AlgebraicGeometry.IsAffine ((Functor.fromPUnit S).obj V.right) := ‹AlgebraicGeometry.IsAffine S›
   let : Algebra ↥Γ(S, ⊤) ↥Γ(V.left, ⊤) := (V.hom.appTop).hom.toAlgebra
   obtain ⟨B', _, _, _, _, hff, hindV, hindS⟩ :=
     h097Z ↥Γ(V.left, ⊤) (weaklyEtale_appTop_of_isAffine V.hom)
   let BA : IndEtaleAlgebra ↥Γ(S, ⊤) :=
     ⟨Under.mk (CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) B')),
       indEtale_iff_ind_etale_underMk.mp hindS⟩
-  let q : Spec (CommRingCat.of B') ⟶ V.left :=
+  let q : AlgebraicGeometry.Spec (CommRingCat.of B') ⟶ V.left :=
     Stacks.Smooth.homEquivOfIsAffine.symm
       (CommRingCat.ofHom (algebraMap ↥Γ(V.left, ⊤) B') ≫
-        (Scheme.ΓSpecIso (CommRingCat.of B')).inv)
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B')).inv)
   have hq : q.appTop = CommRingCat.ofHom (algebraMap ↥Γ(V.left, ⊤) B') ≫
-      (Scheme.ΓSpecIso (CommRingCat.of B')).inv :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B')).inv :=
     Stacks.Smooth.homEquivOfIsAffine.apply_symm_apply _
-  have hbij : Function.Bijective (Scheme.ΓSpecIso (CommRingCat.of B')).inv.hom :=
+  have hbij : Function.Bijective (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B')).inv.hom :=
     ConcreteCategory.bijective_of_isIso _
   have hffr : q.appTop.hom.FaithfullyFlat := by
     rw [hq]
     exact RingHom.FaithfullyFlat.stableUnderComposition _ _
       (RingHom.faithfullyFlat_algebraMap_iff.mpr hff)
       (RingHom.FaithfullyFlat.of_bijective hbij)
-  have hsurj : Surjective q :=
-    ((Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine q).mpr hffr).2
-  have hqc : QuasiCompact q := inferInstance
-  have hwq : WeaklyEtale q := by
+  have hsurj : AlgebraicGeometry.Surjective q :=
+    ((AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine q).mpr hffr).2
+  have hqc : AlgebraicGeometry.QuasiCompact q := inferInstance
+  have hwq : AlgebraicGeometry.WeaklyEtale q := by
     refine (weaklyEtale_iff_specMap_appTop q).mpr ?_
-    rw [hq, Spec.map_comp]
-    have hB : WeaklyEtale (Spec.map (CommRingCat.ofHom (algebraMap ↥Γ(V.left, ⊤) B'))) :=
+    rw [hq, AlgebraicGeometry.Spec.map_comp]
+    have hB : AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↥Γ(V.left, ⊤) B'))) :=
       weaklyEtale_specMap_of_ind_etale _ (indEtale_iff_ind_etale_underMk.mp hindV)
     infer_instance
   have htri : q ≫ V.hom = appOfIndEtaleAlgebraHom S BA := by
-    refine ext_of_isAffine ?_
-    rw [Scheme.Hom.comp_appTop, hq, appTop_appOfIndEtaleAlgebraHom]
+    refine AlgebraicGeometry.ext_of_isAffine ?_
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, hq, appTop_appOfIndEtaleAlgebraHom]
     change _ ≫ _ ≫ _ = CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) B') ≫ _
     rw [← Category.assoc]
     congr 1
     exact CommRingCat.hom_ext (IsScalarTower.algebraMap_eq ↥Γ(S, ⊤) ↥Γ(V.left, ⊤) B').symm
   let p : (AppProetale.inclusion S).obj (appOfIndEtaleAlgebra S BA) ⟶ V :=
     MorphismProperty.Over.homMk q htri
-  have hmem : Presieve.map (Scheme.ProEt.forget S ⋙ Over.forget S) (Presieve.singleton p) ∈
-      Scheme.proetalePrecoverage ((Scheme.ProEt.forget S ⋙ Over.forget S).obj V) := by
-    have hmap : (Scheme.ProEt.forget S ⋙ Over.forget S).map p = q := rfl
+  have hmem : Presieve.map (AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S) (Presieve.singleton p) ∈
+      AlgebraicGeometry.Scheme.proetalePrecoverage ((AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S).obj V) := by
+    have hmap : (AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S).map p = q := rfl
     rw [Presieve.map_singleton, hmap]
-    exact @Scheme.Hom.singleton_mem_propQCPrecoverage @WeaklyEtale _ _ q hwq hsurj hqc
+    exact @AlgebraicGeometry.Scheme.Hom.singleton_mem_propQCPrecoverage @AlgebraicGeometry.WeaklyEtale _ _ q hwq hsurj hqc
   exact ⟨appOfIndEtaleAlgebra S BA, p, Precoverage.generate_mem_toGrothendieck hmem⟩
 
 /-- Granted Lemma 097X (`h097X`) and Proposition 097G (`h097G`), every affine object of the small
 pro-étale site of an affine scheme is covered, in the pro-étale topology, by a single affine
 ind-étale object. -/
-public theorem hasAppCover_of_upstream (S : Scheme.{u}) [IsAffine S]
+public theorem hasAppCover_of_upstream (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S]
     (h097X : ∀ (R T : Type u) [CommRing R] [CommRing T] [Algebra R T],
       (∀ q : Ideal T, ∀ [q.IsPrime],
         letI := (Ideal.ResidueField.map (q.comap (algebraMap R T)) q
@@ -213,7 +215,7 @@ public theorem hasAppCover_of_upstream (S : Scheme.{u}) [IsAffine S]
 
 /-- Every affine object of the small pro-étale site of an affine scheme `S` is covered, in the
 pro-étale topology, by a single affine ind-étale object. -/
-public theorem hasAppCover (S : Scheme.{u}) [IsAffine S] : HasAppCover S :=
+public theorem hasAppCover (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] : HasAppCover S :=
   hasAppCover_of_exists_faithfullyFlat_indEtale S fun B _ inst hAB ↦ by
     have halg : ((algebraMap ↥Γ(S, ⊤) B).toAlgebra : Algebra ↥Γ(S, ⊤) B) = inst :=
       Algebra.algebra_ext _ _ fun _ ↦ rfl
@@ -231,17 +233,17 @@ public theorem hasAppCover (S : Scheme.{u}) [IsAffine S] : HasAppCover S :=
 
 /-- The affine ind-étale objects are cover-dense in the small pro-étale site of an affine
 scheme. -/
-public instance AppProetale.inclusion_isCoverDense (S : Scheme.{u}) [IsAffine S] :
-    (AppProetale.inclusion S).IsCoverDense (Scheme.ProEt.topology S) :=
+public instance AppProetale.inclusion_isCoverDense (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] :
+    (AppProetale.inclusion S).IsCoverDense (AlgebraicGeometry.Scheme.ProEt.topology S) :=
   appInclusion_isCoverDense S (hasAppCover S)
 
 /-- The affine ind-étale objects form a dense subsite of the small pro-étale site
 `AlgebraicGeometry.Scheme.ProEt` of an affine scheme, for the topology induced on them by the
 inclusion. -/
-public theorem AppProetale.inclusion_isDenseSubsite (S : Scheme.{u}) [IsAffine S] :
+public theorem AppProetale.inclusion_isDenseSubsite (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] :
     (AppProetale.inclusion S).IsDenseSubsite
-      ((AppProetale.inclusion S).inducedTopology (Scheme.ProEt.topology S))
-      (Scheme.ProEt.topology S) :=
+      ((AppProetale.inclusion S).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology S))
+      (AlgebraicGeometry.Scheme.ProEt.topology S) :=
   appInclusion_isDenseSubsite S (hasAppCover S)
 
 /-! ## The compositions: Stacks 098X and Stacks 09BL (3) from Lemma 097X and Proposition 097G -/
@@ -270,39 +272,39 @@ include h097X h097G
 
 /-- The affine ind-étale objects are cover-dense in the small pro-étale site of an affine
 scheme, granted Lemma 097X and Proposition 097G. -/
-public theorem appInclusion_isCoverDense_of_upstream (S : Scheme.{u}) [IsAffine S] :
-    (AppProetale.inclusion S).IsCoverDense (Scheme.ProEt.topology S) :=
+public theorem appInclusion_isCoverDense_of_upstream (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] :
+    (AppProetale.inclusion S).IsCoverDense (AlgebraicGeometry.Scheme.ProEt.topology S) :=
   appInclusion_isCoverDense S (hasAppCover_of_upstream S h097X h097G)
 
 /-- Granted Lemma 097X and Proposition 097G, the affine ind-étale objects form a dense subsite of
 the small pro-étale site of an affine scheme, for the topology induced on them by the
 inclusion. -/
-public theorem appInclusion_isDenseSubsite_of_upstream (S : Scheme.{u}) [IsAffine S] :
+public theorem appInclusion_isDenseSubsite_of_upstream (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] :
     (AppProetale.inclusion S).IsDenseSubsite
-      ((AppProetale.inclusion S).inducedTopology (Scheme.ProEt.topology S))
-      (Scheme.ProEt.topology S) :=
+      ((AppProetale.inclusion S).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology S))
+      (AlgebraicGeometry.Scheme.ProEt.topology S) :=
   appInclusion_isDenseSubsite S (hasAppCover_of_upstream S h097X h097G)
 
 /-- The topology generated by the finite standard pro-étale covering families of affine ind-étale
 objects is contained in the topology induced by the inclusion, granted Lemma 097X and Proposition
 097G. -/
-public theorem AppProetale.topology_le_inducedTopology_of_upstream (S : Scheme.{u})
-    [IsAffine S] :
+public theorem AppProetale.topology_le_inducedTopology_of_upstream (S : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsAffine S] :
     AppProetale.topology S ≤
-      (AppProetale.inclusion S).inducedTopology (Scheme.ProEt.topology S) :=
+      (AppProetale.inclusion S).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology S) :=
   AppProetale.topology_le_inducedTopology S (hasAppCover_of_upstream S h097X h097G)
 
 /-- Granted Lemma 097X and Proposition 097G, and given a continuous left adjoint `W` of the
 base-change functor `appBaseChange i` on the affine ind-étale sites, the pro-étale inverse image
 along a morphism `i` of affine schemes is itself a right adjoint (Stacks 09BL (3)). -/
-public theorem isRightAdjoint_proetaleInverseImage_of_upstream {Z X : Scheme.{u}} [IsAffine X]
-    [IsAffine Z] (i : Z ⟶ X) (W : AppProetale Z ⥤ AppProetale X)
-    (hW : W.IsContinuous ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z))
-      ((AppProetale.inclusion X).inducedTopology (Scheme.ProEt.topology X)))
+public theorem isRightAdjoint_proetaleInverseImage_of_upstream {Z X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsAffine Z] (i : Z ⟶ X) (W : AppProetale Z ⥤ AppProetale X)
+    (hW : W.IsContinuous ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z))
+      ((AppProetale.inclusion X).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology X)))
     (adj : W ⊣ appBaseChange i) :
     (Functor.sheafPullbackConstruction.sheafPullback (Scheme.proetaleBaseChange i)
-      (Type (max (u + 1) w)) (Scheme.ProEt.topology X)
-      (Scheme.ProEt.topology Z)).IsRightAdjoint :=
+      (Type (max (u + 1) w)) (AlgebraicGeometry.Scheme.ProEt.topology X)
+      (AlgebraicGeometry.Scheme.ProEt.topology Z)).IsRightAdjoint :=
   isRightAdjoint_proetaleInverseImage_of_hasAppCover i
     (hasAppCover_of_upstream X h097X h097G) (hasAppCover_of_upstream Z h097X h097G) W hW adj
 
@@ -311,14 +313,14 @@ affine ind-étale sites is a right adjoint whose left adjoint is continuous, the
 inverse image along the morphism `i` of affine schemes is itself a right adjoint
 (Stacks 09BL (3)). -/
 public theorem isRightAdjoint_proetaleInverseImage_of_upstream_of_isRightAdjoint
-    {Z X : Scheme.{u}} [IsAffine X] [IsAffine Z] (i : Z ⟶ X)
+    {Z X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Z] (i : Z ⟶ X)
     [(appBaseChange i).IsRightAdjoint]
     (hW : ((appBaseChange i).leftAdjoint).IsContinuous
-      ((AppProetale.inclusion Z).inducedTopology (Scheme.ProEt.topology Z))
-      ((AppProetale.inclusion X).inducedTopology (Scheme.ProEt.topology X))) :
+      ((AppProetale.inclusion Z).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology Z))
+      ((AppProetale.inclusion X).inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology X))) :
     (Functor.sheafPullbackConstruction.sheafPullback (Scheme.proetaleBaseChange i)
-      (Type (max (u + 1) w)) (Scheme.ProEt.topology X)
-      (Scheme.ProEt.topology Z)).IsRightAdjoint :=
+      (Type (max (u + 1) w)) (AlgebraicGeometry.Scheme.ProEt.topology X)
+      (AlgebraicGeometry.Scheme.ProEt.topology Z)).IsRightAdjoint :=
   isRightAdjoint_proetaleInverseImage_of_isRightAdjoint_appBaseChange i
     (hasAppCover_of_upstream X h097X h097G) (hasAppCover_of_upstream Z h097X h097G) hW
 
@@ -327,3 +329,4 @@ end Upstream
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

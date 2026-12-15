@@ -56,7 +56,7 @@ universe u
 
 namespace Stacks.Etale
 
-open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- **Over a henselian pair, a finite étale scheme is determined, together with the
 identification, by its closed fibre.** Let `(A, I)` be a henselian pair, let `f : X ⟶ Spec A` be
@@ -77,32 +77,32 @@ theorem exists_isIso_of_isFinite_of_henselianPair
       pullback.fst p y ≫ φ = ψ ≫ pullback.fst q y ∧
       ∀ φ' : P ⟶ Q, φ' ≫ q = p →
         pullback.fst p y ≫ φ' = ψ ≫ pullback.fst q y → φ' = φ := by
-  have : (finiteEtaleBaseChange y).IsEquivalence := by
+  have : (AlgebraicGeometry.finiteEtaleBaseChange y).IsEquivalence := by
     rw [← hY.isoPullback_hom_fst]
-    exact isEquivalence_finiteEtaleBaseChange_isIso_comp _ _
-      (isEquivalence_finiteEtaleBaseChange_of_isFinite_of_henselianPair A I hI f)
-  let F : (finiteEtaleBaseChange y).FullyFaithful := .ofFullyFaithful _
-  let Pobj : FiniteEtaleOver X := MorphismProperty.Over.mk ⊤ p ⟨inferInstance, inferInstance⟩
-  let Qobj : FiniteEtaleOver X := MorphismProperty.Over.mk ⊤ q ⟨inferInstance, inferInstance⟩
+    exact AlgebraicGeometry.isEquivalence_finiteEtaleBaseChange_isIso_comp _ _
+      (AlgebraicGeometry.isEquivalence_finiteEtaleBaseChange_of_isFinite_of_henselianPair A I hI f)
+  let F : (AlgebraicGeometry.finiteEtaleBaseChange y).FullyFaithful := .ofFullyFaithful _
+  let Pobj : AlgebraicGeometry.FiniteEtaleOver X := MorphismProperty.Over.mk ⊤ p ⟨inferInstance, inferInstance⟩
+  let Qobj : AlgebraicGeometry.FiniteEtaleOver X := MorphismProperty.Over.mk ⊤ q ⟨inferInstance, inferInstance⟩
   let e : pullback p y ≅ pullback q y := asIso ψ
-  let Ψ : (finiteEtaleBaseChange y).obj Pobj ≅ (finiteEtaleBaseChange y).obj Qobj :=
+  let Ψ : (AlgebraicGeometry.finiteEtaleBaseChange y).obj Pobj ≅ (AlgebraicGeometry.finiteEtaleBaseChange y).obj Qobj :=
     MorphismProperty.Over.isoMk e hψ
   have key : ∀ Φ : Pobj ⟶ Qobj, pullback.fst p y ≫ Φ.left =
-      ((finiteEtaleBaseChange y).map Φ).left ≫ pullback.fst q y :=
-    fun Φ ↦ (finiteEtaleBaseChange_map_left_fst y Φ).symm
-  have hmap : ((finiteEtaleBaseChange y).map (F.preimageIso Ψ).hom).left = ψ :=
+      ((AlgebraicGeometry.finiteEtaleBaseChange y).map Φ).left ≫ pullback.fst q y :=
+    fun Φ ↦ (AlgebraicGeometry.finiteEtaleBaseChange_map_left_fst y Φ).symm
+  have hmap : ((AlgebraicGeometry.finiteEtaleBaseChange y).map (F.preimageIso Ψ).hom).left = ψ :=
     congrArg (fun k ↦ k.left) (F.map_preimage Ψ.hom)
   refine ⟨(F.preimageIso Ψ).hom.left, ?_, MorphismProperty.Over.w _, ?_, ?_⟩
-  · change IsIso ((MorphismProperty.Over.forget (finiteEtale : MorphismProperty Scheme.{u}) ⊤ X ⋙
+  · change IsIso ((MorphismProperty.Over.forget (AlgebraicGeometry.finiteEtale : MorphismProperty Scheme.{u}) ⊤ X ⋙
       CategoryTheory.Over.forget X).map (F.preimageIso Ψ).hom)
     infer_instance
   · exact (key (F.preimageIso Ψ).hom).trans
       (congrArg (fun k : pullback p y ⟶ pullback q y ↦ k ≫ pullback.fst q y) hmap)
   · intro φ' hφ' hcompat
     let Φ' : Pobj ⟶ Qobj := MorphismProperty.Over.homMk φ' hφ'
-    have hΦ' : (finiteEtaleBaseChange y).map Φ' =
-        (finiteEtaleBaseChange y).map (F.preimageIso Ψ).hom :=
-      finiteEtaleOver_hom_ext y
+    have hΦ' : (AlgebraicGeometry.finiteEtaleBaseChange y).map Φ' =
+        (AlgebraicGeometry.finiteEtaleBaseChange y).map (F.preimageIso Ψ).hom :=
+      AlgebraicGeometry.finiteEtaleOver_hom_ext y
         (((key Φ').symm.trans hcompat).trans
           (congrArg (fun k : pullback p y ⟶ pullback q y ↦ k ≫ pullback.fst q y) hmap).symm)
     exact congrArg (fun k ↦ k.left) (F.map_injective hΦ')
@@ -157,7 +157,7 @@ theorem isOpenImmersion_isClosedImmersion_of_surjective_baseChange {S P Q P' Q' 
   have hrange : Set.range φ = b '' Set.range φ' := by
     rw [← range_eq_range_of_surjective (a ≫ φ) φ a rfl, h.w, Scheme.Hom.comp_base,
       TopCat.coe_comp, Set.range_comp]
-  have hopen : IsOpenImmersion φ := isOpenImmersion_of_etale_universallyInjective φ
+  have hopen : IsOpenImmersion φ := AlgebraicGeometry.isOpenImmersion_of_etale_universallyInjective φ
   exact ⟨hopen, IsClosedImmersion.of_isPreimmersion φ (hrange ▸ hb _ hcl)⟩
 
 end Stacks.Etale
@@ -168,13 +168,13 @@ namespace AlgebraicGeometry.DescentDatum
 
 open CategoryTheory CategoryTheory.Limits
 
-variable {S X : Scheme.{u}} {f : X ⟶ S} {D : DescentDatum f}
+variable {S X : Scheme.{u}} {f : X ⟶ S} {D : Stacks.AlgebraicGeometry.DescentDatum f}
 
-attribute [local implicit_reducible] restrictOpen
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.DescentDatum.restrictOpen
 
 /-- The part of `V ×_S X` lying over an invariant open `W` of `V`, mapped to the fibre product
 of `W` with `X` over `S`. -/
-private def openSourcePart (W : D.over.left.Opens) (hW : D.IsTransitionInvariant W) :
+private def _root_.Stacks.AlgebraicGeometry.DescentDatum.openSourcePart (W : D.over.left.Opens) (hW : D.IsTransitionInvariant W) :
     (pullback.fst (D.over.hom ≫ f) f ⁻¹ᵁ W).toScheme ⟶
       pullback ((D.restrictOpen W hW).over.hom ≫ f) f :=
   pullback.lift (pullback.fst (D.over.hom ≫ f) f ∣_ W)
@@ -187,33 +187,33 @@ private def openSourcePart (W : D.over.left.Opens) (hW : D.IsTransitionInvariant
 
 /-- The part of `V ×_S X` lying over an invariant open factors through the base change of the
 inclusion of that open. -/
-private lemma openSourcePart_comp_homSourceMap (W : D.over.left.Opens)
+private lemma _root_.Stacks.AlgebraicGeometry.DescentDatum.openSourcePart_comp_homSourceMap (W : D.over.left.Opens)
     (hW : D.IsTransitionInvariant W) :
-    openSourcePart W hW ≫ homSourceMap (D.restrictOpenHom W hW) =
+    Stacks.AlgebraicGeometry.DescentDatum.openSourcePart W hW ≫ Stacks.AlgebraicGeometry.DescentDatum.homSourceMap (D.restrictOpenHom W hW) =
       (pullback.fst (D.over.hom ≫ f) f ⁻¹ᵁ W).ι := by
   refine pullback.hom_ext ?_ ?_
-  · rw [Category.assoc, homSourceMap_comp_fst, restrictOpenHom_hom_left, openSourcePart,
+  · rw [Category.assoc, Stacks.AlgebraicGeometry.DescentDatum.homSourceMap_comp_fst, Stacks.AlgebraicGeometry.DescentDatum.restrictOpenHom_hom_left, Stacks.AlgebraicGeometry.DescentDatum.openSourcePart,
       ← Category.assoc, pullback.lift_fst, morphismRestrict_ι]
-  · rw [Category.assoc, pullback.lift_snd, Category.comp_id, openSourcePart, pullback.lift_snd]
+  · rw [Category.assoc, pullback.lift_snd, Category.comp_id, Stacks.AlgebraicGeometry.DescentDatum.openSourcePart, pullback.lift_snd]
 
 /-- If `ρ` restricts on an invariant open `W` to the projection of a scheme `Q` descending the
 restricted datum followed by `c`, then the two legs of the gluing isomorphism followed by `ρ`
 agree on the part of `V ×_S X` lying over `W`. -/
-private lemma homSourceMap_comp_invariant {U : Scheme.{u}} (W : D.over.left.Opens)
+private lemma _root_.Stacks.AlgebraicGeometry.DescentDatum.homSourceMap_comp_invariant {U : Scheme.{u}} (W : D.over.left.Opens)
     (hW : D.IsTransitionInvariant W) (Q : (D.restrictOpen W hW).Descended) (c : Q.base.left ⟶ U)
     (ρ : D.over.left ⟶ U) (hρ : W.ι ≫ ρ = Q.proj ≫ c) :
-    homSourceMap (D.restrictOpenHom W hW) ≫
+    Stacks.AlgebraicGeometry.DescentDatum.homSourceMap (D.restrictOpenHom W hW) ≫
         D.transitionPullbackIso.hom ≫ pullback.snd f (D.over.hom ≫ f) ≫ ρ =
-      homSourceMap (D.restrictOpenHom W hW) ≫ pullback.fst (D.over.hom ≫ f) f ≫ ρ := by
-  rw [← Category.assoc, transitionPullbackIso_naturality, Category.assoc,
-    homTargetMap_comp_snd_assoc, homSourceMap_comp_fst_assoc, restrictOpenHom_hom_left, hρ,
+      Stacks.AlgebraicGeometry.DescentDatum.homSourceMap (D.restrictOpenHom W hW) ≫ pullback.fst (D.over.hom ≫ f) f ≫ ρ := by
+  rw [← Category.assoc, Stacks.AlgebraicGeometry.DescentDatum.transitionPullbackIso_naturality, Category.assoc,
+    Stacks.AlgebraicGeometry.DescentDatum.homTargetMap_comp_snd_assoc, Stacks.AlgebraicGeometry.DescentDatum.homSourceMap_comp_fst_assoc, Stacks.AlgebraicGeometry.DescentDatum.restrictOpenHom_hom_left, hρ,
     reassoc_of% Q.proj_invariant]
 
 /-- **A morphism out of `V` which is a descended projection on each member of a cover of `V` by
 invariant opens equalises the two legs of the gluing isomorphism.** Here `ρ` restricted to the
 `i`-th member `W i` is the projection of a scheme `Q i` descending the restricted datum followed by
 an arbitrary morphism `c i` to `U`. -/
-theorem proj_invariant_of_isOpenCover {U : Scheme.{u}} {ι : Type u}
+theorem _root_.Stacks.AlgebraicGeometry.DescentDatum.proj_invariant_of_isOpenCover {U : Scheme.{u}} {ι : Type u}
     {W : ι → D.over.left.Opens} (hcov : TopologicalSpace.IsOpenCover W)
     (hinv : ∀ i, D.IsTransitionInvariant (W i))
     (Q : ∀ i, (D.restrictOpen (W i) (hinv i)).Descended) (c : ∀ i, (Q i).base.left ⟶ U)
@@ -228,15 +228,15 @@ theorem proj_invariant_of_isOpenCover {U : Scheme.{u}} {ι : Type u}
     _ _ fun (i : ι) ↦ ?_
   change (pullback.fst (D.over.hom ≫ f) f ⁻¹ᵁ W i).ι ≫ _ =
     (pullback.fst (D.over.hom ≫ f) f ⁻¹ᵁ W i).ι ≫ _
-  rw [← openSourcePart_comp_homSourceMap (W i) (hinv i), Category.assoc, Category.assoc,
-    homSourceMap_comp_invariant (W i) (hinv i) (Q i) (c i) ρ (hρ i)]
+  rw [← Stacks.AlgebraicGeometry.DescentDatum.openSourcePart_comp_homSourceMap (W i) (hinv i), Category.assoc, Category.assoc,
+    Stacks.AlgebraicGeometry.DescentDatum.homSourceMap_comp_invariant (W i) (hinv i) (Q i) (c i) ρ (hρ i)]
 
 /-- **The descended scheme of a cover of `V` by invariant opens.** Given a cover of `V` by
 invariant opens, a scheme descending the restriction of the datum to each member, a scheme `U`
 over `S` receiving all of them, and a morphism `ρ : V ⟶ U` which exhibits `V` as `U ×_S X` and
 restricts on each member to the projection of that member followed by the morphism to `U`, the
 datum is descended by `U`. -/
-def descendedOfIsOpenCover {U : Over S} {ι : Type u} {W : ι → D.over.left.Opens}
+def _root_.Stacks.AlgebraicGeometry.DescentDatum.descendedOfIsOpenCover {U : Over S} {ι : Type u} {W : ι → D.over.left.Opens}
     (hcov : TopologicalSpace.IsOpenCover W) (hinv : ∀ i, D.IsTransitionInvariant (W i))
     (Q : ∀ i, (D.restrictOpen (W i) (hinv i)).Descended) (c : ∀ i, (Q i).base.left ⟶ U.left)
     (ρ : D.over.left ⟶ U.left) (hsq : IsPullback D.over.hom ρ f U.hom)
@@ -244,7 +244,7 @@ def descendedOfIsOpenCover {U : Over S} {ι : Type u} {W : ι → D.over.left.Op
   base := U
   proj := ρ
   isPullback := hsq
-  proj_invariant := proj_invariant_of_isOpenCover hcov hinv Q c ρ hρ
+  proj_invariant := Stacks.AlgebraicGeometry.DescentDatum.proj_invariant_of_isOpenCover hcov hinv Q c ρ hρ
 
 end AlgebraicGeometry.DescentDatum
 

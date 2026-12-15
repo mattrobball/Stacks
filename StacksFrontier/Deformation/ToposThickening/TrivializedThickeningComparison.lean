@@ -53,7 +53,7 @@ given by functoriality of `Ext` in `κ`. This is the commutative square of Stack
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe e v u w v' u' w' vv uu ww
@@ -128,7 +128,7 @@ section OneSite
 variable {D : Type u'} [Category.{v'} D]
 
 /-- The ringed topos carried by a sheaf of commutative rings on a fixed site. -/
-abbrev ringedToposOn (K : GrothendieckTopology D) (O : Sheaf K CommRingCat.{w'}) :
+abbrev _root_.Stacks.Deformation.ToposThickening.ringedToposOn (K : GrothendieckTopology D) (O : Sheaf K CommRingCat.{w'}) :
     RingedSite.{u', v', w'} where
   C := D
   J := K
@@ -142,15 +142,15 @@ variable {X : RingedSite.{u, v, w}} {K : GrothendieckTopology D}
 
 /-- A morphism of ringed topoi onto the ringed topos carried by a sheaf of commutative rings on
 a fixed site, assembled from a morphism of topoi and a map of structure sheaves. -/
-abbrev homOn (ι : MorphismOfTopoi X.Topos (Sheaf K (Type w')))
+abbrev _root_.Stacks.Deformation.ToposThickening.homOn (ι : Stacks.MorphismOfTopoi X.Topos (Sheaf K (Type w')))
     {O : Sheaf K CommRingCat.{w'}} (s : O ⟶ (pushforwardCommRingFunctor ι).obj X.O) :
-    RingedToposHom X (ringedToposOn K O) where
+    RingedToposHom X (Stacks.Deformation.ToposThickening.ringedToposOn K O) where
   toToposHom := ι
   fSharp := s
 
 /-- The structure map of a thickening presented on a fixed site, read as a map of the underlying
 sheaves of rings. -/
-noncomputable abbrev structureRingHom {ι : MorphismOfTopoi X.Topos (Sheaf K (Type w'))}
+noncomputable abbrev _root_.Stacks.Deformation.ToposThickening.structureRingHom {ι : Stacks.MorphismOfTopoi X.Topos (Sheaf K (Type w'))}
     {O : Sheaf K CommRingCat.{w'}} (s : O ⟶ (pushforwardCommRingFunctor ι).obj X.O) :
     Stacks.SheafOfModules.Tensor.ringSheaf O ⟶
       Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor ι).obj X.O) :=
@@ -158,98 +158,98 @@ noncomputable abbrev structureRingHom {ι : MorphismOfTopoi X.Topos (Sheaf K (Ty
 
 section Comparison
 
-variable {ι : MorphismOfTopoi X.Topos (Sheaf K (Type w'))} {O₁ O₂ : Sheaf K CommRingCat.{w'}}
+variable {ι : Stacks.MorphismOfTopoi X.Topos (Sheaf K (Type w'))} {O₁ O₂ : Sheaf K CommRingCat.{w'}}
   (s₁ : O₁ ⟶ (pushforwardCommRingFunctor ι).obj X.O)
   (s₂ : O₂ ⟶ (pushforwardCommRingFunctor ι).obj X.O)
 
 /-- A morphism of thickenings over the base, read as a map of the underlying sheaves of rings. -/
-noncomputable abbrev morphismRingHom (h : O₂ ⟶ O₁) :
+noncomputable abbrev _root_.Stacks.Deformation.ToposThickening.morphismRingHom (h : O₂ ⟶ O₁) :
     Stacks.SheafOfModules.Tensor.ringSheaf O₂ ⟶ Stacks.SheafOfModules.Tensor.ringSheaf O₁ :=
   (sheafCompose K (forget₂ CommRingCat.{w'} RingCat.{w'})).map h
 
 /-- The two presentations of a module on the base agree: reading an `O`-module as an
 `O'₂`-module along the structure map of the second thickening is reading it as an `O'₁`-module
 and then as an `O'₂`-module along `h^♯`. -/
-noncomputable def presentationCompIso (h : O₂ ⟶ O₁) (hh : h ≫ s₁ = s₂)
+noncomputable def _root_.Stacks.Deformation.ToposThickening.presentationCompIso (h : O₂ ⟶ O₁) (hh : h ≫ s₁ = s₂)
     (M : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor ι).obj X.O))) :
-    (SheafOfModules.restrictScalars (structureRingHom s₂)).obj M ≅
-      (SheafOfModules.restrictScalars (morphismRingHom h)).obj
-        ((SheafOfModules.restrictScalars (structureRingHom s₁)).obj M) :=
+    (SheafOfModules.restrictScalars (Stacks.Deformation.ToposThickening.structureRingHom s₂)).obj M ≅
+      (SheafOfModules.restrictScalars (Stacks.Deformation.ToposThickening.morphismRingHom h)).obj
+        ((SheafOfModules.restrictScalars (Stacks.Deformation.ToposThickening.structureRingHom s₁)).obj M) :=
   Stacks.SheafOfModules.restrictScalarsCompIso _ _ _
     ((congrArg (sheafCompose K (forget₂ CommRingCat.{w'} RingCat.{w'})).map hh).symm.trans
       ((sheafCompose K (forget₂ CommRingCat.{w'} RingCat.{w'})).map_comp h s₁)) M
 
-variable (hi₁ : FirstOrderThickening (homOn ι s₁)) (hi₂ : FirstOrderThickening (homOn ι s₂))
-  (π₁ : Trivialization (homOn ι s₁)) (π₂ : Trivialization (homOn ι s₂))
+variable (hi₁ : Stacks.Deformation.ToposThickening.FirstOrderThickening (Stacks.Deformation.ToposThickening.homOn ι s₁)) (hi₂ : Stacks.Deformation.ToposThickening.FirstOrderThickening (Stacks.Deformation.ToposThickening.homOn ι s₂))
+  (π₁ : Stacks.Deformation.ToposThickening.Trivialization (Stacks.Deformation.ToposThickening.homOn ι s₁)) (π₂ : Stacks.Deformation.ToposThickening.Trivialization (Stacks.Deformation.ToposThickening.homOn ι s₂))
 
 /-- Reading an `O'₁`-module as an `O`-module along the splitting supplied by the trivialization
 of the first thickening is reading it as an `O'₂`-module along `h^♯` and then as an `O`-module
 along the splitting supplied by the trivialization of the second, when the two trivializations
 are compatible with `h`. -/
-noncomputable def splittingCompIso (h : O₂ ⟶ O₁)
-    (hπ : splittingRingHom (homOn ι s₁) hi₁ π₁ =
-      splittingRingHom (homOn ι s₂) hi₂ π₂ ≫ morphismRingHom h)
+noncomputable def _root_.Stacks.Deformation.ToposThickening.splittingCompIso (h : O₂ ⟶ O₁)
+    (hπ : Stacks.Deformation.ToposThickening.splittingRingHom (Stacks.Deformation.ToposThickening.homOn ι s₁) hi₁ π₁ =
+      Stacks.Deformation.ToposThickening.splittingRingHom (Stacks.Deformation.ToposThickening.homOn ι s₂) hi₂ π₂ ≫ Stacks.Deformation.ToposThickening.morphismRingHom h)
     (N : SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf O₁)) :
-    (splitRestriction (homOn ι s₂) hi₂ π₂).obj
-        ((SheafOfModules.restrictScalars (morphismRingHom h)).obj N) ≅
-      (splitRestriction (homOn ι s₁) hi₁ π₁).obj N :=
+    (Stacks.Deformation.ToposThickening.splitRestriction (Stacks.Deformation.ToposThickening.homOn ι s₂) hi₂ π₂).obj
+        ((SheafOfModules.restrictScalars (Stacks.Deformation.ToposThickening.morphismRingHom h)).obj N) ≅
+      (Stacks.Deformation.ToposThickening.splitRestriction (Stacks.Deformation.ToposThickening.homOn ι s₁) hi₁ π₁).obj N :=
   (Stacks.SheafOfModules.restrictScalarsCompIso _ _ _ hπ N).symm
 
 /-- The comparison of the splittings is natural in the `O'₁`-module. -/
 @[reassoc]
-theorem splittingCompIso_naturality (h : O₂ ⟶ O₁)
-    (hπ : splittingRingHom (homOn ι s₁) hi₁ π₁ =
-      splittingRingHom (homOn ι s₂) hi₂ π₂ ≫ morphismRingHom h)
+theorem _root_.Stacks.Deformation.ToposThickening.splittingCompIso_naturality (h : O₂ ⟶ O₁)
+    (hπ : Stacks.Deformation.ToposThickening.splittingRingHom (Stacks.Deformation.ToposThickening.homOn ι s₁) hi₁ π₁ =
+      Stacks.Deformation.ToposThickening.splittingRingHom (Stacks.Deformation.ToposThickening.homOn ι s₂) hi₂ π₂ ≫ Stacks.Deformation.ToposThickening.morphismRingHom h)
     {N N' : SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf O₁)} (ψ : N ⟶ N') :
-    (splitRestriction (homOn ι s₂) hi₂ π₂).map
-          ((SheafOfModules.restrictScalars (morphismRingHom h)).map ψ) ≫
-        (splittingCompIso s₁ s₂ hi₁ hi₂ π₁ π₂ h hπ N').hom =
-      (splittingCompIso s₁ s₂ hi₁ hi₂ π₁ π₂ h hπ N).hom ≫
-        (splitRestriction (homOn ι s₁) hi₁ π₁).map ψ := rfl
+    (Stacks.Deformation.ToposThickening.splitRestriction (Stacks.Deformation.ToposThickening.homOn ι s₂) hi₂ π₂).map
+          ((SheafOfModules.restrictScalars (Stacks.Deformation.ToposThickening.morphismRingHom h)).map ψ) ≫
+        (Stacks.Deformation.ToposThickening.splittingCompIso s₁ s₂ hi₁ hi₂ π₁ π₂ h hπ N').hom =
+      (Stacks.Deformation.ToposThickening.splittingCompIso s₁ s₂ hi₁ hi₂ π₁ π₂ h hπ N).hom ≫
+        (Stacks.Deformation.ToposThickening.splitRestriction (Stacks.Deformation.ToposThickening.homOn ι s₁) hi₁ π₁).map ψ := rfl
 
 /-- Identifying a module on the base with its double restriction of scalars is natural. -/
 @[reassoc]
-theorem splitRestrictionRestrictScalarsIso_naturality
+theorem _root_.Stacks.Deformation.ToposThickening.splitRestrictionRestrictScalarsIso_naturality
     {O : Sheaf K CommRingCat.{w'}} (s : O ⟶ (pushforwardCommRingFunctor ι).obj X.O)
-    (hi : FirstOrderThickening (homOn ι s)) (π : Trivialization (homOn ι s))
+    (hi : Stacks.Deformation.ToposThickening.FirstOrderThickening (Stacks.Deformation.ToposThickening.homOn ι s)) (π : Stacks.Deformation.ToposThickening.Trivialization (Stacks.Deformation.ToposThickening.homOn ι s))
     {M M' : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor ι).obj X.O))}
     (ψ : M ⟶ M') :
-    (splitRestriction (homOn ι s) hi π).map
-          ((SheafOfModules.restrictScalars (structureRingHom s)).map ψ) ≫
-        (splitRestrictionRestrictScalarsIso (homOn ι s) hi π M').hom =
-      (splitRestrictionRestrictScalarsIso (homOn ι s) hi π M).hom ≫ ψ := rfl
+    (Stacks.Deformation.ToposThickening.splitRestriction (Stacks.Deformation.ToposThickening.homOn ι s) hi π).map
+          ((SheafOfModules.restrictScalars (Stacks.Deformation.ToposThickening.structureRingHom s)).map ψ) ≫
+        (Stacks.Deformation.ToposThickening.splitRestrictionRestrictScalarsIso (Stacks.Deformation.ToposThickening.homOn ι s) hi π M').hom =
+      (Stacks.Deformation.ToposThickening.splitRestrictionRestrictScalarsIso (Stacks.Deformation.ToposThickening.homOn ι s) hi π M).hom ≫ ψ := rfl
 
 /-- The comparison of the two presentations of a module on the base, read along the splitting of
 the second trivialization and then compared with the splitting of the first, is the comparison of
 the two double restrictions. -/
 @[reassoc]
-theorem splitRestriction_presentationCompIso (h : O₂ ⟶ O₁) (hh : h ≫ s₁ = s₂)
-    (hπ : splittingRingHom (homOn ι s₁) hi₁ π₁ =
-      splittingRingHom (homOn ι s₂) hi₂ π₂ ≫ morphismRingHom h)
+theorem _root_.Stacks.Deformation.ToposThickening.splitRestriction_presentationCompIso (h : O₂ ⟶ O₁) (hh : h ≫ s₁ = s₂)
+    (hπ : Stacks.Deformation.ToposThickening.splittingRingHom (Stacks.Deformation.ToposThickening.homOn ι s₁) hi₁ π₁ =
+      Stacks.Deformation.ToposThickening.splittingRingHom (Stacks.Deformation.ToposThickening.homOn ι s₂) hi₂ π₂ ≫ Stacks.Deformation.ToposThickening.morphismRingHom h)
     (M : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor ι).obj X.O))) :
-    (splitRestriction (homOn ι s₂) hi₂ π₂).map (presentationCompIso s₁ s₂ h hh M).hom ≫
-        (splittingCompIso s₁ s₂ hi₁ hi₂ π₁ π₂ h hπ
-          ((SheafOfModules.restrictScalars (structureRingHom s₁)).obj M)).hom =
-      (splitRestrictionRestrictScalarsIso (homOn ι s₂) hi₂ π₂ M).hom ≫
-        (splitRestrictionRestrictScalarsIso (homOn ι s₁) hi₁ π₁ M).inv := rfl
+    (Stacks.Deformation.ToposThickening.splitRestriction (Stacks.Deformation.ToposThickening.homOn ι s₂) hi₂ π₂).map (Stacks.Deformation.ToposThickening.presentationCompIso s₁ s₂ h hh M).hom ≫
+        (Stacks.Deformation.ToposThickening.splittingCompIso s₁ s₂ hi₁ hi₂ π₁ π₂ h hπ
+          ((SheafOfModules.restrictScalars (Stacks.Deformation.ToposThickening.structureRingHom s₁)).obj M)).hom =
+      (Stacks.Deformation.ToposThickening.splitRestrictionRestrictScalarsIso (Stacks.Deformation.ToposThickening.homOn ι s₂) hi₂ π₂ M).hom ≫
+        (Stacks.Deformation.ToposThickening.splitRestrictionRestrictScalarsIso (Stacks.Deformation.ToposThickening.homOn ι s₁) hi₁ π₁ M).inv := rfl
 
 /-- The comparison of the two presentations, read along the splitting of the second
 trivialization and then identified with the module on the base through the first trivialization,
 is the identification through the second trivialization. -/
 @[reassoc]
-theorem splitRestriction_presentationCompIso_comp (h : O₂ ⟶ O₁) (hh : h ≫ s₁ = s₂)
-    (hπ : splittingRingHom (homOn ι s₁) hi₁ π₁ =
-      splittingRingHom (homOn ι s₂) hi₂ π₂ ≫ morphismRingHom h)
+theorem _root_.Stacks.Deformation.ToposThickening.splitRestriction_presentationCompIso_comp (h : O₂ ⟶ O₁) (hh : h ≫ s₁ = s₂)
+    (hπ : Stacks.Deformation.ToposThickening.splittingRingHom (Stacks.Deformation.ToposThickening.homOn ι s₁) hi₁ π₁ =
+      Stacks.Deformation.ToposThickening.splittingRingHom (Stacks.Deformation.ToposThickening.homOn ι s₂) hi₂ π₂ ≫ Stacks.Deformation.ToposThickening.morphismRingHom h)
     (M : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor ι).obj X.O))) :
-    (splitRestriction (homOn ι s₂) hi₂ π₂).map (presentationCompIso s₁ s₂ h hh M).hom ≫
-        (splittingCompIso s₁ s₂ hi₁ hi₂ π₁ π₂ h hπ
-            ((SheafOfModules.restrictScalars (structureRingHom s₁)).obj M)).hom ≫
-          (splitRestrictionRestrictScalarsIso (homOn ι s₁) hi₁ π₁ M).hom =
-      (splitRestrictionRestrictScalarsIso (homOn ι s₂) hi₂ π₂ M).hom := rfl
+    (Stacks.Deformation.ToposThickening.splitRestriction (Stacks.Deformation.ToposThickening.homOn ι s₂) hi₂ π₂).map (Stacks.Deformation.ToposThickening.presentationCompIso s₁ s₂ h hh M).hom ≫
+        (Stacks.Deformation.ToposThickening.splittingCompIso s₁ s₂ hi₁ hi₂ π₁ π₂ h hπ
+            ((SheafOfModules.restrictScalars (Stacks.Deformation.ToposThickening.structureRingHom s₁)).obj M)).hom ≫
+          (Stacks.Deformation.ToposThickening.splitRestrictionRestrictScalarsIso (Stacks.Deformation.ToposThickening.homOn ι s₁) hi₁ π₁ M).hom =
+      (Stacks.Deformation.ToposThickening.splitRestrictionRestrictScalarsIso (Stacks.Deformation.ToposThickening.homOn ι s₂) hi₂ π₂ M).hom := rfl
 
 section Classes
 
@@ -263,36 +263,36 @@ the first, inducing `κ : K₂ ⟶ K₁` on the kernels and the identity on `F`,
 functoriality of `Ext` in `κ`. -/
 @[stacks 08MK "the commutative square: the extension class of the image extension is the image
 of the extension class under functoriality of `Ext` in the map of kernel modules"]
-theorem underlyingExtensionClass_eq_comp_mk₀
+theorem _root_.Stacks.Deformation.ToposThickening.underlyingExtensionClass_eq_comp_mk₀
     [HasExt.{e} (SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor ι).obj X.O)))]
     (h : O₂ ⟶ O₁) (hh : h ≫ s₁ = s₂)
-    (hπ : splittingRingHom (homOn ι s₁) hi₁ π₁ =
-      splittingRingHom (homOn ι s₂) hi₂ π₂ ≫ morphismRingHom h)
+    (hπ : Stacks.Deformation.ToposThickening.splittingRingHom (Stacks.Deformation.ToposThickening.homOn ι s₁) hi₁ π₁ =
+      Stacks.Deformation.ToposThickening.splittingRingHom (Stacks.Deformation.ToposThickening.homOn ι s₂) hi₂ π₂ ≫ Stacks.Deformation.ToposThickening.morphismRingHom h)
     (F K₁ K₂ : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor ι).obj X.O)))
     (κ : K₂ ⟶ K₁)
-    (E₂ : Abelian.YonedaExtension
-      ((SheafOfModules.restrictScalars (structureRingHom s₂)).obj F)
-      ((SheafOfModules.restrictScalars (structureRingHom s₂)).obj K₂) 0)
-    (E₁ : Abelian.YonedaExtension
-      ((SheafOfModules.restrictScalars (structureRingHom s₁)).obj F)
-      ((SheafOfModules.restrictScalars (structureRingHom s₁)).obj K₁) 0)
+    (E₂ : Stacks.CategoryTheory.Abelian.YonedaExtension
+      ((SheafOfModules.restrictScalars (Stacks.Deformation.ToposThickening.structureRingHom s₂)).obj F)
+      ((SheafOfModules.restrictScalars (Stacks.Deformation.ToposThickening.structureRingHom s₂)).obj K₂) 0)
+    (E₁ : Stacks.CategoryTheory.Abelian.YonedaExtension
+      ((SheafOfModules.restrictScalars (Stacks.Deformation.ToposThickening.structureRingHom s₁)).obj F)
+      ((SheafOfModules.restrictScalars (Stacks.Deformation.ToposThickening.structureRingHom s₁)).obj K₁) 0)
     (φ : E₂.Z.left ⟶
-      (SheafOfModules.restrictScalars (morphismRingHom h)).obj E₁.Z.left)
-    (hφf : E₂.f ≫ φ = (SheafOfModules.restrictScalars (structureRingHom s₂)).map κ ≫
-      (presentationCompIso s₁ s₂ h hh K₁).hom ≫
-        (SheafOfModules.restrictScalars (morphismRingHom h)).map E₁.f)
-    (hφg : φ ≫ (SheafOfModules.restrictScalars (morphismRingHom h)).map E₁.g =
-      E₂.g ≫ (presentationCompIso s₁ s₂ h hh F).hom) :
-    underlyingExtensionClass (homOn ι s₁) hi₁ π₁ F K₁ E₁ =
-      (underlyingExtensionClass (homOn ι s₂) hi₂ π₂ F K₂ E₂).comp
+      (SheafOfModules.restrictScalars (Stacks.Deformation.ToposThickening.morphismRingHom h)).obj E₁.Z.left)
+    (hφf : E₂.f ≫ φ = (SheafOfModules.restrictScalars (Stacks.Deformation.ToposThickening.structureRingHom s₂)).map κ ≫
+      (Stacks.Deformation.ToposThickening.presentationCompIso s₁ s₂ h hh K₁).hom ≫
+        (SheafOfModules.restrictScalars (Stacks.Deformation.ToposThickening.morphismRingHom h)).map E₁.f)
+    (hφg : φ ≫ (SheafOfModules.restrictScalars (Stacks.Deformation.ToposThickening.morphismRingHom h)).map E₁.g =
+      E₂.g ≫ (Stacks.Deformation.ToposThickening.presentationCompIso s₁ s₂ h hh F).hom) :
+    Stacks.Deformation.ToposThickening.underlyingExtensionClass (Stacks.Deformation.ToposThickening.homOn ι s₁) hi₁ π₁ F K₁ E₁ =
+      (Stacks.Deformation.ToposThickening.underlyingExtensionClass (Stacks.Deformation.ToposThickening.homOn ι s₂) hi₂ π₂ F K₂ E₂).comp
         (Abelian.Ext.mk₀ κ) (add_zero 1) := by
-  let Ψ : splitExtension (homOn ι s₂) hi₂ π₂ F K₂ E₂ ⟶
-      splitExtension (homOn ι s₁) hi₁ π₁ F K₁ E₁ :=
+  let Ψ : Stacks.Deformation.ToposThickening.splitExtension (Stacks.Deformation.ToposThickening.homOn ι s₂) hi₂ π₂ F K₂ E₂ ⟶
+      Stacks.Deformation.ToposThickening.splitExtension (Stacks.Deformation.ToposThickening.homOn ι s₁) hi₁ π₁ F K₁ E₁ :=
     { τ₁ := κ
-      τ₂ := (splitRestriction (homOn ι s₂) hi₂ π₂).map φ ≫
-        (splittingCompIso s₁ s₂ hi₁ hi₂ π₁ π₂ h hπ E₁.Z.left).hom
+      τ₂ := (Stacks.Deformation.ToposThickening.splitRestriction (Stacks.Deformation.ToposThickening.homOn ι s₂) hi₂ π₂).map φ ≫
+        (Stacks.Deformation.ToposThickening.splittingCompIso s₁ s₂ hi₁ hi₂ π₁ π₂ h hπ E₁.Z.left).hom
       τ₃ := 𝟙 F
       comm₁₂ := by
         apply SheafOfModules.hom_ext
@@ -307,8 +307,8 @@ theorem underlyingExtensionClass_eq_comp_mk₀
         ext x
         exact congrArg (fun q ↦ (q.val.app U).hom x) hφg }
   have hnat := ShortComplex.ShortExact.extClass_naturality
-    (splitExtension_shortExact (homOn ι s₂) hi₂ π₂ F K₂ E₂)
-    (splitExtension_shortExact (homOn ι s₁) hi₁ π₁ F K₁ E₁) Ψ
+    (Stacks.Deformation.ToposThickening.splitExtension_shortExact (Stacks.Deformation.ToposThickening.homOn ι s₂) hi₂ π₂ F K₂ E₂)
+    (Stacks.Deformation.ToposThickening.splitExtension_shortExact (Stacks.Deformation.ToposThickening.homOn ι s₁) hi₁ π₁ F K₁ E₁) Ψ
   simp only [Ψ] at hnat
   exact (Abelian.Ext.mk₀_id_comp _).symm.trans hnat.symm
 

@@ -47,25 +47,28 @@ section `m ↦ 1 ⊗ m`, in terms of which the comparison is characterized on gl
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.tilde
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.tilde
 
 open Stacks.AssociatedSheaf
 
 /-- Tensor sheafification on `Spec R` along `R → Γ(Spec R, 𝒪)`, read as a functor into
 `(Spec R).Modules`. -/
 abbrev associatedSheafFunctorSpec (R : CommRingCat.{u}) :
-    ModuleCat.{u} R ⥤ (Spec R).Modules :=
-  associatedSheafFunctor (Spec R).toRingedSpace (Scheme.ΓSpecIso R).inv.hom
+    ModuleCat.{u} R ⥤ (AlgebraicGeometry.Spec R).Modules :=
+  associatedSheafFunctor (AlgebraicGeometry.Spec R).toRingedSpace (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom
 
 /-- The canonical comparison between the affine associated-sheaf construction `M ↦ M̃` on
 `Spec R` and tensor sheafification along `R → Γ(Spec R, 𝒪)`, natural in the module. -/
 def associatedSheafNatIso (R : CommRingCat.{u}) :
-    tilde.functor R ≅ associatedSheafFunctorSpec R :=
-  (tilde.adjunction (R := R)).leftAdjointUniq
-    (associatedSheafAdjunction (Spec R).toRingedSpace (Scheme.ΓSpecIso R).inv.hom)
+    AlgebraicGeometry.tilde.functor R ≅ associatedSheafFunctorSpec R :=
+  (AlgebraicGeometry.tilde.adjunction (R := R)).leftAdjointUniq
+    (associatedSheafAdjunction (AlgebraicGeometry.Spec R).toRingedSpace (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom)
 
 end AlgebraicGeometry.tilde
+end Stacks

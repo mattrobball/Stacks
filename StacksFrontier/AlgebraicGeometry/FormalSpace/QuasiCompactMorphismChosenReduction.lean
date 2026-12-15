@@ -76,15 +76,17 @@ which is the shape `AlgebraicGeometry.FormalSpace.IsQuasiCompactOnReductions` qu
 * [Stacks Project, Tag 0AJC](https://stacks.math.columbia.edu/tag/0AJC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The morphism of the chosen reductions -/
 
@@ -189,3 +191,4 @@ theorem IsQuasiCompactOnSchemeBaseChanges.isQuasiCompactULift_chosenReductionMap
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

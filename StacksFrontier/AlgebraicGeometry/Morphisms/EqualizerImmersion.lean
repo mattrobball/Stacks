@@ -37,27 +37,29 @@ in the same way, from Mathlib's instance that a diagonal is an immersion.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {X Y : Over S} (a b : X ⟶ Y)
+variable {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (a b : X ⟶ Y)
 
 /-- The equalizer of two morphisms `a b : X ⟶ Y` of schemes over `S` is an immersion into `X`:
 it is a base change of the diagonal of `Y ⟶ S`, which is an immersion. -/
 @[stacks 01KM "the equalizer of a and b is an immersion, i.e. a locally closed subscheme of X"]
-theorem isImmersion_equalizer_ι_left : IsImmersion (equalizer.ι a b).left := by
+theorem isImmersion_equalizer_ι_left : AlgebraicGeometry.IsImmersion (equalizer.ι a b).left := by
   refine MorphismProperty.of_isPullback
     ((Limits.isPullback_equalizer_prod a b).map (Over.forget _)).flip ?_
   have e : (prod.lift (𝟙 Y) (𝟙 Y)).left ≫ (Over.prodLeftIsoPullback Y Y).hom =
       pullback.diagonal Y.hom := by
     ext1 <;> simp [← Over.comp_left]
-  have : IsImmersion ((prod.lift (𝟙 Y) (𝟙 Y)).left ≫ (Over.prodLeftIsoPullback Y Y).hom) := by
+  have : AlgebraicGeometry.IsImmersion ((prod.lift (𝟙 Y) (𝟙 Y)).left ≫ (Over.prodLeftIsoPullback Y Y).hom) := by
     rw [e]
     infer_instance
-  exact (IsImmersion.comp_iff _ (Over.prodLeftIsoPullback Y Y).hom).mp this
+  exact (AlgebraicGeometry.IsImmersion.comp_iff _ (Over.prodLeftIsoPullback Y Y).hom).mp this
 
 /-- The morphisms `a` and `b` agree on their equalizer. -/
 theorem equalizer_ι_left_comp_eq :
@@ -68,7 +70,7 @@ theorem equalizer_ι_left_comp_eq :
 the equalizer of `a` and `b`. In particular the equalizer contains every locally closed
 subscheme of `X` on which `a` and `b` agree. -/
 @[stacks 01KM "maximality: every morphism on which a and b agree factors through the equalizer"]
-theorem existsUnique_comp_equalizer_ι_left {W : Scheme.{u}} (j : W ⟶ X.left)
+theorem existsUnique_comp_equalizer_ι_left {W : AlgebraicGeometry.Scheme.{u}} (j : W ⟶ X.left)
     (h : j ≫ a.left = j ≫ b.left) :
     ∃! l : W ⟶ (equalizer a b).left, l ≫ (equalizer.ι a b).left = j := by
   let j' : Over.mk (j ≫ X.hom) ⟶ X := Over.homMk j
@@ -88,13 +90,14 @@ uniquely. Moreover `Z` is a closed subscheme if `Y` is separated over `S`. The s
 equalizer of `a` and `b`. -/
 @[stacks 01KM "full statement: the largest locally closed Z with a = b on Z, closed if Y separated"]
 theorem exists_largest_isImmersion_eq :
-    ∃ (Z : Scheme.{u}) (ι : Z ⟶ X.left), IsImmersion ι ∧ ι ≫ a.left = ι ≫ b.left ∧
-      (∀ (W : Scheme.{u}) (j : W ⟶ X.left), IsImmersion j → j ≫ a.left = j ≫ b.left →
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (ι : Z ⟶ X.left), AlgebraicGeometry.IsImmersion ι ∧ ι ≫ a.left = ι ≫ b.left ∧
+      (∀ (W : AlgebraicGeometry.Scheme.{u}) (j : W ⟶ X.left), AlgebraicGeometry.IsImmersion j → j ≫ a.left = j ≫ b.left →
         ∃! l : W ⟶ Z, l ≫ ι = j) ∧
-      (IsSeparated Y.hom → IsClosedImmersion ι) :=
+      (AlgebraicGeometry.IsSeparated Y.hom → AlgebraicGeometry.IsClosedImmersion ι) :=
   ⟨(equalizer a b).left, (equalizer.ι a b).left, isImmersion_equalizer_ι_left a b,
     equalizer_ι_left_comp_eq a b,
     fun _ j _ h ↦ existsUnique_comp_equalizer_ι_left a b j h,
-    fun _ ↦ isClosedImmersion_equalizer_ι_left a b⟩
+    fun _ ↦ AlgebraicGeometry.isClosedImmersion_equalizer_ι_left a b⟩
 
 end AlgebraicGeometry
+end Stacks

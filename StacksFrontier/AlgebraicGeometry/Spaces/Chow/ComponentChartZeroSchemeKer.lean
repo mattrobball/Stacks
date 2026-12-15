@@ -47,9 +47,10 @@ and the ideal sheaf induced by the evaluation ideal of `s` at `V`. Equivalently,
 * [Stacks Project, Tag 0EQL](https://stacks.math.columbia.edu/tag/0EQL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
 
 universe u
 
@@ -283,3 +284,4 @@ theorem cycleCoeffOfClosedSubspace_eq_componentZeroCycleSumCoeff_chart_of_trivia
 end AlgebraicGeometry.Space
 
 end
+end Stacks

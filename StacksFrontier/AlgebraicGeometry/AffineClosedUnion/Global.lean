@@ -296,7 +296,7 @@ theoretically the union of two affine closed subschemes is affine.
 Reducedness is used exactly once, through `Stacks.AffineClosedUnion.ker_inf_ker_eq_bot` (the
 sheaf-level form of [Stacks, Tag 09NW]), to turn the set-theoretic covering into the hypothesis
 `i₁.ker ⊓ i₂.ker = ⊥` of `Stacks.AffineClosedUnion.isAffine_of_inf_eq_bot`. -/
-theorem isAffine_of_isClosedImmersion_union [IsReduced X] (i₁ : Z₁ ⟶ X) (i₂ : Z₂ ⟶ X)
+theorem isAffine_of_isClosedImmersion_union [AlgebraicGeometry.IsReduced X] (i₁ : Z₁ ⟶ X) (i₂ : Z₂ ⟶ X)
     [IsClosedImmersion i₁] [IsClosedImmersion i₂] [IsAffine Z₁] [IsAffine Z₂]
     (hcov : Set.range i₁.base ∪ Set.range i₂.base = Set.univ) : IsAffine X :=
   have := isAffine_ker_subscheme i₁

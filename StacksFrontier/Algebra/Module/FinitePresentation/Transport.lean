@@ -27,16 +27,16 @@ via `g : T → U` is finitely presented.
 
 This complements `Module.finitePresentation_of_compHom`, which descends to the ambient module
 structure instead of to a `Module.compHom` one. -/
-theorem Module.finitePresentation_of_compHom_comp {S T U N : Type*} [CommRing S] [CommRing T]
+theorem _root_.Stacks.Module.finitePresentation_of_compHom_comp {S T U N : Type*} [CommRing S] [CommRing T]
     [CommRing U] [AddCommGroup N] [Module U N] (g : T →+* U) (p : S →+* T)
     (hp : Function.Surjective p)
     (h : @Module.FinitePresentation S N _ _ (Module.compHom N (g.comp p))) :
     @Module.FinitePresentation T N _ _ (Module.compHom N g) := by
   let _ : Module T N := Module.compHom N g
-  exact Module.finitePresentation_of_compHom p hp h
+  exact Stacks.Module.finitePresentation_of_compHom p hp h
 
 /-- Spanning transfers along a surjective ring map when the actions agree through it. -/
-private theorem span_eq_top_of_smul_eq {A B N : Type*} [Ring A] [Ring B] [AddCommGroup N]
+private theorem _root_.Stacks.span_eq_top_of_smul_eq {A B N : Type*} [Ring A] [Ring B] [AddCommGroup N]
     [Module A N] [Module B N] (f : A →+* B) (hf : Function.Surjective f)
     (hsmul : ∀ (a : A) (n : N), a • n = f a • n) {T : Set N} (h : Submodule.span B T = ⊤) :
     Submodule.span A T = ⊤ := by
@@ -53,7 +53,7 @@ private theorem span_eq_top_of_smul_eq {A B N : Type*} [Ring A] [Ring B] [AddCom
 
 /-- The relations of a finite family transport along a ring isomorphism when the actions agree
 through it. -/
-private theorem fg_ker_linearCombination_of_smul_eq {A B N : Type*} [Ring A] [Ring B]
+private theorem _root_.Stacks.fg_ker_linearCombination_of_smul_eq {A B N : Type*} [Ring A] [Ring B]
     [AddCommGroup N] [Module A N] [Module B N] (e : A ≃+* B)
     (hsmul : ∀ (a : A) (n : N), a • n = e a • n) {s : Set N}
     (hker : (LinearMap.ker (Finsupp.linearCombination A (Subtype.val : s → N))).FG) :
@@ -96,7 +96,7 @@ equivalence, so `N'` is finitely presented over `S`. A finite spanning set then 
 `S'` because `e` is surjective (`Submodule.restrictScalars_span`), and the relation module
 transports across the `e`-semilinear equivalence `(s →₀ S) ≃ₛₗ[e] (s →₀ S')` of coordinate
 modules. -/
-theorem finitePresentation_of_ringEquiv
+theorem _root_.Stacks.finitePresentation_of_ringEquiv
     (S S' : Type*) [CommRing S] [CommRing S'] (e : S ≃+* S')
     (N : Type*) [AddCommGroup N] [Module S N]
     (N' : Type*) [AddCommGroup N'] [Module S' N']
@@ -107,18 +107,18 @@ theorem finitePresentation_of_ringEquiv
   have hFP_S : Module.FinitePresentation S N' :=
     .of_equiv (M := N) { φ with map_smul' := hφ }
   obtain ⟨s, hspan, hker⟩ := hFP_S.out
-  refine ⟨s, span_eq_top_of_smul_eq (e.symm : S' →+* S) e.symm.surjective
-    (fun a n => ?_) hspan, fg_ker_linearCombination_of_smul_eq e (fun _ _ => rfl) hker⟩
+  refine ⟨s, Stacks.span_eq_top_of_smul_eq (e.symm : S' →+* S) e.symm.surjective
+    (fun a n => ?_) hspan, Stacks.fg_ker_linearCombination_of_smul_eq e (fun _ _ => rfl) hker⟩
   change a • n = e (e.symm a) • n
   rw [e.apply_symm_apply]
 
 /-- Restriction of scalars along a ring isomorphism preserves finite presentation: if `X` is a
 finitely presented `T`-module and `e : S ≃+* T`, then `X` viewed over `S` via `e` is finitely
 presented. This is `finitePresentation_of_ringEquiv` with the underlying additive group fixed. -/
-theorem fp_transport {S T X : Type*} [CommRing S] [CommRing T]
+theorem _root_.Stacks.fp_transport {S T X : Type*} [CommRing S] [CommRing T]
     [AddCommGroup X] [Module T X] (e : S ≃+* T) [Module.FinitePresentation T X] :
     @Module.FinitePresentation S X _ _ (Module.compHom X (e : S →+* T)) :=
-  @finitePresentation_of_ringEquiv T S _ _ e.symm X _ _ X _
+  @Stacks.finitePresentation_of_ringEquiv T S _ _ e.symm X _ _ X _
     (Module.compHom X (e : S →+* T)) (AddEquiv.refl X)
     (fun t x => by
       change (t • x : X) = e (e.symm t) • x
@@ -126,13 +126,13 @@ theorem fp_transport {S T X : Type*} [CommRing S] [CommRing T]
     inferInstance
 
 /-- Restriction of scalars along a surjective ring hom preserves `Module.Finite`. -/
-theorem finite_restrict {S S' M : Type*} [CommRing S] [CommRing S'] [AddCommGroup M]
+theorem _root_.Stacks.finite_restrict {S S' M : Type*} [CommRing S] [CommRing S'] [AddCommGroup M]
     (β : S' →+* S) (hβ : Function.Surjective β) [Module S M]
     [hfin : Module.Finite S M] :
     @Module.Finite S' M _ _ (Module.compHom M β) := by
   let _ : Module S' M := Module.compHom M β
   obtain ⟨T, hT⟩ := hfin.fg_top
-  exact ⟨T, span_eq_top_of_smul_eq β hβ (fun _ _ => rfl) hT⟩
+  exact ⟨T, Stacks.span_eq_top_of_smul_eq β hβ (fun _ _ => rfl) hT⟩
 
 /-- **Two-out-of-three for finite presentation over a fixed ring.**
 Let `S` be a commutative ring and `0 → N' →[f] N →[g] N'' → 0` a short exact sequence of
@@ -140,7 +140,7 @@ Let `S` be a commutative ring and `0 → N' →[f] N →[g] N'' → 0` a short e
 
 This is part (2) of Stacks 0519: `ker g = range f ≅ N'` is finitely presented and
 `N / ker g ≅ N''` is finitely presented, so `Module.finitePresentation_of_ker` applies to `g`. -/
-theorem fp_two_of_three
+theorem _root_.Stacks.fp_two_of_three
     {S : Type u} [CommRing S]
     {N' N N'' : Type u} [AddCommGroup N'] [Module S N']
     [AddCommGroup N] [Module S N] [AddCommGroup N''] [Module S N'']
@@ -155,7 +155,7 @@ theorem fp_two_of_three
 
 /-- A direct summand of a finitely presented module is finitely presented:
 if `M × M'` is finitely presented over `S`, then `M` is. -/
-theorem Module.FinitePresentation.fst {S : Type*} [CommRing S] {M M' : Type*}
+theorem _root_.Stacks.Module.FinitePresentation.fst {S : Type*} [CommRing S] {M M' : Type*}
     [AddCommGroup M] [Module S M] [AddCommGroup M'] [Module S M']
     [Module.FinitePresentation S (M × M')] : Module.FinitePresentation S M := by
   refine Module.finitePresentation_of_split_exact (LinearMap.inl S M M')
@@ -169,11 +169,11 @@ theorem Module.FinitePresentation.fst {S : Type*} [CommRing S] {M M' : Type*}
 
 /-- A direct summand of a finitely presented module is finitely presented:
 if `M × M'` is finitely presented over `S`, then `M'` is. -/
-theorem Module.FinitePresentation.snd {S : Type*} [CommRing S] {M M' : Type*}
+theorem _root_.Stacks.Module.FinitePresentation.snd {S : Type*} [CommRing S] {M M' : Type*}
     [AddCommGroup M] [Module S M] [AddCommGroup M'] [Module S M']
     [Module.FinitePresentation S (M × M')] : Module.FinitePresentation S M' := by
   have : Module.FinitePresentation S (M' × M) := .of_equiv (LinearEquiv.prodComm S M M')
-  exact Module.FinitePresentation.fst (M := M') (M' := M)
+  exact Stacks.Module.FinitePresentation.fst (M := M') (M' := M)
 
 /-- **Stacks Tag 0564.** Let `P → Q` be a ring map that is
 both *finite* (`Q` is module-finite over `P`) and *finitely presented as an
@@ -186,7 +186,7 @@ Descent: `Q` module-finite over `P` makes `M` finite over `Q`, and the kernel of
 `Q`-finitely generated. Ascent: a map that is finite and finitely presented as an algebra is
 finitely presented as a module, so `Module.FinitePresentation.trans` applies. -/
 @[ega "IV 1.4.7" "necessity"]
-theorem fp_iff_of_finite_fp_algebra
+theorem _root_.Stacks.fp_iff_of_finite_fp_algebra
     (P Q : Type*) [CommRing P] [CommRing Q] [Algebra P Q]
     (M : Type*) [AddCommGroup M] [Module P M] [Module Q M] [IsScalarTower P Q M]
     (hfin : Module.Finite P Q) (hfp : Algebra.FinitePresentation P Q) :

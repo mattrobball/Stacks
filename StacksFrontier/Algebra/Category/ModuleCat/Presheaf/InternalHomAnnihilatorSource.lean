@@ -39,6 +39,7 @@ sections that hypothesis is automatic, since an ideal is stable under restrictio
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -61,3 +62,4 @@ theorem smulHom_eq_zero_of_source (U : C) (f : (Oforget O).obj (op U))
   rw [← map_smul, h V x, map_zero]
 
 end
+end Stacks

@@ -151,8 +151,8 @@ variable {k : Type u} [Field k] {X Y Z : Scheme.{u}} (sX : X ⟶ (fieldChowSitua
 /-- The inverse image `X ×_Y Z` of `Z` restricted to `X ×_Y Y'` is `X ×_Y (Z ×_Y Y')`, for an open
 subscheme `Y' ⊆ Y`, compatibly with the maps to `X ×_Y Y'`. -/
 def pullbackFstPullbackFstIso (i : Z ⟶ Y) {Y' : Scheme.{u}} (ι : Y' ⟶ Y) :
-    pullback (pullback.fst f i) (pullback.fst f ι) ≅ pullback f (pullback.snd i ι ≫ ι) := by
-  let P := pullback (pullback.fst f i) (pullback.fst f ι)
+    Limits.pullback (pullback.fst f i) (pullback.fst f ι) ≅ Limits.pullback f (pullback.snd i ι ≫ ι) := by
+  let P := Limits.pullback (pullback.fst f i) (pullback.fst f ι)
   let a : P ⟶ X := pullback.fst _ _ ≫ pullback.fst f i
   have ha : pullback.snd (pullback.fst f i) (pullback.fst f ι) ≫ pullback.fst f ι = a :=
     pullback.condition.symm
@@ -160,7 +160,7 @@ def pullbackFstPullbackFstIso (i : Z ⟶ Y) {Y' : Scheme.{u}} (ι : Y' ⟶ Y) :
       (pullback.snd (pullback.fst f i) (pullback.fst f ι) ≫ pullback.snd f ι) ≫ ι := by
     rw [Category.assoc, Category.assoc, ← pullback.condition, ← pullback.condition,
       ← Category.assoc, ← Category.assoc, pullback.condition]
-  let b : P ⟶ pullback i ι := pullback.lift _ _ h1
+  let b : P ⟶ Limits.pullback i ι := pullback.lift _ _ h1
   have h2 : a ≫ f = b ≫ pullback.snd i ι ≫ ι := by
     simp only [b, a, pullback.lift_snd_assoc, Category.assoc]
     rw [← pullback.condition, ← Category.assoc, ← Category.assoc, pullback.condition]
@@ -224,11 +224,11 @@ Gysin map of `f` caps `[Z]_{m'} ∈ CH_{m'}(T)` to `[X ×_Y Z]_{m' - (e - d)} �
 Stacks 0FF7 at the test scheme `Z`, transported to `T` along the closed immersion by Stacks 0B76
 (1). -/
 theorem smoothGysinClass_cap_mk_cycleAssociatedToClosedSubscheme {d e : ℕ}
-    (hX : RelativeDimension sX d) (hY : RelativeDimension sY e) {T : Scheme.{u}} (g : T ⟶ Y)
+    (hX : AlgebraicGeometry.RelativeDimension sX d) (hY : AlgebraicGeometry.RelativeDimension sY e) {T : Scheme.{u}} (g : T ⟶ Y)
     [LocallyOfFiniteType g] (i : Z ⟶ T) [IsClosedImmersion i] {qZ : Z ⟶ (fieldChowSituation k).S}
-    [Smooth qZ] (hqZ : (i ≫ g) ≫ sY = qZ) {n : ℕ} (hZ : RelativeDimension qZ n) {m' : ℤ}
+    [Smooth qZ] (hqZ : (i ≫ g) ≫ sY = qZ) {n : ℕ} (hZ : AlgebraicGeometry.RelativeDimension qZ n) {m' : ℤ}
     (hn : (n : ℤ) = m')
-    (hdim : ∀ ξ : (pullback f (i ≫ g) : Scheme.{u}),
+    (hdim : ∀ ξ : (Limits.pullback f (i ≫ g) : Scheme.{u}),
       relativeDimension (fieldChowSituation k).dimensionFunction (pullback.fst f (i ≫ g) ≫ sX) ξ ≤
         m' - ((e : ℤ) - d)) :
     haveI : IsClosedImmersion (bivariantBaseChangeMap f g i) :=
@@ -243,7 +243,7 @@ theorem smoothGysinClass_cap_mk_cycleAssociatedToClosedSubscheme {d e : ℕ}
     MorphismProperty.of_isPullback (isPullback_bivariantBaseChangeMap f g i)
       (P := @IsClosedImmersion) inferInstance
   subst hqZ
-  have hlci := isLocalCompleteIntersectionMorphism_of_smooth_of_smooth f sY sX hf
+  have hlci := AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_smooth_of_smooth f sY sX hf
   have hex := GysinMapExists.of_smooth_source f sY sX hf
   have hfst := bivariantBaseChangeMap_fst f g i
   rw [mk_cycleAssociatedToClosedSubscheme_eq_properChowPushforward (fieldChowSituation k) (g ≫ sY)
@@ -271,10 +271,10 @@ scheme-theoretic inverse image `X ×_Y Z` is smooth over `k` of constant dimensi
 Gysin map of Stacks 0FF3, graded by codimension, carries the class `[Z] ∈ CH^c(Y)` to the class
 `[X ×_Y Z] ∈ CH^c(X)`. -/
 theorem codimensionGysin_closedSubschemeClass_of_smooth {d e : ℕ}
-    (hX : RelativeDimension sX d) (hY : RelativeDimension sY e) (i : Z ⟶ Y) [IsClosedImmersion i]
-    (c : ℤ) [Smooth (i ≫ sY)] {nZ : ℕ} (hZ : RelativeDimension (i ≫ sY) nZ)
+    (hX : AlgebraicGeometry.RelativeDimension sX d) (hY : AlgebraicGeometry.RelativeDimension sY e) (i : Z ⟶ Y) [IsClosedImmersion i]
+    (c : ℤ) [Smooth (i ≫ sY)] {nZ : ℕ} (hZ : AlgebraicGeometry.RelativeDimension (i ≫ sY) nZ)
     (hnZ : (nZ : ℤ) = e - c) [Smooth (pullback.fst f i ≫ sX)] {nF : ℕ}
-    (hF : RelativeDimension (pullback.fst f i ≫ sX) nF) (hnF : (nF : ℤ) = d - c) :
+    (hF : AlgebraicGeometry.RelativeDimension (pullback.fst f i ≫ sX) nF) (hnF : (nF : ℤ) = d - c) :
     codimensionGysin sX sY hf c (closedSubschemeClass sY i c) =
       closedSubschemeClass sX (pullback.fst f i) c := by
   funext d'
@@ -306,10 +306,10 @@ theorem codimensionGysin_closedSubschemeClass_of_smooth {d e : ℕ}
       (P := @IsClosedImmersion) inferInstance
   have hqZ : (h ≫ ιY) ≫ sY = pullback.fst i ιY ≫ i ≫ sY := by
     rw [Category.assoc, ← pullback.condition_assoc]
-  have hZe : RelativeDimension (pullback.fst i ιY ≫ i ≫ sY) nZ :=
-    RelativeDimension.comp_isOpenImmersion _ _ hZ
+  have hZe : AlgebraicGeometry.RelativeDimension (pullback.fst i ιY ≫ i ≫ sY) nZ :=
+    AlgebraicGeometry.RelativeDimension.comp_isOpenImmersion _ _ hZ
   -- `X ×_Y Z_e` has the expected dimension, being open in `X ×_Y Z`
-  have hdim : ∀ ξ : (pullback f (h ≫ ιY) : Scheme.{u}),
+  have hdim : ∀ ξ : (Limits.pullback f (h ≫ ιY) : Scheme.{u}),
       relativeDimension (fieldChowSituation k).dimensionFunction (pullback.fst f (h ≫ ιY) ≫ sX) ξ ≤
         ((e' : ℤ) - c) - ((e' : ℤ) - d') := by
     intro ξ
@@ -519,12 +519,12 @@ instance : LocallyOfFiniteType (prodHom sX sX sY sW φ ψ hφ hψ) := by
   have : LocallyOfFiniteType (prodHom sX sX sY sW φ ψ hφ hψ ≫ prodBase sX sX) := by
     rw [prodHom_comp_prodBase]
     infer_instance
-  exact LocallyOfFiniteType.of_comp this
+  exact AlgebraicGeometry.LocallyOfFiniteType.of_comp this
 
 /-- Relative dimension along an equality of morphisms. -/
 theorem relativeDimension_congr {A B : Scheme.{u}} {p q : A ⟶ B} [LocallyOfFiniteType p]
-    [LocallyOfFiniteType q] (h : p = q) {n : ℕ} (hp : RelativeDimension p n) :
-    RelativeDimension q n := by
+    [LocallyOfFiniteType q] (h : p = q) {n : ℕ} (hp : AlgebraicGeometry.RelativeDimension p n) :
+    AlgebraicGeometry.RelativeDimension q n := by
   subst h
   exact hp
 
@@ -533,9 +533,9 @@ over `k`, of constant dimensions `a`, `b` and `d`, if `Y ×_X W` is smooth over 
 dimension `n = a + b - d`, then the Gysin map of `φ × ψ : Y × W ⟶ X × X` carries the class of the
 diagonal `[Δ_X] ∈ CH^d(X × X)` to the class of `Y ×_X W ⊆ Y × W`. For `ψ = 𝟙` this is the
 class of the graph of `φ`. -/
-theorem codimensionGysin_prodHom_diagonal {a b d n : ℕ} (hY : RelativeDimension sY a)
-    (hW : RelativeDimension sW b) (hX : RelativeDimension sX d)
-    [Smooth (pullback.fst φ ψ ≫ sY)] (hF : RelativeDimension (pullback.fst φ ψ ≫ sY) n)
+theorem codimensionGysin_prodHom_diagonal {a b d n : ℕ} (hY : AlgebraicGeometry.RelativeDimension sY a)
+    (hW : AlgebraicGeometry.RelativeDimension sW b) (hX : AlgebraicGeometry.RelativeDimension sX d)
+    [Smooth (pullback.fst φ ψ ≫ sY)] (hF : AlgebraicGeometry.RelativeDimension (pullback.fst φ ψ ≫ sY) n)
     (hn : n + d = a + b) :
     codimensionGysin (prodBase sY sW) (prodBase sX sX)
         (prodHom_comp_prodBase sX sX sY sW φ ψ hφ hψ) d
@@ -560,7 +560,7 @@ theorem codimensionGysin_prodHom_diagonal {a b d n : ℕ} (hY : RelativeDimensio
       (prodHom_comp_prodBase sX sX sY sW φ ψ hφ hψ) (relativeDimension_prodBase k sY sW hY hW)
       (relativeDimension_prodBase k sX sX hX hX) (pullback.diagonal sX) d
       (relativeDimension_congr hΔ.symm hX) (by push_cast; ring)
-      (relativeDimension_congr hE.symm (RelativeDimension.comp_isOpenImmersion _ _ hF))
+      (relativeDimension_congr hE.symm (AlgebraicGeometry.RelativeDimension.comp_isOpenImmersion _ _ hF))
       (by push_cast; omega)]
   funext e
   rw [closedSubschemeClass_apply, closedSubschemeClass_apply,
@@ -571,14 +571,14 @@ theorem codimensionGysin_prodHom_diagonal {a b d n : ℕ} (hY : RelativeDimensio
 `pr₁ : Y ×_X W ⟶ Y` is an isomorphism and `φ = i ≫ ψ`. -/
 private theorem codimensionGysin_prodHom_diagonal_of_isIso_fst [IsSeparated sW] (i : Y ⟶ W)
     (hi : i ≫ sW = sY) (hiψ : i ≫ ψ = φ) [IsIso (pullback.fst φ ψ)] {a d : ℕ}
-    (hY : RelativeDimension sY a) (hW : RelativeDimension sW d) (hX : RelativeDimension sX d) :
+    (hY : AlgebraicGeometry.RelativeDimension sY a) (hW : AlgebraicGeometry.RelativeDimension sW d) (hX : AlgebraicGeometry.RelativeDimension sX d) :
     codimensionGysin (prodBase sY sW) (prodBase sX sX)
         (prodHom_comp_prodBase sX sX sY sW φ ψ hφ hψ) d
         (closedSubschemeClass (prodBase sX sX) (pullback.diagonal sX) d) =
       closedSubschemeClass (prodBase sY sW) (graphToProd sY sW i hi) d := by
   have : Smooth (pullback.fst φ ψ ≫ sY) := inferInstance
   rw [codimensionGysin_prodHom_diagonal sX sY sW φ ψ hφ hψ hY hW hX
-    (RelativeDimension.comp_isOpenImmersion _ _ hY) (by omega)]
+    (AlgebraicGeometry.RelativeDimension.comp_isOpenImmersion _ _ hY) (by omega)]
   funext e
   rw [closedSubschemeClass_apply, closedSubschemeClass_apply,
     cycleAssociatedToClosedSubscheme_eq_of_iso _ _ _ (graphToProd sY sW i hi)
@@ -589,7 +589,7 @@ private theorem codimensionGysin_prodHom_diagonal_of_isIso_fst [IsSeparated sW] 
 `(i × 1)^![Δ_W] = [Γ_i]` in `CH^d(Y × W)`, for `Y`, `W` smooth over `k` of constant dimensions
 `a`, `d`. -/
 theorem codimensionGysin_prodHom_id_diagonal [IsSeparated sW] (i : Y ⟶ W) (hi : i ≫ sW = sY)
-    {a d : ℕ} (hY : RelativeDimension sY a) (hW : RelativeDimension sW d) :
+    {a d : ℕ} (hY : AlgebraicGeometry.RelativeDimension sY a) (hW : AlgebraicGeometry.RelativeDimension sW d) :
     codimensionGysin (prodBase sY sW) (prodBase sW sW)
         (prodHom_comp_prodBase sW sW sY sW i (𝟙 W) hi (Category.id_comp _)) d
         (closedSubschemeClass (prodBase sW sW) (pullback.diagonal sW) d) =
@@ -603,7 +603,7 @@ sense that `pr₁ : Y ×_X W ⟶ Y` (for the map `i ≫ ψ`) is an isomorphism. 
 and of `X` have the same inverse image in `Y × W`. -/
 theorem codimensionGysin_prodHom_diagonal_of_isIso [IsSeparated sW] (i : Y ⟶ W) (ψ : W ⟶ X)
     (hi : i ≫ sW = sY) (hψ : ψ ≫ sX = sW) [IsIso (pullback.fst (i ≫ ψ) ψ)] {a d : ℕ}
-    (hY : RelativeDimension sY a) (hW : RelativeDimension sW d) (hX : RelativeDimension sX d) :
+    (hY : AlgebraicGeometry.RelativeDimension sY a) (hW : AlgebraicGeometry.RelativeDimension sW d) (hX : AlgebraicGeometry.RelativeDimension sX d) :
     codimensionGysin (prodBase sY sW) (prodBase sX sX)
         (prodHom_comp_prodBase sX sX sY sW (i ≫ ψ) ψ (by rw [Category.assoc, hψ, hi]) hψ) d
         (closedSubschemeClass (prodBase sX sX) (pullback.diagonal sX) d) =

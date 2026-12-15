@@ -30,13 +30,15 @@ at that point is `d`.
   if `relativeDimensionFunction f hCM x = d`.
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory TopologicalSpace Function
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.Function
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CohenMacaulayFiber
 
@@ -45,7 +47,7 @@ end CohenMacaulayFiber
 /-- A point lies in the canonical piece of relative dimension `d` exactly when the relative
 dimension function takes the value `d` at it. -/
 public theorem mem_relativeDimensionOpen
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (hCM : ∀ s : S, IsCohenMacaulay (f.fiber s)) (d : ℕ) (x : X) :
     x ∈ relativeDimensionOpen f hCM d ↔ relativeDimensionFunction f hCM x = d := by
   have key : ∀ n : ℕ, x ∈ relativeDimensionOpen f hCM n →
@@ -65,3 +67,4 @@ public theorem mem_relativeDimensionOpen
 end AlgebraicGeometry
 
 end
+end Stacks

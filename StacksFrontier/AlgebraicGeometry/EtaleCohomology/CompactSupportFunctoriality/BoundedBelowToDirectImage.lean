@@ -62,10 +62,10 @@ variable {𝒦 : Type*} [Category* 𝒦] [IsCofiltered 𝒦] {𝒟 : Type*} [Cat
 /-- **The comparisons of a cofiltered system of isomorphisms respect a compatible family of maps
 to a fixed object.** If `e g ≫ τ j = τ k` for every `g : j ⟶ k`, then the comparison
 `Φ j ≅ Φ k` followed by `τ k` is `τ j`. -/
-lemma isoSystemComparison_hom_comp {T : 𝒟} (τ : ∀ j, Φ j ⟶ T)
+lemma _root_.Stacks.CategoryTheory.IsCofiltered.isoSystemComparison_hom_comp {T : 𝒟} (τ : ∀ j, Φ j ⟶ T)
     (hτ : ∀ {j k : 𝒦} (g : j ⟶ k), (e g).hom ≫ τ j = τ k) (j k : 𝒦) :
-    (isoSystemComparison e j k).hom ≫ τ k = τ j := by
-  simp only [isoSystemComparison, Iso.trans_hom, Iso.symm_hom, Category.assoc]
+    (Stacks.CategoryTheory.IsCofiltered.isoSystemComparison e j k).hom ≫ τ k = τ j := by
+  simp only [Stacks.CategoryTheory.IsCofiltered.isoSystemComparison, Iso.trans_hom, Iso.symm_hom, Category.assoc]
   rw [← hτ (minToRight j k), Iso.inv_hom_id_assoc, hτ]
 
 end CategoryTheory.IsCofiltered
@@ -74,7 +74,7 @@ end CategoryTheory.IsCofiltered
 
 namespace Stacks.DerivedIndexing
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
@@ -91,27 +91,27 @@ theorem rightDerivedFunctorPlusNatTrans_comp {F G H : A ⥤ B} [F.Additive] [G.A
   rw [Functor.rightDerivedNatTrans_comp]
   congr 1
   ext K
-  simp [mapHomotopyCategoryPlusNatTrans_comp_app]
+  simp [CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans_comp_app]
 
 /-- The invariance comparison of an isomorphism is the right derived functor of its forward
 half. -/
 theorem rightDerivedFunctorPlusNatIso_hom_eq {F G : A ⥤ B} [F.Additive] [G.Additive]
     (e : F ≅ G) :
-    (rightDerivedFunctorPlusNatIso e).hom = rightDerivedFunctorPlusNatTrans e.hom := by
+    (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso e).hom = rightDerivedFunctorPlusNatTrans e.hom := by
   apply Functor.rightDerived_ext F.rightDerivedFunctorPlus F.rightDerivedFunctorPlusUnith
     (HomotopyCategory.Plus.quasiIso A)
   ext K
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app]
-  rw [rightDerivedFunctorPlusNatIso_hom_fac_app, rightDerivedFunctorPlusNatTrans_app]
+  rw [CategoryTheory.Functor.rightDerivedFunctorPlusNatIso_hom_fac_app, rightDerivedFunctorPlusNatTrans_app]
   congr 2
 
 /-- The invariance comparison of an isomorphism, backwards, is the right derived functor of its
 inverse half. -/
 theorem rightDerivedFunctorPlusNatIso_inv_eq {F G : A ⥤ B} [F.Additive] [G.Additive]
     (e : F ≅ G) :
-    (rightDerivedFunctorPlusNatIso e).inv = rightDerivedFunctorPlusNatTrans e.inv := by
+    (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso e).inv = rightDerivedFunctorPlusNatTrans e.inv := by
   have h := rightDerivedFunctorPlusNatIso_hom_eq e.symm
-  rwa [rightDerivedFunctorPlusNatIso_symm] at h
+  rwa [CategoryTheory.Functor.rightDerivedFunctorPlusNatIso_symm] at h
 
 variable [EnoughInjectives B]
 
@@ -121,14 +121,14 @@ private theorem unit_comp_natTrans_comp_rightDerivedFunctorPlusComp_app {F F₁ 
     (γ : F ⋙ H ⟶ F₁ ⋙ H₁) (K : HomotopyCategory.Plus A) :
     (F ⋙ H).rightDerivedFunctorPlusUnith.app K ≫
         (rightDerivedFunctorPlusNatTrans γ).app (DerivedCategory.Plus.Qh.obj K) ≫
-          (rightDerivedFunctorPlusComp F₁ H₁).app (DerivedCategory.Plus.Qh.obj K) =
-      DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusNatTrans γ).app K) ≫
+          (CategoryTheory.Functor.rightDerivedFunctorPlusComp F₁ H₁).app (DerivedCategory.Plus.Qh.obj K) =
+      DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans γ).app K) ≫
         H₁.rightDerivedFunctorPlusUnith.app (F₁.mapHomotopyCategoryPlus.obj K) ≫
           H₁.rightDerivedFunctorPlus.map (F₁.rightDerivedFunctorPlusUnith.app K) :=
   (Category.assoc _ _ _).symm.trans
     ((CategoryTheory.eq_whisker (rightDerivedFunctorPlusNatTrans_app γ K) _).trans
       ((Category.assoc _ _ _).trans
-        (CategoryTheory.whisker_eq _ (unit_comp_rightDerivedFunctorPlusComp_app F₁ H₁ K))))
+        (CategoryTheory.whisker_eq _ (CategoryTheory.Functor.unit_comp_rightDerivedFunctorPlusComp_app F₁ H₁ K))))
 
 /-- **The comparison of [Stacks, Tag 05T2] is natural in its first factor**, for an arbitrary
 natural transformation `α : F ⟶ F'`: `R(α H)` followed by the comparison for `(F', H)` is the
@@ -136,27 +136,27 @@ comparison for `(F, H)` followed by `RH` of `Rα`. -/
 theorem rightDerivedFunctorPlusComp_natTrans_whiskerRight {F F' : A ⥤ B} [F.Additive]
     [F'.Additive] (α : F ⟶ F') (H : B ⥤ C) [H.Additive] :
     rightDerivedFunctorPlusNatTrans (Functor.whiskerRight α H) ≫
-        rightDerivedFunctorPlusComp F' H =
-      rightDerivedFunctorPlusComp F H ≫
+        CategoryTheory.Functor.rightDerivedFunctorPlusComp F' H =
+      CategoryTheory.Functor.rightDerivedFunctorPlusComp F H ≫
         Functor.whiskerRight (rightDerivedFunctorPlusNatTrans α) H.rightDerivedFunctorPlus := by
   refine (F ⋙ H).rightDerivedFunctorPlus.rightDerived_ext (F ⋙ H).rightDerivedFunctorPlusUnith
     (HomotopyCategory.Plus.quasiIso A) _ _ _ (NatTrans.ext (funext fun K ↦ ?_))
-  have h₃ := unit_comp_rightDerivedFunctorPlusComp_app F H K
+  have h₃ := CategoryTheory.Functor.unit_comp_rightDerivedFunctorPlusComp_app F H K
   have h₄ := rightDerivedFunctorPlusNatTrans_app α K
-  have h₅ := H.rightDerivedFunctorPlusUnith.naturality ((mapHomotopyCategoryPlusNatTrans α).app K)
+  have h₅ := H.rightDerivedFunctorPlusUnith.naturality ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans α).app K)
   have hmap : H.rightDerivedFunctorPlus.map (F.rightDerivedFunctorPlusUnith.app K) ≫
       H.rightDerivedFunctorPlus.map
         ((rightDerivedFunctorPlusNatTrans α).app (DerivedCategory.Plus.Qh.obj K)) =
       H.rightDerivedFunctorPlus.map
-          (DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusNatTrans α).app K)) ≫
+          (DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans α).app K)) ≫
         H.rightDerivedFunctorPlus.map (F'.rightDerivedFunctorPlusUnith.app K) := by
     rw [← Functor.map_comp, h₄, Functor.map_comp]
   have hr : (F ⋙ H).rightDerivedFunctorPlusUnith.app K ≫
-      (rightDerivedFunctorPlusComp F H).app (DerivedCategory.Plus.Qh.obj K) ≫
+      (CategoryTheory.Functor.rightDerivedFunctorPlusComp F H).app (DerivedCategory.Plus.Qh.obj K) ≫
         H.rightDerivedFunctorPlus.map
           ((rightDerivedFunctorPlusNatTrans α).app (DerivedCategory.Plus.Qh.obj K)) =
       DerivedCategory.Plus.Qh.map
-          (H.mapHomotopyCategoryPlus.map ((mapHomotopyCategoryPlusNatTrans α).app K)) ≫
+          (H.mapHomotopyCategoryPlus.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans α).app K)) ≫
         H.rightDerivedFunctorPlusUnith.app (F'.mapHomotopyCategoryPlus.obj K) ≫
           H.rightDerivedFunctorPlus.map (F'.rightDerivedFunctorPlusUnith.app K) :=
     (Category.assoc _ _ _).symm.trans ((CategoryTheory.eq_whisker h₃ _).trans
@@ -171,20 +171,20 @@ natural transformation `β : H ⟶ H'`. -/
 theorem rightDerivedFunctorPlusComp_natTrans_whiskerLeft (F : A ⥤ B) [F.Additive] {H H' : B ⥤ C}
     [H.Additive] [H'.Additive] (β : H ⟶ H') :
     rightDerivedFunctorPlusNatTrans (Functor.whiskerLeft F β) ≫
-        rightDerivedFunctorPlusComp F H' =
-      rightDerivedFunctorPlusComp F H ≫
+        CategoryTheory.Functor.rightDerivedFunctorPlusComp F H' =
+      CategoryTheory.Functor.rightDerivedFunctorPlusComp F H ≫
         Functor.whiskerLeft F.rightDerivedFunctorPlus (rightDerivedFunctorPlusNatTrans β) := by
   refine (F ⋙ H).rightDerivedFunctorPlus.rightDerived_ext (F ⋙ H).rightDerivedFunctorPlusUnith
     (HomotopyCategory.Plus.quasiIso A) _ _ _ (NatTrans.ext (funext fun K ↦ ?_))
-  have h₃ := unit_comp_rightDerivedFunctorPlusComp_app F H K
+  have h₃ := CategoryTheory.Functor.unit_comp_rightDerivedFunctorPlusComp_app F H K
   have h₄ := rightDerivedFunctorPlusNatTrans_app β (F.mapHomotopyCategoryPlus.obj K)
   have h₅ := (rightDerivedFunctorPlusNatTrans β).naturality (F.rightDerivedFunctorPlusUnith.app K)
   have hr : (F ⋙ H).rightDerivedFunctorPlusUnith.app K ≫
-      (rightDerivedFunctorPlusComp F H).app (DerivedCategory.Plus.Qh.obj K) ≫
+      (CategoryTheory.Functor.rightDerivedFunctorPlusComp F H).app (DerivedCategory.Plus.Qh.obj K) ≫
         (rightDerivedFunctorPlusNatTrans β).app
           (F.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Qh.obj K)) =
       DerivedCategory.Plus.Qh.map
-          ((mapHomotopyCategoryPlusNatTrans β).app (F.mapHomotopyCategoryPlus.obj K)) ≫
+          ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans β).app (F.mapHomotopyCategoryPlus.obj K)) ≫
         H'.rightDerivedFunctorPlusUnith.app (F.mapHomotopyCategoryPlus.obj K) ≫
           H'.rightDerivedFunctorPlus.map (F.rightDerivedFunctorPlusUnith.app K) :=
     (Category.assoc _ _ _).symm.trans ((CategoryTheory.eq_whisker h₃ _).trans
@@ -204,7 +204,7 @@ attribute [local instance 2000] etaleModules_enoughInjectives
 
 attribute [local instance] HasDerivedCategory.standard
 
-open Stacks.DerivedIndexing CategoryTheory.Functor
+open Stacks.DerivedIndexing _root_.CategoryTheory.Functor
 
 variable (Λ : Type w) [Ring Λ]
 
@@ -227,7 +227,7 @@ end Open
 
 section LowerShriek
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) (j : CompactificationOf (Over.mk f))
+variable {X Y : Scheme.{u}} (f : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **The map `Rf_! ⟶ Rf_*` of [Stacks, Tag 0H6X]** on `D⁺(X_étale, Λ)`. For a finite type
 separated morphism `f : X ⟶ Y` and a compactification `j : X ⟶ X̄`, `f̄ : X̄ ⟶ Y` of `X` over `Y`
@@ -244,7 +244,7 @@ def derivedLowerShriekToDirectImage :
   Functor.whiskerRight (etaleModuleDerivedExtensionByZeroToDirectImagePlus.{u, w} Λ j.immersion)
       (etaleModuleDerivedDirectImage.{u, w} Λ j.toBase) ≫
     (etaleModuleDerivedDirectImageComp.{u, w} Λ j.immersion j.toBase f
-      (CompactificationOf.immersion_toBase j).symm).inv
+      (AlgebraicGeometry.CompactificationOf.immersion_toBase j).symm).inv
 
 end LowerShriek
 
@@ -258,11 +258,11 @@ section Assoc
 lemma etaleModuleDerivedDirectImageComp_hom_eq_univ {X Y Z : Scheme.{u}} (f : X ⟶ Y)
     (g : Y ⟶ Z) (fg : X ⟶ Z) (hfg : fg = f ≫ g) :
     (etaleModuleDerivedDirectImageComp.{u, w} Λ f g fg hfg).hom =
-      (rightDerivedFunctorPlusNatIso (etaleModuleDirectImageComp.{u, w} Λ f g fg hfg)).inv ≫
-        rightDerivedFunctorPlusComp _ _ := by
+      (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso (etaleModuleDirectImageComp.{u, w} Λ f g fg hfg)).inv ≫
+        CategoryTheory.Functor.rightDerivedFunctorPlusComp _ _ := by
   dsimp only [etaleModuleDerivedDirectImageComp, rightDerivedFunctorPlusCompIsoOfIso]
   simp only [rightDerivedFunctorPlusIsoOfCompIso_eq, Iso.trans_hom, Iso.symm_hom,
-    rightDerivedFunctorPlusCompIso_hom]
+    CategoryTheory.Functor.rightDerivedFunctorPlusCompIso_hom]
 
 /-- **The composition isomorphisms of derived direct images are associative**, for `Λ` in any
 universe: along `T ⟶ X ⟶ Y ⟶ Z`, taking `R(fgh)_*` apart through `R(fg)_* ⋙ Rh_*` or through
@@ -286,8 +286,8 @@ theorem etaleModuleDerivedDirectImageComp_assoc_univ {T X Y Z : Scheme.{u}} (f :
     ext F : 2
     exact smallEtalePushforwardComp'_inv_app_cocycle f g h fg hfg gh hgh fgh h₁ h₂
       (ModuleCat.{max (u + 1) w} Λ) F
-  simpa only [rightDerivedFunctorPlusNatIso_symm, Iso.symm_hom, Category.assoc] using
-    rightDerivedFunctorPlusComp_paste _ _ _ _ hc
+  simpa only [CategoryTheory.Functor.rightDerivedFunctorPlusNatIso_symm, Iso.symm_hom, Category.assoc] using
+    CategoryTheory.Functor.rightDerivedFunctorPlusComp_paste _ _ _ _ hc
 
 /-- `etaleModuleDerivedDirectImageComp_assoc_univ` read at an object. -/
 theorem etaleModuleDerivedDirectImageComp_assoc_univ_app {T X Y Z : Scheme.{u}} (f : T ⟶ X)
@@ -316,23 +316,23 @@ variable {X Y : Scheme.{u}} {f : X ⟶ Y}
 by `Rḡ_*` of `Rj_! ⟶ Rj_*` is `Rk_! ⟶ Rk_*` followed by the composition isomorphism
 `Rk_* ≅ Rḡ_* ∘ Rj_*`. On sheaves this is the normalization
 `Stacks.EtaleCohomology.etaleModuleRefinementComparison_comp_map` of the underived comparison. -/
-theorem derivedRefinementComparisonUniv_comp_toDirectImage {j k : CompactificationOf (Over.mk f)}
+theorem derivedRefinementComparisonUniv_comp_toDirectImage {j k : AlgebraicGeometry.CompactificationOf (Over.mk f)}
     (g : j ⟶ k) :
     derivedRefinementComparisonUniv Λ g ≫
         Functor.whiskerRight
           (etaleModuleDerivedExtensionByZeroToDirectImagePlus.{u, w} Λ j.immersion)
-          (etaleModuleDerivedDirectImage.{u, w} Λ (CompactificationOf.Hom.map g)) =
+          (etaleModuleDerivedDirectImage.{u, w} Λ (AlgebraicGeometry.CompactificationOf.Hom.map g)) =
       etaleModuleDerivedExtensionByZeroToDirectImagePlus.{u, w} Λ k.immersion ≫
-        (etaleModuleDerivedDirectImageComp.{u, w} Λ j.immersion (CompactificationOf.Hom.map g)
-          k.immersion (CompactificationOf.immersion_comp_map g).symm).hom := by
+        (etaleModuleDerivedDirectImageComp.{u, w} Λ j.immersion (AlgebraicGeometry.CompactificationOf.Hom.map g)
+          k.immersion (AlgebraicGeometry.CompactificationOf.immersion_comp_map g).symm).hom := by
   have h₀ : (refinementIsoUniv Λ g).hom ≫
       Functor.whiskerRight (etaleModuleExtensionByZeroToDirectImage.{u, w} Λ j.immersion)
-        (etaleModuleDirectImage.{u, w} Λ (CompactificationOf.Hom.map g)) =
+        (etaleModuleDirectImage.{u, w} Λ (AlgebraicGeometry.CompactificationOf.Hom.map g)) =
       etaleModuleExtensionByZeroToDirectImage.{u, w} Λ k.immersion ≫
-        (etaleModuleDirectImageComp.{u, w} Λ j.immersion (CompactificationOf.Hom.map g)
-          k.immersion (CompactificationOf.immersion_comp_map g).symm).inv := by
+        (etaleModuleDirectImageComp.{u, w} Λ j.immersion (AlgebraicGeometry.CompactificationOf.Hom.map g)
+          k.immersion (AlgebraicGeometry.CompactificationOf.immersion_comp_map g).symm).inv := by
     ext F : 2
-    exact etaleModuleRefinementComparison_comp_map Λ (CompactificationOf.immersion_comp_map g) F
+    exact etaleModuleRefinementComparison_comp_map Λ (AlgebraicGeometry.CompactificationOf.immersion_comp_map g) F
   rw [derivedRefinementComparisonUniv, etaleModuleDerivedDirectImageComp_hom_eq_univ,
     etaleModuleDerivedExtensionByZeroToDirectImagePlus,
     etaleModuleDerivedExtensionByZeroToDirectImagePlus, Category.assoc,
@@ -343,29 +343,29 @@ theorem derivedRefinementComparisonUniv_comp_toDirectImage {j k : Compactificati
 /-- **The map `Rf_! ⟶ Rf_*` is carried to itself by a morphism of compactifications**: for
 `g : j ⟶ k`, the comparison `Rf_!^k ⟶ Rf_!^j` of [Stacks, Tag 0F7I] followed by the map
 `Rf_!^j ⟶ Rf_*` is the map `Rf_!^k ⟶ Rf_*`. -/
-theorem derivedLowerShriekHomUniv_comp_toDirectImage {j k : CompactificationOf (Over.mk f)}
+theorem derivedLowerShriekHomUniv_comp_toDirectImage {j k : AlgebraicGeometry.CompactificationOf (Over.mk f)}
     (g : j ⟶ k) :
     derivedLowerShriekHomUniv Λ g ≫ derivedLowerShriekToDirectImage.{u, w} Λ f j =
       derivedLowerShriekToDirectImage.{u, w} Λ f k := by
   refine NatTrans.ext (funext fun K => ?_)
   have hA := NatTrans.congr_app (derivedRefinementComparisonUniv_comp_toDirectImage Λ g) K
   have hB := etaleModuleDerivedDirectImageComp_assoc_univ_app Λ j.immersion
-    (CompactificationOf.Hom.map g) k.toBase k.immersion
-    (CompactificationOf.immersion_comp_map g).symm j.toBase
-    (CompactificationOf.map_comp_toBase g).symm f (CompactificationOf.immersion_toBase k).symm
-    (CompactificationOf.immersion_toBase j).symm K
-  have hinv : inv (derivedBaseComparisonUniv Λ g) =
-      (etaleModuleDerivedDirectImageComp.{u, w} Λ (CompactificationOf.Hom.map g) k.toBase
-        j.toBase (CompactificationOf.map_comp_toBase g).symm).inv := by
+    (AlgebraicGeometry.CompactificationOf.Hom.map g) k.toBase k.immersion
+    (AlgebraicGeometry.CompactificationOf.immersion_comp_map g).symm j.toBase
+    (AlgebraicGeometry.CompactificationOf.map_comp_toBase g).symm f (AlgebraicGeometry.CompactificationOf.immersion_toBase k).symm
+    (AlgebraicGeometry.CompactificationOf.immersion_toBase j).symm K
+  have hinv : CategoryTheory.inv (derivedBaseComparisonUniv Λ g) =
+      (etaleModuleDerivedDirectImageComp.{u, w} Λ (AlgebraicGeometry.CompactificationOf.Hom.map g) k.toBase
+        j.toBase (AlgebraicGeometry.CompactificationOf.map_comp_toBase g).symm).inv := by
     have hbc : derivedBaseComparisonUniv Λ g =
-        (etaleModuleDerivedDirectImageComp.{u, w} Λ (CompactificationOf.Hom.map g) k.toBase
-          j.toBase (CompactificationOf.map_comp_toBase g).symm).hom := by
+        (etaleModuleDerivedDirectImageComp.{u, w} Λ (AlgebraicGeometry.CompactificationOf.Hom.map g) k.toBase
+          j.toBase (AlgebraicGeometry.CompactificationOf.map_comp_toBase g).symm).hom := by
       rw [etaleModuleDerivedDirectImageComp_hom_eq_univ]
       rfl
     exact IsIso.inv_eq_of_hom_inv_id (by rw [hbc, Iso.hom_inv_id])
   simp only [NatTrans.comp_app, Functor.whiskerRight_app] at hA
-  have nb := (etaleModuleDerivedDirectImageComp.{u, w} Λ (CompactificationOf.Hom.map g)
-    k.toBase j.toBase (CompactificationOf.map_comp_toBase g).symm).inv.naturality
+  have nb := (etaleModuleDerivedDirectImageComp.{u, w} Λ (AlgebraicGeometry.CompactificationOf.Hom.map g)
+    k.toBase j.toBase (AlgebraicGeometry.CompactificationOf.map_comp_toBase g).symm).inv.naturality
       ((etaleModuleDerivedExtensionByZeroToDirectImagePlus.{u, w} Λ j.immersion).app K)
   simp only [Functor.comp_map] at nb
   simp only [NatTrans.comp_app, derivedLowerShriekHomUniv_app, hinv,
@@ -373,7 +373,7 @@ theorem derivedLowerShriekHomUniv_comp_toDirectImage {j k : CompactificationOf (
   rw [← reassoc_of% nb, ← Functor.map_comp_assoc, hA, Functor.map_comp_assoc]
   congr 1
   rw [← cancel_epi ((etaleModuleDerivedDirectImageComp.{u, w} Λ k.immersion k.toBase f
-    (CompactificationOf.immersion_toBase k).symm).hom.app K), reassoc_of% hB]
+    (AlgebraicGeometry.CompactificationOf.immersion_toBase k).symm).hom.app K), reassoc_of% hB]
   simp
 
 /-- **[Stacks, Tag 0H6X]: the map `Rf_! ⟶ Rf_*` does not depend on the compactification**, on
@@ -383,13 +383,13 @@ dominating both, followed by the map `Rf_!^{j₂} ⟶ Rf_*` is the map `Rf_!^{j�
 @[stacks 0H6X "independence of the compactification, on D⁺_tors"]
 theorem derivedLowerShriekCompactificationIsoUniv_hom_comp_toDirectImage [CompactSpace Y]
     [QuasiSeparatedSpace Y] [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
-    (j₁ j₂ : CompactificationOf (Over.mk f)) :
+    (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     (derivedLowerShriekCompactificationIsoUniv f j₁ j₂ Λ).hom ≫
         Functor.whiskerLeft (isTorsionPlus.{u, w} Λ X).ι
           (derivedLowerShriekToDirectImage.{u, w} Λ f j₂) =
       Functor.whiskerLeft (isTorsionPlus.{u, w} Λ X).ι
         (derivedLowerShriekToDirectImage.{u, w} Λ f j₁) :=
-  IsCofiltered.isoSystemComparison_hom_comp _
+  CategoryTheory.IsCofiltered.isoSystemComparison_hom_comp _
     (fun j => Functor.whiskerLeft (isTorsionPlus.{u, w} Λ X).ι
       (derivedLowerShriekToDirectImage.{u, w} Λ f j))
     (fun g => NatTrans.ext (funext fun K =>

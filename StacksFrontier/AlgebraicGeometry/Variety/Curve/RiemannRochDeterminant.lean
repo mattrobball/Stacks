@@ -50,16 +50,18 @@ The elided prefix is `AlgebraicGeometry`.
 * [Stacks Project, Tag 0AYW](https://stacks.math.columbia.edu/tag/0AYW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Stacks.Chow
+open _root_.CategoryTheory _root_.TopologicalSpace Stacks.Chow
 open Stacks.AlgebraicGeometry.ComponentDegrees
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsProper p]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p]
 
 /-! ### The determinant line bundle, in the spelling the component rule asks for -/
 
@@ -164,3 +166,4 @@ theorem curveDegree_eq_curveChernDegreeDet_of_devissage [IsCurve k p]
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -35,9 +35,9 @@ theorem exists_steinFactorization_model {P : Scheme.{u}} (q : P ⟶ Spec (.of S.
     [IsLocallyNoetherian P] (φ : S.X ⟶ P) (hφ : φ ≫ q = S.X_to_R) :
     ∃ (Y : Scheme.{u}) (c : S.X ⟶ Y) (π : Y ⟶ P), c ≫ π = φ ∧ IsProper c ∧ IsFinite π ∧
       Function.Surjective c ∧
-      IsIso (SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom) ∧ IsIntegral Y ∧
+      IsIso (SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom) ∧ AlgebraicGeometry.IsIntegral Y ∧
       Flat (π ≫ q) := by
-  have : IsIntegral S.X := S.toRegularModelSituation.isIntegral_X
+  have : AlgebraicGeometry.IsIntegral S.X := S.toRegularModelSituation.isIntegral_X
   have : IsProper (φ ≫ q) := hφ ▸ inferInstance
   have : IsProper φ := IsProper.of_comp φ q
   have : Surjective S.X_to_R := ⟨S.surjective_X_to_R⟩
@@ -48,7 +48,7 @@ theorem exists_steinFactorization_model {P : Scheme.{u}} (q : P ⟶ Spec (.of S.
   have hdom : IsDominant (φ.fromNormalization ≫ q) := inferInstance
   have hη : (φ.fromNormalization ≫ q) (genericPoint φ.normalization) =
       genericPoint (Spec (.of S.R)) :=
-    ((tfae_isDominant_of_isIntegral (φ.fromNormalization ≫ q)).out 1 2).mp hdom
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral (φ.fromNormalization ≫ q)).out 1 2).mp hdom
   exact ⟨φ.normalization, φ.toNormalization, φ.fromNormalization,
     Scheme.Hom.toNormalization_fromNormalization φ,
     Stacks.SteinFactorization.isProper_toNormalization φ,
@@ -57,7 +57,7 @@ theorem exists_steinFactorization_model {P : Scheme.{u}} (q : P ⟶ Spec (.of S.
     (Stacks.AlgebraicGeometry.ProperFlatFamilyUnit.isIso_c_iff_isIso_unitToPushforwardObjUnit
       φ.toNormalization).mp
       (Stacks.SteinFactorization.isIso_c_toNormalization_of_isProper φ),
-    inferInstance, flat_of_genericPoint_map_eq _ hη⟩
+    inferInstance, AlgebraicGeometry.flat_of_genericPoint_map_eq _ hη⟩
 
 end Stacks.Models.RegularProperModelSituation
 

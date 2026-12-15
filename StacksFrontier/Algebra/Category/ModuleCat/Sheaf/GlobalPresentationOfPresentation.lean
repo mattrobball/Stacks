@@ -69,13 +69,15 @@ Stacks 03DL and 03L6, not statements of them.
 * [Stacks Project, Tag 03DN](https://stacks.math.columbia.edu/tag/03DN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v r m t
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
 
@@ -132,11 +134,11 @@ is an isomorphism and no colimit preservation is needed.  Here the module univer
 arbitrary and only `CategoryTheory.HasWeakSheafify` is asked of it, so neither statement is an
 instance of the other and both are kept. -/
 theorem HasGlobalPresentation.of_presentation' {M : SheafOfModules.{m} S} (p : M.Presentation) :
-    M.HasGlobalPresentation := by
+    (HasGlobalPresentation M) := by
   let : HasSheafify J AddCommGrpCat.{m} :=
     AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
   let : HasSheafify J AddCommGrpCat.{max u v m} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v m, v, u} J
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v m, v, u} J
   let : J.WEqualsLocallyBijective AddCommGrpCat.{max u v m} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v m, u, v} J
   let U := uliftForPresentationFunctor.{u, v, m, m, max u v m} (R := S)
@@ -148,13 +150,13 @@ theorem HasGlobalPresentation.of_presentation' {M : SheafOfModules.{m} S} (p : M
     preservesZeroMorphisms_uliftForPresentationFunctor.{u, v, m, m, max u v m} (R := S)
   have hcok := isColimitCoforkMapOfIsColimit' U _ p.isColimit
   have hfree := fun I : Type m ↦ isColimitCofanULift.{_, _, _, max u v}
-    (fun i ↦ U.map ((freeCofan I).inj i))
-    ((Cofan.isColimitMapCoconeEquiv U _ (freeCofan I))
-      (isColimitOfPreserves U (isColimitFreeCofan I)))
+    (fun i ↦ U.map ((_root_.SheafOfModules.freeCofan I).inj i))
+    ((Cofan.isColimitMapCoconeEquiv U _ (_root_.SheafOfModules.freeCofan I))
+      (isColimitOfPreserves U (_root_.SheafOfModules.isColimitFreeCofan I)))
   exact ⟨ULift.{max u v} p.generators.I, ULift.{max u v} p.relations.I,
-    U.obj (freeCofan p.generators.I).pt, U.obj (freeCofan p.relations.I).pt,
-    (fun i ↦ U.map ((freeCofan p.generators.I).inj i.down)),
-    (fun i ↦ U.map ((freeCofan p.relations.I).inj i.down)),
+    U.obj (_root_.SheafOfModules.freeCofan p.generators.I).pt, U.obj (_root_.SheafOfModules.freeCofan p.relations.I).pt,
+    (fun i ↦ U.map ((_root_.SheafOfModules.freeCofan p.generators.I).inj i.down)),
+    (fun i ↦ U.map ((_root_.SheafOfModules.freeCofan p.relations.I).inj i.down)),
     ⟨hfree p.generators.I⟩, ⟨hfree p.relations.I⟩, U.map _, U.map p.generators.π, _, ⟨hcok⟩⟩
 
 omit [HasWeakSheafify J AddCommGrpCat.{m}] [J.WEqualsLocallyBijective AddCommGrpCat.{m}] in
@@ -164,7 +166,7 @@ object, hence a global presentation there, which is the criterion of Stacks 03DN
 theorem IsQuasicoherentOnSite.of_isQuasicoherent
     [∀ X : C, HasWeakSheafify (J.over X) AddCommGrpCat.{m}]
     [∀ X : C, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{m}]
-    (M : SheafOfModules.{m} S) [hM : M.IsQuasicoherent] : M.IsQuasicoherentOnSite := by
+    (M : SheafOfModules.{m} S) [hM : M.IsQuasicoherent] : (IsQuasicoherentOnSite M) := by
   obtain ⟨q⟩ := hM.nonempty_quasicoherentData
   refine (Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_hasGlobalPresentation
     M).2 ⟨q.I, q.X, q.coversTop, fun i ↦ ?_⟩
@@ -175,3 +177,4 @@ end Bridge
 end SheafOfModules
 
 end
+end Stacks

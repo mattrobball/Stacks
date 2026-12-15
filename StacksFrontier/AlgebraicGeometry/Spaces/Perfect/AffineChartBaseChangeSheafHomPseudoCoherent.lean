@@ -64,6 +64,7 @@ All in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 0E4Q](https://stacks.math.columbia.edu/tag/0E4Q)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.isGrothendieckAbelian_smallEtaleRingedToposModules
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -80,7 +81,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open scoped CategoryTheory.Prod
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward)
 
@@ -89,6 +90,7 @@ open Stacks.Cohomology.DerivedPushforward (derivedPushforward)
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /- The standard model of the derived category: the derived functors this file uses (derived
 pullback, pushforward, tensor product and internal Hom on ringed sites and topoi) are stated
@@ -102,7 +104,7 @@ attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqual
 
 section General
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y X' Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
 
 /-- **The Künneth form of condition (2) of Stacks 0DKG passes to `R𝓗om(P, -)`.** For a
@@ -160,13 +162,13 @@ end General
 
 section Affine
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {U V U' V' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {U V U' V' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
   (f₀ : U ⟶ V) (g₀ : V' ⟶ V) (f₀' : U' ⟶ V') (g₀' : U' ⟶ U) (w₀ : g₀' ≫ f₀ = f₀' ≫ g₀)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
 /-- `Lf^*Rg_*𝒪_{V'}` has finite Tor dimension on `U` when `Γ(V) ⟶ Γ(V')` has. -/
 theorem hasFiniteTorDimension_smallEtaleDerivedModulePullback_derivedPushforward_representedSpaceMap
     (hfin : HasFiniteTorDimensionRingHom (representedAffineRingCatHom B S hS g₀).hom)
@@ -183,8 +185,8 @@ theorem hasFiniteTorDimension_smallEtaleDerivedModulePullback_derivedPushforward
 /-- `Lf^*Rg_*𝒪_{V'}` has finite Tor dimension on `U`, transported to the model of the derived
 category. -/
 private theorem hasFiniteTorDimension_model_pullback_pushforward_structureDerived
-    {U V V' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V')] (f₀ : U ⟶ V) (g₀ : V' ⟶ V)
+    {U V V' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')] (f₀ : U ⟶ V) (g₀ : V' ⟶ V)
     (hfin : HasFiniteTorDimensionRingHom (representedAffineRingCatHom B S hS g₀).hom) :
     Stacks.SheafOfModules.DerivedTensorProduct.HasFiniteTorDimension.{u, u, u, u + 1}
       (Stacks.SheafOfModules.canonicalDerivedTensorProduct
@@ -357,3 +359,4 @@ end Affine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -7,6 +7,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.CokernelAffineSurjectivity
 public import StacksFrontier.AlgebraicGeometry.Spaces.QuasicoherentEtaleChart
 public import StacksFrontier.AlgebraicGeometry.Spaces.SliceAffineComparison
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance 10000]
   AlgebraicGeometry.Space.hasKernel_modules_CoherentCompletionExistence
@@ -14,6 +15,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheaf
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -36,14 +38,15 @@ over `U`
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.Space.C1573
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
@@ -53,7 +56,7 @@ affine chart.** -/
 theorem C1573.idealPowerMultiple_eq_bot_of_surjective_affineChart
     (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
     (M : Modules.{u, u} B S hS F hF) (hMcart : IsCartesianOnAffineCharts M) (k : ℕ)
-    (U : SmallEtale B S hS F) (hU : IsAffine (chartScheme U))
+    (U : SmallEtale B S hS F) (hU : AlgebraicGeometry.IsAffine (chartScheme U))
     (hUsurj : IsSurjective B S hS U.obj.hom)
     (h : ∀ r ∈ chartSectionIdeal B S hS F hF 𝓘 U ^ k, ∀ x : M.val.obj (op U), r • x = 0) :
     idealPowerMultiple B S hS F hF 𝓘 k M = ⊥ := by
@@ -75,7 +78,7 @@ theorem C1573.idealPowerMultiple_eq_bot_of_surjective_affineChart
     (Submodule.smul_mem_smul hr (Submodule.mem_top : x ∈ ⊤))
   have h0 := (cokernel_π_app_eq_zero_iff B S hS F hF _ (op V) (r • x)).2 hmem
   have hbij := ConcreteCategory.bijective_of_isIso
-    ((SheafOfModules.evaluation
+    ((_root_.SheafOfModules.evaluation
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)) (op V)).map
         (cokernel.π (idealPowerMultiple B S hS F hF 𝓘 k M).ι))
   exact hbij.1 (h0.trans
@@ -87,7 +90,7 @@ theorem C1573.idealPowerMultiple_kernel_eq_bot_of_surjective_affineChart
     (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
     {M N : Modules.{u, u} B S hS F hF} (φ : M ⟶ N) (hM : IsCartesianOnAffineCharts M)
     (hN : IsCartesianOnAffineCharts N) (k : ℕ)
-    (U : SmallEtale B S hS F) (hU : IsAffine (chartScheme U))
+    (U : SmallEtale B S hS F) (hU : AlgebraicGeometry.IsAffine (chartScheme U))
     (hUsurj : IsSurjective B S hS U.obj.hom)
     (h : ∀ r ∈ chartSectionIdeal B S hS F hF 𝓘 U ^ k, ∀ x : M.val.obj (op U),
       φ.val.app (op U) x = 0 → r • x = 0) :
@@ -96,7 +99,7 @@ theorem C1573.idealPowerMultiple_kernel_eq_bot_of_surjective_affineChart
     (isCartesianOnAffineCharts_kernel φ hM hN) k U hU hUsurj fun r hr x => ?_
   have hinj : Function.Injective ((kernel.ι φ).val.app (op U)) :=
     (ModuleCat.mono_iff_injective _).mp
-      (inferInstanceAs (Mono ((SheafOfModules.evaluation
+      (inferInstanceAs (Mono ((_root_.SheafOfModules.evaluation
         (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)
         (op (U : (smallEtaleRingedSite B S hS F hF).C))).map (kernel.ι φ))))
   refine hinj ?_
@@ -112,7 +115,7 @@ theorem C1573.idealPowerMultiple_cokernel_eq_bot_of_surjective_affineChart
     (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
     {M N : Modules.{u, u} B S hS F hF} (φ : M ⟶ N) (hM : IsCartesianOnAffineCharts M)
     (hN : IsCartesianOnAffineCharts N) (k : ℕ)
-    (U : SmallEtale B S hS F) (hU : IsAffine (chartScheme U))
+    (U : SmallEtale B S hS F) (hU : AlgebraicGeometry.IsAffine (chartScheme U))
     (hUsurj : IsSurjective B S hS U.obj.hom)
     (h : ∀ r ∈ chartSectionIdeal B S hS F hF 𝓘 U ^ k, ∀ y : N.val.obj (op U),
       ∃ x : M.val.obj (op U), φ.val.app (op U) x = r • y) :
@@ -128,3 +131,4 @@ theorem C1573.idealPowerMultiple_cokernel_eq_bot_of_surjective_affineChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -30,8 +30,8 @@ unbounded derived direct image `Rg_*`, and it commutes with the derived tensor p
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance] Stacks.EtaleCohomology.additive_etaleModulesEquivalence
 
@@ -41,7 +41,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
 open Stacks.Cohomology.ProjectionFormulaInternalHomOnRingedTopoi
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
 universe u r
 

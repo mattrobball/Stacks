@@ -84,11 +84,11 @@ namespace AlgebraicGeometry.AffineSpace
 value at those coordinates.**  The polynomial is read as a function through
 `AlgebraicGeometry.AffineSpace.ΓIso`, after transporting its coefficients along
 `AlgebraicGeometry.Scheme.ΓSpecIso`. -/
-theorem homOfVector_appTop_ΓIso_inv_map {n : Type u} {κ : Type u} [CommRing κ] (a : n → κ)
+theorem _root_.Stacks.AlgebraicGeometry.AffineSpace.homOfVector_appTop_ΓIso_inv_map {n : Type u} {κ : Type u} [CommRing κ] (a : n → κ)
     (F : MvPolynomial n κ) :
     (homOfVector (𝟙 (Spec (CommRingCat.of κ)))
           (fun q => (Scheme.ΓSpecIso (CommRingCat.of κ)).inv (a q))).appTop
-        ((ΓIso n (Spec (CommRingCat.of κ))).inv
+        ((Stacks.AlgebraicGeometry.AffineSpace.ΓIso n (Spec (CommRingCat.of κ))).inv
           (MvPolynomial.map (Scheme.ΓSpecIso (CommRingCat.of κ)).inv.hom F)) =
       (Scheme.ΓSpecIso (CommRingCat.of κ)).inv (MvPolynomial.eval a F) := by
   set pt := homOfVector (𝟙 (Spec (CommRingCat.of κ)))
@@ -96,16 +96,16 @@ theorem homOfVector_appTop_ΓIso_inv_map {n : Type u} {κ : Type u} [CommRing κ
   have := congrArg (fun ψ : MvPolynomial n κ →+* Γ(Spec (CommRingCat.of κ), ⊤) => ψ F)
     (MvPolynomial.ringHom_ext
       (f := pt.appTop.hom.comp
-        (((ΓIso n (Spec (CommRingCat.of κ))).inv).hom.comp
+        (((Stacks.AlgebraicGeometry.AffineSpace.ΓIso n (Spec (CommRingCat.of κ))).inv).hom.comp
           (MvPolynomial.map (Scheme.ΓSpecIso (CommRingCat.of κ)).inv.hom)))
       (g := (Scheme.ΓSpecIso (CommRingCat.of κ)).inv.hom.comp (MvPolynomial.eval a))
       (fun r => ?_) (fun i => ?_))
   · exact this
-  · have hC : (ΓIso n (Spec (CommRingCat.of κ))).inv
+  · have hC : (Stacks.AlgebraicGeometry.AffineSpace.ΓIso n (Spec (CommRingCat.of κ))).inv
         (MvPolynomial.C ((Scheme.ΓSpecIso (CommRingCat.of κ)).inv r)) =
         (𝔸(n; Spec (CommRingCat.of κ)) ↘ Spec (CommRingCat.of κ)).appTop
           ((Scheme.ΓSpecIso (CommRingCat.of κ)).inv r) := by
-      rw [← ΓIso_hom_appTop (n := n) ((Scheme.ΓSpecIso (CommRingCat.of κ)).inv r),
+      rw [← Stacks.AlgebraicGeometry.AffineSpace.ΓIso_hom_appTop (n := n) ((Scheme.ΓSpecIso (CommRingCat.of κ)).inv r),
         ← CommRingCat.comp_apply, Iso.hom_inv_id]
       rfl
     have hover : pt.appTop
@@ -121,9 +121,9 @@ theorem homOfVector_appTop_ΓIso_inv_map {n : Type u} {κ : Type u} [CommRing κ
         CommRingCat.id_apply] using h
     simp only [RingHom.coe_comp, Function.comp_apply, MvPolynomial.map_C, MvPolynomial.eval_C]
     rw [hC, hover]
-  · have hX : (ΓIso n (Spec (CommRingCat.of κ))).inv (MvPolynomial.X i) =
+  · have hX : (Stacks.AlgebraicGeometry.AffineSpace.ΓIso n (Spec (CommRingCat.of κ))).inv (MvPolynomial.X i) =
         coord (Spec (CommRingCat.of κ)) i := by
-      rw [← ΓIso_hom_coord (n := n) (S := Spec (CommRingCat.of κ)) i, ← CommRingCat.comp_apply,
+      rw [← Stacks.AlgebraicGeometry.AffineSpace.ΓIso_hom_coord (n := n) (S := Spec (CommRingCat.of κ)) i, ← CommRingCat.comp_apply,
         Iso.hom_inv_id]
       rfl
     simp only [RingHom.coe_comp, Function.comp_apply, MvPolynomial.map_X, MvPolynomial.eval_X]
@@ -144,7 +144,7 @@ abbrev tupleSpace (κ : Type u) [Field κ] (ι : Type u) (d : ℕ) : Scheme.{u} 
 space of tuples.** -/
 def spanDetFunction (e : Module.Basis (Fin d) κ W) (φ : (ι → κ) →ₗ[κ] W) :
     Γ(tupleSpace κ ι d, ⊤) :=
-  (AffineSpace.ΓIso (Fin d × ι) (Spec (CommRingCat.of κ))).inv
+  (AlgebraicGeometry.AffineSpace.ΓIso (Fin d × ι) (Spec (CommRingCat.of κ))).inv
     (MvPolynomial.map (Scheme.ΓSpecIso (CommRingCat.of κ)).inv.hom (spanDet e φ))
 
 /-- The function is nonzero as soon as the determinant is a nonzero polynomial: the two
@@ -155,7 +155,7 @@ theorem spanDetFunction_ne_zero (e : Module.Basis (Fin d) κ W) {φ : (ι → κ
   have hinj : Function.Injective (Scheme.ΓSpecIso (CommRingCat.of κ)).inv.hom :=
     (Scheme.ΓSpecIso (CommRingCat.of κ)).commRingCatIsoToRingEquiv.symm.injective
   have hmap : MvPolynomial.map (Scheme.ΓSpecIso (CommRingCat.of κ)).inv.hom (spanDet e φ) = 0 := by
-    have h := congrArg (AffineSpace.ΓIso (Fin d × ι) (Spec (CommRingCat.of κ))).hom h0
+    have h := congrArg (AlgebraicGeometry.AffineSpace.ΓIso (Fin d × ι) (Spec (CommRingCat.of κ))).hom h0
     rwa [spanDetFunction, ← CommRingCat.comp_apply, Iso.inv_hom_id, CommRingCat.id_apply,
       map_zero] at h
   exact spanDet_ne_zero e hφ
@@ -189,7 +189,7 @@ theorem tuplePoint_appTop_spanDetFunction (e : Module.Basis (Fin d) κ W) (φ : 
     (a : Fin d × ι → κ) :
     (tuplePoint a).appTop (spanDetFunction e φ) =
       (Scheme.ΓSpecIso (CommRingCat.of κ)).inv (MvPolynomial.eval a (spanDet e φ)) :=
-  AffineSpace.homOfVector_appTop_ΓIso_inv_map a (spanDet e φ)
+  AlgebraicGeometry.AffineSpace.homOfVector_appTop_ΓIso_inv_map a (spanDet e φ)
 
 /-- **A `κ`-point of `𝔸^(Fin d × ι)_κ` lies in the open exactly when the images of its tuple
 span `W`.** -/

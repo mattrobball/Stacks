@@ -45,56 +45,58 @@ fibre separately.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CommRingCat
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 038V**, the equivalence of conditions (1) and (2). For a locally
 Noetherian scheme over a field, geometric regularity is regularity of every base change to a
 finitely generated field extension. -/
 public theorem isGeometricallyRegular_iff_isRegular_baseChange (k : Type u) [Field k]
-    (X : Scheme.{u}) [IsLocallyNoetherian X] (f : X ⟶ Spec (.of k)) :
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     IsGeometricallyRegular f ↔
       ∀ (K : Type u) [Field K] [Algebra k K] [Algebra.EssFiniteType k K],
-        IsRegular (pullback f (Spec.map (ofHom (algebraMap k K)))) := by
+        IsRegular (pullback f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k K)))) := by
   refine ⟨fun h K _ _ _ => ?_, fun h x K _ _ _ x' _ => ?_⟩
-  · have _ : IsLocallyNoetherian (pullback f (Spec.map (ofHom (algebraMap k K)))) :=
+  · have _ : AlgebraicGeometry.IsLocallyNoetherian (pullback f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k K)))) :=
       (isLocallyNoetherian_baseChange_iff k K X f).mp inferInstance
     exact (isRegular_iff_regular_stalks _).mpr ⟨inferInstance, fun z =>
-      h (pullback.fst f (Spec.map (ofHom (algebraMap k K))) z) K z rfl⟩
+      h (pullback.fst f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k K))) z) K z rfl⟩
   · exact ((isRegular_iff_regular_stalks _).mp (h K)).2 x'
 
 /-- The members of a smooth covering family are smooth. -/
-private theorem smooth_zeroHypercover_f {X : Scheme.{u}}
-    (𝒰 : (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})).ZeroHypercover X) (i) :
-    Smooth (𝒰.f i) := by
+private theorem smooth_zeroHypercover_f {X : AlgebraicGeometry.Scheme.{u}}
+    (𝒰 : (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})).ZeroHypercover X) (i) :
+    AlgebraicGeometry.Smooth (𝒰.f i) := by
   have hm := 𝒰.mem₀
   change Presieve.ofArrows _ 𝒰.f ∈
-    (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})).coverings X at hm
-  exact ((Scheme.ofArrows_mem_precoverage_iff
-    (P := @Smooth) (S := X) (X := 𝒰.X) (f := 𝒰.f)).mp hm).2 i
+    (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})).coverings X at hm
+  exact ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+    (P := @AlgebraicGeometry.Smooth) (S := X) (X := 𝒰.X) (f := 𝒰.f)).mp hm).2 i
 
 /-- **Stacks Project, Tag 036D.** Geometric regularity of a locally Noetherian scheme over a
 field may be tested on a smooth covering family of the scheme. -/
 public theorem isGeometricallyRegular_iff_of_smoothZeroHypercover {k : Type u} [Field k]
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (f : X ⟶ Spec (.of k))
-    (𝒰 : (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})).ZeroHypercover X) :
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (𝒰 : (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})).ZeroHypercover X) :
     IsGeometricallyRegular f ↔ ∀ i, IsGeometricallyRegular (𝒰.f i ≫ f) := by
-  have hNi (i) : IsLocallyNoetherian (𝒰.X i) := by
+  have hNi (i) : AlgebraicGeometry.IsLocallyNoetherian (𝒰.X i) := by
     have := smooth_zeroHypercover_f 𝒰 i
-    exact LocallyOfFiniteType.isLocallyNoetherian (𝒰.f i)
+    exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (𝒰.f i)
   have _ := hNi
   have key : ∀ (K : Type u) [Field K] [Algebra k K] [Algebra.EssFiniteType k K],
-      IsRegular (pullback f (Spec.map (ofHom (algebraMap k K)))) ↔
-        ∀ i, IsRegular (pullback (𝒰.f i ≫ f) (Spec.map (ofHom (algebraMap k K)))) := by
+      IsRegular (pullback f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k K)))) ↔
+        ∀ i, IsRegular (pullback (𝒰.f i ≫ f) (AlgebraicGeometry.Spec.map (ofHom (algebraMap k K)))) := by
     intro K _ _ _
-    refine (ObjectProperty.iff_of_zeroHypercover (P := fun Z : Scheme.{u} => IsRegular Z)
-      (𝒰.pullback₁ (pullback.fst f (Spec.map (ofHom (algebraMap k K)))))).trans
+    refine (ObjectProperty.iff_of_zeroHypercover (P := fun Z : AlgebraicGeometry.Scheme.{u} => IsRegular Z)
+      (𝒰.pullback₁ (pullback.fst f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k K)))))).trans
       (forall_congr' fun i => ?_)
     exact ObjectProperty.prop_iff_of_iso _
-      (compPullbackIso f (Spec.map (ofHom (algebraMap k K))) (𝒰.f i))
+      (compPullbackIso f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k K))) (𝒰.f i))
   rw [isGeometricallyRegular_iff_isRegular_baseChange k X f]
   refine ⟨fun h i => ?_, fun h K _ _ _ => ?_⟩
   · exact (isGeometricallyRegular_iff_isRegular_baseChange k (𝒰.X i) (𝒰.f i ≫ f)).mpr
@@ -104,10 +106,10 @@ public theorem isGeometricallyRegular_iff_of_smoothZeroHypercover {k : Type u} [
 
 /-- A fibre of a morphism of schemes is geometrically regular exactly when the corresponding
 fibres of the members of a smooth covering family of the source are. -/
-private theorem isGeometricallyRegular_fiber_iff_of_smoothZeroHypercover {X Y : Scheme.{u}}
+private theorem isGeometricallyRegular_fiber_iff_of_smoothZeroHypercover {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y)
-    (𝒰 : (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})).ZeroHypercover X)
-    (y : Y) (hnoeth : IsLocallyNoetherian (f.fiber y)) :
+    (𝒰 : (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})).ZeroHypercover X)
+    (y : Y) (hnoeth : AlgebraicGeometry.IsLocallyNoetherian (f.fiber y)) :
     IsGeometricallyRegular (f.fiberToSpecResidueField y) ↔
       ∀ i, IsGeometricallyRegular ((𝒰.f i ≫ f).fiberToSpecResidueField y) := by
   refine (isGeometricallyRegular_iff_of_smoothZeroHypercover
@@ -124,22 +126,22 @@ private theorem isGeometricallyRegular_fiber_iff_of_smoothZeroHypercover {X Y : 
 the source for the smooth topology. -/
 @[stacks 07RA "smooth local on the source"]
 public instance regularWithLocallyNoetherianFibers_isLocalAtSource_smooth :
-    (regularWithLocallyNoetherianFibers : MorphismProperty Scheme.{u}).IsLocalAtSource
-      (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})) := by
+    (regularWithLocallyNoetherianFibers : MorphismProperty AlgebraicGeometry.Scheme.{u}).IsLocalAtSource
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})) := by
   have _ := regularWithLocallyNoetherianFibers_respectsIso.{u}
   have hnoethLocal : MorphismProperty.IsLocalAtSource
-      (locallyNoetherianFibers : MorphismProperty Scheme.{u})
-      (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})) :=
+      (locallyNoetherianFibers : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     MorphismProperty.IsLocalAtSource.of_le Scheme.smoothPrecoverage_le_fppfPrecoverage
   have hflatLocal : MorphismProperty.IsLocalAtSource
-      (@Flat : MorphismProperty Scheme.{u})
-      (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})) :=
+      (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     MorphismProperty.IsLocalAtSource.of_le Scheme.smoothPrecoverage_le_fpqcPrecoverage
   refine MorphismProperty.IsLocalAtSource.mk_of_iff_of_zeroHypercover fun {X Y} f 𝒰 => ?_
   have hnoeth_iff : locallyNoetherianFibers f ↔ ∀ i, locallyNoetherianFibers (𝒰.f i ≫ f) :=
     MorphismProperty.IsLocalAtSource.iff_of_zeroHypercover (P := locallyNoetherianFibers) 𝒰
-  have hflat_iff : Flat f ↔ ∀ i, Flat (𝒰.f i ≫ f) :=
-    MorphismProperty.IsLocalAtSource.iff_of_zeroHypercover (P := @Flat) 𝒰
+  have hflat_iff : AlgebraicGeometry.Flat f ↔ ∀ i, AlgebraicGeometry.Flat (𝒰.f i ≫ f) :=
+    MorphismProperty.IsLocalAtSource.iff_of_zeroHypercover (P := @AlgebraicGeometry.Flat) 𝒰
   constructor
   · rintro ⟨hn, hr⟩ i
     obtain ⟨hflat, hgeom⟩ :=
@@ -160,3 +162,4 @@ public instance regularWithLocallyNoetherianFibers_isLocalAtSource_smooth :
         (𝒰.f i ≫ f)).mp (h i).2).2 y
 
 end AlgebraicGeometry
+end Stacks

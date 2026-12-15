@@ -92,7 +92,7 @@ universes are independent.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
-open AlgebraicGeometry (RingedSite)
+open _root_.Stacks.AlgebraicGeometry (RingedSite)
 open Stacks.Sheaves.RingedToposModules
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
@@ -112,23 +112,23 @@ section of `R`; this is that reading, for the sections of `R` presented as an el
 `RingCat.sectionsSubring`.
 
 At `a = 1` it is `CategoryTheory.Sheaf.ringOneHom`, by `ringSectionHom_one`. -/
-def ringSectionHom (R : Sheaf J RingCat.{w}) (a : RingCat.sectionsSubring R.obj) :
-    ⊤_ (Sheaf J (Type w)) ⟶ ringSheaf R :=
-  constHom (E := ringSheaf R) (fun Z ↦ a.val Z) (fun g ↦ a.property g)
+def _root_.Stacks.CategoryTheory.Sheaf.ringSectionHom (R : Sheaf J RingCat.{w}) (a : RingCat.sectionsSubring R.obj) :
+    ⊤_ (Sheaf J (Type w)) ⟶ Stacks.CategoryTheory.Sheaf.ringSheaf R :=
+  Stacks.CategoryTheory.Sheaf.constHom (E := Stacks.CategoryTheory.Sheaf.ringSheaf R) (fun Z ↦ a.val Z) (fun g ↦ a.property g)
 
 /-- The unit section of a sheaf of rings, read as a morphism out of the terminal sheaf, is
 `CategoryTheory.Sheaf.ringOneHom`. -/
 @[simp]
-lemma ringSectionHom_one (R : Sheaf J RingCat.{w}) : ringSectionHom R 1 = ringOneHom R :=
+lemma _root_.Stacks.CategoryTheory.Sheaf.ringSectionHom_one (R : Sheaf J RingCat.{w}) : Stacks.CategoryTheory.Sheaf.ringSectionHom R 1 = Stacks.CategoryTheory.Sheaf.ringOneHom R :=
   rfl
 
 /-- The morphism `CategoryTheory.Sheaf.ringSectionHom R a` sends the unique section of the
 terminal sheaf over `Z` to the section `a` over `Z`. -/
 @[simp]
-lemma ringSectionHom_hom_app (R : Sheaf J RingCat.{w})
+lemma _root_.Stacks.CategoryTheory.Sheaf.ringSectionHom_hom_app (R : Sheaf J RingCat.{w})
     (a : RingCat.sectionsSubring R.obj) (Z : Cᵒᵖ)
     (p : (⊤_ (Sheaf J (Type w))).obj.obj Z) :
-    (ringSectionHom R a).hom.app Z p = a.val Z :=
+    (Stacks.CategoryTheory.Sheaf.ringSectionHom R a).hom.app Z p = a.val Z :=
   rfl
 
 variable [J.HasSheafCompose (forget AddCommGrpCat.{w})]
@@ -138,11 +138,11 @@ Under the identification of morphisms out of the free sheaf of modules of rank o
 sections of the underlying sheaf of sets, the endomorphism
 `Stacks.Cohomology.SiteModules.unitEnd` of multiplication by `a` is `a` itself: its value at the
 unit section is `1 * a = a`. -/
-lemma unitTerminalHomEquiv_unitEnd (R : Sheaf J RingCat.{w})
+lemma _root_.Stacks.CategoryTheory.Sheaf.unitTerminalHomEquiv_unitEnd (R : Sheaf J RingCat.{w})
     (a : RingCat.sectionsSubring R.obj) :
-    unitTerminalHomEquiv R (SheafOfModules.unit R)
-        (Stacks.Cohomology.SiteModules.unitEnd R a) = ringSectionHom R a :=
-  hom_ext_sections fun Z _ ↦ one_mul (a.val Z)
+    Stacks.CategoryTheory.Sheaf.unitTerminalHomEquiv R (SheafOfModules.unit R)
+        (Stacks.Cohomology.SiteModules.unitEnd R a) = Stacks.CategoryTheory.Sheaf.ringSectionHom R a :=
+  Stacks.CategoryTheory.Sheaf.hom_ext_sections fun Z _ ↦ one_mul (a.val Z)
 
 end RingSection
 
@@ -189,9 +189,9 @@ is not type-correct at `implicit` transparency; this is the discipline recorded 
 implementation notes of
 `StacksFrontier.Algebra.Category.ModuleCat.Sheaf.RingedToposPullbackUnitValue`. -/
 lemma moduleSheafFunctor_map_pushforwardUnitSection :
-    (Sheaf.moduleSheafFunctor (ringSheaf Y.O)).map (pushforwardUnitSection f) =
+    (CategoryTheory.Sheaf.moduleSheafFunctor (ringSheaf Y.O)).map (pushforwardUnitSection f) =
       fSharpSet f :=
-  (congrArg (Sheaf.moduleSheafFunctor (ringSheaf Y.O)).map
+  (congrArg (CategoryTheory.Sheaf.moduleSheafFunctor (ringSheaf Y.O)).map
       ((pushforwardUnitSection_eq f).trans
         (congrArg (fun e : SheafOfModules.unit (ringSheaf X.O) ≅
               (f.pullbackModules).obj (SheafOfModules.unit (ringSheaf Y.O)) ↦
@@ -213,17 +213,17 @@ family of sections.  Before it the map was pinned down only by
 free module of rank one it induces. -/
 theorem ringSectionHom_globalSectionsRingHom
     (a : RingCat.sectionsSubring (ringSheaf Y.O).obj) :
-    Sheaf.ringSectionHom (ringSheaf X.O) (globalSectionsRingHom f a) =
-      f.toToposHom.pushforwardTerminalHomEquiv (Sheaf.ringSheaf (ringSheaf X.O))
-        (Sheaf.ringSectionHom (ringSheaf Y.O) a ≫ fSharpSet f) := by
-  rw [← unitTerminalHomEquiv_unitEnd (ringSheaf X.O) (globalSectionsRingHom f a),
+    CategoryTheory.Sheaf.ringSectionHom (ringSheaf X.O) (globalSectionsRingHom f a) =
+      f.toToposHom.pushforwardTerminalHomEquiv (CategoryTheory.Sheaf.ringSheaf (ringSheaf X.O))
+        (CategoryTheory.Sheaf.ringSectionHom (ringSheaf Y.O) a ≫ fSharpSet f) := by
+  rw [← CategoryTheory.Sheaf.unitTerminalHomEquiv_unitEnd (ringSheaf X.O) (globalSectionsRingHom f a),
     unitEnd_globalSectionsRingHom, pushforwardUnitEndMap_eq,
     unitTerminalHomEquiv_pushforwardUnitHomEquiv]
-  change f.toToposHom.pushforwardTerminalHomEquiv (Sheaf.ringSheaf (ringSheaf X.O))
-      (unitTerminalHomEquiv (ringSheaf Y.O)
+  change f.toToposHom.pushforwardTerminalHomEquiv (CategoryTheory.Sheaf.ringSheaf (ringSheaf X.O))
+      (CategoryTheory.Sheaf.unitTerminalHomEquiv (ringSheaf Y.O)
         ((pushforwardModules f).obj (SheafOfModules.unit (ringSheaf X.O)))
         (unitEnd (ringSheaf Y.O) a ≫ pushforwardUnitSection f)) = _
-  rw [unitTerminalHomEquiv_comp, unitTerminalHomEquiv_unitEnd,
+  rw [CategoryTheory.Sheaf.unitTerminalHomEquiv_comp, CategoryTheory.Sheaf.unitTerminalHomEquiv_unitEnd,
     moduleSheafFunctor_map_pushforwardUnitSection]
   rfl
 
@@ -241,9 +241,9 @@ theorem ringSectionHom_comp_fSharpSet
     (a : RingCat.sectionsSubring (ringSheaf Y.O).obj)
     (α : ⊤_ (Sheaf Y.J (Type w')) ⟶
       f.toToposHom.pushforward.obj (⊤_ (Sheaf X.J (Type w)))) :
-    Sheaf.ringSectionHom (ringSheaf Y.O) a ≫ fSharpSet f =
+    CategoryTheory.Sheaf.ringSectionHom (ringSheaf Y.O) a ≫ fSharpSet f =
       α ≫ f.toToposHom.pushforward.map
-        (Sheaf.ringSectionHom (ringSheaf X.O) (globalSectionsRingHom f a)) :=
+        (CategoryTheory.Sheaf.ringSectionHom (ringSheaf X.O) (globalSectionsRingHom f a)) :=
   ((Equiv.symm_apply_eq _).mpr (ringSectionHom_globalSectionsRingHom f a)).symm.trans
     (MorphismOfTopoi.pushforwardTerminalHomEquiv_symm_eq f.toToposHom _ _ α)
 
@@ -259,22 +259,22 @@ inverse-image form, so the two cancel.  This is what makes the value at an objec
 readable off, in `Stacks.Cohomology.SiteModules.globalSectionsRingHom_val_apply`. -/
 theorem ringSectionHom_globalSectionsRingHom_inverseImage
     (a : RingCat.sectionsSubring (ringSheaf Y.O).obj) :
-    Sheaf.ringSectionHom (ringSheaf X.O) (globalSectionsRingHom f a) =
+    CategoryTheory.Sheaf.ringSectionHom (ringSheaf X.O) (globalSectionsRingHom f a) =
       (MorphismOfTopoi.inverseImageTerminalIso f.toToposHom).inv ≫
-        f.toToposHom.inverseImage.map (Sheaf.ringSectionHom (ringSheaf Y.O) a) ≫
+        f.toToposHom.inverseImage.map (CategoryTheory.Sheaf.ringSectionHom (ringSheaf Y.O) a) ≫
           (sheafCompose X.J (forget RingCat.{w})).map f.fSharpInverseImage := by
   refine (ringSectionHom_globalSectionsRingHom f a).trans ?_
   change (MorphismOfTopoi.inverseImageTerminalIso f.toToposHom).inv ≫
-      (f.toToposHom.adj.homEquiv _ (Sheaf.ringSheaf (ringSheaf X.O))).symm
-        (Sheaf.ringSectionHom (ringSheaf Y.O) a ≫ fSharpSet f) = _
-  rw [show fSharpSet f = f.toToposHom.adj.homEquiv (Sheaf.ringSheaf (ringSheaf Y.O))
-      (Sheaf.ringSheaf (ringSheaf X.O))
+      (f.toToposHom.adj.homEquiv _ (CategoryTheory.Sheaf.ringSheaf (ringSheaf X.O))).symm
+        (CategoryTheory.Sheaf.ringSectionHom (ringSheaf Y.O) a ≫ fSharpSet f) = _
+  rw [show fSharpSet f = f.toToposHom.adj.homEquiv (CategoryTheory.Sheaf.ringSheaf (ringSheaf Y.O))
+      (CategoryTheory.Sheaf.ringSheaf (ringSheaf X.O))
       ((sheafCompose X.J (forget RingCat.{w})).map f.fSharpInverseImage) from f.fSharp_adjunct,
     Adjunction.homEquiv_naturality_left_symm]
   exact congrArg (fun z ↦ (MorphismOfTopoi.inverseImageTerminalIso f.toToposHom).inv ≫
-      f.toToposHom.inverseImage.map (Sheaf.ringSectionHom (ringSheaf Y.O) a) ≫ z)
-    ((f.toToposHom.adj.homEquiv (Sheaf.ringSheaf (ringSheaf Y.O))
-      (Sheaf.ringSheaf (ringSheaf X.O))).symm_apply_apply _)
+      f.toToposHom.inverseImage.map (CategoryTheory.Sheaf.ringSectionHom (ringSheaf Y.O) a) ≫ z)
+    ((f.toToposHom.adj.homEquiv (CategoryTheory.Sheaf.ringSheaf (ringSheaf Y.O))
+      (CategoryTheory.Sheaf.ringSheaf (ringSheaf X.O))).symm_apply_apply _)
 
 /-- **The value of `globalSectionsRingHom f a` over an object `Z` of `C`.**  It is the value over
 `Z` of the inverse image `f⁻¹a` of the global section `a`, pushed through the inverse-image form
@@ -285,10 +285,10 @@ theorem globalSectionsRingHom_val_apply
     (a : RingCat.sectionsSubring (ringSheaf Y.O).obj) (Z : X.Cᵒᵖ) :
     (globalSectionsRingHom f a).val Z =
       ((MorphismOfTopoi.inverseImageTerminalIso f.toToposHom).inv ≫
-        f.toToposHom.inverseImage.map (Sheaf.ringSectionHom (ringSheaf Y.O) a) ≫
+        f.toToposHom.inverseImage.map (CategoryTheory.Sheaf.ringSectionHom (ringSheaf Y.O) a) ≫
           (sheafCompose X.J (forget RingCat.{w})).map f.fSharpInverseImage).hom.app Z
-        (Sheaf.terminalSheafSection X.J Z) := by
-  rw [← ringSectionHom_globalSectionsRingHom_inverseImage, ringSectionHom_hom_app]
+        (CategoryTheory.Sheaf.terminalSheafSection X.J Z) := by
+  rw [← ringSectionHom_globalSectionsRingHom_inverseImage, CategoryTheory.Sheaf.ringSectionHom_hom_app]
 
 /-- **The value of `globalSectionsRingHom f a` over an object `Z` of `C`**, with the structure
 map applied as a ring homomorphism on sections over `Z`: it is
@@ -302,8 +302,8 @@ theorem globalSectionsRingHom_val_apply_fSharpInverseImage
       (f.fSharpInverseImage.hom.app Z).hom
         (((MorphismOfTopoi.inverseImageTerminalIso f.toToposHom).inv ≫
           f.toToposHom.inverseImage.map
-            (Sheaf.ringSectionHom (ringSheaf Y.O) a)).hom.app Z
-          (Sheaf.terminalSheafSection X.J Z)) :=
+            (CategoryTheory.Sheaf.ringSectionHom (ringSheaf Y.O) a)).hom.app Z
+          (CategoryTheory.Sheaf.terminalSheafSection X.J Z)) :=
   (globalSectionsRingHom_val_apply f a Z).trans rfl
 
 end Stacks.Cohomology.SiteModules

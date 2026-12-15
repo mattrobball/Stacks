@@ -33,11 +33,13 @@ algebra.
 * [Stacks Project, Tag 02GL](https://stacks.math.columbia.edu/tag/02GL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 namespace Algebra.IsFiniteSplit
+open scoped _root_.Algebra _root_.Algebra.IsFiniteSplit
 
 /-- The spectrum of a totally split algebra over a field has exactly as many points as the
 dimension of the algebra. -/
@@ -68,3 +70,4 @@ public theorem natCard_algHom_eq_finrank {K : Type u} {A : Type v} [Field K]
 end Algebra.IsFiniteSplit
 
 end
+end Stacks

@@ -82,22 +82,22 @@ morphism `φ : 𝒪_X[-i] ⟶ K` evaluating to the Leray image of `ξ`. -/
 theorem eq_pushClass_of_evalUnit
     (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing X))) (i : ℤ)
     (ξ : cohomologyModule ((derivedPushforward f).obj K) i)
-    (φ : DerivedCategory.Q.obj (unitComplex X i) ⟶ K)
+    (φ : DerivedCategory.Q.obj (DerivedGlobalCupProduct.unitComplex X i) ⟶ K)
     (hφ : evalUnit K i φ = lerayMap f K i ξ) :
     ξ = ((DerivedCategory.homologyFunctor _ i).map ((baseSections Y).map
-      ((derivedPushforward f).map φ))).hom (pushClass f (unitComplex X i) i (unitCycle X i)) := by
+      ((derivedPushforward f).map φ))).hom (pushClass f (DerivedGlobalCupProduct.unitComplex X i) i (unitCycle X i)) := by
   apply lerayMap_injective f K i
   refine Eq.trans ?_ (lerayMap_naturality f φ i _).symm
   refine hφ.symm.trans ?_
-  exact congrArg _ (lerayMap_pushClass f (unitComplex X i) i (unitCycle X i)).symm
+  exact congrArg _ (lerayMap_pushClass f (DerivedGlobalCupProduct.unitComplex X i) i (unitCycle X i)).symm
 
 /-- Every class of `Hⁱ(Y, Rf_*K)` is pushed forward from the class of `1`. -/
 theorem exists_eq_pushClass
     (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing X))) (i : ℤ)
     (ξ : cohomologyModule ((derivedPushforward f).obj K) i) :
-    ∃ φ : DerivedCategory.Q.obj (unitComplex X i) ⟶ K,
+    ∃ φ : DerivedCategory.Q.obj (DerivedGlobalCupProduct.unitComplex X i) ⟶ K,
       ξ = ((DerivedCategory.homologyFunctor _ i).map ((baseSections Y).map
-        ((derivedPushforward f).map φ))).hom (pushClass f (unitComplex X i) i (unitCycle X i)) ∧
+        ((derivedPushforward f).map φ))).hom (pushClass f (DerivedGlobalCupProduct.unitComplex X i) i (unitCycle X i)) ∧
       evalUnit K i φ = lerayMap f K i ξ := by
   obtain ⟨φ, hφ⟩ := evalUnit_surjective K i (lerayMap f K i ξ)
   exact ⟨φ, eq_pushClass_of_evalUnit f K i ξ φ hφ, hφ⟩
@@ -107,40 +107,40 @@ theorem exists_eq_pushClass
 `evalUnit M j ψ`. -/
 theorem lerayCohomologyIso_relativeCupProduct_cupPairing_unit
     (K M : DerivedCategory (SheafOfModules.{u} (structureSheafRing X))) (i j : ℤ)
-    (φ : DerivedCategory.Q.obj (unitComplex X i) ⟶ K)
-    (ψ : DerivedCategory.Q.obj (unitComplex X j) ⟶ M) :
+    (φ : DerivedCategory.Q.obj (DerivedGlobalCupProduct.unitComplex X i) ⟶ K)
+    (ψ : DerivedCategory.Q.obj (DerivedGlobalCupProduct.unitComplex X j) ⟶ M) :
     (lerayCohomologyIso f (((derivedTensorProductFunctor X.sheaf).obj K).obj M) (i + j)).hom
       (((DerivedCategory.homologyFunctor _ (i + j)).map ((baseSections Y).map
         (relativeCupProduct f K M))).hom
         ((cupPairing (cupProductOnSpace Y) _ _ i j).hom
           (((DerivedCategory.homologyFunctor _ i).map ((baseSections Y).map
             ((derivedPushforward f).map φ))).hom
-              (pushClass f (unitComplex X i) i (unitCycle X i)) ⊗ₜ
+              (pushClass f (DerivedGlobalCupProduct.unitComplex X i) i (unitCycle X i)) ⊗ₜ
            ((DerivedCategory.homologyFunctor _ j).map ((baseSections Y).map
             ((derivedPushforward f).map ψ))).hom
-              (pushClass f (unitComplex X j) j (unitCycle X j))))) =
+              (pushClass f (DerivedGlobalCupProduct.unitComplex X j) j (unitCycle X j))))) =
       (cupPairing (cupProductOnSpace X) K M i j).hom (evalUnit K i φ ⊗ₜ evalUnit M j ψ) := by
   have e1 := cupPairing_naturality_apply (cupProductOnSpace Y) ((derivedPushforward f).map φ)
-    ((derivedPushforward f).map ψ) i j (pushClass f (unitComplex X i) i (unitCycle X i))
-    (pushClass f (unitComplex X j) j (unitCycle X j))
-  have e4 := lerayCohomologyIso_relativeCupProduct_pushClass f (unitComplex X i) (unitComplex X j)
+    ((derivedPushforward f).map ψ) i j (pushClass f (DerivedGlobalCupProduct.unitComplex X i) i (unitCycle X i))
+    (pushClass f (DerivedGlobalCupProduct.unitComplex X j) j (unitCycle X j))
+  have e4 := lerayCohomologyIso_relativeCupProduct_pushClass f (DerivedGlobalCupProduct.unitComplex X i) (DerivedGlobalCupProduct.unitComplex X j)
     (Stacks.SheafOfModules.isKFlat_single_obj_unit X.sheaf i)
     (Stacks.SheafOfModules.isKFlat_single_obj_unit X.sheaf j) i j (unitCycle X i) (unitCycle X j)
   have e5 := cupPairing_naturality_apply (cupProductOnSpace X) φ ψ i j
-    (globalClass (unitComplex X i) i (unitCycle X i))
-    (globalClass (unitComplex X j) j (unitCycle X j))
+    (globalClass (DerivedGlobalCupProduct.unitComplex X i) i (unitCycle X i))
+    (globalClass (DerivedGlobalCupProduct.unitComplex X j) j (unitCycle X j))
   have e2 := Stacks.Cohomology.DerivedRelativeCupProduct.relativeCupProduct_natural f φ ψ
   let G := baseSections Y ⋙ DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing Y)) (i + j)
   let w := (cupPairing (cupProductOnSpace Y) _ _ i j).hom
-      (pushClass f (unitComplex X i) i (unitCycle X i) ⊗ₜ
-        pushClass f (unitComplex X j) j (unitCycle X j))
+      (pushClass f (DerivedGlobalCupProduct.unitComplex X i) i (unitCycle X i) ⊗ₜ
+        pushClass f (DerivedGlobalCupProduct.unitComplex X j) j (unitCycle X j))
   have e3 : (G.map (relativeCupProduct f K M)).hom
       ((G.map ((Functor.uncurry.obj (derivedTensorProductFunctor Y.sheaf)).map
         ((derivedPushforward f).map φ ×ₘ (derivedPushforward f).map ψ))).hom w) =
       (G.map ((derivedPushforward f).map
         ((Functor.uncurry.obj (derivedTensorProductFunctor X.sheaf)).map (φ ×ₘ ψ)))).hom
-        ((G.map (relativeCupProduct f (DerivedCategory.Q.obj (unitComplex X i))
-          (DerivedCategory.Q.obj (unitComplex X j)))).hom w) := by
+        ((G.map (relativeCupProduct f (DerivedCategory.Q.obj (DerivedGlobalCupProduct.unitComplex X i))
+          (DerivedCategory.Q.obj (DerivedGlobalCupProduct.unitComplex X j)))).hom w) := by
     refine (functor_map_comp₂_apply G _ _ w).symm.trans ?_
     refine (congrArg (fun g => (G.map g).hom w) e2).trans ?_
     exact functor_map_comp₂_apply G _ _ w
@@ -156,13 +156,13 @@ theorem lerayCohomologyIso_relativeCupProduct_cupPairing_of_eq
     (K M : DerivedCategory (SheafOfModules.{u} (structureSheafRing X))) (i j : ℤ)
     (ξ : cohomologyModule ((derivedPushforward f).obj K) i)
     (η : cohomologyModule ((derivedPushforward f).obj M) j)
-    (φ : DerivedCategory.Q.obj (unitComplex X i) ⟶ K)
-    (ψ : DerivedCategory.Q.obj (unitComplex X j) ⟶ M)
+    (φ : DerivedCategory.Q.obj (DerivedGlobalCupProduct.unitComplex X i) ⟶ K)
+    (ψ : DerivedCategory.Q.obj (DerivedGlobalCupProduct.unitComplex X j) ⟶ M)
     (hξ : ξ = ((DerivedCategory.homologyFunctor _ i).map ((baseSections Y).map
-        ((derivedPushforward f).map φ))).hom (pushClass f (unitComplex X i) i (unitCycle X i)))
+        ((derivedPushforward f).map φ))).hom (pushClass f (DerivedGlobalCupProduct.unitComplex X i) i (unitCycle X i)))
     (hφ : evalUnit K i φ = lerayMap f K i ξ)
     (hη : η = ((DerivedCategory.homologyFunctor _ j).map ((baseSections Y).map
-        ((derivedPushforward f).map ψ))).hom (pushClass f (unitComplex X j) j (unitCycle X j)))
+        ((derivedPushforward f).map ψ))).hom (pushClass f (DerivedGlobalCupProduct.unitComplex X j) j (unitCycle X j)))
     (hψ : evalUnit M j ψ = lerayMap f M j η) :
     lerayMap f (((derivedTensorProductFunctor X.sheaf).obj K).obj M) (i + j)
       (((DerivedCategory.homologyFunctor _ (i + j)).map ((baseSections Y).map

@@ -39,7 +39,9 @@ algebra equivalence with the product.
 
 @[expose] public section
 
+namespace Stacks
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 universe u
 
@@ -173,3 +175,4 @@ public theorem exists_pow_mem_range_of_sub_mem_nilradical_map
   exact ⟨n, hn, b, (e.commutes b).symm.trans ((congrArg e hb).trans (by simp))⟩
 
 end IsLocalRing
+end Stacks

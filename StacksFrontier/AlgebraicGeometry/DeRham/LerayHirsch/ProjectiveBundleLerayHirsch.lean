@@ -39,9 +39,10 @@ it is stated for `r ≥ 1`.
 * [Stacks Project, Tag 0FMT](https://stacks.math.columbia.edu/tag/0FMT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.DeRhamDirectImage
 open Stacks.RelativeProj (projectiveBundle projectiveBundleToBase)
 open scoped Stacks.StandardDerivedModel
@@ -49,8 +50,9 @@ open scoped Stacks.StandardDerivedModel
 universe u
 
 namespace AlgebraicGeometry.DeRhamLerayHirsch
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (g : X ⟶ S) (E : X.Modules) [E.IsQuasicoherent] (r : ℕ)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ S) (E : X.Modules) [E.IsQuasicoherent] (r : ℕ)
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r]
 
 /-- **Stacks Project, Remark 0FUN: the Leray--Hirsch morphism of a projective bundle is an
@@ -65,8 +67,8 @@ theorem isIso_projectiveBundleLerayHirschMorphism :
     IsIso (projectiveBundleLerayHirschMorphism g E r) := by
   rcases r with _ | n
   · have := Stacks.ProjectiveBundleDeRham.isEmpty_projectiveBundle_of_rank_zero E
-    have : Smooth (projectiveBundleToBase X E) := inferInstance
-    have : IsProper (projectiveBundleToBase X E) := inferInstance
+    have : AlgebraicGeometry.Smooth (projectiveBundleToBase X E) := inferInstance
+    have : AlgebraicGeometry.IsProper (projectiveBundleToBase X E) := inferInstance
     refine isIso_lerayHirschMorphism _ g _ _ fun y => ?_
     have : IsEmpty ((projectiveBundleToBase X E).fiber y) :=
       Function.isEmpty ((projectiveBundleToBase X E).fiberι y).base
@@ -94,3 +96,4 @@ theorem isIso_biprodDesc_projectiveBundleLerayHirschMorphism (hr : 0 < r) :
 end AlgebraicGeometry.DeRhamLerayHirsch
 
 end
+end Stacks

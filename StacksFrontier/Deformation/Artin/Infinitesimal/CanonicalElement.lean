@@ -62,7 +62,8 @@ element follows from the naturality field of the tangent functor data.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v
 
@@ -88,7 +89,7 @@ variable (Λ A : Type u) [CommRing Λ] [CommRing A] [Algebra Λ A]
 /-- The module of differentials `Ω_{A/Λ}` as an object of `Mod_A`. -/
 public abbrev differentialsModule : ModuleCat.{u} A := ModuleCat.of A Ω[A⁄Λ]
 
-variable (B : BigFppfSite.{u})
+variable (B : AlgebraicGeometry.BigFppfSite.{u})
 
 /-- The module of differentials as a site module, given that its trivial square-zero
 extension occurs in the chosen big fppf site. -/
@@ -104,11 +105,11 @@ end Differentials
 section Canonical
 
 variable (Λ A : Type u) [CommRing Λ] [CommRing A] [Algebra Λ A]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable {X : Type v} [Category X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
-  (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
   (hΩ : B.Contains (Spec (squareZeroRing A (differentialsModule Λ A))))
 
 /-- The canonical section `a ↦ (a, d a)` of the square-zero projection, the lift of `x` it
@@ -122,7 +123,7 @@ public structure CanonicalDeformationData where
   sectionScheme : squareZeroOver A B S hS toS (differentialsSiteModule Λ A B hΩ) ⟶
     algebraOver A B S hS toS hA
   /-- It is the morphism of spectra determined by the section. -/
-  sectionScheme_spec : (BigFppfOver.toScheme B S hS).map sectionScheme =
+  sectionScheme_spec : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map sectionScheme =
     Spec.map (CommRingCat.ofHom sectionRing)
   /-- The section is a right inverse of the square-zero closed immersion. -/
   section_isRightInverse :
@@ -178,7 +179,7 @@ public def canonicalDeformationElement (baseMap : Spec (.of Λ) ⟶ S)
       Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom A Ω[A⁄Λ])) ≫ toS
     rw [← baseFactorization, ← Category.assoc, ← Category.assoc, ← Spec.map_comp,
       ← Spec.map_comp, hbase]
-  have hf : (BigFppfOver.toScheme B S hS).map f = Spec.map (CommRingCat.ofHom s) := rfl
+  have hf : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f = Spec.map (CommRingCat.ofHom s) := rfl
   have hright : squareZeroArrow A B S hS toS hA M ≫ f = 𝟙 (algebraOver A B S hS toS hA) := by
     ext
     change Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom A A Ω[A⁄Λ]).toRingHom) ≫
@@ -210,7 +211,7 @@ public def canonicalDeformationElement (baseMap : Spec (.of Λ) ⟶ S)
       eqToHom hx ≫ squareZeroArrow A B S hS toS hA M := by
     rw [IsHomLift.fac' p (eqToHom hx ≫ squareZeroArrow A B S hS toS hA M) ψ]
     simp
-  have underMkEq {Y Z : BigFppfOver B S hS} (h : Y = Z) (u : p.obj x ⟶ Y)
+  have underMkEq {Y Z : AlgebraicGeometry.BigFppfOver B S hS} (h : Y = Z) (u : p.obj x ⟶ Y)
       (v : p.obj x ⟶ Z) (huv : u ≫ eqToHom h = v) :
       (Under.mk u : Under (p.obj x)) = Under.mk v := by
     cases h
@@ -242,11 +243,11 @@ end Canonical
 section TangentMap
 
 variable (Λ A k : Type u) [CommRing Λ] [CommRing A] [Field k] [Algebra Λ A] [Algebra A k]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable {X : Type v} [Category X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
-  (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
   (hΩ : B.Contains (Spec (squareZeroRing A (differentialsModule Λ A))))
   (hk : B.Contains (Spec (squareZeroRing A (ModuleCat.of A k))))
   (baseMap : Spec (.of Λ) ⟶ S)
@@ -268,3 +269,4 @@ public def canonicalTangentMap (θ : Ω[A⁄Λ] →ₗ[A] k) :
 end TangentMap
 
 end Deformation.Artin
+end Stacks

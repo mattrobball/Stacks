@@ -33,16 +33,18 @@ the structure morphism is the `k`-structure of `Hom_{𝒪_X}(Ω_{X/k}, 𝒪_X)` 
 * [Stacks Project, Tag 0E41](https://stacks.math.columbia.edu/tag/0E41)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.derivationAddCommGroupModules
 
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory Stacks.Cohomology.SiteModules
 open scoped IsMulCommutative
 
 universe w v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Generic
 
@@ -84,7 +86,7 @@ theorem derivationSectionSmul_d (a : ∀ U, R.obj U)
 
 end Generic
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y : AlgebraicSpaces B S hS}
 
 /-- The sections of the structure ring sheaf of an algebraic space commute, in the shape the
@@ -180,7 +182,7 @@ variable {R : Type*} [CommRing R] (ψ : R →+* GlobalSectionRing (structureRing
 `ψ : R →+* Γ(X, 𝒪_X)`: `r` acts as multiplication by the global function `ψ r`. -/
 @[instance_reducible]
 def modulesLinearOfRingHom : Linear R (Modules.{u, u} B S hS X.obj X.property) :=
-  Linear.ofRingHom (D := Modules.{u, u} B S hS X.obj X.property) ψ
+  CategoryTheory.Linear.ofRingHom (D := Modules.{u, u} B S hS X.obj X.property) ψ
 
 /-- The `R`-module of derivations of `𝒪_X`, for a ring homomorphism `ψ : R →+* Γ(X, 𝒪_X)`:
 `r` acts as the global function `ψ r`. -/
@@ -218,3 +220,4 @@ end RingHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -18,7 +18,7 @@ part (7) of [Stacks, Tag 0FVV]: `ω_X^• ≅ ∧^d Ω_{X/k}[d]` and `ω_X ≅ �
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -36,7 +36,7 @@ theorem toNat_topologicalKrullDim_getD_of_smoothOfRelativeDimension {k : Type u}
     {X : Scheme.{u}} [Nonempty X] (d : ℕ) (f : X ⟶ Spec (.of k))
     [SmoothOfRelativeDimension d f] :
     ENat.toNat ((topologicalKrullDim X).getD 0) = d := by
-  rw [topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field d f]
+  rw [AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field d f]
   rfl
 
 section Module
@@ -86,10 +86,10 @@ theorem nonempty_relativeDualizingComplex_iso_and_relativeDualizingModule_iso_of
     Nonempty ((relativeDualizingComplex f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
         (DerivedPushforward.derivedStructureSheaf (Spec (.of k)))).obj ≅
       (DerivedCategory.singleFunctor X.Modules (-d)).obj
-        (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials f) d)) ∧
+        (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) d)) ∧
     Nonempty (relativeDualizingModule f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
         (DerivedPushforward.derivedStructureSheaf (Spec (.of k))) ≅
-      Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials f) d) :=
+      AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) d) :=
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
   let e := (singleFunctorExteriorPowerIsoRelativeDualizingComplex f d).symm

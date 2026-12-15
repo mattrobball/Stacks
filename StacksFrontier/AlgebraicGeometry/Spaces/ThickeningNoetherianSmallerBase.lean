@@ -98,9 +98,10 @@ because it argues through Stacks 03E8 instead.
 * [Stacks Project, Tag 0CYZ](https://stacks.math.columbia.edu/tag/0CYZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v w u
 
@@ -170,6 +171,7 @@ def relocalizeSubfunctorEquiv :
 end CategoryTheory.OverShriek
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -177,14 +179,14 @@ attribute [local instance] pointTopology
 
 section Properties
 
-variable (B : BigFppfSite.{u}) (T S : Scheme.{u}) (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (T S : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T) (hS : B.Contains S)
   (g : B.obj hT ⟶ B.obj hS)
 
 /-- **Being locally of finite presentation is unchanged by the lower-shriek extension of Stacks
 03I5 part (2)**, being an every-étale-chart condition. -/
 theorem isLocallyOfFinitePresentation_relocalizeMap_iff
     {X Y : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u} (k : X ⟶ Y) :
-    IsLocallyOfFinitePresentation B S hS ((OverShriek.relocalizePresheafFunctor g).map k) ↔
+    IsLocallyOfFinitePresentation B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map k) ↔
       IsLocallyOfFinitePresentation B T hT k :=
   holdsOnEveryEtaleChart_relocalizeMap_iff B T S hT hS g _ k
 
@@ -192,7 +194,7 @@ theorem isLocallyOfFinitePresentation_relocalizeMap_iff
 part (2)**, Stacks 03XP part (3): each of its three conjuncts is. -/
 theorem isFinitePresentation_relocalizeMap_iff
     {X Y : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u} (k : X ⟶ Y) :
-    IsFinitePresentation B S hS ((OverShriek.relocalizePresheafFunctor g).map k) ↔
+    IsFinitePresentation B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map k) ↔
       IsFinitePresentation B T hT k :=
   and_congr (isLocallyOfFinitePresentation_relocalizeMap_iff B T S hT hS g k)
     (and_congr (isQuasiCompact_relocalize_iff B T hT S hS g k)
@@ -203,9 +205,9 @@ theorem isFinitePresentation_relocalizeMap_iff
 scheme, and conversely every chart of the extension is the extension of a chart
 (`AlgebraicGeometry.exists_relocalizeChart`), with surjectivity and étaleness unchanged
 (`AlgebraicGeometry.presheaf_relocalizeChart_iff`). No algebraicity is needed. -/
-theorem hasEtaleLocalProperty_relocalize_iff (P : ObjectProperty Scheme.{u})
-    [P.IsLocal Scheme.etalePrecoverage] (F : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u) :
-    HasEtaleLocalProperty B S hS ((OverShriek.relocalizePresheafFunctor g).obj F) P ↔
+theorem hasEtaleLocalProperty_relocalize_iff (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsLocal AlgebraicGeometry.Scheme.etalePrecoverage] (F : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u) :
+    HasEtaleLocalProperty B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) P ↔
       HasEtaleLocalProperty B T hT F P := by
   have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
@@ -230,13 +232,13 @@ end Properties
 
 section Subspaces
 
-variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
   (g : B.obj hT ⟶ B.obj hS) {X : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u}
 
 /-- The subfunctor of `Λ_g X` cut out by a subfunctor of `X` is
 `CategoryTheory.OverShriek.relocalizeSubfunctorEquiv` of it. -/
 theorem relocalizeSubfunctorEquiv_apply (Z : Subfunctor X) :
-    OverShriek.relocalizeSubfunctorEquiv g Z = relocalizeSubfunctor B hT hS g Z :=
+    CategoryTheory.OverShriek.relocalizeSubfunctorEquiv g Z = relocalizeSubfunctor B hT hS g Z :=
   rfl
 
 /-- Algebraicity of a subfunctor is unchanged by the lower-shriek extension, Stacks 04SG. -/
@@ -250,7 +252,7 @@ private theorem isAlgebraicSpace_relocalizeSubfunctor_iff (Z : Subfunctor X) :
 
 /-- A property of the inclusion of a subfunctor tested on representable base changes is unchanged
 by the lower-shriek extension. -/
-private theorem presheaf_relocalizeSubfunctor_ι_iff (Q : MorphismProperty Scheme.{u})
+private theorem presheaf_relocalizeSubfunctor_ι_iff (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [Q.RespectsIso] (Z : Subfunctor X) :
     (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (relocalizeSubfunctor B hT hS g Z).ι ↔
       (Q.inverseImage (BigFppfOver.toScheme B T hT)).presheaf Z.ι := by
@@ -270,11 +272,11 @@ of a morphism of presheaves tested on representable base changes. -/
 theorem isOpenSubspace_relocalizeSubfunctor_iff (Z : Subfunctor X) :
     IsOpenSubspace B S hS (relocalizeSubfunctor B hT hS g Z) ↔ IsOpenSubspace B T hT Z := by
   have _ : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   exact and_congr (isAlgebraicSpace_relocalizeSubfunctor_iff B hT hS g Z)
     (presheaf_relocalizeSubfunctor_ι_iff B hT hS g
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}) Z)
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Z)
 
 /-- **Being a closed subspace is unchanged by the lower-shriek extension of Stacks 03I5 part
 (2).** The implication from `T` to `S` is
@@ -282,17 +284,17 @@ theorem isOpenSubspace_relocalizeSubfunctor_iff (Z : Subfunctor X) :
 theorem isClosedSubspace_relocalizeSubfunctor_iff (Z : Subfunctor X) :
     IsClosedSubspace B S hS (relocalizeSubfunctor B hT hS g Z) ↔ IsClosedSubspace B T hT Z := by
   have _ : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   exact ⟨fun h => ⟨(isAlgebraicSpace_relocalizeSubfunctor_iff B hT hS g Z).1 h.1,
       (presheaf_relocalizeSubfunctor_ι_iff B hT hS g
-        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) Z).1 h.2⟩,
+        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Z).1 h.2⟩,
     isClosedSubspace_relocalizeSubfunctor B hT hS g⟩
 
 /-- **Reading points over the larger base is a homeomorphism.** It is the bijection
 `AlgebraicGeometry.Space.pointsRelocalize_bijective`, continuous and closed. -/
 noncomputable def pointsRelocalizeHomeomorph (F : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u) :
-    points B T hT F ≃ₜ points B S hS ((OverShriek.relocalizePresheafFunctor g).obj F) :=
+    points B T hT F ≃ₜ points B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) :=
   (Equiv.ofBijective _ (pointsRelocalize_bijective B T S hT hS g F)).toHomeomorphOfContinuousClosed
     (continuous_pointsRelocalize B T S hT hS g F) (isClosedMap_pointsRelocalize B T S hT hS g F)
 
@@ -350,8 +352,8 @@ theorem isThickening_relocalizeSubfunctor_iff (Y : AlgebraicSpaces B T hT) (Z : 
 the equivalence of Stacks 04SG. -/
 def openSubspacesRelocalizeEquiv (F : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u) :
     OpenSubspaces B T hT F ≃
-      OpenSubspaces B S hS ((OverShriek.relocalizePresheafFunctor g).obj F) :=
-  (OverShriek.relocalizeSubfunctorEquiv g).subtypeEquiv fun Z =>
+      OpenSubspaces B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) :=
+  (CategoryTheory.OverShriek.relocalizeSubfunctorEquiv g).subtypeEquiv fun Z =>
     (isOpenSubspace_relocalizeSubfunctor_iff B hT hS g Z).symm
 
 /-- **The closed subspaces of `Λ_g F` are the closed subspaces of `F`**, Stacks 0CYZ across the
@@ -361,8 +363,8 @@ carries a family of closed subspaces of `F` forward, while this bijection also b
 subspace of `Λ_g F` back. -/
 def closedSubspacesRelocalizeEquiv (F : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u) :
     ClosedSubspaces B T hT F ≃
-      ClosedSubspaces B S hS ((OverShriek.relocalizePresheafFunctor g).obj F) :=
-  (OverShriek.relocalizeSubfunctorEquiv g).subtypeEquiv fun Z =>
+      ClosedSubspaces B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) :=
+  (CategoryTheory.OverShriek.relocalizeSubfunctorEquiv g).subtypeEquiv fun Z =>
     (isClosedSubspace_relocalizeSubfunctor_iff B hT hS g Z).symm
 
 /-- **Being of finite presentation, for the inclusion of a subspace, is unchanged by the
@@ -387,8 +389,8 @@ end Subspaces
 
 section OverIntegers
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Quasi-separatedness of Stacks 03BS part (3) is unchanged by viewing an algebraic space over
 the terminal scheme.** The implication from `S` to `Spec ℤ` is
@@ -396,28 +398,28 @@ the terminal scheme.** The implication from `S` to `Spec ℤ` is
 comparison `AlgebraicGeometry.Space.viewOverIntegersSelfIso`. -/
 theorem isAbsolutelyQuasiSeparated_viewOverIntegers_iff
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
-    IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ (viewOverIntegers B S hS hZ F) ↔
+    IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (viewOverIntegers B S hS hZ F) ↔
       IsAbsolutelyQuasiSeparated B S hS hZ F :=
-  ⟨isQuasiSeparatedOver_of_iso B (⊤_ Scheme.{u}) hZ (viewOverIntegersSelfIso B S hS hZ F),
+  ⟨isQuasiSeparatedOver_of_iso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegersSelfIso B S hS hZ F),
     isAbsolutelyQuasiSeparated_viewOverIntegers B S hS hZ F⟩
 
 /-- **Being Noetherian is unchanged by viewing an algebraic space over the terminal scheme**,
 Stacks 03EA: quasi-compactness, absolute quasi-separatedness and local Noetherianity of the
 étale charts are each unchanged. -/
 theorem isNoetherian_viewOverIntegers_iff (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
-    IsNoetherian B (⊤_ Scheme.{u}) hZ hZ (viewOverIntegers B S hS hZ F) ↔
+    IsNoetherian B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (viewOverIntegers B S hS hZ F) ↔
       IsNoetherian B S hS hZ F :=
   and_congr
-    (isQuasiCompactSpace_relocalize_iff B S hS (⊤_ Scheme.{u}) hZ
+    (isQuasiCompactSpace_relocalize_iff B S hS (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (integersMap B S hS hZ) F)
     (and_congr (isAbsolutelyQuasiSeparated_viewOverIntegers_iff B S hS hZ F)
-      (hasEtaleLocalProperty_relocalize_iff B S (⊤_ Scheme.{u}) hS hZ
+      (hasEtaleLocalProperty_relocalize_iff B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
         (integersMap B S hS hZ) _ F))
 
 /-- **Being a thickening is unchanged by viewing an algebraic space over the terminal scheme**,
 Stacks 05ZK part (1). -/
 theorem isThickening_viewOverIntegers_iff (Y : AlgebraicSpaces B S hS) (Z : Subfunctor Y.obj) :
-    IsThickening B (⊤_ Scheme.{u}) hZ
+    IsThickening B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
         ⟨_, isAlgebraicSpace_relocalize' B hS hZ (integersMap B S hS hZ) Y.obj Y.property⟩
         (relocalizeSubfunctor B hS hZ (integersMap B S hS hZ) Z) ↔
       IsThickening B S hS Y Z :=
@@ -427,14 +429,14 @@ theorem isThickening_viewOverIntegers_iff (Y : AlgebraicSpaces B S hS) (Z : Subf
 subspaces**, Stacks 02YU part (2). -/
 noncomputable def openSubspacesViewOverIntegersEquiv (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     OpenSubspaces B S hS F ≃
-      OpenSubspaces B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ F) :=
+      OpenSubspaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ F) :=
   openSubspacesRelocalizeEquiv B hS hZ (integersMap B S hS hZ) F
 
 /-- **The closed subspaces of the view of an algebraic space over the terminal scheme are its
 closed subspaces**, Stacks 0CYZ. -/
 noncomputable def closedSubspacesViewOverIntegersEquiv (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     ClosedSubspaces B S hS F ≃
-      ClosedSubspaces B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ F) :=
+      ClosedSubspaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ F) :=
   closedSubspacesRelocalizeEquiv B hS hZ (integersMap B S hS hZ) F
 
 end OverIntegers
@@ -442,3 +444,4 @@ end OverIntegers
 end AlgebraicGeometry.Space
 
 end
+end Stacks

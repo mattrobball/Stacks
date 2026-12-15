@@ -33,15 +33,17 @@ All names below are in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 0GFS](https://stacks.math.columbia.edu/tag/0GFS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0GFX, from the flat case of Stacks 0GFW.** Suppose that descent of spaces-étale
 sheaves is effective along every surjective flat morphism of algebraic spaces locally of finite
@@ -64,14 +66,14 @@ theorem isEquivalence_toDescentData_of_isFppfCovering_of_flat
   have hmem : ∀ (j : I) {T : AlgebraicSpaces B S hS} (t : T ⟶ Y) (a : T ⟶ V j), a ≫ g j = t →
       ((spacesEtalePseudofunctor B S hS).toDescentData
         (fun i => pullback.snd (f i) t)).IsEquivalence := fun j _ t a ha =>
-    Pseudofunctor.isEquivalence_toDescentData_of_mem _ (surjectiveFlatLfp B S hS)
+    CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_of_mem _ (surjectiveFlatLfp B S hS)
       (fun _ _ h hh => hflat h hh.1 hh.2.1 hh.2.2) _ j
       (surjectiveFlatLfp_pullback_snd_of_fac B S hS (f j) _ _ t a ha)
-  refine Pseudofunctor.isEquivalence_toDescentData_of_baseChange_unconditional f g
+  refine CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_of_baseChange_unconditional f g
     (SpacesEtale.isEquivalence_toDescentData_spacesEtalePseudofunctor_of_isEtaleCovering B S hS
       V g hg) (fun T t => ?_) (fun j => hmem j (g j) (𝟙 _) (Category.id_comp _))
     (fun j k => ?_) (fun j k l _ _ x y hxy => ?_)
-  · let e : ∀ j, pullback t (g j) ≅ (spacesChosenPullback B S hS t (g j)).pullback := fun j =>
+  · let e : ∀ j, Limits.pullback t (g j) ≅ (spacesChosenPullback B S hS t (g j)).pullback := fun j =>
       (IsPullback.of_hasPullback t (g j)).isoIsPullback _ _
         (spacesChosenPullback B S hS t (g j)).isPullback
     have he : ∀ j, (e j).hom ≫ (spacesChosenPullback B S hS t (g j)).p₁ =
@@ -90,8 +92,8 @@ theorem isEquivalence_toDescentData_of_isFppfCovering_of_flat
     exact ⟨.ofFullyFaithful _⟩
   · have := hmem j _ (pullback.fst (g j) (g k)) rfl
     exact ⟨.ofFullyFaithful _⟩
-  · have := hmem j _ (Pseudofunctor.tripleProj₁ g j k l) rfl
-    exact Pseudofunctor.eq_of_toDescentData_faithful _ hxy
+  · have := hmem j _ (CategoryTheory.Pseudofunctor.tripleProj₁ g j k l) rfl
+    exact CategoryTheory.Pseudofunctor.eq_of_toDescentData_faithful _ hxy
 
 /-- **Stacks 0GFX, from Stacks 0GFV.** If Stacks 0GFV holds over the big fppf site `B`, then for
 an fppf covering `{f i : X i ⟶ Y}` of algebraic spaces over `S`, sheaves on the spaces-étale site
@@ -119,3 +121,4 @@ theorem isEquivalence_toDescentData_of_isFppfCovering {I : Type v}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

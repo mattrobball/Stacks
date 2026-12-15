@@ -31,6 +31,7 @@ same map out of `det K ⊗ det (L / K) ⊗ det (M / L)`.
 * [Stacks Project, Tag 0FJD](https://stacks.math.columbia.edu/tag/0FJD)
 -/
 
+namespace Stacks
 namespace ProjectiveDeterminant
 
 /-! ### Compatibility with a two-step filtration -/
@@ -261,3 +262,4 @@ public theorem determinantEquiv_filtration
 end
 
 end ProjectiveDeterminant
+end Stacks

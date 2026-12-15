@@ -23,9 +23,10 @@ pullback to `X_K` is ample is already ample on `X ×_k Spec Aⱼ'` for some larg
 * [Stacks Project, Tag 09MT](https://stacks.math.columbia.edu/tag/09MT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 open scoped Stacks.AlgebraicGeometry.AmpleLimit
 
 universe u
@@ -54,3 +55,4 @@ theorem exists_isAmple_pullback_baseChangeDiagram_map (j : (FGSubalgebra k K)ᵒ
 end AlgebraicGeometry.FieldExtensionDescent
 
 end
+end Stacks

@@ -30,7 +30,8 @@ scheme.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -265,3 +266,4 @@ theorem PolynomialPresentation.dualizingDimension_upperShriekFunctor_of_isMaxima
   ring
 
 end Dualizing
+end Stacks

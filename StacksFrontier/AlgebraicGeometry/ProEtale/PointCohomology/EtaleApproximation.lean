@@ -26,7 +26,8 @@ small pro-étale site of `Spec K` which relate them to the small étale site.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Topology
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.Topology
 
 universe u
 
@@ -173,7 +174,7 @@ def specEtObj (R : Type u) [CommRing R] [Algebra K R] [Algebra.Etale K R] : (bas
 /-- An étale `K`-algebra as an object of the small pro-étale site of `Spec K`. -/
 abbrev specProObj (R : Type u) [CommRing R] [Algebra K R] [Algebra.Etale K R] :
     (base K).ProEt :=
-  (base K).etaleToProetale.obj (specEtObj R)
+  (Scheme.etaleToProetale (base K)).obj (specEtObj R)
 
 /-- The spectrum of an étale `K`-algebra, as an object of the pro-étale site, is affine. -/
 instance (R : Type u) [CommRing R] [Algebra K R] [Algebra.Etale K R] :
@@ -337,11 +338,11 @@ def appTopAlgHom {V U : (base K).ProEt} (k : V ⟶ U) : Γ(U.left, ⊤) →ₐ[K
 /-- **A morphism from an affine object to an affine étale object factors through the spectrum
 of a finitely generated subalgebra**, namely the image of the global sections. -/
 lemma exists_factor_toSpecSub (V : (base K).ProEt) [IsAffine V.left] (U : (base K).Etale)
-    [IsAffine U.left] (k : V ⟶ (base K).etaleToProetale.obj U) :
+    [IsAffine U.left] (k : V ⟶ (Scheme.etaleToProetale (base K)).obj U) :
     ∃ (B : Subalgebra K Γ(V.left, ⊤)) (hB : B.FG),
       letI := etale_of_fg V B hB
-      ∃ m : specEtObj B ⟶ U, toSpecSub V B ≫ (base K).etaleToProetale.map m = k := by
-  let U' := (base K).etaleToProetale.obj U
+      ∃ m : specEtObj B ⟶ U, toSpecSub V B ≫ (Scheme.etaleToProetale (base K)).map m = k := by
+  let U' := (Scheme.etaleToProetale (base K)).obj U
   have : IsAffine U'.left := ‹IsAffine U.left›
   have : Etale (strHom U') := U.prop
   let φ := appTopAlgHom k
@@ -392,13 +393,14 @@ def affineCoverEtInc (W : (base K).Etale) (i : W.left.affineCover.I₀) :
 /-- The pro-étale object of a member of the affine open cover of an étale object `W` is the
 corresponding member of the affine open cover of the pro-étale object of `W`. -/
 lemma etaleToProetale_obj_affineCoverEtObj (W : (base K).Etale) (i : W.left.affineCover.I₀) :
-    (base K).etaleToProetale.obj (affineCoverEtObj W i) =
-      affineCoverObj ((base K).etaleToProetale.obj W) i := rfl
+    (Scheme.etaleToProetale (base K)).obj (affineCoverEtObj W i) =
+      affineCoverObj ((Scheme.etaleToProetale (base K)).obj W) i := rfl
 
 /-- The inclusion of a member of the affine open cover of an étale object `W` is sent to the
 inclusion of the corresponding member of the affine open cover of the pro-étale object of `W`. -/
 lemma etaleToProetale_map_affineCoverEtInc (W : (base K).Etale) (i : W.left.affineCover.I₀) :
-    (base K).etaleToProetale.map (affineCoverEtInc W i) =
-      affineCoverInc ((base K).etaleToProetale.obj W) i := rfl
+    (Scheme.etaleToProetale (base K)).map (affineCoverEtInc W i) =
+      affineCoverInc ((Scheme.etaleToProetale (base K)).obj W) i := rfl
 
 end AlgebraicGeometry.GaloisSheaf
+end Stacks

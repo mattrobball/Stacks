@@ -45,22 +45,24 @@ conditional on `AlgebraicGeometry.HasSegreEmbedding`, and 0200 asserts its concl
 * [Stacks Project, Tag 01WD](https://stacks.math.columbia.edu/tag/01WD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Every scheme has affine projective charts.** An affine scheme locally of finite type over
 `S` admits an immersion into a projective space over `S`, over `S`.
 
 This is `AlgebraicGeometry.exists_immersion_projectiveSpace` for an affine source, affine
 schemes being quasi-affine. -/
-theorem hasAffineProjectiveChart (S : Scheme.{u}) : HasAffineProjectiveChart S :=
+theorem hasAffineProjectiveChart (S : AlgebraicGeometry.Scheme.{u}) : HasAffineProjectiveChart S :=
   fun _ _ g _ => AlgebraicGeometry.exists_immersion_projectiveSpace g
 
 /-- **Chow's lemma over a Noetherian base (Stacks 0200), granted the Segre embedding over the
@@ -68,7 +70,7 @@ base.** A separated morphism of finite type over a Noetherian base admits a prop
 modification immersed in a projective space over the base, which is an isomorphism over a dense
 open subscheme of the source. -/
 theorem hasDenseChowModification_of_hasSegreEmbedding (hsegre : HasSegreEmbedding S) (f : X ⟶ S)
-    [IsNoetherian S] [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] :
+    [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
     HasDenseChowModification f :=
   hasDenseChowModification_of_hasAffineProjectiveChart (hasAffineProjectiveChart S) hsegre f
 
@@ -76,10 +78,11 @@ theorem hasDenseChowModification_of_hasSegreEmbedding (hsegre : HasSegreEmbeddin
 base, in the form consumed by the proof of Chow's lemma over a quasi-compact quasi-separated base
 (Stacks 0202).** -/
 theorem hasChowModification_of_hasSegreEmbedding (hsegre : HasSegreEmbedding S) (f : X ⟶ S)
-    [IsNoetherian S] [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] :
+    [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
     HasChowModification f :=
   (hasDenseChowModification_of_hasSegreEmbedding hsegre f).hasChowModification
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -53,6 +53,7 @@ homogeneous piece of the source into the degree-`n` homogeneous piece of the tar
 
 @[expose] public section
 
+namespace Stacks
 /-- A ring homomorphism carrying the `i`-th factors of an ordered product to those of another
 carries the product to the product. -/
 private theorem map_ofFn_prod {A B : Type*} [Semiring A] [Semiring B] (f : A →+* B) {n : ℕ}
@@ -78,6 +79,7 @@ private theorem map_mem_pow_range {R S M N A B : Type*} [CommSemiring R] [CommSe
       exact Submodule.mul_mem_mul (LinearMap.mem_range_self _ (u m₀)) ih
 
 namespace TensorAlgebra
+open scoped _root_.TensorAlgebra
 
 /-! ### Base change of the tensor algebra -/
 
@@ -306,6 +308,7 @@ end LiftRing
 end TensorAlgebra
 
 namespace ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 /-! ### Base change of the exterior algebra -/
 
@@ -358,8 +361,8 @@ theorem mapₛₗ_ι (φ : R →+* S) (u : M →ₛₗ[φ] N) (m : M) :
 /-- Base change carries the wedge `ιMulti R n v` of a family of vectors to the wedge of their
 images. -/
 theorem mapₛₗ_ιMulti (φ : R →+* S) (u : M →ₛₗ[φ] N) (n : ℕ) (v : Fin n → M) :
-    mapₛₗ φ u (ιMulti R n v) = ιMulti S n fun i => u (v i) := by
-  rw [ιMulti_apply, ιMulti_apply]
+    mapₛₗ φ u (_root_.ExteriorAlgebra.ιMulti R n v) = _root_.ExteriorAlgebra.ιMulti S n fun i => u (v i) := by
+  rw [_root_.ExteriorAlgebra.ιMulti_apply, _root_.ExteriorAlgebra.ιMulti_apply]
   exact map_ofFn_prod _ _ _ fun i => mapₛₗ_ι φ u _
 
 /-- Base change carries the scalar `r` to the scalar `φ r`. -/
@@ -536,3 +539,4 @@ theorem liftRing_prod_ι {n : ℕ} (s : Fin n → M) :
 end LiftRing
 
 end ExteriorAlgebra
+end Stacks

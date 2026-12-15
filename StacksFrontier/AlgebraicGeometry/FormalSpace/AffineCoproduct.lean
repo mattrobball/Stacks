@@ -85,9 +85,10 @@ coordinatewise *preorder*.
 * [Stacks Project, Tag 0AQD](https://stacks.math.columbia.edu/tag/0AQD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
@@ -210,14 +211,15 @@ theorem nonempty_isColimit_cofan_kernelPair (hX : IsColimit (Cofan.mk A lam))
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {ι : Type v} [Finite ι] [Small.{u} ι] {X Y : ι → Scheme.{u}}
+variable {ι : Type v} [Finite ι] [Small.{u} ι] {X Y : ι → AlgebraicGeometry.Scheme.{u}}
 
 /-- **A property local at the target holds for a morphism of finite coproducts as soon as it
 holds for each summand**, in the form carrying abstract colimit cofans rather than the chosen
 coproducts. -/
-theorem IsZariskiLocalAtTarget.of_cofan {P : MorphismProperty Scheme.{u}}
-    [IsZariskiLocalAtTarget P] {A Bv : Scheme.{u}} {lam : ∀ i, X i ⟶ A} {sig : ∀ i, Y i ⟶ Bv}
+theorem IsZariskiLocalAtTarget.of_cofan {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsZariskiLocalAtTarget P] {A Bv : AlgebraicGeometry.Scheme.{u}} {lam : ∀ i, X i ⟶ A} {sig : ∀ i, Y i ⟶ Bv}
     (hA : IsColimit (Cofan.mk A lam)) (hB : IsColimit (Cofan.mk Bv sig))
     {a : ∀ i, X i ⟶ Y i} {t : A ⟶ Bv} (hcomm : ∀ i, lam i ≫ t = a i ≫ sig i)
     (ha : ∀ i, P (a i)) : P t := by
@@ -250,13 +252,13 @@ theorem Stacks.Thickenings.isThickening_sigmaMap (f : ∀ i, X i ⟶ Y i)
     (hf : ∀ i, Stacks.Thickenings.IsThickening (f i)) :
     Stacks.Thickenings.IsThickening (Limits.Sigma.map f) := by
   refine ⟨IsZariskiLocalAtTarget.sigmaMap f fun i ↦ (hf i).1, ?_⟩
-  have : Surjective (Limits.Sigma.map f) :=
-    IsZariskiLocalAtTarget.sigmaMap (P := @Surjective) f fun i ↦ ⟨(hf i).2⟩
+  have : AlgebraicGeometry.Surjective (Limits.Sigma.map f) :=
+    IsZariskiLocalAtTarget.sigmaMap (P := @AlgebraicGeometry.Surjective) f fun i ↦ ⟨(hf i).2⟩
   exact (Limits.Sigma.map f).surjective
 
 /-- **A morphism of finite coproducts is a thickening as soon as each of its summands is**, in
 the form carrying abstract colimit cofans. -/
-theorem Stacks.Thickenings.isThickening_of_cofan {A Bv : Scheme.{u}} {lam : ∀ i, X i ⟶ A}
+theorem Stacks.Thickenings.isThickening_of_cofan {A Bv : AlgebraicGeometry.Scheme.{u}} {lam : ∀ i, X i ⟶ A}
     {sig : ∀ i, Y i ⟶ Bv} (hA : IsColimit (Cofan.mk A lam)) (hB : IsColimit (Cofan.mk Bv sig))
     (a : ∀ i, X i ⟶ Y i) {t : A ⟶ Bv} (hcomm : ∀ i, lam i ≫ t = a i ≫ sig i)
     (ha : ∀ i, Stacks.Thickenings.IsThickening (a i)) :
@@ -271,7 +273,7 @@ theorem Stacks.Thickenings.isThickening_of_cofan {A Bv : Scheme.{u}} {lam : ∀ 
 
 namespace BigAffineFppf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {I : Type w} [Finite I] [Small.{u} I] (A : I → BigAffineFppf B S hS)
 
 /-- The coproduct of a finite family of objects of the big affine fppf category over `S`:
@@ -279,9 +281,9 @@ the coproduct of the underlying objects of the big fppf category, which is again
 because a finite coproduct of affine schemes is affine. -/
 noncomputable def sigmaObj : BigAffineFppf B S hS :=
   ⟨BigFppfOver.sigmaObj B S hS fun i ↦ (inclusion B S hS).obj (A i), by
-    change IsAffine ((BigFppfOver.toScheme B S hS).obj _)
+    change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj _)
     rw [BigFppfOver.toScheme_obj_sigmaObj]
-    exact inferInstanceAs (IsAffine (∐ fun i ↦ (toScheme B S hS).obj (A i)))⟩
+    exact inferInstanceAs (AlgebraicGeometry.IsAffine (∐ fun i ↦ (toScheme B S hS).obj (A i)))⟩
 
 /-- The `i`-th inclusion into the coproduct of a finite family of objects of the big affine
 fppf category over `S`. -/
@@ -362,10 +364,10 @@ noncomputable instance preservesColimitsOfShape_uliftYoneda :
 preserves finite coproducts. -/
 noncomputable instance preservesColimitsOfShape_sheafifiedYoneda :
     PreservesColimitsOfShape (Discrete I)
-      (inclusion B S hS ⋙ Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) :=
+      (inclusion B S hS ⋙ CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) :=
   preservesColimitsOfShape_of_natIso
     (Functor.isoWhiskerLeft (inclusion B S hS)
-      (Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)).symm)
+      (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)).symm)
 
 end BigAffineFppf
 
@@ -373,7 +375,7 @@ end BigAffineFppf
 
 namespace FormalSpace
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0AIS for a finite coproduct.** A coproduct of finitely many fppf sheaves each of
 which satisfies the set-theoretic condition satisfies it again: the coproduct of the chosen
@@ -406,7 +408,7 @@ theorem satisfiesSetTheoreticCondition_sigma {I : Type (u + 1)} [Finite I]
     have := hg
     exact ⟨Ui, Ri, eSU.hom ≫ f, epi_comp _ _, pullback f f,
       pullback.fst f f ≫ eSU.inv, pullback.snd f f ≫ eSU.inv,
-      Limits.IsPullback.kernelPair_compIso (IsPullback.of_hasPullback f f) eSU,
+      CategoryTheory.Limits.IsPullback.kernelPair_compIso (IsPullback.of_hasPullback f f) eSU,
       eSR.hom ≫ g, epi_comp _ _⟩
   choose Ui Ri a ha Pi p₁ p₂ hP b hb using key
   have : ∀ i, Epi (a i) := ha
@@ -427,16 +429,16 @@ theorem satisfiesSetTheoreticCondition_sigma {I : Type (u + 1)} [Finite I]
     Cofan.IsColimit.desc hULift fun i ↦ a i ≫ Limits.Sigma.ι Z i
   have hfac : ∀ i, lam i ≫ f = a i ≫ Limits.Sigma.ι Z i :=
     Cofan.IsColimit.fac hULift _
-  have hfEpi : Epi f := epi_of_isColimit_cofan hZcop hfac ha
+  have hfEpi : Epi f := CategoryTheory.Limits.epi_of_isColimit_cofan hZcop hfac ha
   -- the kernel pair of that surjection is the coproduct of the kernel pairs of the summands
   let ρ : ∀ i, Pi i ⟶ pullback f f := fun i ↦ pullback.lift (p₁ i ≫ lam i) (p₂ i ≫ lam i) (by
     rw [Category.assoc, Category.assoc, hfac i, ← Category.assoc, ← Category.assoc, (hP i).w])
-  obtain ⟨hcof⟩ := nonempty_isColimit_cofan_kernelPair hULift hZcop hfac hP
+  obtain ⟨hcof⟩ := CategoryTheory.Limits.nonempty_isColimit_cofan_kernelPair hULift hZcop hfac hP
     (IsPullback.of_hasPullback f f) ρ (fun i ↦ pullback.lift_fst _ _ _)
     (fun i ↦ pullback.lift_snd _ _ _)
   let g : J.uliftYoneda.{u + 1}.obj Rtot ⟶ pullback f f :=
     Cofan.IsColimit.desc hRLift fun i ↦ b i ≫ ρ i
-  have hgEpi : Epi g := epi_of_isColimit_cofan hcof (Cofan.IsColimit.fac hRLift _) hb
+  have hgEpi : Epi g := CategoryTheory.Limits.epi_of_isColimit_cofan hcof (Cofan.IsColimit.fac hRLift _) hb
   exact ⟨Utot, Rtot, J.uliftYoneda.{u + 1}.obj Utot, J.uliftYoneda.{u + 1}.obj Rtot,
     ⟨J.uliftYonedaCompSheafToPresheaf.{u + 1}.app Utot⟩,
     ⟨J.uliftYonedaCompSheafToPresheaf.{u + 1}.app Rtot⟩, f, hfEpi, g, hgEpi⟩
@@ -465,27 +467,27 @@ theorem isAffineFormalAlgebraicSpace_sigma {I : Type (u + 1)} [Finite I]
   change IsAffineFormalAlgebraicSpace B S hS (∐ Z)
   let : Small.{u} I := Countable.toSmall.{u} I
   let J := BigFppfOver.topology B S hS
-  let G := BigAffineFppf.inclusion B S hS ⋙ Sheaf.sheafifiedYoneda J
+  let G := BigAffineFppf.inclusion B S hS ⋙ CategoryTheory.Sheaf.sheafifiedYoneda J
   refine ⟨satisfiesSetTheoreticCondition_sigma B S hS Z fun i ↦ (hZ i).1, ?_⟩
   choose Idx pre hne hdir D hthick hiso using fun i ↦ (hZ i).2
   let : ∀ i, Preorder (Idx i) := pre
   let : ∀ i, Nonempty (Idx i) := hne
   let : ∀ i, IsDirectedOrder (Idx i) := hdir
   -- the combined directed system over the product of the index preorders
-  let T : Discrete I ⥤ (PiOrder Idx ⥤ BigAffineFppf B S hS) :=
-    Discrete.functor fun i ↦ PiOrder.proj i ⋙ D i
-  let E : PiOrder Idx ⥤ BigAffineFppf B S hS := T.flip ⋙ colim
+  let T : Discrete I ⥤ (CategoryTheory.PiOrder Idx ⥤ BigAffineFppf B S hS) :=
+    Discrete.functor fun i ↦ CategoryTheory.PiOrder.proj i ⋙ D i
+  let E : CategoryTheory.PiOrder Idx ⥤ BigAffineFppf B S hS := T.flip ⋙ colim
   -- its stages, computed as explicit coproducts of the stages of the given systems
-  let Stage : PiOrder Idx → I → BigAffineFppf B S hS := fun k i ↦ (T.flip.obj k).obj ⟨i⟩
-  have cof : ∀ k : PiOrder Idx, IsColimit ((Cocone.precompose
+  let Stage : CategoryTheory.PiOrder Idx → I → BigAffineFppf B S hS := fun k i ↦ (T.flip.obj k).obj ⟨i⟩
+  have cof : ∀ k : CategoryTheory.PiOrder Idx, IsColimit ((Cocone.precompose
       (Discrete.natIsoFunctor (F := T.flip.obj k)).hom).obj
       (Cofan.mk (BigAffineFppf.sigmaObj B S hS (Stage k))
         (BigAffineFppf.sigmaIncl B S hS (Stage k)))) := fun k ↦
     (IsColimit.precomposeHomEquiv _ _).symm (BigAffineFppf.isColimitSigmaCofan B S hS (Stage k))
-  let eK : ∀ k : PiOrder Idx, colimit (T.flip.obj k) ≅
+  let eK : ∀ k : CategoryTheory.PiOrder Idx, colimit (T.flip.obj k) ≅
       BigAffineFppf.sigmaObj B S hS (Stage k) := fun k ↦
     IsColimit.coconePointUniqueUpToIso (colimit.isColimit (T.flip.obj k)) (cof k)
-  have heK : ∀ (k : PiOrder Idx) (i : I), colimit.ι (T.flip.obj k) ⟨i⟩ ≫ (eK k).hom =
+  have heK : ∀ (k : CategoryTheory.PiOrder Idx) (i : I), colimit.ι (T.flip.obj k) ⟨i⟩ ≫ (eK k).hom =
       BigAffineFppf.sigmaIncl B S hS (Stage k) i := by
     intro k i
     have h0 : colimit.ι (T.flip.obj k) ⟨i⟩ ≫ (eK k).hom =
@@ -496,20 +498,20 @@ theorem isAffineFormalAlgebraicSpace_sigma {I : Type (u + 1)} [Finite I]
     rw [h0]
     simp
   -- the transition morphisms are thickenings
-  have hthickE : ∀ ⦃k k' : PiOrder Idx⦄ (h : k ⟶ k'),
+  have hthickE : ∀ ⦃k k' : CategoryTheory.PiOrder Idx⦄ (h : k ⟶ k'),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (E.map h)) := by
     intro k k' h
     set ψ : BigAffineFppf.sigmaObj B S hS (Stage k) ⟶
         BigAffineFppf.sigmaObj B S hS (Stage k') := (eK k).inv ≫ E.map h ≫ (eK k').hom with hψdef
     have hψ : ∀ i, colimit.ι (T.flip.obj k) ⟨i⟩ ≫ E.map h ≫ (eK k').hom =
-        (D i).map ((PiOrder.proj i).map h) ≫
+        (D i).map ((CategoryTheory.PiOrder.proj i).map h) ≫
           BigAffineFppf.sigmaIncl B S hS (Stage k') i := by
       intro i
       rw [show E.map h = colimMap (T.flip.map h) from rfl, ← Category.assoc, ι_colimMap,
         Category.assoc, heK k' i]
       rfl
     have hψ' : ∀ i, BigAffineFppf.sigmaIncl B S hS (Stage k) i ≫ ψ =
-        (D i).map ((PiOrder.proj i).map h) ≫
+        (D i).map ((CategoryTheory.PiOrder.proj i).map h) ≫
           BigAffineFppf.sigmaIncl B S hS (Stage k') i := by
       intro i
       calc BigAffineFppf.sigmaIncl B S hS (Stage k) i ≫ ψ
@@ -521,7 +523,7 @@ theorem isAffineFormalAlgebraicSpace_sigma {I : Type (u + 1)} [Finite I]
       Stacks.Thickenings.isThickening_of_cofan
         (BigAffineFppf.isColimitToSchemeSigmaCofan B S hS (Stage k))
         (BigAffineFppf.isColimitToSchemeSigmaCofan B S hS (Stage k'))
-        (fun i ↦ (BigAffineFppf.toScheme B S hS).map ((D i).map ((PiOrder.proj i).map h)))
+        (fun i ↦ (BigAffineFppf.toScheme B S hS).map ((D i).map ((CategoryTheory.PiOrder.proj i).map h)))
         (fun i ↦ by rw [← Functor.map_comp, hψ' i, Functor.map_comp])
         (fun i ↦ hthick i _)
     have hE : E.map h = (eK k).hom ≫ ψ ≫ (eK k').inv := by
@@ -536,18 +538,18 @@ theorem isAffineFormalAlgebraicSpace_sigma {I : Type (u + 1)} [Finite I]
         ((BigAffineFppf.toScheme B S hS).map ψ) ≫
         ((BigAffineFppf.toScheme B S hS).map (eK k').inv)).surjective
   -- the colimit of the combined system is the coproduct
-  let W : Discrete I ⥤ (PiOrder Idx ⥤ FppfSheaf B S hS) :=
-    T ⋙ (Functor.whiskeringRight (PiOrder Idx) (BigAffineFppf B S hS)
+  let W : Discrete I ⥤ (CategoryTheory.PiOrder Idx ⥤ FppfSheaf B S hS) :=
+    T ⋙ (Functor.whiskeringRight (CategoryTheory.PiOrder Idx) (BigAffineFppf B S hS)
       (FppfSheaf B S hS)).obj G
   have e1 : E ⋙ G ≅ W.flip ⋙ colim :=
     Functor.associator _ _ _ ≪≫
       Functor.isoWhiskerLeft T.flip (preservesColimitNatIso G) ≪≫
         (Functor.associator _ _ _).symm
-  have hfin : ∀ i : I, (PiOrder.proj (Idx := Idx) i).Final := fun i ↦ PiOrder.final_proj i
+  have hfin : ∀ i : I, (CategoryTheory.PiOrder.proj (Idx := Idx) i).Final := fun i ↦ CategoryTheory.PiOrder.final_proj i
   have e3 : W ⋙ colim ≅ Discrete.functor Z :=
     Discrete.natIso fun i ↦
-      Functor.Final.colimitIso (PiOrder.proj i.as) (D i.as ⋙ G) ≪≫ (hiso i.as).some.symm
-  refine ⟨PiOrder Idx, inferInstance, inferInstance, inferInstance, E, hthickE,
+      Functor.Final.colimitIso (CategoryTheory.PiOrder.proj i.as) (D i.as ⋙ G) ≪≫ (hiso i.as).some.symm
+  refine ⟨CategoryTheory.PiOrder Idx, inferInstance, inferInstance, inferInstance, E, hthickE,
     ⟨(HasColimit.isoOfNatIso e1 ≪≫ colimitFlipCompColimIsoColimitCompColim W ≪≫
       HasColimit.isoOfNatIso e3).symm⟩⟩
 
@@ -556,3 +558,4 @@ end FormalSpace
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -35,31 +35,33 @@ quasi-coherent `ℱ` (Stacks 0H0E).
   isomorphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v v' v'' w w' w''
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U V : AlgebraicSpaces B S hS}
   {𝒰 : Type v} [Category.{w} 𝒰] {𝒱 : Type v'} [Category.{w'} 𝒱]
   {𝒳 : Type v''} [Category.{w''} 𝒳]
   (p : 𝒰 ⥤ BigFppfOver B S hS) (q : 𝒱 ⥤ BigFppfOver B S hS)
   (r : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (eU : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
   (eV : StacksRepresentableCFG.EquivalenceOver q
-    (presheafOfCategories (V.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (V.obj ⋙ typeToCat)).p)
   (a : 𝒰 ⥤ 𝒱) (f : 𝒰 ⥤ 𝒳) (g : 𝒱 ⥤ 𝒳)
-  (hf : p.IsFibredOneMorphism r f) (hg : q.IsFibredOneMorphism r g)
+  (hf : (CategoryTheory.Functor.IsFibredOneMorphism p r f)) (hg : (CategoryTheory.Functor.IsFibredOneMorphism q r g))
   (φ : a ⋙ g ≅ f) (aSpace : U ⟶ V)
   (ha : schemeChartFunctor B S hS U.obj p eU ⋙ a ≅
     CostructuredArrow.map aSpace.hom ⋙ schemeChartFunctor B S hS V.obj q eV)
-  (hr : r.IsFiberedInGroupoids)
+  (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
   (hφ : ∀ X : 𝒰, r.IsHomLift (𝟙 (r.obj (f.obj X))) (φ.inv.app X))
   (hab : ∀ Z : CostructuredArrow yoneda U.obj,
     q.IsHomLift (𝟙 (q.obj (a.obj ((schemeChartFunctor B S hS U.obj p eU).obj Z))))
@@ -120,13 +122,13 @@ noncomputable def etaleChartStructureRingEquiv (W : SmallEtale B S hS U.obj) :
 
 /-- An étale chart `W` of `U` lying over an affine scheme maps to an object of `𝒳` lying over an
 affine scheme. -/
-private theorem isAffine_etaleChartToFibred (hf : p.IsFibredOneMorphism r f)
+private theorem isAffine_etaleChartToFibred (hf : (CategoryTheory.Functor.IsFibredOneMorphism p r f))
     (W : SmallEtale B S hS U.obj)
-    (hW : IsAffine ((SmallEtale.toOver B S hS U.obj ⋙ BigFppfOver.toScheme B S hS).obj W)) :
-    IsAffine ((r ⋙ BigFppfOver.toScheme B S hS).obj
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS U.obj ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    AlgebraicGeometry.IsAffine ((r ⋙ BigFppfOver.toScheme B S hS).obj
       ((etaleChartToFibred B S hS p eU f).obj W)) := by
   have h := Functor.congr_obj (etaleChartToFibred_comp B S hS p r eU f hf) W
-  change IsAffine ((BigFppfOver.toScheme B S hS).obj (r.obj _))
+  change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (r.obj _))
   rw [show r.obj _ = _ from h]
   exact hW
 
@@ -143,14 +145,14 @@ its composite with `c_φ` is, through the identifications of rings of functions,
 cartesian. -/
 theorem bijective_comparisonAlgebraicSpacesModules_app
     (ℱ : inheritedEtaleModules.{u, v'', w'', u} B S hS r hr)
-    (hℱ : ∀ ⦃x y : 𝒳⦄ (k : y ⟶ x), IsAffine ((r ⋙ BigFppfOver.toScheme B S hS).obj x) →
-      IsAffine ((r ⋙ BigFppfOver.toScheme B S hS).obj y) →
+    (hℱ : ∀ ⦃x y : 𝒳⦄ (k : y ⟶ x), AlgebraicGeometry.IsAffine ((r ⋙ BigFppfOver.toScheme B S hS).obj x) →
+      AlgebraicGeometry.IsAffine ((r ⋙ BigFppfOver.toScheme B S hS).obj y) →
       Function.Bijective (Stacks.PresheafOfModules.restrictionBaseChange.{v'', w'', u, u}
-        (R := (r ⋙ BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ) ℱ.val k.op))
-    (hqc : (etaleRestrictedModuleInverseImage B S hS q r hq hr eV g hg ℱ).IsQuasicoherentOnSite)
+        (R := (r ⋙ BigFppfOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ) ℱ.val k.op))
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite (etaleRestrictedModuleInverseImage B S hS q r hq hr eV g hg ℱ)))
     (d : ChartDiagram B S hS U.obj V.obj aSpace.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS U.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS V.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS U.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS V.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
     Function.Bijective ((comparisonAlgebraicSpacesModules B S hS p q r hp hq eU eV a f g hf hg φ
       aSpace ha hr hφ hab ℱ).val.app (op d.U)) := by
   let G := etaleRestrictedModuleInverseImage B S hS q r hq hr eV g hg ℱ
@@ -164,7 +166,7 @@ theorem bijective_comparisonAlgebraicSpacesModules_app
   let := chartDiagramAlgebra B S hS aSpace d
   have hbc := bijective_modulePullbackChartBaseChange_of_isQuasicoherentOnSite B S hS aSpace G hqc
     d hU hV
-  let R := (r ⋙ BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ
+  let R := (r ⋙ BigFppfOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ
   let : Module (R.obj (op x)) (R.obj (op y)) := Module.compHom _ (R.map k.op).hom
   let α := etaleChartStructureRingEquiv B S hS q r hq eV g hg hr d.V
   let β := etaleChartStructureRingEquiv B S hS p r hp eU f hf hr d.U
@@ -207,11 +209,11 @@ objects of `𝒳` lying over affine schemes whose restriction to `V` is quasi-co
 bijective over every diagram of affine étale charts, and those cover. -/
 theorem isIso_comparisonAlgebraicSpacesModules
     (ℱ : inheritedEtaleModules.{u, v'', w'', u} B S hS r hr)
-    (hℱ : ∀ ⦃x y : 𝒳⦄ (k : y ⟶ x), IsAffine ((r ⋙ BigFppfOver.toScheme B S hS).obj x) →
-      IsAffine ((r ⋙ BigFppfOver.toScheme B S hS).obj y) →
+    (hℱ : ∀ ⦃x y : 𝒳⦄ (k : y ⟶ x), AlgebraicGeometry.IsAffine ((r ⋙ BigFppfOver.toScheme B S hS).obj x) →
+      AlgebraicGeometry.IsAffine ((r ⋙ BigFppfOver.toScheme B S hS).obj y) →
       Function.Bijective (Stacks.PresheafOfModules.restrictionBaseChange.{v'', w'', u, u}
-        (R := (r ⋙ BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ) ℱ.val k.op))
-    (hqc : (etaleRestrictedModuleInverseImage B S hS q r hq hr eV g hg ℱ).IsQuasicoherentOnSite) :
+        (R := (r ⋙ BigFppfOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ) ℱ.val k.op))
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite (etaleRestrictedModuleInverseImage B S hS q r hq hr eV g hg ℱ))) :
     IsIso (comparisonAlgebraicSpacesModules B S hS p q r hp hq eU eV a f g hf hg φ aSpace ha hr
       hφ hab ℱ) :=
   isIso_of_bijective_affineChartDiagram B S hS aSpace _ fun d hU hV =>
@@ -221,3 +223,4 @@ theorem isIso_comparisonAlgebraicSpacesModules
 end AlgebraicGeometry.Space
 
 end
+end Stacks

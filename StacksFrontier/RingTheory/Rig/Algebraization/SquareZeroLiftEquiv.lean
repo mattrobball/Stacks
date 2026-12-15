@@ -18,6 +18,7 @@ isomorphisms `T ⧸ Iⁿ T ≅ H ⧸ Iⁿ H` for all `n` identifies the `I`-adic
   `I`-adic completion of `T` onto `H`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig.SquareZeroLift
@@ -140,3 +141,4 @@ theorem exists_algEquiv_adicCompletion_of_bijective {R : Type*} [CommRing R] (I 
 end Rig.SquareZeroLift
 
 end
+end Stacks

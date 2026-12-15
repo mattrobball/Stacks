@@ -102,8 +102,8 @@ theorem eventually_subsingleton_shiftedHom_iff_ext
     (_hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
       (StructureSheafModules X.sheaf) i).obj E).IsQuasicoherent) :
     (∃ N : ℤ, ∀ i ≤ N, Subsingleton (G⟦-i⟧ ⟶ E)) ↔
-      ∃ N : ℤ, ∀ i ≤ N, Subsingleton (DerivedCategory.Ext G E i) := by
-  have key : ∀ i : ℤ, Subsingleton (G⟦-i⟧ ⟶ E) ↔ Subsingleton (DerivedCategory.Ext G E i) :=
+      ∃ N : ℤ, ∀ i ≤ N, Subsingleton (CategoryTheory.DerivedCategory.Ext G E i) := by
+  have key : ∀ i : ℤ, Subsingleton (G⟦-i⟧ ⟶ E) ↔ Subsingleton (CategoryTheory.DerivedCategory.Ext G E i) :=
     fun i => (((shiftEquiv' (DerivedCategory (StructureSheafModules X.sheaf)) (-i) i
       (by omega)).toAdjunction.homEquiv G E)).subsingleton_congr
   exact exists_congr fun _ => forall₂_congr fun i _ => key i
@@ -145,7 +145,7 @@ theorem plus_derivedGlobalSections_derivedTensor_derivedDual_iff
 private theorem subsingleton_ext_iff_isZero_homology_aux
     (G E : DerivedCategory (StructureSheafModules X.sheaf)) (i : ℤ)
     (h : IsIso (derivedTensorDualToSheafHom X.sheaf G (E⟦i⟧))) :
-    Subsingleton (DerivedCategory.Ext G E i) ↔
+    Subsingleton (CategoryTheory.DerivedCategory.Ext G E i) ↔
       IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} i).obj
         ((derivedModuleGlobalSections (ringedSite X.sheaf)).obj
           (((derivedTensor X.sheaf).obj E).obj (derivedDual X.sheaf G)))) := by
@@ -197,7 +197,7 @@ theorem eventually_subsingleton_ext_iff_isZero_homology_derivedTensorDual
     (_hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
       (StructureSheafModules X.sheaf) i).obj E).IsQuasicoherent)
     (h08I1 : ∀ i : ℤ, IsIso (derivedTensorDualToSheafHom X.sheaf G (E⟦i⟧))) :
-    (∃ N : ℤ, ∀ i ≤ N, Subsingleton (DerivedCategory.Ext G E i)) ↔
+    (∃ N : ℤ, ∀ i ≤ N, Subsingleton (CategoryTheory.DerivedCategory.Ext G E i)) ↔
       ∃ N : ℤ, ∀ n ≤ N, IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} n).obj
         ((derivedModuleGlobalSections (ringedSite X.sheaf)).obj
           (((derivedTensor X.sheaf).obj E).obj (derivedDual X.sheaf G)))) :=

@@ -40,13 +40,15 @@ surjects onto it.
 * [Stacks Project, Tag 0AIU](https://stacks.math.columbia.edu/tag/0AIU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 section Algebra
 
@@ -117,10 +119,10 @@ theorem surjective_map_sqZeroRes {μ ν : Finset σ} (h : μ ⊆ ν) :
 /-- The spectrum of the restriction map of square-zero extensions is a thickening. -/
 theorem isThickening_specMap_sqZeroRes {μ ν : Finset σ} (h : μ ⊆ ν) :
     Stacks.Thickenings.IsThickening
-      (Spec.map (CommRingCat.ofHom (TrivSqZeroExt.map (sqZeroRes k h)).toRingHom)) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.map (sqZeroRes k h)).toRingHom)) := by
   have hsurj : Function.Surjective (TrivSqZeroExt.map (sqZeroRes k h)).toRingHom :=
     surjective_map_sqZeroRes k h
-  refine ⟨IsClosedImmersion.spec_of_surjective _ hsurj, ?_⟩
+  refine ⟨AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ hsurj, ?_⟩
   change Function.Surjective (PrimeSpectrum.comap (TrivSqZeroExt.map (sqZeroRes k h)).toRingHom)
   rw [← Set.range_eq_univ, range_comap_of_surjective _ _ hsurj, Set.eq_univ_iff_forall]
   refine fun p ↦ (PrimeSpectrum.mem_zeroLocus _ _).2 fun x hx ↦ p.isPrime.mem_of_pow_mem 2 ?_
@@ -141,24 +143,24 @@ theorem mk_sqZero_le (μ : Finset σ) :
 
 end Algebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (t : Spec (.of k) ⟶ S) (σ : Type u)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (t : AlgebraicGeometry.Spec (.of k) ⟶ S) (σ : Type u)
 
 attribute [local instance] bigFppfOver_subcanonical
 
 include hk in
 /-- The affine scheme `Spec (k ⊕ k^μ)` is an object of the site. -/
 theorem contains_spec_sqZero (μ : Finset σ) :
-    B.Contains (Spec (.of (TrivSqZeroExt k (μ → k)))) :=
+    B.Contains (AlgebraicGeometry.Spec (.of (TrivSqZeroExt k (μ → k)))) :=
   Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hk
     (mk_sqZero_le k μ)
 
 /-- The affine scheme `Spec (k ⊕ k^μ)` over `S`, as an object of the site. -/
 def sqZeroStage (μ : Finset σ) : BigAffineFppf B S hS :=
   ⟨Over.mk (ObjectProperty.homMk
-      (Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k (μ → k)))) ≫ t) :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k (μ → k)))) ≫ t) :
         B.obj (contains_spec_sqZero B k hk σ μ) ⟶ B.obj hS), by
-    change IsAffine (Spec _)
+    change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _)
     infer_instance⟩
 
 /-- The morphism of stages induced by a morphism of `k`-algebras. -/
@@ -167,12 +169,12 @@ def sqZeroStageHom {μ ν : Finset σ}
     sqZeroStage B S hS k hk t σ μ ⟶ sqZeroStage B S hS k hk t σ ν :=
   ObjectProperty.homMk <| Over.homMk
     (U := (sqZeroStage B S hS k hk t σ μ).obj) (V := (sqZeroStage B S hS k hk t σ ν).obj)
-    (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom φ.toRingHom))) (by
+    (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom))) (by
       apply ObjectProperty.hom_ext
-      change Spec.map (CommRingCat.ofHom φ.toRingHom) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k (ν → k)))) ≫ t =
-        Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k (μ → k)))) ≫ t
-      rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k (ν → k)))) ≫ t =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k (μ → k)))) ≫ t
+      rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
       congr 3
       exact φ.comp_algebraMap)
 
@@ -180,7 +182,7 @@ def sqZeroStageHom {μ ν : Finset σ}
 theorem toScheme_map_sqZeroStageHom {μ ν : Finset σ}
     (φ : TrivSqZeroExt k (ν → k) →ₐ[k] TrivSqZeroExt k (μ → k)) :
     (BigAffineFppf.toScheme B S hS).map (sqZeroStageHom B S hS k hk t σ φ) =
-      Spec.map (CommRingCat.ofHom φ.toRingHom) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom) :=
   rfl
 
 /-- `sqZeroStageHom` turns composition of `k`-algebra maps into composition of morphisms. -/
@@ -192,9 +194,9 @@ theorem sqZeroStageHom_comp {μ ν ρ : Finset σ}
   apply ObjectProperty.hom_ext
   apply Over.OverMorphism.ext
   apply ObjectProperty.hom_ext
-  change Spec.map (CommRingCat.ofHom φ.toRingHom) ≫ Spec.map (CommRingCat.ofHom ψ.toRingHom) =
-    Spec.map (CommRingCat.ofHom (φ.comp ψ).toRingHom)
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.toRingHom) =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (φ.comp ψ).toRingHom)
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
   rfl
 
 /-- `sqZeroStageHom` sends the identity of `k ⊕ k^μ` to the identity. -/
@@ -203,9 +205,9 @@ theorem sqZeroStageHom_id (μ : Finset σ) :
   apply ObjectProperty.hom_ext
   apply Over.OverMorphism.ext
   apply ObjectProperty.hom_ext
-  change Spec.map (CommRingCat.ofHom (AlgHom.id k (TrivSqZeroExt k (μ → k))).toRingHom) =
-    𝟙 (Spec (.of (TrivSqZeroExt k (μ → k))))
-  rw [← Spec.map_id]
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (AlgHom.id k (TrivSqZeroExt k (μ → k))).toRingHom) =
+    𝟙 (AlgebraicGeometry.Spec (.of (TrivSqZeroExt k (μ → k))))
+  rw [← AlgebraicGeometry.Spec.map_id]
   rfl
 
 /-- `sqZeroStageHom` turns composition of maps of square-zero extensions into composition. -/
@@ -260,7 +262,7 @@ theorem isRepresentableThickeningULift_sqZeroSheafDiagram_map
       ((sqZeroSheafDiagram B S hS k hk t σ).map h).hom :=
   MorphismProperty.relative_map
     (P := MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
     (isThickening_sqZeroDiagram_map B S hS k hk t σ h)
 
@@ -268,7 +270,7 @@ theorem isRepresentableThickeningULift_sqZeroSheafDiagram_map
 theorem mono_sqZeroSheafDiagram_map {μ ν : ULift.{u + 1} (Finset σ)} (h : μ ⟶ ν) :
     Mono ((sqZeroSheafDiagram B S hS k hk t σ).map h) := by
   let m := (BigAffineFppf.inclusion B S hS).map ((sqZeroDiagram B S hS k hk t σ).map h)
-  have : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map m) :=
+  have : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map m) :=
     (isThickening_sqZeroDiagram_map B S hS k hk t σ h).1
   refine (Sheaf.Hom.mono_iff_presheaf_mono _ _ _).2
     ((NatTrans.mono_iff_mono_app _).2 fun Y ↦ (mono_iff_injective _).2 ?_)
@@ -312,22 +314,22 @@ theorem not_satisfiesSetTheoreticCondition_colimit_sqZeroSheafDiagram (hσ : B.c
     rw [← hu, Iso.hom_inv_id_app_apply]
   let Uo := (BigFppfOver.toScheme B S hS).obj U
   let VW : Uo.affineOpens → BigFppfOver B S hS := fun W ↦ Over.mk
-    (Y := (⟨(W.val : Scheme.{u}),
+    (Y := (⟨(W.val : AlgebraicGeometry.Scheme.{u}),
         Scheme.size_lt_of_isOpenImmersion W.val.ι U.left.property⟩ : B.Schemes))
     (ObjectProperty.homMk (W.val.ι ≫ U.hom.hom))
   let πW : ∀ W, VW W ⟶ U := fun W ↦ Over.homMk (ObjectProperty.homMk W.val.ι)
     (by apply ObjectProperty.hom_ext; rfl)
   have hcovU : Sieve.generate (Presieve.ofArrows VW πW) ∈ J U :=
     BigFppfOver.sieve_generate_ofArrows_mem_topology VW πW
-      (Scheme.zariskiPrecoverage_le_fppfPrecoverage _
+      (AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage _
         (Uo.openCoverOfIsOpenCover (fun W : Uo.affineOpens ↦ W.val)
-          (iSup_affineOpens_eq_top Uo)).mem₀)
+          (AlgebraicGeometry.iSup_affineOpens_eq_top Uo)).mem₀)
   have hstage : ∀ W, ∃ (μ : Λ) (y : (E.obj μ).obj.obj (op (VW W))),
       (colimit.ι E μ).hom.app (op (VW W)) y = X.obj.map (πW W).op ξ := by
     intro W
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj (VW W)) := W.property
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (VW W)) := W.property
     have hqc := isQuasiCompactObject_over_of_compact_scheme B S hS (VW W)
-    have hbij := (Sheaf.injective_and_bijective_colimit_post_sheafSections J E (VW W)).2.2.1
+    have hbij := (CategoryTheory.Sheaf.injective_and_bijective_colimit_post_sheafSections J E (VW W)).2.2.1
       hqc htrans
     let G := (sheafSections J (Type (u + 1))).obj (op (VW W))
     obtain ⟨z, hz⟩ := hbij.2 (X.obj.map (πW W).op ξ)
@@ -340,7 +342,7 @@ theorem not_satisfiesSetTheoreticCondition_colimit_sqZeroSheafDiagram (hσ : B.c
   have hSig : #Sig < B.cutoff := by
     calc #Sig ≤ #Uo.affineOpens * ⨆ W, #((μW W).down : Set σ) := Cardinal.mk_iUnion_le _
       _ < B.cutoff := Cardinal.mul_lt_of_lt B.aleph0_lt_cutoff.le
-        ((Uo.mk_affineOpens_le_size).trans_lt U.left.property)
+        (((AlgebraicGeometry.Scheme.mk_affineOpens_le_size Uo)).trans_lt U.left.property)
         ((ciSup_le' fun W ↦ (Finset.finite_toSet _).lt_aleph0.le).trans_lt B.aleph0_lt_cutoff)
   obtain ⟨s, hs⟩ : ∃ s, s ∉ Sig := by
     by_contra! hcon
@@ -389,7 +391,7 @@ theorem not_satisfiesSetTheoreticCondition_colimit_sqZeroSheafDiagram (hσ : B.c
     have hinj : Function.Injective ((colimit.ι E ν).hom.app (op Y)) :=
       (mono_iff_injective _).1 ((NatTrans.mono_iff_mono_app _).1
         ((Sheaf.Hom.mono_iff_presheaf_mono J _ _).1
-          (Sheaf.mono_colimit_ι_of_mono_transition E htrans ν)) (op Y))
+          (CategoryTheory.Sheaf.mono_colimit_ι_of_mono_transition E htrans ν)) (op Y))
     have heq' : g ≫ (BigAffineFppf.inclusion B S hS).map (D.map hsν) =
         z.down ≫ (BigAffineFppf.inclusion B S hS).map (D.map hμν) :=
       congrArg ULift.down
@@ -428,10 +430,10 @@ theorem not_satisfiesSetTheoreticCondition_colimit_sqZeroSheafDiagram (hσ : B.c
     exact congrArg ULift.down h
   have hρ' := congrArg (BigFppfOver.toScheme B S hS).map hρ
   rw [CategoryTheory.Functor.map_id] at hρ'
-  change Spec.map (CommRingCat.ofHom (TrivSqZeroExt.map
-    (0 : (({s} : Finset σ) → k) →ₗ[k] _)).toRingHom) = 𝟙 (Spec (.of _)) at hρ'
-  rw [← Spec.map_id] at hρ'
-  have hring := Spec.map_injective hρ'
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.map
+    (0 : (({s} : Finset σ) → k) →ₗ[k] _)).toRingHom) = 𝟙 (AlgebraicGeometry.Spec (.of _)) at hρ'
+  rw [← AlgebraicGeometry.Spec.map_id] at hρ'
+  have hring := AlgebraicGeometry.Spec.map_injective hρ'
   have happ := congrArg (fun φ : CommRingCat.of (TrivSqZeroExt k (({s} : Finset σ) → k)) ⟶
       CommRingCat.of (TrivSqZeroExt k (({s} : Finset σ) → k)) ↦
       φ.hom (TrivSqZeroExt.inr (fun _ ↦ (1 : k)))) hring
@@ -467,3 +469,4 @@ theorem not_forall_isFormalAlgebraicSpace_colimit_thickenings [Nonempty S] :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -122,13 +122,15 @@ substitution described above is what removes the need for them.
 * [Stacks Project, Tag 0ED5](https://stacks.math.columbia.edu/tag/0ED5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace TopologicalSpace
+open scoped _root_.TopologicalSpace
 
 /-- **A function whose pullback along a generalizing surjection is a dimension function is a
 dimension function.** Let `g : X → Y` be continuous, surjective and generalizing — for
@@ -164,10 +166,11 @@ theorem exists_dimensionFunction_of_generalizingMap {X Y : Type*} [TopologicalSp
 end TopologicalSpace
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-open TopologicalSpace
+open TopologicalSpace _root_.TopologicalSpace
 
 /-- **Stacks 03IL.** Let `X` be a decent algebraic space over a scheme `S` and let `x, x'` be
 points of `|X|` with `x' ⤳ x`, that is, `x` a specialization of `x'`. Then for every étale
@@ -181,12 +184,12 @@ that is the hypothesis of
 `AlgebraicGeometry.Space.exists_specialization_lift_of_finite_etale_fibers`. -/
 @[stacks 03IL]
 theorem exists_specialization_lift_of_isDecentSpace
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (hXdec : IsDecentSpace B S hS X) (x x' : points B S hS X) (hs : x' ⤳ x)
     (U : BigFppfOver B S hS) (φ : yoneda.obj U ⟶ X)
     (hφ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
     (p : points B S hS (yoneda.obj U)) (hp : pointsMap B S hS (yoneda.obj U) φ p = x) :
     ∃ p' : points B S hS (yoneda.obj U),
       p' ⤳ p ∧ pointsMap B S hS (yoneda.obj U) φ p' = x' :=
@@ -196,11 +199,11 @@ theorem exists_specialization_lift_of_isDecentSpace
 /-- **Stacks 03IL as a generalizing map.** The map on points of an étale chart of a decent
 algebraic space lifts generalizations, which is Mathlib's `GeneralizingMap`. -/
 theorem generalizingMap_pointsMap_of_isDecentSpace
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (hXdec : IsDecentSpace B S hS X) (U : BigFppfOver B S hS) (φ : yoneda.obj U ⟶ X)
     (hφ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ) :
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ) :
     GeneralizingMap (pointsMap B S hS (yoneda.obj U) φ) := fun {p} {y} hy =>
   exists_specialization_lift_of_isDecentSpace B S hS X hX hXdec _ y hy U φ hφ p rfl
 
@@ -226,12 +229,12 @@ morphism, identifies its function with the induced function pulled back to `|U|`
 `TopologicalSpace.exists_dimensionFunction_of_generalizingMap`, whose generalizing hypothesis
 is Stacks 03IL and whose surjectivity is Stacks 03H5. -/
 theorem exists_dimensionFunction_inducedDimensionValue_of_isDecentSpace
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
     (_hTcat : Scheme.IsUniversallyCatenary ((BigFppfOver.toScheme B S hS).obj T))
     (δ : DimensionFunction ((BigFppfOver.toScheme B S hS).obj T))
-    (h02JW : ∀ (W : Scheme.{u}) (q : W ⟶ (BigFppfOver.toScheme B S hS).obj T),
-      LocallyOfFiniteType q →
+    (h02JW : ∀ (W : AlgebraicGeometry.Scheme.{u}) (q : W ⟶ (BigFppfOver.toScheme B S hS).obj T),
+      AlgebraicGeometry.LocallyOfFiniteType q →
         ∃ d : DimensionFunction W, ∀ w : W,
           letI := (q.residueFieldMap w).hom.toAlgebra
           d w = δ (q w) + (Cardinal.toNat (Algebra.trdeg
@@ -249,7 +252,7 @@ theorem exists_dimensionFunction_inducedDimensionValue_of_isDecentSpace
       CategoryTheory.Yoneda.fullyFaithful.map_preimage (φ ≫ g)⟩
   have hIdEtale := (isMultiplicative_presheaf_etale B S hS).id_mem (yoneda.obj T)
   have hcomm : yoneda.map τ ≫ 𝟙 (yoneda.obj T) = φ ≫ g := by rw [Category.comp_id, hmapT]
-  have hlft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map τ) :=
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map τ) :=
     hg U T φ (𝟙 (yoneda.obj T)) τ hφEtale hIdEtale hcomm
   obtain ⟨d, hd⟩ :=
     h02JW ((BigFppfOver.toScheme B S hS).obj U) ((BigFppfOver.toScheme B S hS).map τ) hlft
@@ -286,3 +289,4 @@ theorem exists_dimensionFunction_inducedDimensionValue_of_isDecentSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

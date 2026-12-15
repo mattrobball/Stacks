@@ -730,8 +730,8 @@ add_to_sga "3 IV 6.6" CategoryTheory.GrothendieckTopology.bot_covering
 add_to_sga "3 IV 6.6" CategoryTheory.GrothendieckTopology.trivial
 add_to_sga "3 IV 6.6" "coarsest topology" CategoryTheory.GrothendieckTopology.trivial_eq_bot
 add_to_sga "3 IV 6.7" "Footnote 66" CategoryTheory.ObjectProperty.localEpi.of_epi
-add_to_sga "3 IV 6.7" "partial" CategoryTheory.Presheaf.epi_of_isLocallySurjective_bot
-add_to_sga "3 IV 6.7" "more general" CategoryTheory.Presheaf.isLocallySurjective_bot_iff_epi
+add_to_sga "3 IV 6.7" "partial" Stacks.CategoryTheory.Presheaf.epi_of_isLocallySurjective_bot
+add_to_sga "3 IV 6.7" "more general" Stacks.CategoryTheory.Presheaf.isLocallySurjective_bot_iff_epi
 add_to_sga "3 IV 6.7" "Footnote 66" CategoryTheory.Sheaf.Hom.epi_of_presheaf_epi
 add_to_sga "3 IV 6.7" "more general" CategoryTheory.Subfunctor.epi_iff_range_eq_top
 add_to_sga "3 IV 6.7" "partial" CategoryTheory.Subfunctor.range_eq_top
@@ -769,8 +769,8 @@ add_to_sga "3 IX 5.4" CategoryTheory.IsSplitEpi
 add_to_sga "3 IX 5.4" "partial" CategoryTheory.IsSplitEpi.EffectiveEpi
 add_to_sga "3 IX 5.4" CategoryTheory.SplitEpi
 add_to_sga "3 IX 5.4" IsPurelyInseparable
-add_to_sga "3 IX 7.2" "more general" PiTensorProduct.productMap
-add_to_sga "3 IX 7.2" "pure-tensor formula" PiTensorProduct.productMap_tmul
+add_to_sga "3 IX 7.2" "more general" Stacks.PiTensorProduct.productMap
+add_to_sga "3 IX 7.2" "pure-tensor formula" Stacks.PiTensorProduct.productMap_tmul
 add_to_sga "3 IX 8.0" "more general" linearIndepOn_isGroupLikeElem
 add_to_sga "3 IX 8.0" "more general" linearIndep_groupLikeVal
 add_to_sga "3 IX 8.0" "special case" linearIndependent_monoidHom

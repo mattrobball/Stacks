@@ -30,7 +30,7 @@ open Stacks.Homology
 /-- Sheafification of abelian groups at the object universe of the small étale site. -/
 local instance hasSheafify_smallEtale_objectUniverse' (Y : Scheme.{u}) :
     HasSheafify Y.smallEtaleTopology AddCommGrpCat.{u + 1} :=
-  Scheme.hasSheafify_smallEtaleTopology.{u, u + 1} Y
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, u + 1} Y
 
 /-- **Restriction of étale cohomology along `f : X ⟶ Y`**, read through a comparison
 `e : f⁻¹ G ⟶ H`: `Ext` along the inverse image, followed by `f⁻¹ ℤ ≅ ℤ` and `e`. -/

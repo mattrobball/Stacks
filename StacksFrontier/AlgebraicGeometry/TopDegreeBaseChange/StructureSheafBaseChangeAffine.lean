@@ -61,7 +61,7 @@ variable (R : Type u) [CommRing R] (W : Over (Spec (CommRingCat.of R)))
 
 /-- `M ↦ Γ(X, p^* M~)`, as an endofunctor of `R`-modules. -/
 abbrev pullbackSectionsFunctor : ModuleCat.{u} R ⥤ ModuleCat.{u} R :=
-  tildeFactor R ⋙ pullbackFactor R W ⋙ moduleGlobalSections W.left ⋙
+  tildeFactor R ⋙ pullbackFactor R W ⋙ Cohomology.AffineBase.moduleGlobalSections W.left ⋙
     ModuleCat.restrictScalars (algebraMap R Γ(W.left, ⊤))
 
 /-- The functor `M ↦ H⁰(X, 𝒪_X ⊗ p^* M~)` of the Eilenberg-Watts computation is
@@ -69,13 +69,13 @@ abbrev pullbackSectionsFunctor : ModuleCat.{u} R ⥤ ModuleCat.{u} R :=
 def structureSheafZeroFunctorIso :
     structureSheafZeroFunctor R W ≅ pullbackSectionsFunctor R W :=
   Functor.isoWhiskerRight (geometricFactorCompιIso R W (structureSheafQcoh W.left))
-      ((moduleGlobalSections W.left).rightDerived 0 ⋙
+      ((Cohomology.AffineBase.moduleGlobalSections W.left).rightDerived 0 ⋙
         ModuleCat.restrictScalars (algebraMap R Γ(W.left, ⊤))) ≪≫
     Functor.isoWhiskerLeft (tildeFactor R ⋙ pullbackFactor R W)
       (Functor.isoWhiskerRight (tensorFactorStructureSheafIso R W)
-        ((moduleGlobalSections W.left).rightDerived 0 ⋙
+        ((Cohomology.AffineBase.moduleGlobalSections W.left).rightDerived 0 ⋙
           ModuleCat.restrictScalars (algebraMap R Γ(W.left, ⊤))) ≪≫
-        Functor.isoWhiskerRight (moduleGlobalSections W.left).rightDerivedZeroIsoSelf
+        Functor.isoWhiskerRight (Cohomology.AffineBase.moduleGlobalSections W.left).rightDerivedZeroIsoSelf
           (ModuleCat.restrictScalars (algebraMap R Γ(W.left, ⊤))))
 
 
@@ -115,7 +115,7 @@ variable [Flat W.hom] [CompactSpace (W.left : Type u)] [QuasiSeparatedSpace (W.l
 def pullbackSectionsTensorIso
     (hvan : ∀ G : W.left.Modules, G.IsQuasicoherent →
       SheafOfModules.GeneratingSections G →
-      IsZero (((moduleGlobalSections W.left).rightDerivedPlus 1).obj G)) :
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections W.left) 1)).obj G)) :
     MonoidalCategory.tensorLeft
         ((ModuleCat.restrictScalars (algebraMap R Γ(W.left, ⊤))).obj
           (ModuleCat.of Γ(W.left, ⊤) Γ(W.left, ⊤))) ≅
@@ -137,7 +137,7 @@ def pullbackSectionsSelfIso :
     (pullbackSectionsFunctor R W).obj (ModuleCat.of R R) ≅
       (ModuleCat.restrictScalars (algebraMap R Γ(W.left, ⊤))).obj
         (ModuleCat.of Γ(W.left, ⊤) Γ(W.left, ⊤)) :=
-  (moduleGlobalSections W.left ⋙ ModuleCat.restrictScalars (algebraMap R Γ(W.left, ⊤))).mapIso
+  (Cohomology.AffineBase.moduleGlobalSections W.left ⋙ ModuleCat.restrictScalars (algebraMap R Γ(W.left, ⊤))).mapIso
     (Scheme.Modules.pullbackUnitIso W.hom)
 
 /-- The pullback of the global section `1` of `𝒪_{Spec R}`. -/
@@ -177,7 +177,7 @@ quasi-coherent modules, `Γ(X, 𝒪_X) ⊗_R Γ(N) ≅ Γ(X, p^* N)`, `a ⊗ n �
 theorem exists_addEquiv_tensor_pullbackGlobalSections
     (hvan : ∀ G : W.left.Modules, G.IsQuasicoherent →
       SheafOfModules.GeneratingSections G →
-      IsZero (((moduleGlobalSections W.left).rightDerivedPlus 1).obj G))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections W.left) 1)).obj G))
     (N : (Spec (CommRingCat.of R)).Modules) [N.IsQuasicoherent] :
     ∃ e : (Γ(W.left, ⊤) : Type u) ⊗[R]
         ((moduleSpecΓFunctor (R := CommRingCat.of R)).obj N : Type u) ≃+
@@ -197,7 +197,7 @@ theorem exists_addEquiv_tensor_pullbackGlobalSections
     (TensorProduct.congr L (LinearEquiv.refl R M)).trans (θ.app M).toLinearEquiv
   have hφ : IsIso (Scheme.Modules.fromTildeΓ N) :=
     (isQuasicoherent_iff_isIso_fromTildeΓ N).mp inferInstance
-  let E2 := ((moduleGlobalSections W.left).mapIso
+  let E2 := ((Cohomology.AffineBase.moduleGlobalSections W.left).mapIso
     ((Scheme.Modules.pullback W.hom).mapIso (asIso (Scheme.Modules.fromTildeΓ N)))).toLinearEquiv
   refine ⟨E1.toAddEquiv.trans E2.toAddEquiv, fun a n => ?_⟩
   let ñ : ModuleCat.of R R ⟶ M :=
@@ -294,7 +294,7 @@ theorem exists_addEquiv_tensor_globalSections_of_isPullback {X X' T T' : Scheme.
     {g' : X' ⟶ X} {p' : X' ⟶ T'} {p : X ⟶ T} {h : T' ⟶ T} (hq : IsPullback g' p' p h)
     [IsAffine T] [IsAffine T'] [Flat p] [QuasiCompact p] [QuasiSeparated p]
     (hvan : ∀ G : X.Modules, G.IsQuasicoherent → SheafOfModules.GeneratingSections G →
-      IsZero (((moduleGlobalSections X).rightDerivedPlus 1).obj G)) :
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) 1)).obj G)) :
     letI := p.appTop.hom.toAlgebra
     letI := h.appTop.hom.toAlgebra
     ∃ e : (Γ(X, ⊤) : Type u) ⊗[Γ(T, ⊤)] (Γ(T', ⊤) : Type u) ≃+ Γ(X', ⊤),
@@ -360,7 +360,7 @@ theorem exists_addEquiv_tensor_globalSections_of_isPullback' {X X' T T' : Scheme
     {g' : X' ⟶ X} {p' : X' ⟶ T'} {p : X ⟶ T} {h : T' ⟶ T} (hq : IsPullback g' p' p h)
     [IsAffine T] [IsAffine T'] [Flat p] [QuasiCompact p] [QuasiSeparated p]
     (hvan : ∀ G : X.Modules, G.IsQuasicoherent → SheafOfModules.GeneratingSections G →
-      IsZero (((moduleGlobalSections X).rightDerivedPlus 1).obj G))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) 1)).obj G))
     (iM : Module Γ(T, ⊤) Γ(X, ⊤)) (hiM : ∀ (r : Γ(T, ⊤)) (m : Γ(X, ⊤)), r • m = p.appTop r * m)
     (iN : Module Γ(T, ⊤) Γ(T', ⊤))
     (hiN : ∀ (r : Γ(T, ⊤)) (b : Γ(T', ⊤)), r • b = h.appTop r * b) :
@@ -455,7 +455,7 @@ theorem isIso_baseChangeNatTrans_structureSheaf_of_affine {X X' Y Y' S S' : Sche
     [IsAffine Y] [IsAffine Y'] [IsAffine S] [IsAffine S'] [QuasiCompact f] [QuasiSeparated f]
     [Flat (f ≫ q)]
     (hvan : ∀ G : X.Modules, G.IsQuasicoherent → SheafOfModules.GeneratingSections G →
-      IsZero (((moduleGlobalSections X).rightDerivedPlus 1).obj G)) :
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) 1)).obj G)) :
     IsIso ((AffinePushforward.baseChangeNatTrans hw.w).app (Scheme.unitModule X)) := by
   have hout : IsPullback g' (f' ≫ q') (f ≫ q) h := hw.paste_vert hY
   let F : Y.Modules := (Scheme.Modules.pushforward f).obj (Scheme.unitModule X)

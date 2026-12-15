@@ -52,11 +52,13 @@ fire without it.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Two cofinal monotone maps compose to a cofinal one. -/
 lemma exists_le_comp {L M N : Type u} [Preorder L] [Preorder M] [Preorder N] (f : L →o M)
@@ -71,7 +73,7 @@ lemma exists_le_comp {L M N : Type u} [Preorder L] [Preorder M] [Preorder N] (f 
 reindexing is a general monotone map with cofinal image, so finality is genuinely needed; it is
 supplied by `AlgebraicGeometry.initial_dual_functor_of_cofinal`. -/
 noncomputable def isLimitWhiskerOfCofinal {L M : Type u} [Preorder L] [Preorder M] [Nonempty L]
-    [IsDirected L (· ≤ ·)] (γ : L →o M) (hγ : ∀ m, ∃ l, m ≤ γ l) {D : Mᵒᵈ ⥤ Scheme.{u}}
+    [IsDirected L (· ≤ ·)] (γ : L →o M) (hγ : ∀ m, ∃ l, m ≤ γ l) {D : Mᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u}}
     {c : Cone D} (hc : IsLimit c) : IsLimit (c.whisker γ.monotone.dual.functor) :=
   have : (γ.monotone.dual.functor).Initial := initial_dual_functor_of_cofinal γ hγ
   (Functor.Initial.isLimitWhiskerEquiv _ _).symm hc
@@ -80,10 +82,11 @@ noncomputable def isLimitWhiskerOfCofinal {L M : Type u} [Preorder L] [Preorder 
 over it.**  The models of the overlap in the one-affine-open step of Tag 07RN are opens of the
 stages, so this is what makes them finite-type schemes and hence what lets
 `AlgebraicGeometry.finiteType_localization_away_of_basicOpen_le` apply at each stage. -/
-lemma locallyOfFiniteType_terminal_from_opens {X : Scheme.{u}} (U : X.Opens)
-    [LocallyOfFiniteType (terminal.from X)] :
-    LocallyOfFiniteType (terminal.from (U : Scheme.{u})) := by
+lemma locallyOfFiniteType_terminal_from_opens {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
+    [AlgebraicGeometry.LocallyOfFiniteType (terminal.from X)] :
+    AlgebraicGeometry.LocallyOfFiniteType (terminal.from (U : AlgebraicGeometry.Scheme.{u})) := by
   rw [← terminal.comp_from U.ι]
   infer_instance
 
 end AlgebraicGeometry
+end Stacks

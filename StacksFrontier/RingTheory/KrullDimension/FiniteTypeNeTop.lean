@@ -15,6 +15,7 @@ public import Mathlib.RingTheory.KrullDimension.Polynomial
 
 @[expose] public section
 
+namespace Stacks
 /-- A finite-type algebra over a field has finite Krull dimension. -/
 theorem ringKrullDim_ne_top_of_finiteType {κ A : Type*} [Field κ] [CommRing A]
     [Algebra κ A] [Algebra.FiniteType κ A] : ringKrullDim A ≠ ⊤ := by
@@ -26,3 +27,4 @@ theorem ringKrullDim_ne_top_of_finiteType {κ A : Type*} [Field κ] [CommRing A]
   rw [ENat.card_eq_coe_natCard]
   change ((Nat.card ι : ℕ∞) : WithBot ℕ∞) ≠ ((⊤ : ℕ∞) : WithBot ℕ∞)
   exact fun he ↦ ENat.natCast_ne_top _ (WithBot.coe_eq_coe.mp he)
+end Stacks

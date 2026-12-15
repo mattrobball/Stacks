@@ -106,16 +106,16 @@ A ×_Y X ⟶ B ×_Y X
 whose horizontal arrows are `φ` and its base change and whose vertical arrows are the first
 projections, is a pullback square. -/
 theorem isPullback_finiteEtaleBaseChange_map_left {X Y : Scheme.{u}} (f : X ⟶ Y)
-    {A B : FiniteEtaleOver Y} (φ : A ⟶ B) :
-    IsPullback ((finiteEtaleBaseChange f).map φ).left
+    {A B : AlgebraicGeometry.FiniteEtaleOver Y} (φ : A ⟶ B) :
+    IsPullback ((AlgebraicGeometry.finiteEtaleBaseChange f).map φ).left
       (pullback.fst A.hom f) (pullback.fst B.hom f) φ.left := by
-  have hsnd : ((finiteEtaleBaseChange f).map φ).left ≫ pullback.snd B.hom f
+  have hsnd : ((AlgebraicGeometry.finiteEtaleBaseChange f).map φ).left ≫ pullback.snd B.hom f
       = pullback.snd A.hom f := by
-    simp only [finiteEtaleBaseChange, MorphismProperty.Over.pullback_map_left]
+    simp only [AlgebraicGeometry.finiteEtaleBaseChange, MorphismProperty.Over.pullback_map_left]
     exact pullback.lift_snd _ _ _
-  have hfst : ((finiteEtaleBaseChange f).map φ).left ≫ pullback.fst B.hom f
-      = pullback.fst A.hom f ≫ φ.left := finiteEtaleBaseChange_map_left_fst f φ
-  have houter : IsPullback (((finiteEtaleBaseChange f).map φ).left ≫ pullback.snd B.hom f)
+  have hfst : ((AlgebraicGeometry.finiteEtaleBaseChange f).map φ).left ≫ pullback.fst B.hom f
+      = pullback.fst A.hom f ≫ φ.left := AlgebraicGeometry.finiteEtaleBaseChange_map_left_fst f φ
+  have houter : IsPullback (((AlgebraicGeometry.finiteEtaleBaseChange f).map φ).left ≫ pullback.snd B.hom f)
       (pullback.fst A.hom f) f (φ.left ≫ B.hom) := by
     rw [hsnd, MorphismProperty.Over.w φ]
     exact (IsPullback.of_hasPullback A.hom f).flip
@@ -131,19 +131,19 @@ colimit in `FÉt_X` by `Stacks.FundamentalGroup.isColimitOfIsColimitCoconeLeft`.
 required by universality are `isPullback_finiteEtaleBaseChange_map_left` at the inclusions of the
 disjoint union. -/
 instance preservesFiniteCoproducts_finiteEtaleBaseChange {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    PreservesFiniteCoproducts (finiteEtaleBaseChange f) := by
+    PreservesFiniteCoproducts (AlgebraicGeometry.finiteEtaleBaseChange f) := by
   refine ⟨fun n => ⟨fun {D} => ?_⟩⟩
   refine preservesColimit_of_preserves_colimit_cocone (isColimitSigmaCocone Y D) ?_
   refine isColimitOfIsColimitCoconeLeft _ ?_
   refine ((FinitaryPreExtensive.isUniversal_finiteCoproducts
       (coproductIsCoproduct'
-        (D ⋙ MorphismProperty.Over.forget finiteEtale ⊤ Y ⋙ Over.forget Y)))
-    (coconeLeft ((finiteEtaleBaseChange f).mapCocone (sigmaCocone Y D)))
+        (D ⋙ MorphismProperty.Over.forget AlgebraicGeometry.finiteEtale ⊤ Y ⋙ Over.forget Y)))
+    (coconeLeft ((AlgebraicGeometry.finiteEtaleBaseChange f).mapCocone (sigmaCocone Y D)))
     (Discrete.natTrans fun j => pullback.fst (D.obj j).hom f)
     (pullback.fst (sigmaCocone Y D).pt.hom f) ?_ (NatTrans.Equifibered.of_discrete _)
     (fun j => isPullback_finiteEtaleBaseChange_map_left f ((sigmaCocone Y D).ι.app j))).some
   ext j
-  exact (finiteEtaleBaseChange_map_left_fst f ((sigmaCocone Y D).ι.app j)).symm
+  exact (AlgebraicGeometry.finiteEtaleBaseChange_map_left_fst f ((sigmaCocone Y D).ι.app j)).symm
 
 /-- **Stacks 0BNB, the coproduct half of the one open Galois-category axiom.** The geometric fibre
 functor of a scheme preserves finite coproducts.
@@ -155,23 +155,23 @@ the first preserves finite coproducts by
 `Stacks.FundamentalGroup.preservesFiniteCoproducts_finiteEtaleBaseChange`. -/
 @[sga "1 XIII 2.1.3" "Clause of G5", sga "5 VI 1.2.3.1" "partial"]
 theorem preservesFiniteCoproducts_finiteEtaleFiberFunctor {X : Scheme.{u}}
-    (x : GeometricPoint X) : PreservesFiniteCoproducts (finiteEtaleFiberFunctor x) := by
+    (x : AlgebraicGeometry.GeometricPoint X) : PreservesFiniteCoproducts (AlgebraicGeometry.finiteEtaleFiberFunctor x) := by
   have hco : PreservesFiniteColimits
-      (coyoneda.obj (op (finiteEtalePointId x.residueField))) :=
-    pointCoyoneda_preservesFiniteColimits x.residueField
+      (coyoneda.obj (op (AlgebraicGeometry.finiteEtalePointId x.residueField))) :=
+    AlgebraicGeometry.pointCoyoneda_preservesFiniteColimits x.residueField
   refine ⟨fun n => ?_⟩
   have hcomp : PreservesColimitsOfShape (Discrete (Fin n))
-      (finiteEtaleBaseChange x.hom ⋙
-        coyoneda.obj (op (finiteEtalePointId x.residueField))) := inferInstance
-  exact preservesColimitsOfShape_of_natIso (fiberIsoPointCoyoneda x).symm
+      (AlgebraicGeometry.finiteEtaleBaseChange x.hom ⋙
+        coyoneda.obj (op (AlgebraicGeometry.finiteEtalePointId x.residueField))) := inferInstance
+  exact preservesColimitsOfShape_of_natIso (AlgebraicGeometry.fiberIsoPointCoyoneda x).symm
 
 /-- **The fourth assertion of Stacks 0BN9, reduced to coequalizers.** Since `FÉt_Y` has finite
 coproducts and coequalizers and base change preserves the former, base change preserves finite
 colimits as soon as it preserves coequalizers. -/
 theorem preservesFiniteColimits_finiteEtaleBaseChange_of_preservesCoequalizers
     {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [PreservesColimitsOfShape WalkingParallelPair (finiteEtaleBaseChange f)] :
-    PreservesFiniteColimits (finiteEtaleBaseChange f) :=
+    [PreservesColimitsOfShape WalkingParallelPair (AlgebraicGeometry.finiteEtaleBaseChange f)] :
+    PreservesFiniteColimits (AlgebraicGeometry.finiteEtaleBaseChange f) :=
   preservesFiniteColimits_of_preservesCoequalizers_and_finiteCoproducts _
 
 /-- **The one open axiom of Stacks 0BNB, reduced to coequalizers.** Since `FÉt_X` has finite
@@ -179,9 +179,9 @@ coproducts and coequalizers and the geometric fibre functor preserves the former
 finite colimits — the last of the six axioms of `CategoryTheory.IsGaloisCategory` for
 `FÉt_X` — as soon as it preserves coequalizers. -/
 theorem preservesFiniteColimits_finiteEtaleFiberFunctor_of_preservesCoequalizers
-    {X : Scheme.{u}} (x : GeometricPoint X)
-    [PreservesColimitsOfShape WalkingParallelPair (finiteEtaleFiberFunctor x)] :
-    PreservesFiniteColimits (finiteEtaleFiberFunctor x) :=
+    {X : Scheme.{u}} (x : AlgebraicGeometry.GeometricPoint X)
+    [PreservesColimitsOfShape WalkingParallelPair (AlgebraicGeometry.finiteEtaleFiberFunctor x)] :
+    PreservesFiniteColimits (AlgebraicGeometry.finiteEtaleFiberFunctor x) :=
   have := preservesFiniteCoproducts_finiteEtaleFiberFunctor x
   preservesFiniteColimits_of_preservesCoequalizers_and_finiteCoproducts _
 

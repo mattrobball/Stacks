@@ -96,13 +96,15 @@ lands in `T₁` on one side and in `T₂` on the other, and a flat morphism is g
 * [Stacks Project, Tag 0DR7](https://stacks.math.columbia.edu/tag/0DR7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 attribute [local instance] pointTopology
 
@@ -115,15 +117,15 @@ points land in one irreducible component of the target is that component.** A fl
 generalizing, so no point of the target properly generalizes the image of the generic point of
 the component; that image is therefore the generic point of an irreducible component, and the
 component it generates is contained in — hence equal to — the given one. -/
-private theorem closure_image_component_eq_of_flat {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
+private theorem closure_image_component_eq_of_flat {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f]
     (Z : irreducibleComponents X) (T : irreducibleComponents Y)
     (hfT : ∀ x : X, f.base x ∈ (T : Set Y)) :
     closure (f.base '' (Z : Set X)) = (T : Set Y) := by
   have hη : f.base (genericPoints.ofComponent Z : X) ∈ genericPoints Y := by
-    refine mem_genericPoints_of_forall_specializes_eq fun y hy => ?_
-    obtain ⟨x, hx, rfl⟩ := Flat.generalizingMap f hy
+    refine TopologicalSpace.mem_genericPoints_of_forall_specializes_eq fun y hy => ?_
+    obtain ⟨x, hx, rfl⟩ := AlgebraicGeometry.Flat.generalizingMap f hy
     exact congrArg f.base
-      (forall_specializes_eq_of_mem_genericPoints (genericPoints.ofComponent Z).property x hx)
+      (TopologicalSpace.forall_specializes_eq_of_mem_genericPoints (genericPoints.ofComponent Z).property x hx)
   have hgen := (genericPoints.isGenericPoint_ofComponent Z).image f.continuous
   have hcomp : closure (f.base '' (Z : Set X)) ∈ irreducibleComponents Y := by
     rwa [← hgen]
@@ -134,14 +136,14 @@ private theorem closure_image_component_eq_of_flat {X Y : Scheme.{u}} (f : X ⟶
 
 /-! ### Shrinking a chart to an irreducible component -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An irreducible component of a locally Noetherian scheme contains a nonempty open
 subscheme.** A Noetherian open neighbourhood of a point of the component meets it in an
 irreducible component of the neighbourhood, and a Noetherian space has only finitely many
 irreducible components, so that intersection contains a nonempty open set. -/
-private theorem exists_opens_nonempty_subset_component {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (T : irreducibleComponents X) :
+private theorem exists_opens_nonempty_subset_component {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (T : irreducibleComponents X) :
     ∃ V : X.Opens, (V : Set X).Nonempty ∧ (V : Set X) ⊆ (T : Set X) := by
   obtain ⟨x, hx⟩ := T.property.1.nonempty
   obtain ⟨W, hW, hxW, hWN⟩ := isLocallyNoetherianSpace_of_isLocallyNoetherian X x
@@ -159,14 +161,14 @@ open subscheme which again belongs to the site.** An open subscheme is no larger
 it sits in, so it satisfies the size bound defining the site, and the open immersion is
 smooth. -/
 private theorem exists_smooth_chart_in_component (U : BigFppfOver B S hS)
-    (hU : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U))
     (T : irreducibleComponents ((BigFppfOver.toScheme B S hS).obj U)) :
     ∃ (V : BigFppfOver B S hS) (j : V ⟶ U),
-      Smooth ((BigFppfOver.toScheme B S hS).map j) ∧
+      AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map j) ∧
         Nonempty ((BigFppfOver.toScheme B S hS).obj V) ∧
           ∀ x, ((BigFppfOver.toScheme B S hS).map j).base x ∈ (T : Set _) := by
   obtain ⟨O, hOne, hOT⟩ := exists_opens_nonempty_subset_component T
-  have hsize : B.Contains (O : Scheme.{u}) :=
+  have hsize : B.Contains (O : AlgebraicGeometry.Scheme.{u}) :=
     (Scheme.size_coe_opens_le ((BigFppfOver.toScheme B S hS).obj U) O).trans_lt U.left.property
   let Vobj : B.Schemes := B.obj hsize
   let v : Vobj ⟶ U.left := B.inclusion.preimage (X := Vobj) (Y := U.left) O.ι
@@ -227,7 +229,7 @@ defined: it may be computed on any smooth scheme chart, by any component lying o
 theorem componentMultiplicity_eq_of_closure_image_eq
     (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (hN : HasPropertyOnSomeSchemeAtlas B S hS
-      (fun X : Scheme.{u} => IsLocallyNoetherian X) 𝒳)
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) 𝒳)
     (U₁ U₂ : BigFppfOver B S hS)
     (f₁ : schemeStack.{u, w} B S hS U₁ ⟶ 𝒳) (f₂ : schemeStack.{u, w} B S hS U₂ ⟶ 𝒳)
     (hf₁ : AlgebraicStacks.IsSmooth B S hS f₁) (hf₂ : AlgebraicStacks.IsSmooth B S hS f₂)
@@ -247,13 +249,13 @@ theorem componentMultiplicity_eq_of_closure_image_eq
   let _ := pointTopology B S hS (schemeStack.{u, w} B S hS U₁).val
   let _ := pointTopology B S hS (schemeStack.{u, w} B S hS U₂).val
   intro T hT h₁ h₂
-  let _ : ObjectProperty.IsLocal (fun X : Scheme.{u} => IsLocallyNoetherian X)
-      (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})) :=
+  let _ : ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X)
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     ObjectProperty.IsLocal.of_le Scheme.smoothPrecoverage_le_fppfPrecoverage
   have hEvery := (exists_scheme_atlas_iff_forall_scheme B S hS
-    (fun X : Scheme.{u} => IsLocallyNoetherian X) 𝒳).1 hN
-  have hLN₁ : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U₁) := hEvery U₁ f₁ hf₁
-  have hLN₂ : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U₂) := hEvery U₂ f₂ hf₂
+    (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) 𝒳).1 hN
+  have hLN₁ : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U₁) := hEvery U₁ f₁ hf₁
+  have hLN₂ : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U₂) := hEvery U₂ f₂ hf₂
   obtain ⟨V₁, j₁, hj₁, ⟨x₁⟩, hjT₁⟩ := exists_smooth_chart_in_component B S hS U₁ hLN₁ T₁
   obtain ⟨V₂, j₂, hj₂, ⟨x₂⟩, hjT₂⟩ := exists_smooth_chart_in_component B S hS U₂ hLN₂ T₂
   -- the two shrunken charts, still smooth
@@ -305,17 +307,17 @@ theorem componentMultiplicity_eq_of_closure_image_eq
   obtain ⟨g₂, hg₂, -⟩ := exists_schemeMap_of_representable B S hS
     (Space.isSmoothLocalOnSourceAndTarget_smooth B S hS) hrep c _ hcSmooth
     (AlgebraicStacks.isSmooth_baseChange B S hS (schemeStackMap.{u, w} B S hS j₁ ≫ f₁)
-      (schemeStackMap.{u, w} B S hS j₂ ≫ f₂) _ (Bicategory.isTwoFibreProduct_swap hP) ha₁)
+      (schemeStackMap.{u, w} B S hS j₂ ≫ f₂) _ (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) ha₁)
   -- `W` is nonempty, and any of its irreducible components does the job
   obtain ⟨q, -⟩ := hcSurj p
   let _ := pointTopology B S hS (schemeStack.{u, w} B S hS W).val
   let y : (BigFppfOver.toScheme B S hS).obj W := pointsHomeomorphScheme B S hS W q
   let Z : irreducibleComponents ((BigFppfOver.toScheme B S hS).obj W) :=
     ⟨irreducibleComponent y, irreducibleComponent_mem_irreducibleComponents y⟩
-  have : Smooth ((BigFppfOver.toScheme B S hS).map (g₁ ≫ j₁)) := by
+  have : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (g₁ ≫ j₁)) := by
     rw [Functor.map_comp]
     infer_instance
-  have : Smooth ((BigFppfOver.toScheme B S hS).map (g₂ ≫ j₂)) := by
+  have : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (g₂ ≫ j₂)) := by
     rw [Functor.map_comp]
     infer_instance
   refine (_root_.Stacks.Chow.componentMultiplicity_id_eq_of_smooth
@@ -332,3 +334,4 @@ theorem componentMultiplicity_eq_of_closure_image_eq
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

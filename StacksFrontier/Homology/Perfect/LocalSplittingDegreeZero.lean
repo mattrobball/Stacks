@@ -33,7 +33,8 @@ of Stacks 0E6B.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -309,7 +310,7 @@ theorem epi_homologyFunctor_map_totalDerivedExtensionScalars_comp_ringEquiv
   let Dφ :=
     (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u} φ).functor
   have h1 : Epi ((DerivedCategory.homologyFunctor _ n).map (G.mapDerivedCategory.map (Dφ.map f))) :=
-    (StacksDraft.PseudoCoherence.epi_map_iff_of_natIso (G.mapDerivedCategoryHomologyIso n)
+    (StacksDraft.PseudoCoherence.epi_map_iff_of_natIso ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G n))
       (Dφ.map f)).2 (G.map_epi _)
   have h2 : Epi ((DerivedCategory.homologyFunctor _ n).map
       ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u} ψ).functor.map
@@ -322,3 +323,4 @@ theorem epi_homologyFunctor_map_totalDerivedExtensionScalars_comp_ringEquiv
       (DerivedCategory.homologyFunctor _ n)) f).1 h2
 
 end StacksDraft.Perfect
+end Stacks

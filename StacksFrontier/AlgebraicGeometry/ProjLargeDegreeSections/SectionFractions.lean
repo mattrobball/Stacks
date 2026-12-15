@@ -70,16 +70,16 @@ variable {S : Type u} {M : Type v} {σ : Type w} {τ : Type t}
 
 /-- The restriction of a shifted global section of `M(n)~` to the standard open `D₊(f)`. -/
 def restrictBasicOpen (f : S) (n : ℤ) (s : shiftedSectionsComponent 𝒮 𝒨 n) :
-    (associatedModuleSheaf 𝒮 (shiftedGrading 𝒨 n)).val.obj
+    (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (shiftedGrading 𝒨 n)).val.obj
       (op (ProjectiveSpectrum.basicOpen 𝒮 f)) :=
-  (associatedModuleSheaf 𝒮 (shiftedGrading 𝒨 n)).val.map (homOfLE le_top).op s
+  (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (shiftedGrading 𝒨 n)).val.map (homOfLE le_top).op s
 
 /-- The fraction in `M(n)₍f₎` representing the restriction of a shifted global section to the
 standard open of a homogeneous element `f` of positive degree `d`. -/
 def fracDeg {f : S} {d : ℕ} (hf : f ∈ 𝒮 d) (hd : 0 < d) (n : ℤ)
     (s : shiftedSectionsComponent 𝒮 𝒨 n) :
     GradedModuleDegreeZeroLocalization 𝒮 (shiftedGrading 𝒨 n) f :=
-  associatedModuleSheafStandardOpenEquiv 𝒮 (shiftedGrading 𝒨 n) hf hd
+  ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 (shiftedGrading 𝒨 n) hf hd
     (restrictBasicOpen 𝒮 𝒨 f n s)
 
 /-- The fraction in `M(n)₍f₎` representing the restriction of a shifted global section to the
@@ -91,19 +91,19 @@ abbrev frac {f : S} (hf : f ∈ 𝒮 1) (n : ℤ) (s : shiftedSectionsComponent 
 /-- **The chart fraction evaluates, in every fiber over `D₊(f)`, to the value of the section.** -/
 theorem moduleToFiber_coe_fracDeg {f : S} {d : ℕ} (hf : f ∈ 𝒮 d) (hd : 0 < d) (n : ℤ)
     (s : shiftedSectionsComponent 𝒮 𝒨 n) (x : ProjectiveSpectrum.basicOpen 𝒮 f) :
-    moduleToFiber (M := M) 𝒮 f x (fracDeg 𝒮 𝒨 hf hd n s : LocalizedModule.Away f M) =
+    ProjectiveSpectrum.Proj.moduleToFiber (M := M) 𝒮 f x (fracDeg 𝒮 𝒨 hf hd n s : LocalizedModule.Away f M) =
       s.val ⟨x.val, trivial⟩ :=
   congrFun (congrArg Subtype.val
-    (degreeZeroToSection_associatedModuleSheafStandardOpenEquiv 𝒮 (shiftedGrading 𝒨 n) hf hd _)) x
+    (ProjectiveSpectrum.Proj.degreeZeroToSection_associatedModuleSheafStandardOpenEquiv 𝒮 (shiftedGrading 𝒨 n) hf hd _)) x
 
 /-- **Two degree-zero fractions with the same value in every fiber over `D₊(f)` are equal.** -/
 theorem coe_eq_of_forall_moduleToFiber_eq {f : S} {d : ℕ} (hf : f ∈ 𝒮 d) (hd : 0 < d) (n : ℤ)
     (u v : GradedModuleDegreeZeroLocalization 𝒮 (shiftedGrading 𝒨 n) f)
     (h : ∀ x : ProjectiveSpectrum.basicOpen 𝒮 f,
-      moduleToFiber (M := M) 𝒮 f x (u : LocalizedModule.Away f M) =
-        moduleToFiber (M := M) 𝒮 f x (v : LocalizedModule.Away f M)) :
+      ProjectiveSpectrum.Proj.moduleToFiber (M := M) 𝒮 f x (u : LocalizedModule.Away f M) =
+        ProjectiveSpectrum.Proj.moduleToFiber (M := M) 𝒮 f x (v : LocalizedModule.Away f M)) :
     (u : LocalizedModule.Away f M) = (v : LocalizedModule.Away f M) :=
-  congrArg Subtype.val (degreeZeroToSection_injective 𝒮 (shiftedGrading 𝒨 n) hf hd
+  congrArg Subtype.val (ProjectiveSpectrum.Proj.degreeZeroToSection_injective 𝒮 (shiftedGrading 𝒨 n) hf hd
     (Subtype.ext (funext h)))
 
 /-- A family of elements spanning the irrelevant ideal has standard opens covering `Proj 𝒮`. -/
@@ -175,7 +175,7 @@ theorem coe_frac_homogeneousScalarGlobalSections {f : S} (hf : f ∈ 𝒮 1) (n 
     ⟨x.val, trivial⟩ = (b : S) • (s : _).val ⟨x.val, trivial⟩ from
       homogeneousScalarGlobalSections_apply 𝒮 𝒨 e n b s ⟨x.val, trivial⟩,
     ← moduleToFiber_coe_fracDeg 𝒮 𝒨 hf Nat.one_pos n s x, hfrac]
-  simp only [moduleToFiber_mk]
+  simp only [ProjectiveSpectrum.Proj.moduleToFiber_mk]
   rw [LocalizedModule.smul'_mk]
 
 /-- A fraction over the powers of `f` vanishes exactly when a power of `f` kills its
@@ -248,7 +248,7 @@ private theorem coe_fracDeg_eq_of_eq_mul {p h c : S} (hh : h ∈ 𝒮 1) (hc : c
   have hx : x.val ∈ ProjectiveSpectrum.basicOpen 𝒮 h :=
     ProjectiveSpectrum.basicOpen_mul_le_left 𝒮 h c x.property
   rw [moduleToFiber_coe_fracDeg, ← moduleToFiber_coe_fracDeg 𝒮 𝒨 hh Nat.one_pos n s ⟨x.val, hx⟩,
-    hfrac, moduleToFiber_mk, moduleToFiber_mk]
+    hfrac, ProjectiveSpectrum.Proj.moduleToFiber_mk, ProjectiveSpectrum.Proj.moduleToFiber_mk]
   refine (LocalizedModule.mk_eq).mpr ⟨1, ?_⟩
   simp only [Submonoid.smul_def, one_smul]
   rw [mul_pow, mul_smul]

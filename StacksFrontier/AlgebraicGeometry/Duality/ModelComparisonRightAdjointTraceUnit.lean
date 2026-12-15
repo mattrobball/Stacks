@@ -69,9 +69,9 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiSeparatedSpace X] [QuasiSeparate
 with `a(K)` in `D^-_Coh(𝒪_X)`. Then the derived direct image of the structure sheaf is the derived
 internal hom of `Rf_*a(K)` into `K`. -/
 def derivedPushforwardUnitIsoSheafHomPushforwardOfIsDualizingComplex [IsProper f]
-    [IsNoetherian X] [IsNoetherian Y]
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     (K : quasiCoherentDerivedCategory Y)
-    (hbm : DerivedCategoryB.derivedCategoryBMinus (fun N : X.Modules => N.IsCoherent)
+    (hbm : DerivedCategoryB.derivedCategoryBMinus (fun N : X.Modules => (Root.SheafOfModules.IsCoherent N))
       ((properRightAdjoint f).obj K).obj)
     (hbb : DerivedCategoryB.IsBoundedBelow K.obj)
     (hK : IsDualizingComplex K.obj) :

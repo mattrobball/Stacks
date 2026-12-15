@@ -53,9 +53,10 @@ with the split the Stacks proof of 0GAL goes through on the Ext hypothesis alone
 * [The Stacks Project, Lemma 15.85.6 (0G9F)](https://stacks.math.columbia.edu/tag/0G9F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Rig
 
@@ -162,7 +163,7 @@ isomorphisms `Rig.CompletedNaiveCotangentComplex.degreeZeroIso`, `.degreeNegOneI
 in the shape a module-level transport can consume. -/
 public theorem exists_differential_section_left_of_smul_ext_one (f : B.carrier)
     (h : ∀ (N : ModuleCat.{max u v} B.carrier)
-      (ξ : DerivedCategory.Ext (derivedCompletedNaiveCotangentComplex B P)
+      (ξ : CategoryTheory.DerivedCategory.Ext (derivedCompletedNaiveCotangentComplex B P)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
       f • ξ = 0) :
     ∃ σ : (Fin P.variableCount → B.carrier) →ₗ[B.carrier] P.extension.Cotangent,
@@ -204,7 +205,7 @@ public theorem smul_ext_one_of_differential_section_left (f : B.carrier)
     (hneg : ∀ y : P.extension.Cotangent,
       σ ((completedNaiveCotangentComplex B P).differential y) = f • y) :
     ∀ (N : ModuleCat.{max u v} B.carrier)
-      (ξ : DerivedCategory.Ext (derivedCompletedNaiveCotangentComplex B P)
+      (ξ : CategoryTheory.DerivedCategory.Ext (derivedCompletedNaiveCotangentComplex B P)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
       f • ξ = 0 := by
   set K := completedNaiveCotangentComplex B P with hKdef
@@ -415,11 +416,11 @@ public theorem smul_ext_one_of_completedBaseChange (hc : 0 < c)
     (P₁ : CompletedPolynomialPresentation I₁ B₁)
     (P₂ : CompletedPolynomialPresentation I₂ B₂) (f₁ : B₁.carrier)
     (h : ∀ (N : ModuleCat.{max u₁ v} B₁.carrier)
-      (ξ : DerivedCategory.Ext (derivedCompletedNaiveCotangentComplex B₁ P₁)
+      (ξ : CategoryTheory.DerivedCategory.Ext (derivedCompletedNaiveCotangentComplex B₁ P₁)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u₁ v} B₁.carrier) 0).obj N) 1),
       f₁ • ξ = 0) :
     ∀ (N : ModuleCat.{max u₂ w} B₂.carrier)
-      (ξ : DerivedCategory.Ext (derivedCompletedNaiveCotangentComplex B₂ P₂)
+      (ξ : CategoryTheory.DerivedCategory.Ext (derivedCompletedNaiveCotangentComplex B₂ P₂)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u₂ w} B₂.carrier) 0).obj N) 1),
       algebraMap B₁.carrier B₂.carrier f₁ • ξ = 0 := by
   have hI₁ : I₁.FG := Ideal.fg_of_isNoetherianRing I₁
@@ -471,11 +472,11 @@ public theorem smul_ext_one_of_completedBaseChangeFunctor
     (P₁ : CompletedPolynomialPresentation I₁ B₁)
     (P₂ : CompletedPolynomialPresentation I₂ (C.functor.obj B₁)) (f₁ : B₁.carrier)
     (h : ∀ (N : ModuleCat.{max u₁ v} B₁.carrier)
-      (ξ : DerivedCategory.Ext (derivedCompletedNaiveCotangentComplex B₁ P₁)
+      (ξ : CategoryTheory.DerivedCategory.Ext (derivedCompletedNaiveCotangentComplex B₁ P₁)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u₁ v} B₁.carrier) 0).obj N) 1),
       f₁ • ξ = 0) :
     ∀ (N : ModuleCat.{max u₂ v} (C.functor.obj B₁).carrier)
-      (ξ : DerivedCategory.Ext
+      (ξ : CategoryTheory.DerivedCategory.Ext
         (derivedCompletedNaiveCotangentComplex (C.functor.obj B₁) P₂)
         ((DerivedCategory.singleFunctor
           (ModuleCat.{max u₂ v} (C.functor.obj B₁).carrier) 0).obj N) 1),
@@ -560,12 +561,12 @@ public theorem smul_ext_one_completedBaseChangeOfIsNoetherianRing
       ((completedBaseChangeOfIsNoetherianRing hpow).functor.obj B₁))
     (f₁ : B₁.carrier)
     (h : ∀ (N : ModuleCat.{max u₁ v} B₁.carrier)
-      (ξ : DerivedCategory.Ext (derivedCompletedNaiveCotangentComplex B₁ P₁)
+      (ξ : CategoryTheory.DerivedCategory.Ext (derivedCompletedNaiveCotangentComplex B₁ P₁)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u₁ v} B₁.carrier) 0).obj N) 1),
       f₁ • ξ = 0) :
     ∀ (N : ModuleCat.{max u₂ v}
         ((completedBaseChangeOfIsNoetherianRing hpow).functor.obj B₁).carrier)
-      (ξ : DerivedCategory.Ext
+      (ξ : CategoryTheory.DerivedCategory.Ext
         (derivedCompletedNaiveCotangentComplex
           ((completedBaseChangeOfIsNoetherianRing hpow).functor.obj B₁) P₂)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u₂ v}
@@ -579,3 +580,4 @@ end Functor
 end Rig
 
 end
+end Stacks

@@ -63,17 +63,19 @@ is an equivalence.
 * [Stacks Project, Tag 0D1J](https://stacks.math.columbia.edu/tag/0D1J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S₀ : Scheme.{u}) (hS₀ : B.Contains S₀)
+variable (B : BigFppfSite.{u}) (S₀ : AlgebraicGeometry.Scheme.{u}) (hS₀ : B.Contains S₀)
 
 /-- The fibre category of finitely presented, flat and proper algebraic spaces over a scheme `U`
 of the big fppf site: the full subcategory of the slice over `U`, read as an algebraic space,
@@ -168,11 +170,11 @@ variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 private noncomputable def siteLift (U : B.Schemes) :
     BigFppfOver B integerBase hZ :=
   Over.mk (B.inclusion.preimage
-    (specULiftZIsTerminal.from (B.inclusion.obj U)))
+    (AlgebraicGeometry.specULiftZIsTerminal.from (B.inclusion.obj U)))
 
 private def siteLiftMap {U V : B.Schemes} (f : U ⟶ V) :
     siteLift B hZ U ⟶ siteLift B hZ V :=
-  Over.homMk f (B.inclusion.map_injective (specULiftZIsTerminal.hom_ext _ _))
+  Over.homMk f (B.inclusion.map_injective (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _))
 
 private noncomputable def siteLiftFunctor :
     B.Schemes ⥤ BigFppfOver B integerBase hZ where
@@ -200,13 +202,13 @@ private theorem fiberBase_eq_siteLift {U : B.Schemes}
     (Z : (curvesProjection B hZ).Fiber U) :
     Z.val.base = siteLift B hZ U := by
   apply CostructuredArrow.obj_ext
-  · exact B.inclusion.map_injective (specULiftZIsTerminal.hom_ext _ _)
+  · exact B.inclusion.map_injective (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)
   · simpa only [curvesProjection_obj, siteLift_left] using Z.property
 
 private noncomputable def fiberBaseIso {U : B.Schemes}
     (Z : (curvesProjection B hZ).Fiber U) :
     Z.val.base ≅ siteLift B hZ U :=
-  Over.isoMk (eqToIso Z.property) (B.inclusion.map_injective (specULiftZIsTerminal.hom_ext _ _))
+  Over.isoMk (eqToIso Z.property) (B.inclusion.map_injective (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _))
 
 private theorem fiberBaseIso_naturality {U : B.Schemes}
     {Z Z' : (curvesProjection B hZ).Fiber U} (α : Z ⟶ Z') :
@@ -433,7 +435,7 @@ private theorem siteLift_forget :
 private noncomputable def siteLiftCounitIso :
     Over.forget (B.obj hZ) ⋙ siteLiftFunctor B hZ ≅ 𝟭 _ :=
   NatIso.ofComponents (fun U => Over.isoMk (Iso.refl U.left)
-    (B.inclusion.map_injective (specULiftZIsTerminal.hom_ext _ _))) (by
+    (B.inclusion.map_injective (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _))) (by
       intro U V f
       ext
       rfl)
@@ -570,3 +572,4 @@ private theorem properBaseChange_reflects_relativeDimensionLE
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -69,13 +69,15 @@ everything downstream is stated for the `u`-small index type directly.
 * [Stacks Project, Tag 02WQ](https://stacks.math.columbia.edu/tag/02WQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A big fppf site has countable coproducts: its cutoff is closed under countable coproducts
 of schemes, so the inclusion into schemes creates them. -/
@@ -95,13 +97,13 @@ noncomputable instance BigFppfSite.hasColimitsOfShape_discrete (B : BigFppfSite.
 /-- The big fppf site over `S` has countable coproducts, computed on underlying schemes: the
 projection of a slice creates colimits. -/
 noncomputable instance BigFppfOver.hasColimitsOfShape_discrete (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {I : Type v} [Small.{u} I] [Countable I] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {I : Type v} [Small.{u} I] [Countable I] :
     HasColimitsOfShape (Discrete I) (BigFppfOver B S hS) :=
   hasColimitsOfShape_of_hasColimitsOfShape_createsColimitsOfShape (Over.forget (B.obj hS))
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Sheaves of sets on the big fppf site over `S` have coproducts of every shape, as the
 sheafification of the coproduct of presheaves. This is the generic instance for a site with
@@ -188,3 +190,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

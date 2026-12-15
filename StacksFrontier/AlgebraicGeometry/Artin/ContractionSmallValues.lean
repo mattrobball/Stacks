@@ -40,13 +40,15 @@ is needed to apply Stacks 0GE7, which is about set-valued functors, to `F`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Morphisms between presheaves of `Type (u + 1)` with `u`-small values on the big fppf site of
 `S` form a `u`-small type. -/
@@ -130,3 +132,4 @@ theorem small_contractionFunctor_obj (V : (LocallyNoetherianOver B S hS)ᵒᵖ) 
 end Artin.ContractionSituation
 
 end AlgebraicGeometry
+end Stacks

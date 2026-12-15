@@ -20,6 +20,7 @@ For a morphism of presheaves of commutative rings `φ : S ⟶ F.op ⋙ R` and a 
   gives the zero derivation.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u v₁ v₂ u₁ u₂
@@ -29,6 +30,7 @@ open CategoryTheory
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 
 namespace PresheafOfModules.Derivation
+open scoped _root_.PresheafOfModules
 
 variable {S : Cᵒᵖ ⥤ CommRingCat.{u}} {F : C ⥤ D} {R : Dᵒᵖ ⥤ CommRingCat.{u}}
   {M N : PresheafOfModules.{v} (R ⋙ forget₂ _ _)} {φ : S ⟶ F.op ⋙ R}
@@ -53,3 +55,4 @@ instance instZero : Zero (PresheafOfModulesOfCommRing.Derivation M φ) :=
 end PresheafOfModules.Derivation
 
 end
+end Stacks

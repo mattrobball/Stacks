@@ -50,15 +50,17 @@ argument for algebraic spaces, `AlgebraicGeometry.IsAlgebraicSpace.isSeparatedFo
 * [Stacks Project, Tag 02L4](https://stacks.math.columbia.edu/tag/02L4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MorphismProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MorphismProperty
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- An fppf sheaf on the big fppf site of `S` is a sheaf for the fpqc topology as soon as it
 satisfies the sheaf condition for every fpqc covering presieve.
@@ -68,10 +70,10 @@ sheaves carrying formal algebraic spaces take values in `Type (u + 1)` rather th
 universe `Type u` of the site. -/
 theorem isSheaf_fpqc_of_isSheafFor {X : FppfSheaf B S hS}
     (h : ∀ ⦃T : BigFppfOver B S hS⦄ (R : Presieve T),
-      R ∈ Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) T →
+      R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) T →
       Presieve.IsSheafFor X.obj R) :
     Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) X.obj := by
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) X.obj := by
   rw [isSheaf_iff_isSheaf_of_type,
     Precoverage.isSheaf_toGrothendieck_iff_of_isStableUnderBaseChange]
   exact h
@@ -90,19 +92,19 @@ For a formal algebraic space `hdiag` is supplied by
 theorem isSeparatedFor_fpqc {X : FppfSheaf B S hS}
     (hdiag : (fppfYoneda B S hS).relativelyRepresentable (diag X))
     {T : BigFppfOver B S hS} {R : Presieve T}
-    (hR : R ∈ Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) T) :
+    (hR : R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) T) :
     Presieve.IsSeparatedFor X.obj R := by
   intro x t₁ t₂ h₁ h₂
   -- Pass from sections to morphisms out of a sheafified representable.
   set a : (fppfYoneda B S hS).obj T ⟶ X :=
-    (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm t₁ with ha
+    (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm t₁ with ha
   set b : (fppfYoneda B S hS).obj T ⟶ X :=
-    (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm t₂ with hb
+    (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm t₂ with hb
   have key : ∀ ⦃Z : BigFppfOver B S hS⦄ (f : Z ⟶ T), R f →
       (fppfYoneda B S hS).map f ≫ a = (fppfYoneda B S hS).map f ≫ b := by
     intro Z f hf
-    apply (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).injective
-    rw [Sheaf.sectionEquiv_map_comp, Sheaf.sectionEquiv_map_comp, ha, hb,
+    apply (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).injective
+    rw [CategoryTheory.Sheaf.sectionEquiv_map_comp, CategoryTheory.Sheaf.sectionEquiv_map_comp, ha, hb,
       Equiv.apply_symm_apply, Equiv.apply_symm_apply, h₁ f hf, h₂ f hf]
   -- The equaliser of the two sections is represented by `E`.
   set E := hdiag.pullback (prod.lift a b) with hE
@@ -119,7 +121,7 @@ theorem isSeparatedFor_fpqc {X : FppfSheaf B S hS}
     rw [diag, prod.comp_lift, prod.comp_lift, key f hf, Category.comp_id]
   -- `p` becomes an isomorphism after base change along the covering family.
   have hbc : ∀ ⦃Z : BigFppfOver B S hS⦄ (v : Z ⟶ T), R v →
-      MorphismProperty.isomorphisms Scheme.{u}
+      MorphismProperty.isomorphisms AlgebraicGeometry.Scheme.{u}
         (pullback.snd ((BigFppfOver.toScheme B S hS).map p)
           ((BigFppfOver.toScheme B S hS).map v)) := by
     intro Z v hv
@@ -136,10 +138,10 @@ theorem isSeparatedFor_fpqc {X : FppfSheaf B S hS}
       infer_instance
     exact IsIso.of_isIso_comp_left
       (pullbackComparison (BigFppfOver.toScheme B S hS) p v) _
-  have hiso : MorphismProperty.isomorphisms Scheme.{u}
+  have hiso : MorphismProperty.isomorphisms AlgebraicGeometry.Scheme.{u}
       ((BigFppfOver.toScheme B S hS).map p) := by
     refine MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd
-      (K := Scheme.fpqcPrecoverage) hR ?_
+      (K := AlgebraicGeometry.Scheme.fpqcPrecoverage) hR ?_
     intro U g _ hg
     obtain ⟨hv⟩ := hg
     exact hbc _ hv
@@ -147,7 +149,7 @@ theorem isSeparatedFor_fpqc {X : FppfSheaf B S hS}
   have : IsIso ((BigFppfOver.toScheme B S hS).map p) := hiso
   have : IsIso (B.inclusion.map ((BigFppfOver.forget B S hS).map p)) := this
   have : IsIso ((BigFppfOver.forget B S hS).map p) := isIso_of_reflects_iso _ B.inclusion
-  have : IsIso p := isIso_of_reflects_iso _ (Over.forget (B.obj hS))
+  have : IsIso p := isIso_of_reflects_iso _ (CategoryTheory.Over.forget (B.obj hS))
   have : IsIso ((fppfYoneda B S hS).map p) := inferInstance
   -- Therefore the two sections coincide.
   have hab : prod.lift a b =
@@ -156,7 +158,7 @@ theorem isSeparatedFor_fpqc {X : FppfSheaf B S hS}
   have hfst := congrArg (fun φ ↦ φ ≫ (prod.fst : X ⨯ X ⟶ X)) hab
   have hsnd := congrArg (fun φ ↦ φ ≫ (prod.snd : X ⨯ X ⟶ X)) hab
   simp only [prod.lift_fst, prod.lift_snd, Category.assoc, diag] at hfst hsnd
-  exact (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm.injective
+  exact (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm.injective
     (hfst.trans hsnd.symm)
 
 /-- The uniqueness half of **Stacks 0AQD** for a base change of an fpqc covering sieve: an fppf
@@ -169,7 +171,7 @@ presieve because the fpqc precoverage is stable under base change, so this is
 theorem isSeparatedFor_fpqc_pullback {X : FppfSheaf B S hS}
     (hdiag : (fppfYoneda B S hS).relativelyRepresentable (diag X))
     {T : BigFppfOver B S hS} {R : Presieve T}
-    (hR : R ∈ Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) T)
+    (hR : R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) T)
     {Y : BigFppfOver B S hS} (f : Y ⟶ T) :
     Presieve.IsSeparatedFor X.obj ((Sieve.generate R).pullback f : Presieve Y) := by
   rw [← Sieve.pullbackArrows_comm, ← Presieve.isSeparatedFor_iff_generate]
@@ -208,10 +210,11 @@ algebraic space,
 The tag itself is on `AlgebraicGeometry.FormalSpace.isSheaf_fpqc`. -/
 theorem isSeparatedFor_fpqc_of_isFormalAlgebraicSpace {X : FppfSheaf B S hS}
     (hX : IsFormalAlgebraicSpace B S hS X) {T : BigFppfOver B S hS} {R : Presieve T}
-    (hR : R ∈ Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) T) :
+    (hR : R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) T) :
     Presieve.IsSeparatedFor X.obj R :=
   isSeparatedFor_fpqc (relativelyRepresentable_diag_of_isFormalAlgebraicSpace B S hS hX) hR
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

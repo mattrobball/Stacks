@@ -42,18 +42,20 @@ comparison of different bracketings of a self product to the group axioms.
 * [Stacks Project, Tag 047S](https://stacks.math.columbia.edu/tag/047S)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj CategoryTheory.MonoidalCategory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 section Algebra
 
-variable {S : Scheme.{u}} {G A A' B U Q : Over S} [GrpObj G]
+variable {S : AlgebraicGeometry.Scheme.{u}} {G A A' B U Q : Over S} [GrpObj G]
 
 /-- A morphism out of a product is the pairing of its two components. -/
 private lemma tensorHom_eq_lift {A' B' : Over S} (f : A ⟶ A') (g : B ⟶ B') :
@@ -130,12 +132,12 @@ end Algebra
 
 section Topology
 
-variable {S : Scheme.{u}} {G A B U : Over S} [GrpObj G]
+variable {S : AlgebraicGeometry.Scheme.{u}} {G A B U : Over S} [GrpObj G]
 
 /-- The image of a composite is the image under the second map of the image of the first. -/
 private lemma range_comp_left {C : Over S} (f : A ⟶ B) (g : B ⟶ C) :
     Set.range (f ≫ g).left.base = g.left.base '' Set.range f.left.base := by
-  rw [Over.comp_left, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
+  rw [Over.comp_left, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
 
 /-- The image of a morphism factoring through another is contained in the image of the
 latter. -/
@@ -151,7 +153,7 @@ private lemma range_lift_comp {A' B' : Over S} (f : A ⟶ A') (g : B ⟶ B') :
       (pullback.fst A'.hom B'.hom).base ⁻¹' Set.range f.left.base ∩
         (pullback.snd A'.hom B'.hom).base ⁻¹' Set.range g.left.base := by
   rw [tensorHom_eq_lift f g |>.symm, Over.tensorHom_left]
-  exact Scheme.Pullback.range_map _ _ A'.hom B'.hom f.left g.left (𝟙 _) (by simp) (by simp)
+  exact AlgebraicGeometry.Scheme.Pullback.range_map _ _ A'.hom B'.hom f.left g.left (𝟙 _) (by simp) (by simp)
 
 /-- The image of the product of two morphisms to a group object is the image under
 multiplication of the product of the two images. -/
@@ -166,13 +168,13 @@ private lemma exists_comp_homMk_opens {X T : Over S} (W : X.left.Opens) (f : T �
     (hf : Set.range f.left.base ⊆ (W : Set X.left)) :
     ∃ g : T ⟶ Over.mk (W.ι ≫ X.hom), g ≫ Over.homMk W.ι = f := by
   have hr : Set.range f.left.base ⊆ Set.range W.ι.base := by
-    rwa [Scheme.Opens.range_ι]
-  refine ⟨Over.homMk (IsOpenImmersion.lift W.ι f.left hr) ?_, ?_⟩
-  · calc IsOpenImmersion.lift W.ι f.left hr ≫ (W.ι ≫ X.hom)
-        = (IsOpenImmersion.lift W.ι f.left hr ≫ W.ι) ≫ X.hom := by rw [Category.assoc]
-      _ = f.left ≫ X.hom := by rw [IsOpenImmersion.lift_fac]
+    rwa [AlgebraicGeometry.Scheme.Opens.range_ι]
+  refine ⟨Over.homMk (AlgebraicGeometry.IsOpenImmersion.lift W.ι f.left hr) ?_, ?_⟩
+  · calc AlgebraicGeometry.IsOpenImmersion.lift W.ι f.left hr ≫ (W.ι ≫ X.hom)
+        = (AlgebraicGeometry.IsOpenImmersion.lift W.ι f.left hr ≫ W.ι) ≫ X.hom := by rw [Category.assoc]
+      _ = f.left ≫ X.hom := by rw [AlgebraicGeometry.IsOpenImmersion.lift_fac]
       _ = T.hom := Over.w f
-  · exact Over.OverMorphism.ext (IsOpenImmersion.lift_fac _ _ _)
+  · exact Over.OverMorphism.ext (AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _)
 
 end Topology
 
@@ -181,13 +183,13 @@ section Field
 variable {k : Type u} [Field k]
 
 /-- The spectrum of a field has a single point. -/
-private lemma subsingleton_spec_of_field : Subsingleton (Spec (.of k)) :=
+private lemma subsingleton_spec_of_field : Subsingleton (AlgebraicGeometry.Spec (.of k)) :=
   show Subsingleton (PrimeSpectrum k) from
     PrimeSpectrum.subsingleton_iff_isField_of_isReduced.mpr (Field.toIsField k)
 
 /-- A scheme with compact underlying space is quasi-compact over the spectrum of a field. -/
-private lemma quasiCompact_of_field {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [CompactSpace X] :
-    QuasiCompact f := by
+private lemma quasiCompact_of_field {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [CompactSpace X] :
+    AlgebraicGeometry.QuasiCompact f := by
   have := subsingleton_spec_of_field (k := k)
   refine ⟨fun V hV hV' => ?_⟩
   rcases Set.eq_empty_or_nonempty V with h | ⟨v, hv⟩
@@ -197,7 +199,7 @@ private lemma quasiCompact_of_field {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [C
     exact isCompact_univ
 
 /-- The self products of a quasi-compact object over a field are quasi-compact. -/
-private lemma compactSpace_tensorPowSucc (U : Over (Spec (.of k))) [CompactSpace U.left] :
+private lemma compactSpace_tensorPowSucc (U : Over (AlgebraicGeometry.Spec (.of k))) [CompactSpace U.left] :
     ∀ n : ℕ, CompactSpace (tensorPowSucc U n).left
   | 0 => ‹_›
   | n + 1 => by
@@ -209,7 +211,7 @@ private lemma compactSpace_tensorPowSucc (U : Over (Spec (.of k))) [CompactSpace
 /-- The image of a product of two morphisms to a group scheme over a field is open as soon as
 both images are. -/
 @[sga "3 VIB 4.4" "special case"]
-private lemma isOpen_range_mul {G A B : Over (Spec (.of k))} [GrpObj G] (f : A ⟶ G) (g : B ⟶ G)
+private lemma isOpen_range_mul {G A B : Over (AlgebraicGeometry.Spec (.of k))} [GrpObj G] (f : A ⟶ G) (g : B ⟶ G)
     (hf : IsOpen (Set.range f.left.base)) (hg : IsOpen (Set.range g.left.base)) :
     IsOpen (Set.range ((fst A B ≫ f) * (snd A B ≫ g)).left.base) := by
   rw [range_mul]
@@ -219,7 +221,7 @@ private lemma isOpen_range_mul {G A B : Over (Spec (.of k))} [GrpObj G] (f : A �
 /-- The image of the multiplication of all slots of a self product of an open subobject of a
 group scheme over a field is open. -/
 @[sga "3 VIB 4.4" "special case"]
-private lemma isOpen_range_tensorPowSuccMul {G U : Over (Spec (.of k))} [GrpObj G] (j : U ⟶ G)
+private lemma isOpen_range_tensorPowSuccMul {G U : Over (AlgebraicGeometry.Spec (.of k))} [GrpObj G] (j : U ⟶ G)
     (hU : IsOpen (Set.range j.left.base)) :
     ∀ n : ℕ, IsOpen (Set.range (tensorPowSuccMul j n).left.base)
   | 0 => hU
@@ -229,12 +231,12 @@ end Field
 
 /-- A countable union of compact open subsets of a scheme is a countable union of affine
 opens. -/
-private lemma exists_affineOpens_iUnion_eq {X : Scheme.{u}} (T : ℕ → Set X)
+private lemma exists_affineOpens_iUnion_eq {X : AlgebraicGeometry.Scheme.{u}} (T : ℕ → Set X)
     (hc : ∀ n, IsCompact (T n)) (ho : ∀ n, IsOpen (T n)) :
-    ∃ V : ℕ → X.Opens, (∀ n, IsAffineOpen (V n)) ∧ (⋃ n, T n) = ⋃ n, (V n : Set X) := by
+    ∃ V : ℕ → X.Opens, (∀ n, AlgebraicGeometry.IsAffineOpen (V n)) ∧ (⋃ n, T n) = ⋃ n, (V n : Set X) := by
   choose s hs hT using fun n =>
-    isCompact_and_isOpen_iff_finite_and_eq_biUnion_affineOpens.mp ⟨hc n, ho n⟩
-  let A : Set X.affineOpens := (⋃ n, s n) ∪ {⟨⊥, isAffineOpen_bot X⟩}
+    AlgebraicGeometry.isCompact_and_isOpen_iff_finite_and_eq_biUnion_affineOpens.mp ⟨hc n, ho n⟩
+  let A : Set X.affineOpens := (⋃ n, s n) ∪ {⟨⊥, AlgebraicGeometry.isAffineOpen_bot X⟩}
   have hA : A.Countable :=
     (Set.countable_iUnion fun n => (hs n).countable).union (Set.countable_singleton _)
   obtain ⟨f, hf⟩ := hA.exists_eq_range ⟨_, Or.inr rfl⟩
@@ -254,7 +256,7 @@ variable {k : Type u} [Field k]
 inversion, the union of the images of the multiplication maps of all its self products is an
 open subgroup scheme, closed in the ambient group scheme and a countable union of affine
 opens. -/
-private lemma exists_openSubgroupScheme_aux (G : Grp (Over (Spec (.of k))))
+private lemma exists_openSubgroupScheme_aux (G : Grp (Over (AlgebraicGeometry.Spec (.of k))))
     (U : G.X.left.Opens) (hUcpt : IsCompact (U : Set G.X.left))
     (hid : Set.range η[G.X].left.base ⊆ (U : Set G.X.left))
     (hinv : ι[G.X].left.base '' (U : Set G.X.left) ⊆ (U : Set G.X.left)) :
@@ -262,12 +264,12 @@ private lemma exists_openSubgroupScheme_aux (G : Grp (Over (Spec (.of k))))
       IsOpen (Set.range H.ι.hom.hom.left.base) ∧
       IsClosed (Set.range H.ι.hom.hom.left.base) ∧
       Set.range η[G.X].left.base ⊆ Set.range H.ι.hom.hom.left.base ∧
-      (∀ n, IsAffineOpen (V n)) ∧
+      (∀ n, AlgebraicGeometry.IsAffineOpen (V n)) ∧
       Set.range H.ι.hom.hom.left.base = ⋃ n, (V n : Set G.X.left) := by
   have hUcs : CompactSpace (Over.mk (U.ι ≫ G.X.hom)).left := isCompact_iff_compactSpace.mp hUcpt
-  set Uov : Over (Spec (.of k)) := Over.mk (U.ι ≫ G.X.hom)
+  set Uov : Over (AlgebraicGeometry.Spec (.of k)) := Over.mk (U.ι ≫ G.X.hom)
   set jU : Uov ⟶ G.X := Over.homMk U.ι
-  have hjU : Set.range jU.left.base = (U : Set G.X.left) := Scheme.Opens.range_ι U
+  have hjU : Set.range jU.left.base = (U : Set G.X.left) := AlgebraicGeometry.Scheme.Opens.range_ι U
   obtain ⟨invU, hinvU⟩ := exists_comp_homMk_opens U (jU ≫ ι[G.X]) (by
     rw [range_comp_left, hjU]
     exact hinv)
@@ -282,7 +284,7 @@ private lemma exists_openSubgroupScheme_aux (G : Grp (Over (Spec (.of k))))
   -- the open subscheme they cover
   set W : G.X.left.Opens := ⟨⋃ n, T n, isOpen_iUnion hTopen⟩
   set jW : Over.mk (W.ι ≫ G.X.hom) ⟶ G.X := Over.homMk W.ι
-  have hj : Set.range jW.left.base = ⋃ n, T n := Scheme.Opens.range_ι W
+  have hj : Set.range jW.left.base = ⋃ n, T n := AlgebraicGeometry.Scheme.Opens.range_ι W
   have hidW : Set.range η[G.X].left.base ⊆ ⋃ n, T n := hid.trans (hT0 ▸ hTsub 0)
   -- the identity, the multiplication and the inverse all factor through it
   obtain ⟨eH, heH⟩ := exists_comp_homMk_opens W η[G.X] hidW
@@ -293,7 +295,7 @@ private lemma exists_openSubgroupScheme_aux (G : Grp (Over (Spec (.of k))))
     refine Set.mem_iUnion.mpr ⟨p, ?_⟩
     have hx : (tensorPowSuccMul jU n ≫ ι[G.X]).left.base w =
         (jW ≫ ι[G.X]).left.base z := by
-      rw [Over.comp_left, Scheme.Hom.comp_apply, Over.comp_left, Scheme.Hom.comp_apply, hw]
+      rw [Over.comp_left, AlgebraicGeometry.Scheme.Hom.comp_apply, Over.comp_left, AlgebraicGeometry.Scheme.Hom.comp_apply, hw]
     exact range_subset_of_comp_eq ψ hψ ⟨w, hx⟩)
   obtain ⟨mH, hmH⟩ := exists_comp_homMk_opens W
       ((fst (Over.mk (W.ι ≫ G.X.hom)) (Over.mk (W.ι ≫ G.X.hom)) ≫ jW) *
@@ -312,16 +314,16 @@ private lemma exists_openSubgroupScheme_aux (G : Grp (Over (Spec (.of k))))
     have hx : ((fst (tensorPowSucc Uov a) (tensorPowSucc Uov b) ≫ tensorPowSuccMul jU a) *
         (snd (tensorPowSucc Uov a) (tensorPowSucc Uov b) ≫
           tensorPowSuccMul jU b)).left.base z = μ[G.X].left.base y := by
-      rw [CategoryTheory.Hom.mul_def, Over.comp_left, Scheme.Hom.comp_apply, hz]
+      rw [CategoryTheory.Hom.mul_def, Over.comp_left, AlgebraicGeometry.Scheme.Hom.comp_apply, hz]
     exact range_subset_of_comp_eq φ hφ ⟨z, hx⟩)
   -- hence the open subscheme is an open subgroup scheme
-  have hopenImm : IsOpenImmersion jW.left := by
-    change IsOpenImmersion W.ι
+  have hopenImm : AlgebraicGeometry.IsOpenImmersion jW.left := by
+    change AlgebraicGeometry.IsOpenImmersion W.ι
     infer_instance
   obtain ⟨K, ε, hε⟩ := (isOpenSubgroupScheme_iff_factor G jW).mpr
     ⟨⟨eH, heH⟩, ⟨mH, by rw [hmH, CategoryTheory.Hom.mul_def, ← tensorHom_eq_lift]⟩, ⟨iH, hiH⟩⟩
   have hεiso : IsIso ε.hom.left := by
-    change IsIso ((Over.forget (Spec (.of k))).map ε.hom)
+    change IsIso ((Over.forget (AlgebraicGeometry.Spec (.of k))).map ε.hom)
     infer_instance
   have hsurj : Function.Surjective ε.hom.left.base := ε.hom.left.homeomorph.surjective
   have hrange : Set.range K.ι.hom.hom.left.base = ⋃ n, T n := by
@@ -335,12 +337,12 @@ private lemma exists_openSubgroupScheme_aux (G : Grp (Over (Spec (.of k))))
 which is a countable union of affine opens; it can be taken to be an open subgroup scheme. -/
 @[stacks 047U]
 theorem exists_openSubgroupScheme_isClosed_iUnion_affineOpens
-    (G : Grp (Over (Spec (.of k)))) :
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) :
     ∃ (H : OpenSubgroupScheme G) (V : ℕ → G.X.left.Opens),
       IsOpen (Set.range H.ι.hom.hom.left.base) ∧
       IsClosed (Set.range H.ι.hom.hom.left.base) ∧
       Set.range η[G.X].left.base ⊆ Set.range H.ι.hom.hom.left.base ∧
-      (∀ n, IsAffineOpen (V n)) ∧
+      (∀ n, AlgebraicGeometry.IsAffineOpen (V n)) ∧
       Set.range H.ι.hom.hom.left.base = ⋃ n, (V n : Set G.X.left) := by
   have hsub := subsingleton_spec_of_field (k := k)
   have hinvinv : ι[G.X] ≫ ι[G.X] = 𝟙 G.X := by
@@ -351,7 +353,7 @@ theorem exists_openSubgroupScheme_isClosed_iUnion_affineOpens
     rw [← Over.comp_left, hinvinv, Over.id_left]
   have hιiso : IsIso ι[G.X].left := ⟨⟨ι[G.X].left, hinvinvL, hinvinvL⟩⟩
   have hιinv : ∀ x : G.X.left, ι[G.X].left.base (ι[G.X].left.base x) = x := fun x => by
-    rw [← Scheme.Hom.comp_apply, hinvinvL]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hinvinvL]
     simp
   have hιimg : ∀ A : Set G.X.left, ι[G.X].left.base '' (ι[G.X].left.base '' A) = A := fun A => by
     rw [Set.image_image]
@@ -359,8 +361,8 @@ theorem exists_openSubgroupScheme_isClosed_iUnion_affineOpens
   have hιopen : ∀ A : Set G.X.left, IsOpen A → IsOpen (ι[G.X].left.base '' A) :=
     fun A hA => ι[G.X].left.homeomorph.isOpenMap A hA
   -- an affine open neighbourhood of the identity, enlarged to be stable under inversion
-  have hsub' : Subsingleton ↥(𝟙_ (Over (Spec (.of k)))).left := hsub
-  let pt : Spec (.of k) := PrimeSpectrum.mk ⊥ inferInstance
+  have hsub' : Subsingleton ↥(𝟙_ (Over (AlgebraicGeometry.Spec (.of k)))).left := hsub
+  let pt : AlgebraicGeometry.Spec (.of k) := PrimeSpectrum.mk ⊥ inferInstance
   obtain ⟨V, hV⟩ := G.X.left.isBasis_affineOpens.isOpenCover.exists_mem (η[G.X].left.base pt)
   refine exists_openSubgroupScheme_aux G
     ⟨(V.val : Set G.X.left) ∪ ι[G.X].left.base '' (V.val : Set G.X.left),
@@ -380,3 +382,4 @@ end Main
 end AlgebraicGeometry
 
 end
+end Stacks

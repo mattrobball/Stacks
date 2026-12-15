@@ -35,13 +35,15 @@ This proves the input `AlgebraicGeometry.Scheme.ZariskiRiemann.CenterOpenBasic` 
   quasi-excellents, Exposé XVIII-A (L. Illusie), last remark of §2, Astérisque 363–364 (2014)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.ZariskiRiemann
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 namespace ProperModel
 
@@ -59,7 +61,7 @@ theorem range_center_subset {U : M.Y.Opens} (hc : M.centerPoint V hV ∈ U) :
 `U` of the model, there is a finite subset `S ⊆ V` of `Frac B` (the images of generators of
 `Γ(Y, U)` over `B`) such that every valuation ring containing `B` and `S` has its center in
 `U`. -/
-theorem exists_finset_of_isAffineOpen {U : M.Y.Opens} (hU : IsAffineOpen U)
+theorem exists_finset_of_isAffineOpen {U : M.Y.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (hc : M.centerPoint V hV ∈ U) :
     ∃ S : Finset (FractionRing B), (∀ x ∈ S, x ∈ V) ∧
       ∀ (V' : ValuationSubring (FractionRing B))
@@ -69,22 +71,22 @@ theorem exists_finset_of_isAffineOpen {U : M.Y.Opens} (hU : IsAffineOpen U)
   have hr : Set.range (M.center V hV) ⊆ Set.range hU.fromSpec := by
     rw [hU.range_fromSpec]
     exact M.range_center_subset V hV hc
-  obtain ⟨cA, hcA⟩ : ∃ cA : Spec (.of V) ⟶ Spec Γ(M.Y, U), cA ≫ hU.fromSpec = M.center V hV :=
-    ⟨_, IsOpenImmersion.lift_fac _ _ hr⟩
-  obtain ⟨τ, hτ⟩ : ∃ τ : Γ(M.Y, U) ⟶ CommRingCat.of V, Spec.map τ = cA :=
-    ⟨_, Spec.map_preimage _⟩
+  obtain ⟨cA, hcA⟩ : ∃ cA : AlgebraicGeometry.Spec (.of V) ⟶ AlgebraicGeometry.Spec Γ(M.Y, U), cA ≫ hU.fromSpec = M.center V hV :=
+    ⟨_, AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ hr⟩
+  obtain ⟨τ, hτ⟩ : ∃ τ : Γ(M.Y, U) ⟶ CommRingCat.of V, AlgebraicGeometry.Spec.map τ = cA :=
+    ⟨_, AlgebraicGeometry.Spec.map_preimage _⟩
   obtain ⟨ρ, hρdef⟩ : ∃ ρ : Γ(M.Y, U) ⟶ CommRingCat.of (FractionRing B),
       ρ = τ ≫ CommRingCat.ofHom (algebraMap V (FractionRing B)) := ⟨_, rfl⟩
-  have hρ : Spec.map ρ ≫ hU.fromSpec = M.j := by
-    rw [hρdef, Spec.map_comp, Category.assoc, hτ, hcA, specMap_comp_center]
-  obtain ⟨β, hβ⟩ : ∃ β : CommRingCat.of B ⟶ Γ(M.Y, U), Spec.map β = hU.fromSpec ≫ M.f :=
-    ⟨_, Spec.map_preimage _⟩
+  have hρ : AlgebraicGeometry.Spec.map ρ ≫ hU.fromSpec = M.j := by
+    rw [hρdef, AlgebraicGeometry.Spec.map_comp, Category.assoc, hτ, hcA, specMap_comp_center]
+  obtain ⟨β, hβ⟩ : ∃ β : CommRingCat.of B ⟶ Γ(M.Y, U), AlgebraicGeometry.Spec.map β = hU.fromSpec ≫ M.f :=
+    ⟨_, AlgebraicGeometry.Spec.map_preimage _⟩
   have hft : β.hom.FiniteType := by
-    rw [← HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType), hβ]
+    rw [← AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType), hβ]
     infer_instance
   have hβρ : β ≫ ρ = CommRingCat.ofHom (algebraMap B (FractionRing B)) := by
-    apply Spec.map_injective
-    rw [Spec.map_comp, hβ, ← Category.assoc, hρ, M.fac]
+    apply AlgebraicGeometry.Spec.map_injective
+    rw [AlgebraicGeometry.Spec.map_comp, hβ, ← Category.assoc, hρ, M.fac]
   let : Algebra B Γ(M.Y, U) := β.hom.toAlgebra
   obtain ⟨t, ht⟩ := (hft : Algebra.FiniteType B Γ(M.Y, U)).out
   refine ⟨t.image ρ.hom, ?_, fun V' hV' hS ↦ ?_⟩
@@ -106,16 +108,16 @@ theorem exists_finset_of_isAffineOpen {U : M.Y.Opens} (hU : IsAffineOpen U)
       Algebra.adjoin_le fun a ha ↦ hS _ (Finset.mem_image_of_mem _ ha)
     exact fun a ↦ hle (by rw [ht]; exact Algebra.mem_top)
   let τ' : Γ(M.Y, U) →+* V' := ρ.hom.codRestrict V'.toSubring hall
-  let l : Spec (.of V') ⟶ M.Y := Spec.map (CommRingCat.ofHom τ') ≫ hU.fromSpec
+  let l : AlgebraicGeometry.Spec (.of V') ⟶ M.Y := AlgebraicGeometry.Spec.map (CommRingCat.ofHom τ') ≫ hU.fromSpec
   have hτ' : CommRingCat.ofHom τ' ≫ CommRingCat.ofHom (algebraMap V' (FractionRing B)) = ρ := by
     ext x
     rfl
-  have h₁ : Spec.map (CommRingCat.ofHom (algebraMap V' (FractionRing B))) ≫ l = M.j := by
+  have h₁ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap V' (FractionRing B))) ≫ l = M.j := by
     simp only [l]
-    rw [← Category.assoc, ← Spec.map_comp, hτ', hρ]
-  have h₂ : l ≫ M.f = Spec.map (CommRingCat.ofHom (valuationSubringBaseMap V' hV')) := by
+    rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, hτ', hρ]
+  have h₂ : l ≫ M.f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (valuationSubringBaseMap V' hV')) := by
     apply eq_of_specMap_comp_eq
-    rw [← Category.assoc, h₁, M.fac, ← Spec.map_comp, valuationSubringBaseMap_comp]
+    rw [← Category.assoc, h₁, M.fac, ← AlgebraicGeometry.Spec.map_comp, valuationSubringBaseMap_comp]
   have hl := M.eq_center V' hV' h₁ h₂
   have hmem : l (closedPoint V') ∈ Set.range hU.fromSpec := ⟨_, rfl⟩
   rw [hU.range_fromSpec, hl] at hmem
@@ -138,3 +140,4 @@ theorem centerOpenBasic : CenterOpenBasic.{u} := by
 end AlgebraicGeometry.Scheme.ZariskiRiemann
 
 end
+end Stacks

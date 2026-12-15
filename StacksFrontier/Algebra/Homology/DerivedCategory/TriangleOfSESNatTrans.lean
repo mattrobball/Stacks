@@ -25,11 +25,13 @@ the image under `G` of the distinguished triangle of `S` to the distinguished tr
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Category Limits Pretriangulated
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type u₁} [Category.{v₁} C] [Abelian C] [HasDerivedCategory.{w₁} C]
   {D : Type u₂} [Category.{v₂} D] [Abelian D] [HasDerivedCategory.{w₂} D]
@@ -47,58 +49,58 @@ variable {C : Type u₁} [Category.{v₁} C] [Abelian C] [HasDerivedCategory.{w�
 include hed he₃ in
 /-- **The connecting morphisms of the two distinguished triangles are compatible with `τ`.** -/
 theorem map_triangleOfSESδ_comp_natTrans :
-    G.map (triangleOfSESδ hS) ≫ (G.commShiftIso (1 : ℤ)).hom.app (Q.obj S.X₁) ≫
+    G.map (DerivedCategory.triangleOfSESδ hS) ≫ (G.commShiftIso (1 : ℤ)).hom.app (DerivedCategory.Q.obj S.X₁) ≫
         (τ.app S.X₁)⟦(1 : ℤ)⟧' =
-      τ.app S.X₃ ≫ triangleOfSESδ hΨS := by
+      τ.app S.X₃ ≫ DerivedCategory.triangleOfSESδ hΨS := by
   have := CochainComplex.mappingCone.quasiIso_descShortComplex hS
-  have hiso : IsIso (G.map (Q.map (CochainComplex.mappingCone.descShortComplex S))) :=
+  have hiso : IsIso (G.map (DerivedCategory.Q.map (CochainComplex.mappingCone.descShortComplex S))) :=
     inferInstance
-  refine (cancel_epi (G.map (Q.map (CochainComplex.mappingCone.descShortComplex S)))).1 ?_
+  refine (cancel_epi (G.map (DerivedCategory.Q.map (CochainComplex.mappingCone.descShortComplex S)))).1 ?_
   have hnat₃ := τ.naturality (CochainComplex.mappingCone.descShortComplex S)
   have hnat₁ := τ.naturality (CochainComplex.mappingCone.triangle S.f).mor₃
   simp only [Functor.comp_map, Functor.comp_obj] at hnat₃ hnat₁
-  have h₁ : G.map (Q.map (CochainComplex.mappingCone.descShortComplex S)) ≫
-        G.map (triangleOfSESδ hS) =
-      G.map (Q.map (CochainComplex.mappingCone.triangle S.f).mor₃) ≫
-        G.map ((Q.commShiftIso (1 : ℤ)).hom.app S.X₁) :=
+  have h₁ : G.map (DerivedCategory.Q.map (CochainComplex.mappingCone.descShortComplex S)) ≫
+        G.map (DerivedCategory.triangleOfSESδ hS) =
+      G.map (DerivedCategory.Q.map (CochainComplex.mappingCone.triangle S.f).mor₃) ≫
+        G.map ((DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app S.X₁) :=
     (G.map_comp _ _).symm.trans
-      ((congrArg G.map (descShortComplex_triangleOfSESδ hS)).trans (G.map_comp _ _))
-  have h₂ : G.map ((Q.commShiftIso (1 : ℤ)).hom.app S.X₁) ≫
-        (G.commShiftIso (1 : ℤ)).hom.app (Q.obj S.X₁) ≫ (τ.app S.X₁)⟦(1 : ℤ)⟧' =
-      τ.app (S.X₁⟦(1 : ℤ)⟧) ≫ Q.map ((Ψ.commShiftIso (1 : ℤ)).hom.app S.X₁) ≫
-        (Q.commShiftIso (1 : ℤ)).hom.app (Ψ.obj S.X₁) := by
-    rw [← Category.assoc, ← Functor.commShiftIso_comp_hom_app Q G (1 : ℤ) S.X₁,
-      NatTrans.shift_app_comm τ (1 : ℤ) S.X₁, Functor.commShiftIso_comp_hom_app Ψ Q (1 : ℤ) S.X₁]
-  have h₃ : Q.map (Ψ.map (CochainComplex.mappingCone.triangle S.f).mor₃) ≫
-        Q.map ((Ψ.commShiftIso (1 : ℤ)).hom.app S.X₁) ≫
-          (Q.commShiftIso (1 : ℤ)).hom.app (Ψ.obj S.X₁) =
-      Q.map e ≫ Q.map (CochainComplex.mappingCone.descShortComplex (S.map Ψ)) ≫
-        triangleOfSESδ hΨS :=
+      ((congrArg G.map (DerivedCategory.descShortComplex_triangleOfSESδ hS)).trans (G.map_comp _ _))
+  have h₂ : G.map ((DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app S.X₁) ≫
+        (G.commShiftIso (1 : ℤ)).hom.app (DerivedCategory.Q.obj S.X₁) ≫ (τ.app S.X₁)⟦(1 : ℤ)⟧' =
+      τ.app (S.X₁⟦(1 : ℤ)⟧) ≫ DerivedCategory.Q.map ((Ψ.commShiftIso (1 : ℤ)).hom.app S.X₁) ≫
+        (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app (Ψ.obj S.X₁) := by
+    rw [← Category.assoc, ← Functor.commShiftIso_comp_hom_app DerivedCategory.Q G (1 : ℤ) S.X₁,
+      NatTrans.shift_app_comm τ (1 : ℤ) S.X₁, Functor.commShiftIso_comp_hom_app Ψ DerivedCategory.Q (1 : ℤ) S.X₁]
+  have h₃ : DerivedCategory.Q.map (Ψ.map (CochainComplex.mappingCone.triangle S.f).mor₃) ≫
+        DerivedCategory.Q.map ((Ψ.commShiftIso (1 : ℤ)).hom.app S.X₁) ≫
+          (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app (Ψ.obj S.X₁) =
+      DerivedCategory.Q.map e ≫ DerivedCategory.Q.map (CochainComplex.mappingCone.descShortComplex (S.map Ψ)) ≫
+        DerivedCategory.triangleOfSESδ hΨS :=
     (Category.assoc _ _ _).symm.trans
-      ((congrArg (· ≫ (Q.commShiftIso (1 : ℤ)).hom.app (Ψ.obj S.X₁))
-        ((Q.map_comp _ _).symm.trans ((congrArg Q.map he₃).trans (Q.map_comp _ _)))).trans
+      ((congrArg (· ≫ (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app (Ψ.obj S.X₁))
+        ((DerivedCategory.Q.map_comp _ _).symm.trans ((congrArg DerivedCategory.Q.map he₃).trans (DerivedCategory.Q.map_comp _ _)))).trans
         ((Category.assoc _ _ _).trans
-          (congrArg (Q.map e ≫ ·) (descShortComplex_triangleOfSESδ hΨS).symm)))
-  have h₄ : τ.app (CochainComplex.mappingCone S.f) ≫ Q.map e ≫
-        Q.map (CochainComplex.mappingCone.descShortComplex (S.map Ψ)) =
-      G.map (Q.map (CochainComplex.mappingCone.descShortComplex S)) ≫ τ.app S.X₃ :=
+          (congrArg (DerivedCategory.Q.map e ≫ ·) (DerivedCategory.descShortComplex_triangleOfSESδ hΨS).symm)))
+  have h₄ : τ.app (CochainComplex.mappingCone S.f) ≫ DerivedCategory.Q.map e ≫
+        DerivedCategory.Q.map (CochainComplex.mappingCone.descShortComplex (S.map Ψ)) =
+      G.map (DerivedCategory.Q.map (CochainComplex.mappingCone.descShortComplex S)) ≫ τ.app S.X₃ :=
     (congrArg (τ.app (CochainComplex.mappingCone S.f) ≫ ·)
-      ((Q.map_comp _ _).symm.trans (congrArg Q.map hed.symm))).trans hnat₃.symm
-  have k₁ := (Category.assoc (G.map (Q.map (CochainComplex.mappingCone.descShortComplex S)))
-    (G.map (triangleOfSESδ hS)) ((G.commShiftIso (1 : ℤ)).hom.app (Q.obj S.X₁) ≫
+      ((DerivedCategory.Q.map_comp _ _).symm.trans (congrArg DerivedCategory.Q.map hed.symm))).trans hnat₃.symm
+  have k₁ := (Category.assoc (G.map (DerivedCategory.Q.map (CochainComplex.mappingCone.descShortComplex S)))
+    (G.map (DerivedCategory.triangleOfSESδ hS)) ((G.commShiftIso (1 : ℤ)).hom.app (DerivedCategory.Q.obj S.X₁) ≫
           (τ.app S.X₁)⟦(1 : ℤ)⟧')).symm
-  have k₂ := (congrArg (· ≫ (G.commShiftIso (1 : ℤ)).hom.app (Q.obj S.X₁) ≫
+  have k₂ := (congrArg (· ≫ (G.commShiftIso (1 : ℤ)).hom.app (DerivedCategory.Q.obj S.X₁) ≫
           (τ.app S.X₁)⟦(1 : ℤ)⟧') h₁).trans (Category.assoc _ _ _)
-  have k₃ := congrArg (G.map (Q.map (CochainComplex.mappingCone.triangle S.f).mor₃) ≫ ·) h₂
+  have k₃ := congrArg (G.map (DerivedCategory.Q.map (CochainComplex.mappingCone.triangle S.f).mor₃) ≫ ·) h₂
   have k₄ := (Category.assoc _ _ _).symm.trans
-          ((congrArg (· ≫ Q.map ((Ψ.commShiftIso (1 : ℤ)).hom.app S.X₁) ≫
-            (Q.commShiftIso (1 : ℤ)).hom.app (Ψ.obj S.X₁)) hnat₁).trans (Category.assoc _ _ _))
+          ((congrArg (· ≫ DerivedCategory.Q.map ((Ψ.commShiftIso (1 : ℤ)).hom.app S.X₁) ≫
+            (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app (Ψ.obj S.X₁)) hnat₁).trans (Category.assoc _ _ _))
   have k₅ := congrArg (τ.app (CochainComplex.mappingCone S.f) ≫ ·) h₃
-  have k₆ : τ.app (CochainComplex.mappingCone S.f) ≫ Q.map e ≫
-          Q.map (CochainComplex.mappingCone.descShortComplex (S.map Ψ)) ≫ triangleOfSESδ hΨS =
-      G.map (Q.map (CochainComplex.mappingCone.descShortComplex S)) ≫ τ.app S.X₃ ≫
-          triangleOfSESδ hΨS := by
-    refine Eq.trans ?_ ((congrArg (· ≫ triangleOfSESδ hΨS) h₄).trans (Category.assoc _ _ _))
+  have k₆ : τ.app (CochainComplex.mappingCone S.f) ≫ DerivedCategory.Q.map e ≫
+          DerivedCategory.Q.map (CochainComplex.mappingCone.descShortComplex (S.map Ψ)) ≫ DerivedCategory.triangleOfSESδ hΨS =
+      G.map (DerivedCategory.Q.map (CochainComplex.mappingCone.descShortComplex S)) ≫ τ.app S.X₃ ≫
+          DerivedCategory.triangleOfSESδ hΨS := by
+    refine Eq.trans ?_ ((congrArg (· ≫ DerivedCategory.triangleOfSESδ hΨS) h₄).trans (Category.assoc _ _ _))
     simp only [Category.assoc]
   exact k₁.trans (k₂.trans (k₃.trans (k₄.trans (k₅.trans k₆))))
 
@@ -106,7 +108,7 @@ theorem map_triangleOfSESδ_comp_natTrans :
 the image under `G` of the distinguished triangle of `S` to the distinguished triangle of the
 short exact sequence `Ψ S`. -/
 noncomputable def triangleOfSESNatTrans :
-    G.mapTriangle.obj (triangleOfSES hS) ⟶ triangleOfSES hΨS :=
+    G.mapTriangle.obj (DerivedCategory.triangleOfSES hS) ⟶ DerivedCategory.triangleOfSES hΨS :=
   Triangle.homMk _ _ (τ.app S.X₁) (τ.app S.X₂) (τ.app S.X₃)
     (τ.naturality S.f) (τ.naturality S.g)
     ((Category.assoc _ _ _).trans (map_triangleOfSESδ_comp_natTrans Ψ G τ hS hΨS e he₃ hed))
@@ -124,3 +126,4 @@ noncomputable def triangleOfSESNatTrans :
     (triangleOfSESNatTrans Ψ G τ hS hΨS e he₃ hed).hom₃ = τ.app S.X₃ := rfl
 
 end DerivedCategory
+end Stacks

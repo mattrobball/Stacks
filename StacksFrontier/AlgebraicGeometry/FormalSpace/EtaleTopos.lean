@@ -66,15 +66,17 @@ composite and is not given a separate name.
 * [Stacks Project, Tag 04JS](https://stacks.math.columbia.edu/tag/04JS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe w w' u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : FppfSheaf B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : FppfSheaf B S hS}
 
 /-! ### The identifications at a reduction datum -/
 
@@ -191,3 +193,4 @@ noncomputable def canonicalSmallEtaleToposEquivAffineEtaleSets :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -70,9 +70,10 @@ is the same object as `AlgebraicGeometry.RingedSite.derivedDual` evaluated at `M
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.SheafOfModules.Tensor
 
 universe u
@@ -202,3 +203,4 @@ theorem derivedDualTensorIsoDerivedSheafHom_hom_naturality
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

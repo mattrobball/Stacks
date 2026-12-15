@@ -47,17 +47,19 @@ is a well defined bilinear map `K₀(X) × K'₀(X) ⟶ K'₀(X)`; this is the p
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Topology
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.ParityEulerClass
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 attribute [local instance] Stacks.Cohomology.ProjectionFormulaPerfect.hasSheafifyOpens
   Stacks.Cohomology.ProjectionFormulaPerfect.wEqualsLocallyBijectiveOpens
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Locality -/
 
@@ -66,21 +68,21 @@ neighbourhood on which the cohomology sheaves of `K` are those of an object of `
 `K` has locally bounded coherent cohomology. -/
 theorem isLocallyBoundedCoherent_of_local (K : DerivedCategory X.Modules)
     (h : ∀ x : X, ∃ W : X.Opens, x ∈ W ∧ ∃ L : DerivedCategory W.toScheme.Modules,
-      DerivedCategoryB.derivedCategoryBBounded (fun F : W.toScheme.Modules => F.IsCoherent) L ∧
-        ∀ q : ℤ, Nonempty ((Scheme.Modules.restrictFunctor W.ι).obj
+      DerivedCategoryB.derivedCategoryBBounded (fun F : W.toScheme.Modules => (Root.SheafOfModules.IsCoherent F)) L ∧
+        ∀ q : ℤ, Nonempty ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).obj
           ((DerivedCategory.homologyFunctor X.Modules q).obj K) ≅
             (DerivedCategory.homologyFunctor W.toScheme.Modules q).obj L)) :
     IsLocallyBoundedCoherent K := by
   choose W hxW L hL e using h
   refine ⟨fun q => Modules.isCoherent_of_restrict _ W
     (eq_top_iff.2 fun x _ => TopologicalSpace.Opens.mem_iSup.2 ⟨x, hxW x⟩) fun x =>
-      ObjectProperty.prop_of_iso (P := SheafOfModules.IsCoherent) (e x q).some.symm
+      ObjectProperty.prop_of_iso (P := Root.SheafOfModules.IsCoherent) (e x q).some.symm
         ((hL x).2 q), fun x => ?_⟩
   obtain ⟨⟨a, ha⟩, ⟨b, hb⟩⟩ := (hL x).1
   refine ⟨W x, (W x).isOpen.mem_nhds (hxW x), (Set.finite_Icc a b).subset fun q hq => ?_⟩
   by_contra hnot
   simp only [Set.mem_Icc, not_and_or, not_le] at hnot
-  have hz : IsZero ((Scheme.Modules.restrictFunctor (W x).ι).obj
+  have hz : IsZero ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (W x).ι).obj
       ((DerivedCategory.homologyFunctor X.Modules q).obj K)) :=
     IsZero.of_iso (hnot.elim (ha q) (hb q)) (e x q).some
   obtain ⟨y, hy, hyW⟩ := hq
@@ -89,20 +91,20 @@ theorem isLocallyBoundedCoherent_of_local (K : DerivedCategory X.Modules)
 /-- The cohomology sheaves of the restriction to an open are the restrictions of the cohomology
 sheaves. -/
 def restrictHomologyIso (W : X.Opens) (K : DerivedCategory X.Modules) (q : ℤ) :
-    (Scheme.Modules.restrictFunctor W.ι).obj ((DerivedCategory.homologyFunctor X.Modules q).obj K) ≅
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).obj ((DerivedCategory.homologyFunctor X.Modules q).obj K) ≅
       (DerivedCategory.homologyFunctor W.toScheme.Modules q).obj
-        ((Scheme.Modules.restrictFunctor W.ι).mapDerivedCategory.obj K) :=
-  (((Scheme.Modules.restrictFunctor W.ι).mapDerivedCategoryHomologyIso q).app K).symm
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).mapDerivedCategory.obj K) :=
+  (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι) q)).app K).symm
 
 /-- **Restriction to an open commutes with the derived tensor product.** Restriction to `W` is the
 derived pullback along `W.ι`, which commutes with the derived tensor product by [Stacks, Tag
 079U]. -/
 def restrictDerivedTensorIso (W : X.Opens) (A B : DerivedCategory X.Modules) :
-    (Scheme.Modules.restrictFunctor W.ι).mapDerivedCategory.obj
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).mapDerivedCategory.obj
         (((TorFormula.derivedTensor X).obj A).obj B) ≅
       ((TorFormula.derivedTensor W.toScheme).obj
-          ((Scheme.Modules.restrictFunctor W.ι).mapDerivedCategory.obj A)).obj
-        ((Scheme.Modules.restrictFunctor W.ι).mapDerivedCategory.obj B) :=
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).mapDerivedCategory.obj A)).obj
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).mapDerivedCategory.obj B) :=
   let e := (Scheme.Modules.derivedRestrictModulesIsoDerivedPullback X W).symm ≪≫
     RingedSpace.derivedRestrictModulesIsoRestrictFunctor X W
   (e.app _).symm ≪≫
@@ -117,7 +119,7 @@ def restrictDerivedTensorIso (W : X.Opens) (A B : DerivedCategory X.Modules) :
 affine open `W` on which `N` is bounded, the restriction of `P ⊗^𝐋 N` is the derived tensor
 product of the perfect object `P|_W` with the object `N|_W` of `D^b_Coh(𝒪_W)`, and `W` is
 Noetherian. -/
-theorem IsLocallyBoundedCoherent.derivedTensor [IsLocallyNoetherian X]
+theorem IsLocallyBoundedCoherent.derivedTensor [AlgebraicGeometry.IsLocallyNoetherian X]
     {P N : DerivedCategory X.Modules}
     (hP : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) P)
     (hN : IsLocallyBoundedCoherent N) :
@@ -127,22 +129,22 @@ theorem IsLocallyBoundedCoherent.derivedTensor [IsLocallyNoetherian X]
   obtain ⟨V, hVs, hVo, hxV⟩ := mem_nhds_iff.1 hs
   obtain ⟨_, ⟨W₀, hW, rfl⟩, hxW, hWV⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open hxV hVo
   let W : X.Opens := W₀
-  have : IsAffine W.toScheme := hW
-  have : IsNoetherian W.toScheme := IsNoetherian.mk
+  have : AlgebraicGeometry.IsAffine W.toScheme := hW
+  have : AlgebraicGeometry.IsNoetherian W.toScheme := AlgebraicGeometry.IsNoetherian.mk
   obtain ⟨a, ha⟩ := hfin.bddBelow
   obtain ⟨b, hb⟩ := hfin.bddAbove
   have hz : ∀ q : ℤ, (q < a ∨ b < q) → IsZero ((DerivedCategory.homologyFunctor _ q).obj
-      ((Scheme.Modules.restrictFunctor W.ι).mapDerivedCategory.obj N)) := by
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).mapDerivedCategory.obj N)) := by
     intro q hq
     refine IsZero.of_iso (isZero_restrict_of_disjoint _ W (Set.disjoint_left.2 fun y hy hyW => ?_))
       (restrictHomologyIso W N q).symm
     have hmem : q ∈ {q | (SheafOfModules.supp ((DerivedCategory.homologyFunctor X.Modules q).obj N)
         ∩ s).Nonempty} := ⟨y, hy, hVs (hWV hyW)⟩
     exact hq.elim (not_le.2 · (ha hmem)) (not_le.2 · (hb hmem))
-  have hRN : DerivedCategoryB.derivedCategoryBBounded (fun F : W.toScheme.Modules => F.IsCoherent)
-      ((Scheme.Modules.restrictFunctor W.ι).mapDerivedCategory.obj N) :=
+  have hRN : DerivedCategoryB.derivedCategoryBBounded (fun F : W.toScheme.Modules => (Root.SheafOfModules.IsCoherent F))
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).mapDerivedCategory.obj N) :=
     ⟨⟨⟨a, fun q hq => hz q (Or.inl hq)⟩, ⟨b, fun q hq => hz q (Or.inr hq)⟩⟩, fun q =>
-      ObjectProperty.prop_of_iso (P := SheafOfModules.IsCoherent)
+      ObjectProperty.prop_of_iso (P := Root.SheafOfModules.IsCoherent)
         (restrictHomologyIso W N q) (Modules.isCoherent_restrict (hM := hN.1 q) _ _)⟩
   exact ⟨W, hxW, _, derivedCategoryBBounded_derivedTensor_of_isPerfect W.toScheme _ _
     (Scheme.Modules.isPerfect_restrictFunctor_mapDerivedCategory X W P hP) hRN, fun q =>
@@ -151,10 +153,10 @@ theorem IsLocallyBoundedCoherent.derivedTensor [IsLocallyNoetherian X]
 
 /-- The `𝒪_X`-module placed in degree `0`, tensored with a perfect object, has locally bounded
 coherent cohomology. -/
-theorem isLocallyBoundedCoherent_derivedTensor_single [IsLocallyNoetherian X]
+theorem isLocallyBoundedCoherent_derivedTensor_single [AlgebraicGeometry.IsLocallyNoetherian X]
     {P : DerivedCategory X.Modules}
     (hP : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) P)
-    (F : X.Modules) (hF : F.IsCoherent) :
+    (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) :
     IsLocallyBoundedCoherent (((TorFormula.derivedTensor X).obj P).obj
       ((DerivedCategory.singleFunctor X.Modules 0).obj F)) :=
   IsLocallyBoundedCoherent.derivedTensor hP (isLocallyBoundedCoherent_single F hF)
@@ -162,11 +164,11 @@ theorem isLocallyBoundedCoherent_derivedTensor_single [IsLocallyNoetherian X]
 /-- **`ℱ ↦ χ(P ⊗^𝐋 ℱ)` is additive along short exact sequences.** A short exact sequence placed in
 degree `0` is a distinguished triangle, tensoring with `P` is exact, and `χ` is additive along
 distinguished triangles. -/
-theorem parityEulerClass_derivedTensor_shortExact [IsLocallyNoetherian X]
+theorem parityEulerClass_derivedTensor_shortExact [AlgebraicGeometry.IsLocallyNoetherian X]
     {P : DerivedCategory X.Modules}
     (hP : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) P)
-    (T : ShortComplex X.Modules) (hT : T.ShortExact) (h₁ : T.X₁.IsCoherent)
-    (h₂ : T.X₂.IsCoherent) (h₃ : T.X₃.IsCoherent) :
+    (T : ShortComplex X.Modules) (hT : T.ShortExact) (h₁ : (Root.SheafOfModules.IsCoherent T.X₁))
+    (h₂ : (Root.SheafOfModules.IsCoherent T.X₂)) (h₃ : (Root.SheafOfModules.IsCoherent T.X₃)) :
     parityEulerClass (((TorFormula.derivedTensor X).obj P).obj
         ((DerivedCategory.singleFunctor X.Modules 0).obj T.X₂)) =
       parityEulerClass (((TorFormula.derivedTensor X).obj P).obj
@@ -186,7 +188,7 @@ theorem parityEulerClass_derivedTensor_shortExact [IsLocallyNoetherian X]
 
 variable (X) in
 /-- For a perfect object `P`, the homomorphism `K'₀(X) ⟶ K'₀(X)`, `[ℱ] ↦ χ(P ⊗^𝐋 ℱ)`. -/
-def perfectCoherentSMulAux [IsLocallyNoetherian X]
+def perfectCoherentSMulAux [AlgebraicGeometry.IsLocallyNoetherian X]
     (P : Stacks.Perfect.BoundedLocallyFreeComplexes.PerfectDerivedCategory X) :
     CoherentKZero X →+ CoherentKZero X :=
   KZero.lift (fun F => parityEulerClass (((TorFormula.derivedTensor X).obj P.obj).obj
@@ -194,16 +196,16 @@ def perfectCoherentSMulAux [IsLocallyNoetherian X]
     let Pc : ObjectProperty (SheafOfModules.{u} X.ringCatSheaf) :=
       Stacks.SheafOfModules.coherentModules X.ringCatSheaf
     let : PreservesFiniteLimits Pc.ι :=
-      ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
+      CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
     let : PreservesFiniteColimits Pc.ι :=
-      ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
+      CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
     parityEulerClass_derivedTensor_shortExact P.property _ (hS.map_of_exact Pc.ι)
       (CoherentAbelian.isCoherent_of_stacksIsCoherent S.X₁.property)
       (CoherentAbelian.isCoherent_of_stacksIsCoherent S.X₂.property)
       (CoherentAbelian.isCoherent_of_stacksIsCoherent S.X₃.property)
 
 /-- `perfectCoherentSMulAux X P` sends the class of a coherent module `ℱ` to `χ(P ⊗^𝐋 ℱ)`. -/
-theorem perfectCoherentSMulAux_mk [IsLocallyNoetherian X]
+theorem perfectCoherentSMulAux_mk [AlgebraicGeometry.IsLocallyNoetherian X]
     (P : Stacks.Perfect.BoundedLocallyFreeComplexes.PerfectDerivedCategory X)
     (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf) :
     perfectCoherentSMulAux X P (KZero.mk _ F) = parityEulerClass
@@ -212,7 +214,7 @@ theorem perfectCoherentSMulAux_mk [IsLocallyNoetherian X]
   KZero.lift_mk _ _ F
 
 /-- **`P ↦ χ(P ⊗^𝐋 ℱ)` is additive along distinguished triangles of perfect objects.** -/
-theorem perfectCoherentSMulAux_obj₂ [IsLocallyNoetherian X]
+theorem perfectCoherentSMulAux_obj₂ [AlgebraicGeometry.IsLocallyNoetherian X]
     (T : Triangle (Stacks.Perfect.BoundedLocallyFreeComplexes.PerfectDerivedCategory X))
     (hT : T ∈ distTriang _) :
     perfectCoherentSMulAux X T.obj₂ =
@@ -221,7 +223,7 @@ theorem perfectCoherentSMulAux_obj₂ [IsLocallyNoetherian X]
   rw [AddMonoidHom.add_apply, perfectCoherentSMulAux_mk, perfectCoherentSMulAux_mk,
     perfectCoherentSMulAux_mk]
   let L := (DerivedCategory.singleFunctor X.Modules 0).obj F.obj
-  have hF : F.obj.IsCoherent := CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
+  have hF : (Root.SheafOfModules.IsCoherent F.obj) := CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
   let : ((TorFormula.derivedTensor X).flip.obj L).CommShift ℤ :=
     (derivedTensorStructureAtScheme X).commShiftLeft L
   let : ((TorFormula.derivedTensor X).flip.obj L).IsTriangulated :=
@@ -238,7 +240,7 @@ scheme `X`: the class of a perfect object `P` times the class of a coherent modu
 parity Euler class `[⨁_i H^{2i}(P ⊗^𝐋 ℱ)] − [⨁_i H^{2i+1}(P ⊗^𝐋 ℱ)]` of `P ⊗^𝐋 ℱ`; on a
 Noetherian scheme this is the class of `P ⊗^𝐋 ℱ` in `K₀(D^b_Coh(𝒪_X)) = K'₀(X)`. It is
 bilinear, additivity in the first variable being encoded in the outer homomorphism. -/
-def perfectCoherentSMul [IsLocallyNoetherian X] :
+def perfectCoherentSMul [AlgebraicGeometry.IsLocallyNoetherian X] :
     PerfectKZero X →+ CoherentKZero X →+ CoherentKZero X :=
   QuotientAddGroup.lift _ (FreeAddCommGroup.lift (perfectCoherentSMulAux X)) fun a ha => by
     refine (AddSubgroup.closure_le
@@ -250,14 +252,15 @@ def perfectCoherentSMul [IsLocallyNoetherian X] :
     abel
 
 /-- **The value of the product on classes**: `[P] · [ℱ] = χ(P ⊗^𝐋 ℱ)`. -/
-theorem perfectCoherentSMul_cls_mk [IsLocallyNoetherian X]
+theorem perfectCoherentSMul_cls_mk [AlgebraicGeometry.IsLocallyNoetherian X]
     (P : Stacks.Perfect.BoundedLocallyFreeComplexes.PerfectDerivedCategory X)
     (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf) :
-    perfectCoherentSMul X (Pretriangulated.K0.cls P) (KZero.mk _ F) = parityEulerClass
+    perfectCoherentSMul X (CategoryTheory.Pretriangulated.K0.cls P) (KZero.mk _ F) = parityEulerClass
       (((TorFormula.derivedTensor X).obj P.obj).obj
         ((DerivedCategory.singleFunctor X.Modules 0).obj F.obj)) := by
-  simp only [perfectCoherentSMul, Pretriangulated.K0.cls]
+  simp only [perfectCoherentSMul, CategoryTheory.Pretriangulated.K0.cls]
   rw [QuotientAddGroup.lift_mk, FreeAddCommGroup.lift_apply_of]
   exact perfectCoherentSMulAux_mk P F
 
 end AlgebraicGeometry.ParityEulerClass
+end Stacks

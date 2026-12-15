@@ -68,9 +68,11 @@ file states the renumbering against the former.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.SpectralSequence
+open scoped _root_.CategoryTheory.SpectralSequence
 
 /-- Forget the pages before `r₁` of a spectral sequence starting at `r₀`. -/
 abbrev restrictPages {C : Type*} [Category* C] [Abelian C]
@@ -154,32 +156,32 @@ differentials into `(i, j)` on the page `r` of the renumbered sequence *are* the
 into `(-j, i + 2j)` on the page `r - 1` of the original one, since the new page is the old one
 restricted along the bidegree change. -/
 lemma truncationRenumber_hasEdgeMonoAt (i j r : ℤ) (hr : 2 ≤ r)
-    [E.HasEdgeMonoAt (-j, i + 2 * j) (r - 1)] :
-    (truncationRenumber E).HasEdgeMonoAt (i, j) r where
+    [(HasEdgeMonoAt E (-j, i + 2 * j) (r - 1))] :
+    (HasEdgeMonoAt (truncationRenumber E) (i, j) r) where
   le := hr
-  zero ij' := E.d_eq_zero_of_hasEdgeMonoAt (-ij'.2, ij'.1 + 2 * ij'.2) (-j, i + 2 * j) (r - 1)
+  zero ij' := (d_eq_zero_of_hasEdgeMonoAt E (-ij'.2, ij'.1 + 2 * ij'.2) (-j, i + 2 * j) (r - 1))
 
 /-- **Vanishing of the differentials out of a bidegree transports along the renumbering.**  Dual
 to `truncationRenumber_hasEdgeMonoAt`. -/
 lemma truncationRenumber_hasEdgeEpiAt (i j r : ℤ) (hr : 2 ≤ r)
-    [E.HasEdgeEpiAt (-j, i + 2 * j) (r - 1)] :
-    (truncationRenumber E).HasEdgeEpiAt (i, j) r where
+    [(HasEdgeEpiAt E (-j, i + 2 * j) (r - 1))] :
+    (HasEdgeEpiAt (truncationRenumber E) (i, j) r) where
   le := hr
-  zero ij' := E.d_eq_zero_of_hasEdgeEpiAt (-j, i + 2 * j) (-ij'.2, ij'.1 + 2 * ij'.2) (r - 1)
+  zero ij' := (d_eq_zero_of_hasEdgeEpiAt E (-j, i + 2 * j) (-ij'.2, ij'.1 + 2 * ij'.2) (r - 1))
 
 /-- **The renumbered spectral sequence stabilises wherever the original one does.**  The page from
 which the differentials at `(i, j)` have vanished for good is the successor of the one at
 `(-j, i + 2j)`, pushed up to at least `2` so as to be admissible. -/
-instance truncationRenumber_hasPageInfinityAt (i j : ℤ) [E.HasPageInfinityAt (-j, i + 2 * j)] :
-    (truncationRenumber E).HasPageInfinityAt (i, j) where
+instance truncationRenumber_hasPageInfinityAt (i j : ℤ) [(HasPageInfinityAt E (-j, i + 2 * j))] :
+    (HasPageInfinityAt (truncationRenumber E) (i, j)) where
   nonempty_hasEdgeMonoSet := by
-    obtain ⟨r, hr⟩ := E.nonempty_hasEdgeMonoSet (-j, i + 2 * j)
+    obtain ⟨r, hr⟩ := (nonempty_hasEdgeMonoSet E (-j, i + 2 * j))
     refine ⟨max 2 (r + 1), le_max_left _ _, fun r' hr' => ?_⟩
     have h : r + 1 ≤ r' := (le_max_right 2 (r + 1)).trans hr'
     have := hr.2 (r' - 1) (by omega)
     exact truncationRenumber_hasEdgeMonoAt E i j r' ((le_max_left 2 (r + 1)).trans hr')
   nonempty_hasEdgeEpiSet := by
-    obtain ⟨r, hr⟩ := E.nonempty_hasEdgeEpiSet (-j, i + 2 * j)
+    obtain ⟨r, hr⟩ := (nonempty_hasEdgeEpiSet E (-j, i + 2 * j))
     refine ⟨max 2 (r + 1), le_max_left _ _, fun r' hr' => ?_⟩
     have h : r + 1 ≤ r' := (le_max_right 2 (r + 1)).trans hr'
     have := hr.2 (r' - 1) (by omega)
@@ -205,15 +207,15 @@ spellings of it being mediated by `truncationRenumber_pageXIso`.
 As with `CategoryTheory.SpectralSequence.shiftStart_pageInfinityIsoAt`, the page is an argument
 rather than a choice, so that one page can serve two spectral sequences at once. -/
 def truncationRenumber_pageInfinityIsoAt (i j r s : ℤ) (hr : 2 ≤ r) (hs : 1 ≤ s) (hrs : r - 1 = s)
-    [E.HasPageInfinityAt (-j, i + 2 * j)]
-    [E.HasEdgeMonoAtFrom (-j, i + 2 * j) s] [E.HasEdgeEpiAtFrom (-j, i + 2 * j) s]
-    [(truncationRenumber E).HasPageInfinityAt (i, j)]
-    [(truncationRenumber E).HasEdgeMonoAtFrom (i, j) r]
-    [(truncationRenumber E).HasEdgeEpiAtFrom (i, j) r] :
-    (truncationRenumber E).pageInfinity (i, j) ≅ E.pageInfinity (-j, i + 2 * j) :=
-  (truncationRenumber E).pageInfinityIso (i, j) r ≪≫
+    [(HasPageInfinityAt E (-j, i + 2 * j))]
+    [(HasEdgeMonoAtFrom E (-j, i + 2 * j) s)] [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E (-j, i + 2 * j) s)]
+    [(HasPageInfinityAt (truncationRenumber E) (i, j))]
+    [(HasEdgeMonoAtFrom (truncationRenumber E) (i, j) r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom (truncationRenumber E) (i, j) r)] :
+    (pageInfinity (truncationRenumber E) (i, j)) ≅ (pageInfinity E (-j, i + 2 * j)) :=
+  (pageInfinityIso (truncationRenumber E) (i, j) r) ≪≫
     truncationRenumber_pageXIso E i j r s hr hs hrs ≪≫
-    (E.pageInfinityIso (-j, i + 2 * j) s).symm
+    ((pageInfinityIso E (-j, i + 2 * j) s)).symm
 
 /-- **The infinity page transports along the renumbering.**  The term `E_∞^{i, j}` of the
 renumbered spectral sequence is the term `E_∞^{-j, i + 2j}` of the original one: both are the
@@ -223,23 +225,23 @@ where the page objects agree on the nose.
 This is `truncationRenumber_pageInfinityIsoAt` at the old page
 `max 1 (max (E.rMin (-j, i + 2j)) ((truncationRenumber E).rMin (i, j) - 1))`, so that there is one
 comparison and not two. -/
-def truncationRenumber_pageInfinityIso (i j : ℤ) [E.HasPageInfinityAt (-j, i + 2 * j)] :
-    (truncationRenumber E).pageInfinity (i, j) ≅ E.pageInfinity (-j, i + 2 * j) :=
-  letI s : ℤ := max 1 (max (E.rMin (-j, i + 2 * j)) ((truncationRenumber E).rMin (i, j) - 1))
+def truncationRenumber_pageInfinityIso (i j : ℤ) [(HasPageInfinityAt E (-j, i + 2 * j))] :
+    (pageInfinity (truncationRenumber E) (i, j)) ≅ (pageInfinity E (-j, i + 2 * j)) :=
+  letI s : ℤ := max 1 (max ((rMin E (-j, i + 2 * j))) ((rMin (truncationRenumber E) (i, j)) - 1))
   haveI hs : (1 : ℤ) ≤ s := le_max_left _ _
-  haveI hsM : E.rMin (-j, i + 2 * j) ≤ s := (le_max_left _ _).trans (le_max_right _ _)
-  haveI hsR : (truncationRenumber E).rMin (i, j) - 1 ≤ s :=
+  haveI hsM : (rMin E (-j, i + 2 * j)) ≤ s := (le_max_left _ _).trans (le_max_right _ _)
+  haveI hsR : (rMin (truncationRenumber E) (i, j)) - 1 ≤ s :=
     (le_max_right _ _).trans (le_max_right _ _)
-  haveI : E.HasEdgeMonoAtFrom (-j, i + 2 * j) s :=
-    E.hasEdgeMonoAtFrom_of_GE (-j, i + 2 * j) (E.rMin (-j, i + 2 * j)) s hsM
-  haveI : E.HasEdgeEpiAtFrom (-j, i + 2 * j) s :=
-    E.hasEdgeEpiAtFrom_of_GE (-j, i + 2 * j) (E.rMin (-j, i + 2 * j)) s hsM
-  haveI : (truncationRenumber E).HasEdgeMonoAtFrom (i, j) (s + 1) :=
-    (truncationRenumber E).hasEdgeMonoAtFrom_of_GE (i, j)
-      ((truncationRenumber E).rMin (i, j)) (s + 1) (by omega)
-  haveI : (truncationRenumber E).HasEdgeEpiAtFrom (i, j) (s + 1) :=
-    (truncationRenumber E).hasEdgeEpiAtFrom_of_GE (i, j)
-      ((truncationRenumber E).rMin (i, j)) (s + 1) (by omega)
+  haveI : (HasEdgeMonoAtFrom E (-j, i + 2 * j) s) :=
+    (hasEdgeMonoAtFrom_of_GE E (-j, i + 2 * j) ((rMin E (-j, i + 2 * j))) s hsM)
+  haveI : (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E (-j, i + 2 * j) s) :=
+    (hasEdgeEpiAtFrom_of_GE E (-j, i + 2 * j) ((rMin E (-j, i + 2 * j))) s hsM)
+  haveI : (HasEdgeMonoAtFrom (truncationRenumber E) (i, j) (s + 1)) :=
+    (hasEdgeMonoAtFrom_of_GE (truncationRenumber E) (i, j)
+      ((rMin (truncationRenumber E) (i, j))) (s + 1) (by omega))
+  haveI : (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom (truncationRenumber E) (i, j) (s + 1)) :=
+    (hasEdgeEpiAtFrom_of_GE (truncationRenumber E) (i, j)
+      ((rMin (truncationRenumber E) (i, j))) (s + 1) (by omega))
   truncationRenumber_pageInfinityIsoAt E i j (s + 1) s (by omega) hs (by omega)
 
 /-- **Boundedness in each total degree transports along the renumbering.**  The term of total
@@ -265,3 +267,4 @@ lemma truncationRenumber_finite_not_isZero_page_two
 end PageInfinity
 
 end CategoryTheory.SpectralSequence
+end Stacks

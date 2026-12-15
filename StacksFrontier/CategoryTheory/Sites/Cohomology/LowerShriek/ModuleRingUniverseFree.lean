@@ -116,7 +116,7 @@ instance containsZero_isSumOfExtensionByZeroUnits :
   let V₀ : PEmpty.{max u₁ v₁ r t + 1} → C := fun i => nomatch i
   let E : PEmpty.{max u₁ v₁ r t + 1} → SheafOfModules.{max u₁ v₁ r t} R := fun i =>
     Stacks.SheafOfModules.extensionByZeroUnit.{u₁, v₁, r, t} R (V₀ i)
-  exact ⟨∐ E, (IsInitial.ofUniqueHom (fun Y => Sigma.desc (fun i => isEmptyElim i))
+  exact ⟨∐ E, (IsInitial.ofUniqueHom (fun Y => Limits.Sigma.desc (fun i => isEmptyElim i))
     (fun Y m => Sigma.hom_ext _ _ (fun i => isEmptyElim i))).isZero,
     ⟨PEmpty.{max u₁ v₁ r t + 1}, V₀, ⟨Iso.refl _⟩⟩⟩
 
@@ -159,7 +159,7 @@ theorem exists_epi_isSumOfExtensionByZeroUnits (M : SheafOfModules.{max u₁ v�
   refine ⟨∐ fun i : σ =>
       Stacks.SheafOfModules.extensionByZeroUnit.{u₁, v₁, r, t} R i.1,
     ⟨σ, fun i => i.1, ⟨Iso.refl _⟩⟩,
-    Sigma.desc fun i =>
+    Limits.Sigma.desc fun i =>
       (Stacks.SheafOfModules.extensionByZeroUnitHomEquiv.{u₁, v₁, r, t} R i.1 M).symm i.2, ⟨?_⟩⟩
   intro N f g h
   have key (i : σ) : f.val.app (op i.1) i.2 = g.val.app (op i.1) i.2 := by

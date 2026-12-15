@@ -72,7 +72,7 @@ open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 open Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist
 open Stacks.AlgebraicGeometry (Tag07ZGTwist.twistAlgebra GluedTwistAlgebra.twistDataOfGradedAlgebra)
-open AlgebraicGeometry.Scheme.Modules (pullbackSection)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (pullbackSection)
 
 universe u
 
@@ -380,7 +380,7 @@ Stacks 084B (3). -/
 theorem exists_injective_twistEquation_baseChange [IsAffine T] [IsAffine T'] [Flat g]
     [QuasiCompact (relativeProj A).toBase] [IsClosedImmersion i]
     (hsq : IsPullback z i₁ i pc) (n : ℕ) :
-    letI : Algebra Γ(T, ⊤) Γ(T', ⊤) := baseAlgebra g
+    letI : Algebra Γ(T, ⊤) Γ(T', ⊤) := SectionsBaseChange.baseAlgebra g
     ∃ β : Γ(T', ⊤) ⊗[Γ(T, ⊤)]
         Γ(twistTarget A (GluedTwistAlgebra.twistDataOfGradedAlgebra A) i n, ⊤) →ₗ[Γ(T', ⊤)]
         Γ(twistTarget A₁ (GluedTwistAlgebra.twistDataOfGradedAlgebra A₁) i₁ n, ⊤),
@@ -392,7 +392,7 @@ theorem exists_injective_twistEquation_baseChange [IsAffine T] [IsAffine T'] [Fl
             (twistRestrictMapNat A₁ (GluedTwistAlgebra.twistDataOfGradedAlgebra A₁) i₁ n) ⊤ x =
           β ((1 : Γ(T', ⊤)) ⊗ₜ[Γ(T, ⊤)] Scheme.Modules.sectionsLinearMap
             (twistRestrictMapNat A (GluedTwistAlgebra.twistDataOfGradedAlgebra A) i n) ⊤ a) := by
-  let : Algebra Γ(T, ⊤) Γ(T', ⊤) := baseAlgebra g
+  let : Algebra Γ(T, ⊤) Γ(T', ⊤) := SectionsBaseChange.baseAlgebra g
   classical
   have : Module.Flat Γ(T, ⊤) Γ(T', ⊤) :=
     Flat.flat_appLE g (isAffineOpen_top T) (isAffineOpen_top T') (le_preimage_top g ⊤)
@@ -484,7 +484,7 @@ theorem mem_span_of_twistEquationSection_eq_zero [IsAffine T] [IsAffine T'] [Fla
     (x : Γ(A₁.piece (n : ℤ), ⊤)) (hx : twistEquationSection A₁ i₁ n x = 0) :
     x ∈ Submodule.span Γ(T', ⊤) (r '' {a | twistEquationSection A i n a = 0}) := by
   classical
-  let : Algebra Γ(T, ⊤) Γ(T', ⊤) := baseAlgebra g
+  let : Algebra Γ(T, ⊤) Γ(T', ⊤) := SectionsBaseChange.baseAlgebra g
   have : Module.Flat Γ(T, ⊤) Γ(T', ⊤) :=
     Flat.flat_appLE g (isAffineOpen_top T) (isAffineOpen_top T') (le_preimage_top g ⊤)
   obtain ⟨β, hβ, hβc⟩ := exists_injective_twistEquation_baseChange g A Φ hΦ pc hpc i i₁ z hsq n
@@ -593,7 +593,7 @@ theorem twistEquationSection_eq_zero_of_cover [IsAffine T]
         (xj j) = pullbackSectionsHom (gj j) (A.piece (n : ℤ)) ⊤ ⊤ (le_preimage_top (gj j) ⊤) a)
     (h0 : ∀ j, twistEquationSection (Aj j) (ij j) n (xj j) = 0) :
     twistEquationSection A i n a = 0 := by
-  let : ∀ j, Algebra Γ(T, ⊤) Γ(Tj j, ⊤) := fun j => baseAlgebra (gj j)
+  let : ∀ j, Algebra Γ(T, ⊤) Γ(Tj j, ⊤) := fun j => SectionsBaseChange.baseAlgebra (gj j)
   have : ∀ j, Module.Flat Γ(T, ⊤) Γ(Tj j, ⊤) := fun j =>
     Flat.flat_appLE (gj j) (isAffineOpen_top T) (isAffineOpen_top (Tj j))
       (le_preimage_top (gj j) ⊤)

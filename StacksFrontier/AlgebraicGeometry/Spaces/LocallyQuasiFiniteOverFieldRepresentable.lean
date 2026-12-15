@@ -55,15 +55,17 @@ quasi-compact opens, and treats two further cases.
 * [Stacks Project, Tag 06NH](https://stacks.math.columbia.edu/tag/06NH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -89,7 +91,7 @@ object `K` of the site over `S` rather than the base itself. An affine étale ch
 locally quasi-finite and quasi-compact over the one-point scheme `K`, so it has finitely many
 points; so does `U ×_K U`, into which the self-intersection `U ×_X U` embeds. -/
 theorem isDecentSpace_of_isLocallyQuasiFinite_to_field {k : Type u} [Field k]
-    {K : BigFppfOver B S hS} (e : (BigFppfOver.toScheme B S hS).obj K ≅ Spec (.of k))
+    {K : BigFppfOver B S hS} (e : (BigFppfOver.toScheme B S hS).obj K ≅ AlgebraicGeometry.Spec (.of k))
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (g : X ⟶ yoneda.obj K) (hlqf : IsLocallyQuasiFinite B S hS g) :
     IsDecentSpace B S hS X := by
@@ -98,19 +100,19 @@ theorem isDecentSpace_of_isLocallyQuasiFinite_to_field {k : Type u} [Field k]
   intro x U hU φ hφ
   obtain ⟨h, hh⟩ : ∃ h : U ⟶ K, yoneda.map h = φ ≫ g :=
     ⟨_, Yoneda.fullyFaithful.map_preimage _⟩
-  have hUlqf : LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map h) :=
+  have hUlqf : AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map h) :=
     (hlqf U K φ (𝟙 _) h hφ (presheaf_yoneda_map_id_etale B S hS _)
       (by rw [hh, Category.comp_id])).2
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
-  have hfinite : ∀ (T : Scheme.{u}) (q : T ⟶ (BigFppfOver.toScheme B S hS).obj K),
-      LocallyQuasiFinite q → QuasiCompact q → Finite T := by
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have hfinite : ∀ (T : AlgebraicGeometry.Scheme.{u}) (q : T ⟶ (BigFppfOver.toScheme B S hS).obj K),
+      AlgebraicGeometry.LocallyQuasiFinite q → AlgebraicGeometry.QuasiCompact q → Finite T := by
     intro T q _ _
     let q' := q ≫ e.hom
-    have hq := q'.finite_preimage_singleton (Classical.arbitrary (Spec (.of k)))
-    rw [show q' ⁻¹' {Classical.arbitrary (Spec (.of k))} = Set.univ from
+    have hq := q'.finite_preimage_singleton (Classical.arbitrary (AlgebraicGeometry.Spec (.of k)))
+    rw [show q' ⁻¹' {Classical.arbitrary (AlgebraicGeometry.Spec (.of k))} = Set.univ from
       Set.eq_univ_of_forall fun _ => Subsingleton.elim _ _] at hq
     exact Set.finite_univ_iff.mp hq
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj K) := IsAffine.of_isIso e.hom
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj K) := AlgebraicGeometry.IsAffine.of_isIso e.hom
   have hUfin : Finite ((BigFppfOver.toScheme B S hS).obj U) :=
     hfinite _ _ hUlqf inferInstance
   have hptsU : Finite (points B S hS (yoneda.obj U)) :=
@@ -119,16 +121,16 @@ theorem isDecentSpace_of_isLocallyQuasiFinite_to_field {k : Type u} [Field k]
   -- the fibre product `U ×_K U` in the site has finitely many points
   have : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) :=
     preservesLimitsOfShape_walkingCospan_toScheme B S hS
-  set W := pullback h h with hWdef
+  set W := Limits.pullback h h with hWdef
   have hsq : IsPullback ((BigFppfOver.toScheme B S hS).map (pullback.fst h h))
       ((BigFppfOver.toScheme B S hS).map (pullback.snd h h))
       ((BigFppfOver.toScheme B S hS).map h) ((BigFppfOver.toScheme B S hS).map h) :=
     (IsPullback.of_hasPullback h h).map (BigFppfOver.toScheme B S hS)
-  have : LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map (pullback.snd h h)) :=
+  have : AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map (pullback.snd h h)) :=
     MorphismProperty.of_isPullback hsq hUlqf
-  have : QuasiCompact ((BigFppfOver.toScheme B S hS).map (pullback.snd h h)) :=
+  have : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map (pullback.snd h h)) :=
     MorphismProperty.of_isPullback hsq
-      (inferInstanceAs (QuasiCompact ((BigFppfOver.toScheme B S hS).map h)))
+      (inferInstanceAs (AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map h)))
   have hWfin : Finite ((BigFppfOver.toScheme B S hS).obj W) :=
     hfinite _ ((BigFppfOver.toScheme B S hS).map (pullback.snd h h ≫ h)) (by
       rw [Functor.map_comp]; infer_instance) (by rw [Functor.map_comp]; infer_instance)
@@ -139,13 +141,13 @@ theorem isDecentSpace_of_isLocallyQuasiFinite_to_field {k : Type u} [Field k]
       (φ ≫ g) (φ ≫ g) := by
     rw [← hh]
     exact (IsPullback.of_hasPullback h h).map yoneda
-  let m : pullback φ φ ⟶ yoneda.obj W :=
+  let m : Limits.pullback φ φ ⟶ yoneda.obj W :=
     hWpb.lift (pullback.fst φ φ) (pullback.snd φ φ) (by rw [← Category.assoc, pullback.condition,
       Category.assoc])
   have : Mono m := ⟨fun a b hab => pullback.hom_ext
     (by simpa [m] using congrArg (· ≫ yoneda.map (pullback.fst h h)) hab)
     (by simpa [m] using congrArg (· ≫ yoneda.map (pullback.snd h h)) hab)⟩
-  have : Finite (points B S hS (pullback φ φ)) :=
+  have : Finite (points B S hS (Limits.pullback φ φ)) :=
     Finite.of_injective _ (pointsMap_injective_of_mono B S hS m)
   exact Set.toFinite _
 
@@ -153,23 +155,23 @@ theorem isDecentSpace_of_isLocallyQuasiFinite_to_field {k : Type u} [Field k]
 an object `K` of the site over `S` whose underlying scheme is the spectrum of a field; for
 `K = S` this is the scheme clause of case (2) of Stacks 06LZ in the form of Stacks 0ACA (5). -/
 theorem isRepresentable_of_isLocallyQuasiFinite_to_field {k : Type u} [Field k]
-    {K : BigFppfOver B S hS} (e : (BigFppfOver.toScheme B S hS).obj K ≅ Spec (.of k))
+    {K : BigFppfOver B S hS} (e : (BigFppfOver.toScheme B S hS).obj K ≅ AlgebraicGeometry.Spec (.of k))
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (g : X ⟶ yoneda.obj K) (hlqf : IsLocallyQuasiFinite B S hS g) :
     X.IsRepresentable := by
   have hZ := B.contains_terminal
   have hdec := isDecentSpace_of_isLocallyQuasiFinite_to_field B S hS e hX g hlqf
-  have hNoeth : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y) := by
+  have hNoeth : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y) := by
     obtain ⟨U, a, hsurj, ha⟩ := hX.exists_atlas
     refine ⟨U, a, hsurj, ha, ?_⟩
     obtain ⟨h, hh⟩ : ∃ h : U ⟶ K, yoneda.map h = a ≫ g :=
       ⟨_, Yoneda.fullyFaithful.map_preimage _⟩
-    have hU : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) :=
+    have hU : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) :=
       (hlqf U K a (𝟙 _) h ha (presheaf_yoneda_map_id_etale B S hS _)
         (by rw [hh, Category.comp_id])).1
-    have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj K) :=
-      isLocallyNoetherian_of_isOpenImmersion e.hom
-    exact LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map h)
+    have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj K) :=
+      AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion e.hom
+    exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map h)
   have hqs := isAbsolutelyQuasiSeparated_of_isLocallyNoetherian_of_isDecentSpace B S hS hZ X hX
     hNoeth hdec
   have hzqs := isAbsolutelyZariskiLocallyQuasiSeparated_of_isAbsolutelyQuasiSeparated B S hS
@@ -197,7 +199,7 @@ theorem isRepresentable_of_isLocallyQuasiFinite_to_field {k : Type u} [Field k]
 representable.** By Stacks 0ACA, conditions (4) and (5), such a space is locally quasi-finite
 over the field. -/
 theorem isRepresentable_of_dimension_le_zero_to_field {k : Type u} [Field k]
-    {K : BigFppfOver B S hS} (e : (BigFppfOver.toScheme B S hS).obj K ≅ Spec (.of k))
+    {K : BigFppfOver B S hS} (e : (BigFppfOver.toScheme B S hS).obj K ≅ AlgebraicGeometry.Spec (.of k))
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (g : X ⟶ yoneda.obj K) (hlft : IsLocallyOfFiniteType B S hS g)
     (hdim : dimension B S hS X hX ≤ 0) :
@@ -209,3 +211,4 @@ theorem isRepresentable_of_dimension_le_zero_to_field {k : Type u} [Field k]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

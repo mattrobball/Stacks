@@ -193,12 +193,12 @@ theorem isIso_derivedMap_comp_right (H : ModuleCat.{u} A ⥤ ModuleCat.{u} A) (g
 /-- A morphism of monomorphisms which is an isomorphism on the cokernels induces isomorphisms on
 the derived functors of `H` applied to the cokernel. -/
 theorem isIso_derivedMap_comp_cokernelFunctor (H : ModuleCat.{u} A ⥤ ModuleCat.{u} A)
-    [Mono X.hom] [Mono Y.hom] (g : X ⟶ Y) [IsIso (cokernelFunctor.map g)]
+    [Mono X.hom] [Mono Y.hom] (g : X ⟶ Y) [IsIso (CategoryTheory.ComposableArrows.cokernelFunctor.map g)]
     (P : SimplicialProjectiveResolution X) (Q : SimplicialProjectiveResolution Y) (j : ℕ) :
-    IsIso (SimplicialProjectiveResolution.derivedMap (cokernelFunctor ⋙ H) g P Q j) := by
+    IsIso (SimplicialProjectiveResolution.derivedMap (CategoryTheory.ComposableArrows.cokernelFunctor ⋙ H) g P Q j) := by
   rw [derivedMap_comp_functor _ H g P Q P.cokernelResolution.projective
     P.cokernelResolution.quasiIso Q.cokernelResolution.projective Q.cokernelResolution.quasiIso]
-  exact isIso_derivedMap H (cokernelFunctor.map g) _ _ j
+  exact isIso_derivedMap H (CategoryTheory.ComposableArrows.cokernelFunctor.map g) _ _ j
 
 /-- **(i) for `Λⁿ ∘ left`.** A morphism of arrows which is an isomorphism on the sources induces
 isomorphisms on `Lⱼ(Λⁿ ∘ left)`. -/
@@ -217,8 +217,8 @@ theorem isIso_derivedMap_tensor_left (g : X ⟶ Y) [IsIso (g.app 0)]
 /-- If `X₀ → X₁` is an isomorphism, `H(X₀) → H(X₁)` induces isomorphisms on derived functors. -/
 theorem isIso_derivedHomologyMap_whiskerRight_evaluationHom (H : ModuleCat.{u} A ⥤ ModuleCat.{u} A)
     [IsIso X.hom] (P : SimplicialProjectiveResolution X) (j : ℕ) :
-    IsIso (derivedHomologyMap (Functor.whiskerRight evaluationHom H) P j) := by
-  rw [derivedHomologyMap_whiskerRight evaluationHom H P P.leftResolution.projective
+    IsIso (derivedHomologyMap (Functor.whiskerRight CategoryTheory.ComposableArrows.evaluationHom H) P j) := by
+  rw [derivedHomologyMap_whiskerRight CategoryTheory.ComposableArrows.evaluationHom H P P.leftResolution.projective
     P.leftResolution.quasiIso P.rightResolution.projective P.rightResolution.quasiIso]
   exact isIso_derivedMap H X.hom _ _ j
 
@@ -253,7 +253,7 @@ theorem isIso_derivedMap_tensor_right (g : X ⟶ Y) [IsIso (g.app 1)]
 /-- **(i) for `Λⁿ ∘ coker`.** A morphism of monomorphisms which is an isomorphism on the cokernels
 induces isomorphisms on `Lⱼ(Λⁿ ∘ coker)`. -/
 theorem isIso_derivedMap_exteriorPower_coker (n : ℕ) [Mono X.hom] [Mono Y.hom] (g : X ⟶ Y)
-    [IsIso (cokernelFunctor.map g)] (P : SimplicialProjectiveResolution X)
+    [IsIso (CategoryTheory.ComposableArrows.cokernelFunctor.map g)] (P : SimplicialProjectiveResolution X)
     (Q : SimplicialProjectiveResolution Y) (j : ℕ) :
     IsIso (SimplicialProjectiveResolution.derivedMap ((exteriorPower n coker).obj A) g P Q j) :=
   isIso_derivedMap_comp_cokernelFunctor (ModuleCat.exteriorPower.functor A n) g P Q j
@@ -261,7 +261,7 @@ theorem isIso_derivedMap_exteriorPower_coker (n : ℕ) [Mono X.hom] [Mono Y.hom]
 /-- **(i) for `T ∘ coker`.** A morphism of monomorphisms which is an isomorphism on the cokernels
 induces isomorphisms on `Lⱼ(T ∘ coker)`. -/
 theorem isIso_derivedMap_tensor_coker [Mono X.hom] [Mono Y.hom] (g : X ⟶ Y)
-    [IsIso (cokernelFunctor.map g)] (P : SimplicialProjectiveResolution X)
+    [IsIso (CategoryTheory.ComposableArrows.cokernelFunctor.map g)] (P : SimplicialProjectiveResolution X)
     (Q : SimplicialProjectiveResolution Y) (j : ℕ) :
     IsIso (SimplicialProjectiveResolution.derivedMap ((tensor coker coker).obj A) g P Q j) :=
   isIso_derivedMap_comp_cokernelFunctor (ModuleCat.tensorSquareFunctor A) g P Q j
@@ -270,9 +270,9 @@ theorem isIso_derivedMap_tensor_coker [Mono X.hom] [Mono Y.hom] (g : X ⟶ Y)
 theorem isIso_derivedHomologyMap_whiskerRight_cokernelFunctorπ
     (H : ModuleCat.{u} A ⥤ ModuleCat.{u} A) (hX : IsZero X.left)
     (P : SimplicialProjectiveResolution X) (j : ℕ) :
-    IsIso (derivedHomologyMap (Functor.whiskerRight cokernelFunctorπ H) P j) := by
+    IsIso (derivedHomologyMap (Functor.whiskerRight CategoryTheory.ComposableArrows.cokernelFunctorπ H) P j) := by
   have : Mono X.hom := ⟨fun g h _ ↦ hX.eq_of_tgt g h⟩
-  rw [derivedHomologyMap_whiskerRight cokernelFunctorπ H P P.rightResolution.projective
+  rw [derivedHomologyMap_whiskerRight CategoryTheory.ComposableArrows.cokernelFunctorπ H P P.rightResolution.projective
     P.rightResolution.quasiIso P.cokernelResolution.projective P.cokernelResolution.quasiIso]
   have : IsIso (cokernel.π X.hom) := cokernel.π_of_zero (hX.eq_of_src _ _)
   exact isIso_derivedMap H (cokernel.π X.hom) _ _ j
@@ -493,7 +493,7 @@ instance [IsNoetherianRing A] : PreservesFiniteColimits (fgArrowInclusion A) :=
 /-- The inclusion of arrows of finitely generated modules preserves projective objects. -/
 instance [IsNoetherianRing A] : (fgArrowInclusion A).PreservesProjectiveObjects := by
   refine ⟨fun {P} hP ↦ ?_⟩
-  obtain ⟨h₀, h₁, h₂⟩ := (projective_iff P).1 hP
+  obtain ⟨h₀, h₁, h₂⟩ := (CategoryTheory.ComposableArrows.projective_iff P).1 hP
   have : Mono ((fgArrowInclusion A).obj P).hom :=
     (forget₂ (FGModuleCat.{u} A) (ModuleCat.{u} A)).map_mono P.hom
   have : Projective ((fgArrowInclusion A).obj P).left :=
@@ -501,7 +501,7 @@ instance [IsNoetherianRing A] : (fgArrowInclusion A).PreservesProjectiveObjects 
   have : Projective (Limits.cokernel ((fgArrowInclusion A).obj P).hom) :=
     Projective.of_iso (PreservesCokernel.iso (forget₂ (FGModuleCat.{u} A) (ModuleCat.{u} A)) P.hom)
       ((forget₂ (FGModuleCat.{u} A) (ModuleCat.{u} A)).projective_obj _)
-  exact projective_of_mono _
+  exact CategoryTheory.ComposableArrows.projective_of_mono _
 
 /-- **Finite resolutions.** Over a Noetherian ring, an arrow of finitely generated modules has a
 simplicial projective resolution whose terms are arrows of finitely generated modules. -/

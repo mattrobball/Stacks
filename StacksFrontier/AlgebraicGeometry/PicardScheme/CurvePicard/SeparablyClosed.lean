@@ -33,16 +33,16 @@ universe u
 
 namespace Stacks.PicardFunctor
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
 
 /-- **The conclusion of [Stacks, Tag 0B9Y] for a smooth projective curve over a separably closed
 field**, in the form the representability argument consumes. -/
-theorem twistToNormalized_of_isSepClosed [IsSepClosed k] [IsCurve k (B.inclusion.map f)]
-    [Smooth (B.inclusion.map f)] (hproj : IsProjective (B.inclusion.map f)) :
+theorem twistToNormalized_of_isSepClosed [IsSepClosed k] [AlgebraicGeometry.IsCurve k (B.inclusion.map f)]
+    [Smooth (B.inclusion.map f)] (hproj : AlgebraicGeometry.IsProjective (B.inclusion.map f)) :
     TwistToNormalized B hX hk f :=
   fun K _ _ _ f' p hp L _ =>
-    exists_invertible_baseChangeTwist_finrank_eq_one_of_isSepClosed k K (B.inclusion.map f) f' p
+    AlgebraicGeometry.exists_invertible_baseChangeTwist_finrank_eq_one_of_isSepClosed k K (B.inclusion.map f) f' p
       hp hproj L
 
 end Stacks.PicardFunctor

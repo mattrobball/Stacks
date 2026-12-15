@@ -98,9 +98,10 @@ the comparison lemma [Stacks, Tag 00XK] that cover-density feeds is Mathlib's.
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -334,3 +335,4 @@ end Restriction
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

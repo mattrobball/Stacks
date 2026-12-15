@@ -47,11 +47,12 @@ produces a point of `R` at a given `A`, which is what a lifting argument needs.
   `StacksFrontier.Deformation.Smooth.CompleteLocalAlgebra`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w
 
@@ -233,3 +234,4 @@ public theorem nonempty_subsingleton_hom_of_hasBaseTruncations
 end Deformation
 
 end
+end Stacks

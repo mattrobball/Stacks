@@ -49,13 +49,15 @@ makes sense on a locally Noetherian scheme, exactly as in [Stacks, Tag 0FDL].
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Topology
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.ParityEulerClass
+open scoped _root_.AlgebraicGeometry
 
-open ProperPushforwardKZero (ExactHexagon)
+open _root_.Stacks.AlgebraicGeometry.ProperPushforwardKZero (ExactHexagon)
 
 /-! ### Exact hexagons from long exact sequences indexed by `ℤ` -/
 
@@ -168,7 +170,7 @@ end FiniteSupport
 
 section Support
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- A point outside the support of a module has zero stalk. -/
 theorem isZero_stalk_of_notMem_supp (M : X.Modules) (x : X) (hx : x ∉ SheafOfModules.supp M) :
@@ -189,27 +191,27 @@ theorem notMem_supp_of_isZero_stalk (M : X.Modules) (x : X)
 /-- **A module vanishes on an open disjoint from its support.** -/
 theorem isZero_restrict_of_disjoint (M : X.Modules) (V : X.Opens)
     (h : Disjoint (SheafOfModules.supp M) (V : Set X)) :
-    IsZero ((Scheme.Modules.restrictFunctor V.ι).obj M) := by
+    IsZero ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj M) := by
   refine isZero_of_forall_isZero_stalk _ fun y => ?_
-  refine IsZero.of_iso ?_ ((Scheme.Modules.restrictStalkNatIso V.ι y).app M)
+  refine IsZero.of_iso ?_ ((AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso V.ι y).app M)
   exact isZero_stalk_of_notMem_supp M _ fun hm => Set.disjoint_left.1 h hm y.property
 
 /-- **The support of a module vanishing on an open is disjoint from it.** -/
 theorem disjoint_of_isZero_restrict (M : X.Modules) (V : X.Opens)
-    (h : IsZero ((Scheme.Modules.restrictFunctor V.ι).obj M)) :
+    (h : IsZero ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj M)) :
     Disjoint (SheafOfModules.supp M) (V : Set X) := by
   refine Set.disjoint_left.2 fun x hx hxV => ?_
-  have hz : IsZero (((Scheme.Modules.restrictFunctor V.ι).obj M).presheaf.stalk ⟨x, hxV⟩) :=
+  have hz : IsZero (((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj M).presheaf.stalk ⟨x, hxV⟩) :=
     (AlgebraicGeometry.SheafOfModules.isZero_stalkFunctor_obj_iff _ _ _).1
       ((AlgebraicGeometry.SheafOfModules.isZero_iff_forall_isZero_stalkFunctor_obj _ _).1 h _)
   exact notMem_supp_of_isZero_stalk M x
-    (IsZero.of_iso hz ((Scheme.Modules.restrictStalkNatIso V.ι ⟨x, hxV⟩).app M).symm) hx
+    (IsZero.of_iso hz ((AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso V.ι ⟨x, hxV⟩).app M).symm) hx
 
 /-- **A direct sum of coherent modules with locally finite supports is coherent.** -/
 theorem isCoherent_sigma_of_locallyFinite {ι : Type*} (A : ι → X.Modules) [HasCoproduct A]
-    [∀ V : X.Opens, HasCoproduct fun i => (Scheme.Modules.restrictFunctor V.ι).obj (A i)]
-    (hA : ∀ i, (A i).IsCoherent) (hlf : LocallyFinite fun i => SheafOfModules.supp (A i)) :
-    (∐ A).IsCoherent := by
+    [∀ V : X.Opens, HasCoproduct fun i => (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj (A i)]
+    (hA : ∀ i, (Root.SheafOfModules.IsCoherent (A i))) (hlf : LocallyFinite fun i => SheafOfModules.supp (A i)) :
+    Root.SheafOfModules.IsCoherent (∐ A : X.Modules) := by
   classical
   have hloc : ∀ x : X, ∃ V : X.Opens, x ∈ V ∧
       {i | (SheafOfModules.supp (A i) ∩ (V : Set X)).Nonempty}.Finite := by
@@ -220,7 +222,7 @@ theorem isCoherent_sigma_of_locallyFinite {ι : Type*} (A : ι → X.Modules) [H
   choose V hxV hfin using hloc
   refine Modules.isCoherent_of_restrict (∐ A) V
     (eq_top_iff.2 fun x _ => TopologicalSpace.Opens.mem_iSup.2 ⟨x, hxV x⟩) fun x => ?_
-  let R := Scheme.Modules.restrictFunctor (V x).ι
+  let R := AlgebraicGeometry.Scheme.Modules.restrictFunctor (V x).ι
   let S : Set ι := {i | (SheafOfModules.supp (A i) ∩ (V x : Set X)).Nonempty}
   have : Finite S := (hfin x).to_subtype
   have hiso : R.obj (∐ A) ≅ ∐ fun i => R.obj (A i) :=
@@ -229,12 +231,12 @@ theorem isCoherent_sigma_of_locallyFinite {ι : Type*} (A : ι → X.Modules) [H
   have hz : ∀ i, i ∉ S → IsZero (R.obj (A i)) := fun i hi =>
     isZero_restrict_of_disjoint (A i) (V x)
       (Set.disjoint_iff_inter_eq_empty.2 (Set.not_nonempty_iff_eq_empty.1 hi))
-  have hfinCoh : (∐ fun i : S => R.obj (A i)).IsCoherent :=
+  have hfinCoh : (Root.SheafOfModules.IsCoherent (∐ fun i : S => R.obj (A i))) :=
     CoherentAbelian.isCoherent_of_stacksIsCoherent
       (Stacks.SheafOfModules.isCoherent_sigma _ fun j =>
         CoherentAbelian.stacksIsCoherent_of_isCoherent
           (Modules.isCoherent_restrict (hM := hA j.val) (A j.val) _))
-  exact ObjectProperty.prop_of_iso (P := fun M => SheafOfModules.IsCoherent M)
+  exact ObjectProperty.prop_of_iso (P := fun M => Root.SheafOfModules.IsCoherent M)
     ((sigmaSubtypeIsoOfIsZero (fun i => R.obj (A i)) S hz).trans hiso.symm) hfinCoh
 
 end Support
@@ -245,13 +247,13 @@ section Euler
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- An object of `D(𝒪_X)` has *locally bounded coherent cohomology* when every cohomology sheaf
 is coherent and the supports of the cohomology sheaves form a locally finite family. On a
 quasi-compact scheme this says that the object lies in `D^b_Coh(𝒪_X)`. -/
 def IsLocallyBoundedCoherent (K : DerivedCategory X.Modules) : Prop :=
-  (∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsCoherent) ∧
+  (∀ n : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules n).obj K))) ∧
     LocallyFinite fun n : ℤ =>
       SheafOfModules.supp ((DerivedCategory.homologyFunctor X.Modules n).obj K)
 
@@ -262,7 +264,7 @@ def paritySum (K : DerivedCategory X.Modules) (r : ℤ) : X.Modules :=
 
 /-- The parity sums of an object with locally bounded coherent cohomology are coherent. -/
 theorem isCoherent_paritySum {K : DerivedCategory X.Modules} (hK : IsLocallyBoundedCoherent K)
-    (r : ℤ) : (paritySum K r).IsCoherent :=
+    (r : ℤ) : (Root.SheafOfModules.IsCoherent (paritySum K r)) :=
   isCoherent_sigma_of_locallyFinite _ (fun _ => hK.1 _)
     (hK.2.comp_injective fun a b h => by simpa using h)
 
@@ -289,7 +291,7 @@ theorem parityEulerClass_eq {K : DerivedCategory X.Modules} (hK : IsLocallyBound
 theorem IsLocallyBoundedCoherent.of_iso {K L : DerivedCategory X.Modules} (e : K ≅ L)
     (hK : IsLocallyBoundedCoherent K) : IsLocallyBoundedCoherent L := by
   refine ⟨fun n => ?_, ?_⟩
-  · exact ObjectProperty.prop_of_iso (P := fun M => SheafOfModules.IsCoherent M)
+  · exact ObjectProperty.prop_of_iso (P := fun M => Root.SheafOfModules.IsCoherent M)
       ((DerivedCategory.homologyFunctor X.Modules n).mapIso e) (hK.1 n)
   · convert hK.2 using 2 with n
     exact (SheafOfModules.supp_eq_of_iso
@@ -311,7 +313,7 @@ theorem parityEulerClass_congr {K L : DerivedCategory X.Modules} (e : K ≅ L) :
 /-- **The parity Euler class is additive along distinguished triangles** of objects with locally
 bounded coherent cohomology: `χ(K₂) = χ(K₁) + χ(K₃)` for a distinguished triangle
 `K₁ ⟶ K₂ ⟶ K₃ ⟶ K₁[1]`. -/
-theorem parityEulerClass_obj₂ [IsLocallyNoetherian X] (T : Triangle (DerivedCategory X.Modules))
+theorem parityEulerClass_obj₂ [AlgebraicGeometry.IsLocallyNoetherian X] (T : Triangle (DerivedCategory X.Modules))
     (hT : T ∈ distTriang _) (h₁ : IsLocallyBoundedCoherent T.obj₁)
     (h₂ : IsLocallyBoundedCoherent T.obj₂) (h₃ : IsLocallyBoundedCoherent T.obj₃) :
     parityEulerClass T.obj₂ = parityEulerClass T.obj₁ + parityEulerClass T.obj₃ := by
@@ -349,3 +351,4 @@ theorem parityEulerClass_obj₂ [IsLocallyNoetherian X] (T : Triangle (DerivedCa
 end Euler
 
 end AlgebraicGeometry.ParityEulerClass
+end Stacks

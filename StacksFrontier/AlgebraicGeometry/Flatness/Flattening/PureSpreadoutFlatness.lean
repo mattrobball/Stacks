@@ -36,11 +36,13 @@ in a pure spreadout, so that universe is left free.
 * [Stacks Project, Tag 0AT7](https://stacks.math.columbia.edu/tag/0AT7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u₁ u₂ u₃ u₄ u₅
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace PureSpreadout
 
@@ -101,3 +103,4 @@ theorem FinitelyPresentedLocalizedModuleSituation.exists_fg_ideal_flat_localQuot
 end AlgebraicGeometry
 
 end
+end Stacks

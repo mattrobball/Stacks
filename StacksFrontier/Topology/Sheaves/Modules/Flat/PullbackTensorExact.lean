@@ -91,7 +91,7 @@ does not cross them.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open scoped TensorProduct
 
 universe u
@@ -348,7 +348,7 @@ noncomputable instance additive_pullbackTensorFunctor :
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).flip.obj F).Additive from
     @Functor.instAdditiveComp _ _ _ _ _ _ (modulePullback f) (modulePullback_additive f) _ _ _
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).flip.obj F)
-      (Functor.flip_obj_additive
+      (CategoryTheory.Functor.flip_obj_additive
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf) F)
 
 /-- `G ↦ f^*G ⊗_{𝒪_X} F` preserves zero morphisms, being additive. -/

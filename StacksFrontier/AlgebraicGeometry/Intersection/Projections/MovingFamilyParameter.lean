@@ -51,9 +51,10 @@ under `Module.evalEquiv`, makes them proportional.
 * [Stacks Project, Tag 0B2U](https://stacks.math.columbia.edu/tag/0B2U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -149,3 +150,4 @@ public theorem representsParameterPoint_lineEnd [IsAlgClosed k]
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

@@ -44,15 +44,17 @@ where the three are combined into `AlgebraicGeometry.Space.isProper_of_isColimit
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] AlgebraicGeometry.BigFppfOver.hasSheafify_type
 
@@ -71,25 +73,25 @@ theorem isQuasiCompact_of_isColimit_cofan {I : Type v} [Finite I] [Small.{u} I]
     ⟨Y, hY.isSheaf⟩ := ObjectProperty.homMk g
   let fs : P ⟶ (⟨Y, hY.isSheaf⟩ : Sheaf (BigFppfOver.topology B S hS) (Type u)) :=
     ObjectProperty.homMk f
-  let t : pullback gs fs ⟶ P := pullback.snd gs fs
+  let t : Limits.pullback gs fs ⟶ P := pullback.snd gs fs
   have hsq : IsPullback (pullback.fst gs fs).hom t.hom g f :=
     isPullback_hom_of_sheaf (IsPullback.of_hasPullback gs fs)
-  have eA : pullback g f ≅ (pullback gs fs).obj :=
+  have eA : Limits.pullback g f ≅ (Limits.pullback gs fs).obj :=
     (IsPullback.of_hasPullback g f).isoIsPullback _ _ hsq
   have hpaste : ∀ i, IsPullback ((pullback.snd (ι i) t).hom ≫ (pullback.fst gs fs).hom)
       (pullback.fst (ι i) t).hom g ((ι i).hom ≫ f) := fun i =>
     (isPullback_hom_of_sheaf (IsPullback.of_hasPullback (ι i) t)).flip.paste_horiz hsq
-  have eP : ∀ i, pullback g ((ι i).hom ≫ f) ≅ (pullback (ι i) t).obj := fun i =>
+  have eP : ∀ i, Limits.pullback g ((ι i).hom ≫ f) ≅ (Limits.pullback (ι i) t).obj := fun i =>
     (IsPullback.of_hasPullback g ((ι i).hom ≫ f)).isoIsPullback _ _ (hpaste i)
-  have hialg : ∀ i, IsAlgebraicSpace B S hS (pullback (ι i) t).obj := fun i =>
+  have hialg : ∀ i, IsAlgebraicSpace B S hS (Limits.pullback (ι i) t).obj := fun i =>
     (isAlgebraicSpace_pullback B S hS g ((ι i).hom ≫ f) hZ (hF i) hY).of_iso (eP i)
-  have hqci : ∀ i, IsQuasiCompactSpace B S hS (pullback (ι i) t).obj := fun i =>
+  have hqci : ∀ i, IsQuasiCompactSpace B S hS (Limits.pullback (ι i) t).obj := fun i =>
     IsQuasiCompactSpace.of_iso B S hS (hf i Z hZ hZqc g) (eP i)
-  have hcofan : IsColimit (Cofan.mk (pullback gs fs) fun i ↦ pullback.snd (ι i) t) :=
+  have hcofan : IsColimit (Cofan.mk (Limits.pullback gs fs) fun i ↦ pullback.snd (ι i) t) :=
     isColimitCofanMkPullback B S hS ι hP t
   exact IsQuasiCompactSpace.of_iso B S hS
-    (isQuasiCompactSpace_finiteCoproduct B S hS (fun i ↦ (pullback (ι i) t).obj) hialg hqci
-      (pullback gs fs) (fun i ↦ pullback.snd (ι i) t) hcofan) eA.symm
+    (isQuasiCompactSpace_finiteCoproduct B S hS (fun i ↦ (Limits.pullback (ι i) t).obj) hialg hqci
+      (Limits.pullback gs fs) (fun i ↦ pullback.snd (ι i) t) hcofan) eA.symm
 
 /-- **A morphism out of a finite coproduct of algebraic spaces over `S` is of finite type as
 soon as its restrictions to the summands are.** The locally-of-finite-type clause is
@@ -110,3 +112,4 @@ theorem isFiniteType_of_isColimit_cofan {I : Type v} [Finite I] [Small.{u} I]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

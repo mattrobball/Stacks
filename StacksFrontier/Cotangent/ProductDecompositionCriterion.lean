@@ -60,13 +60,15 @@ without any statement about the complex being a zero object.
 * [Stacks Project, Tag 08SC](https://stacks.math.columbia.edu/tag/08SC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology Opposite
 
 universe u v
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {D E : Type*} [Category D] [Category E] [Preadditive D] [Preadditive E]
   (F : D ⥤ E) [F.Additive] {X Y : D} [HasBinaryBiproduct X Y]
@@ -96,6 +98,7 @@ theorem isIso_map_biprod_snd (hX : F.map (biprod.fst : X ⊞ Y ⟶ X) = 0) :
 end CategoryTheory.Functor
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B C : CommAlgCat.{max u v} A)
 
@@ -109,7 +112,7 @@ theorem isIso_extendScalars_biprod_fst :
           (ComplexShape.up ℤ)).obj (cotangentComplex.{u, v} A B)) (Y :=
         ((ModuleCat.restrictScalars (productSndSquare.{u, v} A B C).map).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj (cotangentComplex.{u, v} A C)))) :=
-  Functor.isIso_map_biprod_fst _
+  CategoryTheory.Functor.isIso_map_biprod_fst _
     (HomologicalComplex.hom_ext _ _ fun n =>
       (ModuleCat.isZero_extendScalars_fst_restrictScalars_snd
         ((cotangentComplex.{u, v} A C).X n)).eq_of_tgt _ _)
@@ -122,7 +125,7 @@ theorem isIso_extendScalars_biprod_snd :
           (ComplexShape.up ℤ)).obj (cotangentComplex.{u, v} A B)) (Y :=
         ((ModuleCat.restrictScalars (productSndSquare.{u, v} A B C).map).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj (cotangentComplex.{u, v} A C)))) :=
-  Functor.isIso_map_biprod_snd _
+  CategoryTheory.Functor.isIso_map_biprod_snd _
     (HomologicalComplex.hom_ext _ _ fun n =>
       (ModuleCat.isZero_extendScalars_snd_restrictScalars_fst
         ((cotangentComplex.{u, v} A B).X n)).eq_of_tgt _ _)
@@ -200,3 +203,4 @@ theorem quasiIso_cotangentComplexProductMap_of_components_counit
 end CommAlgCat
 
 end
+end Stacks

@@ -36,31 +36,33 @@ object; on prime spectra the map induced by `Spec(φ)` is `PrimeSpectrum.comap �
 * [Stacks Project, Tag 0AF7](https://stacks.math.columbia.edu/tag/0AF7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The morphism `Spec R ⟶ Spec A` induced by `φ : A →+* R`, as a morphism of the big fppf
 site of `S` from `Spec R`, structured through `Spec A`, to `Spec A`. -/
 def affineOverMap {A R : Type u} [CommRing A] [CommRing R] (φ : A →+* R)
-    (hA : B.Contains (Spec (.of A))) (hR : B.Contains (Spec (.of R)))
-    (s : Spec (.of A) ⟶ S) :
-    affineOver B S hS hR (Spec.map (CommRingCat.ofHom φ) ≫ s) ⟶ affineOver B S hS hA s :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom φ))) rfl
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (s : AlgebraicGeometry.Spec (.of A) ⟶ S) :
+    affineOver B S hS hR (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ s) ⟶ affineOver B S hS hA s :=
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))) rfl
 
 /-- The inverse image of `V(I) ⊆ |Spec A|` along `Spec R ⟶ Spec A` is `V(IR)`. -/
 theorem preimage_zeroLocusPoints {A R : Type u} [CommRing A] [CommRing R] (φ : A →+* R)
-    (hA : B.Contains (Spec (.of A))) (hR : B.Contains (Spec (.of R)))
-    (s : Spec (.of A) ⟶ S) (I : Ideal A) :
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (s : AlgebraicGeometry.Spec (.of A) ⟶ S) (I : Ideal A) :
     Space.pointsMap B S hS _ (yoneda.map (affineOverMap φ hA hR s)) ⁻¹'
         zeroLocusPoints B S hS hA s I =
-      zeroLocusPoints B S hS hR (Spec.map (CommRingCat.ofHom φ) ≫ s) (I.map φ) := by
+      zeroLocusPoints B S hS hR (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ s) (I.map φ) := by
   ext x
   rw [zeroLocusPoints_eq_preimage_pointsToScheme, zeroLocusPoints_eq_preimage_pointsToScheme]
   have h : (Space.pointsToScheme B S hS (affineOver B S hS hA s)
@@ -76,3 +78,4 @@ theorem preimage_zeroLocusPoints {A R : Type u} [CommRing A] [CommRing R] (φ : 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

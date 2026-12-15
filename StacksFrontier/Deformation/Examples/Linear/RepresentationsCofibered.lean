@@ -36,7 +36,8 @@ extension of scalars again produces an object of the representation category.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace Deformation.Examples.FiniteProjectiveRepresentation
 
@@ -172,7 +173,7 @@ public theorem projection_isCofiberedInGroupoids :
       (projection (Λ := Λ) (k := k) (Γ := Γ) :
         FiniteProjectiveRepresentation.{u, v, w, max v m} Λ k Γ ⥤
           ArtinianLocalAlgCat.{u, v, w} Λ k) := by
-  change Functor.IsFiberedInGroupoids
+  change CategoryTheory.Functor.IsFiberedInGroupoids
     (projection (Λ := Λ) (k := k) (Γ := Γ) :
       FiniteProjectiveRepresentation.{u, v, w, max v m} Λ k Γ ⥤
         ArtinianLocalAlgCat.{u, v, w} Λ k).op
@@ -213,3 +214,4 @@ public theorem projection_isCofiberedInGroupoids :
       simpa using congrArg Quiver.Hom.op (huniq χ'.unop hprops)
 
 end Deformation.Examples.FiniteProjectiveRepresentation
+end Stacks

@@ -37,15 +37,17 @@ kernel pair. No relative product over `Y` other than those of the condition is u
 * [Stacks Project, Tag 0AIS](https://stacks.math.columbia.edu/tag/0AIS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The set-theoretic condition of Stacks 0AIS passes to the source of a morphism
 representable by algebraic spaces.** Let `f : X ⟶ Y` be a morphism of fppf sheaves over `S`
@@ -79,7 +81,7 @@ theorem satisfiesSetTheoreticCondition_source_of_isRepresentableByAlgebraicSpace
   have hp' : Epi p' := by
     dsimp only [p']
     infer_instance
-  let q' : L.obj R ⟶ pullback p' p' :=
+  let q' : L.obj R ⟶ Limits.pullback p' p' :=
     eR'.inv ≫ q ≫ pullback.map p p p' p' eU'.hom eU'.hom (𝟙 Y)
       (by simp [p']) (by simp [p'])
   have hq' : Epi q' := by
@@ -98,7 +100,7 @@ theorem satisfiesSetTheoreticCondition_source_of_isRepresentableByAlgebraicSpace
     · rw [Iso.refl_hom, Category.comp_id]
       exact (Iso.hom_inv_id_assoc (gl.app U) p'.hom).symm
     · simp
-  have hPalg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback p' f).obj :=
+  have hPalg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback p' f).obj :=
     Space.isAlgebraicSpaceULift_of_iso B S hS
       (hpre'.isoIsPullback _ _ (IsPullback.of_hasPullback ξ f.hom)).symm (hf U ξ)
   -- its atlas `α`, a representable surjection out of an object of the site
@@ -117,7 +119,7 @@ theorem satisfiesSetTheoreticCondition_source_of_isRepresentableByAlgebraicSpace
   have hout : IsPullback (pullback.fst π a ≫ pullback.fst p' f) (pullback.snd π a) p' (s ≫ p') := by
     rw [← has]
     exact sqA.paste_horiz sqP
-  let w : pullback π a ⟶ pullback p' p' :=
+  let w : Limits.pullback π a ⟶ Limits.pullback p' p' :=
     pullback.lift (pullback.fst π a ≫ pullback.fst p' f) (pullback.snd π a ≫ s) (by
       simpa only [Category.assoc] using hout.w)
   have hw : IsPullback w (pullback.snd π a) (pullback.snd p' p') s := by
@@ -129,11 +131,11 @@ theorem satisfiesSetTheoreticCondition_source_of_isRepresentableByAlgebraicSpace
   rw [hg] at sq₁
   have h1 : fst₁ ≫ q' ≫ pullback.snd p' p' = L.map snd₁ ≫ s := by
     simpa only [Category.assoc] using sq₁.w
-  let l₁ : L.obj R₁ ⟶ pullback p' f :=
+  let l₁ : L.obj R₁ ⟶ Limits.pullback p' f :=
     sqP.lift (fst₁ ≫ q' ≫ pullback.fst p' p') (L.map snd₁ ≫ a) (by
       simp only [Category.assoc, pullback.condition (f := p') (g := p')]
       rw [reassoc_of% h1, has])
-  let e₁ : L.obj R₁ ⟶ pullback π a := pullback.lift l₁ (L.map snd₁) (sqP.lift_snd _ _ _)
+  let e₁ : L.obj R₁ ⟶ Limits.pullback π a := pullback.lift l₁ (L.map snd₁) (sqP.lift_snd _ _ _)
   have he₁ : IsPullback fst₁ e₁ q' w := by
     refine IsPullback.of_bot ?_ ?_ hw
     · simpa only [e₁, pullback.lift_snd] using sq₁
@@ -143,7 +145,7 @@ theorem satisfiesSetTheoreticCondition_source_of_isRepresentableByAlgebraicSpace
       · simp only [e₁, w, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc, h1]
   have he₁epi : Epi e₁ := epi_of_isPullback he₁ hq'
   -- the kernel pair of `a` is `h_{U'} ×_P (P ×_X h_{U'})`
-  let k : pullback a a ⟶ pullback π a :=
+  let k : Limits.pullback a a ⟶ Limits.pullback π a :=
     pullback.lift (pullback.snd a a ≫ α) (pullback.fst a a) (by
       rw [Category.assoc]
       exact pullback.condition.symm)
@@ -153,7 +155,7 @@ theorem satisfiesSetTheoreticCondition_source_of_isRepresentableByAlgebraicSpace
     rw [hks]
     exact IsPullback.of_hasPullback a a
   obtain ⟨R'', snd'', fst'', sq''⟩ := hαrep (e₁ ≫ pullback.fst π a)
-  let g'' : L.obj R'' ⟶ pullback a a := hK.lift (L.map snd'' ≫ e₁) fst'' (by
+  let g'' : L.obj R'' ⟶ Limits.pullback a a := hK.lift (L.map snd'' ≫ e₁) fst'' (by
     rw [Category.assoc]
     exact sq''.w.symm)
   have hg'' : IsPullback (L.map snd'') g'' e₁ k := by
@@ -170,3 +172,4 @@ theorem satisfiesSetTheoreticCondition_source_of_isRepresentableByAlgebraicSpace
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -65,7 +65,7 @@ target of `Stacks.Immersion.canonicalConormalQuotientMap`. They are not definiti
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.RingedSpaceModuleAdjunction
 open TopologicalSpace
 
 universe u
@@ -97,7 +97,7 @@ def idealConormalQuotientMap :
 def idealSheafConormalDifferential :
     Stacks.ClosedImmersion.idealSheaf i.toLRSHom.toShHom ⟶
       (modulePushforward i.toLRSHom.toShHom).obj
-        ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p)) :=
+        ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)) :=
   idealConormalQuotientMap i ≫
     (modulePushforward i.toLRSHom.toShHom).map (conormalDifferential i p)
 
@@ -110,8 +110,8 @@ theorem idealSheafConormalDifferential_val_app (V : X.Opens)
     (y : (Stacks.ClosedImmersion.idealSheaf i.toLRSHom.toShHom).val.obj (op V)) :
     ((idealSheafConormalDifferential i p).val.app (op V)).hom y =
       (((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
-          (Scheme.Hom.relativeDifferentials p)).val.app (op V)).hom
-        ((Scheme.Hom.universalRelativeDerivation p).d
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).val.app (op V)).hom
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p).d
           ((Stacks.ClosedImmersion.idealSheafι i.toLRSHom.toShHom).val.app (op V) y)) :=
   conormalDifferential_canonicalConormalQuotientMap i p V y
 
@@ -121,13 +121,13 @@ composite `ℐ_i ⟶ i_* 𝒞_{Z/X} ⟶ i_* F` of `idealConormalQuotientMap i` w
 `conormalDifferential i p ≫ τ₂` sends `y` to the transpose `Ω_{X/S} ⟶ i_* F` of `τ₂` applied to
 the universal differential of `y`. -/
 theorem idealConormalQuotientMap_comp_map_conormalDifferential_comp_val_app {F : Z.Modules}
-    (τ₂ : (Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p) ⟶ F)
+    (τ₂ : (Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) ⟶ F)
     (V : X.Opens) (y : (Stacks.ClosedImmersion.idealSheaf i.toLRSHom.toShHom).val.obj (op V)) :
     ((idealConormalQuotientMap i ≫ (modulePushforward i.toLRSHom.toShHom).map
         (conormalDifferential i p ≫ τ₂)).val.app (op V)).hom y =
       (((Scheme.Modules.pullbackPushforwardAdjunction i).homEquiv _ _ τ₂).val.app
           (op V)).hom
-        ((Scheme.Hom.universalRelativeDerivation p).d
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p).d
           ((Stacks.ClosedImmersion.idealSheafι i.toLRSHom.toShHom).val.app (op V) y)) := by
   rw [Adjunction.homEquiv_unit]
   exact congrArg (fun m => (τ₂.val.app (op (i ⁻¹ᵁ V))).hom m)

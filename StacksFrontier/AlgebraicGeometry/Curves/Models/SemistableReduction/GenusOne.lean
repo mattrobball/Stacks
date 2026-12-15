@@ -54,12 +54,12 @@ with fraction field `K'`, and every minimal model `X` of `C'` over `A`, the spec
 a smooth curve of genus one or a cycle of rational curves, read in the standing situation of Tag
 0C61 attached to `X` (`Stacks.Models.regularProperModelSituation`). -/
 def HasGenusOneMinimalFibresAtMaximalIdeals {C' : Scheme.{u}} (c' : C' ⟶ Spec (.of K'))
-    [IsCurve K' c'] [Smooth c'] : Prop :=
+    [AlgebraicGeometry.IsCurve K' c'] [Smooth c'] : Prop :=
   ∀ (𝔪 : Ideal (integralClosure R K')) [𝔪.IsMaximal] (A : Type u) [CommRing A] [IsDomain A]
     [IsDiscreteValuationRing A] [Algebra (integralClosure R K') A] [IsLocalization.AtPrime A 𝔪]
     [Algebra A K'] [IsFractionRing A K'] [IsScalarTower (integralClosure R K') A K']
     (X : Scheme.{u}) (p : X ⟶ Spec (.of A))
-    (e : C' ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap A K'))))
+    (e : C' ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap A K'))))
     (hmin : IsMinimalModel c' p e),
     haveI := hmin.isProper
     haveI := hmin.isIso_globalSections
@@ -77,46 +77,46 @@ genus one or a cycle of rational curves, given the statements of [Stacks, Tags 0
 0CE6, 0C20 and 0C6U] as the premises `h0CA6`, `h0CDU`, `h0CE6`, `h0C20`, `h0C20eq` and
 `h0C6U`. -/
 theorem exists_genusOne_semistableReduction_of_statements
-    (h0CA6 : ∀ (S : RegularProperModelSituation.{u}), ¬ S.X.HasExceptionalCurveOfFirstKind →
+    (h0CA6 : ∀ (S : RegularProperModelSituation.{u}), ¬ (AlgebraicGeometry.Scheme.HasExceptionalCurveOfFirstKind S.X) →
       ∀ (n : ℕ) (e : Fin n ≃ irreducibleComponents S.specialFiber),
-        NumericalType.IsMinimal (S.associatedNumericalType n e))
-    (h0CDU : ∀ (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f]
+        AlgebraicGeometry.NumericalType.IsMinimal (S.associatedNumericalType n e))
+    (h0CDU : ∀ (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f]
       [Smooth f] [IsProper f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (n : ℕ),
-      IsUnit (n : k) → genus f = 1 →
+      IsUnit (n : k) → AlgebraicGeometry.genus f = 1 →
       ∃ (k' : Type u) (_ : Field k') (_ : Algebra k k'), FiniteDimensional k k' ∧
         Algebra.IsSeparable k k' ∧
-        (∃ x : Spec (.of k') ⟶ pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))),
+        (∃ x : Spec (.of k') ⟶ Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))),
           x ≫ pullback.snd _ _ = 𝟙 _) ∧
         Nonempty (AddSubgroup.torsionBy (Stacks.Picard.ofScheme
-          (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))))) (n : ℤ) ≃+
+          (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))))) (n : ℤ) ≃+
           (Fin 2 → ZMod n)))
     (h0CE6 : ∀ (k : Type u) [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
       (_ : topologicalKrullDim (X : Type u) ≤ 1) (ℓ : ℕ) [Fact ℓ.Prime] (_ : IsUnit (ℓ : k)),
       FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy (Stacks.Picard.ofScheme X) (ℓ : ℤ)) ∧
         Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (Stacks.Picard.ofScheme X) (ℓ : ℤ)) ≤
-          genus g + geometricGenus k g)
+          AlgebraicGeometry.genus g + AlgebraicGeometry.geometricGenus k g)
     (h0C20 : ∀ (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [IsProper (X ↘ Spec (.of k))] [IsReduced X] (_hdim : topologicalKrullDim (X : Type u) = 1)
+      [IsProper (X ↘ Spec (.of k))] [AlgebraicGeometry.IsReduced X] (_hdim : topologicalKrullDim (X : Type u) = 1)
       (ℓ : ℕ) [Fact ℓ.Prime] (_hℓ : (ℓ : k) ≠ 0),
       FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy (Stacks.Picard.ofScheme X) (ℓ : ℤ)) ∧
         Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (Stacks.Picard.ofScheme X) (ℓ : ℤ)) ≤
-          genus (X ↘ Spec (.of k)) + geometricGenus k (X ↘ Spec (.of k)))
+          AlgebraicGeometry.genus (X ↘ Spec (.of k)) + AlgebraicGeometry.geometricGenus k (X ↘ Spec (.of k)))
     (h0C20eq : ∀ (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u})
-      [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))] [IsReduced X]
+      [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))] [AlgebraicGeometry.IsReduced X]
       (_hdim : topologicalKrullDim (X : Type u) = 1) (ℓ : ℕ) [Fact ℓ.Prime] (_hℓ : (ℓ : k) ≠ 0),
       FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy (Stacks.Picard.ofScheme X) (ℓ : ℤ)) ∧
         (Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (Stacks.Picard.ofScheme X) (ℓ : ℤ)) =
-            genus (X ↘ Spec (.of k)) + geometricGenus k (X ↘ Spec (.of k)) ↔
+            AlgebraicGeometry.genus (X ↘ Spec (.of k)) + AlgebraicGeometry.geometricGenus k (X ↘ Spec (.of k)) ↔
           ∀ x : X, ¬ IsRegularLocalRing (X.presheaf.stalk x) →
             Stacks.Curves.IsMulticrossSingularity k X x))
     (h0C6U : ∀ (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsProper f]
-      [IsCurve k f] [Smooth f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)],
-      genus f = 0 → (∃ x, IsRationalPoint f x) →
-        Nonempty (Over.mk f ≅ Over.mk (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))))
+      [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)],
+      AlgebraicGeometry.genus f = 0 → (∃ x, AlgebraicGeometry.IsRationalPoint f x) →
+        Nonempty (Over.mk f ≅ Over.mk (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))))
     (R K : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Field K] [Algebra R K]
-    [IsFractionRing R K] {C : Scheme.{u}} (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c]
-    (hproj : IsProjective c) [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)]
-    (hg : genus c = 1) :
+    [IsFractionRing R K] {C : Scheme.{u}} (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c]
+    (hproj : AlgebraicGeometry.IsProjective c) [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)]
+    (hg : AlgebraicGeometry.genus c = 1) :
     haveI : IsProper c := hproj.isProper
     ∃ (K' : Type u) (_ : Field K') (_ : Algebra K K') (_ : Algebra R K')
       (_ : IsScalarTower R K K'), FiniteDimensional K K' ∧ Algebra.IsSeparable K K' ∧
@@ -139,13 +139,13 @@ theorem exists_genusOne_semistableReduction_of_statements
       [IsDomain A] [IsDiscreteValuationRing A] [Algebra (integralClosure R K') A]
       [IsLocalization.AtPrime A 𝔪] [Algebra A K'] [IsFractionRing A K']
       [IsScalarTower (integralClosure R K') A K'] (X : Scheme.{u}) (p : X ⟶ Spec (.of A))
-      (e : pullback c (Spec.map (CommRingCat.ofHom (algebraMap K K'))) ≅
-        pullback p (Spec.map (CommRingCat.ofHom (algebraMap A K'))))
+      (e : Limits.pullback c (Spec.map (CommRingCat.ofHom (algebraMap K K'))) ≅
+        Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap A K'))))
       (hmin : IsMinimalModel (pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap K K'))))
         p e),
       have := hmin.isProper
       have := hmin.isIso_globalSections
-      IsAtWorstNodalOfRelativeDimensionOne p ∧
+      AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne p ∧
         ((regularProperModelSituation _ hmin.curveProjective p e hmin.isModel
             hmin.regular).IsSmoothGenusOneSpecialFiber ∨
           (regularProperModelSituation _ hmin.curveProjective p e hmin.isModel
@@ -155,8 +155,8 @@ theorem exists_genusOne_semistableReduction_of_statements
     have := hmin.isIso_globalSections
     set S := regularProperModelSituation _ hmin.curveProjective p e hmin.isModel hmin.regular
       with hS
-    have hexc : ¬ S.X.HasExceptionalCurveOfFirstKind := hmin.not_hasExceptionalCurveOfFirstKind
-    have hgen : genus S.C_to_K = genus c := genus_pullback_snd_eq K K' (algebraMap K K') c
+    have hexc : ¬ (AlgebraicGeometry.Scheme.HasExceptionalCurveOfFirstKind S.X) := hmin.not_hasExceptionalCurveOfFirstKind
+    have hgen : AlgebraicGeometry.genus S.C_to_K = AlgebraicGeometry.genus c := AlgebraicGeometry.genus_pullback_snd_eq K K' (algebraMap K K') c
     have hk : (ℓ : S.k) ≠ 0 := by
       have hA : IsUnit (ℓ : A) := by
         simpa using (hℓR.map (algebraMap R (integralClosure R K'))).map
@@ -167,13 +167,13 @@ theorem exists_genusOne_semistableReduction_of_statements
     have hτ : Nonempty (AddSubgroup.torsionBy (Stacks.Picard.ofScheme S.C) (ℓ : ℤ) ≃+
         (Fin 2 → ZMod ℓ)) := ⟨τ⟩
     obtain ⟨-, -, hgX⟩ := S.exists_isRationalPoint_smoothAt_specialFiber_and_genus_eq x hx
-    have hle := genus_comp_le_of_isClosedImmersion S.k S.specialFiberToSpec
-      (S.topologicalKrullDim_specialFiber S.nonempty_specialFiber).le S.specialFiber.reductionι
-    have h1red : Module.finrank S.k (cohomologyOverField S.k
-        (S.specialFiber.reductionι ≫ S.specialFiberToSpec)
-        (SheafOfModules.unit S.specialFiber.reduction.ringCatSheaf) 1) ≤ 1 := by
-      rw [← (structureSheafCohomologyIsoCohomologyOverField S.k _ 1).toLinearEquiv.finrank_eq,
-        ← genus_eq_finrank_structureSheafCohomology]
+    have hle := AlgebraicGeometry.genus_comp_le_of_isClosedImmersion S.k S.specialFiberToSpec
+      (S.topologicalKrullDim_specialFiber S.nonempty_specialFiber).le (AlgebraicGeometry.Scheme.reductionι S.specialFiber)
+    have h1red : Module.finrank S.k (AlgebraicGeometry.cohomologyOverField S.k
+        ((AlgebraicGeometry.Scheme.reductionι S.specialFiber) ≫ S.specialFiberToSpec)
+        (SheafOfModules.unit (AlgebraicGeometry.Scheme.reduction S.specialFiber).ringCatSheaf) 1) ≤ 1 := by
+      rw [← (AlgebraicGeometry.structureSheafCohomologyIsoCohomologyOverField S.k _ 1).toLinearEquiv.finrank_eq,
+        ← AlgebraicGeometry.genus_eq_finrank_structureSheafCohomology]
       rw [hgX, hgen, hg] at hle
       exact hle
     exact S.genusOne_local h0CE6 h0C20 h0C20eq h0C6U (h0CA6 S hexc) h1red (hgen.trans hg) x hx
@@ -183,7 +183,7 @@ theorem exists_genusOne_semistableReduction_of_statements
     obtain ⟨X, p, e, hmin⟩ := exists_isMinimalModel (R := A)
       (pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap K K'))))
       (HQuasiProjectiveDimensionOne.isProjectiveMorphism_of_isProper_of_topologicalKrullDim_le_one
-        _ (IsCurve.topologicalKrullDim_eq_one (k := K')
+        _ (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := K')
           (f := pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap K K'))))).le)
       inferInstance
     have := hmin.isProper

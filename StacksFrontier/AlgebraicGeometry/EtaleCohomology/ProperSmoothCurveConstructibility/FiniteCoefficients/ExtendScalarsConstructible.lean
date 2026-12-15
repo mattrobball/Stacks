@@ -43,8 +43,8 @@ the dense subsite inclusion on the nose).
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -79,26 +79,26 @@ attribute [local instance] preservesSheafification_forget₂_moduleCat_smallEtal
   moduleCat_hasLimitsOfSize
 
 variable (Λ : Type (u + 1)) [CommRing Λ] (ℓ : ℕ) [Fact ℓ.Prime] {S : Scheme.{u}}
-  (B : BigEtaleSite.{u}) (hS : B.Contains S)
+  (B : AlgebraicGeometry.BigEtaleSite.{u}) (hS : B.Contains S)
 
 /-- **Extension of scalars commutes with the transport to the small étale site of Tag 021B.**
 Both composites are left adjoint to the same functor: restriction of scalars commutes with
 restriction of sheaves along the dense subsite inclusion on the nose. -/
 def etaleModuleToBoundedSiteExtendScalarsIso :
-    extendScalarsSheaf.{u + 1} S.smallEtaleTopology ℤ Λ (Int.castRingHom Λ) ⋙
+    CategoryTheory.extendScalarsSheaf.{u + 1} S.smallEtaleTopology ℤ Λ (Int.castRingHom Λ) ⋙
         etaleModuleToBoundedSite.{u, u + 1} Λ B hS ≅
       etaleModuleToBoundedSite.{u, 0} ℤ B hS ⋙
-        extendScalarsSheaf.{u + 1} (SmallEtale.topology B S hS) ℤ Λ (Int.castRingHom Λ) :=
-  let eΛ := SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} Λ)
-  let eℤ := SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} ℤ)
+        CategoryTheory.extendScalarsSheaf.{u + 1} (AlgebraicGeometry.SmallEtale.topology B S hS) ℤ Λ (Int.castRingHom Λ) :=
+  let eΛ := AlgebraicGeometry.SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} Λ)
+  let eℤ := AlgebraicGeometry.SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} ℤ)
   let resM := sheafCompose S.smallEtaleTopology
     (ModuleCat.restrictScalars.{u + 1} (Int.castRingHom Λ))
-  let resB := sheafCompose (SmallEtale.topology B S hS)
+  let resB := sheafCompose (AlgebraicGeometry.SmallEtale.topology B S hS)
     (ModuleCat.restrictScalars.{u + 1} (Int.castRingHom Λ))
-  let adj₁ := (extendScalarsSheafAdj.{u + 1} S.smallEtaleTopology ℤ Λ (Int.castRingHom Λ)).comp
+  let adj₁ := (CategoryTheory.extendScalarsSheafAdj.{u + 1} S.smallEtaleTopology ℤ Λ (Int.castRingHom Λ)).comp
     eΛ.symm.toAdjunction
   let adj₂ := eℤ.symm.toAdjunction.comp
-    (extendScalarsSheafAdj.{u + 1} (SmallEtale.topology B S hS) ℤ Λ (Int.castRingHom Λ))
+    (CategoryTheory.extendScalarsSheafAdj.{u + 1} (AlgebraicGeometry.SmallEtale.topology B S hS) ℤ Λ (Int.castRingHom Λ))
   -- the commutation of restriction of scalars with the transport, on the nose
   let c : eΛ.inverse ⋙ resB ≅ resM ⋙ eℤ.inverse := Iso.refl _
   let e : resB ⋙ eℤ.functor ≅ eΛ.functor ⋙ resM :=
@@ -114,56 +114,56 @@ Noetherian ring `Λ`: [Stacks, Tag 0GKB] for `ℤ → Λ`, applied to `𝒢` vie
 theorem isConstructibleEtaleModule_zmodExtendScalars [IsNoetherianRing Λ]
     (G : EtaleModules.{u, 0} (ZMod ℓ) S) (hG : IsConstructibleEtaleModule (ZMod ℓ) G) :
     IsConstructibleEtaleModule Λ (zmodExtendScalars S.smallEtaleTopology Λ ℓ G) := by
-  let B := BigEtaleSite.containing S
-  let hS := BigEtaleSite.contains_containing S
+  let B := AlgebraicGeometry.BigEtaleSite.containing S
+  let hS := AlgebraicGeometry.BigEtaleSite.contains_containing S
   let X' : B.Scheme := B.obj S hS
-  have := SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, u + 1, u + 1} B X' Λ
-  have := SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, 0, 0} B X' ℤ
+  have := AlgebraicGeometry.SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, u + 1, u + 1} B X' Λ
+  have := AlgebraicGeometry.SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, 0, 0} B X' ℤ
   have : NeZero ℓ := ⟨(Fact.out : ℓ.Prime).ne_zero⟩
-  have : HasWeakSheafify (SmallEtale.topology B X'.obj X'.property) (ModuleCat.{u + 1} Λ) :=
-    moduleSheaf_hasWeakSheafify.{u, u + 1} B _ _ Λ
+  have : HasWeakSheafify (AlgebraicGeometry.SmallEtale.topology B X'.obj X'.property) (ModuleCat.{u + 1} Λ) :=
+    AlgebraicGeometry.moduleSheaf_hasWeakSheafify.{u, u + 1} B _ _ Λ
   have : ∀ (S T : B.Scheme) (f : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{u + 1} ℤ)
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint := fun _ _ f ↦
-    SmallEtale.isRightAdjointPushforward_moduleCat.{u, 0, 0} B ℤ f
-  have : ∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint := fun _ _ f ↦
+    AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat.{u, 0, 0} B ℤ f
+  have : ∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} ℤ) := fun T V ↦
-    SmallEtale.hasWeakSheafifyOver_moduleCat.{u, 0, 0} B ℤ T V
+    AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat.{u, 0, 0} B ℤ T V
   have : ∀ (S T : B.Scheme) (f : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{u + 1} Λ)
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint := fun _ _ f ↦
-    SmallEtale.isRightAdjointPushforward_moduleCat.{u, u + 1, u + 1} B Λ f
-  have : ∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint := fun _ _ f ↦
+    AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat.{u, u + 1, u + 1} B Λ f
+  have : ∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} Λ) := fun T V ↦
-    SmallEtale.hasWeakSheafifyOver_moduleCat.{u, u + 1, u + 1} B Λ T V
+    AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat.{u, u + 1, u + 1} B Λ T V
   let GB := (etaleModuleToBoundedSite.{u, 0} (ZMod ℓ) B hS).obj G
-  have hℤ : IsConstructibleModuleSheaf B X' ℤ
+  have hℤ : AlgebraicGeometry.IsConstructibleModuleSheaf B X' ℤ
       ((etaleModuleToBoundedSite.{u, 0} ℤ B hS).obj (zmodToInt S.smallEtaleTopology ℓ G)) := by
     have : ∀ (T : B.Scheme),
-        HasWeakSheafify (SmallEtale.topology B T.obj T.property) AddCommGrpCat.{u + 1} :=
+        HasWeakSheafify (AlgebraicGeometry.SmallEtale.topology B T.obj T.property) AddCommGrpCat.{u + 1} :=
       fun _ ↦ inferInstance
-    have : ∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-        HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    have : ∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+        HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
           AddCommGrpCat.{u + 1} := fun _ _ ↦ inferInstance
     have : ∀ (S T : B.Scheme) (f : T ⟶ S),
         ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
-          AddCommGrpCat.{u + 1} (SmallEtale.topology B S.obj S.property)
-          (SmallEtale.topology B T.obj T.property)).IsRightAdjoint := fun _ _ f ↦
+          AddCommGrpCat.{u + 1} (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+          (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint := fun _ _ f ↦
       (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
         (AlgebraicGeometry.smallEtaleBaseChange B f)
         AddCommGrpCat.{u + 1} _ _).isRightAdjoint
-    have h₁ := isConstructibleAbelianSheaf_of_isConstructibleModuleSheaf_zmod.{u, 0} B ℓ X' GB hG
-    have h₂ := isConstructibleModuleSheaf_moduleCatIntEquivalence B X' _ h₁
+    have h₁ := AlgebraicGeometry.isConstructibleAbelianSheaf_of_isConstructibleModuleSheaf_zmod.{u, 0} B ℓ X' GB hG
+    have h₂ := AlgebraicGeometry.isConstructibleModuleSheaf_moduleCatIntEquivalence B X' _ h₁
     exact ObjectProperty.prop_of_iso _
-      ((sheafComposeIsoOfIso (SmallEtale.topology B S hS)
+      ((sheafComposeIsoOfIso (AlgebraicGeometry.SmallEtale.topology B S hS)
         (moduleCatIntEquivalenceForgetIso.{u + 1} ℓ)).app GB) h₂
   exact ObjectProperty.prop_of_iso
-    (fun F : Sheaf (SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ) ↦
-      IsConstructibleModuleSheaf B X' Λ F)
+    (fun F : Sheaf (AlgebraicGeometry.SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ) ↦
+      AlgebraicGeometry.IsConstructibleModuleSheaf B X' Λ F)
     ((etaleModuleToBoundedSiteExtendScalarsIso Λ B hS).app
       (zmodToInt S.smallEtaleTopology ℓ G)).symm
     (isConstructibleModuleSheaf_extendScalars.{u, u + 1, 0, u + 1} B X' ℤ Λ

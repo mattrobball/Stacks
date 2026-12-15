@@ -41,6 +41,7 @@ emptiness statement applies to that morphism.
 * [Stacks Project, Tag 05F4](https://stacks.math.columbia.edu/tag/05F4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Filter Opposite
@@ -48,6 +49,7 @@ open CategoryTheory CategoryTheory.Limits Filter Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 05F3.** If the base change of a quasi-compact scheme to the limit of a
 directed inverse system is empty, then its base change to every sufficiently late stage is
@@ -56,22 +58,22 @@ empty. -/
 lemma eventually_isEmpty_pullback
     {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
     (D : DescentSituation.{u, u} I)
-    (T : Scheme.{u}) [CompactSpace T]
+    (T : AlgebraicGeometry.Scheme.{u}) [CompactSpace T]
     (t : T ⟶ D.system.obj (Opposite.op D.base))
     (hT : IsEmpty
-      (pullback t (D.limitCone.π.app (Opposite.op D.base)) : Scheme)) :
+      (pullback t (D.limitCone.π.app (Opposite.op D.base)) : AlgebraicGeometry.Scheme)) :
     ∀ᶠ i in Filter.atTop, ∀ h : D.base ≤ i,
-      IsEmpty (pullback t (D.system.map (homOfLE h).op) : Scheme) := by
+      IsEmpty (pullback t (D.system.map (homOfLE h).op) : AlgebraicGeometry.Scheme) := by
   classical
   by_contra! H
-  have : MorphismProperty.IsStableUnderBaseChangeAlong (@IsAffineHom) t :=
-    ⟨fun pb hf => isAffineHom_isStableUnderBaseChange.of_isPullback pb hf⟩
-  have {i j : Iᵒᵖ} (f : i ⟶ j) : IsAffineHom (D.system.map f) := D.transition_affine f
+  have : MorphismProperty.IsStableUnderBaseChangeAlong (@AlgebraicGeometry.IsAffineHom) t :=
+    ⟨fun pb hf => AlgebraicGeometry.isAffineHom_isStableUnderBaseChange.of_isPullback pb hf⟩
+  have {i j : Iᵒᵖ} (f : i ⟶ j) : AlgebraicGeometry.IsAffineHom (D.system.map f) := D.transition_affine f
   let J := Over (Opposite.op D.base)
-  let F : J ⥤ Scheme.{u} := Over.post D.system ⋙ Over.pullback t ⋙ Over.forget T
+  let F : J ⥤ AlgebraicGeometry.Scheme.{u} := Over.post D.system ⋙ Over.pullback t ⋙ Over.forget T
   let c : Cone F := (Over.pullback t ⋙ Over.forget T).mapCone
     ((Over.conePost D.system (Opposite.op D.base)).obj D.limitCone)
-  have : IsConnected J := IsCofiltered.isConnected J
+  have : CategoryTheory.IsConnected J := IsCofiltered.isConnected J
   have hc : IsLimit c := isLimitOfPreserves (Over.pullback t ⋙ Over.forget T)
     (Over.isLimitConePost _ D.isLimit)
   have (j : J) : Nonempty (F.obj j) := by
@@ -82,33 +84,33 @@ lemma eventually_isEmpty_pullback
     exact Nonempty.map (F.map f)
       (Nonempty.map (pullbackSymmetry t (D.system.map (homOfLE hbk).op)).hom.base
         (by simpa [q] using hk))
-  have {j k : J} (f : j ⟶ k) : IsAffineHom (F.map f) := by
+  have {j k : J} (f : j ⟶ k) : AlgebraicGeometry.IsAffineHom (F.map f) := by
     dsimp only [F, Functor.comp_map]
     exact MorphismProperty.overPullbackMap t ((Over.post D.system).map f)
       (D.transition_affine f.left)
   have (j : J) : CompactSpace (F.obj j) := by
     dsimp only [F, Functor.comp_obj]
-    have : IsAffineHom (((Over.post D.system).obj j).hom) := D.transition_affine j.hom
-    have : QuasiCompact (((Over.post D.system).obj j).hom) := inferInstance
-    exact QuasiCompact.compactSpace_of_compactSpace (pullback.snd _ t)
+    have : AlgebraicGeometry.IsAffineHom (((Over.post D.system).obj j).hom) := D.transition_affine j.hom
+    have : AlgebraicGeometry.QuasiCompact (((Over.post D.system).obj j).hom) := inferInstance
+    exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.snd _ t)
   exact hT.false
     (Nonempty.map (pullbackSymmetry (D.limitCone.π.app (Opposite.op D.base)) t).hom.base
-      (by simpa [c] using Scheme.nonempty_of_isLimit F c hc)).some
+      (by simpa [c] using AlgebraicGeometry.Scheme.nonempty_of_isLimit F c hc)).some
 
 /-- A constructible subset of an affine scheme is the set-theoretic image of a morphism from an
 affine quasi-compact scheme. -/
-lemma exists_affine_scheme_with_range {X : Scheme.{u}} [IsAffine X] {s : Set X}
+lemma exists_affine_scheme_with_range {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] {s : Set X}
     (hs : Topology.IsConstructible s) :
-    ∃ (T : Scheme.{u}) (_ : IsAffine T) (_ : CompactSpace T) (t : T ⟶ X),
+    ∃ (T : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsAffine T) (_ : CompactSpace T) (t : T ⟶ X),
       Set.range t.base = s := by
   let e := X.isoSpec.hom.homeomorph
   have hs' : Topology.IsConstructible (e '' s) :=
     hs.image_of_isOpenEmbedding e.isOpenEmbedding (by rw [e.surjective.range_eq]; exact .univ)
   obtain ⟨S, inst, f, hf⟩ := PrimeSpectrum.exists_range_eq_of_isConstructible hs'
   let : CommRing S := inst
-  refine ⟨Spec (.of S), inferInstance, inferInstance,
-    Spec.map (CommRingCat.ofHom f) ≫ X.isoSpec.inv, ?_⟩
-  rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
+  refine ⟨AlgebraicGeometry.Spec (.of S), inferInstance, inferInstance,
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) ≫ X.isoSpec.inv, ?_⟩
+  rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
   change X.isoSpec.inv.base '' Set.range (PrimeSpectrum.comap f) = s
   change Set.range (PrimeSpectrum.comap f) = e '' s at hf
   calc
@@ -132,7 +134,7 @@ lemma eventually_range_transition_subset_of_isLocallyConstructible
   have : CompactSpace X := D.quasiCompact D.base
   have : QuasiSeparatedSpace X := D.quasiSeparated D.base
   obtain ⟨𝒰, h𝒰fin, h𝒰⟩ :=
-    (isCompact_iff_finite_and_eq_biUnion_affineOpens (X := X) (U := ⊤)).mp isCompact_univ
+    (AlgebraicGeometry.isCompact_iff_finite_and_eq_biUnion_affineOpens (X := X) (U := ⊤)).mp isCompact_univ
   have hcover : ∀ x : X, ∃ U ∈ 𝒰, x ∈ (U : Set X) := by
     intro x
     have hx : x ∈ (⊤ : X.Opens) := trivial
@@ -149,8 +151,8 @@ lemma eventually_range_transition_subset_of_isLocallyConstructible
     have ht : Set.range t.base ⊆ Eᶜ := by
       rintro _ ⟨x, rfl⟩
       exact (htU ▸ Set.mem_range_self x : tU.base x ∈ U.val.ι.base ⁻¹' Eᶜ)
-    have hpull : IsEmpty (pullback t (D.limitCone.π.app (op D.base)) : Scheme) :=
-      Scheme.isEmpty_pullback_iff.2 (Set.disjoint_left.2 fun _ hxt hxl => ht hxt (hlim hxl))
+    have hpull : IsEmpty (pullback t (D.limitCone.π.app (op D.base)) : AlgebraicGeometry.Scheme) :=
+      AlgebraicGeometry.Scheme.isEmpty_pullback_iff.2 (Set.disjoint_left.2 fun _ hxt hxl => ht hxt (hlim hxl))
     filter_upwards [eventually_isEmpty_pullback D T t hpull] with i hi
     intro h x hx
     by_contra hxE
@@ -158,7 +160,7 @@ lemma eventually_range_transition_subset_of_isLocallyConstructible
       rw [htU]
       exact hxE
     have hxt : x ∈ Set.range t.base := ⟨y, congrArg Subtype.val hy⟩
-    exact Set.disjoint_left.mp (Scheme.isEmpty_pullback_iff.mp (hi h)) hxt hx.1
+    exact Set.disjoint_left.mp (AlgebraicGeometry.Scheme.isEmpty_pullback_iff.mp (hi h)) hxt hx.1
   filter_upwards [(h𝒰fin.eventually_all).2 hU, eventually_ge_atTop D.base] with i hi h
   refine ⟨h, fun x hx => ?_⟩
   obtain ⟨U, hUmem, hxU⟩ := hcover x
@@ -167,3 +169,4 @@ lemma eventually_range_transition_subset_of_isLocallyConstructible
 end AlgebraicGeometry
 
 end
+end Stacks

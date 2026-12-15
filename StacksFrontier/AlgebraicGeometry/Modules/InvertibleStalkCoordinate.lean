@@ -78,7 +78,7 @@ open Stacks.AlgebraicGeometry.SectionsBaseChange in
 /-- The germ of a pulled-back global section is the germ of the section of `f^* M` over
 `f⁻¹ W` attached by the unit of `f^* ⊣ f_*` to its restriction to `W`, for any open `W ∋ f y`. -/
 theorem Γgerm_pullbackGlobalSections {y : Y} {W : X.Opens} (hW : y ∈ f ⁻¹ᵁ W) (s : Γ(M, ⊤)) :
-    (((Scheme.Modules.pullback f).obj M).presheaf.Γgerm y).hom (pullbackGlobalSections f M s) =
+    (((Scheme.Modules.pullback f).obj M).presheaf.Γgerm y).hom (AlgebraicGeometry.pullbackGlobalSections f M s) =
       (((Scheme.Modules.pullback f).obj M).presheaf.germ (f ⁻¹ᵁ W) y hW).hom
         (pullbackUnitSections f M W (M.presheaf.map (homOfLE le_top).op s)) := by
   rw [pullbackUnitSections_naturality]
@@ -92,21 +92,21 @@ open Stacks.AlgebraicGeometry.SectionsBaseChange in
 theorem Γgerm_pullbackGlobalSections_eq_smul {y : Y} {s e : Γ(M, ⊤)}
     {a : X.presheaf.stalk (f y)}
     (h : (M.presheaf.Γgerm (f y)).hom s = a • (M.presheaf.Γgerm (f y)).hom e) :
-    (((Scheme.Modules.pullback f).obj M).presheaf.Γgerm y).hom (pullbackGlobalSections f M s) =
+    (((Scheme.Modules.pullback f).obj M).presheaf.Γgerm y).hom (AlgebraicGeometry.pullbackGlobalSections f M s) =
       (f.stalkMap y).hom a •
         (((Scheme.Modules.pullback f).obj M).presheaf.Γgerm y).hom
-          (pullbackGlobalSections f M e) := by
+          (AlgebraicGeometry.pullbackGlobalSections f M e) := by
   obtain ⟨V, hV, b, rfl⟩ := X.presheaf.exists_germ_eq a
   have h' : (M.presheaf.germ ⊤ (f y) trivial).hom s =
       (M.presheaf.germ V (f y) hV).hom (b • M.presheaf.map (homOfLE le_top).op e) := by
-    rw [Scheme.Modules.germ_smul, M.presheaf.germ_res_apply]
+    rw [AlgebraicGeometry.Scheme.Modules.germ_smul, M.presheaf.germ_res_apply]
     exact h
   obtain ⟨W, hW, iU, iV, hUV⟩ :=
     M.presheaf.germ_eq (f y) (show f y ∈ (⊤ : X.Opens) from trivial) hV s _ h'
   have hyW : y ∈ f ⁻¹ᵁ W := hW
   rw [Γgerm_pullbackGlobalSections f M hyW s, Γgerm_pullbackGlobalSections f M hyW e,
     show (homOfLE le_top : W ⟶ ⊤) = iU from Subsingleton.elim _ _, hUV,
-    Scheme.Modules.map_smul, pullbackUnitSections_smul, Scheme.Modules.germ_smul]
+    Scheme.Modules.map_smul, pullbackUnitSections_smul, AlgebraicGeometry.Scheme.Modules.germ_smul]
   have e₁ : M.presheaf.map iV.op (M.presheaf.map (homOfLE le_top : V ⟶ ⊤).op e) =
       M.presheaf.map iU.op e := by
     rw [← ConcreteCategory.comp_apply, ← M.presheaf.map_comp]
@@ -210,20 +210,20 @@ variable {M N : X.Modules} [Stacks.Ample.IsInvertibleModule X M]
 omit [Stacks.Ample.IsInvertibleModule X M] [Stacks.Ample.IsInvertibleModule X N] in
 /-- The germ of a product of global sections is the product of the germs. -/
 theorem Γgerm_tensorSectionsAt (x : X) (s : Γ(M, ⊤)) (t : Γ(N, ⊤)) :
-    ((Scheme.Modules.tensorObj M N).presheaf.Γgerm x).hom
+    ((AlgebraicGeometry.Scheme.Modules.tensorObj M N).presheaf.Γgerm x).hom
         (Stacks.SheafOfModules.tensorSectionsAt X.sheaf.obj X.ringCatSheaf.property (op ⊤) M N
           s t) =
-      tensorStalkTmul M N x ((M.presheaf.Γgerm x).hom s) ((N.presheaf.Γgerm x).hom t) :=
-  (tensorStalkEquiv M N x).injective
+      AlgebraicGeometry.tensorStalkTmul M N x ((M.presheaf.Γgerm x).hom s) ((N.presheaf.Γgerm x).hom t) :=
+  (AlgebraicGeometry.tensorStalkEquiv M N x).injective
     ((Stacks.SectionProduct.tensorStalkEquiv_germ_tensorSectionsAt M N x ⊤ trivial s t).trans
-      (tensorStalkEquiv_tensorStalkTmul M N x _ _).symm)
+      (AlgebraicGeometry.tensorStalkEquiv_tensorStalkTmul M N x _ _).symm)
 
 omit [Stacks.Ample.IsInvertibleModule X M] [Stacks.Ample.IsInvertibleModule X N] in
 /-- A product of sections not vanishing at `x` does not vanish at `x`. -/
 theorem mem_nonvanishingLocus_tensorSectionsAt {e : Γ(M, ⊤)} {e' : Γ(N, ⊤)} {x : X}
     (he : x ∈ Stacks.Ample.nonvanishingLocus M e)
     (he' : x ∈ Stacks.Ample.nonvanishingLocus N e') :
-    x ∈ Stacks.Ample.nonvanishingLocus (Scheme.Modules.tensorObj M N)
+    x ∈ Stacks.Ample.nonvanishingLocus (AlgebraicGeometry.Scheme.Modules.tensorObj M N)
       (Stacks.SheafOfModules.tensorSectionsAt X.sheaf.obj X.ringCatSheaf.property (op ⊤) M N
         e e') := by
   rw [Stacks.SectionProduct.nonvanishingLocus_tensorSectionsAt]
@@ -234,12 +234,12 @@ product of the coordinates of `s` relative to `e` and of `t` relative to `e'`. -
 theorem stalkCoord_tensorSectionsAt {e : Γ(M, ⊤)} {e' : Γ(N, ⊤)} {x : X}
     (he : x ∈ Stacks.Ample.nonvanishingLocus M e)
     (he' : x ∈ Stacks.Ample.nonvanishingLocus N e') (s : Γ(M, ⊤)) (t : Γ(N, ⊤)) :
-    stalkCoord (Scheme.Modules.tensorObj M N) (mem_nonvanishingLocus_tensorSectionsAt he he')
+    stalkCoord (AlgebraicGeometry.Scheme.Modules.tensorObj M N) (mem_nonvanishingLocus_tensorSectionsAt he he')
         (Stacks.SheafOfModules.tensorSectionsAt X.sheaf.obj X.ringCatSheaf.property (op ⊤) M N
           s t) =
       stalkCoord M he s * stalkCoord N he' t := by
   refine stalkCoord_eq_of_smul_Γgerm _ ?_
-  rw [Γgerm_tensorSectionsAt, Γgerm_tensorSectionsAt, ← tensorStalkTmul_smul_smul,
+  rw [Γgerm_tensorSectionsAt, Γgerm_tensorSectionsAt, ← AlgebraicGeometry.tensorStalkTmul_smul_smul,
     stalkCoord_smul_Γgerm, stalkCoord_smul_Γgerm]
 
 /-- **Cross-multiplication in coordinates.** For global sections `sᵢ` of `M` and `tᵢ` of `N`,
@@ -302,7 +302,7 @@ omit [Stacks.Ample.IsInvertibleModule X M] in
 theorem mem_nonvanishingLocus_pullbackGlobalSections {e : Γ(M, ⊤)} {y : Y}
     (he : f y ∈ Stacks.Ample.nonvanishingLocus M e) :
     y ∈ Stacks.Ample.nonvanishingLocus ((Scheme.Modules.pullback f).obj M)
-      (pullbackGlobalSections f M e) :=
+      (AlgebraicGeometry.pullbackGlobalSections f M e) :=
   Stacks.TwistPullbackPinned.mem_nonvanishingLocus_pullbackGlobalSections f M e he
 
 /-- **Coordinates of pullbacks**: the coordinate at `y` of `f^* s` relative to `f^* e` is the
@@ -310,7 +310,7 @@ image under `f^♯ : 𝒪_{X, f y} → 𝒪_{Y, y}` of the coordinate of `s` rel
 theorem stalkCoord_pullbackGlobalSections {e : Γ(M, ⊤)} {y : Y}
     (he : f y ∈ Stacks.Ample.nonvanishingLocus M e) (s : Γ(M, ⊤)) :
     stalkCoord ((Scheme.Modules.pullback f).obj M) (mem_nonvanishingLocus_pullbackGlobalSections
-        f he) (pullbackGlobalSections f M s) =
+        f he) (AlgebraicGeometry.pullbackGlobalSections f M s) =
       (f.stalkMap y).hom (stalkCoord M he s) :=
   stalkCoord_eq_of_smul_Γgerm _
     (Γgerm_pullbackGlobalSections_eq_smul f M (stalkCoord_smul_Γgerm he s).symm).symm

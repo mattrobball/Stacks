@@ -196,8 +196,8 @@ stalk `ℐ_y` (`Stacks.Chow.idealStalk_eq_map_stalkSpecializes`), so it is a map
 adic ideals and completes. -/
 def completedLocalRingSpecializes (I : X.IdealSheafData) {y y' : X} (h : y ⤳ y') :
     completedLocalRing I y' →+* completedLocalRing I y :=
-  adicCompletionMap (X.presheaf.stalkSpecializes h).hom (IdealSheafData.stalk I y')
-    (IdealSheafData.stalk I y) (Chow.idealStalk_eq_map_stalkSpecializes I h).ge
+  adicCompletionMap (X.presheaf.stalkSpecializes h).hom (AlgebraicGeometry.IdealSheafData.stalk I y')
+    (AlgebraicGeometry.IdealSheafData.stalk I y) (Chow.idealStalk_eq_map_stalkSpecializes I h).ge
 
 /-- The specialization map of completed local rings is compatible with the maps from the
 uncompleted local rings. -/
@@ -224,29 +224,29 @@ variable (I : X.IdealSheafData) (y' : X) (p : PrimeSpectrum (X.presheaf.stalk y'
 /-- **The prime of the completed local ring `𝒪_{X,y'}^∧` above a prime `𝔭` of `𝒪_{X,y'}`
 containing the stalk `ℐ_{y'}`**, that is, above a point of the closed subscheme cut out by `ℐ`
 specializing to `y'`. -/
-def completedStalkPrime (hp : IdealSheafData.stalk I y' ≤ p.asIdeal) :
+def completedStalkPrime (hp : AlgebraicGeometry.IdealSheafData.stalk I y' ≤ p.asIdeal) :
     PrimeSpectrum (completedLocalRing I y') :=
-  adicPrimeOver (IdealSheafData.stalk I y') hp
+  adicPrimeOver (AlgebraicGeometry.IdealSheafData.stalk I y') hp
 
 /-- The contraction of `𝔮` to the local ring `𝒪_{X,y'}` is `𝔭`. -/
-theorem comap_completedStalkPrime (hp : IdealSheafData.stalk I y' ≤ p.asIdeal) :
+theorem comap_completedStalkPrime (hp : AlgebraicGeometry.IdealSheafData.stalk I y' ≤ p.asIdeal) :
     (completedStalkPrime I y' p hp).asIdeal.comap
         (algebraMap (X.presheaf.stalk y') (completedLocalRing I y')) = p.asIdeal :=
-  comap_adicPrimeOver (IdealSheafData.stalk I y') hp
+  comap_adicPrimeOver (AlgebraicGeometry.IdealSheafData.stalk I y') hp
 
 /-- The prime `𝔮` contains the completed adic ideal `ℐ𝒪_{X,y'}^∧`. -/
 theorem completedLocalIdeal_le_completedStalkPrime
-    (hp : IdealSheafData.stalk I y' ≤ p.asIdeal) :
+    (hp : AlgebraicGeometry.IdealSheafData.stalk I y' ≤ p.asIdeal) :
     completedLocalIdeal I y' ≤ (completedStalkPrime I y' p hp).asIdeal :=
-  map_le_adicPrimeOver (IdealSheafData.stalk I y') hp
+  map_le_adicPrimeOver (AlgebraicGeometry.IdealSheafData.stalk I y') hp
 
 /-- **The dimension of the quotient of the completed local ring by `𝔮`** is the dimension of
 `𝒪_{X,y'}/𝔭`. -/
 theorem ringKrullDim_quotient_completedStalkPrime
-    (hp : IdealSheafData.stalk I y' ≤ p.asIdeal) :
+    (hp : AlgebraicGeometry.IdealSheafData.stalk I y' ≤ p.asIdeal) :
     ringKrullDim (completedLocalRing I y' ⧸ (completedStalkPrime I y' p hp).asIdeal) =
       ringKrullDim (X.presheaf.stalk y' ⧸ p.asIdeal) :=
-  ringKrullDim_quotient_adicPrimeOver (IdealSheafData.stalk I y') hp
+  ringKrullDim_quotient_adicPrimeOver (AlgebraicGeometry.IdealSheafData.stalk I y') hp
 
 /-- A point specializing to `y'` is the image of a prime of `𝒪_{X,y'}` under
 `AlgebraicGeometry.Scheme.fromSpecStalk`. -/
@@ -537,9 +537,9 @@ input of the proof of [Stacks, Tag 0EJA]: the ring map `𝒪_{X,y'}^∧ → 𝒪
 target as the completion of a localization of the source at a prime `𝔮` whose quotient has the
 dimension of `𝒪_{X,y'}/𝔭`. -/
 theorem nonempty_algEquiv_completedLocalRing_of_specializes (I : X.IdealSheafData) {y y' : X}
-    (h : y ⤳ y') (hfg : (IdealSheafData.stalk I y').FG)
+    (h : y ⤳ y') (hfg : (AlgebraicGeometry.IdealSheafData.stalk I y').FG)
     (q : PrimeSpectrum (X.presheaf.stalk y')) (hqy : X.fromSpecStalk y' q = y)
-    (hq : IdealSheafData.stalk I y' ≤ q.asIdeal)
+    (hq : AlgebraicGeometry.IdealSheafData.stalk I y' ≤ q.asIdeal)
     (Rq : Type u) [CommRing Rq] [Algebra (completedLocalRing I y') Rq]
     [IsLocalization (completedStalkPrime I y' q hq).asIdeal.primeCompl Rq] :
     letI : Algebra (X.presheaf.stalk y') (X.presheaf.stalk y) :=
@@ -548,7 +548,7 @@ theorem nonempty_algEquiv_completedLocalRing_of_specializes (I : X.IdealSheafDat
       ((algebraMap (completedLocalRing I y') Rq).comp
         (algebraMap (X.presheaf.stalk y') (completedLocalRing I y'))).toAlgebra
     Nonempty (completedLocalRing I y ≃ₐ[X.presheaf.stalk y']
-      AdicCompletion ((IdealSheafData.stalk I y').map
+      AdicCompletion ((AlgebraicGeometry.IdealSheafData.stalk I y').map
         (algebraMap (X.presheaf.stalk y') Rq)) Rq) := by
   let _ : Algebra (X.presheaf.stalk y') (X.presheaf.stalk y) :=
     (X.presheaf.stalkSpecializes h).hom.toAlgebra
@@ -561,12 +561,12 @@ theorem nonempty_algEquiv_completedLocalRing_of_specializes (I : X.IdealSheafDat
   have _ : IsLocalization q.asIdeal.primeCompl (X.presheaf.stalk y) :=
     Chow.isLocalization_stalk_of_specializes h q hqy
   have _ : IsLocalization
-      (adicPrimeOver (IdealSheafData.stalk I y') hq).asIdeal.primeCompl Rq :=
+      (adicPrimeOver (AlgebraicGeometry.IdealSheafData.stalk I y') hq).asIdeal.primeCompl Rq :=
     inferInstanceAs (IsLocalization (completedStalkPrime I y' q hq).asIdeal.primeCompl Rq)
-  have hmap : (IdealSheafData.stalk I y').map
-      (algebraMap (X.presheaf.stalk y') (X.presheaf.stalk y)) = IdealSheafData.stalk I y :=
+  have hmap : (AlgebraicGeometry.IdealSheafData.stalk I y').map
+      (algebraMap (X.presheaf.stalk y') (X.presheaf.stalk y)) = AlgebraicGeometry.IdealSheafData.stalk I y :=
     (Chow.idealStalk_eq_map_stalkSpecializes I h).symm
-  have hcomp := nonempty_algEquiv_adicCompletion_localization (IdealSheafData.stalk I y') hfg hq
+  have hcomp := nonempty_algEquiv_adicCompletion_localization (AlgebraicGeometry.IdealSheafData.stalk I y') hfg hq
     (X.presheaf.stalk y) Rq
   rwa [hmap] at hcomp
 

@@ -48,13 +48,15 @@ indexing category (`AlgebraicGeometry.Space.alongSliceIso`), so the two cases �
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An algebraic space over `U` represented by a scheme `V` over `U`**: its structural morphism,
 read over `S`, has a property respecting isomorphisms as soon as the Yoneda image of `V ⟶ U`
@@ -72,18 +74,18 @@ theorem prop_algebraicSpaceMap_of_iso_yoneda (P : MorphismProperty (AlgebraicSpa
       ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)) := by
   refine (prop_algebraicSpaceMap_iff B S hS P U F hF).mpr ?_
   let k : (Over.map U.hom).obj V ⟶ Over.mk U.hom := Over.homMk V.hom rfl
-  let j : (OverShriek.relocalizePresheafFunctor U.hom).obj F ≅
+  let j : (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj F ≅
       yoneda.obj ((Over.map U.hom).obj V) :=
-    (OverShriek.relocalizePresheafFunctor U.hom).mapIso e ≪≫
-      (OverShriek.relocalizeYonedaIso U.hom).app V
-  have hj : j.hom ≫ yoneda.map k = OverShriek.relocalizeToYoneda U.hom F := by
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).mapIso e ≪≫
+      (CategoryTheory.OverShriek.relocalizeYonedaIso U.hom).app V
+  have hj : j.hom ≫ yoneda.map k = CategoryTheory.OverShriek.relocalizeToYoneda U.hom F := by
     dsimp only [j, Iso.trans_hom, Functor.mapIso_hom]
     rw [Category.assoc, relocalizeToYoneda_yoneda, relocalizeToYoneda_comp_map]
-  let A : AlgebraicSpaces B S hS := ⟨(OverShriek.relocalizePresheafFunctor U.hom).obj F,
+  let A : AlgebraicSpaces B S hS := ⟨(CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj F,
     isAlgebraicSpace_viewOver B U.left.obj S U.left.property hS U.hom F hF⟩
   let jA : A ≅ ⟨yoneda.obj ((Over.map U.hom).obj V), isAlgebraicSpace_yoneda B S hS _⟩ :=
     ObjectProperty.isoMk _ j
-  have hfac : (ObjectProperty.homMk (OverShriek.relocalizeToYoneda U.hom F) :
+  have hfac : (ObjectProperty.homMk (CategoryTheory.OverShriek.relocalizeToYoneda U.hom F) :
       A ⟶ (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS)) =
       jA.hom ≫ ObjectProperty.homMk (yoneda.map k) := by
     apply ObjectProperty.hom_ext
@@ -109,8 +111,9 @@ theorem CategoryTheory.exists_equiv_yoneda_of_bijective_of_iso {C : Type (u + 1)
     (congrArg Equiv.ulift (ConcreteCategory.congr_hom (k.hom.naturality f) (Φ V₁ x)))
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {s : PicardSituation B S hS} (σ : s.base ⟶ s.X) (hσ : σ ≫ s.f = 𝟙 s.base)
   (hc : ModulePushforwardCoherence B S hS)
 
@@ -202,8 +205,8 @@ theorem exists_iso_yoneda_of_iso_iteratedSliceBackward (U T' : BigFppfOver B S h
     (iL : L ≅ U.iteratedSliceBackward ⋙ Over.map (eqToHom h)) :
     ∃ W : BigFppfOver B U.left.obj U.left.property,
       Nonempty (L.op ⋙ trivializationsPresheaf T' N ≅ yoneda.obj W ⋙ uliftFunctor.{u + 1}) ∧
-      Smooth ((BigFppfOver.toScheme B U.left.obj U.left.property).map (Over.mkIdTerminal.from W)) ∧
-      Surjective ((BigFppfOver.toScheme B U.left.obj U.left.property).map
+      AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B U.left.obj U.left.property).map (Over.mkIdTerminal.from W)) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B U.left.obj U.left.property).map
           (Over.mkIdTerminal.from W)) := by
   subst h
   obtain ⟨W, i, hsm, hsu, -⟩ := exists_iso_yoneda_trivializationsSitePresheaf U N hN
@@ -271,7 +274,7 @@ theorem forgetTrivializationFibreFst_isThin (V : 𝒯) :
   have ha : φ.val.a = ψ.val.a :=
     (IsHomLift.fac' (forgetTrivializationFibreFst σ hσ hc P𝒯 y) (𝟙 V) φ.val).trans
       (IsHomLift.fac' (forgetTrivializationFibreFst σ hσ hc P𝒯 y) (𝟙 V) ψ.val).symm
-  refine TwoFibreProductOver.Hom.ext' ha ?_
+  refine CategoryTheory.TwoFibreProductOver.Hom.ext' ha ?_
   apply PicardSituation.SectionedPicardHom.ext
   have wφ := φ.val.w
   have wψ := ψ.val.w
@@ -290,17 +293,17 @@ object**, naturally, as soon as the trivialisations along the family of test sch
 represented. -/
 theorem exists_isoClass_equiv_of_iso_yoneda (hy : y ⋙ (picardCFG hc s).val.p = P𝒯) {top : 𝒯}
     (htop : IsTerminal top)
-    (hfib : (forgetTrivializationFibreFst σ hσ hc P𝒯 y).IsFiberedInGroupoids)
+    (hfib : (CategoryTheory.Functor.IsFiberedInGroupoids (forgetTrivializationFibreFst σ hσ hc P𝒯 y)))
     [(forgetTrivializationFibreFst σ hσ hc P𝒯 y).IsFibered] {W : 𝒯}
     (k : (alongSlice hc y.obj (familyMap hc y) (familyMap_id hc y) (familyMap_comp hc y)
         htop).op ⋙ trivializationsPresheaf (y.obj top).T.left
           ((PicardSituation.sectionPullback σ hσ (y.obj top).T).obj (y.obj top).lineBundle) ≅
       yoneda.obj W ⋙ uliftFunctor.{u + 1}) :
     ∃ e : ∀ V : 𝒯ᵒᵖ,
-        (forgetTrivializationFibreFst σ hσ hc P𝒯 y).isoClassPresheaf.obj V ≃ (yoneda.obj W).obj V,
+        (CategoryTheory.Functor.isoClassPresheaf (forgetTrivializationFibreFst σ hσ hc P𝒯 y)).obj V ≃ (yoneda.obj W).obj V,
       ∀ ⦃V₁ V₂ : 𝒯ᵒᵖ⦄ (f : V₁ ⟶ V₂)
-        (x : (forgetTrivializationFibreFst σ hσ hc P𝒯 y).isoClassPresheaf.obj V₁),
-        e V₂ ((forgetTrivializationFibreFst σ hσ hc P𝒯 y).isoClassPresheaf.map f x) =
+        (x : (CategoryTheory.Functor.isoClassPresheaf (forgetTrivializationFibreFst σ hσ hc P𝒯 y)).obj V₁),
+        e V₂ ((CategoryTheory.Functor.isoClassPresheaf (forgetTrivializationFibreFst σ hσ hc P𝒯 y)).map f x) =
           (yoneda.obj W).map f (e V₁ x) :=
   CategoryTheory.exists_equiv_yoneda_of_bijective_of_iso _ _
     (fun V ↦ forgetTrivializationIsoClassMap σ hσ hc P𝒯 y V.unop)
@@ -318,7 +321,7 @@ point `(Sch/U)_{fppf} ⟶ Picardstack_{X/B}` is fibred in groupoids. -/
 theorem isFiberedInGroupoids_forgetTrivializationFibreFst_overMap (U : BigFppfOver B S hS)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ (picardCFG hc s).val.obj)
     (hy : y ⋙ (picardCFG hc s).val.p = Over.map U.hom) :
-    (forgetTrivializationFibreFst σ hσ hc (Over.map U.hom) y).IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (forgetTrivializationFibreFst σ hσ hc (Over.map U.hom) y)) :=
   Stack.fst_isFiberedInGroupoids_overMap U.hom _ _ y _
     (sectionedPicardCFG hc (sectionTransportCoherence hc σ hσ)).property
     (picardCFG hc s).property hy
@@ -329,8 +332,8 @@ theorem isFiberedInGroupoids_forgetTrivializationFibreFst_overMap (U : BigFppfOv
 theorem isFiberedInGroupoids_forgetTrivializationFibreFst_overForget (U : BigFppfOver B S hS)
     (G : Over U ⥤ (picardCFG hc s).val.obj)
     (hG : G ⋙ (picardCFG hc s).val.p = Over.forget U) :
-    (forgetTrivializationFibreFst σ hσ hc (Over.forget U) G).IsFiberedInGroupoids :=
-  TwoFibreProductOver.fst_isFiberedInGroupoids U _ _ _ G
+    (CategoryTheory.Functor.IsFiberedInGroupoids (forgetTrivializationFibreFst σ hσ hc (Over.forget U) G)) :=
+  CategoryTheory.TwoFibreProductOver.fst_isFiberedInGroupoids U _ _ _ G
     (sectionedPicardCFG hc (sectionTransportCoherence hc σ hσ)).property
     (picardCFG hc s).property
     (forgetTrivialization hc (sectionTransportCoherence hc σ hσ)).hom.w hG
@@ -343,14 +346,14 @@ theorem exists_isoClass_equiv_yoneda_overMap (U : BigFppfOver B S hS)
     (hy : y ⋙ (picardCFG hc s).val.p = Over.map U.hom)
     [(forgetTrivializationFibreFst σ hσ hc (Over.map U.hom) y).IsFibered] :
     ∃ (W : BigFppfOver B U.left.obj U.left.property) (e : ∀ V,
-        (forgetTrivializationFibreFst σ hσ hc (Over.map U.hom) y).isoClassPresheaf.obj V ≃
+        (CategoryTheory.Functor.isoClassPresheaf (forgetTrivializationFibreFst σ hσ hc (Over.map U.hom) y)).obj V ≃
           (yoneda.obj W).obj V),
       (∀ ⦃V₁ V₂⦄ (f : V₁ ⟶ V₂)
-        (x : (forgetTrivializationFibreFst σ hσ hc (Over.map U.hom) y).isoClassPresheaf.obj V₁),
-        e V₂ ((forgetTrivializationFibreFst σ hσ hc (Over.map U.hom) y).isoClassPresheaf.map f x) =
+        (x : (CategoryTheory.Functor.isoClassPresheaf (forgetTrivializationFibreFst σ hσ hc (Over.map U.hom) y)).obj V₁),
+        e V₂ ((CategoryTheory.Functor.isoClassPresheaf (forgetTrivializationFibreFst σ hσ hc (Over.map U.hom) y)).map f x) =
           (yoneda.obj W).map f (e V₁ x)) ∧
-      Smooth ((BigFppfOver.toScheme B U.left.obj U.left.property).map (Over.mkIdTerminal.from W)) ∧
-      Surjective ((BigFppfOver.toScheme B U.left.obj U.left.property).map
+      AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B U.left.obj U.left.property).map (Over.mkIdTerminal.from W)) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B U.left.obj U.left.property).map
           (Over.mkIdTerminal.from W)) := by
   have hfib := isFiberedInGroupoids_forgetTrivializationFibreFst_overMap σ hσ hc U y hy
   let htop := Over.mkIdTerminal (X := B.obj U.left.property)
@@ -372,11 +375,11 @@ theorem exists_isoClass_equiv_yoneda_overForget (U : BigFppfOver B S hS)
     (hG : G ⋙ (picardCFG hc s).val.p = Over.forget U)
     [(forgetTrivializationFibreFst σ hσ hc (Over.forget U) G).IsFibered] :
     ∃ (W : Over U) (e : ∀ V,
-        (forgetTrivializationFibreFst σ hσ hc (Over.forget U) G).isoClassPresheaf.obj V ≃
+        (CategoryTheory.Functor.isoClassPresheaf (forgetTrivializationFibreFst σ hσ hc (Over.forget U) G)).obj V ≃
           (yoneda.obj W).obj V),
       ∀ ⦃V₁ V₂⦄ (f : V₁ ⟶ V₂)
-        (x : (forgetTrivializationFibreFst σ hσ hc (Over.forget U) G).isoClassPresheaf.obj V₁),
-        e V₂ ((forgetTrivializationFibreFst σ hσ hc (Over.forget U) G).isoClassPresheaf.map f x) =
+        (x : (CategoryTheory.Functor.isoClassPresheaf (forgetTrivializationFibreFst σ hσ hc (Over.forget U) G)).obj V₁),
+        e V₂ ((CategoryTheory.Functor.isoClassPresheaf (forgetTrivializationFibreFst σ hσ hc (Over.forget U) G)).map f x) =
           (yoneda.obj W).map f (e V₁ x) := by
   have hfib := isFiberedInGroupoids_forgetTrivializationFibreFst_overForget σ hσ hc U G hG
   let htop := Over.mkIdTerminal (X := U)
@@ -398,7 +401,7 @@ theorem isRepresentableByAlgebraicSpaces_forgetTrivialization_of_coherence :
     Stack.IsRepresentableByAlgebraicSpaces B S hS
       (forgetTrivialization hc (sectionTransportCoherence hc σ hσ)).hom := by
   intro U _ _ y hy
-  have : (forgetTrivializationFibreFst σ hσ hc (Over.map U.hom) y).IsFiberedInSetoids :=
+  have : (CategoryTheory.Functor.IsFiberedInSetoids (forgetTrivializationFibreFst σ hσ hc (Over.map U.hom) y)) :=
     ⟨isFiberedInGroupoids_forgetTrivializationFibreFst_overMap σ hσ hc U y hy,
       forgetTrivializationFibreFst_isThin σ hσ hc _ y⟩
   obtain ⟨W, e, he, -, -⟩ := exists_isoClass_equiv_yoneda_overMap σ hσ hc U y hy
@@ -412,8 +415,8 @@ theorem hasRelativeProperty_forgetTrivialization_of_yoneda
     (P : MorphismProperty (AlgebraicSpaces B S hS)) [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, u} B S hS)]
     (hP : ∀ {V T : BigFppfOver B S hS} (k : V ⟶ T),
-      Smooth ((BigFppfOver.toScheme B S hS).map k) →
-      Surjective ((BigFppfOver.toScheme B S hS).map k) →
+      AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map k) →
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map k) →
       P (schemeSpaceMap k :
         (schemeSpace V : AlgebraicSpaces B S hS) ⟶
           schemeSpace T)) :
@@ -422,11 +425,11 @@ theorem hasRelativeProperty_forgetTrivialization_of_yoneda
       (isRepresentableByAlgebraicSpaces_forgetTrivialization_of_coherence σ hσ hc) := by
   intro U y hy F hF ⟨d⟩
   have : P.RespectsIso := MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hs : (forgetTrivializationFibreFst σ hσ hc (Over.map U.hom) y).IsFiberedInSetoids :=
+  have hs : (CategoryTheory.Functor.IsFiberedInSetoids (forgetTrivializationFibreFst σ hσ hc (Over.map U.hom) y)) :=
     ⟨isFiberedInGroupoids_forgetTrivializationFibreFst_overMap σ hσ hc U y hy,
       forgetTrivializationFibreFst_isThin σ hσ hc _ y⟩
   obtain ⟨W, e, he, hsm, hsu⟩ := exists_isoClass_equiv_yoneda_overMap σ hσ hc U y hy
-  let i : F ≅ yoneda.obj W := PresheafOfCategories.isoOfEquivalenceOver d
+  let i : F ≅ yoneda.obj W := CategoryTheory.PresheafOfCategories.isoOfEquivalenceOver d
     (equivalenceOver_elements_of_setoids _ (yoneda.obj W) e he)
   have hterm : Over.mkIdTerminal.from W = Over.homMk W.hom (by simp) :=
     Over.mkIdTerminal.hom_ext _ _
@@ -459,13 +462,13 @@ theorem isRepresentableMorphism_forgetTrivialization_of_coherence :
       (picardCFG hc s).val.p
       (forgetTrivialization hc (sectionTransportCoherence hc σ hσ)).hom.toFunctor := by
   intro U G hG
-  have : (forgetTrivializationFibreFst σ hσ hc (Over.forget U) G).IsFiberedInSetoids :=
+  have : (CategoryTheory.Functor.IsFiberedInSetoids (forgetTrivializationFibreFst σ hσ hc (Over.forget U) G)) :=
     ⟨isFiberedInGroupoids_forgetTrivializationFibreFst_overForget σ hσ hc U G hG,
       forgetTrivializationFibreFst_isThin σ hσ hc _ G⟩
   obtain ⟨W, e, he⟩ := exists_isoClass_equiv_yoneda_overForget σ hσ hc U G hG
   exact Stacks.RepresentableMorphism.isRepresentableCFG_of_isRepresentable _ ⟨W,
     ⟨(equivalenceOver_elements_of_setoids _ (yoneda.obj W) e he).trans
-      (PresheafOfCategories.sliceElementsEquivalenceOver W).symm⟩⟩
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W).symm⟩⟩
 
 /-- In Situation 0D25, let `σ : B ⟶ X` be a section.  The 1-morphism
 `Picardstack_{X/B, σ} ⟶ Picardstack_{X/B}` forgetting the trivialisation is representable,
@@ -500,3 +503,4 @@ theorem forgetTrivialization_representable_surjective_smooth :
 end Main
 
 end AlgebraicGeometry.Space
+end Stacks

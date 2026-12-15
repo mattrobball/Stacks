@@ -75,8 +75,8 @@ torsion ring `Λ` (stated for the base change map
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -95,7 +95,7 @@ open AlgebraicGeometry.CompactificationOf
 
 variable (Λ : Type r) [Ring Λ]
   {X X' Y Y' : Scheme.{u}} {f : X ⟶ Y} {g : Y' ⟶ Y} {g' : X' ⟶ X} {f' : X' ⟶ Y'}
-  (sq : IsPullback g' f' f g) (j : CompactificationOf (Over.mk f))
+  (sq : IsPullback g' f' f g) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **[Stacks, Tag 03S6] on `D(-_étale, Λ)`.** For a cartesian square
 ```
@@ -154,7 +154,7 @@ theorem isIso_derivedLowerShriekBaseChange_app_of_cohomologyCommutesWithBaseChan
       ((etaleModuleForgetDerived.{u, r} Λ X).obj K)) :
     IsIso ((derivedLowerShriekBaseChangeGeneral.{u, r} Λ sq j).app K) := by
   have hGE : ((etaleModuleDerivedExtensionByZeroUnbounded.{u, r} Λ j.immersion).obj K).IsGE n := by
-    have := Functor.isGE_obj_mapDerivedCategory
+    have := CategoryTheory.Functor.isGE_obj_mapDerivedCategory
       (etaleModuleExtensionByZero.{u, r} Λ j.immersion) K n inferInstance
     exact DerivedCategory.TStructure.t.isGE_of_iso
       ((etaleModuleDerivedExtensionByZeroUnboundedIso.{u, r} Λ j.immersion).app K).symm n

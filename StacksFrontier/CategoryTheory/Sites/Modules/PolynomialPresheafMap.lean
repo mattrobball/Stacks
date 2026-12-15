@@ -57,7 +57,7 @@ universe v u w
 namespace Stacks.Sites.FreeAlgebra
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
-  (A : Sheaf J CommRingCat.{w}) {E₁ E₂ : Functor Cᵒᵖ (Type w)} (h : E₁ ⟶ E₂)
+  (A : Sheaf J CommRingCat.{w}) {E₁ E₂ : CategoryTheory.Functor Cᵒᵖ (Type w)} (h : E₁ ⟶ E₂)
 
 /-- The morphism of presheaves of commutative rings `A(U)[E₁(U)] ⟶ A(U)[E₂(U)]` renaming the
 variables along a morphism `h : E₁ ⟶ E₂` of presheaves of sets.  It is the identity on

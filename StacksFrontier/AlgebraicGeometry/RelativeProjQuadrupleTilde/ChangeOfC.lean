@@ -81,25 +81,25 @@ theorem fibre_pos (k : ℕ) (x : sectionModulePieces ℳ U.val ((k : ℤ) * d))
     (p : ProjectiveSpectrum (s.sectionRingGrading U.val))
     (hp : p ∈ ProjectiveSpectrum.basicOpen (s.sectionRingGrading U.val) (cHom U.val c))
     (hp' : p ∈ ProjectiveSpectrum.basicOpen (s.sectionRingGrading U.val) (cHom U.val c')) :
-    moduleToFiber (M := sectionModule ℳ U.val) (s.sectionRingGrading U.val) (cHom U.val c) ⟨p, hp⟩
+    ProjectiveSpectrum.Proj.moduleToFiber (M := sectionModule ℳ U.val) (s.sectionRingGrading U.val) (cHom U.val c) ⟨p, hp⟩
         (fracElt ℳ U.val c k x).val =
       HomogeneousLocalization.val
           (HomogeneousLocalization.mapId _ (Q := p.asHomogeneousIdeal.toIdeal.primeCompl)
             (Submonoid.powers_le.mpr hp) (ratioPow U c c' k)) •
-        moduleToFiber (M :=
+        ProjectiveSpectrum.Proj.moduleToFiber (M :=
             sectionModule ℳ U.val) (s.sectionRingGrading U.val) (cHom U.val c') ⟨p, hp'⟩
           (fracElt ℳ U.val c' k x).val := by
   have e1 := fracElt_val_eq ℳ U.val c k x k 0 (by simp)
   have e2 := fracElt_val_eq ℳ U.val c' k x k 0 (by simp)
-  refine (congrArg (moduleToFiber (M := sectionModule ℳ U.val) (s.sectionRingGrading U.val)
+  refine (congrArg (ProjectiveSpectrum.Proj.moduleToFiber (M := sectionModule ℳ U.val) (s.sectionRingGrading U.val)
     (cHom U.val c) ⟨p, hp⟩) e1).trans ?_
   refine Eq.trans ?_ (congrArg (fun z => HomogeneousLocalization.val
           (HomogeneousLocalization.mapId _ (Q := p.asHomogeneousIdeal.toIdeal.primeCompl)
             (Submonoid.powers_le.mpr hp) (ratioPow U c c' k)) •
-        moduleToFiber (M := sectionModule ℳ U.val) (s.sectionRingGrading U.val)
+        ProjectiveSpectrum.Proj.moduleToFiber (M := sectionModule ℳ U.val) (s.sectionRingGrading U.val)
             (cHom U.val c') ⟨p, hp'⟩
           z) e2).symm
-  rw [moduleToFiber_mk, moduleToFiber_mk]
+  rw [ProjectiveSpectrum.Proj.moduleToFiber_mk, ProjectiveSpectrum.Proj.moduleToFiber_mk]
   have hv : HomogeneousLocalization.val (HomogeneousLocalization.mapId _
       (Q := p.asHomogeneousIdeal.toIdeal.primeCompl) (Submonoid.powers_le.mpr hp)
         (ratioPow U c c' k)) =
@@ -116,25 +116,25 @@ theorem fibre_neg (k : ℕ) (x : sectionModulePieces ℳ U.val (-(k : ℤ) * d))
     (p : ProjectiveSpectrum (s.sectionRingGrading U.val))
     (hp : p ∈ ProjectiveSpectrum.basicOpen (s.sectionRingGrading U.val) (cHom U.val c))
     (hp' : p ∈ ProjectiveSpectrum.basicOpen (s.sectionRingGrading U.val) (cHom U.val c')) :
-    moduleToFiber (M := sectionModule ℳ U.val) (s.sectionRingGrading U.val) (cHom U.val c) ⟨p, hp⟩
+    ProjectiveSpectrum.Proj.moduleToFiber (M := sectionModule ℳ U.val) (s.sectionRingGrading U.val) (cHom U.val c) ⟨p, hp⟩
         (fracElt ℳ U.val c (-(k : ℤ)) x).val =
       HomogeneousLocalization.val
           (HomogeneousLocalization.mapId _ (Q := p.asHomogeneousIdeal.toIdeal.primeCompl)
             (Submonoid.powers_le.mpr hp') (ratioPow U c' c k)) •
-        moduleToFiber (M :=
+        ProjectiveSpectrum.Proj.moduleToFiber (M :=
             sectionModule ℳ U.val) (s.sectionRingGrading U.val) (cHom U.val c') ⟨p, hp'⟩
           (fracElt ℳ U.val c' (-(k : ℤ)) x).val := by
   have e1 := fracElt_val_eq ℳ U.val c (-(k : ℤ)) x 0 k (by simp)
   have e2 := fracElt_val_eq ℳ U.val c' (-(k : ℤ)) x 0 k (by simp)
-  refine (congrArg (moduleToFiber (M := sectionModule ℳ U.val) (s.sectionRingGrading U.val)
+  refine (congrArg (ProjectiveSpectrum.Proj.moduleToFiber (M := sectionModule ℳ U.val) (s.sectionRingGrading U.val)
     (cHom U.val c) ⟨p, hp⟩) e1).trans ?_
   refine Eq.trans ?_ (congrArg (fun z => HomogeneousLocalization.val
           (HomogeneousLocalization.mapId _ (Q := p.asHomogeneousIdeal.toIdeal.primeCompl)
             (Submonoid.powers_le.mpr hp') (ratioPow U c' c k)) •
-        moduleToFiber (M := sectionModule ℳ U.val) (s.sectionRingGrading U.val)
+        ProjectiveSpectrum.Proj.moduleToFiber (M := sectionModule ℳ U.val) (s.sectionRingGrading U.val)
             (cHom U.val c') ⟨p, hp'⟩
           z) e2).symm
-  rw [moduleToFiber_mk, moduleToFiber_mk]
+  rw [ProjectiveSpectrum.Proj.moduleToFiber_mk, ProjectiveSpectrum.Proj.moduleToFiber_mk]
   have hv : HomogeneousLocalization.val (HomogeneousLocalization.mapId _
       (Q := p.asHomogeneousIdeal.toIdeal.primeCompl) (Submonoid.powers_le.mpr hp')
         (ratioPow U c' c k)) =
@@ -260,7 +260,7 @@ variable {T : Scheme.{u}} {L : SheafOfModules.{u} (structureRingSheaf T.toRinged
   [Stacks.SheafOfModules.IsInvertible T.toRingedSpace.presheaf (isSheafStruct T) L]
 
 /-- The functions on `T`, as the degree-zero part of the ring of Laurent sections. -/
-def degZero : (structureRingSheaf T.toRingedSpace).obj.obj (op ⊤) →+* Ring L (op ⊤) where
+def degZero : (structureRingSheaf T.toRingedSpace).obj.obj (op ⊤) →+* LaurentSections.Ring L (op ⊤) where
   toFun r := DirectSum.of ((laurent L).sectionsPiece (op ⊤)) 0 (r • (laurent L).one.eval (op ⊤))
   map_one' := by rw [one_smul, one_eq]
   map_mul' r r' := by
@@ -275,11 +275,11 @@ theorem degZero_mul_of (r : (structureRingSheaf T.toRingedSpace).obj.obj (op ⊤
       DirectSum.of ((laurent L).sectionsPiece (op ⊤)) i (r • y) :=
   (smul_of (op ⊤) r i y).symm
 
-variable (w w' : (Ring L (op ⊤))ˣ)
-  (hw : ∃ σ, (w : Ring L (op ⊤)) = DirectSum.of _ 1 σ)
-  (hw' : ∃ τ, ((w⁻¹ : (Ring L (op ⊤))ˣ) : Ring L (op ⊤)) = DirectSum.of _ (-1) τ)
-  (hv : ∃ σ, (w' : Ring L (op ⊤)) = DirectSum.of _ 1 σ)
-  (hv' : ∃ τ, ((w'⁻¹ : (Ring L (op ⊤))ˣ) : Ring L (op ⊤)) = DirectSum.of _ (-1) τ)
+variable (w w' : (LaurentSections.Ring L (op ⊤))ˣ)
+  (hw : ∃ σ, (w : LaurentSections.Ring L (op ⊤)) = DirectSum.of _ 1 σ)
+  (hw' : ∃ τ, ((w⁻¹ : (LaurentSections.Ring L (op ⊤))ˣ) : LaurentSections.Ring L (op ⊤)) = DirectSum.of _ (-1) τ)
+  (hv : ∃ σ, (w' : LaurentSections.Ring L (op ⊤)) = DirectSum.of _ 1 σ)
+  (hv' : ∃ τ, ((w'⁻¹ : (LaurentSections.Ring L (op ⊤))ˣ) : LaurentSections.Ring L (op ⊤)) = DirectSum.of _ (-1) τ)
   (u : ((structureRingSheaf T.toRingedSpace).obj.obj (op ⊤))ˣ)
 
 variable (L) in
@@ -294,7 +294,7 @@ theorem degZero_injective : Function.Injective (degZero (L := L)) := by
 include hw hw' hv hv' in
 /-- If `w' = r · w` in degree one, then `w' = degZero r * w` as Laurent sections. -/
 theorem val_eq_degZero_mul (r : (structureRingSheaf T.toRingedSpace).obj.obj (op ⊤))
-    (h : pw w' 1 = r • pw w 1) : (w' : Ring L (op ⊤)) = degZero r * (w : Ring L (op ⊤)) := by
+    (h : pw w' 1 = r • pw w 1) : (w' : LaurentSections.Ring L (op ⊤)) = degZero r * (w : LaurentSections.Ring L (op ⊤)) := by
   have e1 := of_pw w hw hw' 1
   have e2 := of_pw w' hv hv' 1
   rw [zpow_one] at e1 e2
@@ -308,9 +308,9 @@ theorem mul_eq_one_of_pw (r r' : (structureRingSheaf T.toRingedSpace).obj.obj (o
   have e := val_eq_degZero_mul w w' hw hw' hv hv' r h
   have e' := val_eq_degZero_mul w' w hv hv' hw hw' r' h'
   apply degZero_injective (L := L)
-  have h2 : degZero (L := L) (r' * r) * (w : Ring L (op ⊤)) = 1 * w := by
+  have h2 : degZero (L := L) (r' * r) * (w : LaurentSections.Ring L (op ⊤)) = 1 * w := by
     rw [map_mul, mul_assoc, ← e, ← e', one_mul]
-  have h3 := congrArg (· * ((w⁻¹ : (Ring L (op ⊤))ˣ) : Ring L (op ⊤))) h2
+  have h3 := congrArg (· * ((w⁻¹ : (LaurentSections.Ring L (op ⊤))ˣ) : LaurentSections.Ring L (op ⊤))) h2
   simp only [mul_assoc, Units.mul_inv, _root_.mul_one] at h3
   rw [h3, map_one]
 
@@ -441,7 +441,7 @@ variable (hgf : ∀ r : s.base.ringCatSheaf.obj.obj (op U.val),
     f.appLE U.val ⊤ hf r = g.appLE _ ⊤ hg' (Proj.awayToSection _ _ (baseFrac U c' r)))
   {L : SheafOfModules.{u} (structureRingSheaf T.toRingedSpace)}
   [Stacks.SheafOfModules.IsInvertible T.toRingedSpace.presheaf (isSheafStruct T) L]
-  (ψ : Twisting f s.algebra (d : ℤ) L) (w w' : (Ring L (op ⊤))ˣ)
+  (ψ : Twisting f s.algebra (d : ℤ) L) (w w' : (LaurentSections.Ring L (op ⊤))ˣ)
   (hCP : ∀ (i : ℕ) (a : s.sectionPieces U.val (i * d)),
     ((laurent L).piece i).val.map (homOfLE hf).op (ψ.sectionHom i (op U.val) a) =
       (show (structureRingSheaf T.toRingedSpace).obj.obj (op ⊤) from kappaSec U c g hg i a) •
@@ -450,10 +450,10 @@ variable (hgf : ∀ r : s.base.ringCatSheaf.obj.obj (op U.val),
     ((laurent L).piece i).val.map (homOfLE hf).op (ψ.sectionHom i (op U.val) a) =
       (show (structureRingSheaf T.toRingedSpace).obj.obj (op ⊤) from kappaSec U c' g hg' i a) •
         pw w' i)
-  (hw : ∃ σ, (w : Ring L (op ⊤)) = DirectSum.of _ 1 σ)
-  (hw' : ∃ τ, ((w⁻¹ : (Ring L (op ⊤))ˣ) : Ring L (op ⊤)) = DirectSum.of _ (-1) τ)
-  (hv : ∃ σ, (w' : Ring L (op ⊤)) = DirectSum.of _ 1 σ)
-  (hv' : ∃ τ, ((w'⁻¹ : (Ring L (op ⊤))ˣ) : Ring L (op ⊤)) = DirectSum.of _ (-1) τ)
+  (hw : ∃ σ, (w : LaurentSections.Ring L (op ⊤)) = DirectSum.of _ 1 σ)
+  (hw' : ∃ τ, ((w⁻¹ : (LaurentSections.Ring L (op ⊤))ˣ) : LaurentSections.Ring L (op ⊤)) = DirectSum.of _ (-1) τ)
+  (hv : ∃ σ, (w' : LaurentSections.Ring L (op ⊤)) = DirectSum.of _ 1 σ)
+  (hv' : ∃ τ, ((w'⁻¹ : (LaurentSections.Ring L (op ⊤))ˣ) : LaurentSections.Ring L (op ⊤)) = DirectSum.of _ (-1) τ)
   (hd : 0 < d)
 
 include hCP hCP' in

@@ -54,7 +54,8 @@ each is elaborated on its own.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Cardinal IsLocalRing
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.Cardinal _root_.IsLocalRing
 
 universe u v w uAux vAux
 
@@ -159,19 +160,19 @@ private theorem spec_k_lt_cutoff (B : AlgebraicGeometry.BigFppfSite.{u})
     (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x₀ : X)
     (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ = Over.mk
       (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
-    (Spec (CommRingCat.of k)).size < B.cutoff := by
+    (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of k))) < B.cutoff := by
   have hleft : B.inclusion.obj (p.obj x₀).left = Spec (CommRingCat.of k) := by
     simpa [Functor.comp_obj, Over.post_obj] using congrArg Over.left hx₀
-  have hsize : (B.inclusion.obj (p.obj x₀).left).size < B.cutoff :=
+  have hsize : (AlgebraicGeometry.Scheme.size (B.inclusion.obj (p.obj x₀).left)) < B.cutoff :=
     (p.obj x₀).left.property
   exact hleft ▸ hsize
 
 private theorem spec_artinian_size_lt (B : AlgebraicGeometry.BigFppfSite.{u})
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     (A : Deformation.ArtinianLocalAlgCat.{u, u, u} Λ k)
-    (hk : (Spec (CommRingCat.of k)).size < B.cutoff) :
-    (Spec (CommRingCat.of A)).size < B.cutoff := by
-  apply Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hk
+    (hk : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of k))) < B.cutoff) :
+    (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < B.cutoff := by
+  apply AlgebraicGeometry.Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hk
   exact mk_le_of_finiteLength k A A.residueEquiv.toRingEquiv
 
 private noncomputable def siteSpecObj (B : AlgebraicGeometry.BigFppfSite.{u})
@@ -179,7 +180,7 @@ private noncomputable def siteSpecObj (B : AlgebraicGeometry.BigFppfSite.{u})
     [CommRing Λ] [Field k] [Algebra Λ k]
     (iΛ : Spec (.of Λ) ⟶ S)
     (A : Deformation.ArtinianLocalAlgCat.{u, u, u} Λ k)
-    (hA : (Spec (CommRingCat.of A)).size < B.cutoff) :
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < B.cutoff) :
     AlgebraicGeometry.BigFppfOver B S hS := by
   let X := B.obj hA
   let Y := B.obj hS
@@ -190,7 +191,7 @@ private noncomputable def siteSpecObj (B : AlgebraicGeometry.BigFppfSite.{u})
 private noncomputable def siteSpecKObj
     (B : AlgebraicGeometry.BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-    (iΛ : Spec (.of Λ) ⟶ S) (hk : (Spec (CommRingCat.of k)).size < B.cutoff) :
+    (iΛ : Spec (.of Λ) ⟶ S) (hk : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of k))) < B.cutoff) :
     AlgebraicGeometry.BigFppfOver B S hS := by
   let X := B.obj hk
   let Y := B.obj hS
@@ -201,7 +202,7 @@ private noncomputable def siteSpecKObj
 private theorem siteSpecKObj_post
     (B : AlgebraicGeometry.BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-    (iΛ : Spec (.of Λ) ⟶ S) (hk : (Spec (CommRingCat.of k)).size < B.cutoff) :
+    (iΛ : Spec (.of Λ) ⟶ S) (hk : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of k))) < B.cutoff) :
     (Over.post B.inclusion).obj (siteSpecKObj B hS iΛ hk) =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) := by
   change Over.mk (B.inclusion.map (B.inclusion.preimage _)) = _
@@ -211,7 +212,7 @@ private theorem siteSpecKObj_post
 private theorem siteSpecKObj_post_hom
     (B : AlgebraicGeometry.BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-    (iΛ : Spec (.of Λ) ⟶ S) (hk : (Spec (CommRingCat.of k)).size < B.cutoff) :
+    (iΛ : Spec (.of Λ) ⟶ S) (hk : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of k))) < B.cutoff) :
     ((Over.post B.inclusion).obj (siteSpecKObj B hS iΛ hk)).hom =
       Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ := by
   change B.inclusion.map (B.inclusion.preimage _) = _
@@ -222,7 +223,7 @@ private theorem siteSpecObj_post (B : AlgebraicGeometry.BigFppfSite.{u})
     [CommRing Λ] [Field k] [Algebra Λ k]
     (iΛ : Spec (.of Λ) ⟶ S)
     (A : Deformation.ArtinianLocalAlgCat.{u, u, u} Λ k)
-    (hA : (Spec (CommRingCat.of A)).size < B.cutoff) :
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < B.cutoff) :
     (Over.post B.inclusion).obj (siteSpecObj B hS iΛ A hA) =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ) := by
   change Over.mk (B.inclusion.map (B.inclusion.preimage _)) = _
@@ -234,7 +235,7 @@ private theorem siteSpecObj_post_hom (B : AlgebraicGeometry.BigFppfSite.{u})
     [CommRing Λ] [Field k] [Algebra Λ k]
     (iΛ : Spec (.of Λ) ⟶ S)
     (A : Deformation.ArtinianLocalAlgCat.{u, u, u} Λ k)
-    (hA : (Spec (CommRingCat.of A)).size < B.cutoff) :
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < B.cutoff) :
     ((Over.post B.inclusion).obj (siteSpecObj B hS iΛ A hA)).hom =
       Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ := by
   change B.inclusion.map (B.inclusion.preimage _) = _
@@ -288,8 +289,8 @@ private noncomputable def siteResidueMap
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     (iΛ : Spec (.of Λ) ⟶ S)
     (A : Deformation.ArtinianLocalAlgCat.{u, u, u} Λ k)
-    (hA : (Spec (CommRingCat.of A)).size < B.cutoff)
-    (hk : (Spec (CommRingCat.of k)).size < B.cutoff) :
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < B.cutoff)
+    (hk : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of k))) < B.cutoff) :
     siteSpecKObj B hS iΛ hk ⟶ siteSpecObj B hS iΛ A hA := by
   refine Over.homMk (B.inclusion.preimage
     (Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap A)))) ?_
@@ -317,8 +318,8 @@ private noncomputable def siteSpecMap (B : AlgebraicGeometry.BigFppfSite.{u})
     [CommRing Λ] [Field k] [Algebra Λ k]
     (iΛ : Spec (.of Λ) ⟶ S)
     {A A' : Deformation.ArtinianLocalAlgCat.{u, u, u} Λ k}
-    (hA : (Spec (CommRingCat.of A)).size < B.cutoff)
-    (hA' : (Spec (CommRingCat.of A')).size < B.cutoff)
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < B.cutoff)
+    (hA' : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A'))) < B.cutoff)
     (f : A ⟶ A') : siteSpecObj B hS iΛ A' hA' ⟶ siteSpecObj B hS iΛ A hA := by
   refine Over.homMk (B.inclusion.preimage
     (Spec.map (CommRingCat.ofHom f.hom.toRingHom))) ?_
@@ -331,8 +332,8 @@ private theorem siteResidueMap_triangle
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     (iΛ : Spec (.of Λ) ⟶ S)
     (A : Deformation.ArtinianLocalAlgCat.{u, u, u} Λ k)
-    (hA : (Spec (CommRingCat.of A)).size < B.cutoff)
-    (hk : (Spec (CommRingCat.of k)).size < B.cutoff) :
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < B.cutoff)
+    (hk : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of k))) < B.cutoff) :
     Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap A)) ≫
       ((Over.post B.inclusion).obj (siteSpecObj B hS iΛ A hA)).hom =
     ((Over.post B.inclusion).obj (siteSpecKObj B hS iΛ hk)).hom := by
@@ -344,8 +345,8 @@ private theorem siteResidueMap_post
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     (iΛ : Spec (.of Λ) ⟶ S)
     (A : Deformation.ArtinianLocalAlgCat.{u, u, u} Λ k)
-    (hA : (Spec (CommRingCat.of A)).size < B.cutoff)
-    (hk : (Spec (CommRingCat.of k)).size < B.cutoff) :
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < B.cutoff)
+    (hk : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of k))) < B.cutoff) :
     (Over.post B.inclusion).map (siteResidueMap B hS iΛ A hA hk) =
       Over.homMk (Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap A)))
         (siteResidueMap_triangle B hS iΛ A hA hk) := by
@@ -358,8 +359,8 @@ private theorem siteResidueMap_left
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     (iΛ : Spec (.of Λ) ⟶ S)
     (A : Deformation.ArtinianLocalAlgCat.{u, u, u} Λ k)
-    (hA : (Spec (CommRingCat.of A)).size < B.cutoff)
-    (hk : (Spec (CommRingCat.of k)).size < B.cutoff) :
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < B.cutoff)
+    (hk : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of k))) < B.cutoff) :
     B.inclusion.map (Over.Hom.left (siteResidueMap B hS iΛ A hA hk)) =
       eqToHom (congrArg Over.left (siteSpecKObj_post B hS iΛ hk)) ≫
         Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap A)) ≫
@@ -376,8 +377,8 @@ private theorem siteSpecMap_triangle
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     (iΛ : Spec (.of Λ) ⟶ S)
     {A A' : Deformation.ArtinianLocalAlgCat.{u, u, u} Λ k}
-    (hA : (Spec (CommRingCat.of A)).size < B.cutoff)
-    (hA' : (Spec (CommRingCat.of A')).size < B.cutoff)
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < B.cutoff)
+    (hA' : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A'))) < B.cutoff)
     (f : A ⟶ A') :
     Spec.map (CommRingCat.ofHom f.hom.toRingHom) ≫
       ((Over.post B.inclusion).obj (siteSpecObj B hS iΛ A hA)).hom =
@@ -390,8 +391,8 @@ private theorem siteSpecMap_post
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     (iΛ : Spec (.of Λ) ⟶ S)
     {A A' : Deformation.ArtinianLocalAlgCat.{u, u, u} Λ k}
-    (hA : (Spec (CommRingCat.of A)).size < B.cutoff)
-    (hA' : (Spec (CommRingCat.of A')).size < B.cutoff)
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < B.cutoff)
+    (hA' : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A'))) < B.cutoff)
     (f : A ⟶ A') :
     (Over.post B.inclusion).map (siteSpecMap B hS iΛ hA hA' f) =
       Over.homMk (Spec.map (CommRingCat.ofHom f.hom.toRingHom))
@@ -405,8 +406,8 @@ private theorem siteSpecMap_left
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     (iΛ : Spec (.of Λ) ⟶ S)
     {A A' : Deformation.ArtinianLocalAlgCat.{u, u, u} Λ k}
-    (hA : (Spec (CommRingCat.of A)).size < B.cutoff)
-    (hA' : (Spec (CommRingCat.of A')).size < B.cutoff)
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < B.cutoff)
+    (hA' : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A'))) < B.cutoff)
     (f : A ⟶ A') :
     B.inclusion.map (Over.Hom.left (siteSpecMap B hS iΛ hA hA' f)) =
       eqToHom (congrArg Over.left (siteSpecObj_post B hS iΛ A' hA')) ≫
@@ -421,9 +422,9 @@ private theorem siteResidueMap_comp_siteSpecMap
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     (iΛ : Spec (.of Λ) ⟶ S)
     {A A' : Deformation.ArtinianLocalAlgCat.{u, u, u} Λ k}
-    (hA : (Spec (CommRingCat.of A)).size < B.cutoff)
-    (hA' : (Spec (CommRingCat.of A')).size < B.cutoff)
-    (hk : (Spec (CommRingCat.of k)).size < B.cutoff)
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < B.cutoff)
+    (hA' : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A'))) < B.cutoff)
+    (hk : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of k))) < B.cutoff)
     (f : A ⟶ A') :
     siteResidueMap B hS iΛ A' hA' hk ≫
       siteSpecMap B hS iΛ hA hA' f =
@@ -464,8 +465,8 @@ private theorem siteSpecMap_transport_left
       (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (a b : Deformation.Artin.DeformationObject iΛ
       (p ⋙ Over.post B.inclusion) x₀ hx₀)
-    (ha : (Spec (CommRingCat.of a.algebra)).size < B.cutoff)
-    (hb : (Spec (CommRingCat.of b.algebra)).size < B.cutoff)
+    (ha : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of a.algebra))) < B.cutoff)
+    (hb : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of b.algebra))) < B.cutoff)
     (haPoint : p.obj a.point = siteSpecObj B hS iΛ a.algebra ha)
     (hbPoint : p.obj b.point = siteSpecObj B hS iΛ b.algebra hb)
     (g : a.algebra ⟶ b.algebra) :
@@ -551,7 +552,7 @@ private noncomputable def deformationObjectOfLift
     (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ = Over.mk
       (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (A : Deformation.ArtinianLocalAlgCat.{u, u, u} Λ k)
-    (hA : (Spec (CommRingCat.of A)).size < B.cutoff) {y : X} (χ : x₀ ⟶ y)
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < B.cutoff) {y : X} (χ : x₀ ⟶ y)
     (hy : p.obj y = siteSpecObj B hS iΛ A hA)
     (hχ : p.map χ = eqToHom (specialPoint_baseSite B hS iΛ p x₀ hx₀) ≫
       siteResidueMap B hS iΛ A hA (spec_k_lt_cutoff B hS iΛ p x₀ hx₀) ≫ eqToHom hy.symm) :
@@ -585,7 +586,7 @@ variable (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ = Over.mk
   (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
 
 private theorem fibered_hom_ext {D E : Type*} [Category D] [Category E]
-    {q : D ⥤ E} (hq : q.IsFiberedInGroupoids) {a b c : D}
+    {q : D ⥤ E} (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) {a b c : D}
     (f g : a ⟶ b) (h : b ⟶ c) (hmap : q.map f = q.map g)
     (hcomp : f ≫ h = g ≫ h) : f = g := by
   obtain ⟨l, hl, hu⟩ := hq.unique_lift h (g ≫ h) (q.map g) (by simp)
@@ -600,7 +601,7 @@ private theorem residueMap_residueFieldObject
   rfl
 
 private theorem fibered_isIso {D E : Type*} [Category D] [Category E]
-    {q : D ⥤ E} (hq : q.IsFiberedInGroupoids) {a b : D}
+    {q : D ⥤ E} (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) {a b : D}
     (f : a ⟶ b) [IsIso (q.map f)] : IsIso f := by
   let := hq.isStronglyCartesian f
   exact Functor.IsStronglyCartesian.isIso_of_base_isIso (p := q) (f := q.map f) f
@@ -644,7 +645,7 @@ private noncomputable def deformationMorphismOfIsIso
 predeformation category. -/
 @[stacks 07T5]
 public theorem predeformationCategory_isPredeformationCategory
-    (hp : p.IsFiberedInGroupoids) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     let C := Deformation.Artin.predeformationCategory iΛ
       (p ⋙ Over.post B.inclusion) x₀ hx₀
     letI : Category C.carrier := C.category
@@ -659,7 +660,7 @@ public theorem predeformationCategory_isPredeformationCategory
     simp
   change Deformation.IsPredeformationCategory C.projection
   refine ⟨?_, ?_⟩
-  · change C.projection.op.IsFiberedInGroupoids
+  · change (CategoryTheory.Functor.IsFiberedInGroupoids C.projection.op)
     refine { exists_lift := ?_, unique_lift := ?_ }
     · intro V U f x hx
       let d := C.objects x.unop
@@ -668,9 +669,9 @@ public theorem predeformationCategory_isPredeformationCategory
           d.algebra = C.projection.obj x.unop := (C.object_projection _).symm
           _ = U.unop := congrArg Opposite.unop hx
       let hk := spec_k_lt_cutoff B hS iΛ p x₀ hx₀
-      have hA : (Spec (CommRingCat.of d.algebra)).size < B.cutoff :=
+      have hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of d.algebra))) < B.cutoff :=
         spec_artinian_size_lt B d.algebra hk
-      have hA' : (Spec (CommRingCat.of V.unop)).size < B.cutoff :=
+      have hA' : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of V.unop))) < B.cutoff :=
         spec_artinian_size_lt B V.unop hk
       let g : d.algebra ⟶ V.unop := eqToHom hxA ≫ f.unop
       let s : siteSpecObj B hS iΛ V.unop hA' ⟶
@@ -1069,3 +1070,4 @@ public theorem predeformationCategory_isPredeformationCategory
         exact (C.morphisms a.val b.val t.val).triangle.trans m.triangle.symm
 
 end Deformation.Artin
+end Stacks

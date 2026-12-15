@@ -49,7 +49,7 @@ attribute [local instance] AlgebraicGeometry.Etale.isStableUnderComposition
 theorem isZero_rightDerived_pushforward_of_affineEtale {X Y : Scheme.{u}} (h : Y ⟶ X) (r : ℕ)
     (G : Sheaf Y.smallEtaleTopology Ab.{u + 1})
     (H : ∀ Z : X.AffineEtale, IsZero (((sheafToPresheaf Y.smallEtaleTopology Ab.{u + 1} ⋙
-      (evaluation (Y.Etale)ᵒᵖ Ab.{u + 1}).obj
+      (CategoryTheory.evaluation (Y.Etale)ᵒᵖ Ab.{u + 1}).obj
         (op ((smallEtaleBaseChange h).obj ((AffineEtale.Spec X).obj Z)))).rightDerived r).obj G)) :
     IsZero (((smallEtalePushforwardAb h).rightDerived r).obj G) := by
   refine
@@ -78,7 +78,7 @@ theorem isZero_rightDerived_sectionsOverObject_of_subsingleton {Y : Scheme.{u}} 
     [HasExt.{u + 1} (Sheaf W.left.smallEtaleTopology Ab.{u + 1})]
     (H : Subsingleton (Sheaf.H.{u + 1, u + 1} ((etaleRestriction.{u, 0} (W.left ↘ Y)).obj G) r)) :
     IsZero (((sheafToPresheaf Y.smallEtaleTopology Ab.{u + 1} ⋙
-      (evaluation (Y.Etale)ᵒᵖ Ab.{u + 1}).obj (op W)).rightDerived r).obj G) :=
+      (CategoryTheory.evaluation (Y.Etale)ᵒᵖ Ab.{u + 1}).obj (op W)).rightDerived r).obj G) :=
   (((Stacks.Cohomology.GlobalSections.subsingleton_sheafH_iff_isZero_rightDerivedΓ.{0}
       W.left.smallEtaleTopology _ r).1 H)).of_iso
     ((rightDerivedSectionsOverObjectIso.{0} W r).app G)

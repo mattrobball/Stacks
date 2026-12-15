@@ -67,13 +67,15 @@ of its counit at the cartesian sheaves. On abelian sheaves the inverse image is
 * [Stacks Project, Section 0DHI](https://stacks.math.columbia.edu/tag/0DHI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe u
 
 namespace CategoryTheory.Functor.FullyFaithful
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.FullyFaithful
 
 /-- **The essential image of a fully faithful functor preserving equalizers is closed under
 equalizers.** -/
@@ -93,10 +95,11 @@ theorem mem_essImage_of_isLimit_fork {C D : Type*} [Category C] [Category D] {L 
 end CategoryTheory.Functor.FullyFaithful
 
 namespace AlgebraicGeometry.BigPHSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 open Space
 
-variable {S : Scheme.{u}} (P : BigPHSpaceSite S) {A : SimplicialObject.Augmented P.Spaces}
+variable {S : AlgebraicGeometry.Scheme.{u}} (P : BigPHSpaceSite S) {A : SimplicialObject.Augmented P.Spaces}
 
 /-- The vertex map `U_0 ⟶ U_0` is proper, being the identity. -/
 theorem isProper_vertex_zero :
@@ -116,14 +119,14 @@ theorem isProper_vertex_one (hA : IsProperHypercovering P.fppfSite S P.fppf_mem 
     fin_cases x
     rfl
   have e : A.left.map (SimplexCategory.const ⦋0⦌ ⦋1⦌ 0).op =
-      (SimplicialObject.Augmented.firstMatchingArrow A).hom ≫ pullback.fst a₀ a₀ := by
-    rw [hc, SimplicialObject.Augmented.firstMatchingArrow_hom_fst]
+      (CategoryTheory.SimplicialObject.Augmented.firstMatchingArrow A).hom ≫ pullback.fst a₀ a₀ := by
+    rw [hc, CategoryTheory.SimplicialObject.Augmented.firstMatchingArrow_hom_fst]
     rfl
   have hfst : Space.IsProper P.fppfSite S P.fppf_mem (pullback.fst a₀ a₀).hom :=
     (Space.isProper_isStableUnderBaseChange P.fppfSite S P.fppf_mem).of_isPullback
       (IsPullback.of_hasPullback a₀ a₀).flip hA.map_zero.1
   rw [e]
-  exact Space.isProper_comp' P.fppfSite S P.fppf_mem _ _ (pullback a₀ a₀).property
+  exact Space.isProper_comp' P.fppfSite S P.fppf_mem _ _ (Limits.pullback a₀ a₀).property
     (A.left.obj (op ⦋0⦌)).property hA.map_one.1 hfst
 
 /-- The direct image along the augmentation of degree `k` of `(Spaces/U)_{ph, total}` of the
@@ -134,15 +137,15 @@ theorem mem_essImage_componentAugmentation_pushforward
     (hA : IsProperHypercovering P.fppfSite S P.fppf_mem A) (k : ℕ)
     (hk : Space.IsProper P.fppfSite S P.fppf_mem
       (A.left.map (SimplexCategory.const ⦋0⦌ ⦋k⦌ 0).op).hom)
-    (F : Sheaf (SimplicialOver.totalTopology P.topology A.left) (Type (u + 1)))
+    (F : Sheaf (CategoryTheory.SimplicialOver.totalTopology P.topology A.left) (Type (u + 1)))
     (h : (spacesEtaleComparisonMorphism P.topology (A.left.obj (op ⦋k⦌))).inverseImage.essImage
       ((phRestrict A P.topology (op ⦋k⦌)).obj F)) :
     (spacesEtaleComparisonMorphism P.topology A.right).inverseImage.essImage
-      ((SimplicialSiteSituation.Augmentation.componentAugmentation
-        (SimplicialOver.situation P.topology A.left) (Cat.of (Over A.right))
-        (P.topology.over A.right) (SimplicialOver.augmentation P.topology A.left A.hom)
+      ((CategoryTheory.SimplicialSiteSituation.Augmentation.componentAugmentation
+        (CategoryTheory.SimplicialOver.situation P.topology A.left) (Cat.of (Over A.right))
+        (P.topology.over A.right) (CategoryTheory.SimplicialOver.augmentation P.topology A.left A.hom)
           ⦋k⦌).pushforward.obj
-        ((SimplicialOver.situation P.topology A.left).restrict ⦋k⦌ |>.obj F)) :=
+        ((CategoryTheory.SimplicialOver.situation P.topology A.left).restrict ⦋k⦌ |>.obj F)) :=
   mem_essImage_bigPHMorphism_pushforward P (A.hom.app (op ⦋0⦌)) hA.isProper_zero
     (mem_essImage_bigPHMorphism_pushforward P _ hk h)
 
@@ -160,22 +163,22 @@ Stacks 0DGX (1); and the essential image of the fully faithful exact functor `h_
 under equalizers. -/
 theorem mem_essImage_phAugmentation_pushforward
     (hA : IsProperHypercovering P.fppfSite S P.fppf_mem A)
-    (F : Sheaf (SimplicialOver.totalTopology P.topology A.left) (Type (u + 1)))
+    (F : Sheaf (CategoryTheory.SimplicialOver.totalTopology P.topology A.left) (Type (u + 1)))
     (h₀ : (spacesEtaleComparisonMorphism P.topology (A.left.obj (op ⦋0⦌))).inverseImage.essImage
       ((phRestrict A P.topology (op ⦋0⦌)).obj F))
     (h₁ : (spacesEtaleComparisonMorphism P.topology (A.left.obj (op ⦋1⦌))).inverseImage.essImage
       ((phRestrict A P.topology (op ⦋1⦌)).obj F)) :
     (spacesEtaleComparisonMorphism P.topology A.right).inverseImage.essImage
-      ((SimplicialOver.augmentationMorphismOfTopoi P.topology A.left A.hom).pushforward.obj F) := by
-  let a := SimplicialOver.augmentation P.topology A.left A.hom
-  have hlim := SimplicialSiteSituation.Augmentation.totalPushforwardForkIsLimit
-    (SimplicialOver.situation P.topology A.left) (Cat.of (Over A.right))
+      ((CategoryTheory.SimplicialOver.augmentationMorphismOfTopoi P.topology A.left A.hom).pushforward.obj F) := by
+  let a := CategoryTheory.SimplicialOver.augmentation P.topology A.left A.hom
+  have hlim := CategoryTheory.SimplicialSiteSituation.Augmentation.totalPushforwardForkIsLimit
+    (CategoryTheory.SimplicialOver.situation P.topology A.left) (Cat.of (Over A.right))
     (P.topology.over A.right) a F
   have := isIso_spacesEtaleComparison_unit P A.right
   have hff := (spacesEtaleComparisonMorphism P.topology A.right).adj.fullyFaithfulLOfIsIsoUnit
   have := (spacesEtaleComparisonMorphism P.topology A.right).preservesFiniteLimits
-  have hpt := hff.mem_essImage_of_isLimit_fork hlim ?_ ?_
-  · exact hpt.ofIso ((CocontinuousSimplicialSite.Augmentation.totalPushforwardIso a).app F)
+  have hpt := (CategoryTheory.Functor.FullyFaithful.mem_essImage_of_isLimit_fork hff hlim) ?_ ?_
+  · exact hpt.ofIso ((CategoryTheory.CocontinuousSimplicialSite.Augmentation.totalPushforwardIso a).app F)
   · exact mem_essImage_componentAugmentation_pushforward P hA 0 (isProper_vertex_zero P) F h₀
   · exact mem_essImage_componentAugmentation_pushforward P hA 1 (isProper_vertex_one P hA) F h₁
 
@@ -187,7 +190,7 @@ def fullyFaithfulEtaleAugmentationInverseImage
     (etaleAugmentationMorphism A).inverseImage.FullyFaithful := by
   have hX := isIso_spacesEtaleComparison_unit P
   have hffh := fullyFaithfulPhComparisonInverseImage (A := A) P.topology hX
-  have hffph := SimplicialOver.fullyFaithfulAugmentationInverseImage A.left A.hom
+  have hffph := CategoryTheory.SimplicialOver.fullyFaithfulAugmentationInverseImage A.left A.hom
     P.topology.toPretopology (IsProperHypercovering.isHypercoveringAugmentation hA)
     P.toGrothendieck_toPretopology
   haveI := hX A.right
@@ -204,13 +207,13 @@ theorem mem_essImage_etaleAugmentation_inverseImage
     (etaleAugmentationMorphism A).inverseImage.essImage G := by
   have hX := isIso_spacesEtaleComparison_unit P
   have hffh := fullyFaithfulPhComparisonInverseImage (A := A) P.topology hX
-  have hffph := SimplicialOver.fullyFaithfulAugmentationInverseImage A.left A.hom
+  have hffph := CategoryTheory.SimplicialOver.fullyFaithfulAugmentationInverseImage A.left A.hom
     P.topology.toPretopology (IsProperHypercovering.isHypercoveringAugmentation hA)
     P.toGrothendieck_toPretopology
-  let aph := SimplicialOver.augmentationMorphismOfTopoi P.topology A.left A.hom
+  let aph := CategoryTheory.SimplicialOver.augmentationMorphismOfTopoi P.topology A.left A.hom
   let F' := (phComparisonMorphism A P.topology).inverseImage.obj G
   have hF' := isCartesianOnSections_phComparison_inverseImage (A := A) P.topology hX hG
-  obtain ⟨H, ⟨e⟩⟩ := SimplicialOver.mem_essImage_augmentationInverseImage_of_isCartesianOnSections
+  obtain ⟨H, ⟨e⟩⟩ := CategoryTheory.SimplicialOver.mem_essImage_augmentationInverseImage_of_isCartesianOnSections
     A.left A.hom P.topology.toPretopology (IsProperHypercovering.isHypercoveringAugmentation hA)
     P.toGrothendieck_toPretopology F' hF'
   have : IsIso aph.adj.unit :=
@@ -246,8 +249,8 @@ theorem etaleAugmentation_inverseImage_fullyFaithful_of_isProperHypercovering
   have := hff.faithful
   have hess : ∀ G, (etaleAugmentationMorphism A).inverseImage.essImage G ↔
       (etaleSituation A).IsCartesianSheaf G := fun G =>
-    ⟨fun ⟨K, ⟨e⟩⟩ => SimplicialSiteSituation.isCartesianSheaf_of_iso (etaleSituation A) e
-      (SimplicialSiteSituation.Augmentation.isCartesianSheaf_totalMorphismOfTopoi_inverseImage
+    ⟨fun ⟨K, ⟨e⟩⟩ => CategoryTheory.SimplicialSiteSituation.isCartesianSheaf_of_iso (etaleSituation A) e
+      (CategoryTheory.SimplicialSiteSituation.Augmentation.isCartesianSheaf_totalMorphismOfTopoi_inverseImage
         (etaleSituation A) _ _ (etaleAugmentation A) K),
       fun hG => mem_essImage_etaleAugmentation_inverseImage P hA hG⟩
   have hunit : IsIso (etaleAugmentationMorphism A).adj.unit :=
@@ -270,9 +273,9 @@ abelian sheaf. -/
 @[stacks 0DHK "sheaves of abelian groups"]
 theorem etaleAugmentation_abelianInverseImage_fullyFaithful_of_isProperHypercovering
     (hA : IsProperHypercovering P.fppfSite S P.fppf_mem A) :
-    (Sites.abelianInverseImage (etaleAugmentationMorphism A)).Full ∧
-      (Sites.abelianInverseImage (etaleAugmentationMorphism A)).Faithful ∧
-      (∀ G, (Sites.abelianInverseImage (etaleAugmentationMorphism A)).essImage G ↔
+    (CategoryTheory.Sites.abelianInverseImage (etaleAugmentationMorphism A)).Full ∧
+      (CategoryTheory.Sites.abelianInverseImage (etaleAugmentationMorphism A)).Faithful ∧
+      (∀ G, (CategoryTheory.Sites.abelianInverseImage (etaleAugmentationMorphism A)).essImage G ↔
         (etaleSituation A).IsCartesianAbSheaf G) ∧
       (∀ F, IsIso ((Stacks.Topos.AbelianPushforward.abelianInverseImageAdjPushforward
         (etaleSimplicialSite A).totalTopology (etaleAugmentationMorphism A)).unit.app F)) ∧
@@ -298,9 +301,9 @@ theorem etaleAugmentation_abelianInverseImage_fullyFaithful_of_isProperHypercove
   have hff := adj.fullyFaithfulLOfIsIsoUnit
   refine ⟨hff.full, hff.faithful, fun G => ⟨fun ⟨K, ⟨e⟩⟩ => ?_, fun hG => ?_⟩, hunitAb,
     hcounitAb⟩
-  · exact SimplicialSiteSituation.isCartesianSheaf_of_iso (etaleSituation A)
+  · exact CategoryTheory.SimplicialSiteSituation.isCartesianSheaf_of_iso (etaleSituation A)
       ((sheafCompose JU (forget AddCommGrpCat.{u + 1})).mapIso e)
-      (SimplicialSiteSituation.Augmentation.isCartesianAbSheaf_totalInverseImageAb
+      (CategoryTheory.SimplicialSiteSituation.Augmentation.isCartesianAbSheaf_totalInverseImageAb
         (etaleSituation A) _ _ (etaleAugmentation A) K)
   · have := hcounitAb G hG
     exact ⟨_, ⟨asIso (adj.counit.app G)⟩⟩
@@ -308,3 +311,4 @@ theorem etaleAugmentation_abelianInverseImage_fullyFaithful_of_isProperHypercove
 end AlgebraicGeometry.BigPHSpaceSite
 
 end
+end Stacks

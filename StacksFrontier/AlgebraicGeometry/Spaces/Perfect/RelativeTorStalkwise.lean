@@ -40,11 +40,11 @@ is the restriction of scalars of the stalk along the map of stalk rings.
 * [Stacks Project, Tag 04H2](https://stacks.math.columbia.edu/tag/04H2)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
-  AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_addCommGrpCat
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+  Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_addCommGrpCat
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
@@ -53,7 +53,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe u w d e
 
 /-- A point of a site has a nonempty fibre at some member of every family covering the site. -/
-theorem CategoryTheory.GrothendieckTopology.Point.exists_nonempty_fiber_of_coversTop
+theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.Point.exists_nonempty_fiber_of_coversTop
     {C : Type*} [Category C] {J : GrothendieckTopology C} (Φ : J.Point.{w}) {ι : Type*}
     {Y : ι → C} (hY : J.CoversTop Y) : ∃ i, Nonempty (Φ.fiber.obj (Y i)) := by
   obtain ⟨e⟩ := IsCofiltered.nonempty (C := Φ.fiber.Elements)
@@ -217,119 +217,119 @@ namespace AlgebraicGeometry.Space
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- The map of stalks of `f⁻¹𝒪_Y ⟶ 𝒪_X` at a geometric point of `X`. -/
-abbrev inverseImageStalkRingHom (x : GeometricPoint B S hS X.obj) :=
-  Stacks.restrictScalarsStalkRingHom (etaleSitePoint B S hS X.obj x X.property)
-    (inverseImageStructureMap B S hS f)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.inverseImageStalkRingHom (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj) :=
+  Stacks.restrictScalarsStalkRingHom (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+    (Stacks.AlgebraicGeometry.Space.inverseImageStructureMap B S hS f)
 
 /-- The stalk functor at a geometric point of `X`, on `𝒪_X`-modules. -/
-abbrev geometricStalkFunctor (x : GeometricPoint B S hS X.obj) :=
-  RingedSite.stalkFunctor (Z := smallEtaleRingedSite B S hS X.obj X.property)
-    (etaleSitePoint B S hS X.obj x X.property)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.geometricStalkFunctor (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj) :=
+  Stacks.AlgebraicGeometry.RingedSite.stalkFunctor (Z := Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property)
+    (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
 
 /-- The stalk functor at a geometric point of `X`, on `f⁻¹𝒪_Y`-modules. -/
-abbrev inverseImageStalkFunctor (x : GeometricPoint B S hS X.obj) :=
-  RingedSite.stalkFunctor (Z :=
-      inverseImageRingedSite B S hS f) (etaleSitePoint B S hS X.obj x X.property)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.inverseImageStalkFunctor (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj) :=
+  Stacks.AlgebraicGeometry.RingedSite.stalkFunctor (Z :=
+      Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f) (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
 
 /-- The stalk functor at a geometric point of `X` is additive. -/
-theorem geometricStalkFunctor_additive (x : GeometricPoint B S hS X.obj) :
-    (geometricStalkFunctor B S hS x).Additive :=
-  RingedSite.stalkFunctor_additive _
+theorem _root_.Stacks.AlgebraicGeometry.Space.geometricStalkFunctor_additive (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj) :
+    (Stacks.AlgebraicGeometry.Space.geometricStalkFunctor B S hS x).Additive :=
+  Stacks.AlgebraicGeometry.RingedSite.stalkFunctor_additive _
 
-attribute [local instance] AlgebraicGeometry.Space.geometricStalkFunctor_additive
+attribute [local instance] Stacks.AlgebraicGeometry.Space.geometricStalkFunctor_additive
 
 /-- The stalk functor at a geometric point of `X` preserves finite limits. -/
-theorem geometricStalkFunctor_preservesFiniteLimits (x : GeometricPoint B S hS X.obj) :
-    PreservesFiniteLimits (geometricStalkFunctor B S hS x) :=
-  RingedSite.stalkFunctor_preservesFiniteLimits _
+theorem _root_.Stacks.AlgebraicGeometry.Space.geometricStalkFunctor_preservesFiniteLimits (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj) :
+    PreservesFiniteLimits (Stacks.AlgebraicGeometry.Space.geometricStalkFunctor B S hS x) :=
+  Stacks.AlgebraicGeometry.RingedSite.stalkFunctor_preservesFiniteLimits _
 
-attribute [local instance] AlgebraicGeometry.Space.geometricStalkFunctor_preservesFiniteLimits
+attribute [local instance] Stacks.AlgebraicGeometry.Space.geometricStalkFunctor_preservesFiniteLimits
 
 /-- The stalk functor at a geometric point of `X` preserves finite colimits. -/
-theorem geometricStalkFunctor_preservesFiniteColimits (x : GeometricPoint B S hS X.obj) :
-    PreservesFiniteColimits (geometricStalkFunctor B S hS x) :=
-  RingedSite.stalkFunctor_preservesFiniteColimits _
+theorem _root_.Stacks.AlgebraicGeometry.Space.geometricStalkFunctor_preservesFiniteColimits (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj) :
+    PreservesFiniteColimits (Stacks.AlgebraicGeometry.Space.geometricStalkFunctor B S hS x) :=
+  Stacks.AlgebraicGeometry.RingedSite.stalkFunctor_preservesFiniteColimits _
 
-attribute [local instance] AlgebraicGeometry.Space.geometricStalkFunctor_preservesFiniteColimits
+attribute [local instance] Stacks.AlgebraicGeometry.Space.geometricStalkFunctor_preservesFiniteColimits
 
 /-- The stalk functor at a geometric point of `X`, on `f⁻¹𝒪_Y`-modules, is additive. -/
-theorem inverseImageStalkFunctor_additive (x : GeometricPoint B S hS X.obj) :
-    (inverseImageStalkFunctor B S hS f x).Additive :=
-  RingedSite.stalkFunctor_additive _
+theorem _root_.Stacks.AlgebraicGeometry.Space.inverseImageStalkFunctor_additive (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj) :
+    (Stacks.AlgebraicGeometry.Space.inverseImageStalkFunctor B S hS f x).Additive :=
+  Stacks.AlgebraicGeometry.RingedSite.stalkFunctor_additive _
 
-attribute [local instance] AlgebraicGeometry.Space.inverseImageStalkFunctor_additive
+attribute [local instance] Stacks.AlgebraicGeometry.Space.inverseImageStalkFunctor_additive
 
 /-- The stalk functor at a geometric point of `X`, on `f⁻¹𝒪_Y`-modules, preserves finite limits. -/
-theorem inverseImageStalkFunctor_preservesFiniteLimits (x : GeometricPoint B S hS X.obj) :
-    PreservesFiniteLimits (inverseImageStalkFunctor B S hS f x) :=
-  RingedSite.stalkFunctor_preservesFiniteLimits _
+theorem _root_.Stacks.AlgebraicGeometry.Space.inverseImageStalkFunctor_preservesFiniteLimits (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj) :
+    PreservesFiniteLimits (Stacks.AlgebraicGeometry.Space.inverseImageStalkFunctor B S hS f x) :=
+  Stacks.AlgebraicGeometry.RingedSite.stalkFunctor_preservesFiniteLimits _
 
-attribute [local instance] AlgebraicGeometry.Space.inverseImageStalkFunctor_preservesFiniteLimits
+attribute [local instance] Stacks.AlgebraicGeometry.Space.inverseImageStalkFunctor_preservesFiniteLimits
 
 /-- The stalk functor at a geometric point of `X`, on `f⁻¹𝒪_Y`-modules, preserves finite
 colimits. -/
-theorem inverseImageStalkFunctor_preservesFiniteColimits (x : GeometricPoint B S hS X.obj) :
-    PreservesFiniteColimits (inverseImageStalkFunctor B S hS f x) :=
-  RingedSite.stalkFunctor_preservesFiniteColimits _
+theorem _root_.Stacks.AlgebraicGeometry.Space.inverseImageStalkFunctor_preservesFiniteColimits (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj) :
+    PreservesFiniteColimits (Stacks.AlgebraicGeometry.Space.inverseImageStalkFunctor B S hS f x) :=
+  Stacks.AlgebraicGeometry.RingedSite.stalkFunctor_preservesFiniteColimits _
 
-attribute [local instance] AlgebraicGeometry.Space.inverseImageStalkFunctor_preservesFiniteColimits
+attribute [local instance] Stacks.AlgebraicGeometry.Space.inverseImageStalkFunctor_preservesFiniteColimits
 
 /-- The stalk of a restriction of scalars along `f⁻¹𝒪_Y ⟶ 𝒪_X` at a geometric point, naturally
 in the module, with the two stalk functors spelled on the two ringed sites. -/
-def scalarRestrictionStalkNatIso (x : GeometricPoint B S hS X.obj) :
-    scalarRestriction B S hS f ⋙ inverseImageStalkFunctor B S hS f x ≅
-      geometricStalkFunctor B S hS x ⋙
-        ModuleCat.restrictScalars.{u} (inverseImageStalkRingHom B S hS f x) :=
-  Stacks.restrictScalarsModuleStalkNatIso (etaleSitePoint B S hS X.obj x X.property)
-    (inverseImageStructureMap B S hS f)
+def _root_.Stacks.AlgebraicGeometry.Space.scalarRestrictionStalkNatIso (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj) :
+    Stacks.AlgebraicGeometry.Space.scalarRestriction B S hS f ⋙ Stacks.AlgebraicGeometry.Space.inverseImageStalkFunctor B S hS f x ≅
+      Stacks.AlgebraicGeometry.Space.geometricStalkFunctor B S hS x ⋙
+        ModuleCat.restrictScalars.{u} (Stacks.AlgebraicGeometry.Space.inverseImageStalkRingHom B S hS f x) :=
+  Stacks.restrictScalarsModuleStalkNatIso (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+    (Stacks.AlgebraicGeometry.Space.inverseImageStructureMap B S hS f)
 
 variable
-    [HasDerivedCategory.{e} (RingedSite.Modules.{u + 1, u, u} (inverseImageRingedSite B S hS f))]
+    [HasDerivedCategory.{e} (Stacks.AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f))]
 
 /-- **The derived stalk of a restriction of scalars**: the derived stalk at `x` of `E` read in
 `D(f⁻¹𝒪_Y)` is the derived stalk of `E` with its scalars restricted along the map of stalks. -/
-def derivedScalarRestrictionStalkIso (x : GeometricPoint B S hS X.obj)
-    (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)) :
-    (inverseImageStalkFunctor B S hS f x).mapDerivedCategory.obj
-        ((derivedScalarRestriction B S hS f).obj E) ≅
-      (ModuleCat.restrictScalars.{u} (inverseImageStalkRingHom B S hS f x)).mapDerivedCategory.obj
-        ((geometricStalkFunctor B S hS x).mapDerivedCategory.obj E) :=
+def _root_.Stacks.AlgebraicGeometry.Space.derivedScalarRestrictionStalkIso (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj)
+    (E : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)) :
+    (Stacks.AlgebraicGeometry.Space.inverseImageStalkFunctor B S hS f x).mapDerivedCategory.obj
+        ((Stacks.AlgebraicGeometry.Space.derivedScalarRestriction B S hS f).obj E) ≅
+      (ModuleCat.restrictScalars.{u} (Stacks.AlgebraicGeometry.Space.inverseImageStalkRingHom B S hS f x)).mapDerivedCategory.obj
+        ((Stacks.AlgebraicGeometry.Space.geometricStalkFunctor B S hS x).mapDerivedCategory.obj E) :=
   let K := DerivedCategory.Q.objPreimage E
   let eK : DerivedCategory.Q.obj K ≅ E := DerivedCategory.Q.objObjPreimageIso E
-  let F₂ := inverseImageStalkFunctor B S hS f x
-  let G₁ := geometricStalkFunctor B S hS x
-  let G₂ := ModuleCat.restrictScalars.{u} (inverseImageStalkRingHom B S hS f x)
+  let F₂ := Stacks.AlgebraicGeometry.Space.inverseImageStalkFunctor B S hS f x
+  let G₁ := Stacks.AlgebraicGeometry.Space.geometricStalkFunctor B S hS x
+  let G₂ := ModuleCat.restrictScalars.{u} (Stacks.AlgebraicGeometry.Space.inverseImageStalkRingHom B S hS f x)
   let c : (F₂.mapHomologicalComplex (ComplexShape.up ℤ)).obj
-        (((scalarRestriction B S hS f).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≅
+        (((Stacks.AlgebraicGeometry.Space.scalarRestriction B S hS f).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≅
       (G₂.mapHomologicalComplex (ComplexShape.up ℤ)).obj
         ((G₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) :=
     HomologicalComplex.Hom.isoOfComponents
-      (fun i => (scalarRestrictionStalkNatIso B S hS f x).app (K.X i))
-      (fun i j _ => ((scalarRestrictionStalkNatIso B S hS f x).hom.naturality (K.d i j)).symm)
-  F₂.mapDerivedCategory.mapIso ((derivedScalarRestriction B S hS f).mapIso eK.symm) ≪≫
-    F₂.mapDerivedCategory.mapIso ((derivedScalarRestrictionFactors B S hS f).app K) ≪≫
+      (fun i => (Stacks.AlgebraicGeometry.Space.scalarRestrictionStalkNatIso B S hS f x).app (K.X i))
+      (fun i j _ => ((Stacks.AlgebraicGeometry.Space.scalarRestrictionStalkNatIso B S hS f x).hom.naturality (K.d i j)).symm)
+  F₂.mapDerivedCategory.mapIso ((Stacks.AlgebraicGeometry.Space.derivedScalarRestriction B S hS f).mapIso eK.symm) ≪≫
+    F₂.mapDerivedCategory.mapIso ((Stacks.AlgebraicGeometry.Space.derivedScalarRestrictionFactors B S hS f).app K) ≪≫
     F₂.mapDerivedCategoryFactors.app
-      (((scalarRestriction B S hS f).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≪≫
+      (((Stacks.AlgebraicGeometry.Space.scalarRestriction B S hS f).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≪≫
     DerivedCategory.Q.mapIso c ≪≫
     (G₂.mapDerivedCategoryFactors.app
       ((G₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj K)).symm ≪≫
     G₂.mapDerivedCategory.mapIso (G₁.mapDerivedCategoryFactors.app K).symm ≪≫
     G₂.mapDerivedCategory.mapIso (G₁.mapDerivedCategory.mapIso eK)
 
-attribute [local instance] RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
-  RingedSite.sliceRestrictionPreservesFiniteLimits
-  RingedSite.sliceRestrictionPreservesFiniteColimits
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.sliceHasSheafify Stacks.AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
+  Stacks.AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteLimits
+  Stacks.AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteColimits
 
 variable
-    [∀ U : (inverseImageRingedSite B S hS f).C,
+    [∀ U : (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).C,
       HasDerivedCategory.{e}
-        (RingedSite.Modules.{u + 1, u, u} ((inverseImageRingedSite B S hS f).over U))]
+        (Stacks.AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} ((Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).over U))]
 
-attribute [local instance] RingedSite.sliceHasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.sliceHasDerivedCategory
   Stacks.SheafOfModules.DerivedTensorProduct.sliceDerived
 
 /-- **The Tor clause of relative perfectness from a uniform bound at the geometric stalks.** If one
@@ -337,26 +337,26 @@ interval `[a, b]` contains, at every geometric point `x̄` of `X`, the Tor ampli
 geometric stalk `E_x̄` read over the stalk of `f⁻¹𝒪_Y`, then `E`, read as an object of
 `D(f⁻¹𝒪_Y)`, locally has finite Tor dimension — for every family of derived tensor products on
 the slices. -/
-theorem locallyHasFiniteTorDimension_derivedScalarRestriction_of_stalkBound
-    (T : ∀ U : (inverseImageRingedSite B S hS f).C,
+theorem _root_.Stacks.AlgebraicGeometry.Space.locallyHasFiniteTorDimension_derivedScalarRestriction_of_stalkBound
+    (T : ∀ U : (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).C,
       Stacks.SheafOfModules.DerivedTensorProduct.{u + 1, u, u, e}
-        ((inverseImageRingedSite B S hS f).over U))
-    (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)) (a b : ℤ)
-    (h : ∀ x : GeometricPoint B S hS X.obj,
-      StacksDraft.TorAmplitude.HasTorAmplitudeCanonical
-        (((etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).obj
-          (inverseImageRingedSite B S hS f).O.obj)
+        ((Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).over U))
+    (E : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)) (a b : ℤ)
+    (h : ∀ x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj,
+      Stacks.StacksDraft.TorAmplitude.HasTorAmplitudeCanonical
+        (((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).obj
+          (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).O.obj)
         ((ModuleCat.restrictScalars.{u}
-            (inverseImageStalkRingHom B S hS f x)).mapDerivedCategory.obj
-          ((geometricStalkFunctor B S hS x).mapDerivedCategory.obj E)) a b) :
+            (Stacks.AlgebraicGeometry.Space.inverseImageStalkRingHom B S hS f x)).mapDerivedCategory.obj
+          ((Stacks.AlgebraicGeometry.Space.geometricStalkFunctor B S hS x).mapDerivedCategory.obj E)) a b) :
     Stacks.SheafOfModules.DerivedTensorProduct.LocallyHasFiniteTorDimension.{u + 1, u, u, e} T
-      ((derivedScalarRestriction B S hS f).obj E) :=
+      ((Stacks.AlgebraicGeometry.Space.derivedScalarRestriction B S hS f).obj E) :=
   Stacks.SheafOfModules.DerivedTensorProduct.locallyHasFiniteTorDimension_of_uniform_pointBound T
-    ((derivedScalarRestriction B S hS f).obj E) (fun x : GeometricPoint B S hS X.obj =>
-      (etaleSitePoint B S hS X.obj x X.property : (inverseImageRingedSite B S hS f).J.Point.{u}))
-    (fun V => isConservativeFamilyOfPoints_etaleSitePointOver B S hS X.property V) a b (fun x =>
-      AlgebraicGeometry.BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso
-        (Iso.refl _ ≪≫ derivedScalarRestrictionStalkIso B S hS f x E).symm a b (h x))
+    ((Stacks.AlgebraicGeometry.Space.derivedScalarRestriction B S hS f).obj E) (fun x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj =>
+      (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property : (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).J.Point.{u}))
+    (fun V => Stacks.AlgebraicGeometry.Space.isConservativeFamilyOfPoints_etaleSitePointOver B S hS X.property V) a b (fun x =>
+      Stacks.AlgebraicGeometry.BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso
+        (Iso.refl _ ≪≫ Stacks.AlgebraicGeometry.Space.derivedScalarRestrictionStalkIso B S hS f x E).symm a b (h x))
 
 open Stacks.SheafOfModules.DerivedTensorProduct in
 /-- **A uniform bound at the geometric stalks from the Tor clause, on a quasi-compact space.** Let
@@ -364,37 +364,37 @@ open Stacks.SheafOfModules.DerivedTensorProduct in
 locally has finite Tor dimension, for some family `T` of derived tensor products on the slices.
 Then one interval `[a, b]` contains, at every geometric point `x̄` of `X`, the Tor amplitude of the
 geometric stalk `E_x̄` read over the stalk of `f⁻¹𝒪_Y`. -/
-theorem exists_stalkBound_of_locallyHasFiniteTorDimension
-    (hqc : IsQuasiCompactSpace B S hS X.obj)
-    (T : ∀ U : (inverseImageRingedSite B S hS f).C,
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_stalkBound_of_locallyHasFiniteTorDimension
+    (hqc : Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS X.obj)
+    (T : ∀ U : (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).C,
       Stacks.SheafOfModules.DerivedTensorProduct.{u + 1, u, u, e}
-        ((inverseImageRingedSite B S hS f).over U))
-    (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
+        ((Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).over U))
+    (E : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property))
     (hE : LocallyHasFiniteTorDimension.{u + 1, u, u, e} T
-      ((derivedScalarRestriction B S hS f).obj E)) :
-    ∃ a b : ℤ, ∀ x : GeometricPoint B S hS X.obj,
-      StacksDraft.TorAmplitude.HasTorAmplitudeCanonical
-        (((etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).obj
-          (inverseImageRingedSite B S hS f).O.obj)
+      ((Stacks.AlgebraicGeometry.Space.derivedScalarRestriction B S hS f).obj E)) :
+    ∃ a b : ℤ, ∀ x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj,
+      Stacks.StacksDraft.TorAmplitude.HasTorAmplitudeCanonical
+        (((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).obj
+          (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).O.obj)
         ((ModuleCat.restrictScalars.{u}
-            (inverseImageStalkRingHom B S hS f x)).mapDerivedCategory.obj
-          ((geometricStalkFunctor B S hS x).mapDerivedCategory.obj E)) a b := by
-  obtain ⟨U, hUaff, hcov⟩ := SmallEtale.exists_affineObject_coversTop B S hS X.obj X.property hqc
+            (Stacks.AlgebraicGeometry.Space.inverseImageStalkRingHom B S hS f x)).mapDerivedCategory.obj
+          ((Stacks.AlgebraicGeometry.Space.geometricStalkFunctor B S hS x).mapDerivedCategory.obj E)) a b := by
+  obtain ⟨U, hUaff, hcov⟩ := Stacks.AlgebraicGeometry.Space.SmallEtale.exists_affineObject_coversTop B S hS X.obj X.property hqc
   obtain ⟨ι, -, V, g, a, b, hg, hamp⟩ :=
     exists_finite_covering_hasTorAmplitude_of_locallyHasFiniteTorDimension T _ hE U
-      (isQuasiCompactObject_of_isAffine B S hS X.obj U hUaff)
-  have hV : (inverseImageRingedSite B S hS f).J.CoversTop
+      (Stacks.AlgebraicGeometry.Space.isQuasiCompactObject_of_isAffine B S hS X.obj U hUaff)
+  have hV : (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).J.CoversTop
       (fun p : (_ : PUnit.{u + 2}) × ι => V p.2) :=
     Stacks.Sites.coversTop_bind hcov (fun _ => g) fun _ => hg
   refine ⟨a, b, fun x => ?_⟩
-  let Φ : (inverseImageRingedSite B S hS f).J.Point.{u} := etaleSitePoint B S hS X.obj x X.property
-  obtain ⟨p, ⟨ξ⟩⟩ := Φ.exists_nonempty_fiber_of_coversTop hV
-  let Ψ : ((inverseImageRingedSite B S hS f).over (V p.2)).J.Point.{u} := Φ.over ξ
+  let Φ : (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).J.Point.{u} := Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property
+  obtain ⟨p, ⟨ξ⟩⟩ := (Stacks.CategoryTheory.GrothendieckTopology.Point.exists_nonempty_fiber_of_coversTop Φ hV)
+  let Ψ : ((Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).over (V p.2)).J.Point.{u} := Φ.over ξ
   have h₁ := hasTorAmplitudeCanonical_derivedModuleFiber.{u + 1, u, u, e} (T (V p.2)) _ a b
     (hamp p.2) Ψ
-  exact AlgebraicGeometry.BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso
-    (Iso.refl _ ≪≫ derivedScalarRestrictionStalkIso B S hS f x E) a b
-    ((RingedSite.hasTorAmplitudeCanonical_derivedModuleFiber_over_iff Φ ξ _ a b).1 h₁)
+  exact Stacks.AlgebraicGeometry.BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso
+    (Iso.refl _ ≪≫ Stacks.AlgebraicGeometry.Space.derivedScalarRestrictionStalkIso B S hS f x E) a b
+    ((Stacks.AlgebraicGeometry.RingedSite.hasTorAmplitudeCanonical_derivedModuleFiber_over_iff Φ ξ _ a b).1 h₁)
 
 end AlgebraicGeometry.Space
 

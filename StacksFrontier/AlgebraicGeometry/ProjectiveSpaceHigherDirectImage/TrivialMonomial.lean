@@ -49,7 +49,7 @@ namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 
 /-- Multiplication by `1` in a localization is the identity. -/
-private theorem map_mulLeft_one {A : Type u} [CommRing A] {P : Submonoid A}
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.map_mulLeft_one {A : Type u} [CommRing A] {P : Submonoid A}
     (z : Localization P) : LocalizedModule.map P (LinearMap.mulLeft A 1) z = z := by
   induction z using Localization.induction_on with
   | H y =>
@@ -60,13 +60,13 @@ private theorem map_mulLeft_one {A : Type u} [CommRing A] {P : Submonoid A}
 
 /-- **Multiplication by the constant `1` on a twist of `Proj 𝒮` is the identity**: on every
 localized fibre it is the localization of multiplication by `1`. -/
-theorem twistMulLeftIntOf_one {S : Type u} {σ : Type u} [CommRing S] [SetLike σ S]
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftIntOf_one {S : Type u} {σ : Type u} [CommRing S] [SetLike σ S]
     [AddSubgroupClass σ S] (𝒮 : ℕ → σ) [GradedRing 𝒮] (d : ℤ) (he : ((0 : ℕ) : ℤ) + d = d) :
-    twistMulLeftIntOf 𝒮 (⟨1, SetLike.one_mem_graded 𝒮⟩ : 𝒮 0) d d he =
-      𝟙 (twistingSheaf 𝒮 d) := by
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftIntOf 𝒮 (⟨1, SetLike.one_mem_graded 𝒮⟩ : 𝒮 0) d d he =
+      𝟙 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d) := by
   refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U => ?_)
   ext y
-  exact Subtype.ext (funext fun p => map_mulLeft_one (y.val p))
+  exact Subtype.ext (funext fun p => Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.map_mulLeft_one (y.val p))
 
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 

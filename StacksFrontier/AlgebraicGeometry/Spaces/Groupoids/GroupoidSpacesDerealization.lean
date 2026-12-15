@@ -97,12 +97,14 @@ forward direction is used and it is not built here.
 * [Stacks Project, Tag 06K5](https://stacks.math.columbia.edu/tag/06K5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Groupoids.GroupoidScheme (schemeSiteMap_id)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -110,7 +112,7 @@ universe u
 two schemes which the site contains.**  Yoneda and the comparison functor from the site to
 schemes over `S` are both fully faithful, and the latter returns a scheme of the site unchanged,
 so a morphism of represented presheaves comes from a unique morphism of schemes over `S`. -/
-noncomputable def derealizeSiteHom (C : BigFppfSite.{u}) {S : Scheme.{u}} (hS : C.Contains S)
+noncomputable def derealizeSiteHom (C : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : C.Contains S)
     {X Y : Over S} (hX : C.Contains X.left) (hY : C.Contains Y.left)
     (g : yoneda.obj (schemeSiteObject C hS hX) ⟶ yoneda.obj (schemeSiteObject C hS hY)) :
     X ⟶ Y :=
@@ -118,7 +120,7 @@ noncomputable def derealizeSiteHom (C : BigFppfSite.{u}) {S : Scheme.{u}} (hS : 
 
 /-- The presheaf morphism represented by `AlgebraicGeometry.Space.derealizeSiteHom` is the
 morphism it was built from. -/
-theorem yoneda_schemeSiteMap_derealizeSiteHom (C : BigFppfSite.{u}) {S : Scheme.{u}}
+theorem yoneda_schemeSiteMap_derealizeSiteHom (C : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}}
     (hS : C.Contains S) {X Y : Over S} (hX : C.Contains X.left) (hY : C.Contains Y.left)
     (g : yoneda.obj (schemeSiteObject C hS hX) ⟶ yoneda.obj (schemeSiteObject C hS hY)) :
     yoneda.map (schemeSiteMap C hS hX hY (derealizeSiteHom C hS hX hY g)) = g := by
@@ -131,13 +133,14 @@ theorem yoneda_schemeSiteMap_derealizeSiteHom (C : BigFppfSite.{u}) {S : Scheme.
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasPullback_presheaf_groupoidSpacesDerealization
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {X Y Z : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -145,7 +148,7 @@ local instance (priority := high) hasPullback_presheaf_groupoidSpacesDerealizati
 /-- **A presentation of a groupoid in algebraic spaces by schemes of the site.**  A scheme of
 objects and a scheme of arrows which the site contains, together with identifications of the
 object and arrow presheaves of the groupoid with the presheaves those schemes represent. -/
-structure SchemePresentation {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+structure SchemePresentation {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B) where
   /-- The scheme of objects. -/
   objects : Over S
@@ -162,7 +165,7 @@ structure SchemePresentation {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Cont
 
 namespace SchemePresentation
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G : GroupoidInAlgebraicSpaces C S hS B}
 
 /-- The source morphism of schemes a presentation de-realizes. -/
@@ -213,12 +216,12 @@ theorem yoneda_inverse (P : SchemePresentation G) :
 contains the fibre products of the schemes it contains, so this is not a further condition on
 the presentation. -/
 theorem containsPairs (P : SchemePresentation G) :
-    C.Contains (pullback P.source P.target).left :=
+    C.Contains (Limits.pullback P.source P.target).left :=
   C.contains_pullback_left P.source P.target P.containsArrows P.containsArrows
 
 /-- **The site contains the scheme of composable triples of a presentation.** -/
 theorem containsTriples (P : SchemePresentation G) :
-    C.Contains (pullback (pullback.snd P.source P.target)
+    C.Contains (Limits.pullback (pullback.snd P.source P.target)
       (pullback.fst P.source P.target)).left :=
   C.contains_pullback_left _ _ P.containsPairs P.containsPairs
 
@@ -226,10 +229,10 @@ theorem containsTriples (P : SchemePresentation G) :
 presheaf fibre product of the source and target of the groupoid.**  On each factor it is the
 identification of the arrow presheaf with the presheaf the scheme of arrows represents. -/
 noncomputable def pairComparison (P : SchemePresentation G) :
-    pullback
+    Limits.pullback
         (yoneda.map (Space.schemeSiteMap C hS P.containsArrows P.containsObjects P.source))
         (yoneda.map (Space.schemeSiteMap C hS P.containsArrows P.containsObjects P.target)) ⟶
-      pullback G.source.hom G.target.hom :=
+      Limits.pullback G.source.hom G.target.hom :=
   pullback.lift
     (pullback.fst
         (yoneda.map (Space.schemeSiteMap C hS P.containsArrows P.containsObjects P.source))
@@ -275,7 +278,7 @@ theorem pairComparison_comp_snd (P : SchemePresentation G) :
 contains its scheme of composable pairs. -/
 noncomputable def comp (P : SchemePresentation G)
     :
-    pullback P.source P.target ⟶ P.arrows :=
+    Limits.pullback P.source P.target ⟶ P.arrows :=
   Space.derealizeSiteHom C hS P.containsPairs P.containsArrows
     ((Space.yonedaSchemePullbackIso C hS P.containsArrows P.containsArrows P.containsObjects
         P.source P.target P.containsPairs).inv ≫
@@ -296,8 +299,8 @@ theorem yoneda_comp (P : SchemePresentation G)
 of the groupoid in algebraic spaces.** -/
 noncomputable def pairMap (P : SchemePresentation G)
     {X : Over S}
-    (hX : C.Contains X.left) (k : X ⟶ pullback P.source P.target) :
-    yoneda.obj (Space.schemeSiteObject C hS hX) ⟶ pullback G.source.hom G.target.hom :=
+    (hX : C.Contains X.left) (k : X ⟶ Limits.pullback P.source P.target) :
+    yoneda.obj (Space.schemeSiteObject C hS hX) ⟶ Limits.pullback G.source.hom G.target.hom :=
   yoneda.map (Space.schemeSiteMap C hS hX P.containsPairs k) ≫
     (Space.yonedaSchemePullbackIso C hS P.containsArrows P.containsArrows P.containsObjects
       P.source P.target P.containsPairs).inv ≫ P.pairComparison
@@ -306,7 +309,7 @@ noncomputable def pairMap (P : SchemePresentation G)
 of the de-realization, written out. -/
 theorem pairMap_eq (P : SchemePresentation G)
     {X : Over S}
-    (hX : C.Contains X.left) (k : X ⟶ pullback P.source P.target) :
+    (hX : C.Contains X.left) (k : X ⟶ Limits.pullback P.source P.target) :
     P.pairMap hX k = yoneda.map (Space.schemeSiteMap C hS hX P.containsPairs k) ≫
       (Space.yonedaSchemePullbackIso C hS P.containsArrows P.containsArrows P.containsObjects
         P.source P.target P.containsPairs).inv ≫ P.pairComparison := rfl
@@ -315,7 +318,7 @@ theorem pairMap_eq (P : SchemePresentation G)
 generalized composable pair of the de-realization is its first arrow. -/
 theorem pairMap_comp_fst (P : SchemePresentation G)
     {X : Over S}
-    (hX : C.Contains X.left) (k : X ⟶ pullback P.source P.target) :
+    (hX : C.Contains X.left) (k : X ⟶ Limits.pullback P.source P.target) :
     P.pairMap hX k ≫ pullback.fst G.source.hom G.target.hom =
       yoneda.map (Space.schemeSiteMap C hS hX P.containsArrows
         (k ≫ pullback.fst P.source P.target)) ≫ P.arrowsIso.inv := by
@@ -329,7 +332,7 @@ theorem pairMap_comp_fst (P : SchemePresentation G)
 generalized composable pair of the de-realization is its second arrow. -/
 theorem pairMap_comp_snd (P : SchemePresentation G)
     {X : Over S}
-    (hX : C.Contains X.left) (k : X ⟶ pullback P.source P.target) :
+    (hX : C.Contains X.left) (k : X ⟶ Limits.pullback P.source P.target) :
     P.pairMap hX k ≫ pullback.snd G.source.hom G.target.hom =
       yoneda.map (Space.schemeSiteMap C hS hX P.containsArrows
         (k ≫ pullback.snd P.source P.target)) ≫ P.arrowsIso.inv := by
@@ -343,7 +346,7 @@ theorem pairMap_comp_snd (P : SchemePresentation G)
 composable pair of the groupoid it determines.** -/
 theorem yoneda_comp_pairMap (P : SchemePresentation G)
     {X : Over S}
-    (hX : C.Contains X.left) (k : X ⟶ pullback P.source P.target) :
+    (hX : C.Contains X.left) (k : X ⟶ Limits.pullback P.source P.target) :
     yoneda.map (Space.schemeSiteMap C hS hX P.containsArrows (k ≫ P.comp)) =
       P.pairMap hX k ≫ compOnPairs G ≫ P.arrowsIso.hom := by
   rw [Space.schemeSiteMap_comp C hS hX P.containsPairs P.containsArrows, yoneda.map_comp,
@@ -395,29 +398,29 @@ of composable pairs, read as a generalized composable pair of the groupoid. -/
 theorem yoneda_comp_eq (P : SchemePresentation G)
     :
     yoneda.map (Space.schemeSiteMap C hS P.containsPairs P.containsArrows (P.comp)) =
-      P.pairMap P.containsPairs (𝟙 (pullback P.source P.target)) ≫ compOnPairs G ≫
+      P.pairMap P.containsPairs (𝟙 (Limits.pullback P.source P.target)) ≫ compOnPairs G ≫
         P.arrowsIso.hom := by
-  have h := P.yoneda_comp_pairMap P.containsPairs (𝟙 (pullback P.source P.target))
+  have h := P.yoneda_comp_pairMap P.containsPairs (𝟙 (Limits.pullback P.source P.target))
   rwa [Category.id_comp] at h
 
 /-- The first arrow of the universal generalized composable pair of the de-realization. -/
 theorem pairMap_id_comp_fst (P : SchemePresentation G)
     :
-    P.pairMap P.containsPairs (𝟙 (pullback P.source P.target)) ≫
+    P.pairMap P.containsPairs (𝟙 (Limits.pullback P.source P.target)) ≫
         pullback.fst G.source.hom G.target.hom =
       yoneda.map (Space.schemeSiteMap C hS P.containsPairs P.containsArrows
         (pullback.fst P.source P.target)) ≫ P.arrowsIso.inv := by
-  have h := P.pairMap_comp_fst P.containsPairs (𝟙 (pullback P.source P.target))
+  have h := P.pairMap_comp_fst P.containsPairs (𝟙 (Limits.pullback P.source P.target))
   rwa [Category.id_comp] at h
 
 /-- The second arrow of the universal generalized composable pair of the de-realization. -/
 theorem pairMap_id_comp_snd (P : SchemePresentation G)
     :
-    P.pairMap P.containsPairs (𝟙 (pullback P.source P.target)) ≫
+    P.pairMap P.containsPairs (𝟙 (Limits.pullback P.source P.target)) ≫
         pullback.snd G.source.hom G.target.hom =
       yoneda.map (Space.schemeSiteMap C hS P.containsPairs P.containsArrows
         (pullback.snd P.source P.target)) ≫ P.arrowsIso.inv := by
-  have h := P.pairMap_comp_snd P.containsPairs (𝟙 (pullback P.source P.target))
+  have h := P.pairMap_comp_snd P.containsPairs (𝟙 (Limits.pullback P.source P.target))
   rwa [Category.id_comp] at h
 
 /-- A composite of a composable pair of the de-realization has the source of the arrow composed
@@ -425,12 +428,12 @@ first. -/
 theorem comp_comp_source (P : SchemePresentation G)
     :
     P.comp ≫ P.source = pullback.snd P.source P.target ≫ P.source := by
-  have key : P.pairMap P.containsPairs (𝟙 (pullback P.source P.target)) ≫
+  have key : P.pairMap P.containsPairs (𝟙 (Limits.pullback P.source P.target)) ≫
         compOnPairs G ≫ G.source.hom =
       yoneda.map (Space.schemeSiteMap C hS P.containsPairs P.containsArrows
         (pullback.snd P.source P.target)) ≫ P.arrowsIso.inv ≫ G.source.hom := by
     rw [comp_hom_comp_source_hom G,
-      ← Category.assoc (P.pairMap P.containsPairs (𝟙 (pullback P.source P.target)))
+      ← Category.assoc (P.pairMap P.containsPairs (𝟙 (Limits.pullback P.source P.target)))
         (pullback.snd G.source.hom G.target.hom) G.source.hom,
       P.pairMap_id_comp_snd, Category.assoc]
   refine Space.schemeSiteMap_yoneda_injective C hS P.containsPairs P.containsObjects ?_
@@ -444,12 +447,12 @@ last. -/
 theorem comp_comp_target (P : SchemePresentation G)
     :
     P.comp ≫ P.target = pullback.fst P.source P.target ≫ P.target := by
-  have key : P.pairMap P.containsPairs (𝟙 (pullback P.source P.target)) ≫
+  have key : P.pairMap P.containsPairs (𝟙 (Limits.pullback P.source P.target)) ≫
         compOnPairs G ≫ G.target.hom =
       yoneda.map (Space.schemeSiteMap C hS P.containsPairs P.containsArrows
         (pullback.fst P.source P.target)) ≫ P.arrowsIso.inv ≫ G.target.hom := by
     rw [comp_hom_comp_target_hom G,
-      ← Category.assoc (P.pairMap P.containsPairs (𝟙 (pullback P.source P.target)))
+      ← Category.assoc (P.pairMap P.containsPairs (𝟙 (Limits.pullback P.source P.target)))
         (pullback.fst G.source.hom G.target.hom) G.target.hom,
       P.pairMap_id_comp_fst, Category.assoc]
   refine Space.schemeSiteMap_yoneda_injective C hS P.containsPairs P.containsObjects ?_
@@ -461,7 +464,7 @@ theorem comp_comp_target (P : SchemePresentation G)
 /-- A generalized composable pair of the de-realization whose first arrow is the identity
 determines a pair of the groupoid whose first arrow is the identification of the arrows. -/
 private theorem pairMap_comp_fst_of_eq_id (P : SchemePresentation G)
-    (k : P.arrows ⟶ pullback P.source P.target) (h : k ≫ pullback.fst P.source P.target = 𝟙 _) :
+    (k : P.arrows ⟶ Limits.pullback P.source P.target) (h : k ≫ pullback.fst P.source P.target = 𝟙 _) :
     P.pairMap P.containsArrows k ≫ pullback.fst G.source.hom G.target.hom = P.arrowsIso.inv := by
   rw [P.pairMap_comp_fst P.containsArrows k, h, schemeSiteMap_id, yoneda.map_id,
     Category.id_comp]
@@ -469,7 +472,7 @@ private theorem pairMap_comp_fst_of_eq_id (P : SchemePresentation G)
 /-- A generalized composable pair of the de-realization whose second arrow is the identity
 determines a pair of the groupoid whose second arrow is the identification of the arrows. -/
 private theorem pairMap_comp_snd_of_eq_id (P : SchemePresentation G)
-    (k : P.arrows ⟶ pullback P.source P.target) (h : k ≫ pullback.snd P.source P.target = 𝟙 _) :
+    (k : P.arrows ⟶ Limits.pullback P.source P.target) (h : k ≫ pullback.snd P.source P.target = 𝟙 _) :
     P.pairMap P.containsArrows k ≫ pullback.snd G.source.hom G.target.hom = P.arrowsIso.inv := by
   rw [P.pairMap_comp_snd P.containsArrows k, h, schemeSiteMap_id, yoneda.map_id,
     Category.id_comp]
@@ -478,7 +481,7 @@ private theorem pairMap_comp_snd_of_eq_id (P : SchemePresentation G)
 
 /-- The de-realized unit on the target is a left unit for the de-realized composition. -/
 theorem comp_identity_left (P : SchemePresentation G)
-    (k : P.arrows ⟶ pullback P.source P.target)
+    (k : P.arrows ⟶ Limits.pullback P.source P.target)
     (h₁ : k ≫ pullback.fst P.source P.target = P.target ≫ P.identity)
     (h₂ : k ≫ pullback.snd P.source P.target = 𝟙 P.arrows) :
     k ≫ P.comp = 𝟙 P.arrows := by
@@ -498,7 +501,7 @@ theorem comp_identity_left (P : SchemePresentation G)
 
 /-- The de-realized unit on the source is a right unit for the de-realized composition. -/
 theorem comp_identity_right (P : SchemePresentation G)
-    (k : P.arrows ⟶ pullback P.source P.target)
+    (k : P.arrows ⟶ Limits.pullback P.source P.target)
     (h₁ : k ≫ pullback.fst P.source P.target = 𝟙 P.arrows)
     (h₂ : k ≫ pullback.snd P.source P.target = P.source ≫ P.identity) :
     k ≫ P.comp = 𝟙 P.arrows := by
@@ -518,7 +521,7 @@ theorem comp_identity_right (P : SchemePresentation G)
 
 /-- An arrow of the de-realization composed after its inverse is the unit on its source. -/
 theorem comp_inverse_left (P : SchemePresentation G)
-    (k : P.arrows ⟶ pullback P.source P.target)
+    (k : P.arrows ⟶ Limits.pullback P.source P.target)
     (h₁ : k ≫ pullback.fst P.source P.target = P.inverse)
     (h₂ : k ≫ pullback.snd P.source P.target = 𝟙 P.arrows) :
     k ≫ P.comp = P.source ≫ P.identity := by
@@ -539,7 +542,7 @@ theorem comp_inverse_left (P : SchemePresentation G)
 
 /-- An arrow of the de-realization composed before its inverse is the unit on its target. -/
 theorem comp_inverse_right (P : SchemePresentation G)
-    (k : P.arrows ⟶ pullback P.source P.target)
+    (k : P.arrows ⟶ Limits.pullback P.source P.target)
     (h₁ : k ≫ pullback.fst P.source P.target = 𝟙 P.arrows)
     (h₂ : k ≫ pullback.snd P.source P.target = P.inverse) :
     k ≫ P.comp = P.target ≫ P.identity := by
@@ -560,8 +563,8 @@ theorem comp_inverse_right (P : SchemePresentation G)
 
 /-- The de-realized composition is associative, at the universal composable triple. -/
 theorem comp_assoc (P : SchemePresentation G)
-    (m n : pullback (pullback.snd P.source P.target) (pullback.fst P.source P.target) ⟶
-      pullback P.source P.target)
+    (m n : Limits.pullback (pullback.snd P.source P.target) (pullback.fst P.source P.target) ⟶
+      Limits.pullback P.source P.target)
     (hm₁ : m ≫ pullback.fst P.source P.target =
       pullback.fst (pullback.snd P.source P.target) (pullback.fst P.source P.target) ≫ P.comp)
     (hm₂ : m ≫ pullback.snd P.source P.target =
@@ -680,7 +683,7 @@ identifications are the ones that representability supplies.
 
 This is the form in which the de-realization is applied: a groupoid in algebraic spaces whose
 object and arrow spaces are representable needs no further data to be a groupoid scheme. -/
-noncomputable def ofIsRepresentable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+noncomputable def ofIsRepresentable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
     [G.objects.obj.IsRepresentable] [G.arrows.obj.IsRepresentable] :
     SchemePresentation G where
@@ -693,7 +696,7 @@ noncomputable def ofIsRepresentable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS :
 
 /-- The scheme of objects of the presentation representability supplies is the chosen
 representing scheme of the object space. -/
-@[simp] theorem ofIsRepresentable_objects {C : BigFppfSite.{u}} {S : Scheme.{u}}
+@[simp] theorem ofIsRepresentable_objects {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     [G.objects.obj.IsRepresentable] [G.arrows.obj.IsRepresentable] :
@@ -701,7 +704,7 @@ representing scheme of the object space. -/
 
 /-- The scheme of arrows of the presentation representability supplies is the chosen
 representing scheme of the arrow space. -/
-@[simp] theorem ofIsRepresentable_arrows {C : BigFppfSite.{u}} {S : Scheme.{u}}
+@[simp] theorem ofIsRepresentable_arrows {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     [G.objects.obj.IsRepresentable] [G.arrows.obj.IsRepresentable] :
@@ -722,7 +725,7 @@ the site contains the representing schemes and, by
 This is the comparison inverse to `Stacks.Groupoids.GroupoidScheme.realization`:
 `AlgebraicGeometry.GroupoidInAlgebraicSpaces.realizationIso` identifies the given groupoid with
 the realization of this groupoid scheme. -/
-noncomputable def derealization {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+noncomputable def derealization {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
     [G.objects.obj.IsRepresentable] [G.arrows.obj.IsRepresentable] :
     Stacks.Groupoids.GroupoidScheme S :=
@@ -730,7 +733,7 @@ noncomputable def derealization {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.C
 
 /-- The object scheme of the de-realization of a representable groupoid in algebraic spaces is
 the chosen representing scheme of its object space. -/
-@[simp] theorem derealization_objects {C : BigFppfSite.{u}} {S : Scheme.{u}}
+@[simp] theorem derealization_objects {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     [G.objects.obj.IsRepresentable] [G.arrows.obj.IsRepresentable] :
@@ -738,7 +741,7 @@ the chosen representing scheme of its object space. -/
 
 /-- The arrow scheme of the de-realization of a representable groupoid in algebraic spaces is
 the chosen representing scheme of its arrow space. -/
-@[simp] theorem derealization_arrows {C : BigFppfSite.{u}} {S : Scheme.{u}}
+@[simp] theorem derealization_arrows {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     [G.objects.obj.IsRepresentable] [G.arrows.obj.IsRepresentable] :
@@ -746,7 +749,7 @@ the chosen representing scheme of its arrow space. -/
 
 /-- The source of the de-realization of a representable groupoid in algebraic spaces represents
 its source. -/
-theorem yoneda_derealization_source {C : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem yoneda_derealization_source {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     [G.objects.obj.IsRepresentable] [G.arrows.obj.IsRepresentable] :
@@ -759,7 +762,7 @@ theorem yoneda_derealization_source {C : BigFppfSite.{u}} {S : Scheme.{u}}
 
 /-- The target of the de-realization of a representable groupoid in algebraic spaces represents
 its target. -/
-theorem yoneda_derealization_target {C : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem yoneda_derealization_target {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : C.Contains S} {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     [G.objects.obj.IsRepresentable] [G.arrows.obj.IsRepresentable] :
@@ -773,3 +776,4 @@ theorem yoneda_derealization_target {C : BigFppfSite.{u}} {S : Scheme.{u}}
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

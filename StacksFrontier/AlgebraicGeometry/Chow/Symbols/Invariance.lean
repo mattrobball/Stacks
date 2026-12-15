@@ -34,9 +34,11 @@ cokernel, then by induction on the length of the cokernel.
 
 @[expose] public section
 
+namespace Stacks
 open Module.FiniteLength
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -535,3 +537,4 @@ theorem moduleSymbol_eq_of_ker_coker_supportDim_le_zero
         hdim hdim' hker hcoker haM hbM
 
 end AlgebraicGeometry
+end Stacks

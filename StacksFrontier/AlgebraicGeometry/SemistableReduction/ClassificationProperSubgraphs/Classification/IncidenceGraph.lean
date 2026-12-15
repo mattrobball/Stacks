@@ -41,11 +41,13 @@ minus-two indices, see
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
-open Matrix
+open _root_.Matrix
 
 /-- The incidence graph of a set of components of a numerical type: two
 components are joined when they are distinct and meet. -/
@@ -594,3 +596,4 @@ private lemma minusTwoGraph_degree_le_three (T : NumericalType)
   exact hdegree.trans hScard
 
 end AlgebraicGeometry.NumericalType
+end Stacks

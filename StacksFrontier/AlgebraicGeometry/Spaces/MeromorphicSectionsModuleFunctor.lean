@@ -60,13 +60,15 @@ transport.
 * [Stacks Project, Tag 03CU](https://stacks.math.columbia.edu/tag/03CU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u z
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! The constructions below live in the `FreeModuleUniverse` namespace: they are the
 module-universe-polymorphic form of the functoriality that
@@ -75,7 +77,7 @@ pinned module universe `Modules.{u, u}`.  The two were developed in parallel and
 would otherwise collide. -/
 namespace FreeModuleUniverse
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **Extension of scalars along `𝒪_F ⟶ 𝒦_F`, as a functor into the presheaves of
@@ -175,3 +177,4 @@ end FreeModuleUniverse
 end AlgebraicGeometry.Space
 
 end
+end Stacks

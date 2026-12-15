@@ -29,12 +29,13 @@ proves, for the derived tensor product `- ⊗_E^𝐋 K : D(E, d) ⥤ D(O)` of Ta
 * [Stacks Project, Tag 09LX](https://stacks.math.columbia.edu/tag/09LX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open DifferentialGradedModule
 
 namespace AlgebraicGeometry.RingedSite
@@ -72,9 +73,10 @@ theorem isIso_tensorWithComplexDerivedCounit_appOver
       (tensorWithComplexToDerivedCategory.{u, v, w, t, s, o} X R K).HasPointwiseLeftDerivedFunctor
         (quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra) := by
     rw [← acyclic_trW_eq_quasiIsomorphisms]
-    exact (acyclic (Rep.{u, v, w, t, s, o} X R K).algebra)
-      |>.hasPointwiseLeftDerivedFunctor_of_leftOrthogonal_resolutions _
-        (exists_trW_leftOrthogonal_acyclic_rep.{u, v, w, t, s, o} X R K)
+    exact Stacks.CategoryTheory.ObjectProperty.hasPointwiseLeftDerivedFunctor_of_leftOrthogonal_resolutions
+      (acyclic (Rep.{u, v, w, t, s, o} X R K).algebra)
+      (tensorWithComplexToDerivedCategory.{u, v, w, t, s, o} X R K)
+      (exists_trW_leftOrthogonal_acyclic_rep.{u, v, w, t, s, o} X R K)
   have hloc : (quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra).Q.IsLocalization
       (acyclic (Rep.{u, v, w, t, s, o} X R K).algebra).trW := by
     rw [acyclic_trW_eq_quasiIsomorphisms]
@@ -86,7 +88,7 @@ theorem isIso_tensorWithComplexDerivedCounit_appOver
     (α := tensorWithComplexDerivedCounit.{u, v, w, t, s, o} X R K)
     (quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra)
   simpa using (h _).isIso_π_app_of_isInitial _
-    (structuredArrowMkIdIsInitial _ P hbij)
+    (CategoryTheory.structuredArrowMkIdIsInitial _ P hbij)
 
 /-- Every value of `- ⊗_E^𝐋 K` is the plain tensor product with `K` of a differential graded
 `E`-module orthogonal on the left to the acyclic modules. -/
@@ -230,17 +232,17 @@ theorem exists_distTriang_isIso_tensorWithComplexDerivedCounitOver
       (_ : IsIso ((tensorWithComplexDerivedCounit.{u, v, w, t, s, o} X R K).app T.obj₃)),
       Nonempty (Arrow.mk ((quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra).Q.map T.mor₁) ≅
         Arrow.mk g) := by
-  have hres : (LeftDerivedByResolutions.inclusionLocalizerMorphism
+  have hres : (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism
       (quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra)
       (acyclic (Rep.{u, v, w, t, s, o} X R K).algebra).leftOrthogonal).HasLeftResolutions :=
     fun Y => by
       obtain ⟨P, hP, f, hf⟩ :=
         exists_quasiIso_leftOrthogonal_acyclic_repOver.{u, v, w, t, s, o} X R K Y
       exact ⟨{ X₁ := ⟨P, hP⟩, w := f, hw := hf }⟩
-  have := LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism
+  have := CategoryTheory.LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism
     (quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra)
     (acyclic (Rep.{u, v, w, t, s, o} X R K).algebra).leftOrthogonal
-  have := LeftDerivedByResolutions.hasRightCalculusOfFractions_inverseImage_ι
+  have := CategoryTheory.LeftDerivedByResolutions.hasRightCalculusOfFractions_inverseImage_ι
     (quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra)
     (acyclic (Rep.{u, v, w, t, s, o} X R K).algebra).leftOrthogonal
   have : ((acyclic (Rep.{u, v, w, t, s, o} X R K).algebra).leftOrthogonal.ι ⋙
@@ -248,7 +250,7 @@ theorem exists_distTriang_isIso_tensorWithComplexDerivedCounitOver
       ((quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra).inverseImage
         (acyclic (Rep.{u, v, w, t, s, o} X R K).algebra).leftOrthogonal.ι) :=
     LocalizerMorphism.IsLocalizedEquivalence.isLocalization
-      (LeftDerivedByResolutions.inclusionLocalizerMorphism
+      (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism
         (quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra)
         (acyclic (Rep.{u, v, w, t, s, o} X R K).algebra).leftOrthogonal)
       (quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra).Q
@@ -351,3 +353,4 @@ end Cone
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

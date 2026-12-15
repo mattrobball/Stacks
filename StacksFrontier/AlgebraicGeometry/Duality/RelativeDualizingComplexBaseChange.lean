@@ -52,13 +52,15 @@ into the derived base change of a map `ξ : Δ_*𝒪_X ⟶ L pr₁^*K|_W`, which
 * [Stacks Project, Lemma 20.27.3 (Tag 0D5S)](https://stacks.math.columbia.edu/tag/0D5S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite StrictlyPerfect
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -66,7 +68,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 /-- The morphism `X' ×_{S'} X' ⟶ X ×_S X` induced on each factor by the projection
 `g' : X' ⟶ X`, where `X' = X ×_S S'`. -/
-abbrev diagonalBaseChangeMap {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) :
+abbrev diagonalBaseChangeMap {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) :
     pullback (pullback.snd f g) (pullback.snd f g) ⟶ pullback f f :=
   pullback.map _ _ _ _ (pullback.fst f g) (pullback.fst f g) g
     pullback.condition.symm pullback.condition.symm
@@ -74,7 +76,7 @@ abbrev diagonalBaseChangeMap {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) 
 /-- **The relative diagonal is compatible with the base change.** The relative diagonal of
 `f' : X' ⟶ S'` followed by the morphism induced by `g'` on each factor is `g'` followed by the
 relative diagonal of `f`. -/
-theorem diagonal_comp_diagonalBaseChangeMap {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) :
+theorem diagonal_comp_diagonalBaseChangeMap {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) :
     pullback.diagonal (pullback.snd f g) ≫ diagonalBaseChangeMap f g
       = pullback.fst f g ≫ pullback.diagonal f := by
   apply pullback.hom_ext <;>
@@ -86,21 +88,22 @@ theorem diagonal_comp_diagonalBaseChangeMap {X S S' : Scheme.{u}} (f : X ⟶ S) 
 /-- **Stacks 0CTA at the diagonal square.** For `f : X ⟶ S` flat and `g : S' ⟶ S` arbitrary, the
 morphism `X' ×_{S'} X' ⟶ X ×_S X` induced by the projection `X' = X ×_S S' ⟶ X` and the relative
 diagonal of `f` are Tor independent over `X ×_S X`. -/
-theorem torIndependent_diagonalBaseChangeMap {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
-    [Flat f] :
+theorem torIndependent_diagonalBaseChangeMap {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
+    [AlgebraicGeometry.Flat f] :
     TorIndependent (diagonalBaseChangeMap f g) (pullback.diagonal f) :=
   torIndependent_pullback_product_of_flat g f f (𝟙 X) (𝟙 X) rfl
 
 /-! ### Transitivity of derived pullback at the two factorizations of `W' ⟶ X` -/
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} {f : X ⟶ S}
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 namespace DiagonalOpen
 
 /-- `L(g')^*K`, the derived pullback of `K` along the projection `g' : X' ⟶ X`. -/
-abbrev baseChangeComplex {X X' : Scheme.{u}} (g' : X' ⟶ X)
+abbrev baseChangeComplex {X X' : AlgebraicGeometry.Scheme.{u}} (g' : X' ⟶ X)
     (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
     DerivedCategory (OXMod.{u, u} X'.toRingedSpace) :=
   (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
@@ -109,7 +112,7 @@ abbrev baseChangeComplex {X X' : Scheme.{u}} (g' : X' ⟶ X)
 /-- **Transitivity of derived pullback at the two factorizations of `W' ⟶ X`.** For `w : W' ⟶ W`
 with `w ≫ pr₁|_W = pr₁|_{W'} ≫ g'`, the derived pullback along `w` of `L pr₁^*K|_W` is
 `L pr₁^*(L(g')^*K)|_{W'}`. -/
-def derivedPullbackProjBaseChangeIso {X' S' : Scheme.{u}} {f' : X' ⟶ S'}
+def derivedPullbackProjBaseChangeIso {X' S' : AlgebraicGeometry.Scheme.{u}} {f' : X' ⟶ S'}
     (D : DiagonalOpen f) (D' : DiagonalOpen f') (g' : X' ⟶ X) (w : D'.W ⟶ D.W)
     (hw : w ≫ D.proj = D'.proj ≫ g')
     (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
@@ -118,8 +121,8 @@ def derivedPullbackProjBaseChangeIso {X' S' : Scheme.{u}} {f' : X' ⟶ S'}
       D'.derivedPullbackProj (baseChangeComplex g' K) := by
   have hw' : w.toLRSHom.toShHom ≫ D.proj.toLRSHom.toShHom
       = D'.proj.toLRSHom.toShHom ≫ g'.toLRSHom.toShHom := by
-    rw [← LocallyRingedSpace.comp_toShHom, ← LocallyRingedSpace.comp_toShHom,
-      ← Scheme.Hom.comp_toLRSHom, ← Scheme.Hom.comp_toLRSHom, hw]
+    rw [← AlgebraicGeometry.LocallyRingedSpace.comp_toShHom, ← AlgebraicGeometry.LocallyRingedSpace.comp_toShHom,
+      ← AlgebraicGeometry.Scheme.Hom.comp_toLRSHom, ← AlgebraicGeometry.Scheme.Hom.comp_toLRSHom, hw]
   exact (Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical
       w.toLRSHom.toShHom D.proj.toLRSHom.toShHom).app K ≪≫ eqToIso (by rw [hw']) ≪≫
     ((Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical
@@ -130,7 +133,7 @@ def derivedPullbackProjBaseChangeIso {X' S' : Scheme.{u}} {f' : X' ⟶ S'}
 along `w` of `Δ_*𝒪_X` with `Δ'_*𝒪_{X'}`. The derived pullback of `ξ` along `w`, read through `eΔ`
 and through the transitivity comparison, is a map
 `Δ'_*𝒪_{X'} ⟶ L pr₁^*(L(g')^*K)|_{W'}` in `D(𝒪_{W'})`. -/
-def baseChangeDiagonalMap {X' S' : Scheme.{u}} {f' : X' ⟶ S'}
+def baseChangeDiagonalMap {X' S' : AlgebraicGeometry.Scheme.{u}} {f' : X' ⟶ S'}
     (D : DiagonalOpen f) (D' : DiagonalOpen f') (g' : X' ⟶ X) (w : D'.W ⟶ D.W)
     (hw : w ≫ D.proj = D'.proj ≫ g')
     (eΔ : (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
@@ -150,3 +153,4 @@ end Scheme.Hom
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -29,13 +29,15 @@ embedding into a finite sum of sheaves `f_* M` (Stacks 09Z7) from one site to th
 * [Stacks Project, Tag 0959](https://stacks.math.columbia.edu/tag/0959)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (Λ : Type (u + 1)) [Ring Λ] {S T : B.Scheme} (f : T ⟶ S)
 
@@ -101,3 +103,4 @@ def moduleSheafToEtaleDirectImageConstantIso (M : ModuleCat.{u + 1} Λ) :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -33,9 +33,10 @@ that commutes with the translation again does.
   [Tag 0FQN](https://stacks.math.columbia.edu/tag/0FQN).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -143,7 +144,7 @@ instance tensorHomotopyNatTrans_commShift {N N' : Bimodule A B} (f : N ⟶ N') :
   have h : NatTrans.CommShift
       (Functor.whiskerLeft (toHomotopyCategory A) (tensorHomotopyNatTrans f)) ℤ := by
     rw [hw]; infer_instance
-  exact NatTrans.commShift_of_whiskerLeft_quotientFunctor ℤ (tensorHomotopyNatTrans f)
+  exact CategoryTheory.NatTrans.commShift_of_whiskerLeft_quotientFunctor ℤ (tensorHomotopyNatTrans f)
 
 /-- **The transformation `1 ⊗ f` with localized target commutes with the translation.** -/
 instance ordinaryTensorNatTrans_commShift {N N' : Bimodule A B} (f : N ⟶ N') :
@@ -156,10 +157,11 @@ the translation.** Both functors are total left derived functors, their comparis
 commute with the translation, and `1 ⊗ f` on the homotopy categories does. -/
 instance derivedTensorNatTrans_commShift {N N' : Bimodule A B} (f : N ⟶ N') :
     NatTrans.CommShift (derivedTensorNatTrans f) ℤ :=
-  Functor.leftDerivedNatTrans_commShift (derivedTensorFunctor N) (derivedTensorFunctor N')
+  CategoryTheory.Functor.leftDerivedNatTrans_commShift (derivedTensorFunctor N) (derivedTensorFunctor N')
     (derivedTensorFunctorCounit N) (derivedTensorFunctorCounit N') (quasiIsomorphisms' A) ℤ
     (ordinaryTensorNatTrans f)
 
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

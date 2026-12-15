@@ -109,7 +109,7 @@ theorem eventually_subsingleton_shiftedHom_iff_ext_atTop
     (_hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
       (StructureSheafModules X.sheaf) i).obj E).IsQuasicoherent) :
     (∃ N : ℤ, ∀ i, N ≤ i → Subsingleton (G⟦-i⟧ ⟶ E)) ↔
-      ∃ N : ℤ, ∀ i, N ≤ i → Subsingleton (DerivedCategory.Ext G E i) :=
+      ∃ N : ℤ, ∀ i, N ≤ i → Subsingleton (CategoryTheory.DerivedCategory.Ext G E i) :=
   exists_forall_ge_congr fun i =>
     ((shiftEquiv' (DerivedCategory (StructureSheafModules X.sheaf)) (-i) i
       (neg_add_cancel i)).toAdjunction.homEquiv G E).subsingleton_congr
@@ -167,7 +167,7 @@ Stacks 08DQ identifies `H⁰(X, M ⊗^L_{𝒪_X} G^∨)` with `Hom(G, M)` for a 
 theorem subsingleton_ext_iff_isZero_homology_derivedTensorDual_of_isPerfect
     (G E : DerivedCategory (StructureSheafModules X.sheaf))
     (hG : (ringedSite X.sheaf).IsPerfect G) (i : ℤ) :
-    Subsingleton (DerivedCategory.Ext G E i) ↔
+    Subsingleton (CategoryTheory.DerivedCategory.Ext G E i) ↔
       IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} i).obj
         ((derivedModuleGlobalSections (ringedSite X.sheaf)).obj
           (((derivedTensor X.sheaf).obj E).obj (derivedDual X.sheaf G)))) := by
@@ -204,7 +204,7 @@ theorem eventually_subsingleton_ext_iff_isZero_homology_atTop
         (∀ (n : ℤ) (f : G⟦n⟧ ⟶ K), f = 0) → IsZero K)
     (_hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
       (StructureSheafModules X.sheaf) i).obj E).IsQuasicoherent) :
-    (∃ N : ℤ, ∀ i, N ≤ i → Subsingleton (DerivedCategory.Ext G E i)) ↔
+    (∃ N : ℤ, ∀ i, N ≤ i → Subsingleton (CategoryTheory.DerivedCategory.Ext G E i)) ↔
       ∃ N : ℤ, ∀ n, N ≤ n → IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} n).obj
         ((derivedModuleGlobalSections (ringedSite X.sheaf)).obj
           (((derivedTensor X.sheaf).obj E).obj (derivedDual X.sheaf G)))) :=

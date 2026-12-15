@@ -31,11 +31,13 @@ summands.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{w} C] {J : GrothendieckTopology C} [J.Subcanonical]
   [HasSheafify J (Type w)] (q : Sheaf J (Type w) ⥤ Type w) [q.IsLeftAdjoint]
@@ -88,3 +90,4 @@ theorem exists_map_yoneda_map_eq {W : C} {K : Type w} (V : K → C) (π : ∀ k,
   congr 1
 
 end CategoryTheory.Sheaf
+end Stacks

@@ -54,15 +54,17 @@ base change of charts:
 * [Stacks Project, Tag 073K](https://stacks.math.columbia.edu/tag/073K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The unique morphism of the big fppf site over `S` from an object to the terminal object
 `Over.mk (𝟙 (B.obj hS))`, that is, the structure morphism of that object read in the site. -/
@@ -245,3 +247,4 @@ theorem isPullback_toScheme_siteBaseChangeObj (U W : BigFppfOver B S hS) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

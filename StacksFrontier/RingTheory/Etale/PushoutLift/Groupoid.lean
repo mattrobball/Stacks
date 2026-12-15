@@ -36,7 +36,7 @@ groupoids along nilpotent invariant ideals.
 
 @[expose] public section
 
-open TensorProduct Module.Descent.SquareZero
+open TensorProduct _root_.Stacks.Module.Descent.SquareZero
 
 universe u
 
@@ -55,7 +55,7 @@ theorem isEffective_includeRight [Module.FaithfullyFlat B₀ Γ₀] :
     change (1 : Γ₀) ⊗ₜ[B₀] algebraMap B₀ Γ₀ b = algebraMap B₀ Γ₀ b ⊗ₜ[B₀] (1 : Γ₀)
     rw [Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul]
   refine ⟨B₀, inferInstance, inferInstance, h, inferInstance, ?_⟩
-  have hid : ∀ z, cmp _ B₀ h z = z := by
+  have hid : ∀ z, Module.Descent.SquareZero.cmp _ B₀ h z = z := by
     intro z
     induction z using TensorProduct.inductionOn with
     | tmul x y =>

@@ -86,6 +86,7 @@ of [Stacks, Tag 08F1] that the square of [Stacks, Tag 08GY] has for its rows —
 * [Stacks Project, Tag 0G9N](https://stacks.math.columbia.edu/tag/0G9N)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.abelian_quasicoherentSheaves_algebraicSpace
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.quasicoherentPushforward_additive
@@ -94,17 +95,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] isGrothendieckAbelian_modules
 attribute [local instance] enoughInjectives_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **Direct image along an affine morphism of algebraic spaces is right exact on quasi-coherent
@@ -173,7 +175,7 @@ of its hypotheses supplied — termwise acyclicity by
 [Stacks, Tag 08D5] for an affine morphism, where `N = 1`. -/
 theorem isIso_derivedModulePushforwardUnit_app_of_isQuasicoherentOnSite
     (K : CochainComplex (Modules.{u, u} B S hS X.obj X.property) ℤ)
-    (hqc : ∀ n, (K.X n).IsQuasicoherentOnSite) :
+    (hqc : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (K.X n))) :
     IsIso (α.app ((HomotopyCategory.quotient (Modules.{u, u} B S hS X.obj X.property)
       (ComplexShape.up ℤ)).obj K)) :=
   isIso_to_rightDerived_of_termwise_acyclic B S hS f K hqc
@@ -226,3 +228,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

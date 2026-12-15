@@ -36,13 +36,15 @@ blowup of the other.
 * [Stacks Project, Tag 07NY](https://stacks.math.columbia.edu/tag/07NY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing TopologicalSpace
+open _root_.CategoryTheory _root_.IsLocalRing _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Completion
 
@@ -58,8 +60,8 @@ theorem exists_isPullback_blowUp_adicCompletion :
   have : Module.FaithfullyFlat A (AdicCompletion (maximalIdeal A) A) :=
     AdicCompletion.faithfullyFlat_of_le_ringJacobson _
       (by rw [← Ideal.jacobson_bot]; exact IsLocalRing.maximalIdeal_le_jacobson ⊥)
-  have : Flat (specMapAdicCompletion A) :=
-    Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr inferInstance)
+  have : AlgebraicGeometry.Flat (specMapAdicCompletion A) :=
+    AlgebraicGeometry.Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr inferInstance)
   have key := exists_isPullback_blowUpToBase_comap (specMapAdicCompletion A)
     (maximalIdealSheaf A)
   rwa [comap_maximalIdealSheaf_specMapAdicCompletion] at key
@@ -85,7 +87,7 @@ theorem exists_blowUp_adicCompletion_point_of_blowUp (z : blowUp (maximalIdealSh
             (AdicCompletion (maximalIdeal A) A))).presheaf.stalk y))
           ((blowUp (maximalIdealSheaf (AdicCompletion (maximalIdeal A) A))).presheaf.stalk y)) := by
   obtain ⟨k, hsq⟩ := exists_isPullback_blowUp_adicCompletion A
-  obtain ⟨y, hy1, hy2⟩ := Scheme.exists_preimage_of_isPullback hsq
+  obtain ⟨y, hy1, hy2⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback hsq
     (closedPoint (AdicCompletion (maximalIdeal A) A)) z
     (by rw [hz]; exact specMapAdicCompletion_closedPoint A)
   obtain ⟨e, -⟩ := exists_adicCompletion_ringEquiv_stalkMap_of_isPullback A
@@ -110,7 +112,7 @@ theorem exists_blowUp_point_of_blowUp_adicCompletion
   obtain ⟨k, hsq⟩ := exists_isPullback_blowUp_adicCompletion A
   have hz : blowUpToBase (maximalIdealSheaf A) (k y) = closedPoint A := by
     have hw := congrArg (fun m => m.base y) hsq.w
-    simp only [Scheme.Hom.comp_base, TopCat.comp_app] at hw
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app] at hw
     rw [← hw, hy]
     exact specMapAdicCompletion_closedPoint A
   obtain ⟨e, -⟩ := exists_adicCompletion_ringEquiv_stalkMap_of_isPullback A
@@ -129,15 +131,16 @@ theorem exists_blowUp_point_of_ringEquiv {C D : Type u} [CommRing C] [IsLocalRin
     ∃ w : blowUp (maximalIdealSheaf D), blowUpToBase (maximalIdealSheaf D) w = closedPoint D ∧
       Nonempty ((blowUp (maximalIdealSheaf D)).presheaf.stalk w ≃+*
         (blowUp (maximalIdealSheaf C)).presheaf.stalk z) := by
-  have hcl : IsClosed ({closedPoint D} : Set (Spec (.of D))) :=
+  have hcl : IsClosed ({closedPoint D} : Set (AlgebraicGeometry.Spec (.of D))) :=
     IsLocalRing.isClosed_singleton_closedPoint D
-  let e : C ≃+* (Spec (.of D)).presheaf.stalk (closedPoint D) :=
-    ε.trans (stalkClosedPointIso (.of D)).commRingCatIsoToRingEquiv.symm
+  let e : C ≃+* (AlgebraicGeometry.Spec (.of D)).presheaf.stalk (closedPoint D) :=
+    ε.trans (AlgebraicGeometry.stalkClosedPointIso (.of D)).commRingCatIsoToRingEquiv.symm
   obtain ⟨q, hq, ε', -, -⟩ := exists_blowUp_point_of_maximalIdealSheaf C
-    (X := Spec (.of D)) (closedPoint D) hcl e z hz
+    (X := AlgebraicGeometry.Spec (.of D)) (closedPoint D) hcl e z hz
   rw [← vanishingIdeal_closedPoint_eq_maximalIdealSheaf D hcl]
   exact ⟨q, hq, ⟨ε'⟩⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

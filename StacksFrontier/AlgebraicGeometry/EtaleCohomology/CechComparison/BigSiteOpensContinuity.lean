@@ -80,16 +80,18 @@ the whole difference between the two.
 * [Stacks Project, Tag 03FE](https://stacks.math.columbia.edu/tag/03FE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Adequate
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {κ : Cardinal.{u}} (hS : schemeSizeBelow κ S)
+variable {S : AlgebraicGeometry.Scheme.{u}} {κ : Cardinal.{u}} (hS : schemeSizeBelow κ S)
 
 /-! ### Representable flatness at an arbitrary cutoff -/
 
@@ -103,7 +105,7 @@ public theorem opensBelow_hom_hom_eq {Z : Over (⟨S, hS⟩ : SchemeBelow κ)} {
 soon as the object has a morphism to `U`. -/
 public theorem opensBelow_range_le_of_hom {Z : Over (⟨S, hS⟩ : SchemeBelow κ)} {U : S.Opens}
     (f : Z ⟶ opensBelowObj hS U) : Set.range ⇑Z.hom.hom ⊆ (U : Set S) := by
-  rw [← Scheme.Opens.range_ι U]
+  rw [← AlgebraicGeometry.Scheme.Opens.range_ι U]
   rintro x ⟨y, rfl⟩
   exact ⟨f.left.hom y, by rw [opensBelow_hom_hom_eq hS f]; simp⟩
 
@@ -112,8 +114,8 @@ factors through `U`. -/
 public noncomputable def opensBelowHomOfRangeLe {Z : Over (⟨S, hS⟩ : SchemeBelow κ)}
     (U : S.Opens) (h : Set.range ⇑Z.hom.hom ⊆ (U : Set S)) : Z ⟶ opensBelowObj hS U :=
   Over.homMk (ObjectProperty.homMk
-      (IsOpenImmersion.lift U.ι Z.hom.hom (by rwa [Scheme.Opens.range_ι])))
-    (ObjectProperty.hom_ext _ (IsOpenImmersion.lift_fac U.ι Z.hom.hom _))
+      (AlgebraicGeometry.IsOpenImmersion.lift U.ι Z.hom.hom (by rwa [AlgebraicGeometry.Scheme.Opens.range_ι])))
+    (ObjectProperty.hom_ext _ (AlgebraicGeometry.IsOpenImmersion.lift_fac U.ι Z.hom.hom _))
 
 /-- There is at most one morphism from a size-bounded scheme over `S` to an open of `S`, the
 open immersion of that open being a monomorphism. -/
@@ -209,8 +211,8 @@ public instance opensBelowToOver_preservesLimitsOfShape_walkingParallelPair :
 
 /-! ### Cover preservation and continuity into a localized big site -/
 
-variable (τ : CoveringTopology) (B : BigSite.{u} τ) (S : Scheme.{u})
-  (hS : S.size < cutoff τ B)
+variable (τ : CoveringTopology) (B : BigSite.{u} τ) (S : AlgebraicGeometry.Scheme.{u})
+  (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B)
 
 /-- The family of the localized big site cut out by a covering sieve of the small Zariski site
 of `S`: the open immersions of the members of the sieve. -/
@@ -231,11 +233,11 @@ topologies, and they are jointly surjective. -/
 public theorem opensBelowHypercover_mem_precoverage {U : S.Opens} (R : Sieve U)
     (hR : R ∈ Opens.grothendieckTopology ↥S U) :
     ((opensBelowHypercover τ B S hS R).map (schemeBelowInclusion (cutoff τ B))).presieve₀ ∈
-      Scheme.precoverage (coveringMorphismProperty τ)
+      AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty τ)
         ((schemeBelowInclusion (cutoff τ B)).obj
           (opensBelowObj (κ := cutoff τ B) hS U).left) := by
   rw [PreZeroHypercover.presieve₀_map, PreZeroHypercover.presieve₀, Presieve.map_ofArrows,
-    Scheme.ofArrows_mem_precoverage_iff]
+    AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
   refine ⟨fun x => ?_, fun i => ?_⟩
   · obtain ⟨V, g, hg, hV⟩ := hR x.val x.property
     refine ⟨⟨⟨V, g, hg⟩⟩, ⟨⟨x.val, hV⟩, ?_⟩⟩
@@ -243,9 +245,9 @@ public theorem opensBelowHypercover_mem_precoverage {U : S.Opens} (R : Sieve U)
       (((opensBelowToOver (κ := cutoff τ B) hS).map g).left) _ = x
     rw [ObjectProperty.ι_map]
     change S.homOfLE (leOfHom g) _ = x
-    exact (Scheme.homOfLE_apply' (leOfHom g) x.val hV).trans (Subtype.ext rfl)
+    exact (AlgebraicGeometry.Scheme.homOfLE_apply' (leOfHom g) x.val hV).trans (Subtype.ext rfl)
   · exact isOpenImmersion_le_coveringMorphismProperty τ _
-      (inferInstanceAs (IsOpenImmersion (S.homOfLE (leOfHom i.down.2.val))))
+      (inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (S.homOfLE (leOfHom i.down.2.val))))
 
 /-- **The small Zariski site of `S` is cover preserving into a localized big `τ`-site**, for
 each of the five `τ`.  An open covering of an open of `S` is a `τ`-covering family of schemes,
@@ -286,3 +288,4 @@ public instance isContinuous_opensBelowToOver :
 end AlgebraicGeometry
 
 end
+end Stacks

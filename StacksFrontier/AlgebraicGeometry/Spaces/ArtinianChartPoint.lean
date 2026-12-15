@@ -40,13 +40,15 @@ here carries a `stacks` attribute: this is an input to the proof of Stacks 07XW,
 * [Stacks Project, Tag 07XW](https://stacks.math.columbia.edu/tag/07XW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+open _root_.CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Artinian local points lift along an étale morphism, after a finite separable extension of
 the residue field.**  Let `q : P₀ ⟶ T₀` be étale with `T₀` affine and `Γ(T₀)` Artinian local with
@@ -56,25 +58,25 @@ embedding `ι : L ⟶ κ(T₁)` compatible with `π₀` on residue fields, `π�
 
 `L` is the residue field of an affine open `Spec C ∋ x` at `x`; the factorization is the
 formally smooth lift of `C ⟶ L ⟶ κ(T₁)` along the nilpotent maximal ideal of `Γ(T₁)`. -/
-theorem exists_lift_of_etale_of_isArtinianLocal {P₀ T₀ : Scheme.{u}} (q : P₀ ⟶ T₀) [Etale q]
-    [IsAffine T₀] [IsLocalRing Γ(T₀, ⊤)] [IsArtinianRing Γ(T₀, ⊤)] (x : P₀) :
+theorem exists_lift_of_etale_of_isArtinianLocal {P₀ T₀ : AlgebraicGeometry.Scheme.{u}} (q : P₀ ⟶ T₀) [AlgebraicGeometry.Etale q]
+    [AlgebraicGeometry.IsAffine T₀] [IsLocalRing Γ(T₀, ⊤)] [IsArtinianRing Γ(T₀, ⊤)] (x : P₀) :
     ∃ (L : Type u) (_ : Field L) (_ : Algebra (ResidueField Γ(T₀, ⊤)) L),
       FiniteDimensional (ResidueField Γ(T₀, ⊤)) L ∧
       Algebra.IsSeparable (ResidueField Γ(T₀, ⊤)) L ∧
-      ∀ (T₁ : Scheme.{u}) (π₀ : T₁ ⟶ T₀) [IsAffine T₁] [IsLocalRing Γ(T₁, ⊤)]
+      ∀ (T₁ : AlgebraicGeometry.Scheme.{u}) (π₀ : T₁ ⟶ T₀) [AlgebraicGeometry.IsAffine T₁] [IsLocalRing Γ(T₁, ⊤)]
         [IsArtinianRing Γ(T₁, ⊤)] (ι : L →+* ResidueField Γ(T₁, ⊤)),
         (ι.comp (algebraMap _ L)).comp (residue _) = (residue _).comp π₀.appTop.hom →
         ∃ b : T₁ ⟶ P₀, b ≫ q = π₀ := by
   obtain ⟨W, hW, hxW, -⟩ : ∃ W : P₀.Opens, W ∈ P₀.affineOpens ∧ x ∈ W ∧ W ≤ ⊤ :=
     (TopologicalSpace.Opens.isBasis_iff_nbhd.1 P₀.isBasis_affineOpens)
       (show x ∈ (⊤ : P₀.Opens) from trivial)
-  have hW : IsAffineOpen W := hW
+  have hW : AlgebraicGeometry.IsAffineOpen W := hW
   let A := Γ(T₀, ⊤)
   let C := Γ(P₀, W)
   let ψ : A ⟶ C := q.appLE ⊤ W le_top
   let : Algebra A C := ψ.hom.toAlgebra
   have : Algebra.Etale A C :=
-    HasRingHomProperty.appLE (P := @Etale) q ‹_› ⟨⊤, isAffineOpen_top T₀⟩ ⟨W, hW⟩ le_top
+    AlgebraicGeometry.HasRingHomProperty.appLE (P := @AlgebraicGeometry.Etale) q ‹_› ⟨⊤, AlgebraicGeometry.isAffineOpen_top T₀⟩ ⟨W, hW⟩ le_top
   let 𝔮 := (hW.primeIdealOf ⟨x, hxW⟩).asIdeal
   let S := Localization.AtPrime 𝔮
   have hmax : ∀ a : A, a ∈ maximalIdeal A ↔ algebraMap A C a ∈ 𝔮 := by
@@ -105,18 +107,19 @@ theorem exists_lift_of_etale_of_isArtinianLocal {P₀ T₀ : Scheme.{u}} (q : P�
         change ι (residue S (algebraMap C S (algebraMap A C a))) = residue A₁ (π₀.appTop.hom a)
         rw [← h, ← IsScalarTower.algebraMap_apply, ResidueField.algebraMap_residue] }
   let ℓ := Algebra.FormallySmooth.lift (maximalIdeal A₁) hnil g
-  refine ⟨T₁.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom ℓ.toRingHom) ≫ hW.fromSpec, ?_⟩
+  refine ⟨T₁.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ℓ.toRingHom) ≫ hW.fromSpec, ?_⟩
   have hℓ : ψ ≫ CommRingCat.ofHom ℓ.toRingHom = π₀.appTop := by
     ext a
     exact ℓ.commutes a
-  rw [Category.assoc, Category.assoc, ← IsAffineOpen.SpecMap_appLE_fromSpec q
-    (isAffineOpen_top T₀) hW le_top, IsAffineOpen.fromSpec_top, ← Spec.map_comp_assoc]
-  change T₁.isoSpec.hom ≫ Spec.map (ψ ≫ CommRingCat.ofHom ℓ.toRingHom) ≫ T₀.isoSpec.inv = π₀
-  rw [hℓ, Scheme.isoSpec_hom_naturality_assoc, Iso.hom_inv_id, Category.comp_id]
+  rw [Category.assoc, Category.assoc, ← AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec q
+    (AlgebraicGeometry.isAffineOpen_top T₀) hW le_top, AlgebraicGeometry.IsAffineOpen.fromSpec_top, ← AlgebraicGeometry.Spec.map_comp_assoc]
+  change T₁.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (ψ ≫ CommRingCat.ofHom ℓ.toRingHom) ≫ T₀.isoSpec.inv = π₀
+  rw [hℓ, AlgebraicGeometry.Scheme.isoSpec_hom_naturality_assoc, Iso.hom_inv_id, Category.comp_id]
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **An Artinian local point of an algebraic space lifts to an étale chart, after a finite
 separable extension of the residue field.**  For `x ∈ X(T)` with `T` affine and `Γ(T)` Artinian
@@ -129,20 +132,20 @@ field receives `L` compatibly with `k`, the restriction `x|_{T₁}` comes from a
 `AlgebraicGeometry.exists_lift_of_etale_of_isArtinianLocal` applied to the base change of the
 atlas along `x`, which is a scheme surjective and étale over `T`. -/
 theorem exists_etale_chart_lift_of_isArtinianLocal
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
-    {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     [IsLocalRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)]
     [IsArtinianRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)]
     (x : X.obj (Opposite.op T)) :
     ∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X) (L : Type u) (_ : Field L)
       (_ : Algebra (IsLocalRing.ResidueField Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) L),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a ∧
       FiniteDimensional (IsLocalRing.ResidueField Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) L ∧
       Algebra.IsSeparable (IsLocalRing.ResidueField Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) L ∧
       ∀ (T₁ : BigFppfOver B S hS) (π : T₁ ⟶ T)
-        [IsAffine ((BigFppfOver.toScheme B S hS).obj T₁)]
+        [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₁)]
         [IsLocalRing Γ((BigFppfOver.toScheme B S hS).obj T₁, ⊤)]
         [IsArtinianRing Γ((BigFppfOver.toScheme B S hS).obj T₁, ⊤)]
         (ι : L →+* IsLocalRing.ResidueField Γ((BigFppfOver.toScheme B S hS).obj T₁, ⊤)),
@@ -153,8 +156,8 @@ theorem exists_etale_chart_lift_of_isArtinianLocal
   let x' : yoneda.obj T ⟶ X := yonedaEquiv.symm x
   let P := hfE.rep.pullback x'
   let p : P ⟶ T := hfE.rep.snd x'
-  have hpE : Etale ((BigFppfOver.toScheme B S hS).map p) := hfE.property_snd x'
-  have hpS : Surjective ((BigFppfOver.toScheme B S hS).map p) := hfS.property_snd x'
+  have hpE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) := hfE.property_snd x'
+  have hpS : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p) := hfS.property_snd x'
   let t : (BigFppfOver.toScheme B S hS).obj T :=
     (BigFppfOver.toScheme B S hS).obj T |>.isoSpec.inv (IsLocalRing.closedPoint _)
   obtain ⟨y, -⟩ := hpS.surj t
@@ -175,3 +178,4 @@ theorem exists_etale_chart_lift_of_isArtinianLocal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

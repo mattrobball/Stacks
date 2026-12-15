@@ -77,7 +77,7 @@ namespace Stacks.Chow
 
 open Stacks.Divisors
 
-variable {X : Scheme.{u}} (W : X.IdealSheafData) [IsIntegral W.subscheme] (N : X.Modules)
+variable {X : Scheme.{u}} (W : X.IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme] (N : X.Modules)
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
 
 /-! ### The restricted module -/
@@ -87,7 +87,7 @@ along the closed immersion `Z → X`. -/
 abbrev restrictModule : W.subscheme.Modules :=
   (Scheme.Modules.pullback W.subschemeι).obj N
 
-omit [IsIntegral W.subscheme] in
+omit [AlgebraicGeometry.IsIntegral W.subscheme] in
 /-- **The restriction of an invertible module is trivialized near every point.** `N` is
 trivialized near every point of `X` by Stacks 0B8M, and
 `Stacks.Divisors.IsTrivializedNear.pullback` carries that to the pullback.
@@ -147,7 +147,7 @@ This is the computation the first paragraph of the proof of Stacks 0AYC performs
 key formula is unchanged by a change of the chosen generators, up to the term
 `div(u|_{Z_i})` which the bilinearity of the tame symbol reproduces. -/
 theorem orderOfVanishing_restrictStalk_smul [IsLocallyNoetherian W.subscheme]
-    {Y : PrimeDivisor W.subscheme} {r : X.presheaf.stalk ξ} (hr : IsUnit r)
+    {Y : AlgebraicGeometry.PrimeDivisor W.subscheme} {r : X.presheaf.stalk ξ} (hr : IsUnit r)
     {t : N.presheaf.stalk ξ} (ht : IsStalkBasis N ξ t)
     (ht0 : restrictStalk W N hξ t ≠ 0) :
     orderOfVanishing (restrictModule W N) (restrictStalk W N hξ (r • t)) Y =
@@ -181,7 +181,7 @@ nonzero meromorphic section of `N|_Z` by `Stacks.Chow.isStalkBasis_restrictStalk
 def restrictedDivisor (t : N.presheaf.stalk ξ) :
     { c : CycleGroup C (W.subschemeι ≫ p) (n - 1) //
       IsWeilDivisorCycle C (W.subschemeι ≫ p) n
-        (fun Y : PrimeDivisor W.subscheme =>
+        (fun Y : AlgebraicGeometry.PrimeDivisor W.subscheme =>
           orderOfVanishing (restrictModule W N) (restrictStalk W N hξ t) Y) c } :=
   meromorphicDivisorCycle C (W.subschemeι ≫ p) hn (isTrivializedNear_restrictModule W N)
     (restrictStalk W N hξ t)
@@ -189,7 +189,7 @@ def restrictedDivisor (t : N.presheaf.stalk ξ) :
 /-- The coefficient of `div_{N|_Z}(t|_Z)` at the generic point of a prime divisor `Y` of `Z` is
 the order of vanishing of `t|_Z` along `Y`. -/
 @[simp]
-theorem restrictedDivisor_genericPoint (t : N.presheaf.stalk ξ) (Y : PrimeDivisor W.subscheme) :
+theorem restrictedDivisor_genericPoint (t : N.presheaf.stalk ξ) (Y : AlgebraicGeometry.PrimeDivisor W.subscheme) :
     ((restrictedDivisor W N hξ C p hn t).val : AlgebraicCycle W.subscheme ℤ) Y.genericPoint =
       orderOfVanishing (restrictModule W N) (restrictStalk W N hξ t) Y :=
   (restrictedDivisor W N hξ C p hn t).property.1 Y
@@ -197,7 +197,7 @@ theorem restrictedDivisor_genericPoint (t : N.presheaf.stalk ξ) (Y : PrimeDivis
 /-- `div_{N|_Z}(t|_Z)` vanishes at every point of `Z` which is not the generic point of a prime
 divisor of `Z`. -/
 theorem restrictedDivisor_eq_zero (t : N.presheaf.stalk ξ) (z : W.subscheme)
-    (hz : ∀ Y : PrimeDivisor W.subscheme, Y.genericPoint ≠ z) :
+    (hz : ∀ Y : AlgebraicGeometry.PrimeDivisor W.subscheme, Y.genericPoint ≠ z) :
     ((restrictedDivisor W N hξ C p hn t).val : AlgebraicCycle W.subscheme ℤ) z = 0 :=
   (restrictedDivisor W N hξ C p hn t).property.2 z hz
 
@@ -210,7 +210,7 @@ invariance the key formula needs of its left hand side under a change of the cho
 generators. -/
 theorem restrictedDivisor_smul_genericPoint {r : X.presheaf.stalk ξ} (hr : IsUnit r)
     {t : N.presheaf.stalk ξ} (ht : IsStalkBasis N ξ t) (ht0 : restrictStalk W N hξ t ≠ 0)
-    (Y : PrimeDivisor W.subscheme) :
+    (Y : AlgebraicGeometry.PrimeDivisor W.subscheme) :
     ((restrictedDivisor W N hξ C p hn (r • t)).val : AlgebraicCycle W.subscheme ℤ)
           Y.genericPoint =
       W.subscheme.ord ((hξ ▸ W.subschemeι.stalkMap (genericPoint W.subscheme)).hom r)

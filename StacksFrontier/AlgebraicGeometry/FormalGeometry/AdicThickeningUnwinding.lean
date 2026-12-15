@@ -96,14 +96,16 @@ category instance by different paths, so a composite mixing them is not type-cor
 * [Stacks Project, Tag 087T](https://stacks.math.columbia.edu/tag/087T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.FormalFunctions (baseIdealSheaf baseIdealSheaf_pow)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Algebraization
 
@@ -133,11 +135,11 @@ private theorem comp_comp_eq_comp_comp_of_square {W Y₁ Y₂ Z T V : C} {a : W 
 
 end Rearrange
 
-variable (A : Type u) [CommRing A] (I : Ideal A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable (A : Type u) [CommRing A] (I : Ideal A) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-! ### The unwinding -/
 
-variable [IsLocallyNoetherian X]
+variable [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- **The terms of the adic completion are the direct images of the restrictions to the
 thickenings.** For a coherent `𝒪_X`-module `ℱ`,
@@ -155,7 +157,7 @@ remark's arrow, systems of modules on the thickenings on the right. -/
 public def adicThickeningCompletionPushforwardIso
     (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf) (n : ℕ) :
     ((completionFunctor X (baseIdealSheaf A I f)).obj F).obj.obj (op n) ≅
-      (Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).obj
+      (AlgebraicGeometry.Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).obj
         (adicThickeningCompletion A I f F.obj n) :=
   haveI : F.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent F.obj
   eqToIso (completionFunctor_obj X (baseIdealSheaf A I f) F n) ≪≫
@@ -172,7 +174,7 @@ public theorem adicThickeningCompletionPushforwardIso_projection
     (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf) (n : ℕ) :
     completionProjection X (baseIdealSheaf A I f) F n ≫
         (adicThickeningCompletionPushforwardIso A I f F n).hom =
-      (Scheme.Modules.pullbackPushforwardAdjunction
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
         (pullback.fst f (adicThickeningι A I n))).unit.app F.obj :=
   have : F.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent F.obj
   (comp_comp_eq_of_comp_eq_id (C := X.Modules)
@@ -198,15 +200,15 @@ public theorem adicThickeningCompletionPushforwardIso_naturality
     ((completionFunctor X (baseIdealSheaf A I f)).map φ).hom.app (op n) ≫
         (adicThickeningCompletionPushforwardIso A I f G n).hom =
       (adicThickeningCompletionPushforwardIso A I f F n).hom ≫
-        (Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).map
-          ((Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).map φ.hom) := by
+        (AlgebraicGeometry.Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).map
+          ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).map φ.hom) := by
   have hepi := epi_completionProjection X (baseIdealSheaf A I f) F n
   refine (@cancel_epi _ _ _ _ _ (completionProjection X (baseIdealSheaf A I f) F n) hepi _ _).mp ?_
   exact comp_comp_eq_comp_comp_of_square (C := X.Modules)
     (completionFunctor_map_quotient X (baseIdealSheaf A I f) φ n)
     (adicThickeningCompletionPushforwardIso_projection A I f G n)
     (adicThickeningCompletionPushforwardIso_projection A I f F n)
-    ((Scheme.Modules.pullbackPushforwardAdjunction
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
       (pullback.fst f (adicThickeningι A I n))).unit.naturality φ.hom)
 
 /-! ### Recovering an isomorphism on the thickening -/
@@ -222,8 +224,8 @@ that comparison back to the modules on `Xₙ` that the systems of
 `AlgebraicGeometry.AdicCoherentModuleSystem` are made of. -/
 public def adicThickeningCompletion_iso_of_pushforward_iso (n : ℕ)
     {G H : (adicBaseChange A I f n).Modules}
-    (e : (Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).obj G ≅
-      (Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).obj H) :
+    (e : (AlgebraicGeometry.Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).obj G ≅
+      (AlgebraicGeometry.Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).obj H) :
     G ≅ H :=
   (Stacks.ClosedImmersion.fullyFaithfulPushforward
     (pullback.fst f (adicThickeningι A I n))).preimageIso e
@@ -248,7 +250,7 @@ public def adicThickeningCompletion_iso_of_completion_term_iso
     (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
     (S : ∀ n : ℕ, (adicBaseChange A I f n).Modules)
     (e : ∀ n : ℕ, ((completionFunctor X (baseIdealSheaf A I f)).obj F).obj.obj (op n) ≅
-      (Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).obj (S n))
+      (AlgebraicGeometry.Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).obj (S n))
     (n : ℕ) :
     adicThickeningCompletion A I f F.obj n ≅ S n :=
   adicThickeningCompletion_iso_of_pushforward_iso A I f n
@@ -257,3 +259,4 @@ public def adicThickeningCompletion_iso_of_completion_term_iso
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -72,7 +72,7 @@ theorem mono_unitHomEquiv_symm_of_injective_smul_germ {P : Scheme.{u}} (L : P.Mo
       ((SheafOfModules.toSheaf P.ringCatSheaf).map (L.unitHomEquiv.symm σ)).hom a
     refine h1.trans ?_
     change L.presheaf.germ U ξ hξ (((L.unitHomEquiv.symm σ).val.app (op U)).hom a) = _
-    rw [hlin, Scheme.Modules.germ_smul L hξ]
+    rw [hlin, AlgebraicGeometry.Scheme.Modules.germ_smul L hξ]
     exact congrArg (fun m => P.presheaf.germ U ξ hξ a • m)
       (L.presheaf.germ_res_apply (homOfLE le_top) ξ hξ (σ.val (op ⊤) : Γ(L, ⊤)))
   intro y₁ y₂ hy
@@ -169,7 +169,7 @@ theorem injective_smul_germ_bundleSectionOf (s : Γ(E, ⊤))
         (Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc).presheaf.germ W ξ hξW e := by
     rw [← (Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc).presheaf.germ_res_apply
         (homOfLE le_top) ξ hξU (bundleSectionOf E hqc s), ← hf,
-      Scheme.Modules.germ_smul (Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc) hξU,
+      AlgebraicGeometry.Scheme.Modules.germ_smul (Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc) hξU,
       (Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc).presheaf.germ_res_apply
         (homOfLE hUW) ξ hξU e]
   intro x y hxy
@@ -185,7 +185,7 @@ omit [E.IsQuasicoherent] in
 on every affine open `τ` is a linear form taking the value `1` at `σ(1)`, so the ideal of the
 zero scheme of `σ(1)` is the unit ideal. -/
 theorem notMem_supportSet_zeroSchemeOfSection_of_comp_eq_id
-    (σ : Scheme.unitModule X ⟶ E) (τ : E ⟶ Scheme.unitModule X) (hστ : σ ≫ τ = 𝟙 _) (x : X) :
+    (σ : AlgebraicGeometry.Scheme.unitModule X ⟶ E) (τ : E ⟶ AlgebraicGeometry.Scheme.unitModule X) (hστ : σ ≫ τ = 𝟙 _) (x : X) :
     x ∉ (zeroSchemeOfSection X E (σ.app ⊤ (1 : Γ(X, ⊤)))).supportSet := by
   obtain ⟨U, hU, hxU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (show x ∈ (⊤ : X.Opens) from trivial)
@@ -199,7 +199,7 @@ theorem notMem_supportSet_zeroSchemeOfSection_of_comp_eq_id
           ((τ.val.app (op ⊤)).hom (σ.app ⊤ (1 : Γ(X, ⊤)))) :=
       PresheafOfModules.naturality_apply τ.val (homOfLE le_top).op _
     have h2 : (τ.val.app (op ⊤)).hom (σ.app ⊤ (1 : Γ(X, ⊤))) = (1 : Γ(X, ⊤)) :=
-      congrArg (fun k : Scheme.unitModule X ⟶ Scheme.unitModule X =>
+      congrArg (fun k : AlgebraicGeometry.Scheme.unitModule X ⟶ AlgebraicGeometry.Scheme.unitModule X =>
         (k.val.app (op ⊤)).hom (1 : Γ(X, ⊤))) hστ
     rw [h1, h2, map_one]
   intro hx
@@ -210,12 +210,12 @@ theorem notMem_supportSet_zeroSchemeOfSection_of_comp_eq_id
 /-- **The map `𝒪_P ≅ π^*𝒪_X ⟶ π^*E ⟶ 𝒪_P(1)` of a split section `σ : 𝒪_X ⟶ E` is a
 monomorphism**: it is the map of the hyperplane section of `σ(1)`, which vanishes nowhere. -/
 theorem mono_pullbackUnitIso_inv_comp_tautologicalMap
-    (σ : Scheme.unitModule X ⟶ E) (τ : E ⟶ Scheme.unitModule X) (hστ : σ ≫ τ = 𝟙 _) :
-    Mono ((Scheme.Modules.pullbackUnitIso
+    (σ : AlgebraicGeometry.Scheme.unitModule X ⟶ E) (τ : E ⟶ AlgebraicGeometry.Scheme.unitModule X) (hστ : σ ≫ τ = 𝟙 _) :
+    Mono ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso
         (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase).inv ≫
       (Scheme.Modules.pullback (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase).map σ ≫
         Stacks.ProjectiveBundleSplitting.tautologicalMap E hqc) := by
-  set g := (Scheme.Modules.pullbackUnitIso
+  set g := (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso
         (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase).inv ≫
       (Scheme.Modules.pullback (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase).map σ ≫
         Stacks.ProjectiveBundleSplitting.tautologicalMap E hqc with hg
@@ -230,26 +230,26 @@ theorem mono_pullbackUnitIso_inv_comp_tautologicalMap
     change ((Stacks.ProjectiveBundleSplitting.tautologicalMap E hqc).app ⊤
       (((Scheme.Modules.pullback
         (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase).map σ).app ⊤
-        ((Scheme.Modules.pullbackUnitIso
+        ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso
           (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase).inv.app ⊤
             (1 : Γ((relativeProj (schemeSheafGradedAlgebra E hqc)).scheme, ⊤))))) = _
-    have hu : (Scheme.Modules.pullbackUnitIso
+    have hu : (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso
         (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase).inv.app ⊤
           (1 : Γ((relativeProj (schemeSheafGradedAlgebra E hqc)).scheme, ⊤)) =
-          pullbackGlobalSections (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase
-            (Scheme.unitModule X) (1 : Γ(X, ⊤)) := by
+          AlgebraicGeometry.pullbackGlobalSections (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase
+            (AlgebraicGeometry.Scheme.unitModule X) (1 : Γ(X, ⊤)) := by
       have h1 := AlgebraicGeometry.SectionsEqualizer.pullbackUnitIso_unit
         (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase (1 : Γ(X, ⊤))
       rw [map_one] at h1
       rw [← h1]
       exact (ConcreteCategory.congr_hom (congrArg (fun t => Scheme.Modules.Hom.app t ⊤)
-        (Iso.hom_inv_id (Scheme.Modules.pullbackUnitIso
+        (Iso.hom_inv_id (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso
           (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase))) _).trans
         (CategoryTheory.id_apply _)
     rw [hu]
     exact congrArg ((Stacks.ProjectiveBundleSplitting.tautologicalMap E hqc).app ⊤)
-      (pullbackGlobalSections_natural (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase σ
-        (show Γ(Scheme.unitModule X, ⊤) from (1 : Γ(X, ⊤)))).symm
+      (AlgebraicGeometry.pullbackGlobalSections_natural (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase σ
+        (show Γ(AlgebraicGeometry.Scheme.unitModule X, ⊤) from (1 : Γ(X, ⊤)))).symm
   rw [hval]
   exact injective_smul_germ_bundleSectionOf E hqc _
     (notMem_supportSet_zeroSchemeOfSection_of_comp_eq_id E σ τ hστ) ξ
@@ -268,7 +268,7 @@ presentation is the inverse image of the one of `Stacks.RelativeProj.symGradedBu
 comparison of the two presentations, where this is
 `Stacks.Chow.SectionZeroScheme.mono_pullbackUnitIso_inv_comp_tautologicalMap`. -/
 theorem mono_pullback_map_comp_tautologicalDatumUniv
-    (σ : Scheme.unitModule X ⟶ F) (τ : F ⟶ Scheme.unitModule X) (hστ : σ ≫ τ = 𝟙 _) :
+    (σ : AlgebraicGeometry.Scheme.unitModule X ⟶ F) (τ : F ⟶ AlgebraicGeometry.Scheme.unitModule X) (hστ : σ ≫ τ = 𝟙 _) :
     Mono ((Scheme.Modules.pullback (projectiveBundleToBase X F)).map σ ≫
       tautologicalDatumUniv F) := by
   have hqc := isQuasicoherentPieces_of_isQuasicoherent F
@@ -279,8 +279,8 @@ theorem mono_pullback_map_comp_tautologicalDatumUniv
       Stacks.ProjectiveBundleSplitting.tautologicalMap F hqc) := by
     have e : (Scheme.Modules.pullback (symGradedBundle F).toBase).map σ ≫
         Stacks.ProjectiveBundleSplitting.tautologicalMap F hqc =
-        (Scheme.Modules.pullbackUnitIso (symGradedBundle F).toBase).hom ≫
-          ((Scheme.Modules.pullbackUnitIso (symGradedBundle F).toBase).inv ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (symGradedBundle F).toBase).hom ≫
+          ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (symGradedBundle F).toBase).inv ≫
             (Scheme.Modules.pullback (symGradedBundle F).toBase).map σ ≫
               Stacks.ProjectiveBundleSplitting.tautologicalMap F hqc) := by
       rw [Iso.hom_inv_id_assoc]

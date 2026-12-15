@@ -71,7 +71,7 @@ to.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
-open CochainComplex.KFlatMonoidal CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatMonoidal _root_.Stacks.CochainComplex.KFlatBifunctor
 
 namespace Stacks.CategoryHomology
 
@@ -170,7 +170,7 @@ private abbrev underivedMate : colimit (((curriedTensor ((C₁ × C₂)ᵒᵖ �
     ((projFstInverseImage C₁ C₂ R).obj (Presheaf.freeYoneda U P))).obj
     ((projSndInverseImage C₁ C₂ R).obj (Presheaf.freeYoneda V Q))) ⟶ colimit
     (Presheaf.freeYoneda U P) ⊗ colimit (Presheaf.freeYoneda V Q) :=
-  Adjunction.externalMate colimConstAdj colimConstAdj colimConstAdj
+  CategoryTheory.Adjunction.externalMate colimConstAdj colimConstAdj colimConstAdj
     (projFstInverseImage C₁ C₂ R) (projSndInverseImage C₁ C₂ R) (𝟙 _) (𝟙 _)
         (Presheaf.freeYoneda U P) (Presheaf.freeYoneda V Q)
 
@@ -350,7 +350,7 @@ private lemma rhs_eq :
     letI := derivedMonoidal (ModuleCat.{u} R)
         (CochainComplex.DerivedTensor.OneSided.exists_kFlat_quasiIso R)
     letI := derivedMonoidal ((C₁ × C₂)ᵒᵖ ⥤ ModuleCat.{u} R) hres
-    letI := Functor.constMapDerivedCategoryMonoidal
+    letI := CategoryTheory.Functor.constMapDerivedCategoryMonoidal
         (CochainComplex.DerivedTensor.OneSided.exists_kFlat_quasiIso R) hres
     (sourceSingleIso C₁ C₂ R hres U V P Q).inv ≫
         (((projFstInverseImage C₁ C₂ R).mapDerivedCategory.map
@@ -399,7 +399,7 @@ private lemma rhs_eq :
   let := derivedMonoidal (ModuleCat.{u} R)
       (CochainComplex.DerivedTensor.OneSided.exists_kFlat_quasiIso R)
   let := derivedMonoidal ((C₁ × C₂)ᵒᵖ ⥤ ModuleCat.{u} R) hres
-  let := Functor.constMapDerivedCategoryMonoidal
+  let := CategoryTheory.Functor.constMapDerivedCategoryMonoidal
       (CochainComplex.DerivedTensor.OneSided.exists_kFlat_quasiIso R) hres
   have := freeYonedaProjective U P
   have := freeYonedaProjective V Q
@@ -431,7 +431,7 @@ private lemma rhs_eq :
     (Functor.const (C₁ × C₂)ᵒᵖ : ModuleCat.{u} R ⥤ _).mapDerivedCategoryFactors.hom.naturality
       (HomologicalComplex.mapBifunctorSingleIso (curriedTensor (ModuleCat.{u} R))
         (colimit (Presheaf.freeYoneda U P)) (colimit (Presheaf.freeYoneda V Q))).hom
-  have hZ := Functor.mu_constMapDerivedCategory_derivedTensorIso (J := (C₁ × C₂)ᵒᵖ)
+  have hZ := CategoryTheory.Functor.mu_constMapDerivedCategory_derivedTensorIso (J := (C₁ × C₂)ᵒᵖ)
       (CochainComplex.DerivedTensor.OneSided.exists_kFlat_quasiIso R) hres
     (kFlat_single_colimit_freeYoneda R P U) (kFlat_single_colimit_freeYoneda R Q V)
   rw [hT, Functor.map_comp, Functor.map_comp, Category.assoc, Category.assoc, hfac,
@@ -592,10 +592,10 @@ private lemma chain_eq' :
                   (colimit (Presheaf.freeYoneda V Q))).hom :=
         HomologicalComplex.ι_mapBifunctorSingleIso_hom (curriedTensor (ModuleCat.{u} R))
           (colimit (Presheaf.freeYoneda U P)) (colimit (Presheaf.freeYoneda V Q))
-      rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, Functor.ι_tensorHom_f_assoc,
-        Functor.ι_mu_mapHomologicalComplex_assoc, Functor.mapHomologicalComplex_map_f,
+      rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, CategoryTheory.Functor.ι_tensorHom_f_assoc,
+        CategoryTheory.Functor.ι_mu_mapHomologicalComplex_assoc, Functor.mapHomologicalComplex_map_f,
         ← Functor.map_comp, hD, HomologicalComplex.comp_f, reassoc_of% hC]
-      have hmate := Adjunction.unit_comp_map_externalMate
+      have hmate := CategoryTheory.Adjunction.unit_comp_map_externalMate
         (colimConstAdj (J := (C₁ × C₂)ᵒᵖ) (C := ModuleCat.{u} R))
         (colimConstAdj (J := C₁ᵒᵖ) (C := ModuleCat.{u} R))
         (colimConstAdj (J := C₂ᵒᵖ) (C := ModuleCat.{u} R)) (projFstInverseImage C₁ C₂ R)
@@ -677,7 +677,7 @@ theorem isIso_derivedExternalTensorComparison_freeYoneda :
   let := derivedMonoidal (ModuleCat.{u} R)
       (CochainComplex.DerivedTensor.OneSided.exists_kFlat_quasiIso R)
   let := derivedMonoidal ((C₁ × C₂)ᵒᵖ ⥤ ModuleCat.{u} R) hres
-  let := Functor.constMapDerivedCategoryMonoidal
+  let := CategoryTheory.Functor.constMapDerivedCategoryMonoidal
       (CochainComplex.DerivedTensor.OneSided.exists_kFlat_quasiIso R) hres
   have := projective_tensorObj_projFst_projSnd_freeYoneda C₁ C₂ R U V P Q
   let t := (totalDerivedColimit (C₁ × C₂) (ModuleCat.{u} R)).map
@@ -700,7 +700,7 @@ theorem isIso_derivedExternalTensorComparison_freeYoneda :
         DerivedCategory.Q.map ((HomologicalComplex.single (ModuleCat.{u} R)
             (ComplexShape.up ℤ) 0).map (underivedMate C₁ C₂ R U V P Q)) := by
     simp only [t, Category.assoc, Iso.inv_hom_id, Category.comp_id]
-  refine Adjunction.isIso_externalMate_of_unit_comp_map (totalDerivedColimitAdjunction (C₁ × C₂)
+  refine CategoryTheory.Adjunction.isIso_externalMate_of_unit_comp_map (totalDerivedColimitAdjunction (C₁ × C₂)
       (ModuleCat.{u} R)) (totalDerivedColimitAdjunction C₁ (ModuleCat.{u} R))
       (totalDerivedColimitAdjunction C₂ (ModuleCat.{u} R))
     (projFstInverseImage C₁ C₂ R).mapDerivedCategory

@@ -34,13 +34,15 @@ That statement is carried here as the hypothesis `H`.
 * [Stacks Project, Tag 0C0P](https://stacks.math.columbia.edu/tag/0C0P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The specialization map in residue characteristic zero is bijective, granted injectivity
 over a strictly henselian discrete valuation ring (`H`).** Let `f : X ⟶ S` be a smooth proper
@@ -57,7 +59,7 @@ reductions of
 `AlgebraicGeometry.injective_isSpecializationMap_of_forall_isDiscreteValuationRing` applied to
 `H`. -/
 theorem bijective_isSpecializationMap_of_ringChar_zero_of_forall_isDiscreteValuationRing
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f] [Smooth f] [GeometricallyConnected f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f]
     (s' s : GeometricPoint S)
     (x' : GeometricPoint (fiberOverGeometricPoint f s'))
     (x : GeometricPoint (fiberOverGeometricPoint f s))
@@ -67,18 +69,18 @@ theorem bijective_isSpecializationMap_of_ringChar_zero_of_forall_isDiscreteValua
     (hchar : ringChar (S.residueField (s.hom default)) = 0)
     (H : ∀ (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
         [StrictlyHenselianLocalRing R] [IsAlgClosed (IsLocalRing.ResidueField R)]
-        (Y : Scheme.{u}) (h : Y ⟶ Spec (.of R)) [IsProper h] [Smooth h]
-        [GeometricallyConnected h] (η o : GeometricPoint (Spec (.of R)))
+        (Y : AlgebraicGeometry.Scheme.{u}) (h : Y ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.IsProper h] [AlgebraicGeometry.Smooth h]
+        [AlgebraicGeometry.GeometricallyConnected h] (η o : GeometricPoint (AlgebraicGeometry.Spec (.of R)))
         (yη : GeometricPoint (fiberOverGeometricPoint h η))
         (yo : GeometricPoint (fiberOverGeometricPoint h o))
         (spR : EtaleFundamentalGroup (fiberOverGeometricPoint h η) yη →ₜ*
           EtaleFundamentalGroup (fiberOverGeometricPoint h o) yo),
-        η.hom default = genericPoint (Spec (.of R)) →
+        η.hom default = genericPoint (AlgebraicGeometry.Spec (.of R)) →
           o.hom default = IsLocalRing.closedPoint R →
-            ringChar ((Spec (.of R)).residueField (o.hom default)) = 0 →
+            ringChar ((AlgebraicGeometry.Spec (.of R)).residueField (o.hom default)) = 0 →
               IsSpecializationMap h η o yη yo spR → Function.Injective spR) :
     Function.Bijective sp := by
-  have hred : GeometricallyReduced
+  have hred : AlgebraicGeometry.GeometricallyReduced
       (f.fiberToSpecResidueField (s.hom (IsLocalRing.closedPoint s.residueField))) :=
     (GeometricallyReduced.iff_geometricallyReduced_fiber f).mp
       (geometricallyReduced_of_smooth f) _
@@ -89,3 +91,4 @@ theorem bijective_isSpecializationMap_of_ringChar_zero_of_forall_isDiscreteValua
 end AlgebraicGeometry
 
 end
+end Stacks

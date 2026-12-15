@@ -87,15 +87,17 @@ sheafification of presheaves of commutative rings on the small étale site is av
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v₁ v₂ v₃ v₄ w u
 
 namespace AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf
+open scoped _root_.AlgebraicGeometry
 
 section ExplicitContinuity
 
@@ -157,10 +159,11 @@ end ExplicitContinuity
 end AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hr : yoneda.relativelyRepresentable f.hom)
 
 /-- The commuting square of étale charts formed by a chart `V` of `Y` and its base change along
@@ -264,3 +267,4 @@ theorem meromorphicFunctionSheafPullback_unique
 end AlgebraicGeometry.Space
 
 end
+end Stacks

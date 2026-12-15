@@ -71,9 +71,10 @@ K-flat-resolution existence along an equivalence of categories.  So nothing abou
 category is claimed here.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits MonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory
 
 universe w v₁ u₁ v₂ u₂ u
 
@@ -141,6 +142,7 @@ end CategoryTheory
 /-! ### Acyclicity of a complex of diagrams -/
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {J : Type u₁} [Category.{v₁} J] {D : Type u₂} [Category.{v₂} D] [Abelian D]
   {I : Type*} {c : ComplexShape I}
@@ -160,8 +162,9 @@ end HomologicalComplex
 /-! ### K-flatness of a constant diagram of complexes -/
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 variable {J : Type u₁} [Category.{v₁} J] {D : Type u₂} [Category.{v₂} D] [Abelian D]
   [MonoidalCategory D] [MonoidalPreadditive D]
@@ -213,7 +216,7 @@ functor category `J ⥤ D` are supplied by
 `StacksFrontier.CategoryTheory.Monoidal.FunctorCategoryTensorColimits`, and evaluation preserves
 every colimit a functor category has. -/
 @[instance_reducible]
-def _root_.CategoryTheory.Functor.evaluationMapHomologicalComplexMonoidal (k : J) :
+def _root_.Stacks.CategoryTheory.Functor.evaluationMapHomologicalComplexMonoidal (k : J) :
     ((((evaluation J D).obj k)).mapHomologicalComplex (ComplexShape.up ℤ)).Monoidal :=
   inferInstance
 
@@ -248,3 +251,4 @@ theorem kFlat_constMapHomologicalComplex (K : CochainComplex D ℤ)
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

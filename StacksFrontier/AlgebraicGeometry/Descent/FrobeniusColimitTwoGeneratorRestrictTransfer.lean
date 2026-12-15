@@ -32,14 +32,16 @@ This file transports the comparison functor of [Stacks, Tag 0EXD] along that cub
 * [Stacks Project, Tag 0EVH](https://stacks.math.columbia.edu/tag/0EVH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Frobenius Stacks.AlmostBlowUp
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Generic
 
@@ -60,7 +62,7 @@ private theorem comp_eq_comp_of_conj {𝒞 : Type*} [Category 𝒞] {P P' Q Q' R
 
 section IsoCube
 
-variable {X' Z E V' W D : Scheme.{u}} (q : E ⟶ X') (e : E ⟶ Z) (qV : D ⟶ V') (eV : D ⟶ W)
+variable {X' Z E V' W D : AlgebraicGeometry.Scheme.{u}} (q : E ⟶ X') (e : E ⟶ Z) (qV : D ⟶ V') (eV : D ⟶ W)
   (ιV' : V' ⟶ X') (ιW : W ⟶ Z) (ιD : D ⟶ E) [IsIso ιV'] [IsIso ιW] [IsIso ιD]
   (hX' : IsInCharacteristic X' p) (hZ : IsInCharacteristic Z p) (hE : IsInCharacteristic E p)
   (hV' : IsInCharacteristic V' p) (hW : IsInCharacteristic W p) (hD : IsInCharacteristic D p)
@@ -110,7 +112,7 @@ restriction to the top square identifies `G` followed by the restriction of the 
 products, which is fully faithful, with the restriction of modules, an equivalence, followed by
 the comparison functor of the top square. -/
 theorem fullyFaithful_frobeniusColimitVectorBundlesComparison_of_isIso
-    {X V : Scheme.{u}} (b : X' ⟶ X) (z : Z ⟶ X) (bV : V' ⟶ V) (zV : W ⟶ V) (ιV : V ⟶ X) [IsIso ιV]
+    {X V : AlgebraicGeometry.Scheme.{u}} (b : X' ⟶ X) (z : Z ⟶ X) (bV : V' ⟶ V) (zV : W ⟶ V) (ιV : V ⟶ X) [IsIso ιV]
     (hX : IsInCharacteristic X p) (hV : IsInCharacteristic V p)
     (hw : q ≫ b = e ≫ z) (hwV : qV ≫ bV = eV ≫ zV) (sb : bV ≫ ιV = ιV' ≫ b)
     (sz : zV ≫ ιV = ιW ≫ z)
@@ -150,9 +152,9 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 variable (A : Type u) [CommRing A] (f₁ f₂ : A)
 
 /-- The base of the square over `A_x` is the basic open `D(x)`, as an open subscheme. -/
-abbrev awayBaseIso (x : A) : Spec (.of (Localization.Away x)) ≅
-    (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away x)))).opensRange.toScheme :=
-  (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away x)))).isoOpensRange
+abbrev awayBaseIso (x : A) : AlgebraicGeometry.Spec (.of (Localization.Away x)) ≅
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away x)))).opensRange.toScheme :=
+  (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away x)))).isoOpensRange
 
 /-- Two morphisms into a subobject `ι` agree if their composites with `ι` agree, as computed
 through `hi`, `h`, `hj`, `hs`. -/
@@ -168,7 +170,7 @@ theorem awayCube_faces (x : A) :
     letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
     letI := (twoGeneratorSquare (Localization.Away x) (algebraMap A (Localization.Away x) f₁)
       (algebraMap A (Localization.Away x) f₂)).modificationGraded
-    let U := (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away x)))).opensRange
+    let U := (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away x)))).opensRange
     (modificationToBase _ _ _ ≫ (awayBaseIso A x).hom =
         (modificationAwayIsoPreimage A f₁ f₂ x).hom ≫ modificationToBase A f₁ f₂ ∣_ U) ∧
       (centerToBase _ _ _ ≫ (awayBaseIso A x).hom =
@@ -185,18 +187,18 @@ theorem awayCube_faces (x : A) :
   let := (twoGeneratorSquare (Localization.Away x) (algebraMap A (Localization.Away x) f₁)
       (algebraMap A (Localization.Away x) f₂)).modificationGraded
   refine ⟨?_, ?_, ?_, ?_⟩
-  · exact eq_of_comp_mono_eq (Scheme.Hom.isoOpensRange_hom_ι _)
+  · exact eq_of_comp_mono_eq (AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι _)
       (isPullback_modificationToBase_coeff A (Localization.Away x) f₁ f₂).w
-      (modificationAwayIsoPreimage_hom_ι A f₁ f₂ x) (morphismRestrict_ι _ _)
-  · exact eq_of_comp_mono_eq (Scheme.Hom.isoOpensRange_hom_ι _)
+      (modificationAwayIsoPreimage_hom_ι A f₁ f₂ x) (AlgebraicGeometry.morphismRestrict_ι _ _)
+  · exact eq_of_comp_mono_eq (AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι _)
       (isPullback_centerToBase_coeff A (Localization.Away x) f₁ f₂).w
-      (centerAwayIsoPreimage_hom_ι A f₁ f₂ x) (morphismRestrict_ι _ _)
+      (centerAwayIsoPreimage_hom_ι A f₁ f₂ x) (AlgebraicGeometry.morphismRestrict_ι _ _)
   · exact eq_of_comp_mono_eq (modificationAwayIsoPreimage_hom_ι A f₁ f₂ x)
       (exceptionalToModification_comp_modificationCoeffProjMap A _ f₁ f₂)
       (exceptionalAwayIsoPreimage_hom_ι A f₁ f₂ x) (squareRestrictQ_ι _ _ _ _ _ _)
   · exact eq_of_comp_mono_eq (centerAwayIsoPreimage_hom_ι A f₁ f₂ x)
       (isPullback_exceptionalToCenter_coeff A _ f₁ f₂).w
-      (exceptionalAwayIsoPreimage_hom_ι A f₁ f₂ x) (morphismRestrict_ι _ _)
+      (exceptionalAwayIsoPreimage_hom_ι A f₁ f₂ x) (AlgebraicGeometry.morphismRestrict_ι _ _)
 
 /-- **Q1a: the comparison functor of [Stacks, Tag 0EXD] for the square of
 [Stacks, Example 0EVH] restricted over a basic open `D(x)` is full and faithful.**  The restricted
@@ -204,7 +206,7 @@ square is the square over the localisation `A_x` up to a cube of isomorphisms
 (`AlgebraicGeometry.awayCube_faces`), and full faithfulness over `A_x` is
 `AlgebraicGeometry.fullyFaithful_twoGeneratorFrobeniusColimitComparison`. -/
 theorem fullyFaithful_frobeniusColimitComparisonRestrict_of_eq_basicOpen (p : ℕ) [Fact p.Prime]
-    (hpA : (p : A) = 0) (hp : p.Prime) (x : A) (U : (Spec (.of A)).Opens)
+    (hpA : (p : A) = 0) (hp : p.Prime) (x : A) (U : (AlgebraicGeometry.Spec (.of A)).Opens)
     (hU : U = PrimeSpectrum.basicOpen x) :
     letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
     (frobeniusColimitComparisonRestrict p (modificationToBase A f₁ f₂) (centerToBase A f₁ f₂)
@@ -224,7 +226,7 @@ theorem fullyFaithful_frobeniusColimitComparisonRestrict_of_eq_basicOpen (p : �
   let := (twoGeneratorSquare A f₁ f₂).modificationGraded
   let := (twoGeneratorSquare (Localization.Away x) (algebraMap A (Localization.Away x) f₁)
       (algebraMap A (Localization.Away x) f₂)).modificationGraded
-  obtain rfl : U = (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away x)))).opensRange :=
+  obtain rfl : U = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away x)))).opensRange :=
     hU.trans (opensRange_specMap_algebraMap_localizationAway A x).symm
   have hpx := natCast_eq_zero_of_algebra A p hpA (Localization.Away x)
   obtain ⟨sb, sz, sq, se⟩ := awayCube_faces A f₁ f₂ x
@@ -248,7 +250,7 @@ comparison functors (`AlgebraicGeometry.frobeniusColimitVectorBundlesCatPullback
 restriction of modules along `Spec A_x ≅ D(x)` is an equivalence. -/
 theorem mem_essImage_frobeniusColimitComparisonRestrict_of_loc (p : ℕ) [Fact p.Prime]
     (hpA : (p : A) = 0) (x : A)
-    (U : (Spec (.of A)).Opens) (hU : U = PrimeSpectrum.basicOpen x)
+    (U : (AlgebraicGeometry.Spec (.of A)).Opens) (hU : U = PrimeSpectrum.basicOpen x)
     (T : letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
       CategoricalPullback
         (frobeniusColimitVectorBundlesPullback p (exceptionalToCenter A f₁ f₂)
@@ -278,12 +280,12 @@ theorem mem_essImage_frobeniusColimitComparisonRestrict_of_loc (p : ℕ) [Fact p
   let := (twoGeneratorSquare A f₁ f₂).modificationGraded
   let := (twoGeneratorSquare (Localization.Away x) (algebraMap A (Localization.Away x) f₁)
       (algebraMap A (Localization.Away x) f₂)).modificationGraded
-  obtain rfl : U = (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away x)))).opensRange :=
+  obtain rfl : U = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away x)))).opensRange :=
     hU.trans (opensRange_specMap_algebraMap_localizationAway A x).symm
   have hpx := natCast_eq_zero_of_algebra A p hpA (Localization.Away x)
   obtain ⟨sb, sz, sq, se⟩ := awayCube_faces A f₁ f₂ x
   obtain ⟨M, ⟨μ⟩⟩ := h
-  set U := (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away x)))).opensRange
+  set U := (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away x)))).opensRange
   have hA := isInCharacteristic_spec A p hpA
   have hM := isInCharacteristic_twoGeneratorModification A f₁ f₂ p hpA
   have hC := isInCharacteristic_twoGeneratorCenter A f₁ f₂ p hpA
@@ -325,7 +327,7 @@ theorem mem_essImage_frobeniusColimitComparisonRestrict_of_loc (p : ℕ) [Fact p
     (modificationAwayIsoPreimage A f₁ f₂ x).hom (centerAwayIsoPreimage A f₁ f₂ x).hom
     (exceptionalAwayIsoPreimage A f₁ f₂ x).hom
     (modificationCoeffProjMap A (Localization.Away x) f₁ f₂)
-    (Spec.map (CommRingCat.ofHom (centerCoeffHom A (Localization.Away x) f₁ f₂)))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (centerCoeffHom A (Localization.Away x) f₁ f₂)))
     (Stacks.ProjectiveCohomology.projModelMap 1 (centerCoeffHom A (Localization.Away x) f₁ f₂))
     hM hC hE (isInCharacteristic_toScheme hM _) (isInCharacteristic_toScheme hC _)
     (isInCharacteristic_toScheme hE _)
@@ -334,7 +336,7 @@ theorem mem_essImage_frobeniusColimitComparisonRestrict_of_loc (p : ℕ) [Fact p
     (isInCharacteristic_twoGeneratorExceptional _ _ _ p hpx)
     (squareRestrictQ_ι (modificationToBase A f₁ f₂) (centerToBase A f₁ f₂)
       (exceptionalToModification A f₁ f₂) (exceptionalToCenter A f₁ f₂) hw U)
-    (morphismRestrict_ι (exceptionalToCenter A f₁ f₂) (centerToBase A f₁ f₂ ⁻¹ᵁ U)) sq se
+    (AlgebraicGeometry.morphismRestrict_ι (exceptionalToCenter A f₁ f₂) (centerToBase A f₁ f₂ ⁻¹ᵁ U)) sq se
     (exceptionalToModification_comp_modificationCoeffProjMap A _ f₁ f₂)
     (isPullback_exceptionalToCenter_coeff A _ f₁ f₂).w
     (modificationAwayIsoPreimage_hom_ι A f₁ f₂ x) (centerAwayIsoPreimage_hom_ι A f₁ f₂ x)
@@ -346,3 +348,4 @@ theorem mem_essImage_frobeniusColimitComparisonRestrict_of_loc (p : ℕ) [Fact p
 end AlgebraicGeometry
 
 end
+end Stacks

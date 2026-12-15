@@ -48,10 +48,11 @@ hypothesis: the case of Stacks 0DZ2 it rests on is the one proved in this reposi
 * [Stacks Project, Tag 0DYS](https://stacks.math.columbia.edu/tag/0DYS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u w
 
@@ -292,3 +293,4 @@ end Smoothness
 end Deformation.Examples
 
 end
+end Stacks

@@ -39,7 +39,8 @@ site is read as a ringed topos and these are assembled into a `RingedToposHom`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
@@ -71,7 +72,7 @@ theorem ringSheafMap_overFsharpAdjoint :
       (X.overMorphismOfTopoi U).adj.homEquiv _ _
         ((sheafCompose (X.J.over U) (forget RingCat.{max u v w})).map
           (X.overInverseImageFsharp U)) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-- The localization morphism of ringed topoi attached to a ringed site and an object `U` of its
 underlying category: the morphism of topoi is the localization morphism, and the structure map is
@@ -104,3 +105,4 @@ theorem localizationMorphism_fSharpInverseImage :
   rfl
 
 end AlgebraicGeometry.RingedSite
+end Stacks

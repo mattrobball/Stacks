@@ -21,9 +21,10 @@ public import StacksFrontier.RingTheory.Polynomial.EverywhereUnramifiedDegree
 * `AlgebraicGeometry.TameMultiplicativeGroup.span_integralClosure_eq_top_of_forall_isUnramifiedAt`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Polynomial IntermediateField
+open _root_.Polynomial IntermediateField
 
 namespace AlgebraicGeometry.TameMultiplicativeGroup
 
@@ -109,3 +110,4 @@ theorem span_integralClosure_eq_top_of_forall_isUnramifiedAt {F K N : Type*} [Fi
 end AlgebraicGeometry.TameMultiplicativeGroup
 
 end
+end Stacks

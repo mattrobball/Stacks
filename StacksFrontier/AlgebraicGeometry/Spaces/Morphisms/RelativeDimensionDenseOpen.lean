@@ -54,23 +54,25 @@ and so has compact point space (Stacks 03E4). Both inclusions of that descriptio
 * [Stacks Project, Tag 0878](https://stacks.math.columbia.edu/tag/0878)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Composing a morphism of schemes with an injective one does not change the local dimension of
 the fibre through a point: the two set-theoretic fibres through that point coincide. -/
-private lemma topologicalKrullDimAt_fiber_comp_of_injective {X V W : Scheme.{u}}
+private lemma topologicalKrullDimAt_fiber_comp_of_injective {X V W : AlgebraicGeometry.Scheme.{u}}
     (g : X ⟶ V) (k : V ⟶ W) (hk : Function.Injective k) (x : X) :
     topologicalKrullDimAt ((g ≫ k).fiber ((g ≫ k) x)) ((g ≫ k).asFiber x) =
       topologicalKrullDimAt (g.fiber (g x)) (g.asFiber x) := by
   have hAB : (g ≫ k) ⁻¹' {(g ≫ k) x} = g ⁻¹' {g x} := by
     ext y
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, Scheme.Hom.comp_apply]
+    simp only [Set.mem_preimage, Set.mem_singleton_iff, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hk.eq_iff
   rw [topologicalKrullDimAt_eq_of_homeomorph ((g ≫ k).fiberHomeo _) _,
     topologicalKrullDimAt_eq_of_homeomorph (g.fiberHomeo _) _]
@@ -88,7 +90,7 @@ namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -130,7 +132,7 @@ theorem exists_chartOpen_dense_of_isOpenSubspace (hY : IsAlgebraicSpace B S hS Y
     (V : Subfunctor Y) (hV : IsOpenSubspace B S hS V)
     (hVdense : Dense (Set.range (pointsMap B S hS V.toFunctor V.ι)))
     (U : BigFppfOver B S hS) (b : yoneda.obj U ⟶ Y)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b) :
     ∃ W : ((BigFppfOver.toScheme B S hS).obj U).Opens,
       (∀ p : FieldValuedPoint B S hS (yoneda.obj U),
@@ -200,20 +202,20 @@ theorem isRetrocompact_chartOpen_of_isQuasiCompact (hY : IsAlgebraicSpace B S hS
   intro K hKcompact hKopen
   have hjmap : (BigFppfOver.toScheme B S hS).map
       (openSiteObjectHom B S hS U ⟨K, hKopen⟩) =
-      Scheme.Opens.ι (X := (BigFppfOver.toScheme B S hS).obj U) ⟨K, hKopen⟩ :=
+      AlgebraicGeometry.Scheme.Opens.ι (X := (BigFppfOver.toScheme B S hS).obj U) ⟨K, hKopen⟩ :=
     map_openSiteObjectHom B S hS U ⟨K, hKopen⟩
   have hrangeK : Set.range ((BigFppfOver.toScheme B S hS).map
       (openSiteObjectHom B S hS U ⟨K, hKopen⟩)) = K := by
     rw [hjmap]
-    exact Scheme.Opens.range_ι _
+    exact AlgebraicGeometry.Scheme.Opens.range_ι _
   have hUOspace := isAlgebraicSpace_yoneda B S hS (openSiteObject B S hS U ⟨K, hKopen⟩)
   have hOcompact : CompactSpace ((BigFppfOver.toScheme B S hS).obj
       (openSiteObject B S hS U ⟨K, hKopen⟩)) := isCompact_iff_compactSpace.mp hKcompact
   have hPspace : IsAlgebraicSpace B S hS
-      (pullback (yoneda.map (openSiteObjectHom B S hS U ⟨K, hKopen⟩) ≫ b) V.ι) :=
+      (Limits.pullback (yoneda.map (openSiteObjectHom B S hS U ⟨K, hKopen⟩) ≫ b) V.ι) :=
     isAlgebraicSpace_pullback B S hS _ V.ι hUOspace hV.1 hY
   have hPcompact : CompactSpace (points B S hS
-      (pullback (yoneda.map (openSiteObjectHom B S hS U ⟨K, hKopen⟩) ≫ b) V.ι)) :=
+      (Limits.pullback (yoneda.map (openSiteObjectHom B S hS U ⟨K, hKopen⟩) ≫ b) V.ι)) :=
     (isQuasiCompactSpace_iff_compactSpace_points B S hS _ hPspace).mp
       (hqc (yoneda.obj (openSiteObject B S hS U ⟨K, hKopen⟩)) hUOspace
         (isQuasiCompactSpace_yoneda_obj B S hS hOcompact) _)
@@ -224,7 +226,7 @@ theorem isRetrocompact_chartOpen_of_isQuasiCompact (hY : IsAlgebraicSpace B S hS
     (ObjectProperty.homMk V.ι :
       (⟨V.toFunctor, hV.1⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Y, hY⟩)
   have hcont : Continuous (fun w : points B S hS
-      (pullback (yoneda.map (openSiteObjectHom B S hS U ⟨K, hKopen⟩) ≫ b) V.ι) ↦
+      (Limits.pullback (yoneda.map (openSiteObjectHom B S hS U ⟨K, hKopen⟩) ≫ b) V.ι) ↦
       (BigFppfOver.toScheme B S hS).map (openSiteObjectHom B S hS U ⟨K, hKopen⟩)
         (pointsToScheme B S hS (openSiteObject B S hS U ⟨K, hKopen⟩)
           (pointsMap B S hS _ (pullback.fst
@@ -235,7 +237,7 @@ theorem isRetrocompact_chartOpen_of_isQuasiCompact (hY : IsAlgebraicSpace B S hS
         (continuous_pointsMap B S hS (pullback.fst
           (yoneda.map (openSiteObjectHom B S hS U ⟨K, hKopen⟩) ≫ b) V.ι)))
   have hkey : ∀ pw : FieldValuedPoint B S hS
-      (pullback (yoneda.map (openSiteObjectHom B S hS U ⟨K, hKopen⟩) ≫ b) V.ι),
+      (Limits.pullback (yoneda.map (openSiteObjectHom B S hS U ⟨K, hKopen⟩) ≫ b) V.ι),
       (BigFppfOver.toScheme B S hS).map (openSiteObjectHom B S hS U ⟨K, hKopen⟩)
           (schemePoint B S hS (openSiteObject B S hS U ⟨K, hKopen⟩)
             (FieldValuedPoint.map B S hS _ (pullback.fst
@@ -255,7 +257,7 @@ theorem isRetrocompact_chartOpen_of_isQuasiCompact (hY : IsAlgebraicSpace B S hS
     · exact hrangeK.subset ⟨_, rfl⟩
   have hrange : (W : Set ((BigFppfOver.toScheme B S hS).obj U)) ∩ K =
       Set.range (fun w : points B S hS
-        (pullback (yoneda.map (openSiteObjectHom B S hS U ⟨K, hKopen⟩) ≫ b) V.ι) ↦
+        (Limits.pullback (yoneda.map (openSiteObjectHom B S hS U ⟨K, hKopen⟩) ≫ b) V.ι) ↦
         (BigFppfOver.toScheme B S hS).map (openSiteObjectHom B S hS U ⟨K, hKopen⟩)
           (pointsToScheme B S hS (openSiteObject B S hS U ⟨K, hKopen⟩)
             (pointsMap B S hS _ (pullback.fst
@@ -271,7 +273,7 @@ theorem isRetrocompact_chartOpen_of_isQuasiCompact (hY : IsAlgebraicSpace B S hS
       obtain ⟨w, hw, -⟩ := exists_point_of_isPullback B S hS hsq _ yV hcompat
       refine ⟨w, ?_⟩
       have hw' : pointsMap B S hS
-          (pullback (yoneda.map (openSiteObjectHom B S hS U ⟨K, hKopen⟩) ≫ b) V.ι)
+          (Limits.pullback (yoneda.map (openSiteObjectHom B S hS U ⟨K, hKopen⟩) ≫ b) V.ι)
           (pullback.fst (yoneda.map (openSiteObjectHom B S hS U ⟨K, hKopen⟩) ≫ b) V.ι) w =
           (schemePointRepresentative B S hS (openSiteObject B S hS U ⟨K, hKopen⟩)
             y).class B S hS _ := hw
@@ -305,9 +307,9 @@ private theorem exists_chart_fiberDimension_le (hX : IsAlgebraicSpace B S hS X)
     (hV : IsOpenSubspace B S hS V) (hlft : IsLocallyOfFiniteType B S hS f) (d : ℕ)
     (hdim : HasRelativeDimensionLE d B S hS (pullback.snd f V.ι))
     {U Z : BigFppfOver B S hS} (a : yoneda.obj U ⟶ X) (b : yoneda.obj Z ⟶ Y) (h : U ⟶ Z)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hcomm : yoneda.map h ≫ b = a ≫ f)
     {W : ((BigFppfOver.toScheme B S hS).obj Z).Opens}
@@ -315,7 +317,7 @@ private theorem exists_chart_fiberDimension_le (hX : IsAlgebraicSpace B S hS X)
       pointsMap B S hS (yoneda.obj Z) b (p.class B S hS (yoneda.obj Z)) ∈
           Set.range (pointsMap B S hS V.toFunctor V.ι) ↔
         schemePoint B S hS Z p ∈ W)
-    (q : ↥(pullback ((BigFppfOver.toScheme B S hS).map h) W.ι)) :
+    (q : ↥(Limits.pullback ((BigFppfOver.toScheme B S hS).map h) W.ι)) :
     ∃ e : ℕ, e ≤ d ∧
       topologicalKrullDimAt
           (((BigFppfOver.toScheme B S hS).map h).fiber
@@ -329,7 +331,7 @@ private theorem exists_chart_fiberDimension_le (hX : IsAlgebraicSpace B S hS X)
       (pullback.fst ((BigFppfOver.toScheme B S hS).map h) W.ι q) =
       W.ι (pullback.snd ((BigFppfOver.toScheme B S hS).map h) W.ι q) := by
     simpa using congrArg
-      (fun k : pullback ((BigFppfOver.toScheme B S hS).map h) W.ι ⟶
+      (fun k : Limits.pullback ((BigFppfOver.toScheme B S hS).map h) W.ι ⟶
         (BigFppfOver.toScheme B S hS).obj Z ↦ k q)
       (pullback.condition (f := (BigFppfOver.toScheme B S hS).map h) (g := W.ι))
   obtain ⟨yV, hyV⟩ := exists_pointsMap_eq_of_map_mem_chartOpen B S hS hW h _
@@ -402,9 +404,9 @@ theorem relativeDimensionLE_of_dense_open (hX : IsAlgebraicSpace B S hS X)
   obtain ⟨c⟩ := exists_etaleChartAtPoint B S hS hX hY f x
   obtain ⟨W, hW, hWdense⟩ :=
     exists_chartOpen_dense_of_isOpenSubspace B S hS hY V hV hVdense c.V c.b c.b_etale
-  have hflatChart : Flat ((BigFppfOver.toScheme B S hS).map c.h) :=
+  have hflatChart : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map c.h) :=
     hflat c.U c.V c.a c.b c.h c.a_etale c.b_etale c.comm
-  have hlftChart : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h) :=
+  have hlftChart : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h) :=
     hlft c.U c.V c.a c.b c.h c.a_etale c.b_etale c.comm
   have hdimW : RelativeDimensionLE
       (pullback.snd ((BigFppfOver.toScheme B S hS).map c.h) W.ι) d := by
@@ -431,7 +433,7 @@ theorem relativeDimensionLE_of_dense_open (hX : IsAlgebraicSpace B S hS X)
         ((BigFppfOver.toScheme B S hS).map c.h) q
     rw [hrestrict, heq]
     exact WithBot.coe_le_coe.mpr (by exact_mod_cast he)
-  have hfinChart : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map c.h) ∨
+  have hfinChart : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map c.h) ∨
       IsRetrocompact (W : Set ((BigFppfOver.toScheme B S hS).obj c.V)) := by
     rcases hfin with hfp | hqc
     · exact Or.inl (hfp c.U c.V c.a c.b c.h c.a_etale c.b_etale c.comm)
@@ -476,3 +478,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -70,13 +70,15 @@ Flatness over a non-reduced base is genuinely restrictive and none of this trivi
 * [Stacks Project, Tag 063Y](https://stacks.math.columbia.edu/tag/063Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.CategoryTheory CategoryTheory.Limits _root_.TensorProduct
 
 universe u v
 
 namespace TrivSqZeroExt
+open scoped _root_.TrivSqZeroExt
 
 /-- **The augmentation ideal of the trivial square-zero extension of a field is maximal.** The
 augmentation `k ⊕ V → k` is a surjection onto a field with this ideal as its kernel.
@@ -86,12 +88,13 @@ maximal square-zero ideal, so the flatness criterion
 `Module.Flat.iff_injective_lsmul_of_isMaximal` applies to it. -/
 @[ega "IV 11.7.1" "partial"]
 theorem isMaximal_kerIdeal (k : Type u) [Field k] (V : Type u) [AddCommGroup V] [Module k V]
-    [Module kᵐᵒᵖ V] [IsCentralScalar k V] : (kerIdeal k V).IsMaximal :=
-  RingHom.ker_isMaximal_of_surjective (fstHom k k V) fun c => ⟨inl c, fst_inl V c⟩
+    [Module kᵐᵒᵖ V] [IsCentralScalar k V] : (_root_.TrivSqZeroExt.kerIdeal k V).IsMaximal :=
+  RingHom.ker_isMaximal_of_surjective (_root_.TrivSqZeroExt.fstHom k k V) fun c => ⟨_root_.TrivSqZeroExt.inl c, _root_.TrivSqZeroExt.fst_inl V c⟩
 
 end TrivSqZeroExt
 
 namespace Module.Flat
+open scoped _root_.Module _root_.Module.Flat
 
 /-- **Every module over the quotient by a maximal ideal is flat**: that quotient is a field, so
 the module is free.
@@ -195,3 +198,4 @@ theorem iff_isZero_Tor'_one_residueField_of_isNilpotent {A : Type u} [CommRing A
 end Module.Flat
 
 end
+end Stacks

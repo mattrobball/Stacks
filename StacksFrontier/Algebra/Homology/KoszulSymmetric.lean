@@ -35,6 +35,7 @@ commutativity constraint: on the summand of bidegree `(p, q)` the braiding is th
 * [The Stacks Project, Tag 0GWR](https://stacks.math.columbia.edu/tag/0GWR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits MonoidalCategory
@@ -42,6 +43,7 @@ open CategoryTheory Limits MonoidalCategory
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C]
   [MonoidalPreadditive C]
@@ -469,3 +471,4 @@ lemma symmetricCategory_braiding (C : Type u) [Category.{v} C] [MonoidalCategory
 end CochainComplex
 
 end
+end Stacks

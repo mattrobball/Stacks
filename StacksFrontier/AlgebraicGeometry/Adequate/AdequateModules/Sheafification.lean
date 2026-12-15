@@ -95,18 +95,18 @@ namespace AdequateFunctor
 that domain for which the module extensions `B ↦ B ⊗[A] M` are sheaves: adequacy presents it as
 the kernel of a map between two such module extensions, and a kernel of sheaves of modules is a
 sheaf. -/
-public theorem isSheaf_of_isAdequate {A : Type u} [CommRing A]
+public theorem _root_.Stacks.AdequateFunctor.isSheaf_of_isAdequate {A : Type u} [CommRing A]
     {C : Type u₁} [Category.{v₁} C] (ι : C ⥤ CommAlgCat.{u} A)
-    (J : GrothendieckTopology Cᵒᵖ) (F : ModuleValuedFunctorOn.{max u w} ι)
-    (hF : IsAdequate ι F)
+    (J : GrothendieckTopology Cᵒᵖ) (F : Stacks.AdequateFunctor.ModuleValuedFunctorOn.{max u w} ι)
+    (hF : Stacks.AdequateFunctor.IsAdequate ι F)
     (hM : ∀ M : ModuleCat.{max u w} A,
-      Presheaf.IsSheaf J ((moduleExtensionFunctorOn ι).obj M).presheaf) :
+      Presheaf.IsSheaf J ((Stacks.AdequateFunctor.moduleExtensionFunctorOn ι).obj M).presheaf) :
     Presheaf.IsSheaf J F.presheaf := by
   obtain ⟨M, N, f, ⟨e⟩⟩ := hF
-  let e' := (presheafOfModulesUliftIso _ F).symm ≪≫ e
+  let e' := (Stacks.AdequateFunctor.presheafOfModulesUliftIso _ F).symm ≪≫ e
   apply (Presheaf.isSheaf_of_iso_iff ((PresheafOfModules.toPresheaf _).mapIso e')).mpr
   apply PresheafOfModules.isSheaf_of_isLimit
-    (kernelIsKernel ((moduleExtensionFunctorOn ι).map f))
+    (kernelIsKernel ((Stacks.AdequateFunctor.moduleExtensionFunctorOn ι).map f))
   intro j
   cases j
   · exact hM M
@@ -121,11 +121,11 @@ pushforward of `F` along the affine-spectrum functor of `A` and the scalar ident
 `Stacks.Adequate.affineRingMap`. For a sheaf of modules this is
 `Stacks.Adequate.affineSectionFunctor` applied to its underlying presheaf. -/
 public noncomputable abbrev presheafAffineSectionFunctor
-    {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+    {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
     (F : PresheafOfModules.{max u m} B.structureSheaf.obj)
     (A : CommRingCat.{u}) (f : Spec A ⟶ S) :
     AdequateFunctor.ModuleValuedFunctorOn
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) :=
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :=
   (PresheafOfModules.pushforward (affineRingMap B A f)).obj F
 
 /-- A locally injective and locally surjective map between presheaves of modules whose
@@ -155,15 +155,15 @@ identified. At the value universe `u` of the site it is a theorem with no hypoth
 `Stacks.Adequate.affineAdequateSheafTopology`; at a general value universe `max u m` it is
 open. -/
 public abbrev AffineAdequateSheafTopology
-    {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S) : Prop :=
-  ∀ (A : CommRingCat.{u}) (f : Spec A ⟶ S), schemeSizeBelow B.cutoff (Spec A) →
+    {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S) : Prop :=
+  ∀ (A : CommRingCat.{u}) (f : Spec A ⟶ S), AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A) →
     ∃ J : GrothendieckTopology
-      (AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))ᵒᵖ,
+      (AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ,
       (affineSpecOver B A f).IsCocontinuous J B.topology ∧
       (affineSpecOver B A f).IsContinuous J B.topology ∧
       ∀ M : ModuleCat.{max u m} A,
         Presheaf.IsSheaf J ((AdequateFunctor.moduleExtensionFunctorOn
-          (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))).obj M).presheaf
+          (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))).obj M).presheaf
 
 /-- A locally bijective map from a presheaf of modules to a sheaf of modules on a big site
 induces an isomorphism on the affine sections over any affine scheme of the site over `S`, as
@@ -172,21 +172,21 @@ functors are then sheaves for the given topology on the site algebras, the presh
 is adequate and the sheaf's by continuity of the affine-spectrum functor, and local bijectivity
 transfers along the cocontinuous affine-spectrum functor. -/
 public theorem affineSectionsMap_isIso
-    {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+    {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
     (F : PresheafOfModules.{max u m} B.structureSheaf.obj)
     (G : SheafOfModules.{max u m} B.structureSheaf) (η : F ⟶ G.val)
     (hinj : PresheafOfModules.IsLocallyInjective B.topology η)
     (hsurj : PresheafOfModules.IsLocallySurjective B.topology η)
     (A : CommRingCat.{u}) (f : Spec A ⟶ S)
     (J : GrothendieckTopology
-      (AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))ᵒᵖ)
+      (AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ)
     (hco : (affineSpecOver B A f).IsCocontinuous J B.topology)
     (hcont : (affineSpecOver B A f).IsContinuous J B.topology)
     (hM : ∀ M : ModuleCat.{max u m} A,
       Presheaf.IsSheaf J ((AdequateFunctor.moduleExtensionFunctorOn
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))).obj M).presheaf)
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))).obj M).presheaf)
     (hF : AdequateFunctor.IsAdequate
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
       (presheafAffineSectionFunctor B F A f)) :
     IsIso ((PresheafOfModules.pushforward (affineRingMap B A f)).map η) := by
   have := hco
@@ -215,16 +215,16 @@ hypothesis here because the statement ranges over sheaves of modules of value un
 @[stacks 06VP "assuming `AffineAdequateSheafTopology.{u, m}`, which is a theorem for `m = u`
 (`Stacks.Adequate.affineAdequateSheafTopology`) and open for a general `m`"]
 public theorem isAdequate_sheafification
-    {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+    {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
     (htop : AffineAdequateSheafTopology.{u, m} B)
     (F : PresheafOfModules.{max u m} B.structureSheaf.obj)
     (G : SheafOfModules.{max u m} B.structureSheaf) (η : F ⟶ G.val)
     (hinj : PresheafOfModules.IsLocallyInjective B.topology η)
     (hsurj : PresheafOfModules.IsLocallySurjective B.topology η)
     (hF : ∀ (A : CommRingCat.{u}) (f : Spec A ⟶ S),
-      schemeSizeBelow B.cutoff (Spec A) →
+      AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A) →
         AdequateFunctor.IsAdequate
-          (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))
+          (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
           (presheafAffineSectionFunctor B F A f)) :
     IsAdequate B G := by
   refine isAdequate_of_forall_affineSectionFunctor B G fun A f hA => ?_

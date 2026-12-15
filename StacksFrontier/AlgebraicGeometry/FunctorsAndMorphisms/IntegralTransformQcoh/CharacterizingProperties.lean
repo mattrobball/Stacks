@@ -41,10 +41,11 @@ hypothesis this file does without.
 * [Stacks Project, Tag 01SG](https://stacks.math.columbia.edu/tag/01SG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -61,7 +62,7 @@ def quasicoherentIntegralTransformSourceChangeIsoOfQuasiSeparated
     [CompactSpace X.left] [QuasiSeparatedSpace X.left]
     [CompactSpace X'.left] [QuasiSeparatedSpace X'.left]
     (f : X' ⟶ X) [IsAffineHom f.left]
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom)) :
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)) :
     quasicoherentPushforward f.left ⋙ quasicoherentIntegralTransform R X Y K ≅
       quasicoherentIntegralTransform R X' Y (sourceChangeKernel R X X' Y f K) :=
   ((SheafOfModules.isQuasicoherent Y.left.ringCatSheaf).fullyFaithfulι.whiskeringRight
@@ -79,7 +80,7 @@ with the direct image along `f`, is right exact. -/
 theorem preservesFiniteColimits_quasicoherentPushforward_comp_integralTransform
     [CompactSpace X.left] [IsAffineHom (pullback.diagonal (terminal.from X.left))]
     [IsAffine X'.left] (f : X' ⟶ X)
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom)) :
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)) :
     letI : IsAffineHom f.left := isAffineHom_left_of_isAffine_left R X f
     PreservesFiniteColimits
       (quasicoherentPushforward f.left ⋙ quasicoherentIntegralTransform R X Y K) := by
@@ -99,7 +100,7 @@ direct image along the inclusion of `U`, is right exact. -/
 theorem preservesFiniteColimits_affineOpenPushforward_comp_integralTransform
     [CompactSpace X.left] [IsAffineHom (pullback.diagonal (terminal.from X.left))]
     {U : X.left.Opens} (hU : IsAffineOpen U)
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom)) :
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)) :
     letI : IsAffine (sourceOver R X U.ι).left := hU
     letI : IsAffineHom U.ι :=
       isAffineHom_left_of_isAffine_left R X (sourceOverHom R X U.ι)
@@ -112,3 +113,4 @@ theorem preservesFiniteColimits_affineOpenPushforward_comp_integralTransform
 end AlgebraicGeometry
 
 end
+end Stacks

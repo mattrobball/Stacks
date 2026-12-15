@@ -28,6 +28,7 @@ quotient map `B → B ⧸ J` factors through the envelope with the divided power
 (`Crystalline.dividedPowerEnvelope_quotient`).
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Crystalline
@@ -36,7 +37,7 @@ section Envelope
 
 universe u v w x
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 /-- Lift the base only inside the same-universe construction. -/
 private noncomputable abbrev liftedBase (A : DividedPowerRing.{u}) :
@@ -609,3 +610,4 @@ end Quotient
 end Crystalline
 
 end
+end Stacks

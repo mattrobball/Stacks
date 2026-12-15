@@ -69,27 +69,29 @@ members of the covering is already part of its statement.
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Over an affine base object, a surjective étale morphism of the big fppf site of `S` is
 refined by one whose source is affine. -/
 theorem BigFppfOver.exists_affine_surjective_etale_refinement
-    {a c : BigFppfOver B S hS} (ha : IsAffine ((BigFppfOver.toScheme B S hS).obj a))
-    (q : c ⟶ a) (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S hS).map q)) :
+    {a c : BigFppfOver B S hS} (ha : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a))
+    (q : c ⟶ a) (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q)) :
     ∃ (c' : BigFppfOver B S hS) (p : c' ⟶ c),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj c') ∧
-        Surjective ((BigFppfOver.toScheme B S hS).map (p ≫ q)) ∧
-          Etale ((BigFppfOver.toScheme B S hS).map (p ≫ q)) ∧
-            QuasiCompact ((BigFppfOver.toScheme B S hS).map (p ≫ q)) := by
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c') ∧
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (p ≫ q)) ∧
+          AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (p ≫ q)) ∧
+            AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map (p ≫ q)) := by
   classical
   set Q := (BigFppfOver.toScheme B S hS).map q with hQ
   -- the affine opens of the source, as objects of the site
@@ -103,19 +105,19 @@ theorem BigFppfOver.exists_affine_surjective_etale_refinement
       ⋃ U : ((BigFppfOver.toScheme B S hS).obj c).affineOpens,
         Q.base '' (U.val : Set ((BigFppfOver.toScheme B S hS).obj c)) := by
     intro x _
-    obtain ⟨y, hy⟩ := Surjective.surj (f := Q) x
+    obtain ⟨y, hy⟩ := AlgebraicGeometry.Surjective.surj (f := Q) x
     have hy' : y ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj c).Opens) := trivial
-    rw [← iSup_affineOpens_eq_top] at hy'
+    rw [← AlgebraicGeometry.iSup_affineOpens_eq_top] at hy'
     obtain ⟨U, hU⟩ := TopologicalSpace.Opens.mem_iSup.1 hy'
     exact Set.mem_iUnion.2 ⟨U, ⟨y, hU, hy⟩⟩
   obtain ⟨t, ht⟩ := (CompactSpace.isCompact_univ
     (X := ((BigFppfOver.toScheme B S hS).obj a))).elim_finite_subcover _ hopen hsub
   -- the finitely many chosen affine opens, as a family indexed by a type in `Type u`
-  have _ : ∀ U : {U // U ∈ t}, IsAffine ((BigFppfOver.toScheme B S hS).obj (V U.val)) :=
+  have _ : ∀ U : {U // U ∈ t}, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V U.val)) :=
     fun U => hVaff U.val
-  have _ : MorphismProperty.RespectsIso (@Surjective.{u}) :=
+  have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Surjective.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have _ : MorphismProperty.RespectsIso (@Etale.{u}) :=
+  have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   obtain ⟨c', inj, e, he, hdesc⟩ :=
     BigFppfOver.exists_coproduct_of_mk_le_aleph0 (σ := {U // U ∈ t})
@@ -136,24 +138,24 @@ theorem BigFppfOver.exists_affine_surjective_etale_refinement
     have hy : y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (u U.val)) := by
       rw [hurange U.val]; exact hyU
     obtain ⟨z, hz⟩ := hy
-    exact ⟨z, by rw [Scheme.Hom.comp_apply, hz]⟩
-  have hc'aff : IsAffine ((BigFppfOver.toScheme B S hS).obj c') := IsAffine.of_isIso e.inv
+    exact ⟨z, by rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hz]⟩
+  have hc'aff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c') := AlgebraicGeometry.IsAffine.of_isIso e.inv
   -- a property invariant under isomorphisms may be checked on the coproduct description
-  have transfer : ∀ (P : MorphismProperty Scheme.{u}) [P.RespectsIso],
+  have transfer : ∀ (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso],
       P (Sigma.desc fun U : {U // U ∈ t} => (BigFppfOver.toScheme B S hS).map (u U.val) ≫ Q) →
         P ((BigFppfOver.toScheme B S hS).map (p ≫ q)) := fun P _ h => by
     rw [← key] at h
     exact (MorphismProperty.cancel_left_of_respectsIso P e.hom _).mp h
-  refine ⟨c', p, hc'aff, transfer @Surjective.{u} ?_, transfer @Etale.{u} ?_, ?_⟩
-  · refine Surjective.sigmaDesc_of_union_range_eq_univ (Set.eq_univ_of_univ_subset ?_)
+  refine ⟨c', p, hc'aff, transfer @AlgebraicGeometry.Surjective.{u} ?_, transfer @AlgebraicGeometry.Etale.{u} ?_, ?_⟩
+  · refine AlgebraicGeometry.Surjective.sigmaDesc_of_union_range_eq_univ (Set.eq_univ_of_univ_subset ?_)
     refine ht.trans (Set.iUnion₂_subset fun U hU => ?_)
     exact Set.subset_iUnion_of_subset ⟨U, hU⟩ (hrange ⟨U, hU⟩)
-  · have _ : IsZariskiLocalAtSource (@Etale.{u}) :=
-      HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
-    refine IsZariskiLocalAtSource.sigmaDesc fun U => ?_
+  · have _ : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale.{u}) :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
+    refine AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc fun U => ?_
     have _ := hu U.val
     infer_instance
-  · have _ : IsAffineHom ((BigFppfOver.toScheme B S hS).map (p ≫ q)) := inferInstance
+  · have _ : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map (p ≫ q)) := inferInstance
     infer_instance
 
 namespace Space
@@ -180,17 +182,17 @@ conclusion of the defining condition does not mention the covering, exactly as i
 is that the refinement is produced *after* the base has been made affine, which is what the
 quantifier order of that theorem forbids. -/
 theorem isEffectiveDescentAlongSurjectiveEtale_of_affineBase_affineSource
-    {P : MorphismProperty Scheme.{u}}
-    [P.RespectsIso] [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [P.RespectsIso] [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
     (H : ∀ ⦃X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y),
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
       ∀ ⦃a c : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (q : c ⟶ a),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
-        IsAffine ((BigFppfOver.toScheme B S hS).obj c) →
-        Surjective ((BigFppfOver.toScheme B S hS).map q) →
-        Etale ((BigFppfOver.toScheme B S hS).map q) →
-        QuasiCompact ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c) →
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map q) →
         ∀ ⦃A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (m : A ⟶ X) (r : A ⟶ yoneda.obj c),
           IsPullback m r f (yoneda.map q ≫ h) →
           (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf r →
@@ -215,3 +217,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

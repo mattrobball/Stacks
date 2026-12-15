@@ -66,17 +66,19 @@ that last step is the fppf half of **Stacks 02WH**, which this library does not 
 * [Stacks Project, Tag 025Y](https://stacks.math.columbia.edu/tag/025Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The product `q × q : h_{U ⨯ U} ⟶ F ⨯ F` of an atlas `q : h_U ⟶ F` with itself, written
 through the canonical comparison of `h_{U ⨯ U}` with `h_U ⨯ h_U`. -/
@@ -205,7 +207,7 @@ noncomputable def atlasKernelPair {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 `(q, 1) ≫ (1, q)`. -/
 private theorem presheaf_atlasProd {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {U : BigFppfOver B S hS} (q : yoneda.obj U ⟶ F)
-    (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
     [P.IsStableUnderComposition]
     (hq : (MorphismProperty.presheaf
       (P.inverseImage (BigFppfOver.toScheme B S hS))) q) :
@@ -268,35 +270,35 @@ private theorem kernelPairProperties {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {U R : BigFppfOver B S hS} (q : yoneda.obj U ⟶ F) (s t : R ⟶ U)
     (hR : IsPullback (yoneda.map s) (yoneda.map t) q q)
     (hqEtale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) q) :
-    LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (prod.lift s t)) ∧
+    AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (prod.lift s t)) ∧
       Mono ((BigFppfOver.toScheme B S hS).map (prod.lift s t)) ∧
-      IsSeparated ((BigFppfOver.toScheme B S hS).map (prod.lift s t)) ∧
-      LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map (prod.lift s t)) := by
+      AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map (prod.lift s t)) ∧
+      AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map (prod.lift s t)) := by
   let T := BigFppfOver.toScheme B S hS
-  have hsEtale : Etale (T.map s) := hqEtale.property q (yoneda.map t) s hR.flip
-  have hsLft : LocallyOfFiniteType (T.map s) := inferInstance
-  have hjComp : LocallyOfFiniteType (T.map (prod.lift s t) ≫ T.map prod.fst) := by
+  have hsEtale : AlgebraicGeometry.Etale (T.map s) := hqEtale.property q (yoneda.map t) s hR.flip
+  have hsLft : AlgebraicGeometry.LocallyOfFiniteType (T.map s) := inferInstance
+  have hjComp : AlgebraicGeometry.LocallyOfFiniteType (T.map (prod.lift s t) ≫ T.map prod.fst) := by
     rw [← T.map_comp]
     simpa using hsLft
-  have hjLft : LocallyOfFiniteType (T.map (prod.lift s t)) :=
-    locallyOfFiniteType_of_comp (T.map (prod.lift s t)) (T.map prod.fst)
+  have hjLft : AlgebraicGeometry.LocallyOfFiniteType (T.map (prod.lift s t)) :=
+    AlgebraicGeometry.locallyOfFiniteType_of_comp (T.map (prod.lift s t)) (T.map prod.fst)
   have : Mono (prod.lift s t) := mono_prodLift_of_kernelPair B S hS hR
   have hjMono : Mono (T.map (prod.lift s t)) := preserves_mono_of_preservesLimit T _
-  exact ⟨hjLft, hjMono, IsSeparated.isSeparated_of_mono _, inferInstance⟩
+  exact ⟨hjLft, hjMono, AlgebraicGeometry.IsSeparated.isSeparated_of_mono _, inferInstance⟩
 
 /-- The descent step. If `P` is a property of morphisms of schemes which is stable under base
 change and fppf local on the target, and if it holds for the kernel-pair map `(s, t)` of every
 étale atlas of an algebraic space `F`, then the diagonal of `F` has the associated relative
 property. -/
 private theorem presheaf_diag_of_kernelPair {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (hF : IsAlgebraicSpace B S hS F) (P : MorphismProperty Scheme.{u})
-    [P.IsStableUnderBaseChange] [P.IsLocalAtTarget Scheme.fppfPrecoverage]
+    (hF : IsAlgebraicSpace B S hS F) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsStableUnderBaseChange] [P.IsLocalAtTarget AlgebraicGeometry.Scheme.fppfPrecoverage]
     (hP : ∀ {U R : BigFppfOver B S hS} (q : yoneda.obj U ⟶ F) (s t : R ⟶ U),
       IsPullback (yoneda.map s) (yoneda.map t) q q →
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) q →
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) q →
       P ((BigFppfOver.toScheme B S hS).map (prod.lift s t))) :
     (MorphismProperty.presheaf (P.inverseImage (BigFppfOver.toScheme B S hS))) (diag F) := by
   obtain ⟨U, q, hqSurj, hqEtale⟩ := hF.exists_atlas
@@ -306,13 +308,13 @@ private theorem presheaf_diag_of_kernelPair {F : (BigFppfOver B S hS)ᵒᵖ ⥤ 
   let T := BigFppfOver.toScheme B S hS
   let qprod := atlasProd B S hS q
   have : MorphismProperty.IsStableUnderComposition
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     ⟨fun f g hf hg => ⟨hg.surj.comp hf.surj⟩⟩
   have : MorphismProperty.IsStableUnderComposition
-      (@Etale.{u} : MorphismProperty Scheme.{u}) :=
-    ⟨fun f g _ _ => Etale.etale_comp f g⟩
-  have hqprodSurj := presheaf_atlasProd B S hS q (@Surjective.{u}) hqSurj
-  have hqprodEtale := presheaf_atlasProd B S hS q (@Etale.{u}) hqEtale
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    ⟨fun f g _ _ => AlgebraicGeometry.Etale.etale_comp f g⟩
+  have hqprodSurj := presheaf_atlasProd B S hS q (@AlgebraicGeometry.Surjective.{u}) hqSurj
+  have hqprodEtale := presheaf_atlasProd B S hS q (@AlgebraicGeometry.Etale.{u}) hqEtale
   have hcan : IsPullback (hdiag.fst qprod) (yoneda.map (hdiag.snd qprod)) (diag F) qprod :=
     hdiag.isPullback qprod
   let eD := data.diagonalPullback.isoIsPullback _ _ hcan
@@ -333,12 +335,12 @@ type. -/
 theorem presheaf_locallyOfFiniteType_diag (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (diag F) := by
   have : MorphismProperty.IsLocalAtTarget
-      (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) Scheme.fppfPrecoverage :=
-    .of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
-  exact presheaf_diag_of_kernelPair B S hS hF (@LocallyOfFiniteType.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) AlgebraicGeometry.Scheme.fppfPrecoverage :=
+    .of_le AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
+  exact presheaf_diag_of_kernelPair B S hS hF (@AlgebraicGeometry.LocallyOfFiniteType.{u})
     fun q s t hR hqEtale => (kernelPairProperties B S hS q s t hR hqEtale).1
 
 /-- **Stacks 02X4, part (2).** The diagonal of an algebraic space over `S` is a monomorphism:
@@ -347,11 +349,11 @@ every represented base change of it is a monomorphism of schemes. -/
 theorem presheaf_monomorphisms_diag (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (MorphismProperty.monomorphisms Scheme.{u})
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (diag F) := by
-  have : MorphismProperty.IsLocalAtTarget (MorphismProperty.monomorphisms Scheme.{u})
-      Scheme.fppfPrecoverage := .of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
-  exact presheaf_diag_of_kernelPair B S hS hF (MorphismProperty.monomorphisms Scheme.{u})
+  have : MorphismProperty.IsLocalAtTarget (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.fppfPrecoverage := .of_le AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
+  exact presheaf_diag_of_kernelPair B S hS hF (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u})
     fun q s t hR hqEtale => (kernelPairProperties B S hS q s t hR hqEtale).2.1
 
 /-- **Stacks 02X4, part (3).** The diagonal of an algebraic space over `S` is separated: every
@@ -361,12 +363,12 @@ a monomorphism of schemes being separated. -/
 theorem presheaf_isSeparated_diag (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@IsSeparated.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsSeparated.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (diag F) := by
   refine MorphismProperty.relative_monotone (F := yoneda)
     (MorphismProperty.monotone_inverseImage (BigFppfOver.toScheme B S hS) ?_) _
     (presheaf_monomorphisms_diag B S hS F hF)
-  exact fun _ _ f (_ : Mono f) => IsSeparated.isSeparated_of_mono f
+  exact fun _ _ f (_ : Mono f) => AlgebraicGeometry.IsSeparated.isSeparated_of_mono f
 
 /-- **Stacks 02X4, part (4).** The diagonal of an algebraic space over `S` is locally
 quasi-finite: every represented base change of it is a morphism of schemes which is locally of
@@ -375,20 +377,20 @@ finite type and has discrete fibres. -/
 theorem presheaf_locallyQuasiFinite_diag (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (BigFppfOver.toScheme B S hS))) (diag F) := by
   have : MorphismProperty.IsStableUnderBaseChange
-      ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u})) :=
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     MorphismProperty.IsStableUnderBaseChange.inf
   have : MorphismProperty.IsLocalAtTarget
-      ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u})) Scheme.fppfPrecoverage :=
-    .of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) AlgebraicGeometry.Scheme.fppfPrecoverage :=
+    .of_le AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
   exact presheaf_diag_of_kernelPair B S hS hF
-    ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-      (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+    ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     fun q s t hR hqEtale =>
       ⟨(kernelPairProperties B S hS q s t hR hqEtale).1,
         (kernelPairProperties B S hS q s t hR hqEtale).2.2.2⟩
@@ -398,3 +400,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -60,20 +60,22 @@ compatible with the forgetful 1-morphisms of the diagram of Stacks 05WD. On obje
 * [Stacks Project, Tag 0040](https://stacks.math.columbia.edu/tag/0040)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w v₁ u₁ v₂ u₂
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 section Comparison
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳' 𝒴' : StackInGroupoids.{w, u, v₁, u + 1, u₁} (BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳' 𝒴' : CategoryTheory.StackInGroupoids.{w, u, v₁, u + 1, u₁} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS)}
-  {𝒳 𝒴 : StackInGroupoids.{w, u, v₂, u + 1, u₂} (BigFppfOver B S hS)
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, v₂, u + 1, u₂} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS)}
   {F' : 𝒳'.toBasedCategory ⥤ᵇ 𝒴'.toBasedCategory}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory}
@@ -102,10 +104,10 @@ theorem isHomLift_squareComparison (γ : BasedFunctor.comp F' H ≅ BasedFunctor
 
 end Comparison
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (d : ℕ)
-  (𝒳' 𝒴' : StackInGroupoids.{w, u, v₁, u + 1, u₁} (BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (d : ℕ)
+  (𝒳' 𝒴' : CategoryTheory.StackInGroupoids.{w, u, v₁, u + 1, u₁} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS))
-  (𝒳 𝒴 : StackInGroupoids.{w, u, v₂, u + 1, u₂} (BigFppfOver B S hS)
+  (𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, v₂, u + 1, u₂} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS))
   (F' : 𝒳'.toBasedCategory ⥤ᵇ 𝒴'.toBasedCategory)
   (F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory)
@@ -147,7 +149,7 @@ theorem mapAbsolute_comp_forgetAbsoluteStructure :
     BasedFunctor.comp (mapAbsolute B S hS d 𝒳' 𝒳 G)
         (forgetAbsoluteStructure (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳)) =
       forgetAbsoluteStructure (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳') :=
-  BasedCategory.BasedFunctor.ext' rfl
+  CategoryTheory.BasedCategory.BasedFunctor.ext' rfl
 
 /-! ### The relative finite Hilbert stacks are functorial -/
 
@@ -220,7 +222,7 @@ theorem mapRelative_comp_forgetRelativeStructure :
         (forgetRelativeStructure (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳') (𝒴 := 𝒴')
           (F := F'))
         (mapAbsolute B S hS d 𝒳' 𝒳 G) :=
-  BasedCategory.BasedFunctor.ext' rfl
+  CategoryTheory.BasedCategory.BasedFunctor.ext' rfl
 
 /-- The canonical 1-morphism is compatible with the forgetful 1-morphisms to the target stacks: on
 them it induces `H`. -/
@@ -230,7 +232,7 @@ theorem mapRelative_comp_forgetTarget :
         (forgetTarget (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)) =
       BasedFunctor.comp
         (forgetTarget (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳') (𝒴 := 𝒴') (F := F')) H :=
-  BasedCategory.BasedFunctor.ext' rfl
+  CategoryTheory.BasedCategory.BasedFunctor.ext' rfl
 
 /-- The canonical 1-morphism leaves the underlying degree-`d` finite locally free cover
 unchanged. -/
@@ -241,14 +243,14 @@ theorem mapRelative_comp_forgetRelativeToFiniteCover :
           (F := F)) =
       forgetRelativeToFiniteCover (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳') (𝒴 := 𝒴')
         (F := F') :=
-  BasedCategory.BasedFunctor.ext' rfl
+  CategoryTheory.BasedCategory.BasedFunctor.ext' rfl
 
 /-! ### Base change of the relative finite Hilbert stacks -/
 
 section Cartesian
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (d : ℕ)
-  (𝒳' 𝒴' 𝒳 𝒴 : StackInGroupoids.{w, u, max u v₁, u + 1, max (u + 1) (max v₁ v₂)}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (d : ℕ)
+  (𝒳' 𝒴' 𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, max u v₁, u + 1, max (u + 1) (max v₁ v₂)}
     (BigFppfOver B S hS) (BigFppfOver.topology B S hS))
   (F' : 𝒳'.toBasedCategory ⥤ᵇ 𝒴'.toBasedCategory)
   (F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory)
@@ -259,26 +261,26 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (d : ℕ)
 /-- A stack in groupoids over the big fppf site of `S`, read as an object of the 2-category of
 categories fibred in groupoids over that site. -/
 abbrev toCatFiberedInGroupoids
-    (𝒵 : StackInGroupoids.{w, u, max u v₁, u + 1, max (u + 1) (max v₁ v₂)}
+    (𝒵 : CategoryTheory.StackInGroupoids.{w, u, max u v₁, u + 1, max (u + 1) (max v₁ v₂)}
       (BigFppfOver B S hS) (BigFppfOver.topology B S hS)) :
-    CatFiberedInGroupoids.{u, max u v₁, u + 1, max (u + 1) (max v₁ v₂)} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids.{u, max u v₁, u + 1, max (u + 1) (max v₁ v₂)} (BigFppfOver B S hS) :=
   ⟨𝒵.toBasedCategory, 𝒵.isStackInGroupoids.isFiberedInGroupoids⟩
 
 /-- The relative degree-`d` finite Hilbert category `ℋ_d(𝒜/ℬ)` of a 1-morphism of stacks in
 groupoids, read as an object of the 2-category of categories fibred in groupoids over the big
 fppf site. -/
 noncomputable abbrev finiteHilbertCatFiberedInGroupoids
-    (𝒜 ℬ : StackInGroupoids.{w, u, max u v₁, u + 1, max (u + 1) (max v₁ v₂)}
+    (𝒜 ℬ : CategoryTheory.StackInGroupoids.{w, u, max u v₁, u + 1, max (u + 1) (max v₁ v₂)}
       (BigFppfOver B S hS) (BigFppfOver.topology B S hS))
     (f : 𝒜.toBasedCategory ⥤ᵇ ℬ.toBasedCategory) :
-    CatFiberedInGroupoids.{u, max u v₁, u + 1, max (u + 1) (max v₁ v₂)} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids.{u, max u v₁, u + 1, max (u + 1) (max v₁ v₂)} (BigFppfOver B S hS) :=
   ⟨finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒜) (𝒴 := ℬ) (F := f) (d := d),
     isFiberedInGroupoids_finiteHilbertProjection⟩
 
 /-- The given 2-commutative square of stacks in groupoids, with horizontal arrows `G` and `H`,
 vertical arrows `F'` and `F` and filler `γ`, read as a 2-commutative square over the cospan
 `(F, H)` in the 2-category of categories fibred in groupoids. -/
-def sourceSquare : Bicategory.TwoCommSq
+def sourceSquare : CategoryTheory.Bicategory.TwoCommSq
     (Bicategory.InducedBicategory.mkHom (X := toCatFiberedInGroupoids B S hS 𝒳)
       (Y := toCatFiberedInGroupoids B S hS 𝒴) F)
     (Bicategory.InducedBicategory.mkHom (X := toCatFiberedInGroupoids B S hS 𝒴')
@@ -292,7 +294,7 @@ def sourceSquare : Bicategory.TwoCommSq
 horizontal arrow is the canonical 1-morphism `ℋ_d(𝒳'/𝒴') ⟶ ℋ_d(𝒳/𝒴)` of Stacks 05XN, its
 vertical arrows are the two forgetful 1-morphisms to the target stacks, and its filler is the
 compatibility of the two. -/
-noncomputable def hilbertSquare : Bicategory.TwoCommSq
+noncomputable def hilbertSquare : CategoryTheory.Bicategory.TwoCommSq
     (Bicategory.InducedBicategory.mkHom
       (X := finiteHilbertCatFiberedInGroupoids B S hS d 𝒳 𝒴 F)
       (Y := toCatFiberedInGroupoids B S hS 𝒴)
@@ -310,9 +312,9 @@ noncomputable def hilbertSquare : Bicategory.TwoCommSq
 the given square: it sends an object `x` to the triple `(G x, F' x, γ⁻¹ x)` and a morphism `a` to
 the pair `(G a, F' a)`. -/
 def sourceComparison : 𝒳'.toBasedCategory.obj ⥤
-    TwoFibreProductOver 𝒳.toBasedCategory.p 𝒴'.toBasedCategory.p 𝒴.toBasedCategory.p
+    CategoryTheory.TwoFibreProductOver 𝒳.toBasedCategory.p 𝒴'.toBasedCategory.p 𝒴.toBasedCategory.p
       F.toFunctor H.toFunctor :=
-  TwoFibreProductOver.lift _ _ _ _ _ 𝒳'.toBasedCategory.p G.toFunctor F'.toFunctor
+  CategoryTheory.TwoFibreProductOver.lift _ _ _ _ _ 𝒳'.toBasedCategory.p G.toFunctor F'.toFunctor
     G.w F'.w ((BasedNatTrans.forgetful _ _).mapIso γ.symm) γ.inv.isHomLift'
 
 /-- The comparison functor `ℋ_d(𝒳'/𝒴') ⥤ ℋ_d(𝒳/𝒴) ×_𝒴 𝒴'` into the 2-fibre product over the
@@ -321,12 +323,12 @@ under the canonical 1-morphism of Stacks 05XN, its own object of `𝒴'`, and th
 identification. -/
 noncomputable def hilbertComparison :
     FiniteHilbert.Object B S hS 𝒳' 𝒴' F' d ⥤
-      TwoFibreProductOver
+      CategoryTheory.TwoFibreProductOver
         (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)).p
         𝒴'.toBasedCategory.p 𝒴.toBasedCategory.p
         (forgetTarget (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴)
           (F := F)).toFunctor H.toFunctor :=
-  TwoFibreProductOver.lift _ _ _ _ _ _
+  CategoryTheory.TwoFibreProductOver.lift _ _ _ _ _ _
     (mapRelative B S hS d 𝒳' 𝒴' 𝒳 𝒴 F' F G H γ).toFunctor
     (forgetTarget (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳') (𝒴 := 𝒴')
       (F := F')).toFunctor rfl
@@ -334,22 +336,22 @@ noncomputable def hilbertComparison :
     (Iso.refl _) (fun P => IsHomLift.id ((H.w_obj P.y).trans P.y_over))
 
 attribute [local implicit_reducible] sourceComparison hilbertComparison mapRelative
-  mapRelativeFunctor TwoFibreProductOver.lift forgetTarget finiteHilbertCategory
+  mapRelativeFunctor CategoryTheory.TwoFibreProductOver.lift forgetTarget finiteHilbertCategory
   BasedCategory.ofFunctor BasedFunctor.comp finiteHilbertProjection squareComparison
 
 /-- If the given square is 2-cartesian, then its comparison functor is an equivalence. -/
 theorem isEquivalence_sourceComparison
-    (hcart : Bicategory.IsTwoFibreProduct (sourceSquare B S hS 𝒳' 𝒴' 𝒳 𝒴 F' F G H γ)) :
+    (hcart : CategoryTheory.Bicategory.IsTwoFibreProduct (sourceSquare B S hS 𝒳' 𝒴' 𝒳 𝒴 F' F G H γ)) :
     (sourceComparison B S hS 𝒳' 𝒴' 𝒳 𝒴 F' F G H γ).IsEquivalence :=
-  Bicategory.isEquivalence_of_isTwoFibreProduct hcart
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare _ _)
-    (CatFiberedInGroupoids.preHomTwoFibreProductSquare _ _
+  CategoryTheory.Bicategory.isEquivalence_of_isTwoFibreProduct hcart
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare _ _)
+    (CategoryTheory.CatFiberedInGroupoids.preHomTwoFibreProductSquare _ _
       (sourceSquare B S hS 𝒳' 𝒴' 𝒳 𝒴 F' F G H γ))
 
 /-- In a category fibred in groupoids, a morphism lying over an isomorphism of the base is itself
 an isomorphism. -/
 private theorem isIso_of_isHomLift_isIso {C E : Type*} [Category C] [Category E]
-    (p : E ⥤ C) (hp : p.IsFiberedInGroupoids) {U V : C} (f : U ⟶ V)
+    (p : E ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {U V : C} (f : U ⟶ V)
     {x y : E} (a : x ⟶ y) [p.IsHomLift f a] [IsIso f] : IsIso a :=
   have := hp.isStronglyCartesian_homLift f a
   Functor.IsStronglyCartesian.isIso_of_base_isIso p f a
@@ -357,7 +359,7 @@ private theorem isIso_of_isHomLift_isIso {C E : Type*} [Category C] [Category E]
 /-- In a category fibred in groupoids, two morphisms over the same base morphism that agree after
 composing with a morphism `φ` are equal. -/
 private theorem eq_of_comp_eq_of_isFiberedInGroupoids {C E : Type*} [Category C] [Category E]
-    (p : E ⥤ C) (hp : p.IsFiberedInGroupoids) {R S R' : C} (f : R ⟶ S) (g : R' ⟶ R)
+    (p : E ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {R S R' : C} (f : R ⟶ S) (g : R' ⟶ R)
     {a b a' : E} (φ : a ⟶ b) [p.IsHomLift f φ] {ψ ψ' : a' ⟶ a} [p.IsHomLift g ψ]
     [p.IsHomLift g ψ'] (h : ψ ≫ φ = ψ' ≫ φ) : ψ = ψ' :=
   have := hp.isStronglyCartesian_homLift f φ
@@ -366,7 +368,7 @@ private theorem eq_of_comp_eq_of_isFiberedInGroupoids {C E : Type*} [Category C]
 /-- In a category fibred in groupoids, a morphism `φ'` lying over `g ≫ f` factors through a
 morphism `φ` over `f` by a morphism lying over `g`. -/
 private theorem exists_isHomLift_comp_eq {C E : Type*} [Category C] [Category E]
-    (p : E ⥤ C) (hp : p.IsFiberedInGroupoids) {R S R' : C} (f : R ⟶ S) {g : R' ⟶ R} {f' : R' ⟶ S}
+    (p : E ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {R S R' : C} (f : R ⟶ S) {g : R' ⟶ R} {f' : R' ⟶ S}
     (hf' : f' = g ≫ f) {a b a' : E} (φ : a ⟶ b) [p.IsHomLift f φ] (φ' : a' ⟶ b)
     [p.IsHomLift f' φ'] : ∃ c : a' ⟶ a, p.IsHomLift g c ∧ c ≫ φ = φ' :=
   have := hp.isStronglyCartesian_homLift f φ
@@ -385,7 +387,7 @@ theorem hilbertComparison_faithful
   have ha : G.map φ.a = G.map ψ.a := congrArg (fun t => t.a.a) he
   apply FiniteHilbert.Hom.ext hf hg hb
   apply (sourceComparison B S hS 𝒳' 𝒴' 𝒳 𝒴 F' F G H γ).map_injective
-  apply TwoFibreProductOver.Hom.ext' ha
+  apply CategoryTheory.TwoFibreProductOver.Hom.ext' ha
   change F'.map φ.a = F'.map ψ.a
   have := Q.α_over
   have := φ.a_over
@@ -403,7 +405,7 @@ theorem hilbertComparison_full
     (hilbertComparison B S hS d 𝒳' 𝒴' 𝒳 𝒴 F' F G H γ).Full := by
   constructor
   intro P Q t
-  dsimp only [hilbertComparison, TwoFibreProductOver.lift, mapRelative, mapRelativeFunctor,
+  dsimp only [hilbertComparison, CategoryTheory.TwoFibreProductOver.lift, mapRelative, mapRelativeFunctor,
     forgetTarget, finiteHilbertCategory, BasedCategory.ofFunctor, finiteHilbertProjection,
     Functor.comp_obj] at t
   have htf : t.a.f = t.hbase := by
@@ -472,7 +474,7 @@ theorem hilbertComparison_full
       a := a
       a_over := IsHomLift.of_fac' _ _ _ P.x_over Q.x_over haBase
       compatible := by rw [haF]; exact hcf }
-  exact ⟨φ, TwoFibreProductOver.Hom.ext' (FiniteHilbert.Hom.ext rfl rfl htb.symm haG) rfl⟩
+  exact ⟨φ, CategoryTheory.TwoFibreProductOver.Hom.ext' (FiniteHilbert.Hom.ext rfl rfl htb.symm haG) rfl⟩
 
 /-- If the comparison functor of the given square is an equivalence, then the comparison functor
 of the induced square is essentially surjective. -/
@@ -500,17 +502,17 @@ theorem hilbertComparison_essSurj
     q (Category.id_comp q).symm (H.map β) (P.α ≫ t.iso.hom)
   have hciso : IsIso c :=
     isIso_of_isHomLift_isIso _ 𝒴.isStackInGroupoids.isFiberedInGroupoids (𝟙 P.Z) c
-  let R : TwoFibreProductOver 𝒳.toBasedCategory.p 𝒴'.toBasedCategory.p
+  let R : CategoryTheory.TwoFibreProductOver 𝒳.toBasedCategory.p 𝒴'.toBasedCategory.p
       𝒴.toBasedCategory.p F.toFunctor H.toFunctor :=
     ⟨P.Z, P.x, y, P.x_over, hy, asIso c, hc⟩
-  let pR := TwoFibreProductOver.structureFunctor 𝒳.toBasedCategory.p
+  let pR := CategoryTheory.TwoFibreProductOver.structureFunctor 𝒳.toBasedCategory.p
     𝒴'.toBasedCategory.p 𝒴.toBasedCategory.p F.toFunctor H.toFunctor
-  have hpR : pR.IsFiberedInGroupoids :=
-    TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
+  have hpR : (CategoryTheory.Functor.IsFiberedInGroupoids pR) :=
+    CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
       𝒳.isStackInGroupoids.isFiberedInGroupoids
       𝒴'.isStackInGroupoids.isFiberedInGroupoids
       𝒴.isStackInGroupoids.isFiberedInGroupoids F.w H.w
-  obtain ⟨x, hx, e, he⟩ := Functor.quasiInverse_choice 𝒳'.toBasedCategory.p pR
+  obtain ⟨x, hx, e, he⟩ := CategoryTheory.Functor.quasiInverse_choice 𝒳'.toBasedCategory.p pR
     𝒳'.isStackInGroupoids.isFiberedInGroupoids hpR
     (sourceComparison B S hS 𝒳' 𝒴' 𝒳 𝒴 F' F G H γ) rfl h R
   change pR.IsHomLift (𝟙 P.Z) e.hom at he
@@ -518,9 +520,9 @@ theorem hilbertComparison_essSurj
     have := he
     simpa using IsHomLift.lift_id_inv_isIso pR P.Z e.hom
   have hea : 𝒳.toBasedCategory.p.IsHomLift (𝟙 P.Z) e.inv.a :=
-    Functor.isHomLift_map_of_comp_eq TwoFibreProductOver.fst_comp_eq _ e.inv
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq CategoryTheory.TwoFibreProductOver.fst_comp_eq _ e.inv
   have heb : 𝒴'.toBasedCategory.p.IsHomLift (𝟙 P.Z) e.inv.b :=
-    Functor.isHomLift_map_of_comp_eq TwoFibreProductOver.snd_comp_eq _ e.inv
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq CategoryTheory.TwoFibreProductOver.snd_comp_eq _ e.inv
   let Q : FiniteHilbert.Object B S hS 𝒳' 𝒴' F' d :=
     { U := P.U
       Z := P.Z
@@ -579,7 +581,7 @@ theorem hilbertComparison_essSurj
       w := by change t.iso.inv ≫ t.iso.hom = 𝟙 _ ≫ H.map (𝟙 t.y); simp }
   have : IsIso m.a := hφiso
   have : IsIso m.b := by change IsIso (𝟙 t.y); infer_instance
-  have : IsIso m := TwoFibreProductOver.isIso_of_components m
+  have : IsIso m := CategoryTheory.TwoFibreProductOver.isIso_of_components m
   exact ⟨Q, ⟨asIso m⟩⟩
 
 /-- If the comparison functor of the given square is an equivalence, then so is the comparison
@@ -599,11 +601,11 @@ induced square of degree-`d` finite Hilbert stacks: the canonical 1-morphism
 as the 2-fibre product `𝒴' ×_𝒴 ℋ_d(𝒳/𝒴)`. -/
 @[stacks 05XP]
 noncomputable def isTwoFibreProduct_hilbertSquare
-    (hcart : Bicategory.IsTwoFibreProduct (sourceSquare B S hS 𝒳' 𝒴' 𝒳 𝒴 F' F G H γ)) :
-    Bicategory.IsTwoFibreProduct (hilbertSquare B S hS d 𝒳' 𝒴' 𝒳 𝒴 F' F G H γ) :=
-  Bicategory.isTwoFibreProduct_of_isEquivalence_to
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare _ _)
-    (CatFiberedInGroupoids.preHomTwoFibreProductSquare _ _
+    (hcart : CategoryTheory.Bicategory.IsTwoFibreProduct (sourceSquare B S hS 𝒳' 𝒴' 𝒳 𝒴 F' F G H γ)) :
+    CategoryTheory.Bicategory.IsTwoFibreProduct (hilbertSquare B S hS d 𝒳' 𝒴' 𝒳 𝒴 F' F G H γ) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare _ _)
+    (CategoryTheory.CatFiberedInGroupoids.preHomTwoFibreProductSquare _ _
       (hilbertSquare B S hS d 𝒳' 𝒴' 𝒳 𝒴 F' F G H γ))
     (isEquivalence_hilbertComparison B S hS d 𝒳' 𝒴' 𝒳 𝒴 F' F G H γ
       (isEquivalence_sourceComparison B S hS 𝒳' 𝒴' 𝒳 𝒴 F' F G H γ hcart))
@@ -613,3 +615,4 @@ end Cartesian
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

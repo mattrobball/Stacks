@@ -38,24 +38,26 @@ by finitely many affine opens of the members of the cover.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Topology
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The property that every quasi-compact open of a scheme has finitely many irreducible
 components. -/
-private def FiniteIrreducibleComponents : ObjectProperty Scheme.{u} := fun X =>
+private def FiniteIrreducibleComponents : ObjectProperty AlgebraicGeometry.Scheme.{u} := fun X =>
   ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite
 
 /-- The property passes to the source of an open immersion of schemes: a quasi-compact open
 of the source is homeomorphic to a quasi-compact open of the target. -/
-private theorem finiteIrreducibleComponents_of_isOpenImmersion {Y X : Scheme.{u}}
-    (f : Y ⟶ X) [IsOpenImmersion f] (hX : FiniteIrreducibleComponents X) :
+private theorem finiteIrreducibleComponents_of_isOpenImmersion {Y X : AlgebraicGeometry.Scheme.{u}}
+    (f : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion f] (hX : FiniteIrreducibleComponents X) :
     FiniteIrreducibleComponents Y := by
   intro V hV
-  let g : (V : Scheme) ⟶ X := V.ι ≫ f
+  let g : (V : AlgebraicGeometry.Scheme) ⟶ X := V.ι ≫ f
   let W : X.Opens := ⟨Set.range g, g.isOpenEmbedding.isOpen_range⟩
   have hWc : IsCompact (W : Set X) := by
     have : CompactSpace V := isCompact_iff_compactSpace.mp (by simpa using hV)
@@ -71,7 +73,7 @@ private instance finiteIrreducibleComponents_isClosedUnderIsomorphisms :
   of_iso e hX := finiteIrreducibleComponents_of_isOpenImmersion e.inv hX
 
 private instance finiteIrreducibleComponents_isLocal_zariski :
-    ObjectProperty.IsLocal FiniteIrreducibleComponents.{u} Scheme.zariskiPrecoverage := by
+    ObjectProperty.IsLocal FiniteIrreducibleComponents.{u} AlgebraicGeometry.Scheme.zariskiPrecoverage := by
   refine isLocal_zariskiPrecoverage_of_openCover _
     (fun U hX => finiteIrreducibleComponents_of_isOpenImmersion U.ι hX) ?_
   intro X U hU h V hV
@@ -119,41 +121,41 @@ private instance finiteIrreducibleComponents_isLocal_zariski :
 /-- A generic point of the source of a morphism gives a generic point of the fibre through
 its image. -/
 @[ega "0 2.1.8" "partial, special case"]
-private theorem mem_genericPoints_fiber {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
+private theorem mem_genericPoints_fiber {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X)
     (hx : x ∈ genericPoints X) (η : S) (hη : f x = η) :
     (f.fiberHomeo η).symm ⟨x, by simp [hη]⟩ ∈ genericPoints (f.fiber η) := by
-  refine (mem_genericPoints_iff_forall_specializes_eq _).2 fun z hz => ?_
+  refine (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq _).2 fun z hz => ?_
   have hxy : f.fiberι η z ⤳ x := by
-    simpa [Scheme.Hom.fiberι_fiberHomeo_symm] using hz.map (f.fiberι η).continuous
+    simpa [AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm] using hz.map (f.fiberι η).continuous
   exact (f.fiberι η).isEmbedding.injective (by
-    simpa [Scheme.Hom.fiberι_fiberHomeo_symm] using
-      (mem_genericPoints_iff_forall_specializes_eq x).1 hx _ hxy)
+    simpa [AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm] using
+      (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq x).1 hx _ hxy)
 
 /-- A flat morphism of finite presentation between affine schemes with finitely many
 irreducible components downstairs has finitely many generic points upstairs. -/
 private theorem finite_genericPoints_of_flat_of_locallyOfFinitePresentation
-    {T S : Scheme.{u}} [IsAffine T] [IsAffine S] (f : T ⟶ S) [Flat f]
-    [LocallyOfFinitePresentation f] (hS : (irreducibleComponents S).Finite) :
+    {T S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.IsAffine S] (f : T ⟶ S) [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (hS : (irreducibleComponents S).Finite) :
     (genericPoints T).Finite := by
   classical
   have : Finite (genericPoints S) := genericPoints.finite hS
   have hfg (η : genericPoints S) : Finite (genericPoints (f.fiber η.val)) := by
-    have : LocallyOfFiniteType (f.fiberToSpecResidueField η.val) := by
-      dsimp [Scheme.Hom.fiberToSpecResidueField, Scheme.Hom.fiber]
+    have : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField η.val) := by
+      dsimp [AlgebraicGeometry.Scheme.Hom.fiberToSpecResidueField, AlgebraicGeometry.Scheme.Hom.fiber]
       infer_instance
-    have : IsLocallyNoetherian (f.fiber η.val) :=
-      LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField η.val)
-    have : IsNoetherian (f.fiber η.val) := AlgebraicGeometry.IsNoetherian.mk
-    exact genericPoints.finite finite_irreducibleComponents_of_isNoetherian
+    have : AlgebraicGeometry.IsLocallyNoetherian (f.fiber η.val) :=
+      AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField η.val)
+    have : AlgebraicGeometry.IsNoetherian (f.fiber η.val) := AlgebraicGeometry.IsNoetherian.mk
+    exact genericPoints.finite AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian
   refine Finite.of_injective
     (fun x : genericPoints T =>
       let η : genericPoints S :=
-        ⟨f x.val, genericPoints_image_of_generalizingMap f (Flat.generalizingMap f) x.property⟩
+        ⟨f x.val, genericPoints_image_of_generalizingMap f (AlgebraicGeometry.Flat.generalizingMap f) x.property⟩
       (⟨η, ⟨(f.fiberHomeo η.val).symm ⟨x.val, by simp [η]⟩,
         mem_genericPoints_fiber f x.val x.property η.val rfl⟩⟩ :
           Σ η : genericPoints S, genericPoints (f.fiber η.val))) fun x y h => ?_
   refine Subtype.ext ?_
-  simpa [Scheme.Hom.fiberι_fiberHomeo_symm] using
+  simpa [AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm] using
     congrArg (fun z : Σ η : genericPoints S, genericPoints (f.fiber η.val) =>
       f.fiberι z.1.val z.2.val) h
 
@@ -162,12 +164,12 @@ fppf topology. -/
 @[stacks 0BAL]
 instance finiteIrreducibleComponents_isLocal_fppf :
     ObjectProperty.IsLocal
-      (fun X : Scheme.{u} =>
+      (fun X : AlgebraicGeometry.Scheme.{u} =>
         ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-      Scheme.fppfPrecoverage := by
+      AlgebraicGeometry.Scheme.fppfPrecoverage := by
   refine isLocal_fppfPrecoverage_of_affine FiniteIrreducibleComponents ?_ ?_
   · intro T S _ _ f _ hfp hSprop
-    have : LocallyOfFinitePresentation f := hfp.locallyOfFinitePresentation
+    have : AlgebraicGeometry.LocallyOfFinitePresentation f := hfp.locallyOfFinitePresentation
     have hScomp : (irreducibleComponents S).Finite := by
       have hStop : (irreducibleComponents (⊤ : S.Opens)).Finite :=
         hSprop ⊤ (by simpa using (isCompact_univ : IsCompact (Set.univ : Set S)))
@@ -181,7 +183,7 @@ instance finiteIrreducibleComponents_isLocal_fppf :
     exact Set.Finite.irreducibleComponents_of_isOpenEmbedding (Subtype.val : U → T)
       U.ι.isOpenEmbedding (Finite.of_equiv (genericPoints T) (genericPoints.equiv (α := T)))
   · intro T S _ _ f _ hfp _ hTprop
-    have : QuasiCompact f := hfp.quasiCompact
+    have : AlgebraicGeometry.QuasiCompact f := hfp.quasiCompact
     intro U hU
     let g : (f ⁻¹ᵁ U : Set T) → (U : Set S) := fun x => ⟨f x.val, x.property⟩
     have hgc : Continuous g :=
@@ -193,3 +195,4 @@ instance finiteIrreducibleComponents_isLocal_fppf :
       (hTprop (f ⁻¹ᵁ U) (f.isCompact_preimage hU))).1
 
 end AlgebraicGeometry
+end Stacks

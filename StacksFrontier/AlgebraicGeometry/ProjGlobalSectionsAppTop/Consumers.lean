@@ -351,11 +351,11 @@ unconditional. -/
 theorem exists_hom_projectiveSpaceOver_of_generatesStalks {L : X.Modules}
     [Stacks.Ample.IsInvertibleModule X L] (s : Fin (n + 1) → Γ(L, ⊤))
     (hs : Stacks.ProjectiveFromSections.GeneratesStalks s) {S : Scheme.{u}} (f : X ⟶ S) :
-    ∃ p : X ⟶ projectiveSpaceOver n S,
+    ∃ p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S,
       p ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f ∧
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f ∧
       ∀ i, (Stacks.ProjectiveFromSections.nvCover s i).ι ≫ p ≫
-          projectiveSpaceOver.toIntegralAtUniverse n S =
+          AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
         toProjectiveSpaceAtUniverse (Stacks.ProjectiveFromSections.chartRatio s i)
           (Stacks.ProjectiveFromSections.span_range_chartRatio s i) :=
   Stacks.ProjectiveFromSections.exists_hom_projectiveSpaceOver_of_generatesStalks

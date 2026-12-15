@@ -47,17 +47,19 @@ morphism `U ⟶ Y` out of an affine scheme need not be affine.
 * [Stacks Project, Tag 01SG](https://stacks.math.columbia.edu/tag/01SG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Family
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The affine opens of `S` as a `CategoryTheory.PreZeroHypercover.{u}` of the final object of
 `S_étale`, indexed by `AlgebraicGeometry.Scheme.affineOpens`. -/
@@ -98,7 +100,7 @@ every morphism from the underlying scheme of `U` to `Y` is affine. -/
 public theorem isAffineHom_of_isAffine_toScheme [Y.obj.IsSeparated]
     (U : SmallEtale B X.obj X.property)
     (hU : AlgebraicGeometry.IsAffine ((toScheme B X.obj X.property).obj U))
-    (g : (toScheme B X.obj X.property).obj U ⟶ Y.obj) : IsAffineHom g :=
+    (g : (toScheme B X.obj X.property).obj U ⟶ Y.obj) : AlgebraicGeometry.IsAffineHom g :=
   have := hU
   isAffineHom_of_isAffine_of_isSeparated g
 
@@ -112,7 +114,7 @@ public abbrev toBaseHom (U : SmallEtale B X.obj X.property) :
 structure morphism to `Y`. -/
 public theorem isAffineHom_toBaseHom [Y.obj.IsSeparated] (U : SmallEtale B X.obj X.property)
     (hU : AlgebraicGeometry.IsAffine ((toScheme B X.obj X.property).obj U)) :
-    IsAffineHom (toBaseHom B a U) :=
+    AlgebraicGeometry.IsAffineHom (toBaseHom B a U) :=
   isAffineHom_of_isAffine_toScheme B U hU _
 
 /-- If `Y` is separated, there is a `CategoryTheory.PreZeroHypercover.{u}` of the final object
@@ -122,7 +124,7 @@ public theorem exists_coversTop_isAffineHom_of_isSeparated [Y.obj.IsSeparated] :
     ∃ E : PreZeroHypercover.{u} (final B X.obj X.property),
       (topology B X.obj X.property).CoversTop E.X ∧
         (∀ i, AlgebraicGeometry.IsAffine ((toScheme B X.obj X.property).obj (E.X i))) ∧
-        ∀ i, IsAffineHom (toBaseHom B a (E.X i)) :=
+        ∀ i, AlgebraicGeometry.IsAffineHom (toBaseHom B a (E.X i)) :=
   ⟨affineOpensHypercoverFinal B X.obj X.property,
     coversTop_affineOpensHypercoverFinal B X.obj X.property,
     fun i ↦ isAffine_toScheme_affineOpensHypercoverFinal B X.obj X.property i,
@@ -137,7 +139,7 @@ public theorem exists_coversTop_isAffineHom_of_isAffine
     ∃ E : PreZeroHypercover.{u} (final B X.obj X.property),
       (topology B X.obj X.property).CoversTop E.X ∧
         (∀ i, AlgebraicGeometry.IsAffine ((toScheme B X.obj X.property).obj (E.X i))) ∧
-        ∀ i, IsAffineHom (toBaseHom B a (E.X i)) :=
+        ∀ i, AlgebraicGeometry.IsAffineHom (toBaseHom B a (E.X i)) :=
   exists_coversTop_isAffineHom_of_isSeparated B a
 
 end AffineOverBase
@@ -145,3 +147,4 @@ end AffineOverBase
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

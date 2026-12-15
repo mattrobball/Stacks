@@ -83,11 +83,13 @@ cannot be supplied inside it.
 * [Stacks Project, Tag 04WY](https://stacks.math.columbia.edu/tag/04WY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -102,21 +104,22 @@ attribute [instance] isFlat_isStableUnderBaseChange
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack.SelfIntersection
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-variable (𝒰 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+variable (𝒰 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 variable (f : 𝒰 ⟶ 𝒳) (U R : AlgebraicSpaces B S hS)
 variable (eU : StacksRepresentableCFG.EquivalenceOver
-    𝒰.val.p (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    𝒰.val.p (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
   (eR : StacksRepresentableCFG.EquivalenceOver
-    (relation B S hS 𝒰 𝒳 f.hom).val.p (presheafOfCategories (R.obj ⋙ typeToCat)).p)
+    (relation B S hS 𝒰 𝒳 f.hom).val.p (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p)
 
 /-- The canonical 2-fibre product square of the cospan `(f, f)`, whose apex is the
 self-intersection `ℛ = 𝒰 ×_{f, 𝒳, f} 𝒰` of `f` and whose first projection is `pr₀`. -/
-abbrev relationSquare : Bicategory.TwoCommSq f f :=
-  CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f f
+abbrev relationSquare : CategoryTheory.Bicategory.TwoCommSq f f :=
+  CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f f
 
 /-- The apex of `AlgebraicGeometry.Stack.SelfIntersection.relationSquare` is the
 self-intersection of `f`. -/
@@ -139,9 +142,9 @@ private theorem prop_representingMap_of_isTwoFibreProduct
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, u} B S hS)]
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (hP : HasRelativeProperty.{u, u, u + 1, u} B S hS P f hf)
-    (sq : Bicategory.TwoCommSq f f) (hsq : Bicategory.IsTwoFibreProduct sq)
+    (sq : CategoryTheory.Bicategory.TwoCommSq f f) (hsq : CategoryTheory.Bicategory.IsTwoFibreProduct sq)
     (eR' : StacksRepresentableCFG.EquivalenceOver
-      sq.pt.val.p (presheafOfCategories (R.obj ⋙ typeToCat)).p) :
+      sq.pt.val.p (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p) :
     P (ObjectProperty.homMk
       (representingMap B S hS sq.pt 𝒰 R.obj U.obj eR' eU sq.fst) : R ⟶ U) :=
   (hasRelativeProperty_iff_prop_representingMap.{u, u} B S hS P sq.fst _ R.obj U.obj R.property
@@ -165,7 +168,7 @@ theorem prop_relationTarget
     P (relationTarget eU eR) := by
   rw [← representingMap_relationSquare_fst B S hS 𝒰 𝒳 f U R eU eR]
   exact prop_representingMap_of_isTwoFibreProduct B S hS 𝒰 𝒳 f U R eU P hf hP _
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f f) eR
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f f) eR
 
 /-- The second projection of the canonical square induces the source morphism of the
 self-intersection groupoid of Stacks 04T4 (4). It is the first projection of the square with its
@@ -194,8 +197,8 @@ theorem prop_relationSource
     P (relationSource eU eR) := by
   rw [← representingMap_relationSquare_swap_fst B S hS 𝒰 𝒳 f U R eU eR]
   exact prop_representingMap_of_isTwoFibreProduct B S hS 𝒰 𝒳 f U R eU P hf hP _
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f f)) eR
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f f)) eR
 
 /-- **Stacks 04WY**, the flatness half of its clause on the structure morphisms of the groupoid.
 If the point `f : 𝒰 ⟶ 𝒳` is flat in the relative sense of Stacks 03YK, then the source and target
@@ -260,3 +263,4 @@ theorem isSmooth_relationSource_and_relationTarget (hf : IsRelativelySmooth B S 
 end AlgebraicGeometry.Stack.SelfIntersection
 
 end
+end Stacks

@@ -30,15 +30,17 @@ morphisms (Stacks 03MU), stability under base change (Stacks 03MW) and compositi
 See `StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.UniversallyInjective` for the overview.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03MV.** A morphism is universally injective if every base change along an
 algebraic space induces an injective map on points. -/
@@ -52,10 +54,10 @@ injective scheme morphisms is injective on field-valued points. -/
 private theorem injective_app_of_universallyInjective_presheaf
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G)
     (h : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.UniversallyInjective : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.UniversallyInjective : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) a)
     (K : Type u) [Field K] (T : BigFppfOver B S hS)
-    (e : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of K)) :
+    (e : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of K)) :
     Function.Injective (a.app (Opposite.op T)) := by
   classical
   intro x y hxy
@@ -77,7 +79,7 @@ private theorem injective_app_of_universallyInjective_presheaf
   let lx := ha.lift ix (𝟙 T) hlx
   let ly := ha.lift iy (𝟙 T) (hcomp.trans hlx)
   have hfield : ∀ (K' : Type u) [Field K'], Function.Injective
-      (fun z : Spec (.of K') ⟶ (BigFppfOver.toScheme B S hS).obj V =>
+      (fun z : AlgebraicGeometry.Spec (.of K') ⟶ (BigFppfOver.toScheme B S hS).obj V =>
         z ≫ (BigFppfOver.toScheme B S hS).map q) :=
     ((AlgebraicGeometry.tfae_universallyInjective
       ((BigFppfOver.toScheme B S hS).map q)).out 1 2).mp hq
@@ -111,24 +113,24 @@ private theorem eq_of_comp_snd_eq_of_isPullback {F G : (BigFppfOver B S hS)ᵒ�
 
 /-- A point of `X ×_Y X` whose residue field point has equal projections lies on the
 diagonal. -/
-private theorem exists_diagonal_apply_eq_of_fromSpecResidueField {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (z : (pullback f f : Scheme.{u}))
+private theorem exists_diagonal_apply_eq_of_fromSpecResidueField {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (z : (pullback f f : AlgebraicGeometry.Scheme.{u}))
     (hz : (pullback f f).fromSpecResidueField z ≫ pullback.fst f f =
       (pullback f f).fromSpecResidueField z ≫ pullback.snd f f) :
     ∃ x, pullback.diagonal f x = z := by
   let W := pullback f f
   let K : Type u := W.residueField z
-  let p : Spec (.of K) ⟶ W := W.fromSpecResidueField z
+  let p : AlgebraicGeometry.Spec (.of K) ⟶ W := W.fromSpecResidueField z
   have hdiag : p = (p ≫ pullback.fst f f) ≫ pullback.diagonal f := by cat_disch
-  let c : Spec (.of K) :=
+  let c : AlgebraicGeometry.Spec (.of K) :=
     ⟨IsLocalRing.closedPoint K, (IsLocalRing.closedPoint K).isPrime⟩
   refine ⟨(p ≫ pullback.fst f f) c, ?_⟩
-  have heval := congrArg (fun k : Spec (.of K) ⟶ W => k c) hdiag
-  rw [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, W.fromSpecResidueField_apply] at heval
+  have heval := congrArg (fun k : AlgebraicGeometry.Spec (.of K) ⟶ W => k c) hdiag
+  rw [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply, W.fromSpecResidueField_apply] at heval
   have hc : p c = z := by
     change W.fromSpecResidueField z c = z
-    simp [Scheme.fromSpecResidueField_apply]
-  rw [Scheme.Hom.comp_apply, hc]
+    simp [AlgebraicGeometry.Scheme.fromSpecResidueField_apply]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hc]
   exact heval.symm
 
 /-- A representable transformation injective on field-valued points has universally injective
@@ -137,26 +139,26 @@ private theorem universallyInjective_presheaf_of_injective_on_field_points
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (a : F ⟶ G) (ha : yoneda.relativelyRepresentable a)
     (h : ∀ (K : Type u) [Field K] (T : BigFppfOver B S hS),
-        ((BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of K)) →
+        ((BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of K)) →
       Function.Injective (a.app (Opposite.op T))) :
     MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.UniversallyInjective : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.UniversallyInjective : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) a := by
   classical
   refine ⟨ha, ?_⟩
   intro U V g fst snd hp
   let f := (BigFppfOver.toScheme B S hS).map snd
   apply (AlgebraicGeometry.UniversallyInjective.iff_diagonal f).2
-  rw [surjective_iff]
+  rw [AlgebraicGeometry.surjective_iff]
   intro z
   let W := pullback f f
   let K : Type u := W.residueField z
-  let p : Spec (.of K) ⟶ W := W.fromSpecResidueField z
-  have hK : (Spec (.of K)).size < B.cutoff :=
+  let p : AlgebraicGeometry.Spec (.of K) ⟶ W := W.fromSpecResidueField z
+  have hK : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of K))) < B.cutoff :=
     (Scheme.size_le_of_mono_quasiCompact p).trans_lt <|
       (Scheme.size_pullback_le f f).trans_lt (max_lt V.left.property V.left.property)
   let t₀ : B.Schemes := B.obj hK
-  let b : Spec (.of K) ⟶ S := p ≫ pullback.fst f f ≫ f ≫ B.inclusion.map U.hom
+  let b : AlgebraicGeometry.Spec (.of K) ⟶ S := p ≫ pullback.fst f f ≫ f ≫ B.inclusion.map U.hom
   let t₀s : t₀ ⟶ B.obj hS := B.inclusion.preimage b
   let T : BigFppfOver B S hS := Over.mk t₀s
   let r₁ : B.inclusion.obj t₀ ⟶ B.inclusion.obj V.left := p ≫ pullback.fst f f
@@ -198,10 +200,10 @@ theorem universallyInjective_iff_injective_on_field_points
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (a : F ⟶ G) (ha : yoneda.relativelyRepresentable a) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.UniversallyInjective : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.UniversallyInjective : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) a ↔
       ∀ (K : Type u) [Field K] (T : BigFppfOver B S hS),
-        ((BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of K)) →
+        ((BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of K)) →
       Function.Injective (a.app (Opposite.op T))) :=
   ⟨fun h _ _ T e => injective_app_of_universallyInjective_presheaf B S hS a h _ T e,
     universallyInjective_presheaf_of_injective_on_field_points B S hS a ha⟩
@@ -327,9 +329,9 @@ given section; the restricting morphism is the one exhibited by the resulting co
 field-valued extension of the two representatives. -/
 theorem exists_fieldSpec_lift_of_isLocallySurjective (f : F ⟶ G)
     (hf : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) f)
-    (K : Type u) [Field K] (hK : B.Contains (Spec (.of K))) (t : Spec (.of K) ⟶ S)
+    (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (t : AlgebraicGeometry.Spec (.of K) ⟶ S)
     (x : G.obj (Opposite.op (Over.mk (⟨t⟩ : B.obj hK ⟶ B.obj hS)))) :
-    ∃ (L : Type u) (_ : Field L) (hL : B.Contains (Spec (.of L))) (s : Spec (.of L) ⟶ S)
+    ∃ (L : Type u) (_ : Field L) (hL : B.Contains (AlgebraicGeometry.Spec (.of L))) (s : AlgebraicGeometry.Spec (.of L) ⟶ S)
       (c : (Over.mk (⟨s⟩ : B.obj hL ⟶ B.obj hS) : BigFppfOver B S hS) ⟶
         Over.mk (⟨t⟩ : B.obj hK ⟶ B.obj hS))
       (v : F.obj (Opposite.op (Over.mk (⟨s⟩ : B.obj hL ⟶ B.obj hS)))),
@@ -455,3 +457,4 @@ end FieldPoints
 end AlgebraicGeometry.Space
 
 end
+end Stacks

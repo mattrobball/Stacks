@@ -28,6 +28,7 @@ using only the binary cofiltered operations
   of equalities of germs at one neighbourhood holds after a single restriction.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -35,8 +36,9 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe w w' v' u' v u
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
-variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (Φ : Point.{w} J)
+variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (Φ : CategoryTheory.GrothendieckTopology.Point.{w} J)
   {A : Type u'} [Category.{v'} A] [HasColimitsOfSize.{w, w} A]
   {FC : A → A → Type*} {CC : A → Type w'}
   [∀ (X Y : A), FunLike (FC X Y) (CC X) (CC Y)] [ConcreteCategory.{w'} A FC]
@@ -101,3 +103,4 @@ theorem exists_map_eq_of_toPresheafFiber_eq (n : ℕ) :
 end CategoryTheory.GrothendieckTopology.Point
 
 end
+end Stacks

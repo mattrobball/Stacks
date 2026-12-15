@@ -51,7 +51,7 @@ attribute [local instance] isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
 
 section Generation
 
-variable (Y : Scheme.{u}) [IsIntegral Y] [IsLocallyNoetherian Y] [NoetherianSpace Y]
+variable (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian Y] [NoetherianSpace Y]
 
 /-- **The classes of the closed points generate the class group.** -/
 theorem closure_range_closedPointClassGroup_single :
@@ -75,7 +75,7 @@ end Generation
 section Curve
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-  [IsCurve k g] [Smooth g]
+  [AlgebraicGeometry.IsCurve k g] [Smooth g]
 
 /-- Transport of `ℓ`-divisibility along an isomorphism. -/
 theorem exists_nsmul_eq_of_addEquiv {M N : Type*} [AddCommGroup M] [AddCommGroup N]
@@ -108,11 +108,11 @@ point classes of every smooth projective curve over `k` are congruent modulo `�
 group has finite `ℓ`-torsion, then `H¹(X, 𝐆_m)` is `ℓ`-divisible when `X` is affine, has finite
 `ℓ`-torsion, and has finite quotient by `ℓ`. -/
 theorem sheafH_one_multiplicativeSheaf_of_classGroup {ℓ : ℕ} (hℓ : ℓ ≠ 0)
-    (hA : ∀ (Y : Scheme.{u}) (q : Y ⟶ Spec (.of k)) [IsCurve k q] [Smooth q] [IsProper q]
+    (hA : ∀ (Y : Scheme.{u}) (q : Y ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k q] [Smooth q] [IsProper q]
       (x y : closedPoints Y), ∃ b : curveClassGroup q,
         (QuotientAddGroup.mk (Finsupp.single x (1 : ℤ)) : curveClassGroup q) -
           QuotientAddGroup.mk (Finsupp.single y (1 : ℤ)) = ℓ • b)
-    (hB : ∀ (Y : Scheme.{u}) (q : Y ⟶ Spec (.of k)) [IsCurve k q] [Smooth q] [IsProper q],
+    (hB : ∀ (Y : Scheme.{u}) (q : Y ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k q] [Smooth q] [IsProper q],
         Finite {c : curveClassGroup q // ℓ • c = 0}) :
     (IsAffine X → ∀ c : Sheaf.H.{u + 1} (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} X) 1,
       ∃ d, ℓ • d = c) ∧
@@ -122,12 +122,12 @@ theorem sheafH_one_multiplicativeSheaf_of_classGroup {ℓ : ℕ} (hℓ : ℓ ≠
       (nsmulAddMonoidHom ℓ : Sheaf.H.{u + 1} (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} X) 1 →+
         Sheaf.H.{u + 1} (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} X) 1).range) := by
   obtain ⟨-, Y, q, j, hj, hjq, hcq, hproj, -, hsq, hfin, -⟩ :=
-    exists_smooth_isProjectiveMorphism_compactification_of_perfectField k g
-      (isRegular_of_smooth_over_field g)
+    AlgebraicGeometry.exists_smooth_isProjectiveMorphism_compactification_of_perfectField k g
+      (AlgebraicGeometry.isRegular_of_smooth_over_field g)
   have _ : IsOpenImmersion j := hj
-  have _ : IsCurve k q := hcq
+  have _ : AlgebraicGeometry.IsCurve k q := hcq
   have _ : Smooth q := hsq
-  have _ : IsProper q := isProper_of_isProjectiveMorphism q hproj
+  have _ : IsProper q := AlgebraicGeometry.isProper_of_isProjectiveMorphism q hproj
   obtain ⟨_, _, _, _⟩ :=
     isNormal_isLocallyNoetherian_noetherianSpace_quasiSeparatedSpace_of_isCurve g
   obtain ⟨_, _, _, _⟩ :=
@@ -154,16 +154,16 @@ theorem sheafH_one_multiplicativeSheaf_of_classGroup {ℓ : ℕ} (hℓ : ℓ ≠
         by_cases hz : z = genericPoint Y
         · exact ⟨genericPoint X, by
             rw [hz]
-            exact ((tfae_isDominant_of_isIntegral j).out 1 2).mp
+            exact ((AlgebraicGeometry.tfae_isDominant_of_isIntegral j).out 1 2).mp
               (isDominant_of_isOpenImmersion_of_isCurve j)⟩
         · exact hne ⟨z,
             Stacks.AlgebraicGeometry.AmpleDimensionOne.isClosed_singleton_of_ne_genericPoint
-              Y (IsCurve.topologicalKrullDim_eq_one q) hz⟩
+              Y (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one q) hz⟩
       have : IsIso j := (isIso_iff_isOpenImmersion_and_surjective j).2 ⟨hj, ⟨hsurj⟩⟩
       have : IsProper g := by
         rw [← hjq]
         infer_instance
-      exact not_isAffine_of_isCurve k g hX
+      exact AlgebraicGeometry.not_isAffine_of_isCurve k g hX
     exact AddMonoidHom.exists_nsmul_eq_of_surjective_of_forall_sub_mem φ hφ pt hgen
       (hA Y q) y (by
         rw [← AddMonoidHom.mem_ker, hker]
@@ -182,11 +182,11 @@ given the scalar extension input `h6`. It is a reduction; nothing is registered.
 theorem curveStatements_constantSheaf_of_smoothCurve_of_classGroup
     {ℓ : ℕ} (hℓk : IsUnit (ℓ : k)) (E : AddCommGrpCat.{u + 1})
     (hE : Nonempty (E ≃+ ZMod ℓ))
-    (hA : ∀ (Y : Scheme.{u}) (q : Y ⟶ Spec (.of k)) [IsCurve k q] [Smooth q] [IsProper q]
+    (hA : ∀ (Y : Scheme.{u}) (q : Y ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k q] [Smooth q] [IsProper q]
       (x y : closedPoints Y), ∃ b : curveClassGroup q,
         (QuotientAddGroup.mk (Finsupp.single x (1 : ℤ)) : curveClassGroup q) -
           QuotientAddGroup.mk (Finsupp.single y (1 : ℤ)) = ℓ • b)
-    (hB : ∀ (Y : Scheme.{u}) (q : Y ⟶ Spec (.of k)) [IsCurve k q] [Smooth q] [IsProper q],
+    (hB : ∀ (Y : Scheme.{u}) (q : Y ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k q] [Smooth q] [IsProper q],
         Finite {c : curveClassGroup q // ℓ • c = 0})
     (h6 : ∀ (k' : Type u) [Field k'] [Algebra k k'] [IsAlgClosed k']
         [HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
@@ -210,13 +210,13 @@ statements (6), (7). It is a reduction; nothing is registered. -/
 theorem curveStatementsConstantOnSmoothCurves_of_classGroup
     {ℓ : ℕ} (hℓk : IsUnit (ℓ : k)) (E : AddCommGrpCat.{u + 1})
     (hE : Nonempty (E ≃+ ZMod ℓ))
-    (hA : ∀ (Y : Scheme.{u}) (q : Y ⟶ Spec (.of k)) [IsCurve k q] [Smooth q] [IsProper q]
+    (hA : ∀ (Y : Scheme.{u}) (q : Y ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k q] [Smooth q] [IsProper q]
       (x y : closedPoints Y), ∃ b : curveClassGroup q,
         (QuotientAddGroup.mk (Finsupp.single x (1 : ℤ)) : curveClassGroup q) -
           QuotientAddGroup.mk (Finsupp.single y (1 : ℤ)) = ℓ • b)
-    (hB : ∀ (Y : Scheme.{u}) (q : Y ⟶ Spec (.of k)) [IsCurve k q] [Smooth q] [IsProper q],
+    (hB : ∀ (Y : Scheme.{u}) (q : Y ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k q] [Smooth q] [IsProper q],
         Finite {c : curveClassGroup q // ℓ • c = 0})
-    (h6 : ∀ (C : Scheme.{u}) (g : C ⟶ Spec (.of k)) [IsCurve k g] [Smooth g]
+    (h6 : ∀ (C : Scheme.{u}) (g : C ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [Smooth g]
         (k' : Type u) [Field k'] [Algebra k k'] [IsAlgClosed k']
         [HasExt.{u + 1} (Sheaf C.smallEtaleTopology AddCommGrpCat.{u + 1})]
         [HasExt.{u + 1} (Sheaf (scalarExtension k k' g).smallEtaleTopology

@@ -24,15 +24,17 @@ model of the small étale ringed site of `h_U` (Stacks 04M0, read on the models)
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleModelRingedSite_functor_isContinuous
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Equivalence
+open scoped _root_.CategoryTheory.Equivalence
 
 variable {A : Type*} [Category A] {B : Type*} [Category B] {C : Type*} [Category C]
   {JA : GrothendieckTopology A} {JB : GrothendieckTopology B} {JC : GrothendieckTopology C}
@@ -51,8 +53,9 @@ theorem isDenseSubsite_trans_functor (e₁ : A ≌ B) (e₂ : B ≌ C)
 end CategoryTheory.Equivalence
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
   (V : SmallEtaleModel B S hS F)
 
@@ -98,13 +101,13 @@ theorem chartSliceEquiv_functor_isDenseSubsite :
       (SmallEtale.topology B S hS (yoneda.obj (chartBase B S hS F V)))
       (smallEtaleModelTopology B S hS (yoneda.obj (chartBase B S hS F V))) :=
     smallEtaleModelEquivalence_inverse_isDenseSubsite B S hS _
-  have h₂ := Equivalence.isDenseSubsite_trans_functor
+  have h₂ := CategoryTheory.Equivalence.isDenseSubsite_trans_functor
     (SmallEtale.chartLocalizationEquivalence B S hS F (chartObj B S hS F V)).symm
     (smallEtaleModelEquivalence B S hS (yoneda.obj (chartBase B S hS F V))).symm
     (JA := (SmallEtale.topology B S hS F).over (chartObj B S hS F V))
     (JB := SmallEtale.topology B S hS (yoneda.obj (chartBase B S hS F V)))
     (JC := smallEtaleModelTopology B S hS (yoneda.obj (chartBase B S hS F V)))
-  exact @Equivalence.isDenseSubsite_trans_functor _ _ _ _ _ _
+  exact @CategoryTheory.Equivalence.isDenseSubsite_trans_functor _ _ _ _ _ _
     ((smallEtaleModelTopology B S hS F).over V)
     ((SmallEtale.topology B S hS F).over (chartObj B S hS F V))
     (smallEtaleModelTopology B S hS (yoneda.obj (chartBase B S hS F V))) _ _ inferInstance h₂
@@ -380,3 +383,5 @@ def chartSliceModulesIso :
     Functor.associator _ _ _
 
 end AlgebraicGeometry.Space
+end
+end Stacks

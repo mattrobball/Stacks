@@ -116,14 +116,14 @@ delta-dimension `k + 1` and the orders with the order of vanishing of `s` along 
 theorem exists_affineOpen_sheafMultiplicity_denominatorQuotients_sub_eq
     (C : ChowSituation.{u}) {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f]
     (L F : X.Modules) (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
-    [F.IsCoherent] {k : ℤ}
+    [(Root.SheafOfModules.IsCoherent F)] {k : ℤ}
     (hdim : schemeDeltaDimension C f ≤ ((k + 1 : ℤ) : EInt))
-    (_hX : HasNoEmbeddedPoints X)
-    (hF : HasNoEmbeddedAssociatedPoints F)
+    (_hX : AlgebraicGeometry.HasNoEmbeddedPoints X)
+    (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
     (hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
-    (hs : IsRegularMeromorphicSection X.sheaf L s)
-    {ξ : X} (hξ : ξ ∈ denominatorBadLocus X L s)
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s)
+    {ξ : X} (hξ : ξ ∈ AlgebraicGeometry.denominatorBadLocus X L s)
     (hδ : relativeDimension C.dimensionFunction f ξ = k) :
     ∃ (V : X.Opens) (hξV : ξ ∈ V), IsAffineOpen V ∧ ∃ a b : Γ(X, V),
       sheafMultiplicity
@@ -144,8 +144,8 @@ theorem exists_affineOpen_sheafMultiplicity_denominatorQuotients_sub_eq
   refine ⟨V, hξV, hVaff, a, b, ?_⟩
   obtain ⟨hfin, ha', hb', hdim1, hemb, hsupp, -⟩ :=
     StalkLocalSituation.lengthFormula_hypotheses C f F hdim hF hSupp
-      (denominatorBadLocus_isClosed X L s hL)
-      (denominatorBadLocus_isNowhereDense X L s hL hs) hVaff hξV hξ hδ ha hb
+      (AlgebraicGeometry.denominatorBadLocus_isClosed X L s hL)
+      (AlgebraicGeometry.denominatorBadLocus_isNowhereDense X L s hL hs) hVaff hξV hξ hδ ha hb
   have : Module.Finite (X.presheaf.stalk ξ) (F.presheaf.stalk ξ) := hfin
   have h₂ : sheafMultiplicity
         (@DenominatorStalk.denominatorSectionQuotientDecl X L F s

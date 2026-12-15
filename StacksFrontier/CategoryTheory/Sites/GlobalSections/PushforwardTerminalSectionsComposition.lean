@@ -23,9 +23,10 @@ relation between `τ` and the inverse images is assumed.
   its inverse and its forward form.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w w' w'' v u v' u' v'' u''
 
@@ -108,3 +109,4 @@ end Composition
 end MorphismOfTopoi
 
 end
+end Stacks

@@ -58,13 +58,14 @@ Stacks 0BYS on `W'` is invertible. Indeed:
 * [Stacks Project, Tag 079U](https://stacks.math.columbia.edu/tag/079U)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
@@ -72,12 +73,13 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] DiagonalOpen.isOpenImmersion DiagonalOpen.isClosedImmersion
 
 /-- Local boundedness below is invariant under isomorphism. -/
-theorem _root_.AlgebraicGeometry.RingedSpace.isLocallyBoundedBelow_of_iso
-    {Z : RingedSpace.{u, u}} {E E' : DerivedCategory (StrictlyPerfect.OXMod.{u, u} Z)} (e : E ≅ E')
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.isLocallyBoundedBelow_of_iso
+    {Z : AlgebraicGeometry.RingedSpace.{u, u}} {E E' : DerivedCategory (StrictlyPerfect.OXMod.{u, u} Z)} (e : E ≅ E')
     (hE : RingedSpace.IsLocallyBoundedBelow Z E) : RingedSpace.IsLocallyBoundedBelow Z E' := by
   intro x
   obtain ⟨U, hU, N, hN⟩ := hE x
@@ -87,7 +89,7 @@ theorem _root_.AlgebraicGeometry.RingedSpace.isLocallyBoundedBelow_of_iso
 
 section Diagonal
 
-variable {X S : Scheme.{u}} {g : X ⟶ S} (Dg : DiagonalOpen g)
+variable {X S : AlgebraicGeometry.Scheme.{u}} {g : X ⟶ S} (Dg : DiagonalOpen g)
 
 /-- The structure morphism `W ⟶ S` of the diagonal open. -/
 abbrev toBase : Dg.W ⟶ S := Dg.proj ≫ g
@@ -98,19 +100,19 @@ theorem diag_toBase : Dg.diag ≫ Dg.toBase = g := by
     Category.id_comp]
 
 /-- The projection `pr₁ : W ⟶ X` of the diagonal open is flat when `g` is flat. -/
-instance flat_proj [Flat g] : Flat Dg.proj :=
-  MorphismProperty.comp_mem @Flat _ _ inferInstance inferInstance
+instance flat_proj [AlgebraicGeometry.Flat g] : AlgebraicGeometry.Flat Dg.proj :=
+  MorphismProperty.comp_mem @AlgebraicGeometry.Flat _ _ inferInstance inferInstance
 
 /-- The projection `pr₁ : W ⟶ X` of the diagonal open is locally of finite presentation when
 `g` is. -/
-instance locallyOfFinitePresentation_proj [LocallyOfFinitePresentation g] :
-    LocallyOfFinitePresentation Dg.proj :=
-  MorphismProperty.comp_mem @LocallyOfFinitePresentation _ _ inferInstance inferInstance
+instance locallyOfFinitePresentation_proj [AlgebraicGeometry.LocallyOfFinitePresentation g] :
+    AlgebraicGeometry.LocallyOfFinitePresentation Dg.proj :=
+  MorphismProperty.comp_mem @AlgebraicGeometry.LocallyOfFinitePresentation _ _ inferInstance inferInstance
 
 /-- **`Δ : X ⟶ W` is pseudo-coherent.** Both `X` and `W` are flat and locally of finite
 presentation over `S`, hence pseudo-coherent over `S` (Stacks 0695), and a morphism between
 schemes pseudo-coherent over `S` is pseudo-coherent (Stacks 0683). -/
-theorem pseudoCoherent_diag [Flat g] [LocallyOfFinitePresentation g] :
+theorem pseudoCoherent_diag [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFinitePresentation g] :
     AlgebraicGeometry.PseudoCoherent Dg.diag := by
   have : AlgebraicGeometry.PseudoCoherent (Dg.diag ≫ Dg.toBase) := by
     rw [diag_toBase]; infer_instance
@@ -119,11 +121,11 @@ theorem pseudoCoherent_diag [Flat g] [LocallyOfFinitePresentation g] :
 /-- **`L pr₁^*K|_W` is locally bounded below** for an `S`-perfect `K`: `L pr₁^*K` is
 `X`-perfect on `X ×_S X` by Stacks 0DI5, hence locally bounded below by Stacks 0GEH, and this
 restricts to the open `W`. -/
-theorem isLocallyBoundedBelow_derivedPullbackProj [Flat g] [LocallyOfFinitePresentation g]
+theorem isLocallyBoundedBelow_derivedPullbackProj [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFinitePresentation g]
     (K : DerivedCategory X.Modules)
-    (hK : g.IsPerfectRelativeTo
+    (hK : (IsPerfectRelativeTo g
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace g.base)) K) :
+        (RingedSpace.inverseImage S.toRingedSpace g.base)) K)) :
     RingedSpace.IsLocallyBoundedBelow Dg.W.toRingedSpace (Dg.derivedPullbackProj K) := by
   have hpb : IsPullback (pullback.fst g g) (pullback.snd g g) g g := IsPullback.of_hasPullback g g
   have h1 := isPerfectRelativeTo_derivedPullback hpb K hK
@@ -135,7 +137,7 @@ theorem isLocallyBoundedBelow_derivedPullbackProj [Flat g] [LocallyOfFinitePrese
 
 end Diagonal
 
-variable {X Y S : Scheme.{u}} {g : X ⟶ S} {f : Y ⟶ X} (Dg : DiagonalOpen g) (Df : DiagonalOpen f)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} {g : X ⟶ S} {f : Y ⟶ X} (Dg : DiagonalOpen g) (Df : DiagonalOpen f)
 
 /-- `T = L(f × f)^*(L pr₁^*K|_W)` on `W'`. -/
 abbrev compTensorFactor (K : DerivedCategory X.Modules) :
@@ -143,7 +145,7 @@ abbrev compTensorFactor (K : DerivedCategory X.Modules) :
   (derivedPullback (Dg.compProd Df).toLRSHom.toShHom).obj (Dg.derivedPullbackProj K)
 
 /-- The derived tensor product on a scheme. -/
-abbrev tensorOn (Z : Scheme.{u}) :
+abbrev tensorOn (Z : AlgebraicGeometry.Scheme.{u}) :
     DerivedCategory Z.Modules ⥤ DerivedCategory Z.Modules ⥤ DerivedCategory Z.Modules :=
   Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Z.toRingedSpace.sheaf
 
@@ -168,20 +170,21 @@ def derivedPullbackProjTensorIso (M : DerivedCategory Y.Modules) (K : DerivedCat
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] DiagonalOpen.isOpenImmersion DiagonalOpen.isClosedImmersion
 
-variable {X Y S : Scheme.{u}} {g : X ⟶ S} {f : Y ⟶ X} (Dg : DiagonalOpen g) (Df : DiagonalOpen f)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} {g : X ⟶ S} {f : Y ⟶ X} (Dg : DiagonalOpen g) (Df : DiagonalOpen f)
 
 /-- **`R ℰom(𝒪_V, T) ≅ 𝒪_V[0]`.** By Stacks 0E2M along the cartesian square `V = W' ×_W X`
 (the base change map of Stacks 0E2K is invertible at the locally bounded below
 `L pr₁^*K|_W`, the closed immersion `Δ` being pseudo-coherent and `f × f` flat),
 `R ℰom(𝒪_V, T) ≅ Lm^* R ℰom(𝒪_X, L pr₁^*K|_W)`, which is `Lm^*𝒪_X[0] = 𝒪_V[0]` by `ξ`. -/
-theorem nonempty_compExactSupport_tensorFactor_iso [Flat g] [LocallyOfFinitePresentation g]
-    [Flat f] (K : DerivedCategory X.Modules)
-    (hK : g.IsPerfectRelativeTo
+theorem nonempty_compExactSupport_tensorFactor_iso [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFinitePresentation g]
+    [AlgebraicGeometry.Flat f] (K : DerivedCategory X.Modules)
+    (hK : (IsPerfectRelativeTo g
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace g.base)) K)
+        (RingedSpace.inverseImage S.toRingedSpace g.base)) K))
     (ξ : Dg.diagonalObject ⟶ Dg.derivedPullbackProj K) (hξ : IsIso (Dg.diagonalAction K ξ)) :
     Nonempty ((Dg.compQuotient Df).derivedSheafHomExactSupport.obj (Dg.compTensorFactor Df K) ≅
       structureSingle Df.W) := by
@@ -203,11 +206,11 @@ theorem nonempty_compExactSupport_tensorFactor_iso [Flat g] [LocallyOfFinitePres
 diagonal of Stacks 0BYS at `(L pr₁^*M|_{W'}, T, δ_*𝒪_V)` on `W'`:
 `R ℰom(𝒪_V, L pr₁^*(M ⊗ᴸ Lf^*K)|_{W'}) ≅ L pr₁^*M|_V`. The map of Stacks 0E2N identifies the
 left-hand side with `R ℰom(𝒪_V, T) ⊗ᴸ Lδ^*(L pr₁^*M|_{W'})`, and `R ℰom(𝒪_V, T) = 𝒪_V[0]`. -/
-theorem nonempty_compExactSupport_iso_of_isIso_diagonal [Flat g] [LocallyOfFinitePresentation g]
-    [Flat f] (M : DerivedCategory Y.Modules) (K : DerivedCategory X.Modules)
-    (hK : g.IsPerfectRelativeTo
+theorem nonempty_compExactSupport_iso_of_isIso_diagonal [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFinitePresentation g]
+    [AlgebraicGeometry.Flat f] (M : DerivedCategory Y.Modules) (K : DerivedCategory X.Modules)
+    (hK : (IsPerfectRelativeTo g
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace g.base)) K)
+        (RingedSpace.inverseImage S.toRingedSpace g.base)) K))
     (ξ : Dg.diagonalObject ⟶ Dg.derivedPullbackProj K) (hξ : IsIso (Dg.diagonalAction K ξ))
     (hdiag : IsIso ((Stacks.Duality.TensorHomTorAmplitude.ambientRingedSite
       (Dg.compQuotient Df)).derivedTensorHomDiagonal ((Dg.comp Df).derivedPullbackProj M)
@@ -235,7 +238,7 @@ theorem nonempty_compExactSupport_iso_of_isIso_diagonal [Flat g] [LocallyOfFinit
 
 /-- **The diagonal of Stacks 0BYS is invertible after replacing the source of the internal Hom
 by an isomorphic object**, by its naturality in that variable. -/
-theorem _root_.AlgebraicGeometry.RingedSite.isIso_derivedTensorHomDiagonal_of_iso_hom
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_derivedTensorHomDiagonal_of_iso_hom
     (Z : RingedSite.{u, u, u})
     (A B : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)))
     {C C' : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))}
@@ -248,7 +251,7 @@ theorem _root_.AlgebraicGeometry.RingedSite.isIso_derivedTensorHomDiagonal_of_is
 
 /-- **`L(f × f)^*Δ_*𝒪_X ≅ δ_*𝒪_V`**, flat base change (Stacks 0E23) along the cartesian square
 `V = W' ×_W X`, and `Lm^*𝒪_X = 𝒪_V`. -/
-def compPushforwardStructureSheafIso [Flat f] :
+def compPushforwardStructureSheafIso [AlgebraicGeometry.Flat f] :
     (derivedPullback (Dg.compProd Df).toLRSHom.toShHom).obj
         (Stacks.Duality.TensorHomTorAmplitude.pushforwardDerivedStructureSheaf Dg.diagQuotient) ≅
       Stacks.Duality.TensorHomTorAmplitude.pushforwardDerivedStructureSheaf
@@ -264,3 +267,4 @@ def compPushforwardStructureSheafIso [Flat f] :
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 end
+end Stacks

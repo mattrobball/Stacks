@@ -47,6 +47,7 @@ examples.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits TopologicalSpace
 
 universe u
@@ -60,12 +61,13 @@ theorem Module.flat_mvPowerSeries_mvPolynomial (σ : Type*) [Finite σ] (R : Typ
   Module.Flat.of_linearEquiv (MvPowerSeries.toAdicCompletionAlgEquiv σ R).toLinearEquiv
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
 /-- The basic open `D(xᵢ)` of the `i`-th coordinate on the affine plane `Spec k[x, y]`. -/
 noncomputable abbrev affinePlaneBasicOpen (i : Fin 2) :
-    (Spec (CommRingCat.of (MvPolynomial (Fin 2) k))).Opens :=
+    (AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Fin 2) k))).Opens :=
   PrimeSpectrum.basicOpen (MvPolynomial.X i)
 
 /-- The ideal of the origin of the affine plane is maximal: it is the kernel of the surjection
@@ -79,7 +81,7 @@ private theorem isMaximal_affineOrigin : (affineOrigin k 2).asIdeal.IsMaximal :=
 contains both variables, hence contains every polynomial with zero constant coefficient, hence
 equals the maximal ideal of the origin. -/
 private theorem eq_affineOrigin_of_notMem_basicOpen
-    (x : Spec (CommRingCat.of (MvPolynomial (Fin 2) k)))
+    (x : AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Fin 2) k)))
     (h : ∀ i, x ∉ affinePlaneBasicOpen k i) :
     x = affineOrigin k 2 := by
   have hX : ∀ i : Fin 2, (MvPolynomial.X i : MvPolynomial (Fin 2) k) ∈ x.asIdeal :=
@@ -103,15 +105,15 @@ private theorem eq_affineOrigin_of_notMem_basicOpen
 /-- The arrows of the fpqc coverings of the affine plane in the source: the two standard open
 immersions `D(x) ⟶ 𝐀²_k` and `D(y) ⟶ 𝐀²_k`, together with a third morphism `g`. -/
 noncomputable def affinePlaneArrows
-    (g : Σ Y : Scheme.{u}, Y ⟶ Spec (CommRingCat.of (MvPolynomial (Fin 2) k))) :
-    Fin 3 → Σ Y : Scheme.{u}, Y ⟶ Spec (CommRingCat.of (MvPolynomial (Fin 2) k)) :=
+    (g : Σ Y : AlgebraicGeometry.Scheme.{u}, Y ⟶ AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Fin 2) k))) :
+    Fin 3 → Σ Y : AlgebraicGeometry.Scheme.{u}, Y ⟶ AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Fin 2) k)) :=
   ![⟨_, (affinePlaneBasicOpen k 0).ι⟩, ⟨_, (affinePlaneBasicOpen k 1).ι⟩, g]
 
 /-- The three-member family `{D(x) ⟶ 𝐀²_k, D(y) ⟶ 𝐀²_k, g}` on the affine plane, where the
 first two morphisms are the standard open immersions and the third is a parameter. -/
 noncomputable def affinePlaneCover
-    (g : Σ Y : Scheme.{u}, Y ⟶ Spec (CommRingCat.of (MvPolynomial (Fin 2) k))) :
-    PreZeroHypercover.{0} (Spec (CommRingCat.of (MvPolynomial (Fin 2) k))) where
+    (g : Σ Y : AlgebraicGeometry.Scheme.{u}, Y ⟶ AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Fin 2) k))) :
+    PreZeroHypercover.{0} (AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Fin 2) k))) where
   I₀ := Fin 3
   X i := (affinePlaneArrows k g i).1
   f i := (affinePlaneArrows k g i).2
@@ -120,26 +122,26 @@ noncomputable def affinePlaneCover
 `D(x) ⟶ 𝐀²_k` and `D(y) ⟶ 𝐀²_k` a flat quasi-compact morphism whose image contains the origin
 produces an fpqc covering of the affine plane. -/
 theorem presieve₀_affinePlaneCover_mem_fpqcPrecoverage
-    (g : Σ Y : Scheme.{u}, Y ⟶ Spec (CommRingCat.of (MvPolynomial (Fin 2) k)))
-    (hflat : Flat g.2) (hqc : QuasiCompact g.2)
+    (g : Σ Y : AlgebraicGeometry.Scheme.{u}, Y ⟶ AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Fin 2) k)))
+    (hflat : AlgebraicGeometry.Flat g.2) (hqc : AlgebraicGeometry.QuasiCompact g.2)
     (hg : affineOrigin k 2 ∈ Set.range g.2.base) :
     (affinePlaneCover k g).presieve₀ ∈
-      Scheme.fpqcPrecoverage (Spec (CommRingCat.of (MvPolynomial (Fin 2) k))) := by
-  have _ : IsAffine (affinePlaneBasicOpen k 0).toScheme := IsAffineOpen.Spec_basicOpen _
-  have _ : IsAffine (affinePlaneBasicOpen k 1).toScheme := IsAffineOpen.Spec_basicOpen _
-  have hflat' : ∀ i : Fin 3, Flat (affinePlaneArrows k g i).2 := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage (AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Fin 2) k))) := by
+  have _ : AlgebraicGeometry.IsAffine (affinePlaneBasicOpen k 0).toScheme := AlgebraicGeometry.IsAffineOpen.Spec_basicOpen _
+  have _ : AlgebraicGeometry.IsAffine (affinePlaneBasicOpen k 1).toScheme := AlgebraicGeometry.IsAffineOpen.Spec_basicOpen _
+  have hflat' : ∀ i : Fin 3, AlgebraicGeometry.Flat (affinePlaneArrows k g i).2 := by
     intro i
     fin_cases i
-    · exact inferInstanceAs (Flat (affinePlaneBasicOpen k 0).ι)
-    · exact inferInstanceAs (Flat (affinePlaneBasicOpen k 1).ι)
+    · exact inferInstanceAs (AlgebraicGeometry.Flat (affinePlaneBasicOpen k 0).ι)
+    · exact inferInstanceAs (AlgebraicGeometry.Flat (affinePlaneBasicOpen k 1).ι)
     · exact hflat
-  have hqc' : ∀ i : Fin 3, QuasiCompact (affinePlaneArrows k g i).2 := by
+  have hqc' : ∀ i : Fin 3, AlgebraicGeometry.QuasiCompact (affinePlaneArrows k g i).2 := by
     intro i
     fin_cases i
-    · exact inferInstanceAs (QuasiCompact (affinePlaneBasicOpen k 0).ι)
-    · exact inferInstanceAs (QuasiCompact (affinePlaneBasicOpen k 1).ι)
+    · exact inferInstanceAs (AlgebraicGeometry.QuasiCompact (affinePlaneBasicOpen k 0).ι)
+    · exact inferInstanceAs (AlgebraicGeometry.QuasiCompact (affinePlaneBasicOpen k 1).ι)
     · exact hqc
-  have hsurj : ∀ x : Spec (CommRingCat.of (MvPolynomial (Fin 2) k)),
+  have hsurj : ∀ x : AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Fin 2) k)),
       ∃ i : Fin 3, x ∈ Set.range (affinePlaneArrows k g i).2 := by
     intro x
     by_contra! hx
@@ -147,32 +149,32 @@ theorem presieve₀_affinePlaneCover_mem_fpqcPrecoverage
       hx i.castSucc (by
         fin_cases i
         · change x ∈ Set.range (affinePlaneBasicOpen k 0).ι
-          rwa [Scheme.Opens.range_ι]
+          rwa [AlgebraicGeometry.Scheme.Opens.range_ι]
         · change x ∈ Set.range (affinePlaneBasicOpen k 1).ι
-          rwa [Scheme.Opens.range_ι])
+          rwa [AlgebraicGeometry.Scheme.Opens.range_ι])
     exact hx 2 (by
       change x ∈ Set.range g.2.base
       rw [eq_affineOrigin_of_notMem_basicOpen k x hi]
       exact hg)
   refine ⟨?_, ?_⟩
-  · rw [Scheme.presieve₀_mem_qcPrecoverage_iff]
+  · rw [AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff]
     refine ⟨fun {U} hU ↦ ?_⟩
     have _ : Finite (affinePlaneCover k g).I₀ := inferInstanceAs (Finite (Fin 3))
-    have _ : ∀ i, QuasiCompact ((affinePlaneCover k g).f i) := hqc'
+    have _ : ∀ i, AlgebraicGeometry.QuasiCompact ((affinePlaneCover k g).f i) := hqc'
     exact IsCompactOpenCovered.of_finite_of_isSpectralMap
-      (fun i ↦ Scheme.Hom.isSpectralMap _) (fun x _ ↦ hsurj x) U.is_open' hU.isCompact
-  · exact (Scheme.ofArrows_mem_precoverage_iff (P := @Flat)).2 ⟨hsurj, hflat'⟩
+      (fun i ↦ AlgebraicGeometry.Scheme.Hom.isSpectralMap _) (fun x _ ↦ hsurj x) U.is_open' hU.isCompact
+  · exact (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Flat)).2 ⟨hsurj, hflat'⟩
 
 /-- **Stacks Project, Tag 03NY.** The family `{D(x) ⟶ 𝐀²_k, D(y) ⟶ 𝐀²_k,
 Spec k[[x, y]] ⟶ 𝐀²_k}` is an fpqc covering of the affine plane. -/
 @[stacks 03NY "power_series_covering"]
 theorem presieve₀_affinePlanePowerSeriesCover_mem_fpqcPrecoverage :
-    (affinePlaneCover k ⟨Spec (CommRingCat.of (MvPowerSeries (Fin 2) k)),
-        Spec.map (CommRingCat.ofHom
+    (affinePlaneCover k ⟨AlgebraicGeometry.Spec (CommRingCat.of (MvPowerSeries (Fin 2) k)),
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap (MvPolynomial (Fin 2) k) (MvPowerSeries (Fin 2) k)))⟩).presieve₀ ∈
-      Scheme.fpqcPrecoverage (Spec (CommRingCat.of (MvPolynomial (Fin 2) k))) := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage (AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Fin 2) k))) := by
   refine presieve₀_affinePlaneCover_mem_fpqcPrecoverage k _ ?_ inferInstance ?_
-  · exact Flat.SpecMap_iff.mpr
+  · exact AlgebraicGeometry.Flat.SpecMap_iff.mpr
       (RingHom.flat_algebraMap_iff.mpr (Module.flat_mvPowerSeries_mvPolynomial (Fin 2) k))
   · refine ⟨⟨RingHom.ker (MvPowerSeries.constantCoeff (σ := Fin 2) (R := k)),
       RingHom.ker_isPrime _⟩, ?_⟩
@@ -190,14 +192,15 @@ Spec 𝒪_{𝐀²_k, 0} ⟶ 𝐀²_k}` is an fpqc covering of the affine plane. 
 @[stacks 03NY "local_ring_covering"]
 theorem presieve₀_affinePlaneLocalRingCover_mem_fpqcPrecoverage :
     (affinePlaneCover k
-        ⟨Spec ((Spec (CommRingCat.of (MvPolynomial (Fin 2) k))).presheaf.stalk
+        ⟨AlgebraicGeometry.Spec ((AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Fin 2) k))).presheaf.stalk
             (affineOrigin k 2)),
-          (Spec (CommRingCat.of (MvPolynomial (Fin 2) k))).fromSpecStalk
+          (AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Fin 2) k))).fromSpecStalk
             (affineOrigin k 2)⟩).presieve₀ ∈
-      Scheme.fpqcPrecoverage (Spec (CommRingCat.of (MvPolynomial (Fin 2) k))) := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage (AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Fin 2) k))) := by
   refine presieve₀_affinePlaneCover_mem_fpqcPrecoverage k _ (flat_fromSpecStalk _ _)
     inferInstance ?_
-  rw [Scheme.range_fromSpecStalk]
+  rw [AlgebraicGeometry.Scheme.range_fromSpecStalk]
   exact specializes_rfl
 
 end AlgebraicGeometry
+end Stacks

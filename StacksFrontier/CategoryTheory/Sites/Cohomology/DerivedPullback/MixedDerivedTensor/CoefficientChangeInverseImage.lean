@@ -64,8 +64,8 @@ sheaf itself.** The underlying continuous functor of a coefficient change is the
 the site, and the inverse image along the identity functor is the identity functor. -/
 def invRingIso (γ : O ⟶ O') :
     StacksPullbackFactorization.invRing
-        (RingedToposSiteHom.coefficientChange.{u, u, u} J γ) ≅ O :=
-  (Functor.sheafPullbackIdIso CommRingCat.{u} J).app O
+        (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J γ) ≅ O :=
+  (CategoryTheory.Functor.sheafPullbackIdIso CommRingCat.{u} J).app O
 
 /-- **The structure map of the geometric half of the factorization of a coefficient change is
 the inverse of `invRingIso`.** That map is the unit of the inverse-image/direct-image adjunction
@@ -73,7 +73,7 @@ at `O`, and the unit of the identity adjunction is the identity, so the two are 
 uniqueness of left adjoints. -/
 theorem auxHomG_fSharp (γ : O ⟶ O') :
     (StacksPullbackFactorization.auxHomG
-        (RingedToposSiteHom.coefficientChange.{u, u, u} J γ)).fSharp = (invRingIso γ).inv :=
+        (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J γ)).fSharp = (invRingIso γ).inv :=
   (Iso.comp_hom_eq_id (invRingIso γ)).1
     (Adjunction.unit_leftAdjointUniq_hom_app
       ((𝟭 C).sheafAdjunctionContinuous CommRingCat.{u} J J) Adjunction.id O)
@@ -83,7 +83,7 @@ is the coefficient change itself**, read through `invRingIso`: it is the adjoint
 unit of the adjunction at `O` is `(invRingIso γ).inv`. -/
 theorem invRingIso_inv_comp_auxHomH_fSharp (γ : O ⟶ O') :
     (invRingIso γ).inv ≫ (StacksPullbackFactorization.auxHomH
-        (RingedToposSiteHom.coefficientChange.{u, u, u} J γ)).fSharp = γ := by
+        (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J γ)).fSharp = γ := by
   rw [← auxHomG_fSharp γ]
   exact (Adjunction.homEquiv_unit _ _ _ _).symm.trans (Equiv.apply_symm_apply _ _)
 
@@ -95,7 +95,7 @@ variable [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
 consumes: the structure sheaf of the auxiliary topos of a coefficient change is `O`. -/
 def invRingIsoRing (γ : O ⟶ O') :
     (Stacks.SheafOfModules.Tensor.ringSheaf (StacksPullbackFactorization.auxTopos
-        (RingedToposSiteHom.coefficientChange.{u, u, u} J γ)).O) ≅
+        (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J γ)).O) ≅
       (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.Cohomology.ringedTopos J O).O) :=
   (sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).mapIso (invRingIso γ)
 
@@ -105,7 +105,7 @@ change itself**, read through `invRingIsoRing`. This is
 objectwise because forgetting commutativity commutes with the direct image on the nose. -/
 theorem invRingIsoRing_inv_comp_structureMapOfInvRing (γ : O ⟶ O') :
     (invRingIsoRing γ).inv ≫ Stacks.Cohomology.MixedDerivedTensor.structureMapOfInvRing
-        (RingedToposSiteHom.coefficientChange.{u, u, u} J γ) =
+        (AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} J γ) =
       (sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).map γ :=
   Sheaf.hom_ext <| NatTrans.ext <| funext fun U => congrArg (fun (t : O ⟶ _) =>
     (forget₂ CommRingCat.{u} RingCat.{u}).map (t.hom.app U)) (invRingIso_inv_comp_auxHomH_fSharp γ)

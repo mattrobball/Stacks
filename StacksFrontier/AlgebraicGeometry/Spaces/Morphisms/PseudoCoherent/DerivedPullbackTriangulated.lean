@@ -33,21 +33,23 @@ topoi.
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
   (isIso_derivedPullbackComparison_app_isKFlat)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The abelian structure of the modules on the small étale site of an algebraic space, with its
 universes given.  It is the instance that instance search finds on its own; naming it lets it be
@@ -75,20 +77,20 @@ instance isTriangulated_smallEtaleDerivedModulePullback {X Y : AlgebraicSpaces B
       (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)) (ComplexShape.up ℤ)) :=
     Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.IsKFlat
       (Y := smallEtaleRingedTopos B S hS Y)
-  have : (LeftDerivedByResolutions.inclusionLocalizerMorphism W P).HasLeftResolutions :=
+  have : (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism W P).HasLeftResolutions :=
     fun M => by
       obtain ⟨K, hK, s, hs⟩ :=
         Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.hasResolutions_isKFlat
           (Y := smallEtaleRingedTopos B S hS Y) M
       exact ⟨{ X₁ := ⟨K, hK⟩, w := s, hw := hs }⟩
-  have := LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism W P
-  have := LeftDerivedByResolutions.hasRightCalculusOfFractions_inverseImage_ι W P
+  have := CategoryTheory.LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism W P
+  have := CategoryTheory.LeftDerivedByResolutions.hasRightCalculusOfFractions_inverseImage_ι W P
   have : (P.ι ⋙ DerivedCategory.Qh).IsLocalization (W.inverseImage P.ι) :=
     LocalizerMorphism.IsLocalizedEquivalence.isLocalization
-      (LeftDerivedByResolutions.inclusionLocalizerMorphism W P) DerivedCategory.Qh
+      (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism W P) DerivedCategory.Qh
   have := Localization.essSurj_mapArrow_of_hasRightCalculusOfFractions
     (P.ι ⋙ DerivedCategory.Qh) (W.inverseImage P.ι)
-  have := Functor.IsLeftDerivedFunctor.natTrans_commShift
+  have := CategoryTheory.Functor.IsLeftDerivedFunctor.natTrans_commShift
     (smallEtaleDerivedModulePullback B S hS f) (smallEtaleDerivedModulePullbackComparison B S hS f)
     (smallEtaleModuleQuasiIso B S hS Y) ℤ
   apply Functor.isTriangulated_of_rightExtension (smallEtaleDerivedModulePullback B S hS f)
@@ -124,3 +126,4 @@ instance preservesZeroMorphisms_smallEtaleDerivedModulePullback {X Y : Algebraic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

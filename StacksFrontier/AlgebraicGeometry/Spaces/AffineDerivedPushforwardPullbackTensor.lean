@@ -31,22 +31,24 @@ law of `⊗^L`.  For affine `f` the source is `E ⊗^L f_*𝒪_X`, by Stacks 073
 * [Stacks Project, Tag 07A4](https://stacks.math.columbia.edu/tag/07A4)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward)
 open scoped CategoryTheory.Prod
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- The structure sheaf of an algebraic space, placed in degree `0` of its derived category. -/
 abbrev structureDerived (X : AlgebraicSpaces B S hS) :
@@ -126,8 +128,8 @@ theorem isIso_derivedPushforwardStructureTensorMap_of_iso (f : X ⟶ Y)
     (smallEtaleDerivedTensorProduct B S hS X).isEquivalence_tensor_obj_of_iso q
       (L.mapIso e ≪≫ Stacks.Cohomology.DerivedPullbackOfToposHom.derivedPullbackSingleUnitIso
         (smallEtaleRingedToposHom B S hS f) q)
-  have := isEquivalence_curry_uncurry_obj (smallEtaleDerivedTensor B S hS Y) E
-  have := isEquivalence_curry_uncurry_obj (smallEtaleDerivedTensor B S hS X) (L.obj E)
+  have := CategoryTheory.isEquivalence_curry_uncurry_obj (smallEtaleDerivedTensor B S hS Y) E
+  have := CategoryTheory.isEquivalence_curry_uncurry_obj (smallEtaleDerivedTensor B S hS X) (L.obj E)
   have := Stacks.ProjectionFormula.isIso_adjunctionTensorMapSnd_of_isEquivalence
     (smallEtaleDerivedModuleAdjunction B S hS f)
     (Functor.uncurry.obj (smallEtaleDerivedTensor B S hS Y))
@@ -145,3 +147,4 @@ theorem isIso_derivedPushforwardStructureTensorMap_of_iso (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

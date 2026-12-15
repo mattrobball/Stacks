@@ -57,7 +57,7 @@ theorem isIso_comp_of_affineOpens (sq : IsPullback g' f' f g) [QuasiCompact f]
       ∀ hle : V' ≤ g ⁻¹ᵁ V, ∀ U : X.Opens, IsAffineOpen U → U ≤ f ⁻¹ᵁ V →
         repGood% f f' g' V.ι V'.ι (g.resLE V V' hle) K K' φ U) :
     IsIso (derivedBaseChangeMap g'.toLRSHom.toShHom f'.toLRSHom.toShHom f.toLRSHom.toShHom
-        g.toLRSHom.toShHom (comp_toShHom_of_comm sq.w) K ≫
+        g.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm sq.w) K ≫
       (derivedPushforward f'.toLRSHom.toShHom).map φ) := by
   refine isIso_comp_of_affineCharts sq K K' φ fun V V' hV hV' hle => ?_
   have : IsAffine V.toScheme := hV

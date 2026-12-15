@@ -106,11 +106,12 @@ No tag is claimed here: none of these declarations states [stacks 0E2D].
 * [Stacks Project, Tag 0A70](https://stacks.math.columbia.edu/tag/0A70)
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CochainComplex.DerivedExtensionScalars
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -300,7 +301,7 @@ def enrichedDiagonalHomIso (M : DerivedCategory (ModuleCat.{u} A))
     (ModuleCat.restrictScalars.{u}
       (Algebra.TensorProduct.lmul' R : A ⊗[R] A →ₐ[R] A).toRingHom).mapDerivedCategory
     (derivedHom.{u, u, u} (Algebra.TensorProduct.lmul' R : A ⊗[R] A →ₐ[R] A).toRingHom)
-    (_root_.Dualizing.derivedHomAdjunction.{u, u, u}
+    (derivedHomAdjunction.{u, u, u}
       (Algebra.TensorProduct.lmul' R : A ⊗[R] A →ₐ[R] A).toRingHom)
     M (diagonalProjectionNatIso R A M) Y
 
@@ -401,3 +402,4 @@ end
 end Dualizing
 
 end
+end Stacks

@@ -34,31 +34,34 @@ changing each factor gives a second proof of 05SN, not carried out here.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 variable {C : Type*} [Category* C] {I : Type*} [Category* I]
 
 namespace FilteredObject
+open scoped _root_.CategoryTheory.FilteredObject
 
-open Filtration
+open _root_.CategoryTheory.Filtration
 
 section Abelian
 
-variable [Abelian C] {A B D : FilteredObject C I} (f : B ⟶ A) (g : D ⟶ A)
+variable [CategoryTheory.Abelian C] {A B D : CategoryTheory.FilteredObject C I} (f : B ⟶ A) (g : D ⟶ A)
 
 /-- If `f` is an epimorphism on the step `i`, then so is its base change
 `pullback.snd f g : B ×_A D ⟶ D`. -/
-theorem epi_natTrans_app_pullback_snd (i : I) [Epi (f.natTrans.app i)] :
-    Epi ((pullback.snd f g).natTrans.app i) :=
-  Abelian.epi_snd_of_isLimit _ _ (isPullback_natTrans_app f g i).isLimit
+theorem epi_natTrans_app_pullback_snd (i : I) [CategoryTheory.Epi (f.natTrans.app i)] :
+    CategoryTheory.Epi ((pullback.snd f g).natTrans.app i) :=
+  CategoryTheory.Abelian.epi_snd_of_isLimit _ _ (isPullback_natTrans_app f g i).isLimit
 
 /-- If `g` is an epimorphism on the step `i`, then so is its base change
 `pullback.fst f g : B ×_A D ⟶ B`. -/
-theorem epi_natTrans_app_pullback_fst (i : I) [Epi (g.natTrans.app i)] :
-    Epi ((pullback.fst f g).natTrans.app i) :=
-  Abelian.epi_fst_of_isLimit _ _ (isPullback_natTrans_app f g i).isLimit
+theorem epi_natTrans_app_pullback_fst (i : I) [CategoryTheory.Epi (g.natTrans.app i)] :
+    CategoryTheory.Epi ((pullback.fst f g).natTrans.app i) :=
+  CategoryTheory.Abelian.epi_fst_of_isLimit _ _ (isPullback_natTrans_app f g i).isLimit
 
 /-- Stacks 05SN: if `f : B ⟶ A` is strict, so is its base change `f' : B ×_A D ⟶ D` along any
 `g : D ⟶ A`. -/
@@ -67,10 +70,10 @@ instance isStrict_pullback_snd [IsStrict f] : IsStrict (pullback.snd f g) := by
   refine (isStrict_iff_imageSubobject_natTrans_app_eq _).2 fun i => ?_
   -- `f'(F^i(B ×_A D)) = g_i⁻¹(f_i(F^iB))`, the fibre product being computed level-wise
   have hi : imageSubobject ((pullback.snd f g).natTrans.app i) =
-      (Subobject.pullback (g.natTrans.app i)).obj (imageSubobject (f.natTrans.app i)) :=
-    (isPullback_natTrans_app f g i).imageSubobject_snd
-  rw [hi, (isStrict_iff_imageSubobject_natTrans_app_eq f).1 ‹_› i, ← Subobject.pullback_comp,
-    g.comm i, Subobject.pullback_comp, (isPullback_hom f g).imageSubobject_snd]
+      (CategoryTheory.Subobject.pullback (g.natTrans.app i)).obj (imageSubobject (f.natTrans.app i)) :=
+    (IsPullback.imageSubobject_snd (isPullback_natTrans_app f g i))
+  rw [hi, (isStrict_iff_imageSubobject_natTrans_app_eq f).1 ‹_› i, ← CategoryTheory.Subobject.pullback_comp,
+    g.comm i, CategoryTheory.Subobject.pullback_comp, (IsPullback.imageSubobject_snd (isPullback_hom f g))]
 
 /-- Stacks 05SN, symmetrically: if `g : D ⟶ A` is strict, so is its base change
 `g' : B ×_A D ⟶ B` along any `f : B ⟶ A`. -/
@@ -84,3 +87,4 @@ end Abelian
 end FilteredObject
 
 end CategoryTheory
+end Stacks

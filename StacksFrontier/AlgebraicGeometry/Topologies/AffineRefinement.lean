@@ -52,13 +52,15 @@ combinatorial equivalence cannot identify two indices carrying different source-
 pairs, and therefore descends to an injection out of the deduplicated index type.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Deduplicating a family -/
 
@@ -118,7 +120,7 @@ is combinatorially equivalent to. -/
 theorem deduplicateFamily_card_le
     {C : Type*} [Category C] {T : C}
     {E F : PreZeroHypercover T}
-    (h : PreZeroHypercover.CombinatoriallyEquivalent E F) :
+    (h : CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent E F) :
     Cardinal.mk (deduplicateFamily E).I₀ ≤ Cardinal.mk F.I₀ := by
   obtain ⟨α, hX, hf⟩ := h.1
   let rep (p : (deduplicateFamily E).I₀) : E.I₀ := Classical.choose p.property
@@ -138,27 +140,28 @@ theorem deduplicateFamily_card_le
 /-- An étale covering of an affine scheme is refined, through open immersions, by a finite
 covering by affine schemes. -/
 theorem finite_affine_refinement_etaleCover
-    {T : Scheme.{u}} [IsAffine T]
-    (U : Scheme.Cover Scheme.etalePrecoverage T) :
-    ∃ (V : Scheme.AffineCover @Etale T) (f : V.cover ⟶ U),
-      Finite V.I₀ ∧ ∀ i, IsOpenImmersion (f.h₀ i) := by
-  have : Scheme.JointlySurjective Scheme.etalePrecoverage := by
+    {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    (U : AlgebraicGeometry.Scheme.Cover AlgebraicGeometry.Scheme.etalePrecoverage T) :
+    ∃ (V : AlgebraicGeometry.Scheme.AffineCover @AlgebraicGeometry.Etale T) (f : V.cover ⟶ U),
+      Finite V.I₀ ∧ ∀ i, AlgebraicGeometry.IsOpenImmersion (f.h₀ i) := by
+  have : AlgebraicGeometry.Scheme.JointlySurjective AlgebraicGeometry.Scheme.etalePrecoverage := by
     constructor
     intro Y R hR x
-    change R ∈ Scheme.jointlySurjectivePrecoverage Y ∧ _ at hR
-    rw [Scheme.jointlySurjectivePrecoverage,
+    change R ∈ AlgebraicGeometry.Scheme.jointlySurjectivePrecoverage Y ∧ _ at hR
+    rw [AlgebraicGeometry.Scheme.jointlySurjectivePrecoverage,
       Presieve.mem_comap_jointlySurjectivePrecoverage_iff] at hR
     exact hR.1 x
-  have : MorphismProperty.RespectsLeft @Etale @IsOpenImmersion := by
+  have : MorphismProperty.RespectsLeft @AlgebraicGeometry.Etale @AlgebraicGeometry.IsOpenImmersion := by
     constructor
     intro A C D i hi f hf
-    exact Etale.etale_comp (f := i) (g := f)
-  have : QuasiCompactCover U.toPreZeroHypercover := by
-    refine QuasiCompactCover.of_isOpenMap (𝒰 := U) fun i => ?_
-    have : Etale (U.f i) := U.map_prop i
+    exact AlgebraicGeometry.Etale.etale_comp (f := i) (g := f)
+  have : AlgebraicGeometry.QuasiCompactCover U.toPreZeroHypercover := by
+    refine AlgebraicGeometry.QuasiCompactCover.of_isOpenMap (𝒰 := U) fun i => ?_
+    have : AlgebraicGeometry.Etale (U.f i) := U.map_prop i
     exact (U.f i).isOpenMap
-  exact QuasiCompactCover.exists_hom U
+  exact AlgebraicGeometry.QuasiCompactCover.exists_hom U
 
 end AlgebraicGeometry
 
 end
+end Stacks

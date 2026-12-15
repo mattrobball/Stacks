@@ -74,17 +74,19 @@ here, because the pullback functors of a presheaf of categories compose strictly
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat
 
 universe u
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FiniteFreeAlgebra.groupoid
 
-variable (𝒞 : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 𝒞.Contains S) (d : ℕ) [NeZero d]
+variable (𝒞 : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : 𝒞.Contains S) (d : ℕ) [NeZero d]
 
 /-! ### The presheaf in groupoids over the big fppf site over `S` -/
 
@@ -120,7 +122,7 @@ theorem contains_cover (T : BigFppfOver 𝒞 S hS)
   have hlf : Stacks.Morphisms.IsFiniteLocallyFree
       (cover ((BigFppfOver.toScheme 𝒞 S hS).obj T) m).hom :=
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ d
-  have hfin : IsFinite (cover ((BigFppfOver.toScheme 𝒞 S hS).obj T) m).hom :=
+  have hfin : AlgebraicGeometry.IsFinite (cover ((BigFppfOver.toScheme 𝒞 S hS).obj T) m).hom :=
     Stacks.Morphisms.IsFiniteLocallyFree.isFinite _
   exact Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
     (cover ((BigFppfOver.toScheme 𝒞 S hS).obj T) m).hom T.left.property
@@ -166,9 +168,9 @@ theorem isPullback_of_isPullback_toScheme {P Q R W : BigFppfOver 𝒞 S hS} {a :
 /-- The naturality of the canonical morphism to the spectrum of the global sections, in the form
 that a morphism of covers consumes: the compatibility of `f` with the map it induces on global
 sections. -/
-theorem toSpecΓ_appTop_naturality {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    X.toSpecΓ ≫ Spec.map (ofHom f.appTop.hom) = f ≫ Y.toSpecΓ :=
-  (Scheme.toSpecΓ_naturality f).symm
+theorem toSpecΓ_appTop_naturality {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
+    X.toSpecΓ ≫ AlgebraicGeometry.Spec.map (ofHom f.appTop.hom) = f ≫ Y.toSpecΓ :=
+  (AlgebraicGeometry.Scheme.toSpecΓ_naturality f).symm
 
 /-- The morphism of covers attached to a morphism `f` of the big fppf site over `S` and an
 isomorphism of a structure over the source with the extension of scalars of a structure over the
@@ -258,14 +260,14 @@ projections read off the base component,
 and it preserves strongly cartesian morphisms, since `ℋ_d` is fibred in groupoids and in such a
 category every morphism lying over a base morphism is strongly cartesian. -/
 theorem isFibredOneMorphism_specFiniteCover :
-    (CategoryTheory.presheafOfGroupoids (ffaSitePresheaf 𝒞 S hS d)).p.IsFibredOneMorphism
+    (CategoryTheory.Functor.IsFibredOneMorphism (CategoryTheory.presheafOfGroupoids (ffaSitePresheaf 𝒞 S hS d)).p
       (AlgebraicGeometry.Stack.finiteCoverProjection (B := 𝒞) (S := S) (hS := hS) (d := d))
-      (specFiniteCover 𝒞 S hS d) where
+      (specFiniteCover 𝒞 S hS d)) where
   comp_eq := rfl
   map_isStronglyCartesian := by
     intro R T f a b φ h
     have := h
-    have hlift := Functor.isHomLift_map_of_comp_eq
+    have hlift := CategoryTheory.Functor.isHomLift_map_of_comp_eq
       (show specFiniteCover 𝒞 S hS d ⋙
         AlgebraicGeometry.Stack.finiteCoverProjection (B := 𝒞) (S := S) (hS := hS) (d := d) =
           (CategoryTheory.presheafOfGroupoids (ffaSitePresheaf 𝒞 S hS d)).p from rfl) f φ
@@ -275,3 +277,4 @@ theorem isFibredOneMorphism_specFiniteCover :
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

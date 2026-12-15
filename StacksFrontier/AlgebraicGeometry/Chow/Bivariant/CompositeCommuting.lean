@@ -116,7 +116,7 @@ it sends a point to the same triple of points of `V`, `Y` and `M`, read in the o
 `V` and `M` live over `Z` and `Y` lives over `X`, and `Y ×_X M` is a scheme over `Z` through its
 projection to `M`, while `V ×_Z M` is a scheme over `X` through `V ⟶ Z ⟶ X`. -/
 def mixedCommuteComparisonHom {M : Scheme.{u}} (τ : M ⟶ Z) :
-    pullback v (pullback.snd g (τ ≫ f) ≫ τ) ⟶ pullback g (pullback.fst v τ ≫ (v ≫ f)) :=
+    Limits.pullback v (pullback.snd g (τ ≫ f) ≫ τ) ⟶ Limits.pullback g (pullback.fst v τ ≫ (v ≫ f)) :=
   pullback.lift
     (pullback.snd v (pullback.snd g (τ ≫ f) ≫ τ) ≫ pullback.fst g (τ ≫ f))
     (pullback.lift (pullback.fst v (pullback.snd g (τ ≫ f) ≫ τ))
@@ -151,7 +151,7 @@ theorem mixedCommuteComparisonHom_snd_snd {M : Scheme.{u}} (τ : M ⟶ Z) :
 /-- The canonical morphism `Y ×_X (V ×_Z M) ⟶ V ×_Z (Y ×_X M)`, inverse to
 `Stacks.Chow.mixedCommuteComparisonHom`. -/
 def mixedCommuteComparisonInv {M : Scheme.{u}} (τ : M ⟶ Z) :
-    pullback g (pullback.fst v τ ≫ (v ≫ f)) ⟶ pullback v (pullback.snd g (τ ≫ f) ≫ τ) :=
+    Limits.pullback g (pullback.fst v τ ≫ (v ≫ f)) ⟶ Limits.pullback v (pullback.snd g (τ ≫ f) ≫ τ) :=
   pullback.lift
     (pullback.snd g (pullback.fst v τ ≫ (v ≫ f)) ≫ pullback.fst v τ)
     (pullback.lift (pullback.fst g (pullback.fst v τ ≫ (v ≫ f)))
@@ -187,14 +187,14 @@ theorem mixedCommuteComparisonInv_snd_snd {M : Scheme.{u}} (τ : M ⟶ Z) :
 @[simp]
 theorem mixedCommuteComparisonHom_comp_inv {M : Scheme.{u}} (τ : M ⟶ Z) :
     mixedCommuteComparisonHom g f v τ ≫ mixedCommuteComparisonInv g f v τ =
-      𝟙 (pullback v (pullback.snd g (τ ≫ f) ≫ τ)) := by
+      𝟙 (Limits.pullback v (pullback.snd g (τ ≫ f) ≫ τ)) := by
   refine pullback.hom_ext ?_ (pullback.hom_ext ?_ ?_) <;> simp
 
 /-- The two mixed comparison morphisms are mutually inverse, in the other order. -/
 @[simp]
 theorem mixedCommuteComparisonInv_comp_hom {M : Scheme.{u}} (τ : M ⟶ Z) :
     mixedCommuteComparisonInv g f v τ ≫ mixedCommuteComparisonHom g f v τ =
-      𝟙 (pullback g (pullback.fst v τ ≫ (v ≫ f))) := by
+      𝟙 (Limits.pullback g (pullback.fst v τ ≫ (v ≫ f))) := by
   refine pullback.hom_ext ?_ (pullback.hom_ext ?_ ?_) <;> simp
 
 /-- The mixed comparison morphism is an isomorphism. -/
@@ -248,8 +248,8 @@ theorem pullbackFst_comp_comp_structureMorphism_eq (C : ChowSituation.{u})
 operation of the restriction lands, with `Y ×_X (V ×_Z M)`, where the iterated cap operation of
 `c` itself lands. -/
 abbrev mixedTargetHom {X Y Z V M : Scheme.{u}} (g : Y ⟶ X) (f : Z ⟶ X) (v : V ⟶ Z) (τ : M ⟶ Z) :
-    pullback (pullback.snd g f) (pullback.fst v τ ≫ v) ⟶
-      pullback g (pullback.fst v τ ≫ (v ≫ f)) :=
+    Limits.pullback (pullback.snd g f) (pullback.fst v τ ≫ v) ⟶
+      Limits.pullback g (pullback.fst v τ ≫ (v ≫ f)) :=
   (pullbackLeftPullbackSndIso g f (pullback.fst v τ ≫ v)).hom ≫
     (pullback.congrHom (rfl : g = g) (Category.assoc (pullback.fst v τ) v f)).hom
 

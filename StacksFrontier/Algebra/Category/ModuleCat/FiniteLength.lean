@@ -35,6 +35,7 @@ lengths; a statement about the index therefore carries no finiteness hypothesis 
 is only informative where both lengths are finite.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -42,6 +43,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {A : Type u} [CommRing A]
 
@@ -108,3 +110,4 @@ end Square
 end ModuleCat
 
 end
+end Stacks

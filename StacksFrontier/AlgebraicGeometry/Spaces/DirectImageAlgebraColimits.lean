@@ -52,19 +52,21 @@ it is in the statement over `𝒪_X`.
 * [Stacks Project, Tag 08AI](https://stacks.math.columbia.edu/tag/08AI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₂ u₂ u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {K : Type u₂} [Category.{v₂} K] [HasColimitsOfShape K AddCommGrpCat.{u}]
   [∀ R : CommRingCat.{u}, HasColimitsOfShape K (ModuleCat.{u} R)]
-  [∀ W : Scheme.{u}, HasColimitsOfShape K W.Modules]
+  [∀ W : AlgebraicGeometry.Scheme.{u}, HasColimitsOfShape K W.Modules]
 
 /-- **The direct image over `𝒜 = f_*𝒪_Y` along an affine morphism of algebraic spaces with
 representable target preserves colimits of quasi-coherent modules.**
@@ -76,7 +78,7 @@ map of Stacks 03G8 and by nothing else
 preserves colimits and reflects isomorphisms, hence reflects the colimits it preserves. -/
 theorem preservesColimit_moduleDirectImage_of_schemeTarget (V : BigFppfOver B S hS)
     {Y : AlgebraicSpaces B S hS} (f : Y ⟶ schemeSpace V) (hf : IsAffineHom B S hS f.hom)
-    {D : K ⥤ Modules.{u, u} B S hS Y.obj Y.property} (hD : ∀ k, (D.obj k).IsQuasicoherentOnSite)
+    {D : K ⥤ Modules.{u, u} B S hS Y.obj Y.property} (hD : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (D.obj k)))
     [HasColimitsOfShape K
       (SheafOfModules.{u} (structureRingSheafDirectImage B S hS f))]
     [PreservesColimitsOfShape K
@@ -95,3 +97,4 @@ theorem preservesColimit_moduleDirectImage_of_schemeTarget (V : BigFppfOver B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

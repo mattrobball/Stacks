@@ -55,13 +55,15 @@ the reindexing `n ↦ n + 1` of the direct sum of sections, absorbed by `SheafOf
 * [Stacks Project, Tag 0FSH](https://stacks.math.columbia.edu/tag/0FSH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DirectSum
+open _root_.CategoryTheory _root_.DirectSum
 
 universe t a v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -171,7 +173,7 @@ theorem totalSectionsMap_act
 homomorphism of graded modules over the section algebra `A(U)`. -/
 def sectionGradedHom
     (φ : GradedModule.ofDifferentialGraded M ⟶ GradedModule.ofDifferentialGraded N) (U : Cᵒᵖ) :
-    _root_.DifferentialGradedModule.GradedHom (M.sectionModule U) (N.sectionModule U) where
+    Stacks.DifferentialGradedModule.GradedHom (M.sectionModule U) (N.sectionModule U) where
   toFun := uliftIntLinear (totalSectionsMap U (gradedComponents φ))
   map_smul x s := totalSectionsMap_act φ U x s
   map_grading := by
@@ -207,7 +209,7 @@ graded `A`-modules to an admissible short exact sequence of differential graded
 `A(U)`-modules.** The retraction of `f` and the section of `g`, homomorphisms of graded modules,
 are read on sections, and the splitting identities hold coordinatewise. -/
 theorem IsAdmissibleShortExact.sectionMap (h : IsAdmissibleShortExact f g) (U : Cᵒᵖ) :
-    _root_.DifferentialGradedModule.IsAdmissibleShortExact
+    Stacks.DifferentialGradedModule.IsAdmissibleShortExact
       (DifferentialGradedModule.sectionMap f U) (DifferentialGradedModule.sectionMap g U) := by
   obtain ⟨Sp⟩ := h
   have hfr : ∀ x : K.totalSections U,
@@ -281,7 +283,7 @@ differential of the shift of a differential graded module. -/
 theorem nonempty_sectionModule_shifted_iso (K : DifferentialGradedModule.{t, a, a} A)
     (s : ShiftPackage K) (U : Cᵒᵖ) :
     Nonempty (s.shifted.sectionModule U ≅
-      _root_.DifferentialGradedModule.shift (K.sectionModule U) 1) := by
+      Stacks.DifferentialGradedModule.shift (K.sectionModule U) 1) := by
   rcases s with ⟨⟨c, μ, h_assoc, h_one, h_leib⟩, hc, ha⟩
   dsimp only at hc ha ⊢
   subst hc
@@ -313,8 +315,8 @@ theorem nonempty_sectionModule_shifted_iso (K : DifferentialGradedModule.{t, a, 
     DirectSum.addHom_ext fun m p ↦ by
       rw [AddMonoidHom.comp_apply, he', he]
       exact of_heq (sub_add_cancel m 1) (heq_castHom K.complex.X _ U p)
-  let φ : _root_.DifferentialGradedModule.Hom (Sh.sectionModule U)
-      (_root_.DifferentialGradedModule.shift (K.sectionModule U) 1) :=
+  let φ : Stacks.DifferentialGradedModule.Hom (Sh.sectionModule U)
+      (Stacks.DifferentialGradedModule.shift (K.sectionModule U) 1) :=
     { toFun := uliftIntLinear e
       map_smul := by
         intro x b
@@ -352,7 +354,7 @@ theorem nonempty_sectionModule_shifted_iso (K : DifferentialGradedModule.{t, a, 
             rw [sectionD_of, he, he, sectionD_of, ← map_zsmul]
             exact congrArg (DirectSum.of (K.sectionsPiece U) (n + 1 + 1))
               (units_smul_val_app_apply ((1 : ℤ).negOnePow) (K.complex.d (n + 1) (n + 1 + 1)) U p) }
-  exact ⟨_root_.DifferentialGradedModule.Hom.isoOfBijective φ
+  exact ⟨Stacks.DifferentialGradedModule.Hom.isoOfBijective φ
     ⟨Function.LeftInverse.injective hee', Function.RightInverse.surjective he'e⟩⟩
 
 end Shift
@@ -362,3 +364,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

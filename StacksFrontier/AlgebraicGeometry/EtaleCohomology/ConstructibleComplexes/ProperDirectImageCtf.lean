@@ -46,15 +46,15 @@ universe u
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
   etaleModules_ab5OfSize
 
 /-- Sheafification of presheaves of modules on the small étale site of Tag 021B at the coefficient
 universe `u + 1`, for a ring in `Type`. -/
-theorem smallEtale_hasSheafify_moduleCat_of_type (B : BigEtaleSite.{u}) (T : B.Scheme) (A : Type)
-    [Ring A] : HasSheafify (SmallEtale.topology B T.obj T.property) (ModuleCat.{u + 1} A) :=
-  SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B T A
+theorem smallEtale_hasSheafify_moduleCat_of_type (B : AlgebraicGeometry.BigEtaleSite.{u}) (T : B.Scheme) (A : Type)
+    [Ring A] : HasSheafify (AlgebraicGeometry.SmallEtale.topology B T.obj T.property) (ModuleCat.{u + 1} A) :=
+  AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B T A
 
 attribute [local instance high] smallEtale_hasSheafify_moduleCat_of_type
 
@@ -95,7 +95,7 @@ fibres of `j_U ≫ h` have dimension at most one, `Λ` a finite ring, `C ∈ D_c
 concentrated in degrees `[a, b]` and `I` a resolution of `j_{U!} C` by injectives. If the
 cohomology sheaves of `h_* I` are constructible (Tag 0GL0), then `h_* I ∈ D_ctf(Y, Λ)`; its
 cohomology lies in degrees `[a, b + 2]`. -/
-theorem isCtf_directImage_extensionByZero_of_isConstructible_of_bounded (B : BigEtaleSite.{u})
+theorem isCtf_directImage_extensionByZero_of_isConstructible_of_bounded (B : AlgebraicGeometry.BigEtaleSite.{u})
     [Finite Λ] (X Y U : B.Scheme) [CompactSpace Y.obj] [QuasiSeparatedSpace Y.obj]
     (h : X.obj ⟶ Y.obj) [IsProper h] (jU : U.obj ⟶ X.obj) [IsOpenImmersion jU] [QuasiCompact jU]
     (hfib : ∀ y : Y.obj, topologicalKrullDim ((jU ≫ h).fiber y) ≤ 1)
@@ -104,7 +104,7 @@ theorem isCtf_directImage_extensionByZero_of_isConstructible_of_bounded (B : Big
     (I : CochainComplex.Plus (EtaleModules.{u, 0} Λ X.obj))
     (φ : (etaleModuleExtensionByZero.{u, 0} Λ jU).mapCochainComplexPlus.obj ⟨C, ⟨a, inferInstance⟩⟩
       ⟶ I) [QuasiIso φ.hom] (hI : ∀ n, Injective (I.obj.X n))
-    (hc : ∀ i : ℤ, IsConstructibleModuleSheaf B Y Λ ((etaleModulesToSmallEtale B Y Λ).obj
+    (hc : ∀ i : ℤ, AlgebraicGeometry.IsConstructibleModuleSheaf B Y Λ ((etaleModulesToSmallEtale B Y Λ).obj
       ((DerivedCategory.homologyFunctor (EtaleModules.{u, 0} Λ Y.obj) i).obj
         (DerivedCategory.Q.obj ((etaleModuleDirectImage.{u, 0} Λ h).mapCochainComplexPlus.obj
           I).obj)))) :
@@ -119,14 +119,14 @@ theorem isCtf_directImage_extensionByZero_of_isConstructible_of_bounded (B : Big
   -- vanishing of a cohomology sheaf from the vanishing of its stalks
   have hzero : ∀ i : ℤ, (∀ y : Y.obj, IsZero ((DerivedCategory.homologyFunctor
       (ModuleCat.{u + 1} Λ) i).obj ((derivedEtaleModuleStalk.{u, 0} B Y Λ
-        (GeometricPoint.ofPoint Y.obj y)).obj K))) →
+        (AlgebraicGeometry.GeometricPoint.ofPoint Y.obj y)).obj K))) →
       IsZero ((DerivedCategory.homologyFunctor (EtaleModules.{u, 0} Λ Y.obj) i).obj K) :=
     fun i hy => isZero_of_forall_isZero_etaleModuleStalk_ofPoint Λ _ fun y =>
-      (hy y).of_iso (((etaleModuleStalk.{u, 0} B Y Λ
-        (GeometricPoint.ofPoint Y.obj y)).mapDerivedCategoryHomologyIso i).app K).symm
+      (hy y).of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModuleStalk.{u, 0} B Y Λ
+        (AlgebraicGeometry.GeometricPoint.ofPoint Y.obj y)) i)).app K).symm
   have (Z : B.Scheme) : EnoughInjectives (EtaleModules.{u, 0} Λ Z.obj) :=
     etaleModules_enoughInjectives.{u, 0} Λ Z.obj
-  have (y : Y.obj) : IsAlgClosed (GeometricPoint.ofPoint Y.obj y).residueField :=
+  have (y : Y.obj) : IsAlgClosed (AlgebraicGeometry.GeometricPoint.ofPoint Y.obj y).residueField :=
     inferInstanceAs (IsAlgClosed (AlgebraicClosure (Y.obj.residueField y)))
   refine isCtf_of_isPerfect_derivedEtaleModuleStalk B Y Λ K hc a (b + 2) ?_ ?_ ?_
   · intro i hi
@@ -154,7 +154,7 @@ quasi-separated, `j_U : U ⟶ X` a quasi-compact open immersion with `U` quasi-c
 quasi-separated such that the fibres of `j_U ≫ h` have dimension at most one, `Λ` a finite ring,
 `K₀ ∈ D_ctf(U, Λ)` bounded below and `J` a resolution of `j_{U!} K₀` by injectives. If the
 cohomology sheaves of `h_* J` are constructible (Tag 0GL0), then `h_* J ∈ D_ctf(Y, Λ)`. -/
-theorem isCtf_directImage_extensionByZero_of_isConstructible (B : BigEtaleSite.{u}) [Finite Λ]
+theorem isCtf_directImage_extensionByZero_of_isConstructible (B : AlgebraicGeometry.BigEtaleSite.{u}) [Finite Λ]
     (X Y U : B.Scheme) [CompactSpace Y.obj] [QuasiSeparatedSpace Y.obj] [CompactSpace U.obj]
     [QuasiSeparatedSpace U.obj] (h : X.obj ⟶ Y.obj) [IsProper h] (jU : U.obj ⟶ X.obj)
     [IsOpenImmersion jU] [QuasiCompact jU]
@@ -164,7 +164,7 @@ theorem isCtf_directImage_extensionByZero_of_isConstructible (B : BigEtaleSite.{
     (J : CochainComplex.Plus (EtaleModules.{u, 0} Λ X.obj))
     (ψ : (etaleModuleExtensionByZero.{u, 0} Λ jU).mapCochainComplexPlus.obj K₀ ⟶ J)
     [QuasiIso ψ.hom] (hJ : ∀ n, Injective (J.obj.X n))
-    (hc : ∀ i : ℤ, IsConstructibleModuleSheaf B Y Λ ((etaleModulesToSmallEtale B Y Λ).obj
+    (hc : ∀ i : ℤ, AlgebraicGeometry.IsConstructibleModuleSheaf B Y Λ ((etaleModulesToSmallEtale B Y Λ).obj
       ((DerivedCategory.homologyFunctor (EtaleModules.{u, 0} Λ Y.obj) i).obj
         (DerivedCategory.Q.obj ((etaleModuleDirectImage.{u, 0} Λ h).mapCochainComplexPlus.obj
           J).obj)))) :
@@ -186,8 +186,8 @@ theorem isCtf_directImage_extensionByZero_of_isConstructible (B : BigEtaleSite.{
   obtain ⟨eJI⟩ :=
     nonempty_directImage_iso_of_extensionByZero_iso Λ h jU K₀ Cb e₀.symm J ψ hJ I φ hI
   have : HasLimitsOfSize.{u, u} (ModuleCat.{u + 1} Λ) := ModuleCat.hasLimitsOfSize.{u, u, u + 1, 0}
-  let P₀ := isConstructibleModuleSheafProperty.{u, u + 1, 0} B Y Λ
-  have : P₀.IsWeakSerreClass := isWeakSerreClass_isConstructibleModuleSheafProperty B Y Λ
+  let P₀ := AlgebraicGeometry.isConstructibleModuleSheafProperty.{u, u + 1, 0} B Y Λ
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass P₀) := AlgebraicGeometry.isWeakSerreClass_isConstructibleModuleSheafProperty B Y Λ
   exact (isCtf_directImage_extensionByZero_of_isConstructible_of_bounded Λ B X Y U h jU hfib C a b
     (hK₀.of_iso B U Λ e₀.symm) I φ hI (fun i => P₀.prop_of_iso
       ((etaleModulesToSmallEtale B Y Λ).mapIso ((DerivedCategory.homologyFunctor _ i).mapIso eJI))

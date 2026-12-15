@@ -4,16 +4,17 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.RelativeProjInvertibleSpac
 
 /-! # probe -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 open Stacks.AlgebraicGeometry.RelativeProjInvertibleMorphism
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 open Stacks.AmpleProjectiveImmersion (tensorPowerModule)
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 universe u m
 
@@ -119,3 +120,4 @@ theorem pullback_map_pullbackAdjointPsi_comp_chartTheta
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

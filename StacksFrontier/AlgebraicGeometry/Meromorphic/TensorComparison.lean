@@ -54,13 +54,15 @@ applies with no transport.
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- The sheaf `K_X` of total quotient rings, read as a sheaf of `𝒪_X`-modules by restriction of
 scalars along `𝒪_X ⟶ K_X`. This is the module that `K_X(-)` tensors by.
@@ -75,7 +77,7 @@ def totalQuotientSheafAsModule :
   (SheafOfModules.restrictScalars (toTotalQuotientRingSheaf X)).obj
     (SheafOfModules.unit
       (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-        X.totalQuotientSheaf))
+        (Scheme.totalQuotientSheaf X)))
 
 /-- The sheaf of meromorphic sections of `L`, read as a sheaf of `𝒪_X`-modules, is the
 sheafified tensor product `K_X ⊗_{𝒪_X} L`. -/
@@ -89,7 +91,7 @@ def meromorphicSectionSheafAsModuleIso
             ((Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
               X.sheaf).property)⟩).obj ((totalQuotientSheafAsModule X)))).obj L :=
   (Stacks.Sheaves.ChangeOfRings.changeOfRingsCompRestrictScalarsIso
-    (Opens.grothendieckTopology X) X.toTotalQuotientSheaf).app L
+    (Opens.grothendieckTopology X) (Scheme.toTotalQuotientSheaf X)).app L
 
 /-- The sheaf of meromorphic sections of `L` is `L ⊗_{𝒪_X} K_X`, the form in which the source
 states it. -/
@@ -128,3 +130,4 @@ theorem isEquivalence_tensorLeftFunctor_of_isInvertible
       L).mp hL
 
 end AlgebraicGeometry
+end Stacks

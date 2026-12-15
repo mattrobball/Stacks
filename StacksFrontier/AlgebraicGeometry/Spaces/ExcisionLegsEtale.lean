@@ -45,15 +45,17 @@ an input — which for a separated étale morphism is Stacks 0418 applied to Sta
 * [Stacks Project, Tag 0BGY](https://stacks.math.columbia.edu/tag/0BGY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A separated étale morphism of algebraic spaces is representable and étale.**
 
@@ -66,15 +68,15 @@ theorem presheafEtale_hom_of_isEtale_isSeparated
     (hV : IsAlgebraicSpace B S hS V) (hW : IsAlgebraicSpace B S hS W) (f : V ⟶ W)
     (hf : IsEtale B S hS f) (hsep : IsSeparated B S hS f) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f :=
   (holdsOnEveryEtaleChart_iff_relative B S hS
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       AlgebraicGeometry.etale_isEtaleLocalOnSourceAndTarget hV hW f
       (relativelyRepresentable_of_isLocallyQuasiFinite_isSeparated B S hS f hV hW
         (isLocallyQuasiFinite_of_isEtale B S hS hW hf) hsep)).mp
     (holdsOnEveryEtaleChart_of_isEtale_hom B S hS
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) (fun _ hg => hg) hW hf)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (fun _ hg => hg) hW hf)
 
 variable {V W : AlgebraicSpaces B S hS}
 
@@ -86,11 +88,11 @@ theorem presheafEtale_preimage_openComplement_ι (T : Subfunctor W.obj)
     (hT : IsClosedSubspace B S hS T)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : X ⟶ W.obj) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
       (((openComplement B S hS T).preimage g).ι) :=
   presheaf_of_isPullback B S hS
-    (Subfunctor.isPullback_fromPreimage (openComplement B S hS T) g)
+    (CategoryTheory.Subfunctor.isPullback_fromPreimage (openComplement B S hS T) g)
     (presheaf_etale_of_isOpenImmersion B S hS
       (isOpenSubspace_openComplement B S hS W.property T hT).2)
 
@@ -102,7 +104,7 @@ theorem presheafEtale_excisionBaseMap (f : V ⟶ W) (hf : IsEtale B S hS f.hom)
     (hT : IsClosedSubspace B S hS T)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : X ⟶ W.obj) (b : Bool) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (excisionBaseMap B S hS f T g b) := by
   cases b with
   | false =>
@@ -113,3 +115,4 @@ theorem presheafEtale_excisionBaseMap (f : V ⟶ W) (hf : IsEtale B S hS f.hom)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

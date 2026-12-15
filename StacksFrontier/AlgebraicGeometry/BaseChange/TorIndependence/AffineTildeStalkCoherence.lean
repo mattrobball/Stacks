@@ -42,13 +42,14 @@ functors on `D(A)`.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open CochainComplex.DerivedExtensionScalars
 open StacksDraft.DerivedExtensionScalarsComp
 open RingTheory.TorIndependence
@@ -186,6 +187,7 @@ public theorem chase {O₀ O₁ O₂ O₃ O₄ B₁ B₂ C₁ C₂ C₃ D₁ D�
 end StacksDraft.AffineTildeStalkChase
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- **The transport along an equality of ring homomorphisms is a transport of objects.** At a
 module, `ModuleCat.extendScalarsFunctorCongr` is the `eqToHom` of the equality of the two
@@ -233,6 +235,7 @@ public theorem derivedExtensionScalarsCompIso_app_eqToHom_comp_comparison
 end StacksDraft.DerivedExtensionScalarsComp
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.ModuleSkyscraper
 
@@ -243,40 +246,40 @@ followed by the comparison of derived with degreewise extension of scalars along
 the degreewise factorization of `tilde.functor A`, then that of the stalk functor, then
 `AlgebraicGeometry.tildeModulesStalkIso` applied degreewise. -/
 public theorem derivedTildeStalkIso_inv_app_comp_comparison (A : CommRingCat.{u})
-    (y : (Spec A).carrier) (P : CochainComplex (ModuleCat.{u} A) ℤ) :
+    (y : (AlgebraicGeometry.Spec A).carrier) (P : CochainComplex (ModuleCat.{u} A) ℤ) :
     (derivedTildeStalkIso A y).inv.app (DerivedCategory.Q.obj P) ≫
         (totalDerivedExtensionScalars.{u, u, u} (specGermRingHom A y)).comparison.app P =
-      (derivedStalkFunctor y).map ((tilde.functor A).mapDerivedCategoryFactors.hom.app P) ≫
-        (modulesStalkFunctor (Spec A) y).mapDerivedCategoryFactors.hom.app
-          (((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
+      (derivedStalkFunctor y).map ((AlgebraicGeometry.tilde.functor A).mapDerivedCategoryFactors.hom.app P) ≫
+        (modulesStalkFunctor (AlgebraicGeometry.Spec A) y).mapDerivedCategoryFactors.hom.app
+          (((AlgebraicGeometry.tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
         DerivedCategory.Q.map ((NatTrans.mapHomologicalComplex (tildeModulesStalkIso A y).hom
           (ComplexShape.up ℤ)).app P) :=
   StacksDraft.AffineTildeStalkChase.split_cancel _ _ _ _ _ _ _ _ _
-    (Stacks.DerivedFunctor.mapDerivedCategoryCompIso_hom_app_Q (tilde.functor A)
-      (modulesStalkFunctor (Spec A) y) P)
+    (Stacks.DerivedFunctor.mapDerivedCategoryCompIso_hom_app_Q (AlgebraicGeometry.tilde.functor A)
+      (modulesStalkFunctor (AlgebraicGeometry.Spec A) y) P)
     (StacksDraft.AffineTildeStalkChase.inv_comp_eq_comp_inv
       ((totalDerivedExtensionScalarsIsoMapDerivedCategory (specGermRingHom A y)
-        (tilde.functor A ⋙ modulesStalkFunctor (Spec A) y)
+        (AlgebraicGeometry.tilde.functor A ⋙ modulesStalkFunctor (AlgebraicGeometry.Spec A) y)
         (tildeModulesStalkIso A y)).app (DerivedCategory.Q.obj P)) _ _
       ((mapHomologicalComplexIsoOfExtendScalars (specGermRingHom A y)
-        (tilde.functor A ⋙ modulesStalkFunctor (Spec A) y) (tildeModulesStalkIso A y)).app P)
+        (AlgebraicGeometry.tilde.functor A ⋙ modulesStalkFunctor (AlgebraicGeometry.Spec A) y) (tildeModulesStalkIso A y)).app P)
       (totalDerivedExtensionScalarsIsoMapDerivedCategory_app_comp_factors (specGermRingHom A y)
-        (tilde.functor A ⋙ modulesStalkFunctor (Spec A) y) (tildeModulesStalkIso A y) P))
-    ((tilde.functor A ⋙
-      modulesStalkFunctor (Spec A) y).mapDerivedCategoryFactors.inv_hom_id_app P)
+        (AlgebraicGeometry.tilde.functor A ⋙ modulesStalkFunctor (AlgebraicGeometry.Spec A) y) (tildeModulesStalkIso A y) P))
+    ((AlgebraicGeometry.tilde.functor A ⋙
+      modulesStalkFunctor (AlgebraicGeometry.Spec A) y).mapDerivedCategoryFactors.inv_hom_id_app P)
     rfl
 
 /-! ### The affine pullback comparison, with its factors spelled out -/
 
-variable {A A' : CommRingCat.{u}} (c : A ⟶ A') (y : (Spec A').carrier)
+variable {A A' : CommRingCat.{u}} (c : A ⟶ A') (y : (AlgebraicGeometry.Spec A').carrier)
 
 /-- **The two presentations of the comparison from derived to degreewise pullback agree.** The
 component of `Stacks.DerivedPullback.derivedPullbackComplexComparison` is
 `AlgebraicGeometry.pullbackComparisonOnComplex`. -/
-public theorem derivedPullbackComplexComparison_app (P : CochainComplex (Spec A).Modules ℤ) :
+public theorem derivedPullbackComplexComparison_app (P : CochainComplex (AlgebraicGeometry.Spec A).Modules ℤ) :
     (Stacks.DerivedPullback.derivedPullbackComplexComparison
-        (Spec.map c).toLRSHom.toShHom).app P =
-      pullbackComparisonOnComplex (Spec.map c) P :=
+        (AlgebraicGeometry.Spec.map c).toLRSHom.toShHom).app P =
+      pullbackComparisonOnComplex (AlgebraicGeometry.Spec.map c) P :=
   StacksDraft.AffineTildeStalkChase.comp_id_comp3 _ _ _ _
 
 /-- **The affine pullback comparison, with its three comparisons spelled out.** This is
@@ -288,15 +291,15 @@ comparisons and the degreewise affine-pullback isomorphism
 `AlgebraicGeometry.tildePullbackComplexIso`. -/
 public theorem affinePullbackComparison_fac_app (P : CochainComplex (ModuleCat.{u} A) ℤ) :
     (affinePullbackComparison A A' c).hom.app (DerivedCategory.Q.obj P) ≫
-        (tilde.functor A').mapDerivedCategory.map
+        (AlgebraicGeometry.tilde.functor A').mapDerivedCategory.map
           ((totalDerivedExtensionScalars.{u, u, u} c.hom).comparison.app P) ≫
-        (tilde.functor A').mapDerivedCategoryFactors.hom.app
+        (AlgebraicGeometry.tilde.functor A').mapDerivedCategoryFactors.hom.app
           (((ModuleCat.extendScalars.{u, u, u} c.hom).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj P) =
-      (Stacks.Duality.derivedPullback (Spec.map c)).map
-          ((tilde.functor A).mapDerivedCategoryFactors.hom.app P) ≫
-        pullbackComparisonOnComplex (Spec.map c)
-          (((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
+      (Stacks.Duality.derivedPullback (AlgebraicGeometry.Spec.map c)).map
+          ((AlgebraicGeometry.tilde.functor A).mapDerivedCategoryFactors.hom.app P) ≫
+        pullbackComparisonOnComplex (AlgebraicGeometry.Spec.map c)
+          (((AlgebraicGeometry.tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
         DerivedCategory.Q.map ((tildePullbackComplexIso A A' c).hom.app P) :=
   StacksDraft.AffineTildeStalkChase.comp_eq_comp3_of_eq _ _ _
     (StacksDraft.AffineTildeStalkChase.id_comp_id_comp2 _ _)
@@ -313,22 +316,22 @@ germ of `Spec c` of `AlgebraicGeometry.tildeModulesStalkIso` at `A` and
 `AlgebraicGeometry.pullbackStalkIso` move to the other side as their inverses, and the merge of
 the two extensions of scalars along `A ⟶ A' ⟶ 𝒪_{Spec A',y}` moves across as its inverse. -/
 public theorem affineTildeStalkCompatibility_inv (M : ModuleCat.{u} A) :
-    (modulesStalkFunctor (Spec A') y).map ((pullbackTildeIso A A' c).hom.app M) ≫
+    (modulesStalkFunctor (AlgebraicGeometry.Spec A') y).map ((pullbackTildeIso A A' c).hom.app M) ≫
         (tildeModulesStalkIso A' y).hom.app ((ModuleCat.extendScalars.{u, u, u} c.hom).obj M) ≫
         (ModuleCat.extendScalarsComp.{u, u} c.hom (specGermRingHom A' y)).inv.app M =
-      (pullbackStalkIso (Spec.map c) y).inv.app ((tilde.functor A).obj M) ≫
-        (ModuleCat.extendScalars.{u, u, u} ((Spec.map c).stalkMap y).hom).map
-          ((tildeModulesStalkIso A ((Spec.map c).base y)).hom.app M) ≫
-        (ModuleCat.extendScalarsComp.{u, u} (specGermRingHom A ((Spec.map c).base y))
-          ((Spec.map c).stalkMap y).hom).inv.app M ≫
+      (pullbackStalkIso (AlgebraicGeometry.Spec.map c) y).inv.app ((AlgebraicGeometry.tilde.functor A).obj M) ≫
+        (ModuleCat.extendScalars.{u, u, u} ((AlgebraicGeometry.Spec.map c).stalkMap y).hom).map
+          ((tildeModulesStalkIso A ((AlgebraicGeometry.Spec.map c).base y)).hom.app M) ≫
+        (ModuleCat.extendScalarsComp.{u, u} (specGermRingHom A ((AlgebraicGeometry.Spec.map c).base y))
+          ((AlgebraicGeometry.Spec.map c).stalkMap y).hom).inv.app M ≫
         eqToHom (congrArg (fun ψ => (ModuleCat.extendScalars.{u, u, u} ψ).obj M)
           (specGermRingHom_stalkMap c y)) := by
   have h := affineTildeStalkCompatibility c y M
   rw [ModuleCat.extendScalarsFunctorCongr_hom_app_eq_eqToHom] at h
   exact StacksDraft.AffineTildeStalkChase.comp4_eq_comp3_inv
-    (((ModuleCat.extendScalars.{u, u, u} ((Spec.map c).stalkMap y).hom).mapIso
-      ((tildeModulesStalkIso A ((Spec.map c).base y)).app M)).symm)
-    ((pullbackStalkIso (Spec.map c) y).app ((tilde.functor A).obj M)) _ _ _ _
+    (((ModuleCat.extendScalars.{u, u, u} ((AlgebraicGeometry.Spec.map c).stalkMap y).hom).mapIso
+      ((tildeModulesStalkIso A ((AlgebraicGeometry.Spec.map c).base y)).app M)).symm)
+    ((pullbackStalkIso (AlgebraicGeometry.Spec.map c) y).app ((AlgebraicGeometry.tilde.functor A).obj M)) _ _ _ _
     ((ModuleCat.extendScalarsComp.{u, u} c.hom (specGermRingHom A' y)).app M) h
 
 /-- `AlgebraicGeometry.affineTildeStalkCompatibility_inv` applied degreewise, with
@@ -336,7 +339,7 @@ public theorem affineTildeStalkCompatibility_inv (M : ModuleCat.{u} A) :
 composites. -/
 public theorem affineTildeStalkCompatibility_mapHomologicalComplex
     (P : CochainComplex (ModuleCat.{u} A) ℤ) :
-    ((modulesStalkFunctor (Spec A') y).mapHomologicalComplex (ComplexShape.up ℤ)).map
+    ((modulesStalkFunctor (AlgebraicGeometry.Spec A') y).mapHomologicalComplex (ComplexShape.up ℤ)).map
           ((tildePullbackComplexIso A A' c).hom.app P) ≫
         (NatTrans.mapHomologicalComplex (tildeModulesStalkIso A' y).hom
             (ComplexShape.up ℤ)).app
@@ -345,16 +348,16 @@ public theorem affineTildeStalkCompatibility_mapHomologicalComplex
         (Functor.mapHomologicalComplexCompIso
           (ModuleCat.extendScalarsComp.{u, u} c.hom (specGermRingHom A' y)).symm
           (ComplexShape.up ℤ)).hom.app P =
-      (NatIso.mapHomologicalComplex (pullbackStalkIso (Spec.map c) y).symm
+      (NatIso.mapHomologicalComplex (pullbackStalkIso (AlgebraicGeometry.Spec.map c) y).symm
             (ComplexShape.up ℤ)).hom.app
-          (((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
-        ((ModuleCat.extendScalars.{u, u, u} ((Spec.map c).stalkMap y).hom).mapHomologicalComplex
+          (((AlgebraicGeometry.tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
+        ((ModuleCat.extendScalars.{u, u, u} ((AlgebraicGeometry.Spec.map c).stalkMap y).hom).mapHomologicalComplex
             (ComplexShape.up ℤ)).map
           ((NatTrans.mapHomologicalComplex
-            (tildeModulesStalkIso A ((Spec.map c).base y)).hom (ComplexShape.up ℤ)).app P) ≫
+            (tildeModulesStalkIso A ((AlgebraicGeometry.Spec.map c).base y)).hom (ComplexShape.up ℤ)).app P) ≫
         (Functor.mapHomologicalComplexCompIso
-            (ModuleCat.extendScalarsComp.{u, u} (specGermRingHom A ((Spec.map c).base y))
-              ((Spec.map c).stalkMap y).hom).symm (ComplexShape.up ℤ)).hom.app P ≫
+            (ModuleCat.extendScalarsComp.{u, u} (specGermRingHom A ((AlgebraicGeometry.Spec.map c).base y))
+              ((AlgebraicGeometry.Spec.map c).stalkMap y).hom).symm (ComplexShape.up ℤ)).hom.app P ≫
         eqToHom (congrArg (fun ψ => ((ModuleCat.extendScalars.{u, u, u} ψ).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj P) (specGermRingHom_stalkMap c y)) := by
   refine HomologicalComplex.hom_ext _ _ fun i => ?_
@@ -384,12 +387,12 @@ public theorem derivedAffineTildeStalkLeft_app (K : DerivedCategory (ModuleCat.{
 `AlgebraicGeometry.specGermRingHom_stalkMap`. -/
 public theorem derivedAffineTildeStalkRight_app (K : DerivedCategory (ModuleCat.{u} A)) :
     (derivedAffineTildeStalkRight c y).app K =
-      (derivedPullbackStalkIso (Spec.map c) y).hom.app
-          ((tilde.functor A).mapDerivedCategory.obj K) ≫
-        (totalDerivedExtensionScalars.{u, u, u} ((Spec.map c).stalkMap y).hom).functor.map
-          ((derivedTildeStalkIso A ((Spec.map c).base y)).inv.app K) ≫
-        (derivedExtensionScalarsCompIsoGeneral (specGermRingHom A ((Spec.map c).base y))
-            ((Spec.map c).stalkMap y).hom).hom.app K ≫
+      (derivedPullbackStalkIso (AlgebraicGeometry.Spec.map c) y).hom.app
+          ((AlgebraicGeometry.tilde.functor A).mapDerivedCategory.obj K) ≫
+        (totalDerivedExtensionScalars.{u, u, u} ((AlgebraicGeometry.Spec.map c).stalkMap y).hom).functor.map
+          ((derivedTildeStalkIso A ((AlgebraicGeometry.Spec.map c).base y)).inv.app K) ≫
+        (derivedExtensionScalarsCompIsoGeneral (specGermRingHom A ((AlgebraicGeometry.Spec.map c).base y))
+            ((AlgebraicGeometry.Spec.map c).stalkMap y).hom).hom.app K ≫
         (eqToHom (congrArg (fun ψ => (totalDerivedExtensionScalars.{u, u, u} ψ).functor)
           (specGermRingHom_stalkMap c y))).app K :=
   StacksDraft.AffineTildeStalkChase.comp_id_comp4 _ _ _ _
@@ -416,22 +419,22 @@ public theorem derivedAffineTildeStalk_hcomp (P : CochainComplex (ModuleCat.{u} 
       (ComplexShape.up ℤ)).obj P)
   have h₄ := StacksDraft.CompositionChase.map_comp_three (derivedStalkFunctor y) _ _ _ _ _ _
     (affinePullbackComparison_fac_app c P)
-  have h₅ := (modulesStalkFunctor (Spec A') y).mapDerivedCategoryFactors.hom.naturality
+  have h₅ := (modulesStalkFunctor (AlgebraicGeometry.Spec A') y).mapDerivedCategoryFactors.hom.naturality
     ((tildePullbackComplexIso A A' c).hom.app P)
   have h₆ := derivedExtensionScalarsCompIso_app_eqToHom_comp_comparison
-    (specGermRingHom A ((Spec.map c).base y)) ((Spec.map c).stalkMap y).hom
+    (specGermRingHom A ((AlgebraicGeometry.Spec.map c).base y)) ((AlgebraicGeometry.Spec.map c).stalkMap y).hom
     ((specGermRingHom A' y).comp c.hom) (specGermRingHom_stalkMap c y) P
   have h₇ := StacksDraft.AffineTildeStalkChase.map_comp2_eq_comp3
-    (totalDerivedExtensionScalars.{u, u, u} ((Spec.map c).stalkMap y).hom).functor _ _ _ _ _
-    (derivedTildeStalkIso_inv_app_comp_comparison A ((Spec.map c).base y) P)
-  have h₈ := ((derivedPullbackStalkIso (Spec.map c) y).hom.naturality
-    ((tilde.functor A).mapDerivedCategoryFactors.hom.app P)).symm
+    (totalDerivedExtensionScalars.{u, u, u} ((AlgebraicGeometry.Spec.map c).stalkMap y).hom).functor _ _ _ _ _
+    (derivedTildeStalkIso_inv_app_comp_comparison A ((AlgebraicGeometry.Spec.map c).base y) P)
+  have h₈ := ((derivedPullbackStalkIso (AlgebraicGeometry.Spec.map c) y).hom.naturality
+    ((AlgebraicGeometry.tilde.functor A).mapDerivedCategoryFactors.hom.app P)).symm
   have h₉ := (totalDerivedExtensionScalars.{u, u, u}
-    ((Spec.map c).stalkMap y).hom).comparison.naturality
+    ((AlgebraicGeometry.Spec.map c).stalkMap y).hom).comparison.naturality
       ((NatTrans.mapHomologicalComplex
-        (tildeModulesStalkIso A ((Spec.map c).base y)).hom (ComplexShape.up ℤ)).app P)
-  have h₁₀ := derivedPullbackStalkIso_comp_comparison (Spec.map c) y
-    (((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
+        (tildeModulesStalkIso A ((AlgebraicGeometry.Spec.map c).base y)).hom (ComplexShape.up ℤ)).app P)
+  have h₁₀ := derivedPullbackStalkIso_comp_comparison (AlgebraicGeometry.Spec.map c) y
+    (((AlgebraicGeometry.tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
   have h₁₁ := StacksDraft.AffineTildeStalkChase.map_comp3_eq_comp4 DerivedCategory.Q
     _ _ _ _ _ _ _ (affineTildeStalkCompatibility_mapHomologicalComplex c y P)
   have h₆' := h₆.trans (StacksDraft.CompositionChase.comp4_congr_fourth _ _ _ _ _
@@ -452,3 +455,4 @@ public theorem derivedAffineTildeStalkLeft_eq_right :
 end AlgebraicGeometry
 
 end
+end Stacks

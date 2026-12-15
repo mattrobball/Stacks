@@ -54,13 +54,15 @@ criterion, `AlgebraicGeometry.isZero_stalk_rightDerived_iff_subsingleton_sheafH`
 * [Stacks Project, Tag 03Q9](https://stacks.math.columbia.edu/tag/03Q9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance high]
   Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology
@@ -110,7 +112,7 @@ end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 section FieldPoint
 
@@ -210,6 +212,7 @@ end FieldPoint
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance high]
   Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology
@@ -330,3 +333,4 @@ public theorem etaleCohomologicalDimension_le_unbotD_add_of_topologicalKrullDim_
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

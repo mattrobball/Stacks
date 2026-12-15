@@ -71,16 +71,18 @@ comparison.
 * [Stacks Project, Tag 03CZ](https://stacks.math.columbia.edu/tag/03CZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.RingedToposModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- The extension/restriction of scalars adjunction of Stacks 03CZ along the inverse-image form
@@ -223,3 +225,4 @@ theorem modulePullback_exact :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -39,8 +39,9 @@ The restriction to the principal open `D(f)` is the canonical derived extension 
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open CategoryTheory.MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.CategoryTheory.MonoidalCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -68,7 +69,7 @@ private theorem localized_dualizing_isInvertible
     (hp : Dualizing.IsGorensteinLocalRing (Localization.AtPrime p)) :
     let B := Localization.AtPrime p
     letI := Dualizing.derivedCategoryMonoidal.{u, v} B
-    MonoidalCategory.IsInvertible
+    CategoryTheory.MonoidalCategory.IsInvertible
       ((StacksDraft.PseudoCoherence.derivedExtensionScalars
         (algebraMap A B)).obj K) := by
   let B := Localization.AtPrime p
@@ -577,3 +578,4 @@ theorem IsDualizingComplex.exists_isLocalized_iso_shift_single
   exact ⟨f, hf, n, ⟨eK ≪≫ eSingle ≪≫ eShift.symm⟩⟩
 
 end Dualizing
+end Stacks

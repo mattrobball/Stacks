@@ -119,7 +119,7 @@ predicate is introduced, and the reduction is written with the repository's own 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry.Scheme.IdealSheafData
 open Stacks.Ample Stacks.AmpleTheory
 
@@ -184,7 +184,7 @@ theorem surjective_subschemeι_reduction (X : Scheme.{u}) :
     Surjective (vanishingIdeal (⊤ : Closeds X)).subschemeι := by
   refine ⟨fun x => ?_⟩
   have h : Set.range (vanishingIdeal (⊤ : Closeds X)).subschemeι = (⊤ : Closeds X) :=
-    range_subschemeι_vanishingIdeal (X := X) (⊤ : Closeds X)
+    AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal (X := X) (⊤ : Closeds X)
   have hx : x ∈ Set.range (vanishingIdeal (⊤ : Closeds X)).subschemeι := by
     rw [h]; trivial
   exact hx
@@ -228,7 +228,7 @@ what distinguishes this from [Stacks, Tag 09NZ] and what forces Tag 09MW in plac
 [Stacks, Tag 09MS]. -/
 theorem exists_isAmple_of_reduction (X : Scheme.{u})
     (hdesc : AmpleDescendsAlongThickening.{u})
-    [IsNoetherian (vanishingIdeal (⊤ : Closeds X)).subscheme]
+    [AlgebraicGeometry.IsNoetherian (vanishingIdeal (⊤ : Closeds X)).subscheme]
     [(vanishingIdeal (⊤ : Closeds X)).subscheme.IsSeparated]
     (hdim : topologicalKrullDim ((vanishingIdeal (⊤ : Closeds X)).subscheme : Type u) ≤ 1) :
     ∃ (L : X.Modules) (hL : IsInvertibleModule X L), @IsAmple X L hL := by
@@ -262,7 +262,7 @@ theorem exists_isAmple_of_reduction (X : Scheme.{u})
 [Stacks, Tag 09NX] and [Stacks, Tag 09NZ] state that a scheme has an ample invertible sheaf. -/
 theorem exists_isAmple_modules_of_reduction (X : Scheme.{u})
     (hdesc : AmpleDescendsAlongThickening.{u})
-    [IsNoetherian (vanishingIdeal (⊤ : Closeds X)).subscheme]
+    [AlgebraicGeometry.IsNoetherian (vanishingIdeal (⊤ : Closeds X)).subscheme]
     [(vanishingIdeal (⊤ : Closeds X)).subscheme.IsSeparated]
     (hdim : topologicalKrullDim ((vanishingIdeal (⊤ : Closeds X)).subscheme : Type u) ≤ 1) :
     ∃ (L : X.Modules) (_ : IsInvertibleModule X L),
@@ -273,8 +273,8 @@ theorem exists_isAmple_modules_of_reduction (X : Scheme.{u})
 /-! ### The hypotheses are weaker than Tag 09NZ's, and are satisfiable -/
 
 /-- **The reduction of a Noetherian scheme is Noetherian.** -/
-theorem isNoetherian_reduction (X : Scheme.{u}) [IsNoetherian X] :
-    IsNoetherian (vanishingIdeal (⊤ : Closeds X)).subscheme :=
+theorem isNoetherian_reduction (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] :
+    AlgebraicGeometry.IsNoetherian (vanishingIdeal (⊤ : Closeds X)).subscheme :=
   StacksTag09NX.isNoetherian_subscheme _
 
 /-- **The reduction of a separated scheme is separated.** -/
@@ -292,7 +292,7 @@ theorem topologicalKrullDim_reduction_le (X : Scheme.{u})
 coordinate ring is a Noetherian principal ideal ring, so the scheme is Noetherian, affine hence
 separated, and of Krull dimension at most one; the three facts pass to the reduction. -/
 theorem reduction_hypotheses_affineLine (K : Type u) [Field K] :
-    IsNoetherian
+    AlgebraicGeometry.IsNoetherian
         (vanishingIdeal (⊤ : Closeds (Spec (CommRingCat.of (Polynomial K))))).subscheme ∧
       (vanishingIdeal
           (⊤ : Closeds (Spec (CommRingCat.of (Polynomial K))))).subscheme.IsSeparated ∧

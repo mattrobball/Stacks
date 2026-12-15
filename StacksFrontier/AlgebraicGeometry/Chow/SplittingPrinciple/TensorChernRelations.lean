@@ -108,7 +108,7 @@ universe u v
 
 namespace Stacks.Chow
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 /-! ### The relations of Stacks 0FA6 in a ring -/
 

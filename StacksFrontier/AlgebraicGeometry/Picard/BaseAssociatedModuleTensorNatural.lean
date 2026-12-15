@@ -90,18 +90,20 @@ used for the big sites is natural.
 * [Stacks Project, Tag 03EL](https://stacks.math.columbia.edu/tag/03EL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-open AlgebraicGeometry.SmallEtale (zariskiStructureIsSheaf)
+open _root_.Stacks.AlgebraicGeometry.SmallEtale (zariskiStructureIsSheaf)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The pullback of sheaves of modules along the morphism of ringed topoi attached to
 `((Sch/S)_τ, 𝒪) ⟶ (S_Zar, 𝒪_S)`, which
@@ -268,3 +270,4 @@ public theorem baseAssociatedModuleTensorIso'_natural (τ : SiteKind) :
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

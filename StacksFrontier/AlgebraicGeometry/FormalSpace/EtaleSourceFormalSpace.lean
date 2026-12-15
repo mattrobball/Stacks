@@ -67,17 +67,19 @@ isomorphism from the one `U` has as a formal algebraic space.
 * [Stacks Project, Tag 0DEG](https://stacks.math.columbia.edu/tag/0DEG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.FormalSpace.DependentProduct
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The base change of a representable thickening of fppf sheaves is a representable thickening. -/
 private theorem isRepresentableThickeningULift_of_isPullback {P Q R Z : FppfSheaf B S hS}
@@ -165,10 +167,11 @@ is étale, so this is stated separately rather than obtained from that one. -/
 theorem isFormalAlgebraicSpace_pullback_of_isRepresentableEtale {X Y V : FppfSheaf B S hS}
     (v : V ⟶ Y) (f : X ⟶ Y) (hX : IsFormalAlgebraicSpace B S hS X)
     (hv : IsRepresentableEtale B S hS v) :
-    IsFormalAlgebraicSpace B S hS (pullback v f) :=
+    IsFormalAlgebraicSpace B S hS (Limits.pullback v f) :=
   isFormalAlgebraicSpace_of_isRepresentableEtale B S hS (pullback.snd v f) hX
     (isRepresentableEtale_pullback_snd B S hS v f hv)
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

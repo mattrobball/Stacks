@@ -23,9 +23,10 @@ for every `i` is a `J`-sheaf.
   statements on a site with no `HasPullbacks` assumption.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits
 
 universe w t v₂ u₂ v u
 
@@ -83,3 +84,4 @@ theorem isSheaf_of_coversTop_of_isSheaf_over' [HasPullbacks C]
 end CategoryTheory.SiteGlueing
 
 end
+end Stacks

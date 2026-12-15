@@ -96,7 +96,7 @@ theorem integration_pullTotal_mul_cycleClass {V W : (SmoothProjective k).FullSub
 
 /-- The cycle class of a pushforward from a component is supported on that component. -/
 theorem extCycleClassUntw_compPushforward {Y : (SmoothProjectiveScheme k).FullSubcategory} {e : ℕ}
-    (hY : RelativeDimension Y.obj.hom e) (i : Idx Y) (q : ℤ)
+    (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e) (i : Idx Y) (q : ℤ)
     (z : codimensionChowGroup k ((SmoothProjective.toSchemeCat k).obj (compAt Y i)).obj.hom q) :
     T.extCycleClassUntw Y q (compPushforward Y e i q z) =
       Pi.single i (lof F ℤ _ (2 * q) (T.cycleClass (compAt Y i) q z)) := by

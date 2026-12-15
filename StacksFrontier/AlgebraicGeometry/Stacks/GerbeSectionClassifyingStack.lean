@@ -101,11 +101,13 @@ determines the presheaf
 * [Stacks Project, Tag 06QG](https://stacks.math.columbia.edu/tag/06QG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -113,7 +115,7 @@ attribute [local instance] Space.isFlat_isLocalAtTarget_fppf
   Space.isFlat_isStableUnderBaseChange
   Space.isLocallyOfFinitePresentation_isStableUnderBaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Flatness of a 1-morphism of algebraic stacks representable by algebraic spaces is the
 relative property of Stacks 03YK at flatness of morphisms of algebraic spaces.** Flatness of
@@ -204,7 +206,7 @@ variable
   (eR : StacksRepresentableCFG.EquivalenceOver
     (SelfIntersection.relation B S hS (Stack.algebraicSpaceStack.{u, w} B S hS Z hZ).val
       𝒳.val x.hom.hom).val.p
-    (presheafOfCategories (R.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p)
 
 /-- **The quotient stack of the self-intersection groupoid of a section of a gerbe is equivalent
 to the gerbe, over the big fppf site of `S`.** This is
@@ -222,7 +224,7 @@ theorem nonempty_equivalenceOver_quotientStack_of_section_of_isGerbeOver
   obtain ⟨he⟩ :=
     SelfIntersection.nonempty_isEquivalenceOver_canonicalMap_of_section_of_isGerbeOver
       (Stack.algebraicSpaceStackTautologicalPresentation.{u, w} B S hS Z hZ) eR 𝒳.property π.hom
-      (Bicategory.InducedBicategory.isoHom (f := x ≫ π)
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom (f := x ≫ π)
         (g := 𝟙 (Stack.algebraicSpaceStack.{u, w} B S hS Z hZ)) hx) hπ
   exact ⟨StacksRepresentableCFG.EquivalenceOver.ofFunctorIsEquivalenceOver
     (SelfIntersection.selfIntersectionPresentation
@@ -277,7 +279,7 @@ private theorem property_isomSpaceOverSpaceProj_of_section
       (eR : StacksRepresentableCFG.EquivalenceOver
         (SelfIntersection.relation B S hS (Stack.algebraicSpaceStack.{u, w} B S hS Z hZ).val
           𝒳.val x.hom.hom).val.p
-        (presheafOfCategories (R.obj ⋙ typeToCat)).p),
+        (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p),
       P (ObjectProperty.homMk (SelfIntersection.relationSourceMap
         (Stack.algebraicSpaceStackTautologicalPresentation.{u, w} B S hS Z hZ) eR) :
           R ⟶ ⟨Z, hZ⟩)) :
@@ -291,7 +293,7 @@ private theorem property_isomSpaceOverSpaceProj_of_section
   have eR : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS (Stack.algebraicSpaceStack.{u, w} B S hS Z hZ).val
         𝒳.val x.hom.hom).val.p
-      (presheafOfCategories
+      (CategoryTheory.presheafOfCategories
         ((⟨F, hF⟩ : AlgebraicSpaces B S hS).obj ⋙ typeToCat)).p := eR₀
   have := Stack.isIso_isomSpaceToRelationSpace B S hS Z hZ x eR π hx
   rw [← Stack.isomSpaceToRelationSpace_comp_relationSourceMap B S hS Z hZ x eR]
@@ -381,14 +383,14 @@ theorem exists_grpObj_nonempty_equivalenceOver_quotientStackOfAction_of_section_
   have eR : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS (Stack.algebraicSpaceStack.{u, w} B S hS Z hZ).val
         𝒳.val x.hom.hom).val.p
-      (presheafOfCategories
+      (CategoryTheory.presheafOfCategories
         ((⟨F, hF⟩ : AlgebraicSpaces B S hS).obj ⋙ typeToCat)).p := eR₀
   set eU := Stack.algebraicSpaceStackTautologicalPresentation.{u, w} B S hS Z hZ
   set 𝒢 := (SelfIntersection.selfIntersectionPresentation eU eR 𝒳.property).groupoid
   -- the source and the target of the self-intersection groupoid of a section agree
   have hst : 𝒢.source = 𝒢.target :=
     SelfIntersection.source_eq_target_selfIntersectionPresentation eU eR 𝒳.property π.hom
-      (Bicategory.InducedBicategory.isoHom (f := x ≫ π)
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom (f := x ≫ π)
         (g := 𝟙 (Stack.algebraicSpaceStack.{u, w} B S hS Z hZ)) hx)
   -- the comparison of the arrow space with `Isom_𝒳(x, x)`, over the object space
   have := Stack.isIso_isomSpaceToRelationSpace B S hS Z hZ x eR π hx
@@ -432,3 +434,4 @@ end Section
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

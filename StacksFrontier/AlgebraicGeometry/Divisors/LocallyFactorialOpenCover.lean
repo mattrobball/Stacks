@@ -25,11 +25,13 @@ affine open.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A set squeezed between a preirreducible set and its closure is preirreducible. -/
 theorem isPreirreducible_of_subset_closure {X : Type*} [TopologicalSpace X] {S T : Set X}
@@ -63,8 +65,8 @@ theorem isIrreducible_of_subset_union_of_isOpen {X : Type*} [TopologicalSpace X]
 
 /-- The stalk of the target of an open immersion out of a reduced scheme, at a point of the
 image, is reduced. -/
-theorem isReduced_stalk_of_isOpenImmersion {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f]
-    [IsReduced X] {y : Y} (hy : y ∈ Set.range f) : _root_.IsReduced (Y.presheaf.stalk y) := by
+theorem isReduced_stalk_of_isOpenImmersion {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion f]
+    [AlgebraicGeometry.IsReduced X] {y : Y} (hy : y ∈ Set.range f) : _root_.IsReduced (Y.presheaf.stalk y) := by
   obtain ⟨x, rfl⟩ := hy
   let e := (asIso (f.stalkMap x)).commRingCatIsoToRingEquiv
   exact isReduced_of_injective e e.injective
@@ -73,9 +75,9 @@ theorem isReduced_stalk_of_isOpenImmersion {X Y : Scheme.{u}} (f : X ⟶ Y) [IsO
 immersion out of a locally factorial scheme and `x` is a point of an open `V'` of `V` lying in
 the image of `a`, then `x` has an affine open neighbourhood in `V'` whose ring of sections is a
 unique factorization monoid. -/
-theorem exists_affineOpens_uniqueFactorizationMonoid_of_isOpenImmersion {M V : Scheme.{u}}
+theorem exists_affineOpens_uniqueFactorizationMonoid_of_isOpenImmersion {M V : AlgebraicGeometry.Scheme.{u}}
     (hufd : ∀ x : M, ∃ U : M.affineOpens, x ∈ (U : Set M) ∧ UniqueFactorizationMonoid Γ(M, U))
-    (a : M ⟶ V) [IsOpenImmersion a] (V' : V.Opens) (x : V'.toScheme) (m : M)
+    (a : M ⟶ V) [AlgebraicGeometry.IsOpenImmersion a] (V' : V.Opens) (x : V'.toScheme) (m : M)
     (hm : a m = V'.ι x) :
     ∃ U : V'.toScheme.affineOpens, x ∈ (U : Set V'.toScheme) ∧
       UniqueFactorizationMonoid Γ(V'.toScheme, U) := by
@@ -89,17 +91,17 @@ theorem exists_affineOpens_uniqueFactorizationMonoid_of_isOpenImmersion {M V : S
   have hD : UniqueFactorizationMonoid Γ(M, M.basicOpen f) :=
     UniqueFactorizationMonoid.of_isLocalization (Submonoid.powers f) _
   have hWle : a ''ᵁ M.basicOpen f ≤ V' := (a.image_mono hfle).trans (a.image_preimage_le V')
-  have hWaff : IsAffineOpen (a ''ᵁ M.basicOpen f) :=
+  have hWaff : AlgebraicGeometry.IsAffineOpen (a ''ᵁ M.basicOpen f) :=
     (U.property.basicOpen f).image_of_isOpenImmersion a
   have heq : V'.ι ''ᵁ (V'.ι ⁻¹ᵁ (a ''ᵁ M.basicOpen f)) = a ''ᵁ M.basicOpen f := by
-    rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
+    rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
     exact inf_eq_right.mpr hWle
   have key : ∀ W : V.Opens, W = a ''ᵁ M.basicOpen f → UniqueFactorizationMonoid Γ(V, W) := by
     rintro _ rfl
     exact (a.appIso (M.basicOpen f)).symm.commRingCatIsoToRingEquiv.toMulEquiv
       |>.uniqueFactorizationMonoid hD
   refine ⟨⟨V'.ι ⁻¹ᵁ (a ''ᵁ M.basicOpen f),
-    hWaff.preimage_of_isOpenImmersion V'.ι (by rwa [Scheme.Opens.opensRange_ι])⟩, ?_, ?_⟩
+    hWaff.preimage_of_isOpenImmersion V'.ι (by rwa [AlgebraicGeometry.Scheme.Opens.opensRange_ι])⟩, ?_, ?_⟩
   · change V'.ι x ∈ a ''ᵁ M.basicOpen f
     rw [← hm]
     exact Set.mem_image_of_mem _ hmf
@@ -109,12 +111,12 @@ theorem exists_affineOpens_uniqueFactorizationMonoid_of_isOpenImmersion {M V : S
 /-- Let `M` be an integral, locally factorial scheme, `a b : M ⟶ V` open immersions and `V'`
 an open of `V` covered by the images of `a` and `b` and meeting both. Then `V'` is integral and
 locally factorial. -/
-theorem isIntegral_and_locallyFactorial_of_openImmersions {M V : Scheme.{u}} [IsIntegral M]
+theorem isIntegral_and_locallyFactorial_of_openImmersions {M V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral M]
     (hufd : ∀ x : M, ∃ U : M.affineOpens, x ∈ (U : Set M) ∧ UniqueFactorizationMonoid Γ(M, U))
-    (a b : M ⟶ V) [IsOpenImmersion a] [IsOpenImmersion b] (V' : V.Opens)
+    (a b : M ⟶ V) [AlgebraicGeometry.IsOpenImmersion a] [AlgebraicGeometry.IsOpenImmersion b] (V' : V.Opens)
     (hcover : (V' : Set V) ⊆ Set.range a ∪ Set.range b)
     (hmeet : ((V' : Set V) ∩ Set.range a ∩ Set.range b).Nonempty) :
-    IsIntegral V'.toScheme ∧
+    AlgebraicGeometry.IsIntegral V'.toScheme ∧
       ∀ x : V'.toScheme, ∃ U : V'.toScheme.affineOpens, x ∈ (U : Set V'.toScheme) ∧
         UniqueFactorizationMonoid Γ(V'.toScheme, U) := by
   refine ⟨?_, fun x ↦ ?_⟩
@@ -134,10 +136,11 @@ theorem isIntegral_and_locallyFactorial_of_openImmersions {M V : Scheme.{u}} [Is
         · exact isReduced_stalk_of_isOpenImmersion b hx
       let e := (asIso (V'.ι.stalkMap x)).commRingCatIsoToRingEquiv
       exact isReduced_of_injective e.symm e.symm.injective
-    have : IsReduced V'.toScheme := isReduced_of_isReduced_stalk _
-    exact isIntegral_of_irreducibleSpace_of_isReduced _
+    have : AlgebraicGeometry.IsReduced V'.toScheme := AlgebraicGeometry.isReduced_of_isReduced_stalk _
+    exact AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _
   · rcases hcover x.property with ⟨m, hm⟩ | ⟨m, hm⟩
     · exact exists_affineOpens_uniqueFactorizationMonoid_of_isOpenImmersion hufd a V' x m hm
     · exact exists_affineOpens_uniqueFactorizationMonoid_of_isOpenImmersion hufd b V' x m hm
 
 end AlgebraicGeometry
+end Stacks

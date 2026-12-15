@@ -42,9 +42,10 @@ product of Stacks 0BYI on each open subspace, which is the family Stacks 0DHY is
 * [Stacks Project, Lemma 36.19.3 (Tag 0C0V)](https://stacks.math.columbia.edu/tag/0C0V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open StrictlyPerfect RingedSpaceModuleAdjunction
 open StacksDraft.TorAmplitude
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
@@ -54,6 +55,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.AffinePerfectDescent
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.AffineRelativeTorAmplitude
 
@@ -67,9 +69,9 @@ integers `a, b`. -/
 theorem exists_hasTorAmplitudeOver_of_locallyHasFiniteTorDimension
     (M : CochainComplex (ModuleCat.{u} A) ℤ)
     (h : RingedSpace.LocallyHasFiniteTorDimension
-      (RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace (specMap R A).base)
+      (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace (specMap R A).base)
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace (specMap R A).base))
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace (specMap R A).base))
       ((Scheme.Hom.derivedScalarRestriction (specMap R A)).obj (tildeObj A M))) :
     ∃ a b : ℤ, HasTorAmplitudeOver (specMap R A) (tildeObj A M) a b :=
   (exists_hasTorAmplitudeOver_tildeComplex_iff R A M).2
@@ -81,13 +83,14 @@ the canonical certificate family has Tor amplitude in `[a, b]` over `f : Spec A 
 stalkwise sense of Stacks 0C0V, for some pair of integers `a, b`. -/
 theorem exists_hasTorAmplitudeOver_of_isPerfectRelativeTo [Module.Flat R A]
     [Algebra.FinitePresentation R A] (M : CochainComplex (ModuleCat.{u} A) ℤ)
-    (h : (specMap R A).IsPerfectRelativeTo
+    (h : (Scheme.Hom.IsPerfectRelativeTo (specMap R A)
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace (specMap R A).base))
-      (tildeObj A M)) :
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace (specMap R A).base))
+      (tildeObj A M))) :
     ∃ a b : ℤ, HasTorAmplitudeOver (specMap R A) (tildeObj A M) a b :=
   exists_hasTorAmplitudeOver_of_locallyHasFiniteTorDimension R A M h.2
 
 end AlgebraicGeometry.AffinePerfectDescent
 
 end
+end Stacks

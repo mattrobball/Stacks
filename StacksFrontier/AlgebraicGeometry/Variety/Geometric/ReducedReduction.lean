@@ -48,51 +48,53 @@ required finite purely inseparable extension.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
 open scoped TensorProduct
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- Flat maps carry generic points to generic points: flatness lifts generalizations, while a
 generic point has no proper generalizations. -/
-private lemma genericPoints_map_of_flat {X Y : Scheme} (f : X ⟶ Y) [Flat f]
+private lemma genericPoints_map_of_flat {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y) [AlgebraicGeometry.Flat f]
     (x : X) (hx : x ∈ genericPoints X) : f x ∈ genericPoints Y := by
-  rw [mem_genericPoints_iff_forall_specializes_eq]
+  rw [TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq]
   intro y hy
-  obtain ⟨x', hx'x, hfx'⟩ := Flat.generalizingMap f hy
-  have : x' = x := (mem_genericPoints_iff_forall_specializes_eq x).1 hx x' hx'x
+  obtain ⟨x', hx'x, hfx'⟩ := AlgebraicGeometry.Flat.generalizingMap f hy
+  have : x' = x := (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq x).1 hx x' hx'x
   simpa [this] using hfx'.symm
 
 /-- A closed immersion with full support identifies generic points in its source and target. -/
-private lemma genericPoints_map_of_closedImmersion_fullRange {X Y : Scheme}
-    (f : X ⟶ Y) [IsClosedImmersion f] (hfull : Set.range f = Set.univ)
+private lemma genericPoints_map_of_closedImmersion_fullRange {X Y : AlgebraicGeometry.Scheme}
+    (f : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion f] (hfull : Set.range f = Set.univ)
     (x : X) (hx : x ∈ genericPoints X) : f x ∈ genericPoints Y := by
-  rw [mem_genericPoints_iff_forall_specializes_eq]
+  rw [TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq]
   intro y hy
   obtain ⟨x', rfl⟩ : y ∈ Set.range f := hfull ▸ Set.mem_univ y
-  simp [(mem_genericPoints_iff_forall_specializes_eq x).1 hx x'
+  simp [(TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq x).1 hx x'
     (f.isClosedEmbedding.isInducing.specializes_iff.mp hy)]
 
 /-- The `k`-algebra structure on the residue field of a point of a scheme over `Spec k`. -/
-private abbrev residueFieldAlgebra {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (x : X) : Algebra k (X.residueField x) :=
-  letI : Algebra k ((Spec (.of k)).presheaf.stalk (f.base x)) :=
-    StructureSheaf.stalkAlgebra k (f.base x)
+private abbrev residueFieldAlgebra {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) : Algebra k (X.residueField x) :=
+  letI : Algebra k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)) :=
+    AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f.base x)
   ((X.residue x).hom.comp ((f.stalkMap x).hom.comp
-    (algebraMap k ((Spec (.of k)).presheaf.stalk (f.base x))))).toAlgebra
+    (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x))))).toAlgebra
 
 /-- Residue fields on a locally finite type scheme over a field are essentially finite type
 extensions of that field. -/
-private lemma residueField_essFiniteType {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (x : X) :
+private lemma residueField_essFiniteType {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     letI := residueFieldAlgebra f x
     Algebra.EssFiniteType k (X.residueField x) := by
-  let R := (Spec (.of k)).presheaf.stalk (f.base x)
+  let R := (AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)
   let S := X.presheaf.stalk x
   let K := X.residueField x
-  let : Algebra k R := StructureSheaf.stalkAlgebra k (f.base x)
+  let : Algebra k R := AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f.base x)
   let a : k →+* R := algebraMap k R
   let b : R →+* S := (f.stalkMap x).hom
   let c : S →+* K := (X.residue x).hom
@@ -100,25 +102,25 @@ private lemma residueField_essFiniteType {k : Type u} [Field k] {X : Scheme.{u}}
   let : Algebra k K := h.toAlgebra
   have hqclosed : f.base x = IsLocalRing.closedPoint k := Subsingleton.elim _ _
   let eR : R ≅ .of k :=
-    (Spec (.of k)).presheaf.stalkCongr (Inseparable.of_eq hqclosed) ≪≫
-      stalkClosedPointIso (.of k)
+    (AlgebraicGeometry.Spec (.of k)).presheaf.stalkCongr (Inseparable.of_eq hqclosed) ≪≫
+      AlgebraicGeometry.stalkClosedPointIso (.of k)
   have heq : a = eR.inv.hom := by
     ext s
-    change (StructureSheaf.toStalk k (f.base x)).hom s = _
+    change (AlgebraicGeometry.StructureSheaf.toStalk k (f.base x)).hom s = _
     dsimp only [eR, Iso.trans_inv]
-    rw [stalkClosedPointIso_inv]
-    change (StructureSheaf.toStalk k (f.base x)).hom s =
-      (StructureSheaf.toStalk k (IsLocalRing.closedPoint k) ≫
-        (Spec (.of k)).presheaf.stalkSpecializes (Inseparable.of_eq hqclosed).le).hom s
+    rw [AlgebraicGeometry.stalkClosedPointIso_inv]
+    change (AlgebraicGeometry.StructureSheaf.toStalk k (f.base x)).hom s =
+      (AlgebraicGeometry.StructureSheaf.toStalk k (IsLocalRing.closedPoint k) ≫
+        (AlgebraicGeometry.Spec (.of k)).presheaf.stalkSpecializes (Inseparable.of_eq hqclosed).le).hom s
     exact congrArg
-      (fun t : .of k ⟶ (Spec (.of k)).presheaf.stalk (f.base x) => t.hom s)
-      (StructureSheaf.toStalk_stalkSpecializes (R := k)
+      (fun t : .of k ⟶ (AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x) => t.hom s)
+      (AlgebraicGeometry.StructureSheaf.toStalk_stalkSpecializes (R := k)
         (Inseparable.of_eq hqclosed).le).symm
   have ha : a.EssFiniteType := by
     rw [heq]
     exact (RingHom.FiniteType.of_surjective _
       (ConcreteCategory.bijective_of_isIso eR.inv).2).essFiniteType
-  have hb : b.EssFiniteType := LocallyOfFiniteType.stalkMap f x
+  have hb : b.EssFiniteType := AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x
   have hc : c.EssFiniteType :=
     (RingHom.FiniteType.of_surjective c IsLocalRing.residue_surjective).essFiniteType
   change h.EssFiniteType
@@ -368,17 +370,17 @@ private theorem exists_finite_common_purelyInseparable_extension_geometricallyRe
 /-- A morphism from the spectrum of a field through which the canonical map from the residue
 field factors is an isomorphism on sections. -/
 private lemma isIso_of_specMap_comp_eq_fromSpecResidueField
-    {Z : Scheme.{u}} (z : Z) {K : Type u} [Field K]
-    (φ : CommRingCat.of K ⟶ Z.residueField z) (a : Spec (.of K) ⟶ Z)
-    (h : Spec.map φ ≫ a = Z.fromSpecResidueField z) : IsIso φ := by
-  obtain ⟨⟨y, j⟩, rfl⟩ := (Scheme.SpecToEquivOfField K Z).symm.surjective a
-  simp only [Scheme.SpecToEquivOfField_symm_apply] at h
-  have hy := congrArg (fun m : Spec (Z.residueField z) ⟶ Z => m default) h
-  simp only [Scheme.Hom.comp_apply, Scheme.fromSpecResidueField_apply] at hy
+    {Z : AlgebraicGeometry.Scheme.{u}} (z : Z) {K : Type u} [Field K]
+    (φ : CommRingCat.of K ⟶ Z.residueField z) (a : AlgebraicGeometry.Spec (.of K) ⟶ Z)
+    (h : AlgebraicGeometry.Spec.map φ ≫ a = Z.fromSpecResidueField z) : IsIso φ := by
+  obtain ⟨⟨y, j⟩, rfl⟩ := (AlgebraicGeometry.Scheme.SpecToEquivOfField K Z).symm.surjective a
+  simp only [AlgebraicGeometry.Scheme.SpecToEquivOfField_symm_apply] at h
+  have hy := congrArg (fun m : AlgebraicGeometry.Spec (Z.residueField z) ⟶ Z => m default) h
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.fromSpecResidueField_apply] at hy
   subst y
   have : Mono φ := ConcreteCategory.mono_of_injective φ φ.hom.injective
   have : IsSplitEpi φ := ⟨⟨j, by
-    simpa only [← Spec.map_inj, Spec.map_comp, Spec.map_id,
+    simpa only [← AlgebraicGeometry.Spec.map_inj, AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_id,
       ← cancel_mono (Z.fromSpecResidueField z), Category.assoc, Category.id_comp] using h⟩⟩
   exact isIso_of_mono_of_isSplitEpi φ
 
@@ -412,64 +414,64 @@ private lemma isField_reducedTensorProduct (k F K : Type*)
 /-- Under the identifications of the residue fields of the spectrum of a field with the field,
 the residue-field map of `Spec K ⟶ Spec k` is the algebra map `k → K`. -/
 private lemma specMap_residueFieldMap_comp_residueFieldEquiv (k K : Type u) [Field k] [Field K]
-    [Algebra k K] (s : Spec (.of k)) (y : Spec (.of K))
-    (hxy : Spec.map (CommRingCat.ofHom (algebraMap k K)) y = s) :
+    [Algebra k K] (s : AlgebraicGeometry.Spec (.of k)) (y : AlgebraicGeometry.Spec (.of K))
+    (hxy : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) y = s) :
     letI : s.asIdeal.IsPrime := s.isPrime
     letI : y.asIdeal.IsPrime := y.isPrime
-    (((Spec.map (CommRingCat.ofHom (algebraMap k K))).residueFieldMap y).hom.comp
-        ((Spec (.of k)).residueFieldCongr hxy).inv.hom).comp
+    (((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))).residueFieldMap y).hom.comp
+        ((AlgebraicGeometry.Spec (.of k)).residueFieldCongr hxy).inv.hom).comp
       (s.asIdeal.algEquivResidueFieldOfField.toRingEquiv.trans
-        (Scheme.Spec.residueFieldIso (.of k) s).symm.commRingCatIsoToRingEquiv).toRingHom =
+        (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of k) s).symm.commRingCatIsoToRingEquiv).toRingHom =
     (y.asIdeal.algEquivResidueFieldOfField.toRingEquiv.trans
-        (Scheme.Spec.residueFieldIso (.of K) y).symm.commRingCatIsoToRingEquiv).toRingHom.comp
+        (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of K) y).symm.commRingCatIsoToRingEquiv).toRingHom.comp
       (algebraMap k K) := by
-  let g := Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
   let : s.asIdeal.IsPrime := s.isPrime
   let : y.asIdeal.IsPrime := y.isPrime
   let : (g y).asIdeal.IsPrime := (g y).isPrime
-  let eR : k ≃+* (Spec (.of k)).residueField s :=
+  let eR : k ≃+* (AlgebraicGeometry.Spec (.of k)).residueField s :=
     (s.asIdeal.algEquivResidueFieldOfField).toRingEquiv.trans
-      (Scheme.Spec.residueFieldIso (.of k) s).symm.commRingCatIsoToRingEquiv
-  let eC : K ≃+* (Spec (.of K)).residueField y :=
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of k) s).symm.commRingCatIsoToRingEquiv
+  let eC : K ≃+* (AlgebraicGeometry.Spec (.of K)).residueField y :=
     (y.asIdeal.algEquivResidueFieldOfField).toRingEquiv.trans
-      (Scheme.Spec.residueFieldIso (.of K) y).symm.commRingCatIsoToRingEquiv
-  let eRg : k ≃+* (Spec (.of k)).residueField (g y) :=
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of K) y).symm.commRingCatIsoToRingEquiv
+  let eRg : k ≃+* (AlgebraicGeometry.Spec (.of k)).residueField (g y) :=
     ((g y).asIdeal.algEquivResidueFieldOfField).toRingEquiv.trans
-      (Scheme.Spec.residueFieldIso (.of k) (g y)).symm.commRingCatIsoToRingEquiv
-  change ((g.residueFieldMap y).hom.comp ((Spec (.of k)).residueFieldCongr hxy).inv.hom).comp
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of k) (g y)).symm.commRingCatIsoToRingEquiv
+  change ((g.residueFieldMap y).hom.comp ((AlgebraicGeometry.Spec (.of k)).residueFieldCongr hxy).inv.hom).comp
     eR.toRingHom = eC.toRingHom.comp (algebraMap k K)
   ext z'
-  apply (Scheme.Spec.residueFieldIso (.of K) y).commRingCatIsoToRingEquiv.injective
+  apply (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of K) y).commRingCatIsoToRingEquiv.injective
   have hbridge := specResidueFieldMap_bridge
     (CommRingCat.ofHom (algebraMap k K)) y
   have hbridge' := congrArg
     (fun φ => φ ((g y).asIdeal.algEquivResidueFieldOfField z')) hbridge
   have hbridge'' :
-      (Scheme.Spec.residueFieldIso (.of K) y).commRingCatIsoToRingEquiv
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of K) y).commRingCatIsoToRingEquiv
         ((g.residueFieldMap y).hom (eRg z')) =
       y.asIdeal.algEquivResidueFieldOfField (algebraMap k K z') := by
     rw [Ideal.algEquivResidueFieldOfField_apply,
       Ideal.ResidueField.map_algebraMap] at hbridge'
-    change (Scheme.Spec.residueFieldIso (.of K) y).hom.hom
+    change (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of K) y).hom.hom
         ((g.residueFieldMap y).hom
-          ((Scheme.Spec.residueFieldIso (.of k) (g y)).inv.hom
+          ((AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of k) (g y)).inv.hom
             ((g y).asIdeal.algEquivResidueFieldOfField z'))) =
       (algebraMap K y.asIdeal.ResidueField) (algebraMap k K z') at hbridge'
     simpa [eRg, CategoryTheory.Iso.commRingCatIsoToRingEquiv,
       Ideal.algEquivResidueFieldOfField_apply] using hbridge'
-  have htransport : (Scheme.residueFieldCongr hxy).inv.hom (eR z') = eRg z' := by
-    simpa [eR, eRg, Scheme.residueFieldCongr] using
+  have htransport : (AlgebraicGeometry.Scheme.residueFieldCongr hxy).inv.hom (eR z') = eRg z' := by
+    simpa [eR, eRg, AlgebraicGeometry.Scheme.residueFieldCongr] using
       spec_residueFieldEquiv_congr k s (g y) hxy.symm z'
-  change (Scheme.Spec.residueFieldIso (.of K) y).commRingCatIsoToRingEquiv
-      (g.residueFieldMap y ((Scheme.residueFieldCongr hxy).inv (eR z'))) =
-    (Scheme.Spec.residueFieldIso (.of K) y).commRingCatIsoToRingEquiv
+  change (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of K) y).commRingCatIsoToRingEquiv
+      (g.residueFieldMap y ((AlgebraicGeometry.Scheme.residueFieldCongr hxy).inv (eR z'))) =
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of K) y).commRingCatIsoToRingEquiv
       (eC (algebraMap k K z'))
   rw [htransport]
   calc
-    (Scheme.Spec.residueFieldIso (.of K) y).commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of K) y).commRingCatIsoToRingEquiv
         ((g.residueFieldMap y).hom (eRg z')) =
       y.asIdeal.algEquivResidueFieldOfField (algebraMap k K z') := hbridge''
-    _ = (Scheme.Spec.residueFieldIso (.of K) y).commRingCatIsoToRingEquiv
+    _ = (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of K) y).commRingCatIsoToRingEquiv
         (eC (algebraMap k K z')) := by
       simp [eC, RingEquiv.trans_apply,
         CategoryTheory.Iso.commRingCatIsoToRingEquiv]
@@ -479,28 +481,28 @@ point gives geometric reducedness there. The residue-field comparison involves s
 tensor-product maps. -/
 private theorem isGeometricallyReducedAt_of_reducedTensorProduct
     (k K : Type u) [Field k] [Field K] [Algebra k K] [IsPurelyInseparable k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) {Y : Scheme.{u}} [IsReduced Y]
-    (q : Y ⟶ pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
-    [IsClosedImmersion q] (ξ : Y) (hξ : ξ ∈ genericPoints Y)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced Y]
+    (q : Y ⟶ pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
+    [AlgebraicGeometry.IsClosedImmersion q] (ξ : Y) (hξ : ξ ∈ genericPoints Y)
     (hgeo :
-      let g := Spec.map (CommRingCat.ofHom (algebraMap k K))
+      let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
       let x := pullback.fst f g (q ξ)
       letI := residueFieldAlgebra f x
       letI : Algebra K (K ⊗[k] X.residueField x) := Algebra.TensorProduct.leftAlgebra
       Algebra.IsGeometricallyReduced K
         (ReducedTensorTower.Reduction (K ⊗[k] X.residueField x))) :
     IsGeometricallyReducedAt
-      (q ≫ pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) ξ := by
+      (q ≫ pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) ξ := by
   classical
-  let g := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let p : pullback f g ⟶ Spec (.of K) := pullback.snd f g
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let p : pullback f g ⟶ AlgebraicGeometry.Spec (.of K) := pullback.snd f g
   let z := q ξ
   let C : irreducibleComponents Y := genericPoints.component ⟨ξ, hξ⟩
   have hC : closure ({ξ} : Set Y) ∈ irreducibleComponents Y := by
     rw [(genericPoints.isGenericPoint ⟨ξ, hξ⟩).def]
     exact C.property
   have hfieldY : IsField (Y.presheaf.stalk ξ) :=
-    isField_stalk_of_closure_mem_irreducibleComponents Y ξ hC
+    AlgebraicGeometry.isField_stalk_of_closure_mem_irreducibleComponents Y ξ hC
   let : Field (Y.presheaf.stalk ξ) := hfieldY.toField
   apply (isGeometricallyReducedAt_iff_isGeometricallyReduced_stalk (q ≫ p) ξ).2
   have hqres : IsIso (q.residueFieldMap ξ) := by
@@ -512,12 +514,12 @@ private theorem isGeometricallyReducedAt_of_reducedTensorProduct
     refine ⟨IsLocalRing.residue _ a, ?_⟩
     change IsLocalRing.ResidueField.map (q.stalkMap ξ).hom (IsLocalRing.residue _ a) = _
     rw [IsLocalRing.ResidueField.map_residue, ha]
-  let T := Scheme.Pullback.Triplet.ofPoint z
-  let R := (Spec (.of k)).residueField (f T.x)
-  let R₀ := (Spec (.of k)).residueField T.s
+  let T := AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint z
+  let R := (AlgebraicGeometry.Spec (.of k)).residueField (f T.x)
+  let R₀ := (AlgebraicGeometry.Spec (.of k)).residueField T.s
   let A := X.residueField T.x
   let : Algebra k A := residueFieldAlgebra f T.x
-  let C₀ := (Spec (.of K)).residueField T.y
+  let C₀ := (AlgebraicGeometry.Spec (.of K)).residueField T.y
   have hxy : g T.y = f T.x := T.hy.trans T.hx.symm
   have hbase : T.s = f T.x := T.hy.symm.trans hxy
   let : T.s.asIdeal.IsPrime := T.s.isPrime
@@ -525,32 +527,32 @@ private theorem isGeometricallyReducedAt_of_reducedTensorProduct
   let : (f T.x).asIdeal.IsPrime := (f T.x).isPrime
   let eR : k ≃+* R :=
     ((f T.x).asIdeal.algEquivResidueFieldOfField).toRingEquiv.trans
-      (Scheme.Spec.residueFieldIso (.of k) (f T.x)).symm.commRingCatIsoToRingEquiv
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of k) (f T.x)).symm.commRingCatIsoToRingEquiv
   let eC : K ≃+* C₀ :=
     (T.y.asIdeal.algEquivResidueFieldOfField).toRingEquiv.trans
-      (Scheme.Spec.residueFieldIso (.of K) T.y).symm.commRingCatIsoToRingEquiv
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of K) T.y).symm.commRingCatIsoToRingEquiv
   let a : R →+* A := (f.residueFieldMap T.x).hom
   let b : R →+* C₀ := (g.residueFieldMap T.y).hom.comp
-    ((Spec (.of k)).residueFieldCongr hxy).inv.hom
+    ((AlgebraicGeometry.Spec (.of k)).residueFieldCongr hxy).inv.hom
   let a₀ : R₀ →+* A := (f.residueFieldMap T.x).hom.comp
-    ((Spec (.of k)).residueFieldCongr T.hx).inv.hom
+    ((AlgebraicGeometry.Spec (.of k)).residueFieldCongr T.hx).inv.hom
   let b₀ : R₀ →+* C₀ := (g.residueFieldMap T.y).hom.comp
-    ((Spec (.of k)).residueFieldCongr T.hy).inv.hom
+    ((AlgebraicGeometry.Spec (.of k)).residueFieldCongr T.hy).inv.hom
   have hpo₀ : IsPushout (CommRingCat.ofHom a₀) (CommRingCat.ofHom b₀)
       T.tensorInl T.tensorInr := IsPushout.of_hasPushout _ _
   have hpo : IsPushout (CommRingCat.ofHom a) (CommRingCat.ofHom b)
       T.tensorInl T.tensorInr := by
-    apply hpo₀.of_iso (Scheme.residueFieldCongr hbase) (Iso.refl _) (Iso.refl _) (Iso.refl _)
+    apply hpo₀.of_iso (AlgebraicGeometry.Scheme.residueFieldCongr hbase) (Iso.refl _) (Iso.refl _) (Iso.refl _)
     · ext z'
-      simp [a₀, a, Scheme.residueFieldCongr]
+      simp [a₀, a, AlgebraicGeometry.Scheme.residueFieldCongr]
     · ext z'
-      simp [b₀, b, Scheme.residueFieldCongr]
+      simp [b₀, b, AlgebraicGeometry.Scheme.residueFieldCongr]
     · simp
     · simp
   have hcommf : a.comp eR.toRingHom = algebraMap k A := by
-    have H := Scheme.Spec.algebraMap_residueFieldIso_inv (.of k) (f T.x)
+    have H := AlgebraicGeometry.Scheme.Spec.algebraMap_residueFieldIso_inv (.of k) (f T.x)
     have H' := congrArg (fun t => t ≫ f.residueFieldMap T.x) H
-    simp only [Category.assoc, Scheme.residue_residueFieldMap] at H'
+    simp only [Category.assoc, AlgebraicGeometry.Scheme.residue_residueFieldMap] at H'
     exact (congrArg CommRingCat.Hom.hom H')
   have hcommg : b.comp eR.toRingHom = eC.toRingHom.comp (algebraMap k K) :=
     specMap_residueFieldMap_comp_residueFieldEquiv k K (f T.x) T.y hxy
@@ -579,25 +581,25 @@ private theorem isGeometricallyReducedAt_of_reducedTensorProduct
   let c : D ≃+* T.tensor := (Algebra.TensorProduct.comm k K A).toRingEquiv.trans
     eTensor.symm.commRingCatIsoToRingEquiv
   let β : D →+* (pullback f g).residueField z :=
-    (Scheme.Pullback.ofPointTensor z).hom.comp c.toRingHom
+    (AlgebraicGeometry.Scheme.Pullback.ofPointTensor z).hom.comp c.toRingHom
   let ψ : Q →+* (pullback f g).residueField z :=
     Ideal.Quotient.lift (nilradical D) β fun _ hr => nilradical_le_ker_of_isReduced β hr
   let π : T.tensor →+* Q := (Ideal.Quotient.mk (nilradical D)).comp c.symm.toRingHom
   have hπψ : CommRingCat.ofHom π ≫ CommRingCat.ofHom ψ =
-      Scheme.Pullback.ofPointTensor z := by
+      AlgebraicGeometry.Scheme.Pullback.ofPointTensor z := by
     ext r
     change β (c.symm r) = _
     simp [β]
   have hψ : IsIso (CommRingCat.ofHom ψ) :=
     isIso_of_specMap_comp_eq_fromSpecResidueField z (CommRingCat.ofHom ψ)
-      (Spec.map (CommRingCat.ofHom π) ≫ T.SpecTensorTo) (by
-        have H : Spec.map (CommRingCat.ofHom ψ) ≫ Spec.map (CommRingCat.ofHom π) =
-            Spec.map (Scheme.Pullback.ofPointTensor z) :=
-          (Spec.map_comp (CommRingCat.ofHom π) (CommRingCat.ofHom ψ)).symm.trans
-            (congrArg Spec.map hπψ)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom π) ≫ T.SpecTensorTo) (by
+        have H : AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom π) =
+            AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Pullback.ofPointTensor z) :=
+          (AlgebraicGeometry.Spec.map_comp (CommRingCat.ofHom π) (CommRingCat.ofHom ψ)).symm.trans
+            (congrArg AlgebraicGeometry.Spec.map hπψ)
         exact (Category.assoc _ _ _).symm.trans
           ((congrArg (fun a => a ≫ T.SpecTensorTo) H).trans
-            (Scheme.Pullback.ofPointTensor_SpecTensorTo z)))
+            (AlgebraicGeometry.Scheme.Pullback.ofPointTensor_SpecTensorTo z)))
   have hresY : IsIso (Y.residue ξ) :=
     (ConcreteCategory.isIso_iff_bijective _).2
       ⟨(Y.residue ξ).hom.injective, Y.residue_surjective ξ⟩
@@ -605,10 +607,10 @@ private theorem isGeometricallyReducedAt_of_reducedTensorProduct
     asIso (CommRingCat.ofHom ψ) ≪≫ asIso (q.residueFieldMap ξ) ≪≫ (asIso (Y.residue ξ)).symm
   let : Algebra K D := Algebra.TensorProduct.leftAlgebra
   let : Algebra K (Y.presheaf.stalk ξ) :=
-    let : Algebra K ((Spec (.of K)).presheaf.stalk ((q ≫ p).base ξ)) :=
-      StructureSheaf.stalkAlgebra K ((q ≫ p).base ξ)
+    let : Algebra K ((AlgebraicGeometry.Spec (.of K)).presheaf.stalk ((q ≫ p).base ξ)) :=
+      AlgebraicGeometry.StructureSheaf.stalkAlgebra K ((q ≫ p).base ξ)
     ((q ≫ p).stalkMap ξ).hom.comp
-      (algebraMap K ((Spec (.of K)).presheaf.stalk ((q ≫ p).base ξ))) |>.toAlgebra
+      (algebraMap K ((AlgebraicGeometry.Spec (.of K)).presheaf.stalk ((q ≫ p).base ξ))) |>.toAlgebra
   have hd (t : K) : d.hom (algebraMap K Q t) =
       algebraMap K (Y.presheaf.stalk ξ) t := by
     apply (Y.residue ξ).hom.injective
@@ -616,23 +618,23 @@ private theorem isGeometricallyReducedAt_of_reducedTensorProduct
       have H := hpo'.inr_isoIsPushout_inv _ _ hTensor
       exact congrArg (fun h => h.hom t) H
     have hβ : ψ (algebraMap K Q t) = (p.residueFieldMap z) (eC t) := by
-      change (Scheme.Pullback.ofPointTensor z) (c (algebraMap K D t)) = _
+      change (AlgebraicGeometry.Scheme.Pullback.ofPointTensor z) (c (algebraMap K D t)) = _
       rw [hc]
       exact congrArg (fun h => h.hom (eC t))
-        (pushout.inr_desc _ _ (Scheme.Pullback.residueFieldCongr_inv_residueFieldMap_ofPoint z))
-    have heC : eC t = (Spec (.of K)).residue T.y
-        ((StructureSheaf.toStalk K T.y).hom t) :=
+        (pushout.inr_desc _ _ (AlgebraicGeometry.Scheme.Pullback.residueFieldCongr_inv_residueFieldMap_ofPoint z))
+    have heC : eC t = (AlgebraicGeometry.Spec (.of K)).residue T.y
+        ((AlgebraicGeometry.StructureSheaf.toStalk K T.y).hom t) :=
       congrArg (fun h => h.hom t)
-        (Scheme.Spec.algebraMap_residueFieldIso_inv (.of K) T.y)
+        (AlgebraicGeometry.Scheme.Spec.algebraMap_residueFieldIso_inv (.of K) T.y)
     change (Y.residue ξ) (d.hom (algebraMap K Q t)) = _
     have hdres : d.hom ≫ Y.residue ξ =
         CommRingCat.ofHom ψ ≫ q.residueFieldMap ξ := by simp [d]
     rw [← CommRingCat.comp_apply, hdres, CommRingCat.comp_apply]
     change (q.residueFieldMap ξ).hom (ψ (algebraMap K Q t)) = _
     rw [hβ, heC]
-    have H := Scheme.residue_residueFieldMap (q ≫ p) ξ
-    rw [Scheme.residueFieldMap_comp] at H
-    exact congrArg (fun h => h.hom ((StructureSheaf.toStalk K T.y).hom t)) H
+    have H := AlgebraicGeometry.Scheme.residue_residueFieldMap (q ≫ p) ξ
+    rw [AlgebraicGeometry.Scheme.residueFieldMap_comp] at H
+    exact congrArg (fun h => h.hom ((AlgebraicGeometry.StructureSheaf.toStalk K T.y).hom t)) H
   let e : Q ≃ₐ[K] (Y.presheaf.stalk ξ) := AlgEquiv.ofCommutes d.commRingCatIsoToRingEquiv hd
   have : Algebra.IsGeometricallyReduced K Q := hgeo
   exact Algebra.IsGeometricallyReduced.of_injective e.symm.toAlgHom e.symm.injective
@@ -645,16 +647,16 @@ is geometrically reduced. -/
   ega "IV 4.6.6" "more general",
   ega "IV 4.6.8" "First clause"]
 public theorem exists_finite_purelyInseparable_extension_geometricallyReduced_reduction
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] (hX : (irreducibleComponents X).Finite) :
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] (hX : (irreducibleComponents X).Finite) :
     ∃ (k' : Type u) (_ : Field k') (_ : Algebra k k')
       (_ : Module.Finite k k') (_ : IsPurelyInseparable k k'),
-      let g : Spec (.of k') ⟶ Spec (.of k) :=
-        Spec.map (CommRingCat.ofHom (algebraMap k k'))
-      let p : pullback f g ⟶ Spec (.of k') := pullback.snd f g
-      let I := Scheme.IdealSheafData.vanishingIdeal
-        (X := (pullback f g : Scheme.{u})) (⊤ : Closeds (pullback f g : Scheme.{u}))
-      GeometricallyReduced (I.subschemeι ≫ p) := by
+      let g : AlgebraicGeometry.Spec (.of k') ⟶ AlgebraicGeometry.Spec (.of k) :=
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))
+      let p : pullback f g ⟶ AlgebraicGeometry.Spec (.of k') := pullback.snd f g
+      let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+        (X := (pullback f g : AlgebraicGeometry.Scheme.{u})) (⊤ : Closeds (pullback f g : AlgebraicGeometry.Scheme.{u}))
+      AlgebraicGeometry.GeometricallyReduced (I.subschemeι ≫ p) := by
   classical
   let ι := genericPoints X
   let : Finite ι := genericPoints.finite hX
@@ -665,21 +667,21 @@ public theorem exists_finite_purelyInseparable_extension_geometricallyReduced_re
     exists_finite_common_purelyInseparable_extension_geometricallyReduced_fields
       k (fun x : ι => X.residueField x)
   refine ⟨↥F, inferInstance, inferInstance, hFfin, hFpure, ?_⟩
-  let g : Spec (.of ↥F) ⟶ Spec (.of k) :=
-    Spec.map (CommRingCat.ofHom (algebraMap k ↥F))
-  let p : pullback f g ⟶ Spec (.of ↥F) := pullback.snd f g
-  let I := Scheme.IdealSheafData.vanishingIdeal
-    (X := (pullback f g : Scheme.{u})) (⊤ : Closeds (pullback f g : Scheme.{u}))
+  let g : AlgebraicGeometry.Spec (.of ↥F) ⟶ AlgebraicGeometry.Spec (.of k) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k ↥F))
+  let p : pullback f g ⟶ AlgebraicGeometry.Spec (.of ↥F) := pullback.snd f g
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+    (X := (pullback f g : AlgebraicGeometry.Scheme.{u})) (⊤ : Closeds (pullback f g : AlgebraicGeometry.Scheme.{u}))
   let Y := I.subscheme
   let q := I.subschemeι
   have hfull : Set.range q = Set.univ := by
-    simp [q, I, Scheme.IdealSheafData.range_subschemeι]
-  have : IsReduced Y := Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
-  change GeometricallyReduced (q ≫ p)
+    simp [q, I, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
+  have : AlgebraicGeometry.IsReduced Y := Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+  change AlgebraicGeometry.GeometricallyReduced (q ≫ p)
   apply geometricallyReduced_of_isGeometricallyReducedAt_genericPoints (q ≫ p)
   intro ξ hξ
   let z := q ξ
-  have hz : z ∈ genericPoints (pullback f g : Scheme.{u}) :=
+  have hz : z ∈ genericPoints (pullback f g : AlgebraicGeometry.Scheme.{u}) :=
     genericPoints_map_of_closedImmersion_fullRange q hfull ξ hξ
   have hx : pullback.fst f g z ∈ genericPoints X :=
     genericPoints_map_of_flat (pullback.fst f g) z hz
@@ -687,3 +689,4 @@ public theorem exists_finite_purelyInseparable_extension_geometricallyReduced_re
   exact isGeometricallyReducedAt_of_reducedTensorProduct k ↥F f q ξ hξ (hFgeo x)
 
 end AlgebraicGeometry
+end Stacks

@@ -93,12 +93,12 @@ end Stacks.ShortComplex
 
 namespace Crystalline
 
-attribute [local instance] monoidalCategorySchemeModules
+attribute [local instance] Stacks.Crystalline.monoidalCategorySchemeModules
 
 namespace GlobalCrystallineSituation
 
-variable {S : GlobalCrystallineSituation.{u}}
-  (M : SheafOfModules.{u} (crystallineStructureSheaf S)) (A : Thickening S)
+variable {S : Stacks.Crystalline.GlobalCrystallineSituation.{u}}
+  (M : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)) (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S)
 
 /-! ### The comparison map of [Stacks, Tag 07IQ] on the ambient schemes -/
 
@@ -107,26 +107,26 @@ on the ambient schemes.**  It is the adjoint transpose of the `f`-map
 `Crystalline.GlobalCrystallineSituation.firstOrderAmbientInclMap` along the adjunction between
 `AlgebraicGeometry.Scheme.Modules.pullback` and `AlgebraicGeometry.Scheme.Modules.pushforward`
 at the morphism of schemes `p₀ : T' ⟶ T`. -/
-def ambientSchemeCrystalComparison :
-    (Scheme.Modules.pullback (firstOrderThickeningSiteP₀ S A).targetHom.hom).obj
-        (Thickening.ambientSchemeModule M A) ⟶
-      Thickening.ambientSchemeModule M (firstOrderThickeningObject S A) :=
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.ambientSchemeCrystalComparison :
+    (Scheme.Modules.pullback (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A).targetHom.hom).obj
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A) ⟶
+      Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A) :=
   ((Scheme.Modules.pullbackPushforwardAdjunction
-    (firstOrderThickeningSiteP₀ S A).targetHom.hom).homEquiv _ _).symm
-      (firstOrderAmbientInclMap M A)
+    (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A).targetHom.hom).homEquiv _ _).symm
+      (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientInclMap M A)
 
 /-- **The comparison map recovers the `f`-map** when composed with the unit of the
 adjunction. -/
-theorem unit_comp_map_ambientSchemeCrystalComparison :
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.unit_comp_map_ambientSchemeCrystalComparison :
     (Scheme.Modules.pullbackPushforwardAdjunction
-          (firstOrderThickeningSiteP₀ S A).targetHom.hom).unit.app
-        (Thickening.ambientSchemeModule M A) ≫
-      (Scheme.Modules.pushforward (firstOrderThickeningSiteP₀ S A).targetHom.hom).map
-        (ambientSchemeCrystalComparison M A) =
-    firstOrderAmbientInclMap M A := by
+          (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A).targetHom.hom).unit.app
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A) ≫
+      (Scheme.Modules.pushforward (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A).targetHom.hom).map
+        (Stacks.Crystalline.GlobalCrystallineSituation.ambientSchemeCrystalComparison M A) =
+    Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientInclMap M A := by
   have h : (Scheme.Modules.pullbackPushforwardAdjunction
-      (firstOrderThickeningSiteP₀ S A).targetHom.hom).homEquiv _ _
-        (ambientSchemeCrystalComparison M A) = firstOrderAmbientInclMap M A :=
+      (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A).targetHom.hom).homEquiv _ _
+        (Stacks.Crystalline.GlobalCrystallineSituation.ambientSchemeCrystalComparison M A) = Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientInclMap M A :=
     Equiv.apply_symm_apply _ _
   rwa [Adjunction.homEquiv_unit] at h
 
@@ -137,24 +137,24 @@ splittings.**  It is the projection-formula map
 `Crystalline.firstOrderThickeningProjectionFormulaMap` followed by the direct image along `p₀`
 of the comparison map
 `Crystalline.GlobalCrystallineSituation.ambientSchemeCrystalComparison`. -/
-def firstOrderTensorToAmbient :
-    firstOrderThickeningTensorUnitRestriction A.thickening.target S.S.scheme A.toBase.hom
-        (Thickening.ambientSchemeModule M A) ⟶
-      (Scheme.Modules.pushforward (firstOrderThickeningSiteP₀ S A).targetHom.hom).obj
-        (Thickening.ambientSchemeModule M (firstOrderThickeningObject S A)) :=
-  firstOrderThickeningProjectionFormulaMap A.thickening.target S.S.scheme A.toBase.hom
-      (Thickening.ambientSchemeModule M A) ≫
-    (Scheme.Modules.pushforward (firstOrderThickeningSiteP₀ S A).targetHom.hom).map
-      (ambientSchemeCrystalComparison M A)
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.firstOrderTensorToAmbient :
+    Stacks.Crystalline.firstOrderThickeningTensorUnitRestriction A.thickening.target S.S.scheme A.toBase.hom
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A) ⟶
+      (Scheme.Modules.pushforward (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A).targetHom.hom).obj
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningObject S A)) :=
+  Stacks.Crystalline.firstOrderThickeningProjectionFormulaMap A.thickening.target S.S.scheme A.toBase.hom
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A) ≫
+    (Scheme.Modules.pushforward (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A).targetHom.hom).map
+      (Stacks.Crystalline.GlobalCrystallineSituation.ambientSchemeCrystalComparison M A)
 
 /-- **The comparison of the middle terms is an isomorphism** as soon as the comparison map of
 [Stacks, Tag 07IQ] at `p₀` is one. -/
-theorem isIso_firstOrderTensorToAmbient
-    (M : SheafOfModules.{u} (crystallineStructureSheaf S)) (A : Thickening S)
-    (hc : IsIso (ambientSchemeCrystalComparison M A)) :
-    IsIso (firstOrderTensorToAmbient M A) :=
-  IsIso.comp_isIso' (isIso_firstOrderThickeningProjectionFormulaMap _ _ _ _)
-    (((Scheme.Modules.pushforward (firstOrderThickeningSiteP₀ S A).targetHom.hom).mapIso
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.isIso_firstOrderTensorToAmbient
+    (M : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)) (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S)
+    (hc : IsIso (Stacks.Crystalline.GlobalCrystallineSituation.ambientSchemeCrystalComparison M A)) :
+    IsIso (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderTensorToAmbient M A) :=
+  IsIso.comp_isIso' (Stacks.Crystalline.isIso_firstOrderThickeningProjectionFormulaMap _ _ _ _)
+    (((Scheme.Modules.pushforward (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A).targetHom.hom).mapIso
       (@asIso _ _ _ _ _ hc)).isIso_hom)
 
 /-! ### The comparison of the kernel with `F_T ⊗ Ω` -/
@@ -165,13 +165,13 @@ inclusion `Crystalline.firstOrderThickeningTensorInr` of `F_T ⊗_{𝒪_T} Ω_{T
 `Crystalline.GlobalCrystallineSituation.firstOrderTensorToAmbient` of the middle terms and by
 the retraction `Crystalline.GlobalCrystallineSituation.firstOrderAmbientRetraction` of the
 kernel inclusion. -/
-def firstOrderKernelComparison :
-    firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
-        (Thickening.ambientSchemeModule M A) ⟶
-      firstOrderAmbientKernel M A :=
-  firstOrderThickeningTensorInr A.thickening.target S.S.scheme A.toBase.hom
-      (Thickening.ambientSchemeModule M A) ≫
-    firstOrderTensorToAmbient M A ≫ firstOrderAmbientRetraction M A
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.firstOrderKernelComparison :
+    Stacks.Crystalline.firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A) ⟶
+      Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientKernel M A :=
+  Stacks.Crystalline.firstOrderThickeningTensorInr A.thickening.target S.S.scheme A.toBase.hom
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A) ≫
+    Stacks.Crystalline.GlobalCrystallineSituation.firstOrderTensorToAmbient M A ≫ Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientRetraction M A
 
 /-- **The comparison of the middle terms carries one section to the other as soon as the
 projection-formula map does**: if the comorphism `g ↦ (g, 0)` of `p₀` tensored with `F_T`, read
@@ -179,52 +179,52 @@ through the right unitor, composes with `Crystalline.firstOrderThickeningProject
 the unit of the adjunction between `p₀^*` and `p₀_*`, then it composes with
 `Crystalline.GlobalCrystallineSituation.firstOrderTensorToAmbient` to
 `Crystalline.GlobalCrystallineSituation.firstOrderAmbientInclMap`. -/
-theorem firstOrderTensorToAmbient_whiskerLeft_inlSheaf
-    (h : (Thickening.ambientSchemeModule M A ◁
-        firstOrderThickeningInlSheaf A.thickening.target S.S.scheme A.toBase.hom) ≫
-          firstOrderThickeningProjectionFormulaMap A.thickening.target S.S.scheme A.toBase.hom
-            (Thickening.ambientSchemeModule M A) =
-        (ρ_ (Thickening.ambientSchemeModule M A)).hom ≫
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.firstOrderTensorToAmbient_whiskerLeft_inlSheaf
+    (h : (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A ◁
+        Stacks.Crystalline.firstOrderThickeningInlSheaf A.thickening.target S.S.scheme A.toBase.hom) ≫
+          Stacks.Crystalline.firstOrderThickeningProjectionFormulaMap A.thickening.target S.S.scheme A.toBase.hom
+            (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A) =
+        (ρ_ (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)).hom ≫
           (Scheme.Modules.pullbackPushforwardAdjunction
-              (firstOrderThickeningSiteP₀ S A).targetHom.hom).unit.app
-            (Thickening.ambientSchemeModule M A)) :
-    (Thickening.ambientSchemeModule M A ◁
-        firstOrderThickeningInlSheaf A.thickening.target S.S.scheme A.toBase.hom) ≫
-          firstOrderTensorToAmbient M A =
-      (ρ_ (Thickening.ambientSchemeModule M A)).hom ≫ firstOrderAmbientInclMap M A := by
-  have e1 : (Thickening.ambientSchemeModule M A ◁
-        firstOrderThickeningInlSheaf A.thickening.target S.S.scheme A.toBase.hom) ≫
-          firstOrderTensorToAmbient M A =
-      ((Thickening.ambientSchemeModule M A ◁
-        firstOrderThickeningInlSheaf A.thickening.target S.S.scheme A.toBase.hom) ≫
-          firstOrderThickeningProjectionFormulaMap A.thickening.target S.S.scheme A.toBase.hom
-            (Thickening.ambientSchemeModule M A)) ≫
-        (Scheme.Modules.pushforward (firstOrderThickeningSiteP₀ S A).targetHom.hom).map
-          (ambientSchemeCrystalComparison M A) :=
+              (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A).targetHom.hom).unit.app
+            (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)) :
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A ◁
+        Stacks.Crystalline.firstOrderThickeningInlSheaf A.thickening.target S.S.scheme A.toBase.hom) ≫
+          Stacks.Crystalline.GlobalCrystallineSituation.firstOrderTensorToAmbient M A =
+      (ρ_ (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)).hom ≫ Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientInclMap M A := by
+  have e1 : (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A ◁
+        Stacks.Crystalline.firstOrderThickeningInlSheaf A.thickening.target S.S.scheme A.toBase.hom) ≫
+          Stacks.Crystalline.GlobalCrystallineSituation.firstOrderTensorToAmbient M A =
+      ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A ◁
+        Stacks.Crystalline.firstOrderThickeningInlSheaf A.thickening.target S.S.scheme A.toBase.hom) ≫
+          Stacks.Crystalline.firstOrderThickeningProjectionFormulaMap A.thickening.target S.S.scheme A.toBase.hom
+            (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)) ≫
+        (Scheme.Modules.pushforward (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderThickeningSiteP₀ S A).targetHom.hom).map
+          (Stacks.Crystalline.GlobalCrystallineSituation.ambientSchemeCrystalComparison M A) :=
     (Category.assoc _ _ _).symm
   rw [e1, h]
   exact (Category.assoc _ _ _).trans
-    (congrArg (fun k ↦ (ρ_ (Thickening.ambientSchemeModule M A)).hom ≫ k)
-      (unit_comp_map_ambientSchemeCrystalComparison M A))
+    (congrArg (fun k ↦ (ρ_ (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)).hom ≫ k)
+      (Stacks.Crystalline.GlobalCrystallineSituation.unit_comp_map_ambientSchemeCrystalComparison M A))
 
 /-- **The canonical morphism `F_T ⊗_{𝒪_T} Ω_{T/S,δ} ⟶ ker(i^*)` is an isomorphism**, the
 identification of [Stacks, Tag 07J6] at the level of sheaves of `𝒪_T`-modules, provided the
 comparison map `Crystalline.GlobalCrystallineSituation.ambientSchemeCrystalComparison` is an
 isomorphism (`hc`) and `Crystalline.GlobalCrystallineSituation.firstOrderTensorToAmbient` carries
 the section `p₀^♯ ⊗ F_T` of one splitting to the section `p₀^*` of the other (`hnorm`). -/
-theorem isIso_firstOrderKernelComparison
-    (hc : IsIso (ambientSchemeCrystalComparison M A))
-    (hnorm : (Thickening.ambientSchemeModule M A ◁
-        firstOrderThickeningInlSheaf A.thickening.target S.S.scheme A.toBase.hom) ≫
-          firstOrderTensorToAmbient M A =
-        (ρ_ (Thickening.ambientSchemeModule M A)).hom ≫ firstOrderAmbientInclMap M A) :
-    IsIso (firstOrderKernelComparison M A) :=
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.isIso_firstOrderKernelComparison
+    (hc : IsIso (Stacks.Crystalline.GlobalCrystallineSituation.ambientSchemeCrystalComparison M A))
+    (hnorm : (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A ◁
+        Stacks.Crystalline.firstOrderThickeningInlSheaf A.thickening.target S.S.scheme A.toBase.hom) ≫
+          Stacks.Crystalline.GlobalCrystallineSituation.firstOrderTensorToAmbient M A =
+        (ρ_ (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)).hom ≫ Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientInclMap M A) :
+    IsIso (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderKernelComparison M A) :=
   Stacks.ShortComplex.isIso_of_splitting_of_section_eq
-    (firstOrderThickeningStructureTensorSplitting A.thickening.target S.S.scheme A.toBase.hom
-      (Thickening.ambientSchemeModule M A))
-    (firstOrderAmbientSplitting M A)
-    (@asIso _ _ _ _ _ (isIso_firstOrderTensorToAmbient M A hc))
-    (ρ_ (Thickening.ambientSchemeModule M A)) hnorm
+    (Stacks.Crystalline.firstOrderThickeningStructureTensorSplitting A.thickening.target S.S.scheme A.toBase.hom
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A))
+    (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientSplitting M A)
+    (@asIso _ _ _ _ _ (Stacks.Crystalline.GlobalCrystallineSituation.isIso_firstOrderTensorToAmbient M A hc))
+    (ρ_ (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)) hnorm
 
 /-- **The identification of [Stacks, Tag 07J6] as an isomorphism**, under the hypotheses of
 `Crystalline.GlobalCrystallineSituation.isIso_firstOrderKernelComparison`:
@@ -233,26 +233,26 @@ theorem isIso_firstOrderKernelComparison
 
 whose underlying morphism is the canonical one
 `Crystalline.GlobalCrystallineSituation.firstOrderKernelComparison`. -/
-def firstOrderKernelIso
-    (hc : IsIso (ambientSchemeCrystalComparison M A))
-    (hnorm : (Thickening.ambientSchemeModule M A ◁
-        firstOrderThickeningInlSheaf A.thickening.target S.S.scheme A.toBase.hom) ≫
-          firstOrderTensorToAmbient M A =
-        (ρ_ (Thickening.ambientSchemeModule M A)).hom ≫ firstOrderAmbientInclMap M A) :
-    firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
-        (Thickening.ambientSchemeModule M A) ≅
-      firstOrderAmbientKernel M A :=
-  @asIso _ _ _ _ _ (isIso_firstOrderKernelComparison M A hc hnorm)
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.firstOrderKernelIso
+    (hc : IsIso (Stacks.Crystalline.GlobalCrystallineSituation.ambientSchemeCrystalComparison M A))
+    (hnorm : (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A ◁
+        Stacks.Crystalline.firstOrderThickeningInlSheaf A.thickening.target S.S.scheme A.toBase.hom) ≫
+          Stacks.Crystalline.GlobalCrystallineSituation.firstOrderTensorToAmbient M A =
+        (ρ_ (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)).hom ≫ Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientInclMap M A) :
+    Stacks.Crystalline.firstOrderThickeningTensorDifferentials A.thickening.target S.S.scheme A.toBase.hom
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A) ≅
+      Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientKernel M A :=
+  @asIso _ _ _ _ _ (Stacks.Crystalline.GlobalCrystallineSituation.isIso_firstOrderKernelComparison M A hc hnorm)
 
 /-- The isomorphism of
 `Crystalline.GlobalCrystallineSituation.firstOrderKernelIso` is the canonical morphism. -/
-theorem firstOrderKernelIso_hom
-    (hc : IsIso (ambientSchemeCrystalComparison M A))
-    (hnorm : (Thickening.ambientSchemeModule M A ◁
-        firstOrderThickeningInlSheaf A.thickening.target S.S.scheme A.toBase.hom) ≫
-          firstOrderTensorToAmbient M A =
-        (ρ_ (Thickening.ambientSchemeModule M A)).hom ≫ firstOrderAmbientInclMap M A) :
-    (firstOrderKernelIso M A hc hnorm).hom = firstOrderKernelComparison M A := rfl
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.firstOrderKernelIso_hom
+    (hc : IsIso (Stacks.Crystalline.GlobalCrystallineSituation.ambientSchemeCrystalComparison M A))
+    (hnorm : (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A ◁
+        Stacks.Crystalline.firstOrderThickeningInlSheaf A.thickening.target S.S.scheme A.toBase.hom) ≫
+          Stacks.Crystalline.GlobalCrystallineSituation.firstOrderTensorToAmbient M A =
+        (ρ_ (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemeModule M A)).hom ≫ Stacks.Crystalline.GlobalCrystallineSituation.firstOrderAmbientInclMap M A) :
+    (Stacks.Crystalline.GlobalCrystallineSituation.firstOrderKernelIso M A hc hnorm).hom = Stacks.Crystalline.GlobalCrystallineSituation.firstOrderKernelComparison M A := rfl
 
 end GlobalCrystallineSituation
 

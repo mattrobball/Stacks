@@ -49,15 +49,17 @@ squares feed the hypothesis are pairs of those.
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The coherence of Stacks 03LU against Stacks 03LW for étale representable morphisms.**  The
 composition comparison of the pullbacks of modules followed by the identification of the pullback
@@ -135,7 +137,7 @@ datum for modules**, with no hypothesis: the first dictionary square
 as the implementation notes of
 `StacksFrontier/AlgebraicGeometry/Spaces/ChartModuleGlueingEquivalence.lean` require. -/
 theorem isChartModuleCocycle_sliceToChartModuleTransitionFamily_unconditional
-    (D : SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X)) :
+    (D : CategoryTheory.SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X)) :
     IsChartModuleCocycle B S hS X (sliceToChartModuleFamily B S hS X D)
       (sliceToChartModuleTransitionFamily B S hS X D) :=
   isChartModuleCocycle_sliceToChartModuleTransitionFamily_of_square B S hS X D
@@ -144,3 +146,4 @@ theorem isChartModuleCocycle_sliceToChartModuleTransitionFamily_unconditional
 end AlgebraicGeometry.Space
 
 end
+end Stacks

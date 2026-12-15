@@ -105,7 +105,7 @@ theorem zeroScheme_coord₁ :
       (Stacks.LineBundle.inverseSituation Y L₁).zeroSection.ker.comap (firstProj Y L₁ L₂) :=
   (AlgebraicGeometry.zeroScheme_eq_of_iso (Stacks.Divisors.pullbackCompIso (firstProj Y L₁ L₂)
       (Stacks.LineBundle.lineBundleProj Y L₁) L₁)
-      (s := pullbackGlobalSections (firstProj Y L₁ L₂)
+      (s := AlgebraicGeometry.pullbackGlobalSections (firstProj Y L₁ L₂)
         (Stacks.LineBundle.lineBundlePullback Y L₁) (Stacks.LineBundle.fibreCoordinate Y L₁))
       (t := coord₁ Y L₁ L₂) rfl).symm.trans
     ((Stacks.Divisors.zeroScheme_pullback (firstProj Y L₁ L₂)
@@ -127,7 +127,7 @@ theorem zeroScheme_coord₂Pre :
       (Stacks.LineBundle.inverseSituation Y L₂).zeroSection.ker.comap (secondProj Y L₁ L₂) :=
   (AlgebraicGeometry.zeroScheme_eq_of_iso (Stacks.Divisors.pullbackCompIso
       (secondProj Y L₁ L₂) (Stacks.LineBundle.lineBundleProj Y L₂) L₂)
-      (s := pullbackGlobalSections (secondProj Y L₁ L₂)
+      (s := AlgebraicGeometry.pullbackGlobalSections (secondProj Y L₁ L₂)
         (Stacks.LineBundle.lineBundlePullback Y L₂) (Stacks.LineBundle.fibreCoordinate Y L₂))
       (t := coord₂Pre Y L₁ L₂) rfl).symm.trans
     ((Stacks.Divisors.zeroScheme_pullback (secondProj Y L₁ L₂)
@@ -164,7 +164,7 @@ include h₁ h₂ in
 first projection factors through the zero section** of the first line bundle. -/
 theorem pullbackGlobalSections_coord₁_eq_zero_iff {W : Scheme.{u}}
     (f : W ⟶ totalSpace Y L₁ L₂) :
-    pullbackGlobalSections f ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₁)
+    AlgebraicGeometry.pullbackGlobalSections f ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₁)
         (coord₁ Y L₁ L₂) = 0 ↔
       ∃ g : W ⟶ Y,
         g ≫ (Stacks.LineBundle.inverseSituation Y L₁).zeroSection = f ≫ firstProj Y L₁ L₂ :=
@@ -184,7 +184,7 @@ include h₁ h₂ in
 second projection factors through the zero section** of the second line bundle. -/
 theorem pullbackGlobalSections_coord₂_eq_zero_iff {W : Scheme.{u}}
     (f : W ⟶ totalSpace Y L₁ L₂) :
-    pullbackGlobalSections f ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₂)
+    AlgebraicGeometry.pullbackGlobalSections f ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₂)
         (coord₂ Y L₁ L₂) = 0 ↔
       ∃ g : W ⟶ Y,
         g ≫ (Stacks.LineBundle.inverseSituation Y L₂).zeroSection = f ≫ secondProj Y L₁ L₂ :=
@@ -208,9 +208,9 @@ include h₁ h₂ in
 coordinates. -/
 theorem pullbackGlobalSections_coordProduct_eq_zero_of_coord₁ {W : Scheme.{u}}
     (f : W ⟶ totalSpace Y L₁ L₂)
-    (hc : pullbackGlobalSections f ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₁)
+    (hc : AlgebraicGeometry.pullbackGlobalSections f ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₁)
       (coord₁ Y L₁ L₂) = 0) :
-    pullbackGlobalSections f
+    AlgebraicGeometry.pullbackGlobalSections f
       (Stacks.Divisors.tensorModules ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₁)
         ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₂)) (coordProduct Y L₁ L₂) = 0 :=
   (Stacks.Divisors.pullbackGlobalSections_eq_zero_iff_le_ker _ (coordProduct Y L₁ L₂) f).mpr
@@ -223,9 +223,9 @@ include h₁ h₂ in
 coordinates. -/
 theorem pullbackGlobalSections_coordProduct_eq_zero_of_coord₂ {W : Scheme.{u}}
     (f : W ⟶ totalSpace Y L₁ L₂)
-    (hc : pullbackGlobalSections f ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₂)
+    (hc : AlgebraicGeometry.pullbackGlobalSections f ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₂)
       (coord₂ Y L₁ L₂) = 0) :
-    pullbackGlobalSections f
+    AlgebraicGeometry.pullbackGlobalSections f
       (Stacks.Divisors.tensorModules ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₁)
         ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₂)) (coordProduct Y L₁ L₂) = 0 :=
   (Stacks.Divisors.pullbackGlobalSections_eq_zero_iff_le_ker _ (coordProduct Y L₁ L₂) f).mpr
@@ -238,10 +238,10 @@ include h₁ h₂ in
 `z₁ ⊗ z₂ - q^*s` exactly when the ideal of `D` lies in the kernel of its composite with `q`.** -/
 theorem pullbackGlobalSections_equation_eq_zero_iff {W : Scheme.{u}}
     (f : W ⟶ totalSpace Y L₁ L₂)
-    (hp : pullbackGlobalSections f
+    (hp : AlgebraicGeometry.pullbackGlobalSections f
       (Stacks.Divisors.tensorModules ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₁)
         ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₂)) (coordProduct Y L₁ L₂) = 0) :
-    pullbackGlobalSections f
+    AlgebraicGeometry.pullbackGlobalSections f
           (Stacks.Divisors.tensorModules ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₁)
             ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₂)) (equation Y L₁ L₂ s) = 0 ↔
       zeroIdeal Y L₁ L₂ s ≤ (f ≫ totalProj Y L₁ L₂).ker := by
@@ -249,7 +249,7 @@ theorem pullbackGlobalSections_equation_eq_zero_iff {W : Scheme.{u}}
     Stacks.PullbackTensorIso.pullbackTensorSection]
   exact (Stacks.Divisors.pullbackGlobalSections_iso_eq_zero_iff f
     (Stacks.AlgebraicGeometry.ModuleLimits.pullbackTensorIso (totalProj Y L₁ L₂) L₁ L₂)
-    (pullbackGlobalSections (totalProj Y L₁ L₂) (Stacks.Divisors.tensorModules L₁ L₂) s)).trans
+    (AlgebraicGeometry.pullbackGlobalSections (totalProj Y L₁ L₂) (Stacks.Divisors.tensorModules L₁ L₂) s)).trans
     ((Stacks.Divisors.pullbackGlobalSections_comp_eq_zero_iff f (totalProj Y L₁ L₂)
       (Stacks.Divisors.tensorModules L₁ L₂) s).symm.trans
       (Stacks.Divisors.pullbackGlobalSections_eq_zero_iff_le_ker
@@ -262,13 +262,13 @@ include h₁ h₂ in
 killed by `f' ≫ ι`. -/
 theorem pullbackGlobalSections_section₁_eq_zero_iff {W : Scheme.{u}}
     (f' : W ⟶ (spaceIdeal Y L₁ L₂ s).subscheme) :
-    pullbackGlobalSections f' ((Scheme.Modules.pullback (proj Y L₁ L₂ s)).obj L₁)
+    AlgebraicGeometry.pullbackGlobalSections f' ((Scheme.Modules.pullback (proj Y L₁ L₂ s)).obj L₁)
         (section₁ Y L₁ L₂ s) = 0 ↔
-      pullbackGlobalSections (f' ≫ spaceι Y L₁ L₂ s)
+      AlgebraicGeometry.pullbackGlobalSections (f' ≫ spaceι Y L₁ L₂ s)
         ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₁) (coord₁ Y L₁ L₂) = 0 :=
   (Stacks.Divisors.pullbackGlobalSections_iso_eq_zero_iff f'
       (Stacks.Divisors.pullbackCompIso (spaceι Y L₁ L₂ s) (totalProj Y L₁ L₂) L₁)
-      (pullbackGlobalSections (spaceι Y L₁ L₂ s)
+      (AlgebraicGeometry.pullbackGlobalSections (spaceι Y L₁ L₂ s)
         ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₁) (coord₁ Y L₁ L₂))).trans
     (Stacks.Divisors.pullbackGlobalSections_comp_eq_zero_iff f' (spaceι Y L₁ L₂ s)
       ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₁) (coord₁ Y L₁ L₂)).symm
@@ -278,13 +278,13 @@ include h₁ h₂ in
 killed by `f' ≫ ι`. -/
 theorem pullbackGlobalSections_section₂_eq_zero_iff {W : Scheme.{u}}
     (f' : W ⟶ (spaceIdeal Y L₁ L₂ s).subscheme) :
-    pullbackGlobalSections f' ((Scheme.Modules.pullback (proj Y L₁ L₂ s)).obj L₂)
+    AlgebraicGeometry.pullbackGlobalSections f' ((Scheme.Modules.pullback (proj Y L₁ L₂ s)).obj L₂)
         (section₂ Y L₁ L₂ s) = 0 ↔
-      pullbackGlobalSections (f' ≫ spaceι Y L₁ L₂ s)
+      AlgebraicGeometry.pullbackGlobalSections (f' ≫ spaceι Y L₁ L₂ s)
         ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₂) (coord₂ Y L₁ L₂) = 0 :=
   (Stacks.Divisors.pullbackGlobalSections_iso_eq_zero_iff f'
       (Stacks.Divisors.pullbackCompIso (spaceι Y L₁ L₂ s) (totalProj Y L₁ L₂) L₂)
-      (pullbackGlobalSections (spaceι Y L₁ L₂ s)
+      (AlgebraicGeometry.pullbackGlobalSections (spaceι Y L₁ L₂ s)
         ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₂) (coord₂ Y L₁ L₂))).trans
     (Stacks.Divisors.pullbackGlobalSections_comp_eq_zero_iff f' (spaceι Y L₁ L₂ s)
       ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₂) (coord₂ Y L₁ L₂)).symm

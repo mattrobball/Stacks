@@ -104,6 +104,7 @@ the degreewise composite nor its assembly is built here.
 * [Stacks Project, Tag 07LF](https://stacks.math.columbia.edu/tag/07LF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -113,7 +114,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
 
 universe u v w r
 
@@ -280,7 +281,7 @@ This is the realisation in which [Stacks, Tag 07L9] and [Stacks, Tag 07LA] are r
 `(wholeSpaceSystemEnvelope hp n).ring`, which is the one the system of [Stacks, Tag 07JN] is
 built from; `...SmallSite.wholeSpaceSystemEnvelopeRingEquiv` identifies them. -/
 noncomputable abbrev wholeSpaceEnvelopeDPRing (n : ℕ) : DividedPowerRing.{u} :=
-  _root_.Crystalline.completedTensorPowerDividedPowerRing (affineSituation S hp)
+  completedTensorPowerDividedPowerRing (affineSituation S hp)
     (wholeSpacePresentation S hp)
     (wholeSpacePresentation_surjective S hp) n
 
@@ -300,7 +301,7 @@ theorem isDPMorphism_wholeSpaceSystemEnvelopeRingEquiv (n : ℕ) :
         ((wholeSpaceSystemEnvelope hp n).ring : Type u) →+*
           ((wholeSpaceEnvelopeRing hp).obj (SimplexCategory.mk n) : Type u)) :=
   DividedPowerRing.isDPMorphism_ringEquivOfEq
-    (_root_.Crystalline.tensorPowerEnvelopeThickening_ring_eq (affineSituation S hp)
+    (tensorPowerEnvelopeThickening_ring_eq (affineSituation S hp)
       (wholeSpacePresentation S hp)
       (wholeSpacePresentation_surjective S hp) n)
 
@@ -314,7 +315,7 @@ theorem ideal_map_wholeSpaceSystemEnvelopeRingEquiv (n : ℕ) :
             ((wholeSpaceEnvelopeRing hp).obj (SimplexCategory.mk n) : Type u)) =
       (wholeSpaceEnvelopeDPRing hp n).ideal :=
   DividedPowerRing.ideal_map_ringEquivOfEq
-    (_root_.Crystalline.tensorPowerEnvelopeThickening_ring_eq (affineSituation S hp)
+    (tensorPowerEnvelopeThickening_ring_eq (affineSituation S hp)
       (wholeSpacePresentation S hp)
       (wholeSpacePresentation_surjective S hp) n)
 
@@ -324,16 +325,16 @@ omit [IsAffine S.X] [IsAffine S.S.scheme] in
 `Crystalline.isPAdicLevel_uniformLevel_add` at the object `D(n)` of the completed site,
 transported across the equality of the two realisations. -/
 theorem isPAdicLevel_wholeSpaceEnvelopeDPRing (n e : ℕ) :
-    _root_.Crystalline.IsPAdicLevel (wholeSpaceEnvelopeDPRing hp n).ideal
+    IsPAdicLevel (wholeSpaceEnvelopeDPRing hp n).ideal
       (wholeSpaceEnvelopeDPRing hp n).dividedPowers (affineSituation S hp).p
-      (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) :=
+      (uniformLevel (affineSituation S hp) + e) :=
   Eq.subst (motive := fun R : DividedPowerRing.{u} ↦
-      _root_.Crystalline.IsPAdicLevel R.ideal R.dividedPowers (affineSituation S hp).p
-        (_root_.Crystalline.uniformLevel (affineSituation S hp) + e))
-    (_root_.Crystalline.tensorPowerEnvelopeThickening_ring_eq (affineSituation S hp)
+      IsPAdicLevel R.ideal R.dividedPowers (affineSituation S hp).p
+        (uniformLevel (affineSituation S hp) + e))
+    (tensorPowerEnvelopeThickening_ring_eq (affineSituation S hp)
       (wholeSpacePresentation S hp)
       (wholeSpacePresentation_surjective S hp) n)
-    (_root_.Crystalline.isPAdicLevel_uniformLevel_add (wholeSpaceSystemEnvelope hp n) e)
+    (isPAdicLevel_uniformLevel_add (wholeSpaceSystemEnvelope hp n) e)
 
 /-- **The section ring of the level `(n, e)` of the system of [Stacks, Tag 07JN] is
 `D(n)/(p)^{N + e}` as a divided power ring**, in the spelling
@@ -357,7 +358,7 @@ theorem isDPMorphism_wholeSpaceEnvelopeRingLevelEquiv (n e : ℕ) :
       (crysDividedPowers S (((wholeSpaceSystem S hp).obj (op (SimplexCategory.mk n))).obj e).obj)
       (DividedPowers.quotientDividedPowers (wholeSpaceEnvelopeDPRing hp n).ideal
         (wholeSpaceEnvelopeDPRing hp n).dividedPowers (affineSituation S hp).p
-        (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)
+        (uniformLevel (affineSituation S hp) + e)
         (isPAdicLevel_wholeSpaceEnvelopeDPRing hp n e).1
         (isPAdicLevel_wholeSpaceEnvelopeDPRing hp n e).2)
       (wholeSpaceEnvelopeRingLevelEquiv hp n e :
@@ -367,14 +368,14 @@ theorem isDPMorphism_wholeSpaceEnvelopeRingLevelEquiv (n e : ℕ) :
             DividedPowers.pAdicIdeal
                 (A := ((wholeSpaceEnvelopeRing hp).obj (SimplexCategory.mk n) : Type u))
                 (affineSituation S hp).p ^
-              (_root_.Crystalline.uniformLevel (affineSituation S hp) + e))) :=
+              (uniformLevel (affineSituation S hp) + e))) :=
   DividedPowers.IsDPMorphism.comp _
-    (_root_.Crystalline.isDPMorphism_quotientMap_pAdic
+    (Crystalline.isDPMorphism_quotientMap_pAdic
       (wholeSpaceSystemEnvelope hp n).ring.dividedPowers
       (wholeSpaceEnvelopeDPRing hp n).dividedPowers (affineSituation S hp).p
-      (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)
-      (_root_.Crystalline.isPAdicLevel_uniformLevel_add (wholeSpaceSystemEnvelope hp n) e).1
-      (_root_.Crystalline.isPAdicLevel_uniformLevel_add (wholeSpaceSystemEnvelope hp n) e).2
+      (uniformLevel (affineSituation S hp) + e)
+      (isPAdicLevel_uniformLevel_add (wholeSpaceSystemEnvelope hp n) e).1
+      (isPAdicLevel_uniformLevel_add (wholeSpaceSystemEnvelope hp n) e).2
       (isPAdicLevel_wholeSpaceEnvelopeDPRing hp n e).1
       (isPAdicLevel_wholeSpaceEnvelopeDPRing hp n e).2
       (wholeSpaceSystemEnvelopeRingEquiv hp n :
@@ -393,7 +394,7 @@ theorem isDPMorphism_wholeSpaceEnvelopeRingLevelEquiv_symm (n e : ℕ) :
     DividedPowers.IsDPMorphism
       (DividedPowers.quotientDividedPowers (wholeSpaceEnvelopeDPRing hp n).ideal
         (wholeSpaceEnvelopeDPRing hp n).dividedPowers (affineSituation S hp).p
-        (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)
+        (uniformLevel (affineSituation S hp) + e)
         (isPAdicLevel_wholeSpaceEnvelopeDPRing hp n e).1
         (isPAdicLevel_wholeSpaceEnvelopeDPRing hp n e).2)
       (crysDividedPowers S (((wholeSpaceSystem S hp).obj (op (SimplexCategory.mk n))).obj e).obj)
@@ -402,24 +403,24 @@ theorem isDPMorphism_wholeSpaceEnvelopeRingLevelEquiv_symm (n e : ℕ) :
             DividedPowers.pAdicIdeal
                 (A := ((wholeSpaceEnvelopeRing hp).obj (SimplexCategory.mk n) : Type u))
                 (affineSituation S hp).p ^
-              (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)) →+*
+              (uniformLevel (affineSituation S hp) + e)) →+*
         ((structureSheaf S).obj.obj
             (op (((wholeSpaceSystem S hp).obj (op (SimplexCategory.mk n))).obj e)) : Type u)) :=
   DividedPowers.IsDPMorphism.comp _
     (isDPMorphism_wholeSpaceSystemLevelRingEquiv_symm hp n e)
-    (_root_.Crystalline.isDPMorphism_quotientMap_pAdic
+    (Crystalline.isDPMorphism_quotientMap_pAdic
       (wholeSpaceEnvelopeDPRing hp n).dividedPowers
       (wholeSpaceSystemEnvelope hp n).ring.dividedPowers (affineSituation S hp).p
-      (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)
+      (uniformLevel (affineSituation S hp) + e)
       (isPAdicLevel_wholeSpaceEnvelopeDPRing hp n e).1
       (isPAdicLevel_wholeSpaceEnvelopeDPRing hp n e).2
-      (_root_.Crystalline.isPAdicLevel_uniformLevel_add (wholeSpaceSystemEnvelope hp n) e).1
-      (_root_.Crystalline.isPAdicLevel_uniformLevel_add (wholeSpaceSystemEnvelope hp n) e).2
+      (isPAdicLevel_uniformLevel_add (wholeSpaceSystemEnvelope hp n) e).1
+      (isPAdicLevel_uniformLevel_add (wholeSpaceSystemEnvelope hp n) e).2
       ((wholeSpaceSystemEnvelopeRingEquiv hp n).symm :
         ((wholeSpaceEnvelopeRing hp).obj (SimplexCategory.mk n) : Type u) →+*
           ((wholeSpaceSystemEnvelope hp n).ring : Type u))
       (DividedPowerRing.isDPMorphism_ringEquivOfEq_symm
-        (_root_.Crystalline.tensorPowerEnvelopeThickening_ring_eq (affineSituation S hp)
+        (tensorPowerEnvelopeThickening_ring_eq (affineSituation S hp)
           (wholeSpacePresentation S hp)
           (wholeSpacePresentation_surjective S hp) n)))
 
@@ -436,7 +437,7 @@ structure morphism `T ⟶ S`, because the `fromBase` of
 `Crystalline.GlobalCrystallineSituation.wholeThickeningToAffine` is
 `Crystalline.globalSectionsDPMorphism` of it. -/
 theorem wholeSiteInverseSectionsRingEquiv_fromBase
-    (Y : _root_.Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp))
+    (Y : Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp))
     (a : ((affineSituation S hp).A : Type u)) :
     wholeSiteInverseSectionsRingEquiv hp Y
         (((wholeSiteEquivLittleAffine hp).inverse.obj
@@ -459,10 +460,10 @@ omit [WholeSpacePresentation S hp] [IsAffine S.X] [IsAffine S.S.scheme] in
 by `rfl`: the structure map of `Crystalline.levelThickening` is the quotient map composed with
 the structure map of the completed thickening. -/
 theorem levelThickening_fromBase
-    (X : _root_.Crystalline.CompletedCrystallineThickening.{u, u, u} (affineSituation S hp))
-    (k : ℕ) (h : _root_.Crystalline.IsPAdicLevel X.ring.ideal X.ring.dividedPowers
+    (X : CompletedCrystallineThickening.{u, u, u} (affineSituation S hp))
+    (k : ℕ) (h : IsPAdicLevel X.ring.ideal X.ring.dividedPowers
       (affineSituation S hp).p k) (a : ((affineSituation S hp).A : Type u)) :
-    (_root_.Crystalline.levelThickening X k h).obj.fromBase a =
+    (levelThickening X k h).obj.fromBase a =
       Ideal.Quotient.mk _ (X.fromBase a) :=
   rfl
 
@@ -478,7 +479,7 @@ noncomputable def wholeSpaceEnvelopeFromBase (n : ℕ) :
     ((affineSituation S hp).A : Type u) →+*
       ((wholeSpaceEnvelopeRing hp).obj (SimplexCategory.mk n) : Type u) :=
   algebraMap (affineSituation S hp).A
-    (_root_.Crystalline.pAdicCompletedTensorPowerEnvelope (affineSituation S hp)
+    (pAdicCompletedTensorPowerEnvelope (affineSituation S hp)
       (wholeSpacePresentation S hp)
       (wholeSpacePresentation_surjective S hp) n)
 
@@ -520,13 +521,14 @@ theorem wholeSpaceEnvelopeRingLevelEquiv_crysBaseAppLE (n e : ℕ)
     (wholeSpaceSystemEnvelopeRingEquiv hp n)
     (wholeSpaceSystemEnvelope_pAdicIdeal_pow_map hp n _) x) h1) ?_
   exact congrArg (Ideal.Quotient.mk _)
-    (_root_.Crystalline.completedEnvelopeThickeningRingEquiv_fromBase (affineSituation S hp)
-      (_root_.Crystalline.tensorPowerPresentation (affineSituation S hp)
+    (Crystalline.completedEnvelopeThickeningRingEquiv_fromBase (affineSituation S hp)
+      (tensorPowerPresentation (affineSituation S hp)
         (wholeSpacePresentation S hp) n)
-      (_root_.Crystalline.tensorPowerPresentation_surjective (affineSituation S hp)
+      (tensorPowerPresentation_surjective (affineSituation S hp)
         (wholeSpacePresentation S hp)
         (wholeSpacePresentation_surjective S hp) n) a)
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

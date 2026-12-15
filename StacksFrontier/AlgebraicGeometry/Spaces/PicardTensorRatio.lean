@@ -72,23 +72,25 @@ trivialisation, while the identity of ratios above is not.
 * [Stacks Project, Tag 0EPW](https://stacks.math.columbia.edu/tag/0EPW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 attribute [local instance] PrimeDivisor.genericStalkMeromorphicAlgebra
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
     (L N M : Modules.{u, u} B S hS X hX)
@@ -96,7 +98,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (hNinv : IsInvertibleModule (B := B) ⟨X, hX⟩ N)
     (hM : IsInvertibleModule (B := B) ⟨X, hX⟩ M)
     (hInt : IsIntegralSpace B S hS X)
-    (hNoeth : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hNoeth : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
 
 /-! ### The coefficient against the generator is determined by the pullback of the section -/
 
@@ -460,3 +462,4 @@ theorem ratio_tensorModule_regularMeromorphicSection
 end AlgebraicGeometry.Space
 
 end
+end Stacks

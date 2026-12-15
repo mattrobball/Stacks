@@ -20,13 +20,15 @@ open `V` to a finite projective `Γ(X, V)`-module `H` is finite locally free.
 * [Stacks Project, Tag 01C6](https://stacks.math.columbia.edu/tag/01C6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **Finite local freeness from affine models.**  If every point of `X` has an affine open
 neighbourhood `V` over which `F` is the sheaf `H̃` attached to a finite projective
@@ -36,8 +38,8 @@ along the isomorphism `V ≅ Spec Γ(X, V)`, and it glues along the cover of `X`
 theorem isFiniteLocallyFree_of_forall_tilde_model {X : Scheme.{u}} (F : X.Modules)
     (h : ∀ x : X, ∃ (V : X.Opens) (hV : IsAffineOpen V) (_ : x ∈ V) (H : ModuleCat.{u} Γ(X, V)),
       Module.Finite Γ(X, V) H ∧ Module.Projective Γ(X, V) H ∧
-        Nonempty ((restrictFunctor V.ι).obj F ≅
-          (tilde.functor Γ(X, V) ⋙ restrictFunctor hV.isoSpec.hom).obj H)) :
+        Nonempty ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj F ≅
+          (tilde.functor Γ(X, V) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor hV.isoSpec.hom).obj H)) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F := by
   choose V hV hxV H hfin hproj e using h
   refine (Scheme.Modules.isFiniteLocallyFree_iff F).1 ?_
@@ -55,3 +57,4 @@ theorem isFiniteLocallyFree_of_forall_tilde_model {X : Scheme.{u}} (F : X.Module
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

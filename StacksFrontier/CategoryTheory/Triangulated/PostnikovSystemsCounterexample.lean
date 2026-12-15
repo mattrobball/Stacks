@@ -21,13 +21,15 @@ different morphisms between them over the same morphism of complexes.
 * [Stacks project, Tag 0FXE](https://stacks.math.columbia.edu/tag/0FXE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits Pretriangulated ZeroObject
+open _root_.CategoryTheory Limits Pretriangulated ZeroObject
 
 universe v u
 
 namespace CategoryTheory.Triangulated
+open scoped _root_.CategoryTheory.Triangulated
 
 variable {D : Type u} [Category.{v} D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
   [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
@@ -174,3 +176,4 @@ theorem PostnikovSystem.exists_not_subsingleton_hom (B : D) (hB : ¬ IsZero B) :
 end CategoryTheory.Triangulated
 
 end
+end Stacks

@@ -38,9 +38,10 @@ the statement is false; see `StacksFrontier.AlgebraicGeometry.Perfect.Relatively
 * [Stacks Project, Lemma 36.22.8 (Tag 0C0V)](https://stacks.math.columbia.edu/tag/0C0V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
@@ -48,27 +49,28 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S S' X' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (g' : X' ⟶ X) (f' : X' ⟶ S')
+variable {X S S' X' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (g' : X' ⟶ X) (f' : X' ⟶ S')
 
 variable {f g g' f'}
 
 /-- **The Tor clause of Stacks 0DI5 over an open of the source.** If `K|_U` has Tor amplitude in
 `[a, b]` over `S`, then `L(g')^*K` restricted to `g'⁻¹(U)` has Tor amplitude in `[a, b]` over
 `S'`. -/
-theorem hasTorAmplitudeOver_restrict_derivedPullback [Flat f] (hpb : IsPullback g' f' f g)
+theorem hasTorAmplitudeOver_restrict_derivedPullback [AlgebraicGeometry.Flat f] (hpb : IsPullback g' f' f g)
     (U : X.Opens) (K : DerivedCategory X.Modules) (a b : ℤ)
     (hK : HasTorAmplitudeOver (U.ι ≫ f)
-      ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj K) a b) :
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj K) a b) :
     HasTorAmplitudeOver ((g' ⁻¹ᵁ U).ι ≫ f')
-      ((Scheme.Modules.restrictFunctor (g' ⁻¹ᵁ U).ι).mapDerivedCategory.obj
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (g' ⁻¹ᵁ U).ι).mapDerivedCategory.obj
         ((derivedPullback g'.toLRSHom.toShHom).obj K)) a b := by
   have hsq : IsPullback (g' ∣_ U) ((g' ⁻¹ᵁ U).ι ≫ f') (U.ι ≫ f) g :=
-    (isPullback_morphismRestrict g' U).paste_vert hpb
+    (AlgebraicGeometry.isPullback_morphismRestrict g' U).paste_vert hpb
   have htor : TorIndependent (U.ι ≫ f) g := torIndependent_of_flat _ _
   exact hasTorAmplitudeOver_of_iso
     (Scheme.Modules.openRestrictionDerivedPullbackIso (g' ⁻¹ᵁ U).ι g' U.ι (g' ∣_ U)
-      (morphismRestrict_ι g' U).symm K).symm a b
+      (AlgebraicGeometry.morphismRestrict_ι g' U).symm K).symm a b
     (derivedPullback_hasTorAmplitudeOver _ _ _ _ hsq htor _ a b hK)
 
 /-- **Stacks 0DI5.** Let `f : X ⟶ S` be flat and locally of finite presentation, `g : S' ⟶ S` a
@@ -78,22 +80,22 @@ If `K` in `D(𝒪_X)` is `S`-perfect, then `L(g')^*K` is `S'`-perfect.
 Relative perfectness is read at the derived tensor product of Stacks 06YU on the open subspaces
 of the inverse-image ringed spaces. -/
 @[stacks 0DI5]
-theorem isPerfectRelativeTo_derivedPullback [Flat f] [LocallyOfFinitePresentation f]
+theorem isPerfectRelativeTo_derivedPullback [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (hpb : IsPullback g' f' f g) (K : DerivedCategory X.Modules)
-    (hK : f.IsPerfectRelativeTo
+    (hK : (IsPerfectRelativeTo f
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace f.base)) K) :
-    haveI : Flat f' := MorphismProperty.of_isPullback (P := @Flat) hpb (inferInstance : Flat f)
-    haveI : LocallyOfFinitePresentation f' :=
-      MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) hpb
-        (inferInstance : LocallyOfFinitePresentation f)
-    f'.IsPerfectRelativeTo
+        (RingedSpace.inverseImage S.toRingedSpace f.base)) K)) :
+    haveI : AlgebraicGeometry.Flat f' := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) hpb (inferInstance : AlgebraicGeometry.Flat f)
+    haveI : AlgebraicGeometry.LocallyOfFinitePresentation f' :=
+      MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFinitePresentation) hpb
+        (inferInstance : AlgebraicGeometry.LocallyOfFinitePresentation f)
+    (IsPerfectRelativeTo f')
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
         (RingedSpace.inverseImage S'.toRingedSpace f'.base))
       ((derivedPullback g'.toLRSHom.toShHom).obj K) := by
-  have : Flat f' := MorphismProperty.of_isPullback (P := @Flat) hpb inferInstance
-  have : LocallyOfFinitePresentation f' :=
-    MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) hpb inferInstance
+  have : AlgebraicGeometry.Flat f' := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) hpb inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f' :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFinitePresentation) hpb inferInstance
   refine ⟨isPseudoCoherent_derivedPullback_of_isPerfectRelativeTo f g g' f' hpb _ K hK, ?_⟩
   refine locallyHasFiniteTorDimension_of_isOpenCover f' _ _ X.affineOpens
     (fun U => g' ⁻¹ᵁ (U : X.Opens)) ?_ fun U => ?_
@@ -107,12 +109,13 @@ theorem isPerfectRelativeTo_derivedPullback [Flat f] [LocallyOfFinitePresentatio
     have e₂ : g' ⁻¹ᵁ (U : X.Opens) ≤ f' ⁻¹ᵁ ⊤ := fun _ _ => trivial
     obtain ⟨a, b, hab⟩ := (chartTorSpellingsAgree f K ⊤ U e₁).1 hU
     have hab' := (hasTorAmplitudeOver_comp_iff_of_isOpenImmersion _ (⊤ : S.Opens).ι _ a b).2 hab
-    rw [Scheme.Hom.resLE_comp_ι] at hab'
+    rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι] at hab'
     refine (chartTorSpellingsAgree f' _ ⊤ (g' ⁻¹ᵁ (U : X.Opens)) e₂).2 ⟨a, b, ?_⟩
     refine (hasTorAmplitudeOver_comp_iff_of_isOpenImmersion _ (⊤ : S'.Opens).ι _ a b).1 ?_
-    rw [Scheme.Hom.resLE_comp_ι]
+    rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
     exact hasTorAmplitudeOver_restrict_derivedPullback hpb _ K a b hab'
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

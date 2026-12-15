@@ -53,15 +53,17 @@ the reduction to étale charts and runs the scheme form of Stacks 0APQ (Stacks 0
 * [Stacks Project, Tag 0APQ](https://stacks.math.columbia.edu/tag/0APQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Space.pointTopology
 
@@ -98,3 +100,4 @@ theorem isEtale_iff_isRepresentableEtale_of_overIso
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

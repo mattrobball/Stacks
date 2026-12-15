@@ -71,8 +71,8 @@ a resolution of `∏_n 𝒪_Y` by Serre vanishing on the affine opens
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -127,12 +127,12 @@ def polynomialModuleIso :
 line is the sheaf associated to `R[x] = ⊕_n R`, and the associated sheaf functor, a left adjoint,
 preserves the direct sum. -/
 def pushforwardStructureSheafIso :
-    (pushforwardSheafOfModules (structureMorphism R)).obj
+    (AlgebraicGeometry.pushforwardSheafOfModules (structureMorphism R)).obj
         (SheafOfModules.unit (affineLine R).ringCatSheaf) ≅
       SheafOfModules.free (R := (Spec R).ringCatSheaf) (ULift.{u} ℕ) :=
   have : PreservesColimitsOfSize.{u, u} (tilde.functor R) :=
     (tilde.adjunction (R := R)).leftAdjoint_preservesColimits
-  Scheme.Modules.pushforwardUnitTildeIso (CommRingCat.ofHom (algebraMap R (Polynomial R))) ≪≫
+  AlgebraicGeometry.Scheme.Modules.pushforwardUnitTildeIso (CommRingCat.ofHom (algebraMap R (Polynomial R))) ≪≫
     (tilde.functor R).mapIso (polynomialModuleIso R) ≪≫
     PreservesCoproduct.iso (tilde.functor R)
       (fun _ : ULift.{u} ℕ ↦ (ModuleCat.of R R : ModuleCat.{u} R))
@@ -168,11 +168,11 @@ the index set `ℕ` in place of its lift to the universe of the modules. -/
 def sheafHomComplexFreeIso (I : CochainComplex
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
         (Stacks.SheafOfModules.ringedSite (Spec R).sheaf).O)) ℤ) :
-    (RingedSite.sheafHomComplex (Stacks.SheafOfModules.ringedSite (Spec R).sheaf)
-        (RingedSite.freeComplex _ (ULift.{u} ℕ)) I).obj ≅ ∏ᶜ (fun _ : ℕ ↦ I) :=
+    (AlgebraicGeometry.RingedSite.sheafHomComplex (Stacks.SheafOfModules.ringedSite (Spec R).sheaf)
+        (AlgebraicGeometry.RingedSite.freeComplex _ (ULift.{u} ℕ)) I).obj ≅ ∏ᶜ (fun _ : ℕ ↦ I) :=
   IsLimit.conePointUniqueUpToIso
-      (RingedSite.isLimitFanCompIso (RingedSite.isLimitFanHomFree _ (ULift.{u} ℕ) I)
-        fun _ ↦ RingedSite.structureSheafHomIso _ I)
+      (AlgebraicGeometry.RingedSite.isLimitFanCompIso (AlgebraicGeometry.RingedSite.isLimitFanHomFree _ (ULift.{u} ℕ) I)
+        fun _ ↦ AlgebraicGeometry.RingedSite.structureSheafHomIso _ I)
       (productIsProduct fun _ : ULift.{u} ℕ ↦ I) ≪≫
     (Pi.reindex Equiv.ulift.symm (fun _ : ULift.{u} ℕ ↦ I)).symm
 
@@ -193,14 +193,14 @@ def derivedSheafHomIso :
     ProductResolution.quasiIso_piLiftSingle_cochainComplex R0 ℕ
   have hι : IsIso (DerivedCategory.Q.map R0.ι') :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).2 inferInstance
-  ((RingedSite.derivedSheafHomBifunctor Xs).mapIso
+  ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Xs).mapIso
       (derivedPushforwardStructureSheafIso R).symm.op).app _ ≪≫
-    ((RingedSite.derivedSheafHomBifunctor Xs).obj _).mapIso
+    ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Xs).obj _).mapIso
       ((DerivedCategory.singleFunctorIsoCompQ _ 0).app _ ≪≫
         @asIso _ _ _ _ (DerivedCategory.Q.map R0.ι') hι) ≪≫
-    @RingedSite.derivedSheafHomComparison Xs
+    @AlgebraicGeometry.RingedSite.derivedSheafHomComparison Xs
       (inferInstance : HasDerivedCategory (SheafOfModules.{u} (Spec R).ringCatSheaf))
-      (RingedSite.freeComplex Xs (ULift.{u} ℕ)) (ProductResolution.J R0)
+      (AlgebraicGeometry.RingedSite.freeComplex Xs (ULift.{u} ℕ)) (ProductResolution.J R0)
       (CochainComplex.isKInjective_of_injective (C := SheafOfModules.{u} (Spec R).ringCatSheaf)
         (ProductResolution.J R0) 0) ≪≫
     DerivedCategory.Q.mapIso (sheafHomComplexFreeIso R (ProductResolution.J R0)) ≪≫
@@ -243,9 +243,9 @@ theorem traceSource_mem (M : quasiCoherentDerivedCategory (affineLine R)) :
       (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)
       (traceSource R M.obj) :=
   derivedCategoryB_of_iso ((derivedPushforward (structureMorphism R)).mapIso
-    (RingedSite.derivedStructureSheafHomIso
+    (AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso
       (Stacks.SheafOfModules.ringedSite (affineLine R).sheaf) M.obj)).symm
-    fun i ↦ AnyModel.isQuasicoherent_homologyFunctor_derivedPushforward_of_isAffineHom.{u + 1}
+    fun i ↦ AlgebraicGeometry.AnyModel.isQuasicoherent_homologyFunctor_derivedPushforward_of_isAffineHom.{u + 1}
       (structureMorphism R) M.obj M.property i
 
 /-- **The right hand side is not in `D_QCoh` when the product is not quasi-coherent.** Its zeroth
@@ -275,7 +275,7 @@ of cohomology, `f` being affine. -/
 theorem hpush (K : quasiCoherentDerivedCategory (affineLine R)) (i : ℤ) :
     ((DerivedCategory.homologyFunctor (Spec R).Modules i).obj
       ((derivedPushforward (structureMorphism R)).obj K.obj)).IsQuasicoherent :=
-  AnyModel.isQuasicoherent_homologyFunctor_derivedPushforward_of_isAffineHom.{u + 1}
+  AlgebraicGeometry.AnyModel.isQuasicoherent_homologyFunctor_derivedPushforward_of_isAffineHom.{u + 1}
     (structureMorphism R) K.obj K.property i
 
 open Stacks.Cohomology.ProjectionFormulaInternalHomOnRingedTopoi Stacks.DerivedTensor.RingedSite in

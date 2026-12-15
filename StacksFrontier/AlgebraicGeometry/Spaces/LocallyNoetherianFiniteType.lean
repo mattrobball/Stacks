@@ -24,15 +24,17 @@ its source.
 * [Stacks Project, Tag 04ZK](https://stacks.math.columbia.edu/tag/04ZK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of algebraic spaces over `S` which is locally of finite type and whose target is
 locally Noetherian has locally Noetherian source. -/
@@ -41,8 +43,8 @@ theorem isLocallyNoetherian_of_isLocallyOfFiniteType
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f)
-    (hN : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T)) :
-    HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T) := by
+    (hN : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) :
+    HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) := by
   obtain ⟨V, q, hq_surj, hq_etale, hV⟩ := hN
   obtain ⟨U, p, α, hcomm, hp_surj, hp_etale⟩ :=
     exists_surjective_etale_presentation_lift B S hS hX hY f V q hq_surj hq_etale
@@ -55,3 +57,4 @@ theorem isLocallyNoetherian_of_isLocallyOfFiniteType
 end AlgebraicGeometry.Space
 
 end
+end Stacks

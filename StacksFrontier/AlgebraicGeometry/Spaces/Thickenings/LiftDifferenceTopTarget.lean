@@ -57,15 +57,17 @@ the kernel is zero, so no family is produced and no covering sieve is used.
 * [Stacks Project, Tag 05ZK](https://stacks.math.columbia.edu/tag/05ZK), thickenings.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A section of `j^{-1}𝒪_W` killed by `j^♯` vanishes when `W₀ = W`.**  The kernel of the
 reduction of a first order thickening is the conormal module, by
@@ -127,3 +129,4 @@ theorem restrictedSharpThroughThickening_app_eq_of_top {X W : AlgebraicSpaces B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

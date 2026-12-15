@@ -99,15 +99,17 @@ all the items are proved in the files around them and collected in
 * [Stacks Project, Tag 076R](https://stacks.math.columbia.edu/tag/076R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U : AlgebraicSpaces B S hS}
   {𝒰 : Type v} [Category.{w} 𝒰] {𝒳 : Type v'} [Category.{w'} 𝒳]
   (p : 𝒰 ⥤ BigFppfOver B S hS) (r : 𝒳 ⥤ BigFppfOver B S hS)
@@ -119,10 +121,10 @@ covering sieve of that chart.
 It is the composite of the functor `u_U` of Stacks 073M, cocontinuous by
 `AlgebraicGeometry.Space.restrictionFunctor_isCocontinuous`, with the 1-morphism `f`, which is
 cocontinuous for the inherited topologies by Stacks 06NW. -/
-theorem isCocontinuous_etaleChartToFibred (hp : p.IsFiberedInGroupoids)
+theorem isCocontinuous_etaleChartToFibred (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (eU : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (U.obj ⋙ typeToCat)).p)
-    (f : 𝒰 ⥤ 𝒳) (hf : p.IsFibredOneMorphism r f) :
+      (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    (f : 𝒰 ⥤ 𝒳) (hf : (CategoryTheory.Functor.IsFibredOneMorphism p r f)) :
     (etaleChartToFibred B S hS p eU f).IsCocontinuous (SmallEtale.topology B S hS U.obj)
       (BigFppfOver.associatedTopology B S hS r .etale) :=
   let := hp.isFibered
@@ -139,22 +141,22 @@ It is restriction of modules along the functor `U_étale ⥤ 𝒳` of
 `AlgebraicGeometry.Space.etaleChartToFibred` with the coefficient homomorphism
 `AlgebraicGeometry.Space.etaleChartStructureHom`, so its value on an object is
 `AlgebraicGeometry.Space.etaleRestrictedModuleInverseImage`. -/
-noncomputable abbrev etaleRestrictedModuleInverseImageFunctor (hp : p.IsFiberedInGroupoids)
-    (hr : r.IsFiberedInGroupoids)
+noncomputable abbrev etaleRestrictedModuleInverseImageFunctor (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
     (eU : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (U.obj ⋙ typeToCat)).p)
-    (f : 𝒰 ⥤ 𝒳) (hf : p.IsFibredOneMorphism r f) :
+      (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    (f : 𝒰 ⥤ 𝒳) (hf : (CategoryTheory.Functor.IsFibredOneMorphism p r f)) :
     inheritedEtaleModules B S hS r hr ⥤ SheafOfModules.{u} (structureRingSheaf B S hS U) :=
   haveI := etaleChartToFibred_isContinuous B S hS p r hp eU f hf
   SheafOfModules.pushforward (etaleChartStructureHom B S hS p r hp hr eU f hf)
 
 /-- The value of the functor `a` on an object is the restriction `f^*ℱ|_{U_étale}` of
 `AlgebraicGeometry.Space.etaleRestrictedModuleInverseImage`. -/
-theorem etaleRestrictedModuleInverseImageFunctor_obj (hp : p.IsFiberedInGroupoids)
-    (hr : r.IsFiberedInGroupoids)
+theorem etaleRestrictedModuleInverseImageFunctor_obj (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
     (eU : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (U.obj ⋙ typeToCat)).p)
-    (f : 𝒰 ⥤ 𝒳) (hf : p.IsFibredOneMorphism r f)
+      (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    (f : 𝒰 ⥤ 𝒳) (hf : (CategoryTheory.Functor.IsFibredOneMorphism p r f))
     (ℱ : inheritedEtaleModules B S hS r hr) :
     (etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).obj ℱ =
       etaleRestrictedModuleInverseImage B S hS p r hp hr eU f hf ℱ :=
@@ -168,13 +170,13 @@ smallness of `𝒳`.
 Limits of sheaves of modules are computed in presheaves, where restriction along a functor is
 pointwise, so this holds for the direct image along any continuous functor of ringed sites. -/
 theorem preservesFiniteLimits_etaleRestrictedModuleInverseImageFunctor
-    (hp : p.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
     (eU : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (U.obj ⋙ typeToCat)).p)
-    (f : 𝒰 ⥤ 𝒳) (hf : p.IsFibredOneMorphism r f) :
+      (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    (f : 𝒰 ⥤ 𝒳) (hf : (CategoryTheory.Functor.IsFibredOneMorphism p r f)) :
     PreservesFiniteLimits (etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf) :=
   let := etaleChartToFibred_isContinuous B S hS p r hp eU f hf
-  SheafOfModules.preservesFiniteLimits_pushforward
+  Root.SheafOfModules.preservesFiniteLimits_pushforward
     (etaleChartStructureHom B S hS p r hp hr eU f hf)
 
 /-- **Item (1) of Stacks 0GQS.** The functor `a : Mod(𝒳_étale, 𝒪_𝒳) ⥤ Mod(U_étale, 𝒪_U)`,
@@ -186,10 +188,10 @@ along which the restriction is taken: `f^{-1}` is restriction along the 1-morphi
 `·|_{U_étale}` is restriction along `u_U`, and both functors are continuous and cocontinuous, so
 Stacks 04BD (2) applies to their composite. -/
 theorem exactFunctor_etaleRestrictedModuleInverseImageFunctor [EssentiallySmall.{u} 𝒳]
-    (hp : p.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
     (eU : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (U.obj ⋙ typeToCat)).p)
-    (f : 𝒰 ⥤ 𝒳) (hf : p.IsFibredOneMorphism r f) :
+      (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    (f : 𝒰 ⥤ 𝒳) (hf : (CategoryTheory.Functor.IsFibredOneMorphism p r f)) :
     exactFunctor (inheritedEtaleModules B S hS r hr)
       (SheafOfModules.{u} (structureRingSheaf B S hS U))
       (etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf) :=
@@ -210,3 +212,4 @@ theorem exactFunctor_etaleRestrictedModuleInverseImageFunctor [EssentiallySmall.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

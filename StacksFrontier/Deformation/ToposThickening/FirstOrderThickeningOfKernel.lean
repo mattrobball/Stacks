@@ -26,10 +26,11 @@ restriction of scalars).
 * [Stacks Project, Tag 08M3](https://stacks.math.columbia.edu/tag/08M3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v' u' w'
@@ -95,3 +96,4 @@ noncomputable def FirstOrderThickening.ofSquareZeroKernel (i : RingedToposHom X 
 end Deformation.ToposThickening
 
 end
+end Stacks

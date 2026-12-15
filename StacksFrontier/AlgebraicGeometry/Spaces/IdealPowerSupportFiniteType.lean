@@ -37,17 +37,19 @@ needs only quasi-coherence.
 * [Stacks Project, Tag 07UK](https://stacks.math.columbia.edu/tag/07UK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TensorProduct
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- **A regular function on an affine étale chart over which the sections of a quasi-coherent
@@ -56,16 +58,16 @@ power annihilating the sections over the chart.**  This is
 `AlgebraicGeometry.Space.exists_pow_smul_eq_zero_of_subsingleton_sections_basicOpen` with the
 finiteness of the sections as the hypothesis, in place of coherence on a Noetherian chart. -/
 theorem exists_pow_smul_eq_zero_of_subsingleton_sections_basicOpen_of_finite
-    (M : Modules.{u, u} B S hS F hF) (hM : M.IsQuasicoherentOnSite)
-    {U : SmallEtale B S hS F} (hUaff : IsAffine (chartScheme U))
+    (M : Modules.{u, u} B S hS F hF) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    {U : SmallEtale B S hS F} (hUaff : AlgebraicGeometry.IsAffine (chartScheme U))
     (hfin : Module.Finite (chartRing B S hS F hF U) (M.val.obj (op U)))
     (f : chartRing B S hS F hF U)
     (hsub : Subsingleton
       (M.val.obj (op (openChart B S hS F U ((chartScheme U).basicOpen f))))) :
     ∃ k : ℕ, ∀ x : M.val.obj (op U), f ^ k • x = 0 := by
-  have hVaff : IsAffine
+  have hVaff : AlgebraicGeometry.IsAffine
       (chartScheme (openChart B S hS F U ((chartScheme U).basicOpen f))) :=
-    (isAffineOpen_top (chartScheme U)).basicOpen f
+    (AlgebraicGeometry.isAffineOpen_top (chartScheme U)).basicOpen f
   let _ := chartAlgebra (hF := hF)
     (openChartInclusion B S hS F U ((chartScheme U).basicOpen f))
   have hbij := isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF M
@@ -105,9 +107,9 @@ variable (B S hS F hF)
 
 /-- A quasi-coherent module of finite type has finite sections over an affine étale chart. -/
 private theorem module_finite_sections_of_isFiniteTypeOnSite_of_isQuasicoherentOnSite
-    (M : Modules.{u, u} B S hS F hF) (hMq : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS F hF) (hMq : (SheafOfModules.IsQuasicoherentOnSite M))
     (hMft : SheafOfModules.IsFiniteTypeOnSite M) (U : SmallEtale B S hS F)
-    (hUaff : IsAffine (chartScheme U)) :
+    (hUaff : AlgebraicGeometry.IsAffine (chartScheme U)) :
     Module.Finite (chartRing B S hS F hF U) (M.val.obj (op U)) :=
   module_finite_sections_of_isCartesianOnAffineCharts_of_isFiniteTypeOnSite M
     (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF M hMq) hMft U hUaff
@@ -120,13 +122,13 @@ which is the unit ideal only over charts carrying no sections of `M`.  Over an a
 Both `M(U)` and `I(U)` are finite over the ring of the chart, by
 `module_finite_sections_of_isCartesianOnAffineCharts_of_isFiniteTypeOnSite`. -/
 theorem exists_pow_sectionIdeal_smul_top_eq_bot_of_isFiniteTypeOnSite
-    (M : Modules.{u, u} B S hS F hF) (hMq : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS F hF) (hMq : (SheafOfModules.IsQuasicoherentOnSite M))
     (hMft : SheafOfModules.IsFiniteTypeOnSite M)
     (I : (_root_.SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
-    (hIq : I.toSheafOfModules.IsQuasicoherentOnSite)
+    (hIq : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
     (hIft : SheafOfModules.IsFiniteTypeOnSite I.toSheafOfModules)
-    (U : SmallEtale B S hS F) (hUaff : IsAffine (chartScheme U))
+    (U : SmallEtale B S hS F) (hUaff : AlgebraicGeometry.IsAffine (chartScheme U))
     (h : ∀ V : SmallEtale B S hS F, I.obj (op V) = ⊤ → Subsingleton (M.val.obj (op V))) :
     ∃ n : ℕ, chartSectionIdeal B S hS F hF I U ^ n •
       (⊤ : Submodule (chartRing B S hS F hF U) (M.val.obj (op U))) = ⊥ := by
@@ -167,15 +169,15 @@ relatively representable morphism and on points. -/
 theorem exists_surjective_affineChart_of_isQuasiCompactSpace
     (X : AlgebraicSpaces B S hS) (hqc : IsQuasiCompactSpace B S hS X.obj) :
     ∃ U : SmallEtale B S hS X.obj,
-      IsAffine (chartScheme U) ∧
-        (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.IsAffine (chartScheme U) ∧
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS)).presheaf U.obj.hom ∧
           Function.Surjective (pointsMap B S hS
             (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj U)) U.obj.hom) := by
   obtain ⟨U₀, f, hAff, hSurj, hEt⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS X.obj X.property).1 hqc
   have hEt' : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f :=
     presheaf_etale_of_isEtale B S hS hEt
   exact ⟨⟨CostructuredArrow.mk f, hEt'⟩, hAff, hSurj,
@@ -187,7 +189,7 @@ over the charts on which the quasi-coherent sheaf of ideals `ℐ` of finite type
 then `ℐⁿ M = 0` for some `n`.  No Noetherian hypothesis is needed. -/
 theorem exists_idealPowSmul_eq_bot_of_isFiniteTypeOnSite (X : AlgebraicSpaces B S hS)
     (hqc : IsQuasiCompactSpace B S hS X.obj)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hMq : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hMq : (SheafOfModules.IsQuasicoherentOnSite M))
     (hMft : SheafOfModules.IsFiniteTypeOnSite M)
     (I : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
     (hI : IsFiniteTypeQuasicoherentIdeal B S hS X I)
@@ -209,8 +211,8 @@ is jointly hit by finitely many maps out of the structure sheaf.**  This is
 sections over the affine chart are finite by
 `module_finite_sections_of_isCartesianOnAffineCharts_of_isFiniteTypeOnSite`. -/
 theorem exists_unit_homs_of_isTerminal_of_isFiniteTypeOnSite (U : AlgebraicSpaces B S hS)
-    {T : SmallEtale B S hS U.obj} (hT : IsTerminal T) (hTa : IsAffine (chartScheme T))
-    (M : Modules.{u, u} B S hS U.obj U.property) (hMq : M.IsQuasicoherentOnSite)
+    {T : SmallEtale B S hS U.obj} (hT : IsTerminal T) (hTa : AlgebraicGeometry.IsAffine (chartScheme T))
+    (M : Modules.{u, u} B S hS U.obj U.property) (hMq : (SheafOfModules.IsQuasicoherentOnSite M))
     (hMft : SheafOfModules.IsFiniteTypeOnSite M) :
     ∃ (n : ℕ) (θ : Fin n → (SheafOfModules.unit
         (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -234,7 +236,7 @@ theorem exists_smul_eq_zero_of_isZero_restrictToIdealComplement (X : AlgebraicSp
     (hqc : IsQuasiCompactSpace B S hS X.obj)
     (I : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
     (hI : IsFiniteTypeQuasicoherentIdeal B S hS X I)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hMq : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hMq : (SheafOfModules.IsQuasicoherentOnSite M))
     (hMft : SheafOfModules.IsFiniteTypeOnSite M)
     (hz : IsZero ((restrictToIdealComplement B S hS X I).obj M)) :
     ∃ n : ℕ, ∀ (W : (smallEtaleRingedSite B S hS X.obj X.property).Cᵒᵖ)
@@ -263,3 +265,4 @@ theorem exists_smul_eq_zero_of_isZero_restrictToIdealComplement (X : AlgebraicSp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

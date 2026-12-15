@@ -103,7 +103,7 @@ noncomputable def pieceEquiv (n : ℕ) (U : Opens X) :
 /-- **The exterior product of the free generators indexed by a tuple**, as a global section of the
 degree-`n` term of `K_•(O_X, f_•)`. This is the datum `b` of the stalk comparison. -/
 noncomputable def gen (n : ℕ) (i : Fin n → Fin r) : (piece X r n).obj (op (⊤ : Opens X)) :=
-  finFreeWedge X.presheaf r n (op (⊤ : Opens X)) i
+  PresheafOfModules.finFreeWedge X.presheaf r n (op (⊤ : Opens X)) i
 
 /-- The identity identification takes an exterior product of free generators to the wedge of the
 standard basis vectors with the same indices, over the ring of sections in the spelling the
@@ -111,9 +111,9 @@ presheaf of modules uses. -/
 theorem pieceEquivAux_wedgeSection (n : ℕ) (U : Opens X) (i : Fin n → Fin r) :
     pieceEquivAux X r n U (wedgeSection X (piece X r) (gen X r) n i U) =
       exteriorPower.ιMulti ((X.presheaf ⋙ forget₂ CommRingCat RingCat).obj (op U)) n
-        (fun j => finFreeSingle X.presheaf r (op U) (i j)) := by
-  have h : wedgeSection X (piece X r) (gen X r) n i U = finFreeWedge X.presheaf r n (op U) i :=
-    map_finFreeWedge X.presheaf r n (homOfLE (le_top : U ≤ ⊤)).op i
+        (fun j => PresheafOfModules.finFreeSingle X.presheaf r (op U) (i j)) := by
+  have h : wedgeSection X (piece X r) (gen X r) n i U = PresheafOfModules.finFreeWedge X.presheaf r n (op U) i :=
+    PresheafOfModules.map_finFreeWedge X.presheaf r n (homOfLE (le_top : U ≤ ⊤)).op i
   rw [h]
   rfl
 

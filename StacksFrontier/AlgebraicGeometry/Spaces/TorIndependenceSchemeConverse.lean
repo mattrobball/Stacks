@@ -87,17 +87,19 @@ and the evaluation from the prime.
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing Opposite
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -134,9 +136,9 @@ private theorem subsingleton_localizedModule_torObj_of_evalHoms
     {U₀ V₀ W₀ : BigFppfOver B S hS} (uw : U₀ ⟶ W₀) (vw : V₀ ⟶ W₀)
     (h : TorIndependent (isAlgebraicSpace_yoneda B S hS U₀) (isAlgebraicSpace_yoneda B S hS V₀)
       (isAlgebraicSpace_yoneda B S hS W₀) (yoneda.map uw) (yoneda.map vw))
-    {U' : (siteScheme B S hS U₀).Opens} (hU' : IsAffineOpen U')
-    {V' : (siteScheme B S hS V₀).Opens} (hV' : IsAffineOpen V')
-    {W' : (siteScheme B S hS W₀).Opens} (hW' : IsAffineOpen W')
+    {U' : (siteScheme B S hS U₀).Opens} (hU' : AlgebraicGeometry.IsAffineOpen U')
+    {V' : (siteScheme B S hS V₀).Opens} (hV' : AlgebraicGeometry.IsAffineOpen V')
+    {W' : (siteScheme B S hS W₀).Opens} (hW' : AlgebraicGeometry.IsAffineOpen W')
     (hUW : U' ≤ (BigFppfOver.toScheme B S hS).map uw ⁻¹ᵁ W')
     (hVW : V' ≤ (BigFppfOver.toScheme B S hS).map vw ⁻¹ᵁ W')
     [Algebra ↥Γ(siteScheme B S hS W₀, W') ↥Γ(siteScheme B S hS U₀, U')]
@@ -147,24 +149,24 @@ private theorem subsingleton_localizedModule_torObj_of_evalHoms
     (halgV : ∀ r, algebraMap ↥Γ(siteScheme B S hS W₀, W')
         ↥Γ(siteScheme B S hS V₀, V') r =
       (((BigFppfOver.toScheme B S hS).map vw).appLE W' V' hVW).hom r)
-    {Ω : Type u} [Field Ω] [IsAlgClosed Ω] (hΩ : B.Contains (Spec (.of Ω)))
+    {Ω : Type u} [Field Ω] [IsAlgClosed Ω] (hΩ : B.Contains (AlgebraicGeometry.Spec (.of Ω)))
     (ε : ↥Γ(siteScheme B S hS U₀, U') ⊗[↥Γ(siteScheme B S hS W₀, W')]
       ↥Γ(siteScheme B S hS V₀, V') →+* Ω)
-    (tb : Spec (.of Ω) ⟶ S)
-    (σU : Spec (.of Ω) ⟶ siteScheme B S hS U₀)
-    (σV : Spec (.of Ω) ⟶ siteScheme B S hS V₀)
-    (σW : Spec (.of Ω) ⟶ siteScheme B S hS W₀)
+    (tb : AlgebraicGeometry.Spec (.of Ω) ⟶ S)
+    (σU : AlgebraicGeometry.Spec (.of Ω) ⟶ siteScheme B S hS U₀)
+    (σV : AlgebraicGeometry.Spec (.of Ω) ⟶ siteScheme B S hS V₀)
+    (σW : AlgebraicGeometry.Spec (.of Ω) ⟶ siteScheme B S hS W₀)
     (hσU : σU ≫ B.inclusion.map U₀.hom = tb)
     (hσV : σV ≫ B.inclusion.map V₀.hom = tb)
     (hσW : σW ≫ B.inclusion.map W₀.hom = tb)
     (hUeq : σU ≫ (BigFppfOver.toScheme B S hS).map uw = σW)
     (hVeq : σV ≫ (BigFppfOver.toScheme B S hS).map vw = σW)
-    (hleU : (⊤ : (Spec (CommRingCat.of Ω)).Opens) ≤ σU ⁻¹ᵁ U')
-    (hleV : (⊤ : (Spec (CommRingCat.of Ω)).Opens) ≤ σV ⁻¹ᵁ V')
-    (hevU : ∀ a, (Scheme.ΓSpecIso (CommRingCat.of Ω)).hom.hom
+    (hleU : (⊤ : (AlgebraicGeometry.Spec (CommRingCat.of Ω)).Opens) ≤ σU ⁻¹ᵁ U')
+    (hleV : (⊤ : (AlgebraicGeometry.Spec (CommRingCat.of Ω)).Opens) ≤ σV ⁻¹ᵁ V')
+    (hevU : ∀ a, (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Ω)).hom.hom
         ((σU.appLE U' ⊤ hleU).hom a) =
       ε (a ⊗ₜ[↥Γ(siteScheme B S hS W₀, W')] (1 : ↥Γ(siteScheme B S hS V₀, V'))))
-    (hevV : ∀ c, (Scheme.ΓSpecIso (CommRingCat.of Ω)).hom.hom
+    (hevV : ∀ c, (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Ω)).hom.hom
         ((σV.appLE V' ⊤ hleV).hom c) =
       ε ((1 : ↥Γ(siteScheme B S hS U₀, U')) ⊗ₜ[↥Γ(siteScheme B S hS W₀, W')] c))
     (i : ℕ) (hi : 0 < i)
@@ -401,16 +403,16 @@ private theorem subsingleton_localizedModule_torObj_of_evalHoms
 
 /-- The evaluation of the sections over an affine open of `X` along a morphism out of a spectrum
 composes with `f` to the evaluation of the sections over an affine open of `Y`. -/
-private theorem spec_comp_fromSpec_comp_map {X Y : Scheme.{u}} (f : X ⟶ Y) {U : X.Opens}
-    (hU : IsAffineOpen U) {W : Y.Opens} (hW : IsAffineOpen W) (hUW : U ≤ f ⁻¹ᵁ W)
+private theorem spec_comp_fromSpec_comp_map {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) {W : Y.Opens} (hW : AlgebraicGeometry.IsAffineOpen W) (hUW : U ≤ f ⁻¹ᵁ W)
     {R : CommRingCat.{u}} (εA : Γ(X, U) ⟶ R) (εR : Γ(Y, W) ⟶ R)
     (hmap : f.appLE W U hUW ≫ εA = εR) :
-    Spec.map εA ≫ hU.fromSpec ≫ f = Spec.map εR ≫ hW.fromSpec := by
-  rw [← IsAffineOpen.SpecMap_appLE_fromSpec f hW hU hUW, ← Category.assoc, ← Spec.map_comp, hmap]
+    AlgebraicGeometry.Spec.map εA ≫ hU.fromSpec ≫ f = AlgebraicGeometry.Spec.map εR ≫ hW.fromSpec := by
+  rw [← AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f hW hU hUW, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, hmap]
 
 /-- A morphism of the big fppf site over `S` is compatible with the structure maps to `S`. -/
 private theorem comp_inclusion_map_eq_of_comp_eq {U₀ W₀ : BigFppfOver B S hS} (uw : U₀ ⟶ W₀)
-    {T : Scheme.{u}} {σU : T ⟶ siteScheme B S hS U₀} {σW : T ⟶ siteScheme B S hS W₀}
+    {T : AlgebraicGeometry.Scheme.{u}} {σU : T ⟶ siteScheme B S hS U₀} {σW : T ⟶ siteScheme B S hS W₀}
     (hUeq : σU ≫ (BigFppfOver.toScheme B S hS).map uw = σW) :
     σU ≫ B.inclusion.map U₀.hom = σW ≫ B.inclusion.map W₀.hom := by
   have : (BigFppfOver.toScheme B S hS).map uw ≫ B.inclusion.map W₀.hom =
@@ -430,9 +432,9 @@ private theorem subsingleton_localizedModule_torObj_of_evalRingHom
     {U₀ V₀ W₀ : BigFppfOver B S hS} (uw : U₀ ⟶ W₀) (vw : V₀ ⟶ W₀)
     (h : TorIndependent (isAlgebraicSpace_yoneda B S hS U₀) (isAlgebraicSpace_yoneda B S hS V₀)
       (isAlgebraicSpace_yoneda B S hS W₀) (yoneda.map uw) (yoneda.map vw))
-    {U' : (siteScheme B S hS U₀).Opens} (hU' : IsAffineOpen U')
-    {V' : (siteScheme B S hS V₀).Opens} (hV' : IsAffineOpen V')
-    {W' : (siteScheme B S hS W₀).Opens} (hW' : IsAffineOpen W')
+    {U' : (siteScheme B S hS U₀).Opens} (hU' : AlgebraicGeometry.IsAffineOpen U')
+    {V' : (siteScheme B S hS V₀).Opens} (hV' : AlgebraicGeometry.IsAffineOpen V')
+    {W' : (siteScheme B S hS W₀).Opens} (hW' : AlgebraicGeometry.IsAffineOpen W')
     (hUW : U' ≤ (BigFppfOver.toScheme B S hS).map uw ⁻¹ᵁ W')
     (hVW : V' ≤ (BigFppfOver.toScheme B S hS).map vw ⁻¹ᵁ W')
     [Algebra ↥Γ(siteScheme B S hS W₀, W') ↥Γ(siteScheme B S hS U₀, U')]
@@ -443,7 +445,7 @@ private theorem subsingleton_localizedModule_torObj_of_evalRingHom
     (halgV : ∀ r, algebraMap ↥Γ(siteScheme B S hS W₀, W')
         ↥Γ(siteScheme B S hS V₀, V') r =
       (((BigFppfOver.toScheme B S hS).map vw).appLE W' V' hVW).hom r)
-    {Ω : Type u} [Field Ω] [IsAlgClosed Ω] (hΩ : B.Contains (Spec (.of Ω)))
+    {Ω : Type u} [Field Ω] [IsAlgClosed Ω] (hΩ : B.Contains (AlgebraicGeometry.Spec (.of Ω)))
     (ε : ↥Γ(siteScheme B S hS U₀, U') ⊗[↥Γ(siteScheme B S hS W₀, W')]
       ↥Γ(siteScheme B S hS V₀, V') →+* Ω)
     (i : ℕ) (hi : 0 < i)
@@ -466,12 +468,12 @@ private theorem subsingleton_localizedModule_torObj_of_evalRingHom
       (↥Γ(siteScheme B S hS U₀, U') ⊗[↥Γ(siteScheme B S hS W₀, W')]
         ↥Γ(siteScheme B S hS V₀, V'))) with hεRdef
   -- the three morphisms of schemes they define
-  set σU : Spec (.of (Ω)) ⟶ siteScheme B S hS U₀ :=
-    Spec.map (CommRingCat.ofHom εA) ≫ hU'.fromSpec with hσUdef
-  set σV : Spec (.of (Ω)) ⟶ siteScheme B S hS V₀ :=
-    Spec.map (CommRingCat.ofHom εC) ≫ hV'.fromSpec with hσVdef
-  set σW : Spec (.of (Ω)) ⟶ siteScheme B S hS W₀ :=
-    Spec.map (CommRingCat.ofHom εR) ≫ hW'.fromSpec with hσWdef
+  set σU : AlgebraicGeometry.Spec (.of (Ω)) ⟶ siteScheme B S hS U₀ :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom εA) ≫ hU'.fromSpec with hσUdef
+  set σV : AlgebraicGeometry.Spec (.of (Ω)) ⟶ siteScheme B S hS V₀ :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom εC) ≫ hV'.fromSpec with hσVdef
+  set σW : AlgebraicGeometry.Spec (.of (Ω)) ⟶ siteScheme B S hS W₀ :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom εR) ≫ hW'.fromSpec with hσWdef
   have hUeq : σU ≫ (BigFppfOver.toScheme B S hS).map uw = σW := by
     refine spec_comp_fromSpec_comp_map _ hU' hW' hUW _ _ ?_
     refine CommRingCat.hom_ext (RingHom.ext fun r => ?_)
@@ -536,9 +538,9 @@ theorem torIndependent_scheme_of_torIndependent_yoneda
   -- the algebraically closed field realizing the prime
   have hΩ := BigFppfSite.contains_spec_algebraicClosure_residueField_tensorProduct B
     (BigFppfSite.contains_spec_of_mk_lt_cutoff B
-      (((siteScheme B S hS U₀).mk_sections_le_size ⟨U', hU'⟩).trans_lt U₀.left.property))
+      (((AlgebraicGeometry.Scheme.mk_sections_le_size (siteScheme B S hS U₀) ⟨U', hU'⟩)).trans_lt U₀.left.property))
     (BigFppfSite.contains_spec_of_mk_lt_cutoff B
-      (((siteScheme B S hS V₀).mk_sections_le_size ⟨V', hV'⟩).trans_lt V₀.left.property))
+      (((AlgebraicGeometry.Scheme.mk_sections_le_size (siteScheme B S hS V₀) ⟨V', hV'⟩)).trans_lt V₀.left.property))
     sp.asIdeal
   set ε : ↥Γ(siteScheme B S hS U₀, U') ⊗[↥Γ(siteScheme B S hS W₀, W')]
       ↥Γ(siteScheme B S hS V₀, V') →+* AlgebraicClosure sp.asIdeal.ResidueField :=
@@ -568,7 +570,7 @@ base is étale. -/
 private theorem isEtale_pullback_fst {X Bs : AlgebraicSpaces B S hS} (fX : X ⟶ Bs)
     {W₀ : BigFppfOver B S hS} (c : yoneda.obj W₀ ⟶ Bs.obj) (hc : IsEtale B S hS c) :
     IsEtale B S hS (pullback.fst fX.hom c) := by
-  set PXsp : AlgebraicSpaces B S hS := ⟨pullback fX.hom c,
+  set PXsp : AlgebraicSpaces B S hS := ⟨Limits.pullback fX.hom c,
     AlgebraicGeometry.isAlgebraicSpace_pullback B S hS fX.hom c X.property
       (isAlgebraicSpace_yoneda B S hS W₀) Bs.property⟩
   set Wsp : AlgebraicSpaces B S hS := ⟨yoneda.obj W₀, isAlgebraicSpace_yoneda B S hS W₀⟩
@@ -616,10 +618,10 @@ theorem exists_torIndependent_scheme_diagram_of_torIndependent
         AlgebraicGeometry.TorIndependent ((BigFppfOver.toScheme B S hS).map uw)
           ((BigFppfOver.toScheme B S hS).map vw) := by
   obtain ⟨W₀, c, hcEtale, hcSurj⟩ := exists_atlas_isEtale_isSurjective B S hS Bs.property
-  have hPX : IsAlgebraicSpace B S hS (pullback fX.hom c) :=
+  have hPX : IsAlgebraicSpace B S hS (Limits.pullback fX.hom c) :=
     AlgebraicGeometry.isAlgebraicSpace_pullback B S hS fX.hom c X.property
       (isAlgebraicSpace_yoneda B S hS W₀) Bs.property
-  have hPY : IsAlgebraicSpace B S hS (pullback gY.hom c) :=
+  have hPY : IsAlgebraicSpace B S hS (Limits.pullback gY.hom c) :=
     AlgebraicGeometry.isAlgebraicSpace_pullback B S hS gY.hom c Y.property
       (isAlgebraicSpace_yoneda B S hS W₀) Bs.property
   have sqX : IsPullback (pullback.fst fX.hom c) (pullback.snd fX.hom c) fX.hom c :=
@@ -648,7 +650,7 @@ theorem exists_torIndependent_scheme_diagram_of_torIndependent
     (ObjectProperty.homMk (yoneda.map (yoneda.preimage (u' ≫ pullback.snd fX.hom c))))
     (ObjectProperty.homMk (yoneda.map (yoneda.preimage (v' ≫ pullback.snd gY.hom c))))
     haEtale hbEtale hcEtale hsq1 hsq2
-  exact ⟨U₀, V₀, W₀, ⟨pullback fX.hom c, hPX⟩, ⟨pullback gY.hom c, hPY⟩, c,
+  exact ⟨U₀, V₀, W₀, ⟨Limits.pullback fX.hom c, hPX⟩, ⟨Limits.pullback gY.hom c, hPY⟩, c,
     u' ≫ pullback.fst fX.hom c, yoneda.preimage (u' ≫ pullback.snd fX.hom c),
     v' ≫ pullback.fst gY.hom c, yoneda.preimage (v' ≫ pullback.snd gY.hom c),
     ObjectProperty.homMk (pullback.fst fX.hom c), pullback.snd fX.hom c,
@@ -662,3 +664,4 @@ theorem exists_torIndependent_scheme_diagram_of_torIndependent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

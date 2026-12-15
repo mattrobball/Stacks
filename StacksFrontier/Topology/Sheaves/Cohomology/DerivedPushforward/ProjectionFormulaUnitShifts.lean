@@ -101,7 +101,7 @@ quasi-coherence.
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.DerivedTensor.RingedSite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open scoped CategoryTheory.Prod
@@ -181,7 +181,7 @@ theorem isEquivalence_tensorRight_unitShift (m : ℤ) :
       (Functor.uncurry.obj (derivedTensorProductFunctor Z.sheaf))
       ((singleUnit Z)⟦m⟧)).IsEquivalence :=
   have := derivedTensorCommShift₂ Z
-  Functor.isEquivalence_tensorRightOf_shiftedUnit (derivedTensorProductFunctor Z.sheaf)
+  CategoryTheory.Functor.isEquivalence_tensorRightOf_shiftedUnit (derivedTensorProductFunctor Z.sheaf)
     (singleUnit Z) (Stacks.RingedSpace.derivedTensorRightUnitorNatIso Z) m
 
 end OneSpace
@@ -226,7 +226,7 @@ theorem isIso_projectionFormulaMap_unitShift_unconditional
     IsIso (projectionFormulaMap f E ((singleUnit Y)⟦m⟧)) :=
   isIso_projectionFormulaMap_of_isEquivalence f E _
     (isEquivalence_tensorRight_unitShift Y m)
-    (Functor.isEquivalence_tensorRightOf_of_iso (derivedTensorProductFunctor X.sheaf)
+    (CategoryTheory.Functor.isEquivalence_tensorRightOf_of_iso (derivedTensorProductFunctor X.sheaf)
       (pullbackUnitShiftIso f m) (isEquivalence_tensorRight_unitShift X m))
 
 /-- **[Stacks, Tag 08EU] at the structure sheaf placed in an arbitrary degree**, `K = 𝒪_Y[i]`,

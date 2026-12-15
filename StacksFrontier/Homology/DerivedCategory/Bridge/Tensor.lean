@@ -42,12 +42,12 @@ is written at `SheafOfModules.hasDerivedCategory` of the ringed-site spelling `M
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StacksDraft.DerivedModel
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.StacksDraft.DerivedModel
 
 universe d₁ d₂ u
 
@@ -171,53 +171,53 @@ variable (X : Scheme.{u})
 
 /-- For a scheme `X`, the derived tensor product of `D(𝒪_X)` at the standard model, carried to
 the model `AlgebraicGeometry.Scheme.Modules.hasDerivedCategory`: `e (K ⊗^L L) ≅ e K ⊗^L e L`. -/
-abbrev derivedTensorProductFunctorStandardIso :
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Modules.derivedTensorProductFunctorStandardIso :
     @derivedTensorProductFunctor _ _ _ X.sheaf _ _ (HasDerivedCategory.standard _) _ _ _ ⋙
-        (Functor.whiskeringRight _ _ _).obj (derivedModelEquiv X).functor ≅
-      (derivedModelEquiv X).functor ⋙
-        @derivedTensorProductFunctor _ _ _ X.sheaf _ _ (SheafOfModules.hasDerivedCategory _)
+        (Functor.whiskeringRight _ _ _).obj (Stacks.AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor ≅
+      (Stacks.AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor ⋙
+        @derivedTensorProductFunctor _ _ _ X.sheaf _ _ (Stacks.SheafOfModules.hasDerivedCategory _)
           _ _ _ ⋙
-        (Functor.whiskeringLeft _ _ _).obj (derivedModelEquiv X).functor :=
+        (Functor.whiskeringLeft _ _ _).obj (Stacks.AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor :=
   derivedTensorProductFunctorModelEquivIso X.sheaf _ _
 
 variable {X}
 
 /-- A derived tensor product in `D(𝒪_X)` at the standard model vanishes if and only if the derived
 tensor product of the images at `AlgebraicGeometry.Scheme.Modules.hasDerivedCategory` does. -/
-theorem isZero_derivedTensorProductFunctor_standard_iff
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isZero_derivedTensorProductFunctor_standard_iff
     (K L : @DerivedCategory X.Modules _ _ (HasDerivedCategory.standard _)) :
     IsZero (((@derivedTensorProductFunctor _ _ _ X.sheaf _ _ (HasDerivedCategory.standard _)
         _ _ _).obj K).obj L) ↔
       IsZero (((@derivedTensorProductFunctor _ _ _ X.sheaf _ _
-        (SheafOfModules.hasDerivedCategory _)
-        _ _ _).obj ((derivedModelEquiv X).functor.obj K)).obj
-          ((derivedModelEquiv X).functor.obj L)) :=
+        (Stacks.SheafOfModules.hasDerivedCategory _)
+        _ _ _).obj ((Stacks.AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.obj K)).obj
+          ((Stacks.AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.obj L)) :=
   isZero_derivedTensorProductFunctor_modelEquiv_iff K L
 
 /-- `f ⊗^L L` in `D(𝒪_X)` is invertible at the standard model if and only if `e f ⊗^L e L` is
 invertible at `AlgebraicGeometry.Scheme.Modules.hasDerivedCategory`. -/
-theorem isIso_derivedTensorProductFunctor_map_app_standard_iff
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isIso_derivedTensorProductFunctor_map_app_standard_iff
     {K K' : @DerivedCategory X.Modules _ _ (HasDerivedCategory.standard _)} (f : K ⟶ K')
     (L : @DerivedCategory X.Modules _ _ (HasDerivedCategory.standard _)) :
     IsIso (((@derivedTensorProductFunctor _ _ _ X.sheaf _ _ (HasDerivedCategory.standard _)
         _ _ _).map f).app L) ↔
       IsIso (((@derivedTensorProductFunctor _ _ _ X.sheaf _ _
-        (SheafOfModules.hasDerivedCategory _)
-        _ _ _).map ((derivedModelEquiv X).functor.map f)).app
-          ((derivedModelEquiv X).functor.obj L)) :=
+        (Stacks.SheafOfModules.hasDerivedCategory _)
+        _ _ _).map ((Stacks.AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.map f)).app
+          ((Stacks.AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.obj L)) :=
   isIso_derivedTensorProductFunctor_map_app_modelEquiv_iff f L
 
 /-- `K ⊗^L g` in `D(𝒪_X)` is invertible at the standard model if and only if `e K ⊗^L e g` is
 invertible at `AlgebraicGeometry.Scheme.Modules.hasDerivedCategory`. -/
-theorem isIso_derivedTensorProductFunctor_obj_map_standard_iff
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isIso_derivedTensorProductFunctor_obj_map_standard_iff
     (K : @DerivedCategory X.Modules _ _ (HasDerivedCategory.standard _))
     {L L' : @DerivedCategory X.Modules _ _ (HasDerivedCategory.standard _)} (g : L ⟶ L') :
     IsIso (((@derivedTensorProductFunctor _ _ _ X.sheaf _ _ (HasDerivedCategory.standard _)
         _ _ _).obj K).map g) ↔
       IsIso (((@derivedTensorProductFunctor _ _ _ X.sheaf _ _
-        (SheafOfModules.hasDerivedCategory _)
-        _ _ _).obj ((derivedModelEquiv X).functor.obj K)).map
-          ((derivedModelEquiv X).functor.map g)) :=
+        (Stacks.SheafOfModules.hasDerivedCategory _)
+        _ _ _).obj ((Stacks.AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.obj K)).map
+          ((Stacks.AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.map g)) :=
   isIso_derivedTensorProductFunctor_obj_map_modelEquiv_iff K g
 
 end AlgebraicGeometry.Scheme.Modules

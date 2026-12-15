@@ -53,14 +53,16 @@ being smooth in general.
 * [Stacks Project, Tag 0B8X](https://stacks.math.columbia.edu/tag/0B8X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.RingTheory.SmoothDescent
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A regular scheme locally of finite type over a perfect field is smooth over that field.
 
@@ -72,23 +74,23 @@ the global form of the equality of the smooth and the regular locus of Stacks ta
   sga "1 II 5.4" "more general",
   sga "6 XIV 4.2" "Clause"]
 theorem smooth_of_isRegular_over_perfectField {k : Type u} [Field k] [PerfectField k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (hX : IsRegular X) :
-    Smooth f := by
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (hX : IsRegular X) :
+    AlgebraicGeometry.Smooth f := by
   choose U hU hreg using hX
-  refine HasRingHomProperty.of_iSup_eq_top (Q := RingHom.Smooth) U ?_ fun x ↦ ?_
+  refine AlgebraicGeometry.HasRingHomProperty.of_iSup_eq_top (Q := RingHom.Smooth) U ?_ fun x ↦ ?_
   · exact eq_top_iff.mpr fun x _ ↦ Opens.mem_iSup.mpr ⟨x, hU x⟩
-  · let _ : Field Γ(Spec (.of k), ⊤) :=
-      ((Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.isField (Field.toIsField k)).toField
-    have : PerfectField Γ(Spec (.of k), ⊤) :=
-      PerfectField.of_ringEquiv (Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.symm
-    let _ : Algebra Γ(Spec (.of k), ⊤) Γ(X, (U x).val) :=
+  · let _ : Field Γ(AlgebraicGeometry.Spec (.of k), ⊤) :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.isField (Field.toIsField k)).toField
+    have : PerfectField Γ(AlgebraicGeometry.Spec (.of k), ⊤) :=
+      PerfectField.of_ringEquiv (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.symm
+    let _ : Algebra Γ(AlgebraicGeometry.Spec (.of k), ⊤) Γ(X, (U x).val) :=
       (f.appLE ⊤ (U x).val le_top).hom.toAlgebra
-    have : Algebra.FiniteType Γ(Spec (.of k), ⊤) Γ(X, (U x).val) :=
-      f.finiteType_appLE (isAffineOpen_top _) (U x).property le_top
-    have : Algebra.FinitePresentation Γ(Spec (.of k), ⊤) Γ(X, (U x).val) :=
+    have : Algebra.FiniteType Γ(AlgebraicGeometry.Spec (.of k), ⊤) Γ(X, (U x).val) :=
+      f.finiteType_appLE (AlgebraicGeometry.isAffineOpen_top _) (U x).property le_top
+    have : Algebra.FinitePresentation Γ(AlgebraicGeometry.Spec (.of k), ⊤) Γ(X, (U x).val) :=
       Algebra.FinitePresentation.of_finiteType.mp ‹_›
     have : IsRegularRing Γ(X, (U x).val) := hreg x
-    exact smooth_of_isRegularRing Γ(Spec (.of k), ⊤) Γ(X, (U x).val)
+    exact smooth_of_isRegularRing Γ(AlgebraicGeometry.Spec (.of k), ⊤) Γ(X, (U x).val)
 
 /-- Over a perfect field, a scheme locally of finite type is regular exactly when its structure
 morphism is smooth. -/
@@ -98,8 +100,8 @@ morphism is smooth. -/
   sga "1 II 5.4" "more general",
   sga "6 XIV 4.2" "Clause"]
 theorem smooth_iff_isRegular_over_perfectField {k : Type u} [Field k] [PerfectField k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] :
-    Smooth f ↔ IsRegular X :=
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] :
+    AlgebraicGeometry.Smooth f ↔ IsRegular X :=
   ⟨fun _ ↦ isRegular_of_smooth_over_field f, smooth_of_isRegular_over_perfectField f⟩
 
 /-- A fibre product over a perfect field of two regular schemes locally of finite type over that
@@ -108,22 +110,23 @@ whenever `X` is regular, which together with smoothness of `X` itself is what a 
 statement about the diagonal (Stacks tag 067U) consumes. -/
 @[ega "0 19.0.2" "IV", sga "1 II 5.4" "more general"]
 theorem smooth_pullback_of_isRegular {k : Type u} [Field k] [PerfectField k]
-    {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] [LocallyOfFiniteType g] (hX : IsRegular X) (hY : IsRegular Y) :
-    Smooth (pullback.fst f g ≫ f) := by
-  have : Smooth f := smooth_of_isRegular_over_perfectField f hX
-  have : Smooth g := smooth_of_isRegular_over_perfectField g hY
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g] (hX : IsRegular X) (hY : IsRegular Y) :
+    AlgebraicGeometry.Smooth (pullback.fst f g ≫ f) := by
+  have : AlgebraicGeometry.Smooth f := smooth_of_isRegular_over_perfectField f hX
+  have : AlgebraicGeometry.Smooth g := smooth_of_isRegular_over_perfectField g hY
   infer_instance
 
 /-- A fibre product over a perfect field of two regular schemes locally of finite type over that
 field is regular. Taking `g = f` this says that `X ×_k X` is regular whenever `X` is. -/
 theorem isRegular_pullback_of_isRegular {k : Type u} [Field k] [PerfectField k]
-    {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] [LocallyOfFiniteType g] (hX : IsRegular X) (hY : IsRegular Y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g] (hX : IsRegular X) (hY : IsRegular Y) :
     IsRegular (pullback f g) :=
-  have : Smooth (pullback.fst f g ≫ f) := smooth_pullback_of_isRegular f g hX hY
+  have : AlgebraicGeometry.Smooth (pullback.fst f g ≫ f) := smooth_pullback_of_isRegular f g hX hY
   isRegular_of_smooth_over_field (pullback.fst f g ≫ f)
 
 end AlgebraicGeometry
 
 end
+end Stacks

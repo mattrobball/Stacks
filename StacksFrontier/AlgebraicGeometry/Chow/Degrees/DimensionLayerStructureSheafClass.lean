@@ -213,7 +213,7 @@ private theorem epi_stalk_surjective {F G : X.Modules} (u : F ⟶ G) [Epi u] (x 
       (Scheme.Modules.Hom.mapPresheaf u))) := by
   have hloc : Presheaf.IsLocallySurjective (Opens.grothendieckTopology (TopCat.of X))
       ((_root_.SheafOfModules.toSheaf X.ringCatSheaf).map u).hom :=
-    @_root_.SheafOfModules.isLocallySurjective_toSheaf_of_epi (Opens (TopCat.of X)) _
+    @SheafOfModules.isLocallySurjective_toSheaf_of_epi (Opens (TopCat.of X)) _
       (Opens.grothendieckTopology (TopCat.of X)) X.ringCatSheaf _ _ F G u ‹Epi u›
   exact (TopCat.Presheaf.locally_surjective_iff_surjective_on_stalks _).mp hloc x
 
@@ -289,7 +289,7 @@ def pushforwardUnitIsoOfIsIso {Z W : Scheme.{u}} (e : Z ⟶ W) [IsIso e] :
 /-- The range of a closed immersion with integral source is the closure of the image of the
 generic point: a closed embedding carries the closure of a set to the closure of its image. -/
 theorem range_eq_closure_singleton {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
-    [IsIntegral Z] : Set.range (ConcreteCategory.hom i.base) = closure {i (genericPoint Z)} := by
+    [AlgebraicGeometry.IsIntegral Z] : Set.range (ConcreteCategory.hom i.base) = closure {i (genericPoint Z)} := by
   have hgen : closure ({genericPoint Z} : Set Z) = Set.univ := genericPoint_spec Z
   have hce := (IsClosedImmersion.isClosedEmbedding i)
   calc Set.range (ConcreteCategory.hom i.base)
@@ -305,20 +305,20 @@ support is that closure, and its subscheme is reduced, being isomorphic to the i
 `Z`. -/
 @[sga "6 X 1.1.2" "partial"]
 theorem ker_eq_integralComponentAt {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
-    [IsIntegral Z] : i.ker = integralComponentAt (i (genericPoint Z)) := by
+    [AlgebraicGeometry.IsIntegral Z] : i.ker = integralComponentAt (i (genericPoint Z)) := by
   have hsupp : i.ker.support = Closeds.closure ({i (genericPoint Z)} : Set X) := by
     refine Closeds.ext ?_
     rw [Scheme.Hom.support_ker, range_eq_closure_singleton i]
     exact closure_closure
-  have : IsIntegral i.image := IsIntegral.of_isIso i.toImage
-  exact Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme i.ker _ hsupp
+  have : AlgebraicGeometry.IsIntegral i.image := IsIntegral.of_isIso i.toImage
+  exact AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme i.ker _ hsupp
 
 /-- **The structure sheaf of an integral closed subscheme is the structure sheaf of the integral
 closed subscheme attached to its generic point.** The two closed immersions have the same ideal
 sheaf, hence differ by an isomorphism of schemes over `X`, along which the structure sheaf is
 carried to the structure sheaf. -/
 def pushforwardUnitIsoIntegralComponent {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
-    [IsIntegral Z] :
+    [AlgebraicGeometry.IsIntegral Z] :
     (Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z) ≅
       integralComponentStructureSheaf (i (genericPoint Z)) :=
   have hker : (integralComponentAt (i (genericPoint Z))).subschemeι.ker = i.ker := by
@@ -363,7 +363,7 @@ variable (k : ℤ)
 
 /-- A coherent `𝒪_X`-module every point of whose support has relative dimension at most `k`, read
 as an object of `Coh_{≤k}(X)`. -/
-def dimLEObj (M : X.Modules) (hc : _root_.SheafOfModules.IsCoherent M)
+def dimLEObj (M : X.Modules) (hc : Root.SheafOfModules.IsCoherent M)
     (h : ∀ x ∈ SheafOfModules.supp M, relativeDimension C.dimensionFunction f x ≤ k) :
     CoherentModulesDimLE C f k :=
   ⟨⟨M, AlgebraicGeometry.CoherentAbelian.stacksIsCoherent_of_isCoherent hc⟩,
@@ -373,7 +373,7 @@ def dimLEObj (M : X.Modules) (hc : _root_.SheafOfModules.IsCoherent M)
 /-- The underlying `𝒪_X`-module of the object of `Coh_{≤k}(X)` attached to a coherent module is
 that module. -/
 @[simp]
-theorem dimLEObj_obj_obj (M : X.Modules) (hc : _root_.SheafOfModules.IsCoherent M)
+theorem dimLEObj_obj_obj (M : X.Modules) (hc : Root.SheafOfModules.IsCoherent M)
     (h : ∀ x ∈ SheafOfModules.supp M, relativeDimension C.dimensionFunction f x ≤ k) :
     (dimLEObj C f k M hc h).obj.obj = M :=
   rfl
@@ -388,7 +388,7 @@ theorem dimLE_ext {A B : CoherentModulesDimLE C f k} (h : A.obj.obj = B.obj.obj)
 
 /-- The underlying `𝒪_X`-module of an object of `Coh_{≤k}(X)` is coherent. -/
 private theorem isCoherent_obj_obj (A : CoherentModulesDimLE C f k) :
-    _root_.SheafOfModules.IsCoherent A.obj.obj :=
+    Root.SheafOfModules.IsCoherent A.obj.obj :=
   AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent A.obj.property
 
 /-- Every point of the support of an object of `Coh_{≤k}(X)` has relative dimension at most
@@ -405,8 +405,8 @@ theorem relativeDimension_le_of_mem_supp_dimLE (A : CoherentModulesDimLE C f k) 
 `K₀(Coh_{≤k}(X)/Coh_{≤k-1}(X))`: the inclusion into all `𝒪_X`-modules is fully faithful, so the
 object itself is a zero object, and the localization functor preserves zero morphisms. -/
 theorem of_eq_zero_of_isZero_obj (A : CoherentModulesDimLE C f k) (h : IsZero A.obj.obj) :
-    GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj A) = 0 :=
-  GrothendieckGroup.of_eq_zero_of_isZero (Functor.map_isZero _
+    CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj A) = 0 :=
+  CategoryTheory.GrothendieckGroup.of_eq_zero_of_isZero (Functor.map_isZero _
     (IsZero.of_full_of_faithful_of_isZero ((coherentModulesDimLE C f k).ι ⋙
       (Stacks.SheafOfModules.coherentModules X.ringCatSheaf).ι) A h))
 
@@ -415,8 +415,8 @@ theorem of_eq_zero_of_isZero_obj (A : CoherentModulesDimLE C f k) (h : IsZero A.
 objects of that class. -/
 theorem of_eq_zero_of_lowerDimensionClass (A : CoherentModulesDimLE C f k)
     (h : lowerDimensionClass C f (k - 1) k A) :
-    GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj A) = 0 :=
-  GrothendieckGroup.of_eq_zero_of_isZero
+    CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj A) = 0 :=
+  CategoryTheory.GrothendieckGroup.of_eq_zero_of_isZero
     ((ObjectProperty.SerreClassLocalization.isZero_obj_iff
       (lowerDimensionClass C f (k - 1) k).isoModSerre.Q
       (lowerDimensionClass C f (k - 1) k) A).2 h)
@@ -424,9 +424,9 @@ theorem of_eq_zero_of_lowerDimensionClass (A : CoherentModulesDimLE C f k)
 /-- Two objects of `Coh_{≤k}(X)` with isomorphic underlying `𝒪_X`-modules have the same class in
 `K₀(Coh_{≤k}(X)/Coh_{≤k-1}(X))`. -/
 theorem of_eq_of_module_iso (A B : CoherentModulesDimLE C f k) (e : A.obj.obj ≅ B.obj.obj) :
-    GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj A) =
-      GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj B) :=
-  GrothendieckGroup.of_eq_of_iso
+    CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj A) =
+      CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj B) :=
+  CategoryTheory.GrothendieckGroup.of_eq_of_iso
     (((lowerDimensionClass C f (k - 1) k).isoModSerre.Q).mapIso (dimLEIsoOfModuleIso C f k A B e))
 
 /-- The short exact sequence of `Coh_{≤k}(X)` underlying a short exact sequence of `𝒪_X`-modules
@@ -462,11 +462,11 @@ exact sequence. -/
 theorem of_add_of_shortExact (A₁ A₂ A₃ : CoherentModulesDimLE C f k)
     (u : A₁.obj.obj ⟶ A₂.obj.obj) (v : A₂.obj.obj ⟶ A₃.obj.obj) (w : u ≫ v = 0)
     (hS : (ShortComplex.mk u v w).ShortExact) :
-    GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj A₂) =
-      GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj A₁) +
-        GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj A₃) := by
+    CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj A₂) =
+      CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj A₁) +
+        CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj A₃) := by
   obtain ⟨u', v', w', hT⟩ := shortExact_preimage C f k A₁ A₂ A₃ u v w hS
-  exact GrothendieckGroup.additivity (shortExact_map_q_lowerDimensionClass C f k hT)
+  exact CategoryTheory.GrothendieckGroup.additivity (shortExact_map_q_lowerDimensionClass C f k hT)
 
 /-- **Stacks 02QZ on a dimension layer, read on the underlying `𝒪_X`-modules.** The cycle class is
 additive along a short exact sequence of `𝒪_X`-modules whose three terms are objects of
@@ -490,7 +490,7 @@ theorem dimensionLayerCycle_apply_of_relativeDimension_eq (A : CoherentModulesDi
 /-- At a point of relative dimension `k` the stalk of a coherent `𝒪_X`-module whose support has
 relative dimension at most `k` everywhere has finite length over the local ring there. -/
 theorem isFiniteLength_stalk_of_forall_relativeDimension_le (M : X.Modules)
-    (hc : _root_.SheafOfModules.IsCoherent M)
+    (hc : Root.SheafOfModules.IsCoherent M)
     (h : ∀ y ∈ SheafOfModules.supp M, relativeDimension C.dimensionFunction f y ≤ k) {x : X}
     (hx : relativeDimension C.dimensionFunction f x = k) :
     IsFiniteLength (X.presheaf.stalk x) (M.presheaf.stalk x) :=
@@ -600,7 +600,7 @@ the layer, which `F = 𝒪/(t²)` on the affine line already refutes. -/
 def DimensionLayerClassIsStructureSheafSum : Prop :=
   ∀ F : CoherentModulesDimLE C f k,
     cycleStructureSheafClass C f k (multiplicityCoefficients C f k F) =
-      GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj F)
+      CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj F)
 
 /-- The assertion that `F` and the locally finite direct sum of the structure sheaves of the
 integral closed subschemes of `[F]_k` become isomorphic in the dimension layer implies that their
@@ -608,7 +608,7 @@ classes in `K₀(Coh_{≤k}(X)/Coh_{≤k-1}(X))` agree. -/
 theorem classIsStructureSheafSum_of_isStructureSheafSum
     (h : DimensionLayerIsStructureSheafSum C f k) :
     DimensionLayerClassIsStructureSheafSum C f k :=
-  fun F => GrothendieckGroup.of_eq_of_iso (h F).some
+  fun F => CategoryTheory.GrothendieckGroup.of_eq_of_iso (h F).some
 
 /-- **Membership in the image of the map from cycles is already the inverse identity at `F`.** If
 the class of `F` in `K₀(Coh_{≤k}(X)/Coh_{≤k-1}(X))` is the image of some `k`-cycle under the map
@@ -617,10 +617,10 @@ homomorphism is a left inverse of the map from cycles, so applying it to the equ
 the cycle. No computation of multiplicities enters. -/
 theorem cycleDimensionLayerHom_dimensionLayerCycle_of_mem_range
     (F : CoherentModulesDimLE C f k)
-    (h : GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj F) ∈
+    (h : CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj F) ∈
       (cycleDimensionLayerHom C f k).range) :
     cycleDimensionLayerHom C f k (dimensionLayerCycle C f k F) =
-      GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj F) := by
+      CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj F) := by
   obtain ⟨c, hc⟩ := h
   have h1 : dimensionLayerCycle C f k F = c := by
     rw [← dimensionLayerCycleHom_of C f k F, ← hc,
@@ -632,7 +632,7 @@ locally finite direct sum of structure sheaves follows from the weaker statement
 lies in the image of the map `Z_k(X) → K₀(Coh_{≤k}/Coh_{≤k-1})` at all. -/
 theorem dimensionLayerClassIsStructureSheafSum_of_forall_mem_range
     (h : ∀ F : CoherentModulesDimLE C f k,
-      GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj F) ∈
+      CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj F) ∈
         (cycleDimensionLayerHom C f k).range) :
     DimensionLayerClassIsStructureSheafSum C f k := fun F => by
   rw [← cycleDimensionLayerHom_dimensionLayerCycle_eq_cycleStructureSheafClass]
@@ -645,9 +645,9 @@ support of relative dimension at most `k` its class in `K₀(Coh_{≤k}(X)/Coh_{
 image of the map `Z_k(X) → K₀(Coh_{≤k}/Coh_{≤k-1})` of Tag 02S9. For a module that is not an
 object of `Coh_{≤k}(X)` the assertion is empty. -/
 def DimensionLayerClassMemRange (M : X.Modules) : Prop :=
-  ∀ (hc : _root_.SheafOfModules.IsCoherent M)
+  ∀ (hc : Root.SheafOfModules.IsCoherent M)
     (h : ∀ x ∈ SheafOfModules.supp M, relativeDimension C.dimensionFunction f x ≤ k),
-    GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj
+    CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj
       (dimLEObj C f k M hc h)) ∈ (cycleDimensionLayerHom C f k).range
 
 /-- An `𝒪_X`-module which is a zero object has its class in the image, that class being zero. -/
@@ -660,8 +660,8 @@ theorem dimensionLayerClassMemRange_of_isZero {M : X.Modules} (h : IsZero M) :
 coherent `𝒪_X`-modules of support dimension at most `k` has its class in the image as soon as the
 two outer terms do. -/
 theorem dimensionLayerClassMemRange_of_shortExact (S : ShortComplex X.Modules)
-    (hS : S.ShortExact) (hc₁ : _root_.SheafOfModules.IsCoherent S.X₁)
-    (hc₃ : _root_.SheafOfModules.IsCoherent S.X₃)
+    (hS : S.ShortExact) (hc₁ : Root.SheafOfModules.IsCoherent S.X₁)
+    (hc₃ : Root.SheafOfModules.IsCoherent S.X₃)
     (h₁ : DimensionLayerClassMemRange C f k S.X₁)
     (h₃ : DimensionLayerClassMemRange C f k S.X₃) :
     DimensionLayerClassMemRange C f k S.X₂ := by
@@ -694,7 +694,7 @@ which has relative dimension at most `k - 1`, so the classes of `i_*I` and of `i
 `i_*𝒪_Z` is the structure sheaf of the integral closed subscheme attached to `ξ`, whose class is
 the image of the prime cycle `[closure {ξ}]`. -/
 theorem dimensionLayerClassMemRange_pushforward_integralIdeal
-    {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+    {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
     (I : (_root_.SheafOfModules.unit Z.ringCatSheaf).Submodule)
     (hI : I.toSheafOfModules.IsQuasicoherent) :
     DimensionLayerClassMemRange C f k
@@ -708,7 +708,7 @@ theorem dimensionLayerClassMemRange_pushforward_integralIdeal
     ⟨fun g h hcomp => (_root_.SheafOfModules.Submodule.instMonoι I).right_cancellation g h hcomp⟩
   have hu : Mono ((Scheme.Modules.pushforward i).map I.ι) :=
     CategoryTheory.preserves_mono_of_preservesLimit (Scheme.Modules.pushforward i) I.ι
-  have hOc : _root_.SheafOfModules.IsCoherent
+  have hOc : Root.SheafOfModules.IsCoherent
       ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)) := inferInstance
   have hOsupp : SheafOfModules.supp
       ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)) =
@@ -732,7 +732,7 @@ theorem dimensionLayerClassMemRange_pushforward_integralIdeal
     exact le_trans (relativeDimension_le_of_mem_closure C f hy) hm
   have hOdim := hcl k hξk
   by_cases hξeq : relativeDimension C.dimensionFunction f (i (genericPoint Z)) = k
-  · have hQc : _root_.SheafOfModules.IsCoherent
+  · have hQc : Root.SheafOfModules.IsCoherent
         (cokernel ((Scheme.Modules.pushforward i).map I.ι)) :=
       Stacks.AlgebraicGeometry.ProperMapping.isCoherent_cokernel_modules hc hOc _
     have hE : (ShortComplex.mk ((Scheme.Modules.pushforward i).map I.ι)
@@ -804,9 +804,9 @@ theorem dimensionLayerClassMemRange_pushforward_integralIdeal
           (pointCoefficients C f k (i (genericPoint Z)) hξeq)).obj.obj :=
       pushforwardUnitIsoIntegralComponent i ≪≫
         (cycleStructureSheafPointIso (i (genericPoint Z))).symm
-    rw [show GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj
+    rw [show CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj
         (dimLEObj C f k _ hc hsupp)) =
-        GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj
+        CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj
           (dimLEObj C f k _ hOc hOdim)) by rw [hsum, hQzero, add_zero],
       of_eq_of_module_iso C f k _ _ hiso]
     exact cycleStructureSheafClass_mem_range C f k _
@@ -821,8 +821,8 @@ every coherent `𝒪_X`-module of support dimension at most `k` lies in the imag
 whose successive quotients are direct images of quasi-coherent sheaves of ideals on integral
 closed subschemes by Stacks 01YF, those have their classes in the image, and the classes are
 additive along the filtration. -/
-theorem dimensionLayerClassMemRange_of_isCoherent [IsNoetherian X] (M : X.Modules)
-    (hM : _root_.SheafOfModules.IsCoherent M) : DimensionLayerClassMemRange C f k M :=
+theorem dimensionLayerClassMemRange_of_isCoherent [AlgebraicGeometry.IsNoetherian X] (M : X.Modules)
+    (hM : Root.SheafOfModules.IsCoherent M) : DimensionLayerClassMemRange C f k M :=
   Stacks.AlgebraicGeometry.CoherentDevissage.property_of_forall_hasIdealFiltration
     (DimensionLayerClassMemRange C f k)
     (fun F hF =>
@@ -840,7 +840,7 @@ The class of a coherent `𝒪_X`-module `F` whose support has delta-dimension at
 `K₀(Coh_{≤k}(X)/Coh_{≤k-1}(X))` is the class of the locally finite direct sum
 `⨁_ξ 𝒪_{Z_ξ}^{⊕ m_ξ}` of the structure sheaves of the integral closed subschemes of
 `[F]_k = ∑ m_ξ [Z_ξ]`, each repeated with its multiplicity. -/
-theorem dimensionLayerClassIsStructureSheafSum_of_isNoetherian [IsNoetherian X] :
+theorem dimensionLayerClassIsStructureSheafSum_of_isNoetherian [AlgebraicGeometry.IsNoetherian X] :
     DimensionLayerClassIsStructureSheafSum C f k := by
   refine dimensionLayerClassIsStructureSheafSum_of_forall_mem_range C f k fun F => ?_
   have hc := isCoherent_obj_obj C f k F
@@ -857,7 +857,7 @@ its cycle `[F]_k` under the map `Z_k(X) → K₀(Coh_{≤k}(X)/Coh_{≤k-1}(X))`
 theorem cycleDimensionLayerHom_dimensionLayerCycle_of_classIsStructureSheafSum
     (h : DimensionLayerClassIsStructureSheafSum C f k) (F : CoherentModulesDimLE C f k) :
     cycleDimensionLayerHom C f k (dimensionLayerCycle C f k F) =
-      GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj F) := by
+      CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj F) := by
   rw [cycleDimensionLayerHom_dimensionLayerCycle_eq_cycleStructureSheafClass]
   exact h F
 
@@ -867,9 +867,9 @@ Tag 02S9 is the identity. -/
 theorem cycleDimensionLayerHom_comp_dimensionLayerCycleHom_of_classIsStructureSheafSum
     (h : DimensionLayerClassIsStructureSheafSum C f k) :
     (cycleDimensionLayerHom C f k).comp (dimensionLayerCycleHom C f k) = AddMonoidHom.id _ := by
-  refine GrothendieckGroup.hom_ext fun Y => ?_
+  refine CategoryTheory.GrothendieckGroup.hom_ext fun Y => ?_
   have e := (lowerDimensionClass C f (k - 1) k).isoModSerre.Q.objObjPreimageIso Y
-  rw [← GrothendieckGroup.of_eq_of_iso e, AddMonoidHom.comp_apply, dimensionLayerCycleHom_of,
+  rw [← CategoryTheory.GrothendieckGroup.of_eq_of_iso e, AddMonoidHom.comp_apply, dimensionLayerCycleHom_of,
     AddMonoidHom.id_apply]
   exact cycleDimensionLayerHom_dimensionLayerCycle_of_classIsStructureSheafSum C f k h _
 
@@ -879,18 +879,18 @@ theorem surjective_cycleDimensionLayerHom_of_classIsStructureSheafSum
     (h : DimensionLayerClassIsStructureSheafSum C f k) :
     Function.Surjective (cycleDimensionLayerHom C f k) := fun x =>
   ⟨dimensionLayerCycleHom C f k x, congrArg
-    (fun φ : GrothendieckGroup (coherentDimensionQuotient C f (k - 1) k) →+
-      GrothendieckGroup (coherentDimensionQuotient C f (k - 1) k) => φ x)
+    (fun φ : CategoryTheory.GrothendieckGroup (coherentDimensionQuotient C f (k - 1) k) →+
+      CategoryTheory.GrothendieckGroup (coherentDimensionQuotient C f (k - 1) k) => φ x)
     (cycleDimensionLayerHom_comp_dimensionLayerCycleHom_of_classIsStructureSheafSum C f k h)⟩
 
 /-- On a Noetherian scheme, the class of a coherent `𝒪_X`-module `F` of support dimension at most
 `k` in `K₀(Coh_{≤k}(X)/Coh_{≤k-1}(X))` is the image of its cycle `[F]_k` under the map
 `Z_k(X) → K₀(Coh_{≤k}(X)/Coh_{≤k-1}(X))`. -/
 @[stacks 02S9 "`[F] = ∑ m_ξ[Z_ξ]` in `K₀(Coh_{≤k}/Coh_{≤k-1})`, for `X` Noetherian"]
-theorem cycleDimensionLayerHom_dimensionLayerCycle [IsNoetherian X]
+theorem cycleDimensionLayerHom_dimensionLayerCycle [AlgebraicGeometry.IsNoetherian X]
     (F : CoherentModulesDimLE C f k) :
     cycleDimensionLayerHom C f k (dimensionLayerCycle C f k F) =
-      GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj F) :=
+      CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj F) :=
   cycleDimensionLayerHom_dimensionLayerCycle_of_classIsStructureSheafSum C f k
     (dimensionLayerClassIsStructureSheafSum_of_isNoetherian C f k) F
 
@@ -898,14 +898,14 @@ theorem cycleDimensionLayerHom_dimensionLayerCycle [IsNoetherian X]
 `K₀(Coh_{≤k}(X)/Coh_{≤k-1}(X)) → Z_k(X) → K₀(Coh_{≤k}(X)/Coh_{≤k-1}(X))` of the cycle map and
 the cycle class map is the identity. -/
 @[stacks 02S9 "`K₀(Coh_{≤k}/Coh_{≤k-1}) → Z_k(X) → K₀` is the identity, for `X` Noetherian"]
-theorem cycleDimensionLayerHom_comp_dimensionLayerCycleHom [IsNoetherian X] :
+theorem cycleDimensionLayerHom_comp_dimensionLayerCycleHom [AlgebraicGeometry.IsNoetherian X] :
     (cycleDimensionLayerHom C f k).comp (dimensionLayerCycleHom C f k) = AddMonoidHom.id _ :=
   cycleDimensionLayerHom_comp_dimensionLayerCycleHom_of_classIsStructureSheafSum C f k
     (dimensionLayerClassIsStructureSheafSum_of_isNoetherian C f k)
 
 /-- On a Noetherian scheme, the map `Z_k(X) → K₀(Coh_{≤k}(X)/Coh_{≤k-1}(X))` is surjective. -/
 @[stacks 02S9 "surjectivity of `Z_k(X) → K₀(Coh_{≤k}/Coh_{≤k-1})`, for `X` Noetherian"]
-theorem surjective_cycleDimensionLayerHom [IsNoetherian X] :
+theorem surjective_cycleDimensionLayerHom [AlgebraicGeometry.IsNoetherian X] :
     Function.Surjective (cycleDimensionLayerHom C f k) :=
   surjective_cycleDimensionLayerHom_of_classIsStructureSheafSum C f k
     (dimensionLayerClassIsStructureSheafSum_of_isNoetherian C f k)
@@ -913,7 +913,7 @@ theorem surjective_cycleDimensionLayerHom [IsNoetherian X] :
 /-- On a Noetherian scheme, the map `Z_k(X) → K₀(Coh_{≤k}(X)/Coh_{≤k-1}(X))` is bijective, the
 cycle class homomorphism being a two-sided inverse. -/
 @[stacks 02S9 "bijectivity of `Z_k(X) → K₀(Coh_{≤k}/Coh_{≤k-1})`, for `X` Noetherian"]
-theorem bijective_cycleDimensionLayerHom [IsNoetherian X] :
+theorem bijective_cycleDimensionLayerHom [AlgebraicGeometry.IsNoetherian X] :
     Function.Bijective (cycleDimensionLayerHom C f k) :=
   ⟨injective_cycleDimensionLayerHom C f k, surjective_cycleDimensionLayerHom C f k⟩
 
@@ -922,15 +922,15 @@ group of the dimension layer `Coh_{≤k}(X)/Coh_{≤k-1}(X)`, by the two mutuall
 homomorphisms `∑ n_Z[Z] ↦ [⨁_{n_Z > 0} 𝒪_Z^{⊕n_Z}] - [⨁_{n_Z < 0} 𝒪_Z^{⊕-n_Z}]` and
 `F ↦ [F]_k`. -/
 @[stacks 02S9 "`Z_k(X) ≃ K₀(Coh_{≤k}/Coh_{≤k-1})`, for `X` Noetherian"]
-def cycleDimensionLayerEquiv [IsNoetherian X] :
-    CycleGroup C f k ≃+ GrothendieckGroup (coherentDimensionQuotient C f (k - 1) k) :=
+def cycleDimensionLayerEquiv [AlgebraicGeometry.IsNoetherian X] :
+    CycleGroup C f k ≃+ CategoryTheory.GrothendieckGroup (coherentDimensionQuotient C f (k - 1) k) :=
   AddEquiv.ofBijective (cycleDimensionLayerHom C f k) (bijective_cycleDimensionLayerHom C f k)
 
 /-- On a Noetherian scheme, the identification of the group of `k`-cycles with the Grothendieck
 group of the dimension layer sends a cycle `∑ n_Z[Z]` to
 `[⨁_{n_Z > 0} 𝒪_Z^{⊕n_Z}] - [⨁_{n_Z < 0} 𝒪_Z^{⊕-n_Z}]`. -/
 @[simp, stacks 02S9 "the formula for `Z_k(X) ≃ K₀(Coh_{≤k}/Coh_{≤k-1})`, for `X` Noetherian"]
-theorem cycleDimensionLayerEquiv_apply [IsNoetherian X] (c : CycleGroup C f k) :
+theorem cycleDimensionLayerEquiv_apply [AlgebraicGeometry.IsNoetherian X] (c : CycleGroup C f k) :
     cycleDimensionLayerEquiv C f k c = cycleDimensionLayerHom C f k c :=
   rfl
 
@@ -938,14 +938,14 @@ theorem cycleDimensionLayerEquiv_apply [IsNoetherian X] (c : CycleGroup C f k) :
 Grothendieck group of the dimension layer sends the class of a coherent module `F` to the cycle
 `[F]_k`. -/
 @[simp, stacks 02S9 "the inverse formula for `Z_k(X) ≃ K₀`, for `X` Noetherian"]
-theorem cycleDimensionLayerEquiv_symm_apply [IsNoetherian X]
-    (x : GrothendieckGroup (coherentDimensionQuotient C f (k - 1) k)) :
+theorem cycleDimensionLayerEquiv_symm_apply [AlgebraicGeometry.IsNoetherian X]
+    (x : CategoryTheory.GrothendieckGroup (coherentDimensionQuotient C f (k - 1) k)) :
     (cycleDimensionLayerEquiv C f k).symm x = dimensionLayerCycleHom C f k x := by
   refine (cycleDimensionLayerEquiv C f k).injective ?_
   rw [AddEquiv.apply_symm_apply, cycleDimensionLayerEquiv_apply]
   exact (congrArg
-    (fun φ : GrothendieckGroup (coherentDimensionQuotient C f (k - 1) k) →+
-      GrothendieckGroup (coherentDimensionQuotient C f (k - 1) k) => φ x)
+    (fun φ : CategoryTheory.GrothendieckGroup (coherentDimensionQuotient C f (k - 1) k) →+
+      CategoryTheory.GrothendieckGroup (coherentDimensionQuotient C f (k - 1) k) => φ x)
     (cycleDimensionLayerHom_comp_dimensionLayerCycleHom C f k)).symm
 
 end Stacks.Chow

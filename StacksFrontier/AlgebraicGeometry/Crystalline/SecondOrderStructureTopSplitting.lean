@@ -60,10 +60,11 @@ abelian groups over the opens.
 * [Stacks Project, Tag 07J6](https://stacks.math.columbia.edu/tag/07J6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open PresheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
+open _root_.PresheafOfModules
 
 universe u
 
@@ -218,3 +219,4 @@ end Crystalline
 end
 
 end
+end Stacks

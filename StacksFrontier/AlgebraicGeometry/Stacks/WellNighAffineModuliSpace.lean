@@ -41,15 +41,17 @@ which are affine, `fun W => Space.IsAffineSpace B S hS W.obj`, the reading of St
 * [Stacks Project, Tag 0DUG](https://stacks.math.columbia.edu/tag/0DUG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0DUP.** Let the algebraic stack `𝒳` be well-nigh affine. There exists a uniform
 categorical moduli space `f : 𝒳 ⟶ M` in the category of affine schemes. Moreover `f` is
@@ -71,3 +73,4 @@ theorem exists_isUniformCategoricalModuliSpaceIn_of_isWellNighAffine
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

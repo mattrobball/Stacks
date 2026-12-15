@@ -101,9 +101,10 @@ spellings.
 * [Stacks Project, Tag 0FJJ](https://stacks.math.columbia.edu/tag/0FJJ)
 * [Stacks Project, Tag 0FJX](https://stacks.math.columbia.edu/tag/0FJX)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace ProjectiveDeterminant
 
@@ -795,3 +796,4 @@ end EquivBaseChange
 end TwoTermComplex
 
 end
+end Stacks

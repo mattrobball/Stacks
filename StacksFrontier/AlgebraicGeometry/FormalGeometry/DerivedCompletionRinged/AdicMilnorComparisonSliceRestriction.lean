@@ -125,15 +125,17 @@ library lacks, are recorded in the module documentation of
 * [Stacks Project, Tag 0CQH](https://stacks.math.columbia.edu/tag/0CQH)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_overIdeal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
@@ -231,7 +233,7 @@ theorem isDerivedLimit_derivedCompletion_adicReductionTower_of_coversTop_slice
     (hloc : ∀ i, IsIso (pinnedAdicComparison (X.over (V i)) (overIdeal I (V i)) (hL' i)
       ((SheafOfModules.overFunctor.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))
           (V i)).mapDerivedCategory.map (kInjectiveAdicComparison X I Kt)))) :
-    IsDerivedLimit (adicReductionTower X I K) ((derivedCompletion X I).obj K) :=
+    CategoryTheory.Pretriangulated.IsDerivedLimit (adicReductionTower X I K) ((derivedCompletion X I).obj K) :=
   isDerivedLimit_derivedCompletion_adicReductionTower_of_coversTop X I Kt hKt e hV fun i =>
     isIso_map_pinnedAdicComparison_of_isIso_slice X I (V i)
       (isDerivedComplete_kInjectiveAdicMilnorObj X I Kt hKt) (hL' i)
@@ -242,3 +244,4 @@ end Locality
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -43,6 +43,7 @@ derived restriction to `X₀` is `𝒮₀`-perfect is `𝒮`-perfect. This is St
 * [Stacks Project, Lemma 76.54.5 (Tag 0DL5)](https://stacks.math.columbia.edu/tag/0DL5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.geometricStalkFunctor_additive
 attribute [local instance] AlgebraicGeometry.Space.geometricStalkFunctor_preservesFiniteColimits
 attribute [local instance] AlgebraicGeometry.Space.geometricStalkFunctor_preservesFiniteLimits
@@ -56,14 +57,15 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -84,7 +86,7 @@ theorem isPullback_hom_of_isPullback {W X Y Z : AlgebraicSpaces B S hS} {fst : W
     {snd : W ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z} (h : IsPullback fst snd f g) :
     IsPullback fst.hom snd.hom f.hom g.hom := by
   let P : AlgebraicSpaces B S hS :=
-    ⟨pullback f.hom g.hom,
+    ⟨Limits.pullback f.hom g.hom,
         isAlgebraicSpace_pullback B S hS f.hom g.hom X.property Y.property Z.property⟩
   have hP : IsPullback (ObjectProperty.homMk (pullback.fst f.hom g.hom) : P ⟶ X)
       (ObjectProperty.homMk (pullback.snd f.hom g.hom)) f g :=
@@ -125,7 +127,7 @@ theorem isLocallyOfFinitePresentation_snd_of_isPullback {W X Y Z : AlgebraicSpac
 étale chart `h_{Spec A} ⟶ X` by the spectrum of a ring, as an object of the big fppf site. -/
 theorem exists_specFppfOver_surjective_etale_chart (X : AlgebraicSpaces B S hS)
     (hqc : IsQuasiCompactSpace B S hS X.obj) :
-    ∃ (A : Type u) (_ : CommRing A) (hA : B.Contains (Spec (CommRingCat.of A)))
+    ∃ (A : Type u) (_ : CommRing A) (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
       (gA : B.obj hA ⟶ B.obj hS)
       (φ : (⟨yoneda.obj (specFppfOver B S hS hA gA), isAlgebraicSpace_yoneda B S hS _⟩ :
         AlgebraicSpaces B S hS) ⟶ X),
@@ -133,7 +135,7 @@ theorem exists_specFppfOver_surjective_etale_chart (X : AlgebraicSpaces B S hS)
   obtain ⟨U, a, hUaff, hsurj, het⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS X.obj X.property).1 hqc
   let e := ((BigFppfOver.toScheme B S hS).obj U).isoSpec
-  have hA : B.Contains (Spec (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))) :=
+  have hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))) :=
     lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact e.inv) U.left.property
   let gA : B.obj hA ⟶ B.obj hS := ObjectProperty.homMk e.inv ≫ U.hom
   let eV : specFppfOver B S hS hA gA ≅ U :=
@@ -143,7 +145,7 @@ theorem exists_specFppfOver_surjective_etale_chart (X : AlgebraicSpaces B S hS)
   refine ⟨_, inferInstance, hA, gA, ObjectProperty.homMk (yoneda.map eV.hom ≫ a), ?_, ?_⟩
   · intro U' ψ hψ
     have h₁ : (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map eV.hom) :=
       (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ eV.hom).2 inferInstance
     have := isMultiplicative_presheaf_etale B S hS
@@ -165,25 +167,25 @@ alias presheaf_etale_id_yoneda := etale_presheaf_id_yoneda
 and locally of finite presentation, and let `φ : h_{Spec A} ⟶ X` be étale. Then `f ∘ φ` is the
 morphism of spectra of a flat ring map `R → A` of finite presentation. -/
 theorem exists_algebra_of_chart {R : Type u} [CommRing R]
-    (hR : B.Contains (Spec (CommRingCat.of R))) (gR : B.obj hR ⟶ B.obj hS) {A : Type u}
-    [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A))) (gA : B.obj hA ⟶ B.obj hS)
+    (hR : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of R))) (gR : B.obj hR ⟶ B.obj hS) {A : Type u}
+    [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A))) (gA : B.obj hA ⟶ B.obj hS)
     {X : AlgebraicSpaces B S hS}
     (f : X ⟶ ⟨yoneda.obj (specFppfOver B S hS hR gR), isAlgebraicSpace_yoneda B S hS _⟩)
     (hflat : IsFlat B S hS f.hom) (hlfp : IsLocallyOfFinitePresentation B S hS f.hom)
     (φ : (⟨yoneda.obj (specFppfOver B S hS hA gA), isAlgebraicSpace_yoneda B S hS _⟩ :
       AlgebraicSpaces B S hS) ⟶ X) (hφ : IsEtale B S hS φ.hom) :
-    ∃ _ : Algebra R A, ∃ w : (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A))) :
+    ∃ _ : Algebra R A, ∃ w : (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :
           B.obj hA ⟶ B.obj hR) ≫ gR = gA,
         yoneda.map (specFppfOverMap B S hS hR gR hA gA w) = φ.hom ≫ f.hom ∧
           Module.Flat R A ∧ Algebra.FinitePresentation R A := by
   let g : specFppfOver B S hS hA gA ⟶ specFppfOver B S hS hR gR := yoneda.preimage (φ.hom ≫ f.hom)
-  let c : CommRingCat.of R ⟶ CommRingCat.of A := Spec.preimage ((BigFppfOver.toScheme B S hS).map g)
+  let c : CommRingCat.of R ⟶ CommRingCat.of A := AlgebraicGeometry.Spec.preimage ((BigFppfOver.toScheme B S hS).map g)
   let := c.hom.toAlgebra
-  have hm : Spec.map (CommRingCat.ofHom (algebraMap R A)) = (BigFppfOver.toScheme B S hS).map g :=
-    Spec.map_preimage _
-  have hl : (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A))) :
+  have hm : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) = (BigFppfOver.toScheme B S hS).map g :=
+    AlgebraicGeometry.Spec.map_preimage _
+  have hl : (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :
       B.obj hA ⟶ B.obj hR) = g.left := B.inclusion.map_injective hm
-  have w : (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A))) :
+  have w : (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :
       B.obj hA ⟶ B.obj hR) ≫ gR = gA := by rw [hl]; exact Over.w g
   have hg : specFppfOverMap B S hS hR gR hA gA w = g := Over.OverMorphism.ext hl
   have hφf : yoneda.map (specFppfOverMap B S hS hR gR hA gA w) = φ.hom ≫ f.hom := by
@@ -191,27 +193,27 @@ theorem exists_algebra_of_chart {R : Type u} [CommRing R]
   have hφp := (isEtale_iff_presheaf_of_yoneda B S hS φ.hom).1 hφ
   have hsq : yoneda.map (specFppfOverMap B S hS hR gR hA gA w) ≫ 𝟙 _ = φ.hom ≫ f.hom := by
     rw [Category.comp_id, hφf]
-  have h₁ : AlgebraicGeometry.Flat (Spec.map (CommRingCat.ofHom (algebraMap R A))) :=
+  have h₁ : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :=
     hflat _ _ φ.hom (𝟙 _) _ hφp (presheaf_etale_id_yoneda B S hS _) hsq
   have h₂ : AlgebraicGeometry.LocallyOfFinitePresentation
-      (Spec.map (CommRingCat.ofHom (algebraMap R A))) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :=
     hlfp _ _ φ.hom (𝟙 _) _ hφp (presheaf_etale_id_yoneda B S hS _) hsq
   refine ⟨c.hom.toAlgebra, w, hφf, ?_, ?_⟩
-  · exact RingHom.flat_algebraMap_iff.mp (Flat.SpecMap_iff.mp h₁)
-  · exact (LocallyOfFinitePresentation.SpecMap_iff _).mp h₂
+  · exact RingHom.flat_algebraMap_iff.mp (AlgebraicGeometry.Flat.SpecMap_iff.mp h₁)
+  · exact (AlgebraicGeometry.LocallyOfFinitePresentation.SpecMap_iff _).mp h₂
 
 section ClosedFibreChart
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra pointTopology
 
-variable {R : Type u} [CommRing R] (hR : B.Contains (Spec (CommRingCat.of R)))
-  (gR : B.obj hR ⟶ B.obj hS) (I : Ideal R) (hR₀ : B.Contains (Spec (CommRingCat.of (R ⧸ I))))
-  {A : Type u} [CommRing A] [Algebra R A] (hA : B.Contains (Spec (CommRingCat.of A)))
+variable {R : Type u} [CommRing R] (hR : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of R)))
+  (gR : B.obj hR ⟶ B.obj hS) (I : Ideal R) (hR₀ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))))
+  {A : Type u} [CommRing A] [Algebra R A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
   (gA : B.obj hA ⟶ B.obj hS)
 
 /-- The structure morphism of `Spec (R/I)` to `S`, through `Spec R`. -/
 abbrev quotientStructureMap : B.obj hR₀ ⟶ B.obj hS :=
-  (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R (R ⧸ I)))) :
+  (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (R ⧸ I)))) :
     B.obj hR₀ ⟶ B.obj hR) ≫ gR
 
 /-- The closed immersion `Spec (R/I) ⟶ Spec R`, as a morphism of the big fppf site over `S`. -/
@@ -220,36 +222,36 @@ abbrev quotientSpecMap :
       specFppfOver B S hS hR gR :=
   specFppfOverMap B S hS hR gR hR₀ (quotientStructureMap B S hS hR gR I hR₀) rfl
 
-variable (hA₀ : B.Contains (Spec (CommRingCat.of ((R ⧸ I) ⊗[R] A))))
+variable (hA₀ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of ((R ⧸ I) ⊗[R] A))))
 
 /-- The structure morphism of the closed fibre `Spec ((R/I) ⊗_R A)` to `S`, through `Spec A`. -/
 abbrev closedFibreStructureMap :
     B.obj hA₀ ⟶ B.obj hS :=
-  (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap A ((R ⧸ I) ⊗[R] A)))) :
+  (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A ((R ⧸ I) ⊗[R] A)))) :
     B.obj hA₀ ⟶ B.obj hA) ≫ gA
 
-variable (w : (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A))) :
+variable (w : (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :
     B.obj hA ⟶ B.obj hR) ≫ gR = gA)
 
 /-- The square `Spec ((R/I) ⊗_R A) ⟶ Spec A`, `Spec (R/I) ⟶ Spec R` commutes in the big site. -/
 private theorem closedFibre_homMk_square :
-    (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom
+    (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap (R ⧸ I) ((R ⧸ I) ⊗[R] A)))) : B.obj hA₀ ⟶ B.obj hR₀) ≫
-        (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R (R ⧸ I)))) :
+        (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (R ⧸ I)))) :
           B.obj hR₀ ⟶ B.obj hR) =
-      (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap A ((R ⧸ I) ⊗[R] A)))) :
+      (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A ((R ⧸ I) ⊗[R] A)))) :
         B.obj hA₀ ⟶ B.obj hA) ≫
-        (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A))) :
+        (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :
           B.obj hA ⟶ B.obj hR) :=
   B.inclusion.map_injective (by
-    change Spec.map _ ≫ Spec.map _ = Spec.map _ ≫ Spec.map _
-    rw [← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp,
+    change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ = AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _
+    rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp,
       ← IsScalarTower.algebraMap_eq, ← IsScalarTower.algebraMap_eq])
 
 include w in
 /-- The closed fibre of `Spec A` lies over `Spec (R/I)`. -/
 theorem closedFibre_structureMap_comp :
-    (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap (R ⧸ I) ((R ⧸ I) ⊗[R] A)))) :
+    (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (R ⧸ I) ((R ⧸ I) ⊗[R] A)))) :
       B.obj hA₀ ⟶ B.obj hR₀) ≫
         quotientStructureMap B S hS hR gR I hR₀ = closedFibreStructureMap B S hS I hA gA hA₀ := by
   rw [quotientStructureMap, ← Category.assoc, closedFibre_homMk_square B hR I hR₀ hA hA₀,
@@ -292,7 +294,7 @@ theorem exists_closedFibre_chart :
   have hleft : π₀.left ≫ jT.left = ψ.left ≫ gU.left :=
     closedFibre_homMk_square B hR I hR₀ hA hA₀
   have hsqO : π₀ ≫ jT = ψ ≫ gU := Over.OverMorphism.ext hleft
-  have hSch := isPullback_SpecMap_of_isPushout _ _ _ _
+  have hSch := AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _
     (CommRingCat.isPushout_of_isPushout R (R ⧸ I) A A₀)
   have hB : IsPullback π₀.left ψ.left jT.left gU.left := IsPullback.of_map B.inclusion hleft hSch
   have hO : IsPullback π₀ ψ jT gU := IsPullback.of_map (Over.forget _) hsqO hB
@@ -386,8 +388,8 @@ attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
   RingedSite.sliceRestrictionPreservesFiniteLimits
   RingedSite.sliceRestrictionPreservesFiniteColimits
 
-variable {R : Type u} [CommRing R] {hR : B.Contains (Spec (CommRingCat.of R))}
-  {gR : B.obj hR ⟶ B.obj hS} {I : Ideal R} {hR₀ : B.Contains (Spec (CommRingCat.of (R ⧸ I)))}
+variable {R : Type u} [CommRing R] {hR : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of R))}
+  {gR : B.obj hR ⟶ B.obj hS} {I : Ideal R} {hR₀ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I)))}
   {X X₀ : AlgebraicSpaces B S hS}
   (f : X ⟶ ⟨yoneda.obj (specFppfOver B S hS hR gR), isAlgebraicSpace_yoneda B S hS _⟩)
   (f₀ : X₀ ⟶ ⟨yoneda.obj (specFppfOver B S hS hR₀ (quotientStructureMap B S hS hR gR I hR₀)),
@@ -419,8 +421,8 @@ theorem hasTorAmplitudeAt_of_le_of_closedFibre
     (i : X₀ ⟶ X)
     (hpb : IsPullback i.hom f₀.hom f.hom (yoneda.map (quotientSpecMap B S hS hR gR I hR₀)))
     {A : Type u} [CommRing A] [Algebra R A] [Module.Flat R A] [Algebra.FinitePresentation R A]
-    {hA : B.Contains (Spec (CommRingCat.of A))} {gA : B.obj hA ⟶ B.obj hS}
-    (w : (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A))) :
+    {hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A))} {gA : B.obj hA ⟶ B.obj hS}
+    (w : (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :
       B.obj hA ⟶ B.obj hR) ≫ gR = gA)
     (φ : (⟨yoneda.obj (specFppfOver B S hS hA gA), isAlgebraicSpace_yoneda B S hS _⟩ :
       AlgebraicSpaces B S hS) ⟶ X) (hφ : IsEtale B S hS φ.hom)
@@ -434,11 +436,11 @@ theorem hasTorAmplitudeAt_of_le_of_closedFibre
       letI := preservesFiniteColimits_etaleModulePullback B S hS φ hφ
       (etaleModulePullback.{u, u} B S hS φ hφ).mapDerivedCategory.obj E ≅
         (representedDerivedAssociatedModule B S hS (specFppfOver B S hS hA gA)).obj
-          ((tilde.functor (CommRingCat.of A) ⋙ Scheme.Modules.restrictFunctor
+          ((AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor
             (Iso.refl ((BigFppfOver.toScheme B S hS).obj
               (specFppfOver B S hS hA gA))).hom).mapDerivedCategory.obj
               (DerivedCategory.Q.obj P)))
-    (hA₀ : B.Contains (Spec (CommRingCat.of ((R ⧸ I) ⊗[R] A))))
+    (hA₀ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of ((R ⧸ I) ⊗[R] A))))
     (φ₀ : (⟨yoneda.obj (specFppfOver B S hS hA₀ (closedFibreStructureMap B S hS I hA gA hA₀)),
       isAlgebraicSpace_yoneda B S hS _⟩ : AlgebraicSpaces B S hS) ⟶ X₀)
     (hφ₀ : IsEtale B S hS φ₀.hom)
@@ -496,8 +498,8 @@ theorem hasTorAmplitudeCanonical_geometricStalk_of_closedFibre
     (i : X₀ ⟶ X)
     (hpb : IsPullback i.hom f₀.hom f.hom (yoneda.map (quotientSpecMap B S hS hR gR I hR₀)))
     {A : Type u} [CommRing A] [Algebra R A] [Module.Flat R A] [Algebra.FinitePresentation R A]
-    {hA : B.Contains (Spec (CommRingCat.of A))} {gA : B.obj hA ⟶ B.obj hS}
-    (w : (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A))) :
+    {hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A))} {gA : B.obj hA ⟶ B.obj hS}
+    (w : (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :
       B.obj hA ⟶ B.obj hR) ≫ gR = gA)
     (φ : (⟨yoneda.obj (specFppfOver B S hS hA gA), isAlgebraicSpace_yoneda B S hS _⟩ :
       AlgebraicSpaces B S hS) ⟶ X) (hφ : IsEtale B S hS φ.hom)
@@ -512,11 +514,11 @@ theorem hasTorAmplitudeCanonical_geometricStalk_of_closedFibre
       letI := preservesFiniteColimits_etaleModulePullback B S hS φ hφ
       (etaleModulePullback.{u, u} B S hS φ hφ).mapDerivedCategory.obj E ≅
         (representedDerivedAssociatedModule B S hS (specFppfOver B S hS hA gA)).obj
-          ((tilde.functor (CommRingCat.of A) ⋙ Scheme.Modules.restrictFunctor
+          ((AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor
             (Iso.refl ((BigFppfOver.toScheme B S hS).obj
               (specFppfOver B S hS hA gA))).hom).mapDerivedCategory.obj
               (DerivedCategory.Q.obj P)))
-    (hA₀ : B.Contains (Spec (CommRingCat.of ((R ⧸ I) ⊗[R] A))))
+    (hA₀ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of ((R ⧸ I) ⊗[R] A))))
     (φ₀ : (⟨yoneda.obj (specFppfOver B S hS hA₀ (closedFibreStructureMap B S hS I hA gA hA₀)),
       isAlgebraicSpace_yoneda B S hS _⟩ : AlgebraicSpaces B S hS) ⟶ X₀)
     (hφ₀ : IsEtale B S hS φ₀.hom)
@@ -573,9 +575,9 @@ theorem locallyHasFiniteTorDimension_of_chart (hI : I ≤ (⊥ : Ideal R).jacobs
     (hclosed : IsClosedMorphism B S hS f.hom) (hdec : IsDecentSpace B S hS X.obj) (i : X₀ ⟶ X)
     (hpb : IsPullback i.hom f₀.hom f.hom (yoneda.map (quotientSpecMap B S hS hR gR I hR₀)))
     {A : Type u} [CommRing A] [Algebra R A] (hAflat : Module.Flat R A)
-    (hAfp : Algebra.FinitePresentation R A) {hA : B.Contains (Spec (CommRingCat.of A))}
+    (hAfp : Algebra.FinitePresentation R A) {hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A))}
     {gA : B.obj hA ⟶ B.obj hS}
-    (w : (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A))) :
+    (w : (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :
       B.obj hA ⟶ B.obj hR) ≫ gR = gA)
     (φ : (⟨yoneda.obj (specFppfOver B S hS hA gA), isAlgebraicSpace_yoneda B S hS _⟩ :
       AlgebraicSpaces B S hS) ⟶ X) (hφ : IsEtale B S hS φ.hom)
@@ -591,7 +593,7 @@ theorem locallyHasFiniteTorDimension_of_chart (hI : I ≤ (⊥ : Ideal R).jacobs
       letI := preservesFiniteColimits_etaleModulePullback B S hS φ hφ
       (etaleModulePullback.{u, u} B S hS φ hφ).mapDerivedCategory.obj E ≅
         (representedDerivedAssociatedModule B S hS (specFppfOver B S hS hA gA)).obj
-          ((tilde.functor (CommRingCat.of A) ⋙ Scheme.Modules.restrictFunctor
+          ((AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor
             (Iso.refl ((BigFppfOver.toScheme B S hS).obj
               (specFppfOver B S hS hA gA))).hom).mapDerivedCategory.obj
               (DerivedCategory.Q.obj P)))
@@ -608,11 +610,11 @@ theorem locallyHasFiniteTorDimension_of_chart (hI : I ≤ (⊥ : Ideal R).jacobs
   have hs : Function.Surjective (algebraMap A ((R ⧸ I) ⊗[R] A)) :=
     Algebra.IsPushout.algebraMap_surjective_of_surjective (R := R) (R' := R ⧸ I)
       Ideal.Quotient.mk_surjective
-  have := IsClosedImmersion.spec_of_surjective
+  have := AlgebraicGeometry.IsClosedImmersion.spec_of_surjective
     (CommRingCat.ofHom (algebraMap A ((R ⧸ I) ⊗[R] A))) hs
-  have hA₀ : B.Contains (Spec (CommRingCat.of ((R ⧸ I) ⊗[R] A))) :=
+  have hA₀ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of ((R ⧸ I) ⊗[R] A))) :=
     lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact
-      (Spec.map (CommRingCat.ofHom (algebraMap A ((R ⧸ I) ⊗[R] A))))) hA
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A ((R ⧸ I) ⊗[R] A))))) hA
   obtain ⟨φ₀, hφ₀, hsq, hcomm, hφf₀⟩ := @exists_closedFibre_chart B S hS R _ hR gR I hR₀ A _ _ hA gA
     hA₀ w X X₀ f f₀ i hpb φ hφ hφf
   have := hasLeftDerivedFunctor_smallEtaleModulePullbackOnHomotopy B S hS i
@@ -620,7 +622,7 @@ theorem locallyHasFiniteTorDimension_of_chart (hI : I ≤ (⊥ : Ideal R).jacobs
   have := hAfp
   have hqc₀ : IsQuasiCompactSpace B S hS X₀.obj :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS X₀.obj X₀.property).2
-      ⟨_, φ₀.hom, inferInstanceAs (IsAffine (Spec _)),
+      ⟨_, φ₀.hom, inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _)),
         (surjective_iff_surjective_pointsMap B S hS X₀.obj X₀.property _ φ₀.hom).2
           (surjective_pointsMap_of_isPullback B S hS hsq hφsurj), hφ₀⟩
   obtain ⟨a, b, hab⟩ := exists_stalkBound_of_locallyHasFiniteTorDimension B S hS f₀ hqc₀ _ _ hE₀
@@ -665,7 +667,7 @@ theorem isRelativelyPerfect_of_isRelativelyPerfect_closedFibre
     ⟨yoneda.obj (specFppfOver B S hS hR gR), isAlgebraicSpace_yoneda B S hS _⟩
   have hqc : IsQuasiCompactSpace B S hS X.obj :=
     isQuasiCompactSpace_of_isQuasiCompact_of_isAffineSpace B S hS f.hom
-      ⟨specFppfOver B S hS hR gR, inferInstanceAs (IsAffine (Spec (CommRingCat.of R))),
+      ⟨specFppfOver B S hS hR gR, inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of R))),
         ⟨Iso.refl _⟩⟩ hproper.2.1.2
   have hdec : IsDecentSpace B S hS X.obj :=
     isDecentSpace_of_isDecent B S hS X.property 𝒮.property f.hom (isDecentSpace_yoneda B S hS _)
@@ -688,3 +690,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

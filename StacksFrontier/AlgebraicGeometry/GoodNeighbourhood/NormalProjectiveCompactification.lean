@@ -48,13 +48,15 @@ normalization so that its singular locus has codimension at least two.
 * [Stacks Project, Tag 0C4P](https://stacks.math.columbia.edu/tag/0C4P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A normal affine variety has a normal projective compactification.** Let `k` be a field and
 let `X` be a normal affine scheme of finite type over `k`. Then there are a normal scheme `X̄`, an
@@ -62,50 +64,51 @@ open immersion `j : X ⟶ X̄` and an H-projective morphism `p̄ : X̄ ⟶ Spec 
 If `X` is integral, so is `X̄`. -/
 @[ega "IV 21.14.4" "Compactification step"]
 theorem exists_isOpenImmersion_isProjectiveMorphism_isNormal (k : Type u) [Field k]
-    {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsAffine X] [LocallyOfFiniteType p] [IsNormal X] :
-    ∃ (Xbar : Scheme.{u}) (j : X ⟶ Xbar) (pbar : Xbar ⟶ Spec (.of k)),
-      IsOpenImmersion j ∧ j ≫ pbar = p ∧ IsProjectiveMorphism pbar ∧ IsNormal Xbar ∧
-        (IsIntegral X → IsIntegral Xbar) := by
+    {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.LocallyOfFiniteType p] [IsNormal X] :
+    ∃ (Xbar : AlgebraicGeometry.Scheme.{u}) (j : X ⟶ Xbar) (pbar : Xbar ⟶ AlgebraicGeometry.Spec (.of k)),
+      AlgebraicGeometry.IsOpenImmersion j ∧ j ≫ pbar = p ∧ IsProjectiveMorphism pbar ∧ IsNormal Xbar ∧
+        (AlgebraicGeometry.IsIntegral X → AlgebraicGeometry.IsIntegral Xbar) := by
   -- a quasi-compact immersion into projective space
   have hqp : IsQuasiProjective p :=
     Stacks.HProjective.isQuasiProjective_of_isQuasiAffineHom p inferInstance
   obtain ⟨n, i, hi, hiqc, hip⟩ := isHQuasiProjective_of_isQuasiProjective p
-    (Stacks.Ample.unitModule (Spec (.of k)))
-    (Stacks.Ample.isAmple_unitModule_of_isAffine (Spec (.of k))) hqp
-  have : IsImmersion i := hi
-  have : QuasiCompact i := hiqc
-  have : IsNoetherian X := by
-    have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
+    (Stacks.Ample.unitModule (AlgebraicGeometry.Spec (.of k)))
+    (Stacks.Ample.isAmple_unitModule_of_isAffine (AlgebraicGeometry.Spec (.of k))) hqp
+  have : AlgebraicGeometry.IsImmersion i := hi
+  have : AlgebraicGeometry.QuasiCompact i := hiqc
+  have : AlgebraicGeometry.IsNoetherian X := by
+    have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian p
     exact {}
   have hcomp : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite :=
     fun V hV => by
-      have : IsNoetherian V :=
+      have : AlgebraicGeometry.IsNoetherian V :=
         { toIsLocallyNoetherian := inferInstance
           toCompactSpace := isCompact_iff_compactSpace.mp hV }
-      exact finite_irreducibleComponents_of_isNoetherian
+      exact AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian
   -- the normalization of `ℙⁿ_k` in `X`
-  let P := projectiveSpaceOver n (Spec (.of k))
-  let π : P ⟶ Spec (.of k) := P ↘ Spec (.of k)
+  let P := projectiveSpaceOver n (AlgebraicGeometry.Spec (.of k))
+  let π : P ⟶ AlgebraicGeometry.Spec (.of k) := P ↘ AlgebraicGeometry.Spec (.of k)
   have hπ : i ≫ π = p := hip
-  have : LocallyOfFiniteType π := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType π := inferInstance
   have hNagata : IsNagataScheme P := isNagataScheme_of_locallyOfFiniteType_over_field k π
-  have : LocallyOfFiniteType (i ≫ π) := hπ ▸ inferInstance
-  have : LocallyOfFiniteType i := locallyOfFiniteType_of_comp i π
-  have : IsReduced X := inferInstance
-  have hfin : IsFinite i.fromNormalization :=
+  have : AlgebraicGeometry.LocallyOfFiniteType (i ≫ π) := hπ ▸ inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType i := AlgebraicGeometry.locallyOfFiniteType_of_comp i π
+  have : AlgebraicGeometry.IsReduced X := inferInstance
+  have hfin : AlgebraicGeometry.IsFinite i.fromNormalization :=
     isFinite_fromNormalization_of_locallyOfFiniteType i hNagata
-  have hopen : IsOpenImmersion i.toNormalization := inferInstance
+  have hopen : AlgebraicGeometry.IsOpenImmersion i.toNormalization := inferInstance
   -- projectivity
   have hπproj : IsProjectiveMorphism π := ⟨n, 𝟙 _, inferInstance, Category.id_comp _⟩
   have hproj : IsProjective (i.fromNormalization ≫ π) :=
     (Stacks.FiniteMorphismProjective.isProjective_of_isFinite i.fromNormalization).comp
       hπproj.isProjective
   refine ⟨i.normalization, i.toNormalization, i.fromNormalization ≫ π, hopen, ?_,
-    isProjectiveMorphism_of_isProjective _ (Stacks.Ample.unitModule (Spec (.of k)))
-      (Stacks.Ample.isAmple_unitModule_of_isAffine (Spec (.of k))) hproj,
+    isProjectiveMorphism_of_isProjective _ (Stacks.Ample.unitModule (AlgebraicGeometry.Spec (.of k)))
+      (Stacks.Ample.isAmple_unitModule_of_isAffine (AlgebraicGeometry.Spec (.of k))) hproj,
     isNormal_normalization i hcomp, fun _ => inferInstance⟩
-  rw [← Category.assoc, Scheme.Hom.toNormalization_fromNormalization, hπ]
+  rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization, hπ]
 
 end AlgebraicGeometry
 
 end
+end Stacks

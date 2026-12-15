@@ -85,9 +85,10 @@ namespace shadows it under `open CategoryTheory`.
 * [Stacks Project, Tag 0E8L](https://stacks.math.columbia.edu/tag/0E8L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Bicategory
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 attribute [local implicit_reducible] CategoryTheory.Bicategory.InducedBicategory
   CategoryTheory.BasedCategory.ofFunctor
@@ -154,17 +155,17 @@ theorem nonempty_dottedArrow_of_isProper {𝒜 ℬ : AlgebraicStacks.{u, w} B S 
       (c₀.hom ≫ eqToHom hjobj.symm)
     exact IsHomLift.comp_lift_id_left _ _ _ _
   have hc' : ℬ.val.val.p.IsHomLift (𝟙 D.generic) (D.y.hom.map c.hom) :=
-    Functor.isHomLift_map_of_comp_eq D.y.hom.w (𝟙 D.generic) c.hom
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq D.y.hom.w (𝟙 D.generic) c.hom
   have hγ : ℬ.val.val.p.IsHomLift (𝟙 D.generic) (D.γ.hom.toNatTrans.app V₀) :=
     D.γ.hom.isHomLift' V₀
   have hγiso : IsIso (D.γ.hom.toNatTrans.app V₀) :=
-    Functor.isIso_of_fiber_isGroupoid
+    CategoryTheory.Functor.isIso_of_fiber_isGroupoid
       (ℬ.val.isFiberedInGroupoids.fiber_isGroupoid D.generic)
       (D.γ.hom.toNatTrans.app V₀) hγ
   let γIso : D.y.hom.obj (D.j.hom.obj V₀) ≅ g.hom.hom.obj (D.x.hom.obj V₀) :=
     @asIso _ _ _ _ (D.γ.hom.toNatTrans.app V₀) hγiso
   have hγ' : ℬ.val.val.p.IsHomLift (𝟙 D.generic) γIso.hom := hγ
-  let q : TwoFibreProductOver (Over.map D.whole.hom) 𝒜.val.val.p ℬ.val.val.p y
+  let q : CategoryTheory.TwoFibreProductOver (Over.map D.whole.hom) 𝒜.val.val.p ℬ.val.val.p y
       g.hom.hom.toFunctor :=
     { base := D.generic
       x := Over.mk D.inclusion.left
@@ -201,13 +202,13 @@ theorem nonempty_dottedArrow_of_isProper {𝒜 ℬ : AlgebraicStacks.{u, w} B S 
       simp [e, T₀, back, Over.iteratedSliceBackward]
       rfl
   have he' : ℬ.val.val.p.IsHomLift (𝟙 D.whole) (D.y.hom.toFunctor.map e.hom) :=
-    Functor.isHomLift_map_of_comp_eq D.y.hom.w (𝟙 D.whole) e.hom
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq D.y.hom.w (𝟙 D.whole) e.hom
   have hqv : ℬ.val.val.p.IsHomLift (𝟙 D.whole) qiso.hom := qvert
   have hab : h.a = (Over.homMk D.inclusion.left (Category.comp_id _) :
       Over.mk D.inclusion.left ⟶ Over.mk (𝟙 D.whole.left)) :=
     Over.mkIdTerminal.hom_ext _ _
   have hbe : h.hbase = D.inclusion := by
-    rw [TwoFibreProductOver.Hom.hbase_eq, hab]
+    rw [CategoryTheory.TwoFibreProductOver.Hom.hbase_eq, hab]
     apply Over.OverMorphism.ext
     simp
   have hmlift := h.hb
@@ -222,7 +223,7 @@ theorem nonempty_dottedArrow_of_isProper {𝒜 ℬ : AlgebraicStacks.{u, w} B S 
       (congrArg D.y.hom.toFunctor.map ht)).trans
         (D.y.hom.toFunctor.map_comp c.inv (back.map h.a))
   have hw := h.w
-  refine CatFiberedInGroupoids.nonempty_dottedArrow_of_fiberObj D.inclusion D.j_canonical
+  refine CategoryTheory.CatFiberedInGroupoids.nonempty_dottedArrow_of_fiberObj D.inclusion D.j_canonical
     qy qhy h.b hmlift (D.y.hom.toFunctor.map e.hom ≫ qiso.hom)
     (IsHomLift.comp_lift_id_left _ _ _ _) ?_
   change D.γ.hom.toNatTrans.app V₀ ≫ g.hom.hom.toFunctor.map h.b =
@@ -247,7 +248,7 @@ noncomputable def dottedArrowBetaIso (f : 𝒳 ⟶ 𝒴) (D : ValuativeDiagram B
     D.y.hom.toFunctor ≅ (a.a ≫ f.hom).hom.toFunctor :=
   NatIso.ofComponents
     (fun z => @asIso _ _ _ _ (a.β.hom.toNatTrans.app z)
-      (Functor.isIso_of_fiber_isGroupoid
+      (CategoryTheory.Functor.isIso_of_fiber_isGroupoid
         (𝒴.val.isFiberedInGroupoids.fiber_isGroupoid _) _ (a.β.hom.isHomLift' z)))
     (fun g => a.β.hom.toNatTrans.naturality g)
 
@@ -264,9 +265,9 @@ the spectrum of the valuation ring. -/
 noncomputable def diagonalPairFunctor (f : 𝒳 ⟶ 𝒴) (D : ValuativeDiagram B S hS 𝒳 𝒴 f)
     (a b : CategoryTheory.DottedArrow D.x D.j f.hom D.y D.γ) :
     (schemeFibredCategory B S hS D.whole).val.obj ⥤
-      TwoFibreProductOver 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
+      CategoryTheory.TwoFibreProductOver 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
         f.hom.hom.toFunctor f.hom.hom.toFunctor :=
-  TwoFibreProductOver.lift 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
+  CategoryTheory.TwoFibreProductOver.lift 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
     f.hom.hom.toFunctor f.hom.hom.toFunctor (schemeFibredCategory B S hS D.whole).val.p
     a.a.hom.toFunctor b.a.hom.toFunctor a.a.hom.w b.a.hom.w
     ((dottedArrowBetaIso B S hS f D a).symm ≪≫ dottedArrowBetaIso B S hS f D b)
@@ -291,7 +292,7 @@ noncomputable def diagonalPairPoint (f : 𝒳 ⟶ 𝒴) (D : ValuativeDiagram B 
       (AlgebraicStacks.twoFibreProduct B S hS f f).val :=
   Bicategory.InducedBicategory.mkHom
     { toFunctor := diagonalPairFunctor B S hS f D a b
-      w := TwoFibreProductOver.lift_comp_structureFunctor .. }
+      w := CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor .. }
 
 attribute [local implicit_reducible] CategoryTheory.TwoFibreProductOver.lift
   diagonalPairFunctor diagonalPairPoint
@@ -317,12 +318,12 @@ noncomputable def diagonalPairCell (f : 𝒳 ⟶ 𝒴) (D : ValuativeDiagram B S
     (D.j ≫ diagonalPairPoint B S hS f D a b) ⟶
       (D.x ≫ (AlgebraicStacks.relativeDiagonal B S hS f).hom) := by
   refine ⟨{ toNatTrans := { app := fun z => ?_, naturality := ?_ }, isHomLift' := ?_ }⟩
-  · refine TwoFibreProductOver.Hom.mk' (a.α.hom.toNatTrans.app z) (b.α.hom.toNatTrans.app z)
+  · refine CategoryTheory.TwoFibreProductOver.Hom.mk' (a.α.hom.toNatTrans.app z) (b.α.hom.toNatTrans.app z)
       ?_ ?_
-    · exact (Functor.eqToHom_comp_map_comp_eqToHom 𝒳.val.val.p _ (b.α.hom.isHomLift' z)
+    · exact (CategoryTheory.Functor.eqToHom_comp_map_comp_eqToHom 𝒳.val.val.p _ (b.α.hom.isHomLift' z)
             ((D.j ≫ diagonalPairPoint B S hS f D a b).hom.obj z).hy _
             ((D.j.hom.w_obj z).trans (D.x.hom.w_obj z).symm)).trans
-        (Functor.eqToHom_comp_map_comp_eqToHom 𝒳.val.val.p _ (a.α.hom.isHomLift' z)
+        (CategoryTheory.Functor.eqToHom_comp_map_comp_eqToHom 𝒳.val.val.p _ (a.α.hom.isHomLift' z)
             ((D.j ≫ diagonalPairPoint B S hS f D a b).hom.obj z).hx _
             ((D.j.hom.w_obj z).trans (D.x.hom.w_obj z).symm)).symm
     · have ha := congrArg (fun η => η.hom.toNatTrans.app z) a.compat
@@ -349,13 +350,13 @@ noncomputable def diagonalPairCell (f : 𝒳 ⟶ 𝒴) (D : ValuativeDiagram B S
         (b.β.hom.toNatTrans.app (D.j.hom.obj z))
         (f.hom.hom.toFunctor.map (b.α.hom.toNatTrans.app z)) (ha'.symm.trans hb')
   · intro z z' k
-    apply TwoFibreProductOver.Hom.ext'
+    apply CategoryTheory.TwoFibreProductOver.Hom.ext'
     · exact a.α.hom.toNatTrans.naturality k
     · exact b.α.hom.toNatTrans.naturality k
   · intro z
     refine IsHomLift.of_fac' (AlgebraicStacks.twoFibreProduct B S hS f f).val.val.p
       (𝟙 _) _ (D.j.hom.w_obj z) (D.x.hom.w_obj z) ?_
-    exact (Functor.eqToHom_comp_map_comp_eqToHom 𝒳.val.val.p _ (a.α.hom.isHomLift' z)
+    exact (CategoryTheory.Functor.eqToHom_comp_map_comp_eqToHom 𝒳.val.val.p _ (a.α.hom.isHomLift' z)
           ((D.j ≫ diagonalPairPoint B S hS f D a b).hom.obj z).hx _
           ((D.j.hom.w_obj z).trans (D.x.hom.w_obj z).symm)).trans
       (eqToHom_comp_id_comp_eqToHom _ _ _).symm
@@ -432,3 +433,4 @@ theorem valuativeCriterionUniqueness_of_isSeparated (f : 𝒳 ⟶ 𝒴)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -41,6 +41,7 @@ commutes with the limit — and the comparison map becomes the identity of `κ �
   limit of an inverse system of modules.**
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -221,3 +222,4 @@ end InvLimitTensor
 end
 
 end
+end Stacks

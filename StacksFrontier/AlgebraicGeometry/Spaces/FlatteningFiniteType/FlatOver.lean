@@ -27,15 +27,17 @@ by two open subspaces.
   `AlgebraicGeometry.Space.FlatOver.of_cover`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Local finite presentation is inherited by base changes: in a cartesian square of algebraic
 spaces whose right-hand morphism `f` is locally of finite presentation, so is the left-hand
@@ -76,7 +78,7 @@ theorem FlatOver.isFlat_and_isLocallyOfFinitePresentation_of_isPullback
     IsFlat B S hS q ∧ IsLocallyOfFinitePresentation B S hS q := by
   have hP := (isOpenSubspace_preimage B S hS f.hom N A.property X.property hN).1
   have sqN : IsPullback (N.preimage f.hom).ι (N.fromPreimage f.hom) f.hom N.ι :=
-    (Subfunctor.isPullback_preimage f.hom N).flip
+    (CategoryTheory.Subfunctor.isPullback_preimage f.hom N).flip
   have hw : a ≫ f.hom = (q ≫ σ) ≫ N.ι := hsq.w.trans (Category.assoc _ _ _).symm
   have hsq' : IsPullback (sqN.lift a (q ≫ σ) hw) q (N.fromPreimage f.hom) σ :=
     IsPullback.of_right (by rwa [sqN.lift_fst]) (sqN.lift_snd _ _ _) sqN
@@ -94,7 +96,7 @@ theorem flatOver_iff_of_isPullback (hN : IsOpenSubspace B S hS N)
   refine ⟨fun h => h.isFlat_and_isLocallyOfFinitePresentation_of_isPullback hN hN.1 hR (𝟙 _)
     (by rwa [Category.id_comp]), fun h => ?_⟩
   have sqN : IsPullback (N.preimage f.hom).ι (N.fromPreimage f.hom) f.hom N.ι :=
-    (Subfunctor.isPullback_preimage f.hom N).flip
+    (CategoryTheory.Subfunctor.isPullback_preimage f.hom N).flip
   change IsFlat B S hS (N.fromPreimage f.hom) ∧
     IsLocallyOfFinitePresentation B S hS (N.fromPreimage f.hom)
   rw [← sqN.isoIsPullback_hom_snd _ _ hsq]
@@ -109,7 +111,7 @@ theorem FlatOver.mono (hN : IsOpenSubspace B S hS N) (h : FlatOver f N) {N' : Su
   have hP := (isOpenSubspace_preimage B S hS f.hom N' A.property X.property hN').1
   exact h.isFlat_and_isLocallyOfFinitePresentation_of_isPullback hN hN'.1 hP
     (Subfunctor.homOfLe hle)
-    (by rw [Subfunctor.homOfLe_ι]; exact (Subfunctor.isPullback_preimage f.hom N').flip)
+    (by rw [Subfunctor.homOfLe_ι]; exact (CategoryTheory.Subfunctor.isPullback_preimage f.hom N').flip)
 
 /-- **The condition passes to base changes**: if `f` is flat and locally of finite presentation
 over the open subspace `N`, then for a cartesian square `X' = X ×_A A'` the base change
@@ -122,7 +124,7 @@ theorem FlatOver.baseChange (hN : IsOpenSubspace B S hS N) (h : FlatOver f N)
   refine h.isFlat_and_isLocallyOfFinitePresentation_of_isPullback hN hN'.1 hP
     (N.fromPreimage v.hom) (a := ((N.preimage v.hom).preimage w.hom).ι ≫ u.hom) ?_
   rw [Subfunctor.fromPreimage_ι]
-  exact (Subfunctor.isPullback_preimage w.hom (N.preimage v.hom)).flip.paste_horiz hU
+  exact (CategoryTheory.Subfunctor.isPullback_preimage w.hom (N.preimage v.hom)).flip.paste_horiz hU
 
 /-- **The condition glues over a cover by two open subspaces**: if `f` is flat and locally of
 finite presentation over open subspaces `N₁, N₂ ⊆ N` whose points cover those of `N`, it is so
@@ -161,17 +163,18 @@ theorem FlatOver.of_cover (hN : IsOpenSubspace B S hS N) {N₁ N₂ : Subfunctor
     (ObjectProperty.homMk (N.fromPreimage f.hom)) Q e hcov' fun j => ?_
   have hR := (isOpenSubspace_preimage B S hS (N.fromPreimage f.hom) ((Ni j).preimage N.ι)
     hN.1 hP (hQ j)).1
-  refine ⟨_, hR, _, _, (Subfunctor.isPullback_preimage (N.fromPreimage f.hom)
+  refine ⟨_, hR, _, _, (CategoryTheory.Subfunctor.isPullback_preimage (N.fromPreimage f.hom)
     ((Ni j).preimage N.ι)).flip, ?_⟩
   refine (hfi j).isFlat_and_isLocallyOfFinitePresentation_of_isPullback (hNi j) (hQ j).1 hR
     ((Ni j).fromPreimage N.ι)
     (a := (((Ni j).preimage N.ι).preimage (N.fromPreimage f.hom)).ι ≫ (N.preimage f.hom).ι) ?_
   rw [Subfunctor.fromPreimage_ι]
-  exact (Subfunctor.isPullback_preimage (N.fromPreimage f.hom)
-    ((Ni j).preimage N.ι)).flip.paste_horiz (Subfunctor.isPullback_preimage f.hom N).flip
+  exact (CategoryTheory.Subfunctor.isPullback_preimage (N.fromPreimage f.hom)
+    ((Ni j).preimage N.ι)).flip.paste_horiz (CategoryTheory.Subfunctor.isPullback_preimage f.hom N).flip
 
 end FlatOver
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

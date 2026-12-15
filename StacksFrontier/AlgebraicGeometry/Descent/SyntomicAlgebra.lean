@@ -200,8 +200,8 @@ theorem syntomic_of_faithfullyFlat {R A B : Type u} [CommRing R] [CommRing A] [C
 `ψ : A →+* B` is faithfully flat and of finite presentation and `ψ.comp φ` is syntomic, then
 `φ : R →+* A` is syntomic. -/
 theorem ringHom_syntomic_of_faithfullyFlat {R A B : Type u} [CommRing R] [CommRing A]
-    [CommRing B] (φ : R →+* A) (ψ : A →+* B) (hcomp : (ψ.comp φ).Syntomic)
-    (hff : ψ.FaithfullyFlat) (hfp : ψ.FinitePresentation) : φ.Syntomic := by
+    [CommRing B] (φ : R →+* A) (ψ : A →+* B) (hcomp : (RingHom.Syntomic (ψ.comp φ)))
+    (hff : ψ.FaithfullyFlat) (hfp : ψ.FinitePresentation) : (RingHom.Syntomic φ) := by
   let _ : Algebra R A := φ.toAlgebra
   let _ : Algebra A B := ψ.toAlgebra
   let _ : Algebra R B := (ψ.comp φ).toAlgebra

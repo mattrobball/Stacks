@@ -18,9 +18,10 @@ construction agrees with affine `n`-space over that scheme.
   the big fppf site of `S`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Groupoids
 
 universe u
@@ -41,3 +42,4 @@ noncomputable abbrev affineSpaceOver
 end AlgebraicGeometry.Space
 
 end
+end Stacks

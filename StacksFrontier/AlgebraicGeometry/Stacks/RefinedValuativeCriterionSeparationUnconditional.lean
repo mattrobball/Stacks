@@ -40,15 +40,17 @@ this way and registers Stacks 0E95 with no hypothesis beyond the source's.
 * [Stacks Project, Tag 04SW](https://stacks.math.columbia.edu/tag/04SW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace AlgebraicStacks
 
@@ -58,9 +60,9 @@ private theorem exists_isProper_representingMap_eq_id
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hX : IsAlgebraicSpace B S hS X)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.val.p (presheafOfCategories (X ⋙ typeToCat)).p)
+      𝒳.val.val.p (CategoryTheory.presheafOfCategories (X ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒴.val.val.p (presheafOfCategories (X ⋙ typeToCat)).p) :
+      𝒴.val.val.p (CategoryTheory.presheafOfCategories (X ⋙ typeToCat)).p) :
     ∃ a : 𝒳 ⟶ 𝒴, representingMap B S hS 𝒳.val 𝒴.val X X eF eG a.hom = 𝟙 X ∧
       IsProper B S hS a := by
   obtain ⟨a, ha⟩ := exists_oneMorphism_representingMap_eq B S hS X X eF eG (𝟙 X)
@@ -109,12 +111,12 @@ with the proper surjective cover of Chow's lemma replaced by the one of
 that the cover is proper and surjective and that its composite to `V` is a morphism of algebraic
 spaces `g`. -/
 private theorem universallyClosed_of_discreteExistenceAlong_of_representable
-    (V : BigFppfOver B S hS) (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-    (hVN : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V))
+    (V : BigFppfOver B S hS) (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hVN : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V))
     (𝒳 : AlgebraicStacks.{u, w} B S hS) (h𝒳 : IsRepresentableByAlgebraicSpace B S hS 𝒳.val)
     (f : 𝒳 ⟶ schemeStack.{u, w} B S hS V)
     (hf : IsFiniteType B S hS f) (hsep : IsSeparated B S hS f)
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (h : schemeStack.{u, w} B S hS U ⟶ 𝒳) (hh : IsLocallyOfFiniteType B S hS h)
     (hdense : @Dense _ (pointTopology B S hS 𝒳.val) (Set.range (pointsMap B S hS h)))
     (hlift : ValuativeCriterion.DiscreteExistenceAlong B S hS h f) :
@@ -123,27 +125,27 @@ private theorem universallyClosed_of_discreteExistenceAlong_of_representable
   have hY := isAlgebraicSpace_yoneda B S hS V
   -- the algebraic stack of `V` against that of the algebraic space `h_V`
   obtain ⟨e, he, heP⟩ := exists_isProper_representingMap_eq_id B S hS
-    (𝒳 := schemeStack.{u, w} B S hS V) (𝒴 := algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY)
-    (yoneda.obj V) hY (PresheafOfCategories.sliceElementsEquivalenceOver V)
+    (𝒳 := schemeStack.{u, w} B S hS V) (𝒴 := algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY)
+    (CategoryTheory.yoneda.obj V) hY (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V)
     (StacksRepresentableCFG.EquivalenceOver.refl
-      (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val.val.p)
+      (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val.val.p)
   -- the algebraic space representing `𝒳`, in place of Chow's lemma
   obtain ⟨X, hX, a, ha, hasurj⟩ :=
     exists_isProper_isSurjective_of_isRepresentableByAlgebraicSpace B S hS 𝒳 h𝒳
   obtain ⟨g, hg⟩ : ∃ g, representingMap B S hS (algebraicSpaceStack.{u, w} B S hS X hX).val
-      (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val X (yoneda.obj V)
+      (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val X (CategoryTheory.yoneda.obj V)
       (StacksRepresentableCFG.EquivalenceOver.refl
         (algebraicSpaceStack.{u, w} B S hS X hX).val.val.p)
       (StacksRepresentableCFG.EquivalenceOver.refl
-        (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val.val.p)
+        (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val.val.p)
       (a.hom ≫ f.hom ≫ e.hom) = g := ⟨_, rfl⟩
   have hgsep : Space.IsSeparated B S hS g := by
     rw [← hg]
-    exact (isSeparated_iff_isSeparated_representingMap B S hS X (yoneda.obj V) _ _ (a ≫ f ≫ e)
+    exact (isSeparated_iff_isSeparated_representingMap B S hS X (CategoryTheory.yoneda.obj V) _ _ (a ≫ f ≫ e)
       hX hY).1 (isSeparated_comp B S hS a (f ≫ e) ha.1 (isSeparated_comp B S hS f e hsep heP.1))
   have hgft : Space.IsFiniteType B S hS g := by
     rw [← hg]
-    exact (isFiniteType_iff_isFiniteType_representingMap B S hS X (yoneda.obj V) _ _ (a ≫ f ≫ e)
+    exact (isFiniteType_iff_isFiniteType_representingMap B S hS X (CategoryTheory.yoneda.obj V) _ _ (a ≫ f ≫ e)
       hX hY).1 (isFiniteType_comp B S hS a (f ≫ e) ha.2.1 (isFiniteType_comp B S hS f e hf heP.2.1))
   -- `W = X ×_𝒳 U` is an algebraic space (Stacks 0300)
   obtain ⟨W, hW, ⟨eW⟩⟩ := Stack.isRepresentableByAlgebraicSpace_twoFibreProduct B S hS 𝒳.val
@@ -154,7 +156,7 @@ private theorem universallyClosed_of_discreteExistenceAlong_of_representable
     (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS U)
   have eW' : StacksRepresentableCFG.EquivalenceOver
       (twoFibreProductSquareAlgebraicStacks B S hS h a).pt.val.val.p
-      (presheafOfCategories (W ⋙ typeToCat)).p := eW
+      (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p := eW
   clear eW
   have hP := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS h a
   -- the projection `W ⟶ X` is of finite type
@@ -168,46 +170,46 @@ private theorem universallyClosed_of_discreteExistenceAlong_of_representable
       (twoFibreProductSquareAlgebraicStacks B S hS h a).snd hW hX).1
         (isLocallyOfFiniteType_baseChange B S hS h a
           (twoFibreProductSquareAlgebraicStacks B S hS h a).swap
-          (Bicategory.isTwoFibreProduct_swap hP) hh), ?_⟩
+          (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hh), ?_⟩
     have hU' : Space.IsProper B S hS (representingMap B S hS
         (twoFibreProductSquareAlgebraicStacks B S hS h a).pt.val
-        (schemeStack.{u, w} B S hS U).val W (yoneda.obj U) eW'
-        (PresheafOfCategories.sliceElementsEquivalenceOver U)
+        (schemeStack.{u, w} B S hS U).val W (CategoryTheory.yoneda.obj U) eW'
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
         (twoFibreProductSquareAlgebraicStacks B S hS h a).fst.hom) :=
-      (isProper_iff_isProper_representingMap B S hS W (yoneda.obj U) eW' _
+      (isProper_iff_isProper_representingMap B S hS W (CategoryTheory.yoneda.obj U) eW' _
         (twoFibreProductSquareAlgebraicStacks B S hS h a).fst hW
         (isAlgebraicSpace_yoneda B S hS U)).1 (isProper_baseChange B S hS a h _ hP ha)
     have hcomp := representingMap_fst_comp_eq B S hS h hX a hY (f ≫ e) W eW'
     rw [show (f ≫ e).hom = f.hom ≫ e.hom from rfl, hg] at hcomp
     have hUV : representingMap B S hS (schemeStack.{u, w} B S hS U).val
-        (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val (yoneda.obj U) (yoneda.obj V)
-        (PresheafOfCategories.sliceElementsEquivalenceOver U)
+        (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val (CategoryTheory.yoneda.obj U) (CategoryTheory.yoneda.obj V)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
         (StacksRepresentableCFG.EquivalenceOver.refl
-          (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val.val.p)
-        (h.hom ≫ f.hom ≫ e.hom) = yoneda.map (siteMap B S hS (h ≫ f)) := by
+          (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val.val.p)
+        (h.hom ≫ f.hom ≫ e.hom) = CategoryTheory.yoneda.map (siteMap B S hS (h ≫ f)) := by
       rw [representingMap_congr_twoIso B S hS (𝒜 := (schemeStack.{u, w} B S hS U).val)
-        (𝒞 := (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val) _ _
-        (PresheafOfCategories.sliceElementsEquivalenceOver U)
+        (𝒞 := (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val) _ _
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
         (StacksRepresentableCFG.EquivalenceOver.refl
-          (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val.val.p)
+          (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val.val.p)
         (α_ h.hom f.hom e.hom).symm,
         representingMap_comp B S hS (𝒜 := (schemeStack.{u, w} B S hS U).val)
           (ℬ := (schemeStack.{u, w} B S hS V).val)
-          (𝒞 := (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val) _ _ _
-          (PresheafOfCategories.sliceElementsEquivalenceOver U)
-          (PresheafOfCategories.sliceElementsEquivalenceOver V)
+          (𝒞 := (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val) _ _ _
+          (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
+          (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V)
           (StacksRepresentableCFG.EquivalenceOver.refl
-            (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val.val.p) (h.hom ≫ f.hom) e.hom,
+            (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val.val.p) (h.hom ≫ f.hom) e.hom,
         he, Category.comp_id]
       exact representingMap_eq_yoneda_map_siteMap B S hS (h ≫ f)
     rw [representingMap_comp B S hS (𝒜 := (twoFibreProductSquareAlgebraicStacks B S hS h a).pt.val)
       (ℬ := (schemeStack.{u, w} B S hS U).val)
-      (𝒞 := (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val) W _ _ eW'
-      (PresheafOfCategories.sliceElementsEquivalenceOver U)
+      (𝒞 := (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val) W _ _ eW'
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
       (StacksRepresentableCFG.EquivalenceOver.refl
-        (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val.val.p) _ _, hUV] at hcomp
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hV
+        (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val.val.p) _ _, hUV] at hcomp
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hV
     refine Space.isQuasiCompact_of_comp_of_isQuasiSeparated B S hS _ g hW hY ?_
       (Space.isQuasiSeparated_of_isSeparated B S hS hgsep)
     rw [← hcomp]
@@ -250,8 +252,8 @@ private theorem universallyClosed_of_discreteExistenceAlong_of_representable
       exact ⟨Space.isLocallyOfFiniteType_of_comp B S hS hWr hX' hX _ _ hcomp.1,
         Space.isQuasiCompact_of_comp_mono B S hS _ _ hcomp.2⟩
     refine Space.isProper_of_denseRange_of_exists_discreteLift hX' hY hWr _ k
-      ((Space.exists_atlas_iff_of_representable B S hS (yoneda.obj V)
-        (fun T : Scheme.{u} => IsLocallyNoetherian T) V (Iso.refl _)).2 hVN)
+      ((Space.exists_atlas_iff_of_representable B S hS (CategoryTheory.yoneda.obj V)
+        (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) V (Iso.refl _)).2 hVN)
       (Space.isFiniteType_comp B S hS hX' hX hY _ _
         (Space.isFiniteType_of_isClosedImmersion B S hS _ hι) hgft) hkft
       (Space.isSeparated_comp B S hS _ _ (Space.isSeparated_of_isClosedImmersion B S hS _ hι)
@@ -284,12 +286,12 @@ private theorem universallyClosed_of_discreteExistenceAlong_of_representable
         (t ≫ (Space.reducedClosedSubspace B S hS W hW Set.univ isClosed_univ).ι)
         (by
           rw [hwX, Category.assoc, ← hk, ← Category.assoc, ht])
-      have hgc : E₀.square.generic = yoneda.map E₀.genericOver ≫ q.generic ≫
+      have hgc : E₀.square.generic = CategoryTheory.yoneda.map E₀.genericOver ≫ q.generic ≫
           (Space.reducedClosedSubspace B S hS X hX _ hZ).ι := E₀.generic_comm
       let qι : Space.ValuativeSquare (Space.reducedClosedSubspace B S hS X hX _ hZ).ι :=
         { R := E₀.square.R, K := E₀.square.K, ring_mem := E₀.square.ring_mem,
           field_mem := E₀.square.field_mem, base := E₀.square.base
-          generic := yoneda.map E₀.genericOver ≫ q.generic
+          generic := CategoryTheory.yoneda.map E₀.genericOver ≫ q.generic
           special := ℓ₀.map
           comm := by rw [Category.assoc, ← hgc, ℓ₀.generic_comm] }
       obtain ⟨ℓι⟩ := Space.nonempty_valuativeSquareLift_of_isClosedImmersion B S hS _ hι qι
@@ -297,7 +299,7 @@ private theorem universallyClosed_of_discreteExistenceAlong_of_representable
         { square :=
             { R := E₀.square.R, K := E₀.square.K, ring_mem := E₀.square.ring_mem,
               field_mem := E₀.square.field_mem, base := E₀.square.base
-              generic := yoneda.map E₀.genericOver ≫ q.generic
+              generic := CategoryTheory.yoneda.map E₀.genericOver ≫ q.generic
               special := E₀.square.special
               comm := by
                 rw [← E₀.square.comm, hgc]
@@ -321,36 +323,36 @@ private theorem universallyClosed_of_discreteExistenceAlong_of_representable
   have hX'Fn := Space.isAlgebraicSpace_reducedClosedSubspace B S hS X hX _ hZ
   have hUC : UniversallyClosed B S hS ((algebraicSpaceStackMap.{u, w} B S hS hX'Fn hX
       (Space.reducedClosedSubspace B S hS X hX _ hZ).ι ≫ a) ≫ f ≫ e) := by
-    refine (universallyClosed_iff_universallyClosed_representingMap B S hS _ (yoneda.obj V)
+    refine (universallyClosed_iff_universallyClosed_representingMap B S hS _ (CategoryTheory.yoneda.obj V)
       (StacksRepresentableCFG.EquivalenceOver.refl
         (algebraicSpaceStack.{u, w} B S hS _ hX'Fn).val.val.p)
       (StacksRepresentableCFG.EquivalenceOver.refl
-        (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val.val.p) _ hX'Fn hY).2 ?_
+        (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val.val.p) _ hX'Fn hY).2 ?_
     have hrm : representingMap B S hS (algebraicSpaceStack.{u, w} B S hS _ hX'Fn).val
-        (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val _ (yoneda.obj V)
+        (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val _ (CategoryTheory.yoneda.obj V)
         (StacksRepresentableCFG.EquivalenceOver.refl
           (algebraicSpaceStack.{u, w} B S hS _ hX'Fn).val.val.p)
         (StacksRepresentableCFG.EquivalenceOver.refl
-          (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val.val.p)
+          (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val.val.p)
         (((algebraicSpaceStackMap.{u, w} B S hS hX'Fn hX
           (Space.reducedClosedSubspace B S hS X hX _ hZ).ι).hom ≫ a.hom) ≫ f.hom ≫ e.hom) =
         (Space.reducedClosedSubspace B S hS X hX _ hZ).ι ≫ g := by
       rw [representingMap_congr_twoIso B S hS
         (𝒜 := (algebraicSpaceStack.{u, w} B S hS _ hX'Fn).val)
-        (𝒞 := (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val) _ _
+        (𝒞 := (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val) _ _
         (StacksRepresentableCFG.EquivalenceOver.refl
           (algebraicSpaceStack.{u, w} B S hS _ hX'Fn).val.val.p)
         (StacksRepresentableCFG.EquivalenceOver.refl
-          (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val.val.p) (α_ _ _ _),
+          (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val.val.p) (α_ _ _ _),
         representingMap_comp B S hS (𝒜 := (algebraicSpaceStack.{u, w} B S hS _ hX'Fn).val)
           (ℬ := (algebraicSpaceStack.{u, w} B S hS X hX).val)
-          (𝒞 := (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val) _ X (yoneda.obj V)
+          (𝒞 := (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val) _ X (CategoryTheory.yoneda.obj V)
           (StacksRepresentableCFG.EquivalenceOver.refl
             (algebraicSpaceStack.{u, w} B S hS _ hX'Fn).val.val.p)
           (StacksRepresentableCFG.EquivalenceOver.refl
             (algebraicSpaceStack.{u, w} B S hS X hX).val.val.p)
           (StacksRepresentableCFG.EquivalenceOver.refl
-            (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hY).val.val.p) _
+            (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hY).val.val.p) _
           (a.hom ≫ f.hom ≫ e.hom), hg]
       exact congrArg (· ≫ g) (representingMap_associatedMap B S hS _ X _)
     exact hrm ▸ hprop.2.2
@@ -423,17 +425,17 @@ case is `universallyClosed_of_discreteExistenceAlong_of_representable`. -/
 private theorem universallyClosed_of_discreteExistenceAlong_of_isRepresentable
     {𝒰 𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (h : 𝒰 ⟶ 𝒳) (f : 𝒳 ⟶ 𝒴)
     (hrep : IsRepresentableByAlgebraicSpaces B S hS f.hom.hom)
-    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴)
+    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴)
     (hf : IsFiniteType B S hS f) (hh : IsFiniteType B S hS h) (hsep : IsSeparated B S hS f)
     (hdense : @Dense _ (pointTopology B S hS 𝒳.val) (Set.range (pointsMap B S hS h)))
     (hlift : ValuativeCriterion.DiscreteExistenceAlong B S hS h f) :
     UniversallyClosed B S hS f := by
   classical
-  let _ : ObjectProperty.IsLocal (fun T : Scheme.{u} => IsLocallyNoetherian T)
-      (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})) :=
+  let _ : ObjectProperty.IsLocal (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     ObjectProperty.IsLocal.of_le Scheme.smoothPrecoverage_le_fppfPrecoverage
   have hchart := (exists_scheme_atlas_iff_forall_scheme B S hS
-    (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴).1 h𝒴
+    (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴).1 h𝒴
   obtain ⟨U, a, hasu, hasm, -⟩ := h𝒴
   have hvsm : ∀ i : ((BigFppfOver.toScheme B S hS).obj U).affineOpens,
       IsSmooth B S hS (schemeStackMap.{u, w} B S hS (affineChartHom U i) ≫ a) := fun i =>
@@ -453,7 +455,7 @@ private theorem universallyClosed_of_discreteExistenceAlong_of_isRepresentable
     set Q := twoFibreProductSquareAlgebraicStacks B S hS P.snd h
     have hQ := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS P.snd h
     have hPsnd : IsSmooth B S hS P.snd :=
-      isSmooth_baseChange B S hS v f P.swap (Bicategory.isTwoFibreProduct_swap hP) (hvsm i)
+      isSmooth_baseChange B S hS v f P.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) (hvsm i)
     -- the base change `𝒳_V` is represented by an algebraic space (Stacks 0300)
     have hPrep : IsRepresentableByAlgebraicSpace B S hS P.pt.val := by
       obtain ⟨W, hW, ⟨eW⟩⟩ := Stack.isRepresentableByAlgebraicSpace_twoFibreProduct B S hS 𝒴.val
@@ -463,7 +465,7 @@ private theorem universallyClosed_of_discreteExistenceAlong_of_isRepresentable
     have hfP : IsFiniteType B S hS P.fst := isFiniteType_baseChange B S hS f v P hP hf
     have hsepP : IsSeparated B S hS P.fst :=
       isSeparated_baseChange_of_isTwoFibreProduct B S hS f v P.swap
-        (Bicategory.isTwoFibreProduct_swap hP) hsep
+        (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hsep
     exact universallyClosed_of_discreteExistenceAlong_of_affineSource B S hS (affineChart U i)
       (isAffine_affineChart U i) P.fst
       (fun U' hU' h' hlft hd hl => universallyClosed_of_discreteExistenceAlong_of_representable
@@ -482,7 +484,7 @@ is proper. -/
 private theorem isProper_of_discreteExistenceAlong_of_isRepresentable
     {𝒰 𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (h : 𝒰 ⟶ 𝒳) (f : 𝒳 ⟶ 𝒴)
     (hrep : IsRepresentableByAlgebraicSpaces B S hS f.hom.hom)
-    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴)
+    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴)
     (hf : IsFiniteType B S hS f) (hh : IsFiniteType B S hS h) (hsep : IsSeparated B S hS f)
     (hdense : @Dense _ (pointTopology B S hS 𝒳.val) (Set.range (pointsMap B S hS h)))
     (hlift : ValuativeCriterion.DiscreteExistenceAlong B S hS h f) :
@@ -502,7 +504,7 @@ Stacks 0E8L. This is the argument of
 of the statement of Stacks 0CQM. -/
 private theorem isSeparated_of_isSeparated_relativeDiagonal_of_discreteUniquenessAlong
     {𝒰 𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (h : 𝒰 ⟶ 𝒳) (f : 𝒳 ⟶ 𝒴)
-    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴)
+    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴)
     (hf : IsLocallyOfFiniteType B S hS f)
     (hqc : Stack.IsQuasiCompact.{u, u, u + 1} B S hS
       (Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒴.val f.hom))
@@ -539,7 +541,7 @@ quasi-separated because `f` is; and `𝒳 ×_𝒴 𝒳` is locally Noetherian (S
 @[stacks 0E95]
 theorem isSeparated_of_discreteUniquenessAlong_of_dense
     {𝒰 𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (h : 𝒰 ⟶ 𝒳) (f : 𝒳 ⟶ 𝒴)
-    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴)
+    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴)
     (hf : IsLocallyOfFiniteType B S hS f) (hqs : IsQuasiSeparated B S hS f)
     (hh : IsFiniteType B S hS h)
     (hdense : @Dense _ (pointTopology B S hS 𝒳.val) (Set.range (pointsMap B S hS h)))
@@ -577,3 +579,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

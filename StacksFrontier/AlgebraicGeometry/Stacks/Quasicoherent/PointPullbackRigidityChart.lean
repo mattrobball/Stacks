@@ -37,13 +37,15 @@ surjective chart `U ⟶ 𝒳` by a scheme, with no further hypothesis.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Terminal arrows of a flat, locally finitely presented, surjective 1-morphism are left
 cancellable.**  Let `f : 𝒰 ⟶ 𝒳` be a flat, locally finitely presented, surjective 1-morphism of
@@ -54,7 +56,7 @@ agree on a covering are equal in a stack. -/
 theorem cancel_of_isTerminal_costructuredArrow {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS}
     (f : 𝒰 ⟶ 𝒳) (hflat : IsFlat B S hS f) (hlfp : IsLocallyOfFinitePresentation B S hS f)
     (hsurj : IsSurjective B S hS f) {y : 𝒳.val.val.obj}
-    (t : CostructuredArrow (CatFiberedInGroupoids.homFunctor f.hom) y) (ht : IsTerminal t)
+    (t : CostructuredArrow (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y) (ht : IsTerminal t)
     {y' : 𝒳.val.val.obj} (φ₁ φ₂ : y ⟶ y') (h : t.hom ≫ φ₁ = t.hom ≫ φ₂) : φ₁ = φ₂ := by
   classical
   let p := 𝒳.val.val.p
@@ -62,9 +64,9 @@ theorem cancel_of_isTerminal_costructuredArrow {𝒰 𝒳 : AlgebraicStacks.{u, 
   let _ := pointTopology B S hS (schemeFibredCategory B S hS U)
   have hlift : ∀ z : ULift.{u + 1} ((BigFppfOver.toScheme B S hS).obj U),
       ∃ (T : B.Schemes) (m : T ⟶ U.left),
-        Flat (B.inclusion.map m) ∧ LocallyOfFinitePresentation (B.inclusion.map m) ∧
+        AlgebraicGeometry.Flat (B.inclusion.map m) ∧ AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map m) ∧
         z.down ∈ Set.range (B.inclusion.map m) ∧
-        ∃ (x : 𝒰.val.val.obj) (α : (CatFiberedInGroupoids.homFunctor f.hom).obj x ⟶ y),
+        ∃ (x : 𝒰.val.val.obj) (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj x ⟶ y),
           p.IsHomLift (Over.homMk m rfl : (Over.mk (m ≫ U.hom) : BigFppfOver B S hS) ⟶ U) α := by
     intro z
     obtain ⟨T, m, h₁, h₂, h₃, x, α, hα⟩ := exists_scheme_lift_of_isFlat_isLfp_at_point B S hS f
@@ -95,12 +97,12 @@ theorem cancel_of_isTerminal_costructuredArrow {𝒰 𝒳 : AlgebraicStacks.{u, 
     exact congrArg (k ≫ ·) ((@IsHomLift.fac _ _ _ _ p _ _ _ _ _ _ h₁).trans
       (@IsHomLift.fac _ _ _ _ p _ _ _ _ _ _ h₂).symm)
   obtain ⟨hfib, ⟨hst, -⟩, -⟩ := 𝒳.property
-  have hp : p.IsStackInGroupoids.{u + 1} (BigFppfOver.topology B S hS) :=
+  have hp : (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} p (BigFppfOver.topology B S hS)) :=
     hst.isStackInGroupoids hfib
   have : p.IsHomLift (p.map φ₁) φ₂ := by
     rw [hbase]
     infer_instance
-  exact Functor.IsStackInGroupoids.hom_ext_of_cover hp e he
+  exact CategoryTheory.Functor.IsStackInGroupoids.hom_ext_of_cover hp e he
     (fun k l ↦ pullback.fst (e k) (e l)) (fun k l ↦ pullback.snd (e k) (e l))
     (fun k l ↦ IsPullback.of_hasPullback (e k) (e l)) (p.map φ₁) rfl α rfl hα₁₂
 
@@ -113,15 +115,15 @@ theorem eq_of_pointPullbackTransportIso_eq_of_isSmooth (U : BigFppfOver B S hS)
     {𝒳 : AlgebraicStacks.{u, w} B S hS} (f : schemeStack.{u, w} B S hS U ⟶ 𝒳)
     (hf : IsAffineHom B S hS f) (hsm : IsSmooth B S hS f) (hsurj : IsSurjective B S hS f)
     {R : Type u} [CommRing R] {x y : 𝒳.val.val.obj}
-    (e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ Spec (CommRingCat.of R))
-    (ey : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y) ≅ Spec (CommRingCat.of R))
+    (e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
+    (ey : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y) ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
     (a b : x ≅ y)
     (ha : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map a.hom) ≫ ey.hom = e.hom)
     (hb : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map b.hom) ≫ ey.hom = e.hom)
     (h : pointPullbackTransportIso B S hS 𝒳 e ey a ha =
       pointPullbackTransportIso B S hS 𝒳 e ey b hb) : a = b :=
   eq_of_pointPullbackTransportIso_eq B S hS f hf
-    ⟨SheafOfModules.unit _, SheafOfModules.isQuasicoherentOnSite_unit _⟩
+    ⟨SheafOfModules.unit _, Root.SheafOfModules.isQuasicoherentOnSite_unit _⟩
     (fun _ _ k₁ k₂ _ hu' hk ↦ schemeStack_hom_ext_of_structureSheaf_map_eq.{u, w} B S hS U k₁ k₂
       hu' hk)
     (fun _ t ht _ φ₁ φ₂ hc ↦ cancel_of_isTerminal_costructuredArrow B S hS f
@@ -130,3 +132,4 @@ theorem eq_of_pointPullbackTransportIso_eq_of_isSmooth (U : BigFppfOver B S hS)
     e ey a b ha hb h
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

@@ -17,13 +17,15 @@ direct images along the composite, and the covariance map of the one-step open i
 * [Stacks Project, Tag 0F6S](https://stacks.math.columbia.edu/tag/0F6S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w₁ w₂ w₃
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Reassociation
 
@@ -66,11 +68,11 @@ end SmallEtaleBasics
 section Instances
 
 variable (B : BigEtaleSite.{u}) {X'' X' X : B.Scheme} (j : X'' ⟶ X') (k : X' ⟶ X)
-  [IsOpenImmersion (B.inclusion.map j)] [IsOpenImmersion (B.inclusion.map k)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map k)]
 
 /-- A composite of open immersions of a big étale site is an open immersion. -/
-public instance isOpenImmersion_comp : IsOpenImmersion (B.inclusion.map (j ≫ k)) := by
-  change IsOpenImmersion (B.inclusion.map j ≫ B.inclusion.map k)
+public instance isOpenImmersion_comp : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (j ≫ k)) := by
+  change AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j ≫ B.inclusion.map k)
   infer_instance
 
 /-- Post-composition with a composite of open immersions is the composite of the
@@ -83,7 +85,7 @@ end Instances
 section BaseChangeHomComp
 
 variable (B : BigEtaleSite.{u}) {X'' X' X Y : B.Scheme} (j : X'' ⟶ X') (k : X' ⟶ X)
-  (f : X ⟶ Y) [IsOpenImmersion (B.inclusion.map j)] [IsOpenImmersion (B.inclusion.map k)]
+  (f : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map k)]
 
 /-- The induced open immersion on étale base changes lies over the open immersion itself: it
 carries the structure morphism of the base change along the composite to the structure morphism
@@ -126,7 +128,7 @@ end BaseChangeHomComp
 section Uniqueness
 
 variable (B : BigEtaleSite.{u}) {X' X Y : B.Scheme} (j : X' ⟶ X)
-  [IsOpenImmersion (B.inclusion.map j)] (f : X ⟶ Y)
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] (f : X ⟶ Y)
 
 /-- The comparison of canonical support opens is pinned down by its compatibility with the two
 open inclusions: a morphism into the base change of the canonical open of the image support is
@@ -275,11 +277,11 @@ end Uniqueness
 section SpecUnique
 
 variable (B : BigEtaleSite.{u}) {X' X Y : B.Scheme} (j : X' ⟶ X)
-  [IsOpenImmersion (B.inclusion.map j)] (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] (f : X ⟶ Y)
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- The contribution of a covariance datum on a finite-support generator to the colimit does
 not depend on the datum: its support is the image of the original support, its comparison of
 canonical support opens is determined by compatibility with the open inclusions, and its
@@ -329,7 +331,7 @@ end SpecUnique
 section TransitivityHelpers
 
 variable (B : BigEtaleSite.{u}) {X'' X' X Y : B.Scheme} (j : X'' ⟶ X') (k : X' ⟶ X)
-  [IsOpenImmersion (B.inclusion.map j)] [IsOpenImmersion (B.inclusion.map k)] (f : X ⟶ Y)
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map k)] (f : X ⟶ Y)
 
 /-- Post-composition with a composite open immersion is the composite of the
 post-compositions, on morphisms. -/
@@ -365,7 +367,7 @@ public theorem openPostcompose_counit_compIso (W : SmallEtale B X.obj X.property
       pullback.fst (((smallEtaleBaseChange B k).obj W).obj.hom) j ≫
         pullback.fst W.obj.hom k := by
     rw [smallEtaleBaseChange_compIso_app]
-    exact Over.pullbackComp_inv_app_left_fst j k W.obj
+    exact CategoryTheory.Over.pullbackComp_inv_app_left_fst j k W.obj
   exact (SmallEtale.inclusion B X.obj X.property).map_injective (Over.OverMorphism.ext hl)
 
 /-- **The comparison of canonical opens composes.** If the comparison morphisms of two nested
@@ -464,7 +466,7 @@ end TransitivityHelpers
 section CompIso
 
 variable (B : BigEtaleSite.{u}) {X'' X' X Y : B.Scheme} (j : X'' ⟶ X') (k : X' ⟶ X)
-  [IsOpenImmersion (B.inclusion.map j)] [IsOpenImmersion (B.inclusion.map k)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map k)]
 
 /-- Restricting an abelian sheaf to two nested open subschemes in two steps or in one step
 along the composite open immersion gives canonically isomorphic sheaves. -/
@@ -477,8 +479,8 @@ public def openRestrictionCompIso :
   haveI := AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} B X.obj X.property
   (smallEtaleSheafPullbackCompIso B X'' X' X j k AddCommGrpCat.{max (u + 1) v}).symm
 
-variable (f : X ⟶ Y) [LocallyOfFiniteType (B.inclusion.map f)]
-  [LocallyQuasiFinite (B.inclusion.map f)]
+variable (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- The induced comparison of the finite-support direct-image presheaves over `Y`. -/
 public def openFiniteSupportCompIso :
@@ -514,10 +516,10 @@ end CompIso
 section UnitCoherence
 
 variable (B : BigEtaleSite.{u}) {X'' X' X : B.Scheme} (j : X'' ⟶ X') (k : X' ⟶ X)
-  [IsOpenImmersion (B.inclusion.map j)] [IsOpenImmersion (B.inclusion.map k)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map k)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
-omit [IsOpenImmersion (B.inclusion.map j)] [IsOpenImmersion (B.inclusion.map k)] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map k)] in
 /-- The two descriptions of restriction to a nested open subscheme agree on germs of sections
 pulled back through the units of the restriction adjunctions: restricting in two steps and
 comparing is the same as restricting in one step. -/
@@ -562,7 +564,7 @@ public theorem openRestrictionCompIso_unit (W : SmallEtale B X.obj X.property)
       (SmallEtale.topology B X.obj X.property)
       (SmallEtale.topology B X''.obj X''.property))
     (smallEtaleSheafPullbackCompIso B X'' X' X j k AddCommGrpCat.{max (u + 1) v}).inv F
-  simp only [smallEtaleSheafPullbackCompIso, Functor.sheafPullbackComp',
+  simp only [smallEtaleSheafPullbackCompIso, CategoryTheory.Functor.sheafPullbackComp',
     CategoryTheory.Adjunction.conjugateEquiv_leftAdjointCompIso_inv,
     CategoryTheory.Adjunction.comp_unit_app] at hcoh
   have hcohVal := ConcreteCategory.congr_hom (congrArg (fun m => m.hom.app (op W)) hcoh) t
@@ -576,7 +578,7 @@ end UnitCoherence
 section Bridge
 
 variable (B : BigEtaleSite.{u}) {X' X Y : B.Scheme} (j : X' ⟶ X)
-  [IsOpenImmersion (B.inclusion.map j)] (f : X ⟶ Y)
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] (f : X ⟶ Y)
 
 /-- The compatibility of a comparison of canonical opens with the open inclusions, read in the
 small étale site of the source or on the underlying schemes: the two forms are equivalent
@@ -628,10 +630,10 @@ end Bridge
 section SectionCoherence
 
 variable (B : BigEtaleSite.{u}) {X'' X' X : B.Scheme} (j : X'' ⟶ X') (k : X' ⟶ X)
-  [IsOpenImmersion (B.inclusion.map j)] [IsOpenImmersion (B.inclusion.map k)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map k)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
-omit [IsOpenImmersion (B.inclusion.map j)] [IsOpenImmersion (B.inclusion.map k)] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map k)] in
 /-- Restricting a section of `F` through the unit of the one-step restriction adjunction along
 the comparison morphism of the composite is, after comparing the two descriptions of
 restriction, the two-step restriction through the two units. -/
@@ -761,9 +763,9 @@ end SectionCoherence
 section Transitivity
 
 variable (B : BigEtaleSite.{u}) {X'' X' X Y : B.Scheme} (j : X'' ⟶ X') (k : X' ⟶ X)
-  [IsOpenImmersion (B.inclusion.map j)] [IsOpenImmersion (B.inclusion.map k)]
-  (f : X ⟶ Y) [LocallyOfFiniteType (B.inclusion.map f)]
-  [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map k)]
+  (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
   (V : SmallEtale B Y.obj Y.property)
 
@@ -982,3 +984,4 @@ end Transitivity
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

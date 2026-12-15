@@ -32,6 +32,7 @@ Since the basic opens of `A` form a basis of the opens contained in `A`, the qua
 * [Stacks Project, Tag 01Z9](https://stacks.math.columbia.edu/tag/01Z9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite
@@ -39,21 +40,22 @@ open CategoryTheory TopologicalSpace Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The localizations of an affine open and of a quasi-compact open agree on a basic open
 contained in both.**  For an affine open `A` of `X`, a quasi-compact open `W ≤ A` and a section
 `g : Γ(X, A)` whose basic open is contained in `W`, the canonical map from `Γ(X, A)_g` to
 `Γ(X, W)` localized at the restriction of `g` is bijective. -/
-theorem IsAffineOpen.bijective_awayMap_res {A W : X.Opens} (hA : IsAffineOpen A)
+theorem IsAffineOpen.bijective_awayMap_res {A W : X.Opens} (hA : AlgebraicGeometry.IsAffineOpen A)
     (hW : IsCompact (W : Set X)) (hWA : W ≤ A) {g : Γ(X, A)} (hg : X.basicOpen g ≤ W) :
     Function.Bijective (Localization.awayMap (X.presheaf.map (homOfLE hWA).op).hom g) := by
   have hWqs : IsQuasiSeparated (W : Set X) := hA.isQuasiSeparated.of_subset hWA
   have hlocg := hA.isLocalization_basicOpen g
   set s := (X.presheaf.map (homOfLE hWA).op).hom with hs
   have hbo : X.basicOpen (s g) = X.basicOpen g := by
-    rw [hs, Scheme.basicOpen_res, inf_eq_right.mpr hg]
+    rw [hs, AlgebraicGeometry.Scheme.basicOpen_res, inf_eq_right.mpr hg]
   have hres : ∀ {V : X.Opens} (e : V ≤ W) (c : Γ(X, A)),
       (X.presheaf.map (homOfLE e).op).hom (s c) =
         (X.presheaf.map (homOfLE (e.trans hWA)).op).hom c :=
@@ -61,7 +63,7 @@ theorem IsAffineOpen.bijective_awayMap_res {A W : X.Opens} (hA : IsAffineOpen A)
   constructor
   · rw [Localization.awayMap_injective_iff]
     intro a ha
-    refine exists_of_res_zero_of_qcqs hA.isCompact hA.isQuasiSeparated (f := a) (s := g) ?_
+    refine AlgebraicGeometry.exists_of_res_zero_of_qcqs hA.isCompact hA.isQuasiSeparated (f := a) (s := g) ?_
     calc a |_ X.basicOpen g = s a |_ X.basicOpen g :=
           (hres hg a).symm
       _ = 0 := by rw [ha]; simp
@@ -76,7 +78,7 @@ theorem IsAffineOpen.bijective_awayMap_res {A W : X.Opens} (hA : IsAffineOpen A)
       intro V hV e
       subst hV
       rwa [map_mul, map_pow, hres, hres, ← map_pow, mul_comm]
-    obtain ⟨k, hk⟩ := exists_of_res_eq_of_qcqs hW hWqs (s := s g)
+    obtain ⟨k, hk⟩ := AlgebraicGeometry.exists_of_res_eq_of_qcqs hW hWqs (s := s g)
       (key (X.basicOpen (s g)) hbo (hbo ▸ hg))
     refine ⟨g ^ k * b, k + n, ?_⟩
     rw [map_mul, map_pow, ← hk]
@@ -87,7 +89,7 @@ quasi-compact open `W` of an affine open `A` is covered by the basic opens of fi
 sections of `A`, each contained in `W`, and each of them computes the localization of
 `Γ(X, W)` at its own restriction. -/
 theorem IsAffineOpen.exists_basicOpen_cover_bijective_awayMap {A W : X.Opens}
-    (hA : IsAffineOpen A) (hW : IsCompact (W : Set X)) (hWA : W ≤ A) :
+    (hA : AlgebraicGeometry.IsAffineOpen A) (hW : IsCompact (W : Set X)) (hWA : W ≤ A) :
     ∃ (n : ℕ) (g : Fin n → Γ(X, A)),
       (∀ l, X.basicOpen (g l) ≤ W) ∧ W = ⨆ l, X.basicOpen (g l) ∧
         ∀ l, Function.Bijective
@@ -101,7 +103,7 @@ theorem IsAffineOpen.exists_basicOpen_cover_bijective_awayMap {A W : X.Opens}
     exact le_iSup₂ (f := fun (g : Γ(X, A)) (_ : g ∈ t) => X.basicOpen g) _
       (t.equivFin.symm l).property
   refine ⟨t.card, fun l => (t.equivFin.symm l).val, hmem, ?_,
-    fun l => hA.bijective_awayMap_res hW hWA (hmem l)⟩
+    fun l => (bijective_awayMap_res hA hW hWA (hmem l))⟩
   refine ht.trans (le_antisymm (iSup₂_le fun x hx => ?_)
     (iSup_le fun l => (hmem l).trans ht.le))
   have hx' : ((t.equivFin.symm (t.equivFin ⟨x, hx⟩)).val : Γ(X, A)) = x := by simp
@@ -111,3 +113,4 @@ theorem IsAffineOpen.exists_basicOpen_cover_bijective_awayMap {A W : X.Opens}
 end AlgebraicGeometry
 
 end
+end Stacks

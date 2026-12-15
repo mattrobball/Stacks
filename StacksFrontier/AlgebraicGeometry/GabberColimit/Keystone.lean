@@ -187,7 +187,7 @@ public theorem exists_cardinalGeneratedQuasicoherentSubobject_of_section
       (hN : IsCompatible F N), (submoduleObj F (sheafSubmodule F N hN)).IsQuasicoherent)
     (hbd : ∀ (T : ∀ V : X.affineOpens, Set Γ(F, V.val)), (∀ V, Cardinal.mk (T V) ≤ κ) →
       ∀ hN : IsCompatible F (fun V ↦ Submodule.span Γ(X, V.val) (T V)),
-        IsCardinalGenerated.{u, u, u}
+        SheafOfModules.IsCardinalGenerated.{u, u, u}
           (submoduleObj F (sheafSubmodule F (fun V ↦ Submodule.span Γ(X, V.val) (T V)) hN)) κ)
     (U : X.affineOpens) (s : Γ(F, U.val)) :
     ∃ G : CardinalGeneratedQuasicoherentSubobject F κ,
@@ -205,7 +205,7 @@ public theorem exists_cardinalGeneratedQuasicoherentSubobject_of_section
   -- the subsheaf it cuts out, read in `X.Modules`
   set M : X.Modules := submoduleObj F (sheafSubmodule F N hN) with hMdef
   have hMqc : M.IsQuasicoherent := hqc N hN
-  have hMgen : IsCardinalGenerated.{u, u, u} M κ := hbd T hT hN
+  have hMgen : SheafOfModules.IsCardinalGenerated.{u, u, u} M κ := hbd T hT hN
   set f : M ⟶ F := submoduleHom F (sheafSubmodule F N hN) with hfdef
   -- the subobject of `F` it defines, with the two properties transported along the comparison
   refine ⟨⟨Subobject.mk f, ?_, ?_⟩, ?_⟩
@@ -233,7 +233,7 @@ public def isColimit_cardinalGeneratedQuasicoherentSubobjectCocone_of [F.IsQuasi
     (hbd : ∀ (T : ∀ V : X.affineOpens, Set Γ(F, V.val)),
       (∀ V, Cardinal.mk (T V) ≤ cardinalBound X) →
       ∀ hN : IsCompatible F (fun V ↦ Submodule.span Γ(X, V.val) (T V)),
-        IsCardinalGenerated.{u, u, u}
+        SheafOfModules.IsCardinalGenerated.{u, u, u}
           (submoduleObj F (sheafSubmodule F (fun V ↦ Submodule.span Γ(X, V.val) (T V)) hN))
           (cardinalBound X)) :
     IsColimit (cardinalGeneratedQuasicoherentSubobjectCocone F (cardinalBound X)) :=

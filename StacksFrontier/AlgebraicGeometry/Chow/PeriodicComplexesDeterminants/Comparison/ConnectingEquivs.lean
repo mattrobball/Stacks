@@ -37,13 +37,15 @@ the connecting homomorphisms of the two short exact sequences, without a choice 
 
 noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 open scoped TensorProduct
 
 open Module.FiniteLength
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -571,3 +573,4 @@ noncomputable def connectingEquivs
     exact e₁.property x' y hxy
 
 end AlgebraicGeometry
+end Stacks

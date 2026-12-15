@@ -57,9 +57,10 @@ have independent hom universes, as `HasDerivedCategory.{d}` and `HasDerivedCateg
 * [Stacks Project, Tag 0DIX](https://stacks.math.columbia.edu/tag/0DIX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe d d₀ v' u u'
 
@@ -147,3 +148,4 @@ end DerivedLift
 end Deformation.ComplexLift
 
 end
+end Stacks

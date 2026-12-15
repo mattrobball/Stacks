@@ -86,6 +86,7 @@ fraction field by any `IsFractionRing` model, and relative integral closure by
 * [Olivier, *Anneaux absolument plats universels et épimorphismes à buts réduits*][Olivier-AF]
 -/
 
+namespace Stacks
 universe u v w u₁ u₂ u₃ u₄
 
 /-- A commutative ring has weak dimension at most one if every finitely generated ideal is
@@ -782,3 +783,4 @@ theorem isIntegrallyClosedIn_tensorProduct_fractionField_of_weaklyEtale
   · exact h
 
 end FractionFieldBaseChange
+end Stacks

@@ -53,15 +53,17 @@ sheaves of sets between additive functors into abelian sheaves being automatical
 * [Stacks Project, Tag 0DGC](https://stacks.math.columbia.edu/tag/0DGC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S) (X : T.Spaces)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S) (X : T.Spaces)
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -136,7 +138,7 @@ noncomputable def bigToSmallEtaleDerivedAdjunction :
     (CategoryTheory.Sites.abelianInverseImage
         (bigToSmallEtaleMorphism T X)).mapDerivedCategory ⊣
       (bigToSmallEtaleRestriction T X).mapDerivedCategory :=
-  Adjunction.mapDerivedCategory (bigToSmallEtaleAbelianAdjunction T X)
+  CategoryTheory.Adjunction.mapDerivedCategory (bigToSmallEtaleAbelianAdjunction T X)
 
 /-- **Stacks 0DGC.** For every complex `K` on the spaces-étale site of `X` the canonical map
 `K ⟶ Rπ_{X,*}π_X⁻¹K` is an isomorphism. -/
@@ -155,3 +157,4 @@ theorem isIso_bigToSmallEtaleDerivedAdjunction_unit
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

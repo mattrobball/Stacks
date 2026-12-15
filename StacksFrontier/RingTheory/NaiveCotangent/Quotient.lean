@@ -55,6 +55,7 @@ The comparison chain map is `Submodule.factor` in each degree, so `quotByMap_com
 * [Stacks Project, Tag 00S0](https://stacks.math.columbia.edu/tag/00S0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace NaiveCotangent
@@ -228,3 +229,4 @@ end TwoTerm
 end NaiveCotangent
 
 end
+end Stacks

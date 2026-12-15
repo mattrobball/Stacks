@@ -61,7 +61,7 @@ never uses.
 
 namespace Stacks.FiniteProjectiveResolution
 
-open CategoryTheory Limits ChainComplex HomologicalComplex StacksDraft.ProjectiveDimension
+open _root_.CategoryTheory Limits _root_.ChainComplex _root_.HomologicalComplex StacksDraft.ProjectiveDimension
 
 section Helpers
 
@@ -103,7 +103,7 @@ objects containing `P`. A resolution `F` of `Z` by projective objects of `Q` is 
 give a resolution of `Y` by objects of `Q`, whose complex is `P` in degree `0` and
 `F.complex.X i` in degree `i + 1`. -/
 private noncomputable def prepend {Q : ObjectProperty C} (hS : S.ShortExact)
-    (hQ : ∀ n, Q (F.complex.X n)) (hP : Q S.X₂) : Q.LeftResolution S.X₃ where
+    (hQ : ∀ n, Q (F.complex.X n)) (hP : Q S.X₂) : (CategoryTheory.ObjectProperty.LeftResolution Q S.X₃) where
   complex := spliceComplex F
   property n := match n with
     | 0 => hP
@@ -182,7 +182,7 @@ of length `d` by finite projective modules. The induction on `d` is dimension sh
 @[ega "0 17.2.1" "One direction", ega "0 17.2.2"]
 private lemma exists_leftResolution_projective_finite [IsNoetherianRing R] [Small.{v} R] (d : ℕ) :
     ∀ M : ModuleCat.{v} R, Module.Finite R M → HasProjectiveDimensionLE M d →
-      ∃ F : ObjectProperty.LeftResolution
+      ∃ F : CategoryTheory.ObjectProperty.LeftResolution
           (fun N : ModuleCat.{v} R => Projective N ∧ Module.Finite R N) M,
         ∀ i, d < i → IsZero (F.complex.X i) := by
   induction d with
@@ -217,11 +217,11 @@ resolution of length `d` by projectives — if and only if `M` admits a resoluti
 public theorem solution {R : Type u} [Ring R] [IsNoetherianRing R] [Small.{v} R]
     (M : ModuleCat.{v} R) [Module.Finite R M] (d : ℕ) :
     HasProjectiveDimensionLE M d ↔
-      ∃ F : ObjectProperty.LeftResolution
+      ∃ F : CategoryTheory.ObjectProperty.LeftResolution
           (fun N : ModuleCat.{v} R => Projective N ∧ Module.Finite R N) M,
         ∀ i, d < i → IsZero (F.complex.X i) := by
   refine ⟨exists_leftResolution_projective_finite d M inferInstance, fun ⟨F, hF⟩ => ?_⟩
-  have h : ∃ G : ObjectProperty.LeftResolution (isProjective (ModuleCat.{v} R)) M,
+  have h : ∃ G : CategoryTheory.ObjectProperty.LeftResolution (isProjective (ModuleCat.{v} R)) M,
       ∀ i, d < i → IsZero (G.complex.X i) :=
     ⟨leftResolutionOfProjectiveResolution (F.toProjectiveResolution fun n => (F.property n).1)
       (fun n => (F.property n).1), hF⟩
@@ -329,11 +329,11 @@ that lemma's `TFAE`. A resolution `0 → P_d → ⋯ → P₀ → M → 0` by fi
 `ObjectProperty.LeftResolution` for the class of finite projective modules (00LQ), the notion
 0CXC, 0CXD and 00O7 use, vanishing in degrees `> d`; stated for a not necessarily commutative
 ring. See the module docstring.", ega "0 17.2.2"]
-public theorem ModuleCat.hasProjectiveDimensionLE_iff_exists_leftResolution_projective_finite
+public theorem _root_.Stacks.ModuleCat.hasProjectiveDimensionLE_iff_exists_leftResolution_projective_finite
     {R : Type u} [Ring R] [IsNoetherianRing R] [Small.{v} R] (M : ModuleCat.{v} R)
     [Module.Finite R M] (d : ℕ) :
     HasProjectiveDimensionLE M d ↔
-      ∃ F : ObjectProperty.LeftResolution
+      ∃ F : Stacks.CategoryTheory.ObjectProperty.LeftResolution
           (fun N : ModuleCat.{v} R => Projective N ∧ Module.Finite R N) M,
         ∀ i, d < i → IsZero (F.complex.X i) :=
   Stacks.FiniteProjectiveResolution.solution M d

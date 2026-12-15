@@ -197,7 +197,7 @@ open Stacks.SheafOfModules
 
 universe uX vX uY vY w
 
-variable {X : RingedSite.{uX, vX, w}} {Y : RingedSite.{uY, vY, w}} (f : HomGeneral X Y)
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{uX, vX, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{uY, vY, w}} (f : Stacks.AlgebraicGeometry.RingedSite.HomGeneral X Y)
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -205,12 +205,12 @@ variable {X : RingedSite.{uX, vX, w}} {Y : RingedSite.{uY, vY, w}} (f : HomGener
   [X.J.HasSheafCompose (forget AddCommGrpCat.{w})] [Y.J.HasSheafCompose (forget AddCommGrpCat.{w})]
   [HasWeakSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasWeakSheafify Y.J AddCommGrpCat.{w}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  {L : _root_.SheafOfModules.{w} (Tensor.ringSheaf (toRingedTopos Y).O) ⥤
-    _root_.SheafOfModules.{w} (Tensor.ringSheaf (toRingedTopos X).O)}
+  {L : _root_.SheafOfModules.{w} (Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O) ⥤
+    _root_.SheafOfModules.{w} (Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O)}
   (α : f.toRingedToposHom.toRingedToposModulesHom.pullbackModules ≅ L)
-  (η : ∀ (F : _root_.SheafOfModules.{w} (Tensor.ringSheaf (toRingedTopos Y).O)) (V : Y.Cᵒᵖ),
+  (η : ∀ (F : _root_.SheafOfModules.{w} (Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O)) (V : Y.Cᵒᵖ),
     F.val.obj V → (L.obj F).val.obj (f.u.op.obj V))
-  (hη : ∀ (F : _root_.SheafOfModules.{w} (Tensor.ringSheaf (toRingedTopos Y).O)) (V : Y.Cᵒᵖ)
+  (hη : ∀ (F : _root_.SheafOfModules.{w} (Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O)) (V : Y.Cᵒᵖ)
     (x : F.val.obj V), (α.inv.app F).val.app (f.u.op.obj V) (η F V x) =
       ((pullbackAdjPushforwardModules f.toRingedToposHom.toRingedToposModulesHom).unit.app
         F).val.app V x)
@@ -220,8 +220,8 @@ omit [X.J.HasSheafCompose (forget CommRingCat.{w})] [Y.J.HasSheafCompose (forget
 include hη in
 /-- A family of units `η` for an identification `α` of the pullback is carried by `α` from the
 unit of `f^* ⊣ f_*`. -/
-theorem HomGeneral.alpha_hom_app_val_app_unit
-    (F : _root_.SheafOfModules.{w} (Tensor.ringSheaf (toRingedTopos Y).O)) (V : Y.Cᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.HomGeneral.alpha_hom_app_val_app_unit
+    (F : _root_.SheafOfModules.{w} (Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O)) (V : Y.Cᵒᵖ)
     (x : F.val.obj V) :
     (α.hom.app F).val.app (f.u.op.obj V)
         (((pullbackAdjPushforwardModules f.toRingedToposHom.toRingedToposModulesHom).unit.app
@@ -235,37 +235,37 @@ include hη in
 /-- **Stacks 03EL read through an identification of the pullback carries a pure tensor to a pure
 tensor**: if `α : f^* ≅ L` and `η` is a family of units for `L` carried by `α⁻¹` to the unit of
 `f^* ⊣ f_*`, then the comparison `L(F ⊗ G) ⟶ L F ⊗ L G` sends `η(x ⊗ y)` to `η x ⊗ η y`. -/
-theorem HomGeneral.pullbackTensorIsoTransport_hom_val_app_unit_tmul
-    (F G : _root_.SheafOfModules.{w} (Tensor.ringSheaf (toRingedTopos Y).O)) (V : Y.Cᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.HomGeneral.pullbackTensorIsoTransport_hom_val_app_unit_tmul
+    (F G : _root_.SheafOfModules.{w} (Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O)) (V : Y.Cᵒᵖ)
     (x : F.val.obj V) (y : G.val.obj V) :
     (pullbackTensorIsoTransport f.toRingedToposHom.toRingedToposModulesHom α F G).hom.val.app
         (f.u.op.obj V)
-      (η (((Tensor.sheafTensor (toRingedTopos Y).O).obj F).obj G) V
-        (((Tensor.sheafificationForgetAdjunction (toRingedTopos Y).O).unit.app
+      (η (((Tensor.sheafTensor (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O).obj F).obj G) V
+        (((Tensor.sheafificationForgetAdjunction (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O).unit.app
           (F.val ⊗ G.val)).app V
-          (x ⊗ₜ[(ringPresheaf (toRingedTopos Y).O.obj).obj V] y))) =
+          (x ⊗ₜ[(ringPresheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O.obj).obj V] y))) =
       _root_.PresheafOfModules.Hom.app
-          ((Tensor.sheafificationForgetAdjunction (toRingedTopos X).O).unit.app
-        (PresheafOfModules.tensorObj (O := (toRingedTopos X).O.obj) (L.obj F).val (L.obj G).val))
+          ((Tensor.sheafificationForgetAdjunction (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O).unit.app
+        (Stacks.PresheafOfModules.tensorObj (O := (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O.obj) (L.obj F).val (L.obj G).val))
         (f.u.op.obj V)
-        (η F V x ⊗ₜ[((toRingedTopos X).O.obj ⋙ forget₂ CommRingCat RingCat).obj
+        (η F V x ⊗ₜ[((Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O.obj ⋙ forget₂ CommRingCat RingCat).obj
           (f.u.op.obj V)] η G V y) := by
   refine (pullbackTensorIsoTransport_hom_val_app f.toRingedToposHom.toRingedToposModulesHom α
     F G (f.u.op.obj V) _).trans ?_
-  have h1 : (α.inv.app ((Functor.uncurry.obj (Tensor.sheafTensor (toRingedTopos Y).O)).obj
+  have h1 : (α.inv.app ((Functor.uncurry.obj (Tensor.sheafTensor (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O)).obj
         (F, G))).val.app (f.u.op.obj V)
-      (η (((Tensor.sheafTensor (toRingedTopos Y).O).obj F).obj G) V
-        (((Tensor.sheafificationForgetAdjunction (toRingedTopos Y).O).unit.app
+      (η (((Tensor.sheafTensor (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O).obj F).obj G) V
+        (((Tensor.sheafificationForgetAdjunction (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O).unit.app
           (F.val ⊗ G.val)).app V
-          (x ⊗ₜ[(ringPresheaf (toRingedTopos Y).O.obj).obj V] y))) =
+          (x ⊗ₜ[(ringPresheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O.obj).obj V] y))) =
       ((pullbackAdjPushforwardModules f.toRingedToposHom.toRingedToposModulesHom).unit.app
-          (((Functor.uncurry.obj (Tensor.sheafTensor (toRingedTopos Y).O))).obj (F, G))).val.app V
-        (((Tensor.sheafificationForgetAdjunction (toRingedTopos Y).O).unit.app
+          (((Functor.uncurry.obj (Tensor.sheafTensor (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O))).obj (F, G))).val.app V
+        (((Tensor.sheafificationForgetAdjunction (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O).unit.app
           (F.val ⊗ G.val)).app V
-          (x ⊗ₜ[(ringPresheaf (toRingedTopos Y).O.obj).obj V] y)) :=
+          (x ⊗ₜ[(ringPresheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O.obj).obj V] y)) :=
     hη _ V _
   rw [h1, f.pullbackTensorIso_hom_val_app_unit_tmul F G V x y]
-  refine (sheafTensor_uncurry_map_val_app_unit_tmul_forget₂ (X := toRingedTopos X)
+  refine (sheafTensor_uncurry_map_val_app_unit_tmul_forget₂ (X := Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X)
     (α.hom.app F) (α.hom.app G) (f.u.op.obj V) _ _).trans ?_
   rw [f.alpha_hom_app_val_app_unit α η hη F V x, f.alpha_hom_app_val_app_unit α η hη G V y]
 
@@ -277,28 +277,28 @@ with `P` the direct image along the functor of sites of `f`, and `α : f^* ≅ L
 `P𝓜 ⊗ P𝓝 ⟶ P L(P𝓜 ⊗ P𝓝) ⟶ P(L P𝓜 ⊗ L P𝓝) ⟶ P(𝓜 ⊗ 𝓝)`
 
 of the unit, Stacks 03EL read through `α`, and the two counits. -/
-def HomGeneral.tensorCounitComposite
-    {φ : Tensor.ringSheaf (toRingedTopos Y).O ⟶
+def _root_.Stacks.AlgebraicGeometry.RingedSite.HomGeneral.tensorCounitComposite
+    {φ : Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O ⟶
       (f.u.sheafPushforwardContinuous RingCat.{w} Y.J X.J).obj
-        (Tensor.ringSheaf (toRingedTopos X).O)}
+        (Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O)}
     (adj : L ⊣ (_root_.SheafOfModules.pushforward.{w} φ))
-    (M N : _root_.SheafOfModules.{w} (Tensor.ringSheaf (toRingedTopos X).O)) :
-    ((Tensor.sheafTensor (toRingedTopos Y).O).obj
+    (M N : _root_.SheafOfModules.{w} (Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O)) :
+    ((Tensor.sheafTensor (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O).obj
         ((_root_.SheafOfModules.pushforward.{w} φ).obj M)).obj
         ((_root_.SheafOfModules.pushforward.{w} φ).obj N) ⟶
       (_root_.SheafOfModules.pushforward.{w} φ).obj
-        (((Tensor.sheafTensor (toRingedTopos X).O).obj M).obj N) :=
-  adj.unit.app (((Tensor.sheafTensor (toRingedTopos Y).O).obj
+        (((Tensor.sheafTensor (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O).obj M).obj N) :=
+  adj.unit.app (((Tensor.sheafTensor (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O).obj
       ((_root_.SheafOfModules.pushforward.{w} φ).obj M)).obj
         ((_root_.SheafOfModules.pushforward.{w} φ).obj N)) ≫
     (_root_.SheafOfModules.pushforward.{w} φ).map
       ((pullbackTensorIsoTransport f.toRingedToposHom.toRingedToposModulesHom α
         ((_root_.SheafOfModules.pushforward.{w} φ).obj M)
         ((_root_.SheafOfModules.pushforward.{w} φ).obj N)).hom ≫
-      ((Tensor.sheafTensor (toRingedTopos X).O).obj
+      ((Tensor.sheafTensor (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O).obj
           (L.obj ((_root_.SheafOfModules.pushforward.{w} φ).obj M))).map
         (adj.counit.app N) ≫
-      ((Tensor.sheafTensor (toRingedTopos X).O).map (adj.counit.app M)).app N)
+      ((Tensor.sheafTensor (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O).map (adj.counit.app M)).app N)
 
 omit [X.J.HasSheafCompose (forget CommRingCat.{w})] [Y.J.HasSheafCompose (forget CommRingCat.{w})]
   hη in
@@ -310,52 +310,52 @@ carrying the unit of `adj` to the unit of `f^* ⊣ f_*`. For `𝒪_X`-modules `�
 
 (the unit, Stacks 03EL read through `α`, and the two counits) sends `x ⊗ y` to `x ⊗ y`: both are
 local sections over `u(V)`. -/
-theorem HomGeneral.tensorCounitComposite_val_app_unit_tmul
-    {φ : Tensor.ringSheaf (toRingedTopos Y).O ⟶
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.HomGeneral.tensorCounitComposite_val_app_unit_tmul
+    {φ : Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O ⟶
       (f.u.sheafPushforwardContinuous RingCat.{w} Y.J X.J).obj
-        (Tensor.ringSheaf (toRingedTopos X).O)}
+        (Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O)}
     (adj : L ⊣ _root_.SheafOfModules.pushforward.{w} φ)
-    (hadj : ∀ (F : _root_.SheafOfModules.{w} (Tensor.ringSheaf (toRingedTopos Y).O))
+    (hadj : ∀ (F : _root_.SheafOfModules.{w} (Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O))
       (V : Y.Cᵒᵖ) (x : F.val.obj V), (α.inv.app F).val.app (f.u.op.obj V)
         ((adj.unit.app F).val.app V x) =
         ((pullbackAdjPushforwardModules f.toRingedToposHom.toRingedToposModulesHom).unit.app
           F).val.app V x)
-    (M N : _root_.SheafOfModules.{w} (Tensor.ringSheaf (toRingedTopos X).O)) (V : Y.Cᵒᵖ)
+    (M N : _root_.SheafOfModules.{w} (Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O)) (V : Y.Cᵒᵖ)
     (x : ((_root_.SheafOfModules.pushforward.{w} φ).obj M).val.obj V)
     (y : ((_root_.SheafOfModules.pushforward.{w} φ).obj N).val.obj V) :
     (f.tensorCounitComposite α adj M N).val.app V
             (_root_.PresheafOfModules.Hom.app
-              ((Tensor.sheafificationForgetAdjunction (toRingedTopos Y).O).unit.app
-              (PresheafOfModules.tensorObj (O := (toRingedTopos Y).O.obj)
+              ((Tensor.sheafificationForgetAdjunction (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O).unit.app
+              (Stacks.PresheafOfModules.tensorObj (O := (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O.obj)
                 ((_root_.SheafOfModules.pushforward.{w} φ).obj M).val
                 ((_root_.SheafOfModules.pushforward.{w} φ).obj N).val)) V
-              (x ⊗ₜ[((toRingedTopos Y).O.obj ⋙ forget₂ CommRingCat RingCat).obj V] y)) =
+              (x ⊗ₜ[((Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O.obj ⋙ forget₂ CommRingCat RingCat).obj V] y)) =
       _root_.PresheafOfModules.Hom.app
-          ((Tensor.sheafificationForgetAdjunction (toRingedTopos X).O).unit.app
-        (PresheafOfModules.tensorObj (O := (toRingedTopos X).O.obj) M.val N.val))
+          ((Tensor.sheafificationForgetAdjunction (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O).unit.app
+        (Stacks.PresheafOfModules.tensorObj (O := (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O.obj) M.val N.val))
         (f.u.op.obj V)
-        (x ⊗ₜ[((toRingedTopos X).O.obj ⋙ forget₂ CommRingCat RingCat).obj (f.u.op.obj V)] y) := by
-  change (((Tensor.sheafTensor (toRingedTopos X).O).map (adj.counit.app M)).app N).val.app
+        (x ⊗ₜ[((Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O.obj ⋙ forget₂ CommRingCat RingCat).obj (f.u.op.obj V)] y) := by
+  change (((Tensor.sheafTensor (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O).map (adj.counit.app M)).app N).val.app
       (f.u.op.obj V)
-      ((((Tensor.sheafTensor (toRingedTopos X).O).obj
+      ((((Tensor.sheafTensor (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O).obj
           (L.obj ((_root_.SheafOfModules.pushforward.{w} φ).obj M))).map
         (adj.counit.app N)).val.app (f.u.op.obj V)
         ((pullbackTensorIsoTransport f.toRingedToposHom.toRingedToposModulesHom α
             ((_root_.SheafOfModules.pushforward.{w} φ).obj M)
             ((_root_.SheafOfModules.pushforward.{w} φ).obj N)).hom.val.app (f.u.op.obj V)
-          ((adj.unit.app (((Tensor.sheafTensor (toRingedTopos Y).O).obj
+          ((adj.unit.app (((Tensor.sheafTensor (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O).obj
               ((_root_.SheafOfModules.pushforward.{w} φ).obj M)).obj
               ((_root_.SheafOfModules.pushforward.{w} φ).obj N))).val.app V
-            (((Tensor.sheafificationForgetAdjunction (toRingedTopos Y).O).unit.app
+            (((Tensor.sheafificationForgetAdjunction (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O).unit.app
               (((_root_.SheafOfModules.pushforward.{w} φ).obj M).val ⊗
                 ((_root_.SheafOfModules.pushforward.{w} φ).obj N).val)).app V
-              (x ⊗ₜ[(ringPresheaf (toRingedTopos Y).O.obj).obj V] y))))) = _
+              (x ⊗ₜ[(ringPresheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O.obj).obj V] y))))) = _
   have hK := f.pullbackTensorIsoTransport_hom_val_app_unit_tmul α
     (fun F V x => (adj.unit.app F).val.app V x) hadj
     ((_root_.SheafOfModules.pushforward.{w} φ).obj M)
     ((_root_.SheafOfModules.pushforward.{w} φ).obj N) V x y
   rw [hK]
-  exact sheafTensor_map_obj_map_val_app_unit_tmul_forget₂ (X := toRingedTopos X)
+  exact sheafTensor_map_obj_map_val_app_unit_tmul_forget₂ (X := Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X)
     (adj.counit.app M) (adj.counit.app N) (f.u.op.obj V) _ _
     (congrArg (fun k => k.val.app V x) (adj.right_triangle_components M))
     (congrArg (fun k => k.val.app V y) (adj.right_triangle_components N))
@@ -366,12 +366,12 @@ omit [X.J.HasSheafCompose (forget CommRingCat.{w})] [Y.J.HasSheafCompose (forget
 unit hypothesis**: if `adj : L ⊣ f_*` and `α` is the identification of the pullback of the
 morphism of ringed topoi with `L` by uniqueness of left adjoints, then `α⁻¹` carries the unit of
 `adj` to the unit of the adjunction of the morphism of ringed topoi, on sections. -/
-theorem HomGeneral.pullbackModulesToposIsoGeneral_trans_leftAdjointUniq_inv_app_val_app_unit
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.HomGeneral.pullbackModulesToposIsoGeneral_trans_leftAdjointUniq_inv_app_val_app_unit
     [EssentiallySmall.{w} Y.C] [LocallySmall.{w} X.C]
-    {L' : _root_.SheafOfModules.{w} (Tensor.ringSheaf (toRingedTopos Y).O) ⥤
-      _root_.SheafOfModules.{w} (Tensor.ringSheaf (toRingedTopos X).O)}
+    {L' : _root_.SheafOfModules.{w} (Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O) ⥤
+      _root_.SheafOfModules.{w} (Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O)}
     (adj : L' ⊣ f.toRingedToposSiteHom.pushforwardTopos)
-    (F : _root_.SheafOfModules.{w} (Tensor.ringSheaf (toRingedTopos Y).O)) (V : Y.Cᵒᵖ)
+    (F : _root_.SheafOfModules.{w} (Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O)) (V : Y.Cᵒᵖ)
     (x : F.val.obj V) :
     ((f.pullbackModulesToposIsoGeneral ≪≫ Adjunction.leftAdjointUniq
         f.toRingedToposSiteHom.pullbackPushforwardAdjunctionToposGeneral adj).inv.app F).val.app
@@ -400,17 +400,17 @@ omit [X.J.HasSheafCompose (forget CommRingCat.{w})]
 presentation `adj₂ : L ⊣ P` of `f^* ⊣ f_*` whose unit agrees on sections with that of a
 presentation `adj₁ : L ⊣ f_*` by the direct image of the functor of sites, the identification of
 the pullback being the one given by uniqueness of left adjoints. -/
-theorem HomGeneral.tensorCounitComposite_leftAdjointUniq_val_app_unit_tmul
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.HomGeneral.tensorCounitComposite_leftAdjointUniq_val_app_unit_tmul
     [EssentiallySmall.{w} Y.C] [LocallySmall.{w} X.C]
     (adj₁ : L ⊣ f.toRingedToposSiteHom.pushforwardTopos)
-    {φ : Tensor.ringSheaf (toRingedTopos Y).O ⟶
+    {φ : Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O ⟶
       (f.u.sheafPushforwardContinuous RingCat.{w} Y.J X.J).obj
-        (Tensor.ringSheaf (toRingedTopos X).O)}
+        (Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O)}
     (adj₂ : L ⊣ _root_.SheafOfModules.pushforward.{w} φ)
-    (h₁₂ : ∀ (F : _root_.SheafOfModules.{w} (Tensor.ringSheaf (toRingedTopos Y).O))
+    (h₁₂ : ∀ (F : _root_.SheafOfModules.{w} (Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O))
       (V : Y.Cᵒᵖ) (x : F.val.obj V),
       (adj₂.unit.app F).val.app V x = (adj₁.unit.app F).val.app V x)
-    (M N : _root_.SheafOfModules.{w} (Tensor.ringSheaf (toRingedTopos X).O)) (V : Y.Cᵒᵖ)
+    (M N : _root_.SheafOfModules.{w} (Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O)) (V : Y.Cᵒᵖ)
     (x : ((_root_.SheafOfModules.pushforward.{w} φ).obj M).val.obj V)
     (y : ((_root_.SheafOfModules.pushforward.{w} φ).obj N).val.obj V) :
     type_of% (f.tensorCounitComposite_val_app_unit_tmul
@@ -438,36 +438,36 @@ end AlgebraicGeometry.RingedSite
 
 namespace AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The units of the two presentations of `ε^* ⊣ ε_*` agree on sections**: the unit of the
 associated-module adjunction, carried back by the identification `pullbackModulesToZariskiIso` of
 the pullback along the morphism of ringed topoi `ε` with the associated-module functor, is the
 unit of the adjunction of `ε`. -/
-theorem pullbackModulesToZariskiIso_inv_app_val_app_unit (F : S.Modules)
-    (V : (S.zariskiRingedSite).Cᵒᵖ) (x : F.val.obj V) :
-    ((pullbackModulesToZariskiIso B S hS).inv.app F).val.app
-        ((toZariskiRingedSiteHom B S hS).u.op.obj V)
-        (((associatedModuleAdjunction B S hS).unit.app F).val.app V x) =
-      ((pullbackAdjPushforwardModules (toZariskiRingedToposModulesHom B S hS)).unit.app
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso_inv_app_val_app_unit (F : S.Modules)
+    (V : ((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S)).Cᵒᵖ) (x : F.val.obj V) :
+    ((Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso B S hS).inv.app F).val.app
+        ((Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedSiteHom B S hS).u.op.obj V)
+        (((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B S hS).unit.app F).val.app V x) =
+      ((pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B S hS)).unit.app
           F).val.app V x :=
-  (toZariskiRingedSiteHom B S hS).pullbackModulesToposIsoGeneral_inv_app_val_app_unit F V x
+  (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedSiteHom B S hS).pullbackModulesToposIsoGeneral_inv_app_val_app_unit F V x
 
 /-- The identification `pullbackModulesToZariskiIso` carries the unit of the adjunction of `ε` to
 the unit of the associated-module adjunction, on sections. -/
-theorem pullbackModulesToZariskiIso_hom_app_val_app_unit (F : S.Modules)
-    (V : (S.zariskiRingedSite).Cᵒᵖ) (x : F.val.obj V) :
-    ((pullbackModulesToZariskiIso B S hS).hom.app F).val.app
-        ((toZariskiRingedSiteHom B S hS).u.op.obj V)
-        (((pullbackAdjPushforwardModules (toZariskiRingedToposModulesHom B S hS)).unit.app
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso_hom_app_val_app_unit (F : S.Modules)
+    (V : ((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S)).Cᵒᵖ) (x : F.val.obj V) :
+    ((Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso B S hS).hom.app F).val.app
+        ((Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedSiteHom B S hS).u.op.obj V)
+        (((pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B S hS)).unit.app
           F).val.app V x) =
-      ((associatedModuleAdjunction B S hS).unit.app F).val.app V x := by
-  refine (congrArg (((pullbackModulesToZariskiIso B S hS).hom.app F).val.app
-    ((toZariskiRingedSiteHom B S hS).u.op.obj V))
-    (pullbackModulesToZariskiIso_inv_app_val_app_unit B S hS F V x).symm).trans ?_
-  exact congrArg (fun k => k.val.app ((toZariskiRingedSiteHom B S hS).u.op.obj V)
-      (((associatedModuleAdjunction B S hS).unit.app F).val.app V x))
-    ((pullbackModulesToZariskiIso B S hS).inv_hom_id_app F)
+      ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B S hS).unit.app F).val.app V x := by
+  refine (congrArg (((Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso B S hS).hom.app F).val.app
+    ((Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedSiteHom B S hS).u.op.obj V))
+    (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso_inv_app_val_app_unit B S hS F V x).symm).trans ?_
+  exact congrArg (fun k => k.val.app ((Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedSiteHom B S hS).u.op.obj V)
+      (((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B S hS).unit.app F).val.app V x))
+    ((Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso B S hS).inv_hom_id_app F)
 
 /-- **Stacks 03EL at `ε`, read through the associated-module functor, on a pure tensor**: the
 comparison `(F ⊗ G)^a ⟶ F^a ⊗ G^a` sends the unit image of `x ⊗ y` to `η x ⊗ η y`, where `η` is
@@ -478,76 +478,76 @@ The statement is written through `type_of%` of the instance of
 so that it is that statement verbatim: restating it with the modules at the spelling of
 `AlgebraicGeometry.SmallEtale.associatedModule` asks the elaborator to identify the two structure
 sheaves of the small étale site, which exhausts the heartbeat budget at `whnf`. -/
-theorem pullbackTensorIsoTransport_hom_val_app_unit_tmul
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.pullbackTensorIsoTransport_hom_val_app_unit_tmul
     (F G : _root_.SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.toRingedTopos.O))
-    (V : (S.zariskiRingedSite).Cᵒᵖ) (x : F.val.obj V) (y : G.val.obj V) :
-    type_of% ((toZariskiRingedSiteHom B S hS).pullbackTensorIsoTransport_hom_val_app_unit_tmul
-      (pullbackModulesToZariskiIso B S hS)
-      (fun F V x => ((associatedModuleAdjunction B S hS).unit.app F).val.app V x)
-      (fun F V x => pullbackModulesToZariskiIso_inv_app_val_app_unit B S hS F V x) F G V x y) :=
-  (toZariskiRingedSiteHom B S hS).pullbackTensorIsoTransport_hom_val_app_unit_tmul
-    (pullbackModulesToZariskiIso B S hS)
-    (fun F V x => ((associatedModuleAdjunction B S hS).unit.app F).val.app V x)
-    (fun F V x => pullbackModulesToZariskiIso_inv_app_val_app_unit B S hS F V x) F G V x y
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O))
+    (V : ((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S)).Cᵒᵖ) (x : F.val.obj V) (y : G.val.obj V) :
+    type_of% ((Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedSiteHom B S hS).pullbackTensorIsoTransport_hom_val_app_unit_tmul
+      (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso B S hS)
+      (fun F V x => ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B S hS).unit.app F).val.app V x)
+      (fun F V x => Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso_inv_app_val_app_unit B S hS F V x) F G V x y) :=
+  (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedSiteHom B S hS).pullbackTensorIsoTransport_hom_val_app_unit_tmul
+    (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso B S hS)
+    (fun F V x => ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B S hS).unit.app F).val.app V x)
+    (fun F V x => Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso_inv_app_val_app_unit B S hS F V x) F G V x y
 
 /-- **The inverse of `AlgebraicGeometry.SmallEtale.restrictModuleTensorIso` on a pure tensor**:
 for local sections `x` of `𝓜|_{S_Zar}` and `y` of `𝓝|_{S_Zar}` over a Zariski open `V`, the
 comparison `𝓜|_{S_Zar} ⊗ 𝓝|_{S_Zar} ⟶ (𝓜 ⊗ 𝓝)|_{S_Zar}` sends `x ⊗ y` to `x ⊗ y`, the latter
 a local section of `𝓜 ⊗ 𝓝` over `V` read as an étale open. -/
-theorem restrictModuleTensorIso_inv_val_app_unit_tmul
-    (M N : SheafOfModules.{u} (structureSheaf B S hS))
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
-    (V : (S.zariskiRingedSite).Cᵒᵖ) (x : ((restrictModule B S hS).obj M).val.obj V)
-    (y : ((restrictModule B S hS).obj N).val.obj V) :
-    (restrictModuleTensorIso B S hS M N hM hN).inv.val.app V
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.restrictModuleTensorIso_inv_val_app_unit_tmul
+    (M N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS))
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
+    (V : ((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S)).Cᵒᵖ) (x : ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule B S hS).obj M).val.obj V)
+    (y : ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule B S hS).obj N).val.obj V) :
+    (Stacks.AlgebraicGeometry.SmallEtale.restrictModuleTensorIso B S hS M N hM hN).inv.val.app V
         (_root_.PresheafOfModules.Hom.app
           ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
-            S.zariskiRingedSite.toRingedTopos.O).unit.app
-          (PresheafOfModules.tensorObj (O := S.zariskiRingedSite.toRingedTopos.O.obj)
-            ((restrictModule B S hS).obj M).val ((restrictModule B S hS).obj N).val)) V
-          (x ⊗ₜ[(S.zariskiRingedSite.toRingedTopos.O.obj ⋙ forget₂ CommRingCat RingCat).obj V]
+            (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O).unit.app
+          (Stacks.PresheafOfModules.tensorObj (O := (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O.obj)
+            ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule B S hS).obj M).val ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule B S hS).obj N).val)) V
+          (x ⊗ₜ[((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O.obj ⋙ forget₂ CommRingCat RingCat).obj V]
             y)) =
       _root_.PresheafOfModules.Hom.app
         ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
-          (smallEtaleRingedSite B S hS).toRingedTopos.O).unit.app
-        (PresheafOfModules.tensorObj (O := (smallEtaleRingedSite B S hS).toRingedTopos.O.obj)
+          (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).toRingedTopos.O).unit.app
+        (Stacks.PresheafOfModules.tensorObj (O := (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).toRingedTopos.O.obj)
           M.val N.val))
-        ((toZariskiRingedSiteHom B S hS).u.op.obj V)
-        (x ⊗ₜ[((smallEtaleRingedSite B S hS).toRingedTopos.O.obj ⋙
-          forget₂ CommRingCat RingCat).obj ((toZariskiRingedSiteHom B S hS).u.op.obj V)] y) := by
-  rw [restrictModuleTensorIso_inv_eq]
-  have hK := pullbackTensorIsoTransport_hom_val_app_unit_tmul B S hS
-    ((restrictModule B S hS).obj M) ((restrictModule B S hS).obj N) V x y
+        ((Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedSiteHom B S hS).u.op.obj V)
+        (x ⊗ₜ[((Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).toRingedTopos.O.obj ⋙
+          forget₂ CommRingCat RingCat).obj ((Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedSiteHom B S hS).u.op.obj V)] y) := by
+  rw [Stacks.AlgebraicGeometry.SmallEtale.restrictModuleTensorIso_inv_eq]
+  have hK := Stacks.AlgebraicGeometry.SmallEtale.pullbackTensorIsoTransport_hom_val_app_unit_tmul B S hS
+    ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule B S hS).obj M) ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule B S hS).obj N) V x y
   change ((((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-      (smallEtaleRingedSite B S hS).toRingedTopos.O).map
-        ((associatedModuleAdjunction B S hS).counit.app M)).app N)).val.app
-          ((toZariskiRingedSiteHom B S hS).u.op.obj V)
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).toRingedTopos.O).map
+        ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B S hS).counit.app M)).app N)).val.app
+          ((Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedSiteHom B S hS).u.op.obj V)
       ((((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-        (smallEtaleRingedSite B S hS).toRingedTopos.O).obj
-          ((associatedModule B S hS).obj ((restrictModule B S hS).obj M))).map
-        ((associatedModuleAdjunction B S hS).counit.app N)).val.app
-          ((toZariskiRingedSiteHom B S hS).u.op.obj V)
-        ((Stacks.SheafOfModules.pullbackTensorIsoTransport (toZariskiRingedToposModulesHom B S hS)
-            (pullbackModulesToZariskiIso B S hS) ((restrictModule B S hS).obj M)
-            ((restrictModule B S hS).obj N)).hom.val.app
-          ((toZariskiRingedSiteHom B S hS).u.op.obj V)
-          (((associatedModuleAdjunction B S hS).unit.app
-            (((Stacks.SheafOfModules.Tensor.sheafTensor S.zariskiRingedSite.toRingedTopos.O).obj
-              ((restrictModule B S hS).obj M)).obj ((restrictModule B S hS).obj N))).val.app V
+        (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).toRingedTopos.O).obj
+          ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule B S hS).obj M))).map
+        ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B S hS).counit.app N)).val.app
+          ((Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedSiteHom B S hS).u.op.obj V)
+        ((Stacks.SheafOfModules.pullbackTensorIsoTransport (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom B S hS)
+            (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso B S hS) ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule B S hS).obj M)
+            ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule B S hS).obj N)).hom.val.app
+          ((Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedSiteHom B S hS).u.op.obj V)
+          (((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B S hS).unit.app
+            (((Stacks.SheafOfModules.Tensor.sheafTensor (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O).obj
+              ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule B S hS).obj M)).obj ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule B S hS).obj N))).val.app V
             (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
-              S.zariskiRingedSite.toRingedTopos.O).unit.app
-              (((restrictModule B S hS).obj M).val ⊗ ((restrictModule B S hS).obj N).val)).app V
-              (x ⊗ₜ[(ringPresheaf S.zariskiRingedSite.toRingedTopos.O.obj).obj V] y))))) = _
+              (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O).unit.app
+              (((Stacks.AlgebraicGeometry.SmallEtale.restrictModule B S hS).obj M).val ⊗ ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule B S hS).obj N).val)).app V
+              (x ⊗ₜ[(ringPresheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O.obj).obj V] y))))) = _
   rw [hK]
   exact Stacks.SheafOfModules.sheafTensor_map_obj_map_val_app_unit_tmul_forget₂
-    (X := (smallEtaleRingedSite B S hS).toRingedTopos)
-    ((associatedModuleAdjunction B S hS).counit.app M)
-    ((associatedModuleAdjunction B S hS).counit.app N) ((toZariskiRingedSiteHom B S hS).u.op.obj V)
+    (X := (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).toRingedTopos)
+    ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B S hS).counit.app M)
+    ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B S hS).counit.app N) ((Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedSiteHom B S hS).u.op.obj V)
     _ _ (congrArg (fun k => k.val.app V x)
-      ((associatedModuleAdjunction B S hS).right_triangle_components M))
+      ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B S hS).right_triangle_components M))
     (congrArg (fun k => k.val.app V y)
-      ((associatedModuleAdjunction B S hS).right_triangle_components N))
+      ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B S hS).right_triangle_components N))
 
 end AlgebraicGeometry.SmallEtale
 

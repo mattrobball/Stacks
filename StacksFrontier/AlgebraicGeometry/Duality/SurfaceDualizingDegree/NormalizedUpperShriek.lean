@@ -89,8 +89,8 @@ hypothesis that `ω_S^•` is its associated sheaf on `⊤`, which is the shape 
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -101,7 +101,7 @@ universe u
 namespace Stacks.Duality
 
 open ChartCompactification _root_.Stacks.Duality.ProjectiveSpace
-  _root_.AlgebraicGeometry.ProjectiveSpace Stacks.AlgebraicGeometry.ProjPolyChart
+  _root_.Stacks.AlgebraicGeometry.ProjectiveSpace Stacks.AlgebraicGeometry.ProjPolyChart
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -210,18 +210,18 @@ The two inputs of
 `Stacks.Duality.associatedShiftFunction_relativeDualizingComplex_eq_zero`; the second is where the
 normalization of `ω_A^•` is used, and without it the degree of concentration is not determined. -/
 def relativeDualizingComplexIsoShiftTwoOfIsNormalSurface (f : X ⟶ S) [IsProper f]
-    [ConnectedSpace X] (hnormal : IsNormal X) (hX : topologicalKrullDim X = 2)
+    [ConnectedSpace X] (hnormal : AlgebraicGeometry.IsNormal X) (hX : topologicalKrullDim X = 2)
     (ωS : quasiCoherentDerivedCategory S) (ω : DerivedCategory (ModuleCat.{u} Γ(S, ⊤)))
     (hω : Dualizing.IsNormalizedDualizingComplex.{u, u} ω)
     (hmodel : IsTildeModelOnAnyModel ωS.obj ⊤ (isAffineOpen_top S) ω) :
-    letI : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+    letI : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
     (relativeDualizingComplex f
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f) ωS).obj ≅
       ((DerivedCategory.singleFunctor X.Modules 0).obj
         (relativeDualizingModule f
           (isQuasicoherent_homology_derivedPushforward_of_qcqs f) ωS))⟦(2 : ℤ)⟧ :=
   letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  letI : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  letI : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
   dualizingComplexIsoShiftTwoOfIsNormalSurface hnormal hX _
       (isDualizingComplex_relativeDualizingComplex f ωS ω hω.1 hmodel)
       (fun x hx =>
@@ -232,16 +232,16 @@ def relativeDualizingComplexIsoShiftTwoOfIsNormalSurface (f : X ⟶ S) [IsProper
 base**, the dualizing module of [Stacks, Tag 0AWI] for `ω_X^• = f^!ω_S^•` with `ω_A^•`
 normalized. -/
 theorem coherent_cohenMacaulay_relativeDualizingModule_of_isNormalSurface (f : X ⟶ S) [IsProper f]
-    [ConnectedSpace X] (hnormal : IsNormal X) (hX : topologicalKrullDim X = 2)
+    [ConnectedSpace X] (hnormal : AlgebraicGeometry.IsNormal X) (hX : topologicalKrullDim X = 2)
     (ωS : quasiCoherentDerivedCategory S) (ω : DerivedCategory (ModuleCat.{u} Γ(S, ⊤)))
     (hω : Dualizing.IsNormalizedDualizingComplex.{u, u} ω)
     (hmodel : IsTildeModelOnAnyModel ωS.obj ⊤ (isAffineOpen_top S) ω) :
-    _root_.SheafOfModules.IsCoherent (relativeDualizingModule f
+    Root.SheafOfModules.IsCoherent (relativeDualizingModule f
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f) ωS) ∧
       AlgebraicGeometry.SheafIsCohenMacaulay X (relativeDualizingModule f
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f) ωS) := by
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  let : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
   have h := coherent_cohenMacaulay_homology_neg_two_of_isNormalSurface hnormal hX _
     (isDualizingComplex_relativeDualizingComplex f ωS ω hω.1 hmodel)
     (associatedShiftFunction_relativeDualizingComplex_eq_zero f ωS ω hω hmodel)
@@ -255,25 +255,25 @@ namespace AlgebraicGeometry.VanishingSituation
 
 open Stacks.Duality
 
-variable (V : VanishingSituation.{u})
+variable (V : Stacks.AlgebraicGeometry.VanishingSituation.{u})
 
 /-- The ring of global sections of the affine base is the local ring of the situation. -/
-def baseGlobalSectionsRingEquiv : V.A ≃+* Γ(V.base, ⊤) :=
+def _root_.Stacks.AlgebraicGeometry.VanishingSituation.baseGlobalSectionsRingEquiv : V.A ≃+* Γ(V.base, ⊤) :=
   (Scheme.ΓSpecIso (CommRingCat.of V.A)).symm.commRingCatIsoToRingEquiv
 
 /-- The global sections of the affine base form a Noetherian ring. -/
-theorem isNoetherianRing_globalSections_base : IsNoetherianRing Γ(V.base, ⊤) :=
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.isNoetherianRing_globalSections_base : IsNoetherianRing Γ(V.base, ⊤) :=
   IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top V.base⟩
 
 /-- The global sections of the affine base form a local ring. -/
-theorem isLocalRing_globalSections_base : IsLocalRing Γ(V.base, ⊤) :=
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.isLocalRing_globalSections_base : IsLocalRing Γ(V.base, ⊤) :=
   V.baseGlobalSectionsRingEquiv.isLocalRing
 
-attribute [local instance] isNoetherianRing_globalSections_base isLocalRing_globalSections_base
+attribute [local instance] Stacks.AlgebraicGeometry.VanishingSituation.isNoetherianRing_globalSections_base Stacks.AlgebraicGeometry.VanishingSituation.isLocalRing_globalSections_base
 
 /-- **A modification of the spectrum of the local ring of the situation is two-dimensional.** A
 proper birational morphism of integral schemes preserves dimension, and `dim Spec(A) = 2`. -/
-theorem topologicalKrullDim_source : topologicalKrullDim V.X = 2 := by
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.topologicalKrullDim_source : topologicalKrullDim V.X = 2 := by
   have hmod := V.modification
   have : IsProper V.f := hmod.isProper
   have : IsIntegral V.X := hmod.source_isIntegral
@@ -291,33 +291,33 @@ the closed points, and equals its dualizing module `ω_X = H^{-2}(ω_X^•)` shi
 `X` is irreducible, hence connected, because a modification has integral source; it is
 two-dimensional because a proper birational morphism of integral schemes preserves dimension; and
 it is Noetherian because `f` is of finite type over the Noetherian `Spec(A)`. -/
-def relativeDualizingComplexIsoShiftTwo [IsNormal V.X]
+def _root_.Stacks.AlgebraicGeometry.VanishingSituation.relativeDualizingComplexIsoShiftTwo [Stacks.AlgebraicGeometry.IsNormal V.X]
     (ωS : quasiCoherentDerivedCategory V.base)
     (ω : DerivedCategory (ModuleCat.{u} Γ(V.base, ⊤)))
-    (hω : Dualizing.IsNormalizedDualizingComplex.{u, u} ω)
+    (hω : Stacks.Dualizing.IsNormalizedDualizingComplex.{u, u} ω)
     (hmodel : IsTildeModelOnAnyModel ωS.obj ⊤ (isAffineOpen_top V.base) ω) :
-    letI : AlgebraicGeometry.IsNoetherian V.X := isNoetherian_of_locallyOfFiniteType V.f
+    letI : AlgebraicGeometry.IsNoetherian V.X := Stacks.AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType V.f
     (relativeDualizingComplex V.f
         (isQuasicoherent_homology_derivedPushforward_of_qcqs V.f) ωS).obj ≅
       ((DerivedCategory.singleFunctor V.X.Modules 0).obj
         (relativeDualizingModule V.f
           (isQuasicoherent_homology_derivedPushforward_of_qcqs V.f) ωS))⟦(2 : ℤ)⟧ :=
-  relativeDualizingComplexIsoShiftTwoOfIsNormalSurface V.f ‹IsNormal V.X›
+  relativeDualizingComplexIsoShiftTwoOfIsNormalSurface V.f ‹Stacks.AlgebraicGeometry.IsNormal V.X›
     V.topologicalKrullDim_source ωS ω hω hmodel
 
 /-- **`ω_X` is a coherent Cohen–Macaulay module** in the situation of [Stacks, Tag 0AX8] with `X`
 normal: a Noetherian normal scheme of dimension at most two is Cohen–Macaulay
 ([Stacks, Tag 0B3D]), and `ω_X = H^{-2}(ω_X^•)` is the dualizing module of [Stacks, Tag 0AWI]. -/
-theorem coherent_cohenMacaulay_relativeDualizingModule [IsNormal V.X]
+theorem _root_.Stacks.AlgebraicGeometry.VanishingSituation.coherent_cohenMacaulay_relativeDualizingModule [Stacks.AlgebraicGeometry.IsNormal V.X]
     (ωS : quasiCoherentDerivedCategory V.base)
     (ω : DerivedCategory (ModuleCat.{u} Γ(V.base, ⊤)))
-    (hω : Dualizing.IsNormalizedDualizingComplex.{u, u} ω)
+    (hω : Stacks.Dualizing.IsNormalizedDualizingComplex.{u, u} ω)
     (hmodel : IsTildeModelOnAnyModel ωS.obj ⊤ (isAffineOpen_top V.base) ω) :
-    _root_.SheafOfModules.IsCoherent (relativeDualizingModule V.f
+    Stacks.Root.SheafOfModules.IsCoherent (relativeDualizingModule V.f
         (isQuasicoherent_homology_derivedPushforward_of_qcqs V.f) ωS) ∧
-      AlgebraicGeometry.SheafIsCohenMacaulay V.X (relativeDualizingModule V.f
+      Stacks.AlgebraicGeometry.SheafIsCohenMacaulay V.X (relativeDualizingModule V.f
         (isQuasicoherent_homology_derivedPushforward_of_qcqs V.f) ωS) :=
-  coherent_cohenMacaulay_relativeDualizingModule_of_isNormalSurface V.f ‹IsNormal V.X›
+  coherent_cohenMacaulay_relativeDualizingModule_of_isNormalSurface V.f ‹Stacks.AlgebraicGeometry.IsNormal V.X›
     V.topologicalKrullDim_source ωS ω hω hmodel
 
 end AlgebraicGeometry.VanishingSituation

@@ -45,16 +45,17 @@ the original one.
 * [Stacks Project, Tag 06JZ](https://stacks.math.columbia.edu/tag/06JZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 /-! ### Elementary reductions -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe v₁ v₂ u₁ u₂
 
 variable {F : Type u₁} [Category.{v₁} F] {C : Type u₂} [Category.{v₂} C] {p : F ⥤ C}
@@ -114,7 +115,7 @@ end
 /-! ### The dual-number coordinate of a small extension -/
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 universe u v w
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -513,7 +514,7 @@ end
 /-! ### The case of a small extension -/
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 universe u v w u₁ v₁
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -754,7 +755,7 @@ end
 /-! ### The general surjective case -/
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 universe u v w u₁ v₁
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -910,3 +911,4 @@ end
 end Deformation
 
 end
+end Stacks

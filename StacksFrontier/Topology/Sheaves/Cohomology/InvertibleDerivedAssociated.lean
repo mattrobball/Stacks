@@ -24,7 +24,7 @@ invertible `R`-module, no nonzero local section of `𝒪_Y` annihilates `ℱ_N`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open Stacks.SheafOfModules.DerivedMonoidal Stacks.AssociatedSheaf StrictlyPerfect
+open Stacks.SheafOfModules.DerivedMonoidal Stacks.AssociatedSheaf _root_.Stacks.StrictlyPerfect
 
 universe u
 
@@ -49,7 +49,7 @@ public abbrev assocAdj : assocF Y ⊣ gammaF Y :=
 
 open DerivedCategory.Invertible in
 /-- **Global sections carry multiplication by a global section to multiplication by a scalar.** -/
-public theorem gammaF_map_smulHom (F : Mod Y.sheaf)
+public theorem gammaF_map_smulHom (F : SheafOfModules.DerivedMonoidal.Mod Y.sheaf)
     (s : GlobalRing Y) :
     (gammaF Y).map (smulHom s F) = (scalarNatTrans s).app ((gammaF Y).obj F) := by
   ext y

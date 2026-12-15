@@ -55,33 +55,33 @@ variable {T : TopCat.{u}} {R : Sheaf (Opens.grothendieckTopology T) CommRingCat.
 /-- Over an arbitrary small site, tensoring a monomorphism with a flat module is a monomorphism. -/
 private theorem mono_whiskerRight_of_isFlat_aux {C : Type u} [SmallCategory.{u} C]
     {J : GrothendieckTopology C} {R : Sheaf J CommRingCat.{u}} [HasSheafify J AddCommGrpCat.{u}]
-    [J.WEqualsLocallyBijective AddCommGrpCat.{u}] {M M' : Mod R} (φ : M ⟶ M') [Mono φ] (F : Mod R)
+    [J.WEqualsLocallyBijective AddCommGrpCat.{u}] {M M' : SheafOfModules.DerivedMonoidal.Mod R} (φ : M ⟶ M') [Mono φ] (F : SheafOfModules.DerivedMonoidal.Mod R)
     (hF : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := R) F) :
-    Mono (((curriedTensor (Mod R)).map φ).app F) := by
+    Mono (((curriedTensor (SheafOfModules.DerivedMonoidal.Mod R)).map φ).app F) := by
   have : PreservesFiniteLimits ((Stacks.SheafOfModules.Tensor.sheafTensor R).flip.obj F) :=
     ((Stacks.SheafOfModules.FlatCoproduct.isFlat_iff_exactFunctor_sheafTensor.{u, u} R F).1 hF).1
   exact (Stacks.SheafOfModules.Tensor.sheafTensor R).flip.obj F |>.map_mono φ
 
 /-- Tensoring a monomorphism of `O`-modules with a flat `O`-module gives a monomorphism. -/
-theorem mono_whiskerRight_of_isFlat {M M' : Mod R} (φ : M ⟶ M') [Mono φ] (F : Mod R)
+theorem mono_whiskerRight_of_isFlat {M M' : SheafOfModules.DerivedMonoidal.Mod R} (φ : M ⟶ M') [Mono φ] (F : SheafOfModules.DerivedMonoidal.Mod R)
     (hF : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := R) F) :
-    Mono (((curriedTensor (Mod R)).map φ).app F) := by
+    Mono (((curriedTensor (SheafOfModules.DerivedMonoidal.Mod R)).map φ).app F) := by
   exact mono_whiskerRight_of_isFlat_aux φ F hF
 
 /-- The category of `O`-modules has finite biproducts. -/
-instance hasFiniteBiproducts_mod : HasFiniteBiproducts (Mod R) := Abelian.hasFiniteBiproducts
+instance hasFiniteBiproducts_mod : HasFiniteBiproducts (SheafOfModules.DerivedMonoidal.Mod R) := Abelian.hasFiniteBiproducts
 
 /-- The category of `O`-modules satisfies AB4 for coproducts indexed by `Type u`. -/
-instance ab4Mod : AB4OfSize.{u} (Mod R) := AB4.of_AB5 (Mod R)
+instance ab4Mod : AB4OfSize.{u} (SheafOfModules.DerivedMonoidal.Mod R) := AB4.of_AB5 (SheafOfModules.DerivedMonoidal.Mod R)
 
 /-- The category of `O`-modules satisfies AB4 for coproducts indexed by `Type`. -/
-instance ab4Mod₀ : AB4OfSize.{0} (Mod R) := AB4OfSize_shrink.{0, u} (Mod R)
+instance ab4Mod₀ : AB4OfSize.{0} (SheafOfModules.DerivedMonoidal.Mod R) := AB4OfSize_shrink.{0, u} (SheafOfModules.DerivedMonoidal.Mod R)
 
 /-- In the category of `O`-modules, a coproduct of monomorphisms is a monomorphism. -/
 instance isStableUnderCoproductsOfShape_monomorphisms (J : Type) :
-    (MorphismProperty.monomorphisms (Mod R)).IsStableUnderColimitsOfShape (Discrete J) := by
-  have : HasExactColimitsOfShape (Discrete J) (Mod R) := AB4OfSize.ofShape J
-  have : PreservesFiniteLimits (colim : (Discrete J ⥤ Mod R) ⥤ Mod R) :=
+    (MorphismProperty.monomorphisms (SheafOfModules.DerivedMonoidal.Mod R)).IsStableUnderColimitsOfShape (Discrete J) := by
+  have : HasExactColimitsOfShape (Discrete J) (SheafOfModules.DerivedMonoidal.Mod R) := AB4OfSize.ofShape J
+  have : PreservesFiniteLimits (colim : (Discrete J ⥤ SheafOfModules.DerivedMonoidal.Mod R) ⥤ SheafOfModules.DerivedMonoidal.Mod R) :=
     HasExactColimitsOfShape.preservesFiniteLimits
   infer_instance
 
@@ -89,31 +89,31 @@ instance isStableUnderCoproductsOfShape_monomorphisms (J : Type) :
 complex of flat modules is a degreewise monomorphism. -/
 private theorem mono_mapBifunctorMap_f_aux {C : Type u} [SmallCategory.{u} C]
     {J : GrothendieckTopology C} {R : Sheaf J CommRingCat.{u}} [HasSheafify J AddCommGrpCat.{u}]
-    [J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasFiniteBiproducts (Mod R)]
-    [∀ K : Type, (MorphismProperty.monomorphisms (Mod R)).IsStableUnderColimitsOfShape
+    [J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasFiniteBiproducts (SheafOfModules.DerivedMonoidal.Mod R)]
+    [∀ K : Type, (MorphismProperty.monomorphisms (SheafOfModules.DerivedMonoidal.Mod R)).IsStableUnderColimitsOfShape
       (Discrete K)]
-    {K A B : CochainComplex (Mod R) ℤ} (j : K ⟶ A) [∀ p, Mono (j.f p)]
+    {K A B : CochainComplex (SheafOfModules.DerivedMonoidal.Mod R) ℤ} (j : K ⟶ A) [∀ p, Mono (j.f p)]
     (hB : ∀ q, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := R) (B.X q)) (n : ℤ) :
-    Mono ((HomologicalComplex.mapBifunctorMap j (𝟙 B) (curriedTensor (Mod R))
+    Mono ((HomologicalComplex.mapBifunctorMap j (𝟙 B) (curriedTensor (SheafOfModules.DerivedMonoidal.Mod R))
       (ComplexShape.up ℤ)).f n) := by
-  have hc₁ := HomologicalComplex.isColimitCofanιMapBifunctor K B (curriedTensor (Mod R)) n
-  have hc₂ := HomologicalComplex.isColimitCofanιMapBifunctor A B (curriedTensor (Mod R)) n
-  refine MorphismProperty.colimitsOfShape_le (W := MorphismProperty.monomorphisms (Mod R))
+  have hc₁ := HomologicalComplex.isColimitCofanιMapBifunctor K B (curriedTensor (SheafOfModules.DerivedMonoidal.Mod R)) n
+  have hc₂ := HomologicalComplex.isColimitCofanιMapBifunctor A B (curriedTensor (SheafOfModules.DerivedMonoidal.Mod R)) n
+  refine MorphismProperty.colimitsOfShape_le (W := MorphismProperty.monomorphisms (SheafOfModules.DerivedMonoidal.Mod R))
     (J := Discrete {ij : ℤ × ℤ // ij.1 + ij.2 = n}) _
     (MorphismProperty.colimitsOfShape.mk' _ _ _ _ hc₁ hc₂
-      (Discrete.natTrans fun ij => ((curriedTensor (Mod R)).map (j.f ij.as.val.1)).app
+      (Discrete.natTrans fun ij => ((curriedTensor (SheafOfModules.DerivedMonoidal.Mod R)).map (j.f ij.as.val.1)).app
         (B.X ij.as.val.2)) (fun ij => mono_whiskerRight_of_isFlat_aux _ _ (hB _)) _ fun ij => ?_)
-  have e := HomologicalComplex.ι_mapBifunctorMap j (𝟙 B) (curriedTensor (Mod R))
+  have e := HomologicalComplex.ι_mapBifunctorMap j (𝟙 B) (curriedTensor (SheafOfModules.DerivedMonoidal.Mod R))
     (ComplexShape.up ℤ) ij.as.val.1 ij.as.val.2 n (by simpa using ij.as.property)
   rwa [HomologicalComplex.id_f, CategoryTheory.Functor.map_id, Category.id_comp] at e
 
 /-- **The total tensor complex preserves monomorphisms against flat terms.** If `j : K ⟶ A` is
 injective in every degree and every term of `B` is flat, then `Tot(j ⊗ B)` is injective in every
 degree. -/
-theorem mono_mapBifunctorMap_f {K A B : CochainComplex (Mod R) ℤ} (j : K ⟶ A)
+theorem mono_mapBifunctorMap_f {K A B : CochainComplex (SheafOfModules.DerivedMonoidal.Mod R) ℤ} (j : K ⟶ A)
     [∀ p, Mono (j.f p)]
     (hB : ∀ q, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := R) (B.X q)) (n : ℤ) :
-    Mono ((HomologicalComplex.mapBifunctorMap j (𝟙 B) (curriedTensor (Mod R))
+    Mono ((HomologicalComplex.mapBifunctorMap j (𝟙 B) (curriedTensor (SheafOfModules.DerivedMonoidal.Mod R))
       (ComplexShape.up ℤ)).f n) := by
   exact mono_mapBifunctorMap_f_aux j hB n
 
@@ -127,38 +127,38 @@ variable {C : Type u} [SmallCategory.{u} C] {J : GrothendieckTopology C}
 
 /-- Over an arbitrary small site, tensoring a monomorphism of `O`-modules with a flat `O`-module
 gives a monomorphism. -/
-theorem mono_whiskerRight_of_isFlat_general {M M' : Mod R} (φ : M ⟶ M') [Mono φ] (F : Mod R)
+theorem mono_whiskerRight_of_isFlat_general {M M' : SheafOfModules.DerivedMonoidal.Mod R} (φ : M ⟶ M') [Mono φ] (F : SheafOfModules.DerivedMonoidal.Mod R)
     (hF : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := R) F) :
-    Mono (((curriedTensor (Mod R)).map φ).app F) := by
+    Mono (((curriedTensor (SheafOfModules.DerivedMonoidal.Mod R)).map φ).app F) := by
   exact mono_whiskerRight_of_isFlat_aux φ F hF
 
 /-- The category of `O`-modules on a small site has finite biproducts. -/
-local instance hasFiniteBiproducts_mod_general : HasFiniteBiproducts (Mod R) :=
+local instance hasFiniteBiproducts_mod_general : HasFiniteBiproducts (SheafOfModules.DerivedMonoidal.Mod R) :=
   Abelian.hasFiniteBiproducts
 
 /-- The category of `O`-modules on a small site satisfies AB4 for coproducts indexed by
 `Type u`. -/
-local instance ab4Mod_general : AB4OfSize.{u} (Mod R) := AB4.of_AB5 (Mod R)
+local instance ab4Mod_general : AB4OfSize.{u} (SheafOfModules.DerivedMonoidal.Mod R) := AB4.of_AB5 (SheafOfModules.DerivedMonoidal.Mod R)
 
 /-- The category of `O`-modules on a small site satisfies AB4 for coproducts indexed by `Type`. -/
-local instance ab4Mod₀_general : AB4OfSize.{0} (Mod R) := AB4OfSize_shrink.{0, u} (Mod R)
+local instance ab4Mod₀_general : AB4OfSize.{0} (SheafOfModules.DerivedMonoidal.Mod R) := AB4OfSize_shrink.{0, u} (SheafOfModules.DerivedMonoidal.Mod R)
 
 /-- In the category of `O`-modules on a small site, a coproduct of monomorphisms is a
 monomorphism. -/
 local instance isStableUnderCoproductsOfShape_monomorphisms_general (K : Type) :
-    (MorphismProperty.monomorphisms (Mod R)).IsStableUnderColimitsOfShape (Discrete K) := by
-  have : HasExactColimitsOfShape (Discrete K) (Mod R) := AB4OfSize.ofShape K
-  have : PreservesFiniteLimits (colim : (Discrete K ⥤ Mod R) ⥤ Mod R) :=
+    (MorphismProperty.monomorphisms (SheafOfModules.DerivedMonoidal.Mod R)).IsStableUnderColimitsOfShape (Discrete K) := by
+  have : HasExactColimitsOfShape (Discrete K) (SheafOfModules.DerivedMonoidal.Mod R) := AB4OfSize.ofShape K
+  have : PreservesFiniteLimits (colim : (Discrete K ⥤ SheafOfModules.DerivedMonoidal.Mod R) ⥤ SheafOfModules.DerivedMonoidal.Mod R) :=
     HasExactColimitsOfShape.preservesFiniteLimits
   infer_instance
 
 /-- **The total tensor complex preserves monomorphisms against flat terms**, over an arbitrary
 small site. If `j : K ⟶ A` is injective in every degree and every term of `B` is flat, then
 `Tot(j ⊗ B)` is injective in every degree. -/
-theorem mono_mapBifunctorMap_f_general {K A B : CochainComplex (Mod R) ℤ} (j : K ⟶ A)
+theorem mono_mapBifunctorMap_f_general {K A B : CochainComplex (SheafOfModules.DerivedMonoidal.Mod R) ℤ} (j : K ⟶ A)
     [∀ p, Mono (j.f p)]
     (hB : ∀ q, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := R) (B.X q)) (n : ℤ) :
-    Mono ((HomologicalComplex.mapBifunctorMap j (𝟙 B) (curriedTensor (Mod R))
+    Mono ((HomologicalComplex.mapBifunctorMap j (𝟙 B) (curriedTensor (SheafOfModules.DerivedMonoidal.Mod R))
       (ComplexShape.up ℤ)).f n) := by
   exact mono_mapBifunctorMap_f_aux j hB n
 

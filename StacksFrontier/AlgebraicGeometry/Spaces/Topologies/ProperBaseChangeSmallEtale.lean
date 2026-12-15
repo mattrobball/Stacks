@@ -49,15 +49,17 @@ cartesian square.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y X' Y' : AlgebraicSpaces B S hS}
   (i : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
 
@@ -144,7 +146,7 @@ theorem mateEquiv_smallToposBaseChangeTransport (sq : IsPullback i f' f g) :
     mateEquiv (smallToposMorphism B S hS i).adj (smallToposMorphism B S hS g).adj
         (smallToposBaseChangeTransport B S hS i f' f g sq) =
       (smallToposPushforwardBaseChange B S hS f g f' i sq.w).hom := by
-  have key := mateEquiv_restrictFullyFaithful_app
+  have key := CategoryTheory.mateEquiv_restrictFullyFaithful_app
     (iC := (smallEtaleToposEquiv B S hS X).functor)
     (iD := (smallEtaleToposEquiv B S hS X').functor)
     (iE := (smallEtaleToposEquiv B S hS Y).functor)
@@ -250,3 +252,4 @@ theorem isIso_properBaseChangeMap_of_isProper (f : X ⟶ Y) (hf : IsProper B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

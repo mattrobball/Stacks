@@ -41,33 +41,36 @@ which `Γ(h_W, 𝒪)` acts on the chart is `Γ` of a proper morphism of schemes 
 * [Stacks Project, Tag 0732](https://stacks.math.columbia.edu/tag/0732)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The ring map on global sections of a proper morphism to an affine locally Noetherian scheme
 is finite.**  This is `AlgebraicGeometry.finiteGlobalSectionsOfProper` after composing with the
 isomorphism `W ≅ Spec Γ(W, ⊤)`. -/
-theorem finite_appTop_of_isProper_of_isAffine {T W : Scheme.{u}} (g : T ⟶ W) [IsProper g]
-    [IsAffine W] [IsLocallyNoetherian W] : g.appTop.hom.Finite := by
+theorem finite_appTop_of_isProper_of_isAffine {T W : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ W) [AlgebraicGeometry.IsProper g]
+    [AlgebraicGeometry.IsAffine W] [AlgebraicGeometry.IsLocallyNoetherian W] : g.appTop.hom.Finite := by
   have : IsNoetherianRing Γ(W, ⊤) :=
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top W⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top W⟩
   have h := finiteGlobalSectionsOfProper Γ(W, ⊤) inferInstance (g ≫ W.isoSpec.hom) inferInstance
-  rw [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] at h
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp] at h
   exact RingHom.Finite.of_comp_finite h
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Finiteness of a module through a finite ring map, at independent universes of the two rings:
 a finite module over `S` is finite over `R` along a finite `R →+* S`. -/
@@ -92,7 +95,7 @@ theorem moduleFinite_of_moduleFinite_restrictScalars {R : Type*} {S : Type*} [Ri
   have : Module.Finite R M := h
   exact Module.Finite.of_restrictScalars_finite R S M
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The cohomology of a coherent module on a scheme proper over an affine Noetherian scheme is
 finite over the functions on the base**, on the small étale site: for `g : Z ⟶ W` with proper
@@ -100,7 +103,7 @@ morphism of schemes, `W` affine and locally Noetherian, and `M` coherent on `h_Z
 `H^n(h_Z, M)` is a finite `Γ(h_W, 𝒪)`-module along the ring map of `h_g`. -/
 theorem hasFiniteGlobalCohomologyOver_schemeSpaceMap_of_isProper {Z W : BigFppfOver B S hS}
     (g : Z ⟶ W) [_root_.AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B S hS).map g)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
     [_root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W)]
     (M : Modules.{u, u} B S hS (schemeSpace Z).obj (schemeSpace Z).property)
     (hM : IsCoherent B S hS (yoneda.obj Z) (isAlgebraicSpace_yoneda B S hS Z) M) :
@@ -110,7 +113,7 @@ theorem hasFiniteGlobalCohomologyOver_schemeSpaceMap_of_isProper {Z W : BigFppfO
   have := hasInjectiveResolutions_representedModules B S hS Z
   set V := (selfOpensFunctor B S hS Z).obj ⊤
   have hV : IsTerminal V := isTerminalSelfOpensFunctorTop B S hS Z
-  set N := ((SheafOfModules.evaluation.{u} (representedStructureRingSheaf B S hS Z)
+  set N := ((_root_.SheafOfModules.evaluation.{u} (representedStructureRingSheaf B S hS Z)
     (op V)).rightDerived n).obj M
   -- `N` is finite over the ring of the chart
   have h1 := @moduleFinite_rightDerived_evaluation_selfOpensTop B S hS Z _
@@ -146,7 +149,7 @@ theorem hasFiniteGlobalCohomologyOver_schemeSpaceMap_of_isProper {Z W : BigFppfO
   set ψ := (globalSectionEval (ringSheaf (smallEtaleRingedSite B S hS (schemeSpace Z).obj
       (schemeSpace Z).property).O) (op V)).comp
     (globalSectionsRingHomSite B S hS (schemeSpaceMap g))
-  have hψ : ψ = ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op).hom).comp
+  have hψ : ψ = ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op).hom).comp
       (globalSectionsChartRingEquiv B S hS (schemeSpace W)
         (isTerminalIdEtaleChart B S hS W)).toRingHom := by
     ext a
@@ -157,7 +160,7 @@ theorem hasFiniteGlobalCohomologyOver_schemeSpaceMap_of_isProper {Z W : BigFppfO
       (globalSectionsChartRingEquiv B S hS (schemeSpace W)
         (isTerminalIdEtaleChart B S hS W)).surjective)
     exact @finite_appTop_of_isProper_of_isAffine _ _ ((BigFppfOver.toScheme B S hS).map d.g) hdprop
-      (inferInstanceAs (IsAffine ((BigFppfOver.toScheme B S hS).obj W)))
+      (inferInstanceAs (AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)))
       (inferInstanceAs (_root_.AlgebraicGeometry.IsLocallyNoetherian
         ((BigFppfOver.toScheme B S hS).obj W)))
   have h3 := @moduleFinite_restrictScalars_of_finite_ringHom _ _ _ _ ψ hψfin N h2
@@ -169,7 +172,7 @@ theorem hasFiniteGlobalCohomologyOver_schemeSpaceMap_of_isProper {Z W : BigFppfO
       (ringSheaf (smallEtaleRingedSite B S hS (schemeSpace W).obj (schemeSpace W).property).O).obj)
     (M := (ModuleCat.restrictScalars ψ).obj N)
     (N := (globalSectionsRestrictScalars B S hS (schemeSpaceMap g)).obj
-      (((SheafOfModules.evaluation
+      (((_root_.SheafOfModules.evaluation
           (ringSheaf (smallEtaleRingedSite B S hS (schemeSpace Z).obj (schemeSpace Z).property).O)
           (op V)).rightDerived n ⋙
         ModuleCat.restrictScalars (globalSectionEval
@@ -187,3 +190,4 @@ theorem hasFiniteGlobalCohomologyOver_schemeSpaceMap_of_isProper {Z W : BigFppfO
 end AlgebraicGeometry.Space
 
 end
+end Stacks

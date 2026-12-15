@@ -58,13 +58,13 @@ Everything is stated at the locally small model of the derived categories,
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe w u u₁ v₁ u₂ v₂
 
@@ -132,13 +132,13 @@ def affineDerivedSheafHomExactSupportTildeIso (A B : CommRingCat.{u}) (φ : A �
       (HasDerivedCategory.standard _) L) :
     (derivedSheafHomExactSupport (Spec.map φ)).obj ((tilde.functor A).mapDerivedCategory.obj L) ≅
       (tilde.functor B).mapDerivedCategory.obj ((Dualizing.derivedHom.{u, u, u} φ.hom).obj L) :=
-  haveI := isIso_affineDerivedSheafHomComparison_app_of_noetherian A B φ L hL
+  haveI := AlgebraicGeometry.isIso_affineDerivedSheafHomComparison_app_of_noetherian A B φ L hL
   (derivedSheafHomExactSupport (Spec.map φ)).mapIso
       ((Stacks.Injectives.mapDerivedCategoryGrothendieckModelsIso (ModuleCat.{u} A) (Spec A).Modules
         (tilde.functor A)).app L).symm ≪≫
     ((derivedSheafHomExactSupportModelIso (closedQuotient (Spec.map φ))).app _).symm ≪≫
     (Stacks.Injectives.grothendieckModelEquiv.{u} (Spec B).Modules).functor.mapIso
-      (asIso ((affineDerivedSheafHomComparison A B φ).app L)).symm ≪≫
+      (asIso ((AlgebraicGeometry.affineDerivedSheafHomComparison A B φ).app L)).symm ≪≫
     (Stacks.Injectives.mapDerivedCategoryGrothendieckModelsIso (ModuleCat.{u} B) (Spec B).Modules
         (tilde.functor B)).app _
 
@@ -174,9 +174,9 @@ def restrictInvPushforwardDerivedIso (h : a.hom ≫ i = i' ≫ b.hom) :
         (Scheme.Modules.pushforward i).mapDerivedCategory ≅
       (Scheme.Modules.pushforward i').mapDerivedCategory ⋙
         (Scheme.Modules.restrictFunctor b.inv).mapDerivedCategory :=
-  Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _) ≪≫
-    Functor.mapDerivedCategoryCongr (restrictInvPushforwardIso i i' a b h) ≪≫
-    (Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _)).symm
+  CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _) ≪≫
+    CategoryTheory.Functor.mapDerivedCategoryCongr (restrictInvPushforwardIso i i' a b h) ≪≫
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _)).symm
 
 /-- **`R ℰom(𝒪_Y, -)` transported along isomorphisms of schemes.** For closed immersions
 `i : Y ⟶ X` and `i' : Y' ⟶ X'` and isomorphisms `a : Y' ≅ Y`, `b : X' ≅ X` with
@@ -186,8 +186,8 @@ def derivedSheafHomExactSupportRestrictIsoOfIso (h : a.hom ≫ i = i' ≫ b.hom)
     derivedSheafHomExactSupport i ⋙ (Scheme.Modules.restrictFunctor a.hom).mapDerivedCategory ≅
       (Scheme.Modules.restrictFunctor b.hom).mapDerivedCategory ⋙
         derivedSheafHomExactSupport i' :=
-  let adja := Adjunction.mapDerivedCategory (restrictInvRestrictAdjunction a)
-  let adjb := Adjunction.mapDerivedCategory (restrictInvRestrictAdjunction b)
+  let adja := CategoryTheory.Adjunction.mapDerivedCategory (restrictInvRestrictAdjunction a)
+  let adjb := CategoryTheory.Adjunction.mapDerivedCategory (restrictInvRestrictAdjunction b)
   (adja.comp (derivedModulePushforwardSheafHomExactSupportAdjunction i)).rightAdjointUniq
     (((derivedModulePushforwardSheafHomExactSupportAdjunction i').comp adjb).ofNatIsoLeft
       (restrictInvPushforwardDerivedIso i i' a b h).symm)
@@ -246,16 +246,16 @@ theorem isDualizingModelOn_derivedSheafHomExactSupport (K : DerivedCategory X.Mo
       ((tilde.functor Γ(X, U) ⋙
         Scheme.Modules.restrictFunctor hU.isoSpec.hom).mapDerivedCategory.obj ω) ≅
       (tilde.functor Γ(X, U)).mapDerivedCategory.obj ω :=
-    (Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl ((tilde.functor Γ(X, U) ⋙
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl ((tilde.functor Γ(X, U) ⋙
         Scheme.Modules.restrictFunctor hU.isoSpec.hom) ⋙
           Scheme.Modules.restrictFunctor hU.isoSpec.inv)) ≪≫
-      Functor.mapDerivedCategoryCongr (Functor.associator _ _ _ ≪≫
-        Functor.isoWhiskerLeft _ hU.restrictIsoSpecCompIso ≪≫ Functor.rightUnitor _)).app ω
+      CategoryTheory.Functor.mapDerivedCategoryCongr (Functor.associator _ _ _ ≪≫
+        Functor.isoWhiskerLeft _ (AlgebraicGeometry.IsAffineOpen.restrictIsoSpecCompIso hU) ≪≫ Functor.rightUnitor _)).app ω
   let eUnit : (Scheme.Modules.restrictFunctor (hU.preimage i).isoSpec.inv).mapDerivedCategory ⋙
       (Scheme.Modules.restrictFunctor (hU.preimage i).isoSpec.hom).mapDerivedCategory ≅
       𝟭 (DerivedCategory (i ⁻¹ᵁ U).toScheme.Modules) :=
-    Functor.mapDerivedCategoryCompIsoOfCompIso (hU.preimage i).restrictIsoSpecInvCompIso ≪≫
-      Functor.mapDerivedCategoryId _
+    CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (AlgebraicGeometry.IsAffineOpen.restrictIsoSpecInvCompIso (hU.preimage i)) ≪≫
+      CategoryTheory.Functor.mapDerivedCategoryId _
   let E := ((Stacks.Injectives.mapDerivedCategoryTargetModelIso (i ⁻¹ᵁ U).toScheme.Modules
         (Scheme.Modules.restrictFunctor (i ⁻¹ᵁ U).ι)).app _) ≪≫
       (nonempty_restrict_derivedSheafHomExactSupport_iso i U K).some ≪≫
@@ -269,7 +269,7 @@ theorem isDualizingModelOn_derivedSheafHomExactSupport (K : DerivedCategory X.Mo
               eCancel) ≪≫
           affineDerivedSheafHomExactSupportTildeIso _ _ (i.app U) ω
             (Dualizing.isBoundedBelow_of_bounded.{u, u} ω hωd.bounded)) ≪≫
-      (Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _)).app _ ≪≫
+      (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _)).app _ ≪≫
       ((Stacks.Injectives.mapDerivedCategoryGrothendieckModelsIso (ModuleCat.{u} Γ(Y, i ⁻¹ᵁ U))
         (i ⁻¹ᵁ U).toScheme.Modules (tilde.functor Γ(Y, i ⁻¹ᵁ U) ⋙
           Scheme.Modules.restrictFunctor (hU.preimage i).isoSpec.hom)).app _).symm

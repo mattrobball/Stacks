@@ -91,13 +91,15 @@ factorizations are only given to exist.
 * [Stacks Project, Tag 0F8S](https://stacks.math.columbia.edu/tag/0F8S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u d
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 variable {S : ComplexAndDivisorSituation.{u, d}}
 
@@ -105,7 +107,7 @@ variable {S : ComplexAndDivisorSituation.{u, d}}
 the effective Cartier divisor is defined and `(Y, E, Lh^*M)` is a good triple.  This is
 condition (1) of Stacks tag 0GTY for the morphism it produces, and it is the hypothesis on a
 test morphism in condition (2). -/
-structure IsGoodOver (S : ComplexAndDivisorSituation.{u, d}) {Y : Scheme.{u}} (h : Y ⟶ S.X) :
+structure IsGoodOver (S : ComplexAndDivisorSituation.{u, d}) {Y : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ S.X) :
     Prop where
   /-- The pullback `h⁻¹D` of the divisor is defined. -/
   pullbackDefined : Stacks.Divisors.IsPullbackDefined h S.D
@@ -116,12 +118,12 @@ structure IsGoodOver (S : ComplexAndDivisorSituation.{u, d}) {Y : Scheme.{u}} (h
 `b : X' ⟶ X`: the triple pulled back along `b` is good, and every morphism to `X` that is good
 for the triple factors uniquely through `b`.  Tag 0GTY asserts that exactly one morphism to `X`
 has this property. -/
-structure IsGoodBlowup (S : ComplexAndDivisorSituation.{u, d}) {X' : Scheme.{u}}
+structure IsGoodBlowup (S : ComplexAndDivisorSituation.{u, d}) {X' : AlgebraicGeometry.Scheme.{u}}
     (b : X' ⟶ S.X) : Prop where
   /-- Condition (1): the triple pulled back along `b` is good. -/
   isGoodOver : S.IsGoodOver b
   /-- Condition (2): a morphism that is good for the triple factors uniquely through `b`. -/
-  existsUnique_lift : ∀ {Y : Scheme.{u}} (h : Y ⟶ S.X), S.IsGoodOver h →
+  existsUnique_lift : ∀ {Y : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ S.X), S.IsGoodOver h →
     ∃! k : Y ⟶ X', k ≫ b = h
 
 /-- **The existence assertion of Stacks tag 0GTY for a triple that is already good.**  If `𝟙 X`
@@ -134,7 +136,7 @@ theorem isGoodBlowup_id (h : S.IsGoodOver (𝟙 S.X)) : S.IsGoodBlowup (𝟙 S.X
 
 namespace IsGoodBlowup
 
-variable {X' : Scheme.{u}} {b : X' ⟶ S.X}
+variable {X' : AlgebraicGeometry.Scheme.{u}} {b : X' ⟶ S.X}
 
 /-- A self-map of `X'` over `X` is the identity: both it and the identity are factorizations of
 `b` through `b`, which are unique. -/
@@ -152,7 +154,7 @@ over `X` is determined by its underlying morphism, which (2) pins down. -/
 @[stacks 0GTY "the uniqueness assertion: any two morphisms to `X` with properties (1) and (2) \
 of the tag are identified by a unique isomorphism over `X`, which is what it means for the \
 morphism the tag describes to be unique"]
-theorem existsUnique_iso {X₁ X₂ : Scheme.{u}} {b₁ : X₁ ⟶ S.X} {b₂ : X₂ ⟶ S.X}
+theorem existsUnique_iso {X₁ X₂ : AlgebraicGeometry.Scheme.{u}} {b₁ : X₁ ⟶ S.X} {b₂ : X₂ ⟶ S.X}
     (h₁ : S.IsGoodBlowup b₁) (h₂ : S.IsGoodBlowup b₂) :
     ∃! e : X₁ ≅ X₂, e.hom ≫ b₂ = b₁ := by
   obtain ⟨k, hk, hkuniq⟩ := h₂.existsUnique_lift b₁ h₁.isGoodOver
@@ -182,7 +184,7 @@ abbrev GoodOver (S : ComplexAndDivisorSituation.{u, d}) : ObjectProperty (Over S
 
 namespace IsGoodBlowup
 
-variable {X' : Scheme.{u}} {b : X' ⟶ S.X}
+variable {X' : AlgebraicGeometry.Scheme.{u}} {b : X' ⟶ S.X}
 
 /-- A morphism with properties (1) and (2) of Stacks tag 0GTY is a terminal object of the
 category of morphisms to `X` that are good for the triple. -/
@@ -211,3 +213,4 @@ end IsGoodBlowup
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

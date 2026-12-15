@@ -57,15 +57,17 @@ equivalence of categories, so each comparison is an equivalence of ringed topoi.
 * [Stacks Project, Tag 01D3](https://stacks.math.columbia.edu/tag/01D3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **Stacks 04IF for the small étale ringed topoi of algebraic spaces.**  Let
@@ -84,16 +86,17 @@ lost — and the library's Stacks 04IF is applied to the conjugate, whose two ri
   `RingedSite.{u, u, u}` applies"]
 def localizedSmallModelMorphism
     (ψ : RingedToposHom (smallEtaleRingedTopos B S hS X) (smallEtaleRingedTopos B S hS Y))
-    (G : (GrothendieckTopology.smallModel.{u} (SmallEtale.topology B S hS Y.obj)
+    (G : (CategoryTheory.GrothendieckTopology.smallModel.{u} (SmallEtale.topology B S hS Y.obj)
       (structureSheaf B S hS Y.obj Y.property)).Topos) :
     RingedToposHom
-      ((GrothendieckTopology.smallModel.{u} (SmallEtale.topology B S hS X.obj)
+      ((CategoryTheory.GrothendieckTopology.smallModel.{u} (SmallEtale.topology B S hS X.obj)
           (structureSheaf B S hS X.obj X.property)).localizedRingedTopos
         ((RingedToposHom.smallModelTransport.{u} ψ).toToposHom.inverseImage.obj G))
-      ((GrothendieckTopology.smallModel.{u} (SmallEtale.topology B S hS Y.obj)
+      ((CategoryTheory.GrothendieckTopology.smallModel.{u} (SmallEtale.topology B S hS Y.obj)
         (structureSheaf B S hS Y.obj Y.property)).localizedRingedTopos G) :=
   RingedToposHom.localizedSmallModelTransport.{u} ψ G
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

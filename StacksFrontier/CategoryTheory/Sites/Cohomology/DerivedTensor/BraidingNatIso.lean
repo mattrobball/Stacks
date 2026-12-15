@@ -60,15 +60,15 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategorySheafTensor
-  _root_.SheafOfModules.symmetricCategorySheafTensor
-  _root_.SheafOfModules.monoidalPreadditiveSheafTensor
-  _root_.SheafOfModules.monoidalClosedSheafTensor
-  _root_.SheafOfModules.preservesColimit_tensorRight_sheafTensor
+attribute [local instance] Stacks.SheafOfModules.monoidalCategorySheafTensor
+  Stacks.SheafOfModules.symmetricCategorySheafTensor
+  Stacks.SheafOfModules.monoidalPreadditiveSheafTensor
+  Stacks.SheafOfModules.monoidalClosedSheafTensor
+  Stacks.SheafOfModules.preservesColimit_tensorRight_sheafTensor
 
 namespace Stacks.DerivedTensor.RingedSite
 
-variable (X : RingedSite.{u, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]

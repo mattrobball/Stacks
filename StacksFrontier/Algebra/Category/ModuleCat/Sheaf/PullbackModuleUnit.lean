@@ -48,7 +48,7 @@ variable {C : Type uu} [Category.{vv} C] {D : Type uu'} [Category.{vv'} D]
 
 /-- The sheaf of sets underlying a sheaf of rings read as a module over itself is the sheaf of
 sets underlying that sheaf of rings. -/
-theorem moduleSheaf_unit : moduleSheaf O (SheafOfModules.unit O) = ringSheaf O := rfl
+theorem moduleSheaf_unit : CategoryTheory.Sheaf.moduleSheaf O (SheafOfModules.unit O) = CategoryTheory.Sheaf.ringSheaf O := rfl
 
 omit [J.HasSheafCompose (forget RingCat)] [J.HasSheafCompose (forget AddCommGrpCat)] in
 /-- **The inverse image of the unit module is the unit module of the inverse-image sheaf of

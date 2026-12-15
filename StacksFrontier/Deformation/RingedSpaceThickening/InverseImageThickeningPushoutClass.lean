@@ -34,7 +34,8 @@ equally an element of `Ext¹_{g⁻¹𝒪_X}(𝖭𝖫_{g⁻¹𝒪_X/g⁻¹f⁻¹�
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules (ringedSpaceStructureMap)
 open Stacks.Sites.SqZeroPushout
@@ -86,7 +87,7 @@ def inverseImageIdealMap (c : F ⟶ (modulePushforward g).obj G) :
 image along `π` (an exact functor) followed by `c^♭ : g⁻¹ℱ ⟶ 𝒢`. -/
 def inverseImagePushoutExtMap (c : F ⟶ (modulePushforward g).obj G)
     (z : extOneNaiveCotangent f F) :=
-  (modulePullback (inverseImageProj g)).mapExtOne z ≫
+  (CategoryTheory.Functor.mapExtOne (modulePullback (inverseImageProj g)) z) ≫
     ((DerivedCategory.singleFunctor _ 0).map (inverseImageIdealMap c))⟦(1 : ℤ)⟧'
 
 section PushoutClass
@@ -401,15 +402,15 @@ theorem mapHomologicalComplex_homEquiv_symm_f
     {L : CochainComplex (SheafOfModules.{u} (structureSheafRing (inverseImageRingedSpace g))) ℤ}
     (ψ : K ⟶ ((modulePushforward (inverseImageProj g)).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj L) (n : ℤ) :
-    ((((modulePullbackPushforwardAdjunction (inverseImageProj g)).mapHomologicalComplex
-        (ComplexShape.up ℤ)).homEquiv _ _).symm ψ).f n =
+    ((((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction (inverseImageProj g))
+        (ComplexShape.up ℤ))).homEquiv _ _).symm ψ).f n =
       ((modulePullbackPushforwardAdjunction (inverseImageProj g)).homEquiv _ _).symm (ψ.f n) := by
-  simp [Adjunction.homEquiv_counit, Adjunction.mapHomologicalComplex]
+  simp [Adjunction.homEquiv_counit, CategoryTheory.Adjunction.mapHomologicalComplex]
 
 /-- The adjoint transpose `π^*𝖭𝖫(α) ⟶ 𝖭𝖫(α₁)` of `pushoutPresentationMap`. -/
 abbrev pushoutPresentationMapAdj :=
-  (((modulePullbackPushforwardAdjunction (inverseImageProj g)).mapHomologicalComplex
-    (ComplexShape.up ℤ)).homEquiv _ _).symm (pushoutPresentationMap P c)
+  (((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction (inverseImageProj g))
+    (ComplexShape.up ℤ))).homEquiv _ _).symm (pushoutPresentationMap P c)
 
 /-- `π^*` of the comparison map of the presentation by the sections of `𝒪_{X'}`, followed by
 `pullbackNaiveCotangentMap`, equals `pushoutPresentationMapAdj` followed by the comparison map
@@ -418,12 +419,12 @@ theorem pushoutPresentationMapAdj_comp :
     ((modulePullback (inverseImageProj g)).mapHomologicalComplex (ComplexShape.up ℤ)).map
         (sourcePresentationComparison P) ≫ pullbackNaiveCotangentMap (inverseImageProj g) f =
       pushoutPresentationMapAdj P c ≫ pushoutPresentationComparison P c :=
-  (((modulePullbackPushforwardAdjunction (inverseImageProj g)).mapHomologicalComplex
-      (ComplexShape.up ℤ)).homEquiv_naturality_left_symm _ _).symm.trans
-    ((congrArg (((modulePullbackPushforwardAdjunction (inverseImageProj g)).mapHomologicalComplex
-      (ComplexShape.up ℤ)).homEquiv _ _).symm (pushoutPresentationComparison_comp P c)).trans
-      (((modulePullbackPushforwardAdjunction (inverseImageProj g)).mapHomologicalComplex
-        (ComplexShape.up ℤ)).homEquiv_naturality_right_symm _ _))
+  (((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction (inverseImageProj g))
+      (ComplexShape.up ℤ))).homEquiv_naturality_left_symm _ _).symm.trans
+    ((congrArg (((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction (inverseImageProj g))
+      (ComplexShape.up ℤ))).homEquiv _ _).symm (pushoutPresentationComparison_comp P c)).trans
+      (((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction (inverseImageProj g))
+        (ComplexShape.up ℤ))).homEquiv_naturality_right_symm _ _))
 
 /-- **The degree `-1` condition**: `π^*` of the conormal homomorphism of `𝒪_{X'}` followed by
 `c^♭` is the degree `-1` part of `π^*𝖭𝖫(α) ⟶ 𝖭𝖫(α₁)` followed by the conormal homomorphism of
@@ -452,7 +453,7 @@ theorem pushoutConormal_adj_comp :
       (inverseImageProj g)).homEquiv _ _).apply_symm_apply _))).symm
   refine (Category.assoc _ _ _).trans ?_
   refine Eq.trans ?_ (congrArg (· ≫ _) (pushoutPresentationMap_f_negOne P c)).symm
-  exact (Functor.eqToHom_comp_comp_map_eqToHom_comp_map _ _ _ _ _ _ _
+  exact (CategoryTheory.Functor.eqToHom_comp_comp_map_eqToHom_comp_map _ _ _ _ _ _ _
     (pushoutConormalMap_comp P c)).symm
 
 /-- **The class of `𝒪'₁` is the image of `ξ`.** The class of the pushout `𝒪'₁` of `g⁻¹𝒪_{X'}`
@@ -463,7 +464,7 @@ theorem extClass_inverseImagePushout (P : SquareZeroAlgebraExtension f F)
     DerivedCategory.Q.map (pullbackNaiveCotangentMap (inverseImageProj g) f) ≫
         (inverseImagePushout G P c).extClass =
       inverseImagePushoutExtMap c P.extClass :=
-  Functor.Q_map_comp_conormalExtClass_eq_mapExtOne_comp (modulePullback (inverseImageProj g)) _ _
+  CategoryTheory.Functor.Q_map_comp_conormalExtClass_eq_mapExtOne_comp (modulePullback (inverseImageProj g)) _ _
     (sourcePresentationComparison P) (pushoutPresentationComparison P c)
     ((DerivedCategory.isIso_Q_map_iff_quasiIso _ _).2
       (Stacks.SheafOfModules.quasiIso_naiveCotangentComplexComparison _ _ _ _ _))
@@ -485,3 +486,4 @@ theorem extClass_inverseImagePushout (P : SquareZeroAlgebraExtension f F)
 end PushoutClass
 
 end AlgebraicGeometry.RingedSpaceThickening
+end Stacks

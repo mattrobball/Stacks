@@ -21,6 +21,7 @@ of the tower defining the complex `L` of Stacks 08JR (B)). For a cartesian squar
 * `AlgebraicGeometry.Space.towerStageBaseChangeExt`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -32,11 +33,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -44,7 +46,7 @@ attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preserves
 
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y X' Y' : AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'} {g' : X' ⟶ X}
 
 /-- **`Ext` into a single module does not see the derived pullback of a morphism which is an
@@ -76,7 +78,7 @@ def towerStageBaseChangeExt (sq : IsPullback g' f' f g)
     (P : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
     (hP : RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.obj X.property) P)
     (G : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ)
-    (hGb : ∃ b : ℤ, ∀ i, b < i → IsZero (G.X i)) (hq : ∀ n, (G.X n).IsQuasicoherentOnSite)
+    (hGb : ∃ b : ℤ, ∀ i, b < i → IsZero (G.X i)) (hq : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (G.X n)))
     (hfl : ∀ n, IsFlatOver B S hS X.property f.hom (G.X n))
     (hK : RingedSite.IsPerfect (smallEtaleRingedSite B S hS Y.obj Y.property)
       ((smallEtaleDerivedModulePushforward B S hS f).obj
@@ -88,7 +90,7 @@ def towerStageBaseChangeExt (sq : IsPullback g' f' f g)
     (eL : Ln ≅ smallEtaleDerivedDual B S hS Y ((smallEtaleDerivedModulePushforward B S hS f).obj
         (((smallEtaleDerivedTensor B S hS X).obj (smallEtaleDerivedDual B S hS X P)).obj
           (DerivedCategory.Q.obj G))))
-    (F' : Modules.{u, u} B S hS Y'.obj Y'.property) (hF' : F'.IsQuasicoherentOnSite) (i : ℤ)
+    (F' : Modules.{u, u} B S hS Y'.obj Y'.property) (hF' : (SheafOfModules.IsQuasicoherentOnSite F')) (i : ℤ)
     (hi : i + s + 2 ≤ 0) :
     (asModulesObj Y' ((smallEtaleDerivedModulePullback B S hS g).obj L) ⟶
         ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS Y'.obj Y'.property) 0).obj F')⟦i⟧) ≃+
@@ -121,7 +123,7 @@ theorem towerStageBaseChangeExt_naturality (sq : IsPullback g' f' f g)
     (P : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
     (hP : RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.obj X.property) P)
     (G : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ)
-    (hGb : ∃ b : ℤ, ∀ i, b < i → IsZero (G.X i)) (hq : ∀ n, (G.X n).IsQuasicoherentOnSite)
+    (hGb : ∃ b : ℤ, ∀ i, b < i → IsZero (G.X i)) (hq : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (G.X n)))
     (hfl : ∀ n, IsFlatOver B S hS X.property f.hom (G.X n))
     (hK : RingedSite.IsPerfect (smallEtaleRingedSite B S hS Y.obj Y.property)
       ((smallEtaleDerivedModulePushforward B S hS f).obj
@@ -133,8 +135,8 @@ theorem towerStageBaseChangeExt_naturality (sq : IsPullback g' f' f g)
     (eL : Ln ≅ smallEtaleDerivedDual B S hS Y ((smallEtaleDerivedModulePushforward B S hS f).obj
         (((smallEtaleDerivedTensor B S hS X).obj (smallEtaleDerivedDual B S hS X P)).obj
           (DerivedCategory.Q.obj G))))
-    {F' F'' : Modules.{u, u} B S hS Y'.obj Y'.property} (hF' : F'.IsQuasicoherentOnSite)
-    (hF'' : F''.IsQuasicoherentOnSite) (q : F' ⟶ F'') (i : ℤ) (hi : i + s + 2 ≤ 0)
+    {F' F'' : Modules.{u, u} B S hS Y'.obj Y'.property} (hF' : (SheafOfModules.IsQuasicoherentOnSite F'))
+    (hF'' : (SheafOfModules.IsQuasicoherentOnSite F'')) (q : F' ⟶ F'') (i : ℤ) (hi : i + s + 2 ≤ 0)
     (e : asModulesObj Y' ((smallEtaleDerivedModulePullback B S hS g).obj L) ⟶
         ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS Y'.obj Y'.property) 0).obj F')⟦i⟧) :
     towerStageBaseChangeExt sq hfqc hfqs P hP G hGb hq hfl hK Ln L ι s hι eL F'' hF'' i hi
@@ -186,3 +188,4 @@ theorem towerStageBaseChangeExt_naturality (sq : IsPullback g' f' f g)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

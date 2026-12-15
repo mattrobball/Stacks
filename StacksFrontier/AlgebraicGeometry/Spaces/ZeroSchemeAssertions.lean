@@ -144,8 +144,8 @@ sections, then so is `N`: on each member of a covering sieve witnessing it for `
 restriction of `p` to the slice site is again an epimorphism, and the images of the generating
 sections generate with the same index type. -/
 theorem isLocallyGeneratedByOnSite_of_epi {M N : _root_.SheafOfModules.{w} R} (p : M ⟶ N)
-    (hp : Epi p) (r : ℕ) (hM : _root_.SheafOfModules.IsLocallyGeneratedByOnSite M r) :
-    _root_.SheafOfModules.IsLocallyGeneratedByOnSite N r := by
+    (hp : Epi p) (r : ℕ) (hM : IsLocallyGeneratedByOnSite M r) :
+    IsLocallyGeneratedByOnSite N r := by
   intro U
   obtain ⟨T, hT⟩ := hM U
   refine ⟨T, fun V f hf => ?_⟩
@@ -162,7 +162,7 @@ namespace AlgebraicGeometry.Space
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Part (1): the zero scheme is the greatest closed subspace killing the section -/
 
@@ -176,18 +176,18 @@ only to see that the zero scheme is itself a member of the ordered set; the uppe
 `AlgebraicGeometry.Space.le_zeroSchemeSubfunctor` is unconditional. -/
 @[stacks 0846 "part (1): maximality, with vanishing on a closed subspace read chartwise and \
 with the realization of the evaluation ideal by a closed subspace assumed"]
-theorem isGreatest_zeroScheme_of_exists_definingIdealAt_eq (X : AlgebraicSpaces B S hS)
-    (L : Modules.{u, u} B S hS X.obj X.property) (s : L.sections)
-    (hZ : ∃ Z : ClosedSubspaces B S hS X.obj, ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
-      definingIdealAt B S hS X Z (op U) = sectionEvaluationIdealAt B S hS X L s U) :
-    IsGreatest {W : ClosedSubspaces B S hS X.obj |
-      ∀ U : SmallEtale B S hS X.obj,
-        IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
-        sectionEvaluationIdealAt B S hS X L s U ≤ definingIdealAt B S hS X W (op U)}
-      (zeroScheme B S hS X L s) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isGreatest_zeroScheme_of_exists_definingIdealAt_eq (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (L : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (s : L.sections)
+    (hZ : ∃ Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj, ∀ U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj,
+      IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+      Stacks.AlgebraicGeometry.Space.definingIdealAt B S hS X Z (op U) = Stacks.AlgebraicGeometry.Space.sectionEvaluationIdealAt B S hS X L s U) :
+    IsGreatest {W : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj |
+      ∀ U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj,
+        IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+        Stacks.AlgebraicGeometry.Space.sectionEvaluationIdealAt B S hS X L s U ≤ Stacks.AlgebraicGeometry.Space.definingIdealAt B S hS X W (op U)}
+      (Stacks.AlgebraicGeometry.Space.zeroScheme B S hS X L s) := by
   obtain ⟨Z, h⟩ := hZ
-  exact zeroScheme_isGreatest B S hS X L s Z h
+  exact Stacks.AlgebraicGeometry.Space.zeroScheme_isGreatest B S hS X L s Z h
 
 /-! ### Part (2): factoring through the zero scheme -/
 
@@ -202,24 +202,24 @@ to vanishing; the converse
 unconditional. -/
 @[stacks 0846 "part (2): factorization, with vanishing of the pulled-back section read \
 chartwise and with the realization of the evaluation ideal by a closed subspace assumed"]
-theorem exists_comp_eq_zeroScheme_iff_of_exists_definingIdealAt_eq
-    (X Y : AlgebraicSpaces B S hS)
-    (L : Modules.{u, u} B S hS X.obj X.property) (s : L.sections)
-    (hZ : ∃ Z : ClosedSubspaces B S hS X.obj, ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
-      definingIdealAt B S hS X Z (op U) = sectionEvaluationIdealAt B S hS X L s U)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_comp_eq_zeroScheme_iff_of_exists_definingIdealAt_eq
+    (X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (L : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (s : L.sections)
+    (hZ : ∃ Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj, ∀ U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj,
+      IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+      Stacks.AlgebraicGeometry.Space.definingIdealAt B S hS X Z (op U) = Stacks.AlgebraicGeometry.Space.sectionEvaluationIdealAt B S hS X L s U)
     (f : Y ⟶ X) :
-    (∃ g : Y ⟶ (⟨(zeroScheme B S hS X L s).val.toFunctor,
-        (zeroScheme B S hS X L s).property.1⟩ : AlgebraicSpaces B S hS),
-      g ≫ ObjectProperty.homMk (zeroScheme B S hS X L s).val.ι = f) ↔
-      ∀ U : SmallEtale B S hS X.obj,
-        IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
-        ∀ (a : BigFppfOver B S hS) (k : a ⟶ U.obj.left) (y : yoneda.obj a ⟶ Y.obj),
+    (∃ g : Y ⟶ (⟨(Stacks.AlgebraicGeometry.Space.zeroScheme B S hS X L s).val.toFunctor,
+        (Stacks.AlgebraicGeometry.Space.zeroScheme B S hS X L s).property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS),
+      g ≫ ObjectProperty.homMk (Stacks.AlgebraicGeometry.Space.zeroScheme B S hS X L s).val.ι = f) ↔
+      ∀ U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj,
+        IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U.obj.left) →
+        ∀ (a : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (k : a ⟶ U.obj.left) (y : yoneda.obj a ⟶ Y.obj),
           yoneda.map k ≫ U.obj.hom = y ≫ f.hom →
-            sectionEvaluationIdealAt B S hS X L s U ≤
-              RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom := by
+            Stacks.AlgebraicGeometry.Space.sectionEvaluationIdealAt B S hS X L s U ≤
+              RingHom.ker (Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map k).op).hom := by
   obtain ⟨Z, h⟩ := hZ
-  exact exists_comp_eq_zeroScheme_iff B S hS X Y L s Z h f
+  exact Stacks.AlgebraicGeometry.Space.exists_comp_eq_zeroScheme_iff B S hS X Y L s Z h f
 
 /-! ### Part (3): the zero scheme is locally principal -/
 
@@ -236,19 +236,19 @@ clause of Stacks 0B8M. -/
 @[stacks 0846 "part (3): locally principal, assuming an epimorphism onto the ideal sheaf from \
 the inverse tensor power of the invertible module and local generation of that power by one \
 section"]
-theorem isLocallyPrincipal_zeroScheme_of_epi_inverseTensorPower (X : AlgebraicSpaces B S hS)
-    (L : Modules.{u, u} B S hS X.obj X.property)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS X)
-      (structureRingSheaf B S hS X).property L]
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallyPrincipal_zeroScheme_of_epi_inverseTensorPower (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (L : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible (Stacks.AlgebraicGeometry.Space.structureCommRings B S hS X)
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).property L]
     (s : L.sections)
-    (hfree : _root_.SheafOfModules.IsLocallyGeneratedByOnSite.{u + 1, u, u}
-      (Stacks.SheafOfModules.Invertible.tensorPower (structureCommRings B S hS X)
-        (structureRingSheaf B S hS X).property L (-1)) 1)
-    (p : Stacks.SheafOfModules.Invertible.tensorPower (structureCommRings B S hS X)
-        (structureRingSheaf B S hS X).property L (-1) ⟶
-      idealSheafOfModules B S hS X (zeroScheme B S hS X L s))
+    (hfree : Stacks.SheafOfModules.IsLocallyGeneratedByOnSite.{u + 1, u, u}
+      (Stacks.SheafOfModules.Invertible.tensorPower (Stacks.AlgebraicGeometry.Space.structureCommRings B S hS X)
+        (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).property L (-1)) 1)
+    (p : Stacks.SheafOfModules.Invertible.tensorPower (Stacks.AlgebraicGeometry.Space.structureCommRings B S hS X)
+        (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).property L (-1) ⟶
+      Stacks.AlgebraicGeometry.Space.idealSheafOfModules B S hS X (Stacks.AlgebraicGeometry.Space.zeroScheme B S hS X L s))
     (hp : Epi p) :
-    IsLocallyPrincipal B S hS X (zeroScheme B S hS X L s) :=
+    Stacks.AlgebraicGeometry.Space.IsLocallyPrincipal B S hS X (Stacks.AlgebraicGeometry.Space.zeroScheme B S hS X L s) :=
   Stacks.SheafOfModules.isLocallyGeneratedByOnSite_of_epi p hp 1 hfree
 
 /-! ### Part (4): the zero scheme read chartwise, and regularity of the section -/
@@ -261,25 +261,25 @@ The hypothesis is the one of parts (1) and (2): some closed subspace of `X` has 
 ideal of the section as its defining ideal on the affine étale charts. -/
 @[stacks 0846 "part (4) read chartwise: the zero scheme is cut out on an affine chart by one \
 regular function, with the realization of the evaluation ideal by a closed subspace assumed"]
-theorem definingIdealAt_zeroScheme_eq_span_generator (X : AlgebraicSpaces B S hS)
-    (L : Modules.{u, u} B S hS X.obj X.property) (s : L.sections)
-    (hZ : ∃ Z : ClosedSubspaces B S hS X.obj, ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
-      definingIdealAt B S hS X Z (op U) = sectionEvaluationIdealAt B S hS X L s U)
-    (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj)
+theorem _root_.Stacks.AlgebraicGeometry.Space.definingIdealAt_zeroScheme_eq_span_generator (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (L : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (s : L.sections)
+    (hZ : ∃ Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj, ∀ U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj,
+      IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+      Stacks.AlgebraicGeometry.Space.definingIdealAt B S hS X Z (op U) = Stacks.AlgebraicGeometry.Space.sectionEvaluationIdealAt B S hS X L s U)
+    (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (hU : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toSchemes B S hS X.obj).obj U).obj)
     (t : ToType (L.val.obj (op U)))
     (l₀ : Module.Dual
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS X.obj X.property).O).obj.obj
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O).obj.obj
         (op U))
       (L.val.obj (op U)))
     (hb : ∀ x, l₀ x • t = x) :
-    definingIdealAt B S hS X (zeroScheme B S hS X L s) (op U) =
+    Stacks.AlgebraicGeometry.Space.definingIdealAt B S hS X (Stacks.AlgebraicGeometry.Space.zeroScheme B S hS X L s) (op U) =
       Ideal.span {l₀ (s.eval (op U))} := by
   obtain ⟨Z, h⟩ := hZ
-  rw [definingIdealAt_zeroScheme_eq B S hS X L s Z h U hU]
-  exact sectionEvaluationIdealAt_eq_span_singleton B S hS X L s U t l₀ hb
+  rw [Stacks.AlgebraicGeometry.Space.definingIdealAt_zeroScheme_eq B S hS X L s Z h U hU]
+  exact Stacks.AlgebraicGeometry.Space.sectionEvaluationIdealAt_eq_span_singleton B S hS X L s U t l₀ hb
 
 end AlgebraicGeometry.Space
 

@@ -54,18 +54,20 @@ smallness hypothesis.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.LimitNoetherianSituation
+open scoped _root_.AlgebraicGeometry
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
   {D : LimitNoetherianSituation.{v, u} I}
 
 namespace GoodDiagram
 
-variable {X : Scheme.{u}} {pX : X ⟶ D.limitScheme} [QuasiCompact pX]
+variable {X : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} [AlgebraicGeometry.QuasiCompact pX]
 
 /-- The index of the stage replacement of `G` at `j` is the stage `j` itself. -/
 @[simp]
@@ -100,8 +102,8 @@ end GoodDiagram
 
 namespace MorphismAt
 
-variable {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
-  [QuasiCompact pX] [QuasiCompact pY] {f : X ⟶ Y}
+variable {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+  [AlgebraicGeometry.QuasiCompact pX] [AlgebraicGeometry.QuasiCompact pY] {f : X ⟶ Y}
   {GX : GoodDiagram D pX} {GY : GoodDiagram D pY} {i₀ : I} {hX : GX.index ≤ i₀}
   {hY : GY.index ≤ i₀}
 
@@ -142,3 +144,4 @@ lemma stageModelOver_toBase (F : MorphismAt D f GX GY i₀ hX hY) (j : Over (op 
 end MorphismAt
 
 end AlgebraicGeometry.LimitNoetherianSituation
+end Stacks

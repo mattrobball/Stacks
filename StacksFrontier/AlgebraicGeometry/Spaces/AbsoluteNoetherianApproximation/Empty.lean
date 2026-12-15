@@ -46,27 +46,29 @@ underlying scheme is empty, and so does every section of its view over `Spec ℤ
 * [Stacks Project, Tag 07S4](https://stacks.math.columbia.edu/tag/07S4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
-local instance hasPullbacks_presheaf_Empty {B : BigFppfSite.{u}} {S : Scheme.{u}}
+local instance hasPullbacks_presheaf_Empty {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} : HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_Empty {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : X ⟶ Z) (g : Y ⟶ Z) : HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A section of a presheaf with no points lives over an object of the site whose underlying
@@ -78,11 +80,11 @@ theorem isEmpty_of_isEmpty_points (h : IsEmpty (points B S hS F)) {A : BigFppfOv
 
 /-- If every section of `F` lives over an empty scheme, so does every section of its view over
 `Spec ℤ`. -/
-theorem isEmpty_of_viewOverIntegers {hZ : B.Contains (⊤_ Scheme.{u})}
+theorem isEmpty_of_viewOverIntegers {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
     (h : ∀ A : BigFppfOver B S hS, F.obj (op A) →
       IsEmpty ((BigFppfOver.toScheme B S hS).obj A))
-    {W : BigFppfOver B (⊤_ Scheme.{u}) hZ} (x : (viewOverIntegers B S hS hZ F).obj (op W)) :
-    IsEmpty ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj W) :=
+    {W : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} (x : (viewOverIntegers B S hS hZ F).obj (op W)) :
+    IsEmpty ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj W) :=
   h (Over.mk x.val.1) x.val.2
 
 /-- An algebraic space all of whose sections live over empty schemes is quasi-compact. -/
@@ -95,7 +97,7 @@ theorem isQuasiCompactSpace_of_forall_isEmpty (hF : IsAlgebraicSpace B S hS F)
   exact ⟨U, a, inferInstance, hs, isEtale_of_presheaf_etale B S hS he⟩
 
 /-- An algebraic space all of whose sections live over empty schemes is quasi-separated. -/
-theorem isAbsolutelyQuasiSeparated_of_forall_isEmpty (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isAbsolutelyQuasiSeparated_of_forall_isEmpty (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hF : IsAlgebraicSpace B S hS F)
     (h : ∀ A : BigFppfOver B S hS, F.obj (op A) →
       IsEmpty ((BigFppfOver.toScheme B S hS).obj A)) :
@@ -103,7 +105,7 @@ theorem isAbsolutelyQuasiSeparated_of_forall_isEmpty (hZ : B.Contains (⊤_ Sche
   obtain ⟨U, q, hs, he⟩ := hF.exists_atlas
   have := h U (yonedaEquiv q)
   have hqc : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@QuasiCompact.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) q := by
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) q := by
     refine ⟨hs.1, fun a b g fst snd _ => ?_⟩
     have := h b (yonedaEquiv (fst ≫ q))
     exact ⟨fun _ _ _ => (Set.toFinite _).isCompact⟩
@@ -114,19 +116,19 @@ theorem isAbsolutelyQuasiSeparated_of_forall_isEmpty (hZ : B.Contains (⊤_ Sche
 
 /-- An algebraic space all of whose sections live over empty schemes is of finite type over
 `Spec ℤ`. -/
-theorem isFiniteType_viewOverIntegers_of_forall_isEmpty (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isFiniteType_viewOverIntegers_of_forall_isEmpty (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hF : IsAlgebraicSpace B S hS F)
     (h : ∀ A : BigFppfOver B S hS, F.obj (op A) →
       IsEmpty ((BigFppfOver.toScheme B S hS).obj A)) :
-    IsFiniteType B (⊤_ Scheme.{u}) hZ (terminal.from (viewOverIntegers B S hS hZ F)) := by
+    IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (terminal.from (viewOverIntegers B S hS hZ F)) := by
   refine ⟨fun U V a b k _ _ _ => ?_, fun Z hZalg _ g => ?_⟩
   · have := isEmpty_of_viewOverIntegers h (yonedaEquiv a)
-    change LocallyOfFiniteType ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map k)
+    change AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map k)
     infer_instance
-  · have hview : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ F) :=
+  · have hview : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ F) :=
       isAlgebraicSpace_relocalize B (B.obj hS) (B.obj hZ) ⟨terminal.from S⟩ F hF
-    have hterm : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ
-        (⊤_ ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) :=
+    have hterm : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+        (⊤_ ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) :=
       isAlgebraicSpace_of_iso B _ hZ
         (((Over.mkIdTerminal (X := B.obj hZ)).isTerminalObj yoneda _).uniqueUpToIso
           terminalIsTerminal)
@@ -138,19 +140,20 @@ theorem isFiniteType_viewOverIntegers_of_forall_isEmpty (hZ : B.Contains (⊤_ S
 /-- An algebraic space over `Spec ℤ` with no points has a Noetherian approximation satisfying
 the convention of Section 70.2: the constant system over the one-element directed set. -/
 theorem hasConventionalNoetherianApproximation_of_isEmpty_points
-    {hZ : B.Contains (⊤_ Scheme.{u})} {F : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-    (hF : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ F)
-    (h : IsEmpty (points B (⊤_ Scheme.{u}) hZ F)) :
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {F : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (hF : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ F)
+    (h : IsEmpty (points B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ F)) :
     HasConventionalNoetherianApproximation B hZ F := by
-  have h' := fun (A : BigFppfOver B (⊤_ Scheme.{u}) hZ) (s : F.obj (op A)) =>
+  have h' := fun (A : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (s : F.obj (op A)) =>
     isEmpty_of_isEmpty_points h s
   exact ⟨NoetherianApproximation.const hF
     (isAbsolutelyQuasiSeparated_of_forall_isEmpty hZ hF h')
     (isFiniteType_viewOverIntegers_of_forall_isEmpty hZ hF h'),
-    IsSiteSmall.siteContainsBaseChangeLimits B (⊤_ Scheme.{u}) hZ
+    IsSiteSmall.siteContainsBaseChangeLimits B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       ((Functor.const PUnit.{u + 1}ᵒᵖ).obj F)
       (IsSiteSmall.of_mono fun _ _ _ => show Mono (𝟙 F) from inferInstance)⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

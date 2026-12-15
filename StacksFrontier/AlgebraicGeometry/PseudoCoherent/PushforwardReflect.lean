@@ -81,13 +81,15 @@ needs the isomorphism itself, to transport finite generation.
 * [Stacks Project, Lemma 6.26.1 (Tag 0096)](https://stacks.math.columbia.edu/tag/0096)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace StrictlyPerfect
 
 universe d u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 /-! ### Zero objects and their sections -/
 
@@ -95,7 +97,7 @@ namespace AlgebraicGeometry.RingedSpace
 zero morphism, and the identity acts on sections as the identity.
 
 This is the converse of `AlgebraicGeometry.RingedSpace.isZero_of_subsingleton_sections`. -/
-public theorem subsingleton_sections_of_isZero {Y : RingedSpace.{u, u}} {M : OXMod.{u, u} Y}
+public theorem subsingleton_sections_of_isZero {Y : AlgebraicGeometry.RingedSpace.{u, u}} {M : OXMod.{u, u} Y}
     (h : IsZero M) (W : (Opens Y.carrier)ᵒᵖ) : Subsingleton (M.val.obj W) := by
   rw [IsZero.iff_id_eq_zero] at h
   have hv : (0 : M ⟶ M).val = 0 := rfl
@@ -105,7 +107,7 @@ public theorem subsingleton_sections_of_isZero {Y : RingedSpace.{u, u}} {M : OXM
     simpa using h'
   exact ⟨fun a b => (key a).trans (key b).symm⟩
 
-variable {Z X : RingedSpace.{u, u}} (i : Z ⟶ X)
+variable {Z X : AlgebraicGeometry.RingedSpace.{u, u}} (i : Z ⟶ X)
 
 /-! ### `i_*` reflects zero objects and epimorphisms -/
 
@@ -306,3 +308,4 @@ end Derived
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

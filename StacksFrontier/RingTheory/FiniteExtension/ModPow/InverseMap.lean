@@ -16,6 +16,7 @@ it chooses `c ∈ N` with `c = g^t x`, an element `a' ∈ A'` lifting `φ'⁻¹(
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 /-- If `mk a' ∈ M̄` and `t ≤ n`, there is `a : A` with `algebraMap a' = f^t · a`. -/
@@ -523,3 +524,4 @@ noncomputable def bSubalg_psiHom
     map_add' := by
       refine Quotient.ind₂ (fun x₁ x₂ => ?_)
       exact bSubalg_psiFun_add A' A f t n B' g φ' hinj hnzd ht0 ht hn2t hg hφ' x₁ x₂ }
+end Stacks

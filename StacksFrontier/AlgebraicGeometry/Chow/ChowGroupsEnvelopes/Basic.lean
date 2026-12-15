@@ -34,29 +34,32 @@ completely decomposed predicate `AlgebraicGeometry.IsCompletelyDecomposed`.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An **envelope** is a proper, completely decomposed morphism of schemes. -/
 @[stacks 0GU5]
-abbrev IsEnvelope {X Y : Scheme.{u}} (f : Y ⟶ X) : Prop :=
-  IsProper f ∧ IsCompletelyDecomposed f
+abbrev IsEnvelope {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) : Prop :=
+  AlgebraicGeometry.IsProper f ∧ IsCompletelyDecomposed f
 
 /-- A morphism is an envelope exactly when it is proper and completely decomposed. -/
-theorem isEnvelope_iff {X Y : Scheme.{u}} (f : Y ⟶ X) :
-    IsEnvelope f ↔ IsProper f ∧ IsCompletelyDecomposed f := Iff.rfl
+theorem isEnvelope_iff {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) :
+    IsEnvelope f ↔ AlgebraicGeometry.IsProper f ∧ IsCompletelyDecomposed f := Iff.rfl
 
 /-- An envelope is proper. -/
-theorem IsEnvelope.isProper {X Y : Scheme.{u}} {f : Y ⟶ X} (hf : IsEnvelope f) :
-    IsProper f := hf.1
+theorem IsEnvelope.isProper {X Y : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} (hf : IsEnvelope f) :
+    AlgebraicGeometry.IsProper f := hf.1
 
 /-- An envelope is completely decomposed. -/
-theorem IsEnvelope.isCompletelyDecomposed {X Y : Scheme.{u}} {f : Y ⟶ X} (hf : IsEnvelope f) :
+theorem IsEnvelope.isCompletelyDecomposed {X Y : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} (hf : IsEnvelope f) :
     IsCompletelyDecomposed f := hf.2
 
 /-- A proper, completely decomposed morphism is an envelope. -/
-theorem isEnvelope_of {X Y : Scheme.{u}} (f : Y ⟶ X) (hproper : IsProper f)
+theorem isEnvelope_of {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (hproper : AlgebraicGeometry.IsProper f)
     (hcd : IsCompletelyDecomposed f) : IsEnvelope f := ⟨hproper, hcd⟩
 
 end AlgebraicGeometry
+end Stacks

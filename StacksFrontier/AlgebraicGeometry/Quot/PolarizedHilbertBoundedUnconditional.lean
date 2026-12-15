@@ -50,26 +50,26 @@ variable {X : Scheme.{u}}
 `φ : i_* 𝒪_Z ⟶ j_* 𝒪_W` of modules on `X` which is surjective on sections over an open `U`, the
 kernel of `i` on `U` is contained in the kernel of `j` on `U`. -/
 theorem ker_app_le_of_pushforwardUnit_hom {Z W : Scheme.{u}} (i : Z ⟶ X) (j : W ⟶ X)
-    (φ : (Scheme.Modules.pushforward i).obj (Scheme.unitModule Z) ⟶
-      (Scheme.Modules.pushforward j).obj (Scheme.unitModule W))
+    (φ : (Scheme.Modules.pushforward i).obj (AlgebraicGeometry.Scheme.unitModule Z) ⟶
+      (Scheme.Modules.pushforward j).obj (AlgebraicGeometry.Scheme.unitModule W))
     (U : X.Opens) (hφ : Function.Surjective (φ.app U)) :
     RingHom.ker (i.app U).hom ≤ RingHom.ker (j.app U).hom := by
   intro x hx
   have hx0 : i.app U x = 0 := by rwa [← RingHom.mem_ker]
   have hkill : ∀ s, x • s =
-      (0 : Γ((Scheme.Modules.pushforward i).obj (Scheme.unitModule Z), U)) := by
+      (0 : Γ((Scheme.Modules.pushforward i).obj (AlgebraicGeometry.Scheme.unitModule Z), U)) := by
     intro s
-    change (show Γ((Scheme.Modules.pushforward i).obj (Scheme.unitModule Z), U) from
+    change (show Γ((Scheme.Modules.pushforward i).obj (AlgebraicGeometry.Scheme.unitModule Z), U) from
       i.app U x * (show Γ(Z, i ⁻¹ᵁ U) from s)) = 0
     rw [hx0]
-    show (show Γ((Scheme.Modules.pushforward i).obj (Scheme.unitModule Z), U) from
+    show (show Γ((Scheme.Modules.pushforward i).obj (AlgebraicGeometry.Scheme.unitModule Z), U) from
       (0 : Γ(Z, i ⁻¹ᵁ U)) * (show Γ(Z, i ⁻¹ᵁ U) from s)) = 0
     rw [zero_mul]
     rfl
-  obtain ⟨s₀, hs₀⟩ := hφ (show Γ((Scheme.Modules.pushforward j).obj (Scheme.unitModule W), U) from
+  obtain ⟨s₀, hs₀⟩ := hφ (show Γ((Scheme.Modules.pushforward j).obj (AlgebraicGeometry.Scheme.unitModule W), U) from
     (1 : Γ(W, j ⁻¹ᵁ U)))
   have hlin : φ.app U (x • s₀) = x • φ.app U s₀ := (φ.val.app (op U)).hom.map_smul x s₀
-  have hone : x • (show Γ((Scheme.Modules.pushforward j).obj (Scheme.unitModule W), U) from
+  have hone : x • (show Γ((Scheme.Modules.pushforward j).obj (AlgebraicGeometry.Scheme.unitModule W), U) from
       (1 : Γ(W, j ⁻¹ᵁ U))) = 0 := by
     rw [← hs₀, ← hlin, hkill s₀, map_zero]
   rw [RingHom.mem_ker]
@@ -82,8 +82,8 @@ ideals `J`, then the kernel of `i` is `J`. No compatibility of the two quotient 
 assumed. -/
 theorem hom_ker_eq_of_pushforwardUnit_iso {Z : Scheme.{u}} (i : Z ⟶ X) [QuasiCompact i]
     (J : X.IdealSheafData)
-    (e : (Scheme.Modules.pushforward i).obj (Scheme.unitModule Z) ≅
-      (Scheme.Modules.pushforward J.subschemeι).obj (Scheme.unitModule J.subscheme)) :
+    (e : (Scheme.Modules.pushforward i).obj (AlgebraicGeometry.Scheme.unitModule Z) ≅
+      (Scheme.Modules.pushforward J.subschemeι).obj (AlgebraicGeometry.Scheme.unitModule J.subscheme)) :
     i.ker = J := by
   refine Scheme.IdealSheafData.ext (funext fun U => ?_)
   rw [Scheme.Hom.ker_apply i U, ← Scheme.IdealSheafData.ker_subschemeι_app J U]
@@ -101,8 +101,8 @@ theorem hom_ker_eq_of_pushforwardUnit_iso {Z : Scheme.{u}} (i : Z ⟶ X) [QuasiC
 of ideals `J` is the closed immersion of `J`**, up to an isomorphism of its source over `X`. -/
 theorem exists_iso_subscheme_of_pushforwardUnit_iso {Z : Scheme.{u}} (i : Z ⟶ X)
     [IsClosedImmersion i] (J : X.IdealSheafData)
-    (e : (Scheme.Modules.pushforward i).obj (Scheme.unitModule Z) ≅
-      (Scheme.Modules.pushforward J.subschemeι).obj (Scheme.unitModule J.subscheme)) :
+    (e : (Scheme.Modules.pushforward i).obj (AlgebraicGeometry.Scheme.unitModule Z) ≅
+      (Scheme.Modules.pushforward J.subschemeι).obj (AlgebraicGeometry.Scheme.unitModule J.subscheme)) :
     ∃ ψ : Z ≅ J.subscheme, ψ.hom ≫ J.subschemeι = i := by
   obtain rfl := hom_ker_eq_of_pushforwardUnit_iso i J e
   exact ⟨asIso i.toImage, i.toImage_imageι⟩
@@ -111,7 +111,7 @@ end Stacks.IdealSheaf
 
 namespace AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
 
 /-- **The universal family of `Hilb^P_{ℙⁿ_ℤ/ℤ}`, with its mapping property.** Let `U₀` be an
 object of the big fppf category over `S` whose represented presheaf is the Hilbert functor
@@ -119,41 +119,41 @@ object of the big fppf category over `S` whose represented presheaf is the Hilbe
 `U₀` to which every closed subscheme `i : Z ⟶ ℙⁿ_U` of projective space over a scheme `U` of the
 site isomorphic to the spectrum of a field, flat and of finite presentation over `U` and with
 `𝒪(1)|_Z` of Hilbert polynomial `P`, has a morphism of polarized families. -/
-theorem exists_universalPolarizedFamily_hilbertFunctor (hT : IsTerminal (B.obj hS)) (n : ℕ)
-    (P : Polynomial ℚ) (U₀ : BigFppfOver B S hS)
+theorem _root_.Stacks.AlgebraicGeometry.exists_universalPolarizedFamily_hilbertFunctor (hT : IsTerminal (B.obj hS)) (n : ℕ)
+    (P : Polynomial ℚ) (U₀ : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
     (eH : yoneda.obj U₀ ⋙ uliftFunctor.{u + 1} ≅
-      (BigFppfOver.toScheme B S hS).op ⋙ ProjectiveQuot.hilbertFunctor.{u} n 1 P) :
-    ∃ x₀ : PolarizedFamily B, ∃ _ : x₀.base = U₀.left,
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).op ⋙ Stacks.AlgebraicGeometry.ProjectiveQuot.hilbertFunctor.{u} n 1 P) :
+    ∃ x₀ : Stacks.AlgebraicGeometry.PolarizedFamily B, ∃ _ : x₀.base = U₀.left,
       ∀ (U : B.Schemes) (k : Type u) [Field k] (e : B.inclusion.obj U ≅ Spec (.of k))
-        {Z : Scheme.{u}} (i : Z ⟶ projectiveSpaceOver n (B.inclusion.obj U))
+        {Z : Scheme.{u}} (i : Z ⟶ Stacks.AlgebraicGeometry.projectiveSpaceOver n (B.inclusion.obj U))
         [IsClosedImmersion i]
-        (hfl : Flat (i ≫ (projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U)))
-        (hfp : FinitePresentation
-          (i ≫ (projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U))),
-        (∀ d : ℤ, (polarizedHilbertFunction (hilbertPolarizedFamily n U i hfl hfp) k e d : ℚ) =
+        (hfl : Flat (i ≫ (Stacks.AlgebraicGeometry.projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U)))
+        (hfp : Stacks.AlgebraicGeometry.FinitePresentation
+          (i ≫ (Stacks.AlgebraicGeometry.projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U))),
+        (∀ d : ℤ, (Stacks.AlgebraicGeometry.polarizedHilbertFunction (Stacks.AlgebraicGeometry.hilbertPolarizedFamily n U i hfl hfp) k e d : ℚ) =
           P.eval (d : ℚ)) →
-        Nonempty (hilbertPolarizedFamily n U i hfl hfp ⟶ x₀) := by
+        Nonempty (Stacks.AlgebraicGeometry.hilbertPolarizedFamily n U i hfl hfp ⟶ x₀) := by
   obtain ⟨K₀, hK₀, hmem₀⟩ :
-      ∃ K₀ : Subobject (ProjectiveQuot.freeModule n 1 (B.inclusion.obj U₀.left)),
-        K₀ = universalHilbertFamily B hS n P U₀ eH ∧
-          K₀ ∈ ProjectiveQuot.hilbertFamilies n 1 P (B.inclusion.obj U₀.left) :=
-    ⟨_, rfl, universalHilbertFamily_mem B hS n P U₀ eH⟩
-  refine ⟨hilbertPolarizedFamily n U₀.left (ProjectiveQuot.subschemeOfFamilyι K₀ hmem₀.1.1)
-    (ProjectiveQuot.flat_subschemeOfFamilyι_comp hmem₀.1)
-    (ProjectiveQuot.finitePresentation_subschemeOfFamilyι_comp hmem₀.1), rfl, ?_⟩
+      ∃ K₀ : Subobject (Stacks.AlgebraicGeometry.ProjectiveQuot.freeModule n 1 (B.inclusion.obj U₀.left)),
+        K₀ = Stacks.AlgebraicGeometry.universalHilbertFamily B hS n P U₀ eH ∧
+          K₀ ∈ Stacks.AlgebraicGeometry.ProjectiveQuot.hilbertFamilies n 1 P (B.inclusion.obj U₀.left) :=
+    ⟨_, rfl, Stacks.AlgebraicGeometry.universalHilbertFamily_mem B hS n P U₀ eH⟩
+  refine ⟨Stacks.AlgebraicGeometry.hilbertPolarizedFamily n U₀.left (Stacks.AlgebraicGeometry.ProjectiveQuot.subschemeOfFamilyι K₀ hmem₀.1.1)
+    (Stacks.AlgebraicGeometry.ProjectiveQuot.flat_subschemeOfFamilyι_comp hmem₀.1)
+    (Stacks.AlgebraicGeometry.ProjectiveQuot.finitePresentation_subschemeOfFamilyι_comp hmem₀.1), rfl, ?_⟩
   intro U k _ e Z i _ hfl hfp hP
-  obtain ⟨K, hK, ⟨eQ⟩⟩ := hilbertFamilies_of_polarizedHilbertFunction B U k e i hfl hfp P hP
-  obtain ⟨g, hg⟩ : ∃ g : (Over.mk (hT.from U) : BigFppfOver B S hS) ⟶ U₀,
+  obtain ⟨K, hK, ⟨eQ⟩⟩ := Stacks.AlgebraicGeometry.hilbertFamilies_of_polarizedHilbertFunction B U k e i hfl hfp P hP
+  obtain ⟨g, hg⟩ : ∃ g : (Over.mk (hT.from U) : Stacks.AlgebraicGeometry.BigFppfOver B S hS) ⟶ U₀,
       (eH.hom.app (op (Over.mk (hT.from U))) (ULift.up g)).val = K := by
     have h2 := CategoryTheory.comp_apply (eH.inv.app (op (Over.mk (hT.from U))))
       (eH.hom.app (op (Over.mk (hT.from U)))) (⟨K, hK⟩ : _)
     rw [eH.inv_hom_id_app] at h2
     exact ⟨ULift.down (eH.inv.app (op (Over.mk (hT.from U))) ⟨K, hK⟩),
       congrArg Subtype.val (h2.symm.trans (CategoryTheory.id_apply _))⟩
-  have hKeq : ProjectiveQuot.baseChange (B.inclusion.map g.left) K₀ = K := by
+  have hKeq : Stacks.AlgebraicGeometry.ProjectiveQuot.baseChange (B.inclusion.map g.left) K₀ = K := by
     have hnat : eH.hom.app (op (Over.mk (hT.from U)))
           ((yoneda.obj U₀ ⋙ uliftFunctor.{u + 1}).map (Quiver.Hom.op g) (ULift.up (𝟙 U₀))) =
-        ((BigFppfOver.toScheme B S hS).op ⋙ ProjectiveQuot.hilbertFunctor.{u} n 1 P).map
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).op ⋙ Stacks.AlgebraicGeometry.ProjectiveQuot.hilbertFunctor.{u} n 1 P).map
           (Quiver.Hom.op g) (eH.hom.app (op U₀) (ULift.up (𝟙 U₀))) :=
       eH.hom.naturality_apply _ _
     have hup : (yoneda.obj U₀ ⋙ uliftFunctor.{u + 1}).map (Quiver.Hom.op g)
@@ -163,83 +163,83 @@ theorem exists_universalPolarizedFamily_hilbertFunctor (hT : IsTerminal (B.obj h
     rw [hup] at hnat
     rw [hK₀]
     exact (congrArg Subtype.val hnat).symm.trans hg
-  have hfpK' : (ProjectiveQuot.quotient
-      (ProjectiveQuot.baseChange (B.inclusion.map g.left) K₀)).IsFinitePresentation := by
+  have hfpK' : (Stacks.AlgebraicGeometry.ProjectiveQuot.quotient
+      (Stacks.AlgebraicGeometry.ProjectiveQuot.baseChange (B.inclusion.map g.left) K₀)).IsFinitePresentation := by
     rw [hKeq]
     exact hK.1.1
-  have hJ : ProjectiveQuot.idealSheafDataOfFamily K hK.1.1 =
-      (ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).comap
-        (projectiveSpaceOverMap n (B.inclusion.map g.left)) := by
-    have hcongr : ∀ (K₁ K₂ : Subobject (ProjectiveQuot.freeModule n 1 (B.inclusion.obj U)))
-        (_ : K₁ = K₂) (h₁ : (ProjectiveQuot.quotient K₁).IsFinitePresentation)
-        (h₂ : (ProjectiveQuot.quotient K₂).IsFinitePresentation),
-        ProjectiveQuot.idealSheafDataOfFamily K₁ h₁ =
-          ProjectiveQuot.idealSheafDataOfFamily K₂ h₂ := by
+  have hJ : Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K hK.1.1 =
+      (Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).comap
+        (Stacks.AlgebraicGeometry.projectiveSpaceOverMap n (B.inclusion.map g.left)) := by
+    have hcongr : ∀ (K₁ K₂ : Subobject (Stacks.AlgebraicGeometry.ProjectiveQuot.freeModule n 1 (B.inclusion.obj U)))
+        (_ : K₁ = K₂) (h₁ : (Stacks.AlgebraicGeometry.ProjectiveQuot.quotient K₁).IsFinitePresentation)
+        (h₂ : (Stacks.AlgebraicGeometry.ProjectiveQuot.quotient K₂).IsFinitePresentation),
+        Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K₁ h₁ =
+          Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K₂ h₂ := by
       rintro K₁ _ rfl _ _
       rfl
     rw [hcongr K _ hKeq.symm hK.1.1 hfpK']
-    exact ProjectiveQuot.idealSheafDataOfFamily_baseChange _ hmem₀.1.1 hfpK'
-  obtain ⟨ψ, hψ⟩ : ∃ ψ : Z ≅ ((ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).comap
-      (projectiveSpaceOverMap n (B.inclusion.map g.left))).subscheme,
-      ψ.hom ≫ ((ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).comap
-        (projectiveSpaceOverMap n (B.inclusion.map g.left))).subschemeι = i := by
+    exact Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily_baseChange _ hmem₀.1.1 hfpK'
+  obtain ⟨ψ, hψ⟩ : ∃ ψ : Z ≅ ((Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).comap
+      (Stacks.AlgebraicGeometry.projectiveSpaceOverMap n (B.inclusion.map g.left))).subscheme,
+      ψ.hom ≫ ((Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).comap
+        (Stacks.AlgebraicGeometry.projectiveSpaceOverMap n (B.inclusion.map g.left))).subschemeι = i := by
     rw [← hJ]
     exact Stacks.IdealSheaf.exists_iso_subscheme_of_pushforwardUnit_iso i _
-      (eQ ≪≫ (ProjectiveQuot.pushforwardUnitSubschemeOfFamilyIso K hK.1.1).symm)
+      (eQ ≪≫ (Stacks.AlgebraicGeometry.ProjectiveQuot.pushforwardUnitSubschemeOfFamilyIso K hK.1.1).symm)
   have hw := Scheme.IdealSheafData.subschemeMap_subschemeι
-    ((ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).comap
-      (projectiveSpaceOverMap n (B.inclusion.map g.left)))
-    (ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1)
-    (projectiveSpaceOverMap n (B.inclusion.map g.left))
-    ((ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).le_map_comap _)
+    ((Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).comap
+      (Stacks.AlgebraicGeometry.projectiveSpaceOverMap n (B.inclusion.map g.left)))
+    (Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1)
+    (Stacks.AlgebraicGeometry.projectiveSpaceOverMap n (B.inclusion.map g.left))
+    ((Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).le_map_comap _)
   have sq : IsPullback (Scheme.IdealSheafData.subschemeMap _
-      (ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1) _
-      ((ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).le_map_comap
-        (projectiveSpaceOverMap n (B.inclusion.map g.left))))
-      (((ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).comap
-          (projectiveSpaceOverMap n (B.inclusion.map g.left))).subschemeι ≫
-        (projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U))
-      ((ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).subschemeι ≫
-        (projectiveSpaceOver n (B.inclusion.obj U₀.left) ↘ B.inclusion.obj U₀.left))
+      (Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1) _
+      ((Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).le_map_comap
+        (Stacks.AlgebraicGeometry.projectiveSpaceOverMap n (B.inclusion.map g.left))))
+      (((Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).comap
+          (Stacks.AlgebraicGeometry.projectiveSpaceOverMap n (B.inclusion.map g.left))).subschemeι ≫
+        (Stacks.AlgebraicGeometry.projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U))
+      ((Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).subschemeι ≫
+        (Stacks.AlgebraicGeometry.projectiveSpaceOver n (B.inclusion.obj U₀.left) ↘ B.inclusion.obj U₀.left))
       (B.inclusion.map g.left) :=
     (Stacks.Bertini.isPullback_subschemeι_comap _ _).flip.paste_vert
-      (isPullback_projectiveSpaceOverMap n _)
+      (Stacks.AlgebraicGeometry.isPullback_projectiveSpaceOverMap n _)
   have htot : (ψ.hom ≫ Scheme.IdealSheafData.subschemeMap _
-      (ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1) _
-      ((ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).le_map_comap
-        (projectiveSpaceOverMap n (B.inclusion.map g.left)))) ≫
-      (ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).subschemeι =
-      i ≫ projectiveSpaceOverMap n (B.inclusion.map g.left) := by
+      (Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1) _
+      ((Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).le_map_comap
+        (Stacks.AlgebraicGeometry.projectiveSpaceOverMap n (B.inclusion.map g.left)))) ≫
+      (Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).subschemeι =
+      i ≫ Stacks.AlgebraicGeometry.projectiveSpaceOverMap n (B.inclusion.map g.left) := by
     rw [Category.assoc, hw, ← Category.assoc, hψ]
   have cart : IsPullback (ψ.hom ≫ Scheme.IdealSheafData.subschemeMap _
-      (ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1) _
-      ((ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).le_map_comap
-        (projectiveSpaceOverMap n (B.inclusion.map g.left))))
-      (i ≫ (projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U))
-      ((ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).subschemeι ≫
-        (projectiveSpaceOver n (B.inclusion.obj U₀.left) ↘ B.inclusion.obj U₀.left))
+      (Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1) _
+      ((Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).le_map_comap
+        (Stacks.AlgebraicGeometry.projectiveSpaceOverMap n (B.inclusion.map g.left))))
+      (i ≫ (Stacks.AlgebraicGeometry.projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U))
+      ((Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).subschemeι ≫
+        (Stacks.AlgebraicGeometry.projectiveSpaceOver n (B.inclusion.obj U₀.left) ↘ B.inclusion.obj U₀.left))
       (B.inclusion.map g.left) := by
     have h1 : IsPullback ψ.hom
-        (i ≫ (projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U))
-        (((ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).comap
-            (projectiveSpaceOverMap n (B.inclusion.map g.left))).subschemeι ≫
-          (projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U))
+        (i ≫ (Stacks.AlgebraicGeometry.projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U))
+        (((Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).comap
+            (Stacks.AlgebraicGeometry.projectiveSpaceOverMap n (B.inclusion.map g.left))).subschemeι ≫
+          (Stacks.AlgebraicGeometry.projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U))
         (𝟙 (B.inclusion.obj U)) :=
       IsPullback.of_horiz_isIso ⟨by rw [Category.comp_id, ← Category.assoc, hψ]⟩
     have h2 := h1.paste_horiz sq
     rwa [Category.id_comp] at h2
   exact ⟨{ baseMap := g.left
            totalMap := ψ.hom ≫ Scheme.IdealSheafData.subschemeMap _
-             (ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1) _
-             ((ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).le_map_comap
-               (projectiveSpaceOverMap n (B.inclusion.map g.left)))
+             (Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1) _
+             ((Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).le_map_comap
+               (Stacks.AlgebraicGeometry.projectiveSpaceOverMap n (B.inclusion.map g.left)))
            cartesian := cart
            lineBundleIso :=
              (Scheme.Modules.pullbackComp _
-                 (ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).subschemeι).app _ ≪≫
+                 (Stacks.AlgebraicGeometry.ProjectiveQuot.idealSheafDataOfFamily K₀ hmem₀.1.1).subschemeι).app _ ≪≫
                (Scheme.Modules.pullbackCongr htot).app _ ≪≫
                ((Scheme.Modules.pullbackComp i
-                 (projectiveSpaceOverMap n (B.inclusion.map g.left))).app _).symm ≪≫
+                 (Stacks.AlgebraicGeometry.projectiveSpaceOverMap n (B.inclusion.map g.left))).app _).symm ≪≫
                (Scheme.Modules.pullback i).mapIso
                  (Stacks.AlgebraicGeometry.ProjectiveSpaceHigherDirectImage.twistOverPullbackIso
                    n (B.inclusion.map g.left) 1) }⟩
@@ -251,16 +251,16 @@ there is a closed immersion `i : X ⟶ ℙⁿ` over the base with `i^*𝒪(1) �
 Noetherian topological space, in particular quasi-compact. The source's hypotheses `n ≥ 1` and
 that `P` is numerical are not needed. -/
 @[stacks 0E96]
-theorem noetherianSpace_of_isHilbertPolarizedPoint (hT : IsTerminal (B.obj hS)) (n : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.noetherianSpace_of_isHilbertPolarizedPoint (hT : IsTerminal (B.obj hS)) (n : ℕ)
     (P : Polynomial ℚ)
-    (T : Set (Stack.points B S hS (polarizedStackUnconditional B hS hT).val
-      (polarizedStackUnconditional B hS hT).property))
-    (hTP : ∀ ξ ∈ T, ∃ p, Stack.pointClass B S hS _ _ p = ξ ∧
-      IsHilbertPolarizedPoint B hS hT n P p) :
-    letI := Stack.pointTopology B S hS (polarizedStackUnconditional B hS hT)
+    (T : Set (Stacks.AlgebraicGeometry.Stack.points B S hS (Stacks.AlgebraicGeometry.polarizedStackUnconditional B hS hT).val
+      (Stacks.AlgebraicGeometry.polarizedStackUnconditional B hS hT).property))
+    (hTP : ∀ ξ ∈ T, ∃ p, Stacks.AlgebraicGeometry.Stack.pointClass B S hS _ _ p = ξ ∧
+      Stacks.AlgebraicGeometry.IsHilbertPolarizedPoint B hS hT n P p) :
+    letI := Stacks.AlgebraicGeometry.Stack.pointTopology B S hS (Stacks.AlgebraicGeometry.polarizedStackUnconditional B hS hT)
     NoetherianSpace T :=
-  noetherianSpace_of_isHilbertPolarizedPoint_of_universalFamily B hS hT n P
-    (fun U₀ eH => exists_universalPolarizedFamily_hilbertFunctor B hS hT n P U₀ eH) T hTP
+  Stacks.AlgebraicGeometry.noetherianSpace_of_isHilbertPolarizedPoint_of_universalFamily B hS hT n P
+    (fun U₀ eH => Stacks.AlgebraicGeometry.exists_universalPolarizedFamily_hilbertFunctor B hS hT n P U₀ eH) T hTP
 
 end AlgebraicGeometry
 

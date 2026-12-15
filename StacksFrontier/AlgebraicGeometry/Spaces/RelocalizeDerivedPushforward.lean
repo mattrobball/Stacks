@@ -22,6 +22,7 @@ by `AlgebraicGeometry.Space.relocalizeModulePushforwardIso` on modules.
 * `AlgebraicGeometry.Space.relocalizeDerivedPushforwardObjIso`: the same on one object.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isRightDerivedFunctor_derivedModulePushforward
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.relocalizeModulesEquivalence_functor_additive
@@ -30,15 +31,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
   (g : B.obj hT ⟶ B.obj hS) {X Y : AlgebraicSpaces B T hT} (f : X ⟶ Y)
 
 /-- The direct image of modules along the lower-shriek extension `Λ f` is additive. -/
@@ -106,3 +108,4 @@ def relocalizeDerivedPushforwardObjIso (K : DerivedCategory
 end AlgebraicGeometry.Space
 
 end
+end Stacks

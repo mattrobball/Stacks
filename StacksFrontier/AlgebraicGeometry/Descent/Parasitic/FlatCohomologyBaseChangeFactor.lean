@@ -158,8 +158,8 @@ end Stacks.Mates
 
 namespace AlgebraicGeometry.BigFppfOver
 
-variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (T : BigFppfOver B S hS) (G : SheafOfModules.{u} (structureSheaf B S hS))
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS))
 
 /-! ### The canonical map of clause (2) as a transpose -/
 
@@ -168,15 +168,15 @@ counit.**  `AlgebraicGeometry.BigFppfOver.zariskiClause2Map` is, under the assoc
 adjunction of the big fppf site of the scheme of `T`, the transpose of the component of the
 comparison of [Stacks, Tag 03DV] at `𝒢|_{S_Zar}` followed by the restriction to that site of the
 counit of the associated-module adjunction of the big fppf site of `S`. -/
-public theorem zariskiClause2Map_eq_homEquiv :
-    zariskiClause2Map B S hS T G =
-      (associatedModuleAdjunction B (objScheme B S hS T)
-          (contains_objScheme B S hS T)).homEquiv
-        ((Scheme.Modules.pullback (objHom B S hS T)).obj ((restrictModule B S hS).obj G))
-        ((objRestrict B S hS T).obj G)
-        ((associatedModuleObjRestrictNatIso B S hS T).hom.app
-            ((restrictModule B S hS).obj G) ≫
-          (objRestrict B S hS T).map ((associatedModuleAdjunction B S hS).counit.app G)) := by
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.zariskiClause2Map_eq_homEquiv :
+    Stacks.AlgebraicGeometry.BigFppfOver.zariskiClause2Map B S hS T G =
+      (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleAdjunction B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T)
+          (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)).homEquiv
+        ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T)).obj ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G))
+        ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj G)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso B S hS T).hom.app
+            ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G) ≫
+          (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).map ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleAdjunction B S hS).counit.app G)) := by
   rw [Adjunction.homEquiv_apply, Functor.map_comp, ← Category.assoc]
   rfl
 
@@ -195,18 +195,18 @@ arrow of the big fppf site on sections by
 `AlgebraicGeometry.BigFppfOver.zariskiClause2Map` is the base-change map of the square formed by
 `f_big`, the two restrictions to small Zariski sites and `g`, which is how the source describes
 the canonical map. -/
-public theorem zariskiClause2Map_eq_homEquiv_symm :
-    zariskiClause2Map B S hS T G =
-      ((Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T)).homEquiv
-          ((restrictModule B S hS).obj G) (objZariskiRestrict B S hS T G)).symm
-        ((restrictModule B S hS).map ((objRestrictOverPullbackAdjunction B S hS T).unit.app G) ≫
-          (objRestrictSectionsIso B S hS T).hom.app ((objRestrict B S hS T).obj G)) := by
-  have hkey := Stacks.Mates.homEquiv_homEquiv_counit_eq (associatedModuleAdjunction B S hS)
-    (objRestrictOverPullbackAdjunction B S hS T)
-    (Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T))
-    (associatedModuleAdjunction B (objScheme B S hS T) (contains_objScheme B S hS T))
-    (associatedModuleObjRestrictNatIso B S hS T).symm G
-  rw [Equiv.eq_symm_apply, zariskiClause2Map_eq_homEquiv]
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.zariskiClause2Map_eq_homEquiv_symm :
+    Stacks.AlgebraicGeometry.BigFppfOver.zariskiClause2Map B S hS T G =
+      ((Scheme.Modules.pullbackPushforwardAdjunction (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T)).homEquiv
+          ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G) (Stacks.AlgebraicGeometry.BigFppfOver.objZariskiRestrict B S hS T G)).symm
+        ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).map ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction B S hS T).unit.app G) ≫
+          (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictSectionsIso B S hS T).hom.app ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj G)) := by
+  have hkey := Stacks.Mates.homEquiv_homEquiv_counit_eq (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleAdjunction B S hS)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction B S hS T)
+    (Scheme.Modules.pullbackPushforwardAdjunction (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T))
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleAdjunction B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T))
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso B S hS T).symm G
+  rw [Equiv.eq_symm_apply, Stacks.AlgebraicGeometry.BigFppfOver.zariskiClause2Map_eq_homEquiv]
   refine Eq.trans ?_ (Eq.trans hkey ?_)
   · rfl
   · congr 2
@@ -217,56 +217,56 @@ section Sectionwise
 
 open Stacks.SectionsComponents
 
-private theorem induced_objZariskiRestrictionComparison (Z : S.Opens) :
-    Induced G ((objZariskiRestrictionComparison B S hS T).app G) (op Z)
-      ((opensToBig B S hS).obj Z) (objPreimageObj B S hS T Z) :=
-  ⟨objPreimageHom B S hS T Z, rfl, rfl, fun _ => rfl⟩
+private theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.induced_objZariskiRestrictionComparison (Z : S.Opens) :
+    Induced G ((Stacks.AlgebraicGeometry.BigFppfOver.objZariskiRestrictionComparison B S hS T).app G) (op Z)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.opensToBig B S hS).obj Z) (Stacks.AlgebraicGeometry.BigFppfOver.objPreimageObj B S hS T Z) :=
+  ⟨Stacks.AlgebraicGeometry.BigFppfOver.objPreimageHom B S hS T Z, rfl, rfl, fun _ => rfl⟩
 
-private theorem induced_restrictModule_map_unit
-    (F : SheafOfModules.{u} (structureSheaf B S hS) ⥤
-      SheafOfModules.{u} (structureSheaf B (objScheme B S hS T) (contains_objScheme B S hS T)))
+private theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.induced_restrictModule_map_unit
+    (F : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS) ⥤
+      SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)))
     (hF : F = SheafOfModules.overMap.{u} B.structureSheaf T.hom)
     (D : F ⊣ SheafOfModules.overPullback.{u} B.structureSheaf T.hom)
     (hD : HEq D (SheafOfModules.overMapPushforwardAdj.{u} B.structureSheaf T.hom))
     (Z : S.Opens) :
-    Induced G ((restrictModule B S hS).map (D.unit.app G)) (op Z)
-      ((opensToBig B S hS).obj Z)
-      ((Over.map T.hom).obj ((Over.pullback T.hom).obj ((opensToBig B S hS).obj Z))) := by
+    Induced G ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).map (D.unit.app G)) (op Z)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.opensToBig B S hS).obj Z)
+      ((Over.map T.hom).obj ((Over.pullback T.hom).obj ((Stacks.AlgebraicGeometry.BigFppfOver.opensToBig B S hS).obj Z))) := by
   subst hF
   obtain rfl := eq_of_heq hD
   exact ⟨(Over.mapPullbackAdj T.hom).counit.app _, rfl, rfl, fun _ => rfl⟩
 
-private theorem induced_objRestrictSectionsIso_of_eq
-    (N : SheafOfModules.{u} (structureSheaf B (objScheme B S hS T) (contains_objScheme B S hS T)))
+private theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.induced_objRestrictSectionsIso_of_eq
+    (N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)))
     (hN : N = (SheafOfModules.overMap.{u} B.structureSheaf T.hom).obj G) (Z : S.Opens) :
-    Induced G ((objRestrictSectionsIso B S hS T).hom.app N) (op Z)
-      ((Over.map T.hom).obj ((Over.pullback T.hom).obj ((opensToBig B S hS).obj Z)))
-      (objPreimageObj B S hS T Z) := by
+    Induced G ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrictSectionsIso B S hS T).hom.app N) (op Z)
+      ((Over.map T.hom).obj ((Over.pullback T.hom).obj ((Stacks.AlgebraicGeometry.BigFppfOver.opensToBig B S hS).obj Z)))
+      (Stacks.AlgebraicGeometry.BigFppfOver.objPreimageObj B S hS T Z) := by
   subst hN
-  obtain ⟨v, e₁, e₂, hv⟩ := induced_objRestrictSectionsIso_hom B S hS T
+  obtain ⟨v, e₁, e₂, hv⟩ := Stacks.AlgebraicGeometry.BigFppfOver.induced_objRestrictSectionsIso_hom B S hS T
     ((SheafOfModules.overMap.{u} B.structureSheaf T.hom).obj G) Z
   exact ⟨(Over.map T.hom).map v, e₁, e₂, fun y => (hv y).trans rfl⟩
 
-private theorem induced_pushforward_map_objZariskiRestrictIsoOfEq
-    (F : SheafOfModules.{u} (structureSheaf B S hS) ⥤
-      SheafOfModules.{u} (structureSheaf B (objScheme B S hS T) (contains_objScheme B S hS T)))
+private theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.induced_pushforward_map_objZariskiRestrictIsoOfEq
+    (F : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS) ⥤
+      SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)))
     (hF : F = SheafOfModules.overMap.{u} B.structureSheaf T.hom) (Z : S.Opens) :
-    Induced G ((Scheme.Modules.pushforward (objHom B S hS T)).map
-        ((objZariskiRestrictIsoOfEq B S hS T F hF).hom.app G)) (op Z)
-      (objPreimageObj B S hS T Z) (objPreimageObj B S hS T Z) := by
+    Induced G ((Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T)).map
+        ((Stacks.AlgebraicGeometry.BigFppfOver.objZariskiRestrictIsoOfEq B S hS T F hF).hom.app G)) (op Z)
+      (Stacks.AlgebraicGeometry.BigFppfOver.objPreimageObj B S hS T Z) (Stacks.AlgebraicGeometry.BigFppfOver.objPreimageObj B S hS T Z) := by
   subst hF
   exact Induced.ofCast _ _ rfl (fun _ => rfl) rfl
 
-private theorem eq_of_induced_opensToBig {M₂ : S.Modules}
-    (f k : (restrictModule B S hS).obj G ⟶ M₂)
+private theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.eq_of_induced_opensToBig {M₂ : S.Modules}
+    (f k : (Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G ⟶ M₂)
     (hf : ∀ Z : S.Opens,
-      Induced G f (op Z) ((opensToBig B S hS).obj Z) (objPreimageObj B S hS T Z))
+      Induced G f (op Z) ((Stacks.AlgebraicGeometry.BigFppfOver.opensToBig B S hS).obj Z) (Stacks.AlgebraicGeometry.BigFppfOver.objPreimageObj B S hS T Z))
     (hk : ∀ Z : S.Opens,
-      Induced G k (op Z) ((opensToBig B S hS).obj Z) (objPreimageObj B S hS T Z)) :
+      Induced G k (op Z) ((Stacks.AlgebraicGeometry.BigFppfOver.opensToBig B S hS).obj Z) (Stacks.AlgebraicGeometry.BigFppfOver.objPreimageObj B S hS T Z)) :
     f = k := by
   ext Z x
-  have := subsingleton_hom_opensObj B S hS (objPreimageObj B S hS T Z) Z
-  exact induced_eq_app G (hf Z) (hk Z) x
+  have := Stacks.AlgebraicGeometry.BigFppfOver.subsingleton_hom_opensObj B S hS (Stacks.AlgebraicGeometry.BigFppfOver.objPreimageObj B S hS T Z) Z
+  exact Stacks.AlgebraicGeometry.BigFppfOver.induced_eq_app G (hf Z) (hk Z) x
 
 /-- **The sectionwise restriction comparison is the restriction map**, for any spelling of
 restriction to an object equal to `SheafOfModules.overMap`.  Let `F` be a functor equal to
@@ -280,38 +280,38 @@ After `subst` everything is at `SheafOfModules.overMap`, where each of the three
 sections over an open `V` of `S`, restriction along an arrow of the big fppf site, and the two
 sides are restrictions along arrows `(g^{-1}V ↪ X → S) ⟶ (V ↪ S)`, of which there is at most
 one by `AlgebraicGeometry.BigFppfOver.subsingleton_hom_opensObj`. -/
-public theorem objZariskiRestrictionComparison_app_eq_of_eq
-    (F : SheafOfModules.{u} (structureSheaf B S hS) ⥤
-      SheafOfModules.{u} (structureSheaf B (objScheme B S hS T) (contains_objScheme B S hS T)))
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.objZariskiRestrictionComparison_app_eq_of_eq
+    (F : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS) ⥤
+      SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)))
     (hF : F = SheafOfModules.overMap.{u} B.structureSheaf T.hom)
     (D : F ⊣ SheafOfModules.overPullback.{u} B.structureSheaf T.hom)
     (hD : HEq D (SheafOfModules.overMapPushforwardAdj.{u} B.structureSheaf T.hom)) :
-    (objZariskiRestrictionComparison B S hS T).app G =
-      ((restrictModule B S hS).map (D.unit.app G) ≫
-        (objRestrictSectionsIso B S hS T).hom.app (F.obj G)) ≫
-          (Scheme.Modules.pushforward (objHom B S hS T)).map
-            ((objZariskiRestrictIsoOfEq B S hS T F hF).hom.app G) :=
-  eq_of_induced_opensToBig B S hS T G _ _
-    (induced_objZariskiRestrictionComparison B S hS T G)
-    (fun Z => ((induced_restrictModule_map_unit B S hS T G F hF D hD Z).comp
-      (induced_objRestrictSectionsIso_of_eq B S hS T G (F.obj G)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objZariskiRestrictionComparison B S hS T).app G =
+      ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).map (D.unit.app G) ≫
+        (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictSectionsIso B S hS T).hom.app (F.obj G)) ≫
+          (Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T)).map
+            ((Stacks.AlgebraicGeometry.BigFppfOver.objZariskiRestrictIsoOfEq B S hS T F hF).hom.app G) :=
+  Stacks.AlgebraicGeometry.BigFppfOver.eq_of_induced_opensToBig B S hS T G _ _
+    (Stacks.AlgebraicGeometry.BigFppfOver.induced_objZariskiRestrictionComparison B S hS T G)
+    (fun Z => ((Stacks.AlgebraicGeometry.BigFppfOver.induced_restrictModule_map_unit B S hS T G F hF D hD Z).comp
+      (Stacks.AlgebraicGeometry.BigFppfOver.induced_objRestrictSectionsIso_of_eq B S hS T G (F.obj G)
         (congrArg (fun K => K.obj G) hF) Z)).comp
-      (induced_pushforward_map_objZariskiRestrictIsoOfEq B S hS T G F hF Z))
+      (Stacks.AlgebraicGeometry.BigFppfOver.induced_pushforward_map_objZariskiRestrictIsoOfEq B S hS T G F hF Z))
 
 /-- **The sectionwise restriction comparison is the restriction map**: the restriction
 comparison `𝒢|_{S_Zar} ⟶ g_*(𝒢|_{X_Zar})` along `g^{-1}V ⟶ V` is the restriction to `S_Zar` of
 the unit of `AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction`, followed by
 `AlgebraicGeometry.BigFppfOver.objRestrictSectionsIso` and the identification
 `AlgebraicGeometry.BigFppfOver.objZariskiRestrictIso` of the two spellings of `𝒢|_{X_Zar}`. -/
-public theorem objZariskiRestrictionComparison_app_eq :
-    (objZariskiRestrictionComparison B S hS T).app G =
-      ((restrictModule B S hS).map ((objRestrictOverPullbackAdjunction B S hS T).unit.app G) ≫
-        (objRestrictSectionsIso B S hS T).hom.app ((objRestrict B S hS T).obj G)) ≫
-          (Scheme.Modules.pushforward (objHom B S hS T)).map
-            ((objZariskiRestrictIso B S hS T).hom.app G) := by
-  refine (objZariskiRestrictionComparison_app_eq_of_eq B S hS T G (objRestrict B S hS T)
-    (objRestrict_eq_overMap B S hS T) (objRestrictOverPullbackAdjunction B S hS T)
-    (objRestrictOverPullbackAdjunction_heq B S hS T)).trans ?_
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.objZariskiRestrictionComparison_app_eq :
+    (Stacks.AlgebraicGeometry.BigFppfOver.objZariskiRestrictionComparison B S hS T).app G =
+      ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).map ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction B S hS T).unit.app G) ≫
+        (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictSectionsIso B S hS T).hom.app ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj G)) ≫
+          (Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T)).map
+            ((Stacks.AlgebraicGeometry.BigFppfOver.objZariskiRestrictIso B S hS T).hom.app G) := by
+  refine (Stacks.AlgebraicGeometry.BigFppfOver.objZariskiRestrictionComparison_app_eq_of_eq B S hS T G (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict_eq_overMap B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction B S hS T)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction_heq B S hS T)).trans ?_
   congr 2
 
 /-- **The sectionwise base-change map is the canonical map of clause (2) of [Stacks, Tag 0756]**
@@ -320,25 +320,25 @@ restriction along `g^{-1}V ⟶ V` is `AlgebraicGeometry.BigFppfOver.zariskiClaus
 the identification `AlgebraicGeometry.BigFppfOver.objZariskiRestrictIso` of the two spellings of
 `𝒢|_{X_Zar}`.  This is `AlgebraicGeometry.BigFppfOver.objZariskiRestrictionComparison_app_eq`
 transposed, by `AlgebraicGeometry.BigFppfOver.zariskiClause2Map_eq_homEquiv_symm`. -/
-public theorem zariskiBaseChangeMap_eq :
-    zariskiBaseChangeMap B S hS T G =
-      zariskiClause2Map B S hS T G ≫ (objZariskiRestrictIso B S hS T).hom.app G := by
-  have hbc : zariskiBaseChangeMap B S hS T G =
-      ((Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T)).homEquiv
-        ((restrictModule B S hS).obj G)
-        ((objZariskiPushforward B S hS T).obj G)).symm
-          ((objZariskiRestrictionComparison B S hS T).app G) := rfl
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.zariskiBaseChangeMap_eq :
+    Stacks.AlgebraicGeometry.BigFppfOver.zariskiBaseChangeMap B S hS T G =
+      Stacks.AlgebraicGeometry.BigFppfOver.zariskiClause2Map B S hS T G ≫ (Stacks.AlgebraicGeometry.BigFppfOver.objZariskiRestrictIso B S hS T).hom.app G := by
+  have hbc : Stacks.AlgebraicGeometry.BigFppfOver.zariskiBaseChangeMap B S hS T G =
+      ((Scheme.Modules.pullbackPushforwardAdjunction (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T)).homEquiv
+        ((Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B S hS).obj G)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.objZariskiPushforward B S hS T).obj G)).symm
+          ((Stacks.AlgebraicGeometry.BigFppfOver.objZariskiRestrictionComparison B S hS T).app G) := rfl
   rw [hbc, Equiv.symm_apply_eq, Adjunction.homEquiv_naturality_right,
-    objZariskiRestrictionComparison_app_eq, zariskiClause2Map_eq_homEquiv_symm,
+    Stacks.AlgebraicGeometry.BigFppfOver.objZariskiRestrictionComparison_app_eq, Stacks.AlgebraicGeometry.BigFppfOver.zariskiClause2Map_eq_homEquiv_symm,
     Equiv.apply_symm_apply]
 
 /-- **The canonical map of clause (2) of [Stacks, Tag 0756] at `τ = Zar` is an isomorphism exactly
 when its sectionwise transpose is.** -/
-public theorem isIso_zariskiClause2Map_iff :
-    IsIso (zariskiClause2Map B S hS T G) ↔ IsIso (zariskiBaseChangeMap B S hS T G) := by
-  rw [zariskiBaseChangeMap_eq]
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isIso_zariskiClause2Map_iff :
+    IsIso (Stacks.AlgebraicGeometry.BigFppfOver.zariskiClause2Map B S hS T G) ↔ IsIso (Stacks.AlgebraicGeometry.BigFppfOver.zariskiBaseChangeMap B S hS T G) := by
+  rw [Stacks.AlgebraicGeometry.BigFppfOver.zariskiBaseChangeMap_eq]
   exact ⟨fun _ => inferInstance, fun _ => IsIso.of_isIso_comp_right _
-    ((objZariskiRestrictIso B S hS T).hom.app G)⟩
+    ((Stacks.AlgebraicGeometry.BigFppfOver.objZariskiRestrictIso B S hS T).hom.app G)⟩
 
 end Sectionwise
 
@@ -352,29 +352,29 @@ the mate of the comparison of inverse images
 being the base change `SheafOfModules.overPullback` along `f` of
 `AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction`.  It is the étale counterpart of
 `AlgebraicGeometry.BigFppfOver.objRestrictSectionsIso`. -/
-public abbrev etaleBaseChangeMate :=
-  conjugateIsoEquiv ((smallEtaleToBaseModuleAdjunction B S hS .fppf).comp
-      (objRestrictOverPullbackAdjunction B S hS T))
-    ((objSmallEtaleAdjunction B S hS T).comp
-      (smallEtaleToBaseModuleAdjunction B (objScheme B S hS T) (contains_objScheme B S hS T)
+public abbrev _root_.Stacks.AlgebraicGeometry.BigFppfOver.etaleBaseChangeMate :=
+  conjugateIsoEquiv ((Stacks.AlgebraicGeometry.BigFppfOver.smallEtaleToBaseModuleAdjunction B S hS .fppf).comp
+      (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction B S hS T))
+    ((Stacks.AlgebraicGeometry.BigFppfOver.objSmallEtaleAdjunction B S hS T).comp
+      (Stacks.AlgebraicGeometry.BigFppfOver.smallEtaleToBaseModuleAdjunction B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)
         .fppf))
-    (smallEtaleToBaseObjRestrictNatIso B S hS T).symm
+    (Stacks.AlgebraicGeometry.BigFppfOver.smallEtaleToBaseObjRestrictNatIso B S hS T).symm
 
 /-- **The canonical map of clause (2) at `τ = étale` is a transpose at the counit**, under the
 adjunction `a_X^* ⊣ a_{X,*}`: of the comparison of inverse images
 `AlgebraicGeometry.BigFppfOver.smallEtaleToBaseObjRestrictNatIso` at `𝒢|_{S_étale}` followed by
 the restriction of the counit of `a_S^* ⊣ a_{S,*}` at `𝒢`. -/
-public theorem etaleClause2Map_eq_homEquiv :
-    etaleClause2Map B S hS T G =
-      (smallEtaleToBaseModuleAdjunction B (objScheme B S hS T)
-          (contains_objScheme B S hS T) .fppf).homEquiv
-        ((objSmallEtalePullback B S hS T).obj
-          ((smallEtaleToBasePushforward B S hS .fppf).obj G))
-        ((objRestrict B S hS T).obj G)
-        ((smallEtaleToBaseObjRestrictNatIso B S hS T).inv.app
-            ((smallEtaleToBasePushforward B S hS .fppf).obj G) ≫
-          (objRestrict B S hS T).map
-            ((smallEtaleToBaseModuleAdjunction B S hS .fppf).counit.app G)) := by
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.etaleClause2Map_eq_homEquiv :
+    Stacks.AlgebraicGeometry.BigFppfOver.etaleClause2Map B S hS T G =
+      (Stacks.AlgebraicGeometry.BigFppfOver.smallEtaleToBaseModuleAdjunction B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T)
+          (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) .fppf).homEquiv
+        ((Stacks.AlgebraicGeometry.BigFppfOver.objSmallEtalePullback B S hS T).obj
+          ((Stacks.AlgebraicGeometry.BigFppfOver.smallEtaleToBasePushforward B S hS .fppf).obj G))
+        ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj G)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.smallEtaleToBaseObjRestrictNatIso B S hS T).inv.app
+            ((Stacks.AlgebraicGeometry.BigFppfOver.smallEtaleToBasePushforward B S hS .fppf).obj G) ≫
+          (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).map
+            ((Stacks.AlgebraicGeometry.BigFppfOver.smallEtaleToBaseModuleAdjunction B S hS .fppf).counit.app G)) := by
   refine Eq.trans ?_ (Adjunction.homEquiv_unit _ _ _ _).symm
   exact Eq.trans (Category.assoc _ _ _) (congrArg _ (Functor.map_comp _ _ _).symm)
 
@@ -386,20 +386,20 @@ followed by the identification `AlgebraicGeometry.BigFppfOver.etaleBaseChangeMat
 composite direct images.  So `AlgebraicGeometry.BigFppfOver.etaleClause2Map` is the base-change
 map of the square formed by `f_big`, `a_S`, `a_X` and `ε_f`, which is how the source describes
 the canonical map. -/
-public theorem etaleClause2Map_eq_homEquiv_symm :
-    etaleClause2Map B S hS T G =
-      ((objSmallEtaleAdjunction B S hS T).homEquiv
-          ((smallEtaleToBasePushforward B S hS .fppf).obj G)
-          (objSmallEtaleRestrict B S hS T G)).symm
-        ((smallEtaleToBasePushforward B S hS .fppf).map
-            ((objRestrictOverPullbackAdjunction B S hS T).unit.app G) ≫
-          (etaleBaseChangeMate B S hS T).hom.app ((objRestrict B S hS T).obj G)) := by
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.etaleClause2Map_eq_homEquiv_symm :
+    Stacks.AlgebraicGeometry.BigFppfOver.etaleClause2Map B S hS T G =
+      ((Stacks.AlgebraicGeometry.BigFppfOver.objSmallEtaleAdjunction B S hS T).homEquiv
+          ((Stacks.AlgebraicGeometry.BigFppfOver.smallEtaleToBasePushforward B S hS .fppf).obj G)
+          (Stacks.AlgebraicGeometry.BigFppfOver.objSmallEtaleRestrict B S hS T G)).symm
+        ((Stacks.AlgebraicGeometry.BigFppfOver.smallEtaleToBasePushforward B S hS .fppf).map
+            ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction B S hS T).unit.app G) ≫
+          (Stacks.AlgebraicGeometry.BigFppfOver.etaleBaseChangeMate B S hS T).hom.app ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj G)) := by
   have hkey := Stacks.Mates.homEquiv_homEquiv_counit_eq
-    (smallEtaleToBaseModuleAdjunction B S hS .fppf) (objRestrictOverPullbackAdjunction B S hS T)
-    (objSmallEtaleAdjunction B S hS T)
-    (smallEtaleToBaseModuleAdjunction B (objScheme B S hS T) (contains_objScheme B S hS T) .fppf)
-    (smallEtaleToBaseObjRestrictNatIso B S hS T) G
-  rw [Equiv.eq_symm_apply, etaleClause2Map_eq_homEquiv]
+    (Stacks.AlgebraicGeometry.BigFppfOver.smallEtaleToBaseModuleAdjunction B S hS .fppf) (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictOverPullbackAdjunction B S hS T)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objSmallEtaleAdjunction B S hS T)
+    (Stacks.AlgebraicGeometry.BigFppfOver.smallEtaleToBaseModuleAdjunction B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) .fppf)
+    (Stacks.AlgebraicGeometry.BigFppfOver.smallEtaleToBaseObjRestrictNatIso B S hS T) G
+  rw [Equiv.eq_symm_apply, Stacks.AlgebraicGeometry.BigFppfOver.etaleClause2Map_eq_homEquiv]
   refine Eq.trans ?_ (Eq.trans hkey ?_)
   · rfl
   · congr 2

@@ -53,7 +53,7 @@ from the Künneth formula for `X ×_k Y` with its two projections, in every bide
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.WeilCohomology Stacks.WeilCohomology.SmoothProjectiveScheme
 open scoped TensorProduct
-open AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent reindexHodgeDeg hodgeCohomologyCup
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent reindexHodgeDeg hodgeCohomologyCup
   hodgeCupProduct_add_left hodgeCupProduct_add_right reindexHodgeDeg_add)
 
 universe u

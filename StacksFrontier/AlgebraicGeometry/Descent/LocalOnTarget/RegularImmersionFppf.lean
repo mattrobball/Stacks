@@ -84,13 +84,15 @@ Stacks tag 02YM.
 * [Stacks Project, Definition 31.22.1 (Tag 063J)](https://stacks.math.columbia.edu/tag/063J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MorphismProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MorphismProperty
 open Stacks.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -100,23 +102,23 @@ universe u
 of finite presentation onto the open subscheme which is its image, followed by the inclusion of
 that open subscheme. The image is open because such a morphism is universally open. -/
 theorem exists_surjective_flat_lfp_onto_openImage
-    {V X : Scheme.{u}} (g : V ⟶ X) [Flat g] [LocallyOfFinitePresentation g] :
+    {V X : AlgebraicGeometry.Scheme.{u}} (g : V ⟶ X) [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFinitePresentation g] :
     ∃ (O : X.Opens) (gO : V ⟶ O.toScheme),
       (∀ x : X, x ∈ Set.range g.base → x ∈ O) ∧
-        Surjective gO ∧ Flat gO ∧ LocallyOfFinitePresentation gO ∧ gO ≫ O.ι = g := by
+        AlgebraicGeometry.Surjective gO ∧ AlgebraicGeometry.Flat gO ∧ AlgebraicGeometry.LocallyOfFinitePresentation gO ∧ gO ≫ O.ι = g := by
   let O : X.Opens := ⟨Set.range g.base, g.isOpenMap.isOpen_range⟩
   have hgRange : (⊤ : V.Opens) ≤ g ⁻¹ᵁ O := fun y _ => ⟨y, rfl⟩
   let gO : V ⟶ O.toScheme := V.topIso.inv ≫ g.resLE O ⊤ hgRange
   have hgOι : gO ≫ O.ι = g := by
     change V.topIso.inv ≫ (g.resLE O ⊤ hgRange ≫ O.ι) = g
-    rw [Scheme.Hom.resLE_comp_ι, ← Category.assoc, Scheme.toIso_inv_ι, Category.id_comp]
-  have hflat : Flat gO := by
+    rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, ← Category.assoc, AlgebraicGeometry.Scheme.toIso_inv_ι, Category.id_comp]
+  have hflat : AlgebraicGeometry.Flat gO := by
     dsimp only [gO]
     infer_instance
-  have hlfp : LocallyOfFinitePresentation gO := by
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation gO := by
     dsimp only [gO]
     infer_instance
-  have hsurj : Surjective gO := by
+  have hsurj : AlgebraicGeometry.Surjective gO := by
     refine ⟨fun z => ?_⟩
     obtain ⟨y, hy⟩ := z.property
     exact ⟨y, Subtype.ext ((congrArg (fun a : V ⟶ X => a y) hgOι).trans hy)⟩
@@ -137,25 +139,25 @@ morphism.
 Unlike `Stacks.Descent.isLocalAtTarget_fppfPrecoverage_of_descendsAlong` this does not ask for
 stability under arbitrary base change, which the regularity conditions on immersions do not
 have. -/
-theorem isLocalAtTarget_fppfPrecoverage_of_descendsAlong_fppf (P : MorphismProperty Scheme.{u})
-    [IsZariskiLocalAtTarget P] [Stacks.Descent.IsStableUnderFlatBaseChange P]
-    [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)] :
-    MorphismProperty.IsLocalAtTarget P Scheme.fppfPrecoverage := by
+theorem isLocalAtTarget_fppfPrecoverage_of_descendsAlong_fppf (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsZariskiLocalAtTarget P] [Stacks.Descent.IsStableUnderFlatBaseChange P]
+    [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)] :
+    MorphismProperty.IsLocalAtTarget P AlgebraicGeometry.Scheme.fppfPrecoverage := by
   refine MorphismProperty.IsLocalAtTarget.mk_of_iff fun X Y f R hR =>
     ⟨fun hf U g hg _ => ?_, fun h => ?_⟩
-  · have hg' : (@Flat ⊓ @LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) g := hR.2 ‹_›
-    have _ : Flat g := hg'.1
+  · have hg' : (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) g := hR.2 ‹_›
+    have _ : AlgebraicGeometry.Flat g := hg'.1
     exact (Stacks.Descent.IsStableUnderFlatBaseChange.isStableUnderBaseChangeAlong
       (P := P) g).of_isPullback (IsPullback.of_hasPullback f g) hf
   · obtain ⟨ι, Z, fam, rfl⟩ := R.exists_eq_ofArrows
     have hR' : Presieve.ofArrows Z fam ∈
-        Scheme.precoverage (@Flat ⊓ @LocallyOfFinitePresentation : MorphismProperty Scheme.{u})
+        AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u})
           Y := hR
-    obtain ⟨hjs, hfam⟩ := Iff.mp (Scheme.ofArrows_mem_precoverage_iff _) hR'
+    obtain ⟨hjs, hfam⟩ := Iff.mp (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _) hR'
     choose j hj using hjs
-    refine IsZariskiLocalAtTarget.of_forall_exists_morphismRestrict (P := P) fun y => ?_
-    have _ : Flat (fam (j y)) := (hfam (j y)).1
-    have _ : LocallyOfFinitePresentation (fam (j y)) := (hfam (j y)).2
+    refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_forall_exists_morphismRestrict (P := P) fun y => ?_
+    have _ : AlgebraicGeometry.Flat (fam (j y)) := (hfam (j y)).1
+    have _ : AlgebraicGeometry.LocallyOfFinitePresentation (fam (j y)) := (hfam (j y)).2
     obtain ⟨O, gO, hmem, hsurjO, hflatO, hlfpO, hfac⟩ :=
       exists_surjective_flat_lfp_onto_openImage (fam (j y))
     refine ⟨O, hmem y (hj y), ?_⟩
@@ -165,17 +167,17 @@ theorem isLocalAtTarget_fppfPrecoverage_of_descendsAlong_fppf (P : MorphismPrope
       exact (IsPullback.of_hasPullback f (fam (j y))).flip
     have hsnd : P (pullback.snd f O.ι) :=
       MorphismProperty.of_isPullback_of_descendsAlong
-        (Q := (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation : MorphismProperty Scheme.{u}))
+        (Q := (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}))
         (IsPullback.of_bot' htot (IsPullback.of_hasPullback f O.ι).flip) ⟨⟨hsurjO, hflatO⟩, hlfpO⟩
         (h _ ⟨j y⟩)
     have hres : P (f ∣_ O.ι.opensRange) :=
-      (MorphismProperty.arrow_mk_iso_iff P (morphismRestrictOpensRange f O.ι)).mpr hsnd
-    rwa [Scheme.Opens.opensRange_ι] at hres
+      (MorphismProperty.arrow_mk_iso_iff P (AlgebraicGeometry.morphismRestrictOpensRange f O.ι)).mpr hsnd
+    rwa [AlgebraicGeometry.Scheme.Opens.opensRange_ι] at hres
 
 /-! ### The regularity conditions, with no quasi-compactness and no immersion hypothesis -/
 
 variable {Seq : ∀ {A : Type u} [CommRing A] {r : ℕ}, (Fin r → A) → Prop}
-variable {Pred : ∀ {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i], Prop}
+variable {Pred : ∀ {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i], Prop}
 
 /-- **The uniform form of Stacks tag 0694 for the fppf topology.** A condition on immersions that
 is read off the kernel of a closed factor through any open in which the immersion is closed, whose
@@ -189,13 +191,13 @@ theorem isLocalAtTarget_immersionProperty_fppf
     (hSeq : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.Flat →
       ∀ {r : ℕ} (f : Fin r → A), Seq f → Seq fun i => φ (f i))
     (hdesc : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.FaithfullyFlat →
-      ∀ I : Ideal A, (I.map φ).IsLocallySpannedBy Seq → I.IsLocallySpannedBy Seq)
-    (hPred : ∀ {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] (V : X.Opens)
-      (jV : Z ⟶ V.toScheme) [IsClosedImmersion jV], jV ≫ V.ι = i →
+      ∀ I : Ideal A, (Ideal.IsLocallySpannedBy (I := (I.map φ)) Seq) → (Ideal.IsLocallySpannedBy (I := I) Seq))
+    (hPred : ∀ {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i] (V : X.Opens)
+      (jV : Z ⟶ V.toScheme) [AlgebraicGeometry.IsClosedImmersion jV], jV ≫ V.ι = i →
         (Pred i ↔ KerGeneratedBy Seq jV))
-    (hglue : ∀ {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] {ι : Type u} (V : ι → X.Opens),
+    (hglue : ∀ {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i] {ι : Type u} (V : ι → X.Opens),
       iSup V = ⊤ → (∀ k, Pred (i.resLE (V k) (i ⁻¹ᵁ V k) le_rfl)) → Pred i) :
-    MorphismProperty.IsLocalAtTarget (immersionProperty Pred) Scheme.fppfPrecoverage := by
+    MorphismProperty.IsLocalAtTarget (immersionProperty Pred) AlgebraicGeometry.Scheme.fppfPrecoverage := by
   have _ := immersionProperty_respectsIso hSeq hPred (Pred := Pred)
   have _ := immersionProperty_isStableUnderFlatBaseChange hSeq hPred (Pred := Pred)
   have _ := immersionProperty_isZariskiLocalAtTarget hSeq hPred hglue (Pred := Pred)
@@ -214,8 +216,8 @@ The tag asserts this for the fpqc topology, where it is false. -/
   sga "6 VII 1.5" "special case"]
 theorem isLocalAtTarget_koszulRegularImmersion_fppf :
     MorphismProperty.IsLocalAtTarget
-      (fun _ _ f => ∃ hf : IsImmersion f, @IsKoszulRegularImmersion _ _ f hf)
-      Scheme.fppfPrecoverage.{u} :=
+      (fun _ _ f => ∃ hf : AlgebraicGeometry.IsImmersion f, @IsKoszulRegularImmersion _ _ f hf)
+      AlgebraicGeometry.Scheme.fppfPrecoverage.{u} :=
   isLocalAtTarget_immersionProperty_fppf
     (Seq := fun f => Koszul.IsKoszulRegular f)
     (Pred := fun i => IsKoszulRegularImmersion i)
@@ -234,8 +236,8 @@ The tag asserts this for the fpqc topology, where it is false. -/
     "h1_regular, erratum: fppf in place of fpqc; counterexample Stacks.Descent.counterexampleHom"]
 theorem isLocalAtTarget_h1RegularImmersion_fppf :
     MorphismProperty.IsLocalAtTarget
-      (fun _ _ f => ∃ hf : IsImmersion f, @IsH1RegularImmersion _ _ f hf)
-      Scheme.fppfPrecoverage.{u} :=
+      (fun _ _ f => ∃ hf : AlgebraicGeometry.IsImmersion f, @IsH1RegularImmersion _ _ f hf)
+      AlgebraicGeometry.Scheme.fppfPrecoverage.{u} :=
   isLocalAtTarget_immersionProperty_fppf
     (Seq := fun f => Koszul.IsH1Regular f)
     (Pred := fun i => IsH1RegularImmersion i)
@@ -255,9 +257,9 @@ The tag asserts this for the fpqc topology, where it is false. -/
   ega "IV 19.1.5" "(ii), special case"]
 theorem isLocalAtTarget_quasiRegularImmersion_fppf :
     MorphismProperty.IsLocalAtTarget
-      (fun _ _ f => ∃ hf : IsImmersion f,
+      (fun _ _ f => ∃ hf : AlgebraicGeometry.IsImmersion f,
         @RegularIdealSheaf.IsQuasiRegularImmersion _ _ f hf)
-      Scheme.fppfPrecoverage.{u} :=
+      AlgebraicGeometry.Scheme.fppfPrecoverage.{u} :=
   isLocalAtTarget_immersionProperty_fppf
     (Seq := fun {A} _ _ f => RingTheory.Sequence.IsQuasiRegular A (List.ofFn f))
     (Pred := fun i => RegularIdealSheaf.IsQuasiRegularImmersion i)
@@ -273,3 +275,4 @@ theorem isLocalAtTarget_quasiRegularImmersion_fppf :
 end AlgebraicGeometry
 
 end
+end Stacks

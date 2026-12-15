@@ -82,15 +82,17 @@ base change with the descent above.
 * [Stacks Project, Tag 0APZ](https://stacks.math.columbia.edu/tag/0APZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Base change -/
 
@@ -120,8 +122,8 @@ theorem map_injective_of_surjective_etale
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)}
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     {V T : BigFppfOver B S hS} (q : V ⟶ T)
-    (hs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (he : Etale ((BigFppfOver.toScheme B S hS).map q)) :
+    (hs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (he : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q)) :
     Function.Injective (F.map q.op) := by
   have hc : Sieve.generate (Presieve.singleton q) ∈ BigFppfOver.topology B S hS T := by
     rw [GrothendieckTopology.mem_over_iff, Sieve.overEquiv_generate]
@@ -144,10 +146,10 @@ theorem small_of_relative_surjective_etale
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)}
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F) (a : G ⟶ F)
     (hs : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) a)
     (he : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) a)
     [FunctorToTypes.Small.{u} G] : FunctorToTypes.Small.{u} F := by
   classical
@@ -369,7 +371,7 @@ private theorem isAlgebraicSpaceULift_of_isRepresentableByAlgebraicSpacesULift
       (isAlgebraicSpaceULift_of_iso B S hS eG.symm hG)
   exact isAlgebraicSpaceULift_of_iso B S hS eF
     ((isAlgebraicSpaceULift_comp_uliftFunctor_iff B S hS F').mpr
-      (_root_.AlgebraicGeometry.isAlgebraicSpace_of_isRepresentableByAlgebraicSpaces
+      (AlgebraicGeometry.isAlgebraicSpace_of_isRepresentableByAlgebraicSpaces
         B S hS a' ha' hG'))
 
 /-! ### Composition -/
@@ -430,3 +432,4 @@ theorem isRepresentableByAlgebraicSpacesULift_of_comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

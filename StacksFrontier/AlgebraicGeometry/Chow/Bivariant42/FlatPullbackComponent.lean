@@ -68,13 +68,13 @@ namespace Stacks.Chow
 
 /-- The kernel ideal sheaf of a closed immersion with integral source is radical. -/
 private theorem integral_closedImmersion_ker_radical {Y Z : Scheme.{u}}
-    (i : Z ⟶ Y) [IsClosedImmersion i] [IsIntegral Z] :
+    (i : Z ⟶ Y) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] :
     i.ker.radical = i.ker := by
   ext U a
   rw [Scheme.IdealSheafData.radical_ideal, Scheme.Hom.ker_apply]
   refine ⟨fun ha => ?_, fun ha => Ideal.mem_radical_iff.mpr ⟨1, by simp [ha]⟩⟩
   obtain ⟨n, hn⟩ := Ideal.mem_radical_iff.mp ha
-  have hred : IsReduced Γ(Z, i ⁻¹ᵁ U) := IsReduced.component_reduced (i ⁻¹ᵁ U)
+  have hred : _root_.IsReduced Γ(Z, i ⁻¹ᵁ U) := IsReduced.component_reduced (i ⁻¹ᵁ U)
   exact RingHom.mem_ker.mpr ((isReduced_iff _).mp hred _
     ⟨n, by simpa only [map_pow] using RingHom.mem_ker.mp hn⟩)
 
@@ -92,7 +92,7 @@ theorem closure_range_eq_closure_generic_image {X Y : Type u}
 /-- For an integral closed subscheme, the ideal sheaf cutting out the reduced closure of the
 image of the generic point is the kernel of the closed immersion. -/
 private theorem vanishingIdeal_closure_image_generic_eq_ker {Y Z : Scheme.{u}}
-    (i : Z ⟶ Y) [IsClosedImmersion i] [IsIntegral Z] (ξ : genericPoints Z) :
+    (i : Z ⟶ Y) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] (ξ : genericPoints Z) :
     Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({i ξ.val} : Set Y)) = i.ker := by
   have hξeq : ξ.val = genericPoint Z := by
     simpa [genericPoints_eq_singleton] using ξ.property
@@ -283,9 +283,9 @@ private lemma snd_genericPoint_pullback_eq
     {X Y Z : Scheme.{u}} [IsLocallyNoetherian Y]
     (f : X ⟶ Y) [LocallyOfFiniteType f] [Flat f]
     (i : Z ⟶ Y) [IrreducibleSpace Z]
-    (ξ : genericPoints (pullback f i : Scheme.{u})) :
+    (ξ : genericPoints (Limits.pullback f i : Scheme.{u})) :
     (pullback.snd f i) ξ.val = genericPoint Z := by
-  let P := pullback f i
+  let P := Limits.pullback f i
   let p : P ⟶ Z := pullback.snd f i
   let W := genericPoints.component ξ
   have hξ : ξ.val = W.property.1.genericPoint := (genericPoints.isGenericPoint ξ).eq
@@ -309,7 +309,7 @@ private lemma snd_genericPoint_pullback_eq
 coefficient one at the image of the generic point of `Z`. -/
 theorem cycleAssociatedToClosedSubscheme_isIntegral_apply_genericPoint (C : ChowSituation.{u})
     {Y Z : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
-    (i : Z ⟶ Y) [IsClosedImmersion i] [IsIntegral Z] (k : ℤ)
+    (i : Z ⟶ Y) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] (k : ℤ)
     (hdim : relativeDimension C.dimensionFunction sY (i (genericPoint Z)) = k) :
     (cycleAssociatedToClosedSubscheme C sY i k).val (i (genericPoint Z)) = 1 := by
   let η : genericPoints Z := ⟨genericPoint Z, by simp [genericPoints_eq_singleton]⟩
@@ -320,7 +320,7 @@ theorem cycleAssociatedToClosedSubscheme_isIntegral_apply_genericPoint (C : Chow
 other than the image of the generic point of `Z`: that image is the only generic point. -/
 theorem cycleAssociatedToClosedSubscheme_isIntegral_apply_of_ne (C : ChowSituation.{u})
     {Y Z : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
-    (i : Z ⟶ Y) [IsClosedImmersion i] [IsIntegral Z] (k : ℤ) {y : Y}
+    (i : Z ⟶ Y) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] (k : ℤ) {y : Y}
     (hy : y ≠ i (genericPoint Z)) :
     (cycleAssociatedToClosedSubscheme C sY i k).val y = 0 := by
   refine cycleAssociatedToClosedSubscheme_apply_eq_zero C sY i k y ?_
@@ -333,7 +333,7 @@ inverse image along `f` of the reduced closure of that point has the same coeffi
 categorical pullback `X' ×_X Z`: the two cut out isomorphic closed subschemes of `X'`. -/
 theorem closedSubschemeCycleCoeff_comap_eq_pullbackFst (C : ChowSituation.{u})
     {X' X Z : Scheme.{u}} (sX' : X' ⟶ C.S) [LocallyOfFiniteType sX']
-    (f : X' ⟶ X) (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+    (f : X' ⟶ X) (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
     (j : ℤ) (x : X') (hx : f x = i (genericPoint Z)) :
     closedSubschemeCycleCoeff C sX'
         (((Scheme.IdealSheafData.vanishingIdeal
@@ -365,7 +365,7 @@ theorem closedSubschemeCycleCoeff_pullbackFst_eq_zero (C : ChowSituation.{u})
     {X' X Z : Scheme.{u}} (sX' : X' ⟶ C.S) [LocallyOfFiniteType sX']
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
     (f : X' ⟶ X) [LocallyOfFiniteType f] [Flat f]
-    (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+    (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
     (j : ℤ) (x : X') (hx : f x ≠ i (genericPoint Z)) :
     closedSubschemeCycleCoeff C sX' (pullback.fst f i) j x = 0 := by
   classical
@@ -376,7 +376,7 @@ theorem closedSubschemeCycleCoeff_pullbackFst_eq_zero (C : ChowSituation.{u})
   apply hx
   rw [← snd_genericPoint_pullback_eq f i ξ]
   simpa only [Scheme.Hom.comp_apply] using
-    congrArg (fun q : (pullback f i : Scheme) ⟶ X => q ξ.val) pullback.condition
+    congrArg (fun q : (Limits.pullback f i : Scheme) ⟶ X => q ξ.val) pullback.condition
 
 end Stacks.Chow
 

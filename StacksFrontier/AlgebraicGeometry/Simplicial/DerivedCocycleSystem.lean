@@ -85,9 +85,10 @@ the images of the factors as hypotheses so that the mixed spellings are resolved
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sites
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Sites
 open scoped Simplicial ZeroObject
 
 namespace CategoryTheory
@@ -400,7 +401,7 @@ variable {S} in
 /-- The transition of a simplicial system along a simplex map is determined, up to transport,
 by the simplex map: equal simplex maps have transitions differing by the transport of derived
 inverse images. -/
-theorem _root_.CategoryTheory.SimplicialDerivedSystem.map_eq_of_eq
+theorem _root_.Stacks.CategoryTheory.SimplicialDerivedSystem.map_eq_of_eq
     (K : SimplicialDerivedSystem S) {m n : SimplexCategory} {k k' : m ⟶ n} (hk : k = k') :
     K.map k = (eqToHom (congrArg (fun j => derivedInverseImage S j) hk)).app (K.obj m) ≫
       K.map k' := by
@@ -412,7 +413,7 @@ variable {S} in
 the unit comparison `f_{id}⁻¹ ≅ id`: the cocycle condition at `(𝟙 n, 𝟙 n)` makes the transition
 an idempotent up to the compositor, and the right unit law identifies the compositor with the
 inverse of the unit. -/
-theorem _root_.CategoryTheory.SimplicialDerivedSystem.map_id_of_isIso
+theorem _root_.Stacks.CategoryTheory.SimplicialDerivedSystem.map_id_of_isIso
     (K : SimplicialDerivedSystem S) (n : SimplexCategory) [IsIso (K.map (𝟙 n))] :
     K.map (𝟙 n) = (derivedInverseImageIdIso S n).hom.app (K.obj n) := by
   have hcomp := K.map_comp (𝟙 n) (𝟙 n)
@@ -429,7 +430,7 @@ theorem _root_.CategoryTheory.SimplicialDerivedSystem.map_id_of_isIso
 variable {S} in
 /-- In a cartesian simplicial system the transition along `𝟙 n` is the unit comparison
 `f_{id}⁻¹ ≅ id`. -/
-theorem _root_.CategoryTheory.SimplicialDerivedSystem.Cartesian.map_id
+theorem _root_.Stacks.CategoryTheory.SimplicialDerivedSystem.Cartesian.map_id
     {K : SimplicialDerivedSystem S} (hK : K.Cartesian) (n : SimplexCategory) :
     K.map (𝟙 n) = (derivedInverseImageIdIso S n).hom.app (K.obj n) := by
   have := hK (𝟙 n)
@@ -1003,3 +1004,4 @@ end SimplicialSiteSituation
 end CategoryTheory
 
 end
+end Stacks

@@ -45,6 +45,7 @@ is built from `ΓObjEquivHom` and the inverse-image adjunction, and relating it 
 impossible without a bridge between the adjoint and the limit descriptions.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -52,6 +53,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe w v u v₂ u₂
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {A : Type u₂} [Category.{v₂} A] [HasWeakSheafify J A] [HasGlobalSectionsFunctor J A]
@@ -64,10 +66,10 @@ restriction map to `U`.
 This is the bridge between the two descriptions of `CategoryTheory.Sheaf.Γ` — right adjoint of the
 constant sheaf functor, and limit of the underlying presheaf — which Mathlib defines both of and
 never compares. -/
-lemma ΓHomEquiv_symm_app {X : A} {F : Sheaf J A} (s : X ⟶ (Γ J A).obj F) (U : Cᵒᵖ) :
-    (ΓHomEquiv.symm s).app U = s ≫ F.ΓRes U := by
+lemma ΓHomEquiv_symm_app {X : A} {F : Sheaf J A} (s : X ⟶ (CategoryTheory.Sheaf.Γ J A).obj F) (U : Cᵒᵖ) :
+    (CategoryTheory.Sheaf.ΓHomEquiv.symm s).app U = s ≫ F.ΓRes U := by
   conv_lhs => rw [← Category.comp_id s]
-  rw [ΓHomEquiv_naturality_left_symm]
+  rw [CategoryTheory.Sheaf.ΓHomEquiv_naturality_left_symm]
   simp only [NatTrans.comp_app, Functor.const_map_app]
   rfl
 
@@ -83,7 +85,7 @@ The sheafification half stays in `CategoryTheory.Adjunction.homEquiv` form: no
 `CategoryTheory.GrothendieckTopology.toSheafify` appears, so a consumer continues with that
 adjunction's own naturality rather than with the sheafification unit. -/
 lemma constantSheafΓAdj_homEquiv_symm_app {X : A} {F : Sheaf J A}
-    (s : X ⟶ (Γ J A).obj F) (U : Cᵒᵖ) :
+    (s : X ⟶ (CategoryTheory.Sheaf.Γ J A).obj F) (U : Cᵒᵖ) :
     ((sheafificationAdjunction J A).homEquiv ((Functor.const Cᵒᵖ).obj X) F
         (((constantSheafΓAdj J A).homEquiv X F).symm s)).app U = s ≫ F.ΓRes U :=
   ΓHomEquiv_symm_app s U
@@ -138,10 +140,10 @@ to say anything about `CategoryTheory.Sheaf.ΓRes`: the sheafification half is l
 `CategoryTheory.GrothendieckTopology.toSheafify` appears. -/
 lemma sheafificationAdjunction_homEquiv_ΓObjEquivHom_app_apply [HasWeakSheafify J (Type w)]
     [HasGlobalSectionsFunctor J (Type w)] {X : Type w} [Unique X] {F : Sheaf J (Type w)}
-    (x : (Γ J (Type w)).obj F) (U : Cᵒᵖ) :
+    (x : (CategoryTheory.Sheaf.Γ J (Type w)).obj F) (U : Cᵒᵖ) :
     ((sheafificationAdjunction J (Type w)).homEquiv ((Functor.const Cᵒᵖ).obj X) F
-        (ΓObjEquivHom J F X x)).app U (default : X) = F.ΓRes U x := by
-  rw [show ΓObjEquivHom J F X x =
+        (CategoryTheory.Sheaf.ΓObjEquivHom J F X x)).app U (default : X) = F.ΓRes U x := by
+  rw [show CategoryTheory.Sheaf.ΓObjEquivHom J F X x =
     ((constantSheafΓAdj J (Type w)).homEquiv X F).symm
       (TypeCat.homEquiv.symm fun _ => x) from rfl, constantSheafΓAdj_homEquiv_symm_app]
   rfl
@@ -166,15 +168,15 @@ section of `X_J` corresponding to the identity: by
 `x`. So no description of `Sheaf.Γ` beyond its naturality is used. -/
 lemma ΓObjEquivHom_hom_app_apply [HasWeakSheafify J (Type w)]
     [HasGlobalSectionsFunctor J (Type w)] {X : Type w} [Unique X] {F : Sheaf J (Type w)}
-    (x : (Γ J (Type w)).obj F) (U : Cᵒᵖ)
+    (x : (CategoryTheory.Sheaf.Γ J (Type w)).obj F) (U : Cᵒᵖ)
     [Subsingleton (((constantSheaf J (Type w)).obj X).obj.obj U)]
     (p : ((constantSheaf J (Type w)).obj X).obj.obj U) :
-    (ΓObjEquivHom J F X x).hom.app U p = F.ΓRes U x := by
-  have hx : (Γ J (Type w)).map (ΓObjEquivHom J F X x)
-      ((ΓObjEquivHom J ((constantSheaf J (Type w)).obj X) X).symm (𝟙 _)) = x := by
-    rw [← ΓObjEquivHom_naturality_symm, Category.id_comp, Equiv.symm_apply_apply]
-  have h := ConcreteCategory.congr_hom (ΓRes_naturality (ΓObjEquivHom J F X x) U)
-    ((ΓObjEquivHom J ((constantSheaf J (Type w)).obj X) X).symm (𝟙 _))
+    (CategoryTheory.Sheaf.ΓObjEquivHom J F X x).hom.app U p = F.ΓRes U x := by
+  have hx : (CategoryTheory.Sheaf.Γ J (Type w)).map (CategoryTheory.Sheaf.ΓObjEquivHom J F X x)
+      ((CategoryTheory.Sheaf.ΓObjEquivHom J ((constantSheaf J (Type w)).obj X) X).symm (𝟙 _)) = x := by
+    rw [← CategoryTheory.Sheaf.ΓObjEquivHom_naturality_symm, Category.id_comp, Equiv.symm_apply_apply]
+  have h := ConcreteCategory.congr_hom (CategoryTheory.Sheaf.ΓRes_naturality (CategoryTheory.Sheaf.ΓObjEquivHom J F X x) U)
+    ((CategoryTheory.Sheaf.ΓObjEquivHom J ((constantSheaf J (Type w)).obj X) X).symm (𝟙 _))
   rw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply, hx] at h
   rw [h]
   congr 1
@@ -183,3 +185,4 @@ lemma ΓObjEquivHom_hom_app_apply [HasWeakSheafify J (Type w)]
 end CategoryTheory.Sheaf
 
 end
+end Stacks

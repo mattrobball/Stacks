@@ -65,13 +65,15 @@ cokernel projection, and nothing further is known about either.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 noncomputable section
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 variable {X : TopCat.{u}}
   (𝒪 : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (x : X)
@@ -214,3 +216,4 @@ theorem isIso_cokernelDesc_iff_forall_bijective_liftQ
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

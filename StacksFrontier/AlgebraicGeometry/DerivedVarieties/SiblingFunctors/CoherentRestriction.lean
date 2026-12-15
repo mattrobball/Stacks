@@ -47,23 +47,25 @@ sequence of that triangle is the short exact sequence `0 → H(A) → H(B) → H
 * [Stacks Project, Tag 0FZV](https://stacks.math.columbia.edu/tag/0FZV)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 section Single
 
-variable (X : Scheme.{u}) [IsNoetherian X]
+variable (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
 
 /-- The inclusion `Coh(𝒪_X) ⥤ D^b_Coh(𝒪_X)` followed by the inclusion of `D^b_Coh(𝒪_X)` into
 `D(𝒪_X)` is the inclusion of the coherent modules into all modules followed by the degree-zero
@@ -116,7 +118,7 @@ instance linear_boundedCoherentSingleFunctor : (boundedCoherentSingleFunctor X).
 
 end Linear
 
-omit [IsNoetherian X] in
+omit [AlgebraicGeometry.IsNoetherian X] in
 /-- **There are no negative `Ext`s between coherent modules in `D^b_Coh(𝒪_X)`**: a morphism from
 a coherent module placed in degree zero to the shift by `q < 0` of another one vanishes. -/
 lemma subsingleton_hom_boundedCoherentSingle_shift
@@ -144,7 +146,7 @@ end Single
 
 section Restriction
 
-variable {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
   (F : (DerivedCategoryB.derivedCategoryBBounded (coherentInModules X)).FullSubcategory ⥤
     (DerivedCategoryB.derivedCategoryBBounded (coherentInModules Y)).FullSubcategory)
   (hF : ∀ A, (boundedCoherentSingleFunctor Y).essImage
@@ -167,7 +169,7 @@ def coherentRestrictionOfBoundedCoherentIso :
       boundedCoherentSingleFunctor X ⋙ F :=
   Functor.essImage.liftFunctorCompIso _ _ _
 
-omit [IsNoetherian X] [IsNoetherian Y] in
+omit [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] in
 /-- The degree-`n` cohomology of the image under `F` of a coherent module vanishes for `n ≠ 0`. -/
 lemma isZero_homology_boundedCoherent_restriction
     (A : SheafOfModules.CoherentModules X.ringCatSheaf)
@@ -230,7 +232,7 @@ end Linear
 
 variable [F.CommShift ℤ] [F.IsTriangulated]
 
-omit [IsNoetherian X] [IsNoetherian Y] in
+omit [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] in
 /-- **The restriction of an exact functor carries short exact sequences of coherent modules to
 short exact sequences.** -/
 lemma shortExact_map_coherentRestrictionOfBoundedCoherent
@@ -263,7 +265,7 @@ lemma shortExact_map_coherentRestrictionOfBoundedCoherent
     (coherentInModules Y).ι.epi_of_epi_map hι.epi_g
   exact ⟨(ShortComplex.exact_map_iff_of_faithful _ (coherentInModules Y).ι).1 hι.exact⟩
 
-omit [IsNoetherian X] [IsNoetherian Y] in
+omit [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] in
 /-- **The restriction of an exact functor `D^b_Coh(𝒪_X) ⥤ D^b_Coh(𝒪_Y)` to the coherent modules
 is an exact functor `Coh(𝒪_X) ⥤ Coh(𝒪_Y)`.** -/
 theorem exactFunctor_coherentRestrictionOfBoundedCoherent :
@@ -277,15 +279,15 @@ section PerfectSiblings
 
 /-! ### Sibling functors between perfect derived categories -/
 
-variable {X Y : Scheme.{u}} {hX : IsRegular X} {hY : IsRegular Y} [IsNoetherian X]
-  [IsNoetherian Y]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} {hX : IsRegular X} {hY : IsRegular Y} [AlgebraicGeometry.IsNoetherian X]
+  [AlgebraicGeometry.IsNoetherian Y]
   {F F' : (perfectInModules X).FullSubcategory ⥤ (perfectInModules Y).FullSubcategory}
   {_ : F.CommShift ℤ} {_ : F.IsTriangulated} {_ : F'.CommShift ℤ} {_ : F'.IsTriangulated}
 
 /-- The inclusion `D^b_Coh(𝒪_X) ⥤ D_perf(𝒪_X)` coming from the equality of the two properties on a
 regular scheme ([Stacks, Tag 0FDC]) is essentially surjective: every perfect object is bounded
 with coherent cohomology. -/
-private lemma essSurj_ιOfLE_perfectInModules_ge (X : Scheme.{u}) (hX : IsRegular X)
+private lemma essSurj_ιOfLE_perfectInModules_ge (X : AlgebraicGeometry.Scheme.{u}) (hX : IsRegular X)
     [CompactSpace X] :
     (ObjectProperty.ιOfLE (perfectInModules_eq_derivedCategoryBBounded X hX).ge).EssSurj :=
   ⟨fun K => ⟨⟨K.obj, (perfectInModules_eq_derivedCategoryBBounded X hX).le _ K.property⟩,
@@ -293,8 +295,8 @@ private lemma essSurj_ιOfLE_perfectInModules_ge (X : Scheme.{u}) (hX : IsRegula
 
 /-- The functor `D^b(Coh(𝒪_X)) ⥤ D_perf(𝒪_X)` is an equivalence on a Noetherian regular scheme
 ([Stacks, Tag 0FDB] and [Stacks, Tag 0FDC]). -/
-private lemma isEquivalence_perfectSiblingComparison (X : Scheme.{u}) (hX : IsRegular X)
-    [IsNoetherian X] :
+private lemma isEquivalence_perfectSiblingComparison (X : AlgebraicGeometry.Scheme.{u}) (hX : IsRegular X)
+    [AlgebraicGeometry.IsNoetherian X] :
     (coherentToModulesDerivedBounded X ⋙
       ObjectProperty.ιOfLE (perfectInModules_eq_derivedCategoryBBounded X hX).ge).IsEquivalence :=
   have := essSurj_ιOfLE_perfectInModules_ge X hX
@@ -354,3 +356,4 @@ end PerfectSiblings
 end AlgebraicGeometry
 
 end
+end Stacks

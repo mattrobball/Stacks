@@ -83,11 +83,13 @@ Stacks 0694 is supplied to it.
 * [Stacks Project, Tag 09RX](https://stacks.math.columbia.edu/tag/09RX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -95,7 +97,7 @@ universe u
 instance search times out finding them through the functor-category limit instances. -/
 local instance (priority := high) hasLimit_cospan_presheaf_RegularImmersionFlatBaseChange
     (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : X ⟶ Z) (g : Y ⟶ Z) : HasLimit (cospan f g) :=
   @HasLimitsOfShape.has_limit _ _ _ _ functorCategoryHasLimitsOfShape _
 
@@ -109,22 +111,22 @@ along `g`, the represented base change of `i'` to every étale scheme chart of `
 
 The conclusion is stated for the canonical represented base change `hi'.snd q'`; since `P`
 respects isomorphisms, the same holds for any other choice. -/
-theorem forall_etale_chart_of_isPullback_of_isFlat (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (P : MorphismProperty Scheme.{u})
-    (hPloc : P.IsLocalAtTarget Scheme.etalePrecoverage)
-    (hPflat : ∀ {Z₀ X₀ Z₁ X₁ : Scheme.{u}} {i₀ : Z₀ ⟶ X₀} {i₁ : Z₁ ⟶ X₁} {c₀ : Z₁ ⟶ Z₀}
+theorem forall_etale_chart_of_isPullback_of_isFlat (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (hPloc : P.IsLocalAtTarget AlgebraicGeometry.Scheme.etalePrecoverage)
+    (hPflat : ∀ {Z₀ X₀ Z₁ X₁ : AlgebraicGeometry.Scheme.{u}} {i₀ : Z₀ ⟶ X₀} {i₁ : Z₁ ⟶ X₁} {c₀ : Z₁ ⟶ Z₀}
       {b : X₁ ⟶ X₀}, _root_.AlgebraicGeometry.Flat b → IsPullback i₁ c₀ b i₀ → P i₀ → P i₁)
     {Z X X' Z' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     {i : Z ⟶ X} {g : X' ⟶ X} {i' : Z' ⟶ X'} {c : Z' ⟶ Z}
     (H : IsPullback i' c g i) (hg : IsFlat B S hS g)
     (hi : yoneda.relativelyRepresentable i)
     (hall : ∀ (V : BigFppfOver B S hS) (q : yoneda.obj V ⟶ X),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf q →
       P ((BigFppfOver.toScheme B S hS).map (hi.snd q)))
     (hi' : yoneda.relativelyRepresentable i') (V' : BigFppfOver B S hS)
     (q' : yoneda.obj V' ⟶ X')
-    (hq' : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hq' : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q') :
     P ((BigFppfOver.toScheme B S hS).map (hi'.snd q')) := by
   have := hPloc
@@ -136,15 +138,15 @@ theorem forall_etale_chart_of_isPullback_of_isFlat (B : BigFppfSite.{u}) (S : Sc
   -- pulled back along `q' ≫ g` it gives a chart `W` of `X'` lying over the chart `V` of `X`
   obtain ⟨W, π, fstW, hWpb⟩ := hqEtale.1 (q' ≫ g)
   obtain ⟨r, rfl⟩ := yoneda.map_surjective fstW
-  have hπEtale : Etale (T.map π) := hqEtale.2 (q' ≫ g) (yoneda.map r) π hWpb
-  have hπSurj : Surjective (T.map π) := hqSurj.2 (q' ≫ g) (yoneda.map r) π hWpb
+  have hπEtale : AlgebraicGeometry.Etale (T.map π) := hqEtale.2 (q' ≫ g) (yoneda.map r) π hWpb
+  have hπSurj : AlgebraicGeometry.Surjective (T.map π) := hqSurj.2 (q' ≫ g) (yoneda.map r) π hWpb
   have haEtale : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf (yoneda.map π ≫ q') :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf (yoneda.map π ≫ q') :=
     etale_comp_of_scheme B S hS π q' hπEtale hq'
   have hcomm : yoneda.map r ≫ q = (yoneda.map π ≫ q') ≫ g :=
     hWpb.w.trans (Category.assoc _ _ _).symm
   -- `r` is the morphism of schemes underlying a commuting square of étale charts of `g`
-  have hrFlat : Flat (T.map r) :=
+  have hrFlat : AlgebraicGeometry.Flat (T.map r) :=
     hg W V (yoneda.map π ≫ q') q r haEtale hqEtale hcomm
   -- the two descriptions of the base change of `i` to `W`
   have hLeft : IsPullback (yoneda.map (pullback.fst (hi.snd q) r) ≫ hi.fst q)
@@ -189,9 +191,9 @@ theorem forall_etale_chart_of_isPullback_of_isFlat (B : BigFppfSite.{u}) (S : Sc
   have hCanon : P (pullback.snd (T.map (hi'.snd q')) (T.map π)) := by
     apply (P.cancel_left_of_respectsIso hA'Sch.isoPullback.hom _).mp
     simpa only [hA'Sch.isoPullback_hom_snd] using hβ'
-  have hCover : Presieve.singleton (T.map π) ∈ Scheme.etalePrecoverage.coverings _ := by
-    rw [Scheme.etalePrecoverage]
-    exact (Scheme.singleton_mem_precoverage_iff (@Etale) (T.map π)).2 ⟨hπSurj.surj, hπEtale⟩
+  have hCover : Presieve.singleton (T.map π) ∈ AlgebraicGeometry.Scheme.etalePrecoverage.coverings _ := by
+    rw [AlgebraicGeometry.Scheme.etalePrecoverage]
+    exact (AlgebraicGeometry.Scheme.singleton_mem_precoverage_iff (@AlgebraicGeometry.Etale) (T.map π)).2 ⟨hπSurj.surj, hπEtale⟩
   apply MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd (P := P) hCover
   intro U₀ g₀ _ hg₀
   cases hg₀
@@ -204,7 +206,7 @@ theorem forall_etale_chart_of_isPullback_of_isFlat (B : BigFppfSite.{u}) (S : Sc
 flat and let `i' : Z' ⟶ X'` be a base change of `i` along `g`. Then `i'` is a Koszul-regular
 immersion. -/
 theorem isKoszulRegularImmersion_of_isPullback_of_isFlat (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X X' Z' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     {i : Z ⟶ X} {g : X' ⟶ X} {i' : Z' ⟶ X'} {c : Z' ⟶ Z}
     (H : IsPullback i' c g i) (hg : IsFlat B S hS g)
@@ -217,11 +219,11 @@ theorem isKoszulRegularImmersion_of_isPullback_of_isFlat (B : BigFppfSite.{u})
   refine forall_etale_chart_of_isPullback_of_isFlat B S hS
     (fun _ _ f ↦ ∃ hf : _root_.AlgebraicGeometry.IsImmersion f,
       @_root_.Stacks.AlgebraicGeometry.RegularIdealSheaf.IsKoszulRegularImmersion _ _ f hf)
-    _root_.AlgebraicGeometry.isLocalAtTarget_koszulRegularImmersion_etale.{u}
+    isLocalAtTarget_koszulRegularImmersion_etale.{u}
     (fun hb Hsq hP ↦ ?_) hX H hg hiRep hall hi'Rep V' q' hq'
   obtain ⟨hii, hK⟩ := hP
   have hij := MorphismProperty.of_isPullback
-    (P := (@_root_.AlgebraicGeometry.IsImmersion : MorphismProperty Scheme.{u})) Hsq.flip hii
+    (P := (@_root_.AlgebraicGeometry.IsImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u})) Hsq.flip hii
   exact ⟨hij, _root_.Stacks.AlgebraicGeometry.isKoszulRegularImmersion_of_isPullback_of_flat
     Hsq hK⟩
 
@@ -229,7 +231,7 @@ theorem isKoszulRegularImmersion_of_isPullback_of_isFlat (B : BigFppfSite.{u})
 Koszul-regular immersion `i : Z ⟶ X` of algebraic spaces over `S` along a flat morphism
 `g : X' ⟶ X` is a Koszul-regular immersion. -/
 @[stacks 09RX "koszul"]
-theorem isKoszulRegularImmersion_pullback_snd_of_isFlat (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isKoszulRegularImmersion_pullback_snd_of_isFlat (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {Z X X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (i : Z ⟶ X) (g : X' ⟶ X) (hg : IsFlat B S hS g)
     (hi : IsKoszulRegularImmersion B S hS i) :
@@ -243,7 +245,7 @@ theorem isKoszulRegularImmersion_pullback_snd_of_isFlat (B : BigFppfSite.{u}) (S
 `i : Z ⟶ X` be an `H₁`-regular immersion of algebraic spaces over `S`, let `g : X' ⟶ X` be
 flat and let `i' : Z' ⟶ X'` be a base change of `i` along `g`. Then `i'` is an `H₁`-regular
 immersion. -/
-theorem isH1RegularImmersion_of_isPullback_of_isFlat (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isH1RegularImmersion_of_isPullback_of_isFlat (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S)
     {Z X X' Z' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     {i : Z ⟶ X} {g : X' ⟶ X} {i' : Z' ⟶ X'} {c : Z' ⟶ Z}
@@ -257,11 +259,11 @@ theorem isH1RegularImmersion_of_isPullback_of_isFlat (B : BigFppfSite.{u}) (S : 
   refine forall_etale_chart_of_isPullback_of_isFlat B S hS
     (fun _ _ f ↦ ∃ hf : _root_.AlgebraicGeometry.IsImmersion f,
       @_root_.Stacks.AlgebraicGeometry.RegularIdealSheaf.IsH1RegularImmersion _ _ f hf)
-    _root_.AlgebraicGeometry.isLocalAtTarget_h1RegularImmersion_etale.{u}
+    isLocalAtTarget_h1RegularImmersion_etale.{u}
     (fun hb Hsq hP ↦ ?_) hX H hg hiRep hall hi'Rep V' q' hq'
   obtain ⟨hii, hK⟩ := hP
   have hij := MorphismProperty.of_isPullback
-    (P := (@_root_.AlgebraicGeometry.IsImmersion : MorphismProperty Scheme.{u})) Hsq.flip hii
+    (P := (@_root_.AlgebraicGeometry.IsImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u})) Hsq.flip hii
   exact ⟨hij, _root_.Stacks.AlgebraicGeometry.isH1RegularImmersion_of_isPullback_of_flat
     Hsq hK⟩
 
@@ -269,7 +271,7 @@ theorem isH1RegularImmersion_of_isPullback_of_isFlat (B : BigFppfSite.{u}) (S : 
 `H₁`-regular immersion `i : Z ⟶ X` of algebraic spaces over `S` along a flat morphism
 `g : X' ⟶ X` is an `H₁`-regular immersion. -/
 @[stacks 09RX "h1"]
-theorem isH1RegularImmersion_pullback_snd_of_isFlat (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isH1RegularImmersion_pullback_snd_of_isFlat (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {Z X X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (i : Z ⟶ X) (g : X' ⟶ X) (hg : IsFlat B S hS g)
     (hi : IsH1RegularImmersion B S hS i) :
@@ -284,7 +286,7 @@ theorem isH1RegularImmersion_pullback_snd_of_isFlat (B : BigFppfSite.{u}) (S : S
 flat and let `i' : Z' ⟶ X'` be a base change of `i` along `g`. Then `i'` is a quasi-regular
 immersion. -/
 @[ega "IV 19.1.5" "more general"]
-theorem isQuasiRegularImmersion_of_isPullback_of_isFlat (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isQuasiRegularImmersion_of_isPullback_of_isFlat (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S)
     {Z X X' Z' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     {i : Z ⟶ X} {g : X' ⟶ X} {i' : Z' ⟶ X'} {c : Z' ⟶ Z}
@@ -298,11 +300,11 @@ theorem isQuasiRegularImmersion_of_isPullback_of_isFlat (B : BigFppfSite.{u}) (S
   refine forall_etale_chart_of_isPullback_of_isFlat B S hS
     (fun _ _ f ↦ ∃ hf : _root_.AlgebraicGeometry.IsImmersion f,
       @_root_.Stacks.AlgebraicGeometry.RegularIdealSheaf.IsQuasiRegularImmersion _ _ f hf)
-    _root_.AlgebraicGeometry.isLocalAtTarget_quasiRegularImmersion_etale.{u}
+    isLocalAtTarget_quasiRegularImmersion_etale.{u}
     (fun hb Hsq hP ↦ ?_) hX H hg hiRep hall hi'Rep V' q' hq'
   obtain ⟨hii, hK⟩ := hP
   have hij := MorphismProperty.of_isPullback
-    (P := (@_root_.AlgebraicGeometry.IsImmersion : MorphismProperty Scheme.{u})) Hsq.flip hii
+    (P := (@_root_.AlgebraicGeometry.IsImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u})) Hsq.flip hii
   exact ⟨hij, _root_.Stacks.AlgebraicGeometry.isQuasiRegularImmersion_of_isPullback_of_flat
     Hsq hK⟩
 
@@ -310,7 +312,7 @@ theorem isQuasiRegularImmersion_of_isPullback_of_isFlat (B : BigFppfSite.{u}) (S
 quasi-regular immersion `i : Z ⟶ X` of algebraic spaces over `S` along a flat morphism
 `g : X' ⟶ X` is a quasi-regular immersion. -/
 @[stacks 09RX "quasi"]
-theorem isQuasiRegularImmersion_pullback_snd_of_isFlat (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isQuasiRegularImmersion_pullback_snd_of_isFlat (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {Z X X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (i : Z ⟶ X) (g : X' ⟶ X) (hg : IsFlat B S hS g)
     (hi : IsQuasiRegularImmersion B S hS i) :
@@ -321,3 +323,4 @@ theorem isQuasiRegularImmersion_pullback_snd_of_isFlat (B : BigFppfSite.{u}) (S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

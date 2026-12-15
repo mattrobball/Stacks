@@ -75,44 +75,44 @@ namespace Scheme
 /-- **Stacks 021N.** Every syntomic covering family is an fppf covering family: a syntomic
 morphism is flat by Stacks 01UL and locally of finite presentation by Stacks 01UK. -/
 @[stacks 021N "syntomic coverings"]
-public theorem syntomicPrecoverage_le_fppfPrecoverage :
-    Scheme.precoverage (@Syntomic : MorphismProperty Scheme.{u}) ≤ Scheme.fppfPrecoverage :=
-  Scheme.precoverage_mono fun _ _ _ hf ↦ ⟨flat hf, locallyOfFinitePresentation hf⟩
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.syntomicPrecoverage_le_fppfPrecoverage :
+    Scheme.precoverage (@Stacks.AlgebraicGeometry.Syntomic : MorphismProperty Scheme.{u}) ≤ Scheme.fppfPrecoverage :=
+  Scheme.precoverage_mono fun _ _ _ hf ↦ ⟨Stacks.AlgebraicGeometry.flat hf, Stacks.AlgebraicGeometry.locallyOfFinitePresentation hf⟩
 
 /-- **Stacks 022C.** Every syntomic covering family is an fpqc covering family. -/
 @[stacks 022C "syntomic coverings"]
-public theorem syntomicPrecoverage_le_fpqcPrecoverage :
-    Scheme.precoverage (@Syntomic : MorphismProperty Scheme.{u}) ≤ Scheme.fpqcPrecoverage :=
-  syntomicPrecoverage_le_fppfPrecoverage.trans Scheme.fppfPrecoverage_le_fpqcPrecoverage
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.syntomicPrecoverage_le_fpqcPrecoverage :
+    Scheme.precoverage (@Stacks.AlgebraicGeometry.Syntomic : MorphismProperty Scheme.{u}) ≤ Scheme.fpqcPrecoverage :=
+  Stacks.AlgebraicGeometry.Scheme.syntomicPrecoverage_le_fppfPrecoverage.trans Scheme.fppfPrecoverage_le_fpqcPrecoverage
 
 /-- **The smooth comparison of Tag 03O4.** The fpqc topology is finer than the smooth
 topology. -/
 @[stacks 03O4 "smooth topology"]
-public theorem smoothTopology_le_fpqcTopology :
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.smoothTopology_le_fpqcTopology :
     Scheme.grothendieckTopology (@Smooth : MorphismProperty Scheme.{u}) ≤
       Scheme.fpqcTopology.{u} :=
-  Precoverage.toGrothendieck_mono Scheme.smoothPrecoverage_le_fpqcPrecoverage
+  Precoverage.toGrothendieck_mono Stacks.AlgebraicGeometry.Scheme.smoothPrecoverage_le_fpqcPrecoverage
 
 /-- **The syntomic comparison of Tag 03O4.** The fpqc topology is finer than the syntomic
 topology. -/
 @[stacks 03O4 "syntomic topology"]
-public theorem syntomicTopology_le_fpqcTopology :
-    Scheme.grothendieckTopology (@Syntomic : MorphismProperty Scheme.{u}) ≤
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.syntomicTopology_le_fpqcTopology :
+    Scheme.grothendieckTopology (@Stacks.AlgebraicGeometry.Syntomic : MorphismProperty Scheme.{u}) ≤
       Scheme.fpqcTopology.{u} :=
-  Precoverage.toGrothendieck_mono syntomicPrecoverage_le_fpqcPrecoverage
+  Precoverage.toGrothendieck_mono Stacks.AlgebraicGeometry.Scheme.syntomicPrecoverage_le_fpqcPrecoverage
 
 end Scheme
 
 /-- **Stacks 03O4.** An fpqc sheaf on the schemes over `S` is a Zariski sheaf. -/
 @[stacks 03O4 "Zariski sheaves", sga "3 XI 3.4" "fpqc example"]
-public theorem isSheaf_zariski_of_isSheaf_fpqc (S : Scheme.{u}) (F : (Over S)ᵒᵖ ⥤ Type v)
+public theorem _root_.Stacks.AlgebraicGeometry.isSheaf_zariski_of_isSheaf_fpqc (S : Scheme.{u}) (F : (Over S)ᵒᵖ ⥤ Type v)
     (hF : Presheaf.IsSheaf (Scheme.fpqcTopology.over S) F) :
     Presheaf.IsSheaf (Scheme.zariskiTopology.over S) F :=
   Presheaf.IsSheaf.of_le (Stacks.Sites.over_mono Scheme.zariskiTopology_le_fpqcTopology S) hF
 
 /-- **Stacks 03O4.** An fpqc sheaf on the schemes over `S` is an étale sheaf. -/
 @[stacks 03O4 "étale sheaves"]
-public theorem isSheaf_etale_of_isSheaf_fpqc (S : Scheme.{u}) (F : (Over S)ᵒᵖ ⥤ Type v)
+public theorem _root_.Stacks.AlgebraicGeometry.isSheaf_etale_of_isSheaf_fpqc (S : Scheme.{u}) (F : (Over S)ᵒᵖ ⥤ Type v)
     (hF : Presheaf.IsSheaf (Scheme.fpqcTopology.over S) F) :
     Presheaf.IsSheaf (Scheme.etaleTopology.over S) F :=
   Presheaf.IsSheaf.of_le
@@ -120,23 +120,23 @@ public theorem isSheaf_etale_of_isSheaf_fpqc (S : Scheme.{u}) (F : (Over S)ᵒ�
 
 /-- **Stacks 03O4.** An fpqc sheaf on the schemes over `S` is a smooth sheaf. -/
 @[stacks 03O4 "smooth sheaves"]
-public theorem isSheaf_smooth_of_isSheaf_fpqc (S : Scheme.{u}) (F : (Over S)ᵒᵖ ⥤ Type v)
+public theorem _root_.Stacks.AlgebraicGeometry.isSheaf_smooth_of_isSheaf_fpqc (S : Scheme.{u}) (F : (Over S)ᵒᵖ ⥤ Type v)
     (hF : Presheaf.IsSheaf (Scheme.fpqcTopology.over S) F) :
     Presheaf.IsSheaf
       ((Scheme.grothendieckTopology (@Smooth : MorphismProperty Scheme.{u})).over S) F :=
-  Presheaf.IsSheaf.of_le (Stacks.Sites.over_mono Scheme.smoothTopology_le_fpqcTopology S) hF
+  Presheaf.IsSheaf.of_le (Stacks.Sites.over_mono Stacks.AlgebraicGeometry.Scheme.smoothTopology_le_fpqcTopology S) hF
 
 /-- **Stacks 03O4.** An fpqc sheaf on the schemes over `S` is a syntomic sheaf. -/
 @[stacks 03O4 "syntomic sheaves"]
-public theorem isSheaf_syntomic_of_isSheaf_fpqc (S : Scheme.{u}) (F : (Over S)ᵒᵖ ⥤ Type v)
+public theorem _root_.Stacks.AlgebraicGeometry.isSheaf_syntomic_of_isSheaf_fpqc (S : Scheme.{u}) (F : (Over S)ᵒᵖ ⥤ Type v)
     (hF : Presheaf.IsSheaf (Scheme.fpqcTopology.over S) F) :
     Presheaf.IsSheaf
-      ((Scheme.grothendieckTopology (@Syntomic : MorphismProperty Scheme.{u})).over S) F :=
-  Presheaf.IsSheaf.of_le (Stacks.Sites.over_mono Scheme.syntomicTopology_le_fpqcTopology S) hF
+      ((Scheme.grothendieckTopology (@Stacks.AlgebraicGeometry.Syntomic : MorphismProperty Scheme.{u})).over S) F :=
+  Presheaf.IsSheaf.of_le (Stacks.Sites.over_mono Stacks.AlgebraicGeometry.Scheme.syntomicTopology_le_fpqcTopology S) hF
 
 /-- **Stacks 03O4.** An fpqc sheaf on the schemes over `S` is an fppf sheaf. -/
 @[stacks 03O4 "fppf sheaves"]
-public theorem isSheaf_fppf_of_isSheaf_fpqc (S : Scheme.{u}) (F : (Over S)ᵒᵖ ⥤ Type v)
+public theorem _root_.Stacks.AlgebraicGeometry.isSheaf_fppf_of_isSheaf_fpqc (S : Scheme.{u}) (F : (Over S)ᵒᵖ ⥤ Type v)
     (hF : Presheaf.IsSheaf (Scheme.fpqcTopology.over S) F) :
     Presheaf.IsSheaf (Scheme.fppfTopology.over S) F :=
   Presheaf.IsSheaf.of_le (Stacks.Sites.over_mono Scheme.fppfTopology_le_fpqcTopology S) hF

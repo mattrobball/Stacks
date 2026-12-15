@@ -37,26 +37,28 @@ section, which is the definition of the fibre over the point. The homeomorphism 
 then Stacks 03BX for a change of base (`AlgebraicGeometry.Space.relocalizedPointsHomeomorph`).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.ProperFlatStein
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The tautological section of the restriction along `g : T ⟶ S` of the representable
 presheaf of `g`, followed by the restriction of the morphism represented by a section `v` of `Y`
 over `g`, is the tautological section of the restriction of `Y` attached to `v`. -/
 theorem restrictYonedaSelf_comp_relocalizeRestrict_map {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    {T : Scheme.{u}} (hT : B.Contains T) (g : B.obj hT ⟶ B.obj hS)
+    {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (g : B.obj hT ⟶ B.obj hS)
     (v : Y.obj (op (Over.mk g))) :
-    OverShriek.restrictYonedaSelf g ≫
-        (OverShriek.relocalizeRestrict g).map (yonedaEquiv.symm v) =
+    CategoryTheory.OverShriek.restrictYonedaSelf g ≫
+        (CategoryTheory.OverShriek.relocalizeRestrict g).map (yonedaEquiv.symm v) =
       restrictedSection B S hS Y hT g v := by
   ext W h
   exact congrArg (fun t => Y.map (Quiver.Hom.op t) v) (Over.OverMorphism.ext rfl)
@@ -66,49 +68,49 @@ over the big fppf site of the field of `p`, is the presheaf fibre product of `f`
 morphism represented by `p`. -/
 noncomputable def fibreOverFieldValuedPointViewIso {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : X ⟶ Y) (p : FieldValuedPoint B S hS Y) :
-    (OverShriek.relocalizePresheafFunctor (⟨p.toBase⟩ : B.obj p.contained ⟶ B.obj hS)).obj
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor (⟨p.toBase⟩ : B.obj p.contained ⟶ B.obj hS)).obj
         (fibreOverFieldValuedPoint B S hS f p) ≅
       pullback f (yonedaEquiv.symm p.value) := by
   let g : B.obj p.contained ⟶ B.obj hS := ⟨p.toBase⟩
   let a : yoneda.obj (Over.mk g) ⟶ Y := yonedaEquiv.symm p.value
   let π : pullback f a ⟶ yoneda.obj (Over.mk g) := pullback.snd f a
   -- The fibre product is the lower-shriek extension of a presheaf `F` over the field.
-  let E := smallerBasePresheafEquivalence B (Spec (.of p.carrier)) S p.contained hS g
+  let E := smallerBasePresheafEquivalence B (AlgebraicGeometry.Spec (.of p.carrier)) S p.contained hS g
   let Qπ : Over (yoneda.obj (Over.mk g) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := Over.mk π
   let F := E.inverse.obj Qπ
   let c := E.counitIso.app Qπ
-  let e : (OverShriek.relocalizePresheafFunctor g).obj F ≅ pullback f a :=
-    ((smallerBasePresheafForgetIso B (Spec (.of p.carrier)) S p.contained hS g).app F).symm ≪≫
+  let e : (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F ≅ pullback f a :=
+    ((smallerBasePresheafForgetIso B (AlgebraicGeometry.Spec (.of p.carrier)) S p.contained hS g).app F).symm ≪≫
       (Over.forget (yoneda.obj (Over.mk g))).mapIso c
-  have he : e.hom ≫ π = OverShriek.viewStructureMap g F := by
+  have he : e.hom ≫ π = CategoryTheory.OverShriek.viewStructureMap g F := by
     ext W s
     have hc := congrArg (fun t => t.app W
-        (((smallerBasePresheafForgetIso B (Spec (.of p.carrier)) S p.contained hS g).inv.app
+        (((smallerBasePresheafForgetIso B (AlgebraicGeometry.Spec (.of p.carrier)) S p.contained hS g).inv.app
           F).app W s)) c.hom.w
     refine hc.trans ?_
     apply Over.OverMorphism.ext
     rfl
   -- `F` is the fibre of the restriction of the fibre product above the tautological section.
   letI : PreservesLimitsOfShape WalkingCospan
-      (OverShriek.relocalizeRestrict g :
+      (CategoryTheory.OverShriek.relocalizeRestrict g :
         ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) ⥤
-          ((BigFppfOver B (Spec (.of p.carrier)) p.contained)ᵒᵖ ⥤ Type u)) :=
-    ((OverShriek.relocalizeAdjunction g).rightAdjoint_preservesLimits).preservesLimitsOfShape
-  have h₀ := OverShriek.isPullback_relocalizeUnit g F
+          ((BigFppfOver B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained)ᵒᵖ ⥤ Type u)) :=
+    ((CategoryTheory.OverShriek.relocalizeAdjunction g).rightAdjoint_preservesLimits).preservesLimitsOfShape
+  have h₀ := CategoryTheory.OverShriek.isPullback_relocalizeUnit g F
   rw [← he, Functor.map_comp] at h₀
   have h₁ : IsPullback
-      (OverShriek.relocalizeUnit g F ≫ (OverShriek.relocalizeRestrict g).map e.hom)
-      (OverShriek.toYonedaMkId F) ((OverShriek.relocalizeRestrict g).map π)
-      (OverShriek.restrictYonedaSelf g) :=
-    h₀.of_iso (Iso.refl _) ((OverShriek.relocalizeRestrict g).mapIso e) (Iso.refl _)
+      (CategoryTheory.OverShriek.relocalizeUnit g F ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map e.hom)
+      (CategoryTheory.OverShriek.toYonedaMkId F) ((CategoryTheory.OverShriek.relocalizeRestrict g).map π)
+      (CategoryTheory.OverShriek.restrictYonedaSelf g) :=
+    h₀.of_iso (Iso.refl _) ((CategoryTheory.OverShriek.relocalizeRestrict g).mapIso e) (Iso.refl _)
       (Iso.refl _) (by simp) (by simp) (by simp) (by simp)
-  have h₂ : IsPullback ((OverShriek.relocalizeRestrict g).map (pullback.fst f a))
-      ((OverShriek.relocalizeRestrict g).map π) ((OverShriek.relocalizeRestrict g).map f)
-      ((OverShriek.relocalizeRestrict g).map a) :=
-    (IsPullback.of_hasPullback f a).map (OverShriek.relocalizeRestrict g)
+  have h₂ : IsPullback ((CategoryTheory.OverShriek.relocalizeRestrict g).map (pullback.fst f a))
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).map π) ((CategoryTheory.OverShriek.relocalizeRestrict g).map f)
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).map a) :=
+    (IsPullback.of_hasPullback f a).map (CategoryTheory.OverShriek.relocalizeRestrict g)
   have h₃ := h₁.paste_horiz h₂
   rw [restrictYonedaSelf_comp_relocalizeRestrict_map B S hS p.contained g p.value] at h₃
-  exact (OverShriek.relocalizePresheafFunctor g).mapIso h₃.isoPullback.symm ≪≫ e
+  exact (CategoryTheory.OverShriek.relocalizePresheafFunctor g).mapIso h₃.isoPullback.symm ≪≫ e
 
 /-- **Connectedness of the fibre over a field-valued point.** Let `f : X ⟶ Y` be a morphism of
 algebraic spaces over `S` and let `p` be a field-valued point of `Y` over a field `k`. The fibre
@@ -119,10 +121,10 @@ depend on the base (Stacks 03BX for a change of base). -/
 theorem connectedPoints_fibreOverFieldValuedPoint_iff
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) (p : FieldValuedPoint B S hS Y) :
-    ConnectedPoints B (Spec (.of p.carrier)) p.contained
+    ConnectedPoints B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
         (fibreOverFieldValuedPoint B S hS f p) ↔
       ConnectedPullback B S hS f (yonedaEquiv.symm p.value) :=
-  (relocalizedPointsHomeomorph B (Spec (.of p.carrier)) S p.contained hS ⟨p.toBase⟩
+  (relocalizedPointsHomeomorph B (AlgebraicGeometry.Spec (.of p.carrier)) S p.contained hS ⟨p.toBase⟩
       (fibreOverFieldValuedPoint B S hS f p)
       (isAlgebraicSpace_fibreOverFieldValuedPoint B S hS f hX hY p)).connectedSpace_iff.trans
     (pointsHomeomorphOfIso B S hS (fibreOverFieldValuedPointViewIso B S hS f p)).connectedSpace_iff
@@ -130,3 +132,4 @@ theorem connectedPoints_fibreOverFieldValuedPoint_iff
 end AlgebraicGeometry.Space.ProperFlatStein
 
 end
+end Stacks

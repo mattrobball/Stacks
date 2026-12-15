@@ -45,7 +45,8 @@ global sections.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -218,6 +219,7 @@ private theorem exists_nonzero_linearMap_to_quotient
   exact ⟨h, hnonzero⟩
 
 namespace Module
+open scoped _root_.Module
 
 /-- **Stacks Project, Tag 0GPF**, module form.  A nonzero module whose support is contained in
 the support of a finitely presented module receives a nonzero linear map from it. -/
@@ -459,3 +461,4 @@ theorem exists_nonzero_hom_of_supp_subset
   exact ⟨f, hf⟩
 
 end AlgebraicGeometry
+end Stacks

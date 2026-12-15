@@ -47,11 +47,13 @@ and its invertibility is a separate theorem. Only `F` and `K` are assumed to lif
 do when they are induced by exact functors.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 variable {H : Type*} [Category* H] {D : Type*} [Category* D]
   {Hl : Type*} [Category* Hl] {Dl : Type*} [Category* Dl]
@@ -196,3 +198,4 @@ end Cocycle
 end CategoryTheory
 
 end
+end Stacks

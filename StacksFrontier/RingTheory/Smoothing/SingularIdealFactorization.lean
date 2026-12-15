@@ -10,6 +10,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-!
 # Factoring through a smooth algebra using the singular ideal
@@ -49,7 +50,7 @@ for `f ∈ H_{A/R}` and `A` of finite presentation over `R`.
 * [Stacks Project, Tag 07C5](https://stacks.math.columbia.edu/tag/07C5)
 -/
 
-open Algebra PrimeSpectrum Stacks.Smoothing
+open _root_.Algebra _root_.PrimeSpectrum Stacks.Smoothing
 
 universe u v w
 
@@ -109,7 +110,7 @@ noncomputable def rel (c : ι → K) : MvPolynomial ι K :=
 /-- The quotient ring `MvPolynomial ι K ⧸ span {rel c}`. -/
 abbrev Quo (c : ι → K) := MvPolynomial ι K ⧸ Ideal.span {rel c}
 
-open MvPolynomial in
+open _root_.MvPolynomial in
 /-- The forward map `fwdHom j c` kills the relation `rel c` when `c j` is a unit. -/
 theorem fwdHom_rel (j : ι) (c : ι → K) (hj : IsUnit (c j)) : fwdHom j c (rel c) = 0 := by
   unfold fwdHom rel
@@ -164,7 +165,7 @@ theorem mk_rel_zero (c : ι → K) :
     Ideal.Quotient.mk (Ideal.span {rel c}) (rel c) = 0 := by
   rw [Ideal.Quotient.eq_zero_iff_mem]; exact Ideal.subset_span rfl
 
-open MvPolynomial in
+open _root_.MvPolynomial in
 /-- The forward map is a left inverse of the backward map: `fwd ∘ bwd` is the identity of
 `MvPolynomial {i // i ≠ j} K`. -/
 theorem fwd_bwd (j : ι) (c : ι → K) (hj : IsUnit (c j)) :
@@ -183,7 +184,7 @@ theorem fwd_bwd (j : ι) (c : ι → K) (hj : IsUnit (c j)) :
   unfold gmap
   rw [dite_eq_right i.property]
 
-open MvPolynomial in
+open _root_.MvPolynomial in
 /-- The backward map is a left inverse of the forward map: `bwd ∘ fwd` is the identity of
 `Quo c`. -/
 theorem bwd_fwd (j : ι) (c : ι → K) (hj : IsUnit (c j)) :
@@ -491,3 +492,4 @@ theorem exists_smooth_factorization_of_singularIdeal_map_eq_top
     refine smooth_of_span_eq_top_away R B sB hspan ?_
     rintro ⟨_, i, rfl⟩
     exact hsmoothAway i
+end Stacks

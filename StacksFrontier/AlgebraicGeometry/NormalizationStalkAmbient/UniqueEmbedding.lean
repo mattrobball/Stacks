@@ -36,12 +36,14 @@ finiteness of irreducible components needed to form the normalization at all.
 
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
-open AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
+open _root_.AlgebraicGeometry
 
 universe u
 
 namespace Subalgebra
+open scoped _root_.Subalgebra
 
 /-- An `A`-algebra endomorphism of a subalgebra of the total ring of fractions of `A` is the
 identity: every element of the subalgebra is a fraction `a / b` with `a : A` and `b` a
@@ -66,6 +68,7 @@ public theorem algHom_eq_id_of_fractionRing {A : Type*} [CommRing A]
 end Subalgebra
 
 namespace AlgHom
+open scoped _root_.AlgHom
 
 /-- An algebra identified with the integral closure of `A` in the total ring of fractions of `A`
 carries exactly one injective `A`-algebra map to `Frac A` with image that integral closure. -/
@@ -106,7 +109,7 @@ hypothesis of the source enters only through the finiteness of irreducible compo
 form the normalization. -/
 @[stacks 0C1R "normalization_stalk"]
 public theorem existsUnique_algHom_normalizationPushforwardStalk_fractionRing
-    (X : Scheme.{u}) [IsReduced X]
+    (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) (x : X) :
     letI : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=
       normalizationPushforwardStalkAlgebra X hX x
@@ -120,3 +123,4 @@ public theorem existsUnique_algHom_normalizationPushforwardStalk_fractionRing
     (normalizationStalkAlgEquivIntegralClosureSelf X hX x)
 
 end AlgebraicGeometry
+end Stacks

@@ -94,20 +94,22 @@ clause of Stacks 03M1, whose finiteness hypothesis is weaker, and neither is a s
   [Tag 01C6](https://stacks.math.columbia.edu/tag/01C6), the two forms of finite local freeness.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section InternalHom
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **The internal Hom of two quasi-coherent `𝒪_F`-modules whose first argument is finite locally
@@ -126,10 +128,10 @@ The finiteness hypothesis is finite local freeness, Stacks 03DL(2), rather than 
 presentation of Stacks 03M1(6); see the implementation notes of this file. -/
 @[sga "3 III 0.6" "special case"]
 theorem isQuasicoherentOnSite_smallEtaleInternalHom_of_isFiniteLocallyFreeOnSite
-    (M N : Modules.{u, u} B S hS F hF) (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite)
+    (M N : Modules.{u, u} B S hS F hF) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite M) :
-    (smallEtaleInternalHom B S hS F hF M N).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite (smallEtaleInternalHom B S hS F hF M N)) := by
   rw [smallEtaleInternalHom_eq_internalHomSheaf B S hS ⟨F, hF⟩ M N]
   let := hM
   let := hN
@@ -140,7 +142,7 @@ end InternalHom
 
 section LiftActionSheaf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {T X' Y : AlgebraicSpaces B S hS}
 
 /-- **The sheaf acting on the lifts is quasi-coherent** as soon as the inverse image
@@ -159,7 +161,7 @@ theorem isQuasicoherentOnSite_liftActionSheaf_of_isFiniteLocallyFreeOnSite
     (a : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶ Y)
     (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite
       ((modulePullback B S hS a).obj (sheafOfDifferentials B S hS q))) :
-    (liftActionSheaf B S hS Z q a).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (liftActionSheaf B S hS Z q a)) :=
   isQuasicoherentOnSite_smallEtaleInternalHom_of_isFiniteLocallyFreeOnSite B S hS _ _ _ _
     (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS a _
       (isQuasicoherentOnSite_sheafOfDifferentials B S hS q))
@@ -170,3 +172,4 @@ end LiftActionSheaf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

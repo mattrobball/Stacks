@@ -45,15 +45,17 @@ known about its values. Invertibility is transferred from it to the canonical co
 * [Stacks Project, Tag 04W1](https://stacks.math.columbia.edu/tag/04W1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S)
 
 /-- **The canonical comparison from the sheaf represented by the image of a test object to the
@@ -131,7 +133,7 @@ private def chosenYonedaIso (T : BigFppfOver B S hS) :
   letI : J.Subcanonical := subcanonical_overTopology B S hS
   letI : K.Subcanonical := subcanonical_overTopology B' S (largerContains h hS)
   exact ObjectProperty.isoMk _
-    ((sheafToPresheaf K (Type u)).mapIso ((pullbackYonedaIso i J K).app T))
+    ((sheafToPresheaf K (Type u)).mapIso ((CategoryTheory.pullbackYonedaIso i J K).app T))
 
 /-- **Stacks 03FP, part (1), for the canonical comparison.** The inverse image of the sheaf
 represented by a test object of the smaller localized big fppf site is the sheaf represented by
@@ -194,3 +196,4 @@ theorem changeBigSiteYonedaIso_hom (T : BigFppfOver B S hS) :
 end AlgebraicGeometry
 
 end
+end Stacks

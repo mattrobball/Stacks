@@ -62,15 +62,17 @@ cut.
 * [Stacks Project, Tag 06N3](https://stacks.math.columbia.edu/tag/06N3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03ZC, part (1), read at one square.** The morphism of schemes in a commuting square
 of étale charts over a smooth morphism of algebraic spaces is smooth. This is what
@@ -80,7 +82,7 @@ theorem smooth_chartMap_of_isSmooth {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
     (hξ : IsSmooth B S hS ξ) (Vch : SmallEtale B S hS F) (Uch : SmallEtale B S hS G)
     (gVU : Vch.obj.left ⟶ Uch.obj.left)
     (hsq : Vch.obj.hom ≫ ξ = yoneda.map gVU ≫ Uch.obj.hom) :
-    Smooth ((BigFppfOver.toScheme B S hS).map gVU) :=
+    AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map gVU) :=
   hξ Vch.obj.left Uch.obj.left Vch.obj.hom Uch.obj.hom gVU Vch.property Uch.property hsq.symm
 
 /-- **The structure morphism of an étale chart over a represented base is smooth.** If
@@ -95,7 +97,7 @@ theorem smooth_toScheme_map_of_isSmooth_yoneda {F : (BigFppfOver B S hS)ᵒᵖ �
     {T : BigFppfOver B S hS} {ξ : F ⟶ yoneda.obj T} (hξ : IsSmooth B S hS ξ)
     (Vch : SmallEtale B S hS F) {h : Vch.obj.left ⟶ T}
     (hcomm : Vch.obj.hom ≫ ξ = yoneda.map h) :
-    Smooth ((BigFppfOver.toScheme B S hS).map h) :=
+    AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map h) :=
   smooth_chartMap_of_isSmooth B S hS hξ Vch (selfChart B S hS T) h
     (hcomm.trans (Category.comp_id _).symm)
 
@@ -125,9 +127,9 @@ theorem exists_affine_smallEtale_smooth_chartScheme_at_point
     {T : BigFppfOver B S hS} (ξ : F ⟶ yoneda.obj T) (hξ : IsSmooth B S hS ξ)
     (x : points B S hS F) :
     ∃ (Vch : SmallEtale B S hS F) (h : Vch.obj.left ⟶ T),
-      IsAffine (chartScheme Vch) ∧
+      AlgebraicGeometry.IsAffine (chartScheme Vch) ∧
       Vch.obj.hom ≫ ξ = yoneda.map h ∧
-      Smooth ((BigFppfOver.toScheme B S hS).map h) ∧
+      AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map h) ∧
       ∃ v : chartScheme Vch, chartSchemeToPoints B S hS F Vch v = x := by
   obtain ⟨W, b, hWaff, hbetale, w, hw⟩ := exists_affine_etale_chart_at_point B S hS F hF x
   refine ⟨⟨CostructuredArrow.mk b, hbetale⟩, ?_⟩
@@ -159,24 +161,24 @@ point on it is
 which takes the chart as given. -/
 theorem exists_affine_chartGeometricPoint_isClosed_isRegularLocalRing_finiteSeparable
     (X : AlgebraicSpaces B S hS) {T : BigFppfOver B S hS} {k : Type u} [Field k]
-    (hT : (BigFppfOver.toScheme B S hS).obj T = Spec (.of k))
+    (hT : (BigFppfOver.toScheme B S hS).obj T = AlgebraicGeometry.Spec (.of k))
     (ξ : X.obj ⟶ yoneda.obj T) (hξ : IsSmooth B S hS ξ) (x : points B S hS X.obj) :
-    ∃ (Vch : SmallEtale B S hS X.obj) (π : chartScheme Vch ⟶ Spec (.of k)) (v : chartScheme Vch)
+    ∃ (Vch : SmallEtale B S hS X.obj) (π : chartScheme Vch ⟶ AlgebraicGeometry.Spec (.of k)) (v : chartScheme Vch)
       (y : GeometricPoint B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj Vch))),
-      IsAffine (chartScheme Vch) ∧
-      Smooth π ∧
+      AlgebraicGeometry.IsAffine (chartScheme Vch) ∧
+      AlgebraicGeometry.Smooth π ∧
       (∃ v₀ : chartScheme Vch, chartSchemeToPoints B S hS X.obj Vch v₀ = x) ∧
       chartPoint B S hS X.obj (SmallEtaleNeighborhood.ofChartGeometricPoint B S hS X Vch y) = v ∧
         IsClosed ({v} : Set (chartScheme Vch)) ∧
           IsRegularLocalRing ((chartScheme Vch).presheaf.stalk v) ∧
             (letI := (π.residueFieldMap v).hom.toAlgebra;
-              Module.Finite ((Spec (.of k)).residueField (π v))
+              Module.Finite ((AlgebraicGeometry.Spec (.of k)).residueField (π v))
                   ((chartScheme Vch).residueField v) ∧
-                Algebra.IsSeparable ((Spec (.of k)).residueField (π v))
+                Algebra.IsSeparable ((AlgebraicGeometry.Spec (.of k)).residueField (π v))
                   ((chartScheme Vch).residueField v)) := by
   obtain ⟨Vch, h, hVaff, -, hsm, v₀, hv₀⟩ :=
     exists_affine_smallEtale_smooth_chartScheme_at_point B S hS X.property ξ hξ x
-  have : Smooth ((BigFppfOver.toScheme B S hS).map h) := hsm
+  have : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map h) := hsm
   have : Nonempty (chartScheme Vch) := ⟨v₀⟩
   -- the structure morphism of the chart, read into `Spec k` through the given identification
   obtain ⟨v, y, hy, hvclosed, hvreg, hvsep⟩ :=
@@ -188,3 +190,4 @@ theorem exists_affine_chartGeometricPoint_isClosed_isRegularLocalRing_finiteSepa
 end AlgebraicGeometry.Space
 
 end
+end Stacks

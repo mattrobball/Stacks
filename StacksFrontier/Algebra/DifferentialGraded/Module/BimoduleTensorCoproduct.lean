@@ -45,10 +45,11 @@ facts are phrased at the bare direct sum and the structure fields are discharged
   differential graded modules.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped DirectSum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.DirectSum
 
 universe u
 
@@ -266,3 +267,4 @@ theorem preservesColimit_tensorCompFunctor (N : Bimodule A B) {ι : Type u}
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

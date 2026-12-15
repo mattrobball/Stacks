@@ -181,7 +181,7 @@ instance smallEtaleBaseChange_faithful (f : X ⟶ Y) [Surjective f] :
 
 /-- Base change along a universal homeomorphism is faithful on small étale sites. -/
 theorem smallEtaleBaseChange_faithful_of_universalHomeomorphism (f : X ⟶ Y)
-    [UniversalHomeomorphism f] : (smallEtaleBaseChange f).Faithful :=
+    [AlgebraicGeometry.UniversalHomeomorphism f] : (smallEtaleBaseChange f).Faithful :=
   have := Stacks.Etale.surjective_of_universalHomeomorphism f
   smallEtaleBaseChange_faithful f
 
@@ -262,7 +262,7 @@ theorem isDenseSubsite_of_full_of_isCoverDense (f : X ⟶ Y) [Surjective f]
 /-- The reduction of the dense subsite hypothesis for a universal homeomorphism: base change is a
 dense subsite inclusion as soon as it is full and cover-dense. -/
 theorem isDenseSubsite_of_universalHomeomorphism_of_full_of_isCoverDense (f : X ⟶ Y)
-    [UniversalHomeomorphism f] [(smallEtaleBaseChange f).Full]
+    [AlgebraicGeometry.UniversalHomeomorphism f] [(smallEtaleBaseChange f).Full]
     [(smallEtaleBaseChange f).IsCoverDense (smallEtaleTopology X)] :
     (smallEtaleBaseChange f).IsDenseSubsite
       (smallEtaleTopology Y) (smallEtaleTopology X) :=

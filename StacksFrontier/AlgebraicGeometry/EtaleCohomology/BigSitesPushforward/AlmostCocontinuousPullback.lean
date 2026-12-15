@@ -55,7 +55,8 @@ is what `syntomic_empty_bottom`, `smooth_empty_bottom` and `etale_empty_bottom` 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 universe uC vC
@@ -109,12 +110,12 @@ private lemma syntomic_empty_bottom
 private lemma smooth_empty_bottom
     (B : AlgebraicGeometry.BigSmoothSite.{u}) (T : B.category)
     (hT : IsEmpty ((ObjectProperty.ι
-      (fun X : Scheme.{u} => X.size < B.cutoff)).obj T)) :
+      (fun X : Scheme.{u} => (AlgebraicGeometry.Scheme.size X) < B.cutoff)).obj T)) :
     (⊥ : Sieve T) ∈ B.grothendieckTopology T := by
   have hτ : AlgebraicGeometry.SmoothCovering B.cutoff
       ⟨T, PreZeroHypercover.empty T⟩ := by
     let I : B.category ⥤ Scheme := ObjectProperty.ι
-      (fun X : Scheme.{u} => X.size < B.cutoff)
+      (fun X : Scheme.{u} => (AlgebraicGeometry.Scheme.size X) < B.cutoff)
     let E := (PreZeroHypercover.empty T).map I
     change E.presieve₀ ∈ Scheme.precoverage (@Smooth.{u}) (I.obj T)
     exact (Scheme.presieve₀_mem_precoverage_iff E).2
@@ -288,7 +289,7 @@ public theorem bigSmoothPullback_isAlmostCocontinuous
       (AlgebraicGeometry.BigSmoothOver.topology B Y.obj Y.property)
       (AlgebraicGeometry.BigSmoothOver.topology B X.obj X.property) := by
   let I : B.category ⥤ Scheme :=
-    ObjectProperty.ι (fun X : Scheme.{u} => X.size < B.cutoff)
+    ObjectProperty.ι (fun X : Scheme.{u} => (AlgebraicGeometry.Scheme.size X) < B.cutoff)
   let UY : B.category := ⟨Y.obj, Y.property⟩
   let UX : B.category := ⟨X.obj, X.property⟩
   let J := B.grothendieckTopology
@@ -371,3 +372,4 @@ public theorem bigEtalePullback_isAlmostCocontinuous
     B.precoverage.generate_mem_toGrothendieck ⟨W, rfl, hW⟩
 
 end AlgebraicGeometry
+end Stacks

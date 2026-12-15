@@ -37,15 +37,17 @@ algebraic stack, such as the Picard stack of Stacks 0DMB before Stacks 0D04.
 * [Stacks Project, Tag 06Q2](https://stacks.math.columbia.edu/tag/06Q2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CMY, the implication (2) ⟹ (3), for any 1-morphism of categories fibred in
 groupoids.** A 1-morphism `f : 𝒳 ⟶ 𝒴` of categories fibred in groupoids over the big fppf site
@@ -53,15 +55,15 @@ of `S` which is limit preserving on objects (Stacks 06CU) passes the universal s
 of Stacks 06FM at local finite presentation of morphisms of algebraic spaces: the condition which
 for a 1-morphism of algebraic stacks is local finite presentation (Stacks 06Q2, part (1)). -/
 theorem hasPropertyOnEverySmoothDiagram_of_isLimitPreservingOnObjects
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (hf : BigFppfOver.IsLimitPreservingOnObjects.{u, u, u} B S hS 𝒳 𝒴 f) :
     HasPropertyOnEverySmoothDiagram B S hS
       (fun _ _ h => Space.IsLocallyOfFinitePresentation B S hS h) f := by
   intro U V hU hV a b h η ha hb hcomparison
-  let Q := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b f
-  let hQ := CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} b f
-  let k : Bicategory.TwoCommSq.PreHom (diagramCone B S hS f a b h η) Q :=
-    CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1} b f _
+  let Q := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b f
+  let hQ := CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} b f
+  let k : CategoryTheory.Bicategory.TwoCommSq.PreHom (diagramCone B S hS f a b h η) Q :=
+    CategoryTheory.CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1} b f _
   have hk := isLimitPreservingOnObjects_of_isRelativelySmooth B S hS k.hom
     (hcomparison Q hQ k)
   have hp := BigFppfOver.isLimitPreservingOnObjects_twoFibreProductSquareFst B S hS f b hf
@@ -72,3 +74,4 @@ theorem hasPropertyOnEverySmoothDiagram_of_isLimitPreservingOnObjects
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

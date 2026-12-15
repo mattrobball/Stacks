@@ -92,8 +92,8 @@ instance quasiSeparated_affineBaseOver_hom : QuasiSeparated (S.affineBaseOver).h
 /-- The cohomology `H^{d+1}(X', G)` of a quasi-coherent module `G` on `X'` vanishes. -/
 theorem isZero_cohomology_succ_d (G : (S.affineBaseOver).left.Modules)
     (hG : G.IsQuasicoherent) :
-    IsZero (((moduleGlobalSections (S.affineBaseOver).left).rightDerivedPlus
-      ((S.d : ℤ) + 1)).obj G) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections (S.affineBaseOver).left)
+      ((S.d : ℤ) + 1))).obj G) :=
   have := hG
   S.isZero_cohomology_of_lt ((S.d : ℤ) + 1) (lt_add_one _) G
 

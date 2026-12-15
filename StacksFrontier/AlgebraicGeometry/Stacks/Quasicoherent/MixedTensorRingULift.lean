@@ -88,7 +88,7 @@ variable (A : Type r) [CommRing A] (M : Type m) [AddCommGroup M] [Module A M]
 /-- The comparison from the tensor product of the universe lifts of two modules over the
 universe lift of the ring to the universe lift of their tensor product: on a pure tensor of
 lifted sections it is the lift of the pure tensor. -/
-noncomputable def ringULiftHom :
+noncomputable def _root_.Stacks.TensorProduct.ringULiftHom :
     (ULift.{max d n} M ⊗[ULift.{c} A] ULift.{max d m} N) →ₗ[ULift.{c} A]
       ULift.{d} (M ⊗[A] N) :=
   TensorProduct.lift
@@ -101,7 +101,7 @@ noncomputable def ringULiftHom :
 /-- The inverse comparison as a morphism of additive groups: it sends a pure tensor to the pure
 tensor of the lifted factors.  It cannot be produced by `TensorProduct.lift`, the target
 carrying no module structure over the ring that instance synthesis can find. -/
-noncomputable def ringULiftInvAddHom :
+noncomputable def _root_.Stacks.TensorProduct.ringULiftInvAddHom :
     (M ⊗[A] N) →+ (ULift.{max d n} M ⊗[ULift.{c} A] ULift.{max d m} N) :=
   TensorProduct.liftAddHom
     (AddMonoidHom.mk' (fun x ↦ AddMonoidHom.mk'
@@ -112,54 +112,54 @@ noncomputable def ringULiftInvAddHom :
     (fun s _ _ ↦ TensorProduct.smul_tmul (ULift.up.{c} s) _ _)
 
 /-- The inverse comparison sends a pure tensor to the pure tensor of the lifted factors. -/
-theorem ringULiftInvAddHom_tmul (x : M) (y : N) :
-    ringULiftInvAddHom.{r, m, n, d, c} A M N (x ⊗ₜ[A] y) =
+theorem _root_.Stacks.TensorProduct.ringULiftInvAddHom_tmul (x : M) (y : N) :
+    Stacks.TensorProduct.ringULiftInvAddHom.{r, m, n, d, c} A M N (x ⊗ₜ[A] y) =
       (ULift.up.{max d n} x : ULift.{max d n} M) ⊗ₜ[ULift.{c} A]
         (ULift.up.{max d m} y : ULift.{max d m} N) :=
   rfl
 
 /-- The inverse comparison is semilinear for the universe lift of the ring: scaling by an
 element of the ring is scaling by its lift. -/
-theorem ringULiftInvAddHom_smul (s : A) (z : M ⊗[A] N) :
-    ringULiftInvAddHom.{r, m, n, d, c} A M N (s • z) =
-      (ULift.up.{c} s) • ringULiftInvAddHom.{r, m, n, d, c} A M N z := by
+theorem _root_.Stacks.TensorProduct.ringULiftInvAddHom_smul (s : A) (z : M ⊗[A] N) :
+    Stacks.TensorProduct.ringULiftInvAddHom.{r, m, n, d, c} A M N (s • z) =
+      (ULift.up.{c} s) • Stacks.TensorProduct.ringULiftInvAddHom.{r, m, n, d, c} A M N z := by
   refine TensorProduct.inductionOn z (fun x y ↦ ?_) (fun p q hp hq ↦ ?_)
-  · rw [TensorProduct.smul_tmul', ringULiftInvAddHom_tmul, ringULiftInvAddHom_tmul]
+  · rw [TensorProduct.smul_tmul', Stacks.TensorProduct.ringULiftInvAddHom_tmul, Stacks.TensorProduct.ringULiftInvAddHom_tmul]
     exact TensorProduct.smul_tmul' (ULift.up.{c} s) (ULift.up.{max d n} x) (ULift.up.{max d m} y)
   · rw [smul_add, map_add, map_add, hp, hq, smul_add]
 
 /-- The comparison undoes the inverse comparison. -/
-theorem ringULiftHom_ringULiftInvAddHom (z : M ⊗[A] N) :
-    ringULiftHom.{r, m, n, d, c} A M N (ringULiftInvAddHom.{r, m, n, d, c} A M N z) =
+theorem _root_.Stacks.TensorProduct.ringULiftHom_ringULiftInvAddHom (z : M ⊗[A] N) :
+    Stacks.TensorProduct.ringULiftHom.{r, m, n, d, c} A M N (Stacks.TensorProduct.ringULiftInvAddHom.{r, m, n, d, c} A M N z) =
       ULift.up.{d} z := by
   refine TensorProduct.inductionOn z (fun x y ↦ ?_)
     (fun p q hp hq ↦ ?_)
-  · rw [ringULiftInvAddHom_tmul]
+  · rw [Stacks.TensorProduct.ringULiftInvAddHom_tmul]
     rfl
   · rw [map_add, map_add, hp, hq]
     rfl
 
 /-- The inverse comparison, as a linear map over the universe lift of the ring. -/
-noncomputable def ringULiftInv :
+noncomputable def _root_.Stacks.TensorProduct.ringULiftInv :
     ULift.{d} (M ⊗[A] N) →ₗ[ULift.{c} A]
       (ULift.{max d n} M ⊗[ULift.{c} A] ULift.{max d m} N) where
-  toFun z := ringULiftInvAddHom.{r, m, n, d, c} A M N z.down
+  toFun z := Stacks.TensorProduct.ringULiftInvAddHom.{r, m, n, d, c} A M N z.down
   map_add' _ _ := map_add _ _ _
-  map_smul' s z := ringULiftInvAddHom_smul.{r, m, n, d, c} A M N s.down z.down
+  map_smul' s z := Stacks.TensorProduct.ringULiftInvAddHom_smul.{r, m, n, d, c} A M N s.down z.down
 
 /-- **The tensor product of the universe lifts of two modules over the universe lift of the
 ring is the universe lift of their tensor product.** -/
-noncomputable def ringULiftEquiv :
+noncomputable def _root_.Stacks.TensorProduct.ringULiftEquiv :
     (ULift.{max d n} M ⊗[ULift.{c} A] ULift.{max d m} N) ≃ₗ[ULift.{c} A]
       ULift.{d} (M ⊗[A] N) :=
-  LinearEquiv.ofLinearMap (ringULiftHom.{r, m, n, d, c} A M N)
-    (ringULiftInv.{r, m, n, d, c} A M N)
-    (LinearMap.ext fun z ↦ ringULiftHom_ringULiftInvAddHom.{r, m, n, d, c} A M N z.down)
+  LinearEquiv.ofLinearMap (Stacks.TensorProduct.ringULiftHom.{r, m, n, d, c} A M N)
+    (Stacks.TensorProduct.ringULiftInv.{r, m, n, d, c} A M N)
+    (LinearMap.ext fun z ↦ Stacks.TensorProduct.ringULiftHom_ringULiftInvAddHom.{r, m, n, d, c} A M N z.down)
     (TensorProduct.ext (LinearMap.ext fun _ ↦ LinearMap.ext fun _ ↦ rfl))
 
 /-- The comparison sends a pure tensor of lifted sections to the lift of the pure tensor. -/
-theorem ringULiftEquiv_tmul (x : M) (y : N) :
-    ringULiftEquiv.{r, m, n, d, c} A M N
+theorem _root_.Stacks.TensorProduct.ringULiftEquiv_tmul (x : M) (y : N) :
+    Stacks.TensorProduct.ringULiftEquiv.{r, m, n, d, c} A M N
         ((ULift.up.{max d n} x : ULift.{max d n} M) ⊗ₜ[ULift.{c} A]
           (ULift.up.{max d m} y : ULift.{max d m} N)) = ULift.up.{d} (x ⊗ₜ[A] y) :=
   rfl
@@ -172,8 +172,8 @@ variable {C : Type so} [Category.{sm} C] {R₀ : Cᵒᵖ ⥤ RingCat.{r}}
 
 /-- Two successive universe lifts of the sections of a presheaf of modules, the second
 dominating the first, compose to the second. -/
-noncomputable def uliftSectionsCompIso (P : PresheafOfModules.{m} R₀) :
-    (P.uliftSections.{n}).uliftSections.{max d n} ≅ P.uliftSections.{max d n} :=
+noncomputable def _root_.Stacks.PresheafOfModules.uliftSectionsCompIso (P : PresheafOfModules.{m} R₀) :
+    (Stacks.PresheafOfModules.uliftSections.{max d n} ((Stacks.PresheafOfModules.uliftSections.{n} P))) ≅ (Stacks.PresheafOfModules.uliftSections.{max d n} P) :=
   isoMk (fun X ↦ (ULift.moduleEquiv (R := R₀.obj X) (M := ULift.{n} (P.obj X))).trans
       (ULift.moduleEquiv.trans
         (ULift.moduleEquiv (R := R₀.obj X) (M := P.obj X)).symm) |>.toModuleIso)
@@ -202,9 +202,9 @@ noncomputable abbrev tensorPresheafRingULift : PresheafOfModules.{max so sm r w 
     (structureRingPresheaf (ringULift.{so, sm, r, max w m n} 𝒪)) :=
   PresheafOfModules.tensorObj (O := ringULift.{so, sm, r, max w m n} 𝒪)
     ((presheafRingULiftUp.{so, sm, r, max w m n, max so sm r w m n} 𝒪).obj
-      (F.uliftSections.{max so sm r w n}))
+      ((Stacks.PresheafOfModules.uliftSections.{max so sm r w n} F)))
     ((presheafRingULiftUp.{so, sm, r, max w m n, max so sm r w m n} 𝒪).obj
-      (G.uliftSections.{max so sm r w m}))
+      ((Stacks.PresheafOfModules.uliftSections.{max so sm r w m} G)))
 
 /-- The comparison of `TensorProduct.ringULiftEquiv` at an object of the site: the tensor
 product over the lifted rings of the lifted sections is the universe lift of the tensor product
@@ -213,7 +213,7 @@ noncomputable def tensorRingULiftAppEquiv (X : Cᵒᵖ) :
     ((presheafRingULiftDown.{so, sm, r, max w m n, max so sm r w m n} 𝒪).obj
           (tensorPresheafRingULift.{so, sm, r, w, m, n} 𝒪 F G)).obj X ≃ₗ[
         (structureRingPresheaf 𝒪).obj X]
-      ((PresheafOfModules.tensorObj F G).uliftSections.{max so sm r w}).obj X where
+      ((Stacks.PresheafOfModules.uliftSections.{max so sm r w} (PresheafOfModules.tensorObj F G))).obj X where
   __ := TensorProduct.ringULiftEquiv.{r, m, n, max so sm r w, max so sm w m n}
     (𝒪.obj X) (F.obj X) (G.obj X)
   map_smul' s x := (TensorProduct.ringULiftEquiv.{r, m, n, max so sm r w, max so sm w m n}
@@ -224,7 +224,7 @@ the structure presheaf there. -/
 noncomputable def tensorRingULiftAppIso (X : Cᵒᵖ) :
     ((presheafRingULiftDown.{so, sm, r, max w m n, max so sm r w m n} 𝒪).obj
         (tensorPresheafRingULift.{so, sm, r, w, m, n} 𝒪 F G)).obj X ≅
-      ((PresheafOfModules.tensorObj F G).uliftSections.{max so sm r w}).obj X :=
+      ((Stacks.PresheafOfModules.uliftSections.{max so sm r w} (PresheafOfModules.tensorObj F G))).obj X :=
   (tensorRingULiftAppEquiv.{so, sm, r, w, m, n} 𝒪 F G X).toModuleIso
 
 /-- **Raising the universe of the coefficient rings commutes with the objectwise tensor product
@@ -234,7 +234,7 @@ lift of the sections of their objectwise tensor product. -/
 noncomputable def tensorPresheafRingULiftDownIso :
     (presheafRingULiftDown.{so, sm, r, max w m n, max so sm r w m n} 𝒪).obj
         (tensorPresheafRingULift.{so, sm, r, w, m, n} 𝒪 F G) ≅
-      (PresheafOfModules.tensorObj F G).uliftSections.{max so sm r w} :=
+      (Stacks.PresheafOfModules.uliftSections.{max so sm r w} (PresheafOfModules.tensorObj F G)) :=
   PresheafOfModules.isoMk (tensorRingULiftAppIso.{so, sm, r, w, m, n} 𝒪 F G) (by
     intro X Y f
     refine ModuleCat.hom_ext (LinearMap.ext fun z ↦ ?_)

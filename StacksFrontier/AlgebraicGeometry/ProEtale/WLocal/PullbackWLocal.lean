@@ -35,6 +35,7 @@ pullback.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 universe u
@@ -110,3 +111,4 @@ theorem toX_isWLocalMap (S : ProfiniteBaseChangeOfComponentMap.{u})
     (closedPoints_pullback S).subset⟩
 
 end AlgebraicGeometry.ProEtale
+end Stacks

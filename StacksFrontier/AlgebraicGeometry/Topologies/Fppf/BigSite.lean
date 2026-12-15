@@ -35,7 +35,8 @@ pullbacks.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v
 
@@ -280,3 +281,4 @@ public theorem bigAffineFppf_isSite (B : AlgebraicGeometry.BigFppfSite.{u})
           PreZeroHypercover.map, G, Qobj, p₂] using hstdP
 
 end AlgebraicGeometry
+end Stacks

@@ -59,7 +59,7 @@ All in the namespace `Stacks.EtaleCohomology`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CategoryTheory.FilteredDerived
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.CategoryTheory.FilteredDerived
 open Stacks.Frobenius
 
 universe u
@@ -76,7 +76,7 @@ abbrev constantCoefficients (Λ : Type) [Ring Λ] (X : Scheme.{u}) :
     (constantCoefficientComplex.{u, 0} Λ)
 
 /-- **The constant sheaf `Λ` lies in `D_ctf(X_étale, Λ)`.** -/
-theorem isCtf_constantCoefficients (B : BigEtaleSite.{u}) (Λ : Type) [CommRing Λ] (X : B.Scheme) :
+theorem isCtf_constantCoefficients (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type) [CommRing Λ] (X : B.Scheme) :
     IsCtf B X Λ (DerivedCategory.Q.obj (constantCoefficients Λ X.obj).obj) :=
   IsCtf.of_iso.{u, 0} B X Λ (DerivedCategory.Q.mapIso
     ((HomologicalComplex.singleMapHomologicalComplex
@@ -85,23 +85,23 @@ theorem isCtf_constantCoefficients (B : BigEtaleSite.{u}) (Λ : Type) [CommRing 
 
 /-- A proper curve over a field is projective. -/
 theorem isProjective_of_isProper_of_isCurve {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsCurve k f] [IsProper f] : IsProjective f :=
-  (isProjective_iff_isProjectiveMorphism_of_isAffine f).2
-    (isProjectiveMorphism_of_isProper_of_isCurve k f)
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [IsProper f] : AlgebraicGeometry.IsProjective f :=
+  (AlgebraicGeometry.isProjective_iff_isProjectiveMorphism_of_isAffine f).2
+    (AlgebraicGeometry.isProjectiveMorphism_of_isProper_of_isCurve k f)
 
 /-- **`RΓ(X_k̄, Λ)` is perfect** for a projective curve `X` over `k`, compactified by itself, and
 `k̄` an algebraic closure of `k` ([Stacks, Tag 03TV] for the constant sheaf). -/
-theorem isPerfect_compactSupportFrobeniusCohomology_constantCoefficients (B : BigEtaleSite.{u})
+theorem isPerfect_compactSupportFrobeniusCohomology_constantCoefficients (B : AlgebraicGeometry.BigEtaleSite.{u})
     (Λ : Type) [CommRing Λ] [Finite Λ] {k : Type u} [Field k] {X : B.Scheme}
-    (f : X.obj ⟶ Spec (.of k)) [IsCurve k f] (hproj : IsProjective f) (kbar : Type u) [Field kbar]
+    (f : X.obj ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] (hproj : AlgebraicGeometry.IsProjective f) (kbar : Type u) [Field kbar]
     [IsAlgClosed kbar] [Algebra k kbar] [Algebra.IsAlgebraic k kbar] :
     haveI := hproj.isProper
     StacksDraft.Perfect.IsPerfect.{0, u + 1, u + 2} (DerivedCategory.Plus.ι.obj
-      (compactSupportFrobeniusCohomology.{u, 0} Λ f (CompactificationOf.ofProper f) kbar
+      (compactSupportFrobeniusCohomology.{u, 0} Λ f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar
         (constantCoefficients Λ X.obj))) :=
   have := hproj.isProper
   isPerfect_compactSupportFrobeniusCohomology_of_isCtf_of_isProjective B Λ
-    (CompactificationOf.ofProper f) kbar X.property (inferInstanceAs (IsCurve k f)) hproj _
+    (AlgebraicGeometry.CompactificationOf.ofProper f) kbar X.property (inferInstanceAs (AlgebraicGeometry.IsCurve k f)) hproj _
     (isCtf_constantCoefficients B Λ X)
 
 section TraceFormula
@@ -119,7 +119,7 @@ of [Stacks, Tag 03UG] holds for the constant sheaf `Λ`, then
 in `Λ^♮`: every local term `Tr(π_x | Λ_x̄)` is `1`. -/
 theorem canonicalCompactSupportLefschetzNumber_constantCoefficients_of_canonicalTraceFormula
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [Finite (rationalPoints f)]
-    (j : CompactificationOf (Over.mk f))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (h : CanonicalTraceFormula Λ kbar p q hcard f j (constantCoefficients Λ X)) :
     ∃ hX, canonicalCompactSupportLefschetzNumber.{u, 0} Λ f j kbar p q hcard
         (constantCoefficients Λ X) hX =
@@ -143,11 +143,11 @@ section Curve
 
 variable {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
   [Smooth f] (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar]
-  [IsCurve kbar (pullback.snd f (specAlgebraMap k kbar))] (p q : ℕ) [Fact p.Prime] [CharP k p]
+  [AlgebraicGeometry.IsCurve kbar (pullback.snd f (specAlgebraMap k kbar))] (p q : ℕ) [Fact p.Prime] [CharP k p]
   [CharP kbar p] (hcard : Fintype.card k = p ^ q) (ℓ n : ℕ) [Fact ℓ.Prime]
 
 omit [IsProper f] [Smooth f] [IsAlgClosed kbar]
-  [IsCurve kbar (pullback.snd f (specAlgebraMap k kbar))] in
+  [AlgebraicGeometry.IsCurve kbar (pullback.snd f (specAlgebraMap k kbar))] in
 /-- A prime `ℓ ≠ p` is invertible in a field of characteristic `p`. -/
 theorem isUnit_natCast_of_ne_char (hℓ : ℓ ≠ p) : IsUnit (ℓ : kbar) := by
   refine isUnit_iff_ne_zero.mpr fun h => hℓ ?_
@@ -172,9 +172,9 @@ itself, and `ℓ ≠ p`,
 where on the right `π̄^*` is pullback on étale cohomology with constant coefficients. -/
 theorem canonicalCompactSupportLefschetzNumber_constantCoefficients_eq_sum_trace (hℓ : ℓ ≠ p)
     (hX : StacksDraft.Perfect.IsPerfect.{0, u + 1, u + 2} (DerivedCategory.Plus.ι.obj
-      (compactSupportFrobeniusCohomology.{u, 0} (ZMod (ℓ ^ n)) f (CompactificationOf.ofProper f)
+      (compactSupportFrobeniusCohomology.{u, 0} (ZMod (ℓ ^ n)) f (AlgebraicGeometry.CompactificationOf.ofProper f)
         kbar (constantCoefficients (ZMod (ℓ ^ n)) X)))) :
-    canonicalCompactSupportLefschetzNumber.{u, 0} (ZMod (ℓ ^ n)) f (CompactificationOf.ofProper f)
+    canonicalCompactSupportLefschetzNumber.{u, 0} (ZMod (ℓ ^ n)) f (AlgebraicGeometry.CompactificationOf.ofProper f)
         kbar p q hcard (constantCoefficients (ZMod (ℓ ^ n)) X) hX =
       additiveCommutatorQuotientMk (ZMod (ℓ ^ n))
         (∑ i ∈ Finset.range 3, (-1 : ZMod (ℓ ^ n)) ^ i * LinearMap.trace (ZMod (ℓ ^ n)) _
@@ -205,14 +205,14 @@ modulo `ℓⁿ`, the right hand side of Weil's formula [Stacks, Tag 03U1] for th
 Frobenius, by the degreewise traces of [Stacks, Tag 03U3]. -/
 theorem canonicalCompactSupportLefschetzNumber_constantCoefficients_eq_toZModPow (hℓ : ℓ ≠ p)
     (hX : StacksDraft.Perfect.IsPerfect.{0, u + 1, u + 2} (DerivedCategory.Plus.ι.obj
-      (compactSupportFrobeniusCohomology.{u, 0} (ZMod (ℓ ^ n)) f (CompactificationOf.ofProper f)
+      (compactSupportFrobeniusCohomology.{u, 0} (ZMod (ℓ ^ n)) f (AlgebraicGeometry.CompactificationOf.ofProper f)
         kbar (constantCoefficients (ZMod (ℓ ^ n)) X)))) :
-    canonicalCompactSupportLefschetzNumber.{u, 0} (ZMod (ℓ ^ n)) f (CompactificationOf.ofProper f)
+    canonicalCompactSupportLefschetzNumber.{u, 0} (ZMod (ℓ ^ n)) f (AlgebraicGeometry.CompactificationOf.ofProper f)
         kbar p q hcard (constantCoefficients (ZMod (ℓ ^ n)) X) hX =
       additiveCommutatorQuotientMk (ZMod (ℓ ^ n))
         (PadicInt.toZModPow n (1 - AlgebraicGeometry.CurveGraph.jacobianTateTrace
           (pullback.snd f (specAlgebraMap k kbar))
-          (IsCurve.topologicalKrullDim_eq_one (k := kbar)
+          (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := kbar)
             (f := pullback.snd f (specAlgebraMap k kbar))).le
           (geometricFrobeniusBaseChange (Over.mk f) kbar p q hcard)
           (geometricFrobeniusBaseChange_comp_toBase (Over.mk f) kbar p q hcard) ℓ +
@@ -231,24 +231,24 @@ end Curve
 
 /-- The hypotheses on `X` over `k` and on `X_k̄` hold for `Over.mk f` and its base change. -/
 private theorem overMk_instances {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsCurve k f] [Smooth f] [IsProper f] (kbar : Type u) [Field kbar] [Algebra k kbar]
-    [Algebra.IsAlgebraic k kbar] [IsCurve kbar (pullback.snd f (specAlgebraMap k kbar))] :
+    [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f] (kbar : Type u) [Field kbar] [Algebra k kbar]
+    [Algebra.IsAlgebraic k kbar] [AlgebraicGeometry.IsCurve kbar (pullback.snd f (specAlgebraMap k kbar))] :
     LocallyOfFiniteType (Over.mk f).hom ∧ QuasiCompact (Over.mk f).hom ∧
-      IsCurve kbar (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar)) ∧
+      AlgebraicGeometry.IsCurve kbar (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar)) ∧
       Smooth (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar)) ∧
       IsProper (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar)) :=
   ⟨(inferInstance : LocallyOfFiniteType f), (inferInstance : QuasiCompact f),
-    (inferInstance : IsCurve kbar (pullback.snd f (specAlgebraMap k kbar))),
+    (inferInstance : AlgebraicGeometry.IsCurve kbar (pullback.snd f (specAlgebraMap k kbar))),
     (inferInstance : Smooth (pullback.snd f (specAlgebraMap k kbar))),
     (inferInstance : IsProper (pullback.snd f (specAlgebraMap k kbar)))⟩
 
 section Assembly
 
-variable (B : BigEtaleSite.{u}) {k : Type u} [Field k] [Fintype k] {p q : ℕ} [Fact p.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {k : Type u} [Field k] [Fintype k] {p q : ℕ} [Fact p.Prime]
   [CharP k p] (hcard : Fintype.card k = p ^ q) {X : B.Scheme} (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [IsProper f] (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
+  [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f] (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
   [Algebra k kbar] [Algebra.IsAlgebraic k kbar]
-  [IsCurve kbar (pullback.snd f (specAlgebraMap k kbar))] (ℓ n : ℕ) [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsCurve kbar (pullback.snd f (specAlgebraMap k kbar))] (ℓ n : ℕ) [Fact ℓ.Prime]
 
 /-- `π̄ = π_X × id` is not the identity of the curve `X_k̄`: it moves some point. -/
 theorem geometricFrobeniusBaseChange_ne_id :
@@ -263,28 +263,28 @@ theorem geometricFrobeniusBaseChange_ne_id :
 granted the two formulas.** -/
 theorem traceFormula_constantCoefficients_weil_of (hℓ : ℓ ≠ p)
     (hUG : haveI : CharP kbar p := charP_of_injective_algebraMap (algebraMap k kbar).injective p
-      CanonicalTraceFormula (ZMod (ℓ ^ n)) kbar p q hcard f (CompactificationOf.ofProper f)
+      CanonicalTraceFormula (ZMod (ℓ ^ n)) kbar p q hcard f (AlgebraicGeometry.CompactificationOf.ofProper f)
         (constantCoefficients (ZMod (ℓ ^ n)) X.obj))
     (hU1 : ((AlgebraicGeometry.CurveGraph.fixedPointIntersection
           (pullback.snd f (specAlgebraMap k kbar))
-          (IsCurve.topologicalKrullDim_eq_one (k := kbar)
+          (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := kbar)
             (f := pullback.snd f (specAlgebraMap k kbar))).le
           (geometricFrobeniusBaseChange (Over.mk f) kbar p q hcard)
           (geometricFrobeniusBaseChange_comp_toBase (Over.mk f) kbar p q hcard) : ℤ) : ℤ_[ℓ]) =
         1 - AlgebraicGeometry.CurveGraph.jacobianTateTrace (pullback.snd f (specAlgebraMap k kbar))
-          (IsCurve.topologicalKrullDim_eq_one (k := kbar)
+          (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := kbar)
             (f := pullback.snd f (specAlgebraMap k kbar))).le
           (geometricFrobeniusBaseChange (Over.mk f) kbar p q hcard)
           (geometricFrobeniusBaseChange_comp_toBase (Over.mk f) kbar p q hcard) ℓ +
           (AlgebraicGeometry.CurveGraph.curveMapDegree (pullback.snd f (specAlgebraMap k kbar))
             (geometricFrobeniusBaseChange (Over.mk f) kbar p q hcard)
             (geometricFrobeniusBaseChange_comp_toBase (Over.mk f) kbar p q hcard) : ℤ_[ℓ])) :
-    canonicalCompactSupportLefschetzNumber.{u, 0} (ZMod (ℓ ^ n)) f (CompactificationOf.ofProper f)
+    canonicalCompactSupportLefschetzNumber.{u, 0} (ZMod (ℓ ^ n)) f (AlgebraicGeometry.CompactificationOf.ofProper f)
         kbar p q hcard (constantCoefficients (ZMod (ℓ ^ n)) X.obj)
         (isPerfect_compactSupportFrobeniusCohomology_constantCoefficients B (ZMod (ℓ ^ n)) f
           (isProjective_of_isProper_of_isCurve f) kbar) =
       (Nat.card (rationalPoints f) : ℤ) • additiveCommutatorQuotientMk (ZMod (ℓ ^ n)) 1 ∧
-    canonicalCompactSupportLefschetzNumber.{u, 0} (ZMod (ℓ ^ n)) f (CompactificationOf.ofProper f)
+    canonicalCompactSupportLefschetzNumber.{u, 0} (ZMod (ℓ ^ n)) f (AlgebraicGeometry.CompactificationOf.ofProper f)
         kbar p q hcard (constantCoefficients (ZMod (ℓ ^ n)) X.obj)
         (isPerfect_compactSupportFrobeniusCohomology_constantCoefficients B (ZMod (ℓ ^ n)) f
           (isProjective_of_isProper_of_isCurve f) kbar) =
@@ -294,14 +294,14 @@ theorem traceFormula_constantCoefficients_weil_of (hℓ : ℓ ≠ p)
             (geometricFrobeniusBaseChange (Over.mk f) kbar p q hcard)
             (ZMod (ℓ ^ n)) i).toZModLinearMap (ℓ ^ n))) ∧
     AlgebraicGeometry.CurveGraph.fixedPointIntersection (pullback.snd f (specAlgebraMap k kbar))
-        (IsCurve.topologicalKrullDim_eq_one (k := kbar)
+        (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := kbar)
           (f := pullback.snd f (specAlgebraMap k kbar))).le
         (geometricFrobeniusBaseChange (Over.mk f) kbar p q hcard)
         (geometricFrobeniusBaseChange_comp_toBase (Over.mk f) kbar p q hcard) =
       Nat.card (rationalPoints f) ∧
     (((Nat.card (rationalPoints f) : ℤ)) : ℤ_[ℓ]) =
       1 - AlgebraicGeometry.CurveGraph.jacobianTateTrace (pullback.snd f (specAlgebraMap k kbar))
-        (IsCurve.topologicalKrullDim_eq_one (k := kbar)
+        (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := kbar)
           (f := pullback.snd f (specAlgebraMap k kbar))).le
         (geometricFrobeniusBaseChange (Over.mk f) kbar p q hcard)
         (geometricFrobeniusBaseChange_comp_toBase (Over.mk f) kbar p q hcard) ℓ +
@@ -313,11 +313,11 @@ theorem traceFormula_constantCoefficients_weil_of (hℓ : ℓ ≠ p)
   obtain ⟨_, _, _, _, _⟩ := overMk_instances f kbar
   have hq : q ≠ 0 := ne_zero_of_card_eq_pow hcard
   have hV := fixedPointIntersection_geometricFrobeniusBaseChange_eq_natCard (Over.mk f) kbar p q
-    hcard hq (IsCurve.topologicalKrullDim_eq_one (k := kbar)
+    hcard hq (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := kbar)
       (f := pullback.snd f (specAlgebraMap k kbar))).le
   obtain ⟨hX, hL⟩ :=
     canonicalCompactSupportLefschetzNumber_constantCoefficients_of_canonicalTraceFormula
-      (ZMod (ℓ ^ n)) kbar p q hcard f (CompactificationOf.ofProper f) hUG
+      (ZMod (ℓ ^ n)) kbar p q hcard f (AlgebraicGeometry.CompactificationOf.ofProper f) hUG
   refine ⟨hL, canonicalCompactSupportLefschetzNumber_constantCoefficients_eq_sum_trace f kbar p q
     hcard ℓ n hℓ _, hV, ?_⟩
   exact (congrArg (fun z : ℤ => (z : ℤ_[ℓ])) hV).symm.trans hU1

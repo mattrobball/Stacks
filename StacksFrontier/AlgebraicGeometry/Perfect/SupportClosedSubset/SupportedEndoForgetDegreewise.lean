@@ -71,13 +71,13 @@ which are definitionally equal and which `rw` and `simp` refuse to identify.  Th
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.AbelianModelComparison (abelianPushHomologySingleIso)
 open Stacks.Cohomology.AbelianSupportedCounit (derivedAbelianSupportedPushforward)
 open Stacks.Cohomology.ModulePushforwardComparison
@@ -157,9 +157,9 @@ private lemma mapDerivedCategoryHomologyFunctorIso_hom_app_eq.{w₁, w₂, v₁,
     {C₂ : Type u₂} [Category.{v₂} C₂] [Abelian C₂] [HasDerivedCategory.{w₂} C₂]
     (F : C₁ ⥤ C₂) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F] (n : ℤ)
     (K : DerivedCategory C₁) :
-    (F.mapDerivedCategoryHomologyIso n).hom.app K =
-      (F.mapDerivedCategoryHomologyFunctorIso n).hom.app K :=
-  by rw [F.mapDerivedCategoryHomologyIso_eq_mapDerivedCategoryHomologyFunctorIso]
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).hom.app K =
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso F n)).hom.app K :=
+  by rw [(CategoryTheory.Functor.mapDerivedCategoryHomologyIso_eq_mapDerivedCategoryHomologyFunctorIso F)]
 
 /-! ### The degreewise identity -/
 
@@ -182,14 +182,14 @@ theorem derivedForgetIdentity : DerivedForgetIdentity hT c := by
     X.toRingedSpace T hT
   let := Stacks.Cohomology.AbelianSupportedCounit.abelianClosedPushforward_preservesFiniteColimits
     X.toRingedSpace T hT
-  have hα : ((abelianSheaf X).mapDerivedCategoryHomologyFunctorIso (c : ℤ)).hom.app
+  have hα : ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (abelianSheaf X) (c : ℤ))).hom.app
         (supportPushSingle hT H) =
       (forgetDerivedHomology (supportPushSingle hT H) (c : ℤ)).hom :=
     (mapDerivedCategoryHomologyFunctorIso_hom_app_eq _ _ _).symm
-  have hν : ((_root_.SheafOfModules.toSheaf
+  have hν : ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (_root_.SheafOfModules.toSheaf
             (structureSheafRing
               (closedSubsetRingedSpace X.toRingedSpace
-                T))).mapDerivedCategoryHomologyFunctorIso (c : ℤ)).hom.app
+                T))) (c : ℤ))).hom.app
         ((derivedSupportedSectionsOnClosed X.toRingedSpace T hT).obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj H)) =
       (modelForgetHomology X.toRingedSpace T hT c H).inv :=
@@ -201,15 +201,15 @@ theorem derivedForgetIdentity : DerivedForgetIdentity hT c := by
             (closedSubsetInclusion X.toRingedSpace T)).hom.app
             ((derivedSupportedSectionsOnClosed X.toRingedSpace T hT).obj
               ((DerivedCategory.singleFunctor X.Modules 0).obj H))) ≫
-        ((abelianPushforward
-              (closedSubsetInclusion X.toRingedSpace T)).mapDerivedCategoryHomologyFunctorIso
-            (c : ℤ)).hom.app
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (abelianPushforward
+              (closedSubsetInclusion X.toRingedSpace T))
+            (c : ℤ))).hom.app
           ((_root_.SheafOfModules.toSheaf
             (structureSheafRing
               (closedSubsetRingedSpace X.toRingedSpace T))).mapDerivedCategory.obj
             ((derivedSupportedSectionsOnClosed X.toRingedSpace T hT).obj
               ((DerivedCategory.singleFunctor X.Modules 0).obj H))) ≫
-        (abelianClosedPushforward X.toRingedSpace T).map
+        (GysinAbelianSquare.abelianClosedPushforward X.toRingedSpace T).map
           (modelForgetHomology X.toRingedSpace T hT c H).inv =
       (forgetDerivedHomology (supportPushSingle hT H) (c : ℤ)).hom ≫
         (abelianSheaf X).map (pushHomologySingle hT c H).hom ≫
@@ -236,7 +236,7 @@ theorem derivedForgetIdentity : DerivedForgetIdentity hT c := by
           ((DerivedCategory.singleFunctor X.Modules 0).obj H))) ≫
         (DerivedCategory.homologyFunctor
           (Sheaf (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}) (c : ℤ)).map
-          ((abelianClosedPushforward T).mapDerivedCategory.map
+          ((Cohomology.SupportedComplexes.abelianClosedPushforward T).mapDerivedCategory.map
             ((localCohomologySheafForgetComparison X.toRingedSpace T hT
             (derivedAbelianSupportedSectionsOnClosed X.toRingedSpace T hT)
             (derivedAbelianSupportedSectionsOnClosedUnit X.toRingedSpace T hT)
@@ -250,7 +250,7 @@ theorem derivedForgetIdentity : DerivedForgetIdentity hT c := by
           (singleForgetIso H).hom) =
       (DerivedCategory.homologyFunctor
           (Sheaf (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}) (c : ℤ)).map
-        ((abelianClosedPushforward T).mapDerivedCategory.map
+        ((Cohomology.SupportedComplexes.abelianClosedPushforward T).mapDerivedCategory.map
           ((derivedAbelianSupportedSectionsOnClosed X.toRingedSpace T hT).map
           (singleForgetMathlib X.toRingedSpace H).hom)) :=
     congrArg (fun z => (DerivedCategory.homologyFunctor
@@ -273,7 +273,7 @@ theorem derivedForgetIdentity : DerivedForgetIdentity hT c := by
         (Iso.inv_hom_id (modelForgetHomology X.toRingedSpace T hT c H)) key).trans
     (whisker_eq _ (rhs_formal _ _ _ _ _ _ _ _ _ hP hq (map_map_comp _ _ _ _)
       (naturality_map_comp _ _ _ _
-        ((abelianClosedPushforward T).mapDerivedCategoryHomologyFunctorIso (c : ℤ)).hom _ _))).symm
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (Cohomology.SupportedComplexes.abelianClosedPushforward T) (c : ℤ))).hom _ _))).symm
 
 /-! ### Stacks 0G74 part (2) in the `supportCohomologySheaf` spelling -/
 
@@ -310,8 +310,8 @@ theorem supportCohomologySheafFunctorIso_hom_app_eq :
   let := pushforward_preservesFiniteColimits X.toRingedSpace T hT
   have h : exactFunctorDerivedHomologyIso
         (modulePushforward (closedSubsetInclusion X.toRingedSpace T)) (c : ℤ) =
-      (modulePushforward
-        (closedSubsetInclusion X.toRingedSpace T)).mapDerivedCategoryHomologyFunctorIso (c : ℤ) :=
+      (CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (modulePushforward
+        (closedSubsetInclusion X.toRingedSpace T)) (c : ℤ)) :=
     (exactFunctorDerivedHomologyIso_eq _ _).trans
       (CategoryTheory.Functor.mapDerivedCategoryHomologyIso_eq_mapDerivedCategoryHomologyFunctorIso
         _ _)

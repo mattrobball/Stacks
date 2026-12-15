@@ -80,15 +80,17 @@ both its source and target are schemes of the site.
 * [Stacks Project, Tag 0DSA](https://stacks.math.columbia.edu/tag/0DSA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The two base changes presenting the self-intersection of a refined chart exist, presented
 by algebraic spaces.** For a presented self-intersection `(sq, R, eR)` of a chart `f : U ⟶ 𝒳` and
@@ -101,20 +103,20 @@ representable by algebraic spaces: `sq.fst` because `R` presents its source, and
 `schemeStackMap h` because both its source and target are schemes of the site. -/
 theorem exists_refinedSelfIntersection_presentation {𝒳 : AlgebraicStacks.{u, w} B S hS}
     {U U' : BigFppfOver B S hS} {f : schemeStack.{u, w} B S hS U ⟶ 𝒳} (h : U' ⟶ U)
-    (sq : Bicategory.TwoCommSq f f) (R : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+    (sq : CategoryTheory.Bicategory.TwoCommSq f f) (R : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hR : IsAlgebraicSpace B S hS R)
     (eR : StacksRepresentableCFG.EquivalenceOver sq.pt.val.val.p
-      (presheafOfCategories (R ⋙ typeToCat)).p) :
-    ∃ (Q : Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS h) sq.fst)
-      (_hQ : Bicategory.IsTwoFibreProduct Q)
-      (T : Bicategory.TwoCommSq (sq.pasteFst Q).snd (schemeStackMap.{u, w} B S hS h))
-      (_hT : Bicategory.IsTwoFibreProduct T)
+      (CategoryTheory.presheafOfCategories (R ⋙ typeToCat)).p) :
+    ∃ (Q : CategoryTheory.Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS h) sq.fst)
+      (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+      (T : CategoryTheory.Bicategory.TwoCommSq (sq.pasteFst Q).snd (schemeStackMap.{u, w} B S hS h))
+      (_hT : CategoryTheory.Bicategory.IsTwoFibreProduct T)
       (P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_hP : IsAlgebraicSpace B S hS P)
       (_eP : StacksRepresentableCFG.EquivalenceOver Q.pt.val.val.p
-        (presheafOfCategories (P ⋙ typeToCat)).p)
+        (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
       (W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_hW : IsAlgebraicSpace B S hS W),
       Nonempty (StacksRepresentableCFG.EquivalenceOver T.pt.val.val.p
-        (presheafOfCategories (W ⋙ typeToCat)).p) := by
+        (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p) := by
   obtain ⟨P, hP, ⟨eP⟩⟩ : IsRepresentableByAlgebraicSpace B S hS
       (twoFibreProductSquareAlgebraicStacks B S hS
         (schemeStackMap.{u, w} B S hS h) sq.fst).pt.val :=
@@ -174,12 +176,12 @@ theorem hasChartInvariant_refinement_iff_of_isClosed {𝒳 : AlgebraicStacks.{u,
   obtain ⟨Q, hQ, T, hT, P, hP, eP, W, hW, ⟨eW⟩⟩ :=
     exists_refinedSelfIntersection_presentation.{u, w} B S hS h sq R hR eR
   obtain ⟨ν, hν⟩ := Space.exists_geometricRepresentative B S hS (yoneda.obj U') ω
-  have hrefsq : Bicategory.IsTwoFibreProduct (refinedSelfIntersectionSquare B S hS sq Q T) :=
+  have hrefsq : CategoryTheory.Bicategory.IsTwoFibreProduct (refinedSelfIntersectionSquare B S hS sq Q T) :=
     isTwoFibreProduct_refinedSelfIntersectionSquare.{u, w} B S hS hsq Q hQ hT
   have key := hasRelationLocalRingDimension_refinement_diagonal_iff_of_isClosed.{u, w}
     B S hS sq Q T R P W eR eP eW hf hsq h𝒳 hhsm hQ hT hR hP hW
-    (Bicategory.twoFibreProductPreHom hsq (selfIntersectionDiagonalSquare B S hS U f))
-    (Bicategory.twoFibreProductPreHom hrefsq
+    (CategoryTheory.Bicategory.twoFibreProductPreHom hsq (selfIntersectionDiagonalSquare B S hS U f))
+    (CategoryTheory.Bicategory.twoFibreProductPreHom hrefsq
       (selfIntersectionDiagonalSquare B S hS U' (schemeStackMap.{u, w} B S hS h ≫ f)))
     ν (by rwa [hν]) d
   rw [hν] at key
@@ -191,11 +193,11 @@ theorem hasChartInvariant_refinement_iff_of_isClosed {𝒳 : AlgebraicStacks.{u,
     refine ⟨sq, hsq, R, hR, eR, _, key.1 ?_⟩
     exact (hasRelationLocalRingDimension_transport_twoFibreProduct B S hS U'
       (schemeStackMap.{u, w} B S hS h ≫ f) T₀ (refinedSelfIntersectionSquare B S hS sq Q T)
-      Q₀ W (PresheafOfCategories.sliceElementsEquivalenceOver U') eQ₀ eW hT₀ hrefsq δ₀ _ ω d).1 hd
+      Q₀ W (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U') eQ₀ eW hT₀ hrefsq δ₀ _ ω d).1 hd
   · rintro ⟨T₀, hT₀, Q₀, hQ₀, eQ₀, δ₀, hd⟩
     refine ⟨refinedSelfIntersectionSquare B S hS sq Q T, hrefsq, W, hW, eW, _, key.2 ?_⟩
     exact (hasRelationLocalRingDimension_transport_twoFibreProduct B S hS U f T₀ sq
-      Q₀ R (PresheafOfCategories.sliceElementsEquivalenceOver U) eQ₀ eR hT₀ hsq δ₀ _
+      Q₀ R (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eQ₀ eR hT₀ hsq δ₀ _
       (Space.pointsMap B S hS (yoneda.obj U') (yoneda.map h) ω) d).1 hd
 
 /-- **Step 1 of Stacks 0DS9: shrinking the chart to one in which the point is closed.** A finite
@@ -275,7 +277,7 @@ theorem hasChartInvariant_congr_of_isClosed {𝒳 : AlgebraicStacks.{u, w} B S h
     intro g₁ g₂ η hinv T' hT' Q' hQ' eQ' δ'
     obtain ⟨T, hT, Q, -, eQ, δ, hd⟩ := (hasChartInvariant_iff_exists.{u, w} B S hS W g₁ w d).1 hinv
     exact (hasRelationLocalRingDimension_congr_twoIso.{u, w} B S hS W η T hT T' hT' Q Q'
-      (PresheafOfCategories.sliceElementsEquivalenceOver W) eQ eQ' δ δ' w d).1 hd
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) eQ eQ' δ δ' w d).1 hd
   exact ⟨key _ _ η, key _ _ η.symm⟩
 
 /-- **The image in `|𝒳|` of a point of a refined chart.** For `h : U' ⟶ U` a morphism of the site
@@ -419,14 +421,15 @@ theorem hasLocalRingDimensionAtSomeChart_unique (𝒳 : AlgebraicStacks.{u, w} B
     (hasChartInvariant_congr_of_isFiniteTypePoint.{u, w} B S hS h𝒳 V V' g g' hgsm hg'sm
       ν ν' hνft hν'ft (hνx.trans hν'x.symm) e).2 hinve
   obtain ⟨T, hT, Q, hQ, ⟨eQ⟩⟩ := exists_presentedSelfIntersection.{u, w} B S hS V g
-  set δ := Bicategory.twoFibreProductPreHom hT (selfIntersectionDiagonalSquare B S hS V g)
+  set δ := CategoryTheory.Bicategory.twoFibreProductPreHom hT (selfIntersectionDiagonalSquare B S hS V g)
   exact hasRelationLocalRingDimension_unique B S hS V g T Q
-    (PresheafOfCategories.sliceElementsEquivalenceOver V) eQ
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) eQ
     (Space.pointsMap B S hS (yoneda.obj V)
       (selfIntersectionDiagonalMap B S hS V g T Q
-        (PresheafOfCategories.sliceElementsEquivalenceOver V) eQ δ) ν)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) eQ δ) ν)
     (hinvd T hT Q hQ eQ δ) (hinve' T hT Q hQ eQ δ)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

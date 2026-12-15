@@ -34,14 +34,16 @@ identification `f_{*,ψ}(Q[-k]) ≅ (f_{*,ψ}Q)[-k]` of `toposPushforwardShiftBy
 shift are `isGradedFlat_shiftBy` and `isKFlat_shiftBy`, at both ringed topoi.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 open Stacks.Sheaves.RingedToposModules
 
 universe w v₁ u₁ v₂ u₂
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 section ToposPullback
 
@@ -56,10 +58,10 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable (G : SheafOfModules.{w} (toRingCat J Osharp) ⥤ SheafOfModules.{w} (toRingCat K Psharp))
+variable (G : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) ⥤ SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat K Psharp))
   [G.LaxMonoidal] [G.Additive]
-  {B : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)}
-  {A : DifferentialGradedAlgebra.{w, w} (toRingCat K Psharp)}
+  {B : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat K Psharp)}
   (ψ : A ⟶ toposPushforwardAlgebra G B) (hψ : ψ.IsUnital)
 
 omit [K.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify K AddCommGrpCat.{w}] in
@@ -118,6 +120,7 @@ end ToposPullback
 end SheafOfModules.DifferentialGradedModule
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open DifferentialGradedModule
 
@@ -129,7 +132,7 @@ variable {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, w}}
   [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify Y.J AddCommGrpCat.{w}]
   [HasSheafify Y.J (Type w)]
-  {A : DifferentialGradedAlgebra.{w, w} (toRingCat Y.J Y.O)}
+  {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
@@ -165,3 +168,4 @@ end Predicate
 end SheafOfModules
 
 end
+end Stacks

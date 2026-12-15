@@ -277,7 +277,7 @@ theorem isZero_tgt (i : ℤ) (h1 : i ≠ -1) (h2 : i ≠ 0) :
     (CategoryTheory.Functor.map_id (Scheme.Modules.restrictFunctor V.ι) _).symm ?_
   refine Eq.trans (congrArg (Scheme.Modules.restrictFunctor V.ι).map
     ((Limits.IsZero.iff_id_eq_zero _).mp
-      (Scheme.naiveCotangentComplex_isZero_X f i h1 h2))) ?_
+      (AlgebraicGeometry.Scheme.naiveCotangentComplex_isZero_X f i h1 h2))) ?_
   exact CategoryTheory.Functor.map_zero _ _ _
 
 /-- The identifications `vNegOne` and `vZero` carry the stalk at `x` of the differential of

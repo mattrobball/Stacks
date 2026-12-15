@@ -24,6 +24,7 @@ reduces to a single retract of `𝒪_Z^{⊕ n}`, where it is the unit law.
 * `AlgebraicGeometry.Space.derivedCategoryB_isCoherent_tensor_of_strictlyPerfect`
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -34,15 +35,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (Z : AlgebraicSpaces B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (Z : AlgebraicSpaces B S hS)
 
 /-- The objects of `D(𝒪_Z)` with coherent cohomology. -/
 abbrev coherentDerivedObjects : ObjectProperty
@@ -80,7 +82,7 @@ theorem derivedCategoryB_isCoherent_Q_of_isCoherent
 modules and `H` with coherent cohomology. -/
 theorem derivedCategoryB_isCoherent_tensor_of_strictlyPerfect
     (P : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Z)) ℤ)
-    (hP : ∀ j, IsRetractOfFiniteFree
+    (hP : ∀ j, CategoryTheory.IsRetractOfFiniteFree
       (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS Z)) (P.X j))
     (hPb : {i : ℤ | ¬ IsZero (P.X i)}.Finite)
     (H : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Z)))
@@ -116,7 +118,7 @@ perfect and `𝒢^•` a bounded complex of coherent modules. On an affine étal
 `Lp^*E` has a strictly perfect model and `p^*𝒢^•` is a bounded complex of coherent modules, so the
 cohomology of `Lp^*(E ⊗^L 𝒢^•)` is coherent and its sections over `W` are finite. -/
 theorem derivedCategoryB_isCoherent_tensor_of_isPerfect
-    (hN : HasEtaleLocalProperty B S hS Z.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
+    (hN : HasEtaleLocalProperty B S hS Z.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V))
     (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Z)))
     (hE : RingedSite.IsPerfect (smallEtaleRingedSite B S hS Z.obj Z.property) E)
     (G : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Z)) ℤ)
@@ -135,14 +137,14 @@ theorem derivedCategoryB_isCoherent_tensor_of_isPerfect
     Z.property hN _
     (hKq k) fun A hA => ?_
   let U₀ := (SmallEtale.toOver B S hS Z.obj).obj A
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀) := hA
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U₀) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀) := hA
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U₀) :=
     isLocallyNoetherian_chart B S hS hN A
   have hloc : Fact (HasEtaleLocalProperty B S hS (yoneda.obj U₀)
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :=
     ⟨hasEtaleLocalProperty_of_representable B S hS _ _ U₀ (Iso.refl _) inferInstance⟩
   have : Fact (HasEtaleLocalProperty B S hS (chartSpace B S hS Z A).obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) := hloc
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := hloc
   let p := chartToSpace B S hS Z A
   have hp := isEtale_chartToSpace B S hS Z A
   -- the derived pullback of `K` has coherent cohomology
@@ -186,3 +188,4 @@ theorem derivedCategoryB_isCoherent_tensor_of_isPerfect
 end AlgebraicGeometry.Space
 
 end
+end Stacks

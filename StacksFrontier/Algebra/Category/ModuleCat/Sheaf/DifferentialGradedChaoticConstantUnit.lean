@@ -31,13 +31,13 @@ universe u
 
 namespace Stacks.ChaoticSite
 
-open _root_.SheafOfModules _root_.SheafOfModules.DifferentialGradedModule
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules.DifferentialGradedModule
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.SheafOfModules.botWEqualsLocallyBijective
 
 variable {C : Type u} [SmallCategory C] {R : Type u} [CommRing R]
-  {B : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u} (constRingSheaf (C := C) R)}
+  {B : SheafOfModules.DifferentialGradedAlgebra.{u, u} (constRingSheaf (C := C) R)}
 
 /-- The unit of the adjunction of homotopy categories at the class of a complex is the class of
 the strict unit `K ⟶ Γ(K ⊗_R B)`. -/

@@ -143,7 +143,7 @@ section Adic
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable {X : RingedSite.{u, v, w}} [HasSheafify X.J AddCommGrpCat.{w}]
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} [HasSheafify X.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   (I : IdealSubsheaf.{v, u, w} X.O)
   (ℱ : _root_.SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))

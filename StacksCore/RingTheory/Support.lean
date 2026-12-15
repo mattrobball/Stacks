@@ -43,6 +43,7 @@ stands, since it carries its own tag and states its conclusion as `r - 1 ∈ I`.
 
 @[expose] public section
 
+namespace Stacks
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
 lemma smul_eq_zero_of_mem_annihilator {r : R} (h : r ∈ Module.annihilator R M) (m : M) :
@@ -135,13 +136,13 @@ extended ideal. What is left is exactly the hypothesis of 00DV (4), whose Jacobs
 `Ideal.map_addIdeal_le_ringJacobson` supplies. -/
 theorem Submodule.span_image_eq_top_of_span_image_toLocalizedQuotient'_eq_top
     (S : Submonoid R) (I : Ideal R) [Module.Finite R M] (s : Set M)
-    {A Mt : Type*} [CommRing A] [Algebra R A] [IsLocalization (S.addIdeal I) A]
+    {A Mt : Type*} [CommRing A] [Algebra R A] [IsLocalization ((Stacks.Submonoid.addIdeal S I)) A]
     [AddCommGroup Mt] [Module R Mt] [Module A Mt] [IsScalarTower R A Mt]
-    (fM : M →ₗ[R] Mt) [IsLocalizedModule (S.addIdeal I) fM]
-    (h : Submodule.span A ((I • (⊤ : Submodule R M)).toLocalizedQuotient' A (S.addIdeal I) fM ''
+    (fM : M →ₗ[R] Mt) [IsLocalizedModule ((Stacks.Submonoid.addIdeal S I)) fM]
+    (h : Submodule.span A ((I • (⊤ : Submodule R M)).toLocalizedQuotient' A ((Stacks.Submonoid.addIdeal S I)) fM ''
       (Submodule.Quotient.mk '' s)) = ⊤) :
     Submodule.span A (fM '' s) = ⊤ := by
-  have : Module.Finite A Mt := Module.Finite.of_isLocalizedModule (S.addIdeal I) fM
+  have : Module.Finite A Mt := Module.Finite.of_isLocalizedModule ((Stacks.Submonoid.addIdeal S I)) fM
   rw [Submodule.image_toLocalizedQuotient', Submodule.span_image_mkQ_eq_top_iff,
     Submodule.localized'_smul_top, sup_comm] at h
   exact top_le_iff.mp (Submodule.le_of_le_smul_of_le_jacobson
@@ -174,19 +175,19 @@ theorem Submodule.exists_mem_addIdeal_and_span_image_eq_top
     [AddCommGroup Qₛ] [Module R Qₛ] [Module Rₛ Qₛ] [IsScalarTower R Rₛ Qₛ]
     (fQ : (M ⧸ I • (⊤ : Submodule R M)) →ₗ[R] Qₛ) [IsLocalizedModule S fQ]
     (hs : Submodule.span Rₛ (fQ '' (Submodule.Quotient.mk '' s)) = ⊤) :
-    ∃ f ∈ S.addIdeal I, ∀ {Rf Mf : Type*} [CommRing Rf] [Algebra R Rf]
+    ∃ f ∈ (Stacks.Submonoid.addIdeal S I), ∀ {Rf Mf : Type*} [CommRing Rf] [Algebra R Rf]
       [IsLocalization (Submonoid.powers f) Rf] [AddCommGroup Mf] [Module R Mf] [Module Rf Mf]
       [IsScalarTower R Rf Mf] (g : M →ₗ[R] Mf) [IsLocalizedModule (Submonoid.powers f) g],
       Submodule.span Rf (g '' s) = ⊤ := by
-  refine Submodule.exists_mem_and_span_image_eq_top (S.addIdeal I) s ?_
-  set T := S.addIdeal I
+  refine Submodule.exists_mem_and_span_image_eq_top ((Stacks.Submonoid.addIdeal S I)) s ?_
+  set T := (Stacks.Submonoid.addIdeal S I)
   set fM := LocalizedModule.mkLinearMap T M
   -- Enlarge the hypothesis from `S` to `T`, then run Nakayama over `T`, then descend to one `f`.
   rw [← Submodule.span_image_eq_top_iff (Localization T) T fM]
   refine Submodule.span_image_eq_top_of_span_image_toLocalizedQuotient'_eq_top S I s fM ?_
   exact (Submodule.span_image_eq_top_iff (Localization T) T _ _).2 fun q =>
     let ⟨σ, hσ⟩ := (Submodule.span_image_eq_top_iff Rₛ S fQ _).1 hs q
-    ⟨⟨σ, S.le_addIdeal I σ.property⟩, hσ⟩
+    ⟨⟨σ, (Stacks.Submonoid.le_addIdeal S I σ.property)⟩, hσ⟩
 
 /-- **Stacks 0GLX**, in the concrete `LocalizedModule` model: the tag's literal `M_f`. -/
 @[stacks 0GLX]
@@ -195,8 +196,9 @@ theorem Submodule.exists_mem_addIdeal_and_span_image_mkLinearMap_eq_top
     (hs : Submodule.span (Localization S)
       (LocalizedModule.mkLinearMap S (M ⧸ I • (⊤ : Submodule R M)) ''
         (Submodule.Quotient.mk '' s)) = ⊤) :
-    ∃ f ∈ S.addIdeal I, Submodule.span (Localization (Submonoid.powers f))
+    ∃ f ∈ (Stacks.Submonoid.addIdeal S I), Submodule.span (Localization (Submonoid.powers f))
       (LocalizedModule.mkLinearMap (Submonoid.powers f) M '' s) = ⊤ := by
   obtain ⟨f, hf, h⟩ := Submodule.exists_mem_addIdeal_and_span_image_eq_top S I s
     (LocalizedModule.mkLinearMap S _) hs
   exact ⟨f, hf, h (LocalizedModule.mkLinearMap _ _)⟩
+end Stacks

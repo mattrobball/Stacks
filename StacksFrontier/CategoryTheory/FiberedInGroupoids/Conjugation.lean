@@ -49,6 +49,7 @@ equivalence in a bicategory are equivalences of hom-categories, so the hypothesi
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Bicategory
 
 variable {𝒞 : Type*} [Category 𝒞]
@@ -138,3 +139,4 @@ theorem main_theorem03YT
   have := postcomp_isEquivalence_of_equiv eψ 𝒮₁
   Functor.isEquivalence_trans (Bicategory.precomp 𝒮₃ eφ.hom) (Bicategory.postcomp 𝒮₁ eψ.hom)
 
+end Stacks

@@ -73,9 +73,10 @@ the comparison then propagates from the resolution to the module.
 * [Stacks Project, Tag 06YJ](https://stacks.math.columbia.edu/tag/06YJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 open RingedSpaceModuleAdjunction
 open StacksDraft.TorAmplitude
 open AlgebraicGeometry.BaseChangeTorAmplitude
@@ -83,12 +84,13 @@ open AlgebraicGeometry.BaseChangeTorAmplitude
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 /-- The stalk at `x` of a complex of `𝒪_X`-modules, read degreewise as a complex of modules over
 the local ring of the base at `f(x)` along the germ map of `f`. -/
-public noncomputable def relativeStalkComplex {X S : Scheme.{u}} (f : X ⟶ S)
+public noncomputable def relativeStalkComplex {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (K : CochainComplex X.Modules ℤ) (x : X) :
     CochainComplex (ModuleCat.{u} (S.presheaf.stalk (f.base x))) ℤ :=
   ((ModuleCat.restrictScalars (f.stalkMap x).hom).mapHomologicalComplex (ComplexShape.up ℤ)).obj
@@ -98,7 +100,7 @@ public noncomputable def relativeStalkComplex {X S : Scheme.{u}} (f : X ⟶ S)
 /-- **Tor amplitude in `[a,b]` over the base.** An object of `D(𝒪_X)` has Tor amplitude in
 `[a,b]` relative to `f : X ⟶ S` when it is represented by a complex all of whose stalk
 complexes, viewed over the local rings of `S`, have Tor amplitude in `[a,b]`. -/
-public def HasTorAmplitudeOver {X S : Scheme.{u}} (f : X ⟶ S)
+public def HasTorAmplitudeOver {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (E : DerivedCategory X.Modules) (a b : ℤ) : Prop :=
   ∃ K : CochainComplex X.Modules ℤ,
     Nonempty (DerivedCategory.Q.obj K ≅ E) ∧
@@ -107,7 +109,7 @@ public def HasTorAmplitudeOver {X S : Scheme.{u}} (f : X ⟶ S)
 
 /-- Tor amplitude over the base is a property of the isomorphism class: the representing complex
 is unchanged and its comparison isomorphism is composed with the given one. -/
-public theorem hasTorAmplitudeOver_of_iso {X S : Scheme.{u}} {f : X ⟶ S}
+public theorem hasTorAmplitudeOver_of_iso {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     {E E' : DerivedCategory X.Modules} (e : E ≅ E') (a b : ℤ)
     (hE : HasTorAmplitudeOver f E a b) : HasTorAmplitudeOver f E' a b := by
   obtain ⟨K, ⟨eK⟩, hK⟩ := hE
@@ -116,7 +118,7 @@ public theorem hasTorAmplitudeOver_of_iso {X S : Scheme.{u}} {f : X ⟶ S}
 /-- Restriction of scalars along the germ map of `f` is exact, so it descends to the derived
 categories compatibly with `DerivedCategory.Q`: the relative stalk complex of `K` at `x` is the
 restriction of scalars of the stalk complex of `K` at `x`. -/
-public noncomputable def relativeStalkRestrictIso {X S : Scheme.{u}} (f : X ⟶ S)
+public noncomputable def relativeStalkRestrictIso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (K : CochainComplex X.Modules ℤ) (x : X) :
     DerivedCategory.Q.obj (relativeStalkComplex f K x) ≅
       (ModuleCat.restrictScalars (f.stalkMap x).hom).mapDerivedCategory.obj
@@ -131,7 +133,7 @@ public noncomputable def relativeStalkRestrictIso {X S : Scheme.{u}} (f : X ⟶ 
 `DerivedCategory.Q.obj K` of the derived functor induced by the stalk functor followed by
 restriction of scalars. Both functors are exact, so each descends to derived categories
 compatibly with `DerivedCategory.Q`. -/
-public noncomputable def relativeStalkComplexDerivedIso {X S : Scheme.{u}} (f : X ⟶ S)
+public noncomputable def relativeStalkComplexDerivedIso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (K : CochainComplex X.Modules ℤ) (x : X) :
     DerivedCategory.Q.obj (relativeStalkComplex f K x) ≅
       (ModuleCat.restrictScalars (f.stalkMap x).hom).mapDerivedCategory.obj
@@ -143,7 +145,7 @@ public noncomputable def relativeStalkComplexDerivedIso {X S : Scheme.{u}} (f : 
 
 /-- Tor amplitude of the relative stalk complexes does not depend on the complex chosen to
 represent an object of `D(𝒪_X)`. -/
-public theorem relativeStalkAmplitude_of_derivedIso {X S : Scheme.{u}} (f : X ⟶ S) (a b : ℤ)
+public theorem relativeStalkAmplitude_of_derivedIso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (a b : ℤ)
     {K₀ K : CochainComplex X.Modules ℤ}
     (e : DerivedCategory.Q.obj K₀ ≅ DerivedCategory.Q.obj K)
     (hK₀ : ∀ x : X, HasTorAmplitudeCanonicalLift.{u, u, u}
@@ -161,9 +163,9 @@ public theorem relativeStalkAmplitude_of_derivedIso {X S : Scheme.{u}} (f : X �
 /-- **Stacks 0098 degreewise, in the local-ring spelling.** Taking a complex of `𝒪_X`-modules
 degreewise to its pullback along `g' : X' ⟶ X` and then to its stalk complex at `x'` is taking
 its stalk complex at `g'(x')` and then extending scalars along the germ map of `g'`. -/
-public noncomputable def pullbackRelativeStalkComplexIso {X' X : Scheme.{u}} (g' : X' ⟶ X)
+public noncomputable def pullbackRelativeStalkComplexIso {X' X : AlgebraicGeometry.Scheme.{u}} (g' : X' ⟶ X)
     (x' : X') :
-    (Scheme.Modules.pullback g').mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+    (AlgebraicGeometry.Scheme.Modules.pullback g').mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         (Stacks.ModuleSkyscraper.modulesStalkFunctor X' x').mapHomologicalComplex
           (ComplexShape.up ℤ) ≅
       (Stacks.ModuleSkyscraper.modulesStalkFunctor X (g'.base x')).mapHomologicalComplex
@@ -176,11 +178,11 @@ public noncomputable def pullbackRelativeStalkComplexIso {X' X : Scheme.{u}} (g'
     (Functor.mapHomologicalComplexCompIso (Iso.refl _) (ComplexShape.up ℤ)).symm
 
 /-- `pullbackRelativeStalkComplexIso` evaluated at a complex. -/
-public noncomputable def pullbackRelativeStalkObjIso {X' X : Scheme.{u}} (g' : X' ⟶ X)
+public noncomputable def pullbackRelativeStalkObjIso {X' X : AlgebraicGeometry.Scheme.{u}} (g' : X' ⟶ X)
     (x' : X') (K : CochainComplex X.Modules ℤ) :
     ((Stacks.ModuleSkyscraper.modulesStalkFunctor X' x').mapHomologicalComplex
         (ComplexShape.up ℤ)).obj
-        (((Scheme.Modules.pullback g').mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≅
+        (((AlgebraicGeometry.Scheme.Modules.pullback g').mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≅
       ((ModuleCat.extendScalars (g'.stalkMap x').hom).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj
         (((Stacks.ModuleSkyscraper.modulesStalkFunctor X (g'.base x')).mapHomologicalComplex
@@ -191,7 +193,7 @@ public noncomputable def pullbackRelativeStalkObjIso {X' X : Scheme.{u}} (g' : X
 complex of the degreewise pullback of a K-flat complex inherits the Tor amplitude of the relative
 stalk complex downstairs. -/
 public theorem relativeStalkAmplitude_pullback_of_kFlat
-    {X' X S' S : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ S')
+    {X' X S' S : AlgebraicGeometry.Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ S')
     (f : X ⟶ S) (g : S' ⟶ S) (hpb : IsPullback g' f' f g)
     (htor : TorIndependent f g) (K : CochainComplex X.Modules ℤ) (a b : ℤ) (x' : X')
     (hK : CochainComplex.KFlat
@@ -201,7 +203,7 @@ public theorem relativeStalkAmplitude_pullback_of_kFlat
       (DerivedCategory.Q.obj (relativeStalkComplex f K (g'.base x'))) a b) :
     HasTorAmplitudeCanonicalLift.{u, u, u}
       (DerivedCategory.Q.obj (relativeStalkComplex f'
-        (((Scheme.Modules.pullback g').mapHomologicalComplex (ComplexShape.up ℤ)).obj K) x'))
+        (((AlgebraicGeometry.Scheme.Modules.pullback g').mapHomologicalComplex (ComplexShape.up ℤ)).obj K) x'))
       a b := by
   have hdown := hasTorAmplitudeCanonical_of_iso
     (relativeStalkRestrictIso f K (g'.base x'))
@@ -221,7 +223,7 @@ Tor independent, derived pullback preserves Tor amplitude over the base. -/
   sga "6 III 3.5.2",
   sga "6 III 4.7.2" "amplitude inclusion"]
 public theorem derivedPullback_hasTorAmplitudeOver
-    {X' X S' S : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ S')
+    {X' X S' S : AlgebraicGeometry.Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ S')
     (f : X ⟶ S) (g : S' ⟶ S) (hpb : IsPullback g' f' f g)
     (htor : TorIndependent f g) (E : DerivedCategory X.Modules) (a b : ℤ)
     (hE : HasTorAmplitudeOver f E a b) :
@@ -234,7 +236,7 @@ public theorem derivedPullback_hasTorAmplitudeOver
   have : IsIso (DerivedCategory.Q.map q) :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).mpr hq
   let eK : DerivedCategory.Q.obj K ≅ E := asIso (DerivedCategory.Q.map q) ≪≫ e₀
-  refine ⟨((Scheme.Modules.pullback g').mapHomologicalComplex (ComplexShape.up ℤ)).obj K,
+  refine ⟨((AlgebraicGeometry.Scheme.Modules.pullback g').mapHomologicalComplex (ComplexShape.up ℤ)).obj K,
     ⟨(Stacks.Cohomology.derivedPullbackIsoPullbackOfKFlat g'.toLRSHom.toShHom K hK).symm ≪≫
       (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         g'.toLRSHom.toShHom).mapIso eK⟩, fun x' => ?_⟩
@@ -264,7 +266,7 @@ private theorem quasiIso_left_of_eq {A : Type*} [Category A] [Abelian A] {ι : T
 /-- Isomorphy of morphisms of `𝒪_X`-modules is detected on the stalks read over the local
 rings: the underlying map of abelian groups is the same as for the stalk functor over the
 `RingCat`-valued stalk of the sheaf of rings. -/
-public theorem isIso_of_forall_modulesStalk {X : Scheme.{u}} {M N : X.Modules} (q : M ⟶ N)
+public theorem isIso_of_forall_modulesStalk {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (q : M ⟶ N)
     (h : ∀ x : X, IsIso ((Stacks.ModuleSkyscraper.modulesStalkFunctor X x).map q)) : IsIso q := by
   refine (AlgebraicGeometry.SheafOfModules.isIso_iff_forall_isIso_stalkFunctor_map
     (structureSheafRing X.toRingedSpace) q).2 (fun x => ?_)
@@ -275,7 +277,7 @@ public theorem isIso_of_forall_modulesStalk {X : Scheme.{u}} {M N : X.Modules} (
 /-- Quasi-isomorphy of a morphism of complexes of `𝒪_X`-modules is detected on the stalk
 complexes read over the local rings. The stalk functor is exact, so it commutes with homology,
 and isomorphy of the homology maps is detected on stalks. -/
-public theorem quasiIso_of_forall_modulesStalk {X : Scheme.{u}}
+public theorem quasiIso_of_forall_modulesStalk {X : AlgebraicGeometry.Scheme.{u}}
     {K L : CochainComplex X.Modules ℤ} (q : K ⟶ L)
     (h : ∀ x : X, QuasiIso (((Stacks.ModuleSkyscraper.modulesStalkFunctor X x).mapHomologicalComplex
       (ComplexShape.up ℤ)).map q)) :
@@ -297,7 +299,7 @@ public theorem quasiIso_of_forall_modulesStalk {X : Scheme.{u}}
 
 /-- An `𝒪_X`-module flat over `S` at `x` has flat stalk at `x` over the local ring of `S`:
 `IsFlatOverAt` is exactly flatness of `relativeStalkComplex`'s degree-zero module. -/
-public theorem flat_modulesStalk_of_isFlatOverAt {X S : Scheme.{u}} (f : X ⟶ S) (G : X.Modules)
+public theorem flat_modulesStalk_of_isFlatOverAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (G : X.Modules)
     (x : X) (hG : IsFlatOverAt f.toLRSHom.toShHom G x) :
     Module.Flat (S.presheaf.stalk (f.base x))
       ((ModuleCat.restrictScalars (f.stalkMap x).hom).obj
@@ -307,13 +309,13 @@ public theorem flat_modulesStalk_of_isFlatOverAt {X S : Scheme.{u}} (f : X ⟶ S
 `𝒪_X`-module `G` flat over `S`, degreewise pullback along `g'` carries a quasi-isomorphism from a
 K-flat complex onto `G` to a quasi-isomorphism. -/
 public theorem pullback_quasiIso_of_isFlatOver
-    {X' X S' S : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ S')
+    {X' X S' S : AlgebraicGeometry.Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ S')
     (f : X ⟶ S) (g : S' ⟶ S) (hpb : IsPullback g' f' f g)
     (htor : TorIndependent f g) (G : X.Modules) (hG : IsFlatOver f.toLRSHom.toShHom G)
     (K : CochainComplex X.Modules ℤ)
     (hK : Stacks.Cohomology.KFlatDerivedPullback.KFlatComplex X.toSheafedSpace K)
     (q : K ⟶ (CochainComplex.singleFunctor X.Modules 0).obj G) (hq : QuasiIso q) :
-    QuasiIso (((Scheme.Modules.pullback g').mapHomologicalComplex (ComplexShape.up ℤ)).map q)
+    QuasiIso (((AlgebraicGeometry.Scheme.Modules.pullback g').mapHomologicalComplex (ComplexShape.up ℤ)).map q)
     := by
   apply quasiIso_of_forall_modulesStalk
   intro x'
@@ -369,7 +371,7 @@ public theorem pullback_quasiIso_of_isFlatOver
 /-- Invertibility of the derived-pullback comparison propagates along a quasi-isomorphism whose
 degreewise pullback is again a quasi-isomorphism. -/
 public theorem derivedPullbackComparison_isIso_of_quasiIso
-    {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+    {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     {K L : CochainComplex (SheafOfModules.{u} (structureSheafRing Y)) ℤ} (q : K ⟶ L)
     (hq : QuasiIso q)
     (hpq : QuasiIso (((modulePullback f).mapHomologicalComplex (ComplexShape.up ℤ)).map q))
@@ -406,7 +408,7 @@ public theorem derivedPullbackComparison_isIso_of_quasiIso
 ordinary pullback is an isomorphism. -/
 @[stacks 0C0V "derived pullback of a module flat over the base is the ordinary pullback"]
 public theorem derivedPullbackComparison_isIso_of_isFlatOver
-    {X' X S' S : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ S')
+    {X' X S' S : AlgebraicGeometry.Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ S')
     (f : X ⟶ S) (g : S' ⟶ S) (hpb : IsPullback g' f' f g)
     (htor : TorIndependent f g) (G : X.Modules) (hG : IsFlatOver f.toLRSHom.toShHom G) :
     IsIso ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullbackComparison
@@ -423,3 +425,4 @@ public theorem derivedPullbackComparison_isIso_of_isFlatOver
 end AlgebraicGeometry
 
 end
+end Stacks

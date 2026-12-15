@@ -153,18 +153,18 @@ theorem structureComparison_eq {Z W W' : Scheme.{u}} (k : W ⟶ Z) (c : W' ⟶ W
     structureComparison k c =
       (Scheme.Modules.pushforward k).map
           ((Scheme.Modules.pullbackPushforwardAdjunction c).homEquiv
-            W.unitModule W'.unitModule (Scheme.Modules.pullbackUnitIso c).hom) ≫
-        (Scheme.Modules.pushforwardComp c k).hom.app W'.unitModule := by
+            (AlgebraicGeometry.Scheme.unitModule W) (AlgebraicGeometry.Scheme.unitModule W') (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso c).hom) ≫
+        (Scheme.Modules.pushforwardComp c k).hom.app (AlgebraicGeometry.Scheme.unitModule W') := by
   have : (SheafOfModules.pushforward (Scheme.Hom.toRingCatSheafHom c)).IsRightAdjoint :=
     inferInstanceAs (Scheme.Modules.pushforward c).IsRightAdjoint
   have hκ : (Scheme.Modules.pullbackPushforwardAdjunction c).homEquiv
-        W.unitModule W'.unitModule (Scheme.Modules.pullbackUnitIso c).hom =
+        (AlgebraicGeometry.Scheme.unitModule W) (AlgebraicGeometry.Scheme.unitModule W') (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso c).hom =
       SheafOfModules.unitToPushforwardObjUnit (Scheme.Hom.toRingCatSheafHom c) :=
     SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit _
-  refine Eq.trans ?_ (congrArg (fun z : W.unitModule ⟶
-      (Scheme.Modules.pushforward c).obj W'.unitModule =>
+  refine Eq.trans ?_ (congrArg (fun z : (AlgebraicGeometry.Scheme.unitModule W) ⟶
+      (Scheme.Modules.pushforward c).obj (AlgebraicGeometry.Scheme.unitModule W') =>
     (Scheme.Modules.pushforward k).map z ≫
-      (Scheme.Modules.pushforwardComp c k).hom.app W'.unitModule) hκ).symm
+      (Scheme.Modules.pushforwardComp c k).hom.app (AlgebraicGeometry.Scheme.unitModule W')) hκ).symm
   exact Scheme.Modules.hom_ext _ _ fun _ => rfl
 
 section Square
@@ -175,12 +175,12 @@ variable {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'} 
 functional `u : f^*N ⟶ 𝒪_X`, the transpose of `h^*u` followed by the comparison of structure
 sheaves is the transpose of `u` followed by the canonical map `f_* 𝒪_X ⟶ (h ≫ f)_* 𝒪_{X'}`. -/
 theorem homEquiv_pullback_map_unit (N : Y.Modules)
-    (u : (Scheme.Modules.pullback f).obj N ⟶ X.unitModule) :
+    (u : (Scheme.Modules.pullback f).obj N ⟶ (AlgebraicGeometry.Scheme.unitModule X)) :
     ((Scheme.Modules.pullbackPushforwardAdjunction f).comp
-          (Scheme.Modules.pullbackPushforwardAdjunction h)).homEquiv N X'.unitModule
-        ((Scheme.Modules.pullback h).map u ≫ (Scheme.Modules.pullbackUnitIso h).hom) ≫
-      (Scheme.Modules.pushforwardComp h f).hom.app X'.unitModule =
-    (Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv N X.unitModule u ≫
+          (Scheme.Modules.pullbackPushforwardAdjunction h)).homEquiv N (AlgebraicGeometry.Scheme.unitModule X')
+        ((Scheme.Modules.pullback h).map u ≫ (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso h).hom) ≫
+      (Scheme.Modules.pushforwardComp h f).hom.app (AlgebraicGeometry.Scheme.unitModule X') =
+    (Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv N (AlgebraicGeometry.Scheme.unitModule X) u ≫
       structureComparison f h := by
   rw [structureComparison_eq]
   simp only [Adjunction.comp_homEquiv, Equiv.trans_apply]
@@ -198,17 +198,17 @@ Each of the three factors of the comparison contributes its own mate:
 pullback, and `Stacks.Scheme.Modules.conjugateIsoEquiv_pullbackCongr` for the transport. -/
 theorem homEquiv_squarePullbackMap (w : h ≫ f = f' ≫ g) (N : Y.Modules) (N' : Y'.Modules)
     (ι : (Scheme.Modules.pullback g).obj N ≅ N')
-    (u' : (Scheme.Modules.pullback f').obj N' ⟶ X'.unitModule) :
+    (u' : (Scheme.Modules.pullback f').obj N' ⟶ (AlgebraicGeometry.Scheme.unitModule X')) :
     ((Scheme.Modules.pullbackPushforwardAdjunction f).comp
-          (Scheme.Modules.pullbackPushforwardAdjunction h)).homEquiv N X'.unitModule
+          (Scheme.Modules.pullbackPushforwardAdjunction h)).homEquiv N (AlgebraicGeometry.Scheme.unitModule X')
         (squarePullbackMap w N ≫ (Scheme.Modules.pullback f').map ι.hom ≫ u') ≫
-      (Scheme.Modules.pushforwardComp h f).hom.app X'.unitModule =
+      (Scheme.Modules.pushforwardComp h f).hom.app (AlgebraicGeometry.Scheme.unitModule X') =
     ((Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv N
-        ((Scheme.Modules.pushforward f').obj X'.unitModule)
-        (ι.hom ≫ (Scheme.Modules.pullbackPushforwardAdjunction f').homEquiv N' X'.unitModule u') ≫
-      (Scheme.Modules.pushforwardComp f' g).hom.app X'.unitModule) ≫
+        ((Scheme.Modules.pushforward f').obj (AlgebraicGeometry.Scheme.unitModule X'))
+        (ι.hom ≫ (Scheme.Modules.pullbackPushforwardAdjunction f').homEquiv N' (AlgebraicGeometry.Scheme.unitModule X') u') ≫
+      (Scheme.Modules.pushforwardComp f' g).hom.app (AlgebraicGeometry.Scheme.unitModule X')) ≫
       eqToHom (congrArg (fun k : X' ⟶ Y =>
-        (Scheme.Modules.pushforward k).obj X'.unitModule) w.symm) := by
+        (Scheme.Modules.pushforward k).obj (AlgebraicGeometry.Scheme.unitModule X')) w.symm) := by
   simp only [squarePullbackMap, Category.assoc]
   rw [homEquiv_conjugateIso (Scheme.Modules.pullbackPushforwardAdjunction (h ≫ f)),
     Stacks.Scheme.Modules.conjugateIsoEquiv_pullbackComp,
@@ -231,22 +231,22 @@ on `f^*N`; the hypothesis is the corresponding identity of transposes, between a
 `N` and the composite direct image of the structure sheaf of the upper-left corner. -/
 theorem eq_of_homEquiv_square (w : h ≫ f = f' ≫ g) (N : Y.Modules) (N' : Y'.Modules)
     (ι : (Scheme.Modules.pullback g).obj N ≅ N')
-    (u : (Scheme.Modules.pullback f).obj N ⟶ X.unitModule)
-    (u' : (Scheme.Modules.pullback f').obj N' ⟶ X'.unitModule)
-    (hyp : (Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv N X.unitModule u ≫
+    (u : (Scheme.Modules.pullback f).obj N ⟶ (AlgebraicGeometry.Scheme.unitModule X))
+    (u' : (Scheme.Modules.pullback f').obj N' ⟶ (AlgebraicGeometry.Scheme.unitModule X'))
+    (hyp : (Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv N (AlgebraicGeometry.Scheme.unitModule X) u ≫
         structureComparison f h =
       ((Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv N
-          ((Scheme.Modules.pushforward f').obj X'.unitModule)
+          ((Scheme.Modules.pushforward f').obj (AlgebraicGeometry.Scheme.unitModule X'))
           (ι.hom ≫
-            (Scheme.Modules.pullbackPushforwardAdjunction f').homEquiv N' X'.unitModule u') ≫
-        (Scheme.Modules.pushforwardComp f' g).hom.app X'.unitModule) ≫
+            (Scheme.Modules.pullbackPushforwardAdjunction f').homEquiv N' (AlgebraicGeometry.Scheme.unitModule X') u') ≫
+        (Scheme.Modules.pushforwardComp f' g).hom.app (AlgebraicGeometry.Scheme.unitModule X')) ≫
         eqToHom (congrArg (fun k : X' ⟶ Y =>
-          (Scheme.Modules.pushforward k).obj X'.unitModule) w.symm)) :
+          (Scheme.Modules.pushforward k).obj (AlgebraicGeometry.Scheme.unitModule X')) w.symm)) :
     squarePullbackMap w N ≫ (Scheme.Modules.pullback f').map ι.hom ≫ u' =
-      (Scheme.Modules.pullback h).map u ≫ (Scheme.Modules.pullbackUnitIso h).hom := by
+      (Scheme.Modules.pullback h).map u ≫ (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso h).hom := by
   refine (((Scheme.Modules.pullbackPushforwardAdjunction f).comp
-    (Scheme.Modules.pullbackPushforwardAdjunction h)).homEquiv N X'.unitModule).injective ?_
-  refine (cancel_mono ((Scheme.Modules.pushforwardComp h f).hom.app X'.unitModule)).mp ?_
+    (Scheme.Modules.pullbackPushforwardAdjunction h)).homEquiv N (AlgebraicGeometry.Scheme.unitModule X')).injective ?_
+  refine (cancel_mono ((Scheme.Modules.pushforwardComp h f).hom.app (AlgebraicGeometry.Scheme.unitModule X'))).mp ?_
   rw [homEquiv_squarePullbackMap, homEquiv_pullback_map_unit, hyp]
 
 end Square
@@ -254,9 +254,9 @@ end Square
 /-- The second components of an equality of pairs in the functor of points, with the transport
 along the first components written out as a composition with an `eqToHom`. -/
 theorem sigma_snd_eq_comp_eqToHom {W Z : Scheme.{u}} {N : Z.Modules}
-    {p p' : Σ k : W ⟶ Z, (N ⟶ (Scheme.Modules.pushforward k).obj W.unitModule)} (hp : p = p') :
+    {p p' : Σ k : W ⟶ Z, (N ⟶ (Scheme.Modules.pushforward k).obj (AlgebraicGeometry.Scheme.unitModule W))} (hp : p = p') :
     p.2 = p'.2 ≫ eqToHom (congrArg (fun j : W ⟶ Z =>
-      (Scheme.Modules.pushforward j).obj W.unitModule) (congrArg Sigma.fst hp).symm) := by
+      (Scheme.Modules.pushforward j).obj (AlgebraicGeometry.Scheme.unitModule W)) (congrArg Sigma.fst hp).symm) := by
   cases hp
   simp
 
@@ -276,7 +276,7 @@ theorem genToPushforward_totalSpaceBaseChange :
         eqToHom (congrArg
           (fun k : lineBundleSpace Y' ((Scheme.Modules.pullback g).obj M) ⟶ Y =>
             (Scheme.Modules.pushforward k).obj
-              (lineBundleSpace Y' ((Scheme.Modules.pullback g).obj M)).unitModule)
+              (AlgebraicGeometry.Scheme.unitModule (lineBundleSpace Y' ((Scheme.Modules.pullback g).obj M))))
           (totalSpaceBaseChange_comp_lineBundleProj g M).symm) :=
   sigma_snd_eq_comp_eqToHom (totalSpaceHomEquiv_totalSpaceBaseChange g M)
 
@@ -294,35 +294,35 @@ theorem tautologicalFunctional_totalSpaceBaseChange :
         (inverseSituation Y' ((Scheme.Modules.pullback g).obj M)).tautologicalFunctional =
       (Scheme.Modules.pullback (totalSpaceBaseChange g M)).map
           (inverseSituation Y M).tautologicalFunctional ≫
-        (Scheme.Modules.pullbackUnitIso (totalSpaceBaseChange g M)).hom := by
+        (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (totalSpaceBaseChange g M)).hom := by
   refine eq_of_homEquiv_square (totalSpaceBaseChange_comp_lineBundleProj g M)
     (inverseSituation Y M).L (inverseSituation Y' ((Scheme.Modules.pullback g).obj M)).L
     (inverseSituationPullbackIso g M) (inverseSituation Y M).tautologicalFunctional
     (inverseSituation Y' ((Scheme.Modules.pullback g).obj M)).tautologicalFunctional ?_
   have h1 : (Scheme.Modules.pullbackPushforwardAdjunction (lineBundleProj Y M)).homEquiv
-        (inverseSituation Y M).L (lineBundleSpace Y M).unitModule
+        (inverseSituation Y M).L (AlgebraicGeometry.Scheme.unitModule (lineBundleSpace Y M))
         (inverseSituation Y M).tautologicalFunctional =
       (inverseSituation Y M).genToPushforward :=
     (inverseSituation Y M).homEquiv_tautologicalFunctional
   have h2 : (Scheme.Modules.pullbackPushforwardAdjunction
           (lineBundleProj Y' ((Scheme.Modules.pullback g).obj M))).homEquiv
         (inverseSituation Y' ((Scheme.Modules.pullback g).obj M)).L
-        (lineBundleSpace Y' ((Scheme.Modules.pullback g).obj M)).unitModule
+        (AlgebraicGeometry.Scheme.unitModule (lineBundleSpace Y' ((Scheme.Modules.pullback g).obj M)))
         (inverseSituation Y' ((Scheme.Modules.pullback g).obj M)).tautologicalFunctional =
       (inverseSituation Y' ((Scheme.Modules.pullback g).obj M)).genToPushforward :=
     (inverseSituation Y' ((Scheme.Modules.pullback g).obj M)).homEquiv_tautologicalFunctional
   refine Eq.trans (congrArg (fun z : (inverseSituation Y M).L ⟶
-      (Scheme.Modules.pushforward (lineBundleProj Y M)).obj (lineBundleSpace Y M).unitModule =>
+      (Scheme.Modules.pushforward (lineBundleProj Y M)).obj (AlgebraicGeometry.Scheme.unitModule (lineBundleSpace Y M)) =>
     z ≫ structureComparison (lineBundleProj Y M) (totalSpaceBaseChange g M)) h1) ?_
   refine Eq.trans (genToPushforward_totalSpaceBaseChange g M) ?_
   refine congrArg (fun z : (inverseSituation Y M).L ⟶
       (Scheme.Modules.pushforward
           (lineBundleProj Y' ((Scheme.Modules.pullback g).obj M) ≫ g)).obj
-        (lineBundleSpace Y' ((Scheme.Modules.pullback g).obj M)).unitModule =>
+        (AlgebraicGeometry.Scheme.unitModule (lineBundleSpace Y' ((Scheme.Modules.pullback g).obj M))) =>
     z ≫ eqToHom (congrArg
       (fun k : lineBundleSpace Y' ((Scheme.Modules.pullback g).obj M) ⟶ Y =>
         (Scheme.Modules.pushforward k).obj
-          (lineBundleSpace Y' ((Scheme.Modules.pullback g).obj M)).unitModule)
+          (AlgebraicGeometry.Scheme.unitModule (lineBundleSpace Y' ((Scheme.Modules.pullback g).obj M))))
       (totalSpaceBaseChange_comp_lineBundleProj g M).symm)) ?_
   refine Eq.trans (pushforwardTransposeEquiv_apply g M
     (lineBundleProj Y' ((Scheme.Modules.pullback g).obj M))
@@ -330,15 +330,15 @@ theorem tautologicalFunctional_totalSpaceBaseChange :
   exact (congrArg (fun z : (inverseSituation Y' ((Scheme.Modules.pullback g).obj M)).L ⟶
       (Scheme.Modules.pushforward
           (lineBundleProj Y' ((Scheme.Modules.pullback g).obj M))).obj
-        (lineBundleSpace Y' ((Scheme.Modules.pullback g).obj M)).unitModule =>
+        (AlgebraicGeometry.Scheme.unitModule (lineBundleSpace Y' ((Scheme.Modules.pullback g).obj M))) =>
     (Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv (inverseSituation Y M).L
         ((Scheme.Modules.pushforward
             (lineBundleProj Y' ((Scheme.Modules.pullback g).obj M))).obj
-          (lineBundleSpace Y' ((Scheme.Modules.pullback g).obj M)).unitModule)
+          (AlgebraicGeometry.Scheme.unitModule (lineBundleSpace Y' ((Scheme.Modules.pullback g).obj M))))
         ((inverseSituationPullbackIso g M).hom ≫ z) ≫
       (Scheme.Modules.pushforwardComp
           (lineBundleProj Y' ((Scheme.Modules.pullback g).obj M)) g).hom.app
-        (lineBundleSpace Y' ((Scheme.Modules.pullback g).obj M)).unitModule) h2).symm
+        (AlgebraicGeometry.Scheme.unitModule (lineBundleSpace Y' ((Scheme.Modules.pullback g).obj M)))) h2).symm
 
 end Stacks.LineBundle
 

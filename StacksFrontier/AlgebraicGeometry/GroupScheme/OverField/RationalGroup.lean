@@ -45,20 +45,22 @@ each pullback with the corresponding algebraic map is checked on `pr₁^*` and `
 are surjective and dominant.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory MonoidalCategory
-open scoped TensorProduct CategoryTheory.MonObj
+open scoped _root_.TensorProduct CategoryTheory.MonObj
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Functoriality of the pullback of rational functions** along dominant morphisms of integral
 schemes. -/
-theorem functionFieldMap_comp_apply {A B C : Scheme.{u}} [IsIntegral A] [IsIntegral B]
-    [IsIntegral C] (a : A ⟶ B) (b : B ⟶ C) [IsDominant a] [IsDominant b] {c : A ⟶ C}
-    [IsDominant c] (hc : a ≫ b = c) (t : C.functionField) :
+theorem functionFieldMap_comp_apply {A B C : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral A] [AlgebraicGeometry.IsIntegral B]
+    [AlgebraicGeometry.IsIntegral C] (a : A ⟶ B) (b : B ⟶ C) [AlgebraicGeometry.IsDominant a] [AlgebraicGeometry.IsDominant b] {c : A ⟶ C}
+    [AlgebraicGeometry.IsDominant c] (hc : a ≫ b = c) (t : C.functionField) :
     functionFieldMap a (functionFieldMap b t) = functionFieldMap c t := by
   subst hc
   exact (congrArg (fun φ => φ.hom t) (Scheme.Hom.stalkMapOfEq_comp a b (genericPoint A)
@@ -66,15 +68,15 @@ theorem functionFieldMap_comp_apply {A B C : Scheme.{u}} [IsIntegral A] [IsInteg
     (map_genericPoint_of_isDominant b) (map_genericPoint_of_isDominant (a ≫ b)))).symm
 
 /-- A morphism of schemes with a section is dominant. -/
-theorem isDominant_of_comp_eq_id {X Y : Scheme.{u}} (f : X ⟶ Y) (s : Y ⟶ X) (h : s ≫ f = 𝟙 Y) :
-    IsDominant f := by
-  have : Surjective f := ⟨fun y => ⟨s y, by rw [← Scheme.Hom.comp_apply, h]; rfl⟩⟩
+theorem isDominant_of_comp_eq_id {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (s : Y ⟶ X) (h : s ≫ f = 𝟙 Y) :
+    AlgebraicGeometry.IsDominant f := by
+  have : AlgebraicGeometry.Surjective f := ⟨fun y => ⟨s y, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h]; rfl⟩⟩
   infer_instance
 
 section PullbackExt
 
-variable {k : Type u} [Field k] [IsAlgClosed k] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (g : Y ⟶ Spec (.of k)) [IsIntegral X] [IsIntegral Y]
+variable {k : Type u} [Field k] [IsAlgClosed k] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+  (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
 
 /-- **Ring maps out of the function field of a product** over an algebraically closed field
 agree as soon as they agree on the pullbacks of rational functions along both projections. -/
@@ -118,7 +120,7 @@ theorem pullbackFunctionFieldEquiv_snd (b : Y.functionField) :
 end PullbackExt
 
 /-- `TensorProduct.fractionRingMap K₀ a` on the image of a pure tensor. -/
-theorem _root_.TensorProduct.fractionRingMap_algebraMap_tmul {k K L K₀ : Type*} [Field k]
+theorem _root_.Stacks.TensorProduct.fractionRingMap_algebraMap_tmul {k K L K₀ : Type*} [Field k]
     [Field K] [Algebra k K] [Field L] [Algebra k L] [Field K₀] [Algebra k K₀]
     [IsDomain (K ⊗[k] K₀)] [IsDomain (L ⊗[k] K₀)] (a : K →ₐ[k] L) (x : K) (y : K₀) :
     TensorProduct.fractionRingMap K₀ a (algebraMap (K ⊗[k] K₀) _ (x ⊗ₜ y)) =
@@ -134,16 +136,16 @@ variable {k : Type u} [Field k]
 
 /-- The `k`-algebra structure on the function field of an integral scheme over `Spec k`, through
 its structure morphism. -/
-abbrev functionFieldAlgebra (X : Over (Spec (.of k))) [IsIntegral X.left] :
+abbrev functionFieldAlgebra (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsIntegral X.left] :
     Algebra k X.left.functionField :=
   stalkAlgebraOver k X.hom (genericPoint X.left)
 
 /-- The `k`-algebra structure on the function field of a fibre product of integral schemes over
 `Spec k`, through the first projection. -/
-abbrev pullbackFunctionFieldAlgebra {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (g : Y ⟶ Spec (.of k)) [IsIntegral (pullback f g)] :
+abbrev pullbackFunctionFieldAlgebra {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsIntegral (pullback f g)] :
     Algebra k (pullback f g).functionField :=
-  stalkAlgebraOver k (pullback.fst f g ≫ f) (genericPoint (pullback f g : Scheme.{u}))
+  stalkAlgebraOver k (pullback.fst f g ≫ f) (genericPoint (pullback f g : AlgebraicGeometry.Scheme.{u}))
 
 attribute [local instance] functionFieldAlgebra pullbackFunctionFieldAlgebra
 
@@ -167,9 +169,9 @@ scoped instance isDomain_tensorProduct_of_isAlgClosed (A B : Type u) [IsAlgClose
 /-- Ring maps `Φ ∘ m^*` and `Ψ ∘ (K(G × G) ≅ Frac(K ⊗[k] K))`, for a dominant `m : P → G × G`,
 agree once they agree on `pr₁^* a` and `pr₂^* b`. -/
 private theorem apply_functionFieldMap_eq [IsAlgClosed k]
-    (G : Over (Spec (.of k))) [IsIntegral G.left]
-    {R : Type*} [CommRing R] {P : Scheme.{u}} [IsIntegral P]
-    (m : P ⟶ pullback G.hom G.hom) [IsDominant m] (Φ : P.functionField →+* R)
+    (G : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsIntegral G.left]
+    {R : Type*} [CommRing R] {P : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral P]
+    (m : P ⟶ pullback G.hom G.hom) [AlgebraicGeometry.IsDominant m] (Φ : P.functionField →+* R)
     (Ψ : Sq k G.left.functionField →+* R)
     (h₁ : ∀ a, Φ (functionFieldMap m (functionFieldMap (pullback.fst G.hom G.hom) a)) =
       Ψ (pullbackFunctionFieldEquiv k G.hom G.hom
@@ -185,7 +187,7 @@ private theorem apply_functionFieldMap_eq [IsAlgClosed k]
 
 section Comul
 
-variable [IsAlgClosed k] (G : Over (Spec (.of k))) [GrpObj G] [IsIntegral G.left]
+variable [IsAlgClosed k] (G : Over (AlgebraicGeometry.Spec (.of k))) [GrpObj G] [AlgebraicGeometry.IsIntegral G.left]
 
 /-- The action `(x, g) ↦ g x` of `G` on itself by left translation, with the acting factor
 second. -/
@@ -200,7 +202,7 @@ abbrev lastTwoO : (G ⊗ G) ⊗ G ⟶ G ⊗ G := lift (fst _ _ ≫ snd G G) (snd
 /-- `((x, g), h) ↦ (x, h g)`. -/
 abbrev actLastTwoO : (G ⊗ G) ⊗ G ⟶ G ⊗ G := lift (fst _ _ ≫ fst G G) (lastTwoO G ≫ actO G)
 
-omit [IsAlgClosed k] [IsIntegral G.left] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsIntegral G.left] in
 /-- Associativity of the action: `h (g x)` computed via `((x, g), h) ↦ (g x, h)` agrees with
 `(h g) x` computed via `((x, g), h) ↦ (x, h g)`. -/
 lemma actFirstO_actO : actFirstO G ≫ actO G = actLastTwoO G ≫ actO G := by
@@ -210,40 +212,40 @@ lemma actFirstO_actO : actFirstO G ≫ actO G = actLastTwoO G ≫ actO G := by
   exact (MonObj.lift_lift_assoc (snd (G ⊗ G) G) (fst (G ⊗ G) G ≫ snd G G)
     (fst (G ⊗ G) G ≫ fst G G)).symm
 
-omit [IsAlgClosed k] [IsIntegral G.left] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsIntegral G.left] in
 /-- `x ↦ (x, 1)` is a section of the action `(x, g) ↦ g x`. -/
 lemma actO_section : lift (𝟙 G) (toUnit G ≫ η) ≫ actO G = 𝟙 G := by
   rw [actO, ← Category.assoc, comp_lift, lift_snd, lift_fst, MonObj.lift_comp_one_left]
 
 /-- The action `(x, g) ↦ g x` is dominant. -/
-instance isDominant_actO : IsDominant (actO G).left :=
+instance isDominant_actO : AlgebraicGeometry.IsDominant (actO G).left :=
   isDominant_of_comp_eq_id _ (lift (𝟙 G) (toUnit G ≫ η)).left (by
     rw [← Over.comp_left, actO_section, Over.id_left])
 
 /-- The morphism `((x, g), h) ↦ (g x, h)` is dominant. -/
-instance isDominant_actFirstO : IsDominant (actFirstO G).left :=
+instance isDominant_actFirstO : AlgebraicGeometry.IsDominant (actFirstO G).left :=
   isDominant_of_comp_eq_id _ ((lift (𝟙 G) (toUnit G ≫ η)) ▷ G).left (by
     rw [← Over.comp_left, actFirstO, ← comp_whiskerRight, actO_section, id_whiskerRight,
       Over.id_left])
 
-omit [IsAlgClosed k] [IsIntegral G.left] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsIntegral G.left] in
 /-- `(g, h) ↦ ((1, g), h)` is a section of `((x, g), h) ↦ (g, h)`. -/
 lemma lastTwoO_section : lift (lift (toUnit _ ≫ η) (fst G G)) (snd G G) ≫ lastTwoO G = 𝟙 _ := by
   apply CartesianMonoidalCategory.hom_ext <;> simp [lastTwoO]
 
 /-- The projection `((x, g), h) ↦ (g, h)` is dominant. -/
-instance isDominant_lastTwoO : IsDominant (lastTwoO G).left :=
+instance isDominant_lastTwoO : AlgebraicGeometry.IsDominant (lastTwoO G).left :=
   isDominant_of_comp_eq_id _ (lift (lift (toUnit _ ≫ η) (fst G G)) (snd G G)).left (by
     rw [← Over.comp_left, lastTwoO_section, Over.id_left])
 
-omit [IsAlgClosed k] [IsIntegral G.left] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsIntegral G.left] in
 /-- `(x, h) ↦ ((x, 1), h)` is a section of `((x, g), h) ↦ (x, h g)`. -/
 lemma actLastTwoO_section :
     lift (lift (fst G G) (toUnit _ ≫ η)) (snd G G) ≫ actLastTwoO G = 𝟙 _ := by
   apply CartesianMonoidalCategory.hom_ext <;> simp [actLastTwoO, lastTwoO, actO, comp_lift_assoc]
 
 /-- The morphism `((x, g), h) ↦ (x, h g)` is dominant. -/
-instance isDominant_actLastTwoO : IsDominant (actLastTwoO G).left :=
+instance isDominant_actLastTwoO : AlgebraicGeometry.IsDominant (actLastTwoO G).left :=
   isDominant_of_comp_eq_id _ (lift (lift (fst G G) (toUnit _ ≫ η)) (snd G G)).left (by
     rw [← Over.comp_left, actLastTwoO_section, Over.id_left])
 
@@ -263,57 +265,57 @@ def actLastTwo : pullback (pullback.fst G.hom G.hom ≫ G.hom) G.hom ⟶ pullbac
   (actLastTwoO G).left
 
 /-- `AlgebraicGeometry.GenericQuotientFlat.act` is dominant. -/
-instance : IsDominant (act G) := isDominant_actO G
+instance : AlgebraicGeometry.IsDominant (act G) := isDominant_actO G
 
 /-- `AlgebraicGeometry.GenericQuotientFlat.actFirst` is dominant. -/
-instance : IsDominant (actFirst G) := isDominant_actFirstO G
+instance : AlgebraicGeometry.IsDominant (actFirst G) := isDominant_actFirstO G
 
 /-- `AlgebraicGeometry.GenericQuotientFlat.lastTwoMap` is dominant. -/
-instance : IsDominant (lastTwoMap G) := isDominant_lastTwoO G
+instance : AlgebraicGeometry.IsDominant (lastTwoMap G) := isDominant_lastTwoO G
 
 /-- `AlgebraicGeometry.GenericQuotientFlat.actLastTwo` is dominant. -/
-instance : IsDominant (actLastTwo G) := isDominant_actLastTwoO G
+instance : AlgebraicGeometry.IsDominant (actLastTwo G) := isDominant_actLastTwoO G
 
-omit [IsAlgClosed k] [IsIntegral G.left] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsIntegral G.left] in
 /-- The action `(x, g) ↦ g x` is a morphism over `Spec k`. -/
 lemma act_comp : act G ≫ G.hom = pullback.fst G.hom G.hom ≫ G.hom := Over.w (actO G)
 
-omit [IsAlgClosed k] [IsIntegral G.left] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsIntegral G.left] in
 /-- Associativity on `(G ×_k G) ×_k G`: `h (g x) = (h g) x`. -/
 lemma actFirst_act : actFirst G ≫ act G = actLastTwo G ≫ act G :=
   congrArg (fun f => f.left) (actFirstO_actO G)
 
-omit [IsAlgClosed k] [IsIntegral G.left] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsIntegral G.left] in
 /-- The first coordinate of `((x, g), h) ↦ (g x, h)` is `g x`. -/
 lemma actFirst_fst : actFirst G ≫ pullback.fst G.hom G.hom =
     pullback.fst (pullback.fst G.hom G.hom ≫ G.hom) G.hom ≫ act G :=
   congrArg (fun f => f.left) (CartesianMonoidalCategory.whiskerRight_fst (actO G) G)
 
-omit [IsAlgClosed k] [IsIntegral G.left] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsIntegral G.left] in
 /-- The second coordinate of `((x, g), h) ↦ (g x, h)` is `h`. -/
 lemma actFirst_snd : actFirst G ≫ pullback.snd G.hom G.hom =
     pullback.snd (pullback.fst G.hom G.hom ≫ G.hom) G.hom :=
   congrArg (fun f => f.left) (CartesianMonoidalCategory.whiskerRight_snd (actO G) G)
 
-omit [IsAlgClosed k] [GrpObj G] [IsIntegral G.left] in
+omit [IsAlgClosed k] [GrpObj G] [AlgebraicGeometry.IsIntegral G.left] in
 /-- The first coordinate of `((x, g), h) ↦ (g, h)` is `g`. -/
 lemma lastTwoMap_fst : lastTwoMap G ≫ pullback.fst G.hom G.hom =
     pullback.fst (pullback.fst G.hom G.hom ≫ G.hom) G.hom ≫ pullback.snd G.hom G.hom :=
   congrArg (fun f => f.left) (lift_fst (fst (G ⊗ G) G ≫ snd G G) (snd (G ⊗ G) G))
 
-omit [IsAlgClosed k] [GrpObj G] [IsIntegral G.left] in
+omit [IsAlgClosed k] [GrpObj G] [AlgebraicGeometry.IsIntegral G.left] in
 /-- The second coordinate of `((x, g), h) ↦ (g, h)` is `h`. -/
 lemma lastTwoMap_snd : lastTwoMap G ≫ pullback.snd G.hom G.hom =
     pullback.snd (pullback.fst G.hom G.hom ≫ G.hom) G.hom :=
   congrArg (fun f => f.left) (lift_snd (fst (G ⊗ G) G ≫ snd G G) (snd (G ⊗ G) G))
 
-omit [IsAlgClosed k] [IsIntegral G.left] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsIntegral G.left] in
 /-- The first coordinate of `((x, g), h) ↦ (x, h g)` is `x`. -/
 lemma actLastTwo_fst : actLastTwo G ≫ pullback.fst G.hom G.hom =
     pullback.fst (pullback.fst G.hom G.hom ≫ G.hom) G.hom ≫ pullback.fst G.hom G.hom :=
   congrArg (fun f => f.left) (lift_fst (fst (G ⊗ G) G ≫ fst G G) (lastTwoO G ≫ actO G))
 
-omit [IsAlgClosed k] [IsIntegral G.left] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsIntegral G.left] in
 /-- The second coordinate of `((x, g), h) ↦ (x, h g)` is `h g`, the action applied to `(g, h)`. -/
 lemma actLastTwo_snd : actLastTwo G ≫ pullback.snd G.hom G.hom = lastTwoMap G ≫ act G :=
   congrArg (fun f => f.left) (lift_snd (fst (G ⊗ G) G ≫ fst G G) (lastTwoO G ≫ actO G))
@@ -484,12 +486,12 @@ end Comul
 
 section Swap
 
-variable [IsAlgClosed k] (G : Over (Spec (.of k))) [GrpObj G] [IsIntegral G.left]
+variable [IsAlgClosed k] (G : Over (AlgebraicGeometry.Spec (.of k))) [GrpObj G] [AlgebraicGeometry.IsIntegral G.left]
 
 /-- `(a, b) ↦ (b, a)` on `G ×_k G`. -/
 def swapMap : pullback G.hom G.hom ⟶ pullback G.hom G.hom := (lift (snd G G) (fst G G)).left
 
-omit [IsAlgClosed k] [GrpObj G] [IsIntegral G.left] in
+omit [IsAlgClosed k] [GrpObj G] [AlgebraicGeometry.IsIntegral G.left] in
 /-- The swap `(a, b) ↦ (b, a)` of `G ×_k G` is an involution. -/
 lemma swapMap_swapMap : swapMap G ≫ swapMap G = 𝟙 _ := by
   have : lift (snd G G) (fst G G) ≫ lift (snd G G) (fst G G) = 𝟙 (G ⊗ G) := by
@@ -498,27 +500,27 @@ lemma swapMap_swapMap : swapMap G ≫ swapMap G = 𝟙 _ := by
   rfl
 
 /-- The swap `(a, b) ↦ (b, a)` of `G ×_k G` is dominant. -/
-instance isDominant_swapMap : IsDominant (swapMap G) :=
+instance isDominant_swapMap : AlgebraicGeometry.IsDominant (swapMap G) :=
   isDominant_of_comp_eq_id _ (swapMap G) (swapMap_swapMap G)
 
-omit [IsAlgClosed k] [GrpObj G] [IsIntegral G.left] in
+omit [IsAlgClosed k] [GrpObj G] [AlgebraicGeometry.IsIntegral G.left] in
 /-- The first coordinate of the swap of `(a, b)` is `b`. -/
 lemma swapMap_fst : swapMap G ≫ pullback.fst G.hom G.hom = pullback.snd G.hom G.hom :=
   congrArg (fun f => f.left) (lift_fst (snd G G) (fst G G))
 
-omit [IsAlgClosed k] [GrpObj G] [IsIntegral G.left] in
+omit [IsAlgClosed k] [GrpObj G] [AlgebraicGeometry.IsIntegral G.left] in
 /-- The second coordinate of the swap of `(a, b)` is `a`. -/
 lemma swapMap_snd : swapMap G ≫ pullback.snd G.hom G.hom = pullback.fst G.hom G.hom :=
   congrArg (fun f => f.left) (lift_snd (snd G G) (fst G G))
 
-omit [IsAlgClosed k] [IsIntegral G.left] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsIntegral G.left] in
 /-- The action `(x, g) ↦ g x` precomposed with the swap is the multiplication `(a, b) ↦ a b`. -/
 lemma swapMap_act : swapMap G ≫ act G = μ[G].left := by
   rw [swapMap, act, ← Over.comp_left, actO, ← Category.assoc, comp_lift, lift_snd, lift_fst,
     lift_fst_snd, Category.id_comp]
 
 /-- The multiplication `μ : G ×_k G → G` is dominant. -/
-instance isDominant_mu : IsDominant μ[G].left :=
+instance isDominant_mu : AlgebraicGeometry.IsDominant μ[G].left :=
   isDominant_of_comp_eq_id _ (lift (𝟙 G) (toUnit G ≫ η)).left (by
     rw [← Over.comp_left, MonObj.lift_comp_one_right, Over.id_left])
 
@@ -621,12 +623,12 @@ theorem pullbackFunctionFieldEquiv_mu_mem_range {L : Type u} [Field L] [Algebra 
   exact DFunLike.congr_fun H w
 
 /-- The first projection `G ×_k G → G` is dominant. -/
-instance isDominant_fst_left : IsDominant (fst G G).left :=
-  inferInstanceAs (IsDominant (pullback.fst G.hom G.hom))
+instance isDominant_fst_left : AlgebraicGeometry.IsDominant (fst G G).left :=
+  inferInstanceAs (AlgebraicGeometry.IsDominant (pullback.fst G.hom G.hom))
 
 /-- The second projection `G ×_k G → G` is dominant. -/
-instance isDominant_snd_left : IsDominant (snd G G).left :=
-  inferInstanceAs (IsDominant (pullback.snd G.hom G.hom))
+instance isDominant_snd_left : AlgebraicGeometry.IsDominant (snd G G).left :=
+  inferInstanceAs (AlgebraicGeometry.IsDominant (pullback.snd G.hom G.hom))
 
 /-- **Left invariance on `G × G`.**  Let `K₁ ⊆ K(G)` be left invariant (`Δ(K₁) ⊆ Frac(K₁ ⊗[k] K)`,
 as produced by `exists_fg_leftInvariant_functionField`) and let `R` be a subfield of `K(G × G)`
@@ -674,3 +676,4 @@ end GenericQuotientFlat
 end AlgebraicGeometry
 
 end
+end Stacks

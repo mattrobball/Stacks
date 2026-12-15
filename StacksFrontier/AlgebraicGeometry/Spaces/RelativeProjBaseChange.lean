@@ -79,17 +79,19 @@ quadruples over it, so the inverse map has to move a class of quadruples over `f
 * [Stacks Project, Tag 01O3](https://stacks.math.columbia.edu/tag/01O3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **The restriction of `g^*𝒜` to the scheme points of `X'`.**
@@ -202,3 +204,4 @@ end GradedAlgebraPoints
 end AlgebraicGeometry.Space
 
 end
+end Stacks

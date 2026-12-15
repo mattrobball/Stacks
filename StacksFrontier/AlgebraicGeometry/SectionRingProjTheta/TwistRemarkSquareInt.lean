@@ -53,7 +53,7 @@ open Stacks.SectionRingProjMorphism (projHomOfIsAmple)
 open Stacks.SectionRingProjQuasicoherent (tildeFunctor pullbackTildeFunctor
   pullbackTildeComparison gluedComparison GoodChart localDivision unitSec powMul tildeModule)
 open scoped TensorProduct
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeZeroFraction
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeZeroFraction
   associatedModuleSheafStandardOpenEquiv)
 open Stacks.GradedModule (shiftedGrading)
 open Stacks.AlgebraicGeometry.ProjSheafFunctoriality (associatedModuleSheafMap)
@@ -108,19 +108,19 @@ we like.** -/
 theorem exists_twistSection_fraction_ge (G : X.Modules) {d : ℕ} (s₀ : powSections L d)
     (hd : 0 < d) (p₀ : ℕ)
     (y : Γ((tildeFunctor L).obj G,
-      ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀))) :
+      ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀))) :
     ∃ (p : ℕ) (_ : p₀ ≤ p) (t : twistSections G L (p * d))
       (h : DirectSum.of (twistSections G L) (p * d) t ∈ moduleGrading G L (p • (d : ℤ))),
-      y = (associatedModuleSheafStandardOpenEquiv (grading L) (moduleGrading G L)
+      y = (associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L) (moduleGrading G L)
         (Stacks.ExternalGrading.of_mem_summand d s₀) hd).symm
-          (degreeZeroFraction (grading L) (moduleGrading G L)
+          (degreeZeroFraction (AmpleFiniteAvoidance.grading L) (moduleGrading G L)
             (Stacks.ExternalGrading.of_mem_summand d s₀) p _ h) := by
   have ey := exists_twistSection_fraction L G s₀ hd y
   obtain ⟨p, ey⟩ := ey
   obtain ⟨t, ey⟩ := ey
   obtain ⟨hm, hy⟩ := ey
   subst hy
-  have hpow : DirectSum.of (powSections L) d s₀ ^ p₀ ∈ grading L (p₀ • d) :=
+  have hpow : DirectSum.of (powSections L) d s₀ ^ p₀ ∈ AmpleFiniteAvoidance.grading L (p₀ • d) :=
     SetLike.pow_mem_graded p₀ (Stacks.ExternalGrading.of_mem_summand d s₀)
   have hsm : DirectSum.of (powSections L) d s₀ ^ p₀ •
       DirectSum.of (twistSections G L) (p * d) t ∈ moduleGrading G L ((p₀ • d) +ᵥ (p • (d : ℤ))) :=
@@ -139,16 +139,16 @@ theorem exists_twistSection_fraction_ge (G : X.Modules) {d : ℕ} (s₀ : powSec
   have hm' : DirectSum.of (twistSections G L) ((p + p₀) * d) t' ∈
       moduleGrading G L ((p + p₀) • (d : ℤ)) := hidx'.symm ▸ ⟨t', rfl⟩
   refine ⟨p + p₀, by omega, t', hm', ?_⟩
-  refine congrArg (associatedModuleSheafStandardOpenEquiv (grading L) (moduleGrading G L)
+  refine congrArg (associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L) (moduleGrading G L)
     (Stacks.ExternalGrading.of_mem_summand d s₀) hd).symm ?_
-  refine (degreeZeroFraction_raise (grading L) (moduleGrading G L)
+  refine (degreeZeroFraction_raise (AmpleFiniteAvoidance.grading L) (moduleGrading G L)
     (Stacks.ExternalGrading.of_mem_summand d s₀) p p₀ _ hm (ht' ▸ hm')).trans ?_
-  exact Stacks.Veronese.degreeZeroFraction_congr (grading L) (moduleGrading G L)
+  exact Stacks.Veronese.degreeZeroFraction_congr (AmpleFiniteAvoidance.grading L) (moduleGrading G L)
     (Stacks.ExternalGrading.of_mem_summand d s₀) rfl ht'.symm _ _
 
 /-- An isomorphism of modules on `Proj`, its inverse applied after it, on sections. -/
-theorem iso_inv_app_hom_app {A B : (AlgebraicGeometry.Proj (grading L)).Modules} (ι : A ≅ B)
-    (U : (AlgebraicGeometry.Proj (grading L)).Opens) (y : Γ(A, U)) :
+theorem iso_inv_app_hom_app {A B : (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).Modules} (ι : A ≅ B)
+    (U : (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).Opens) (y : Γ(A, U)) :
     ι.inv.val.app (op U) (ι.hom.val.app (op U) y) = y :=
   congrArg (fun ψ : A ⟶ A => (ψ.val.app (op U)).hom y) ι.hom_inv_id
 
@@ -161,7 +161,7 @@ variable (F N : X.Modules) {e k : ℕ} (β : natTensorPow L e ≅ twistPow N L k
 
 /-- On sections over `U`, the inverse of `unitTwistIdent` is the inverse of `identSheafRight`
 followed by `unitSheafLeft`. -/
-theorem unitTwistIdent_inv_app (U : (AlgebraicGeometry.Proj (grading L)).Opens)
+theorem unitTwistIdent_inv_app (U : (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).Opens)
     (y : ((tildeFunctor L).obj N).val.obj (op U)) :
     haveI := isIso_identSheafRight L N k
     (unitTwistIdent L N β he).inv.val.app (op U) y =
@@ -170,7 +170,7 @@ theorem unitTwistIdent_inv_app (U : (AlgebraicGeometry.Proj (grading L)).Opens)
 
 /-- On sections over `U`, `twistIdent` is the inverse of `identSheafLeft` followed by
 `identSheafRight`. -/
-theorem twistIdent_hom_app (U : (AlgebraicGeometry.Proj (grading L)).Opens)
+theorem twistIdent_hom_app (U : (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).Opens)
     (y : (shiftY L F n).val.obj (op U)) :
     haveI := isIso_identSheafLeft L F N β he
     (twistIdent L F N β he).hom.val.app (op U) y =
@@ -235,15 +235,15 @@ of `Γ_*(X, 𝓛, 𝓖 ⊙ k)` homogeneous of degree `q d - k`. -/
 theorem exists_shift_fraction (G : X.Modules) (k : ℕ) {d : ℕ} (s₀ : powSections L d)
     (hd : 0 < d)
     (y : Γ((tildeFunctor L).obj G,
-      ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀))) :
+      ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀))) :
     ∃ (q j : ℕ) (hj : k + j = q * d) (π : twistSections (twistPow G L k) L j)
       (hx : DirectSum.of (twistSections (twistPow G L k) L) j π ∈
         shiftedGrading (moduleGrading (twistPow G L k) L) (-(k : ℤ)) (q • (d : ℤ))),
       twistShiftLinearMap G L k (DirectSum.of (twistSections (twistPow G L k) L) j π) =
           DirectSum.of (twistSections G L) (q * d) (twistCongr hj (twistShiftSection k j π)) ∧
-        y = (associatedModuleSheafStandardOpenEquiv (grading L) (moduleGrading G L)
+        y = (associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L) (moduleGrading G L)
           (Stacks.ExternalGrading.of_mem_summand d s₀) hd).symm
-            (degreeZeroFraction (grading L) (moduleGrading G L)
+            (degreeZeroFraction (AmpleFiniteAvoidance.grading L) (moduleGrading G L)
               (Stacks.ExternalGrading.of_mem_summand d s₀) q _ (identRight_mem G k _ _ hx)) := by
   have eb := exists_twistSection_fraction_ge L G s₀ hd k y
   obtain ⟨q, eb⟩ := eb
@@ -272,9 +272,9 @@ theorem exists_shift_fraction (G : X.Modules) (k : ℕ) {d : ℕ} (s₀ : powSec
           (twistPow_twistPow G L k j).symm)))) := by
     exact twistShiftLinearMap_of_twistCongr L G hj _
   refine ⟨q, j, hj, _, hx, hshift, ?_⟩
-  refine congrArg (associatedModuleSheafStandardOpenEquiv (grading L) (moduleGrading G L)
+  refine congrArg (associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L) (moduleGrading G L)
     (Stacks.ExternalGrading.of_mem_summand d s₀) hd).symm ?_
-  exact Stacks.Veronese.degreeZeroFraction_congr (grading L) (moduleGrading G L)
+  exact Stacks.Veronese.degreeZeroFraction_congr (AmpleFiniteAvoidance.grading L) (moduleGrading G L)
     (Stacks.ExternalGrading.of_mem_summand d s₀) rfl (hshift.trans (by rw [ht''])).symm _ _
 
 /-- **The identification `𝒪_Y(n) ≅ (Γ_*(X, 𝓛, N))~` on a fraction**, read backwards: the
@@ -283,30 +283,30 @@ theorem unitTwistIdent_inv_fraction {d : ℕ} (s₀ : powSections L d) (hd : 0 <
     (x : twistModule (twistPow N L k) L)
     (hx : x ∈ shiftedGrading (moduleGrading (twistPow N L k) L) (-(k : ℤ)) (q • (d : ℤ))) :
     (unitTwistIdent L N β he).inv.val.app
-        (op (ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀)))
-        ((associatedModuleSheafStandardOpenEquiv (grading L) (moduleGrading N L)
+        (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀)))
+        ((associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L) (moduleGrading N L)
           (Stacks.ExternalGrading.of_mem_summand d s₀) hd).symm
-            (degreeZeroFraction (grading L) (moduleGrading N L)
+            (degreeZeroFraction (AmpleFiniteAvoidance.grading L) (moduleGrading N L)
               (Stacks.ExternalGrading.of_mem_summand d s₀) q _ (identRight_mem N k _ _ hx))) =
-      (associatedModuleSheafStandardOpenEquiv (grading L)
-        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (grading L) n)
+      (associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (AmpleFiniteAvoidance.grading L) n)
         (Stacks.ExternalGrading.of_mem_summand d s₀) hd).symm
-          (degreeZeroFraction (grading L)
-            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (grading L) n)
+          (degreeZeroFraction (AmpleFiniteAvoidance.grading L)
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (AmpleFiniteAvoidance.grading L) n)
             (Stacks.ExternalGrading.of_mem_summand d s₀) q (unitIdent N β x)
             (unitIdent_mem N β he _ _ hx)) := by
-  have : IsIso (associatedModuleSheafMap (grading L)
+  have : IsIso (associatedModuleSheafMap (AmpleFiniteAvoidance.grading L)
       (shiftedGrading (moduleGrading (twistPow N L k) L) (-(k : ℤ))) (moduleGrading N L)
       (twistShiftLinearMap N L k) (identRight_mem N k)) := isIso_identSheafRight L N k
   refine (unitTwistIdent_inv_app L N β he _ _).trans ?_
   exact (congrArg (fun y => (unitSheafLeft L N β he).val.app
-    (op (ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀))) y)
+    (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀))) y)
     (inv_app_fraction L (shiftedGrading (moduleGrading (twistPow N L k) L) (-(k : ℤ)))
       (moduleGrading N L) (twistShiftLinearMap N L k) (identRight_mem N k)
       (Stacks.ExternalGrading.of_mem_summand d s₀) hd q x hx)).trans
-    (associatedModuleSheafMap_fraction (grading L)
+    (associatedModuleSheafMap_fraction (AmpleFiniteAvoidance.grading L)
       (shiftedGrading (moduleGrading (twistPow N L k) L) (-(k : ℤ)))
-      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (grading L) n) (unitIdent N β)
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (AmpleFiniteAvoidance.grading L) n) (unitIdent N β)
       (unitIdent_mem N β he) (Stacks.ExternalGrading.of_mem_summand d s₀) hd q x hx)
 
 /-- **The identification `M(n)~ ≅ (Γ_*(X, 𝓛, 𝓕 ⊗ N))~` on a fraction**: the fraction of the image
@@ -315,28 +315,28 @@ theorem twistIdent_hom_fraction {d : ℕ} (s₀ : powSections L d) (hd : 0 < d) 
     (x : twistModule (twistPow (F ⊗ N) L k) L)
     (hx : x ∈ shiftedGrading (moduleGrading (twistPow (F ⊗ N) L k) L) (-(k : ℤ)) (P • (d : ℤ))) :
     (twistIdent L F N β he).hom.val.app
-        (op (ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀)))
-        ((associatedModuleSheafStandardOpenEquiv (grading L)
+        (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀)))
+        ((associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
           (shiftedGrading (moduleGrading F L) n)
           (Stacks.ExternalGrading.of_mem_summand d s₀) hd).symm
-            (degreeZeroFraction (grading L) (shiftedGrading (moduleGrading F L) n)
+            (degreeZeroFraction (AmpleFiniteAvoidance.grading L) (shiftedGrading (moduleGrading F L) n)
               (Stacks.ExternalGrading.of_mem_summand d s₀) P _ (identLeft_mem F N β he _ _ hx))) =
-      (associatedModuleSheafStandardOpenEquiv (grading L) (moduleGrading (F ⊗ N) L)
+      (associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L) (moduleGrading (F ⊗ N) L)
         (Stacks.ExternalGrading.of_mem_summand d s₀) hd).symm
-          (degreeZeroFraction (grading L) (moduleGrading (F ⊗ N) L)
+          (degreeZeroFraction (AmpleFiniteAvoidance.grading L) (moduleGrading (F ⊗ N) L)
             (Stacks.ExternalGrading.of_mem_summand d s₀) P _ (identRight_mem (F ⊗ N) k _ _ hx)) :=
               by
-  have : IsIso (associatedModuleSheafMap (grading L)
+  have : IsIso (associatedModuleSheafMap (AmpleFiniteAvoidance.grading L)
       (shiftedGrading (moduleGrading (twistPow (F ⊗ N) L k) L) (-(k : ℤ)))
       (shiftedGrading (moduleGrading F L) n) (identLeft F N β) (identLeft_mem F N β he)) :=
     isIso_identSheafLeft L F N β he
   refine (twistIdent_hom_app L F N β he _ _).trans ?_
   exact (congrArg (fun y => (identSheafRight L (F ⊗ N) k).val.app
-    (op (ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀))) y)
+    (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀))) y)
     (inv_app_fraction L (shiftedGrading (moduleGrading (twistPow (F ⊗ N) L k) L) (-(k : ℤ)))
       (shiftedGrading (moduleGrading F L) n) (identLeft F N β) (identLeft_mem F N β he)
       (Stacks.ExternalGrading.of_mem_summand d s₀) hd P x hx)).trans
-    (associatedModuleSheafMap_fraction (grading L)
+    (associatedModuleSheafMap_fraction (AmpleFiniteAvoidance.grading L)
       (shiftedGrading (moduleGrading (twistPow (F ⊗ N) L k) L) (-(k : ℤ)))
       (moduleGrading (F ⊗ N) L) (twistShiftLinearMap (F ⊗ N) L k) (identRight_mem (F ⊗ N) k)
       (Stacks.ExternalGrading.of_mem_summand d s₀) hd P x hx)
@@ -347,23 +347,23 @@ theorem eq_symm_of_unitTwistIdent_hom {d : ℕ} (s₀ : powSections L d) (hd : 0
     (x : twistModule (twistPow N L k) L)
     (hx : x ∈ shiftedGrading (moduleGrading (twistPow N L k) L) (-(k : ℤ)) (q • (d : ℤ)))
     (b : Γ(twistY L n,
-      ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀)))
+      ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀)))
     (hc : (unitTwistIdent L N β he).hom.val.app
-      (op (ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀))) b =
-      (associatedModuleSheafStandardOpenEquiv (grading L) (moduleGrading N L)
+      (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀))) b =
+      (associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L) (moduleGrading N L)
         (Stacks.ExternalGrading.of_mem_summand d s₀) hd).symm
-        (degreeZeroFraction (grading L) (moduleGrading N L)
+        (degreeZeroFraction (AmpleFiniteAvoidance.grading L) (moduleGrading N L)
           (Stacks.ExternalGrading.of_mem_summand d s₀) q _ (identRight_mem N k _ _ hx))) :
-    b = (associatedModuleSheafStandardOpenEquiv (grading L)
-      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (grading L) n)
+    b = (associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (AmpleFiniteAvoidance.grading L) n)
         (Stacks.ExternalGrading.of_mem_summand d s₀) hd).symm
-          (degreeZeroFraction (grading L) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading
-          (grading L) n)
+          (degreeZeroFraction (AmpleFiniteAvoidance.grading L) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading
+          (AmpleFiniteAvoidance.grading L) n)
           (Stacks.ExternalGrading.of_mem_summand d s₀) q (unitIdent N β x)
             (unitIdent_mem N β he _ _ hx)) :=
   (iso_inv_app_hom_app L (unitTwistIdent L N β he) _ b).symm.trans
     ((congrArg (fun y => (unitTwistIdent L N β he).inv.val.app
-      (op (ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀))) y)
+      (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀))) y)
       hc).trans
       (unitTwistIdent_inv_fraction L N β he s₀ hd q x hx))
 
@@ -427,33 +427,33 @@ theorem twistSquareInt_right {d : ℕ} (s₀ : powSections L d) (hd : 0 < d) (p 
     ∃ hZ : (DirectSum.of (twistSections (F ⊗ N) L) ((p + q) * d)
       (twistCongr hK (twistShiftSection k (j + p * d) z₀))) ∈ moduleGrading (F ⊗ N) L
       ((p + q) • (d : ℤ)),
-      (associatedModuleSheafStandardOpenEquiv (grading L) (moduleGrading (F ⊗ N) L)
+      (associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L) (moduleGrading (F ⊗ N) L)
         (Stacks.ExternalGrading.of_mem_summand d s₀) hd)
           ((twistIdent L F N β he).hom.val.app
-          (op (ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀)))
-          ((Stacks.AlgebraicGeometry.ProjShifted.moduleTwistMap (grading L) (moduleGrading F L)
+          (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀)))
+          ((Stacks.AlgebraicGeometry.ProjShifted.moduleTwistMap (AmpleFiniteAvoidance.grading L) (moduleGrading F L)
             n).val.app
-          (op (ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀)))
+          (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀)))
           (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection
-            (AlgebraicGeometry.Proj (grading L)).toRingedSpace _ _
-              (op (ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀)))
-            ((associatedModuleSheafStandardOpenEquiv (grading L) (moduleGrading F L)
+            (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).toRingedSpace _ _
+              (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀)))
+            ((associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L) (moduleGrading F L)
         (Stacks.ExternalGrading.of_mem_summand d s₀) hd).symm
-          (degreeZeroFraction (grading L) (moduleGrading F L)
+          (degreeZeroFraction (AmpleFiniteAvoidance.grading L) (moduleGrading F L)
           (Stacks.ExternalGrading.of_mem_summand d s₀) p
             (DirectSum.of (twistSections F L) (p * d) t) hm) ⊗ₜ
-              (associatedModuleSheafStandardOpenEquiv (grading L)
-                (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (grading L) n)
+              (associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
+                (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (AmpleFiniteAvoidance.grading L) n)
         (Stacks.ExternalGrading.of_mem_summand d s₀) hd).symm
-          (degreeZeroFraction (grading L) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading
-          (grading L) n)
+          (degreeZeroFraction (AmpleFiniteAvoidance.grading L) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading
+          (AmpleFiniteAvoidance.grading L) n)
           (Stacks.ExternalGrading.of_mem_summand d s₀) q
             (unitIdent N β (DirectSum.of (twistSections (twistPow N L k) L) j π))
             (unitIdent_mem N β he _ _ hx')))))) =
-            (degreeZeroFraction (grading L) (moduleGrading (F ⊗ N) L)
+            (degreeZeroFraction (AmpleFiniteAvoidance.grading L) (moduleGrading (F ⊗ N) L)
           (Stacks.ExternalGrading.of_mem_summand d s₀) (p + q) _ hZ) := by
   have hrm := unitIdent_smul_mem L F N β he hj t π
-  have e4 := moduleTwistMap_fraction (grading L) (moduleGrading F L) n
+  have e4 := moduleTwistMap_fraction (AmpleFiniteAvoidance.grading L) (moduleGrading F L) n
     (Stacks.ExternalGrading.of_mem_summand d s₀) hd p q _ hm _ (unitIdent_mem N β he _ _ hx') hrm
   have hK' := congrArg (Nat.cast : ℕ → ℤ) hK
   push_cast at hK'
@@ -461,10 +461,10 @@ theorem twistSquareInt_right {d : ℕ} (s₀ : powSections L d) (hd : 0 < d) (p 
       shiftedGrading (moduleGrading (twistPow (F ⊗ N) L k) L) (-(k : ℤ)) ((p + q) • (d : ℤ)) :=
     of_mem_moduleGrading_of_eq L _ _ (by rw [nsmul_eq_mul]; push_cast; linarith)
   have e5 := (congrArg (fun y => (twistIdent L F N β he).hom.val.app
-      (op (ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀)))
-      ((associatedModuleSheafStandardOpenEquiv (grading L) (shiftedGrading (moduleGrading F L) n)
+      (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀)))
+      ((associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L) (shiftedGrading (moduleGrading F L) n)
         (Stacks.ExternalGrading.of_mem_summand d s₀) hd).symm y))
-    (Stacks.Veronese.degreeZeroFraction_congr (grading L) (shiftedGrading (moduleGrading F L) n)
+    (Stacks.Veronese.degreeZeroFraction_congr (AmpleFiniteAvoidance.grading L) (shiftedGrading (moduleGrading F L) n)
       (Stacks.ExternalGrading.of_mem_summand d s₀) rfl h2.symm hrm
       (identLeft_mem F N β he _ _ hx))).trans
     (twistIdent_hom_fraction L F N β he s₀ hd (p + q) _ hx)
@@ -478,17 +478,17 @@ theorem twistSquareInt_right {d : ℕ} (s₀ : powSections L d) (hd : 0 < d) (p 
       ((p + q) • (d : ℤ)) :=
     hshift2 ▸ identRight_mem (F ⊗ N) k _ _ hx
   refine ⟨hZ, ?_⟩
-  exact (congrArg (fun y => (associatedModuleSheafStandardOpenEquiv (grading L)
+  exact (congrArg (fun y => (associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
       (moduleGrading (F ⊗ N) L)
         (Stacks.ExternalGrading.of_mem_summand d s₀) hd)
           ((twistIdent L F N β he).hom.val.app
-          (op (ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀))) y))
+          (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀))) y))
           e4).trans
-    ((congrArg (associatedModuleSheafStandardOpenEquiv (grading L) (moduleGrading (F ⊗ N) L)
+    ((congrArg (associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L) (moduleGrading (F ⊗ N) L)
         (Stacks.ExternalGrading.of_mem_summand d s₀) hd) e5).trans
-          (((associatedModuleSheafStandardOpenEquiv (grading L) (moduleGrading (F ⊗ N) L)
+          (((associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L) (moduleGrading (F ⊗ N) L)
         (Stacks.ExternalGrading.of_mem_summand d s₀) hd).apply_symm_apply _).trans
-      (Stacks.Veronese.degreeZeroFraction_congr (grading L) (moduleGrading (F ⊗ N) L)
+      (Stacks.Veronese.degreeZeroFraction_congr (AmpleFiniteAvoidance.grading L) (moduleGrading (F ⊗ N) L)
         (Stacks.ExternalGrading.of_mem_summand d s₀) rfl hshift2 _ hZ)))
 
 /-- **The square on two fractions.** -/
@@ -502,62 +502,62 @@ theorem twistSquareInt_fraction {d : ℕ} (s₀ : powSections L d) (hd : 0 < d)
     (hshift : twistShiftLinearMap N L k (DirectSum.of (twistSections (twistPow N L k) L) j π) =
       DirectSum.of (twistSections N L) (q * d) (twistCongr hj (twistShiftSection k j π)))
     (hc : (unitTwistIdent L N β he).hom.val.app
-      (op (ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀)))
-        ((associatedModuleSheafStandardOpenEquiv (grading L)
-          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (grading L) n)
+      (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀)))
+        ((associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (AmpleFiniteAvoidance.grading L) n)
         (Stacks.ExternalGrading.of_mem_summand d s₀) hd).symm
-          (degreeZeroFraction (grading L) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading
-          (grading L) n)
+          (degreeZeroFraction (AmpleFiniteAvoidance.grading L) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading
+          (AmpleFiniteAvoidance.grading L) n)
           (Stacks.ExternalGrading.of_mem_summand d s₀) q
             (unitIdent N β (DirectSum.of (twistSections (twistPow N L k) L) j π))
             (unitIdent_mem N β he _ _ hx'))) =
-      (associatedModuleSheafStandardOpenEquiv (grading L) (moduleGrading N L)
+      (associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L) (moduleGrading N L)
         (Stacks.ExternalGrading.of_mem_summand d s₀) hd).symm
-          (degreeZeroFraction (grading L) (moduleGrading N L)
+          (degreeZeroFraction (AmpleFiniteAvoidance.grading L) (moduleGrading N L)
           (Stacks.ExternalGrading.of_mem_summand d s₀) q _ (identRight_mem N k _ _ hx'))) :
     Stacks.SectionTensorFormula.tensorSection F N
-        (localDivision L F s₀ hU ((associatedModuleSheafStandardOpenEquiv (grading L)
+        (localDivision L F s₀ hU ((associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
           (moduleGrading F L)
         (Stacks.ExternalGrading.of_mem_summand d s₀) hd)
-          ((associatedModuleSheafStandardOpenEquiv (grading L) (moduleGrading F L)
+          ((associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L) (moduleGrading F L)
         (Stacks.ExternalGrading.of_mem_summand d s₀) hd).symm
-          (degreeZeroFraction (grading L) (moduleGrading F L)
+          (degreeZeroFraction (AmpleFiniteAvoidance.grading L) (moduleGrading F L)
           (Stacks.ExternalGrading.of_mem_summand d s₀) p
             (DirectSum.of (twistSections F L) (p * d) t) hm))))
-        (localDivision L N s₀ hU ((associatedModuleSheafStandardOpenEquiv (grading L)
+        (localDivision L N s₀ hU ((associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
           (moduleGrading N L)
         (Stacks.ExternalGrading.of_mem_summand d s₀) hd)
           ((unitTwistIdent L N β he).hom.val.app
-          (op (ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀)))
-          ((associatedModuleSheafStandardOpenEquiv (grading L)
-            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (grading L) n)
+          (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀)))
+          ((associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (AmpleFiniteAvoidance.grading L) n)
         (Stacks.ExternalGrading.of_mem_summand d s₀) hd).symm
-          (degreeZeroFraction (grading L) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading
-          (grading L) n)
+          (degreeZeroFraction (AmpleFiniteAvoidance.grading L) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading
+          (AmpleFiniteAvoidance.grading L) n)
           (Stacks.ExternalGrading.of_mem_summand d s₀) q
             (unitIdent N β (DirectSum.of (twistSections (twistPow N L k) L) j π))
             (unitIdent_mem N β he _ _ hx')))))) =
-      localDivision L (F ⊗ N) s₀ hU ((associatedModuleSheafStandardOpenEquiv (grading L)
+      localDivision L (F ⊗ N) s₀ hU ((associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
         (moduleGrading (F ⊗ N) L)
         (Stacks.ExternalGrading.of_mem_summand d s₀) hd)
           ((twistIdent L F N β he).hom.val.app
-          (op (ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀)))
-          ((Stacks.AlgebraicGeometry.ProjShifted.moduleTwistMap (grading L) (moduleGrading F L)
+          (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀)))
+          ((Stacks.AlgebraicGeometry.ProjShifted.moduleTwistMap (AmpleFiniteAvoidance.grading L) (moduleGrading F L)
             n).val.app
-          (op (ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀)))
+          (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀)))
           (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection
-            (AlgebraicGeometry.Proj (grading L)).toRingedSpace _ _
-              (op (ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀)))
-            ((associatedModuleSheafStandardOpenEquiv (grading L) (moduleGrading F L)
+            (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).toRingedSpace _ _
+              (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀)))
+            ((associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L) (moduleGrading F L)
         (Stacks.ExternalGrading.of_mem_summand d s₀) hd).symm
-          (degreeZeroFraction (grading L) (moduleGrading F L)
+          (degreeZeroFraction (AmpleFiniteAvoidance.grading L) (moduleGrading F L)
           (Stacks.ExternalGrading.of_mem_summand d s₀) p
             (DirectSum.of (twistSections F L) (p * d) t) hm) ⊗ₜ
-              (associatedModuleSheafStandardOpenEquiv (grading L)
-                (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (grading L) n)
+              (associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
+                (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (AmpleFiniteAvoidance.grading L) n)
         (Stacks.ExternalGrading.of_mem_summand d s₀) hd).symm
-          (degreeZeroFraction (grading L) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading
-          (grading L) n)
+          (degreeZeroFraction (AmpleFiniteAvoidance.grading L) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading
+          (AmpleFiniteAvoidance.grading L) n)
           (Stacks.ExternalGrading.of_mem_summand d s₀) q
             (unitIdent N β (DirectSum.of (twistSections (twistPow N L k) L) j π))
             (unitIdent_mem N β he _ _ hx'))))))) := by
@@ -572,23 +572,23 @@ theorem twistSquareInt_fraction {d : ℕ} (s₀ : powSections L d) (hd : 0 < d)
   have hz := twistCongr_shift_eq_extProd L F N β hj t (twistCongr hj (twistShiftSection k j π)) π
     (by simp [twistCongr, twistShiftSection]) z₀ h2 hK
   have key := tensorSection_localDivision L F N s₀ hU p q
-    (degreeZeroFraction (grading L) (moduleGrading F L)
+    (degreeZeroFraction (AmpleFiniteAvoidance.grading L) (moduleGrading F L)
           (Stacks.ExternalGrading.of_mem_summand d s₀) p
             (DirectSum.of (twistSections F L) (p * d) t) hm)
-            (degreeZeroFraction (grading L) (moduleGrading N L)
+            (degreeZeroFraction (AmpleFiniteAvoidance.grading L) (moduleGrading N L)
           (Stacks.ExternalGrading.of_mem_summand d s₀) q _ hv)
-            (degreeZeroFraction (grading L) (moduleGrading (F ⊗ N) L)
+            (degreeZeroFraction (AmpleFiniteAvoidance.grading L) (moduleGrading (F ⊗ N) L)
           (Stacks.ExternalGrading.of_mem_summand d s₀) (p + q) _ hZ) t _ _ rfl rfl rfl hz
-  have l1 := (associatedModuleSheafStandardOpenEquiv (grading L) (moduleGrading F L)
+  have l1 := (associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L) (moduleGrading F L)
         (Stacks.ExternalGrading.of_mem_summand d s₀) hd).apply_symm_apply
-          (degreeZeroFraction (grading L) (moduleGrading F L)
+          (degreeZeroFraction (AmpleFiniteAvoidance.grading L) (moduleGrading F L)
           (Stacks.ExternalGrading.of_mem_summand d s₀) p
             (DirectSum.of (twistSections F L) (p * d) t) hm)
-  have l2 := (congrArg (associatedModuleSheafStandardOpenEquiv (grading L) (moduleGrading N L)
+  have l2 := (congrArg (associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L) (moduleGrading N L)
         (Stacks.ExternalGrading.of_mem_summand d s₀) hd) hc).trans
-          (((associatedModuleSheafStandardOpenEquiv (grading L) (moduleGrading N L)
+          (((associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L) (moduleGrading N L)
         (Stacks.ExternalGrading.of_mem_summand d s₀) hd).apply_symm_apply _).trans
-    (Stacks.Veronese.degreeZeroFraction_congr (grading L) (moduleGrading N L)
+    (Stacks.Veronese.degreeZeroFraction_congr (AmpleFiniteAvoidance.grading L) (moduleGrading N L)
       (Stacks.ExternalGrading.of_mem_summand d s₀) rfl hshift _ hv))
   exact ((congrArg₂ (fun x y => Stacks.SectionTensorFormula.tensorSection F N
     (localDivision L F s₀ hU x) (localDivision L N s₀ hU y)) l1 l2).trans
@@ -608,30 +608,30 @@ fractions: for `β : 𝓛^{⊗ e} ≅ N ⊙ k` with `e = n + k`. -/
 theorem twistSquareInt_basicOpen {d : ℕ} (s₀ : powSections L d) (hd : 0 < d)
     (hU : nvOpen L s₀ ≤ nvOpen L s₀)
     (a : Γ((tildeFunctor L).obj F,
-      ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀)))
+      ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀)))
     (b : Γ(twistY L n,
-      ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀))) :
+      ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀))) :
     Stacks.SectionTensorFormula.tensorSection F N
         (localDivision L F s₀ hU
-          (associatedModuleSheafStandardOpenEquiv (grading L)
+          (associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
             (moduleGrading F L) (Stacks.ExternalGrading.of_mem_summand d s₀) hd a))
         (localDivision L N s₀ hU
-          (associatedModuleSheafStandardOpenEquiv (grading L)
+          (associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
             (moduleGrading N L) (Stacks.ExternalGrading.of_mem_summand d s₀) hd
             ((unitTwistIdent L N β he).hom.val.app
-              (op (ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀)))
+              (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀)))
               b))) =
       localDivision L (F ⊗ N) s₀ hU
-        (associatedModuleSheafStandardOpenEquiv (grading L)
+        (associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
           (moduleGrading (F ⊗ N) L) (Stacks.ExternalGrading.of_mem_summand d s₀) hd
           ((twistIdent L F N β he).hom.val.app
-            (op (ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀)))
+            (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀)))
             ((Stacks.AlgebraicGeometry.ProjShifted.moduleTwistMap
-              (grading L) (moduleGrading F L) n).val.app
-              (op (ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀)))
+              (AmpleFiniteAvoidance.grading L) (moduleGrading F L) n).val.app
+              (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀)))
               (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection
-                (AlgebraicGeometry.Proj (grading L)).toRingedSpace _ _
-                (op (ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀)))
+                (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).toRingedSpace _ _
+                (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀)))
                 (a ⊗ₜ b))))) := by
   have ea := exists_twistSection_fraction L F s₀ hd a
   obtain ⟨p, ea⟩ := ea
@@ -640,7 +640,7 @@ theorem twistSquareInt_basicOpen {d : ℕ} (s₀ : powSections L d) (hd : 0 < d)
   subst ha
   have ec := exists_shift_fraction L N k s₀ hd
     ((unitTwistIdent L N β he).hom.val.app
-      (op (ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀))) b)
+      (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀))) b)
   obtain ⟨q, ec⟩ := ec
   obtain ⟨j, ec⟩ := ec
   obtain ⟨hj, ec⟩ := ec

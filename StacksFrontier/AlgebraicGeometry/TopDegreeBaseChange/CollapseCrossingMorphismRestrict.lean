@@ -161,7 +161,7 @@ of spelling of [Stacks, Tag 01E5], which carries its tag where it is built, and 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HigherDirectImage
 open Stacks.Cohomology.DerivedSectionsLeray
 open Stacks.AlgebraicGeometry.SchemeHigherDirectImage (toShHom_morphismRestrict)

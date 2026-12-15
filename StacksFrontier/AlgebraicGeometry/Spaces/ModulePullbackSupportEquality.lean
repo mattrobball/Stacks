@@ -78,13 +78,15 @@ the finiteness of the sections over an affine chart are available only there.
 * [Stacks Project, Tag 03DO](https://stacks.math.columbia.edu/tag/03DO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The local input, at the categorical extension of scalars -/
 
@@ -114,7 +116,7 @@ theorem nontrivial_of_nontrivial_extendScalars {R T : Type v} [CommRing R] [Comm
   exact Stacks.Support.nontrivial_of_nontrivial_tensorProduct
     ((TensorProduct.comm R M T).toEquiv.nontrivial_congr.2 h)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Generators of the sections survive restriction between affine charts -/
 
@@ -128,8 +130,8 @@ the sections over the larger chart span; and the restriction of a section is a c
 the restrictions of the generators because restriction is semilinear. -/
 theorem span_range_chartRestrictLinear_of_span_eq_top {X : AlgebraicSpaces B S hS}
     (F : Modules.{u, u} B S hS X.obj X.property) (hcart : IsCartesianOnAffineCharts F)
-    {U V : SmallEtale B S hS X.obj} (f : V ⟶ U) (hU : IsAffine (chartScheme U))
-    (hV : IsAffine (chartScheme V)) {n : ℕ} (s : Fin n → F.val.obj (op U))
+    {U V : SmallEtale B S hS X.obj} (f : V ⟶ U) (hU : AlgebraicGeometry.IsAffine (chartScheme U))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) {n : ℕ} (s : Fin n → F.val.obj (op U))
     (hs : Submodule.span (chartRing B S hS X.obj X.property U) (Set.range s) = ⊤) :
     Submodule.span (chartRing B S hS X.obj X.property V)
       (Set.range fun i => chartRestrictLinear F f (s i)) = ⊤ := by
@@ -164,7 +166,7 @@ restrictions of the `s_i` by
 combination into a combination of the germs of the `s_i`, since the germ map is semilinear
 along `AlgebraicGeometry.Space.etaleLocalRingGerm` and compatible with restriction. -/
 theorem module_finite_geometricModuleStalk (X : AlgebraicSpaces B S hS)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hqc : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hqc : (SheafOfModules.IsQuasicoherentOnSite F))
     (hft : SheafOfModules.IsFiniteTypeOnSite F) (x : GeometricPoint B S hS X.obj) :
     Module.Finite (etaleLocalRing B S hS X.obj x) (geometricModuleStalk B S hS X x F) := by
   classical
@@ -226,7 +228,7 @@ quasi-coherent (the first equivalence of part (2)). -/
 @[stacks 07TZ "part (3): the stalk of a pullback at a geometric point, and the equality of \
 supports"]
 theorem supportOfSheaf_modulePullback_eq (g : X' ⟶ X) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hqc : F.IsQuasicoherentOnSite) (hft : SheafOfModules.IsFiniteTypeOnSite F) :
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite F)) (hft : SheafOfModules.IsFiniteTypeOnSite F) :
     supportOfSheaf B S hS X'.obj
         ((SheafOfModules.toSheaf _).obj ((modulePullback B S hS g).obj F)) =
       pointsMap B S hS X'.obj g.hom ⁻¹'
@@ -263,3 +265,4 @@ theorem supportOfSheaf_modulePullback_eq (g : X' ⟶ X) (F : Modules.{u, u} B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

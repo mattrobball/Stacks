@@ -64,15 +64,17 @@ forms of the component lemma for restriction are therefore provided.
 * [Stacks Project, Tag 08RR](https://stacks.math.columbia.edu/tag/08RR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory PresheafOfModules TopologicalSpace
+open _root_.CategoryTheory PresheafOfModules TopologicalSpace
 open CategoryTheory.Functor
 open Stacks.Smooth
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.Smooth.moduleMulOpposite
 
@@ -398,3 +400,4 @@ end Derivations
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

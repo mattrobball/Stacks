@@ -33,9 +33,10 @@ bookkeeping:
 * [Stacks Project, Tag 0F9U](https://stacks.math.columbia.edu/tag/0F9U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -83,14 +84,14 @@ attribute [local instance] spaces_inclusion_preservesPullback
 
 section ClosedImmersion
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS' ⟶ B.obj hS)
 
 /-- **The base change of `(p₀, p₁)` is a closed immersion** when the base changes of `p₀` and
 `p₁` are the kernel pair of a morphism `φ'` to a space separated over the base: it is then the
 base change of the diagonal of that space along `φ' ⨯ φ'`. -/
-theorem isClosedImmersion_baseChange_map_prodLift {W T : AlgebraicSpaces B S hS}
-    (p₀ p₁ : W ⟶ T) {Z' : AlgebraicSpaces B S' hS'}
+theorem isClosedImmersion_baseChange_map_prodLift {W T : AlgebraicGeometry.AlgebraicSpaces B S hS}
+    (p₀ p₁ : W ⟶ T) {Z' : AlgebraicGeometry.AlgebraicSpaces B S' hS'}
     (φ' : (baseChange B S' S hS' hS g).obj T ⟶ Z')
     (hk : IsPullback ((baseChange B S' S hS' hS g).map p₀)
       ((baseChange B S' S hS' hS g).map p₁) φ' φ')
@@ -100,11 +101,11 @@ theorem isClosedImmersion_baseChange_map_prodLift {W T : AlgebraicSpaces B S hS}
         (ObjectProperty.homMk (prod.lift p₀.hom p₁.hom) :
           W ⟶ AlgebraicGeometry.AlgebraicSpaces.product B S hS T T)).hom := by
   let P := MorphismProperty.inverseImage (@AlgebraicGeometry.IsClosedImmersion.{u})
-    (BigFppfOver.toScheme B S' hS')
+    (AlgebraicGeometry.BigFppfOver.toScheme B S' hS')
   have hP : P.presheaf.RespectsIso := MorphismProperty.relative_respectsIso _
   have hPb : P.presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange P
-  let rR := OverShriek.relocalizeRestrict g
+  let rR := CategoryTheory.OverShriek.relocalizeRestrict g
   let bc := baseChange B S' S hS' hS g
   -- the kernel pair of `φ'` is a closed subspace of the product
   have hker : P.presheaf
@@ -151,18 +152,18 @@ end ClosedImmersion
 
 section Leg
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **The quotient of one leg.** Let `π' : T' ⟶ Y'` coequalize `a, b : W' ⟶ T'` and be universal
 among maps to algebraic spaces with that property, and let `a, b` be the kernel pair of a
 locally surjective `φ' : T' ⟶ Z'`. Then `Y' ≅ Z'` by an isomorphism carrying `π'` to `φ'`. -/
-theorem exists_iso_of_quotient_leg {W' T' Y' Z' : AlgebraicSpaces B S hS} (a b : W' ⟶ T')
+theorem exists_iso_of_quotient_leg {W' T' Y' Z' : AlgebraicGeometry.AlgebraicSpaces B S hS} (a b : W' ⟶ T')
     (π' : T' ⟶ Y') (φ' : T' ⟶ Z') (hπ : a ≫ π' = b ≫ π')
-    (hu : ∀ (A : AlgebraicSpaces B S hS) (k : T' ⟶ A), a ≫ k = b ≫ k → ∃! d : Y' ⟶ A, π' ≫ d = k)
+    (hu : ∀ (A : AlgebraicGeometry.AlgebraicSpaces B S hS) (k : T' ⟶ A), a ≫ k = b ≫ k → ∃! d : Y' ⟶ A, π' ≫ d = k)
     (hk : IsPullback a b φ' φ')
-    (hs : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) φ'.hom) :
+    (hs : Presheaf.IsLocallySurjective (AlgebraicGeometry.BigFppfOver.topology B S hS) φ'.hom) :
     ∃ e : Y' ≅ Z', π' ≫ e.hom = φ' := by
-  let : HasSheafify (BigFppfOver.topology B S hS) (Type u) :=
+  let : HasSheafify (AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u) :=
     AlgebraicGeometry.hasSheafify_bigFppfOver B S hS
   obtain ⟨d, hd, -⟩ := hu Z' φ' hk.w
   obtain ⟨χ, hχ, -⟩ := AlgebraicGeometry.Space.existsUnique_desc_of_isLocallySurjective
@@ -186,10 +187,10 @@ theorem exists_iso_of_quotient_leg {W' T' Y' Z' : AlgebraicSpaces B S hS} (a b :
   exact ⟨⟨d, χ', h₁, h₂⟩, hd⟩
 
 /-- A universal coequalizing map is an epimorphism onto algebraic spaces. -/
-theorem cancel_of_quotient_leg {W' T' Y' : AlgebraicSpaces B S hS} (a b : W' ⟶ T')
+theorem cancel_of_quotient_leg {W' T' Y' : AlgebraicGeometry.AlgebraicSpaces B S hS} (a b : W' ⟶ T')
     (π' : T' ⟶ Y') (hπ : a ≫ π' = b ≫ π')
-    (hu : ∀ (A : AlgebraicSpaces B S hS) (k : T' ⟶ A), a ≫ k = b ≫ k → ∃! d : Y' ⟶ A, π' ≫ d = k)
-    {A : AlgebraicSpaces B S hS} {x y : Y' ⟶ A} (hxy : π' ≫ x = π' ≫ y) : x = y := by
+    (hu : ∀ (A : AlgebraicGeometry.AlgebraicSpaces B S hS) (k : T' ⟶ A), a ≫ k = b ≫ k → ∃! d : Y' ⟶ A, π' ≫ d = k)
+    {A : AlgebraicGeometry.AlgebraicSpaces B S hS} {x y : Y' ⟶ A} (hxy : π' ≫ x = π' ≫ y) : x = y := by
   obtain ⟨_, -, huniq⟩ := hu A (π' ≫ x) (by rw [← Category.assoc, hπ, Category.assoc])
   exact (huniq x rfl).trans (huniq y hxy.symm).symm
 
@@ -199,7 +200,7 @@ end Leg
 
 section Realization
 
-variable (B : BigFppfSite.{u}) (U' U X' X : Scheme.{u}) (hU' : B.Contains U')
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (U' U X' X : Scheme.{u}) (hU' : B.Contains U')
   (hU : B.Contains U) (hX' : B.Contains X') (hX : B.Contains X)
   (gU : B.obj hU' ⟶ B.obj hU) (gX' : B.obj hU' ⟶ B.obj hX')
   (jU : B.obj hU ⟶ B.obj hX) (jX' : B.obj hX' ⟶ B.obj hX)
@@ -245,18 +246,18 @@ private theorem comp_eq_of_structure_squares {C D : Type*} [Category C] [Categor
 on each of the three legs the base change of `π` is universal among maps to algebraic spaces
 coequalizing the base changes of `p₀, p₁`, and that the latter are the kernel pair of the
 corresponding (locally surjective) component of `φ`. Then `G(Y) ≅ Z`. -/
-theorem nonempty_glueingFunctor_iso_of_quotient {W T Y : AlgebraicSpaces B X hX}
+theorem nonempty_glueingFunctor_iso_of_quotient {W T Y : AlgebraicGeometry.AlgebraicSpaces B X hX}
     (p₀ p₁ : W ⟶ T) (π : T ⟶ Y) (hπ : p₀ ≫ π = p₁ ≫ π)
     {Z : GlueingData B U' U X' hU' hU hX' gU gX'} (φ : G.functor.obj T ⟶ Z)
-    (huU : ∀ (A : AlgebraicSpaces B U hU) (k : (baseChange B U X hU hX jU).obj T ⟶ A),
+    (huU : ∀ (A : AlgebraicGeometry.AlgebraicSpaces B U hU) (k : (baseChange B U X hU hX jU).obj T ⟶ A),
       (baseChange B U X hU hX jU).map p₀ ≫ k = (baseChange B U X hU hX jU).map p₁ ≫ k →
         ∃! d, (baseChange B U X hU hX jU).map π ≫ d = k)
-    (huM : ∀ (A : AlgebraicSpaces B U' hU')
+    (huM : ∀ (A : AlgebraicGeometry.AlgebraicSpaces B U' hU')
       (k : (baseChange B U' X hU' hX (gU ≫ jU)).obj T ⟶ A),
       (baseChange B U' X hU' hX (gU ≫ jU)).map p₀ ≫ k =
           (baseChange B U' X hU' hX (gU ≫ jU)).map p₁ ≫ k →
         ∃! d, (baseChange B U' X hU' hX (gU ≫ jU)).map π ≫ d = k)
-    (huX : ∀ (A : AlgebraicSpaces B X' hX') (k : (baseChange B X' X hX' hX jX').obj T ⟶ A),
+    (huX : ∀ (A : AlgebraicGeometry.AlgebraicSpaces B X' hX') (k : (baseChange B X' X hX' hX jX').obj T ⟶ A),
       (baseChange B X' X hX' hX jX').map p₀ ≫ k = (baseChange B X' X hX' hX jX').map p₁ ≫ k →
         ∃! d, (baseChange B X' X hX' hX jX').map π ≫ d = k)
     (hkU : IsPullback ((baseChange B U X hU hX jU).map p₀) ((baseChange B U X hU hX jU).map p₁)
@@ -270,11 +271,11 @@ theorem nonempty_glueingFunctor_iso_of_quotient {W T Y : AlgebraicSpaces B X hX}
       ((baseChange B X' X hX' hX jX').map p₁)
       (G.overX'Iso.inv.app T ≫ (overX' B U' U X' hU' hU hX' gU gX').map φ)
       (G.overX'Iso.inv.app T ≫ (overX' B U' U X' hU' hU hX' gU gX').map φ))
-    (hsU : Presheaf.IsLocallySurjective (BigFppfOver.topology B U hU)
+    (hsU : Presheaf.IsLocallySurjective (AlgebraicGeometry.BigFppfOver.topology B U hU)
       (G.overUIso.inv.app T ≫ (overU B U' U X' hU' hU hX' gU gX').map φ).hom)
-    (hsM : Presheaf.IsLocallySurjective (BigFppfOver.topology B U' hU')
+    (hsM : Presheaf.IsLocallySurjective (AlgebraicGeometry.BigFppfOver.topology B U' hU')
       (G.overU'Iso.inv.app T ≫ (overU' B U' U X' hU' hU hX' gU gX').map φ).hom)
-    (hsX : Presheaf.IsLocallySurjective (BigFppfOver.topology B X' hX')
+    (hsX : Presheaf.IsLocallySurjective (AlgebraicGeometry.BigFppfOver.topology B X' hX')
       (G.overX'Iso.inv.app T ≫ (overX' B U' U X' hU' hU hX' gU gX').map φ).hom) :
     Nonempty (G.functor.obj Y ≅ Z) := by
   have hπU := (baseChange B U X hU hX jU).congr_map hπ
@@ -296,7 +297,7 @@ theorem nonempty_glueingFunctor_iso_of_quotient {W T Y : AlgebraicSpaces B X hX}
       (overX' B U' U X' hU' hU hX' gU gX').obj Z,
       (G.functor.map π).hom.right ≫ f.hom = φ.hom.right :=
     ⟨_, overMap_comp_eq G.overX'Iso π φ eX heX⟩
-  have cM : ∀ {A : AlgebraicSpaces B U' hU'}
+  have cM : ∀ {A : AlgebraicGeometry.AlgebraicSpaces B U' hU'}
       (x y : (overU' B U' U X' hU' hU hX' gU gX').obj (G.functor.obj Y) ⟶ A),
       (overU' B U' U X' hU' hU hX' gU gX').map (G.functor.map π) ≫ x =
         (overU' B U' U X' hU' hU hX' gU gX').map (G.functor.map π) ≫ y → x = y :=
@@ -317,3 +318,4 @@ end Realization
 end BeauvilleLaszlo.Space
 
 end
+end Stacks

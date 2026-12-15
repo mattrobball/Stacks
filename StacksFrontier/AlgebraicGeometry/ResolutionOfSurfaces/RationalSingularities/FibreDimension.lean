@@ -27,15 +27,17 @@ then has dimension at most one.
 * [Stacks Project, Tag 0B2K](https://stacks.math.columbia.edu/tag/0B2K)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.RationalSingularitySituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : RationalSingularitySituation.{u})
 
@@ -79,3 +81,4 @@ end AlgebraicGeometry.RationalSingularitySituation
 end
 
 end
+end Stacks

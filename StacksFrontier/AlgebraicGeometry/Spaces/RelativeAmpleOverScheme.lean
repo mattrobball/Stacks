@@ -42,16 +42,18 @@ applies.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AmpleLocallyClosed (pullbackModule)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- If a module is ample relative to `f : X ⟶ Y` and the algebraic space `Y` is a scheme, then
 the algebraic space `X` is a scheme. -/
@@ -59,7 +61,7 @@ the algebraic space `X` is a scheme. -/
 theorem IsRelativelyAmple.isRepresentable {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
     {L : Modules.{u, u} B S hS X.obj X.property} (h : IsRelativelyAmple B S hS f L)
     [Y.obj.IsRepresentable] : X.obj.IsRepresentable :=
-  Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable f.hom h.1
+  CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable f.hom h.1
 
 /-- **Stacks 0D32, clause (1) implies clause (2).** Let `f : X ⟶ Y` be a morphism of algebraic
 spaces whose target is the scheme `V`, and let `L` be ample relative to `f` in the sense of
@@ -160,3 +162,4 @@ theorem isRelativelyAmple_iff_exists_scheme {X Y : AlgebraicSpaces B S hS} (f : 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -56,15 +56,17 @@ isomorphism `f (x z₁) ≅ f (x z₂)`; this is the comparison isomorphism of t
 * [Stacks Project, Tag 0CQ2](https://stacks.math.columbia.edu/tag/0CQ2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.TwoFibreProductOver
+open _root_.CategoryTheory CategoryTheory.TwoFibreProductOver
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒰 𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- **`x × x` is locally essentially surjective when `x` is.** For 1-morphisms `x : 𝒰 ⟶ 𝒳` and
@@ -76,13 +78,13 @@ theorem localEssSurj_mapCospan (x : 𝒰 ⟶ 𝒳) (f : 𝒳 ⟶ 𝒴)
     (hx : ∀ (U : BigFppfOver B S hS) (t : 𝒳.val.val.p.Fiber U),
       ∃ R ∈ BigFppfOver.topology B S hS U,
         ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
-          ∃ z : 𝒰.val.val.obj, ∃ φ : (CatFiberedInGroupoids.homFunctor x.hom).obj z ⟶ t.val,
+          ∃ z : 𝒰.val.val.obj, ∃ φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor x.hom).obj z ⟶ t.val,
             𝒳.val.val.p.IsHomLift k φ) :
     ∀ (U : BigFppfOver B S hS) (t : (twoFibreProduct B S hS f f).val.val.p.Fiber U),
       ∃ R ∈ BigFppfOver.topology B S hS U,
         ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
           ∃ z : (twoFibreProduct B S hS (x ≫ f) (x ≫ f)).val.val.obj,
-            ∃ φ : (CatFiberedInGroupoids.homFunctor (mapCospan B S hS x x f).hom).obj z ⟶ t.val,
+            ∃ φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor (mapCospan B S hS x x f).hom).obj z ⟶ t.val,
               (twoFibreProduct B S hS f f).val.val.p.IsHomLift k φ := by
   rintro U ⟨T, rfl⟩
   obtain ⟨R₁, hR₁, h₁⟩ := hx _ ⟨T.x, T.hx⟩
@@ -91,20 +93,20 @@ theorem localEssSurj_mapCospan (x : 𝒰 ⟶ 𝒳) (f : 𝒳 ⟶ 𝒴)
   obtain ⟨z₁, ψ₁, hψ₁⟩ := h₁ hk.1
   obtain ⟨z₂, ψ₂, hψ₂⟩ := h₂ hk.2
   -- the two lifts lie over `V`, because `x` is a 1-morphism over the site
-  have hz : ∀ {z a} (ψ : (CatFiberedInGroupoids.homFunctor x.hom).obj z ⟶ a),
+  have hz : ∀ {z a} (ψ : (CategoryTheory.CatFiberedInGroupoids.homFunctor x.hom).obj z ⟶ a),
       𝒳.val.val.p.IsHomLift k ψ → 𝒰.val.val.p.obj z = V := fun ψ hψ =>
     (Functor.congr_obj x.hom.hom.w _).symm.trans (IsHomLift.domain_eq 𝒳.val.val.p k ψ)
   -- the vertical comparison isomorphism `f (x z₁) ≅ f (x z₂)`, through the cartesian `f ψ₂`
-  let F := CatFiberedInGroupoids.homFunctor f.hom
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom
   have hφ : ∀ {a b : 𝒳.val.val.obj} (ψ : a ⟶ b), 𝒳.val.val.p.IsHomLift k ψ →
       𝒴.val.val.p.IsHomLift k (F.map ψ) := fun ψ _ =>
-    Functor.isHomLift_map_of_comp_eq (CatFiberedInGroupoids.homFunctor_comp_p f.hom) k ψ
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) k ψ
   have := hφ ψ₁ hψ₁
   have := hφ ψ₂ hψ₂
   have hvert : 𝒴.val.val.p.IsHomLift (𝟙 ((twoFibreProduct B S hS f f).val.val.p.obj T))
       T.iso.hom := T.vertical
   have hφ' : 𝒴.val.val.p.IsHomLift k (F.map ψ₁ ≫ T.iso.hom) := inferInstance
-  have hp := CatFiberedInGroupoids.isFiberedInGroupoids 𝒴.val
+  have hp := CategoryTheory.CatFiberedInGroupoids.isFiberedInGroupoids 𝒴.val
   have := hp.isStronglyCartesian_homLift k (F.map ψ₂)
   have := hp.isStronglyCartesian_homLift k (F.map ψ₁ ≫ T.iso.hom)
   let ι := Functor.IsCartesian.domainUniqueUpToIso 𝒴.val.val.p k (F.map ψ₂)
@@ -187,3 +189,4 @@ theorem isSeparated_iff_isProper_mapBase (f : 𝒳 ⟶ 𝒴) (x : 𝒰 ⟶ 𝒳)
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

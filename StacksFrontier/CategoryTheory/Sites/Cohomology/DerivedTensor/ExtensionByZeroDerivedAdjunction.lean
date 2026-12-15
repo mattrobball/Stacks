@@ -48,18 +48,18 @@ variable {C D : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
 the unit of `mapDerivedCategoryAdjunction adj` is the class of the degreewise unit at `X`,
 conjugated by the two factorization isomorphisms; every object of the derived category is
 isomorphic to such a class. -/
-theorem isIso_mapDerivedCategoryAdjunction_unit (adj : F ⊣ G) (hadj : IsIso adj.unit) :
-    IsIso (mapDerivedCategoryAdjunction adj).unit := by
+theorem _root_.Stacks.StacksDraft.DerivedRingIso.isIso_mapDerivedCategoryAdjunction_unit (adj : F ⊣ G) (hadj : IsIso adj.unit) :
+    IsIso (Stacks.StacksDraft.DerivedRingIso.mapDerivedCategoryAdjunction adj).unit := by
   have hQ : ∀ X : CochainComplex C ℤ,
-      IsIso ((mapDerivedCategoryAdjunction adj).unit.app (DerivedCategory.Q.obj X)) := by
+      IsIso ((Stacks.StacksDraft.DerivedRingIso.mapDerivedCategoryAdjunction adj).unit.app (DerivedCategory.Q.obj X)) := by
     intro X
-    have h : (mapDerivedCategoryAdjunction adj).unit.app (DerivedCategory.Q.obj X) =
+    have h : (Stacks.StacksDraft.DerivedRingIso.mapDerivedCategoryAdjunction adj).unit.app (DerivedCategory.Q.obj X) =
         DerivedCategory.Q.map
             ((NatTrans.mapHomologicalComplex adj.unit (ComplexShape.up ℤ)).app X) ≫
           G.mapDerivedCategoryFactors.inv.app
             ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) ≫
           G.mapDerivedCategory.map (F.mapDerivedCategoryFactors.inv.app X) := by
-      simp only [mapDerivedCategoryAdjunction, Adjunction.localization_unit_app]
+      simp only [Stacks.StacksDraft.DerivedRingIso.mapDerivedCategoryAdjunction, Adjunction.localization_unit_app]
       rfl
     have : IsIso ((NatTrans.mapHomologicalComplex adj.unit (ComplexShape.up ℤ)).app X) :=
       inferInstanceAs (IsIso ((NatIso.mapHomologicalComplex (asIso adj.unit)
@@ -71,8 +71,8 @@ theorem isIso_mapDerivedCategoryAdjunction_unit (adj : F ⊣ G) (hadj : IsIso ad
   let e := DerivedCategory.Q.objObjPreimageIso Y
   have := hQ (DerivedCategory.Q.objPreimage Y)
   have : IsIso ((𝟭 (DerivedCategory C)).map e.hom ≫
-      (mapDerivedCategoryAdjunction adj).unit.app Y) := by
-    rw [(mapDerivedCategoryAdjunction adj).unit.naturality e.hom]
+      (Stacks.StacksDraft.DerivedRingIso.mapDerivedCategoryAdjunction adj).unit.app Y) := by
+    rw [(Stacks.StacksDraft.DerivedRingIso.mapDerivedCategoryAdjunction adj).unit.naturality e.hom]
     infer_instance
   exact IsIso.of_isIso_comp_left ((𝟭 (DerivedCategory C)).map e.hom) _
 
@@ -84,7 +84,7 @@ universe d u
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify (X.J.over U) AddCommGrpCat.{u}]

@@ -54,15 +54,17 @@ spectrum of `𝒜|_V` are `𝒜(V)`.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Recognising an isomorphism of algebra sheaves -/
 
@@ -185,7 +187,7 @@ theorem essImage_affinePushforwardAlgebraFunctor_of_isIso_chartComparison
 /-- **The global functions on the relative spectrum of a quasi-coherent algebra on a scheme are
 the global sections of that algebra**: the identification `(relativeSpecToBase A)_* 𝒪 ≅ A` of
 `Stacks.AffineAlgebraEquivalence.pushforwardSheafIso` read at the open `⊤` of the base. -/
-def relativeSpecSectionsTopIso {T : Scheme.{u}} (A : Stacks.RelativeSpec.AlgebraSheaf T)
+def relativeSpecSectionsTopIso {T : AlgebraicGeometry.Scheme.{u}} (A : Stacks.RelativeSpec.AlgebraSheaf T)
     [Stacks.RelativeSpec.AlgebraSheaf.IsQuasicoherent A] :
     Γ(Stacks.AffineAlgebraEquivalence.relativeSpec A, ⊤) ≅
       A.right.obj.obj (op (⊤ : T.Opens)) where
@@ -216,3 +218,4 @@ end Chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

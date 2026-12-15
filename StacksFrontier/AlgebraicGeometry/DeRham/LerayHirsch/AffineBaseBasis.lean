@@ -22,9 +22,10 @@ of [Stacks, Tag 0FUM] on the graded pieces.
 * `AlgebraicGeometry.DeRhamLerayHirsch.bijective_sum_smul_deRhamClass`: the basis statement.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedGlobalCupProduct Stacks.Cohomology.GlobalKunneth
 open Stacks.Cohomology.LerayCupPairing
 open Stacks.Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces
@@ -34,6 +35,7 @@ open scoped Stacks.StandardDerivedModel
 universe u
 
 namespace Function
+open scoped _root_.Function
 
 /-- Families indexed by the members of `{j // p j}` are the families `(x_j)_j` with `x_j = 0`
 off `p`, through bijections `A ≃ M_j` on `p` when the `M_j` off `p` are trivial. -/
@@ -125,7 +127,7 @@ theorem bijective_sum_smul_evalUnit [IsAffine Y] {N : ℕ} (n : Fin N → ℕ) (
       (Ne.symm h) (AffineUnitCohomology.isIso_sectionsUnitQ_unitComplex Y (n j)))
   have hP := Function.bijective_dite_pi (fun j => (n j : ℤ) = q)
     (fun j h (a : Γ(Y, ⊤)) => a • u j h) hb hz
-  have hS := bijective_sum_map_biproduct_ι Z G
+  have hS := CategoryTheory.Limits.bijective_sum_map_biproduct_ι Z G
   have key : ∀ v : {i : Fin N // (n i : ℤ) = q} → Γ(Y, ⊤),
       ∑ j, (G.map (biproduct.ι Z j)).hom
         (if h : (n j : ℤ) = q then v ⟨j, h⟩ • u j h else 0) =
@@ -177,3 +179,4 @@ theorem bijective_sum_smul_deRhamClass [IsAffine Y] {N : ℕ} (n : Fin N → ℕ
 end AlgebraicGeometry.DeRhamLerayHirsch
 
 end
+end Stacks

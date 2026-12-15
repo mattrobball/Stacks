@@ -60,29 +60,29 @@ variable (n : ℕ) {A B : CommRingCat.{u}} (φ : A ⟶ B)
 /-- **The standard charts of projective space are stable under base change.** The `i`-th chart of
 `ℙⁿ_B` is the preimage of the `i`-th chart of `ℙⁿ_A` along the base-change morphism. -/
 public theorem preimage_chart (i : Fin (n + 1)) :
-    projectiveSpaceOverRingMap n φ ⁻¹ᵁ chart n A i = chart n B i := by
-  change (projectiveSpaceOverMap n (Spec.map φ) ≫
-      projectiveSpaceOver.toIntegralAtUniverse n (Spec A)) ⁻¹ᵁ
+    AlgebraicGeometry.projectiveSpaceOverRingMap n φ ⁻¹ᵁ chart n A i = chart n B i := by
+  change (AlgebraicGeometry.projectiveSpaceOverMap n (Spec.map φ) ≫
+      AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n (Spec A)) ⁻¹ᵁ
       Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ))
         (MvPolynomial.X i) = _
-  rw [projectiveSpaceOverMap_snd]
+  rw [AlgebraicGeometry.projectiveSpaceOverMap_snd]
   rfl
 
 /-- **Finite intersections of standard charts are stable under base change.** -/
 public theorem preimage_iInf_chart {r : ℕ} (s : Fin (r + 1) → Fin (n + 1)) :
-    projectiveSpaceOverRingMap n φ ⁻¹ᵁ (⨅ k, chart n A (s k)) = ⨅ k, chart n B (s k) := by
+    AlgebraicGeometry.projectiveSpaceOverRingMap n φ ⁻¹ᵁ (⨅ k, chart n A (s k)) = ⨅ k, chart n B (s k) := by
   rw [preimage_iInf, iInf_congr fun k => preimage_chart n φ (s k)]
 
 /-- The universe-lifted form of `Stacks.ProjectiveCohomology.preimage_chart`, for the index type
 that [Stacks, Tag 01XD] requires. -/
 public theorem preimage_chartAtUniverse (i : ULift.{u} (Fin (n + 1))) :
-    projectiveSpaceOverRingMap n φ ⁻¹ᵁ chartAtUniverse n A i = chartAtUniverse n B i :=
+    AlgebraicGeometry.projectiveSpaceOverRingMap n φ ⁻¹ᵁ chartAtUniverse n A i = chartAtUniverse n B i :=
   preimage_chart n φ i.down
 
 /-- The universe-lifted form of `Stacks.ProjectiveCohomology.preimage_iInf_chart`. -/
 public theorem preimage_iInf_chartAtUniverse {r : ℕ}
     (s : Fin (r + 1) → ULift.{u} (Fin (n + 1))) :
-    projectiveSpaceOverRingMap n φ ⁻¹ᵁ (⨅ k, chartAtUniverse n A (s k)) =
+    AlgebraicGeometry.projectiveSpaceOverRingMap n φ ⁻¹ᵁ (⨅ k, chartAtUniverse n A (s k)) =
       ⨅ k, chartAtUniverse n B (s k) :=
   preimage_iInf_chart n φ fun k => (s k).down
 
@@ -90,12 +90,12 @@ public theorem preimage_iInf_chartAtUniverse {r : ℕ}
 
 /-- Projective space over a ring is quasi-compact. -/
 public theorem compactSpace_projectiveSpaceOverRing (R : CommRingCat.{u}) :
-    CompactSpace (projectiveSpaceOverRing n R) :=
-  QuasiCompact.compactSpace_of_compactSpace (projectiveSpaceOver n (Spec R) ↘ Spec R)
+    CompactSpace (AlgebraicGeometry.projectiveSpaceOverRing n R) :=
+  QuasiCompact.compactSpace_of_compactSpace (AlgebraicGeometry.projectiveSpaceOver n (Spec R) ↘ Spec R)
 
 /-- Projective space over a ring is quasi-separated. -/
 public theorem quasiSeparatedSpace_projectiveSpaceOverRing (R : CommRingCat.{u}) :
-    QuasiSeparatedSpace (projectiveSpaceOverRing n R) :=
+    QuasiSeparatedSpace (AlgebraicGeometry.projectiveSpaceOverRing n R) :=
   have := isSeparated_projectiveSpaceOver n (Spec R)
   inferInstance
 
@@ -110,7 +110,7 @@ is an isomorphism, the square being the cartesian square
 `AlgebraicGeometry.isPullback_projectiveSpaceOverMap`. -/
 public theorem isIso_pushoutSection_iInf_chart [Flat (Spec.map φ)] {r : ℕ}
     (s : Fin (r + 1) → Fin (n + 1)) :
-    IsIso (pushoutSection (isPullback_projectiveSpaceOverMap n (Spec.map φ))
+    IsIso (pushoutSection (AlgebraicGeometry.isPullback_projectiveSpaceOverMap n (Spec.map φ))
       (US := ⊤) (UT := ⊤) (UX := ⨅ k, chart n A (s k))
       (UY := ⨅ k, chart n B (s k)) (by simp) (by simp)
       (by

@@ -34,6 +34,7 @@ below uses only the cokernel of the image and the zero morphisms of the full sub
 it inherits from `C`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -41,6 +42,7 @@ open CategoryTheory CategoryTheory.Limits
 universe w v u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCokernels C] (P : ObjectProperty C)
   [P.IsClosedUnderCokernels]
@@ -60,7 +62,7 @@ objects inject into the quotient objects in the ambient category, the inclusion 
 faithful and preserving epimorphisms. -/
 theorem wellPowered_op_of_isClosedUnderCokernels [LocallySmall.{w} C] [WellPowered.{w} Cᵒᵖ] :
     WellPowered.{w} P.FullSubcategoryᵒᵖ :=
-  have := P.preservesEpimorphisms_ι_of_isClosedUnderCokernels
+  have := (ObjectProperty.preservesEpimorphisms_ι_of_isClosedUnderCokernels P)
   have : P.ι.op.PreservesMonomorphisms :=
     ⟨fun f _ => (op_mono_iff (P.ι.map f.unop)).2 inferInstance⟩
   Stacks.WellPoweredTransfer.wellPowered_of_fullyFaithful P.ι.op
@@ -68,3 +70,4 @@ theorem wellPowered_op_of_isClosedUnderCokernels [LocallySmall.{w} C] [WellPower
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

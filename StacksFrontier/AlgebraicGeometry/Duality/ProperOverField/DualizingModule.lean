@@ -30,8 +30,8 @@ hypercohomology of `F[0]` with the sheaf cohomology of `F`.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -56,12 +56,12 @@ def singleQuasiCoherentDegreeZero (F : X.Modules) [F.IsQuasicoherent] :
 
 /-- `H^{-(-n)}(X, F[0]) ≅ H^n(X, F)`, naturally in `F`. -/
 def hypercohomologyNegNegIso (n : ℕ) :
-    DerivedCategory.singleFunctor X.Modules 0 ⋙ derivedGlobalSectionsOver f ⋙
+    DerivedCategory.singleFunctor X.Modules 0 ⋙ AlgebraicGeometry.derivedGlobalSectionsOver f ⋙
         DerivedCategory.homologyFunctor (ModuleCat k) (-(-(n : ℤ))) ≅
-      cohomologyOverFieldFunctor k f n :=
-  Functor.isoWhiskerLeft (DerivedCategory.singleFunctor X.Modules 0 ⋙ derivedGlobalSectionsOver f)
+      AlgebraicGeometry.cohomologyOverFieldFunctor k f n :=
+  Functor.isoWhiskerLeft (DerivedCategory.singleFunctor X.Modules 0 ⋙ AlgebraicGeometry.derivedGlobalSectionsOver f)
       (eqToIso (by rw [neg_neg])) ≪≫
-    hypercohomologySingleIsoCohomologyOverField f n
+    AlgebraicGeometry.hypercohomologySingleIsoCohomologyOverField f n
 
 /-- **The dualizing module and the dual of top cohomology.** Let `X` be a proper scheme over a
 field `k` of dimension `n`, and suppose the cohomology sheaves of the relative dualizing complex
@@ -72,11 +72,11 @@ def dualizingModuleHomEquiv
     (hω : ∀ j < -(ENat.toNat ((topologicalKrullDim X).getD 0) : ℤ),
       IsZero ((DerivedCategory.homologyFunctor X.Modules j).obj (ωX).obj))
     (F : X.Modules) [F.IsQuasicoherent] :
-    letI := Scheme.linearOver f
+    letI := AlgebraicGeometry.Scheme.linearOver f
     (F ⟶ relativeDualizingModule f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
         (DerivedPushforward.derivedStructureSheaf (Spec (CommRingCat.of k)))) ≃ₗ[k]
-      (cohomologyOverField k f F (ENat.toNat ((topologicalKrullDim X).getD 0)) →ₗ[k] k) :=
-  letI := Scheme.linearOver f
+      (AlgebraicGeometry.cohomologyOverField k f F (ENat.toNat ((topologicalKrullDim X).getD 0)) →ₗ[k] k) :=
+  letI := AlgebraicGeometry.Scheme.linearOver f
   haveI : (ωX).obj.IsGE (-(ENat.toNat ((topologicalKrullDim X).getD 0) : ℤ)) :=
     (DerivedCategory.isGE_iff _ _).2 hω
   (DerivedCategory.extSingleLinearEquivOfIsGE k F (ωX).obj
@@ -96,13 +96,13 @@ theorem dualizingModuleHomEquiv_comp
     {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent] (φ : F ⟶ G)
     (u : G ⟶ relativeDualizingModule f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
         (DerivedPushforward.derivedStructureSheaf (Spec (CommRingCat.of k))))
-    (x : cohomologyOverField k f F (ENat.toNat ((topologicalKrullDim X).getD 0))) :
-    letI := Scheme.linearOver f
+    (x : AlgebraicGeometry.cohomologyOverField k f F (ENat.toNat ((topologicalKrullDim X).getD 0))) :
+    letI := AlgebraicGeometry.Scheme.linearOver f
     dualizingModuleHomEquiv f hω F (φ ≫ u) x =
       dualizingModuleHomEquiv f hω G u
-        ((cohomologyOverFieldFunctor k f (ENat.toNat ((topologicalKrullDim X).getD 0))).map φ
+        ((AlgebraicGeometry.cohomologyOverFieldFunctor k f (ENat.toNat ((topologicalKrullDim X).getD 0))).map φ
           x) := by
-  let := Scheme.linearOver f
+  let := AlgebraicGeometry.Scheme.linearOver f
   have : (ωX).obj.IsGE (-(ENat.toNat ((topologicalKrullDim X).getD 0) : ℤ)) :=
     (DerivedCategory.isGE_iff _ _).2 hω
   have h₁ := DerivedCategory.extSingleLinearEquivOfIsGE_symm_comp k φ (ωX).obj
@@ -115,7 +115,7 @@ theorem dualizingModuleHomEquiv_comp
     dualityEquiv f (singleQuasiCoherentDegreeZero G) _
       ((DerivedCategory.extSingleLinearEquivOfIsGE k G (ωX).obj _).symm u)
       (((hypercohomologyNegNegIso f (ENat.toNat ((topologicalKrullDim X).getD 0))).app G).inv
-        ((cohomologyOverFieldFunctor k f (ENat.toNat ((topologicalKrullDim X).getD 0))).map φ x))
+        ((AlgebraicGeometry.cohomologyOverFieldFunctor k f (ENat.toNat ((topologicalKrullDim X).getD 0))).map φ x))
   rw [h₁]
   exact (dualityEquiv_comp f (singleQuasiCoherentDegreeZero F) (singleQuasiCoherentDegreeZero G) _
     ((DerivedCategory.singleFunctor X.Modules 0).map φ) _ _).trans

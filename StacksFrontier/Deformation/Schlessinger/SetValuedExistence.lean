@@ -86,9 +86,10 @@ itself in the `letI` prefix of that hypothesis rather than taking them as binder
 * [Stacks Project, Tag 06IY](https://stacks.math.columbia.edu/tag/06IY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 namespace Deformation
 
@@ -453,3 +454,4 @@ end
 end Deformation
 
 end
+end Stacks

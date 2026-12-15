@@ -38,21 +38,23 @@ pulled-back family `E ×_{S,g} T` is the inverse image of the zero divisor of `E
 * [Stacks Project, Tag 062T](https://stacks.math.columbia.edu/tag/062T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Divisors
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry.ModuliEllipticCurves.PointedFamily
+open scoped _root_.AlgebraicGeometry
 
-variable {S T : Scheme.{u}} (E : PointedFamily S)
+variable {S T : AlgebraicGeometry.Scheme.{u}} (E : PointedFamily S)
 
 /-- A section of a separated morphism is a closed immersion. -/
 @[sga "3 VIB 5.6.3" "(i) ⇒ (ii)"]
-instance isClosedImmersion_zero [IsSeparated E.map] : IsClosedImmersion E.zero := by
-  have : IsClosedImmersion (E.zero ≫ E.map) := by rw [E.zero_map]; infer_instance
-  exact IsClosedImmersion.of_comp E.zero E.map
+instance isClosedImmersion_zero [AlgebraicGeometry.IsSeparated E.map] : AlgebraicGeometry.IsClosedImmersion E.zero := by
+  have : AlgebraicGeometry.IsClosedImmersion (E.zero ≫ E.map) := by rw [E.zero_map]; infer_instance
+  exact AlgebraicGeometry.IsClosedImmersion.of_comp E.zero E.map
 
 /-- The zero divisor `0(S) ⊆ E` of a pointed family: the kernel of its section. -/
 def zeroDivisor : E.total.IdealSheafData :=
@@ -63,21 +65,21 @@ theorem zeroDivisor_eq_ker : E.zeroDivisor = E.zero.ker :=
   rfl
 
 /-- The zero divisor maps isomorphically onto the base. -/
-instance isIso_zeroDivisor_subschemeι_comp_map [IsSeparated E.map] :
+instance isIso_zeroDivisor_subschemeι_comp_map [AlgebraicGeometry.IsSeparated E.map] :
     IsIso (E.zeroDivisor.subschemeι ≫ E.map) := by
   rw [zeroDivisor_eq_ker]
   have : IsIso E.zero.toImage := inferInstance
   have h : E.zero.imageι ≫ E.map = inv E.zero.toImage := by
     refine IsIso.eq_inv_of_hom_inv_id ?_
-    rw [Scheme.Hom.toImage_imageι_assoc, E.zero_map]
+    rw [AlgebraicGeometry.Scheme.Hom.toImage_imageι_assoc, E.zero_map]
   change IsIso (E.zero.imageι ≫ E.map)
   rw [h]
   infer_instance
 
 /-- **The zero divisor of a family smooth of relative dimension one is a relative effective
 Cartier divisor.** -/
-theorem isRelativeEffectiveCartierDivisor_zeroDivisor [IsSeparated E.map]
-    [SmoothOfRelativeDimension 1 E.map] :
+theorem isRelativeEffectiveCartierDivisor_zeroDivisor [AlgebraicGeometry.IsSeparated E.map]
+    [AlgebraicGeometry.SmoothOfRelativeDimension 1 E.map] :
     IsRelativeEffectiveCartierDivisor E.map E.zeroDivisor := by
   have : Stacks.Morphisms.IsFiniteLocallyFreeOfRank (E.zeroDivisor.subschemeι ≫ E.map) 1 :=
     Stacks.Morphisms.isFiniteLocallyFreeOfRank_one_of_isIso _
@@ -87,8 +89,8 @@ theorem isRelativeEffectiveCartierDivisor_zeroDivisor [IsSeparated E.map]
 
 /-- The zero divisor of a family smooth of relative dimension one is an effective Cartier
 divisor. -/
-instance isEffectiveCartierDivisor_zeroDivisor [IsSeparated E.map]
-    [SmoothOfRelativeDimension 1 E.map] : IsEffectiveCartierDivisor E.zeroDivisor :=
+instance isEffectiveCartierDivisor_zeroDivisor [AlgebraicGeometry.IsSeparated E.map]
+    [AlgebraicGeometry.SmoothOfRelativeDimension 1 E.map] : IsEffectiveCartierDivisor E.zeroDivisor :=
   E.isRelativeEffectiveCartierDivisor_zeroDivisor.1
 
 /-- The section of a pulled-back family is the base change of the section. -/
@@ -101,7 +103,7 @@ theorem isPullback_zero_pullback (g : T ⟶ S) :
 
 /-- **The zero divisor commutes with base change**: the zero divisor of `E ×_{S,g} T` is the
 inverse image of the zero divisor of `E`. -/
-theorem zeroDivisor_pullback [IsSeparated E.map] (g : T ⟶ S) :
+theorem zeroDivisor_pullback [AlgebraicGeometry.IsSeparated E.map] (g : T ⟶ S) :
     (E.pullback g).zeroDivisor = E.zeroDivisor.comap (Limits.pullback.fst E.map g) := by
   have h := E.isPullback_zero_pullback g
   rw [zeroDivisor_eq_ker, zeroDivisor_eq_ker]
@@ -109,27 +111,27 @@ theorem zeroDivisor_pullback [IsSeparated E.map] (g : T ⟶ S) :
       = (h.isoPullback.hom ≫ Limits.pullback.fst (Limits.pullback.fst E.map g) E.zero).ker := by
         rw [h.isoPullback_hom_fst]
     _ = (Limits.pullback.fst (Limits.pullback.fst E.map g) E.zero).ker :=
-        Scheme.Hom.ker_comp_of_isIso _ _
-    _ = _ := Scheme.IdealSheafData.ker_fst_of_isClosedImmersion _ _
+        AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso _ _
+    _ = _ := AlgebraicGeometry.Scheme.IdealSheafData.ker_fst_of_isClosedImmersion _ _
 
 /-! ### Base change of the zero divisor and of its invertible sheaf -/
 
 /-- The pullback of a separated pointed family is separated. -/
-instance isSeparated_pullback_map [IsSeparated E.map] (g : T ⟶ S) :
-    IsSeparated (E.pullback g).map :=
+instance isSeparated_pullback_map [AlgebraicGeometry.IsSeparated E.map] (g : T ⟶ S) :
+    AlgebraicGeometry.IsSeparated (E.pullback g).map :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (IsPullback.of_hasPullback E.map g) ‹_›
 
 /-- The pullback of a pointed family smooth of relative dimension one is smooth of relative
 dimension one. -/
-instance smoothOfRelativeDimension_pullback_map [SmoothOfRelativeDimension 1 E.map]
-    (g : T ⟶ S) : SmoothOfRelativeDimension 1 (E.pullback g).map :=
-  (smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)).of_isPullback
+instance smoothOfRelativeDimension_pullback_map [AlgebraicGeometry.SmoothOfRelativeDimension 1 E.map]
+    (g : T ⟶ S) : AlgebraicGeometry.SmoothOfRelativeDimension 1 (E.pullback g).map :=
+  (AlgebraicGeometry.smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)).of_isPullback
     (IsPullback.of_hasPullback E.map g) ‹_›
 
 /-- The pullback of the zero divisor along the projection of a pulled-back family is defined: it is
 the zero divisor of the pulled-back family, an effective Cartier divisor. -/
-instance isPullbackDefined_zeroDivisor [IsSeparated E.map] [SmoothOfRelativeDimension 1 E.map]
+instance isPullbackDefined_zeroDivisor [AlgebraicGeometry.IsSeparated E.map] [AlgebraicGeometry.SmoothOfRelativeDimension 1 E.map]
     (g : T ⟶ S) : IsPullbackDefined (Limits.pullback.fst E.map g) E.zeroDivisor := by
   change IsEffectiveCartierDivisor (E.zeroDivisor.comap (Limits.pullback.fst E.map g))
   rw [← E.zeroDivisor_pullback g]
@@ -137,10 +139,10 @@ instance isPullbackDefined_zeroDivisor [IsSeparated E.map] [SmoothOfRelativeDime
 
 /-- Equal effective Cartier divisors have isomorphic invertible sheaves, compatibly with the
 canonical sections. -/
-theorem exists_invertibleSheaf'_iso_of_eq {X : Scheme.{u}} {D D' : X.IdealSheafData}
+theorem exists_invertibleSheaf'_iso_of_eq {X : AlgebraicGeometry.Scheme.{u}} {D D' : X.IdealSheafData}
     [IsEffectiveCartierDivisor D] [IsEffectiveCartierDivisor D'] (h : D = D') :
     ∃ e : invertibleSheaf' D ≅ invertibleSheaf' D',
-      Scheme.Modules.Hom.app e.hom ⊤ ((canonicalSection' D).val (op ⊤)) =
+      AlgebraicGeometry.Scheme.Modules.Hom.app e.hom ⊤ ((canonicalSection' D).val (op ⊤)) =
         (canonicalSection' D').val (op ⊤) := by
   subst h
   exact ⟨Iso.refl _, rfl⟩
@@ -148,16 +150,16 @@ theorem exists_invertibleSheaf'_iso_of_eq {X : Scheme.{u}} {D D' : X.IdealSheafD
 /-- **The invertible sheaf of the zero divisor commutes with base change**: its pullback to
 `E ×_{S,g} T` is the invertible sheaf of the zero divisor of the pulled-back family, and the
 pullback of its canonical section is the canonical section. -/
-theorem exists_pullback_zeroDivisor_invertibleSheaf_iso [IsSeparated E.map]
-    [SmoothOfRelativeDimension 1 E.map] (g : T ⟶ S) :
-    ∃ e : (Scheme.Modules.pullback (Limits.pullback.fst E.map g)).obj
+theorem exists_pullback_zeroDivisor_invertibleSheaf_iso [AlgebraicGeometry.IsSeparated E.map]
+    [AlgebraicGeometry.SmoothOfRelativeDimension 1 E.map] (g : T ⟶ S) :
+    ∃ e : (AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst E.map g)).obj
         (invertibleSheaf' E.zeroDivisor) ≅ invertibleSheaf' (E.pullback g).zeroDivisor,
-      Scheme.Modules.Hom.app e.hom ⊤ (pullbackCanonicalSection _ E.zeroDivisor) =
+      AlgebraicGeometry.Scheme.Modules.Hom.app e.hom ⊤ (pullbackCanonicalSection _ E.zeroDivisor) =
         (canonicalSection' (E.pullback g).zeroDivisor).val (op ⊤) := by
   have := isEffectiveCartierDivisor_zeroDivisor (E.pullback g)
   obtain ⟨e', he'⟩ := exists_invertibleSheaf'_iso_of_eq (E.zeroDivisor_pullback g).symm
   refine ⟨invertibleSheafPullbackIso _ E.zeroDivisor ≪≫ e', ?_⟩
-  change Scheme.Modules.Hom.app e'.hom ⊤ (Scheme.Modules.Hom.app
+  change AlgebraicGeometry.Scheme.Modules.Hom.app e'.hom ⊤ (AlgebraicGeometry.Scheme.Modules.Hom.app
     (invertibleSheafPullbackIso (Limits.pullback.fst E.map g) E.zeroDivisor).hom ⊤
       (pullbackCanonicalSection _ E.zeroDivisor)) = _
   rw [invertibleSheafPullbackIso_canonicalSection]
@@ -168,16 +170,16 @@ theorem exists_pullback_zeroDivisor_invertibleSheaf_iso [IsSeparated E.map]
 
 /-- Over a field, the zero divisor of a separated pointed family is the reduced closed point
 `0(Spec k)`: the vanishing ideal of the image of the section. -/
-theorem zeroDivisor_eq_vanishingIdeal {k : Type u} [Field k] (F : PointedFamily (Spec (.of k)))
-    [IsSeparated F.map] (x₀ : Spec (.of k)) :
-    F.zeroDivisor = Scheme.IdealSheafData.vanishingIdeal
+theorem zeroDivisor_eq_vanishingIdeal {k : Type u} [Field k] (F : PointedFamily (AlgebraicGeometry.Spec (.of k)))
+    [AlgebraicGeometry.IsSeparated F.map] (x₀ : AlgebraicGeometry.Spec (.of k)) :
+    F.zeroDivisor = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       ⟨{F.zero x₀}, by
         rw [← Set.image_singleton]
         exact F.zero.isClosedEmbedding.isClosedMap _ isClosed_singleton⟩ := by
   rw [zeroDivisor_eq_ker, Stacks.Chow.ker_eq_vanishingIdeal_support_of_isReduced F.zero]
   congr 1
   ext x
-  rw [Scheme.Hom.support_ker, F.zero.isClosedEmbedding.isClosed_range.closure_eq]
+  rw [AlgebraicGeometry.Scheme.Hom.support_ker, F.zero.isClosedEmbedding.isClosed_range.closure_eq]
   change x ∈ Set.range F.zero ↔ x = F.zero x₀
   constructor
   · rintro ⟨y, rfl⟩
@@ -188,3 +190,4 @@ theorem zeroDivisor_eq_vanishingIdeal {k : Type u} [Field k] (F : PointedFamily 
 end AlgebraicGeometry.ModuliEllipticCurves.PointedFamily
 
 end
+end Stacks

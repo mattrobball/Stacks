@@ -115,13 +115,15 @@ abelian, so that complexes of them have cohomology; they are the hypotheses unde
 * [Stacks Project, Tag 05SX](https://stacks.math.columbia.edu/tag/05SX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a a' m m' s z v u v' u'
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -207,7 +209,7 @@ theorem hasPointwiseLeftDerivedFunctor_pullbackTensor (E : P.HomotopyExtension)
     (hE : PullbackTensorExactnessData P D g) :
     (HomotopyCategory.pullbackTensor E D ⋙
         toDerivedCategory A').HasPointwiseLeftDerivedFunctor (quasiIsomorphisms.{t, a', m'} B) :=
-  LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_resolutions
+  CategoryTheory.LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_resolutions
     (quasiIsomorphisms.{t, a', m'} B) g.objectProperty g.exists_objectProperty _
     (isIso_pullbackTensor_map_of_objectProperty E hE)
 
@@ -267,7 +269,7 @@ theorem isIso_derivedPullbackTensorCounit_app_of_isGood (E : P.HomotopyExtension
     {Q : DifferentialGradedModule.{t, a', m'} B} (hQ : g.IsGood Q) :
     IsIso ((derivedPullbackTensorCounit E hE).app ((HomotopyCategory.quotient B).obj Q)) :=
   have := isLeftDerivedFunctor_derivedPullbackTensorCounit E hE
-  LeftDerivedByResolutions.isIso_app_of_resolutions (quasiIsomorphisms.{t, a', m'} B)
+  CategoryTheory.LeftDerivedByResolutions.isIso_app_of_resolutions (quasiIsomorphisms.{t, a', m'} B)
     g.objectProperty g.exists_objectProperty _
     (isIso_pullbackTensor_map_of_objectProperty E hE)
     (toDerivedCategory B) (derivedPullbackTensor E hE) (derivedPullbackTensorCounit E hE)
@@ -323,7 +325,7 @@ theorem isLeftDerivedFunctor_of_isIso_app_of_isGood (E : P.HomotopyExtension)
     (hβ : ∀ Q : DifferentialGradedModule.{t, a', m'} B, g.IsGood Q →
       IsIso (β.app ((HomotopyCategory.quotient B).obj Q))) :
     Λ.IsLeftDerivedFunctor β (quasiIsomorphisms.{t, a', m'} B) :=
-  LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
+  CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
     (quasiIsomorphisms.{t, a', m'} B) g.objectProperty g.exists_objectProperty _
     (isIso_pullbackTensor_map_of_objectProperty E hE)
     (toDerivedCategory B) Λ β (fun X hX => hβ X.as hX)
@@ -341,7 +343,7 @@ theorem exists_iso_derivedPullbackTensor (E : P.HomotopyExtension)
     ∃ e : derivedPullbackTensor E hE ≅ Λ,
       Functor.whiskerLeft (toDerivedCategory B) e.hom ≫ β = derivedPullbackTensorCounit E hE := by
   have := isLeftDerivedFunctor_derivedPullbackTensorCounit E hE
-  obtain ⟨e, he⟩ := LeftDerivedByResolutions.exists_leftDerivedIso_of_resolutions
+  obtain ⟨e, he⟩ := CategoryTheory.LeftDerivedByResolutions.exists_leftDerivedIso_of_resolutions
     (quasiIsomorphisms.{t, a', m'} B) g.objectProperty g.exists_objectProperty
     (HomotopyCategory.pullbackTensor E D ⋙ toDerivedCategory A')
     (HomotopyCategory.pullbackTensor E D ⋙ toDerivedCategory A') (Iso.refl _)
@@ -360,7 +362,7 @@ theorem isIso_app_of_isLeftDerivedFunctor (E : P.HomotopyExtension)
     [Λ.IsLeftDerivedFunctor β (quasiIsomorphisms.{t, a', m'} B)]
     {Q : DifferentialGradedModule.{t, a', m'} B} (hQ : g.IsGood Q) :
     IsIso (β.app ((HomotopyCategory.quotient B).obj Q)) :=
-  LeftDerivedByResolutions.isIso_app_of_resolutions (quasiIsomorphisms.{t, a', m'} B)
+  CategoryTheory.LeftDerivedByResolutions.isIso_app_of_resolutions (quasiIsomorphisms.{t, a', m'} B)
     g.objectProperty g.exists_objectProperty _
     (isIso_pullbackTensor_map_of_objectProperty E hE)
     (toDerivedCategory B) Λ β ((HomotopyCategory.quotient B).obj Q) hQ
@@ -374,3 +376,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

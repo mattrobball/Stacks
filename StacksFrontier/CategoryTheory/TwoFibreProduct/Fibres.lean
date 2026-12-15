@@ -49,18 +49,21 @@ comparison is an isomorphism of categories, not merely an equivalence.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-variable {C : Type u₁} [Category.{v₁} C]
-variable {X : Type u₂} [Category.{v₂} X]
-variable {Y : Type u₃} [Category.{v₃} Y]
-variable {S : Type u₄} [Category.{v₄} S]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C]
+variable {X : Type u₂} [CategoryTheory.Category.{v₂} X]
+variable {Y : Type u₃} [CategoryTheory.Category.{v₃} Y]
+variable {S : Type u₄} [CategoryTheory.Category.{v₄} S]
 variable (pX : X ⥤ C) (pY : Y ⥤ C) (pS : S ⥤ C)
 variable (F : X ⥤ S) (G : Y ⥤ S)
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- For `F` a morphism of categories over `C` (`hf : F ⋙ pS = pX`), an object `x` of the fibre
 `X_U` is sent to an object of `S_U`: indeed `pS (F x) = pX x = U`. -/
@@ -73,9 +76,9 @@ theorem fiberMap_obj_eq (hf : F ⋙ pS = pX) (U : C) (x : pX.Fiber U) :
 `F.map φ` is a `pS`-lift of `𝟙 U`. -/
 theorem isHomLift_map_of_comp {a b : X} (φ : a ⟶ b) {U : C}
     (hφ : (F ⋙ pS).IsHomLift (𝟙 U) φ) : pS.IsHomLift (𝟙 U) (F.map φ) :=
-  IsHomLift.of_fac' pS (𝟙 U) (F.map φ)
-    (IsHomLift.domain_eq (F ⋙ pS) (𝟙 U) φ) (IsHomLift.codomain_eq (F ⋙ pS) (𝟙 U) φ)
-    (IsHomLift.fac' (F ⋙ pS) (𝟙 U) φ)
+  CategoryTheory.IsHomLift.of_fac' pS (𝟙 U) (F.map φ)
+    (CategoryTheory.IsHomLift.domain_eq (F ⋙ pS) (𝟙 U) φ) (CategoryTheory.IsHomLift.codomain_eq (F ⋙ pS) (𝟙 U) φ)
+    (CategoryTheory.IsHomLift.fac' (F ⋙ pS) (𝟙 U) φ)
 
 /-- The functor `F_U : X_U ⥤ S_U` induced on fibre categories by a morphism
 `F : (X, pX) → (S, pS)` of categories over `C`; it is `F` on objects and on morphisms. -/
@@ -100,7 +103,7 @@ theorem fiberMap_map_coe (hf : F ⋙ pS = pX) (U : C) {x y : pX.Fiber U} (φ : x
 def fiberIsoOfLift {U : C} {x y : pS.Fiber U} (f : x.val ≅ y.val)
     (hf : pS.IsHomLift (𝟙 U) f.hom) : x ≅ y where
   hom := ⟨f.hom, hf⟩
-  inv := ⟨f.inv, IsHomLift.lift_id_inv pS U f⟩
+  inv := ⟨f.inv, CategoryTheory.IsHomLift.lift_id_inv pS U f⟩
   hom_inv_id := Subtype.ext f.hom_inv_id
   inv_hom_id := Subtype.ext f.inv_hom_id
 
@@ -110,15 +113,16 @@ def fiberIsoOfLift {U : C} {x y : pS.Fiber U} (f : x.val ≅ y.val)
 
 /-- A morphism of the fibre category `X_U` has `pX`-image the canonical `eqToHom`. -/
 theorem fiber_map_eq_eqToHom {U : C} {a a' : pX.Fiber U} (u : a ⟶ a') :
-    pX.map u.val = eqToHom a.property ≫ eqToHom a'.property.symm := by
+    pX.map u.val = CategoryTheory.eqToHom a.property ≫ CategoryTheory.eqToHom a'.property.symm := by
   have : pX.IsHomLift (𝟙 U) u.val := u.property
-  rw [IsHomLift.fac' pX (𝟙 U) u.val]; simp
+  rw [CategoryTheory.IsHomLift.fac' pX (𝟙 U) u.val]; simp
 
 end Functor
 
 namespace Limits
+open scoped _root_.CategoryTheory.Limits
 
-open _root_.CategoryTheory.Functor
+open _root_.CategoryTheory.Functor _root_.Stacks.CategoryTheory.Functor
 
 /-- An object of the 2-fibre product `X ×_S Y` of categories *over* `C`: a base object
 `base : C`, objects `fst : X` and `snd : Y` lying over `base`, and an isomorphism
@@ -153,8 +157,8 @@ structure Hom (P Q : CategoricalPullbackOver pX pY pS F G) where
   /-- the `Y`-component `b : y ⟶ y'`. -/
   snd : P.snd ⟶ Q.snd
   /-- `a` and `b` induce the same morphism `base ⟶ base'` of `C`. -/
-  base_eq : eqToHom P.hfst.symm ≫ pX.map fst ≫ eqToHom Q.hfst =
-            eqToHom P.hsnd.symm ≫ pY.map snd ≫ eqToHom Q.hsnd
+  base_eq : CategoryTheory.eqToHom P.hfst.symm ≫ pX.map fst ≫ CategoryTheory.eqToHom Q.hfst =
+            CategoryTheory.eqToHom P.hsnd.symm ≫ pY.map snd ≫ CategoryTheory.eqToHom Q.hsnd
   /-- the commuting square `G b ∘ f = f' ∘ F a` in `S`. -/
   w : F.map fst ≫ Q.iso.hom = P.iso.hom ≫ G.map snd
 
@@ -183,14 +187,14 @@ def comp {P Q R : CategoricalPullbackOver pX pY pS F G} (f : Hom P Q) (g : Hom Q
   base_eq := by
     have hf' := f.base_eq
     have hg' := g.base_eq
-    simp only [Functor.map_comp, Category.assoc]
-    have key : eqToHom P.hfst.symm ≫ pX.map f.fst ≫ pX.map g.fst ≫ eqToHom R.hfst =
-        (eqToHom P.hfst.symm ≫ pX.map f.fst ≫ eqToHom Q.hfst) ≫
-          (eqToHom Q.hfst.symm ≫ pX.map g.fst ≫ eqToHom R.hfst) := by
+    simp only [map_comp, CategoryTheory.Category.assoc]
+    have key : CategoryTheory.eqToHom P.hfst.symm ≫ pX.map f.fst ≫ pX.map g.fst ≫ CategoryTheory.eqToHom R.hfst =
+        (CategoryTheory.eqToHom P.hfst.symm ≫ pX.map f.fst ≫ CategoryTheory.eqToHom Q.hfst) ≫
+          (CategoryTheory.eqToHom Q.hfst.symm ≫ pX.map g.fst ≫ CategoryTheory.eqToHom R.hfst) := by
       simp
-    have keyY : eqToHom P.hsnd.symm ≫ pY.map f.snd ≫ pY.map g.snd ≫ eqToHom R.hsnd =
-        (eqToHom P.hsnd.symm ≫ pY.map f.snd ≫ eqToHom Q.hsnd) ≫
-          (eqToHom Q.hsnd.symm ≫ pY.map g.snd ≫ eqToHom R.hsnd) := by
+    have keyY : CategoryTheory.eqToHom P.hsnd.symm ≫ pY.map f.snd ≫ pY.map g.snd ≫ CategoryTheory.eqToHom R.hsnd =
+        (CategoryTheory.eqToHom P.hsnd.symm ≫ pY.map f.snd ≫ CategoryTheory.eqToHom Q.hsnd) ≫
+          (CategoryTheory.eqToHom Q.hsnd.symm ≫ pY.map g.snd ≫ CategoryTheory.eqToHom R.hsnd) := by
       simp
     rw [key, keyY, hf', hg']
   w := by simp [g.w, f.w_assoc]
@@ -199,7 +203,7 @@ end Hom
 
 /-- The category structure on the 2-fibre product over `C`, with `Hom.id` as identities and
 `Hom.comp` as composition. -/
-instance category : Category (CategoricalPullbackOver pX pY pS F G) where
+instance category : CategoryTheory.Category (CategoricalPullbackOver pX pY pS F G) where
   Hom := Hom
   id := Hom.id
   comp := Hom.comp
@@ -227,7 +231,7 @@ instance category : Category (CategoricalPullbackOver pX pY pS F G) where
 @[implicit_reducible]
 def structureFunctor : CategoricalPullbackOver pX pY pS F G ⥤ C where
   obj P := P.base
-  map {P Q} f := eqToHom P.hfst.symm ≫ pX.map f.fst ≫ eqToHom Q.hfst
+  map {P Q} f := CategoryTheory.eqToHom P.hfst.symm ≫ pX.map f.fst ≫ CategoryTheory.eqToHom Q.hfst
   map_id P := by simp
   map_comp {P Q R} f g := by simp
 
@@ -238,15 +242,15 @@ def structureFunctor : CategoricalPullbackOver pX pY pS F G ⥤ C where
 /-- The structure functor sends a morphism to the image of its `X`-component, conjugated by the
 identifications `pX fst = base`. -/
 @[simp] theorem structureFunctor_map {P Q : CategoricalPullbackOver pX pY pS F G} (f : P ⟶ Q) :
-    structureFunctor.map f = eqToHom P.hfst.symm ≫ pX.map f.fst ≫ eqToHom Q.hfst := rfl
+    structureFunctor.map f = CategoryTheory.eqToHom P.hfst.symm ≫ pX.map f.fst ≫ CategoryTheory.eqToHom Q.hfst := rfl
 
 /-- The `fst` component of an `eqToHom` is an `eqToHom`. -/
 @[simp] theorem eqToHom_fst {P Q : CategoricalPullbackOver pX pY pS F G} (h : P = Q) :
-    (eqToHom h : P ⟶ Q).fst = eqToHom (by subst h; rfl) := by subst h; rfl
+    (CategoryTheory.eqToHom h : P ⟶ Q).fst = CategoryTheory.eqToHom (by subst h; rfl) := by subst h; rfl
 
 /-- The `snd` component of an `eqToHom` is an `eqToHom`. -/
 @[simp] theorem eqToHom_snd {P Q : CategoricalPullbackOver pX pY pS F G} (h : P = Q) :
-    (eqToHom h : P ⟶ Q).snd = eqToHom (by subst h; rfl) := by subst h; rfl
+    (CategoryTheory.eqToHom h : P ⟶ Q).snd = CategoryTheory.eqToHom (by subst h; rfl) := by subst h; rfl
 
 end CategoricalPullbackOver
 
@@ -262,13 +266,13 @@ theorem isHomLift_fst {P Q : CategoricalPullbackOver pX pY pS F G}
       (pS := pS) (F := F) (G := G)).IsHomLift (𝟙 U) φ) :
     pX.IsHomLift (𝟙 U) φ.fst := by
   have hP : P.base = U := by
-    have := IsHomLift.domain_eq (structureFunctor (F := F) (G := G)) (𝟙 U) φ
+    have := CategoryTheory.IsHomLift.domain_eq (structureFunctor (F := F) (G := G)) (𝟙 U) φ
     simpa [structureFunctor] using this
   have hQ : Q.base = U := by
-    have := IsHomLift.codomain_eq (structureFunctor (F := F) (G := G)) (𝟙 U) φ
+    have := CategoryTheory.IsHomLift.codomain_eq (structureFunctor (F := F) (G := G)) (𝟙 U) φ
     simpa [structureFunctor] using this
-  have hfac := IsHomLift.fac (structureFunctor (F := F) (G := G)) (𝟙 U) φ
-  apply IsHomLift.of_fac' pX (𝟙 U) φ.fst (P.hfst.trans hP) (Q.hfst.trans hQ)
+  have hfac := CategoryTheory.IsHomLift.fac (structureFunctor (F := F) (G := G)) (𝟙 U) φ
+  apply CategoryTheory.IsHomLift.of_fac' pX (𝟙 U) φ.fst (P.hfst.trans hP) (Q.hfst.trans hQ)
   rw [structureFunctor_map] at hfac
   rw [hfac]
   simp
@@ -279,15 +283,15 @@ theorem isHomLift_snd {P Q : CategoricalPullbackOver pX pY pS F G}
       (pS := pS) (F := F) (G := G)).IsHomLift (𝟙 U) φ) :
     pY.IsHomLift (𝟙 U) φ.snd := by
   have hfst : pX.IsHomLift (𝟙 U) φ.fst := isHomLift_fst pX pY pS F G φ hφ
-  have hP : P.base = U := P.hfst.symm.trans (IsHomLift.domain_eq pX (𝟙 U) φ.fst)
-  have hQ : Q.base = U := Q.hfst.symm.trans (IsHomLift.codomain_eq pX (𝟙 U) φ.fst)
-  have hfacX := IsHomLift.fac pX (𝟙 U) φ.fst
-  apply IsHomLift.of_fac' pY (𝟙 U) φ.snd (P.hsnd.trans hP) (Q.hsnd.trans hQ)
+  have hP : P.base = U := P.hfst.symm.trans (CategoryTheory.IsHomLift.domain_eq pX (𝟙 U) φ.fst)
+  have hQ : Q.base = U := Q.hfst.symm.trans (CategoryTheory.IsHomLift.codomain_eq pX (𝟙 U) φ.fst)
+  have hfacX := CategoryTheory.IsHomLift.fac pX (𝟙 U) φ.fst
+  apply CategoryTheory.IsHomLift.of_fac' pY (𝟙 U) φ.snd (P.hsnd.trans hP) (Q.hsnd.trans hQ)
   have hbe := φ.base_eq
-  have hsolveY : pY.map φ.snd = eqToHom P.hsnd ≫ (eqToHom P.hsnd.symm ≫ pY.map φ.snd ≫ eqToHom
-      Q.hsnd) ≫ eqToHom Q.hsnd.symm := by simp
+  have hsolveY : pY.map φ.snd = CategoryTheory.eqToHom P.hsnd ≫ (CategoryTheory.eqToHom P.hsnd.symm ≫ pY.map φ.snd ≫ CategoryTheory.eqToHom
+      Q.hsnd) ≫ CategoryTheory.eqToHom Q.hsnd.symm := by simp
   rw [hsolveY, ← hbe, hfacX]
-  simp [eqToHom_trans]
+  simp [CategoryTheory.eqToHom_trans]
 
 /-- **Stacks 02XI.** The canonical functor `(X ×_S Y)_U ⥤ X_U ×_{S_U} Y_U`, sending
 `(U, x, y, f)` to `(x, y, f)` and `(a, b)` to `(a, b)`. -/
@@ -295,7 +299,7 @@ theorem isHomLift_snd {P Q : CategoricalPullbackOver pX pY pS F G}
 def toFiberPullback (hf : F ⋙ pS = pX) (hg : G ⋙ pS = pY) (U : C) :
     (CategoricalPullbackOver.structureFunctor (pX := pX) (pY := pY) (pS := pS) (F := F)
       (G := G)).Fiber U ⥤
-    CategoricalPullback (Functor.fiberMap pX pS F hf U) (Functor.fiberMap pY pS G hg U) where
+    CategoryTheory.Limits.CategoricalPullback (Functor.fiberMap pX pS F hf U) (Functor.fiberMap pY pS G hg U) where
   obj P :=
     { fst := ⟨P.val.fst, P.val.hfst.trans P.property⟩
       snd := ⟨P.val.snd, P.val.hsnd.trans P.property⟩
@@ -307,15 +311,15 @@ def toFiberPullback (hf : F ⋙ pS = pX) (hg : G ⋙ pS = pY) (U : C) :
       snd := ⟨φ.val.snd, isHomLift_snd pX pY pS F G φ.val φ.property⟩
       w := Subtype.ext φ.val.w }
   map_id P := by
-    apply CategoricalPullback.Hom.ext <;> apply Subtype.ext <;> rfl
+    apply CategoryTheory.Limits.CategoricalPullback.Hom.ext <;> apply Subtype.ext <;> rfl
   map_comp {P Q R} φ ψ := by
-    apply CategoricalPullback.Hom.ext <;> apply Subtype.ext <;> rfl
+    apply CategoryTheory.Limits.CategoricalPullback.Hom.ext <;> apply Subtype.ext <;> rfl
 
 /-- **Stacks 02XI.** The canonical functor `X_U ×_{S_U} Y_U ⥤ (X ×_S Y)_U` inverse to
 `toFiberPullback`, sending `(x, y, f)` to `(U, x, y, f)` and `(a, b)` to `(a, b)`. -/
 @[stacks 02XI, implicit_reducible]
 def ofFiberPullback (hf : F ⋙ pS = pX) (hg : G ⋙ pS = pY) (U : C) :
-    CategoricalPullback (Functor.fiberMap pX pS F hf U) (Functor.fiberMap pY pS G hg U) ⥤
+    CategoryTheory.Limits.CategoricalPullback (Functor.fiberMap pX pS F hf U) (Functor.fiberMap pY pS G hg U) ⥤
     (CategoricalPullbackOver.structureFunctor (pX := pX) (pY := pY) (pS := pS) (F := F)
       (G := G)).Fiber U where
   obj T :=
@@ -334,7 +338,7 @@ def ofFiberPullback (hf : F ⋙ pS = pX) (hg : G ⋙ pS = pY) (U : C) :
        base_eq := by
          rw [Functor.fiber_map_eq_eqToHom pX m.fst, Functor.fiber_map_eq_eqToHom pY m.snd]; simp
        w := congrArg Subtype.val m.w }, by
-      apply IsHomLift.of_fac' _ (𝟙 U) _ rfl rfl
+      apply CategoryTheory.IsHomLift.of_fac' _ (𝟙 U) _ rfl rfl
       rw [structureFunctor_map, Functor.fiber_map_eq_eqToHom pX m.fst]
       simp⟩
   map_id T := by apply Subtype.ext; apply CategoricalPullbackOver.Hom.ext <;> rfl
@@ -376,33 +380,33 @@ changes, from `S` to the fibre `S_U`. -/
 
 /-- `ofFiberPullback` reinstates the base object as the literal `U`. -/
 @[simp] theorem ofFiberPullback_obj_base (hf : F ⋙ pS = pX) (hg : G ⋙ pS = pY) (U : C)
-    (T : CategoricalPullback (Functor.fiberMap pX pS F hf U) (Functor.fiberMap pY pS G hg U)) :
+    (T : CategoryTheory.Limits.CategoricalPullback (Functor.fiberMap pX pS F hf U) (Functor.fiberMap pY pS G hg U)) :
     ((ofFiberPullback pX pY pS F G hf hg U).obj T).val.base = U := rfl
 
 /-- `ofFiberPullback` keeps the `X`-component of an object unchanged. -/
 @[simp] theorem ofFiberPullback_obj_fst (hf : F ⋙ pS = pX) (hg : G ⋙ pS = pY) (U : C)
-    (T : CategoricalPullback (Functor.fiberMap pX pS F hf U) (Functor.fiberMap pY pS G hg U)) :
+    (T : CategoryTheory.Limits.CategoricalPullback (Functor.fiberMap pX pS F hf U) (Functor.fiberMap pY pS G hg U)) :
     ((ofFiberPullback pX pY pS F G hf hg U).obj T).val.fst = T.fst.val := rfl
 
 /-- `ofFiberPullback` keeps the `Y`-component of an object unchanged. -/
 @[simp] theorem ofFiberPullback_obj_snd (hf : F ⋙ pS = pX) (hg : G ⋙ pS = pY) (U : C)
-    (T : CategoricalPullback (Functor.fiberMap pX pS F hf U) (Functor.fiberMap pY pS G hg U)) :
+    (T : CategoryTheory.Limits.CategoricalPullback (Functor.fiberMap pX pS F hf U) (Functor.fiberMap pY pS G hg U)) :
     ((ofFiberPullback pX pY pS F G hf hg U).obj T).val.snd = T.snd.val := rfl
 
 /-- `ofFiberPullback` keeps the gluing isomorphism unchanged, reading it in `S` rather than in
 the fibre `S_U`. -/
 @[simp] theorem ofFiberPullback_obj_iso (hf : F ⋙ pS = pX) (hg : G ⋙ pS = pY) (U : C)
-    (T : CategoricalPullback (Functor.fiberMap pX pS F hf U) (Functor.fiberMap pY pS G hg U)) :
+    (T : CategoryTheory.Limits.CategoricalPullback (Functor.fiberMap pX pS F hf U) (Functor.fiberMap pY pS G hg U)) :
     ((ofFiberPullback pX pY pS F G hf hg U).obj T).val.iso.hom = T.iso.hom.val := rfl
 
 /-- `ofFiberPullback` keeps the `X`-component of a morphism unchanged. -/
 @[simp] theorem ofFiberPullback_map_fst (hf : F ⋙ pS = pX) (hg : G ⋙ pS = pY) (U : C)
-    {T T' : CategoricalPullback (Functor.fiberMap pX pS F hf U) (Functor.fiberMap pY pS G hg U)}
+    {T T' : CategoryTheory.Limits.CategoricalPullback (Functor.fiberMap pX pS F hf U) (Functor.fiberMap pY pS G hg U)}
     (m : T ⟶ T') : ((ofFiberPullback pX pY pS F G hf hg U).map m).val.fst = m.fst.val := rfl
 
 /-- `ofFiberPullback` keeps the `Y`-component of a morphism unchanged. -/
 @[simp] theorem ofFiberPullback_map_snd (hf : F ⋙ pS = pX) (hg : G ⋙ pS = pY) (U : C)
-    {T T' : CategoricalPullback (Functor.fiberMap pX pS F hf U) (Functor.fiberMap pY pS G hg U)}
+    {T T' : CategoryTheory.Limits.CategoricalPullback (Functor.fiberMap pX pS F hf U) (Functor.fiberMap pY pS G hg U)}
     (m : T ⟶ T') : ((ofFiberPullback pX pY pS F G hf hg U).map m).val.snd = m.snd.val := rfl
 
 /-- The underlying morphism of a composite in a `structureFunctor`-fibre is the composite of the
@@ -416,7 +420,7 @@ theorem fiber_coe_comp {U : C}
 theorem fiber_coe_eqToHom {U : C}
     {A B : (CategoricalPullbackOver.structureFunctor (pX := pX) (pY := pY)
       (pS := pS) (F := F) (G := G)).Fiber U} (e : A = B) :
-    ((eqToHom e : A ⟶ B).val : A.val ⟶ B.val) = eqToHom (congrArg Subtype.val e) := by
+    ((CategoryTheory.eqToHom e : A ⟶ B).val : A.val ⟶ B.val) = CategoryTheory.eqToHom (congrArg Subtype.val e) := by
   cases e; rfl
 
 /-- **Stacks 02XI.** Composing the comparison functor with its inverse gives the identity on the
@@ -438,10 +442,11 @@ is *isomorphic*, not merely equivalent, to the 2-fibre product of the fibres. -/
 @[stacks 02XI]
 theorem ofFiberPullback_comp_toFiberPullback (hf : F ⋙ pS = pX) (hg : G ⋙ pS = pY) (U : C) :
     ofFiberPullback pX pY pS F G hf hg U ⋙ toFiberPullback pX pY pS F G hf hg U = 𝟭 _ :=
-  Functor.hext (fun _ => rfl) fun _ _ _ => HEq.rfl
+  hext (fun _ => rfl) fun _ _ _ => HEq.rfl
 
 end CategoricalPullbackOver
 
 end Limits
 
 end CategoryTheory
+end Stacks

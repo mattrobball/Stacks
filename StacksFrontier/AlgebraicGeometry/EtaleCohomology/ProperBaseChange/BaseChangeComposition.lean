@@ -52,8 +52,8 @@ squares beyond commutativity: neither need be cartesian.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -192,7 +192,7 @@ public lemma etaleAbelianInverseImageCompIso'_rfl (f : X ⟶ Y) (g : Y ⟶ Z) :
           (etaleAbelianDirectImageCompIso.{u, v} f g))
         (etaleAbelianInverseImageDirectImageAdj.{u, v} (f ≫ g))).symm :=
     Iso.ext (NatTrans.ext (funext fun x => (Adjunction.leftAdjointUniq_inv_app _ _ x).symm))
-  rw [h, hsymm, Adjunction.leftAdjointUniq_ofNatIsoRight_comp,
+  rw [h, hsymm, CategoryTheory.Adjunction.leftAdjointUniq_ofNatIsoRight_comp,
     ← etaleAbelianDirectImageCompIso'_rfl]
   rfl
 

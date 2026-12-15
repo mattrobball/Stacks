@@ -39,6 +39,7 @@ one before this applies.
 * [Stacks Project, Tag 0F6P](https://stacks.math.columbia.edu/tag/0F6P)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe t w r
@@ -46,17 +47,19 @@ universe t w r
 open CategoryTheory
 
 namespace CategoryTheory.Limits.Concrete
+open scoped _root_.CategoryTheory.Limits _root_.CategoryTheory.Limits.Concrete
 
 /-- If an element `x` of the `j`-th term of a filtered diagram of abelian groups is sent to `0`
 in the colimit, then there is a map `i : j ⟶ j'` with `F.map i x = 0`. -/
 theorem addCommGrpCat_colimit_rep_eq_zero {J : Type w} [Category.{r} J]
-    (F : J ⥤ AddCommGrpCat.{max t w}) [PreservesColimit F (forget AddCommGrpCat)] [IsFiltered J]
-    [HasColimit F] (j : J) (x : F.obj j) (hx : colimit.ι F j x = 0) :
+    (F : J ⥤ AddCommGrpCat.{max t w}) [Limits.PreservesColimit F (forget AddCommGrpCat)] [IsFiltered J]
+    [Limits.HasColimit F] (j : J) (x : F.obj j) (hx : Limits.colimit.ι F j x = 0) :
     ∃ (j' : J) (i : j ⟶ j'), F.map i x = 0 := by
-  rw [show 0 = colimit.ι F j 0 by simp, colimit_rep_eq_iff_exists] at hx
+  rw [show 0 = Limits.colimit.ι F j 0 by simp, Limits.Concrete.colimit_rep_eq_iff_exists] at hx
   obtain ⟨j', i, y, g⟩ := hx
   exact ⟨j', i, g ▸ by simp⟩
 
 end CategoryTheory.Limits.Concrete
 
 end
+end Stacks

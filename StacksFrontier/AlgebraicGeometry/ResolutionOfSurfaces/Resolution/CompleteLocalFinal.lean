@@ -46,13 +46,15 @@ and [Stacks, Tag 0BGN] are stated here over exactly those two inputs.
 
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.IsLocalRing
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **[Stacks, Tag 0BGN] over Tag 0B4Q and the rational pass.** The spectrum of a Noetherian
 complete local normal domain of dimension two has a resolution of singularities, granted `h0B4Q`
@@ -63,12 +65,12 @@ theorem exists_isResolution_of_isAdicComplete_of_rational
       ringKrullDim B = 2 → DefinesRationalSingularity B)
     (hrational : ∀ (B : Type u) [CommRing B] [IsNoetherianRing B] [IsLocalRing B]
       [IsNormalDomain B] [IsAdicComplete (maximalIdeal B) B], ringKrullDim B = 2 →
-      ∀ (Z : Scheme.{u}) [IsNormal Z] (g : Z ⟶ Spec (.of B)), IsModification g →
+      ∀ (Z : AlgebraicGeometry.Scheme.{u}) [IsNormal Z] (g : Z ⟶ AlgebraicGeometry.Spec (.of B)), IsModification g →
         ∀ z ∈ singularLocus Z, DefinesRationalSingularity (Z.presheaf.stalk z) →
-          HasResolutionByNormalizedBlowUps (Spec (Z.presheaf.stalk z)))
+          HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (Z.presheaf.stalk z)))
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     [IsAdicComplete (maximalIdeal A) A] [IsNormalDomain A] (hdim : ringKrullDim A = 2) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), IsResolution f := by
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsResolution f := by
   refine exists_isResolution_of_isAdicComplete_of_inputs
     (fun C _ _ _ _ _ hdimC hres =>
       hasResolutionByNormalizedBlowUps_of_isResolution_of_rational C hdimC hres h0B4Q hrational)
@@ -94,17 +96,17 @@ theorem hasResolutionByNormalizedBlowUps_of_exists_isResolution_of_rationalPass
     (h0BBV : ∀ (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A],
       IsNagataRing A → ringKrullDim A = 2 → DefinesRationalSingularity A →
       (∃ K : DerivedCategory (ModuleCat.{u} A), Dualizing.IsDualizingComplex K) →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-        SingularPointBlowupChain IsNormal (Spec (.of A)) Y f ∧ IsGorenstein Y)
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+        SingularPointBlowupChain IsNormal (AlgebraicGeometry.Spec (.of A)) Y f ∧ IsGorenstein Y)
     (h0BGE : ∀ (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A],
       IsNagataRing A → ringKrullDim A = 2 → DefinesRationalSingularity A →
       IsNormalDomain (AdicCompletion (maximalIdeal A) A) → Dualizing.IsGorensteinLocalRing A →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-        SingularPointBlowupChain IsNormal (Spec (.of A)) Y f ∧ IsRegular Y)
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+        SingularPointBlowupChain IsNormal (AlgebraicGeometry.Spec (.of A)) Y f ∧ IsRegular Y)
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A]
     (hdim : ringKrullDim A = 2)
-    (hres : ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), IsResolution f) :
-    HasResolutionByNormalizedBlowUps (Spec (.of A)) :=
+    (hres : ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsResolution f) :
+    HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (.of A)) :=
   hasResolutionByNormalizedBlowUps_of_isResolution_of_rational A hdim hres
     (fun B _ _ _ _ hB ↦ definesRationalSingularity_of_isRegularLocalRing_of_isNagataRing B hB)
     (fun B _ _ _ _ _ hdimB Z _ g hg z hz hrat ↦
@@ -118,16 +120,16 @@ theorem exists_isResolution_of_isAdicComplete_of_rationalPass
     (h0BBV : ∀ (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A],
       IsNagataRing A → ringKrullDim A = 2 → DefinesRationalSingularity A →
       (∃ K : DerivedCategory (ModuleCat.{u} A), Dualizing.IsDualizingComplex K) →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-        SingularPointBlowupChain IsNormal (Spec (.of A)) Y f ∧ IsGorenstein Y)
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+        SingularPointBlowupChain IsNormal (AlgebraicGeometry.Spec (.of A)) Y f ∧ IsGorenstein Y)
     (h0BGE : ∀ (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A],
       IsNagataRing A → ringKrullDim A = 2 → DefinesRationalSingularity A →
       IsNormalDomain (AdicCompletion (maximalIdeal A) A) → Dualizing.IsGorensteinLocalRing A →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-        SingularPointBlowupChain IsNormal (Spec (.of A)) Y f ∧ IsRegular Y)
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+        SingularPointBlowupChain IsNormal (AlgebraicGeometry.Spec (.of A)) Y f ∧ IsRegular Y)
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     [IsAdicComplete (maximalIdeal A) A] [IsNormalDomain A] (hdim : ringKrullDim A = 2) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), IsResolution f :=
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsResolution f :=
   exists_isResolution_of_isAdicComplete_of_rational
     (fun B _ _ _ _ hB ↦ definesRationalSingularity_of_isRegularLocalRing_of_isNagataRing B hB)
     (fun B _ _ _ _ _ hdimB Z _ g hg z hz hrat ↦
@@ -143,12 +145,12 @@ theorem hasResolutionByNormalizedBlowUps_of_exists_isResolution_of_gorensteinCha
     (h0BBV : ∀ (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A],
       IsNagataRing A → ringKrullDim A = 2 → DefinesRationalSingularity A →
       (∃ K : DerivedCategory (ModuleCat.{u} A), Dualizing.IsDualizingComplex K) →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-        SingularPointBlowupChain IsNormal (Spec (.of A)) Y f ∧ IsGorenstein Y)
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+        SingularPointBlowupChain IsNormal (AlgebraicGeometry.Spec (.of A)) Y f ∧ IsGorenstein Y)
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A]
     (hdim : ringKrullDim A = 2)
-    (hres : ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), IsResolution f) :
-    HasResolutionByNormalizedBlowUps (Spec (.of A)) :=
+    (hres : ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsResolution f) :
+    HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (.of A)) :=
   hasResolutionByNormalizedBlowUps_of_exists_isResolution_of_rationalPass h0BBV
     exists_singularPointBlowupChain_isNormal_isRegular A hdim hres
 
@@ -161,12 +163,13 @@ theorem exists_isResolution_of_isAdicComplete_of_gorensteinChain
     (h0BBV : ∀ (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A],
       IsNagataRing A → ringKrullDim A = 2 → DefinesRationalSingularity A →
       (∃ K : DerivedCategory (ModuleCat.{u} A), Dualizing.IsDualizingComplex K) →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-        SingularPointBlowupChain IsNormal (Spec (.of A)) Y f ∧ IsGorenstein Y)
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+        SingularPointBlowupChain IsNormal (AlgebraicGeometry.Spec (.of A)) Y f ∧ IsGorenstein Y)
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     [IsAdicComplete (maximalIdeal A) A] [IsNormalDomain A] (hdim : ringKrullDim A = 2) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), IsResolution f :=
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsResolution f :=
   exists_isResolution_of_isAdicComplete_of_rationalPass h0BBV
     exists_singularPointBlowupChain_isNormal_isRegular A hdim
 
 end AlgebraicGeometry
+end Stacks

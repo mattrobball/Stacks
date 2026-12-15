@@ -31,7 +31,7 @@ All names below are in the namespace `Stacks.EtaleCohomology`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u r
 
@@ -57,7 +57,7 @@ theorem isZero_etaleModulesUniv_of_isEmpty (Λ : Type r) [Ring Λ] (U : Scheme.{
 
 /-- **`Hⁱ_c(X_k̄, -)` vanishes on a zero sheaf.** -/
 theorem isZero_compactSupportSheafCohomology_obj (Λ : Type) [Ring Λ] {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (kbar : Type u) [Field kbar] [Algebra k kbar] (i : ℤ) {G : EtaleModules.{u, 0} Λ X}
     (hG : IsZero G) : IsZero ((compactSupportSheafCohomology Λ f j kbar i).obj G) := by
   have hC : IsZero ((HomologicalComplex.single (EtaleModules.{u, 0} Λ X)
@@ -75,21 +75,21 @@ private theorem isZero_rationalLim_of_forall_isZero {ℓ : ℕ} [Fact ℓ.Prime]
   (ModuleCat.extendScalars.{0, 0, u + 1} (algebraMap ℤ_[ℓ] ℚ_[ℓ])).map_isZero
     ((IsZero.iff_id_eq_zero _).2 (limit.hom_ext fun n => (h n).eq_of_tgt _ _))
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  {X : B.Scheme} [IsNoetherian X.obj]
+  {X : B.Scheme} [AlgebraicGeometry.IsNoetherian X.obj]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
 
 omit [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] in
@@ -132,7 +132,7 @@ roots, read along `ι`, of the characteristic polynomial of the geometric Froben
 `Hⁱ_c(Z_k̄, F|_Z ⊗ ℚ_ℓ)` have absolute values `q' ^ (w / 2)` with `w ≤ b`, so do those on
 `Hⁱ_c(X_k̄, F ⊗ ℚ_ℓ)`: in the excision sequence for `X = ∅ ⊔ Z` the open part vanishes. -/
 theorem isCharpolyNormMixedOfWeightLE_rationalGeometricCompactlySupportedFrobenius_of_surjective
-    (F : LAdicSheaf.{u, u + 1} B X ℓ) (i : ℤ) {Z : B.Scheme} [IsNoetherian Z.obj] (iZ : Z ⟶ X)
+    (F : LAdicSheaf.{u, u + 1} B X ℓ) (i : ℤ) {Z : B.Scheme} [AlgebraicGeometry.IsNoetherian Z.obj] (iZ : Z ⟶ X)
     [IsClosedImmersion (B.inclusion.map iZ)]
     (hsurj : Function.Surjective (B.inclusion.map iZ).base)
     [hX : FiniteDimensional ℚ_[ℓ]
@@ -216,8 +216,8 @@ bounded by those of `Hⁱ_c(Z_k̄, F|_Z)`, are `≤ w + i`. -/
 theorem isCharpolyNormMixedOfWeightLE_rationalGeometricCompactlySupportedFrobenius_of_isFinite
     [IsAlgClosed kbar] [CharP kbar p] [IsFinite f] (F : LAdicSheaf.{u, u + 1} B X ℓ)
     (ι : ℚ_[ℓ] →+* ℂ) (w : ℤ) (hF : LAdicSheaf.IsPointwiseMixedOfWeightLE B X ℓ f F (p ^ q) ι w)
-    (i : ℤ) {Z : B.Scheme} [IsNoetherian Z.obj] (iZ : Z ⟶ X)
-    [IsClosedImmersion (B.inclusion.map iZ)] [IsReduced Z.obj]
+    (i : ℤ) {Z : B.Scheme} [AlgebraicGeometry.IsNoetherian Z.obj] (iZ : Z ⟶ X)
+    [IsClosedImmersion (B.inclusion.map iZ)] [AlgebraicGeometry.IsReduced Z.obj]
     (hsurj : Function.Surjective (B.inclusion.map iZ).base)
     [FiniteDimensional ℚ_[ℓ]
       (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f j kbar F i)]
@@ -229,7 +229,7 @@ theorem isCharpolyNormMixedOfWeightLE_rationalGeometricCompactlySupportedFrobeni
         i).hom := by
   have : PerfectField k := PerfectField.ofFinite
   have : IsFinite (B.inclusion.map iZ ≫ f) := inferInstance
-  have : IsReduced (B.inclusion.obj Z) := ‹IsReduced Z.obj›
+  have : AlgebraicGeometry.IsReduced (B.inclusion.obj Z) := ‹AlgebraicGeometry.IsReduced Z.obj›
   have : Etale (B.inclusion.map iZ ≫ f) :=
     Stacks.AlgebraicGeometry.ProperSectionsGeom.etale_of_isFinite_of_isReduced (k := k) _
   have hg : ∀ y : closedPoints Z.obj, (B.inclusion.map iZ).base y.val ∈ closedPoints X.obj :=

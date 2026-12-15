@@ -96,15 +96,17 @@ categories fibred in groupoids over the site to a quasi-inverse strictly over it
 * [Stacks Project, Tag 0DUD](https://stacks.math.columbia.edu/tag/0DUD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section GeometricFibres
 
@@ -115,8 +117,8 @@ algebraic stacks over `S` on the groupoids of objects over a site object: the fu
 the fibres of the two structure functors. -/
 abbrev geometricFibreFunctor (f : 𝒳 ⟶ 𝒴) (V : BigFppfOver B S hS) :
     𝒳.val.val.p.Fiber V ⥤ 𝒴.val.val.p.Fiber V :=
-  Functor.fiberMap 𝒳.val.val.p 𝒴.val.val.p (CatFiberedInGroupoids.homFunctor f.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p f.hom) V
+  CategoryTheory.Functor.fiberMap 𝒳.val.val.p 𝒴.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) V
 
 /-- **The hypothesis on geometric points gives condition (3) of Stacks 0CPN.** Let `f : 𝒳 ⟶ 𝒴`
 be a 1-morphism of algebraic stacks over `S` whose functor on the groupoid of objects over the
@@ -129,16 +131,16 @@ fibre `𝒳_V`, so this is fullness of `AlgebraicGeometry.Stack.geometricFibreFu
 through the definition of the fibre category. -/
 theorem exists_isHomLift_map_eq_of_fiberMap_full (f : 𝒳 ⟶ 𝒴)
     (hfull : ∀ (k : Type u) [Field k] [IsAlgClosed k] (V : BigFppfOver B S hS),
-      ((BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k)) →
+      ((BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k)) →
         (geometricFibreFunctor B S hS f V).Full)
     (k : Type u) [Field k] [IsAlgClosed k] (V : BigFppfOver B S hS)
-    (hV : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k))
+    (hV : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k))
     (x₁ x₂ : 𝒳.val.val.obj) (h₁ : 𝒳.val.val.p.obj x₁ = V) (h₂ : 𝒳.val.val.p.obj x₂ = V)
-    (β : (CatFiberedInGroupoids.homFunctor f.hom).obj x₁ ⟶
-      (CatFiberedInGroupoids.homFunctor f.hom).obj x₂)
+    (β : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj x₁ ⟶
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj x₂)
     (hβ : 𝒴.val.val.p.IsHomLift (𝟙 V) β) :
     ∃ α : x₁ ⟶ x₂, 𝒳.val.val.p.IsHomLift (𝟙 V) α ∧
-      (CatFiberedInGroupoids.homFunctor f.hom).map α = β := by
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map α = β := by
   have hF : (geometricFibreFunctor B S hS f V).Full := hfull k V hV
   let a₁ : 𝒳.val.val.p.Fiber V := ⟨x₁, h₁⟩
   let a₂ : 𝒳.val.val.p.Fiber V := ⟨x₂, h₂⟩
@@ -159,7 +161,7 @@ refinement of the two field-valued points. -/
 @[ega "I 6.3.10" "Sufficiency"]
 theorem isSurjective_of_fiberMap_essSurj (f : 𝒳 ⟶ 𝒴)
     (hessSurj : ∀ (k : Type u) [Field k] [IsAlgClosed k] (V : BigFppfOver B S hS),
-      ((BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k)) →
+      ((BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k)) →
         (geometricFibreFunctor B S hS f V).EssSurj) :
     IsSurjective B S hS f := by
   intro y
@@ -226,7 +228,7 @@ isomorphic to `y`. -/
 theorem isEquivalence_of_isEtale_of_universallyInjective_of_isSurjective (f : 𝒳 ⟶ 𝒴)
     (hrep : IsRepresentableByAlgebraicSpaces B S hS f.hom.hom) (he : IsEtale B S hS f)
     (hui : UniversallyInjective B S hS f) (hsurj : IsSurjective B S hS f) :
-    (CatFiberedInGroupoids.homFunctor f.hom).IsEquivalence := by
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).IsEquivalence := by
   have het := (isRelativelyEtale_of_isEtale B S hS f hrep he).2
   have hui' := (representable_universallyInjective_iff B S hS f hrep).2 hui
   have hsu' : HasRelativeProperty.{u, u, u + 1, u} B S hS (Space.surjectiveMorphismProperty B S hS)
@@ -238,9 +240,9 @@ theorem isEquivalence_of_isEtale_of_universallyInjective_of_isSurjective (f : �
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
-          (CatFiberedInGroupoids.homFunctor f.hom))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       IsIso (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)).hom :=
     fun U y hy F hF hrepr =>
@@ -251,7 +253,7 @@ theorem isEquivalence_of_isEtale_of_universallyInjective_of_isSurjective (f : �
         (het U y hy F hF hrepr) (hui' U y hy F hF hrepr) (hsu' U y hy F hF hrepr)
   obtain ⟨hfull, hfaith⟩ := full_and_faithful_homFunctor_of_mono_representingMaps B S hS f.hom
     hrep fun U y hy F hF hrepr => have := hiso U y hy F hF hrepr; IsIso.mono_of_iso _
-  have hess : (CatFiberedInGroupoids.homFunctor f.hom).EssSurj := by
+  have hess : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).EssSurj := by
     refine ⟨fun y₀ => ?_⟩
     let U : BigFppfOver B S hS := 𝒴.val.val.p.obj y₀
     let yf : 𝒴.val.val.p.Fiber U := ⟨y₀, rfl⟩
@@ -261,7 +263,7 @@ theorem isEquivalence_of_isEtale_of_universallyInjective_of_isSurjective (f : �
     obtain ⟨s⟩ := nonempty_section_of_isIso_algebraicSpaceMap B S hS U G hG
       (hiso U _ hyv G hG ⟨e⟩) a
     obtain ⟨x, i, -⟩ := exists_vertical_iso_of_section_baseChange B S hS f U _ G e a s
-    let L := Functor.TwoYoneda.chosenLift 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids U yf
+    let L := CategoryTheory.Functor.TwoYoneda.chosenLift 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids U yf
       ((Over.iteratedSliceBackward U).obj a)
     have : 𝒴.val.val.p.IsStronglyCartesian ((Over.iteratedSliceBackward U).obj a).hom L.φ :=
       L.isStronglyCartesian
@@ -297,9 +299,9 @@ theorem isEquivalence_of_isEtale_of_inducesIsomorphismAt (f : 𝒳 ⟶ 𝒴)
     (he : IsEtale B S hS f)
     (hauto : ∀ x : AlgebraicStacks.points B S hS 𝒳, InducesIsomorphismAt B S hS f x)
     (hfibre : ∀ (k : Type u) [Field k] [IsAlgClosed k] (V : BigFppfOver B S hS),
-      ((BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k)) →
+      ((BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k)) →
         (geometricFibreFunctor B S hS f V).IsEquivalence) :
-    (CatFiberedInGroupoids.homFunctor f.hom).IsEquivalence := by
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).IsEquivalence := by
   have hΔ : IsSurjective B S hS (AlgebraicStacks.relativeDiagonal B S hS f) :=
     isSurjective_relativeDiagonal_of_liftsTwoArrowsAtGeometricPoints B S hS f
       fun k _ _ V hV =>
@@ -322,3 +324,4 @@ end Main
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

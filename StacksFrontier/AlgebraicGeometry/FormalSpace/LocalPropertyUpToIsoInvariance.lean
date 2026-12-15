@@ -48,11 +48,13 @@ property at an arbitrary class.
 * [Stacks Project, Tag 0ANI](https://stacks.math.columbia.edu/tag/0ANI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 variable (C : ∀ (R : Type u) [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
     [IsLinearTopology R R], Prop)
@@ -172,6 +174,7 @@ theorem PropertyIsLocalUpToIso.propertyIsInvariantUnderTargetIsoOn
 end TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 variable (P : ∀ {R₁ R₂ : Type u} [CommRing R₁] [TopologicalSpace R₁] [IsTopologicalRing R₁]
     [CommRing R₂] [TopologicalSpace R₂] [IsTopologicalRing R₂], (R₁ →+* R₂) → Prop)
@@ -219,3 +222,4 @@ theorem propertyIsInvariantUnderTargetIsoOn_of_propertyIsLocalNoetherianUpToIso
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

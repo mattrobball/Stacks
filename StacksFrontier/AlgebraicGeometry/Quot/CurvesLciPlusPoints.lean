@@ -38,13 +38,15 @@ curves (Stacks 0D5A).
 * [Stacks Project, Tag 0D5A](https://stacks.math.columbia.edu/tag/0D5A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
   (h : Stack.IsAlgebraicStack.{u, w} B integerBase hZ (curvesFiberedCategory B hZ).val)
@@ -61,8 +63,8 @@ theorem exists_fieldValuedPoint_hom_curveFamilyOfScheme_of_mem_lciPlus_of_equiva
     (x : Stack.AlgebraicStacks.points B integerBase hZ 𝒳)
     (hx : x ∈ (curvesOpenSubstackOfIsOpenCurvesLocus B hZ (isOpenCurvesLocus_lciPlus B hZ) 𝒳 E
       hE).val.pointSet B integerBase hZ) :
-    ∃ (k : Type u) (_ : Field k) (hk : B.Contains (Spec (.of k))) (X : Over (Spec (.of k)))
-      (_ : IsProper X.hom) (hdim : topologicalKrullDim X.left ≤ 1),
+    ∃ (k : Type u) (_ : Field k) (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (X : Over (AlgebraicGeometry.Spec (.of k)))
+      (_ : AlgebraicGeometry.IsProper X.hom) (hdim : topologicalKrullDim X.left ≤ 1),
       IsLocalCompleteIntersectionMorphism X.hom ∧ (X.hom.smoothLocus : Set X.left)ᶜ.Finite ∧
       ∃ q : Stack.FieldValuedPoint B integerBase hZ 𝒳.val.val,
         Stack.pointClass B integerBase hZ _ 𝒳.val.property q = x ∧
@@ -70,7 +72,7 @@ theorem exists_fieldValuedPoint_hom_curveFamilyOfScheme_of_mem_lciPlus_of_equiva
   obtain ⟨p, hp, rfl⟩ := (Stack.OpenSubstack.mem_pointSet_iff B integerBase hZ _ x).1 hx
   have hK := Stack.contains_spectrum_fieldValuedPoint B integerBase hZ p
   have hspec : Stack.spectrumSiteObject B integerBase hZ p = integerSiteObject B hZ hK :=
-    congrArg Over.mk (ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _))
+    congrArg Over.mk (ObjectProperty.hom_ext _ (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _))
   -- the family `F₀` of the object of `p`, over the base of `p`
   let F₀ : CurveFamily B hZ := E.inverse.obj p.obj
   let β : integerSiteObject B hZ hK ⟶ F₀.base :=
@@ -108,8 +110,8 @@ theorem exists_fieldValuedPoint_hom_curveFamilyOfScheme_of_mem_lciPlus
     (x : Stack.AlgebraicStacks.points B integerBase hZ (curvesAlgebraicStack B hZ h))
     (hx : x ∈ (curvesSmallOpenSubstack B hZ h (isOpenCurvesLocus_lciPlus B hZ)).pointSet
       B integerBase hZ) :
-    ∃ (k : Type u) (_ : Field k) (hk : B.Contains (Spec (.of k))) (X : Over (Spec (.of k)))
-      (_ : IsProper X.hom) (hdim : topologicalKrullDim X.left ≤ 1),
+    ∃ (k : Type u) (_ : Field k) (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (X : Over (AlgebraicGeometry.Spec (.of k)))
+      (_ : AlgebraicGeometry.IsProper X.hom) (hdim : topologicalKrullDim X.left ≤ 1),
       IsLocalCompleteIntersectionMorphism X.hom ∧ (X.hom.smoothLocus : Set X.left)ᶜ.Finite ∧
       ∃ q : Stack.FieldValuedPoint B integerBase hZ (curvesAlgebraicStack B hZ h).val.val,
         Stack.pointClass B integerBase hZ _ (curvesAlgebraicStack B hZ h).val.property q = x ∧
@@ -121,3 +123,4 @@ theorem exists_fieldValuedPoint_hom_curveFamilyOfScheme_of_mem_lciPlus
 end AlgebraicGeometry
 
 end
+end Stacks

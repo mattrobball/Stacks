@@ -34,18 +34,20 @@ atlas.
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space.C1359Bridge
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf (ringedSpaceHom)
 
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T T' : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T T' : BigFppfOver B S hS}
   (τ : T' ⟶ T)
 
 /-- `AlgebraicGeometry.Space.C1359Bridge.homEquiv_comp_unit_val_app_etaleChart_eq_zero_iff` with
@@ -77,7 +79,7 @@ pullback along the morphism of schemes of the Zariski reading of `N`, identified
 reading of `τ^*N` through the base identifications and the comparison of Stacks 03LU. -/
 def pullbackReadingHom
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     (Stacks.RingedSpace.pullbackFunctor
         (ringedSpaceHom ((BigFppfOver.toScheme B S hS).map τ))).obj
         ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS T)).obj N) ⟶
@@ -86,11 +88,11 @@ def pullbackReadingHom
   (Stacks.RingedSpace.pullbackFunctor
       (ringedSpaceHom ((BigFppfOver.toScheme B S hS).map τ))).map
       ((zariskiReadingIso T).app N).inv ≫
-    ((_root_.AlgebraicGeometry.SmallEtale.restrictModulePullbackObjIso
+    ((AlgebraicGeometry.SmallEtale.restrictModulePullbackObjIso
         (associatedBigEtaleSite B) τ.left
         ((representedSmallEtaleModuleEquivalence B S hS T).inverse.obj N)
         (isQuasicoherentOnSite_representedSmallEtaleInverse B S hS T N hN)).hom ≫
-      (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).map
         ((representedModulePullbackIso B S hS τ
           (relativelyRepresentable_yoneda_map B S hS τ)).inv.app N) ≫
@@ -103,7 +105,7 @@ by the adjoint of `v : τ^*N ⟶ H` exactly when the reading of `v` kills the pu
 the morphism of schemes, read through `pullbackReadingHom`. -/
 theorem homEquiv_val_app_selfOpens_eq_zero_iff_pullbackSection
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     {H : Modules.{u, u} B S hS (yoneda.obj T') (isAlgebraicSpace_yoneda B S hS T')}
     (v : (modulePullback B S hS (representedSpaceMap B S hS τ)).obj N ⟶ H)
     (W : ((BigFppfOver.toScheme B S hS).obj T).Opens)
@@ -126,7 +128,7 @@ theorem homEquiv_val_app_selfOpens_eq_zero_iff_pullbackSection
 with the pulled-back section taken over any open `V` equal to `τ⁻¹(W)`. -/
 theorem homEquiv_val_app_selfOpens_eq_zero_iff_pullbackSection'
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     {H : Modules.{u, u} B S hS (yoneda.obj T') (isAlgebraicSpace_yoneda B S hS T')}
     (v : (modulePullback B S hS (representedSpaceMap B S hS τ)).obj N ⟶ H)
     (W : ((BigFppfOver.toScheme B S hS).obj T).Opens)
@@ -156,7 +158,7 @@ theorem sheafOfModules_iso_comp4_val_app_eq_zero_iff {C : Type*} [Category C]
 /-- The reading of the inverse image kills a section exactly when the section is zero. -/
 theorem pullbackReadingHom_val_app_eq_zero_iff
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite) (V : ((BigFppfOver.toScheme B S hS).obj T').Opens)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (V : ((BigFppfOver.toScheme B S hS).obj T').Opens)
     (y : ((Stacks.RingedSpace.pullbackFunctor
         (ringedSpaceHom ((BigFppfOver.toScheme B S hS).map τ))).obj
         ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS T)).obj N)).val.obj
@@ -166,11 +168,11 @@ theorem pullbackReadingHom_val_app_eq_zero_iff
     ((Stacks.RingedSpace.pullbackFunctor
       (ringedSpaceHom ((BigFppfOver.toScheme B S hS).map τ))).mapIso
       ((zariskiReadingIso T).app N).symm)
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModulePullbackObjIso
+    (AlgebraicGeometry.SmallEtale.restrictModulePullbackObjIso
         (associatedBigEtaleSite B) τ.left
         ((representedSmallEtaleModuleEquivalence B S hS T).inverse.obj N)
         (isQuasicoherentOnSite_representedSmallEtaleInverse B S hS T N hN))
-    ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    ((AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).mapIso
         ((representedModulePullbackIso B S hS τ
           (relativelyRepresentable_yoneda_map B S hS τ)).app N).symm)
@@ -188,7 +190,7 @@ over the self-open of `W` exactly when the pullback of `x` along the morphism of
 over any open `V` equal to `τ⁻¹(W)`. -/
 theorem unit_val_app_selfOpens_eq_zero_iff_pullbackSection
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (W : ((BigFppfOver.toScheme B S hS).obj T).Opens)
     (V : ((BigFppfOver.toScheme B S hS).obj T').Opens)
     (hV : V = (BigFppfOver.toScheme B S hS).map τ ⁻¹ᵁ W)
@@ -228,7 +230,7 @@ inverse image and the reading of `τ^*(M₁^a) ≅ (τ^*M₁)^a ⟶ M₂^a ⟶ j
 the base identification of `M₂` and the reading of the unit of `j`. -/
 theorem pullback_map_comp_pullbackReadingHom_comp
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (M₂ : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj T').ringCatSheaf).FullSubcategory)
     (Ψ : quasicoherentPullbackObj B S hS τ (zariskiReadingQcoh T N hN) ⟶ M₂) :
@@ -283,7 +285,7 @@ applied to the pullback of the image of `x` in `M₁^a` is the reading of `Ψ` f
 `j`, applied to the pullback of `x`. -/
 theorem pullbackReadingHom_comp_val_app_pullbackSection
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (M₂ : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj T').ringCatSheaf).FullSubcategory)
     (Ψ : quasicoherentPullbackObj B S hS τ (zariskiReadingQcoh T N hN) ⟶ M₂)
@@ -340,7 +342,7 @@ theorem pullbackReadingHom_comp_val_app_pullbackSection
 an equivalence of vanishing statements. -/
 theorem pullbackReadingHom_comp_val_app_pullbackSection_eq_zero_iff
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (M₂ : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj T').ringCatSheaf).FullSubcategory)
     (Ψ : quasicoherentPullbackObj B S hS τ (zariskiReadingQcoh T N hN) ⟶ M₂)
@@ -417,7 +419,7 @@ theorem unit_reading_val_app_eq_zero_iff_pullbackSection
       (zariskiReadingIso T').hom.app
         ((representedQuasicoherentSchemeEquivalence B S hS T').functor.obj M₂).obj)
     V V'' hV' z))).symm.trans
-    (sheafOfModules_iso_hom_val_app_eq_zero_iff ((Scheme.Modules.pullback
+    (sheafOfModules_iso_hom_val_app_eq_zero_iff ((AlgebraicGeometry.Scheme.Modules.pullback
       ((BigFppfOver.toScheme B S hS).map j)).mapIso
       ((representedZariskiModuleQuasicoherentSchemeIso B S hS T' M₂).symm ≪≫
         (zariskiReadingIso T').app
@@ -459,7 +461,7 @@ variable {X : AlgebraicSpaces B S hS} {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
   (d : RelativeProjPoints B S hS π) {U₀ : BigFppfOver B S hS} (u₀ : yoneda.obj U₀ ⟶ X.obj)
   (hP : IsAlgebraicSpace B S hS P)
   (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS X))
-  (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite)
+  (hA : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (A.piece n)))
 
 
 /-- The paste behind
@@ -826,7 +828,7 @@ variable {X : AlgebraicSpaces B S hS} {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
   (d : RelativeProjPoints B S hS π) (Px : Presentation B S hS X.obj X.property)
   (hP : IsAlgebraicSpace B S hS P)
   (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS X))
-  (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite)
+  (hA : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (A.piece n)))
 
 /-- The cartesian square `c ≫ π = π_U ≫ u` of the atlas of `P` over the atlas of `X`, as a
 square of algebraic spaces. -/
@@ -942,3 +944,4 @@ end Situation
 end AlgebraicGeometry.Space.C1359Bridge
 
 end
+end Stacks

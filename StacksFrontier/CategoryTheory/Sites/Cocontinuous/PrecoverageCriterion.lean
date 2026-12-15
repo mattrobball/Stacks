@@ -29,9 +29,11 @@ precoverage.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -96,9 +98,10 @@ public theorem isCocontinuous_over (u : C ⥤ Over X₀) (J : GrothendieckTopolo
     u.IsCocontinuous J (K.over X₀) where
   cover_lift {T} {R} hR := by
     rw [functorPullback_eq_functorPullback_overEquiv u R]
-    exact IsCocontinuous.cover_lift (G := u ⋙ Over.forget X₀) (J := J) (K := K)
+    exact Functor.IsCocontinuous.cover_lift (G := u ⋙ Over.forget X₀) (J := J) (K := K)
       ((K.mem_over_iff R).1 hR)
 
 end Slice
 
 end CategoryTheory.Functor
+end Stacks

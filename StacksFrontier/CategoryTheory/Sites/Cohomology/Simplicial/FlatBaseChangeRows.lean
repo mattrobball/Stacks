@@ -47,7 +47,7 @@ complexes (`CochainComplex.DerivedTensor.KFlatDerived.quasiIso_extendScalars_map
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology
-open StacksDraft.TotalComplexQuasiIso
+open _root_.Stacks.StacksDraft.TotalComplexQuasiIso
 
 universe u
 
@@ -55,7 +55,7 @@ namespace CategoryTheory.Functor
 
 /-- Naturally isomorphic functors preserving zero morphisms induce isomorphic functors on
 homological complexes. -/
-def mapHomologicalComplexIso {V W : Type*} [Category* V] [Category* W] [Preadditive V]
+def _root_.Stacks.CategoryTheory.Functor.mapHomologicalComplexIso {V W : Type*} [Category* V] [Category* W] [Preadditive V]
     [Preadditive W] {ι : Type*} (c : ComplexShape ι) {F G : V ⥤ W} [F.PreservesZeroMorphisms]
     [G.PreservesZeroMorphisms] (e : F ≅ G) :
     F.mapHomologicalComplex c ≅ G.mapHomologicalComplex c :=
@@ -84,7 +84,7 @@ def baseChangedMooreCochainCompEvalIso (n : ℕ) :
           forget₂ (ModuleCat.{u} ↥(O'.obj (op (SimplexCategory.mk n)))) AddCommGrpCat.{u} :=
   Functor.isoWhiskerLeft (changeOfRings φ ⋙
       PresheafOfModules.toPresheaf (ringPresheaf O'))
-    (alternatingFaceMapCochainComplexCompEvalIso AddCommGrpCat.{u} n)
+    (AlgebraicTopology.alternatingFaceMapCochainComplexCompEvalIso AddCommGrpCat.{u} n)
 
 /-- **The flat base-change step in one simplicial degree.** A quasi-isomorphism of complexes of
 simplicial modules, both bounded above by `0` and both sectionwise flat in the degree `⦋n⦌`,
@@ -144,7 +144,7 @@ lemma flat_obj_of_isStdCover {N : SMod O} (hN : IsStdCover N) (n : SimplexCatego
         (Functor.map_isZero (PresheafOfModules.evaluation (ringPresheaf O) n) hz)
     infer_instance
   · have : Module.Flat ↥((ringPresheaf O).obj n)
-        ↥((PresheafOfModules.evaluation (ringPresheaf O) n).obj N'.stdCover') :=
+        ↥((PresheafOfModules.evaluation (ringPresheaf O) n).obj (PresheafOfModules.stdCover' N')) :=
       flat_stdCover_obj N' n
     exact Module.Flat.of_linearEquiv
       ((PresheafOfModules.evaluation (ringPresheaf O) n).mapIso e).toLinearEquiv
@@ -218,7 +218,7 @@ theorem quasiIso_total_map_baseChangedMooreBicomplex
             forget₂ (ModuleCat.{u} ↥(O'.obj (op (SimplexCategory.mk n))))
               AddCommGrpCat.{u}).mapHomologicalComplex (ComplexShape.up ℤ)).map f) :=
       quasiIso_eval_extendScalars_map φ n f (fun p => hK p _) (fun p => hL p _)
-    have hE := Functor.mapHomologicalComplexIso (ComplexShape.up ℤ)
+    have hE := CategoryTheory.Functor.mapHomologicalComplexIso (ComplexShape.up ℤ)
       (baseChangedMooreCochainCompEvalIso φ n)
     have : QuasiIso ((((changeOfRings φ ⋙
         mooreCochain O') ⋙
@@ -250,7 +250,7 @@ simplicial commutative ring and `φ : O ⟶ O'` a homomorphism such that the bas
 is a quasi-isomorphism. -/
 theorem quasiIso_mooreCochainBaseChange_app (M : SMod O)
     (hM : ∀ n, Module.Flat ↥((ringPresheaf O).obj n) ↥(M.obj n))
-    (hφ : QuasiIso ((alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map (unitMap' φ))) :
+    (hφ : QuasiIso ((AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map (unitMap' φ))) :
     QuasiIso ((mooreCochainBaseChange' φ).app M) := by
   obtain ⟨L, π, hq, hP, hLE⟩ := exists_isStdCover_resolution M
   exact quasiIso_mooreCochainBaseChange_app_of_quasiIso_total_row φ M L hP π hφ

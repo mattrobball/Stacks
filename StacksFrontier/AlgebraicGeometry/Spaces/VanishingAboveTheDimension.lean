@@ -202,10 +202,11 @@ as `AlgebraicGeometry.Space.smallEtaleCohomology` and
 * [Stacks Project, Tag 0A4R](https://stacks.math.columbia.edu/tag/0A4R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -222,7 +223,7 @@ cohomology in every degree above its Krull dimension.
 
 The statement is read over the terminal open `⊤`, which is the shape Stacks 03P2 compares with
 étale cohomology. -/
-theorem subsingleton_zariskiCohomology_of_topologicalKrullDim_le (X : Scheme.{u})
+theorem subsingleton_zariskiCohomology_of_topologicalKrullDim_le (X : AlgebraicGeometry.Scheme.{u})
     [CompactSpace X] [QuasiSeparatedSpace X]
     (G : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) (d q : ℕ)
     (hdim : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) (hq : d < q) :
@@ -259,7 +260,7 @@ abelian sheaf `ℤ/2` on `X_étale` has `H^q(X_étale, ℤ/2) = ℤ/2` for every
 dimension at most d and a quasi-coherent module F, the small étale cohomology of the associated \
 abelian sheaf Fᵃ vanishes above degree d"]
 theorem subsingleton_smallEtaleCohomology_quasicoherent_of_topologicalKrullDim_le
-    (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X] (F : X.Modules)
+    (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X] (F : X.Modules)
     [F.IsQuasicoherent] (d q : ℕ) (hdim : topologicalKrullDim X ≤ (d : WithBot ℕ∞))
     (hq : d < q) :
     Subsingleton (Sheaf.H' (smallEtaleAssociatedSheaf X F) q ((opensToEtale X).obj ⊤)) := by
@@ -275,7 +276,7 @@ attribute [local instance 2000] CategoryTheory.IsGrothendieckAbelian.hasExt in
 `AlgebraicGeometry.subsingleton_smallEtaleCohomology_quasicoherent_of_topologicalKrullDim_le`
 read as the cohomology group being a zero object. -/
 theorem isZero_smallEtaleCohomology_quasicoherent_of_topologicalKrullDim_le
-    (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X] (F : X.Modules)
+    (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X] (F : X.Modules)
     [F.IsQuasicoherent] (d q : ℕ) (hdim : topologicalKrullDim X ≤ (d : WithBot ℕ∞))
     (hq : d < q) :
     IsZero (Sheaf.H' (smallEtaleAssociatedSheaf X F) q ((opensToEtale X).obj ⊤)) :=
@@ -295,13 +296,13 @@ the Krull dimension of the ring, `PrimeSpectrum.topologicalKrullDim_eq_ringKrull
 of rings this speaks about is not confined to the zero-dimensional ones: `ℤ` has dimension one,
 `k[x, y]` dimension two, and so on. -/
 theorem subsingleton_smallEtaleCohomology_quasicoherent_spec_of_krullDimLE (R : Type u)
-    [CommRing R] (d : ℕ) [Ring.KrullDimLE d R] (F : (Spec (.of R)).Modules)
+    [CommRing R] (d : ℕ) [Ring.KrullDimLE d R] (F : (AlgebraicGeometry.Spec (.of R)).Modules)
     [F.IsQuasicoherent] (q : ℕ) (hq : d < q) :
-    Subsingleton (Sheaf.H' (smallEtaleAssociatedSheaf (Spec (.of R)) F) q
-      ((opensToEtale (Spec (.of R))).obj ⊤)) :=
-  subsingleton_smallEtaleCohomology_quasicoherent_of_topologicalKrullDim_le (Spec (.of R)) F d q
+    Subsingleton (Sheaf.H' (smallEtaleAssociatedSheaf (AlgebraicGeometry.Spec (.of R)) F) q
+      ((opensToEtale (AlgebraicGeometry.Spec (.of R))).obj ⊤)) :=
+  subsingleton_smallEtaleCohomology_quasicoherent_of_topologicalKrullDim_le (AlgebraicGeometry.Spec (.of R)) F d q
     (by
-      rw [show topologicalKrullDim (Spec (.of R)) = ringKrullDim R from
+      rw [show topologicalKrullDim (AlgebraicGeometry.Spec (.of R)) = ringKrullDim R from
         PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim R]
       exact_mod_cast Ring.krullDimLE_iff.mp ‹_›)
     hq
@@ -329,7 +330,7 @@ that comparison is what
 uses; no such comparison exists for an algebraic space, which has no Zariski site.  Note also
 that no quasi-coherence hypothesis appears, and none is needed, because the conclusion is about
 `|X|` rather than `X_étale`: it is on the étale site that the abelian-sheaf reading fails. -/
-theorem subsingleton_sheafH_points_of_dimension_le (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem subsingleton_sheafH_points_of_dimension_le (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hX : IsAlgebraicSpace B S hS X) (hqc : IsQuasiCompactSpace B S hS X)
     (hqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X)
@@ -351,3 +352,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

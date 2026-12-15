@@ -26,6 +26,7 @@ point.
 * [Stacks Project, Tag 01RO](https://stacks.math.columbia.edu/tag/01RO)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -33,11 +34,12 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A surjective morphism of irreducible schemes carries the generic point of its source to the
 generic point of its target. -/
-theorem genericPoint_eq_of_surjective {X Y : Scheme.{u}} [IrreducibleSpace X]
-    [IrreducibleSpace Y] (f : X ⟶ Y) [Surjective f] :
+theorem genericPoint_eq_of_surjective {X Y : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X]
+    [IrreducibleSpace Y] (f : X ⟶ Y) [AlgebraicGeometry.Surjective f] :
     f (genericPoint X) = genericPoint Y := by
   refine IsGenericPoint.eq ?_ (genericPoint_spec Y)
   simpa only [Set.image_univ, f.surjective.range_eq, closure_univ] using
@@ -45,8 +47,8 @@ theorem genericPoint_eq_of_surjective {X Y : Scheme.{u}} [IrreducibleSpace X]
 
 /-- A surjective morphism of irreducible schemes inducing an isomorphism on the local ring at the
 generic point is birational. -/
-theorem isBirational_of_isIso_stalkMap_genericPoint {X Y : Scheme.{u}} [IrreducibleSpace X]
-    [IrreducibleSpace Y] (f : X ⟶ Y) [Surjective f]
+theorem isBirational_of_isIso_stalkMap_genericPoint {X Y : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X]
+    [IrreducibleSpace Y] (f : X ⟶ Y) [AlgebraicGeometry.Surjective f]
     [IsIso (f.stalkMap (genericPoint X))] : IsBirational f := by
   simp only [isBirational_iff, genericPoints_eq_singleton, Set.bijOn_singleton,
     Set.mem_singleton_iff, forall_eq]
@@ -55,3 +57,4 @@ theorem isBirational_of_isIso_stalkMap_genericPoint {X Y : Scheme.{u}} [Irreduci
 end AlgebraicGeometry
 
 end
+end Stacks

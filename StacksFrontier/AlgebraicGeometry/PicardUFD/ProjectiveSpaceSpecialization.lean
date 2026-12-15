@@ -52,21 +52,21 @@ open Stacks.SheafOfModules
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 /-- The twisting classes `d ↦ [𝒪(d)]` of the integral model `ℙᵐ_ℤ`. -/
-def integralTwistClassHom (m : ℕ) : ℤ →+ (projectiveSpaceAtUniverse.{u} m).picardGroup :=
+def integralTwistClassHom (m : ℕ) : ℤ →+ (AlgebraicGeometry.Scheme.picardGroup (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m)) :=
   twistPicardHom (ULift.{u} ℤ) m
 
 /-- **The twisting classes of `ℙᵐ_S`**: `d ↦ [𝒪(d)]`, where `𝒪(d)` is the pullback of the
 twisting sheaf of the integral model `ℙᵐ_ℤ` along the projection `ℙᵐ_S ⟶ ℙᵐ_ℤ`. -/
 def projectiveTwistClassHom (m : ℕ) (S : Scheme.{u}) :
-    ℤ →+ (projectiveSpaceOver m S).picardGroup :=
-  (pullbackPicardHom (projectiveSpaceOver.toIntegralAtUniverse m S)).comp
+    ℤ →+ (AlgebraicGeometry.Scheme.picardGroup (AlgebraicGeometry.projectiveSpaceOver m S)) :=
+  (pullbackPicardHom (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse m S)).comp
     (integralTwistClassHom m)
 
 /-- The class `τ_S(d)` is the pullback of the integral twisting class `[𝒪(d)]` along the
 projection `ℙᵐ_S ⟶ ℙᵐ_ℤ`. -/
 theorem projectiveTwistClassHom_apply (m : ℕ) (S : Scheme.{u}) (d : ℤ) :
     projectiveTwistClassHom m S d =
-      pullbackPicardHom (projectiveSpaceOver.toIntegralAtUniverse m S)
+      pullbackPicardHom (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse m S)
         (integralTwistClassHom m d) :=
   rfl
 
@@ -74,11 +74,11 @@ theorem projectiveTwistClassHom_apply (m : ℕ) (S : Scheme.{u}) (d : ℤ) :
 carries `[𝒪(d)]` to `[𝒪(d)]`. -/
 theorem pullbackPicardHom_projectiveTwistClassHom (m : ℕ) {S' S : Scheme.{u}} (g : S' ⟶ S)
     (d : ℤ) :
-    pullbackPicardHom (projectiveSpaceOverMap m g) (projectiveTwistClassHom m S d) =
+    pullbackPicardHom (AlgebraicGeometry.projectiveSpaceOverMap m g) (projectiveTwistClassHom m S d) =
       projectiveTwistClassHom m S' d :=
   (pullbackPicardHom_comp_apply _ _ _).symm.trans
     (congrArg (fun φ => pullbackPicardHom φ (integralTwistClassHom m d))
-      (projectiveSpaceOverMap_snd m g))
+      (AlgebraicGeometry.projectiveSpaceOverMap_snd m g))
 
 variable (A : Type u) [CommRing A]
 
@@ -98,7 +98,7 @@ theorem pullbackPicardHom_projModelIso_hom_projectiveTwistClassHom (m : ℕ) (d 
     ?_
   refine (pullbackPicardHom_picardClass _ _ _).trans ((twistPicardHom_apply A m d) ▸ ?_)
   obtain ⟨e⟩ := Stacks.AlgebraicGeometry.TwistChartLocality.hasPolyTwistTransport A m d
-  exact (Scheme.picardClass_eq_iff _ _ _ _ _).mpr ⟨e⟩
+  exact (AlgebraicGeometry.Scheme.picardClass_eq_iff _ _ _ _ _).mpr ⟨e⟩
 
 variable [IsDomain A] [UniqueFactorizationMonoid A]
 
@@ -130,7 +130,7 @@ Picard groups of projective space.** -/
 theorem injective_pullbackPicardHom_projectiveSpaceOverMap_spec (m : ℕ) {A B : CommRingCat.{u}}
     [IsDomain A] [UniqueFactorizationMonoid A] [IsDomain B] [UniqueFactorizationMonoid B]
     (g : Spec B ⟶ Spec A) :
-    Function.Injective (pullbackPicardHom (projectiveSpaceOverMap m g)) := by
+    Function.Injective (pullbackPicardHom (AlgebraicGeometry.projectiveSpaceOverMap m g)) := by
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · have := subsingleton_picardGroup_projectiveSpaceOverRing_zero A
     exact fun x y _ => Subsingleton.elim x y
@@ -152,24 +152,24 @@ open Stacks.SheafOfModules
 
 /-- The fibre of `ℙᵐ_T` over the local scheme at `t`, as a morphism of projective spaces. -/
 abbrev projectiveSpaceStalkMap (m : ℕ) {T : Scheme.{u}} (t : T) :
-    projectiveSpaceOver m (Spec (T.presheaf.stalk t)) ⟶ projectiveSpaceOver m T :=
-  projectiveSpaceOverMap m (T.fromSpecStalk t)
+    AlgebraicGeometry.projectiveSpaceOver m (Spec (T.presheaf.stalk t)) ⟶ AlgebraicGeometry.projectiveSpaceOver m T :=
+  AlgebraicGeometry.projectiveSpaceOverMap m (T.fromSpecStalk t)
 
 /-- Pulling back along `ℙᵐ_g` and then `ℙᵐ_h` is pulling back along `ℙᵐ_{g ≫ h}`. -/
 private theorem pullbackPicardHom_projectiveSpaceOverMap_comp_apply (m : ℕ) {X Y Z : Scheme.{u}}
-    (g : X ⟶ Y) (h : Y ⟶ Z) (x : (projectiveSpaceOver m Z).picardGroup) :
-    pullbackPicardHom (projectiveSpaceOverMap m g)
-        (pullbackPicardHom (projectiveSpaceOverMap m h) x) =
-      pullbackPicardHom (projectiveSpaceOverMap m (g ≫ h)) x := by
-  rw [← pullbackPicardHom_comp_apply, projectiveSpaceOverMap_comp]
+    (g : X ⟶ Y) (h : Y ⟶ Z) (x : (AlgebraicGeometry.Scheme.picardGroup (AlgebraicGeometry.projectiveSpaceOver m Z))) :
+    pullbackPicardHom (AlgebraicGeometry.projectiveSpaceOverMap m g)
+        (pullbackPicardHom (AlgebraicGeometry.projectiveSpaceOverMap m h) x) =
+      pullbackPicardHom (AlgebraicGeometry.projectiveSpaceOverMap m (g ≫ h)) x := by
+  rw [← pullbackPicardHom_comp_apply, AlgebraicGeometry.projectiveSpaceOverMap_comp]
 
 /-- A morphism from the spectrum of a local ring factors through the local scheme at the image of
 its closed point, so its fibre factors through the fibre over that local scheme. -/
 theorem pullbackPicardHom_projectiveSpaceOverMap_eq_comp_stalk (m : ℕ) {T : Scheme.{u}}
     {R : CommRingCat.{u}} [IsLocalRing R] (f : Spec R ⟶ T)
-    (x : (projectiveSpaceOver m T).picardGroup) :
-    pullbackPicardHom (projectiveSpaceOverMap m f) x =
-      pullbackPicardHom (projectiveSpaceOverMap m (Spec.map (Scheme.stalkClosedPointTo f)))
+    (x : (AlgebraicGeometry.Scheme.picardGroup (AlgebraicGeometry.projectiveSpaceOver m T))) :
+    pullbackPicardHom (AlgebraicGeometry.projectiveSpaceOverMap m f) x =
+      pullbackPicardHom (AlgebraicGeometry.projectiveSpaceOverMap m (Spec.map (Scheme.stalkClosedPointTo f)))
         (pullbackPicardHom (projectiveSpaceStalkMap m (f (IsLocalRing.closedPoint R))) x) := by
   rw [projectiveSpaceStalkMap, pullbackPicardHom_projectiveSpaceOverMap_comp_apply,
     Scheme.Spec_stalkClosedPointTo_fromSpecStalk]
@@ -189,9 +189,9 @@ theorem pullbackPicardHom_eq_zero_of_specializes (m : ℕ) {T : Scheme.{u}}
     [IsDomain (T.presheaf.stalk (q (IsLocalRing.closedPoint R')))]
     [UniqueFactorizationMonoid (T.presheaf.stalk (q (IsLocalRing.closedPoint R')))]
     [IsDomain (T.presheaf.stalk η)] [UniqueFactorizationMonoid (T.presheaf.stalk η)]
-    (x : (projectiveSpaceOver m T).picardGroup)
-    (hx : pullbackPicardHom (projectiveSpaceOverMap m p) x = 0) :
-    pullbackPicardHom (projectiveSpaceOverMap m q) x = 0 := by
+    (x : (AlgebraicGeometry.Scheme.picardGroup (AlgebraicGeometry.projectiveSpaceOver m T)))
+    (hx : pullbackPicardHom (AlgebraicGeometry.projectiveSpaceOverMap m p) x = 0) :
+    pullbackPicardHom (AlgebraicGeometry.projectiveSpaceOverMap m q) x = 0 := by
   set tp := p (IsLocalRing.closedPoint R)
   set tq := q (IsLocalRing.closedPoint R')
   -- the class vanishes on the local scheme at `tp`

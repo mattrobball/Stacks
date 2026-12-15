@@ -60,14 +60,16 @@ components, except for the finiteness statements of part (5), which are again Kr
 * [Stacks Project, Tag 0C3B](https://stacks.math.columbia.edu/tag/0C3B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.NormalizationStalkAmbient
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The stalk of the reduction -/
 
@@ -75,15 +77,15 @@ namespace AlgebraicGeometry
 That kernel is the stalk of the nilradical ideal sheaf, whose sections over an affine open are
 the nilpotents there, so it consists of nilpotent germs; conversely a nilpotent germ dies in the
 stalk of the reduction, which is a reduced ring. -/
-theorem ker_stalkMap_subschemeι_nilradical (X : Scheme.{u}) (z : X.nilradical.subscheme) :
+theorem ker_stalkMap_subschemeι_nilradical (X : AlgebraicGeometry.Scheme.{u}) (z : X.nilradical.subscheme) :
     RingHom.ker ((X.nilradical.subschemeι).stalkMap z).hom =
       nilradical (X.presheaf.stalk (X.nilradical.subschemeι z)) := by
-  have : IsReduced X.nilradical.subscheme := isReduced_nilradical_subscheme X
+  have : AlgebraicGeometry.IsReduced X.nilradical.subscheme := isReduced_nilradical_subscheme X
   refine le_antisymm ?_ ?_
   · obtain ⟨-, ⟨U, hU, rfl⟩, hzU, -⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open
       (Set.mem_univ (X.nilradical.subschemeι z)) isOpen_univ
     rw [← stalk_ker_eq_of_affine_target X.nilradical.subschemeι z U hU hzU,
-      Scheme.IdealSheafData.ker_subschemeι]
+      AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]
     refine iSup_le fun V => iSup_le fun hzV => ?_
     rw [Ideal.map_le_iff_le_comap]
     intro s hs
@@ -97,30 +99,31 @@ theorem ker_stalkMap_subschemeι_nilradical (X : Scheme.{u}) (z : X.nilradical.s
 /-- **The stalk of the reduction is the reduction of the stalk**: the identification
 `(𝒪_{X,x})_red = 𝒪_{X_red,x}`. The stalk map of the closed immersion of the reduction is
 surjective with kernel the nilradical. -/
-noncomputable def stalkNilradicalSubschemeRingEquiv (X : Scheme.{u})
+noncomputable def stalkNilradicalSubschemeRingEquiv (X : AlgebraicGeometry.Scheme.{u})
     (z : X.nilradical.subscheme) :
     (X.presheaf.stalk (X.nilradical.subschemeι z) ⧸
         nilradical (X.presheaf.stalk (X.nilradical.subschemeι z))) ≃+*
       X.nilradical.subscheme.presheaf.stalk z := by
   have hsurj : Function.Surjective ((X.nilradical.subschemeι).stalkMap z).hom :=
-    SurjectiveOnStalks.stalkMap_surjective X.nilradical.subschemeι z
+    AlgebraicGeometry.SurjectiveOnStalks.stalkMap_surjective X.nilradical.subschemeι z
   rw [← ker_stalkMap_subschemeι_nilradical X z]
   exact RingHom.quotientKerEquivOfSurjective hsurj
 
 /-! ### The normalization of a locally Noetherian scheme -/
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- The normalization of a locally Noetherian scheme: every quasi-compact open of such a scheme
 has finitely many irreducible components, so the normalization is defined. -/
-abbrev normalizationSchemeOfIsLocallyNoetherian (X : Scheme.{u}) [IsLocallyNoetherian X] :
-    Scheme.{u} :=
-  X.normalizationScheme (finite_irreducibleComponents_of_isCompact X)
+abbrev normalizationSchemeOfIsLocallyNoetherian (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] :
+    AlgebraicGeometry.Scheme.{u} :=
+  (normalizationScheme X (finite_irreducibleComponents_of_isCompact X))
 
 /-- The normalization morphism of a locally Noetherian scheme. -/
-abbrev normalizationOfIsLocallyNoetherian (X : Scheme.{u}) [IsLocallyNoetherian X] :
-    X.normalizationSchemeOfIsLocallyNoetherian ⟶ X :=
-  X.normalization (finite_irreducibleComponents_of_isCompact X)
+abbrev normalizationOfIsLocallyNoetherian (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] :
+    (AlgebraicGeometry.Scheme.normalizationSchemeOfIsLocallyNoetherian X) ⟶ X :=
+  (normalization X (finite_irreducibleComponents_of_isCompact X))
 
 end Scheme
 
@@ -137,25 +140,25 @@ let `ν : X^ν → X` be its normalization. Then
 6. `X^ν` is a disjoint union of integral normal locally Noetherian schemes and each affine open
    is the spectrum of a finite product of Dedekind domains. -/
 @[stacks 0C45, ega "IV 18.9.7.8" "more general"]
-theorem normalization_of_isLocallyNoetherian_dimension_one (X : Scheme.{u})
-    [IsLocallyNoetherian X] (hdim : topologicalKrullDim X = 1) :
+theorem normalization_of_isLocallyNoetherian_dimension_one (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian X] (hdim : topologicalKrullDim X = 1) :
     -- (1)
-    (IsIntegralHom X.normalizationOfIsLocallyNoetherian ∧
-        Surjective X.normalizationOfIsLocallyNoetherian ∧
-        Set.BijOn (fun C ↦ closure (X.normalizationOfIsLocallyNoetherian.base '' C))
-          (irreducibleComponents X.normalizationSchemeOfIsLocallyNoetherian)
+    (AlgebraicGeometry.IsIntegralHom (AlgebraicGeometry.Scheme.normalizationOfIsLocallyNoetherian X) ∧
+        AlgebraicGeometry.Surjective (AlgebraicGeometry.Scheme.normalizationOfIsLocallyNoetherian X) ∧
+        Set.BijOn (fun C ↦ closure ((AlgebraicGeometry.Scheme.normalizationOfIsLocallyNoetherian X).base '' C))
+          (irreducibleComponents (AlgebraicGeometry.Scheme.normalizationSchemeOfIsLocallyNoetherian X))
           (irreducibleComponents X)) ∧
       -- (2) and (3)
-      (∃ g : X.normalizationSchemeOfIsLocallyNoetherian ⟶ X.nilradical.subscheme,
-        g ≫ X.nilradical.subschemeι = X.normalizationOfIsLocallyNoetherian ∧
+      (∃ g : (AlgebraicGeometry.Scheme.normalizationSchemeOfIsLocallyNoetherian X) ⟶ X.nilradical.subscheme,
+        g ≫ X.nilradical.subschemeι = (AlgebraicGeometry.Scheme.normalizationOfIsLocallyNoetherian X) ∧
           IsBirational g ∧
-          ∃ e : X.normalizationSchemeOfIsLocallyNoetherian ≅
-            X.nilradical.subscheme.normalizationScheme
-              (X.finite_irreducibleComponents_reduction
-                (finite_irreducibleComponents_of_isCompact X)),
-            e.hom ≫ X.nilradical.subscheme.normalization
-              (X.finite_irreducibleComponents_reduction
-                (finite_irreducibleComponents_of_isCompact X)) = g) ∧
+          ∃ e : (AlgebraicGeometry.Scheme.normalizationSchemeOfIsLocallyNoetherian X) ≅
+            (AlgebraicGeometry.Scheme.normalizationScheme X.nilradical.subscheme
+              ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reduction X
+                (finite_irreducibleComponents_of_isCompact X)))),
+            e.hom ≫ (AlgebraicGeometry.Scheme.normalization X.nilradical.subscheme
+              ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reduction X
+                (finite_irreducibleComponents_of_isCompact X)))) = g) ∧
       -- (4)
       (∀ x : X, IsClosed ({x} : Set X) →
         letI := normalizationPushforwardStalkAlgebra X
@@ -171,25 +174,25 @@ theorem normalization_of_isLocallyNoetherian_dimension_one (X : Scheme.{u})
             Nonempty ((X.presheaf.stalk x ⧸ nilradical (X.presheaf.stalk x)) ≃+*
               X.nilradical.subscheme.presheaf.stalk z)) ∧
       -- (5)
-      ((∀ x : X, (X.normalizationOfIsLocallyNoetherian.base ⁻¹' {x}).Finite) ∧
-        ∀ y : X.normalizationSchemeOfIsLocallyNoetherian,
-          (X.normalizationOfIsLocallyNoetherian.residueFieldMap y).hom.Finite) ∧
+      ((∀ x : X, ((AlgebraicGeometry.Scheme.normalizationOfIsLocallyNoetherian X).base ⁻¹' {x}).Finite) ∧
+        ∀ y : (AlgebraicGeometry.Scheme.normalizationSchemeOfIsLocallyNoetherian X),
+          ((AlgebraicGeometry.Scheme.normalizationOfIsLocallyNoetherian X).residueFieldMap y).hom.Finite) ∧
       -- (6)
-      ((∃ (ι : Type u) (Y : ι → Scheme.{u}) (_ : ∀ i, IsIntegral (Y i))
-          (_ : ∀ i, IsNormal (Y i)) (_ : ∀ i, IsLocallyNoetherian (Y i)),
-          Nonempty (X.normalizationSchemeOfIsLocallyNoetherian ≅ ∐ Y)) ∧
-        ∀ W : X.normalizationSchemeOfIsLocallyNoetherian.Opens, IsAffineOpen W →
+      ((∃ (ι : Type u) (Y : ι → AlgebraicGeometry.Scheme.{u}) (_ : ∀ i, AlgebraicGeometry.IsIntegral (Y i))
+          (_ : ∀ i, IsNormal (Y i)) (_ : ∀ i, AlgebraicGeometry.IsLocallyNoetherian (Y i)),
+          Nonempty ((AlgebraicGeometry.Scheme.normalizationSchemeOfIsLocallyNoetherian X) ≅ ∐ Y)) ∧
+        ∀ W : (AlgebraicGeometry.Scheme.normalizationSchemeOfIsLocallyNoetherian X).Opens, AlgebraicGeometry.IsAffineOpen W →
           Stacks.IsFiniteProductOfDedekindDomains
-            Γ(X.normalizationSchemeOfIsLocallyNoetherian, W)) := by
+            Γ((AlgebraicGeometry.Scheme.normalizationSchemeOfIsLocallyNoetherian X), W)) := by
   have hfin := finite_irreducibleComponents_of_isCompact X
   have hdim' : topologicalKrullDim X ≤ 1 := le_of_eq hdim
-  have : IsReduced X.nilradical.subscheme := isReduced_nilradical_subscheme X
-  refine ⟨⟨X.isIntegralHom_normalization hfin, inferInstance,
-      X.bijOn_irreducibleComponents_normalization hfin⟩, ?_, ?_, ⟨?_, ?_⟩, ?_, ?_⟩
+  have : AlgebraicGeometry.IsReduced X.nilradical.subscheme := isReduced_nilradical_subscheme X
+  refine ⟨⟨(AlgebraicGeometry.Scheme.isIntegralHom_normalization X hfin), inferInstance,
+      (AlgebraicGeometry.Scheme.bijOn_irreducibleComponents_normalization X hfin)⟩, ?_, ?_, ⟨?_, ?_⟩, ?_, ?_⟩
   · -- (2) and (3)
-    obtain ⟨e, he⟩ := X.exists_normalizationScheme_iso_reduction hfin
-    refine ⟨e.hom ≫ X.nilradical.subscheme.normalization
-      (X.finite_irreducibleComponents_reduction hfin), by rw [Category.assoc, he], ?_, e, rfl⟩
+    obtain ⟨e, he⟩ := (AlgebraicGeometry.Scheme.exists_normalizationScheme_iso_reduction X hfin)
+    refine ⟨e.hom ≫ (AlgebraicGeometry.Scheme.normalization X.nilradical.subscheme
+      ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reduction X hfin))), by rw [Category.assoc, he], ?_, e, rfl⟩
     exact IsBirational.comp (isBirational_of_iso e)
       (Scheme.isBirational_normalization X.nilradical.subscheme _)
   · -- (4)
@@ -203,11 +206,11 @@ theorem normalization_of_isLocallyNoetherian_dimension_one (X : Scheme.{u})
     exact fun y => finite_residueFieldMap_normalization hdim' hfin y
   · -- (6), the disjoint union
     obtain ⟨ι, Y, hnormal, hintegral, ⟨e⟩⟩ :=
-      X.exists_iso_sigma_isIntegral_isNormal_normalizationScheme hfin
-    have : IsLocallyNoetherian (X.normalizationScheme hfin) :=
+      (AlgebraicGeometry.Scheme.exists_iso_sigma_isIntegral_isNormal_normalizationScheme X hfin)
+    have : AlgebraicGeometry.IsLocallyNoetherian ((AlgebraicGeometry.Scheme.normalizationScheme X hfin)) :=
       isLocallyNoetherian_normalizationScheme hdim' hfin
     exact ⟨ι, Y, hintegral, hnormal,
-      fun i => isLocallyNoetherian_of_isOpenImmersion (Sigma.ι Y i ≫ e.inv), ⟨e⟩⟩
+      fun i => AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion (Sigma.ι Y i ≫ e.inv), ⟨e⟩⟩
   · -- (6), the affine opens
     exact fun W hW =>
       isFiniteProductOfDedekindDomains_sections_normalizationScheme hdim' hfin W hW
@@ -215,3 +218,4 @@ theorem normalization_of_isLocallyNoetherian_dimension_one (X : Scheme.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

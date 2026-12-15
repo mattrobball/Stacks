@@ -34,12 +34,12 @@ abbrev freeModule (ι : Type u) : T.Modules := SheafOfModules.free (R := T.ringC
 /-- The morphism `𝒪_T^{⊕ ι} ⟶ G` sending the `j`-th basis vector to `b j`. -/
 def freeHomOfBasis (b : ι → Γ(G, ⊤)) : freeModule (T := T) ι ⟶ G :=
   Cofan.IsColimit.desc (SheafOfModules.isColimitFreeCofan ι) fun j =>
-    Scheme.Modules.unitHomEquivTop G (b j)
+    AlgebraicGeometry.Scheme.Modules.unitHomEquivTop G (b j)
 
 /-- The composite of the `j`-th coprojection into `𝒪_T^{⊕ ι}` with `freeHomOfBasis G b` is the
 morphism `𝒪_T ⟶ G` of the section `b j`. -/
 theorem ιFree_freeHomOfBasis (b : ι → Γ(G, ⊤)) (j : ι) :
-    SheafOfModules.ιFree j ≫ freeHomOfBasis G b = Scheme.Modules.unitHomEquivTop G (b j) :=
+    SheafOfModules.ιFree j ≫ freeHomOfBasis G b = AlgebraicGeometry.Scheme.Modules.unitHomEquivTop G (b j) :=
   Cofan.IsColimit.fac (SheafOfModules.isColimitFreeCofan ι) _ j
 
 /-- The `j`-th basis vector of `𝒪_T^{⊕ ι}` as a global section. -/
@@ -124,7 +124,7 @@ def freeIsoOfBasis : freeModule (T := T) ι ≅ G :=
 
 /-- The `j`-th basis vector of `freeIsoOfBasis` is the morphism of the section `b j`. -/
 theorem basisMap_freeIsoOfBasis (j : ι) :
-    UnitSplitting.basisMap (freeIsoOfBasis G b) j = Scheme.Modules.unitHomEquivTop G (b j) :=
+    UnitSplitting.basisMap (freeIsoOfBasis G b) j = AlgebraicGeometry.Scheme.Modules.unitHomEquivTop G (b j) :=
   ιFree_freeHomOfBasis G b j
 
 /-- The `j`-th basis vector of `freeIsoOfBasis` sends `1` to `b j`. -/

@@ -32,14 +32,14 @@ restriction `D(T) → D(W)` is surjective.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open scoped AlgebraicGeometry.Scheme.SmallEtaleColimits
+open scoped Stacks.AlgebraicGeometry.Scheme.SmallEtaleColimits
 
 universe w v u
 
@@ -96,7 +96,7 @@ theorem mem_closure_closedPointDivisorSheaf_sections (X : Scheme.{u}) (W : X.Eta
   let T' := Scheme.Etale.mk (𝟙 Y)
   let e := Sheaf.ΓNatIsoSheafSections Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}
     (isTerminalEtaleMkId Y)
-  let φ : (Scheme.Etale.smallEtaleCompose W.hom).obj T' ≅ W :=
+  let φ : (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose W.hom).obj T' ≅ W :=
     { hom := MorphismProperty.Over.homMk (𝟙 _) rfl trivial
       inv := MorphismProperty.Over.homMk (𝟙 _) ((Category.id_comp _).trans (Category.id_comp W.hom))
         trivial
@@ -130,7 +130,7 @@ theorem surjective_integerSkyscraper_map (X : Scheme.{u}) (x : X) {W T : X.Etale
     Function.Surjective ((integerSkyscraper.{u, v} X x).obj.map f.op) := by
   let K := Spec (X.residueField x)
   let A := ULift.{max (u + 1) v} ℤ
-  let L := smallEtaleConstantSheafIsoLocallyConstantMapsAb.{u, v} K A
+  let L := AlgebraicGeometry.smallEtaleConstantSheafIsoLocallyConstantMapsAb.{u, v} K A
   let g := (smallEtaleBaseChange (X.fromSpecResidueField x)).map f
   have hsub : Subsingleton ((smallEtaleBaseChange (X.fromSpecResidueField x)).obj W).left :=
     subsingleton_pullback_fromSpecResidueField W.hom x
@@ -138,9 +138,9 @@ theorem surjective_integerSkyscraper_map (X : Scheme.{u}) (x : X) {W T : X.Etale
   intro z
   let w : LocallyConstant ((smallEtaleBaseChange (X.fromSpecResidueField x)).obj W).left A :=
     L.hom.app _ z
-  obtain ⟨w', hw'⟩ : ∃ w' : ToType ((smallEtaleLocallyConstantMapsAb.{u, max (u + 1) v} K A).obj
+  obtain ⟨w', hw'⟩ : ∃ w' : ToType ((AlgebraicGeometry.smallEtaleLocallyConstantMapsAb.{u, max (u + 1) v} K A).obj
       (op ((smallEtaleBaseChange (X.fromSpecResidueField x)).obj T))),
-      (smallEtaleLocallyConstantMapsAb.{u, max (u + 1) v} K A).map g.op w' = w := by
+      (AlgebraicGeometry.smallEtaleLocallyConstantMapsAb.{u, max (u + 1) v} K A).map g.op w' = w := by
     by_cases hne : Nonempty ((smallEtaleBaseChange (X.fromSpecResidueField x)).obj W).left
     · obtain ⟨p⟩ := hne
       refine ⟨LocallyConstant.const _ (w p), LocallyConstant.ext fun q => ?_⟩

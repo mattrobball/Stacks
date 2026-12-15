@@ -24,13 +24,15 @@ as a hypothesis.
 * [Stacks Project, Tag 0B53](https://stacks.math.columbia.edu/tag/0B53)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -54,3 +56,4 @@ theorem projectionFormulaIsIsoOnQuasicoherent :
 end AlgebraicGeometry
 
 end
+end Stacks

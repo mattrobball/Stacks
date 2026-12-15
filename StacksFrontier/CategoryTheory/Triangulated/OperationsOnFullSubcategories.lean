@@ -125,25 +125,27 @@ latter holds.
 * [Stacks project, Tag 0FZ7](https://stacks.math.columbia.edu/tag/0FZ7), Lemma 13.38.7
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty
 
-open Limits Pretriangulated
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 section
 
-variable {C : Type*} [Category C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
-  [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
+variable {C : Type*} [CategoryTheory.Category C] [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [CategoryTheory.Pretriangulated C]
 
 /-- The product of a `WalkingPair`-indexed family is the binary product of its two values. -/
-private noncomputable def _root_.CategoryTheory.Limits.piWalkingPairIsoProd
+private noncomputable def _root_.Stacks.CategoryTheory.Limits.piWalkingPairIsoProd
     (f : WalkingPair → C) : ∏ᶜ f ≅ f .left ⨯ f .right :=
-  HasLimit.isoOfNatIso (diagramIsoPair (Discrete.functor f))
+  HasLimit.isoOfNatIso (diagramIsoPair (CategoryTheory.Discrete.functor f))
 
 /-- A property of objects closed under isomorphisms and under the chosen binary product of two
 objects satisfying it is closed under binary products. -/
-lemma isClosedUnderBinaryProducts_of_prop_prod (Q : ObjectProperty C)
+lemma isClosedUnderBinaryProducts_of_prop_prod (Q : CategoryTheory.ObjectProperty C)
     [Q.IsClosedUnderIsomorphisms] (h : ∀ ⦃X Y : C⦄, Q X → Q Y → Q (X ⨯ Y)) :
     Q.IsClosedUnderBinaryProducts where
   limitsOfShape_le := by
@@ -153,44 +155,44 @@ lemma isClosedUnderBinaryProducts_of_prop_prod (Q : ObjectProperty C)
       (h (p.prop_diag_obj ⟨WalkingPair.left⟩) (p.prop_diag_obj ⟨WalkingPair.right⟩))
 
 /-- The binary product of two retracts. -/
-private noncomputable def _root_.CategoryTheory.Retract.prod {A A' B B' : C}
-    (r : Retract A A') (r' : Retract B B') : Retract (A ⨯ B) (A' ⨯ B') where
-  i := Limits.prod.map r.i r'.i
-  r := Limits.prod.map r.r r'.r
-  retract := by rw [Limits.prod.map_map, r.retract, r'.retract, Limits.prod.map_id_id]
+private noncomputable def _root_.Stacks.CategoryTheory.Retract.prod {A A' B B' : C}
+    (r : CategoryTheory.Retract A A') (r' : CategoryTheory.Retract B B') : CategoryTheory.Retract (A ⨯ B) (A' ⨯ B') where
+  i := prod.map r.i r'.i
+  r := prod.map r.r r'.r
+  retract := by rw [prod.map_map, r.retract, r'.retract, prod.map_id_id]
 
 /-- The summand closure of a property of objects closed under direct sums is closed under
 direct sums. This is [Stacks, Tag 0FX3] (2), for an arbitrary property in place of `add(A)`. -/
-lemma isClosedUnderBinaryProducts_retractClosure (Q : ObjectProperty C)
+lemma isClosedUnderBinaryProducts_retractClosure (Q : CategoryTheory.ObjectProperty C)
     [Q.IsClosedUnderBinaryProducts] : Q.retractClosure.IsClosedUnderBinaryProducts := by
   refine isClosedUnderBinaryProducts_of_prop_prod _ ?_
   rintro X Y ⟨X', hX', ⟨rX⟩⟩ ⟨Y', hY', ⟨rY⟩⟩
-  exact ⟨X' ⨯ Y', Q.prop_prod _ _ hX' hY', ⟨rX.prod rY⟩⟩
+  exact ⟨X' ⨯ Y', Q.prop_prod _ _ hX' hY', ⟨(CategoryTheory.Retract.prod rX rY)⟩⟩
 
 /-- The extension product of two properties of objects closed under direct sums is closed under
 direct sums. This is [Stacks, Tag 0FX3] (1), for arbitrary properties in place of `add(A)` and
 `add(B)`. -/
-lemma isClosedUnderBinaryProducts_extensionProduct (P Q : ObjectProperty C)
+lemma isClosedUnderBinaryProducts_extensionProduct (P Q : CategoryTheory.ObjectProperty C)
     [P.IsClosedUnderBinaryProducts] [Q.IsClosedUnderBinaryProducts] :
-    (extensionProduct P Q).IsClosedUnderBinaryProducts := by
+    (CategoryTheory.ObjectProperty.extensionProduct P Q).IsClosedUnderBinaryProducts := by
   refine isClosedUnderBinaryProducts_of_prop_prod _ ?_
   rintro X Y ⟨A, B, f, g, h, hT, hA, hB⟩ ⟨A', B', f', g', h', hT', hA', hB'⟩
   let F : WalkingPair → Triangle C :=
     fun j => j.casesOn (Triangle.mk f g h) (Triangle.mk f' g' h')
-  refine (extensionProduct P Q).prop_of_iso (piWalkingPairIsoProd (fun j => (F j).obj₂))
+  refine (CategoryTheory.ObjectProperty.extensionProduct P Q).prop_of_iso (Limits.piWalkingPairIsoProd (fun j => (F j).obj₂))
     ⟨_, _, (productTriangle F).mor₁, (productTriangle F).mor₂, (productTriangle F).mor₃,
       productTriangle_distinguished F ?_, P.prop_pi _ ?_, Q.prop_pi _ ?_⟩ <;>
   rintro (_ | _) <;> assumption
 
 /-- Every stage of the tower of extension products of a property of objects closed under direct
 sums is closed under direct sums. -/
-private lemma isClosedUnderBinaryProducts_extensionProductIter (P : ObjectProperty C)
+private lemma isClosedUnderBinaryProducts_extensionProductIter (P : CategoryTheory.ObjectProperty C)
     [P.IsClosedUnderBinaryProducts] (n : ℕ) :
     (P.extensionProductIter n).IsClosedUnderBinaryProducts := by
   induction n with
-  | zero => rw [extensionProductIter_zero]; infer_instance
+  | zero => rw [CategoryTheory.ObjectProperty.extensionProductIter_zero]; infer_instance
   | succ n hn =>
-    rw [extensionProductIter_succ]
+    rw [CategoryTheory.ObjectProperty.extensionProductIter_succ]
     exact isClosedUnderBinaryProducts_extensionProduct P _
 
 /-- For a full subcategory `P` of a triangulated category which is closed under direct sums,
@@ -202,27 +204,27 @@ subcategories are additive in the number of factors:
 direct sums and direct summands, with `C_{n + m} = smd(Cₙ ⋆ C_m)`. -/
 @[stacks 0FX4]
 theorem retractClosure_extensionProductIter_isClosedUnderBinaryProducts_and_add
-    (P : ObjectProperty C) [P.IsClosedUnderBinaryProducts] [IsTriangulated C] (n m : ℕ) :
+    (P : CategoryTheory.ObjectProperty C) [P.IsClosedUnderBinaryProducts] [CategoryTheory.IsTriangulated C] (n m : ℕ) :
     (P.extensionProductIter n).retractClosure.IsClosedUnderIsomorphisms ∧
       (P.extensionProductIter n).retractClosure.IsClosedUnderBinaryProducts ∧
       (P.extensionProductIter n).retractClosure.IsStableUnderRetracts ∧
       (P.extensionProductIter (n + m + 1)).retractClosure =
-        (extensionProduct (P.extensionProductIter n).retractClosure
+        (CategoryTheory.ObjectProperty.extensionProduct (P.extensionProductIter n).retractClosure
           (P.extensionProductIter m).retractClosure).retractClosure := by
   have := isClosedUnderBinaryProducts_extensionProductIter P n
   refine ⟨inferInstance, isClosedUnderBinaryProducts_retractClosure _, inferInstance, ?_⟩
   rw [add_right_comm n m 1, P.extensionProductIter_add (n := n + 1) (m := m) (n' := n) rfl]
-  exact (retractClosure_extensionProduct_retractClosure_retractClosure _ _).symm
+  exact (CategoryTheory.ObjectProperty.retractClosure_extensionProduct_retractClosure_retractClosure _ _).symm
 
 end
 
 section InverseImage
 
-variable {C D : Type*} [Category C] [Category D]
+variable {C D : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D]
 
 /-- The inverse image under a functor of a property of objects stable under retracts is stable
 under retracts: a functor carries a retract diagram to a retract diagram. -/
-lemma isStableUnderRetracts_inverseImage (Q : ObjectProperty D) [Q.IsStableUnderRetracts]
+lemma isStableUnderRetracts_inverseImage (Q : CategoryTheory.ObjectProperty D) [Q.IsStableUnderRetracts]
     (F : C ⥤ D) : (Q.inverseImage F).IsStableUnderRetracts where
   of_retract h hY := Q.prop_of_retract (h.map F) hY
 
@@ -230,17 +232,17 @@ end InverseImage
 
 section InverseImageExact
 
-variable {C D : Type*} [Category C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
-  [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
-  [Category D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
+variable {C D : Type*} [CategoryTheory.Category C] [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [CategoryTheory.Pretriangulated C]
+  [CategoryTheory.Category D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ] [CategoryTheory.Preadditive D]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D]
   (F : C ⥤ D) [F.CommShift ℤ] [F.IsTriangulated]
 
 /-- The inverse image under an exact functor of a property of objects closed under binary
 products and isomorphisms is closed under binary products: the product `X ⨯ Y` is the middle
 vertex of a distinguished triangle `X ⟶ X ⨯ Y ⟶ Y ⟶ X⟦1⟧` whose third map vanishes, so the image
 of that triangle splits `F(X ⨯ Y)` as the biproduct of `F X` and `F Y`. -/
-lemma isClosedUnderBinaryProducts_inverseImage (Q : ObjectProperty D)
+lemma isClosedUnderBinaryProducts_inverseImage (Q : CategoryTheory.ObjectProperty D)
     [Q.IsClosedUnderBinaryProducts] [Q.IsClosedUnderIsomorphisms] :
     (Q.inverseImage F).IsClosedUnderBinaryProducts := by
   have : (Q.inverseImage F).IsClosedUnderIsomorphisms :=
@@ -259,31 +261,32 @@ end InverseImageExact
 
 /-- A functor preserving binary products sends a direct summand of a finite direct sum of
 objects of `E` to a direct summand of a finite direct sum of objects of the image of `E`. -/
-private lemma retractClosure_binaryProductsClosure_map {C D : Type*} [Category C] [Category D]
-    (L : C ⥤ D) [PreservesLimitsOfShape (Discrete WalkingPair) L] (E : ObjectProperty C) {Y : C}
+private lemma retractClosure_binaryProductsClosure_map {C D : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D]
+    (L : C ⥤ D) [PreservesLimitsOfShape (CategoryTheory.Discrete WalkingPair) L] (E : CategoryTheory.ObjectProperty C) {Y : C}
     (hY : E.binaryProductsClosure.retractClosure Y) :
     ((E.map L).binaryProductsClosure).retractClosure (L.obj Y) := by
   obtain ⟨Z, hZ, ⟨r⟩⟩ := hY
-  exact ⟨L.obj Z, limitsClosure_le (Q := (E.map L).binaryProductsClosure.inverseImage L)
-    (fun X hX => le_limitsClosure _ _ _ ⟨X, hX, ⟨Iso.refl _⟩⟩) Z hZ, ⟨r.map _⟩⟩
+  exact ⟨L.obj Z, CategoryTheory.ObjectProperty.limitsClosure_le (Q := (E.map L).binaryProductsClosure.inverseImage L)
+    (fun X hX => CategoryTheory.ObjectProperty.le_limitsClosure _ _ _ ⟨X, hX, ⟨CategoryTheory.Iso.refl _⟩⟩) Z hZ, ⟨r.map _⟩⟩
 
 end CategoryTheory.ObjectProperty
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ShortComplex
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {A : Type*} [Category A] [Abelian A] (S : ShortComplex A)
+variable {A : Type*} [CategoryTheory.Category A] [CategoryTheory.Abelian A] (S : CategoryTheory.ShortComplex A)
 
 /-- A short complex `0 ⟶ X₂ ⟶ X₃ ⟶ 0` whose second map is an isomorphism is short exact. -/
-lemma shortExact_of_isZero_X₁_of_isIso_g (h₁ : IsZero S.X₁) (hg : IsIso S.g) :
+lemma shortExact_of_isZero_X₁_of_isIso_g (h₁ : IsZero S.X₁) (hg : CategoryTheory.IsIso S.g) :
     S.ShortExact where
   exact := by rw [S.exact_iff_mono (h₁.eq_of_src _ _)]; infer_instance
   mono_f := ⟨fun _ _ _ => h₁.eq_of_tgt _ _⟩
   epi_g := inferInstance
 
 /-- A short complex `X₁ ⟶ X₂ ⟶ 0` whose first map is an isomorphism is short exact. -/
-lemma shortExact_of_isIso_f_of_isZero_X₃ (hf : IsIso S.f) (h₃ : IsZero S.X₃) :
+lemma shortExact_of_isIso_f_of_isZero_X₃ (hf : CategoryTheory.IsIso S.f) (h₃ : IsZero S.X₃) :
     S.ShortExact where
   exact := by rw [S.exact_iff_epi (h₃.eq_of_tgt _ _)]; infer_instance
   mono_f := inferInstance
@@ -292,28 +295,30 @@ lemma shortExact_of_isIso_f_of_isZero_X₃ (hf : IsIso S.f) (h₃ : IsZero S.X�
 end CategoryTheory.ShortComplex
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {A : Type*} [Category A] [HasZeroObject A] [HasShift A ℤ] [Preadditive A]
-  [∀ n : ℤ, (shiftFunctor A n).Additive] [Pretriangulated A]
+variable {A : Type*} [CategoryTheory.Category A] [HasZeroObject A] [CategoryTheory.HasShift A ℤ] [CategoryTheory.Preadditive A]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor A n).Additive] [CategoryTheory.Pretriangulated A]
 
 /-- A distinguished triangle stays distinguished when its first term is replaced by an isomorphic
 object. -/
-lemma mk_mem_distTriang_of_iso (T : Triangle A) (hT : T ∈ distTriang A) {Y : A}
+lemma mk_mem_distTriang_of_iso (T : CategoryTheory.Pretriangulated.Triangle A) (hT : T ∈ distTriang A) {Y : A}
     (e : Y ≅ T.obj₁) :
-    Triangle.mk (e.hom ≫ T.mor₁) T.mor₂ (T.mor₃ ≫ (shiftFunctor A (1 : ℤ)).map e.inv)
+    CategoryTheory.Pretriangulated.Triangle.mk (e.hom ≫ T.mor₁) T.mor₂ (T.mor₃ ≫ (CategoryTheory.shiftFunctor A (1 : ℤ)).map e.inv)
       ∈ distTriang A :=
-  isomorphic_distinguished _ hT _ (Triangle.isoMk _ _ e (Iso.refl _) (Iso.refl _) (by simp)
-    (by simp) (by simp [← Functor.map_comp]))
+  CategoryTheory.Pretriangulated.isomorphic_distinguished _ hT _ (CategoryTheory.Pretriangulated.Triangle.isoMk _ _ e (CategoryTheory.Iso.refl _) (CategoryTheory.Iso.refl _) (by simp)
+    (by simp) (by simp [← CategoryTheory.Functor.map_comp]))
 
 end CategoryTheory.Pretriangulated
 
 universe w v u
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
-open CategoryTheory Limits Pretriangulated ObjectProperty
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Pretriangulated ObjectProperty
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 
@@ -321,41 +326,41 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 morphism induces isomorphisms in cohomology in degrees `< n`. -/
 private lemma isIso_homologyFunctor_map_mor₁ (T : Triangle (DerivedCategory C))
     (hT : T ∈ distTriang _) (n i : ℤ) [T.obj₃.IsGE n] (hi : i < n) :
-    IsIso ((homologyFunctor C i).map T.mor₁) := by
-  have : Epi ((homologyFunctor C i).map T.mor₁) := by
-    rw [HomologySequence.epi_homologyMap_mor₁_iff T hT i]
-    exact (isZero_of_isGE T.obj₃ n i hi).eq_of_tgt _ _
-  have : Mono ((homologyFunctor C i).map T.mor₁) := by
-    rw [HomologySequence.mono_homologyMap_mor₁_iff T hT (i - 1) i (by omega)]
-    exact (isZero_of_isGE T.obj₃ n (i - 1) (by omega)).eq_of_src _ _
+    IsIso ((_root_.DerivedCategory.homologyFunctor C i).map T.mor₁) := by
+  have : Epi ((_root_.DerivedCategory.homologyFunctor C i).map T.mor₁) := by
+    rw [_root_.DerivedCategory.HomologySequence.epi_homologyMap_mor₁_iff T hT i]
+    exact (_root_.DerivedCategory.isZero_of_isGE T.obj₃ n i hi).eq_of_tgt _ _
+  have : Mono ((_root_.DerivedCategory.homologyFunctor C i).map T.mor₁) := by
+    rw [_root_.DerivedCategory.HomologySequence.mono_homologyMap_mor₁_iff T hT (i - 1) i (by omega)]
+    exact (_root_.DerivedCategory.isZero_of_isGE T.obj₃ n (i - 1) (by omega)).eq_of_src _ _
   exact isIso_of_mono_of_epi _
 
 /-- In a distinguished triangle whose first term has cohomology in degrees `≤ n`, the second
 morphism induces isomorphisms in cohomology in degrees `> n`. -/
 private lemma isIso_homologyFunctor_map_mor₂ (T : Triangle (DerivedCategory C))
     (hT : T ∈ distTriang _) (n i : ℤ) [T.obj₁.IsLE n] (hi : n < i) :
-    IsIso ((homologyFunctor C i).map T.mor₂) := by
-  have : Epi ((homologyFunctor C i).map T.mor₂) := by
-    rw [HomologySequence.epi_homologyMap_mor₂_iff T hT i (i + 1) rfl]
-    exact (isZero_of_isLE T.obj₁ n (i + 1) (by omega)).eq_of_tgt _ _
-  have : Mono ((homologyFunctor C i).map T.mor₂) := by
-    rw [HomologySequence.mono_homologyMap_mor₂_iff T hT i]
-    exact (isZero_of_isLE T.obj₁ n i hi).eq_of_src _ _
+    IsIso ((_root_.DerivedCategory.homologyFunctor C i).map T.mor₂) := by
+  have : Epi ((_root_.DerivedCategory.homologyFunctor C i).map T.mor₂) := by
+    rw [_root_.DerivedCategory.HomologySequence.epi_homologyMap_mor₂_iff T hT i (i + 1) rfl]
+    exact (_root_.DerivedCategory.isZero_of_isLE T.obj₁ n (i + 1) (by omega)).eq_of_tgt _ _
+  have : Mono ((_root_.DerivedCategory.homologyFunctor C i).map T.mor₂) := by
+    rw [_root_.DerivedCategory.HomologySequence.mono_homologyMap_mor₂_iff T hT i]
+    exact (_root_.DerivedCategory.isZero_of_isLE T.obj₁ n i hi).eq_of_src _ _
   exact isIso_of_mono_of_epi _
 
 /-- The truncation `τ_{< b} K ⟶ K` of the canonical t-structure is an isomorphism on cohomology
 in the degrees `i < b`. -/
 lemma isIso_homologyFunctor_map_truncLTι (b i : ℤ) (hi : i < b) (K : DerivedCategory C) :
-    IsIso ((homologyFunctor C i).map ((TStructure.t.truncLTι b).app K)) :=
-  isIso_homologyFunctor_map_mor₁ ((TStructure.t.triangleLTGE b).obj K)
-    (TStructure.t.triangleLTGE_distinguished b K) b i hi
+    IsIso ((_root_.DerivedCategory.homologyFunctor C i).map ((_root_.DerivedCategory.TStructure.t.truncLTι b).app K)) :=
+  isIso_homologyFunctor_map_mor₁ ((_root_.DerivedCategory.TStructure.t.triangleLTGE b).obj K)
+    (_root_.DerivedCategory.TStructure.t.triangleLTGE_distinguished b K) b i hi
 
 /-- The truncation `K ⟶ τ_{≥ b} K` of the canonical t-structure is an isomorphism on cohomology
 in the degrees `b ≤ i`. -/
 lemma isIso_homologyFunctor_map_truncGEπ (b i : ℤ) (hi : b ≤ i) (K : DerivedCategory C) :
-    IsIso ((homologyFunctor C i).map ((TStructure.t.truncGEπ b).app K)) :=
-  isIso_homologyFunctor_map_mor₂ ((TStructure.t.triangleLTGE b).obj K)
-    (TStructure.t.triangleLTGE_distinguished b K) (b - 1) i (by omega)
+    IsIso ((_root_.DerivedCategory.homologyFunctor C i).map ((_root_.DerivedCategory.TStructure.t.truncGEπ b).app K)) :=
+  isIso_homologyFunctor_map_mor₂ ((_root_.DerivedCategory.TStructure.t.triangleLTGE b).obj K)
+    (_root_.DerivedCategory.TStructure.t.triangleLTGE_distinguished b K) (b - 1) i (by omega)
 
 /-- An extension of an object of `smd(G^{⋆ (q + 1)})` by an object of `smd(G^{⋆ (p + 1)})` lies in
 `smd(G^{⋆ (p + q + 2)})`. The number of factors is a side condition `p + q + 1 = m`, so that no
@@ -375,13 +380,13 @@ lies there in a class `F` closed under isomorphisms is in `smd(G)`, as soon as `
 objects of `F` placed in degree `a`. -/
 private lemma retractClosure_of_isGE_of_isLE (F : ObjectProperty C)
     [F.IsClosedUnderIsomorphisms] (G : ObjectProperty (DerivedCategory C)) (a : ℤ)
-    (hG : ∀ Y : C, F Y → G.retractClosure ((singleFunctor C a).obj Y))
+    (hG : ∀ Y : C, F Y → G.retractClosure ((_root_.DerivedCategory.singleFunctor C a).obj Y))
     (X : DerivedCategory C) [X.IsGE a] [X.IsLE a]
-    (hX : F ((homologyFunctor C a).obj X)) :
+    (hX : F ((_root_.DerivedCategory.homologyFunctor C a).obj X)) :
     G.retractClosure X := by
-  obtain ⟨Y, ⟨e⟩⟩ := exists_iso_singleFunctor_obj_of_isGE_of_isLE X a
+  obtain ⟨Y, ⟨e⟩⟩ := _root_.DerivedCategory.exists_iso_singleFunctor_obj_of_isGE_of_isLE X a
   refine G.retractClosure.prop_of_iso e.symm (hG Y (F.prop_of_iso ?_ hX))
-  exact (homologyFunctor C a).mapIso e ≪≫ (singleFunctorCompHomologyFunctorIso C a).app Y
+  exact (_root_.DerivedCategory.homologyFunctor C a).mapIso e ≪≫ (_root_.DerivedCategory.singleFunctorCompHomologyFunctorIso C a).app Y
 
 /-- Part (2) of [Stacks, Tag 0FX7]: an object of the derived category whose cohomology is
 concentrated in `[a, a + n]` and lies there in a class `F` closed under isomorphisms is a
@@ -391,9 +396,9 @@ private lemma retractClosure_extensionProductIter_of_isGE_of_isLE (F : ObjectPro
     [F.IsClosedUnderIsomorphisms] (G : ObjectProperty (DerivedCategory C))
     [G.IsClosedUnderBinaryProducts] (a : ℤ) (n : ℕ)
     (hG : ∀ i : ℤ, a ≤ i → i ≤ a + n → ∀ Y : C, F Y →
-      G.retractClosure ((singleFunctor C i).obj Y)) :
+      G.retractClosure ((_root_.DerivedCategory.singleFunctor C i).obj Y)) :
     ∀ (b : ℤ), a + n = b → ∀ (K : DerivedCategory C) [K.IsGE a] [K.IsLE b],
-      (∀ i : ℤ, a ≤ i → i ≤ b → F ((homologyFunctor C i).obj K)) →
+      (∀ i : ℤ, a ≤ i → i ≤ b → F ((_root_.DerivedCategory.homologyFunctor C i).obj K)) →
       (G.extensionProductIter n).retractClosure K := by
   induction n with
   | zero =>
@@ -403,21 +408,21 @@ private lemma retractClosure_extensionProductIter_of_isGE_of_isLE (F : ObjectPro
       (hK a le_rfl le_rfl)
   | succ n ih =>
     intro b hb K hge hle hK
-    have h₁ : (G.extensionProductIter n).retractClosure ((TStructure.t.truncLT b).obj K) := by
+    have h₁ : (G.extensionProductIter n).retractClosure ((_root_.DerivedCategory.TStructure.t.truncLT b).obj K) := by
       refine ih (fun i hi hi' Y hY => hG i hi (by omega) Y hY) (b - 1) (by omega) _
         (fun i hi hi' => ?_)
       have := isIso_homologyFunctor_map_truncLTι b i (by omega) K
       exact F.prop_of_iso
-        (asIso ((homologyFunctor C i).map ((TStructure.t.truncLTι b).app K))).symm
+        (asIso ((_root_.DerivedCategory.homologyFunctor C i).map ((_root_.DerivedCategory.TStructure.t.truncLTι b).app K))).symm
         (hK i hi (by omega))
-    have h₃ : (G.extensionProductIter 0).retractClosure ((TStructure.t.truncGE b).obj K) := by
+    have h₃ : (G.extensionProductIter 0).retractClosure ((_root_.DerivedCategory.TStructure.t.truncGE b).obj K) := by
       have := isIso_homologyFunctor_map_truncGEπ b b le_rfl K
       rw [extensionProductIter_zero]
       exact retractClosure_of_isGE_of_isLE F G b (fun Y hY => hG b (by omega) (by omega) Y hY) _
-        (F.prop_of_iso (asIso ((homologyFunctor C b).map ((TStructure.t.truncGEπ b).app K)))
+        (F.prop_of_iso (asIso ((_root_.DerivedCategory.homologyFunctor C b).map ((_root_.DerivedCategory.TStructure.t.truncGEπ b).app K)))
           (hK b (by omega) le_rfl))
     exact retractClosure_extensionProductIter_of_distTriang G (p := n) (q := 0) (by omega)
-      ((TStructure.t.triangleLTGE b).obj K) (TStructure.t.triangleLTGE_distinguished b K) h₁ h₃
+      ((_root_.DerivedCategory.TStructure.t.triangleLTGE b).obj K) (_root_.DerivedCategory.TStructure.t.triangleLTGE_distinguished b K) h₁ h₃
 
 section StupidTrunc
 
@@ -470,10 +475,10 @@ lemma exists_hom_to_stupidTrunc_isIso_f (L : CochainComplex C ℤ) (b : ℤ)
 by its degree-`b` term placed in degree `b`. -/
 lemma exists_distTriang_singleFunctor_obj_X_stupidTrunc (L : CochainComplex C ℤ) (b : ℤ)
     [L.IsStrictlyLE b] :
-    ∃ (f : (singleFunctor C b).obj (L.X b) ⟶ Q.obj L)
-      (g : Q.obj L ⟶ Q.obj (L.stupidTrunc (embeddingUpIntLE (b - 1))))
-      (h : Q.obj (L.stupidTrunc (embeddingUpIntLE (b - 1))) ⟶
-        ((singleFunctor C b).obj (L.X b))⟦(1 : ℤ)⟧),
+    ∃ (f : (_root_.DerivedCategory.singleFunctor C b).obj (L.X b) ⟶ _root_.DerivedCategory.Q.obj L)
+      (g : _root_.DerivedCategory.Q.obj L ⟶ _root_.DerivedCategory.Q.obj (L.stupidTrunc (embeddingUpIntLE (b - 1))))
+      (h : _root_.DerivedCategory.Q.obj (L.stupidTrunc (embeddingUpIntLE (b - 1))) ⟶
+        ((_root_.DerivedCategory.singleFunctor C b).obj (L.X b))⟦(1 : ℤ)⟧),
       Triangle.mk f g h ∈ distTriang (DerivedCategory C) := by
   obtain ⟨ι, hιb⟩ := exists_hom_from_single_isIso_f L b
   obtain ⟨π, hπ⟩ := exists_hom_to_stupidTrunc_isIso_f L b
@@ -490,8 +495,8 @@ lemma exists_distTriang_singleFunctor_obj_X_stupidTrunc (L : CochainComplex C �
         exact ShortComplex.shortExact_of_isIso_f_of_isZero_X₃ _ hιb hMb
       · exact ShortComplex.shortExact_of_isZero_X₁_of_isIso_g _
           (isZero_single_obj_X (ComplexShape.up ℤ) b (L.X b) i hi) (hπ i hi)
-  exact ⟨_, _, _, mk_mem_distTriang_of_iso _ (triangleOfSES_distinguished hSE)
-    ((singleFunctorIsoCompQ C b).app (L.X b))⟩
+  exact ⟨_, _, _, mk_mem_distTriang_of_iso _ (_root_.DerivedCategory.triangleOfSES_distinguished hSE)
+    ((_root_.DerivedCategory.singleFunctorIsoCompQ C b).app (L.X b))⟩
 
 /-- Part (4) of [Stacks, Tag 0FX7]: a cochain complex which vanishes outside `[a, a + n]` and
 whose terms there lie in a class `F` closed under isomorphisms defines a summand of an `n`-fold
@@ -501,10 +506,10 @@ private lemma retractClosure_extensionProductIter_of_isStrictlyGE_of_isStrictlyL
     (F : ObjectProperty C) [F.IsClosedUnderIsomorphisms] (G : ObjectProperty (DerivedCategory C))
     [G.IsClosedUnderBinaryProducts] (a : ℤ) (n : ℕ)
     (hG : ∀ i : ℤ, a ≤ i → i ≤ a + n → ∀ Y : C, F Y →
-      G.retractClosure ((singleFunctor C i).obj Y)) :
+      G.retractClosure ((_root_.DerivedCategory.singleFunctor C i).obj Y)) :
     ∀ (b : ℤ), a + n = b → ∀ (L : CochainComplex C ℤ) [L.IsStrictlyGE a] [L.IsStrictlyLE b],
       (∀ i : ℤ, a ≤ i → i ≤ b → F (L.X i)) →
-      (G.extensionProductIter n).retractClosure (Q.obj L) := by
+      (G.extensionProductIter n).retractClosure (_root_.DerivedCategory.Q.obj L) := by
   induction n with
   | zero =>
     intro b hb L hge hle hL
@@ -512,7 +517,7 @@ private lemma retractClosure_extensionProductIter_of_isStrictlyGE_of_isStrictlyL
     obtain ⟨Y, ⟨e⟩⟩ := CochainComplex.exists_iso_single L a
     rw [extensionProductIter_zero]
     refine G.retractClosure.prop_of_iso
-      (((singleFunctorIsoCompQ C a).app Y).symm ≪≫ (Q.mapIso e).symm)
+      (((_root_.DerivedCategory.singleFunctorIsoCompQ C a).app Y).symm ≪≫ (_root_.DerivedCategory.Q.mapIso e).symm)
       (hG a le_rfl (by omega) Y (F.prop_of_iso ?_ (hL a le_rfl le_rfl)))
     exact (HomologicalComplex.eval C _ a).mapIso e ≪≫
       HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) a Y
@@ -544,24 +549,24 @@ theorem prop_retractClosure_extensionProductIter_of_prop_homology_and_of_prop_X
     (E : ObjectProperty C) {a b : ℤ} (hab : a ≤ b) :
     (∀ (K : DerivedCategory C) [K.IsGE a] [K.IsLE b],
         (∀ i ∈ Set.Icc a b,
-          E.binaryProductsClosure.retractClosure ((homologyFunctor C i).obj K)) →
+          E.binaryProductsClosure.retractClosure ((_root_.DerivedCategory.homologyFunctor C i).obj K)) →
         ((⨆ i ∈ Set.Icc a b,
-            E.map (singleFunctor C i)).binaryProductsClosure.extensionProductIter
+            E.map (_root_.DerivedCategory.singleFunctor C i)).binaryProductsClosure.extensionProductIter
           (b - a).toNat).retractClosure K) ∧
     (∀ (L : CochainComplex C ℤ) [L.IsStrictlyGE a] [L.IsStrictlyLE b],
         (∀ i ∈ Set.Icc a b, E.binaryProductsClosure.retractClosure (L.X i)) →
         ((⨆ i ∈ Set.Icc a b,
-            E.map (singleFunctor C i)).binaryProductsClosure.extensionProductIter
-          (b - a).toNat).retractClosure (Q.obj L)) := by
+            E.map (_root_.DerivedCategory.singleFunctor C i)).binaryProductsClosure.extensionProductIter
+          (b - a).toNat).retractClosure (_root_.DerivedCategory.Q.obj L)) := by
   have key : ∀ i : ℤ, a ≤ i → i ≤ a + ((b - a).toNat : ℤ) → ∀ Y : C,
       E.binaryProductsClosure.retractClosure Y →
       (⨆ i ∈ Set.Icc a b,
-        E.map (singleFunctor C i)).binaryProductsClosure.retractClosure
-          ((singleFunctor C i).obj Y) := by
+        E.map (_root_.DerivedCategory.singleFunctor C i)).binaryProductsClosure.retractClosure
+          ((_root_.DerivedCategory.singleFunctor C i).obj Y) := by
     intro i hi hi' Y hY
     refine monotone_retractClosure ?_ _ (retractClosure_binaryProductsClosure_map _ E hY)
     exact limitsClosure_monotone _ (le_iSup₂ (f := fun (i : ℤ) (_ : i ∈ Set.Icc a b) =>
-      E.map (singleFunctor C i)) i (Set.mem_Icc.2 ⟨hi, by omega⟩))
+      E.map (_root_.DerivedCategory.singleFunctor C i)) i (Set.mem_Icc.2 ⟨hi, by omega⟩))
   refine ⟨fun K _ _ hK => ?_, fun L _ _ hL => ?_⟩
   · exact retractClosure_extensionProductIter_of_isGE_of_isLE _ _ a (b - a).toNat key b
       (by omega) K (fun i hi hi' => hK i (Set.mem_Icc.2 ⟨hi, hi'⟩))
@@ -571,17 +576,18 @@ theorem prop_retractClosure_extensionProductIter_of_prop_homology_and_of_prop_X
 end DerivedCategory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open Limits Pretriangulated ObjectProperty
+open _root_.CategoryTheory.Limits Pretriangulated _root_.CategoryTheory.Pretriangulated ObjectProperty _root_.CategoryTheory.ObjectProperty
 
 section Window
 
-variable {C : Type*} [Category C] [HasShift C ℤ] {A : Type*} [Category A] (H : C ⥤ A)
+variable {C : Type*} [CategoryTheory.Category C] [CategoryTheory.HasShift C ℤ] {A : Type*} [CategoryTheory.Category A] (H : C ⥤ A)
 
 /-- Given `H : C ⥤ A` with `C` equipped with a `ℤ`-shift, and with the convention
 `H^i(X) = H(X⟦i⟧)`, this is the class of objects `X` of `C` whose `H`-cohomology is concentrated
 in the window `[u, v]`, i.e. such that `H^i(X) = 0` for `i ∉ [u, v]`. -/
-private def concentratedIn (u v : ℤ) : ObjectProperty C :=
+private def concentratedIn (u v : ℤ) : CategoryTheory.ObjectProperty C :=
   fun X ↦ ∀ i ∉ Set.Icc u v, IsZero (H.obj (X⟦i⟧))
 
 /-- A wider window is a weaker condition. -/
@@ -592,7 +598,7 @@ private lemma concentratedIn_le_concentratedIn {u v u' v' : ℤ} (hu : u' ≤ u)
 /-- Composing two shifts: `H^i(X⟦j⟧) = H^{j + i}(X)`. -/
 lemma isZero_obj_shift_shift_iff (X : C) {i j k : ℤ} (h : j + i = k) :
     IsZero (H.obj ((X⟦j⟧)⟦i⟧)) ↔ IsZero (H.obj (X⟦k⟧)) :=
-  (Iso.isZero_iff (H.mapIso ((shiftFunctorAdd' C j i k h).app X))).symm
+  (CategoryTheory.Iso.isZero_iff (H.mapIso ((CategoryTheory.shiftFunctorAdd' C j i k h).app X))).symm
 
 /-- Shifting by `j` translates the window by `j`. -/
 private lemma concentratedIn_shift (u v j : ℤ) :
@@ -609,10 +615,10 @@ private instance isClosedUnderIsomorphisms_concentratedIn (u v : ℤ) :
 
 private instance isStableUnderRetracts_concentratedIn (u v : ℤ) :
     (concentratedIn H u v).IsStableUnderRetracts where
-  of_retract r hY i hi := (hY i hi).of_retract (r.map (CategoryTheory.shiftFunctor C i ⋙ H))
+  of_retract r hY i hi := (Limits.IsZero.of_retract (hY i hi) (r.map (CategoryTheory.shiftFunctor C i ⋙ H)))
 
 private instance isClosedUnderLimitsOfShape_concentratedIn [HasZeroMorphisms A] (u v : ℤ)
-    (J : Type*) [Category J]
+    (J : Type*) [CategoryTheory.Category J]
     [∀ i : ℤ, PreservesLimitsOfShape J (CategoryTheory.shiftFunctor C i ⋙ H)] :
     (concentratedIn H u v).IsClosedUnderLimitsOfShape J where
   limitsOfShape_le X := by
@@ -623,7 +629,7 @@ private instance isClosedUnderLimitsOfShape_concentratedIn [HasZeroMorphisms A] 
 
 /-- The shifts by `j ∈ [c, d]` of a class `E` of objects with cohomology in `[a, b]` have their
 cohomology in `[a + c, b + d]`. This is the window arithmetic of [Stacks, Tag 0FX8]. -/
-private lemma iSup_shift_le_concentratedIn {E : ObjectProperty C} {a b : ℤ}
+private lemma iSup_shift_le_concentratedIn {E : CategoryTheory.ObjectProperty C} {a b : ℤ}
     (hE : E ≤ concentratedIn H a b) (c d : ℤ) :
     ⨆ j ∈ Set.Icc c d, E.shift j ≤ concentratedIn H (a + c) (b + d) := by
   refine iSup₂_le fun j hj ↦ ?_
@@ -637,9 +643,9 @@ end Window
 
 section Pretriangulated
 
-variable {C : Type*} [Category C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
-  [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [Pretriangulated C]
-  {A : Type*} [Category A] [Abelian A]
+variable {C : Type*} [CategoryTheory.Category C] [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [CategoryTheory.Pretriangulated C]
+  {A : Type*} [CategoryTheory.Category A] [CategoryTheory.Abelian A]
 
 /-- Objects with cohomology in a fixed window are closed under extensions: if
 `X₁ ⟶ X₂ ⟶ X₃ ⟶ X₁⟦1⟧` is distinguished and `H^i(X₁) = H^i(X₃) = 0`, then `H^i(X₂) = 0`. -/
@@ -659,7 +665,7 @@ not depend on the number of extensions, so it is sharper than the window `[-m + 
 [Stacks, Tag 0FX8], which it implies for `a ≤ 0 ≤ b`, `c = -m`, `d = m`. -/
 @[stacks 0FX8]
 theorem isZero_obj_shift_of_retractClosure_extensionProductIter
-    (H : C ⥤ A) [H.IsHomological] (E : ObjectProperty C) {a b : ℤ}
+    (H : C ⥤ A) [H.IsHomological] (E : CategoryTheory.ObjectProperty C) {a b : ℤ}
     (hE : ∀ ⦃Y : C⦄, E Y → ∀ i ∉ Set.Icc a b, IsZero (H.obj (Y⟦i⟧)))
     (c d : ℤ) (n : ℕ) {X : C}
     (hX : ((⨆ j ∈ Set.Icc c d,
@@ -718,8 +724,8 @@ Main statements:
 2. `smd (add A)` is closed under direct sums.
 -/
 
-open CategoryTheory CategoryTheory.Pretriangulated
-  Limits
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Pretriangulated _root_.CategoryTheory.Pretriangulated
+  _root_.CategoryTheory.Limits
 
 -- We work in a triangulated category, modeled as a pretriangulated category
 -- with the additive structure (finite biproducts) that always exists.
@@ -896,3 +902,4 @@ theorem closedUnderDirectSums_smd_add (𝒜 : Set C) :
 end
 
 end
+end Stacks

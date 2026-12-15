@@ -115,7 +115,7 @@ finite-dimensional `k`-vector space (no condition when `q = 0`), the map
 public theorem injective_sheafH_map_zmodSheafHom (hp : p.Prime) [IsAlgClosed k] [CharP k p]
     (q : ℕ)
     (hfin : ∀ i : ℕ, i + 1 = q → FiniteDimensional k
-      (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) i)) :
+      (AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) i)) :
     Function.Injective (Sheaf.H.map.{w} (zmodSheafHom.{u, 0} X hX) q) := by
   have hS := constantArtinSchreierSequence_shortExact.{u, 0} X hp hX
   rw [injective_iff_map_eq_zero]
@@ -141,7 +141,7 @@ private theorem sheafH_map_artinSchreierMap_eq_zero_iff (hp : p.Prime) (q : ℕ)
     (y : Sheaf.H.{w} (additiveSheaf.{u, 0} X) q) :
     Sheaf.H.map (artinSchreierMap.{u, 0} X hp hX) q y = 0 ↔
       Sheaf.H.map (frobeniusMap.{u, 0} X hp hX) q y = y := by
-  rw [artinSchreierMap, Sheaf.H.map_sub_apply, Sheaf.H.map_id_apply, sub_eq_zero]
+  rw [artinSchreierMap, CategoryTheory.Sheaf.H.map_sub_apply, Sheaf.H.map_id_apply, sub_eq_zero]
 
 /-- **The image of `𝐙/p𝐙` on cohomology is fixed by the Frobenius**: the composite of the
 inclusion of `𝐙/p𝐙` with the Artin–Schreier map `F - 1` is zero. -/
@@ -179,8 +179,8 @@ public theorem finite_etaleH_constantZMod_of_isProper_unconditional (hp : 0 < p)
   have hX : (p : Γ(X, ⊤)) = 0 := natCast_eq_zero_of_charP k p f
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have hfin : ∀ i : ℕ, FiniteDimensional k
-      (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) i) := fun i =>
-    finiteDimensional_cohomologyOverField_of_isProper k f (SheafOfModules.unit X.ringCatSheaf) i
+      (AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) i) := fun i =>
+    AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_isProper k f (SheafOfModules.unit X.ringCatSheaf) i
   obtain ⟨E, hE⟩ := exists_addEquiv_cohomologyOverField_sheafH.{u, 0, w} k f q
   have := hfin q
   have hfix : Finite {y : Sheaf.H.{w} (additiveSheaf.{u, 0} X) q //
@@ -321,9 +321,9 @@ public theorem bijective_etaleCohomologyBaseChangeMap_constantZMod {p : ℕ} (hp
   have : IsProper f' := inferInstance
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : IsLocallyNoetherian (scalarExtension k k' f) := LocallyOfFiniteType.isLocallyNoetherian f'
-  have hfin := finiteDimensional_cohomologyOverField_of_isProper k f
+  have hfin := AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_isProper k f
     (SheafOfModules.unit X.ringCatSheaf)
-  have hfin' := finiteDimensional_cohomologyOverField_of_isProper k' f'
+  have hfin' := AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_isProper k' f'
     (SheafOfModules.unit (scalarExtension k k' f).ringCatSheaf)
   have := hfin q
   obtain ⟨E, hE⟩ := exists_addEquiv_cohomologyOverField_sheafH.{u, 0, w} k f q

@@ -119,47 +119,47 @@ open Stacks.Torsion
 
 universe w u
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (F : Sheaf S.smallEtaleTopology AddCommGrpCat.{w})
 
 /-- **`l`-power torsion is the same condition on the two small étale sites.** An abelian sheaf on
 Mathlib's small étale site of `S` is `l`-power torsion exactly when its restriction along
 `AlgebraicGeometry.SmallEtale.toEtaleSite` to the size-bounded small étale site of
 [Stacks, Tag 021B] is. -/
-public theorem isPrimePowerTorsion_toEtaleSite_iff (l : ℕ) :
-    IsPrimePowerTorsion (SmallEtale.topology B S hS) l
-        (((toEtaleSite B S hS).sheafPushforwardContinuous AddCommGrpCat.{w}
-          (SmallEtale.topology B S hS) S.smallEtaleTopology).obj F) ↔
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isPrimePowerTorsion_toEtaleSite_iff (l : ℕ) :
+    IsPrimePowerTorsion (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) l
+        (((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B S hS).sheafPushforwardContinuous AddCommGrpCat.{w}
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) S.smallEtaleTopology).obj F) ↔
       IsPrimePowerTorsion S.smallEtaleTopology l F :=
   Iff.trans
     (isPrimePowerTorsion_iff_isLocallyAnnihilatedBy l _)
     (Iff.trans
-      (isLocallyAnnihilatedBy_pushforward_iff (SmallEtale.topology B S hS)
-        S.smallEtaleTopology (toEtaleSite B S hS) (primePowerAnnihilators l) F)
+      (isLocallyAnnihilatedBy_pushforward_iff (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS)
+        S.smallEtaleTopology (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B S hS) (primePowerAnnihilators l) F)
       (isPrimePowerTorsion_iff_isLocallyAnnihilatedBy l F).symm)
 
 /-- **Torsion prime to `p` is the same condition on the two small étale sites.** -/
-public theorem isPrimeToCharacteristicTorsion_toEtaleSite_iff (p : ℕ) :
-    IsPrimeToCharacteristicTorsion (SmallEtale.topology B S hS) p
-        (((toEtaleSite B S hS).sheafPushforwardContinuous AddCommGrpCat.{w}
-          (SmallEtale.topology B S hS) S.smallEtaleTopology).obj F) ↔
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isPrimeToCharacteristicTorsion_toEtaleSite_iff (p : ℕ) :
+    IsPrimeToCharacteristicTorsion (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) p
+        (((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B S hS).sheafPushforwardContinuous AddCommGrpCat.{w}
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) S.smallEtaleTopology).obj F) ↔
       IsPrimeToCharacteristicTorsion S.smallEtaleTopology p F :=
   Iff.trans
     (isPrimeToCharacteristicTorsion_iff_isLocallyAnnihilatedBy p _)
     (Iff.trans
-      (isLocallyAnnihilatedBy_pushforward_iff (SmallEtale.topology B S hS)
-        S.smallEtaleTopology (toEtaleSite B S hS) (coprimeAnnihilators p) F)
+      (isLocallyAnnihilatedBy_pushforward_iff (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS)
+        S.smallEtaleTopology (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B S hS) (coprimeAnnihilators p) F)
       (isPrimeToCharacteristicTorsion_iff_isLocallyAnnihilatedBy p F).symm)
 
 /-- **Torsion is the same condition on the two small étale sites.** The direction that was
 already available is `Stacks.EtaleCohomology.torsionSheafProperty_of_pushforward`. -/
-public theorem torsionSheafProperty_toEtaleSite_iff :
-    torsionSheafProperty (SmallEtale.topology B S hS)
-        (((toEtaleSite B S hS).sheafPushforwardContinuous AddCommGrpCat.{w}
-          (SmallEtale.topology B S hS) S.smallEtaleTopology).obj F) ↔
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.torsionSheafProperty_toEtaleSite_iff :
+    torsionSheafProperty (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS)
+        (((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B S hS).sheafPushforwardContinuous AddCommGrpCat.{w}
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) S.smallEtaleTopology).obj F) ↔
       torsionSheafProperty S.smallEtaleTopology F :=
-  isLocallyAnnihilatedBy_pushforward_iff (SmallEtale.topology B S hS)
-    S.smallEtaleTopology (toEtaleSite B S hS) positiveAnnihilators F
+  isLocallyAnnihilatedBy_pushforward_iff (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS)
+    S.smallEtaleTopology (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B S hS) positiveAnnihilators F
 
 end AlgebraicGeometry.SmallEtale
 

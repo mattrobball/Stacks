@@ -63,15 +63,17 @@ only isomorphic to a representable.
 * [Stacks Project, Tag 03XX](https://stacks.math.columbia.edu/tag/03XX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The comparison of a fibre product with the product of its two factors, taken in the order
 opposite to the one the fibre product is written in and with the first factor read through an
@@ -90,7 +92,7 @@ theorem exists_mono_pullback_uliftYoneda_prod {C : Type (u + 1)} [Category.{u} C
     [HasBinaryProducts C] {X Y : Cᵒᵖ ⥤ Type (u + 1)} (a : X ⟶ Y) (U₀ : C)
     (e : (uliftYoneda.{u + 1, u, u + 1}).obj U₀ ≅ X) {T : C}
     (ξ : (uliftYoneda.{u + 1, u, u + 1}).obj T ⟶ Y) :
-    ∃ m : pullback ξ a ⟶ (uliftYoneda.{u + 1, u, u + 1}).obj (U₀ ⨯ T),
+    ∃ m : Limits.pullback ξ a ⟶ (uliftYoneda.{u + 1, u, u + 1}).obj (U₀ ⨯ T),
       Mono m ∧ m ≫ (uliftYoneda.{u + 1, u, u + 1}).map prod.snd = pullback.fst ξ a := by
   refine ⟨prod.lift (pullback.snd ξ a ≫ e.inv) (pullback.fst ξ a) ≫
     (PreservesLimitPair.iso (uliftYoneda.{u + 1, u, u + 1}) U₀ T).inv, ?_, ?_⟩
@@ -120,7 +122,7 @@ theorem relativelyRepresentableULift_of_isEtale_of_schemeSource
   let C := BigFppfOver B S hS
   let H := (Functor.whiskeringRight Cᵒᵖ (Type u) (Type (u + 1))).obj uliftFunctor.{u + 1}
   -- the base change of `a` along the point `ξ`
-  have hP : IsAlgebraicSpaceULift.{u + 1} B S hS (pullback ξ a) := ha T ξ
+  have hP : IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback ξ a) := ha T ξ
   have hetfst : IsEtaleULift.{u + 1} B S hS (pullback.fst ξ a) := het T ξ
   -- it embeds into the product of the site
   obtain ⟨m, hmono, hmsnd⟩ := exists_mono_pullback_uliftYoneda_prod a U₀ e ξ
@@ -157,7 +159,7 @@ theorem relativelyRepresentableULift_of_isEtale_of_schemeSource
     isRepresentable_of_locallyQuasiFinite_separated B S hS P' (yoneda.obj (U₀ ⨯ T)) hP' hV m'
       inferInstance h0463.2 h0463.1
   -- read off the representing object of the site
-  let iso : (uliftYoneda.{u + 1}).obj P'.reprX ≅ pullback ξ a := H.mapIso P'.reprW ≪≫ eP
+  let iso : (uliftYoneda.{u + 1}).obj P'.reprX ≅ Limits.pullback ξ a := H.mapIso P'.reprW ≪≫ eP
   let σ : P'.reprX ⟶ T := (uliftYoneda.{u + 1}).preimage (iso.hom ≫ pullback.fst ξ a)
   have hσ : (uliftYoneda.{u + 1}).map σ = iso.hom ≫ pullback.fst ξ a := Functor.map_preimage _ _
   refine ⟨P'.reprX, σ, iso.hom ≫ pullback.snd ξ a, ?_⟩
@@ -169,3 +171,4 @@ theorem relativelyRepresentableULift_of_isEtale_of_schemeSource
 end AlgebraicGeometry.Space
 
 end
+end Stacks

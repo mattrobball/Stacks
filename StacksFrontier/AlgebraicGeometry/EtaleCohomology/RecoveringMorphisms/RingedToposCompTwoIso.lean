@@ -47,13 +47,15 @@ the comparison is re-formed at `Type u` from the same site-level input.
 * [Stacks Project, Tag 021J](https://stacks.math.columbia.edu/tag/021J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X Y Z : B.Scheme) (a : X ⟶ Y) (q : Y ⟶ Z)
 
@@ -77,7 +79,7 @@ theorem toScheme_map_smallEtaleBaseChange_compIso_hom_app_comp
     rfl
   rw [hleft]
   erw [← Functor.map_comp, ← Functor.map_comp]
-  exact congrArg B.inclusion.map (Over.pullbackComp_inv_app_left_fst a q W.obj)
+  exact congrArg B.inclusion.map (CategoryTheory.Over.pullbackComp_inv_app_left_fst a q W.obj)
 
 /-- The comparison of the composite of the two small étale direct images with the direct image
 of the composite, for sheaves of sets at the universe of the sections of the structure sheaves.
@@ -128,13 +130,13 @@ def smallEtaleRingedToposHomCompTwoIso :
       (RingedToposHom.forgetFSharp_comp (smallEtaleRingedToposHom B q)
         (smallEtaleRingedToposHom B a))
     refine Eq.trans ?_ hRHS.symm
-    exact (CategoryTheory.Functor.map_comp (Scheme.Γ ⋙ forget CommRingCat.{u})
+    exact (CategoryTheory.Functor.map_comp (AlgebraicGeometry.Scheme.Γ ⋙ forget CommRingCat.{u})
           (Opposite.op (B.inclusion.map (pullback.fst W.obj.hom (a ≫ q))))
           (Opposite.op ((SmallEtale.toScheme B X.obj X.property).map
             ((smallEtaleBaseChange_compIso B X Y Z a q).val.hom.app W)))).symm.trans
-      ((congrArg (fun m ↦ (Scheme.Γ ⋙ forget CommRingCat.{u}).map (Opposite.op m))
+      ((congrArg (fun m ↦ (AlgebraicGeometry.Scheme.Γ ⋙ forget CommRingCat.{u}).map (Opposite.op m))
             (toScheme_map_smallEtaleBaseChange_compIso_hom_app_comp B X Y Z a q W)).trans
-        (CategoryTheory.Functor.map_comp (Scheme.Γ ⋙ forget CommRingCat.{u})
+        (CategoryTheory.Functor.map_comp (AlgebraicGeometry.Scheme.Γ ⋙ forget CommRingCat.{u})
           (Opposite.op (B.inclusion.map (pullback.fst W.obj.hom q)))
           (Opposite.op (B.inclusion.map
             (pullback.fst ((smallEtaleBaseChange B q).obj W).obj.hom a)))))
@@ -142,3 +144,4 @@ def smallEtaleRingedToposHomCompTwoIso :
 end AlgebraicGeometry
 
 end
+end Stacks

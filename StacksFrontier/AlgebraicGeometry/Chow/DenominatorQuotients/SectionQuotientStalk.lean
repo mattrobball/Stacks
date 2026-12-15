@@ -144,7 +144,9 @@ the `AlgebraicGeometry` spelling throughout, and the hypotheses supplied by
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry hiding denominatorIdeal denominatorIdealι denominatorIdealMul
+open _root_.AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry hiding denominatorIdeal denominatorIdealι denominatorIdealMul
+open _root_.Stacks.Root.AlgebraicGeometry
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 open Stacks.SheafOfModules.TensorPresentations (tensorSheafSwap_app_toTensorSheafSection)
@@ -174,7 +176,7 @@ the image of the action of `I` on `F`, so the two have the same range on every s
 abbrev sectionTensorStalk (x : X) :
     (Stacks.Chow.denominatorIdealTensorModule L F s).presheaf.stalk x →ₗ[X.presheaf.stalk x]
       (Scheme.Modules.tensorObj F L).presheaf.stalk x :=
-  AlgebraicGeometry.stalkLinearMap (Stacks.Chow.denominatorIdealTensorModule L F s)
+  stalkLinearMap (Stacks.Chow.denominatorIdealTensorModule L F s)
     (Scheme.Modules.tensorObj F L) (AlgebraicGeometry.denominatorIdealSectionTensor X L F s) x
 
 /-- **Multiplication by `s` on a local pure tensor, on sections.** The map
@@ -356,7 +358,7 @@ theorem range_stalkLinearMap_eq_range_sectionTensorStalk
     (hf : Abelian.factorThruImage (AlgebraicGeometry.denominatorIdealAction X L F s) ≫ f =
       AlgebraicGeometry.denominatorIdealSectionTensor X L F s)
     (x : X) :
-    LinearMap.range (AlgebraicGeometry.stalkLinearMap
+    LinearMap.range (stalkLinearMap
         (Stacks.Chow.denominatorIdealTimesModuleDecl L F s)
         (Scheme.Modules.tensorObj F L) f x) =
       LinearMap.range (sectionTensorStalk X L F s x) := by
@@ -370,7 +372,7 @@ theorem range_stalkLinearMap_eq_range_sectionTensorStalk
     (Abelian.factorThruImage (AlgebraicGeometry.denominatorIdealAction X L F s)) hepi x
   refine Eq.trans (Stacks.Chow.range_stalkLinearMap_comp
     (Abelian.factorThruImage (AlgebraicGeometry.denominatorIdealAction X L F s)) f x hsurj).symm ?_
-  exact congrArg (fun g => LinearMap.range (AlgebraicGeometry.stalkLinearMap
+  exact congrArg (fun g => LinearMap.range (stalkLinearMap
     (Stacks.Chow.denominatorIdealTensorModule L F s) (Scheme.Modules.tensorObj F L) g x)) hf
 
 /-- **The range of the stalk of the second canonical map of [Stacks, Tag 02P2], transported to the
@@ -383,7 +385,7 @@ theorem map_range_stalkLinearMap_eq_smul
     {J : Ideal (X.presheaf.stalk x)}
     (hJ : ∀ z : L.presheaf.stalk x, z ∈ mulGerms X L s x ↔ hm.coord z ∈ J) :
     Submodule.map (tensorStalkRightEquiv F hm).toLinearMap
-        (LinearMap.range (AlgebraicGeometry.stalkLinearMap
+        (LinearMap.range (stalkLinearMap
           (Stacks.Chow.denominatorIdealTimesModuleDecl L F s)
           (Scheme.Modules.tensorObj F L) f x)) =
       J • (⊤ : Submodule (X.presheaf.stalk x) (F.presheaf.stalk x)) :=
@@ -411,7 +413,7 @@ def sectionQuotientStalkLinearEquiv
         Type u)
       ≃ₗ[X.presheaf.stalk x] (cokernel f).presheaf.stalk x :=
   (Submodule.Quotient.equiv
-      (LinearMap.range (AlgebraicGeometry.stalkLinearMap
+      (LinearMap.range (stalkLinearMap
         (Stacks.Chow.denominatorIdealTimesModuleDecl L F s)
         (Scheme.Modules.tensorObj F L) f x))
       (J • (⊤ : Submodule (X.presheaf.stalk x) (F.presheaf.stalk x)))
@@ -441,7 +443,7 @@ theorem exists_affineOpen_map_range_stalkLinearMap_eq
             Ideal.denominatorIdeal (X.presheaf.germ V x hxV a) (X.presheaf.germ V x hxV b) •
               (⊤ : Submodule (X.presheaf.stalk x) (F.presheaf.stalk x)) ∧
           Submodule.map (tensorStalkRightEquiv F hm).toLinearMap
-              (LinearMap.range (AlgebraicGeometry.stalkLinearMap
+              (LinearMap.range (stalkLinearMap
                 (Stacks.Chow.denominatorIdealTimesModuleDecl L F s)
                 (Scheme.Modules.tensorObj F L) f x)) =
             Ideal.fractionalProductIdeal
@@ -461,7 +463,7 @@ for nothing else here. -/
 abbrev denominatorSectionQuotientDecl (L F : X.Modules)
     (s : AlgebraicGeometry.MeromorphicSection X.sheaf L) [IsLocallyNoetherian X]
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
-    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) [F.IsCoherent]
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) [(Root.SheafOfModules.IsCoherent F)]
     (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
     (hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ) :
     X.Modules :=
@@ -483,7 +485,7 @@ can be had for one and the same ratio: see
 def denominatorSectionQuotientStalkLinearEquivFractionalProductIdeal
     [IsLocallyNoetherian X]
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
-    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) [F.IsCoherent]
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) [(Root.SheafOfModules.IsCoherent F)]
     (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
     (hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ)
     {V : Opens X} (hV : IsAffineOpen V) {a b : Γ(X, V)} {e : Γ(L, V)}
@@ -520,7 +522,7 @@ ratio. -/
 theorem exists_affineOpen_nonempty_denominatorQuotientStalkLinearEquivs
     [IsLocallyNoetherian X]
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
-    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) [F.IsCoherent]
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) [(Root.SheafOfModules.IsCoherent F)]
     (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
     (hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ)
     (x : X) :
@@ -561,7 +563,7 @@ read through `LinearEquiv.length_eq`, which needs no finiteness hypothesis. -/
 theorem length_denominatorSectionQuotientStalk
     [IsLocallyNoetherian X]
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
-    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) [F.IsCoherent]
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) [(Root.SheafOfModules.IsCoherent F)]
     (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
     (hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ)
     {V : Opens X} (hV : IsAffineOpen V) {a b : Γ(X, V)} {e : Γ(L, V)}
@@ -615,7 +617,7 @@ and the same `a` and `b`. -/
 theorem exists_affineOpen_length_denominatorQuotientStalk_eq
     [IsLocallyNoetherian X]
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
-    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) [F.IsCoherent]
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) [(Root.SheafOfModules.IsCoherent F)]
     (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
     (hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ)
     (x : X) :

@@ -167,7 +167,7 @@ def derivedSectionsOverSiteIso : siteDerivedSectionsOver U ≅ schemeDerivedSect
     (schemeDerivedSectionsOverUnit U)
     (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ))
     (Functor.isoWhiskerRight
-      (Functor.mapHomotopyCategoryNatIso (sectionsOverSiteIso U) (ComplexShape.up ℤ))
+      (CategoryTheory.Functor.mapHomotopyCategoryNatIso (sectionsOverSiteIso U) (ComplexShape.up ℤ))
       DerivedCategory.Qh)
 
 /-- `Stacks.Algebraization.schemeDerivedSectionsOver` is the hypercohomology-edge `RΓ(U, -)` it

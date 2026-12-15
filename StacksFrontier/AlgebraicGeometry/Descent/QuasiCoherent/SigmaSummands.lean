@@ -87,20 +87,22 @@ synthesis does not cross that spelling.
 * [Stacks Project, Tag 023T](https://stacks.math.columbia.edu/tag/023T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {T : Scheme.{u}} {I : Type w} [Small.{u} I] {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ T}
+variable {T : AlgebraicGeometry.Scheme.{u}} {I : Type w} [Small.{u} I] {X : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ T}
 
 /-- A morphism into a summand of a coproduct which lies over a morphism to the coproduct lies,
 after composition with the coproduct morphism, over the corresponding morphism to the base. -/
-public theorem comp_desc_of_comp_sigmaι {Y : Scheme.{u}} {q : Y ⟶ ∐ X} {i : I} {g : Y ⟶ X i}
-    (hg : g ≫ Sigma.ι X i = q) : g ≫ f i = q ≫ Sigma.desc f := by
+public theorem comp_desc_of_comp_sigmaι {Y : AlgebraicGeometry.Scheme.{u}} {q : Y ⟶ ∐ X} {i : I} {g : Y ⟶ X i}
+    (hg : g ≫ Sigma.ι X i = q) : g ≫ f i = q ≫ Limits.Sigma.desc f := by
   rw [← hg, ← Sigma.ι_comp_desc f i, Category.assoc]
 
 /-- A quasi-coherent descent datum for a family `{X i ⟶ T}`, read as one for the covering of
@@ -111,14 +113,14 @@ public noncomputable def restrictToSummands (D : QuasicoherentDescentData f) :
     QuasicoherentDescentData (fun i ↦ Sigma.ι X i) where
   obj :=
   { obj := D.obj.obj
-    hom _ q _ _ f₁ f₂ hf₁ hf₂ := D.obj.hom (q ≫ Sigma.desc f) f₁ f₂
+    hom _ q _ _ f₁ f₂ hf₁ hf₂ := D.obj.hom (q ≫ Limits.Sigma.desc f) f₁ f₂
       (comp_desc_of_comp_sigmaι hf₁) (comp_desc_of_comp_sigmaι hf₂)
     pullHom_hom _ _ g q q' hq _ _ f₁ f₂ hf₁ hf₂ gf₁ gf₂ hgf₁ hgf₂ :=
-      D.obj.pullHom_hom g (q ≫ Sigma.desc f) (q' ≫ Sigma.desc f) (by rw [← hq]; simp)
+      D.obj.pullHom_hom g (q ≫ Limits.Sigma.desc f) (q' ≫ Limits.Sigma.desc f) (by rw [← hq]; simp)
         f₁ f₂ (comp_desc_of_comp_sigmaι hf₁) (comp_desc_of_comp_sigmaι hf₂) gf₁ gf₂ hgf₁ hgf₂
-    hom_self _ q _ g hg := D.obj.hom_self (q ≫ Sigma.desc f) g (comp_desc_of_comp_sigmaι hg)
+    hom_self _ q _ g hg := D.obj.hom_self (q ≫ Limits.Sigma.desc f) g (comp_desc_of_comp_sigmaι hg)
     hom_comp _ q _ _ _ f₁ f₂ f₃ hf₁ hf₂ hf₃ :=
-      D.obj.hom_comp (q ≫ Sigma.desc f) f₁ f₂ f₃ (comp_desc_of_comp_sigmaι hf₁)
+      D.obj.hom_comp (q ≫ Limits.Sigma.desc f) f₁ f₂ f₃ (comp_desc_of_comp_sigmaι hf₁)
         (comp_desc_of_comp_sigmaι hf₂) (comp_desc_of_comp_sigmaι hf₃) }
   property := D.property
 
@@ -133,11 +135,11 @@ there is a quasi-coherent module on `∐ X i` restricting on each summand to `D.
 compatibly with every transition of `D`. -/
 public theorem isEffective_restrictToSummands (D : QuasicoherentDescentData f) :
     (restrictToSummands D).IsEffective :=
-  Stacks.Descent.isEffective_zariski (fun i ↦ Sigma.ι X i) (sigmaOpenCover X).iSup_opensRange _
+  Stacks.Descent.isEffective_zariski (fun i ↦ Sigma.ι X i) (AlgebraicGeometry.sigmaOpenCover X).iSup_opensRange _
 
 /-- A sheaf of modules on a scheme with no points has only the zero section over any open, the ring
 of functions there being the zero ring. -/
-public theorem subsingleton_sections_of_isEmpty {Y : Scheme.{u}} (M : Y.Modules) (U : Y.Opens)
+public theorem subsingleton_sections_of_isEmpty {Y : AlgebraicGeometry.Scheme.{u}} (M : Y.Modules) (U : Y.Opens)
     [IsEmpty Y] : Subsingleton Γ(M, U) := by
   have h : (0 : Γ(Y, U)) = 1 := Subsingleton.elim _ _
   refine ⟨fun x y ↦ ?_⟩
@@ -147,16 +149,16 @@ public theorem subsingleton_sections_of_isEmpty {Y : Scheme.{u}} (M : Y.Modules)
 
 /-- A scheme with no points carries exactly one morphism between any two of its sheaves of modules.
 -/
-public instance subsingleton_hom_of_isEmpty {Y : Scheme.{u}} [IsEmpty Y] (M N : Y.Modules) :
+public instance subsingleton_hom_of_isEmpty {Y : AlgebraicGeometry.Scheme.{u}} [IsEmpty Y] (M N : Y.Modules) :
     Subsingleton (M ⟶ N) := by
-  refine ⟨fun a b ↦ Scheme.Modules.hom_ext _ _ fun U ↦ ?_⟩
+  refine ⟨fun a b ↦ AlgebraicGeometry.Scheme.Modules.hom_ext _ _ fun U ↦ ?_⟩
   have := subsingleton_sections_of_isEmpty N U
   ext x
   exact Subsingleton.elim _ _
 
 /-- `AlgebraicGeometry.subsingleton_hom_of_isEmpty` at the pullback pseudofunctor's spelling of the
 category of sheaves of modules. -/
-public theorem subsingleton_hom_pseudofunctor {Y : Scheme.{u}} [IsEmpty Y]
+public theorem subsingleton_hom_pseudofunctor {Y : AlgebraicGeometry.Scheme.{u}} [IsEmpty Y]
     (M N : modulePullbackPseudofunctor.obj (.mk (op Y))) : Subsingleton (M ⟶ N) :=
   subsingleton_hom_of_isEmpty M N
 
@@ -164,8 +166,8 @@ public theorem subsingleton_hom_pseudofunctor {Y : Scheme.{u}} [IsEmpty Y]
 members of which receive a common morphism only from an empty scheme, an arbitrary family of
 morphisms of the restrictions of `A` and `B` to the members satisfies the compatibility condition
 required of a morphism of descent data. -/
-public noncomputable def disjointCoverDescentHom {Y : Scheme.{u}} (𝒰 : Scheme.OpenCover.{w} Y)
-    (hdisj : ∀ k l, k ≠ l → ∀ {V : Scheme.{u}} (a : V ⟶ 𝒰.X k) (b : V ⟶ 𝒰.X l),
+public noncomputable def disjointCoverDescentHom {Y : AlgebraicGeometry.Scheme.{u}} (𝒰 : AlgebraicGeometry.Scheme.OpenCover.{w} Y)
+    (hdisj : ∀ k l, k ≠ l → ∀ {V : AlgebraicGeometry.Scheme.{u}} (a : V ⟶ 𝒰.X k) (b : V ⟶ 𝒰.X l),
       a ≫ 𝒰.f k = b ≫ 𝒰.f l → IsEmpty V)
     (A B : Y.Modules)
     (φ : ∀ k, (modulePullbackPseudofunctor.map (𝒰.f k).op.toLoc).toFunctor.obj A ⟶
@@ -185,8 +187,8 @@ public noncomputable def disjointCoverDescentHom {Y : Scheme.{u}} (𝒰 : Scheme
 
 /-- Every family of morphisms of the restrictions of two sheaves of modules to the members of such
 a covering is the restriction of a morphism on the base. -/
-public theorem exists_hom_of_disjointCoverHoms {Y : Scheme.{u}} (𝒰 : Scheme.OpenCover.{w} Y)
-    (hdisj : ∀ k l, k ≠ l → ∀ {V : Scheme.{u}} (a : V ⟶ 𝒰.X k) (b : V ⟶ 𝒰.X l),
+public theorem exists_hom_of_disjointCoverHoms {Y : AlgebraicGeometry.Scheme.{u}} (𝒰 : AlgebraicGeometry.Scheme.OpenCover.{w} Y)
+    (hdisj : ∀ k l, k ≠ l → ∀ {V : AlgebraicGeometry.Scheme.{u}} (a : V ⟶ 𝒰.X k) (b : V ⟶ 𝒰.X l),
       a ≫ 𝒰.f k = b ≫ 𝒰.f l → IsEmpty V)
     (A B : Y.Modules)
     (φ : ∀ k, (modulePullbackPseudofunctor.map (𝒰.f k).op.toLoc).toFunctor.obj A ⟶
@@ -194,35 +196,35 @@ public theorem exists_hom_of_disjointCoverHoms {Y : Scheme.{u}} (𝒰 : Scheme.O
     ∃ ψ : A ⟶ B, ∀ k,
       (modulePullbackPseudofunctor.map (𝒰.f k).op.toLoc).toFunctor.map ψ = φ k := by
   let ff := Pseudofunctor.fullyFaithfulToDescentData modulePullbackPseudofunctor
-    (J := Scheme.zariskiTopology.{u}) (f := 𝒰.f) 𝒰.mem_grothendieckTopology
+    (J := AlgebraicGeometry.Scheme.zariskiTopology.{u}) (f := 𝒰.f) 𝒰.mem_grothendieckTopology
   refine ⟨ff.preimage (disjointCoverDescentHom 𝒰 hdisj A B φ), fun k ↦ ?_⟩
   have := ff.map_preimage (disjointCoverDescentHom 𝒰 hdisj A B φ)
   exact congrArg (fun η ↦ Pseudofunctor.DescentData.Hom.hom η k) this
 
 /-- A morphism of sheaves of modules is determined by its restrictions to the members of an open
 covering. -/
-public theorem injective_map_openCover {Y : Scheme.{u}} (𝒰 : Scheme.OpenCover.{w} Y)
+public theorem injective_map_openCover {Y : AlgebraicGeometry.Scheme.{u}} (𝒰 : AlgebraicGeometry.Scheme.OpenCover.{w} Y)
     (A B : Y.Modules) :
     Function.Injective (fun (ψ : A ⟶ B) k ↦
       (modulePullbackPseudofunctor.map (𝒰.f k).op.toLoc).toFunctor.map ψ) := by
   intro ψ ψ' h
   let ff := Pseudofunctor.fullyFaithfulToDescentData modulePullbackPseudofunctor
-    (J := Scheme.zariskiTopology.{u}) (f := 𝒰.f) 𝒰.mem_grothendieckTopology
+    (J := AlgebraicGeometry.Scheme.zariskiTopology.{u}) (f := 𝒰.f) 𝒰.mem_grothendieckTopology
   exact ff.map_injective (Pseudofunctor.DescentData.hom_ext (fun k ↦ congrFun h k))
 
-variable {Z : I → Scheme.{u}}
+variable {Z : I → AlgebraicGeometry.Scheme.{u}}
 
 /-- The covering of a coproduct of schemes by its summands generates a Zariski covering sieve. -/
 public theorem sigmaι_mem_zariskiTopology :
-    Sieve.ofArrows Z (fun k ↦ Sigma.ι Z k) ∈ Scheme.zariskiTopology.{u} (∐ Z) :=
-  (sigmaOpenCover Z).mem_grothendieckTopology
+    Sieve.ofArrows Z (fun k ↦ Sigma.ι Z k) ∈ AlgebraicGeometry.Scheme.zariskiTopology.{u} (∐ Z) :=
+  (AlgebraicGeometry.sigmaOpenCover Z).mem_grothendieckTopology
 
 /-- Two distinct summands of a coproduct of schemes receive a common morphism only from a scheme
 with no points. -/
-public theorem isEmpty_of_comp_sigmaOpenCover_eq (k l : I) (hkl : k ≠ l) {V : Scheme.{u}}
-    (a : V ⟶ (sigmaOpenCover Z).X k) (b : V ⟶ (sigmaOpenCover Z).X l)
-    (hab : a ≫ (sigmaOpenCover Z).f k = b ≫ (sigmaOpenCover Z).f l) : IsEmpty V :=
-  isEmpty_of_commSq_sigmaι_of_ne ⟨hab⟩ hkl
+public theorem isEmpty_of_comp_sigmaOpenCover_eq (k l : I) (hkl : k ≠ l) {V : AlgebraicGeometry.Scheme.{u}}
+    (a : V ⟶ (AlgebraicGeometry.sigmaOpenCover Z).X k) (b : V ⟶ (AlgebraicGeometry.sigmaOpenCover Z).X l)
+    (hab : a ≫ (AlgebraicGeometry.sigmaOpenCover Z).f k = b ≫ (AlgebraicGeometry.sigmaOpenCover Z).f l) : IsEmpty V :=
+  AlgebraicGeometry.isEmpty_of_commSq_sigmaι_of_ne ⟨hab⟩ hkl
 
 /-- Over a coproduct of schemes, a bare family of morphisms of the restrictions to the summands is
 a morphism of descent data for the summand covering. -/
@@ -231,8 +233,8 @@ public noncomputable def summandDescentHom (A B : (∐ Z).Modules)
       (modulePullbackPseudofunctor.map (Sigma.ι Z k).op.toLoc).toFunctor.obj B) :
     (modulePullbackPseudofunctor.toDescentData (fun k ↦ Sigma.ι Z k)).obj A ⟶
       (modulePullbackPseudofunctor.toDescentData (fun k ↦ Sigma.ι Z k)).obj B :=
-  have : Small.{u} (sigmaOpenCover Z).I₀ := ‹Small.{u} I›
-  disjointCoverDescentHom (sigmaOpenCover Z) isEmpty_of_comp_sigmaOpenCover_eq A B φ
+  have : Small.{u} (AlgebraicGeometry.sigmaOpenCover Z).I₀ := ‹Small.{u} I›
+  disjointCoverDescentHom (AlgebraicGeometry.sigmaOpenCover Z) isEmpty_of_comp_sigmaOpenCover_eq A B φ
 
 /-- Every family of morphisms of the restrictions of two sheaves of modules on `∐ Z k` to the
 summands — with no compatibility condition imposed — is the restriction of a morphism on `∐ Z k`.
@@ -242,15 +244,15 @@ public theorem exists_hom_of_summandHoms (A B : (∐ Z).Modules)
       (modulePullbackPseudofunctor.map (Sigma.ι Z k).op.toLoc).toFunctor.obj B) :
     ∃ ψ : A ⟶ B, ∀ k,
       (modulePullbackPseudofunctor.map (Sigma.ι Z k).op.toLoc).toFunctor.map ψ = φ k :=
-  have : Small.{u} (sigmaOpenCover Z).I₀ := ‹Small.{u} I›
-  exists_hom_of_disjointCoverHoms (sigmaOpenCover Z) isEmpty_of_comp_sigmaOpenCover_eq A B φ
+  have : Small.{u} (AlgebraicGeometry.sigmaOpenCover Z).I₀ := ‹Small.{u} I›
+  exists_hom_of_disjointCoverHoms (AlgebraicGeometry.sigmaOpenCover Z) isEmpty_of_comp_sigmaOpenCover_eq A B φ
 
 /-- A morphism of sheaves of modules on a coproduct of schemes is determined by its restrictions to
 the summands. -/
 public theorem injective_map_sigmaι (A B : (∐ Z).Modules) :
     Function.Injective (fun (ψ : A ⟶ B) k ↦
       (modulePullbackPseudofunctor.map (Sigma.ι Z k).op.toLoc).toFunctor.map ψ) :=
-  injective_map_openCover (sigmaOpenCover Z) A B
+  injective_map_openCover (AlgebraicGeometry.sigmaOpenCover Z) A B
 
 /-- Restriction to the summands is a bijection from the morphisms `A ⟶ B` of sheaves of modules
 on `∐ Z k` onto the families of morphisms of their restrictions, with no compatibility condition
@@ -310,7 +312,7 @@ end PullHom
 
 /-- The pullback of a sheaf of modules along a morphism of schemes, in the spelling of
 `AlgebraicGeometry.modulePullbackPseudofunctor`. -/
-public noncomputable abbrev pullMod {Y Z : Scheme.{u}} (g : Y ⟶ Z)
+public noncomputable abbrev pullMod {Y Z : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ Z)
     (M : modulePullbackPseudofunctor.obj (.mk (op Z))) :
     modulePullbackPseudofunctor.obj (.mk (op Y)) :=
   (modulePullbackPseudofunctor.map g.op.toLoc).toFunctor.obj M
@@ -318,42 +320,42 @@ public noncomputable abbrev pullMod {Y Z : Scheme.{u}} (g : Y ⟶ Z)
 section Covers
 
 /-- The index type of the summand covering of `∐ Z k` is `u`-small. -/
-local instance smallSigmaOpenCoverIndex : Small.{u} (sigmaOpenCover Z).I₀ := ‹Small.{u} I›
+local instance smallSigmaOpenCoverIndex : Small.{u} (AlgebraicGeometry.sigmaOpenCover Z).I₀ := ‹Small.{u} I›
 
 /-- An open covering of a scheme has no overlaps when only a scheme with no points maps compatibly
 to two distinct members. -/
-public def NoOverlap {Y : Scheme.{u}} (𝒰 : Scheme.OpenCover.{w} Y) : Prop :=
-  ∀ k l, k ≠ l → ∀ {V : Scheme.{u}} (a : V ⟶ 𝒰.X k) (b : V ⟶ 𝒰.X l),
+public def NoOverlap {Y : AlgebraicGeometry.Scheme.{u}} (𝒰 : AlgebraicGeometry.Scheme.OpenCover.{w} Y) : Prop :=
+  ∀ k l, k ≠ l → ∀ {V : AlgebraicGeometry.Scheme.{u}} (a : V ⟶ 𝒰.X k) (b : V ⟶ 𝒰.X l),
     a ≫ 𝒰.f k = b ≫ 𝒰.f l → IsEmpty V
 
 /-- The summand covering of a coproduct of schemes has no overlaps. -/
-public theorem noOverlap_sigmaOpenCover : NoOverlap (sigmaOpenCover Z) :=
+public theorem noOverlap_sigmaOpenCover : NoOverlap (AlgebraicGeometry.sigmaOpenCover Z) :=
   isEmpty_of_comp_sigmaOpenCover_eq
 
 /-- The one-member open covering of a scheme by itself. -/
-public noncomputable def selfCover (Y : Scheme.{u}) : Scheme.OpenCover.{w} Y :=
-  Scheme.Cover.mkOfCovers PUnit.{w + 1} (fun _ ↦ Y) (fun _ ↦ 𝟙 Y) fun x ↦ ⟨⟨⟩, x, by simp⟩
+public noncomputable def selfCover (Y : AlgebraicGeometry.Scheme.{u}) : AlgebraicGeometry.Scheme.OpenCover.{w} Y :=
+  AlgebraicGeometry.Scheme.Cover.mkOfCovers PUnit.{w + 1} (fun _ ↦ Y) (fun _ ↦ 𝟙 Y) fun x ↦ ⟨⟨⟩, x, by simp⟩
 
 /-- The one-member covering has no overlaps, there being no two distinct members. -/
-public theorem noOverlap_selfCover (Y : Scheme.{u}) : NoOverlap (selfCover.{w} Y) :=
+public theorem noOverlap_selfCover (Y : AlgebraicGeometry.Scheme.{u}) : NoOverlap (selfCover.{w} Y) :=
   fun k l hkl ↦ absurd (Subsingleton.elim (α := PUnit.{w + 1}) k l) hkl
 
 /-- The refinement of an open covering making a given morphism factor through the members of a
 covering of its target: its members are the fibre products `𝒰.X k ×_{Z'} 𝒲.X m`, indexed by pairs.
 -/
-public noncomputable def refineCover {Y Z' : Scheme.{u}} (𝒰 : Scheme.OpenCover.{w} Y)
-    (𝒲 : Scheme.OpenCover.{w} Z') (u : Y ⟶ Z') : Scheme.OpenCover.{w} Y :=
-  Scheme.Cover.mkOfCovers (𝒰.I₀ × 𝒲.I₀) (fun k ↦ pullback (𝒰.f k.1 ≫ u) (𝒲.f k.2))
+public noncomputable def refineCover {Y Z' : AlgebraicGeometry.Scheme.{u}} (𝒰 : AlgebraicGeometry.Scheme.OpenCover.{w} Y)
+    (𝒲 : AlgebraicGeometry.Scheme.OpenCover.{w} Z') (u : Y ⟶ Z') : AlgebraicGeometry.Scheme.OpenCover.{w} Y :=
+  AlgebraicGeometry.Scheme.Cover.mkOfCovers (𝒰.I₀ × 𝒲.I₀) (fun k ↦ pullback (𝒰.f k.1 ≫ u) (𝒲.f k.2))
     (fun k ↦ pullback.fst _ _ ≫ 𝒰.f k.1)
     (fun x ↦ by
       obtain ⟨k, y, rfl⟩ := 𝒰.exists_eq x
       obtain ⟨m, z, hz⟩ := 𝒲.exists_eq ((𝒰.f k ≫ u) y)
-      obtain ⟨p, hp₁, -⟩ := Scheme.Pullback.exists_preimage_pullback
+      obtain ⟨p, hp₁, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
         (f := 𝒰.f k ≫ u) (g := 𝒲.f m) y z hz.symm
-      exact ⟨(k, m), p, by rw [Scheme.Hom.comp_apply, hp₁]⟩)
+      exact ⟨(k, m), p, by rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hp₁]⟩)
     (fun _ ↦ inferInstance)
 
-variable {Y Z' : Scheme.{u}} (𝒰 : Scheme.OpenCover.{w} Y) (𝒲 : Scheme.OpenCover.{w} Z')
+variable {Y Z' : AlgebraicGeometry.Scheme.{u}} (𝒰 : AlgebraicGeometry.Scheme.OpenCover.{w} Y) (𝒲 : AlgebraicGeometry.Scheme.OpenCover.{w} Z')
   (u : Y ⟶ Z')
 
 /-- The projection of a member of `AlgebraicGeometry.refineCover` to a member of `𝒰`. -/
@@ -396,13 +398,13 @@ end Covers
 
 section Gluing
 
-variable {V : Scheme.{u}} {Z₁ Z₂ : Scheme.{u}}
+variable {V : AlgebraicGeometry.Scheme.{u}} {Z₁ Z₂ : AlgebraicGeometry.Scheme.{u}}
   {M₁ : modulePullbackPseudofunctor.obj (.mk (op Z₁))}
   {M₂ : modulePullbackPseudofunctor.obj (.mk (op Z₂))}
 
 /-- The comparison isomorphism of the pullback pseudofunctor at a factorization `g ≫ p = gp`: the
 pullback along `gp` of a sheaf of modules is the pullback along `g` of its pullback along `p`. -/
-public noncomputable def pullModComp {Y' Y : Scheme.{u}} (g : Y' ⟶ Y) (p : Y ⟶ Z₁)
+public noncomputable def pullModComp {Y' Y : AlgebraicGeometry.Scheme.{u}} (g : Y' ⟶ Y) (p : Y ⟶ Z₁)
     (gp : Y' ⟶ Z₁) (h : g ≫ p = gp) (M : modulePullbackPseudofunctor.obj (.mk (op Z₁))) :
     pullMod gp M ≅ pullMod g (pullMod p M) :=
   (Cat.Hom.toNatIso (modulePullbackPseudofunctor.mapComp' p.op.toLoc g.op.toLoc gp.op.toLoc
@@ -410,7 +412,7 @@ public noncomputable def pullModComp {Y' Y : Scheme.{u}} (g : Y' ⟶ Y) (p : Y �
 
 /-- The comparison isomorphism of the pullback pseudofunctor at the identity: the pullback of a
 sheaf of modules along an identity is the sheaf itself. -/
-public noncomputable def pullModId (Y : Scheme.{u})
+public noncomputable def pullModId (Y : AlgebraicGeometry.Scheme.{u})
     (M : modulePullbackPseudofunctor.obj (.mk (op Y))) : pullMod (𝟙 Y) M ≅ M :=
   (Cat.Hom.toNatIso (modulePullbackPseudofunctor.mapId (.mk (op Y)))).app M
 
@@ -421,8 +423,8 @@ public theorem hom_eq_of_isEmpty {g₁ : V ⟶ Z₁} {g₂ : V ⟶ Z₂} [IsEmpt
 
 /-- `CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom` is conjugation of the pullback of
 a morphism by the comparison isomorphisms. -/
-public theorem pullHom_eq_conj {Y : Scheme.{u}} {f₁ : Y ⟶ Z₁} {f₂ : Y ⟶ Z₂}
-    (φ : pullMod f₁ M₁ ⟶ pullMod f₂ M₂) {Y' : Scheme.{u}} (g : Y' ⟶ Y) (gf₁ : Y' ⟶ Z₁)
+public theorem pullHom_eq_conj {Y : AlgebraicGeometry.Scheme.{u}} {f₁ : Y ⟶ Z₁} {f₂ : Y ⟶ Z₂}
+    (φ : pullMod f₁ M₁ ⟶ pullMod f₂ M₂) {Y' : AlgebraicGeometry.Scheme.{u}} (g : Y' ⟶ Y) (gf₁ : Y' ⟶ Z₁)
     (gf₂ : Y' ⟶ Z₂) (h₁ : g ≫ f₁ = gf₁) (h₂ : g ≫ f₂ = gf₂) :
     pullHom φ g gf₁ gf₂ h₁ h₂ = (pullModComp g f₁ gf₁ h₁ M₁).hom ≫
       (modulePullbackPseudofunctor.map g.op.toLoc).toFunctor.map φ ≫
@@ -430,7 +432,7 @@ public theorem pullHom_eq_conj {Y : Scheme.{u}} {f₁ : Y ⟶ Z₁} {f₂ : Y �
 
 /-- `AlgebraicGeometry.injective_map_openCover` at the pullback pseudofunctor's spelling of the
 category of sheaves of modules. -/
-public theorem injective_map_openCover' {Y : Scheme.{u}} (𝒰 : Scheme.OpenCover.{w} Y)
+public theorem injective_map_openCover' {Y : AlgebraicGeometry.Scheme.{u}} (𝒰 : AlgebraicGeometry.Scheme.OpenCover.{w} Y)
     (A B : modulePullbackPseudofunctor.obj (.mk (op Y))) :
     Function.Injective (fun (ψ : A ⟶ B) k ↦
       (modulePullbackPseudofunctor.map (𝒰.f k).op.toLoc).toFunctor.map ψ) :=
@@ -438,7 +440,7 @@ public theorem injective_map_openCover' {Y : Scheme.{u}} (𝒰 : Scheme.OpenCove
 
 /-- `AlgebraicGeometry.exists_hom_of_disjointCoverHoms` at the pullback pseudofunctor's spelling of
 the category of sheaves of modules. -/
-public theorem exists_hom_of_disjointCoverHoms' {Y : Scheme.{u}} (𝒰 : Scheme.OpenCover.{w} Y)
+public theorem exists_hom_of_disjointCoverHoms' {Y : AlgebraicGeometry.Scheme.{u}} (𝒰 : AlgebraicGeometry.Scheme.OpenCover.{w} Y)
     (hdisj : NoOverlap 𝒰) (A B : modulePullbackPseudofunctor.obj (.mk (op Y)))
     (φ : ∀ k, pullMod (𝒰.f k) A ⟶ pullMod (𝒰.f k) B) :
     ∃ ψ : A ⟶ B, ∀ k,
@@ -447,7 +449,7 @@ public theorem exists_hom_of_disjointCoverHoms' {Y : Scheme.{u}} (𝒰 : Scheme.
 
 /-- A morphism between pullbacks of sheaves of modules is determined by its restrictions to the
 members of an open covering. -/
-public theorem pullHom_ext (𝒱 : Scheme.OpenCover.{w} V) {g₁ : V ⟶ Z₁} {g₂ : V ⟶ Z₂}
+public theorem pullHom_ext (𝒱 : AlgebraicGeometry.Scheme.OpenCover.{w} V) {g₁ : V ⟶ Z₁} {g₂ : V ⟶ Z₂}
     (gf₁ : ∀ k, 𝒱.X k ⟶ Z₁) (gf₂ : ∀ k, 𝒱.X k ⟶ Z₂) (h₁ : ∀ k, 𝒱.f k ≫ g₁ = gf₁ k)
     (h₂ : ∀ k, 𝒱.f k ≫ g₂ = gf₂ k) {ψ ψ' : pullMod g₁ M₁ ⟶ pullMod g₂ M₂}
     (h : ∀ k, pullHom ψ (𝒱.f k) (gf₁ k) (gf₂ k) (h₁ k) (h₂ k) =
@@ -459,7 +461,7 @@ public theorem pullHom_ext (𝒱 : Scheme.OpenCover.{w} V) {g₁ : V ⟶ Z₁} {
 
 /-- A morphism between pullbacks of sheaves of modules can be glued from an arbitrary family of
 restrictions to the members of an overlap-free open covering. -/
-public theorem exists_pullHom (𝒱 : Scheme.OpenCover.{w} V) (h𝒱 : NoOverlap 𝒱)
+public theorem exists_pullHom (𝒱 : AlgebraicGeometry.Scheme.OpenCover.{w} V) (h𝒱 : NoOverlap 𝒱)
     (g₁ : V ⟶ Z₁) (g₂ : V ⟶ Z₂) (gf₁ : ∀ k, 𝒱.X k ⟶ Z₁) (gf₂ : ∀ k, 𝒱.X k ⟶ Z₂)
     (h₁ : ∀ k, 𝒱.f k ≫ g₁ = gf₁ k) (h₂ : ∀ k, 𝒱.f k ≫ g₂ = gf₂ k)
     (φ : ∀ k, pullMod (gf₁ k) M₁ ⟶ pullMod (gf₂ k) M₂) :
@@ -474,7 +476,7 @@ public theorem exists_pullHom (𝒱 : Scheme.OpenCover.{w} V) (h𝒱 : NoOverlap
 
 /-- The pullback of a morphism depends only on the morphism it is pulled back along, the
 factorizations being propositions. -/
-public theorem pullHom_congr_mor {Y : Scheme.{u}} {f₁ : V ⟶ Z₁} {f₂ : V ⟶ Z₂}
+public theorem pullHom_congr_mor {Y : AlgebraicGeometry.Scheme.{u}} {f₁ : V ⟶ Z₁} {f₂ : V ⟶ Z₂}
     (φ : pullMod f₁ M₁ ⟶ pullMod f₂ M₂) {g g' : Y ⟶ V} (hg : g = g') (gf₁ : Y ⟶ Z₁)
     (gf₂ : Y ⟶ Z₂) (h₁ : g ≫ f₁ = gf₁) (h₂ : g ≫ f₂ = gf₂) (h₁' : g' ≫ f₁ = gf₁)
     (h₂' : g' ≫ f₂ = gf₂) :
@@ -483,7 +485,7 @@ public theorem pullHom_congr_mor {Y : Scheme.{u}} {f₁ : V ⟶ Z₁} {f₂ : V 
 
 /-- `AlgebraicGeometry.pullHom_ext` with the factorizations through the members of the covering
 taken to be the composites. -/
-private theorem pullHom_ext_comp (𝒱 : Scheme.OpenCover.{w} V) {g₁ : V ⟶ Z₁} {g₂ : V ⟶ Z₂}
+private theorem pullHom_ext_comp (𝒱 : AlgebraicGeometry.Scheme.OpenCover.{w} V) {g₁ : V ⟶ Z₁} {g₂ : V ⟶ Z₂}
     {ψ ψ' : pullMod g₁ M₁ ⟶ pullMod g₂ M₂}
     (h : ∀ k, pullHom ψ (𝒱.f k) (𝒱.f k ≫ g₁) (𝒱.f k ≫ g₂) rfl rfl =
       pullHom ψ' (𝒱.f k) (𝒱.f k ≫ g₁) (𝒱.f k ≫ g₂) rfl rfl) : ψ = ψ' :=
@@ -495,8 +497,8 @@ section Summands
 
 /-- A morphism into a summand which lies over a morphism to the coproduct lies, after composition
 with the structure morphism of the family, over the corresponding morphism to the base. -/
-public theorem comp_f_eq_of_comp_sigmaι {V V' : Scheme.{u}} {q : V ⟶ T} {u : V ⟶ ∐ X}
-    (hu : u ≫ Sigma.desc f = q) {h : V' ⟶ V} {i : I} {a : V' ⟶ X i}
+public theorem comp_f_eq_of_comp_sigmaι {V V' : AlgebraicGeometry.Scheme.{u}} {q : V ⟶ T} {u : V ⟶ ∐ X}
+    (hu : u ≫ Limits.Sigma.desc f = q) {h : V' ⟶ V} {i : I} {a : V' ⟶ X i}
     (ha : a ≫ Sigma.ι X i = h ≫ u) : a ≫ f i = h ≫ q := by
   rw [comp_desc_of_comp_sigmaι ha, Category.assoc, hu]
 
@@ -511,7 +513,7 @@ public noncomputable def summandBaseIso (i : I) :
 
 /-- The comparison at a morphism into a summand: for `a : V ⟶ X i` lying over `u : V ⟶ ∐ X`, the
 pullback of `N` along `u` is the pullback along `a` of the `i`-th component of `D`. -/
-public noncomputable def summandCompAt {V : Scheme.{u}} {i : I} (a : V ⟶ X i) (u : V ⟶ ∐ X)
+public noncomputable def summandCompAt {V : AlgebraicGeometry.Scheme.{u}} {i : I} (a : V ⟶ X i) (u : V ⟶ ∐ X)
     (hu : a ≫ Sigma.ι X i = u) : pullMod u N ≅ pullMod a (D.component i) where
   hom := pullHom (summandBaseIso D N κ i).hom a u a hu (Category.comp_id a)
   inv := pullHom (summandBaseIso D N κ i).inv a a u (Category.comp_id a) hu
@@ -523,14 +525,14 @@ public noncomputable def summandCompAt {V : Scheme.{u}} {i : I} (a : V ⟶ X i) 
       (Category.comp_id a) hu (Category.comp_id a), Iso.inv_hom_id, pullHom_one]
 
 /-- The comparison at a morphism into a summand is compatible with further pullback. -/
-public theorem pullHom_summandCompAt_hom {V V' : Scheme.{u}} {i : I} (a : V ⟶ X i)
+public theorem pullHom_summandCompAt_hom {V V' : AlgebraicGeometry.Scheme.{u}} {i : I} (a : V ⟶ X i)
     (u : V ⟶ ∐ X) (hu : a ≫ Sigma.ι X i = u) (h : V' ⟶ V) (u' : V' ⟶ ∐ X) (hu' : h ≫ u = u') :
     pullHom (summandCompAt D N κ a u hu).hom h u' (h ≫ a) hu' rfl =
       (summandCompAt D N κ (h ≫ a) u' (by rw [Category.assoc, hu, hu'])).hom :=
   pullHom_pullHom _ a u a h u' (h ≫ a) hu (Category.comp_id a) hu' rfl
 
 /-- The inverse comparison at a morphism into a summand is compatible with further pullback. -/
-public theorem pullHom_summandCompAt_inv {V V' : Scheme.{u}} {i : I} (a : V ⟶ X i)
+public theorem pullHom_summandCompAt_inv {V V' : AlgebraicGeometry.Scheme.{u}} {i : I} (a : V ⟶ X i)
     (u : V ⟶ ∐ X) (hu : a ≫ Sigma.ι X i = u) (h : V' ⟶ V) (u' : V' ⟶ ∐ X) (hu' : h ≫ u = u') :
     pullHom (summandCompAt D N κ a u hu).inv h (h ≫ a) u' rfl hu' =
       (summandCompAt D N κ (h ≫ a) u' (by rw [Category.assoc, hu, hu'])).inv :=
@@ -538,7 +540,7 @@ public theorem pullHom_summandCompAt_inv {V V' : Scheme.{u}} {i : I} (a : V ⟶ 
 
 /-- The transition of the coproduct datum at a pair of morphisms factoring through summands: the
 transition of `D` between the two components, conjugated by the comparisons. -/
-public noncomputable def summandTransition {V : Scheme.{u}} (q : V ⟶ T) (u v : V ⟶ ∐ X)
+public noncomputable def summandTransition {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ T) (u v : V ⟶ ∐ X)
     {i j : I} (a : V ⟶ X i) (b : V ⟶ X j) (hu : a ≫ Sigma.ι X i = u)
     (hv : b ≫ Sigma.ι X j = v) (ha : a ≫ f i = q) (hb : b ≫ f j = q) :
     pullMod u N ⟶ pullMod v N :=
@@ -546,7 +548,7 @@ public noncomputable def summandTransition {V : Scheme.{u}} (q : V ⟶ T) (u v :
 
 /-- `AlgebraicGeometry.summandTransition` does not depend on the factorizations through summands,
 nor on the morphism to the base they lie over. -/
-public theorem summandTransition_congr {V : Scheme.{u}} {q q' : V ⟶ T} {u v : V ⟶ ∐ X}
+public theorem summandTransition_congr {V : AlgebraicGeometry.Scheme.{u}} {q q' : V ⟶ T} {u v : V ⟶ ∐ X}
     {i j i' j' : I} (a : V ⟶ X i) (b : V ⟶ X j) (a' : V ⟶ X i')
     (b' : V ⟶ X j') (hu : a ≫ Sigma.ι X i = u) (hv : b ≫ Sigma.ι X j = v)
     (hu' : a' ≫ Sigma.ι X i' = u) (hv' : b' ≫ Sigma.ι X j' = v) (ha : a ≫ f i = q)
@@ -559,13 +561,13 @@ public theorem summandTransition_congr {V : Scheme.{u}} {q q' : V ⟶ T} {u v : 
     rcases eq_or_ne j j' with rfl | hne
     · obtain rfl : b = b' := (cancel_mono (Sigma.ι X j)).mp (hv.trans hv'.symm)
       rfl
-    · have : IsEmpty V := isEmpty_of_commSq_sigmaι_of_ne ⟨hv.trans hv'.symm⟩ hne
+    · have : IsEmpty V := AlgebraicGeometry.isEmpty_of_commSq_sigmaι_of_ne ⟨hv.trans hv'.symm⟩ hne
       exact hom_eq_of_isEmpty _ _
-  · have : IsEmpty V := isEmpty_of_commSq_sigmaι_of_ne ⟨hu.trans hu'.symm⟩ hne
+  · have : IsEmpty V := AlgebraicGeometry.isEmpty_of_commSq_sigmaι_of_ne ⟨hu.trans hu'.symm⟩ hne
     exact hom_eq_of_isEmpty _ _
 
 /-- `AlgebraicGeometry.summandTransition` is compatible with pullback. -/
-public theorem pullHom_summandTransition {V V' : Scheme.{u}} (q : V ⟶ T) (u v : V ⟶ ∐ X)
+public theorem pullHom_summandTransition {V V' : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ T) (u v : V ⟶ ∐ X)
     {i j : I} (a : V ⟶ X i) (b : V ⟶ X j) (hu : a ≫ Sigma.ι X i = u)
     (hv : b ≫ Sigma.ι X j = v) (ha : a ≫ f i = q) (hb : b ≫ f j = q) (h : V' ⟶ V)
     (u' v' : V' ⟶ ∐ X) (hu' : h ≫ u = u') (hv' : h ≫ v = v') :
@@ -580,13 +582,13 @@ public theorem pullHom_summandTransition {V V' : Scheme.{u}} (q : V ⟶ T) (u v 
     pullHom_summandCompAt_inv]
 
 /-- `AlgebraicGeometry.summandTransition` at a repeated morphism is the identity. -/
-public theorem summandTransition_self {V : Scheme.{u}} (q : V ⟶ T) (u : V ⟶ ∐ X) {i : I}
+public theorem summandTransition_self {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ T) (u : V ⟶ ∐ X) {i : I}
     (a : V ⟶ X i) (hu : a ≫ Sigma.ι X i = u) (ha : a ≫ f i = q) :
     summandTransition D N κ q u u a a hu hu ha ha = 𝟙 _ := by
   simp only [summandTransition, D.obj.hom_self q a ha, Category.id_comp, Iso.hom_inv_id]
 
 /-- The transitions `AlgebraicGeometry.summandTransition` compose. -/
-public theorem summandTransition_comp {V : Scheme.{u}} (q : V ⟶ T) (u v u₃ : V ⟶ ∐ X)
+public theorem summandTransition_comp {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ T) (u v u₃ : V ⟶ ∐ X)
     {i j k : I} (a : V ⟶ X i) (b : V ⟶ X j) (c : V ⟶ X k) (hu : a ≫ Sigma.ι X i = u)
     (hv : b ≫ Sigma.ι X j = v) (hw : c ≫ Sigma.ι X k = u₃) (ha : a ≫ f i = q)
     (hb : b ≫ f j = q) (hc : c ≫ f k = q) :
@@ -598,23 +600,23 @@ public theorem summandTransition_comp {V : Scheme.{u}} (q : V ⟶ T) (u v u₃ :
 
 /-- An overlap-free covering can be refined, overlap-free, so that one further morphism to a
 coproduct of schemes factors through summands on each member. -/
-public theorem exists_splitStep {V : Scheme.{u}} (𝒰 : Scheme.OpenCover.{w} V)
+public theorem exists_splitStep {V : AlgebraicGeometry.Scheme.{u}} (𝒰 : AlgebraicGeometry.Scheme.OpenCover.{w} V)
     (h𝒰 : NoOverlap 𝒰) (u : V ⟶ ∐ X) :
-    ∃ (𝒰' : Scheme.OpenCover.{w} V) (_ : NoOverlap 𝒰') (ρ : 𝒰'.I₀ → 𝒰.I₀)
+    ∃ (𝒰' : AlgebraicGeometry.Scheme.OpenCover.{w} V) (_ : NoOverlap 𝒰') (ρ : 𝒰'.I₀ → 𝒰.I₀)
       (θ : ∀ k, 𝒰'.X k ⟶ 𝒰.X (ρ k)) (iu : 𝒰'.I₀ → I) (A : ∀ k, 𝒰'.X k ⟶ X (iu k)),
       (∀ k, θ k ≫ 𝒰.f (ρ k) = 𝒰'.f k) ∧
         (∀ k, 𝒰'.f k ≫ u = A k ≫ Sigma.ι X (iu k)) :=
-  ⟨refineCover 𝒰 (sigmaOpenCover X) u,
+  ⟨refineCover 𝒰 (AlgebraicGeometry.sigmaOpenCover X) u,
     noOverlap_refineCover _ _ _ h𝒰 noOverlap_sigmaOpenCover, fun k ↦ k.1,
-    fun k ↦ refineCoverFst 𝒰 (sigmaOpenCover X) u k, fun k ↦ k.2,
-    fun k ↦ refineCoverSnd 𝒰 (sigmaOpenCover X) u k,
-    fun k ↦ refineCoverFst_f 𝒰 (sigmaOpenCover X) u k,
-    fun k ↦ refineCover_f_comp 𝒰 (sigmaOpenCover X) u k⟩
+    fun k ↦ refineCoverFst 𝒰 (AlgebraicGeometry.sigmaOpenCover X) u k, fun k ↦ k.2,
+    fun k ↦ refineCoverSnd 𝒰 (AlgebraicGeometry.sigmaOpenCover X) u k,
+    fun k ↦ refineCoverFst_f 𝒰 (AlgebraicGeometry.sigmaOpenCover X) u k,
+    fun k ↦ refineCover_f_comp 𝒰 (AlgebraicGeometry.sigmaOpenCover X) u k⟩
 
 /-- A scheme admits an overlap-free open covering on which two given morphisms to a coproduct of
 schemes both factor through summands. -/
-public theorem exists_splitCover₂ (V : Scheme.{u}) (u v : V ⟶ ∐ X) :
-    ∃ (𝒞 : Scheme.OpenCover.{w} V) (_ : NoOverlap 𝒞) (ia ib : 𝒞.I₀ → I)
+public theorem exists_splitCover₂ (V : AlgebraicGeometry.Scheme.{u}) (u v : V ⟶ ∐ X) :
+    ∃ (𝒞 : AlgebraicGeometry.Scheme.OpenCover.{w} V) (_ : NoOverlap 𝒞) (ia ib : 𝒞.I₀ → I)
       (A : ∀ k, 𝒞.X k ⟶ X (ia k)) (B : ∀ k, 𝒞.X k ⟶ X (ib k)),
       (∀ k, 𝒞.f k ≫ u = A k ≫ Sigma.ι X (ia k)) ∧
         (∀ k, 𝒞.f k ≫ v = B k ≫ Sigma.ι X (ib k)) := by
@@ -626,8 +628,8 @@ public theorem exists_splitCover₂ (V : Scheme.{u}) (u v : V ⟶ ∐ X) :
 
 /-- Any morphism factors, locally on a refinement of its source, through the members of a given
 open covering of its target. -/
-public theorem exists_factorCover {V V' : Scheme.{u}} (𝒞 : Scheme.OpenCover.{w} V)
-    (h : V' ⟶ V) : ∃ (𝒟 : Scheme.OpenCover.{w} V') (μ : 𝒟.I₀ → 𝒞.I₀)
+public theorem exists_factorCover {V V' : AlgebraicGeometry.Scheme.{u}} (𝒞 : AlgebraicGeometry.Scheme.OpenCover.{w} V)
+    (h : V' ⟶ V) : ∃ (𝒟 : AlgebraicGeometry.Scheme.OpenCover.{w} V') (μ : 𝒟.I₀ → 𝒞.I₀)
       (C : ∀ m, 𝒟.X m ⟶ 𝒞.X (μ m)), ∀ m, 𝒟.f m ≫ h = C m ≫ 𝒞.f (μ m) :=
   ⟨refineCover (selfCover V') 𝒞 h, fun m ↦ m.2, fun m ↦ refineCoverSnd _ _ _ m,
     fun m ↦ refineCover_f_comp _ _ _ m⟩
@@ -635,8 +637,8 @@ public theorem exists_factorCover {V V' : Scheme.{u}} (𝒞 : Scheme.OpenCover.{
 /-- A morphism of pullbacks of `N` that restricts to the transitions of `D` on the members of a
 covering on which `u` and `v` factor through summands restricts to them along every morphism along
 which `u` and `v` factor through summands. -/
-public theorem pullHom_eq_summandTransition {V : Scheme.{u}} (q : V ⟶ T) (u v : V ⟶ ∐ X)
-    (hu : u ≫ Sigma.desc f = q) (hv : v ≫ Sigma.desc f = q) (𝒞 : Scheme.OpenCover.{w} V)
+public theorem pullHom_eq_summandTransition {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ T) (u v : V ⟶ ∐ X)
+    (hu : u ≫ Limits.Sigma.desc f = q) (hv : v ≫ Limits.Sigma.desc f = q) (𝒞 : AlgebraicGeometry.Scheme.OpenCover.{w} V)
     (ia ib : 𝒞.I₀ → I) (A : ∀ k, 𝒞.X k ⟶ X (ia k)) (B : ∀ k, 𝒞.X k ⟶ X (ib k))
     (hA : ∀ k, 𝒞.f k ≫ u = A k ≫ Sigma.ι X (ia k))
     (hB : ∀ k, 𝒞.f k ≫ v = B k ≫ Sigma.ι X (ib k)) (ψ : pullMod u N ⟶ pullMod v N)
@@ -644,7 +646,7 @@ public theorem pullHom_eq_summandTransition {V : Scheme.{u}} (q : V ⟶ T) (u v 
       summandTransition D N κ (𝒞.f k ≫ q) (𝒞.f k ≫ u) (𝒞.f k ≫ v) (A k) (B k)
         (hA k).symm (hB k).symm (comp_f_eq_of_comp_sigmaι hu (hA k).symm)
         (comp_f_eq_of_comp_sigmaι hv (hB k).symm))
-    {V' : Scheme.{u}} (h : V' ⟶ V) {i j : I} (a : V' ⟶ X i) (b : V' ⟶ X j)
+    {V' : AlgebraicGeometry.Scheme.{u}} (h : V' ⟶ V) {i j : I} (a : V' ⟶ X i) (b : V' ⟶ X j)
     (ha : a ≫ Sigma.ι X i = h ≫ u) (hb : b ≫ Sigma.ι X j = h ≫ v) :
     pullHom ψ h (h ≫ u) (h ≫ v) rfl rfl =
       summandTransition D N κ (h ≫ q) (h ≫ u) (h ≫ v) a b ha hb
@@ -673,9 +675,9 @@ public theorem pullHom_eq_summandTransition {V : Scheme.{u}} (q : V ⟶ T) (u v 
 /-- For two morphisms `u v : V ⟶ ∐ X` lying over a common `q : V ⟶ T` there is a morphism
 `u^* N ⟶ v^* N` whose restriction along *any* morphism `h : V' ⟶ V` along which `u` and `v` factor
 through summands is the corresponding transition of `D`. -/
-public theorem exists_sigmaTransition {V : Scheme.{u}} (q : V ⟶ T) (u v : V ⟶ ∐ X)
-    (hu : u ≫ Sigma.desc f = q) (hv : v ≫ Sigma.desc f = q) :
-    ∃ ψ : pullMod u N ⟶ pullMod v N, ∀ {V' : Scheme.{u}} (h : V' ⟶ V) {i j : I}
+public theorem exists_sigmaTransition {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ T) (u v : V ⟶ ∐ X)
+    (hu : u ≫ Limits.Sigma.desc f = q) (hv : v ≫ Limits.Sigma.desc f = q) :
+    ∃ ψ : pullMod u N ⟶ pullMod v N, ∀ {V' : AlgebraicGeometry.Scheme.{u}} (h : V' ⟶ V) {i j : I}
       (a : V' ⟶ X i) (b : V' ⟶ X j) (ha : a ≫ Sigma.ι X i = h ≫ u)
       (hb : b ≫ Sigma.ι X j = h ≫ v),
       pullHom ψ h (h ≫ u) (h ≫ v) rfl rfl =
@@ -691,8 +693,8 @@ public theorem exists_sigmaTransition {V : Scheme.{u}} (q : V ⟶ T) (u v : V �
 
 /-- A scheme admits an open covering on which one given morphism to a coproduct of schemes factors
 through summands. -/
-public theorem exists_splitCover₁ (V : Scheme.{u}) (u : V ⟶ ∐ X) :
-    ∃ (𝒞 : Scheme.OpenCover.{w} V) (ia : 𝒞.I₀ → I) (A : ∀ k, 𝒞.X k ⟶ X (ia k)),
+public theorem exists_splitCover₁ (V : AlgebraicGeometry.Scheme.{u}) (u : V ⟶ ∐ X) :
+    ∃ (𝒞 : AlgebraicGeometry.Scheme.OpenCover.{w} V) (ia : 𝒞.I₀ → I) (A : ∀ k, 𝒞.X k ⟶ X (ia k)),
       ∀ k, 𝒞.f k ≫ u = A k ≫ Sigma.ι X (ia k) := by
   obtain ⟨𝒰, -, -, -, iu, A, -, hA⟩ :=
     exists_splitStep (selfCover.{w} V) (noOverlap_selfCover V) u
@@ -700,8 +702,8 @@ public theorem exists_splitCover₁ (V : Scheme.{u}) (u : V ⟶ ∐ X) :
 
 /-- A scheme admits an open covering on which three given morphisms to a coproduct of schemes all
 factor through summands. -/
-public theorem exists_splitCover₃ (V : Scheme.{u}) (u v u₃ : V ⟶ ∐ X) :
-    ∃ (𝒞 : Scheme.OpenCover.{w} V) (ia ib ic : 𝒞.I₀ → I) (A : ∀ k, 𝒞.X k ⟶ X (ia k))
+public theorem exists_splitCover₃ (V : AlgebraicGeometry.Scheme.{u}) (u v u₃ : V ⟶ ∐ X) :
+    ∃ (𝒞 : AlgebraicGeometry.Scheme.OpenCover.{w} V) (ia ib ic : 𝒞.I₀ → I) (A : ∀ k, 𝒞.X k ⟶ X (ia k))
       (B : ∀ k, 𝒞.X k ⟶ X (ib k)) (Cc : ∀ k, 𝒞.X k ⟶ X (ic k)),
       (∀ k, 𝒞.f k ≫ u = A k ≫ Sigma.ι X (ia k)) ∧
         (∀ k, 𝒞.f k ≫ v = B k ≫ Sigma.ι X (ib k)) ∧
@@ -715,14 +717,14 @@ public theorem exists_splitCover₃ (V : Scheme.{u}) (u v u₃ : V ⟶ ∐ X) :
 
 /-- The transition of the coproduct datum: a morphism `u^* N ⟶ v^* N` restricting to the
 transitions of `D` along every morphism along which `u` and `v` factor through summands. -/
-public noncomputable def sigmaTransition {V : Scheme.{u}} (q : V ⟶ T) (u v : V ⟶ ∐ X)
-    (hu : u ≫ Sigma.desc f = q) (hv : v ≫ Sigma.desc f = q) : pullMod u N ⟶ pullMod v N :=
+public noncomputable def sigmaTransition {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ T) (u v : V ⟶ ∐ X)
+    (hu : u ≫ Limits.Sigma.desc f = q) (hv : v ≫ Limits.Sigma.desc f = q) : pullMod u N ⟶ pullMod v N :=
   (exists_sigmaTransition D N κ q u v hu hv).choose
 
 /-- The defining property of the transition of the coproduct datum: along any morphism along which
 `u` and `v` factor through summands it restricts to the corresponding transition of `D`. -/
-public theorem pullHom_sigmaTransition {V : Scheme.{u}} (q : V ⟶ T) (u v : V ⟶ ∐ X)
-    (hu : u ≫ Sigma.desc f = q) (hv : v ≫ Sigma.desc f = q) {V' : Scheme.{u}} (h : V' ⟶ V)
+public theorem pullHom_sigmaTransition {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ T) (u v : V ⟶ ∐ X)
+    (hu : u ≫ Limits.Sigma.desc f = q) (hv : v ≫ Limits.Sigma.desc f = q) {V' : AlgebraicGeometry.Scheme.{u}} (h : V' ⟶ V)
     (u' v' : V' ⟶ ∐ X) (hu' : h ≫ u = u') (hv' : h ≫ v = v') {i j : I} (a : V' ⟶ X i)
     (b : V' ⟶ X j) (ha : a ≫ Sigma.ι X i = u') (hb : b ≫ Sigma.ι X j = v') :
     pullHom (sigmaTransition D N κ q u v hu hv) h u' v' hu' hv' =
@@ -735,8 +737,8 @@ public theorem pullHom_sigmaTransition {V : Scheme.{u}} (q : V ⟶ T) (u v : V �
 
 /-- `AlgebraicGeometry.pullHom_sigmaTransition` along the members of a covering on which `u` and
 `v` factor through summands. -/
-private theorem pullHom_sigmaTransition_cover {V : Scheme.{u}} (q : V ⟶ T) (u v : V ⟶ ∐ X)
-    (hu : u ≫ Sigma.desc f = q) (hv : v ≫ Sigma.desc f = q) (𝒞 : Scheme.OpenCover.{w} V)
+private theorem pullHom_sigmaTransition_cover {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ T) (u v : V ⟶ ∐ X)
+    (hu : u ≫ Limits.Sigma.desc f = q) (hv : v ≫ Limits.Sigma.desc f = q) (𝒞 : AlgebraicGeometry.Scheme.OpenCover.{w} V)
     {ia ib : 𝒞.I₀ → I} {A : ∀ k, 𝒞.X k ⟶ X (ia k)} {B : ∀ k, 𝒞.X k ⟶ X (ib k)}
     (hA : ∀ k, 𝒞.f k ≫ u = A k ≫ Sigma.ι X (ia k))
     (hB : ∀ k, 𝒞.f k ≫ v = B k ≫ Sigma.ι X (ib k)) (k : 𝒞.I₀) :
@@ -748,16 +750,16 @@ private theorem pullHom_sigmaTransition_cover {V : Scheme.{u}} (q : V ⟶ T) (u 
     (hB k).symm
 
 /-- The transition of the coproduct datum at a repeated morphism is the identity. -/
-public theorem sigmaTransition_self {V : Scheme.{u}} (q : V ⟶ T) (u : V ⟶ ∐ X)
-    (hu : u ≫ Sigma.desc f = q) : sigmaTransition D N κ q u u hu hu = 𝟙 _ := by
+public theorem sigmaTransition_self {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ T) (u : V ⟶ ∐ X)
+    (hu : u ≫ Limits.Sigma.desc f = q) : sigmaTransition D N κ q u u hu hu = 𝟙 _ := by
   obtain ⟨𝒞, ia, A, hA⟩ := exists_splitCover₁ (X := X) V u
   refine pullHom_ext_comp 𝒞 fun k ↦ ?_
   rw [pullHom_sigmaTransition_cover D N κ q u u hu hu 𝒞 hA hA k, summandTransition_self,
     pullHom_one]
 
 /-- The transitions of the coproduct datum compose. -/
-public theorem sigmaTransition_comp {V : Scheme.{u}} (q : V ⟶ T) (u v u₃ : V ⟶ ∐ X)
-    (hu : u ≫ Sigma.desc f = q) (hv : v ≫ Sigma.desc f = q) (hw : u₃ ≫ Sigma.desc f = q) :
+public theorem sigmaTransition_comp {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ T) (u v u₃ : V ⟶ ∐ X)
+    (hu : u ≫ Limits.Sigma.desc f = q) (hv : v ≫ Limits.Sigma.desc f = q) (hw : u₃ ≫ Limits.Sigma.desc f = q) :
     sigmaTransition D N κ q u v hu hv ≫ sigmaTransition D N κ q v u₃ hv hw =
       sigmaTransition D N κ q u u₃ hu hw := by
   obtain ⟨𝒞, ia, ib, ic, A, B, Cc, hA, hB, hC⟩ := exists_splitCover₃ (X := X) V u v u₃
@@ -768,9 +770,9 @@ public theorem sigmaTransition_comp {V : Scheme.{u}} (q : V ⟶ T) (u v u₃ : V
     pullHom_sigmaTransition_cover D N κ q u u₃ hu hw 𝒞 hA hC k, summandTransition_comp]
 
 /-- The transition of the coproduct datum is compatible with pullback. -/
-public theorem pullHom_sigmaTransition_eq {V V' : Scheme.{u}} (g : V' ⟶ V) (q : V ⟶ T)
-    (q' : V' ⟶ T) (hq : g ≫ q = q') (u v : V ⟶ ∐ X) (hu : u ≫ Sigma.desc f = q)
-    (hv : v ≫ Sigma.desc f = q) (gu gv : V' ⟶ ∐ X) (hgu : g ≫ u = gu) (hgv : g ≫ v = gv) :
+public theorem pullHom_sigmaTransition_eq {V V' : AlgebraicGeometry.Scheme.{u}} (g : V' ⟶ V) (q : V ⟶ T)
+    (q' : V' ⟶ T) (hq : g ≫ q = q') (u v : V ⟶ ∐ X) (hu : u ≫ Limits.Sigma.desc f = q)
+    (hv : v ≫ Limits.Sigma.desc f = q) (gu gv : V' ⟶ ∐ X) (hgu : g ≫ u = gu) (hgv : g ≫ v = gv) :
     pullHom (sigmaTransition D N κ q u v hu hv) g gu gv hgu hgv =
       sigmaTransition D N κ q' gu gv (by rw [← hgu, Category.assoc, hu, hq])
         (by rw [← hgv, Category.assoc, hv, hq]) := by
@@ -787,7 +789,7 @@ public theorem pullHom_sigmaTransition_eq {V V' : Scheme.{u}} (g : V' ⟶ V) (q 
 /-- The quasi-coherent descent datum for the one-element family given by the coproduct, whose sole
 component is `N` and whose transitions are the glued transitions of `D`. -/
 public noncomputable def sigmaDescentData :
-    modulePullbackPseudofunctor.DescentData (fun _ : PUnit.{1} ↦ Sigma.desc f) where
+    modulePullbackPseudofunctor.DescentData (fun _ : PUnit.{1} ↦ Limits.Sigma.desc f) where
   obj _ := N
   hom _ q _ _ u v hu hv := sigmaTransition D N κ q u v hu hv
   pullHom_hom _ _ g q q' hq _ _ u v hu hv gu gv hgu hgv :=
@@ -796,14 +798,14 @@ public noncomputable def sigmaDescentData :
   hom_comp _ q _ _ _ u v u₃ hu hv hw := sigmaTransition_comp D N κ q u v u₃ hu hv hw
 
 /-- The transitions of `AlgebraicGeometry.sigmaDescentData` are the glued transitions. -/
-public theorem sigmaDescentData_hom (k l : PUnit.{1}) {V : Scheme.{u}} (q : V ⟶ T)
-    (u v : V ⟶ ∐ X) (hu : u ≫ Sigma.desc f = q) (hv : v ≫ Sigma.desc f = q) :
+public theorem sigmaDescentData_hom (k l : PUnit.{1}) {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ T)
+    (u v : V ⟶ ∐ X) (hu : u ≫ Limits.Sigma.desc f = q) (hv : v ≫ Limits.Sigma.desc f = q) :
     (sigmaDescentData D N κ).hom (i₁ := k) (i₂ := l) q u v hu hv =
       sigmaTransition D N κ q u v hu hv := rfl
 
 /-- The comparison at a factorization through an identity is the pullback of the comparison at the
 identity. -/
-public theorem pullModComp_id_hom {V Y : Scheme.{u}} (a : V ⟶ Y)
+public theorem pullModComp_id_hom {V Y : AlgebraicGeometry.Scheme.{u}} (a : V ⟶ Y)
     (M : modulePullbackPseudofunctor.obj (.mk (op Y))) :
     (pullModComp a (𝟙 Y) a (Category.comp_id a) M).hom =
       (modulePullbackPseudofunctor.map a.op.toLoc).toFunctor.map (pullModId Y M).inv := by
@@ -811,13 +813,13 @@ public theorem pullModComp_id_hom {V Y : Scheme.{u}} (a : V ⟶ Y)
   rfl
 
 /-- The comparison at a morphism into a summand, unfolded. -/
-public theorem summandCompAt_hom {V : Scheme.{u}} {i : I} (a : V ⟶ X i) (u : V ⟶ ∐ X)
+public theorem summandCompAt_hom {V : AlgebraicGeometry.Scheme.{u}} {i : I} (a : V ⟶ X i) (u : V ⟶ ∐ X)
     (hu : a ≫ Sigma.ι X i = u) : (summandCompAt D N κ a u hu).hom =
       pullHom (summandBaseIso D N κ i).hom a u a hu (Category.comp_id a) := rfl
 
 /-- The comparison at a morphism into a summand is the pullback of the comparison at the summand,
 up to the comparison isomorphism of the pseudofunctor at the factorization. -/
-public theorem summandCompAt_hom_eq {V : Scheme.{u}} {i : I} (a : V ⟶ X i) :
+public theorem summandCompAt_hom_eq {V : AlgebraicGeometry.Scheme.{u}} {i : I} (a : V ⟶ X i) :
     (summandCompAt D N κ a (a ≫ Sigma.ι X i) rfl).hom =
       (pullModComp a (Sigma.ι X i) (a ≫ Sigma.ι X i) rfl N).hom ≫
         (modulePullbackPseudofunctor.map a.op.toLoc).toFunctor.map (κ i).hom := by
@@ -825,7 +827,7 @@ public theorem summandCompAt_hom_eq {V : Scheme.{u}} {i : I} (a : V ⟶ X i) :
     Functor.map_comp, Category.assoc, ← pullModComp_id_hom, Iso.hom_inv_id, Category.comp_id]
 
 /-- The inverse form of `AlgebraicGeometry.summandCompAt_hom_eq`. -/
-public theorem summandCompAt_inv_eq {V : Scheme.{u}} {i : I} (a : V ⟶ X i) :
+public theorem summandCompAt_inv_eq {V : AlgebraicGeometry.Scheme.{u}} {i : I} (a : V ⟶ X i) :
     (summandCompAt D N κ a (a ≫ Sigma.ι X i) rfl).inv =
       (modulePullbackPseudofunctor.map a.op.toLoc).toFunctor.map (κ i).inv ≫
         (pullModComp a (Sigma.ι X i) (a ≫ Sigma.ι X i) rfl N).inv := by
@@ -835,9 +837,9 @@ public theorem summandCompAt_inv_eq {V : Scheme.{u}} {i : I} (a : V ⟶ X i) :
 
 /-- The glued transition at the tautological factorizations is the transition of `D` conjugated by
 the comparisons. -/
-public theorem sigmaTransition_eq_summandTransition {V : Scheme.{u}} (q : V ⟶ T) {i j : I}
-    (f₁ : V ⟶ X i) (f₂ : V ⟶ X j) (hu : (f₁ ≫ Sigma.ι X i) ≫ Sigma.desc f = q)
-    (hv : (f₂ ≫ Sigma.ι X j) ≫ Sigma.desc f = q) (ha : f₁ ≫ f i = q) (hb : f₂ ≫ f j = q) :
+public theorem sigmaTransition_eq_summandTransition {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ T) {i j : I}
+    (f₁ : V ⟶ X i) (f₂ : V ⟶ X j) (hu : (f₁ ≫ Sigma.ι X i) ≫ Limits.Sigma.desc f = q)
+    (hv : (f₂ ≫ Sigma.ι X j) ≫ Limits.Sigma.desc f = q) (ha : f₁ ≫ f i = q) (hb : f₂ ≫ f j = q) :
     sigmaTransition D N κ q (f₁ ≫ Sigma.ι X i) (f₂ ≫ Sigma.ι X j) hu hv =
       (summandCompAt D N κ f₁ (f₁ ≫ Sigma.ι X i) rfl).hom ≫ D.obj.hom q f₁ f₂ ha hb ≫
         (summandCompAt D N κ f₂ (f₂ ≫ Sigma.ι X j) rfl).inv := by
@@ -848,9 +850,9 @@ public theorem sigmaTransition_eq_summandTransition {V : Scheme.{u}} (q : V ⟶ 
 
 /-- The glued transition at the tautological factorizations, written out in terms of the comparison
 `κ`. -/
-public theorem sigmaTransition_eq {V : Scheme.{u}} (q : V ⟶ T) {i j : I} (f₁ : V ⟶ X i)
-    (f₂ : V ⟶ X j) (hu : (f₁ ≫ Sigma.ι X i) ≫ Sigma.desc f = q)
-    (hv : (f₂ ≫ Sigma.ι X j) ≫ Sigma.desc f = q) (ha : f₁ ≫ f i = q) (hb : f₂ ≫ f j = q) :
+public theorem sigmaTransition_eq {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ T) {i j : I} (f₁ : V ⟶ X i)
+    (f₂ : V ⟶ X j) (hu : (f₁ ≫ Sigma.ι X i) ≫ Limits.Sigma.desc f = q)
+    (hv : (f₂ ≫ Sigma.ι X j) ≫ Limits.Sigma.desc f = q) (ha : f₁ ≫ f i = q) (hb : f₂ ≫ f j = q) :
     sigmaTransition D N κ q (f₁ ≫ Sigma.ι X i) (f₂ ≫ Sigma.ι X j) hu hv =
       (pullModComp f₁ (Sigma.ι X i) (f₁ ≫ Sigma.ι X i) rfl N).hom ≫
         (modulePullbackPseudofunctor.map f₁.op.toLoc).toFunctor.map (κ i).hom ≫
@@ -861,9 +863,9 @@ public theorem sigmaTransition_eq {V : Scheme.{u}} (q : V ⟶ T) {i j : I} (f₁
     summandCompAt_inv_eq, Category.assoc]
 
 /-- The comparison `κ` is compatible with the glued transitions. -/
-public theorem map_kappa_comp_hom {V : Scheme.{u}} (q : V ⟶ T) {i j : I} (f₁ : V ⟶ X i)
-    (f₂ : V ⟶ X j) (hu : (f₁ ≫ Sigma.ι X i) ≫ Sigma.desc f = q)
-    (hv : (f₂ ≫ Sigma.ι X j) ≫ Sigma.desc f = q) (ha : f₁ ≫ f i = q) (hb : f₂ ≫ f j = q) :
+public theorem map_kappa_comp_hom {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ T) {i j : I} (f₁ : V ⟶ X i)
+    (f₂ : V ⟶ X j) (hu : (f₁ ≫ Sigma.ι X i) ≫ Limits.Sigma.desc f = q)
+    (hv : (f₂ ≫ Sigma.ι X j) ≫ Limits.Sigma.desc f = q) (ha : f₁ ≫ f i = q) (hb : f₂ ≫ f j = q) :
     (modulePullbackPseudofunctor.map f₁.op.toLoc).toFunctor.map (κ i).hom ≫
         D.obj.hom q f₁ f₂ ha hb =
       ((pullModComp f₁ (Sigma.ι X i) (f₁ ≫ Sigma.ι X i) rfl N).inv ≫
@@ -904,9 +906,9 @@ public noncomputable def sigmaDescentDataPullIso :
     Pseudofunctor.DescentData.pullFunctorObj (toSigmaFamily 𝒱).w₀
         (sigmaFamilyDescentData 𝒱 D N κ) ≅ D.obj :=
   Pseudofunctor.DescentData.isoMk (fun i ↦ κ i) (fun {Y} q {i₁ i₂} f₁ f₂ hf₁ hf₂ ↦ by
-    have hu : (f₁ ≫ Sigma.ι 𝒱.X i₁) ≫ Sigma.desc 𝒱.f = q := by
+    have hu : (f₁ ≫ Sigma.ι 𝒱.X i₁) ≫ Limits.Sigma.desc 𝒱.f = q := by
       rw [Category.assoc, Sigma.ι_comp_desc]; exact hf₁
-    have hv : (f₂ ≫ Sigma.ι 𝒱.X i₂) ≫ Sigma.desc 𝒱.f = q := by
+    have hv : (f₂ ≫ Sigma.ι 𝒱.X i₂) ≫ Limits.Sigma.desc 𝒱.f = q := by
       rw [Category.assoc, Sigma.ι_comp_desc]; exact hf₂
     rw [Pseudofunctor.DescentData.pullFunctorObj_hom,
       Pseudofunctor.DescentData.pullFunctorObjHom_eq (toSigmaFamily 𝒱).w₀
@@ -931,7 +933,7 @@ public theorem QuasicoherentDescentData.essSurj_pullFunctor_toSigmaFamily :
     (pullFunctor (toSigmaFamily 𝒱)).EssSurj where
   mem_essImage D := by
     obtain ⟨M, ⟨e⟩⟩ := isEffective_restrictToSummands D
-    have e' := (ObjectProperty.ι (fun D : modulePullbackPseudofunctor.DescentData
+    have e' := (CategoryTheory.ObjectProperty.ι (fun D : modulePullbackPseudofunctor.DescentData
       (fun i ↦ Sigma.ι 𝒱.X i) ↦ ∀ i, (D.obj i).IsQuasicoherent)).mapIso e
     refine ⟨ofSummands 𝒱 D M.obj (fun i ↦ ⟨e'.hom.hom i, e'.inv.hom i, ?_, ?_⟩) M.property,
       ⟨ofSummandsIso 𝒱 D M.obj _ M.property⟩⟩
@@ -947,24 +949,24 @@ public theorem QuasicoherentDescentData.standardSigmaEssSurj : StandardSigmaEssS
 surjective family of flat morphisms from affine schemes) is effective. -/
 @[sga "4½ Arcata 1.4.5" "special case"]
 public theorem QuasicoherentDescentData.isEffective_standardFpqc {R : CommRingCat.{u}}
-    (𝒲 : PreZeroHypercover.{0} (Spec R)) [Finite 𝒲.I₀] [∀ i, IsAffine (𝒲.X i)]
-    [∀ i, Flat (𝒲.f i)] (hsurj : ⋃ i, Set.range (𝒲.f i) = Set.univ)
+    (𝒲 : PreZeroHypercover.{0} (AlgebraicGeometry.Spec R)) [Finite 𝒲.I₀] [∀ i, AlgebraicGeometry.IsAffine (𝒲.X i)]
+    [∀ i, AlgebraicGeometry.Flat (𝒲.f i)] (hsurj : ⋃ i, Set.range (𝒲.f i) = Set.univ)
     (D : QuasicoherentDescentData 𝒲.f) : D.IsEffective :=
   isEffective_of_standardFpqc standardSigmaEssSurj 𝒲 hsurj D
 
 /-- Every quasi-coherent descent datum for an *arbitrary* fpqc covering family of `Spec R` is
 effective. -/
 public theorem QuasicoherentDescentData.isEffective_fpqcPrecoverage_spec {R : CommRingCat.{u}}
-    (𝒲 : PreZeroHypercover.{w} (Spec R))
-    (h𝒲 : 𝒲.presieve₀ ∈ Scheme.fpqcPrecoverage (Spec R))
+    (𝒲 : PreZeroHypercover.{w} (AlgebraicGeometry.Spec R))
+    (h𝒲 : 𝒲.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage (AlgebraicGeometry.Spec R))
     (D : QuasicoherentDescentData 𝒲.f) : D.IsEffective :=
   isEffective_of_mem_fpqcPrecoverage_spec standardSigmaEssSurj 𝒲 h𝒲 D
 
 /-- Assuming `AlgebraicGeometry.QuasicoherentDescentData.EffectiveOverSpecBaseGlobalizes`, every
 quasi-coherent descent datum for an fpqc covering family of a scheme is effective. -/
 public theorem QuasicoherentDescentData.isEffective_fpqcPrecoverage_of_globalizes
-    (hglob : EffectiveOverSpecBaseGlobalizes.{w, u}) {S : Scheme.{u}}
-    (𝒲 : PreZeroHypercover.{w} S) (h𝒲 : 𝒲.presieve₀ ∈ Scheme.fpqcPrecoverage S)
+    (hglob : EffectiveOverSpecBaseGlobalizes.{w, u}) {S : AlgebraicGeometry.Scheme.{u}}
+    (𝒲 : PreZeroHypercover.{w} S) (h𝒲 : 𝒲.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S)
     (D : QuasicoherentDescentData 𝒲.f) : D.IsEffective :=
   isEffective_of_mem_fpqcPrecoverage standardSigmaEssSurj hglob 𝒲 h𝒲 D
 
@@ -975,3 +977,4 @@ end QuasiInverse
 end AlgebraicGeometry
 
 end
+end Stacks

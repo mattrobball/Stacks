@@ -30,11 +30,13 @@ The restriction of scalars along `R → A` is expressed by `[Module R M] [IsScal
 * [Stacks Project, Tag 05UA](https://stacks.math.columbia.edu/tag/05UA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
 
 namespace Module.Flat
+open scoped _root_.Module _root_.Module.Flat
 
 variable {R A M M' : Type*} [CommRing R] [CommRing A] [Algebra R A]
   [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
@@ -70,3 +72,4 @@ instance localizedModule_atPrime_of_tower (q : Ideal A) [q.IsPrime] [Module.Flat
 end Module.Flat
 
 end
+end Stacks

@@ -269,7 +269,7 @@ theorem exists_noetherianModel {X Y S : Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ S) 
     [IsAffine Y] [IsProper f] [LocallyOfFinitePresentation q]
     [LocallyOfFinitePresentation (f ≫ q)] [Flat (f ≫ q)] :
     ∃ (S₀ Y₀ X₀ : Scheme.{u}) (q₀ : Y₀ ⟶ S₀) (f₀ : X₀ ⟶ Y₀) (π : S ⟶ S₀) (πY : Y ⟶ Y₀)
-      (πX : X ⟶ X₀), IsNoetherian S₀ ∧ IsAffine S₀ ∧ LocallyOfFinitePresentation q₀ ∧
+      (πX : X ⟶ X₀), AlgebraicGeometry.IsNoetherian S₀ ∧ IsAffine S₀ ∧ LocallyOfFinitePresentation q₀ ∧
         IsProper f₀ ∧ Flat (f₀ ≫ q₀) ∧ IsPullback πY q q₀ π ∧ IsPullback πX f f₀ πY := by
   let c := (specAdjoinFinsetCone Γ(S, ⊤)).extend S.isoSpec.hom
   have hc : IsLimit c := IsLimit.ofIsoLimit (isLimit_specAdjoinFinsetCone Γ(S, ⊤))

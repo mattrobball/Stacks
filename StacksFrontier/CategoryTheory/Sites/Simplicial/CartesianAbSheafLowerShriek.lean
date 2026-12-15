@@ -37,9 +37,10 @@ degree-`n` term of the simplex-coefficient resolution is the tensor product `g_{
 * [Stacks Project, Tag 0D9E](https://stacks.math.columbia.edu/tag/0D9E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Simplicial
 
 universe u
@@ -52,26 +53,26 @@ morphisms admit retractions that kill the other summands, and conjugating by the
 summandwise map into each of its components. -/
 theorem isIso_sigma_map_iff {ι : Type*} {C : Type*} [Category C] [HasZeroMorphisms C]
     {X Y : ι → C} [HasCoproduct X] [HasCoproduct Y] (f : ∀ i, X i ⟶ Y i) :
-    IsIso (Sigma.map f) ↔ ∀ i, IsIso (f i) := by
+    IsIso (Limits.Sigma.map f) ↔ ∀ i, IsIso (f i) := by
   classical
   refine ⟨fun h i => ?_, fun h => ?_⟩
   · let pX : ∀ k, ∐ X ⟶ X k := fun k =>
-      Sigma.desc fun j => if hj : j = k then eqToHom (congrArg X hj) else 0
+      Limits.Sigma.desc fun j => if hj : j = k then eqToHom (congrArg X hj) else 0
     let pY : ∀ k, ∐ Y ⟶ Y k := fun k =>
-      Sigma.desc fun j => if hj : j = k then eqToHom (congrArg Y hj) else 0
+      Limits.Sigma.desc fun j => if hj : j = k then eqToHom (congrArg Y hj) else 0
     have hiX : Sigma.ι X i ≫ pX i = 𝟙 (X i) := by simp [pX]
     have hiY : Sigma.ι Y i ≫ pY i = 𝟙 (Y i) := by simp [pY]
-    have hsq : pX i ≫ f i = Sigma.map f ≫ pY i := by
+    have hsq : pX i ≫ f i = Limits.Sigma.map f ≫ pY i := by
       refine Sigma.hom_ext _ _ fun j => ?_
       by_cases hj : j = i
       · subst hj
         simp [pX, pY]
       · simp [pX, pY, hj]
-    refine ⟨Sigma.ι Y i ≫ inv (Sigma.map f) ≫ pX i, ?_, ?_⟩
+    refine ⟨Sigma.ι Y i ≫ inv (Limits.Sigma.map f) ≫ pX i, ?_, ?_⟩
     · rw [← Sigma.ι_map_assoc, IsIso.hom_inv_id_assoc, hiX]
     · rw [Category.assoc, Category.assoc, hsq, IsIso.inv_hom_id_assoc, hiY]
   · have : ∀ i, IsIso (f i) := h
-    refine ⟨Sigma.map fun i => inv (f i), ?_, ?_⟩
+    refine ⟨Limits.Sigma.map fun i => inv (f i), ?_, ?_⟩
     all_goals exact Sigma.hom_ext _ _ fun j => by simp
 
 end CategoryTheory.Limits
@@ -133,3 +134,4 @@ theorem isCartesianAbSheaf_iff_isIso_componentLowerShriekMap :
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

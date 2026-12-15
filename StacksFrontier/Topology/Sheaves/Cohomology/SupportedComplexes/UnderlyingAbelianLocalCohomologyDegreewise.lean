@@ -75,7 +75,7 @@ two are not identified here, no consumer needing it.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.OpenSubspace
 open Stacks.Cohomology.Localization (enoughKInjectives)
 open Stacks.Cohomology.UnderlyingAbelianSheaf
@@ -134,7 +134,7 @@ def localCohomologySheafFunctorForgetIso (n : ℕ) :
     Functor.isoWhiskerLeft _ (Functor.associator _ _ _) ≪≫
     Functor.isoWhiskerLeft (DerivedCategory.singleFunctor _ 0)
       (Functor.isoWhiskerLeft RH
-        (Functor.mapDerivedCategoryHomologyIso
+        (CategoryTheory.Functor.mapDerivedCategoryHomologyIso
           (_root_.SheafOfModules.toSheaf (structureSheafRing (closedSubsetRingedSpace X Z)))
           (n : ℤ)).symm) ≪≫
     Functor.isoWhiskerLeft (DerivedCategory.singleFunctor _ 0)

@@ -28,13 +28,15 @@ regular, over a locally Noetherian J-2 scheme `X`, with `U \ \overline{\{x\}}` r
   over an affine open neighbourhood `U` of `x`, an isomorphism over `U \ \overline{\{x\}}`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The spread-out resolution of the proof of [Stacks, Tag 0EA3].** Let `X` be a locally
 Noetherian J-2 scheme, `x ∈ X`, `V ⊆ X` open, and let `g : W ⟶ Spec(𝒪_{X, x})` be H-projective
@@ -43,14 +45,14 @@ isomorphism. Then `g` is the base change, along `Spec(𝒪_{X, x}) ⟶ U`, of a 
 over an affine open neighbourhood `U` of `x` which is of finite presentation, proper and
 H-projective, has regular source, and whose base change to `U ∩ V` is an isomorphism. -/
 @[ega "IV 8.1.2" "special case"]
-theorem exists_regular_projective_model_specStalk (X : Scheme.{u}) [IsLocallyNoetherian X]
-    (hJ : X.IsJ2) (x : X) {W : Scheme.{u}} (g : W ⟶ Spec (X.presheaf.stalk x)) [IsProper g]
+theorem exists_regular_projective_model_specStalk (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
+    (hJ : (AlgebraicGeometry.Scheme.IsJ2 X)) (x : X) {W : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ AlgebraicGeometry.Spec (X.presheaf.stalk x)) [AlgebraicGeometry.IsProper g]
     (hg : FinitePresentation g) (hproj : IsProjectiveMorphism g) (hW : IsRegular W)
     (V : X.Opens) (hV : IsIso (pullback.snd g ((X.fromSpecStalk x) ⁻¹ᵁ V).ι)) :
     ∃ (j : AffineOpenNhds X x) (Z : Over ((affineOpenNhdsDiagram X x).obj j)),
-      FinitePresentation Z.hom ∧ IsProper Z.hom ∧ IsProjectiveMorphism Z.hom ∧
+      FinitePresentation Z.hom ∧ AlgebraicGeometry.IsProper Z.hom ∧ IsProjectiveMorphism Z.hom ∧
         IsRegular Z.left ∧
-        IsIso (pullback.snd Z.hom (Scheme.Opens.ι (X := X) j.obj.val ⁻¹ᵁ V).ι) ∧
+        IsIso (pullback.snd Z.hom (AlgebraicGeometry.Scheme.Opens.ι (X := X) j.obj.val ⁻¹ᵁ V).ι) ∧
         Nonempty (Over.mk g ≅ (Over.pullback ((specStalkCone X x).π.app j)).obj Z) := by
   let D := affineOpenNhdsDiagram X x
   obtain ⟨j₀, Z₀, hfp₀, hprop₀, ⟨e₀⟩⟩ := exists_isProper_model_specStalk X x g hg
@@ -64,19 +66,19 @@ theorem exists_regular_projective_model_specStalk (X : Scheme.{u}) [IsLocallyNoe
   let Z₂ := (Over.pullback (D.map h₂)).obj Z₁
   let e₂ := specStalkModelShrinkIso X x h₂ e₁
   have hfp₂ : FinitePresentation Z₂.hom := finitePresentation_overPullback_obj _ Z₁ hfp₁
-  have hiso₂ : IsIso (pullback.snd Z₂.hom (Scheme.Opens.ι (X := X) j₂.obj.val ⁻¹ᵁ V).ι) :=
+  have hiso₂ : IsIso (pullback.snd Z₂.hom (AlgebraicGeometry.Scheme.Opens.ι (X := X) j₂.obj.val ⁻¹ᵁ V).ι) :=
     isIso_pullback_snd_model_shrink X x V h₂ Z₁.hom hiso₁
-  have : IsProper Z₂.hom := isProper_of_isProjectiveMorphism _ hproj₂
+  have : AlgebraicGeometry.IsProper Z₂.hom := isProper_of_isProjectiveMorphism _ hproj₂
   -- regular
   obtain ⟨j₃, h₃, hreg₃⟩ := exists_hom_isRegular_model X hJ x g hW Z₂ e₂
   let Z₃ := (Over.pullback (D.map h₃)).obj Z₂
   refine ⟨j₃, Z₃, finitePresentation_overPullback_obj _ Z₂ hfp₂,
-    inferInstanceAs (IsProper (pullback.snd Z₂.hom (D.map h₃))), hproj₂.baseChange _, hreg₃,
+    inferInstanceAs (AlgebraicGeometry.IsProper (pullback.snd Z₂.hom (D.map h₃))), hproj₂.baseChange _, hreg₃,
     isIso_pullback_snd_model_shrink X x V h₃ Z₂.hom hiso₂,
     ⟨specStalkModelShrinkIso X x h₃ e₂⟩⟩
 
 /-- The J-2 property of a ring is invariant under ring isomorphism. -/
-theorem _root_.isJ2_of_ringEquiv {R S : Type u} [CommRing R] [CommRing S] (e : R ≃+* S)
+theorem _root_.Stacks.isJ2_of_ringEquiv {R S : Type u} [CommRing R] [CommRing S] (e : R ≃+* S)
     (h : IsJ2 R) : IsJ2 S := by
   intro T _ _ _
   let : Algebra R S := e.toRingHom.toAlgebra
@@ -94,17 +96,17 @@ locally of finite type. -/
   ega "IV 7.8.6" "(i), (iii), special case",
   ega "IV 7.9.7" "partial", sga "5 I 3.1.1" "special case"]
 theorem isJ2_of_locallyOfFiniteType_of_isExcellent {A : Type u} [CommRing A] (hA : IsExcellent A)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f] :
     haveI : IsNoetherianRing A := hA.1.1
-    haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    X.IsJ2 := by
+    haveI : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+    (AlgebraicGeometry.Scheme.IsJ2 X) := by
   have : IsNoetherianRing A := hA.1.1
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have hS : (Spec (.of A)).IsJ2 := by
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have hS : (AlgebraicGeometry.Scheme.IsJ2 (AlgebraicGeometry.Spec (.of A))) := by
     refine Scheme.IsJ2.mk fun Y g _ => ?_
     refine Scheme.isOpen_regularLocus_of_affineJ2_cover
-      (fun _ : PUnit.{u + 1} => ⟨⊤, isAffineOpen_top _⟩) (by simp) (fun _ => ?_) g
-    exact isJ2_of_ringEquiv (Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv hA.1.2.2
+      (fun _ : PUnit.{u + 1} => ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩) (by simp) (fun _ => ?_) g
+    exact isJ2_of_ringEquiv (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv hA.1.2.2
   exact Scheme.isJ2_of_locallyOfFiniteType' hS f
 
 /-- **The spread-out resolution in the situation of [Stacks, Tag 0EA3].** Let `A` be excellent,
@@ -116,32 +118,32 @@ H-projective, has regular source, and is an isomorphism over `U \ \overline{\{x\
 punctured spectrum of `𝒪_{X, x}` is the preimage of `X \ \overline{\{x\}}`, over which `g` is an
 isomorphism, `𝒪_{X, x}` being normal of dimension two.) -/
 theorem exists_spreadOut_resolution_stalk {A : Type u} [CommRing A] (hA : IsExcellent A)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f] (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X)
     [IsNoetherianRing (X.presheaf.stalk x)] [IsNormalDomain (X.presheaf.stalk x)]
     (hdim : ringKrullDim (X.presheaf.stalk x) = 2) :
-    ∃ (W : Scheme.{u}) (g : W ⟶ Spec (X.presheaf.stalk x)),
-      IsResolution (Y := Spec (.of (X.presheaf.stalk x))) g ∧ IsProjectiveMorphism g ∧
+    ∃ (W : AlgebraicGeometry.Scheme.{u}) (g : W ⟶ AlgebraicGeometry.Spec (X.presheaf.stalk x)),
+      IsResolution (Y := AlgebraicGeometry.Spec (.of (X.presheaf.stalk x))) g ∧ IsProjectiveMorphism g ∧
       ∃ (j : AffineOpenNhds X x) (Z : Over ((affineOpenNhdsDiagram X x).obj j)),
-        FinitePresentation Z.hom ∧ IsProper Z.hom ∧ IsProjectiveMorphism Z.hom ∧
+        FinitePresentation Z.hom ∧ AlgebraicGeometry.IsProper Z.hom ∧ IsProjectiveMorphism Z.hom ∧
           IsRegular Z.left ∧
-          IsIso (pullback.snd Z.hom (Scheme.Opens.ι (X := X) j.obj.val ⁻¹ᵁ
+          IsIso (pullback.snd Z.hom (AlgebraicGeometry.Scheme.Opens.ι (X := X) j.obj.val ⁻¹ᵁ
             ⟨(closure {x})ᶜ, isClosed_closure.isOpen_compl⟩).ι) ∧
           Nonempty (Over.mk g ≅ (Over.pullback ((specStalkCone X x).π.app j)).obj Z) := by
   have : IsNoetherianRing A := hA.1.1
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   obtain ⟨W, g, hres, hproj⟩ :=
     exists_isResolution_isProjectiveMorphism_stalk_of_locallyOfFiniteType hA f x hdim
   refine ⟨W, g, hres, hproj, ?_⟩
-  have : IsProper g := hres.1.isProper
+  have : AlgebraicGeometry.IsProper g := hres.1.isProper
   have hfp : FinitePresentation g := ⟨inferInstance, inferInstance, inferInstance⟩
   let V : X.Opens := ⟨(closure {x})ᶜ, isClosed_closure.isOpen_compl⟩
   have hV : IsIso (pullback.snd g ((X.fromSpecStalk x) ⁻¹ᵁ V).ι) := by
     have hcl : IsLocalRing.closedPoint (X.presheaf.stalk x) ∉ (X.fromSpecStalk x) ⁻¹ᵁ V := by
       change X.fromSpecStalk x (IsLocalRing.closedPoint _) ∉ V
-      rw [Scheme.fromSpecStalk_closedPoint]
+      rw [AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
       exact fun h => h (subset_closure rfl)
     have := isIso_morphismRestrict_of_isModification _ hdim.le g hres.1 _ hcl
-    rw [← pullbackRestrictIsoRestrict_hom_morphismRestrict]
+    rw [← AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_morphismRestrict]
     infer_instance
   exact exists_regular_projective_model_specStalk X
     (isJ2_of_locallyOfFiniteType_of_isExcellent hA f) x g hfp hproj hres.2 V hV
@@ -149,3 +151,4 @@ theorem exists_spreadOut_resolution_stalk {A : Type u} [CommRing A] (hA : IsExce
 end AlgebraicGeometry
 
 end
+end Stacks

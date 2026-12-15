@@ -51,7 +51,7 @@ variable {C : Type u₁} [Category.{v₁} C]
 functors send an object `G` to the projection `G × F ⟶ F`, for the two chosen products, and the
 comparison is the product comparison of the identity functor read from one structure to the
 other. -/
-noncomputable def toOverIsoOfCartesianMonoidalCategory
+noncomputable def _root_.Stacks.CategoryTheory.toOverIsoOfCartesianMonoidalCategory
     (s t : CartesianMonoidalCategory C) (F : C) :
     @toOver C _ s F ≅ @toOver C _ t F := by
   let p (G : C) :
@@ -73,9 +73,9 @@ noncomputable def toOverIsoOfCartesianMonoidalCategory
 
 /-- The comparison of `toOver F` is the product comparison of the identity functor. -/
 @[simp]
-theorem toOverIsoOfCartesianMonoidalCategory_hom_app_left
+theorem _root_.Stacks.CategoryTheory.toOverIsoOfCartesianMonoidalCategory_hom_app_left
     (s t : CartesianMonoidalCategory C) (F G : C) :
-    ((toOverIsoOfCartesianMonoidalCategory s t F).hom.app G).left =
+    ((Stacks.CategoryTheory.toOverIsoOfCartesianMonoidalCategory s t F).hom.app G).left =
       @CartesianMonoidalCategory.prodComparison C _ s C _ t (𝟭 C) G F :=
   rfl
 
@@ -88,7 +88,7 @@ variable {D : Type u₂} [Category.{v₂} D] {E : Type u₃} [Category.{v₃} E]
 
 /-- The adjunct of a morphism under a composite adjunction is its adjunct under the second
 factor, then under the first. -/
-theorem comp_homEquiv_symm_apply (adj₁ : F ⊣ G) (adj₂ : H ⊣ I) (A : C) (B : E)
+theorem _root_.Stacks.CategoryTheory.Adjunction.comp_homEquiv_symm_apply (adj₁ : F ⊣ G) (adj₂ : H ⊣ I) (A : C) (B : E)
     (a : A ⟶ (I ⋙ G).obj B) :
     ((adj₁.comp adj₂).homEquiv A B).symm a =
       (adj₂.homEquiv (F.obj A) B).symm ((adj₁.homEquiv A (I.obj B)).symm a) := by
@@ -97,11 +97,11 @@ theorem comp_homEquiv_symm_apply (adj₁ : F ⊣ G) (adj₂ : H ⊣ I) (A : C) (
 /-- The adjunct, under a composite adjunction, of a morphism that is itself a composite
 `a ≫ G.map b`: it is the adjunct of `a` under the first factor, pushed along `H`, followed by
 the adjunct of `b` under the second. -/
-theorem comp_homEquiv_symm_comp (adj₁ : F ⊣ G) (adj₂ : H ⊣ I) {A : C} {B₀ : D} {B : E}
+theorem _root_.Stacks.CategoryTheory.Adjunction.comp_homEquiv_symm_comp (adj₁ : F ⊣ G) (adj₂ : H ⊣ I) {A : C} {B₀ : D} {B : E}
     (a : A ⟶ G.obj B₀) (b : B₀ ⟶ I.obj B) :
     ((adj₁.comp adj₂).homEquiv A B).symm (a ≫ G.map b) =
       H.map ((adj₁.homEquiv A B₀).symm a) ≫ (adj₂.homEquiv B₀ B).symm b := by
-  rw [comp_homEquiv_symm_apply, adj₁.homEquiv_naturality_right_symm,
+  rw [Stacks.CategoryTheory.Adjunction.comp_homEquiv_symm_apply, adj₁.homEquiv_naturality_right_symm,
     adj₂.homEquiv_naturality_left_symm]
 
 end Adjunction
@@ -147,8 +147,8 @@ open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 
 universe v u w v' u' w' v'' u'' w''
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-  {Z : RingedSite.{u'', v'', w''}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w'}}
+  {Z : Stacks.AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [Z.J.HasSheafCompose (forget RingCat.{w''})]
@@ -158,13 +158,13 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
 
 /-- The inverse-image form of the structure map of a composite, on underlying sheaves of sets, is
 the inverse image along `f` of the structure map of `g`, followed by the structure map of `f`. -/
-theorem comp_fSharpInverseImage_forget (g : RingedToposHom Y Z) (f : RingedToposHom X Y) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.comp_fSharpInverseImage_forget (g : Stacks.AlgebraicGeometry.RingedToposHom Y Z) (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
     X.forgetRing.map (g.comp f).fSharpInverseImage =
       f.toToposHom.inverseImage.map (Y.forgetRing.map g.fSharpInverseImage) ≫
         X.forgetRing.map f.fSharpInverseImage := by
-  rw [fSharpInverseImage_forget_homEquiv, fSharpInverseImage_forget_homEquiv,
-    fSharpInverseImage_forget_homEquiv, comp_fSharp_forget]
-  exact Adjunction.comp_homEquiv_symm_comp g.toToposHom.adj f.toToposHom.adj
+  rw [Stacks.AlgebraicGeometry.RingedToposHom.fSharpInverseImage_forget_homEquiv, Stacks.AlgebraicGeometry.RingedToposHom.fSharpInverseImage_forget_homEquiv,
+    Stacks.AlgebraicGeometry.RingedToposHom.fSharpInverseImage_forget_homEquiv, Stacks.AlgebraicGeometry.RingedToposHom.comp_fSharp_forget]
+  exact Stacks.CategoryTheory.Adjunction.comp_homEquiv_symm_comp g.toToposHom.adj f.toToposHom.adj
     (Z.forgetRing.map g.fSharp) (Y.forgetRing.map f.fSharp)
 
 end AlgebraicGeometry.RingedToposHom

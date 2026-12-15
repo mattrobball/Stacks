@@ -22,11 +22,13 @@ splitting `s` of `X`, the map `s.ι n` is a bijection onto the nondegenerate `n`
 * [Stacks, Tag 017R](https://stacks.math.columbia.edu/tag/017R)
 -/
 
-open CategoryTheory Simplicial
+namespace Stacks
+open _root_.CategoryTheory Simplicial
 
 universe u
 
 namespace SSet
+open scoped _root_.SSet
 
 /-- **Stacks 017R**. A simplicial set `X` has a unique splitting with `N(X_m)` equal to the set of
 nondegenerate `m`-simplices: there is a splitting `s` of `X` (Mathlib's `SSet.splitting`, whose
@@ -44,3 +46,4 @@ public theorem exists_splitting_and_forall_existsUnique_equiv_nonDegenerate (X :
     fun s n => Splitting.existsUnique_equiv_nonDegenerate s n⟩
 
 end SSet
+end Stacks

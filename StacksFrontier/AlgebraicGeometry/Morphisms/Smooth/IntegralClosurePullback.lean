@@ -65,7 +65,7 @@ the ranges of those components, as in `IntegralClosureSheaf.lean`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open Stacks.AffineAlgebraEquivalence AlgebraicGeometry.Scheme.QuasicoherentAlgebra
+open Stacks.AffineAlgebraEquivalence _root_.Stacks.AlgebraicGeometry.Scheme.QuasicoherentAlgebra
 
 universe u
 
@@ -99,7 +99,7 @@ public theorem ringLift_apply {A B C : CommRingCat.{u}} (a : A ⟶ C) (b : B ⟶
 variable {X : Scheme.{u}}
 
 /-- The isomorphism of presheaves of rings underlying an isomorphism of algebra sheaves. -/
-public def presheafIsoOfIso {A B : X.QuasicoherentAlgebra} (e : A ≅ B) :
+public def presheafIsoOfIso {A B : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)} (e : A ≅ B) :
     A.right.presheaf ≅ B.right.presheaf where
   hom := e.hom.right.hom
   inv := e.inv.right.hom
@@ -107,36 +107,36 @@ public def presheafIsoOfIso {A B : X.QuasicoherentAlgebra} (e : A ≅ B) :
   inv_hom_id := congrArg (fun k : B ⟶ B => (Under.Hom.right k).hom) e.inv_hom_id
 
 /-- An isomorphism of algebra sheaves is bijective on sections over every open. -/
-public theorem bijective_app_of_iso {A B : X.QuasicoherentAlgebra} (e : A ≅ B) (W : Opens X) :
+public theorem bijective_app_of_iso {A B : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)} (e : A ≅ B) (W : Opens X) :
     Function.Bijective (e.hom.right.hom.app (op W)) :=
   ConcreteCategory.bijective_of_isIso ((presheafIsoOfIso e).app (op W)).hom
 
 /-- An invertible morphism of algebra sheaves is injective on sections over every open. -/
-public theorem injective_right_app_of_isIso {A B : X.QuasicoherentAlgebra} (h : A ⟶ B) [IsIso h]
+public theorem injective_right_app_of_isIso {A B : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)} (h : A ⟶ B) [IsIso h]
     (W : Opens X) : Function.Injective (h.right.hom.app (op W)) :=
   (bijective_app_of_iso (asIso h) W).1
 
 /-- An invertible morphism of algebra sheaves is surjective on sections over every open. -/
-public theorem surjective_right_app_of_isIso {A B : X.QuasicoherentAlgebra} (h : A ⟶ B) [IsIso h]
+public theorem surjective_right_app_of_isIso {A B : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)} (h : A ⟶ B) [IsIso h]
     (W : Opens X) : Function.Surjective (h.right.hom.app (op W)) :=
   (bijective_app_of_iso (asIso h) W).2
 
 /-- An isomorphism of algebra sheaves is bijective on every stalk. -/
-public theorem bijective_stalkFunctor_map_of_iso {A B : X.QuasicoherentAlgebra} (e : A ≅ B)
+public theorem bijective_stalkFunctor_map_of_iso {A B : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)} (e : A ≅ B)
     (x : X) :
     Function.Bijective ((TopCat.Presheaf.stalkFunctor CommRingCat x).map e.hom.right.hom) :=
   ConcreteCategory.bijective_of_isIso
     (((TopCat.Presheaf.stalkFunctor CommRingCat x).mapIso (presheafIsoOfIso e)).hom)
 
 /-- The sections of a morphism of algebra sheaves commute with restriction. -/
-public theorem right_app_map {A B : X.QuasicoherentAlgebra} (φ : A ⟶ B) {U V : (Opens X)ᵒᵖ}
+public theorem right_app_map {A B : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)} (φ : A ⟶ B) {U V : (Opens X)ᵒᵖ}
     (i : U ⟶ V) (y : A.right.presheaf.obj U) :
     φ.right.hom.app V (A.right.presheaf.map i y) =
       B.right.presheaf.map i (φ.right.hom.app U y) := by
   rw [← ConcreteCategory.comp_apply, φ.right.hom.naturality i, ConcreteCategory.comp_apply]
 
 /-- The morphism of sheaves of rings underlying `subalgebraLift`. -/
-public def subalgebraLiftHom {F H G : X.QuasicoherentAlgebra} (ψ : F ⟶ G) (φ : H ⟶ G)
+public def subalgebraLiftHom {F H G : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)} (ψ : F ⟶ G) (φ : H ⟶ G)
     (hφ : ∀ W : Opens X, Function.Injective (φ.right.hom.app (op W)))
     (hr : ∀ W : Opens X, Set.range (ψ.right.hom.app (op W)) ⊆
       Set.range (φ.right.hom.app (op W))) :
@@ -154,7 +154,7 @@ public def subalgebraLiftHom {F H G : X.QuasicoherentAlgebra} (ψ : F ⟶ G) (φ
         exact right_app_map ψ i x }
 
 /-- `subalgebraLiftHom` is a factorisation of `ψ` through `φ` on underlying sheaves of rings. -/
-public theorem subalgebraLiftHom_comp {F H G : X.QuasicoherentAlgebra} (ψ : F ⟶ G) (φ : H ⟶ G)
+public theorem subalgebraLiftHom_comp {F H G : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)} (ψ : F ⟶ G) (φ : H ⟶ G)
     (hφ : ∀ W : Opens X, Function.Injective (φ.right.hom.app (op W)))
     (hr : ∀ W : Opens X, Set.range (ψ.right.hom.app (op W)) ⊆
       Set.range (φ.right.hom.app (op W))) :
@@ -170,21 +170,21 @@ public theorem subalgebraLiftHom_comp {F H G : X.QuasicoherentAlgebra} (ψ : F �
 
 /-- A morphism of algebra sheaves injective on sections over every open is a monomorphism on
 underlying sheaves of rings. -/
-public theorem mono_right_of_injective_app {H G : X.QuasicoherentAlgebra} (φ : H ⟶ G)
+public theorem mono_right_of_injective_app {H G : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)} (φ : H ⟶ G)
     (hφ : ∀ W : Opens X, Function.Injective (φ.right.hom.app (op W))) : Mono φ.right := by
   refine (Sheaf.Hom.mono_iff_presheaf_mono _ _ _).mpr ?_
   refine (NatTrans.mono_iff_mono_app _).mpr fun U => ?_
   exact ConcreteCategory.mono_of_injective _ (hφ U.unop)
 
 /-- A morphism of algebra sheaves injective on sections over every open is a monomorphism. -/
-public theorem mono_of_injective_app {H G : X.QuasicoherentAlgebra} (φ : H ⟶ G)
+public theorem mono_of_injective_app {H G : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)} (φ : H ⟶ G)
     (hφ : ∀ W : Opens X, Function.Injective (φ.right.hom.app (op W))) : Mono φ :=
   have := mono_right_of_injective_app φ hφ
   Under.mono_of_mono_right _
 
 /-- A morphism of algebra sheaves whose sections over every open lie in the range of the sections
 of a morphism injective on sections factors through it. -/
-public def subalgebraLift {F H G : X.QuasicoherentAlgebra} (ψ : F ⟶ G) (φ : H ⟶ G)
+public def subalgebraLift {F H G : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)} (ψ : F ⟶ G) (φ : H ⟶ G)
     (hφ : ∀ W : Opens X, Function.Injective (φ.right.hom.app (op W)))
     (hr : ∀ W : Opens X, Set.range (ψ.right.hom.app (op W)) ⊆
       Set.range (φ.right.hom.app (op W))) :
@@ -194,7 +194,7 @@ public def subalgebraLift {F H G : X.QuasicoherentAlgebra} (ψ : F ⟶ G) (φ : 
     rw [Category.assoc, subalgebraLiftHom_comp, Under.w ψ, Under.w φ]))
 
 /-- `subalgebraLift` is a factorisation of `ψ` through `φ`. -/
-public theorem subalgebraLift_comp {F H G : X.QuasicoherentAlgebra} (ψ : F ⟶ G) (φ : H ⟶ G)
+public theorem subalgebraLift_comp {F H G : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)} (ψ : F ⟶ G) (φ : H ⟶ G)
     (hφ : ∀ W : Opens X, Function.Injective (φ.right.hom.app (op W)))
     (hr : ∀ W : Opens X, Set.range (ψ.right.hom.app (op W)) ⊆
       Set.range (φ.right.hom.app (op W))) :
@@ -203,7 +203,7 @@ public theorem subalgebraLift_comp {F H G : X.QuasicoherentAlgebra} (ψ : F ⟶ 
 
 /-- Two subsheaves of an algebra sheaf — morphisms with injective sections — with the same
 sections over every open are isomorphic over it. -/
-public def subalgebraIsoOfRangeEq {F H G : X.QuasicoherentAlgebra} (ψ : F ⟶ G) (φ : H ⟶ G)
+public def subalgebraIsoOfRangeEq {F H G : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)} (ψ : F ⟶ G) (φ : H ⟶ G)
     (hψ : ∀ W : Opens X, Function.Injective (ψ.right.hom.app (op W)))
     (hφ : ∀ W : Opens X, Function.Injective (φ.right.hom.app (op W)))
     (hr : ∀ W : Opens X, Set.range (ψ.right.hom.app (op W)) =
@@ -221,7 +221,7 @@ public def subalgebraIsoOfRangeEq {F H G : X.QuasicoherentAlgebra} (ψ : F ⟶ G
     rw [Category.assoc, subalgebraLift_comp, subalgebraLift_comp, Category.id_comp]
 
 /-- The forward half of `subalgebraIsoOfRangeEq` is the factorisation of `ψ` through `φ`. -/
-public theorem subalgebraIsoOfRangeEq_hom_comp {F H G : X.QuasicoherentAlgebra} (ψ : F ⟶ G)
+public theorem subalgebraIsoOfRangeEq_hom_comp {F H G : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)} (ψ : F ⟶ G)
     (φ : H ⟶ G) (hψ : ∀ W : Opens X, Function.Injective (ψ.right.hom.app (op W)))
     (hφ : ∀ W : Opens X, Function.Injective (φ.right.hom.app (op W)))
     (hr : ∀ W : Opens X, Set.range (ψ.right.hom.app (op W)) =
@@ -252,7 +252,7 @@ variable {X : Scheme.{u}}
 sheaves.** For an isomorphism `e : 𝒜 ≅ ℬ` of sheaves of `𝒪_X`-algebras, the sections of `𝒜` over
 `W` that are integral over `𝒪_X` are carried by `e` exactly onto the sections of `ℬ` over `W`
 that are integral over `𝒪_X`. -/
-public theorem image_range_integralClosureAlgebraι_app {A B : X.QuasicoherentAlgebra} (e : A ≅ B)
+public theorem image_range_integralClosureAlgebraι_app {A B : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)} (e : A ≅ B)
     (W : Opens X) :
     e.hom.right.hom.app (op W) '' Set.range ((integralClosureAlgebraι A).right.hom.app (op W)) =
       Set.range ((integralClosureAlgebraι B).right.hom.app (op W)) := by
@@ -281,7 +281,7 @@ public theorem image_range_integralClosureAlgebraι_app {A B : X.QuasicoherentAl
     exact ⟨s, (key s).1 hy, rfl⟩
 
 /-- The isomorphism of integral closures induced by an isomorphism of algebra sheaves. -/
-public def integralClosureAlgebraIso {A B : X.QuasicoherentAlgebra} (e : A ≅ B) :
+public def integralClosureAlgebraIso {A B : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)} (e : A ≅ B) :
     integralClosureAlgebra A ≅ integralClosureAlgebra B :=
   subalgebraIsoOfRangeEq (integralClosureAlgebraι A ≫ e.hom) (integralClosureAlgebraι B)
     (fun W => (bijective_app_of_iso e W).1.comp (injective_integralClosureAlgebraι_app A W))
@@ -291,7 +291,7 @@ public def integralClosureAlgebraIso {A B : X.QuasicoherentAlgebra} (e : A ≅ B
       rfl)
 
 /-- `integralClosureAlgebraIso` is compatible with the two inclusions. -/
-public theorem integralClosureAlgebraIso_hom_comp {A B : X.QuasicoherentAlgebra} (e : A ≅ B) :
+public theorem integralClosureAlgebraIso_hom_comp {A B : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)} (e : A ≅ B) :
     (integralClosureAlgebraIso e).hom ≫ integralClosureAlgebraι B =
       integralClosureAlgebraι A ≫ e.hom :=
   subalgebraIsoOfRangeEq_hom_comp _ _ _ _ _
@@ -299,7 +299,7 @@ public theorem integralClosureAlgebraIso_hom_comp {A B : X.QuasicoherentAlgebra}
 /-- The integral closure of the structure sheaf is invariant under an invertible morphism of
 algebra sheaves. -/
 public theorem image_range_integralClosureAlgebraι_app_of_isIso
-    {A B : X.QuasicoherentAlgebra} (h : A ⟶ B) [IsIso h] (W : Opens X) :
+    {A B : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)} (h : A ⟶ B) [IsIso h] (W : Opens X) :
     h.right.hom.app (op W) '' Set.range ((integralClosureAlgebraι A).right.hom.app (op W)) =
       Set.range ((integralClosureAlgebraι B).right.hom.app (op W)) :=
   image_range_integralClosureAlgebraι_app (asIso h) W

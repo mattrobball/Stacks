@@ -44,8 +44,8 @@ open TensorProduct
 universe u
 
 /-- **A surjection from `C^d` onto a finite locally free module of rank `d` is bijective.** -/
-theorem Module.bijective_of_surjective_of_isFiniteLocallyFreeOfRank {C M : Type u} [CommRing C]
-    [AddCommGroup M] [Module C M] {d : ℕ} (h : Module.IsFiniteLocallyFreeOfRank C M d)
+theorem _root_.Stacks.Module.bijective_of_surjective_of_isFiniteLocallyFreeOfRank {C M : Type u} [CommRing C]
+    [AddCommGroup M] [Module C M] {d : ℕ} (h : Stacks.Module.IsFiniteLocallyFreeOfRank C M d)
     (φ : (Fin d → C) →ₗ[C] M) (hφ : Function.Surjective φ) : Function.Bijective φ := by
   obtain ⟨ι, f, hspan, hb⟩ := h
   refine bijective_of_localized_span (Set.range f) hspan φ ?_

@@ -52,7 +52,7 @@ with the differentials free of transport terms.
 @[expose] public section
 
 open CategoryTheory MonoidalCategory Opposite
-open AlgebraicGeometry AlgebraicGeometry.RingedSite
+open _root_.Stacks.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.RingedSite
 open CochainComplex.HomComplex
 open Stacks.Cohomology.InternalHom
 
@@ -421,7 +421,7 @@ theorem exists_natural_evaluation :
           E.evaluate K' L' M' = E.evaluate K L M ≫
             sheafHomComplexMap X (sheafHomComplexMap X k l) m := by
   let E : EvaluationConstruction X := {
-    evaluate := fun K L M => sheafifyLift X (evaluationPresheaf X K L M)
+    evaluate := fun K L M => RingedSite.sheafifyLift X (evaluationPresheaf X K L M)
     evaluate_tmul := by
       intro K L M U t r s a p hra hap φ k ψ
       unfold tensorTotalSection

@@ -56,7 +56,7 @@ degree `0`. -/
 def PointClassNonzeroDimZero : Prop :=
   ∀ (W : Scheme.{u}) (f : W ⟶ Spec (.of k)) [SmoothOfRelativeDimension 0 f]
     [TopologicalSpace.NoetherianSpace W] [IrreducibleSpace W]
-    (jc : CompactificationOf (Over.mk f))
+    (jc : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (N P : Scheme.{u}) (n : N ⟶ W) [IsOpenImmersion n] (i : P ⟶ N) [IsClosedImmersion i]
     [IrreducibleSpace P] [SmoothOfRelativeDimension 0 (i ≫ n ≫ f)],
     PointClassNonzeroAt ℓ 0 f jc n i
@@ -70,11 +70,11 @@ nonzero in `H^{2e}_c(S)`, for every compactification of `S`, then the class of e
 def PointClassNonzeroFibrationStep : Prop :=
   ∀ (e : ℕ) (W : Scheme.{u}) (f : W ⟶ Spec (.of k)) [SmoothOfRelativeDimension (e + 1) f]
     [TopologicalSpace.NoetherianSpace W] [IrreducibleSpace W]
-    (jc : CompactificationOf (Over.mk f))
+    (jc : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (U : W.Opens) (S : Scheme.{u}) (q : S ⟶ Spec (.of k)) (g : U.toScheme ⟶ S)
     [SmoothOfRelativeDimension e q] [IsAffine S] [IrreducibleSpace S],
-    IsElementaryFibration g → g ≫ q = U.ι ≫ f →
-    (∀ (jS : CompactificationOf (Over.mk q)) (N' P' : Scheme.{u}) (n' : N' ⟶ S)
+    AlgebraicGeometry.IsElementaryFibration g → g ≫ q = U.ι ≫ f →
+    (∀ (jS : AlgebraicGeometry.CompactificationOf (Over.mk q)) (N' P' : Scheme.{u}) (n' : N' ⟶ S)
       [IsOpenImmersion n'] (i' : P' ⟶ N') [IsClosedImmersion i'] [IrreducibleSpace P']
       [SmoothOfRelativeDimension 0 (i' ≫ n' ≫ q)], PointClassNonzeroAt ℓ e q jS n' i') →
     ∀ (N P : Scheme.{u}) (n : N ⟶ W) [IsOpenImmersion n] (i : P ⟶ N) [IsClosedImmersion i]
@@ -108,7 +108,7 @@ theorem pointClassNonzeroAt_of_fibrationStep (hnbhd : ExistsElementaryFibrationN
     (h0 : PointClassNonzeroDimZero ℓ k) (hstep : PointClassNonzeroFibrationStep ℓ k) :
     ∀ (e : ℕ) (W : Scheme.{u}) (f : W ⟶ Spec (.of k)) [SmoothOfRelativeDimension e f]
       [TopologicalSpace.NoetherianSpace W] [IrreducibleSpace W]
-      (jc : CompactificationOf (Over.mk f))
+      (jc : AlgebraicGeometry.CompactificationOf (Over.mk f))
       (N P : Scheme.{u}) (n : N ⟶ W) [IsOpenImmersion n] (i : P ⟶ N) [IsClosedImmersion i]
       [IrreducibleSpace P] [SmoothOfRelativeDimension 0 (i ≫ n ≫ f)],
       PointClassNonzeroAt ℓ e f jc n i := by
@@ -134,7 +134,7 @@ theorem pointClassNonzeroAt_of_fibrationStep (hnbhd : ExistsElementaryFibrationN
     rw [show e + 1 - 1 = e by omega] at hq
     have : Smooth q := SmoothOfRelativeDimension.smooth e q
     have : IsLocallyNoetherian S := LocallyOfFiniteType.isLocallyNoetherian q
-    have : IsNoetherian S := {}
+    have : AlgebraicGeometry.IsNoetherian S := {}
     refine hstep e W f jc U S q g hg hgq
       (fun jS N' P' n' _ i' _ _ _ => ih S q jS N' P' n' i') N P n i ?_
     rintro _ ⟨p', rfl⟩

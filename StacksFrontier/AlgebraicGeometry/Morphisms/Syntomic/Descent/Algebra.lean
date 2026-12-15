@@ -51,8 +51,9 @@ hypothesis is placed on `R`, `A` or `B` themselves, and `R → A` is not assumed
 
 @[expose] public section
 
-open IsLocalRing
-open scoped TensorProduct
+namespace Stacks
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -274,3 +275,4 @@ theorem isCompleteIntersection_closedFibre_of_flat
 end Tower
 
 end LocalCompleteIntersection
+end Stacks

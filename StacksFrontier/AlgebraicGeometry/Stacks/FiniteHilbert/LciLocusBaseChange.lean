@@ -62,16 +62,18 @@ representable presheaf of the cover of `Ξ'`.
 * [Stacks Project, Tag 06CK](https://stacks.math.columbia.edu/tag/06CK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 𝒴 : StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory} {d : ℕ}
 
 namespace FiniteHilbert
@@ -132,7 +134,7 @@ theorem coverComparison_comp_coverToBase (φ : P ⟶ Q) :
 theorem Object.overMap_baseOver (P : Object B S hS 𝒳 𝒴 F d) :
     (Over.map P.U.hom).obj P.baseOver = P.U := by
   change Over.mk (𝟙 P.U.left ≫ P.U.hom) = P.U
-  exact PresheafOfCategories.over_mk_eq P.U (Category.id_comp P.U.hom)
+  exact CategoryTheory.PresheafOfCategories.over_mk_eq P.U (Category.id_comp P.U.hom)
 
 /-- The base of a quintuple, read over an object `U'` of the site that its base maps to and then
 over `S`, is the base of the quintuple. -/
@@ -199,7 +201,7 @@ theorem isHomLift_baseComparison (φ : P ⟶ Q) :
     (Over.map Q.U.hom).IsHomLift φ.f (baseComparison φ) := by
   refine CategoryTheory.IsHomLift.of_fac' (Over.map Q.U.hom) φ.f (baseComparison φ)
     (overMap_obj_base φ) (Object.overMap_baseOver Q) ?_
-  refine PresheafOfCategories.over_hom_eq_conj (overMap_obj_base φ)
+  refine CategoryTheory.PresheafOfCategories.over_hom_eq_conj (overMap_obj_base φ)
     (Object.overMap_baseOver Q) rfl rfl _ _ ?_
   change φ.f.left = eqToHom rfl ≫ φ.f.left ≫ eqToHom rfl
   simp
@@ -209,7 +211,7 @@ theorem isHomLift_coverComparison (φ : P ⟶ Q) :
     (Over.map Q.U.hom).IsHomLift φ.g (coverComparison φ) := by
   refine CategoryTheory.IsHomLift.of_fac' (Over.map Q.U.hom) φ.g (coverComparison φ)
     (overMap_obj_cover φ) (Object.overMap_coverOver Q) ?_
-  refine PresheafOfCategories.over_hom_eq_conj (overMap_obj_cover φ)
+  refine CategoryTheory.PresheafOfCategories.over_hom_eq_conj (overMap_obj_cover φ)
     (Object.overMap_coverOver Q) rfl rfl _ _ ?_
   change φ.g.left = eqToHom rfl ≫ φ.g.left ≫ eqToHom rfl
   simp
@@ -220,7 +222,7 @@ theorem isHomLift_coverToBase (P : Object B S hS 𝒳 𝒴 F d) :
     (Over.map P.U.hom).IsHomLift P.q P.coverToBase := by
   refine CategoryTheory.IsHomLift.of_fac' (Over.map P.U.hom) P.q P.coverToBase
     (Object.overMap_coverOver P) (Object.overMap_baseOver P) ?_
-  refine PresheafOfCategories.over_hom_eq_conj (Object.overMap_coverOver P)
+  refine CategoryTheory.PresheafOfCategories.over_hom_eq_conj (Object.overMap_coverOver P)
     (Object.overMap_baseOver P) rfl rfl _ _ ?_
   change P.q.left = eqToHom rfl ≫ P.q.left ≫ eqToHom rfl
   simp
@@ -238,7 +240,7 @@ theorem isHomLift_hom_a (φ : P ⟶ Q) :
   refine isHomLift_of_base_eq 𝒳.toBasedCategory.p φ.g
     ((Over.map Q.U.hom).map (coverComparison φ)) φ.a (overMap_obj_cover φ)
     (Object.overMap_coverOver Q).symm ?_ φ.a_over
-  refine PresheafOfCategories.over_hom_eq_conj (overMap_obj_cover φ)
+  refine CategoryTheory.PresheafOfCategories.over_hom_eq_conj (overMap_obj_cover φ)
     (Object.overMap_coverOver Q) rfl rfl _ _ ?_
   change φ.g.left = eqToHom rfl ≫ φ.g.left ≫ eqToHom rfl
   simp
@@ -271,7 +273,7 @@ instance isStronglyCartesian_hom_b (φ : P ⟶ Q) :
 /-- The restriction of the point along the base comparison lies over the base component. -/
 theorem isHomLift_map_baseComparison :
     𝒴.toBasedCategory.p.IsHomLift φ.f (D.y.map (baseComparison φ)) :=
-  PresheafOfCategories.isHomLift_map_of_comp D.y_comp φ.f (baseComparison φ)
+  CategoryTheory.PresheafOfCategories.isHomLift_map_of_comp D.y_comp φ.f (baseComparison φ)
     (isHomLift_baseComparison φ)
 
 /-- The restriction of the point along the base comparison, followed by the identification of the
@@ -307,7 +309,7 @@ theorem homUnit_comp :
 /-- The image under `F` of the `𝒳`-component of a morphism of quintuples lies over the cover
 component. -/
 instance isHomLift_map_hom_a : 𝒴.toBasedCategory.p.IsHomLift φ.g (F.toFunctor.map φ.a) :=
-  PresheafOfCategories.isHomLift_map_of_comp F.w φ.g φ.a φ.a_over
+  CategoryTheory.PresheafOfCategories.isHomLift_map_of_comp F.w φ.g φ.a φ.a_over
 
 /-- The image under `F` of the `𝒳`-component of a morphism of quintuples is strongly cartesian,
 `𝒴` being fibred in groupoids. -/
@@ -325,7 +327,7 @@ theorem isHomLift_alpha : 𝒴.toBasedCategory.p.IsHomLift (𝟙 Q.Z) D.α.hom :
 target quintuple, lies over the cover component. -/
 instance isHomLift_coverAlpha :
     𝒴.toBasedCategory.p.IsHomLift φ.g (D.y.map (coverComparison φ) ≫ D.α.hom) :=
-  have := PresheafOfCategories.isHomLift_map_of_comp D.y_comp φ.g (coverComparison φ)
+  have := CategoryTheory.PresheafOfCategories.isHomLift_map_of_comp D.y_comp φ.g (coverComparison φ)
     (isHomLift_coverComparison φ)
   have := isHomLift_alpha D
   IsHomLift.comp_lift_id_right' 𝒴.toBasedCategory.p φ.g (D.y.map (coverComparison φ)) Q.Z
@@ -392,7 +394,7 @@ theorem homAlpha_comp :
     (homAlpha φ D).inv ≫ (homPoint φ D).map P.coverToBase ≫ homUnit φ D = P.α := by
   refine (Iso.inv_comp_eq (homAlpha φ D)).mpr ?_
   have hmap : 𝒴.toBasedCategory.p.IsHomLift P.q ((homPoint φ D).map P.coverToBase) :=
-    PresheafOfCategories.isHomLift_map_of_comp (homPoint_comp φ D) P.q P.coverToBase
+    CategoryTheory.PresheafOfCategories.isHomLift_map_of_comp (homPoint_comp φ D) P.q P.coverToBase
       (isHomLift_coverToBase P)
   have hL : 𝒴.toBasedCategory.p.IsHomLift P.q
       ((homPoint φ D).map P.coverToBase ≫ homUnit φ D) :=
@@ -426,7 +428,7 @@ noncomputable def ofHom : RelativeMapData P where
   y_comp := homPoint_comp φ D
   yUnit := homUnit φ D
   yUnit_over := isHomLift_homUnit φ D
-  Xy := (OverShriek.relocalizeRestrict φ.f.left).obj D.Xy
+  Xy := (CategoryTheory.OverShriek.relocalizeRestrict φ.f.left).obj D.Xy
   isAlgebraicSpace :=
     isAlgebraicSpace_relocalizeRestrict B P.U.left.obj Q.U.left.obj P.U.left.property
       Q.U.left.property φ.f.left D.Xy D.isAlgebraicSpace
@@ -441,8 +443,8 @@ noncomputable def ofHom : RelativeMapData P where
 /-- **The comparison of the representable presheaf of the cover of the source quintuple with the
 restriction of the representable presheaf of the cover of the target is an isomorphism.** -/
 theorem isIso_restrictYonedaHom_coverComparison :
-    IsIso (OverShriek.restrictYonedaHom φ.f.left (coverComparison φ)) :=
-  OverShriek.isIso_restrictYonedaHom_of_isPullback φ.f.left (coverComparison φ)
+    IsIso (CategoryTheory.OverShriek.restrictYonedaHom φ.f.left (coverComparison φ)) :=
+  CategoryTheory.OverShriek.isIso_restrictYonedaHom_of_isPullback φ.f.left (coverComparison φ)
     (IsPullback.map (Over.forget (B.obj hS)) φ.square)
 
 /-- The relative map of the transported data is the restriction of the original relative map
@@ -456,9 +458,9 @@ of a morphism of quintuples is the base change of the relative map of the target
 component"]
 theorem map_hom_ofHom :
     (ofHom φ D).map.hom =
-      OverShriek.restrictYonedaHom φ.f.left (coverComparison φ) ≫
-        (OverShriek.relocalizeRestrict φ.f.left).map D.map.hom := by
-  refine OverShriek.restrictYonedaHom_comp_relocalizeRestrict_map φ.f.left
+      CategoryTheory.OverShriek.restrictYonedaHom φ.f.left (coverComparison φ) ≫
+        (CategoryTheory.OverShriek.relocalizeRestrict φ.f.left).map D.map.hom := by
+  refine CategoryTheory.OverShriek.restrictYonedaHom_comp_relocalizeRestrict_map φ.f.left
     (coverComparison φ) D.Xy (relativeSection F D.y D.e Q.coverOver Q.x
       Q.x_over_coverOver D.α D.α_over) _ ?_
   exact relativeSection_relocalizeRestrict_map F D.y D.e φ.f.left
@@ -475,3 +477,4 @@ end FiniteHilbert
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

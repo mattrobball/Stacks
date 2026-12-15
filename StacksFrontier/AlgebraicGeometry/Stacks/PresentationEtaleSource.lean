@@ -47,9 +47,11 @@ projection with `s̄`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -57,9 +59,9 @@ universe u
 when the morphism of schemes is.**  Étaleness of a morphism of algebraic spaces is the condition
 of **Stacks 03XT**, part (7), on every étale chart, and that condition on a represented morphism
 is the property itself because étaleness is étale local on source and target. -/
-theorem isEtale_yoneda_map_iff (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem isEtale_yoneda_map_iff (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U R : BigFppfOver B S hS} (s : R ⟶ U) :
-    IsEtale B S hS (yoneda.map s) ↔ Etale ((BigFppfOver.toScheme B S hS).map s) :=
+    IsEtale B S hS (yoneda.map s) ↔ AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map s) :=
   (isEtale_iff_holdsOnEveryEtaleChart B S hS (isAlgebraicSpace_yoneda B S hS R)
       (isAlgebraicSpace_yoneda B S hS U) (yoneda.map s)).trans
     (holdsOnEveryEtaleChart_yoneda_map_iff B S hS etale_isEtaleLocalOnSourceAndTarget s)
@@ -67,10 +69,11 @@ theorem isEtale_yoneda_map_iff (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Co
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 04XD at étaleness, read off the self-intersection of the 1-morphism.**  Let
 `f : 𝒳 ⟶ 𝒴` be representable by algebraic spaces and such that its base change along every
@@ -83,7 +86,7 @@ sense of **Stacks 04XB**.
 Stacks 04XD applies with the testing 1-morphism taken to be `f` itself, which is what makes the
 single base change `Q` suffice. -/
 theorem isRelativelyEtale_of_etale_representingMap_selfProduct
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴) (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (hg : ∀ (V : BigFppfOver B S hS)
       (yv : BigFppfOver B V.left.obj V.left.property ⥤ 𝒴.val.obj)
@@ -91,23 +94,23 @@ theorem isRelativelyEtale_of_etale_representingMap_selfProduct
       (F : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B V.left.obj V.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p 𝒴.val.p yv
-          (CatFiberedInGroupoids.homFunctor f))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p 𝒴.val.p yv
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       (let h := (algebraicSpaceMap B S hS V
         ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩)).hom
        Space.IsSurjective B S hS h ∧ Space.IsFlat B S hS h ∧
          Space.IsLocallyOfFinitePresentation B S hS h))
-    (Q : Bicategory.TwoCommSq f f) (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq f f) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     {U R : BigFppfOver B S hS}
     (eV : StacksRepresentableCFG.EquivalenceOver
-      Q.pt.val.p (presheafOfCategories (yoneda.obj R ⋙ typeToCat)).p)
+      Q.pt.val.p (CategoryTheory.presheafOfCategories (yoneda.obj R ⋙ typeToCat)).p)
     (eW : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.p (presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p)
+      𝒳.val.p (CategoryTheory.presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p)
     (s : R ⟶ U)
     (hs : representingMap B S hS Q.pt 𝒳 (yoneda.obj R) (yoneda.obj U) eV eW Q.fst =
       yoneda.map s)
-    (hetale : Etale ((BigFppfOver.toScheme B S hS).map s)) :
+    (hetale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map s)) :
     IsRelativelyEtale B S hS f :=
   ⟨hf, hasRelativeProperty_of_prop_representingMap_of_fppf B S hS
     (Space.etaleMorphisms B S hS) 𝒳 𝒴 𝒳 f f hf hf hg Q hQ (yoneda.obj R) (yoneda.obj U)
@@ -118,3 +121,4 @@ theorem isRelativelyEtale_of_etale_representingMap_selfProduct
       exact (Space.isEtale_yoneda_map_iff B S hS s).2 hetale)⟩
 
 end AlgebraicGeometry.Stack
+end Stacks

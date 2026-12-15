@@ -57,14 +57,16 @@ The schematic locus of `H` is open, and its preimage in the Jacobson scheme `H_�
 closed point, hence is everything; so the schematic locus is all of `H`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space.GroupOverField
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology Over.cartesianMonoidalCategory
 
@@ -74,13 +76,13 @@ local instance (priority := high) hasLimitsOfShape_discrete_presheaf_JacobsonBas
     HasLimitsOfShape (Discrete J) (Dᵒᵖ ⥤ Type u) :=
   functorCategoryHasLimitsOfShape
 
-variable (K : Type u) [Field K] (C : BigFppfSite.{u}) (hK : C.Contains (Spec (.of K)))
+variable (K : Type u) [Field K] (C : BigFppfSite.{u}) (hK : C.Contains (AlgebraicGeometry.Spec (.of K)))
 
 /-- **The base change of a represented product, represented.** If `ζ₀` represents `h_{E₀} × V`
 by `Z₀`, then the fibre product `L ×_{E₀} Z₀` along any `q : L ⟶ E₀` represents `h_L × V`. -/
 noncomputable def pullbackProdIso {D : Type (u + 1)} [Category.{u} D] [HasPullbacks D]
     {V : Dᵒᵖ ⥤ Type u} {E₀ L Z₀ : D} (ζ₀ : yoneda.obj Z₀ ≅ yoneda.obj E₀ ⨯ V) (q : L ⟶ E₀) :
-    yoneda.obj (pullback q (yoneda.preimage (ζ₀.hom ≫ prod.fst))) ≅ yoneda.obj L ⨯ V where
+    yoneda.obj (Limits.pullback q (yoneda.preimage (ζ₀.hom ≫ prod.fst))) ≅ yoneda.obj L ⨯ V where
   hom := prod.lift (yoneda.map (pullback.fst _ _))
     (yoneda.map (pullback.snd _ _) ≫ ζ₀.hom ≫ prod.snd)
   inv := ((IsPullback.of_hasPullback q (yoneda.preimage (ζ₀.hom ≫ prod.fst))).map yoneda).lift
@@ -140,19 +142,19 @@ subextension `E₀` of an algebraic extension `Ω/K` is represented by a quasi-s
 Every affine open subspace of `V_Ω` maps into an affine open subspace of `V_E` for some finite
 subextension `E₀ ⊆ E ⊆ Ω`. -/
 theorem exists_stage_isAffine_isOpenImmersion (Ω : Type u) [Field Ω] [Algebra K Ω]
-    [Algebra.IsAlgebraic K Ω] (hΩ : C.Contains (Spec (.of Ω)))
-    (V : (BigFppfOver C (Spec (.of K)) hK)ᵒᵖ ⥤ Type u)
-    (E₀ : Stacks.Chow.FiniteSubextension K Ω) (hE₀ : C.Contains (Spec (.of E₀.val)))
-    (Z₀ : BigFppfOver C (Spec (.of K)) hK)
+    [Algebra.IsAlgebraic K Ω] (hΩ : C.Contains (AlgebraicGeometry.Spec (.of Ω)))
+    (V : (BigFppfOver C (AlgebraicGeometry.Spec (.of K)) hK)ᵒᵖ ⥤ Type u)
+    (E₀ : Stacks.Chow.FiniteSubextension K Ω) (hE₀ : C.Contains (AlgebraicGeometry.Spec (.of E₀.val)))
+    (Z₀ : BigFppfOver C (AlgebraicGeometry.Spec (.of K)) hK)
     (ζ₀ : yoneda.obj Z₀ ≅ yoneda.obj (extObj C _ hK (Iso.refl _) E₀.val hE₀) ⨯ V)
     [QuasiSeparatedSpace ((BigFppfOver.toScheme C _ hK).obj Z₀)]
-    (A : BigFppfOver C (Spec (.of K)) hK) [IsAffine ((BigFppfOver.toScheme C _ hK).obj A)]
+    (A : BigFppfOver C (AlgebraicGeometry.Spec (.of K)) hK) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C _ hK).obj A)]
     (i : yoneda.obj A ⟶ yoneda.obj (extObj C _ hK (Iso.refl _) Ω hΩ) ⨯ V)
     (hi : IsOpenImmersion C _ hK i) :
-    ∃ (E : Stacks.Chow.FiniteSubextension K Ω) (hE : C.Contains (Spec (.of E.val)))
-      (A' : BigFppfOver C (Spec (.of K)) hK)
+    ∃ (E : Stacks.Chow.FiniteSubextension K Ω) (hE : C.Contains (AlgebraicGeometry.Spec (.of E.val)))
+      (A' : BigFppfOver C (AlgebraicGeometry.Spec (.of K)) hK)
       (i' : yoneda.obj A' ⟶ yoneda.obj (extObj C _ hK (Iso.refl _) E.val hE) ⨯ V),
-      IsAffine ((BigFppfOver.toScheme C _ hK).obj A') ∧ IsOpenImmersion C _ hK i' ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C _ hK).obj A') ∧ IsOpenImmersion C _ hK i' ∧
         ∀ w ∈ Set.range (pointsMap C _ hK _ i),
           pointsMap C _ hK _ (prod.map (yoneda.map (extMap C _ hK (Iso.refl _)
             (hK := hE) (hK' := hΩ) E.val.val)) (𝟙 V)) w ∈ Set.range (pointsMap C _ hK _ i') := by
@@ -160,17 +162,17 @@ theorem exists_stage_isAffine_isOpenImmersion (Ω : Type u) [Field Ω] [Algebra 
   have hpres : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme C _ hK) := by
     dsimp [BigFppfOver.toScheme]
     infer_instance
-  let T := BigFppfOver.toScheme C (Spec (.of K)) hK
+  let T := BigFppfOver.toScheme C (AlgebraicGeometry.Spec (.of K)) hK
   let E₀obj := extObj C _ hK (Iso.refl _) E₀.val hE₀
   let s₀ : Z₀ ⟶ E₀obj := yoneda.preimage (ζ₀.hom ≫ prod.fst)
-  let f : T.obj Z₀ ⟶ Spec (.of E₀.val) := T.map s₀
+  let f : T.obj Z₀ ⟶ AlgebraicGeometry.Spec (.of E₀.val) := T.map s₀
   let qΩ : extObj C _ hK (Iso.refl _) Ω hΩ ⟶ E₀obj :=
     extMap C _ hK (Iso.refl _) (hK := hE₀) (hK' := hΩ) E₀.val.val
   let ζΩ := pullbackProdIso ζ₀ qΩ
-  let isoΩ : T.obj (pullback qΩ s₀) ≅
-      pullback (Spec.map (CommRingCat.ofHom E₀.val.val.toRingHom)) f :=
+  let isoΩ : T.obj (Limits.pullback qΩ s₀) ≅
+      Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom E₀.val.val.toRingHom)) f :=
     PreservesPullback.iso T qΩ s₀
-  let j : A ⟶ pullback qΩ s₀ := yoneda.preimage (i ≫ ζΩ.inv)
+  let j : A ⟶ Limits.pullback qΩ s₀ := yoneda.preimage (i ≫ ζΩ.inv)
   have hj : _root_.AlgebraicGeometry.IsOpenImmersion (T.map j) := by
     have h : IsOpenImmersion C _ hK (yoneda.map j) := by
       rw [Functor.map_preimage]
@@ -179,16 +181,16 @@ theorem exists_stage_isAffine_isOpenImmersion (Ω : Type u) [Field Ω] [Algebra 
       (P := MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsOpenImmersion.{u}) T) h :)
   let W := (T.map j ≫ isoΩ.hom).opensRange
   obtain ⟨E, h, U, hU, hpre⟩ :=
-    exists_isAffineOpen_preimage_eq_finiteSubextension K Ω E₀ f W (isAffineOpen_opensRange _)
-  have hE : C.Contains (Spec (.of E.val)) := contains_spec_of_isAlgebraic C K E.val hK
+    exists_isAffineOpen_preimage_eq_finiteSubextension K Ω E₀ f W (AlgebraicGeometry.isAffineOpen_opensRange _)
+  have hE : C.Contains (AlgebraicGeometry.Spec (.of E.val)) := contains_spec_of_isAlgebraic C K E.val hK
   let qE : extObj C _ hK (Iso.refl _) E.val hE ⟶ E₀obj :=
     extMap C _ hK (Iso.refl _) (hK := hE₀) (hK' := hE) (IntermediateField.inclusion h)
   let ζE := pullbackProdIso ζ₀ qE
-  let isoE : T.obj (pullback qE s₀) ≅
-      pullback (Spec.map (CommRingCat.ofHom (IntermediateField.inclusion h).toRingHom)) f :=
+  let isoE : T.obj (Limits.pullback qE s₀) ≅
+      Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IntermediateField.inclusion h).toRingHom)) f :=
     PreservesPullback.iso T qE s₀
   let U' := isoE.hom ⁻¹ᵁ U
-  have hU' : IsAffineOpen U' := hU.preimage isoE.hom
+  have hU' : AlgebraicGeometry.IsAffineOpen U' := hU.preimage isoE.hom
   obtain ⟨A', u, hu, hrange, hA'⟩ := BigFppfOver.exists_affineOpen_restrict C _ hK _ ⟨U', hU'⟩
   refine ⟨E, hE, A', yoneda.map u ≫ ζE.hom, hA', ?_, ?_⟩
   · exact MorphismProperty.RespectsIso.postcomp _ ζE.hom _
@@ -199,22 +201,22 @@ theorem exists_stage_isAffine_isOpenImmersion (Ω : Type u) [Field Ω] [Algebra 
   have hm : m ≫ qE = qΩ := by
     simp only [m, qE, qΩ, extMap_comp]
     congr 1
-  let r : pullback qΩ s₀ ⟶ pullback qE s₀ :=
+  let r : Limits.pullback qΩ s₀ ⟶ Limits.pullback qE s₀ :=
     pullback.map qΩ s₀ qE s₀ m (𝟙 _) (𝟙 _) (by simp [hm]) (by simp)
   have hij : i = yoneda.map j ≫ ζΩ.hom := by simp [j]
   have hcomm : isoΩ.hom ≫ pullback.lift
-      (pullback.fst _ _ ≫ Spec.map (CommRingCat.ofHom E.val.val.toRingHom)) (pullback.snd _ _)
-        (by rw [Category.assoc, ← Spec.map_comp, ← pullback.condition]; rfl) =
+      (pullback.fst _ _ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom E.val.val.toRingHom)) (pullback.snd _ _)
+        (by rw [Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← pullback.condition]; rfl) =
       T.map r ≫ isoE.hom := by
-    have hΩfst : isoΩ.hom ≫ pullback.fst (Spec.map (CommRingCat.ofHom E₀.val.val.toRingHom)) f =
+    have hΩfst : isoΩ.hom ≫ pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom E₀.val.val.toRingHom)) f =
         T.map (pullback.fst qΩ s₀) := PreservesPullback.iso_hom_fst T qΩ s₀
-    have hΩsnd : isoΩ.hom ≫ pullback.snd (Spec.map (CommRingCat.ofHom E₀.val.val.toRingHom)) f =
+    have hΩsnd : isoΩ.hom ≫ pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom E₀.val.val.toRingHom)) f =
         T.map (pullback.snd qΩ s₀) := PreservesPullback.iso_hom_snd T qΩ s₀
     have hEfst : isoE.hom ≫ pullback.fst
-        (Spec.map (CommRingCat.ofHom (IntermediateField.inclusion h).toRingHom)) f =
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IntermediateField.inclusion h).toRingHom)) f =
         T.map (pullback.fst qE s₀) := PreservesPullback.iso_hom_fst T qE s₀
     have hEsnd : isoE.hom ≫ pullback.snd
-        (Spec.map (CommRingCat.ofHom (IntermediateField.inclusion h).toRingHom)) f =
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IntermediateField.inclusion h).toRingHom)) f =
         T.map (pullback.snd qE s₀) := PreservesPullback.iso_hom_snd T qE s₀
     apply pullback.hom_ext
     · rw [Category.assoc, pullback.lift_fst, ← Category.assoc, hΩfst, Category.assoc, hEfst,
@@ -251,13 +253,13 @@ section ProdSubfunctor
 
 variable {K C hK}
 
-variable (X : (BigFppfOver C (Spec (.of K)) hK)ᵒᵖ ⥤ Type u)
-  {H : (BigFppfOver C (Spec (.of K)) hK)ᵒᵖ ⥤ Type u} (V : Subfunctor H)
+variable (X : (BigFppfOver C (AlgebraicGeometry.Spec (.of K)) hK)ᵒᵖ ⥤ Type u)
+  {H : (BigFppfOver C (AlgebraicGeometry.Spec (.of K)) hK)ᵒᵖ ⥤ Type u} (V : Subfunctor H)
 
 /-- The comparison of `X × V` with the preimage of `V` in `X × H`. -/
 noncomputable def prodSubfunctorIso :
     X ⨯ V.toFunctor ≅ (V.preimage (prod.snd : X ⨯ H ⟶ H)).toFunctor :=
-  (isPullback_prod_map_id_left V.ι X).isoIsPullback _ _ (Subfunctor.isPullback_preimage _ V)
+  (CategoryTheory.Limits.isPullback_prod_map_id_left V.ι X).isoIsPullback _ _ (CategoryTheory.Subfunctor.isPullback_preimage _ V)
 
 /-- Composing `prodSubfunctorIso` with the inclusion of the preimage of `V` gives the map
 `X × V ⟶ X × H` induced by the inclusion of `V`. -/
@@ -279,7 +281,7 @@ theorem range_pointsMap_prod_map_ι :
 theorem isOpenImmersion_prod_map_ι (hV : IsOpenSubspace C _ hK V) :
     IsOpenImmersion C _ hK (prod.map (𝟙 X) V.ι) :=
   (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
-    (isPullback_prod_map_id_left V.ι X) hV.2
+    (CategoryTheory.Limits.isPullback_prod_map_id_left V.ι X) hV.2
 
 /-- The product of a representable product with an open subspace is representable. -/
 theorem isRepresentable_prod_of_isOpenSubspace (hXH : IsAlgebraicSpace C _ hK (X ⨯ H))
@@ -293,7 +295,7 @@ theorem isRepresentable_prod_of_isOpenSubspace (hXH : IsAlgebraicSpace C _ hK (X
 through an open immersion `h_A ⟶ X × V`. -/
 private theorem exists_isOpenImmersion_comp_prod_map_ι (hXH : IsAlgebraicSpace C _ hK (X ⨯ H))
     (hH : IsAlgebraicSpace C _ hK H) (hV : IsOpenSubspace C _ hK V)
-    {A : BigFppfOver C (Spec (.of K)) hK} (i : yoneda.obj A ⟶ X ⨯ H)
+    {A : BigFppfOver C (AlgebraicGeometry.Spec (.of K)) hK} (i : yoneda.obj A ⟶ X ⨯ H)
     (hi : IsOpenImmersion C _ hK i)
     (hsub : ∀ b, pointsMap C _ hK _ (prod.snd : X ⨯ H ⟶ H) (pointsMap C _ hK _ i b) ∈
       Set.range (pointsMap C _ hK _ V.ι)) :
@@ -317,7 +319,7 @@ space has a quasi-compact open neighbourhood (Stacks 04NN); finitely many of the
 compact set, their union is a compact open set of points, which is the point set of an open
 subspace (Stacks 03BZ), quasi-compact by Stacks 03E4. -/
 theorem exists_isQuasiCompactSpace_isOpenSubspace_superset
-    {F : (BigFppfOver C (Spec (.of K)) hK)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace C _ hK F)
+    {F : (BigFppfOver C (AlgebraicGeometry.Spec (.of K)) hK)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace C _ hK F)
     (T : Set (points C _ hK F)) (hT : IsCompact T) :
     ∃ V : Subfunctor F, IsOpenSubspace C _ hK V ∧ IsQuasiCompactSpace C _ hK V.toFunctor ∧
       T ⊆ Set.range (pointsMap C _ hK V.toFunctor V.ι) := by
@@ -339,25 +341,25 @@ theorem exists_isQuasiCompactSpace_isOpenSubspace_superset
 /-- The spectrum of an extension `L/K` as an object of the big fppf site of `Spec K` is the same
 in the two spellings `extObj` (for the identity of `Spec K`) and `Over.mk (specExtensionHom _)`. -/
 theorem over_mk_specExtensionHom_eq_extObj (L : Type u) [Field L] [Algebra K L]
-    (hL : C.Contains (Spec (.of L))) :
-    Over.mk (specExtensionHom K L C hK hL) = extObj C (Spec (.of K)) hK (Iso.refl _) L hL := by
+    (hL : C.Contains (AlgebraicGeometry.Spec (.of L))) :
+    Over.mk (specExtensionHom K L C hK hL) = extObj C (AlgebraicGeometry.Spec (.of K)) hK (Iso.refl _) L hL := by
   unfold extObj specExtensionHom
   congr 1
 
 /-- A quasi-separated algebraic space over a field is absolutely quasi-separated. -/
 theorem isAbsolutelyQuasiSeparated_of_isQuasiSeparatedOver
-    {F : (BigFppfOver C (Spec (.of K)) hK)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace C _ hK F)
+    {F : (BigFppfOver C (AlgebraicGeometry.Spec (.of K)) hK)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace C _ hK F)
     (hFqs : IsQuasiSeparatedOver C _ hK F) :
     IsAbsolutelyQuasiSeparated C _ hK C.contains_terminal F :=
   isAbsolutelyQuasiSeparated_of_isQuasiSeparated C _ hK C.contains_terminal hF
     (isAbsolutelyQuasiSeparated_yoneda_obj_of_isAffine K C hK (Over.mk (𝟙 (C.obj hK)))
-      (inferInstanceAs (IsAffine (Spec (.of K)))))
+      (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of K)))))
     (isQuasiSeparated_of_isQuasiSeparatedOver C _ hK hFqs
       ((IsTerminal.isTerminalObj yoneda _ Over.mkIdTerminal).from F))
 
 /-- Naturality of the identification of the points of a represented presheaf with the points of
 the representing scheme. -/
-private theorem map_schemePointsHomeomorph {U V : BigFppfOver C (Spec (.of K)) hK} (g : U ⟶ V)
+private theorem map_schemePointsHomeomorph {U V : BigFppfOver C (AlgebraicGeometry.Spec (.of K)) hK} (g : U ⟶ V)
     (t : points C _ hK (yoneda.obj U)) :
     (BigFppfOver.toScheme C _ hK).map g (schemePointsHomeomorph C _ hK U t) =
       schemePointsHomeomorph C _ hK V (pointsMap C _ hK _ (yoneda.map g) t) := by
@@ -368,7 +370,7 @@ private theorem map_schemePointsHomeomorph {U V : BigFppfOver C (Spec (.of K)) h
 /-- A point of `F` lies in the image of `h_A ⟶ h_Y ≅ F` exactly when the corresponding point of
 the scheme of `Y` lies in the image of the scheme of `A`. -/
 private theorem mem_range_pointsMap_yoneda_map_comp_iff
-    {F : (BigFppfOver C (Spec (.of K)) hK)ᵒᵖ ⥤ Type u} {Y A : BigFppfOver C (Spec (.of K)) hK}
+    {F : (BigFppfOver C (AlgebraicGeometry.Spec (.of K)) hK)ᵒᵖ ⥤ Type u} {Y A : BigFppfOver C (AlgebraicGeometry.Spec (.of K)) hK}
     (ε : yoneda.obj Y ≅ F) (u : A ⟶ Y) (w : points C _ hK F) :
     w ∈ Set.range (pointsMap C _ hK _ (yoneda.map u ≫ ε.hom)) ↔
       ((pointsHomeomorphOfIso C _ hK ε).symm.trans (schemePointsHomeomorph C _ hK Y)) w ∈
@@ -392,15 +394,15 @@ private theorem mem_range_pointsMap_yoneda_map_comp_iff
 /-- The base change `h_Ω × H ⟶ h_E × H` along a subextension `E` of `Ω/K` is surjective on
 points. -/
 private theorem surjective_pointsMap_prod_map_extMap (Ω : Type u) [Field Ω] [Algebra K Ω]
-    (hΩ : C.Contains (Spec (.of Ω))) (E : IntermediateField K Ω)
-    (hE : C.Contains (Spec (.of E))) (H : (BigFppfOver C (Spec (.of K)) hK)ᵒᵖ ⥤ Type u) :
+    (hΩ : C.Contains (AlgebraicGeometry.Spec (.of Ω))) (E : IntermediateField K Ω)
+    (hE : C.Contains (AlgebraicGeometry.Spec (.of E))) (H : (BigFppfOver C (AlgebraicGeometry.Spec (.of K)) hK)ᵒᵖ ⥤ Type u) :
     Function.Surjective (pointsMap C _ hK _ (prod.map (yoneda.map
       (extMap C _ hK (Iso.refl _) (hK := hE) (hK' := hΩ) E.val)) (𝟙 H))) := by
   apply isSurjective_of_presheafSurjective
   refine (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
     (IsPullback.of_prod_fst_with_id _ H) ?_
   refine presheaf_yoneda_map_of_inverseImage C _ hK inferInstance _ ?_
-  change Surjective (Spec.map _)
+  change AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map _)
   exact ⟨fun _ ↦ ⟨Classical.arbitrary _, Subsingleton.elim _ _⟩⟩
 
 /-- **A finite base change that is a scheme, inside the algebraic closure.** Let `V` be a
@@ -409,12 +411,12 @@ a scheme. Then for the image `E₀` of an embedding of `k'` into the algebraic c
 the product `h_{E₀} × V` is represented by an object of the site whose scheme is
 quasi-separated. -/
 theorem exists_finiteSubextension_representation
-    (V : (BigFppfOver C (Spec (.of K)) hK)ᵒᵖ ⥤ Type u) (hV : IsAlgebraicSpace C _ hK V)
+    (V : (BigFppfOver C (AlgebraicGeometry.Spec (.of K)) hK)ᵒᵖ ⥤ Type u) (hV : IsAlgebraicSpace C _ hK V)
     (hVqs : IsQuasiSeparatedOver C _ hK V) (k' : Type u) [Field k'] [Algebra K k']
-    [FiniteDimensional K k'] (hk' : C.Contains (Spec (.of k')))
-    (h : ((OverShriek.relocalizeRestrict (specExtensionHom K k' C hK hk')).obj V).IsRepresentable) :
+    [FiniteDimensional K k'] (hk' : C.Contains (AlgebraicGeometry.Spec (.of k')))
+    (h : ((CategoryTheory.OverShriek.relocalizeRestrict (specExtensionHom K k' C hK hk')).obj V).IsRepresentable) :
     ∃ (E₀ : IntermediateField K (AlgebraicClosure K)) (_ : FiniteDimensional K E₀)
-      (hE₀ : C.Contains (Spec (.of E₀))) (Z₀ : BigFppfOver C (Spec (.of K)) hK)
+      (hE₀ : C.Contains (AlgebraicGeometry.Spec (.of E₀))) (Z₀ : BigFppfOver C (AlgebraicGeometry.Spec (.of K)) hK)
       (_ : yoneda.obj Z₀ ≅ yoneda.obj (extObj C _ hK (Iso.refl _) E₀ hE₀) ⨯ V),
       QuasiSeparatedSpace ((BigFppfOver.toScheme C _ hK).obj Z₀) := by
   classical
@@ -423,24 +425,24 @@ theorem exists_finiteSubextension_representation
   let E₀ : IntermediateField K Ω := σ.fieldRange
   let τ : k' ≃ₐ[K] E₀ := AlgEquiv.ofInjectiveField σ
   have : FiniteDimensional K E₀ := LinearEquiv.finiteDimensional τ.toLinearEquiv
-  have hE₀ : C.Contains (Spec (.of E₀)) := contains_spec_of_isAlgebraic C K E₀ hK
+  have hE₀ : C.Contains (AlgebraicGeometry.Spec (.of E₀)) := contains_spec_of_isAlgebraic C K E₀ hK
   -- the base change to `E₀` is a scheme
-  let g : C.obj hE₀ ⟶ C.obj hk' := ObjectProperty.homMk (Spec.map (CommRingCat.ofHom τ.toRingHom))
+  let g : C.obj hE₀ ⟶ C.obj hk' := ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom τ.toRingHom))
   have hg : g ≫ specExtensionHom K k' C hK hk' = specExtensionHom K E₀ C hK hE₀ := by
     apply ObjectProperty.hom_ext
-    change Spec.map _ ≫ Spec.map _ = Spec.map _
-    rw [← Spec.map_comp]
+    change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ = AlgebraicGeometry.Spec.map _
+    rw [← AlgebraicGeometry.Spec.map_comp]
     congr 1
     ext c
     exact congrArg Subtype.val (τ.commutes c)
-  have hE₀rep : ((OverShriek.relocalizeRestrict (specExtensionHom K E₀ C hK hE₀)).obj
+  have hE₀rep : ((CategoryTheory.OverShriek.relocalizeRestrict (specExtensionHom K E₀ C hK hE₀)).obj
       V).IsRepresentable := by
     rw [← hg]
     exact isRepresentable_relocalizeRestrict_comp g _ V h
-  have hprod := isRepresentable_prod_of_isRepresentable_relocalizeRestrict C (Spec (.of E₀))
-    (Spec (.of K)) hE₀ hK (specExtensionHom K E₀ C hK hE₀) V hE₀rep
+  have hprod := isRepresentable_prod_of_isRepresentable_relocalizeRestrict C (AlgebraicGeometry.Spec (.of E₀))
+    (AlgebraicGeometry.Spec (.of K)) hE₀ hK (specExtensionHom K E₀ C hK hE₀) V hE₀rep
   rw [over_mk_specExtensionHom_eq_extObj K C hK E₀ hE₀] at hprod
-  let EE := extObj C (Spec (.of K)) hK (Iso.refl _) E₀ hE₀
+  let EE := extObj C (AlgebraicGeometry.Spec (.of K)) hK (Iso.refl _) E₀ hE₀
   refine ⟨E₀, inferInstance, hE₀, (yoneda.obj EE ⨯ V).reprX, (yoneda.obj EE ⨯ V).reprW, ?_⟩
   -- quasi-separatedness
   let Z₀ := (yoneda.obj EE ⨯ V).reprX
@@ -461,22 +463,22 @@ theorem exists_finiteSubextension_representation
     (yoneda.map (Over.mkIdTerminal.from Z₀))).1 hZqs
   have hqs := (diagonalProp_quasiCompact_yoneda_map_iff C _ hK _).1 hdiag
   have : QuasiSeparatedSpace ((BigFppfOver.toScheme C _ hK).obj (Over.mk (𝟙 (C.obj hK)))) :=
-    inferInstanceAs (QuasiSeparatedSpace (Spec (.of K)))
-  exact quasiSeparatedSpace_of_quasiSeparated
+    inferInstanceAs (QuasiSeparatedSpace (AlgebraicGeometry.Spec (.of K)))
+  exact AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated
     ((BigFppfOver.toScheme C _ hK).map (Over.mkIdTerminal.from Z₀))
 
 /-- **Stacks 0B84 (2) for a quasi-compact open subspace.** If `V` is a quasi-compact open
 subspace of a quasi-separated space `H` over `K` with `h_Ω × V` representable, then `h_{E₀} × V`
 is represented by a quasi-separated scheme for a finite subextension `E₀` of `Ω/K`. -/
 private theorem exists_finiteSubextension_representation_of_isQuasiCompactSpace
-    {H : (BigFppfOver C (Spec (.of K)) hK)ᵒᵖ ⥤ Type u} (hHqs : IsQuasiSeparatedOver C _ hK H)
+    {H : (BigFppfOver C (AlgebraicGeometry.Spec (.of K)) hK)ᵒᵖ ⥤ Type u} (hHqs : IsQuasiSeparatedOver C _ hK H)
     (V : Subfunctor H) (hVo : IsOpenSubspace C _ hK V)
     (hVqc : IsQuasiCompactSpace C _ hK V.toFunctor)
     (hVΩ : (yoneda.obj (extObj C _ hK (Iso.refl _) (AlgebraicClosure K)
       (contains_spec_of_isAlgebraic C K (AlgebraicClosure K) hK)) ⨯
         V.toFunctor).IsRepresentable) :
     ∃ (E₀ : IntermediateField K (AlgebraicClosure K)) (_ : FiniteDimensional K E₀)
-      (hE₀ : C.Contains (Spec (.of E₀))) (Z₀ : BigFppfOver C (Spec (.of K)) hK)
+      (hE₀ : C.Contains (AlgebraicGeometry.Spec (.of E₀))) (Z₀ : BigFppfOver C (AlgebraicGeometry.Spec (.of K)) hK)
       (_ : yoneda.obj Z₀ ≅ yoneda.obj (extObj C _ hK (Iso.refl _) E₀ hE₀) ⨯ V.toFunctor),
       QuasiSeparatedSpace ((BigFppfOver.toScheme C _ hK).obj Z₀) := by
   have hVqs : IsQuasiSeparatedOver C _ hK V.toFunctor :=
@@ -494,7 +496,7 @@ private theorem exists_finiteSubextension_representation_of_isQuasiCompactSpace
 a section `s` of `H_Ω ⟶ Spec Ω`, then the image of `x` in `H` is the class of an `Ω`-point
 of `H`. -/
 private theorem exists_pointsMap_snd_eq_class_ptOf (Ω : Type u) [Field Ω] [Algebra K Ω]
-    (hΩ : C.Contains (Spec (.of Ω))) {H : (BigFppfOver C (Spec (.of K)) hK)ᵒᵖ ⥤ Type u}
+    (hΩ : C.Contains (AlgebraicGeometry.Spec (.of Ω))) {H : (BigFppfOver C (AlgebraicGeometry.Spec (.of K)) hK)ᵒᵖ ⥤ Type u}
     {Y : Over (extObj C _ hK (Iso.refl _) Ω hΩ)}
     (ε : yoneda.obj Y.left ≅ yoneda.obj (extObj C _ hK (Iso.refl _) Ω hΩ) ⨯ H)
     (s : (BigFppfOver.toScheme C _ hK).obj (extObj C _ hK (Iso.refl _) Ω hΩ) ⟶
@@ -506,8 +508,8 @@ private theorem exists_pointsMap_snd_eq_class_ptOf (Ω : Type u) [Field Ω] [Alg
           (((pointsHomeomorphOfIso C _ hK ε).symm.trans
             (schemePointsHomeomorph C _ hK Y.left)).symm x) =
         (ptOf C _ hK (Iso.refl _) H Ω hΩ x₀).class C _ hK H := by
-  let T := BigFppfOver.toScheme C (Spec (.of K)) hK
-  let EΩ := extObj C (Spec (.of K)) hK (Iso.refl _) Ω hΩ
+  let T := BigFppfOver.toScheme C (AlgebraicGeometry.Spec (.of K)) hK
+  let EΩ := extObj C (AlgebraicGeometry.Spec (.of K)) hK (Iso.refl _) Ω hΩ
   have hYw : Y.hom.left ≫ EΩ.hom = Y.left.hom := Over.w Y.hom
   let a₀ : EΩ ⟶ Y.left := Over.homMk ⟨s⟩ (by
     rw [← hYw, ← Category.assoc]
@@ -517,7 +519,7 @@ private theorem exists_pointsMap_snd_eq_class_ptOf (Ω : Type u) [Field Ω] [Alg
   obtain ⟨z, hz⟩ := hx
   obtain ⟨z, hxa⟩ : ∃ z : T.obj EΩ, x = T.map a₀ z := ⟨z, hz.symm⟩
   have := subsingleton_points_yoneda_fieldSpec C _ hK Ω hΩ
-    (Spec.map (CommRingCat.ofHom (algebraMap K Ω)) ≫ (Iso.refl _).inv)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω)) ≫ (Iso.refl _).inv)
   refine ⟨yoneda.map a₀ ≫ ε.hom ≫ prod.snd, ?_⟩
   have h1 : pointsMap C _ hK _ ε.hom ((schemePointsHomeomorph C _ hK Y.left).symm x) =
       pointsMap C _ hK _ (yoneda.map a₀ ≫ ε.hom)
@@ -534,15 +536,15 @@ private theorem exists_pointsMap_snd_eq_class_ptOf (Ω : Type u) [Field Ω] [Alg
 space over `K` with `h_Y ≅ h_Ω × H`, then an affine open `U` of the scheme of `Y` maps into an
 affine open subspace of `h_E × H` for a finite subextension `E` of `Ω/K`. -/
 private theorem exists_stage_isAffine_isOpenImmersion_of_isAffineOpen
-    {H : (BigFppfOver C (Spec (.of K)) hK)ᵒᵖ ⥤ Type u} (hP : IsAlgebraicSpace C _ hK H)
-    (hPqs : IsQuasiSeparatedOver C _ hK H) (Y : BigFppfOver C (Spec (.of K)) hK)
+    {H : (BigFppfOver C (AlgebraicGeometry.Spec (.of K)) hK)ᵒᵖ ⥤ Type u} (hP : IsAlgebraicSpace C _ hK H)
+    (hPqs : IsQuasiSeparatedOver C _ hK H) (Y : BigFppfOver C (AlgebraicGeometry.Spec (.of K)) hK)
     (ε : yoneda.obj Y ≅ yoneda.obj (extObj C _ hK (Iso.refl _) (AlgebraicClosure K)
       (contains_spec_of_isAlgebraic C K (AlgebraicClosure K) hK)) ⨯ H)
-    (U : ((BigFppfOver.toScheme C _ hK).obj Y).Opens) (hU : IsAffineOpen U) :
+    (U : ((BigFppfOver.toScheme C _ hK).obj Y).Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     ∃ (E : Stacks.Chow.FiniteSubextension K (AlgebraicClosure K))
-      (hE : C.Contains (Spec (.of E.val))) (A' : BigFppfOver C (Spec (.of K)) hK)
+      (hE : C.Contains (AlgebraicGeometry.Spec (.of E.val))) (A' : BigFppfOver C (AlgebraicGeometry.Spec (.of K)) hK)
       (i' : yoneda.obj A' ⟶ yoneda.obj (extObj C _ hK (Iso.refl _) E.val hE) ⨯ H),
-      IsAffine ((BigFppfOver.toScheme C _ hK).obj A') ∧ IsOpenImmersion C _ hK i' ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C _ hK).obj A') ∧ IsOpenImmersion C _ hK i' ∧
         ∀ w, ((pointsHomeomorphOfIso C _ hK ε).symm.trans (schemePointsHomeomorph C _ hK Y)) w ∈
             U →
           pointsMap C _ hK _ (prod.map (yoneda.map (extMap C _ hK (Iso.refl _) (hK := hE)
@@ -550,8 +552,8 @@ private theorem exists_stage_isAffine_isOpenImmersion_of_isAffineOpen
               w ∈ Set.range (pointsMap C _ hK _ i') := by
   classical
   let Ω := AlgebraicClosure K
-  let hΩ : C.Contains (Spec (.of Ω)) := contains_spec_of_isAlgebraic C K (AlgebraicClosure K) hK
-  let EΩ := extObj C (Spec (.of K)) hK (Iso.refl _) Ω hΩ
+  let hΩ : C.Contains (AlgebraicGeometry.Spec (.of Ω)) := contains_spec_of_isAlgebraic C K (AlgebraicClosure K) hK
+  let EΩ := extObj C (AlgebraicGeometry.Spec (.of K)) hK (Iso.refl _) Ω hΩ
   let θ : points C _ hK (yoneda.obj EΩ ⨯ H) ≃ₜ (BigFppfOver.toScheme C _ hK).obj Y :=
     (pointsHomeomorphOfIso C _ hK ε).symm.trans (schemePointsHomeomorph C _ hK Y)
   let πΩ := pointsMap C _ hK _ (prod.snd : yoneda.obj EΩ ⨯ H ⟶ H)
@@ -590,11 +592,11 @@ quasi-separated algebraic space over `K` with `h_Y ≅ h_Ω × H`. If the fibre 
 point `g` of `H` lies in an affine open of the scheme of `Y`, then `g` lies in the schematic
 locus of `H` (Stacks 0BA1). -/
 private theorem mem_range_schematicLocus_of_forall_mem_isAffineOpen
-    {H : (BigFppfOver C (Spec (.of K)) hK)ᵒᵖ ⥤ Type u} (hP : IsAlgebraicSpace C _ hK H)
-    (hPqs : IsQuasiSeparatedOver C _ hK H) (Y : BigFppfOver C (Spec (.of K)) hK)
+    {H : (BigFppfOver C (AlgebraicGeometry.Spec (.of K)) hK)ᵒᵖ ⥤ Type u} (hP : IsAlgebraicSpace C _ hK H)
+    (hPqs : IsQuasiSeparatedOver C _ hK H) (Y : BigFppfOver C (AlgebraicGeometry.Spec (.of K)) hK)
     (ε : yoneda.obj Y ≅ yoneda.obj (extObj C _ hK (Iso.refl _) (AlgebraicClosure K)
       (contains_spec_of_isAlgebraic C K (AlgebraicClosure K) hK)) ⨯ H)
-    (U : ((BigFppfOver.toScheme C _ hK).obj Y).Opens) (hU : IsAffineOpen U)
+    (U : ((BigFppfOver.toScheme C _ hK).obj Y).Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
     (g : points C _ hK H)
     (hfibU : ∀ w : points C _ hK (yoneda.obj (extObj C _ hK (Iso.refl _) (AlgebraicClosure K)
         (contains_spec_of_isAlgebraic C K (AlgebraicClosure K) hK)) ⨯ H),
@@ -602,8 +604,8 @@ private theorem mem_range_schematicLocus_of_forall_mem_isAffineOpen
         ((pointsHomeomorphOfIso C _ hK ε).symm.trans (schemePointsHomeomorph C _ hK Y)) w ∈ U) :
     g ∈ Set.range (pointsMap C _ hK _ (schematicLocus C _ hK H).ι) := by
   let Ω := AlgebraicClosure K
-  let hΩ : C.Contains (Spec (.of Ω)) := contains_spec_of_isAlgebraic C K (AlgebraicClosure K) hK
-  let EΩ := extObj C (Spec (.of K)) hK (Iso.refl _) Ω hΩ
+  let hΩ : C.Contains (AlgebraicGeometry.Spec (.of Ω)) := contains_spec_of_isAlgebraic C K (AlgebraicClosure K) hK
+  let EΩ := extObj C (AlgebraicGeometry.Spec (.of K)) hK (Iso.refl _) Ω hΩ
   let πΩ := pointsMap C _ hK _ (prod.snd : yoneda.obj EΩ ⨯ H ⟶ H)
   obtain ⟨E, hE, A', i', hA', hi', hcompat⟩ :=
     exists_stage_isAffine_isOpenImmersion_of_isAffineOpen K C hK hP hPqs Y ε U hU
@@ -614,7 +616,7 @@ private theorem mem_range_schematicLocus_of_forall_mem_isAffineOpen
   let ρ : yoneda.obj EΩ ⨯ H ⟶ yoneda.obj EE ⨯ H := prod.map (yoneda.map mE) (𝟙 H)
   have hρsurj : Function.Surjective (pointsMap C _ hK _ ρ) :=
     surjective_pointsMap_prod_map_extMap K C hK Ω hΩ E.val hE H
-  have hsurjE := presheaf_prod_snd (P := @Surjective) inferInstance EE H
+  have hsurjE := presheaf_prod_snd (P := @AlgebraicGeometry.Surjective) inferInstance EE H
     (surjective_extObj C _ hK (Iso.refl _) E.val hE)
   have hflfE := presheaf_prod_snd (P := @Stacks.Morphisms.IsFiniteLocallyFree) inferInstance EE H
     (isFiniteLocallyFree_extObj C _ hK (Iso.refl _) E.val hE)
@@ -634,7 +636,7 @@ private theorem mem_range_schematicLocus_of_forall_mem_isAffineOpen
 `Ω`-point `x₀` of `H` lies in an affine open of `H_Ω` (Stacks 0B7U, applied to the cover of the
 fibre by `Spec (Ω ⊗_F Ω)`). -/
 private theorem exists_isAffineOpen_forall_mem_of_pointsMap_snd_eq
-    (P : Grp ((BigFppfOver C (Spec (.of K)) hK)ᵒᵖ ⥤ Type u))
+    (P : Grp ((BigFppfOver C (AlgebraicGeometry.Spec (.of K)) hK)ᵒᵖ ⥤ Type u))
     (Y : Over (extObj C _ hK (Iso.refl _) (AlgebraicClosure K)
       (contains_spec_of_isAlgebraic C K (AlgebraicClosure K) hK)))
     (eY : (Over.post yoneda).obj Y ≅ Over.mk (prod.fst : yoneda.obj (extObj C _ hK (Iso.refl _)
@@ -646,14 +648,14 @@ private theorem exists_isAffineOpen_forall_mem_of_pointsMap_snd_eq
         (extObj C _ hK (Iso.refl _) (AlgebraicClosure K)
           (contains_spec_of_isAlgebraic C K (AlgebraicClosure K) hK)) ⨯
           P.X ⟶ _))) Y eY).X.left, IsClosed ({x} : Set _) →
-      ∃ p : Over.mk (𝟙 (Spec (.of (AlgebraicClosure K)))) ⟶
+      ∃ p : Over.mk (𝟙 (AlgebraicGeometry.Spec (.of (AlgebraicClosure K)))) ⟶
           (grpOverOfIso C _ hK _ (Grp.mk (Over.mk (prod.fst : yoneda.obj
             (extObj C _ hK (Iso.refl _) (AlgebraicClosure K)
               (contains_spec_of_isAlgebraic C K (AlgebraicClosure K) hK)) ⨯ P.X ⟶ _))) Y eY).X,
         p.left.base (⊥ : PrimeSpectrum (AlgebraicClosure K)) = x)
     (x₀ : yoneda.obj (extObj C _ hK (Iso.refl _) (AlgebraicClosure K)
       (contains_spec_of_isAlgebraic C K (AlgebraicClosure K) hK)) ⟶ P.X) :
-    ∃ U : ((BigFppfOver.toScheme C _ hK).obj Y.left).Opens, IsAffineOpen U ∧
+    ∃ U : ((BigFppfOver.toScheme C _ hK).obj Y.left).Opens, AlgebraicGeometry.IsAffineOpen U ∧
       ∀ w : points C _ hK (yoneda.obj (extObj C _ hK (Iso.refl _) (AlgebraicClosure K)
           (contains_spec_of_isAlgebraic C K (AlgebraicClosure K) hK)) ⨯ P.X),
         pointsMap C _ hK _ prod.snd w = (ptOf C _ hK (Iso.refl _) P.X (AlgebraicClosure K)
@@ -662,14 +664,14 @@ private theorem exists_isAffineOpen_forall_mem_of_pointsMap_snd_eq
           (schemePointsHomeomorph C _ hK Y.left)) w ∈ U := by
   classical
   let Ω := AlgebraicClosure K
-  let hΩ : C.Contains (Spec (.of Ω)) := contains_spec_of_isAlgebraic C K (AlgebraicClosure K) hK
-  let EΩ := extObj C (Spec (.of K)) hK (Iso.refl _) Ω hΩ
+  let hΩ : C.Contains (AlgebraicGeometry.Spec (.of Ω)) := contains_spec_of_isAlgebraic C K (AlgebraicClosure K) hK
+  let EΩ := extObj C (AlgebraicGeometry.Spec (.of K)) hK (Iso.refl _) Ω hΩ
   let H := P.X
   let Γ := grpOverOfIso C _ hK _ (Grp.mk (Over.mk (prod.fst : yoneda.obj EΩ ⨯ H ⟶ _))) Y eY
   let ε : yoneda.obj Y.left ≅ yoneda.obj EΩ ⨯ H := (Over.forget _).mapIso eY
   have hε : ε.hom ≫ prod.fst = yoneda.map Y.hom := Over.w eY.hom
   let A := Ω ⊗[perfectClosure K Ω] Ω
-  have hA : C.Contains (Spec (.of A)) := C.contains_spec_tensorProduct hΩ hΩ
+  have hA : C.Contains (AlgebraicGeometry.Spec (.of A)) := C.contains_spec_tensorProduct hΩ hΩ
   let i₁ : Ω →ₐ[K] A := (Algebra.TensorProduct.includeLeft
     (S := perfectClosure K Ω)).restrictScalars K
   let i₂ : Ω →ₐ[K] A := (Algebra.TensorProduct.includeRight
@@ -682,12 +684,12 @@ private theorem exists_isAffineOpen_forall_mem_of_pointsMap_snd_eq
   have hΦ'Y : Φ' ≫ Y.hom = algMap C _ hK (Iso.refl _) (hA := hA) (hK := hΩ) i₁ := by
     apply yoneda.map_injective
     rw [Functor.map_comp, hΦ', Category.assoc, ← hε, Iso.inv_hom_id_assoc, prod.lift_fst]
-  let fT : Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Ω A))) ⟶ Γ.X :=
+  let fT : Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ω A))) ⟶ Γ.X :=
     Over.homMk ((BigFppfOver.toScheme C _ hK).map Φ') (by
       change (BigFppfOver.toScheme C _ hK).map Φ' ≫
         (BigFppfOver.toScheme C _ hK).map Y.hom = _
       rw [← Functor.map_comp, hΦ'Y]
-      change Spec.map (CommRingCat.ofHom i₁.toRingHom) = _
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom i₁.toRingHom) = _
       congr 2)
   have := hJ
   obtain ⟨U, hU, hUT⟩ := exists_affineOpen_range_subset Ω A Γ hrat
@@ -709,7 +711,7 @@ to the algebraic closure `Ω` of `K`, and the group scheme it defines is Jacobso
 points `Ω`-rational. Quasi-separatedness of `P.X` is what Stacks 0B84 part (2) needs for the
 quasi-compact open subspaces of `P.X`. -/
 theorem isRepresentable_of_jacobsonSpace_algebraicClosure
-    (P : Grp ((BigFppfOver C (Spec (.of K)) hK)ᵒᵖ ⥤ Type u))
+    (P : Grp ((BigFppfOver C (AlgebraicGeometry.Spec (.of K)) hK)ᵒᵖ ⥤ Type u))
     (hP : IsAlgebraicSpace C _ hK P.X)
     (Y : Over (extObj C _ hK (Iso.refl _) (AlgebraicClosure K)
       (contains_spec_of_isAlgebraic C K (AlgebraicClosure K) hK)))
@@ -723,7 +725,7 @@ theorem isRepresentable_of_jacobsonSpace_algebraicClosure
         (extObj C _ hK (Iso.refl _) (AlgebraicClosure K)
           (contains_spec_of_isAlgebraic C K (AlgebraicClosure K) hK)) ⨯
           P.X ⟶ _))) Y eY).X.left, IsClosed ({x} : Set _) →
-      ∃ p : Over.mk (𝟙 (Spec (.of (AlgebraicClosure K)))) ⟶
+      ∃ p : Over.mk (𝟙 (AlgebraicGeometry.Spec (.of (AlgebraicClosure K)))) ⟶
           (grpOverOfIso C _ hK _ (Grp.mk (Over.mk (prod.fst : yoneda.obj
             (extObj C _ hK (Iso.refl _) (AlgebraicClosure K)
               (contains_spec_of_isAlgebraic C K (AlgebraicClosure K) hK)) ⨯ P.X ⟶ _))) Y eY).X,
@@ -732,8 +734,8 @@ theorem isRepresentable_of_jacobsonSpace_algebraicClosure
     P.X.IsRepresentable := by
   classical
   let Ω := AlgebraicClosure K
-  let hΩ : C.Contains (Spec (.of Ω)) := contains_spec_of_isAlgebraic C K (AlgebraicClosure K) hK
-  let EΩ := extObj C (Spec (.of K)) hK (Iso.refl _) Ω hΩ
+  let hΩ : C.Contains (AlgebraicGeometry.Spec (.of Ω)) := contains_spec_of_isAlgebraic C K (AlgebraicClosure K) hK
+  let EΩ := extObj C (AlgebraicGeometry.Spec (.of K)) hK (Iso.refl _) Ω hΩ
   let H := P.X
   let Γ := grpOverOfIso C _ hK _ (Grp.mk (Over.mk (prod.fst : yoneda.obj EΩ ⨯ H ⟶ _))) Y eY
   let ε : yoneda.obj Y.left ≅ yoneda.obj EΩ ⨯ H := (Over.forget _).mapIso eY
@@ -782,3 +784,4 @@ theorem isRepresentable_of_jacobsonSpace_algebraicClosure
 end AlgebraicGeometry.Space.GroupOverField
 
 end
+end Stacks

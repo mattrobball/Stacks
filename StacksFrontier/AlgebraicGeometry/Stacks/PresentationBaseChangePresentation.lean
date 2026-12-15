@@ -48,22 +48,24 @@ of `𝒳`. This module constructs a groupoid in algebraic spaces whose object sp
 * [Stacks Project, Tag 04Y6](https://stacks.math.columbia.edu/tag/04Y6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.GroupoidPresentation
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {𝒳 𝒳' : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+variable {𝒳 𝒳' : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- The canonical square presenting `U' = U ×_𝒳 𝒳'`: the 2-fibre product of the atlas of a
 presentation with `g`, both read at the morphism universe of `𝒳`. -/
 noncomputable abbrev baseChangedAtlasSquare (P : GroupoidPresentation B S hS 𝒳.val)
-    (g : 𝒳' ⟶ 𝒳) : Bicategory.TwoCommSq (atlasMap P) g :=
-  CatFiberedInGroupoids.RepresentablePresentation.atlasBaseChangeSquare (atlasMap P) g
+    (g : 𝒳' ⟶ 𝒳) : CategoryTheory.Bicategory.TwoCommSq (atlasMap P) g :=
+  CategoryTheory.CatFiberedInGroupoids.RepresentablePresentation.atlasBaseChangeSquare (atlasMap P) g
 
 /-- The base-changed atlas `U' ⟶ 𝒳'`, the projection of that square to `𝒳'`. -/
 noncomputable abbrev baseChangedAtlas (P : GroupoidPresentation B S hS 𝒳.val) (g : 𝒳' ⟶ 𝒳) :
@@ -73,8 +75,8 @@ noncomputable abbrev baseChangedAtlas (P : GroupoidPresentation B S hS 𝒳.val)
 /-- The canonical square is a 2-fibre product. -/
 noncomputable def isTwoFibreProduct_baseChangedAtlasSquare
     (P : GroupoidPresentation B S hS 𝒳.val) (g : 𝒳' ⟶ 𝒳) :
-    Bicategory.IsTwoFibreProduct (baseChangedAtlasSquare P g) :=
-  CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.IsTwoFibreProduct (baseChangedAtlasSquare P g) :=
+  CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
     (atlasMap P) g
 
 /-- For `g` representable by algebraic spaces, `U' = U ×_𝒳 𝒳'` is represented by an algebraic
@@ -95,7 +97,7 @@ theorem isRepresentableByAlgebraicSpaces_baseChangedAtlas
     IsRepresentableByAlgebraicSpaces B S hS (baseChangedAtlas P g).hom :=
   isRepresentableByAlgebraicSpaces_baseChange.{u, u, u} B S hS (objectStack P) 𝒳 𝒳'
     (atlasMap P) g (baseChangedAtlasSquare P g).swap
-    (Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_baseChangedAtlasSquare P g))
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_baseChangedAtlasSquare P g))
     (isRepresentableByAlgebraicSpaces_atlasMap P h𝒳)
 
 /-- The base-changed atlas `U' ⟶ 𝒳'` is smooth. -/
@@ -107,7 +109,7 @@ theorem isRelativelySmooth_baseChangedAtlas
     hasRelativeProperty_baseChange.{u, u, u, u} B S hS
       (Space.smoothMorphismProperty B S hS) (objectStack P) 𝒳 𝒳'
       (atlasMap P) g (baseChangedAtlasSquare P g).swap
-      (Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_baseChangedAtlasSquare P g))
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_baseChangedAtlasSquare P g))
       (isRepresentableByAlgebraicSpaces_atlasMap P h𝒳)
       (isRelativelySmooth_atlasMap P h𝒳).2⟩
 
@@ -121,7 +123,7 @@ theorem isRelativelySurjective_baseChangedAtlas
   hasRelativeProperty_baseChange.{u, u, u, u} B S hS
     (Space.surjectiveMorphismProperty B S hS) (objectStack P) 𝒳 𝒳'
     (atlasMap P) g (baseChangedAtlasSquare P g).swap
-    (Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_baseChangedAtlasSquare P g))
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_baseChangedAtlasSquare P g))
     (isRepresentableByAlgebraicSpaces_atlasMap P h𝒳)
     (isRelativelySurjective_atlasMap P h𝒳)
 
@@ -146,11 +148,11 @@ variable (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
 variable (h𝒳' : IsAlgebraicStack.{u, w} B S hS 𝒳'.val)
 variable
   (eU' : StacksRepresentableCFG.EquivalenceOver
-    (baseChangedAtlasSquare P g).pt.val.p (presheafOfCategories (U'.obj ⋙ typeToCat)).p)
+    (baseChangedAtlasSquare P g).pt.val.p (CategoryTheory.presheafOfCategories (U'.obj ⋙ typeToCat)).p)
   (eR' : StacksRepresentableCFG.EquivalenceOver
     (SelfIntersection.relation B S hS (baseChangedAtlasSquare P g).pt 𝒳'
       (baseChangedAtlas P g).hom).val.p
-    (presheafOfCategories (R'.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (R'.obj ⋙ typeToCat)).p)
 
 /-- Given chosen representing spaces `U'` of `U ×_𝒳 𝒳'` and `R'` of `U' ×_{𝒳'} U'`, the
 presentation of `𝒳'` by the groupoid in algebraic spaces on `U'` and `R'` together with the
@@ -193,3 +195,4 @@ end Construction
 end AlgebraicGeometry.Stack.GroupoidPresentation
 
 end
+end Stacks

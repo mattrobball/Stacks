@@ -43,17 +43,19 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.ReducedClosedSubspaceDesce
 * [Stacks Project, Tag 0CZC](https://stacks.math.columbia.edu/tag/0CZC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A monomorphism has the same set of points as its range subfunctor. -/
 private theorem range_pointsMap_range_ι {Z X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (i : Z ⟶ X)
@@ -66,7 +68,7 @@ private theorem range_pointsMap_range_ι {Z X : (BigFppfOver B S hS)ᵒᵖ ⥤ T
 /-- The inclusion of the range of a monomorphism satisfies a scheme-level representable property
 that the monomorphism satisfies. -/
 private theorem presheaf_range_ι {Z X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (i : Z ⟶ X) [Mono i]
-    (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
     (hi : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf i) :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (Subfunctor.range i).ι := by
   apply ((P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf.cancel_left_of_respectsIso
@@ -145,3 +147,4 @@ theorem exists_isQuasiCompactSpace_openSubspace_containing_range
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -23,6 +23,7 @@ preimage of `y` in `lim F`.
 * `ModuleCat.exact_limMap_of_finite`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -30,6 +31,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u v
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R : Type u} [Ring R] {F G H : ℕᵒᵖ ⥤ ModuleCat.{v} R}
 
@@ -77,3 +79,4 @@ public theorem exact_limMap_of_finite (α : F ⟶ G) (β : G ⟶ H)
 end ModuleCat
 
 end
+end Stacks

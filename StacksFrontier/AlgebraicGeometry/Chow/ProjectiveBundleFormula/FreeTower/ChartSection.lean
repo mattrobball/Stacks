@@ -43,7 +43,7 @@ namespace Stacks.Chow.FreeTower
 theorem pullbackGlobalSections_congr {X Y : Scheme.{u}} {f g : X ⟶ Y} (e : f = g)
     (F : Y.Modules) (t : Γ(F, ⊤)) :
     Scheme.Modules.Hom.app ((Scheme.Modules.pullbackCongr e).hom.app F) ⊤
-      (pullbackGlobalSections f F t) = pullbackGlobalSections g F t := by
+      (AlgebraicGeometry.pullbackGlobalSections f F t) = AlgebraicGeometry.pullbackGlobalSections g F t := by
   subst e
   simp [Scheme.Modules.pullbackCongr]
 
@@ -69,21 +69,21 @@ section `ψ₁(T)` of `𝒪(1)` to the degree-one section of the absolute twist 
 restriction of `T` to `W`. -/
 theorem chartPullbackIso_hom_psi (T : A.sectionPieces ⊤ 1) :
     Scheme.Modules.Hom.app (chartPullbackIso D W hW).hom ⊤
-        (pullbackGlobalSections ((relativeProj A).chart W hW) (D.algebra.piece ((1 : ℕ) : ℤ))
+        (AlgebraicGeometry.pullbackGlobalSections ((relativeProj A).chart W hW) (D.algebra.piece ((1 : ℕ) : ℤ))
           ((D.ψ 1).val.app (op ⊤) T)) =
-      degreeSection (A.grading W) 1
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (A.grading W) 1
         ⟨DirectSum.of (A.sectionPieces W) 1 (A.resPiece (le_top : W ≤ ⊤) 1 T),
           A.of_mem_grading W _⟩ := by
   set c := (relativeProj A).chart W hW
   set L : (relativeProj A).scheme.Modules := D.algebra.piece ((1 : ℕ) : ℤ)
   set a := A.resPiece (le_top : W ≤ ⊤) 1 T
   have h₁ : Scheme.Modules.Hom.app ((Scheme.Modules.restrictFunctorIsoPullback c).inv.app L) ⊤
-      (pullbackGlobalSections c L ((D.ψ 1).val.app (op ⊤) T)) =
+      (AlgebraicGeometry.pullbackGlobalSections c L ((D.ψ 1).val.app (op ⊤) T)) =
         L.val.map (homOfLE (c.image_preimage_le ⊤)).op ((D.ψ 1).val.app (op ⊤) T) := by
     refine (congrArg (CategoryTheory.ConcreteCategory.hom (Scheme.Modules.Hom.app
       ((Scheme.Modules.restrictFunctorIsoPullback c).inv.app L) ⊤))
       (pullbackGlobalSections_eq_unitSection c L _)).trans ?_
-    exact Scheme.Modules.restrictFunctorIsoPullback_inv_unit c L ⊤ _
+    exact AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback_inv_unit c L ⊤ _
   have hnat : (D.ψ 1).val.app (op W) a =
       L.val.map (homOfLE (le_top : (relativeProj A).toBase ⁻¹ᵁ W ≤ ⊤)).op
         ((D.ψ 1).val.app (op ⊤) T) :=
@@ -106,7 +106,7 @@ theorem chartPullbackIso_hom_psi (T : A.sectionPieces ⊤ 1) :
   have hψ := D.ψ_chart W hW 1 a
   change Scheme.Modules.Hom.app (D.chartData.chartIso W hW ((1 : ℕ) : ℤ)).hom ⊤
       (Scheme.Modules.Hom.app ((Scheme.Modules.restrictFunctorIsoPullback c).inv.app L) ⊤
-        (pullbackGlobalSections c L ((D.ψ 1).val.app (op ⊤) T))) = _
+        (AlgebraicGeometry.pullbackGlobalSections c L ((D.ψ 1).val.app (op ⊤) T))) = _
   rw [h₁, hres]
   refine (congrArg (CategoryTheory.ConcreteCategory.hom (Scheme.Modules.Hom.app
     (D.chartData.chartIso W hW ((1 : ℕ) : ℤ)).hom ⊤)) hψ.symm).trans ?_
@@ -142,7 +142,7 @@ theorem isTautologicalOn_chart_of_map {m : ℕ}
   change Scheme.Modules.Hom.app ((Scheme.Modules.pullbackCongr hcg).hom.app _) ⊤
     (Scheme.Modules.Hom.app (projMapTwistIso φ hφ).inv ⊤
       (Scheme.Modules.Hom.app (chartPullbackIso D W hW).hom ⊤
-        (pullbackGlobalSections ((relativeProj A).chart W hW) (D.algebra.piece ((1 : ℕ) : ℤ))
+        (AlgebraicGeometry.pullbackGlobalSections ((relativeProj A).chart W hW) (D.algebra.piece ((1 : ℕ) : ℤ))
           ((D.ψ 1).val.app (op ⊤) (T i))))) = _
   rw [chartPullbackIso_hom_psi]
   have hdeg : (⟨DirectSum.of (A.sectionPieces W) 1 (A.resPiece (le_top : W ≤ ⊤) 1 (T i)),

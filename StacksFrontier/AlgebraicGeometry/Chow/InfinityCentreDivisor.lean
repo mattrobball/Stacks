@@ -202,7 +202,7 @@ theorem map_comap_eq_of_ker_le {X Y : Scheme.{u}} (f : X ⟶ Y) [IsClosedImmersi
   have hl := IsClosedImmersion.lift_fac f J.subschemeι hle
   have hpb : IsPullback (IsClosedImmersion.lift f J.subschemeι hle) (𝟙 _) f J.subschemeι :=
     IsPullback.of_vert_isIso_mono ⟨by rw [hl, Category.id_comp]⟩
-  rw [← Scheme.IdealSheafData.ker_subschemeι J, ← ker_eq_comap_ker_of_isPullback hpb,
+  rw [← Scheme.IdealSheafData.ker_subschemeι J, ← AlgebraicGeometry.ker_eq_comap_ker_of_isPullback hpb,
     Scheme.IdealSheafData.map_ker, hl]
 
 /-- The inverse image of an ideal sheaf along `Spec Γ(P, U)[...] ⟶ Spec Γ(P, U) ≅ U`, read on
@@ -309,13 +309,13 @@ is an effective Cartier divisor on `D`. -/
 theorem isEffectiveCartierDivisor_comap_exceptionalIdeal_subschemeι (hJ : 𝒥 = 𝒦 ⊔ 𝒮)
     (h𝒮 : Stacks.Divisors.IsEffectiveCartierDivisor 𝒮)
     (h𝒦 : ∀ n : ℕ, Stacks.Divisors.IsEffectiveCartierDivisor (𝒮.comap (𝒦 ^ n).subschemeι))
-    (D : (blowUp 𝒥).IdealSheafData)
-    (hD : 𝒮.comap (blowUpToBase 𝒥) = exceptionalIdeal 𝒥 * D) :
-    Stacks.Divisors.IsEffectiveCartierDivisor ((exceptionalIdeal 𝒥).comap D.subschemeι) := by
+    (D : (AlgebraicGeometry.blowUp 𝒥).IdealSheafData)
+    (hD : 𝒮.comap (AlgebraicGeometry.blowUpToBase 𝒥) = AlgebraicGeometry.exceptionalIdeal 𝒥 * D) :
+    Stacks.Divisors.IsEffectiveCartierDivisor ((AlgebraicGeometry.exceptionalIdeal 𝒥).comap D.subschemeι) := by
   refine Stacks.Divisors.isEffectiveCartierDivisor_of_forall_exists_affineOpen _ fun q => ?_
   obtain ⟨U₀, hU₀, hpU, s, -, hsU⟩ :=
     Stacks.Divisors.exists_affineOpen_ideal_eq_span_of_isEffectiveCartierDivisor 𝒮 h𝒮
-      (blowUpToBase 𝒥 (D.subschemeι q))
+      (AlgebraicGeometry.blowUpToBase 𝒥 (D.subschemeι q))
   let U : P.affineOpens := ⟨U₀, hU₀⟩
   have hreg : ∀ k : ℕ, (𝒦.ideal U) ^ k ⊓ Ideal.span {s} ≤ Ideal.span {s} * (𝒦.ideal U) ^ k := by
     intro k x ⟨hxk, hxs⟩
@@ -323,7 +323,7 @@ theorem isEffectiveCartierDivisor_comap_exceptionalIdeal_subschemeι (hJ : 𝒥 
     refine Ideal.mem_span_singleton_mul.2 ⟨w, ?_, mul_comm _ _⟩
     let ι := (𝒦 ^ k).subschemeι
     let V : (𝒦 ^ k).subscheme.affineOpens := ⟨ι ⁻¹ᵁ U₀, hU₀.preimage ι⟩
-    have hr := isRegular_of_isEffectiveCartierDivisor_of_ideal_eq_span (h𝒦 k) V
+    have hr := AlgebraicGeometry.isRegular_of_isEffectiveCartierDivisor_of_ideal_eq_span (h𝒦 k) V
       (ideal_comap_subschemeι_eq_span 𝒮 (𝒦 ^ k) U s hsU)
     have hker : RingHom.ker (ι.app U₀).hom = (𝒦.ideal U) ^ k :=
       (𝒦 ^ k).ker_subschemeι_app U
@@ -345,24 +345,24 @@ theorem isEffectiveCartierDivisor_comap_exceptionalIdeal_subschemeι (hJ : 𝒥 
   rw [← Stacks.Blowup.iSup_opensRange_blowUpAffineChart 𝒥 U] at hw
   obtain ⟨⟨a, ha⟩, y, hy⟩ := TopologicalSpace.Opens.mem_iSup.1 hw
   let T : CommRingCat.{u} := CommRingCat.of (affineBlowup (𝒥.ideal U) a)
-  let c : Spec T ⟶ blowUp 𝒥 :=
+  let c : Spec T ⟶ AlgebraicGeometry.blowUp 𝒥 :=
     Stacks.Blowup.blowUpAffineChart 𝒥 U ha ≫ (AlgebraicGeometry.blowUpIso 𝒥).inv
   have hcy : c y = D.subschemeι q := by
     change (AlgebraicGeometry.blowUpIso 𝒥).inv (Stacks.Blowup.blowUpAffineChart 𝒥 U ha y) = _
     rw [hy, ← Scheme.Hom.comp_apply, Iso.hom_inv_id]
     rfl
-  have hcb : c ≫ blowUpToBase 𝒥 = Spec.map (CommRingCat.ofHom (algebraMap Γ(P, U.val) T)) ≫
+  have hcb : c ≫ AlgebraicGeometry.blowUpToBase 𝒥 = Spec.map (CommRingCat.ofHom (algebraMap Γ(P, U.val) T)) ≫
       (Stacks.RelativeProj.isAffineOpen U).fromSpec := by
     rw [Category.assoc, ← AlgebraicGeometry.blowUpIso_hom_blowUpToBase, Iso.inv_hom_id_assoc]
     exact Stacks.Blowup.blowUpAffineChart_blowUpToBase 𝒥 U ha
   let φ : T ≃+* Γ(Spec T, ⊤) := (Scheme.ΓSpecIso T).symm.commRingCatIsoToRingEquiv
-  have hE : ((exceptionalIdeal 𝒥).comap c).ideal ⟨⊤, isAffineOpen_top _⟩ =
+  have hE : ((AlgebraicGeometry.exceptionalIdeal 𝒥).comap c).ideal ⟨⊤, isAffineOpen_top _⟩ =
       Ideal.span {φ (algebraMap _ T a)} := by
-    rw [exceptionalIdeal, ← Scheme.IdealSheafData.comap_comp, hcb,
+    rw [AlgebraicGeometry.exceptionalIdeal, ← Scheme.IdealSheafData.comap_comp, hcb,
       ideal_comap_SpecMap_fromSpec_top, CommRingCat.hom_ofHom,
       Stacks.Blowup.affineBlowup_idealMap_eq_span _ _ ha, Ideal.map_span, Set.image_singleton]
     rfl
-  have hS : (𝒮.comap (c ≫ blowUpToBase 𝒥)).ideal ⟨⊤, isAffineOpen_top _⟩ =
+  have hS : (𝒮.comap (c ≫ AlgebraicGeometry.blowUpToBase 𝒥)).ideal ⟨⊤, isAffineOpen_top _⟩ =
       Ideal.span {φ (algebraMap _ T s)} := by
     rw [hcb, ideal_comap_SpecMap_fromSpec_top, CommRingCat.hom_ofHom]
     change ((𝒮.ideal U).map _).map _ = _
@@ -377,7 +377,7 @@ theorem isEffectiveCartierDivisor_comap_exceptionalIdeal_subschemeι (hJ : 𝒥 
       (Stacks.Blowup.algebraMap_affineBlowup_mem_nonZeroDivisors (𝒥.ideal U) a))
   have hDc : (D.comap c).ideal ⟨⊤, isAffineOpen_top _⟩ = Ideal.span {φ t} := by
     have h1 := congrArg (fun K : (Spec T).IdealSheafData => K.ideal ⟨⊤, isAffineOpen_top _⟩)
-      (show 𝒮.comap (c ≫ blowUpToBase 𝒥) = (exceptionalIdeal 𝒥).comap c * D.comap c by
+      (show 𝒮.comap (c ≫ AlgebraicGeometry.blowUpToBase 𝒥) = (AlgebraicGeometry.exceptionalIdeal 𝒥).comap c * D.comap c by
         rw [Scheme.IdealSheafData.comap_comp, hD, Stacks.IdealSheaf.comap_mul])
     simp only [Scheme.IdealSheafData.ideal_mul, Pi.mul_apply] at h1
     rw [hS, hE, ← hat, map_mul, ← Ideal.span_singleton_mul_span_singleton] at h1
@@ -503,13 +503,13 @@ theorem ker_blowUpToBlowupAtInfinity_le (D : (blowupAtInfinity ℐ).IdealSheafDa
     have e1 : ℐ.comap q = (infinityCentreIdeal ℐ).comap (ιD ≫ b₀) := by
       rw [← hq, Scheme.IdealSheafData.comap_comp, comap_infinityCentreIdeal_lineInfinitySection]
     rwa [e1]
-  let l := blowUpLift ℐ q hp
+  let l := AlgebraicGeometry.blowUpLift ℐ q hp
   have hl : l ≫ blowUpToBlowupAtInfinity ℐ ≫ b₀ = ιD ≫ b₀ := by
     change l ≫ blowUpToBlowupAtInfinity ℐ ≫ blowupAtInfinityToLine ℐ = _
-    rw [blowUpToBlowupAtInfinity_comp, ← Category.assoc, blowUpLift_comp, hq]
-  have h1 := blowUpLift_unique (infinityCentreIdeal ℐ) (ιD ≫ b₀) hg
+    rw [blowUpToBlowupAtInfinity_comp, ← Category.assoc, AlgebraicGeometry.blowUpLift_comp, hq]
+  have h1 := AlgebraicGeometry.blowUpLift_unique (infinityCentreIdeal ℐ) (ιD ≫ b₀) hg
     (l ≫ blowUpToBlowupAtInfinity ℐ) ((Category.assoc _ _ _).trans hl)
-  have h2 := blowUpLift_unique (infinityCentreIdeal ℐ) (ιD ≫ b₀) hg ιD rfl
+  have h2 := AlgebraicGeometry.blowUpLift_unique (infinityCentreIdeal ℐ) (ιD ≫ b₀) hg ιD rfl
   have h3 : l ≫ blowUpToBlowupAtInfinity ℐ = ιD := h1.trans h2.symm
   calc (blowUpToBlowupAtInfinity ℐ).ker ≤ (l ≫ blowUpToBlowupAtInfinity ℐ).ker :=
         Scheme.Hom.le_ker_comp _ _

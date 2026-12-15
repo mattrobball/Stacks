@@ -98,7 +98,7 @@ lemma colim_map_eq_of_homotopic {X Y : SimplicialObject A} {a b : X ⟶ Y}
 
 /-- **A homotopy equivalence of simplicial objects induces an isomorphism on colimits.** -/
 lemma isIso_colim_map_of_homotopyEquivalences {X Y : SimplicialObject A} (a : X ⟶ Y)
-    (ha : SimplicialObject.homotopyEquivalences A a) :
+    (ha : CategoryTheory.SimplicialObject.homotopyEquivalences A a) :
     IsIso ((colim : SimplicialObject A ⥤ A).map a) := by
   obtain ⟨b, hab, hba⟩ := ha
   refine ⟨(colim : SimplicialObject A ⥤ A).map b, ?_, ?_⟩
@@ -156,7 +156,7 @@ variable {C : Type u} [SmallCategory C] {U : CosimplicialObject C}
 def colimitMorIsoPUnit (hU : IsPointResolution U) (W : C) :
     colimit (U.op ⋙ yoneda.obj W) ≅ PUnit.{u + 1} :=
   haveI := isIso_colim_map_of_homotopyEquivalences _ (hU W).choose_spec
-  haveI : IsConnected SimplexCategoryᵒᵖ := isConnected_of_hasInitial _
+  haveI : CategoryTheory.IsConnected SimplexCategoryᵒᵖ := isConnected_of_hasInitial _
   asIso ((colim : SimplicialObject (Type u) ⥤ Type u).map (hU W).choose) ≪≫
     Types.colimitConstPUnitIsoPUnit.{u} SimplexCategoryᵒᵖ
 

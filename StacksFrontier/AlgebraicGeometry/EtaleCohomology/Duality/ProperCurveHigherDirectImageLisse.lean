@@ -55,11 +55,11 @@ namespace Stacks.EtaleCohomology
 
 open ExtensionTorsor
 
-attribute [local instance] moduleCat_hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+attribute [local instance] moduleCat_hasLimitsOfSize AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 variable {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f] [Smooth f]
-  (hdim : ∀ s : S, topologicalKrullDim (f.fiber s) ≤ 1) [IsNoetherian S]
+  (hdim : ∀ s : S, topologicalKrullDim (f.fiber s) ≤ 1) [AlgebraicGeometry.IsNoetherian S]
   (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ)
 
 include hdim in
@@ -75,12 +75,12 @@ theorem isFiniteLocallyConstant_rightDerived_constantSheaf_of_isUnit
         ((constantSheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}).obj
           (AddCommGrpCat.of (ULift.{u + 1} (ZMod ℓ))))) := by
   let S₀ : Set Scheme.{u} := {X, S}
-  let B := BigEtaleSite.ofSet S₀
-  have hX : B.Contains X := BigEtaleSite.contains_ofSet S₀ (by simp [S₀])
-  have hS : B.Contains S := BigEtaleSite.contains_ofSet S₀ (by simp [S₀])
+  let B := AlgebraicGeometry.BigEtaleSite.ofSet S₀
+  have hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_ofSet S₀ (by simp [S₀])
+  have hS : B.Contains S := AlgebraicGeometry.BigEtaleSite.contains_ofSet S₀ (by simp [S₀])
   have : NeZero ℓ := ⟨(Fact.out : ℓ.Prime).ne_zero⟩
-  have := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, 0} B
-  have := SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, 0} B
+  have := AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, 0} B
+  have := AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, 0} B
   let A := AddCommGrpCat.of (ULift.{u + 1} (ZMod ℓ))
   have : Finite A := inferInstanceAs (Finite (ULift.{u + 1} (ZMod ℓ)))
   let C := (constantSheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}).obj A
@@ -91,19 +91,19 @@ theorem isFiniteLocallyConstant_rightDerived_constantSheaf_of_isUnit
   have hlc : Stacks.ConstantSheaf.IsLocallyConstant X.smallEtaleTopology C := by
     have := isFiniteLocallyConstant_constantSheaf_smallEtale X A
     infer_instance
-  have hset := isFiniteLocallyConstant_of_finite_etaleStalk_of_bijective_specializationMap B S
+  have hset := AlgebraicGeometry.isFiniteLocallyConstant_of_finite_etaleStalk_of_bijective_specializationMap B S
     hS hScomp (forgetSheafTransport B S hS K)
     (fun s => finite_etaleStalk_transport B S hS K s
       (finite_smallEtaleStalkAb_rightDerived_constantSheaf_of_isProper f hdim s A q))
     (fun s σ => by
       rw [geometricSpecialization_eq_ofPoint B S hS σ]
       exact bijective_specializationMapOnStalks_transport B S hS K s σ.point
-        (isIso_smallEtaleSpecializationStalkAb_app_rightDerived_of_smooth_of_isProper B S
+        (AlgebraicGeometry.isIso_smallEtaleSpecializationStalkAb_app_rightDerived_of_smooth_of_isProper B S
           hS s σ.point hX f C hlc
           (fun x a => constantSheaf_zmod_stalk_torsion ℓ (isUnit_natCast_of_hom f hℓ) x a) q))
-  let e := SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}
+  let e := AlgebraicGeometry.SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}
   have := Stacks.ConstantSheaf.isFiniteLocallyConstant_of_forget _ (e.inverse.obj K) hset
-  have h := (SmallEtale.isFiniteLocallyConstant_abelian_sheafEquiv_functor_iff B S hS
+  have h := (AlgebraicGeometry.SmallEtale.isFiniteLocallyConstant_abelian_sheafEquiv_functor_iff B S hS
     (e.inverse.obj K)).2 inferInstance
   exact Stacks.ConstantSheaf.isFiniteLocallyConstant_congr _ (e.counitIso.app K) (hF := h)
 
@@ -168,7 +168,7 @@ theorem isFiniteTypeLocallyConstant_homology_derivedDirectImage_inverseImage_uni
       ((DerivedCategory.Plus.singleFunctor _ 0).mapIso e.symm))) ?_
   rcases lt_or_ge p 0 with hp | hp
   · exact P.prop_of_isZero
-      ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) f).isZero_rightDerivedPlus_of_neg _ p hp)
+      ((CategoryTheory.Functor.isZero_rightDerivedPlus_of_neg (etaleModuleDirectImage.{u, 0} (ZMod ℓ) f) _ p hp))
   · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hp
     exact P.prop_of_iso
       ((Stacks.DerivedIndexing.rightDerivedIso (etaleModuleDirectImage.{u, 0} (ZMod ℓ) f) n).app

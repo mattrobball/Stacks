@@ -197,7 +197,7 @@ nonnegatively graded `𝒪_S`-algebra whose sections over an affine open `U` are
 
 Quasi-coherence is `Stacks.AlgebraicGeometry.ProjPolynomialSections.isLocalization_away_C` on top
 of `AlgebraicGeometry.IsAffineOpen.isLocalization_basicOpen`. -/
-public def polyAlgebra : GradedAlgebra S where
+public def polyAlgebra : RelativeProj.GradedAlgebra S where
   ring U := CommRingCat.of (MvPolynomial (Fin (n + 1)) ↥Γ(S, U.toOpens))
   grading U := polyGradingAddSubgroup ↥Γ(S, U.toOpens) n
   gradedRing U := inferInstance
@@ -230,7 +230,7 @@ public def polySections : PolynomialSections (polyAlgebra n S) n where
 spectrum of the polynomial graded algebra of a scheme is relative projective `n`-space over that
 scheme, by an isomorphism over the base. -/
 public theorem exists_iso_relativeProj_polyAlgebra :
-    ∃ e : relativeProj (polyAlgebra n S) ≅ projectiveSpaceOver n S,
+    ∃ e : RelativeProjGlue.relativeProj (polyAlgebra n S) ≅ projectiveSpaceOver n S,
       e.hom ≫ pullback.fst (terminal.from S)
         (terminal.from (projectiveSpaceAtUniverse.{u} n)) = relativeProjToBase (polyAlgebra n S) :=
   (polySections n S).exists_schemeIso

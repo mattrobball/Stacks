@@ -37,6 +37,7 @@ is the maximal ideal below.
 * [Stacks Project, Tag 09IL](https://stacks.math.columbia.edu/tag/09IL)
 -/
 
+namespace Stacks
 public noncomputable section
 
 open CategoryTheory
@@ -44,36 +45,37 @@ open CategoryTheory
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The germ of the structure map of an affine base is the localization map at the image
 point.**  For `g : Y ⟶ Spec R` and `y : Y`, the composite `R → Γ(Y, ⊤) → 𝒪_{Y, y}` is the
 localization of `R` at the prime of `g y`, followed by the identification of that localization
 with the stalk of `Spec R` and the stalk map of `g`. -/
-theorem germ_structureMap_eq {R : CommRingCat.{u}} {Y : Scheme.{u}} (g : Y ⟶ Spec R) (y : Y) :
+theorem germ_structureMap_eq {R : CommRingCat.{u}} {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec R) (y : Y) :
     haveI : (g.base y).asIdeal.IsPrime := (g.base y).isPrime
-    (Scheme.ΓSpecIso R).inv ≫ g.appTop ≫ Y.presheaf.germ ⊤ y trivial =
+    (AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ g.appTop ≫ Y.presheaf.germ ⊤ y trivial =
       CommRingCat.ofHom (algebraMap R (Localization.AtPrime (g.base y).asIdeal)) ≫
-        (Spec.stalkIso R (g.base y)).inv ≫ g.stalkMap y := by
+        (AlgebraicGeometry.Spec.stalkIso R (g.base y)).inv ≫ g.stalkMap y := by
   have : (g.base y).asIdeal.IsPrime := (g.base y).isPrime
-  have h2 : (Spec R).presheaf.germ ⊤ (g.base y) trivial ≫ g.stalkMap y =
-      g.appTop ≫ Y.presheaf.germ ⊤ y trivial := Scheme.Hom.germ_stalkMap g ⊤ y trivial
+  have h2 : (AlgebraicGeometry.Spec R).presheaf.germ ⊤ (g.base y) trivial ≫ g.stalkMap y =
+      g.appTop ≫ Y.presheaf.germ ⊤ y trivial := AlgebraicGeometry.Scheme.Hom.germ_stalkMap g ⊤ y trivial
   rw [← h2, ← Category.assoc]
-  exact (Spec.algebraMap_stalkIso_inv_assoc (R := R) (x := g.base y) (g.stalkMap y)).symm
+  exact (AlgebraicGeometry.Spec.algebraMap_stalkIso_inv_assoc (R := R) (x := g.base y) (g.stalkMap y)).symm
 
 /-- **The prime a point lies over is the contraction of the maximal ideal of its local ring.**
 For `g : Y ⟶ Spec R` and `y : Y`, the prime of `R` corresponding to `g y` is the preimage of the
 maximal ideal of `𝒪_{Y, y}` under the germ at `y` of the structure map of `R`. -/
-theorem asIdeal_base_eq_comap_maximalIdeal {R : CommRingCat.{u}} {Y : Scheme.{u}}
-    (g : Y ⟶ Spec R) (y : Y) :
+theorem asIdeal_base_eq_comap_maximalIdeal {R : CommRingCat.{u}} {Y : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ AlgebraicGeometry.Spec R) (y : Y) :
     (g.base y).asIdeal =
       (IsLocalRing.maximalIdeal (Y.presheaf.stalk y)).comap
-        ((Scheme.ΓSpecIso R).inv ≫ g.appTop ≫ Y.presheaf.germ ⊤ y trivial).hom := by
+        ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ g.appTop ≫ Y.presheaf.germ ⊤ y trivial).hom := by
   have : (g.base y).asIdeal.IsPrime := (g.base y).isPrime
   have : IsLocalHom (g.stalkMap y).hom := g.toLRSHom.prop y
-  have : IsLocalHom ((Spec.stalkIso R (g.base y)).inv).hom := isLocalHom_of_isIso _
+  have : IsLocalHom ((AlgebraicGeometry.Spec.stalkIso R (g.base y)).inv).hom := isLocalHom_of_isIso _
   rw [germ_structureMap_eq, CommRingCat.hom_comp, CommRingCat.hom_comp,
     ← Ideal.comap_comap, ← Ideal.comap_comap, IsLocalRing.maximalIdeal_comap (g.stalkMap y).hom,
-    IsLocalRing.maximalIdeal_comap ((Spec.stalkIso R (g.base y)).inv).hom]
+    IsLocalRing.maximalIdeal_comap ((AlgebraicGeometry.Spec.stalkIso R (g.base y)).inv).hom]
   exact (IsLocalization.AtPrime.under_maximalIdeal
     (Localization.AtPrime (g.base y).asIdeal) (g.base y).asIdeal).symm
 
@@ -87,15 +89,15 @@ This is the form delivered by
 `Scheme.exists_ringEquiv_stalk_normalizationScheme_pullback_localizationAtPrime_germ`,
 whose `φ` and compatibility statement are exactly the hypotheses here. -/
 theorem asIdeal_base_eq_comap_of_ringEquiv_localizationAtPrime {R : CommRingCat.{u}}
-    {Y : Scheme.{u}} (g : Y ⟶ Spec R) (y : Y) {T : Type v} [CommRing T] (q : Ideal T)
+    {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec R) (y : Y) {T : Type v} [CommRing T] (q : Ideal T)
     [q.IsPrime] (ι : R →+* T)
     (φ : Y.presheaf.stalk y ≃+* Localization.AtPrime q)
-    (hφ : ∀ r : R, φ (((Scheme.ΓSpecIso R).inv ≫ g.appTop ≫
+    (hφ : ∀ r : R, φ (((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ g.appTop ≫
         Y.presheaf.germ ⊤ y trivial).hom r) =
       algebraMap T (Localization.AtPrime q) (ι r)) :
     (g.base y).asIdeal = q.comap ι := by
   have hhom : (φ : Y.presheaf.stalk y →+* Localization.AtPrime q).comp
-        ((Scheme.ΓSpecIso R).inv ≫ g.appTop ≫ Y.presheaf.germ ⊤ y trivial).hom =
+        ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ g.appTop ≫ Y.presheaf.germ ⊤ y trivial).hom =
       (algebraMap T (Localization.AtPrime q)).comp ι := RingHom.ext hφ
   rw [asIdeal_base_eq_comap_maximalIdeal g y,
     ← IsLocalRing.maximalIdeal_comap (φ : Y.presheaf.stalk y →+* Localization.AtPrime q),
@@ -106,3 +108,4 @@ theorem asIdeal_base_eq_comap_of_ringEquiv_localizationAtPrime {R : CommRingCat.
 end AlgebraicGeometry
 
 end
+end Stacks

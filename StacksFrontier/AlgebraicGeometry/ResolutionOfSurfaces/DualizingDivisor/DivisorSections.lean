@@ -39,7 +39,8 @@ since their values on sections of `ℐ_E` are functions on `X`.
 
 noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.IsLocalRing
 
 universe u
 
@@ -152,7 +153,7 @@ theorem sections_eq_smul_idealInclusion (hdim : ringKrullDim A = 2) {X : Scheme.
       dualEval (L := negativeTwist' E) (σ.val (op W)) y =
         @HMul.hMul Γ(X, W) Γ(X, W) Γ(X, W) instHMul (baseRingToSections A (Over.mk f) (op W) a)
           (((idealInclusion E).val.app (op W)).hom y) := by
-  have : IsIntegral X := hf.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral X := hf.source_isIntegral
   set V := f ⁻¹ᵁ Stacks.puncturedSpectrum A
   have hVE : ∀ x ∈ V, x ∉ E.support := fun x hx hxE => hx (hE x hxE)
   obtain ⟨y₁, hy₁⟩ := exists_idealInclusion_eq_unitSection E V hVE
@@ -319,3 +320,4 @@ theorem eq_zero_of_smul_canonicalHom_eq_zero (hdim : ringKrullDim A = 2)
 end DivisorSections
 
 end AlgebraicGeometry.DualizingDivisor
+end Stacks

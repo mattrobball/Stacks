@@ -23,9 +23,10 @@ of Weil II ([Tag 03VH](https://stacks.math.columbia.edu/tag/03VH)).
 
 public section
 
+namespace Stacks
 universe u
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- **A nonzero locally standard smooth algebra of relative dimension `n` over a field has Krull
 dimension `n`.** -/
@@ -37,5 +38,6 @@ theorem Algebra.ringKrullDim_eq_of_locally_isStandardSmoothOfRelativeDimension {
     HasRingHomProperty.Spec_iff.2 h
   have : Nonempty (Spec (CommRingCat.of S)) := inferInstanceAs (Nonempty (PrimeSpectrum S))
   rw [← PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim]
-  exact topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field n
+  exact AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field n
     (Spec.map (CommRingCat.ofHom (algebraMap K S)))
+end Stacks

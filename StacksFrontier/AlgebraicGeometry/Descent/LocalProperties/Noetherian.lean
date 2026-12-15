@@ -38,56 +38,59 @@ stronger statement, so nothing beyond that inclusion is needed.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An affine locally Noetherian scheme has Noetherian ring of global sections.**  The whole
 scheme is one of its own affine opens, and local Noetherianity is Noetherianity of the ring of
 each of them. -/
-theorem isNoetherianRing_Γ_of_isLocallyNoetherian (X : Scheme.{u}) (hX : IsAffine X)
-    (hXN : IsLocallyNoetherian X) : IsNoetherianRing (Scheme.Γ.obj (Opposite.op X)) :=
+theorem isNoetherianRing_Γ_of_isLocallyNoetherian (X : AlgebraicGeometry.Scheme.{u}) (hX : AlgebraicGeometry.IsAffine X)
+    (hXN : AlgebraicGeometry.IsLocallyNoetherian X) : IsNoetherianRing (AlgebraicGeometry.Scheme.Γ.obj (Opposite.op X)) :=
   have := hX
   have := hXN
-  IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top X⟩
+  AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩
 
 private instance isLocallyNoetherian_isClosedUnderIsomorphisms :
-    ObjectProperty.IsClosedUnderIsomorphisms (fun X : Scheme.{u} => IsLocallyNoetherian X) :=
-  ⟨fun e _ => isLocallyNoetherian_of_isOpenImmersion e.inv⟩
+    ObjectProperty.IsClosedUnderIsomorphisms (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) :=
+  ⟨fun e _ => AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion e.inv⟩
 
 private instance isLocallyNoetherian_isLocal_zariski :
-    ObjectProperty.IsLocal (fun X : Scheme.{u} => IsLocallyNoetherian X)
-      Scheme.zariskiPrecoverage :=
-  ObjectProperty.IsLocal.mk_of_zeroHypercover fun _ 𝒰 => isLocallyNoetherian_iff_openCover 𝒰
+    ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X)
+      AlgebraicGeometry.Scheme.zariskiPrecoverage :=
+  ObjectProperty.IsLocal.mk_of_zeroHypercover fun _ 𝒰 => AlgebraicGeometry.isLocallyNoetherian_iff_openCover 𝒰
 
 /-- **Stacks Project, Tag 034C.** Being locally Noetherian is local for fppf coverings of
 schemes. -/
 @[stacks 034C]
 instance isLocallyNoetherian_isLocal_fppf :
-    ObjectProperty.IsLocal (fun X : Scheme.{u} => IsLocallyNoetherian X)
-      Scheme.fppfPrecoverage := by
+    ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X)
+      AlgebraicGeometry.Scheme.fppfPrecoverage := by
   refine isLocal_fppfPrecoverage_of_affine
-    (fun X : Scheme.{u} => IsLocallyNoetherian X) ?_ ?_
+    (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) ?_ ?_
   · intro X S _ _ f _ hfp hSNoeth
-    let : IsLocallyNoetherian S := hSNoeth
-    let : LocallyOfFinitePresentation f := hfp.1
-    exact LocallyOfFiniteType.isLocallyNoetherian f
+    let : AlgebraicGeometry.IsLocallyNoetherian S := hSNoeth
+    let : AlgebraicGeometry.LocallyOfFinitePresentation f := hfp.1
+    exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   · intro X S hX hS f hflat _ hsurj hXNoeth
-    let : IsAffine X := hX
-    let : IsAffine S := hS
-    exact isLocallyNoetherian_of_affine_cover
-      (S := fun _ : Unit => ⟨⊤, isAffineOpen_top S⟩) (by simp) fun _ =>
+    let : AlgebraicGeometry.IsAffine X := hX
+    let : AlgebraicGeometry.IsAffine S := hS
+    exact AlgebraicGeometry.isLocallyNoetherian_of_affine_cover
+      (S := fun _ : Unit => ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩) (by simp) fun _ =>
         descent_noetherian (f.appTop).hom
-          ((Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine f).mp ⟨hflat, hsurj⟩)
+          ((AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine f).mp ⟨hflat, hsurj⟩)
           (isNoetherianRing_Γ_of_isLocallyNoetherian X hX hXNoeth)
 
 /-- Being locally Noetherian is local for étale coverings of schemes: a scheme is locally
 Noetherian if and only if the members of an étale covering family are. -/
 instance isLocallyNoetherian_isLocal_etale :
-    ObjectProperty.IsLocal (fun X : Scheme.{u} => IsLocallyNoetherian X)
-      Scheme.etalePrecoverage :=
+    ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X)
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
   ObjectProperty.IsLocal.of_le Scheme.etalePrecoverage_le_fppfPrecoverage
 
 end AlgebraicGeometry
+end Stacks

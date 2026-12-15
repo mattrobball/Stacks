@@ -104,17 +104,19 @@ to `X₁`; the remaining steps of 0E7R are the scheme form of the algebraization
 * [Stacks Project, Tag 089A](https://stacks.math.columbia.edu/tag/089A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -194,7 +196,7 @@ theorem isPullback_of_isOpenImmersion_of_preimage_range
       Set.range (pointsMap B S hS W j)) :
     IsPullback j t g H.ι := by
   let : Mono j := mono_of_isOpenImmersion B S hS j hj
-  have hP : IsAlgebraicSpace B S hS (pullback g H.ι) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback g H.ι) :=
     isAlgebraicSpace_pullback B S hS g H.ι hU hH.1 hV
   have hR : IsOpenSubspace B S hS (Subfunctor.range j) :=
     isOpenSubspace_subfunctorRange B S hS hW hj
@@ -202,10 +204,10 @@ theorem isPullback_of_isOpenImmersion_of_preimage_range
       (Subfunctor.range j) hR (pullback.fst g H.ι)).2 (by
     rw [range_pointsMap_ι_range, ← hrange]
     rintro _ ⟨z, rfl⟩
-    refine ⟨pointsMap B S hS (pullback g H.ι) (pullback.snd g H.ι) z, ?_⟩
-    have h₁ := congrFun (pointsMap_comp B S hS (pullback g H.ι)
+    refine ⟨pointsMap B S hS (Limits.pullback g H.ι) (pullback.snd g H.ι) z, ?_⟩
+    have h₁ := congrFun (pointsMap_comp B S hS (Limits.pullback g H.ι)
       (pullback.fst g H.ι) g) z
-    have h₂ := congrFun (pointsMap_comp B S hS (pullback g H.ι)
+    have h₂ := congrFun (pointsMap_comp B S hS (Limits.pullback g H.ι)
       (pullback.snd g H.ι) H.ι) z
     have hc : pullback.fst g H.ι ≫ g = pullback.snd g H.ι ≫ H.ι := pullback.condition
     simp only [Function.comp_apply] at h₁ h₂
@@ -224,7 +226,7 @@ theorem isPullback_of_isOpenImmersion_of_preimage_range
     apply (cancel_mono j).1
     simp [Category.assoc, hl]
   have hlk : (l₀ ≫ inv (Subfunctor.toRange j)) ≫ pullback.lift j t ht =
-      𝟙 (pullback g H.ι) := by
+      𝟙 (Limits.pullback g H.ι) := by
     apply (cancel_mono (pullback.fst g H.ι)).1
     rw [Category.assoc, hk, Category.id_comp]
     exact hl
@@ -234,3 +236,4 @@ theorem isPullback_of_isOpenImmersion_of_preimage_range
 end AlgebraicGeometry.Space
 
 end
+end Stacks

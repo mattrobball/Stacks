@@ -47,13 +47,15 @@ being of finite type is recorded as locally of finite type and quasi-compact, an
 * [Stacks Project, Tag 0AQM](https://stacks.math.columbia.edu/tag/0AQM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The adic topology on a completion -/
 
@@ -109,7 +111,7 @@ end AdicTopology
 
 section QuotientSystem
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A : Type u} [CommRing A]
 
 local instance instTopologicalSpaceAdicCompletion (I : Ideal A) :
@@ -119,7 +121,7 @@ local instance instTopologicalSpaceAdicCompletion (I : Ideal A) :
 /-- The quotient-system presentation of the `I`-adic completion `A^∧` of `A`, with its `I`-adic
 topology, as a topological ring over `S`, for a finitely generated `I`: the structure morphism of
 the quotient `A^∧ ⧸ J` by a weak ideal of definition is the one induced by `A → A^∧ ⧸ J`. -/
-def adicQuotientSystem (hA : B.Contains (Spec (.of A))) (f : Spec (.of A) ⟶ S) (I : Ideal A)
+def adicQuotientSystem (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (f : AlgebraicGeometry.Spec (.of A) ⟶ S) (I : Ideal A)
     (hI : I.FG) : AdicQuotientSystem B S hS I where
   inSite J := by
     have hsurj : Function.Surjective
@@ -142,20 +144,20 @@ def adicQuotientSystem (hA : B.Contains (Spec (.of A))) (f : Spec (.of A) ⟶ S)
       change AdicCompletion.eval I A n (algebraMap A (AdicCompletion I A) a - x) = 0
       rw [map_sub, AdicCompletion.algebraMap_apply, AdicCompletion.eval_of]
       exact sub_eq_zero.mpr ha
-    have : AlgebraicGeometry.IsClosedImmersion (Spec.map (CommRingCat.ofHom
+    have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         ((Ideal.Quotient.mk J.val).comp (algebraMap A (AdicCompletion I A))))) :=
-      IsClosedImmersion.spec_of_surjective _ hsurj
-    exact lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact (Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ hsurj
+    exact lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       ((Ideal.Quotient.mk J.val).comp (algebraMap A (AdicCompletion I A)))))) hA
-  overS J := Spec.map (CommRingCat.ofHom
+  overS J := AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     ((Ideal.Quotient.mk J.val).comp (algebraMap A (AdicCompletion I A)))) ≫ f
   compatible J L h := by
-    rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
     rfl
 
 /-- The structure morphisms of `adicQuotientSystem` are the ones induced by `Spec A ⟶ S`. -/
-theorem quotientSystemCompatible_adicQuotientSystem (hA : B.Contains (Spec (.of A)))
-    (f : Spec (.of A) ⟶ S) (I : Ideal A) (hI : I.FG) :
+theorem quotientSystemCompatible_adicQuotientSystem (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (f : AlgebraicGeometry.Spec (.of A) ⟶ S) (I : Ideal A) (hI : I.FG) :
     QuotientSystemCompatible B S hS f I (adicQuotientSystem B S hS hA f I hI) :=
   fun _ ↦ rfl
 
@@ -164,8 +166,8 @@ finitely generated ideal `I ⊆ A`. Then the canonical comparison `Spf (A^∧) �
 isomorphism, for the presentation `adicQuotientSystem` of the `I`-adic completion `A^∧`. -/
 @[stacks 0GBA "formal spectrum, for the constructed quotient-system presentation \
 `AlgebraicGeometry.FormalSpace.adicQuotientSystem` of the completion"]
-theorem isIso_completionComparison_adicQuotientSystem (hA : B.Contains (Spec (.of A)))
-    (f : Spec (.of A) ⟶ S) (I : Ideal A) (hI : I.FG) :
+theorem isIso_completionComparison_adicQuotientSystem (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (f : AlgebraicGeometry.Spec (.of A) ⟶ S) (I : Ideal A) (hI : I.FG) :
     IsIso (completionComparison B S hS hA f I (adicQuotientSystem B S hS hA f I hI)
       (quotientSystemCompatible_adicQuotientSystem B S hS hA f I hI)) :=
   isIso_completionComparison B S hS hA f I hI _ _
@@ -175,7 +177,7 @@ the completion into `Spec A` is the morphism `Spec (A^∧ ⧸ J) ⟶ Spec A` ind
 `A → A^∧ ⧸ J`. -/
 @[reassoc]
 theorem formalSpectrumInclusion_comp_completionComparison_comp_completionToUpliftedSheaf
-    (hA : B.Contains (Spec (.of A))) (f : Spec (.of A) ⟶ S) (I : Ideal A)
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (f : AlgebraicGeometry.Spec (.of A) ⟶ S) (I : Ideal A)
     (D : AdicQuotientSystem B S hS I) (hD : QuotientSystemCompatible B S hS f I D)
     (J : { K : Ideal (AdicCompletion I A) //
       @TopologicalRing.IsWeakIdealOfDefinition _ _
@@ -183,11 +185,11 @@ theorem formalSpectrumInclusion_comp_completionComparison_comp_completionToUplif
     formalSpectrumInclusion D (OrderDual.toDual J) ≫ completionComparison B S hS hA f I D hD ≫
         completionToUpliftedSheaf (yoneda.obj (affineOver B S hS hA f))
           (isAlgebraicSpace_yoneda B S hS _) (zeroLocusPoints B S hS hA f I) =
-      (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
+      (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
         (ULift.up (quotientStageToAffine B S hS hA f I D hD J)) := by
   refine (Category.assoc _ _ _).symm.trans ?_
   rw [completionComparison_stage, quotientStageToCompletion]
-  refine (Sheaf.sectionEquiv_symm_comp (BigFppfOver.topology B S hS) _ _).symm.trans ?_
+  refine (CategoryTheory.Sheaf.sectionEquiv_symm_comp (BigFppfOver.topology B S hS) _ _).symm.trans ?_
   exact congrArg _ (congrArg (fun φ ↦ φ.app
       (Opposite.op ((BigAffineFppf.inclusion B S hS).obj (D.stage J)))
       ⟨⟨quotientStageToAffine B S hS hA f I D hD J⟩,
@@ -200,7 +202,7 @@ theorem formalSpectrumInclusion_comp_completionComparison_comp_completionToUplif
 a Noetherian adic ring: for `T = V(I)` it is `Spf (A^∧)` for the quotient-system presentation
 `adicQuotientSystem` of the `I`-adic completion `A^∧`. -/
 theorem exists_formalSpectrum_iso_completionSheaf {A : Type u} [CommRing A] [IsNoetherianRing A]
-    (hA : B.Contains (Spec (.of A))) (f : Spec (.of A) ⟶ S)
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (f : AlgebraicGeometry.Spec (.of A) ⟶ S)
     (T : Set (Space.points B S hS (yoneda.obj (affineOver B S hS hA f))))
     (hT : @IsClosed _ (Space.pointTopology B S hS (yoneda.obj (affineOver B S hS hA f))) T) :
     ∃ (A' : Type u) (_ : CommRing A') (_ : TopologicalSpace A') (_ : IsTopologicalRing A')
@@ -228,20 +230,20 @@ locus of `R'` over `R`. -/
 private theorem etaleAt_specMap_of_mem_etaleLocus {R R' : Type u} [CommRing R] [CommRing R']
     [Algebra R R'] [Algebra.FinitePresentation R R'] (x : PrimeSpectrum R')
     (hx : x ∈ Algebra.etaleLocus R R') :
-    EtaleAt (Spec.map (CommRingCat.ofHom (algebraMap R R'))) x := by
+    EtaleAt (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R R'))) x := by
   have : Algebra.IsEtaleAt R x.asIdeal := hx
   obtain ⟨g, hg, hge⟩ := Algebra.exists_etale_of_isEtaleAt (R := R) x.asIdeal
   obtain ⟨y, rfl⟩ : x ∈ Set.range
       (PrimeSpectrum.comap (algebraMap R' (Localization.Away g))) := by
     rw [PrimeSpectrum.localization_away_comap_range (Localization.Away g) g]
     exact hg
-  let j := Spec.map (CommRingCat.ofHom (algebraMap R' (Localization.Away g)))
-  have hcomp : j ≫ Spec.map (CommRingCat.ofHom (algebraMap R R')) =
-      Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away g))) := by
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq]
-  have het : Etale (j ≫ Spec.map (CommRingCat.ofHom (algebraMap R R'))) := by
+  let j := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R' (Localization.Away g)))
+  have hcomp : j ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R R')) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away g))) := by
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq]
+  have het : AlgebraicGeometry.Etale (j ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R R'))) := by
     rw [hcomp]
-    exact (HasRingHomProperty.Spec_iff (P := @Etale)).mpr (RingHom.etale_algebraMap.mpr hge)
+    exact (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).mpr (RingHom.etale_algebraMap.mpr hge)
   exact Stacks.FundamentalGroup.ExtendedEtaleFold.etaleAt_of_etaleAt_isOpenImmersion_comp j _ y
     ((etale_iff_forall_etaleAt _).mp het y)
 
@@ -249,7 +251,7 @@ private theorem etaleAt_specMap_of_mem_etaleLocus {R R' : Type u} [CommRing R] [
 
 section Algebraization
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] Space.pointTopology
 
@@ -264,16 +266,16 @@ systems have the structure morphisms induced by a fixed `Spec R ⟶ S`, given by
 map. -/
 private def continuousHomOfAlgHom {R A C : Type u} [CommRing R] [CommRing A] [CommRing C]
     [TopologicalSpace A] [TopologicalSpace C] [Algebra R A] [Algebra R C]
-    (s : Spec (.of R) ⟶ S) (D : QuotientSystem B S hS A) (E : QuotientSystem B S hS C)
-    (hD : ∀ J, D.overS J = Spec.map (CommRingCat.ofHom
+    (s : AlgebraicGeometry.Spec (.of R) ⟶ S) (D : QuotientSystem B S hS A) (E : QuotientSystem B S hS C)
+    (hD : ∀ J, D.overS J = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       ((Ideal.Quotient.mk J.val).comp (algebraMap R A))) ≫ s)
-    (hE : ∀ K, E.overS K = Spec.map (CommRingCat.ofHom
+    (hE : ∀ K, E.overS K = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       ((Ideal.Quotient.mk K.val).comp (algebraMap R C))) ≫ s)
     (g : A →ₐ[R] C) (hg : Continuous g) : ContinuousHom D E where
   toRingHom := g.toRingHom
   continuous := hg
   overS J K h := by
-    rw [hD, hE, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    rw [hD, hE, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
     congr 2
     ext r
     exact congrArg (Ideal.Quotient.mk K.val) (g.commutes r)
@@ -291,10 +293,10 @@ private def formalSpectrumIsoOfAlgEquiv {R A C : Type u} [CommRing R] [CommRing 
     [CommRing C] [TopologicalSpace A] [TopologicalSpace C] [Algebra R A] [Algebra R C]
     [IsTopologicalRing A] [IsLinearTopology A A] [IsTopologicalRing C] [IsLinearTopology C C]
     (hA : TopologicalRing.IsWeaklyAdmissible A) (hC : TopologicalRing.IsWeaklyAdmissible C)
-    (s : Spec (.of R) ⟶ S) (D : QuotientSystem B S hS A) (E : QuotientSystem B S hS C)
-    (hD : ∀ J, D.overS J = Spec.map (CommRingCat.ofHom
+    (s : AlgebraicGeometry.Spec (.of R) ⟶ S) (D : QuotientSystem B S hS A) (E : QuotientSystem B S hS C)
+    (hD : ∀ J, D.overS J = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       ((Ideal.Quotient.mk J.val).comp (algebraMap R A))) ≫ s)
-    (hE : ∀ K, E.overS K = Spec.map (CommRingCat.ofHom
+    (hE : ∀ K, E.overS K = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       ((Ideal.Quotient.mk K.val).comp (algebraMap R C))) ≫ s)
     (e : A ≃ₐ[R] C) (he : Continuous e) (he' : Continuous e.symm) :
     formalSpectrum E ≅ formalSpectrum D where
@@ -318,24 +320,24 @@ Moreover, if `g` is étale, that is representable by algebraic spaces and étale
 étale. -/
 @[stacks 0AR4]
 theorem exists_affine_algebraization_of_isRigEtale
-    {R : Type u} [CommRing R] [IsNoetherianRing R] (hR : B.Contains (Spec (.of R)))
-    (s : Spec (.of R) ⟶ S)
+    {R : Type u} [CommRing R] [IsNoetherianRing R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (s : AlgebraicGeometry.Spec (.of R) ⟶ S)
     (T : Set (Space.points B S hS (yoneda.obj (affineOver B S hS hR s)))) (hT : IsClosed T)
     {W : FppfSheaf B S hS} (hWaff : IsAffineFormalAlgebraicSpace B S hS W)
     (hWnoeth : IsNoetherian B S hS W)
     (g : W ⟶ Space.completionSheaf B S hS (yoneda.obj (affineOver B S hS hR s)) T)
     (hg : IsRigEtale B S hS g) :
-    ∃ (X' : BigFppfOver B S hS) (_ : IsAffine ((BigFppfOver.toScheme B S hS).obj X'))
+    ∃ (X' : BigFppfOver B S hS) (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X'))
       (f : X' ⟶ affineOver B S hS hR s)
       (e : Space.completionSheaf B S hS (yoneda.obj X')
           (Space.pointsMap B S hS (yoneda.obj X') (yoneda.map f) ⁻¹' T) ≅ W),
-      LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map f) ∧
-      QuasiCompact ((BigFppfOver.toScheme B S hS).map f) ∧
+      AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map f) ∧
+      AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map f) ∧
       (∀ p : Space.points B S hS (yoneda.obj X'),
         Space.pointsMap B S hS (yoneda.obj X') (yoneda.map f) p ∉ T →
           EtaleAt ((BigFppfOver.toScheme B S hS).map f) (Space.pointsToScheme B S hS X' p)) ∧
       e.hom ≫ g = Space.completionSheafMap B S hS (yoneda.map f) T ∧
-      (IsRepresentableEtale B S hS g → Etale ((BigFppfOver.toScheme B S hS).map f)) := by
+      (IsRepresentableEtale B S hS g → AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map f)) := by
   classical
   obtain ⟨I, rfl⟩ := exists_zeroLocusPoints_eq_of_isClosed B S hS hR s T hT
   have hI : I.FG := I.fg_of_isNoetherianRing
@@ -379,22 +381,22 @@ theorem exists_affine_algebraization_of_isRigEtale
   change C ≃ₐ[R] AdicCompletion (I.map (algebraMap R R')) R' at eR'
   have : IsNoetherianRing R' := Algebra.FiniteType.isNoetherianRing R R'
   have : Algebra.FinitePresentation R R' := Algebra.FinitePresentation.of_finiteType.mp hftR'
-  have hR' : B.Contains (Spec (.of R')) :=
+  have hR' : B.Contains (AlgebraicGeometry.Spec (.of R')) :=
     Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit R R' hR
-  let s' := Spec.map (CommRingCat.ofHom (algebraMap R R')) ≫ s
+  let s' := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R R')) ≫ s
   let X' := affineOver B S hS hR' s'
   let f : X' ⟶ X := Over.homMk (ObjectProperty.homMk
-    (Spec.map (CommRingCat.ofHom (algebraMap R R'))))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R R'))))
   have hfmap : (BigFppfOver.toScheme B S hS).map f =
-      Spec.map (CommRingCat.ofHom (algebraMap R R')) := rfl
-  have hlft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map f) :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).mpr
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R R')) := rfl
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map f) :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)).mpr
       (RingHom.finiteType_algebraMap.mpr hftR')
-  have hX'aff : IsAffine ((BigFppfOver.toScheme B S hS).obj X') :=
-    inferInstanceAs (IsAffine (Spec (.of R')))
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj X) :=
-    inferInstanceAs (IsAffine (Spec (.of R)))
-  have hqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map f) := inferInstance
+  have hX'aff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X') :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of R')))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of R)))
+  have hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map f) := inferInstance
   let I' := I.map (algebraMap R R')
   have hI' : I'.FG := I'.fg_of_isNoetherianRing
   have hT' : Space.pointsMap B S hS (yoneda.obj X') (yoneda.map f) ⁻¹'
@@ -414,21 +416,21 @@ theorem exists_affine_algebraization_of_isRigEtale
   let hD' := quotientSystemCompatible_adicQuotientSystem B S hS hR' s' I' hI'
   have := isIso_completionComparison_adicQuotientSystem B S hS hR' s' I' hI'
   let cmp' := completionComparison B S hS hR' s' I' D' hD'
-  have hCE : ∀ K, E.overS K = Spec.map (CommRingCat.ofHom
+  have hCE : ∀ K, E.overS K = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       ((Ideal.Quotient.mk K.val).comp (algebraMap R C))) ≫ s := by
     intro K
     obtain ⟨Jw, hJw⟩ := exists_isWeakIdealOfDefinition_le_comap hwA.1 φ.toRingHom φ.continuous K
     rw [← φ.overS Jw K hJw]
-    change Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val φ.toRingHom hJw)) ≫
-        (Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk Jw.val).comp (algebraMap R A))) ≫ s) = _
-    rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val φ.toRingHom hJw)) ≫
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk Jw.val).comp (algebraMap R A))) ≫ s) = _
+    rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
     rfl
-  have hD'R : ∀ K, D'.overS K = Spec.map (CommRingCat.ofHom
+  have hD'R : ∀ K, D'.overS K = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       ((Ideal.Quotient.mk K.val).comp (algebraMap R A'))) ≫ s := by
     intro K
-    change Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk K.val).comp (algebraMap R' A'))) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap R R')) ≫ s = _
-    rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk K.val).comp (algebraMap R' A'))) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R R')) ≫ s = _
+    rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
     congr 3
   have hmapC : (I.map (algebraMap R A)).map φ.toRingHom = I.map (algebraMap R C) := by
     rw [Ideal.map_map]
@@ -485,7 +487,7 @@ theorem exists_affine_algebraization_of_isRigEtale
         (isAlgebraicSpace_yoneda B S hS X), Category.assoc, ← Category.assoc eT.inv,
         eqToIso.inv, eqToHom_comp_completionToUpliftedSheaf (isAlgebraicSpace_yoneda B S hS X')
           hT'.symm]
-    let Yf := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+    let Yf := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
     let ιX' := completionToUpliftedSheaf (yoneda.obj X') (isAlgebraicSpace_yoneda B S hS X')
       (zeroLocusPoints B S hS hR' s' I')
     let upl : upliftedSheaf (yoneda.obj X') (isAlgebraicSpace_yoneda B S hS X') ⟶
@@ -496,18 +498,18 @@ theorem exists_affine_algebraization_of_isRigEtale
         quotientStageToAffine B S hS hR' s' I' D' hD' K ≫ f := by
       apply Over.OverMorphism.ext
       apply ObjectProperty.hom_ext
-      change Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val χ.toRingHom hJw)) ≫
-          Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk Jw.val).comp (algebraMap R A))) =
-        Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk K.val).comp (algebraMap R' A'))) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap R R'))
-      rw [← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val χ.toRingHom hJw)) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk Jw.val).comp (algebraMap R A))) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk K.val).comp (algebraMap R' A'))) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R R'))
+      rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
       congr 2
       ext r
       change Ideal.Quotient.mk K.val (eR' (algebraMap R C r)) =
         Ideal.Quotient.mk K.val (algebraMap R' A' (algebraMap R R' r))
       rw [eR'.commutes, ← IsScalarTower.algebraMap_apply]
     have hl : formalSpectrumInclusion D' (OrderDual.toDual K) ≫ formalSpectrumMap hwA χ ≫
-        cmp ≫ ιX = (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
+        cmp ≫ ιX = (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
           (ULift.up ((BigAffineFppf.inclusion B S hS).map (χ.stageMap Jw K hJw) ≫
             quotientStageToAffine B S hS hR s I D hD Jw)) :=
       (Category.assoc _ _ _).symm.trans
@@ -516,21 +518,21 @@ theorem exists_affine_algebraization_of_isRigEtale
             ((congrArg (Yf.map ((BigAffineFppf.inclusion B S hS).map (χ.stageMap Jw K hJw)) ≫ ·)
               (formalSpectrumInclusion_comp_completionComparison_comp_completionToUpliftedSheaf
                 B S hS hR s I D hD Jw)).trans
-              (Sheaf.sectionEquiv_symm_map (BigFppfOver.topology B S hS)
+              (CategoryTheory.Sheaf.sectionEquiv_symm_map (BigFppfOver.topology B S hS)
                 ((BigAffineFppf.inclusion B S hS).map (χ.stageMap Jw K hJw))
                 (F := upliftedSheaf (yoneda.obj X) (isAlgebraicSpace_yoneda B S hS X))
                 (ULift.up (quotientStageToAffine B S hS hR s I D hD Jw))).symm)))
     have hr : formalSpectrumInclusion D' (OrderDual.toDual K) ≫ cmp' ≫ ιX' ≫ upl =
-        (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
+        (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
           (ULift.up (quotientStageToAffine B S hS hR' s' I' D' hD' K ≫ f)) :=
       (formalSpectrumInclusion_comp_completionComparison_comp_completionToUpliftedSheaf_assoc
         B S hS hR' s' I' D' hD' K upl).trans
-        (Sheaf.sectionEquiv_symm_comp (BigFppfOver.topology B S hS) upl
+        (CategoryTheory.Sheaf.sectionEquiv_symm_comp (BigFppfOver.topology B S hS) upl
           (ULift.up (quotientStageToAffine B S hS hR' s' I' D' hD' K))).symm
     calc formalSpectrumInclusion D' (OrderDual.toDual K) ≫ (cmp' ≫ eT.inv) ≫ (e.hom ≫ g) ≫ ιX
         = formalSpectrumInclusion D' (OrderDual.toDual K) ≫ formalSpectrumMap hwA χ ≫
             cmp ≫ ιX := congrArg (formalSpectrumInclusion D' (OrderDual.toDual K) ≫ ·) key1
-      _ = (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
+      _ = (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
           (ULift.up (quotientStageToAffine B S hS hR' s' I' D' hD' K ≫ f)) :=
         hl.trans (congrArg _ (congrArg ULift.up hmor))
       _ = formalSpectrumInclusion D' (OrderDual.toDual K) ≫ cmp' ≫ ιX' ≫ upl := hr.symm
@@ -552,12 +554,12 @@ theorem exists_affine_algebraization_of_isRigEtale
       (Space.completionSheafMap B S hS (yoneda.map f) (zeroLocusPoints B S hS hR s I)) := by
     rw [← hcompat]
     exact IsRepresentableEtale.comp B S hS (isRepresentableEtale_of_isIso B S hS e.hom) hge
-  let i : Spec (.of (R ⧸ I)) ⟶ (BigFppfOver.toScheme B S hS).obj X :=
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
+  let i : AlgebraicGeometry.Spec (.of (R ⧸ I)) ⟶ (BigFppfOver.toScheme B S hS).obj X :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
   have : AlgebraicGeometry.IsClosedImmersion i :=
     AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   have : _root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj X) :=
-    inferInstanceAs (_root_.AlgebraicGeometry.IsLocallyNoetherian (Spec (.of R)))
+    inferInstanceAs (_root_.AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of R)))
   have hrange : Set.range i =
       Space.pointsToScheme B S hS X '' zeroLocusPoints B S hS hR s I := by
     rw [zeroLocusPoints_eq_preimage_pointsToScheme]
@@ -588,11 +590,11 @@ theorem exists_affine_algebraization_of_isRigEtale
     have := (Space.presheaf_yoneda_map_etale_iff B S hS b').mp hb
     have := (Space.presheaf_yoneda_map_etale_iff B S hS a').mp ha
     have hk' : k ≫ b' = a' ≫ f := yoneda.map_injective (by simpa using hk)
-    have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k ≫
+    have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k ≫
         (BigFppfOver.toScheme B S hS).map b') := by
       rw [← Functor.map_comp, hk', Functor.map_comp]
       infer_instance
-    exact locallyOfFiniteType_of_comp _ ((BigFppfOver.toScheme B S hS).map b')
+    exact AlgebraicGeometry.locallyOfFiniteType_of_comp _ ((BigFppfOver.toScheme B S hS).map b')
   have hf := isEtale_of_isEtale_completionSheafMap B S hS f (zeroLocusPoints B S hS hR s I)
     i hrange hlocft haway hetale
   rwa [Space.isEtale_iff_presheaf_of_yoneda, Space.presheaf_yoneda_map_etale_iff] at hf
@@ -602,3 +604,4 @@ end Algebraization
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -32,13 +32,15 @@ Stacks Tag 0EXH.
 * [Stacks Project, Tag 0EXH](https://stacks.math.columbia.edu/tag/0EXH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Pseudofunctor.LocallyDiscreteOpToCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Pseudofunctor.LocallyDiscreteOpToCat
 
 universe t v' u' v u
 
 namespace CategoryTheory.Pseudofunctor
+open scoped _root_.CategoryTheory.Pseudofunctor
 
 variable {C : Type u} [Category.{v} C] (F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', u'})
   {S X₁ X₂ X₁₂ : C} (i₁ : X₁ ⟶ S) (i₂ : X₂ ⟶ S) (j₁ : X₁₂ ⟶ X₁) (j₂ : X₁₂ ⟶ X₂)
@@ -75,7 +77,7 @@ noncomputable def monoPairChosenPullback₃ [HasPullbacks C] [Mono i₁] [Mono i
     (hsq : IsPullback j₁ j₂ i₁ i₂) (a b c : Bool) :
     ChosenPullback₃ (monoPairChosenPullback hsq a b) (monoPairChosenPullback hsq b c)
       (monoPairChosenPullback hsq a c) :=
-  ChosenPullback₃.ofHasPullbacks _ _ _
+  Limits.ChosenPullback₃.ofHasPullbacks _ _ _
 
 /-- The comparison isomorphism of a descent datum is inverted by swapping its two sections. -/
 private theorem hom_swap_eq_inv {ι : Type*} {S : C} {X : ι → C} {f : ∀ i, X i ⟶ S}
@@ -132,7 +134,7 @@ theorem exists_map_eq_of_monoPair [HasPullbacks C] [Mono i₁] [Mono i₂]
   -- the morphism of descent data relative to the chosen pullbacks
   let sq := monoPairChosenPullback hsq
   let sq₃ := monoPairChosenPullback₃ hsq
-  let φ' : DescentData'.ofDescentData sq sq₃ DM ⟶ DescentData'.ofDescentData sq sq₃ DN :=
+  let φ' : Pseudofunctor.DescentData'.ofDescentData sq sq₃ DM ⟶ Pseudofunctor.DescentData'.ofDescentData sq sq₃ DN :=
     { hom := fun b ↦ Bool.rec (motive := fun b ↦ DM.obj b ⟶ DN.obj b) x₁ x₂ b
       comm := by
         intro a b
@@ -153,9 +155,9 @@ theorem exists_map_eq_of_monoPair [HasPullbacks C] [Mono i₁] [Mono i₂]
   let φ : DM ⟶ DN :=
     { hom := φ'.hom
       comm := fun Y q a b f₁ f₂ hf₁ hf₂ ↦ by
-        have h := DescentData'.comm φ' q f₁ f₂ hf₁ hf₂
-        rwa [DescentData'.pullHom'_ofDescentData_hom,
-          DescentData'.pullHom'_ofDescentData_hom] at h }
+        have h := Pseudofunctor.DescentData'.comm φ' q f₁ f₂ hf₁ hf₂
+        rwa [Pseudofunctor.DescentData'.pullHom'_ofDescentData_hom,
+          Pseudofunctor.DescentData'.pullHom'_ofDescentData_hom] at h }
   exact ⟨hff.preimage φ, congrArg (fun ψ : DM ⟶ DN ↦ ψ.hom false) (hff.map_preimage φ)⟩
 
 /-- **Pullback is surjective on morphisms between objects pulled back from a scheme along
@@ -188,3 +190,4 @@ theorem surjective_map_of_full {U' U V : C} (j : U' ⟶ U) (a : U ⟶ V) (ja : U
 end CategoryTheory.Pseudofunctor
 
 end
+end Stacks

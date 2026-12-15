@@ -46,6 +46,7 @@ modules all live in a single universe `u`, following the Stacks Tag 09JJ formali
 * [Stacks Project, Tag 09LC](https://stacks.math.columbia.edu/tag/09LC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -115,3 +116,4 @@ theorem toHomotopyCategory_map_eq_iff_exists_homogeneousMapDifferential {k : ℤ
 end DifferentialGradedModule
 
 end
+end Stacks

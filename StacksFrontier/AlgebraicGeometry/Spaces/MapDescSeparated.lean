@@ -18,15 +18,17 @@ algebraic spaces over `S`.
 * [Stacks Project, Tag 03KN](https://stacks.math.columbia.edu/tag/03KN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- An isomorphism of presheaves on the big fppf site of `S` is a closed immersion of algebraic
@@ -41,3 +43,4 @@ theorem isClosedImmersion_of_isIso (f : X ⟶ Y) [IsIso f] : IsClosedImmersion B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

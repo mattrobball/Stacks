@@ -34,7 +34,7 @@ In the namespace `Stacks.PseudoCoherent.AdicCompletion`:
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory Opposite LiftAcyclic CochainComplex.KFlatBifunctor
+open CategoryTheory MonoidalCategory Opposite _root_.Stacks.LiftAcyclic _root_.Stacks.CochainComplex.KFlatBifunctor
 open scoped TensorProduct
 
 universe u

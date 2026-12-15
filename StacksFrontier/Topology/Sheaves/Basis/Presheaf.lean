@@ -54,6 +54,7 @@ functors on a subcategory of the opens of `X`.
 
 @[expose] public section
 
+namespace Stacks
 open TopologicalSpace
 
 variable {X : Type*} [TopologicalSpace X]
@@ -86,3 +87,4 @@ structure PresheafOnBasis.Hom {B : Set (Set X)} (F G : PresheafOnBasis B) where
     (x : F.obj U hU),
     app hV (F.res hU hV hVU x) = G.res hU hV hVU (app hU x)
 
+end Stacks

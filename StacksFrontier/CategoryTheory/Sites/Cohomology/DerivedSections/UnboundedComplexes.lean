@@ -60,7 +60,7 @@ ringed site presenting it; the functor `Rf_*` itself is
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated _root_.Stacks.AlgebraicGeometry
   Opposite
 
 namespace Stacks.Cohomology.UnboundedComplexes
@@ -172,8 +172,8 @@ theorem rightDerived_of_triangulated
       inferInstance⟩
   refine ⟨inferInstance, fun RF α _ => ⟨?_, fun K => ⟨?_, inferInstance⟩⟩⟩
   · exact Stacks.DerivedFunctor.isTriangulated_of_isRightDerivedFunctor hres F RF α
-  · exact (F.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
-      hres).2 DerivedCategory.Qh RF α _ inferInstance
+  · exact ((CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective F
+      hres)).2 DerivedCategory.Qh RF α _ inferInstance
 
 /-- **Stacks 07A5.** Let `(C, O)` be a ringed site.
 

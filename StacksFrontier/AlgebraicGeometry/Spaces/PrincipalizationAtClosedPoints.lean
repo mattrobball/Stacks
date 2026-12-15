@@ -110,17 +110,19 @@ because the source fixes it.
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Having a defined pullback along a composite is effective Cartier-ness of the iterated inverse
 image subspace. -/
@@ -182,7 +184,7 @@ theorem exists_blowupFactorization_isPullbackDefined
           (∀ z ∈ T', pointsMap B S hS Y'.obj b.hom z ∈ T) ∧
           subspacePointSet B S hS Y'.obj Z'.val ⊆ T' ∧
           colength Y' Z' T' < colength Y Z T)
-    (hterm : B.Contains (⊤_ Scheme.{u}))
+    (hterm : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (_hX : IsNoetherian B S hS hterm X.obj)
     (T : Set (points B S hS X.obj)) (hTfinite : T.Finite)
     (hTclosed : ∀ x ∈ T, IsClosed ({x} : Set (points B S hS X.obj)))
@@ -240,3 +242,4 @@ theorem exists_blowupFactorization_isPullbackDefined
 end AlgebraicGeometry.Space
 
 end
+end Stacks

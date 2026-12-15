@@ -49,6 +49,7 @@ the module universe `u`.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -58,7 +59,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
@@ -115,12 +116,12 @@ are the local bijections; so the universe lift of the sections there preserves c
 theorem preservesColimitsOfSize_ambientUliftFunctor (A : CrystallineThickening S) :
     PreservesColimitsOfSize.{u, u} (ambientUliftFunctor A) := by
   have _ : HasSheafify (Opens.grothendieckTopology ↥A.obj.thickening.target.scheme)
-      AddCommGrpCat.{u} := GrothendieckTopology.hasSheafify_addCommGrpCat.{u, u, u} _
+      AddCommGrpCat.{u} := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u, u, u} _
   have _ : GrothendieckTopology.WEqualsLocallyBijective
       (Opens.grothendieckTopology ↥A.obj.thickening.target.scheme) AddCommGrpCat.{u} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u, u, u} _
   have _ : HasSheafify (Opens.grothendieckTopology ↥A.obj.thickening.target.scheme)
-      AddCommGrpCat.{u + 1} := GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
+      AddCommGrpCat.{u + 1} := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
   have _ : GrothendieckTopology.WEqualsLocallyBijective
       (Opens.grothendieckTopology ↥A.obj.thickening.target.scheme) AddCommGrpCat.{u + 1} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u, u} _
@@ -148,11 +149,11 @@ greatest open of the ambient scheme of `B`.  The two readings agree on the nose.
 theorem uliftUnitHomEquiv_moduleRestrictionSheafOver_map
     (Z : SheafOfModules.{u + 1} ((structureSheaf S).over B))
     (φ : CrystallineThickening.uliftUnitOver B ⟶ Z) :
-    SheafOfModules.uliftUnitHomEquiv.{u, u, u, u + 1}
+    Root.SheafOfModules.uliftUnitHomEquiv.{u, u, u, u + 1}
         (isTerminalTop (α := B.obj.thickening.target.scheme.Opens))
         ((moduleRestrictionSheafOverFunctor.{u + 1} (𝟙 B)).obj Z)
         ((moduleRestrictionSheafOverFunctor.{u + 1} (𝟙 B)).map φ) =
-      SheafOfModules.uliftUnitHomEquiv.{u + 1, u, u, u + 1}
+      Root.SheafOfModules.uliftUnitHomEquiv.{u + 1, u, u, u + 1}
         (isTerminal_restrictOverFunctorObjTop B) Z φ :=
   rfl
 
@@ -164,26 +165,26 @@ theorem bijective_moduleRestrictionSheafOver_map_uliftUnit
       (fun φ : CrystallineThickening.uliftUnitOver B ⟶ Z ↦
         (moduleRestrictionSheafOverFunctor.{u + 1} (𝟙 B)).map φ) := by
   have hcomp : (fun φ : CrystallineThickening.uliftUnitOver B ⟶ Z ↦
-      SheafOfModules.uliftUnitHomEquiv.{u, u, u, u + 1}
+      Root.SheafOfModules.uliftUnitHomEquiv.{u, u, u, u + 1}
         (isTerminalTop (α := B.obj.thickening.target.scheme.Opens))
         ((moduleRestrictionSheafOverFunctor.{u + 1} (𝟙 B)).obj Z)
         ((moduleRestrictionSheafOverFunctor.{u + 1} (𝟙 B)).map φ)) =
-      fun φ ↦ SheafOfModules.uliftUnitHomEquiv.{u + 1, u, u, u + 1}
+      fun φ ↦ Root.SheafOfModules.uliftUnitHomEquiv.{u + 1, u, u, u + 1}
         (isTerminal_restrictOverFunctorObjTop B) Z φ :=
     funext fun φ ↦ uliftUnitHomEquiv_moduleRestrictionSheafOver_map B Z φ
   have hright : Function.Bijective
       (fun ψ : SheafOfModules.uliftForPresentation.{u, u, u, u, u + 1}
             (SheafOfModules.unit (Thickening.ringRestrictionSheaf B.obj)) ⟶
           (moduleRestrictionSheafOverFunctor.{u + 1} (𝟙 B)).obj Z ↦
-        SheafOfModules.uliftUnitHomEquiv.{u, u, u, u + 1}
+        Root.SheafOfModules.uliftUnitHomEquiv.{u, u, u, u + 1}
           (isTerminalTop (α := B.obj.thickening.target.scheme.Opens))
           ((moduleRestrictionSheafOverFunctor.{u + 1} (𝟙 B)).obj Z) ψ) :=
-    (SheafOfModules.uliftUnitHomEquiv.{u, u, u, u + 1} _ _).bijective
+    (Root.SheafOfModules.uliftUnitHomEquiv.{u, u, u, u + 1} _ _).bijective
   have hleft : Function.Bijective
       (fun φ : CrystallineThickening.uliftUnitOver B ⟶ Z ↦
-        SheafOfModules.uliftUnitHomEquiv.{u + 1, u, u, u + 1}
+        Root.SheafOfModules.uliftUnitHomEquiv.{u + 1, u, u, u + 1}
           (isTerminal_restrictOverFunctorObjTop B) Z φ) :=
-    (SheafOfModules.uliftUnitHomEquiv.{u + 1, u, u, u + 1}
+    (Root.SheafOfModules.uliftUnitHomEquiv.{u + 1, u, u, u + 1}
       (isTerminal_restrictOverFunctorObjTop B) Z).bijective
   rw [← hcomp] at hleft
   exact (hright.of_comp_iff' _).1 hleft
@@ -286,7 +287,7 @@ theorem exists_crystallineCoproduct_cokernelCofork_restrictOver
     IsColimit.coconePointUniqueUpToIso
       (CohomologyRestriction.isColimitRestrictOverCrystallineCoproductCofan B
         (ULift.{u + 1} J) (𝟙 B))
-      (isColimit_cofan_ulift _
+      (CategoryTheory.Limits.isColimit_cofan_ulift _
         (isColimitCofanMkObjOfIsColimit (CohomologyRestriction.ambientUliftFunctor B) _ ι hP))
   let eP := eIso I₀ P₀ ι₀ hP₀
   let eQ := eIso K₀ Q₀ κ₀ hQ₀
@@ -309,7 +310,7 @@ theorem exists_crystallineCoproduct_cokernelCofork_restrictOver
   have hab' : (eQ.hom ≫ (CohomologyRestriction.ambientUliftFunctor B).map α₀ ≫ eP.inv) ≫
       eP.hom ≫ (CohomologyRestriction.ambientUliftFunctor B).map β₀ = 0 := by
     rw [← Category.assoc, ha', Category.assoc, hTαβ, comp_zero]
-  have hstep := isColimitCokernelCoforkOfIsoDomain hTαβ hTβ eQ eP ha' hab'
+  have hstep := CategoryTheory.Limits.isColimitCokernelCoforkOfIsoDomain hTαβ hTβ eQ eP ha' hab'
   have hab'' : (eQ.hom ≫ (CohomologyRestriction.ambientUliftFunctor B).map α₀ ≫ eP.inv) ≫
       (eP.hom ≫ (CohomologyRestriction.ambientUliftFunctor B).map β₀) ≫ eN.hom = 0 := by
     rw [← Category.assoc
@@ -332,8 +333,9 @@ theorem exists_crystallineCoproduct_cokernelCofork_restrictOver
     refine CohomologyRestriction.eq_of_moduleRestrictionSheafOver_map_eq_crystallineCoproduct
       B ?_
     rw [Functor.map_comp, ha, hb, hab'', Functor.map_zero]
-  exact ⟨I₀, K₀, a, b, hab, ⟨isColimitCokernelCoforkOfEq ha.symm hb.symm hstep'⟩⟩
+  exact ⟨I₀, K₀, a, b, hab, ⟨CategoryTheory.Limits.isColimitCokernelCoforkOfEq ha.symm hb.symm hstep'⟩⟩
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

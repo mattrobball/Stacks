@@ -46,6 +46,7 @@ bijective map by `CategoryTheory.ConcreteCategory.isIso_iff_bijective`.
 * [Stacks Project, Tag 01I9](https://stacks.math.columbia.edu/tag/01I9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -53,26 +54,27 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A pullback of associated sheaves is invertible only if the base change of the map is
 bijective.** This is the converse of `AlgebraicGeometry.isIso_pullback_map_tilde`, and holds for
 an arbitrary homomorphism of commutative rings. -/
 public theorem bijective_baseChange_of_isIso_pullback_map_tilde (R S : Type u) [CommRing R]
     [CommRing S] (f : R →+* S) (M N : ModuleCat.{u} R) (g : M ⟶ N)
-    (h : IsIso ((Scheme.Modules.pullback (Spec.map (CommRingCat.ofHom f))).map
-      ((tilde.functor (CommRingCat.of R)).map g))) :
+    (h : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f))).map
+      ((AlgebraicGeometry.tilde.functor (CommRingCat.of R)).map g))) :
     letI : Algebra R S := f.toAlgebra
     Function.Bijective (g.hom.baseChange S) := by
   let _ : Algebra R S := f.toAlgebra
   set η := pullbackTildeIso (CommRingCat.of R) (CommRingCat.of S) (CommRingCat.ofHom f)
-  have hcomp : IsIso (η.hom.app M ≫ (tilde.functor (CommRingCat.of S)).map
+  have hcomp : IsIso (η.hom.app M ≫ (AlgebraicGeometry.tilde.functor (CommRingCat.of S)).map
       ((ModuleCat.extendScalars (CommRingCat.ofHom f).hom).map g)) := by
     rw [← Functor.comp_map, ← η.hom.naturality g]
     exact IsIso.comp_isIso' h (η.app N).isIso_hom
-  have htilde : IsIso ((tilde.functor (CommRingCat.of S)).map
+  have htilde : IsIso ((AlgebraicGeometry.tilde.functor (CommRingCat.of S)).map
       ((ModuleCat.extendScalars (CommRingCat.ofHom f).hom).map g)) :=
     IsIso.of_isIso_comp_left (η.hom.app M) _
-  have hext := (tilde.fullyFaithfulFunctor (R := CommRingCat.of S)).isIso_of_isIso_map
+  have hext := (AlgebraicGeometry.tilde.fullyFaithfulFunctor (R := CommRingCat.of S)).isIso_of_isIso_map
     ((ModuleCat.extendScalars (CommRingCat.ofHom f).hom).map g)
   rwa [ConcreteCategory.isIso_iff_bijective] at hext
 
@@ -81,8 +83,8 @@ bijective**, with the base change written as a right tensor as in
 `AlgebraicGeometry.isIso_pullback_map_tilde`. -/
 public theorem bijective_rTensor_of_isIso_pullback_map_tilde (R S : Type u) [CommRing R]
     [CommRing S] (f : R →+* S) (M N : ModuleCat.{u} R) (g : M ⟶ N)
-    (h : IsIso ((Scheme.Modules.pullback (Spec.map (CommRingCat.ofHom f))).map
-      ((tilde.functor (CommRingCat.of R)).map g))) :
+    (h : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f))).map
+      ((AlgebraicGeometry.tilde.functor (CommRingCat.of R)).map g))) :
     letI : Algebra R S := f.toAlgebra
     Function.Bijective (g.hom.rTensor S) := by
   let _ : Algebra R S := f.toAlgebra
@@ -93,3 +95,4 @@ public theorem bijective_rTensor_of_isIso_pullback_map_tilde (R S : Type u) [Com
 end AlgebraicGeometry
 
 end
+end Stacks

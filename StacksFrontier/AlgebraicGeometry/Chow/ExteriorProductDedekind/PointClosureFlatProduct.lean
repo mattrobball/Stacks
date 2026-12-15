@@ -74,7 +74,7 @@ theorem map_comap_productProjection (I : X.IdealSheafData) :
 /-- The closed subscheme `I ×_S K` of `X ×_S Y`, presented as the fibre product of the closed
 subscheme of `I` with the projection `(X ×_S Y) ×_Y K ⟶ X`. -/
 def productSubschemeIso (I : X.IdealSheafData) :
-    (pullback (pullback.fst (pullback.snd f g) K.subschemeι ≫ pullback.fst f g)
+    (Limits.pullback (pullback.fst (pullback.snd f g) K.subschemeι ≫ pullback.fst f g)
         I.subschemeι : Scheme.{u}) ≅
       ((I.comap (pullback.fst (pullback.snd f g) K.subschemeι ≫ pullback.fst f g)).map
         (pullback.fst (pullback.snd f g) K.subschemeι)).subscheme :=
@@ -124,7 +124,7 @@ theorem exists_genericPoint_of_mem_genericPoints_product (I : X.IdealSheafData)
   have hq : AlgebraicGeometry.RelativeDimension
       (pullback.fst (pullback.snd f g) K.subschemeι ≫ pullback.fst f g) r :=
     AlgebraicGeometry.RelativeDimension.of_isPullback sq hK
-  have key : ∀ (J : (pullback f g : Scheme.{u}).IdealSheafData)
+  have key : ∀ (J : (Limits.pullback f g : Scheme.{u}).IdealSheafData)
       (hJ : (I.comap (pullback.fst (pullback.snd f g) K.subschemeι ≫ pullback.fst f g)).map
         (pullback.fst (pullback.snd f g) K.subschemeι) = J) (ξ : J.subscheme),
       ξ ∈ genericPoints J.subscheme →
@@ -134,7 +134,7 @@ theorem exists_genericPoint_of_mem_genericPoints_product (I : X.IdealSheafData)
           relativeDimension C.dimensionFunction f (I.subschemeι.base η) + r := by
     rintro J rfl ξ hξ
     have hξ' : (productSubschemeIso f g K I).inv.base ξ ∈ genericPoints _ :=
-      mem_genericPoints_of_generalizingMap
+      AlgebraicGeometry.mem_genericPoints_of_generalizingMap
         (productSubschemeIso f g K I).inv.isOpenEmbedding.generalizingMap hξ
     have hξξ : (productSubschemeIso f g K I).hom.base
         ((productSubschemeIso f g K I).inv.base ξ) = ξ := by
@@ -148,8 +148,8 @@ theorem exists_genericPoint_of_mem_genericPoints_product (I : X.IdealSheafData)
       rw [← Scheme.Hom.comp_apply, ← hsq]
       simp only [Scheme.Hom.comp_apply, hξξ]
     refine ⟨(pullback.snd _ I.subschemeι).base ((productSubschemeIso f g K I).inv.base ξ),
-      mem_genericPoints_of_generalizingMap (Flat.generalizingMap _) hξ', hpt, ?_⟩
-    let W : irreducibleComponents (pullback
+      AlgebraicGeometry.mem_genericPoints_of_generalizingMap (Flat.generalizingMap _) hξ', hpt, ?_⟩
+    let W : irreducibleComponents (Limits.pullback
         (pullback.fst (pullback.snd f g) K.subschemeι ≫ pullback.fst f g)
         I.subschemeι : Scheme.{u}) :=
       ⟨closure {(productSubschemeIso f g K I).inv.base ξ}, hξ'⟩
@@ -179,7 +179,7 @@ theorem integralComponentAt_subschemeι_of_mem_genericPoints {T : Scheme.{u}} (a
     (η : (integralComponentAt a).subscheme)
     (hη : η ∈ genericPoints (integralComponentAt a).subscheme) :
     (integralComponentAt a).subschemeι.base η = a := by
-  have _ : IsIntegral (integralComponentAt a).subscheme := isIntegral_integralComponentAt a
+  have _ : AlgebraicGeometry.IsIntegral (integralComponentAt a).subscheme := isIntegral_integralComponentAt a
   have hηg : η = genericPoint (integralComponentAt a).subscheme := by
     have hmem : η ∈ ({genericPoint (integralComponentAt a).subscheme} :
         Set (integralComponentAt a).subscheme) := by
@@ -196,7 +196,7 @@ the base, has a nonzero coefficient at `v` in delta-dimension `k`, then `v` lies
 theorem fst_eq_and_relativeDimension_of_closedSubschemeCycleCoeff_product_ne_zero (a : X)
     [Flat (K.subschemeι ≫ g)] (r : ℕ)
     (hK : AlgebraicGeometry.RelativeDimension (K.subschemeι ≫ g) r) (k : ℤ)
-    (v : (pullback f g : Scheme.{u}))
+    (v : (Limits.pullback f g : Scheme.{u}))
     (hv : closedSubschemeCycleCoeff C (pullback.fst f g ≫ f)
       ((integralComponentAt a).comap (pullback.fst f g) ⊔
         K.comap (pullback.snd f g)).subschemeι k v ≠ 0) :
@@ -218,7 +218,7 @@ the flat factor on the left. -/
 theorem snd_eq_and_relativeDimension_of_closedSubschemeCycleCoeff_product_ne_zero
     (K : X.IdealSheafData) (a : Y) [Flat (K.subschemeι ≫ f)] (r : ℕ)
     (hK : AlgebraicGeometry.RelativeDimension (K.subschemeι ≫ f) r) (k : ℤ)
-    (v : (pullback f g : Scheme.{u}))
+    (v : (Limits.pullback f g : Scheme.{u}))
     (hv : closedSubschemeCycleCoeff C (pullback.fst f g ≫ f)
       (K.comap (pullback.fst f g) ⊔
         (integralComponentAt a).comap (pullback.snd f g)).subschemeι k v ≠ 0) :
@@ -228,7 +228,7 @@ theorem snd_eq_and_relativeDimension_of_closedSubschemeCycleCoeff_product_ne_zer
     r hK k _ hv
   have hfst : (pullback.fst g f).base ((pullbackSymmetry f g).hom.base v) =
       (pullback.snd f g).base v :=
-    congrArg (fun φ : (pullback f g : Scheme.{u}) ⟶ Y ↦ φ.base v)
+    congrArg (fun φ : (Limits.pullback f g : Scheme.{u}) ⟶ Y ↦ φ.base v)
       (pullbackSymmetry_hom_comp_fst f g)
   rw [hfst] at H
   exact H
@@ -263,7 +263,7 @@ dimension. -/
 theorem closedSubschemeCycleCoeff_product_eq_zero_of_isClosed_right (a : X) (b : Y)
     (hb : DominatesBaseComponent C g b) (hbc : IsClosed ({g.base b} : Set C.S)) (k : ℤ)
     (hk : k ≠ relativeDimension C.dimensionFunction f a +
-      relativeDimension C.dimensionFunction g b) (v : (pullback f g : Scheme.{u})) :
+      relativeDimension C.dimensionFunction g b) (v : (Limits.pullback f g : Scheme.{u})) :
     closedSubschemeCycleCoeff C (pullback.fst f g ≫ f)
       ((integralComponentAt a).comap (pullback.fst f g) ⊔
         (integralComponentAt b).comap (pullback.snd f g)).subschemeι k v = 0 := by
@@ -279,7 +279,7 @@ with the dominating factor on the left. -/
 theorem closedSubschemeCycleCoeff_product_eq_zero_of_isClosed_left (b : X) (a : Y)
     (hb : DominatesBaseComponent C f b) (hbc : IsClosed ({f.base b} : Set C.S)) (k : ℤ)
     (hk : k ≠ relativeDimension C.dimensionFunction f b +
-      relativeDimension C.dimensionFunction g a) (v : (pullback f g : Scheme.{u})) :
+      relativeDimension C.dimensionFunction g a) (v : (Limits.pullback f g : Scheme.{u})) :
     closedSubschemeCycleCoeff C (pullback.fst f g ≫ f)
       ((integralComponentAt b).comap (pullback.fst f g) ⊔
         (integralComponentAt a).comap (pullback.snd f g)).subschemeι k v = 0 := by

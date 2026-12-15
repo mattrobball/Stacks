@@ -50,28 +50,30 @@ its invariance under base change is read off the invariance of the local dimensi
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Local quasi-finiteness in Mathlib's fibre-isolation sense is local on the source for the
 Zariski topology. -/
 private instance locallyQuasiFinite_isZariskiLocalAtSource :
-    IsZariskiLocalAtSource (@LocallyQuasiFinite.{u}) :=
-  HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.QuasiFinite)
+    AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyQuasiFinite.{u}) :=
+  AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.QuasiFinite)
 
 /-- A morphism locally of finite type is quasi-finite at a point exactly when it is locally
 quasi-finite on some open neighbourhood of that point. -/
-private theorem exists_mem_locallyQuasiFinite_comp_ι_iff {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (x : X) :
-    (∃ U : X.Opens, x ∈ U ∧ LocallyQuasiFinite (U.ι ≫ f)) ↔ quasiFiniteAt f x := by
+private theorem exists_mem_locallyQuasiFinite_comp_ι_iff {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
+    (∃ U : X.Opens, x ∈ U ∧ AlgebraicGeometry.LocallyQuasiFinite (U.ι ≫ f)) ↔ quasiFiniteAt f x := by
   refine ⟨fun ⟨U, hxU, hU⟩ => ⟨finiteTypeAt_of_locallyOfFiniteType f x, ?_⟩,
     fun hx => ⟨quasiFiniteLocus f, (mem_quasiFiniteLocus_iff f x).mpr hx, inferInstance⟩⟩
-  have _ : LocallyQuasiFinite (U.ι ≫ f) := hU
-  exact (Scheme.Hom.quasiFiniteAt_comp_iff_of_isOpenImmersion (f := U.ι) (g := f)
-    (x := (⟨x, hxU⟩ : U.toScheme))).mp (Scheme.Hom.quasiFiniteAt (U.ι ≫ f) ⟨x, hxU⟩)
+  have _ : AlgebraicGeometry.LocallyQuasiFinite (U.ι ≫ f) := hU
+  exact (AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_comp_iff_of_isOpenImmersion (f := U.ι) (g := f)
+    (x := (⟨x, hxU⟩ : U.toScheme))).mp (AlgebraicGeometry.Scheme.Hom.quasiFiniteAt (U.ι ≫ f) ⟨x, hxU⟩)
 
 /-- **Stacks Project, Tag 047W, case (2).**  In the groupoid situation with structure maps
 locally of finite type, the largest open of `U' ×_{g, U, t} R` on which `h` is locally
@@ -82,10 +84,10 @@ public theorem exists_open_with_preimage_maximal_quasiFiniteLocus
     ∃ W : D.U'.Opens,
       IsGreatest
         {V : D.fiberProduct.Opens |
-          LocallyOfFiniteType (V.ι ≫ D.h) ∧ LocallyQuasiFinite (V.ι ≫ D.h)}
+          AlgebraicGeometry.LocallyOfFiniteType (V.ι ≫ D.h) ∧ AlgebraicGeometry.LocallyQuasiFinite (V.ι ≫ D.h)}
         ((pullback.fst D.g D.groupoid.target.left) ⁻¹ᵁ W) := by
   obtain ⟨W, hW⟩ := exists_open_with_preimage_maximal_locus_of_pointwise
-    (@LocallyQuasiFinite.{u}) (@LocallyOfFiniteType.{u}) (@LocallyOfFiniteType.{u})
+    (@AlgebraicGeometry.LocallyQuasiFinite.{u}) (@AlgebraicGeometry.LocallyOfFiniteType.{u}) (@AlgebraicGeometry.LocallyOfFiniteType.{u})
     (fun {_ _} _ h => h)
     (fun _ _ f x => quasiFiniteAt f x)
     (fun _ _ f _ => by
@@ -94,26 +96,27 @@ public theorem exists_open_with_preimage_maximal_quasiFiniteLocus
       rw [h]
       exact (quasiFiniteLocus f).is_open')
     (fun _ _ f hf x => by
-      have : LocallyOfFiniteType f := hf
+      have : AlgebraicGeometry.LocallyOfFiniteType f := hf
       exact exists_mem_locallyQuasiFinite_comp_ι_iff f x)
     (fun {_ _ _ _ f f' p _} hf _ hp x' => by
-      have : LocallyOfFiniteType f := hf
-      have : LocallyOfFiniteType f' :=
+      have : AlgebraicGeometry.LocallyOfFiniteType f := hf
+      have : AlgebraicGeometry.LocallyOfFiniteType f' :=
         MorphismProperty.IsStableUnderBaseChange.of_isPullback hp hf
       rw [quasiFiniteAt_iff_fiberDimensionAt_eq_zero f' x',
         quasiFiniteAt_iff_fiberDimensionAt_eq_zero f (p x'),
         topologicalKrullDimAt_fiber_eq_of_isPullback hp x'])
     D.groupoid D.g inferInstance inferInstance inferInstance
   refine ⟨W, ?_⟩
-  have hft : LocallyOfFiniteType D.h := by
-    change LocallyOfFiniteType
+  have hft : AlgebraicGeometry.LocallyOfFiniteType D.h := by
+    change AlgebraicGeometry.LocallyOfFiniteType
       (pullback.snd D.g D.groupoid.target.left ≫ D.groupoid.source.left)
     infer_instance
   have hset : {V : D.fiberProduct.Opens |
-        LocallyOfFiniteType (V.ι ≫ D.h) ∧ LocallyQuasiFinite (V.ι ≫ D.h)} =
-      {V : D.fiberProduct.Opens | LocallyQuasiFinite (V.ι ≫ D.h)} :=
+        AlgebraicGeometry.LocallyOfFiniteType (V.ι ≫ D.h) ∧ AlgebraicGeometry.LocallyQuasiFinite (V.ι ≫ D.h)} =
+      {V : D.fiberProduct.Opens | AlgebraicGeometry.LocallyQuasiFinite (V.ι ≫ D.h)} :=
     Set.ext fun V => ⟨fun h => h.2, fun h => ⟨inferInstance, h⟩⟩
   rw [hset]
   exact hW
 
 end AlgebraicGeometry
+end Stacks

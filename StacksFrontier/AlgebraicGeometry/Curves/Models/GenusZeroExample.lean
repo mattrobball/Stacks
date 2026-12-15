@@ -71,61 +71,61 @@ theorem minimalModel_not_unique (hπ : Irreducible π) :
     -- (1) `X ⊆ ℙ²_R` is a regular proper model of `ℙ¹_K`
     IsClosedImmersion (PlaneCurveModel.embedding (conicEquation π)
       (isHomogeneous_conicEquation π)) ∧
-    IsRegular (conicScheme π) ∧ IsProper (conicToSpec π) ∧
-    IsModel (projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K)) (conicToSpec π)
+    AlgebraicGeometry.IsRegular (conicScheme π) ∧ IsProper (conicToSpec π) ∧
+    IsModel (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K)) (conicToSpec π)
       (conicGenericFibreIso (K := K) hπ) ∧
     -- (2) the special fibre is `C₁ + C₂`, two exceptional curves of the first kind
-    Set.range (pullback.fst (conicToSpec π) (residueSpecMap R)) =
+    Set.range (pullback.fst (conicToSpec π) (AlgebraicGeometry.residueSpecMap R)) =
       Set.range (firstLine (mem_maximalIdeal_of_irreducible hπ)) ∪
         Set.range (secondLine (mem_maximalIdeal_of_irreducible hπ)) ∧
-    (pullback.fst (conicToSpec π) (residueSpecMap R)).ker =
+    (pullback.fst (conicToSpec π) (AlgebraicGeometry.residueSpecMap R)).ker =
       (firstLine (mem_maximalIdeal_of_irreducible hπ)).ker *
         (secondLine (mem_maximalIdeal_of_irreducible hπ)).ker ∧
-    (firstLine (mem_maximalIdeal_of_irreducible hπ)).ker.IsExceptionalCurveOfFirstKind κ
-      (firstLineIso hπ) ∧
-    (secondLine (mem_maximalIdeal_of_irreducible hπ)).ker.IsExceptionalCurveOfFirstKind κ
-      (secondLineIso hπ) ∧
-    (conicScheme π).HasExceptionalCurveOfFirstKind ∧
+    (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (firstLine (mem_maximalIdeal_of_irreducible hπ)).ker κ
+      (firstLineIso hπ)) ∧
+    (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (secondLine (mem_maximalIdeal_of_irreducible hπ)).ker κ
+      (secondLineIso hπ)) ∧
+    (AlgebraicGeometry.Scheme.HasExceptionalCurveOfFirstKind (conicScheme π)) ∧
     -- (3) the projection from `(0 : 1 : 0)` contracts `C₂` and maps `C₁` onto the special fibre
-    IsModelHom (conicToSpec π) (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
+    IsModelHom (conicToSpec π) (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
       (conicGenericFibreIso (K := K) hπ) (twistedGenericFibreIso (K := K) hπ) (secondProjection π) ∧
-    (∃ q : Spec (.of κ) ⟶ projectiveSpaceOverRing 1 (.of R),
+    (∃ q : Spec (.of κ) ⟶ AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R),
       secondLine (mem_maximalIdeal_of_irreducible hπ) ≫ secondProjection π =
         projToSpecCoeff κ 1 ≫ q) ∧
     (∃ e : AlgebraicGeometry.Proj (lineGrading κ) ≅
-        pullback (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)) (residueSpecMap R),
+        Limits.pullback (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)) (AlgebraicGeometry.residueSpecMap R),
       firstLine (mem_maximalIdeal_of_irreducible hπ) ≫ secondProjection π =
         e.hom ≫ pullback.fst _ _) ∧
     -- the projection from `(0 : 0 : 1)` contracts `C₁` and maps `C₂` onto the special fibre
-    IsModelHom (conicToSpec π) (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
+    IsModelHom (conicToSpec π) (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
       (conicGenericFibreIso (K := K) hπ) (projectiveLineGenericFibreIso (K := K))
       (firstProjection π) ∧
-    (∃ q : Spec (.of κ) ⟶ projectiveSpaceOverRing 1 (.of R),
+    (∃ q : Spec (.of κ) ⟶ AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R),
       firstLine (mem_maximalIdeal_of_irreducible hπ) ≫ firstProjection π =
         projToSpecCoeff κ 1 ≫ q) ∧
     (∃ e : AlgebraicGeometry.Proj (lineGrading κ) ≅
-        pullback (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)) (residueSpecMap R),
+        Limits.pullback (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)) (AlgebraicGeometry.residueSpecMap R),
       secondLine (mem_maximalIdeal_of_irreducible hπ) ≫ firstProjection π =
         e.hom ≫ pullback.fst _ _) ∧
     -- (4) two minimal models of `ℙ¹_K`, not isomorphic as models
-    IsMinimalModel (projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K))
-      (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)) (projectiveLineGenericFibreIso (K := K)) ∧
-    IsMinimalModel (projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K))
-      (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)) (twistedGenericFibreIso (K := K) hπ) ∧
-    ¬ ∃ g : projectiveSpaceOverRing 1 (.of R) ⟶ projectiveSpaceOverRing 1 (.of R), IsIso g ∧
-      IsModelHom (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
-        (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
+    IsMinimalModel (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K))
+      (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)) (projectiveLineGenericFibreIso (K := K)) ∧
+    IsMinimalModel (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K))
+      (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)) (twistedGenericFibreIso (K := K) hπ) ∧
+    ¬ ∃ g : AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ⟶ AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R), IsIso g ∧
+      IsModelHom (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
+        (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
         (projectiveLineGenericFibreIso (K := K)) (twistedGenericFibreIso hπ) g := by
   have hπ' := mem_maximalIdeal_of_irreducible hπ
   have hiso : ∀ f : AlgebraicGeometry.Proj (lineGrading κ) ⟶
-      projectiveSpaceOverRing 1 (.of R),
+      AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R),
       f = (polynomialComparison κ 1).iso.inv ≫ specialFibreMap →
       ∃ e : AlgebraicGeometry.Proj (lineGrading κ) ≅
-        pullback (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)) (residueSpecMap R),
+        Limits.pullback (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)) (AlgebraicGeometry.residueSpecMap R),
         f = e.hom ≫ pullback.fst _ _ := by
     rintro f rfl
     exact ⟨(polynomialComparison κ 1).iso.symm ≪≫
-      (projectiveSpaceOverBaseChangeIso 1 (residueSpecMap R)).symm, by simp⟩
+      (AlgebraicGeometry.projectiveSpaceOverBaseChangeIso 1 (AlgebraicGeometry.residueSpecMap R)).symm, by simp⟩
   refine ⟨inferInstance, isRegular_conicScheme hπ, inferInstance, isModel_conic hπ,
     range_specialFibre_eq_union hπ, specialFiberIdeal_eq_mul K hπ,
     isExceptionalCurveOfFirstKind_firstLine hπ, isExceptionalCurveOfFirstKind_secondLine hπ,

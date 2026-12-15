@@ -57,30 +57,32 @@ into two disjoint open pieces by the scheme case of Stacks 080P.
 * [Stacks Project, Tag 0CYZ](https://stacks.math.columbia.edu/tag/0CYZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 /-! ### Closed subschemes cut out by ideal sheaves -/
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- A morphism factors through the closed subscheme cut out by `I` exactly when `I` lies in its
 kernel. -/
-theorem factors_mk_subschemeι_iff (I : X.IdealSheafData) {T : Scheme.{u}} (f : T ⟶ X) :
+theorem factors_mk_subschemeι_iff (I : X.IdealSheafData) {T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ X) :
     (Subobject.mk I.subschemeι).Factors f ↔ I ≤ f.ker := by
   constructor
   · intro h
     have hf : (Subobject.mk I.subschemeι).factorThru f h ≫
         (Subobject.mk I.subschemeι).arrow = f := Subobject.factorThru_arrow _ _ _
     have hk : (Subobject.mk I.subschemeι).arrow.ker = I := by
-      rw [← Subobject.underlyingIso_hom_comp_eq_mk, Hom.ker_comp_of_isIso, I.ker_subschemeι]
+      rw [← Subobject.underlyingIso_hom_comp_eq_mk, AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso, I.ker_subschemeι]
     calc I = (Subobject.mk I.subschemeι).arrow.ker := hk.symm
-      _ ≤ f.ker := hf ▸ Hom.le_ker_comp _ _
+      _ ≤ f.ker := hf ▸ AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
   · intro h
     have hI : I.subschemeι.ker ≤ f.ker := I.ker_subschemeι.le.trans h
     rw [← _root_.AlgebraicGeometry.IsClosedImmersion.lift_fac I.subschemeι f hI]
@@ -96,16 +98,17 @@ theorem eq_of_mk_subschemeι_eq {I J : X.IdealSheafData}
     exact Subobject.mk_factors_self _
 
 /-- A closed immersion and the closed subscheme cut out by its kernel are the same subobject. -/
-theorem mk_ker_subschemeι {Y : Scheme.{u}} (f : Y ⟶ X)
+theorem mk_ker_subschemeι {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     [_root_.AlgebraicGeometry.IsClosedImmersion f] :
     Subobject.mk f.ker.subschemeι = Subobject.mk f :=
   Subobject.mk_eq_mk_of_comm _ _ (asIso f.toImage).symm (by
     rw [Iso.symm_hom, asIso_inv, IsIso.inv_comp_eq]
-    exact (Scheme.Hom.toImage_imageι f).symm)
+    exact (AlgebraicGeometry.Scheme.Hom.toImage_imageι f).symm)
 
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -114,7 +117,7 @@ attribute [local instance] pointTopology
 /-- **The relative `Proj` of the Rees algebra of a sum `ℐ + 𝒥` of two sheaves of ideals with
 nilpotent product is partitioned by two open sets** containing the inverse images of any opens
 disjoint from the support of `ℐ`, resp. `𝒥`. -/
-theorem exists_open_partition_reesSituation_relativeProj {Y : Scheme.{u}}
+theorem exists_open_partition_reesSituation_relativeProj {Y : AlgebraicGeometry.Scheme.{u}}
     (K I J : Y.IdealSheafData) (hK : K = I ⊔ J) (hIJ : I * J ≤ Y.nilradical) (O₁ O₂ : Y.Opens)
     (h₁ : Disjoint (O₁ : Set Y) (I.support : Set Y))
     (h₂ : Disjoint (O₂ : Set Y) (J.support : Set Y)) :
@@ -142,10 +145,10 @@ theorem exists_open_partition_reesSituation_relativeProj {Y : Scheme.{u}}
     fun x hx => hU₁ ?_, fun x hx => hU₂ ?_⟩
   · exact hd.le_bot (⟨hx₁, hx₂⟩ : ψ.hom x ∈ U₁ ⊓ U₂)
   · exact hc.ge trivial
-  · rwa [Scheme.Hom.mem_preimage, hpt]
-  · rwa [Scheme.Hom.mem_preimage, hpt]
+  · rwa [AlgebraicGeometry.Scheme.Hom.mem_preimage, hpt]
+  · rwa [AlgebraicGeometry.Scheme.Hom.mem_preimage, hpt]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Closed subspaces read on a scheme chart -/
 
@@ -181,7 +184,7 @@ theorem subschemePoints_mk_ker_rep_snd {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
     range_yoneda_snd_eq_preimage]
 
 /-- The arrow of the subobject cut out by an ideal sheaf is an immersion. -/
-private theorem isImmersion_arrow_mk_subschemeι {Y : Scheme.{u}} (K : Y.IdealSheafData) :
+private theorem isImmersion_arrow_mk_subschemeι {Y : AlgebraicGeometry.Scheme.{u}} (K : Y.IdealSheafData) :
     AlgebraicGeometry.IsImmersion (Subobject.mk K.subschemeι).arrow := by
   rw [← Subobject.underlyingIso_hom_comp_eq_mk]
   infer_instance
@@ -217,8 +220,8 @@ theorem mem_support_ker_rep_snd_iff {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} 
       ((BigFppfOver.toScheme B S hS).map (hZ.rep.snd b)) := hZ.property_snd b
   have hsupp : (((BigFppfOver.toScheme B S hS).map (hZ.rep.snd b)).ker.support : Set _) =
       Set.range ((BigFppfOver.toScheme B S hS).map (hZ.rep.snd b)) := by
-    rw [Scheme.Hom.support_ker]
-    exact (Scheme.Hom.isClosedEmbedding _).isClosed_range.closure_eq
+    rw [AlgebraicGeometry.Scheme.Hom.support_ker]
+    exact (AlgebraicGeometry.Scheme.Hom.isClosedEmbedding _).isClosed_range.closure_eq
   have hsq := hZ.rep.isPullback b
   rw [← SetLike.mem_coe, hsupp]
   constructor
@@ -242,7 +245,7 @@ theorem subspacePointSet_inf {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (Z₁ Z
   refine Set.Subset.antisymm (fun x hx => ⟨range_pointsMap_ι_le B S hS inf_le_left hx,
     range_pointsMap_ι_le B S hS inf_le_right hx⟩) ?_
   rintro x ⟨⟨p₁, rfl⟩, ⟨p₂, hp₂⟩⟩
-  have hsq := Subfunctor.isPullback_inf Z₁ Z₂
+  have hsq := CategoryTheory.Subfunctor.isPullback_inf Z₁ Z₂
   obtain ⟨w, -, hw₁⟩ := exists_points_of_isPullback B S hS hsq p₂ p₁ hp₂
   refine ⟨w, ?_⟩
   rw [← Subfunctor.homOfLe_ι (inf_le_left : Z₁ ⊓ Z₂ ≤ Z₁), pointsMap_comp_apply, hw₁]
@@ -255,7 +258,7 @@ theorem isFinitePresentation_homOfLe_inf_left {X : (BigFppfOver B S hS)ᵒᵖ �
     (h₂ : IsClosedSubspace B S hS Z₂) (h : IsClosedSubspace B S hS (Z₁ ⊓ Z₂))
     (hf₂ : IsFinitePresentation B S hS Z₂.ι) :
     IsFinitePresentation B S hS (Subfunctor.homOfLe (inf_le_left : Z₁ ⊓ Z₂ ≤ Z₁)) :=
-  isFinitePresentation_of_isPullback B S hS h.1 h₂.1 h₁.1 hX (Subfunctor.isPullback_inf Z₁ Z₂)
+  isFinitePresentation_of_isPullback B S hS h.1 h₂.1 h₁.1 hX (CategoryTheory.Subfunctor.isPullback_inf Z₁ Z₂)
     hf₂
 
 /-- **The intersection of two finitely presented closed subspaces is finitely presented.** -/
@@ -302,7 +305,7 @@ theorem exists_open_partition_of_isPullback {X X' W : AlgebraicSpaces B S hS}
   have hfpV : IsFinitePresentation B S hS ZV.val.ι :=
     isFinitePresentation_of_isPullback B S hS ZV.property.1 Z.property.1 (schemeSpace
         V).property X.property
-      (Subfunctor.isPullback_preimage a.hom Z.val) hfp
+      (CategoryTheory.Subfunctor.isPullback_preimage a.hom Z.val) hfp
   have hcU := contains_reesChartSituation_centreIdeal ZV hfpV (selfPresentation B S hS V)
   have hcR := contains_reesRelationSituation_centreIdeal ZV hfpV (selfPresentation B S hS V)
   have hcRR := contains_reesDoubleSituation_centreIdeal ZV hfpV (selfPresentation B S hS V)
@@ -341,9 +344,9 @@ theorem exists_open_partition_of_isPullback {X X' W : AlgebraicSpaces B S hS}
     rintro _ ⟨v, hv, rfl⟩ hs
     exact Set.disjoint_left.1 hPZ hv ((hsupp Zi v).1 hs)
   have hIJ : K₁ * K₂ ≤ ((BigFppfOver.toScheme B S hS).obj V).nilradical := by
-    rw [← Scheme.IdealSheafData.vanishingIdeal_top,
-      ← Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal,
-      Scheme.IdealSheafData.support_mul]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_top,
+      ← AlgebraicGeometry.Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal,
+      AlgebraicGeometry.Scheme.IdealSheafData.support_mul]
     intro y _
     obtain ⟨v, rfl⟩ := (bijective_pointsToScheme B S hS V).2 y
     have hv : pointsMap B S hS (schemeSpace V).obj a.hom v ∈
@@ -425,7 +428,7 @@ theorem isOpen_closure_subspacePointSet_preimage_of_isBlowupAlong_inf
   have hr : IsEtale B S hS (pullback.snd a b).hom :=
     isEtale_of_isPullback B S hS _ _ a b sq ha
   have hrS : IsSurjective B S hS (pullback.snd a b).hom := isSurjective_of_isPullback B S hS sq haS
-  have hro := isOpenMap_pointsMap_of_isEtale B S hS (pullback.snd a b).hom (pullback a b).property
+  have hro := isOpenMap_pointsMap_of_isEtale B S hS (pullback.snd a b).hom (Limits.pullback a b).property
     X'.property hr
   have hrc := continuous_pointsMap B S hS (pullback.snd a b).hom
   have hw : (pullback.snd a b).hom ≫ b.hom = (pullback.fst a b).hom ≫ a.hom :=
@@ -488,7 +491,7 @@ theorem isQuasiCompactSpace_openComplement_of_isFinitePresentation
   obtain ⟨T, f, hTc, hfs, hfe⟩ := hXqc
   have := hTc
   have hfe' := (isEtale_iff_presheaf_of_yoneda B S hS f).1 hfe
-  have hKft : ((BigFppfOver.toScheme B S hS).map (hZ.2.rep.snd f)).ker.IsFiniteType := fun A =>
+  have hKft : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType ((BigFppfOver.toScheme B S hS).map (hZ.2.rep.snd f)).ker) := fun A =>
     fg_ideal_ker_rep_snd_of_isFinitePresentation B S hS (Z := ⟨Z.toFunctor, hZ.1⟩)
       (X := ⟨X, hX⟩) (ObjectProperty.homMk Z.ι) hZ.2 hfp hfe' A
   have hcpt := isCompact_of_isFiniteType_of_support_eq_compl
@@ -616,3 +619,4 @@ theorem exists_isAdmissibleBlowup_disjoint_openSubspace_decomposition_of_closedS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -30,9 +30,10 @@ These are ingredients of `Deformation.Artin.isSmooth_mapPredeformationCategory_o
 (Stacks 07XG).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -397,3 +398,4 @@ theorem isVersalAt_lift_of_base_eq
 end Deformation.Artin
 
 end
+end Stacks

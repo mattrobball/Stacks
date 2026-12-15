@@ -79,15 +79,17 @@ of all algebraic spaces over `B`.
 * [Stacks Project, Tag 0GFP](https://stacks.math.columbia.edu/tag/0GFP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (site : BigFppfSite.{u}) (S : Scheme.{u}) (hS : site.Contains S)
+variable (site : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : site.Contains S)
 
 /-! ### Algebraic spaces separated over a base -/
 
@@ -332,7 +334,7 @@ private theorem pullback_hom_agree {C : Type*} [Category C] {E X U V Z T : C}
 separated over the terminal object, hence separated. -/
 private theorem isSeparated_map_from_separated_scheme
     {X : AlgebraicSpaces site S hS} (U : BigFppfOver site S hS)
-    (hU : Scheme.IsSeparated ((BigFppfOver.toScheme site S hS).obj U))
+    (hU : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme site S hS).obj U))
     (f : yoneda.obj U ⟶ X.obj) :
     IsSeparated site S hS f := by
   let Tsch : BigFppfOver site S hS := Over.mk (𝟙 (site.obj hS))
@@ -371,19 +373,19 @@ private theorem exists_separated_etale_cover {B : AlgebraicSpaces site S hS} (Z 
       IsEtale site S hS f.left.hom ∧ IsSurjective site S hS f.left.hom := by
   obtain ⟨U, f, J, Y, e, hs, he, ha, -⟩ :=
     exists_etale_surjective_coproduct_affine_cover site S hS Z.left.obj Z.left.property
-  have _ (j : J) : IsAffine (Y j) := ha j
-  let k := e.inv ≫ (Sigma.mapIso (fun j => Scheme.isoSpec (Y j))).hom ≫
-    sigmaSpec (fun j => Scheme.Γ.obj (Opposite.op (Y j)))
-  have hU : Scheme.IsSeparated ((BigFppfOver.toScheme site S hS).obj U) := by
+  have _ (j : J) : AlgebraicGeometry.IsAffine (Y j) := ha j
+  let k := e.inv ≫ (Sigma.mapIso (fun j => AlgebraicGeometry.Scheme.isoSpec (Y j))).hom ≫
+    AlgebraicGeometry.sigmaSpec (fun j => AlgebraicGeometry.Scheme.Γ.obj (Opposite.op (Y j)))
+  have hU : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme site S hS).obj U) := by
     have hk : _root_.AlgebraicGeometry.IsSeparated k := by
       have hsig : _root_.AlgebraicGeometry.IsSeparated
-          (sigmaSpec (fun j => Scheme.Γ.obj (Opposite.op (Y j)))) := inferInstance
+          (AlgebraicGeometry.sigmaSpec (fun j => AlgebraicGeometry.Scheme.Γ.obj (Opposite.op (Y j)))) := inferInstance
       exact MorphismProperty.comp_mem
         (@_root_.AlgebraicGeometry.IsSeparated)
-        (e.inv ≫ (Sigma.mapIso (fun j => Scheme.isoSpec (Y j))).hom)
-        (sigmaSpec (fun j => Scheme.Γ.obj (Opposite.op (Y j))))
+        (e.inv ≫ (Sigma.mapIso (fun j => AlgebraicGeometry.Scheme.isoSpec (Y j))).hom)
+        (AlgebraicGeometry.sigmaSpec (fun j => AlgebraicGeometry.Scheme.Γ.obj (Opposite.op (Y j))))
         (MorphismProperty.comp_mem (@_root_.AlgebraicGeometry.IsSeparated) e.inv
-          (Sigma.mapIso (fun j => Scheme.isoSpec (Y j))).hom inferInstance inferInstance)
+          (Sigma.mapIso (fun j => AlgebraicGeometry.Scheme.isoSpec (Y j))).hom inferInstance inferInstance)
         hsig
     constructor
     rw [← terminal.comp_from k]
@@ -395,8 +397,8 @@ private theorem exists_separated_etale_cover {B : AlgebraicSpaces site S hS} (Z 
       isSeparated_map_from_separated_scheme U hU (f ≫ Z.hom.hom)⟩
   refine ⟨W', Over.homMk f' rfl, ?_, ?_⟩
   · intro V φ hφ
-    let P := MorphismProperty.inverseImage (@Etale.{u}) (BigFppfOver.toScheme site S hS)
-    have _ : MorphismProperty.IsStableUnderComposition (@Etale.{u}) :=
+    let P := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) (BigFppfOver.toScheme site S hS)
+    have _ : MorphismProperty.IsStableUnderComposition (@AlgebraicGeometry.Etale.{u}) :=
       MorphismProperty.IsMultiplicative.toIsStableUnderComposition
     have _ : P.IsStableUnderComposition :=
       MorphismProperty.IsStableUnderComposition.inverseImage _
@@ -591,3 +593,4 @@ theorem isColimit_of_separated_etale_descent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -91,19 +91,21 @@ hypothesis, to be supplied by the construction producing the covering.
 * [Stacks Project, Tag 03KC](https://stacks.math.columbia.edu/tag/03KC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Tag 01JJ under a uniform size bound -/
 
 section Gluing
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Tag 01JJ for the big fppf site of `S` under a uniform size bound.** A sheaf `F` for the fppf
 topology of the big fppf category over `S` which admits a Zariski covering by representable open
@@ -128,7 +130,7 @@ theorem isRepresentable_of_zariskiCover_of_size_le
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     {I : Type u} (hI : #I < B.cutoff) {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
     (X : I → BigFppfOver B S hS)
-    (hX : ∀ i, ((BigFppfOver.toScheme B S hS).obj (X i)).size ≤ μ)
+    (hX : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (X i))) ≤ μ)
     (f : ∀ i, yoneda.obj (X i) ⟶ F)
     (hf : ∀ i, Space.IsOpenImmersion B S hS (f i))
     (hsurj : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (Sigma.desc f)) :
@@ -139,7 +141,7 @@ end Gluing
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The second projection of the fibre product of a morphism of presheaves with a representable
 one is relatively representable as soon as that fibre product is representable.
@@ -165,7 +167,7 @@ theorem relativelyRepresentable_pullback_snd
 
 /-- A property of schemes which holds for `q` holds for `yoneda.map q` as a morphism of presheaves
 on the big fppf site. -/
-private theorem presheaf_inverseImage_yoneda_map_of {P : MorphismProperty Scheme.{u}}
+private theorem presheaf_inverseImage_yoneda_map_of {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     [P.IsStableUnderBaseChange]
     {a c : BigFppfOver B S hS} (q : c ⟶ a) (hq : P ((BigFppfOver.toScheme B S hS).map q)) :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map q) :=
@@ -179,7 +181,7 @@ private theorem relativelyRepresentable_pullback_snd_of_zariskiCover
     (hY : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y)
     {ι : Type u} {μ : Cardinal.{u}} (hι : #ι < B.cutoff) (hμ : μ < B.cutoff)
     (W : ι → BigFppfOver B S hS) (k : ∀ i, yoneda.obj (W i) ⟶ pullback f h)
-    (hW : ∀ i, ((BigFppfOver.toScheme B S hS).obj (W i)).size ≤ μ)
+    (hW : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W i))) ≤ μ)
     (hk : ∀ i, IsOpenImmersion B S hS (k i))
     (hksurj : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (Sigma.desc k)) :
     yoneda.relativelyRepresentable (pullback.snd f h) :=
@@ -203,8 +205,8 @@ side: neither hypothesis implies the other, and this is the one a covering index
 opens of a chart can meet. The nonemptiness hypothesis of the cofinality form is dropped, since
 the glueing does not need it. -/
 theorem isEffectiveDescentAlongCoveringSieve_of_zariskiCover_of_size_le
-    {P : MorphismProperty Scheme.{u}} [IsZariskiLocalAtTarget P]
-    [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsZariskiLocalAtTarget P]
+    [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
     (H : ∀ ⦃X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y),
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
@@ -215,7 +217,7 @@ theorem isEffectiveDescentAlongCoveringSieve_of_zariskiCover_of_size_le
             (pullback.snd f (yoneda.map q ≫ h))) →
         ∃ (ι : Type u) (μ : Cardinal.{u}), #ι < B.cutoff ∧ μ < B.cutoff ∧
           ∃ (W : ι → BigFppfOver B S hS) (k : ∀ i, yoneda.obj (W i) ⟶ pullback f h),
-            (∀ i, ((BigFppfOver.toScheme B S hS).obj (W i)).size ≤ μ) ∧
+            (∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W i))) ≤ μ) ∧
             (∀ i, IsOpenImmersion B S hS (k i)) ∧
               Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (Sigma.desc k)) :
     IsEffectiveDescentAlongCoveringSieve B S hS P := by
@@ -240,8 +242,8 @@ here, because a covering sieve supplies no single surjective morphism to play th
 surjective étale chart plays in
 `Space.isEffectiveDescentAlongSurjectiveEtale_of_zariskiCover_of_mk_lt_cutoff`. -/
 theorem isEffectiveDescentAlongCoveringSieve_of_zariskiCover_of_isCovering_of_size_le
-    {P : MorphismProperty Scheme.{u}} [IsZariskiLocalAtTarget P]
-    [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsZariskiLocalAtTarget P]
+    [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
     (H : ∀ ⦃X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y),
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
@@ -251,7 +253,7 @@ theorem isEffectiveDescentAlongCoveringSieve_of_zariskiCover_of_isCovering_of_si
           (pullback.snd f (yoneda.map (E.f i) ≫ h))) →
         ∃ (ι : Type u) (μ : Cardinal.{u}), #ι < B.cutoff ∧ μ < B.cutoff ∧
           ∃ (W : ι → BigFppfOver B S hS) (k : ∀ i, yoneda.obj (W i) ⟶ pullback f h),
-            (∀ i, ((BigFppfOver.toScheme B S hS).obj (W i)).size ≤ μ) ∧
+            (∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W i))) ≤ μ) ∧
             (∀ i, IsOpenImmersion B S hS (k i)) ∧
               Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (Sigma.desc k)) :
     IsEffectiveDescentAlongCoveringSieve B S hS P := by
@@ -275,20 +277,20 @@ and it is what a consumer should use. This intermediate form is kept because it 
 covering-sieve statements above share, and because it asks nothing of the datum beyond what the
 predicate already carries. -/
 theorem isEffectiveDescentAlongSurjectiveEtale_of_zariskiCover_of_size_le
-    {P : MorphismProperty Scheme.{u}}
-    [P.RespectsIso] [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [P.RespectsIso] [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
     (H : ∀ ⦃X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y),
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
       ∀ ⦃a c : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (q : c ⟶ a),
-        Surjective ((BigFppfOver.toScheme B S hS).map q) →
-        Etale ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) →
         ∀ ⦃A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (m : A ⟶ X) (r : A ⟶ yoneda.obj c),
           IsPullback m r f (yoneda.map q ≫ h) →
           (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf r →
           ∃ (ι : Type u) (μ : Cardinal.{u}), #ι < B.cutoff ∧ μ < B.cutoff ∧
             ∃ (W : ι → BigFppfOver B S hS) (k : ∀ i, yoneda.obj (W i) ⟶ pullback f h),
-              (∀ i, ((BigFppfOver.toScheme B S hS).obj (W i)).size ≤ μ) ∧
+              (∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W i))) ≤ μ) ∧
               (∀ i, IsOpenImmersion B S hS (k i)) ∧
                 Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (Sigma.desc k)) :
     IsEffectiveDescentAlongSurjectiveEtale B S hS P := by
@@ -324,16 +326,16 @@ which is the point, since its representability is what the glueing step is for. 
 theorem exists_size_bound_of_descentDatum
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     {a c : BigFppfOver B S hS} (h : yoneda.obj a ⟶ Y) (q : c ⟶ a)
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S hS).map q))
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q))
     {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (m : A ⟶ X) (r : A ⟶ yoneda.obj c)
     (sq : IsPullback m r f (yoneda.map q ≫ h))
     (hr : yoneda.relativelyRepresentable r) :
     ∃ μ : Cardinal.{u}, μ < B.cutoff ∧ ∀ (V : BigFppfOver B S hS)
       (k : yoneda.obj V ⟶ pullback f h), IsOpenImmersion B S hS k →
-        ((BigFppfOver.toScheme B S hS).obj V).size ≤ μ := by
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ μ := by
   have _ : A.IsRepresentable :=
-    Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable r hr
+    CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable r hr
   -- the morphism from the datum's total space to the descended sheaf, and its Cartesian square
   have sq₂ := sq.of_right' (IsPullback.of_hasPullback f h)
   have sq₃ : IsPullback
@@ -343,13 +345,13 @@ theorem exists_size_bound_of_descentDatum
     sq₂.of_iso' A.reprW (Iso.refl _) (Iso.refl _) (Iso.refl _) (by simp) (by simp) (by simp)
       (by simp)
   have _ := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   have _ := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   refine ⟨max (2 ^ #((BigFppfOver.toScheme B S hS).obj A.reprX : Type u))
-      (2 ^ ((BigFppfOver.toScheme B S hS).obj A.reprX).size),
+      (2 ^ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj A.reprX))),
     Scheme.max_two_pow_mk_two_pow_size_lt_of_isStrongPrelimit B.cutoff_isStrongPrelimit
       A.reprX.left.property, fun V k hk => ?_⟩
   exact size_le_of_isOpenImmersion_of_atlas B S hS
@@ -375,14 +377,14 @@ of the chart and so has index cardinality at most the chart's size, below the cu
 which is what makes the statement usable: `AlgebraicGeometry.BigFppfSite.cutoff_isStrongPrelimit`
 is all that is known of the cutoff. -/
 theorem isEffectiveDescentAlongSurjectiveEtale_of_zariskiCover_of_mk_lt_cutoff
-    {P : MorphismProperty Scheme.{u}}
-    [P.RespectsIso] [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [P.RespectsIso] [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
     (H : ∀ ⦃X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y),
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
       ∀ ⦃a c : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (q : c ⟶ a),
-        Surjective ((BigFppfOver.toScheme B S hS).map q) →
-        Etale ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) →
         ∀ ⦃A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (m : A ⟶ X) (r : A ⟶ yoneda.obj c),
           IsPullback m r f (yoneda.map q ≫ h) →
           (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf r →
@@ -402,3 +404,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

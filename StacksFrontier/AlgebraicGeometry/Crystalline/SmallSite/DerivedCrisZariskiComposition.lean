@@ -71,6 +71,7 @@ propagation is `...SmallSite.annihilation07Q9_chainComp`.
 Tags covered: none.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -83,7 +84,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe w w' u
 
@@ -113,7 +114,7 @@ after the derived-functor unit. -/
 theorem rightDerivedFunctorPlusIsoOfCompIso_eq (F : C ⥤ D) (G : D ⥤ E) (H : C ⥤ E)
     [F.Additive] [G.Additive] [H.Additive] (e : F ⋙ G ≅ H) :
     Stacks.EtaleCohomology.rightDerivedFunctorPlusIsoOfCompIso F G H e =
-      Functor.rightDerivedFunctorPlusNatIso e := by
+      CategoryTheory.Functor.rightDerivedFunctorPlusNatIso e := by
   refine Iso.ext (Functor.rightDerived_ext (F ⋙ G).rightDerivedFunctorPlus
     (F ⋙ G).rightDerivedFunctorPlusUnith (HomotopyCategory.Plus.quasiIso C) _ _ _
     (NatTrans.ext (funext fun K ↦ ?_)))
@@ -130,15 +131,15 @@ theorem rightDerivedFunctorPlusIsoOfCompIso_eq (F : C ⥤ D) (G : D ⥤ E) (H : 
         (Stacks.EtaleCohomology.mapHomotopyCategoryPlusIsoOfCompIso F G H e)
         DerivedCategory.Plus.Qh).hom K
   have h2 : (Stacks.EtaleCohomology.mapHomotopyCategoryPlusIsoOfCompIso F G H e).hom.app K =
-      (Functor.mapHomotopyCategoryPlusNatIso e).hom.app K :=
+      (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso e).hom.app K :=
     (CategoryTheory.eq_whisker
-        (Functor.mapHomotopyCategoryPlusCompIso_refl_inv_app F G K)
-        ((Functor.mapHomotopyCategoryPlusNatIso e).hom.app K)).trans
+        (CategoryTheory.Functor.mapHomotopyCategoryPlusCompIso_refl_inv_app F G K)
+        ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso e).hom.app K)).trans
       (Category.id_comp _)
   exact (h1.trans (CategoryTheory.eq_whisker
         (congrArg DerivedCategory.Plus.Qh.map h2)
         (H.rightDerivedFunctorPlusUnith.app K))).trans
-    (Functor.rightDerivedFunctorPlusNatIso_hom_fac_app e K).symm
+    (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso_hom_fac_app e K).symm
 
 omit [Abelian E] [HasDerivedCategory E] in
 /-- A commuting triangle solved for the inverse of its invertible edge. -/
@@ -178,15 +179,15 @@ omit [haveI := instHasSheafifyOpensAddCommGrpCat S₂;
 from. -/
 theorem derivedCrisDirectImageCompIso_eq :
     derivedCrisDirectImageCompIso h₁ h₂ =
-      Functor.rightDerivedFunctorPlusNatIso (crisDirectImageComp h₁ h₂) ≪≫
-        Functor.rightDerivedFunctorPlusCompIso (crisDirectImage S₂ S₁ f₁S f₁X h₁)
+      CategoryTheory.Functor.rightDerivedFunctorPlusNatIso (crisDirectImageComp h₁ h₂) ≪≫
+        CategoryTheory.Functor.rightDerivedFunctorPlusCompIso (crisDirectImage S₂ S₁ f₁S f₁X h₁)
           (crisDirectImage S₁ S₀ f₂S f₂X h₂) := by
   change (Stacks.EtaleCohomology.rightDerivedFunctorPlusIsoOfCompIso
         (crisDirectImage S₂ S₁ f₁S f₁X h₁) (crisDirectImage S₁ S₀ f₂S f₂X h₂)
         (crisDirectImage S₂ S₀ (f₁S ≫ f₂S) (f₁X ≫ f₂X) (comp_closedFiber_compat h₁ h₂))
         (crisDirectImageComp h₁ h₂).symm).symm ≪≫ _ = _
   rw [rightDerivedFunctorPlusIsoOfCompIso_eq,
-    Functor.rightDerivedFunctorPlusNatIso_symm, Iso.symm_symm_eq]
+    CategoryTheory.Functor.rightDerivedFunctorPlusNatIso_symm, Iso.symm_symm_eq]
 
 omit [HasDerivedCategory.{w} (Sheaf (smallTopology S₂) AddCommGrpCat.{u + 1})]
   [HasDerivedCategory.{w} (Sheaf (smallTopology S₁) AddCommGrpCat.{u + 1})]
@@ -199,9 +200,9 @@ theorem derivedZariskiPushforwardComp_eq :
     haveI := instHasSheafifyOpensAddCommGrpCat S₀
     haveI := instHasSheafifyOpensAddCommGrpCat S₂
     derivedZariskiPushforwardComp (f₁X := f₁X) (f₂X := f₂X) =
-      (Functor.rightDerivedFunctorPlusNatIso
+      (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso
           (zariskiPushforwardComp (f₁X := f₁X) (f₂X := f₂X))).symm ≪≫
-        Functor.rightDerivedFunctorPlusCompIso (zariskiPushforward S₂ S₁ f₁X)
+        CategoryTheory.Functor.rightDerivedFunctorPlusCompIso (zariskiPushforward S₂ S₁ f₁X)
           (zariskiPushforward S₁ S₀ f₂X) := by
   change (Stacks.EtaleCohomology.rightDerivedFunctorPlusIsoOfCompIso
         (zariskiPushforward S₂ S₁ f₁X) (zariskiPushforward S₁ S₀ f₂X)
@@ -293,7 +294,7 @@ theorem derivedCrisUnit_comp_eq (F : Sheaf (smallTopology S₀) AddCommGrpCat.{u
     (crisDirectImageComp h₁ h₂)
     (crisPullback S₂ S₀ (f₁S ≫ f₂S) (f₁X ≫ f₂X) (comp_closedFiber_compat h₁ h₂) F)
   have hcompC := (Iso.eq_comp_inv
-    ((Functor.rightDerivedFunctorPlusCompIso (crisDirectImage S₂ S₁ f₁S f₁X h₁)
+    ((CategoryTheory.Functor.rightDerivedFunctorPlusCompIso (crisDirectImage S₂ S₁ f₁S f₁X h₁)
       (crisDirectImage S₁ S₀ f₂S f₂X h₂)).app
         ((DerivedCategory.Plus.singleFunctor
           (Sheaf (smallTopology S₂) AddCommGrpCat.{u + 1}) 0).obj
@@ -301,7 +302,7 @@ theorem derivedCrisUnit_comp_eq (F : Sheaf (smallTopology S₀) AddCommGrpCat.{u
     (Stacks.Cohomology.singleRightDerivedUnit_comp_app (crisDirectImage S₂ S₁ f₁S f₁X h₁)
       (crisDirectImage S₁ S₀ f₂S f₂X h₂)
       (crisPullback S₂ S₁ f₁S f₁X h₁ (crisPullback S₁ S₀ f₂S f₂X h₂ F)))
-  have hcompnat := (Functor.rightDerivedFunctorPlusCompIso (crisDirectImage S₂ S₁ f₁S f₁X h₁)
+  have hcompnat := (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso (crisDirectImage S₂ S₁ f₁S f₁X h₁)
     (crisDirectImage S₁ S₀ f₂S f₂X h₂)).inv.naturality
       ((DerivedCategory.Plus.singleFunctor
         (Sheaf (smallTopology S₂) AddCommGrpCat.{u + 1}) 0).map
@@ -451,3 +452,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

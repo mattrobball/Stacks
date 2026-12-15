@@ -70,7 +70,8 @@ restriction. The target category of the functor is literally the category of Sta
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -135,14 +136,15 @@ end Algebra
 /-! ### Lifting morphisms from affine schemes supported on `V(I)` -/
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A R : Type u} [CommRing A] [CommRing R] (φ : A →+* R) (I : Ideal A)
 
 /-- A morphism from an affine scheme `X` to `Spec T` is induced by a ring map `T →+* Γ(X, ⊤)`. -/
-private theorem exists_spec_map_eq_isoSpec_inv_comp {T : Type u} [CommRing T] {X : Scheme.{u}}
-    [IsAffine X] (w : X ⟶ Spec (.of T)) :
-    ∃ τ : T →+* Γ(X, ⊤), Spec.map (CommRingCat.ofHom τ) = X.isoSpec.inv ≫ w :=
-  ⟨(Spec.preimage (X.isoSpec.inv ≫ w)).hom, Spec.map_preimage _⟩
+private theorem exists_spec_map_eq_isoSpec_inv_comp {T : Type u} [CommRing T] {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] (w : X ⟶ AlgebraicGeometry.Spec (.of T)) :
+    ∃ τ : T →+* Γ(X, ⊤), AlgebraicGeometry.Spec.map (CommRingCat.ofHom τ) = X.isoSpec.inv ≫ w :=
+  ⟨(AlgebraicGeometry.Spec.preimage (X.isoSpec.inv ≫ w)).hom, AlgebraicGeometry.Spec.map_preimage _⟩
 
 /-- Let `φ : A →+* R` induce bijections `A ⧸ I ^ n ≅ R ⧸ (I R) ^ n` for all `n`, with `I`
 finitely generated. A morphism from an affine scheme `X` to `Spec A` whose image lies in `V(I)`
@@ -150,14 +152,14 @@ lifts uniquely along `Spec R ⟶ Spec A`. -/
 theorem existsUnique_lift_spec_of_bijective_quotientMap (hI : I.FG)
     (hbij : ∀ n, Function.Bijective
       (Ideal.quotientMap ((I.map φ) ^ n) φ (pow_le_comap_map_pow φ I n)))
-    {X : Scheme.{u}} [IsAffine X] (y : X ⟶ Spec (.of A))
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] (y : X ⟶ AlgebraicGeometry.Spec (.of A))
     (hy : ∀ x, y x ∈ PrimeSpectrum.zeroLocus (I : Set A)) :
-    ∃! z : X ⟶ Spec (.of R), z ≫ Spec.map (CommRingCat.ofHom φ) = y := by
+    ∃! z : X ⟶ AlgebraicGeometry.Spec (.of R), z ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) = y := by
   obtain ⟨ρ, hρ⟩ := exists_spec_map_eq_isoSpec_inv_comp y
   have hrad : I ≤ (RingHom.ker ρ).radical := by
     intro a ha
     have hnil : IsNilpotent (ρ a) := nilpotent_iff_mem_prime.mpr fun P hP => by
-      have ht' : (Spec.map (CommRingCat.ofHom ρ)) (⟨P, hP⟩ : PrimeSpectrum Γ(X, ⊤)) ∈
+      have ht' : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ)) (⟨P, hP⟩ : PrimeSpectrum Γ(X, ⊤)) ∈
           PrimeSpectrum.zeroLocus (I : Set A) := by
         rw [hρ]
         exact hy (X.isoSpec.inv (⟨P, hP⟩ : PrimeSpectrum Γ(X, ⊤)))
@@ -179,19 +181,19 @@ theorem existsUnique_lift_spec_of_bijective_quotientMap (hI : I.FG)
     intro σ hσ
     rwa [← Ideal.map_pow, Ideal.map_le_iff_le_comap, RingHom.comap_ker, hσ]
   have hspec : ∀ σ : R →+* Γ(X, ⊤),
-      Spec.map (CommRingCat.ofHom σ) ≫ Spec.map (CommRingCat.ofHom φ) =
-        Spec.map (CommRingCat.ofHom (σ.comp φ)) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (σ.comp φ)) := by
     intro σ
-    rw [← Spec.map_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp]
     rfl
-  refine ⟨X.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom ρ'), ?_, fun z hz ↦ ?_⟩
+  refine ⟨X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ'), ?_, fun z hz ↦ ?_⟩
   · dsimp only
     rw [Category.assoc, hspec, hρ', hρ, Iso.hom_inv_id_assoc]
   · obtain ⟨σ, hσ⟩ := exists_spec_map_eq_isoSpec_inv_comp z
     have hσφ : σ.comp φ = ρ := by
-      have h1 : Spec.map (CommRingCat.ofHom (σ.comp φ)) = Spec.map (CommRingCat.ofHom ρ) := by
+      have h1 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (σ.comp φ)) = AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ) := by
         rw [← hspec, hσ, Category.assoc, hz, hρ]
-      exact congrArg CommRingCat.Hom.hom (Spec.map_injective h1)
+      exact congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_injective h1)
     have hσρ : σ = ρ' :=
       ringHom_ext_of_surjective_quotientMap φ I (hbij n).2 (hσφ.trans hρ'.symm)
         (hker σ hσφ) (hker ρ' hρ')
@@ -202,8 +204,9 @@ end AlgebraicGeometry
 /-! ### The completions of `Spec A` and `Spec R` along `V(I)` and `V(I R)` -/
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Space.pointTopology
 
@@ -212,7 +215,7 @@ the sections over every affine object becomes an isomorphism after sheafificatio
 objects form a dense subsite, so the morphism is locally injective and locally surjective. -/
 theorem W_of_bijective_app_of_isAffine {F₁ F₂ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)}
     (f : F₁ ⟶ F₂)
-    (hf : ∀ V : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+    (hf : ∀ V : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
       Function.Bijective (f.app (op V))) :
     (BigFppfOver.topology B S hS).W f := by
   have : (BigAffineFppf.inclusion B S hS).IsCoverDense (BigFppfOver.topology B S hS) :=
@@ -240,7 +243,7 @@ theorem W_of_bijective_app_of_isAffine {F₁ F₂ : (BigFppfOver B S hS)ᵒᵖ �
   exact (BigFppfOver.topology B S hS).W_of_isLocallyBijective f
 
 variable {A R : Type u} [CommRing A] [CommRing R] (φ : A →+* R) (I : Ideal A)
-  (hA : B.Contains (Spec (.of A))) (hR : B.Contains (Spec (.of R))) (s : Spec (.of A) ⟶ S)
+  (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (s : AlgebraicGeometry.Spec (.of A) ⟶ S)
 
 /-- The zero locus `V(I)` is a closed set of points of the presheaf represented by `Spec A`. -/
 theorem isClosed_zeroLocusPoints : IsClosed (zeroLocusPoints B S hS hA s I) := by
@@ -257,11 +260,11 @@ theorem isClosed_zeroLocusPoints : IsClosed (zeroLocusPoints B S hS hA s I) := b
 theorem bijective_completionMap_app_of_isAffine (hI : I.FG)
     (hbij : ∀ n, Function.Bijective
       (Ideal.quotientMap ((I.map φ) ^ n) φ (pow_le_comap_map_pow φ I n)))
-    (V : BigFppfOver B S hS) (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
+    (V : BigFppfOver B S hS) (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
     Function.Bijective ((Space.completionMap B S hS (yoneda.map (affineOverMap φ hA hR s))
       (zeroLocusPoints B S hS hA s I)).app (op V)) := by
   let G := affineOverMap (hS := hS) φ hA hR s
-  have hG : (BigFppfOver.toScheme B S hS).map G = Spec.map (CommRingCat.ofHom φ) := rfl
+  have hG : (BigFppfOver.toScheme B S hS).map G = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) := rfl
   refine ⟨fun x₁ x₂ h ↦ ?_, fun ⟨⟨y⟩, hy⟩ ↦ ?_⟩
   · have h' : x₂.val.down ≫ G = x₁.val.down ≫ G := (congrArg (fun t ↦ t.val.down) h).symm
     have hy : Space.HasImageIn B S hS (yoneda.obj (affineOver B S hS hA s))
@@ -281,14 +284,14 @@ theorem bijective_completionMap_app_of_isAffine (hI : I.FG)
   · have hy' := (hasImageIn_zeroLocusPoints_iff B S hS hA s I V y).mp hy
     obtain ⟨z, hz, -⟩ := existsUnique_lift_spec_of_bijective_quotientMap φ I hI hbij
       ((BigFppfOver.toScheme B S hS).map y) hy'
-    let x : V ⟶ affineOver B S hS hR (Spec.map (CommRingCat.ofHom φ) ≫ s) :=
+    let x : V ⟶ affineOver B S hS hR (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ s) :=
       Over.homMk (ObjectProperty.homMk z) (by
         apply ObjectProperty.hom_ext
-        change z ≫ (Spec.map (CommRingCat.ofHom φ) ≫ s) = B.inclusion.map V.hom
+        change z ≫ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ s) = B.inclusion.map V.hom
         rw [← Category.assoc, hz]
         exact congrArg (fun t ↦ B.inclusion.map t) (Over.w y))
     have hx : Space.HasImageIn B S hS
-        (yoneda.obj (affineOver B S hS hR (Spec.map (CommRingCat.ofHom φ) ≫ s)))
+        (yoneda.obj (affineOver B S hS hR (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ s)))
         (Space.pointsMap B S hS _ (yoneda.map G) ⁻¹' zeroLocusPoints B S hS hA s I) V x := by
       rw [preimage_zeroLocusPoints]
       refine (hasImageIn_zeroLocusPoints_iff B S hS hR _ (I.map φ) V x).mpr fun p ↦ ?_
@@ -436,8 +439,8 @@ def affineModificationBaseChange :
     Space.FiniteTypeModification B S hS (Space.openSubspaceOfPoints B S hS
       (yoneda.obj (affineOver B S hS hA s)) (zeroLocusPoints B S hS hA s I)ᶜ) ⥤
     Space.FiniteTypeModification B S hS (Space.openSubspaceOfPoints B S hS
-      (yoneda.obj (affineOver B S hS hR (Spec.map (CommRingCat.ofHom φ) ≫ s)))
-      (zeroLocusPoints B S hS hR (Spec.map (CommRingCat.ofHom φ) ≫ s) (I.map φ))ᶜ) :=
+      (yoneda.obj (affineOver B S hS hR (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ s)))
+      (zeroLocusPoints B S hS hR (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ s) (I.map φ))ᶜ) :=
   Space.finiteTypeBaseChangeFunctorOfEq (isAlgebraicSpace_yoneda B S hS _)
     (isAlgebraicSpace_yoneda B S hS _) (yoneda.map (affineOverMap φ hA hR s)) _ _
     (by rw [Space.preimage_openSubspaceOfPoints_compl, preimage_zeroLocusPoints])
@@ -461,7 +464,7 @@ theorem isEquivalence_affineModificationBaseChange [IsNoetherianRing A] [IsNoeth
   let G := yoneda.map (affineOverMap (hS := hS) φ hA hR s)
   have := isEquivalence_completionModificationFunctor_affineOver hA s _ hT
   have := isEquivalence_completionModificationFunctor_affineOver hR
-    (Spec.map (CommRingCat.ofHom φ) ≫ s) _ (hT.preimage (Space.continuous_pointsMap B S hS G))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ s) _ (hT.preimage (Space.continuous_pointsMap B S hS G))
   have := isIso_completionSheafMap_affineOverMap (hS := hS) φ I hA hR s I.fg_of_isNoetherianRing h
   have := isEquivalence_finiteTypeBaseChangePointsFunctor_of_isIso
     (isAlgebraicSpace_yoneda B S hS _) (isAlgebraicSpace_yoneda B S hS _)
@@ -471,3 +474,4 @@ theorem isEquivalence_affineModificationBaseChange [IsNoetherianRing A] [IsNoeth
     (preimage_zeroLocusPoints φ hA hR s I) _
 
 end AlgebraicGeometry.FormalSpace
+end Stacks

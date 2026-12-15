@@ -353,7 +353,7 @@ instance hasPointwiseRightKanExtension_formalCoproductOver {X : C} (n : ℕ)
   let _ : HasFiniteLimits (FormalCoproduct.{w} (Over X)) :=
     hasFiniteLimits_of_hasTerminal_and_pullbacks
   let h :=
-    hasPointwiseRightKanExtension_of_hasBinaryProducts_or_hasFiniteConnectedLimits
+    CategoryTheory.SimplicialObject.Truncated.hasPointwiseRightKanExtension_of_hasBinaryProducts_or_hasFiniteConnectedLimits
       (C := FormalCoproduct.{w} (Over X))
   rcases n with _ | n
   · exact h.1 (by infer_instance) F

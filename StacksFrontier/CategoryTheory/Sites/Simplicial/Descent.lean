@@ -111,9 +111,10 @@ the identifications are the identity and the statement is the round trip through
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Functor Opposite
+open _root_.CategoryTheory Functor Opposite
 
 universe v₁ u₁ v₂ u₂ v u
 
@@ -256,6 +257,7 @@ theorem cocontinuousTranspose_comp_ofEq
     (ranOp_homEquiv_whiskerLeft_comp u v X₀.obj P₁ P₂ a b)
 
 namespace Grothendieck
+open scoped _root_.CategoryTheory.Grothendieck
 
 variable {C : Type u₁} [Category.{v₁} C] {F : C ⥤ Cat.{v₂, u₂}} {E : Type u} [Category.{v} E]
 variable (fib : ∀ c, F.obj c ⥤ E)
@@ -284,7 +286,7 @@ theorem functorFromOfEq_map_ιNatTrans_app (fib : ∀ c, F.obj c ⥤ E)
     (hom_comp : ∀ (c₁ c₂ c₃ : C) (f : c₁ ⟶ c₂) (g : c₂ ⟶ c₃), hom (f ≫ g) =
       hom f ≫ Functor.whiskerLeft (F.map f).toFunctor (hom g) ≫ eqToHom (fib_map_comp_eq fib f g))
     {X Y : C} (f : X ⟶ Y) (a : F.obj X) :
-    (functorFromOfEq fib hom hom_id hom_comp).map ((ιNatTrans f).app a) = (hom f).app a :=
+    (functorFromOfEq fib hom hom_id hom_comp).map ((CategoryTheory.Grothendieck.ιNatTrans f).app a) = (hom f).app a :=
   (functorFromOfEq_map fib hom hom_id hom_comp _).trans
     ((congrArg (fun t => (hom f).app a ≫ t)
       (CategoryTheory.Functor.map_id (fib Y) _)).trans (Category.comp_id _))
@@ -294,7 +296,7 @@ functor the construction was given on that fibre. This is the counterpart, for t
 construction whose coherences are stated through named equalities, of Mathlib's
 `CategoryTheory.Grothendieck.ιCompFunctorFrom`. -/
 def ιCompFunctorFromOfEq (c : C) :
-    ι F c ⋙ functorFromOfEq fib hom hom_id hom_comp ≅ fib c :=
+    CategoryTheory.Grothendieck.ι F c ⋙ functorFromOfEq fib hom hom_id hom_comp ≅ fib c :=
   NatIso.ofComponents (fun _ => Iso.refl _) (fun f => by
     simp only [Functor.comp_map, functorFromOfEq, Grothendieck.ι, hom_id, eqToHom_app,
       Iso.refl_hom, Category.comp_id, Category.id_comp, CategoryTheory.Functor.map_comp,
@@ -305,6 +307,7 @@ end Grothendieck
 
 
 namespace Pseudofunctor.CoGrothendieck
+open scoped _root_.CategoryTheory.Pseudofunctor _root_.CategoryTheory.Pseudofunctor.CoGrothendieck
 
 /-- A functor out of the contravariant Grothendieck construction built from fibrewise data
 sends a Cartesian lift of a base arrow to the transition of the family at that arrow. -/
@@ -795,3 +798,4 @@ end SimplicialSiteSituation
 
 end CategoryTheory
 end
+end Stacks

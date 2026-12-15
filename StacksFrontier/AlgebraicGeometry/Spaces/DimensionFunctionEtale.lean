@@ -32,13 +32,15 @@ of the image of `z` under `g`.
 * [Stacks Project, Tag 0EDN](https://stacks.math.columbia.edu/tag/0EDN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The value induced by a morphism `f` locally of finite type at the image of a point `z`
 under an étale morphism `g` into its source is the value induced by `g ≫ f` at `z` itself.
@@ -47,7 +49,7 @@ An étale morphism is locally quasi-finite by Stacks 03XU, so the transcendence 
 over its image under `g ≫ f` is that of the image of `z` under `g` over the same point, by
 Stacks 06RX; the two induced values therefore have the same transcendence-degree summand, and
 the same base value because the two image points agree. -/
-theorem inducedDimensionValue_comp_of_isEtale (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem inducedDimensionValue_comp_of_isEtale (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X' X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX' : IsAlgebraicSpace B S hS X') (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (δ : points B S hS Y → ℤ) (g : X' ⟶ X)
@@ -69,3 +71,4 @@ theorem inducedDimensionValue_comp_of_isEtale (B : BigFppfSite.{u}) (S : Scheme.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

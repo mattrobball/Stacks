@@ -9,9 +9,10 @@ import StacksCore.FieldTheory.RatFunc.AsPolynomial
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open IntermediateField RatFunc
+open _root_.IntermediateField _root_.RatFunc
 
 /-- **Stacks 09IA**.
 The decomposition of an extension `E/F` as a purely transcendental extension followed by an
@@ -29,6 +30,7 @@ theorem exists_intermediateField_purelyTranscendental_and_algebraic_ne
   have := FunctionField.finiteDimensional_of_adjoin_transcendental
     ((transcendental_X (K := F)).pow (by grind : 0 < 2))
   ⟨RatFunc F, inferInstance, inferInstance, F⟮ X⟯, F⟮X ^ 2⟯,
-    transcendental_X.purelyTranscendental_adjoin, .of_finite _ _,
-    (transcendental_X.pow (by grind)).purelyTranscendental_adjoin, .of_finite _ _,
+    (Transcendental.purelyTranscendental_adjoin transcendental_X), .of_finite _ _,
+    (Transcendental.purelyTranscendental_adjoin (transcendental_X.pow (by grind))), .of_finite _ _,
     fun h ↦ by simpa [finrank_eq_max_natDegree] using congr(Module.finrank $h F⟮X⟯)⟩
+end Stacks

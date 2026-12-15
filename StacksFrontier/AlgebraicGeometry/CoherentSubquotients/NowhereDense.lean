@@ -298,7 +298,7 @@ is coherent and its support is nowhere dense in the support of `F`. These are th
 over which the maximality assertion of the tag quantifies. -/
 public def IsNowhereDenseCoherentSubobject {X : Scheme.{u}} (F : X.Modules)
     (K : Subobject F) : Prop :=
-  (K : X.Modules).IsCoherent ∧
+  (Root.SheafOfModules.IsCoherent (K : X.Modules)) ∧
     IsNowhereDense
       {x : ↥((⟨F.val, F.isSheaf⟩ : RingedSpace.ModuleSheaf.{u} X.toRingedSpace).supp) |
         (x : X) ∈
@@ -306,11 +306,11 @@ public def IsNowhereDenseCoherentSubobject {X : Scheme.{u}} (F : X.Modules)
             RingedSpace.ModuleSheaf.{u} X.toRingedSpace).supp}
 
 private lemma support_closed_of_coherent_module {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (M : X.Modules) [M.IsCoherent] :
+    [IsLocallyNoetherian X] (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)] :
     IsClosed ((⟨M.val, M.isSheaf⟩ : RingedSpace.ModuleSheaf.{u} X.toRingedSpace).supp) := by
   have hMqcft : M.IsQuasicoherent ∧ M.IsFiniteType :=
     ((Stacks.AlgebraicGeometry.CoherenceCriteria.coherent_tfae X M).out 1 2).mp
-      (inferInstance : M.IsCoherent)
+      (inferInstance : (Root.SheafOfModules.IsCoherent M))
   let M' : SheafOfModules
       ((sheafCompose (Opens.grothendieckTopology X.toRingedSpace.carrier)
         (forget₂ CommRingCat.{u} RingCat.{u})).obj X.toRingedSpace.sheaf) := M
@@ -462,7 +462,7 @@ private lemma stalk_sSup_isZero_of_isGenericPoint {X : Scheme.{u}} [IsLocallyNoe
     IsZero ((AlgebraicGeometry.SheafOfModules.stalkFunctor X.ringCatSheaf (e y : X)).obj
       ((sSup {L | IsNowhereDenseCoherentSubobject F L} : Subobject F) : X.Modules)) := by
   refine stalk_sSup_isZero F _ (e y : X) fun L hL => ?_
-  have : (L : X.Modules).IsCoherent := hL.1
+  have : (Root.SheafOfModules.IsCoherent (L : X.Modules)) := hL.1
   refine ModuleCat.isZero_iff_subsingleton.mpr (not_nontrivial_iff_subsingleton.mp fun hnon => ?_)
   apply genericPoint_not_mem_nowhereDense e he
     ((support_closed_of_coherent_module (L : X.Modules)).preimage continuous_subtypeVal)
@@ -472,7 +472,7 @@ private lemma stalk_sSup_isZero_of_isGenericPoint {X : Scheme.{u}} [IsLocallyNoe
   rwa [support_eq_nontrivial_stalks]
 
 private lemma isNowhereDense_supp_of_le_sSup {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent] (K : Subobject F) [(K : X.Modules).IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (K : Subobject F) [(Root.SheafOfModules.IsCoherent (K : X.Modules))]
     (hKG : K ≤ sSup {L | IsNowhereDenseCoherentSubobject F L}) :
     IsNowhereDense
       {x : ↥((⟨F.val, F.isSheaf⟩ : RingedSpace.ModuleSheaf.{u} X.toRingedSpace).supp) |
@@ -531,7 +531,7 @@ private lemma dense_support_diff_of_isNowhereDenseCoherentSubobject {X : Scheme.
     Dense {x : ↥((⟨F.val, F.isSheaf⟩ : RingedSpace.ModuleSheaf.{u} X.toRingedSpace).supp) |
       (x : X) ∉ (⟨(K : X.Modules).val, (K : X.Modules).isSheaf⟩ :
         RingedSpace.ModuleSheaf.{u} X.toRingedSpace).supp} := by
-  have : (K : X.Modules).IsCoherent := hK.1
+  have : (Root.SheafOfModules.IsCoherent (K : X.Modules)) := hK.1
   exact (isClosed_isNowhereDense_iff_compl.mp ⟨(support_closed_of_coherent_module
     (K : X.Modules)).preimage continuous_subtypeVal, hK.2⟩).2
 
@@ -540,24 +540,24 @@ Noetherian scheme whose support is nowhere dense in the support of `F` there is 
 one. -/
 @[stacks 02OL "greatest subsheaf"]
 public theorem exists_greatest_isNowhereDenseCoherentSubobject
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent] :
+    {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ K : Subobject F,
       IsNowhereDenseCoherentSubobject F K ∧
         ∀ L : Subobject F, IsNowhereDenseCoherentSubobject F L → L ≤ K := by
   classical
   let S : Set (Subobject F) := {L | IsNowhereDenseCoherentSubobject F L}
-  have : F.IsQuasicoherent := @_root_.isQuasicoherent_of_isCoherent _ _ _ F inferInstance
+  have : F.IsQuasicoherent := @isQuasicoherent_of_isCoherent _ _ _ F inferInstance
   obtain ⟨K, hKG, hKqc, hKmax⟩ := exists_largest_quasicoherent_subobject F (sSup S)
-  have hKcoh : (K : X.Modules).IsCoherent :=
+  have hKcoh : (Root.SheafOfModules.IsCoherent (K : X.Modules)) :=
     Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_mono K.arrow
   refine ⟨K, ⟨hKcoh, isNowhereDense_supp_of_le_sSup F K hKG⟩, fun L hL => ?_⟩
-  exact hKmax L (Subobject.le_sSup S L hL) (@_root_.isQuasicoherent_of_isCoherent _ _ _ _ hL.1)
+  exact hKmax L (Subobject.le_sSup S L hL) (@isQuasicoherent_of_isCoherent _ _ _ _ hL.1)
 
 /-- **[Stacks, Tag 02OL], part (1).** The quotient of `F` by a coherent subsheaf with nowhere
 dense support has the same support as `F`. -/
 @[stacks 02OL "part (1): support of the quotient"]
 public theorem supp_cokernel_eq {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent] (K : Subobject F)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (K : Subobject F)
     (hK : IsNowhereDenseCoherentSubobject F K) :
     (⟨(cokernel K.arrow).val, (cokernel K.arrow).isSheaf⟩ :
       RingedSpace.ModuleSheaf.{u} X.toRingedSpace).supp =
@@ -569,12 +569,12 @@ public theorem supp_cokernel_eq {X : Scheme.{u}} [IsLocallyNoetherian X]
   let SK : Set X := (⟨(K : X.Modules).val, (K : X.Modules).isSheaf⟩ :
     RingedSpace.ModuleSheaf X.toRingedSpace).supp
   let SQ := (⟨Q.val, Q.isSheaf⟩ : RingedSpace.ModuleSheaf X.toRingedSpace).supp
-  have : (K : X.Modules).IsCoherent := hK.1
-  have : (K : X.Modules).IsQuasicoherent := @_root_.isQuasicoherent_of_isCoherent _ _ _ _ hK.1
-  have : F.IsQuasicoherent := @_root_.isQuasicoherent_of_isCoherent _ _ _ F inferInstance
+  have : (Root.SheafOfModules.IsCoherent (K : X.Modules)) := hK.1
+  have : (K : X.Modules).IsQuasicoherent := @isQuasicoherent_of_isCoherent _ _ _ _ hK.1
+  have : F.IsQuasicoherent := @isQuasicoherent_of_isCoherent _ _ _ F inferInstance
   have : Q.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel K.arrow
-  have : Q.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent Q) :=
     Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_epi (cokernel.π K.arrow)
   have hQclosed : IsClosed SQ := support_closed_of_coherent_module Q
   have hSdense : Dense {x : ↥SF | (x : X) ∉ SK} :=
@@ -661,7 +661,7 @@ private lemma eq_zero_of_kernel_comp_cokernel_π_le {X : Scheme.{u}} {F : X.Modu
   exact pullback.condition.symm.trans haπ
 
 private lemma supportedSections_ι_eq_zero {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent] (K : Subobject F)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (K : Subobject F)
     (hK : IsNowhereDenseCoherentSubobject F K)
     (hmax : ∀ L : Subobject F, IsNowhereDenseCoherentSubobject F L → L ≤ K)
     {Z : Set X} (hZ : IsClosed Z)
@@ -671,8 +671,8 @@ private lemma supportedSections_ι_eq_zero {X : Scheme.{u}} [IsLocallyNoetherian
       @Zero.zero _ ((hasZeroMorphisms_modules X).zero _ _) := by
   classical
   let Q := cokernel K.arrow
-  have : (K : X.Modules).IsQuasicoherent := @_root_.isQuasicoherent_of_isCoherent _ _ _ _ hK.1
-  have : F.IsQuasicoherent := @_root_.isQuasicoherent_of_isCoherent _ _ _ F inferInstance
+  have : (K : X.Modules).IsQuasicoherent := @isQuasicoherent_of_isCoherent _ _ _ _ hK.1
+  have : F.IsQuasicoherent := @isQuasicoherent_of_isCoherent _ _ _ F inferInstance
   have : Q.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel K.arrow
   let H := AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule Z Q
@@ -693,7 +693,7 @@ private lemma supportedSections_ι_eq_zero {X : Scheme.{u}} [IsLocallyNoetherian
   have : (L : X.Modules).IsQuasicoherent :=
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
       (Subobject.underlyingIso (kernel.ι f)).symm inferInstance
-  have hLcoh : (L : X.Modules).IsCoherent :=
+  have hLcoh : (Root.SheafOfModules.IsCoherent (L : X.Modules)) :=
     Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_mono L.arrow
   have hLcond : L.arrow ≫ f = 0 := by
     dsimp [L]
@@ -735,17 +735,17 @@ dense support has no embedded associated points. -/
 @[stacks 02OL "part (2): no embedded associated points"]
 public theorem cokernel_hasNoEmbeddedAssociatedPoints
     {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent] (K : Subobject F)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (K : Subobject F)
     (hK : IsNowhereDenseCoherentSubobject F K)
     (hmax : ∀ L : Subobject F, IsNowhereDenseCoherentSubobject F L → L ≤ K) :
     AlgebraicGeometry.HasNoEmbeddedAssociatedPoints (cokernel K.arrow) := by
   let Q := cokernel K.arrow
-  have : (K : X.Modules).IsCoherent := hK.1
-  have : (K : X.Modules).IsQuasicoherent := @_root_.isQuasicoherent_of_isCoherent _ _ _ _ hK.1
-  have : F.IsQuasicoherent := @_root_.isQuasicoherent_of_isCoherent _ _ _ F inferInstance
+  have : (Root.SheafOfModules.IsCoherent (K : X.Modules)) := hK.1
+  have : (K : X.Modules).IsQuasicoherent := @isQuasicoherent_of_isCoherent _ _ _ _ hK.1
+  have : F.IsQuasicoherent := @isQuasicoherent_of_isCoherent _ _ _ F inferInstance
   have : Q.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel K.arrow
-  have : Q.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent Q) :=
     Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_epi (cokernel.π K.arrow)
   intro x hx
   have hxng := (AlgebraicGeometry.isEmbeddedAssociatedPoint_iff_not_genericPoint X Q x).mp hx
@@ -783,7 +783,7 @@ densely, over every open subset of which the quotient map is an isomorphism on s
 @[stacks 02OL "part (3): agreement on a dense open"]
 public theorem exists_denseOpen_cokernel_iso
     {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent] (K : Subobject F)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (K : Subobject F)
     (hK : IsNowhereDenseCoherentSubobject F K) :
     ∃ U : X.Opens,
       Dense (U : Set X) ∧
@@ -799,7 +799,7 @@ public theorem exists_denseOpen_cokernel_iso
       TopologicalSpace (↑↑X.toRingedSpace.toPresheafedSpace)) =
         AlgebraicGeometry.SheafedSpace.instTopologicalSpaceCarrierCarrier X.toRingedSpace := rfl
   have hKsub : SK ⊆ SF := support_subobject_subset F K
-  have : (K : X.Modules).IsCoherent := hK.1
+  have : (Root.SheafOfModules.IsCoherent (K : X.Modules)) := hK.1
   have hSKclosed : @IsClosed X _ SK := htop.symm ▸ support_closed_of_coherent_module (K : X.Modules)
   have hRelDense : Dense {x : ↥SF | (x : X) ∉ SK} :=
     dense_support_diff_of_isNowhereDenseCoherentSubobject K hK

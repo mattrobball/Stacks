@@ -46,23 +46,25 @@ comparison isomorphism is an isomorphism of algebras over the local ring.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The isomorphism between the stalk at a point of the presheaf of total quotient rings and the
 stalk at that point of the sheaf of total quotient rings, induced by the sheafification unit. -/
-noncomputable def stalkTotalQuotientSheafIso (X : Scheme.{u}) (x : X) :
-    X.presheaf.totalQuotientPresheaf.stalk x ≅ X.totalQuotientSheaf.presheaf.stalk x :=
+noncomputable def stalkTotalQuotientSheafIso (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
+    X.presheaf.totalQuotientPresheaf.stalk x ≅ (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.stalk x :=
   @asIso _ _ _ _ _ (TopCat.Presheaf.stalkFunctor_map_unit_toSheafify_isIso x CommRingCat
     X.presheaf.totalQuotientPresheaf)
 
 /-- The forward map of `stalkTotalQuotientSheafIso X x` is the map induced on stalks by the
 sheafification unit of the presheaf of total quotient rings. -/
 @[simp]
-lemma stalkTotalQuotientSheafIso_hom (X : Scheme.{u}) (x : X) :
+lemma stalkTotalQuotientSheafIso_hom (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     (stalkTotalQuotientSheafIso X x).hom =
       (TopCat.Presheaf.stalkFunctor CommRingCat x).map
         (CategoryTheory.toSheafify (Opens.grothendieckTopology X)
@@ -71,8 +73,8 @@ lemma stalkTotalQuotientSheafIso_hom (X : Scheme.{u}) (x : X) :
 
 /-- The map induced on stalks by the structure map of the sheaf of total quotient rings is the
 map induced by the objectwise localization map followed by the comparison isomorphism. -/
-lemma stalkFunctor_map_toTotalQuotientSheaf_hom (X : Scheme.{u}) (x : X) :
-    (TopCat.Presheaf.stalkFunctor CommRingCat x).map X.toTotalQuotientSheaf.hom =
+lemma stalkFunctor_map_toTotalQuotientSheaf_hom (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
+    (TopCat.Presheaf.stalkFunctor CommRingCat x).map (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom =
       (TopCat.Presheaf.stalkFunctor CommRingCat x).map X.presheaf.toTotalQuotientPresheaf ≫
         (stalkTotalQuotientSheafIso X x).hom :=
   Functor.map_comp _ _ _
@@ -83,14 +85,14 @@ of the sheaf of meromorphic functions at any point is the total quotient ring of
 `𝒪_{X, x}`. -/
 @[stacks 0EMF "stalk_total_quotient_ring"]
 lemma stalk_totalQuotientSheaf_isFractionRing_of_weaklyAssociated
-    (X : Scheme.{u})
+    (X : AlgebraicGeometry.Scheme.{u})
     (hass : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X)
     (hfinite : ∀ (U : X.Opens), IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) :
-    letI : Algebra (X.presheaf.stalk x) (X.totalQuotientSheaf.presheaf.stalk x) :=
+    letI : Algebra (X.presheaf.stalk x) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.stalk x) :=
       ((TopCat.Presheaf.stalkFunctor CommRingCat x).map
-        X.toTotalQuotientSheaf.hom).hom.toAlgebra
-    IsFractionRing (X.presheaf.stalk x) (X.totalQuotientSheaf.presheaf.stalk x) := by
+        (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom).hom.toAlgebra
+    IsFractionRing (X.presheaf.stalk x) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.stalk x) := by
   let _ : Algebra (X.presheaf.stalk x) (X.presheaf.totalQuotientPresheaf.stalk x) :=
     ((TopCat.Presheaf.stalkFunctor CommRingCat x).map
       X.presheaf.toTotalQuotientPresheaf).hom.toAlgebra
@@ -99,10 +101,11 @@ lemma stalk_totalQuotientSheaf_isFractionRing_of_weaklyAssociated
     stalk_totalQuotientPresheaf_isFractionRing_of_weaklyAssociatedPoints_subset_genericPoints
       X hass hfinite x
   rw [stalkFunctor_map_toTotalQuotientSheaf_hom X x]
-  let _ : Algebra (X.presheaf.stalk x) (X.totalQuotientSheaf.presheaf.stalk x) :=
+  let _ : Algebra (X.presheaf.stalk x) ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.stalk x) :=
     ((TopCat.Presheaf.stalkFunctor CommRingCat x).map X.presheaf.toTotalQuotientPresheaf ≫
       (stalkTotalQuotientSheafIso X x).hom).hom.toAlgebra
   exact IsLocalization.isLocalization_of_algEquiv _
     (AlgEquiv.ofCommutes (stalkTotalQuotientSheafIso X x).commRingCatIsoToRingEquiv fun _ => rfl)
 
 end AlgebraicGeometry
+end Stacks

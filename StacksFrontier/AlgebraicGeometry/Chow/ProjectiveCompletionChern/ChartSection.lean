@@ -100,10 +100,10 @@ private theorem mapSection_basicOpen_degreeSection_of_le (q : (symAlg 𝒞).grad
     letI := (twistData 𝒞).chartData.chart_isOpenImmersion V hV
     (twistData 𝒞).chartData.mapSection V hV ((1 : ℕ) : ℤ)
         (AlgebraicGeometry.Proj.basicOpen ((symAlg 𝒞).grading V) (q : (symAlg 𝒞).sectionRing V))
-        ((twistingSheaf ((symAlg 𝒞).grading V) ((1 : ℕ) : ℤ)).val.map
+        ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ((symAlg 𝒞).grading V) ((1 : ℕ) : ℤ)).val.map
           (homOfLE (le_top : AlgebraicGeometry.Proj.basicOpen ((symAlg 𝒞).grading V)
             (q : (symAlg 𝒞).sectionRing V) ≤ ⊤)).op
-          (degreeSection ((symAlg 𝒞).grading V) 1
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ((symAlg 𝒞).grading V) 1
             ⟨DirectSum.of ((symAlg 𝒞).sectionPieces V) 1 a, (symAlg 𝒞).of_mem_grading V a⟩)) =
       ((twistData 𝒞).algebra.piece ((1 : ℕ) : ℤ)).val.map (homOfLE h).op
         (((twistData 𝒞).ψ 1).val.app (op V) a) := by
@@ -112,7 +112,7 @@ private theorem mapSection_basicOpen_degreeSection_of_le (q : (symAlg 𝒞).grad
     (twistData 𝒞).chartData V hV ((1 : ℕ) : ℤ)
     (le_top : AlgebraicGeometry.Proj.basicOpen ((symAlg 𝒞).grading V)
       (q : (symAlg 𝒞).sectionRing V) ≤ ⊤)
-    (degreeSection ((symAlg 𝒞).grading V) 1
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ((symAlg 𝒞).grading V) 1
       ⟨DirectSum.of ((symAlg 𝒞).sectionPieces V) 1 a, (symAlg 𝒞).of_mem_grading V a⟩)
   refine hres.symm.trans ?_
   rw [(twistData 𝒞).ψ_chart V hV 1 a]
@@ -149,10 +149,10 @@ private theorem psi_eq_smul_away (a b : (symAlg 𝒞).sectionPieces V 1)
       (HomogeneousLocalization.Away.mk ((symAlg 𝒞).grading V) ((symAlg 𝒞).of_mem_grading V b) 1
         (DirectSum.of ((symAlg 𝒞).sectionPieces V) 1 a)
         (by simp)))
-    ((twistingSheaf ((symAlg 𝒞).grading V) ((1 : ℕ) : ℤ)).val.map
+    ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ((symAlg 𝒞).grading V) ((1 : ℕ) : ℤ)).val.map
       (homOfLE (le_top : AlgebraicGeometry.Proj.basicOpen ((symAlg 𝒞).grading V)
         (DirectSum.of ((symAlg 𝒞).sectionPieces V) 1 b) ≤ ⊤)).op
-      (degreeSection ((symAlg 𝒞).grading V) 1 ⟨_, (symAlg 𝒞).of_mem_grading V b⟩))
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ((symAlg 𝒞).grading V) 1 ⟨_, (symAlg 𝒞).of_mem_grading V b⟩))
   refine h1.symm.trans (Eq.trans ?_ (hsmul.trans (congrArg _ h2)))
   exact congrArg _ hratio
 
@@ -160,9 +160,9 @@ private theorem psi_eq_smul_away (a b : (symAlg 𝒞).sectionPieces V 1)
 theorem mapSection_chartD_degreeSection (a : (symAlg 𝒞).sectionPieces V 1) :
     letI := (twistData 𝒞).chartData.chart_isOpenImmersion V hV
     (twistData 𝒞).chartData.mapSection V hV ((1 : ℕ) : ℤ) (chartD 𝒞 (V := V))
-        ((twistingSheaf ((symAlg 𝒞).grading V) ((1 : ℕ) : ℤ)).val.map
+        ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ((symAlg 𝒞).grading V) ((1 : ℕ) : ℤ)).val.map
           (homOfLE (le_top : chartD 𝒞 (V := V) ≤ ⊤)).op
-          (degreeSection ((symAlg 𝒞).grading V) 1
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ((symAlg 𝒞).grading V) 1
             ⟨DirectSum.of ((symAlg 𝒞).sectionPieces V) 1 a, (symAlg 𝒞).of_mem_grading V a⟩)) =
       ((twistData 𝒞).algebra.piece ((1 : ℕ) : ℤ)).val.map (homOfLE (openW_le' 𝒞 hV)).op
         (((twistData 𝒞).ψ 1).val.app (op V) a) :=
@@ -172,13 +172,13 @@ theorem mapSection_chartD_degreeSection (a : (symAlg 𝒞).sectionPieces V 1) :
 theorem psi_restrict_openW (m : Γ(𝒞, V)) :
     ((twistData 𝒞).algebra.piece ((1 : ℕ) : ℤ)).val.map (homOfLE (openW_le' 𝒞 hV)).op
         (((twistData 𝒞).ψ 1).val.app (op V)
-          ((Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op V)
+          ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op V)
             (Scheme.Modules.Hom.app (inl 𝒞) V m))) =
       ((show (relativeProj (symAlg 𝒞)).scheme.Modules from
           (twistData 𝒞).algebra.piece ((1 : ℕ) : ℤ)).smul (coordY 𝒞 hV m)).asHom.hom
         (((twistData 𝒞).algebra.piece ((1 : ℕ) : ℤ)).val.map (homOfLE (openW_le' 𝒞 hV)).op
           (((twistData 𝒞).ψ 1).val.app (op V)
-            ((Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op V)
+            ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op V)
               ((module 𝒞).presheaf.map (homOfLE le_top).op (sectionT 𝒞))))) :=
   psi_eq_smul_away 𝒞 hV _ (_ : (symAlg 𝒞).sectionPieces V 1) _
 
@@ -208,10 +208,10 @@ theorem mapSection_basicOpen_degreeSection (q : (symAlg 𝒞).grading V 1)
     letI := (twistData 𝒞).chartData.chart_isOpenImmersion V hV
     (twistData 𝒞).chartData.mapSection V hV ((1 : ℕ) : ℤ)
         (AlgebraicGeometry.Proj.basicOpen ((symAlg 𝒞).grading V) (q : (symAlg 𝒞).sectionRing V))
-        ((twistingSheaf ((symAlg 𝒞).grading V) ((1 : ℕ) : ℤ)).val.map
+        ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ((symAlg 𝒞).grading V) ((1 : ℕ) : ℤ)).val.map
           (homOfLE (le_top : AlgebraicGeometry.Proj.basicOpen ((symAlg 𝒞).grading V)
             (q : (symAlg 𝒞).sectionRing V) ≤ ⊤)).op
-          (degreeSection ((symAlg 𝒞).grading V) 1
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ((symAlg 𝒞).grading V) 1
             ⟨DirectSum.of ((symAlg 𝒞).sectionPieces V) 1 a, (symAlg 𝒞).of_mem_grading V a⟩)) =
       ((twistData 𝒞).algebra.piece ((1 : ℕ) : ℤ)).val.map (homOfLE (chartOpen_le 𝒞 hV q)).op
         (((twistData 𝒞).ψ 1).val.app (op V) a) :=

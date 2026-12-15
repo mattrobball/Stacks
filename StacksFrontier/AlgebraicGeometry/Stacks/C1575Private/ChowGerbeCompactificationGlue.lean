@@ -35,15 +35,17 @@ morphisms into an fppf sheaf agreeing on a covering family being equal.
 * [Stacks Project, Tag 0CQ7](https://stacks.math.columbia.edu/tag/0CQ7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks.ChowGerbeGlue
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Morphisms into an algebraic space agreeing on a covering family are equal.** Let
 `U i ⊆ Z` be subpresheaves covering `Z` locally for the fppf topology. Two morphisms `Z ⟶ Y` into
@@ -133,3 +135,4 @@ theorem exists_algebraicSpaceStack_hom_of_cocycle_comp_iso
 end AlgebraicGeometry.Stack.AlgebraicStacks.ChowGerbeGlue
 
 end
+end Stacks

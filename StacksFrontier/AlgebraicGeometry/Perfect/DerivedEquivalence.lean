@@ -33,20 +33,22 @@ existential form directly.
 * [Stacks Project, Tag 0G10](https://stacks.math.columbia.edu/tag/0G10)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 /-- Two schemes over a field `k` are *derived equivalent* if their categories of perfect
 complexes admit a `k`-linear exact equivalence. -/
 @[stacks 0G10]
-abbrev DerivedEquivalent (k : Type u) [Field k] (X Y : Over (Spec (.of k))) : Prop :=
+abbrev DerivedEquivalent (k : Type u) [Field k] (X Y : Over (AlgebraicGeometry.Spec (.of k))) : Prop :=
   letI : Linear k X.left.Modules := modulesLinear k X
   letI : Linear k Y.left.Modules := modulesLinear k Y
   letI : Linear k (DerivedCategory X.left.Modules) := inferInstance
@@ -61,3 +63,4 @@ abbrev DerivedEquivalent (k : Type u) [Field k] (X Y : Over (Spec (.of k))) : Pr
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -44,11 +44,11 @@ predicate `Stacks.Duality.IsDualizingRingModule` leaves existentially quantified
 namespace Dualizing
 
 add_to_stacks 0A7M "the normalization convention `RHom_A(κ, ω_A^•) = κ` in degree zero"
-  Dualizing.IsNormalizedDualizingComplex
+  Stacks.Dualizing.IsNormalizedDualizingComplex
 add_to_stacks 0A7M "every dualizing complex over a Noetherian local ring is a shift of a \
-normalized one" Dualizing.exists_isNormalizedDualizingComplex_shift
+normalized one" Stacks.Dualizing.exists_isNormalizedDualizingComplex_shift
 add_to_stacks 0A7M "the normalizing shift is unique"
-  Dualizing.isNormalizedDualizingComplex_shift_iff_eq
+  Stacks.Dualizing.isNormalizedDualizingComplex_shift_iff_eq
 
 end Dualizing
 

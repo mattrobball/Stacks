@@ -97,11 +97,11 @@ along the unit section is unramified everywhere,
 `AlgebraicGeometry.unramifiedAt_of_forall_unramifiedAt_unit`. -/
 theorem unramified_natCast_zpow_id_left [AlgebraicGeometry.IsAbelianVariety k A] (n : ℕ)
     (hn : IsUnit (((n + 1 : ℕ) : ℤ) : k)) :
-    Unramified ((𝟙 A) ^ ((n + 1 : ℕ) : ℤ)).left := by
+    AlgebraicGeometry.Unramified ((𝟙 A) ^ ((n + 1 : ℕ) : ℤ)).left := by
   have := isCommMonObj_of_isProper_of_geometricallyIntegral A
   have := locallyOfFinitePresentation_zpow_id_left A ((n + 1 : ℕ) : ℤ)
-  refine ⟨unramifiedAt_of_forall_unramifiedAt_unit _ (mul_comp_zpow_id A _) fun s => ?_⟩
-  exact unramifiedAt_pow_id_left A s n (isUnit_natCast_residueField A (n + 1) hn _)
+  refine ⟨AlgebraicGeometry.unramifiedAt_of_forall_unramifiedAt_unit _ (mul_comp_zpow_id A _) fun s => ?_⟩
+  exact AlgebraicGeometry.unramifiedAt_pow_id_left A s n (isUnit_natCast_residueField A (n + 1) hn _)
 
 /-- **Multiplication by an integer invertible in the ground field on an abelian variety is
 étale at the identity.** It is unramified there, so the fibre ring of its local homomorphism
@@ -110,27 +110,27 @@ the same regular local ring, so miracle flatness (Tag 00R4) makes the local homo
 and flat and unramified is étale (Tag 02GU). -/
 theorem etaleAt_natCast_zpow_id_left_unit [AlgebraicGeometry.IsAbelianVariety k A] (n : ℕ)
     (hn : IsUnit (((n + 1 : ℕ) : ℤ) : k)) (s : Spec (.of k)) :
-    EtaleAt ((𝟙 A) ^ ((n + 1 : ℕ) : ℤ)).left ((η[A]).left s) := by
+    AlgebraicGeometry.EtaleAt ((𝟙 A) ^ ((n + 1 : ℕ) : ℤ)).left ((η[A]).left s) := by
   have := smooth_hom A
   have := locallyOfFinitePresentation_zpow_id_left A ((n + 1 : ℕ) : ℤ)
   have hU := unramified_natCast_zpow_id_left A n hn
   set φ := ((𝟙 A) ^ ((n + 1 : ℕ) : ℤ)).left with hφ
-  have hu : UnramifiedAt φ ((η[A]).left s) := hU.unramifiedAt _
+  have hu : AlgebraicGeometry.UnramifiedAt φ ((η[A]).left s) := hU.unramifiedAt _
   have hfix : φ ((η[A]).left s) = (η[A]).left s := by
     simpa only [Scheme.Hom.comp_apply] using congrArg (fun g => g s)
       (AlgebraicGeometry.unit_left_comp_zpow_id_left A ((n + 1 : ℕ) : ℤ))
-  have := isRegularLocalRing_stalk_of_smooth_over_field A.hom ((η[A]).left s)
-  have := isRegularLocalRing_stalk_of_smooth_over_field A.hom (φ ((η[A]).left s))
-  have hmax' := ((unramifiedAt_tfae φ ((η[A]).left s)).out 1 7).1 hu
+  have := Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field A.hom ((η[A]).left s)
+  have := Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field A.hom (φ ((η[A]).left s))
+  have hmax' := ((AlgebraicGeometry.unramifiedAt_tfae φ ((η[A]).left s)).out 1 7).1 hu
   have hmax := hmax'.1
   have hflat : (φ.stalkMap ((η[A]).left s)).hom.Flat := by
-    refine flat_stalkMap_of_ringKrullDim_quotient_eq_zero φ _ ?_ ?_
+    refine AlgebraicGeometry.flat_stalkMap_of_ringKrullDim_quotient_eq_zero φ _ ?_ ?_
     · rw [hmax]
       exact ringKrullDim_eq_zero_of_isField
         ((Ideal.Quotient.maximal_ideal_iff_isField_quotient _).1 inferInstance)
     · rw [hfix]
-  have hsub := ((unramifiedAt_tfae φ ((η[A]).left s)).out 1 3).1 hu
-  have h14 := (etaleAt_tfae φ ((η[A]).left s)).out 1 4
+  have hsub := ((AlgebraicGeometry.unramifiedAt_tfae φ ((η[A]).left s)).out 1 3).1 hu
+  have h14 := (AlgebraicGeometry.etaleAt_tfae φ ((η[A]).left s)).out 1 4
   exact h14.2 ⟨hflat, hsub⟩
 
 /-- Multiplication by an integer invertible in the ground field on an abelian variety sends the
@@ -143,7 +143,7 @@ theorem natCast_zpow_id_left_genericPoint [AlgebraicGeometry.IsAbelianVariety k 
   set φ := ((𝟙 A) ^ ((n + 1 : ℕ) : ℤ)).left with hφ
   let s : Spec (.of k) := Nonempty.some inferInstance
   obtain ⟨U, hU, heU, V, hV, hUV, het⟩ := etaleAt_natCast_zpow_id_left_unit A n hn s
-  have : Etale (φ.resLE V U hUV) := etale_resLE_of_appLE_etale φ U hU V hV hUV het
+  have : Etale (φ.resLE V U hUV) := AlgebraicGeometry.etale_resLE_of_appLE_etale φ U hU V hV hUV het
   obtain ⟨hflat, -, hfp⟩ := Etale.iff_flat_and_formallyUnramified.mp
     (inferInstance : Etale (φ.resLE V U hUV))
   have hW : IsOpen (Set.range (U.ι ≫ φ)) := by
@@ -171,11 +171,11 @@ theorem etale_natCast_zpow_id_left [AlgebraicGeometry.IsAbelianVariety k A] (n :
     Etale ((𝟙 A) ^ ((n + 1 : ℕ) : ℤ)).left := by
   have := smooth_hom A
   have := locallyOfFinitePresentation_zpow_id_left A ((n + 1 : ℕ) : ℤ)
-  have : IsNormal A.left := isNormal_of_smooth_over_field A.hom
+  have : AlgebraicGeometry.IsNormal A.left := AlgebraicGeometry.isNormal_of_smooth_over_field A.hom
   have hU := unramified_natCast_zpow_id_left A n hn
-  refine (etale_iff_forall_etaleAt _).2 fun x => ?_
-  exact etaleAt_of_unramifiedAt_of_specializes_genericPoint _
-    (isGeometricallyUnibranch_of_isNormal _) (genericPoint_specializes x)
+  refine (AlgebraicGeometry.etale_iff_forall_etaleAt _).2 fun x => ?_
+  exact AlgebraicGeometry.etaleAt_of_unramifiedAt_of_specializes_genericPoint _
+    (AlgebraicGeometry.isGeometricallyUnibranch_of_isNormal _) (genericPoint_specializes x)
     (natCast_zpow_id_left_genericPoint A n hn) (hU.unramifiedAt x)
 
 /-- **Multiplication by an integer invertible in the ground field on an abelian variety is

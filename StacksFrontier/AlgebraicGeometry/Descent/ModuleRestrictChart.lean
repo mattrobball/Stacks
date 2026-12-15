@@ -67,10 +67,11 @@ poset are unique.
 * [Stacks Project, Tag 00AM](https://stacks.math.columbia.edu/tag/00AM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -446,3 +447,4 @@ theorem restrictChartIso_pullback_trans {Q P P' : Scheme.{u}} (a : P ⟶ Q) (b :
 end AlgebraicGeometry
 
 end
+end Stacks

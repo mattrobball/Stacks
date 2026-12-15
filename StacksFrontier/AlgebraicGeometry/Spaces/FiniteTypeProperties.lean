@@ -70,19 +70,21 @@ taken on the final target and lifted twice.
 * [Stacks Project, Tag 06MH](https://stacks.math.columbia.edu/tag/06MH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The every-étale-chart condition is monotone in the tested property of scheme morphisms. -/
-theorem holdsOnEveryEtaleChart_mono {P P' : MorphismProperty Scheme.{u}}
-    (hPP' : ∀ {X Y : Scheme.{u}} (g : X ⟶ Y), P g → P' g)
+theorem holdsOnEveryEtaleChart_mono {P P' : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    (hPP' : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y), P g → P' g)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : F ⟶ G}
     (hf : HoldsOnEveryEtaleChart B S hS P f) :
     HoldsOnEveryEtaleChart B S hS P' f :=
@@ -144,7 +146,7 @@ theorem isLocallyOfFiniteType_comp
     (hg : IsLocallyOfFiniteType B S hS g) :
     IsLocallyOfFiniteType B S hS (f ≫ g) :=
   holdsOnEveryEtaleChart_comp B S hS
-    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget hF hG hH f g hf hg
 
 /-- **Stacks 03XH**, the case of being locally of finite type: being locally of finite type is
@@ -158,7 +160,7 @@ theorem isLocallyOfFiniteType_isStableUnderBaseChange :
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) =>
         IsLocallyOfFiniteType B S hS f.hom) :=
   holdsOnEveryEtaleChart_isStableUnderBaseChange B S hS
-    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget
 
 /-- A property of morphisms of schemes which is étale local on the source and target and is
@@ -171,9 +173,9 @@ morphism. The resulting two morphisms of the site compose to the morphism of a c
 the composite, so the tested property holds of that composite of scheme morphisms, and
 cancelling it leaves a surjective étale chart square of the first morphism. -/
 theorem holdsOnEveryEtaleChart_of_comp
-    (P : MorphismProperty Scheme.{u})
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : IsEtaleLocalOnSourceAndTarget P)
-    (hcancel : ∀ {X Y Z : Scheme.{u}} (u : X ⟶ Y) (v : Y ⟶ Z), P (u ≫ v) → P u)
+    (hcancel : ∀ {X Y Z : AlgebraicGeometry.Scheme.{u}} (u : X ⟶ Y) (v : Y ⟶ Z), P (u ≫ v) → P u)
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (hH : IsAlgebraicSpace B S hS H)
@@ -211,10 +213,11 @@ theorem isLocallyOfFiniteType_of_comp
     (hfg : IsLocallyOfFiniteType B S hS (f ≫ g)) :
     IsLocallyOfFiniteType B S hS f :=
   holdsOnEveryEtaleChart_of_comp B S hS
-    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget
     (fun _ _ hc => LocallyOfFiniteType.of_comp hc) hF hG hH f g hfg
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

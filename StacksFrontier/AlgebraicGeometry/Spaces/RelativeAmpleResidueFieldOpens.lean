@@ -31,15 +31,17 @@ which does not depend on the base of the site — and derives from it the form
 * [Stacks Project, Tag 0D33](https://stacks.math.columbia.edu/tag/0D33)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Claim (A) of the proof of Stacks 0D3D at residue fields, with an open of the scheme.** For
 every affine scheme `U` of the site, every proper morphism `f' : X' ⟶ h_U` of algebraic spaces,
@@ -47,7 +49,7 @@ every invertible `𝒪_{X'}`-module `L'` and every point `u` of `U` such that th
 is ample on every base change of `f'` along `Spec κ(u) ⟶ U`, there is an open `V ∋ u` of `U`
 such that the pullback of `L'` is ample on every base change of `f'` along `V ⟶ U`. -/
 def AmpleSpreadsFromResidueFieldsToOpens : Prop :=
-  ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+  ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
     ∀ {X' : AlgebraicSpaces B S hS} (f' : X' ⟶ representedAlgebraicSpace B S hS U),
       IsProper B S hS f'.hom →
     ∀ (L' : Modules.{u, u} B S hS X'.obj X'.property),
@@ -136,3 +138,4 @@ theorem ampleSpreadsFromResidueFields_of_toOpens
 end AlgebraicGeometry.Space
 
 end
+end Stacks

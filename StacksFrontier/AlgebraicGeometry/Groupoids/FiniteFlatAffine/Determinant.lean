@@ -31,6 +31,7 @@ algebra onto its base sends an element to a divisor of its norm.
 * [Stacks Project, Tag 0FJF](https://stacks.math.columbia.edu/tag/0FJF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace ProjectiveDeterminant
@@ -103,3 +104,4 @@ theorem map_dvd_det_lmul {R : Type u} [CommRing R] {B : Type u} [CommRing B] [Al
 end ProjectiveDeterminant
 
 end
+end Stacks

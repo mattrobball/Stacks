@@ -65,11 +65,13 @@ in `StacksFrontier.AlgebraicGeometry.FormalSpace.JointlyRigSurjectiveEtalePoint`
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -84,7 +86,7 @@ rig-surjective morphism is `X ×_Y V ⟶ V`.
 
 The hypothesis `hX` is what Stacks 0AQ0 asks in order to see that the intermediate lift is
 adic; Stacks 0AQR assumes it of the same space, the common target of the family. -/
-theorem IsJointlyRigSurjective.comp_of_isRigSurjective (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem IsJointlyRigSurjective.comp_of_isRigSurjective (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {J : Type v} {U : J → FppfSheaf B S hS} {X V : FppfSheaf B S hS}
     (u : ∀ j, U j ⟶ X) (p : X ⟶ V) (hX : IsFormalAlgebraicSpace B S hS X)
     (hu : IsJointlyRigSurjective B S hS U u) (hp : IsRigSurjective B S hS p) :
@@ -132,3 +134,4 @@ theorem IsJointlyRigSurjective.comp_of_isRigSurjective (B : BigFppfSite.{u}) (S 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

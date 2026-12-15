@@ -53,15 +53,17 @@ unramifiedness; no locality of `P` is used.
 * [Stacks Project, Tag 0CIY](https://stacks.math.columbia.edu/tag/0CIY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The diagram test of condition (2) of Stacks 0CIY.** For every 2-commutative square of
 algebraic spaces over `f` whose every comparison 1-morphism from the square's cone to a 2-fibre
@@ -79,9 +81,9 @@ abbrev HasPropertyOnEveryEtaleDiagram
     (b : algebraicSpaceStack.{u, w} B S hS V hV ⟶ 𝒴)
     (h : U ⟶ V)
     (η : (associatedMap B S hS h).val ≫ b.hom ≅ a.hom ≫ f.hom),
-      (∀ (Q : Bicategory.TwoCommSq b.hom f.hom)
-        (_hQ : Bicategory.IsTwoFibreProduct Q)
-        (k : Bicategory.TwoCommSq.PreHom
+      (∀ (Q : CategoryTheory.Bicategory.TwoCommSq b.hom f.hom)
+        (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+        (k : CategoryTheory.Bicategory.TwoCommSq.PreHom
           (diagramCone B S hS f.hom a.hom b.hom h η) Q),
           IsRelativelyEtale B S hS k.hom) →
       P (ObjectProperty.homMk h : (⟨U, hU⟩ : AlgebraicSpaces B S hS) ⟶ ⟨V, hV⟩)
@@ -119,3 +121,4 @@ theorem isUnramified_of_isUnramifiedOnEveryEtaleDiagram
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

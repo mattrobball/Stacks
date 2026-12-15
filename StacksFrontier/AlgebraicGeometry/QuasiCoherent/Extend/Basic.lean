@@ -43,39 +43,43 @@ theorems are then immediate.
 * [Stacks Project, Tag 01PE](https://stacks.math.columbia.edu/tag/01PE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry.Scheme.Modules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry.Scheme.Modules
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j] (F : X.Modules) (G : U.Modules)
+variable {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] (F : X.Modules) (G : U.Modules)
 
 /-- The graph kernel of a morphism `φ : G ⟶ F.restrict j` extends `G`: its restriction along `j`
 is canonically isomorphic to `G`. This is `graphKernelPullbackIso` read through the natural
 isomorphism between restriction and inverse image. -/
 noncomputable def restrictGraphKernelIso (φ : G ⟶ F.restrict j) :
-    (graphKernel j F G (φ ≫ (restrictFunctorIsoPullback j).hom.app F)).restrict j ≅ G :=
+    (AlgebraicGeometry.Scheme.Modules.graphKernel j F G (φ ≫ (restrictFunctorIsoPullback j).hom.app F)).restrict j ≅ G :=
   (restrictFunctorIsoPullback j).app
-      (graphKernel j F G (φ ≫ (restrictFunctorIsoPullback j).hom.app F)) ≪≫
-    graphKernelPullbackIso j F G (φ ≫ (restrictFunctorIsoPullback j).hom.app F)
+      (AlgebraicGeometry.Scheme.Modules.graphKernel j F G (φ ≫ (restrictFunctorIsoPullback j).hom.app F)) ≪≫
+    AlgebraicGeometry.Scheme.Modules.graphKernelPullbackIso j F G (φ ≫ (restrictFunctorIsoPullback j).hom.app F)
 
 /-- Under `restrictGraphKernelIso`, the restriction of the graph projection is `φ`. -/
 lemma restrictGraphKernelIso_hom_comp (φ : G ⟶ F.restrict j) :
     (restrictGraphKernelIso j F G φ).hom ≫ φ =
       (restrictFunctor j).map
-        (graphKernelProjection j F G (φ ≫ (restrictFunctorIsoPullback j).hom.app F)) := by
+        (AlgebraicGeometry.Scheme.Modules.graphKernelProjection j F G (φ ≫ (restrictFunctorIsoPullback j).hom.app F)) := by
   refine (cancel_mono ((restrictFunctorIsoPullback j).hom.app F)).1 ?_
   rw [restrictGraphKernelIso, Iso.trans_hom, Category.assoc, Category.assoc,
-    graphKernelPullbackIso_hom_comp]
+    AlgebraicGeometry.Scheme.Modules.graphKernelPullbackIso_hom_comp]
   exact ((restrictFunctorIsoPullback j).hom.naturality _).symm
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 end AlgebraicGeometry
 
 end
+end Stacks

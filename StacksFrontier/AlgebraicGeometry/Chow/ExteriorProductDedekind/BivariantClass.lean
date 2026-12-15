@@ -138,8 +138,8 @@ variable {C : ChowSituation.{u}} (hC : IsDedekindChowBase C) {X Y Z : Scheme.{u}
 `Stacks.Chow.mixedCommuteHom`, with the structure morphism `qT` of the test scheme and the test
 morphism `t'` of `X ×_S T` given as morphisms equal to `t ≫ sZ` and `pullback.snd sX qT ≫ t`. -/
 def mixedCommuteHomOfEq {T : Scheme.{u}} (t : T ⟶ Z) (qT : T ⟶ C.S) (hqT : t ≫ sZ = qT)
-    (t' : pullback sX qT ⟶ Z) (ht' : pullback.snd sX qT ≫ t = t') :
-    pullback sX (pullback.fst w t ≫ (w ≫ sZ)) ⟶ pullback w t' :=
+    (t' : Limits.pullback sX qT ⟶ Z) (ht' : pullback.snd sX qT ≫ t = t') :
+    Limits.pullback sX (pullback.fst w t ≫ (w ≫ sZ)) ⟶ Limits.pullback w t' :=
   pullback.lift (pullback.snd sX (pullback.fst w t ≫ (w ≫ sZ)) ≫ pullback.fst w t)
     (pullback.lift (pullback.fst sX (pullback.fst w t ≫ (w ≫ sZ)))
       (pullback.snd sX (pullback.fst w t ≫ (w ≫ sZ)) ≫ pullback.snd w t)
@@ -163,7 +163,7 @@ theorem mixedCommuteHomOfEq_eq {T : Scheme.{u}} (t : T ⟶ Z) :
 
 /-- `Stacks.Chow.mixedCommuteHomOfEq` is an isomorphism. -/
 instance isIso_mixedCommuteHomOfEq {T : Scheme.{u}} (t : T ⟶ Z) (qT : T ⟶ C.S)
-    (hqT : t ≫ sZ = qT) (t' : pullback sX qT ⟶ Z) (ht' : pullback.snd sX qT ≫ t = t') :
+    (hqT : t ≫ sZ = qT) (t' : Limits.pullback sX qT ⟶ Z) (ht' : pullback.snd sX qT ≫ t = t') :
     IsIso (mixedCommuteHomOfEq sX sZ w t qT hqT t' ht') := by
   subst hqT ht'
   rw [mixedCommuteHomOfEq_eq]
@@ -173,7 +173,7 @@ omit [LocallyOfFiniteType sX] [LocallyOfFiniteType sZ] [LocallyOfFiniteType w] i
 /-- The composite of `Stacks.Chow.mixedCommuteHomOfEq` with the projection to `Y`. -/
 @[reassoc (attr := simp)]
 theorem mixedCommuteHomOfEq_fst {T : Scheme.{u}} (t : T ⟶ Z) (qT : T ⟶ C.S)
-    (hqT : t ≫ sZ = qT) (t' : pullback sX qT ⟶ Z) (ht' : pullback.snd sX qT ≫ t = t') :
+    (hqT : t ≫ sZ = qT) (t' : Limits.pullback sX qT ⟶ Z) (ht' : pullback.snd sX qT ≫ t = t') :
     mixedCommuteHomOfEq sX sZ w t qT hqT t' ht' ≫ pullback.fst w t' =
       pullback.snd sX (pullback.fst w t ≫ (w ≫ sZ)) ≫ pullback.fst w t :=
   pullback.lift_fst _ _ _
@@ -182,7 +182,7 @@ omit [LocallyOfFiniteType sX] [LocallyOfFiniteType sZ] [LocallyOfFiniteType w] i
 /-- The composite of `Stacks.Chow.mixedCommuteHomOfEq` with the projection to `X`. -/
 @[reassoc (attr := simp)]
 theorem mixedCommuteHomOfEq_snd_fst {T : Scheme.{u}} (t : T ⟶ Z) (qT : T ⟶ C.S)
-    (hqT : t ≫ sZ = qT) (t' : pullback sX qT ⟶ Z) (ht' : pullback.snd sX qT ≫ t = t') :
+    (hqT : t ≫ sZ = qT) (t' : Limits.pullback sX qT ⟶ Z) (ht' : pullback.snd sX qT ≫ t = t') :
     mixedCommuteHomOfEq sX sZ w t qT hqT t' ht' ≫ pullback.snd w t' ≫ pullback.fst sX qT =
       pullback.fst sX (pullback.fst w t ≫ (w ≫ sZ)) := by
   rw [mixedCommuteHomOfEq, pullback.lift_snd_assoc, pullback.lift_fst]
@@ -191,7 +191,7 @@ omit [LocallyOfFiniteType sX] [LocallyOfFiniteType sZ] [LocallyOfFiniteType w] i
 /-- The composite of `Stacks.Chow.mixedCommuteHomOfEq` with the projection to `T`. -/
 @[reassoc (attr := simp)]
 theorem mixedCommuteHomOfEq_snd_snd {T : Scheme.{u}} (t : T ⟶ Z) (qT : T ⟶ C.S)
-    (hqT : t ≫ sZ = qT) (t' : pullback sX qT ⟶ Z) (ht' : pullback.snd sX qT ≫ t = t') :
+    (hqT : t ≫ sZ = qT) (t' : Limits.pullback sX qT ⟶ Z) (ht' : pullback.snd sX qT ≫ t = t') :
     mixedCommuteHomOfEq sX sZ w t qT hqT t' ht' ≫ pullback.snd w t' ≫ pullback.snd sX qT =
       pullback.snd sX (pullback.fst w t ≫ (w ≫ sZ)) ≫ pullback.snd w t := by
   rw [mixedCommuteHomOfEq, pullback.lift_snd_assoc, pullback.lift_snd]
@@ -199,7 +199,7 @@ theorem mixedCommuteHomOfEq_snd_snd {T : Scheme.{u}} (t : T ⟶ Z) (qT : T ⟶ C
 omit [LocallyOfFiniteType sX] [LocallyOfFiniteType sZ] [LocallyOfFiniteType w] in
 /-- `Stacks.Chow.mixedCommuteHomOfEq` commutes with the structure morphisms to `S`. -/
 theorem mixedCommuteHomOfEq_comp_structureMorphism {T : Scheme.{u}} (t : T ⟶ Z)
-    (qT : T ⟶ C.S) (hqT : t ≫ sZ = qT) (t' : pullback sX qT ⟶ Z)
+    (qT : T ⟶ C.S) (hqT : t ≫ sZ = qT) (t' : Limits.pullback sX qT ⟶ Z)
     (ht' : pullback.snd sX qT ≫ t = t') :
     mixedCommuteHomOfEq sX sZ w t qT hqT t' ht' ≫ (pullback.fst w t' ≫ (w ≫ sZ)) =
       pullback.fst sX (pullback.fst w t ≫ (w ≫ sZ)) ≫ sX := by
@@ -209,7 +209,7 @@ theorem mixedCommuteHomOfEq_comp_structureMorphism {T : Scheme.{u}} (t : T ⟶ Z
 omit [LocallyOfFiniteType sX] [LocallyOfFiniteType sZ] in
 /-- The structure morphism `X ×_S T ⟶ X ⟶ S` equals `t' ≫ sZ`. -/
 theorem pullbackFst_comp_structureMorphism_of_eq {T : Scheme.{u}} (t : T ⟶ Z) (qT : T ⟶ C.S)
-    (hqT : t ≫ sZ = qT) (t' : pullback sX qT ⟶ Z) (ht' : pullback.snd sX qT ≫ t = t') :
+    (hqT : t ≫ sZ = qT) (t' : Limits.pullback sX qT ⟶ Z) (ht' : pullback.snd sX qT ≫ t = t') :
     pullback.fst sX qT ≫ sX = t' ≫ sZ := by
   rw [← ht', Category.assoc, hqT, pullback.condition]
 
@@ -222,7 +222,7 @@ the structure morphism `qT` of the test scheme and the test morphism `t'` of `X 
 morphisms equal to `t ≫ sZ` and `pr ≫ t`. -/
 theorem exteriorProductDedekindChowTensor_cap_comm_of_eq {T : Scheme.{u}} (t : T ⟶ Z)
     [LocallyOfFiniteType t] (qT : T ⟶ C.S) [LocallyOfFiniteType qT] (hqT : t ≫ sZ = qT)
-    (t' : pullback sX qT ⟶ Z) [LocallyOfFiniteType t'] (ht' : pullback.snd sX qT ≫ t = t')
+    (t' : Limits.pullback sX qT ⟶ Z) [LocallyOfFiniteType t'] (ht' : pullback.snd sX qT ≫ t = t')
     (α : chowGroup C sX n) (β : chowGroup C (t ≫ sZ) m) :
     chowPushforwardOfIso C (pullback.fst sX (pullback.fst w t ≫ (w ≫ sZ)) ≫ sX)
         (pullback.fst w t' ≫ (w ≫ sZ)) (mixedCommuteHomOfEq sX sZ w t qT hqT t' ht')
@@ -409,7 +409,7 @@ theorem exteriorProductDedekindChowTensor_gysinChowOfInvertible {T : Scheme.{u}}
     (s : Γ(L, ⊤)) (n k : ℤ) (α : chowGroup C sX n) (β : chowGroup C g (k + 1)) :
     properChowPushforward C
         (pullback.fst sX ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≫ sX)
-        ((Stacks.Divisors.zeroScheme (pullback sX g)
+        ((Stacks.Divisors.zeroScheme (Limits.pullback sX g)
           ((Scheme.Modules.pullback (pullback.snd sX g)).obj L)
           (AlgebraicGeometry.pullbackGlobalSections (pullback.snd sX g) L s)).subschemeι ≫
           pullback.fst sX g ≫ sX)
@@ -466,7 +466,7 @@ theorem exteriorProductDedekindChowTensor_gysinChowOfInvertible {T : Scheme.{u}}
     refine (cancel_mono (gysinTripleDivisor L s t').subschemeι).1 ?_
     rw [Category.assoc, Category.assoc, hinvι]
     change _ ≫ (bivariantDivisorBaseChangeIso sX g L s).hom ≫ (Stacks.Divisors.zeroScheme
-      (pullback sX g) ((Scheme.Modules.pullback (pullback.snd sX g)).obj L)
+      (Limits.pullback sX g) ((Scheme.Modules.pullback (pullback.snd sX g)).obj L)
       (AlgebraicGeometry.pullbackGlobalSections (pullback.snd sX g) L s)).subschemeι = _
     rw [bivariantDivisorBaseChangeIso_hom_subschemeι]
     exact bivariantBaseChangeMap_comp_eq_mixedCommuteHomOfEq_comp_snd sX g
@@ -475,7 +475,7 @@ theorem exteriorProductDedekindChowTensor_gysinChowOfInvertible {T : Scheme.{u}}
     (Stacks.Divisors.zeroScheme T L s).subschemeι (𝟙 T) g (Category.id_comp g) t'
     (Category.comp_id t')
   have hinvbase : (gysinDivisorBaseChangeIso L s t').inv ≫
-      ((Stacks.Divisors.zeroScheme (pullback sX g)
+      ((Stacks.Divisors.zeroScheme (Limits.pullback sX g)
         ((Scheme.Modules.pullback (pullback.snd sX g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd sX g) L s)).subschemeι ≫
           pullback.fst sX g ≫ sX) =
@@ -484,7 +484,7 @@ theorem exteriorProductDedekindChowTensor_gysinChowOfInvertible {T : Scheme.{u}}
     rw [Iso.inv_comp_eq, gysinDivisorBaseChangeIso_hom_comp_structureMorphism,
       pullback.condition]
   have hw : (M ≫ (gysinDivisorBaseChangeIso L s t').inv) ≫
-      ((Stacks.Divisors.zeroScheme (pullback sX g)
+      ((Stacks.Divisors.zeroScheme (Limits.pullback sX g)
         ((Scheme.Modules.pullback (pullback.snd sX g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd sX g) L s)).subschemeι ≫
           pullback.fst sX g ≫ sX) =
@@ -493,7 +493,7 @@ theorem exteriorProductDedekindChowTensor_gysinChowOfInvertible {T : Scheme.{u}}
   refine (heq_of_eq (properChowPushforward_comp_apply C
     (pullback.fst sX (ε ≫ (Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≫ sX)
     (pullback.fst sX ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≫ sX)
-    ((Stacks.Divisors.zeroScheme (pullback sX g)
+    ((Stacks.Divisors.zeroScheme (Limits.pullback sX g)
         ((Scheme.Modules.pullback (pullback.snd sX g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd sX g) L s)).subschemeι ≫
           pullback.fst sX g ≫ sX)
@@ -507,7 +507,7 @@ theorem exteriorProductDedekindChowTensor_gysinChowOfInvertible {T : Scheme.{u}}
     (pullback.fst sX (ε ≫ (Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≫ sX)
     (pullback.fst (Stacks.Divisors.zeroScheme T L s).subschemeι t' ≫
         ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g))
-    ((Stacks.Divisors.zeroScheme (pullback sX g)
+    ((Stacks.Divisors.zeroScheme (Limits.pullback sX g)
         ((Scheme.Modules.pullback (pullback.snd sX g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd sX g) L s)).subschemeι ≫
           pullback.fst sX g ≫ sX)
@@ -540,7 +540,7 @@ theorem exteriorProductDedekindChowTensor_gysinChowOfInvertible {T : Scheme.{u}}
       (gysinTripleDivisor L s t').subschemeι ≫ (t' ≫ g) :=
     gysinDivisorBaseChangeIso_hom_comp_structureMorphism L s C g t'
   have hw' : ((gysinDivisorBaseChangeIso L s t').hom ≫ (gysinDivisorBaseChangeIso L s t').inv) ≫
-      ((Stacks.Divisors.zeroScheme (pullback sX g)
+      ((Stacks.Divisors.zeroScheme (Limits.pullback sX g)
         ((Scheme.Modules.pullback (pullback.snd sX g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd sX g) L s)).subschemeι ≫
           pullback.fst sX g ≫ sX) = (gysinTripleDivisor L s t').subschemeι ≫ (t' ≫ g) := by

@@ -62,10 +62,11 @@ from `StacksFrontier/RingTheory/Henselian/Henselization/TensorProduct.lean`.
 henselization, tensor product, unique prime, ind-étale, universe
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe uR uRp uRh uS uSq uSh uLr uLs
 
@@ -218,7 +219,7 @@ private theorem indEtale_isHenselization_atPrime
     [Algebra A Ap] (p : Ideal A) [p.IsPrime] [IsLocalization.AtPrime Ap p]
     (L : Type*) [Field L] [Algebra (ResidueField Ap) L]
     [CommRing Ah] [IsLocalRing Ah] [Algebra Ap Ah] [Algebra A Ah] [IsScalarTower A Ap Ah]
-    [IsHenselization Ap L Ah] : IndEtale A Ah :=
+    [IsLocalRing.IsHenselization Ap L Ah] : IndEtale A Ah :=
   indEtale_comp (indEtale_atPrime (B := Ap) p) (indEtale_of_isHenselization (R := Ap) L (Rh := Ah))
 
 /-- **The henselization at the prime induced by a local map**, at independent universes. Let `Rh`
@@ -237,8 +238,8 @@ theorem exists_isHenselization_localization_tensorProduct
     [CommRing Rh] [IsLocalRing Rh] [Algebra R Rh] [Algebra Rp Rh] [IsScalarTower R Rp Rh]
     [CommRing Sh] [IsLocalRing Sh] [Algebra R Sh] [Algebra S Sh] [Algebra Sq Sh]
     [IsScalarTower R S Sh] [IsScalarTower S Sq Sh]
-    {Lr : Type uLr} [Field Lr] [Algebra (ResidueField Rp) Lr] [IsHenselization Rp Lr Rh]
-    {Ls : Type uLs} [Field Ls] [Algebra (ResidueField Sq) Ls] [IsHenselization Sq Ls Sh]
+    {Lr : Type uLr} [Field Lr] [Algebra (ResidueField Rp) Lr] [IsLocalRing.IsHenselization Rp Lr Rh]
+    {Ls : Type uLs} [Field Ls] [Algebra (ResidueField Sq) Ls] [IsLocalRing.IsHenselization Sq Ls Sh]
     (f : Rh →ₐ[R] Sh) (hf : IsLocalHom f) :
     let g : Rh ⊗[R] S →ₐ[R] Sh :=
       Algebra.TensorProduct.lift f (IsScalarTower.toAlgHom R S Sh) fun _ _ => .all _ _
@@ -252,14 +253,14 @@ theorem exists_isHenselization_localization_tensorProduct
         ∃ _ : IsLocalHom (algebraMap (Localization.AtPrime Q) Sh),
           ∃ algRes : Algebra (ResidueField (Localization.AtPrime Q)) Ls,
             letI := algRes
-            IsHenselization (Localization.AtPrime Q) Ls Sh ∧
+            IsLocalRing.IsHenselization (Localization.AtPrime Q) Ls Sh ∧
               (IsSepClosure (ResidueField Sq) Ls →
                 IsSepClosure (ResidueField (Localization.AtPrime Q)) Ls) ∧
               (algebraMap (Localization.AtPrime Q) Sh).comp
                 (algebraMap (Rh ⊗[R] S) (Localization.AtPrime Q)) = g.toRingHom := by
   have hRh : IndEtale R Rh := indEtale_isHenselization_atPrime Rp p Lr
   have hSh : IndEtale S Sh := indEtale_isHenselization_atPrime Sq q Ls
-  have : IsLocalHom (algebraMap Sq Sh) := IsHenselization.isLocalHom (L := Ls)
+  have : IsLocalHom (algebraMap Sq Sh) := IsLocalRing.IsHenselization.isLocalHom (L := Ls)
   obtain ⟨Q, hQ, hl, hr, hQg, alg, hc, hcomp, hi, algB, hBU, hBUC⟩ :=
     exists_indEtale_localization_tensorProduct (B := Sq) q hRh hSh f hf
   let := alg
@@ -293,10 +294,10 @@ theorem henselization_tensorProduct_at_unique_prime
     [CommRing Sq] [IsLocalRing Sq] [Algebra S Sq] [IsLocalization.AtPrime Sq q]
     [Algebra R Sq] [Algebra Rp Sq] [IsScalarTower R S Sq] [IsScalarTower R Rp Sq]
     [CommRing Rh] [IsLocalRing Rh] [Algebra R Rh] [Algebra Rp Rh]
-    [IsScalarTower R Rp Rh] [IsHenselization Rp (ResidueField Rp) Rh]
+    [IsScalarTower R Rp Rh] [IsLocalRing.IsHenselization Rp (ResidueField Rp) Rh]
     [CommRing Sh] [IsLocalRing Sh] [Algebra R Sh] [Algebra S Sh] [Algebra Rp Sh]
     [Algebra Sq Sh] [IsScalarTower R S Sh] [IsScalarTower S Sq Sh]
-    [IsScalarTower Rp Sq Sh] [IsHenselization Sq (ResidueField Sq) Sh] :
+    [IsScalarTower Rp Sq Sh] [IsLocalRing.IsHenselization Sq (ResidueField Sq) Sh] :
     ∃ f : Rh →ₐ[R] Sh,
       IsLocalHom f ∧
       f.toRingHom.comp (algebraMap Rp Rh) = algebraMap Rp Sh ∧
@@ -318,14 +319,14 @@ theorem henselization_tensorProduct_at_unique_prime
         ∃ alg : Algebra (Localization.AtPrime Q) Sh,
           letI : Algebra (Localization.AtPrime Q) Sh := alg
           ∃ _ : IsLocalHom (algebraMap (Localization.AtPrime Q) Sh),
-            IsHenselization (Localization.AtPrime Q)
+            IsLocalRing.IsHenselization (Localization.AtPrime Q)
                 (ResidueField (Localization.AtPrime Q)) Sh ∧
               (algebraMap (Localization.AtPrime Q) Sh).comp
                   (algebraMap (Rh ⊗[R] S) (Localization.AtPrime Q)) = g.toRingHom := by
   have hRh : IndEtale R Rh := indEtale_isHenselization_atPrime Rp p (ResidueField Rp)
   have hSh : IndEtale S Sh := indEtale_isHenselization_atPrime Sq q (ResidueField Sq)
-  have : HenselianLocalRing Sh := IsHenselization.henselian (R := Sq) (L := ResidueField Sq)
-  have : IsLocalHom (algebraMap Sq Sh) := IsHenselization.isLocalHom (L := ResidueField Sq)
+  have : HenselianLocalRing Sh := IsLocalRing.IsHenselization.henselian (R := Sq) (L := ResidueField Sq)
+  have : IsLocalHom (algebraMap Sq Sh) := IsLocalRing.IsHenselization.isLocalHom (L := ResidueField Sq)
   have : IsLocalHom (algebraMap Rp Sq) := isLocalHom_of_localizations p q
   have : IsLocalHom (algebraMap Rp Sh) := by
     rw [IsScalarTower.algebraMap_eq Rp Sq Sh]; infer_instance
@@ -347,16 +348,17 @@ theorem henselization_tensorProduct_at_unique_prime
   have hres : Function.Surjective
       (ResidueField.map (algebraMap (Localization.AtPrime Q) Sh)) :=
     residueFieldMap_surjective_of_tower (A := Sq)
-      (IsHenselization.residueField_map_bijective (R := Sq) (Rh := Sh)).2
+      (IsLocalRing.IsHenselization.residueField_map_bijective (R := Sq) (Rh := Sh)).2
   refine ⟨Q, hQ, hl, hr, hQg, ?_, alg, hc,
     isHenselization_of_indEtale_of_surjective hi hres, hcomp⟩
   intro Q' hQ' hleft hright
-  have : IsLocalHom (algebraMap Rp Rh) := IsHenselization.isLocalHom (L := ResidueField Rp)
+  have : IsLocalHom (algebraMap Rp Rh) := IsLocalRing.IsHenselization.isLocalHom (L := ResidueField Rp)
   exact tensorProduct_prime_eq_of_residue
     (surjectiveOnStalks_residue_of_localization p.primeCompl
-      (IsHenselization.residueField_map_bijective (R := Rp) (Rh := Rh)).2) Q' Q hleft hl
+      (IsLocalRing.IsHenselization.residueField_map_bijective (R := Rp) (Rh := Rh)).2) Q' Q hleft hl
     (hright.trans hr.symm)
 
 end StacksDraft
 
 end
+end Stacks

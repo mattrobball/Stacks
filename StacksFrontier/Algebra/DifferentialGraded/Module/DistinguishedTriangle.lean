@@ -60,6 +60,7 @@ compatible pair, which is what `nonempty_compatibleSplittings` does: replacing `
 
 @[expose] public section
 
+namespace Stacks
 namespace DifferentialGradedModule
 
 open CategoryTheory
@@ -202,3 +203,4 @@ theorem isDistinguishedTriangle_of_iso
   ⟨K, L, M, f, g, hfg, ⟨e.symm.trans i⟩⟩
 
 end DifferentialGradedModule
+end Stacks

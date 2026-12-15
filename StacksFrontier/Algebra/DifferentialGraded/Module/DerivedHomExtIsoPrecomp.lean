@@ -85,9 +85,10 @@ Naming it once is the fix; see its own docstring.
   [Tag 0FQR](https://stacks.math.columbia.edu/tag/0FQR).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -132,7 +133,7 @@ def precompShiftCohomologyNatTrans (f : M ⟶ N) (n : ℤ) :
   Functor.whiskerRight (precompToDerivedNatTrans f) (extCohomologyFunctor A n)
 
 /-- The component of `DifferentialGraded.Bimodule.precompShiftCohomologyNatTrans`. -/
-theorem precompShiftCohomologyNatTrans_app (f : M ⟶ N) (n : ℤ) (X : HomotopyCategory B) :
+theorem precompShiftCohomologyNatTrans_app (f : M ⟶ N) (n : ℤ) (X : DifferentialGradedModule.HomotopyCategory B) :
     (precompShiftCohomologyNatTrans f n).app X =
       (extCohomologyFunctor A n).map
         ((quasiIsomorphisms' A).Q.map ((precompHomotopyNatTrans f).app X)) :=
@@ -142,7 +143,7 @@ theorem precompShiftCohomologyNatTrans_app (f : M ⟶ N) (n : ℤ) (X : Homotopy
 
 /-- The component of `DifferentialGradedModule.homShiftCohomologyUliftIso` is the universe lift of
 the component of `DifferentialGradedModule.homShiftCohomologyIso`. -/
-theorem homShiftCohomologyUliftIso_hom_app (L : Bimodule A B) (n : ℤ) (X : HomotopyCategory B) :
+theorem homShiftCohomologyUliftIso_hom_app (L : Bimodule A B) (n : ℤ) (X : DifferentialGradedModule.HomotopyCategory B) :
     (homShiftCohomologyUliftIso A B L.rightModule L.leftAction n).hom.app X =
       (ModuleCat.uliftFunctor.{u + 1, u} R).map
         ((homShiftCohomologyIso A B L.rightModule L.leftAction n).hom.app X) :=
@@ -150,7 +151,7 @@ theorem homShiftCohomologyUliftIso_hom_app (L : Bimodule A B) (n : ℤ) (X : Hom
 
 /-- The component of `DifferentialGradedModule.extFunctorRestrictedIso` is the co-Yoneda functor
 applied to the comparison of the localization with the shift. -/
-theorem extFunctorRestrictedIso_inv_app (L : Bimodule A B) (n : ℤ) (X : HomotopyCategory B) :
+theorem extFunctorRestrictedIso_inv_app (L : Bimodule A B) (n : ℤ) (X : DifferentialGradedModule.HomotopyCategory B) :
     (extFunctorRestrictedIso B L.rightModule n).inv.app X =
       ((linearCoyoneda R (derivedCategory' B)).obj
           (Opposite.op ((quasiIsomorphisms' B).Q.obj
@@ -185,14 +186,14 @@ The four squares composed here are the naturality of
 `DifferentialGradedModule.degreeZeroCohomologyOnLocalizationIso'`, Tag 0FQR in the bimodule and
 Tag 09LC in the bimodule. -/
 theorem homShiftCohomologyIso_precompHomotopyNatTrans (f : M ⟶ N) (n : ℤ)
-    (X : HomotopyCategory B) :
+    (X : DifferentialGradedModule.HomotopyCategory B) :
     (degreeZeroCohomologyOnLocalization' A).map
           ((CategoryTheory.shiftFunctor (derivedCategory' A) n).map
             ((quasiIsomorphisms' A).Q.map ((precompHomotopyNatTrans f).app X))) ≫
         (homShiftCohomologyIso A B M.rightModule M.leftAction n).hom.app X =
       (homShiftCohomologyIso A B N.rightModule N.leftAction n).hom.app X ≫
         (coyonedaPrecompHomotopyCategory f).app
-          ((CategoryTheory.shiftFunctor (HomotopyCategory B) n).obj X) := by
+          ((CategoryTheory.shiftFunctor (DifferentialGradedModule.HomotopyCategory B) n).obj X) := by
   have c1 : (degreeZeroCohomologyOnLocalization' A).map
         ((CategoryTheory.shiftFunctor (derivedCategory' A) n).map
           ((quasiIsomorphisms' A).Q.map ((precompHomotopyNatTrans f).app X))) ≫
@@ -204,31 +205,31 @@ theorem homShiftCohomologyIso_precompHomotopyNatTrans (f : M ⟶ N) (n : ℤ)
           ((homHomotopyCategoryFunctor A B N.rightModule N.leftAction).obj X)) ≫
       (degreeZeroCohomologyOnLocalization' A).map
         ((quasiIsomorphisms' A).Q.map
-          ((CategoryTheory.shiftFunctor (HomotopyCategory A) n).map
+          ((CategoryTheory.shiftFunctor (DifferentialGradedModule.HomotopyCategory A) n).map
             ((precompHomotopyNatTrans f).app X))) := by
     exact map_comp_eq_map_comp _ (((quasiIsomorphisms' A).Q.commShiftIso n).inv.naturality
       ((precompHomotopyNatTrans f).app X))
   have c2 : (degreeZeroCohomologyOnLocalization' A).map
         ((quasiIsomorphisms' A).Q.map
-          ((CategoryTheory.shiftFunctor (HomotopyCategory A) n).map
+          ((CategoryTheory.shiftFunctor (DifferentialGradedModule.HomotopyCategory A) n).map
             ((precompHomotopyNatTrans f).app X))) ≫
       (degreeZeroCohomologyOnLocalizationIso' A).hom.app
-        ((CategoryTheory.shiftFunctor (HomotopyCategory A) n).obj
+        ((CategoryTheory.shiftFunctor (DifferentialGradedModule.HomotopyCategory A) n).obj
           ((homHomotopyCategoryFunctor A B M.rightModule M.leftAction).obj X)) =
       (degreeZeroCohomologyOnLocalizationIso' A).hom.app
-        ((CategoryTheory.shiftFunctor (HomotopyCategory A) n).obj
+        ((CategoryTheory.shiftFunctor (DifferentialGradedModule.HomotopyCategory A) n).obj
           ((homHomotopyCategoryFunctor A B N.rightModule N.leftAction).obj X)) ≫
       (degreeZeroCohomologyOnHomotopy' A).map
-        ((CategoryTheory.shiftFunctor (HomotopyCategory A) n).map
+        ((CategoryTheory.shiftFunctor (DifferentialGradedModule.HomotopyCategory A) n).map
           ((precompHomotopyNatTrans f).app X)) :=
     (degreeZeroCohomologyOnLocalizationIso' A).hom.naturality
-      ((CategoryTheory.shiftFunctor (HomotopyCategory A) n).map
+      ((CategoryTheory.shiftFunctor (DifferentialGradedModule.HomotopyCategory A) n).map
         ((precompHomotopyNatTrans f).app X))
   have h0FQR := NatTrans.congr_app
     (homHomotopyCategoryFunctorShiftIso_precompHomotopyNatTrans f n) X
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app] at h0FQR
   have c3 : (degreeZeroCohomologyOnHomotopy' A).map
-        ((CategoryTheory.shiftFunctor (HomotopyCategory A) n).map
+        ((CategoryTheory.shiftFunctor (DifferentialGradedModule.HomotopyCategory A) n).map
           ((precompHomotopyNatTrans f).app X)) ≫
       (degreeZeroCohomologyOnHomotopy' A).map
         ((homHomotopyCategoryFunctorShiftIso A B M.rightModule M.leftAction n).hom.app X) =
@@ -236,10 +237,10 @@ theorem homShiftCohomologyIso_precompHomotopyNatTrans (f : M ⟶ N) (n : ℤ)
         ((homHomotopyCategoryFunctorShiftIso A B N.rightModule N.leftAction n).hom.app X) ≫
       (degreeZeroCohomologyOnHomotopy' A).map
         ((precompHomotopyNatTrans f).app
-          ((CategoryTheory.shiftFunctor (HomotopyCategory B) n).obj X)) := by
+          ((CategoryTheory.shiftFunctor (DifferentialGradedModule.HomotopyCategory B) n).obj X)) := by
     exact map_comp_eq_map_comp _ h0FQR
   have c4 := NatTrans.congr_app (homCohomologyZeroNatIso_precompHomotopyNatTrans f)
-    ((CategoryTheory.shiftFunctor (HomotopyCategory B) n).obj X)
+    ((CategoryTheory.shiftFunctor (DifferentialGradedModule.HomotopyCategory B) n).obj X)
   simp only [NatTrans.comp_app, Functor.whiskerRight_app] at c4
   simp only [homShiftCohomologyIso, Iso.trans_hom, NatTrans.comp_app,
     Functor.isoWhiskerRight_hom, Functor.isoWhiskerLeft_hom, Functor.whiskerRight_app,
@@ -248,15 +249,15 @@ theorem homShiftCohomologyIso_precompHomotopyNatTrans (f : M ⟶ N) (n : ℤ)
   rw [← Category.assoc, c1, Category.assoc,
     ← Category.assoc ((degreeZeroCohomologyOnLocalization' A).map
       ((quasiIsomorphisms' A).Q.map
-        ((CategoryTheory.shiftFunctor (HomotopyCategory A) n).map
+        ((CategoryTheory.shiftFunctor (DifferentialGradedModule.HomotopyCategory A) n).map
           ((precompHomotopyNatTrans f).app X)))), c2, Category.assoc,
     ← Category.assoc ((degreeZeroCohomologyOnHomotopy' A).map
-      ((CategoryTheory.shiftFunctor (HomotopyCategory A) n).map
+      ((CategoryTheory.shiftFunctor (DifferentialGradedModule.HomotopyCategory A) n).map
         ((precompHomotopyNatTrans f).app X))), c3, Category.assoc, c4]
 
 /-- The localization map on morphism modules carries precomposition on `K(B, d)` to precomposition
 on `D(B, d)`: this is the functoriality of the localization functor. -/
-theorem coyonedaLocalizationMap_coyonedaPrecomp (f : M ⟶ N) (Y : HomotopyCategory B) :
+theorem coyonedaLocalizationMap_coyonedaPrecomp (f : M ⟶ N) (Y : DifferentialGradedModule.HomotopyCategory B) :
     (ModuleCat.uliftFunctor.{u + 1, u} R).map ((coyonedaPrecompHomotopyCategory f).app Y) ≫
         (coyonedaLocalizationMap B M.rightModule).app Y =
       (coyonedaLocalizationMap B N.rightModule).app Y ≫
@@ -266,10 +267,10 @@ theorem coyonedaLocalizationMap_coyonedaPrecomp (f : M ⟶ N) (Y : HomotopyCateg
 
 /-- Precomposition on `Ext` is compatible with the transport of the shift across the
 localization. -/
-theorem extFunctorRestrictedIso_extFunctorPrecomp (f : M ⟶ N) (n : ℤ) (X : HomotopyCategory B) :
+theorem extFunctorRestrictedIso_extFunctorPrecomp (f : M ⟶ N) (n : ℤ) (X : DifferentialGradedModule.HomotopyCategory B) :
     (coyonedaPrecompDerivedCategory f).app
           ((quasiIsomorphisms' B).Q.obj
-            ((CategoryTheory.shiftFunctor (HomotopyCategory B) n).obj X)) ≫
+            ((CategoryTheory.shiftFunctor (DifferentialGradedModule.HomotopyCategory B) n).obj X)) ≫
         (extFunctorRestrictedIso B M.rightModule n).inv.app X =
       (extFunctorRestrictedIso B N.rightModule n).inv.app X ≫
         (extFunctorPrecomp f n).app ((quasiIsomorphisms' B).Q.obj X) := by
@@ -290,24 +291,24 @@ theorem extComparisonUnit_precompToDerivedNatTrans (f : M ⟶ N) (n : ℤ) :
         (homShiftCohomologyUliftIso A B M.rightModule M.leftAction n).hom.app X =
       (homShiftCohomologyUliftIso A B N.rightModule N.leftAction n).hom.app X ≫
       (ModuleCat.uliftFunctor.{u + 1, u} R).map ((coyonedaPrecompHomotopyCategory f).app
-        ((CategoryTheory.shiftFunctor (HomotopyCategory B) n).obj X)) := by
+        ((CategoryTheory.shiftFunctor (DifferentialGradedModule.HomotopyCategory B) n).obj X)) := by
     rw [homShiftCohomologyUliftIso_hom_app, homShiftCohomologyUliftIso_hom_app]
     exact map_comp_eq_map_comp (ModuleCat.uliftFunctor.{u + 1, u} R)
       (homShiftCohomologyIso_precompHomotopyNatTrans f n X)
   have hb := coyonedaLocalizationMap_coyonedaPrecomp f
-    ((CategoryTheory.shiftFunctor (HomotopyCategory B) n).obj X)
+    ((CategoryTheory.shiftFunctor (DifferentialGradedModule.HomotopyCategory B) n).obj X)
   have hc := extFunctorRestrictedIso_extFunctorPrecomp f n X
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, extComparisonUnit_app, Category.assoc]
   rw [← Category.assoc, ha, Category.assoc,
     ← Category.assoc ((ModuleCat.uliftFunctor.{u + 1, u} R).map
       ((coyonedaPrecompHomotopyCategory f).app
-        ((CategoryTheory.shiftFunctor (HomotopyCategory B) n).obj X))), hb, Category.assoc, hc]
+        ((CategoryTheory.shiftFunctor (DifferentialGradedModule.HomotopyCategory B) n).obj X))), hb, Category.assoc, hc]
 
 /-! ### The square on the derived category -/
 
 /-- The component of the comparison map of Tag 09LI followed by degree-`n` cohomology. -/
 theorem extCohomologyComparisonUnit_app (L : Bimodule A B)
-    (D : DerivedHomData A B L.rightModule L.leftAction) (n : ℤ) (X : HomotopyCategory B) :
+    (D : DerivedHomData A B L.rightModule L.leftAction) (n : ℤ) (X : DifferentialGradedModule.HomotopyCategory B) :
     (extCohomologyComparisonUnit A B L.rightModule L.leftAction D n).app X =
       (extCohomologyFunctor A n).map (D.comparison.app X) :=
   Category.comp_id _
@@ -387,3 +388,4 @@ theorem extLinearEquiv_derivedPrecomp (DN : DerivedHomData A B N.rightModule N.l
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

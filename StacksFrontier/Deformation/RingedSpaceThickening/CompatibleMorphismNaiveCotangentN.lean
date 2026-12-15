@@ -29,11 +29,12 @@ in the derived category the projection to `𝖭𝖫(α_Y)` carries the class of 
 * `LiftGluing.Q_map_sndN_comp_conormalExtClass`: the projection to `𝖭𝖫(α_Y)` on classes.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction HomologicalComplex
-open AlgebraicGeometry.RingedSpaceThickening.CompatibleMorphism (comparisonX comparisonY)
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
+open RingedSpaceModuleAdjunction _root_.HomologicalComplex
+open _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.CompatibleMorphism (comparisonX comparisonY)
 
 universe u v w
 
@@ -49,7 +50,7 @@ theorem mapHomologicalComplex_homEquiv_symm_f {A B : Type*} [Category A] [Abelia
     [Abelian B] {L : A ⥤ B} {R : B ⥤ A} [L.Additive] [R.Additive] (adj : L ⊣ R)
     {K : CochainComplex A ℤ} {M : CochainComplex B ℤ}
     (φ : K ⟶ (R.mapHomologicalComplex (ComplexShape.up ℤ)).obj M) (i : ℤ) :
-    (((adj.mapHomologicalComplex (ComplexShape.up ℤ)).homEquiv K M).symm φ).f i =
+    ((((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).homEquiv K M).symm φ).f i =
       (adj.homEquiv _ _).symm (φ.f i) := by
   rw [Adjunction.homEquiv_counit, Adjunction.homEquiv_counit]
   rfl
@@ -74,7 +75,7 @@ def pushX : KX P ⟶ ((modulePushforward g).mapHomologicalComplex (ComplexShape.
 
 /-- **The canonical map `g^*𝖭𝖫(α_X) ⟶ 𝖭𝖫_{Y/S}`**: the transpose of `pushX`. -/
 def pullX : ((modulePullback g).mapHomologicalComplex (ComplexShape.up ℤ)).obj (KX P) ⟶ NLY g f :=
-  ((Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction g)
+  ((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction g)
     (ComplexShape.up ℤ)).homEquiv _ _).symm (pushX g P)
 
 /-- The comparison `𝖭𝖫(α_X) ⟶ 𝖭𝖫_{X/S}`, with source written as `double d_X`. -/
@@ -83,12 +84,12 @@ def compX : KX P ⟶ PresentedSquareZeroExtension.relativeComplex f := compariso
 /-- `pushX` is the comparison `𝖭𝖫(α_X) ⟶ 𝖭𝖫_{X/S}` followed by the canonical map along `g`. -/
 theorem pushX_eq : pushX g P = compX P ≫ naiveCotangentPushMap g f := by
   have h := Stacks.SheafOfModules.presentationNaiveCotangentPushMap_naturality g.hom.base
-    P.generatorsMap (𝟙 (Y.sheaf.obj ⋙ forget CommRingCat)) (Category.comp_id _)
+    P.generatorsMap (𝟙 (Y.sheaf.obj ⋙ CategoryTheory.forget CommRingCat)) (Category.comp_id _)
     (Category.comp_id _) (Category.id_comp _) (structureRingMap_comp_structureComorphism g f)
     (εX_comp g P) (underlyingPresheafMap_comp g)
   have hid := Stacks.SheafOfModules.presentationNaiveCotangentComplexMap_id.{u, u, u, u}
     (Opens.grothendieckTopology Y.carrier) (inverseImageBaseRing (g ≫ f)) Y.sheaf
-    (structureRingMap (g ≫ f)) (Y.sheaf.obj ⋙ forget CommRingCat) (𝟙 _)
+    (structureRingMap (g ≫ f)) (Y.sheaf.obj ⋙ CategoryTheory.forget CommRingCat) (𝟙 _)
   rw [hid, CategoryTheory.Functor.map_id, Category.comp_id] at h
   unfold pushX compX
   exact h
@@ -97,14 +98,14 @@ theorem pushX_eq : pushX g P = compX P ≫ naiveCotangentPushMap g f := by
 `g^*𝖭𝖫_{X/S} ⟶ 𝖭𝖫_{Y/S}`. -/
 theorem pullX_eq : pullX g P = ((modulePullback g).mapHomologicalComplex (ComplexShape.up ℤ)).map
     (compX P) ≫ pullbackNaiveCotangentMap g f := by
-  apply ((Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction g)
+  apply ((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction g)
     (ComplexShape.up ℤ)).homEquiv _ _).injective
-  refine (((Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction g)
+  refine (((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction g)
     (ComplexShape.up ℤ)).homEquiv _ _).apply_symm_apply _).trans ?_
-  refine Eq.trans ?_ ((Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction g)
+  refine Eq.trans ?_ ((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction g)
     (ComplexShape.up ℤ)).homEquiv_naturality_left _ _).symm
   refine (pushX_eq g P).trans ?_
-  exact congrArg (compX P ≫ ·) (((Adjunction.mapHomologicalComplex
+  exact congrArg (compX P ≫ ·) (((CategoryTheory.Adjunction.mapHomologicalComplex
     (modulePullbackPushforwardAdjunction g) (ComplexShape.up ℤ)).homEquiv _ _).apply_symm_apply
       (naiveCotangentPushMap g f)).symm
 
@@ -141,14 +142,14 @@ theorem NLY_X_negOne : (NLY g f).X (-1) =
     cY f g :=
   Stacks.SheafOfModules.presentationNaiveCotangentComplex_X_negOne.{u, u, u, u}
     (Opens.grothendieckTopology Y.carrier) (inverseImageBaseRing (g ≫ f)) Y.sheaf
-    (structureRingMap (g ≫ f)) (Y.sheaf.obj ⋙ forget CommRingCat) (𝟙 _)
+    (structureRingMap (g ≫ f)) (Y.sheaf.obj ⋙ CategoryTheory.forget CommRingCat) (𝟙 _)
 
 /-- `𝖭𝖫_{Y/S}` in degree `0`. -/
 theorem NLY_X_zero : (NLY g f).X 0 =
     bY f g :=
   Stacks.SheafOfModules.presentationNaiveCotangentComplex_X_zero.{u, u, u, u}
     (Opens.grothendieckTopology Y.carrier) (inverseImageBaseRing (g ≫ f)) Y.sheaf
-    (structureRingMap (g ≫ f)) (Y.sheaf.obj ⋙ forget CommRingCat) (𝟙 _)
+    (structureRingMap (g ≫ f)) (Y.sheaf.obj ⋙ CategoryTheory.forget CommRingCat) (𝟙 _)
 
 /-- The transpose of `pushX` in degree `i`, when `pushX` factors there as `a ≫ b ≫ g_* c`. -/
 private theorem pullX_f_eq_of_pushX_f {i : ℤ} {A : SheafOfModules.{u} (structureSheafRing X)}
@@ -191,7 +192,7 @@ def fstN' : complexN g P Q ⟶ double ((modulePullback g).map (dX P))
   mkHomFromDouble _ (by decide) (pullback.fst _ _ ≫ (doubleXIso₀ _ _).inv)
     (pullback.fst _ _ ≫ (doubleXIso₁ _ _ (by decide)).inv)
     (by
-      rw [Category.assoc, doubleXIso₀_inv_comp_double_d _ _ (by decide), ← Category.assoc,
+      rw [Category.assoc, HomologicalComplex.doubleXIso₀_inv_comp_double_d _ _ (by decide), ← Category.assoc,
         ← Category.assoc]
       exact congrArg (· ≫ _) (pullback.lift_fst _ _ _).symm)
     (fun k _ ↦ by rw [double_d_eq_zero₀ _ _ _ _ (by decide), comp_zero])
@@ -201,7 +202,7 @@ def sndN : complexN g P Q ⟶ KY g Q :=
   mkHomFromDouble _ (by decide) (pullback.snd _ _ ≫ (doubleXIso₀ _ _).inv)
     (pullback.snd _ _ ≫ (doubleXIso₁ _ _ (by decide)).inv)
     (by
-      rw [Category.assoc, doubleXIso₀_inv_comp_double_d _ _ (by decide), ← Category.assoc,
+      rw [Category.assoc, HomologicalComplex.doubleXIso₀_inv_comp_double_d _ _ (by decide), ← Category.assoc,
         ← Category.assoc]
       exact congrArg (· ≫ _) (pullback.lift_snd _ _ _).symm)
     (fun k _ ↦ by rw [double_d_eq_zero₀ _ _ _ _ (by decide), comp_zero])
@@ -216,7 +217,7 @@ theorem compY_f_negOne : (compY g Q).f (-1) =
       eqToHom (NLY_X_negOne (f := f) g).symm := by
   have h := Stacks.SheafOfModules.presentationNaiveCotangentComplexMap_f_negOne.{u, u, u, u}
     (Opens.grothendieckTopology Y.carrier) (inverseImageBaseRing (g ≫ f)) Q.generators
-    (Y.sheaf.obj ⋙ forget CommRingCat) Q.generatorsMap Y.sheaf (structureRingMap (g ≫ f))
+    (Y.sheaf.obj ⋙ CategoryTheory.forget CommRingCat) Q.generatorsMap Y.sheaf (structureRingMap (g ≫ f))
     Q.generatorsMap (𝟙 _) (Category.comp_id _)
   unfold compY comparisonY Stacks.SheafOfModules.naiveCotangentComplexComparison ιβ₀
   exact h
@@ -227,7 +228,7 @@ theorem compY_f_zero : (compY g Q).f 0 =
       eqToHom (NLY_X_zero (f := f) g).symm := by
   have h := Stacks.SheafOfModules.presentationNaiveCotangentComplexMap_f_zero.{u, u, u, u}
     (Opens.grothendieckTopology Y.carrier) (inverseImageBaseRing (g ≫ f)) Q.generators
-    (Y.sheaf.obj ⋙ forget CommRingCat) Q.generatorsMap Y.sheaf (structureRingMap (g ≫ f))
+    (Y.sheaf.obj ⋙ CategoryTheory.forget CommRingCat) Q.generatorsMap Y.sheaf (structureRingMap (g ≫ f))
     Q.generatorsMap (𝟙 _) (Category.comp_id _)
   unfold compY comparisonY Stacks.SheafOfModules.naiveCotangentComplexComparison ιβ₁
   exact h
@@ -235,7 +236,7 @@ theorem compY_f_zero : (compY g Q).f 0 =
 /-- The identification `double (g^*d_X) ≅ g^*𝖭𝖫(α_X)`. -/
 def pullDoubleIso : double ((modulePullback g).map (dX P)) ComplexShape.upIntRelNegOneZero ≅
     ((modulePullback g).mapHomologicalComplex (ComplexShape.up ℤ)).obj (KX P) :=
-  doubleMapFunctorIso (modulePullback g) (dX P) ComplexShape.upIntRelNegOneZero (by decide)
+  HomologicalComplex.doubleMapFunctorIso (modulePullback g) (dX P) ComplexShape.upIntRelNegOneZero (by decide)
 
 /-- The projection `N ⟶ g^*𝖭𝖫(α_X)`. -/
 def fstN : complexN g P Q ⟶ ((modulePullback g).mapHomologicalComplex (ComplexShape.up ℤ)).obj
@@ -247,11 +248,11 @@ theorem fstN_comp_pullX : fstN g P Q ≫ pullX g P = sndN g P Q ≫ compY g Q :=
   refine HomologicalComplex.from_double_hom_ext ?_ ?_
   on_goal 1 => rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, fstN,
       HomologicalComplex.comp_f, pullX_f_negOne, fstN', mkHomFromDouble_f₀, pullDoubleIso,
-      doubleMapFunctorIso, asIso_hom, doubleMapFunctorHom, mkHomFromDouble_f₀, sndN,
+      HomologicalComplex.doubleMapFunctorIso, asIso_hom, HomologicalComplex.doubleMapFunctorHom, mkHomFromDouble_f₀, sndN,
       mkHomFromDouble_f₀, compY_f_negOne]
   on_goal 2 => rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, fstN,
       HomologicalComplex.comp_f, pullX_f_zero, fstN', mkHomFromDouble_f₁, pullDoubleIso,
-      doubleMapFunctorIso, asIso_hom, doubleMapFunctorHom, mkHomFromDouble_f₁, sndN,
+      HomologicalComplex.doubleMapFunctorIso, asIso_hom, HomologicalComplex.doubleMapFunctorHom, mkHomFromDouble_f₁, sndN,
       mkHomFromDouble_f₁, compY_f_zero]
   all_goals
     rw [Category.assoc, Category.assoc, Category.assoc, Category.assoc, Iso.inv_hom_id_assoc,
@@ -312,3 +313,4 @@ end Classes
 end AlgebraicGeometry.RingedSpaceThickening.LiftGluing
 
 end
+end Stacks

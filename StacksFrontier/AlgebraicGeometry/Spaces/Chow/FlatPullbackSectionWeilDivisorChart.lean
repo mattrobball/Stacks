@@ -39,14 +39,16 @@ for `f|_W` on the chart diagram `U ×_X W ⟶ V`, the stalk map of the composite
 * [Stacks Project, Tag 0EQQ](https://stacks.math.columbia.edu/tag/0EQQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace IsLocalRing
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace _root_.IsLocalRing
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] chartMeromorphicFunctionAlgebra
@@ -87,7 +89,7 @@ theorem nonZeroDivisors_le_comap_stalkMap_of_isFlat
         (((BigFppfOver.toScheme D.site D.base D.base_mem).map d.g).base u))⁰ ≤
       ((chartScheme d.U).presheaf.stalk u)⁰.comap
         (((BigFppfOver.toScheme D.site D.base D.base_mem).map d.g).stalkMap u).hom := by
-  have : Flat ((BigFppfOver.toScheme D.site D.base D.base_mem).map d.g) :=
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme D.site D.base D.base_mem).map d.g) :=
     hflat d.U.obj.left d.V.obj.left d.U.obj.hom d.V.obj.hom d.g d.U.property d.V.property
       d.comm.symm
   exact fun _ hx => stalkMap_mem_nonZeroDivisors_of_flat _ u hx
@@ -96,7 +98,7 @@ theorem nonZeroDivisors_le_comap_stalkMap_of_isFlat
 chart ratio `s / e ∈ 𝒦_Y(V)` read in `Q(𝒪_{V, v})` at the image `v` of `u`, pushed along the flat
 stalk map `𝒪_{V, v} → 𝒪_{U, u}`. -/
 def flatChartReading (d : ChartDiagram D.site D.base D.base_mem X Y f)
-    (hV : IsAffine (chartScheme d.V))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme d.V))
     (e : (W : SmallEtale D.site D.base D.base_mem Y) → (W ⟶ d.V) → L.val.obj (op W))
     (hecompat : ∀ (W W' : SmallEtale D.site D.base D.base_mem Y) (k : W ⟶ d.V) (g : W' ⟶ W),
       (L.val.map g.op).hom (e W k) = e W' (g ≫ k))
@@ -127,7 +129,7 @@ private theorem isRegularMeromorphicSection_of_ne_zero_of_isGood
 include hintY hL hs in
 /-- The reading `c` is a unit: `s` is regular, so its chart ratio is a unit of `𝒦_Y(V)`. -/
 theorem isUnit_flatChartReading (d : ChartDiagram D.site D.base D.base_mem X Y f)
-    (hV : IsAffine (chartScheme d.V))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme d.V))
     (e : (W : SmallEtale D.site D.base D.base_mem Y) → (W ⟶ d.V) → L.val.obj (op W))
     (hecompat : ∀ (W W' : SmallEtale D.site D.base D.base_mem Y) (k : W ⟶ d.V) (g : W' ⟶ W),
       (L.val.map g.op).hom (e W k) = e W' (g ≫ k))
@@ -172,7 +174,7 @@ theorem PrimeDivisor.genericPoint_eq_ambientGenericPoint {T : (BigFppfOver D.sit
   P.genericPoint_eq_pointsMap_ι D.site D.base D.base_mem hT
 
 /-- Localization maps along equal ring homomorphisms agree. -/
-theorem _root_.IsLocalization.map_congr_ringHom {R S P Q : Type*} [CommRing R] [CommRing S]
+theorem _root_.Stacks.IsLocalization.map_congr_ringHom {R S P Q : Type*} [CommRing R] [CommRing S]
     [Algebra R S] [CommRing P] [CommRing Q] [Algebra P Q] {M : Submonoid R} {T : Submonoid P}
     [IsLocalization M S] [IsLocalization T Q] {g g' : R →+* P} (h : g = g')
     (hy : M ≤ T.comap g) (hy' : M ≤ T.comap g') (x : S) :
@@ -218,7 +220,7 @@ theorem componentDivisor_apply_eq_ordTotalFracInt
     (Zw : IntegralClosedSubspace D.site D.base D.base_mem W.subspace.toFunctor)
     (hZwd : deltaDimension D (W.subspace.ι ≫ sX) Zw = n + r - 1)
     (d : ChartDiagram D.site D.base D.base_mem X Y f)
-    (hU : IsAffine (chartScheme d.U)) (hV : IsAffine (chartScheme d.V))
+    (hU : AlgebraicGeometry.IsAffine (chartScheme d.U)) (hV : AlgebraicGeometry.IsAffine (chartScheme d.V))
     (e : (W : SmallEtale D.site D.base D.base_mem Y) → (W ⟶ d.V) → L.val.obj (op W))
     (hecompat : ∀ (W W' : SmallEtale D.site D.base D.base_mem Y) (k : W ⟶ d.V) (g : W' ⟶ W),
       (L.val.map g.op).hom (e W k) = e W' (g ≫ k))
@@ -259,9 +261,9 @@ theorem componentDivisor_apply_eq_ordTotalFracInt
   have hreg := isRegularMeromorphicSection_of_ne_zero_of_isGood D sY hY L s hintY hL hs
   have := isClosedImmersion_closedSubspaceBaseChangeChartProj D.site D.base D.base_mem hX.1
     W.subspace W.isClosedSubspace d.U
-  have hUW : IsAffine (chartScheme (closedSubspaceBaseChangeChart D.site D.base D.base_mem hX.1
+  have hUW : AlgebraicGeometry.IsAffine (chartScheme (closedSubspaceBaseChangeChart D.site D.base D.base_mem hX.1
       W.subspace W.isClosedSubspace d.U)) :=
-    isAffine_of_isAffineHom (closedSubspaceBaseChangeChartProj D.site D.base D.base_mem hX.1
+    AlgebraicGeometry.isAffine_of_isAffineHom (closedSubspaceBaseChangeChartProj D.site D.base D.base_mem hX.1
       W.subspace W.isClosedSubspace d.U)
   have hqP : chartSchemeToPoints D.site D.base D.base_mem W.subspace.toFunctor
       (componentChartDiagram D sX hX sY hY f W d).U q =
@@ -277,7 +279,7 @@ theorem componentDivisor_apply_eq_ordTotalFracInt
     change ((closedSubspaceBaseChangeChartProj D.site D.base D.base_mem hX.1 W.subspace
       W.isClosedSubspace d.U ≫ (BigFppfOver.toScheme D.site D.base D.base_mem).map d.g).stalkMap
         q).hom = _
-    rw [Scheme.Hom.stalkMap_comp]
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
     rfl
   have hφW : ((chartScheme (componentChartDiagram D sX hX sY hY f W d).V).presheaf.stalk
         (((BigFppfOver.toScheme D.site D.base D.base_mem).map
@@ -342,3 +344,4 @@ theorem componentDivisor_apply_eq_ordTotalFracInt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

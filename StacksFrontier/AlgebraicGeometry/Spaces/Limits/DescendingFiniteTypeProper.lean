@@ -51,19 +51,21 @@ follows from the morphism of systems.
 * [Stacks Project, Tag 08K1](https://stacks.math.columbia.edu/tag/08K1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace GoodDiagram
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
   [IsDirectedOrder I] {D : NoetherianLimitSystem B S hS hZ I}
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {pX : X ⟶ D.limitCone.pt} {pY : Y ⟶ D.limitCone.pt}
 
@@ -72,7 +74,7 @@ variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty
 /-- A morphism into a pullback whose first projection is composed with the (isomorphic) pullback
 along an identity has the same properness as the first projection of the source pullback. -/
 private lemma isProper_iff_of_comp_fst_eq {A T U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    {g : A ⟶ T} {u : U ⟶ T} (ml : pullback g u ⟶ pullback g (𝟙 T))
+    {g : A ⟶ T} {u : U ⟶ T} (ml : Limits.pullback g u ⟶ Limits.pullback g (𝟙 T))
     (h : ml ≫ pullback.fst g (𝟙 T) = pullback.fst g u) :
     IsProper B S hS ml ↔ IsProper B S hS (pullback.fst g u) := by
   rw [← h, isProper_comp_isIso_iff]
@@ -124,10 +126,10 @@ private theorem exists_proper_model (algX : IsAlgebraicSpace B S hS X)
     · simp [← heY]
   -- Stacks 08K1: after increasing `m`, the morphism `u` is proper.
   let k := m.left.unop
-  let E : (Set.Ici k)ᵒᵖ ⥤ Over (op k) := iciOpToOverOp k
+  let E : (Set.Ici k)ᵒᵖ ⥤ Over (op k) := CategoryTheory.iciOpToOverOp k
   let M : Over (op k) ⥤ Over (op i₀) := Over.map m.hom
   let base : (Set.Ici k)ᵒᵖ ⥤ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := E ⋙ M ⋙ Yr
-  have : E.Initial := inferInstanceAs (iciOpEquivalenceOverOp k).functor.Initial
+  have : E.Initial := inferInstanceAs (CategoryTheory.iciOpEquivalenceOverOp k).functor.Initial
   have hcB : IsLimit (cY.whisker (E ⋙ M)) :=
     (Functor.Initial.isLimitWhiskerEquiv (E ⋙ M) cY).symm hcY
   let eB : Y ≅ limit base := hcB.conePointUniqueUpToIso (limit.isLimit base)
@@ -175,7 +177,7 @@ private theorem exists_proper_model (algX : IsAlgebraicSpace B S hS X)
     exact (isProper_iff_of_comp_fst_eq _ (Dm.mapAt_fst i1 le1)).1 proper1
   have sqR : IsPullback (pullback.snd (Yr.map m1.hom) u) (pullback.fst (Yr.map m1.hom) u) u
       (Yr.map m1.hom) := (IsPullback.of_hasPullback (Yr.map m1.hom) u).flip
-  refine ⟨m1.left, pullback (Yr.map m1.hom) u,
+  refine ⟨m1.left, Limits.pullback (Yr.map m1.hom) u,
     isAlgebraicSpace_pullback B S hS _ _ (aYr _) algU (aYr _), pullback.fst _ _,
     pullback.lift (f ≫ cY.π.app m1.left) toU ?_, properM1, ?_⟩
   · rw [Category.assoc, cY.w m1.hom]
@@ -192,7 +194,7 @@ private lemma isPullback_pullbackLift_snd {C : Type*} [Category C] [HasPullbacks
     {T Tm Ym W : C} (p : T ⟶ Tm) (b : Ym ⟶ Tm) (w : W ⟶ Ym) :
     IsPullback (pullback.snd p (w ≫ b))
       (pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ w)
-        (by rw [Category.assoc, pullback.condition]) : pullback p (w ≫ b) ⟶ pullback p b)
+        (by rw [Category.assoc, pullback.condition]) : Limits.pullback p (w ≫ b) ⟶ Limits.pullback p b)
       w (pullback.snd p b) := by
   refine IsPullback.of_bot ?_ (pullback.lift_snd _ _ _).symm (IsPullback.of_hasPullback p b).flip
   rw [pullback.lift_fst]
@@ -230,7 +232,7 @@ private lemma isClosedImmersion_properModel :
       (properModel_commutes GY f hf hm w ι p' toW sq hιp)) := by
   have hR := isPullback_pullbackLift_snd (D.limitCone.π.app (op m))
     ((stageImage GY (Over.mk (homOfLE hm).op)).ι ≫ pullback.fst _ _) w
-  let φ : X' ⟶ pullback (D.limitCone.π.app (op m))
+  let φ : X' ⟶ Limits.pullback (D.limitCone.π.app (op m))
       (w ≫ (stageImage GY (Over.mk (homOfLE hm).op)).ι ≫ pullback.fst _ _) :=
     pullback.lift (p' ≫ pY) toW (by
       rw [Category.assoc, ← stageπ_ι_fst GY m hm, reassoc_of% sq.w])
@@ -241,7 +243,7 @@ private lemma isClosedImmersion_properModel :
     refine pullback.hom_ext ?_ ?_
     · rw [pullback.lift_fst, Category.assoc, hφ₁, reassoc_of% hιp, hf]
     · rw [pullback.lift_snd, Category.assoc, hφ₂]
-  let ψ : pullback (D.limitCone.π.app (op m))
+  let ψ : Limits.pullback (D.limitCone.π.app (op m))
         (w ≫ (stageImage GY (Over.mk (homOfLE hm).op)).ι ≫ pullback.fst _ _) ⟶
       stageBaseChange GY m hm :=
     pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ w) (by
@@ -324,7 +326,7 @@ private theorem isProper_app_properModel (proper : IsProper B S hS w)
   have algYi := imageSystem_isAlgebraicSpace GY (Over.mk (homOfLE (hm.trans h)).op)
   have algYm := imageSystem_isAlgebraicSpace GY (Over.mk (homOfLE hm).op)
   have algXi := imageSystem_isAlgebraicSpace G' (Over.mk (homOfLE ((le_refl m).trans h)).op)
-  have algP : IsAlgebraicSpace B S hS (pullback Yt w) :=
+  have algP : IsAlgebraicSpace B S hS (Limits.pullback Yt w) :=
     isAlgebraicSpace_pullback B S hS _ _ algYi algW algYm
   have hfst : IsProper B S hS (pullback.fst Yt w) :=
     isProper_of_isPullback_presheaf B S hS algP algW algYi algYm
@@ -332,10 +334,10 @@ private theorem isProper_app_properModel (proper : IsProper B S hS w)
   let ιX := (stageImage G' (Over.mk (homOfLE ((le_refl m).trans h)).op)).ι
   have hc : F'.app i h ≫ Yt = (ιX ≫ pullback.snd _ _) ≫ w := by
     rw [hF', stageTransition_ι_snd_assoc, Category.assoc]
-  let c : stageAt G' i ((le_refl m).trans h) ⟶ pullback Yt w :=
+  let c : stageAt G' i ((le_refl m).trans h) ⟶ Limits.pullback Yt w :=
     pullback.lift (F'.app i h) (ιX ≫ pullback.snd _ _) hc
-  let k : pullback Yt w ⟶
-      pullback (D.system.map (Over.mk (homOfLE ((le_refl m).trans h)).op).hom) G'.modelMap :=
+  let k : Limits.pullback Yt w ⟶
+      Limits.pullback (D.system.map (Over.mk (homOfLE ((le_refl m).trans h)).op).hom) G'.modelMap :=
     pullback.lift
       (pullback.fst _ _ ≫ (stageImage GY (Over.mk (homOfLE (hm.trans h)).op)).ι ≫
         pullback.fst _ _)
@@ -457,3 +459,4 @@ end GoodDiagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

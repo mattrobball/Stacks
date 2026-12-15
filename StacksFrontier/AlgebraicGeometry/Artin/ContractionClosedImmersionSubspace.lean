@@ -18,15 +18,17 @@ attached to `U`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation.ClosedImmersionData
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {c : ContractionSituation B S hS} (h : ClosedImmersionData c)
 
 /-- The object `S` of the site over `S`. -/
@@ -99,8 +101,8 @@ noncomputable def chartToS (U : S.affineOpens) :
   (Stacks.RelativeProj.isAffineOpen U).fromSpec
 
 /-- The morphism `chartToS U` is an open immersion. -/
-instance (U : S.affineOpens) : IsOpenImmersion (chartToS (hS := hS) U) :=
-  inferInstanceAs (IsOpenImmersion (Stacks.RelativeProj.isAffineOpen U).fromSpec)
+instance (U : S.affineOpens) : AlgebraicGeometry.IsOpenImmersion (chartToS (hS := hS) U) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (Stacks.RelativeProj.isAffineOpen U).fromSpec)
 
 /-- The structure morphism of `V` factors as the morphism `v` to the chart of `U` followed by
 `chartToS U`. -/
@@ -115,10 +117,10 @@ theorem toScheme_map_toBase {U : S.affineOpens} {V : BigFppfOver B S hS}
 /-- The image of `Spec Γ(S, U) ⟶ S` is the affine open `U`. -/
 theorem image_top_fromSpec (U : S.affineOpens) :
     (Stacks.RelativeProj.isAffineOpen U).fromSpec ''ᵁ ⊤ = (U : S.Opens) := by
-  rw [Scheme.Hom.image_top_eq_opensRange, IsAffineOpen.opensRange_fromSpec]
+  rw [AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange, AlgebraicGeometry.IsAffineOpen.opensRange_fromSpec]
 
 /-- The presheaf of a scheme sends any endomorphism of `⊤` to the identity. -/
-private theorem presheaf_map_top_op (X : Scheme.{u})
+private theorem presheaf_map_top_op (X : AlgebraicGeometry.Scheme.{u})
     (g : Opposite.op (⊤ : X.Opens) ⟶ Opposite.op ⊤) :
     X.presheaf.map g = 𝟙 _ := by
   rw [show g = 𝟙 _ from Quiver.Hom.unop_inj (Subsingleton.elim _ _),
@@ -128,10 +130,10 @@ private theorem presheaf_map_top_op (X : Scheme.{u})
 theorem appIso_hom_res (U : S.affineOpens) (a : Γ(S, U)) :
     ((Stacks.RelativeProj.isAffineOpen U).fromSpec.appIso ⊤).hom
         (S.presheaf.map (eqToHom (image_top_fromSpec U)).op a) =
-      (Scheme.ΓSpecIso Γ(S, U)).inv a := by
-  rw [Scheme.Hom.appIso_hom, CommRingCat.comp_apply,
-    ← CommRingCat.comp_apply (S.presheaf.map _), Scheme.Hom.naturality, CommRingCat.comp_apply,
-    IsAffineOpen.fromSpec_app_self_apply, ← CommRingCat.comp_apply, ← CommRingCat.comp_apply,
+      (AlgebraicGeometry.Scheme.ΓSpecIso Γ(S, U)).inv a := by
+  rw [AlgebraicGeometry.Scheme.Hom.appIso_hom, CommRingCat.comp_apply,
+    ← CommRingCat.comp_apply (S.presheaf.map _), AlgebraicGeometry.Scheme.Hom.naturality, CommRingCat.comp_apply,
+    AlgebraicGeometry.IsAffineOpen.fromSpec_app_self_apply, ← CommRingCat.comp_apply, ← CommRingCat.comp_apply,
     ← Functor.map_comp, ← Functor.map_comp]
   rw [presheaf_map_top_op]
   rfl
@@ -139,39 +141,39 @@ theorem appIso_hom_res (U : S.affineOpens) (a : Γ(S, U)) :
 /-- **The points of `X` over an affine chart.** An affine object `V` with a morphism `v` to the
 chart of an affine open `U` lies in `X` exactly when `v` kills the ideal attached to `U`. -/
 theorem kills_iff (U : S.affineOpens) {V : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (v : V ⟶ chartOf (hS := hS) U) :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (v : V ⟶ chartOf (hS := hS) U) :
     h.idealSheaf ≤ ((BigFppfOver.toScheme B S hS).map (toBase V)).ker ↔
       c.intrinsicIdeal h.Z U ≤ RingHom.ker (FormalSpace.chartRing v) := by
-  have : QuasiCompact ((BigFppfOver.toScheme B S hS).map v) := inferInstance
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (chartOf (hS := hS) U)) :=
-    inferInstanceAs (IsAffine (Spec Γ(S, U)))
-  rw [toScheme_map_toBase v, Scheme.Hom.ker_comp, Scheme.IdealSheafData.le_map_iff_comap_le,
-    Scheme.ker_of_isAffine]
+  have : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map v) := inferInstance
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (chartOf (hS := hS) U)) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec Γ(S, U)))
+  rw [toScheme_map_toBase v, AlgebraicGeometry.Scheme.Hom.ker_comp, AlgebraicGeometry.Scheme.IdealSheafData.le_map_iff_comap_le,
+    AlgebraicGeometry.Scheme.ker_of_isAffine]
   set K := RingHom.ker ((BigFppfOver.toScheme B S hS).map v).appTop.hom
   have key : ∀ I : ((BigFppfOver.toScheme B S hS).obj (chartOf (hS := hS) U)).IdealSheafData,
-      I ≤ Scheme.IdealSheafData.ofIdealTop K ↔ I.ideal ⟨⊤, isAffineOpen_top _⟩ ≤ K := by
+      I ≤ AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop K ↔ I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ ≤ K := by
     intro I
-    have htop : (Scheme.IdealSheafData.ofIdealTop K).ideal ⟨⊤, isAffineOpen_top _⟩ = K := by
-      rw [Scheme.IdealSheafData.ofIdealTop_ideal]
+    have htop : (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop K).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = K := by
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal]
       change K.map (((BigFppfOver.toScheme B S hS).obj (chartOf (hS := hS) U)).presheaf.map
         (homOfLE le_top).op).hom = K
       rw [presheaf_map_top_op]
       exact Ideal.map_id K
     constructor
     · intro hI
-      exact (hI ⟨⊤, isAffineOpen_top _⟩).trans htop.le
+      exact (hI ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩).trans htop.le
     · intro hI
-      exact Scheme.IdealSheafData.le_of_isAffine (hI.trans htop.ge)
-  rw [key, Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion]
+      exact AlgebraicGeometry.Scheme.IdealSheafData.le_of_isAffine (hI.trans htop.ge)
+  rw [key, AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion]
   let res := S.presheaf.map (eqToHom (image_top_fromSpec U)).op
   have hres : Function.Bijective res := ConcreteCategory.bijective_of_isIso res
   have hU'' : h.idealSheaf.ideal ⟨chartToS (hS := hS) U ''ᵁ ⊤,
-      (isAffineOpen_top _).image_of_isOpenImmersion _⟩ = (h.idealSheaf.ideal U).map res.hom :=
-    (Scheme.IdealSheafData.map_ideal' (U := ⟨chartToS (hS := hS) U ''ᵁ ⊤,
-      (isAffineOpen_top _).image_of_isOpenImmersion _⟩) (V := U) h.idealSheaf
+      (AlgebraicGeometry.isAffineOpen_top _).image_of_isOpenImmersion _⟩ = (h.idealSheaf.ideal U).map res.hom :=
+    (AlgebraicGeometry.Scheme.IdealSheafData.map_ideal' (U := ⟨chartToS (hS := hS) U ''ᵁ ⊤,
+      (AlgebraicGeometry.isAffineOpen_top _).image_of_isOpenImmersion _⟩) (V := U) h.idealSheaf
       (eqToHom (image_top_fromSpec U)).op).symm
   have hφ : ∀ a : Γ(S, U), ((chartToS (hS := hS) U).appIso ⊤).inv
-      ((Scheme.ΓSpecIso Γ(S, U)).inv a) = res a := fun a => by
+      ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(S, U)).inv a) = res a := fun a => by
     have := congrArg ((Stacks.RelativeProj.isAffineOpen U).fromSpec.appIso ⊤).inv
       (appIso_hom_res U a)
     rw [Iso.hom_inv_id_apply] at this
@@ -179,7 +181,7 @@ theorem kills_iff (U : S.affineOpens) {V : BigFppfOver B S hS}
   rw [hU'']
   constructor
   · intro hL a ha
-    have hx : (Scheme.ΓSpecIso Γ(S, U)).inv a ∈ ((c.intrinsicIdeal h.Z U).map res.hom).comap
+    have hx : (AlgebraicGeometry.Scheme.ΓSpecIso Γ(S, U)).inv a ∈ ((c.intrinsicIdeal h.Z U).map res.hom).comap
         ((chartToS (hS := hS) U).appIso ⊤).inv.hom := by
       refine Ideal.mem_comap.2 ?_
       have := Ideal.mem_map_of_mem res.hom ha
@@ -188,12 +190,12 @@ theorem kills_iff (U : S.affineOpens) {V : BigFppfOver B S hS}
     exact hL hx
   · intro hR x hx
     replace hx := Ideal.mem_comap.1 hx
-    have hinv : (Scheme.ΓSpecIso Γ(S, U)).inv ((Scheme.ΓSpecIso Γ(S, U)).hom x) = x :=
+    have hinv : (AlgebraicGeometry.Scheme.ΓSpecIso Γ(S, U)).inv ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(S, U)).hom x) = x :=
       Iso.hom_inv_id_apply _ x
-    have hφx : ((chartToS (hS := hS) U).appIso ⊤).inv x = res ((Scheme.ΓSpecIso Γ(S, U)).hom x) :=
+    have hφx : ((chartToS (hS := hS) U).appIso ⊤).inv x = res ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(S, U)).hom x) :=
       (congrArg (((chartToS (hS := hS) U).appIso ⊤).inv).hom hinv.symm).trans (hφ _)
     rw [hφx] at hx
-    have hmem : (Scheme.ΓSpecIso Γ(S, U)).hom x ∈ h.idealSheaf.ideal U := by
+    have hmem : (AlgebraicGeometry.Scheme.ΓSpecIso Γ(S, U)).hom x ∈ h.idealSheaf.ideal U := by
       have e := Ideal.comap_map_of_bijective res.hom hres (I := h.idealSheaf.ideal U)
       rw [← e]
       exact Ideal.mem_comap.2 hx
@@ -202,3 +204,4 @@ theorem kills_iff (U : S.affineOpens) {V : BigFppfOver B S hS}
     exact (congrArg (((BigFppfOver.toScheme B S hS).map v).appTop).hom hinv).symm.trans h0
 
 end AlgebraicGeometry.Artin.ContractionSituation.ClosedImmersionData
+end Stacks

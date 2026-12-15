@@ -73,7 +73,7 @@ variable (X : Scheme.{u}) (M : X.Modules)
 restriction-compatible family at `⊤`, so the two equivalences are equal and this is
 `Equiv.apply_symm_apply`. -/
 theorem sectionsEquiv_sectionsTopEquiv (x : Γ(M, ⊤)) :
-    sectionsEquiv X M (Scheme.Modules.sectionsTopEquiv M x) = x :=
+    sectionsEquiv X M (AlgebraicGeometry.Scheme.Modules.sectionsTopEquiv M x) = x :=
   (Stacks.SheafOfModules.FiniteTypeKernel.sectionsEquivOfTerminal M
     (isTerminalTop (α := X.Opens))).apply_symm_apply x
 
@@ -84,9 +84,9 @@ global section `x : Γ(M, ⊤)` as a morphism `𝒪_X ⟶ M` and taking the nonv
 section that morphism carries gives back the scheme-level nonvanishing locus of `x`. -/
 theorem stalkNonvanishingLocus_unitHomEquiv_unitHomEquivTop (x : Γ(M, ⊤)) :
     Stacks.SheafOfModules.nonvanishingLocus (X := X.toRingedSpace) M
-        (SheafOfModules.unitHomEquiv M (Scheme.Modules.unitHomEquivTop M x))
+        (SheafOfModules.unitHomEquiv M (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop M x))
       = Stacks.Ample.nonvanishingLocus M x := by
-  rw [Scheme.Modules.unitHomEquiv_unitHomEquivTop]
+  rw [AlgebraicGeometry.Scheme.Modules.unitHomEquiv_unitHomEquivTop]
   exact (stalkNonvanishingLocus_eq X M _).trans
     (congrArg (Stacks.Ample.nonvanishingLocus M) (sectionsEquiv_sectionsTopEquiv X M x))
 
@@ -100,7 +100,7 @@ theorem forall_exists_opens_mem_stalkNonvanishingLocus_unitHomEquivTop
     (hS : S ⊆ (Stacks.NonvanishingOpen.nonvanishingOpen X M x : Set X)) :
     ∀ p ∈ S, ∃ W : X.Opens, p ∈ W ∧ ∀ y ∈ W,
       y ∈ Stacks.SheafOfModules.nonvanishingLocus (X := X.toRingedSpace) M
-        (SheafOfModules.unitHomEquiv M (Scheme.Modules.unitHomEquivTop M x)) := by
+        (SheafOfModules.unitHomEquiv M (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop M x)) := by
   intro p hp
   refine ⟨Stacks.NonvanishingOpen.nonvanishingOpen X M x, hS hp, fun y hy => ?_⟩
   rw [stalkNonvanishingLocus_unitHomEquiv_unitHomEquivTop]

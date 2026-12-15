@@ -68,10 +68,10 @@ private theorem isZero_pi_aux {C : Type*} [Category* C] [HasZeroMorphisms C] {I 
 homology of the product short complex is the product of the homologies, which vanishes. -/
 private theorem exact_shortComplex_pi {E : Type*} [Category* E] [Abelian E] {I : Type*}
     [HasProductsOfShape I E] [HasExactLimitsOfShape (Discrete I) E] (S : I → ShortComplex E)
-    (hS : ∀ i, (S i).Exact) : (ShortComplex.pi S).Exact := by
+    (hS : ∀ i, (S i).Exact) : (CategoryTheory.ShortComplex.pi S).Exact := by
   rw [ShortComplex.exact_iff_isZero_homology]
   exact (isZero_pi_aux fun i =>
-    (ShortComplex.exact_iff_isZero_homology (S i)).1 (hS i)).of_iso (ShortComplex.piHomologyIso S)
+    (ShortComplex.exact_iff_isZero_homology (S i)).1 (hS i)).of_iso (CategoryTheory.ShortComplex.piHomologyIso S)
 
 section LeftExact
 
@@ -85,8 +85,8 @@ variable {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
 out of an abelian category with enough injectives, the comparison morphism
 `R ⁰ G (∏ F j) ⟶ ∏ R ⁰ G (F j)` induced by the projections is an isomorphism. -/
 theorem isIso_piComparison_rightDerivedPlus_zero (F : I → A) :
-    IsIso (piComparison (G.rightDerivedPlus 0) F) :=
-  have : PreservesLimitsOfShape (Discrete I) (G.rightDerivedPlus 0) :=
+    IsIso (piComparison ((CategoryTheory.Functor.rightDerivedPlus G 0)) F) :=
+  have : PreservesLimitsOfShape (Discrete I) ((CategoryTheory.Functor.rightDerivedPlus G 0)) :=
     preservesLimitsOfShape_of_natIso (Stacks.RightDerivedPlus.rightDerivedPlusZeroIso G).symm
   inferInstance
 
@@ -95,10 +95,10 @@ out of an abelian category with enough injectives, and with `I`-indexed products
 target, the comparison morphism `R ¹ G (∏ F j) ⟶ ∏ R ¹ G (F j)` induced by the projections is a
 monomorphism. -/
 theorem mono_piComparison_rightDerivedPlus_one [HasExactLimitsOfShape (Discrete I) B]
-    (F : I → A) : Mono (piComparison (G.rightDerivedPlus 1) F) := by
-  let R0 := G.rightDerivedPlus 0
-  let R1 := G.rightDerivedPlus 1
-  have hdelta := Functor.rightDerivedPlus_isDeltaFunctor_and_isUniversal G
+    (F : I → A) : Mono (piComparison ((CategoryTheory.Functor.rightDerivedPlus G 1)) F) := by
+  let R0 := (CategoryTheory.Functor.rightDerivedPlus G 0)
+  let R1 := (CategoryTheory.Functor.rightDerivedPlus G 1)
+  have hdelta := CategoryTheory.Functor.rightDerivedPlus_isDeltaFunctor_and_isUniversal G
     (DerivedIndexing.derivedDeltaFunctorStructure G) (DerivedIndexing.canonicalδ G)
     (fun _ _ => rfl)
   obtain ⟨_, _, _, hleft, hright, hnat⟩ := hdelta.1
@@ -163,7 +163,7 @@ theorem mono_piComparison_rightDerivedPlus_one [HasExactLimitsOfShape (Discrete 
       (Classical.choose (hleft (hSi i) 0))
   have hTi (i : I) : (Ti i).Exact := by
     simpa [Ti] using Classical.choose_spec (hleft (hSi i) 0)
-  let Tlim := ShortComplex.pi Ti
+  let Tlim := CategoryTheory.ShortComplex.pi Ti
   have hTlim : Tlim.Exact := exact_shortComplex_pi Ti hTi
   have hTf : Tlim.f = Limits.Pi.map (fun i => R0.map (Si i).g) := rfl
   have hTg : Tlim.g = Limits.Pi.map (fun i => DerivedIndexing.canonicalδ G (hSi i) 0) := rfl
@@ -240,7 +240,7 @@ theorem mono_piComparison_rightDerivedPlus_one [HasExactLimitsOfShape (Discrete 
     infer_instance
   have hα₃ : Mono (ComposableArrows.app' Φ 3) := by
     have hzero : IsZero (R1.obj Q) :=
-      Functor.isZero_rightDerivedPlus_obj_injective G 1 (by norm_num) Q
+      CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective G 1 (by norm_num) Q
     exact hzero.mono α₃
   exact Abelian.mono_of_epi_of_mono_of_mono' Φ hupperZero hupperExact hlowerExact hα₀ hα₁ hα₃
 
@@ -274,7 +274,7 @@ modules to the product of their degree-zero cohomologies is an isomorphism. -/
 theorem isIso_piComparison_rightDerivedPlus_evaluation_zero
     (O : Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (U : Opens X)
     {I : Type u} (F : I → SheafOfModules.{u} O) :
-    IsIso (piComparison ((SheafOfModules.evaluation O (op U)).rightDerivedPlus 0) F) :=
+    IsIso (piComparison ((CategoryTheory.Functor.rightDerivedPlus (SheafOfModules.evaluation O (op U)) 0)) F) :=
   isIso_piComparison_rightDerivedPlus_zero _ F
 
 /-- **Degree-one cohomology of modules on a ringed space injects into the product**: the
@@ -284,7 +284,7 @@ modules to the product of their degree-one cohomologies is a monomorphism. -/
 theorem mono_piComparison_rightDerivedPlus_evaluation_one
     (O : Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (U : Opens X)
     {I : Type u} (F : I → SheafOfModules.{u} O) :
-    Mono (piComparison ((SheafOfModules.evaluation O (op U)).rightDerivedPlus 1) F) :=
+    Mono (piComparison ((CategoryTheory.Functor.rightDerivedPlus (SheafOfModules.evaluation O (op U)) 1)) F) :=
   mono_piComparison_rightDerivedPlus_one _ F
 
 end Space
@@ -308,7 +308,7 @@ module-valued sections over `U` does. -/
 theorem isZero_hgroup_iff_isZero_rightDerivedPlus_evaluation (U : Opens X) {m : ℤ} {n : ℕ}
     (hmn : m = n) (P : SheafOfModules.{u} O) :
     IsZero (Hgroup O U n P) ↔
-      IsZero (((SheafOfModules.evaluation O (op U)).rightDerivedPlus m).obj P) := by
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (SheafOfModules.evaluation O (op U)) m)).obj P) := by
   have hiso : Hgroup O U n P ≅
       (forget₂ (ModuleCat.{u} (O.obj.obj (op U))) AddCommGrpCat.{u}).obj
         (((SheafOfModules.evaluation O (op U)).rightDerived n).obj P) :=
@@ -326,13 +326,13 @@ theorem isZero_hgroup_pi_one (U : Opens X) {I : Type u} (F : I → SheafOfModule
     (h : ∀ i, IsZero (Hgroup O U 1 (F i))) :
     IsZero (Hgroup O U 1 (∏ᶜ F)) := by
   have hfac : ∀ i, IsZero
-      (((SheafOfModules.evaluation O (op U)).rightDerivedPlus 1).obj (F i)) := fun i =>
+      (((CategoryTheory.Functor.rightDerivedPlus (SheafOfModules.evaluation O (op U)) 1)).obj (F i)) := fun i =>
     (isZero_hgroup_iff_isZero_rightDerivedPlus_evaluation O U (by norm_num) (F i)).1 (h i)
-  have : Mono (piComparison ((SheafOfModules.evaluation O (op U)).rightDerivedPlus 1) F) :=
+  have : Mono (piComparison ((CategoryTheory.Functor.rightDerivedPlus (SheafOfModules.evaluation O (op U)) 1)) F) :=
     mono_piComparison_rightDerivedPlus_evaluation_one O U F
   refine (isZero_hgroup_iff_isZero_rightDerivedPlus_evaluation O U
     (m := (1 : ℤ)) (n := 1) (by norm_num) (∏ᶜ F)).2 ?_
-  exact IsZero.of_mono (piComparison ((SheafOfModules.evaluation O (op U)).rightDerivedPlus 1) F)
+  exact IsZero.of_mono (piComparison ((CategoryTheory.Functor.rightDerivedPlus (SheafOfModules.evaluation O (op U)) 1)) F)
     (isZero_pi hfac)
 
 end Vanishing

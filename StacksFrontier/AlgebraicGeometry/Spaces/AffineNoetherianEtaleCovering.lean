@@ -54,15 +54,17 @@ is surjective, the affine opens of `X` cover `X`, and `fromSpec` of an affine op
 hits `x`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (V : BigFppfOver B S hS)
     (W : ((BigFppfOver.toScheme B S hS).obj V).affineOpens)
 
@@ -70,7 +72,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 the big fppf site over `S` again belongs to the site: it is the source of an open immersion into
 that scheme. -/
 theorem contains_spec_affineOpen :
-    B.Contains (Spec Γ((BigFppfOver.toScheme B S hS).obj V, W.val)) :=
+    B.Contains (AlgebraicGeometry.Spec Γ((BigFppfOver.toScheme B S hS).obj V, W.val)) :=
   have := W.property.isOpenImmersion_fromSpec
   Scheme.size_lt_of_isOpenImmersion W.property.fromSpec V.left.property
 
@@ -99,12 +101,12 @@ whose underlying scheme is literally `Spec A`; the ring `A` is Noetherian, so th
 locally Noetherian; each chart is étale; and together they hit every point of `Y`. -/
 theorem exists_spec_isLocallyNoetherian_etale_covering_family
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
-    (hNoeth : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} ↦ IsLocallyNoetherian T)) :
-    ∃ (I : Type u) (A : I → CommRingCat.{u}) (hA : ∀ i, B.Contains (Spec (A i)))
-      (a : ∀ i, Spec (A i) ⟶ S)
+    (hNoeth : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T)) :
+    ∃ (I : Type u) (A : I → CommRingCat.{u}) (hA : ∀ i, B.Contains (AlgebraicGeometry.Spec (A i)))
+      (a : ∀ i, AlgebraicGeometry.Spec (A i) ⟶ S)
       (φ : ∀ i, yoneda.obj (siteObject B S hS (hA i) (a i)) ⟶ Y),
       (∀ i, IsNoetherianRing (A i)) ∧
-      (∀ i, IsLocallyNoetherian (Spec (A i))) ∧
+      (∀ i, AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (A i))) ∧
       (∀ i, IsEtale B S hS (φ i)) ∧
       (∀ y : points B S hS Y, ∃ i,
         y ∈ Set.range (pointsMap B S hS
@@ -114,9 +116,9 @@ theorem exists_spec_isLocallyNoetherian_etale_covering_family
   obtain ⟨V, φV, hsurj, hetale⟩ := hY.exists_atlas
   -- Its underlying scheme is locally Noetherian: local Noetherianity is étale-local, so it is
   -- tested on every étale scheme over `Y`.
-  have hVNoeth : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
+  have hVNoeth : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
     (exists_atlas_iff_forall_etale B S hS Y
-      (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) hY).mp hNoeth V φV hetale
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) hY).mp hNoeth V φV hetale
   refine ⟨((BigFppfOver.toScheme B S hS).obj V).affineOpens,
     fun W ↦ Γ((BigFppfOver.toScheme B S hS).obj V, W.val),
     contains_spec_affineOpen B S hS V,
@@ -155,3 +157,4 @@ theorem exists_spec_isLocallyNoetherian_etale_covering_family
 end AlgebraicGeometry.Space
 
 end
+end Stacks

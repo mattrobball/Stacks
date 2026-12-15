@@ -56,15 +56,17 @@ chart `U ⟶ V` of `f`, a chart `V' ⟶ V` of `g` and the induced chart `U' = U 
 * [Stacks Project, Tag 05WW](https://stacks.math.columbia.edu/tag/05WW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -87,12 +89,12 @@ theorem isFlatAt_iff_of_isPullback_of_isFlat
     IsFlatAt B S hS f'.hom x' ↔ IsFlatAt B S hS f.hom (pointsMap B S hS X₁.obj g'.hom x') := by
   classical
   have _ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
     inverseImage_isStableUnderComposition B S hS etale_isStableUnderComposition
   have hQbc := MorphismProperty.relative_isStableUnderBaseChange
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (F := yoneda)
   obtain ⟨U, V, U', V', p, q, pU, pV', v, a, b, c, hcharts, hap, hbq, hcX, hcY,
       hvSurj, hvEtale, haSurj, haEtale, hbSurj, hbEtale, hcSurj, hcEtale⟩ :=
@@ -114,7 +116,7 @@ theorem isFlatAt_iff_of_isPullback_of_isFlat
     (hQbc.of_isPullback (IsPullback.of_hasPullback v g.hom) hvEtale)
   have hcommG : yoneda.map q ≫ v = (b ≫ Limits.pullback.snd v g.hom) ≫ g.hom := by
     rw [← hbq, Category.assoc, Limits.pullback.condition, Category.assoc]
-  have _ : Flat ((BigFppfOver.toScheme B S hS).map q) :=
+  have _ : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map q) :=
     hg V' V (b ≫ Limits.pullback.snd v g.hom) v q hBEtale hvEtale hcommG
   obtain ⟨z, hz⟩ :=
     (surjective_iff_surjective_pointsMap B S hS (Limits.pullback f.hom g.hom)
@@ -186,7 +188,7 @@ theorem isFlatAt_iff_of_isPullback_of_isFlat
       (BigFppfOver.toScheme B S hS).map pU
         (((BigFppfOver.toScheme B S hS).map r.value) (IsLocalRing.closedPoint r.carrier))
     rw [Functor.map_comp]
-    exact Scheme.Hom.comp_apply _ _ _
+    exact AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _
   refine ((holdsOnEveryEtaleChartAtPoint_iff_of_chart B S hS _
     MorphismOfGerms.isEtaleLocalOnSourceAndTarget_isFlat f'.hom x' chartF').trans
       (MorphismOfGerms.isFlat_ofSchemeHom_iff _ _)).trans (Iff.trans ?_
@@ -194,9 +196,10 @@ theorem isFlatAt_iff_of_isPullback_of_isFlat
       MorphismOfGerms.isEtaleLocalOnSourceAndTarget_isFlat f.hom _ chartF).trans
         (MorphismOfGerms.isFlat_ofSchemeHom_iff _ _)).symm)
   rw [hsource]
-  exact _root_.AlgebraicGeometry.isFlatAt_iff_of_isPullback hcharts
+  exact isFlatAt_iff_of_isPullback hcharts
     (chartF'.sourcePoint B S hS)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -46,7 +46,7 @@ of `𝒪_X^{⊕ J}` for a finite `J : Type`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.RingedSpace
 open Stacks.AlgebraicGeometry
 open scoped CategoryTheory.Prod

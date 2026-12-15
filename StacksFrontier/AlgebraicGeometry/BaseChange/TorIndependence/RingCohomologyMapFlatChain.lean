@@ -24,15 +24,17 @@ Let `A → A₁` be a flat ring map and `P`, `E` complexes of `A`-modules. The m
   base-change statement above.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
   CochainComplex.ExtendScalars
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 /-! ### Linearity of the tensor product and of cohomology -/
 
@@ -207,13 +209,13 @@ theorem isBaseChangeOfActions_homologyMap_unit_whiskerRight
   let res := ModuleCat.restrictScalars.{u} a
   let es := ModuleCat.extendScalars.{u, u, u} a
   let mAdj := ModuleCat.extendRestrictScalarsAdj.{u, u, u} a
-  let rI := (res.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom
-  let eI := (es.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom
+  let rI := ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso res (ComplexShape.up ℤ) n)).hom
+  let eI := ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso es (ComplexShape.up ℤ) n)).hom
   let rIi : H.obj (restr.obj (ext.obj C)) ≅ res.obj (H₁.obj (ext.obj C)) :=
-    (res.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).app (ext.obj C)
+    ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso res (ComplexShape.up ℤ) n)).app (ext.obj C)
   let eHi : H.obj (restr.obj (ext.obj C)) ≅ res.obj (es.obj (H.obj C)) :=
     rIi ≪≫
-      res.mapIso ((es.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).app C)
+      res.mapIso (((CategoryTheory.Functor.mapHomologicalComplexHomologyIso es (ComplexShape.up ℤ) n)).app C)
   let eH : H.obj (restr.obj (ext.obj C)) ⟶ res.obj (es.obj (H.obj C)) := eHi.hom
   have heH : eH = rI.app (ext.obj C) ≫ res.map (eI.app C) := rfl
   let Ψi : H.obj (restr.obj (ext.obj P) ⊗ E) ≅ res.obj (es.obj (H.obj C)) :=
@@ -287,3 +289,4 @@ end FlatChain
 end RingTheory.TorIndependence
 
 end
+end Stacks

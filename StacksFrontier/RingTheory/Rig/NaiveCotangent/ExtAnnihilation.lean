@@ -75,9 +75,10 @@ same input is consumed by `Rig.smul_ext_one_derived_of_comparison`.
 * [The Stacks Project, Lemma 15.85.6 (0G9F)](https://stacks.math.columbia.edu/tag/0G9F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Rig
 
@@ -128,7 +129,7 @@ private theorem smul_ext_one_iff_exists_factorization_of_iso
     {K : DerivedCategory (ModuleCat.{max u v} B.carrier)}
     (e : derivedCompletedNaiveCotangentComplex B P ≅ K) :
     (∀ (N : ModuleCat.{max u v} B.carrier)
-        (ξ : DerivedCategory.Ext K
+        (ξ : CategoryTheory.DerivedCategory.Ext K
           ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
         f • ξ = 0)
       ↔ ∃ h : (completedNaiveCotangentComplex B P).cochainComplex.X 0 ⟶
@@ -149,7 +150,7 @@ complex; it applies because the degree `0` term is free. -/
 public theorem smul_ext_one_derived_iff_exists_factorization
     (P : CompletedPolynomialPresentation I B) (f : B.carrier) :
     (∀ (N : ModuleCat.{max u v} B.carrier)
-        (ξ : DerivedCategory.Ext (derivedCompletedNaiveCotangentComplex B P)
+        (ξ : CategoryTheory.DerivedCategory.Ext (derivedCompletedNaiveCotangentComplex B P)
           ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
         f • ξ = 0)
       ↔ ∃ h : (completedNaiveCotangentComplex B P).cochainComplex.X 0 ⟶
@@ -163,11 +164,11 @@ depend on the chosen completed polynomial presentation of `B`. -/
 public theorem smul_ext_one_derived_congr_presentation
     (P Q : CompletedPolynomialPresentation I B) (f : B.carrier)
     (h : ∀ (N : ModuleCat.{max u v} B.carrier)
-      (ξ : DerivedCategory.Ext (derivedCompletedNaiveCotangentComplex B P)
+      (ξ : CategoryTheory.DerivedCategory.Ext (derivedCompletedNaiveCotangentComplex B P)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
       f • ξ = 0) :
     ∀ (N : ModuleCat.{max u v} B.carrier)
-      (ξ : DerivedCategory.Ext (derivedCompletedNaiveCotangentComplex B Q)
+      (ξ : CategoryTheory.DerivedCategory.Ext (derivedCompletedNaiveCotangentComplex B Q)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
       f • ξ = 0 := by
   obtain ⟨e⟩ := nonempty_derivedCompletedNaiveCotangentComplex_iso B Q P
@@ -190,7 +191,7 @@ public theorem smul_ext_one_derived_of_comparison
     [Epi ((DerivedCategory.homologyFunctor (ModuleCat.{max u v} B.carrier) (-1)).map α)]
     (h : L.X 0 ⟶ L.X (-1)) (hh : L.d (-1) 0 ≫ h = f • 𝟙 (L.X (-1))) :
     ∀ (N : ModuleCat.{max u v} B.carrier)
-      (ξ : DerivedCategory.Ext (derivedCompletedNaiveCotangentComplex B P)
+      (ξ : CategoryTheory.DerivedCategory.Ext (derivedCompletedNaiveCotangentComplex B P)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
       f • ξ = 0 :=
   TwoTermComplex.smul_ext_one_eq_zero_of_comparison f L
@@ -243,11 +244,11 @@ public theorem smul_ext_one_of_baseChange_of_factorization
               C.scalar B₁ f₁ • 𝟙 ((completedNaiveCotangentComplex (C.functor.obj B₁)
                 P₂).cochainComplex.X (-1)))
     (h : ∀ (N : ModuleCat.{max u₁ v} B₁.carrier)
-      (ξ : DerivedCategory.Ext (derivedCompletedNaiveCotangentComplex B₁ P₁)
+      (ξ : CategoryTheory.DerivedCategory.Ext (derivedCompletedNaiveCotangentComplex B₁ P₁)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u₁ v} B₁.carrier) 0).obj N) 1),
         f₁ • ξ = 0) :
     ∀ (N : ModuleCat.{max u₂ v} (C.functor.obj B₁).carrier)
-      (ξ : DerivedCategory.Ext
+      (ξ : CategoryTheory.DerivedCategory.Ext
         (derivedCompletedNaiveCotangentComplex (C.functor.obj B₁) P₂)
         ((DerivedCategory.singleFunctor
           (ModuleCat.{max u₂ v} (C.functor.obj B₁).carrier) 0).obj N) 1),
@@ -265,3 +266,4 @@ end BaseChange
 end Rig
 
 end
+end Stacks

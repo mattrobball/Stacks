@@ -33,7 +33,7 @@ its two compatibilities. They are stated in the namespace
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open CategoryTheory Opposite _root_.Stacks.AlgebraicGeometry
 open Stacks.PresheafOfModules.InternalHom
 
 universe u v w m u' v'

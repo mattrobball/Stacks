@@ -42,7 +42,8 @@ components is presented over every object where a component is.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -59,9 +60,9 @@ The right-hand side is
 theorem isQuasicoherentOnSite_iff_isCartesianModule_and_isQuasicoherentOnSite_componentModule
     (S : SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCat.{u})
     (F : SheafOfModules.{u} (S.totalRingSheaf O)) :
-    F.IsQuasicoherentOnSite ↔
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) ↔
       S.IsCartesianModule O F ∧
-        ∀ n : SimplexCategory, (S.componentModule O F n).IsQuasicoherentOnSite := by
+        ∀ n : SimplexCategory, (Stacks.SheafOfModules.IsQuasicoherentOnSite (S.componentModule O F n)) := by
   rcases S with ⟨C | C⟩
   · exact SimplicialSite.CartesianSlice.isQuasicoherentOnSite_iff_isCartesianModule_caseA C O F
   · exact
@@ -69,3 +70,4 @@ theorem isQuasicoherentOnSite_iff_isCartesianModule_and_isQuasicoherentOnSite_co
         C O F
 
 end CategoryTheory.SimplicialSiteSituation
+end Stacks

@@ -63,13 +63,15 @@ stages so obtained exists because the indexing category is cofiltered.
 * [Stacks Project, Tag 02K1](https://stacks.math.columbia.edu/tag/02K1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Base change of the two halves of the nodal condition -/
 
@@ -77,10 +79,10 @@ namespace AlgebraicGeometry
 and the local dimension of the fibre at a point is unchanged by base change. -/
 public lemma syntomicOfRelativeDimension_isStableUnderBaseChange (d : ℕ) :
     MorphismProperty.IsStableUnderBaseChange
-      (@SyntomicOfRelativeDimension d : MorphismProperty Scheme.{u}) := by
+      (@SyntomicOfRelativeDimension d : MorphismProperty AlgebraicGeometry.Scheme.{u}) := by
   constructor
   intro T S X Y g f a b hp hf
-  have : LocallyOfFinitePresentation f := locallyOfFinitePresentation hf.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := locallyOfFinitePresentation hf.1
   refine ⟨MorphismProperty.of_isPullback hp hf.1, fun x => ?_⟩
   rw [topologicalKrullDimAt_fiber_eq_of_isPullback hp x]
   exact hf.2 (a x)
@@ -88,8 +90,8 @@ public lemma syntomicOfRelativeDimension_isStableUnderBaseChange (d : ℕ) :
 /-- **The relative singular subscheme of a base change is the inverse image of the relative
 singular subscheme.** It is cut out by the first Fitting ideal sheaf of the relative
 differentials, and those commute with arbitrary base change. -/
-public lemma relativeSingularIdeal_comap_overPullback {S T : Scheme.{u}} (h : T ⟶ S)
-    (X Y : Over S) (f : X ⟶ Y) [LocallyOfFiniteType f.left] :
+public lemma relativeSingularIdeal_comap_overPullback {S T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ S)
+    (X Y : Over S) (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f.left] :
     (relativeSingularIdeal f.left).comap (pullback.fst X.hom h) =
       relativeSingularIdeal ((Over.pullback h).map f).left :=
   fittingIdeal_relativeDifferentials_comap _ _ _ _ (overPullback_isPullback h X Y f) 1
@@ -98,8 +100,8 @@ public lemma relativeSingularIdeal_comap_overPullback {S T : Scheme.{u}} (h : T 
 property stable under isomorphism holds for the base change of the induced morphism out of the
 closed subscheme exactly when it holds for the morphism out of the closed subscheme cut out by
 the inverse-image ideal sheaf. -/
-private lemma closedSubscheme_overPullback_iff (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    {S T : Scheme.{u}} (h : T ⟶ S) (X Y : Over S) (f : X ⟶ Y) (J : X.left.IdealSheafData) :
+private lemma closedSubscheme_overPullback_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
+    {S T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ S) (X Y : Over S) (f : X ⟶ Y) (J : X.left.IdealSheafData) :
     P ((Over.pullback h).map (Over.homMk (J.subschemeι ≫ f.left) (by simp) :
         Over.mk (J.subschemeι ≫ X.hom) ⟶ Y)).left ↔
       P ((J.comap (pullback.fst X.hom h)).subschemeι ≫ ((Over.pullback h).map f).left) := by
@@ -121,14 +123,14 @@ private lemma closedSubscheme_overPullback_iff (P : MorphismProperty Scheme.{u})
 /-- Unramifiedness over the base passes between the base change of the inclusion of the
 relative singular subscheme and the inclusion of the relative singular subscheme of the base
 change. -/
-private lemma unramified_relativeSingular_overPullback_iff {S T : Scheme.{u}} (h : T ⟶ S)
-    (X Y : Over S) (f : X ⟶ Y) [LocallyOfFiniteType f.left] :
+private lemma unramified_relativeSingular_overPullback_iff {S T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ S)
+    (X Y : Over S) (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f.left] :
     Unramified ((Over.pullback h).map
         (Over.homMk ((relativeSingularIdeal f.left).subschemeι ≫ f.left) (by simp) :
           Over.mk ((relativeSingularIdeal f.left).subschemeι ≫ X.hom) ⟶ Y)).left ↔
       Unramified ((relativeSingularIdeal ((Over.pullback h).map f).left).subschemeι ≫
         ((Over.pullback h).map f).left) := by
-  have : MorphismProperty.RespectsIso (@Unramified : MorphismProperty Scheme.{u}) :=
+  have : MorphismProperty.RespectsIso (@Unramified : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   rw [← relativeSingularIdeal_comap_overPullback h X Y f]
   exact closedSubscheme_overPullback_iff (@Unramified) h X Y f _
@@ -138,8 +140,8 @@ private lemma unramified_relativeSingular_overPullback_iff {S T : Scheme.{u}} (h
 /-- If the base change of a morphism over `S` along `h` is syntomic of relative dimension `d`,
 then the local dimension of the fibre of the morphism at the image of every point of the base
 change is `d`. -/
-public lemma topologicalKrullDimAt_fiber_eq_of_overPullback {d : ℕ} {S T : Scheme.{u}}
-    (h : T ⟶ S) {X Y : Over S} (f : X ⟶ Y) [LocallyOfFiniteType f.left]
+public lemma topologicalKrullDimAt_fiber_eq_of_overPullback {d : ℕ} {S T : AlgebraicGeometry.Scheme.{u}}
+    (h : T ⟶ S) {X Y : Over S} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f.left]
     (hf : SyntomicOfRelativeDimension d ((Over.pullback h).map f).left)
     (x : ((Over.pullback h).obj X).left) :
     topologicalKrullDimAt (f.left.fiber (f.left (pullback.fst X.hom h x)))
@@ -149,16 +151,16 @@ public lemma topologicalKrullDimAt_fiber_eq_of_overPullback {d : ℕ} {S T : Sch
 
 /-- The second projection of `Y ×_S X` after the symmetry isomorphism is the first projection
 of `X ×_S Y`, pointwise. -/
-public lemma pullback_snd_pullbackSymmetry_hom_apply {X Y S : Scheme.{u}} (f : X ⟶ S)
-    (g : Y ⟶ S) (x : (pullback f g : Scheme.{u})) :
+public lemma pullback_snd_pullbackSymmetry_hom_apply {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (g : Y ⟶ S) (x : (Limits.pullback f g : AlgebraicGeometry.Scheme.{u})) :
     pullback.snd g f ((pullbackSymmetry f g).hom x) = pullback.fst f g x := by
   change ((pullbackSymmetry f g).hom ≫ pullback.snd g f) x = _
   rw [pullbackSymmetry_hom_comp_snd]
 
 /-- The first projection of `Y ×_S X` after the symmetry isomorphism is the second projection
 of `X ×_S Y`, pointwise. -/
-public lemma pullback_fst_pullbackSymmetry_hom_apply {X Y S : Scheme.{u}} (f : X ⟶ S)
-    (g : Y ⟶ S) (x : (pullback f g : Scheme.{u})) :
+public lemma pullback_fst_pullbackSymmetry_hom_apply {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (g : Y ⟶ S) (x : (Limits.pullback f g : AlgebraicGeometry.Scheme.{u})) :
     pullback.fst g f ((pullbackSymmetry f g).hom x) = pullback.snd f g x := by
   change ((pullbackSymmetry f g).hom ≫ pullback.fst g f) x = _
   rw [pullbackSymmetry_hom_comp_fst]
@@ -167,31 +169,31 @@ public lemma pullback_fst_pullbackSymmetry_hom_apply {X Y S : Scheme.{u}} (f : X
 transition morphisms which contains the image of its base change to the limit already contains
 the image of its base change to some later stage. -/
 public lemma exists_forall_pullback_fst_mem_of_isLimit
-    {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D) (i₁ : I)
-    (X₁ : Over (D.obj i₁)) [IsCofiltered I] [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (i₁ : I)
+    (X₁ : Over (D.obj i₁)) [IsCofiltered I] [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     [CompactSpace (D.obj i₁)] [QuasiSeparatedSpace (D.obj i₁)]
     [CompactSpace X₁.left] [QuasiSeparatedSpace X₁.left] (hc : IsLimit c) (V : X₁.left.Opens)
     (hV : ∀ x, pullback.fst X₁.hom (c.π.app i₁) x ∈ V) :
     ∃ (i : I) (g : i ⟶ i₁), ∀ x, pullback.fst X₁.hom (D.map g) x ∈ V := by
-  have : QuasiCompact X₁.hom := (quasiCompact_iff_compactSpace X₁.hom).mpr inferInstance
-  let : MorphismProperty.IsStableUnderBaseChangeAlong (@QuasiCompact) X₁.hom :=
+  have : AlgebraicGeometry.QuasiCompact X₁.hom := (AlgebraicGeometry.quasiCompact_iff_compactSpace X₁.hom).mpr inferInstance
+  let : MorphismProperty.IsStableUnderBaseChangeAlong (@AlgebraicGeometry.QuasiCompact) X₁.hom :=
     ⟨fun pb hP => (inferInstance :
-      MorphismProperty.IsStableUnderBaseChange (@QuasiCompact)).of_isPullback pb hP⟩
-  let : MorphismProperty.IsStableUnderBaseChangeAlong (@IsAffineHom) X₁.hom :=
+      MorphismProperty.IsStableUnderBaseChange (@AlgebraicGeometry.QuasiCompact)).of_isPullback pb hP⟩
+  let : MorphismProperty.IsStableUnderBaseChangeAlong (@AlgebraicGeometry.IsAffineHom) X₁.hom :=
     ⟨fun pb hP => (inferInstance :
-      MorphismProperty.IsStableUnderBaseChange (@IsAffineHom)).of_isPullback pb hP⟩
+      MorphismProperty.IsStableUnderBaseChange (@AlgebraicGeometry.IsAffineHom)).of_isPullback pb hP⟩
   -- the cofiltered system of base changes of the later stages to `X₁`, and its limit cone
   let H := Over.pullback X₁.hom ⋙ Over.forget X₁.left
   let DX := Over.post D ⋙ H
   let cX := H.mapCone ((Over.conePost D i₁).obj c)
   have (j : Over i₁) : CompactSpace (DX.obj j) := by
     dsimp [DX, H]
-    exact (quasiCompact_iff_compactSpace (pullback.snd (D.map j.hom) X₁.hom)).mp
-      (MorphismProperty.pullback_snd (P := @QuasiCompact) (D.map j.hom) X₁.hom inferInstance)
-  have {j k : Over i₁} (g : j ⟶ k) : IsAffineHom (DX.map g) := by
+    exact (AlgebraicGeometry.quasiCompact_iff_compactSpace (pullback.snd (D.map j.hom) X₁.hom)).mp
+      (MorphismProperty.pullback_snd (P := @AlgebraicGeometry.QuasiCompact) (D.map j.hom) X₁.hom inferInstance)
+  have {j k : Over i₁} (g : j ⟶ k) : AlgebraicGeometry.IsAffineHom (DX.map g) := by
     dsimp [DX, H]
-    refine MorphismProperty.overPullbackMap (P := @IsAffineHom) X₁.hom ((Over.post D).map g) ?_
-    change IsAffineHom (D.map g.left)
+    refine MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.IsAffineHom) X₁.hom ((Over.post D).map g) ?_
+    change AlgebraicGeometry.IsAffineHom (D.map g.left)
     infer_instance
   -- at the identity stage the system is `X₁` itself
   let idI : Over i₁ := Over.mk (𝟙 i₁)
@@ -209,7 +211,7 @@ public lemma exists_forall_pullback_fst_mem_of_isLimit
     change (cX.π.app idI ≫ eX₁.hom) x ∈ V
     rw [hproj, ← pullback_fst_pullbackSymmetry_hom_apply]
     exact hV _
-  obtain ⟨j, g, hj⟩ := exists_map_eq_top (I := Over i₁) DX cX
+  obtain ⟨j, g, hj⟩ := AlgebraicGeometry.exists_map_eq_top (I := Over i₁) DX cX
     (isLimitOfPreserves H (Over.isLimitConePost i₁ hc)) _ hU
   refine ⟨j.left, j.hom, fun x => ?_⟩
   let z : DX.obj j := (pullbackSymmetry X₁.hom (D.map j.hom)).hom x
@@ -228,39 +230,39 @@ presented morphism over a stage of a cofiltered inverse system with affine trans
 becomes syntomic of relative dimension `d` over the limit, then it is already syntomic of
 relative dimension `d` after base change to some later stage. -/
 public lemma exists_syntomicOfRelativeDimension_baseChange_of_limitBaseChange (d : ℕ)
-    {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D) (i₀ : I)
+    {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (i₀ : I)
     (X₀ Y₀ : Over (D.obj i₀)) (f₀ : X₀ ⟶ Y₀) [IsCofiltered I]
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     [CompactSpace (D.obj i₀)] [QuasiSeparatedSpace (D.obj i₀)]
     [CompactSpace X₀.left] [QuasiSeparatedSpace X₀.left]
     [CompactSpace Y₀.left] [QuasiSeparatedSpace Y₀.left]
-    [LocallyOfFinitePresentation f₀.left] (hc : IsLimit c)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f₀.left] (hc : IsLimit c)
     (hf : SyntomicOfRelativeDimension d ((Over.pullback (c.π.app i₀)).map f₀).left) :
     ∃ (i : I) (g : i ⟶ i₀),
       SyntomicOfRelativeDimension d ((Over.pullback (D.map g)).map f₀).left := by
   have hbc : MorphismProperty.IsStableUnderBaseChange
-      (@SyntomicOfRelativeDimension d : MorphismProperty Scheme.{u}) :=
+      (@SyntomicOfRelativeDimension d : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     syntomicOfRelativeDimension_isStableUnderBaseChange d
   obtain ⟨i₁, g₁, hsyn₁⟩ :=
     exists_syntomic_baseChange_of_syntomic_limitBaseChange D c i₀ X₀ Y₀ f₀ hc hf.1
   let X₁ : Over (D.obj i₁) := (Over.pullback (D.map g₁)).obj X₀
   let Y₁ : Over (D.obj i₁) := (Over.pullback (D.map g₁)).obj Y₀
   let f₁ : X₁ ⟶ Y₁ := (Over.pullback (D.map g₁)).map f₀
-  have : LocallyOfFinitePresentation f₁.left := locallyOfFinitePresentation hsyn₁
-  have : QuasiCompact X₀.hom := (quasiCompact_iff_compactSpace X₀.hom).mpr inferInstance
-  let : MorphismProperty.IsStableUnderBaseChangeAlong (@IsAffineHom) X₀.hom :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f₁.left := locallyOfFinitePresentation hsyn₁
+  have : AlgebraicGeometry.QuasiCompact X₀.hom := (AlgebraicGeometry.quasiCompact_iff_compactSpace X₀.hom).mpr inferInstance
+  let : MorphismProperty.IsStableUnderBaseChangeAlong (@AlgebraicGeometry.IsAffineHom) X₀.hom :=
     ⟨fun pb hP => (inferInstance :
-      MorphismProperty.IsStableUnderBaseChange (@IsAffineHom)).of_isPullback pb hP⟩
-  have : CompactSpace (D.obj i₁) := QuasiCompact.compactSpace_of_compactSpace (D.map g₁)
-  have : QuasiSeparatedSpace (D.obj i₁) := quasiSeparatedSpace_of_quasiSeparated (D.map g₁)
-  have : IsAffineHom (pullback.fst X₀.hom (D.map g₁)) :=
-    MorphismProperty.pullback_fst (P := @IsAffineHom) X₀.hom (D.map g₁) inferInstance
-  have : IsSeparated (pullback.fst X₀.hom (D.map g₁)) := IsSeparated.of_isAffineHom _
+      MorphismProperty.IsStableUnderBaseChange (@AlgebraicGeometry.IsAffineHom)).of_isPullback pb hP⟩
+  have : CompactSpace (D.obj i₁) := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (D.map g₁)
+  have : QuasiSeparatedSpace (D.obj i₁) := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (D.map g₁)
+  have : AlgebraicGeometry.IsAffineHom (pullback.fst X₀.hom (D.map g₁)) :=
+    MorphismProperty.pullback_fst (P := @AlgebraicGeometry.IsAffineHom) X₀.hom (D.map g₁) inferInstance
+  have : AlgebraicGeometry.IsSeparated (pullback.fst X₀.hom (D.map g₁)) := AlgebraicGeometry.IsSeparated.of_isAffineHom _
   have : QuasiSeparatedSpace X₁.left :=
-    quasiSeparatedSpace_of_quasiSeparated (pullback.fst X₀.hom (D.map g₁))
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.fst X₀.hom (D.map g₁))
   have : CompactSpace X₁.left := by
     dsimp [X₁]
-    exact QuasiCompact.compactSpace_of_compactSpace (pullback.fst X₀.hom (D.map g₁))
+    exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.fst X₀.hom (D.map g₁))
   -- the open locus where the local fibre dimension of `f₁` is `d`
   let V : X₁.left.Opens :=
     ⟨{x | topologicalKrullDimAt (f₁.left.fiber (f₁.left x)) (f₁.left.asFiber x) = d},
@@ -289,19 +291,19 @@ quasi-separated. If the base change of `f₀` to the limit is at-worst-nodal of 
 one, then its base change to some later stage is at-worst-nodal of relative dimension one. -/
 @[stacks 0C5F]
 public theorem exists_isAtWorstNodalOfRelativeDimensionOne_baseChange_of_limitBaseChange
-    {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D) (i₀ : I)
+    {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (i₀ : I)
     (X₀ Y₀ : Over (D.obj i₀)) (f₀ : X₀ ⟶ Y₀) [IsCofiltered I]
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     [CompactSpace (D.obj i₀)] [QuasiSeparatedSpace (D.obj i₀)]
     [CompactSpace X₀.left] [QuasiSeparatedSpace X₀.left]
     [CompactSpace Y₀.left] [QuasiSeparatedSpace Y₀.left]
-    (hf₀ : LocallyOfFinitePresentation f₀.left) (hc : IsLimit c)
+    (hf₀ : AlgebraicGeometry.LocallyOfFinitePresentation f₀.left) (hc : IsLimit c)
     (hf : IsAtWorstNodalOfRelativeDimensionOne
       ((Over.pullback (c.π.app i₀)).map f₀).left) :
     ∃ (i : I) (g : i ⟶ i₀), IsAtWorstNodalOfRelativeDimensionOne
       ((Over.pullback (D.map g)).map f₀).left := by
   have hbc : MorphismProperty.IsStableUnderBaseChange
-      (@SyntomicOfRelativeDimension 1 : MorphismProperty Scheme.{u}) :=
+      (@SyntomicOfRelativeDimension 1 : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     syntomicOfRelativeDimension_isStableUnderBaseChange 1
   obtain ⟨i₁, g₁, hrel⟩ :=
     exists_syntomicOfRelativeDimension_baseChange_of_limitBaseChange 1 D c i₀ X₀ Y₀ f₀ hc hf.1
@@ -309,10 +311,10 @@ public theorem exists_isAtWorstNodalOfRelativeDimensionOne_baseChange_of_limitBa
   let J := relativeSingularIdeal f₀.left
   let Z₀ : Over (D.obj i₀) := Over.mk (J.subschemeι ≫ X₀.hom)
   let z₀ : Z₀ ⟶ Y₀ := Over.homMk (J.subschemeι ≫ f₀.left) (by simp [Z₀])
-  have : CompactSpace Z₀.left := QuasiCompact.compactSpace_of_compactSpace J.subschemeι
-  have : QuasiSeparatedSpace Z₀.left := quasiSeparatedSpace_of_quasiSeparated J.subschemeι
-  have : LocallyOfFiniteType z₀.left :=
-    inferInstanceAs (LocallyOfFiniteType (J.subschemeι ≫ f₀.left))
+  have : CompactSpace Z₀.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace J.subschemeι
+  have : QuasiSeparatedSpace Z₀.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated J.subschemeι
+  have : AlgebraicGeometry.LocallyOfFiniteType z₀.left :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (J.subschemeι ≫ f₀.left))
   have : Unramified ((Over.pullback (c.π.app i₀)).map z₀).left :=
     (unramified_relativeSingular_overPullback_iff (c.π.app i₀) X₀ Y₀ f₀).mpr hf.2
   obtain ⟨i₂, g₂, hunr⟩ :=
@@ -331,3 +333,4 @@ public theorem exists_isAtWorstNodalOfRelativeDimensionOne_baseChange_of_limitBa
 end AlgebraicGeometry
 
 end
+end Stacks

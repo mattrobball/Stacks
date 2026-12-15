@@ -56,10 +56,10 @@ the class `ξ'` dies on a member of the ideal-power filtration of `ker α`, then
 member of the ideal-power filtration of `𝓐`. -/
 theorem exists_mk₀_submoduleι_comp_eq_zero_of_pos
     [_root_.AlgebraicGeometry.IsNoetherian X] [HasExt.{w} X.Modules] (I : X.IdealSheafData)
-    {A G : X.Modules} [A.IsCoherent] [G.IsCoherent] {i : ℕ} (ξ : Ext.{w} A G (i + 1))
-    (h : ∀ (E : X.Modules) (α : E ⟶ A), E.IsCoherent → Epi α → (kerMod α).IsCoherent →
+    {A G : X.Modules} [(Root.SheafOfModules.IsCoherent A)] [(Root.SheafOfModules.IsCoherent G)] {i : ℕ} (ξ : Abelian.Ext.{w} A G (i + 1))
+    (h : ∀ (E : X.Modules) (α : E ⟶ A), (Root.SheafOfModules.IsCoherent E) → Epi α → (Root.SheafOfModules.IsCoherent (kerMod α)) →
       ∀ (hS : (ShortComplex.mk (kerInclusion α) α (kerInclusion_comp α)).ShortExact)
-        (ξ' : Ext.{w} (kerMod α) G i), hS.extClass.comp ξ' (Nat.add_comm 1 i) = ξ →
+        (ξ' : Abelian.Ext.{w} (kerMod α) G i), hS.extClass.comp ξ' (Nat.add_comm 1 i) = ξ →
         ∃ m : ℕ, (Ext.mk₀ (submoduleι
           (Stacks.Algebraization.idealPowerMultiple I m (kerMod α)))).comp ξ' (zero_add i) = 0) :
     ∃ n : ℕ, (Ext.mk₀ (submoduleι
@@ -69,9 +69,9 @@ theorem exists_mk₀_submoduleι_comp_eq_zero_of_pos
   have := hE
   have := hα
   have := hker
-  have hEq : E.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent E
-  have hAq : A.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent A
-  have hkerq : (kerMod α).IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent (kerMod α)
+  have hEq : E.IsQuasicoherent := isQuasicoherent_of_isCoherent E
+  have hAq : A.IsQuasicoherent := isQuasicoherent_of_isCoherent A
+  have hkerq : (kerMod α).IsQuasicoherent := isQuasicoherent_of_isCoherent (kerMod α)
   obtain ⟨m, hm⟩ := h E α hE hα hker hS ξ' hξ
   obtain ⟨n, _, hn⟩ := exists_mk₀_submoduleHomOfLE_inf_comp_eq_zero.{w} I
     (SheafOfModules.Submodule.ker α) hE hkerq ξ' hm

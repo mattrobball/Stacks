@@ -60,39 +60,41 @@ those of the candidate itself, both inclusions of opens being open immersions.
 * [Stacks Project, Tag 0EUS](https://stacks.math.columbia.edu/tag/0EUS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An affine scheme is seminormal exactly when its ring of global sections is. -/
-theorem isSeminormal_iff_sections {Z : Scheme.{u}} [IsAffine Z] :
+theorem isSeminormal_iff_sections {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z] :
     IsSeminormal Z ↔ IsSeminormalRing Γ(Z, ⊤) :=
-  ⟨fun h => h.forall_affineOpens isSeminormalRing_propertyIsLocal ⟨⊤, isAffineOpen_top Z⟩,
+  ⟨fun h => h.forall_affineOpens isSeminormalRing_propertyIsLocal ⟨⊤, AlgebraicGeometry.isAffineOpen_top Z⟩,
     fun h => (isLocally_iff_exists_affineOpenCover _ Z).mpr
-      ⟨PUnit, fun _ => ⟨⊤, isAffineOpen_top Z⟩,
+      ⟨PUnit, fun _ => ⟨⊤, AlgebraicGeometry.isAffineOpen_top Z⟩,
         by simp [TopologicalSpace.IsOpenCover], fun _ => h⟩⟩
 
 /-- A morphism inducing isomorphisms on all residue fields still does so after restriction to an
 open subscheme of the target. -/
-private theorem isIso_residueFieldMap_morphismRestrict {Y Z : Scheme.{u}} (f : Y ⟶ Z)
+private theorem isIso_residueFieldMap_morphismRestrict {Y Z : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ Z)
     (hres : ∀ y : Y, IsIso (f.residueFieldMap y)) (U : Z.Opens)
     (y : (f ⁻¹ᵁ U).toScheme) : IsIso ((f ∣_ U).residueFieldMap y) := by
   have hι : ∀ w : U.toScheme, IsIso (U.ι.residueFieldMap w) := fun w => inferInstance
   have hpre : ∀ w : (f ⁻¹ᵁ U).toScheme, IsIso ((f ⁻¹ᵁ U).ι.residueFieldMap w) :=
     fun w => inferInstance
   have hcomp : IsIso (((f ⁻¹ᵁ U).ι ≫ f).residueFieldMap y) := by
-    rw [Scheme.residueFieldMap_comp]
+    rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
     exact IsIso.comp_isIso' (hres _) (hpre y)
-  rw [← morphismRestrict_ι, Scheme.residueFieldMap_comp] at hcomp
+  rw [← AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.Scheme.residueFieldMap_comp] at hcomp
   have := hι ((f ∣_ U) y)
   exact (isIso_comp_left_iff (U.ι.residueFieldMap ((f ∣_ U) y))
     ((f ∣_ U).residueFieldMap y)).mp hcomp
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 namespace SeminormalizationCategory
 
@@ -103,7 +105,7 @@ abbrev restrictOpen (Z : SeminormalizationCategory X) (U : X.Opens) :
     refine (isSeminormalizationCandidate_iff (Over.mk (Z.obj.hom ∣_ U))).mpr ⟨?_, fun y => ?_⟩
     · have hZ := IsSeminormalizationCandidate.universalHomeomorphism Z.property
       rw [universalHomeomorphism_iff] at hZ ⊢
-      exact MorphismProperty.of_isPullback (isPullback_morphismRestrict Z.obj.hom U).flip hZ
+      exact MorphismProperty.of_isPullback (AlgebraicGeometry.isPullback_morphismRestrict Z.obj.hom U).flip hZ
     · exact isIso_residueFieldMap_morphismRestrict Z.obj.hom
         (IsSeminormalizationCandidate.isIso_residueFieldMap Z.property) U y⟩
 
@@ -113,19 +115,19 @@ def restrictOpenHom {Z W : SeminormalizationCategory X} (m : Z ⟶ W) (U : X.Ope
     Z.restrictOpen U ⟶ W.restrictOpen U :=
   ObjectProperty.homMk (Over.homMk
     (m.hom.left.resLE (W.obj.hom ⁻¹ᵁ U) (Z.obj.hom ⁻¹ᵁ U)
-      (le_of_eq (by rw [← Scheme.Hom.comp_preimage, m.hom.w])))
+      (le_of_eq (by rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, m.hom.w])))
     (by
       rw [← cancel_mono U.ι]
-      simp only [Over.mk_left, Over.mk_hom, Category.assoc, morphismRestrict_ι]
-      rw [← Category.assoc, Scheme.Hom.resLE_comp_ι, Category.assoc, m.hom.w]))
+      simp only [Over.mk_left, Over.mk_hom, Category.assoc, AlgebraicGeometry.morphismRestrict_ι]
+      rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, Category.assoc, m.hom.w]))
 
 /-- The comparison of the restriction of a seminormalization candidate over `X` with its fibre
 product along the inclusion of the open subscheme. -/
 def restrictOpenIsoPullback (Z : SeminormalizationCategory X) (U : X.Opens) :
     SeminormalizationCategory.restrict U.ι Z ≅ Z.restrictOpen U :=
   ObjectProperty.isoMk _ (Over.isoMk
-    (pullbackSymmetry U.ι Z.obj.hom ≪≫ pullbackRestrictIsoRestrict Z.obj.hom U) (by
-      change (pullbackSymmetry U.ι Z.obj.hom ≪≫ pullbackRestrictIsoRestrict Z.obj.hom U).hom ≫
+    (pullbackSymmetry U.ι Z.obj.hom ≪≫ AlgebraicGeometry.pullbackRestrictIsoRestrict Z.obj.hom U) (by
+      change (pullbackSymmetry U.ι Z.obj.hom ≪≫ AlgebraicGeometry.pullbackRestrictIsoRestrict Z.obj.hom U).hom ≫
         (Z.obj.hom ∣_ U) = pullback.fst U.ι Z.obj.hom
       simp))
 
@@ -133,18 +135,18 @@ end SeminormalizationCategory
 
 /-- The initial seminormalization candidate exists and remains initial after restriction to any
 open subscheme, as in the affine gluing construction of Stacks Tag 0EUS. -/
-class HasLocallyInitialSeminormalizationCategory (X : Scheme.{u}) : Prop
+class HasLocallyInitialSeminormalizationCategory (X : AlgebraicGeometry.Scheme.{u}) : Prop
     extends HasInitial (SeminormalizationCategory X) where
   /-- Restricting the chosen initial seminormalization candidate along an open immersion gives
   an initial seminormalization candidate over the open subscheme. -/
-  nonempty_isInitial_restrict (U : Scheme.{u}) (f : U ⟶ X) [IsOpenImmersion f] :
+  nonempty_isInitial_restrict (U : AlgebraicGeometry.Scheme.{u}) (f : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion f] :
     Nonempty (IsInitial (SeminormalizationCategory.restrict f
       (initial (SeminormalizationCategory X))))
 
 /-- The base change of the chosen seminormalization along an open immersion is initial among
 seminormalization candidates over the open subscheme. -/
-def isInitial_pullback_initial_seminormalization {X U : Scheme.{u}}
-    [HasLocallyInitialSeminormalizationCategory X] (f : U ⟶ X) [IsOpenImmersion f] :
+def isInitial_pullback_initial_seminormalization {X U : AlgebraicGeometry.Scheme.{u}}
+    [HasLocallyInitialSeminormalizationCategory X] (f : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion f] :
     IsInitial (SeminormalizationCategory.restrict f (initial (SeminormalizationCategory X))) :=
   Classical.choice
     (HasLocallyInitialSeminormalizationCategory.nonempty_isInitial_restrict U f)
@@ -164,7 +166,7 @@ theorem isInitial_restrictOpen_initial_to
     ((isInitial_restrictOpen_initial U).to (Y.restrictOpen U)).hom.left =
       ((initial.to Y).hom.left).resLE (Y.obj.hom ⁻¹ᵁ U)
         ((initial (SeminormalizationCategory X)).obj.hom ⁻¹ᵁ U)
-        (le_of_eq (by rw [← Scheme.Hom.comp_preimage, (initial.to Y).hom.w])) := by
+        (le_of_eq (by rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, (initial.to Y).hom.w])) := by
   rw [(isInitial_restrictOpen_initial U).hom_ext
     ((isInitial_restrictOpen_initial U).to (Y.restrictOpen U))
     (SeminormalizationCategory.restrictOpenHom (initial.to Y) U)]
@@ -173,3 +175,4 @@ theorem isInitial_restrictOpen_initial_to
 end AlgebraicGeometry
 
 end
+end Stacks

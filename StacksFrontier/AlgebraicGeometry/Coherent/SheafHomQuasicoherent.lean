@@ -135,8 +135,8 @@ public def sheafHomOverIso (X : Scheme.{u}) (U : X.Opens) (F H : X.Modules) :
 
 section
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategory
-  _root_.SheafOfModules.symmetricCategory SheafOfModules.monoidalClosed
+attribute [local instance] Root.SheafOfModules.monoidalCategory
+  Root.SheafOfModules.symmetricCategory SheafOfModules.monoidalClosed
 
 /-- **The target of the sheaf Hom, restricted to the slice site over `U`**, spelled as the
 restriction `H|_U` that `HasLocalKernelPresentationHom` states its direct sums in, but typed as

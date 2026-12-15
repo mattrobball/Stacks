@@ -65,13 +65,15 @@ No `stacks` attribute is attached. The assertion is a sentence inside the proofs
 * [Stacks Project, Tag 0B5R](https://stacks.math.columbia.edu/tag/0B5R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.CategoryTheory _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 open scoped Stacks.GradedLocalization
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry.ProjectiveSpectrum
 
 universe u w t
 
@@ -107,7 +109,7 @@ Finite type of `A` over `A₀` is *derived* here from `A` being Noetherian
 `Algebra.FiniteType (𝒜 0) A` binder appears and a consumer that only knows `A` Noetherian can
 apply this directly. -/
 public theorem isCoherent_associatedModuleSheaf :
-    _root_.SheafOfModules.IsCoherent
+    Root.SheafOfModules.IsCoherent
       (associatedModuleSheaf 𝒜 𝒨 : (AlgebraicGeometry.Proj 𝒜).Modules) := by
   have : Algebra.FiniteType (𝒜 0) A :=
     Stacks.AlgebraicGeometry.Proj.finiteType_of_isNoetherianRing 𝒜
@@ -125,7 +127,7 @@ that associated sheaf by
 public theorem isCoherent_associatedModuleSheafFunctor_obj
     (X : Stacks.AlgebraicGeometry.ProjSheafFunctoriality.GradedModuleCat.{u, u, w} 𝒜)
     [Module.Finite A X.carrier] :
-    _root_.SheafOfModules.IsCoherent
+    Root.SheafOfModules.IsCoherent
       ((Stacks.AlgebraicGeometry.ProjSheafFunctoriality.associatedModuleSheafFunctor 𝒜).obj X) :=
   isCoherent_associatedModuleSheaf 𝒜 X.grade
 
@@ -141,3 +143,4 @@ public theorem stacksIsCoherent_associatedModuleSheafFunctor_obj
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 end
+end Stacks

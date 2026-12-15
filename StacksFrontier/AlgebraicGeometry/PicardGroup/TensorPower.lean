@@ -49,7 +49,7 @@ search does not cross that boundary at reducible transparency even though the tw
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction TopologicalSpace
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction TopologicalSpace
 
 universe v u w
 
@@ -107,27 +107,27 @@ while it is given for `L` at the equal but not reducibly equal type
 boundary. -/
 noncomputable def schemeTensorPower (X : Scheme.{u})
     (L : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    (hL : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf L) (n : ℤ) :
+    (hL : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L) (n : ℤ) :
     SheafOfModules.{u} (structureSheafRing X.toRingedSpace) :=
-  @TensorPower.tensorPower _ _ _ X.presheaf X.ringCatIsSheaf _ _ L
-    (@TensorPower.isEquivalence_tensorRightFunctor _ _ _ X.presheaf X.ringCatIsSheaf _ _ L hL) n
+  @TensorPower.tensorPower _ _ _ X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) _ _ L
+    (@TensorPower.isEquivalence_tensorRightFunctor _ _ _ X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) _ _ L hL) n
 
 /-- Every tensor power of an invertible module on a scheme is invertible. -/
 theorem isInvertible_schemeTensorPower (X : Scheme.{u})
     (L : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    (hL : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf L) (n : ℤ) :
-    Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf
+    (hL : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L) (n : ℤ) :
+    Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)
       (schemeTensorPower X L hL n) :=
-  @TensorPower.isInvertible_tensorPower _ _ _ X.presheaf X.ringCatIsSheaf _ _ L hL n
+  @TensorPower.isInvertible_tensorPower _ _ _ X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) _ _ L hL n
 
 /-- **The class in `Pic(X)` of `L^{⊗ n}` is `n` times the class of `L`.** -/
 theorem picardClass_schemeTensorPower (X : Scheme.{u})
     (L : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    (hL : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf L) (n : ℤ) :
-    picardClass X.presheaf X.ringCatIsSheaf (schemeTensorPower X L hL n)
+    (hL : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L) (n : ℤ) :
+    picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) (schemeTensorPower X L hL n)
         (isInvertible_schemeTensorPower X L hL n) =
-      n • picardClass X.presheaf X.ringCatIsSheaf L hL :=
-  @picardClass_tensorPower _ _ _ X.presheaf X.ringCatIsSheaf _ _ L hL n
+      n • picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L hL :=
+  @picardClass_tensorPower _ _ _ X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) _ _ L hL n
 
 end Scheme
 

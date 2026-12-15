@@ -66,11 +66,12 @@ the base change, identified with the canonical model
 * [Stacks Project, Tag 05DP](https://stacks.math.columbia.edu/tag/05DP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CommRingCat
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CommRingCat
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -87,7 +88,7 @@ which is identified with the base change `A_f ⊗_A C` by `isLocalizedModule_iff
   ega "IV 6.9.2" "M = B",
   ega "IV 8.9.4.1" "Case M = B",
   sga "1 IV 6.7" "special case"]
-theorem Module.Free.exists_ne_zero_of_isReduced (A C : Type u) [CommRing A] [IsReduced A]
+theorem Module.Free.exists_ne_zero_of_isReduced (A C : Type u) [CommRing A] [_root_.IsReduced A]
     [Nontrivial A] [CommRing C] [Algebra A C] [Algebra.FiniteType A C] :
     ∃ f : A, f ≠ 0 ∧ Module.Free (Localization.Away f) (Localization.Away f ⊗[A] C) := by
   obtain ⟨U, -, hUd, hU⟩ :=
@@ -118,9 +119,9 @@ then `𝔪A_f` is prime hence proper, or contains `f`, and then `𝔪A^∧` is p
 `Module.Projective.of_prod_tensorProduct` is the two factors separately: freeness on the `A_f`
 side, and `Module.Projective.tensorProduct_adicCompletion` on the `A^∧` side. -/
 theorem Module.Projective.of_forall_quotient_tensorProduct_of_isReduced (A C : Type u)
-    [CommRing A] [CommRing C] [Algebra A C] [IsNoetherianRing A] [IsReduced A]
+    [CommRing A] [CommRing C] [Algebra A C] [IsNoetherianRing A] [_root_.IsReduced A]
     [Algebra.FiniteType A C] [Module.Flat A C]
-    (h : GeometricallyIntegral (Spec.map (ofHom (algebraMap A C))))
+    (h : AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap A C))))
     (hquot : ∀ (D : Type u) [CommRing D] [Algebra A D],
       Function.Surjective (algebraMap A D) → RingHom.ker (algebraMap A D) ≠ ⊥ →
       Module.Projective D (D ⊗[A] C)) :
@@ -171,7 +172,7 @@ applies to it; that is the hypothesis both the non-radical step
 reduced step (`Module.Projective.of_forall_quotient_tensorProduct_of_isReduced`) consume. -/
 theorem Module.Projective.baseChange_of_geometricallyIntegral (R S : Type u) [CommRing R]
     [CommRing S] [Algebra R S] [IsNoetherianRing R] [Algebra.FiniteType R S] [Module.Flat R S]
-    (h : GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))) (I : Ideal R) :
+    (h : AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))) (I : Ideal R) :
     ∀ (A : Type u) [CommRing A] [Algebra R A], Function.Surjective (algebraMap R A) →
       RingHom.ker (algebraMap R A) = I → Module.Projective A (A ⊗[R] S) := by
   refine (wellFounded_gt (α := Ideal R)).induction
@@ -181,8 +182,8 @@ theorem Module.Projective.baseChange_of_geometricallyIntegral (R S : Type u) [Co
   clear I
   intro I ih A _ _ hsurj hkerA
   have : IsNoetherianRing A := isNoetherianRing_of_surjective R A (algebraMap R A) hsurj
-  have hC : GeometricallyIntegral (Spec.map (ofHom (algebraMap A (A ⊗[R] S)))) :=
-    h.baseChange_algebraMap A
+  have hC : AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap A (A ⊗[R] S)))) :=
+    (AlgebraicGeometry.GeometricallyIntegral.baseChange_algebraMap h A)
   have hquot : ∀ (D : Type u) [CommRing D] [Algebra A D],
       Function.Surjective (algebraMap A D) → RingHom.ker (algebraMap A D) ≠ ⊥ →
       Module.Projective D (D ⊗[A] (A ⊗[R] S)) := by
@@ -193,7 +194,7 @@ theorem Module.Projective.baseChange_of_geometricallyIntegral (R S : Type u) [Co
     exact Module.Projective.of_equiv
       (TensorProduct.AlgebraTensorModule.cancelBaseChange R A D D S).symm
   rcases eq_or_ne (nilradical A) ⊥ with hnil | hnil
-  · have : IsReduced A := nilradical_eq_bot_iff.mp hnil
+  · have : _root_.IsReduced A := nilradical_eq_bot_iff.mp hnil
     exact Module.Projective.of_forall_quotient_tensorProduct_of_isReduced A _ hC hquot
   · refine Module.Flat.projective_of_projective_tensorProduct_quotient_nilradical A _
       (hquot (A ⧸ nilradical A) ?_ ?_)
@@ -213,8 +214,9 @@ theorem Module.Flat.projective_of_finiteType_of_geometricallyIntegral_fibres
       Algebra.IsGeometricallyIntegral p.ResidueField (S ⊗[R] p.ResidueField)) :
     Module.Projective R S :=
   have := Module.Projective.baseChange_of_geometricallyIntegral R S
-    (geometricallyIntegral_algebraMap_iff_residueField.mpr h) ⊥ R (fun x => ⟨x, rfl⟩)
+    (AlgebraicGeometry.geometricallyIntegral_algebraMap_iff_residueField.mpr h) ⊥ R (fun x => ⟨x, rfl⟩)
     (by ext x; simp [Algebra.algebraMap_self, RingHom.mem_ker])
   Module.Projective.of_equiv (TensorProduct.lid R S)
 
 end
+end Stacks

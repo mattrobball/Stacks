@@ -180,8 +180,8 @@ private instance isTriangulated_affineTilde (Y : Scheme.{u}) [IsAffine Y] :
 /-- Derived sheafification is a left adjoint, by the derived Spec–Γ adjunction. -/
 private instance isLeftAdjoint_tildeMapDerivedCategory (R : CommRingCat.{u}) :
     ((tilde.functor R).mapDerivedCategory).IsLeftAdjoint :=
-  (Adjunction.ofNatIsoLeft (derivedTildeGlobalSectionsAdjunction R).val
-    (derivedTildeCompι R)).isLeftAdjoint
+  (Adjunction.ofNatIsoLeft (AlgebraicGeometry.derivedTildeGlobalSectionsAdjunction R).val
+    (AlgebraicGeometry.derivedTildeCompι R)).isLeftAdjoint
 
 /-- Restriction along `Y ≅ Spec Γ(Y, ⊤)` induces an equivalence of derived categories. -/
 private instance isEquivalence_restrictIsoSpec (Y : Scheme.{u}) [IsAffine Y] :
@@ -202,7 +202,7 @@ private theorem isDQCoh_affineTilde_obj (Y : Scheme.{u}) [IsAffine Y]
     (X : DerivedCategory (ModuleCat.{u} Γ(Y, ⊤))) :
     IsDQCoh (R := Y.ringCatSheaf) ((affineTilde Y).obj X) :=
   isDQCoh_restrict Y.isoSpec.hom _
-    (fun n => isQuasicoherent_homology_mapDerivedCategory_obj Γ(Y, ⊤) X n)
+    (fun n => AlgebraicGeometry.isQuasicoherent_homology_mapDerivedCategory_obj Γ(Y, ⊤) X n)
 
 /-- **The base case: the tilde of the regular module is the structure sheaf.** -/
 private def affineTildeUnitIso (Y : Scheme.{u}) [IsAffine Y] :
@@ -269,9 +269,9 @@ theorem property_of_isDQCoh_of_isAffine {Y : Scheme.{u}} [IsAffine Y]
     isDQCoh_restrict Y.isoSpec.inv K hK
   have hco := AlgebraicGeometry.derivedTildeGlobalSectionsAdjunction_counit_isIso Γ(Y, ⊤)
     ⟨ED.functor.obj K, hKq⟩
-  have eK : (affineTilde Y).obj ((derivedGlobalSectionsOver
+  have eK : (affineTilde Y).obj ((AlgebraicGeometry.derivedGlobalSectionsOver
       (𝟙 (Spec Γ(Y, ⊤)))).obj (ED.functor.obj K)) ≅ K :=
-    ED.inverse.mapIso (((derivedTildeCompι Γ(Y, ⊤)).app _).symm ≪≫
+    ED.inverse.mapIso (((AlgebraicGeometry.derivedTildeCompι Γ(Y, ⊤)).app _).symm ≪≫
       @asIso _ _ _ _ _ hco) ≪≫ (ED.unitIso.app K).symm
   exact hisoY eK (property_of_devissage (affineTilde Y) T hΦsum htri hΦunit _)
 

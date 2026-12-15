@@ -43,27 +43,29 @@ back from `V`, so its `(n+1)`st power vanishes, and the vanishing descends to `W
 * [Stacks Project, Tag 05ZK](https://stacks.math.columbia.edu/tag/05ZK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] preservesLimitsOfShape_walkingCospan_toScheme
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Image
 
 variable {X : AlgebraicSpaces B S hS} {V R : BigFppfOver B S hS}
-  (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-  (hR : IsAffine ((BigFppfOver.toScheme B S hS).obj R)) {φ : yoneda.obj V ⟶ X.obj}
+  (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+  (hR : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R)) {φ : yoneda.obj V ⟶ X.obj}
   (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
   (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
   {t s : R ⟶ V} (hpb : IsPullback (yoneda.map t) (yoneda.map s) φ φ)
 
 include hV hR hs he hpb in
@@ -87,15 +89,15 @@ theorem definingIdealAt_schemeTheoreticImage_chart {Z : BigFppfOver B S hS} (ν 
   set F := BigFppfOver.toScheme B S hS
   -- Quasi-compactness of `Z ⟶ V ⟶ X`.
   have _ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         F).IsStableUnderBaseChange :=
-    MorphismProperty.inverseImage_isStableUnderBaseChange _ _
+    CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange _ _
   have hqcν : IsQuasiCompact B S hS (yoneda.map ν) :=
     isQuasiCompact_of_presheaf_quasiCompact B S hS
       ((MorphismProperty.relative_map_iff
         (P := MorphismProperty.inverseImage
-          (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}) F)
-        (F := yoneda)).2 (inferInstance : QuasiCompact (F.map ν)))
+          (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) F)
+        (F := yoneda)).2 (inferInstance : AlgebraicGeometry.QuasiCompact (F.map ν)))
   have hqc : IsQuasiCompact B S hS (yoneda.map ν ≫ φ) :=
     IsQuasiCompact.comp B S hS (isAlgebraicSpace_yoneda B S hS V) X.property hqcν
       (isQuasiCompact_of_isPullback_of_isAffine B S hS hV hR φ hs he t s hpb)
@@ -110,7 +112,7 @@ theorem definingIdealAt_schemeTheoreticImage_chart {Z : BigFppfOver B S hS} (ν 
       N.obj (op (chartOfSurjectiveEtale B S hS X he))) h082
   simp only [definingIdealSheaf_obj, kernelIdealSheaf_obj] at hval
   rw [hval, ker_structureSharp_eq B S hS f hrep, chartPullbackRingHom_chartBaseChangeArrow,
-    Scheme.Γ_map_op]
+    AlgebraicGeometry.Scheme.Γ_map_op]
   -- The cartesian square `Z ×_X V`.
   set π₁ := hrep.fst' φ
   set π₂ := hrep.snd φ
@@ -130,23 +132,23 @@ theorem definingIdealAt_schemeTheoreticImage_chart {Z : BigFppfOver B S hS} (ν 
     exact hP.flip
   have hsq := (IsPullback.of_map_of_faithful yoneda hleft).map F
   have hkerc : (F.map c).ker =
-      Scheme.IdealSheafData.ofIdealTop
+      AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
         ((RingHom.ker (F.map ν).appTop.hom).map (F.map t).appTop.hom) := by
-    rw [← hsq.isoPullback_hom_fst, Scheme.Hom.ker_comp_of_isIso,
-      Scheme.IdealSheafData.ker_fst_of_isClosedImmersion, Scheme.ker_of_isAffine,
+    rw [← hsq.isoPullback_hom_fst, AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso,
+      AlgebraicGeometry.Scheme.IdealSheafData.ker_fst_of_isClosedImmersion, AlgebraicGeometry.Scheme.ker_of_isAffine,
       Stacks.AlgebraicGeometry.comap_ofIdealTop]
   have hkerc' : RingHom.ker (F.map c).appTop.hom =
       (RingHom.ker (F.map ν).appTop.hom).map (F.map t).appTop.hom := by
-    have h := Scheme.ker_of_isAffine (F.map c)
+    have h := AlgebraicGeometry.Scheme.ker_of_isAffine (F.map c)
     rw [hkerc] at h
-    exact (Scheme.IdealSheafData.equivOfIsAffine.symm.injective h).symm
+    exact (AlgebraicGeometry.Scheme.IdealSheafData.equivOfIsAffine.symm.injective h).symm
   have hπ₂ : F.map π₂ = F.map c ≫ F.map s := by
     rw [← F.map_comp]
     exact congrArg F.map (yoneda.map_injective (hcs.symm.trans (yoneda.map_comp c s).symm))
   have key : RingHom.ker (F.map π₂).appTop.hom =
       ((RingHom.ker (F.map ν).appTop.hom).map (F.map t).appTop.hom).comap
         (F.map s).appTop.hom := by
-    rw [hπ₂, Scheme.Hom.comp_appTop]
+    rw [hπ₂, AlgebraicGeometry.Scheme.Hom.comp_appTop]
     change RingHom.ker ((F.map c).appTop.hom.comp (F.map s).appTop.hom) = _
     rw [← RingHom.comap_ker, hkerc']
   exact key
@@ -167,8 +169,8 @@ theorem comap_map_le_of_isPullback (J : Ideal Γ((BigFppfOver.toScheme B S hS).o
   have hcomp : ∀ g : R ⟶ V, δ ≫ g = 𝟙 V →
       (F.map δ).appTop.hom.comp (F.map g).appTop.hom = RingHom.id _ := by
     intro g hg
-    rw [← CommRingCat.hom_comp, ← Scheme.Hom.comp_appTop, ← F.map_comp, hg, F.map_id,
-      Scheme.Hom.id_appTop, CommRingCat.hom_id]
+    rw [← CommRingCat.hom_comp, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← F.map_comp, hg, F.map_id,
+      AlgebraicGeometry.Scheme.Hom.id_appTop, CommRingCat.hom_id]
   intro x hx
   have hmem := Ideal.mem_map_of_mem (F.map δ).appTop.hom (Ideal.mem_comap.1 hx)
   rw [Ideal.map_map, hcomp t hδt, Ideal.map_id] at hmem
@@ -192,9 +194,9 @@ to `W`. -/
 theorem isNthOrderThickening_of_chartKer_pow_eq_bot {X : AlgebraicSpaces B S hS}
     {V : BigFppfOver B S hS} {φ : yoneda.obj V ⟶ X.obj}
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
     (H : ClosedSubspaces B S hS X.obj)
     (hH : Function.Surjective (pointsMap B S hS H.val.toFunctor H.val.ι)) (n : ℕ)
     (hn : chartKer B S hS X H φ ^ (n + 1) = ⊥) :
@@ -210,25 +212,25 @@ theorem isNthOrderThickening_of_chartKer_pow_eq_bot {X : AlgebraicSpaces B S hS}
     exact hrep.isPullback W.obj.hom
   have hstE : MorphismProperty.IsStableUnderBaseChange
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) F)) :=
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) F)) :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hstS : MorphismProperty.IsStableUnderBaseChange
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) F)) :=
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) F)) :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hπEt : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) F).presheaf
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) F).presheaf
         (yoneda.map π) :=
     MorphismProperty.of_isPullback hpb he
   have hπSurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) F).presheaf
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) F).presheaf
         (yoneda.map π) :=
     MorphismProperty.of_isPullback hpb hs
   have hπEt' : MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) F π :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) F π :=
     MorphismProperty.of_relative_map hπEt
   have hπSurj' : MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) F π :=
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) F π :=
     MorphismProperty.of_relative_map hπSurj
   have hπEtale : AlgebraicGeometry.Etale (F.map π) := hπEt'
   have hπSurjective : AlgebraicGeometry.Surjective (F.map π) := hπSurj'
@@ -239,7 +241,7 @@ theorem isNthOrderThickening_of_chartKer_pow_eq_bot {X : AlgebraicSpaces B S hS}
   have hcov : Presieve.ofArrows
       (fun _ : PUnit.{u + 1} => F.obj ((SmallEtale.toOver B S hS X.obj).obj W'))
       (fun _ => F.map ((SmallEtale.toOver B S hS X.obj).map a)) ∈
-      Scheme.etalePrecoverage (F.obj ((SmallEtale.toOver B S hS X.obj).obj W)) :=
+      AlgebraicGeometry.Scheme.etalePrecoverage (F.obj ((SmallEtale.toOver B S hS X.obj).obj W)) :=
     (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (@AlgebraicGeometry.Etale.{u})).mpr
       ⟨fun x => ⟨PUnit.unit, hπSurjective.surj x⟩, fun _ => hπEtale⟩
   refine definingIdealAt_pow_eq_bot_of_ofArrows B S hS X H n W (fun _ : PUnit.{u + 1} => W')
@@ -249,10 +251,11 @@ theorem isNthOrderThickening_of_chartKer_pow_eq_bot {X : AlgebraicSpaces B S hS}
     exact hrep.w W.obj.hom
   have hker : (F.map (H.property.2.rep.snd W'.obj.hom)).ker ^ (n + 1) = ⊥ := by
     rw [← chartKer_eq B S hS X H W'.obj.hom, ← comap_chartKer B S hS X H φ m _ hψ,
-      ← Stacks.IdealSheaf.comap_pow, hn, Scheme.IdealSheafData.comap_bot]
-  rw [definingIdealAt_eq_ker, Scheme.Γ_map_op]
+      ← Stacks.IdealSheaf.comap_pow, hn, AlgebraicGeometry.Scheme.IdealSheafData.comap_bot]
+  rw [definingIdealAt_eq_ker, AlgebraicGeometry.Scheme.Γ_map_op]
   exact Scheme.ker_appTop_pow_eq_bot _ inferInstance hker
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

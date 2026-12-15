@@ -47,7 +47,7 @@ derived category, which is therefore a local instance here.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -57,30 +57,30 @@ attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
 variable {ℓ : ℕ} [Fact ℓ.Prime]
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj]
+  [AlgebraicGeometry.IsNoetherian X.obj]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar] (i : ℤ)
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar] (i : ℤ)
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
 
 /-! ### Composites of rational intertwiners -/
 
 section Composite
 
-variable {r₁ r₂ r₃ : ℕ} {ρ₁ : EtaleFundamentalGroup X.obj x →* GL (Fin r₁) ℚ_[ℓ]}
-  (hρ₁ : Continuous ρ₁) {ρ₂ : EtaleFundamentalGroup X.obj x →* GL (Fin r₂) ℚ_[ℓ]}
-  (hρ₂ : Continuous ρ₂) {ρ₃ : EtaleFundamentalGroup X.obj x →* GL (Fin r₃) ℚ_[ℓ]}
+variable {r₁ r₂ r₃ : ℕ} {ρ₁ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r₁) ℚ_[ℓ]}
+  (hρ₁ : Continuous ρ₁) {ρ₂ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r₂) ℚ_[ℓ]}
+  (hρ₂ : Continuous ρ₂) {ρ₃ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r₃) ℚ_[ℓ]}
   (hρ₃ : Continuous ρ₃)
 
 omit [Fintype k] [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
@@ -153,7 +153,7 @@ end Composite
 section Charpoly
 
 variable {E : Type} [Field E] [Algebra ℚ_[ℓ] E] {d : ℕ} (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ}
-  (σ : EtaleFundamentalGroup X.obj x →* GL (Fin m) E) (hσ : Continuous (restrictScalarsRep b σ))
+  (σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin m) E) (hσ : Continuous (restrictScalarsRep b σ))
 
 /-- **The characteristic polynomial of the `E`-linear `π_X^*` on
 `Hⁱ_c(X_k̄, ℱ_{Res_b σ} ⊗ ℚ_ℓ)`**, for finite-dimensional cohomology. -/
@@ -176,8 +176,8 @@ end Charpoly
 section Blocks
 
 variable {E : Type} [Field E] [Algebra ℚ_[ℓ] E] {d : ℕ} (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ}
-  {σ : EtaleFundamentalGroup X.obj x →* GL (Fin m) E} (hσ : Continuous (restrictScalarsRep b σ))
-  {r : ℕ} {ms : Fin r → ℕ} {σs : ∀ t, EtaleFundamentalGroup X.obj x →* GL (Fin (ms t)) E}
+  {σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin m) E} (hσ : Continuous (restrictScalarsRep b σ))
+  {r : ℕ} {ms : Fin r → ℕ} {σs : ∀ t, AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin (ms t)) E}
   (eqv : Fin m ≃ Σ t, Fin (ms t)) (M : GL (Σ t, Fin (ms t)) E)
   (hM : ∀ g, (M : Matrix (Σ t, Fin (ms t)) (Σ t, Fin (ms t)) E) *
       Matrix.reindex eqv eqv (σ g).val *
@@ -187,18 +187,18 @@ variable {E : Type} [Field E] [Algebra ℚ_[ℓ] E] {d : ℕ} (b : Module.Basis 
 omit [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [AlgebraicGeometry.IsNoetherian X.obj] in
 include hM in
 /-- The restriction of scalars of the `t`-th block row of `M` intertwines `Res_b σ` with
 `Res_b σₜ`. -/
-theorem restrictScalarsRep_row_mul (t : Fin r) (g : EtaleFundamentalGroup X.obj x) :
+theorem restrictScalarsRep_row_mul (t : Fin r) (g : AlgebraicGeometry.EtaleFundamentalGroup X.obj x) :
     restrictScalarsMatrix b (blockConjRow eqv M t) * (restrictScalarsRep b σ g).val =
       (restrictScalarsRep b (σs t) g).val * restrictScalarsMatrix b (blockConjRow eqv M t) := by
   rw [restrictScalarsRep_val, restrictScalarsRep_val, ← restrictScalarsMatrix_mul,
@@ -207,18 +207,18 @@ theorem restrictScalarsRep_row_mul (t : Fin r) (g : EtaleFundamentalGroup X.obj 
 omit [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [AlgebraicGeometry.IsNoetherian X.obj] in
 include hM in
 /-- The restriction of scalars of the `t`-th block column of `M` intertwines `Res_b σₜ` with
 `Res_b σ`. -/
-theorem restrictScalarsRep_col_mul (t : Fin r) (g : EtaleFundamentalGroup X.obj x) :
+theorem restrictScalarsRep_col_mul (t : Fin r) (g : AlgebraicGeometry.EtaleFundamentalGroup X.obj x) :
     restrictScalarsMatrix b (blockConjCol eqv M t) * (restrictScalarsRep b (σs t) g).val =
       (restrictScalarsRep b σ g).val * restrictScalarsMatrix b (blockConjCol eqv M t) := by
   rw [restrictScalarsRep_val, restrictScalarsRep_val, ← restrictScalarsMatrix_mul,
@@ -227,12 +227,12 @@ theorem restrictScalarsRep_col_mul (t : Fin r) (g : EtaleFundamentalGroup X.obj 
 omit [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [AlgebraicGeometry.IsNoetherian X.obj] in
 include hσ hM in
@@ -260,7 +260,7 @@ theorem finiteDimensional_of_blockConj
       f j kbar (restrictScalarsRepCoefficientSheaf B X x b σ hσ).toLAdicSheaf i)] (t : Fin r) :
     FiniteDimensional ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f j
       kbar (restrictScalarsRepCoefficientSheaf B X x b (σs t) (hσs t)).toLAdicSheaf i) := by
-  have := compactSpace_etaleFundamentalGroup X.obj x
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj x
   have : FiniteDimensional ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ
       f j kbar (representationLAdicSheaf B X x
         (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x)
@@ -369,21 +369,21 @@ section Extension
 
 variable {E E' : Type} [Field E] [Field E'] [Algebra ℚ_[ℓ] E] [Algebra ℚ_[ℓ] E'] [Algebra E E']
   [IsScalarTower ℚ_[ℓ] E E'] {d d' : ℕ} (b : Module.Basis (Fin d) ℚ_[ℓ] E)
-  (b' : Module.Basis (Fin d') ℚ_[ℓ] E') {m : ℕ} (σ : EtaleFundamentalGroup X.obj x →* GL (Fin m) E)
+  (b' : Module.Basis (Fin d') ℚ_[ℓ] E') {m : ℕ} (σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin m) E)
 
 omit [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [AlgebraicGeometry.IsNoetherian X.obj] in
 /-- `Res_{b'} (σ ⊗ E')` through `Res_b σ`: `∑ₜ cₜ J Res_b(σ) Πₜ`. -/
-theorem restrictScalarsRep_map_eq_sum (g : EtaleFundamentalGroup X.obj x) :
+theorem restrictScalarsRep_map_eq_sum (g : AlgebraicGeometry.EtaleFundamentalGroup X.obj x) :
     haveI := Module.Finite.of_basis b'
     haveI : FiniteDimensional E E' := Module.Finite.of_restrictScalars_finite ℚ_[ℓ] E E'
     (restrictScalarsRep b' ((Matrix.GeneralLinearGroup.map (algebraMap E E')).comp σ) g).val =
@@ -408,12 +408,12 @@ variable {σ} (hσ : Continuous (restrictScalarsRep b σ))
 omit [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [AlgebraicGeometry.IsNoetherian X.obj] in
 include hσ in
@@ -434,16 +434,16 @@ variable (hσ' : Continuous
 omit [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [AlgebraicGeometry.IsNoetherian X.obj] in
 /-- The inclusion matrix of `E` in `E'` intertwines `Res_b σ` with `Res_{b'} (σ ⊗ E')`. -/
-theorem restrictScalarsInclusionMatrix_mul_rep (g : EtaleFundamentalGroup X.obj x) :
+theorem restrictScalarsInclusionMatrix_mul_rep (g : AlgebraicGeometry.EtaleFundamentalGroup X.obj x) :
     restrictScalarsInclusionMatrix b b' m * (restrictScalarsRep b σ g).val =
       (restrictScalarsRep b' ((Matrix.GeneralLinearGroup.map (algebraMap E E')).comp σ) g).val *
         restrictScalarsInclusionMatrix b b' m :=
@@ -452,18 +452,18 @@ theorem restrictScalarsInclusionMatrix_mul_rep (g : EtaleFundamentalGroup X.obj 
 omit [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [AlgebraicGeometry.IsNoetherian X.obj] in
 /-- The `t`-th coordinate matrix of `E'` over `E` intertwines `Res_{b'} (σ ⊗ E')` with
 `Res_b σ`. -/
 theorem restrictScalarsCoordMatrix_mul_rep {s : Type*} (c : Module.Basis s E E') (t : s)
-    (g : EtaleFundamentalGroup X.obj x) :
+    (g : AlgebraicGeometry.EtaleFundamentalGroup X.obj x) :
     restrictScalarsCoordMatrix b b' c m t *
         (restrictScalarsRep b' ((Matrix.GeneralLinearGroup.map (algebraMap E E')).comp σ) g).val =
       (restrictScalarsRep b σ g).val * restrictScalarsCoordMatrix b b' c m t :=
@@ -472,17 +472,17 @@ theorem restrictScalarsCoordMatrix_mul_rep {s : Type*} (c : Module.Basis s E E')
 omit [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [AlgebraicGeometry.IsNoetherian X.obj] in
 /-- Multiplication by `e ∈ E'` after the inclusion matrix of `E` in `E'` intertwines `Res_b σ`
 with `Res_{b'} (σ ⊗ E')`. -/
-theorem scalar_mul_inclusionMatrix_mul_rep (e : E') (g : EtaleFundamentalGroup X.obj x) :
+theorem scalar_mul_inclusionMatrix_mul_rep (e : E') (g : AlgebraicGeometry.EtaleFundamentalGroup X.obj x) :
     (restrictScalarsScalarAlgHom b' m e * restrictScalarsInclusionMatrix b b' m) *
         (restrictScalarsRep b σ g).val =
       (restrictScalarsRep b' ((Matrix.GeneralLinearGroup.map (algebraMap E E')).comp σ) g).val *
@@ -499,7 +499,7 @@ theorem finiteDimensional_map
     FiniteDimensional ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f j kbar
       (restrictScalarsRepCoefficientSheaf B X x b'
         ((Matrix.GeneralLinearGroup.map (algebraMap E E')).comp σ) hσ').toLAdicSheaf i) := by
-  have := compactSpace_etaleFundamentalGroup X.obj x
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj x
   have := Module.Finite.of_basis b'
   have : FiniteDimensional E E' := Module.Finite.of_restrictScalars_finite ℚ_[ℓ] E E'
   have : FiniteDimensional ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ

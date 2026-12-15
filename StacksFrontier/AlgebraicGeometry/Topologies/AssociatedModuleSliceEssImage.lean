@@ -212,7 +212,7 @@ public theorem essImage_associatedSheafFunctor_sliceOver_of_hasGlobalPresentatio
         ∃ Q : Presieve T, Q ∈ K T ∧
           Presieve.map (toOver ⋙ Over.forget S) Q ≤ (Sieve.generate R).arrows)
     {𝒢 : SheafOfModules.{u} (siteStructureSheaf S toOver K.toGrothendieck hR)}
-    (h : (𝒢.over X).HasGlobalPresentation) :
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (𝒢.over X))) :
     (associatedSheafFunctor ((toOver.obj X).left) (sliceToOver S toOver X)
         (K.toGrothendieck.over X)
         (isSheaf_structurePresheaf_sliceToOver S toOver X K.toGrothendieck hR) hSh).essImage
@@ -237,7 +237,7 @@ public theorem exists_isQuasicoherent_iso_sliceAssociatedModule_of_hasGlobalPres
         ∃ Q : Presieve T, Q ∈ K T ∧
           Presieve.map (toOver ⋙ Over.forget S) Q ≤ (Sieve.generate R).arrows)
     {𝒢 : SheafOfModules.{u} (siteStructureSheaf S toOver K.toGrothendieck hR)}
-    (h : (𝒢.over X).HasGlobalPresentation) :
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (𝒢.over X))) :
     ∃ (M : ((toOver.obj X).left).Modules) (hM : M.IsQuasicoherent),
       Nonempty (siteAssociatedModule ((toOver.obj X).left) M (sliceToOver S toOver X)
           (K.toGrothendieck.over X)
@@ -259,7 +259,7 @@ public theorem exists_cokernel_iso_sliceModuleOver_of_hasGlobalPresentation
         ∃ Q : Presieve T, Q ∈ K T ∧
           Presieve.map (toOver ⋙ Over.forget S) Q ≤ (Sieve.generate R).arrows)
     {𝒢 : SheafOfModules.{u} (siteStructureSheaf S toOver K.toGrothendieck hR)}
-    (h : (𝒢.over X).HasGlobalPresentation) :
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (𝒢.over X))) :
     ∃ (L L' : Type u) (φ : SheafOfModules.free (R := ((toOver.obj X).left).ringCatSheaf) L' ⟶
         SheafOfModules.free (R := ((toOver.obj X).left).ringCatSheaf) L),
       Nonempty (siteAssociatedModule ((toOver.obj X).left)
@@ -335,7 +335,7 @@ public theorem exists_cover_essImage_associatedSheafFunctor_sliceOver
         ∃ Q : Presieve T, Q ∈ K T ∧
           Presieve.map (toOver ⋙ Over.forget S) Q ≤ (Sieve.generate R).arrows)
     (𝒢 : SheafOfModules.{u} (siteStructureSheaf S toOver K.toGrothendieck hR))
-    (h𝒢 : 𝒢.IsQuasicoherentOnSite) :
+    (h𝒢 : (Stacks.SheafOfModules.IsQuasicoherentOnSite 𝒢)) :
     ∃ (I : Type (u + 1)) (U : I → C), K.toGrothendieck.CoversTop U ∧
       ∀ i, (associatedSheafFunctor ((toOver.obj (U i)).left) (sliceToOver S toOver (U i))
           (K.toGrothendieck.over (U i))
@@ -358,7 +358,7 @@ public theorem exists_cover_cokernel_iso_sliceModuleOver
         ∃ Q : Presieve T, Q ∈ K T ∧
           Presieve.map (toOver ⋙ Over.forget S) Q ≤ (Sieve.generate R).arrows)
     (𝒢 : SheafOfModules.{u} (siteStructureSheaf S toOver K.toGrothendieck hR))
-    (h𝒢 : 𝒢.IsQuasicoherentOnSite) :
+    (h𝒢 : (Stacks.SheafOfModules.IsQuasicoherentOnSite 𝒢)) :
     ∃ (I : Type (u + 1)) (U : I → C), K.toGrothendieck.CoversTop U ∧
       ∀ i, ∃ (L L' : Type u)
         (φ : SheafOfModules.free (R := ((toOver.obj (U i)).left).ringCatSheaf) L' ⟶
@@ -392,7 +392,7 @@ public theorem exists_covering_cokernel_iso_sliceModuleOver [K.HasIsos]
         ∃ Q : Presieve T, Q ∈ K T ∧
           Presieve.map (toOver ⋙ Over.forget S) Q ≤ (Sieve.generate R).arrows)
     (𝒢 : SheafOfModules.{u} (siteStructureSheaf S toOver K.toGrothendieck hR))
-    (h𝒢 : 𝒢.IsQuasicoherentOnSite) (e : C) :
+    (h𝒢 : (Stacks.SheafOfModules.IsQuasicoherentOnSite 𝒢)) (e : C) :
     ∃ (ι : Type (u + 1)) (V : ι → C) (π : ∀ i, V i ⟶ e), Presieve.ofArrows V π ∈ K e ∧
       ∀ i, ∃ (L L' : Type u)
         (φ : SheafOfModules.free (R := ((toOver.obj (V i)).left).ringCatSheaf) L' ⟶

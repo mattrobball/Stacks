@@ -104,9 +104,10 @@ fixed object `T = ω ⊗ᴸ_A κ` that is not a theorem: its cohomological lower
 * [Stacks Project, Tag 068I](https://stacks.math.columbia.edu/tag/068I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -270,3 +271,4 @@ end ResidueWindow
 end Dualizing
 
 end
+end Stacks

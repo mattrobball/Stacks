@@ -47,18 +47,20 @@ through by Stacks 04CE is not the inclusion of a bundled closed subspace.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8), the structure map.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **The canonical map `𝒪_Y ⟶ f_*𝒪_X` of `𝒪_Y`-modules**, for an arbitrary morphism `f` of
@@ -162,3 +164,4 @@ theorem kernelIdealShortComplex_shortExact (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -108,14 +108,16 @@ regression.
 * [Stacks Project, Tag 0D9I](https://stacks.math.columbia.edu/tag/0D9I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits Pretriangulated
 open scoped Simplicial
 
 universe v u v' u'
 
 namespace CategoryTheory.Triangulated
+open scoped _root_.CategoryTheory.Triangulated
 
 /-! ### Comparisons of iterated shifts
 
@@ -499,7 +501,7 @@ variable {D : Type u} [Category.{v} D] [HasZeroObject D] [HasShift D ℤ] [Pread
 /-- **A system over `ℕ` whose direct sum exists has a derived colimit**: complete its telescope
 map to a distinguished triangle. -/
 public theorem exists_isHomotopyColimit (F : ℕ ⥤ D) [HasCoproduct F.obj] :
-    ∃ K, IsHomotopyColimit F K := by
+    ∃ K, Pretriangulated.IsHomotopyColimit F K := by
   obtain ⟨K, p, q, h⟩ := distinguished_cocone_triangle (telescopeMap F)
   exact ⟨K, p, q, h⟩
 
@@ -938,7 +940,7 @@ public theorem homotopyColimit_map_distinguished (F : C ⥤ D) [F.Additive] [F.C
         ((PreservesCoproduct.iso F X.obj).inv)⟦(1 : ℤ)⟧' =
       𝟙 (F.obj K) ≫ F.map q ≫ (F.commShiftIso (1 : ℤ)).hom.app (∐ X.obj)
     rw [Category.id_comp, Category.assoc, Category.assoc, ← Functor.map_comp,
-      Iso.hom_inv_id, Functor.map_id]
+      Iso.hom_inv_id, CategoryTheory.Functor.map_id]
     simp
 
 /-- **The image of the totalization is the base of a contraction of the image complex.** Let `K`
@@ -1095,7 +1097,7 @@ annihilates every coprojection `Yₙ[n] ⟶ K` of the telescope triangle, so `f`
 `(⨁ Yₙ[n])[1]` vanishes. -/
 theorem SequentialPostnikovSystem.eq_zero_of_isHomotopyColimit
     (P : SequentialPostnikovSystem X d) [HasCoproduct P.sequence.obj] {K K' : D}
-    (hcolim : IsHomotopyColimit P.sequence K)
+    (hcolim : Pretriangulated.IsHomotopyColimit P.sequence K)
     (hX : ∀ n : ℕ, 0 < n → ∀ g : (shiftFunctor D (n : ℤ)).obj (X n) ⟶ K', g = 0)
     (hX' : ∀ n : ℕ, ∀ g : (shiftFunctor D ((n : ℤ) + 1)).obj (X n) ⟶ K', g = 0)
     {f : K ⟶ K'} (hf : ∀ c : P.sequence.obj 0 ⟶ K, c ≫ f = 0) :
@@ -1193,3 +1195,4 @@ end ExtraDegeneracy
 end CategoryTheory.Triangulated
 
 end
+end Stacks

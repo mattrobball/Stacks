@@ -95,13 +95,15 @@ sufficiency direction of Stacks 0EVF.
 * [Stacks Project, Tag 0F16](https://stacks.math.columbia.edu/tag/0F16)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The shape of the squares of Examples 0EVG and 0EVH -/
 
@@ -111,16 +113,16 @@ finitely generated ideal `J` annihilated by a power of an element `f`, with cent
 subscheme cut out by `f` — or the shape of Example 0EVH — the projective hypersurface
 `Proj A[T₀,T₁]/(f₂T₀ - f₁T₁) ⟶ Spec A` attached to two elements `f₁, f₂`, with centre
 `Spec (A/(f₁,f₂))`. -/
-def IsGeneratorAlmostBlowUpModel {X X' Z : Scheme.{u}} (b : X' ⟶ X) (z : Z ⟶ X) : Prop :=
+def IsGeneratorAlmostBlowUpModel {X X' Z : AlgebraicGeometry.Scheme.{u}} (b : X' ⟶ X) (z : Z ⟶ X) : Prop :=
   IsOneGeneratorAlmostBlowUpModel b z ∨ IsTwoGeneratorAlmostBlowUpModel b z
 
 /-- The base of a pair of morphisms with the shape of Example 0EVG or of Example 0EVH is affine:
 both model squares have base `Spec A`, and the shape provides an isomorphism of the base with
 it. -/
-theorem isAffine_of_isGeneratorAlmostBlowUpModel {X X' Z : Scheme.{u}} {b : X' ⟶ X} {z : Z ⟶ X}
-    (h : IsGeneratorAlmostBlowUpModel b z) : IsAffine X := by
+theorem isAffine_of_isGeneratorAlmostBlowUpModel {X X' Z : AlgebraicGeometry.Scheme.{u}} {b : X' ⟶ X} {z : Z ⟶ X}
+    (h : IsGeneratorAlmostBlowUpModel b z) : AlgebraicGeometry.IsAffine X := by
   rcases h with ⟨A, hA, _f, _J, -, -, iX, -⟩ | ⟨A, hA, _f₁, _f₂, iX, -⟩ <;>
-    exact IsAffine.of_isIso iX.hom
+    exact AlgebraicGeometry.IsAffine.of_isIso iX.hom
 
 /-! ### The family of squares tested by Stacks 0EWR -/
 
@@ -128,7 +130,7 @@ theorem isAffine_of_isGeneratorAlmostBlowUpModel {X X' Z : Scheme.{u}} {b : X' �
 0EVG and 0EVH: an almost blow up square of the site whose modification and centre have the shape
 of one of the two examples, bundled with its centre. The vertices are, in order, the exceptional
 corner, the modification, the centre and the base. -/
-structure GeneratorAlmostBlowUpSquare (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+structure GeneratorAlmostBlowUpSquare (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     where
   /-- The square of the site. -/
   square : Square (BigHOver B S hS)
@@ -150,11 +152,11 @@ structure GeneratorAlmostBlowUpSquare (B : BigHSite.{u}) (S : Scheme.{u}) (hS : 
 
 namespace GeneratorAlmostBlowUpSquare
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The base of a square of one of the two shapes is affine. -/
 theorem isAffine_base (sq : GeneratorAlmostBlowUpSquare B S hS) :
-    IsAffine ((BigHOver.toScheme B S hS).obj sq.square.X₄) :=
+    AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj sq.square.X₄) :=
   isAffine_of_isGeneratorAlmostBlowUpModel sq.isGeneratorModel
 
 /-- A square of one of the two shapes is an almost blow up square of the site with affine base,
@@ -178,7 +180,7 @@ end GeneratorAlmostBlowUpSquare
 
 namespace BigHOver
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The sufficiency direction of More on Flatness, Lemma 0EVI, for fppf sheaves.** An fppf
 sheaf of sets on the big h category over `S` whose restriction maps along every almost blow up
@@ -226,7 +228,7 @@ end BigHOver
 
 section
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (O : Sheaf (BigHOver.topology B S hS) CommRingCat.{r})
   [HasSheafify (BigHOver.topology B S hS) AddCommGrpCat.{v}]
   [(BigHOver.topology B S hS).WEqualsLocallyBijective AddCommGrpCat.{v}]
@@ -260,3 +262,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

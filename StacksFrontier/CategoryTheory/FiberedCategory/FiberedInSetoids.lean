@@ -73,17 +73,19 @@ warning that the lemma fails otherwise bites.
 
 @[expose] public section
 
+namespace Stacks
 open Opposite
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞]
 
 section Fibered
 
-variable {𝒮 : Type u₂} [Category.{v₂} 𝒮]
+variable {𝒮 : Type u₂} [CategoryTheory.Category.{v₂} 𝒮]
 
 /-- In a fibred category whose fibre over `R` is thin, two morphisms `a ⟶ b` lying over the same
 morphism `f : R ⟶ T` of the base are equal: each factors through a cartesian lift of `f` by a
@@ -92,12 +94,12 @@ morphism of the fibre over `R`, and the two factorisations agree by thinness. -/
 lemma hom_unique_of_fiber_isThin (p : 𝒮 ⥤ 𝒞) [p.IsFibered] {R T : 𝒞} (f : R ⟶ T)
     (ht : Quiver.IsThin (p.Fiber R)) {a b : 𝒮} (φ₁ φ₂ : a ⟶ b)
     (h₁ : p.IsHomLift f φ₁) (h₂ : p.IsHomLift f φ₂) : φ₁ = φ₂ := by
-  obtain ⟨a', ψ, hψ⟩ := IsPreFibered.exists_isCartesian p (IsHomLift.codomain_eq p f φ₁) f
-  obtain ⟨χ₁, ⟨hχ₁, hχ₁'⟩, -⟩ := IsCartesian.universal_property (p := p) (φ := ψ) f φ₁
-  obtain ⟨χ₂, ⟨hχ₂, hχ₂'⟩, -⟩ := IsCartesian.universal_property (p := p) (φ := ψ) f φ₂
+  obtain ⟨a', ψ, hψ⟩ := CategoryTheory.IsPreFibered.exists_isCartesian p (CategoryTheory.IsHomLift.codomain_eq p f φ₁) f
+  obtain ⟨χ₁, ⟨hχ₁, hχ₁'⟩, -⟩ := CategoryTheory.Functor.IsCartesian.universal_property (p := p) (φ := ψ) f φ₁
+  obtain ⟨χ₂, ⟨hχ₂, hχ₂'⟩, -⟩ := CategoryTheory.Functor.IsCartesian.universal_property (p := p) (φ := ψ) f φ₂
   have hχ : χ₁ = χ₂ := by
-    simpa using congrArg Fiber.fiberInclusion.map
-      ((ht _ _).allEq (Fiber.homMk p R χ₁) (Fiber.homMk p R χ₂))
+    simpa using congrArg CategoryTheory.Functor.Fiber.fiberInclusion.map
+      ((ht _ _).allEq (CategoryTheory.Functor.Fiber.homMk p R χ₁) (CategoryTheory.Functor.Fiber.homMk p R χ₂))
   rw [← hχ₁', ← hχ₂', hχ]
 
 /-- A morphism lying over an identity followed by a morphism lying over `f` lies over `f`. The
@@ -107,15 +109,15 @@ situation when the first factor comes from a fibre category and the second from 
 pullback. -/
 lemma isHomLift_comp_of_isHomLift_id (p : 𝒮 ⥤ 𝒞) {R S : 𝒞} {a b c : 𝒮} (ε : a ⟶ b) (π : b ⟶ c)
     (f : R ⟶ S) (hε : p.IsHomLift (𝟙 R) ε) (hπ : p.IsHomLift f π) : p.IsHomLift f (ε ≫ π) :=
-  IsHomLift.comp_lift_id_left' p R ε f π
+  CategoryTheory.IsHomLift.comp_lift_id_left' p R ε f π
 
 /-- A morphism lying over an identity contributes only a transport: conjugating it by `eqToHom`s
 into a fixed pair of base objects gives the canonical `eqToHom`. The `IsHomLift` hypothesis is an
 explicit argument rather than an instance. -/
 lemma eqToHom_comp_map_comp_eqToHom (p : 𝒮 ⥤ 𝒞) {U V W : 𝒞} {a b : 𝒮} (φ : a ⟶ b)
     (h : p.IsHomLift (𝟙 U) φ) (hV : p.obj a = V) (hW : p.obj b = W) (hVW : V = W) :
-    eqToHom hV.symm ≫ p.map φ ≫ eqToHom hW = eqToHom hVW := by
-  rw [IsHomLift.fac' p (𝟙 U) φ]
+    CategoryTheory.eqToHom hV.symm ≫ p.map φ ≫ CategoryTheory.eqToHom hW = CategoryTheory.eqToHom hVW := by
+  rw [CategoryTheory.IsHomLift.fac' p (𝟙 U) φ]
   subst hV hW
   simp
 
@@ -126,14 +128,14 @@ section IsoClassPresheaf
 /-- Being related by `CategoryTheory.isIsomorphicSetoid` is being isomorphic. Unfolding the
 setoid is spelled out once here because the anonymous constructor cannot see through `Setoid.r`
 while the setoid is still a metavariable. -/
-lemma isIsomorphicSetoid_r_iff {D : Type u₃} [Category.{v₃} D] (x y : D) :
-    (isIsomorphicSetoid D).r x y ↔ Nonempty (x ≅ y) :=
+lemma isIsomorphicSetoid_r_iff {D : Type u₃} [CategoryTheory.Category.{v₃} D] (x y : D) :
+    (CategoryTheory.isIsomorphicSetoid D).r x y ↔ Nonempty (x ≅ y) :=
   Iff.rfl
 
 variable (p : 𝒮 ⥤ 𝒞)
 
 /-- The isomorphism class of an object of the fibre over `U`, an element of `Ob(𝒮_U)/≅`. -/
-def isoClassMk {U : 𝒞} (x : p.Fiber U) : _root_.Quotient (isIsomorphicSetoid (p.Fiber U)) :=
+def isoClassMk {U : 𝒞} (x : p.Fiber U) : _root_.Quotient (CategoryTheory.isIsomorphicSetoid (p.Fiber U)) :=
   _root_.Quotient.mk _ x
 
 /-- The presheaf `\overline{𝒮}` on `𝒞` sending `U` to the set `Ob(𝒮_U)/≅` of isomorphism classes
@@ -142,7 +144,7 @@ choice of pullbacks. The choice does not matter: two cartesian lifts of `f` at t
 have isomorphic domains, so the induced map on isomorphism classes is canonical. -/
 @[implicit_reducible]
 noncomputable def isoClassPresheaf [p.IsFibered] : 𝒞ᵒᵖ ⥤ Type u₂ where
-  obj U := _root_.Quotient (isIsomorphicSetoid (p.Fiber U.unop))
+  obj U := _root_.Quotient (CategoryTheory.isIsomorphicSetoid (p.Fiber U.unop))
   map {_ _} f := ↾fun c => _root_.Quotient.liftOn c
     (fun x => isoClassMk p (pullbackFiber p x f.unop))
     (fun _ _ h => _root_.Quotient.sound
@@ -163,14 +165,14 @@ noncomputable def isoClassPresheaf [p.IsFibered] : 𝒞ᵒᵖ ⥤ Type u₂ wher
 variable {p}
 
 /-- Every element of `Ob(𝒮_U)/≅` is the class of an object of the fibre over `U`. -/
-lemma isoClassMk_surjective {U : 𝒞} (c : _root_.Quotient (isIsomorphicSetoid (p.Fiber U))) :
+lemma isoClassMk_surjective {U : 𝒞} (c : _root_.Quotient (CategoryTheory.isIsomorphicSetoid (p.Fiber U))) :
     ∃ x : p.Fiber U, isoClassMk p x = c :=
   _root_.Quot.exists_rep c
 
 /-- Restricting the class of `x` along `f : V ⟶ U` is the class of the chosen pullback `f^* x`. -/
 @[simp]
 lemma isoClassPresheaf_map_isoClassMk [p.IsFibered] {U V : 𝒞} (f : V ⟶ U) (x : p.Fiber U) :
-    p.isoClassPresheaf.map f.op (isoClassMk p x) = isoClassMk p (pullbackFiber p x f) :=
+    (Functor.isoClassPresheaf p).map f.op (isoClassMk p x) = isoClassMk p (pullbackFiber p x f) :=
   rfl
 
 /-- Two objects of the fibre over `U` have the same class exactly when they are isomorphic in
@@ -198,14 +200,14 @@ lemma isoClassMk_eq_pullbackFiber_of_isCartesian [p.IsPreFibered] {U V : 𝒞} (
     (hc : p.IsCartesian f φ) :
     isoClassMk p y = isoClassMk p (pullbackFiber p x f) :=
   isoClassMk_eq_of_iso
-    (fiberIsoOfCartesian f φ (IsPreFibered.pullbackMap x.property f) hc
-      (IsPreFibered.pullbackMap.IsCartesian x.property f))
+    (fiberIsoOfCartesian f φ (CategoryTheory.Functor.IsPreFibered.pullbackMap x.property f) hc
+      (CategoryTheory.Functor.IsPreFibered.pullbackMap.IsCartesian x.property f))
 
 end IsoClassPresheaf
 
 /-- A category fibred in setoids is a fibred category. -/
-instance IsFiberedInSetoids.isFibered {𝒮 : Type u₂} [Category.{v₂} 𝒮] (p : 𝒮 ⥤ 𝒞)
-    [hp : p.IsFiberedInSetoids] : p.IsFibered :=
+instance IsFiberedInSetoids.isFibered {𝒮 : Type u₂} [CategoryTheory.Category.{v₂} 𝒮] (p : 𝒮 ⥤ 𝒞)
+    [hp : (IsFiberedInSetoids p)] : p.IsFibered :=
   hp.isFiberedInGroupoids.isFibered
 
 end Fibered
@@ -220,14 +222,14 @@ that way.
 
 section IsoClassMap
 
-variable {𝒮 𝒯 : Type u₂} [Category.{v₁} 𝒮] [Category.{v₁} 𝒯]
+variable {𝒮 𝒯 : Type u₂} [CategoryTheory.Category.{v₁} 𝒮] [CategoryTheory.Category.{v₁} 𝒯]
 
 /-- A functor strictly over `𝒞` transports `IsHomLift`, with the two categories over `𝒞` at
 independent universes: nothing in this statement passes through a fibre category, so there is
 nothing to tie the two hom universes to that of `𝒞`. A 1-morphism from a category whose
 morphisms are small down from its own universe enlargement is exactly such a case. -/
-lemma isHomLift_map_of_comp_eq_general {𝒮' : Type u₂} [Category.{v₂} 𝒮'] {𝒯' : Type u₃}
-    [Category.{v₃} 𝒯'] {p : 𝒮' ⥤ 𝒞} {q : 𝒯' ⥤ 𝒞} {G : 𝒮' ⥤ 𝒯'} (hG : G ⋙ q = p)
+lemma isHomLift_map_of_comp_eq_general {𝒮' : Type u₂} [CategoryTheory.Category.{v₂} 𝒮'] {𝒯' : Type u₃}
+    [CategoryTheory.Category.{v₃} 𝒯'] {p : 𝒮' ⥤ 𝒞} {q : 𝒯' ⥤ 𝒞} {G : 𝒮' ⥤ 𝒯'} (hG : G ⋙ q = p)
     {R T : 𝒞} (f : R ⟶ T) {a b : 𝒮'} (φ : a ⟶ b) (h : p.IsHomLift f φ) :
     q.IsHomLift f (G.map φ) :=
   isHomLift_map_of_comp_eq hG f φ
@@ -246,8 +248,8 @@ variable {p : 𝒮 ⥤ 𝒞} {q : 𝒯 ⥤ 𝒞} [p.IsFibered] [q.IsFibered]
 statement that `G` carries a cartesian lift of `f` to a cartesian lift of `f`, which is the
 defining property of a 1-morphism of fibred categories. -/
 noncomputable def isoClassMap {G : 𝒮 ⥤ 𝒯} (hG : IsFibredOneMorphism p q G) :
-    p.isoClassPresheaf ⟶ q.isoClassPresheaf where
-  app U := ↾fun c : _root_.Quotient (isIsomorphicSetoid (p.Fiber U.unop)) =>
+    (Functor.isoClassPresheaf p) ⟶ (Functor.isoClassPresheaf q) where
+  app U := ↾fun c : _root_.Quotient (CategoryTheory.isIsomorphicSetoid (p.Fiber U.unop)) =>
     _root_.Quotient.liftOn c
       (fun x => isoClassMk q ((fiberFunctorOfCompEq hG.comp_eq U.unop).obj x))
       (fun _ _ h => isoClassMk_eq_of_iso ((fiberFunctorOfCompEq hG.comp_eq U.unop).mapIso
@@ -266,7 +268,7 @@ lemma isoClassMap_app_isoClassMk {G : 𝒮 ⥤ 𝒯} (hG : IsFibredOneMorphism p
   rfl
 
 /-- Two maps of presheaves of isomorphism classes are equal if they agree on every class `[x]`. -/
-private lemma isoClassPresheaf_hom_ext {G H : p.isoClassPresheaf ⟶ q.isoClassPresheaf}
+private lemma isoClassPresheaf_hom_ext {G H : (Functor.isoClassPresheaf p) ⟶ (Functor.isoClassPresheaf q)}
     (h : ∀ {U : 𝒞} (x : p.Fiber U),
       G.app (op U) (isoClassMk p x) = H.app (op U) (isoClassMk p x)) : G = H := by
   ext ⟨U⟩ c
@@ -278,7 +280,7 @@ omit [p.IsFibered] [q.IsFibered] in
 categories: by Stacks 003V every morphism of a category fibred in groupoids is strongly
 cartesian, so there is nothing to preserve. -/
 @[sga "4 XVIII 1.4.6" "more general"]
-lemma isFibredOneMorphism_of_isFiberedInGroupoids (hq : q.IsFiberedInGroupoids) {G : 𝒮 ⥤ 𝒯}
+lemma isFibredOneMorphism_of_isFiberedInGroupoids (hq : (IsFiberedInGroupoids q)) {G : 𝒮 ⥤ 𝒯}
     (hG : G ⋙ q = p) : IsFibredOneMorphism p q G where
   comp_eq := hG
   map_isStronglyCartesian := by
@@ -288,8 +290,8 @@ lemma isFibredOneMorphism_of_isFiberedInGroupoids (hq : q.IsFiberedInGroupoids) 
 
 /-- The map of presheaves of isomorphism classes induced by a functor over `𝒞` between categories
 fibred in setoids. This is the functor `F` of Stacks 04SC on 1-morphisms. -/
-noncomputable abbrev isoClassMapOfCompEq [p.IsFiberedInSetoids] [hq : q.IsFiberedInSetoids]
-    {G : 𝒮 ⥤ 𝒯} (hG : G ⋙ q = p) : p.isoClassPresheaf ⟶ q.isoClassPresheaf :=
+noncomputable abbrev isoClassMapOfCompEq [(IsFiberedInSetoids p)] [hq : (IsFiberedInSetoids q)]
+    {G : 𝒮 ⥤ 𝒯} (hG : G ⋙ q = p) : (Functor.isoClassPresheaf p) ⟶ (Functor.isoClassPresheaf q) :=
   isoClassMap (isFibredOneMorphism_of_isFiberedInGroupoids hq.isFiberedInGroupoids hG)
 
 end IsoClassMap
@@ -298,8 +300,8 @@ end IsoClassMap
 
 section TwoIsoOfVerticalHom
 
-variable {𝒮 : Type u₂} [Category.{v₂} 𝒮] {𝒯 : Type u₃} [Category.{v₃} 𝒯]
-  {p : 𝒮 ⥤ 𝒞} {q : 𝒯 ⥤ 𝒞} [hq : q.IsFiberedInSetoids]
+variable {𝒮 : Type u₂} [CategoryTheory.Category.{v₂} 𝒮] {𝒯 : Type u₃} [CategoryTheory.Category.{v₃} 𝒯]
+  {p : 𝒮 ⥤ 𝒞} {q : 𝒯 ⥤ 𝒞} [hq : (IsFiberedInSetoids q)]
 
 /-- Between two fixed objects of a category fibred in setoids there is at most one morphism lying
 over a fixed morphism of the base. -/
@@ -332,26 +334,26 @@ theorem existsUnique_twoIso_of_forall_exists_vertical_hom {G H : 𝒮 ⥤ 𝒯} 
     have h1 : q.IsHomLift (p.map ψ) (G.map ψ ≫ (h y).choose) := by
       have := isHomLift_map_of_comp_eq hG (p.map ψ) ψ
       have := hθ y
-      exact IsHomLift.comp_lift_id_right' q (p.map ψ) (G.map ψ) (p.obj y) (h y).choose
+      exact CategoryTheory.IsHomLift.comp_lift_id_right' q (p.map ψ) (G.map ψ) (p.obj y) (h y).choose
     have h2 : q.IsHomLift (p.map ψ) ((h x).choose ≫ H.map ψ) := by
       have := isHomLift_map_of_comp_eq hH (p.map ψ) ψ
       have := hθ x
-      exact IsHomLift.comp_lift_id_left' q (p.obj x) (h x).choose (p.map ψ) (H.map ψ)
+      exact CategoryTheory.IsHomLift.comp_lift_id_left' q (p.obj x) (h x).choose (p.map ψ) (H.map ψ)
     exact hom_unique_of_isFiberedInSetoids (p.map ψ) _ _ h1 h2
   let t : G ⟶ H := { app := fun x => (h x).choose, naturality := fun _ _ ψ => hnat ψ }
-  have hiso : ∀ x : 𝒮, IsIso (t.app x) := fun x =>
+  have hiso : ∀ x : 𝒮, CategoryTheory.IsIso (t.app x) := fun x =>
     have := hθ x
     have := hq.isFiberedInGroupoids.isStronglyCartesian_homLift (𝟙 (p.obj x)) (h x).choose
-    IsStronglyCartesian.isIso_of_base_isIso q (𝟙 (p.obj x)) (h x).choose
-  have : IsIso t := NatIso.isIso_of_isIso_app t
-  exact ⟨asIso t, hθ, fun e he => Iso.ext (NatTrans.ext (funext fun x => huniq _ (he x)))⟩
+    CategoryTheory.Functor.IsStronglyCartesian.isIso_of_base_isIso q (𝟙 (p.obj x)) (h x).choose
+  have : CategoryTheory.IsIso t := CategoryTheory.NatIso.isIso_of_isIso_app t
+  exact ⟨CategoryTheory.asIso t, hθ, fun e he => CategoryTheory.Iso.ext (CategoryTheory.NatTrans.ext (funext fun x => huniq _ (he x)))⟩
 
 end TwoIsoOfVerticalHom
 
 section TwoIso
 
-variable {𝒮 𝒯 : Type u₂} [Category.{v₁} 𝒮] [Category.{v₁} 𝒯] {p : 𝒮 ⥤ 𝒞} {q : 𝒯 ⥤ 𝒞}
-  [hp : p.IsFiberedInSetoids] [hq : q.IsFiberedInSetoids]
+variable {𝒮 𝒯 : Type u₂} [CategoryTheory.Category.{v₁} 𝒮] [CategoryTheory.Category.{v₁} 𝒯] {p : 𝒮 ⥤ 𝒞} {q : 𝒯 ⥤ 𝒞}
+  [hp : (IsFiberedInSetoids p)] [hq : (IsFiberedInSetoids q)]
 
 /-- **Stacks 04SC (1).** For two 1-morphisms `f, g : 𝒮₁ ⟶ 𝒮₂` of categories fibred in setoids
 over `𝒞` with `F(f) = F(g)`, that is inducing the same map on the presheaves of isomorphism
@@ -361,10 +363,10 @@ theorem existsUnique_twoIso_of_isoClassMap_eq {G H : 𝒮 ⥤ 𝒯} (hG : G ⋙ 
     (h : isoClassMapOfCompEq hG = isoClassMapOfCompEq hH) :
     ∃! e : G ≅ H, ∀ x : 𝒮, q.IsHomLift (𝟙 (p.obj x)) (e.hom.app x) := by
   refine existsUnique_twoIso_of_forall_exists_vertical_hom hG hH fun x => ?_
-  have hx := congrArg (fun t : p.isoClassPresheaf ⟶ q.isoClassPresheaf =>
+  have hx := congrArg (fun t : (Functor.isoClassPresheaf p) ⟶ (Functor.isoClassPresheaf q) =>
     t.app (op (p.obj x)) (isoClassMk p (⟨x, rfl⟩ : p.Fiber (p.obj x)))) h
   obtain ⟨e⟩ := exists_iso_of_isoClassMk_eq hx
-  exact ⟨Fiber.fiberInclusion.map e.hom, e.hom.property⟩
+  exact ⟨CategoryTheory.Functor.Fiber.fiberInclusion.map e.hom, e.hom.property⟩
 
 end TwoIso
 
@@ -372,9 +374,9 @@ end TwoIso
 
 section Lift
 
-variable {𝒮 𝒯 : Type u₂} [Category.{v₁} 𝒮] [Category.{v₁} 𝒯] {p : 𝒮 ⥤ 𝒞} {q : 𝒯 ⥤ 𝒞}
-  [hp : p.IsFiberedInSetoids] [hq : q.IsFiberedInSetoids]
-  (φ : p.isoClassPresheaf ⟶ q.isoClassPresheaf)
+variable {𝒮 𝒯 : Type u₂} [CategoryTheory.Category.{v₁} 𝒮] [CategoryTheory.Category.{v₁} 𝒯] {p : 𝒮 ⥤ 𝒞} {q : 𝒯 ⥤ 𝒞}
+  [hp : (IsFiberedInSetoids p)] [hq : (IsFiberedInSetoids q)]
+  (φ : (Functor.isoClassPresheaf p) ⟶ (Functor.isoClassPresheaf q))
 
 /-- A chosen object of the fibre of `q` over `p(x)` in the isomorphism class `φ([x])`. This is the
 choice of representatives that turns a map of presheaves of isomorphism classes into a
@@ -400,18 +402,18 @@ lemma exists_isHomLift_isoClassLiftFiber {x y : 𝒮} (ψ : x ⟶ y) :
     have := hp.isFiberedInGroupoids.isStronglyCartesian ψ
     inferInstance
   have hbase : isoClassMk p (⟨x, rfl⟩ : p.Fiber (p.obj x))
-      = p.isoClassPresheaf.map (p.map ψ).op (isoClassMk p (⟨y, rfl⟩ : p.Fiber (p.obj y))) :=
+      = (Functor.isoClassPresheaf p).map (p.map ψ).op (isoClassMk p (⟨y, rfl⟩ : p.Fiber (p.obj y))) :=
     isoClassMk_eq_pullbackFiber_of_isCartesian (p.map ψ) ⟨y, rfl⟩ ⟨x, rfl⟩ ψ
       inferInstance hcart
   have key : isoClassMk q (isoClassLiftFiber φ x)
       = isoClassMk q (pullbackFiber q (isoClassLiftFiber φ y) (p.map ψ)) := by
     rw [isoClassMk_isoClassLiftFiber, hbase,
-      NatTrans.naturality_apply φ (p.map ψ).op (isoClassMk p (⟨y, rfl⟩ : p.Fiber (p.obj y))),
+      CategoryTheory.NatTrans.naturality_apply φ (p.map ψ).op (isoClassMk p (⟨y, rfl⟩ : p.Fiber (p.obj y))),
       ← isoClassMk_isoClassLiftFiber φ y, isoClassPresheaf_map_isoClassMk]
   obtain ⟨e⟩ := exists_iso_of_isoClassMk_eq key
-  exact ⟨_, isHomLift_comp_of_isHomLift_id q (Fiber.fiberInclusion.map e.hom)
-    (IsPreFibered.pullbackMap (isoClassLiftFiber φ y).property (p.map ψ)) (p.map ψ) e.hom.property
-    (IsPreFibered.pullbackMap.IsCartesian (isoClassLiftFiber φ y).property (p.map ψ)).toIsHomLift⟩
+  exact ⟨_, isHomLift_comp_of_isHomLift_id q (CategoryTheory.Functor.Fiber.fiberInclusion.map e.hom)
+    (CategoryTheory.Functor.IsPreFibered.pullbackMap (isoClassLiftFiber φ y).property (p.map ψ)) (p.map ψ) e.hom.property
+    (CategoryTheory.Functor.IsPreFibered.pullbackMap.IsCartesian (isoClassLiftFiber φ y).property (p.map ψ)).toIsHomLift⟩
 
 /-- The morphism of `𝒯` between the chosen representatives lying over `p(ψ)`. It is the *unique*
 such morphism, since the fibres of `q` are thin; that is why it is functorial. -/
@@ -434,7 +436,7 @@ noncomputable def isoClassLiftFunctor : 𝒮 ⥤ 𝒯 where
   map_id x := by
     have h2 : q.IsHomLift (p.map (𝟙 x)) (𝟙 (isoClassLiftFiber φ x).val) := by
       rw [p.map_id]
-      exact IsHomLift.id (isoClassLiftFiber φ x).property
+      exact CategoryTheory.IsHomLift.id (isoClassLiftFiber φ x).property
     exact hom_unique_of_isFiberedInSetoids (p.map (𝟙 x)) (isoClassLiftMap φ (𝟙 x)) _
       (isHomLift_isoClassLiftMap φ (𝟙 x)) h2
   map_comp ψ χ := by
@@ -453,8 +455,8 @@ lemma isoClassLiftFunctor_map {x y : 𝒮} (ψ : x ⟶ y) :
 
 /-- The functor of `CategoryTheory.Functor.isoClassLiftFunctor` is a 1-morphism over `𝒞`. -/
 lemma isoClassLiftFunctor_comp_eq : isoClassLiftFunctor φ ⋙ q = p :=
-  Functor.ext (fun x => (isoClassLiftFiber φ x).property) fun _ _ ψ =>
-    IsHomLift.fac' q (p.map ψ) (isoClassLiftMap φ ψ)
+  CategoryTheory.Functor.ext (fun x => (isoClassLiftFiber φ x).property) fun _ _ ψ =>
+    CategoryTheory.IsHomLift.fac' q (p.map ψ) (isoClassLiftMap φ ψ)
 
 /-- At an object of an arbitrary fibre, the class of the image under
 `CategoryTheory.Functor.isoClassLiftFunctor` is the value of `φ`. -/
@@ -484,7 +486,7 @@ end Lift
 
 section Equiv
 
-variable {𝒮 𝒯 : Type u₂} [Category.{v₁} 𝒮] [Category.{v₁} 𝒯]
+variable {𝒮 𝒯 : Type u₂} [CategoryTheory.Category.{v₁} 𝒮] [CategoryTheory.Category.{v₁} 𝒯]
 
 /-- Two 1-morphisms `𝒮 ⥤ 𝒯` over `𝒞` are *2-isomorphic* when there is a natural isomorphism
 between them whose components all lie over identities, that is a 2-isomorphism in the 2-category
@@ -492,13 +494,13 @@ of categories over `𝒞`. -/
 def twoIsoSetoid (p : 𝒮 ⥤ 𝒞) (q : 𝒯 ⥤ 𝒞) : Setoid {G : 𝒮 ⥤ 𝒯 // G ⋙ q = p} where
   r G H := ∃ e : G.val ≅ H.val, ∀ x : 𝒮, q.IsHomLift (𝟙 (p.obj x)) (e.hom.app x)
   iseqv :=
-  { refl G := ⟨Iso.refl _, fun x => IsHomLift.id (Functor.congr_obj G.property x)⟩
+  { refl G := ⟨CategoryTheory.Iso.refl _, fun x => CategoryTheory.IsHomLift.id (CategoryTheory.Functor.congr_obj G.property x)⟩
     symm := fun ⟨e, he⟩ => ⟨e.symm, fun x =>
-      @IsHomLift.lift_id_inv _ _ _ _ q _ _ _ (e.app x) (he x)⟩
+      @CategoryTheory.IsHomLift.lift_id_inv _ _ _ _ q _ _ _ (e.app x) (he x)⟩
     trans := fun ⟨e, he⟩ ⟨e', he'⟩ => ⟨e.trans e', fun x =>
       isHomLift_id_comp q (e.hom.app x) (e'.hom.app x) (he x) (he' x)⟩ }
 
-variable (p : 𝒮 ⥤ 𝒞) (q : 𝒯 ⥤ 𝒞) [hp : p.IsFiberedInSetoids] [hq : q.IsFiberedInSetoids]
+variable (p : 𝒮 ⥤ 𝒞) (q : 𝒯 ⥤ 𝒞) [hp : (IsFiberedInSetoids p)] [hq : (IsFiberedInSetoids q)]
 
 omit hp hq in
 /-- At an object of an arbitrary fibre, 2-isomorphic 1-morphisms have the same image class. -/
@@ -525,7 +527,7 @@ to the induced map of presheaves; it is surjective by Stacks 04SC (2) and inject
 Stacks 04SC (1). -/
 @[stacks 04SC "The bijection `Mor(𝒮₁, 𝒮₂)/2-isomorphism = Mor_{PSh}(F₁, F₂)`."]
 noncomputable def isoClassMapEquiv :
-    _root_.Quotient (twoIsoSetoid p q) ≃ (p.isoClassPresheaf ⟶ q.isoClassPresheaf) where
+    _root_.Quotient (twoIsoSetoid p q) ≃ ((Functor.isoClassPresheaf p) ⟶ (Functor.isoClassPresheaf q)) where
   toFun := _root_.Quotient.lift (fun G => isoClassMapOfCompEq G.property) fun _ _ h =>
     isoClassMapOfCompEq_eq_of_twoIso p q h
   invFun φ := _root_.Quotient.mk _ ⟨isoClassLiftFunctor φ, isoClassLiftFunctor_comp_eq φ⟩
@@ -544,18 +546,18 @@ end Equiv
 
 section FiberedInSets
 
-variable {𝒮 : Type u₂} [Category.{v₂} 𝒮] (p : 𝒮 ⥤ 𝒞) [p.IsFibered]
+variable {𝒮 : Type u₂} [CategoryTheory.Category.{v₂} 𝒮] (p : 𝒮 ⥤ 𝒞) [p.IsFibered]
 
 /-- For a category fibred in sets the canonical surjection `Ob(𝒮_U) → Ob(𝒮_U)/≅` is a bijection:
 the fibre is discrete, so isomorphic objects of it are equal. A category fibred in sets is a
 category fibred in groupoids all of whose fibre categories are discrete (Stacks 0043), and the
 hypothesis here is supplied by `CategoryTheory.Functor.IsFiberedInSets.fiber_isDiscrete`. -/
-noncomputable def isoClassMkEquiv (U : 𝒞) (hd : IsDiscrete (p.Fiber U)) :
-    p.Fiber U ≃ p.isoClassPresheaf.obj (op U) where
+noncomputable def isoClassMkEquiv (U : 𝒞) (hd : CategoryTheory.IsDiscrete (p.Fiber U)) :
+    p.Fiber U ≃ (Functor.isoClassPresheaf p).obj (op U) where
   toFun := isoClassMk p
   invFun := _root_.Quotient.out
   left_inv x :=
-    obj_ext_of_isDiscrete
+    CategoryTheory.obj_ext_of_isDiscrete
       (exists_iso_of_isoClassMk_eq (_root_.Quotient.out_eq (isoClassMk p x))).some.hom
   right_inv := _root_.Quotient.out_eq
 
@@ -563,17 +565,17 @@ noncomputable def isoClassMkEquiv (U : 𝒞) (hd : IsDiscrete (p.Fiber U)) :
 presheaf that Stacks 02Y2 attaches to a category fibred in sets. It is strictly functorial because
 a chosen pullback is *the* pullback when the fibres are discrete: the canonical isomorphisms
 `(𝟙 U)^* x ≅ x` and `g^* f^* x ≅ (f ∘ g)^* x` become equalities. -/
-noncomputable def fiberPresheaf (hd : ∀ U : 𝒞, IsDiscrete (p.Fiber U)) : 𝒞ᵒᵖ ⥤ Type u₂ where
+noncomputable def fiberPresheaf (hd : ∀ U : 𝒞, CategoryTheory.IsDiscrete (p.Fiber U)) : 𝒞ᵒᵖ ⥤ Type u₂ where
   obj U := p.Fiber U.unop
   map {_ _} f := ↾fun x => pullbackFiber p x f.unop
   map_id U := by
     ext x
     have := hd U.unop
-    exact obj_ext_of_isDiscrete (pullbackFiberIdIso x).hom
+    exact CategoryTheory.obj_ext_of_isDiscrete (pullbackFiberIdIso x).hom
   map_comp {_ _ W} f g := by
     ext x
     have := hd W.unop
-    exact (obj_ext_of_isDiscrete (pullbackFiberCompIso x f.unop g.unop).hom).symm
+    exact (CategoryTheory.obj_ext_of_isDiscrete (pullbackFiberCompIso x f.unop g.unop).hom).symm
 
 /-- **Stacks 04SC (3).** A category fibred in sets `𝒮` is equal to `F(𝒮)`: the presheaf of
 isomorphism classes of the fibres of `𝒮` is the presheaf `U ↦ Ob(𝒮_U)` of objects of the fibres,
@@ -582,9 +584,9 @@ each `U`, a bijection because the fibres are discrete, and it is natural because
 restriction along `f : V ⟶ U` is `x ↦ f^* x`. -/
 @[stacks 04SC "(3): for a category fibred in sets the presheaf of isomorphism classes of the fibres
 is the presheaf of objects of the fibres, i.e. `𝒮 = F(𝒮)`."]
-noncomputable def fiberPresheafIsoIsoClassPresheaf (hd : ∀ U : 𝒞, IsDiscrete (p.Fiber U)) :
-    p.fiberPresheaf hd ≅ p.isoClassPresheaf :=
-  NatIso.ofComponents (fun U => Equiv.toIso (isoClassMkEquiv p U.unop (hd U.unop)))
+noncomputable def fiberPresheafIsoIsoClassPresheaf (hd : ∀ U : 𝒞, CategoryTheory.IsDiscrete (p.Fiber U)) :
+    (Functor.fiberPresheaf p hd) ≅ (Functor.isoClassPresheaf p) :=
+  CategoryTheory.NatIso.ofComponents (fun U => Equiv.toIso (isoClassMkEquiv p U.unop (hd U.unop)))
     fun {_ _} _ => rfl
 
 end FiberedInSets
@@ -593,7 +595,7 @@ end FiberedInSets
 
 section TwoFibreProduct
 
-variable {𝒳 𝒴 𝒵 : Type u₂} [Category.{v₁} 𝒳] [Category.{v₁} 𝒴] [Category.{v₁} 𝒵]
+variable {𝒳 𝒴 𝒵 : Type u₂} [CategoryTheory.Category.{v₁} 𝒳] [CategoryTheory.Category.{v₁} 𝒴] [CategoryTheory.Category.{v₁} 𝒵]
   (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (p𝒵 : 𝒵 ⥤ 𝒞) (F : 𝒳 ⥤ 𝒵) (G : 𝒴 ⥤ 𝒵)
 
 /-- The first projection of the 2-fibre product `𝒳 ×_𝒵 𝒴` is strictly over `𝒞`, with the five
@@ -633,7 +635,7 @@ lemma isHomLift_iso_twoFibreProductFiber {U : 𝒞}
 
 section
 
-variable [hp𝒵 : p𝒵.IsFiberedInSetoids]
+variable [hp𝒵 : (IsFiberedInSetoids p𝒵)]
   (hF : IsFibredOneMorphism p𝒳 p𝒵 F) (hG : IsFibredOneMorphism p𝒴 p𝒵 G)
 
 omit hp𝒵 in
@@ -646,11 +648,11 @@ lemma twoFibreProduct_hbase_compat {U : 𝒞}
       (twoFibreProductFiberFst p𝒳 p𝒴 p𝒵 F G U).obj B)
     (δ : (twoFibreProductFiberSnd p𝒳 p𝒴 p𝒵 F G U).obj A ⟶
       (twoFibreProductFiberSnd p𝒳 p𝒴 p𝒵 F G U).obj B) :
-    eqToHom A.val.hy.symm ≫ p𝒴.map (Fiber.fiberInclusion.map δ) ≫ eqToHom B.val.hy
-      = eqToHom A.val.hx.symm ≫ p𝒳.map (Fiber.fiberInclusion.map γ) ≫ eqToHom B.val.hx :=
-  (eqToHom_comp_map_comp_eqToHom p𝒴 (Fiber.fiberInclusion.map δ) δ.property A.val.hy B.val.hy
+    CategoryTheory.eqToHom A.val.hy.symm ≫ p𝒴.map (CategoryTheory.Functor.Fiber.fiberInclusion.map δ) ≫ CategoryTheory.eqToHom B.val.hy
+      = CategoryTheory.eqToHom A.val.hx.symm ≫ p𝒳.map (CategoryTheory.Functor.Fiber.fiberInclusion.map γ) ≫ CategoryTheory.eqToHom B.val.hx :=
+  (eqToHom_comp_map_comp_eqToHom p𝒴 (CategoryTheory.Functor.Fiber.fiberInclusion.map δ) δ.property A.val.hy B.val.hy
       (A.property.trans B.property.symm)).trans
-    (eqToHom_comp_map_comp_eqToHom p𝒳 (Fiber.fiberInclusion.map γ) γ.property A.val.hx B.val.hx
+    (eqToHom_comp_map_comp_eqToHom p𝒳 (CategoryTheory.Functor.Fiber.fiberInclusion.map γ) γ.property A.val.hx B.val.hx
       (A.property.trans B.property.symm)).symm
 
 include hF hG in
@@ -664,14 +666,14 @@ lemma twoFibreProduct_square {U : 𝒞}
       (twoFibreProductFiberFst p𝒳 p𝒴 p𝒵 F G U).obj B)
     (δ : (twoFibreProductFiberSnd p𝒳 p𝒴 p𝒵 F G U).obj A ⟶
       (twoFibreProductFiberSnd p𝒳 p𝒴 p𝒵 F G U).obj B) :
-    F.map (Fiber.fiberInclusion.map γ) ≫ B.val.iso.hom
-      = A.val.iso.hom ≫ G.map (Fiber.fiberInclusion.map δ) := by
+    F.map (CategoryTheory.Functor.Fiber.fiberInclusion.map γ) ≫ B.val.iso.hom
+      = A.val.iso.hom ≫ G.map (CategoryTheory.Functor.Fiber.fiberInclusion.map δ) := by
   refine hom_unique_of_fiber_isThin p𝒵 (𝟙 U) (hp𝒵.fiber_isThin U) _ _ ?_ ?_
   · exact isHomLift_id_comp p𝒵 _ _
-      (isHomLift_map_of_comp_eq' hF.comp_eq (𝟙 U) (Fiber.fiberInclusion.map γ) γ.property)
+      (isHomLift_map_of_comp_eq' hF.comp_eq (𝟙 U) (CategoryTheory.Functor.Fiber.fiberInclusion.map γ) γ.property)
       (isHomLift_iso_twoFibreProductFiber B)
   · exact isHomLift_id_comp p𝒵 _ _ (isHomLift_iso_twoFibreProductFiber A)
-      (isHomLift_map_of_comp_eq' hG.comp_eq (𝟙 U) (Fiber.fiberInclusion.map δ) δ.property)
+      (isHomLift_map_of_comp_eq' hG.comp_eq (𝟙 U) (CategoryTheory.Functor.Fiber.fiberInclusion.map δ) δ.property)
 
 include hF hG in
 /-- The morphism of the fibre of the 2-fibre product over `U` determined by a pair of morphisms of
@@ -683,15 +685,15 @@ def twoFibreProductFiberHomMk {U : 𝒞}
       (twoFibreProductFiberFst p𝒳 p𝒴 p𝒵 F G U).obj B)
     (δ : (twoFibreProductFiberSnd p𝒳 p𝒴 p𝒵 F G U).obj A ⟶
       (twoFibreProductFiberSnd p𝒳 p𝒴 p𝒵 F G U).obj B) : A ⟶ B :=
-  ⟨TwoFibreProductOver.Hom.mk' (Fiber.fiberInclusion.map γ) (Fiber.fiberInclusion.map δ)
+  ⟨TwoFibreProductOver.Hom.mk' (CategoryTheory.Functor.Fiber.fiberInclusion.map γ) (CategoryTheory.Functor.Fiber.fiberInclusion.map δ)
       (twoFibreProduct_hbase_compat γ δ) (twoFibreProduct_square hF hG γ δ), by
-    refine IsHomLift.of_fac' (TwoFibreProductOver.structureFunctor p𝒳 p𝒴 p𝒵 F G) (𝟙 U) _
+    refine CategoryTheory.IsHomLift.of_fac' (TwoFibreProductOver.structureFunctor p𝒳 p𝒴 p𝒵 F G) (𝟙 U) _
       A.property B.property ?_
-    change eqToHom A.val.hx.symm ≫ p𝒳.map (Fiber.fiberInclusion.map γ) ≫ eqToHom B.val.hx
-      = eqToHom A.property ≫ 𝟙 U ≫ eqToHom B.property.symm
-    refine Eq.trans (eqToHom_comp_map_comp_eqToHom p𝒳 (Fiber.fiberInclusion.map γ) γ.property
+    change CategoryTheory.eqToHom A.val.hx.symm ≫ p𝒳.map (CategoryTheory.Functor.Fiber.fiberInclusion.map γ) ≫ CategoryTheory.eqToHom B.val.hx
+      = CategoryTheory.eqToHom A.property ≫ 𝟙 U ≫ CategoryTheory.eqToHom B.property.symm
+    refine Eq.trans (eqToHom_comp_map_comp_eqToHom p𝒳 (CategoryTheory.Functor.Fiber.fiberInclusion.map γ) γ.property
       A.val.hx B.val.hx (A.property.trans B.property.symm)) ?_
-    simp only [Category.id_comp, eqToHom_trans]
+    simp only [CategoryTheory.Category.id_comp, CategoryTheory.eqToHom_trans]
     rfl⟩
 
 include hF hG in
@@ -703,8 +705,8 @@ lemma fiberInclusion_map_twoFibreProductFiberHomMk_a {U : 𝒞}
       (twoFibreProductFiberFst p𝒳 p𝒴 p𝒵 F G U).obj B)
     (δ : (twoFibreProductFiberSnd p𝒳 p𝒴 p𝒵 F G U).obj A ⟶
       (twoFibreProductFiberSnd p𝒳 p𝒴 p𝒵 F G U).obj B) :
-    (Fiber.fiberInclusion.map (twoFibreProductFiberHomMk hF hG γ δ)).a
-      = Fiber.fiberInclusion.map γ :=
+    (CategoryTheory.Functor.Fiber.fiberInclusion.map (twoFibreProductFiberHomMk hF hG γ δ)).a
+      = CategoryTheory.Functor.Fiber.fiberInclusion.map γ :=
   rfl
 
 include hF hG in
@@ -716,8 +718,8 @@ lemma fiberInclusion_map_twoFibreProductFiberHomMk_b {U : 𝒞}
       (twoFibreProductFiberFst p𝒳 p𝒴 p𝒵 F G U).obj B)
     (δ : (twoFibreProductFiberSnd p𝒳 p𝒴 p𝒵 F G U).obj A ⟶
       (twoFibreProductFiberSnd p𝒳 p𝒴 p𝒵 F G U).obj B) :
-    (Fiber.fiberInclusion.map (twoFibreProductFiberHomMk hF hG γ δ)).b
-      = Fiber.fiberInclusion.map δ :=
+    (CategoryTheory.Functor.Fiber.fiberInclusion.map (twoFibreProductFiberHomMk hF hG γ δ)).b
+      = CategoryTheory.Functor.Fiber.fiberInclusion.map δ :=
   rfl
 
 include hF hG in
@@ -735,7 +737,7 @@ lemma twoFibreProductFiberHomMk_comp {U : 𝒞}
       (twoFibreProductFiberSnd p𝒳 p𝒴 p𝒵 F G U).obj C) :
     twoFibreProductFiberHomMk hF hG γ δ ≫ twoFibreProductFiberHomMk hF hG γ' δ'
       = twoFibreProductFiberHomMk hF hG (γ ≫ γ') (δ ≫ δ') :=
-  Fiber.hom_ext (TwoFibreProductOver.Hom.ext' rfl rfl)
+  CategoryTheory.Functor.Fiber.hom_ext (TwoFibreProductOver.Hom.ext' rfl rfl)
 
 include hF hG in
 /-- `CategoryTheory.Functor.twoFibreProductFiberHomMk` of the identities is the identity. -/
@@ -743,7 +745,7 @@ lemma twoFibreProductFiberHomMk_id {U : 𝒞}
     (A : (TwoFibreProductOver.structureFunctor p𝒳 p𝒴 p𝒵 F G).Fiber U) :
     twoFibreProductFiberHomMk hF hG (𝟙 ((twoFibreProductFiberFst p𝒳 p𝒴 p𝒵 F G U).obj A))
       (𝟙 ((twoFibreProductFiberSnd p𝒳 p𝒴 p𝒵 F G U).obj A)) = 𝟙 A :=
-  Fiber.hom_ext (TwoFibreProductOver.Hom.ext' rfl rfl)
+  CategoryTheory.Functor.Fiber.hom_ext (TwoFibreProductOver.Hom.ext' rfl rfl)
 
 include hF hG in
 /-- Two objects of the fibre of the 2-fibre product over `U` whose components are isomorphic in
@@ -768,7 +770,7 @@ end
 
 section
 
-variable [p𝒳.IsFibered] [p𝒴.IsFibered] [hp𝒵 : p𝒵.IsFiberedInSetoids]
+variable [p𝒳.IsFibered] [p𝒴.IsFibered] [hp𝒵 : (IsFiberedInSetoids p𝒵)]
   (hF : IsFibredOneMorphism p𝒳 p𝒵 F) (hG : IsFibredOneMorphism p𝒴 p𝒵 G)
 
 /-- The two components of an object of the fibre of the 2-fibre product over `U` have the same
@@ -786,10 +788,10 @@ lemma isoClassMk_twoFibreProduct_compat {U : 𝒞}
 components, which have the same image in `Ob(𝒵_U)/≅`. -/
 def twoFibreProductIsoClassMap (U : 𝒞) :
     _root_.Quotient
-        (isIsomorphicSetoid
+        (CategoryTheory.isIsomorphicSetoid
           ((TwoFibreProductOver.structureFunctor p𝒳 p𝒴 p𝒵 F G).Fiber U)) →
-      {ab : _root_.Quotient (isIsomorphicSetoid (p𝒳.Fiber U)) ×
-            _root_.Quotient (isIsomorphicSetoid (p𝒴.Fiber U)) //
+      {ab : _root_.Quotient (CategoryTheory.isIsomorphicSetoid (p𝒳.Fiber U)) ×
+            _root_.Quotient (CategoryTheory.isIsomorphicSetoid (p𝒴.Fiber U)) //
           (isoClassMap hF).app (op U) ab.1 = (isoClassMap hG).app (op U) ab.2} :=
   fun c => _root_.Quotient.liftOn c
     (fun P => ⟨(isoClassMk p𝒳 ((twoFibreProductFiberFst p𝒳 p𝒴 p𝒵 F G U).obj P),
@@ -825,7 +827,7 @@ lemma twoFibreProductIsoClassMap_surjective (U : 𝒞) :
   obtain ⟨y, rfl⟩ := isoClassMk_surjective c₂
   obtain ⟨e⟩ := exists_iso_of_isoClassMk_eq hc
   refine ⟨isoClassMk _ ⟨TwoFibreProductOver.mk U x.val y.val x.property y.property
-    (Fiber.fiberInclusion.mapIso e) e.hom.property, rfl⟩, ?_⟩
+    (CategoryTheory.Functor.Fiber.fiberInclusion.mapIso e) e.hom.property, rfl⟩, ?_⟩
   exact Subtype.ext (Prod.ext (congrArg (isoClassMk p𝒳) (Subtype.ext rfl))
     (congrArg (isoClassMk p𝒴) (Subtype.ext rfl)))
 
@@ -837,10 +839,10 @@ proof reduces the lemma. -/
 @[stacks 04SD]
 noncomputable def twoFibreProductIsoClassEquiv (U : 𝒞) :
     _root_.Quotient
-        (isIsomorphicSetoid
+        (CategoryTheory.isIsomorphicSetoid
           ((TwoFibreProductOver.structureFunctor p𝒳 p𝒴 p𝒵 F G).Fiber U)) ≃
-      {ab : _root_.Quotient (isIsomorphicSetoid (p𝒳.Fiber U)) ×
-            _root_.Quotient (isIsomorphicSetoid (p𝒴.Fiber U)) //
+      {ab : _root_.Quotient (CategoryTheory.isIsomorphicSetoid (p𝒳.Fiber U)) ×
+            _root_.Quotient (CategoryTheory.isIsomorphicSetoid (p𝒴.Fiber U)) //
           (isoClassMap hF).app (op U) ab.1 = (isoClassMap hG).app (op U) ab.2} :=
   Equiv.ofBijective _
     ⟨twoFibreProductIsoClassMap_injective hF hG U,
@@ -852,11 +854,11 @@ of `𝒞`, so it is an isomorphism of presheaves and not merely a family of bije
 @[stacks 04SD "Naturality: the bijection is an isomorphism of presheaves."]
 lemma twoFibreProductIsoClassMap_naturality
     [(TwoFibreProductOver.structureFunctor p𝒳 p𝒴 p𝒵 F G).IsFibered] {V U : 𝒞} (f : V ⟶ U)
-    (c : (TwoFibreProductOver.structureFunctor p𝒳 p𝒴 p𝒵 F G).isoClassPresheaf.obj (op U)) :
+    (c : (Functor.isoClassPresheaf (TwoFibreProductOver.structureFunctor p𝒳 p𝒴 p𝒵 F G)).obj (op U)) :
     (twoFibreProductIsoClassMap hF hG V
-        ((TwoFibreProductOver.structureFunctor p𝒳 p𝒴 p𝒵 F G).isoClassPresheaf.map f.op c)).val =
-      (p𝒳.isoClassPresheaf.map f.op (twoFibreProductIsoClassMap hF hG U c).val.fst,
-        p𝒴.isoClassPresheaf.map f.op (twoFibreProductIsoClassMap hF hG U c).val.snd) := by
+        ((Functor.isoClassPresheaf (TwoFibreProductOver.structureFunctor p𝒳 p𝒴 p𝒵 F G)).map f.op c)).val =
+      ((Functor.isoClassPresheaf p𝒳).map f.op (twoFibreProductIsoClassMap hF hG U c).val.fst,
+        (Functor.isoClassPresheaf p𝒴).map f.op (twoFibreProductIsoClassMap hF hG U c).val.snd) := by
   induction c using _root_.Quotient.ind with
   | _ P =>
     refine Prod.ext ?_ ?_
@@ -872,3 +874,4 @@ end
 end TwoFibreProduct
 
 end CategoryTheory.Functor
+end Stacks

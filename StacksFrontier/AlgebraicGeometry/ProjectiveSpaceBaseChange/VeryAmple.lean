@@ -59,15 +59,17 @@ None of these three steps mentions a graded algebra, so nothing of [Stacks, Tag 
 * [Stacks Project, Tag 01OE](https://stacks.math.columbia.edu/tag/01OE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X X' S S' : Scheme.{u}} (n : ℕ)
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} (n : ℕ)
 
 /-- **The base change of an immersion into `ℙⁿ_S` over `S`.** Given a cartesian square with
 `p : X' ⟶ X` over `g : S' ⟶ S` and an immersion `i : X ⟶ ℙⁿ_S` over `S`, the morphism
@@ -104,19 +106,19 @@ theorem hasImmersionTwistOver_baseChange {p : X' ⟶ X} {f' : X' ⟶ S'} {f : X 
     (hbc : IsPullback p f' f g) (M : X.Modules)
     (hM : Stacks.AmpleProjectiveImmersion.HasImmersionTwistOver f M) :
     Stacks.AmpleProjectiveImmersion.HasImmersionTwistOver f'
-      ((Scheme.Modules.pullback p).obj M) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback p).obj M) := by
   obtain ⟨n, i, hi, hover, ⟨e⟩⟩ := hM
   set i' := Stacks.AmpleProjectiveImmersion.liftOver f'
     (p ≫ i ≫ projectiveSpaceOver.toIntegralAtUniverse n S)
   refine ⟨n, i', ?_, ?_, ⟨?_⟩⟩
-  · exact MorphismProperty.of_isPullback (P := @IsImmersion)
+  · exact MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsImmersion)
       (isPullback_liftOver_baseChange n hbc i hover) hi
   · exact Stacks.AmpleProjectiveImmersion.liftOver_fst _ _
-  · refine (Scheme.Modules.pullback p).mapIso e ≪≫ ?_
-    refine (Scheme.Modules.pullback p).mapIso
-        ((Scheme.Modules.pullbackComp i
+  · refine (AlgebraicGeometry.Scheme.Modules.pullback p).mapIso e ≪≫ ?_
+    refine (AlgebraicGeometry.Scheme.Modules.pullback p).mapIso
+        ((AlgebraicGeometry.Scheme.Modules.pullbackComp i
           (projectiveSpaceOver.toIntegralAtUniverse n S)).app _) ≪≫ ?_
-    refine (Scheme.Modules.pullbackComp p
+    refine (AlgebraicGeometry.Scheme.Modules.pullbackComp p
         (i ≫ projectiveSpaceOver.toIntegralAtUniverse n S)).app _ ≪≫ ?_
     exact (Stacks.AmpleProjectiveImmersion.liftOverTwistIso f'
       (p ≫ i ≫ projectiveSpaceOver.toIntegralAtUniverse n S)).symm
@@ -127,32 +129,32 @@ invertible `𝒪_X`-module very ample relative to `f`, and let `X' = X ×_S S'` 
 `f` along `g : S' ⟶ S`. Then the inverse image of `ℒ` on `X'` is very ample relative to
 `f' : X' ⟶ S'`. -/
 @[ega "II 4.4.10" "(iii)"]
-theorem isRelativelyVeryAmple_baseChange [IsAffine S] [IsAffine S'] {p : X' ⟶ X} {f' : X' ⟶ S'}
-    {f : X ⟶ S} {g : S' ⟶ S} (hbc : IsPullback p f' f g) [LocallyOfFiniteType f] [QuasiCompact f]
+theorem isRelativelyVeryAmple_baseChange [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine S'] {p : X' ⟶ X} {f' : X' ⟶ S'}
+    {f : X ⟶ S} {g : S' ⟶ S} (hbc : IsPullback p f' f g) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (L : X.Modules) [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hva : Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple f L) :
     @Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple S' X' f'
-      ((Scheme.Modules.pullback p).obj L)
+      ((AlgebraicGeometry.Scheme.Modules.pullback p).obj L)
       (Stacks.RingedSpace.modulePullback_isInvertible_algebraicGeometry
         p.toLRSHom.toShHom L hL) := by
   let : SheafOfModules.IsInvertible X'.presheaf X'.ringCatSheaf.property
-      ((Scheme.Modules.pullback p).obj L) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback p).obj L) :=
     Stacks.RingedSpace.modulePullback_isInvertible_algebraicGeometry p.toLRSHom.toShHom L hL
   obtain ⟨m, i', hi', hover', ⟨e'⟩⟩ := hasImmersionTwistOver_baseChange hbc L
     (Stacks.CoordinateImmersion.hasImmersionTwistOver_of_isRelativelyVeryAmple f L hva)
   exact Stacks.VeryAmpleProjectiveSpace.isRelativelyVeryAmple_of_immersion m f'
-    ((Scheme.Modules.pullback p).obj L) i' hi' hover' e'
+    ((AlgebraicGeometry.Scheme.Modules.pullback p).obj L) i' hi' hover' e'
 
 /-- [Stacks, Tag 0B3F] over an affine base at the chosen categorical pullback: the inverse image
 of a very ample `ℒ` along `AlgebraicGeometry.pullback.snd` is very ample relative to
 `AlgebraicGeometry.pullback.fst`. -/
 @[ega "II 4.4.10" "(iii)"]
-theorem isRelativelyVeryAmple_baseChange_fst [IsAffine S] [IsAffine S'] (f : X ⟶ S) (g : S' ⟶ S)
-    [LocallyOfFiniteType f] [QuasiCompact f] (L : X.Modules)
+theorem isRelativelyVeryAmple_baseChange_fst [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine S'] (f : X ⟶ S) (g : S' ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (L : X.Modules)
     [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hva : Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple f L) :
-    @Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple S' (pullback g f) (pullback.fst g f)
-      ((Scheme.Modules.pullback (pullback.snd g f)).obj L)
+    @Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple S' (Limits.pullback g f) (pullback.fst g f)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd g f)).obj L)
       (Stacks.RingedSpace.modulePullback_isInvertible_algebraicGeometry
         (pullback.snd g f).toLRSHom.toShHom L hL) :=
   isRelativelyVeryAmple_baseChange (IsPullback.of_hasPullback g f).flip L hva
@@ -160,3 +162,4 @@ theorem isRelativelyVeryAmple_baseChange_fst [IsAffine S] [IsAffine S'] (f : X �
 end AlgebraicGeometry
 
 end
+end Stacks

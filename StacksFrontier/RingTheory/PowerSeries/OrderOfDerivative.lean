@@ -21,31 +21,33 @@ derivatives along a plane curve: at a smooth point the derivation `Ψ_Y ∂_X - 
 
 @[expose] public section
 
+namespace Stacks
 namespace PowerSeries
+open scoped _root_.PowerSeries
 
 variable {K : Type*} [Field K]
 
 /-- If `F` has order `t + 1` and `t + 1 ≠ 0` in `K`, then `u * F'` has order `t` for any `u`
 with nonzero constant term. -/
-theorem order_mul_derivative_eq {u F : K⟦X⟧} (hu : constantCoeff u ≠ 0) {t : ℕ}
+theorem order_mul_derivative_eq {u F : K⟦X⟧} (hu : PowerSeries.constantCoeff u ≠ 0) {t : ℕ}
     (hF : F.order = (t + 1 : ℕ)) (ht : ((t + 1 : ℕ) : K) ≠ 0) :
     (u * d⁄dX F).order = t := by
   have hu0 : u.order = 0 := by
     by_contra h
-    exact hu (order_ne_zero_iff_constCoeff_eq_zero.mp h)
-  rw [order_mul, hu0, zero_add, order_eq_nat]
-  obtain ⟨h1, h2⟩ := order_eq_nat.mp hF
+    exact hu (PowerSeries.order_ne_zero_iff_constCoeff_eq_zero.mp h)
+  rw [PowerSeries.order_mul, hu0, zero_add, PowerSeries.order_eq_nat]
+  obtain ⟨h1, h2⟩ := PowerSeries.order_eq_nat.mp hF
   refine ⟨?_, fun i hi => ?_⟩
-  · rw [coeff_derivative]
+  · rw [PowerSeries.coeff_derivative]
     exact mul_ne_zero h1 (by exact_mod_cast ht)
-  · rw [coeff_derivative, h2 (i + 1) (by omega), zero_mul]
+  · rw [PowerSeries.coeff_derivative, h2 (i + 1) (by omega), zero_mul]
 
 /-- **Vanishing order from iterated twisted derivatives.** Let `u` have nonzero constant term and
 let `D F = u * F'`. If `1, …, k - 1` are nonzero in `K` and the constant terms of
 `F, D F, …, D^{k-1} F` vanish, then `F` has order at least `k`. -/
-theorem nat_le_order_of_constantCoeff_iterate_eq_zero {u : K⟦X⟧} (hu : constantCoeff u ≠ 0)
+theorem nat_le_order_of_constantCoeff_iterate_eq_zero {u : K⟦X⟧} (hu : PowerSeries.constantCoeff u ≠ 0)
     (F : K⟦X⟧) {k : ℕ} (hk : ∀ t : ℕ, 0 < t → t < k → (t : K) ≠ 0)
-    (h : ∀ j < k, constantCoeff ((fun G => u * d⁄dX G)^[j] F) = 0) :
+    (h : ∀ j < k, PowerSeries.constantCoeff ((fun G => u * d⁄dX G)^[j] F) = 0) :
     (k : ℕ∞) ≤ F.order := by
   by_contra hlt
   push Not at hlt
@@ -63,6 +65,7 @@ theorem nat_le_order_of_constantCoeff_iterate_eq_zero {u : K⟦X⟧} (hu : const
       exact order_mul_derivative_eq hu h' (hk _ (by omega) (by omega))
   have h0 := key r le_rfl
   rw [Nat.sub_self, Nat.cast_zero] at h0
-  exact (order_ne_zero_iff_constCoeff_eq_zero.mpr (h r hrk)) h0
+  exact (PowerSeries.order_ne_zero_iff_constCoeff_eq_zero.mpr (h r hrk)) h0
 
 end PowerSeries
+end Stacks

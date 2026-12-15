@@ -20,43 +20,48 @@ compatible with the shift, the morphism `RF ⟶ G` induced by the universal prop
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 namespace IsRightDerivedFunctor
+open scoped _root_.CategoryTheory.Functor.IsRightDerivedFunctor
 
 variable {C D H : Type*} [Category* C] [Category* D] [Category* H]
   (RF : H ⥤ D) {F : C ⥤ D} {L : C ⥤ H}
-  (α : F ⟶ L ⋙ RF) (W : MorphismProperty C) [L.IsLocalization W]
+  (α : F ⟶ L ⋙ RF) (W : CategoryTheory.MorphismProperty C) [L.IsLocalization W]
   [RF.IsRightDerivedFunctor α W]
-  (A : Type*) [AddGroup A] [HasShift C A] [HasShift D A] [HasShift H A]
+  (A : Type*) [AddGroup A] [CategoryTheory.HasShift C A] [CategoryTheory.HasShift D A] [CategoryTheory.HasShift H A]
   [W.IsCompatibleWithShift A] [F.CommShift A] [L.CommShift A]
-  (G : H ⥤ D) [G.CommShift A] (β : F ⟶ L ⋙ G) [NatTrans.CommShift β A]
+  (G : H ⥤ D) [G.CommShift A] (β : F ⟶ L ⋙ G) [CategoryTheory.NatTrans.CommShift β A]
 
 /-- **The morphism out of a right derived functor induced by a shift-compatible transformation
 is shift-compatible**, for the shift-commutation of the right derived functor deduced from its
 unit. -/
 theorem rightDerivedDesc_commShift :
-    letI := commShift RF α W A
-    NatTrans.CommShift (RF.rightDerivedDesc α W G β) A := by
-  let := commShift RF α W A
+    letI := CategoryTheory.Functor.IsRightDerivedFunctor.commShift RF α W A
+    CategoryTheory.NatTrans.CommShift (RF.rightDerivedDesc α W G β) A := by
+  let := CategoryTheory.Functor.IsRightDerivedFunctor.commShift RF α W A
   refine ⟨fun a => ?_⟩
-  refine Functor.rightDerived_ext (RF := shiftFunctor H a ⋙ RF)
-    (α := precomposeShiftNatTrans RF α a) (W := W) _ _ _ ?_
+  refine CategoryTheory.Functor.rightDerived_ext (RF := CategoryTheory.shiftFunctor H a ⋙ RF)
+    (α := CategoryTheory.Functor.IsRightDerivedFunctor.precomposeShiftNatTrans RF α a) (W := W) _ _ _ ?_
   ext X
-  have h₁ := comp_map_commShiftIso_hom_app RF α W (A := A) a X
-  have h₂ := NatTrans.shift_app_comm β a X
-  have hfac := Functor.rightDerived_fac_app RF α W G β X
-  have hfac' := Functor.rightDerived_fac_app RF α W G β (X⟦a⟧)
+  have h₁ := CategoryTheory.Functor.IsRightDerivedFunctor.comp_map_commShiftIso_hom_app RF α W (A := A) a X
+  have h₂ := CategoryTheory.NatTrans.shift_app_comm β a X
+  have hfac := CategoryTheory.Functor.rightDerived_fac_app RF α W G β X
+  have hfac' := CategoryTheory.Functor.rightDerived_fac_app RF α W G β (X⟦a⟧)
   have hnat := (RF.rightDerivedDesc α W G β).naturality ((L.commShiftIso a).hom.app X)
-  simp only [Functor.commShiftIso_comp_hom_app] at h₂
-  simp only [NatTrans.comp_app, Functor.whiskerLeft_app, precomposeShiftNatTrans_app,
-    Functor.comp_obj, Functor.whiskerRight_app, Category.assoc]
-  rw [reassoc_of% h₁, ← Functor.map_comp, hfac, reassoc_of% hnat, reassoc_of% hfac', ← h₂]
+  simp only [CategoryTheory.Functor.commShiftIso_comp_hom_app] at h₂
+  simp only [CategoryTheory.NatTrans.comp_app, CategoryTheory.Functor.whiskerLeft_app, CategoryTheory.Functor.IsRightDerivedFunctor.precomposeShiftNatTrans_app,
+    CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.whiskerRight_app, CategoryTheory.Category.assoc]
+  rw [reassoc_of% h₁, ← CategoryTheory.Functor.map_comp, hfac, reassoc_of% hnat, reassoc_of% hfac', ← h₂]
 
 end IsRightDerivedFunctor
 
 end Functor
 
 end CategoryTheory
+end Stacks

@@ -31,11 +31,13 @@ the sheaf universe `max u v`.
 * [Stacks Project, Tag 0EVY](https://stacks.math.columbia.edu/tag/0EVY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v t
 
@@ -82,3 +84,4 @@ lemma isLocallyInjective_yoneda_map_of_mono [HasWeakSheafify J (Type max u v)]
 end CategoryTheory.Sheaf
 
 end
+end Stacks

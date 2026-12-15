@@ -210,7 +210,7 @@ theorem copy_bivariantComposite_cap (C : ChowSituation.{u}) (G : GysinSystem C)
     (b : BivariantClass C G sY sZ g hg q) (hgys : G.IsNaturalUnderBaseChangeIso)
     (hgysc : G.IsNaturalUnderPullbackCompPushforward) (m : X ⟶ Z) [LocallyOfFiniteType m]
     (hm : f ≫ g = m) (hmb : m ≫ sZ = sX) {T : Scheme.{u}} (t : T ⟶ Z) [LocallyOfFiniteType t]
-    (k : ℤ) (w : pullback f (pullback.fst g t) ⟶ pullback m t) [IsIso w]
+    (k : ℤ) (w : Limits.pullback f (pullback.fst g t) ⟶ Limits.pullback m t) [IsIso w]
     (hwb : w ≫ (pullback.fst m t ≫ sX) = pullback.fst f (pullback.fst g t) ≫ sX)
     (hw1 : w ≫ pullback.fst m t = pullback.fst f (pullback.fst g t))
     (hw2 : w ≫ pullback.snd m t = pullback.snd f (pullback.fst g t) ≫ pullback.snd g t)

@@ -95,17 +95,19 @@ then the structure `AlgebraicGeometry.Space.ClosedSubspaceDegreeQuotientPresenta
 * [Stacks Project, Tag 0849](https://stacks.math.columbia.edu/tag/0849)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -113,7 +115,7 @@ attribute [local instance] pointTopology
 
 section Quotient
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **Enlarging a submodule shrinks the support of the quotient.**  If `ℱ₀ ≤ ℱ` are submodules
 of an `𝒪_X`-module `M`, then the support of `M/ℱ` is contained in the support of `M/ℱ₀`.
@@ -156,7 +158,7 @@ end Quotient
 
 section Descent
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **A support statement descends along an étale scheme chart surjective on points.**  Let `W`
 be an étale scheme chart of `X` whose structure morphism is surjective on points and let `U` be
@@ -232,7 +234,7 @@ theorem exists_finiteType_degreeSubmodule_disjoint_support
     (hU : IsOpen U) (hUc : IsCompact U)
     (hA : ∀ n : ℤ, SheafOfModules.IsFiniteType (s.algebra.piece n)) :
     ∃ (d : ℕ) (hd : 0 < d) (ℱ : (s.algebra.piece (d : ℤ)).Submodule),
-      ℱ.toSheafOfModules.IsQuasicoherentOnSite ∧
+      (SheafOfModules.IsQuasicoherentOnSite ℱ.toSheafOfModules) ∧
         SheafOfModules.IsFiniteType ℱ.toSheafOfModules ∧
           Nonempty (ClosedSubspaceDegreeQuotientPresentation i hd ℱ) ∧
             Disjoint (supportOfSheaf s.site s.base s.containsBase s.space.obj
@@ -248,3 +250,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

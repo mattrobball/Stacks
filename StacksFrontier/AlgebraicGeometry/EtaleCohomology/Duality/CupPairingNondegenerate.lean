@@ -39,7 +39,7 @@ namespace CategoryTheory.Abelian.Ext
 /-- **Characters separate the points of a `ℤ/pᵐ`-module**: the cyclic submodule of `v ≠ 0` is
 finite, so carries a character nonzero at `v`, which extends (`ℤ/pᵐ` is self-injective,
 `CategoryTheory.Abelian.Ext.exists_extend_zmodPow`). -/
-theorem exists_addMonoidHom_zmodPow_apply_ne_zero {p m : ℕ} [Fact p.Prime] {E : Type*}
+theorem _root_.Stacks.CategoryTheory.Abelian.Ext.exists_addMonoidHom_zmodPow_apply_ne_zero {p m : ℕ} [Fact p.Prime] {E : Type*}
     [AddCommGroup E] [Module (ZMod (p ^ m)) E] {v : E} (hv : v ≠ 0) :
     ∃ φ : E →+ ZMod (p ^ m), φ v ≠ 0 := by
   have : NeZero (p ^ m) := ⟨pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩
@@ -51,7 +51,7 @@ theorem exists_addMonoidHom_zmodPow_apply_ne_zero {p m : ℕ} [Fact p.Prime] {E 
   have hv' : (⟨v, Submodule.mem_span_singleton_self v⟩ : Hs) ≠ 0 := fun h =>
     hv (congrArg Subtype.val h)
   obtain ⟨χ, hχ⟩ := Stacks.EtaleCohomology.exists_zmodLinearMap_apply_ne_zero (m := p ^ m) hv'
-  obtain ⟨ψ, hψ⟩ := exists_extend_zmodPow (p := p) (m := m) Hs.toAddSubgroup
+  obtain ⟨ψ, hψ⟩ := Stacks.CategoryTheory.Abelian.Ext.exists_extend_zmodPow (p := p) (m := m) Hs.toAddSubgroup
     (χ.toAddMonoidHom.comp
         (AddMonoidHom.mk' (fun x : Hs.toAddSubgroup => (⟨x.val, x.property⟩ : Hs))
       (fun _ _ => rfl)))
@@ -67,8 +67,8 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [MonoidalCategory C] [HasExt.
   [PreservesFiniteColimits (MonoidalCategory.tensorRight G)] (μ : F ⊗ G ⟶ T)
 
 /-- The cup product `a ∪_μ b` is `b` followed by `Θ(a) = μ ∘ (a ⊗ G) ∘ λ⁻¹`. -/
-theorem cup_eq_comp {i j n : ℕ} (h : j + i = n) (a : Ext.{w} (𝟙_ C) F i)
-    (b : Ext.{w} (𝟙_ C) G j) :
+theorem cup_eq_comp {i j n : ℕ} (h : j + i = n) (a : Abelian.Ext.{w} (𝟙_ C) F i)
+    (b : Abelian.Ext.{w} (𝟙_ C) G j) :
     cup μ a b h = b.comp ((Ext.mk₀ (λ_ G).inv).comp
       ((a.mapExactFunctor (MonoidalCategory.tensorRight G)).comp (Ext.mk₀ μ) (add_zero i))
         (zero_add i)) h := by
@@ -76,14 +76,14 @@ theorem cup_eq_comp {i j n : ℕ} (h : j + i = n) (a : Ext.{w} (𝟙_ C) F i)
 
 /-- **The cup product pairing is nondegenerate on both sides**, given that `Θ` is bijective and
 that duality holds at `G` for a trace `t` with values in `ℤ/pᵐ`. -/
-theorem cup_nondegenerate {p m : ℕ} [Fact p.Prime] {N : ℕ} (t : Ext.{w} (𝟙_ C) T N →+ ZMod (p ^ m))
-    [∀ (j : ℕ), Module (ZMod (p ^ m)) (Ext.{w} G T j)] {i j : ℕ} (h : j + i = N)
-    (hΘ : Function.Bijective (fun a : Ext.{w} (𝟙_ C) F i => (Ext.mk₀ (λ_ G).inv).comp
+theorem cup_nondegenerate {p m : ℕ} [Fact p.Prime] {N : ℕ} (t : Abelian.Ext.{w} (𝟙_ C) T N →+ ZMod (p ^ m))
+    [∀ (j : ℕ), Module (ZMod (p ^ m)) (Abelian.Ext.{w} G T j)] {i j : ℕ} (h : j + i = N)
+    (hΘ : Function.Bijective (fun a : Abelian.Ext.{w} (𝟙_ C) F i => (Ext.mk₀ (λ_ G).inv).comp
       ((a.mapExactFunctor (MonoidalCategory.tensorRight G)).comp (Ext.mk₀ μ) (add_zero i))
         (zero_add i)))
-    (hPD : Ext.IsDualityPerfect (𝟙_ C) T N t G) :
-    (∀ a : Ext.{w} (𝟙_ C) F i, (∀ b : Ext.{w} (𝟙_ C) G j, t (cup μ a b h) = 0) → a = 0) ∧
-      (∀ b : Ext.{w} (𝟙_ C) G j, (∀ a : Ext.{w} (𝟙_ C) F i, t (cup μ a b h) = 0) → b = 0) := by
+    (hPD : CategoryTheory.Abelian.Ext.IsDualityPerfect (𝟙_ C) T N t G) :
+    (∀ a : Abelian.Ext.{w} (𝟙_ C) F i, (∀ b : Abelian.Ext.{w} (𝟙_ C) G j, t (cup μ a b h) = 0) → a = 0) ∧
+      (∀ b : Abelian.Ext.{w} (𝟙_ C) G j, (∀ a : Abelian.Ext.{w} (𝟙_ C) F i, t (cup μ a b h) = 0) → b = 0) := by
   have hb := hPD j i h
   refine ⟨fun a ha => ?_, fun b hb' => ?_⟩
   · set y := (Ext.mk₀ (λ_ G).inv).comp
@@ -91,10 +91,10 @@ theorem cup_nondegenerate {p m : ℕ} [Fact p.Prime] {N : ℕ} (t : Ext.{w} (�
         (zero_add i)
     have hy : y = 0 := by
       by_contra hy
-      obtain ⟨φ, hφ⟩ := Ext.exists_addMonoidHom_zmodPow_apply_ne_zero (p := p) (m := m) hy
+      obtain ⟨φ, hφ⟩ := CategoryTheory.Abelian.Ext.exists_addMonoidHom_zmodPow_apply_ne_zero (p := p) (m := m) hy
       obtain ⟨b, hb₀⟩ := hb.2 φ
       refine hφ ?_
-      rw [← hb₀, Ext.dualityPairing_apply, ← cup_eq_comp]
+      rw [← hb₀, CategoryTheory.Abelian.Ext.dualityPairing_apply, ← cup_eq_comp]
       exact ha b
     refine hΘ.1 ?_
     change y = _
@@ -103,7 +103,7 @@ theorem cup_nondegenerate {p m : ℕ} [Fact p.Prime] {N : ℕ} (t : Ext.{w} (�
   · refine hb.1 ?_
     ext y
     obtain ⟨a, rfl⟩ := hΘ.2 y
-    rw [Ext.dualityPairing_apply, ← cup_eq_comp, hb' a, map_zero, AddMonoidHom.zero_apply]
+    rw [CategoryTheory.Abelian.Ext.dualityPairing_apply, ← cup_eq_comp, hb' a, map_zero, AddMonoidHom.zero_apply]
 
 end Stacks.ExtCup
 

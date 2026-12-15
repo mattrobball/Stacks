@@ -21,15 +21,17 @@ arbitrary algebra map between framed algebras is additive as soon as a lift exis
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.SmoothLift
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SmoothLift
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : Base B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : Base B S hS}
   {𝔓 : Problem D} {F : Frame 𝔓} {R : Alg D} (Fr : Framing F R)
 
 /-- The tangent vectors over a framed algebra, as a type carrying the transported module
@@ -144,3 +146,4 @@ theorem Framing.pull_smul {F' : Frame 𝔓} {R' : Alg D} (Fr' : Framing F' R') (
   rw [Fr'.smul_eq, Fr.smul_eq, Fr'.toT_ofT, Problem.Tangents.smul_pull]
 
 end AlgebraicGeometry.Space.SmoothLift
+end Stacks

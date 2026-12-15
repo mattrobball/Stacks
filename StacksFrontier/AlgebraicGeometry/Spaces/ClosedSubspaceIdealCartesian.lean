@@ -118,15 +118,17 @@ so cannot be instances; they are introduced by `let`/`have` inside the proofs, a
 * [Stacks Project, Tag 06VE](https://stacks.math.columbia.edu/tag/06VE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Two base change comparisons of commutative algebra -/
 
@@ -240,15 +242,15 @@ turns a fibre product of affine schemes into a tensor product of rings, applied 
 product square after passage to schemes. -/
 theorem isPushout_appTop_representablePullback {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) {V W : SmallEtale B S hS Y.obj} (k : V ⟶ W)
-    (hXW : IsAffine ((BigFppfOver.toScheme B S hS).obj (hf.pullback W.obj.hom)))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left))
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left)) :
+    (hXW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hf.pullback W.obj.hom)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left)) :
     IsPushout ((BigFppfOver.toScheme B S hS).map (hf.snd W.obj.hom)).appTop
       ((BigFppfOver.toScheme B S hS).map k.hom.left).appTop
       ((BigFppfOver.toScheme B S hS).map (hf.lift (hf.fst V.obj.hom)
         (hf.snd V.obj.hom ≫ k.hom.left) (representablePullback_lift_cond B S hS f hf k))).appTop
       ((BigFppfOver.toScheme B S hS).map (hf.snd V.obj.hom)).appTop :=
-  isPushout_appTop_of_isPullback
+  AlgebraicGeometry.isPushout_appTop_of_isPullback
     ((IsPullback.of_map_of_faithful yoneda
       (representablePullback_isPullback B S hS f hf k)).map (BigFppfOver.toScheme B S hS))
 
@@ -258,9 +260,9 @@ theorem isAffine_representablePullback {X Y : AlgebraicSpaces B S hS} (f : X ⟶
     (hf : yoneda.relativelyRepresentable f.hom) (W : SmallEtale B S hS Y.obj)
     (hci : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (hf.snd W.obj.hom)))
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left)) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (hf.pullback W.obj.hom)) :=
-  isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (hf.snd W.obj.hom))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left)) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hf.pullback W.obj.hom)) :=
+  AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (hf.snd W.obj.hom))
 
 /-! ### A chartwise kernel ideal sheaf is cartesian where the rings form a pushout -/
 
@@ -352,13 +354,13 @@ affine and their rings of global functions form a pushout square, so
 `AlgebraicGeometry.Space.bijective_sectionsBaseChange_kerSubmodule_of_isPushout` applies. -/
 theorem bijective_sectionsBaseChange_definingIdealSheaf (X : AlgebraicSpaces B S hS)
     (Z : ClosedSubspaces B S hS X.obj) {U V : SmallEtale B S hS X.obj} (f : V ⟶ U)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V)) :
     Function.Bijective (sectionsBaseChange
       (definingIdealSheaf B S hS X Z).toSheafOfModules f) := by
-  have hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hU
-  have hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := hV
-  have hZUaff : IsAffine
+  have hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hU
+  have hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := hV
+  have hZUaff : AlgebraicGeometry.IsAffine
       ((BigFppfOver.toScheme B S hS).obj (Z.property.2.rep.pullback U.obj.hom)) :=
     isAffine_representablePullback B S hS (subspaceInclusion B S hS X Z) Z.property.2.rep U
       (Z.property.2.property_snd U.obj.hom) hUaff
@@ -385,7 +387,7 @@ theorem bijective_sectionsBaseChange_definingIdealSheaf (X : AlgebraicSpaces B S
           ((BigFppfOver.toScheme B S hS).map m).appTop) (Z.property.2.rep.lift_snd _ _
         (representablePullback_lift_cond B S hS
           (subspaceInclusion B S hS X Z) Z.property.2.rep f))
-      simpa only [Functor.map_comp, Scheme.Hom.comp_appTop] using h
+      simpa only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop] using h
     exact RingHom.ext fun x => ConcreteCategory.congr_hom hcomm x
   · exact hmem U
   · exact hmem V
@@ -405,3 +407,4 @@ theorem definingIdealSheaf_isCartesianOnAffineCharts (X : AlgebraicSpaces B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

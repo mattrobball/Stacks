@@ -44,15 +44,17 @@ restrictions of `x_a` and `x_b` to `O`.
 * [Stacks Project, Tag 050J](https://stacks.math.columbia.edu/tag/050J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Bicategory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section BaseChangeSection
 
@@ -61,13 +63,13 @@ variable {Y U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B 
   (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS Y hY)
 
 /-- The base change `𝒳 ×_Y U ⟶ U` of `f` along `φ : U ⟶ Y`. -/
-abbrev baseChangeSquare : TwoCommSq (algebraicSpaceStackMap.{u, w} B S hS hU hY φ) f :=
+abbrev baseChangeSquare : CategoryTheory.Bicategory.TwoCommSq (algebraicSpaceStackMap.{u, w} B S hS hU hY φ) f :=
   twoFibreProductSquare B S hS (algebraicSpaceStackMap.{u, w} B S hS hU hY φ) f
 
 /-- The 2-commutative square with apex `U` given by a 1-morphism `x : U ⟶ 𝒳` over `φ`. -/
 def sectionCone (x : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
     (e : x ≫ f ≅ algebraicSpaceStackMap.{u, w} B S hS hU hY φ) :
-    TwoCommSq (algebraicSpaceStackMap.{u, w} B S hS hU hY φ) f where
+    CategoryTheory.Bicategory.TwoCommSq (algebraicSpaceStackMap.{u, w} B S hS hU hY φ) f where
   pt := algebraicSpaceStack.{u, w} B S hS U hU
   fst := 𝟙 _
   snd := x
@@ -77,8 +79,8 @@ def sectionCone (x : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
 `φ`.** -/
 def baseChangeSectionPreHom (x : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
     (e : x ≫ f ≅ algebraicSpaceStackMap.{u, w} B S hS hU hY φ) :
-    TwoCommSq.PreHom (sectionCone hY hU φ f x e) (baseChangeSquare hY hU φ f) :=
-  twoFibreProductPreHom (isTwoFibreProduct_twoFibreProductSquare B S hS _ f) _
+    CategoryTheory.Bicategory.TwoCommSq.PreHom (sectionCone hY hU φ f x e) (baseChangeSquare hY hU φ f) :=
+  CategoryTheory.Bicategory.twoFibreProductPreHom (isTwoFibreProduct_twoFibreProductSquare B S hS _ f) _
 
 /-- The section of the base change defined by a 1-morphism over `φ`. -/
 abbrev baseChangeSection (x : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
@@ -102,7 +104,7 @@ def baseChangeSectionSnd (x : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
 theorem isSeparated_baseChangeSquare_fst (hf : IsSeparated B S hS f) :
     IsSeparated B S hS (baseChangeSquare hY hU φ f).fst :=
   isSeparated_baseChange_of_isTwoFibreProduct B S hS f _ (baseChangeSquare hY hU φ f).swap
-    (isTwoFibreProduct_swap (isTwoFibreProduct_twoFibreProductSquare B S hS _ f)) hf
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_twoFibreProductSquare B S hS _ f)) hf
 
 /-- **The section of the base change is proper** when `f` is separated (Stacks 050J). -/
 theorem isProper_baseChangeSection (hf : IsSeparated B S hS f)
@@ -154,23 +156,23 @@ theorem nonempty_iso_baseChangeSection_of_iso {O : (BigFppfOver B S hS)ᵒᵖ �
       algebraicSpaceStackMap.{u, w} B S hS hO hU k ≫ baseChangeSection hY hU φ f xb eb) := by
   let ι := algebraicSpaceStackMap.{u, w} B S hS hO hU k
   let P := baseChangeSquare hY hU φ f
-  let Q : TwoCommSq (algebraicSpaceStackMap.{u, w} B S hS hU hY φ) f :=
+  let Q : CategoryTheory.Bicategory.TwoCommSq (algebraicSpaceStackMap.{u, w} B S hS hU hY φ) f :=
     { pt := algebraicSpaceStack.{u, w} B S hS O hO
       fst := ι
       snd := ι ≫ xa
       iso := whiskerLeftIso ι ea.symm ≪≫ (α_ _ _ _).symm }
-  let L : TwoCommSq.PreHom Q P :=
+  let L : CategoryTheory.Bicategory.TwoCommSq.PreHom Q P :=
     { hom := ι ≫ baseChangeSection hY hU φ f xa ea
       isoFst := (ρ_ ι).symm ≪≫ whiskerCompIso ι (baseChangeSectionFst hY hU φ f xa ea)
       isoSnd := whiskerCompIso ι (baseChangeSectionSnd hY hU φ f xa ea)
       compat := hom₂_eq_of_algebraicSpaceStack hY _ _ }
-  let M : TwoCommSq.PreHom Q P :=
+  let M : CategoryTheory.Bicategory.TwoCommSq.PreHom Q P :=
     { hom := ι ≫ baseChangeSection hY hU φ f xb eb
       isoFst := (ρ_ ι).symm ≪≫ whiskerCompIso ι (baseChangeSectionFst hY hU φ f xb eb)
       isoSnd := ψ ≪≫ whiskerCompIso ι (baseChangeSectionSnd hY hU φ f xb eb)
       compat := hom₂_eq_of_algebraicSpaceStack hY _ _ }
   obtain ⟨θ, -, -⟩ :=
-    twoFibreProductPreHom_rel (isTwoFibreProduct_twoFibreProductSquare B S hS _ f) L M
+    CategoryTheory.Bicategory.twoFibreProductPreHom_rel (isTwoFibreProduct_twoFibreProductSquare B S hS _ f) L M
   exact ⟨θ⟩
 
 /-- **Restricted sections which are 2-isomorphic give restricted 1-morphisms which are
@@ -257,7 +259,7 @@ theorem exists_isAdmissibleBlowup_iso_of_iso (hf : IsSeparated B S hS f)
       (baseChangeSquare hY hUa (U.ι ≫ p) f).pt := baseChangeSection hY hUa (U.ι ≫ p) f xb eb
   obtain ⟨I, a, b, γ, ⟨hI⟩⟩ := exists_isTwoFibreProduct_algebraicSpaceStackFunctor_obj sa sb <|
     isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS _ _ _ sb.hom sa.hom _
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         sa.hom sb.hom)
       (isRepresentableByAlgebraicSpaces_baseChangeSection hY hUa (U.ι ≫ p) f xb eb)
       (isRepresentableByAlgebraicSpace_fibredCategory B S hS U.toFunctor hUa)
@@ -273,7 +275,7 @@ theorem exists_isAdmissibleBlowup_iso_of_iso (hf : IsSeparated B S hS f)
   -- the projection `I ⟶ U` is proper
   have hrp : Space.IsProper B S hS r := by
     have ha : IsProper B S hS a :=
-      isProper_baseChange B S hS sb sa (⟨_, a, b, γ⟩ : TwoCommSq sa sb) hI
+      isProper_baseChange B S hS sb sa (⟨_, a, b, γ⟩ : CategoryTheory.Bicategory.TwoCommSq sa sb) hI
         (isProper_baseChangeSection hY hUa (U.ι ≫ p) f hf xb eb)
     rw [← hra] at ha
     exact (isProper_algebraicSpaceStackMap_iff.{u, w} B S hS I.property hUa r).1 ha
@@ -281,8 +283,8 @@ theorem exists_isAdmissibleBlowup_iso_of_iso (hf : IsSeparated B S hS f)
   obtain ⟨θ⟩ := nonempty_iso_baseChangeSection_of_iso hY hUa (U.ι ≫ p) f hV.1
     (Subfunctor.homOfLe hVU) xa xb ea eb ψ
   let ιV := algebraicSpaceStackMap.{u, w} B S hS hV.1 hUa (Subfunctor.homOfLe hVU)
-  let C : TwoCommSq sa sb := ⟨algebraicSpaceStack.{u, w} B S hS V.toFunctor hV.1, ιV, ιV, θ⟩
-  let σ := (twoFibreProductPreHom hI C).hom
+  let C : CategoryTheory.Bicategory.TwoCommSq sa sb := ⟨algebraicSpaceStack.{u, w} B S hS V.toFunctor hV.1, ιV, ιV, θ⟩
+  let σ := (CategoryTheory.Bicategory.twoFibreProductPreHom hI C).hom
   let t : V.toFunctor ⟶ I.obj := representingMap B S hS _ _ V.toFunctor I.obj
     (StacksRepresentableCFG.EquivalenceOver.refl _)
     (StacksRepresentableCFG.EquivalenceOver.refl _) σ.hom
@@ -290,7 +292,7 @@ theorem exists_isAdmissibleBlowup_iso_of_iso (hf : IsSeparated B S hS f)
     algebraicSpaceStackMap_representingMap hV.1 I.property σ
   have htr : t ≫ r = Subfunctor.homOfLe hVU := eq_of_algebraicSpaceStackMap_eq hV.1 hUa <| by
     rw [← algebraicSpaceStackMap_comp B S hS hV.1 I.property hUa t r, htσ, hra]
-    exact eq_of_iso_algebraicSpaceStack hUa (twoFibreProductPreHom hI C).isoFst.symm
+    exact eq_of_iso_algebraicSpaceStack hUa (CategoryTheory.Bicategory.twoFibreProductPreHom hI C).isoFst.symm
   -- Stacks 0CPI
   obtain ⟨Y'', bl, hbl, s', hs', -⟩ :=
     Space.exists_isAdmissibleBlowup_extending_section_of_isProper (X := I)
@@ -313,3 +315,4 @@ end Extension
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

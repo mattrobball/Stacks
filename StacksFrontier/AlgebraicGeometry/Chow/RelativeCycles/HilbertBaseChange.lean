@@ -60,7 +60,7 @@ theorem isPullback_comap_fst_subschemeι (W : X.IdealSheafData) (g : S' ⟶ S) :
     IsPullback (Scheme.IdealSheafData.subschemeMap _ _ (pullback.fst f g)
         (W.le_map_comap (pullback.fst f g)))
       ((W.comap (pullback.fst f g)).subschemeι ≫ pullback.snd f g) (W.subschemeι ≫ f) g :=
-  (isPullback_comap_subschemeι W (pullback.fst f g)).paste_vert (IsPullback.of_hasPullback f g)
+  (AlgebraicGeometry.isPullback_comap_subschemeι W (pullback.fst f g)).paste_vert (IsPullback.of_hasPullback f g)
 
 /-- **The base change of a member of `Hilb(X/S, r)`** along `g : S' ⟶ S`: the inverse image of
 the closed subscheme in `X ×_S S'`. -/
@@ -74,7 +74,7 @@ def baseChange (Z : HilbertCycleDatum f r) (g : S' ⟶ S) :
     MorphismProperty.of_isPullback (isPullback_comap_fst_subschemeι Z.ideal g) Z.quasiCompact
   relativeDimensionLE := by
     have := Z.locallyFinitePresentation
-    exact RelativeDimensionLE.of_isPullback (isPullback_comap_fst_subschemeι Z.ideal g)
+    exact AlgebraicGeometry.RelativeDimensionLE.of_isPullback (isPullback_comap_fst_subschemeι Z.ideal g)
       Z.relativeDimensionLE
 
 /-- The ideal sheaf of the base change of `Z` along `g` is the inverse image of the ideal sheaf of
@@ -126,11 +126,11 @@ end HilbertCycleDatum
 of the open immersion of the source. -/
 theorem restrictedFiberMap_id_eq_fiberRestrict {X S U : Scheme.{u}} (f : X ⟶ S) (fU : U ⟶ S)
     (j : U ⟶ X) (h : j ≫ f = fU) (h' : j ≫ f = fU ≫ 𝟙 S) (t : S) :
-    restrictedFiberMap f fU j (𝟙 S) h' t = fiberRestrict f fU j h t := by
+    AlgebraicGeometry.restrictedFiberMap f fU j (𝟙 S) h' t = fiberRestrict f fU j h t := by
   refine pullback.hom_ext (?_ : _ ≫ f.fiberι t = _ ≫ f.fiberι t)
     (?_ : _ ≫ f.fiberToSpecResidueField t = _ ≫ f.fiberToSpecResidueField t)
-  · exact (restrictedFiberMap_fiberι f fU j (𝟙 S) h' t).trans (fiberRestrict_fiberι f fU j h t).symm
-  · refine (restrictedFiberMap_comp_fiberToSpecResidueField f fU j (𝟙 S) h' t).trans ?_
+  · exact (AlgebraicGeometry.restrictedFiberMap_fiberι f fU j (𝟙 S) h' t).trans (fiberRestrict_fiberι f fU j h t).symm
+  · refine (AlgebraicGeometry.restrictedFiberMap_comp_fiberToSpecResidueField f fU j (𝟙 S) h' t).trans ?_
     rw [fiberRestrict_fiberToSpecResidueField, Scheme.residueFieldMap_id]
     simp
 
@@ -140,7 +140,7 @@ the family `[Z ×_X U/U/S]_r` of the inverse image of `Z` in `U`. -/
 theorem familyAssociatedToClosedSubscheme_fiberCycleRestrict {X S U Z : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] (fU : U ⟶ S) [LocallyOfFiniteType fU] (j : U ⟶ X)
     [IsOpenImmersion j] (h : j ≫ f = fU) (i : Z ⟶ X) [IsClosedImmersion i] (r : ℕ) (s : S)
-    (hdim : topologicalKrullDim ↥(pullback i (f.fiberι s)) ≤ (r : WithBot ℕ∞)) :
+    (hdim : topologicalKrullDim ↥(Limits.pullback i (f.fiberι s)) ≤ (r : WithBot ℕ∞)) :
     fiberCycleRestrict f fU j h s r (familyAssociatedToClosedSubscheme f i r s) =
       familyAssociatedToClosedSubscheme fU (pullback.fst j i) r s := by
   have h' : j ≫ f = fU ≫ 𝟙 S := by rw [h, Category.comp_id]
@@ -161,7 +161,7 @@ theorem comap_subschemeι_comp_eq {fU : U ⟶ S} (W : X.IdealSheafData) (j : U �
     (h : j ≫ f = fU) :
     (W.comap j).subschemeι ≫ fU =
       Scheme.IdealSheafData.subschemeMap _ _ j (W.le_map_comap j) ≫ W.subschemeι ≫ f := by
-  rw [← h, ← Category.assoc, ← Category.assoc, (isPullback_comap_subschemeι W j).w]
+  rw [← h, ← Category.assoc, ← Category.assoc, (AlgebraicGeometry.isPullback_comap_subschemeι W j).w]
 
 /-- **The restriction of a member of `Hilb(X/S, r)`** along an isomorphism `j : U ⟶ X` of schemes
 over `S`: the inverse image of the closed subscheme in `U`. -/
@@ -171,29 +171,29 @@ def restrict (Z : HilbertCycleDatum f r) {fU : U ⟶ S} (j : U ⟶ X) [IsIso j] 
   flat := by
     have := Z.flat
     have : IsIso (Scheme.IdealSheafData.subschemeMap _ _ j (Z.ideal.le_map_comap j)) :=
-      (isPullback_comap_subschemeι Z.ideal j).isIso_fst_of_isIso
+      (AlgebraicGeometry.isPullback_comap_subschemeι Z.ideal j).isIso_fst_of_isIso
     rw [comap_subschemeι_comp_eq Z.ideal j h]
     infer_instance
   locallyFinitePresentation := by
     have := Z.locallyFinitePresentation
     have : IsIso (Scheme.IdealSheafData.subschemeMap _ _ j (Z.ideal.le_map_comap j)) :=
-      (isPullback_comap_subschemeι Z.ideal j).isIso_fst_of_isIso
+      (AlgebraicGeometry.isPullback_comap_subschemeι Z.ideal j).isIso_fst_of_isIso
     rw [comap_subschemeι_comp_eq Z.ideal j h]
     infer_instance
   quasiCompact := by
     have := Z.quasiCompact
     have : IsIso (Scheme.IdealSheafData.subschemeMap _ _ j (Z.ideal.le_map_comap j)) :=
-      (isPullback_comap_subschemeι Z.ideal j).isIso_fst_of_isIso
+      (AlgebraicGeometry.isPullback_comap_subschemeι Z.ideal j).isIso_fst_of_isIso
     rw [comap_subschemeι_comp_eq Z.ideal j h]
     infer_instance
   relativeDimensionLE := by
     have := Z.locallyFinitePresentation
     have : IsIso (Scheme.IdealSheafData.subschemeMap _ _ j (Z.ideal.le_map_comap j)) :=
-      (isPullback_comap_subschemeι Z.ideal j).isIso_fst_of_isIso
+      (AlgebraicGeometry.isPullback_comap_subschemeι Z.ideal j).isIso_fst_of_isIso
     have hsq : IsPullback (Scheme.IdealSheafData.subschemeMap _ _ j (Z.ideal.le_map_comap j))
         ((Z.ideal.comap j).subschemeι ≫ fU) (Z.ideal.subschemeι ≫ f) (𝟙 S) :=
       IsPullback.of_horiz_isIso ⟨by rw [Category.comp_id, comap_subschemeι_comp_eq Z.ideal j h]⟩
-    exact RelativeDimensionLE.of_isPullback hsq Z.relativeDimensionLE
+    exact AlgebraicGeometry.RelativeDimensionLE.of_isPullback hsq Z.relativeDimensionLE
 
 /-- The ideal sheaf of the restriction of `Z` along `j` is the inverse image of the ideal sheaf of
 `Z` under `j`. -/

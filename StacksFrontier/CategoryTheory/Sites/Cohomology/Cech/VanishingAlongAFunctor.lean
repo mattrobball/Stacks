@@ -75,7 +75,7 @@ universe a w v v₂ u u₂ x
 
 namespace Stacks.CechSite
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 section
 

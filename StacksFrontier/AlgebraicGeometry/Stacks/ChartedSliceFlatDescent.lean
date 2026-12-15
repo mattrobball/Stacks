@@ -67,20 +67,22 @@ two descent inputs carry their own attributes (**Stacks 06Q0** on
 * [Stacks Project, Tag 06Q9](https://stacks.math.columbia.edu/tag/06Q9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A flat morphism of schemes of the site induces a flat 1-morphism of represented algebraic
 stacks**, by `AlgebraicGeometry.Stack.isFlat_schemeFibredCategoryMap`. -/
 theorem isFlat_schemeStackMap {V U : BigFppfOver B S hS} (k : V ⟶ U)
-    (hk : Flat ((BigFppfOver.toScheme B S hS).map k)) :
+    (hk : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map k)) :
     AlgebraicStacks.IsFlat B S hS (schemeStackMap.{u, w} B S hS k) :=
   isFlat_schemeFibredCategoryMap.{u, w} B S hS k hk
 
@@ -88,15 +90,15 @@ theorem isFlat_schemeStackMap {V U : BigFppfOver B S hS} (k : V ⟶ U)
 represented algebraic stacks locally of finite presentation**, by
 `AlgebraicGeometry.Stack.isLocallyOfFinitePresentation_schemeFibredCategoryMap`. -/
 theorem isLocallyOfFinitePresentation_schemeStackMap {V U : BigFppfOver B S hS} (k : V ⟶ U)
-    (hk : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map k)) :
+    (hk : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map k)) :
     AlgebraicStacks.IsLocallyOfFinitePresentation B S hS (schemeStackMap.{u, w} B S hS k) :=
   isLocallyOfFinitePresentation_schemeFibredCategoryMap.{u, w} B S hS k hk
 
 variable {𝒴 : AlgebraicStacks.{u, w} B S hS} (U : BigFppfOver B S hS)
-  (p : schemeStack.{u, w} B S hS U ⟶ 𝒴) (P : Bicategory.TwoCommSq p p)
+  (p : schemeStack.{u, w} B S hS U ⟶ 𝒴) (P : CategoryTheory.Bicategory.TwoCommSq p p)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eF : StacksRepresentableCFG.EquivalenceOver P.pt.val.val.p
-    (presheafOfCategories (F ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (R : BigFppfOver B S hS) (c : yoneda.obj R ⟶ F)
 
 /-- Functoriality of the 2-Yoneda construction, with the associator of the bicategory of algebraic
@@ -136,13 +138,13 @@ theorem isFlat_and_isLocallyOfFinitePresentation_chartedSlice
     (hp : AlgebraicStacks.IsSmooth B S hS p)
     (Z T : BigFppfOver B S hS) (ι : Z ⟶ U) (j : T ⟶ R) (k : T ⟶ Z)
     (hcomm : k ≫ ι = j ≫ chartLeg B S hS U p P F eF R c P.fst)
-    (hkflat : Flat ((BigFppfOver.toScheme B S hS).map k))
-    (hklfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map k))
+    (hkflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map k))
+    (hklfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map k))
     (hksurj : ∀ x : (BigFppfOver.toScheme B S hS).obj Z,
       x ∈ Set.range ((BigFppfOver.toScheme B S hS).map k).base)
-    (hbflat : Flat ((BigFppfOver.toScheme B S hS).map
+    (hbflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map
       (j ≫ chartLeg B S hS U p P F eF R c P.snd)))
-    (hblfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map
+    (hblfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map
       (j ≫ chartLeg B S hS U p P F eF R c P.snd))) :
     AlgebraicStacks.IsFlat B S hS (schemeStackMap.{u, w} B S hS ι ≫ p) ∧
       AlgebraicStacks.IsLocallyOfFinitePresentation B S hS
@@ -170,13 +172,13 @@ theorem isFlat_and_isLocallyOfFinitePresentation_chartedSlice
   refine ⟨AlgebraicStacks.isFlat_of_isSurjective_of_isFlat_comp B S hS
       (schemeStackMap.{u, w} B S hS k) (schemeStackMap.{u, w} B S hS ι ≫ p)
       ((AlgebraicStacks.isFlat_iff_of_twoIso B S hS _ _
-        (Bicategory.InducedBicategory.isoHom hktotal.symm)).1 hbtotalflat)
+        (CategoryTheory.Bicategory.InducedBicategory.isoHom hktotal.symm)).1 hbtotalflat)
       (isSurjective_schemeStackMap.{u, w} B S hS k hksurj)
       (isFlat_schemeStackMap.{u, w} B S hS k hkflat),
     AlgebraicStacks.isLocallyOfFinitePresentation_of_comp_of_fppf B S hS
       (schemeStackMap.{u, w} B S hS k) (schemeStackMap.{u, w} B S hS ι ≫ p)
       ((AlgebraicStacks.isLocallyOfFinitePresentation_iff_of_twoIso B S hS _ _
-        (Bicategory.InducedBicategory.isoHom hktotal.symm)).1 hbtotallfp)
+        (CategoryTheory.Bicategory.InducedBicategory.isoHom hktotal.symm)).1 hbtotallfp)
       (isSurjective_schemeStackMap.{u, w} B S hS k hksurj)
       (isFlat_schemeStackMap.{u, w} B S hS k hkflat)
       (isLocallyOfFinitePresentation_schemeStackMap.{u, w} B S hS k hklfp)⟩
@@ -184,3 +186,4 @@ theorem isFlat_and_isLocallyOfFinitePresentation_chartedSlice
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

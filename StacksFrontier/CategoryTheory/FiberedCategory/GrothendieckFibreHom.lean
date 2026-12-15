@@ -74,6 +74,7 @@ summands and the total presheaf are presheaves of the same kind.
 * [Stacks Project, Tag 09WD](https://stacks.math.columbia.edu/tag/09WD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -81,6 +82,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe w u₁ v₁ u₂
 
 namespace CategoryTheory.Grothendieck
+open scoped _root_.CategoryTheory.Grothendieck
 
 variable {A : Type u₁} [Category.{v₁} A] (F : A ⥤ Cat.{max v₁ w, u₂})
 
@@ -180,3 +182,4 @@ public def ιHomCofanIsColimit : IsColimit (ιHomCofan F a b U) :=
 end CategoryTheory.Grothendieck
 
 end
+end Stacks

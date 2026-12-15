@@ -326,7 +326,7 @@ variable (X : Scheme.{u}) (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L] 
 /-- The tower `n ↦ I ^ n` of powers of the ideal `I` of the zero scheme `Z(s)` of a global section
 `s` of an invertible module. Its `n`-th subscheme is the `n`-th infinitesimal neighbourhood of
 `Z(s)`, the `Qₙ` of [Stacks, Tag 0EL1]. -/
-abbrev zeroSchemeTowerIdeal (n : ℕ) : X.IdealSheafData := zeroScheme X L s ^ n
+abbrev zeroSchemeTowerIdeal (n : ℕ) : X.IdealSheafData := AlgebraicGeometry.zeroScheme X L s ^ n
 
 /-- The powers of the ideal of a zero scheme decrease. -/
 theorem zeroSchemeTowerIdeal_succ_le (n : ℕ) :

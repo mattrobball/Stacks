@@ -124,10 +124,10 @@ namespace Stacks.Chow
 `X ×_Y Y_s` of `f : X ⟶ Y` along the inclusion of the fibre of `g : Y ⟶ S` over `s` is flat
 over `Y_s`: flatness over the base is preserved by base change (Stacks 01U8). -/
 theorem fiberModule_flatOver {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) (F : X.Modules)
-    [F.IsQuasicoherent] (hflat : IsFlatOver f.toLRSHom.toShHom F) (s : S) :
-    IsFlatOver (pullback.snd f (g.fiberι s)).toLRSHom.toShHom
+    [F.IsQuasicoherent] (hflat : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom F) (s : S) :
+    AlgebraicGeometry.IsFlatOver (pullback.snd f (g.fiberι s)).toLRSHom.toShHom
       ((Scheme.Modules.pullback (pullback.fst f (g.fiberι s))).obj F) :=
-  @modulePullback_isFlatOver X Y (g.fiber s) (pullback f (g.fiberι s)) f (g.fiberι s)
+  @AlgebraicGeometry.modulePullback_isFlatOver X Y (g.fiber s) (Limits.pullback f (g.fiberι s)) f (g.fiberι s)
     (pullback.fst f (g.fiberι s)) (pullback.snd f (g.fiberι s))
     (IsPullback.of_hasPullback f (g.fiberι s)) F ‹F.IsQuasicoherent› hflat
 
@@ -182,8 +182,8 @@ theorem topologicalKrullDim_le_of_schemeDeltaDimension_le (C : ChowSituation.{u}
     rw [I.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl
   have : IrreducibleSpace I.subscheme :=
-    Scheme.IdealSheafData.irreducibleSpace_subscheme X I (by rw [hIrange]; exact hW.1)
-  have : IsIntegral I.subscheme := isIntegral_of_irreducibleSpace_of_isReduced I.subscheme
+    AlgebraicGeometry.Scheme.IdealSheafData.irreducibleSpace_subscheme X I (by rw [hIrange]; exact hW.1)
+  have : AlgebraicGeometry.IsIntegral I.subscheme := isIntegral_of_irreducibleSpace_of_isReduced I.subscheme
   have hξ : IsGenericPoint (genericPoint I.subscheme) (Set.univ : Set I.subscheme) :=
     genericPoint_spec I.subscheme
   have hξW : IsGenericPoint (I.subschemeι (genericPoint I.subscheme)) W := by
@@ -215,7 +215,7 @@ homeomorphic to the reduced closed subscheme it carries. This is the converse of
 performed by `Stacks.Chow.fiberModule_schemeDeltaDimension_le`. -/
 theorem topologicalKrullDim_supp_le_of_field_schemeDeltaDimension_le (k : Type u) [Field k]
     {X : Scheme.{u}} (q : X ⟶ Spec (.of k)) [LocallyOfFiniteType q] (F : X.Modules)
-    [F.IsCoherent] (n : ℕ)
+    [(Root.SheafOfModules.IsCoherent F)] (n : ℕ)
     (hDim : schemeDeltaDimension (fieldChowSituation k)
       ((reducedSupport F).subschemeι ≫ q) ≤ (n : EInt)) :
     topologicalKrullDim (SheafOfModules.supp F) ≤ (n : WithBot ℕ∞) := by
@@ -257,7 +257,7 @@ dimension are both unchanged, an isomorphism of schemes being an open immersion 
 theorem cycleAssociatedToCoherentSheaf_eq_of_source_iso (C : ChowSituation.{u})
     {A B : Scheme.{u}} (sA : A ⟶ C.S) [LocallyOfFiniteType sA] (sB : B ⟶ C.S)
     [LocallyOfFiniteType sB] (e : A ≅ B) (hbase : e.hom ≫ sB = sA) (M : A.Modules)
-    [M.IsCoherent] (F : B.Modules) [F.IsCoherent] (k : ℤ)
+    [(Root.SheafOfModules.IsCoherent M)] (F : B.Modules) [(Root.SheafOfModules.IsCoherent F)] (k : ℤ)
     (hMk : schemeDeltaDimension C ((reducedSupport M).subschemeι ≫ sA) ≤ (k : EInt))
     (hFk : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ sB) ≤ (k : EInt))
     (h : M ≅ (Scheme.Modules.pullback e.hom).obj F) (x : A) :
@@ -283,19 +283,19 @@ defining the base change commutes. -/
 def fibreTensorPullbackIso {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) (s : S) (F : X.Modules)
     (G : Y.Modules) :
     (Scheme.Modules.pullback (compFiberIso f g s).hom).obj
-        ((Scheme.Modules.pullback ((f ≫ g).fiberι s)).obj (tensorPullback f F G)) ≅
-      tensorPullback (pullback.snd f (g.fiberι s))
+        ((Scheme.Modules.pullback ((f ≫ g).fiberι s)).obj (AlgebraicGeometry.tensorPullback f F G)) ≅
+      AlgebraicGeometry.tensorPullback (pullback.snd f (g.fiberι s))
         ((Scheme.Modules.pullback (pullback.fst f (g.fiberι s))).obj F)
         ((Scheme.Modules.pullback (g.fiberι s)).obj G) := by
   have he : (compFiberIso f g s).hom ≫ (f ≫ g).fiberι s = pullback.fst f (g.fiberι s) :=
     pullbackRightPullbackFstIso_hom_fst g (S.fromSpecResidueField s) f
   have hpull :
-      (Scheme.Modules.pullback (pullback.fst f (g.fiberι s))).obj (tensorPullback f F G) ≅
+      (Scheme.Modules.pullback (pullback.fst f (g.fiberι s))).obj (AlgebraicGeometry.tensorPullback f F G) ≅
         (Scheme.Modules.pullback (compFiberIso f g s).hom).obj
-          ((Scheme.Modules.pullback ((f ≫ g).fiberι s)).obj (tensorPullback f F G)) :=
-    ((Scheme.Modules.pullbackCongr he).app (tensorPullback f F G)).symm ≪≫
+          ((Scheme.Modules.pullback ((f ≫ g).fiberι s)).obj (AlgebraicGeometry.tensorPullback f F G)) :=
+    ((Scheme.Modules.pullbackCongr he).app (AlgebraicGeometry.tensorPullback f F G)).symm ≪≫
       ((Scheme.Modules.pullbackComp (compFiberIso f g s).hom
-        ((f ≫ g).fiberι s)).app (tensorPullback f F G)).symm
+        ((f ≫ g).fiberι s)).app (AlgebraicGeometry.tensorPullback f F G)).symm
   have hG : (Scheme.Modules.pullback (pullback.fst f (g.fiberι s))).obj
         ((Scheme.Modules.pullback f).obj G) ≅
       (Scheme.Modules.pullback (pullback.snd f (g.fiberι s))).obj
@@ -309,10 +309,10 @@ def fibreTensorPullbackIso {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) (s :
       ((Scheme.Modules.pullback f).obj G)
   have mappedComparison := ((Functor.uncurry.obj
     (Stacks.SheafOfModules.Tensor.sheafTensor
-      ⟨(pullback f (g.fiberι s)).toRingedSpace.presheaf,
-        (pullback f (g.fiberι s)).toRingedSpace.IsSheaf⟩) :
-      (pullback f (g.fiberι s)).Modules × (pullback f (g.fiberι s)).Modules ⥤
-        (pullback f (g.fiberι s)).Modules).mapIso
+      ⟨(Limits.pullback f (g.fiberι s)).toRingedSpace.presheaf,
+        (Limits.pullback f (g.fiberι s)).toRingedSpace.IsSheaf⟩) :
+      (Limits.pullback f (g.fiberι s)).Modules × (Limits.pullback f (g.fiberι s)).Modules ⥤
+        (Limits.pullback f (g.fiberι s)).Modules).mapIso
           (Iso.prod (Iso.refl ((Scheme.Modules.pullback (pullback.fst f (g.fiberι s))).obj F)) hG))
   exact hpull.symm ≪≫ tensorComparison ≪≫ mappedComparison
 
@@ -342,7 +342,7 @@ private theorem isFiniteType_tensorSheaf (X : Scheme.{u}) (F G : X.Modules)
 type, since `f^* G` is of finite type by Stacks 01B6 and the tensor product of two modules of
 finite type is of finite type by Stacks 03L6. -/
 instance tensorPullback_isFiniteType {X Y : Scheme.{u}} (f : X ⟶ Y) (F : X.Modules)
-    [F.IsFiniteType] (G : Y.Modules) [G.IsFiniteType] : (tensorPullback f F G).IsFiniteType :=
+    [F.IsFiniteType] (G : Y.Modules) [G.IsFiniteType] : (AlgebraicGeometry.tensorPullback f F G).IsFiniteType :=
   have : ((Scheme.Modules.pullback f).obj G).IsFiniteType :=
     AlgebraicGeometry.SheafOfModules.pullback_isFiniteType f.toLRSHom.toShHom G
   isFiniteType_tensorSheaf X F ((Scheme.Modules.pullback f).obj G)
@@ -352,7 +352,7 @@ quasi-coherent, since `f^* G` is quasi-coherent by Stacks 01BG and the tensor pr
 quasi-coherent modules is quasi-coherent by Stacks 01CE. -/
 instance tensorPullback_isQuasicoherent {X Y : Scheme.{u}} (f : X ⟶ Y) (F : X.Modules)
     [F.IsQuasicoherent] (G : Y.Modules) [G.IsQuasicoherent] :
-    (tensorPullback f F G).IsQuasicoherent :=
+    (AlgebraicGeometry.tensorPullback f F G).IsQuasicoherent :=
   @AlgebraicGeometry.tensorSheaf_isQuasicoherent X.toRingedSpace F
     ((Scheme.Modules.pullback f).obj G) ‹F.IsQuasicoherent›
     (@AlgebraicGeometry.SheafOfModules.modulePullback_isQuasicoherent _ _
@@ -364,7 +364,7 @@ instance tensorPullback_isQuasicoherent {X Y : Scheme.{u}} (f : X ⟶ Y) (F : X.
 type. -/
 private instance pullback_fiberι_isLocallyNoetherian {X Y S : Scheme.{u}} (f : X ⟶ Y)
     [LocallyOfFiniteType f] (g : Y ⟶ S) [LocallyOfFiniteType g] (s : S) :
-    IsLocallyNoetherian (pullback f (g.fiberι s)) :=
+    IsLocallyNoetherian (Limits.pullback f (g.fiberι s)) :=
   LocallyOfFiniteType.isLocallyNoetherian
     (pullback.snd f (g.fiberι s) ≫ g.fiberToSpecResidueField s)
 
@@ -372,7 +372,7 @@ private instance pullback_fiberι_isLocallyNoetherian {X Y S : Scheme.{u}} (f : 
 private instance pullback_fst_fiberι_isCoherent {X Y S : Scheme.{u}} (f : X ⟶ Y)
     [LocallyOfFiniteType f] (g : Y ⟶ S) [LocallyOfFiniteType g] (s : S) (F : X.Modules)
     [F.IsFiniteType] [F.IsQuasicoherent] :
-    ((Scheme.Modules.pullback (pullback.fst f (g.fiberι s))).obj F).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (pullback.fst f (g.fiberι s))).obj F)) :=
   Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isQuasicoherent_of_isFiniteType _
 
 /-- The dimension bound of the proof of Stacks 0H6L: on the fibre of `X/S` over `s` the support
@@ -392,22 +392,22 @@ theorem fibreDim_tensorPullback_le {X Y S : Scheme.{u}} (f : X ⟶ Y) [LocallyOf
       (SheafOfModules.supp ((Scheme.Modules.pullback (g.fiberι t)).obj G)) ≤ (e : WithBot ℕ∞))
     (s : S) :
     topologicalKrullDim (SheafOfModules.supp
-        ((Scheme.Modules.pullback ((f ≫ g).fiberι s)).obj (tensorPullback f F G))) ≤
+        ((Scheme.Modules.pullback ((f ≫ g).fiberι s)).obj (AlgebraicGeometry.tensorPullback f F G))) ≤
       ((r + e : ℕ) : WithBot ℕ∞) := by
   have hδ := schemeDeltaDimension_tensorPullback_le (fieldChowSituation (S.residueField s))
     (g.fiberToSpecResidueField s) (pullback.snd f (g.fiberι s)) r (e : ℤ)
     ((Scheme.Modules.pullback (pullback.fst f (g.fiberι s))).obj F)
     (supportDimension_le_of_baseChange f (g.fiberι s)
-      (fun t => isIso_residueFieldMap_of_isPreimmersion (g.fiberι s) t) F r hF)
+      (fun t => AlgebraicGeometry.isIso_residueFieldMap_of_isPreimmersion (g.fiberι s) t) F r hF)
     ((Scheme.Modules.pullback (g.fiberι s)).obj G)
     (fiberModule_schemeDeltaDimension_le g G e hG s)
   have hHdim := topologicalKrullDim_supp_le_of_field_schemeDeltaDimension_le
     (S.residueField s) (pullback.snd f (g.fiberι s) ≫ g.fiberToSpecResidueField s)
-    (tensorPullback (pullback.snd f (g.fiberι s))
+    (AlgebraicGeometry.tensorPullback (pullback.snd f (g.fiberι s))
       ((Scheme.Modules.pullback (pullback.fst f (g.fiberι s))).obj F)
       ((Scheme.Modules.pullback (g.fiberι s)).obj G)) (r + e) (by exact_mod_cast hδ)
   rw [← topologicalKrullDim_supp_eq_of_isoPullback (compFiberIso f g s)
-    ((Scheme.Modules.pullback ((f ≫ g).fiberι s)).obj (tensorPullback f F G)) _
+    ((Scheme.Modules.pullback ((f ≫ g).fiberι s)).obj (AlgebraicGeometry.tensorPullback f F G)) _
     (fibreTensorPullbackIso f g s F G).symm]
   exact hHdim
 
@@ -425,13 +425,13 @@ theorem compFamily_familyAssociatedToModule {X Y S : Scheme.{u}} (f : X ⟶ Y)
     [F.IsFiniteType] [F.IsQuasicoherent]
     (hF : ∀ y : Y, topologicalKrullDim
       (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι y)).obj F)) ≤ (r : WithBot ℕ∞))
-    (hflat : IsFlatOver f.toLRSHom.toShHom F) (G : Y.Modules) [G.IsFiniteType]
+    (hflat : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom F) (G : Y.Modules) [G.IsFiniteType]
     [G.IsQuasicoherent]
     (hG : ∀ t : S, topologicalKrullDim
       (SheafOfModules.supp ((Scheme.Modules.pullback (g.fiberι t)).obj G)) ≤ (e : WithBot ℕ∞)) :
     compFamily f g r e (familyAssociatedToModule f F r hF)
         (familyAssociatedToModule g G e hG) =
-      familyAssociatedToModule (f ≫ g) (tensorPullback f F G) (r + e)
+      familyAssociatedToModule (f ≫ g) (AlgebraicGeometry.tensorPullback f F G) (r + e)
         (fibreDim_tensorPullback_le f g r e F hF G hG) := by
   classical
   funext s
@@ -448,17 +448,17 @@ theorem compFamily_familyAssociatedToModule {X Y S : Scheme.{u}} (f : X ⟶ Y)
     (fieldChowSituation (S.residueField s))
     (pullback.snd f (g.fiberι s) ≫ g.fiberToSpecResidueField s)
     ((f ≫ g).fiberToSpecResidueField s) (compFiberIso f g s) hbase
-    (tensorPullback (pullback.snd f (g.fiberι s))
+    (AlgebraicGeometry.tensorPullback (pullback.snd f (g.fiberι s))
       ((Scheme.Modules.pullback (pullback.fst f (g.fiberι s))).obj F)
       ((Scheme.Modules.pullback (g.fiberι s)).obj G))
-    ((Scheme.Modules.pullback ((f ≫ g).fiberι s)).obj (tensorPullback f F G))
+    ((Scheme.Modules.pullback ((f ≫ g).fiberι s)).obj (AlgebraicGeometry.tensorPullback f F G))
     ((r : ℤ) + (e : ℤ))
     (schemeDeltaDimension_tensorPullback_le (fieldChowSituation (S.residueField s))
       (g.fiberToSpecResidueField s) (pullback.snd f (g.fiberι s)) r (e : ℤ) _
       (supportDimension_le_of_baseChange f (g.fiberι s)
-        (fun t => isIso_residueFieldMap_of_isPreimmersion (g.fiberι s) t) F r hF) _
+        (fun t => AlgebraicGeometry.isIso_residueFieldMap_of_isPreimmersion (g.fiberι s) t) F r hF) _
       (fiberModule_schemeDeltaDimension_le g G e hG s))
-    (fiberModule_schemeDeltaDimension_le (f ≫ g) (tensorPullback f F G) (r + e)
+    (fiberModule_schemeDeltaDimension_le (f ≫ g) (AlgebraicGeometry.tensorPullback f F G) (r + e)
       (fibreDim_tensorPullback_le f g r e F hF G hG) s)
     (fibreTensorPullbackIso f g s F G).symm ((compFiberIso f g s).inv x)
   rw [hhom] at hsource
@@ -467,22 +467,22 @@ theorem compFamily_familyAssociatedToModule {X Y S : Scheme.{u}} (f : X ⟶ Y)
       = (cap (fieldChowSituation (S.residueField s)) (g.fiberToSpecResidueField s)
             (pullback.snd f (g.fiberι s))
             (baseChangeFamilyOfResidueIso f (g.fiberι s)
-              (fun t => isIso_residueFieldMap_of_isPreimmersion (g.fiberι s) t) r
+              (fun t => AlgebraicGeometry.isIso_residueFieldMap_of_isPreimmersion (g.fiberι s) t) r
               (familyAssociatedToModule f F r hF))
             (familyAssociatedToModule g G e hG s)).val ((compFiberIso f g s).inv x) := rfl
     _ = (cycleAssociatedToCoherentSheaf (fieldChowSituation (S.residueField s))
             (pullback.snd f (g.fiberι s) ≫ g.fiberToSpecResidueField s)
-            (tensorPullback (pullback.snd f (g.fiberι s))
+            (AlgebraicGeometry.tensorPullback (pullback.snd f (g.fiberι s))
               ((Scheme.Modules.pullback (pullback.fst f (g.fiberι s))).obj F)
               ((Scheme.Modules.pullback (g.fiberι s)).obj G)) ((r : ℤ) + (e : ℤ))
             (schemeDeltaDimension_tensorPullback_le (fieldChowSituation (S.residueField s))
               (g.fiberToSpecResidueField s) (pullback.snd f (g.fiberι s)) r (e : ℤ) _
               (supportDimension_le_of_baseChange f (g.fiberι s)
-                (fun t => isIso_residueFieldMap_of_isPreimmersion (g.fiberι s) t) F r hF) _
+                (fun t => AlgebraicGeometry.isIso_residueFieldMap_of_isPreimmersion (g.fiberι s) t) F r hF) _
               (fiberModule_schemeDeltaDimension_le g G e hG s))).val
           ((compFiberIso f g s).inv x) := by
           rw [familyAssociatedToModule_baseChange f (g.fiberι s)
-              (fun t => isIso_residueFieldMap_of_isPreimmersion (g.fiberι s) t) F r hF,
+              (fun t => AlgebraicGeometry.isIso_residueFieldMap_of_isPreimmersion (g.fiberι s) t) F r hF,
             familyAssociatedToModule_apply g G e hG s]
           exact congrArg
             (fun z : CycleGroup (fieldChowSituation (S.residueField s))
@@ -492,11 +492,11 @@ theorem compFamily_familyAssociatedToModule {X Y S : Scheme.{u}} (f : X ⟶ Y)
               (g.fiberToSpecResidueField s) (pullback.snd f (g.fiberι s)) r (e : ℤ)
               ((Scheme.Modules.pullback (pullback.fst f (g.fiberι s))).obj F)
               (supportDimension_le_of_baseChange f (g.fiberι s)
-                (fun t => isIso_residueFieldMap_of_isPreimmersion (g.fiberι s) t) F r hF)
+                (fun t => AlgebraicGeometry.isIso_residueFieldMap_of_isPreimmersion (g.fiberι s) t) F r hF)
               (fiberModule_flatOver f g F hflat s)
               ((Scheme.Modules.pullback (g.fiberι s)).obj G)
               (fiberModule_schemeDeltaDimension_le g G e hG s))
-    _ = (familyAssociatedToModule (f ≫ g) (tensorPullback f F G) (r + e)
+    _ = (familyAssociatedToModule (f ≫ g) (AlgebraicGeometry.tensorPullback f F G) (r + e)
           (fibreDim_tensorPullback_le f g r e F hF G hG) s).val x := hsource
 
 end Stacks.Chow

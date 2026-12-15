@@ -65,18 +65,20 @@ carries, which nothing here uses.
 * [Stacks Project, Tag 04YM](https://stacks.math.columbia.edu/tag/04YM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (Q : MorphismProperty Scheme.{u})
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
 
 /-- Representability by morphisms with `Q` of the underlying morphism of presheaves, as a
 property of morphisms of algebraic spaces over `S`. -/
@@ -105,14 +107,14 @@ theorem presheaf_ι_of_forall_preimage [Q.RespectsIso] {F : (BigFppfOver B S hS)
     (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf Z.ι := by
   refine MorphismProperty.relative.of_exists fun a g => ?_
   obtain ⟨b, snd, fst, hpb⟩ := (h g).rep (𝟙 (yoneda.obj a))
-  have hsq := hpb.paste_horiz (Subfunctor.isPullback_preimage g Z)
+  have hsq := hpb.paste_horiz (CategoryTheory.Subfunctor.isPullback_preimage g Z)
   rw [Category.id_comp] at hsq
   exact ⟨b, _, snd, hsq, (h g).property _ _ _ hpb⟩
 
 /-- An immersion of schemes is a monomorphism locally of finite type. -/
 theorem isImmersion_le_monomorphisms_inf_locallyOfFiniteType :
-    (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}) ≤
-      MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType := by
+    (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤
+      MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType := by
   intro X Y f hf
   have _ : AlgebraicGeometry.IsImmersion f := hf
   exact ⟨inferInstanceAs (Mono f), inferInstance⟩
@@ -124,7 +126,7 @@ of `S`.** They are monomorphisms locally of finite type, which descend effective
 an immersion is Zariski local on the target and descends along fppf coverings (Stacks 02YM). -/
 theorem isEffectiveDescentAlongCoveringSieve_isImmersion :
     IsEffectiveDescentAlongCoveringSieve B S hS
-      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   have _ := Stacks.Descent.isImmersion_descendsAlong_fppf.{u}
   isEffectiveDescentAlongCoveringSieve_of_le
     (isEffectiveDescentAlongCoveringSieve_monomorphisms_inf_lft B S hS)
@@ -138,9 +140,9 @@ hence fppf, coverings. -/
 @[sga "3 IV 6.4.1" "special case", sga "4 IV 8.5.5" "partial"]
 theorem isEffectiveDescentAlongCoveringSieve_isOpenImmersion :
     IsEffectiveDescentAlongCoveringSieve B S hS
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   have _ := descendsAlong_fppf_of_descendsAlong_fpqc
-    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
   isEffectiveDescentAlongCoveringSieve_of_le
     (isEffectiveDescentAlongCoveringSieve_monomorphisms_inf_lft B S hS)
     (fun X Y f hf => by
@@ -153,9 +155,9 @@ namespace Stack
 
 section FiberedInGroupoids
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (Q : MorphismProperty Scheme.{u})
-  {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
+  {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
 
 /-- A 1-morphism of categories fibred in groupoids over the big fppf site of `S` *has the base
 change property `Q`* when every algebraic space representing its base change along a
@@ -170,17 +172,17 @@ abbrev HasBaseChangeProperty (f : 𝒳 ⟶ 𝒴) : Prop :=
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor f))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
         (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)).hom
 
 end FiberedInGroupoids
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (Q : MorphismProperty Scheme.{u})
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
 
 /-- A property of the objects of an algebraic stack `𝒳` over `S` cuts out a *`Q`-substack* when
 it is closed under isomorphism, its full subcategory is an algebraic stack, and the inclusion of
@@ -210,10 +212,10 @@ private theorem presheaf_relocalizeToYoneda_iff_map {W : BigFppfOver B S hS}
     {X : (BigFppfOver B W.left.obj W.left.property)ᵒᵖ ⥤ Type u}
     (k : X ⟶ yoneda.obj (Over.mk (𝟙 W.left))) :
     (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
-        ((OverShriek.relocalizePresheafFunctor W.hom).map k) ↔
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor W.hom).map k) ↔
       (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
-        (OverShriek.relocalizeToYoneda W.hom X) := by
-  let g := OverShriek.relocalizeToYoneda W.hom
+        (CategoryTheory.OverShriek.relocalizeToYoneda W.hom X) := by
+  let g := CategoryTheory.OverShriek.relocalizeToYoneda W.hom
     (yoneda.obj (Over.mk (𝟙 W.left)) : (BigFppfOver B W.left.obj W.left.property)ᵒᵖ ⥤ Type u)
   have _ : IsIso g := isIso_relocalizeToYoneda_yonedaId B W.left.obj S W.left.property hS W.hom
   rw [← relocalizeToYoneda_naturality B W.left.obj S W.left.property hS W.hom k]
@@ -246,9 +248,9 @@ theorem isSubspaceWith_fullSubcategoryBaseChangeSubfunctor
     (fun φ hb => hP.prop_of_hom φ hb) z hz
   have hZalg : IsAlgebraicSpace B W.left.obj W.left.property Z.toFunctor :=
     isAlgebraicSpace_of_iso B W.left.obj W.left.property
-      (PresheafOfCategories.isoOfEquivalenceOver e e') hF
+      (CategoryTheory.PresheafOfCategories.isoOfEquivalenceOver e e') hF
   have h2 : (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
-      (OverShriek.relocalizeToYoneda W.hom Z.toFunctor) :=
+      (CategoryTheory.OverShriek.relocalizeToYoneda W.hom Z.toFunctor) :=
     (prop_algebraicSpaceMap_iff B S hS (Space.propertyWith B S hS Q) W _ hZalg).mp
       (hbc W z hz Z.toFunctor hZalg ⟨e⟩)
   exact ⟨hZalg, presheaf_relocalizeMap_of B W.left.obj S W.left.property hS W.hom Q Z.ι
@@ -279,8 +281,8 @@ theorem isSubstackWith_of_forall_isSubspaceWith (𝒳 : AlgebraicStacks.{u, w} B
   have hrep : IsRepresentableByAlgebraicSpaces B S hS (fullSubcategoryBasedInclusion 𝒳 P) :=
     isRepresentableByAlgebraicSpaces_fullSubcategoryBasedInclusion 𝒳 hinh
       (fun W z hz => (hsub W z hz).1)
-  let 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-    CatFiberedInGroupoids.mk (fullSubcategoryBased 𝒳 P) hfib
+  let 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids.mk (fullSubcategoryBased 𝒳 P) hfib
   let j : 𝒵 ⟶ 𝒳.val := Bicategory.InducedBicategory.mkHom (fullSubcategoryBasedInclusion 𝒳 P)
   have halg : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 P) :=
     isAlgebraicStack_source_of_isRepresentableByAlgebraicSpaces B S hS j hrep 𝒳.property
@@ -290,12 +292,12 @@ theorem isSubstackWith_of_forall_isSubspaceWith (𝒳 : AlgebraicStacks.{u, w} B
   obtain ⟨eZ⟩ := nonempty_equivalenceOver_fullSubcategoryBaseChange 𝒳 hinh z hz
   refine (prop_algebraicSpaceMap_iff B S hS (Space.propertyWith B S hS Q) W F hF).mpr ?_
   change (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
-    (OverShriek.relocalizeToYoneda W.hom F)
+    (CategoryTheory.OverShriek.relocalizeToYoneda W.hom F)
   have hΛ : (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
-      ((OverShriek.relocalizePresheafFunctor W.hom).map Z.ι) :=
-    OverShriek.presheaf_map_relocalize _ (fun _ hk => hk) (hsub W z hz).2
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor W.hom).map Z.ι) :=
+    CategoryTheory.OverShriek.presheaf_map_relocalize _ (fun _ hk => hk) (hsub W z hz).2
   rw [← relocalizeToYoneda_naturality B W.left.obj S W.left.property hS W.hom
-    (PresheafOfCategories.isoOfEquivalenceOver eZ e).inv]
+    (CategoryTheory.PresheafOfCategories.isoOfEquivalenceOver eZ e).inv]
   exact (MorphismProperty.cancel_left_of_respectsIso _ _ _).mpr
     ((presheaf_relocalizeToYoneda_iff_map Z.ι).mp hΛ)
 
@@ -304,3 +306,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

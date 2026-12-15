@@ -45,8 +45,9 @@ and `π` is a composite of projections from Grassmannian bundles.
 
 @[expose] public noncomputable section
 
-open CategoryTheory hiding ConnectedComponents
-open CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.VectorBundleKZero Stacks.Chow
+open _root_.CategoryTheory hiding ConnectedComponents
+open _root_.Stacks.CategoryTheory
+open CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.VectorBundleKZero Stacks.Chow
 open scoped TensorProduct
 
 universe u w
@@ -120,9 +121,9 @@ variable {𝔚}
 variable (hG : ∀ (X : (SmoothProjectiveScheme k).FullSubcategory) (l n : ℕ), 0 < l → l < n →
       ∀ (d d' : ℕ)
       (hX : IsNonemptyEquidimensional X d)
-      (hP : IsNonemptyEquidimensional (prod X (SmoothProjectiveScheme.grassmannian k l n)) d')
+      (hP : IsNonemptyEquidimensional (WeilCohomology.SmoothProjectiveScheme.prod X (SmoothProjectiveScheme.grassmannian k l n)) d')
       (p q : ℤ) (hq : q = p + d - d')
-      (α : codimensionChowGroup k (prod X (SmoothProjectiveScheme.grassmannian k l n)).obj.hom p),
+      (α : codimensionChowGroup k (WeilCohomology.SmoothProjectiveScheme.prod X (SmoothProjectiveScheme.grassmannian k l n)).obj.hom p),
       𝔚.toWeilData.cycleClass X q (equidimensionalPushforward (fst X _) d' d p q hq α) =
         𝔚.toWeilData.pushforward 𝔚.perfectPairing (fst X _) hP hX (2 * p) p (2 * q) q (by omega)
           (by omega) (𝔚.toWeilData.cycleClass _ p α))
@@ -180,10 +181,10 @@ theorem pushforwardCompatible_of_isClosedImmersion
     𝔚.toWeilData.PushforwardCompatible 𝔚.perfectPairing f := by
   intro d e hX hY p q hq α
   have := isNoetherian_of_compactSpace (C := fieldChowSituation k) X.obj.hom
-  set chX := rationalChernCharacterAlgEquiv (isRegular_of_smooth_over_field X.obj.hom)
+  set chX := rationalChernCharacterAlgEquiv (AlgebraicGeometry.isRegular_of_smooth_over_field X.obj.hom)
     (exists_bounds_relativeDimension_fieldChowSituation k X.obj.hom)
   obtain ⟨⟨x₀, c⟩, hc⟩ := IsLocalizedModule.surj (nonZeroDivisors ℤ)
-    (TensorProduct.mk ℤ ℚ (VectorBundleKZero X.obj.left) 1)
+    (TensorProduct.mk ℤ ℚ (AlgebraicGeometry.VectorBundleKZero X.obj.left) 1)
     (chX.symm (smoothChowEquiv X.obj.hom (codimensionToRationalChow k X.obj.hom p α)))
   have hc' : (c : ℤ) • chX.symm (smoothChowEquiv X.obj.hom
       (codimensionToRationalChow k X.obj.hom p α)) = (1 : ℚ) ⊗ₜ[ℤ] x₀ := hc
@@ -192,11 +193,11 @@ theorem pushforwardCompatible_of_isClosedImmersion
   have := isNoetherian_of_compactSpace (C := fieldChowSituation k) T.W.obj.hom
   obtain ⟨dW, hW, hπ⟩ := pushforwardCompatible_of_isGrassmannianTower hG hi T.isTower hY
     ⟨T.j.hom.left.base hX.nonempty.some⟩
-  set chW := rationalChernCharacterAlgEquiv (isRegular_of_smooth_over_field T.W.obj.hom)
+  set chW := rationalChernCharacterAlgEquiv (AlgebraicGeometry.isRegular_of_smooth_over_field T.W.obj.hom)
     (exists_bounds_relativeDimension_fieldChowSituation k T.W.obj.hom)
   have hw : codimensionToRationalChow k X.obj.hom p ((c : ℤ) • α) =
       lciGysinRational (fieldChowSituation k) X.obj.hom T.W.obj.hom (Over.w T.j.hom)
-        (isLocalCompleteIntersectionMorphism_of_smooth_of_smooth T.j.hom.left T.W.obj.hom
+        (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_smooth_of_smooth T.j.hom.left T.W.obj.hom
           X.obj.hom (Over.w T.j.hom))
         (GysinMapExists.of_smooth_source T.j.hom.left T.W.obj.hom X.obj.hom (Over.w T.j.hom))
         ((smoothChowEquiv T.W.obj.hom).symm (chW ((1 : ℚ) ⊗ₜ[ℤ] y₀))) := by
@@ -238,7 +239,7 @@ theorem pushforwardCompatible_of_connectedSpace
       f.hom.left := pullback.lift_fst _ _ _
   have hlsnd : hlft ≫ pullback.snd Y.obj.hom (SmoothProjectiveScheme.grassmannian k l n).obj.hom =
       ψ.hom.left := pullback.lift_snd _ _ _
-  let j : X ⟶ prod Y (SmoothProjectiveScheme.grassmannian k l n) :=
+  let j : X ⟶ WeilCohomology.SmoothProjectiveScheme.prod Y (SmoothProjectiveScheme.grassmannian k l n) :=
     ObjectProperty.homMk (Over.homMk hlft (by
       change hlft ≫ pullback.fst Y.obj.hom (SmoothProjectiveScheme.grassmannian k l n).obj.hom ≫
         Y.obj.hom = X.obj.hom

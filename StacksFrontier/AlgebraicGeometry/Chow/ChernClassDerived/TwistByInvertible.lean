@@ -111,7 +111,7 @@ def twistFunctor (L : X.Modules) : X.Modules ⥤ X.Modules :=
 
 /-- Tensoring on the right with a fixed module is additive. -/
 instance (L : X.Modules) : (twistFunctor L).Additive :=
-  RingedSpace.sheafTensor_flip_additive X.toRingedSpace L
+  AlgebraicGeometry.RingedSpace.sheafTensor_flip_additive X.toRingedSpace L
 
 /-- **The termwise twist of a complex**: the complex `n ↦ P^n ⊗_{𝒪_X} ℒ`, with the
 differentials `d ⊗ 1`. -/
@@ -259,9 +259,9 @@ theorem isFiniteLocallyFreeOfRank_restrict_tensor (U : X.Opens) (M L : X.Modules
 theorem isFiniteLocallyFreeOfRank_restrictModules_tensor (U : X.Opens) (M L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     {r : ℕ} (h : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((RingedSpace.restrictModules X.toRingedSpace U).obj M) r) :
+      ((AlgebraicGeometry.RingedSpace.restrictModules X.toRingedSpace U).obj M) r) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((RingedSpace.restrictModules X.toRingedSpace U).obj
+      ((AlgebraicGeometry.RingedSpace.restrictModules X.toRingedSpace U).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).obj M).obj L)) r :=
   AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
     ((Stacks.AlgebraicGeometry.PerfectCohomology.restrictModulesIsoRestrict X U).app _).symm
@@ -419,7 +419,7 @@ theorem isPerfect_derivedTwist {E : DerivedCategory X.Modules}
     (hE : Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E) (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] :
     Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) (derivedTwist E L) :=
-  RingedSpace.isPerfect_canonicalDerivedTensorProduct X.toRingedSpace E _ hE
+  AlgebraicGeometry.RingedSpace.isPerfect_canonicalDerivedTensorProduct X.toRingedSpace E _ hE
     (isPerfect_singleZero L)
 
 end Perfect

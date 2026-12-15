@@ -61,7 +61,7 @@ attribute [-instance] AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
 `Ext^i(Λ, M) = 0` for `i ≥ 1` (Tag 095U in dimension zero). -/
 theorem subsingleton_ext_unitSheaf_spec_of_isSepClosed {k : Type u} [Field k] [IsSepClosed k]
     (N : ℕ) [NeZero N] (M : EtaleModules.{u, 0} (ZMod N) (Spec (.of k))) (i : ℕ) (hi : 1 ≤ i) :
-    Subsingleton (Ext (unitSheaf (X := Spec (.of k)) N) M i) :=
+    Subsingleton (Abelian.Ext (unitSheaf (X := Spec (.of k)) N) M i) :=
   subsingleton_ext_constantModuleSheaf_zmod_of_proper (𝟙 (Spec (.of k))) 0
     (by exact_mod_cast topologicalKrullDim_zero_of_discreteTopology (Spec (.of k))) N M i
     (by omega)
@@ -80,9 +80,9 @@ attribute [local instance] Stacks.DerivedIndexing.commShiftRightDerivedFunctorPl
 /-- **A class of `Rf_!` detected from `Λ_k` has nonzero top image**, for `f : C ⟶ Spec k` of fibre
 dimension at most one: `Spec k` has cohomological dimension zero. -/
 theorem homologyFunctor_zero_map_derivedLowerShriek_ne_zero_of_comp_ne_zero {C : Scheme.{u}}
-    (f : C ⟶ Spec (.of k)) (jf : CompactificationOf (Over.mk f))
+    (f : C ⟶ Spec (.of k)) (jf : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (hf : ∀ y : Spec (.of k), topologicalKrullDim (jf.toBase.fiber y) ≤ (1 : ℕ))
-    {M : EtaleModules.{u, 0} (ZMod ℓ) C} (β : Ext M (unitSheaf (X := C) ℓ) (2 * 1))
+    {M : EtaleModules.{u, 0} (ZMod ℓ) C} (β : Abelian.Ext M (unitSheaf (X := C) ℓ) (2 * 1))
     (w₀ : (DerivedCategory.Plus.singleFunctor _ 0).obj (unitSheaf (X := Spec (.of k)) ℓ) ⟶
       (derivedLowerShriek.{u, 0} f jf (ZMod ℓ)).obj
         ((DerivedCategory.Plus.singleFunctor _ 0).obj M))
@@ -133,10 +133,10 @@ on `C` with `H⁰(Rf_!(φ)) ≠ 0` has `H⁰(Rg_!(Rc_*(φ))) ≠ 0` (Tag 0F7J, w
 faithful). -/
 theorem homologyFunctor_zero_map_derivedLowerShriek_directImage_ne_zero {U S C : Scheme.{u}}
     (g : U ⟶ S) [IsSeparated g] [LocallyOfFiniteType g] [QuasiCompact g] [CompactSpace S]
-    [QuasiSeparatedSpace S] (jg : CompactificationOf (Over.mk g)) (i' : Spec (.of k) ⟶ S)
+    [QuasiSeparatedSpace S] (jg : AlgebraicGeometry.CompactificationOf (Over.mk g)) (i' : Spec (.of k) ⟶ S)
     [IsClosedImmersion i'] (c : C ⟶ U) [IsClosedImmersion c] [CompactSpace C]
     [QuasiSeparatedSpace C] (f : C ⟶ Spec (.of k)) [IsSeparated f] [LocallyOfFiniteType f]
-    (jf : CompactificationOf (Over.mk f)) (hcond : c ≫ g = f ≫ i')
+    (jf : AlgebraicGeometry.CompactificationOf (Over.mk f)) (hcond : c ≫ g = f ≫ i')
     {A B : DerivedCategory.Plus (EtaleModules.{u, 0} (ZMod ℓ) C)}
     (hA : isTorsionPlus.{u, 0} (ZMod ℓ) C A) (hB : isTorsionPlus.{u, 0} (ZMod ℓ) C B) (φ : A ⟶ B)
     (hφ : (DerivedCategory.Plus.homologyFunctor _ 0).map
@@ -149,13 +149,13 @@ theorem homologyFunctor_zero_map_derivedLowerShriek_directImage_ne_zero {U S C :
   have : IsSeparated i' := inferInstance
   have : LocallyOfFiniteType (f ≫ i') := inferInstance
   have : IsSeparated (f ≫ i') := inferInstance
-  obtain ⟨jY⟩ : Nonempty (CompactificationOf (Over.mk (f ≫ i'))) :=
+  obtain ⟨jY⟩ : Nonempty (AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ i'))) :=
     (isCofiltered_compactificationOf (f ≫ i')).nonempty
   let Θ := (derivedLowerShriekCompDirectImageIsoOfIsFinite (ZMod ℓ) c g jg
       (hcond.symm ▸ jY)).symm ≪≫
     Functor.isoWhiskerLeft (isTorsionPlus.{u, 0} (ZMod ℓ) C).ι
       (derivedLowerShriekIsoOfEq hcond jY (ZMod ℓ)) ≪≫
-    derivedLowerShriekCompIso (ZMod ℓ) f i' jf (CompactificationOf.ofProper i') jY ≪≫
+    derivedLowerShriekCompIso (ZMod ℓ) f i' jf (AlgebraicGeometry.CompactificationOf.ofProper i') jY ≪≫
     Functor.isoWhiskerLeft ((isTorsionPlus.{u, 0} (ZMod ℓ) C).ι ⋙ Rf)
       (derivedLowerShriekOfProperIso (ZMod ℓ) i')
   have hnat : (derivedLowerShriek.{u, 0} g jg (ZMod ℓ)).map
@@ -191,16 +191,16 @@ the image of `δ_C ∈ Ext²_C(σ_* Λ, Λ_C)` under the closed immersion `c` of
 `c_* Λ_C ≅ g⁻¹ i'_* Λ` (Tag 0959). -/
 theorem exists_ext_homology_map_ne_zero_of_fibre_class {U S C : Scheme.{u}}
     (g : U ⟶ S) [IsSeparated g] [LocallyOfFiniteType g] [QuasiCompact g] [CompactSpace S]
-    [QuasiSeparatedSpace S] (jg : CompactificationOf (Over.mk g)) (i' : Spec (.of k) ⟶ S)
+    [QuasiSeparatedSpace S] (jg : AlgebraicGeometry.CompactificationOf (Over.mk g)) (i' : Spec (.of k) ⟶ S)
     [IsClosedImmersion i'] {p : Spec (.of k) ⟶ U} {c : C ⟶ U} {gC : C ⟶ Spec (.of k)}
     (hsq : IsPullback c gC g i') [CompactSpace C] [QuasiSeparatedSpace C]
     (σC : Spec (.of k) ⟶ C) (hσc : σC ≫ c = p) (f : C ⟶ Spec (.of k)) [IsSeparated f]
-    [LocallyOfFiniteType f] (hf : f = gC) (jf : CompactificationOf (Over.mk f))
-    (δC : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) σC).obj (unitSheaf (X := Spec (.of k)) ℓ))
+    [LocallyOfFiniteType f] (hf : f = gC) (jf : AlgebraicGeometry.CompactificationOf (Over.mk f))
+    (δC : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) σC).obj (unitSheaf (X := Spec (.of k)) ℓ))
       (unitSheaf (X := C) ℓ) (2 * 1))
     (hδC : (DerivedCategory.Plus.homologyFunctor _ 0).map
       ((derivedLowerShriek.{u, 0} f jf (ZMod ℓ)).map (Stacks.TopTruncationExt.extPlus δC)) ≠ 0) :
-    ∃ δ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) p).obj (unitSheaf (X := Spec (.of k)) ℓ))
+    ∃ δ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) p).obj (unitSheaf (X := Spec (.of k)) ℓ))
         ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) g).obj
           ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i').obj (unitSheaf (X := Spec (.of k)) ℓ))) 2,
       (DerivedCategory.Plus.homologyFunctor _ 0).map ((derivedLowerShriek.{u, 0} g jg (ZMod ℓ)).map
@@ -248,10 +248,10 @@ theorem exists_ext_homology_map_ne_zero_of_fibre_class {U S C : Scheme.{u}}
 theorem exists_ext_homology_map_ne_zero_of_fibre (hℓ : IsUnit (ℓ : k)) {U S : Scheme.{u}}
     (g : U ⟶ S) [IsSeparated g] [LocallyOfFiniteType g] [QuasiCompact g] [CompactSpace S]
     [QuasiSeparatedSpace S] [TopologicalSpace.NoetherianSpace U] [SmoothOfRelativeDimension 1 g]
-    (jg : CompactificationOf (Over.mk g)) (i' : Spec (.of k) ⟶ S) [IsClosedImmersion i']
+    (jg : AlgebraicGeometry.CompactificationOf (Over.mk g)) (i' : Spec (.of k) ⟶ S) [IsClosedImmersion i']
     (p : Spec (.of k) ⟶ U) (hp : p ≫ g = i') {C : Scheme.{u}} {c : C ⟶ U}
     {gC : C ⟶ Spec (.of k)} (hsq : IsPullback c gC g i') [IrreducibleSpace C] :
-    ∃ δ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) p).obj (unitSheaf (X := Spec (.of k)) ℓ))
+    ∃ δ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) p).obj (unitSheaf (X := Spec (.of k)) ℓ))
         ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) g).obj
           ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i').obj (unitSheaf (X := Spec (.of k)) ℓ))) 2,
       (DerivedCategory.Plus.homologyFunctor _ 0).map ((derivedLowerShriek.{u, 0} g jg (ZMod ℓ)).map
@@ -267,10 +267,10 @@ theorem exists_ext_homology_map_ne_zero_of_fibre (hℓ : IsUnit (ℓ : k)) {U S 
   have : QuasiCompact gC := quasiCompact_of_compactSpace gC
   have : IsSeparated gC := MorphismProperty.of_isPullback hsq inferInstance
   have : LocallyOfFiniteType gC := MorphismProperty.of_isPullback hsq inferInstance
-  obtain ⟨c₀⟩ : Nonempty (CompactificationOf (Over.mk gC)) := IsCofiltered.nonempty
+  obtain ⟨c₀⟩ : Nonempty (AlgebraicGeometry.CompactificationOf (Over.mk gC)) := IsCofiltered.nonempty
   let gC' := 𝟙 C ≫ 𝟙 C ≫ gC
   have hgC' : gC' = gC := by simp [gC']
-  let jC : CompactificationOf (Over.mk gC') := (c₀.restrictOpen (𝟙 C)).restrictClosed (𝟙 C)
+  let jC : AlgebraicGeometry.CompactificationOf (Over.mk gC') := (c₀.restrictOpen (𝟙 C)).restrictClosed (𝟙 C)
   have : SmoothOfRelativeDimension 1 gC' := by
     rw [hgC']
     infer_instance

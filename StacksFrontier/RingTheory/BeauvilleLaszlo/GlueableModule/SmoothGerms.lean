@@ -34,6 +34,7 @@ sheaf of smooth functions on `ℝ`.
 * [Stacks Project, Tag 0BNY](https://stacks.math.columbia.edu/tag/0BNY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace BeauvilleLaszlo
@@ -123,7 +124,7 @@ private nonrec theorem intervalIntegral.hasFDerivAt_integral_of_contDiffOn
   rw [uIcc_of_le hab.le] at hF
   replace ⟨u, hu, hxu, hF⟩ : ∃ u, IsOpen u ∧ x₀ ∈ u ∧ ContDiffOn ℝ 1 f (u ×ˢ Icc a b) := by
     have ⟨u', hu'⟩ := mem_nhds_iff.1 hu
-    exact ⟨u', hu'.2.1, hu'.2.2, hF.mono <| prod_mono_left hu'.1⟩
+    exact ⟨u', hu'.2.1, hu'.2.2, hF.mono <| _root_.Set.prod_mono_left hu'.1⟩
   let F' := fun x : H × ℝ ↦ fderiv ℝ (fun y ↦ f (y, x.2)) x.1
   have hF' : ContinuousOn F' (u ×ˢ Icc a b) := by
     refine .congr (f := fun x ↦ (fderivWithin ℝ f (u ×ˢ Set.Icc a b) x).comp (.inl ℝ H ℝ))
@@ -138,17 +139,17 @@ private nonrec theorem intervalIntegral.hasFDerivAt_integral_of_contDiffOn
   let ⟨ε, hε, hε', B, hB⟩ :
       ∃ ε > 0, Metric.ball x₀ ε ⊆ u ∧ ∃ B, ∀ x ∈ Metric.ball x₀ ε ×ˢ Icc a b, F'' x < B := by
     let ⟨B, hB⟩ := (isCompact_singleton.prod isCompact_Icc).bddAbove_image <|
-      hF''.mono <| prod_mono_left <| singleton_subset_iff.2 hxu
+      hF''.mono <| _root_.Set.prod_mono_left <| singleton_subset_iff.2 hxu
     have ⟨v, hv, hv'⟩ := generalized_tube_lemma_left (s := {x₀}) isCompact_singleton
       (t := Icc a b) isCompact_Icc (s' := u) (n := F'' ⁻¹' (Iio (B + 1))) (by
         refine nhdsSetWithin_mono_left ?_ <| hF''.preimage_mem_nhdsSetWithin_of_mem_nhdsSet
           (t := Iic B) (u := Iio (B + 1)) <| isOpen_Iio.mem_nhdsSet.2 (by simp)
         intro x hx
-        exact ⟨prod_mono_left (by simp [hxu]) hx, mem_upperBounds.1 hB _ <| mem_image_of_mem _ hx⟩)
+        exact ⟨_root_.Set.prod_mono_left (by simp [hxu]) hx, mem_upperBounds.1 hB _ <| mem_image_of_mem _ hx⟩)
     rw [nhdsSetWithin_singleton, hu.nhdsWithin_eq hxu] at hv
     have ⟨ε, hε, hε'⟩ := Metric.mem_nhds_iff.1 (Filter.inter_mem hv (hu.mem_nhds hxu))
     exact ⟨ε, hε, hε'.trans inter_subset_right, B + 1,
-      fun x hx ↦ hv' <| prod_mono_left (hε'.trans inter_subset_left) hx⟩
+      fun x hx ↦ hv' <| _root_.Set.prod_mono_left (hε'.trans inter_subset_left) hx⟩
   refine intervalIntegral.hasFDerivAt_integral_of_dominated_of_fderiv_le (bound := fun _ ↦ B)
     (F' := fun x t ↦ fderiv ℝ (fun x ↦ f (x, t)) x) (Metric.ball_mem_nhds _ hε) ?_ ?_ ?_ ?_ ?_ ?_
   · refine eventually_nhds_iff.2 ⟨u, fun x hx ↦ ?_, hu, hxu⟩
@@ -422,3 +423,4 @@ end
 end BeauvilleLaszlo
 
 end
+end Stacks

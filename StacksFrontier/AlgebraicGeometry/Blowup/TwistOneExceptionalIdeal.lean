@@ -45,9 +45,10 @@ lying over the affine opens inside `U ⊓ U'`, where
 * [Stacks Project, Tag 00AM](https://stacks.math.columbia.edu/tag/00AM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.TopologicalSpace Opposite
 open Stacks.SheafOfModules Stacks.RelativeProj
 
 universe u
@@ -158,3 +159,4 @@ def twistOneIsoExceptionalIdealModule : blowUpTwist I 1 ≅ exceptionalIdealModu
 end AlgebraicGeometry
 
 end
+end Stacks

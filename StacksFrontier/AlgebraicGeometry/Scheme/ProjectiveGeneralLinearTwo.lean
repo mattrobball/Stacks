@@ -64,11 +64,13 @@ instance.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [CommRing k]
 
@@ -498,13 +500,14 @@ theorem projectiveGeneralLinearTwoEval_universalMatrix_of_eq {σ : k →+*
 variable (k) in
 /-- **The projective general linear scheme `PGL₂` over `k`**, the spectrum of the ring of
 `G_m`-invariants of the coordinate ring of `GL₂`. -/
-abbrev projectiveGeneralLinearTwoScheme : Over (Spec (.of k)) :=
-  Over.mk (Spec.map (CommRingCat.ofHom (algebraMap k (projectiveGeneralLinearTwoRing k))))
+abbrev projectiveGeneralLinearTwoScheme : Over (AlgebraicGeometry.Spec (.of k)) :=
+  Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (projectiveGeneralLinearTwoRing k))))
 
 variable (k) in
 /-- The quotient morphism `GL₂ ⟶ PGL₂`. -/
 abbrev generalLinearTwoToProjective :
     generalLinearTwoScheme k ⟶ (projectiveGeneralLinearTwoScheme k).left :=
-  Spec.map (CommRingCat.ofHom (projectiveGeneralLinearTwoRing k).val.toRingHom)
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (projectiveGeneralLinearTwoRing k).val.toRingHom)
 
 end AlgebraicGeometry
+end Stacks

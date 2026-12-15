@@ -39,11 +39,13 @@ fractions.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory Limits
 
 universe w vA uA vB uB
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {A : Type uA} [Category.{vA} A] {ι : Type w} {B : ι → Type uB}
   [∀ i, Category.{vB} (B i)] (F : ∀ i, A ⥤ B i)
@@ -78,7 +80,7 @@ theorem eq_comp_inv_iff_pi {X X' Y : A} (s : X ≅ Y) (s' : X' ≅ Y) {Z : ∀ i
     f = s.hom ≫ s'.inv ↔ ∀ i, (F i).map f ≫ (σ' i).hom = (σ i).hom := by
   have key : ∀ i, (F i).map (s.hom ≫ s'.inv) ≫ (σ' i).hom = (σ i).hom := fun i => by
     have h' : (F i).map s'.inv = (ε i).hom ≫ (σ' i).inv := by
-      rw [← cancel_epi ((F i).map s'.hom), ← Functor.map_comp, Iso.hom_inv_id, Functor.map_id,
+      rw [← cancel_epi ((F i).map s'.hom), ← Functor.map_comp, Iso.hom_inv_id, CategoryTheory.Functor.map_id,
         hs']
       simp
     rw [Functor.map_comp, hs, h']
@@ -219,7 +221,7 @@ end Homotopy
 section Derived
 
 /-- A product of morphism properties which respect isomorphisms respects isomorphisms. -/
-instance _root_.CategoryTheory.MorphismProperty.pi_respectsIso {C : ι → Type uB}
+instance _root_.Stacks.CategoryTheory.MorphismProperty.pi_respectsIso {C : ι → Type uB}
     [∀ i, Category.{vB} (C i)] (W : ∀ i, MorphismProperty (C i)) [∀ i, (W i).RespectsIso] :
     (MorphismProperty.pi W).RespectsIso :=
   MorphismProperty.RespectsIso.mk _
@@ -304,3 +306,4 @@ instance isEquivalence_pi'_mapDerivedCategory :
 end Derived
 
 end CategoryTheory.Functor
+end Stacks

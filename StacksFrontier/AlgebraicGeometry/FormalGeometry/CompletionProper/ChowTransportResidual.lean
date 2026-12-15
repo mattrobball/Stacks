@@ -242,8 +242,8 @@ public theorem isProper_subschemeι_comap_comp {Z X S : Scheme.{u}} (i : Z ⟶ X
 module is the direct image on the nose
 (`Stacks.Algebraization.properPushforwardCoherent_obj`). -/
 public theorem hasProperSupport_pushforward_of_isClosedImmersion {Z X S : Scheme.{u}}
-    [IsNoetherian Z] [IsNoetherian X] (i : Z ⟶ X) [IsClosedImmersion i] (g : X ⟶ S)
-    [LocallyOfFiniteType g] (N : Z.Modules) [N.IsCoherent]
+    [AlgebraicGeometry.IsNoetherian Z] [AlgebraicGeometry.IsNoetherian X] (i : Z ⟶ X) [IsClosedImmersion i] (g : X ⟶ S)
+    [LocallyOfFiniteType g] (N : Z.Modules) [(Root.SheafOfModules.IsCoherent N)]
     (h : HasProperSupport (i ≫ g) N) :
     HasProperSupport g ((Scheme.Modules.pushforward i).obj N) :=
   hasProperSupport_properPushforwardCoherent i g ⟨N, inferInstance⟩ h
@@ -255,20 +255,20 @@ carries the closed subscheme structure `(vanishingIdeal W).comap i`, proper over
 `Stacks.Algebraization.isProper_subschemeι_comap_comp`. -/
 public theorem hasProperSupport_of_pushforward_of_isClosedImmersion {Z X S : Scheme.{u}}
     (i : Z ⟶ X) [IsClosedImmersion i] (g : X ⟶ S) [LocallyOfFiniteType g] (N : Z.Modules)
-    [N.IsCoherent]
+    [(Root.SheafOfModules.IsCoherent N)]
     (h : HasProperSupport g ((Scheme.Modules.pushforward i).obj N)) :
     HasProperSupport (i ≫ g) N := by
-  have : N.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType (M := N)
+  have : N.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType (M := N)
   obtain ⟨W, hWeq, hWp⟩ := h
-  refine ⟨⟨_root_.SheafOfModules.supp N, _root_.SheafOfModules.isClosed_supp N⟩, rfl, ?_⟩
-  have hsub : (⟨_root_.SheafOfModules.supp N, _root_.SheafOfModules.isClosed_supp N⟩ :
+  refine ⟨⟨SheafOfModules.supp N, SheafOfModules.isClosed_supp N⟩, rfl, ?_⟩
+  have hsub : (⟨SheafOfModules.supp N, SheafOfModules.isClosed_supp N⟩ :
       Closeds Z) ≤ W.preimage i.continuous := by
     intro z hz
     change i.base z ∈ (W : Set X)
     rw [hWeq, AlgebraicGeometry.supp_pushforward_of_isClosedImmersion i N]
     exact ⟨z, hz, rfl⟩
-  refine isProperOver_of_le (i ≫ g) hsub ?_
-  refine (isProperOver_iff_exists_isProper (i ≫ g) (W.preimage i.continuous)).2
+  refine AlgebraicGeometry.isProperOver_of_le (i ≫ g) hsub ?_
+  refine (AlgebraicGeometry.isProperOver_iff_exists_isProper (i ≫ g) (W.preimage i.continuous)).2
     ⟨(Scheme.IdealSheafData.vanishingIdeal W).comap i, ?_, ?_⟩
   · rw [Scheme.IdealSheafData.support_comap, support_vanishingIdeal_eq]
   · exact isProper_subschemeι_comap_comp i g _ hWp
@@ -352,7 +352,7 @@ public theorem exists_isProper_isSystemAnnihilatedBy_of_chowStep {Z : Scheme.{u}
   subst hℐ
   let _ : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian g
   let _ : CompactSpace Z := QuasiCompact.compactSpace_of_compactSpace g
-  let _ : IsNoetherian Z := { }
+  let _ : AlgebraicGeometry.IsNoetherian Z := { }
   intro 𝓕 h𝓕
   obtain ⟨Y, π, hπ, hY, U, hisoU, hU, G, hG, ⟨β⟩⟩ :=
     exists_hasProperSupport_iso_coherentAdicPullback_of_denseChowModification A I g 𝓕 h𝓕
@@ -419,12 +419,12 @@ public theorem exists_isProper_isSystemAnnihilatedBy_subscheme_of_hInd
   let _ : IsLocallyNoetherian K.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (K.subschemeι ≫ f)
   let _ : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  let _ : IsNoetherian X := { }
+  let _ : AlgebraicGeometry.IsNoetherian X := { }
   let _ : CompactSpace K.subscheme :=
     QuasiCompact.compactSpace_of_compactSpace (K.subschemeι ≫ f)
-  let _ : IsNoetherian K.subscheme := { }
+  let _ : AlgebraicGeometry.IsNoetherian K.subscheme := { }
   intro L hL 𝓖 h𝓖ann h𝓖supp
-  have : (𝓖.obj.obj (op 0)).IsCoherent := 𝓖.property.isCoherent 0
+  have : (Root.SheafOfModules.IsCoherent (𝓖.obj.obj (op 0))) := 𝓖.property.isCoherent 0
   have hP : IsCoherentAdicSystem (baseIdealSheaf A I f)
       (𝓖.obj ⋙ Scheme.Modules.pushforward K.subschemeι) :=
     isCoherentAdicSystem_pushforward_closedImmersion K.subschemeι (baseIdealSheaf A I f)
@@ -484,8 +484,8 @@ public theorem isProper_systemAnnihilatorIdeal_of_isDirectImageComparison
   · -- `V(⊤)` is empty: the system is zero and the unit ideal sheaf is its proper annihilator
     subst hKtop
     refine ⟨⊤, ?_, hK⟩
-    exact (exists_isProper_iff_forall_isProper f (⊥ : Closeds X)).1
-      ((isProperOver_iff_exists_isProper f (⊥ : Closeds X)).1 (isProperOver_bot f)) ⊤
+    exact (AlgebraicGeometry.exists_isProper_iff_forall_isProper f (⊥ : Closeds X)).1
+      ((AlgebraicGeometry.isProperOver_iff_exists_isProper f (⊥ : Closeds X)).1 (AlgebraicGeometry.isProperOver_bot f)) ⊤
       Scheme.IdealSheafData.support_top
   -- the replacement of `X` by `V(K)`
   let _ : IsLocallyNoetherian K.subscheme :=
@@ -498,10 +498,10 @@ public theorem isProper_systemAnnihilatorIdeal_of_isDirectImageComparison
   obtain ⟨𝓕₀, ⟨eQ⟩⟩ := exists_coherentAdicSystems_comap_subschemeι_iso
     (baseIdealSheaf A I f) K 𝓕 hK
   have h𝓕₀ : HasProperSupport (K.subschemeι ≫ f) (𝓕₀.obj.obj (op 0)) := by
-    have : (𝓕₀.obj.obj (op 0)).IsCoherent := 𝓕₀.property.isCoherent 0
+    have : (Root.SheafOfModules.IsCoherent (𝓕₀.obj.obj (op 0))) := 𝓕₀.property.isCoherent 0
     refine hasProperSupport_of_pushforward_of_isClosedImmersion K.subschemeι f _ ?_
     obtain ⟨W, hWeq, hWp⟩ := h𝓕
-    exact ⟨W, hWeq.trans (_root_.SheafOfModules.supp_eq_of_iso (eQ.app (op 0))).symm, hWp⟩
+    exact ⟨W, hWeq.trans (SheafOfModules.supp_eq_of_iso (eQ.app (op 0))).symm, hWp⟩
   obtain ⟨J₀, hJ₀p, hJ₀ann⟩ := exists_isProper_isSystemAnnihilatedBy_of_chowStep A I
     (K.subschemeι ≫ f) ((baseIdealSheaf A I f).comap K.subschemeι)
     (Stacks.PuncturedSpectrumPicard.baseIdealSheaf_comap A I f K.subschemeι) h088B
@@ -545,11 +545,11 @@ public theorem transport_of_isDirectImageComparison
     (h088B : IsDirectImageComparison.{u}) :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
     letI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-    letI : IsNoetherian X := { }
+    letI : AlgebraicGeometry.IsNoetherian X := { }
     ∀ (K : X.IdealSheafData) (𝓕 : CoherentAdicSystems (baseIdealSheaf A I f)),
       IsSystemAnnihilatedBy K 𝓕.obj → HasProperSupport f (𝓕.obj.obj (op 0)) →
         IsProper ((systemAnnihilatorIdeal 𝓕).subschemeι ≫ f) ∨
-          ∃ (Y : Scheme.{u}) (π : Y ⟶ X) (_ : IsProper π) (_ : IsNoetherian Y) (U : X.Opens),
+          ∃ (Y : Scheme.{u}) (π : Y ⟶ X) (_ : IsProper π) (_ : AlgebraicGeometry.IsNoetherian Y) (U : X.Opens),
             IsIso (π ∣_ U) ∧
               (∀ e : ℕ, K < K ⊔ (Scheme.IdealSheafData.vanishingIdeal
                   (⟨(U : Set X)ᶜ, U.isOpen.isClosed_compl⟩ : Closeds X)) ^ (e + 1)) ∧

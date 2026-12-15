@@ -75,9 +75,10 @@ cofan lemmas go through `CategoryTheory.Limits.IsColimit.equivOfNatIsoOfIso` rat
 * [Stacks Project, Tag 00XL](https://stacks.math.columbia.edu/tag/00XL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor Opposite
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Functor Opposite
 
 namespace CategoryTheory.Limits
 
@@ -249,7 +250,7 @@ along `σ i`. -/
 variable [vn.IsContinuous Jn L] [vm.IsContinuous Jm L] [vm.IsCocontinuous Jm L]
   [HasWeakSheafify L A] [HasWeakSheafify Jm A]
   [∀ F : Cmᵒᵖ ⥤ A, vm.op.HasPointwiseRightKanExtension F]
-  [HasCoproduct fun i => (t i).sheafPullbackCocontinuous A Jm Jn]
+  [HasCoproduct fun i => (sheafPullbackCocontinuous (t i) A Jm Jn)]
 
 /-- **The lan criterion.** If the left Kan extension along `v_n.op`, evaluated at `v_m V` for an
 object `V` of `C_m`, is the coproduct over `i` of the values at `t i V`, with the Kan extension
@@ -268,19 +269,19 @@ noncomputable def sheafPullbackCompPushforwardIsoCoproductOfLan
           (vn.op.lan.obj P).map ((σ i).app V).op)) :
     sheafPullbackConstruction.sheafPullback vn A Jn L ⋙
         vm.sheafPushforwardContinuous A Jm L ≅
-      ∐ fun i => (t i).sheafPullbackCocontinuous A Jm Jn := by
+      ∐ fun i => (sheafPullbackCocontinuous (t i) A Jm Jn) := by
   set Θ := isoWhiskerLeft (sheafToPresheaf Jn A ⋙ vn.op.lan)
     (sheafificationCompPushforwardContinuousIso vm A Jm L) with hΘ
   refine (colimit.isoColimitCocone
-    (F := Discrete.functor fun i => (t i).sheafPullbackCocontinuous A Jm Jn)
-    ⟨Cofan.mk (f := fun i => (t i).sheafPullbackCocontinuous A Jm Jn) _ (fun i =>
+    (F := Discrete.functor fun i => (sheafPullbackCocontinuous (t i) A Jm Jn))
+    ⟨Cofan.mk (f := fun i => (sheafPullbackCocontinuous (t i) A Jm Jn)) _ (fun i =>
       whiskerLeft (sheafToPresheaf Jn A)
         (whiskerRight (lanRestrictComparison A vn vm t σ i) (presheafToSheaf Jm A)) ≫ Θ.inv),
     ?_⟩).symm
-  refine isColimitCofanOfEvaluation _ fun T => ?_
+  refine Limits.isColimitCofanOfEvaluation _ fun T => ?_
   refine IsColimit.ofIsoColimit
-    (isColimitCofanMapOfPreserves (presheafToSheaf Jm A) _
-      (isColimitCofanOfEvaluation (fun i => (lanRestrictComparison A vn vm t σ i).app T.obj)
+    (Limits.isColimitCofanMapOfPreserves (presheafToSheaf Jm A) _
+      (Limits.isColimitCofanOfEvaluation (fun i => (lanRestrictComparison A vn vm t σ i).app T.obj)
         (fun X => by obtain ⟨V⟩ := X; exact hcofan T.obj V)))
     (Cocone.ext (Θ.symm.app T) ?_)
   intro j
@@ -292,3 +293,4 @@ end Lan
 end CategoryTheory.Functor
 
 end
+end Stacks

@@ -38,13 +38,15 @@ as the geometric Frobenius at a closed point, this says that `θ` permutes the s
   with morphisms of geometric points.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Neighborhoods
 
@@ -113,7 +115,7 @@ variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) (y : GeometricPoi
 
 /-- The forgetful functor of `R`-modules commutes with the colimit defining an étale stalk: the
 category of étale neighbourhoods is cofiltered and essentially small. -/
-public theorem preservesColimitsOfShape_forget_moduleCat_geometricPointFiber (S : Scheme.{u})
+public theorem preservesColimitsOfShape_forget_moduleCat_geometricPointFiber (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (s : GeometricPoint S) :
     PreservesColimitsOfShape (geometricPointFiber B S hS s).Elementsᵒᵖ
       (forget (ModuleCat.{u + 1} R)) := by
@@ -188,7 +190,7 @@ public theorem ι_finitePushforwardStalkLiftHom
   colimit.ι_desc (finitePushforwardStalkLiftCocone B f y R G x) U
 
 /-- The underlying sheaf of sets of a sheaf of `R`-modules. -/
-public def moduleSheafUnderlyingTypeSheaf (S : Scheme.{u}) (hS : B.Contains S)
+public def moduleSheafUnderlyingTypeSheaf (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (G : Sheaf (SmallEtale.topology B S hS) (ModuleCat.{u + 1} R)) :
     Sheaf (SmallEtale.topology B S hS) (Type (u + 1)) where
   obj := G.obj ⋙ forget (ModuleCat.{u + 1} R)
@@ -200,7 +202,7 @@ public def moduleSheafUnderlyingTypeSheaf (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The underlying set of an étale stalk of a sheaf of modules is the étale stalk of its
 underlying sheaf of sets. -/
-public def etaleStalkForgetModuleIso (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+public def etaleStalkForgetModuleIso (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
     (G : Sheaf (SmallEtale.topology B S hS) (ModuleCat.{u + 1} R)) :
     (forget (ModuleCat.{u + 1} R)).obj (etaleStalk B S hS s G.obj) ≅
       etaleStalk B S hS s (moduleSheafUnderlyingTypeSheaf B R S hS G).obj :=
@@ -212,7 +214,7 @@ public def etaleStalkForgetModuleIso (S : Scheme.{u}) (hS : B.Contains S) (s : G
         (moduleSheafUnderlyingTypeSheaf B R S hS G).obj))
 
 /-- The comparison of `AlgebraicGeometry.etaleStalkForgetModuleIso` on germs. -/
-public theorem forget_map_ι_etaleStalkForgetModuleIso_hom (S : Scheme.{u}) (hS : B.Contains S)
+public theorem forget_map_ι_etaleStalkForgetModuleIso_hom (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (s : GeometricPoint S) (G : Sheaf (SmallEtale.topology B S hS) (ModuleCat.{u + 1} R))
     (U : (geometricPointFiber B S hS s).Elementsᵒᵖ) :
     (forget (ModuleCat.{u + 1} R)).map
@@ -271,7 +273,7 @@ public theorem finitePushforwardStalkLiftHom_forget
 /-- **Tag 03QP (1) for sheaves of modules.** For a finite `f`, the components at the lifts of
 `ȳ` together give a bijection from the stalk of `f_* G` at `ȳ` onto the product of the stalks of
 `G` at the lifts. -/
-public theorem bijective_finitePushforwardStalkLiftHom [IsFinite (B.inclusion.map f)]
+public theorem bijective_finitePushforwardStalkLiftHom [AlgebraicGeometry.IsFinite (B.inclusion.map f)]
     (G : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} R)) :
     Function.Bijective (fun (z : etaleStalk (A := ModuleCat.{u + 1} R) B Y.obj Y.property y
         (((smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{u + 1} R)
@@ -416,3 +418,4 @@ end PointChange
 end AlgebraicGeometry
 
 end
+end Stacks

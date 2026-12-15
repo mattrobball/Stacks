@@ -28,6 +28,7 @@ studies these projections and their kernels.
   open ideals.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -36,7 +37,7 @@ section
 
 open Filter Set
 
-open scoped TensorProduct Topology
+open scoped _root_.TensorProduct Topology
 
 variable {B A C : Type*} [CommRing B] [CommRing A] [CommRing C]
   [Algebra B A] [Algebra B C]
@@ -104,7 +105,7 @@ section WeakIdeals
 
 open Filter Set
 
-open scoped TensorProduct Topology
+open scoped _root_.TensorProduct Topology
 
 variable {B A C : Type*} [CommRing B] [CommRing A] [CommRing C]
   [Algebra B A] [Algebra B C]
@@ -146,3 +147,4 @@ end WeakIdeals
 end TopologicalRing
 
 end
+end Stacks

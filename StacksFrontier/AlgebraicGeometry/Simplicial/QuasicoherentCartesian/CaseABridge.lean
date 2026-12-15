@@ -18,7 +18,8 @@ with the transitions for Mathlib's pullback along the ring maps `O(φ)` used in 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -54,3 +55,4 @@ theorem fiberTransitionModules_eq_transitionA
       _).symm
 
 end CategoryTheory.SimplicialSite.CartesianSlice
+end Stacks

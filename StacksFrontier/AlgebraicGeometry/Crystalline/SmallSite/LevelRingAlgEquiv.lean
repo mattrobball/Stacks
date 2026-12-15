@@ -55,6 +55,7 @@ No hypothesis is carried beyond `hp` and the two affineness instances that
 * [Stacks Project, Lemma 60.21.1, Tag 07LF](https://stacks.math.columbia.edu/tag/07LF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -64,7 +65,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry Simplicial
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry Simplicial
 
 universe u
 
@@ -127,7 +128,7 @@ def wholeSpaceEnvelopeRingLevelAlgEquiv (n e : ℕ) :
         DividedPowers.pAdicIdeal
             (A := ((wholeSpaceEnvelopeRing hp).obj (SimplexCategory.mk n) : Type u))
             (affineSituation S hp).p ^
-          (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)) :=
+          (uniformLevel (affineSituation S hp) + e)) :=
   letI := levelEnvelopeAlgebra hp n
   letI := crysSectionsAlgebra
     (((wholeSpaceSystem S hp).obj (op (SimplexCategory.mk n))).obj e)
@@ -139,3 +140,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

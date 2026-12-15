@@ -27,7 +27,8 @@ the image of `e₁`. Two instances:
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory CategoryTheory.Limits
 
 namespace CategoryTheory.GradedCategory.TwistedKaroubi
 
@@ -133,3 +134,4 @@ theorem tateGen_smul {e₁ : tateLine G d 1} (he₁ : e₁ ≠ 0) (c : Fˣ)
 end Smul
 
 end CategoryTheory.GradedCategory.TwistedKaroubi
+end Stacks

@@ -95,7 +95,7 @@ private theorem isAlgebraic_of_away_map_finite
 
 /-- A finite-type algebra over a Noetherian domain whose primes lying over `(0)` are exactly
 its minimal primes is algebraic over the base. -/
-theorem _root_.Algebra.isAlgebraic_of_primesOver_bot_eq_minimalPrimes
+theorem _root_.Stacks.Algebra.isAlgebraic_of_primesOver_bot_eq_minimalPrimes
     {A : Type u} [CommRing A] [IsDomain A] [IsNoetherianRing A]
     {C : Type u} [CommRing C] [Algebra A C] [Algebra.FiniteType A C]
     (hgen : ∀ r : Ideal C, r.IsPrime → (r ∈ minimalPrimes C ↔ Ideal.under A r = ⊥)) :
@@ -150,7 +150,7 @@ private theorem map_maximalIdeal_le_iff_under_eq
 /-- **The dimension of the special fibre.** Let `(A, 𝔪)` be a Noetherian local domain of
 dimension at least one and let `C` be an `A`-algebra of finite type whose primes lying over
 `(0)` are exactly its minimal primes. Then `dim(C ⧸ 𝔪C) + 1 ≤ dim(A)`. -/
-theorem _root_.ringKrullDim_quotient_map_maximalIdeal_add_one_le
+theorem _root_.Stacks.ringKrullDim_quotient_map_maximalIdeal_add_one_le
     {A : Type u} [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsLocalRing A]
     {C : Type u} [CommRing C] [Algebra A C] [Algebra.FiniteType A C]
     (hdim : 1 ≤ ringKrullDim A)
@@ -239,7 +239,7 @@ theorem _root_.ringKrullDim_quotient_map_maximalIdeal_add_one_le
 /-- **The relative dimension over the closed point.** Under the hypotheses of
 `ringKrullDim_quotient_map_maximalIdeal_add_one_le`, the relative dimension of `C` over `A` at
 a prime lying over the maximal ideal is at most `dim(A) - 1`. -/
-theorem _root_.Algebra.relativeDimensionAt_add_one_le_ringKrullDim
+theorem _root_.Stacks.Algebra.relativeDimensionAt_add_one_le_ringKrullDim
     {A : Type u} [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsLocalRing A]
     {C : Type u} [CommRing C] [Algebra A C] [Algebra.FiniteType A C]
     (hdim : 1 ≤ ringKrullDim A)

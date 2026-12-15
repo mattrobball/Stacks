@@ -10,9 +10,10 @@ import all StacksFrontier.AlgebraicGeometry.ResolutionOfSurfaces.FormalArcs.Poin
 `PointBlowupSequence.stalkImage` by recursion on the stage.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace PrimeSpectrum
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.PrimeSpectrum _root_.AlgebraicGeometry.PrimeSpectrum
 
 universe u
 
@@ -48,3 +49,4 @@ public theorem PointBlowupSequence.stalkImage_succ (s : PointBlowupSequence.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

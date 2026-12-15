@@ -73,22 +73,24 @@ because `algebraMap B → Q(B)` is injective and both have the same image there 
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (hInt : IsIntegralSpace B S hS X)
     (Z : PrimeDivisor B S hS X)
     (L : Modules.{u, u} B S hS X hX) (hL : IsInvertibleModule (B := B) ⟨X, hX⟩ L)
@@ -165,7 +167,7 @@ theorem PrimeDivisor.globalSectionMeromorphic_restrict_eq_genericRestrictionOf (
         (Z.genericEtaleChart B S hS hX hdec).obj.hom :=
     (Z.baseChangeChartDiagram B S hS hX (Z.genericEtaleChart B S hS hX hdec)).comm
   have hgerm : Z.globalSectionGerm B S hS hX hdec L hL σ =
-      (Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).hom.hom
+      (AlgebraicGeometry.Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).hom.hom
         (Z.globalSectionStalkCoefficient B S hS hX hdec L hL σ) := rfl
   rw [hgerm]
   refine (Z.eq_genericRestrictionOf_residue_iff B S hS hX hdec hN L hL
@@ -271,3 +273,4 @@ theorem PrimeDivisor.henselianUnitRestriction_eq_globalSectionMeromorphic_restri
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -118,11 +118,13 @@ replaces the canonical map by the isomorphism of Stacks 08JJ that is available t
 * [Stacks Project, Tag 07D9](https://stacks.math.columbia.edu/tag/07D9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -160,10 +162,10 @@ theorem isDerivedLimit_derivedSheafHom_of_isHomotopyColimit
       ((derivedSheafHomBifunctor X).flip.obj E).obj (op (∐ F.obj)) ⟶
         ∏ᶜ fun n : ℕ ↦ (derivedSheafHomSystem X F E).obj (op n)))
     {K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
-    (hK : IsHomotopyColimit F K) :
-    IsDerivedLimit (derivedSheafHomSystem X F E)
+    (hK : CategoryTheory.Pretriangulated.IsHomotopyColimit F K) :
+    CategoryTheory.Pretriangulated.IsDerivedLimit (derivedSheafHomSystem X F E)
       (((derivedSheafHomBifunctor X).flip.obj E).obj (op K)) :=
-  isDerivedLimit_of_isHomotopyColimit ((derivedSheafHomBifunctor X).flip.obj E) F
+  CategoryTheory.Pretriangulated.isDerivedLimit_of_isHomotopyColimit ((derivedSheafHomBifunctor X).flip.obj E) F
     (fun T hT ↦ exists_distinguished_derivedSheafHom X E T hT) hcomp hK
 
 variable
@@ -278,12 +280,13 @@ theorem isDerivedLimit_tensorDerivedDual_of_isHomotopyColimit
         ∏ᶜ fun n : ℕ ↦ (derivedSheafHomSystem X F E).obj (op n)))
     (hdual : ∀ n : ℕ, IsIso (derivedTensorDualToSheafHom X T (F.obj n) E))
     {K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
-    (hK : IsHomotopyColimit F K) :
-    IsDerivedLimit (tensorDerivedDualSystem X T F E)
+    (hK : CategoryTheory.Pretriangulated.IsHomotopyColimit F K) :
+    CategoryTheory.Pretriangulated.IsDerivedLimit (tensorDerivedDualSystem X T F E)
       (((derivedSheafHomBifunctor X).flip.obj E).obj (op K)) :=
-  IsDerivedLimit.of_natIso (tensorDerivedDualSystemIso X T F E hdual).symm
+  CategoryTheory.Pretriangulated.IsDerivedLimit.of_natIso (tensorDerivedDualSystemIso X T F E hdual).symm
     (isDerivedLimit_derivedSheafHom_of_isHomotopyColimit X F E hcomp hK)
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

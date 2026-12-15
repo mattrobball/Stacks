@@ -30,22 +30,24 @@ hence flat over it.
 * [Stacks Project, Tag 0F00](https://stacks.math.columbia.edu/tag/0F00)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing TensorProduct
+open _root_.CategoryTheory _root_.IsLocalRing _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) {X S : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
   (f : X ⟶ S) (x : GeometricPoint X)
 
 /-- **The homomorphism of étale local rings induced by a flat morphism is flat.** It factors as
 the base change `𝒪^{sh}_{S,f(x)} ⟶ 𝒪^{sh}_{S,f(x)} ⊗_{𝒪_{S,f(x)}} 𝒪_{X,x}` of the flat
 `𝒪_{S,f(x)} ⟶ 𝒪_{X,x}`, followed by a homomorphism of ind-étale `𝒪_{X,x}`-algebras, which is
 ind-étale (Stacks 08HS) and therefore flat. -/
-theorem flat_etaleLocalRingHom [Flat f] : (etaleLocalRingHom B hX hS f x).Flat := by
+theorem flat_etaleLocalRingHom [AlgebraicGeometry.Flat f] : (etaleLocalRingHom B hX hS f x).Flat := by
   let RS := ↥(S.presheaf.stalk ((x.map f).hom (closedPoint (x.map f).residueField)))
   let RX := ↥(X.presheaf.stalk (x.hom (closedPoint x.residueField)))
   let AS := ↥(etaleLocalRing B S hS (x.map f))
@@ -58,7 +60,7 @@ theorem flat_etaleLocalRingHom [Flat f] : (etaleLocalRingHom B hX hS f x).Flat :
   let : Algebra RS RX := φ₀.toAlgebra
   let : Algebra RS AX := (ιX.comp φ₀).toAlgebra
   have : IsScalarTower RS RX AX := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  have hflat₀ : Module.Flat RS RX := Flat.stalkMap f (x.hom (closedPoint x.residueField))
+  have hflat₀ : Module.Flat RS RX := AlgebraicGeometry.Flat.stalkMap f (x.hom (closedPoint x.residueField))
   -- the two factors
   let C := AS ⊗[RS] RX
   let φAlg : AS →ₐ[RS] AX :=
@@ -97,10 +99,11 @@ theorem flat_etaleLocalRingHom [Flat f] : (etaleLocalRingHom B hX hS f x).Flat :
 
 /-- **The morphism of strict henselizations induced by a flat morphism is flat**: it is the
 spectrum of the flat homomorphism of étale local rings `flat_etaleLocalRingHom`. -/
-theorem flat_strictHenselizationSquareMap [Flat f] :
-    Flat (strictHenselizationSquareMap B hX hS f x) :=
-  Flat.SpecMap_iff.mpr (flat_etaleLocalRingHom B hX hS f x)
+theorem flat_strictHenselizationSquareMap [AlgebraicGeometry.Flat f] :
+    AlgebraicGeometry.Flat (strictHenselizationSquareMap B hX hS f x) :=
+  AlgebraicGeometry.Flat.SpecMap_iff.mpr (flat_etaleLocalRingHom B hX hS f x)
 
 end AlgebraicGeometry
 
 end
+end Stacks

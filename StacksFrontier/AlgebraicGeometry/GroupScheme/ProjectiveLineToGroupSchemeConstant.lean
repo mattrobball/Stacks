@@ -53,64 +53,66 @@ projective line is compared with the model `projectiveSpaceOverRing 1 k` used by
 * [Stacks Project, Tag 0AEN](https://stacks.math.columbia.edu/tag/0AEN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.ProjectiveSpaceHigherDirectImage
   (isIso_appTop_structureMorphism_projectiveSpaceOverRing)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of schemes `h : Y ⟶ X` sending every point of `Y` to one point `x` of `X`
 factors through the canonical morphism `Y ⟶ Spec Γ(Y, ⊤)`: it lands in an affine open
 neighbourhood of `x`, and morphisms to an affine scheme factor through `Y.toSpecΓ`. -/
-theorem exists_eq_toSpecΓ_comp_of_forall_eq {Y X : Scheme.{u}} (h : Y ⟶ X) (x : X)
-    (hx : ∀ z, h z = x) : ∃ t : Spec Γ(Y, ⊤) ⟶ X, h = Y.toSpecΓ ≫ t := by
+theorem exists_eq_toSpecΓ_comp_of_forall_eq {Y X : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ X) (x : X)
+    (hx : ∀ z, h z = x) : ∃ t : AlgebraicGeometry.Spec Γ(Y, ⊤) ⟶ X, h = Y.toSpecΓ ≫ t := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   change X.Opens at U
   have hrange : Set.range h ⊆ Set.range U.ι := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     rintro _ ⟨z, rfl⟩
     exact (hx z).symm ▸ hxU
-  have : IsAffine U := hU
-  refine ⟨Spec.map (IsOpenImmersion.lift U.ι h hrange).appTop ≫
-    inv (U : Scheme).toSpecΓ ≫ U.ι, ?_⟩
-  rw [← Scheme.toSpecΓ_naturality_assoc, IsIso.hom_inv_id_assoc, IsOpenImmersion.lift_fac]
+  have : AlgebraicGeometry.IsAffine U := hU
+  refine ⟨AlgebraicGeometry.Spec.map (AlgebraicGeometry.IsOpenImmersion.lift U.ι h hrange).appTop ≫
+    inv (U : AlgebraicGeometry.Scheme).toSpecΓ ≫ U.ι, ?_⟩
+  rw [← AlgebraicGeometry.Scheme.toSpecΓ_naturality_assoc, IsIso.hom_inv_id_assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac]
 
 /-- **Stacks 0AEN for a group scheme over a field.** Let `k` be a field and let `G` be a group
 scheme over `Spec k`, separated and locally of finite type over `k`. Every morphism of schemes
 over `Spec k` from `ℙ¹_k` to `G` factors through the structure morphism of `ℙ¹_k`, followed by
 a `k`-point of `G`. -/
 theorem exists_eq_comp_of_projectiveSpace_to_grpObj (k : Type u) [Field k]
-    (G : Over (Spec (CommRingCat.of k))) [GrpObj G] [IsSeparated G.hom]
-    [LocallyOfFiniteType G.hom]
+    (G : Over (AlgebraicGeometry.Spec (CommRingCat.of k))) [GrpObj G] [AlgebraicGeometry.IsSeparated G.hom]
+    [AlgebraicGeometry.LocallyOfFiniteType G.hom]
     (g : projectiveSpaceOverRing 1 (CommRingCat.of k) ⟶ G.left)
     (hg : g ≫ G.hom =
-      projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ Spec (CommRingCat.of k)) :
-    ∃ s : Spec (CommRingCat.of k) ⟶ G.left,
-      g = (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ Spec (CommRingCat.of k)) ≫ s := by
+      projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k)) :
+    ∃ s : AlgebraicGeometry.Spec (CommRingCat.of k) ⟶ G.left,
+      g = (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k)) ≫ s := by
   classical
-  obtain ⟨B, hB⟩ := BigFppfSite.exists_containing {Spec (CommRingCat.of k), G.left}
-  have hk : B.Contains (Spec (CommRingCat.of k)) := hB _ (by simp)
+  obtain ⟨B, hB⟩ := BigFppfSite.exists_containing {AlgebraicGeometry.Spec (CommRingCat.of k), G.left}
+  have hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k)) := hB _ (by simp)
   have hG : B.Contains G.left := hB _ (by simp)
-  have hsepT : Scheme.IsSeparated G.left := by
-    have : IsSeparated (G.hom ≫ terminal.from _) := inferInstance
+  have hsepT : AlgebraicGeometry.Scheme.IsSeparated G.left := by
+    have : AlgebraicGeometry.IsSeparated (G.hom ≫ terminal.from _) := inferInstance
     exact ⟨by simpa using this⟩
-  obtain ⟨T, rfl⟩ : ∃ T : BigFppfOver B (Spec (CommRingCat.of k)) hk,
-      (Space.toSchemeOver B (Spec (CommRingCat.of k)) hk).obj T = G :=
+  obtain ⟨T, rfl⟩ : ∃ T : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk,
+      (Space.toSchemeOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).obj T = G :=
     ⟨Over.mk (ObjectProperty.homMk G.hom : B.obj hG ⟶ B.obj hk), rfl⟩
-  let hGT : GrpObj ((Space.toSchemeOver B (Spec (CommRingCat.of k)) hk).obj T) := inferInstance
-  let Gs := Space.GroupAlgebraicSpace.ofGroupSchemeInSite B (Spec (CommRingCat.of k)) hk
-    (Space.terminalSpace B (Spec (CommRingCat.of k)) hk).obj
-    (Space.terminalSpace B (Spec (CommRingCat.of k)) hk).property T hGT
+  let hGT : GrpObj ((Space.toSchemeOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).obj T) := inferInstance
+  let Gs := Space.GroupAlgebraicSpace.ofGroupSchemeInSite B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
+    (Space.terminalSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).obj
+    (Space.terminalSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).property T hGT
   let e := Space.GroupAlgebraicSpace.ofGroupSchemeInSiteIsoYoneda T hGT
-  have hsep : Space.IsSeparatedOver B (Spec (CommRingCat.of k)) hk Gs.obj.X.left :=
+  have hsep : Space.IsSeparatedOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Gs.obj.X.left :=
     Space.isSeparatedOver_of_iso e
-      (Space.isSeparatedOver_yoneda_obj B (Spec (CommRingCat.of k)) hk T hsepT)
-  have hft : Space.IsLocallyOfFiniteType B (Spec (CommRingCat.of k)) hk Gs.obj.X.hom :=
+      (Space.isSeparatedOver_yoneda_obj B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk T hsepT)
+  have hft : Space.IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Gs.obj.X.hom :=
     (Space.isLocallyOfFiniteType_hom_iff_of_iso_yoneda Gs.obj.X T e).2 inferInstance
   let φ : Space.projectiveLineSiteObject k B hk ⟶ T :=
     Over.homMk (ObjectProperty.homMk g) (by ext1; exact hg)
@@ -129,7 +131,7 @@ theorem exists_eq_comp_of_projectiveSpace_to_grpObj (k : Type u) [Field k]
     exact h.trans ((Category.assoc _ _ _).symm.trans
       (congrArg (fun f => f ≫ c) (Space.terminalSpace_obj_isTerminal.hom_ext _ _)))
   let σ := Yoneda.fullyFaithful.preimage (c ≫ e.inv)
-  have h2 : φ = Space.toBaseTerminal B (Spec (CommRingCat.of k)) hk _ ≫ σ := by
+  have h2 : φ = Space.toBaseTerminal B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _ ≫ σ := by
     apply yoneda.map_injective
     rw [Functor.map_comp, Yoneda.fullyFaithful.map_preimage,
       show yoneda.map φ = _ from (Iso.eq_comp_inv e).2 h1]
@@ -146,42 +148,43 @@ of `ℙ¹_k` to one point of `G`.
 The composite `ℙ¹_k ⟶ X` factors through `Spec Γ(ℙ¹_k, ⊤) ≅ Spec k`, so `g` lifts to a morphism
 over `Spec k` into the base change of `G`, which is constant by
 `AlgebraicGeometry.exists_eq_comp_of_projectiveSpace_to_grpObj`. -/
-theorem exists_eq_of_projectiveLineProj_to_grpObj {X : Scheme.{u}} (G : Over X) [GrpObj G]
-    [IsSeparated G.hom] [LocallyOfFiniteType G.hom] {k : Type u} [Field k]
+theorem exists_eq_of_projectiveLineProj_to_grpObj {X : AlgebraicGeometry.Scheme.{u}} (G : Over X) [GrpObj G]
+    [AlgebraicGeometry.IsSeparated G.hom] [AlgebraicGeometry.LocallyOfFiniteType G.hom] {k : Type u} [Field k]
     (g : projectiveLineProj k ⟶ G.left) (x : X) (hx : ∀ z, G.hom (g z) = x) :
     ∃ y : G.left, ∀ z, g z = y := by
   classical
   let P := projectiveSpaceOverRing 1 (CommRingCat.of k)
-  let π := P ↘ Spec (CommRingCat.of k)
+  let π := P ↘ AlgebraicGeometry.Spec (CommRingCat.of k)
   let ι := Stacks.ProjectiveCohomology.projModelIso k 1
   let g₀ : P ⟶ G.left := ι.inv ≫ g
   obtain ⟨t₀, ht₀⟩ := exists_eq_toSpecΓ_comp_of_forall_eq (g₀ ≫ G.hom) x (fun z => hx _)
   have : IsIso π.appTop :=
     isIso_appTop_structureMorphism_projectiveSpaceOverRing 1 _
-  have hP : P.toSpecΓ = π ≫ (Spec (CommRingCat.of k)).toSpecΓ ≫ inv (Spec.map π.appTop) := by
-    rw [← Category.assoc, Scheme.toSpecΓ_naturality, Category.assoc, IsIso.hom_inv_id,
+  have hP : P.toSpecΓ = π ≫ (AlgebraicGeometry.Spec (CommRingCat.of k)).toSpecΓ ≫ inv (AlgebraicGeometry.Spec.map π.appTop) := by
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc, IsIso.hom_inv_id,
       Category.comp_id]
-  let t := (Spec (CommRingCat.of k)).toSpecΓ ≫ inv (Spec.map π.appTop) ≫ t₀
+  let t := (AlgebraicGeometry.Spec (CommRingCat.of k)).toSpecΓ ≫ inv (AlgebraicGeometry.Spec.map π.appTop) ≫ t₀
   have ht : g₀ ≫ G.hom = π ≫ t := by
     rw [ht₀, hP]
     simp only [t, Category.assoc]
   let Gk := (Over.pullback t).obj G
-  have : IsSeparated Gk.hom := inferInstanceAs (IsSeparated (pullback.snd G.hom t))
-  have : LocallyOfFiniteType Gk.hom :=
-    inferInstanceAs (LocallyOfFiniteType (pullback.snd G.hom t))
+  have : AlgebraicGeometry.IsSeparated Gk.hom := inferInstanceAs (AlgebraicGeometry.IsSeparated (pullback.snd G.hom t))
+  have : AlgebraicGeometry.LocallyOfFiniteType Gk.hom :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (pullback.snd G.hom t))
   obtain ⟨s, hs⟩ := exists_eq_comp_of_projectiveSpace_to_grpObj k Gk
     (pullback.lift g₀ π ht) (pullback.lift_snd _ _ _)
   have hg₀ : g₀ = π ≫ s ≫ pullback.fst G.hom t := by
     rw [← Category.assoc, ← hs]
     exact (pullback.lift_fst _ _ _).symm
-  obtain ⟨p⟩ : Nonempty (Spec (CommRingCat.of k)) := inferInstance
+  obtain ⟨p⟩ : Nonempty (AlgebraicGeometry.Spec (CommRingCat.of k)) := inferInstance
   refine ⟨(s ≫ pullback.fst G.hom t) p, fun z => ?_⟩
   have hz : g z = g₀ (ι.hom z) := by
     change g z = g (ι.inv (ι.hom z))
-    rw [← Scheme.Hom.comp_apply ι.hom ι.inv z, ι.hom_inv_id]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply ι.hom ι.inv z, ι.hom_inv_id]
     rfl
-  rw [hz, hg₀, Scheme.Hom.comp_apply, Subsingleton.elim (π (ι.hom z)) p]
+  rw [hz, hg₀, AlgebraicGeometry.Scheme.Hom.comp_apply, Subsingleton.elim (π (ι.hom z)) p]
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -29,22 +29,24 @@ spectrum of a Noetherian local ring" of the proof, in the direction it is used.
 * `AlgebraicGeometry.Space.isZero_stalk_rightDerived_tensorPow_of_isZero`: the reduction.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.modules_enoughInjectives
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.CategoryTheory.MonoidalCategory
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Inverse image of a twist.** `q^*(ℱ ⊗ ℒ^{⊗ d}) ≅ (q^*ℱ) ⊗ (q^*ℒ)^{⊗ d}`, the right side in
 the spelling of the iterated twist. -/
@@ -59,10 +61,10 @@ def modulePullbackTensorPowIso {X X' : AlgebraicSpaces B S hS} (q : X' ⟶ X)
 
 /-- **The twists of a quasi-coherent module by an invertible module are quasi-coherent.** -/
 theorem isQuasicoherentOnSite_tensor_tensorPow {X : AlgebraicSpaces B S hS}
-    (F L : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F L : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     [Stacks.SheafOfModules.IsInvertible (structureSheaf B S hS X.obj X.property).obj
       (structureRingPresheaf_isSheaf B S hS X.obj X.property) L] (d : ℕ) :
-    (F ⊗ tensorPow B S hS L d).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (F ⊗ tensorPow B S hS L d)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso (twistPowFunctorObjIso L F d)
     (isQuasicoherentOnSite_twistPowFunctor_obj F L hF
       (isQuasicoherentOnSite_of_isInvertible B S hS X L
@@ -75,7 +77,7 @@ theorem isZero_stalk_rightDerived_tensorPow_of_isZero (Y : BigFppfOver B S hS)
     [_root_.AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B S hS).obj Y)]
     (y : (BigFppfOver.toScheme B S hS).obj Y) {X : AlgebraicSpaces B S hS}
     (f : X ⟶ representedAlgebraicSpace B S hS Y) (hf : IsProper B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (L : Modules.{u, u} B S hS X.obj X.property)
     [Stacks.SheafOfModules.IsInvertible (structureSheaf B S hS X.obj X.property).obj
       (structureRingPresheaf_isSheaf B S hS X.obj X.property) L]
@@ -118,14 +120,14 @@ theorem isProper_stalkBaseChange : IsProper B S hS f'.hom :=
 /-- The spectrum `Spec 𝒪_{Y,y}` of a local ring of a Noetherian scheme is locally
 Noetherian. -/
 instance isLocallyNoetherian_stalkPointObject :
-    IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (stalkPointObject Y y)) :=
-  inferInstanceAs (IsLocallyNoetherian
-    (Spec (.of (((BigFppfOver.toScheme B S hS).obj Y).presheaf.stalk y))))
+    AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (stalkPointObject Y y)) :=
+  inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian
+    (AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B S hS).obj Y).presheaf.stalk y))))
 
 include hf sq in
 /-- The base change to `Spec 𝒪_{Y,y}` is locally Noetherian. -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian_stalkBaseChange :
-    HasEtaleLocalProperty B S hS X'.obj (fun V : Scheme.{u} => IsLocallyNoetherian V) :=
+    HasEtaleLocalProperty B S hS X'.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V) :=
   (isNoetherian_of_isProper_schemeSpace B S hS B.contains_terminal inferInstance inferInstance
     f' (isProper_stalkBaseChange hf sq)).2.2
 
@@ -147,7 +149,7 @@ include hf sq in
 theorem isCoherent_stalkBaseChange (F : Modules.{u, u} B S hS X.obj X.property)
     (hF : IsCoherent B S hS X.obj X.property F) :
     IsCoherent B S hS X'.obj X'.property ((modulePullback B S hS q').obj F) :=
-  have : Fact (HasEtaleLocalProperty B S hS X'.obj (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
+  have : Fact (HasEtaleLocalProperty B S hS X'.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :=
     ⟨hasEtaleLocalProperty_isLocallyNoetherian_stalkBaseChange hf sq⟩
   isCoherent_modulePullback B S hS q' F hF
 
@@ -178,12 +180,12 @@ end Local
 /-- The kernel of `Γ(T, 𝒪_T) ⟶ Γ(P, 𝒪_P)` along a morphism `ι : P ⟶ T` to an affine locally
 Noetherian object is finitely generated: it has a finite family of generators. -/
 theorem exists_fin_span_eq_ker {P T : BigFppfOver B S hS} (ι : P ⟶ T)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)] :
     ∃ (r : ℕ) (x : Fin r → Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)),
       Ideal.span (Set.range x) = RingHom.ker ((BigFppfOver.toScheme B S hS).map ι).appTop.hom := by
   have : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) :=
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
   exact Submodule.fg_iff_exists_fin_generating_family.1
     (IsNoetherian.noetherian (RingHom.ker ((BigFppfOver.toScheme B S hS).map ι).appTop.hom))
 
@@ -191,11 +193,12 @@ theorem exists_fin_span_eq_ker {P T : BigFppfOver B S hS} (ι : P ⟶ T)
 instance isNoetherianRing_residuePointObject (Y : BigFppfOver B S hS)
     (y : (BigFppfOver.toScheme B S hS).obj Y) :
     IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj (residuePointObject Y y), ⊤) :=
-  haveI : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (residuePointObject Y y)) :=
-    inferInstanceAs (IsLocallyNoetherian
-      (Spec (.of (((BigFppfOver.toScheme B S hS).obj Y).residueField y))))
-  IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
+  haveI : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (residuePointObject Y y)) :=
+    inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian
+      (AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B S hS).obj Y).residueField y))))
+  AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

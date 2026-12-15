@@ -42,6 +42,7 @@ derivations of `Q` killed by the source map.
 * `AlgebraicGeometry.Stack.GroupoidLift.rel_iff_mem_S`: the relation is membership in `S`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -702,3 +703,4 @@ end Chart
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

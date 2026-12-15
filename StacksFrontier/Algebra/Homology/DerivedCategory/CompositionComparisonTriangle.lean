@@ -60,8 +60,8 @@ theorem unit_comp_rightDerivedFunctorPlusCompIsoOfIso_hom (F : X ⥤ Y) (G : Y �
     rw [rightDerivedFunctorPlusIsoOfCompIso, rightDerivedNatIso_inv]
     exact rightDerivedNatTrans_app _ _ _ _ _ _ K
   dsimp only [rightDerivedFunctorPlusCompIsoOfIso, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app]
-  rw [← Category.assoc, h1, Category.assoc, rightDerivedFunctorPlusCompIso_hom,
-    rightDerivedFunctorPlusComp_fac_app, ← Category.assoc, ← Functor.map_comp]
+  rw [← Category.assoc, h1, Category.assoc, CategoryTheory.Functor.rightDerivedFunctorPlusCompIso_hom,
+    CategoryTheory.Functor.rightDerivedFunctorPlusComp_fac_app, ← Category.assoc, ← Functor.map_comp]
   congr 2
   simp [mapHomotopyCategoryPlusIsoOfCompIso]
 

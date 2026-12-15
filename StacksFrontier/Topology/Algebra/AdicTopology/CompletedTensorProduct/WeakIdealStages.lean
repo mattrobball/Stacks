@@ -73,12 +73,13 @@ a member of the inverse limit, and surjectivity holds already on the dense image
 * [Stacks Project, Tag 0GB4](https://stacks.math.columbia.edu/tag/0GB4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace TopologicalRing
 
 open Filter
-open scoped TensorProduct Topology
+open scoped _root_.TensorProduct Topology
 
 section
 
@@ -295,3 +296,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

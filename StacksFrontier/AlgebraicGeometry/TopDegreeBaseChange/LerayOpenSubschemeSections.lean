@@ -134,7 +134,7 @@ a route that does not use this file.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HigherDirectImage
   (moduleRestriction modulePushforwardRestrictIso heq_val_map_eqToHom
     modulePushforwardRestrictIso_hom_app_val_app_heq)

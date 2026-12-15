@@ -41,9 +41,10 @@ is the hypothesis of Stacks 0850 over `AlgebraicGeometry.Space.MorphismDescentSi
 * [Stacks Project, Tag 084W](https://stacks.math.columbia.edu/tag/084W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -65,10 +66,10 @@ theorem exists_iso_diagonal_comp_eq_pullbackLift_diagonal
     {X₀ Y₀ Z₀ Z₁ : C}
     (a : X₀ ⟶ Z₀) (b : Y₀ ⟶ Z₀) (t : Z₁ ⟶ Z₀)
     (f : X₀ ⟶ Y₀) (hfb : f ≫ b = a)
-    (F : pullback t a ⟶ pullback t b)
+    (F : Limits.pullback t a ⟶ Limits.pullback t b)
     (hFfst : F ≫ pullback.fst t b = pullback.fst t a)
     (hFsnd : F ≫ pullback.snd t b = pullback.snd t a ≫ f) :
-    ∃ e : pullback F F ≅ pullback t (pullback.fst f f ≫ a),
+    ∃ e : Limits.pullback F F ≅ Limits.pullback t (pullback.fst f f ≫ a),
       pullback.diagonal F ≫ e.hom =
         pullback.lift (pullback.fst t a) (pullback.snd t a ≫ pullback.diagonal f) (by
           simpa [Category.assoc] using (pullback.condition (f := t) (g := a))) := by
@@ -80,7 +81,7 @@ theorem exists_iso_diagonal_comp_eq_pullbackLift_diagonal
       (pullback.snd F F ≫ pullback.snd t a) ≫ f := by
     rw [Category.assoc, Category.assoc, ← hFsnd, ← Category.assoc, pullback.condition,
       Category.assoc]
-  let d₀ : pullback F F ⟶ pullback f f :=
+  let d₀ : Limits.pullback F F ⟶ Limits.pullback f f :=
     pullback.lift (pullback.fst F F ≫ pullback.snd t a) (pullback.snd F F ≫ pullback.snd t a) wd
   have hd₀₁ : d₀ ≫ pullback.fst f f = pullback.fst F F ≫ pullback.snd t a :=
     pullback.lift_fst _ _ _
@@ -88,7 +89,7 @@ theorem exists_iso_diagonal_comp_eq_pullbackLift_diagonal
     pullback.lift_snd _ _ _
   have we : (pullback.fst F F ≫ pullback.fst t a) ≫ t = d₀ ≫ pullback.fst f f ≫ a := by
     rw [← Category.assoc d₀, hd₀₁, Category.assoc, Category.assoc, pullback.condition]
-  let e : pullback F F ⟶ pullback t (pullback.fst f f ≫ a) :=
+  let e : Limits.pullback F F ⟶ Limits.pullback t (pullback.fst f f ≫ a) :=
     pullback.lift (pullback.fst F F ≫ pullback.fst t a) d₀ we
   have he₁ : e ≫ pullback.fst t (pullback.fst f f ≫ a) = pullback.fst F F ≫ pullback.fst t a :=
     pullback.lift_fst _ _ _
@@ -101,9 +102,9 @@ theorem exists_iso_diagonal_comp_eq_pullbackLift_diagonal
       (pullback.snd t (pullback.fst f f ≫ a) ≫ pullback.snd f f) ≫ a := by
     rw [Category.assoc, ← hdiag]
     exact pullback.condition
-  let x₁ : pullback t (pullback.fst f f ≫ a) ⟶ pullback t a :=
+  let x₁ : Limits.pullback t (pullback.fst f f ≫ a) ⟶ Limits.pullback t a :=
     pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ pullback.fst f f) w₁
-  let x₂ : pullback t (pullback.fst f f ≫ a) ⟶ pullback t a :=
+  let x₂ : Limits.pullback t (pullback.fst f f ≫ a) ⟶ Limits.pullback t a :=
     pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ pullback.snd f f) w₂
   have hx₁₁ : x₁ ≫ pullback.fst t a = pullback.fst t (pullback.fst f f ≫ a) :=
     pullback.lift_fst _ _ _
@@ -117,7 +118,7 @@ theorem exists_iso_diagonal_comp_eq_pullbackLift_diagonal
     apply pullback.hom_ext
     · simp only [Category.assoc, hFfst, hx₁₁, hx₂₁]
     · simp only [Category.assoc, hFsnd, reassoc_of% hx₁₂, reassoc_of% hx₂₂, pullback.condition]
-  let k : pullback t (pullback.fst f f ≫ a) ⟶ pullback F F := pullback.lift x₁ x₂ hcomp
+  let k : Limits.pullback t (pullback.fst f f ≫ a) ⟶ Limits.pullback F F := pullback.lift x₁ x₂ hcomp
   have hk₁ : k ≫ pullback.fst F F = x₁ := pullback.lift_fst _ _ _
   have hk₂ : k ≫ pullback.snd F F = x₂ := pullback.lift_snd _ _ _
   have hδ₁ : pullback.diagonal F ≫ pullback.fst F F = 𝟙 _ := pullback.diagonal_fst F
@@ -149,16 +150,17 @@ theorem exists_iso_diagonal_comp_eq_pullbackLift_diagonal
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_SeparatedMorphismDiagonalDescent
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 /-- Pullbacks of presheaves on the big fppf site, found directly. -/
 local instance (priority := high) hasPullback_presheaf_SeparatedMorphismDiagonalDescent
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -168,19 +170,19 @@ local instance (priority := high) hasPullback_presheaf_SeparatedMorphismDiagonal
 then `F` is separated exactly when the base change along `t` of the diagonal of `f` is a closed
 immersion. -/
 theorem isClosedImmersion_baseChange_diagonal_iff
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X₀ Y₀ Z₀ Z₁ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (a : X₀ ⟶ Z₀) (b : Y₀ ⟶ Z₀) (t : Z₁ ⟶ Z₀)
     (f : X₀ ⟶ Y₀) (hfb : f ≫ b = a)
-    (F : pullback t a ⟶ pullback t b)
+    (F : Limits.pullback t a ⟶ Limits.pullback t b)
     (hFfst : F ≫ pullback.fst t b = pullback.fst t a)
     (hFsnd : F ≫ pullback.snd t b = pullback.snd t a ≫ f) :
     IsClosedImmersion B S hS
         (pullback.lift (pullback.fst t a) (pullback.snd t a ≫ pullback.diagonal f) (by
           simpa [Category.assoc] using (pullback.condition (f := t) (g := a))) :
-            pullback t a ⟶ pullback t (pullback.fst f f ≫ a)) ↔
+            Limits.pullback t a ⟶ Limits.pullback t (pullback.fst f f ≫ a)) ↔
       IsSeparated B S hS F := by
-  obtain ⟨e, he⟩ := exists_iso_diagonal_comp_eq_pullbackLift_diagonal a b t f hfb F hFfst hFsnd
+  obtain ⟨e, he⟩ := CategoryTheory.Limits.exists_iso_diagonal_comp_eq_pullbackLift_diagonal a b t f hfb F hFfst hFsnd
   rw [← he]
   exact MorphismProperty.cancel_right_of_respectsIso _ _ _
 
@@ -188,8 +190,8 @@ theorem isClosedImmersion_baseChange_diagonal_iff
 
 namespace MorphismDescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : MorphismDescentSituation B S hS hZ I)
 
 /-- **Situation 084W for the relative diagonal.** The same system of bases and distinguished
@@ -203,7 +205,7 @@ noncomputable def diagonal : MorphismDescentSituation B S hS hZ I where
   limit_isAlgebraicSpace := D.limit_isAlgebraicSpace
   initial := D.initial
   source₀ := D.source₀
-  target₀ := pullback D.map₀ D.map₀
+  target₀ := Limits.pullback D.map₀ D.map₀
   sourceToBase := D.sourceToBase
   targetToBase := pullback.fst D.map₀ D.map₀ ≫ D.sourceToBase
   map₀ := pullback.diagonal D.map₀
@@ -269,3 +271,4 @@ end MorphismDescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

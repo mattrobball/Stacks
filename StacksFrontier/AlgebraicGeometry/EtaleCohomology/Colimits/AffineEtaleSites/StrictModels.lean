@@ -22,7 +22,7 @@ universe v u
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Etale.isStableUnderComposition
 
@@ -606,9 +606,9 @@ private lemma smallModelTopology_finite (hc : IsLimit c) (i : Iᵒᵖ)
       S ∈ (smallModelTopology D c B hD hX hc i).toPrecoverage A ∧
       S ∈ Precoverage.finite (SmallModelAt D c B hD hX i) A := by
   let e := (smallModelEquiv D c B hD hX hc i).symm
-  obtain ⟨ι, hι, V, f, hle, hcov⟩ := finite_refinement_equiv e
+  obtain ⟨ι, hι, V, f, hle, hcov⟩ := AlgebraicGeometry.finite_refinement_equiv e
     (AlgebraicGeometry.SmallAffineEtale.topology B (D.obj i) (hD i)) hR
-    (fun h => finite_refinement_smallAffineEtale B (D.obj i) (hD i) h)
+    (fun h => AlgebraicGeometry.finite_refinement_smallAffineEtale B (D.obj i) (hD i) h)
   let := hι
   exact ⟨Presieve.ofArrows V f, (Sieve.generate_le_iff _ _).mp hle,
     hcov, Precoverage.ofArrows_mem_finite V f⟩
@@ -700,9 +700,9 @@ private noncomputable def smallModelRestrictEtaleIso (hc : IsLimit c)
 
 private lemma smallModelRestrict_morphismOfSites (hc : IsLimit c)
     {i j : Iᵒᵖ} (a : i ⟶ j) :
-    (smallModelRestrict D c B hD hX a).IsMorphismOfSites
+    (CategoryTheory.Functor.IsMorphismOfSites (smallModelRestrict D c B hD hX a)
       (smallModelTopology D c B hD hX hc j)
-      (smallModelTopology D c B hD hX hc i) := by
+      (smallModelTopology D c B hD hX hc i)) := by
   have := smallModelToEtale_continuous D c B hD hX hc i
   have := smallModelToEtale_continuous D c B hD hX hc j
   have := smallModelToEtale_sheafEquiv D c B hD hX hc i
@@ -749,7 +749,7 @@ private lemma smallModelToLimit_continuous (hc : IsLimit c) (i : Iᵒᵖ) :
 private lemma modelSource_mem (B : AlgebraicGeometry.BigEtaleSite.{u}) {S : Scheme.{u}}
     (hS : B.Contains S) (A : Over S) [CompactSpace A.left]
     [LocallyOfFiniteType A.hom] : B.Contains A.left :=
-  (Scheme.size_le_of_locallyOfFiniteType A.hom).trans_lt hS
+  (AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType A.hom).trans_lt hS
 
 /-- An affine étale scheme over a bounded base defines an object of its affine étale site. -/
 private noncomputable def boundedAffineEtaleObject (B : AlgebraicGeometry.BigEtaleSite.{u})

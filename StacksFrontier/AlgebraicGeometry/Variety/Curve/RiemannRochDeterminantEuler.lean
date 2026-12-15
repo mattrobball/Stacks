@@ -80,15 +80,17 @@ of Stacks 0B38.
 * [Stacks Project, Tag 02U0](https://stacks.math.columbia.edu/tag/02U0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Chow
+open _root_.CategoryTheory Stacks.Chow
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsProper p]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p]
 
 /-- **The first Chern class component rule of `ℰ`, read at its determinant.** This is
 `AlgebraicGeometry.curveDeterminantChernRule`: the rule of Stacks 02SO at the top exterior power
@@ -142,7 +144,7 @@ equality of [Stacks, Tag 0DJ5]. -/
 public theorem eulerCharacteristic_eq_curveChernDegreeOfDeterminant_add
     (hdim : topologicalKrullDim X ≤ 1) (E : X.Modules) (r : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r]
-    [E.IsCoherent] [(SheafOfModules.unit X.ringCatSheaf).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent E)] [(Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf))]
     (hdet : curveDegree k p hdim E r =
       @curveDegree k _ X p _ hdim (Scheme.Modules.exteriorPower E (r : ℤ)) 1
         (Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower_self E r)) :
@@ -171,7 +173,7 @@ Equation 0BRZ at every rank, with the first Chern class of [Stacks, Tag 02U0], i
 public theorem eulerCharacteristic_eq_curveChernDegreeOfDeterminant_add_rank_one
     (hdim : topologicalKrullDim X ≤ 1) (E : X.Modules)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E 1]
-    [E.IsCoherent] [(SheafOfModules.unit X.ringCatSheaf).IsCoherent] :
+    [(Root.SheafOfModules.IsCoherent E)] [(Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf))] :
     eulerCharacteristic k p E =
       curveChernDegreeOfDeterminant k p hdim E 1 +
         ((1 : ℕ) : ℤ) * eulerCharacteristic k p (SheafOfModules.unit X.ringCatSheaf) :=
@@ -181,3 +183,4 @@ public theorem eulerCharacteristic_eq_curveChernDegreeOfDeterminant_add_rank_one
 end AlgebraicGeometry
 
 end
+end Stacks

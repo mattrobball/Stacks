@@ -29,15 +29,17 @@ satisfying both unit laws (`CategoryTheory.OplaxOfAssoc`).
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -45,7 +47,7 @@ attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preserves
 
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X X' : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X X' : AlgebraicSpaces B S hS}
 
 /-- Naturality of Stacks 07A4 in the first variable. -/
 theorem smallEtaleDerivedPullbackTensorIso_naturality_left (g : X' ⟶ X)
@@ -90,7 +92,7 @@ def smallEtaleDerivedPullbackOplaxMonoidal (g : X' ⟶ X) :
     (ringedToposStructureRingSheaf B S hS X))) := smallEtaleDerivedMonoidal X
   letI : MonoidalCategory (DerivedCategory (SheafOfModules.{u}
     (ringedToposStructureRingSheaf B S hS X'))) := smallEtaleDerivedMonoidal X'
-  OplaxOfAssoc.oplaxMonoidal (smallEtaleDerivedModulePullback B S hS g)
+  CategoryTheory.OplaxOfAssoc.oplaxMonoidal (smallEtaleDerivedModulePullback B S hS g)
     (fun K L => (smallEtaleDerivedPullbackTensorIso g).hom.app (K, L))
     (fun f L => smallEtaleDerivedPullbackTensorIso_naturality_left g f L)
     (fun K f => smallEtaleDerivedPullbackTensorIso_naturality_right g K f)
@@ -108,7 +110,7 @@ theorem isIso_smallEtaleDerivedPullbackOplaxMonoidal_η (g : X' ⟶ X) :
     (ringedToposStructureRingSheaf B S hS X))) := smallEtaleDerivedMonoidal X
   let : MonoidalCategory (DerivedCategory (SheafOfModules.{u}
     (ringedToposStructureRingSheaf B S hS X'))) := smallEtaleDerivedMonoidal X'
-  OplaxOfAssoc.isIso_counit (smallEtaleDerivedModulePullback B S hS g)
+  CategoryTheory.OplaxOfAssoc.isIso_counit (smallEtaleDerivedModulePullback B S hS g)
     (fun K L => (smallEtaleDerivedPullbackTensorIso g).hom.app (K, L))
     (smallEtaleDerivedModulePullbackUnitIso g)
 
@@ -140,3 +142,4 @@ theorem smallEtaleDerivedPullbackMonoidal_δ (g : X' ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

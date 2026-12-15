@@ -41,14 +41,16 @@ compose to the identity — which the degree-`p` short complex functor then carr
 pair, the hypothesis the glue takes. It is checked degreewise, where it is `ε.hom_inv_id_app`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ShortComplex
 
-open Category Limits
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits
 
 variable {C₁ C₂ C₃ C₄ C₅ : Type*} [Category* C₁] [Category* C₂] [Category* C₃] [Category* C₄]
-  [Category* C₅] [Abelian C₁] [Abelian C₂] [Abelian C₃] [Abelian C₄] [Abelian C₅]
+  [Category* C₅] [CategoryTheory.Abelian C₁] [CategoryTheory.Abelian C₂] [CategoryTheory.Abelian C₃] [CategoryTheory.Abelian C₄] [CategoryTheory.Abelian C₅]
   (L : C₁ ⥤ C₃) (Fp : C₃ ⥤ C₄) (F : C₁ ⥤ C₂) (R : C₂ ⥤ C₄) (P : C₄ ⥤ C₅)
   [L.Additive] [Fp.Additive] [F.Additive] [R.Additive] [P.Additive]
   (ε : L ⋙ Fp ≅ F ⋙ R) {ι : Type*} (cs : ComplexShape ι) (p : ι)
@@ -80,7 +82,7 @@ theorem mapHomologyIso_glue_mapHomologicalComplex
         P.map ((((F.mapHomologicalComplex cs).obj I).sc p).mapHomologyIso R).hom ≫
         ((((F.mapHomologicalComplex cs).obj I).sc p).mapHomologyIso (R ⋙ P)).inv ≫
         (HomologicalComplex.homologyFunctor C₅ cs p).map
-          (((Functor.whiskerRight ε.inv P).mapHomologicalComplex cs).app I) =
+          (((CategoryTheory.Functor.whiskerRight ε.inv P).mapHomologicalComplex cs).app I) =
       ((((Fp.mapHomologicalComplex cs).obj J).sc p).mapHomologyIso P).inv ≫
         ((Fp ⋙ P).mapHomologicalComplex cs ⋙
           HomologicalComplex.homologyFunctor C₅ cs p).map γ := by
@@ -99,3 +101,4 @@ theorem mapHomologyIso_glue_mapHomologicalComplex
 end CategoryTheory.ShortComplex
 
 end
+end Stacks

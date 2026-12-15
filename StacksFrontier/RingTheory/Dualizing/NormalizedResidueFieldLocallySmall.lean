@@ -52,9 +52,10 @@ discharged by `AlgebraicGeometry.RationalSingularitySituation.isCohenMacaulayLoc
 * [Stacks Project, Tag 0AWS](https://stacks.math.columbia.edu/tag/0AWS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -97,3 +98,4 @@ theorem nonempty_derivedHom_residueField_iso_single_of_cohenMacaulay
 end Dualizing
 
 end
+end Stacks

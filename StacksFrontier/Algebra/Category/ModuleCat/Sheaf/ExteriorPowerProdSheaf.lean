@@ -111,15 +111,15 @@ namespace SheafOfModules.GradedAlgebra
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
-  {Osharp : Sheaf J CommRingCat.{w}} {A B : GradedAlgebra.{w, w} (toRingCat J Osharp)}
-  {M N : SheafOfModules.{w} (toRingCat J Osharp)}
+  {Osharp : Sheaf J CommRingCat.{w}} {A B : Stacks.SheafOfModules.GradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {M N : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- A unital homomorphism of sheaves of graded algebras which extends a morphism `f : M ⟶ N` of
 sheaves of modules carries the ordered product of the images of `s₀, …, s_{p-1}` under the
 degree-one generator of its source to the ordered product of the images of `f s₀, …, f s_{p-1}`
 under the degree-one generator of its target. -/
-theorem UnitalHom.app_homogeneousProd_comp {ii : M ⟶ A.piece 1} {kk : N ⟶ B.piece 1}
-    (g : UnitalHom A B) (f : M ⟶ N) (hg : ii ≫ g.app 1 = f ≫ kk) (V : Cᵒᵖ) (p : ℕ)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.UnitalHom.app_homogeneousProd_comp {ii : M ⟶ A.piece 1} {kk : N ⟶ B.piece 1}
+    (g : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B) (f : M ⟶ N) (hg : ii ≫ g.app 1 = f ≫ kk) (V : Cᵒᵖ) (p : ℕ)
     (s : Fin p → M.val.obj V) :
     (g.app (p : ℤ)).val.app V (A.toPresheafGradedAlgebra.homogeneousProd V p
         fun i => ii.val.app V (s i)) =
@@ -347,18 +347,18 @@ namespace SheafOfModules
 section Split
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {F G H : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {F G H : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- The stalk map of `g` applied to the germ of the image of a section under `f` is the germ of
 its image under any morphism `h` with `f ≫ g = h`. -/
-theorem stalkMapL_germ_comp (x : ↥X)
-    {M N P : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+theorem _root_.Stacks.SheafOfModules.stalkMapL_germ_comp (x : ↥X)
+    {M N P : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     (f : M ⟶ N) (g : N ⟶ P) (h : M ⟶ P) (hfg : f ≫ g = h) (U : Opens ↥X) (hx : x ∈ U)
     (m : M.val.obj (op U)) :
-    PresheafOfModules.stalkMapL x g.val
+    Stacks.PresheafOfModules.stalkMapL x g.val
         (TopCat.Presheaf.germ N.val.presheaf U x hx (f.val.app (op U) m)) =
       TopCat.Presheaf.germ P.val.presheaf U x hx (h.val.app (op U) m) :=
-  (PresheafOfModules.stalkMapL_germ x g.val U hx (f.val.app (op U) m)).trans
+  (Stacks.PresheafOfModules.stalkMapL_germ x g.val U hx (f.val.app (op U) m)).trans
     (congrArg (fun k : M ⟶ P => TopCat.Presheaf.germ P.val.presheaf U x hx (k.val.app (op U) m))
       hfg)
 
@@ -368,31 +368,31 @@ variable (iF : F ⟶ H) (pF : H ⟶ F) (iG : G ⟶ H) (pG : H ⟶ G)
 
 /-- The splitting of a stalk carries the germ of a section coming from `F` to that germ, placed
 in the first factor. -/
-theorem stalkProdEquivOfSplit_germ_left (x : ↥X) (U : Opens ↥X) (hx : x ∈ U)
+theorem _root_.Stacks.SheafOfModules.stalkProdEquivOfSplit_germ_left (x : ↥X) (U : Opens ↥X) (hx : x ∈ U)
     (m : F.val.obj (op U)) :
-    stalkProdEquivOfSplit x iF pF iG pG hF hG hFG hGF htot
+    Stacks.SheafOfModules.stalkProdEquivOfSplit x iF pF iG pG hF hG hFG hGF htot
         (TopCat.Presheaf.germ H.val.presheaf U x hx (iF.val.app (op U) m)) =
       LinearMap.inl ↑(TopCat.Presheaf.stalk Osharp.obj x)
         ↑(TopCat.Presheaf.stalk F.val.presheaf x) ↑(TopCat.Presheaf.stalk G.val.presheaf x)
         (TopCat.Presheaf.germ F.val.presheaf U x hx m) := by
-  rw [stalkProdEquivOfSplit_apply]
+  rw [Stacks.SheafOfModules.stalkProdEquivOfSplit_apply]
   refine Prod.ext ?_ ?_
-  · exact stalkMapL_germ_comp x iF pF (𝟙 F) hF U hx m
-  · exact (stalkMapL_germ_comp x iF pG 0 hFG U hx m).trans (map_zero _)
+  · exact Stacks.SheafOfModules.stalkMapL_germ_comp x iF pF (𝟙 F) hF U hx m
+  · exact (Stacks.SheafOfModules.stalkMapL_germ_comp x iF pG 0 hFG U hx m).trans (map_zero _)
 
 /-- The splitting of a stalk carries the germ of a section coming from `G` to that germ, placed
 in the second factor. -/
-theorem stalkProdEquivOfSplit_germ_right (x : ↥X) (U : Opens ↥X) (hx : x ∈ U)
+theorem _root_.Stacks.SheafOfModules.stalkProdEquivOfSplit_germ_right (x : ↥X) (U : Opens ↥X) (hx : x ∈ U)
     (m : G.val.obj (op U)) :
-    stalkProdEquivOfSplit x iF pF iG pG hF hG hFG hGF htot
+    Stacks.SheafOfModules.stalkProdEquivOfSplit x iF pF iG pG hF hG hFG hGF htot
         (TopCat.Presheaf.germ H.val.presheaf U x hx (iG.val.app (op U) m)) =
       LinearMap.inr ↑(TopCat.Presheaf.stalk Osharp.obj x)
         ↑(TopCat.Presheaf.stalk F.val.presheaf x) ↑(TopCat.Presheaf.stalk G.val.presheaf x)
         (TopCat.Presheaf.germ G.val.presheaf U x hx m) := by
-  rw [stalkProdEquivOfSplit_apply]
+  rw [Stacks.SheafOfModules.stalkProdEquivOfSplit_apply]
   refine Prod.ext ?_ ?_
-  · exact (stalkMapL_germ_comp x iG pF 0 hGF U hx m).trans (map_zero _)
-  · exact stalkMapL_germ_comp x iG pG (𝟙 G) hG U hx m
+  · exact (Stacks.SheafOfModules.stalkMapL_germ_comp x iG pF 0 hGF U hx m).trans (map_zero _)
+  · exact Stacks.SheafOfModules.stalkMapL_germ_comp x iG pG (𝟙 G) hG U hx m
 
 end Split
 
@@ -401,26 +401,26 @@ end Split
 section Germs
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {F : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (AF : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
+  {F : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (AF : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
 
 /-- The stalk map of `AlgebraicGeometry.SheafOfModules.stalkFunctor` and the stalk map
 `PresheafOfModules.stalkMapL` of the underlying presheaf of modules are the same function. Both
 send the germ of a section to the germ of its image, and every element of a stalk is a germ. -/
-theorem stalkMap_hom_eq_stalkMapL (x : ↥X)
-    {M N : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)} (f : M ⟶ N)
+theorem _root_.Stacks.SheafOfModules.stalkMap_hom_eq_stalkMapL (x : ↥X)
+    {M N : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)} (f : M ⟶ N)
     (m : ↑(TopCat.Presheaf.stalk M.val.presheaf x)) :
-    (AlgebraicGeometry.SheafOfModules.stalkMap
-        (toRingCat (Opens.grothendieckTopology ↥X) Osharp) x f).hom m =
-      PresheafOfModules.stalkMapL x f.val m := by
+    (Stacks.AlgebraicGeometry.SheafOfModules.stalkMap
+        (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) x f).hom m =
+      Stacks.PresheafOfModules.stalkMapL x f.val m := by
   obtain ⟨U, hU, s, rfl⟩ := TopCat.Presheaf.exists_germ_eq M.val.presheaf m
-  exact (AlgebraicGeometry.SheafOfModules.stalkMap_germ _ x f U hU s).trans
-    (PresheafOfModules.stalkMapL_germ x f.val U hU s).symm
+  exact (Stacks.AlgebraicGeometry.SheafOfModules.stalkMap_germ _ x f U hU s).trans
+    (Stacks.PresheafOfModules.stalkMapL_germ x f.val U hU s).symm
 
 /-- The germs at `x` of the wedges `s₀ ∧ ⋯ ∧ s_{p-1}` of local sections of `F`, as a subset of
 the stalk of `⋀ᵖ F`; each wedge is written with the data of the exterior algebra alone, as the
 ordered product of the images of the `sᵢ` under its degree-one generator. -/
-def germWedgeSet (p : ℕ) (x : ↥X) :
+def _root_.Stacks.SheafOfModules.germWedgeSet (p : ℕ) (x : ↥X) :
     Set ↑(TopCat.Presheaf.stalk (AF.exteriorPower p).val.presheaf x) :=
   {z | ∃ (U : Opens ↥X) (hx : x ∈ U) (s : Fin p → F.val.obj (op U)),
     z = TopCat.Presheaf.germ (AF.exteriorPower p).val.presheaf U x hx
@@ -430,11 +430,11 @@ def germWedgeSet (p : ℕ) (x : ↥X) :
 /-- Every wedge of germs is the germ of a wedge of local sections: a finite family of germs is a
 family of germs of sections over one common neighbourhood, and the comparison of Tag 01CH in
 degree `p` carries the germ of the wedge of those sections to the wedge of the germs. -/
-theorem symm_ιMulti_mem_germWedgeSet (p : ℕ) (x : ↥X)
+theorem _root_.Stacks.SheafOfModules.symm_ιMulti_mem_germWedgeSet (p : ℕ) (x : ↥X)
     (v : Fin p → ↑(TopCat.Presheaf.stalk F.val.presheaf x)) :
     (AF.exteriorPowerStalkEquiv p x).symm
         (exteriorPower.ιMulti ↑(TopCat.Presheaf.stalk Osharp.obj x) p v) ∈
-      germWedgeSet AF p x := by
+      Stacks.SheafOfModules.germWedgeSet AF p x := by
   choose U hU s hs using fun i : Fin p => TopCat.Presheaf.exists_germ_eq F.val.presheaf (v i)
   have hW : x ∈ (⨅ i, U i : Opens ↥X) := by
     have h : x ∈ (↑(⨅ i, U i) : Set ↥X) := by
@@ -443,7 +443,7 @@ theorem symm_ιMulti_mem_germWedgeSet (p : ℕ) (x : ↥X)
     exact h
   refine ⟨(⨅ i, U i : Opens ↥X), hW, fun i => F.val.map (homOfLE (iInf_le U i)).op (s i), ?_⟩
   refine (LinearEquiv.symm_apply_eq (AF.exteriorPowerStalkEquiv p x)).2 ?_
-  refine Eq.trans ?_ (exteriorPowerStalkEquiv_germ_homogeneousProd
+  refine Eq.trans ?_ (Stacks.SheafOfModules.exteriorPowerStalkEquiv_germ_homogeneousProd
     AF.exterior AF.exteriorGenerator AF.exterior_isExteriorAlgebra p x
     (⨅ i, U i : Opens ↥X) hW (fun i => F.val.map (homOfLE (iInf_le U i)).op (s i))).symm
   exact congrArg (exteriorPower.ιMulti ↑(TopCat.Presheaf.stalk Osharp.obj x) p)
@@ -454,19 +454,19 @@ theorem symm_ιMulti_mem_germWedgeSet (p : ℕ) (x : ↥X)
 `⋀ᵖ F` at `x` is `⋀ᵖ (F_x)` (Tag 01CH in degree `p`), in which the wedges of germs span, and
 every wedge of germs is a germ of a wedge of local sections
 (`SheafOfModules.symm_ιMulti_mem_germWedgeSet`). -/
-theorem span_germWedgeSet_eq_top (p : ℕ) (x : ↥X) :
-    Submodule.span ↑(TopCat.Presheaf.stalk Osharp.obj x) (germWedgeSet AF p x) = ⊤ := by
+theorem _root_.Stacks.SheafOfModules.span_germWedgeSet_eq_top (p : ℕ) (x : ↥X) :
+    Submodule.span ↑(TopCat.Presheaf.stalk Osharp.obj x) (Stacks.SheafOfModules.germWedgeSet AF p x) = ⊤ := by
   refine eq_top_iff.2 fun z _ => ?_
   have hspan : ∀ y ∈ Submodule.span ↑(TopCat.Presheaf.stalk Osharp.obj x)
         (Set.range (exteriorPower.ιMulti ↑(TopCat.Presheaf.stalk Osharp.obj x) p
           (M := ↑(TopCat.Presheaf.stalk F.val.presheaf x)))),
       (AF.exteriorPowerStalkEquiv p x).symm y ∈
-        Submodule.span ↑(TopCat.Presheaf.stalk Osharp.obj x) (germWedgeSet AF p x) := by
+        Submodule.span ↑(TopCat.Presheaf.stalk Osharp.obj x) (Stacks.SheafOfModules.germWedgeSet AF p x) := by
     intro y hy
     induction hy using Submodule.span_induction with
     | mem w hw =>
         obtain ⟨v, rfl⟩ := hw
-        exact Submodule.subset_span (symm_ιMulti_mem_germWedgeSet AF p x v)
+        exact Submodule.subset_span (Stacks.SheafOfModules.symm_ιMulti_mem_germWedgeSet AF p x v)
     | zero => rw [LinearEquiv.map_zero]; exact Submodule.zero_mem _
     | add a b _ _ ha hb => rw [LinearEquiv.map_add]; exact Submodule.add_mem _ ha hb
     | smul r a _ ha => rw [LinearEquiv.map_smul]; exact Submodule.smul_mem _ r ha
@@ -476,7 +476,7 @@ theorem span_germWedgeSet_eq_top (p : ℕ) (x : ↥X) :
 
 /-- Tag 01CH in degree `p`, for a package of the three algebras: the germ of the wedge
 `s₀ ∧ ⋯ ∧ s_{p-1}` of local sections goes to the wedge of the germs. -/
-theorem exteriorPowerStalkEquiv_germ_wedge (p : ℕ) (x : ↥X) (U : Opens ↥X) (hx : x ∈ U)
+theorem _root_.Stacks.SheafOfModules.exteriorPowerStalkEquiv_germ_wedge (p : ℕ) (x : ↥X) (U : Opens ↥X) (hx : x ∈ U)
     (s : Fin p → F.val.obj (op U)) :
     AF.exteriorPowerStalkEquiv p x
         (TopCat.Presheaf.germ (AF.exteriorPower p).val.presheaf U x hx
@@ -484,12 +484,12 @@ theorem exteriorPowerStalkEquiv_germ_wedge (p : ℕ) (x : ↥X) (U : Opens ↥X)
             fun i => AF.exteriorGenerator.val.app (op U) (s i))) =
       exteriorPower.ιMulti ↑(TopCat.Presheaf.stalk Osharp.obj x) p
         fun i => TopCat.Presheaf.germ F.val.presheaf U x hx (s i) :=
-  exteriorPowerStalkEquiv_germ_homogeneousProd AF.exterior AF.exteriorGenerator
+  Stacks.SheafOfModules.exteriorPowerStalkEquiv_germ_homogeneousProd AF.exterior AF.exteriorGenerator
     AF.exterior_isExteriorAlgebra p x U hx s
 
 /-- The inverse form of `SheafOfModules.exteriorPowerStalkEquiv_germ_wedge`: a wedge of germs of
 local sections is the germ of the wedge of those sections. -/
-theorem exteriorPowerStalkEquiv_symm_ιMulti_germ (p : ℕ) (x : ↥X) (U : Opens ↥X) (hx : x ∈ U)
+theorem _root_.Stacks.SheafOfModules.exteriorPowerStalkEquiv_symm_ιMulti_germ (p : ℕ) (x : ↥X) (U : Opens ↥X) (hx : x ∈ U)
     (s : Fin p → F.val.obj (op U)) :
     (AF.exteriorPowerStalkEquiv p x).symm
         (exteriorPower.ιMulti ↑(TopCat.Presheaf.stalk Osharp.obj x) p
@@ -497,11 +497,11 @@ theorem exteriorPowerStalkEquiv_symm_ιMulti_germ (p : ℕ) (x : ↥X) (U : Open
       TopCat.Presheaf.germ (AF.exteriorPower p).val.presheaf U x hx
         (AF.exterior.toPresheafGradedAlgebra.homogeneousProd (op U) p
           fun i => AF.exteriorGenerator.val.app (op U) (s i)) :=
-  (LinearEquiv.symm_apply_eq _).2 (exteriorPowerStalkEquiv_germ_wedge AF p x U hx s).symm
+  (LinearEquiv.symm_apply_eq _).2 (Stacks.SheafOfModules.exteriorPowerStalkEquiv_germ_wedge AF p x U hx s).symm
 
 /-- A wedge of local sections may be shrunk to a smaller neighbourhood of the point without
 changing its germ: restricting the sections and wedging again gives the same germ. -/
-theorem germ_homogeneousProd_res (p : ℕ) (x : ↥X) {U V : Opens ↥X} (hUV : V ≤ U)
+theorem _root_.Stacks.SheafOfModules.germ_homogeneousProd_res (p : ℕ) (x : ↥X) {U V : Opens ↥X} (hUV : V ≤ U)
     (hxU : x ∈ U) (hxV : x ∈ V) (s : Fin p → F.val.obj (op U)) :
     TopCat.Presheaf.germ (AF.exteriorPower p).val.presheaf U x hxU
         (AF.exterior.toPresheafGradedAlgebra.homogeneousProd (op U) p
@@ -526,17 +526,17 @@ end Germs
 section TwoBundles
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {F G : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (AF : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
-  (AG : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) G)
+  {F G : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (AF : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
+  (AG : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) G)
 
 /-- A pure tensor of two germs of wedges of local sections, pulled back along the comparison of
 Tag 01CB, is the germ of the image of the pure tensor of the two wedges restricted to a common
 neighbourhood. -/
-theorem tensorSheafStalkEquiv_symm_germ_wedge (p q : ℕ) (x : ↥X) {U V W : Opens ↥X}
+theorem _root_.Stacks.SheafOfModules.tensorSheafStalkEquiv_symm_germ_wedge (p q : ℕ) (x : ↥X) {U V W : Opens ↥X}
     (hWU : W ≤ U) (hWV : W ≤ V) (hxU : x ∈ U) (hxV : x ∈ V) (hxW : x ∈ W)
     (s : Fin p → F.val.obj (op U)) (t : Fin q → G.val.obj (op V)) :
-    (PresheafOfModules.tensorSheafStalkEquiv Osharp (AF.exteriorPower p)
+    (Stacks.PresheafOfModules.tensorSheafStalkEquiv Osharp (AF.exteriorPower p)
           (AG.exteriorPower q) x).symm
         (TopCat.Presheaf.germ (AF.exteriorPower p).val.presheaf U x hxU
             (AF.exterior.toPresheafGradedAlgebra.homogeneousProd (op U) p
@@ -544,16 +544,16 @@ theorem tensorSheafStalkEquiv_symm_germ_wedge (p q : ℕ) (x : ↥X) {U V W : Op
           TopCat.Presheaf.germ (AG.exteriorPower q).val.presheaf V x hxV
             (AG.exterior.toPresheafGradedAlgebra.homogeneousProd (op V) q
               fun j => AG.exteriorGenerator.val.app (op V) (t j))) =
-      PresheafOfModules.tensorSheafGerm Osharp (AF.exteriorPower p) (AG.exteriorPower q) x W hxW
+      Stacks.PresheafOfModules.tensorSheafGerm Osharp (AF.exteriorPower p) (AG.exteriorPower q) x W hxW
         (AF.exterior.toPresheafGradedAlgebra.homogeneousProd (op W) p
           fun i => AF.exteriorGenerator.val.app (op W) (F.val.map (homOfLE hWU).op (s i)))
         (AG.exterior.toPresheafGradedAlgebra.homogeneousProd (op W) q
           fun j => AG.exteriorGenerator.val.app (op W) (G.val.map (homOfLE hWV).op (t j))) := by
   refine (LinearEquiv.symm_apply_eq _).2 ?_
   refine Eq.trans (congrArg₂ (fun y z => y ⊗ₜ z)
-    (germ_homogeneousProd_res AF p x hWU hxU hxW s)
-    (germ_homogeneousProd_res AG q x hWV hxV hxW t)) ?_
-  exact (PresheafOfModules.tensorSheafStalkEquiv_tensorSheafGerm Osharp (AF.exteriorPower p)
+    (Stacks.SheafOfModules.germ_homogeneousProd_res AF p x hWU hxU hxW s)
+    (Stacks.SheafOfModules.germ_homogeneousProd_res AG q x hWV hxV hxW t)) ?_
+  exact (Stacks.PresheafOfModules.tensorSheafStalkEquiv_tensorSheafGerm Osharp (AF.exteriorPower p)
     (AG.exteriorPower q) x W hxW _ _).symm
 
 end TwoBundles
@@ -563,15 +563,15 @@ end TwoBundles
 section WedgeHom
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {F G H : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (AF : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
-  (AG : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) G)
-  (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) H)
+  {F G H : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (AF : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
+  (AG : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) G)
+  (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) H)
 
 /-- **The wedge product `⋀ᵖ F ⊗ ⋀^q G ⟶ ⋀^{p+q} H`** attached to morphisms `iF : F ⟶ H` and
 `iG : G ⟶ H`: tensor the two functorial maps on exterior powers, then multiply in the exterior
 algebra of `H`. -/
-noncomputable def prodWedgeHom (iF : F ⟶ H) (iG : G ⟶ H) (p q : ℕ) :
+noncomputable def _root_.Stacks.SheafOfModules.prodWedgeHom (iF : F ⟶ H) (iG : G ⟶ H) (p q : ℕ) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj (AF.exteriorPower p)).obj
         (AG.exteriorPower q) ⟶
       A.exteriorPower (p + q) :=
@@ -579,16 +579,16 @@ noncomputable def prodWedgeHom (iF : F ⟶ H) (iG : G ⟶ H) (p q : ℕ) :
       A.exterior_isExteriorAlgebra iF (p : ℤ))).app _ ≫
       ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj _).map
           (AG.exterior_isExteriorAlgebra.pieceMap A.exterior_isExteriorAlgebra iG (q : ℤ))) ≫
-    GradedAlgebra.mulSheaf A.exterior (p : ℤ) (q : ℤ)
+    Stacks.SheafOfModules.GradedAlgebra.mulSheaf A.exterior (p : ℤ) (q : ℤ)
 
 /-- **The wedge-product component morphism on a pure tensor of two wedges of local sections.**
 It takes the image of `(s₀ ∧ ⋯ ∧ s_{p-1}) ⊗ (t₀ ∧ ⋯ ∧ t_{q-1})` to the wedge
 `iF s₀ ∧ ⋯ ∧ iF s_{p-1} ∧ iG t₀ ∧ ⋯ ∧ iG t_{q-1}`, each wedge being written as the ordered
 product of the images of the sections under the relevant degree-one generator. -/
-theorem prodWedgeHom_tensorSheafUnit (iF : F ⟶ H) (iG : G ⟶ H) (p q : ℕ) (U : (Opens ↥X)ᵒᵖ)
+theorem _root_.Stacks.SheafOfModules.prodWedgeHom_tensorSheafUnit (iF : F ⟶ H) (iG : G ⟶ H) (p q : ℕ) (U : (Opens ↥X)ᵒᵖ)
     (s : Fin p → F.val.obj U) (t : Fin q → G.val.obj U) :
-    (prodWedgeHom AF AG A iF iG p q).val.app U
-        ((PresheafOfModules.tensorSheafUnit (AF.exteriorPower p) (AG.exteriorPower q)).app U
+    (Stacks.SheafOfModules.prodWedgeHom AF AG A iF iG p q).val.app U
+        ((Stacks.PresheafOfModules.tensorSheafUnit (AF.exteriorPower p) (AG.exteriorPower q)).app U
           (AF.exterior.toPresheafGradedAlgebra.homogeneousProd U p
               (fun i => AF.exteriorGenerator.val.app U (s i)) ⊗ₜ
             AG.exterior.toPresheafGradedAlgebra.homogeneousProd U q
@@ -604,22 +604,22 @@ theorem prodWedgeHom_tensorSheafUnit (iF : F ⟶ H) (iG : G ⟶ H) (p q : ℕ) (
       fun i => AF.exteriorGenerator.val.app U (s i))
     (AG.exterior.toPresheafGradedAlgebra.homogeneousProd U q
       fun j => AG.exteriorGenerator.val.app U (t j))
-  have hF := GradedAlgebra.UnitalHom.app_homogeneousProd_comp
+  have hF := Stacks.SheafOfModules.GradedAlgebra.UnitalHom.app_homogeneousProd_comp
     (AF.exterior_isExteriorAlgebra.map A.exterior_isExteriorAlgebra iF) iF
     (AF.exterior_isExteriorAlgebra.map_app_one A.exterior_isExteriorAlgebra iF) U p s
-  have hG := GradedAlgebra.UnitalHom.app_homogeneousProd_comp
+  have hG := Stacks.SheafOfModules.GradedAlgebra.UnitalHom.app_homogeneousProd_comp
     (AG.exterior_isExteriorAlgebra.map A.exterior_isExteriorAlgebra iG) iG
     (AG.exterior_isExteriorAlgebra.map_app_one A.exterior_isExteriorAlgebra iG) U q t
-  have hmul := GradedAlgebra.mulSheaf_unit A.exterior (p : ℤ) (q : ℤ) U
+  have hmul := Stacks.SheafOfModules.GradedAlgebra.mulSheaf_unit A.exterior (p : ℤ) (q : ℤ) U
     (A.exterior.toPresheafGradedAlgebra.homogeneousProd U p
       fun i => A.exteriorGenerator.val.app U (iF.val.app U (s i)))
     (A.exterior.toPresheafGradedAlgebra.homogeneousProd U q
       fun j => A.exteriorGenerator.val.app U (iG.val.app U (t j)))
   refine Eq.trans (congrArg
-    (fun z => (GradedAlgebra.mulSheaf A.exterior (p : ℤ) (q : ℤ)).val.app U z) hmap) ?_
+    (fun z => (Stacks.SheafOfModules.GradedAlgebra.mulSheaf A.exterior (p : ℤ) (q : ℤ)).val.app U z) hmap) ?_
   refine Eq.trans (congrArg
-    (fun z => (GradedAlgebra.mulSheaf A.exterior (p : ℤ) (q : ℤ)).val.app U
-      ((PresheafOfModules.tensorSheafUnit (A.exterior.piece (p : ℤ))
+    (fun z => (Stacks.SheafOfModules.GradedAlgebra.mulSheaf A.exterior (p : ℤ) (q : ℤ)).val.app U
+      ((Stacks.PresheafOfModules.tensorSheafUnit (A.exterior.piece (p : ℤ))
         (A.exterior.piece (q : ℤ))).app U z))
     (congrArg₂ (fun y z => y ⊗ₜ z) hF hG)) ?_
   exact hmul.trans (A.exterior.toPresheafGradedAlgebra.mul_homogeneousProd U p q
@@ -628,7 +628,7 @@ theorem prodWedgeHom_tensorSheafUnit (iF : F ⟶ H) (iG : G ⟶ H) (p q : ℕ) (
 
 
 /-- Applying a function pointwise to a concatenated family concatenates the images. -/
-private theorem comp_fin_append {α β : Type*} (f : α → β) {p q : ℕ} (a : Fin p → α)
+private theorem _root_.Stacks.SheafOfModules.comp_fin_append {α β : Type*} (f : α → β) {p q : ℕ} (a : Fin p → α)
     (b : Fin q → α) :
     (fun i => f (Fin.append a b i)) = Fin.append (fun i => f (a i)) fun j => f (b j) := by
   refine funext (Fin.addCases (fun i => ?_) fun j => ?_)
@@ -639,28 +639,28 @@ private theorem comp_fin_append {α β : Type*} (f : α → β) {p q : ℕ} (a :
 comparison of Tag 01CH in degree `n`, transport along the splitting of the stalk, the Künneth
 decomposition of an exterior power of a product of modules, and the degreewise comparisons of
 Tag 01CH for the two summands. -/
-theorem exteriorPowerStalkEquivDirectSumOfSplit_apply (n : ℕ) (x : ↥X)
+theorem _root_.Stacks.SheafOfModules.exteriorPowerStalkEquivDirectSumOfSplit_apply (n : ℕ) (x : ↥X)
     (iF : F ⟶ H) (pF : H ⟶ F) (iG : G ⟶ H) (pG : H ⟶ G)
     (hF : iF ≫ pF = 𝟙 F) (hG : iG ≫ pG = 𝟙 G) (hFG : iF ≫ pG = 0) (hGF : iG ≫ pF = 0)
     (htot : pF ≫ iF + pG ≫ iG = 𝟙 H)
     (z : ↑(TopCat.Presheaf.stalk (A.exteriorPower n).val.presheaf x)) :
-    exteriorPowerStalkEquivDirectSumOfSplit AF AG A n x iF pF iG pG hF hG hFG hGF
+    Stacks.SheafOfModules.exteriorPowerStalkEquivDirectSumOfSplit AF AG A n x iF pF iG pG hF hG hFG hGF
         htot z =
       DFinsupp.mapRange.linearEquiv (fun pq : {pq : ℕ × ℕ // pq.1 + pq.2 = n} =>
           TensorProduct.congr (AF.exteriorPowerStalkEquiv pq.val.1 x).symm
             (AG.exteriorPowerStalkEquiv pq.val.2 x).symm)
-        (exteriorPower.prodEquivDirectSum n
-          (exteriorPowerCongr n
-            (stalkProdEquivOfSplit x iF pF iG pG hF hG hFG hGF htot)
+        (Stacks.exteriorPower.prodEquivDirectSum n
+          (Stacks.exteriorPowerCongr n
+            (Stacks.SheafOfModules.stalkProdEquivOfSplit x iF pF iG pG hF hG hFG hGF htot)
             (A.exteriorPowerStalkEquiv n x z))) := rfl
 
 /-- The stalk map of the wedge-product component morphism, on the germ of the image of a pure
 tensor of two wedges of local sections: it is the germ of the wedge of the images of the `sᵢ`
 under `iF` followed by the images of the `tⱼ` under `iG`. -/
-theorem stalkMapL_prodWedgeHom_tensorSheafGerm (iF : F ⟶ H) (iG : G ⟶ H) (p q : ℕ) (x : ↥X)
+theorem _root_.Stacks.SheafOfModules.stalkMapL_prodWedgeHom_tensorSheafGerm (iF : F ⟶ H) (iG : G ⟶ H) (p q : ℕ) (x : ↥X)
     (U : Opens ↥X) (hx : x ∈ U) (s : Fin p → F.val.obj (op U)) (t : Fin q → G.val.obj (op U)) :
-    PresheafOfModules.stalkMapL x (prodWedgeHom AF AG A iF iG p q).val
-        (PresheafOfModules.tensorSheafGerm Osharp (AF.exteriorPower p) (AG.exteriorPower q) x U hx
+    Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.prodWedgeHom AF AG A iF iG p q).val
+        (Stacks.PresheafOfModules.tensorSheafGerm Osharp (AF.exteriorPower p) (AG.exteriorPower q) x U hx
           (AF.exterior.toPresheafGradedAlgebra.homogeneousProd (op U) p
             fun i => AF.exteriorGenerator.val.app (op U) (s i))
           (AG.exterior.toPresheafGradedAlgebra.homogeneousProd (op U) q
@@ -670,15 +670,15 @@ theorem stalkMapL_prodWedgeHom_tensorSheafGerm (iF : F ⟶ H) (iG : G ⟶ H) (p 
           fun i => A.exteriorGenerator.val.app (op U)
             (Fin.append (fun i' => iF.val.app (op U) (s i'))
               (fun j => iG.val.app (op U) (t j)) i)) := by
-  have happ := prodWedgeHom_tensorSheafUnit AF AG A iF iG p q (op U) s t
-  have hgerm := PresheafOfModules.stalkMapL_germ x
-    (prodWedgeHom AF AG A iF iG p q).val U hx
-    ((PresheafOfModules.tensorSheafUnit (AF.exteriorPower p) (AG.exteriorPower q)).app (op U)
+  have happ := Stacks.SheafOfModules.prodWedgeHom_tensorSheafUnit AF AG A iF iG p q (op U) s t
+  have hgerm := Stacks.PresheafOfModules.stalkMapL_germ x
+    (Stacks.SheafOfModules.prodWedgeHom AF AG A iF iG p q).val U hx
+    ((Stacks.PresheafOfModules.tensorSheafUnit (AF.exteriorPower p) (AG.exteriorPower q)).app (op U)
       (AF.exterior.toPresheafGradedAlgebra.homogeneousProd (op U) p
           (fun i => AF.exteriorGenerator.val.app (op U) (s i)) ⊗ₜ
         AG.exterior.toPresheafGradedAlgebra.homogeneousProd (op U) q
           fun j => AG.exteriorGenerator.val.app (op U) (t j)))
-  have hfin := (comp_fin_append (fun y => A.exteriorGenerator.val.app (op U) y)
+  have hfin := (Stacks.SheafOfModules.comp_fin_append (fun y => A.exteriorGenerator.val.app (op U) y)
     (fun i => iF.val.app (op U) (s i)) fun j => iG.val.app (op U) (t j)).symm
   exact hgerm.trans ((congrArg
     (TopCat.Presheaf.germ (A.exteriorPower (p + q)).val.presheaf U x hx) happ).trans
@@ -689,15 +689,15 @@ theorem stalkMapL_prodWedgeHom_tensorSheafGerm (iF : F ⟶ H) (iG : G ⟶ H) (p 
 /-- **The stalk map of the wedge-product component morphism, on a germ of a pure tensor of two
 wedges of local sections over a common neighbourhood**: read through the Künneth decomposition of
 the stalk, it is the inclusion of the `(p, q)` summand. -/
-theorem exteriorPowerStalkEquivDirectSumOfSplit_stalkMapL_prodWedgeHom_germ (p q : ℕ) (x : ↥X)
+theorem _root_.Stacks.SheafOfModules.exteriorPowerStalkEquivDirectSumOfSplit_stalkMapL_prodWedgeHom_germ (p q : ℕ) (x : ↥X)
     (iF : F ⟶ H) (pF : H ⟶ F) (iG : G ⟶ H) (pG : H ⟶ G)
     (hF : iF ≫ pF = 𝟙 F) (hG : iG ≫ pG = 𝟙 G) (hFG : iF ≫ pG = 0) (hGF : iG ≫ pF = 0)
     (htot : pF ≫ iF + pG ≫ iG = 𝟙 H)
     (U : Opens ↥X) (hx : x ∈ U) (s : Fin p → F.val.obj (op U)) (t : Fin q → G.val.obj (op U)) :
-    exteriorPowerStalkEquivDirectSumOfSplit AF AG A (p + q) x iF pF iG pG
+    Stacks.SheafOfModules.exteriorPowerStalkEquivDirectSumOfSplit AF AG A (p + q) x iF pF iG pG
         hF hG hFG hGF htot
-        (PresheafOfModules.stalkMapL x (prodWedgeHom AF AG A iF iG p q).val
-          (PresheafOfModules.tensorSheafGerm Osharp (AF.exteriorPower p) (AG.exteriorPower q) x U hx
+        (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.prodWedgeHom AF AG A iF iG p q).val
+          (Stacks.PresheafOfModules.tensorSheafGerm Osharp (AF.exteriorPower p) (AG.exteriorPower q) x U hx
             (AF.exterior.toPresheafGradedAlgebra.homogeneousProd (op U) p
               fun i => AF.exteriorGenerator.val.app (op U) (s i))
             (AG.exterior.toPresheafGradedAlgebra.homogeneousProd (op U) q
@@ -713,7 +713,7 @@ theorem exteriorPowerStalkEquivDirectSumOfSplit_stalkMapL_prodWedgeHom_germ (p q
           TopCat.Presheaf.germ (AG.exteriorPower q).val.presheaf U x hx
             (AG.exterior.toPresheafGradedAlgebra.homogeneousProd (op U) q
               fun j => AG.exteriorGenerator.val.app (op U) (t j))) := by
-  have h3 : (fun i => stalkProdEquivOfSplit x iF pF iG pG hF hG hFG hGF htot
+  have h3 : (fun i => Stacks.SheafOfModules.stalkProdEquivOfSplit x iF pF iG pG hF hG hFG hGF htot
         (TopCat.Presheaf.germ H.val.presheaf U x hx
           (Fin.append (fun i' => iF.val.app (op U) (s i'))
             (fun j => iG.val.app (op U) (t j)) i))) =
@@ -724,37 +724,37 @@ theorem exteriorPowerStalkEquivDirectSumOfSplit_stalkMapL_prodWedgeHom_germ (p q
         fun j => LinearMap.inr ↑(TopCat.Presheaf.stalk Osharp.obj x)
           ↑(TopCat.Presheaf.stalk F.val.presheaf x) ↑(TopCat.Presheaf.stalk G.val.presheaf x)
           (TopCat.Presheaf.germ G.val.presheaf U x hx (t j)) := by
-    refine (comp_fin_append (fun y => stalkProdEquivOfSplit x iF pF iG pG hF hG hFG hGF htot
+    refine (Stacks.SheafOfModules.comp_fin_append (fun y => Stacks.SheafOfModules.stalkProdEquivOfSplit x iF pF iG pG hF hG hFG hGF htot
       (TopCat.Presheaf.germ H.val.presheaf U x hx y)) _ _).trans ?_
     exact congrArg₂ Fin.append
-      (funext fun i => stalkProdEquivOfSplit_germ_left iF pF iG pG hF hG hFG hGF htot x U hx (s i))
-      (funext fun j => stalkProdEquivOfSplit_germ_right iF pF iG pG hF hG hFG hGF htot x U hx
+      (funext fun i => Stacks.SheafOfModules.stalkProdEquivOfSplit_germ_left iF pF iG pG hF hG hFG hGF htot x U hx (s i))
+      (funext fun j => Stacks.SheafOfModules.stalkProdEquivOfSplit_germ_right iF pF iG pG hF hG hFG hGF htot x U hx
         (t j))
   refine Eq.trans (congrArg (fun z =>
-    exteriorPowerStalkEquivDirectSumOfSplit AF AG A (p + q) x iF pF iG pG
+    Stacks.SheafOfModules.exteriorPowerStalkEquivDirectSumOfSplit AF AG A (p + q) x iF pF iG pG
       hF hG hFG hGF htot z)
-    (stalkMapL_prodWedgeHom_tensorSheafGerm AF AG A iF iG p q x U hx s t)) ?_
-  refine Eq.trans (exteriorPowerStalkEquivDirectSumOfSplit_apply AF AG A (p + q) x iF pF iG pG
+    (Stacks.SheafOfModules.stalkMapL_prodWedgeHom_tensorSheafGerm AF AG A iF iG p q x U hx s t)) ?_
+  refine Eq.trans (Stacks.SheafOfModules.exteriorPowerStalkEquivDirectSumOfSplit_apply AF AG A (p + q) x iF pF iG pG
     hF hG hFG hGF htot _) ?_
   refine Eq.trans (congrArg (fun y => DFinsupp.mapRange.linearEquiv
       (fun pq : {pq : ℕ × ℕ // pq.1 + pq.2 = p + q} =>
         TensorProduct.congr (AF.exteriorPowerStalkEquiv pq.val.1 x).symm
           (AG.exteriorPowerStalkEquiv pq.val.2 x).symm)
-      (exteriorPower.prodEquivDirectSum (p + q)
-        (exteriorPowerCongr (p + q)
-          (stalkProdEquivOfSplit x iF pF iG pG hF hG hFG hGF htot) y)))
-    (exteriorPowerStalkEquiv_germ_wedge A (p + q) x U hx
+      (Stacks.exteriorPower.prodEquivDirectSum (p + q)
+        (Stacks.exteriorPowerCongr (p + q)
+          (Stacks.SheafOfModules.stalkProdEquivOfSplit x iF pF iG pG hF hG hFG hGF htot) y)))
+    (Stacks.SheafOfModules.exteriorPowerStalkEquiv_germ_wedge A (p + q) x U hx
       (Fin.append (fun i' => iF.val.app (op U) (s i')) fun j => iG.val.app (op U) (t j)))) ?_
   exact Stacks.exteriorPowerProdDirectSum_ιMulti (fun k => AF.exteriorPowerStalkEquiv k x)
     (fun k => AG.exteriorPowerStalkEquiv k x)
-    (stalkProdEquivOfSplit x iF pF iG pG hF hG hFG hGF htot) p q
+    (Stacks.SheafOfModules.stalkProdEquivOfSplit x iF pF iG pG hF hG hFG hGF htot) p q
     (fun i => TopCat.Presheaf.germ F.val.presheaf U x hx (s i))
     (fun j => TopCat.Presheaf.germ G.val.presheaf U x hx (t j))
     (fun i => TopCat.Presheaf.germ H.val.presheaf U x hx
       (Fin.append (fun i' => iF.val.app (op U) (s i'))
         (fun j => iG.val.app (op U) (t j)) i)) h3
-    _ (exteriorPowerStalkEquiv_germ_wedge AF p x U hx s)
-    _ (exteriorPowerStalkEquiv_germ_wedge AG q x U hx t)
+    _ (Stacks.SheafOfModules.exteriorPowerStalkEquiv_germ_wedge AF p x U hx s)
+    _ (Stacks.SheafOfModules.exteriorPowerStalkEquiv_germ_wedge AG q x U hx t)
 
 variable (iF : F ⟶ H) (pF : H ⟶ F) (iG : G ⟶ H) (pG : H ⟶ G)
   (hF : iF ≫ pF = 𝟙 F) (hG : iG ≫ pG = 𝟙 G) (hFG : iF ≫ pG = 0) (hGF : iG ≫ pF = 0)
@@ -762,13 +762,13 @@ variable (iF : F ⟶ H) (pF : H ⟶ F) (iG : G ⟶ H) (pG : H ⟶ G)
 
 /-- The same identification for a pure tensor of two germs of wedges of local sections over
 possibly different neighbourhoods: both are shrunk to a common one. -/
-theorem exteriorPowerStalkEquivDirectSumOfSplit_stalkMapL_prodWedgeHom_tmul (p q : ℕ) (x : ↥X)
+theorem _root_.Stacks.SheafOfModules.exteriorPowerStalkEquivDirectSumOfSplit_stalkMapL_prodWedgeHom_tmul (p q : ℕ) (x : ↥X)
     {U V W : Opens ↥X} (hWU : W ≤ U) (hWV : W ≤ V)
     (hxU : x ∈ U) (hxV : x ∈ V) (hxW : x ∈ W)
     (s : Fin p → F.val.obj (op U)) (t : Fin q → G.val.obj (op V)) :
-    exteriorPowerStalkEquivDirectSumOfSplit AF AG A (p + q) x iF pF iG pG hF hG hFG hGF htot
-        (PresheafOfModules.stalkMapL x (prodWedgeHom AF AG A iF iG p q).val
-          ((PresheafOfModules.tensorSheafStalkEquiv Osharp (AF.exteriorPower p)
+    Stacks.SheafOfModules.exteriorPowerStalkEquivDirectSumOfSplit AF AG A (p + q) x iF pF iG pG hF hG hFG hGF htot
+        (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.prodWedgeHom AF AG A iF iG p q).val
+          ((Stacks.PresheafOfModules.tensorSheafStalkEquiv Osharp (AF.exteriorPower p)
               (AG.exteriorPower q) x).symm
             (TopCat.Presheaf.germ (AF.exteriorPower p).val.presheaf U x hxU
                 (AF.exterior.toPresheafGradedAlgebra.homogeneousProd (op U) p
@@ -787,10 +787,10 @@ theorem exteriorPowerStalkEquivDirectSumOfSplit_stalkMapL_prodWedgeHom_tmul (p q
             (AG.exterior.toPresheafGradedAlgebra.homogeneousProd (op V) q
               fun j => AG.exteriorGenerator.val.app (op V) (t j))) := by
   refine Eq.trans (congrArg (fun y =>
-    exteriorPowerStalkEquivDirectSumOfSplit AF AG A (p + q) x iF pF iG pG hF hG hFG hGF htot
-      (PresheafOfModules.stalkMapL x (prodWedgeHom AF AG A iF iG p q).val y))
-    (tensorSheafStalkEquiv_symm_germ_wedge AF AG p q x hWU hWV hxU hxV hxW s t)) ?_
-  refine Eq.trans (exteriorPowerStalkEquivDirectSumOfSplit_stalkMapL_prodWedgeHom_germ AF AG A
+    Stacks.SheafOfModules.exteriorPowerStalkEquivDirectSumOfSplit AF AG A (p + q) x iF pF iG pG hF hG hFG hGF htot
+      (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.prodWedgeHom AF AG A iF iG p q).val y))
+    (Stacks.SheafOfModules.tensorSheafStalkEquiv_symm_germ_wedge AF AG p q x hWU hWV hxU hxV hxW s t)) ?_
+  refine Eq.trans (Stacks.SheafOfModules.exteriorPowerStalkEquivDirectSumOfSplit_stalkMapL_prodWedgeHom_germ AF AG A
     p q x iF pF iG pG hF hG hFG hGF htot W hxW
     (fun i => F.val.map (homOfLE hWU).op (s i))
     (fun j => G.val.map (homOfLE hWV).op (t j))) ?_
@@ -799,8 +799,8 @@ theorem exteriorPowerStalkEquivDirectSumOfSplit_stalkMapL_prodWedgeHom_tmul (p q
       (fun pq => TensorProduct ↑(TopCat.Presheaf.stalk Osharp.obj x)
         ↑(TopCat.Presheaf.stalk (AF.exteriorPower pq.val.1).val.presheaf x)
         ↑(TopCat.Presheaf.stalk (AG.exteriorPower pq.val.2).val.presheaf x)) ⟨(p, q), rfl⟩)
-    (congrArg₂ (fun y z => y ⊗ₜ z) (germ_homogeneousProd_res AF p x hWU hxU hxW s).symm
-      (germ_homogeneousProd_res AG q x hWV hxV hxW t).symm)
+    (congrArg₂ (fun y z => y ⊗ₜ z) (Stacks.SheafOfModules.germ_homogeneousProd_res AF p x hWU hxU hxW s).symm
+      (Stacks.SheafOfModules.germ_homogeneousProd_res AG q x hWV hxV hxW t).symm)
 
 /-- **The stalk map of the wedge-product component morphism is the inclusion of the `(p, q)`
 summand**, read through the comparison of Tag 01CB on the source and the Künneth decomposition
@@ -809,30 +809,30 @@ summand**, read through the comparison of Tag 01CB on the source and the Künnet
 Both sides are linear, and germs of wedges of local sections span each of the two factors of the
 tensor product of stalks (`SheafOfModules.span_germWedgeSet_eq_top`), so the identification on
 pure tensors of such germs determines it. -/
-theorem stalkMapL_prodWedgeHom (p q : ℕ) (x : ↥X)
-    (z : ↑(TopCat.Presheaf.stalk (PresheafOfModules.tensorSheafVal Osharp
+theorem _root_.Stacks.SheafOfModules.stalkMapL_prodWedgeHom (p q : ℕ) (x : ↥X)
+    (z : ↑(TopCat.Presheaf.stalk (Stacks.PresheafOfModules.tensorSheafVal Osharp
       (AF.exteriorPower p) (AG.exteriorPower q)).presheaf x)) :
-    exteriorPowerStalkEquivDirectSumOfSplit AF AG A (p + q) x iF pF iG pG hF hG hFG hGF htot
-        (PresheafOfModules.stalkMapL x (prodWedgeHom AF AG A iF iG p q).val z) =
+    Stacks.SheafOfModules.exteriorPowerStalkEquivDirectSumOfSplit AF AG A (p + q) x iF pF iG pG hF hG hFG hGF htot
+        (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.prodWedgeHom AF AG A iF iG p q).val z) =
       DirectSum.lof ↑(TopCat.Presheaf.stalk Osharp.obj x) {pq : ℕ × ℕ // pq.1 + pq.2 = p + q}
         (fun pq => TensorProduct ↑(TopCat.Presheaf.stalk Osharp.obj x)
           ↑(TopCat.Presheaf.stalk (AF.exteriorPower pq.val.1).val.presheaf x)
           ↑(TopCat.Presheaf.stalk (AG.exteriorPower pq.val.2).val.presheaf x)) ⟨(p, q), rfl⟩
-        (PresheafOfModules.tensorSheafStalkEquiv Osharp (AF.exteriorPower p)
+        (Stacks.PresheafOfModules.tensorSheafStalkEquiv Osharp (AF.exteriorPower p)
           (AG.exteriorPower q) x z) := by
-  refine Stacks.apply_of_comp_symm_eq (PresheafOfModules.tensorSheafStalkEquiv Osharp
+  refine Stacks.apply_of_comp_symm_eq (Stacks.PresheafOfModules.tensorSheafStalkEquiv Osharp
       (AF.exteriorPower p) (AG.exteriorPower q) x)
-    ((exteriorPowerStalkEquivDirectSumOfSplit AF AG A (p + q) x iF pF iG pG hF hG hFG hGF
+    ((Stacks.SheafOfModules.exteriorPowerStalkEquivDirectSumOfSplit AF AG A (p + q) x iF pF iG pG hF hG hFG hGF
         htot).toLinearMap.comp
-      (PresheafOfModules.stalkMapL x (prodWedgeHom AF AG A iF iG p q).val))
+      (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.prodWedgeHom AF AG A iF iG p q).val))
     (DirectSum.lof ↑(TopCat.Presheaf.stalk Osharp.obj x) {pq : ℕ × ℕ // pq.1 + pq.2 = p + q}
       (fun pq => TensorProduct ↑(TopCat.Presheaf.stalk Osharp.obj x)
         ↑(TopCat.Presheaf.stalk (AF.exteriorPower pq.val.1).val.presheaf x)
         ↑(TopCat.Presheaf.stalk (AG.exteriorPower pq.val.2).val.presheaf x)) ⟨(p, q), rfl⟩) ?_ z
-  refine Stacks.TensorProduct.linearMap_ext_of_span₂ (span_germWedgeSet_eq_top AF p x)
-    (span_germWedgeSet_eq_top AG q x) _ _ ?_
+  refine Stacks.TensorProduct.linearMap_ext_of_span₂ (Stacks.SheafOfModules.span_germWedgeSet_eq_top AF p x)
+    (Stacks.SheafOfModules.span_germWedgeSet_eq_top AG q x) _ _ ?_
   rintro ξ ⟨U, hxU, s, rfl⟩ η ⟨V, hxV, t, rfl⟩
-  exact exteriorPowerStalkEquivDirectSumOfSplit_stalkMapL_prodWedgeHom_tmul AF AG A iF pF iG pG
+  exact Stacks.SheafOfModules.exteriorPowerStalkEquivDirectSumOfSplit_stalkMapL_prodWedgeHom_tmul AF AG A iF pF iG pG
     hF hG hFG hGF htot p q x
     (inf_le_left : (U ⊓ V : Opens ↥X) ≤ U) (inf_le_right : (U ⊓ V : Opens ↥X) ≤ V)
     hxU hxV ⟨hxU, hxV⟩ s t
@@ -841,102 +841,102 @@ theorem stalkMapL_prodWedgeHom (p q : ℕ) (x : ↥X)
 
 /-- The `(p, q)` summand `⋀ᵖ F ⊗ ⋀^q G` of the direct sum, indexed by the antidiagonal of `n`
 lifted into the universe of the space. -/
-noncomputable abbrev exteriorPowerProdSummand (n : ℕ)
+noncomputable abbrev _root_.Stacks.SheafOfModules.exteriorPowerProdSummand (n : ℕ)
     (i : ULift.{u} {pq : ℕ × ℕ // pq.1 + pq.2 = n}) :
-    SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp) :=
+    SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) :=
   ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj (AF.exteriorPower i.down.val.1)).obj
       (AG.exteriorPower i.down.val.2)
 
 /-- The wedge-product component `⋀ᵖ F ⊗ ⋀^q G ⟶ ⋀ⁿ H` for `p + q = n`: the morphism
 `SheafOfModules.prodWedgeHom`, with its target transported along `p + q = n`. -/
-noncomputable def prodWedgeHomOfEq (p q n : ℕ) (h : p + q = n) :
+noncomputable def _root_.Stacks.SheafOfModules.prodWedgeHomOfEq (p q n : ℕ) (h : p + q = n) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj (AF.exteriorPower p)).obj
         (AG.exteriorPower q) ⟶ A.exteriorPower n :=
-  prodWedgeHom AF AG A iF iG p q ≫ eqToHom (congrArg (fun m : ℕ => A.exteriorPower m) h)
+  Stacks.SheafOfModules.prodWedgeHom AF AG A iF iG p q ≫ eqToHom (congrArg (fun m : ℕ => A.exteriorPower m) h)
 
 /-- In degree `p + q` the transport is trivial. -/
-theorem prodWedgeHomOfEq_rfl (p q : ℕ) :
-    prodWedgeHomOfEq AF AG A iF iG p q (p + q) rfl = prodWedgeHom AF AG A iF iG p q :=
+theorem _root_.Stacks.SheafOfModules.prodWedgeHomOfEq_rfl (p q : ℕ) :
+    Stacks.SheafOfModules.prodWedgeHomOfEq AF AG A iF iG p q (p + q) rfl = Stacks.SheafOfModules.prodWedgeHom AF AG A iF iG p q :=
   Category.comp_id _
 
 /-- **The comparison morphism `⨁_{p + q = n} (⋀ᵖ F ⊗ ⋀^q G) ⟶ ⋀ⁿ H`** attached to morphisms
 `iF : F ⟶ H` and `iG : G ⟶ H`: on the `(p, q)` summand it is the wedge product
 `SheafOfModules.prodWedgeHom`. -/
-noncomputable def exteriorPowerProdHom (n : ℕ) :
-    (∐ exteriorPowerProdSummand AF AG n) ⟶ A.exteriorPower n :=
-  Sigma.desc fun i => prodWedgeHomOfEq AF AG A iF iG i.down.val.1 i.down.val.2 n i.down.property
+noncomputable def _root_.Stacks.SheafOfModules.exteriorPowerProdHom (n : ℕ) :
+    (∐ Stacks.SheafOfModules.exteriorPowerProdSummand AF AG n) ⟶ A.exteriorPower n :=
+  Sigma.desc fun i => Stacks.SheafOfModules.prodWedgeHomOfEq AF AG A iF iG i.down.val.1 i.down.val.2 n i.down.property
 
 /-- `SheafOfModules.stalkMapL_prodWedgeHom`, transported along `p + q = n`. -/
-theorem stalkMapL_prodWedgeHomOfEq (p q n : ℕ) (h : p + q = n) (x : ↥X)
-    (z : ↑(TopCat.Presheaf.stalk (PresheafOfModules.tensorSheafVal Osharp
+theorem _root_.Stacks.SheafOfModules.stalkMapL_prodWedgeHomOfEq (p q n : ℕ) (h : p + q = n) (x : ↥X)
+    (z : ↑(TopCat.Presheaf.stalk (Stacks.PresheafOfModules.tensorSheafVal Osharp
       (AF.exteriorPower p) (AG.exteriorPower q)).presheaf x)) :
-    exteriorPowerStalkEquivDirectSumOfSplit AF AG A n x iF pF iG pG hF hG hFG hGF htot
-        (PresheafOfModules.stalkMapL x (prodWedgeHomOfEq AF AG A iF iG p q n h).val z) =
+    Stacks.SheafOfModules.exteriorPowerStalkEquivDirectSumOfSplit AF AG A n x iF pF iG pG hF hG hFG hGF htot
+        (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.prodWedgeHomOfEq AF AG A iF iG p q n h).val z) =
       DirectSum.lof ↑(TopCat.Presheaf.stalk Osharp.obj x) {pq : ℕ × ℕ // pq.1 + pq.2 = n}
         (fun pq => TensorProduct ↑(TopCat.Presheaf.stalk Osharp.obj x)
           ↑(TopCat.Presheaf.stalk (AF.exteriorPower pq.val.1).val.presheaf x)
           ↑(TopCat.Presheaf.stalk (AG.exteriorPower pq.val.2).val.presheaf x)) ⟨(p, q), h⟩
-        (PresheafOfModules.tensorSheafStalkEquiv Osharp (AF.exteriorPower p)
+        (Stacks.PresheafOfModules.tensorSheafStalkEquiv Osharp (AF.exteriorPower p)
           (AG.exteriorPower q) x z) := by
   subst h
-  rw [prodWedgeHomOfEq_rfl]
-  exact stalkMapL_prodWedgeHom AF AG A iF pF iG pG hF hG hFG hGF htot p q x z
+  rw [Stacks.SheafOfModules.prodWedgeHomOfEq_rfl]
+  exact Stacks.SheafOfModules.stalkMapL_prodWedgeHom AF AG A iF pF iG pG hF hG hFG hGF htot p q x z
 
 /-- **The stalk map of the comparison morphism, read through the two identifications of the
 stalks.** The stalk of the direct sum is the direct sum of the stalks
 (`SheafOfModules.stalkCoprodEquiv`), the stalk of `⋀ⁿ H` is `⨁_{p + q = n} (⋀ᵖ F)_x ⊗ (⋀^q G)_x`
 (`SheafOfModules.exteriorPowerStalkEquivDirectSumOfSplit`), and in those terms the stalk map is
 the direct sum of the identifications `(⋀ᵖ F ⊗ ⋀^q G)_x ≅ (⋀ᵖ F)_x ⊗ (⋀^q G)_x` of Tag 01CB. -/
-theorem exteriorPowerStalkEquivDirectSumOfSplit_comp_stalkCoprodEquiv (n : ℕ) (x : ↥X) :
-    (exteriorPowerStalkEquivDirectSumOfSplit AF AG A n x iF pF iG pG hF hG hFG hGF
+theorem _root_.Stacks.SheafOfModules.exteriorPowerStalkEquivDirectSumOfSplit_comp_stalkCoprodEquiv (n : ℕ) (x : ↥X) :
+    (Stacks.SheafOfModules.exteriorPowerStalkEquivDirectSumOfSplit AF AG A n x iF pF iG pG hF hG hFG hGF
         htot).toLinearMap.comp
-      ((PresheafOfModules.stalkMapL x (exteriorPowerProdHom AF AG A iF iG n).val).comp
-        (stalkCoprodEquiv (exteriorPowerProdSummand AF AG n) x).toLinearMap) =
+      ((Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.exteriorPowerProdHom AF AG A iF iG n).val).comp
+        (Stacks.SheafOfModules.stalkCoprodEquiv (Stacks.SheafOfModules.exteriorPowerProdSummand AF AG n) x).toLinearMap) =
       Stacks.directSumUliftComparison
         (gamma := fun pq : {pq : ℕ × ℕ // pq.1 + pq.2 = n} =>
           TensorProduct ↑(TopCat.Presheaf.stalk Osharp.obj x)
             ↑(TopCat.Presheaf.stalk (AF.exteriorPower pq.val.1).val.presheaf x)
             ↑(TopCat.Presheaf.stalk (AG.exteriorPower pq.val.2).val.presheaf x))
-        (fun i => PresheafOfModules.tensorSheafStalkEquiv Osharp
+        (fun i => Stacks.PresheafOfModules.tensorSheafStalkEquiv Osharp
           (AF.exteriorPower i.down.val.1) (AG.exteriorPower i.down.val.2) x) := by
   refine DirectSum.linearMap_ext _ fun i => LinearMap.ext fun t => ?_
-  have h1 : (stalkCoprodEquiv (exteriorPowerProdSummand AF AG n) x)
+  have h1 : (Stacks.SheafOfModules.stalkCoprodEquiv (Stacks.SheafOfModules.exteriorPowerProdSummand AF AG n) x)
         (DirectSum.lof ↑(TopCat.Presheaf.stalk Osharp.obj x)
           (ULift.{u} {pq : ℕ × ℕ // pq.1 + pq.2 = n})
           (fun i =>
-            ↑(TopCat.Presheaf.stalk (exteriorPowerProdSummand AF AG n i).val.presheaf x)) i t) =
-      PresheafOfModules.stalkMapL x (Sigma.ι (exteriorPowerProdSummand AF AG n) i).val t := by
+            ↑(TopCat.Presheaf.stalk (Stacks.SheafOfModules.exteriorPowerProdSummand AF AG n i).val.presheaf x)) i t) =
+      Stacks.PresheafOfModules.stalkMapL x (Sigma.ι (Stacks.SheafOfModules.exteriorPowerProdSummand AF AG n) i).val t := by
     rw [DirectSum.lof_eq_of]
-    exact stalkCoprodEquiv_of (exteriorPowerProdSummand AF AG n) x i t
-  have h2 : PresheafOfModules.stalkMapL x (exteriorPowerProdHom AF AG A iF iG n).val
-        (PresheafOfModules.stalkMapL x (Sigma.ι (exteriorPowerProdSummand AF AG n) i).val t) =
-      PresheafOfModules.stalkMapL x
-        (prodWedgeHomOfEq AF AG A iF iG i.down.val.1 i.down.val.2 n i.down.property).val t :=
-    LinearMap.congr_fun (stalkMapL_comp_of_comp_eq_comp x
-      (Sigma.ι (exteriorPowerProdSummand AF AG n) i)
-      (exteriorPowerProdHom AF AG A iF iG n) _ (Sigma.ι_comp_desc _ i)) t
+    exact Stacks.SheafOfModules.stalkCoprodEquiv_of (Stacks.SheafOfModules.exteriorPowerProdSummand AF AG n) x i t
+  have h2 : Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.exteriorPowerProdHom AF AG A iF iG n).val
+        (Stacks.PresheafOfModules.stalkMapL x (Sigma.ι (Stacks.SheafOfModules.exteriorPowerProdSummand AF AG n) i).val t) =
+      Stacks.PresheafOfModules.stalkMapL x
+        (Stacks.SheafOfModules.prodWedgeHomOfEq AF AG A iF iG i.down.val.1 i.down.val.2 n i.down.property).val t :=
+    LinearMap.congr_fun (Stacks.SheafOfModules.stalkMapL_comp_of_comp_eq_comp x
+      (Sigma.ι (Stacks.SheafOfModules.exteriorPowerProdSummand AF AG n) i)
+      (Stacks.SheafOfModules.exteriorPowerProdHom AF AG A iF iG n) _ (Sigma.ι_comp_desc _ i)) t
   refine Eq.trans (congrArg (fun y =>
-    exteriorPowerStalkEquivDirectSumOfSplit AF AG A n x iF pF iG pG hF hG hFG hGF htot
-      (PresheafOfModules.stalkMapL x (exteriorPowerProdHom AF AG A iF iG n).val y)) h1) ?_
+    Stacks.SheafOfModules.exteriorPowerStalkEquivDirectSumOfSplit AF AG A n x iF pF iG pG hF hG hFG hGF htot
+      (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.exteriorPowerProdHom AF AG A iF iG n).val y)) h1) ?_
   refine Eq.trans (congrArg (fun y =>
-    exteriorPowerStalkEquivDirectSumOfSplit AF AG A n x iF pF iG pG hF hG hFG hGF htot y) h2) ?_
-  refine Eq.trans (stalkMapL_prodWedgeHomOfEq AF AG A iF pF iG pG hF hG hFG hGF htot
+    Stacks.SheafOfModules.exteriorPowerStalkEquivDirectSumOfSplit AF AG A n x iF pF iG pG hF hG hFG hGF htot y) h2) ?_
+  refine Eq.trans (Stacks.SheafOfModules.stalkMapL_prodWedgeHomOfEq AF AG A iF pF iG pG hF hG hFG hGF htot
     i.down.val.1 i.down.val.2 n i.down.property x t) ?_
   exact (Stacks.directSumUliftComparison_lof
         (gamma := fun pq : {pq : ℕ × ℕ // pq.1 + pq.2 = n} =>
           TensorProduct ↑(TopCat.Presheaf.stalk Osharp.obj x)
             ↑(TopCat.Presheaf.stalk (AF.exteriorPower pq.val.1).val.presheaf x)
             ↑(TopCat.Presheaf.stalk (AG.exteriorPower pq.val.2).val.presheaf x))
-        (fun i => PresheafOfModules.tensorSheafStalkEquiv Osharp
+        (fun i => Stacks.PresheafOfModules.tensorSheafStalkEquiv Osharp
           (AF.exteriorPower i.down.val.1) (AG.exteriorPower i.down.val.2) x) i t).symm
 
 include pF pG hF hG hFG hGF htot in
 /-- **The stalk map of the comparison morphism is bijective at every point.** -/
-theorem bijective_stalkMapL_exteriorPowerProdHom (n : ℕ) (x : ↥X) :
+theorem _root_.Stacks.SheafOfModules.bijective_stalkMapL_exteriorPowerProdHom (n : ℕ) (x : ↥X) :
     Function.Bijective
-      (PresheafOfModules.stalkMapL x (exteriorPowerProdHom AF AG A iF iG n).val) :=
+      (Stacks.PresheafOfModules.stalkMapL x (Stacks.SheafOfModules.exteriorPowerProdHom AF AG A iF iG n).val) :=
   Stacks.bijective_of_comp_eq _ _ _ _
-    (exteriorPowerStalkEquivDirectSumOfSplit_comp_stalkCoprodEquiv AF AG A iF pF iG pG hF hG
+    (Stacks.SheafOfModules.exteriorPowerStalkEquivDirectSumOfSplit_comp_stalkCoprodEquiv AF AG A iF pF iG pG hF hG
       hFG hGF htot n x)
     (Stacks.bijective_directSumUliftComparison _)
 
@@ -946,13 +946,13 @@ isomorphism.** For a splitting datum `F ⇄ H ⇄ G` the wedge product assembles
 `⋀ᵖ F ⊗ ⋀^q G` with `p + q = n` into `⋀ⁿ H`, and the resulting morphism of sheaves of modules is
 an isomorphism: it is bijective on every stalk, where it is the Künneth decomposition
 `SheafOfModules.exteriorPowerStalkEquivDirectSumOfSplit`. -/
-theorem isIso_exteriorPowerProdHom (n : ℕ) :
-    IsIso (exteriorPowerProdHom AF AG A iF iG n) := by
-  refine (AlgebraicGeometry.SheafOfModules.isIso_iff_bijective_stalkMap
-    (exteriorPowerProdHom AF AG A iF iG n)).2 fun x => ?_
-  have hb := bijective_stalkMapL_exteriorPowerProdHom AF AG A iF pF iG pG hF hG hFG hGF htot n x
-  have hfun := funext (stalkMap_hom_eq_stalkMapL x (exteriorPowerProdHom AF AG A iF iG n))
-  rw [show ⇑(AlgebraicGeometry.SheafOfModules.stalkMap _ x _).hom = _ from hfun]
+theorem _root_.Stacks.SheafOfModules.isIso_exteriorPowerProdHom (n : ℕ) :
+    IsIso (Stacks.SheafOfModules.exteriorPowerProdHom AF AG A iF iG n) := by
+  refine (Stacks.AlgebraicGeometry.SheafOfModules.isIso_iff_bijective_stalkMap
+    (Stacks.SheafOfModules.exteriorPowerProdHom AF AG A iF iG n)).2 fun x => ?_
+  have hb := Stacks.SheafOfModules.bijective_stalkMapL_exteriorPowerProdHom AF AG A iF pF iG pG hF hG hFG hGF htot n x
+  have hfun := funext (Stacks.SheafOfModules.stalkMap_hom_eq_stalkMapL x (Stacks.SheafOfModules.exteriorPowerProdHom AF AG A iF iG n))
+  rw [show ⇑(Stacks.AlgebraicGeometry.SheafOfModules.stalkMap _ x _).hom = _ from hfun]
   exact hb
 
 end WedgeHom
@@ -962,26 +962,26 @@ end WedgeHom
 section Biprod
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {F G : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {F G : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
   [HasBinaryBiproduct F G]
-  (AF : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
-  (AG : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) G)
-  (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) (F ⊞ G))
+  (AF : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
+  (AG : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) G)
+  (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) (F ⊞ G))
 
 /-- At the biproduct datum, the Künneth decomposition of a stalk for a splitting is the one
 `SheafOfModules.exteriorPowerBiprodStalkEquivDirectSum` records for a biproduct. -/
-theorem exteriorPowerStalkEquivDirectSumOfSplit_biprod (n : ℕ) (x : ↥X) :
-    exteriorPowerStalkEquivDirectSumOfSplit AF AG A n x biprod.inl biprod.fst biprod.inr
+theorem _root_.Stacks.SheafOfModules.exteriorPowerStalkEquivDirectSumOfSplit_biprod (n : ℕ) (x : ↥X) :
+    Stacks.SheafOfModules.exteriorPowerStalkEquivDirectSumOfSplit AF AG A n x biprod.inl biprod.fst biprod.inr
         biprod.snd biprod.inl_fst biprod.inr_snd biprod.inl_snd biprod.inr_fst biprod.total =
-      exteriorPowerBiprodStalkEquivDirectSum AF AG A n x :=
+      Stacks.SheafOfModules.exteriorPowerBiprodStalkEquivDirectSum AF AG A n x :=
   rfl
 
 /-- **The comparison morphism `⨁_{p + q = n} (⋀ᵖ F ⊗ ⋀^q G) ⟶ ⋀ⁿ (F ⊞ G)`**: on the `(p, q)`
 summand it is the wedge product of the images of the two factors under the functorial maps
 induced by the two biproduct injections. -/
-noncomputable abbrev exteriorPowerBiprodHom (n : ℕ) :
-    (∐ exteriorPowerProdSummand AF AG n) ⟶ A.exteriorPower n :=
-  exteriorPowerProdHom AF AG A biprod.inl biprod.inr n
+noncomputable abbrev _root_.Stacks.SheafOfModules.exteriorPowerBiprodHom (n : ℕ) :
+    (∐ Stacks.SheafOfModules.exteriorPowerProdSummand AF AG n) ⟶ A.exteriorPower n :=
+  Stacks.SheafOfModules.exteriorPowerProdHom AF AG A biprod.inl biprod.inr n
 
 /-- **The exterior power of a direct sum of sheaves of modules.** For sheaves of `O♯`-modules `F`
 and `G` on a topological space with chosen exterior algebras, and a chosen exterior algebra of
@@ -990,22 +990,22 @@ their biproduct, the wedge product
 `⨁_{p + q = n} (⋀ᵖ F ⊗_{O♯} ⋀^q G) ⟶ ⋀ⁿ (F ⊞ G)`
 
 is an isomorphism of sheaves of modules. -/
-theorem isIso_exteriorPowerBiprodHom (n : ℕ) :
-    IsIso (exteriorPowerBiprodHom AF AG A n) :=
-  isIso_exteriorPowerProdHom AF AG A biprod.inl biprod.fst biprod.inr biprod.snd
+theorem _root_.Stacks.SheafOfModules.isIso_exteriorPowerBiprodHom (n : ℕ) :
+    IsIso (Stacks.SheafOfModules.exteriorPowerBiprodHom AF AG A n) :=
+  Stacks.SheafOfModules.isIso_exteriorPowerProdHom AF AG A biprod.inl biprod.fst biprod.inr biprod.snd
     biprod.inl_fst biprod.inr_snd biprod.inl_snd biprod.inr_fst biprod.total n
 
 /-- **The Künneth decomposition of an exterior power of a direct sum**, as an isomorphism of
 sheaves of modules `⨁_{p + q = n} (⋀ᵖ F ⊗ ⋀^q G) ≅ ⋀ⁿ (F ⊞ G)`. -/
-noncomputable def exteriorPowerBiprodIso (n : ℕ) :
-    (∐ exteriorPowerProdSummand AF AG n) ≅ A.exteriorPower n :=
-  letI := isIso_exteriorPowerBiprodHom AF AG A n
-  asIso (exteriorPowerBiprodHom AF AG A n)
+noncomputable def _root_.Stacks.SheafOfModules.exteriorPowerBiprodIso (n : ℕ) :
+    (∐ Stacks.SheafOfModules.exteriorPowerProdSummand AF AG n) ≅ A.exteriorPower n :=
+  letI := Stacks.SheafOfModules.isIso_exteriorPowerBiprodHom AF AG A n
+  asIso (Stacks.SheafOfModules.exteriorPowerBiprodHom AF AG A n)
 
 /-- The underlying morphism of the Künneth isomorphism is the comparison morphism. -/
 @[simp]
-theorem exteriorPowerBiprodIso_hom (n : ℕ) :
-    (exteriorPowerBiprodIso AF AG A n).hom = exteriorPowerBiprodHom AF AG A n :=
+theorem _root_.Stacks.SheafOfModules.exteriorPowerBiprodIso_hom (n : ℕ) :
+    (Stacks.SheafOfModules.exteriorPowerBiprodIso AF AG A n).hom = Stacks.SheafOfModules.exteriorPowerBiprodHom AF AG A n :=
   rfl
 
 end Biprod

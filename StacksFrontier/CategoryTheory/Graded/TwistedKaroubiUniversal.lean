@@ -38,7 +38,8 @@ the abstract statement `CategoryTheory.InvertingObject.LinearExistence` (and
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Category Idempotents Limits
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory Category Idempotents Limits
 
 namespace CategoryTheory.GradedCategory.TwistedKaroubi
 
@@ -60,21 +61,21 @@ variable {𝒞 : Type u₂} [Category.{v₂} 𝒞] [MonoidalCategory 𝒞] [Symm
 /-- An isomorphism `K ⋙ G ≅ lift F` on the formal direct factors restricts along `toKaroubi` to
 an isomorphism `J ⋙ G ≅ F`. -/
 private noncomputable def untwistedOfObjCompIso (F : DegreeZero ℚ C ⥤ 𝒞)
-    (G : TwistedKaroubi ℚ C ⥤ 𝒞) (φ : untwisted ℚ C ⋙ G ≅ Karoubi.lift F) :
+    (G : TwistedKaroubi ℚ C ⥤ 𝒞) (φ : untwisted ℚ C ⋙ G ≅ Idempotents.Karoubi.lift F) :
     untwistedOfObj C ⋙ G ≅ F :=
   Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft (toKaroubi _) φ ≪≫
-    Karoubi.toKaroubiCompLiftIso F
+    Idempotents.Karoubi.toKaroubiCompLiftIso F
 
 /-- If `φ` is monoidal, so is the isomorphism `untwistedOfObjCompIso F G φ`. -/
 private instance untwistedOfObjCompIso_isMonoidal (F : DegreeZero ℚ C ⥤ 𝒞) [F.Braided]
-    (G : TwistedKaroubi ℚ C ⥤ 𝒞) [G.Braided] (φ : untwisted ℚ C ⋙ G ≅ Karoubi.lift F)
+    (G : TwistedKaroubi ℚ C ⥤ 𝒞) [G.Braided] (φ : untwisted ℚ C ⋙ G ≅ Idempotents.Karoubi.lift F)
     [NatTrans.IsMonoidal φ.hom] : NatTrans.IsMonoidal (untwistedOfObjCompIso F G φ).hom := by
   have := NatTrans.IsMonoidal.comp (Functor.whiskerLeft (toKaroubi (DegreeZero ℚ C)) φ.hom)
-    (Karoubi.toKaroubiCompLiftIso F).hom
+    (Idempotents.Karoubi.toKaroubiCompLiftIso F).hom
   exact NatTrans.IsMonoidal.comp
     (Functor.associator (toKaroubi (DegreeZero ℚ C)) (untwisted ℚ C) G).hom
     (Functor.whiskerLeft (toKaroubi (DegreeZero ℚ C)) φ.hom ≫
-      (Karoubi.toKaroubiCompLiftIso F).hom)
+      (Idempotents.Karoubi.toKaroubiCompLiftIso F).hom)
 
 omit [Preadditive 𝒞] [Linear ℚ 𝒞] in
 include eL in
@@ -85,12 +86,12 @@ theorem exists_extension_of_existence
     (hE : InvertingObject.Existence 𝒞 (untwisted ℚ C) L (tateTriple ℚ C 1))
     (F : DegreeZero ℚ C ⥤ 𝒞) [F.Braided]
     (hF : ∃ (U : 𝒞) (i : U ⟶ F.obj L.X) (e : F.obj L.X ⟶ U),
-      i ≫ e = 𝟙 U ∧ e ≫ i = F.map L.p ∧ IsInvertible U) :
+      i ≫ e = 𝟙 U ∧ e ≫ i = F.map L.p ∧ MonoidalCategory.IsInvertible U) :
     ∃ (G : TwistedKaroubi ℚ C ⥤ 𝒞) (_ : G.Braided) (φ : untwistedOfObj C ⋙ G ≅ F),
       NatTrans.IsMonoidal φ.hom := by
   obtain ⟨G, hGb, φ, hφ⟩ := hE (untwistedTensorTateIso L eL) braiding_tateTriple_one
-    (exists_iso_untwisted_tensor_tensorPow L eL) (Karoubi.lift F)
-    (Karoubi.isInvertible_lift_obj F L hF)
+    (exists_iso_untwisted_tensor_tensorPow L eL) (Idempotents.Karoubi.lift F)
+    (Idempotents.Karoubi.isInvertible_lift_obj F L hF)
   exact ⟨G, hGb, untwistedOfObjCompIso F G φ, untwistedOfObjCompIso_isMonoidal F G φ⟩
 
 include eL in
@@ -103,21 +104,21 @@ theorem exists_extension_of_linearExistence [MonoidalPreadditive (TwistedKaroubi
     (hE : InvertingObject.LinearExistence 𝒞 (untwisted ℚ C) L (tateTriple ℚ C 1))
     (F : DegreeZero ℚ C ⥤ 𝒞) [F.Braided] [F.Additive]
     (hF : ∃ (U : 𝒞) (i : U ⟶ F.obj L.X) (e : F.obj L.X ⟶ U),
-      i ≫ e = 𝟙 U ∧ e ≫ i = F.map L.p ∧ IsInvertible U) :
+      i ≫ e = 𝟙 U ∧ e ≫ i = F.map L.p ∧ MonoidalCategory.IsInvertible U) :
     ∃ (G : TwistedKaroubi ℚ C ⥤ 𝒞) (_ : G.Braided) (_ : G.Additive) (_ : Functor.Linear ℚ G)
       (φ : untwistedOfObj C ⋙ G ≅ F), NatTrans.IsMonoidal φ.hom := by
   obtain ⟨G, hGb, hGa, hGl, φ, hφ⟩ := hE (untwistedTensorTateIso L eL) braiding_tateTriple_one
-    (exists_iso_untwisted_tensor_tensorPow L eL) (Karoubi.lift F)
-    (Karoubi.isInvertible_lift_obj F L hF)
+    (exists_iso_untwisted_tensor_tensorPow L eL) (Idempotents.Karoubi.lift F)
+    (Idempotents.Karoubi.isInvertible_lift_obj F L hF)
   exact ⟨G, hGb, hGa, hGl, untwistedOfObjCompIso F G φ, untwistedOfObjCompIso_isMonoidal F G φ⟩
 
 /-- An isomorphism `J ⋙ G ≅ F`, for `G` on the twisted Karoubi envelope, as an isomorphism
 `K ⋙ G ≅ lift F` on the formal direct factors: the unique one whose restriction along `toKaroubi`
 is the given one. -/
 noncomputable def untwistedCompIsoLift (F : DegreeZero ℚ C ⥤ 𝒞) (G : TwistedKaroubi ℚ C ⥤ 𝒞)
-    (φ : untwistedOfObj C ⋙ G ≅ F) : untwisted ℚ C ⋙ G ≅ Karoubi.lift F :=
+    (φ : untwistedOfObj C ⋙ G ≅ F) : untwisted ℚ C ⋙ G ≅ Idempotents.Karoubi.lift F :=
   (whiskeringLeftObjToKaroubiFullyFaithful (C := DegreeZero ℚ C) (D := 𝒞)).preimageIso
-    ((Functor.associator _ _ _).symm ≪≫ φ ≪≫ (Karoubi.toKaroubiCompLiftIso F).symm)
+    ((Functor.associator _ _ _).symm ≪≫ φ ≪≫ (Idempotents.Karoubi.toKaroubiCompLiftIso F).symm)
 
 omit [MonoidalCategory C] [IsGradedMonoidal ℚ C] [SymmetricCategory C] [IsGradedBraided ℚ C]
   [MonoidalCategory 𝒞] [SymmetricCategory 𝒞] [Preadditive 𝒞] [Linear ℚ 𝒞] in
@@ -127,9 +128,9 @@ private theorem whiskerLeft_untwistedCompIsoLift_hom (F : DegreeZero ℚ C ⥤ �
     (G : TwistedKaroubi ℚ C ⥤ 𝒞) (φ : untwistedOfObj C ⋙ G ≅ F) :
     Functor.whiskerLeft (toKaroubi (DegreeZero ℚ C)) (untwistedCompIsoLift F G φ).hom =
       (Functor.associator (toKaroubi (DegreeZero ℚ C)) (untwisted ℚ C) G).inv ≫
-        φ.hom ≫ (Karoubi.toKaroubiCompLiftIso F).inv :=
+        φ.hom ≫ (Idempotents.Karoubi.toKaroubiCompLiftIso F).inv :=
   (whiskeringLeftObjToKaroubiFullyFaithful (C := DegreeZero ℚ C) (D := 𝒞)).map_preimage
-    ((Functor.associator _ _ _).symm ≪≫ φ ≪≫ (Karoubi.toKaroubiCompLiftIso F).symm).hom
+    ((Functor.associator _ _ _).symm ≪≫ φ ≪≫ (Idempotents.Karoubi.toKaroubiCompLiftIso F).symm).hom
 
 omit [MonoidalCategory C] [IsGradedMonoidal ℚ C] [SymmetricCategory C] [IsGradedBraided ℚ C]
   [MonoidalCategory 𝒞] [SymmetricCategory 𝒞] [Preadditive 𝒞] [Linear ℚ 𝒞] in
@@ -138,7 +139,7 @@ is that of `φ` followed by the inverse of `Karoubi.toKaroubiCompLiftIso F`. -/
 theorem untwistedCompIsoLift_hom_app (F : DegreeZero ℚ C ⥤ 𝒞) (G : TwistedKaroubi ℚ C ⥤ 𝒞)
     (φ : untwistedOfObj C ⋙ G ≅ F) (X : DegreeZero ℚ C) :
     (untwistedCompIsoLift F G φ).hom.app ((toKaroubi _).obj X) =
-      φ.hom.app X ≫ (Karoubi.toKaroubiCompLiftIso F).inv.app X := by
+      φ.hom.app X ≫ (Idempotents.Karoubi.toKaroubiCompLiftIso F).inv.app X := by
   have := NatTrans.congr_app (whiskerLeft_untwistedCompIsoLift_hom F G φ) X
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.associator_inv_app] at this
   exact this.trans (id_comp _)
@@ -147,12 +148,12 @@ theorem untwistedCompIsoLift_hom_app (F : DegreeZero ℚ C ⥤ 𝒞) (G : Twiste
 instance untwistedCompIsoLift_isMonoidal (F : DegreeZero ℚ C ⥤ 𝒞) [F.Braided]
     (G : TwistedKaroubi ℚ C ⥤ 𝒞) [G.Braided] (φ : untwistedOfObj C ⋙ G ≅ F)
     [NatTrans.IsMonoidal φ.hom] : NatTrans.IsMonoidal (untwistedCompIsoLift F G φ).hom := by
-  have := NatTrans.IsMonoidal.comp φ.hom (Karoubi.toKaroubiCompLiftIso F).inv
+  have := NatTrans.IsMonoidal.comp φ.hom (Idempotents.Karoubi.toKaroubiCompLiftIso F).inv
   have := NatTrans.IsMonoidal.comp
     (Functor.associator (toKaroubi (DegreeZero ℚ C)) (untwisted ℚ C) G).inv
-    (φ.hom ≫ (Karoubi.toKaroubiCompLiftIso F).inv)
+    (φ.hom ≫ (Idempotents.Karoubi.toKaroubiCompLiftIso F).inv)
   rw [← whiskerLeft_untwistedCompIsoLift_hom F G φ] at this
-  exact Karoubi.isMonoidal_of_whiskerLeft_toKaroubi _
+  exact Idempotents.Karoubi.isMonoidal_of_whiskerLeft_toKaroubi _
 
 omit [MonoidalCategory C] [IsGradedMonoidal ℚ C] [SymmetricCategory C] [IsGradedBraided ℚ C]
   [MonoidalCategory 𝒞] [SymmetricCategory 𝒞] [Preadditive 𝒞] [Linear ℚ 𝒞] in
@@ -168,7 +169,7 @@ private theorem whiskerLeft_comp_untwistedCompIsoLift_iff (F : DegreeZero ℚ C 
   · ext X
     have := congrArg (fun τ ↦ NatTrans.app τ ((toKaroubi _).obj X)) h
     simp only [NatTrans.comp_app, Functor.whiskerLeft_app, untwistedCompIsoLift_hom_app] at this
-    simpa using congrArg (· ≫ (Karoubi.toKaroubiCompLiftIso F).hom.app X) this
+    simpa using congrArg (· ≫ (Idempotents.Karoubi.toKaroubiCompLiftIso F).hom.app X) this
   · apply (whiskeringLeftObjToKaroubiFullyFaithful (C := DegreeZero ℚ C) (D := 𝒞)).map_injective
     ext X
     have := congrArg (fun τ ↦ NatTrans.app τ X) h
@@ -192,10 +193,11 @@ theorem existsUnique_iso_of_uniqueness
     ∃! θ : G₁ ≅ G₂, NatTrans.IsMonoidal θ.hom ∧
       Functor.whiskerLeft (untwistedOfObj C) θ.hom ≫ φ₂.hom = φ₁.hom := by
   obtain ⟨θ, ⟨hθm, hθ⟩, huniq⟩ := hU (untwistedTensorTateIso L eL)
-    (exists_iso_untwisted_tensor_tensorPow L eL) (Karoubi.lift F) G₁ G₂
+    (exists_iso_untwisted_tensor_tensorPow L eL) (Idempotents.Karoubi.lift F) G₁ G₂
     (untwistedCompIsoLift F G₁ φ₁) (untwistedCompIsoLift F G₂ φ₂)
   exact ⟨θ, ⟨hθm, (whiskerLeft_comp_untwistedCompIsoLift_iff F φ₁ φ₂ θ.hom).1 hθ⟩,
     fun θ' ⟨hθ'm, hθ'⟩ ↦
       huniq θ' ⟨hθ'm, (whiskerLeft_comp_untwistedCompIsoLift_iff F φ₁ φ₂ θ'.hom).2 hθ'⟩⟩
 
 end CategoryTheory.GradedCategory.TwistedKaroubi
+end Stacks

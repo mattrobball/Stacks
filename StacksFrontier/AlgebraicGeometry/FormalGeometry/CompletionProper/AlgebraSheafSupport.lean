@@ -92,8 +92,8 @@ open Stacks.Algebraization (HasProperSupport)
 unit section is carried by `TopCat.Presheaf.stalkPushforward`, followed by the identification of
 the stalk of `𝒪_W` read as a module with the stalk of `𝒪_W` read as a ring, to `1` in the local
 ring of `W` at the chosen preimage, and that is not `0`. -/
-public theorem mem_supp_pushforward_unit {W T : Scheme.{u}} (p : W ⟶ T) (z : W) :
-    p.base z ∈ SheafOfModules.supp
+public theorem _root_.Stacks.AlgebraicGeometry.mem_supp_pushforward_unit {W T : Scheme.{u}} (p : W ⟶ T) (z : W) :
+    p.base z ∈ Stacks.SheafOfModules.supp
       ((Scheme.Modules.pushforward p).obj (Stacks.Ample.unitModule W)) := by
   have hz : z ∈ p ⁻¹ᵁ (⊤ : T.Opens) := trivial
   have hpush := TopCat.Presheaf.stalkPushforward_germ_apply Ab.{u} p.base
@@ -114,7 +114,7 @@ public theorem mem_supp_pushforward_unit {W T : Scheme.{u}} (p : W ⟶ T) (z : W
 /-- The `𝒪_T`-module underlying a quasi-coherent algebra sheaf is the direct image of the
 structure sheaf of its relative spectrum: this is [Stacks, Tag 01LX] (3)
 (`Stacks.AffineAlgebraEquivalence.pushforwardAlgebraIso`) read on underlying modules. -/
-public def underlyingModuleIsoPushforwardUnit {T : Scheme.{u}} (E : AlgebraSheaf T)
+public def _root_.Stacks.AlgebraicGeometry.underlyingModuleIsoPushforwardUnit {T : Scheme.{u}} (E : AlgebraSheaf T)
     [AlgebraSheaf.IsQuasicoherent E] :
     AlgebraSheaf.underlyingModule E ≅
       (Scheme.Modules.pushforward (relativeSpecToBase E)).obj
@@ -124,46 +124,46 @@ public def underlyingModuleIsoPushforwardUnit {T : Scheme.{u}} (E : AlgebraSheaf
 /-- The support of the module underlying a finite quasi-coherent algebra sheaf is the image of
 its relative spectrum. -/
 @[sga "3 VIA 2.1.3" "special case"]
-public theorem supp_underlyingModule_eq_range_relativeSpecToBase {T : Scheme.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.supp_underlyingModule_eq_range_relativeSpecToBase {T : Scheme.{u}}
     (E : AlgebraSheaf T) (hqc : AlgebraSheaf.IsQuasicoherent E)
     (hfin : AlgebraSheaf.IsFinite E) :
-    SheafOfModules.supp (AlgebraSheaf.underlyingModule E) =
+    Stacks.SheafOfModules.supp (AlgebraSheaf.underlyingModule E) =
       Set.range (@relativeSpecToBase _ E hqc).base := by
   have := hqc
   have : IsFinite (relativeSpecToBase E) := isFinite_relativeSpecToBase E hfin
-  rw [SheafOfModules.supp_eq_of_iso (underlyingModuleIsoPushforwardUnit E)]
+  rw [Stacks.SheafOfModules.supp_eq_of_iso (Stacks.AlgebraicGeometry.underlyingModuleIsoPushforwardUnit E)]
   exact Set.Subset.antisymm
     (Stacks.AlgebraicGeometry.FiniteSurjectiveCoherentSupport.supp_pushforward_subset
       (relativeSpecToBase E) _ (relativeSpecToBase E).isClosedMap.isClosed_range subset_rfl)
-    (Set.range_subset_iff.2 (mem_supp_pushforward_unit (relativeSpecToBase E)))
+    (Set.range_subset_iff.2 (Stacks.AlgebraicGeometry.mem_supp_pushforward_unit (relativeSpecToBase E)))
 
 /-! ### The bridge -/
 
 /-- If `p` is finite and `p ≫ g` is proper, then the image of `p` is proper over the base. -/
-private theorem isProperOver_range_of_isProper_comp {X T S : Scheme.{u}} (p : X ⟶ T) [IsFinite p]
+private theorem _root_.Stacks.AlgebraicGeometry.isProperOver_range_of_isProper_comp {X T S : Scheme.{u}} (p : X ⟶ T) [IsFinite p]
     (g : T ⟶ S) [LocallyOfFiniteType g] [IsProper (p ≫ g)] :
-    IsProperOver g ⟨Set.range p.base, p.isClosedMap.isClosed_range⟩ := by
-  have htop : IsProperOver (p ≫ g) (⊤ : Closeds X) := by
+    Stacks.AlgebraicGeometry.IsProperOver g ⟨Set.range p.base, p.isClosedMap.isClosed_range⟩ := by
+  have htop : Stacks.AlgebraicGeometry.IsProperOver (p ≫ g) (⊤ : Closeds X) := by
     change IsProper ((Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds X)).subschemeι ≫ (p ≫ g))
     infer_instance
-  have heq : p.closedImage ⊤ = ⟨Set.range p.base, p.isClosedMap.isClosed_range⟩ := by
+  have heq : (Stacks.AlgebraicGeometry.Scheme.Hom.closedImage p) ⊤ = ⟨Set.range p.base, p.isClosedMap.isClosed_range⟩ := by
     refine Closeds.ext ?_
     change p.base '' Set.univ = Set.range p.base
     exact Set.image_univ
-  exact heq ▸ isProperOver_closedImage p g ⊤ htop
+  exact heq ▸ Stacks.AlgebraicGeometry.isProperOver_closedImage p g ⊤ htop
 
 /-- If `p` is finite and the image of `p` is proper over the base, then `p ≫ g` is proper. -/
-private theorem isProper_comp_of_isProperOver_range {X T S : Scheme.{u}} (p : X ⟶ T) [IsFinite p]
+private theorem _root_.Stacks.AlgebraicGeometry.isProper_comp_of_isProperOver_range {X T S : Scheme.{u}} (p : X ⟶ T) [IsFinite p]
     (g : T ⟶ S) [LocallyOfFiniteType g]
-    (h : IsProperOver g ⟨Set.range p.base, p.isClosedMap.isClosed_range⟩) :
+    (h : Stacks.AlgebraicGeometry.IsProperOver g ⟨Set.range p.base, p.isClosedMap.isClosed_range⟩) :
     IsProper (p ≫ g) := by
   have hker : p.ker.support = ⟨Set.range p.base, p.isClosedMap.isClosed_range⟩ := by
     refine Closeds.ext ?_
     rw [Scheme.Hom.support_ker]
     exact p.isClosedMap.isClosed_range.closure_eq
   have : IsProper (p.ker.subschemeι ≫ g) :=
-    (exists_isProper_iff_forall_isProper g _).1
-      ((isProperOver_iff_exists_isProper g _).1 h) _ hker
+    (Stacks.AlgebraicGeometry.exists_isProper_iff_forall_isProper g _).1
+      ((Stacks.AlgebraicGeometry.isProperOver_iff_exists_isProper g _).1 h) _ hker
   have : IsFinite p.toImage := by
     have : IsFinite (p.toImage ≫ p.imageι) := by
       rw [Scheme.Hom.toImage_imageι]
@@ -175,7 +175,7 @@ private theorem isProper_comp_of_isProperOver_range {X T S : Scheme.{u}} (p : X 
 /-- For a finite quasi-coherent algebra sheaf, properness of the relative spectrum over a further
 base and properness of the support of the underlying module over that base are the same
 condition. -/
-public theorem isProper_relativeSpecToBase_comp_iff_hasProperSupport {T S : Scheme.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.isProper_relativeSpecToBase_comp_iff_hasProperSupport {T S : Scheme.{u}}
     (g : T ⟶ S) [LocallyOfFiniteType g] (E : AlgebraSheaf T)
     (hqc : AlgebraSheaf.IsQuasicoherent E) (hfin : AlgebraSheaf.IsFinite E) :
     IsProper (@relativeSpecToBase _ E hqc ≫ g) ↔
@@ -184,18 +184,18 @@ public theorem isProper_relativeSpecToBase_comp_iff_hasProperSupport {T S : Sche
   have : IsFinite (relativeSpecToBase E) := isFinite_relativeSpecToBase E hfin
   have hsupp : ((⟨Set.range (relativeSpecToBase E).base,
       (relativeSpecToBase E).isClosedMap.isClosed_range⟩ : Closeds T) : Set T) =
-      SheafOfModules.supp (AlgebraSheaf.underlyingModule E) :=
-    (supp_underlyingModule_eq_range_relativeSpecToBase E hqc hfin).symm
-  refine ⟨fun _ => ⟨_, hsupp, isProperOver_range_of_isProper_comp _ g⟩, fun ⟨Z', hZ', hp'⟩ => ?_⟩
-  exact isProper_comp_of_isProperOver_range _ g
+      Stacks.SheafOfModules.supp (AlgebraSheaf.underlyingModule E) :=
+    (Stacks.AlgebraicGeometry.supp_underlyingModule_eq_range_relativeSpecToBase E hqc hfin).symm
+  refine ⟨fun _ => ⟨_, hsupp, Stacks.AlgebraicGeometry.isProperOver_range_of_isProper_comp _ g⟩, fun ⟨Z', hZ', hp'⟩ => ?_⟩
+  exact Stacks.AlgebraicGeometry.isProper_comp_of_isProperOver_range _ g
     ((Closeds.ext (hZ'.trans hsupp.symm) : Z' = _) ▸ hp')
 
 /-- For a finite quasi-coherent algebra sheaf, properness of the relative spectrum over a base is
 properness of the support of the underlying module:
 `AlgebraicGeometry.AlgebraSheafProperSupportBridge` holds. -/
-public theorem algebraSheafProperSupportBridge : AlgebraSheafProperSupportBridge.{u} := by
+public theorem _root_.Stacks.AlgebraicGeometry.algebraSheafProperSupportBridge : Stacks.AlgebraicGeometry.AlgebraSheafProperSupportBridge.{u} := by
   intro T S g _ E hqc hfin
-  exact isProper_relativeSpecToBase_comp_iff_hasProperSupport g E hqc hfin
+  exact Stacks.AlgebraicGeometry.isProper_relativeSpecToBase_comp_iff_hasProperSupport g E hqc hfin
 
 end AlgebraicGeometry
 

@@ -41,15 +41,17 @@ makes it an algebraic space affine over `Y`, and being locally of finite present
 the affine test schemes (Stacks 0410).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable (B S hS) in
 /-- **Step (G) of the proof of Stacks 0DLC, part (3)**: an fppf sheaf over an algebraic space
@@ -58,7 +60,7 @@ finite presentation over `V` is an algebraic space affine and of finite presenta
 In the source this is Stacks 04U0, 03WG and 0410. -/
 def AffineFinitePresentationOfAffineTestSchemes : Prop :=
   ∀ (Y : AlgebraicSpaces B S hS) (R : (SchemesOver Y)ᵒᵖ ⥤ Type (u + 1)), IsFppfSheafOver R →
-    (∀ V : SchemesOver Y, IsAffine ((BigFppfOver.toScheme B S hS).obj V.left) →
+    (∀ V : SchemesOver Y, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.left) →
       IsAffineFinitePresentationAlgebraicSpaceOver ((schemeSpaceFunctor B S hS).obj V.left)
         ((CostructuredArrow.map (S := schemeSpaceFunctor B S hS) V.hom).op ⋙ R)) →
     IsAffineFinitePresentationAlgebraicSpaceOver Y R
@@ -103,10 +105,10 @@ def selfTestSchemeMapIso (V : SchemesOver Y) :
 /-- Over an affine test scheme, the value of a functor which is an algebraic space over every
 affine test scheme is essentially small. -/
 theorem small_obj_of_isAffine (R : (SchemesOver Y)ᵒᵖ ⥤ Type (u + 1))
-    (hloc : ∀ V : SchemesOver Y, IsAffine ((BigFppfOver.toScheme B S hS).obj V.left) →
+    (hloc : ∀ V : SchemesOver Y, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.left) →
       IsAffineFinitePresentationAlgebraicSpaceOver ((schemeSpaceFunctor B S hS).obj V.left)
         ((CostructuredArrow.map (S := schemeSpaceFunctor B S hS) V.hom).op ⋙ R))
-    (V : SchemesOver Y) (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V.left)) :
+    (V : SchemesOver Y) (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.left)) :
     Small.{u} (R.obj (Opposite.op V)) := by
   obtain ⟨H, p, -, -, ⟨c⟩⟩ := hloc V hV
   let e : R.obj (Opposite.op V) ≃ ULift.{u + 1} (spacePointsOverObj p (selfTestScheme V)) :=
@@ -118,7 +120,7 @@ scheme are essentially small**: over an affine test scheme by hypothesis, and in
 the sheaf is separated for the cover by affine opens. -/
 theorem small_obj_of_isFppfSheafOver (R : (SchemesOver Y)ᵒᵖ ⥤ Type (u + 1))
     (hR : IsFppfSheafOver R)
-    (hloc : ∀ V : SchemesOver Y, IsAffine ((BigFppfOver.toScheme B S hS).obj V.left) →
+    (hloc : ∀ V : SchemesOver Y, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.left) →
       IsAffineFinitePresentationAlgebraicSpaceOver ((schemeSpaceFunctor B S hS).obj V.left)
         ((CostructuredArrow.map (S := schemeSpaceFunctor B S hS) V.hom).op ⋙ R))
     (T : (SchemesOver Y)ᵒᵖ) : Small.{u} (R.obj T) := by
@@ -140,11 +142,11 @@ theorem small_obj_of_isFppfSheafOver (R : (SchemesOver Y)ᵒᵖ ⥤ Type (u + 1)
       rintro V' _ ⟨_, k, _, ⟨i⟩, rfl⟩
       rw [op_comp, Functor.map_comp_apply, Functor.map_comp_apply]
       exact congrArg _ (congrFun h i)
-    exact (FunctorToTypes.map_map_eq_self_of_comp_eq_id R
+    exact (CategoryTheory.FunctorToTypes.map_map_eq_self_of_comp_eq_id R
         (pointTestSchemeIso T.unop).op.hom_inv_id r₁).symm.trans
       ((congrArg (R.map (pointTestSchemeIso T.unop).inv.op)
         (eq_of_heq (Sigma.mk.inj_iff.1 ht).2)).trans
-        (FunctorToTypes.map_map_eq_self_of_comp_eq_id R
+        (CategoryTheory.FunctorToTypes.map_map_eq_self_of_comp_eq_id R
           (pointTestSchemeIso T.unop).op.hom_inv_id r₂))
   have : ∀ i, Small.{u} ((totalPresheaf R).obj (Opposite.op (C.X i))) := fun i =>
     small_sigma (fun y : Y.obj.obj (Opposite.op (C.X i)) =>
@@ -174,7 +176,7 @@ functor `R` to an affine test scheme `V` over `Y` is (up to universe lift) an al
 affine and of finite presentation over `V`, then the base change of the total presheaf of `R`
 along `V ⟶ Y` is an affine scheme `W`, locally of finite presentation over `V`. -/
 theorem exists_isPullback_totalProj (R : (SchemesOver Y)ᵒᵖ ⥤ Type u) (V : SchemesOver Y)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V.left))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.left))
     (h : IsAffineFinitePresentationAlgebraicSpaceOver ((schemeSpaceFunctor B S hS).obj V.left)
       (restrictTestScheme R V ⋙ uliftFunctor.{u + 1, u})) :
     ∃ (W : BigAffineFppf B S hS)
@@ -226,21 +228,21 @@ theorem affineFinitePresentationOfAffineTestSchemes :
   have hR' : IsFppfSheafOver R' :=
     IsFppfSheafOver.of_uliftFunctor ((Presheaf.isSheaf_of_iso_iff (totalPresheafIso eR)).2 hR)
   have hsq := fun (V : BigFppfOver B S hS) (g : ((schemeSpaceFunctor B S hS).obj V).obj ⟶ Y.obj)
-      (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) =>
+      (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) =>
     exists_isPullback_totalProj R' (CostructuredArrow.mk (ObjectProperty.homMk g)) hV
       ((hloc _ hV).of_iso (Functor.isoWhiskerLeft (CostructuredArrow.map
         (S := schemeSpaceFunctor B S hS) _).op eR).symm)
   obtain ⟨U, a, hs, he⟩ := Y.property.exists_atlas
   obtain ⟨hGalg, hπpre⟩ := isAlgebraicSpace_and_presheaf_isAffineHom_of_atlas B S hS Y.property hR'
-    (totalProj R') hs he (μ := ((BigFppfOver.toScheme B S hS).obj U).size) U.left.property
+    (totalProj R') hs he (μ := (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U))) U.left.property
     (fun V u hu hV => by
       obtain ⟨W, P, q, hpb, hlfp⟩ := hsq V (yoneda.map u ≫ a) hV
       refine ⟨(BigAffineFppf.inclusion B S hS).obj W, P, q, hpb, W.property, ?_⟩
-      have : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) :=
+      have : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) :=
         (holdsOnEveryEtaleChart_yoneda_map_iff B S hS
           LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget q).1 hlfp
       have : _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map u) := hu
-      have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+      have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((BigAffineFppf.inclusion B S hS).obj W)) := W.property
       exact Scheme.size_le_of_locallyOfFiniteType
         ((BigFppfOver.toScheme B S hS).map q ≫ (BigFppfOver.toScheme B S hS).map u))
@@ -268,3 +270,4 @@ theorem affineFinitePresentationOfAffineTestSchemes :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

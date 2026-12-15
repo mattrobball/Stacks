@@ -33,15 +33,17 @@ proof of [Stacks, Tag 03V3]: `RΓ(X̄'_k̄, C) = RΓ(X̄_k̄, Rπ_* C)` for a pr
 * [Stacks Project, Tag 03V3](https://stacks.math.columbia.edu/tag/03V3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.FilteredDerived
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.FilteredDerived
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u v u₁ v₁
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section NonExact
 
@@ -251,3 +253,4 @@ end NonExact
 end CategoryTheory.Functor
 
 end
+end Stacks

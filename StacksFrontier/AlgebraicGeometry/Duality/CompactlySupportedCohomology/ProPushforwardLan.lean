@@ -46,9 +46,10 @@ is not defined through one.
 * [Stacks Project, Tag 05PX](https://stacks.math.columbia.edu/tag/05PX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 
@@ -266,7 +267,7 @@ section MapFunctoriality
 
 /-- Left Kan extension along a composite is the composite of the left Kan extensions: both are left
 adjoint to precomposition with `G ⋙ H`. -/
-public def _root_.CategoryTheory.Functor.lanCompIso {𝒟'' : Type w₁} [Category.{v} 𝒟'']
+public def _root_.Stacks.CategoryTheory.Functor.lanCompIso {𝒟'' : Type w₁} [Category.{v} 𝒟'']
     (T : Type w₂) [Category T] (G : 𝒟 ⥤ 𝒟') (H : 𝒟' ⥤ 𝒟'')
     [∀ A : 𝒟 ⥤ T, G.HasLeftKanExtension A] [∀ A : 𝒟' ⥤ T, H.HasLeftKanExtension A]
     [∀ A : 𝒟 ⥤ T, (G ⋙ H).HasLeftKanExtension A] :
@@ -277,7 +278,7 @@ public def _root_.CategoryTheory.Functor.lanCompIso {𝒟'' : Type w₁} [Catego
 
 /-- Left Kan extensions along isomorphic functors are isomorphic: both are left adjoint to
 precomposition with the same functor, up to the isomorphism. -/
-public def _root_.CategoryTheory.Functor.lanIsoOfIso (T : Type w₂) [Category T] {G G' : 𝒟 ⥤ 𝒟'}
+public def _root_.Stacks.CategoryTheory.Functor.lanIsoOfIso (T : Type w₂) [Category T] {G G' : 𝒟 ⥤ 𝒟'}
     (e : G ≅ G') [∀ A : 𝒟 ⥤ T, G.HasLeftKanExtension A]
     [∀ A : 𝒟 ⥤ T, G'.HasLeftKanExtension A] : G.lan (H := T) ≅ G'.lan :=
   Adjunction.leftAdjointUniq (G.lanAdjunction T)
@@ -319,3 +320,4 @@ end MapFunctoriality
 end CategoryTheory
 
 end
+end Stacks

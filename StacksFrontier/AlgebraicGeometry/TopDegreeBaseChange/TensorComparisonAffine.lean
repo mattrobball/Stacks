@@ -148,14 +148,14 @@ morphism**: the higher direct image vanishes by [Stacks, Tag 01XC], and a tensor
 vanishing factor vanishes. -/
 theorem isZero_tensorSheaf_rightDerivedPlus_of_isAffineHom (n : ℕ) (hn : 0 < n) :
     IsZero (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf).obj
-      (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F)).obj G) :=
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F)).obj G) :=
   isZero_tensorSheaf_of_isZero_left
     (Stacks.Cohomology.Affine.isZero_rightDerivedPlus_pushforward_of_isAffineHom f F n hn)
 
 /-- **The right-hand side of conclusion (b) vanishes in positive degree along an affine
 morphism**: `F ⊗_{𝒪_X} f^* G` is quasi-coherent, so [Stacks, Tag 01XC] applies to it. -/
 theorem isZero_rightDerivedPlus_tensorPullback_of_isAffineHom (n : ℕ) (hn : 0 < n) :
-    IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).obj F).obj
         ((Scheme.Modules.pullback f).obj G))) :=
   Stacks.Cohomology.Affine.isZero_rightDerivedPlus_pushforward_of_isAffineHom f
@@ -166,8 +166,8 @@ degree along an affine morphism with quasi-coherent modules. Both sides of the d
 land in the restriction of a zero object, and two morphisms into a zero object are equal. -/
 theorem isHigherDirectImageTensorMap_of_isAffineHom (n : ℕ) (hn : 0 < n)
     (c : ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf).obj
-        (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F)).obj G ⟶
-      ((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F)).obj G ⟶
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).obj F).obj
           ((Scheme.Modules.pullback f).obj G))) :
     IsHigherDirectImageTensorMap f F G n c := fun V _ =>
@@ -179,11 +179,11 @@ schemes with quasi-coherent modules**, with the canonicity condition discharged 
 hypothesis left over. Both sheaves vanish, so `IsZero.iso` is the isomorphism and its inverse
 satisfies the condition because every map does. -/
 def topDirectImageTensorComparisonPos (n : ℕ) (hn : 0 < n) :
-    { e : ((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj
+    { e : ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj
           (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).obj F).obj
             ((Scheme.Modules.pullback f).obj G)) ≅
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf).obj
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F)).obj G //
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F)).obj G //
       IsHigherDirectImageTensorMap f F G n e.inv } :=
   haveI : IsIso
       (((isZero_tensorSheaf_rightDerivedPlus_of_isAffineHom f F G n hn).iso

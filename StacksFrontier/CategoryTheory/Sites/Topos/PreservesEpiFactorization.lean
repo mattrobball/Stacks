@@ -25,6 +25,7 @@ Tags covered: 04D7.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 section Factorization
@@ -157,3 +158,4 @@ theorem preservesEpimorphisms_sheafPushforwardContinuous_of_factorizationConditi
   preservesEpi u J K (hypothesis_of_factorizationCondition u J K h)
 
 end Factorization
+end Stacks

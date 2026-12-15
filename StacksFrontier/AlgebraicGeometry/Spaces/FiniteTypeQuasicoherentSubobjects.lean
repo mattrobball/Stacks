@@ -130,6 +130,7 @@ the sheafification instances, which hold both at `u` and at every universe at le
 * [Stacks Project, Tag 01PG](https://stacks.math.columbia.edu/tag/01PG)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -142,11 +143,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Epi
 
@@ -284,6 +286,7 @@ end Biprod
 end AlgebraicGeometry.Space
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section Grothendieck
 
@@ -334,6 +337,7 @@ end Grothendieck
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Subobjects
 
@@ -417,7 +421,7 @@ end Subobjects
 
 section Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
 
 /-- The image of a morphism of quasi-coherent `𝒪_F`-modules is quasi-coherent, granted that
@@ -430,12 +434,12 @@ lemma isQuasicoherentOnSite_image {M N : Modules.{u, u} B S hS X hX}
     (hcoker : (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS X hX).O))).IsClosedUnderCokernels)
-    (f : M ⟶ N) (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) :
-    (Subobject.underlying.obj (imageSubobject f)).IsQuasicoherentOnSite := by
+    (f : M ⟶ N) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (Subobject.underlying.obj (imageSubobject f))) := by
   have := hker
   have := hcoker
-  have hcok : (cokernel f).IsQuasicoherentOnSite := ObjectProperty.prop_cokernel _ f hM hN
-  have hk : (kernel (cokernel.π f)).IsQuasicoherentOnSite :=
+  have hcok : (Stacks.SheafOfModules.IsQuasicoherentOnSite (cokernel f)) := ObjectProperty.prop_cokernel _ f hM hN
+  have hk : (Stacks.SheafOfModules.IsQuasicoherentOnSite (kernel (cokernel.π f))) :=
     ObjectProperty.prop_kernel _ (cokernel.π f) hN hcok
   exact ObjectProperty.prop_of_iso _
     ((Abelian.imageIsoImage f).trans (imageSubobjectIso f).symm) hk
@@ -461,8 +465,8 @@ def finiteTypeQuasicoherentSubobjectProperty (F : Modules.{u, u} B S hS X hX) :
 /-- The image of a morphism from a finite type quasi-coherent module to a quasi-coherent module
 is a finite type quasi-coherent subobject. -/
 private lemma finiteTypeQuasicoherentSubobjectProperty_imageSubobject
-    {M F : Modules.{u, u} B S hS X hX} (f : M ⟶ F) (hM : M.IsQuasicoherentOnSite)
-    (hF : F.IsQuasicoherentOnSite) (hMf : M.IsFiniteType) :
+    {M F : Modules.{u, u} B S hS X hX} (f : M ⟶ F) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (hMf : M.IsFiniteType) :
     finiteTypeQuasicoherentSubobjectProperty B S hS X hX F (imageSubobject f) :=
   ⟨isQuasicoherentOnSite_image B S hS X hX
       (isClosedUnderKernels_quasicoherentSheaves B S hS X hX
@@ -491,13 +495,13 @@ system. -/
 @[stacks 0829 "the directedness clause, for an arbitrary quasi-coherent module on an arbitrary \
 algebraic space"]
 theorem finiteTypeQuasicoherentSubobject_isFiltered
-    (F : Modules.{u, u} B S hS X hX) [F.IsQuasicoherentOnSite] :
+    (F : Modules.{u, u} B S hS X hX) [(Stacks.SheafOfModules.IsQuasicoherentOnSite F)] :
     IsFiltered (FiniteTypeQuasicoherentSubobject B S hS X hX F) := by
   classical
   let P := finiteTypeQuasicoherentSubobjectProperty B S hS X hX F
   have hres : ∀ (M : Modules.{u, u} B S hS X hX)
       {Y Z : (smallEtaleRingedSite B S hS X hX).C}, (Y ⟶ Z) →
-      (M.over Z).HasGlobalPresentation → (M.over Y).HasGlobalPresentation := by
+      (Stacks.SheafOfModules.HasGlobalPresentation (M.over Z)) → (Stacks.SheafOfModules.HasGlobalPresentation (M.over Y)) := by
     intro M Y Z f h
     exact Stacks.SheafOfModules.hasGlobalPresentation_overMap M f h
   have hsh : ∀ U : (smallEtaleRingedSite B S hS X hX).C,
@@ -507,14 +511,14 @@ theorem finiteTypeQuasicoherentSubobject_isFiltered
     infer_instance
   refine { cocone_objs := ?_, cocone_maps := ?_, nonempty := ?_ }
   · intro A D
-    have hAq : (A.obj : Modules.{u, u} B S hS X hX).IsQuasicoherentOnSite := A.property.1
-    have hDq : (D.obj : Modules.{u, u} B S hS X hX).IsQuasicoherentOnSite := D.property.1
+    have hAq : (Stacks.SheafOfModules.IsQuasicoherentOnSite (A.obj : Modules.{u, u} B S hS X hX)) := A.property.1
+    have hDq : (Stacks.SheafOfModules.IsQuasicoherentOnSite (D.obj : Modules.{u, u} B S hS X hX)) := D.property.1
     have : (A.obj : Modules.{u, u} B S hS X hX).IsFiniteType := A.property.2
     have : (D.obj : Modules.{u, u} B S hS X hX).IsFiniteType := D.property.2
     have : HasBinaryBiproduct (A.obj : Modules.{u, u} B S hS X hX)
       (D.obj : Modules.{u, u} B S hS X hX) := inferInstance
-    have hsumq : ((A.obj : Modules.{u, u} B S hS X hX) ⊞
-        (D.obj : Modules.{u, u} B S hS X hX)).IsQuasicoherentOnSite :=
+    have hsumq : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((A.obj : Modules.{u, u} B S hS X hX) ⊞
+        (D.obj : Modules.{u, u} B S hS X hX))) :=
       SheafOfModules.IsQuasicoherentOnSite.biprod hres hAq hDq
     have hsumf : ((A.obj : Modules.{u, u} B S hS X hX) ⊞
         (D.obj : Modules.{u, u} B S hS X hX)).IsFiniteType := isFiniteType_biprod
@@ -547,10 +551,10 @@ canonical cocone of the finite type quasi-coherent submodules of `F` is a colimi
 This is the whole of the source's argument for the colimit clause; the diagram is what Stacks
 07V9 supplies. -/
 lemma nonempty_isColimit_finiteTypeQuasicoherentSubobjectCocone
-    (F : Modules.{u, u} B S hS X hX) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X hX) [(Stacks.SheafOfModules.IsQuasicoherentOnSite F)]
     (I : Type u) [instI : SmallCategory I] [_instF : IsFiltered I]
     (D : I ⥤ Modules.{u, u} B S hS X hX) (φ : D ⟶ (Functor.const I).obj F)
-    (hfp : ∀ i, (D.obj i).IsFinitePresentationOnSite)
+    (hfp : ∀ i, (Stacks.SheafOfModules.IsFinitePresentationOnSite (D.obj i)))
     (hcol : IsColimit (Cocone.mk F φ)) :
     Nonempty (IsColimit (finiteTypeQuasicoherentSubobjectCocone B S hS X hX F)) := by
   classical
@@ -584,18 +588,18 @@ only in a module which imports this one.  The full form, with no hypothesis beyo
 is `AlgebraicGeometry.Space.nonempty_isColimit_finiteTypeQuasicoherentSubobjectCocone_of_qcqs`,
 which carries the registration. -/
 noncomputable def isColimit_finiteTypeQuasicoherentSubobjectCocone
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hqc : IsQuasiCompactSpace B S hS X)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
     (h07V9 : IsQuasiCompactSpace B S hS X → IsAbsolutelyQuasiSeparated B S hS hZ X →
-      ∀ G : Modules.{u, u} B S hS X hX, G.IsQuasicoherentOnSite →
+      ∀ G : Modules.{u, u} B S hS X hX, (Stacks.SheafOfModules.IsQuasicoherentOnSite G) →
         ∃ (I : Type u) (inst : SmallCategory I),
           let _ := inst
           ∃ (_ : IsFiltered I) (D : I ⥤ Modules.{u, u} B S hS X hX)
             (φ : D ⟶ (Functor.const I).obj G),
-            (∀ i, (D.obj i).IsFinitePresentationOnSite) ∧
+            (∀ i, (Stacks.SheafOfModules.IsFinitePresentationOnSite (D.obj i))) ∧
               Nonempty (IsColimit (Cocone.mk G φ)))
-    (F : Modules.{u, u} B S hS X hX) [F.IsQuasicoherentOnSite] :
+    (F : Modules.{u, u} B S hS X hX) [(Stacks.SheafOfModules.IsQuasicoherentOnSite F)] :
     IsColimit (finiteTypeQuasicoherentSubobjectCocone B S hS X hX F) := by
   classical
   refine Classical.choice ?_
@@ -609,3 +613,4 @@ end AlgebraicGeometry.Space
 
 
 end
+end Stacks

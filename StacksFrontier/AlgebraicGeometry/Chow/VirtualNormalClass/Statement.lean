@@ -68,7 +68,7 @@ bundle of `𝒩`, `C ∈ A^0(W_∞ ⟶ X)` the class of Stacks 0F9J, `j : C_ZX �
 c(Z → X, 𝒩) iff p^* ∘ c = ι_* ∘ j^* ∘ C on Chow groups of T ×_X N for every T → X locally of \
 finite type, so c(Z → X, 𝒩) is the unique class with this property"]
 theorem eq_virtualNormalClass_iff (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
     (c : BivariantClass C (gysinSystemOfInvertible C) sZ sX i hZ r) :
     c = 𝒩.virtualNormalClass C sX sZ hZ r ↔
       ∀ {T : Scheme.{u}} (t : T ⟶ X) [LocallyOfFiniteType t] (k : ℤ)
@@ -92,7 +92,7 @@ component Z_k to the class of the construction for 𝒩|Z_k if 𝒩 has rank p t
 theorem restriction_completedClass (p : ℤ) (k : _root_.ConnectedComponents Z) :
     haveI := LocallyOfFiniteType.isLocallyNoetherian sZ
     haveI := LocallyOfFiniteType.isLocallyNoetherian sX
-    bivariantPieceRestrictionOfInvertible C sZ sX i hZ p Z.connectedComponentOpens
+    bivariantPieceRestrictionOfInvertible C sZ sX i hZ p (AlgebraicGeometry.Scheme.connectedComponentOpens Z)
         (componentAmbient i) id (le_preimage_componentAmbient i) k
         (completedBivariantSequenceOfInvertible C sZ sX i hZ (𝒩.completedClass C sX sZ hZ) p) =
       𝒩.componentFamily C sX sZ hZ p k := by
@@ -111,7 +111,7 @@ theorem eq_completedClass_of_restriction
     haveI := LocallyOfFiniteType.isLocallyNoetherian sZ
     haveI := LocallyOfFiniteType.isLocallyNoetherian sX
     (∀ (p : ℤ) (k : _root_.ConnectedComponents Z),
-      bivariantPieceRestrictionOfInvertible C sZ sX i hZ p Z.connectedComponentOpens
+      bivariantPieceRestrictionOfInvertible C sZ sX i hZ p (AlgebraicGeometry.Scheme.connectedComponentOpens Z)
           (componentAmbient i) id (le_preimage_componentAmbient i) k
           (completedBivariantSequenceOfInvertible C sZ sX i hZ c p) =
         𝒩.componentFamily C sX sZ hZ p k) →
@@ -123,9 +123,9 @@ theorem eq_completedClass_of_restriction
     (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
     (gysinSystemOfInvertible_isNaturalUnderOpensRestriction C)
     (gysinSystemOfInvertible_isNaturalUnderPullbackComp C) (funext fun p => ?_)
-  refine (bivariantPieceEquivOfInvertible C sZ sX i hZ p Z.connectedComponentOpens
+  refine (bivariantPieceEquivOfInvertible C sZ sX i hZ p (AlgebraicGeometry.Scheme.connectedComponentOpens Z)
     (componentAmbient i) id (le_preimage_componentAmbient i)
-    Z.isClopenDecomposition_connectedComponentOpens).injective (funext fun k => ?_)
+    (AlgebraicGeometry.Scheme.isClopenDecomposition_connectedComponentOpens Z)).injective (funext fun k => ?_)
   exact (hc p k).trans (𝒩.restriction_completedClass C sX sZ hZ p k).symm
 
 /-- **Stacks 0FBK (2), compatibility with base change.** For `h : X' ⟶ X` locally of finite type,
@@ -154,7 +154,7 @@ theorem baseChange_completedClass {X' : Scheme.{u}} (h : X' ⟶ X) [LocallyOfFin
 @[stacks 0FBK "(3): for 𝒩 of constant rank r, c(Z → X, 𝒩) lies in A^r(Z → X): its degree r part \
 is the class of the construction and its other parts vanish"]
 theorem completedClass_of_constantRank (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] (p : ℤ) :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] (p : ℤ) :
     haveI := LocallyOfFiniteType.isLocallyNoetherian sZ
     haveI := LocallyOfFiniteType.isLocallyNoetherian sX
     completedBivariantSequenceOfInvertible C sZ sX i hZ (𝒩.completedClass C sX sZ hZ) p =

@@ -30,13 +30,15 @@ it carries the datum to a descent datum for `q`.
 * `CategoryTheory.Functor.mapPbIso_comp`: `mapPbIso` is compatible with iterated chosen pullbacks.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.{v₂} 𝒮]
   {𝒯 : Type u₃} [Category.{v₃} 𝒯]
@@ -75,7 +77,7 @@ private lemma isCartesian_comp {R S T : 𝒞} {x y z : 𝒯} (f : R ⟶ S) (g : 
     q.IsCartesian (f ≫ g) (φ ≫ ψ) :=
   have := hφ
   have := hψ
-  IsFibered.comp f g φ ψ
+  Functor.IsFibered.comp f g φ ψ
 
 omit [p.IsFibered] [q.IsFibered] in
 /-- `IsStronglyCartesian.ext` with its three lifting hypotheses explicit. -/
@@ -85,7 +87,7 @@ private lemma isStronglyCartesian_ext {R S R' : 𝒞} {x y z : 𝒯} {f : R ⟶ 
   have := hφ
   have := hψ
   have := hψ'
-  IsStronglyCartesian.ext q f φ g hcomp
+  Functor.IsStronglyCartesian.ext q f φ g hcomp
 
 /-- If `G ψ ≫ c = d` and `G φ ≫ d = e`, then `G (φ ≫ ψ) ≫ c = e`. -/
 private lemma map_comp_comp_eq {C D : Type*} [Category C] [Category D] (G : C ⥤ D) {x y z : C}
@@ -98,8 +100,8 @@ omit [q.IsFibered] in
 `F a`, since `F` preserves strongly cartesian morphisms. -/
 lemma isCartesian_map_pullbackMap_of_one (hF1 : IsFibredOneMorphism p q F) {U : 𝒞}
     (a : p.Fiber U) {V : 𝒞} (f : V ⟶ U) :
-    q.IsCartesian f (F.map (IsPreFibered.pullbackMap a.property f)) :=
-  have := hF1.map_isStronglyCartesian f (IsPreFibered.pullbackMap a.property f) inferInstance
+    q.IsCartesian f (F.map (Functor.IsPreFibered.pullbackMap a.property f)) :=
+  have := hF1.map_isStronglyCartesian f (Functor.IsPreFibered.pullbackMap a.property f) inferInstance
   inferInstance
 
 /-- The comparison isomorphism, in the fibre of `q` over `V`, between the chosen pullback of `F a`
@@ -110,17 +112,17 @@ noncomputable def mapPbIso (hF1 : IsFibredOneMorphism p q F) {U : 𝒞} (a : p.F
     pullbackFiber q ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a) f ≅
       (Fiber.mapOfComp p q F hF1.comp_eq V).obj (pullbackFiber p a f) :=
   fiberIsoOfCartesian f
-    (IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property f)
-    (F.map (IsPreFibered.pullbackMap a.property f)) inferInstance
+    (Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property f)
+    (F.map (Functor.IsPreFibered.pullbackMap a.property f)) inferInstance
     (isCartesian_map_pullbackMap_of_one hF1 a f)
 
 /-- `mapPbIso` followed by the image under `F` of the chosen cartesian lift of `f` at `a` is the
 chosen cartesian lift of `f` at `F a`. -/
 lemma mapPbIso_hom_fac (hF1 : IsFibredOneMorphism p q F) {U : 𝒞} (a : p.Fiber U)
     {V : 𝒞} (f : V ⟶ U) :
-    Fiber.fiberInclusion.map (mapPbIso hF1 a f).hom ≫ F.map (IsPreFibered.pullbackMap
+    Functor.Fiber.fiberInclusion.map (mapPbIso hF1 a f).hom ≫ F.map (Functor.IsPreFibered.pullbackMap
         a.property f) =
-      IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property f :=
+      Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property f :=
   fiberIsoOfCartesian_hom_fac _ _ _ _ _
 
 /-! Implementation note: the reassociated forms of `mapPbIso_hom_fac`, `mapPbIso_inv_fac` and
@@ -132,27 +134,27 @@ lemma mapPbIso_hom_fac (hF1 : IsFibredOneMorphism p q F) {U : 𝒞} (a : p.Fiber
 /-- `mapPbIso_hom_fac` reassociated. -/
 lemma mapPbIso_hom_fac_assoc (hF1 : IsFibredOneMorphism p q F) {U : 𝒞} (a : p.Fiber U)
     {V : 𝒞} (f : V ⟶ U) {Z : 𝒯} (k : F.obj a.val ⟶ Z) :
-    Fiber.fiberInclusion.map (mapPbIso hF1 a f).hom ≫
-        F.map (IsPreFibered.pullbackMap a.property f) ≫ k =
-      IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property f ≫ k :=
+    Functor.Fiber.fiberInclusion.map (mapPbIso hF1 a f).hom ≫
+        F.map (Functor.IsPreFibered.pullbackMap a.property f) ≫ k =
+      Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property f ≫ k :=
   (Category.assoc _ _ _).symm.trans (mapPbIso_hom_fac hF1 a f =≫ k)
 
 /-- The inverse of `mapPbIso` followed by the chosen cartesian lift of `f` at `F a` is the image
 under `F` of the chosen cartesian lift of `f` at `a`. -/
 lemma mapPbIso_inv_fac (hF1 : IsFibredOneMorphism p q F) {U : 𝒞} (a : p.Fiber U)
     {V : 𝒞} (f : V ⟶ U) :
-    Fiber.fiberInclusion.map (mapPbIso hF1 a f).inv ≫
-        IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property f =
-      F.map (IsPreFibered.pullbackMap a.property f) :=
+    Functor.Fiber.fiberInclusion.map (mapPbIso hF1 a f).inv ≫
+        Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property f =
+      F.map (Functor.IsPreFibered.pullbackMap a.property f) :=
   fiberIsoOfCartesian_inv_fac _ _ _ _ _
 
 /-- `mapPbIso_inv_fac` reassociated. -/
 lemma mapPbIso_inv_fac_assoc (hF1 : IsFibredOneMorphism p q F) {U : 𝒞} (a : p.Fiber U)
     {V : 𝒞} (f : V ⟶ U) {Z : 𝒯}
     (k : ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).val ⟶ Z) :
-    Fiber.fiberInclusion.map (mapPbIso hF1 a f).inv ≫
-        IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property f ≫ k =
-      F.map (IsPreFibered.pullbackMap a.property f) ≫ k :=
+    Functor.Fiber.fiberInclusion.map (mapPbIso hF1 a f).inv ≫
+        Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property f ≫ k =
+      F.map (Functor.IsPreFibered.pullbackMap a.property f) ≫ k :=
   (Category.assoc _ _ _).symm.trans (mapPbIso_inv_fac hF1 a f =≫ k)
 
 /-- `mapPbIso` is natural in the object of `𝒞/U`: it turns the restriction map of the chosen
@@ -161,49 +163,49 @@ of `a`. -/
 lemma pullbackFiberMap_mapPbIso_hom (hF1 : IsFibredOneMorphism p q F) {U : 𝒞}
     (a : p.Fiber U) {g₁ g₂ : Over U} (h : g₁ ⟶ g₂) :
     pullbackFiberMap q ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a) h ≫
-        Fiber.fiberInclusion.map (mapPbIso hF1 a g₂.hom).hom =
-      Fiber.fiberInclusion.map (mapPbIso hF1 a g₁.hom).hom ≫ F.map (pullbackFiberMap p a h) := by
-  have hscart : q.IsStronglyCartesian g₂.hom (F.map (IsPreFibered.pullbackMap a.property g₂.hom)) :=
+        Functor.Fiber.fiberInclusion.map (mapPbIso hF1 a g₂.hom).hom =
+      Functor.Fiber.fiberInclusion.map (mapPbIso hF1 a g₁.hom).hom ≫ F.map (pullbackFiberMap p a h) := by
+  have hscart : q.IsStronglyCartesian g₂.hom (F.map (Functor.IsPreFibered.pullbackMap a.property g₂.hom)) :=
     hF1.map_isStronglyCartesian g₂.hom _ inferInstance
   have hl : q.IsHomLift h.left
       (pullbackFiberMap q ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a) h ≫
-        Fiber.fiberInclusion.map (mapPbIso hF1 a g₂.hom).hom) :=
+        Functor.Fiber.fiberInclusion.map (mapPbIso hF1 a g₂.hom).hom) :=
     isHomLift_comp_of_right_lift_id
       (pullbackFiberMap q ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a) h)
-      (Fiber.fiberInclusion.map (mapPbIso hF1 a g₂.hom).hom) h.left
+      (Functor.Fiber.fiberInclusion.map (mapPbIso hF1 a g₂.hom).hom) h.left
       (pullbackFiberMap_isHomLift q ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a) h)
       (mapPbIso hF1 a g₂.hom).hom.property
   have hr : q.IsHomLift h.left
-      (Fiber.fiberInclusion.map (mapPbIso hF1 a g₁.hom).hom ≫ F.map (pullbackFiberMap p a h)) :=
+      (Functor.Fiber.fiberInclusion.map (mapPbIso hF1 a g₁.hom).hom ≫ F.map (pullbackFiberMap p a h)) :=
     isHomLift_comp_of_left_lift_id
-      (Fiber.fiberInclusion.map (mapPbIso hF1 a g₁.hom).hom)
+      (Functor.Fiber.fiberInclusion.map (mapPbIso hF1 a g₁.hom).hom)
       (F.map (pullbackFiberMap p a h)) h.left (mapPbIso hF1 a g₁.hom).hom.property
       (hF1.map_isHomLift h.left (pullbackFiberMap p a h))
   have hL : (pullbackFiberMap q ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a) h ≫
-        Fiber.fiberInclusion.map (mapPbIso hF1 a g₂.hom).hom) ≫
-        F.map (IsPreFibered.pullbackMap a.property g₂.hom) =
-      IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property g₁.hom :=
+        Functor.Fiber.fiberInclusion.map (mapPbIso hF1 a g₂.hom).hom) ≫
+        F.map (Functor.IsPreFibered.pullbackMap a.property g₂.hom) =
+      Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property g₁.hom :=
     (Category.assoc _ _ _).trans
       ((_ ≫= mapPbIso_hom_fac hF1 a g₂.hom).trans
         (pullbackFiberMap_fac q ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a) h))
-  have hR : (Fiber.fiberInclusion.map (mapPbIso hF1 a g₁.hom).hom ≫
-        F.map (pullbackFiberMap p a h)) ≫ F.map (IsPreFibered.pullbackMap a.property g₂.hom) =
-      IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property g₁.hom :=
+  have hR : (Functor.Fiber.fiberInclusion.map (mapPbIso hF1 a g₁.hom).hom ≫
+        F.map (pullbackFiberMap p a h)) ≫ F.map (Functor.IsPreFibered.pullbackMap a.property g₂.hom) =
+      Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property g₁.hom :=
     (Category.assoc _ _ _).trans
       ((_ ≫= ((F.map_comp _ _).symm.trans
             (congrArg F.map (pullbackFiberMap_fac p a h)))).trans
         (mapPbIso_hom_fac hF1 a g₁.hom))
-  exact isStronglyCartesian_ext (F.map (IsPreFibered.pullbackMap a.property g₂.hom)) hscart h.left
+  exact isStronglyCartesian_ext (F.map (Functor.IsPreFibered.pullbackMap a.property g₂.hom)) hscart h.left
     hl hr (hL.trans hR.symm)
 
 /-- `pullbackFiberMap_mapPbIso_hom` reassociated. -/
 lemma pullbackFiberMap_mapPbIso_hom_assoc (hF1 : IsFibredOneMorphism p q F) {U : 𝒞}
     (a : p.Fiber U) {g₁ g₂ : Over U} (h : g₁ ⟶ g₂) {Z : 𝒯}
-    (k : Fiber.fiberInclusion.obj ((Fiber.mapOfComp p q F hF1.comp_eq g₂.left).obj
+    (k : Functor.Fiber.fiberInclusion.obj ((Fiber.mapOfComp p q F hF1.comp_eq g₂.left).obj
       (pullbackFiber p a g₂.hom)) ⟶ Z) :
     pullbackFiberMap q ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a) h ≫
-        Fiber.fiberInclusion.map (mapPbIso hF1 a g₂.hom).hom ≫ k =
-      Fiber.fiberInclusion.map (mapPbIso hF1 a g₁.hom).hom ≫
+        Functor.Fiber.fiberInclusion.map (mapPbIso hF1 a g₂.hom).hom ≫ k =
+      Functor.Fiber.fiberInclusion.map (mapPbIso hF1 a g₁.hom).hom ≫
         F.map (pullbackFiberMap p a h) ≫ k :=
   (Category.assoc _ _ _).symm.trans
     ((pullbackFiberMap_mapPbIso_hom hF1 a h =≫ k).trans (Category.assoc _ _ _))
@@ -215,29 +217,29 @@ lemma mapPbIso_naturality (hF1 : IsFibredOneMorphism p q F) {U : 𝒞} {a b : p.
     (Fiber.mapOfComp p q F hF1.comp_eq V).map (pullbackFiberHom φ f) ≫ (mapPbIso hF1 b f).inv =
       (mapPbIso hF1 a f).inv ≫
         pullbackFiberHom ((Fiber.mapOfComp p q F hF1.comp_eq U).map φ) f := by
-  have hL : Fiber.fiberInclusion.map
+  have hL : Functor.Fiber.fiberInclusion.map
         ((Fiber.mapOfComp p q F hF1.comp_eq V).map (pullbackFiberHom φ f) ≫
           (mapPbIso hF1 b f).inv) ≫
-        IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj b).property f =
-      F.map (IsPreFibered.pullbackMap a.property f ≫ Fiber.fiberInclusion.map φ) :=
-    map_comp_comp_eq Fiber.fiberInclusion _ _ _ (mapPbIso_inv_fac hF1 b f)
+        Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj b).property f =
+      F.map (Functor.IsPreFibered.pullbackMap a.property f ≫ Functor.Fiber.fiberInclusion.map φ) :=
+    map_comp_comp_eq Functor.Fiber.fiberInclusion _ _ _ (mapPbIso_inv_fac hF1 b f)
       ((Fiber.fiberInclusion_map_mapOfComp_map p q F hF1.comp_eq V
           (pullbackFiberHom φ f) =≫ _).trans <|
         (F.map_comp _ _).symm.trans (congrArg F.map (pullbackFiberHom_fac φ f)))
-  have hR : Fiber.fiberInclusion.map
+  have hR : Functor.Fiber.fiberInclusion.map
         ((mapPbIso hF1 a f).inv ≫
           pullbackFiberHom ((Fiber.mapOfComp p q F hF1.comp_eq U).map φ) f) ≫
-        IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj b).property f =
-      F.map (IsPreFibered.pullbackMap a.property f ≫ Fiber.fiberInclusion.map φ) :=
-    map_comp_comp_eq Fiber.fiberInclusion _ _ _
+        Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj b).property f =
+      F.map (Functor.IsPreFibered.pullbackMap a.property f ≫ Functor.Fiber.fiberInclusion.map φ) :=
+    map_comp_comp_eq Functor.Fiber.fiberInclusion _ _ _
       (pullbackFiberHom_fac ((Fiber.mapOfComp p q F hF1.comp_eq U).map φ) f)
       ((Category.assoc _ _ _).symm.trans <|
         (mapPbIso_inv_fac hF1 a f =≫ _).trans <|
           (_ ≫= Fiber.fiberInclusion_map_mapOfComp_map p q F hF1.comp_eq U φ).trans
             (F.map_comp _ _).symm)
   exact fiber_hom_ext_of_cartesian f
-    (IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj b).property f)
-    (IsPreFibered.pullbackMap.IsCartesian _ _) _ _ (hL.trans hR.symm)
+    (Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj b).property f)
+    (Functor.IsPreFibered.pullbackMap.IsCartesian _ _) _ _ (hL.trans hR.symm)
 
 /-- `mapPbIso` is compatible with iterated chosen pullbacks. -/
 @[reassoc]
@@ -248,41 +250,41 @@ lemma mapPbIso_comp (hF1 : IsFibredOneMorphism p q F) {U : 𝒞} (a : p.Fiber U)
       (mapPbIso hF1 (pullbackFiber p a f) γ).inv ≫
         pullbackFiberHom (mapPbIso hF1 a f).inv γ ≫
         (pullbackFiberCompIso ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a) f γ).hom := by
-  have hL : Fiber.fiberInclusion.map
+  have hL : Functor.Fiber.fiberInclusion.map
         ((Fiber.mapOfComp p q F hF1.comp_eq Z).map (pullbackFiberCompIso a f γ).hom ≫
           (mapPbIso hF1 a (γ ≫ f)).inv) ≫
-        IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property (γ ≫ f) =
-      F.map (IsPreFibered.pullbackMap (pullbackFiber p a f).property γ ≫
-        IsPreFibered.pullbackMap a.property f) :=
-    map_comp_comp_eq Fiber.fiberInclusion _ _ _ (mapPbIso_inv_fac hF1 a (γ ≫ f))
+        Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property (γ ≫ f) =
+      F.map (Functor.IsPreFibered.pullbackMap (pullbackFiber p a f).property γ ≫
+        Functor.IsPreFibered.pullbackMap a.property f) :=
+    map_comp_comp_eq Functor.Fiber.fiberInclusion _ _ _ (mapPbIso_inv_fac hF1 a (γ ≫ f))
       ((Fiber.fiberInclusion_map_mapOfComp_map p q F hF1.comp_eq Z
           (pullbackFiberCompIso a f γ).hom =≫ _).trans <|
         (F.map_comp _ _).symm.trans (congrArg F.map (pullbackFiberCompIso_hom_fac a f γ)))
-  have hinner : Fiber.fiberInclusion.map
+  have hinner : Functor.Fiber.fiberInclusion.map
         (pullbackFiberHom (mapPbIso hF1 a f).inv γ ≫
           (pullbackFiberCompIso ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a) f γ).hom) ≫
-        IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property (γ ≫ f) =
-      IsPreFibered.pullbackMap
+        Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property (γ ≫ f) =
+      Functor.IsPreFibered.pullbackMap
           ((Fiber.mapOfComp p q F hF1.comp_eq V).obj (pullbackFiber p a f)).property γ ≫
-        F.map (IsPreFibered.pullbackMap a.property f) :=
-    map_comp_comp_eq Fiber.fiberInclusion _ _ _
+        F.map (Functor.IsPreFibered.pullbackMap a.property f) :=
+    map_comp_comp_eq Functor.Fiber.fiberInclusion _ _ _
       (pullbackFiberCompIso_hom_fac ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a) f γ)
       ((Category.assoc _ _ _).symm.trans <|
         (pullbackFiberHom_fac (mapPbIso hF1 a f).inv γ =≫ _).trans <|
           (Category.assoc _ _ _).trans (_ ≫= mapPbIso_inv_fac hF1 a f))
-  have hR : Fiber.fiberInclusion.map
+  have hR : Functor.Fiber.fiberInclusion.map
         ((mapPbIso hF1 (pullbackFiber p a f) γ).inv ≫
           pullbackFiberHom (mapPbIso hF1 a f).inv γ ≫
           (pullbackFiberCompIso ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a) f γ).hom) ≫
-        IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property (γ ≫ f) =
-      F.map (IsPreFibered.pullbackMap (pullbackFiber p a f).property γ ≫
-        IsPreFibered.pullbackMap a.property f) :=
-    map_comp_comp_eq Fiber.fiberInclusion _ _ _ hinner
+        Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property (γ ≫ f) =
+      F.map (Functor.IsPreFibered.pullbackMap (pullbackFiber p a f).property γ ≫
+        Functor.IsPreFibered.pullbackMap a.property f) :=
+    map_comp_comp_eq Functor.Fiber.fiberInclusion _ _ _ hinner
       ((Category.assoc _ _ _).symm.trans <|
         (mapPbIso_inv_fac hF1 (pullbackFiber p a f) γ =≫ _).trans (F.map_comp _ _).symm)
   exact fiber_hom_ext_of_cartesian (γ ≫ f)
-    (IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property (γ ≫ f))
-    (IsPreFibered.pullbackMap.IsCartesian _ _) _ _ (hL.trans hR.symm)
+    (Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property (γ ≫ f))
+    (Functor.IsPreFibered.pullbackMap.IsCartesian _ _) _ _ (hL.trans hR.symm)
 
 /-- `mapPbIso_comp` with the two contractions inverted. -/
 @[reassoc]
@@ -293,56 +295,56 @@ lemma mapPbIso_comp_inv (hF1 : IsFibredOneMorphism p q F) {U : 𝒞} (a : p.Fibe
         (mapPbIso hF1 (pullbackFiber p a f) γ).inv =
       (pullbackFiberCompIso ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a) f γ).inv ≫
         pullbackFiberHom (mapPbIso hF1 a f).hom γ := by
-  have hγ : q.IsCartesian γ (IsPreFibered.pullbackMap
+  have hγ : q.IsCartesian γ (Functor.IsPreFibered.pullbackMap
       ((Fiber.mapOfComp p q F hF1.comp_eq V).obj (pullbackFiber p a f)).property γ) :=
-    IsPreFibered.pullbackMap.IsCartesian _ _
-  have hf : q.IsCartesian f (F.map (IsPreFibered.pullbackMap a.property f)) :=
+    Functor.IsPreFibered.pullbackMap.IsCartesian _ _
+  have hf : q.IsCartesian f (F.map (Functor.IsPreFibered.pullbackMap a.property f)) :=
     isCartesian_map_pullbackMap_of_one hF1 a f
-  have hCγ : Fiber.fiberInclusion.map (mapPbIso hF1 (pullbackFiber p a f) γ).inv ≫
-        (IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq V).obj
-            (pullbackFiber p a f)).property γ ≫ F.map (IsPreFibered.pullbackMap a.property f)) =
-      F.map (IsPreFibered.pullbackMap (pullbackFiber p a f).property γ ≫
-        IsPreFibered.pullbackMap a.property f) :=
+  have hCγ : Functor.Fiber.fiberInclusion.map (mapPbIso hF1 (pullbackFiber p a f) γ).inv ≫
+        (Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq V).obj
+            (pullbackFiber p a f)).property γ ≫ F.map (Functor.IsPreFibered.pullbackMap a.property f)) =
+      F.map (Functor.IsPreFibered.pullbackMap (pullbackFiber p a f).property γ ≫
+        Functor.IsPreFibered.pullbackMap a.property f) :=
     (Category.assoc _ _ _).symm.trans <|
       (mapPbIso_inv_fac hF1 (pullbackFiber p a f) γ =≫ _).trans (F.map_comp _ _).symm
-  have hBC : Fiber.fiberInclusion.map
+  have hBC : Functor.Fiber.fiberInclusion.map
         ((Fiber.mapOfComp p q F hF1.comp_eq Z).map (pullbackFiberCompIso a f γ).inv ≫
           (mapPbIso hF1 (pullbackFiber p a f) γ).inv) ≫
-        (IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq V).obj
-            (pullbackFiber p a f)).property γ ≫ F.map (IsPreFibered.pullbackMap a.property f)) =
-      F.map (IsPreFibered.pullbackMap a.property (γ ≫ f)) :=
-    map_comp_comp_eq Fiber.fiberInclusion _ _ _ hCγ
+        (Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq V).obj
+            (pullbackFiber p a f)).property γ ≫ F.map (Functor.IsPreFibered.pullbackMap a.property f)) =
+      F.map (Functor.IsPreFibered.pullbackMap a.property (γ ≫ f)) :=
+    map_comp_comp_eq Functor.Fiber.fiberInclusion _ _ _ hCγ
       ((Fiber.fiberInclusion_map_mapOfComp_map p q F hF1.comp_eq Z
           (pullbackFiberCompIso a f γ).inv =≫ _).trans <|
         (F.map_comp _ _).symm.trans (congrArg F.map (pullbackFiberCompIso_inv_fac a f γ)))
-  have hL : Fiber.fiberInclusion.map
+  have hL : Functor.Fiber.fiberInclusion.map
         ((mapPbIso hF1 a (γ ≫ f)).hom ≫
           (Fiber.mapOfComp p q F hF1.comp_eq Z).map (pullbackFiberCompIso a f γ).inv ≫
           (mapPbIso hF1 (pullbackFiber p a f) γ).inv) ≫
-        (IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq V).obj
-            (pullbackFiber p a f)).property γ ≫ F.map (IsPreFibered.pullbackMap a.property f)) =
-      IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property (γ ≫ f) :=
-    map_comp_comp_eq Fiber.fiberInclusion _ _ _ hBC (mapPbIso_hom_fac hF1 a (γ ≫ f))
-  have hEγ : Fiber.fiberInclusion.map (pullbackFiberHom (mapPbIso hF1 a f).hom γ) ≫
-        (IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq V).obj
-            (pullbackFiber p a f)).property γ ≫ F.map (IsPreFibered.pullbackMap a.property f)) =
-      IsPreFibered.pullbackMap
+        (Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq V).obj
+            (pullbackFiber p a f)).property γ ≫ F.map (Functor.IsPreFibered.pullbackMap a.property f)) =
+      Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property (γ ≫ f) :=
+    map_comp_comp_eq Functor.Fiber.fiberInclusion _ _ _ hBC (mapPbIso_hom_fac hF1 a (γ ≫ f))
+  have hEγ : Functor.Fiber.fiberInclusion.map (pullbackFiberHom (mapPbIso hF1 a f).hom γ) ≫
+        (Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq V).obj
+            (pullbackFiber p a f)).property γ ≫ F.map (Functor.IsPreFibered.pullbackMap a.property f)) =
+      Functor.IsPreFibered.pullbackMap
           (pullbackFiber q ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a) f).property γ ≫
-        IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property f :=
+        Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property f :=
     (Category.assoc _ _ _).symm.trans <|
       (pullbackFiberHom_fac (mapPbIso hF1 a f).hom γ =≫ _).trans <|
         (Category.assoc _ _ _).trans (_ ≫= mapPbIso_hom_fac hF1 a f)
-  have hR : Fiber.fiberInclusion.map
+  have hR : Functor.Fiber.fiberInclusion.map
         ((pullbackFiberCompIso ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a) f γ).inv ≫
           pullbackFiberHom (mapPbIso hF1 a f).hom γ) ≫
-        (IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq V).obj
-            (pullbackFiber p a f)).property γ ≫ F.map (IsPreFibered.pullbackMap a.property f)) =
-      IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property (γ ≫ f) :=
-    map_comp_comp_eq Fiber.fiberInclusion _ _ _ hEγ
+        (Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq V).obj
+            (pullbackFiber p a f)).property γ ≫ F.map (Functor.IsPreFibered.pullbackMap a.property f)) =
+      Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a).property (γ ≫ f) :=
+    map_comp_comp_eq Functor.Fiber.fiberInclusion _ _ _ hEγ
       (pullbackFiberCompIso_inv_fac ((Fiber.mapOfComp p q F hF1.comp_eq U).obj a) f γ)
   exact fiber_hom_ext_of_cartesian (γ ≫ f)
-    (IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq V).obj
-      (pullbackFiber p a f)).property γ ≫ F.map (IsPreFibered.pullbackMap a.property f))
+    (Functor.IsPreFibered.pullbackMap ((Fiber.mapOfComp p q F hF1.comp_eq V).obj
+      (pullbackFiber p a f)).property γ ≫ F.map (Functor.IsPreFibered.pullbackMap a.property f))
     (isCartesian_comp γ f _ _ hγ hf) _ _ (hL.trans hR.symm)
 
 /-- The image under `F` of a descent datum for `p`: its objects are transported by the functors
@@ -370,3 +372,4 @@ noncomputable def SieveDescentDatum.mapF (hF1 : IsFibredOneMorphism p q F) {U : 
 end CategoryTheory.Functor
 
 end
+end Stacks

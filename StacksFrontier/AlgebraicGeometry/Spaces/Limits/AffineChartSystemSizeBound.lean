@@ -28,15 +28,17 @@ size-bounded, and the limit of a size-bounded chart system in the big fppf site.
 * `ChartsBounded.sizeBound`: every chart system of a system with bounded charts is size-bounded.
 -/
 
+namespace Stacks
 universe u
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The limit of a chart system -/
 
@@ -63,7 +65,7 @@ the cutoff, is size-bounded. -/
 theorem sizeBound_of_size_le (C : AffineChartSystem B S hS i₀ D U₀ f₀)
     (hSize : #I < B.cutoff) (hHomSize : ∀ i j : I, #(i ⟶ j) ≤ ℵ₀)
     {mu : Cardinal.{u}} (hmu : mu < B.cutoff)
-    (hC : ∀ j, ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj j)).size ≤ mu) :
+    (hC : ∀ j, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj j))) ≤ mu) :
     BigFppfOver.SizeBound C.siteDiagram :=
   .of_size_le _ (mk_over_lt_of_mk_lt B.aleph0_lt_cutoff hSize hHomSize i₀) hmu hC
 
@@ -74,7 +76,7 @@ noncomputable def limitBridgeOfSizeBound [IsCofiltered I] (C : AffineChartSystem
     (hJ : BigFppfOver.SizeBound C.siteDiagram) :
     LimitBridge C := by
   classical
-  have hWaff : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj j)) :=
+  have hWaff : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj j)) :=
     C.isAffine_obj
   have _ : HasLimit C.siteDiagram :=
     BigFppfOver.hasLimit_of_isAffine_of_sizeBound C.siteDiagram hWaff hJ
@@ -117,3 +119,4 @@ end LimitBridge
 end AlgebraicGeometry.Space
 
 end
+end Stacks

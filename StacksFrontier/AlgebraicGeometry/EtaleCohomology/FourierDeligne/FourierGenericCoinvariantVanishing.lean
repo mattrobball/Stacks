@@ -50,11 +50,11 @@ nonempty open `U` of `𝔸¹_k`, `Φ` the Fourier transform for an additive char
 geometric coinvariants `(H_η̄ ⊗ L_ψ(x t))_{π₁(V_t̄)}`). -/
 def FourierGenericCoinvariantVanishingInput : Prop :=
   ∀ (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-    (B : BigEtaleSite.{u})
-    (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj
+    (B : AlgebraicGeometry.BigEtaleSite.{u})
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj
       (cover k (Polynomial k) Polynomial.X)),
     ∑ a : k, ψ a = 0 → IsUnit (Fintype.card k : Λ) →
-    ∀ (j : CompactificationOf (Over.mk (affineLineStructureMap k)))
+    ∀ (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k)))
       (H : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) {V : Scheme.{u}}
       (jV : V ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion jV] [Nonempty V],
       Stacks.ConstantSheaf.IsLocallyConstantWith Λ V.smallEtaleTopology

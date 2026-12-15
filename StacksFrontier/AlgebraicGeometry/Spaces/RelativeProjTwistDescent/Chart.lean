@@ -39,17 +39,19 @@ consumes.
 * [Stacks Project, Tag 03M3](https://stacks.math.columbia.edu/tag/03M3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace RelativeProjPoints
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {π : P ⟶ X}
   (d : RelativeProjPoints B S hS π)
 
@@ -63,18 +65,18 @@ theorem isEtale_fibreToSpace {U : BigFppfOver B S hS} {u : yoneda.obj U ⟶ X}
 /-- **The base change of a morphism surjective after representable base change is surjective
 after representable base change.** -/
 theorem surjective_fibreToSpace {U : BigFppfOver B S hS} {u : yoneda.obj U ⟶ X}
-    (hu : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hu : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf u) :
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (d.fibreToSpace U u) :=
   presheaf_of_isPullback B S hS (d.isPullback U u).flip hu
 
 /-- **The base change of a morphism étale after representable base change is étale after
 representable base change.** -/
 theorem etale_fibreToSpace {U : BigFppfOver B S hS} {u : yoneda.obj U ⟶ X}
-    (hu : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hu : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf u) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (d.fibreToSpace U u) :=
   presheaf_of_isPullback B S hS (d.isPullback U u).flip hu
 
@@ -82,9 +84,9 @@ theorem etale_fibreToSpace {U : BigFppfOver B S hS} {u : yoneda.obj U ⟶ X}
 indexed by a one-element type. -/
 theorem isEtaleCovering_fibreToSpace (hP : IsAlgebraicSpace B S hS P)
     {U : BigFppfOver B S hS} {u : yoneda.obj U ⟶ X}
-    (hsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf u)
-    (het : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (het : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf u) :
     IsEtaleCovering B S hS (fun _ : PUnit.{u + 1} => yoneda.obj (d.fibre U u))
       (fun _ => d.fibreToSpace U u) :=
@@ -138,3 +140,4 @@ end RelativeProjPoints
 end AlgebraicGeometry.Space
 
 end
+end Stacks

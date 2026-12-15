@@ -118,7 +118,7 @@ universes.
 @[expose] public section
 
 open CategoryTheory MonoidalCategory TopologicalSpace Opposite AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 noncomputable section
 
@@ -142,14 +142,14 @@ variable {E : Type u₃} [Category.{v₃} E]
 Stated with the five objects abstract so that the cancellation can be performed by rewriting
 even where the objects of interest are only definitionally the ones the isomorphisms are
 spelled over. -/
-theorem isoInvCompCancel {A A' B B' Z : D} (e : A' ≅ B') (e₂ : A ≅ B) (a : A' ⟶ A)
+theorem _root_.Stacks.CategoryTheory.isoInvCompCancel {A A' B B' Z : D} (e : A' ≅ B') (e₂ : A ≅ B) (a : A' ⟶ A)
     (b : B' ⟶ B) (hab : a ≫ e₂.hom = e.hom ≫ b) (f : B ⟶ Z) :
     e.inv ≫ a ≫ e₂.hom ≫ f = b ≫ f := by
   rw [← Category.assoc a, hab, Category.assoc, Iso.inv_hom_id_assoc]
 
 /-- **The hom-equivalence of a composite adjunction, applied.**  Transposing a morphism out of
 `L₁ ⋙ L₂` is transposing it across the outer adjunction and then across the inner one. -/
-theorem Adjunction.comp_homEquiv_apply {L₁ : C ⥤ D} {R₁ : D ⥤ C} {L₂ : D ⥤ E} {R₂ : E ⥤ D}
+theorem _root_.Stacks.CategoryTheory.Adjunction.comp_homEquiv_apply {L₁ : C ⥤ D} {R₁ : D ⥤ C} {L₂ : D ⥤ E} {R₂ : E ⥤ D}
     (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) (c : C) (Z : E) (f : (L₁ ⋙ L₂).obj c ⟶ Z) :
     (adj₁.comp adj₂).homEquiv c Z f =
       adj₁.homEquiv c (R₂.obj Z) (adj₂.homEquiv (L₁.obj c) Z f) := by
@@ -159,37 +159,37 @@ theorem Adjunction.comp_homEquiv_apply {L₁ : C ⥤ D} {R₁ : D ⥤ C} {L₂ :
 /-- **Conjugation commutes with composing an adjunction on the outside.**  For a fixed
 adjunction `L₁ ⊣ R₁` and two adjunctions `LA ⊣ RA`, `LB ⊣ RB` out of its target, the conjugate
 of `α : LB ⟶ LA` whiskered into `L₁` is the conjugate of `α` whiskered by `R₁`. -/
-theorem conjugateEquiv_comp_left {L₁ : C ⥤ D} {R₁ : D ⥤ C} {LA LB : D ⥤ E} {RA RB : E ⥤ D}
+theorem _root_.Stacks.CategoryTheory.conjugateEquiv_comp_left {L₁ : C ⥤ D} {R₁ : D ⥤ C} {LA LB : D ⥤ E} {RA RB : E ⥤ D}
     (adj₁ : L₁ ⊣ R₁) (adjA : LA ⊣ RA) (adjB : LB ⊣ RB) (α : LB ⟶ LA) :
     conjugateEquiv (adj₁.comp adjA) (adj₁.comp adjB) (Functor.whiskerLeft L₁ α) =
       Functor.whiskerRight (conjugateEquiv adjA adjB α) R₁ := by
-  refine conjugateEquiv_eq_of_homEquiv _ _ _ _ (fun c Z f ↦ ?_)
-  rw [Adjunction.comp_homEquiv_apply, Adjunction.comp_homEquiv_apply]
+  refine Stacks.Root.CategoryTheory.conjugateEquiv_eq_of_homEquiv _ _ _ _ (fun c Z f ↦ ?_)
+  rw [Stacks.CategoryTheory.Adjunction.comp_homEquiv_apply, Stacks.CategoryTheory.Adjunction.comp_homEquiv_apply]
   change adj₁.homEquiv c (RA.obj Z) (adjA.homEquiv (L₁.obj c) Z f) ≫
       R₁.map ((conjugateEquiv adjA adjB α).app Z) = _
   rw [← Adjunction.homEquiv_naturality_right]
   exact congrArg (adj₁.homEquiv c (RB.obj Z))
-    (homEquiv_comp_conjugateEquiv adjA adjB α (L₁.obj c) Z f)
+    (Stacks.CategoryTheory.homEquiv_comp_conjugateEquiv adjA adjB α (L₁.obj c) Z f)
 
 /-- **Conjugation commutes with composing an adjunction on the inside.**  For two adjunctions
 `LA ⊣ RA`, `LB ⊣ RB` and a fixed adjunction `L₂ ⊣ R₂` out of their target, the conjugate of
 `α : LB ⟶ LA` whiskered by `L₂` is the conjugate of `α` whiskered into `R₂`. -/
-theorem conjugateEquiv_comp_right {LA LB : C ⥤ D} {RA RB : D ⥤ C} {L₂ : D ⥤ E} {R₂ : E ⥤ D}
+theorem _root_.Stacks.CategoryTheory.conjugateEquiv_comp_right {LA LB : C ⥤ D} {RA RB : D ⥤ C} {L₂ : D ⥤ E} {R₂ : E ⥤ D}
     (adjA : LA ⊣ RA) (adjB : LB ⊣ RB) (adj₂ : L₂ ⊣ R₂) (α : LB ⟶ LA) :
     conjugateEquiv (adjA.comp adj₂) (adjB.comp adj₂) (Functor.whiskerRight α L₂) =
       Functor.whiskerLeft R₂ (conjugateEquiv adjA adjB α) := by
-  refine conjugateEquiv_eq_of_homEquiv _ _ _ _ (fun c Z f ↦ ?_)
-  rw [Adjunction.comp_homEquiv_apply, Adjunction.comp_homEquiv_apply]
+  refine Stacks.Root.CategoryTheory.conjugateEquiv_eq_of_homEquiv _ _ _ _ (fun c Z f ↦ ?_)
+  rw [Stacks.CategoryTheory.Adjunction.comp_homEquiv_apply, Stacks.CategoryTheory.Adjunction.comp_homEquiv_apply]
   change adjA.homEquiv c (R₂.obj Z) (adj₂.homEquiv (LA.obj c) Z f) ≫
       (conjugateEquiv adjA adjB α).app (R₂.obj Z) = _
-  rw [homEquiv_comp_conjugateEquiv adjA adjB α c (R₂.obj Z) (adj₂.homEquiv (LA.obj c) Z f)]
+  rw [Stacks.CategoryTheory.homEquiv_comp_conjugateEquiv adjA adjB α c (R₂.obj Z) (adj₂.homEquiv (LA.obj c) Z f)]
   exact congrArg (adjB.homEquiv c (R₂.obj Z))
     (Adjunction.homEquiv_naturality_left adj₂ (α.app c) f).symm
 
 /-- **The component of a transformation whiskered on both sides.**  Stated with the three
 functors abstract, so that reading the component off involves no reduction of any particular
 functor. -/
-theorem whiskerRight_whiskerLeft_app (A : C ⥤ D) {B B' : D ⥤ E} (γ : B ⟶ B') (P : E ⥤ C)
+theorem _root_.Stacks.CategoryTheory.whiskerRight_whiskerLeft_app (A : C ⥤ D) {B B' : D ⥤ E} (γ : B ⟶ B') (P : E ⥤ C)
     (X : C) :
     (Functor.whiskerRight (Functor.whiskerLeft A γ) P).app X = P.map (γ.app (A.obj X)) :=
   rfl
@@ -207,8 +207,8 @@ variable (R : Sheaf J CommRingCat.{max u v})
   [HasWeakSheafify J AddCommGrpCat.{max u v}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategory
-  _root_.SheafOfModules.monoidalClosed
+attribute [local instance] Root.SheafOfModules.monoidalCategory
+  monoidalClosed
   Stacks.SheafOfModules.Tensor.ringSheafPresheafMonoidalCategory
 
 /-- **Re-seating the left adjoint, on hom-equivalences.**  The hom-equivalence of
@@ -224,9 +224,9 @@ private theorem homEquiv_tensorLeftAdjunction
     (f₀ : (tensorLeft F₀).obj G ⟶ H) :
     (tensorLeftAdjunction R F₀).homEquiv G H f₀ =
       (sheafTensorHomAdjunction R F₀).homEquiv G H
-        (((_root_.SheafOfModules.sheafTensorIsoApp R F₀).app G).inv ≫ f₀) :=
+        (((sheafTensorIsoApp R F₀).app G).inv ≫ f₀) :=
   Adjunction.homEquiv_ofNatIsoLeft_apply (sheafTensorHomAdjunction R F₀)
-    (_root_.SheafOfModules.sheafTensorIsoApp R F₀).symm f₀
+    (sheafTensorIsoApp R F₀).symm f₀
 
 /-- **Currying commutes with precomposition on the internal Hom sheaf**, for the adjunction of
 Stacks 03EO whose left adjoint is `Stacks.SheafOfModules.Tensor.sheafTensor`.  For `k : F' ⟶ F`,
@@ -246,18 +246,18 @@ theorem homEquiv_comp_sheafInternalHomMapLeft_sheafTensor
       (sheafTensorHomAdjunction R F').homEquiv G H
         (((Stacks.SheafOfModules.Tensor.sheafTensor R).map k).app G ≫ f) := by
   have hnat : ((tensoringLeft _).map k).app G ≫
-        ((_root_.SheafOfModules.sheafTensorIsoApp R F).app G).hom =
-      ((_root_.SheafOfModules.sheafTensorIsoApp R F').app G).hom ≫
+        ((sheafTensorIsoApp R F).app G).hom =
+      ((sheafTensorIsoApp R F').app G).hom ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor R).map k).app G :=
-    NatTrans.congr_app ((_root_.SheafOfModules.sheafTensorNatIso R).hom.naturality k) G
+    NatTrans.congr_app ((sheafTensorNatIso R).hom.naturality k) G
   have hA : ∀ (E : _root_.SheafOfModules.{max u v} (Tensor.ringSheaf R))
       (g : ((Stacks.SheafOfModules.Tensor.sheafTensor R).obj E).obj G ⟶ H),
       (sheafTensorHomAdjunction R E).homEquiv G H g =
         (tensorLeftAdjunction R E).homEquiv G H
-          (((_root_.SheafOfModules.sheafTensorIsoApp R E).app G).hom ≫ g) :=
+          (((sheafTensorIsoApp R E).app G).hom ≫ g) :=
     fun E g ↦ ((homEquiv_tensorLeftAdjunction R E G H _).trans
       (congrArg (fun z ↦ (sheafTensorHomAdjunction R E).homEquiv G H z)
-        (Iso.inv_hom_id_assoc ((_root_.SheafOfModules.sheafTensorIsoApp R E).app G) g))).symm
+        (Iso.inv_hom_id_assoc ((sheafTensorIsoApp R E).app G) g))).symm
   rw [hA F f, hA F', homEquiv_comp_sheafInternalHomMapLeft]
   exact congrArg (fun z ↦ (tensorLeftAdjunction R F').homEquiv G H z)
     ((Category.assoc _ _ f).symm.trans ((hnat =≫ f).trans (Category.assoc _ _ f)))
@@ -272,7 +272,7 @@ theorem conjugateEquiv_sheafTensor_map
     conjugateEquiv (sheafTensorHomAdjunction R F) (sheafTensorHomAdjunction R F')
         ((Stacks.SheafOfModules.Tensor.sheafTensor R).map k) =
       internalHomMapLeftNatTrans R k :=
-  conjugateEquiv_eq_of_homEquiv _ _ _ _
+  Root.CategoryTheory.conjugateEquiv_eq_of_homEquiv _ _ _ _
     (fun G H f ↦ homEquiv_comp_sheafInternalHomMapLeft_sheafTensor R k G H f)
 
 section Precomp
@@ -351,7 +351,7 @@ variable (S : ClosedQuotientMorphismOfRingedSpaces.{u})
 /-- **The map induced in `N` on the left-hand side of the underived Stacks 0E2I isomorphism is
 precomposition with `i_* g`.**  Its conjugate description is the conjugate of `i_* g ⊗_{𝒪_X} -`,
 and the conjugate of a tensor whiskering is precomposition on the internal Hom sheaf. -/
-theorem sheafHomPushforwardMap_eq {N N' : SheafOfModules.{u} (structureSheafRing S.Z)}
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.sheafHomPushforwardMap_eq {N N' : SheafOfModules.{u} (Stacks.structureSheafRing S.Z)}
     (g : N ⟶ N') :
     S.sheafHomPushforwardMap g =
       internalHomPrecompNatTrans (Opens.grothendieckTopology S.X.carrier) S.X.sheaf
@@ -360,8 +360,8 @@ theorem sheafHomPushforwardMap_eq {N N' : SheafOfModules.{u} (structureSheafRing
     ((modulePushforward S.i).map g)
 
 /-- The same identification at a fixed `𝒪_X`-module `F`. -/
-theorem sheafHomPushforwardMap_app {N N' : SheafOfModules.{u} (structureSheafRing S.Z)} (g : N ⟶ N')
-    (F : SheafOfModules.{u} (structureSheafRing S.X)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.sheafHomPushforwardMap_app {N N' : SheafOfModules.{u} (Stacks.structureSheafRing S.Z)} (g : N ⟶ N')
+    (F : SheafOfModules.{u} (Stacks.structureSheafRing S.X)) :
     (S.sheafHomPushforwardMap g).app F =
       internalHomPrecomp (Opens.grothendieckTopology S.X.carrier) S.X.sheaf
         ((modulePushforward S.i).map g) F :=
@@ -373,8 +373,8 @@ theorem sheafHomPushforwardMap_app {N N' : SheafOfModules.{u} (structureSheafRin
 isomorphism.**  The map induced in `N` is the conjugate, for the composite of the pullback
 adjunction with the tensor--exact-support adjunction, of a transformation whiskered into the
 pullback; so it is the conjugate for the inner adjunction alone, whiskered by pushforward. -/
-theorem pushforwardSheafHomExactSupportMap_eq_whiskerRight
-    {N N' : SheafOfModules.{u} (structureSheafRing S.Z)} (g : N ⟶ N') :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomExactSupportMap_eq_whiskerRight
+    {N N' : SheafOfModules.{u} (Stacks.structureSheafRing S.Z)} (g : N ⟶ N') :
     S.pushforwardSheafHomExactSupportMap g =
       Functor.whiskerRight
         (conjugateEquiv (S.tensorPushforwardExactSupportAdjunction N')
@@ -383,7 +383,7 @@ theorem pushforwardSheafHomExactSupportMap_eq_whiskerRight
             ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(S.Z).presheaf, (S.Z).IsSheaf⟩).map g)
             (modulePushforward S.i)))
         (modulePushforward S.i) :=
-  conjugateEquiv_comp_left (modulePullbackPushforwardAdjunction S.i)
+  Stacks.CategoryTheory.conjugateEquiv_comp_left (modulePullbackPushforwardAdjunction S.i)
     (S.tensorPushforwardExactSupportAdjunction N')
     (S.tensorPushforwardExactSupportAdjunction N)
     (Functor.whiskerRight
@@ -394,8 +394,8 @@ theorem pushforwardSheafHomExactSupportMap_eq_whiskerRight
 tensor--internal-Hom adjunction on `Z` with the exact-support adjunction, of the tensor
 whiskering by `g` whiskered by pushforward, is the conjugate of the tensor whiskering itself
 whiskered into sheaf Hom with exact support — and that conjugate is precomposition by `g`. -/
-theorem conjugateEquiv_tensorPushforwardExactSupport
-    {N N' : SheafOfModules.{u} (structureSheafRing S.Z)} (g : N ⟶ N') :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.conjugateEquiv_tensorPushforwardExactSupport
+    {N N' : SheafOfModules.{u} (Stacks.structureSheafRing S.Z)} (g : N ⟶ N') :
     conjugateEquiv (S.tensorPushforwardExactSupportAdjunction N')
         (S.tensorPushforwardExactSupportAdjunction N)
         (Functor.whiskerRight
@@ -404,7 +404,7 @@ theorem conjugateEquiv_tensorPushforwardExactSupport
       Functor.whiskerLeft S.sheafHomExactSupport
         (internalHomPrecompNatTrans (Opens.grothendieckTopology S.Z.carrier) S.Z.sheaf g) :=
   Eq.trans
-    (conjugateEquiv_comp_right (sheafTensorHomAdjunction S.Z.sheaf N')
+    (Stacks.CategoryTheory.conjugateEquiv_comp_right (sheafTensorHomAdjunction S.Z.sheaf N')
       (sheafTensorHomAdjunction S.Z.sheaf N) S.modulePushforwardSheafHomExactSupportAdjunction
       ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(S.Z).presheaf, (S.Z).IsSheaf⟩).map g))
     (congrArg (fun γ ↦ Functor.whiskerLeft S.sheafHomExactSupport γ)
@@ -416,7 +416,7 @@ the pushforward of precomposition with `g`.**  Its conjugate description is the 
 `i_*(g ⊗_{𝒪_Z} i^* -)`, which is the tensor whiskering by `g` whiskered into the threefold
 composite adjunction; conjugation commutes with composing an adjunction on either side, so the
 conjugate is the conjugate of the tensor whiskering, whiskered the same way. -/
-theorem pushforwardSheafHomExactSupportMap_eq {N N' : SheafOfModules.{u} (structureSheafRing S.Z)}
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomExactSupportMap_eq {N N' : SheafOfModules.{u} (Stacks.structureSheafRing S.Z)}
     (g : N ⟶ N') :
     S.pushforwardSheafHomExactSupportMap g =
       Functor.whiskerRight
@@ -428,15 +428,15 @@ theorem pushforwardSheafHomExactSupportMap_eq {N N' : SheafOfModules.{u} (struct
       (S.conjugateEquiv_tensorPushforwardExactSupport g))
 
 /-- The same identification at a fixed `𝒪_X`-module `F`. -/
-theorem pushforwardSheafHomExactSupportMap_app {N N' : SheafOfModules.{u} (structureSheafRing S.Z)}
-    (g : N ⟶ N') (F : SheafOfModules.{u} (structureSheafRing S.X)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomExactSupportMap_app {N N' : SheafOfModules.{u} (Stacks.structureSheafRing S.Z)}
+    (g : N ⟶ N') (F : SheafOfModules.{u} (Stacks.structureSheafRing S.X)) :
     (S.pushforwardSheafHomExactSupportMap g).app F =
       (modulePushforward S.i).map
         (internalHomPrecomp (Opens.grothendieckTopology S.Z.carrier) S.Z.sheaf g
           (S.sheafHomExactSupport.obj F)) :=
   Eq.trans (NatTrans.congr_app (S.pushforwardSheafHomExactSupportMap_eq g) F)
     (Eq.trans
-      (whiskerRight_whiskerLeft_app S.sheafHomExactSupport
+      (Stacks.CategoryTheory.whiskerRight_whiskerLeft_app S.sheafHomExactSupport
         (internalHomPrecompNatTrans (Opens.grothendieckTopology S.Z.carrier) S.Z.sheaf g)
         (modulePushforward S.i) F)
       (congrArg (CategoryTheory.Functor.map (modulePushforward S.i))
@@ -447,7 +447,7 @@ theorem pushforwardSheafHomExactSupportMap_app {N N' : SheafOfModules.{u} (struc
 isomorphism is `sheafHomPushforwardNatIso`, and its naturality in `N` is the conjugate
 naturality `sheafHomPushforwardNatIso_natural` with the two induced maps identified as
 precomposition on internal Hom sheaves. -/
-noncomputable def pushforwardInternalHom : S.PushforwardInternalHom where
+noncomputable def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardInternalHom : S.PushforwardInternalHom where
   iso N := S.sheafHomPushforwardNatIso N
   natural {N N'} g F := by
     have key : (S.sheafHomPushforwardNatIso N').hom.app F ≫

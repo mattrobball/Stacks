@@ -62,11 +62,13 @@ abstract lemma about mates takes that equality as an argument.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w v' w' m
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type*} [Category* C] {D : Type*} [Category* D] {F : C ⥤ D}
   {R : Dᵒᵖ ⥤ RingCat.{u}} {S : Cᵒᵖ ⥤ RingCat.{u}}
@@ -75,20 +77,20 @@ variable {C : Type*} [Category* C] {D : Type*} [Category* D] {F : C ⥤ D}
 under isomorphisms of their sources and of their targets have mates under the pullback-pushforward
 adjunction which are isomorphisms together. -/
 theorem isIso_homEquiv_symm_iff_of_sections {φ₁ φ₂ : S ⟶ F.op ⋙ R} (hφ : φ₁ = φ₂)
-    [h₁ : (pushforward.{m} φ₁).IsRightAdjoint] [h₂ : (pushforward.{m} φ₂).IsRightAdjoint]
+    [h₁ : (_root_.PresheafOfModules.pushforward.{m} φ₁).IsRightAdjoint] [h₂ : (_root_.PresheafOfModules.pushforward.{m} φ₂).IsRightAdjoint]
     {M₁ M₂ : PresheafOfModules.{m} S} {N₁ N₂ : PresheafOfModules.{m} R}
     (eM : M₁ ≅ M₂) (eN : N₁ ≅ N₂)
-    (ρ₁ : M₁ ⟶ (pushforward.{m} φ₁).obj N₁) (ρ₂ : M₂ ⟶ (pushforward.{m} φ₂).obj N₂)
+    (ρ₁ : M₁ ⟶ (_root_.PresheafOfModules.pushforward.{m} φ₁).obj N₁) (ρ₂ : M₂ ⟶ (_root_.PresheafOfModules.pushforward.{m} φ₂).obj N₂)
     (hsq : ∀ (W : Cᵒᵖ) (n : M₁.obj W),
       ρ₂.app W (eM.hom.app W n) = eN.hom.app (Opposite.op (F.obj W.unop)) (ρ₁.app W n)) :
-    IsIso (((pullbackPushforwardAdjunction.{m} φ₁).homEquiv _ _).symm ρ₁) ↔
-      IsIso (((pullbackPushforwardAdjunction.{m} φ₂).homEquiv _ _).symm ρ₂) := by
+    IsIso (((_root_.PresheafOfModules.pullbackPushforwardAdjunction.{m} φ₁).homEquiv _ _).symm ρ₁) ↔
+      IsIso (((_root_.PresheafOfModules.pullbackPushforwardAdjunction.{m} φ₂).homEquiv _ _).symm ρ₂) := by
   subst hφ
-  let adj := pullbackPushforwardAdjunction.{m} φ₁
-  have hsq' : eM.hom ≫ ρ₂ = ρ₁ ≫ (pushforward.{m} φ₁).map eN.hom := by
+  let adj := _root_.PresheafOfModules.pullbackPushforwardAdjunction.{m} φ₁
+  have hsq' : eM.hom ≫ ρ₂ = ρ₁ ≫ (_root_.PresheafOfModules.pushforward.{m} φ₁).map eN.hom := by
     ext W n
     exact hsq W n
-  have hmate : (pullback.{m} φ₁).map eM.hom ≫ (adj.homEquiv _ _).symm ρ₂ =
+  have hmate : (_root_.PresheafOfModules.pullback.{m} φ₁).map eM.hom ≫ (adj.homEquiv _ _).symm ρ₂ =
       (adj.homEquiv _ _).symm ρ₁ ≫ eN.hom := by
     apply (adj.homEquiv _ _).injective
     rw [adj.homEquiv_naturality_left, adj.homEquiv_naturality_right, Equiv.apply_symm_apply,
@@ -105,7 +107,7 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
 /-- The comparison of Stacks 06W2 for a presheaf followed by a functor is that functor applied to
 the comparison: on each small étale object both are the image of one arrow of `𝒳`. -/
 theorem restrictionPushforwardComparison_comp_app {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) {x y : 𝒳} (φ : x ⟶ y)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x y : 𝒳} (φ : x ⟶ y)
     {A : Type*} [Category* A] {A' : Type*} [Category* A'] (F : 𝒳ᵒᵖ ⥤ A) (H : A ⥤ A')
     (W : (SmallEtale E (p.obj y).left.obj (contains_base B E h S hS p y))ᵒᵖ) :
     (restrictionPushforwardComparison B E h S hS p hp φ (F ⋙ H)).app W =
@@ -113,8 +115,8 @@ theorem restrictionPushforwardComparison_comp_app {𝒳 : Type v} [Category.{w} 
   rfl
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
-  (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : q.IsFiberedInGroupoids) (f : 𝒳 ⥤ 𝒴)
-  (hp : (f ⋙ q).IsFiberedInGroupoids) (hf : (f ⋙ q).IsFibredOneMorphism q f)
+  (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (f : 𝒳 ⥤ 𝒴)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q))) (hf : (CategoryTheory.Functor.IsFibredOneMorphism (f ⋙ q) q f))
 
 /-- **Stacks 075D part (4), on sections and at every universe of sections.** The comparison of
 Stacks 06W2 for an étale sheaf `F` on `𝒴` along `f ψ`, precomposed with the identification of
@@ -286,8 +288,8 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
 `AlgebraicGeometry.Stack.HasFlatBaseChangePropertyUnivLE`. -/
 theorem hasFlatBaseChangeProperty_modulePresheafPullback
     {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
-    (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : q.IsFiberedInGroupoids) (f : 𝒳 ⥤ 𝒴)
-    (hp : (f ⋙ q).IsFiberedInGroupoids) (hf : (f ⋙ q).IsFibredOneMorphism q f)
+    (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (f : 𝒳 ⥤ 𝒴)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q))) (hf : (CategoryTheory.Functor.IsFibredOneMorphism (f ⋙ q) q f))
     (G : PresheafOfModules.{u} (ringStructureSheafCore B S hS q hq (etaleTopology B)
       (etaleTopology_le_topology B)).obj)
     (hG : Presheaf.IsSheaf (associatedTopology B S hS q (etaleTopology B)) G.presheaf)
@@ -311,13 +313,14 @@ theorem isLocallyQuasicoherentWithFlatBaseChange_stackInverseImage
     (hF : IsLocallyQuasicoherentWithFlatBaseChange B E h S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids F) :
     IsLocallyQuasicoherentWithFlatBaseChange B E h S hS
-      (CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS g.hom)
       ((stackModulePresheafPullback.{u, w, u} B S hS g).obj F) :=
   isLocallyQuasicoherentWithFlatBaseChange_stackModulePresheafPullback B E h S hS g F hF
     (hasFlatBaseChangeProperty_modulePresheafPullback B E h S hS 𝒳.val.val.p
-      𝒳.val.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor g.hom)
+      𝒳.val.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
       (isFiberedInGroupoids_homFunctor_comp B S hS g.hom)
       (isFibredOneMorphism_homFunctor_comp B S hS g.hom) F hF.1.1 hF.2)
 
 end AlgebraicGeometry.Stack
+end Stacks

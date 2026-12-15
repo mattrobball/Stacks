@@ -52,11 +52,13 @@ second for tensor powers.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- Presheaves of abelian groups on the opens of a scheme admit sheafification. -/
 noncomputable local instance (X : Scheme.{u}) :
@@ -147,3 +149,4 @@ public theorem exists_affine_nonvanishingLocus (h : IsAmple X L) (x : X) :
 end IsAmple
 
 end AlgebraicGeometry.Scheme.Modules
+end Stacks

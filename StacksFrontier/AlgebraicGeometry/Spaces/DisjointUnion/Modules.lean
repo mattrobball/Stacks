@@ -28,19 +28,21 @@ equivalence, with quasi-inverse `(N i)_i ↦ ∏ i, (j i)_* N i`.
   restrictions to the summands identify `Mod(𝒪_Z)` with `∏ i, Mod(𝒪_{X i})`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.instIsRightAdjointEtaleModulePullback
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Every module on an algebraic space all of whose étale charts have empty underlying scheme is
 zero. -/
@@ -130,7 +132,7 @@ theorem isEquivalence_pi'_etaleModulePullback_of_isColimit :
     (Functor.pi' fun i =>
       etaleModulePullback.{u, u} B S hS (j i) (isEtale_cofanInj_of_isColimit hc i)).IsEquivalence :=
   have := faithful_pi'_etaleModulePullback hc
-  Adjunction.isEquivalence_pi'_of_isZero
+  CategoryTheory.Adjunction.isEquivalence_pi'_of_isZero
     (fun i => etaleModulePullbackAdjunction B S hS (j i) (isEtale_cofanInj_of_isColimit hc i))
     (isIso_etaleModulePullbackAdjunction_counit_of_isColimit_cofan hc)
     (fun _ _ hki N => isZero_etaleModulePullback_modulePushforward_of_ne hc hki N)
@@ -140,3 +142,4 @@ end Equivalence
 end AlgebraicGeometry.Space
 
 end
+end Stacks

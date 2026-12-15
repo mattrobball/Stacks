@@ -60,7 +60,8 @@ is supplied separately, in
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -106,3 +107,4 @@ noncomputable def overMorphismOfTopoi (X : RingedSite.{u, v, w}) (U : X.C) :
   preservesFiniteLimits := inferInstance
 
 end AlgebraicGeometry.RingedSite
+end Stacks

@@ -40,7 +40,7 @@ passage to unbounded families is the uniform bound of
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated DerivedCategoryB WeakSerre
+open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated _root_.Stacks.DerivedCategoryB _root_.Stacks.WeakSerre
 
 universe w
 
@@ -83,7 +83,7 @@ theorem isIso_sigmaComparison_of_isGE_isLE_of_weakSerre
     have hdiag : (Discrete.functor fun j ↦ (DerivedCategory.singleFunctor A a).obj (N j))
         ≅ Discrete.functor E :=
       Discrete.natIso fun i ↦ ((hN i.as).some).symm
-    exact isIso_sigmaComparison_of_preservesColimit _ E
+    exact CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ E
       (preservesColimit_of_iso_diagram R hdiag)
   intro k
   induction k with
@@ -109,7 +109,7 @@ theorem isIso_sigmaComparison_of_isGE_isLE_of_weakSerre
         · infer_instance
         · have := hle j
           infer_instance
-      exact isIso_sigmaComparison_of_distTriang R
+      exact CategoryTheory.Pretriangulated.isIso_sigmaComparison_of_distTriang R
         (fun j ↦ (DerivedCategory.TStructure.t.truncLEι a).app (E j))
         (fun j ↦ (DerivedCategory.TStructure.t.truncGTπ a).app (E j))
         (fun j ↦ (DerivedCategory.TStructure.t.truncGTδLE a).app (E j))
@@ -200,13 +200,13 @@ theorem isIso_sigmaComparison_singleFunctor_of_rightDerived
     IsIso (sigmaComparison RF fun j ↦ (DerivedCategory.singleFunctor A a).obj (M j)) := by
   have hcomp : ∀ I : CochainComplex A ℤ, I.IsKInjective →
       IsIso (η.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)) := fun I hI ↦
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) hres).2
         DerivedCategory.Qh RF η I hI
   rw [DerivedCategory.isIso_iff]
   intro m
-  refine isIso_map_sigmaComparison_of_isIso_comp _ _ _ ?_
-    (isIso_sigmaComparison_of_preservesColimit _ _ inferInstance)
+  refine CategoryTheory.Limits.isIso_map_sigmaComparison_of_isIso_comp _ _ _ ?_
+    (CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ _ inferInstance)
   rcases lt_or_ge m a with hlt | hle
   · have hz : ∀ X : DerivedCategory A, X.IsGE a →
         IsZero ((DerivedCategory.homologyFunctor C m).obj (RF.obj X)) := fun X hX ↦
@@ -221,17 +221,17 @@ theorem isIso_sigmaComparison_singleFunctor_of_rightDerived
     have hRn : IsIso (sigmaComparison (F.rightDerived n) M) := by
       rcases Nat.eq_zero_or_pos n with rfl | hpos
       · have := PreservesCoproduct.of_iso_comparison F M (i := h0)
-        exact isIso_sigmaComparison_of_preservesColimit _ M
+        exact CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ M
           (preservesColimit_of_natIso _ F.rightDerivedZeroIsoSelf.symm)
       · exact Stacks.Duality.DerivedPushforward.isIso_of_isZero_of_isZero
           (Stacks.Duality.isZero_sigmaObj _ (hvan n hpos).1) (hvan n hpos).2 _
     have h₁ : IsIso (sigmaComparison (DerivedCategory.singleFunctor A a ⋙
         (RF ⋙ DerivedCategory.homologyFunctor C m)) M) :=
       have := PreservesCoproduct.of_iso_comparison _ M (i := hRn)
-      isIso_sigmaComparison_of_preservesColimit _ M (preservesColimit_of_natIso _ e.symm)
-    rw [sigmaComparison_comp] at h₁
+      CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ M (preservesColimit_of_natIso _ e.symm)
+    rw [CategoryTheory.Limits.sigmaComparison_comp] at h₁
     have h₂ : IsIso (sigmaComparison (DerivedCategory.singleFunctor A a) M) :=
-      isIso_sigmaComparison_of_preservesColimit _ M inferInstance
+      CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ M inferInstance
     exact IsIso.of_isIso_comp_right _
       ((RF ⋙ DerivedCategory.homologyFunctor C m).map
         (sigmaComparison (DerivedCategory.singleFunctor A a) M))

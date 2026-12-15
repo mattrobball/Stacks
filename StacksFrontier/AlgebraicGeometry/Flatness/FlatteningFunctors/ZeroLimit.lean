@@ -78,7 +78,7 @@ namespace AlgebraicGeometry
 /-- **The morphism of base changes induced by a morphism over the base is a base change of it.**
 For `f : X ⟶ S` and a morphism `g` of schemes over `S`, the induced morphism of the base changes
 along `f` sits in a cartesian square over `g`. -/
-theorem isPullback_overPullback_map_left {S X : Scheme.{u}} (f : X ⟶ S) {A B : Over S}
+theorem _root_.Stacks.AlgebraicGeometry.isPullback_overPullback_map_left {S X : Scheme.{u}} (f : X ⟶ S) {A B : Over S}
     (g : A ⟶ B) :
     IsPullback ((Over.pullback f).map g).left (pullback.fst A.hom f) (pullback.fst B.hom f)
       g.left := by
@@ -89,10 +89,10 @@ theorem isPullback_overPullback_map_left {S X : Scheme.{u}} (f : X ⟶ S) {A B :
   exact (IsPullback.of_hasPullback A.hom f).flip
 
 /-- **The morphism of base changes induced by an affine morphism over the base is affine.** -/
-instance isAffineHom_overPullback_map_left {S X : Scheme.{u}} (f : X ⟶ S) {A B : Over S}
+instance _root_.Stacks.AlgebraicGeometry.isAffineHom_overPullback_map_left {S X : Scheme.{u}} (f : X ⟶ S) {A B : Over S}
     (g : A ⟶ B) [IsAffineHom g.left] : IsAffineHom ((Over.pullback f).map g).left :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
-    (isPullback_overPullback_map_left f g).flip inferInstance
+    (Stacks.AlgebraicGeometry.isPullback_overPullback_map_left f g).flip inferInstance
 
 section AffineChartAlongLimit
 
@@ -101,26 +101,26 @@ variable {I : Type u} [Category.{u} I] (E : I ⥤ Scheme.{u}) (cE : Cone E) (i�
 
 /-- The inclusion of the inverse image of an open of a stage into a later stage, as a morphism
 out of the value of `AlgebraicGeometry.opensDiagram`. -/
-noncomputable def chartOpensι (k : Over i₀) : (opensDiagram E i₀ U).obj k ⟶ E.obj k.left :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.chartOpensι (k : Over i₀) : (opensDiagram E i₀ U).obj k ⟶ E.obj k.left :=
   (E.map k.hom ⁻¹ᵁ U).ι
 
 /-- The inclusion of the inverse image on the limit of an open of a stage, as a morphism out of
 the vertex of `AlgebraicGeometry.opensCone`. -/
-noncomputable def chartOpensιLimit : (opensCone E cE i₀ U).pt ⟶ cE.pt :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.chartOpensιLimit : (opensCone E cE i₀ U).pt ⟶ cE.pt :=
   (cE.π.app i₀ ⁻¹ᵁ U).ι
 
-lemma chartOpensι_eq (k : Over i₀) : chartOpensι E i₀ U k = (E.map k.hom ⁻¹ᵁ U).ι := rfl
+lemma _root_.Stacks.AlgebraicGeometry.chartOpensι_eq (k : Over i₀) : Stacks.AlgebraicGeometry.chartOpensι E i₀ U k = (E.map k.hom ⁻¹ᵁ U).ι := rfl
 
-lemma chartOpensιLimit_eq : chartOpensιLimit E cE i₀ U = (cE.π.app i₀ ⁻¹ᵁ U).ι := rfl
+lemma _root_.Stacks.AlgebraicGeometry.chartOpensιLimit_eq : Stacks.AlgebraicGeometry.chartOpensιLimit E cE i₀ U = (cE.π.app i₀ ⁻¹ᵁ U).ι := rfl
 
-lemma opensDiagram_map_comp_chartOpensι {k l : Over i₀} (g : k ⟶ l) :
-    (opensDiagram E i₀ U).map g ≫ chartOpensι E i₀ U l =
-      chartOpensι E i₀ U k ≫ E.map g.left :=
+lemma _root_.Stacks.AlgebraicGeometry.opensDiagram_map_comp_chartOpensι {k l : Over i₀} (g : k ⟶ l) :
+    (opensDiagram E i₀ U).map g ≫ Stacks.AlgebraicGeometry.chartOpensι E i₀ U l =
+      Stacks.AlgebraicGeometry.chartOpensι E i₀ U k ≫ E.map g.left :=
   Scheme.Hom.resLE_comp_ι _ _
 
-lemma opensCone_π_comp_chartOpensι (k : Over i₀) :
-    (opensCone E cE i₀ U).π.app k ≫ chartOpensι E i₀ U k =
-      chartOpensιLimit E cE i₀ U ≫ cE.π.app k.left :=
+lemma _root_.Stacks.AlgebraicGeometry.opensCone_π_comp_chartOpensι (k : Over i₀) :
+    (opensCone E cE i₀ U).π.app k ≫ Stacks.AlgebraicGeometry.chartOpensι E i₀ U k =
+      Stacks.AlgebraicGeometry.chartOpensιLimit E cE i₀ U ≫ cE.π.app k.left :=
   Scheme.Hom.resLE_comp_ι _ _
 
 variable {X : Scheme.{u}} {p : E.obj i₀ ⟶ X} {W : X.Opens} (hsub : U ≤ p ⁻¹ᵁ W)
@@ -128,69 +128,69 @@ variable {X : Scheme.{u}} {p : E.obj i₀ ⟶ X} {W : X.Opens} (hsub : U ≤ p �
 include hsub
 
 /-- The inverse image of an open lying over `W` again lies over `W`. -/
-lemma preimage_le_preimage_comp_of_le_preimage {Y : Scheme.{u}} (g : Y ⟶ E.obj i₀) :
+lemma _root_.Stacks.AlgebraicGeometry.preimage_le_preimage_comp_of_le_preimage {Y : Scheme.{u}} (g : Y ⟶ E.obj i₀) :
     g ⁻¹ᵁ U ≤ (g ≫ p) ⁻¹ᵁ W := by
   rw [Scheme.Hom.comp_preimage]; exact fun x hx => hsub hx
 
 /-- **The chart map at a stage.**  The inverse image at a later stage of an open of a stage
 lying over an open `W` of the target maps to `W`. -/
-noncomputable def chartStageMap (k : Over i₀) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.chartStageMap (k : Over i₀) :
     (opensDiagram E i₀ U).obj k ⟶ W.toScheme :=
   (E.map k.hom ≫ p).resLE W (E.map k.hom ⁻¹ᵁ U)
-    (preimage_le_preimage_comp_of_le_preimage E i₀ U hsub (E.map k.hom))
+    (Stacks.AlgebraicGeometry.preimage_le_preimage_comp_of_le_preimage E i₀ U hsub (E.map k.hom))
 
 /-- **The chart map on the limit.** -/
-noncomputable def chartLimitMap : (opensCone E cE i₀ U).pt ⟶ W.toScheme :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.chartLimitMap : (opensCone E cE i₀ U).pt ⟶ W.toScheme :=
   (cE.π.app i₀ ≫ p).resLE W (cE.π.app i₀ ⁻¹ᵁ U)
-    (preimage_le_preimage_comp_of_le_preimage E i₀ U hsub (cE.π.app i₀))
+    (Stacks.AlgebraicGeometry.preimage_le_preimage_comp_of_le_preimage E i₀ U hsub (cE.π.app i₀))
 
-lemma chartStageMap_comp_ι (k : Over i₀) :
-    chartStageMap E i₀ U hsub k ≫ W.ι = chartOpensι E i₀ U k ≫ E.map k.hom ≫ p :=
+lemma _root_.Stacks.AlgebraicGeometry.chartStageMap_comp_ι (k : Over i₀) :
+    Stacks.AlgebraicGeometry.chartStageMap E i₀ U hsub k ≫ W.ι = Stacks.AlgebraicGeometry.chartOpensι E i₀ U k ≫ E.map k.hom ≫ p :=
   Scheme.Hom.resLE_comp_ι _ _
 
-lemma chartLimitMap_comp_ι :
-    chartLimitMap E cE i₀ U hsub ≫ W.ι = chartOpensιLimit E cE i₀ U ≫ cE.π.app i₀ ≫ p :=
+lemma _root_.Stacks.AlgebraicGeometry.chartLimitMap_comp_ι :
+    Stacks.AlgebraicGeometry.chartLimitMap E cE i₀ U hsub ≫ W.ι = Stacks.AlgebraicGeometry.chartOpensιLimit E cE i₀ U ≫ cE.π.app i₀ ≫ p :=
   Scheme.Hom.resLE_comp_ι _ _
 
 /-- The chart maps at the stages are compatible with the transition morphisms. -/
-lemma opensDiagram_map_comp_chartStageMap {k l : Over i₀} (g : k ⟶ l) :
-    (opensDiagram E i₀ U).map g ≫ chartStageMap E i₀ U hsub l = chartStageMap E i₀ U hsub k := by
-  rw [← cancel_mono W.ι, Category.assoc, chartStageMap_comp_ι, chartStageMap_comp_ι,
-    ← Category.assoc, opensDiagram_map_comp_chartOpensι, Category.assoc,
+lemma _root_.Stacks.AlgebraicGeometry.opensDiagram_map_comp_chartStageMap {k l : Over i₀} (g : k ⟶ l) :
+    (opensDiagram E i₀ U).map g ≫ Stacks.AlgebraicGeometry.chartStageMap E i₀ U hsub l = Stacks.AlgebraicGeometry.chartStageMap E i₀ U hsub k := by
+  rw [← cancel_mono W.ι, Category.assoc, Stacks.AlgebraicGeometry.chartStageMap_comp_ι, Stacks.AlgebraicGeometry.chartStageMap_comp_ι,
+    ← Category.assoc, Stacks.AlgebraicGeometry.opensDiagram_map_comp_chartOpensι, Category.assoc,
     ← Category.assoc (E.map g.left), ← E.map_comp, Over.w g]
 
 /-- The chart maps at the stages assemble the chart map on the limit. -/
-lemma opensCone_π_comp_chartStageMap (k : Over i₀) :
-    (opensCone E cE i₀ U).π.app k ≫ chartStageMap E i₀ U hsub k =
-      chartLimitMap E cE i₀ U hsub := by
-  rw [← cancel_mono W.ι, Category.assoc, chartStageMap_comp_ι, chartLimitMap_comp_ι,
-    ← Category.assoc, opensCone_π_comp_chartOpensι, Category.assoc,
+lemma _root_.Stacks.AlgebraicGeometry.opensCone_π_comp_chartStageMap (k : Over i₀) :
+    (opensCone E cE i₀ U).π.app k ≫ Stacks.AlgebraicGeometry.chartStageMap E i₀ U hsub k =
+      Stacks.AlgebraicGeometry.chartLimitMap E cE i₀ U hsub := by
+  rw [← cancel_mono W.ι, Category.assoc, Stacks.AlgebraicGeometry.chartStageMap_comp_ι, Stacks.AlgebraicGeometry.chartLimitMap_comp_ι,
+    ← Category.assoc, Stacks.AlgebraicGeometry.opensCone_π_comp_chartOpensι, Category.assoc,
     ← Category.assoc (cE.π.app k.left), cE.w k.hom]
 
 /-- **The ring map from the coordinate ring of the chart to that of its inverse image at a
 stage.** -/
-noncomputable def chartStageRingMap (k : Over i₀) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.chartStageRingMap (k : Over i₀) :
     Γ(X, W) ⟶ Γ((opensDiagram E i₀ U).obj k, ⊤) :=
-  W.topIso.inv ≫ (chartStageMap E i₀ U hsub k).appTop
+  W.topIso.inv ≫ (Stacks.AlgebraicGeometry.chartStageMap E i₀ U hsub k).appTop
 
 /-- **The ring map from the coordinate ring of the chart to that of its inverse image on the
 limit.** -/
-noncomputable def chartLimitRingMap : Γ(X, W) ⟶ Γ((opensCone E cE i₀ U).pt, ⊤) :=
-  W.topIso.inv ≫ (chartLimitMap E cE i₀ U hsub).appTop
+noncomputable def _root_.Stacks.AlgebraicGeometry.chartLimitRingMap : Γ(X, W) ⟶ Γ((opensCone E cE i₀ U).pt, ⊤) :=
+  W.topIso.inv ≫ (Stacks.AlgebraicGeometry.chartLimitMap E cE i₀ U hsub).appTop
 
 /-- The ring maps of the chart are compatible with the transition morphisms. -/
-lemma chartStageRingMap_comp_appTop {k l : Over i₀} (g : k ⟶ l) :
-    chartStageRingMap E i₀ U hsub l ≫ ((opensDiagram E i₀ U).map g).appTop =
-      chartStageRingMap E i₀ U hsub k := by
-  rw [chartStageRingMap, chartStageRingMap, Category.assoc, ← Scheme.Hom.comp_appTop,
-    opensDiagram_map_comp_chartStageMap]
+lemma _root_.Stacks.AlgebraicGeometry.chartStageRingMap_comp_appTop {k l : Over i₀} (g : k ⟶ l) :
+    Stacks.AlgebraicGeometry.chartStageRingMap E i₀ U hsub l ≫ ((opensDiagram E i₀ U).map g).appTop =
+      Stacks.AlgebraicGeometry.chartStageRingMap E i₀ U hsub k := by
+  rw [Stacks.AlgebraicGeometry.chartStageRingMap, Stacks.AlgebraicGeometry.chartStageRingMap, Category.assoc, ← Scheme.Hom.comp_appTop,
+    Stacks.AlgebraicGeometry.opensDiagram_map_comp_chartStageMap]
 
 /-- The ring maps of the chart assemble the ring map of the chart on the limit. -/
-lemma chartStageRingMap_comp_π_appTop (k : Over i₀) :
-    chartStageRingMap E i₀ U hsub k ≫ ((opensCone E cE i₀ U).π.app k).appTop =
-      chartLimitRingMap E cE i₀ U hsub := by
-  rw [chartStageRingMap, chartLimitRingMap, Category.assoc, ← Scheme.Hom.comp_appTop,
-    opensCone_π_comp_chartStageMap]
+lemma _root_.Stacks.AlgebraicGeometry.chartStageRingMap_comp_π_appTop (k : Over i₀) :
+    Stacks.AlgebraicGeometry.chartStageRingMap E i₀ U hsub k ≫ ((opensCone E cE i₀ U).π.app k).appTop =
+      Stacks.AlgebraicGeometry.chartLimitRingMap E cE i₀ U hsub := by
+  rw [Stacks.AlgebraicGeometry.chartStageRingMap, Stacks.AlgebraicGeometry.chartLimitRingMap, Category.assoc, ← Scheme.Hom.comp_appTop,
+    Stacks.AlgebraicGeometry.opensCone_π_comp_chartStageMap]
 
 end AffineChartAlongLimit
 
@@ -209,9 +209,9 @@ private theorem exists_stage_chart_pullback_eq_zero (D : ModuleMapBaseChangeSitu
     [∀ {i j : I} (g : i ⟶ j), IsAffineHom (E.map g)] (cE : Cone E) (hcE : IsLimit cE) (i₀ : I)
     {p : E.obj i₀ ⟶ D.X} {W : D.X.Opens} (hW : IsAffineOpen W) (U : (E.obj i₀).Opens)
     (hU : IsAffineOpen U) (hsub : U ≤ p ⁻¹ᵁ W)
-    (h : (Scheme.Modules.pullback (chartLimitMap E cE i₀ U hsub ≫ W.ι)).map D.hom = 0) :
+    (h : (Scheme.Modules.pullback (AlgebraicGeometry.chartLimitMap E cE i₀ U hsub ≫ W.ι)).map D.hom = 0) :
     ∃ k : Over i₀,
-      (Scheme.Modules.pullback (chartStageMap E i₀ U hsub k ≫ W.ι)).map D.hom = 0 := by
+      (Scheme.Modules.pullback (AlgebraicGeometry.chartStageMap E i₀ U hsub k ≫ W.ι)).map D.hom = 0 := by
   classical
   let d : Over i₀ ⥤ Scheme.{u} := opensDiagram E i₀ U
   let dc : Cone d := opensCone E cE i₀ U
@@ -223,32 +223,32 @@ private theorem exists_stage_chart_pullback_eq_zero (D : ModuleMapBaseChangeSitu
   let eW : (W : Scheme.{u}) ≅ Spec A := hW.isoSpec
   let R : (Over i₀)ᵒᵖ ⥤ CommRingCat.{u} := d.op ⋙ Scheme.Γ
   let cΓ : Cocone R := Scheme.Γ.mapCocone dc.op
-  have hcΓ : IsColimit cΓ := isColimitΓMapCoconeOpensConeOp E cE hcE i₀ hU
-  let fstage : ∀ k : Over i₀, A ⟶ R.obj (op k) := chartStageRingMap E i₀ U hsub
-  let flimit : A ⟶ cΓ.pt := chartLimitRingMap E cE i₀ U hsub
+  have hcΓ : IsColimit cΓ := AlgebraicGeometry.isColimitΓMapCoconeOpensConeOp E cE hcE i₀ hU
+  let fstage : ∀ k : Over i₀, A ⟶ R.obj (op k) := AlgebraicGeometry.chartStageRingMap E i₀ U hsub
+  let flimit : A ⟶ cΓ.pt := AlgebraicGeometry.chartLimitRingMap E cE i₀ U hsub
   let _ (k : (Over i₀)ᵒᵖ) : Algebra (A : Type u) (R.obj k : Type u) :=
     (fstage k.unop).hom.toAlgebra
   let _ : Algebra (A : Type u) (cΓ.pt : Type u) := flimit.hom.toAlgebra
   have halgR : ∀ ⦃k l : (Over i₀)ᵒᵖ⦄ (g : k ⟶ l) (a : A),
       (R.map g).hom (algebraMap A (R.obj k) a) = algebraMap A (R.obj l) a := fun _ l g a =>
     congrArg (fun z : A ⟶ R.obj l => z.hom a)
-      (chartStageRingMap_comp_appTop E i₀ U hsub g.unop)
+      (AlgebraicGeometry.chartStageRingMap_comp_appTop E i₀ U hsub g.unop)
   have halgι : ∀ (k : (Over i₀)ᵒᵖ) (a : A),
       (cΓ.ι.app k).hom (algebraMap A (R.obj k) a) = algebraMap A cΓ.pt a := fun k a =>
     congrArg (fun z : A ⟶ cΓ.pt => z.hom a)
-      (chartStageRingMap_comp_π_appTop E cE i₀ U hsub k.unop)
+      (AlgebraicGeometry.chartStageRingMap_comp_π_appTop E cE i₀ U hsub k.unop)
   have hfin : Module.Finite (A : Type u)
       (moduleSpecΓFunctor.obj ((Scheme.Modules.pullback (D.chartInclusion W A eW)).obj D.F)) :=
     D.module_finite_moduleSpecΓ_chart W A eW
-  have hgLim : dc.pt.isoSpec.inv ≫ chartLimitMap E cE i₀ U hsub ≫ W.ι =
+  have hgLim : dc.pt.isoSpec.inv ≫ AlgebraicGeometry.chartLimitMap E cE i₀ U hsub ≫ W.ι =
       Spec.map flimit ≫ D.chartInclusion W A eW := by
-    rw [← Category.assoc, hW.isoSpec_inv_comp (chartLimitMap E cE i₀ U hsub), Category.assoc]
+    rw [← Category.assoc, (AlgebraicGeometry.IsAffineOpen.isoSpec_inv_comp hW (AlgebraicGeometry.chartLimitMap E cE i₀ U hsub)), Category.assoc]
     rfl
   have hbaseLim :
       LinearMap.baseChange (cΓ.pt : Type u)
         (moduleSpecΓFunctor.map (D.chartHom W A eW)).hom = 0 :=
     (D.pullback_eq_zero_iff_of_factorsThrough_chart W A cΓ.pt eW flimit hgLim).2
-      (Scheme.Modules.pullback_map_eq_zero_of_comp _ _ D.hom h)
+      (AlgebraicGeometry.Scheme.Modules.pullback_map_eq_zero_of_comp _ _ D.hom h)
   obtain ⟨k, hk⟩ := Stacks.FinitePresentation.ColimitDescent.exists_baseChange_eq_of_isColimit
     R cΓ halgR halgι (isColimitOfPreserves (forget CommRingCat) hcΓ)
     (moduleSpecΓFunctor.map (D.chartHom W A eW)).hom 0 (by simpa using hbaseLim)
@@ -256,13 +256,13 @@ private theorem exists_stage_chart_pullback_eq_zero (D : ModuleMapBaseChangeSitu
   have hkzero : LinearMap.baseChange (R.obj k : Type u)
       (moduleSpecΓFunctor.map (D.chartHom W A eW)).hom = 0 :=
     hk.trans LinearMap.baseChange_zero
-  have hgStage : (d.obj k.unop).isoSpec.inv ≫ chartStageMap E i₀ U hsub k.unop ≫ W.ι =
+  have hgStage : (d.obj k.unop).isoSpec.inv ≫ AlgebraicGeometry.chartStageMap E i₀ U hsub k.unop ≫ W.ι =
       Spec.map (fstage k.unop) ≫ D.chartInclusion W A eW := by
-    rw [← Category.assoc, hW.isoSpec_inv_comp (chartStageMap E i₀ U hsub k.unop),
+    rw [← Category.assoc, (AlgebraicGeometry.IsAffineOpen.isoSpec_inv_comp hW (AlgebraicGeometry.chartStageMap E i₀ U hsub k.unop)),
       Category.assoc]
     rfl
-  exact (Scheme.Modules.pullback_map_eq_zero_iff_of_isIso (d.obj k.unop).isoSpec.inv _).1
-    ((Scheme.Modules.pullback_comp_map_eq_zero_iff _ _ D.hom).1
+  exact (AlgebraicGeometry.Scheme.Modules.pullback_map_eq_zero_iff_of_isIso (d.obj k.unop).isoSpec.inv _).1
+    ((AlgebraicGeometry.Scheme.Modules.pullback_comp_map_eq_zero_iff _ _ D.hom).1
       ((D.pullback_eq_zero_iff_of_factorsThrough_chart W A (R.obj k) eW (fstage k.unop)
         hgStage).1 hkzero))
 
@@ -283,7 +283,7 @@ theorem exists_isZeroAfterBaseChange_of_isColimit (D : ModuleMapBaseChangeSituat
   have haff {i j : I} (g : i ⟶ j) : IsAffineHom (E.map g) := by
     have := hT i
     have := hT j
-    exact isAffineHom_overPullback_map_left D.f (T.map g)
+    exact AlgebraicGeometry.isAffineHom_overPullback_map_left D.f (T.map g)
   obtain ⟨i₀⟩ : Nonempty I := IsCofiltered.nonempty
   let p : E.obj i₀ ⟶ D.X := ((Over.pullback D.f).obj (T.obj i₀)).hom
   have hstruct {i j : I} (g : i ⟶ j) :
@@ -296,42 +296,42 @@ theorem exists_isZeroAfterBaseChange_of_isColimit (D : ModuleMapBaseChangeSituat
   have : IsAffine (T.obj i₀).left := hT i₀
   have : CompactSpace (E.obj i₀) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.fst (T.obj i₀).hom D.f)
-  obtain ⟨n, W, U, hW, hU, hcover, hsub⟩ := exists_finite_affineOpenCover_subordinate p
+  obtain ⟨n, W, U, hW, hU, hcover, hsub⟩ := AlgebraicGeometry.exists_finite_affineOpenCover_subordinate p
   have hlimzero :
       (Scheme.Modules.pullback ((Over.pullback D.f).obj c.pt.unop).hom).map D.hom = 0 := by
     rw [show ((Over.pullback D.f).obj c.pt.unop).hom =
       (pullbackSymmetry c.pt.unop.hom D.f).hom ≫ pullback.fst D.f c.pt.unop.hom from
       (pullbackSymmetry_hom_comp_fst c.pt.unop.hom D.f).symm]
-    exact Scheme.Modules.pullback_map_eq_zero_of_comp _ _ D.hom h
+    exact AlgebraicGeometry.Scheme.Modules.pullback_map_eq_zero_of_comp _ _ D.hom h
   have hchart (j : Fin n) : ∃ k : Over i₀,
       (Scheme.Modules.pullback
-        (chartStageMap E i₀ (U j) (hsub j) k ≫ (W j).ι)).map D.hom = 0 := by
+        (AlgebraicGeometry.chartStageMap E i₀ (U j) (hsub j) k ≫ (W j).ι)).map D.hom = 0 := by
     refine exists_stage_chart_pullback_eq_zero D E cE hcE i₀ (hW j) (U j) (hU j) (hsub j) ?_
-    rw [chartLimitMap_comp_ι, hlimstruct i₀]
-    exact Scheme.Modules.pullback_map_eq_zero_of_comp _ _ D.hom hlimzero
+    rw [AlgebraicGeometry.chartLimitMap_comp_ι, hlimstruct i₀]
+    exact AlgebraicGeometry.Scheme.Modules.pullback_map_eq_zero_of_comp _ _ D.hom hlimzero
   choose chartStage hchartStage using hchart
   obtain ⟨k₀, hk₀⟩ := IsCofiltered.inf_objs_exists (Finset.univ.image chartStage)
   have hzero (j : Fin n) :
       (Scheme.Modules.pullback ((E.map k₀.hom ⁻¹ᵁ U j).ι ≫ E.map k₀.hom ≫ p)).map D.hom = 0 := by
     obtain ⟨g⟩ := hk₀ (Finset.mem_image.2 ⟨j, Finset.mem_univ j, rfl⟩)
     have hstage : (Scheme.Modules.pullback
-        (chartStageMap E i₀ (U j) (hsub j) k₀ ≫ (W j).ι)).map D.hom = 0 := by
-      rw [← opensDiagram_map_comp_chartStageMap E i₀ (U j) (hsub j) g, Category.assoc]
-      exact Scheme.Modules.pullback_map_eq_zero_of_comp _ _ D.hom (hchartStage j)
-    rwa [chartStageMap_comp_ι, chartOpensι_eq] at hstage
+        (AlgebraicGeometry.chartStageMap E i₀ (U j) (hsub j) k₀ ≫ (W j).ι)).map D.hom = 0 := by
+      rw [← AlgebraicGeometry.opensDiagram_map_comp_chartStageMap E i₀ (U j) (hsub j) g, Category.assoc]
+      exact AlgebraicGeometry.Scheme.Modules.pullback_map_eq_zero_of_comp _ _ D.hom (hchartStage j)
+    rwa [AlgebraicGeometry.chartStageMap_comp_ι, AlgebraicGeometry.chartOpensι_eq] at hstage
   have hwhole : (Scheme.Modules.pullback (E.map k₀.hom ≫ p)).map D.hom = 0 := by
-    exact Scheme.Modules.hom_eq_zero_of_pullback_ι_map_eq_zero _
+    exact AlgebraicGeometry.Scheme.Modules.hom_eq_zero_of_pullback_ι_map_eq_zero _
       (Scheme.Hom.iSup_preimage_eq_top (E.map k₀.hom) hcover) _ fun j =>
-        (Scheme.Modules.pullback_comp_map_eq_zero_iff _ _ D.hom).1 (hzero j)
+        (AlgebraicGeometry.Scheme.Modules.pullback_comp_map_eq_zero_iff _ _ D.hom).1 (hzero j)
   refine ⟨k₀.left, ?_⟩
   rw [show E.map k₀.hom ≫ p = ((Over.pullback D.f).obj (T.obj k₀.left)).hom from
     hstruct k₀.hom, show ((Over.pullback D.f).obj (T.obj k₀.left)).hom =
       (pullbackSymmetry (T.obj k₀.left).hom D.f).hom ≫
         pullback.fst D.f (T.obj k₀.left).hom from
       (pullbackSymmetry_hom_comp_fst (T.obj k₀.left).hom D.f).symm] at hwhole
-  exact (Scheme.Modules.pullback_map_eq_zero_iff_of_isIso
+  exact (AlgebraicGeometry.Scheme.Modules.pullback_map_eq_zero_iff_of_isIso
     (pullbackSymmetry (T.obj k₀.left).hom D.f).hom _).1
-    ((Scheme.Modules.pullback_comp_map_eq_zero_iff _ _ D.hom).1 hwhole)
+    ((AlgebraicGeometry.Scheme.Modules.pullback_comp_map_eq_zero_iff _ _ D.hom).1 hwhole)
 
 /-- **Stacks Project, Tag 05MJ.**  The zero functor of a homomorphism of quasi-coherent modules
 with source of finite type, along a quasi-compact morphism, preserves the filtered colimit

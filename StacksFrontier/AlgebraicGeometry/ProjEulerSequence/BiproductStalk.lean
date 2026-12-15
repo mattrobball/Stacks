@@ -26,13 +26,15 @@ Kronecker delta. The stalk of `⨁ F` is therefore the product of the stalks of 
   otherwise.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 /-- A finite sum of maps of modules acts on an element as the sum of their values. -/
 private theorem moduleCat_hom_sum {Λ : Type u} [Ring Λ] {M N : ModuleCat.{u} Λ} {ι : Type*}
@@ -107,3 +109,4 @@ theorem stalkMap_π_stalkMap_ι_ne {j k : J} (hjk : j ≠ k) (m : ↥(stalkObj O
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

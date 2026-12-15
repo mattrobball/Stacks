@@ -52,15 +52,17 @@ Nothing here is registered.
 * [Stacks Project, Tag 0A0X](https://stacks.math.columbia.edu/tag/0A0X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An inverse system bounded by the cutoff.** Fewer stages than the cutoff of the site, one
 cardinal below the cutoff bounding the hom types, and uniformly bounded base changes of the
@@ -176,7 +178,7 @@ theorem baseChangeSizeBounded_of_jointlyMono {J I : Type u} [Category.{u} J] [Ca
     have hE : (a ≫ p) ≫ E.map k.hom = (b ≫ p) ≫ E.map k.hom := by
       rw [Category.assoc, Category.assoc, hpq.w, ← Category.assoc, ← Category.assoc, hq]
     exact hpq.hom_ext (hη k.hom _ _ hE hη') hq
-  have hW'size : ((BigFppfOver.toScheme B S hS).obj W').size ≤ μ :=
+  have hW'size : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W')) ≤ μ :=
     hbound (Over.mk (F.map k.hom)) W' _ _ (hrep.isPullback (g ≫ η.app j₀))
   exact (size_le_monoSizeBound_of_mono B S hS m hm).trans (max_le_max
     (Cardinal.power_le_power_left two_ne_zero
@@ -208,7 +210,7 @@ theorem isCutoffBoundedSystem_tail {I : Type u} [Preorder I]
 
 section NoetherianLimit
 
-variable {B S hS} {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
+variable {B S hS} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
   [IsDirectedOrder I]
 
 /-- The projections of the chosen limiting cone of a Noetherian limit system bounded by the
@@ -236,7 +238,7 @@ theorem isQuasiCompact_stageMap_of_isCutoffBoundedSystem
     (hD : IsCutoffBoundedSystem B S hS D.system) (j : Over (op G.index)) :
     IsQuasiCompact B S hS (stageMap G j) := by
   have hMalg : IsAlgebraicSpace B S hS
-      (pullback (D.limitCone.π.app (op G.index)) G.modelMap) :=
+      (Limits.pullback (D.limitCone.π.app (op G.index)) G.modelMap) :=
     isAlgebraicSpace_pullback B S hS _ _ D.limit_isAlgebraicSpace G.model_isAlgebraicSpace
       (D.system_isAlgebraicSpace G.index)
   rw [← induced_comp_modelπ G j]
@@ -342,14 +344,14 @@ theorem baseChangeSizeBounded_of_isLocallyOfFiniteType {I : Type u} [Category.{u
     (hlft : ∀ {i j : I} (f : i ⟶ j), IsLocallyOfFiniteType B S hS (D.map f)) :
     BaseChangeSizeBounded B S hS D := by
   intro i₀ Z g
-  refine ⟨((BigFppfOver.toScheme B S hS).obj Z).size, Z.left.property, fun k W p q hpq => ?_⟩
+  refine ⟨(AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z)), Z.left.property, fun k W p q hpq => ?_⟩
   have haff := presheaf_isAffineHom_of_isAffineHom_of_isAlgebraicSpace B S hS
     (hD k.left) (hD i₀) (hAffine k.hom)
   have hl := (isLocallyOfFiniteType_iff_presheaf B S hS (hD k.left) (hD i₀) haff.1).1
     (hlft k.hom)
   have hpq' : IsPullback p (yoneda.map (yoneda.preimage q)) (D.map k.hom) g := by
     rwa [Functor.map_preimage]
-  have h₁ : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (yoneda.preimage q)) :=
+  have h₁ : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (yoneda.preimage q)) :=
     hl.property g p _ hpq'
   have h₂ : _root_.AlgebraicGeometry.IsAffineHom
       ((BigFppfOver.toScheme B S hS).map (yoneda.preimage q)) :=
@@ -363,10 +365,10 @@ type (Stacks 0462), and they are affine; this is
 `AlgebraicGeometry.Space.baseChangeSizeBounded_of_isLocallyOfFiniteType`. So the system of
 Stacks 07SU is bounded by the cutoff (`AlgebraicGeometry.Space.IsCutoffBoundedSystem`) as soon
 as its index set has fewer elements than the cutoff. -/
-theorem NoetherianApproximation.baseChangeSizeBounded {hZ : B.Contains (⊤_ Scheme.{u})}
-    {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-    (A : NoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ X) :
-    letI := A.preorder; BaseChangeSizeBounded B (⊤_ Scheme.{u}) hZ A.diagram := by
+theorem NoetherianApproximation.baseChangeSizeBounded {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
+    {X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (A : NoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X) :
+    letI := A.preorder; BaseChangeSizeBounded B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ A.diagram := by
   let := A.preorder
   refine baseChangeSizeBounded_of_isLocallyOfFiniteType B _ hZ A.diagram A.isAlgebraicSpace
     A.isAffineHom_map fun {i j} f => ?_
@@ -381,10 +383,10 @@ theorem NoetherianApproximation.baseChangeSizeBounded {hZ : B.Contains (⊤_ Sch
 bounded by the cutoff.** This reduces the hypothesis `hconv` of
 `exists_isLimit_isProper_isFinitePresentation_arrow_of_cutoffBoundedApproximations` to the bound
 `#A.I < B.cutoff` on the index set of the approximation Stacks 07SU produces. -/
-theorem NoetherianApproximation.isCutoffBoundedSystem {hZ : B.Contains (⊤_ Scheme.{u})}
-    {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-    (A : NoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ X) (hI : #A.I < B.cutoff) :
-    letI := A.preorder; IsCutoffBoundedSystem B (⊤_ Scheme.{u}) hZ A.diagram :=
+theorem NoetherianApproximation.isCutoffBoundedSystem {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
+    {X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (A : NoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X) (hI : #A.I < B.cutoff) :
+    letI := A.preorder; IsCutoffBoundedSystem B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ A.diagram :=
   let := A.preorder
   isCutoffBoundedSystem_of_preorder B _ hZ hI A.baseChangeSizeBounded
 
@@ -392,7 +394,7 @@ theorem NoetherianApproximation.isCutoffBoundedSystem {hZ : B.Contains (⊤_ Sch
 
 section Assembly
 
-variable {B} (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Stacks 0A0X, from the approximations it is proved with, under the cutoff bound.** This is
 `AlgebraicGeometry.Space.exists_isLimit_isProper_isFinitePresentation_arrow_of_approximations` with
@@ -404,17 +406,17 @@ approximation), Stacks 0A0W (`h0A0W`), and Stacks 07SK and 08K1 under the conven
 `h08K1`). There is no bound on the index set of the conclusion. -/
 theorem exists_isLimit_isProper_isFinitePresentation_arrow_of_cutoffBoundedApproximations
     (hW : ElementaryChart.HasWSystems B hZ)
-    (hconv : ∀ Y : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B _ hZ Y →
+    (hconv : ∀ Y : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B _ hZ Y →
       IsQuasiCompactSpace B _ hZ Y →
       IsAbsolutelyQuasiSeparated B _ hZ hZ Y → HasNoetherianApproximation B _ hZ hZ Y →
       ∃ A : NoetherianApproximation B _ hZ hZ Y, letI := A.preorder;
         IsCutoffBoundedSystem B _ hZ A.diagram)
-    (h0A0W : ∀ {X Y : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (_ : IsAlgebraicSpace B _ hZ
+    (h0A0W : ∀ {X Y : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (_ : IsAlgebraicSpace B _ hZ
       X) (_ : IsAlgebraicSpace B _ hZ Y)
       (f : X ⟶ Y) (_ : IsProper B _ hZ f) (_ : IsQuasiCompactSpace B _ hZ Y)
       (_ : IsAbsolutelyQuasiSeparated B _ hZ B.contains_terminal Y),
       ∃ (I : Type u) (_ : Preorder I) (_ : IsDirected I (· ≤ ·)) (_ : Nonempty I)
-        (D : Iᵒᵖ ⥤ ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) (t : D ⟶ (Functor.const
+        (D : Iᵒᵖ ⥤ ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) (t : D ⟶ (Functor.const
           Iᵒᵖ).obj Y) (π : (Functor.const Iᵒᵖ).obj X ⟶ D),
         (∀ i, IsAlgebraicSpace B _ hZ (D.obj i)) ∧
         (∀ i, IsProper B _ hZ (t.app i) ∧ IsFinitePresentation B _ hZ (t.app i)) ∧
@@ -423,7 +425,7 @@ theorem exists_isLimit_isProper_isFinitePresentation_arrow_of_cutoffBoundedAppro
         π ≫ t = (Functor.const Iᵒᵖ).map f ∧
         Nonempty (IsLimit (Cone.mk X π)))
     (h07SK : ∀ {J : Type u} [Category.{u} J] [IsCofiltered J] (D : J ⥤
-      ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), IsCutoffBoundedSystem B _ hZ D →
+      ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), IsCutoffBoundedSystem B _ hZ D →
       (∀ j, IsAlgebraicSpace B _ hZ (D.obj j)) →
       (∀ {i j : J} (g : i ⟶ j), IsAffineHom B _ hZ (D.map g)) →
       (∀ j, IsQuasiCompactSpace B _ hZ (D.obj j)) →
@@ -433,11 +435,11 @@ theorem exists_isLimit_isProper_isFinitePresentation_arrow_of_cutoffBoundedAppro
           IsFinitePresentation B _ hZ Yⱼ.hom ∧
           Nonempty (Y ≅ (Over.pullback (limit.π D j)).obj Yⱼ))
     (h08K1 : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : Iᵒᵖ ⥤
-      ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), IsCutoffBoundedSystem B _ hZ D →
+      ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), IsCutoffBoundedSystem B _ hZ D →
       (∀ i : I, IsAlgebraicSpace B _ hZ (D.obj (op i))) →
       (∀ {i j : Iᵒᵖ} (g : i ⟶ j), IsAffineHom B _ hZ (D.map g)) →
       IsAlgebraicSpace B _ hZ (limit D) →
-      ∀ (i₀ : I) {X₀ Y₀ : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (a : X₀ ⟶ D.obj (op i₀))
+      ∀ (i₀ : I) {X₀ Y₀ : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (a : X₀ ⟶ D.obj (op i₀))
         (b : Y₀ ⟶ D.obj (op i₀)) (f₀ : X₀ ⟶ Y₀)
         (hf₀ : f₀ ≫ b = a), IsAlgebraicSpace B _ hZ X₀ → IsAlgebraicSpace B _ hZ Y₀ →
         IsQuasiCompactSpace B _ hZ (D.obj (op i₀)) →
@@ -449,12 +451,12 @@ theorem exists_isLimit_isProper_isFinitePresentation_arrow_of_cutoffBoundedAppro
         IsLocallyOfFiniteType B _ hZ f₀ →
         ∃ (i : I) (hi : i₀ ≤ i), IsProper B _ hZ (pullback.map (D.map (homOfLE hi).op) a
           (D.map (homOfLE hi).op) b (𝟙 _) f₀ (𝟙 _) (by simp) (by simp [hf₀])))
-    {X Y : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (hX : IsAlgebraicSpace B _ hZ X) (hY :
+    {X Y : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (hX : IsAlgebraicSpace B _ hZ X) (hY :
       IsAlgebraicSpace B _ hZ Y)
     (f : X ⟶ Y) (hf : IsProper B _ hZ f) (hYqc : IsQuasiCompactSpace B _ hZ Y)
     (hYqs : IsAbsolutelyQuasiSeparated B _ hZ hZ Y) :
     ∃ (I : Type u) (_ : Preorder I) (_ : IsDirected I (· ≤ ·))
-      (DX DY : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
+      (DX DY : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
       (eX : DX.limitCone.pt ≅ X) (eY : DY.limitCone.pt ≅ Y),
       (∀ i : I, DX.limitCone.π.app (op i) ≫ φ.app (op i) =
         eX.hom ≫ f ≫ eY.inv ≫ DY.limitCone.π.app (op i)) ∧
@@ -476,17 +478,17 @@ under the cutoff bound.** This is
 hypotheses `hW`, `hconv`, `h0A0W`, `h07SK` and `h08K1` are the inputs still owed. -/
 theorem exists_descentSituation_arrow_isCutoffBoundedSystem_of_approximations
     (hW : ElementaryChart.HasWSystems B hZ)
-    (hconv : ∀ Y : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B _ hZ Y →
+    (hconv : ∀ Y : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B _ hZ Y →
       IsQuasiCompactSpace B _ hZ Y →
       IsAbsolutelyQuasiSeparated B _ hZ hZ Y → HasNoetherianApproximation B _ hZ hZ Y →
       ∃ A : NoetherianApproximation B _ hZ hZ Y, letI := A.preorder;
         IsCutoffBoundedSystem B _ hZ A.diagram)
-    (h0A0W : ∀ {X Y : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (_ : IsAlgebraicSpace B _ hZ
+    (h0A0W : ∀ {X Y : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (_ : IsAlgebraicSpace B _ hZ
       X) (_ : IsAlgebraicSpace B _ hZ Y)
       (f : X ⟶ Y) (_ : IsProper B _ hZ f) (_ : IsQuasiCompactSpace B _ hZ Y)
       (_ : IsAbsolutelyQuasiSeparated B _ hZ B.contains_terminal Y),
       ∃ (I : Type u) (_ : Preorder I) (_ : IsDirected I (· ≤ ·)) (_ : Nonempty I)
-        (D : Iᵒᵖ ⥤ ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) (t : D ⟶ (Functor.const
+        (D : Iᵒᵖ ⥤ ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) (t : D ⟶ (Functor.const
           Iᵒᵖ).obj Y) (π : (Functor.const Iᵒᵖ).obj X ⟶ D),
         (∀ i, IsAlgebraicSpace B _ hZ (D.obj i)) ∧
         (∀ i, IsProper B _ hZ (t.app i) ∧ IsFinitePresentation B _ hZ (t.app i)) ∧
@@ -495,7 +497,7 @@ theorem exists_descentSituation_arrow_isCutoffBoundedSystem_of_approximations
         π ≫ t = (Functor.const Iᵒᵖ).map f ∧
         Nonempty (IsLimit (Cone.mk X π)))
     (h07SK : ∀ {J : Type u} [Category.{u} J] [IsCofiltered J] (D : J ⥤
-      ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), IsCutoffBoundedSystem B _ hZ D →
+      ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), IsCutoffBoundedSystem B _ hZ D →
       (∀ j, IsAlgebraicSpace B _ hZ (D.obj j)) →
       (∀ {i j : J} (g : i ⟶ j), IsAffineHom B _ hZ (D.map g)) →
       (∀ j, IsQuasiCompactSpace B _ hZ (D.obj j)) →
@@ -505,11 +507,11 @@ theorem exists_descentSituation_arrow_isCutoffBoundedSystem_of_approximations
           IsFinitePresentation B _ hZ Yⱼ.hom ∧
           Nonempty (Y ≅ (Over.pullback (limit.π D j)).obj Yⱼ))
     (h08K1 : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : Iᵒᵖ ⥤
-      ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), IsCutoffBoundedSystem B _ hZ D →
+      ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), IsCutoffBoundedSystem B _ hZ D →
       (∀ i : I, IsAlgebraicSpace B _ hZ (D.obj (op i))) →
       (∀ {i j : Iᵒᵖ} (g : i ⟶ j), IsAffineHom B _ hZ (D.map g)) →
       IsAlgebraicSpace B _ hZ (limit D) →
-      ∀ (i₀ : I) {X₀ Y₀ : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (a : X₀ ⟶ D.obj (op i₀))
+      ∀ (i₀ : I) {X₀ Y₀ : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (a : X₀ ⟶ D.obj (op i₀))
         (b : Y₀ ⟶ D.obj (op i₀)) (f₀ : X₀ ⟶ Y₀)
         (hf₀ : f₀ ≫ b = a), IsAlgebraicSpace B _ hZ X₀ → IsAlgebraicSpace B _ hZ Y₀ →
         IsQuasiCompactSpace B _ hZ (D.obj (op i₀)) →
@@ -521,12 +523,12 @@ theorem exists_descentSituation_arrow_isCutoffBoundedSystem_of_approximations
         IsLocallyOfFiniteType B _ hZ f₀ →
         ∃ (i : I) (hi : i₀ ≤ i), IsProper B _ hZ (pullback.map (D.map (homOfLE hi).op) a
           (D.map (homOfLE hi).op) b (𝟙 _) f₀ (𝟙 _) (by simp) (by simp [hf₀]))) :
-    ∀ (U : BigFppfOver B (⊤_ Scheme.{u}) hZ),
-      IsAffine ((BigFppfOver.toScheme B _ hZ).obj U) →
-      ∀ {X' : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ}
+    ∀ (U : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ),
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj U) →
+      ∀ {X' : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
         (f' : X' ⟶ representedAlgebraicSpace B _ hZ U), IsProper B _ hZ f'.hom →
       ∃ (I : Type u) (_ : Preorder I) (_ : IsDirected I (· ≤ ·))
-        (DX DY : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
+        (DX DY : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
         (eX : DX.limitCone.pt ≅ X'.obj) (eY : DY.limitCone.pt ≅ yoneda.obj U),
         (∀ i : I, DX.limitCone.π.app (op i) ≫ φ.app (op i) =
           eX.hom ≫ f'.hom ≫ eY.inv ≫ DY.limitCone.π.app (op i)) ∧
@@ -544,3 +546,4 @@ end Assembly
 end AlgebraicGeometry.Space
 
 end
+end Stacks

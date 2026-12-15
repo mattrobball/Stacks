@@ -92,17 +92,19 @@ structure be stated for the same category the adjunction is stated for, with no 
 * [Stacks Project, Tag 0FNY](https://stacks.math.columbia.edu/tag/0FNY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.instEssentiallySmallSmallEtaleRingedSite
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u + 1, u, u})
 
@@ -160,7 +162,7 @@ On objects the two agree on the nose, and on morphisms the comparison is
 product is the localized whiskering conjugated by
 `Stacks.SheafOfModules.tensorObjIso`. -/
 def tensorRightIso (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    tensorRight M ≅ tensorRightModules X M :=
+    MonoidalCategory.tensorRight M ≅ tensorRightModules X M :=
   NatIso.ofComponents
     (fun N => Stacks.SheafOfModules.tensorObjIso X.O.obj (structureRingPresheaf_isSheaf X) N M)
     (fun {N _N'} f =>
@@ -243,8 +245,9 @@ def dualEvaluationSmall
 end AlgebraicGeometry.RingedSite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 attribute [local instance] modulesMonoidalCategory modulesBraidedCategory
@@ -293,3 +296,4 @@ def smallEtaleDualEvaluation (M : Modules.{u, u} B S hS F hF) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

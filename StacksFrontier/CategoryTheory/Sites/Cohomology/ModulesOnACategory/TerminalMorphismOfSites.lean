@@ -263,8 +263,8 @@ lemma sectionsAdj_unit_app_Q (W : C)
         (DRestrict.{w} O (hX.from W).op).map
           ((sectionsComparison.{w} O hX (Opposite.op W)).app K) =
       DerivedCategory.Q.map
-          (((ModuleCat.extendRestrictScalarsAdj.{max u v r w, r, r}
-            (rho O hX (Opposite.op W))).mapHomologicalComplex (ComplexShape.up ℤ)).unit.app K) ≫
+          (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max u v r w, r, r}
+            (rho O hX (Opposite.op W))) (ComplexShape.up ℤ))).unit.app K) ≫
         (ModuleCat.restrictScalars.{max u v r w}
             (rho O hX (Opposite.op W))).mapDerivedCategoryFactors.inv.app
           (((ModuleCat.extendScalars.{r, r, max u v r w}
@@ -680,8 +680,8 @@ restriction maps, on complexes.** The componentwise statement of
 lemma mapHomologicalComplex_unit_comp_restriction {U V : C}
     (a : Opposite.op V ⟶ Opposite.op U)
     (K : CochainComplex (ModuleCat.{max u v r w} (O.obj (Opposite.op X))) ℤ) :
-    ((ModuleCat.extendRestrictScalarsAdj.{max u v r w, r, r}
-            (rho O hX (Opposite.op V))).mapHomologicalComplex (ComplexShape.up ℤ)).unit.app K ≫
+    ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max u v r w, r, r}
+            (rho O hX (Opposite.op V))) (ComplexShape.up ℤ))).unit.app K ≫
         ((ModuleCat.restrictScalars.{max u v r w} (rho O hX (Opposite.op V))
             ).mapHomologicalComplex (ComplexShape.up ℤ)).map
             ((NatTrans.mapHomologicalComplex (PresheafOfModules.restriction O a)
@@ -694,8 +694,8 @@ lemma mapHomologicalComplex_unit_comp_restriction {U V : C}
               (ComplexShape.up ℤ)).inv.app
             (((ModuleCat.extendScalars.{r, r, max u v r w}
               (rho O hX (Opposite.op U))).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) =
-      ((ModuleCat.extendRestrictScalarsAdj.{max u v r w, r, r}
-        (rho O hX (Opposite.op U))).mapHomologicalComplex (ComplexShape.up ℤ)).unit.app K :=
+      ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max u v r w, r, r}
+        (rho O hX (Opposite.op U))) (ComplexShape.up ℤ))).unit.app K :=
   HomologicalComplex.hom_ext _ _ fun i =>
     extendRestrictScalarsAdj_unit_comp_baseChangePresheaf_map.{w} O hX a (K.X i)
 

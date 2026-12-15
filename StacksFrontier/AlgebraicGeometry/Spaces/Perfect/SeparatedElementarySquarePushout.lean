@@ -35,15 +35,17 @@ fails for the space `X₁ ∖ (Z̄₁₂ ∪ T̄)` of the source and holds after
 * [Stacks Project, Tag 0F4B](https://stacks.math.columbia.edu/tag/0F4B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -67,23 +69,23 @@ include hsq hpb in
 `U₁ ⟶ U ≅ U_w`. Then every point of `N ×_W N` lies on the diagonal or comes from `U₁ ×_U U₁`:
 over the complement of `U_w` the morphism `f` is an isomorphism, so two sections of `N` with the
 same image there agree. -/
-theorem mem_range_diagonal_or_mem_range_pullbackMap (k : points B S hS (pullback fW fW)) :
+theorem mem_range_diagonal_or_mem_range_pullbackMap (k : points B S hS (Limits.pullback fW fW)) :
     k ∈ Set.range (pointsMap B S hS N (pullback.diagonal fW)) ∨
-      k ∈ Set.range (pointsMap B S hS (pullback f' f')
+      k ∈ Set.range (pointsMap B S hS (Limits.pullback f' f')
         (pullback.map f' f' fW fW j j (e ≫ Uw.ι) hpb.w.symm hpb.w.symm)) := by
   classical
   obtain ⟨p, rfl⟩ := Quot.exists_rep k
   obtain ⟨c, cont, tb, v⟩ := p
   let T : BigFppfOver B S hS := Over.mk (⟨tb⟩ : B.obj cont ⟶ B.obj hS)
-  set m : yoneda.obj T ⟶ pullback fW fW := yonedaEquiv.symm v with hm
+  set m : yoneda.obj T ⟶ Limits.pullback fW fW := yonedaEquiv.symm v with hm
   set a := m ≫ pullback.fst fW fW
   set b := m ≫ pullback.snd fW fW
   have hab : a ≫ fW = b ≫ fW := by simp only [a, b, Category.assoc, pullback.condition]
-  have hcl : ∀ {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (φ : F ⟶ pullback fW fW)
+  have hcl : ∀ {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (φ : F ⟶ Limits.pullback fW fW)
       (μ : yoneda.obj T ⟶ F), μ ≫ φ = m →
       pointsMap B S hS F φ
         ((⟨c, cont, tb, yonedaEquiv μ⟩ : FieldValuedPoint B S hS F).class B S hS F) =
-        Quot.mk _ (⟨c, cont, tb, v⟩ : FieldValuedPoint B S hS (pullback fW fW)) := by
+        Quot.mk _ (⟨c, cont, tb, v⟩ : FieldValuedPoint B S hS (Limits.pullback fW fW)) := by
     intro F φ μ hμ
     rw [pointsMap_class]
     congr 1
@@ -172,8 +174,8 @@ theorem isSeparated_of_isPullback_of_isClosedMap_offDiagonal
     (hpb : IsPullback j f' fW (e ≫ Uw.ι)) (hf' : IsEtale B S hS f')
     (g : W ⟶ Y) {qU : U ⟶ Y} {qN : N ⟶ Y} (hgU : e ≫ Uw.ι ≫ g = qU) (hgN : fW ≫ g = qN)
     (hqU : IsSeparated B S hS qU) (hqN : IsSeparated B S hS qN) (hcomm : f' ≫ qU = j ≫ qN)
-    (hUV : IsClosedMorphism B S hS (pullback.lift f' j hcomm : U₁ ⟶ pullback qU qN))
-    (hO : ∀ K : Set (points B S hS (pullback f' f')), IsClosed K →
+    (hUV : IsClosedMorphism B S hS (pullback.lift f' j hcomm : U₁ ⟶ Limits.pullback qU qN))
+    (hO : ∀ K : Set (points B S hS (Limits.pullback f' f')), IsClosed K →
       Disjoint K (Set.range (pointsMap B S hS U₁ (pullback.diagonal f'))) →
       IsClosed (pointsMap B S hS _ (pullback.map f' f' qN qN j j qU hcomm hcomm) '' K)) :
     IsSeparated B S hS g := by
@@ -201,7 +203,7 @@ theorem isSeparated_of_isPullback_of_isClosedMap_offDiagonal
     rw [IsClosedMorphism, heq]
     exact isClosedMap_pointsMap_iso_comp_comp _ _ _ hUV
   · intro K hK
-    have hY₂ : IsAlgebraicSpace B S hS (pullback (fW ≫ g) (fW ≫ g)) :=
+    have hY₂ : IsAlgebraicSpace B S hS (Limits.pullback (fW ≫ g) (fW ≫ g)) :=
       isAlgebraicSpace_pullback B S hS _ _ hN hN hY
     let ρ := pullback.map f' f' fW fW j j (e ≫ Uw.ι) hpb.w.symm hpb.w.symm
     let ι := pullback.map f' f' (fW ≫ g) (fW ≫ g) j j (e ≫ Uw.ι ≫ g) hcomm hcomm
@@ -249,3 +251,4 @@ end Separated
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -24,9 +24,10 @@ a realization in that form (`TwistedKaroubi.tateGen_eq_map_tateTensorHom`).
   `e_p = G(T(n) ⊗ T(m) ⟶ T(p))(eₙ ⊗ eₘ)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Limits
+open _root_.CategoryTheory MonoidalCategory Limits
 
 namespace CategoryTheory.GradedCategory.TwistedKaroubi
 
@@ -72,8 +73,8 @@ variable {F : Type uF} [Field F] {G : TwistedKaroubi R C ⥤ GradedObject ℤ (M
 theorem tateGen_eq_map_tateTensorHom (n m p : ℤ) (h : n + m = p)
     (hk : d * n + d * m = d * p) :
     tateGen hG he₁ p = G.map (tateTensorHom n m p h) (d * p)
-      (G.gradedMul (tateTriple R C n) (tateTriple R C m) (d * n) (d * m) (d * p) hk
-        (tateGen hG he₁ n) (tateGen hG he₁ m)) := by
+      ((Functor.gradedMul G (tateTriple R C n) (tateTriple R C m) (d * n) (d * m) (d * p) hk
+        (tateGen hG he₁ n) (tateGen hG he₁ m))) := by
   subst h
   exact (tateMul_tateGen hG he₁ n m).symm
 
@@ -82,9 +83,9 @@ their degrees `dn`, `dm`, `dp`. -/
 theorem cast_tateGen_eq_map_tateTensorHom (n m p : ℤ) (h : n + m = p) {a b c : ℤ}
     (ha : d * n = a) (hb : d * m = b) (hc : d * p = c) (hk : a + b = c) :
     (eqToHom (congrArg (G.obj (tateTriple R C p)) hc)).hom (tateGen hG he₁ p) =
-      G.map (tateTensorHom n m p h) c (G.gradedMul (tateTriple R C n) (tateTriple R C m) a b c hk
+      G.map (tateTensorHom n m p h) c ((Functor.gradedMul G (tateTriple R C n) (tateTriple R C m) a b c hk
         ((eqToHom (congrArg (G.obj (tateTriple R C n)) ha)).hom (tateGen hG he₁ n))
-        ((eqToHom (congrArg (G.obj (tateTriple R C m)) hb)).hom (tateGen hG he₁ m))) := by
+        ((eqToHom (congrArg (G.obj (tateTriple R C m)) hb)).hom (tateGen hG he₁ m)))) := by
   subst ha hb hc
   simp only [eqToHom_refl, ModuleCat.hom_id, LinearMap.id_apply]
   exact tateGen_eq_map_tateTensorHom hG he₁ n m p h hk
@@ -97,7 +98,7 @@ theorem eq_map_tateTensorHomOfEq_of_heq {M N P : TwistedKaroubi R C} (n m p : �
     {a b c : ℤ} (ha : d * n = a) (hb : d * m = b) (hc : d * p = c) (hk : a + b = c)
     (x : G.obj M a) (y : G.obj N b) (z : G.obj P c) (hx : x ≍ tateGen hG he₁ n)
     (hy : y ≍ tateGen hG he₁ m) (hz : z ≍ tateGen hG he₁ p) :
-    z = G.map (tateTensorHomOfEq n m p h hM hN hP) c (G.gradedMul M N a b c hk x y) := by
+    z = G.map (tateTensorHomOfEq n m p h hM hN hP) c ((Functor.gradedMul G M N a b c hk x y)) := by
   subst hM hN hP ha hb hc
   cases hx; cases hy; cases hz
   rw [tateTensorHomOfEq_rfl]
@@ -106,3 +107,4 @@ theorem eq_map_tateTensorHomOfEq_of_heq {M N P : TwistedKaroubi R C} (n m p : �
 end CategoryTheory.GradedCategory.TwistedKaroubi
 
 end
+end Stacks

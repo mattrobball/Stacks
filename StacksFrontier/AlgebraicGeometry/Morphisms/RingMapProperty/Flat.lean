@@ -35,7 +35,8 @@ notion is used throughout. The results above are the instances for `RingHom.Flat
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory TopologicalSpace
 
 universe u
 
@@ -107,3 +108,4 @@ theorem flat_tfae_and_resLE (f : X ⟶ S) :
   ⟨flat_tfae f, fun hf U V e ↦ flat_resLE hf V U e⟩
 
 end AlgebraicGeometry
+end Stacks

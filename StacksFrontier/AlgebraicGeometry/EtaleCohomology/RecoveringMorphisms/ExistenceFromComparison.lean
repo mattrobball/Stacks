@@ -64,13 +64,15 @@ that statement is small étale base change, and `u V` is `X ×_Y V`.
 * [Stacks Project, Tag 04LW](https://stacks.math.columbia.edu/tag/04LW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme}
   (g : RingedToposHom
@@ -204,3 +206,4 @@ theorem existsUnique_schemeHom_twoIso_of_representableComparison
 end AlgebraicGeometry
 
 end
+end Stacks

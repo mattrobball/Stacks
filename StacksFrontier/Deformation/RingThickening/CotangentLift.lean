@@ -46,6 +46,7 @@ writes the scalar extension in the canonically equivalent order `B ⊗[P] Ω[P�
 * [Stacks Project, Tag 0GPU](https://stacks.math.columbia.edu/tag/0GPU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open MvPolynomial
@@ -53,6 +54,7 @@ open MvPolynomial
 universe u v w
 
 namespace Algebra.Extension
+open scoped _root_.Algebra _root_.Algebra.Extension
 
 variable {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
 
@@ -93,6 +95,7 @@ noncomputable def squareZeroKerModule (E : Algebra.Extension A B)
 end Algebra.Extension
 
 namespace Algebra.Generators
+open scoped _root_.Algebra _root_.Algebra.Generators
 
 variable {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
 
@@ -151,3 +154,4 @@ theorem exists_lift_and_cotangentMap_to_squareZeroKernel
 end Algebra.Generators
 
 end
+end Stacks

@@ -79,13 +79,15 @@ exactness of `F` has been established.
 Tags covered: none.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe w v u
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
@@ -101,7 +103,7 @@ bounded below part, as `CategoryTheory.Functor.mapHomotopyCategoryPlusCompIso` i
 def mapHomotopyCategoryPlusIdIso :
     (𝟭 V).mapHomotopyCategoryPlus ≅ 𝟭 (HomotopyCategory.Plus V) :=
   ((HomotopyCategory.plus V).fullyFaithfulι.whiskeringRight _).preimageIso
-    (isoWhiskerLeft (HomotopyCategory.Plus.ι V)
+    (Functor.isoWhiskerLeft (HomotopyCategory.Plus.ι V)
       (mapHomotopyCategoryIdIso V (ComplexShape.up ℤ)))
 
 variable {V} {K : HomotopyCategory.Plus V}
@@ -183,9 +185,9 @@ variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
 `Qh : K⁺(𝒜) ⥤ D⁺(𝒜)`**, with the right unitor of `Qh` as its unit. -/
 instance isRightDerivedFunctor_id_derivedCategoryPlus :
     (𝟭 (DerivedCategory.Plus A)).IsRightDerivedFunctor
-      (rightUnitor (DerivedCategory.Plus.Qh (C := A))).inv
+      (Functor.rightUnitor (DerivedCategory.Plus.Qh (C := A))).inv
       (HomotopyCategory.Plus.quasiIso A) :=
-  isRightDerivedFunctor_of_inverts _ _ (rightUnitor _)
+  Functor.isRightDerivedFunctor_of_inverts _ _ (Functor.rightUnitor _)
 
 variable (F : A ⥤ A) [F.Additive] (e : F ≅ 𝟭 A)
 
@@ -195,31 +197,31 @@ derived functors along `Qh` of the same functor `K⁺(𝒜) ⥤ D⁺(𝒜)` — 
 two being identified by the degreewise identity comparison — so the uniqueness of right derived
 functors produces the isomorphism. -/
 def rightDerivedFunctorPlusIdIsoOf : F.rightDerivedFunctorPlus ≅ 𝟭 (DerivedCategory.Plus A) :=
-  rightDerivedNatIso _ _ F.rightDerivedFunctorPlusUnith
-    (rightUnitor (DerivedCategory.Plus.Qh (C := A))).inv (HomotopyCategory.Plus.quasiIso A)
-    (isoWhiskerRight (mapHomotopyCategoryPlusIdIsoOf F e) DerivedCategory.Plus.Qh ≪≫
-      leftUnitor DerivedCategory.Plus.Qh)
+  Functor.rightDerivedNatIso _ _ F.rightDerivedFunctorPlusUnith
+    (Functor.rightUnitor (DerivedCategory.Plus.Qh (C := A))).inv (HomotopyCategory.Plus.quasiIso A)
+    (Functor.isoWhiskerRight (mapHomotopyCategoryPlusIdIsoOf F e) DerivedCategory.Plus.Qh ≪≫
+      Functor.leftUnitor DerivedCategory.Plus.Qh)
 
 /-- `rightDerivedFunctorPlusIdIsoOf` unfolded in the forward direction, so that the uniqueness
 transformation it is built from can be handled directly. -/
 theorem rightDerivedFunctorPlusIdIsoOf_hom :
     (rightDerivedFunctorPlusIdIsoOf F e).hom =
-      rightDerivedNatTrans F.rightDerivedFunctorPlus (𝟭 (DerivedCategory.Plus A))
+      Functor.rightDerivedNatTrans F.rightDerivedFunctorPlus (𝟭 (DerivedCategory.Plus A))
         F.rightDerivedFunctorPlusUnith
-        (rightUnitor (DerivedCategory.Plus.Qh (C := A))).inv
+        (Functor.rightUnitor (DerivedCategory.Plus.Qh (C := A))).inv
         (HomotopyCategory.Plus.quasiIso A)
-        (isoWhiskerRight (mapHomotopyCategoryPlusIdIsoOf F e) DerivedCategory.Plus.Qh ≪≫
-          leftUnitor DerivedCategory.Plus.Qh).hom := rfl
+        (Functor.isoWhiskerRight (mapHomotopyCategoryPlusIdIsoOf F e) DerivedCategory.Plus.Qh ≪≫
+          Functor.leftUnitor DerivedCategory.Plus.Qh).hom := rfl
 
 /-- `rightDerivedFunctorPlusIdIsoOf` unfolded in the backward direction. -/
 theorem rightDerivedFunctorPlusIdIsoOf_inv :
     (rightDerivedFunctorPlusIdIsoOf F e).inv =
-      rightDerivedNatTrans (𝟭 (DerivedCategory.Plus A)) F.rightDerivedFunctorPlus
-        (rightUnitor (DerivedCategory.Plus.Qh (C := A))).inv
+      Functor.rightDerivedNatTrans (𝟭 (DerivedCategory.Plus A)) F.rightDerivedFunctorPlus
+        (Functor.rightUnitor (DerivedCategory.Plus.Qh (C := A))).inv
         F.rightDerivedFunctorPlusUnith
         (HomotopyCategory.Plus.quasiIso A)
-        (isoWhiskerRight (mapHomotopyCategoryPlusIdIsoOf F e) DerivedCategory.Plus.Qh ≪≫
-          leftUnitor DerivedCategory.Plus.Qh).inv := rfl
+        (Functor.isoWhiskerRight (mapHomotopyCategoryPlusIdIsoOf F e) DerivedCategory.Plus.Qh ≪≫
+          Functor.leftUnitor DerivedCategory.Plus.Qh).inv := rfl
 
 /-- **The characterizing factorization of `rightDerivedFunctorPlusIdIsoOf`.** On a bounded below
 complex `N`, the derived-functor unit of `RF` followed by the comparison is the degreewise
@@ -243,14 +245,15 @@ theorem rightDerivedFunctorPlusIdIsoOf_inv_app (N : HomotopyCategory.Plus A) :
       DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusIdIsoOf F e).inv.app N) ≫
         F.rightDerivedFunctorPlusUnith.app N := by
   rw [rightDerivedFunctorPlusIdIsoOf_inv]
-  simpa using rightDerivedNatTrans_app (𝟭 (DerivedCategory.Plus A)) F.rightDerivedFunctorPlus
-    (rightUnitor (DerivedCategory.Plus.Qh (C := A))).inv F.rightDerivedFunctorPlusUnith
+  simpa using Functor.rightDerivedNatTrans_app (𝟭 (DerivedCategory.Plus A)) F.rightDerivedFunctorPlus
+    (Functor.rightUnitor (DerivedCategory.Plus.Qh (C := A))).inv F.rightDerivedFunctorPlusUnith
     (HomotopyCategory.Plus.quasiIso A)
-    (isoWhiskerRight (mapHomotopyCategoryPlusIdIsoOf F e) DerivedCategory.Plus.Qh ≪≫
-      leftUnitor DerivedCategory.Plus.Qh).inv N
+    (Functor.isoWhiskerRight (mapHomotopyCategoryPlusIdIsoOf F e) DerivedCategory.Plus.Qh ≪≫
+      Functor.leftUnitor DerivedCategory.Plus.Qh).inv N
 
 end Identity
 
 end CategoryTheory.Functor
 
 end
+end Stacks

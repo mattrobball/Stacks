@@ -43,27 +43,29 @@ every `W` directly, which makes Stacks 09BC unnecessary.
 * [Stacks Project, Tag 09BW](https://stacks.math.columbia.edu/tag/09BW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.ModuleSheaf Stacks.ConstantSheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.ModuleSheaf Stacks.ConstantSheaf
 
 universe w v u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasWeakSheafify_proEt_moduleCat hasWeakSheafify_proEt_over_moduleCat
   hasSheafify_proEt_over_moduleCat' wEqualsLocallyBijective_proEt_over_moduleCat
 
-variable {X : Scheme.{u}} {Λ : Type v} [CommRing Λ] {I : Ideal Λ}
+variable {X : AlgebraicGeometry.Scheme.{u}} {Λ : Type v} [CommRing Λ] {I : Ideal Λ}
 
 /-- **Stacks 09BW.** Let `X` be a connected scheme, `Λ` a Noetherian ring and `I ⊆ Λ` an ideal.
 A lisse constructible `Λ`-sheaf on the small pro-étale site of `X` is adic lisse. -/
 @[stacks 09BW]
 theorem isAdicLisse_of_isLisseAdicModuleSheaf [ConnectedSpace X] [IsNoetherianRing Λ]
-    {F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)}
+    {F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)}
     (hF : IsLisseAdicModuleSheaf.{w} X Λ I F) : IsAdicLisse X Λ I F := by
   classical
-  let J := Scheme.ProEt.topology X
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let A := ModuleCat.{max (u + 1) v w} Λ
   obtain ⟨Q, q, ⟨hlim⟩, hQ⟩ := hF
   choose hq G he hGc hGl using hQ
@@ -108,7 +110,7 @@ theorem isAdicLisse_of_isLisseAdicModuleSheaf [ConnectedSpace X] [IsNoetherianRi
   obtain ⟨W₀, hW₀, w₀⟩ :
       ∃ W₀ : X.ProEt, Scheme.ProEt.IsAffineWContractible W₀ ∧ Nonempty W₀.left := by
     obtain ⟨ι, Ui, f, hf, hP⟩ := Scheme.ProEt.hasEnoughObjects_isAffineWContractible
-      (Scheme.ProEt.mk (𝟙 X))
+      (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X))
     obtain ⟨V, g, hg, y, -⟩ := Scheme.ProEt.exists_mem_range_of_mem_topology hf x₀
     obtain ⟨i, h, rfl⟩ := (Sieve.mem_ofArrows_iff _ _ _).mp hg
     exact ⟨Ui i, hP i, ⟨h.left y⟩⟩
@@ -164,3 +166,4 @@ theorem isAdicLisse_of_isLisseAdicModuleSheaf [ConnectedSpace X] [IsNoetherianRi
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -109,66 +109,66 @@ end Stacks.AlgebraicGeometry.QcohRestrictEquiv
 
 namespace Crystalline.GlobalCrystallineSituation
 
-variable {S : GlobalCrystallineSituation.{u}}
+variable {S : Stacks.Crystalline.GlobalCrystallineSituation.{u}}
 
 namespace Thickening
 
-variable (B : Thickening S)
+variable (B : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S)
 
 /-- **The restrictions of an object of a localised crystalline site to the opens of its ambient
 scheme, as a functor of sites into that localised site.**  For `X` an object of
 `CRIS(X/S)/B` — that is, an object `A` of `CRIS(X/S)` with a morphism `A ⟶ B` — this sends an
 open `W` of the ambient scheme of `A`, presented as an object of the slice of the opens at the
 greatest open, to the restriction of `A` to `W`, equipped with its composite morphism to `B`. -/
-noncomputable def ambientOverFunctor (X : Over B) :
+noncomputable def _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFunctor (X : Over B) :
     Over (⊤ : X.left.thickening.target.scheme.Opens) ⥤ Over B :=
   Over.post (X := (⊤ : X.left.thickening.target.scheme.Opens)) X.left.restrictOpenFunctor ⋙
     Over.map (X.left.restrictOpenHom ⊤ ≫ X.hom)
 
 /-- The ambient restriction functor is continuous for the localised topologies. -/
-instance isContinuous_ambientOverFunctor (X : Over B) :
-    (ambientOverFunctor B X).IsContinuous
+instance _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isContinuous_ambientOverFunctor (X : Over B) :
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFunctor B X).IsContinuous
       ((Opens.grothendieckTopology ↥X.left.thickening.target.scheme).over ⊤)
-      ((topology S).over B) :=
-  haveI := isContinuous_restrictOpenOverFunctor X.left
+      ((Stacks.Crystalline.GlobalCrystallineSituation.topology S).over B) :=
+  haveI := Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isContinuous_restrictOpenOverFunctor X.left
     (⊤ : X.left.thickening.target.scheme.Opens)
-  Functor.isContinuous_comp (restrictOpenOverFunctor X.left ⊤)
+  Functor.isContinuous_comp (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenOverFunctor X.left ⊤)
     (Over.map (X.left.restrictOpenHom ⊤ ≫ X.hom))
     ((Opens.grothendieckTopology ↥X.left.thickening.target.scheme).over ⊤)
-    ((topology S).over (X.left.restrictOpen ⊤)) ((topology S).over B)
+    ((Stacks.Crystalline.GlobalCrystallineSituation.topology S).over (X.left.restrictOpen ⊤)) ((Stacks.Crystalline.GlobalCrystallineSituation.topology S).over B)
 
 /-- The ambient restriction functor is cocontinuous for the localised topologies. -/
-instance isCocontinuous_ambientOverFunctor (X : Over B) :
-    (ambientOverFunctor B X).IsCocontinuous
+instance _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isCocontinuous_ambientOverFunctor (X : Over B) :
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFunctor B X).IsCocontinuous
       ((Opens.grothendieckTopology ↥X.left.thickening.target.scheme).over ⊤)
-      ((topology S).over B) :=
-  haveI := isCocontinuous_restrictOpenOverFunctor X.left
+      ((Stacks.Crystalline.GlobalCrystallineSituation.topology S).over B) :=
+  haveI := Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isCocontinuous_restrictOpenOverFunctor X.left
     (⊤ : X.left.thickening.target.scheme.Opens)
-  CategoryTheory.isCocontinuous_comp (restrictOpenOverFunctor X.left ⊤)
+  CategoryTheory.isCocontinuous_comp (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenOverFunctor X.left ⊤)
     (Over.map (X.left.restrictOpenHom ⊤ ≫ X.hom))
     ((Opens.grothendieckTopology ↥X.left.thickening.target.scheme).over ⊤)
-    ((topology S).over (X.left.restrictOpen ⊤))
+    ((Stacks.Crystalline.GlobalCrystallineSituation.topology S).over (X.left.restrictOpen ⊤))
 
 /-- **The comparison of structure sheaves along the ambient restrictions**, the identity morphism
 from the restriction of `𝒪_{X/S}` to the opens of the ambient scheme of `X` to the pushforward of
 the restriction of `𝒪_{X/S}` to `CRIS(X/S)/B` along `ambientOverFunctor`. -/
-noncomputable def ambientOverStructureHom (X : Over B) :
+noncomputable def _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom (X : Over B) :
     (X.left.ringRestrictionSheaf).over ⊤ ⟶
-      ((ambientOverFunctor B X).sheafPushforwardContinuous RingCat.{u}
+      ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFunctor B X).sheafPushforwardContinuous RingCat.{u}
         ((Opens.grothendieckTopology ↥X.left.thickening.target.scheme).over ⊤)
-        ((topology S).over B)).obj ((crystallineStructureSheaf S).over B) :=
+        ((Stacks.Crystalline.GlobalCrystallineSituation.topology S).over B)).obj ((Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S).over B) :=
   𝟙 _
 
 /-- The comparison of structure sheaves along the ambient restrictions is an isomorphism. -/
-instance isIso_ambientOverStructureHom (B : Thickening S) (X : Over B) :
-    IsIso (ambientOverStructureHom B X) :=
+instance _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isIso_ambientOverStructureHom (B : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) (X : Over B) :
+    IsIso (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B X) :=
   inferInstanceAs (IsIso (𝟙 ((X.left.ringRestrictionSheaf).over ⊤)))
 
 /-- The structure morphism of the image under `ambientOverFunctor` of the identity arrow of the
 greatest open of the ambient scheme of `X` is the composite of the image of that identity arrow,
 the restriction morphism of the greatest open, and the structure morphism of `X`. -/
-theorem ambientOverFunctor_obj_mk_id_hom (X : Over B) :
-    ((ambientOverFunctor B X).obj
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFunctor_obj_mk_id_hom (X : Over B) :
+    ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFunctor B X).obj
         (Over.mk (𝟙 (⊤ : X.left.thickening.target.scheme.Opens)))).hom =
       X.left.restrictOpenFunctor.map (𝟙 (⊤ : X.left.thickening.target.scheme.Opens)) ≫
         X.left.restrictOpenHom (⊤ : X.left.thickening.target.scheme.Opens) ≫ X.hom :=
@@ -177,91 +177,91 @@ theorem ambientOverFunctor_obj_mk_id_hom (X : Over B) :
 /-- **The restriction of an object of a localised crystalline site to the whole of its ambient
 scheme is that object**: the image under `ambientOverFunctor` of the identity arrow of the
 greatest open of the ambient scheme of `X` is isomorphic to `X`. -/
-noncomputable def ambientOverFunctorObjTopIso (X : Over B) :
-    (ambientOverFunctor B X).obj (Over.mk (𝟙 (⊤ : X.left.thickening.target.scheme.Opens))) ≅ X :=
+noncomputable def _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFunctorObjTopIso (X : Over B) :
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFunctor B X).obj (Over.mk (𝟙 (⊤ : X.left.thickening.target.scheme.Opens))) ≅ X :=
   Over.isoMk
     (@asIso _ _ _ _ (X.left.restrictOpenHom (⊤ : X.left.thickening.target.scheme.Opens))
       X.left.isIso_restrictOpenHom_top)
     (by
-      rw [ambientOverFunctor_obj_mk_id_hom, CategoryTheory.Functor.map_id, Category.id_comp]
+      rw [Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFunctor_obj_mk_id_hom, CategoryTheory.Functor.map_id, Category.id_comp]
       rfl)
 
 /-- **The ambient restrictions on a fixed localised crystalline site are jointly conservative.**
 A morphism of sheaves of `𝒪_{X/S}`-modules on `CRIS(X/S)/B` whose restriction along the ambient
 restrictions of *every* object of that site is invertible is itself invertible. -/
-theorem isIso_of_forall_isIso_pushforward_ambientOver
-    {M N : SheafOfModules.{v} ((crystallineStructureSheaf S).over B)} (φ : M ⟶ N)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isIso_of_forall_isIso_pushforward_ambientOver
+    {M N : SheafOfModules.{v} ((Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S).over B)} (φ : M ⟶ N)
     (h : ∀ X : Over B,
-      IsIso ((SheafOfModules.pushforward.{v} (ambientOverStructureHom B X)).map φ)) :
+      IsIso ((SheafOfModules.pushforward.{v} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B X)).map φ)) :
     IsIso φ := by
   refine Stacks.AlgebraicGeometry.QcohRestrictEquiv.isIso_of_isIso_val_app φ fun W ↦ ?_
   obtain ⟨Y⟩ := W
   exact Stacks.AlgebraicGeometry.QcohRestrictEquiv.isIso_val_app_of_iso φ
-    (ambientOverFunctorObjTopIso B Y)
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFunctorObjTopIso B Y)
     (Stacks.AlgebraicGeometry.QcohRestrictEquiv.isIso_val_app_of_isIso_pushforward
-      (ambientOverStructureHom B Y) φ (h Y)
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B Y) φ (h Y)
       (op (Over.mk (𝟙 (⊤ : Y.left.thickening.target.scheme.Opens)))))
 
 /-- Restriction of sheaves of modules along the ambient restrictions preserves colimits of size
 `u + 1`. -/
-theorem preservesColimitsOfSize_pushforward_ambientOverStructureHom (X : Over B) :
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.preservesColimitsOfSize_pushforward_ambientOverStructureHom (X : Over B) :
     PreservesColimitsOfSize.{u + 1, u + 1}
-      (show SheafOfModules.{u + 1} ((crystallineStructureSheaf S).over B) ⥤
+      (show SheafOfModules.{u + 1} ((Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S).over B) ⥤
           SheafOfModules.{u + 1} ((X.left.ringRestrictionSheaf).over ⊤) from
-        SheafOfModules.pushforward.{u + 1} (ambientOverStructureHom B X)) := by
-  have _ : HasSheafify ((topology S).over B) AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
-  have _ : ((topology S).over B).WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
-    AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u} _
+        SheafOfModules.pushforward.{u + 1} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B X)) := by
+  have _ : HasSheafify ((Stacks.Crystalline.GlobalCrystallineSituation.topology S).over B) AddCommGrpCat.{u + 1} :=
+    Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+  have _ : ((Stacks.Crystalline.GlobalCrystallineSituation.topology S).over B).WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
+    Stacks.AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u} _
   have _ : HasSheafify
       ((Opens.grothendieckTopology ↥X.left.thickening.target.scheme).over ⊤)
       AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
+    Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
   have _ : GrothendieckTopology.WEqualsLocallyBijective
       ((Opens.grothendieckTopology ↥X.left.thickening.target.scheme).over ⊤)
       AddCommGrpCat.{u + 1} :=
-    AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u, u} _
+    Stacks.AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u, u} _
   exact Stacks.SheafOfModules.pushforward_preservesColimits.{u, u, u + 1, u + 1, u, u}
-    (ambientOverFunctor B X) (ambientOverStructureHom B X)
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverFunctor B X) (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B X)
 
 /-- Restriction of sheaves of modules along the ambient restrictions preserves zero morphisms. -/
-instance preservesZeroMorphisms_pushforward_ambientOverStructureHom (X : Over B) :
-    (show SheafOfModules.{u + 1} ((crystallineStructureSheaf S).over B) ⥤
+instance _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.preservesZeroMorphisms_pushforward_ambientOverStructureHom (X : Over B) :
+    (show SheafOfModules.{u + 1} ((Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S).over B) ⥤
         SheafOfModules.{u + 1} ((X.left.ringRestrictionSheaf).over ⊤) from
       SheafOfModules.pushforward.{u + 1}
-        (ambientOverStructureHom B X)).PreservesZeroMorphisms where
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B X)).PreservesZeroMorphisms where
   map_zero _ _ := rfl
 
 /-- **A cokernel of sheaves of `𝒪_{X/S}`-modules on a localised crystalline site is detected by
 the ambient restrictions.**  A cofork is a cokernel as soon as its restriction along the ambient
 restrictions of every object of the localised site is one. -/
-noncomputable def isColimitCokernelCoforkOfForallAmbientOver
-    {Q P N : SheafOfModules.{u + 1} ((crystallineStructureSheaf S).over B)}
+noncomputable def _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isColimitCokernelCoforkOfForallAmbientOver
+    {Q P N : SheafOfModules.{u + 1} ((Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S).over B)}
     {a : Q ⟶ P} {b : P ⟶ N} (hab : a ≫ b = 0) [HasCokernel a]
     (hb : ∀ X : Over B, IsColimit (CokernelCofork.ofπ
-      ((SheafOfModules.pushforward.{u + 1} (ambientOverStructureHom B X)).map b)
-      (show (SheafOfModules.pushforward.{u + 1} (ambientOverStructureHom B X)).map a ≫
-            (SheafOfModules.pushforward.{u + 1} (ambientOverStructureHom B X)).map b = 0 by
+      ((SheafOfModules.pushforward.{u + 1} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B X)).map b)
+      (show (SheafOfModules.pushforward.{u + 1} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B X)).map a ≫
+            (SheafOfModules.pushforward.{u + 1} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B X)).map b = 0 by
         rw [← Functor.map_comp, hab]
-        exact (SheafOfModules.pushforward.{u + 1} (ambientOverStructureHom B X)).map_zero _ _))) :
+        exact (SheafOfModules.pushforward.{u + 1} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B X)).map_zero _ _))) :
     IsColimit (CokernelCofork.ofπ b hab) :=
   haveI : ∀ X : Over B, PreservesColimit (parallelPair a 0)
-      (show SheafOfModules.{u + 1} ((crystallineStructureSheaf S).over B) ⥤
+      (show SheafOfModules.{u + 1} ((Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S).over B) ⥤
           SheafOfModules.{u + 1} ((X.left.ringRestrictionSheaf).over ⊤) from
-        SheafOfModules.pushforward.{u + 1} (ambientOverStructureHom B X)) := fun X ↦ by
-    have := preservesColimitsOfSize_pushforward_ambientOverStructureHom B X
+        SheafOfModules.pushforward.{u + 1} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B X)) := fun X ↦ by
+    have := Stacks.Crystalline.GlobalCrystallineSituation.Thickening.preservesColimitsOfSize_pushforward_ambientOverStructureHom B X
     have : PreservesColimitsOfSize.{0, 0}
-        (show SheafOfModules.{u + 1} ((crystallineStructureSheaf S).over B) ⥤
+        (show SheafOfModules.{u + 1} ((Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S).over B) ⥤
             SheafOfModules.{u + 1} ((X.left.ringRestrictionSheaf).over ⊤) from
-          SheafOfModules.pushforward.{u + 1} (ambientOverStructureHom B X)) :=
+          SheafOfModules.pushforward.{u + 1} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B X)) :=
       preservesColimitsOfSize_shrink _
     infer_instance
-  isColimitCokernelCoforkOfConservativeFamily hab
+  Stacks.CategoryTheory.Limits.isColimitCokernelCoforkOfConservativeFamily hab
     (fun X : Over B ↦
-      show SheafOfModules.{u + 1} ((crystallineStructureSheaf S).over B) ⥤
+      show SheafOfModules.{u + 1} ((Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S).over B) ⥤
           SheafOfModules.{u + 1} ((X.left.ringRestrictionSheaf).over ⊤) from
-        SheafOfModules.pushforward.{u + 1} (ambientOverStructureHom B X))
-    (fun _ _ f hf ↦ isIso_of_forall_isIso_pushforward_ambientOver B f hf) hb
+        SheafOfModules.pushforward.{u + 1} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientOverStructureHom B X))
+    (fun _ _ f hf ↦ Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isIso_of_forall_isIso_pushforward_ambientOver B f hf) hb
 
 end Thickening
 

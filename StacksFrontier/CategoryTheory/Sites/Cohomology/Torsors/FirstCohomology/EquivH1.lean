@@ -208,7 +208,7 @@ public lemma torsorIsoClassesToH1_surjective
   let B := (presheafToSheaf J AddCommGrpCat).obj
     ((Functor.const Cᵒᵖ).obj (AddCommGrpCat.of (ULift.{t} ℤ)))
   obtain ⟨E, i, p, w, hS, hx⟩ :=
-    (Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
+    (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
       (Sheaf J AddCommGrpCat.{t}) B H).1 x
   let S : ShortComplex (Sheaf J AddCommGrpCat.{t}) := ShortComplex.mk i p w
   let q : (Functor.const Cᵒᵖ).obj (AddCommGrpCat.of (ULift.{t} ℤ)) ⟶ S.X₃.obj :=
@@ -229,7 +229,7 @@ public lemma torsorIsoClassesToH1_injective
     | _ G =>
       change torsorPushoutClass H F = torsorPushoutClass H G at h
       obtain ⟨φ, hf, hg⟩ :=
-        ((Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
+        ((CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
           (Sheaf J AddCommGrpCat.{t})
           (torsorPushoutComplex H F).X₃ H).2.1
           (torsorPushoutMiddle H F) (torsorPushoutMiddle H G)

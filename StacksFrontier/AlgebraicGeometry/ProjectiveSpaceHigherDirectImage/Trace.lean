@@ -104,7 +104,7 @@ image**: it is a direct sum of copies of `𝒪(-n-1+i)` with `1 ≤ i ≤ n`, a 
 `-n ≤ d ≤ -1`. -/
 theorem isZero_push_koszulDualizing_X (q : ℕ) (i : ℤ) (h1 : 1 ≤ i) (h2 : i ≤ ((m + 1 : ℕ) : ℤ)) :
     IsZero ((push m S q).obj ((koszulDualizing m S).X i)) :=
-  Functor.isZero_obj_biproduct (pullPush m S q)
+  CategoryTheory.Functor.isZero_obj_biproduct (pullPush m S q)
     (koszulFamily (ULift.{u} ℤ) (m + 1) (-((m + 1 : ℕ) : ℤ) - 1) i)
     fun _ => isZero_push_twistOver_of_acyclic m S q (by omega) (by omega)
 
@@ -128,8 +128,8 @@ def shiftChain (k : ℕ) :
       push_cast at hi
       omega
     refine HigherDirectImage.rightDerivedShiftIso (projectiveSpaceOver (m + 1) S ↘ S)
-      ((koszulDualizing m S).cyclesShortComplex_shortExact hrel
-        (ProjKoszulOverBase.acyclic_koszulOver (m + 1) S _ i)) q ?_ ?_ ≪≫
+      ((HomologicalComplex.cyclesShortComplex_shortExact (koszulDualizing m S) hrel
+        (ProjKoszulOverBase.acyclic_koszulOver (m + 1) S _ i))) q ?_ ?_ ≪≫
       ih (by omega) (q + 1) r ((k : ℤ) + 1) (by omega) rfl
     · exact isZero_push_koszulDualizing_X m S q ((k : ℤ) + 1) (by omega) (by push_cast; omega)
     · exact isZero_push_koszulDualizing_X m S (q + 1) ((k : ℤ) + 1) (by omega)
@@ -138,9 +138,9 @@ def shiftChain (k : ℕ) :
 /-- **The cycles of the Koszul complex in degree `0` vanish**: they are a quotient of the term in
 degree `-1`, which is zero. -/
 theorem isZero_cycles_zero : IsZero ((koszulDualizing m S).cycles 0) := by
-  have hS := (koszulDualizing m S).cyclesShortComplex_shortExact
+  have hS := (HomologicalComplex.cyclesShortComplex_shortExact (koszulDualizing m S)
     (show (ComplexShape.up ℤ).Rel (-1) 0 from by change (-1 : ℤ) + 1 = 0; ring)
-    (ProjKoszulOverBase.acyclic_koszulOver (m + 1) S _ 0)
+    (ProjKoszulOverBase.acyclic_koszulOver (m + 1) S _ 0))
   have he : Epi ((koszulDualizing m S).toCycles (-1) 0) := hS.epi_g
   exact IsZero.of_epi ((koszulDualizing m S).toCycles (-1) 0)
     (ProjKoszulOverBase.isZero_koszulOver_X (m + 1) S _ (-1) (Or.inl (by norm_num)))
@@ -148,9 +148,9 @@ theorem isZero_cycles_zero : IsZero ((koszulDualizing m S).cycles 0) := by
 /-- **The degree-zero term of the Koszul complex is its cycles in degree `1`**: the complex is
 exact in degree `1` and its cycles in degree `0` vanish. -/
 def cyclesOneIso : (koszulDualizing m S).X 0 ≅ (koszulDualizing m S).cycles 1 := by
-  have hS := (koszulDualizing m S).cyclesShortComplex_shortExact
+  have hS := (HomologicalComplex.cyclesShortComplex_shortExact (koszulDualizing m S)
     (show (ComplexShape.up ℤ).Rel 0 1 from by change (0 : ℤ) + 1 = 1; ring)
-    (ProjKoszulOverBase.acyclic_koszulOver (m + 1) S _ 1)
+    (ProjKoszulOverBase.acyclic_koszulOver (m + 1) S _ 1))
   haveI hm : Mono ((koszulDualizing m S).toCycles 0 1) :=
     hS.exact.mono_g ((isZero_cycles_zero m S).eq_of_src _ _)
   haveI he : Epi ((koszulDualizing m S).toCycles 0 1) := hS.epi_g

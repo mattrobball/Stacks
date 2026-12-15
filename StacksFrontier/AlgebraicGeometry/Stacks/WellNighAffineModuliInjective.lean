@@ -38,21 +38,23 @@ This replaces the source's route through base change along affine schemes, Stack
 * [Stacks Project, Tag 03BL](https://stacks.math.columbia.edu/tag/03BL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack.WellNighAffineChart
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS} (K : WellNighAffineChart.{u, w} B S hS 𝒳)
 
 /-- **An object of `𝒳` over the spectrum of an algebraically closed field comes from a point of
 the chart.** -/
 theorem exists_chart_point_of_isAlgClosed (k : Type u) [Field k] [IsAlgClosed k]
-    (V : BigFppfOver B S hS) (eV : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k))
+    (V : BigFppfOver B S hS) (eV : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k))
     (x : 𝒳.val.val.obj) (hx : 𝒳.val.val.p.obj x = V) :
     ∃ (v : V ⟶ K.U) (φ : K.chart.hom.hom.obj (Over.mk v) ⟶ x),
       𝒳.val.val.p.IsHomLift (𝟙 V) φ := by
@@ -84,7 +86,7 @@ theorem exists_chart_point_of_isAlgClosed (k : Type u) [Field k] [IsAlgClosed k]
       (Over.homMk σ' rfl : Over.mk (σ' ≫ z'.hom) ⟶ z') :=
     IsHomLift.of_fac' _ _ _ rfl rfl (by rfl)
   have hψ : 𝒳.val.val.p.IsHomLift σ' ψ :=
-    Functor.isHomLift_map_of_comp_eq K.chart.hom.hom.w σ' _
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq K.chart.hom.hom.w σ' _
   have hφ' : 𝒳.val.val.p.IsHomLift (eqToHom hzW ≫ mW) φ :=
     (IsHomLift.lift_eqToHom_comp_iff _ _ _ _).2 hφ
   have hcomp : 𝒳.val.val.p.IsHomLift (σ' ≫ eqToHom hzW ≫ mW) (ψ ≫ φ) := by
@@ -106,7 +108,7 @@ theorem moduliMap_obj_chart (V : BigFppfOver B S hS) (v : V ⟶ K.U) :
 /-- **Two points of the chart over the spectrum of an algebraically closed field with the same
 image in `M` are joined by a point of the relation**, by Stacks 03BL, part (2). -/
 theorem exists_relation_point_of_isAlgClosed (k : Type u) [Field k] [IsAlgClosed k]
-    (V : BigFppfOver B S hS) (eV : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k))
+    (V : BigFppfOver B S hS) (eV : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k))
     (v₁ v₂ : V ⟶ K.U) (h : v₁ ≫ K.quotientMap = v₂ ≫ K.quotientMap) :
     ∃ ρ : V ⟶ K.V, ρ ≫ K.t = v₁ ∧ ρ ≫ K.s = v₂ := by
   have h' : (BigFppfOver.toScheme B S hS).map v₁ ≫
@@ -179,8 +181,8 @@ point of the relation, so they are isomorphic; this is condition (3) of Stacks 0
 theorem universallyInjective_moduliMap : UniversallyInjective B S hS K.moduliMap := by
   refine universallyInjective_of_liftsTwoArrowsAtGeometricPoints B S hS K.moduliMap ?_
   intro k _ _ V eV x₁ x₂ h₁ h₂ β hβ
-  have : (fibredCategory B S hS K.moduliSpace.obj).val.p.IsFiberedInSets :=
-    inferInstanceAs (PresheafOfCategories.discreteProjection K.moduliSpace.obj).IsFiberedInSets
+  have : (CategoryTheory.Functor.IsFiberedInSets (fibredCategory B S hS K.moduliSpace.obj).val.p) :=
+    inferInstanceAs (CategoryTheory.Functor.IsFiberedInSets (CategoryTheory.PresheafOfCategories.discreteProjection K.moduliSpace.obj))
   let G := K.moduliMap.hom.hom
   obtain ⟨v₁, φ₁, hφ₁⟩ := K.exists_chart_point_of_isAlgClosed k V eV x₁ h₁
   obtain ⟨v₂, φ₂, hφ₂⟩ := K.exists_chart_point_of_isAlgClosed k V eV x₂ h₂
@@ -191,12 +193,12 @@ theorem universallyInjective_moduliMap : UniversallyInjective B S hS K.moduliMap
     have hi : (fibredCategory B S hS K.moduliSpace.obj).val.p.IsHomLift (𝟙 V) (𝟙 (G.obj x)) :=
       IsHomLift.id (p := (fibredCategory B S hS K.moduliSpace.obj).val.p)
         ((Functor.congr_obj G.w x).trans hx)
-    exact (@Functor.IsFiberedInSets.eq_of_isHomLift _ _ _ _
+    exact (@CategoryTheory.Functor.IsFiberedInSets.eq_of_isHomLift _ _ _ _
       (fibredCategory B S hS K.moduliSpace.obj).val.p _ _ _ (𝟙 V) _ _ _ _ _ hm hi).1
   have hGφ : ∀ {x : 𝒳.val.val.obj} {v : V ⟶ K.U} (φ : K.chart.hom.hom.obj (Over.mk v) ⟶ x),
       𝒳.val.val.p.IsHomLift (𝟙 V) φ → 𝒳.val.val.p.obj x = V →
         G.obj (K.chart.hom.hom.obj (Over.mk v)) = G.obj x :=
-    fun φ hφ => hG _ (Functor.isHomLift_map_of_comp_eq G.w (𝟙 V) φ)
+    fun φ hφ => hG _ (CategoryTheory.Functor.isHomLift_map_of_comp_eq G.w (𝟙 V) φ)
   have hx₁₂ : G.obj x₁ = G.obj x₂ := hG β hβ h₂
   have hv : v₁ ≫ K.quotientMap = v₂ ≫ K.quotientMap := by
     have h := ((K.moduliMap_obj_chart V v₁).symm.trans (hGφ φ₁ hφ₁ h₁)).trans
@@ -207,10 +209,11 @@ theorem universallyInjective_moduliMap : UniversallyInjective B S hS K.moduliMap
   obtain ⟨α, hα⟩ := K.exists_isHomLift_id_of_relation_point V φ₁ hφ₁ φ₂ hφ₂ ρ hρt hρs
   refine ⟨α, hα, ?_⟩
   have hGα : (fibredCategory B S hS K.moduliSpace.obj).val.p.IsHomLift (𝟙 V)
-      (G.toFunctor.map α) := Functor.isHomLift_map_of_comp_eq G.w (𝟙 V) α
-  exact @Functor.IsFiberedInSets.hom_ext_of_isHomLift _ _ _ _
+      (G.toFunctor.map α) := CategoryTheory.Functor.isHomLift_map_of_comp_eq G.w (𝟙 V) α
+  exact @CategoryTheory.Functor.IsFiberedInSets.hom_ext_of_isHomLift _ _ _ _
     (fibredCategory B S hS K.moduliSpace.obj).val.p _ _ _ (𝟙 V) _ _ _ _ hGα hβ
 
 end AlgebraicGeometry.Stack.WellNighAffineChart
 
 end
+end Stacks

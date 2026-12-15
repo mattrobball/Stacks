@@ -49,7 +49,7 @@ underlying morphism of schemes enter the functor, not the base `S`. The functor 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -60,23 +60,23 @@ universe u
 namespace Stacks.Duality
 
 /-- A separated finite-type morphism `p : X ⟶ S`, as an object of `FTS_S`. -/
-abbrev ftsOf {X S : Scheme.{u}} (p : X ⟶ S) (hp : isSeparatedFiniteType p) : FTS S :=
+abbrev ftsOf {X S : Scheme.{u}} (p : X ⟶ S) (hp : AlgebraicGeometry.isSeparatedFiniteType p) : AlgebraicGeometry.FTS S :=
   MorphismProperty.Over.mk ⊤ p hp
 
 /-- A morphism of schemes over `S` between separated finite-type schemes over `S`, as a morphism
 of `FTS_S`. -/
 abbrev ftsHomOf {X Y S : Scheme.{u}} (f : X ⟶ Y) {p : X ⟶ S} {q : Y ⟶ S}
-    (hp : isSeparatedFiniteType p) (hq : isSeparatedFiniteType q) (e : f ≫ q = p) :
+    (hp : AlgebraicGeometry.isSeparatedFiniteType p) (hq : AlgebraicGeometry.isSeparatedFiniteType q) (e : f ≫ q = p) :
     ftsOf p hp ⟶ ftsOf q hq :=
   MorphismProperty.Over.homMk f e trivial
 
 /-- The identity is separated and of finite type. -/
-theorem isSeparatedFiniteType_id (S : Scheme.{u}) : isSeparatedFiniteType (𝟙 S) :=
+theorem isSeparatedFiniteType_id (S : Scheme.{u}) : AlgebraicGeometry.isSeparatedFiniteType (𝟙 S) :=
   ⟨⟨inferInstance, inferInstance⟩, inferInstance⟩
 
 namespace UpperShriek
 
-variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- The functor `f^!` of a shriekable `f : X ⟶ Y` at the compactification `c f`, over the base
 `Y`. -/
@@ -186,7 +186,7 @@ separated finite-type morphism with Noetherian target has a compactification (th
 [Stacks, Tag 0F41] at the shape of `HasCompactification`), the formalism
 `Stacks.Duality.UpperShriek.ofCompactifications` at a chosen compactification of each morphism. -/
 def ofNagata (hN : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f →
-      ∃ j : CompactificationOf (Over.mk f), QuasiCompact j.immersion) :
+      ∃ j : AlgebraicGeometry.CompactificationOf (Over.mk f), QuasiCompact j.immersion) :
     UpperShriek fun X : Scheme.{u} => quasiCoherentDerivedCategoryPlusOfModel X :=
   ofCompactifications fun f hf => (hN f hf).choose
 

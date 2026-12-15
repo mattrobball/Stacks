@@ -54,9 +54,10 @@ closed, hence closed by the Jacobson property, and `Z = {x}`. So the local dimen
 * [Stacks Project, Tag 02NM](https://stacks.math.columbia.edu/tag/02NM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace Topology
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace _root_.Topology
 
 universe u
 
@@ -154,9 +155,9 @@ theorem topologicalKrullDimAt_eq_one [LocallyOfFiniteType f]
     topologicalKrullDimAt X x = 1 := by
   have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace f
   refine le_antisymm ?_ ?_
-  · rw [topologicalKrullDimAt_eq_localKrullDim]
+  · rw [Stacks.TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]
     exact (le_iSup (TopologicalSpace.localKrullDim X) x).trans
-      ((topologicalKrullDim_eq_iSup_localKrullDim X).symm.le.trans hdim)
+      ((Stacks.TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim X).symm.le.trans hdim)
   · refine le_iInf fun W => ?_
     obtain ⟨a, haW, b, hbW, hab, hne⟩ :=
       exists_specializes_ne_of_notMem_zeroDimensionalLocus hx W.property.2 W.property.1
@@ -198,22 +199,22 @@ theorem exists_isCompl_zeroDimensional_equidimensional [LocallyOfFiniteType f] [
     exact topologicalKrullDim_zero_of_discreteTopology _
   · have hV : ∀ z : V.toScheme, topologicalKrullDimAt V.toScheme z = ((1 : ℕ) : WithBot ℕ∞) := by
       intro z
-      rw [← V.ι.isOpenEmbedding.topologicalKrullDimAt_eq z]
+      rw [← (Topology.IsOpenEmbedding.topologicalKrullDimAt_eq V.ι.isOpenEmbedding z)]
       have hz : V.ι z ∉ zeroDimensionalLocus X := by
         have h := Set.mem_range_self (f := V.ι) z
         rwa [Scheme.Opens.range_ι] at h
       exact topologicalKrullDimAt_eq_one k f hdim hz
-    have hcomp := (forall_topologicalKrullDimAt_eq_iff_forall_irreducibleComponents k V.toScheme
+    have hcomp := (AlgebraicGeometry.forall_topologicalKrullDimAt_eq_iff_forall_irreducibleComponents k V.toScheme
       (V.ι ≫ f)).mp hV
     refine ⟨fun W hW W' hW' => (hcomp W hW).trans (hcomp W' hW').symm, fun hne => ?_⟩
-    rw [topologicalKrullDim_eq_iSup_localKrullDim]
-    simp_rw [← topologicalKrullDimAt_eq_localKrullDim, hV]
+    rw [Stacks.TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
+    simp_rw [← Stacks.TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim, hV]
     simp
 
 /-- An open subscheme of a local complete intersection over `k` is one. -/
-theorem isLocalCompleteIntersectionOverField_ι_comp (hf : IsLocalCompleteIntersectionOverField f)
-    (U : X.Opens) : IsLocalCompleteIntersectionOverField (U.ι ≫ f) :=
-  MorphismProperty.comp_mem (W := @Syntomic.{u}) _ _ (syntomic_of_isOpenImmersion U.ι) hf
+theorem isLocalCompleteIntersectionOverField_ι_comp (hf : AlgebraicGeometry.IsLocalCompleteIntersectionOverField f)
+    (U : X.Opens) : AlgebraicGeometry.IsLocalCompleteIntersectionOverField (U.ι ≫ f) :=
+  MorphismProperty.comp_mem (W := @AlgebraicGeometry.Syntomic.{u}) _ _ (AlgebraicGeometry.syntomic_of_isOpenImmersion U.ι) hf
 
 /-- The non-smooth locus of an open subscheme is the trace of the non-smooth locus. -/
 theorem finite_compl_smoothLocus_ι_comp [LocallyOfFinitePresentation f]
@@ -227,3 +228,4 @@ end Scheme
 end Deformation.Examples.Smoothing
 
 end
+end Stacks

@@ -42,15 +42,17 @@ saturation.
 * [Stacks Project, Tag 0804](https://stacks.math.columbia.edu/tag/0804)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} (I : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
 
 /-- **The division step.** Let `a` and `b` be two denominators over an affine open `U`, let
 `x ∈ Γ(X, U)` be a section whose pullback to the chart at `a` is `y · aᵐ` with `y` a section of
@@ -71,7 +73,7 @@ theorem exists_pow_mul_mem_ideal_of_chart (Z' : (blowUp I).IdealSheafData)
   have hDWb : (blowUp I).basicOpen h ≤ (blowUpChartOpen I U b).val := (blowUp I).basicOpen_le h
   have hDWa : (blowUp I).basicOpen h ≤ (blowUpChartOpen I U a).val :=
     basicOpen_le_blowUpChartOpen I U b a h hh
-  have hDaff : IsAffineOpen ((blowUp I).basicOpen h) := (blowUpChartOpen I U b).property.basicOpen h
+  have hDaff : AlgebraicGeometry.IsAffineOpen ((blowUp I).basicOpen h) := (blowUpChartOpen I U b).property.basicOpen h
   set rb := (blowUp I).presheaf.map (homOfLE hDWb).op
   set ra := (blowUp I).presheaf.map (homOfLE hDWa).op
   have hcompat : ∀ r : Γ(X, U.val), rb.hom ((blowUpChartMap I U b).hom r)
@@ -79,10 +81,10 @@ theorem exists_pow_mul_mem_ideal_of_chart (Z' : (blowUp I).IdealSheafData)
     intro r
     have e1 : blowUpChartMap I U b ≫ rb
         = (blowUpToBase I).appLE U.val ((blowUp I).basicOpen h)
-          (hDWb.trans (blowUpChartOpen_le I U b)) := Scheme.Hom.appLE_map _ _ _
+          (hDWb.trans (blowUpChartOpen_le I U b)) := AlgebraicGeometry.Scheme.Hom.appLE_map _ _ _
     have e2 : blowUpChartMap I U a ≫ ra
         = (blowUpToBase I).appLE U.val ((blowUp I).basicOpen h)
-          (hDWb.trans (blowUpChartOpen_le I U b)) := Scheme.Hom.appLE_map _ _ _
+          (hDWb.trans (blowUpChartOpen_le I U b)) := AlgebraicGeometry.Scheme.Hom.appLE_map _ _ _
     exact congrArg (fun φ => φ.hom r) (e1.trans e2.symm)
   have hkey : rb.hom ((blowUpChartMap I U b).hom (b : Γ(X, U.val))) ^ m * rb.hom w
       = rb.hom ((blowUpChartMap I U b).hom (b : Γ(X, U.val))) ^ m
@@ -112,7 +114,7 @@ theorem exists_pow_mul_mem_ideal_of_chart (Z' : (blowUp I).IdealSheafData)
       rw [sub_mul, mul_comm (rb.hom w), mul_comm (rb.hom h ^ m * ra.hom y), hkey, sub_self]
     exact sub_eq_zero.mp ((mem_nonZeroDivisors_iff.mp (pow_mem hnzd m)).2 _ hsub)
   have hyD : ra.hom y ∈ Z'.ideal ⟨(blowUp I).basicOpen h, hDaff⟩ := by
-    rw [← Scheme.IdealSheafData.map_ideal Z' (U := ⟨(blowUp I).basicOpen h, hDaff⟩) hDWa]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.map_ideal Z' (U := ⟨(blowUp I).basicOpen h, hDaff⟩) hDWa]
     exact Ideal.mem_map_of_mem _ hy
   have hwD : rb.hom w ∈ (Z'.ideal (blowUpChartOpen I U b)).map rb.hom := by
     rw [show (Z'.ideal (blowUpChartOpen I U b)).map rb.hom
@@ -235,7 +237,7 @@ private theorem exists_secondCentreGenerators_of_finset (Z' : (blowUp I).IdealSh
 /-- **The second-centre factorization over an affine open of the base.** For all large enough
 degrees `d` there is a finite set of sections of `Iᵈ` over `U` whose pullbacks lie in `Eᵈ · Z'`
 on every chart of a prescribed finite family, and generate `Eᵈ · Z'` on each of them. -/
-theorem exists_secondCentreGenerators (Z' : (blowUp I).IdealSheafData) (hZ' : Z'.IsFiniteType)
+theorem exists_secondCentreGenerators (Z' : (blowUp I).IdealSheafData) (hZ' : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType Z'))
     (U : X.affineOpens) (A : Finset (I.ideal U)) :
     ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d → ∃ G : Finset Γ(X, U.val),
       (∀ t ∈ G, t ∈ (I.ideal U) ^ d) ∧
@@ -266,7 +268,7 @@ theorem exists_secondCentreGenerators (Z' : (blowUp I).IdealSheafData) (hZ' : Z'
 
 
 /-- A finite generating family of the centre over an affine open, containing the zero section. -/
-theorem exists_finset_span_eq (hI : I.IsFiniteType) (U : X.affineOpens) :
+theorem exists_finset_span_eq (hI : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I)) (U : X.affineOpens) :
     ∃ A : Finset (I.ideal U), (0 : I.ideal U) ∈ A ∧
       Ideal.span ((fun a : I.ideal U => (a : Γ(X, U.val))) '' (A : Set (I.ideal U)))
         = I.ideal U := by
@@ -285,3 +287,4 @@ theorem exists_finset_span_eq (hI : I.IsFiniteType) (U : X.affineOpens) :
 end AlgebraicGeometry
 
 end
+end Stacks

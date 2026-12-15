@@ -40,15 +40,17 @@ embedded points.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The support of a coherent module on a locally Noetherian scheme is closed. -/
-private theorem support_isClosed (X : Scheme.{u}) [IsLocallyNoetherian X] (F : X.Modules)
-    [F.IsCoherent] : IsClosed (SheafOfModules.supp F) := by
+private theorem support_isClosed (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules)
+    [(Root.SheafOfModules.IsCoherent F)] : IsClosed (SheafOfModules.supp F) := by
   have : F.IsFiniteType :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F).2
   exact SheafOfModules.isClosed_supp F
@@ -65,7 +67,7 @@ private theorem exists_generic_component_specializes {Y : Type u} [TopologicalSp
 
 /-- A point of the support specializing to the generic point of an irreducible component of the
 support is that generic point. -/
-private theorem generic_support_component_minimal (X : Scheme.{u}) (F : X.Modules)
+private theorem generic_support_component_minimal (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules)
     {Z : Set (↥(SheafOfModules.supp F))}
     (hZ : Z ∈ irreducibleComponents (↥(SheafOfModules.supp F))) {x : X}
     (hxgen : IsGenericPoint x (Subtype.val '' Z)) {y : X}
@@ -80,8 +82,8 @@ private theorem generic_support_component_minimal (X : Scheme.{u}) (F : X.Module
 /-- **Stacks 05AL, part (1).** The generic point of an irreducible component of the support of a
 coherent sheaf is associated to that sheaf. -/
 @[stacks 05AL "part (1)", ega "IV 3.1.3" "special case"]
-theorem mem_associatedPoints_of_isGenericPoint_irreducibleComponent_supp (X : Scheme.{u})
-    [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent]
+theorem mem_associatedPoints_of_isGenericPoint_irreducibleComponent_supp (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     {Z : Set (↥(SheafOfModules.supp F))}
     (hZ : Z ∈ irreducibleComponents (↥(SheafOfModules.supp F))) {x : X}
     (hx : IsGenericPoint x (Subtype.val '' Z)) :
@@ -95,8 +97,8 @@ theorem mem_associatedPoints_of_isGenericPoint_irreducibleComponent_supp (X : Sc
 /-- **Stacks 05AL, part (2).** An associated point of a coherent sheaf is embedded exactly when
 it is not generic in any irreducible component of its support. -/
 @[stacks 05AL "part (2)"]
-theorem isEmbeddedAssociatedPoint_iff_not_genericPoint (X : Scheme.{u}) [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent] (x : X) :
+theorem isEmbeddedAssociatedPoint_iff_not_genericPoint (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (x : X) :
     IsEmbeddedAssociatedPoint F x ↔
       x ∈ Stacks.Divisors.associatedPoints F ∧
         ¬ ∃ Z ∈ irreducibleComponents (↥(SheafOfModules.supp F)),
@@ -122,7 +124,7 @@ theorem isEmbeddedAssociatedPoint_iff_not_genericPoint (X : Scheme.{u}) [IsLocal
 /-- **Stacks 05AL, concluding assertion.** The embedded points of a locally Noetherian scheme
 are precisely its non-generic associated points. -/
 @[stacks 05AL "embedded points of the scheme"]
-theorem isEmbeddedPoint_iff_not_genericPoint (X : Scheme.{u}) [IsLocallyNoetherian X] (x : X) :
+theorem isEmbeddedPoint_iff_not_genericPoint (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (x : X) :
     IsEmbeddedPoint X x ↔
       x ∈ Stacks.Divisors.schemeAssociatedPoints X ∧
         ¬ ∃ Z ∈ irreducibleComponents X, IsGenericPoint x Z := by
@@ -138,3 +140,4 @@ theorem isEmbeddedPoint_iff_not_genericPoint (X : Scheme.{u}) [IsLocallyNoetheri
       hspec, fun hyx => hngen ⟨Z, hZ, hyx ▸ hygen⟩⟩
 
 end AlgebraicGeometry
+end Stacks

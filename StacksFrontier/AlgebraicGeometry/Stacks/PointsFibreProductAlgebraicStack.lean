@@ -56,15 +56,17 @@ fibred in groupoids, and the two agree after those projections.
 * [Stacks Project, Tag 03YP](https://stacks.math.columbia.edu/tag/03YP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Transport of a lifted point along a comparison 1-morphism of 2-commutative squares.**
 Let `Tfst`, `Tsnd` and `Qfst`, `Qsnd` be the legs of two 2-commutative squares over one cospan,
@@ -78,8 +80,8 @@ The data is taken as based functors and based natural transformations rather tha
 squares of categories fibred in groupoids and to one of squares of algebraic stacks alike. -/
 theorem exists_point_of_comparison
     {𝒵 𝒳 T Q : BasedCategory.{u, u + 1} (BigFppfOver B S hS)}
-    (hZ : 𝒵.p.IsFiberedInGroupoids) (hX : 𝒳.p.IsFiberedInGroupoids)
-    (hT : T.p.IsFiberedInGroupoids) (hQ : Q.p.IsFiberedInGroupoids)
+    (hZ : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒵.p)) (hX : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
+    (hT : (CategoryTheory.Functor.IsFiberedInGroupoids T.p)) (hQ : (CategoryTheory.Functor.IsFiberedInGroupoids Q.p))
     {Tfst : T ⥤ᵇ 𝒵} {Tsnd : T ⥤ᵇ 𝒳} {Qfst : Q ⥤ᵇ 𝒵} {Qsnd : Q ⥤ᵇ 𝒳}
     (H : T ⥤ᵇ Q)
     (ηfst : BasedNatTrans Tfst (H.comp Qfst)) (ηsnd : BasedNatTrans Tsnd (H.comp Qsnd))
@@ -101,7 +103,7 @@ the canonical map `|P| ⟶ |𝒵| ×_{|𝒴|} |𝒳|` is surjective. -/
 @[stacks 04XH]
 theorem exists_point_of_isTwoFibreProduct_algebraicStacks
     {𝒵 𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴}
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (z : points B S hS 𝒵.val.val (Classical.choose 𝒵.property))
     (x : points B S hS 𝒳.val.val (Classical.choose 𝒳.property))
     (h : pointsMap B S hS 𝒵.val.val (Classical.choose 𝒵.property)
@@ -115,8 +117,8 @@ theorem exists_point_of_isTwoFibreProduct_algebraicStacks
           (Classical.choose 𝒳.property) P.snd.hom.hom p = x := by
   classical
   obtain ⟨q, hq₁, hq₂⟩ := exists_point_of_isTwoFibreProduct B S hS
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom f.hom)
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       g.hom f.hom) z x h
   obtain ⟨α, -⟩ :=
     Quotient.exists_rep (hP.from (twoFibreProductSquareAlgebraicStacks B S hS g f))
@@ -126,3 +128,4 @@ theorem exists_point_of_isTwoFibreProduct_algebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

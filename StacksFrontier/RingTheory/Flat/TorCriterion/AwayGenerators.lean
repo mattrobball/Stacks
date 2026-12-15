@@ -70,7 +70,7 @@ variable {M : Type u} [AddCommGroup M] [Module R M]
 
 namespace Stacks.Flatness.AwayTorCriterion
 
-open CategoryTheory Limits TensorProduct Tor1VanishesAux
+open _root_.CategoryTheory Limits TensorProduct Tor1VanishesAux
 
 /-- `Tor_n^A(K, M) = 0`, with the *second* variable resolved: the degree-`n` value of the
 `Tor` bifunctor of `ModuleCat A` is a zero object. -/
@@ -762,7 +762,7 @@ The two arguments of `Tor_n^A` are in the order used by the source's own proof (
 namely `Tor_n^A(A/I, M)`; the two orders agree by the symmetry of Tor (00M3). The generators are
 a family indexed by a finite type, and the source's `r ≥ 1` is dropped. See the module
 docstring."]
-public theorem flat_and_faithfullyFlat_of_isLocalized_away_of_isZero_Tor'
+public theorem _root_.Stacks.Module.flat_and_faithfullyFlat_of_isLocalized_away_of_isZero_Tor'
     (hI : Ideal.span (Set.range f) = I)
     (hTor : ∀ n : ℕ, 1 ≤ n → n ≤ Nat.card ι + 1 →
       IsZero (((Tor' (ModuleCat.{u} A) n).obj (ModuleCat.of A (A ⧸ I))).obj

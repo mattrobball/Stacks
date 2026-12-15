@@ -24,15 +24,17 @@ The stalk of every schematic chart at a generic point is identified with the loc
 See `StacksFrontier.AlgebraicGeometry.Spaces.BirationalMorphism` for the overview.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Products of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -85,7 +87,7 @@ private noncomputable def chartFactorStalkIso
   exact (asIso (chartFactorStalkMap B S hS hF hdense hfinite hx c)).symm
 
 private theorem stalkMap_factor_coherent_local
-    {C D T : Scheme.{u}} (γ : C ⟶ D) (φd : D ⟶ T) (φc : C ⟶ T)
+    {C D T : AlgebraicGeometry.Scheme.{u}} (γ : C ⟶ D) (φd : D ⟶ T) (φc : C ⟶ T)
     (a : C) (b : D) (z : T)
     (hfac : φc = γ ≫ φd) (hpoint : γ a = b)
     (hpC : φc a = z) (hpD : φd b = z) :
@@ -99,7 +101,7 @@ private theorem stalkMap_factor_coherent_local
   cases hfac
   change φd (γ a) = z at hpC
   have hpoints : hpC = hpD := Subsingleton.elim _ _
-  rw [Scheme.Hom.stalkMap_comp, hpoints]
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp, hpoints]
   simp [Category.assoc]
 
 private theorem chartFactorStalkIso_coherent_local
@@ -549,10 +551,10 @@ theorem exists_genericLocalRingMap
       chartFactorHom_point_eq B S hS hY hdenseY hfiniteY hy d
     have hfactorPoint : ((BigFppfOver.toScheme B S hS).map (g ≫ chartFactorHom B S hS hY d))
         (schemePoint B S hS c.U c.point) = z := by
-      rw [T.map_comp, Scheme.Hom.comp_apply, hpoint, hpβ]
+      rw [T.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hpoint, hpβ]
     have hpK : ((BigFppfOver.toScheme B S hS).map (w ≫ g ≫ chartFactorHom B S hS hY d))
         (schemePoint B S hS e.U e.point) = z := by
-      rw [T.map_comp, Scheme.Hom.comp_apply, hpw]
+      rw [T.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hpw]
       exact hfactorPoint
     refine ⟨hpK, ?_, ?_⟩
     · have hsource := chartStalkMap_sourceRefine_local B S hS hX
@@ -732,3 +734,4 @@ theorem IsBirational.isIso_genericLocalRingMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

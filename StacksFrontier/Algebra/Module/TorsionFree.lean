@@ -64,6 +64,7 @@ Over a Dedekind domain a finite torsion-free module is projective.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w x
 
 /-- The localization map of a torsion-free module over a domain, at the nonzero elements, is
@@ -392,3 +393,4 @@ add_to_ega "0 6.3.4" "more general" Module.free_iff_isTorsionFree
 
 add_to_stacks 0AUX "the semilinear form specializes to linear maps over a domain"
   LinearMap.instIsTorsionFree
+end Stacks

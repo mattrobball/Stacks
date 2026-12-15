@@ -89,7 +89,7 @@ hypothesis left, namely `ProperBaseChangeOverAlgClosed`.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -122,9 +122,9 @@ restriction map on étale cohomology, in any `HasExt` universe. -/
 theorem properBaseChangeOverAlgClosed_iff
     (k k' : Type u) [Field k] [Field k'] [Algebra k k']
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
       HasExt.{w} (Sheaf (smallEtaleTopology X) AddCommGrpCat.{max (u + 1) v})]
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (scalarExtension k k' f);
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (scalarExtension k k' f);
       HasExt.{w} (Sheaf (smallEtaleTopology (scalarExtension k k' f))
         AddCommGrpCat.{max (u + 1) v})]
     (F : Sheaf (smallEtaleTopology X) AddCommGrpCat.{max (u + 1) v}) (q : ℕ) :
@@ -161,9 +161,9 @@ theorem etaleCohomologyBaseChangeMap_bijective_of_isSepClosed_of
     [IsSepClosed k] [IsSepClosed k'] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f]
     (hdim : topologicalKrullDim X ≤ 1)
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
       HasExt.{w} (Sheaf (smallEtaleTopology X) AddCommGrpCat.{max (u + 1) v})]
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (scalarExtension k k' f);
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (scalarExtension k k' f);
       HasExt.{w} (Sheaf (smallEtaleTopology (scalarExtension k k' f))
         AddCommGrpCat.{max (u + 1) v})]
     (F : Sheaf (smallEtaleTopology X) AddCommGrpCat.{max (u + 1) v})
@@ -210,9 +210,9 @@ theorem etaleCohomologyBaseChangeMap_bijective_of_isSepClosed_of
     · simpa only [htp] using houter
     · exact htf
     · exact IsPullback.of_hasPullback f c
-  have hp : UniversalHomeomorphism p :=
+  have hp : AlgebraicGeometry.UniversalHomeomorphism p :=
     scalarExtensionFst_universalHomeomorphism_of_isPurelyInseparable k K f
-  have ht' : UniversalHomeomorphism t :=
+  have ht' : AlgebraicGeometry.UniversalHomeomorphism t :=
     ⟨MorphismProperty.IsStableUnderBaseChange.of_isPullback ht.flip
       (specMap_universalHomeomorphism_of_isPurelyInseparable k' L).universally_isHomeomorph⟩
   have hpdim : topologicalKrullDim X₀ ≤ 1 := by

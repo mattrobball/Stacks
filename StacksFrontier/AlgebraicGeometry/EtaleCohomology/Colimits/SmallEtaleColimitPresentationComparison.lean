@@ -173,7 +173,7 @@ theorem conePullbackComp_inv_comp (c : Cone D)
           Functor.whiskerLeft (etaleAbelianInverseImage.{u, u + 1} (D.map a))
             (inverseImageIsoPullbackAb (conePi c i)).hom =
       (inverseImageIsoPullbackAb (conePi c j)).hom ≫ (coneInverseImageComp a).hom := by
-  have hhex := Adjunction.leftAdjointUniq_hom_comp_whisker
+  have hhex := CategoryTheory.Adjunction.leftAdjointUniq_hom_comp_whisker
     (smallEtaleAdjunctionAb (D.map a))
     (etaleAbelianInverseImageDirectImageAdj.{u, u + 1} (D.map a))
     (smallEtaleAdjunctionAb (conePi c i))
@@ -187,14 +187,14 @@ theorem conePullbackComp_inv_comp (c : Cone D)
       (((smallEtaleAdjunctionAb (D.map a)).comp
           (smallEtaleAdjunctionAb (conePi c i))).ofNatIsoRight (coneDirectImageCompAb c a))
       (smallEtaleAdjunctionAb (conePi c j)) = conePullbackComp c a :=
-    Adjunction.leftAdjointUniq_ofNatIsoRight_comp _ _ _ _
+    CategoryTheory.Adjunction.leftAdjointUniq_ofNatIsoRight_comp _ _ _ _
   have h₂ : Adjunction.leftAdjointUniq
       (((etaleAbelianInverseImageDirectImageAdj.{u, u + 1} (D.map a)).comp
           (etaleAbelianInverseImageDirectImageAdj.{u, u + 1} (conePi c i))).ofNatIsoRight
         (coneDirectImageCompAb c a))
       (etaleAbelianInverseImageDirectImageAdj.{u, u + 1} (conePi c j)) =
       (coneInverseImageComp a).symm :=
-    Adjunction.leftAdjointUniq_ofNatIsoRight_comp _ _ _ _
+    CategoryTheory.Adjunction.leftAdjointUniq_ofNatIsoRight_comp _ _ _ _
   have h₃ := Adjunction.leftAdjointUniq_trans
     (smallEtaleAdjunctionAb (conePi c j))
     (etaleAbelianInverseImageDirectImageAdj.{u, u + 1} (conePi c j))

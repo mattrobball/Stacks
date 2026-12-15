@@ -54,6 +54,7 @@ Nothing is registered: Stacks 0DKY is a hypothesis.
 * [Stacks Project, Tag 0AA7](https://stacks.math.columbia.edu/tag/0AA7)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -63,11 +64,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWeakSheafify_over
   AlgebraicGeometry.Space.inverseImageRingedSite_wEqualsLocallyBijective_over
@@ -88,7 +90,7 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
   Stacks.SheafOfModules.DerivedTensorProduct.sliceHasMapBifunctor
   AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Locus
 
@@ -161,7 +163,7 @@ theorem isQuasiCompactSpace_isAbsolutelyQuasiSeparated_of_isFieldObject {T : Big
       IsAbsolutelyQuasiSeparated B S hS B.contains_terminal (yoneda.obj T) := by
   obtain ⟨k, hk, ⟨e⟩⟩ := hT
   let := hk
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := IsAffine.of_isIso e.hom
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := AlgebraicGeometry.IsAffine.of_isIso e.hom
   exact ⟨isQuasiCompactSpace_yoneda_of_isAffine B S hS T inferInstance,
     isAbsolutelyQuasiSeparated_yoneda_obj B S hS B.contains_terminal T inferInstance⟩
 
@@ -229,8 +231,8 @@ theorem exists_isNegativeExtLocus_of_dualExists (h0DKY : RelativeDerivedHomDualE
   refine exists_openSubspace_forall_isFieldObject_iff (HasNoNegativeExtAt f K E) hP ?_
   intro A _ hA gA φ hφ
   let U : AlgebraicSpaces B S hS := schemeSpace (specFppfOver B S hS hA gA)
-  have hU : IsAffine ((BigFppfOver.toScheme B S hS).obj (specFppfOver B S hS hA gA)) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of A)))
+  have hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (specFppfOver B S hS hA gA)) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of A)))
   have hqc : IsQuasiCompactSpace B S hS U.obj :=
     isQuasiCompactSpace_yoneda_of_isAffine B S hS (specFppfOver B S hS hA gA) hU
   have hqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal U.obj :=
@@ -262,3 +264,4 @@ end Locus
 end AlgebraicGeometry.Space
 
 end
+end Stacks

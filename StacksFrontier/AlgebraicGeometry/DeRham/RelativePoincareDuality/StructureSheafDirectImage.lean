@@ -42,6 +42,7 @@ morphism.
 * [Stacks Project, Tag 0G7Y](https://stacks.math.columbia.edu/tag/0G7Y)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -50,13 +51,14 @@ attribute [local instance high]
 
 open scoped Stacks.StandardDerivedModel
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.RelativeSpec Stacks.AffineAlgebraEquivalence RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
 
 namespace AlgebraicGeometry.RelativeDualitySituation
+open scoped _root_.AlgebraicGeometry
 
 /-- In the relative duality situation `f : X ⟶ S`:
 
@@ -71,8 +73,8 @@ Spec is finite étale over S); (2) locally on S, Rf_*O_X = f_*O_X ⊕ P in D(O_S
 of tor amplitude in [1, ∞); (3) d : f_*O_X → f_*Ω_{X/S} is zero"]
 theorem structureSheafDirectImage (D : RelativeDualitySituation.{u}) :
     (letI := isQuasicoherent_pushforwardAlgebra_of_quasiCompact D.f;
-      IsFinite (relativeSpecToBase (pushforwardAlgebra D.f)) ∧
-        Etale (relativeSpecToBase (pushforwardAlgebra D.f))) ∧
+      AlgebraicGeometry.IsFinite (relativeSpecToBase (pushforwardAlgebra D.f)) ∧
+        AlgebraicGeometry.Etale (relativeSpecToBase (pushforwardAlgebra D.f))) ∧
     (∀ s : D.S, ∃ (U : D.S.Opens) (_ : s ∈ U)
       (P : DerivedCategory (StrictlyPerfect.OXMod.{u, u}
         (D.S.toRingedSpace.restrict U.isOpenEmbedding))),
@@ -84,7 +86,7 @@ theorem structureSheafDirectImage (D : RelativeDualitySituation.{u}) :
             (structureSheafDegreeZeroObj D.X)) ≅
         (DerivedCategory.singleFunctor _ 0).obj
           ((RingedSpace.restrictModules D.S.toRingedSpace U).obj
-            ((Scheme.Modules.pushforward D.f).obj (Scheme.unitModule D.X))) ⊞ P)) ∧
+            ((AlgebraicGeometry.Scheme.Modules.pushforward D.f).obj (Scheme.unitModule D.X))) ⊞ P)) ∧
     (∀ V : D.S.Opens, ((Scheme.Hom.deRhamComplex D.f).d 0 1).val.app (op (D.f ⁻¹ᵁ V)) = 0) :=
   ⟨isFinite_and_etale_relativeSpecToBase_pushforwardAlgebra D.f,
     exists_nhds_derivedPushforward_unit_iso_biprod D.f,
@@ -94,3 +96,4 @@ theorem structureSheafDirectImage (D : RelativeDualitySituation.{u}) :
 end AlgebraicGeometry.RelativeDualitySituation
 
 end
+end Stacks

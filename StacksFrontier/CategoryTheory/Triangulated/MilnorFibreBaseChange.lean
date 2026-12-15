@@ -147,7 +147,7 @@ public theorem mapHomologicalComplex_oneMinusShift :
         towerProductComparison G F =
       towerProductComparison G F ≫
         oneMinusShift (F ⋙ G.mapHomologicalComplex (ComplexShape.up ℤ)) :=
-  map_familyDifference_piComparison (G.mapHomologicalComplex (ComplexShape.up ℤ))
+  CategoryTheory.Pretriangulated.map_familyDifference_piComparison (G.mapHomologicalComplex (ComplexShape.up ℤ))
     (fun n : ℕ ↦ F.obj ⟨n⟩) fun n ↦ F.map (homOfLE (Nat.le_succ n)).op
 
 /-- The components of the product comparison map are the `G`-images of the projections. -/

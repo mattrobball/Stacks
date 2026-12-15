@@ -93,9 +93,9 @@ private theorem smul_mem_idealPowerSub_obj {k n m : ℕ} (hm : m ≤ k + n) {a :
     (U : X.left.affineOpens) {x : Γ(F, U.val)}
     (hx : x ∈ ((baseIdealSheaf A I X.hom).ideal U) ^ n •
       (⊤ : Submodule Γ(X.left, U.val) Γ(F, U.val))) :
-    (show Γ(X.left, U.val) from baseRingToSections A X (op U.val) a) • x ∈
+    (show Γ(X.left, U.val) from AlgebraicGeometry.baseRingToSections A X (op U.val) a) • x ∈
       (idealPowerSub I X F m).toSubmodule.obj (op U.val) := by
-  have haU : (show Γ(X.left, U.val) from baseRingToSections A X (op U.val) a) ∈
+  have haU : (show Γ(X.left, U.val) from AlgebraicGeometry.baseRingToSections A X (op U.val) a) ∈
       ((baseIdealSheaf A I X.hom).ideal U) ^ k := by
     rw [baseIdealSheaf_ideal, ← Ideal.map_pow, ← baseIdeal_pow]
     exact Ideal.mem_map_of_mem _ (mem_baseIdeal A (I ^ k) X.hom ha)
@@ -107,7 +107,7 @@ private theorem smul_mem_idealPowerSub_obj {k n m : ℕ} (hm : m ≤ k + n) {a :
 `m ≤ k + n`. This is the only place where the hypothesis `a ∈ Iᵏ` is used; everything else is
 formal. -/
 theorem idealPowerSub_le_comap_smul {k n m : ℕ} (hm : m ≤ k + n) {a : A} (ha : a ∈ I ^ k) :
-    idealPowerSub I X F n ≤ sheafSubmoduleComap (a • 𝟙 F) (idealPowerSub I X F m) := by
+    idealPowerSub I X F n ≤ AlgebraicGeometry.sheafSubmoduleComap (a • 𝟙 F) (idealPowerSub I X F m) := by
   rw [idealPowerMultiple_le_iff]
   intro U x hx
   exact smul_mem_idealPowerSub_obj I X F hm ha U hx
@@ -116,8 +116,8 @@ theorem idealPowerSub_le_comap_smul {k n m : ℕ} (hm : m ≤ k + n) {a : A} (ha
 `n = 0` of `idealPowerSub_le_comap_smul`, except that the source is `ℱ` itself rather than the
 zeroth member of the filtration. -/
 theorem top_le_comap_smul {k m : ℕ} (hm : m ≤ k) {a : A} (ha : a ∈ I ^ k) :
-    (⊤ : F.Submodule) ≤ sheafSubmoduleComap (a • 𝟙 F) (idealPowerSub I X F m) := by
-  refine ge_of_eq (sheafSubmodule_eq_top_of_affine _ fun U x _ ↦ ?_)
+    (⊤ : F.Submodule) ≤ AlgebraicGeometry.sheafSubmoduleComap (a • 𝟙 F) (idealPowerSub I X F m) := by
+  refine ge_of_eq (AlgebraicGeometry.sheafSubmodule_eq_top_of_affine _ fun U x _ ↦ ?_)
   exact smul_mem_idealPowerSub_obj (n := 0) I X F hm ha U
     (by rw [pow_zero, Ideal.one_eq_top, Submodule.top_smul]; exact Submodule.mem_top)
 
@@ -127,14 +127,14 @@ abbrev idealPowerMod (n : ℕ) : X.left.Modules := (idealPowerSub I X F n).toShe
 /-- **Multiplication by `a ∈ Iᵏ` as a morphism `Iⁿℱ ⟶ Iᵐℱ`**, for `m ≤ k + n`. -/
 def idealPowerSmul {k n m : ℕ} (hm : m ≤ k + n) (a : A) (ha : a ∈ I ^ k) :
     idealPowerMod I X F n ⟶ idealPowerMod I X F m :=
-  sheafSubmoduleMap (a • 𝟙 F) _ _ (idealPowerSub_le_comap_smul I X F hm ha)
+  AlgebraicGeometry.sheafSubmoduleMap (a • 𝟙 F) _ _ (idealPowerSub_le_comap_smul I X F hm ha)
 
 /-- A multiple by `a ∈ Iᵏ` of any section of `ℱ` is a section of `Iᵐℱ`, for `m ≤ k`. This is
 `top_le_comap_smul` read as a statement about sections. -/
 theorem smul_mem_idealPowerSub {k m : ℕ} (hm : m ≤ k) (a : A) (ha : a ∈ I ^ k)
     (U : (Opens X.left)ᵒᵖ) (x : F.val.obj U) :
     ((a • 𝟙 F).val.app U).hom x ∈ (idealPowerSub I X F m).toSubmodule.obj U :=
-  top_le_comap_smul I X F hm ha U (by rw [sheafTop_obj]; exact Submodule.mem_top)
+  top_le_comap_smul I X F hm ha U (by rw [AlgebraicGeometry.sheafTop_obj]; exact Submodule.mem_top)
 
 /-- **Multiplication by `a ∈ Iᵏ` as a morphism `ℱ ⟶ Iᵐℱ`**, for `m ≤ k`. -/
 def idealPowerSmulTop {k m : ℕ} (hm : m ≤ k) (a : A) (ha : a ∈ I ^ k) :
@@ -167,7 +167,7 @@ theorem hom_ext_of_sections {M N : X.left.Modules} {f g : M ⟶ N}
 theorem idealPowerSmul_comp_ι {k n m : ℕ} (hm : m ≤ k + n) (a : A) (ha : a ∈ I ^ k) :
     idealPowerSmul I X F hm a ha ≫ (idealPowerSub I X F m).ι =
       (idealPowerSub I X F n).ι ≫ (a • 𝟙 F) :=
-  sheafSubmoduleMap_comp_ι _ _ _ _
+  AlgebraicGeometry.sheafSubmoduleMap_comp_ι _ _ _ _
 
 @[simp]
 theorem idealPowerSmulTop_comp_ι {k m : ℕ} (hm : m ≤ k) (a : A) (ha : a ∈ I ^ k) :
@@ -196,19 +196,19 @@ theorem smul_id_comp_smul_id (a b : A) :
 @[simp]
 theorem idealPowerMultipleMap_refl (n : ℕ) :
     idealPowerMultipleMap (baseIdealSheaf A I X.hom) F (le_refl n) = 𝟙 _ :=
-  cancel_sheafSubmodule_ι _ _ _ (hom_ext_of_sections X fun _ _ ↦ rfl)
+  AlgebraicGeometry.cancel_sheafSubmodule_ι _ _ _ (hom_ext_of_sections X fun _ _ ↦ rfl)
 
 /-- Multiplying and then including is multiplying into the smaller member. -/
 theorem idealPowerSmul_comp_idealPowerMultipleMap {k n m m' : ℕ} (hm : m ≤ k + n) (h : m' ≤ m)
     (hm' : m' ≤ k + n) (a : A) (ha : a ∈ I ^ k) :
     idealPowerSmul I X F hm a ha ≫ idealPowerMultipleMap (baseIdealSheaf A I X.hom) F h =
       idealPowerSmul I X F hm' a ha :=
-  cancel_sheafSubmodule_ι _ _ _ (hom_ext_of_sections X fun _ _ ↦ rfl)
+  AlgebraicGeometry.cancel_sheafSubmodule_ι _ _ _ (hom_ext_of_sections X fun _ _ ↦ rfl)
 
 /-- Multiplication out of a member of the filtration into itself is `a • 𝟙`. -/
 theorem idealPowerSmul_self {k n : ℕ} (hm : n ≤ k + n) (a : A) (ha : a ∈ I ^ k) :
     idealPowerSmul I X F hm a ha = a • 𝟙 (idealPowerMod I X F n) :=
-  cancel_sheafSubmodule_ι _ _ _ (hom_ext_of_sections X fun _ _ ↦ rfl)
+  AlgebraicGeometry.cancel_sheafSubmodule_ι _ _ _ (hom_ext_of_sections X fun _ _ ↦ rfl)
 
 /-- The compatibility of multiplication with the transition maps that [Stacks, Tag 02OA] uses:
 multiplying a section of `Iⁿℱ` by `a ∈ Iᵏ` and then dropping to `Iᵏℱ` is the same as first
@@ -217,14 +217,14 @@ theorem idealPowerSmul_comp_idealPowerMultipleMap_eq {k n : ℕ} (a : A) (ha : a
     idealPowerSmul I X F (le_refl (k + n)) a ha ≫
         idealPowerMultipleMap (baseIdealSheaf A I X.hom) F (Nat.le_add_right k n) =
       (idealPowerSub I X F n).ι ≫ idealPowerSmulTop I X F (le_refl k) a ha :=
-  cancel_sheafSubmodule_ι _ _ _ (hom_ext_of_sections X fun _ _ ↦ rfl)
+  AlgebraicGeometry.cancel_sheafSubmodule_ι _ _ _ (hom_ext_of_sections X fun _ _ ↦ rfl)
 
 /-- Multiplication maps compose to multiplication by the product. -/
 theorem idealPowerSmul_comp_idealPowerSmul {k l n q m : ℕ} (hq : q ≤ l + n) (hm : m ≤ k + q)
     (hm' : m ≤ k + l + n) (a b : A) (ha : a ∈ I ^ k) (hb : b ∈ I ^ l) :
     idealPowerSmul I X F hq b hb ≫ idealPowerSmul I X F hm a ha =
       idealPowerSmul I X F hm' (a * b) (by rw [pow_add]; exact Ideal.mul_mem_mul ha hb) :=
-  cancel_sheafSubmodule_ι _ _ _ (hom_ext_of_sections X fun U x ↦
+  AlgebraicGeometry.cancel_sheafSubmodule_ι _ _ _ (hom_ext_of_sections X fun U x ↦
     apply_congr X (smul_id_comp_smul_id X F a b) U x.val)
 
 /-- Multiplication is additive in the function. -/
@@ -232,14 +232,14 @@ theorem idealPowerSmul_add {k n m : ℕ} (hm : m ≤ k + n) (a a' : A) (ha : a �
     (ha' : a' ∈ I ^ k) :
     idealPowerSmul I X F hm (a + a') (Ideal.add_mem _ ha ha') =
       idealPowerSmul I X F hm a ha + idealPowerSmul I X F hm a' ha' :=
-  cancel_sheafSubmodule_ι _ _ _ (hom_ext_of_sections X fun U x ↦
+  AlgebraicGeometry.cancel_sheafSubmodule_ι _ _ _ (hom_ext_of_sections X fun U x ↦
     apply_congr X (add_smul a a' (𝟙 F)) U x.val)
 
 /-- Multiplication is `A`-linear in the function. -/
 theorem idealPowerSmul_smul {k n m : ℕ} (hm : m ≤ k + n) (r a : A) (ha : a ∈ I ^ k) :
     idealPowerSmul I X F hm (r * a) (Ideal.mul_mem_left _ r ha) =
       r • idealPowerSmul I X F hm a ha :=
-  cancel_sheafSubmodule_ι _ _ _ (hom_ext_of_sections X fun U x ↦
+  AlgebraicGeometry.cancel_sheafSubmodule_ι _ _ _ (hom_ext_of_sections X fun U x ↦
     apply_congr X
       (((smul_id_comp_smul_id X F a r).trans
         (congrArg (fun c : A ↦ c • 𝟙 F) (mul_comm a r))).symm) U x.val)

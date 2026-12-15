@@ -30,7 +30,8 @@ satisfies the Rim-Schlessinger condition (RS), then so does `p_{l/k}`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v w x y z
 
@@ -782,7 +783,7 @@ public theorem schlessingerConditionS2_changeOfFields
 
 section
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 universe uA vA uB vB uC vC uR vR wR
 
@@ -917,3 +918,4 @@ public theorem changeOfFieldsProjection_satisfiesRS
 end
 
 end Deformation
+end Stacks

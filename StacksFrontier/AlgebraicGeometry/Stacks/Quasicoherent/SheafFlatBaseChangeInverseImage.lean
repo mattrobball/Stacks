@@ -46,11 +46,13 @@ bijective together.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v w v' w' m
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type*} [Category* C] {D : Type*} [Category* D] {F : C ⥤ D}
   {R : Dᵒᵖ ⥤ RingCat.{u}} {S : Cᵒᵖ ⥤ RingCat.{u}}
@@ -59,26 +61,26 @@ variable {C : Type*} [Category* C] {D : Type*} [Category* D] {F : C ⥤ D}
 under isomorphisms of their sources and of their targets have mates under the pullback-pushforward
 adjunction which differ by isomorphisms. -/
 theorem exists_iso_homEquiv_symm_eq_of_sections {φ₁ φ₂ : S ⟶ F.op ⋙ R} (hφ : φ₁ = φ₂)
-    [h₁ : (pushforward.{m} φ₁).IsRightAdjoint] [h₂ : (pushforward.{m} φ₂).IsRightAdjoint]
+    [h₁ : (_root_.PresheafOfModules.pushforward.{m} φ₁).IsRightAdjoint] [h₂ : (_root_.PresheafOfModules.pushforward.{m} φ₂).IsRightAdjoint]
     {M₁ M₂ : PresheafOfModules.{m} S} {N₁ N₂ : PresheafOfModules.{m} R}
     (eM : M₁ ≅ M₂) (eN : N₁ ≅ N₂)
-    (ρ₁ : M₁ ⟶ (pushforward.{m} φ₁).obj N₁) (ρ₂ : M₂ ⟶ (pushforward.{m} φ₂).obj N₂)
+    (ρ₁ : M₁ ⟶ (_root_.PresheafOfModules.pushforward.{m} φ₁).obj N₁) (ρ₂ : M₂ ⟶ (_root_.PresheafOfModules.pushforward.{m} φ₂).obj N₂)
     (hsq : ∀ (W : Cᵒᵖ) (n : M₁.obj W),
       ρ₂.app W (eM.hom.app W n) = eN.hom.app (Opposite.op (F.obj W.unop)) (ρ₁.app W n)) :
-    ∃ (α : (pullback.{m} φ₂).obj M₂ ≅ (pullback.{m} φ₁).obj M₁) (β : N₁ ≅ N₂),
-      ((pullbackPushforwardAdjunction.{m} φ₂).homEquiv _ _).symm ρ₂ =
-        α.hom ≫ ((pullbackPushforwardAdjunction.{m} φ₁).homEquiv _ _).symm ρ₁ ≫ β.hom := by
+    ∃ (α : (_root_.PresheafOfModules.pullback.{m} φ₂).obj M₂ ≅ (_root_.PresheafOfModules.pullback.{m} φ₁).obj M₁) (β : N₁ ≅ N₂),
+      ((_root_.PresheafOfModules.pullbackPushforwardAdjunction.{m} φ₂).homEquiv _ _).symm ρ₂ =
+        α.hom ≫ ((_root_.PresheafOfModules.pullbackPushforwardAdjunction.{m} φ₁).homEquiv _ _).symm ρ₁ ≫ β.hom := by
   subst hφ
-  let adj := pullbackPushforwardAdjunction.{m} φ₁
-  have hsq' : eM.hom ≫ ρ₂ = ρ₁ ≫ (pushforward.{m} φ₁).map eN.hom := by
+  let adj := _root_.PresheafOfModules.pullbackPushforwardAdjunction.{m} φ₁
+  have hsq' : eM.hom ≫ ρ₂ = ρ₁ ≫ (_root_.PresheafOfModules.pushforward.{m} φ₁).map eN.hom := by
     ext W n
     exact hsq W n
-  have hmate : (pullback.{m} φ₁).map eM.hom ≫ (adj.homEquiv _ _).symm ρ₂ =
+  have hmate : (_root_.PresheafOfModules.pullback.{m} φ₁).map eM.hom ≫ (adj.homEquiv _ _).symm ρ₂ =
       (adj.homEquiv _ _).symm ρ₁ ≫ eN.hom := by
     apply (adj.homEquiv _ _).injective
     rw [adj.homEquiv_naturality_left, adj.homEquiv_naturality_right, Equiv.apply_symm_apply,
       Equiv.apply_symm_apply, hsq']
-  refine ⟨(pullback.{m} φ₁).mapIso eM.symm, eN, ?_⟩
+  refine ⟨(_root_.PresheafOfModules.pullback.{m} φ₁).mapIso eM.symm, eN, ?_⟩
   rw [Functor.mapIso_hom, Iso.symm_hom, ← hmate, ← Functor.map_comp_assoc, Iso.inv_hom_id]
   simp only [CategoryTheory.Functor.map_id, Category.id_comp]
   rfl
@@ -86,6 +88,7 @@ theorem exists_iso_homEquiv_symm_eq_of_sections {φ₁ φ₂ : S ⟶ F.op ⋙ R}
 end PresheafOfModules
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type*} [Category* C] {J : GrothendieckTopology C} {A : Type*} [Category* A]
   {FA : A → A → Type*} {CA : A → Type*} [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)]
@@ -95,8 +98,8 @@ variable {C : Type*} [Category* C] {J : GrothendieckTopology C} {A : Type*} [Cat
 isomorphisms. -/
 theorem isLocallyBijective_of_eq_iso_comp_comp_iso {P₁ P₂ Q₁ Q₂ : Cᵒᵖ ⥤ A} {c₁ : P₁ ⟶ Q₁}
     {c₂ : P₂ ⟶ Q₂} (α : P₂ ≅ P₁) (β : Q₁ ≅ Q₂) (hc : c₂ = α.hom ≫ c₁ ≫ β.hom)
-    (h : IsLocallyInjective J c₁ ∧ IsLocallySurjective J c₁) :
-    IsLocallyInjective J c₂ ∧ IsLocallySurjective J c₂ := by
+    (h : CategoryTheory.Presheaf.IsLocallyInjective J c₁ ∧ CategoryTheory.Presheaf.IsLocallySurjective J c₁) :
+    CategoryTheory.Presheaf.IsLocallyInjective J c₂ ∧ CategoryTheory.Presheaf.IsLocallySurjective J c₂ := by
   obtain ⟨_, _⟩ := h
   subst hc
   exact ⟨inferInstance, inferInstance⟩
@@ -104,6 +107,7 @@ theorem isLocallyBijective_of_eq_iso_comp_comp_iso {P₁ P₂ Q₁ Q₂ : Cᵒ�
 end CategoryTheory.Presheaf
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type*} [Category* C] {D : Type*} [Category* D] {F : C ⥤ D}
   {R : Dᵒᵖ ⥤ RingCat.{u}} {S : Cᵒᵖ ⥤ RingCat.{u}}
@@ -113,35 +117,36 @@ under isomorphisms of their sources and of their targets have mates which are lo
 and locally surjective together, for any topology. -/
 theorem isLocallyBijective_homEquiv_symm_iff_of_sections (J : GrothendieckTopology D)
     {φ₁ φ₂ : S ⟶ F.op ⋙ R} (hφ : φ₁ = φ₂)
-    [h₁ : (pushforward.{m} φ₁).IsRightAdjoint] [h₂ : (pushforward.{m} φ₂).IsRightAdjoint]
+    [h₁ : (_root_.PresheafOfModules.pushforward.{m} φ₁).IsRightAdjoint] [h₂ : (_root_.PresheafOfModules.pushforward.{m} φ₂).IsRightAdjoint]
     {M₁ M₂ : PresheafOfModules.{m} S} {N₁ N₂ : PresheafOfModules.{m} R}
     (eM : M₁ ≅ M₂) (eN : N₁ ≅ N₂)
-    (ρ₁ : M₁ ⟶ (pushforward.{m} φ₁).obj N₁) (ρ₂ : M₂ ⟶ (pushforward.{m} φ₂).obj N₂)
+    (ρ₁ : M₁ ⟶ (_root_.PresheafOfModules.pushforward.{m} φ₁).obj N₁) (ρ₂ : M₂ ⟶ (_root_.PresheafOfModules.pushforward.{m} φ₂).obj N₂)
     (hsq : ∀ (W : Cᵒᵖ) (n : M₁.obj W),
       ρ₂.app W (eM.hom.app W n) = eN.hom.app (Opposite.op (F.obj W.unop)) (ρ₁.app W n)) :
-    (Presheaf.IsLocallyInjective J ((toPresheaf R).map
-        (((pullbackPushforwardAdjunction.{m} φ₁).homEquiv _ _).symm ρ₁)) ∧
-      Presheaf.IsLocallySurjective J ((toPresheaf R).map
-        (((pullbackPushforwardAdjunction.{m} φ₁).homEquiv _ _).symm ρ₁))) ↔
-    (Presheaf.IsLocallyInjective J ((toPresheaf R).map
-        (((pullbackPushforwardAdjunction.{m} φ₂).homEquiv _ _).symm ρ₂)) ∧
-      Presheaf.IsLocallySurjective J ((toPresheaf R).map
-        (((pullbackPushforwardAdjunction.{m} φ₂).homEquiv _ _).symm ρ₂))) := by
+    (Presheaf.IsLocallyInjective J ((_root_.PresheafOfModules.toPresheaf R).map
+        (((_root_.PresheafOfModules.pullbackPushforwardAdjunction.{m} φ₁).homEquiv _ _).symm ρ₁)) ∧
+      Presheaf.IsLocallySurjective J ((_root_.PresheafOfModules.toPresheaf R).map
+        (((_root_.PresheafOfModules.pullbackPushforwardAdjunction.{m} φ₁).homEquiv _ _).symm ρ₁))) ↔
+    (Presheaf.IsLocallyInjective J ((_root_.PresheafOfModules.toPresheaf R).map
+        (((_root_.PresheafOfModules.pullbackPushforwardAdjunction.{m} φ₂).homEquiv _ _).symm ρ₂)) ∧
+      Presheaf.IsLocallySurjective J ((_root_.PresheafOfModules.toPresheaf R).map
+        (((_root_.PresheafOfModules.pullbackPushforwardAdjunction.{m} φ₂).homEquiv _ _).symm ρ₂))) := by
   obtain ⟨α, β, hc⟩ := exists_iso_homEquiv_symm_eq_of_sections hφ eM eN ρ₁ ρ₂ hsq
-  exact ⟨Presheaf.isLocallyBijective_of_eq_iso_comp_comp_iso ((toPresheaf R).mapIso α)
-      ((toPresheaf R).mapIso β) (by simp [hc]),
-    Presheaf.isLocallyBijective_of_eq_iso_comp_comp_iso ((toPresheaf R).mapIso α.symm)
-      ((toPresheaf R).mapIso β.symm) (by simp [hc])⟩
+  exact ⟨CategoryTheory.Presheaf.isLocallyBijective_of_eq_iso_comp_comp_iso ((_root_.PresheafOfModules.toPresheaf R).mapIso α)
+      ((_root_.PresheafOfModules.toPresheaf R).mapIso β) (by simp [hc]),
+    CategoryTheory.Presheaf.isLocallyBijective_of_eq_iso_comp_comp_iso ((_root_.PresheafOfModules.toPresheaf R).mapIso α.symm)
+      ((_root_.PresheafOfModules.toPresheaf R).mapIso β.symm) (by simp [hc])⟩
 
 end PresheafOfModules
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
-  (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : q.IsFiberedInGroupoids) (f : 𝒳 ⥤ 𝒴)
-  (hp : (f ⋙ q).IsFiberedInGroupoids) (hf : (f ⋙ q).IsFibredOneMorphism q f)
+  (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (f : 𝒳 ⥤ 𝒴)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q))) (hf : (CategoryTheory.Functor.IsFibredOneMorphism (f ⋙ q) q f))
   (G : PresheafOfModules.{m} (ringStructureSheafCore B S hS q hq (etaleTopology B)
     (etaleTopology_le_topology B)).obj)
   (hG : Presheaf.IsSheaf (associatedTopology B S hS q (etaleTopology B)) G.presheaf)
@@ -191,7 +196,7 @@ image of Stacks 06WE carries a module which is locally quasi-coherent with the f
 property into one, at any module universe above that of the schemes. Local quasi-coherence is
 **Stacks 06WL** and the flat base change property is **Stacks 0764** part (1). -/
 theorem isLocallyQuasicoherentWithSheafFlatBaseChangeUnivLE_modulePullback
-    {𝒳' : Type v} [Category.{w} 𝒳'] (p : 𝒳' ⥤ BigFppfOver B S hS) (hp' : p.IsFiberedInGroupoids)
+    {𝒳' : Type v} [Category.{w} 𝒳'] (p : 𝒳' ⥤ BigFppfOver B S hS) (hp' : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (f' : 𝒳' ⥤ 𝒴) (hf' : f' ⋙ q = p) (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
     [UnivLE.{u, m}] (M : SheafOfModules.{m} (ringStructureSheafCore B S hS q hq τ hτ))
     (hM : IsLocallyQuasicoherentWithSheafFlatBaseChange B E h S hS q hq M.val) :
@@ -206,12 +211,13 @@ theorem isLocallyQuasicoherentWithSheafFlatBaseChangeUnivLE_modulePullback
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0771 part (3)** for algebraic stacks, at module universe `u + 1`, with the flat base
 change property of the source: the inverse image `f^*` along a 1-morphism `f : 𝒳 ⟶ 𝒴` of
@@ -224,7 +230,8 @@ theorem locallyQuasicoherentSheafFlatBaseChange_fppfModulePullbackOfStacks
       ((fppfModulePullbackOfStacks B S hS f).obj F) :=
   isLocallyQuasicoherentWithSheafFlatBaseChangeUnivLE_modulePullback.{u, u + 1, u, u + 1, u, u + 1}
     B E h S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
     (B.baseTopology .fppf) (B.baseTopology_le_topology .fppf) F hF
 
 end AlgebraicGeometry.Stack
+end Stacks

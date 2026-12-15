@@ -26,6 +26,7 @@ Complexes are represented by objects of the derived category.
 * [The Stacks Project, Lemma 15.82.8 (0676)](https://stacks.math.columbia.edu/tag/0676)
 -/
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 open StacksDraft.PseudoCoherence
 
@@ -60,3 +61,4 @@ public theorem isRelativelyPseudoCoherentFrom_and_isRelativelyPseudoCoherent_of_
   exact ⟨fixed m, fun h ↦ forall_and.1 fun degree ↦ fixed degree (h degree)⟩
 
 end PseudoCoherence
+end Stacks

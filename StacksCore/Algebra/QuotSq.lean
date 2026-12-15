@@ -14,6 +14,7 @@ Given a monoid `M` we make a new type which consists of elements of `M` but `x` 
 
 @[expose] public section
 
+namespace Stacks
 /-- The quotient map `M → MulAction.orbitRel.Quotient G M` packaged as a monoid homomorphism
 when `G` acts on the commutative monoid `M` by monoid automorphisms. -/
 def MulAction.orbitRel.mkMonoidHom
@@ -155,3 +156,4 @@ theorem mk_ne_zero_and_one_iff_not_isSquare (x : G) :
 end comm_group_with_zero
 
 end QuotSq
+end Stacks

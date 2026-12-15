@@ -36,7 +36,7 @@ statement at the canonical one-point comparison, which is the one the source use
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
 open TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedRelativeCupProduct
 open Stacks.Cohomology.GlobalKunneth
 open Stacks.DerivedTensor.RingedSite

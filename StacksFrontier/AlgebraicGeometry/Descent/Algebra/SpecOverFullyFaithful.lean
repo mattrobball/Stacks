@@ -47,6 +47,7 @@ Fullness is `AlgebraicGeometry.Spec.preimage`, the preimage under the fully fait
 * [Stacks Project, Tag 01I1](https://stacks.math.columbia.edu/tag/01I1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -54,6 +55,7 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory CommRingCat
 
@@ -64,19 +66,19 @@ variable {R : Type u} [CommRing R]
 /-- The `R`-algebra map `A₂ →ₐ[R] A₁` underlying a morphism `specOver R A₁ ⟶ specOver R A₂` of
 spectra over `Spec R`. -/
 def algHomOfSpecOverMap (f : specOver R A₁ ⟶ specOver R A₂) : A₂ →ₐ[R] A₁ where
-  __ := (Spec.preimage f.left).hom
+  __ := (AlgebraicGeometry.Spec.preimage f.left).hom
   commutes' r := by
     have h := Over.w f
     dsimp only [specOver, Over.mk_hom] at h
-    have h2 := congrArg Spec.preimage h
-    rw [Spec.preimage_comp, Spec.preimage_map, Spec.preimage_map] at h2
+    have h2 := congrArg AlgebraicGeometry.Spec.preimage h
+    rw [AlgebraicGeometry.Spec.preimage_comp, AlgebraicGeometry.Spec.preimage_map, AlgebraicGeometry.Spec.preimage_map] at h2
     exact congrArg (fun k ↦ (CommRingCat.Hom.hom k) r) h2
 
 /-- `specOverMap` of the `R`-algebra map underlying a morphism `f` over `Spec R` is `f`. -/
 @[simp]
 lemma specOverMap_algHomOfSpecOverMap (f : specOver R A₁ ⟶ specOver R A₂) :
     specOverMap (algHomOfSpecOverMap f) = f :=
-  Over.OverMorphism.ext (Spec.map_preimage f.left)
+  Over.OverMorphism.ext (AlgebraicGeometry.Spec.map_preimage f.left)
 
 /-- The `R`-algebra map underlying `specOverMap p` is `p`. -/
 @[simp]
@@ -186,3 +188,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

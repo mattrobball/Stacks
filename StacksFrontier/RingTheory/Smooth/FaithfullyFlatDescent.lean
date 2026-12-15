@@ -23,9 +23,11 @@ for flat `R'`.
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 namespace Algebra.FormallySmooth
+open scoped _root_.Algebra _root_.Algebra.FormallySmooth
 
 variable (R S R' : Type*) [CommRing R] [CommRing S] [Algebra R S] [CommRing R'] [Algebra R R']
 
@@ -37,16 +39,17 @@ change.",
   ega "0 19.4.6" "special case",
   sga "3 XIX 2.1" "special case"]
 theorem iff_tensorProduct_of_faithfullyFlat [Module.FaithfullyFlat R R'] :
-    FormallySmooth R S ↔ FormallySmooth R' (R' ⊗[R] S) := by
+    Algebra.FormallySmooth R S ↔ Algebra.FormallySmooth R' (R' ⊗[R] S) := by
   refine ⟨fun _ ↦ inferInstance, fun hS' ↦ ?_⟩
-  obtain ⟨hproj', hH1'⟩ := (formallySmooth_iff R' (R' ⊗[R] S)).mp hS'
-  refine (formallySmooth_iff R S).mpr ⟨?_, ?_⟩
-  · let _ : Algebra R' (S ⊗[R] R') := TensorProduct.rightAlgebra
-    have : FormallySmooth R' (S ⊗[R] R') := .of_equiv (TensorProduct.commRight R R' S)
+  obtain ⟨hproj', hH1'⟩ := (Algebra.formallySmooth_iff R' (R' ⊗[R] S)).mp hS'
+  refine (Algebra.formallySmooth_iff R S).mpr ⟨?_, ?_⟩
+  · let _ : Algebra R' (S ⊗[R] R') := Algebra.TensorProduct.rightAlgebra
+    have : Algebra.FormallySmooth R' (S ⊗[R] R') := .of_equiv (Algebra.TensorProduct.commRight R R' S)
     have : Module.Projective (S ⊗[R] R') ((S ⊗[R] R') ⊗[S] Ω[S⁄R]) :=
       .of_equiv (KaehlerDifferential.tensorKaehlerEquiv R R' S (S ⊗[R] R')).symm
     exact Module.Projective.of_projective_tensorProduct (S ⊗[R] R')
-  · have : Subsingleton (R' ⊗[R] H1Cotangent R S) := (tensorH1CotangentOfFlat R S R').subsingleton
-    exact Module.FaithfullyFlat.lTensor_reflects_triviality R R' (H1Cotangent R S)
+  · have : Subsingleton (R' ⊗[R] Algebra.H1Cotangent R S) := (Algebra.tensorH1CotangentOfFlat R S R').subsingleton
+    exact Module.FaithfullyFlat.lTensor_reflects_triviality R R' (Algebra.H1Cotangent R S)
 
 end Algebra.FormallySmooth
+end Stacks

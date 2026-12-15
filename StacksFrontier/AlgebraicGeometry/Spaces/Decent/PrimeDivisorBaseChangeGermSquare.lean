@@ -61,14 +61,16 @@ a point `z` and a proof that `q` lies over it substitutes, exactly as
 * [Stacks Project, Tag 0EPX](https://stacks.math.columbia.edu/tag/0EPX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- `chartMeromorphicAlgebra` is deliberately *not* a local instance here: it and
 -- `chartMeromorphicFunctionAlgebra` are two definitionally equal `Algebra` structures on
@@ -79,7 +81,7 @@ attribute [local instance] pointTopology
 attribute [local instance] chartMeromorphicFunctionAlgebra chartFunctionFieldAlgebra
 attribute [local instance] nonempty_top_chartScheme
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : AlgebraicSpaces B S hS}
     (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS X, localRingDimension B S hS z = 0)
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj)
@@ -160,7 +162,7 @@ after which the two readings of the restricted regular function agree by
 
 This is the last unbuilt step of the flat-descent route of Stacks 0EPX. -/
 theorem PrimeDivisor.lift_chartMeromorphicFunctionFieldEquiv_eq (V : SmallEtale B S hS X.obj)
-    [AlgebraicGeometry.IsIntegral (chartScheme V)] (hV : IsAffine (chartScheme V))
+    [AlgebraicGeometry.IsIntegral (chartScheme V)] (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     {Q : SmallEtale B S hS (Z.genericStalkSpace B S hS X.property hdec).obj}
     (ι : Q ⟶ Z.genericStalkBaseChangeChart B S hS X.property hdec V) (q : chartScheme Q)
     (fV : ↥(chartScheme V).functionField →+*
@@ -202,7 +204,7 @@ theorem PrimeDivisor.lift_chartMeromorphicFunctionFieldEquiv_eq (V : SmallEtale 
             ((chartScheme V).presheaf.germ ⊤
               ((Z.genericStalkBaseChangeSchemeMap B S hS hdec V ι).base q) trivial a)) := by
       rw [chartMeromorphicFunctionFieldEquiv_algebraMap B S hS X hwa hfin V hV a,
-        ← Scheme.algebraMap_germ_eq_germToFunctionField
+        ← AlgebraicGeometry.Scheme.algebraMap_germ_eq_germToFunctionField
           (X := chartScheme V) (U := ⊤)
           (x := (Z.genericStalkBaseChangeSchemeMap B S hS hdec V ι).base q) trivial a]
       exact hfV _
@@ -264,10 +266,11 @@ theorem PrimeDivisor.lift_chartMeromorphicFunctionFieldEquiv_eq (V : SmallEtale 
     refine hL.trans (Eq.trans ?_ hR.symm)
     refine congrArg (algebraMap ↥((chartScheme Q).presheaf.stalk q)
       (FractionRing ↥((chartScheme Q).presheaf.stalk q))) ?_
-    exact Scheme.Hom.germ_stalkMap_apply
+    exact AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply
       (Z.genericStalkBaseChangeSchemeMap B S hS hdec V ι) ⊤ q trivial a
   exact RingHom.congr_fun key c
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

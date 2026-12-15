@@ -73,17 +73,19 @@ proved here; this is the first of the two conditions, in the form its proof uses
 * [Stacks Project, Tag 02ZW](https://stacks.math.columbia.edu/tag/02ZW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open CategoryTheory.TwoFibreProductOver
 open CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Condition (1) of Stacks 07WG.** The second diagonal of a category fibred in groupoids over
 the big fppf site of `S` is representable by algebraic spaces if and only if, for every object
@@ -96,15 +98,15 @@ This is the sentence the proof of Stacks 07WG opens with: for a scheme `V`, an o
 over `V` and a morphism `α : x ⟶ x` of `𝒳_V`, the condition "`α = 𝟙 x`" defines an algebraic
 space over `V`. -/
 theorem isRepresentableByAlgebraicSpaces_secondDiagonal_iff_automorphism
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) :
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) :
     IsRepresentableByAlgebraicSpaces B S hS
-        (relativeDiagonalBasedFunctor B S hS 𝒳 (CatFiberedInGroupoids.product 𝒳 𝒳)
+        (relativeDiagonalBasedFunctor B S hS 𝒳 (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳)
           (diagonalBasedFunctor B S hS 𝒳)) ↔
       ∀ (U : BigFppfOver B S hS)
         (Y : BigFppfOver B U.left.obj U.left.property ⥤
-          TwoFibreProductOver 𝒳.val.p 𝒳.val.p (CatFiberedInGroupoids.product 𝒳 𝒳).val.p
+          CategoryTheory.TwoFibreProductOver 𝒳.val.p 𝒳.val.p (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p
             (diagonalBasedFunctor B S hS 𝒳).toFunctor (diagonalBasedFunctor B S hS 𝒳).toFunctor)
-        (_hY : Y ⋙ RelProdP 𝒳.val.p (CatFiberedInGroupoids.product 𝒳 𝒳).val.p
+        (_hY : Y ⋙ RelProdP 𝒳.val.p (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p
             (diagonalBasedFunctor B S hS 𝒳).toFunctor = Over.map U.hom),
         ∃ F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u,
           IsAlgebraicSpace B U.left.obj U.left.property F ∧
@@ -112,19 +114,19 @@ theorem isRepresentableByAlgebraicSpaces_secondDiagonal_iff_automorphism
             ∀ a, Nonempty (F.obj (op a)) ↔
               (diagonalAut (Functor.comp_id 𝒳.val.p) (Y.obj a)).asIso.hom = 𝟙 (Y.obj a).x := by
   rw [isRepresentableByAlgebraicSpaces_relativeDiagonal_iff B S hS 𝒳
-    (CatFiberedInGroupoids.product 𝒳 𝒳) (diagonalBasedFunctor B S hS 𝒳)]
+    (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) (diagonalBasedFunctor B S hS 𝒳)]
   constructor
   · intro h U Y hY
     obtain ⟨F, hF, ⟨e⟩⟩ := h U Y hY
     exact ⟨F, hF,
-      subsingleton_of_iso_comp_uliftFunctor e
+      CategoryTheory.subsingleton_of_iso_comp_uliftFunctor e
         (fun a => SecondDiagonalFibre.subsingleton_relVertHom
           (Functor.comp_id 𝒳.val.p) Y a.unop),
-      fun a => (nonempty_iff_of_iso_comp_uliftFunctor e (op a)).symm.trans
+      fun a => (CategoryTheory.nonempty_iff_of_iso_comp_uliftFunctor e (op a)).symm.trans
         (SecondDiagonalFibre.nonempty_relVertHom_iff (Functor.comp_id 𝒳.val.p) Y a hY)⟩
   · intro h U Y hY
     obtain ⟨F, hF, hFsub, hFsupp⟩ := h U Y hY
-    exact ⟨F, hF, nonempty_iso_comp_uliftFunctor_of_subsingleton
+    exact ⟨F, hF, CategoryTheory.nonempty_iso_comp_uliftFunctor_of_subsingleton
       (fun a => SecondDiagonalFibre.subsingleton_relVertHom
         (Functor.comp_id 𝒳.val.p) Y a.unop) hFsub
       (fun a => (SecondDiagonalFibre.nonempty_relVertHom_iff
@@ -133,3 +135,4 @@ theorem isRepresentableByAlgebraicSpaces_secondDiagonal_iff_automorphism
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

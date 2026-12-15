@@ -82,7 +82,7 @@ Tag 0D68, not a clause of the statement of any tag.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open ExtensionByZeroModules RingedSpaceModuleAdjunction
+open _root_.Stacks.ExtensionByZeroModules _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.DerivedGlueing
 
@@ -257,7 +257,7 @@ def overMapCompareIso {O : Opens X.carrier} (K : OpenDerivedCategory X O)
           ((SheafOfModules.overFunctor.{u} (underlyingRingSheaf X) W).mapDerivedCategory.obj
             ((jShriek O (underlyingRingSheaf X)).mapDerivedCategory.obj K))) :=
   ((sliceToSubspace (underlyingRingSheaf X) T).mapDerivedCategory.mapIso
-    ((RingedSite.overMapDerivedCategoryRestrictIso (Stacks.SheafOfModules.ringedSite X.sheaf)
+    ((AlgebraicGeometry.RingedSite.overMapDerivedCategoryRestrictIso (Stacks.SheafOfModules.ringedSite X.sheaf)
       hTW.hom).app ((jShriek O (underlyingRingSheaf X)).mapDerivedCategory.obj K))).symm
 
 /-- The comparison of the system, on morphisms. -/
@@ -283,7 +283,7 @@ theorem overMapCompareIso_hom {O : Opens X.carrier} (K : OpenDerivedCategory X O
     {T W : Opens X.carrier} (hTW : T ≤ W) :
     (overMapCompareIso K hTW).hom =
       (sliceToSubspace (underlyingRingSheaf X) T).mapDerivedCategory.map
-        ((RingedSite.overMapDerivedCategoryRestrictIso
+        ((AlgebraicGeometry.RingedSite.overMapDerivedCategoryRestrictIso
           (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom).inv.app
             ((jShriek O (underlyingRingSheaf X)).mapDerivedCategory.obj K)) :=
   rfl
@@ -293,7 +293,7 @@ theorem overMapCompareIso_inv {O : Opens X.carrier} (K : OpenDerivedCategory X O
     {T W : Opens X.carrier} (hTW : T ≤ W) :
     (overMapCompareIso K hTW).inv =
       (sliceToSubspace (underlyingRingSheaf X) T).mapDerivedCategory.map
-        ((RingedSite.overMapDerivedCategoryRestrictIso
+        ((AlgebraicGeometry.RingedSite.overMapDerivedCategoryRestrictIso
           (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom).hom.app
             ((jShriek O (underlyingRingSheaf X)).mapDerivedCategory.obj K)) :=
   rfl
@@ -353,17 +353,17 @@ theorem overMapCompareIso_conj (S : LocallyGiven X) {O : Opens X.carrier}
             (homEquivSlice S K L hWO phi) ≫
         (overMapCompareIso L hTW).inv =
       (sliceToSubspace (underlyingRingSheaf X) T).mapDerivedCategory.map
-        (RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom
+        (AlgebraicGeometry.RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom
           ((jShriek O (underlyingRingSheaf X)).mapDerivedCategory.obj K)
           ((jShriek O (underlyingRingSheaf X)).mapDerivedCategory.obj L)
           (homEquivSlice S K L hWO phi)) :=
   map_comp_comp (sliceToSubspace (underlyingRingSheaf X) T).mapDerivedCategory
-    ((RingedSite.overMapDerivedCategoryRestrictIso
+    ((AlgebraicGeometry.RingedSite.overMapDerivedCategoryRestrictIso
       (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom).inv.app
         ((jShriek O (underlyingRingSheaf X)).mapDerivedCategory.obj K))
     ((SheafOfModules.overMap.{u} (underlyingRingSheaf X) hTW.hom).mapDerivedCategory.map
       (homEquivSlice S K L hWO phi))
-    ((RingedSite.overMapDerivedCategoryRestrictIso
+    ((AlgebraicGeometry.RingedSite.overMapDerivedCategoryRestrictIso
       (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom).hom.app
         ((jShriek O (underlyingRingSheaf X)).mapDerivedCategory.obj L))
 
@@ -396,7 +396,7 @@ theorem restrictHomBelow_eq_restrictDerivedHom_of_compareIso (S : LocallyGiven X
       overMapCompareIso L hTW)
     (phi : (S.restriction W O hWO).obj K ⟶ (S.restriction W O hWO).obj L) :
     homEquivSlice S K L (hTW.trans hWO) (restrictHomBelow S hTW hWO phi) =
-      RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom
+      AlgebraicGeometry.RingedSite.restrictDerivedHom (Stacks.SheafOfModules.ringedSite X.sheaf) hTW.hom
         ((jShriek O (underlyingRingSheaf X)).mapDerivedCategory.obj K)
         ((jShriek O (underlyingRingSheaf X)).mapDerivedCategory.obj L)
         (homEquivSlice S K L hWO phi) := by

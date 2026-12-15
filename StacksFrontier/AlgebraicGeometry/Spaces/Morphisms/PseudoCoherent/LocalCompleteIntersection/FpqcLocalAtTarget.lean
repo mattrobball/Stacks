@@ -60,15 +60,17 @@ applies, and no locality on the source is needed.
 * [Stacks Project, Tag 0CHM](https://stacks.math.columbia.edu/tag/0CHM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -93,11 +95,11 @@ private theorem isLocalCompleteIntersectionMorphism_pullback_snd_of_etaleCharts
     (ei : yoneda.obj T ⟶ Y'.obj) (a : yoneda.obj U ⟶ X.obj) (b : yoneda.obj V ⟶ Y.obj)
     (h : U ⟶ V) (w : V' ⟶ V) (sm : V' ⟶ T)
     (hsq : IsPullback (yoneda.map w) (yoneda.map sm) b (ei ≫ gi.hom))
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hei : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hei : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf ei)
-    (hsm : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hsm : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map sm))
     (hh : yoneda.map h ≫ b = a ≫ f.hom)
     (hf : IsLocalCompleteIntersection B S hS (pullback.snd f.hom gi.hom)) :
@@ -106,19 +108,19 @@ private theorem isLocalCompleteIntersectionMorphism_pullback_snd_of_etaleCharts
         ((BigFppfOver.toScheme B S hS).map w)) := by
   let F := BigFppfOver.toScheme B S hS
   let E : MorphismProperty (BigFppfOver B S hS) :=
-    MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) F
+    MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) F
   let _ : PreservesLimitsOfShape WalkingCospan F := by
     dsimp [F, BigFppfOver.toScheme, BigFppfOver.forget]
     infer_instance
   let _ : E.IsStableUnderBaseChange :=
-    inverseImage_isStableUnderBaseChange B S hS Etale.etale_isStableUnderBaseChange
+    inverseImage_isStableUnderBaseChange B S hS AlgebraicGeometry.Etale.etale_isStableUnderBaseChange
   let _ : E.presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange E
   let _ : E.IsStableUnderComposition :=
     inverseImage_isStableUnderComposition B S hS etale_isStableUnderComposition
   let _ : E.presheaf.IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition E
-  let P : MorphismProperty Scheme.{u} := @IsLocalCompleteIntersectionMorphism.{u}
+  let P : MorphismProperty AlgebraicGeometry.Scheme.{u} := @IsLocalCompleteIntersectionMorphism.{u}
   -- The base change, as a morphism of schemes of the site.
   let H := Limits.pullback h w
   let r : H ⟶ U := pullback.fst h w
@@ -159,9 +161,9 @@ private theorem isLocalCompleteIntersection_of_isFpqcCovering
   let F := BigFppfOver.toScheme B S hS
   let A := BigAffineFppf.inclusion B S hS
   let E : MorphismProperty (BigFppfOver B S hS) :=
-    MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) F
+    MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) F
   let _ : E.IsStableUnderBaseChange :=
-    inverseImage_isStableUnderBaseChange B S hS Etale.etale_isStableUnderBaseChange
+    inverseImage_isStableUnderBaseChange B S hS AlgebraicGeometry.Etale.etale_isStableUnderBaseChange
   obtain ⟨T, e, he, hc⟩ := exists_fpqc_scheme_refinement B S hS Y.property
     (fun i => (Yi i).property) (fun i => (g i).hom) hcover
   intro U V a b h ha hb hh
@@ -175,9 +177,9 @@ private theorem isLocalCompleteIntersection_of_isFpqcCovering
   let s (i : I) : W.X i ⟶ T i := hb.rep.snd (d i)
   have hs (i : I) : E (s i) := hb.property_snd (d i)
   have hs' (i : I) : E.presheaf (yoneda.map (s i)) := MorphismProperty.relative_map (hs i)
-  have hwflat (i : I) : Flat (F.map (W.f i)) :=
+  have hwflat (i : I) : AlgebraicGeometry.Flat (F.map (W.f i)) :=
     hc.1 i (W.X i) V (yoneda.map (s i)) b (W.f i) (hs' i) hb (hb.rep.isPullback' (d i)).w
-  have hwcover : (W.map F).presieve₀ ∈ Scheme.fpqcPrecoverage (F.obj V) := by
+  have hwcover : (W.map F).presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage (F.obj V) := by
     apply fpqc_of_yoneda_refinements B S hS W hwflat
     intro Z k
     obtain ⟨R, hfin, hcov, hfac⟩ := hc.2 Z (yoneda.map k ≫ b)
@@ -188,9 +190,9 @@ private theorem isLocalCompleteIntersection_of_isFpqcCovering
       simpa only [Functor.map_comp, Functor.map_preimage, Category.assoc] using hq.symm
     exact ⟨i, hb.rep.lift' (A.map (R.f j) ≫ k) (yoneda.preimage q) heq, hb.rep.lift'_fst _ _ _⟩
   -- By the case of schemes it is enough to check the base changes along that family.
-  let P : MorphismProperty Scheme.{u} := @IsLocalCompleteIntersectionMorphism.{u}
+  let P : MorphismProperty AlgebraicGeometry.Scheme.{u} := @IsLocalCompleteIntersectionMorphism.{u}
   apply (isLocalCompleteIntersectionMorphism_isLocalAtTarget_fpqc :
-    P.IsLocalAtTarget Scheme.fpqcPrecoverage).of_forall_pullbackSnd hwcover
+    P.IsLocalAtTarget AlgebraicGeometry.Scheme.fpqcPrecoverage).of_forall_pullbackSnd hwcover
   intro Z k _ hk
   change Presieve.ofArrows (fun i : I => F.obj (W.X i)) (fun i : I => F.map (W.f i)) k at hk
   obtain ⟨i, hZ, hk'⟩ := Presieve.ofArrows_surj (fun i : I => F.map (W.f i)) k hk
@@ -237,3 +239,4 @@ theorem isLocalCompleteIntersection_isLocalAtTarget_fpqc :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

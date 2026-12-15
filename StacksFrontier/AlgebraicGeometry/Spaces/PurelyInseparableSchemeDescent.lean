@@ -56,25 +56,27 @@ hypothesis is about the given morphism only and is discharged below for `X_{k'} 
 * [Stacks Project, Tag 0B83](https://stacks.math.columbia.edu/tag/0B83)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- Pullbacks of presheaves on a big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_PurelyInseparableSchemeDescent
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 /-- Pullbacks of presheaves on a big fppf site, as a high-priority shortcut. -/
 local instance (priority := high) hasPullback_presheaf_PurelyInseparableSchemeDescent
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -83,7 +85,7 @@ local instance (priority := high) hasPullback_presheaf_PurelyInseparableSchemeDe
 
 section IntegralBijection
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- An affine open neighbourhood of a point of a representable presheaf: a member of the
@@ -91,7 +93,7 @@ standard affine cover of the representing object through which the point factors
 private theorem exists_affineChart_isOpenImmersion_mem_range
     (U : BigFppfOver B S hS) (e : yoneda.obj U ≅ F) (x : points B S hS F) :
     ∃ (V : BigFppfOver B S hS) (α : yoneda.obj V ⟶ F),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧ IsOpenImmersion B S hS α ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧ IsOpenImmersion B S hS α ∧
         x ∈ Set.range (pointsMap B S hS (yoneda.obj V) α) := by
   obtain ⟨p, rfl⟩ := Quot.exists_rep x
   obtain ⟨i, q, hq⟩ := exists_affineChart_pointsMap_eq B S hS U e p
@@ -108,11 +110,11 @@ theorem range_pointsMap_pullback_fst_eq_of_injective {X : (BigFppfOver B S hS)�
     (f : F ⟶ G) (hf : Function.Injective (pointsMap B S hS F f)) (α : X ⟶ F) (W : Subfunctor G)
     (hW : Set.range (pointsMap B S hS W.toFunctor W.ι) =
       pointsMap B S hS F f '' Set.range (pointsMap B S hS X α)) :
-    Set.range (pointsMap B S hS (pullback f W.ι) (pullback.fst f W.ι)) =
+    Set.range (pointsMap B S hS (Limits.pullback f W.ι) (pullback.fst f W.ι)) =
       Set.range (pointsMap B S hS X α) := by
   refine subset_antisymm ?_ ?_
   · rintro z ⟨w, rfl⟩
-    have hmem : pointsMap B S hS F f (pointsMap B S hS (pullback f W.ι)
+    have hmem : pointsMap B S hS F f (pointsMap B S hS (Limits.pullback f W.ι)
         (pullback.fst f W.ι) w) ∈ Set.range (pointsMap B S hS W.toFunctor W.ι) := by
       rw [pointsMap_apply_comm B S hS pullback.condition w]
       exact ⟨_, rfl⟩
@@ -147,7 +149,7 @@ theorem isRepresentable_of_isIntegralHom_of_bijective_of_isAffineSpace
     (hf : IsIntegralHom B S hS f) (hbij : Function.Bijective (pointsMap B S hS F f))
     (hFrep : F.IsRepresentable)
     (haff : ∀ W : Subfunctor G, IsOpenSubspace B S hS W →
-      IsAffineSpace B S hS (pullback f W.ι) → IsAffineSpace B S hS W.toFunctor) :
+      IsAffineSpace B S hS (Limits.pullback f W.ι) → IsAffineSpace B S hS W.toFunctor) :
     G.IsRepresentable := by
   classical
   let _ : F.IsRepresentable := hFrep
@@ -174,7 +176,7 @@ theorem isRepresentable_of_isIntegralHom_of_bijective_of_isAffineSpace
     rw [hWpts]
     exact ⟨x, ⟨v, hv⟩, hx⟩
   -- The base change of the morphism along that open subspace is the affine open `V`.
-  have hQalg : IsAlgebraicSpace B S hS (pullback f W.ι) :=
+  have hQalg : IsAlgebraicSpace B S hS (Limits.pullback f W.ι) :=
     isAlgebraicSpace_pullback B S hS f W.ι hF hW.1 hG
   have hfstopen : IsOpenImmersion B S hS (pullback.fst f W.ι) :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
@@ -189,7 +191,7 @@ theorem isRepresentable_of_isIntegralHom_of_bijective_of_isAffineSpace
       (le_of_range_pointsMap_ι_subset B S hS
         (isOpenSubspace_range_of_isAlgebraicSpace B S hS hQalg _ hfstopen) ?_) <;>
       rw [hP, hA, hfstpts]
-  have hQaff : IsAffineSpace B S hS (pullback f W.ι) := by
+  have hQaff : IsAffineSpace B S hS (Limits.pullback f W.ι) := by
     refine ⟨V, hVaff, ⟨?_⟩⟩
     refine rangeIsoOfMono B S hS (pullback.fst f W.ι) ≪≫ ?_
     rw [hrange]
@@ -205,27 +207,27 @@ end IntegralBijection
 section FieldExtension
 
 variable (k k' : Type u) [Field k] [Field k'] [Algebra k k'] (B : BigFppfSite.{u})
-  (hk : B.Contains (Spec (.of k))) (hk' : B.Contains (Spec (.of k')))
+  (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hk' : B.Contains (AlgebraicGeometry.Spec (.of k')))
 
 /-- The structure morphism of `Spec k'` over `Spec k`, as a morphism of algebraic spaces over
 `Spec k`, is quasi-compact, flat and surjective, hence a one-member fpqc covering of the base in
 the sense of Stacks 03MQ. -/
 theorem isFpqcCovering_yoneda_map_specExtensionToBase :
-    IsFpqcCovering B (Spec (.of k)) hk
+    IsFpqcCovering B (AlgebraicGeometry.Spec (.of k)) hk
       (fun _ : PUnit.{1} => yoneda.map (specExtensionToBase k k' B hk hk')) :=
-  isFpqcCovering_of_isQuasiCompact_of_isFlat_of_isSurjective B (Spec (.of k)) hk
-    (X := representedAlgebraicSpace B (Spec (.of k)) hk (specExtension k k' B hk hk'))
-    (Y := representedAlgebraicSpace B (Spec (.of k)) hk (Over.mk (𝟙 (B.obj hk))))
+  isFpqcCovering_of_isQuasiCompact_of_isFlat_of_isSurjective B (AlgebraicGeometry.Spec (.of k)) hk
+    (X := representedAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk (specExtension k k' B hk hk'))
+    (Y := representedAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk (Over.mk (𝟙 (B.obj hk))))
     (ObjectProperty.homMk (yoneda.map (specExtensionToBase k k' B hk hk')))
-    (isQuasiCompact_yoneda_map_of_isAffineHom B (Spec (.of k)) hk _
+    (isQuasiCompact_yoneda_map_of_isAffineHom B (AlgebraicGeometry.Spec (.of k)) hk _
       (show _root_.AlgebraicGeometry.IsAffineHom
-          (Spec.map (CommRingCat.ofHom (algebraMap k k'))) from inferInstance))
-    (isFlat_yoneda_map B (Spec (.of k)) hk _
-      (show Flat (Spec.map (CommRingCat.ofHom (algebraMap k k'))) from
-        Flat.SpecMap_iff.2 (RingHom.flat_algebraMap_iff.2 inferInstance)))
-    (isSurjective_yoneda_map B (Spec (.of k)) hk _
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))) from inferInstance))
+    (isFlat_yoneda_map B (AlgebraicGeometry.Spec (.of k)) hk _
+      (show AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))) from
+        AlgebraicGeometry.Flat.SpecMap_iff.2 (RingHom.flat_algebraMap_iff.2 inferInstance)))
+    (isSurjective_yoneda_map B (AlgebraicGeometry.Spec (.of k)) hk _
       (show _root_.AlgebraicGeometry.Surjective
-          (Spec.map (CommRingCat.ofHom (algebraMap k k'))) from
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))) from
         (AlgebraicGeometry.surjective_iff _).2 (Function.surjective_to_subsingleton _)))
 
 /-- **An algebraic space over a field which becomes affine after a field extension is affine.**
@@ -239,47 +241,47 @@ the structure morphism of `Y` along it is a morphism from an affine space to the
 the structure morphism of `Y` is affine, and its base change along the identity of the affine
 base is `Y`. -/
 theorem isAffineSpace_of_isPullback_specExtensionToBase
-    {Y P : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hY : IsAlgebraicSpace B (Spec (.of k)) hk Y) {a : P ⟶ Y}
+    {Y P : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hY : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk Y) {a : P ⟶ Y}
     {b : P ⟶ yoneda.obj (specExtension k k' B hk hk')}
     {t : Y ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk)))}
     (sq : IsPullback a b t (yoneda.map (specExtensionToBase k k' B hk hk')))
-    (hP : IsAffineSpace B (Spec (.of k)) hk P) :
-    IsAffineSpace B (Spec (.of k)) hk Y := by
-  have hZ : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
-  let K := representedAlgebraicSpace B (Spec (.of k)) hk (specExtension k k' B hk hk')
-  let T := representedAlgebraicSpace B (Spec (.of k)) hk (Over.mk (𝟙 (B.obj hk)))
+    (hP : IsAffineSpace B (AlgebraicGeometry.Spec (.of k)) hk P) :
+    IsAffineSpace B (AlgebraicGeometry.Spec (.of k)) hk Y := by
+  have hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
+  let K := representedAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk (specExtension k k' B hk hk')
+  let T := representedAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk (Over.mk (𝟙 (B.obj hk)))
   let p : K ⟶ T := ObjectProperty.homMk (yoneda.map (specExtensionToBase k k' B hk hk'))
-  let t' : (⟨Y, hY⟩ : AlgebraicSpaces B (Spec (.of k)) hk) ⟶ T := ObjectProperty.homMk t
-  have hKaff : IsAffine ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj
+  let t' : (⟨Y, hY⟩ : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk) ⟶ T := ObjectProperty.homMk t
+  have hKaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj
       (specExtension k k' B hk hk')) :=
-    inferInstanceAs (IsAffine (Spec (.of k')))
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of k')))
   -- The base change of `t'` along `p` is a morphism from an affine space to `Spec k'`.
-  have hbc : IsAffineHom B (Spec (.of k)) hk (pullback.snd t' p).hom := by
-    have sq' := AlgebraicSpaces.isPullback_hom B (Spec (.of k)) hk
+  have hbc : IsAffineHom B (AlgebraicGeometry.Spec (.of k)) hk (pullback.snd t' p).hom := by
+    have sq' := AlgebraicSpaces.isPullback_hom B (AlgebraicGeometry.Spec (.of k)) hk
       (IsPullback.of_hasPullback t' p)
     rw [← sq'.isoIsPullback_hom_snd _ _ sq]
     refine isAffineHom_iso_comp _ ?_
     obtain ⟨V, hV, ⟨eV⟩⟩ := hP
     rw [← eV.hom_inv_id_assoc b]
     exact isAffineHom_iso_comp _
-      (isAffineHom_of_affine_source_of_isAbsolutelySeparated B (Spec (.of k)) hk hZ ⟨V, hV⟩
-        (eV.inv ≫ b) (isAbsolutelySeparated_of_isAffineSpace B (Spec (.of k)) hk hZ
-          (isAffineSpace_yoneda B (Spec (.of k)) hk _ hKaff)))
+      (isAffineHom_of_affine_source_of_isAbsolutelySeparated B (AlgebraicGeometry.Spec (.of k)) hk hZ ⟨V, hV⟩
+        (eV.inv ≫ b) (isAbsolutelySeparated_of_isAffineSpace B (AlgebraicGeometry.Spec (.of k)) hk hZ
+          (isAffineSpace_yoneda B (AlgebraicGeometry.Spec (.of k)) hk _ hKaff)))
   -- Stacks 041Z along the one-member fpqc covering `p`.
-  have ht : IsAffineHom B (Spec (.of k)) hk t := by
-    refine (isLocalAtTarget_isAffineHom_fpqc.{u, 0} B (Spec (.of k)) hk).of_forall_pullbackSnd
+  have ht : IsAffineHom B (AlgebraicGeometry.Spec (.of k)) hk t := by
+    refine (isLocalAtTarget_isAffineHom_fpqc.{u, 0} B (AlgebraicGeometry.Spec (.of k)) hk).of_forall_pullbackSnd
       (f := t') (R := Presieve.ofArrows (fun _ : PUnit.{1} => K) fun _ => p)
       ⟨PUnit.{1}, fun _ => K, fun _ => p, rfl, T.property, fun _ => K.property,
         isFpqcCovering_yoneda_map_specExtensionToBase k k' B hk hk'⟩ ?_
     rintro _ _ _ ⟨⟩
     exact hbc
   -- The base change of `t` along the identity of the affine base is `Y`.
-  let Z : BigAffineFppf B (Spec (.of k)) hk :=
-    ⟨Over.mk (𝟙 (B.obj hk)), inferInstanceAs (IsAffine (Spec (.of k)))⟩
+  let Z : BigAffineFppf B (AlgebraicGeometry.Spec (.of k)) hk :=
+    ⟨Over.mk (𝟙 (B.obj hk)), inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of k)))⟩
   obtain ⟨W, a', q, hpb⟩ := ht Z (𝟙 _)
   have _ : IsIso a' := hpb.isIso_fst_of_isIso
-  exact ⟨(BigAffineFppf.inclusion B (Spec (.of k)) hk).obj W, W.property, ⟨(asIso a').symm⟩⟩
+  exact ⟨(BigAffineFppf.inclusion B (AlgebraicGeometry.Spec (.of k)) hk).obj W, W.property, ⟨(asIso a').symm⟩⟩
 
 /-! ### Stacks 0B83 -/
 
@@ -301,17 +303,17 @@ The spectrum of `k'` lies in the chosen big fppf site as soon as the spectrum of
 proposition, so the statement is unchanged if another proof of it is substituted. -/
 @[stacks 0B83]
 theorem isRepresentable_of_isPurelyInseparable_of_isRepresentable [IsPurelyInseparable k k']
-    (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
     (hXk' : (extensionBaseChange k k' B hk
       (contains_spec_of_isAlgebraic B k k' hk) X).IsRepresentable) :
     X.IsRepresentable := by
-  have hk' : B.Contains (Spec (.of k')) := contains_spec_of_isAlgebraic B k k' hk
-  exact isRepresentable_of_isIntegralHom_of_bijective_of_isAffineSpace B (Spec (.of k)) hk
+  have hk' : B.Contains (AlgebraicGeometry.Spec (.of k')) := contains_spec_of_isAlgebraic B k k' hk
+  exact isRepresentable_of_isIntegralHom_of_bijective_of_isAffineSpace B (AlgebraicGeometry.Spec (.of k)) hk
     (isAlgebraicSpace_extensionBaseChange k k' B hk hk' X hX) hX
     (extensionBaseChangeProj k k' B hk hk' X)
     (isIntegralHom_extensionBaseChangeProj k k' B hk hk' X)
-    ⟨injective_pointsMap_of_universallyInjective B (Spec (.of k)) hk hX
+    ⟨injective_pointsMap_of_universallyInjective B (AlgebraicGeometry.Spec (.of k)) hk hX
       (universallyInjective_extensionBaseChangeProj k k' B hk hk' hX),
       isSurjective_extensionBaseChangeProj k k' B hk hk' X⟩
     hXk' fun W hW hQ => isAffineSpace_of_isPullback_specExtensionToBase k k' B hk hk' hW.1
@@ -323,3 +325,4 @@ end FieldExtension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

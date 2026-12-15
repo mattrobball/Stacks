@@ -39,15 +39,17 @@ morphism of schemes.
   `Stacks.AlgebraicGeometry.exists_etale_slice_of_unramified_pair` consumes.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Unramifiedness of a morphism of representable algebraic spaces is unramifiedness of the
 morphism of schemes.** The chart condition of Stacks 03ZH, tested at the identity charts. -/
@@ -56,16 +58,17 @@ theorem unramified_of_isUnramified_yonedaMap {U V : BigFppfOver B S hS} (g : U �
     Unramified ((BigFppfOver.toScheme B S hS).map g) :=
   hg U V (yoneda.map (𝟙 U)) (yoneda.map (𝟙 V)) g
     ((presheaf_yoneda_map_etale_iff B S hS (𝟙 U)).2
-      (by simpa using inferInstanceAs (Etale (𝟙 ((BigFppfOver.toScheme B S hS).obj U)))))
+      (by simpa using inferInstanceAs (AlgebraicGeometry.Etale (𝟙 ((BigFppfOver.toScheme B S hS).obj U)))))
     ((presheaf_yoneda_map_etale_iff B S hS (𝟙 V)).2
-      (by simpa using inferInstanceAs (Etale (𝟙 ((BigFppfOver.toScheme B S hS).obj V)))))
+      (by simpa using inferInstanceAs (AlgebraicGeometry.Etale (𝟙 ((BigFppfOver.toScheme B S hS).obj V)))))
     (by simp)
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Unramifiedness of morphisms of algebraic spaces is local at the target for the fppf
 precoverage. -/
@@ -97,8 +100,8 @@ theorem unramified_of_hasRelativeProperty_schemeFibredCategoryMap {U V : BigFppf
     (isRepresentableByAlgebraicSpaces_schemeFibredCategoryMap B S hS g)
     (yoneda.obj U) (yoneda.obj V) (isAlgebraicSpace_yoneda B S hS U)
     (isAlgebraicSpace_yoneda B S hS V)
-    (PresheafOfCategories.sliceElementsEquivalenceOver U)
-    (PresheafOfCategories.sliceElementsEquivalenceOver V)).1 h
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V)).1 h
   change Space.IsUnramified B S hS _ at h'
   rw [representingMap_schemeFibredCategoryMap] at h'
   exact Space.unramified_of_isUnramified_yonedaMap B S hS g h'
@@ -106,7 +109,7 @@ theorem unramified_of_hasRelativeProperty_schemeFibredCategoryMap {U V : BigFppf
 /-- **2-cells into a represented category are unique**: its structure functor, the forgetful
 functor of a slice, is faithful and the components of a 2-cell are vertical. -/
 theorem twoCell_ext_schemeFibredCategory
-    {𝒜 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} {V : BigFppfOver B S hS}
+    {𝒜 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} {V : BigFppfOver B S hS}
     {f g : 𝒜 ⟶ schemeFibredCategory B S hS V} (α β : f ⟶ g) : α = β := by
   have : (schemeFibredCategory B S hS V).val.p.Faithful := inferInstanceAs (Over.forget V).Faithful
   refine Bicategory.InducedBicategory.hom₂_ext (BasedNatTrans.ext _ _ ?_)
@@ -126,9 +129,9 @@ theorem exists_schemeStackProd_equivalence (W : BigFppfOver B S hS)
     (hk : structureMorphism.{u, w} B S hS (schemeStack.{u, w} B S hS W) = k) :
     ∃ e : schemeStack.{u, w} B S hS (W ⨯ W) ⟶ twoFibreProductAlgebraicStack B S hS k k,
       e.hom.hom.toFunctor.IsEquivalence ∧
-      e.hom ≫ (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      e.hom ≫ (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           k.hom k.hom).fst = schemeFibredCategoryMap B S hS prod.fst ∧
-      e.hom ≫ (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      e.hom ≫ (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           k.hom k.hom).snd = schemeFibredCategoryMap B S hS prod.snd := by
   subst hk
   exact ⟨schemeStackProdHom.{u, w} B S hS W W,
@@ -142,17 +145,17 @@ theorem unramified_prodLift_of_isDMOver (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (h𝒳 : IsDMOver.{u, w} B S hS 𝒳) {W E : BigFppfOver B S hS}
     (b : schemeFibredCategory B S hS W ⟶ 𝒳.val)
     (c : schemeFibredCategory B S hS E ⟶
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b b).pt)
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b b).pt)
     (hc : IsRelativelyEtale B S hS c) (s t : E ⟶ W)
     (es : schemeFibredCategoryMap B S hS s ≅
-      c ≫ (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b b).fst)
+      c ≫ (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b b).fst)
     (et : schemeFibredCategoryMap B S hS t ≅
-      c ≫ (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b b).snd) :
+      c ≫ (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b b).snd) :
     Unramified ((BigFppfOver.toScheme B S hS).map (prod.lift s t)) := by
   have : (Space.unramifiedMorphismProperty B S hS).IsStableUnderBaseChange :=
     Space.isUnramified_isStableUnderBaseChange B S hS
   have := isLocalAtTarget_unramified_fppf B S hS
-  let Q₀ := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b b
+  let Q₀ := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b b
   let b' : schemeStack.{u, w} B S hS W ⟶ 𝒳 := Bicategory.InducedBicategory.mkHom b
   let h := structureMorphism.{u, w} B S hS 𝒳
   let cmp := comparison B S hS b' b' h
@@ -167,23 +170,23 @@ theorem unramified_prodLift_of_isDMOver (𝒳 : AlgebraicStacks.{u, w} B S hS)
       hcmprep hcU hcmpU
   obtain ⟨e, he, hefst, hesnd⟩ := exists_schemeStackProd_equivalence.{u, w} B S hS W (b' ≫ h)
     (comp_structureMorphism B S hS b').symm
-  let Tsq := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  let Tsq := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
     (b' ≫ h).hom (b' ≫ h).hom
-  have hTsq : Bicategory.IsTwoFibreProduct Tsq :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
+  have hTsq : CategoryTheory.Bicategory.IsTwoFibreProduct Tsq :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
   have hfst : Q₀.fst = cmp.hom ≫ Tsq.fst := rfl
   have hsnd : Q₀.snd = cmp.hom ≫ Tsq.snd := rfl
   let isoQ : Q₀.fst ≫ (b' ≫ h).hom ≅ Q₀.snd ≫ (b' ≫ h).hom :=
     (Bicategory.associator Q₀.fst b h.hom).symm ≪≫ Bicategory.whiskerRightIso Q₀.iso h.hom ≪≫
       Bicategory.associator Q₀.snd b h.hom
-  let Sq : Bicategory.TwoCommSq (b' ≫ h).hom (b' ≫ h).hom :=
+  let Sq : CategoryTheory.Bicategory.TwoCommSq (b' ≫ h).hom (b' ≫ h).hom :=
     { pt := schemeFibredCategory B S hS E
       fst := schemeFibredCategoryMap B S hS s
       snd := schemeFibredCategoryMap B S hS t
       iso := Bicategory.whiskerRightIso es _ ≪≫ Bicategory.associator c Q₀.fst _ ≪≫
         Bicategory.whiskerLeftIso c isoQ ≪≫ (Bicategory.associator c Q₀.snd _).symm ≪≫
         Bicategory.whiskerRightIso et.symm _ }
-  let L₁ : Bicategory.TwoCommSq.PreHom Sq Tsq :=
+  let L₁ : CategoryTheory.Bicategory.TwoCommSq.PreHom Sq Tsq :=
     { hom := ψ
       isoFst := es ≪≫ Bicategory.whiskerLeftIso c (eqToIso hfst) ≪≫
         (Bicategory.associator c cmp.hom Tsq.fst).symm
@@ -196,12 +199,12 @@ theorem unramified_prodLift_of_isDMOver (𝒳 : AlgebraicStacks.{u, w} B S hS)
   have h₂ : schemeFibredCategoryMap B S hS t =
       schemeFibredCategoryMap B S hS (prod.lift s t) ≫ e.hom ≫ Tsq.snd := by
     rw [hesnd, ← schemeFibredCategoryMap_comp, prod.lift_snd]
-  let L₂ : Bicategory.TwoCommSq.PreHom Sq Tsq :=
+  let L₂ : CategoryTheory.Bicategory.TwoCommSq.PreHom Sq Tsq :=
     { hom := schemeFibredCategoryMap B S hS (prod.lift s t) ≫ e.hom
       isoFst := eqToIso h₁ ≪≫ (Bicategory.associator _ _ _).symm
       isoSnd := eqToIso h₂ ≪≫ (Bicategory.associator _ _ _).symm
       compat := twoCell_ext_schemeFibredCategory B S hS _ _ }
-  obtain ⟨θ, -, -⟩ := Bicategory.twoFibreProductPreHom_rel hTsq L₁ L₂
+  obtain ⟨θ, -, -⟩ := CategoryTheory.Bicategory.twoFibreProductPreHom_rel hTsq L₁ L₂
   have : Functor.IsEquivalence
       (BasedFunctor.id (schemeFibredCategory B S hS E).val).toFunctor :=
     inferInstanceAs (Functor.IsEquivalence (𝟭 (schemeFibredCategory B S hS E).val.obj))
@@ -221,20 +224,20 @@ theorem unramifiedAt_pullbackLift_of_isDMOver (𝒳 : AlgebraicStacks.{u, w} B S
     (h𝒳 : IsDMOver.{u, w} B S hS 𝒳) {W E : BigFppfOver B S hS}
     (b : schemeFibredCategory B S hS W ⟶ 𝒳.val)
     (c : schemeFibredCategory B S hS E ⟶
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b b).pt)
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b b).pt)
     (hc : IsRelativelyEtale B S hS c) (s t : E ⟶ W)
     (es : schemeFibredCategoryMap B S hS s ≅
-      c ≫ (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b b).fst)
+      c ≫ (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b b).fst)
     (et : schemeFibredCategoryMap B S hS t ≅
-      c ≫ (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b b).snd)
+      c ≫ (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b b).snd)
     (x : (BigFppfOver.toScheme B S hS).obj E) :
     UnramifiedAt (pullback.lift ((BigFppfOver.toScheme B S hS).map s)
         ((BigFppfOver.toScheme B S hS).map t) (terminal.hom_ext _ _) :
       (BigFppfOver.toScheme B S hS).obj E ⟶
-        pullback (terminal.from ((BigFppfOver.toScheme B S hS).obj W))
+        Limits.pullback (terminal.from ((BigFppfOver.toScheme B S hS).obj W))
           (terminal.from ((BigFppfOver.toScheme B S hS).obj W))) x := by
   let F := BigFppfOver.toScheme B S hS
-  have hunr : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [FormallyUnramified f],
+  have hunr : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.FormallyUnramified f],
       Unramified f := fun f _ _ =>
     (unramified_iff_locallyOfFiniteType_and_formallyUnramified f).2 ⟨inferInstance, inferInstance⟩
   have := Space.preservesLimitsOfShape_walkingCospan_toScheme B S hS
@@ -243,14 +246,14 @@ theorem unramifiedAt_pullbackLift_of_isDMOver (𝒳 : AlgebraicStacks.{u, w} B S
   have hPB' := hPB.map F
   let ρ := F.map (terminal.from W)
   let i := terminal.from (F.obj (⊤_ BigFppfOver B S hS))
-  let j : pullback ρ ρ ⟶ pullback (ρ ≫ i) (ρ ≫ i) :=
+  let j : Limits.pullback ρ ρ ⟶ Limits.pullback (ρ ≫ i) (ρ ≫ i) :=
     pullback.map ρ ρ (ρ ≫ i) (ρ ≫ i) (𝟙 _) (𝟙 _) i (by simp) (by simp)
   have hj : _root_.AlgebraicGeometry.IsImmersion j :=
     MorphismProperty.of_isPullback (pullback_map_diagonal_isPullback ρ ρ i)
       (inferInstanceAs (_root_.AlgebraicGeometry.IsImmersion (pullback.diagonal i)))
   have hρi : ρ ≫ i = terminal.from (F.obj W) := terminal.hom_ext _ _
   have hfac : (pullback.lift (F.map s) (F.map t) (terminal.hom_ext _ _) :
-        F.obj E ⟶ pullback (terminal.from (F.obj W)) (terminal.from (F.obj W))) =
+        F.obj E ⟶ Limits.pullback (terminal.from (F.obj W)) (terminal.from (F.obj W))) =
       F.map (prod.lift s t) ≫ hPB'.isoPullback.hom ≫ j ≫ (pullback.congrHom hρi hρi).hom := by
     apply pullback.hom_ext
     · simp only [pullback.congrHom_hom, Category.assoc, Category.comp_id,
@@ -270,3 +273,4 @@ theorem unramifiedAt_pullbackLift_of_isDMOver (𝒳 : AlgebraicStacks.{u, w} B S
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

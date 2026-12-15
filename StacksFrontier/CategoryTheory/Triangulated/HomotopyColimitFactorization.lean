@@ -39,27 +39,29 @@ the system.
 * [Stacks Project, Tag 090Z](https://stacks.math.columbia.edu/tag/090Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
-open Limits Preadditive
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Preadditive
 
-variable {D : Type u} [Category.{v} D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] [HasCoproducts.{w} D]
+variable {D : Type u} [CategoryTheory.Category.{v} D] [CategoryTheory.Preadditive D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D] [HasCoproducts.{w} D]
 
 /-- The first map of the triangle defining a derived colimit of `F`, namely `1 - fₙ` on the
 `n`-th summand of `∐ F.obj`. -/
 private noncomputable def oneSubTransition (F : ℕ ⥤ D) : ∐ F.obj ⟶ ∐ F.obj :=
   Sigma.desc fun n ↦
-    Sigma.ι F.obj n - F.map (homOfLE (Nat.le_succ n)) ≫ Sigma.ι F.obj (n + 1)
+    Sigma.ι F.obj n - F.map (CategoryTheory.homOfLE (Nat.le_succ n)) ≫ Sigma.ι F.obj (n + 1)
 
-omit [HasZeroObject D] [HasShift D ℤ] [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] in
+omit [HasZeroObject D] [CategoryTheory.HasShift D ℤ] [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D] in
 private lemma ι_comp_oneSubTransition (F : ℕ ⥤ D) (n : ℕ) :
     Sigma.ι F.obj n ≫ oneSubTransition F =
-      Sigma.ι F.obj n - F.map (homOfLE (Nat.le_succ n)) ≫ Sigma.ι F.obj (n + 1) :=
+      Sigma.ι F.obj n - F.map (CategoryTheory.homOfLE (Nat.le_succ n)) ≫ Sigma.ι F.obj (n + 1) :=
   Sigma.ι_comp_desc _ _
 
 /-- **A map from a compact object into a derived colimit factors through a term of the system**:
@@ -76,23 +78,23 @@ theorem exists_fac_obj_of_isHomotopyColimit {F : ℕ ⥤ D} {K : D} (hK : IsHomo
     ∃ (n : ℕ) (ρ : A ⟶ F.obj n) (σ : F.obj n ⟶ K), ζ = ρ ≫ σ := by
   have : IsCompactObject.{w} (A⟦(-1 : ℤ)⟧) := isCompactObject_shift inferInstance (-1)
   obtain ⟨p, q, hT⟩ := hK
-  have hT : Triangle.mk (oneSubTransition F) p q ∈ distTriang D := hT
-  have h₁₂ : oneSubTransition F ≫ p = 0 := comp_distTriang_mor_zero₁₂ _ hT
-  have h₃₁ : q ≫ (oneSubTransition F)⟦(1 : ℤ)⟧' = 0 := comp_distTriang_mor_zero₃₁ _ hT
+  have hT : CategoryTheory.Pretriangulated.Triangle.mk (oneSubTransition F) p q ∈ distTriang D := hT
+  have h₁₂ : oneSubTransition F ≫ p = 0 := CategoryTheory.Pretriangulated.comp_distTriang_mor_zero₁₂ _ hT
+  have h₃₁ : q ≫ (oneSubTransition F)⟦(1 : ℤ)⟧' = 0 := CategoryTheory.Pretriangulated.comp_distTriang_mor_zero₃₁ _ hT
   have hp : ∀ n : ℕ, Sigma.ι F.obj n ≫ p
-      = F.map (homOfLE (Nat.le_succ n)) ≫ Sigma.ι F.obj (n + 1) ≫ p := by
+      = F.map (CategoryTheory.homOfLE (Nat.le_succ n)) ≫ Sigma.ι F.obj (n + 1) ≫ p := by
     intro n
     have h : (Sigma.ι F.obj n ≫ oneSubTransition F) ≫ p = 0 := by
-      rw [Category.assoc, h₁₂, comp_zero]
-    rwa [ι_comp_oneSubTransition, sub_comp, sub_eq_zero, Category.assoc] at h
+      rw [CategoryTheory.Category.assoc, h₁₂, comp_zero]
+    rwa [ι_comp_oneSubTransition, sub_comp, sub_eq_zero, CategoryTheory.Category.assoc] at h
   have hζq : ζ ≫ q = 0 := by
     refine eq_zero_of_comp_shift_map_eq_zero (b := oneSubTransition F) (fun g hg ↦
-      eq_zero_of_comp_eq_zero_of_isColimitCofan F.obj (fun n ↦ F.map (homOfLE (Nat.le_succ n)))
+      eq_zero_of_comp_eq_zero_of_isColimitCofan F.obj (fun n ↦ F.map (CategoryTheory.homOfLE (Nat.le_succ n)))
         (Sigma.ι F.obj) (coproductIsCoproduct F.obj) (ι_comp_oneSubTransition F) _ g hg) _ ?_
-    rw [Category.assoc, h₃₁, comp_zero]
-  obtain ⟨ψ, hψ⟩ := Triangle.coyoneda_exact₃ _ hT ζ hζq
+    rw [CategoryTheory.Category.assoc, h₃₁, comp_zero]
+  obtain ⟨ψ, hψ⟩ := CategoryTheory.Pretriangulated.Triangle.coyoneda_exact₃ _ hT ζ hζq
   obtain ⟨N, ρ, hρ⟩ := exists_factor_comp_of_isColimitCofan F.obj
-    (fun n ↦ F.map (homOfLE (Nat.le_succ n))) (Sigma.ι F.obj) (coproductIsCoproduct F.obj) p hp
+    (fun n ↦ F.map (CategoryTheory.homOfLE (Nat.le_succ n))) (Sigma.ι F.obj) (coproductIsCoproduct F.obj) p hp
     A ψ
   refine ⟨N, ρ, Sigma.ι F.obj N ≫ p, ?_⟩
   rw [hψ]
@@ -101,3 +103,4 @@ theorem exists_fac_obj_of_isHomotopyColimit {F : ℕ ⥤ D} {K : D} (hK : IsHomo
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

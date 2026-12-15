@@ -196,7 +196,7 @@ public theorem exists_finite_graded_algebraization (S : AlgebraizationSituation.
         ((P ⧸ S.I ^ n • (⊤ : Submodule S.A P)) ⧸ LinearMap.range (g n)) S.a) := by
   have hI : S.I ≤ (HomogeneousIdeal.irrelevant 𝒜).toIdeal := hirr ▸ S.I_le_a
   obtain ⟨P, hPg, hPm, 𝒬, hdec, f, hfin, hgr, hfgr, hfsurj, hfker, hfcomp⟩ :=
-    hIhom.exists_finite_graded_forall_ker_eq_pow_smul_top hI 𝒩 h𝒩 t ht htsurj htker
+    (Stacks.Ideal.IsHomogeneous.exists_finite_graded_forall_ker_eq_pow_smul_top hIhom hI 𝒩 h𝒩 t ht htsurj htker)
   obtain ⟨e, he⟩ := exists_quotPowEquiv S.I f hfsurj hfker
   have hg : ∀ (n : ℕ) (x : M n),
       e n (((e n).symm.toLinearMap.comp (c n)) x) = c n x := fun n x => by simp

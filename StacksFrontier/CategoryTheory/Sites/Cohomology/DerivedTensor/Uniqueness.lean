@@ -131,7 +131,7 @@ development, which neither tag asserts.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe v u d
 
@@ -152,16 +152,16 @@ mention the unit.
 
 The hypothesis on `γ` is its value at a pair of objects rather than an equality of isomorphisms,
 which is what a caller can supply cheaply when `e₁` and `e₂` are themselves composites. -/
-lemma reseat_associator_comparison (e₁ : curriedTensor C ≅ T₁) (e₂ : curriedTensor C ≅ T₂)
+lemma _root_.Stacks.CategoryTheory.MonoidalCategory.reseat_associator_comparison (e₁ : curriedTensor C ≅ T₁) (e₂ : curriedTensor C ≅ T₂)
     (ε₁ : 𝟙_ C ≅ U₁) (ε₂ : 𝟙_ C ≅ U₂) {γ : T₁ ≅ T₂}
-    (hγ : ∀ A B : C, (γ.hom.app A).app B = (reseatIso e₁ A B).inv ≫ (reseatIso e₂ A B).hom)
+    (hγ : ∀ A B : C, (γ.hom.app A).app B = (Stacks.CategoryTheory.MonoidalCategory.reseatIso e₁ A B).inv ≫ (Stacks.CategoryTheory.MonoidalCategory.reseatIso e₂ A B).hom)
     (X Y Z : C) :
     (γ.hom.app ((T₁.obj X).obj Y)).app Z ≫ (T₂.map ((γ.hom.app X).app Y)).app Z ≫
-        (@associator C _ (reseat e₂ ε₂).toMonoidalCategoryStruct X Y Z).hom =
-      (@associator C _ (reseat e₁ ε₁).toMonoidalCategoryStruct X Y Z).hom ≫
+        (@associator C _ (Stacks.CategoryTheory.MonoidalCategory.reseat e₂ ε₂).toMonoidalCategoryStruct X Y Z).hom =
+      (@associator C _ (Stacks.CategoryTheory.MonoidalCategory.reseat e₁ ε₁).toMonoidalCategoryStruct X Y Z).hom ≫
         (γ.hom.app X).app ((T₁.obj Y).obj Z) ≫ (T₂.obj X).map ((γ.hom.app Y).app Z) := by
-  rw [reseat_associator, reseat_associator, hγ, hγ, hγ, hγ, reseat_whiskerRight e₂,
-    reseat_whiskerLeft e₂]
+  rw [Stacks.CategoryTheory.MonoidalCategory.reseat_associator, Stacks.CategoryTheory.MonoidalCategory.reseat_associator, hγ, hγ, hγ, hγ, Stacks.CategoryTheory.MonoidalCategory.reseat_whiskerRight e₂,
+    Stacks.CategoryTheory.MonoidalCategory.reseat_whiskerLeft e₂]
   simp only [Category.assoc, Iso.hom_inv_id_assoc, tensorHom_id,
     id_tensorHom, comp_whiskerRight, whiskerLeft_comp, whiskerLeft_hom_inv_assoc]
   simp only [← Category.assoc]
@@ -235,20 +235,20 @@ theorem tensorIso_hom_app_app (T T' : DerivedTensorProduct R)
     (hK : Stacks.SheafOfModules.KFlat R K) (hL : Stacks.SheafOfModules.KFlat R L) :
     ((tensorIso R T T').hom.app (DerivedCategory.Q.obj K)).app (DerivedCategory.Q.obj L) =
       (T.comparison K L hK hL).hom ≫ (T'.comparison K L hK hL).inv := by
-  have hL' : CochainComplex.KFlatBifunctor.KFlat (curriedTensor (Mod R)) L := hL
+  have hL' : CochainComplex.KFlatBifunctor.KFlat (curriedTensor (SheafOfModules.DerivedMonoidal.Mod R)) L := hL
   have hiso : ((derivedBifunctorTensorIso R T).app (DerivedCategory.Q.obj K)).app
         (DerivedCategory.Q.obj L) =
-      CochainComplex.KFlatBifunctor.comparisonRight (curriedTensor (Mod R)) K L hL' ≪≫
+      CochainComplex.KFlatBifunctor.comparisonRight (curriedTensor (SheafOfModules.DerivedMonoidal.Mod R)) K L hL' ≪≫
         (T.comparison K L hK hL).symm :=
     Iso.ext (derivedBifunctorTensorIso_hom_app_app R T K L hK hL)
   have hinv : ((derivedBifunctorTensorIso R T).inv.app (DerivedCategory.Q.obj K)).app
         (DerivedCategory.Q.obj L) =
       (T.comparison K L hK hL).hom ≫
-        (CochainComplex.KFlatBifunctor.comparisonRight (curriedTensor (Mod R)) K L hL').inv :=
+        (CochainComplex.KFlatBifunctor.comparisonRight (curriedTensor (SheafOfModules.DerivedMonoidal.Mod R)) K L hL').inv :=
     congrArg (fun i : _ ≅ _ => i.inv) hiso
   have hom' : ((derivedBifunctorTensorIso R T').hom.app (DerivedCategory.Q.obj K)).app
         (DerivedCategory.Q.obj L) =
-      (CochainComplex.KFlatBifunctor.comparisonRight (curriedTensor (Mod R)) K L hL').hom ≫
+      (CochainComplex.KFlatBifunctor.comparisonRight (curriedTensor (SheafOfModules.DerivedMonoidal.Mod R)) K L hL').hom ≫
         (T'.comparison K L hK hL).inv :=
     derivedBifunctorTensorIso_hom_app_app R T' K L hK hL
   change ((derivedBifunctorTensorIso R T).inv.app (DerivedCategory.Q.obj K)).app
@@ -367,14 +367,14 @@ theorem tensorIso_hom_app_app_comp_associator (T T' : DerivedTensorProduct R)
         (T'.tensor.obj K).map (((tensorIso R T T').hom.app L).app M) := by
   have hcomp : ∀ A B : DerivedModules R,
       ((tensorIso R T T').hom.app A).app B =
-        (@reseatIso (DerivedModules R) _ (derivedMonoidal R) T.tensor
+        (@CategoryTheory.MonoidalCategory.reseatIso (DerivedModules R) _ (derivedMonoidal R) T.tensor
             (derivedTensorMonoidalIso R T) A B).inv ≫
-          (@reseatIso (DerivedModules R) _ (derivedMonoidal R) T'.tensor
+          (@CategoryTheory.MonoidalCategory.reseatIso (DerivedModules R) _ (derivedMonoidal R) T'.tensor
             (derivedTensorMonoidalIso R T') A B).hom := by
     intro A B
     rw [← derivedTensorMonoidalIso_symm_trans]
     rfl
-  exact @reseat_associator_comparison (DerivedModules R) _ (derivedMonoidal R) T.tensor T'.tensor
+  exact @CategoryTheory.MonoidalCategory.reseat_associator_comparison (DerivedModules R) _ (derivedMonoidal R) T.tensor T'.tensor
     _ _ (derivedTensorMonoidalIso R T) (derivedTensorMonoidalIso R T') (canonicalUnitIso R)
     (canonicalUnitIso R) (tensorIso R T T') hcomp K L M
 
@@ -450,32 +450,32 @@ namespace AlgebraicGeometry.RingedSite
 
 open Stacks.DerivedTensor.RingedSite.DerivedTensorProduct
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (Modules.{u, u, u} X) ℤ),
+  [∀ (K L : CochainComplex (Stacks.AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
-  [HasDerivedCategory.{d} (Modules.{u, u, u} X)]
+  [HasDerivedCategory.{d} (Stacks.AlgebraicGeometry.RingedSite.Modules.{u, u, u} X)]
 
 /-- **The bridge between the library's two canonical derived tensor products is the canonical
 comparison of two derived tensor products over one structure sheaf**, at the site-indexed
 canonical one read through `derivedTensorProductDatumOfSite` and the sheaf-indexed canonical
 one.  So every compatibility proved above holds of it. -/
-theorem derivedTensorFunctorIso_eq_tensorIso :
-    derivedTensorFunctorIso.{u, d} X =
-      tensorIso X.O
-        (derivedTensorProductDatumOfSite X
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedTensorFunctorIso_eq_tensorIso :
+    Stacks.AlgebraicGeometry.RingedSite.derivedTensorFunctorIso.{u, d} X =
+      Stacks.DerivedTensor.RingedSite.DerivedTensorProduct.tensorIso X.O
+        (Stacks.AlgebraicGeometry.RingedSite.derivedTensorProductDatumOfSite X
           (Stacks.SheafOfModules.canonicalDerivedTensorProduct.{u, u, d} X))
         (Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct X.O) :=
   rfl
 
 /-- **On a pair of K-flat complexes the bridge is the two K-flat comparisons.** -/
-theorem derivedTensorObjIso_hom (K L : CochainComplex (Modules.{u, u, u} X) ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedTensorObjIso_hom (K L : CochainComplex (Stacks.AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ)
     (hK : Stacks.SheafOfModules.IsKFlat X.O K) (hL : Stacks.SheafOfModules.IsKFlat X.O L) :
-    (derivedTensorObjIso.{u, d} X (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)).hom =
+    (Stacks.AlgebraicGeometry.RingedSite.derivedTensorObjIso.{u, d} X (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)).hom =
       ((Stacks.SheafOfModules.canonicalDerivedTensorProduct.{u, u, d} X).comparison
           K L hK hL).hom ≫
         ((Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct X.O).comparison
@@ -484,9 +484,9 @@ theorem derivedTensorObjIso_hom (K L : CochainComplex (Modules.{u, u, u} X) ℤ)
 
 /-- **The bridge carries the K-flat comparison of one canonical derived tensor product to that
 of the other.** -/
-theorem derivedTensorObjIso_hom_comp_comparison (K L : CochainComplex (Modules.{u, u, u} X) ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedTensorObjIso_hom_comp_comparison (K L : CochainComplex (Stacks.AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ)
     (hK : Stacks.SheafOfModules.IsKFlat X.O K) (hL : Stacks.SheafOfModules.IsKFlat X.O L) :
-    (derivedTensorObjIso.{u, d} X (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)).hom ≫
+    (Stacks.AlgebraicGeometry.RingedSite.derivedTensorObjIso.{u, d} X (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)).hom ≫
         ((Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct X.O).comparison
           K L hK hL).hom =
       ((Stacks.SheafOfModules.canonicalDerivedTensorProduct.{u, u, d} X).comparison
@@ -496,17 +496,17 @@ theorem derivedTensorObjIso_hom_comp_comparison (K L : CochainComplex (Modules.{
 /-- **The bridge is compatible with the canonical maps to the ordinary total tensor complex**,
 at an arbitrary pair of complexes.  This is the compatibility that identifies the two bifunctors
 as the *derived* tensor product and not merely as isomorphic bifunctors. -/
-theorem derivedTensorObjIso_hom_comp_toTensor (K L : CochainComplex (Modules.{u, u, u} X) ℤ) :
-    (derivedTensorObjIso.{u, d} X (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)).hom ≫
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedTensorObjIso_hom_comp_toTensor (K L : CochainComplex (Stacks.AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ) :
+    (Stacks.AlgebraicGeometry.RingedSite.derivedTensorObjIso.{u, d} X (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)).hom ≫
         (Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct X.O).toTensor K L =
       (Stacks.SheafOfModules.canonicalDerivedTensorProduct.{u, u, d} X).toTensor K L :=
   tensorIso_hom_app_app_comp_toTensor X.O _ _ K L
 
 /-- **The bridge is compatible with the right one-sided K-flat comparisons.** -/
-theorem derivedTensorObjIso_hom_comp_comparisonRight
-    (K L : CochainComplex (Modules.{u, u, u} X) ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedTensorObjIso_hom_comp_comparisonRight
+    (K L : CochainComplex (Stacks.AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ)
     (hL : Stacks.SheafOfModules.IsKFlat X.O L) :
-    (derivedTensorObjIso.{u, d} X (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)).hom ≫
+    (Stacks.AlgebraicGeometry.RingedSite.derivedTensorObjIso.{u, d} X (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)).hom ≫
         ((Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct X.O).comparisonRight
           K L hL).hom =
       ((Stacks.SheafOfModules.canonicalDerivedTensorProduct.{u, u, d} X).comparisonRight
@@ -514,10 +514,10 @@ theorem derivedTensorObjIso_hom_comp_comparisonRight
   tensorIso_hom_app_app_comp_comparisonRight X.O _ _ K L hL
 
 /-- **The bridge is compatible with the left one-sided K-flat comparisons.** -/
-theorem derivedTensorObjIso_hom_comp_comparisonLeft
-    (K L : CochainComplex (Modules.{u, u, u} X) ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedTensorObjIso_hom_comp_comparisonLeft
+    (K L : CochainComplex (Stacks.AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ)
     (hK : Stacks.SheafOfModules.IsKFlat X.O K) :
-    (derivedTensorObjIso.{u, d} X (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)).hom ≫
+    (Stacks.AlgebraicGeometry.RingedSite.derivedTensorObjIso.{u, d} X (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)).hom ≫
         ((Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct X.O).comparisonLeft
           K L hK).hom =
       ((Stacks.SheafOfModules.canonicalDerivedTensorProduct.{u, u, d} X).comparisonLeft
@@ -528,18 +528,18 @@ theorem derivedTensorObjIso_hom_comp_comparisonLeft
 associator of `Stacks.SheafOfModules.DerivedTensorProduct` at the site-indexed canonical derived
 tensor product goes over to `Stacks.SheafOfModules.DerivedMonoidal.derivedTensorAssociator` at
 the sheaf-indexed one. -/
-theorem derivedTensorObjIso_hom_comp_associator (K L M : DerivedModules.{u, u, u, d} X) :
-    (derivedTensorObjIso.{u, d} X
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedTensorObjIso_hom_comp_associator (K L M : Stacks.AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} X) :
+    (Stacks.AlgebraicGeometry.RingedSite.derivedTensorObjIso.{u, d} X
         (((Stacks.SheafOfModules.derivedTensorProductFunctor.{u, u, d} X).obj K).obj L) M).hom ≫
         ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.O).map
-          (derivedTensorObjIso.{u, d} X K L).hom).app M ≫
+          (Stacks.AlgebraicGeometry.RingedSite.derivedTensorObjIso.{u, d} X K L).hom).app M ≫
         (Stacks.SheafOfModules.DerivedMonoidal.derivedTensorAssociator X.O
           (Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct X.O) K L M).hom =
       ((Stacks.SheafOfModules.canonicalDerivedTensorProduct.{u, u, d} X).associator K L M).hom ≫
-        (derivedTensorObjIso.{u, d} X K
+        (Stacks.AlgebraicGeometry.RingedSite.derivedTensorObjIso.{u, d} X K
           (((Stacks.SheafOfModules.derivedTensorProductFunctor.{u, u, d} X).obj L).obj M)).hom ≫
         ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.O).obj K).map
-          (derivedTensorObjIso.{u, d} X L M).hom :=
+          (Stacks.AlgebraicGeometry.RingedSite.derivedTensorObjIso.{u, d} X L M).hom :=
   tensorIso_hom_app_app_comp_associator X.O _ _ K L M
 
 end AlgebraicGeometry.RingedSite

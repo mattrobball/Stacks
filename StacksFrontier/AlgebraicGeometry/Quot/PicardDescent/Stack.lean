@@ -62,13 +62,15 @@ reads the base map of a morphism lying over a morphism of the site.
 * [Stacks Project, Tag 026F](https://stacks.math.columbia.edu/tag/026F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
 namespace CategoryTheory.Pseudofunctor.DescentData
+open scoped _root_.CategoryTheory.Pseudofunctor _root_.CategoryTheory.Pseudofunctor.DescentData
 
 variable {𝒮 : Type*} [Category* 𝒮] {𝒳 : Type*} [Category* 𝒳] {p : 𝒳 ⥤ 𝒮} [p.IsFibered]
   {U : 𝒮} {ι : Type*} {X : ι → 𝒮} {f : ∀ i, X i ⟶ U}
@@ -78,18 +80,19 @@ on the name of the second morphism. -/
 theorem homF_pullbackLift_congr (D : (Functor.IsFibered.pullbackPseudofunctor p).DescentData f)
     {T : 𝒮} (q : T ⟶ U) {i₁ i₂ : ι} (f₁ : T ⟶ X i₁) {g g' : T ⟶ X i₂} (e : g = g')
     (h₁ : f₁ ≫ f i₁ = q) (hg : g ≫ f i₂ = q) (hg' : g' ≫ f i₂ = q) :
-    Functor.Fiber.fiberInclusion.map (D.homF q f₁ g h₁ hg) ≫
-        Functor.pullbackLift (D.objF i₂) g =
-      Functor.Fiber.fiberInclusion.map (D.homF q f₁ g' h₁ hg') ≫
-        Functor.pullbackLift (D.objF i₂) g' := by
+    Functor.Fiber.fiberInclusion.map ((homF D q f₁ g h₁ hg)) ≫
+        Functor.pullbackLift ((objF D i₂)) g =
+      Functor.Fiber.fiberInclusion.map ((homF D q f₁ g' h₁ hg')) ≫
+        Functor.pullbackLift ((objF D i₂)) g' := by
   subst e
   rfl
 
 end CategoryTheory.Pseudofunctor.DescentData
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A square conjugated by equalities of its objects is cartesian when the square is. -/
 theorem isPullback_of_eq_eqToHom {C : Type*} [Category* C] {P X Y Z P' X' Y' Z' : C}
@@ -174,7 +177,7 @@ variable (s : PicardSituation B S hS)
 /-- `Picardstack_{X/B}` is a fibred category over the big fppf site of `S`. -/
 instance picardBasedCategory_isFibered :
     (picardBasedCategory (modulePushforwardCoherence B S hS) s).p.IsFibered :=
-  Functor.IsFiberedInGroupoids.isFibered
+  CategoryTheory.Functor.IsFiberedInGroupoids.isFibered
     (picardBasedCategory_isFiberedInGroupoids (modulePushforwardCoherence B S hS) s)
 
 variable {s}
@@ -333,10 +336,10 @@ private theorem isFpqcCovering_baseChangeMap_pullbackLift
     (hf : IsFpqcCovering B S hS fun i => yoneda.map (f i))
     (x : (picardBasedCategory (modulePushforwardCoherence B S hS) s).p.Fiber U) :
     IsFpqcCovering B S hS fun i =>
-      (baseChangeMap s.f (Functor.pullbackLift x (f i) : PicardHom _ _).base).hom :=
-  isFpqcCovering_baseChangeMap_of_base_left_eq f hf (fun i => Functor.pullbackLift x (f i))
-    (fun i => (Functor.pullbackFiber _ x (f i)).property) x.property
-    (fun i => picardHom_base_left_eq (f i) (Functor.pullbackLift x (f i)))
+      (baseChangeMap s.f (CategoryTheory.Functor.pullbackLift x (f i) : PicardHom _ _).base).hom :=
+  isFpqcCovering_baseChangeMap_of_base_left_eq f hf (fun i => CategoryTheory.Functor.pullbackLift x (f i))
+    (fun i => (CategoryTheory.Functor.pullbackFiber _ x (f i)).property) x.property
+    (fun i => picardHom_base_left_eq (f i) (CategoryTheory.Functor.pullbackLift x (f i)))
 
 /-- **Faithfulness of the functor to descent data.**  Two morphisms of the fibre of
 `Picardstack_{X/B}` over `U` with the same image in the descent data relative to a family
@@ -344,18 +347,18 @@ representing an fpqc covering are equal. -/
 theorem toDescentData_map_injective_picard
     (hf : IsFpqcCovering B S hS fun i => yoneda.map (f i))
     {x y : (picardBasedCategory (modulePushforwardCoherence B S hS) s).p.Fiber U} {φ ψ : x ⟶ y}
-    (h : ((Functor.IsFibered.pullbackPseudofunctor
+    (h : ((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor
         (picardBasedCategory (modulePushforwardCoherence B S hS) s).p).toDescentData f).map φ =
-      ((Functor.IsFibered.pullbackPseudofunctor
+      ((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor
         (picardBasedCategory (modulePushforwardCoherence B S hS) s).p).toDescentData f).map ψ) :
     φ = ψ := by
   refine Functor.Fiber.hom_ext ?_
-  exact PicardHom.eq_of_comp_eq_of_isFpqcCovering (fun i => Functor.pullbackLift x (f i))
+  exact PicardHom.eq_of_comp_eq_of_isFpqcCovering (fun i => CategoryTheory.Functor.pullbackLift x (f i))
     (isFpqcCovering_baseChangeMap_pullbackLift f hf x)
     (CostructuredArrow.hom_ext _ _
       ((picardHom_base_left_eq (𝟙 U) (Functor.Fiber.fiberInclusion.map φ)).trans
         (picardHom_base_left_eq (𝟙 U) (Functor.Fiber.fiberInclusion.map ψ)).symm))
-    (Functor.pullbackLift_comp_eq_of_toDescentData_map_eq h)
+    (CategoryTheory.Functor.pullbackLift_comp_eq_of_toDescentData_map_eq h)
 
 /-- **Fullness of the functor to descent data.**  Every morphism between the descent data of
 two objects of the fibre of `Picardstack_{X/B}` over `U`, relative to a covering family, comes
@@ -364,16 +367,16 @@ theorem toDescentData_map_surjective_picard
     (hf : IsFpqcCovering B S hS fun i => yoneda.map (f i))
     (hf' : Sieve.ofArrows Y f ∈ BigFppfOver.topology B S hS U)
     {x y : (picardBasedCategory (modulePushforwardCoherence B S hS) s).p.Fiber U}
-    (Ψ : ((Functor.IsFibered.pullbackPseudofunctor
+    (Ψ : ((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor
         (picardBasedCategory (modulePushforwardCoherence B S hS) s).p).toDescentData f).obj x ⟶
-      ((Functor.IsFibered.pullbackPseudofunctor
+      ((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor
         (picardBasedCategory (modulePushforwardCoherence B S hS) s).p).toDescentData f).obj y) :
-    ∃ m : x ⟶ y, ((Functor.IsFibered.pullbackPseudofunctor
+    ∃ m : x ⟶ y, ((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor
         (picardBasedCategory (modulePushforwardCoherence B S hS) s).p).toDescentData f).map m =
       Ψ := by
-  have hr := fun i => picardHom_base_left_eq (f i) (Functor.pullbackLift x (f i))
+  have hr := fun i => picardHom_base_left_eq (f i) (CategoryTheory.Functor.pullbackLift x (f i))
   have hρ := fun i => picardHom_base_left_eq (f i)
-    (Functor.Fiber.fiberInclusion.map (Functor.descentDataHomF Ψ i) ≫ Functor.pullbackLift y (f i))
+    (Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.descentDataHomF Ψ i) ≫ CategoryTheory.Functor.pullbackLift y (f i))
   have hpt : (schemeSpaceFunctor B S hS).map (eqToHom x.property.symm) ≫ x.val.T.hom =
       (schemeSpaceFunctor B S hS).map (eqToHom y.property.symm) ≫ y.val.T.hom :=
     schemeSpace_hom_ext_of_mem_topology f hf' _ _ fun i =>
@@ -381,64 +384,64 @@ theorem toDescentData_map_surjective_picard
           i) (hρ i)
   obtain ⟨m, hmb, hm⟩ := PicardHom.exists_comp_eq_of_isFpqcCovering
     (PicardObject.baseHomOfEq x.val y.val x.property y.property hpt) (fun i =>
-        Functor.pullbackLift x (f i))
-    (fun i => Functor.Fiber.fiberInclusion.map (Functor.descentDataHomF Ψ i) ≫
-      Functor.pullbackLift y (f i))
+        CategoryTheory.Functor.pullbackLift x (f i))
+    (fun i => Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.descentDataHomF Ψ i) ≫
+      CategoryTheory.Functor.pullbackLift y (f i))
     (fun i =>
         PicardHom.base_eq_comp_of_base_left_eq _ _ (f i) _ x.property y.property (hr i) (hρ i) _
       (PicardObject.baseHomOfEq_left _ _ _ _ _))
     (isFpqcCovering_baseChangeMap_pullbackLift f hf x)
-    (fun i j => (Functor.pullbackFiber _ (Functor.pullbackFiber _ x (f i))
+    (fun i j => (CategoryTheory.Functor.pullbackFiber _ (CategoryTheory.Functor.pullbackFiber _ x (f i))
       (pullback.fst (f i) (f j))).val)
-    (fun i j => Functor.pullbackLift (Functor.pullbackFiber _ x (f i)) (pullback.fst (f i) (f j)))
-    (fun i j => Functor.Fiber.fiberInclusion.map (Functor.toDescentDataHomF f x
+    (fun i j => CategoryTheory.Functor.pullbackLift (CategoryTheory.Functor.pullbackFiber _ x (f i)) (pullback.fst (f i) (f j)))
+    (fun i j => Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.toDescentDataHomF f x
         (pullback.fst (f i) (f j) ≫ f i) (pullback.fst (f i) (f j)) (pullback.snd (f i) (f j))
         rfl pullback.condition.symm) ≫
-      Functor.pullbackLift (Functor.pullbackFiber _ x (f j)) (pullback.snd (f i) (f j)))
-    (fun i j => ((Category.assoc _ _ _).trans (Functor.toDescentDataHomF_pullbackLift x
+      CategoryTheory.Functor.pullbackLift (CategoryTheory.Functor.pullbackFiber _ x (f j)) (pullback.snd (f i) (f j)))
+    (fun i j => ((Category.assoc _ _ _).trans (CategoryTheory.Functor.toDescentDataHomF_pullbackLift x
       (pullback.fst (f i) (f j) ≫ f i) (pullback.fst (f i) (f j)) (pullback.snd (f i) (f j))
         rfl pullback.condition.symm)).symm)
-    (fun i j => (Functor.toDescentData_hom_comm_cartesian Ψ (pullback.fst (f i) (f j) ≫ f i)
+    (fun i j => (CategoryTheory.Functor.toDescentData_hom_comm_cartesian Ψ (pullback.fst (f i) (f j) ≫ f i)
       (pullback.fst (f i) (f j)) (pullback.snd (f i) (f j)) rfl
         pullback.condition.symm).trans (Category.assoc _ _ _).symm)
     (fun i j => isPullback_baseChangeMap_of_isPullback s.f
       (isPullback_of_eq_eqToHom (IsPullback.of_hasPullback (f i) (f j))
-        (Functor.pullbackFiber _ (Functor.pullbackFiber _ x (f i))
+        (CategoryTheory.Functor.pullbackFiber _ (CategoryTheory.Functor.pullbackFiber _ x (f i))
             (pullback.fst (f i) (f j))).property
-        (Functor.pullbackFiber _ x (f i)).property (Functor.pullbackFiber _ x (f j)).property
+        (CategoryTheory.Functor.pullbackFiber _ x (f i)).property (CategoryTheory.Functor.pullbackFiber _ x (f j)).property
             x.property
         (picardHom_base_left_eq (pullback.fst (f i) (f j))
-          (Functor.pullbackLift (Functor.pullbackFiber _ x (f i)) (pullback.fst (f i) (f j))))
+          (CategoryTheory.Functor.pullbackLift (CategoryTheory.Functor.pullbackFiber _ x (f i)) (pullback.fst (f i) (f j))))
         (picardHom_base_left_eq (pullback.snd (f i) (f j))
-          (Functor.Fiber.fiberInclusion.map (Functor.toDescentDataHomF f x
+          (Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.toDescentDataHomF f x
             (pullback.fst (f i) (f j) ≫ f i) (pullback.fst (f i) (f j))
             (pullback.snd (f i) (f j)) rfl pullback.condition.symm) ≫
-          Functor.pullbackLift (Functor.pullbackFiber _ x (f j)) (pullback.snd (f i) (f j))))
+          CategoryTheory.Functor.pullbackLift (CategoryTheory.Functor.pullbackFiber _ x (f j)) (pullback.snd (f i) (f j))))
         (hr i) (hr j)))
   refine ⟨⟨m, ?_⟩, ?_⟩
   · exact IsHomLift.of_fac' _ (𝟙 U) _ x.property y.property (PicardHom.base_left_eq_of_base_eq m
       x.property y.property hmb
       (PicardObject.baseHomOfEq_left _ _ _ _ _))
-  · exact Functor.toDescentData_map_eq_of_cartesian Ψ _ hm
+  · exact CategoryTheory.Functor.toDescentData_map_eq_of_cartesian Ψ _ hm
 
 /-- The comparison `homF` of a descent datum, transported along `p`, composes with the lift
 through the first projection to the comparison along `p ≫ snd`. -/
 private theorem homF_pullbackLiftComp_comp
-    (D : (Functor.IsFibered.pullbackPseudofunctor
+    (D : (CategoryTheory.Functor.IsFibered.pullbackPseudofunctor
       (picardBasedCategory (modulePushforwardCoherence B S hS) s).p).DescentData f)
-    {T : BigFppfOver B S hS} {i₀ a b : ι} (r : T ⟶ Y i₀) (p : T ⟶ pullback (f a) (f b))
+    {T : BigFppfOver B S hS} {i₀ a b : ι} (r : T ⟶ Y i₀) (p : T ⟶ Limits.pullback (f a) (f b))
     (ea : (p ≫ pullback.fst (f a) (f b)) ≫ f a = r ≫ f i₀)
     (eb : (p ≫ pullback.snd (f a) (f b)) ≫ f b = r ≫ f i₀) :
-    (Functor.Fiber.fiberInclusion.map (D.homF _ _ (p ≫ pullback.fst (f a) (f b)) rfl ea) ≫
-        Functor.pullbackLiftComp (D.objF a) (pullback.fst (f a) (f b)) p) ≫
-      (Functor.Fiber.fiberInclusion.map (D.homF (pullback.fst (f a) (f b) ≫ f a)
-          (pullback.fst (f a) (f b)) (pullback.snd (f a) (f b)) rfl pullback.condition.symm) ≫
-        Functor.pullbackLift (D.objF b) (pullback.snd (f a) (f b))) =
-      Functor.Fiber.fiberInclusion.map (D.homF _ _ (p ≫ pullback.snd (f a) (f b)) rfl eb) ≫
-        Functor.pullbackLift (D.objF b) (p ≫ pullback.snd (f a) (f b)) := by
-  rw [Category.assoc, ← D.homF_pull p (pullback.fst (f a) (f b) ≫ f a) _ _ rfl
-    pullback.condition.symm, ← Category.assoc, ← CategoryTheory.Functor.map_comp,
-    D.homF_congr_base (p ≫ pullback.fst (f a) (f b) ≫ f a) (r ≫ f i₀) _ _ _ _ ea eb, D.homF_comp]
+    (Functor.Fiber.fiberInclusion.map ((CategoryTheory.Pseudofunctor.DescentData.homF D _ _ (p ≫ pullback.fst (f a) (f b)) rfl ea)) ≫
+        CategoryTheory.Functor.pullbackLiftComp ((CategoryTheory.Pseudofunctor.DescentData.objF D a)) (pullback.fst (f a) (f b)) p) ≫
+      (Functor.Fiber.fiberInclusion.map ((CategoryTheory.Pseudofunctor.DescentData.homF D (pullback.fst (f a) (f b) ≫ f a)
+          (pullback.fst (f a) (f b)) (pullback.snd (f a) (f b)) rfl pullback.condition.symm)) ≫
+        CategoryTheory.Functor.pullbackLift ((CategoryTheory.Pseudofunctor.DescentData.objF D b)) (pullback.snd (f a) (f b))) =
+      Functor.Fiber.fiberInclusion.map ((CategoryTheory.Pseudofunctor.DescentData.homF D _ _ (p ≫ pullback.snd (f a) (f b)) rfl eb)) ≫
+        CategoryTheory.Functor.pullbackLift ((CategoryTheory.Pseudofunctor.DescentData.objF D b)) (p ≫ pullback.snd (f a) (f b)) := by
+  rw [Category.assoc, ← (CategoryTheory.Pseudofunctor.DescentData.homF_pull D p (pullback.fst (f a) (f b) ≫ f a) _ _ rfl
+    pullback.condition.symm), ← Category.assoc, ← CategoryTheory.Functor.map_comp,
+    (CategoryTheory.Pseudofunctor.DescentData.homF_congr_base D (p ≫ pullback.fst (f a) (f b) ≫ f a) (r ≫ f i₀) _ _ _ _ ea eb), (CategoryTheory.Pseudofunctor.DescentData.homF_comp D)]
 
 /-- **The triple overlaps of a descent datum of `Picardstack_{X/B}`.**  Over a cartesian square
 `T = (X i ×_U X j) ×_{X j} (X j ×_U X k)` the descent datum provides an object with morphisms to
@@ -446,43 +449,43 @@ the three members and to the three chosen pullbacks over the double overlaps, co
 two projections of each double overlap; the compatibility over `X i ×_U X k` is the cocycle
 condition of the descent datum. -/
 theorem exists_tripleOverlap_picard
-    (D : (Functor.IsFibered.pullbackPseudofunctor
+    (D : (CategoryTheory.Functor.IsFibered.pullbackPseudofunctor
       (picardBasedCategory (modulePushforwardCoherence B S hS) s).p).DescentData f)
-    {i j k : ι} {T : BigFppfOver B S hS} (p₁₂ : T ⟶ pullback (f i) (f j))
-    (p₂₃ : T ⟶ pullback (f j) (f k)) (p₁₃ : T ⟶ pullback (f i) (f k))
+    {i j k : ι} {T : BigFppfOver B S hS} (p₁₂ : T ⟶ Limits.pullback (f i) (f j))
+    (p₂₃ : T ⟶ Limits.pullback (f j) (f k)) (p₁₃ : T ⟶ Limits.pullback (f i) (f k))
     (h₁₂₃ : p₁₂ ≫ pullback.snd (f i) (f j) = p₂₃ ≫ pullback.fst (f j) (f k))
     (h₁₃a : p₁₃ ≫ pullback.fst (f i) (f k) = p₁₂ ≫ pullback.fst (f i) (f j))
     (h₁₃b : p₁₃ ≫ pullback.snd (f i) (f k) = p₂₃ ≫ pullback.snd (f j) (f k))
     (hT : IsPullback p₁₂ p₂₃ (pullback.snd (f i) (f j)) (pullback.fst (f j) (f k))) :
     ∃ (R : (picardBasedCategory (modulePushforwardCoherence B S hS) s).obj)
-      (σ₁ : R ⟶ Functor.Fiber.fiberInclusion.obj (D.objF i))
-      (σ₂ : R ⟶ Functor.Fiber.fiberInclusion.obj (D.objF j))
-      (σ₃ : R ⟶ Functor.Fiber.fiberInclusion.obj (D.objF k))
+      (σ₁ : R ⟶ Functor.Fiber.fiberInclusion.obj ((CategoryTheory.Pseudofunctor.DescentData.objF D i)))
+      (σ₂ : R ⟶ Functor.Fiber.fiberInclusion.obj ((CategoryTheory.Pseudofunctor.DescentData.objF D j)))
+      (σ₃ : R ⟶ Functor.Fiber.fiberInclusion.obj ((CategoryTheory.Pseudofunctor.DescentData.objF D k)))
       (ρ₁₂ : R ⟶ Functor.Fiber.fiberInclusion.obj
-        (Functor.pullbackFiber _ (D.objF i) (pullback.fst (f i) (f j))))
+        (CategoryTheory.Functor.pullbackFiber _ ((CategoryTheory.Pseudofunctor.DescentData.objF D i)) (pullback.fst (f i) (f j))))
       (ρ₂₃ : R ⟶ Functor.Fiber.fiberInclusion.obj
-        (Functor.pullbackFiber _ (D.objF j) (pullback.fst (f j) (f k))))
+        (CategoryTheory.Functor.pullbackFiber _ ((CategoryTheory.Pseudofunctor.DescentData.objF D j)) (pullback.fst (f j) (f k))))
       (ρ₁₃ : R ⟶ Functor.Fiber.fiberInclusion.obj
-        (Functor.pullbackFiber _ (D.objF i) (pullback.fst (f i) (f k)))),
-      ρ₁₂ ≫ Functor.pullbackLift (D.objF i) (pullback.fst (f i) (f j)) = σ₁ ∧
-      ρ₁₂ ≫ (Functor.Fiber.fiberInclusion.map (D.homF (pullback.fst (f i) (f j) ≫ f i)
-          (pullback.fst (f i) (f j)) (pullback.snd (f i) (f j)) rfl pullback.condition.symm) ≫
-        Functor.pullbackLift (D.objF j) (pullback.snd (f i) (f j))) = σ₂ ∧
-      ρ₂₃ ≫ Functor.pullbackLift (D.objF j) (pullback.fst (f j) (f k)) = σ₂ ∧
-      ρ₂₃ ≫ (Functor.Fiber.fiberInclusion.map (D.homF (pullback.fst (f j) (f k) ≫ f j)
-          (pullback.fst (f j) (f k)) (pullback.snd (f j) (f k)) rfl pullback.condition.symm) ≫
-        Functor.pullbackLift (D.objF k) (pullback.snd (f j) (f k))) = σ₃ ∧
-      ρ₁₃ ≫ Functor.pullbackLift (D.objF i) (pullback.fst (f i) (f k)) = σ₁ ∧
-      ρ₁₃ ≫ (Functor.Fiber.fiberInclusion.map (D.homF (pullback.fst (f i) (f k) ≫ f i)
-          (pullback.fst (f i) (f k)) (pullback.snd (f i) (f k)) rfl pullback.condition.symm) ≫
-        Functor.pullbackLift (D.objF k) (pullback.snd (f i) (f k))) = σ₃ ∧
+        (CategoryTheory.Functor.pullbackFiber _ ((CategoryTheory.Pseudofunctor.DescentData.objF D i)) (pullback.fst (f i) (f k)))),
+      ρ₁₂ ≫ CategoryTheory.Functor.pullbackLift ((CategoryTheory.Pseudofunctor.DescentData.objF D i)) (pullback.fst (f i) (f j)) = σ₁ ∧
+      ρ₁₂ ≫ (Functor.Fiber.fiberInclusion.map ((CategoryTheory.Pseudofunctor.DescentData.homF D (pullback.fst (f i) (f j) ≫ f i)
+          (pullback.fst (f i) (f j)) (pullback.snd (f i) (f j)) rfl pullback.condition.symm)) ≫
+        CategoryTheory.Functor.pullbackLift ((CategoryTheory.Pseudofunctor.DescentData.objF D j)) (pullback.snd (f i) (f j))) = σ₂ ∧
+      ρ₂₃ ≫ CategoryTheory.Functor.pullbackLift ((CategoryTheory.Pseudofunctor.DescentData.objF D j)) (pullback.fst (f j) (f k)) = σ₂ ∧
+      ρ₂₃ ≫ (Functor.Fiber.fiberInclusion.map ((CategoryTheory.Pseudofunctor.DescentData.homF D (pullback.fst (f j) (f k) ≫ f j)
+          (pullback.fst (f j) (f k)) (pullback.snd (f j) (f k)) rfl pullback.condition.symm)) ≫
+        CategoryTheory.Functor.pullbackLift ((CategoryTheory.Pseudofunctor.DescentData.objF D k)) (pullback.snd (f j) (f k))) = σ₃ ∧
+      ρ₁₃ ≫ CategoryTheory.Functor.pullbackLift ((CategoryTheory.Pseudofunctor.DescentData.objF D i)) (pullback.fst (f i) (f k)) = σ₁ ∧
+      ρ₁₃ ≫ (Functor.Fiber.fiberInclusion.map ((CategoryTheory.Pseudofunctor.DescentData.homF D (pullback.fst (f i) (f k) ≫ f i)
+          (pullback.fst (f i) (f k)) (pullback.snd (f i) (f k)) rfl pullback.condition.symm)) ≫
+        CategoryTheory.Functor.pullbackLift ((CategoryTheory.Pseudofunctor.DescentData.objF D k)) (pullback.snd (f i) (f k))) = σ₃ ∧
       IsPullback (baseChangeMap s.f (ρ₁₂ : PicardHom _ _).base)
         (baseChangeMap s.f (ρ₂₃ : PicardHom _ _).base)
-        (baseChangeMap s.f (Functor.Fiber.fiberInclusion.map (D.homF
+        (baseChangeMap s.f (Functor.Fiber.fiberInclusion.map ((CategoryTheory.Pseudofunctor.DescentData.homF D
           (pullback.fst (f i) (f j) ≫ f i) (pullback.fst (f i) (f j)) (pullback.snd (f i) (f j))
-            rfl pullback.condition.symm) ≫
-          Functor.pullbackLift (D.objF j) (pullback.snd (f i) (f j)) : PicardHom _ _).base)
-        (baseChangeMap s.f (Functor.pullbackLift (D.objF j) (pullback.fst (f j) (f k)) :
+            rfl pullback.condition.symm)) ≫
+          CategoryTheory.Functor.pullbackLift ((CategoryTheory.Pseudofunctor.DescentData.objF D j)) (pullback.snd (f i) (f j)) : PicardHom _ _).base)
+        (baseChangeMap s.f (CategoryTheory.Functor.pullbackLift ((CategoryTheory.Pseudofunctor.DescentData.objF D j)) (pullback.fst (f j) (f k)) :
           PicardHom _ _).base) := by
   have e₂ : (p₁₂ ≫ pullback.snd (f i) (f j)) ≫ f j = (p₁₂ ≫ pullback.fst (f i) (f j)) ≫ f i := by
     rw [Category.assoc, Category.assoc, pullback.condition]
@@ -497,48 +500,48 @@ theorem exists_tripleOverlap_picard
   have e₃' : (p₁₃ ≫ pullback.snd (f i) (f k)) ≫ f k = (p₁₂ ≫ pullback.fst (f i) (f j)) ≫ f i := by
     rw [h₁₃b, e₃]
   refine ⟨Functor.Fiber.fiberInclusion.obj
-      (Functor.pullbackFiber _ (D.objF i) (p₁₂ ≫ pullback.fst (f i) (f j))),
-    Functor.pullbackLift (D.objF i) (p₁₂ ≫ pullback.fst (f i) (f j)),
-    Functor.Fiber.fiberInclusion.map (D.homF _ _ (p₁₂ ≫ pullback.snd (f i) (f j)) rfl e₂) ≫
-      Functor.pullbackLift (D.objF j) (p₁₂ ≫ pullback.snd (f i) (f j)),
-    Functor.Fiber.fiberInclusion.map (D.homF _ _ (p₂₃ ≫ pullback.snd (f j) (f k)) rfl e₃) ≫
-      Functor.pullbackLift (D.objF k) (p₂₃ ≫ pullback.snd (f j) (f k)),
-    Functor.pullbackLiftComp (D.objF i) (pullback.fst (f i) (f j)) p₁₂,
-    Functor.Fiber.fiberInclusion.map (D.homF _ _ (p₂₃ ≫ pullback.fst (f j) (f k)) rfl e₂') ≫
-      Functor.pullbackLiftComp (D.objF j) (pullback.fst (f j) (f k)) p₂₃,
-    Functor.Fiber.fiberInclusion.map (D.homF _ _ (p₁₃ ≫ pullback.fst (f i) (f k)) rfl e₁') ≫
-      Functor.pullbackLiftComp (D.objF i) (pullback.fst (f i) (f k)) p₁₃,
+      (CategoryTheory.Functor.pullbackFiber _ ((CategoryTheory.Pseudofunctor.DescentData.objF D i)) (p₁₂ ≫ pullback.fst (f i) (f j))),
+    CategoryTheory.Functor.pullbackLift ((CategoryTheory.Pseudofunctor.DescentData.objF D i)) (p₁₂ ≫ pullback.fst (f i) (f j)),
+    Functor.Fiber.fiberInclusion.map ((CategoryTheory.Pseudofunctor.DescentData.homF D _ _ (p₁₂ ≫ pullback.snd (f i) (f j)) rfl e₂)) ≫
+      CategoryTheory.Functor.pullbackLift ((CategoryTheory.Pseudofunctor.DescentData.objF D j)) (p₁₂ ≫ pullback.snd (f i) (f j)),
+    Functor.Fiber.fiberInclusion.map ((CategoryTheory.Pseudofunctor.DescentData.homF D _ _ (p₂₃ ≫ pullback.snd (f j) (f k)) rfl e₃)) ≫
+      CategoryTheory.Functor.pullbackLift ((CategoryTheory.Pseudofunctor.DescentData.objF D k)) (p₂₃ ≫ pullback.snd (f j) (f k)),
+    CategoryTheory.Functor.pullbackLiftComp ((CategoryTheory.Pseudofunctor.DescentData.objF D i)) (pullback.fst (f i) (f j)) p₁₂,
+    Functor.Fiber.fiberInclusion.map ((CategoryTheory.Pseudofunctor.DescentData.homF D _ _ (p₂₃ ≫ pullback.fst (f j) (f k)) rfl e₂')) ≫
+      CategoryTheory.Functor.pullbackLiftComp ((CategoryTheory.Pseudofunctor.DescentData.objF D j)) (pullback.fst (f j) (f k)) p₂₃,
+    Functor.Fiber.fiberInclusion.map ((CategoryTheory.Pseudofunctor.DescentData.homF D _ _ (p₁₃ ≫ pullback.fst (f i) (f k)) rfl e₁')) ≫
+      CategoryTheory.Functor.pullbackLiftComp ((CategoryTheory.Pseudofunctor.DescentData.objF D i)) (pullback.fst (f i) (f k)) p₁₃,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · exact (Functor.pullbackLift_comp _ _ _).symm
-  · rw [← D.homF_pull p₁₂ (pullback.fst (f i) (f j) ≫ f i) _ _ rfl pullback.condition.symm]
+  · exact (CategoryTheory.Functor.pullbackLift_comp _ _ _).symm
+  · rw [← (CategoryTheory.Pseudofunctor.DescentData.homF_pull D p₁₂ (pullback.fst (f i) (f j) ≫ f i) _ _ rfl pullback.condition.symm)]
     exact congrArg (fun φ => Functor.Fiber.fiberInclusion.map φ ≫
-      Functor.pullbackLift (D.objF j) (p₁₂ ≫ pullback.snd (f i) (f j)))
-      (D.homF_congr_base _ _ _ _ _ _ _ _)
-  · rw [Category.assoc, ← Functor.pullbackLift_comp]
-    exact D.homF_pullbackLift_congr _ _ h₁₂₃.symm _ _ _
+      CategoryTheory.Functor.pullbackLift ((CategoryTheory.Pseudofunctor.DescentData.objF D j)) (p₁₂ ≫ pullback.snd (f i) (f j)))
+      ((CategoryTheory.Pseudofunctor.DescentData.homF_congr_base D _ _ _ _ _ _ _ _))
+  · rw [Category.assoc, ← CategoryTheory.Functor.pullbackLift_comp]
+    exact (CategoryTheory.Pseudofunctor.DescentData.homF_pullbackLift_congr D _ _ h₁₂₃.symm _ _ _)
   · exact homF_pullbackLiftComp_comp f D _ p₂₃ e₂' e₃
-  · rw [Category.assoc, ← Functor.pullbackLift_comp,
-      D.homF_pullbackLift_congr _ _ h₁₃a _ _ rfl, D.homF_self,
+  · rw [Category.assoc, ← CategoryTheory.Functor.pullbackLift_comp,
+      (CategoryTheory.Pseudofunctor.DescentData.homF_pullbackLift_congr D _ _ h₁₃a _ _ rfl), (CategoryTheory.Pseudofunctor.DescentData.homF_self D),
       CategoryTheory.Functor.map_id, Category.id_comp]
   · refine (homF_pullbackLiftComp_comp f D _ p₁₃ e₁' e₃').trans ?_
-    exact D.homF_pullbackLift_congr _ _ h₁₃b _ _ _
+    exact (CategoryTheory.Pseudofunctor.DescentData.homF_pullbackLift_congr D _ _ h₁₃b _ _ _)
   · exact isPullback_baseChangeMap_of_isPullback s.f
       (isPullback_of_eq_eqToHom hT
-        (Functor.pullbackFiber _ (D.objF i) (p₁₂ ≫ pullback.fst (f i) (f j))).property
-        (Functor.pullbackFiber _ (D.objF i) (pullback.fst (f i) (f j))).property
-        (Functor.pullbackFiber _ (D.objF j) (pullback.fst (f j) (f k))).property (D.objF j).property
+        (CategoryTheory.Functor.pullbackFiber _ ((CategoryTheory.Pseudofunctor.DescentData.objF D i)) (p₁₂ ≫ pullback.fst (f i) (f j))).property
+        (CategoryTheory.Functor.pullbackFiber _ ((CategoryTheory.Pseudofunctor.DescentData.objF D i)) (pullback.fst (f i) (f j))).property
+        (CategoryTheory.Functor.pullbackFiber _ ((CategoryTheory.Pseudofunctor.DescentData.objF D j)) (pullback.fst (f j) (f k))).property ((CategoryTheory.Pseudofunctor.DescentData.objF D j)).property
         (picardHom_base_left_eq p₁₂
-          (Functor.pullbackLiftComp (D.objF i) (pullback.fst (f i) (f j)) p₁₂))
+          (CategoryTheory.Functor.pullbackLiftComp ((CategoryTheory.Pseudofunctor.DescentData.objF D i)) (pullback.fst (f i) (f j)) p₁₂))
         (picardHom_base_left_eq p₂₃
-          (Functor.Fiber.fiberInclusion.map (D.homF _ _ (p₂₃ ≫ pullback.fst (f j) (f k)) rfl e₂') ≫
-            Functor.pullbackLiftComp (D.objF j) (pullback.fst (f j) (f k)) p₂₃))
+          (Functor.Fiber.fiberInclusion.map ((CategoryTheory.Pseudofunctor.DescentData.homF D _ _ (p₂₃ ≫ pullback.fst (f j) (f k)) rfl e₂')) ≫
+            CategoryTheory.Functor.pullbackLiftComp ((CategoryTheory.Pseudofunctor.DescentData.objF D j)) (pullback.fst (f j) (f k)) p₂₃))
         (picardHom_base_left_eq (pullback.snd (f i) (f j))
-          (Functor.Fiber.fiberInclusion.map (D.homF (pullback.fst (f i) (f j) ≫ f i)
+          (Functor.Fiber.fiberInclusion.map ((CategoryTheory.Pseudofunctor.DescentData.homF D (pullback.fst (f i) (f j) ≫ f i)
             (pullback.fst (f i) (f j)) (pullback.snd (f i) (f j)) rfl
-              pullback.condition.symm) ≫
-            Functor.pullbackLift (D.objF j) (pullback.snd (f i) (f j))))
+              pullback.condition.symm)) ≫
+            CategoryTheory.Functor.pullbackLift ((CategoryTheory.Pseudofunctor.DescentData.objF D j)) (pullback.snd (f i) (f j))))
         (picardHom_base_left_eq (pullback.fst (f j) (f k))
-          (Functor.pullbackLift (D.objF j) (pullback.fst (f j) (f k)))))
+          (CategoryTheory.Functor.pullbackLift ((CategoryTheory.Pseudofunctor.DescentData.objF D j)) (pullback.fst (f j) (f k)))))
 
 /-- **Effectivity of descent data in `Picardstack_{X/B}`.**  Every descent datum relative to a
 family of morphisms of the site which is an fppf covering is isomorphic to the canonical descent
@@ -551,28 +554,28 @@ being fibred in groupoids. -/
 theorem exists_iso_toDescentData_picard
     (hf : IsFpqcCovering B S hS fun i => yoneda.map (f i))
     (hf' : Sieve.ofArrows Y f ∈ BigFppfOver.topology B S hS U)
-    (D : (Functor.IsFibered.pullbackPseudofunctor
+    (D : (CategoryTheory.Functor.IsFibered.pullbackPseudofunctor
       (picardBasedCategory (modulePushforwardCoherence B S hS) s).p).DescentData f) :
     ∃ x : (picardBasedCategory (modulePushforwardCoherence B S hS) s).p.Fiber U,
-      Nonempty (((Functor.IsFibered.pullbackPseudofunctor
+      Nonempty (((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor
         (picardBasedCategory (modulePushforwardCoherence B S hS) s).p).toDescentData f).obj x ≅
           D) := by
   have hfst := fun i j => picardHom_base_left_eq (pullback.fst (f i) (f j))
-    (Functor.pullbackLift (D.objF i) (pullback.fst (f i) (f j)))
+    (CategoryTheory.Functor.pullbackLift ((CategoryTheory.Pseudofunctor.DescentData.objF D i)) (pullback.fst (f i) (f j)))
   have hsnd := fun i j => picardHom_base_left_eq (pullback.snd (f i) (f j))
-    (Functor.Fiber.fiberInclusion.map (D.homF (pullback.fst (f i) (f j) ≫ f i)
-      (pullback.fst (f i) (f j)) (pullback.snd (f i) (f j)) rfl pullback.condition.symm) ≫
-      Functor.pullbackLift (D.objF j) (pullback.snd (f i) (f j)))
+    (Functor.Fiber.fiberInclusion.map ((CategoryTheory.Pseudofunctor.DescentData.homF D (pullback.fst (f i) (f j) ≫ f i)
+      (pullback.fst (f i) (f j)) (pullback.snd (f i) (f j)) rfl pullback.condition.symm)) ≫
+      CategoryTheory.Functor.pullbackLift ((CategoryTheory.Pseudofunctor.DescentData.objF D j)) (pullback.snd (f i) (f j)))
   have hb : ∀ i j, (schemeSpaceFunctor B S hS).map (pullback.fst (f i) (f j)) ≫
-      ((schemeSpaceFunctor B S hS).map (eqToHom (D.objF i).property.symm) ≫ (D.objF i).val.T.hom) =
+      ((schemeSpaceFunctor B S hS).map (eqToHom ((CategoryTheory.Pseudofunctor.DescentData.objF D i)).property.symm) ≫ ((CategoryTheory.Pseudofunctor.DescentData.objF D i)).val.T.hom) =
       (schemeSpaceFunctor B S hS).map (pullback.snd (f i) (f j)) ≫
-      ((schemeSpaceFunctor B S hS).map (eqToHom (D.objF j).property.symm) ≫ (D.objF j).val.T.hom) :=
+      ((schemeSpaceFunctor B S hS).map (eqToHom ((CategoryTheory.Pseudofunctor.DescentData.objF D j)).property.symm) ≫ ((CategoryTheory.Pseudofunctor.DescentData.objF D j)).val.T.hom) :=
     fun i j => schemeSpaceFunctor_map_comp_eq_of_base_left_eq _ _ (pullback.fst (f i) (f j))
-      (pullback.snd (f i) (f j)) _ (D.objF i).property (D.objF j).property (hfst i j) (hsnd i j)
+      (pullback.snd (f i) (f j)) _ ((CategoryTheory.Pseudofunctor.DescentData.objF D i)).property ((CategoryTheory.Pseudofunctor.DescentData.objF D j)).property (hfst i j) (hsnd i j)
   obtain ⟨c, hc⟩ := exists_schemeSpace_hom_of_mem_topology f hf' _ hb
-  have hw := fun i => schemeSpaceFunctor_map_eqToHom_comp_comp_eq (D.objF i).val (D.objF i).property
+  have hw := fun i => schemeSpaceFunctor_map_eqToHom_comp_comp_eq ((CategoryTheory.Pseudofunctor.DescentData.objF D i)).val ((CategoryTheory.Pseudofunctor.DescentData.objF D i)).property
     (f i) c (hc i)
-  have hgl := fun i => costructuredArrow_homMk_left_eq (D.objF i).val (D.objF i).property (f
+  have hgl := fun i => costructuredArrow_homMk_left_eq ((CategoryTheory.Pseudofunctor.DescentData.objF D i)).val ((CategoryTheory.Pseudofunctor.DescentData.objF D i)).property (f
       i) c (hw i)
   choose R σ₁ σ₂ σ₃ ρ₁₂ ρ₂₃ ρ₁₃ h12a h12b h23a h23b h13a h13b hR using fun i j k =>
     exists_tripleOverlap_picard f D (i := i) (j := j) (k := k)
@@ -587,41 +590,41 @@ theorem exists_iso_toDescentData_picard
       pullback.condition (pullback.lift_fst _ _ _) (pullback.lift_snd _ _ _)
       (IsPullback.of_hasPullback _ _)
   obtain ⟨L, hL, κ, hκb, hκ⟩ := PicardHom.exists_picardObject_of_isFpqcCovering
-    (A := fun i => (D.objF i).val)
-    (fun i => (CostructuredArrow.homMk (eqToHom (D.objF i).property ≫ f i) (hw i) :
-      (D.objF i).val.T ⟶ CostructuredArrow.mk c))
-    (fun i j => (Functor.pullbackFiber _ (D.objF i) (pullback.fst (f i) (f j))).val)
-    (fun i j => Functor.pullbackLift (D.objF i) (pullback.fst (f i) (f j)))
-    (fun i j => Functor.Fiber.fiberInclusion.map (D.homF (pullback.fst (f i) (f j) ≫ f i)
-        (pullback.fst (f i) (f j)) (pullback.snd (f i) (f j)) rfl pullback.condition.symm) ≫
-      Functor.pullbackLift (D.objF j) (pullback.snd (f i) (f j)))
+    (A := fun i => ((CategoryTheory.Pseudofunctor.DescentData.objF D i)).val)
+    (fun i => (CostructuredArrow.homMk (eqToHom ((CategoryTheory.Pseudofunctor.DescentData.objF D i)).property ≫ f i) (hw i) :
+      ((CategoryTheory.Pseudofunctor.DescentData.objF D i)).val.T ⟶ CostructuredArrow.mk c))
+    (fun i j => (CategoryTheory.Functor.pullbackFiber _ ((CategoryTheory.Pseudofunctor.DescentData.objF D i)) (pullback.fst (f i) (f j))).val)
+    (fun i j => CategoryTheory.Functor.pullbackLift ((CategoryTheory.Pseudofunctor.DescentData.objF D i)) (pullback.fst (f i) (f j)))
+    (fun i j => Functor.Fiber.fiberInclusion.map ((CategoryTheory.Pseudofunctor.DescentData.homF D (pullback.fst (f i) (f j) ≫ f i)
+        (pullback.fst (f i) (f j)) (pullback.snd (f i) (f j)) rfl pullback.condition.symm)) ≫
+      CategoryTheory.Functor.pullbackLift ((CategoryTheory.Pseudofunctor.DescentData.objF D j)) (pullback.snd (f i) (f j)))
     (fun i j => isPullback_baseChangeMap_of_isPullback s.f
       (isPullback_of_eq_eqToHom (IsPullback.of_hasPullback (f i) (f j))
-        (Functor.pullbackFiber _ (D.objF i) (pullback.fst (f i) (f j))).property (D.objF i).property
-        (D.objF j).property rfl (hfst i j) (hsnd i j) (hgl i) (hgl j)))
+        (CategoryTheory.Functor.pullbackFiber _ ((CategoryTheory.Pseudofunctor.DescentData.objF D i)) (pullback.fst (f i) (f j))).property ((CategoryTheory.Pseudofunctor.DescentData.objF D i)).property
+        ((CategoryTheory.Pseudofunctor.DescentData.objF D j)).property rfl (hfst i j) (hsnd i j) (hgl i) (hgl j)))
     R σ₁ σ₂ σ₃ ρ₁₂ ρ₂₃ ρ₁₃ h12a h12b h23a h23b h13a h13b hR
-    (isFpqcCovering_baseChangeMap_of_left_eq f hf _ (fun i => (D.objF i).property) rfl hgl)
+    (isFpqcCovering_baseChangeMap_of_left_eq f hf _ (fun i => ((CategoryTheory.Pseudofunctor.DescentData.objF D i)).property) rfl hgl)
     (fun i j => PicardHom.base_comp_eq_of_left_eq _ _ _ _ (pullback.fst (f i) (f j))
       (pullback.snd (f i) (f j)) (f i) (f j) pullback.condition
-      (Functor.pullbackFiber _ (D.objF i) (pullback.fst (f i) (f j))).property (D.objF i).property
-      (D.objF j).property rfl (hfst i j) (hsnd i j) (hgl i) (hgl j))
+      (CategoryTheory.Functor.pullbackFiber _ ((CategoryTheory.Pseudofunctor.DescentData.objF D i)) (pullback.fst (f i) (f j))).property ((CategoryTheory.Pseudofunctor.DescentData.objF D i)).property
+      ((CategoryTheory.Pseudofunctor.DescentData.objF D j)).property rfl (hfst i j) (hsnd i j) (hgl i) (hgl j))
   let x : (picardBasedCategory (modulePushforwardCoherence B S hS) s).p.Fiber U :=
     ⟨(⟨CostructuredArrow.mk c, L, hL⟩ : PicardObject s), rfl⟩
   have hκl : ∀ i, (picardBasedCategory (modulePushforwardCoherence B S hS) s).p.IsHomLift (f i)
-      (κ i : Functor.Fiber.fiberInclusion.obj (D.objF i) ⟶ Functor.Fiber.fiberInclusion.obj x) :=
-    fun i => IsHomLift.of_fac' _ (f i) _ (D.objF i).property rfl
+      (κ i : Functor.Fiber.fiberInclusion.obj ((CategoryTheory.Pseudofunctor.DescentData.objF D i)) ⟶ Functor.Fiber.fiberInclusion.obj x) :=
+    fun i => IsHomLift.of_fac' _ (f i) _ ((CategoryTheory.Pseudofunctor.DescentData.objF D i)).property rfl
       ((congrArg CommaMorphism.left (hκb i)).trans (hgl i))
   have hκc : ∀ i, (picardBasedCategory (modulePushforwardCoherence B S hS) s).p.IsCartesian (f i)
-      (κ i : Functor.Fiber.fiberInclusion.obj (D.objF i) ⟶ Functor.Fiber.fiberInclusion.obj x) :=
+      (κ i : Functor.Fiber.fiberInclusion.obj ((CategoryTheory.Pseudofunctor.DescentData.objF D i)) ⟶ Functor.Fiber.fiberInclusion.obj x) :=
     fun i => by
       have := hκl i
-      have := Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift
+      have := CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift
         (picardBasedCategory_isFiberedInGroupoids (modulePushforwardCoherence B S hS) s) (f i)
-        (κ i : Functor.Fiber.fiberInclusion.obj (D.objF i) ⟶ Functor.Fiber.fiberInclusion.obj x)
+        (κ i : Functor.Fiber.fiberInclusion.obj ((CategoryTheory.Pseudofunctor.DescentData.objF D i)) ⟶ Functor.Fiber.fiberInclusion.obj x)
       exact Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian
         (picardBasedCategory (modulePushforwardCoherence B S hS) s).p (f i)
-        (κ i : Functor.Fiber.fiberInclusion.obj (D.objF i) ⟶ Functor.Fiber.fiberInclusion.obj x)
-  exact ⟨x, Functor.nonempty_iso_toDescentData_of_cartesian_pullback D x (fun i => κ i) hκc
+        (κ i : Functor.Fiber.fiberInclusion.obj ((CategoryTheory.Pseudofunctor.DescentData.objF D i)) ⟶ Functor.Fiber.fiberInclusion.obj x)
+  exact ⟨x, CategoryTheory.Functor.nonempty_iso_toDescentData_of_cartesian_pullback D x (fun i => κ i) hκc
     fun i j => (Category.assoc _ _ _).symm.trans (hκ i j).symm⟩
 
 end Descent
@@ -635,7 +638,7 @@ functor to descent data relative to an fppf covering family is an equivalence: i
 full and essentially surjective by the three statements above, the family being an fpqc
 covering of the represented algebraic spaces. -/
 theorem picardBasedCategory_pullbackPseudofunctor_isStack :
-    (Functor.IsFibered.pullbackPseudofunctor
+    (CategoryTheory.Functor.IsFibered.pullbackPseudofunctor
       (picardBasedCategory (modulePushforwardCoherence B S hS) s).p).IsStack
         (BigFppfOver.topology B S hS) := by
   rw [BigFppfOver.topology_eq_fppfComap_toGrothendieck]
@@ -644,20 +647,20 @@ theorem picardBasedCategory_pullbackPseudofunctor_isStack :
   rw [Pseudofunctor.isStackFor_ofArrows_iff]
   have hfppf : Presieve.ofArrows (fun i => (BigFppfOver.toScheme B S hS).obj (Y i))
       (fun i => (BigFppfOver.toScheme B S hS).map (f i)) ∈
-        Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj U) := by
+        AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj U) := by
     rwa [Precoverage.mem_comap_iff, Presieve.map_ofArrows] at hR
   have hf := represented_fpqc_family B S hS ι Y f
-    (Scheme.fppfPrecoverage_le_fpqcPrecoverage _ hfppf)
+    (AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage _ hfppf)
   have hf' : Sieve.ofArrows Y f ∈ BigFppfOver.topology B S hS U := by
     rw [BigFppfOver.topology_eq_fppfComap_toGrothendieck]
     exact Precoverage.generate_mem_toGrothendieck hR
-  have : ((Functor.IsFibered.pullbackPseudofunctor
+  have : ((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor
       (picardBasedCategory (modulePushforwardCoherence B S hS) s).p).toDescentData f).Faithful :=
     ⟨fun h => toDescentData_map_injective_picard f hf h⟩
-  have : ((Functor.IsFibered.pullbackPseudofunctor
+  have : ((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor
       (picardBasedCategory (modulePushforwardCoherence B S hS) s).p).toDescentData f).Full :=
     ⟨fun Ψ => toDescentData_map_surjective_picard f hf hf' Ψ⟩
-  have : ((Functor.IsFibered.pullbackPseudofunctor
+  have : ((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor
       (picardBasedCategory (modulePushforwardCoherence B S hS) s).p).toDescentData f).EssSurj :=
     ⟨fun D => exists_iso_toDescentData_picard f hf hf' D⟩
   exact { }
@@ -665,11 +668,12 @@ theorem picardBasedCategory_pullbackPseudofunctor_isStack :
 /-- **`Picardstack_{X/B}` is a stack over the big fppf site of `S`** in the sense of Stacks 026F:
 it is fibred, its presheaves of morphisms are sheaves, and descent data are effective. -/
 theorem picardBasedCategory_isStack :
-    (picardBasedCategory (modulePushforwardCoherence B S hS) s).p.IsStack
-      (BigFppfOver.topology B S hS) :=
-  (Functor.isStack_pullbackPseudofunctor_iff _ _).1
+    (CategoryTheory.Functor.IsStack (picardBasedCategory (modulePushforwardCoherence B S hS) s).p
+      (BigFppfOver.topology B S hS)) :=
+  (CategoryTheory.Functor.isStack_pullbackPseudofunctor_iff _ _).1
     (picardBasedCategory_pullbackPseudofunctor_isStack s)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

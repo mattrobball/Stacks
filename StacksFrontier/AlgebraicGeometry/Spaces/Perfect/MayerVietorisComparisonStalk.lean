@@ -51,15 +51,17 @@ of `CategoryTheory.Adjunction.leftAdjointUniq`.
 * [Stacks Project, Tag 08GU](https://stacks.math.columbia.edu/tag/08GU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {Uo : Subfunctor W.obj} {fV : V ⟶ W.obj}
   (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV)
@@ -281,7 +283,7 @@ theorem isIso_edsModuleStalk_edsShriekEtaleComparison_of_mem
       ((edsShriekEtaleComparison B S hS hsq adjV adjP).app F)) := by
   have hfac := isIso_edsModuleStalk_shriekV_factor_of_mem B S hS hsq adjV F x hx
   have hA : (edsShriekEtaleComparison B S hS hsq adjV adjP).app F =
-      (Adjunction.leftAdjointUniq adjP (Adjunction.factorComposed
+      (Adjunction.leftAdjointUniq adjP (CategoryTheory.Adjunction.factorComposed
           (etaleModulePullback.{u, u} B S hS (edsEtaleHom B S hS hsq)
             (isEtale_edsEtaleHom B S hS hsq))
           (etaleModulePullback.{u, u} B S hS (edsSnd B S hS hsq)
@@ -294,7 +296,7 @@ theorem isIso_edsModuleStalk_edsShriekEtaleComparison_of_mem
         ((etaleModulePullback.{u, u} B S hS (edsInterHom B S hS hsq)
           (isEtale_edsInterHom B S hS hsq)).obj F) ≫
       shriekV.map (edsEtaleComparisonFactor B S hS hsq F) :=
-    Adjunction.factorLeftAdjointComparison_app
+    CategoryTheory.Adjunction.factorLeftAdjointComparison_app
       (etaleModulePullback.{u, u} B S hS (edsEtaleHom B S hS hsq)
         (isEtale_edsEtaleHom B S hS hsq))
       (etaleModulePullback.{u, u} B S hS (edsSnd B S hS hsq) (isEtale_edsSnd B S hS hsq))
@@ -304,7 +306,7 @@ theorem isIso_edsModuleStalk_edsShriekEtaleComparison_of_mem
       (etaleModuleLowerShriekAdjunction B S hS (edsSnd B S hS hsq)
         (isEtale_edsSnd B S hS hsq)) F
   have hu : IsIso ((edsModuleStalk B S hS x).map
-      ((Adjunction.leftAdjointUniq adjP (Adjunction.factorComposed
+      ((Adjunction.leftAdjointUniq adjP (CategoryTheory.Adjunction.factorComposed
           (etaleModulePullback.{u, u} B S hS (edsEtaleHom B S hS hsq)
             (isEtale_edsEtaleHom B S hS hsq))
           (etaleModulePullback.{u, u} B S hS (edsSnd B S hS hsq)
@@ -317,7 +319,7 @@ theorem isIso_edsModuleStalk_edsShriekEtaleComparison_of_mem
         ((etaleModulePullback.{u, u} B S hS (edsInterHom B S hS hsq)
           (isEtale_edsInterHom B S hS hsq)).obj F))) :=
     Iso.isIso_hom ((edsModuleStalk B S hS x).mapIso
-      ((Adjunction.leftAdjointUniq adjP (Adjunction.factorComposed
+      ((Adjunction.leftAdjointUniq adjP (CategoryTheory.Adjunction.factorComposed
           (etaleModulePullback.{u, u} B S hS (edsEtaleHom B S hS hsq)
             (isEtale_edsEtaleHom B S hS hsq))
           (etaleModulePullback.{u, u} B S hS (edsSnd B S hS hsq)
@@ -334,7 +336,7 @@ theorem isIso_edsModuleStalk_edsShriekEtaleComparison_of_mem
   rw [hsplit]
   exact IsIso.comp_isIso
     (f := (edsModuleStalk B S hS x).map
-      ((Adjunction.leftAdjointUniq adjP (Adjunction.factorComposed
+      ((Adjunction.leftAdjointUniq adjP (CategoryTheory.Adjunction.factorComposed
           (etaleModulePullback.{u, u} B S hS (edsEtaleHom B S hS hsq)
             (isEtale_edsEtaleHom B S hS hsq))
           (etaleModulePullback.{u, u} B S hS (edsSnd B S hS hsq)
@@ -354,3 +356,4 @@ end Comparison
 end AlgebraicGeometry.Space
 
 end
+end Stacks

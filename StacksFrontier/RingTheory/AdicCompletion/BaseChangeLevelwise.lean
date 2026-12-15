@@ -41,6 +41,7 @@ depend on which base ring the natural number `m` is read in, because `(m : R)ᵏ
   levelwise bijectivity is closed under composition and holds for a linear equivalence.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -231,3 +232,4 @@ end Unit
 end Crystalline
 
 end
+end Stacks

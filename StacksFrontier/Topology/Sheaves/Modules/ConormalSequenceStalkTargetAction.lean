@@ -45,7 +45,7 @@ namespace AlgebraicGeometry.SheafOfModules
 /-- **A scalar and a vector in a pair of stalks are germs over a common open.**  An element `b`
 of the stalk of `R` at `z` and an element `w` of the stalk of `P` at `z` are the germs of sections
 `r` and `m` over one open neighbourhood `U` of `z`. -/
-theorem exists_germ_eq_pair {T : TopCat.{u}} (R : TopCat.Presheaf CommRingCat.{u} T)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.exists_germ_eq_pair {T : TopCat.{u}} (R : TopCat.Presheaf CommRingCat.{u} T)
     (P : TopCat.Presheaf AddCommGrpCat.{u} T) (z : T) (b : ToType (TopCat.Presheaf.stalk R z))
     (w : ToType (TopCat.Presheaf.stalk P z)) :
     ∃ (U : Opens T) (hz : z ∈ U) (r : ToType (R.obj (op U))) (m : ToType (P.obj (op U))),
@@ -62,7 +62,7 @@ end AlgebraicGeometry.SheafOfModules
 
 namespace Stacks.Sites.Conormal
 
-open AlgebraicGeometry.SheafOfModules (exists_germ_eq_pair)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (exists_germ_eq_pair)
 
 /-- **The two stalk actions agree on any sheaf of modules over `B`.**  A scalar of `Aₓ` acts on
 the stalk of `M`, viewed over `A` by restriction of scalars along `A ⟶ A/I ⟶ B`, as its image in

@@ -75,15 +75,17 @@ isomorphic to the image of `f` under the functor is of this form.
 * [Stacks Project, Tag 03KG](https://stacks.math.columbia.edu/tag/03KG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] Space.pointTopology
 
@@ -116,7 +118,7 @@ theorem nonempty_iso_pullback_of_isPullback_completionSheafMap
     {W : FppfSheaf B S hS} {p : W ⟶ yonedaSheaf B S hS T₀}
     {q : W ⟶ Space.completionSheaf B S hS X' (Space.pointsMap B S hS X' f ⁻¹' T)}
     (sq : IsPullback p q g (Space.completionSheafMap B S hS f T)) :
-    Nonempty (W.obj ≅ pullback ζ f ⋙ uliftFunctor.{u + 1}) := by
+    Nonempty (W.obj ≅ Limits.pullback ζ f ⋙ uliftFunctor.{u + 1}) := by
   let H := (Functor.whiskeringRight (BigFppfOver B S hS)ᵒᵖ (Type u) (Type (u + 1))).obj
     uliftFunctor.{u + 1}
   let eX := Space.sheafifiedULiftIso B S hS X hX.isSheaf
@@ -221,11 +223,11 @@ private theorem isQuasiCompactSpace_pullback_of_finite_cover
     (hX' : IsAlgebraicSpace B S hS X') (hX : IsAlgebraicSpace B S hS X) (f : X' ⟶ X)
     {W : BigFppfOver B S hS} (ψ : yoneda.obj W ⟶ X) {J : Type*} [Finite J]
     {V : J → BigFppfOver B S hS} (j : ∀ o, V o ⟶ W)
-    (hqc : ∀ o, Space.IsQuasiCompactSpace B S hS (pullback f (yoneda.map (j o) ≫ ψ)))
+    (hqc : ∀ o, Space.IsQuasiCompactSpace B S hS (Limits.pullback f (yoneda.map (j o) ≫ ψ)))
     (hcov : ∀ x : (BigFppfOver.toScheme B S hS).obj W,
       ∃ o, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (j o))) :
-    Space.IsQuasiCompactSpace B S hS (pullback f ψ) := by
-  have hsq : ∀ o, ∃ c : pullback f (yoneda.map (j o) ≫ ψ) ⟶ pullback f ψ,
+    Space.IsQuasiCompactSpace B S hS (Limits.pullback f ψ) := by
+  have hsq : ∀ o, ∃ c : Limits.pullback f (yoneda.map (j o) ≫ ψ) ⟶ Limits.pullback f ψ,
       IsPullback c (pullback.snd f (yoneda.map (j o) ≫ ψ)) (pullback.snd f ψ)
         (yoneda.map (j o)) := fun o ↦
     ⟨_, IsPullback.of_right' (IsPullback.of_hasPullback f (yoneda.map (j o) ≫ ψ))
@@ -250,11 +252,11 @@ private theorem isQuasiCompactSpace_pullback_supportStageToAffine
     (hX' : IsAlgebraicSpace B S hS X') (hX : IsAlgebraicSpace B S hS X)
     (T : Set (Space.points B S hS X)) (f : X' ⟶ X)
     (hf : IsQuasiCompact B S hS (Space.completionSheafMap B S hS f T))
-    {A : Type u} [CommRing A] (hA : B.Contains (Spec (.of A)))
-    (str : Spec (.of A) ⟶ S) (ψ : yoneda.obj (affineOver B S hS hA str) ⟶ X) (I : Ideal A)
+    {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (str : AlgebraicGeometry.Spec (.of A) ⟶ S) (ψ : yoneda.obj (affineOver B S hS hA str) ⟶ X) (I : Ideal A)
     (hPre : Space.pointsMap B S hS _ ψ ⁻¹' T = zeroLocusPoints B S hS hA str I) :
     Space.IsQuasiCompactSpace B S hS
-      (pullback f (yoneda.map (supportStageToAffine B S hS hA str I ⟨I, rfl⟩) ≫ ψ)) := by
+      (Limits.pullback f (yoneda.map (supportStageToAffine B S hS hA str I ⟨I, rfl⟩) ≫ ψ)) := by
   let Z : BigFppfOver B S hS :=
     (BigAffineFppf.inclusion B S hS).obj (supportStage B S hS hA str I ⟨I, rfl⟩)
   let ι : Z ⟶ affineOver B S hS hA str := supportStageToAffine B S hS hA str I ⟨I, rfl⟩
@@ -270,7 +272,7 @@ private theorem isQuasiCompactSpace_pullback_supportStageToAffine
     apply yonedaEquiv.injective
     rw [Equiv.apply_symm_apply, yonedaEquiv_comp, yonedaEquiv_yoneda_map]
     rfl
-  have hZaff : IsAffine ((BigFppfOver.toScheme B S hS).obj Z) :=
+  have hZaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) :=
     (supportStage B S hS hA str I ⟨I, rfl⟩).property
   have hpb := IsPullback.of_hasPullback gZ (Space.completionSheafMap B S hS f T)
   obtain ⟨eWZ⟩ := nonempty_iso_pullback_of_isPullback_completionSheafMap B S hS hX' hX f T gZ ζ
@@ -288,23 +290,23 @@ hence quasi-compact. -/
 private theorem isQuasiCompactSpace_pullback_basicOpen_of_isIso
     {X' X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (T : Set (Space.points B S hS X)) (f : X' ⟶ X)
     (hU : IsIso (pullback.snd f (Space.openSubspaceOfPoints B S hS X Tᶜ).ι))
-    {A : Type u} [CommRing A] (hA : B.Contains (Spec (.of A)))
-    (str : Spec (.of A) ⟶ S) (ψ : yoneda.obj (affineOver B S hS hA str) ⟶ X)
+    {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (str : AlgebraicGeometry.Spec (.of A) ⟶ S) (ψ : yoneda.obj (affineOver B S hS hA str) ⟶ X)
     {T'' : Set ((BigFppfOver.toScheme B S hS).obj (affineOver B S hS hA str))}
     (hTpts : Space.pointsMap B S hS _ ψ ⁻¹' T =
       supportedPoints B S hS (affineOver B S hS hA str) T'')
     (s : A) (hs : ∀ p ∈ T'', s ∈ (show PrimeSpectrum A from p).asIdeal)
-    (hAs : B.Contains (Spec (.of (Localization.Away s)))) :
-    Space.IsQuasiCompactSpace B S hS (pullback f (yoneda.map
+    (hAs : B.Contains (AlgebraicGeometry.Spec (.of (Localization.Away s)))) :
+    Space.IsQuasiCompactSpace B S hS (Limits.pullback f (yoneda.map
       (Over.homMk (ObjectProperty.homMk
-        (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away s))))) rfl :
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away s))))) rfl :
         affineOver B S hS hAs
-          (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away s))) ≫ str) ⟶
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away s))) ≫ str) ⟶
           affineOver B S hS hA str) ≫ ψ)) := by
   let Ws := affineOver B S hS hAs
-    (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away s))) ≫ str)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away s))) ≫ str)
   let js : Ws ⟶ affineOver B S hS hA str := Over.homMk (ObjectProperty.homMk
-    (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away s))))) rfl
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away s))))) rfl
   have hjsRange : (show Set (PrimeSpectrum A) from
       Set.range ((BigFppfOver.toScheme B S hS).map js)) =
       (PrimeSpectrum.basicOpen s : Set (PrimeSpectrum A)) :=
@@ -338,7 +340,7 @@ private theorem isQuasiCompactSpace_pullback_basicOpen_of_isIso
     hisoU (Subfunctor.lift (yoneda.map js ≫ ψ) hsle) (Subfunctor.lift_ι _ _).symm
   exact Space.isQuasiCompactSpace_of_iso B S hS (asIso (pullback.snd f (yoneda.map js ≫ ψ))).symm
     (Space.isQuasiCompactSpace_yoneda_of_isAffine B S hS Ws
-      (inferInstanceAs (IsAffine (Spec (.of (Localization.Away s))))))
+      (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (Localization.Away s))))))
 
 /-- **The affine case of the converse of Stacks 0ARU.** Let `f : X' ⟶ X` be a morphism of
 algebraic spaces over `S` which is an isomorphism over the open subspace `U` with point set
@@ -356,9 +358,9 @@ theorem isQuasiCompactSpace_pullback_of_isQuasiCompact_completionSheafMap
     (T : Set (Space.points B S hS X)) (hT : IsClosed T) (f : X' ⟶ X)
     (hU : IsIso (pullback.snd f (Space.openSubspaceOfPoints B S hS X Tᶜ).ι))
     (hf : IsQuasiCompact B S hS (Space.completionSheafMap B S hS f T))
-    {A : Type u} [CommRing A] [IsNoetherianRing A] (hA : B.Contains (Spec (.of A)))
-    (str : Spec (.of A) ⟶ S) (ψ : yoneda.obj (affineOver B S hS hA str) ⟶ X) :
-    Space.IsQuasiCompactSpace B S hS (pullback f ψ) := by
+    {A : Type u} [CommRing A] [IsNoetherianRing A] (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (str : AlgebraicGeometry.Spec (.of A) ⟶ S) (ψ : yoneda.obj (affineOver B S hS hA str) ⟶ X) :
+    Space.IsQuasiCompactSpace B S hS (Limits.pullback f ψ) := by
   obtain ⟨T'', hT'', hTpts⟩ := exists_isClosed_preimage_eq_supportedPoints hT ψ
   let I : Ideal A := PrimeSpectrum.vanishingIdeal T''
   have hZT : PrimeSpectrum.zeroLocus (I : Set A) = T'' :=
@@ -366,9 +368,9 @@ theorem isQuasiCompactSpace_pullback_of_isQuasiCompact_completionSheafMap
   have hPre : Space.pointsMap B S hS _ ψ ⁻¹' T = zeroLocusPoints B S hS hA str I := by
     rw [hTpts, ← supportedPoints_zeroLocus, hZT]
   obtain ⟨t, ht⟩ := (IsNoetherian.noetherian I : I.FG)
-  have hAs : ∀ s : t, B.Contains (Spec (.of (Localization.Away (s : A)))) := fun s ↦
+  have hAs : ∀ s : t, B.Contains (AlgebraicGeometry.Spec (.of (Localization.Away (s : A)))) := fun s ↦
     Scheme.size_lt_of_isOpenImmersion
-      (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away (s : A))))) hA
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away (s : A))))) hA
   have hsI : ∀ s : t, (s : A) ∈ I := fun s ↦ ht ▸ Ideal.subset_span s.property
   have hs : ∀ s : t, ∀ p ∈ T'', (s : A) ∈ (show PrimeSpectrum A from p).asIdeal :=
     fun s p hp ↦ by rw [← hZT] at hp; exact hp (hsI s)
@@ -376,11 +378,11 @@ theorem isQuasiCompactSpace_pullback_of_isQuasiCompact_completionSheafMap
     (V := fun o ↦ o.elim
       ((BigAffineFppf.inclusion B S hS).obj (supportStage B S hS hA str I ⟨I, rfl⟩))
       fun s ↦ affineOver B S hS (hAs s)
-        (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away (s : A)))) ≫ str))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away (s : A)))) ≫ str))
     (fun
       | none => supportStageToAffine B S hS hA str I ⟨I, rfl⟩
       | some s => Over.homMk (ObjectProperty.homMk
-          (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away (s : A)))))) rfl)
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away (s : A)))))) rfl)
     (fun
       | none => isQuasiCompactSpace_pullback_supportStageToAffine B S hS hX' hX T f hf hA str ψ
           I hPre
@@ -420,11 +422,11 @@ theorem isQuasiCompact_of_isQuasiCompact_completionSheafMap
   let Y := (BigFppfOver.toScheme B S hS).obj V
   let K := Y.affineOpens
   let A : K → Type u := fun W ↦ Γ(Y, W.val)
-  have hopen : ∀ W : K, IsOpenImmersion (W.property.fromSpec : Spec (.of (A W)) ⟶ Y) := fun W ↦
-    IsAffineOpen.isOpenImmersion_fromSpec W.property
-  have hA : ∀ W : K, B.Contains (Spec (.of (A W))) := fun W ↦
-    Scheme.size_lt_of_isOpenImmersion (W.property.fromSpec : Spec (.of (A W)) ⟶ Y) V.left.property
-  let str : ∀ W : K, Spec (.of (A W)) ⟶ S := fun W ↦ W.property.fromSpec ≫ B.inclusion.map V.hom
+  have hopen : ∀ W : K, AlgebraicGeometry.IsOpenImmersion (W.property.fromSpec : AlgebraicGeometry.Spec (.of (A W)) ⟶ Y) := fun W ↦
+    AlgebraicGeometry.IsAffineOpen.isOpenImmersion_fromSpec W.property
+  have hA : ∀ W : K, B.Contains (AlgebraicGeometry.Spec (.of (A W))) := fun W ↦
+    Scheme.size_lt_of_isOpenImmersion (W.property.fromSpec : AlgebraicGeometry.Spec (.of (A W)) ⟶ Y) V.left.property
+  let str : ∀ W : K, AlgebraicGeometry.Spec (.of (A W)) ⟶ S := fun W ↦ W.property.fromSpec ≫ B.inclusion.map V.hom
   let ι : ∀ W : K, affineOver B S hS (hA W) (str W) ⟶ V := fun W ↦
     Over.homMk (ObjectProperty.homMk W.property.fromSpec) rfl
   have hιet : ∀ W : K, Space.IsEtale B S hS (yoneda.map (ι W) ≫ φ) := fun W ↦
@@ -432,23 +434,23 @@ theorem isQuasiCompact_of_isQuasiCompact_completionSheafMap
       ((Space.isEtale_iff_presheaf_of_yoneda B S hS _).2
         ((Space.presheaf_yoneda_map_etale_iff B S hS (ι W)).2 (by
           have := hopen W
-          exact (inferInstance : Etale (W.property.fromSpec : Spec (.of (A W)) ⟶ Y)))))
+          exact (inferInstance : AlgebraicGeometry.Etale (W.property.fromSpec : AlgebraicGeometry.Spec (.of (A W)) ⟶ Y)))))
       ((Space.isEtale_iff_presheaf_of_yoneda B S hS φ).2 hφE)
   refine Space.isQuasiCompact_pullback_snd_of_openCover B S hS f hX' hX V φ
     (fun W ↦ affineOver B S hS (hA W) (str W)) ι (fun W ↦ hopen W) (fun v ↦ ?_) (fun W ↦ ?_)
-  · obtain ⟨W, hW, hvW, -⟩ := exists_isAffineOpen_mem_and_subset (X := Y) (x := v) (U := ⊤)
+  · obtain ⟨W, hW, hvW, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := Y) (x := v) (U := ⊤)
       trivial
     exact ⟨⟨W, hW⟩, (Set.ext_iff.mp hW.range_fromSpec v).mpr hvW⟩
   · have hNoeth : IsNoetherianRing (A W) := by
-      have hloc : _root_.AlgebraicGeometry.IsLocallyNoetherian (Spec (.of (A W))) :=
+      have hloc : _root_.AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of (A W))) :=
         hXN (affineOver B S hS (hA W) (str W)) _ (hιet W)
-      have : _root_.AlgebraicGeometry.IsNoetherian (Spec (.of (A W))) := ⟨⟩
-      exact isNoetherian_Spec.mp this
+      have : _root_.AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.Spec (.of (A W))) := ⟨⟩
+      exact AlgebraicGeometry.isNoetherian_Spec.mp this
     exact Space.isQuasiCompact_of_isQuasiCompactSpace_of_isAffine
       (isAlgebraicSpace_pullback B S hS f _ hX' (isAlgebraicSpace_yoneda B S hS _) hX)
       (isQuasiCompactSpace_pullback_of_isQuasiCompact_completionSheafMap B S hS hX' hX T hT f
         hU hf (hA W) (str W) (yoneda.map (ι W) ≫ φ))
-      (affineOver B S hS (hA W) (str W)) (inferInstanceAs (IsAffine (Spec (.of (A W))))) _
+      (affineOver B S hS (hA W) (str W)) (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (A W))))) _
 
 /-! ### Stacks 0ARU -/
 
@@ -484,3 +486,4 @@ theorem isQuasiCompact_iff_isQuasiCompact_of_overIso
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

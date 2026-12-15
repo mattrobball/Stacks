@@ -157,16 +157,16 @@ theorem isZero_page_of_le {C : Type*} [Category* C] [Abelian C] {κ : Type*}
 which all differentials into and out of the bidegree vanish. -/
 theorem isZero_pageInfinity {C : Type*} [Category* C] [Abelian C] {κ : Type*}
     {cs : ℤ → ComplexShape κ} {r₀ : ℤ} (E : SpectralSequence C cs r₀) {r : ℤ} (hr : r₀ ≤ r)
-    (pq : κ) [E.HasPageInfinityAt pq] (hz : IsZero ((E.page r hr).X pq)) :
-    IsZero (E.pageInfinity pq) := by
-  have hsr : r ≤ max r (E.rMin pq) := le_max_left _ _
-  have hs0 : r₀ ≤ max r (E.rMin pq) := hr.trans hsr
-  have : E.HasEdgeMonoAtFrom pq (max r (E.rMin pq)) :=
-    ⟨(E.rToMin_LE_rMin pq).trans (le_max_right _ _)⟩
-  have : E.HasEdgeEpiAtFrom pq (max r (E.rMin pq)) :=
-    ⟨(E.rFromMin_LE_rMin pq).trans (le_max_right _ _)⟩
+    (pq : κ) [(CategoryTheory.SpectralSequence.HasPageInfinityAt E pq)] (hz : IsZero ((E.page r hr).X pq)) :
+    IsZero ((CategoryTheory.SpectralSequence.pageInfinity E pq)) := by
+  have hsr : r ≤ max r ((CategoryTheory.SpectralSequence.rMin E pq)) := le_max_left _ _
+  have hs0 : r₀ ≤ max r ((CategoryTheory.SpectralSequence.rMin E pq)) := hr.trans hsr
+  have : (CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E pq (max r ((CategoryTheory.SpectralSequence.rMin E pq)))) :=
+    ⟨((CategoryTheory.SpectralSequence.rToMin_LE_rMin E pq)).trans (le_max_right _ _)⟩
+  have : (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E pq (max r ((CategoryTheory.SpectralSequence.rMin E pq)))) :=
+    ⟨((CategoryTheory.SpectralSequence.rFromMin_LE_rMin E pq)).trans (le_max_right _ _)⟩
   exact IsZero.of_iso (isZero_page_of_le E hr pq hz _ hsr hs0)
-    (E.pageInfinityIso pq (max r (E.rMin pq)))
+    ((CategoryTheory.SpectralSequence.pageInfinityIso E pq (max r ((CategoryTheory.SpectralSequence.rMin E pq)))))
 
 /-- **A first-quadrant abutment vanishes in a total degree in which the second page vanishes.**
 Every graded piece of the finite filtration of `H^n` is a term of the infinity page in total
@@ -180,7 +180,7 @@ theorem isZero_of_isZero_pageTwo {C : Type*} [Category* C] [Abelian C]
   have hiso : ∀ p : ℕ, p ≤ n → IsIso (D.ι n p) := by
     intro p hp
     have hpq : p + (n - p) = n := by omega
-    have hinf : IsZero (E.pageInfinity (p, n - p)) :=
+    have hinf : IsZero ((CategoryTheory.SpectralSequence.pageInfinity E (p, n - p))) :=
       isZero_pageInfinity E (by norm_num) (p, n - p) (hz p (n - p) hpq)
     have hck : IsZero (cokernel (D.ι (p + (n - p)) p)) :=
       IsZero.of_iso hinf (D.gradedIso p (n - p)).symm
@@ -215,7 +215,7 @@ theorem isZero_rightDerived_comp {A B C : Type*} [Category* A] [Category* B] [Ca
     [HasDerivedCategory A] [HasDerivedCategory B] [HasDerivedCategory C]
     [EnoughInjectives A] [EnoughInjectives B]
     (F : A ⥤ B) (G : B ⥤ C) [F.Additive] [G.Additive] [PreservesFiniteLimits G]
-    (hFG : ∀ I : A, Injective I → G.rightAcyclic (F.obj I))
+    (hFG : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (F.obj I)))
     (a b : ℕ) (K : A)
     (hF : ∀ q : ℕ, a < q → IsZero ((F.rightDerived q).obj K))
     (hG : ∀ p q : ℕ, b < p → IsZero ((G.rightDerived p).obj ((F.rightDerived q).obj K)))
@@ -228,7 +228,7 @@ theorem isZero_rightDerived_comp {A B C : Type*} [Category* A] [Category* B] [Ca
   rcases lt_or_ge a q with hq | hq
   · rcases Nat.eq_zero_or_pos p with rfl | hp
     · exact IsZero.of_iso (G.map_isZero (hF q hq)) (G.rightDerivedZeroIsoSelf.app _)
-    · exact (rightAcyclic_iff_isZero_rightDerived G _).1
+    · exact (CategoryTheory.rightAcyclic_iff_isZero_rightDerived G _).1
         (Stacks.Cohomology.Leray.rightAcyclic_of_injective G _ (hF q hq).injective) p hp
   · exact hG p q (by omega)
 
@@ -290,7 +290,7 @@ theorem hasEtaleDirectImageBound_comp (f : X ⟶ Y) (g : Y ⟶ W) [QuasiCompact 
     · exact hg _
         (torsionSheafProperty_rightDerived_smallEtaleDirectImageAb.{u + 1, u} f q F hF) p hp
   exact IsZero.of_iso hcomp
-    ((Functor.rightDerivedIsoOfIso (etaleAbelianDirectImageCompIso.{u, u + 1} f g) i).app F).symm
+    ((CategoryTheory.Functor.rightDerivedIsoOfIso (etaleAbelianDirectImageCompIso.{u, u + 1} f g) i).app F).symm
 
 omit hDC in
 /-- A natural-number bound for the higher direct images gives the `ℕ∞`-valued bound of
@@ -300,7 +300,7 @@ theorem isEtaleHigherDirectImageBound_of_hasEtaleDirectImageBound (f : X ⟶ Y) 
     (h : HasEtaleDirectImageBound f a)
     [HasSheafify X.smallEtaleTopology AddCommGrpCat.{u + 1}]
     [HasSheafify Y.smallEtaleTopology AddCommGrpCat.{u + 1}] :
-    Scheme.Hom.IsEtaleHigherDirectImageBound f (a : ℕ∞) :=
+    AlgebraicGeometry.Scheme.Hom.IsEtaleHigherDirectImageBound f (a : ℕ∞) :=
   fun F hF i hi => h F hF i (by exact_mod_cast hi)
 
 /-! ### The fibre-dimension dévissage of [Stacks, Tag 095U] -/
@@ -401,9 +401,9 @@ theorem isZero_rightDerived_etaleAbelianDirectImage_of_isProper
     IsZero (((etaleAbelianDirectImage.{u, u + 1} f).rightDerived q).obj F) := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · have : IsFinite f :=
-      (isFinite_iff_isProper_and_forall_finite_preimage_singleton f).2
+      (AlgebraicGeometry.isFinite_iff_isProper_and_forall_finite_preimage_singleton f).2
         ⟨inferInstance, fun y =>
-          finite_preimage_singleton_of_topologicalKrullDim_fiber_le_zero f y (hdim y)⟩
+          AlgebraicGeometry.finite_preimage_singleton_of_topologicalKrullDim_fiber_le_zero f y (hdim y)⟩
     exact hasEtaleDirectImageBound_zero_of_isIntegralHom f F hF q (by omega)
   · obtain ⟨C, h, g, hfac, hqc, hqs, hlower, h03SC⟩ := hdev hn
     have := hqc
@@ -422,7 +422,7 @@ theorem isEtaleHigherDirectImageBound_of_isProper
       HasEtaleDirectImageBound h (2 * (n - 1)) ∧ HasEtaleDirectImageBound g 2)
     [HasSheafify X.smallEtaleTopology AddCommGrpCat.{u + 1}]
     [HasSheafify Y.smallEtaleTopology AddCommGrpCat.{u + 1}] :
-    Scheme.Hom.IsEtaleHigherDirectImageBound f ((2 * n : ℕ) : ℕ∞) :=
+    AlgebraicGeometry.Scheme.Hom.IsEtaleHigherDirectImageBound f ((2 * n : ℕ) : ℕ∞) :=
   isEtaleHigherDirectImageBound_of_hasEtaleDirectImageBound f (2 * n)
     (fun F hF q hq =>
       isZero_rightDerived_etaleAbelianDirectImage_of_isProper f n hdim hdev F hF q hq)

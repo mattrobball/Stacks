@@ -66,13 +66,15 @@ sections independent, as in the neighbouring differential graded files.
 * [Stacks Project, Tag 0FSG](https://stacks.math.columbia.edu/tag/0FSG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
 
 universe t a m v u t' a' m' v₁ u₁
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
@@ -266,3 +268,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

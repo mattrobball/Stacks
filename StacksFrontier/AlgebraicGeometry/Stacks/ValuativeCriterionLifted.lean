@@ -49,17 +49,19 @@ Algebraicity of the source and target is not needed to state the criterion and i
 * [Stacks Project, Tag 004B](https://stacks.math.columbia.edu/tag/004B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory CategoryTheory.Bicategory
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Represented categories at a larger morphism universe -/
 
@@ -67,10 +69,10 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 of the site, with its morphisms raised to the universe `max u v` by `CategoryTheory.ULiftHom`:
 the slice over `T` with its forgetful functor. -/
 abbrev liftedRepresentable (T : BigFppfOver B S hS) :
-    CatFiberedInGroupoids.{u, max u v, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk
-    (BasedCategory.ofFunctor (Functor.uliftHomProj.{u, u + 1, u, u + 1, v} (Over.forget T)))
-    (Functor.isFiberedInGroupoids_uliftHomProj _ (Functor.IsFiberedInGroupoids.over_forget T))
+    CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk
+    (BasedCategory.ofFunctor (CategoryTheory.Functor.uliftHomProj.{u, u + 1, u, u + 1, v} (Over.forget T)))
+    (CategoryTheory.Functor.isFiberedInGroupoids_uliftHomProj _ (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget T))
 
 /-- The functor between lifted represented categories induced by a map of site objects: the lift
 of `CategoryTheory.Over.map`. -/
@@ -89,20 +91,20 @@ abbrev liftedRepresentableMap {T T' : BigFppfOver B S hS} (h : T ⟶ T') :
 /-- The comparison `𝒞/T ⥤ ULiftHom (𝒞/T)` of the represented category with its lift, as a
 1-morphism over the site. -/
 abbrev liftedRepresentableUp (T : BigFppfOver B S hS) :
-    BasedCategory.slice T ⥤ᵇ (liftedRepresentable.{u, v} B S hS T).val where
+    CategoryTheory.BasedCategory.slice T ⥤ᵇ (liftedRepresentable.{u, v} B S hS T).val where
   toFunctor := (ULiftHom.up : Over T ⥤ ULiftHom.{v} (Over T))
   w := rfl
 
 /-- The comparison `ULiftHom (𝒞/T) ⥤ 𝒞/T` of the lift with the represented category, as a
 1-morphism over the site. -/
 abbrev liftedRepresentableDown (T : BigFppfOver B S hS) :
-    (liftedRepresentable.{u, v} B S hS T).val ⥤ᵇ BasedCategory.slice T where
+    (liftedRepresentable.{u, v} B S hS T).val ⥤ᵇ CategoryTheory.BasedCategory.slice T where
   toFunctor := (ULiftHom.down : ULiftHom.{v} (Over T) ⥤ Over T)
   w := rfl
 
 /-! ### The valuative square -/
 
-variable {𝒳 𝒴 : CatFiberedInGroupoids.{u, max u v, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- **Stacks 0CLK.** The solid part of a 2-commutative valuative square for a 1-morphism `f` of
 categories fibred in groupoids over the big fppf site of `S` whose morphisms live in the universe
@@ -125,32 +127,32 @@ structure LiftedValuativeSquare (f : 𝒳 ⟶ 𝒴) where
   [algebra : Algebra R K]
   [isFractionRing : IsFractionRing R K]
   /-- The spectrum of the valuation ring lies in the big fppf site. -/
-  ring_mem : B.Contains (Spec (.of R))
+  ring_mem : B.Contains (AlgebraicGeometry.Spec (.of R))
   /-- The spectrum of the fraction field lies in the big fppf site. -/
-  field_mem : B.Contains (Spec (.of K))
+  field_mem : B.Contains (AlgebraicGeometry.Spec (.of K))
   /-- The structure morphism of the spectrum of the valuation ring. -/
-  base : Spec (.of R) ⟶ S
+  base : AlgebraicGeometry.Spec (.of R) ⟶ S
   /-- The canonical map from the generic point to the spectrum of the valuation ring, read in the
   big fppf category over `S`. -/
   genericMap : siteObject B S hS field_mem
-      (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base) ⟶
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base) ⟶
     siteObject B S hS ring_mem base
   /-- The canonical map is the one induced by the inclusion of the valuation ring in its fraction
   field. -/
   genericMap_left : (B.inclusion).map genericMap.left =
-    Spec.map (CommRingCat.ofHom (algebraMap R K))
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))
   /-- The left edge of the square: the canonical map, read as a 1-morphism of categories fibred
   in groupoids. -/
   j : liftedRepresentable.{u, v} B S hS
       (siteObject B S hS field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base)) ⟶
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base)) ⟶
     liftedRepresentable.{u, v} B S hS (siteObject B S hS ring_mem base)
   /-- The left edge is the canonical map. -/
   j_canonical : j.hom.toFunctor = liftedOverMap.{u, v} B S hS genericMap
   /-- The generic point of `𝒳`. -/
   x : liftedRepresentable.{u, v} B S hS
       (siteObject B S hS field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base)) ⟶ 𝒳
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base)) ⟶ 𝒳
   /-- The special point of `𝒴`. -/
   y : liftedRepresentable.{u, v} B S hS (siteObject B S hS ring_mem base) ⟶ 𝒴
   /-- The 2-morphism making the square 2-commute. -/
@@ -190,60 +192,60 @@ structure DominatingExtension (q : LiftedValuativeSquare B S hS f) where
   fraction_comm :
     (algebraMap R' K').comp ringMap = fieldMap.comp (algebraMap q.R q.K)
   /-- The spectrum of the dominating valuation ring lies in the big fppf site. -/
-  ring_mem : B.Contains (Spec (.of R'))
+  ring_mem : B.Contains (AlgebraicGeometry.Spec (.of R'))
   /-- The spectrum of the extended fraction field lies in the big fppf site. -/
-  field_mem : B.Contains (Spec (.of K'))
+  field_mem : B.Contains (AlgebraicGeometry.Spec (.of K'))
   /-- The map of spectra of valuation rings, as a map of site objects. -/
   specialOver : siteObject B S hS ring_mem
-      (Spec.map (CommRingCat.ofHom ringMap) ≫ q.base) ⟶
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ringMap) ≫ q.base) ⟶
     siteObject B S hS q.ring_mem q.base
   /-- `specialOver` is the map induced by `ringMap`. -/
   specialOver_left : (B.inclusion).map specialOver.left =
-    Spec.map (CommRingCat.ofHom ringMap)
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom ringMap)
   /-- The map of spectra of fraction fields, as a map of site objects. -/
   genericOver : siteObject B S hS field_mem
-      (Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫
-        Spec.map (CommRingCat.ofHom ringMap) ≫ q.base) ⟶
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom ringMap) ≫ q.base) ⟶
     siteObject B S hS q.field_mem
-      (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)
   /-- `genericOver` is the map induced by `fieldMap`. -/
   genericOver_left : (B.inclusion).map genericOver.left =
-    Spec.map (CommRingCat.ofHom fieldMap)
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom fieldMap)
   /-- The canonical map of the extended square, as a map of site objects. -/
   genericMap : siteObject B S hS field_mem
-      (Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫
-        Spec.map (CommRingCat.ofHom ringMap) ≫ q.base) ⟶
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom ringMap) ≫ q.base) ⟶
     siteObject B S hS ring_mem
-      (Spec.map (CommRingCat.ofHom ringMap) ≫ q.base)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ringMap) ≫ q.base)
   /-- The canonical map of the extended square is the one induced by the inclusion of the
   dominating valuation ring in its fraction field. -/
   genericMap_left : (B.inclusion).map genericMap.left =
-    Spec.map (CommRingCat.ofHom (algebraMap R' K'))
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R' K'))
   /-- The left edge of the extended square. -/
   j : liftedRepresentable.{u, v} B S hS
       (siteObject B S hS field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫
-          Spec.map (CommRingCat.ofHom ringMap) ≫ q.base)) ⟶
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom ringMap) ≫ q.base)) ⟶
     liftedRepresentable.{u, v} B S hS
       (siteObject B S hS ring_mem
-        (Spec.map (CommRingCat.ofHom ringMap) ≫ q.base))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ringMap) ≫ q.base))
   /-- The left edge of the extended square is the canonical map. -/
   j_canonical : j.hom.toFunctor = liftedOverMap.{u, v} B S hS genericMap
   /-- The map from the extended special point to the original one. -/
   a : liftedRepresentable.{u, v} B S hS
       (siteObject B S hS ring_mem
-        (Spec.map (CommRingCat.ofHom ringMap) ≫ q.base)) ⟶
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ringMap) ≫ q.base)) ⟶
     liftedRepresentable.{u, v} B S hS (siteObject B S hS q.ring_mem q.base)
   /-- `a` is the map induced by `specialOver`. -/
   a_canonical : a.hom.toFunctor = liftedOverMap.{u, v} B S hS specialOver
   /-- The map from the extended generic point to the original one. -/
   k : liftedRepresentable.{u, v} B S hS
       (siteObject B S hS field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫
-          Spec.map (CommRingCat.ofHom ringMap) ≫ q.base)) ⟶
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom ringMap) ≫ q.base)) ⟶
     liftedRepresentable.{u, v} B S hS
       (siteObject B S hS q.field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))
   /-- `k` is the map induced by `genericOver`. -/
   k_canonical : k.hom.toFunctor = liftedOverMap.{u, v} B S hS genericOver
   /-- The 2-morphism filling the square of represented spectra. -/
@@ -273,7 +275,7 @@ passage to a dominating valuation ring. -/
 abbrev Existence (f : 𝒳 ⟶ 𝒴) : Prop :=
   ∀ q : LiftedValuativeSquare B S hS f,
     ∃ e : q.DominatingExtension,
-      Nonempty (DottedArrow (e.k ≫ q.x) e.j f (e.a ≫ q.y) e.inducedGamma)
+      Nonempty (CategoryTheory.DottedArrow (e.k ≫ q.x) e.j f (e.a ≫ q.y) e.inducedGamma)
 
 end LiftedValuativeCriterion
 
@@ -320,23 +322,23 @@ theorem nonempty_dottedArrow_liftedRepresentable_of_fiberObj
         ULift.up (Over.mkIdTerminal.from
           (ULiftHom.objDown.{u + 1, v} (j.hom.obj (ULiftHom.objUp.{u + 1, v} (Over.mk (𝟙 U))))))) ≫
         b) :
-    Nonempty (DottedArrow x j f y γ) := by
+    Nonempty (CategoryTheory.DottedArrow x j f y γ) := by
   obtain rfl : j = liftedRepresentableMap.{u, v} B S hS r :=
-    Bicategory.InducedBicategory.hom_ext (BasedCategory.BasedFunctor.ext' hj)
-  let G : BasedCategory.slice U ⥤ᵇ BasedCategory.ofFunctor 𝒳.val.p :=
+    Bicategory.InducedBicategory.hom_ext (CategoryTheory.BasedCategory.BasedFunctor.ext' hj)
+  let G : CategoryTheory.BasedCategory.slice U ⥤ᵇ BasedCategory.ofFunctor 𝒳.val.p :=
     BasedFunctor.comp (liftedRepresentableUp.{u, v} B S hS U) x.hom
-  let H : BasedCategory.slice V ⥤ᵇ BasedCategory.ofFunctor 𝒴.val.p :=
+  let H : CategoryTheory.BasedCategory.slice V ⥤ᵇ BasedCategory.ofFunctor 𝒴.val.p :=
     BasedFunctor.comp (liftedRepresentableUp.{u, v} B S hS V) y.hom
-  let γ' : BasedFunctor.comp (BasedFunctor.overMap r) H ⟶ BasedFunctor.comp G f.hom :=
+  let γ' : BasedFunctor.comp (CategoryTheory.BasedFunctor.overMap r) H ⟶ BasedFunctor.comp G f.hom :=
     { toNatTrans :=
         { app := fun z => γ.hom.app (ULiftHom.objUp.{u + 1, v} z)
           naturality := fun {z z'} φ => γ.hom.naturality (X := ULiftHom.objUp.{u + 1, v} z)
             (Y := ULiftHom.objUp.{u + 1, v} z') (ULift.up φ) }
       isHomLift' := fun z => γ.hom.isHomLift' (ULiftHom.objUp.{u + 1, v} z) }
-  obtain ⟨A, c, hc⟩ := Functor.TwoYoneda.exists_basedFunctor_unitHom
+  obtain ⟨A, c, hc⟩ := CategoryTheory.Functor.TwoYoneda.exists_basedFunctor_unitHom
     𝒳.val.p 𝒳.isFiberedInGroupoids Z hZ
   have hciso : IsIso c :=
-    Functor.isIso_of_fiber_isGroupoid (𝒳.isFiberedInGroupoids.fiber_isGroupoid V) c hc
+    CategoryTheory.Functor.isIso_of_fiber_isGroupoid (𝒳.isFiberedInGroupoids.fiber_isGroupoid V) c hc
   have hcinv : 𝒳.val.p.IsHomLift (𝟙 V) (inv c) :=
     have := hc
     IsHomLift.lift_id_inv_isIso 𝒳.val.p V c
@@ -347,7 +349,7 @@ theorem nonempty_dottedArrow_liftedRepresentable_of_fiberObj
     have := hb
     have := isHomLift_hom_map B S hS f hcinv
     IsHomLift.comp_lift_id_right 𝒴.val.p (𝟙 V) b (f.hom.map (inv c))
-  obtain ⟨α, β, he⟩ := Functor.TwoYoneda.exists_factorisation_of_unitHom
+  obtain ⟨α, β, he⟩ := CategoryTheory.Functor.TwoYoneda.exists_factorisation_of_unitHom
     𝒳.val.p 𝒴.val.p 𝒳.isFiberedInGroupoids 𝒴.isFiberedInGroupoids r f.hom γ' A
     (m ≫ inv c) hmc (b ≫ f.hom.map (inv c)) hbc (by
       refine Eq.trans (congrArg (fun t => γ.hom.app (ULiftHom.objUp.{u + 1, v} (Over.mk (𝟙 U))) ≫ t)
@@ -368,7 +370,7 @@ theorem nonempty_dottedArrow_liftedRepresentable_of_fiberObj
           naturality := fun {w w'} φ => β.naturality φ.down }
        isHomLift' := fun w => β.isHomLift' (ULiftHom.objDown.{u + 1, v} w) }⟩
   refine ⟨{ a := a, α := αd, β := βd, compat := ?_ }⟩
-  refine CatFiberedInGroupoids.hom₂_ext_app fun w => ?_
+  refine CategoryTheory.CatFiberedInGroupoids.hom₂_ext_app fun w => ?_
   change γ.hom.app w = β.app ((Over.map r).obj (ULiftHom.objDown.{u + 1, v} w)) ≫ 𝟙 _ ≫
     f.hom.map (α.app (ULiftHom.objDown.{u + 1, v} w))
   exact (he (ULiftHom.objDown.{u + 1, v} w)).trans
@@ -385,23 +387,23 @@ theorem nonempty_dottedArrow_liftedRepresentable_of_faithful
     (m : x.hom.obj (ULiftHom.objUp.{u + 1, v} (Over.mk (𝟙 U))) ⟶ Z) (hm : 𝒳.val.p.IsHomLift r m)
     (b : y.hom.obj (ULiftHom.objUp.{u + 1, v} (Over.mk (𝟙 V))) ⟶ f.hom.obj Z)
     (hb : 𝒴.val.p.IsHomLift (𝟙 V) b) :
-    Nonempty (DottedArrow x j f y γ) := by
+    Nonempty (CategoryTheory.DottedArrow x j f y γ) := by
   refine nonempty_dottedArrow_liftedRepresentable_of_fiberObj B S hS r hj Z hZ m hm b hb ?_
   obtain rfl : j = liftedRepresentableMap.{u, v} B S hS r :=
-    Bicategory.InducedBicategory.hom_ext (BasedCategory.BasedFunctor.ext' hj)
+    Bicategory.InducedBicategory.hom_ext (CategoryTheory.BasedCategory.BasedFunctor.ext' hj)
   have hfm := isHomLift_hom_map B S hS f hm
   have hl : 𝒴.val.p.IsHomLift r
       (γ.hom.app (ULiftHom.objUp.{u + 1, v} (Over.mk (𝟙 U))) ≫ f.hom.map m) :=
     @IsHomLift.comp_lift_id_left _ _ _ _ 𝒴.val.p _ _ _ _ _ r (f.hom.map m) hfm
       (γ.hom.app (ULiftHom.objUp.{u + 1, v} (Over.mk (𝟙 U))))
       (γ.hom.isHomLift' (ULiftHom.objUp.{u + 1, v} (Over.mk (𝟙 U))))
-  let H : BasedCategory.slice V ⥤ᵇ BasedCategory.ofFunctor 𝒴.val.p :=
+  let H : CategoryTheory.BasedCategory.slice V ⥤ᵇ BasedCategory.ofFunctor 𝒴.val.p :=
     BasedFunctor.comp (liftedRepresentableUp.{u, v} B S hS V) y.hom
   have hr : 𝒴.val.p.IsHomLift r
-      (H.map (Over.mkIdTerminal.from (Functor.TwoYoneda.unitOver r)) ≫ b) :=
+      (H.map (Over.mkIdTerminal.from (CategoryTheory.Functor.TwoYoneda.unitOver r)) ≫ b) :=
     @IsHomLift.comp_lift_id_right _ _ _ _ 𝒴.val.p _ _ _ _ _ r
-      (H.map (Over.mkIdTerminal.from (Functor.TwoYoneda.unitOver r)))
-      (Functor.TwoYoneda.isHomLift_map_from_mkIdTerminal_unitOver 𝒴.val.p r) b hb
+      (H.map (Over.mkIdTerminal.from (CategoryTheory.Functor.TwoYoneda.unitOver r)))
+      (CategoryTheory.Functor.TwoYoneda.isHomLift_map_from_mkIdTerminal_unitOver 𝒴.val.p r) b hb
   exact eq_of_isHomLift_of_faithful 𝒴.val.p r _ _ hl hr
 
 end DottedArrow
@@ -431,20 +433,20 @@ theorem LiftedValuativeSquare.trivialRingMap_eq : q.trivialRingMap = RingHom.id 
 /-- `Spec` of the ring map of the trivial extension, followed by the base morphism, is the base
 morphism. -/
 theorem LiftedValuativeSquare.spec_trivialRingMap_comp_base :
-    Spec.map (CommRingCat.ofHom q.trivialRingMap) ≫ q.base = q.base := by
-  rw [q.trivialRingMap_eq, CommRingCat.ofHom_id, Spec.map_id, Category.id_comp]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom q.trivialRingMap) ≫ q.base = q.base := by
+  rw [q.trivialRingMap_eq, CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id, Category.id_comp]
 
 /-- The compatibility making `trivialSpecialOver` a morphism over `S`. -/
 theorem LiftedValuativeSquare.trivialSpecialOver_w :
     𝟙 (B.obj q.ring_mem) ≫ (siteObject B S hS q.ring_mem q.base).hom =
       (siteObject B S hS q.ring_mem
-        (Spec.map (CommRingCat.ofHom q.trivialRingMap) ≫ q.base)).hom := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom q.trivialRingMap) ≫ q.base)).hom := by
   rw [q.spec_trivialRingMap_comp_base, Category.id_comp]
 
 /-- The identity of the spectrum of the valuation ring, from the site object of the base
 morphism of the trivial extension. -/
 noncomputable def LiftedValuativeSquare.trivialSpecialOver :
-    siteObject B S hS q.ring_mem (Spec.map (CommRingCat.ofHom q.trivialRingMap) ≫ q.base) ⟶
+    siteObject B S hS q.ring_mem (AlgebraicGeometry.Spec.map (CommRingCat.ofHom q.trivialRingMap) ≫ q.base) ⟶
       siteObject B S hS q.ring_mem q.base :=
   Over.homMk (𝟙 (B.obj q.ring_mem)) (q.trivialSpecialOver_w B S hS)
 
@@ -452,20 +454,20 @@ noncomputable def LiftedValuativeSquare.trivialSpecialOver :
 theorem LiftedValuativeSquare.trivialGenericOver_w :
     𝟙 (B.obj q.field_mem) ≫
         (siteObject B S hS q.field_mem
-          (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)).hom =
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)).hom =
       (siteObject B S hS q.field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫
-          Spec.map (CommRingCat.ofHom q.trivialRingMap) ≫ q.base)).hom := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom q.trivialRingMap) ≫ q.base)).hom := by
   rw [q.spec_trivialRingMap_comp_base, Category.id_comp]
 
 /-- The identity of the spectrum of the fraction field, between the two site objects the trivial
 extension produces. -/
 noncomputable def LiftedValuativeSquare.trivialGenericOver :
     siteObject B S hS q.field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫
-          Spec.map (CommRingCat.ofHom q.trivialRingMap) ≫ q.base) ⟶
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom q.trivialRingMap) ≫ q.base) ⟶
       siteObject B S hS q.field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base) :=
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base) :=
   Over.homMk (𝟙 (B.obj q.field_mem)) (q.trivialGenericOver_w B S hS)
 
 /-- The underlying morphism of schemes of the canonical map of `q`, typed by the two objects of
@@ -476,10 +478,10 @@ noncomputable abbrev LiftedValuativeSquare.genericMapLeft : B.obj q.field_mem �
 /-- The compatibility making `trivialGenericMap` a morphism over `S`. -/
 theorem LiftedValuativeSquare.trivialGenericMap_w :
     q.genericMapLeft B S hS ≫
-        (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom q.trivialRingMap) ≫ q.base) :
+        (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom q.trivialRingMap) ≫ q.base) :
           B.obj q.ring_mem ⟶ B.obj hS) =
-      (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫
-          Spec.map (CommRingCat.ofHom q.trivialRingMap) ≫ q.base) :
+      (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom q.trivialRingMap) ≫ q.base) :
         B.obj q.field_mem ⟶ B.obj hS) := by
   rw [q.spec_trivialRingMap_comp_base]
   exact Over.w q.genericMap
@@ -488,10 +490,10 @@ theorem LiftedValuativeSquare.trivialGenericMap_w :
 objects the trivial extension produces. -/
 noncomputable def LiftedValuativeSquare.trivialGenericMap :
     siteObject B S hS q.field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫
-          Spec.map (CommRingCat.ofHom q.trivialRingMap) ≫ q.base) ⟶
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom q.trivialRingMap) ≫ q.base) ⟶
       siteObject B S hS q.ring_mem
-        (Spec.map (CommRingCat.ofHom q.trivialRingMap) ≫ q.base) :=
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom q.trivialRingMap) ≫ q.base) :=
   Over.homMk (q.genericMapLeft B S hS) (q.trivialGenericMap_w B S hS)
 
 /-- The two composites around the square of spectra of the trivial extension agree. -/
@@ -508,7 +510,7 @@ theorem LiftedValuativeSquare.trivial_commute :
     liftedRepresentableMap.{u, v} B S hS (q.trivialGenericMap B S hS) ≫
         liftedRepresentableMap.{u, v} B S hS (q.trivialSpecialOver B S hS) =
       liftedRepresentableMap.{u, v} B S hS (q.trivialGenericOver B S hS) ≫ q.j := by
-  refine Bicategory.InducedBicategory.hom_ext (BasedCategory.BasedFunctor.ext' ?_)
+  refine Bicategory.InducedBicategory.hom_ext (CategoryTheory.BasedCategory.BasedFunctor.ext' ?_)
   change liftedOverMap.{u, v} B S hS (q.trivialGenericMap B S hS) ⋙
       liftedOverMap.{u, v} B S hS (q.trivialSpecialOver B S hS) =
     liftedOverMap.{u, v} B S hS (q.trivialGenericOver B S hS) ⋙ q.j.hom.toFunctor
@@ -527,25 +529,25 @@ theorem LiftedValuativeSquare.isLocalHom_trivialRingMap : IsLocalHom q.trivialRi
 /-- `trivialSpecialOver` is the map induced by the ring map of the trivial extension. -/
 theorem LiftedValuativeSquare.trivialSpecialOver_left :
     (B.inclusion).map (q.trivialSpecialOver B S hS).left =
-      Spec.map (CommRingCat.ofHom q.trivialRingMap) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom q.trivialRingMap) := by
   change B.inclusion.map (𝟙 (B.obj q.ring_mem)) = _
-  rw [CategoryTheory.Functor.map_id, q.trivialRingMap_eq, CommRingCat.ofHom_id, Spec.map_id]
+  rw [CategoryTheory.Functor.map_id, q.trivialRingMap_eq, CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id]
   rfl
 
 /-- `trivialGenericMap` is the map induced by `R ⟶ K`. -/
 theorem LiftedValuativeSquare.trivialGenericMap_left :
     (B.inclusion).map (q.trivialGenericMap B S hS).left =
-      Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) := by
   have h : B.inclusion.map (q.genericMapLeft B S hS) =
-      Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) := q.genericMap_left
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) := q.genericMap_left
   exact h
 
 /-- `trivialGenericOver` is the map induced by the identity of `K`. -/
 theorem LiftedValuativeSquare.trivialGenericOver_left :
     (B.inclusion).map (q.trivialGenericOver B S hS).left =
-      Spec.map (CommRingCat.ofHom (RingHom.id q.K)) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingHom.id q.K)) := by
   change B.inclusion.map (𝟙 (B.obj q.field_mem)) = _
-  rw [CategoryTheory.Functor.map_id, CommRingCat.ofHom_id, Spec.map_id]
+  rw [CategoryTheory.Functor.map_id, CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id]
   rfl
 
 /-- The square of rings of the trivial extension commutes. -/
@@ -584,3 +586,4 @@ end Trivial
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

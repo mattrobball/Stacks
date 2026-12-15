@@ -22,10 +22,11 @@ it but builds its restriction maps differently, so the kernel identifies the two
 tensor products of sections.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v₂ u₂ t
@@ -127,7 +128,7 @@ structure PushoutExtensionData (D : MorphismOfFirstOrderThickenings i) where
 namespace PushoutExtensionData
 
 variable {D : MorphismOfFirstOrderThickenings i} (dat : D.PushoutExtensionData)
-  (E₂ : Abelian.YonedaExtension ((SheafOfModules.restrictScalars D.ringMap₂).obj dat.F)
+  (E₂ : CategoryTheory.Abelian.YonedaExtension ((SheafOfModules.restrictScalars D.ringMap₂).obj dat.F)
     ((SheafOfModules.restrictScalars D.ringMap₂).obj dat.K₂) 0)
 
 /-- The map of kernel modules, read over the structure sheaf of the second thickening. -/
@@ -231,7 +232,7 @@ lemma pushout_shortExact :
 
 /-- The pushout, as an extension of `F` by `K₁` over the second thickening. -/
 noncomputable def pushoutExtension :
-    Abelian.YonedaExtension ((SheafOfModules.restrictScalars D.ringMap₂).obj dat.F)
+    CategoryTheory.Abelian.YonedaExtension ((SheafOfModules.restrictScalars D.ringMap₂).obj dat.F)
       ((SheafOfModules.restrictScalars D.ringMap₂).obj dat.K₁) 0 where
   Z := ComposableArrows.mk₀ (dat.pushoutModule E₂)
   f := dat.pushoutIncl E₂
@@ -481,3 +482,4 @@ end PushoutExtension
 end Deformation.ToposThickening
 
 end
+end Stacks

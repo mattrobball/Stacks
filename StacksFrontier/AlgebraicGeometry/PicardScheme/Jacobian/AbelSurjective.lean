@@ -29,34 +29,34 @@ universe u
 namespace Stacks.RigidifiedPicard
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f]
-  [GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f]
+  [AlgebraicGeometry.GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f]
   (hdimX : topologicalKrullDim X ≤ 1)
   (hdim : ∀ s : Spec (.of k), topologicalKrullDim ↥(f.fiber s) ≤ 1)
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ f = 𝟙 _) (P : Grp (Over (Spec (.of k))))
   (e : yonedaGrp.obj P ≅ functor f σ hσ) {d : ℕ} {H : Over (Spec (.of k))}
   (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f) H d)
 
-omit [Smooth f] [GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
+omit [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
 include hdimX in
 /-- The base change of `X` to a field has dimension at most one. -/
 theorem topologicalKrullDim_bc_spec_le {Ω : Type u} [Field Ω]
     (g : Spec (.of Ω) ⟶ Spec (.of k)) : topologicalKrullDim (bc f (Over.mk g)) ≤ 1 := by
   obtain ⟨φ, rfl⟩ := Spec.map_surjective g
   let : Algebra k Ω := φ.hom.toAlgebra
-  exact (topologicalKrullDim_baseChange k Ω (pullback.fst f _) (pullback.snd f _) f
+  exact (AlgebraicGeometry.topologicalKrullDim_baseChange k Ω (pullback.fst f _) (pullback.snd f _) f
     (IsPullback.of_hasPullback f (Spec.map (CommRingCat.ofHom (algebraMap k Ω))))).trans_le hdimX
 
-omit [Smooth f] [GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
+omit [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
 /-- The base change of `X` to a field has the genus of `X`. -/
 theorem genus_bc_spec {Ω : Type u} [Field Ω] (g : Spec (.of Ω) ⟶ Spec (.of k)) :
-    genus (bcProj f (Over.mk g)) = genus f := by
+    AlgebraicGeometry.genus (bcProj f (Over.mk g)) = AlgebraicGeometry.genus f := by
   obtain ⟨φ, rfl⟩ := Spec.map_surjective g
-  exact genus_eq_of_isPullback k Ω φ.hom (pullback.fst f _) (pullback.snd f _) f
+  exact AlgebraicGeometry.genus_eq_of_isPullback k Ω φ.hom (pullback.fst f _) (pullback.snd f _) f
     (IsPullback.of_hasPullback f _)
 
 include hdimX in
 /-- **[Stacks, Tag 0BA0] (5), surjectivity of `γ_d` onto `P^d` for `d ≥ g`.** -/
-theorem degreeLocus_subset_range_abelMorphismFull (hd : genus f ≤ d) :
+theorem degreeLocus_subset_range_abelMorphismFull (hd : AlgebraicGeometry.genus f ≤ d) :
     (degreeLocus f hdim σ hσ P e d : Set P.X.left) ⊆
       Set.range (abelMorphismFull f σ hσ hH P e).left := by
   intro y hy
@@ -66,7 +66,7 @@ theorem degreeLocus_subset_range_abelMorphismFull (hd : genus f ≤ d) :
       P.X.left.fromSpecResidueField y
   let g : Spec (.of Ω) ⟶ Spec (.of k) := b₀ ≫ P.X.hom
   let b : Over.mk g ⟶ P.X := Over.homMk b₀ rfl
-  have : IsIntegral (bc f (Over.mk g)) := isIntegral_bc_spec f g
+  have : AlgebraicGeometry.IsIntegral (bc f (Over.mk g)) := isIntegral_bc_spec f g
   have := isIso_globalSections_bc_spec f g
   obtain ⟨t⟩ : Nonempty (Spec (.of Ω)) := inferInstanceAs (Nonempty (PrimeSpectrum Ω))
   have hbt : b₀ t = y := by
@@ -77,7 +77,7 @@ theorem degreeLocus_subset_range_abelMorphismFull (hd : genus f ≤ d) :
   have : Subsingleton (Over.mk g).left := inferInstanceAs (Subsingleton (Spec (.of Ω)))
   have hdim' := topologicalKrullDim_fiber_bcProj_le f hdim (Over.mk g)
   set c := classOfElt f σ hσ (homElt f σ hσ P e b)
-  have hcd : invertibleCurveDegreeHom Ω (bcProj f (Over.mk g)) hdim₀ c = d := by
+  have hcd : AlgebraicGeometry.invertibleCurveDegreeHom Ω (bcProj f (Over.mk g)) hdim₀ c = d := by
     rw [← relativeInvertibleDegreeHomAt_eq_invertibleCurveDegreeHom (bcProj f (Over.mk g)) hdim'
       hdim₀ t]
     exact (range_subset_degreeLocus_iff f hdim σ hσ P e b d).1 (by
@@ -85,11 +85,11 @@ theorem degreeLocus_subset_range_abelMorphismFull (hd : genus f ≤ d) :
       obtain rfl : t' = t := Subsingleton.elim _ _
       change b₀ t' ∈ _
       rwa [hbt]) t
-  have hdeg : (genus (bcProj f (Over.mk g)) : ℤ) ≤
-      invertibleCurveDegreeHom Ω (bcProj f (Over.mk g)) hdim₀ c := by
+  have hdeg : (AlgebraicGeometry.genus (bcProj f (Over.mk g)) : ℤ) ≤
+      AlgebraicGeometry.invertibleCurveDegreeHom Ω (bcProj f (Over.mk g)) hdim₀ c := by
     rw [hcd, genus_bc_spec]; exact_mod_cast hd
   obtain ⟨D, hD, d', hrank, hd', hclass⟩ :=
-    exists_isEffectiveCartierDivisor_picardClass_eq Ω (bcProj f (Over.mk g)) hdim₀ c hdeg
+    AlgebraicGeometry.exists_isEffectiveCartierDivisor_picardClass_eq Ω (bcProj f (Over.mk g)) hdim₀ c hdeg
   have hdd : d' = d := by rw [hcd] at hd'; exact_mod_cast hd'
   let Z : Stacks.Hilbert.HilbertFamily (Over.mk f) (Over.mk g) d := ⟨D, hdd ▸ hrank⟩
   let m : Over.mk g ⟶ H := hH.family.symm Z

@@ -57,7 +57,8 @@ small — is that of
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u v
 
@@ -66,7 +67,7 @@ namespace AlgebraicGeometry.Stack
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{u} 𝒳] [EssentiallySmall.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 attribute [local instance 10] hasSheafifyEssentiallySmallSite
 attribute [local instance] FibredSite.wEqualsLocallyBijective_associatedTopology
@@ -101,9 +102,9 @@ def globalSectionsIsoEtaleComparisonPushforward :
 /-- Sections over an object `x` on the fppf site of `𝒳` are sections over `x` on the étale site
 of the direct image `ε_*`. -/
 def evaluationIsoEtaleComparisonPushforward (x : 𝒳) :
-    SheafOfModules.evaluation.{u} (fppfSiteRingSheaf B S hS p hp) (op x) ≅
+    _root_.SheafOfModules.evaluation.{u} (fppfSiteRingSheaf B S hS p hp) (op x) ≅
       etaleComparisonPushforward B S hS p hp ⋙
-        SheafOfModules.evaluation.{u} (etaleSiteRingSheaf B S hS p hp) (op x) :=
+        _root_.SheafOfModules.evaluation.{u} (etaleSiteRingSheaf B S hS p hp) (op x) :=
   Stacks.SheafOfModules.evaluationIsoComparisonPushforward
     (BigFppfOver.associatedTopology_le_fppf B S hS p .etale) (fppfSiteRingSheaf B S hS p hp) (op x)
 
@@ -132,13 +133,13 @@ def globalCohomologyIsoEtale (n : ℕ) :
 /-- `H^n_{fppf}(x, ℱ) ≅ H^n_{étale}(x, ε_*ℱ)` for the module `ℱ` of Stacks 075R and an object
 `x` of `𝒳`. -/
 def objectCohomologyIsoEtale (x : 𝒳) (n : ℕ) :
-    ((SheafOfModules.evaluation.{u} (fppfSiteRingSheaf B S hS p hp) (op x)).rightDerived n).obj
+    ((_root_.SheafOfModules.evaluation.{u} (fppfSiteRingSheaf B S hS p hp) (op x)).rightDerived n).obj
         (lqcFbcModule B E h S hS p hp F hlqc hbc) ≅
-      ((SheafOfModules.evaluation.{u} (etaleSiteRingSheaf B S hS p hp) (op x)).rightDerived n).obj
+      ((_root_.SheafOfModules.evaluation.{u} (etaleSiteRingSheaf B S hS p hp) (op x)).rightDerived n).obj
         ((etaleComparisonPushforward B S hS p hp).obj (lqcFbcModule B E h S hS p hp F hlqc hbc)) :=
   @Stacks.RightDerivedComp.objIsoOfIso _ _ _ _ _ _ _ _ _ _ _
     (etaleComparisonPushforward B S hS p hp) _ _ _
-    (SheafOfModules.evaluation.{u} (etaleSiteRingSheaf B S hS p hp) (op x)) _ _
+    (_root_.SheafOfModules.evaluation.{u} (etaleSiteRingSheaf B S hS p hp) (op x)) _ _
     (Stacks.Cohomology.AcyclicCover.evaluation_additive _ _)
     (evaluationIsoEtaleComparisonPushforward B S hS p hp x) _
     (isZero_rightDerived_etaleComparisonPushforward_lqcFbcModule B E h S hS p hp F hlqc hbc) n
@@ -163,15 +164,15 @@ def globalDerivedSectionsIsoEtale :
 /-- `RΓ_{fppf}(x, ℱ) ≅ RΓ_{étale}(x, ε_*ℱ)` for the module `ℱ` of Stacks 075R and an object `x`
 of `𝒳`, as complexes up to homotopy. -/
 def objectDerivedSectionsIsoEtale (x : 𝒳) :
-    (SheafOfModules.evaluation.{u} (fppfSiteRingSheaf B S hS p hp)
+    (_root_.SheafOfModules.evaluation.{u} (fppfSiteRingSheaf B S hS p hp)
         (op x)).rightDerivedToHomotopyCategory.obj
         (lqcFbcModule B E h S hS p hp F hlqc hbc) ≅
-      (SheafOfModules.evaluation.{u} (etaleSiteRingSheaf B S hS p hp)
+      (_root_.SheafOfModules.evaluation.{u} (etaleSiteRingSheaf B S hS p hp)
           (op x)).rightDerivedToHomotopyCategory.obj
         ((etaleComparisonPushforward B S hS p hp).obj (lqcFbcModule B E h S hS p hp F hlqc hbc)) :=
   @Stacks.RightDerivedComp.homotopyCategoryObjIsoOfIso _ _ _ _ _ _ _ _ _ _ _
     (etaleComparisonPushforward B S hS p hp) _ _ _
-    (SheafOfModules.evaluation.{u} (etaleSiteRingSheaf B S hS p hp) (op x)) _ _
+    (_root_.SheafOfModules.evaluation.{u} (etaleSiteRingSheaf B S hS p hp) (op x)) _ _
     (Stacks.Cohomology.AcyclicCover.evaluation_additive _ _)
     (evaluationIsoEtaleComparisonPushforward B S hS p hp x) _
     (isZero_rightDerived_etaleComparisonPushforward_lqcFbcModule B E h S hS p hp F hlqc hbc)
@@ -205,9 +206,9 @@ theorem nonempty_fppfCohomologyIso_etaleCohomology_lqcFbcModule :
         ((etaleComparisonPushforward B S hS p hp).obj
           (lqcFbcModule B E h S hS p hp F hlqc hbc)))) ∧
     (∀ (x : 𝒳) (n : ℕ), Nonempty
-      (((SheafOfModules.evaluation.{u} (fppfSiteRingSheaf B S hS p hp) (op x)).rightDerived n).obj
+      (((_root_.SheafOfModules.evaluation.{u} (fppfSiteRingSheaf B S hS p hp) (op x)).rightDerived n).obj
         (lqcFbcModule B E h S hS p hp F hlqc hbc) ≅
-      ((SheafOfModules.evaluation.{u} (etaleSiteRingSheaf B S hS p hp) (op x)).rightDerived n).obj
+      ((_root_.SheafOfModules.evaluation.{u} (etaleSiteRingSheaf B S hS p hp) (op x)).rightDerived n).obj
         ((etaleComparisonPushforward B S hS p hp).obj
           (lqcFbcModule B E h S hS p hp F hlqc hbc)))) ∧
     Nonempty ((Stacks.Cohomology.SiteModules.globalSectionsFunctor.{v, u, u, u}
@@ -218,10 +219,10 @@ theorem nonempty_fppfCohomologyIso_etaleCohomology_lqcFbcModule :
         ((etaleComparisonPushforward B S hS p hp).obj
           (lqcFbcModule B E h S hS p hp F hlqc hbc))) ∧
     (∀ x : 𝒳, Nonempty
-      ((SheafOfModules.evaluation.{u} (fppfSiteRingSheaf B S hS p hp)
+      ((_root_.SheafOfModules.evaluation.{u} (fppfSiteRingSheaf B S hS p hp)
           (op x)).rightDerivedToHomotopyCategory.obj
         (lqcFbcModule B E h S hS p hp F hlqc hbc) ≅
-      (SheafOfModules.evaluation.{u} (etaleSiteRingSheaf B S hS p hp)
+      (_root_.SheafOfModules.evaluation.{u} (etaleSiteRingSheaf B S hS p hp)
           (op x)).rightDerivedToHomotopyCategory.obj
         ((etaleComparisonPushforward B S hS p hp).obj
           (lqcFbcModule B E h S hS p hp F hlqc hbc)))) :=
@@ -231,3 +232,4 @@ theorem nonempty_fppfCohomologyIso_etaleCohomology_lqcFbcModule :
     fun x => ⟨objectDerivedSectionsIsoEtale B E h S hS p hp F hlqc hbc x⟩⟩
 
 end AlgebraicGeometry.Stack
+end Stacks

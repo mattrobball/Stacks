@@ -39,11 +39,13 @@ In Situation 07UY the cohomology hypothesis is that of the situation itself, at
 * [Stacks Project, Tag 07VP](https://stacks.math.columbia.edu/tag/07VP)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 07V6 "first sentence: a quasi-compact and quasi-separated algebraic space is \
 affine iff the higher cohomology of its quasi-coherent modules vanishes"
@@ -71,3 +73,4 @@ end CohomologyVanishingSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

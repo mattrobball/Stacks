@@ -39,7 +39,7 @@ universe u v
 
 /-- **The kernel of reducing the coefficients of a polynomial consists of nilpotents**, when the
 ideal killed in the base does. -/
-theorem MvPolynomial.ker_map_quotientMk_le_nilradical {A : Type*} [CommRing A] {σ : Type*}
+theorem _root_.Stacks.MvPolynomial.ker_map_quotientMk_le_nilradical {A : Type*} [CommRing A] {σ : Type*}
     {I : Ideal A} (hI : I ≤ nilradical A) :
     RingHom.ker (MvPolynomial.map (Ideal.Quotient.mk I) :
         MvPolynomial σ A →+* MvPolynomial σ (A ⧸ I)) ≤
@@ -52,16 +52,16 @@ theorem MvPolynomial.ker_map_quotientMk_le_nilradical {A : Type*} [CommRing A] {
     Finsupp.zero_apply]
 
 /-- **Reducing the coefficients of a quotient of a polynomial ring.** -/
-def MvPolynomial.quotientMapQuotientMk {A : Type*} [CommRing A] {σ : Type*} (I : Ideal A)
+def _root_.Stacks.MvPolynomial.quotientMapQuotientMk {A : Type*} [CommRing A] {σ : Type*} (I : Ideal A)
     (J : Ideal (MvPolynomial σ A)) :
     (MvPolynomial σ A ⧸ J) →+*
       (MvPolynomial σ (A ⧸ I) ⧸ J.map (MvPolynomial.map (Ideal.Quotient.mk I))) :=
   Ideal.quotientMap _ (MvPolynomial.map (Ideal.Quotient.mk I)) Ideal.le_comap_map
 
 /-- Reducing the coefficients of a quotient of a polynomial ring is surjective. -/
-theorem MvPolynomial.quotientMapQuotientMk_surjective {A : Type*} [CommRing A] {σ : Type*}
+theorem _root_.Stacks.MvPolynomial.quotientMapQuotientMk_surjective {A : Type*} [CommRing A] {σ : Type*}
     (I : Ideal A) (J : Ideal (MvPolynomial σ A)) :
-    Function.Surjective (MvPolynomial.quotientMapQuotientMk I J) := by
+    Function.Surjective (Stacks.MvPolynomial.quotientMapQuotientMk I J) := by
   intro z
   obtain ⟨q, rfl⟩ := Ideal.Quotient.mk_surjective z
   obtain ⟨p, rfl⟩ := MvPolynomial.map_surjective (Ideal.Quotient.mk I)
@@ -70,18 +70,18 @@ theorem MvPolynomial.quotientMapQuotientMk_surjective {A : Type*} [CommRing A] {
 
 /-- **Reducing the coefficients of a quotient of a polynomial ring has nilpotent kernel**, when
 the ideal killed in the base consists of nilpotents. -/
-theorem MvPolynomial.ker_quotientMapQuotientMk_le_nilradical {A : Type*} [CommRing A] {σ : Type*}
+theorem _root_.Stacks.MvPolynomial.ker_quotientMapQuotientMk_le_nilradical {A : Type*} [CommRing A] {σ : Type*}
     {I : Ideal A} (hI : I ≤ nilradical A) (J : Ideal (MvPolynomial σ A)) :
-    RingHom.ker (MvPolynomial.quotientMapQuotientMk I J) ≤ nilradical (MvPolynomial σ A ⧸ J) := by
+    RingHom.ker (Stacks.MvPolynomial.quotientMapQuotientMk I J) ≤ nilradical (MvPolynomial σ A ⧸ J) := by
   intro z hz
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective z
-  rw [RingHom.mem_ker, MvPolynomial.quotientMapQuotientMk, Ideal.quotientMap_mk,
+  rw [RingHom.mem_ker, Stacks.MvPolynomial.quotientMapQuotientMk, Ideal.quotientMap_mk,
     Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_comap.symm,
     Ideal.comap_map_of_surjective _
       (MvPolynomial.map_surjective (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective)] at hz
   obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.mp hz
   rw [mem_nilradical, map_add, Ideal.Quotient.eq_zero_iff_mem.mpr ha, zero_add]
-  exact (mem_nilradical.mp (MvPolynomial.ker_map_quotientMk_le_nilradical hI hb)).map
+  exact (mem_nilradical.mp (Stacks.MvPolynomial.ker_map_quotientMk_le_nilradical hI hb)).map
     (Ideal.Quotient.mk J)
 
 namespace Stacks.Bertini.FamilyDivisors
@@ -148,7 +148,7 @@ theorem exists_surjective_ker_le_nilradical_reducedChartDivisorRing (c : D.Chart
 `Stacks.Bertini.FamilyDivisors.reducedChartDivisorReduction` is exactly the nilradical of the
 chart ring. -/
 theorem ker_reducedChartDivisorReduction (c : D.Chart)
-    [IsReduced (reducedChartDivisorRing c)] :
+    [_root_.IsReduced (reducedChartDivisorRing c)] :
     RingHom.ker (reducedChartDivisorReduction c) = nilradical (chartDivisorRing c) := by
   refine le_antisymm (ker_reducedChartDivisorReduction_le c) fun z hz ↦ ?_
   rw [RingHom.mem_ker]
@@ -158,7 +158,7 @@ theorem ker_reducedChartDivisorReduction (c : D.Chart)
 `Γ(H_univ, chart)` by its nilradical is the ring `A[xⱼ]/(∑ⱼ xⱼ f̄ⱼ)` over the reduced chart
 ring. -/
 def nilradicalQuotEquivReducedChartDivisorRing (c : D.Chart)
-    [IsReduced (reducedChartDivisorRing c)] :
+    [_root_.IsReduced (reducedChartDivisorRing c)] :
     (chartDivisorRing c ⧸ nilradical (chartDivisorRing c)) ≃+* reducedChartDivisorRing c :=
   (Ideal.quotEquivOfEq (ker_reducedChartDivisorReduction c).symm).trans
     (RingHom.quotientKerEquivOfSurjective (surjective_reducedChartDivisorReduction c))
@@ -167,7 +167,7 @@ def nilradicalQuotEquivReducedChartDivisorRing (c : D.Chart)
 `reducedChartDivisorReduction`. -/
 @[simp]
 theorem nilradicalQuotEquivReducedChartDivisorRing_mk (c : D.Chart)
-    [IsReduced (reducedChartDivisorRing c)] (z : chartDivisorRing c) :
+    [_root_.IsReduced (reducedChartDivisorRing c)] (z : chartDivisorRing c) :
     nilradicalQuotEquivReducedChartDivisorRing c (Ideal.Quotient.mk _ z) =
       reducedChartDivisorReduction c z :=
   rfl

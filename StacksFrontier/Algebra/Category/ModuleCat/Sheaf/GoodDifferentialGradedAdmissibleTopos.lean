@@ -60,14 +60,16 @@ addition; in particular no sheafification of types on `Y` is assumed.
 * [Stacks Project, Tag 0FSA](https://stacks.math.columbia.edu/tag/0FSA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 open Stacks.Sheaves.RingedToposModules
 
 universe w v₁ u₁ v₂ u₂
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 section Predicate
 
@@ -76,7 +78,7 @@ variable {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, w}}
   [Y.J.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
   [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify Y.J AddCommGrpCat.{w}]
-  {A : DifferentialGradedAlgebra.{w, w} (toRingCat Y.J Y.O)}
+  {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
@@ -183,3 +185,4 @@ end Predicate
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

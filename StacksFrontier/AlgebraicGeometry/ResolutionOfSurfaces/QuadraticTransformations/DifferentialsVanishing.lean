@@ -55,8 +55,8 @@ arrow is stated.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
-open RingedSpaceModuleAdjunction (toShHomIso)
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction (toShHomIso)
 
 universe u
 
@@ -80,7 +80,7 @@ public def ConormalSequenceSecondArrow : Prop :=
   ∀ {Z X Y : Scheme.{u}} (i : Z ⟶ X) (j : Z ⟶ Y) (p : X ⟶ Y) [IsImmersion i] [IsImmersion j]
     (h : i ≫ p = j),
     ∃ ψ : Stacks.Conormal.conormalSheaf i ⟶
-        (modulePullback i.toLRSHom.toShHom).obj (Scheme.Hom.relativeDifferentials p),
+        (modulePullback i.toLRSHom.toShHom).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p),
       Epi ψ ∧ Stacks.ConormalSequenceTwoImmersions.conormalTransitivityMap i j p h ≫ ψ = 0
 
 /-! ### The vanishing -/
@@ -91,7 +91,7 @@ public theorem isZero_pullback_relativeDifferentials_of_epi
     (hsec : ConormalSequenceSecondArrow.{u}) {Z X Y : Scheme.{u}} (i : Z ⟶ X) (j : Z ⟶ Y)
     (p : X ⟶ Y) [IsImmersion i] [IsImmersion j] (h : i ≫ p = j)
     (hepi : Epi (Stacks.ConormalSequenceTwoImmersions.conormalTransitivityMap i j p h)) :
-    IsZero ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p)) := by
+    IsZero ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)) := by
   obtain ⟨ψ, hψepi, hψ0⟩ := hsec i j p h
   have hzero : ψ = 0 := by
     refine (cancel_epi
@@ -99,7 +99,7 @@ public theorem isZero_pullback_relativeDifferentials_of_epi
     rw [hψ0, comp_zero]
   rw [hzero] at hψepi
   have hgoal : IsZero ((modulePullback i.toLRSHom.toShHom).obj
-      (Scheme.Hom.relativeDifferentials p)) :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)) :=
     IsZero.of_epi_zero (Stacks.Conormal.conormalSheaf i) _
   exact hgoal
 
@@ -112,13 +112,13 @@ projective line. -/
 public theorem isZero_pullback_relativeDifferentials_of_ne_zero (k : Type u) [Field k]
     (hk : NonzeroTwistEndoIsIso k) (hsec : ConormalSequenceSecondArrow.{u}) (d : ℤ)
     {E X' Y' : Scheme.{u}} (i : E ⟶ X') (j : E ⟶ Y') (f' : X' ⟶ Y')
-    [IsImmersion i] [IsImmersion j] (h : i ≫ f' = j) (ε : projectiveLineProj k ≅ E)
+    [IsImmersion i] [IsImmersion j] (h : i ≫ f' = j) (ε : AlgebraicGeometry.projectiveLineProj k ≅ E)
     (α : (modulePullback (toShHomIso ε).hom).obj (Stacks.Conormal.conormalSheaf j) ≅
       projectiveLineTwist k d)
     (β : (modulePullback (toShHomIso ε).hom).obj (Stacks.Conormal.conormalSheaf i) ≅
       projectiveLineTwist k d)
     (hne : Stacks.ConormalSequenceTwoImmersions.conormalTransitivityMap i j f' h ≠ 0) :
-    IsZero ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials f')) :=
+    IsZero ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f')) :=
   have : IsIso (Stacks.ConormalSequenceTwoImmersions.conormalTransitivityMap i j f' h) :=
     isIso_conormalTransitivityMap_of_ne_zero k hk d i j f' h ε α β hne
   isZero_pullback_relativeDifferentials_of_epi hsec i j f' h inferInstance

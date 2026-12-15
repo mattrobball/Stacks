@@ -39,10 +39,11 @@ with composition of the morphism `f`.
 * [Stacks Project, Tag 02KG](https://stacks.math.columbia.edu/tag/02KG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open AlgebraicGeometry AlgebraicGeometry.IntegralTransformQcoh
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
+open _root_.AlgebraicGeometry AlgebraicGeometry.IntegralTransformQcoh
 open RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ProjectionFormula
 open Stacks.SheafOfModules.TensorStalkRingedSpace
@@ -655,3 +656,4 @@ end SourceChangeComp
 end AlgebraicGeometry
 
 end
+end Stacks

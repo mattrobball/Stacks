@@ -46,6 +46,7 @@ The source's, through Stacks 08IS
 * [Stacks Project, Tag 08IS](https://stacks.math.columbia.edu/tag/08IS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -59,11 +60,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open DerivedCategoryB
 
@@ -71,7 +73,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] smallEtaleRingedSite_essentiallySmall
   Stacks.hasSheafCompose_forget₂_commRingCat pointTopology isGrothendieckAbelian_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 /-- **The hypotheses on `𝒢^•` in Stacks 0DKJ**: a bounded complex of coherent `𝒪_X`-modules, flat
 over `Y` (Stacks 05VV), whose support is contained in a closed subset of `|X|` proper over `Y`
@@ -95,7 +97,7 @@ complex of coherent `𝒪_X`-modules, flat over `Y`, with support proper over `Y
 `Rf_*(E ⊗^L_{𝒪_X} 𝒢^•)` is a perfect object of `D(𝒪_Y)`, for any derived tensor product
 `⊗^L` on `D(𝒪_X)`. -/
 @[stacks 0DKJ]
-theorem isPerfect_derivedModulePushforward_derivedTensor (hTop : B.Contains (⊤_ Scheme.{u}))
+theorem isPerfect_derivedModulePushforward_derivedTensor (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (hY : IsNoetherian B S hS hTop Y.obj)
     (T : Stacks.SheafOfModules.DerivedTensorProduct.{u + 1, u, u, u + 1}
@@ -139,3 +141,4 @@ theorem isPerfect_derivedModulePushforward_derivedTensor (hTop : B.Contains (⊤
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -22,9 +22,11 @@ This is used for bounded complexes of finite projective modules, which are K-pro
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory DerivedCategory
 
 namespace CochainComplex.IsKProjective
+open scoped _root_.CochainComplex _root_.CochainComplex.IsKProjective
 
 variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
   [HasDerivedCategory C] [HasDerivedCategory D]
@@ -36,14 +38,15 @@ theorem nonempty_Q_obj_mapHomologicalComplex_iso (Φ : C ⥤ D) [Φ.Additive]
     (K L : CochainComplex C ℤ) [K.IsKProjective] [L.IsKProjective] (e : Q.obj K ≅ Q.obj L) :
     Nonempty (Q.obj ((Φ.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≅
       Q.obj ((Φ.mapHomologicalComplex (ComplexShape.up ℤ)).obj L)) := by
-  obtain ⟨f, hf⟩ := (Qh_map_bijective K ((HomotopyCategory.quotient _ _).obj L)).2
+  obtain ⟨f, hf⟩ := (_root_.CochainComplex.IsKProjective.Qh_map_bijective K ((HomotopyCategory.quotient _ _).obj L)).2
     ((quotientCompQhIso C).hom.app K ≫ e.hom ≫ (quotientCompQhIso C).inv.app L)
-  obtain ⟨g, hg⟩ := (Qh_map_bijective L ((HomotopyCategory.quotient _ _).obj K)).2
+  obtain ⟨g, hg⟩ := (_root_.CochainComplex.IsKProjective.Qh_map_bijective L ((HomotopyCategory.quotient _ _).obj K)).2
     ((quotientCompQhIso C).hom.app L ≫ e.inv ≫ (quotientCompQhIso C).inv.app K)
-  have hfg : f ≫ g = 𝟙 _ := (Qh_map_bijective K _).1 (by simp [hf, hg])
-  have hgf : g ≫ f = 𝟙 _ := (Qh_map_bijective L _).1 (by simp [hf, hg])
+  have hfg : f ≫ g = 𝟙 _ := (_root_.CochainComplex.IsKProjective.Qh_map_bijective K _).1 (by simp [hf, hg])
+  have hgf : g ≫ f = 𝟙 _ := (_root_.CochainComplex.IsKProjective.Qh_map_bijective L _).1 (by simp [hf, hg])
   exact ⟨(quotientCompQhIso D).symm.app _ ≪≫
     Qh.mapIso ((Φ.mapHomotopyCategory (ComplexShape.up ℤ)).mapIso ⟨f, g, hfg, hgf⟩) ≪≫
       (quotientCompQhIso D).app _⟩
 
 end CochainComplex.IsKProjective
+end Stacks

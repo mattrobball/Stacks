@@ -92,38 +92,40 @@ of finite type whose extension of fraction fields is `R(Y) ⊆ R(X)`:
 * [Stacks Project, Tag 00GS](https://stacks.math.columbia.edu/tag/00GS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y]
-  [LocallyOfFiniteType f] [IsDominant f]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+  [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsDominant f]
 
-omit [LocallyOfFiniteType f] in
+omit [AlgebraicGeometry.LocallyOfFiniteType f] in
 /-- A dominant morphism of integral schemes carries the generic point of its source to the
 generic point of its target. -/
 private theorem map_genericPoint : f (genericPoint X) = genericPoint Y :=
-  ((tfae_isDominant_of_isIntegral f).out 1 2).mp (inferInstance : IsDominant f)
+  ((tfae_isDominant_of_isIntegral f).out 1 2).mp (inferInstance : AlgebraicGeometry.IsDominant f)
 
 /-- The generic point of an integral scheme is the generic point of an irreducible
 component. -/
-private theorem genericPoint_mem_genericPoints (Z : Scheme.{u}) [IsIntegral Z] :
+private theorem genericPoint_mem_genericPoints (Z : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral Z] :
     genericPoint Z ∈ genericPoints Z := by
   rw [genericPoints_eq_singleton]; rfl
 
 /-- The map on sections over a pair of affine opens induced by a morphism which is finite
 between them is a finite ring map. -/
-private theorem finite_appLE_of_isFinite_resLE {X' Y' : Scheme.{u}} (g : X' ⟶ Y')
+private theorem finite_appLE_of_isFinite_resLE {X' Y' : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ Y')
     (U : X'.affineOpens) (V : Y'.affineOpens) (hUV : U.val ≤ g ⁻¹ᵁ V.val)
-    (h : IsFinite (g.resLE V.val U.val hUV)) : (g.appLE V.val U.val hUV).hom.Finite := by
-  have : IsAffine V.val.toScheme := V.property
-  have : IsFinite (g.resLE V.val U.val hUV) := h
+    (h : AlgebraicGeometry.IsFinite (g.resLE V.val U.val hUV)) : (g.appLE V.val U.val hUV).hom.Finite := by
+  have : AlgebraicGeometry.IsAffine V.val.toScheme := V.property
+  have : AlgebraicGeometry.IsFinite (g.resLE V.val U.val hUV) := h
   exact (RingHom.finite_respectsIso.arrow_mk_iso_iff
-    (arrowResLEAppIso g V.val U.val hUV)).mp (g.resLE V.val U.val hUV).finite_appTop
+    (AlgebraicGeometry.arrowResLEAppIso g V.val U.val hUV)).mp (g.resLE V.val U.val hUV).finite_appTop
 
 /-- For a pair of domains `A ⊆ B` with fraction fields `K ⊆ L`, if `L` is algebraic over `K`
 then `B` is algebraic over `A`. -/
@@ -187,7 +189,7 @@ private theorem finite_fractionRing_of_finiteType_of_isAlgebraic {A B K L : Type
 
 /-- Transporting a stalk map along an equality of its target point is composition with the
 comparison of stalks along the corresponding specialization. -/
-private theorem stalkMap_cast_hom_eq {X' Y' : Scheme.{u}} (g : X' ⟶ Y') (x : X') {y : Y'}
+private theorem stalkMap_cast_hom_eq {X' Y' : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ Y') (x : X') {y : Y'}
     (hxy : g x = y) (hspec : g x ⤳ y) :
     (hxy ▸ g.stalkMap x).hom =
       (Y'.presheaf.stalkSpecializes hspec ≫ g.stalkMap x).hom := by
@@ -195,7 +197,7 @@ private theorem stalkMap_cast_hom_eq {X' Y' : Scheme.{u}} (g : X' ⟶ Y') (x : X
   rw [TopCat.Presheaf.stalkSpecializes_refl]
   simp
 
-omit [LocallyOfFiniteType f] in
+omit [AlgebraicGeometry.LocallyOfFiniteType f] in
 /-- The two spellings of the extension of function fields of a dominant morphism of integral
 schemes agree: `dominantFunctionFieldMap` transports the stalk map at the generic point along
 the equality of its image with the generic point of the target, while
@@ -206,7 +208,7 @@ private theorem dominantFunctionFieldMap_eq_functionFieldMap :
   stalkMap_cast_hom_eq f (genericPoint X) (map_genericPoint f)
     (specializes_genericPoint_of_isDominant f)
 
-omit [LocallyOfFiniteType f] in
+omit [AlgebraicGeometry.LocallyOfFiniteType f] in
 /-- The extension of function fields is compatible with the maps from the section rings over a
 pair of nonempty opens `U ≤ f⁻¹ V` into the function fields. -/
 private theorem dominantFunctionFieldMap_germToFunctionField {V : Y.Opens} {U : X.Opens}
@@ -214,17 +216,17 @@ private theorem dominantFunctionFieldMap_germToFunctionField {V : Y.Opens} {U : 
     dominantFunctionFieldMap f (Y.germToFunctionField V a) =
       X.germToFunctionField U (f.appLE V U hUV a) := by
   rw [dominantFunctionFieldMap_eq_functionFieldMap f]
-  exact f.functionFieldMap_germToFunctionField hUV a
+  exact (AlgebraicGeometry.Scheme.Hom.functionFieldMap_germToFunctionField f hUV a)
 
 /-- On an affine open of an integral scheme the generic point cuts out the zero ideal. -/
-private theorem primeIdealOf_eq_bot_of_eq_genericPoint (Z : Scheme.{u}) [IsIntegral Z]
-    {W : Z.Opens} (hW : IsAffineOpen W) [Nonempty W] (z : Z) (hz : z ∈ W)
+private theorem primeIdealOf_eq_bot_of_eq_genericPoint (Z : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral Z]
+    {W : Z.Opens} (hW : AlgebraicGeometry.IsAffineOpen W) [Nonempty W] (z : Z) (hz : z ∈ W)
     (hzgen : z = genericPoint Z) : (hW.primeIdealOf ⟨z, hz⟩).asIdeal = ⊥ := by
   subst hzgen
-  have := IsIntegral.component_integral (X := Z) W
-  rw [hW.primeIdealOf_genericPoint, genericPoint_eq_bot_of_affine, PrimeSpectrum.asIdeal_bot]
+  have := AlgebraicGeometry.IsIntegral.component_integral (X := Z) W
+  rw [hW.primeIdealOf_genericPoint, AlgebraicGeometry.genericPoint_eq_bot_of_affine, PrimeSpectrum.asIdeal_bot]
 
-omit [IsDominant f] in
+omit [AlgebraicGeometry.IsDominant f] in
 /-- **Stacks Project, Tag 02NX, condition (4) as finiteness of the generic fibre.** For a
 morphism locally of finite type between integral schemes, the generic point of the source is the
 only point above the generic point of the target exactly when that fibre is finite. -/
@@ -257,7 +259,7 @@ the generic point of the target. -/
 theorem exists_affineOpens_isFinite_iff_eq_genericPoint :
     (∃ (U : X.affineOpens) (V : Y.affineOpens) (hUV : U.val ≤ f ⁻¹ᵁ V.val),
         (U.val : Set X).Nonempty ∧ (V.val : Set Y).Nonempty ∧
-          IsFinite (f.resLE V.val U.val hUV)) ↔
+          AlgebraicGeometry.IsFinite (f.resLE V.val U.val hUV)) ↔
       (∀ x : X, f x = genericPoint Y → x = genericPoint X) := by
   have hgpY : genericPoint Y ∈ genericPoints Y := genericPoint_mem_genericPoints Y
   constructor
@@ -296,21 +298,21 @@ affine open of the target is equivalent to the generic point of the source being
 above the generic point of the target. -/
 @[stacks 02NX "condition (5)"]
 theorem exists_affineOpen_isFinite_restrict_iff_eq_genericPoint
-    (hsep_or_qc : IsSeparated f ∨ QuasiCompact f) :
-    (∃ V : Y.affineOpens, (V.val : Set Y).Nonempty ∧ IsFinite (f ∣_ V.val)) ↔
+    (hsep_or_qc : AlgebraicGeometry.IsSeparated f ∨ AlgebraicGeometry.QuasiCompact f) :
+    (∃ V : Y.affineOpens, (V.val : Set Y).Nonempty ∧ AlgebraicGeometry.IsFinite (f ∣_ V.val)) ↔
       (∀ x : X, f x = genericPoint Y → x = genericPoint X) := by
   constructor
   · rintro ⟨V, hVne, hfin⟩
     have hgpV : genericPoint Y ∈ V.val :=
       ((genericPoint_spec Y).mem_open_set_iff V.val.is_open').mpr (by simpa using hVne)
-    have : IsFinite (f ∣_ V.val) := hfin
+    have : AlgebraicGeometry.IsFinite (f ∣_ V.val) := hfin
     have hf := (f ∣_ V.val).finite_preimage_singleton ⟨genericPoint Y, hgpV⟩
     refine (eq_genericPoint_iff_finite_fibre f).mpr ?_
-    refine (hf.image fun x : (f ⁻¹ᵁ V.val : Scheme) => x.val).subset ?_
+    refine (hf.image fun x : (f ⁻¹ᵁ V.val : AlgebraicGeometry.Scheme) => x.val).subset ?_
     intro x hx
     have hfx : f x = genericPoint Y := by simpa using hx
     have hxV : x ∈ f ⁻¹ᵁ V.val := by simpa [hfx] using hgpV
-    exact ⟨⟨x, hxV⟩, Subtype.ext ((morphismRestrict_base_coe f V.val ⟨x, hxV⟩).trans hfx), rfl⟩
+    exact ⟨⟨x, hxV⟩, Subtype.ext ((AlgebraicGeometry.morphismRestrict_base_coe f V.val ⟨x, hxV⟩).trans hfx), rfl⟩
   · intro h
     have hcompX : (irreducibleComponents X).Finite := by
       simp [irreducibleComponents_eq_singleton]
@@ -348,7 +350,7 @@ theorem trdeg_functionField_eq_zero_of_eq_genericPoint
     ((quasiFiniteAt_over_genericPoint_tfae f (genericPoint Y) hgpY).out 1 3).mp hsub
   have hqf : quasiFiniteAt f (genericPoint X) :=
     hall (genericPoint X) (genericPoint_mem_genericPoints X) (map_genericPoint f)
-  have hfd := f.finite_residueField_of_quasiFiniteAt (genericPoint X) hqf.2
+  have hfd := (AlgebraicGeometry.Scheme.Hom.finite_residueField_of_quasiFiniteAt f (genericPoint X) hqf.2)
   let : Algebra Y.functionField X.functionField := (dominantFunctionFieldMap f).toAlgebra
   exact trdeg_eq_zero_iff.mpr
     (isAlgebraic_functionField_of_finite_residueField_genericPoint f hfd)
@@ -379,17 +381,17 @@ private theorem finite_and_primeIdealOf_eq_bot_of_isAlgebraic
   have : IsScalarTower Γ(Y, V) Γ(X, U) X.functionField := .of_algebraMap_eq' rfl
   have : IsScalarTower Γ(Y, V) Y.functionField X.functionField :=
     .of_algebraMap_eq fun a => (dominantFunctionFieldMap_germToFunctionField f hUV a).symm
-  have := functionField_isFractionRing_of_isAffineOpen Y V hV
-  have := functionField_isFractionRing_of_isAffineOpen X U hU
-  have := IsIntegral.component_integral (X := Y) V
-  have := IsIntegral.component_integral (X := X) U
+  have := AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen Y V hV
+  have := AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen X U hU
+  have := AlgebraicGeometry.IsIntegral.component_integral (X := Y) V
+  have := AlgebraicGeometry.IsIntegral.component_integral (X := X) U
   have : Algebra.FiniteType Γ(Y, V) Γ(X, U) := f.finiteType_appLE hV hU hUV
   refine ⟨finite_fractionRing_of_finiteType_of_isAlgebraic (A := Γ(Y, V)) (B := Γ(X, U)),
     ⟨U, hU⟩, hxU, fun hfx => ?_⟩
   refine eq_bot_of_comap_eq_bot_of_isAlgebraic (A := Γ(Y, V)) (K := Y.functionField)
     (L := X.functionField) _ ?_
   rw [show (algebraMap Γ(Y, V) Γ(X, U)) = (f.appLE V U hUV).hom from rfl,
-    ← PrimeSpectrum.comap_asIdeal, IsAffineOpen.comap_primeIdealOf_appLE V hV U hU hUV hxU]
+    ← PrimeSpectrum.comap_asIdeal, AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE V hV U hU hUV hxU]
   exact primeIdealOf_eq_bot_of_eq_genericPoint Y hV (f x) (hUV hxU) hfx
 
 /-- **Stacks Project, Tag 02NX, conditions (1) and (2).** For a dominant morphism locally of
@@ -447,7 +449,7 @@ theorem tfae_trdeg_functionField_eq_zero :
       [Algebra.trdeg Y.functionField X.functionField = 0,
         Module.Finite Y.functionField X.functionField,
         ∃ (U : X.affineOpens) (V : Y.affineOpens) (hUV : U.val ≤ f ⁻¹ᵁ V.val),
-          (U.val : Set X).Nonempty ∧ (V.val : Set Y).Nonempty ∧ IsFinite (f.resLE V.val U.val hUV),
+          (U.val : Set X).Nonempty ∧ (V.val : Set Y).Nonempty ∧ AlgebraicGeometry.IsFinite (f.resLE V.val U.val hUV),
         ∀ x : X, f x = genericPoint Y → x = genericPoint X] := by
   let : Algebra Y.functionField X.functionField := (dominantFunctionFieldMap f).toAlgebra
   tfae_have 1 ↔ 2 := trdeg_functionField_eq_zero_iff_finite f
@@ -459,3 +461,4 @@ theorem tfae_trdeg_functionField_eq_zero :
 end AlgebraicGeometry
 
 end
+end Stacks

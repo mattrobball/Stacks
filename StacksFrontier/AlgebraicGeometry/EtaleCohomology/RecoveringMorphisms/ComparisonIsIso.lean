@@ -48,14 +48,16 @@ assembled in
 * [Stacks Project, Tag 04GX](https://stacks.math.columbia.edu/tag/04GX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open AlgebraicGeometry.SmallEtale Stacks.EtaleCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme}
   (g : RingedToposHom
@@ -69,13 +71,13 @@ variable (B : BigEtaleSite.{u}) {X Y : B.Scheme}
   (hf : (B.inclusion.map f).appTop =
     g.globalSectionsMap (SmallEtale.finalIsTerminal B X.obj X.property)
       (SmallEtale.finalIsTerminal B Y.obj Y.property))
-  [IsAffine Y.obj] {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Γ(Y.obj, ⊤)}
+  [AlgebraicGeometry.IsAffine Y.obj] {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Γ(Y.obj, ⊤)}
   (V : SmallEtale B Y.obj Y.property)
-  [IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)]
+  [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)]
   (pres : StandardPresentationOver ((SmallEtale.toScheme B Y.obj Y.property).obj V)
     (schemeStructureHom B Y.obj Y.property V) P)
 
-omit [IsAffine Y.obj] in
+omit [AlgebraicGeometry.IsAffine Y.obj] in
 include hf in
 /-- **The coefficient maps of the two solution sets agree, in the spelling the subtypes use.**
 Clause (i) of the third identification of step (3) of [Stacks Project, Tag 04I6]
@@ -194,3 +196,4 @@ theorem isIso_comparisonSheafHom (hg : g.IsLocallyRinged) :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -46,7 +46,7 @@ variable (C : ChowSituation.{u}) {X P Y : Scheme.{u}} [IsLocallyNoetherian X] (s
   [LocallyOfFiniteType sX] (sP : P ⟶ C.S) [LocallyOfFiniteType sP] (sY : Y ⟶ C.S)
   [LocallyOfFiniteType sY] {i : X ⟶ P} [IsClosedImmersion i] (hi : IsRegularImmersion i)
   (hiP : i ≫ sP = sX) (r : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
     (VirtualNormalBundle.ofIsRegularImmersion i hi).bundle r]
   (g : P ⟶ Y) [LocallyOfFiniteType g] [Flat g] (hg : g ≫ sY = sP) (d : ℕ)
   (hgd : AlgebraicGeometry.RelativeDimension g d)

@@ -25,6 +25,7 @@ and below an ordinal of large cofinality a small family of ordinals is bounded.
 
 @[expose] public section
 
+namespace Stacks
 open Cardinal
 
 universe w
@@ -80,3 +81,4 @@ public theorem Ordinal.exists_lt_forall_le_of_aleph0_lt_cof {β : Ordinal.{w}}
     ∃ m < β, ∀ i, o i ≤ m := by
   have : Countable (Shrink.{w} ι) := Countable.of_equiv _ (equivShrink.{w} ι)
   exact Ordinal.exists_lt_forall_le_of_mk_lt_cof (mk_le_aleph0.trans_lt hβ) o ho
+end Stacks

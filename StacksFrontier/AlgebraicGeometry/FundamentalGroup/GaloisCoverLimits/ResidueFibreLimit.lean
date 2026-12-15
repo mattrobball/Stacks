@@ -40,17 +40,19 @@ This is the descent setting of the generic fibre in the proof of [Stacks, Tag 0E
 * [Stacks Project, Tag 0EZJ](https://stacks.math.columbia.edu/tag/0EZJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.GaloisCoverLimits
+open scoped _root_.AlgebraicGeometry
 
 section Residue
 
-variable {J : Type u} [Category.{u} J] (B : J ⥤ Scheme.{u}) (cB : Cone B) (s : cB.pt)
+variable {J : Type u} [Category.{u} J] (B : J ⥤ AlgebraicGeometry.Scheme.{u}) (cB : Cone B) (s : cB.pt)
 
 /-- The image under a transition morphism of the image of `s` at an earlier stage is its image at
 the later stage. -/
@@ -68,8 +70,8 @@ def ptResidueTransition {i j : J} (g : i ⟶ j) :
 lemma ptResidueTransition_residueFieldMap {i j : J} (g : i ⟶ j) :
     ptResidueTransition B cB s g ≫ (cB.π.app i).residueFieldMap s =
       (cB.π.app j).residueFieldMap s := by
-  rw [ptResidueTransition, Category.assoc, ← Scheme.residueFieldMap_comp]
-  exact (Scheme.Hom.residueFieldMap_congr (cB.w g).symm s).symm
+  rw [ptResidueTransition, Category.assoc, ← AlgebraicGeometry.Scheme.residueFieldMap_comp]
+  exact (AlgebraicGeometry.Scheme.Hom.residueFieldMap_congr (cB.w g).symm s).symm
 
 /-- The diagram of the residue fields `κ(s_j)`. -/
 @[simps]
@@ -99,7 +101,7 @@ def ptResidueCocone : Cocone (ptResidueDiagram B cB s) where
 
 /-- **The residue field at a point of the limit is the colimit of the residue fields at its
 images** ([Stacks, Tag 0CUG]). -/
-def isColimitPtResidueCocone [IsCofiltered J] [∀ {i j : J} (g : i ⟶ j), IsAffineHom (B.map g)]
+def isColimitPtResidueCocone [IsCofiltered J] [∀ {i j : J} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (B.map g)]
     (hB : IsLimit cB) : IsColimit (ptResidueCocone B cB s) := by
   have H := residueField_isColimit B cB hB s (ptResidueDiagram B cB s) (fun _ ↦ Iso.refl _)
     (fun f ↦ by
@@ -119,15 +121,15 @@ def isColimitPtResidueCocone [IsCofiltered J] [∀ {i j : J} (g : i ⟶ j), IsAf
             exact hm (op i) }
 
 /-- The diagram of the spectra `Spec κ(s_j)`, written with its objects and maps on the nose. -/
-abbrev ptResidueSpecDiagram : J ⥤ Scheme.{u} where
-  obj j := Spec ((B.obj j).residueField (cB.π.app j s))
-  map g := Spec.map (ptResidueTransition B cB s g)
+abbrev ptResidueSpecDiagram : J ⥤ AlgebraicGeometry.Scheme.{u} where
+  obj j := AlgebraicGeometry.Spec ((B.obj j).residueField (cB.π.app j s))
+  map g := AlgebraicGeometry.Spec.map (ptResidueTransition B cB s g)
   map_id j := by
-    rw [← Spec.map_id]
+    rw [← AlgebraicGeometry.Spec.map_id]
     congr 1
     exact (ptResidueDiagram B cB s).map_id (op j)
   map_comp g h := by
-    rw [← Spec.map_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp]
     congr 1
     exact (ptResidueDiagram B cB s).map_comp h.op g.op
 
@@ -135,39 +137,39 @@ abbrev ptResidueSpecDiagram : J ⥤ Scheme.{u} where
 legs on the nose. -/
 @[simps pt]
 def ptResidueSpecCone : Cone (ptResidueSpecDiagram B cB s) where
-  pt := Spec (cB.pt.residueField s)
+  pt := AlgebraicGeometry.Spec (cB.pt.residueField s)
   π :=
-    { app := fun j ↦ Spec.map ((cB.π.app j).residueFieldMap s)
+    { app := fun j ↦ AlgebraicGeometry.Spec.map ((cB.π.app j).residueFieldMap s)
       naturality := fun i j g ↦ by
-        change 𝟙 _ ≫ Spec.map ((cB.π.app j).residueFieldMap s) =
-          Spec.map ((cB.π.app i).residueFieldMap s) ≫ Spec.map (ptResidueTransition B cB s g)
-        rw [Category.id_comp, ← Spec.map_comp, ptResidueTransition_residueFieldMap] }
+        change 𝟙 _ ≫ AlgebraicGeometry.Spec.map ((cB.π.app j).residueFieldMap s) =
+          AlgebraicGeometry.Spec.map ((cB.π.app i).residueFieldMap s) ≫ AlgebraicGeometry.Spec.map (ptResidueTransition B cB s g)
+        rw [Category.id_comp, ← AlgebraicGeometry.Spec.map_comp, ptResidueTransition_residueFieldMap] }
 
 /-- **`Spec κ(s)` is the limit of the `Spec κ(s_j)`.** -/
-def isLimitPtResidueSpecCone [IsCofiltered J] [∀ {i j : J} (g : i ⟶ j), IsAffineHom (B.map g)]
+def isLimitPtResidueSpecCone [IsCofiltered J] [∀ {i j : J} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (B.map g)]
     (hB : IsLimit cB) : IsLimit (ptResidueSpecCone B cB s) :=
-  (IsLimit.postcomposeHomEquiv (Iso.refl _ : (ptResidueDiagram B cB s).rightOp ⋙ Scheme.Spec ≅
+  (IsLimit.postcomposeHomEquiv (Iso.refl _ : (ptResidueDiagram B cB s).rightOp ⋙ AlgebraicGeometry.Scheme.Spec ≅
       ptResidueSpecDiagram B cB s) _).symm
-    (IsLimit.ofIsoLimit (isLimitOfPreserves Scheme.Spec
+    (IsLimit.ofIsoLimit (isLimitOfPreserves AlgebraicGeometry.Scheme.Spec
       (isLimitConeRightOpOfCocone _ (isColimitPtResidueCocone B cB s hB)))
       (Cone.ext (Iso.refl _) fun _ ↦ by simp))
 
 /-- The object of `ptResidueSpecDiagram` at `j` is `Spec κ(s_j)`. -/
 lemma ptResidueSpecDiagram_obj (j : J) :
-    (ptResidueSpecDiagram B cB s).obj j = Spec ((B.obj j).residueField (cB.π.app j s)) := rfl
+    (ptResidueSpecDiagram B cB s).obj j = AlgebraicGeometry.Spec ((B.obj j).residueField (cB.π.app j s)) := rfl
 
 /-- The map of `ptResidueSpecDiagram` along `g` is `Spec` of the transition of residue fields. -/
 lemma ptResidueSpecDiagram_map {i j : J} (g : i ⟶ j) :
-    (ptResidueSpecDiagram B cB s).map g = Spec.map (ptResidueTransition B cB s g) := rfl
+    (ptResidueSpecDiagram B cB s).map g = AlgebraicGeometry.Spec.map (ptResidueTransition B cB s g) := rfl
 
 /-- The leg of `ptResidueSpecCone` at `j` is `Spec` of the map `κ(s_j) ⟶ κ(s)`. -/
 lemma ptResidueSpecCone_π_app (j : J) :
-    (ptResidueSpecCone B cB s).π.app j = Spec.map ((cB.π.app j).residueFieldMap s) := rfl
+    (ptResidueSpecCone B cB s).π.app j = AlgebraicGeometry.Spec.map ((cB.π.app j).residueFieldMap s) := rfl
 
 /-- The projection `Spec κ(s) ⟶ Spec κ(s_j)`, with its source and target written on the nose. -/
 abbrev ptResidueSpecProj (j : J) :
-    Spec (cB.pt.residueField s) ⟶ Spec ((B.obj j).residueField (cB.π.app j s)) :=
-  Spec.map ((cB.π.app j).residueFieldMap s)
+    AlgebraicGeometry.Spec (cB.pt.residueField s) ⟶ AlgebraicGeometry.Spec ((B.obj j).residueField (cB.π.app j s)) :=
+  AlgebraicGeometry.Spec.map ((cB.π.app j).residueFieldMap s)
 
 /-- The leg of `ptResidueSpecCone` at `j` is `ptResidueSpecProj`. -/
 lemma ptResidueSpecCone_π_app_eq_proj (j : J) :
@@ -178,21 +180,21 @@ and the leg `cB.pt ⟶ B_j` commutes. -/
 lemma ptResidueSpecProj_comp (j : J) :
     ptResidueSpecProj B cB s j ≫ (B.obj j).fromSpecResidueField (cB.π.app j s) =
       cB.pt.fromSpecResidueField s ≫ cB.π.app j :=
-  Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField _ s
+  AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField _ s
 
 /-- The projections `Spec κ(s) ⟶ Spec κ(s_j)` commute with the transitions. -/
 lemma ptResidueSpecProj_naturality {i j : J} (g : i ⟶ j) :
-    ptResidueSpecProj B cB s i ≫ Spec.map (ptResidueTransition B cB s g) =
+    ptResidueSpecProj B cB s i ≫ AlgebraicGeometry.Spec.map (ptResidueTransition B cB s g) =
       ptResidueSpecProj B cB s j := by
-  rw [ptResidueSpecProj, ptResidueSpecProj, ← Spec.map_comp, ptResidueTransition_residueFieldMap]
+  rw [ptResidueSpecProj, ptResidueSpecProj, ← AlgebraicGeometry.Spec.map_comp, ptResidueTransition_residueFieldMap]
 
 /-- The canonical morphisms `Spec κ(s_j) ⟶ B_j` commute with the transitions. -/
 lemma specMap_ptResidueTransition_fromSpecResidueField {i j : J} (g : i ⟶ j) :
-    Spec.map (ptResidueTransition B cB s g) ≫ (B.obj j).fromSpecResidueField (cB.π.app j s) =
+    AlgebraicGeometry.Spec.map (ptResidueTransition B cB s g) ≫ (B.obj j).fromSpecResidueField (cB.π.app j s) =
       (B.obj i).fromSpecResidueField (cB.π.app i s) ≫ B.map g := by
-  rw [ptResidueTransition, Spec.map_comp, Category.assoc,
-    Scheme.residueFieldCongr_fromSpecResidueField,
-    Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
+  rw [ptResidueTransition, AlgebraicGeometry.Spec.map_comp, Category.assoc,
+    AlgebraicGeometry.Scheme.residueFieldCongr_fromSpecResidueField,
+    AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
 
 /-- The canonical morphisms `Spec κ(s_j) ⟶ B_j`, as a natural transformation. -/
 @[simps]
@@ -204,70 +206,70 @@ abbrev ptResidueSpecι : ptResidueSpecDiagram B cB s ⟶ B where
 lemma ptResidueSpecCone_π_app_comp (j : J) :
     (ptResidueSpecCone B cB s).π.app j ≫ (ptResidueSpecι B cB s).app j =
       cB.pt.fromSpecResidueField s ≫ cB.π.app j :=
-  Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField _ s
+  AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField _ s
 
 /-- The legs `Spec κ(s) ⟶ Spec κ(s_j)` of `ptResidueSpecCone` are flat. -/
-instance flat_ptResidueSpecCone_π_app (j : J) : Flat ((ptResidueSpecCone B cB s).π.app j) := by
-  change Flat (Spec.map ((cB.π.app j).residueFieldMap s))
-  rw [Flat.SpecMap_iff]
+instance flat_ptResidueSpecCone_π_app (j : J) : AlgebraicGeometry.Flat ((ptResidueSpecCone B cB s).π.app j) := by
+  change AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map ((cB.π.app j).residueFieldMap s))
+  rw [AlgebraicGeometry.Flat.SpecMap_iff]
   let := ((cB.π.app j).residueFieldMap s).hom.toAlgebra
   exact RingHom.flat_algebraMap_iff.mpr inferInstance
 
 /-- The legs `Spec κ(s) ⟶ Spec κ(s_j)` of `ptResidueSpecCone` are surjective. -/
 instance surjective_ptResidueSpecCone_π_app (j : J) :
-    Surjective ((ptResidueSpecCone B cB s).π.app j) := by
-  change Surjective (Spec.map ((cB.π.app j).residueFieldMap s))
+    AlgebraicGeometry.Surjective ((ptResidueSpecCone B cB s).π.app j) := by
+  change AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map ((cB.π.app j).residueFieldMap s))
   exact ⟨fun _ ↦ ⟨IsLocalRing.closedPoint _, Subsingleton.elim _ _⟩⟩
 
 /-- The legs `Spec κ(s) ⟶ Spec κ(s_j)` of `ptResidueSpecCone` are quasi-compact. -/
 instance quasiCompact_ptResidueSpecCone_π_app (j : J) :
-    QuasiCompact ((ptResidueSpecCone B cB s).π.app j) := by
-  change QuasiCompact (Spec.map ((cB.π.app j).residueFieldMap s))
+    AlgebraicGeometry.QuasiCompact ((ptResidueSpecCone B cB s).π.app j) := by
+  change AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map ((cB.π.app j).residueFieldMap s))
   infer_instance
 
 /-- The transition morphisms of `ptResidueSpecDiagram` are affine. -/
-instance {i j : J} (g : i ⟶ j) : IsAffineHom ((ptResidueSpecDiagram B cB s).map g) := by
-  change IsAffineHom (Spec.map (ptResidueTransition B cB s g))
+instance {i j : J} (g : i ⟶ j) : AlgebraicGeometry.IsAffineHom ((ptResidueSpecDiagram B cB s).map g) := by
+  change AlgebraicGeometry.IsAffineHom (AlgebraicGeometry.Spec.map (ptResidueTransition B cB s g))
   infer_instance
 
 /-- Each `Spec κ(s_j)` is compact. -/
 instance (j : J) : CompactSpace ((ptResidueSpecDiagram B cB s).obj j) := by
-  change CompactSpace (Spec ((B.obj j).residueField (cB.π.app j s)))
+  change CompactSpace (AlgebraicGeometry.Spec ((B.obj j).residueField (cB.π.app j s)))
   infer_instance
 
 /-- Each `Spec κ(s_j)` is quasi-separated. -/
 instance (j : J) : QuasiSeparatedSpace ((ptResidueSpecDiagram B cB s).obj j) := by
-  change QuasiSeparatedSpace (Spec ((B.obj j).residueField (cB.π.app j s)))
+  change QuasiSeparatedSpace (AlgebraicGeometry.Spec ((B.obj j).residueField (cB.π.app j s)))
   infer_instance
 
 /-- The projection `Spec κ(s) ⟶ Spec κ(s_j)` is flat. -/
-instance (j : J) : Flat (ptResidueSpecProj B cB s j) := flat_ptResidueSpecCone_π_app B cB s j
+instance (j : J) : AlgebraicGeometry.Flat (ptResidueSpecProj B cB s j) := flat_ptResidueSpecCone_π_app B cB s j
 
 /-- The projection `Spec κ(s) ⟶ Spec κ(s_j)` is surjective. -/
-instance (j : J) : Surjective (ptResidueSpecProj B cB s j) :=
+instance (j : J) : AlgebraicGeometry.Surjective (ptResidueSpecProj B cB s j) :=
   surjective_ptResidueSpecCone_π_app B cB s j
 
 /-- The projection `Spec κ(s) ⟶ Spec κ(s_j)` is quasi-compact. -/
-instance (j : J) : QuasiCompact (ptResidueSpecProj B cB s j) :=
+instance (j : J) : AlgebraicGeometry.QuasiCompact (ptResidueSpecProj B cB s j) :=
   quasiCompact_ptResidueSpecCone_π_app B cB s j
 
 end Residue
 
 section Fibre
 
-variable {J : Type u} [Category.{u} J] {A B : J ⥤ Scheme.{u}} (φ : A ⟶ B) (cB : Cone B)
+variable {J : Type u} [Category.{u} J] {A B : J ⥤ AlgebraicGeometry.Scheme.{u}} (φ : A ⟶ B) (cB : Cone B)
   (s : cB.pt) (cA : Cone A) (p : cA.pt ⟶ cB.pt)
   (hp : ∀ j, cA.π.app j ≫ φ.app j = p ≫ cB.π.app j)
 
 /-- The diagram of the fibres `A_j ×_{B_j} Spec κ(s_j)`. -/
-abbrev ptFiberDiagram : J ⥤ Scheme.{u} :=
+abbrev ptFiberDiagram : J ⥤ AlgebraicGeometry.Scheme.{u} :=
   FibreProductLimit.diagram φ (ptResidueSpecι B cB s)
 
 /-- The projection from the fibre `cA.pt ×_{cB.pt} Spec κ(s)` of `p` at `s` to the fibre of the
 stage `j`. -/
 def ptFiberConeMap (j : J) :
-    pullback p (cB.pt.fromSpecResidueField s) ⟶
-      pullback (φ.app j) ((ptResidueSpecι B cB s).app j) :=
+    Limits.pullback p (cB.pt.fromSpecResidueField s) ⟶
+      Limits.pullback (φ.app j) ((ptResidueSpecι B cB s).app j) :=
   pullback.map _ _ _ _ (cA.π.app j) (ptResidueSpecProj B cB s j) (cB.π.app j)
     (hp j).symm (ptResidueSpecProj_comp B cB s j).symm
 
@@ -319,7 +321,7 @@ lemma ptFiberConeMap_naturality {i j : J} (g : i ⟶ j) :
 at `s`. -/
 @[simps pt]
 def ptFiberCone : Cone (ptFiberDiagram φ cB s) where
-  pt := pullback p (cB.pt.fromSpecResidueField s)
+  pt := Limits.pullback p (cB.pt.fromSpecResidueField s)
   π :=
     { app := ptFiberConeMap φ cB s cA p hp
       naturality := fun i j g ↦ by
@@ -331,7 +333,7 @@ lemma ptFiberCone_π_app (j : J) :
     (ptFiberCone φ cB s cA p hp).π.app j = ptFiberConeMap φ cB s cA p hp j := rfl
 
 /-- **The fibre of the limit is the limit of the fibres.** -/
-def isLimitPtFiberCone [IsCofiltered J] [∀ {i j : J} (g : i ⟶ j), IsAffineHom (B.map g)]
+def isLimitPtFiberCone [IsCofiltered J] [∀ {i j : J} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (B.map g)]
     (hA : IsLimit cA) (hB : IsLimit cB) : IsLimit (ptFiberCone φ cB s cA p hp) :=
   IsLimit.ofIsoLimit
     (FibreProductLimit.isLimit (cA := cA) (cB := ptResidueSpecCone B cB s) (cC := cB) φ
@@ -344,3 +346,4 @@ end Fibre
 end AlgebraicGeometry.GaloisCoverLimits
 
 end
+end Stacks

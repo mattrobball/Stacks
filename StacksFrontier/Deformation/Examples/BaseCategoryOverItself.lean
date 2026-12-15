@@ -67,10 +67,11 @@ versal formal object of `𝒞_Λ` over itself is isomorphic to it, with `H₁(L_
 * [Stacks Project, Tag 0DYL](https://stacks.math.columbia.edu/tag/0DYL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open IsLocalRing
+open _root_.CategoryTheory
+open _root_.IsLocalRing
 
 namespace Deformation
 
@@ -86,7 +87,7 @@ variable {C : Type*} [Category C]
 
 /-- The identity functor is cofibered in groupoids. -/
 public theorem isCofiberedInGroupoids_id : IsCofiberedInGroupoids (𝟭 C) :=
-  Functor.isFiberedInGroupoids_id
+  CategoryTheory.Functor.isFiberedInGroupoids_id
 
 /-- Every fibre of the identity functor has exactly one morphism between any two objects:
 a morphism of the fibre over `A` is forced to be the canonical identification. -/
@@ -174,7 +175,7 @@ public theorem subsingleton_isomorphismClasses_id {C : Type*} [Category C] (A : 
       isCofiberedInGroupoids_id).obj A) := by
   have h := isomorphismClasses_obj (BasedCategory.ofFunctor (𝟭 C))
     isCofiberedInGroupoids_id A
-  have key : ∀ x y : Quotient (isIsomorphicSetoid
+  have key : ∀ x y : _root_.Quotient (isIsomorphicSetoid
       (Functor.Fiber (BasedCategory.ofFunctor (𝟭 C)).p A)), x = y := by
     intro x y
     induction x using Quotient.ind with | _ x =>
@@ -236,7 +237,7 @@ private theorem associatedMorphism_selfFormalObject
     (P : ChosenPushforwards (𝟭 (ArtinianLocalAlgCat.{u, max v w, w} Λ k))) :
     (associatedMorphism isCofiberedInGroupoids_id (selfFormalObject.{u, v, w} R) P).toBasedFunctor
       = restrictedCoyonedaProjection R :=
-  BasedCategory.BasedFunctor.ext' (associatedMorphism isCofiberedInGroupoids_id
+  CategoryTheory.BasedCategory.BasedFunctor.ext' (associatedMorphism isCofiberedInGroupoids_id
     (selfFormalObject.{u, v, w} R) P).toBasedFunctor.w
 
 /-- The tautological formal object over `R` is versal exactly when the restricted
@@ -266,7 +267,7 @@ end FormalObjects
 
 section Duality
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 variable {Λ : Type*} {R : Type*} {K : Type*} [CommRing Λ] [CommRing R] [Field K]
 variable [Algebra Λ R] [Algebra Λ K] [Algebra R K] [IsScalarTower Λ R K]
@@ -503,3 +504,4 @@ end Minimal
 end Deformation
 
 end
+end Stacks

@@ -21,11 +21,12 @@ each object of the site, the balanced tensor product `M ⊗_E K(U)` with its pur
 restriction maps and its functoriality in `M`.
 -/
 
+namespace Stacks
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open DifferentialGraded DifferentialGradedModule
 
 namespace AlgebraicGeometry.RingedSite
@@ -920,3 +921,5 @@ public noncomputable instance scalarSectionsInt : ScalarSections.{u, v, w, t, s,
 end
 
 end AlgebraicGeometry.RingedSite
+end
+end Stacks

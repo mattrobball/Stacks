@@ -18,7 +18,8 @@ Every open immersion of schemes is syntomic.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -32,3 +33,4 @@ lemma syntomic_of_isOpenImmersion {X S : Scheme.{u}} (f : X ⟶ S)
     RingHom.syntomic_containsIdentities
 
 end AlgebraicGeometry
+end Stacks

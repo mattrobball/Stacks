@@ -42,9 +42,11 @@ multiplicities up to a scalar, and the inhomogeneous equation at `r₀` becomes 
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Rows of a diagram with all weight factors one -/
 
@@ -242,3 +244,4 @@ public lemma affine_system_solved_E8 (m : Fin 8 → ℤ) (hpos : ∀ r, 0 < m r)
     exact absurd (mul_right_cancel₀ (hpos 7).ne' hk) (by omega)
 
 end AlgebraicGeometry
+end Stacks

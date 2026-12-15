@@ -107,7 +107,7 @@ namespace Stacks.Chow
 /-- The bijection between the components of the support passing through `x` and the minimal primes
 of the support of the stalk at `x`. -/
 private noncomputable def supportComponentPrimeEquiv {X : Scheme.{u}}
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     [QuasiSober (SheafOfModules.supp F)] (x : X) :
     letI := stalkModule (X := X.toRingedSpace) F x
     {Z : irreducibleComponents (SheafOfModules.supp F : Set X) //
@@ -146,7 +146,7 @@ private noncomputable def supportComponentPrimeEquiv {X : Scheme.{u}}
 
 /-- The prime attached to a component cuts out the generic point of that component. -/
 private theorem supportComponentPrimeEquiv_apply {X : Scheme.{u}}
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     [QuasiSober (SheafOfModules.supp F)] (x : X)
     (Z : {Z : irreducibleComponents (SheafOfModules.supp F : Set X) //
       x ∈ Subtype.val '' (Z : Set (SheafOfModules.supp F))}) :
@@ -160,7 +160,7 @@ the closed point, then every component of the support through that point has rel
 private theorem supportComponent_relativeDimension_eq_succ
     (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     [QuasiSober (SheafOfModules.supp F)] (k : ℤ)
     (hsupport : ∀ z ∈ SheafOfModules.supp F,
       relativeDimension C.dimensionFunction f z ≤ k + 1)
@@ -196,9 +196,9 @@ private theorem supportComponent_relativeDimension_eq_succ
 /-- The generic point of the subscheme cut out by a component of the support is a generic point of
 that component in the ambient scheme. -/
 private theorem supportComponentIdeal_isGenericPoint {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent]
+    [IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (Z : irreducibleComponents (SheafOfModules.supp F : Set X))
-    [IsIntegral (supportComponentIdeal F Z).subscheme] :
+    [AlgebraicGeometry.IsIntegral (supportComponentIdeal F Z).subscheme] :
     IsGenericPoint ((supportComponentIdeal F Z).subschemeι
       (genericPoint (supportComponentIdeal F Z).subscheme))
       (Subtype.val '' (Z : Set (SheafOfModules.supp F)) : Set X) := by
@@ -213,7 +213,7 @@ maps form an exact pair in both orders. -/
 private theorem periodicStalkLinearMaps_exact_of_supportComponent
     (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (K : CochainComplex X.Modules (ZMod 2))
     (e : ∀ i : ZMod 2, K.X i ≅ F) (k : ℤ)
     (hHk : ∀ (i : ZMod 2) (x : X),
@@ -222,7 +222,7 @@ private theorem periodicStalkLinearMaps_exact_of_supportComponent
     [IsLocallyNoetherian X] [QuasiSober (SheafOfModules.supp F)]
     (Z : irreducibleComponents (SheafOfModules.supp F : Set X))
     (hZ : relativeDimension C.dimensionFunction f (Z.property.1.genericPoint).val = k + 1)
-    [IsIntegral (supportComponentIdeal F Z).subscheme] :
+    [AlgebraicGeometry.IsIntegral (supportComponentIdeal F Z).subscheme] :
     Function.Exact (periodicStalkLinearMaps F K e ((supportComponentIdeal F Z).subschemeι
         (genericPoint (supportComponentIdeal F Z).subscheme))).1
       (periodicStalkLinearMaps F K e ((supportComponentIdeal F Z).subschemeι
@@ -245,7 +245,7 @@ delta-dimension `k + 1`, as a nonzero rational function on that component. -/
 private noncomputable def supportComponentPeriodicDeterminant
     (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (K : CochainComplex X.Modules (ZMod 2))
     (e : ∀ i : ZMod 2, K.X i ≅ F) (k : ℤ)
     (hHk : ∀ (i : ZMod 2) (x : X),
@@ -258,7 +258,7 @@ private noncomputable def supportComponentPeriodicDeterminant
     (rationalFunctions (supportComponentIdeal F Z).subscheme)ˣ := by
   letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   let I := supportComponentIdeal F Z
-  letI : IsIntegral I.subscheme := supportComponentIdeal_integral F Z
+  letI : AlgebraicGeometry.IsIntegral I.subscheme := supportComponentIdeal_integral F Z
   let η : I.subscheme := genericPoint I.subscheme
   let x : X := I.subschemeι η
   letI := stalkModule (X := X.toRingedSpace) F x
@@ -279,7 +279,7 @@ coherent sheaves is the difference of their multiplicities there. -/
 private theorem cycleDifference_apply_eq_stalkLengthDifference_of_relativeDimension
     (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (H₀ H₁ : X.Modules) [H₀.IsCoherent] [H₁.IsCoherent]
+    (H₀ H₁ : X.Modules) [(Root.SheafOfModules.IsCoherent H₀)] [(Root.SheafOfModules.IsCoherent H₁)]
     (k : ℤ)
     (d₀ : schemeDeltaDimension C
       ((reducedSupport H₀).subschemeι ≫ f) ≤ (k : EInt))
@@ -306,7 +306,7 @@ private theorem homology_cycles_eq_of_stalks_finiteLength
     (f : X ⟶ C.S) [LocallyOfFiniteType f]
     (F : X.Modules) (K : CochainComplex X.Modules (ZMod 2))
     (e : ∀ i : ZMod 2, K.X i ≅ F) (k : ℤ)
-    [h₀ : (K.homology 0).IsCoherent] [h₁ : (K.homology 1).IsCoherent]
+    [h₀ : (Root.SheafOfModules.IsCoherent (K.homology 0))] [h₁ : (Root.SheafOfModules.IsCoherent (K.homology 1))]
     (d₀ : schemeDeltaDimension C
       ((reducedSupport (K.homology 0)).subschemeι ≫ f) ≤ (k : EInt))
     (d₁ : schemeDeltaDimension C
@@ -335,7 +335,7 @@ private theorem rationallyEquivalent_of_principalDivisorFamily_coefficients
     (f : X ⟶ C.S) [LocallyOfFiniteType f] (k : ℤ)
     (α β : CycleGroup C f k)
     {J : Type u} (W : J → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ f) =
       ((k + 1 : ℤ) : EInt))
     (hLocal : LocallyFinite (fun j ↦ ((W j).support : Set X)))
@@ -371,7 +371,7 @@ private theorem rationallyEquivalent_of_principalDivisorFamily_coefficients_on_d
     (f : X ⟶ C.S) [LocallyOfFiniteType f] (k : ℤ)
     (α β : CycleGroup C f k)
     {J : Type u} (W : J → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ f) =
       ((k + 1 : ℤ) : EInt))
     (hLocal : LocallyFinite (fun j ↦ ((W j).support : Set X)))
@@ -394,7 +394,7 @@ private theorem rationallyEquivalent_of_principalDivisorFamily_coefficients_on_d
 private theorem exists_mem_support_ne_closedPoint_of_mem_supportComponent
     (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     [QuasiSober (SheafOfModules.supp F)] (k : ℤ)
     (x : X) (hx : relativeDimension C.dimensionFunction f x = k)
     (Z : irreducibleComponents (SheafOfModules.supp F : Set X))
@@ -417,7 +417,7 @@ point, the components of the support through the point are the top-dimensional o
 private def supportComponentTopEquiv
     (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     [QuasiSober (SheafOfModules.supp F)] (k : ℤ)
     (hsupport : ∀ z ∈ SheafOfModules.supp F,
       relativeDimension C.dimensionFunction f z ≤ k + 1)
@@ -444,7 +444,7 @@ is a point of codimension one of the integral closed subscheme carried by the co
 private theorem exists_coheight_eq_one_of_mem_supportComponent
     (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     [QuasiSober (SheafOfModules.supp F)] (k : ℤ)
     (Z : irreducibleComponents (SheafOfModules.supp F : Set X))
     (hZ : relativeDimension C.dimensionFunction f (Z.property.1.genericPoint).val = k + 1)
@@ -469,7 +469,7 @@ periodic determinant of the component. -/
 private theorem ordFrac_periodicDeterminant_eq_supportComponent
     (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (K : CochainComplex X.Modules (ZMod 2))
     (e : ∀ i : ZMod 2, K.X i ≅ F) (k : ℤ)
     (hHk : ∀ (i : ZMod 2) (x : X),
@@ -478,7 +478,7 @@ private theorem ordFrac_periodicDeterminant_eq_supportComponent
     [IsLocallyNoetherian X] [QuasiSober (SheafOfModules.supp F)]
     (Z : irreducibleComponents (SheafOfModules.supp F : Set X))
     (hZ : relativeDimension C.dimensionFunction f (Z.property.1.genericPoint).val = k + 1)
-    [IsIntegral (supportComponentIdeal F Z).subscheme]
+    [AlgebraicGeometry.IsIntegral (supportComponentIdeal F Z).subscheme]
     (x : X) (y : (supportComponentIdeal F Z).subscheme)
     (hy : (supportComponentIdeal F Z).subschemeι y = x) (hcodim : Order.coheight y = 1)
     (q : PrimeSpectrum (X.presheaf.stalk x))
@@ -542,7 +542,7 @@ private theorem principalDivisorFamilyCoefficient_eq_finsum_ordFrac
     (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f] (k : ℤ)
     {J : Type u} (W : J → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ f) =
       ((k + 1 : ℤ) : EInt))
     (g : ∀ j, (rationalFunctions (W j).subscheme)ˣ) (x : X)
@@ -571,7 +571,7 @@ maps, is the coefficient of the principal divisors of the top-dimensional compon
 private theorem neg_periodicLength_twoPeriodicComplex_eq_coefficient
     (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (K : CochainComplex X.Modules (ZMod 2))
     (e : ∀ i : ZMod 2, K.X i ≅ F) (k : ℤ)
     (hHk : ∀ (i : ZMod 2) (x : X),
@@ -602,7 +602,7 @@ private theorem neg_periodicLength_twoPeriodicComplex_eq_coefficient
   let := stalkModule (X := X.toRingedSpace) F x
   subst hφ hψ
   have : Module.Finite (X.presheaf.stalk x) (abStalk F x) :=
-    Scheme.Modules.finite_stalk_of_isCoherent F x
+    AlgebraicGeometry.Scheme.Modules.finite_stalk_of_isCoherent F x
   have hdimM : Module.supportDim (X.presheaf.stalk x) (abStalk F x) = 1 := by
     obtain ⟨p, hp, hpne⟩ := hex
     exact supportDim_eq_one_of_mem_nonclosed
@@ -613,7 +613,7 @@ private theorem neg_periodicLength_twoPeriodicComplex_eq_coefficient
   let J := {Z : irreducibleComponents (SheafOfModules.supp F : Set X) //
     relativeDimension C.dimensionFunction f (Z.property.1.genericPoint).val = k + 1}
   let W : J → X.IdealSheafData := fun j => supportComponentIdeal F j.val
-  have hW (j : J) : IsIntegral (W j).subscheme := supportComponentIdeal_integral F j.val
+  have hW (j : J) : AlgebraicGeometry.IsIntegral (W j).subscheme := supportComponentIdeal_integral F j.val
   have hDim (j : J) :
       schemeDeltaDimension C ((W j).subschemeι ≫ f) = ((k + 1 : ℤ) : EInt) :=
     supportComponentIdeal_schemeDeltaDimension C f F j.val (k + 1) j.property
@@ -652,7 +652,7 @@ top-dimensional components. -/
 private theorem neg_periodicLength_eq_coefficient_of_mem_supportComponent
     (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (K : CochainComplex X.Modules (ZMod 2))
     (e : ∀ i : ZMod 2, K.X i ≅ F) (k : ℤ)
     (hHk : ∀ (i : ZMod 2) (x : X),
@@ -695,7 +695,7 @@ the top-dimensional components of the support. -/
 private theorem sheafMultiplicity_sub_eq_principalDivisorFamilyCoefficient
     (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (K : CochainComplex X.Modules (ZMod 2))
     (e : ∀ i : ZMod 2, K.X i ≅ F) (k : ℤ)
     (hFk : schemeDeltaDimension C
@@ -716,7 +716,7 @@ private theorem sheafMultiplicity_sub_eq_principalDivisorFamilyCoefficient
   let J := {Z : irreducibleComponents (SheafOfModules.supp F : Set X) //
     relativeDimension C.dimensionFunction f (Z.property.1.genericPoint).val = k + 1}
   let W : J → X.IdealSheafData := fun j => supportComponentIdeal F j.val
-  have hW (j : J) : IsIntegral (W j).subscheme := supportComponentIdeal_integral F j.val
+  have hW (j : J) : AlgebraicGeometry.IsIntegral (W j).subscheme := supportComponentIdeal_integral F j.val
   let g : ∀ j : J, (rationalFunctions (W j).subscheme)ˣ := fun j =>
     supportComponentPeriodicDeterminant C f F K e k hHk j.val j.property
   change _ = principalDivisorFamilyCoefficient C f W hW g x
@@ -748,7 +748,7 @@ sheaves are coherent, their supports have delta-dimension at most `k`, and the a
 theorem rationallyEquivalent_cycles_of_twoPeriodicComplex
     (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (K : CochainComplex X.Modules (ZMod 2))
     (e : ∀ i : ZMod 2, K.X i ≅ F) (k : ℤ)
     (hFk : schemeDeltaDimension C
@@ -756,8 +756,8 @@ theorem rationallyEquivalent_cycles_of_twoPeriodicComplex
     (hHk : ∀ (i : ZMod 2) (x : X),
       x ∈ SheafOfModules.supp (K.homology i) →
         relativeDimension C.dimensionFunction f x ≤ k) :
-    ∃ (h₀ : (K.homology (0 : ZMod 2)).IsCoherent)
-      (h₁ : (K.homology (1 : ZMod 2)).IsCoherent),
+    ∃ (h₀ : (Root.SheafOfModules.IsCoherent (K.homology (0 : ZMod 2))))
+      (h₁ : (Root.SheafOfModules.IsCoherent (K.homology (1 : ZMod 2)))),
       letI := h₀
       letI := h₁
       ∃ (d₀ : schemeDeltaDimension C
@@ -767,8 +767,8 @@ theorem rationallyEquivalent_cycles_of_twoPeriodicComplex
         RationallyEquivalent C f k
           (cycleAssociatedToCoherentSheaf C f (K.homology 0) k d₀)
           (cycleAssociatedToCoherentSheaf C f (K.homology 1) k d₁) := by
-  let h₀ : (K.homology (0 : ZMod 2)).IsCoherent := homology_isCoherent C f F K e 0
-  let h₁ : (K.homology (1 : ZMod 2)).IsCoherent := homology_isCoherent C f F K e 1
+  let h₀ : (Root.SheafOfModules.IsCoherent (K.homology (0 : ZMod 2))) := homology_isCoherent C f F K e 0
+  let h₁ : (Root.SheafOfModules.IsCoherent (K.homology (1 : ZMod 2))) := homology_isCoherent C f F K e 1
   refine ⟨h₀, h₁, ?_⟩
   let d₀ : schemeDeltaDimension C
       ((reducedSupport (K.homology 0)).subschemeι ≫ f) ≤ (k : EInt) :=
@@ -791,7 +791,7 @@ theorem rationallyEquivalent_cycles_of_twoPeriodicComplex
   let J := {Z : irreducibleComponents (SheafOfModules.supp F : Set X) //
     relativeDimension C.dimensionFunction f (Z.property.1.genericPoint).val = k + 1}
   let W : J → X.IdealSheafData := fun j => supportComponentIdeal F j.val
-  have hW (j : J) : IsIntegral (W j).subscheme := supportComponentIdeal_integral F j.val
+  have hW (j : J) : AlgebraicGeometry.IsIntegral (W j).subscheme := supportComponentIdeal_integral F j.val
   have hDim (j : J) :
       schemeDeltaDimension C ((W j).subschemeι ≫ f) = ((k + 1 : ℤ) : EInt) :=
     supportComponentIdeal_schemeDeltaDimension C f F j.val (k + 1) j.property

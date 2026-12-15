@@ -362,7 +362,7 @@ theorem mem_pow_smul_of_chart (M : X.Modules) (I : Ideal ↥Γ(Y, V)) (k : ℕ)
 
 section Main
 
-variable [IsNoetherian X] [IsNoetherian Y] [IsProper f] (J : Y.IdealSheafData)
+variable [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] [IsProper f] (J : Y.IdealSheafData)
   (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
 
 /-- **Clause (1) of [Stacks, Tag 02OB] in degree zero on the sections over an affine open of the
@@ -389,7 +389,7 @@ theorem exists_bound_sections :
             (completionProjection X (J.comap f) F m)).app V s = 0 →
           s ∈ J.ideal ⟨V, hV⟩ ^ (n + 1) •
             (⊤ : Submodule Γ(Y, V) Γ((Scheme.Modules.pushforward f).obj F.obj, V)) := by
-  have hcohF : _root_.SheafOfModules.IsCoherent F.obj := F.property
+  have hcohF : Root.SheafOfModules.IsCoherent F.obj := F.property
   have hqcF : F.obj.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F.obj).1
   have hnoeth : IsNoetherianRing ↥Γ(Y, V) :=
@@ -430,7 +430,7 @@ end
 
 section Unconditional
 
-variable {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
+variable {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
   (J : Y.IdealSheafData)
   (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
 

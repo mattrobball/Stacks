@@ -72,13 +72,15 @@ identification of a cocontinuous pushforward with a continuous one.
 * [Stacks Project, Tag 0EW9](https://stacks.math.columbia.edu/tag/0EW9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A chosen covering of a big h site which is étale is the same thing as a bounded étale
 covering, because an étale covering is an h covering. -/
@@ -93,21 +95,21 @@ axioms. -/
 public theorem hEtaleCovering_isSite (B : BigHSite.{u}) :
     IsSite (fun E : Covering B.Schemes ↦ B.IsCovering E ∧ IsEtaleCovering E) := by
   have : MorphismProperty.IsStableUnderComposition
-      (@Etale : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     (inferInstance : MorphismProperty.IsMultiplicative
-      (@Etale : MorphismProperty Scheme.{u})).toIsStableUnderComposition
-  have : Precoverage.HasIsos Scheme.etalePrecoverage.{u} :=
+      (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})).toIsStableUnderComposition
+  have : Precoverage.HasIsos AlgebraicGeometry.Scheme.etalePrecoverage.{u} :=
     ⟨by
       intro S T f hf
-      change Presieve.singleton f ∈ Scheme.etalePretopology T
-      exact Scheme.etalePretopology.has_isos f⟩
-  have : Scheme.etalePrecoverage.{u}.IsStableUnderComposition := by
-    unfold Scheme.etalePrecoverage
+      change Presieve.singleton f ∈ AlgebraicGeometry.Scheme.etalePretopology T
+      exact AlgebraicGeometry.Scheme.etalePretopology.has_isos f⟩
+  have : AlgebraicGeometry.Scheme.etalePrecoverage.{u}.IsStableUnderComposition := by
+    unfold AlgebraicGeometry.Scheme.etalePrecoverage
     exact schemePrecoverage_stableUnderComposition _
-  have : Scheme.etalePrecoverage.{u}.IsStableUnderBaseChange := by
-    unfold Scheme.etalePrecoverage
+  have : AlgebraicGeometry.Scheme.etalePrecoverage.{u}.IsStableUnderBaseChange := by
+    unfold AlgebraicGeometry.Scheme.etalePrecoverage
     exact schemePrecoverage_stableUnderBaseChange _
-  exact isSite_and_precoverage B.inclusion B.IsCovering Scheme.etalePrecoverage B.isSite
+  exact isSite_and_precoverage B.inclusion B.IsCovering AlgebraicGeometry.Scheme.etalePrecoverage B.isSite
 
 /-- Every étale covering of the underlying category of a big h site is combinatorially
 equivalent to one of the site's chosen coverings, which is then again étale. -/
@@ -117,7 +119,7 @@ public theorem hEtaleCovering_has_representative (B : BigHSite.{u}) (E : Coverin
       (B.IsCovering E' ∧ IsEtaleCovering E') ∧ Covering.CombEquiv E E' := by
   obtain ⟨E', hB, hCE⟩ :=
     B.covering_representative E (isHCoveringInCutoff_of_isEtaleCovering E hE)
-  exact ⟨E', ⟨hB, (map_mem_iff_of_combEquiv B.inclusion Scheme.etalePrecoverage hCE).mp hE⟩,
+  exact ⟨E', ⟨hB, (map_mem_iff_of_combEquiv B.inclusion AlgebraicGeometry.Scheme.etalePrecoverage hCE).mp hE⟩,
     hCE⟩
 
 /-- The étale site on the underlying category of a chosen big h site. -/
@@ -317,3 +319,4 @@ public def bigHSmallEtale_pushforwardCommIso (B : BigHSite.{u}) {X Y : B.Schemes
 end AlgebraicGeometry
 
 end
+end Stacks

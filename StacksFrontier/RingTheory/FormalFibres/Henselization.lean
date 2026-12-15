@@ -34,6 +34,7 @@ and the henselization and the strict henselization of a local `P`-ring are again
 * [The Stacks Project, Tag 0C36](https://stacks.math.columbia.edu/tag/0C36)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Stacks.FormalFibres (holds_of_equiv formalFibersHaveAt_iff formalFibersHaveAt_of_ringEquiv)
@@ -42,7 +43,7 @@ open Stacks.FormalFibres (holds_of_equiv formalFibersHaveAt_iff formalFibersHave
 
 section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v w
 
@@ -136,8 +137,8 @@ section
 
 universe u v w x
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 private theorem exists_sub_mem_map_of_quotientMap_surjective
     {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] (I : Ideal A)
@@ -626,18 +627,18 @@ section
 
 section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v w x
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 @[sga "4 VIII 4.4"]
 private lemma isNoetherianRing_strictHenselization
     (R : Type u) (L : Type v) (H : Type w)
     [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
     [Field L] [Algebra (ResidueField R) L] [IsSepClosure (ResidueField R) L]
-    [CommRing H] [IsLocalRing H] [Algebra R H] [IsHenselization R L H] :
+    [CommRing H] [IsLocalRing H] [Algebra R H] [Stacks.IsLocalRing.IsHenselization R L H] :
     IsNoetherianRing H := by
   let R' := ULift.{w} R
   let H' := ULift.{u} H
@@ -649,7 +650,7 @@ private lemma isNoetherianRing_strictHenselization
   let : Algebra R' H' := ((algebraMap R H').comp eR.toRingHom).toAlgebra
   let : Algebra (ResidueField R') L :=
     ((algebraMap (ResidueField R) L).comp (ResidueField.mapEquiv eR).toRingHom).toAlgebra
-  let : IsHenselization R' L H' := Stacks.Henselization.Shared.isHenselization_ulift R L H
+  let : Stacks.IsLocalRing.IsHenselization R' L H' := Stacks.Henselization.Shared.isHenselization_ulift R L H
   have : IsSepClosure (ResidueField R') L :=
     { sep_closed := IsSepClosure.sep_closed (ResidueField R)
       separable := Algebra.IsSeparable.of_equiv_equiv
@@ -709,17 +710,17 @@ with local structure map. -/
 private lemma exists_algebra_isLocalHom_henselization
     (R Rh H : Type u) [CommRing R] [IsLocalRing R] [CommRing Rh] [IsLocalRing Rh] [Algebra R Rh]
     [CommRing H] [HenselianLocalRing H] [Algebra R H] [IsLocalHom (algebraMap R H)]
-    [IsHenselization R (ResidueField R) Rh] :
+    [Stacks.IsLocalRing.IsHenselization R (ResidueField R) Rh] :
     ∃ (_ : Algebra Rh H) (_ : IsScalarTower R Rh H), IsLocalHom (algebraMap Rh H) := by
-  have : IsLocalHom (algebraMap R Rh) := IsHenselization.isLocalHom (L := ResidueField R)
+  have : IsLocalHom (algebraMap R Rh) := Stacks.IsLocalRing.IsHenselization.isLocalHom (L := ResidueField R)
   let g : Rh →ₐ[R] H := HenselianLocalRing.indEtaleAlgHom
     (R := R) (Rh := Rh) (Sh := H)
-    (IsHenselization.ind_etale (R := R) (L := ResidueField R) (Rh := Rh))
-    (IsHenselization.residueField_map_bijective (R := R) (Rh := Rh)).2
+    (Stacks.IsLocalRing.IsHenselization.ind_etale (R := R) (L := ResidueField R) (Rh := Rh))
+    (Stacks.IsLocalRing.IsHenselization.residueField_map_bijective (R := R) (Rh := Rh)).2
   have hg : IsLocalHom g := HenselianLocalRing.isLocalHom_indEtaleAlgHom
     (R := R) (Rh := Rh) (Sh := H)
-    (IsHenselization.ind_etale (R := R) (L := ResidueField R) (Rh := Rh))
-    (IsHenselization.residueField_map_bijective (R := R) (Rh := Rh)).2
+    (Stacks.IsLocalRing.IsHenselization.ind_etale (R := R) (L := ResidueField R) (Rh := Rh))
+    (Stacks.IsLocalRing.IsHenselization.residueField_map_bijective (R := R) (Rh := Rh)).2
   let : Algebra Rh H := g.toRingHom.toAlgebra
   exact ⟨this, IsScalarTower.of_algebraMap_eq' g.comp_algebraMap.symm,
     ⟨fun a ha => IsLocalHom.map_nonunit (f := g) a ha⟩⟩
@@ -728,13 +729,13 @@ private lemma exists_regular_completionMap_strictHenselization
     (R H : Type u) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
     [CommRing H] [IsLocalRing H] [Algebra R H]
     (L : Type v) [Field L] [Algebra (ResidueField R) L]
-    [IsSepClosure (ResidueField R) L] [IsHenselization R L H] :
+    [IsSepClosure (ResidueField R) L] [Stacks.IsLocalRing.IsHenselization R L H] :
     ∃ f : AdicCompletion (maximalIdeal R) R →+* AdicCompletion (maximalIdeal H) H,
       f.comp (algebraMap R _) = (algebraMap H _).comp (algebraMap R H) ∧
       IsRegularRingHom f := by
   have : IsNoetherianRing H := isNoetherianRing_strictHenselization R L H
-  have : IsLocalHom (algebraMap R H) := IsHenselization.isLocalHom (L := L)
-  have : HenselianLocalRing H := IsHenselization.henselian R L
+  have : IsLocalHom (algebraMap R H) := Stacks.IsLocalRing.IsHenselization.isLocalHom (L := L)
+  have : HenselianLocalRing H := Stacks.IsLocalRing.IsHenselization.henselian R L
   obtain ⟨Rh, _, _, _, hh⟩ := IsLocalRing.exists_isHenselization_residueField R
   obtain ⟨_, _, _⟩ := exists_algebra_isLocalHom_henselization R Rh H
   obtain ⟨hRlocal, hRhlocal, hHlocal, hRhNoeth, hHNoeth, hRhComplete, hHComplete,
@@ -1042,15 +1043,15 @@ private lemma formalFibersHave_henselizations
     [CommRing H] [IsLocalRing H] [Algebra R H]
     (L : Type v) [Field L] [Algebra (ResidueField R) L]
     [IsSepClosure (ResidueField R) L]
-    [IsHenselization R (ResidueField R) Rh] [IsHenselization R L H]
+    [Stacks.IsLocalRing.IsHenselization R (ResidueField R) Rh] [Stacks.IsLocalRing.IsHenselization R L H]
     (hR : FormalFibersHaveAt.{u, w, 0} P R) :
     FormalFibersHaveAt.{u, w, 0} P Rh ∧
       FormalFibersHaveAt.{u, w, 0} P H := by
   have : IsNoetherianRing Rh :=
     IsLocalRing.isNoetherianRing_of_isHenselization (A := R) (B := Rh) (ResidueField R)
   have : IsNoetherianRing H := isNoetherianRing_strictHenselization R L H
-  have : IsLocalHom (algebraMap R H) := IsHenselization.isLocalHom (L := L)
-  have : HenselianLocalRing H := IsHenselization.henselian R L
+  have : IsLocalHom (algebraMap R H) := Stacks.IsLocalRing.IsHenselization.isLocalHom (L := L)
+  have : HenselianLocalRing H := Stacks.IsLocalRing.IsHenselization.henselian R L
   obtain ⟨_, _, _⟩ := exists_algebra_isLocalHom_henselization R Rh H
   obtain ⟨hRlocal, hRhlocal, hHlocal, hRhNoeth, hHNoeth, hRhComplete, hHComplete,
       e, he, hflatRh, hflatH, ⟨f, hf, hSmooth⟩, -⟩ :=
@@ -1112,7 +1113,7 @@ private lemma formalFibersHave_henselization
     (R : Type u) (H : Type w)
     [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
     [CommRing H] [IsLocalRing H] [Algebra R H]
-    [IsHenselization R (ResidueField R) H]
+    [Stacks.IsLocalRing.IsHenselization R (ResidueField R) H]
     (hR : FormalFibersHaveAt.{u, max v w, 0} P R) :
     FormalFibersHaveAt.{w, max u v, 0} P H := by
   let R' := ULift.{w} R
@@ -1125,20 +1126,20 @@ private lemma formalFibersHave_henselization
   let : Algebra R' H' := ((algebraMap R H').comp eR.toRingHom).toAlgebra
   let : Algebra (ResidueField R') (ResidueField R) :=
     (ResidueField.mapEquiv eR).toRingHom.toAlgebra
-  let : IsHenselization R' (ResidueField R) H' :=
+  let : Stacks.IsLocalRing.IsHenselization R' (ResidueField R) H' :=
     Stacks.Henselization.Shared.isHenselization_ulift R (ResidueField R) H
-  let : IsHenselization R' (ResidueField R') H' :=
+  let : Stacks.IsLocalRing.IsHenselization R' (ResidueField R') H' :=
     Stacks.Henselization.Shared.isHenselization_of_residueFieldEquiv R' (ResidueField R)
       (ResidueField R') H' (ResidueField.mapEquiv eR) (fun r => rfl)
-  have : IsLocalHom (algebraMap R' H') := IsHenselization.isLocalHom (L := ResidueField R')
+  have : IsLocalHom (algebraMap R' H') := Stacks.IsLocalRing.IsHenselization.isLocalHom (L := ResidueField R')
   obtain ⟨Hsh, _, _, _, _, _, _, hh, -, hi, -, hr⟩ :=
-    exists_strictHenselization R' H'
-      (IsHenselization.ind_etale_of_universe_le.{max u w, max u w, 0}
+    Stacks.IsLocalRing.exists_strictHenselization R' H'
+      (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le.{max u w, max u w, 0}
         (R := R') (ResidueField R') (Rh := H'))
-      (IsHenselization.residueField_map_bijective (R := R') (Rh := H')).2
+      (Stacks.IsLocalRing.IsHenselization.residueField_map_bijective (R := R') (Rh := H')).2
       (SeparableClosure (ResidueField R'))
-  let : IsHenselization R' (SeparableClosure (ResidueField R')) Hsh :=
-    IsHenselization.of_ind_etale.{max u w, max u w, 0} hh hi hr
+  let : Stacks.IsLocalRing.IsHenselization R' (SeparableClosure (ResidueField R')) Hsh :=
+    Stacks.IsLocalRing.IsHenselization.of_ind_etale.{max u w, max u w, 0} hh hi hr
   have hR' : FormalFibersHaveAt.{max u w, v, 0} P R' :=
     formalFibersHaveAt_of_ringEquiv.{u, max u w, v, 0} P eR.symm hR
   have hH' := (formalFibersHave_henselizations P hB hC hE R' H' Hsh
@@ -1172,7 +1173,7 @@ private lemma formalFibersHave_strictHenselization
     (R : Type u) (L : Type v) (H : Type w)
     [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
     [Field L] [Algebra (ResidueField R) L] [IsSepClosure (ResidueField R) L]
-    [CommRing H] [IsLocalRing H] [Algebra R H] [IsHenselization R L H]
+    [CommRing H] [IsLocalRing H] [Algebra R H] [Stacks.IsLocalRing.IsHenselization R L H]
     (hR : FormalFibersHaveAt.{u, max v w x, 0} P R) :
     FormalFibersHaveAt.{w, max u v x, 0} P H := by
   let R' := ULift.{w} R
@@ -1185,7 +1186,7 @@ private lemma formalFibersHave_strictHenselization
   let : Algebra R' H' := ((algebraMap R H').comp eR.toRingHom).toAlgebra
   let : Algebra (ResidueField R') L :=
     ((algebraMap (ResidueField R) L).comp (ResidueField.mapEquiv eR).toRingHom).toAlgebra
-  let : IsHenselization R' L H' := Stacks.Henselization.Shared.isHenselization_ulift R L H
+  let : Stacks.IsLocalRing.IsHenselization R' L H' := Stacks.Henselization.Shared.isHenselization_ulift R L H
   have : IsSepClosure (ResidueField R') L :=
     { sep_closed := IsSepClosure.sep_closed (ResidueField R)
       separable := Algebra.IsSeparable.of_equiv_equiv
@@ -1244,8 +1245,8 @@ public theorem isPRing_henselization_and_strictHenselization
     [CommRing Rsh] [IsLocalRing Rsh] [Algebra R Rsh]
     (ksep : Type v) [Field ksep] [Algebra (ResidueField R) ksep]
     [IsSepClosure (ResidueField R) ksep]
-    [IsHenselization R (ResidueField R) Rh]
-    [IsHenselization R ksep Rsh]
+    [Stacks.IsLocalRing.IsHenselization R (ResidueField R) Rh]
+    [Stacks.IsLocalRing.IsHenselization R ksep Rsh]
     (hR : IsPRingAt.{u, max v (max w x), max v (max w x)} P R) :
     IsPRingAt.{w, max u (max v x), max u (max v x)} P Rh ∧
       IsPRingAt.{x, max u (max v w), max u (max v w)} P Rsh := by
@@ -1273,3 +1274,4 @@ end
 end
 
 end
+end Stacks

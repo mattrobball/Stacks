@@ -59,17 +59,19 @@ exact functor `a⁻¹`, that is `a⁻¹` applied degreewise.
 * [Stacks Project, Section 0DE7](https://stacks.math.columbia.edu/tag/0DE7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open SimplicialSiteSituation.Augmentation
+open _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : SimplicialObject.Augmented (AlgebraicSpaces B S hS)}
 
 /-- The inverse image of abelian sheaves along `a : Sh(U_étale) → Sh(X_étale)` is additive. The
@@ -104,7 +106,7 @@ theorem faithful_totalInverseImageAb_etaleAugmentation (hA : IsProperHypercoveri
 proper hypercovering (Stacks 0DHK). -/
 theorem mem_essImage_totalInverseImageAb_etaleAugmentation (hA : IsProperHypercovering B S hS A)
     (G : Sheaf (etaleSituation A).totalTopology AddCommGrpCat.{u + 1})
-    (hG : SimplicialSiteSituation.IsCartesianAbSheaf (etaleSituation A) G) :
+    (hG : CategoryTheory.SimplicialSiteSituation.IsCartesianAbSheaf (etaleSituation A) G) :
     (totalInverseImageAb (etaleSituation A) _ _ (etaleAugmentation A)).essImage G :=
   ((BigPHSpaceSite.etaleAugmentation_abelianInverseImage_fullyFaithful_of_isProperHypercovering
     (B.bigPHSpaceSite S hS) hA).2.2.1 G).2 hG
@@ -123,8 +125,8 @@ theorem isIso_abelianTotalAdjunction_rightDerivedFunctorPlus_unit_app
       (Stacks.Torsion.torsionSheafProperty.{u + 1, u + 1, u + 1}
         (SpacesEtale.topology B S hS A.right))).inverseImage
         DerivedCategory.Plus.ι K) :
-    IsIso ((abelianTotalAdjunction (etaleSituation A) _ _
-      (etaleAugmentation A)).rightDerivedFunctorPlus.unit.app K) :=
+    IsIso ((CategoryTheory.Adjunction.rightDerivedFunctorPlus (abelianTotalAdjunction (etaleSituation A) _ _
+      (etaleAugmentation A))).unit.app K) :=
   (isIso_rightDerivedFunctorPlus_unit_app_iff (etaleSituation A) _ _ (etaleAugmentation A) K).2
     (isIso_etaleAugmentation_derivedPlusUnit_of_isProperHypercovering hA K hK)
 
@@ -211,3 +213,4 @@ end Derived
 end AlgebraicGeometry.Space
 
 end
+end Stacks

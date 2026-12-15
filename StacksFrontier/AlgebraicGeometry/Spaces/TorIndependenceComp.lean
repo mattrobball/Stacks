@@ -31,15 +31,17 @@ Tor independence of algebraic spaces is checked on a diagram of étale scheme ch
 for schemes, `AlgebraicGeometry.TorIndependent.comp_of_isPullback`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -104,8 +106,8 @@ surjective scheme chart `V₀` whose composite to `A` is étale. -/
 private theorem exists_chart_pullback {A C : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hA : IsAlgebraicSpace B S hS A) (hC : IsAlgebraicSpace B S hS C) {W₀ : BigFppfOver B S hS}
     (a : A ⟶ C) (c : yoneda.obj W₀ ⟶ C) (hc : IsEtale B S hS c) :
-    IsAlgebraicSpace B S hS (pullback a c) ∧ IsEtale B S hS (pullback.fst a c) ∧
-      ∃ (V₀ : BigFppfOver B S hS) (v : yoneda.obj V₀ ⟶ pullback a c) (b : yoneda.obj V₀ ⟶ A)
+    IsAlgebraicSpace B S hS (Limits.pullback a c) ∧ IsEtale B S hS (pullback.fst a c) ∧
+      ∃ (V₀ : BigFppfOver B S hS) (v : yoneda.obj V₀ ⟶ Limits.pullback a c) (b : yoneda.obj V₀ ⟶ A)
         (w : V₀ ⟶ W₀), b = v ≫ pullback.fst a c ∧ IsEtale B S hS v ∧ IsSurjective B S hS v ∧
           IsEtale B S hS b ∧ yoneda.map w = v ≫ pullback.snd a c ∧ yoneda.map w ≫ c = b ≫ a := by
   have hP := isAlgebraicSpace_pullback B S hS a c hA (isAlgebraicSpace_yoneda B S hS W₀) hC
@@ -157,7 +159,7 @@ theorem torIndependent_comp_of_isPullback {U V W W' V' : AlgebraicSpaces B S hS}
   have hyw : (yoneda.map π₁₀ ≫ bV) ≫ q.hom = (yoneda.map π₂₀ ≫ bX) ≫ s.hom := by
     rw [Category.assoc, Category.assoc, ← hcV, ← hcX, ← Category.assoc, ← Category.assoc,
       sqY₀.w]
-  obtain ⟨y, hy₁, hy₂⟩ : ∃ y : yoneda.obj (pullback vw xw) ⟶ V'.obj,
+  obtain ⟨y, hy₁, hy₂⟩ : ∃ y : yoneda.obj (Limits.pullback vw xw) ⟶ V'.obj,
       y ≫ π₁.hom = yoneda.map π₁₀ ≫ bV ∧ y ≫ π₂.hom = yoneda.map π₂₀ ≫ bX :=
     ⟨sq.lift _ _ hyw, sq.lift_fst _ _ _, sq.lift_snd _ _ _⟩
   -- `y` is étale: it is a composite of base changes of `v₁`, `x₁` and `pullback.fst q c`
@@ -173,7 +175,7 @@ theorem torIndependent_comp_of_isPullback {U V W W' V' : AlgebraicSpaces B S hS}
   have hjw : (tf ≫ π₂.hom) ≫ s.hom = (ts ≫ pullback.snd q.hom c) ≫ c := by
     rw [Category.assoc, ← sq.w, ← Category.assoc, sqT.w, Category.assoc, sqPV.w,
       Category.assoc]
-  obtain ⟨j, hj₁, hj₂⟩ : ∃ j : pullback π₁.hom (pullback.fst q.hom c) ⟶ pullback s.hom c,
+  obtain ⟨j, hj₁, hj₂⟩ : ∃ j : Limits.pullback π₁.hom (pullback.fst q.hom c) ⟶ Limits.pullback s.hom c,
       j ≫ pullback.fst s.hom c = tf ≫ π₂.hom ∧
         j ≫ pullback.snd s.hom c = ts ≫ pullback.snd q.hom c :=
     ⟨pullback.lift _ _ hjw, pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
@@ -188,10 +190,10 @@ theorem torIndependent_comp_of_isPullback {U V W W' V' : AlgebraicSpaces B S hS}
     isEtale_of_isPullback_of_isAlgebraicSpace B S hS sqQ hQ hT (hy V₀) hPV hv₁E
   have hew : y ≫ π₁.hom = (yoneda.map π₁₀ ≫ v₁) ≫ pullback.fst q.hom c := by
     rw [hy₁, hbVd, Category.assoc]
-  obtain ⟨e, he₁, he₂⟩ : ∃ e : yoneda.obj (pullback vw xw) ⟶ pullback π₁.hom
+  obtain ⟨e, he₁, he₂⟩ : ∃ e : yoneda.obj (Limits.pullback vw xw) ⟶ Limits.pullback π₁.hom
       (pullback.fst q.hom c), e ≫ tf = y ∧ e ≫ ts = yoneda.map π₁₀ ≫ v₁ :=
     ⟨pullback.lift _ _ hew, pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
-  obtain ⟨e₁, he₁₁, he₁₂⟩ : ∃ e₁ : yoneda.obj (pullback vw xw) ⟶ pullback ts v₁,
+  obtain ⟨e₁, he₁₁, he₁₂⟩ : ∃ e₁ : yoneda.obj (Limits.pullback vw xw) ⟶ Limits.pullback ts v₁,
       e₁ ≫ pullback.fst ts v₁ = e ∧ e₁ ≫ pullback.snd ts v₁ = yoneda.map π₁₀ :=
     ⟨pullback.lift e (yoneda.map π₁₀) he₂, pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
   have hej : e ≫ j = yoneda.map π₂₀ ≫ x₁ := by
@@ -214,7 +216,7 @@ theorem torIndependent_comp_of_isPullback {U V W W' V' : AlgebraicSpaces B S hS}
   let spX : AlgebraicSpaces B S hS := ⟨yoneda.obj X₀, hy X₀⟩
   let spW : AlgebraicSpaces B S hS := ⟨yoneda.obj W₀, hy W₀⟩
   let spU : AlgebraicSpaces B S hS := ⟨yoneda.obj U₀, hy U₀⟩
-  let spY : AlgebraicSpaces B S hS := ⟨yoneda.obj (pullback vw xw), hy _⟩
+  let spY : AlgebraicSpaces B S hS := ⟨yoneda.obj (Limits.pullback vw xw), hy _⟩
   have h₁ := (torIndependent_iff_forall_etale_diagram B S hS q s).mp hqs spV spX spW
     (ObjectProperty.homMk bV) (ObjectProperty.homMk bX) (ObjectProperty.homMk c)
     (ObjectProperty.homMk (yoneda.map vw)) (ObjectProperty.homMk (yoneda.map xw))
@@ -233,7 +235,7 @@ theorem torIndependent_comp_of_isPullback {U V W W' V' : AlgebraicSpaces B S hS}
       (p.hom ≫ q.hom) c := IsPullback.of_hasPullback _ _
   have hmw : (pullback.fst (p.hom ≫ q.hom) c ≫ p.hom) ≫ q.hom =
       pullback.snd (p.hom ≫ q.hom) c ≫ c := by rw [Category.assoc, sqPU'.w]
-  obtain ⟨m, hm₁, hm₂⟩ : ∃ m : pullback (p.hom ≫ q.hom) c ⟶ pullback q.hom c,
+  obtain ⟨m, hm₁, hm₂⟩ : ∃ m : Limits.pullback (p.hom ≫ q.hom) c ⟶ Limits.pullback q.hom c,
       m ≫ pullback.fst q.hom c = pullback.fst (p.hom ≫ q.hom) c ≫ p.hom ∧
         m ≫ pullback.snd q.hom c = pullback.snd (p.hom ≫ q.hom) c :=
     ⟨pullback.lift _ _ hmw, pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
@@ -244,7 +246,7 @@ theorem torIndependent_comp_of_isPullback {U V W W' V' : AlgebraicSpaces B S hS}
   have hkw : pullback.fst p.hom bV ≫ p.hom ≫ q.hom =
       (pullback.snd p.hom bV ≫ yoneda.map vw) ≫ c := by
     rw [← Category.assoc, sqPU.w, Category.assoc, Category.assoc, hcV]
-  obtain ⟨k, hk₁, hk₂⟩ : ∃ k : pullback p.hom bV ⟶ pullback (p.hom ≫ q.hom) c,
+  obtain ⟨k, hk₁, hk₂⟩ : ∃ k : Limits.pullback p.hom bV ⟶ Limits.pullback (p.hom ≫ q.hom) c,
       k ≫ pullback.fst (p.hom ≫ q.hom) c = pullback.fst p.hom bV ∧
         k ≫ pullback.snd (p.hom ≫ q.hom) c = pullback.snd p.hom bV ≫ yoneda.map vw :=
     ⟨pullback.lift _ _ hkw, pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
@@ -286,3 +288,4 @@ theorem torIndependent_comp_right_of_isPullback {X Y Y' Y'' X' : AlgebraicSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

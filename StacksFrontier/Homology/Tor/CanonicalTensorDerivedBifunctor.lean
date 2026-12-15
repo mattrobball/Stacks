@@ -52,13 +52,15 @@ standard model, the one at which the symmetric monoidal structure on `D(R)` is c
 * [Stacks Project, Tag 0FNQ](https://stacks.math.columbia.edu/tag/0FNQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace CochainComplex.DerivedTensor
+open scoped _root_.CochainComplex
 
 section
 
@@ -265,3 +267,4 @@ end Monoidal
 end CochainComplex.DerivedTensor
 
 end
+end Stacks

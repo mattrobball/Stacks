@@ -93,9 +93,10 @@ of groupoids of Stacks 04RU.
 * [Stacks Project, Tag 06K5](https://stacks.math.columbia.edu/tag/06K5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -115,11 +116,12 @@ local instance (priority := high) AlgebraicGeometry.Space.hasPullback_presheaf_g
   (AlgebraicGeometry.Space.hasPullbacks_presheaf_groupoidFinitePart B S hS).has_limit _
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The pair of Stacks 04PC named by a morphism from an algebraic space `T` into the finite part
 of `f : X ⟶ Y` has, as its morphism `T ⟶ Y`, the composite of that morphism with the projection
 of the finite part to `Y`. -/
-theorem toBase_finiteOpenSubspaceEquiv (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem toBase_finiteOpenSubspaceEquiv (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (T : AlgebraicSpaces B S hS)
     (v : T.obj ⟶ (finiteOpenSubspacePresheaf B S hS f).toFunctor) :
@@ -150,7 +152,7 @@ pair over `V` that the composite names, its morphism to `Y` as the composite wit
 of the pair over `T`, and the cartesian square identifying its open subspace with the base
 change. The factorization of the section over `V` is transported along that square, and the
 resulting pointwise membership assembles into a factorization over `T`. -/
-theorem containsSection_of_pointwise (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem containsSection_of_pointwise (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (σ : Y ⟶ X)
     (hσ : σ.hom ≫ f.hom = 𝟙 Y.obj) (T : AlgebraicSpaces B S hS)
     (p : FiniteOpenSubspace B S hS f T)
@@ -202,8 +204,9 @@ theorem containsSection_of_pointwise (B : BigFppfSite.{u}) (S : Scheme.{u})
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The unit of a groupoid in algebraic spaces: the morphism `e : U ⟶ R` from the object space
@@ -373,3 +376,4 @@ end FinitePart
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

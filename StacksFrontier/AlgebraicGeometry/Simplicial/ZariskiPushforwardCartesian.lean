@@ -61,16 +61,18 @@ the base-change morphism, which is by definition its mate
 * [Stacks Project, Tag 0D7M](https://stacks.math.columbia.edu/tag/0D7M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.Topology.Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {V U : SimplicialObject Scheme.{u}} {n m : SimplexCategoryᵒᵖ}
+variable {V U : SimplicialObject AlgebraicGeometry.Scheme.{u}} {n m : SimplexCategoryᵒᵖ}
 
 /-- **The direct transition of a direct image is the direct image of the direct transition.**
 Read through the identifications `(f_*G)_k ≅ f_{k,*}(G_k)` of Stacks 09VP and the comparison of
@@ -79,19 +81,19 @@ transition of `f_*G` at `φ` is `f_{m,*}` of the direct transition of `G` at `φ
 public theorem componentModuleDirectTransition_modulePushforward (f : V ⟶ U) (φ : n ⟶ m)
     (G : Modules V) :
     (componentModuleDirectTransition U φ).app ((modulePushforward f).obj G) ≫
-        (Scheme.Modules.pushforward (U.map φ)).map
+        (AlgebraicGeometry.Scheme.Modules.pushforward (U.map φ)).map
           ((componentModulePushforwardIso f G n).hom) =
       (componentModulePushforwardIso f G m).hom ≫
-        (Scheme.Modules.pushforward (f.app m)).map
+        (AlgebraicGeometry.Scheme.Modules.pushforward (f.app m)).map
             ((componentModuleDirectTransition V φ).app G) ≫
           (Stacks.AlgebraicGeometry.AffinePushforward.pushforwardSquareIso
             (f.naturality φ)).hom.app ((componentModule V n).obj G) := by
   ext W x
-  simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.pushforward_map_app,
+  simp only [AlgebraicGeometry.Scheme.Modules.Hom.comp_app, AlgebraicGeometry.Scheme.Modules.pushforward_map_app,
     Stacks.AlgebraicGeometry.AffinePushforward.pushforwardSquareIso,
     Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app,
-    Scheme.Modules.pushforwardComp_hom_app_app, Scheme.Modules.pushforwardComp_inv_app_app,
-    Scheme.Modules.pushforwardCongr_hom_app_app]
+    AlgebraicGeometry.Scheme.Modules.pushforwardComp_hom_app_app, AlgebraicGeometry.Scheme.Modules.pushforwardComp_inv_app_app,
+    AlgebraicGeometry.Scheme.Modules.pushforwardCongr_hom_app_app]
   have e : (f.app n ≫ U.map φ) ⁻¹ᵁ W = (V.map φ ≫ f.app m) ⁻¹ᵁ W :=
     congrArg (fun k : V.obj n ⟶ U.obj m => k ⁻¹ᵁ W) (f.naturality φ).symm
   have key : (zariskiPullback f).map (SimplicialSheafSystem.transitionHom φ W) =
@@ -121,58 +123,58 @@ public theorem componentModuleTransition_modulePushforward (f : V ⟶ U) (φ : n
     (G : Modules V) :
     componentModuleTransition U φ ((modulePushforward f).obj G) ≫
         (componentModulePushforwardIso f G n).hom =
-      (Scheme.Modules.pullback (U.map φ)).map ((componentModulePushforwardIso f G m).hom) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback (U.map φ)).map ((componentModulePushforwardIso f G m).hom) ≫
         (Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans
             (f.naturality φ)).app ((componentModule V m).obj G) ≫
-          (Scheme.Modules.pushforward (f.app n)).map (componentModuleTransition V φ G) := by
+          (AlgebraicGeometry.Scheme.Modules.pushforward (f.app n)).map (componentModuleTransition V φ G) := by
   have hd : (componentModuleDirectTransition V φ).app G =
-      (Scheme.Modules.pullbackPushforwardAdjunction (V.map φ)).unit.app
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (V.map φ)).unit.app
           ((componentModule V m).obj G) ≫
-        (Scheme.Modules.pushforward (V.map φ)).map (componentModuleTransition V φ G) :=
+        (AlgebraicGeometry.Scheme.Modules.pushforward (V.map φ)).map (componentModuleTransition V φ G) :=
     (Equiv.apply_symm_apply
-        ((Scheme.Modules.pullbackPushforwardAdjunction (V.map φ)).homEquiv _ _) _).symm.trans
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (V.map φ)).homEquiv _ _) _).symm.trans
       (Adjunction.homEquiv_unit _ _ _ _)
-  have hnat : (Scheme.Modules.pushforward (f.app m)).map
-          ((Scheme.Modules.pushforward (V.map φ)).map (componentModuleTransition V φ G)) ≫
+  have hnat : (AlgebraicGeometry.Scheme.Modules.pushforward (f.app m)).map
+          ((AlgebraicGeometry.Scheme.Modules.pushforward (V.map φ)).map (componentModuleTransition V φ G)) ≫
         (Stacks.AlgebraicGeometry.AffinePushforward.pushforwardSquareIso
           (f.naturality φ)).hom.app ((componentModule V n).obj G) =
       (Stacks.AlgebraicGeometry.AffinePushforward.pushforwardSquareIso
             (f.naturality φ)).hom.app
-          ((Scheme.Modules.pullback (V.map φ)).obj ((componentModule V m).obj G)) ≫
-        (Scheme.Modules.pushforward (U.map φ)).map
-          ((Scheme.Modules.pushforward (f.app n)).map (componentModuleTransition V φ G)) :=
+          ((AlgebraicGeometry.Scheme.Modules.pullback (V.map φ)).obj ((componentModule V m).obj G)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward (U.map φ)).map
+          ((AlgebraicGeometry.Scheme.Modules.pushforward (f.app n)).map (componentModuleTransition V φ G)) :=
     (Stacks.AlgebraicGeometry.AffinePushforward.pushforwardSquareIso
       (f.naturality φ)).hom.naturality (componentModuleTransition V φ G)
-  have hPsi : (Scheme.Modules.pushforward (f.app m)).map
+  have hPsi : (AlgebraicGeometry.Scheme.Modules.pushforward (f.app m)).map
           ((componentModuleDirectTransition V φ).app G) ≫
         (Stacks.AlgebraicGeometry.AffinePushforward.pushforwardSquareIso
           (f.naturality φ)).hom.app ((componentModule V n).obj G) =
-      (Scheme.Modules.pullbackPushforwardAdjunction (U.map φ)).unit.app
-          ((Scheme.Modules.pushforward (f.app m)).obj ((componentModule V m).obj G)) ≫
-        (Scheme.Modules.pushforward (U.map φ)).map
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (U.map φ)).unit.app
+          ((AlgebraicGeometry.Scheme.Modules.pushforward (f.app m)).obj ((componentModule V m).obj G)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward (U.map φ)).map
             ((Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans
               (f.naturality φ)).app ((componentModule V m).obj G)) ≫
-          (Scheme.Modules.pushforward (U.map φ)).map
-            ((Scheme.Modules.pushforward (f.app n)).map
+          (AlgebraicGeometry.Scheme.Modules.pushforward (U.map φ)).map
+            ((AlgebraicGeometry.Scheme.Modules.pushforward (f.app n)).map
               (componentModuleTransition V φ G)) := by
     rw [hd, Functor.map_comp, Category.assoc, hnat, ← Category.assoc,
-      unit_mateEquiv_symm (Scheme.Modules.pullbackPushforwardAdjunction (V.map φ))
-        (Scheme.Modules.pullbackPushforwardAdjunction (U.map φ))
+      unit_mateEquiv_symm (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (V.map φ))
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (U.map φ))
         (Stacks.AlgebraicGeometry.AffinePushforward.pushforwardSquareIso
           (f.naturality φ)).hom ((componentModule V m).obj G),
       Category.assoc]
     rfl
-  have hsymmPsi : ((Scheme.Modules.pullbackPushforwardAdjunction (U.map φ)).homEquiv _ _).symm
-        ((Scheme.Modules.pushforward (f.app m)).map
+  have hsymmPsi : ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (U.map φ)).homEquiv _ _).symm
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (f.app m)).map
             ((componentModuleDirectTransition V φ).app G) ≫
           (Stacks.AlgebraicGeometry.AffinePushforward.pushforwardSquareIso
             (f.naturality φ)).hom.app ((componentModule V n).obj G)) =
       (Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans
           (f.naturality φ)).app ((componentModule V m).obj G) ≫
-        (Scheme.Modules.pushforward (f.app n)).map (componentModuleTransition V φ G) := by
+        (AlgebraicGeometry.Scheme.Modules.pushforward (f.app n)).map (componentModuleTransition V φ G) := by
     rw [hPsi, ← Functor.map_comp]
     exact Equiv.symm_apply_apply _ _
-  refine Eq.trans ((Scheme.Modules.pullbackPushforwardAdjunction
+  refine Eq.trans ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
       (U.map φ)).homEquiv_naturality_right_symm
       ((componentModuleDirectTransition U φ).app ((modulePushforward f).obj G))
       ((componentModulePushforwardIso f G n).hom)).symm ?_
@@ -185,8 +187,8 @@ that `U φ` is flat and `f_m` is quasi-compact and quasi-separated. If the degre
 of `G` is quasi-coherent and the transition of `G` at `φ` is an isomorphism, then so is the
 transition of `f_*G` at `φ`. -/
 public theorem isIso_componentModuleTransition_modulePushforward (f : V ⟶ U)
-    (hf : NatTrans.Equifibered f) (φ : n ⟶ m) [Flat (U.map φ)]
-    [QuasiCompact (f.app m)] [QuasiSeparated (f.app m)] (G : Modules V)
+    (hf : NatTrans.Equifibered f) (φ : n ⟶ m) [AlgebraicGeometry.Flat (U.map φ)]
+    [AlgebraicGeometry.QuasiCompact (f.app m)] [AlgebraicGeometry.QuasiSeparated (f.app m)] (G : Modules V)
     [((componentModule V m).obj G).IsQuasicoherent]
     (hG : IsIso (componentModuleTransition V φ G)) :
     IsIso (componentModuleTransition U φ ((modulePushforward f).obj G)) := by
@@ -203,3 +205,4 @@ public theorem isIso_componentModuleTransition_modulePushforward (f : V ⟶ U)
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

@@ -37,7 +37,7 @@ morphism of `FTS_Y` with the same local fibre dimension at `x`, to which
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -49,7 +49,7 @@ namespace Stacks.Duality
 
 namespace NormalizedOnOpens
 
-variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
   {X Y S : Scheme.{u}} {f : X ⟶ Y} {q : Y ⟶ S} {p : X ⟶ S}
   {hp : IsFiniteTypeOverNoetherian p} {hq : IsFiniteTypeOverNoetherian q}
   {ωS : quasiCoherentDerivedCategoryPlusOfModel S}
@@ -67,7 +67,7 @@ the local dimension `dim_x(X_y)` of the fibre being named by `hd`. -/
 theorem neg_fibreDim_le_of_nontrivial_stalk_homology_newShriek (x : X) (d : ℕ)
     (hd : topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = (d : WithBot ℕ∞)) (i : ℤ)
     (hi : Nontrivial (((@DerivedCategory.homologyFunctor X.Modules _ _
-      (PerfectApproximation.standardModel X) i).obj
+      (AlgebraicGeometry.PerfectApproximation.standardModel X) i).obj
         (newShriekStructureSheaf c f 𝒦X 𝒦Y)).presheaf.stalk x)) :
     -(d : ℤ) ≤ i := by
   have := hq.source_noetherian
@@ -76,7 +76,7 @@ theorem neg_fibreDim_le_of_nontrivial_stalk_homology_newShriek (x : X) (d : ℕ)
   have hsh := hp.isShriekable_ι_comp_of_isAffineOpen hq hpe hV
   have hi' := (nontrivial_stalk_homology_newShriek_iff c 𝒦X 𝒦Y hpe hωS V hsh i ⟨x, hxV⟩).1 hi
   exact neg_fibreDim_le_of_nontrivial_stalk_homology_upperShriek_unconditional (ftsHomSelf hsh)
-    (c _ hsh) ⟨x, hxV⟩ d ((fiberDimensionAt_comp_openImmersion V.ι f ⟨x, hxV⟩).trans hd) i hi'
+    (c _ hsh) ⟨x, hxV⟩ d ((AlgebraicGeometry.fiberDimensionAt_comp_openImmersion V.ι f ⟨x, hxV⟩).trans hd) i hi'
 
 include hpe hωS in
 /-- **The first assertion of [Stacks, Tag 0BV6] for `f_new^!`.** For a flat morphism
@@ -89,7 +89,7 @@ the local dimension `dim_x(X_y)` of the fibre being named by `hd`. -/
 theorem fibreDim_bounds_of_nontrivial_stalk_homology_newShriek_of_flat [Flat f] (x : X) (d : ℕ)
     (hd : topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = (d : WithBot ℕ∞)) (i : ℤ)
     (hi : Nontrivial (((@DerivedCategory.homologyFunctor X.Modules _ _
-      (PerfectApproximation.standardModel X) i).obj
+      (AlgebraicGeometry.PerfectApproximation.standardModel X) i).obj
         (newShriekStructureSheaf c f 𝒦X 𝒦Y)).presheaf.stalk x)) :
     -(d : ℤ) ≤ i ∧ i ≤ 0 := by
   have := hq.source_noetherian
@@ -100,7 +100,7 @@ theorem fibreDim_bounds_of_nontrivial_stalk_homology_newShriek_of_flat [Flat f] 
   have : Flat (ftsHomSelf hsh).left := inferInstanceAs (Flat (V.ι ≫ f))
   exact fibreDim_bounds_of_nontrivial_stalk_homology_upperShriek_of_flat_unconditional
     (ftsHomSelf hsh) (c _ hsh) ⟨x, hxV⟩ d
-    ((fiberDimensionAt_comp_openImmersion V.ι f ⟨x, hxV⟩).trans hd) i hi'
+    ((AlgebraicGeometry.fiberDimensionAt_comp_openImmersion V.ι f ⟨x, hxV⟩).trans hd) i hi'
 
 end NormalizedOnOpens
 

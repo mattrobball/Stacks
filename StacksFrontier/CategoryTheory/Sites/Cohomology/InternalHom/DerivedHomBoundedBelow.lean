@@ -50,13 +50,15 @@ available outside it.
 * [Stacks Project, Tag 0A97](https://stacks.math.columbia.edu/tag/0A97)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -152,3 +154,4 @@ public theorem isBoundedBelow_derivedSheafHom
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

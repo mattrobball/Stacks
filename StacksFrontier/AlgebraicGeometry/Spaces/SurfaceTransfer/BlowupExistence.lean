@@ -39,30 +39,32 @@ of Stacks 085U then exhibits `blowUpAlong'` as the blowing up of `X` in `Z`.
 * [Stacks Project, Tag 085U](https://stacks.math.columbia.edu/tag/085U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The relative `Proj` of a Rees algebra on a locally Noetherian scheme of the site is a scheme
 of the site.** Every sheaf of ideals of a locally Noetherian scheme is of finite type, so the
 blowup is proper over the base, and a scheme of finite type and quasi-compact over an object of
 the site is an object of the site. -/
 theorem contains_relativeProj_reesSituation_of_isLocallyNoetherian (V : BigFppfOver B S hS)
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
     (I : ((BigFppfOver.toScheme B S hS).obj V).IdealSheafData) :
     B.Contains (Stacks.Blowup.reesSituation I).relativeProj := by
   have hfg : ∀ U : ((BigFppfOver.toScheme B S hS).obj V).affineOpens, (I.ideal U).FG := by
     intro U
     have : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, U.val) :=
-      IsLocallyNoetherian.component_noetherian U
+      AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
     exact IsNoetherian.noetherian _
   have : AlgebraicGeometry.IsProper (AlgebraicGeometry.blowUpToBase I) :=
     isProper_blowUpToBase_of_fg I hfg
@@ -77,10 +79,10 @@ theorem contains_relativeProj_reesSituation_of_isLocallyNoetherian (V : BigFppfO
 /-- An étale scheme chart of a locally Noetherian algebraic space is a locally Noetherian
 scheme. -/
 theorem isLocallyNoetherian_of_etale_chart {X : AlgebraicSpaces B S hS}
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (A : SmallEtale B S hS X.obj) :
-    IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj A.obj.left) :=
-  (exists_atlas_iff_forall_etale B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T)
+    AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj A.obj.left) :=
+  (exists_atlas_iff_forall_etale B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
     X.property).mp hX A.obj.left A.obj.hom A.property
 
 variable [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
@@ -89,7 +91,7 @@ omit [HasSheafify (BigFppfOver.topology B S hS) (Type u)] in
 /-- The three side conditions of the construction of Stacks 085Q hold on a locally Noetherian
 algebraic space, for any closed subspace and any presentation. -/
 theorem contains_reesSituations_of_isLocallyNoetherian {X : AlgebraicSpaces B S hS}
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (Z : ClosedSubspaces B S hS X.obj) (P : Presentation B S hS X.obj X.property) :
     B.Contains (reesChartSituation (centreIdeal Z)
         (isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj ∧
@@ -108,7 +110,7 @@ blowing up satisfies condition (2) of Stacks 0BB1 when the space does. It is the
 Stacks 085Q, whose side conditions hold by
 `AlgebraicGeometry.Space.contains_reesSituations_of_isLocallyNoetherian`. -/
 theorem exists_isBlowupAlong_of_isLocallyNoetherian {X : AlgebraicSpaces B S hS}
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (Z : ClosedSubspaces B S hS X.obj) :
     ∃ (X' : AlgebraicSpaces B S hS) (b : X' ⟶ X), IsBlowupAlong B S hS Z b ∧
       (HasLocallyFiniteIrreducibleComponents B S hS X.obj →
@@ -123,3 +125,4 @@ theorem exists_isBlowupAlong_of_isLocallyNoetherian {X : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

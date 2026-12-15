@@ -62,11 +62,13 @@ stated, by the canonical isomorphism of the two.
 * [Stacks Project, Tag 0D2R](https://stacks.math.columbia.edu/tag/0D2R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Pushout Stacks.Thickenings
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Pushout Stacks.Thickenings
 
 namespace AlgebraicGeometry.PolarizedFamily
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -79,7 +81,7 @@ variable {B : BigFppfSite.{u}}
 theorem exists_glue_family {xS xT' xT : PolarizedFamily B} {S' : B.Schemes}
     (i : xT.base ⟶ xT'.base) (f : xT.base ⟶ xS.base) (g : xT'.base ⟶ S') (h : xS.base ⟶ S')
     (hsq : f ≫ h = i ≫ g) [HasPushout (B.inclusion.map i) (B.inclusion.map f)]
-    (hi : IsThickening (B.inclusion.map i)) [IsAffineHom (B.inclusion.map f)]
+    (hi : IsThickening (B.inclusion.map i)) [AlgebraicGeometry.IsAffineHom (B.inclusion.map f)]
     (e : pushout (B.inclusion.map i) (B.inclusion.map f) ≅ B.inclusion.obj S')
     (hg : pushout.inl (B.inclusion.map i) (B.inclusion.map f) ≫ e.hom = B.inclusion.map g)
     (hh : pushout.inr (B.inclusion.map i) (B.inclusion.map f) ≫ e.hom = B.inclusion.map h)
@@ -93,11 +95,11 @@ theorem exists_glue_family {xS xT' xT : PolarizedFamily B} {S' : B.Schemes}
   subst ub vb
   obtain ⟨Z, q, c, d, hc, hd, hP, hcth, hfl, hlfp⟩ :=
     exists_glue_of_cartesianSpan (B.inclusion.map i) (B.inclusion.map f) hi uc vc
-  have : Flat q := hfl xS.flat xT'.flat
-  have : LocallyOfFinitePresentation q :=
+  have : AlgebraicGeometry.Flat q := hfl xS.flat xT'.flat
+  have : AlgebraicGeometry.LocallyOfFinitePresentation q :=
     hlfp xS.flat xS.finitePresentation.1 xT'.flat xT'.finitePresentation.1
-  have : IsProper xS.toBase := xS.proper
-  have : IsProper q := isProper_of_isPullback_inr _ _ hi hc
+  have : AlgebraicGeometry.IsProper xS.toBase := xS.proper
+  have : AlgebraicGeometry.IsProper q := isProper_of_isPullback_inr _ _ hi hc
   -- the total spaces of the three families are the three canonical base changes of `Z`
   let ξS := hc.flip.isoPullback
   let ξT' := hd.flip.isoPullback
@@ -154,13 +156,13 @@ theorem exists_glue_family {xS xT' xT : PolarizedFamily B} {S' : B.Schemes}
   have := yT'.invertible
   have hA : FlatQuasicoherent (targetBase (B.inclusion.map i) (B.inclusion.map f) q)
       yS.lineBundle := by
-    have : Flat (targetBase (B.inclusion.map i) (B.inclusion.map f) q) := by
+    have : AlgebraicGeometry.Flat (targetBase (B.inclusion.map i) (B.inclusion.map f) q) := by
       rw [← hyS]
       exact yS.flat
     exact flatQuasicoherent_of_isInvertible _ _
   have hA' : FlatQuasicoherent (ambientBase (B.inclusion.map i) (B.inclusion.map f) q)
       yT'.lineBundle := by
-    have : Flat (ambientBase (B.inclusion.map i) (B.inclusion.map f) q) := by
+    have : AlgebraicGeometry.Flat (ambientBase (B.inclusion.map i) (B.inclusion.map f) q) := by
       rw [← hyT']
       exact yT'.flat
     exact flatQuasicoherent_of_isInvertible _ _
@@ -183,24 +185,24 @@ theorem exists_glue_family {xS xT' xT : PolarizedFamily B} {S' : B.Schemes}
       (Limits.pullback (pushout.inr (B.inclusion.map i) (B.inclusion.map f)) q).presheaf
       (Limits.pullback (pushout.inr (B.inclusion.map i) (B.inclusion.map f))
         q).ringCatSheaf.property
-      ((Scheme.Modules.pullback (targetRestriction (B.inclusion.map i) (B.inclusion.map f)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (targetRestriction (B.inclusion.map i) (B.inclusion.map f)
         q)).obj M) := Stacks.SheafOfModules.isInvertible_of_iso _ _ μl.symm
   have hUinv : AlgebraicGeometry.SheafOfModules.IsInvertible
       (Limits.pullback (pushout.inl (B.inclusion.map i) (B.inclusion.map f)) q).presheaf
       (Limits.pullback (pushout.inl (B.inclusion.map i) (B.inclusion.map f))
         q).ringCatSheaf.property
-      ((Scheme.Modules.pullback (ambientRestriction (B.inclusion.map i) (B.inclusion.map f)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (ambientRestriction (B.inclusion.map i) (B.inclusion.map f)
         q)).obj M) := Stacks.SheafOfModules.isInvertible_of_iso _ _ νl.symm
   have hMfp : M.IsFinitePresentation :=
     (isFinitePresentation_iff_baseChangeTripleFunctor_obj (B.inclusion.map i) (B.inclusion.map f)
       hi q inferInstance ⟨M, hM⟩).mpr
-      ⟨isFinitePresentation_of_isInvertible ((Scheme.Modules.pullback
+      ⟨isFinitePresentation_of_isInvertible ((AlgebraicGeometry.Scheme.Modules.pullback
           (targetRestriction (B.inclusion.map i) (B.inclusion.map f) q)).obj M),
-        isFinitePresentation_of_isInvertible ((Scheme.Modules.pullback
+        isFinitePresentation_of_isInvertible ((AlgebraicGeometry.Scheme.Modules.pullback
           (ambientRestriction (B.inclusion.map i) (B.inclusion.map f) q)).obj M)⟩
   have hinr := pushout_inr_isThickening forall_isAffine_of_isThickening
     (B.inclusion.map i) (B.inclusion.map f) hi
-  have : IsClosedImmersion (pushout.inr (B.inclusion.map i) (B.inclusion.map f)) := hinr.1
+  have : AlgebraicGeometry.IsClosedImmersion (pushout.inr (B.inclusion.map i) (B.inclusion.map f)) := hinr.1
   have hMinv := isInvertible_of_isInvertible_pullback_snd
     (pushout.inr (B.inclusion.map i) (B.inclusion.map f)) hinr.2 q M hM.2
   -- the glued polarization is relatively ample (Tag 0D2R)
@@ -258,6 +260,7 @@ theorem exists_glue_family {xS xT' xT : PolarizedFamily B} {S' : B.Schemes}
 end AlgebraicGeometry.PolarizedFamily
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open PolarizedFamily
 
@@ -290,7 +293,7 @@ theorem isEquivalence_polarizedPushoutRestriction {T T' S S' : B.Schemes} (i : T
     (f : T ⟶ S) (g : T' ⟶ S') (h : S ⟶ S') (hsq : f ≫ h = i ≫ g)
     (hpush : IsPushout (B.inclusion.map f) (B.inclusion.map i) (B.inclusion.map h)
       (B.inclusion.map g))
-    (hi : IsThickening (B.inclusion.map i)) [IsAffineHom (B.inclusion.map f)] :
+    (hi : IsThickening (B.inclusion.map i)) [AlgebraicGeometry.IsAffineHom (B.inclusion.map f)] :
     (polarizedPushoutRestriction B i f g h hsq).IsEquivalence := by
   have := hasPushout_of_isThickening (B.inclusion.map i) (B.inclusion.map f) hi
   let e := hpush.flip.isoPushout.symm
@@ -313,7 +316,7 @@ theorem isEquivalence_polarizedPushoutRestriction {T T' S S' : B.Schemes} (i : T
     have h₀ := IsHomLift.fac' (polarizedProjection B) k φ
     change φ.baseMap = eqToHom rfl ≫ k ≫ eqToHom rfl at h₀
     simpa using h₀
-  refine Functor.isEquivalence_fiberSquareRestriction (polarizedProjection B) i f g h hsq ?_ ?_
+  refine CategoryTheory.Functor.isEquivalence_fiberSquareRestriction (polarizedProjection B) i f g h hsq ?_ ?_
   · rintro ⟨x, hx⟩
     change x.base = S' at hx
     subst hx
@@ -361,3 +364,4 @@ theorem isEquivalence_polarizedPushoutRestriction {T T' S S' : B.Schemes} (i : T
 end AlgebraicGeometry
 
 end
+end Stacks

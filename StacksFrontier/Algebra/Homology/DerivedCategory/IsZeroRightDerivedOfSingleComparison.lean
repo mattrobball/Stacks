@@ -18,11 +18,13 @@ degree `0`, then `Rⁿw(X) = 0` for `n > 0`: by `Hⁿ(Rw(X[0])) ≅ Rⁿw(X)` th
   if `α` is invertible at `X[0]`, then `Rⁿw(X) = 0` for `n > 0`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe wA vA uA wB vB uB
 
@@ -58,3 +60,4 @@ theorem isZero_rightDerived_obj_of_isIso_app_singleFunctor_isZeroRightDerivedOfS
 end CategoryTheory.Functor
 
 end
+end Stacks

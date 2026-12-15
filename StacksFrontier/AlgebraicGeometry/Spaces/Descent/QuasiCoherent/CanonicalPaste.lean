@@ -41,15 +41,17 @@ is an equation of isomorphisms, never of their underlying morphisms, and it is r
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Changing the second leg of a canonical comparison along an equality of morphisms composes
 the comparison with the transport of the inverse image along that equality. -/
@@ -199,3 +201,4 @@ theorem canonicalComparison_cocycle {PA PC PD XA XC XD : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

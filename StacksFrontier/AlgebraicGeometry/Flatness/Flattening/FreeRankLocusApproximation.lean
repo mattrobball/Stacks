@@ -30,13 +30,15 @@ over one stage `T_i` of the system. This is the second clause of Stacks 05MS.
 * [Stacks Project, Tag 01Z4](https://stacks.math.columbia.edu/tag/01Z4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.FreeAtGenericPointsSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (D : FreeAtGenericPointsSituation.{u}) (p : ℕ)
 
@@ -46,24 +48,24 @@ image of the free-rank locus of that stage. -/
 theorem exists_mem_baseRankLocus_of_isLimit [D.F.IsFinitePresentation]
     {I : Type u} [Category.{u} I] [IsCofiltered I] (E : I ⥤ Over D.S) (c : Cone E)
     (hc : IsLimit ((Over.forget D.S).mapCone c))
-    (hE : ∀ i, IsAffine ((Over.forget D.S).obj (E.obj i)))
+    (hE : ∀ i, AlgebraicGeometry.IsAffine ((Over.forget D.S).obj (E.obj i)))
     (hcond : D.Condition p c.pt) (τ : c.pt.left) :
     ∃ j : I, (c.π.app j).left τ ∈ D.baseRankLocus p (E.obj j) := by
   classical
-  have hEL : ∀ k : I, IsAffine (E.obj k).left := hE
+  have hEL : ∀ k : I, AlgebraicGeometry.IsAffine (E.obj k).left := hE
   obtain ⟨ξ, hξ⟩ := D.exists_isGenericPoint_fiber_baseChangeMap c.pt τ
   obtain ⟨A, hxA, hA⟩ := hcond τ ξ hξ
-  obtain ⟨A₁, hA₁aff, hxA₁, hA₁le⟩ := exists_isAffineOpen_mem_and_subset hxA
+  obtain ⟨A₁, hA₁aff, hxA₁, hA₁le⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hxA
   obtain ⟨i, B, -, hBpre⟩ :=
     D.exists_preimage_eq_transitionHom E c hc hE A₁ hA₁aff.isCompact
   have hyB : D.transitionHom (c.π.app i) ((D.baseChangeMap c.pt).fiberι τ ξ) ∈ B := by
     change (D.baseChangeMap c.pt).fiberι τ ξ ∈ D.transitionHom (c.π.app i) ⁻¹ᵁ B
     rwa [hBpre]
-  obtain ⟨V, hVaff, hyV, hVle⟩ := exists_isAffineOpen_mem_and_subset hyB
+  obtain ⟨V, hVaff, hyV, hVle⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hyB
   have hWle : D.transitionHom (c.π.app i) ⁻¹ᵁ V ≤ A := by
     refine le_trans ?_ hA₁le
     rw [← hBpre]
-    exact Scheme.Hom.preimage_mono _ hVle
+    exact AlgebraicGeometry.Scheme.Hom.preimage_mono _ hVle
   have hflat := D.isFlatOver_of_invertibleRank p c.pt _
     (invertibleRank_pullback_of_le (D.baseChangeModule c.pt) p hWle hA)
   obtain ⟨j, e, hjflat⟩ := D.exists_isFlatOver_preimage E c hc hE i V hVaff hflat
@@ -82,12 +84,12 @@ theorem exists_mem_baseRankLocus_of_isLimit [D.F.IsFinitePresentation]
       rw [show c.π.app i = c.π.app j ≫ E.map e from (c.w e).symm, D.transitionHom_comp]
       rfl
     rwa [hh]
-  have hWaff : IsAffineOpen (D.transitionHom (E.map e) ⁻¹ᵁ V) :=
+  have hWaff : AlgebraicGeometry.IsAffineOpen (D.transitionHom (E.map e) ⁻¹ᵁ V) :=
     have := hEL i
     have := hEL j
-    have : IsAffineHom (D.transitionHom (E.map e)) := D.isAffineHom_transitionHom (E.map e)
-    IsAffineHom.isAffine_preimage V hVaff
-  have hWa : IsAffine (D.transitionHom (E.map e) ⁻¹ᵁ V).toScheme := hWaff
+    have : AlgebraicGeometry.IsAffineHom (D.transitionHom (E.map e)) := D.isAffineHom_transitionHom (E.map e)
+    AlgebraicGeometry.IsAffineHom.isAffine_preimage V hVaff
+  have hWa : AlgebraicGeometry.IsAffine (D.transitionHom (E.map e) ⁻¹ᵁ V).toScheme := hWaff
   have hTq : QuasiSeparatedSpace ((E.obj j).left) := have := hEL j; inferInstance
   have hfpW : AlgebraicGeometry.FinitePresentation
       ((D.transitionHom (E.map e) ⁻¹ᵁ V).ι ≫ D.baseChangeMap (E.obj j)) :=
@@ -109,7 +111,7 @@ theorem exists_mem_baseRankLocus_of_isLimit [D.F.IsFinitePresentation]
   · rwa [← hnp]
   · have hr : (D.baseChangeMap (E.obj j)).fiberι ((c.π.app j).left τ) ξj ∈
         Set.range ((D.baseChangeMap (E.obj j)).fiberι ((c.π.app j).left τ)) := ⟨ξj, rfl⟩
-    rwa [Scheme.Hom.range_fiberι] at hr
+    rwa [AlgebraicGeometry.Scheme.Hom.range_fiberι] at hr
 
 /-- **Stacks Project, Tag 05MS, part (2)**, at the level of the generic-point condition: when the
 module pulled back to the base change along a cofiltered limit of affine schemes over the base is
@@ -118,17 +120,17 @@ the system. -/
 theorem exists_condition_of_isLimit [D.F.IsFinitePresentation]
     {I : Type u} [Category.{u} I] [IsCofiltered I] (E : I ⥤ Over D.S) (c : Cone E)
     (hc : IsLimit ((Over.forget D.S).mapCone c))
-    (hE : ∀ i, IsAffine ((Over.forget D.S).obj (E.obj i)))
-    (hpt : IsAffine ((Over.forget D.S).obj c.pt))
+    (hE : ∀ i, AlgebraicGeometry.IsAffine ((Over.forget D.S).obj (E.obj i)))
+    (hpt : AlgebraicGeometry.IsAffine ((Over.forget D.S).obj c.pt))
     (hcond : D.Condition p c.pt) :
     ∃ i, D.Condition p (E.obj i) := by
   classical
-  have hAff : ∀ k : I, IsAffine ((E ⋙ Over.forget D.S).obj k) := hE
-  have hptL : IsAffine c.pt.left := hpt
+  have hAff : ∀ k : I, AlgebraicGeometry.IsAffine ((E ⋙ Over.forget D.S).obj k) := hE
+  have hptL : AlgebraicGeometry.IsAffine c.pt.left := hpt
   have hcompact : ∀ k : I, CompactSpace ((E ⋙ Over.forget D.S).obj k) :=
     fun k => have := hAff k; inferInstance
-  have haffhom : ∀ {k l : I} (e : k ⟶ l), IsAffineHom ((E ⋙ Over.forget D.S).map e) :=
-    fun {k l} e => have := hAff k; have := hAff l; isAffineHom_of_isAffine _
+  have haffhom : ∀ {k l : I} (e : k ⟶ l), AlgebraicGeometry.IsAffineHom ((E ⋙ Over.forget D.S).map e) :=
+    fun {k l} e => have := hAff k; have := hAff l; AlgebraicGeometry.isAffineHom_of_isAffine _
   have hmono : ∀ {k j : I} (_ : k ⟶ j),
       (c.π.app j).left ⁻¹' D.baseRankLocus p (E.obj j) ⊆
         (c.π.app k).left ⁻¹' D.baseRankLocus p (E.obj k) := by
@@ -173,3 +175,4 @@ theorem exists_condition_of_isLimit [D.F.IsFinitePresentation]
 end AlgebraicGeometry.FreeAtGenericPointsSituation
 
 end
+end Stacks

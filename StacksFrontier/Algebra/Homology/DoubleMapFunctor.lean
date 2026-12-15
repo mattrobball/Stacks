@@ -39,6 +39,7 @@ The comparison morphism goes *out of* `double (F.map f)` so that it can be produ
 already what `CategoryTheory.Functor.mapHomologicalComplex` asks for.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
@@ -46,6 +47,7 @@ open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
 universe v₁ u₁ v₂ u₂
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {C : Type u₁} [Category.{v₁} C] [HasZeroMorphisms C] [HasZeroObject C]
   {D : Type u₂} [Category.{v₂} D] [HasZeroMorphisms D] [HasZeroObject D]
@@ -56,15 +58,15 @@ variable {C : Type u₁} [Category.{v₁} C] [HasZeroMorphisms C] [HasZeroObject
 the termwise image under `F` of `HomologicalComplex.double f`. In degree `i₀` and in degree `i₁`
 it is `F` applied to the identification of the corresponding term of `double f`. -/
 def doubleMapFunctorHom :
-    double (F.map f) hi₀₁ ⟶ (F.mapHomologicalComplex c).obj (double f hi₀₁) :=
-  mkHomFromDouble hi₀₁ h (F.map (doubleXIso₀ f hi₀₁).inv)
-    (F.map (doubleXIso₁ f hi₀₁ h).inv)
+    _root_.HomologicalComplex.double (F.map f) hi₀₁ ⟶ (F.mapHomologicalComplex c).obj (_root_.HomologicalComplex.double f hi₀₁) :=
+  _root_.HomologicalComplex.mkHomFromDouble hi₀₁ h (F.map (_root_.HomologicalComplex.doubleXIso₀ f hi₀₁).inv)
+    (F.map (_root_.HomologicalComplex.doubleXIso₁ f hi₀₁ h).inv)
     (by
       dsimp only [Functor.mapHomologicalComplex_obj_d]
-      rw [double_d f hi₀₁ h, ← F.map_comp, ← F.map_comp, Iso.inv_hom_id_assoc])
+      rw [_root_.HomologicalComplex.double_d f hi₀₁ h, ← F.map_comp, ← F.map_comp, Iso.inv_hom_id_assoc])
     (fun k _ => by
       dsimp only [Functor.mapHomologicalComplex_obj_d]
-      rw [double_d_eq_zero₀ f hi₀₁ i₁ k h.symm, F.map_zero, comp_zero])
+      rw [_root_.HomologicalComplex.double_d_eq_zero₀ f hi₀₁ i₁ k h.symm, F.map_zero, comp_zero])
 
 /-- A morphism of complexes which is an isomorphism in degrees `i₀` and `i₁`, between complexes
 vanishing in all other degrees, is an isomorphism. -/
@@ -87,19 +89,19 @@ private theorem isIso_of_isIso_f_of_isZero_X {E : Type*} [Category E] [HasZeroMo
 comparison morphism from `HomologicalComplex.double (F.map f)` to the termwise image under `F`
 of `HomologicalComplex.double f` is an isomorphism. -/
 theorem isIso_doubleMapFunctorHom : IsIso (doubleMapFunctorHom F f hi₀₁ h) := by
-  refine isIso_of_isIso_f_of_isZero_X _ ?_ ?_ (fun n h₀ h₁ => isZero_double_X _ hi₀₁ n h₀ h₁)
-    (fun n h₀ h₁ => F.map_isZero (isZero_double_X f hi₀₁ n h₀ h₁))
-  · rw [doubleMapFunctorHom, mkHomFromDouble_f₀]
+  refine isIso_of_isIso_f_of_isZero_X _ ?_ ?_ (fun n h₀ h₁ => _root_.HomologicalComplex.isZero_double_X _ hi₀₁ n h₀ h₁)
+    (fun n h₀ h₁ => F.map_isZero (_root_.HomologicalComplex.isZero_double_X f hi₀₁ n h₀ h₁))
+  · rw [doubleMapFunctorHom, _root_.HomologicalComplex.mkHomFromDouble_f₀]
     infer_instance
-  · rw [doubleMapFunctorHom, mkHomFromDouble_f₁]
+  · rw [doubleMapFunctorHom, _root_.HomologicalComplex.mkHomFromDouble_f₁]
     infer_instance
 
 /-- **A functor preserving zero morphisms commutes with the two-term complex construction.** The
 identification of `HomologicalComplex.double (F.map f)` with the termwise image under `F` of
 `HomologicalComplex.double f`, for `f` in degrees `i₀` and `i₁` with `i₀ ≠ i₁`. -/
 def doubleMapFunctorIso :
-    (double (F.map f) hi₀₁ : HomologicalComplex D c) ≅
-      (F.mapHomologicalComplex c).obj (double f hi₀₁) :=
+    (_root_.HomologicalComplex.double (F.map f) hi₀₁ : HomologicalComplex D c) ≅
+      (F.mapHomologicalComplex c).obj (_root_.HomologicalComplex.double f hi₀₁) :=
   have := isIso_doubleMapFunctorHom F f hi₀₁ h
   asIso (doubleMapFunctorHom F f hi₀₁ h)
 
@@ -108,16 +110,16 @@ target term, is the morphism the complex is built from, read through the identif
 source term. -/
 @[reassoc]
 theorem double_d_comp_doubleXIso₁_hom :
-    (double f hi₀₁).d i₀ i₁ ≫ (doubleXIso₁ f hi₀₁ h).hom = (doubleXIso₀ f hi₀₁).hom ≫ f := by
-  rw [double_d f hi₀₁ h, assoc, assoc, Iso.inv_hom_id, comp_id]
+    (_root_.HomologicalComplex.double f hi₀₁).d i₀ i₁ ≫ (_root_.HomologicalComplex.doubleXIso₁ f hi₀₁ h).hom = (_root_.HomologicalComplex.doubleXIso₀ f hi₀₁).hom ≫ f := by
+  rw [_root_.HomologicalComplex.double_d f hi₀₁ h, assoc, assoc, Iso.inv_hom_id, comp_id]
 
 /-- The differential of a two-term complex, precomposed with the canonical identification of its
 source term, is the morphism the complex is built from, postcomposed with the identification of
 its target term. -/
 @[reassoc]
 theorem doubleXIso₀_inv_comp_double_d :
-    (doubleXIso₀ f hi₀₁).inv ≫ (double f hi₀₁).d i₀ i₁ = f ≫ (doubleXIso₁ f hi₀₁ h).inv := by
-  rw [double_d f hi₀₁ h, Iso.inv_hom_id_assoc]
+    (_root_.HomologicalComplex.doubleXIso₀ f hi₀₁).inv ≫ (_root_.HomologicalComplex.double f hi₀₁).d i₀ i₁ = f ≫ (_root_.HomologicalComplex.doubleXIso₁ f hi₀₁ h).inv := by
+  rw [_root_.HomologicalComplex.double_d f hi₀₁ h, Iso.inv_hom_id_assoc]
 
 section Square
 
@@ -126,27 +128,27 @@ variable {Y₀ Y₁ : C} (g : Y₀ ⟶ Y₁) (e₀ : X₀ ≅ Y₀) (e₁ : X₁
 /-- The comparison morphism `double f ⟶ double g` attached to a commuting square whose two
 vertical maps are isomorphisms: in the two nonzero degrees it is `e₀` resp. `e₁`, read through
 the canonical identifications of the terms. -/
-def doubleSquareHom (w : f ≫ e₁.hom = e₀.hom ≫ g) : double f hi₀₁ ⟶ double g hi₀₁ :=
-  mkHomFromDouble hi₀₁ h (e₀.hom ≫ (doubleXIso₀ g hi₀₁).inv)
-    (e₁.hom ≫ (doubleXIso₁ g hi₀₁ h).inv)
-    (by rw [double_d g hi₀₁ h, assoc, Iso.inv_hom_id_assoc, ← assoc, ← w, assoc])
-    (fun k _ ↦ by rw [double_d_eq_zero₀ g hi₀₁ i₁ k h.symm, comp_zero])
+def doubleSquareHom (w : f ≫ e₁.hom = e₀.hom ≫ g) : _root_.HomologicalComplex.double f hi₀₁ ⟶ _root_.HomologicalComplex.double g hi₀₁ :=
+  _root_.HomologicalComplex.mkHomFromDouble hi₀₁ h (e₀.hom ≫ (_root_.HomologicalComplex.doubleXIso₀ g hi₀₁).inv)
+    (e₁.hom ≫ (_root_.HomologicalComplex.doubleXIso₁ g hi₀₁ h).inv)
+    (by rw [_root_.HomologicalComplex.double_d g hi₀₁ h, assoc, Iso.inv_hom_id_assoc, ← assoc, ← w, assoc])
+    (fun k _ ↦ by rw [_root_.HomologicalComplex.double_d_eq_zero₀ g hi₀₁ i₁ k h.symm, comp_zero])
 
 /-- **The two-term complexes of the two horizontal sides of a commuting square whose vertical
 maps are isomorphisms are isomorphic.** -/
 theorem isIso_doubleSquareHom (w : f ≫ e₁.hom = e₀.hom ≫ g) :
     IsIso (doubleSquareHom f hi₀₁ h g e₀ e₁ w) := by
-  refine isIso_of_isIso_f_of_isZero_X _ ?_ ?_ (fun n h₀ h₁ => isZero_double_X _ hi₀₁ n h₀ h₁)
-    (fun n h₀ h₁ => isZero_double_X _ hi₀₁ n h₀ h₁)
-  · rw [doubleSquareHom, mkHomFromDouble_f₀]
+  refine isIso_of_isIso_f_of_isZero_X _ ?_ ?_ (fun n h₀ h₁ => _root_.HomologicalComplex.isZero_double_X _ hi₀₁ n h₀ h₁)
+    (fun n h₀ h₁ => _root_.HomologicalComplex.isZero_double_X _ hi₀₁ n h₀ h₁)
+  · rw [doubleSquareHom, _root_.HomologicalComplex.mkHomFromDouble_f₀]
     infer_instance
-  · rw [doubleSquareHom, mkHomFromDouble_f₁]
+  · rw [doubleSquareHom, _root_.HomologicalComplex.mkHomFromDouble_f₁]
     infer_instance
 
 /-- **A commuting square whose vertical maps are isomorphisms induces an isomorphism of the
 two-term complexes of its two horizontal sides.** -/
 def doubleSquareIso (w : f ≫ e₁.hom = e₀.hom ≫ g) :
-    (double f hi₀₁ : HomologicalComplex C c) ≅ double g hi₀₁ :=
+    (_root_.HomologicalComplex.double f hi₀₁ : HomologicalComplex C c) ≅ _root_.HomologicalComplex.double g hi₀₁ :=
   have := isIso_doubleSquareHom f hi₀₁ h g e₀ e₁ w
   asIso (doubleSquareHom f hi₀₁ h g e₀ e₁ w)
 
@@ -155,3 +157,4 @@ end Square
 end HomologicalComplex
 
 end
+end Stacks

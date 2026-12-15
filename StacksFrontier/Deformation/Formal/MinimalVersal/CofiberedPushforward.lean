@@ -42,9 +42,10 @@ is strongly cocartesian, and derives the arrow it induces out of a pushforward.
 * [Stacks Project, Tag 06T2](https://stacks.math.columbia.edu/tag/06T2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w uF vF
 
@@ -164,3 +165,4 @@ end
 end Deformation
 
 end
+end Stacks

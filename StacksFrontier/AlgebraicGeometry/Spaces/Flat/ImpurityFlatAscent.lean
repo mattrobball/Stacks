@@ -74,23 +74,25 @@ Stacks 0CVE and Stacks 0CVF.
 * [Stacks Project, Tag 0CVG](https://stacks.math.columbia.edu/tag/0CVG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasPullback_presheaf_ImpurityFlatAscent
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit (cospan f g)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -178,7 +180,7 @@ such that `T₁` is étale over `Y' ×_Y T`: the structure morphism `T₁ ⟶ Y'
 theorem exists_isImpurity_baseChange_etale_of_isFlatAt (P : PrePureSituation.{u, u} B S hS)
     (c : PointedOver P) (hflat : IsFlatAt B S hS c.g c.y')
     (D : ImpurityDiagram P) (hD : D.IsImpurity) :
-    ∃ (E : ImpurityDiagram c.baseChange) (e : yoneda.obj E.T ⟶ pullback c.g D.g),
+    ∃ (E : ImpurityDiagram c.baseChange) (e : yoneda.obj E.T ⟶ Limits.pullback c.g D.g),
       IsEtale B S hS e ∧ e ≫ pullback.fst c.g D.g = E.g ∧ E.IsImpurity := by
   obtain ⟨d, hxi, hass⟩ := exists_flatImpurityAscentData_of_isFlatAt P c hflat D hD
   exact ⟨d.diagram, d.e, d.etale, rfl, d.isImpurity_diagram hxi hass hD⟩
@@ -192,7 +194,7 @@ ImpurityDiagram.hasFibreWitnessAboveGeneralization"]
 theorem exists_isImpurity_pointedBaseChange_of_isFlatAt (P : PrePureSituation.{u, u} B S hS)
     (c : PointedOver P) (hflat : IsFlatAt B S hS c.g c.y')
     (D : ImpurityDiagram P) (hD : D.IsImpurity) :
-    ∃ (E : ImpurityDiagram c.baseChange) (e : yoneda.obj E.T ⟶ pullback c.g D.g),
+    ∃ (E : ImpurityDiagram c.baseChange) (e : yoneda.obj E.T ⟶ Limits.pullback c.g D.g),
       IsEtale B S hS e ∧ e ≫ pullback.fst c.g D.g = E.g ∧ E.IsImpurity :=
   exists_isImpurity_baseChange_etale_of_isFlatAt P c hflat D hD
 
@@ -217,3 +219,4 @@ alias isUniversallyPureAbove_of_isFlatAt :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

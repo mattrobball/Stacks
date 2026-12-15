@@ -88,19 +88,21 @@ Two points of elaboration:
 * [Stacks Project, Tag 09RR](https://stacks.math.columbia.edu/tag/09RR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The comparison of kernel ideal sheaves of a cartesian square with étale transverse edge -/
 
 section Square
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U X Z ZU : AlgebraicSpaces B S hS}
 
 /-- **The map of kernel ideal sheaves attached to a cartesian square whose transverse morphism is
@@ -132,7 +134,7 @@ end Square
 
 section EtaleAmbient
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Bb Z Amb : AlgebraicSpaces B S hS}
 
 /-- **The pinning of a comparison of sheaves of ideals, read at an isomorphism transported along
@@ -254,7 +256,7 @@ end EtaleAmbient
 
 section Immersion
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Bb Z : AlgebraicSpaces B S hS}
 
 /-- **Exactness at the middle term of the conormal sequence written out of the kernel ideal
@@ -317,3 +319,4 @@ end Immersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

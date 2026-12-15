@@ -39,7 +39,7 @@ essential image of `G` is contained in the essential image of `F`: this is [Stac
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Opposite Stacks.Cohomology.PerfectComplexes
 open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
 
@@ -58,7 +58,7 @@ variable (X : Scheme.{u})
 
 /-- A coherent module on a quasi-compact regular scheme, placed in degree zero, is perfect. -/
 theorem isPerfect_single_of_isCoherent (hX : IsRegular X) [CompactSpace X] (M : X.Modules)
-    (hM : M.IsCoherent) :
+    (hM : (Root.SheafOfModules.IsCoherent M)) :
     IsPerfect (X := X.toRingedSpace) ((DerivedCategory.singleFunctor X.Modules 0).obj M) := by
   change perfectInModules X _
   rw [perfectInModules_eq_derivedCategoryBBounded X hX]
@@ -66,7 +66,7 @@ theorem isPerfect_single_of_isCoherent (hX : IsRegular X) [CompactSpace X] (M : 
 
 /-- The skyscraper `𝒪_x` at a closed point of a regular Noetherian scheme, as an object of
 `D_perf(𝒪_X)`. -/
-abbrev perfectPointSheaf (hX : IsRegular X) [IsNoetherian X] (x : X) (hx : IsClosed ({x} : Set X)) :
+abbrev perfectPointSheaf (hX : IsRegular X) [AlgebraicGeometry.IsNoetherian X] (x : X) (hx : IsClosed ({x} : Set X)) :
     PerfectDerivedCategory X :=
   ⟨pointSheaf X x, isPerfect_single_of_isCoherent X hX _
     (isCoherent_residueFieldSkyscraperSheaf X x hx)⟩
@@ -79,7 +79,7 @@ def perfectHomShiftEquiv (A B : PerfectDerivedCategory X) (i : ℤ) :
 
 /-- On a regular Noetherian scheme, a perfect complex with no nonzero map to any shift of any
 closed-point skyscraper is zero ([Stacks, Tag 0G03] part (4)). -/
-theorem isZero_of_forall_hom_perfectPointSheaf_shift (hX : IsRegular X) [IsNoetherian X]
+theorem isZero_of_forall_hom_perfectPointSheaf_shift (hX : IsRegular X) [AlgebraicGeometry.IsNoetherian X]
     (K : PerfectDerivedCategory X)
     (h : ∀ (x : X) (hx : IsClosed ({x} : Set X)) (i : ℤ),
       Subsingleton (K ⟶ (perfectPointSheaf X hX x hx)⟦i⟧)) :
@@ -122,7 +122,7 @@ theorem essImage_of_agree_on_zeroDimensional (hX : IsRegular X.left)
     (F G : PerfectDerivedCategory X.left ⥤ PerfectDerivedCategory Y.left)
     [F.CommShift ℤ] [F.IsTriangulated] [F.Linear k] [G.CommShift ℤ] [G.IsTriangulated]
     [G.Linear k]
-    (hagree : ∀ (M : X.left.Modules), M.IsCoherent →
+    (hagree : ∀ (M : X.left.Modules), (Root.SheafOfModules.IsCoherent M) →
       topologicalKrullDim (SheafOfModules.supp M) = 0 →
       ∀ (hM : IsPerfect (X := X.left.toRingedSpace)
           ((DerivedCategory.singleFunctor X.left.Modules 0).obj M)),
@@ -130,7 +130,7 @@ theorem essImage_of_agree_on_zeroDimensional (hX : IsRegular X.left)
           G.obj (⟨_, hM⟩ : PerfectDerivedCategory X.left)))
     (hFF : Nonempty F.FullyFaithful) (E : PerfectDerivedCategory X.left) :
     F.essImage (G.obj E) := by
-  have : IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
+  have : AlgebraicGeometry.IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
   have : F.Full := hFF.some.full
   have : F.Faithful := hFF.some.faithful
   have := (isLeftAdjoint_and_isRightAdjoint X Y hX F).2
@@ -138,7 +138,7 @@ theorem essImage_of_agree_on_zeroDimensional (hX : IsRegular X.left)
   let A : ObjectProperty (PerfectDerivedCategory Y.left) := F.essImage
   have : A.ι.IsRightAdjoint := isRightAdjoint_essImage_ι F
   obtain ⟨h1, h2⟩ :=
-    A.isRightAdjoint_ι_iff_extensionProduct_leftOrthogonal_self_eq_top_and_isSaturated
+    (CategoryTheory.ObjectProperty.isRightAdjoint_ι_iff_extensionProduct_leftOrthogonal_self_eq_top_and_isSaturated A)
   have hiso := (h2 (h1.1 inferInstance)).2
   rw [ObjectProperty.isoClosure_eq_self] at hiso
   rw [show F.essImage = A from rfl, hiso]

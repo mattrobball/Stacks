@@ -22,9 +22,11 @@ scheme `Spec A` over `Spec k` is equivalent to geometric connectedness of the al
 
 @[expose] public section
 
+namespace Stacks
 open CommRingCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -33,17 +35,18 @@ algebra is geometrically connected over that field. -/
 @[stacks 0386]
 public theorem geometricallyConnected_spec_iff (k A : Type u) [Field k] [CommRing A]
     [Algebra k A] :
-    GeometricallyConnected (Spec.map (ofHom (algebraMap k A))) ↔
+    AlgebraicGeometry.GeometricallyConnected (AlgebraicGeometry.Spec.map (ofHom (algebraMap k A))) ↔
       Algebra.IsGeometricallyConnected k A := by
   rw [AlgebraicGeometry.geometricallyConnected_iff,
     AlgebraicGeometry.geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms]
   refine ⟨fun h ↦ ⟨fun K _ _ ↦ ?_⟩, fun h K _ _ ↦ ?_⟩
   · exact (PrimeSpectrum.homeomorphOfRingEquiv
       (Algebra.TensorProduct.comm k A K).toRingEquiv).connectedSpace_iff.mp
-      ((Scheme.homeoOfIso (pullbackSpecIso k A K)).connectedSpace_iff.mp (h K))
-  · exact (Scheme.homeoOfIso (pullbackSpecIso k A K)).connectedSpace_iff.mpr
+      ((AlgebraicGeometry.Scheme.homeoOfIso (AlgebraicGeometry.pullbackSpecIso k A K)).connectedSpace_iff.mp (h K))
+  · exact (AlgebraicGeometry.Scheme.homeoOfIso (AlgebraicGeometry.pullbackSpecIso k A K)).connectedSpace_iff.mpr
       ((PrimeSpectrum.homeomorphOfRingEquiv
         (Algebra.TensorProduct.comm k A K).toRingEquiv).connectedSpace_iff.mpr
         (h.connectedSpace_primeSpectrum_tensorProduct K))
 
 end AlgebraicGeometry
+end Stacks

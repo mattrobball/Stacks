@@ -75,13 +75,15 @@ with `QuasiSeparatedSpace`.
 * [Stacks Project, Tag 01ZJ](https://stacks.math.columbia.edu/tag/01ZJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 /-- The underlying morphism of the base change of a morphism in an over category commutes with
 the projections to the new base: this is `CategoryTheory.Over.w` for `Over.pullback g`, with the
@@ -94,22 +96,23 @@ theorem pullback_map_left_comp_snd {C : Type u} [Category.{v} C] {T T' : C} (g :
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Separatedness of the base change of a morphism of schemes over `T`, as `Over.pullback`
 produces it from a morphism to the terminal object `Over.mk (𝟙 T)` of the over category, is
 separatedness of the projection `pullback.snd`. The two differ by the canonical isomorphism
 `pullback (𝟙 T) g ≅ T'`. -/
-theorem isSeparated_overPullback_map_left_iff {T T' : Scheme.{u}} (g : T' ⟶ T) {Y : Scheme.{u}}
+theorem isSeparated_overPullback_map_left_iff {T T' : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) {Y : AlgebraicGeometry.Scheme.{u}}
     (p : Y ⟶ T) (f : Over.mk p ⟶ Over.mk (𝟙 T)) :
-    IsSeparated ((Over.pullback g).map f).left ↔ IsSeparated (pullback.snd p g) := by
+    AlgebraicGeometry.IsSeparated ((Over.pullback g).map f).left ↔ AlgebraicGeometry.IsSeparated (pullback.snd p g) := by
   have hw : ((Over.pullback g).map f).left ≫ pullback.snd (𝟙 T) g = pullback.snd p g :=
-    Over.pullback_map_left_comp_snd g f
+    CategoryTheory.Over.pullback_map_left_comp_snd g f
   constructor
   · intro _
     rw [← hw]
     infer_instance
   · intro h
-    have h' : IsSeparated (pullback.snd p g ≫ inv (pullback.snd (𝟙 T) g)) := inferInstance
+    have h' : AlgebraicGeometry.IsSeparated (pullback.snd p g ≫ inv (pullback.snd (𝟙 T) g)) := inferInstance
     rwa [← hw, Category.assoc, IsIso.hom_inv_id, Category.comp_id] at h'
 
 /-- **Chow's lemma over a Noetherian base**, Stacks 0200: every separated morphism of finite type
@@ -120,8 +123,8 @@ quasi-compact, quasi-separated base (Stacks 0202) to it. It is weaker than Stack
 asserts in addition that the modification can be taken to be an isomorphism over a dense open
 subscheme; `AlgebraicGeometry.HasChowModification` does not record that. -/
 def ChowOverNoetherianBase : Prop :=
-  ∀ (S X : Scheme.{u}) (f : X ⟶ S), IsNoetherian S → IsSeparated f → LocallyOfFiniteType f →
-    QuasiCompact f → HasChowModification f
+  ∀ (S X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ S), AlgebraicGeometry.IsNoetherian S → AlgebraicGeometry.IsSeparated f → AlgebraicGeometry.LocallyOfFiniteType f →
+    AlgebraicGeometry.QuasiCompact f → HasChowModification f
 
 /-- **Chow's lemma for a morphism of finite presentation**, granted Chow's lemma over a Noetherian
 base. If `S` is quasi-compact and quasi-separated and `f : X ⟶ S` is separated and of finite
@@ -135,7 +138,7 @@ each `Sᵢ` is then Noetherian. Descend `X` to a scheme `Xᵢ` of finite present
 of the morphism it applies to, so `AlgebraicGeometry.HasChowModification.of_isPullback`
 transports the conclusion back to `f`. -/
 theorem hasChowModification_of_finitePresentation (H : ChowOverNoetherianBase.{u})
-    {X S : Scheme.{u}} (f : X ⟶ S) [CompactSpace S] [QuasiSeparatedSpace S] [IsSeparated f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsSeparated f]
     (hf : FinitePresentation f) : HasChowModification f := by
   obtain ⟨I, hI, hInonempty, hIdirected, D, c, haffine, hfiniteType, hquasiCompact, ⟨hc⟩, hpt⟩ :=
     exists_isLimit_finiteType S
@@ -143,37 +146,37 @@ theorem hasChowModification_of_finitePresentation (H : ChowOverNoetherianBase.{u
   let _ : Preorder I := hI
   have : Nonempty I := hInonempty
   have : IsDirected I (· ≤ ·) := hIdirected
-  have : ∀ {i j : Iᵒᵖ} (v : i ⟶ j), IsAffineHom (D.map v) := fun v => haffine v
-  have hnoeth : ∀ i : Iᵒᵖ, IsNoetherian (D.obj i) := fun i =>
+  have : ∀ {i j : Iᵒᵖ} (v : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map v) := fun v => haffine v
+  have hnoeth : ∀ i : Iᵒᵖ, AlgebraicGeometry.IsNoetherian (D.obj i) := fun i =>
     isNoetherian_of_locallyOfFiniteType_terminalFrom _ (hfiniteType i) (hquasiCompact i)
   have : ∀ i : Iᵒᵖ, CompactSpace (D.obj i) := fun i => have := hnoeth i; inferInstance
   have : ∀ i : Iᵒᵖ, QuasiSeparatedSpace (D.obj i) := fun i => have := hnoeth i; inferInstance
   obtain ⟨i, Y, p, g, hp, hpb⟩ :=
     LimitDescent.exists_isPullback_of_finitePresentation_of_essentiallySmall D c hc f hf
-  have : LocallyOfFinitePresentation p := hp.1
-  have : QuasiCompact p := hp.2.1
-  have : IsNoetherian (D.obj i) := hnoeth i
-  have : IsNoetherian Y := isNoetherian_of_locallyOfFiniteType p
+  have : AlgebraicGeometry.LocallyOfFinitePresentation p := hp.1
+  have : AlgebraicGeometry.QuasiCompact p := hp.2.1
+  have : AlgebraicGeometry.IsNoetherian (D.obj i) := hnoeth i
+  have : AlgebraicGeometry.IsNoetherian Y := isNoetherian_of_locallyOfFiniteType p
   -- The base change of `p` to the limit is `f`, hence separated.
-  have hsep : IsSeparated (pullback.snd p (c.π.app i)) := by
+  have hsep : AlgebraicGeometry.IsSeparated (pullback.snd p (c.π.app i)) := by
     rw [← hpb.isoPullback.inv_comp_eq.mpr hpb.isoPullback_hom_snd.symm]
     infer_instance
   -- Pass to a stage at which the descended morphism is itself separated.
   let q : Over.mk p ⟶ Over.mk (𝟙 (D.obj i)) := Over.homMk p (by simp)
-  have : IsSeparated ((Over.pullback (c.π.app i)).map q).left :=
+  have : AlgebraicGeometry.IsSeparated ((Over.pullback (c.π.app i)).map q).left :=
     (isSeparated_overPullback_map_left_iff _ p q).mpr hsep
-  have : CompactSpace ((Over.mk p).left : Scheme.{u}) := inferInstanceAs (CompactSpace Y)
-  have : QuasiSeparatedSpace ((Over.mk p).left : Scheme.{u}) :=
+  have : CompactSpace ((Over.mk p).left : AlgebraicGeometry.Scheme.{u}) := inferInstanceAs (CompactSpace Y)
+  have : QuasiSeparatedSpace ((Over.mk p).left : AlgebraicGeometry.Scheme.{u}) :=
     inferInstanceAs (QuasiSeparatedSpace Y)
-  have : CompactSpace ((Over.mk (𝟙 (D.obj i))).left : Scheme.{u}) :=
+  have : CompactSpace ((Over.mk (𝟙 (D.obj i))).left : AlgebraicGeometry.Scheme.{u}) :=
     inferInstanceAs (CompactSpace (D.obj i))
-  have : QuasiSeparatedSpace ((Over.mk (𝟙 (D.obj i))).left : Scheme.{u}) :=
+  have : QuasiSeparatedSpace ((Over.mk (𝟙 (D.obj i))).left : AlgebraicGeometry.Scheme.{u}) :=
     inferInstanceAs (QuasiSeparatedSpace (D.obj i))
   obtain ⟨j, w, hsepw⟩ :=
     exists_isSeparated_baseChange_of_isLimit D c i (Over.mk p) (Over.mk (𝟙 (D.obj i))) q hc
   -- Chow's lemma over the Noetherian base `D.obj j`.
   have hq := FinitePresentation.of_isPullback (IsPullback.of_hasPullback p (D.map w)) hp
-  have : LocallyOfFinitePresentation (pullback.snd p (D.map w)) := hq.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (pullback.snd p (D.map w)) := hq.1
   have hchow : HasChowModification (pullback.snd p (D.map w)) :=
     H (D.obj j) _ _ (hnoeth j) ((isSeparated_overPullback_map_left_iff _ p q).mp hsepw)
       inferInstance hq.2.1
@@ -190,11 +193,12 @@ separated and of finite presentation, and `j : X ⟶ Y` is a closed immersion ov
 Together with Stacks 01ZJ, which produces such a `g` and `j` for any separated morphism of finite
 type to a quasi-compact, quasi-separated scheme, this is Stacks 0202. -/
 theorem hasChowModification_of_isClosedImmersion_of_finitePresentation
-    (H : ChowOverNoetherianBase.{u}) {X Y S : Scheme.{u}} {j : X ⟶ Y} {g : Y ⟶ S} {f : X ⟶ S}
-    [CompactSpace S] [QuasiSeparatedSpace S] [IsClosedImmersion j] [IsSeparated g]
+    (H : ChowOverNoetherianBase.{u}) {X Y S : AlgebraicGeometry.Scheme.{u}} {j : X ⟶ Y} {g : Y ⟶ S} {f : X ⟶ S}
+    [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsClosedImmersion j] [AlgebraicGeometry.IsSeparated g]
     (hg : FinitePresentation g) (hf : j ≫ g = f) : HasChowModification f :=
   HasChowModification.of_isClosedImmersion hf (hasChowModification_of_finitePresentation H g hg)
 
 end AlgebraicGeometry
 
 end
+end Stacks

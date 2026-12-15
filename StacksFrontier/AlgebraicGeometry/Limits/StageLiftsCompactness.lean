@@ -36,15 +36,17 @@ families, every compatible family coming from a lift through `f` by the limit pr
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-  {Y : Scheme.{u}} (t : D ⟶ (Functor.const I).obj Y) (f : c.pt ⟶ Y)
-  (hf : ∀ j, c.π.app j ≫ t.app j = f) {T : Scheme.{u}} (y : T ⟶ Y)
+variable {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+  {Y : AlgebraicGeometry.Scheme.{u}} (t : D ⟶ (Functor.const I).obj Y) (f : c.pt ⟶ Y)
+  (hf : ∀ j, c.π.app j ≫ t.app j = f) {T : AlgebraicGeometry.Scheme.{u}} (y : T ⟶ Y)
 
 include hc hf in
 /-- **Finitely many cylinders cover the lifts through a limit.** If every stage `t j` admits
@@ -115,3 +117,4 @@ theorem exists_finset_forall_exists_comp_eq_of_isLimit [Nonempty I]
   exact ⟨x, hxS, hx'⟩
 
 end AlgebraicGeometry
+end Stacks

@@ -64,15 +64,17 @@ is an existential over that witness rather than a conjunction.
 * [Stacks Project, Tag 0AQ6](https://stacks.math.columbia.edu/tag/0AQ6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of formal algebraic spaces over `S` is *locally of finite type* when it is
 representable by algebraic spaces and every base change of it along a scheme-valued point of its
@@ -169,9 +171,9 @@ theorem IsLocallyOfFiniteType.comp {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (g :
   intro U ξ
   change Space.IsLocallyOfFiniteTypeULift.{u + 1} B S hS
     (pullback.fst ξ (f.hom ≫ g.hom))
-  have hX : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback ξ g.hom) := hgr U ξ
+  have hX : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback ξ g.hom) := hgr U ξ
   have hA : Space.IsAlgebraicSpaceULift.{u + 1} B S hS
-      (pullback (pullback.snd ξ g.hom) f.hom) :=
+      (Limits.pullback (pullback.snd ξ g.hom) f.hom) :=
     Space.isAlgebraicSpaceULift_of_iso B S hS
       (pullbackLeftPullbackSndIso ξ g.hom f.hom).symm (hcr U ξ)
   have hq : Space.IsLocallyOfFiniteTypeULift.{u + 1} B S hS
@@ -202,9 +204,9 @@ theorem IsFiniteType.comp {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (g : Y ⟶ Z)
   refine ⟨hcr, ?_⟩
   intro U ξ
   change Space.IsFiniteTypeULift.{u + 1} B S hS (pullback.fst ξ (f.hom ≫ g.hom))
-  have hX : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback ξ g.hom) := hgr U ξ
+  have hX : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback ξ g.hom) := hgr U ξ
   have hA : Space.IsAlgebraicSpaceULift.{u + 1} B S hS
-      (pullback (pullback.snd ξ g.hom) f.hom) :=
+      (Limits.pullback (pullback.snd ξ g.hom) f.hom) :=
     Space.isAlgebraicSpaceULift_of_iso B S hS
       (pullbackLeftPullbackSndIso ξ g.hom f.hom).symm (hcr U ξ)
   have hq : Space.IsFiniteTypeULift.{u + 1} B S hS
@@ -245,10 +247,10 @@ theorem IsBootstrapFiniteType.comp {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (g :
 `S`, is invariant under isomorphism. -/
 private instance inverseImage_locallyOfFiniteType_respectsIso :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso := by
   let _ : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   exact MorphismProperty.RespectsIso.inverseImage _ _
 
@@ -257,17 +259,17 @@ which is a morphism of the site that is locally of finite type has an underlying
 presheaves with the same property against universe-lifted scheme-valued points. -/
 private theorem relative_hom_of_relative_sheaf {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hf : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f) :
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}) f.hom := by
   let _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
   let L := sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))
-  let e : Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) ⋙ L ≅ uliftYoneda.{u + 1} :=
+  let e : CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) ⋙ L ≅ uliftYoneda.{u + 1} :=
     Functor.isoWhiskerRight
-      (Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)) L ≪≫
+      (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)) L ≪≫
       (BigFppfOver.topology B S hS).uliftYonedaCompSheafToPresheaf
   refine MorphismProperty.relative.of_exists fun U ξ => ?_
   let η := (fullyFaithfulSheafToPresheaf (BigFppfOver.topology B S hS)
@@ -292,7 +294,7 @@ is locally of finite type in the bootstrap sense of Stacks 03XZ. -/
 private theorem hasPropertyULift_of_relative
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (a : F ⟶ G)
     (ha : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}) a)
     (hrep : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS a) :
     Space.HasPropertyULift.{u + 1} B S hS
@@ -313,11 +315,11 @@ that is locally of finite type, as soon as the same holds for the relative diago
 morphism of sheaves. -/
 private theorem relative_diagonal_hom {Y Z : FppfSheaf B S hS} (g : Y ⟶ Z)
     (hdiag : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (pullback.diagonal g)) :
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (pullback.diagonal g)) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1})
       (pullback.diagonal g.hom) := by
   have hmap : IsPullback (pullback.fst g g).hom (pullback.snd g g).hom g.hom g.hom :=
@@ -355,9 +357,9 @@ theorem IsLocallyOfFiniteType.of_comp {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (
         hdiag.rep)
   have hΔ := hasPropertyULift_of_relative B S hS (pullback.diagonal g.hom)
     (relative_diagonal_hom B S hS g hdiag) hΔrep
-  have hA : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback ξ f.hom) := hrep U ξ
+  have hA : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback ξ f.hom) := hrep U ξ
   have hBase : Space.IsAlgebraicSpaceULift.{u + 1} B S hS
-      (pullback (ξ ≫ g.hom) (f.hom ≫ g.hom)) := hcr U (ξ ≫ g.hom)
+      (Limits.pullback (ξ ≫ g.hom) (f.hom ≫ g.hom)) := hcr U (ξ ≫ g.hom)
   have hmft := Space.isLocallyOfFiniteTypeULift_of_forall_pullback_fst B S hS hA hBase _
     (Space.hasPropertyULift_of_isPullback B S hS
       (pullback_map_diagonal_isPullback ξ f.hom g.hom) hΔrep hΔ)
@@ -407,3 +409,4 @@ theorem isLocallyOfFiniteTypeULift_of_isLocallyOfFiniteType {X Y : FppfSheaf B S
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

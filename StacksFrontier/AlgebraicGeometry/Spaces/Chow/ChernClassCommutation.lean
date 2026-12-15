@@ -79,13 +79,15 @@ and `c` is read on `CH_*` through that identification
 * [Stacks Project, Tag 0ER1](https://stacks.math.columbia.edu/tag/0ER1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -186,7 +188,7 @@ private theorem commute_segreCap {X : D.Ambient} {sX : X ⟶ D.space} {hX : D.Is
     (pullback.fst P₁.proj P₂.proj ≫ P₁.toBase) hQ P₂.toBase P₂.isGood P₁.toBase P₁.isGood sX hX
     hsnd P₁.proj_comp sq.flip d₁ P₁.isFlat P₁.hasRelativeDimension
   let P₂' : ProjectiveBundleDatum D P₁.toBase P₁.isGood d₂ :=
-    { space := pullback P₁.proj P₂.proj
+    { space := Limits.pullback P₁.proj P₂.proj
       toBase := pullback.fst P₁.proj P₂.proj ≫ P₁.toBase
       isGood := hQ
       proj := pullback.fst P₁.proj P₂.proj
@@ -199,7 +201,7 @@ private theorem commute_segreCap {X : D.Ambient} {sX : X ⟶ D.space} {hX : D.Is
       isInvertible_twist := isInvertibleModule_pullbackLine D _ hQ P₂.toBase P₂.isGood _ P₂.twist
         P₂.isInvertible_twist }
   let P₁' : ProjectiveBundleDatum D P₂.toBase P₂.isGood d₁ :=
-    { space := pullback P₁.proj P₂.proj
+    { space := Limits.pullback P₁.proj P₂.proj
       toBase := pullback.fst P₁.proj P₂.proj ≫ P₁.toBase
       isGood := hQ
       proj := pullback.snd P₁.proj P₂.proj
@@ -537,3 +539,4 @@ end Commutation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

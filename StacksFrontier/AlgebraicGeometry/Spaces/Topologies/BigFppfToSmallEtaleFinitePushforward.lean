@@ -50,13 +50,15 @@ only through Stacks 0DGG.
 * [Stacks Project, Tag 0D6E](https://stacks.math.columbia.edu/tag/0D6E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 2000]
   HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
@@ -65,7 +67,7 @@ attribute [local instance 2000]
 -- `BigSmallEtaleCohomology.lean`, so the attribute is re-enabled here.
 attribute [local instance] BigEtaleSpaceSite.bigToSmallAbelianInverseImage_additive
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : T.schemeSite = E.fppfSite) {X Y : T.Spaces} (f : Y ⟶ X)
 
 /-- The direct image `f_{big,fppf,*}` of abelian sheaves on the big fppf sites, as the right
@@ -96,10 +98,10 @@ def fppfToBigEtale_comp_fppfAbelianPushforwardIso :
     (StacksRelocalization.isMorphismOfSites_overPullback T.topology f).isContinuous
   haveI : (be ⋙ eY).IsContinuous JeX JfY := Functor.isContinuous_comp be eY JeX JeY JfY
   haveI : (eX ⋙ bf).IsContinuous JeX JfY := Functor.isContinuous_comp eX bf JeX JfX JfY
-  let ρF := (Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso AddCommGrpCat.{u + 1}
-    (J := JfY) (K := JfX)
-  let ρE := (Over.mapPullbackAdj (etaleMap T E h f)).sheafPushforwardCocontinuousIso
-    AddCommGrpCat.{u + 1} (J := JeY) (K := JeX)
+  let ρF := (CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f)) AddCommGrpCat.{u + 1}
+    (J := JfY) (K := JfX))
+  let ρE := (CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj (etaleMap T E h f)))
+    AddCommGrpCat.{u + 1} (J := JeY) (K := JeX))
   exact Functor.isoWhiskerRight ρF _ ≪≫
     Functor.sheafPushforwardContinuousComp eX bf AddCommGrpCat.{u + 1} JeX JfX JfY ≪≫
     Functor.sheafPushforwardContinuousIso (pullbackChangeOfTopologyIso T E h f).symm
@@ -160,9 +162,9 @@ def fppfToBigEtale_rightDerivedPushforwardIso :
         (fppfToBigEtaleAbelianPushforward T E h X).rightDerivedFunctorPlus ≅
       (fppfToBigEtaleAbelianPushforward T E h Y).rightDerivedFunctorPlus ⋙
         (E.bigEtalePushforward (etaleMap T E h f)).rightDerivedFunctorPlus :=
-  (Functor.rightDerivedFunctorPlusCompIso _ _).symm ≪≫
-    Functor.rightDerivedFunctorPlusNatIso (fppfToBigEtale_comp_fppfAbelianPushforwardIso T E h f) ≪≫
-    Functor.rightDerivedFunctorPlusCompIso _ _
+  (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso _ _).symm ≪≫
+    CategoryTheory.Functor.rightDerivedFunctorPlusNatIso (fppfToBigEtale_comp_fppfAbelianPushforwardIso T E h f) ≪≫
+    CategoryTheory.Functor.rightDerivedFunctorPlusCompIso _ _
 
 omit [HasDerivedCategory (Sheaf (BigFppfSpaceOver.topology T X) AddCommGrpCat.{u + 1})]
   [HasDerivedCategory (Sheaf (BigFppfSpaceOver.topology T Y) AddCommGrpCat.{u + 1})]
@@ -193,17 +195,17 @@ def fppfToSmallEtale_rightDerivedPushforwardIsoOfIsFinite_of
     (hsch : SchemeFppfEtaleHigherVanishing E.fppfSite)
     (hf : Space.IsFinite T.schemeSite S T.scheme_mem f.hom) :
     (E.smallEtalePushforward (etaleMap T E h f)).rightDerivedFunctorPlus ⋙
-        (CategoryTheory.Sites.abelianInverseImage
-          (fppfToSmallEtaleMorphism T E h X)).mapDerivedCategoryPlus ≅
-      (CategoryTheory.Sites.abelianInverseImage
-          (fppfToSmallEtaleMorphism T E h Y)).mapDerivedCategoryPlus ⋙
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (CategoryTheory.Sites.abelianInverseImage
+          (fppfToSmallEtaleMorphism T E h X))) ≅
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (CategoryTheory.Sites.abelianInverseImage
+          (fppfToSmallEtaleMorphism T E h Y))) ⋙
         (fppfAbelianPushforward T f).rightDerivedFunctorPlus := by
   let f' := etaleMap T E h f
   have hf' := isFinite_etaleMap T E h f hf
   have hp : Space.IsProper E.fppfSite S E.fppf_mem f'.hom :=
     ((Space.isFinite_iff_isAffineHom_and_isProper E.fppfSite S E.fppf_mem
       (etaleSpace T E h Y).property (etaleSpace T E h X).property f'.hom).mp hf').2
-  have h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X)
+  have h0A3U : ∀ {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X)
       (f' : X' ⟶ Y') (sq : IsPullback g' f' f g), _root_.AlgebraicGeometry.IsProper f →
         IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w) :=
     fun f g g' f' sq hpr ↦ haveI := hpr
@@ -231,41 +233,41 @@ def fppfToSmallEtale_rightDerivedPushforwardIsoOfIsFinite_of
     (Stacks.ComparingTopologies.derivedPlusAdjunction
       (fppfToBigEtaleAbelianAdjunction T E h X)).counit
   -- `π_Y⁻¹ ≅ Rε_{Y,*} ∘ a_Y⁻¹` on `D⁺(Y_étale)` (Stacks 0DGG)
-  haveI : ∀ K, IsIso ((Functor.whiskerLeft πY.mapDerivedCategoryPlus
+  haveI : ∀ K, IsIso ((Functor.whiskerLeft (CategoryTheory.Functor.mapDerivedCategoryPlus πY)
       (Stacks.ComparingTopologies.derivedPlusAdjunction
         (fppfToBigEtaleAbelianAdjunction T E h Y)).unit).app K) := fun K ↦
     (isIso_fppfToSmallEtale_derivedUnits_of T E h Y hsch K).1
-  haveI := NatIso.isIso_of_isIso_app (Functor.whiskerLeft πY.mapDerivedCategoryPlus
+  haveI := NatIso.isIso_of_isIso_app (Functor.whiskerLeft (CategoryTheory.Functor.mapDerivedCategoryPlus πY)
     (Stacks.ComparingTopologies.derivedPlusAdjunction
       (fppfToBigEtaleAbelianAdjunction T E h Y)).unit)
-  let uY := asIso (Functor.whiskerLeft πY.mapDerivedCategoryPlus
+  let uY := asIso (Functor.whiskerLeft (CategoryTheory.Functor.mapDerivedCategoryPlus πY)
     (Stacks.ComparingTopologies.derivedPlusAdjunction
       (fppfToBigEtaleAbelianAdjunction T E h Y)).unit)
-  let aY := Functor.mapDerivedCategoryPlusCompIsoh
+  let aY := CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh
     (fppfToSmallEtale_abelianInverseImageCompIso T E h Y)
-  let aX := Functor.mapDerivedCategoryPlusCompIsoh
+  let aX := CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh
     (fppfToSmallEtale_abelianInverseImageCompIso T E h X)
   -- `π_Y⁻¹ ∘ Rf_{big,étale,*} ≅ Rf_{small,*} ∘ π_X⁻¹` (Stacks 0DGD, finite case)
-  let d : πY.mapDerivedCategoryPlus ⋙ fe.rightDerivedFunctorPlus ≅
-      fs.rightDerivedFunctorPlus ⋙ πX.mapDerivedCategoryPlus :=
-    Functor.isoWhiskerLeft _ (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus fe) ≪≫
-      Functor.mapDerivedCategoryPlusCompIsoh (Iso.refl (πY ⋙ fe)) ≪≫
-      (Functor.mapDerivedCategoryPlusCompIsoh
+  let d : (CategoryTheory.Functor.mapDerivedCategoryPlus πY) ⋙ fe.rightDerivedFunctorPlus ≅
+      fs.rightDerivedFunctorPlus ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus πX) :=
+    Functor.isoWhiskerLeft _ (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus fe) ≪≫
+      CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh (Iso.refl (πY ⋙ fe)) ≪≫
+      (CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh
         (E.bigToSmallEtaleAbelianPushforwardIso f' hp h0A3U)).symm ≪≫
-      Functor.isoWhiskerRight (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus fs).symm _
+      Functor.isoWhiskerRight (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus fs).symm _
   let D := fppfToBigEtale_rightDerivedPushforwardIso T E h f
-  let AX := (CategoryTheory.Sites.abelianInverseImage
-    (fppfToSmallEtaleMorphism T E h X)).mapDerivedCategoryPlus
-  let AY := (CategoryTheory.Sites.abelianInverseImage
-    (fppfToSmallEtaleMorphism T E h Y)).mapDerivedCategoryPlus
-  let EX := εX.mapDerivedCategoryPlus
-  let EY := (CategoryTheory.Sites.abelianInverseImage
-    (fppfToBigEtaleMorphism T E h Y)).mapDerivedCategoryPlus
+  let AX := (CategoryTheory.Functor.mapDerivedCategoryPlus (CategoryTheory.Sites.abelianInverseImage
+    (fppfToSmallEtaleMorphism T E h X)))
+  let AY := (CategoryTheory.Functor.mapDerivedCategoryPlus (CategoryTheory.Sites.abelianInverseImage
+    (fppfToSmallEtaleMorphism T E h Y)))
+  let EX := (CategoryTheory.Functor.mapDerivedCategoryPlus εX)
+  let EY := (CategoryTheory.Functor.mapDerivedCategoryPlus (CategoryTheory.Sites.abelianInverseImage
+    (fppfToBigEtaleMorphism T E h Y)))
   let RεX := (fppfToBigEtaleAbelianPushforward T E h X).rightDerivedFunctorPlus
   let RεY := (fppfToBigEtaleAbelianPushforward T E h Y).rightDerivedFunctorPlus
   let RF := (fppfAbelianPushforward T f).rightDerivedFunctorPlus
-  let PX := πX.mapDerivedCategoryPlus
-  let PY := πY.mapDerivedCategoryPlus
+  let PX := (CategoryTheory.Functor.mapDerivedCategoryPlus πX)
+  let PY := (CategoryTheory.Functor.mapDerivedCategoryPlus πY)
   let Rfs := fs.rightDerivedFunctorPlus
   let Rfe := fe.rightDerivedFunctorPlus
   have i₁ : Rfs ⋙ AX ≅ (Rfs ⋙ PX) ⋙ EX := Functor.isoWhiskerLeft Rfs aX.symm
@@ -287,20 +289,20 @@ def fppfToSmallEtale_rightDerivedPushforwardIso :
         (E.smallEtalePushforward (etaleMap T E h f)).rightDerivedFunctorPlus ≅
       (fppfAbelianPushforward T f).rightDerivedFunctorPlus ⋙
         (fppfToSmallEtaleAbelianPushforward T E h X).rightDerivedFunctorPlus :=
-  (Functor.rightDerivedFunctorPlusCompIso _ _).symm ≪≫
-    Functor.rightDerivedFunctorPlusNatIso
+  (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso _ _).symm ≪≫
+    CategoryTheory.Functor.rightDerivedFunctorPlusNatIso
       (fppfToSmallEtale_comp_fppfAbelianPushforwardIso T E h f).symm ≪≫
-    Functor.rightDerivedFunctorPlusCompIso _ _
+    CategoryTheory.Functor.rightDerivedFunctorPlusCompIso _ _
 
 /-- **The base change map of Stacks 0DGK**, `a_X⁻¹(Rf_{small,*}K) ⟶ Rf_{big,fppf,*}(a_Y⁻¹K)`: the
 mate, for the adjunctions `a⁻¹ ⊣ Ra_*` on `D⁺`, of the square
 `Rf_{small,*} ∘ Ra_{Y,*} = Ra_{X,*} ∘ Rf_{big,fppf,*}`. -/
 def fppfToSmallEtaleDerivedBaseChange :
     (E.smallEtalePushforward (etaleMap T E h f)).rightDerivedFunctorPlus ⋙
-        (CategoryTheory.Sites.abelianInverseImage
-          (fppfToSmallEtaleMorphism T E h X)).mapDerivedCategoryPlus ⟶
-      (CategoryTheory.Sites.abelianInverseImage
-          (fppfToSmallEtaleMorphism T E h Y)).mapDerivedCategoryPlus ⋙
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (CategoryTheory.Sites.abelianInverseImage
+          (fppfToSmallEtaleMorphism T E h X))) ⟶
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (CategoryTheory.Sites.abelianInverseImage
+          (fppfToSmallEtaleMorphism T E h Y))) ⋙
         (fppfAbelianPushforward T f).rightDerivedFunctorPlus :=
   ((mateEquiv
     (Stacks.ComparingTopologies.derivedPlusAdjunction (fppfToSmallEtaleAbelianAdjunction T E h Y))
@@ -328,3 +330,4 @@ theorem isIso_fppfToSmallEtaleDerivedBaseChange_of
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

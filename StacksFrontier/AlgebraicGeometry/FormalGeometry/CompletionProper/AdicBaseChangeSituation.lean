@@ -120,7 +120,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 attribute [local instance] Stacks.Algebraization.zeroHomOfSheafOfModules
 
 namespace Stacks.Algebraization
@@ -229,7 +229,7 @@ variable (B : Type u) [CommRing B] [IsNoetherianRing B] (J : Ideal B) {X' : Sche
   (π : X' ⟶ Spec (.of B))
 
 /-- **The base change `X'' = X' ×_{Spec B} Spec B ^∧`.** -/
-public abbrev adicBaseChange : Scheme.{u} := pullback π (adicCompletionSpecMap B J)
+public abbrev adicBaseChange : Scheme.{u} := Limits.pullback π (adicCompletionSpecMap B J)
 
 /-- **The projection `g' : X'' ⟶ X'`** of the base change, a base change of
 `g = Spec B ^∧ ⟶ Spec B`. -/
@@ -263,7 +263,7 @@ public instance isProper_adicBaseChangeMap [IsProper π] : IsProper (adicBaseCha
 /-- **The base change `X''` is Noetherian.** `π'` is proper, hence locally of finite type and
 quasi-compact, and `Spec B ^∧` is Noetherian because `B ^∧` is a Noetherian ring
 (`AdicCompletion.isNoetherianRing`, [Stacks, Tag 0316]). -/
-public instance isNoetherian_adicBaseChange [IsProper π] : IsNoetherian (adicBaseChange B J π) :=
+public instance isNoetherian_adicBaseChange [IsProper π] : AlgebraicGeometry.IsNoetherian (adicBaseChange B J π) :=
   { toIsLocallyNoetherian :=
       LocallyOfFiniteType.isLocallyNoetherian (adicBaseChangeMap B J π)
     toCompactSpace :=
@@ -315,7 +315,7 @@ section Comparison
 open Stacks.Coherent Stacks.AlgebraicGeometry.FlatBaseChange
 
 variable (B : Type u) [CommRing B] [IsNoetherianRing B] (J : Ideal B) {X' : Scheme.{u}}
-  [IsNoetherian X'] (π : X' ⟶ Spec (.of B)) [IsProper π]
+  [AlgebraicGeometry.IsNoetherian X'] (π : X' ⟶ Spec (.of B)) [IsProper π]
 
 /-- **Cohomology of Schemes 02KH in degree zero for the base change along `Spec B ^∧ ⟶ Spec B`.**
 For a quasi-coherent `𝒪_{X'}`-module `F`,
@@ -380,9 +380,9 @@ public def adicBaseChangeLevelComparison (n : ℕ) :
       (Scheme.Modules.pullback (adicCompletionSpecMap B J)).obj
         ((Scheme.Modules.pushforward π).obj
           (idealPowerQuotient ((adicIdealSheaf B J).comap π) (n + 1) 𝓕.obj)) :=
-  haveI : 𝓕.obj.IsCoherent := 𝓕.property
+  haveI : (Root.SheafOfModules.IsCoherent 𝓕.obj) := 𝓕.property
   haveI :
-      (idealPowerQuotient ((adicIdealSheaf B J).comap π) (n + 1) 𝓕.obj).IsCoherent :=
+      (Root.SheafOfModules.IsCoherent (idealPowerQuotient ((adicIdealSheaf B J).comap π) (n + 1) 𝓕.obj)) :=
     (Stacks.Coherent.coherentAnnihilatedBy_idealPowerQuotient
       ((adicIdealSheaf B J).comap π) n 𝓕.obj 𝓕.property).1
   haveI :
@@ -401,7 +401,7 @@ public def adicBaseChangeProperPushforwardIso :
       (pullbackCoherentModules (adicCompletionSpecMap B J)).obj
         (properPushforwardCoherent π 𝓕) :=
   haveI := isNoetherian_adicBaseChange B J π
-  haveI : 𝓕.obj.IsCoherent := 𝓕.property
+  haveI : (Root.SheafOfModules.IsCoherent 𝓕.obj) := 𝓕.property
   haveI : 𝓕.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent _
   ObjectProperty.isoMk _ (adicBaseChangePushforwardIso B J π 𝓕.obj).symm
 

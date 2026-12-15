@@ -38,12 +38,14 @@ along equalities of functors
 * [Stacks Project, Tag 0FQX](https://stacks.math.columbia.edu/tag/0FQX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull gradedPush gradedAdj)
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v₀ v₁ v₂ u₀ u₁ u₂
 
@@ -56,9 +58,9 @@ theorem leftAdjointCompIso_ofNatIsoRight_eqToIso {L₁ : C₀ ⥤ C₁} {R₁ R�
     {L₂ : C₁ ⥤ C₂} {R₂ R₂' : C₂ ⥤ C₁} {L₃ : C₀ ⥤ C₂} {R₃ R₃' : C₂ ⥤ C₀} (a₁ : L₁ ⊣ R₁)
     (a₂ : L₂ ⊣ R₂) (a₃ : L₃ ⊣ R₃) (h₁ : R₁ = R₁') (h₂ : R₂ = R₂') (h₃ : R₃ = R₃')
     (e : R₂ ⋙ R₁ ≅ R₃) :
-    leftAdjointCompIso (a₁.ofNatIsoRight (eqToIso h₁)) (a₂.ofNatIsoRight (eqToIso h₂))
+    Adjunction.leftAdjointCompIso (a₁.ofNatIsoRight (eqToIso h₁)) (a₂.ofNatIsoRight (eqToIso h₂))
         (a₃.ofNatIsoRight (eqToIso h₃)) (Functor.compIsoCongr h₂ h₁ h₃ e) =
-      leftAdjointCompIso a₁ a₂ a₃ e := by
+      Adjunction.leftAdjointCompIso a₁ a₂ a₃ e := by
   subst h₁ h₂ h₃
   have hr : ∀ {L : C₀ ⥤ C₁} {R : C₁ ⥤ C₀} (a : L ⊣ R), a.ofNatIsoRight (eqToIso rfl) = a :=
     fun a => Adjunction.ext (NatTrans.ext (funext fun X => by simp [Adjunction.ofNatIsoRight]))
@@ -76,7 +78,7 @@ theorem homEquiv_symm_homEquiv_symm_unit_comp {L : C₀ ⥤ C₁} {R : C₁ ⥤ 
     {R' : C₂ ⥤ C₀} {LM : C₁ ⥤ C₂} {M : C₂ ⥤ C₁} (a : L ⊣ R) (a' : L' ⊣ R') (aM : LM ⊣ M)
     (e : M ⋙ R ≅ R') (A : C₀) :
     (aM.homEquiv _ _).symm ((a.homEquiv _ _).symm (a'.unit.app A ≫ e.inv.app _)) =
-      (leftAdjointCompIso a aM a' e).hom.app A :=
+      (Adjunction.leftAdjointCompIso a aM a' e).hom.app A :=
   homEquiv_symm_unitTranspose a a' aM e A
 
 end CategoryTheory.Adjunction
@@ -84,8 +86,9 @@ end CategoryTheory.Adjunction
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X P P' : AlgebraicSpaces B S hS}
 
 /-- The inverse-image adjunction of Stacks 03LU is the adjunction of the morphism of small étale
@@ -95,7 +98,7 @@ theorem modulePullbackAdjunction_eq_etaleModuleAdjunction_ofNatIsoRight (f : P �
     modulePullbackAdjunction B S hS f =
       (etaleModuleAdjunction f).ofNatIsoRight
         (eqToIso (pushforwardModules_eq_modulePushforward B S hS f)) :=
-  (Adjunction.ofNatIsoRight_trans _ _ _).symm.trans
+  (CategoryTheory.Adjunction.ofNatIsoRight_trans _ _ _).symm.trans
     (congrArg (fun i => (etaleModuleAdjunction f).ofNatIsoRight i)
       (pushforwardModulesIsoModulePushforward_eq_eqToIso B S hS f))
 
@@ -110,7 +113,7 @@ theorem modulePullbackCompIso_eq_leftAdjointCompIso_etale (φ : P' ⟶ P) (f : P
     modulePullbackAdjunction_eq_etaleModuleAdjunction_ofNatIsoRight,
     modulePullbackAdjunction_eq_etaleModuleAdjunction_ofNatIsoRight,
     modulePushforwardCompIso_eq_compIsoCongr]
-  exact Adjunction.leftAdjointCompIso_ofNatIsoRight_eqToIso _ _ _ _ _ _ _
+  exact CategoryTheory.Adjunction.leftAdjointCompIso_ofNatIsoRight_eqToIso _ _ _ _ _ _ _
 
 /-- The degreewise components of the inverse of the comparison of direct images of sheaves of
 graded algebras are those of the comparison of direct images of sheaves of modules. -/
@@ -196,7 +199,7 @@ theorem homEquiv_symm_gradedPullRestrictionApp (φ : P' ⟶ P) (f : P ⟶ X) (f'
   subst h
   refine (congrArg ((etaleModuleAdjunction φ).homEquiv _ _).symm
     (gradedPullRestrictionApp_comp_rfl φ f A n)).trans ?_
-  refine (Adjunction.homEquiv_symm_homEquiv_symm_unit_comp (etaleModuleAdjunction f)
+  refine (CategoryTheory.Adjunction.homEquiv_symm_homEquiv_symm_unit_comp (etaleModuleAdjunction f)
     (etaleModuleAdjunction (φ ≫ f)) (etaleModuleAdjunction φ)
     (pushforwardModulesCompAt B S hS φ f) (A.piece n)).trans ?_
   rw [modulePullbackCompIso_eq_leftAdjointCompIso_etale]
@@ -205,3 +208,4 @@ theorem homEquiv_symm_gradedPullRestrictionApp (φ : P' ⟶ P) (f : P ⟶ X) (f'
 end AlgebraicGeometry.Space
 
 end
+end Stacks

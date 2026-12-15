@@ -20,8 +20,8 @@ on the higher direct images in the Leray step of
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.LAdicTower
-open AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.CategoryTheory.LAdicTower
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -29,18 +29,18 @@ namespace Stacks.EtaleCohomology
 
 section TorsionFreeModel
 
-variable {B : BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [Fact ℓ.Prime] [IsNoetherian X.obj]
+  [Fact ℓ.Prime] [AlgebraicGeometry.IsNoetherian X.obj]
 
 attribute [local instance] underlyingLevelFunctor_additive
   underlyingLevelFunctor_preservesMonomorphisms underlyingLevelFunctor_full
@@ -180,18 +180,18 @@ end TorsionFreeModel
 
 section PadicTower
 
-variable {B : BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 attribute [local instance] moduleCat_hasLimitsOfSize underlyingLevelFunctor_full
 
@@ -199,11 +199,11 @@ attribute [local instance] moduleCat_hasLimitsOfSize underlyingLevelFunctor_full
 def LAdicSheaf.padicTowerMap {F G : LAdicSheaf.{u, u + 1} B X ℓ} (φ : F ⟶ G) :
     LAdicSheaf.padicTower B X ℓ F ⟶ LAdicSheaf.padicTower B X ℓ G :=
   NatTrans.ofOpSequence
-    (fun n => (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
+    (fun n => (sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
       (LAdicSheaf.padicLevelMap φ n))
     (fun n => by
       have h := congrArg
-        (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
+        (sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
         (LAdicSheaf.padicLevelMap_padicTransition φ n)
       rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp] at h
       rw [LAdicSheaf.padicTower_map_succ, LAdicSheaf.padicTower_map_succ]
@@ -213,7 +213,7 @@ def LAdicSheaf.padicTowerMap {F G : LAdicSheaf.{u, u + 1} B X ℓ} (φ : F ⟶ G
 theorem LAdicSheaf.padicTowerApp_padicTowerMap {F G : LAdicSheaf.{u, u + 1} B X ℓ} (φ : F ⟶ G)
     (n : ℕ) :
     LAdicSheaf.padicTowerApp (LAdicSheaf.padicTowerMap φ) n =
-      (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
+      (sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
         (LAdicSheaf.padicLevelMap φ n) :=
   rfl
 
@@ -221,7 +221,7 @@ theorem LAdicSheaf.padicTowerApp_padicTowerMap {F G : LAdicSheaf.{u, u + 1} B X 
 theorem LAdicSheaf.padicTowerMap_id (F : LAdicSheaf.{u, u + 1} B X ℓ) :
     LAdicSheaf.padicTowerMap (𝟙 F) = 𝟙 _ := by
   refine NatTrans.ext (funext fun n => ?_)
-  exact (congrArg (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
+  exact (congrArg (sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
     (LAdicSheaf.padicLevelMap_id F n.unop)).trans (CategoryTheory.Functor.map_id _ _)
 
 /-- The morphism of towers of levels induced by a composite is the composite. -/
@@ -229,16 +229,16 @@ theorem LAdicSheaf.padicTowerMap_comp {F G H : LAdicSheaf.{u, u + 1} B X ℓ} (�
     (ψ : G ⟶ H) :
     LAdicSheaf.padicTowerMap (φ ≫ ψ) = LAdicSheaf.padicTowerMap φ ≫ LAdicSheaf.padicTowerMap ψ := by
   refine NatTrans.ext (funext fun n => ?_)
-  exact (congrArg (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
+  exact (congrArg (sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
     (LAdicSheaf.padicLevelMap_comp φ ψ n.unop)).trans (CategoryTheory.Functor.map_comp _ _ _)
 
 /-- The morphism of towers of levels induced by a sum is the sum. -/
 theorem LAdicSheaf.padicTowerMap_add {F G : LAdicSheaf.{u, u + 1} B X ℓ} (φ ψ : F ⟶ G) :
     LAdicSheaf.padicTowerMap (φ + ψ) = LAdicSheaf.padicTowerMap φ + LAdicSheaf.padicTowerMap ψ := by
   have := Equivalence.additive_functor'
-    (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ]))
+    (sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ]))
   refine NatTrans.ext (funext fun n => ?_)
-  exact (congrArg (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
+  exact (congrArg (sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
     (LAdicSheaf.padicLevelMap_add φ ψ n.unop)).trans (CategoryTheory.Functor.map_add _)
 
 /-- A morphism of ℓ-adic sheaves is determined by its level maps. -/
@@ -252,21 +252,21 @@ theorem LAdicSheaf.hom_ext_of_padicLevelMap {F G : LAdicSheaf.{u, u + 1} B X ℓ
 /-- Morphisms of ℓ-adic sheaves are equal when their level maps agree after `sheafEquiv`. -/
 private theorem hom_ext_of_sheafEquiv_map_padicLevelMap {F G : LAdicSheaf.{u, u + 1} B X ℓ}
     {φ ψ : F ⟶ G}
-    (h : ∀ n, (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
+    (h : ∀ n, (sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
       (LAdicSheaf.padicLevelMap φ n) =
-      (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
+      (sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
         (LAdicSheaf.padicLevelMap ψ n)) : φ = ψ :=
   LAdicSheaf.hom_ext_of_padicLevelMap fun n =>
-    (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map_injective (h n)
+    (sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map_injective (h n)
 
 /-- The level map at `n` of the morphism induced by a morphism of towers `γ` is the preimage of
 the component of `γ` at `n`. -/
 theorem LAdicSheaf.padicLevelMap_homOfPadicTower {F G : LAdicSheaf.{u, u + 1} B X ℓ}
     (γ : LAdicSheaf.padicTower B X ℓ F ⟶ LAdicSheaf.padicTower B X ℓ G) (n : ℕ) :
     LAdicSheaf.padicLevelMap (LAdicSheaf.homOfPadicTower γ) n =
-      (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.preimage
+      (sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.preimage
         (LAdicSheaf.padicTowerApp γ n) :=
-  (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map_injective (by
+  (sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map_injective (by
     rw [Functor.map_preimage, LAdicSheaf.sheafEquiv_map_padicLevelMap_homOfPadicTower])
 
 /-- The morphism of ℓ-adic sheaves induced by a composite of morphisms of towers is the
@@ -297,7 +297,7 @@ theorem LAdicSheaf.homOfPadicTower_add {F G : LAdicSheaf.{u, u + 1} B X ℓ}
     LAdicSheaf.homOfPadicTower (γ + γ') =
       LAdicSheaf.homOfPadicTower γ + LAdicSheaf.homOfPadicTower γ' := by
   have := Equivalence.additive_functor'
-    (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ]))
+    (sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ]))
   refine hom_ext_of_sheafEquiv_map_padicLevelMap fun n => ?_
   rw [LAdicSheaf.padicLevelMap_add, CategoryTheory.Functor.map_add,
     LAdicSheaf.sheafEquiv_map_padicLevelMap_homOfPadicTower,
@@ -312,26 +312,26 @@ end PadicTower
 section StableImage
 
 variable {C : Type*} [Category* C] [Abelian C] {T S : ℕᵒᵖ ⥤ C} {ℓ : ℕ}
-  (D : LESData T S ℓ) [IsNoetherianObject (towerObj S 0)]
+  (D : LESData T S ℓ) [IsNoetherianObject (CategoryTheory.towerObj S 0)]
 
 /-- The component at `n` of the endomorphism of the stable images induced by `α : T ⟶ T`. -/
-def _root_.CategoryTheory.LAdicTower.LESData.stableImageMapApp (α : T ⟶ T) (n : ℕ) :
+def _root_.Stacks.CategoryTheory.LAdicTower.LESData.stableImageMapApp (α : T ⟶ T) (n : ℕ) :
     D.stableImageTower.obj (op n) ⟶ D.stableImageTower.obj (op n) :=
   imageSubobjectMap (Arrow.homMk (α.app (op (n + D.shift + 1))) (α.app (op n))
     (α.naturality _).symm :
-      Arrow.mk (towerMap T (show n ≤ n + D.shift + 1 by omega)) ⟶
-        Arrow.mk (towerMap T (show n ≤ n + D.shift + 1 by omega)))
+      Arrow.mk (CategoryTheory.towerMap T (show n ≤ n + D.shift + 1 by omega)) ⟶
+        Arrow.mk (CategoryTheory.towerMap T (show n ≤ n + D.shift + 1 by omega)))
 
 /-- The component `stableImageMapApp α n` commutes with the inclusion of the stable image into
 `T(n)` and `α`. -/
 @[reassoc]
-theorem _root_.CategoryTheory.LAdicTower.LESData.stableImageMapApp_ι (α : T ⟶ T) (n : ℕ) :
+theorem _root_.Stacks.CategoryTheory.LAdicTower.LESData.stableImageMapApp_ι (α : T ⟶ T) (n : ℕ) :
     D.stableImageMapApp α n ≫ D.stableImageι.app (op n) =
       D.stableImageι.app (op n) ≫ α.app (op n) :=
   imageSubobjectMap_arrow _
 
 /-- An endomorphism of the tower `T` restricts to its stable images. -/
-def _root_.CategoryTheory.LAdicTower.LESData.stableImageMap (α : T ⟶ T) :
+def _root_.Stacks.CategoryTheory.LAdicTower.LESData.stableImageMap (α : T ⟶ T) :
     D.stableImageTower ⟶ D.stableImageTower :=
   NatTrans.ofOpSequence (D.stableImageMapApp α) (fun n => by
     have hι := D.stableImageι.naturality (homOfLE (n.le_add_right 1)).op
@@ -343,14 +343,14 @@ def _root_.CategoryTheory.LAdicTower.LESData.stableImageMap (α : T ⟶ T) :
 /-- The endomorphism `stableImageMap α` commutes with the inclusion of the stable images and
 `α`. -/
 @[reassoc (attr := simp)]
-theorem _root_.CategoryTheory.LAdicTower.LESData.stableImageMap_ι (α : T ⟶ T) :
+theorem _root_.Stacks.CategoryTheory.LAdicTower.LESData.stableImageMap_ι (α : T ⟶ T) :
     D.stableImageMap α ≫ D.stableImageι = D.stableImageι ≫ α := by
   ext n
   exact D.stableImageMapApp_ι α n.unop
 
 /-- Endomorphisms of the stable image tower are determined by their composites with the inclusion
 into `T`. -/
-theorem _root_.CategoryTheory.LAdicTower.LESData.stableImageMap_ext
+theorem _root_.Stacks.CategoryTheory.LAdicTower.LESData.stableImageMap_ext
     {β β' : D.stableImageTower ⟶ D.stableImageTower}
     (h : β ≫ D.stableImageι = β' ≫ D.stableImageι) : β = β' := by
   ext n
@@ -358,22 +358,22 @@ theorem _root_.CategoryTheory.LAdicTower.LESData.stableImageMap_ext
     (congrArg (fun t => NatTrans.app t (op n.unop)) h)
 
 /-- The identity of `T` restricts to the identity of the stable images. -/
-theorem _root_.CategoryTheory.LAdicTower.LESData.stableImageMap_id :
+theorem _root_.Stacks.CategoryTheory.LAdicTower.LESData.stableImageMap_id :
     D.stableImageMap (𝟙 T) = 𝟙 _ :=
   D.stableImageMap_ext (by simp)
 
 /-- The restriction to the stable images of a composite is the composite of the restrictions. -/
-theorem _root_.CategoryTheory.LAdicTower.LESData.stableImageMap_comp (α α' : T ⟶ T) :
+theorem _root_.Stacks.CategoryTheory.LAdicTower.LESData.stableImageMap_comp (α α' : T ⟶ T) :
     D.stableImageMap (α ≫ α') = D.stableImageMap α ≫ D.stableImageMap α' :=
   D.stableImageMap_ext (by simp)
 
 /-- The restriction to the stable images of a sum is the sum of the restrictions. -/
-theorem _root_.CategoryTheory.LAdicTower.LESData.stableImageMap_add (α α' : T ⟶ T) :
+theorem _root_.Stacks.CategoryTheory.LAdicTower.LESData.stableImageMap_add (α α' : T ⟶ T) :
     D.stableImageMap (α + α') = D.stableImageMap α + D.stableImageMap α' :=
   D.stableImageMap_ext (by simp [Preadditive.add_comp, Preadditive.comp_add])
 
 /-- The zero endomorphism of `T` restricts to the zero endomorphism of the stable images. -/
-theorem _root_.CategoryTheory.LAdicTower.LESData.stableImageMap_zero :
+theorem _root_.Stacks.CategoryTheory.LAdicTower.LESData.stableImageMap_zero :
     D.stableImageMap (0 : T ⟶ T) = 0 :=
   D.stableImageMap_ext (by simp)
 
@@ -385,19 +385,19 @@ section HigherDirectImage
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  {U W : B.Scheme} [IsNoetherian U.obj] [IsNoetherian W.obj] (g : U ⟶ W)
-  (jg : CompactificationOf (Over.mk (B.inclusion.map g)))
+  {U W : B.Scheme} [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian W.obj] (g : U ⟶ W)
+  (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g)))
 
 /-- The endomorphism of the tower `n ↦ Rʳ g_! G'ₙ` induced by an endomorphism `φ` of `G`, through
 the induced endomorphism `φ'` of the flat model. -/
@@ -531,7 +531,7 @@ of the stable images induced by `Rʳ g_!(φ'ₙ)`. -/
 theorem LAdicSheaf.higherDirectImageShriekEnd_padicLevelMap (G : LAdicSheaf B U ℓ) (r : ℕ)
     (h : LAdicSheaf.HigherDirectImageShriekCondition B ℓ g jg G r) (φ : G ⟶ G) (n : ℕ) :
     haveI := h.fst
-    (SmallEtale.sheafEquiv B W.obj W.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
+    (sheafEquiv B W.obj W.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map
         (LAdicSheaf.padicLevelMap (LAdicSheaf.higherDirectImageShriekEnd B ℓ g jg G r φ) n) ≫
       (LAdicSheaf.padicTowerHigherDirectImageShriekIso B ℓ g jg G r h).hom.app (op n) =
     (LAdicSheaf.padicTowerHigherDirectImageShriekIso B ℓ g jg G r h).hom.app (op n) ≫

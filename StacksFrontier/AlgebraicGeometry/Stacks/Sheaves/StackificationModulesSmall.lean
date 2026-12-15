@@ -73,9 +73,10 @@ of the big fppf category.
 * [Stacks Project, Tag 06WR](https://stacks.math.columbia.edu/tag/06WR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w m v' w'
 
@@ -104,6 +105,7 @@ theorem Sieve.exists_eq_ofArrows_of_essentiallySmall.{w₀, u₀} {C : Type u₀
   · exact Sieve.ofArrows_le_of_forall_arrows fun i => i.2.property
 
 namespace Functor.IsFibredOneMorphism
+open scoped _root_.CategoryTheory.Functor
 
 /-- **A locally essentially surjective 1-morphism covers its target by a small family of
 images.** Let `F : 𝒳 ⥤ 𝒴` be a 1-morphism of categories fibred over a site `(𝒞, J)` with `𝒴`
@@ -120,15 +122,15 @@ theorem exists_ofArrows_mem_inheritedTopology.{w₀, u₀, u₁, v₁, u₂, v�
     {𝒞 : Type u₀} [Category.{w₀} 𝒞] [EssentiallySmall.{w₀} 𝒞] (J : GrothendieckTopology 𝒞)
     {𝒳 : Type u₁} [Category.{v₁} 𝒳] {𝒴 : Type u₂} [Category.{v₂} 𝒴]
     {p : 𝒳 ⥤ 𝒞} {q : 𝒴 ⥤ 𝒞} [p.IsFibered] [q.IsFibered] {F : 𝒳 ⥤ 𝒴}
-    (hq : q.IsFiberedInGroupoids) (hF : p.IsFibredOneMorphism q F)
+    (hq : (IsFiberedInGroupoids q)) (hF : (IsFibredOneMorphism p q F))
     (hloc : ∀ (U : 𝒞) (y : q.Fiber U), ∃ R ∈ J U, ∀ ⦃V : 𝒞⦄ ⦃k : V ⟶ U⦄,
       R.arrows k →
         (Functor.fiberFunctorOfCompEq hF.comp_eq V).essImage (Functor.pullbackFiber q y k))
     (y : 𝒴) :
     ∃ (I : Type w₀) (x : I → 𝒳) (g : ∀ i, F.obj (x i) ⟶ y),
-      Sieve.ofArrows _ g ∈ q.inheritedTopology J y := by
+      Sieve.ofArrows _ g ∈ (inheritedTopology q J y) := by
   obtain ⟨R, hR, hess⟩ := hloc (q.obj y) (Functor.Fiber.mk rfl)
-  obtain ⟨I, V, k, rfl⟩ := R.exists_eq_ofArrows_of_essentiallySmall
+  obtain ⟨I, V, k, rfl⟩ := (CategoryTheory.Sieve.exists_eq_ofArrows_of_essentiallySmall R)
   have hk (i : I) : (Sieve.ofArrows V k).arrows (k i) := Sieve.ofArrows_mk _ _ i
   let xx : ∀ i : I, p.Fiber (V i) := fun i => (hess (hk i)).choose
   let ee : ∀ i : I, (Functor.fiberFunctorOfCompEq hF.comp_eq (V i)).obj (xx i) ≅
@@ -158,7 +160,7 @@ theorem exists_ofArrows_mem_inheritedTopology.{w₀, u₀, u₁, v₁, u₂, v�
       refine (Sieve.mem_ofArrows_iff _ _ _).mpr ⟨i, b ≫ eqToHom (hbaseObj i).symm, ?_⟩
       rw [Category.assoc, hmap i, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
   have hmem : Presieve.ofArrows (fun i : I => F.obj (xx i).val) g ∈
-      q.inheritedPrecoverage J.toPrecoverage y := by
+      (inheritedPrecoverage q J.toPrecoverage y) := by
     refine ⟨fun _ _ hz => ?_, ?_⟩
     · obtain ⟨i⟩ := hz
       exact hq.isStronglyCartesian (g i)
@@ -178,13 +180,13 @@ namespace AlgebraicGeometry.Stack
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
 
 /-- A 1-morphism of categories fibred in groupoids is continuous and cocontinuous for the
 inherited fppf topologies. -/
 private theorem isContinuous_and_isCocontinuous_associatedTopology
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hf : f ⋙ q = p) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hf : f ⋙ q = p) :
     f.IsContinuous (associatedTopology B S hS p B.topology)
         (associatedTopology B S hS q B.topology) ∧
       f.IsCocontinuous (associatedTopology B S hS p B.topology)
@@ -206,9 +208,9 @@ the module to a universe containing both sites, quasi-coherence travels by
 universe again does not lose it. -/
 theorem isQuasicoherentOnSite_modulePullback'
     (M : SheafOfModules.{m} (ringStructureSheafCore B S hS q hq B.topology le_rfl))
-    (hM : M.IsQuasicoherentOnSite) :
-    ((modulePullback.{u, v, w, m, v', w'} B S hS p q hp hq f hf
-      B.topology le_rfl).obj M).IsQuasicoherentOnSite := by
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback.{u, v, w, m, v', w'} B S hS p q hp hq f hf
+      B.topology le_rfl).obj M)) := by
   let J := associatedTopology B S hS p B.topology
   let K := associatedTopology B S hS q B.topology
   let : f.IsContinuous J K := (isContinuous_and_isCocontinuous_associatedTopology B S hS p q f
@@ -217,7 +219,7 @@ theorem isQuasicoherentOnSite_modulePullback'
     hp hq hf).2
   have hpost : ∀ X : 𝒳, (Over.post (X := X) f).IsContinuous (J.over X) (K.over (f.obj X)) := by
     intro X
-    have := Functor.IsFiberedInGroupoids.isEquivalence_overPost_of_comp_eq hp hq hf X
+    have := CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_overPost_of_comp_eq hp hq hf X
     exact Functor.isContinuous_iff_coverPreserving.mpr
       ((CoverPreserving.of_isContinuous f J K).overPost X)
   let R := ringStructureSheafCore B S hS q hq B.topology le_rfl
@@ -281,9 +283,9 @@ the two structure sheaves and carries `M|_{f x}` to `(f^* M)|_x`, so
 theorem hasGlobalPresentation_over_of_modulePullback
     (M : SheafOfModules.{max u v w v' w' m}
       (ringStructureSheafCore B S hS q hq B.topology le_rfl)) (x : 𝒳)
-    (h : (((modulePullback.{u, v, w, max u v w v' w' m, v', w'} B S hS p q hp hq f hf
-      B.topology le_rfl).obj M).over x).HasGlobalPresentation) :
-    (M.over (f.obj x)).HasGlobalPresentation := by
+    (h : (SheafOfModules.HasGlobalPresentation (((modulePullback.{u, v, w, max u v w v' w' m, v', w'} B S hS p q hp hq f hf
+      B.topology le_rfl).obj M).over x))) :
+    (SheafOfModules.HasGlobalPresentation (M.over (f.obj x))) := by
   subst hf
   let J := associatedTopology B S hS (f ⋙ q) B.topology
   let K := associatedTopology B S hS q B.topology
@@ -291,7 +293,7 @@ theorem hasGlobalPresentation_over_of_modulePullback
     (isContinuous_and_isCocontinuous_associatedTopology B S hS (f ⋙ q) q f hp hq rfl).1
   let : f.IsCocontinuous J K :=
     (isContinuous_and_isCocontinuous_associatedTopology B S hS (f ⋙ q) q f hp hq rfl).2
-  have := Functor.IsFiberedInGroupoids.isEquivalence_overPost_of_comp_eq hp hq rfl x
+  have := CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_overPost_of_comp_eq hp hq rfl x
   let e := (Over.post (X := x) f).asEquivalence
   let : e.functor.IsContinuous (J.over x) (K.over (f.obj x)) :=
     Functor.isContinuous_iff_coverPreserving.mpr
@@ -315,14 +317,14 @@ theorem isQuasicoherentOnSite_of_modulePullback_ofUniv
     (hcd : f.IsCoverDense (associatedTopology B S hS q B.topology))
     (M : SheafOfModules.{max u v w v' w' m}
       (ringStructureSheafCore B S hS q hq B.topology le_rfl))
-    (h : ((modulePullback.{u, v, w, max u v w v' w' m, v', w'} B S hS p q hp hq f hf
-      B.topology le_rfl).obj M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite := by
+    (h : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback.{u, v, w, max u v w v' w' m, v', w'} B S hS p q hp hq f hf
+      B.topology le_rfl).obj M))) :
+    (SheafOfModules.IsQuasicoherentOnSite M) := by
   let J := associatedTopology B S hS p B.topology
   let K := associatedTopology B S hS q B.topology
   let : f.IsContinuous J K :=
     (isContinuous_and_isCocontinuous_associatedTopology B S hS p q f hp hq hf).1
-  let W : {y : 𝒴 // (M.over y).HasGlobalPresentation} → 𝒴 := fun i => i.val
+  let W : {y : 𝒴 // (SheafOfModules.HasGlobalPresentation (M.over y))} → 𝒴 := fun i => i.val
   have key : ∀ x : 𝒳, Sieve.ofObjects W (f.obj x) ∈ K (f.obj x) := by
     intro x
     obtain ⟨I, V, g, hcov, hpres⟩ := h.locally_hasGlobalPresentation x
@@ -354,7 +356,7 @@ theorem isDenseSubsite_of_full_of_faithful [f.Full] [f.Faithful]
     hp hq hf).1
   let : f.IsCocontinuous J K := (isContinuous_and_isCocontinuous_associatedTopology B S hS p q f
     hp hq hf).2
-  refine Functor.isDenseSubsite_of_isCocontinuous f J K (CoverPreserving.of_isContinuous f J K)
+  refine CategoryTheory.Functor.isDenseSubsite_of_isCocontinuous f J K (CoverPreserving.of_isContinuous f J K)
     (fun U' U a b hab => ?_) (fun U' U c => ?_)
   · refine J.superset_covering (fun Z g _ => ?_) (J.top_mem U')
     change g ≫ a = g ≫ b
@@ -370,7 +372,7 @@ theorem isCoverDense_of_forall_exists_ofArrows_mem
   refine ⟨fun y => ?_⟩
   obtain ⟨I, x, g, hg⟩ := hloc y
   refine (associatedTopology B S hS q B.topology).superset_covering ?_ hg
-  exact Sieve.ofArrows_le_of_forall_arrows fun i => Presieve.in_coverByImage f (g i)
+  exact CategoryTheory.Sieve.ofArrows_le_of_forall_arrows fun i => Presieve.in_coverByImage f (g i)
 
 /-- **Stacks 06WR for `Mod`, at every module universe containing `u`**, for a fully faithful
 1-morphism `f : 𝒳 ⥤ 𝒴` of categories fibred in groupoids every object of whose target is covered,
@@ -411,9 +413,9 @@ universe of the sections commutes with `f^*` and neither creates nor destroys qu
 theorem isQuasicoherentOnSite_of_modulePullback'
     (hcd : f.IsCoverDense (associatedTopology B S hS q B.topology))
     (M : SheafOfModules.{m} (ringStructureSheafCore B S hS q hq B.topology le_rfl))
-    (h : ((modulePullback.{u, v, w, m, v', w'} B S hS p q hp hq f hf
-      B.topology le_rfl).obj M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite := by
+    (h : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback.{u, v, w, m, v', w'} B S hS p q hp hq f hf
+      B.topology le_rfl).obj M))) :
+    (SheafOfModules.IsQuasicoherentOnSite M) := by
   let : f.IsContinuous (associatedTopology B S hS p B.topology)
       (associatedTopology B S hS q B.topology) :=
     (isContinuous_and_isCocontinuous_associatedTopology B S hS p q f hp hq hf).1
@@ -480,7 +482,7 @@ its fppf topology, by images of points of `U` indexed by a type in `Type u`: it 
 the image of a point of `U` by Stacks 044X (1), and the big fppf category is essentially small. -/
 theorem exists_ofArrows_pointwiseToQuotientStack (G : GroupoidInAlgebraicSpaces C S hS B)
     (y : (quotientStack G).obj) :
-    ∃ (I : Type u) (x : I → (presheafOfGroupoids
+    ∃ (I : Type u) (x : I → (CategoryTheory.presheafOfGroupoids
         (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj)
       (g : ∀ i, (pointwiseToQuotientStack G).obj (x i) ⟶ y),
       Sieve.ofArrows _ g ∈ associatedTopology C S hS (quotientStack G).p C.topology y := by
@@ -504,8 +506,8 @@ The canonical map is fully faithful by Stacks 044X (2) and covers `[U/R]` by ima
 theorem isEquivalence_quasicoherentPullback'_pointwiseToQuotientStack
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     (quasicoherentPullback'.{u, u + 1, u, u, u + 1, u + 1} C S hS
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
-      (quotientStack G).p (isFiberedInGroupoids_presheafOfGroupoids _)
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
+      (quotientStack G).p (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
       (isFiberedInGroupoids_quotientStack G) (pointwiseToQuotientStack G)
       (isFibredOneMorphism_pointwiseToQuotientStack G).comp_eq).IsEquivalence := by
   have := (fullyFaithfulPointwiseToQuotientStack G).full
@@ -520,8 +522,8 @@ pointwise groupoid fibration to the quotient stack `[U/R]` is an equivalence
 theorem isEquivalence_modulePullback_pointwiseToQuotientStack
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     (modulePullback.{u, u + 1, u, u, u + 1, u + 1} C S hS
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
-      (quotientStack G).p (isFiberedInGroupoids_presheafOfGroupoids _)
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
+      (quotientStack G).p (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
       (isFiberedInGroupoids_quotientStack G) (pointwiseToQuotientStack G)
       (isFibredOneMorphism_pointwiseToQuotientStack G).comp_eq C.topology
       le_rfl).IsEquivalence := by
@@ -535,3 +537,4 @@ end QuotientStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

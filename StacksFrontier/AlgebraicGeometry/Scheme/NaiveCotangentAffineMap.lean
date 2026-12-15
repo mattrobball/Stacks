@@ -450,7 +450,7 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) {U : Y.Opens} {V : X.Opens} (hVU : V �
 `AlgebraicGeometry.Scheme.naiveCotangentComplex` with its target category spelled
 `X.Modules`: the two are the same, but the module structure on the sections of a term is found by
 instance search only in this spelling. -/
-abbrev naiveCotangentModules : CochainComplex X.Modules ℤ := Scheme.naiveCotangentComplex f
+abbrev naiveCotangentModules : CochainComplex X.Modules ℤ := AlgebraicGeometry.Scheme.naiveCotangentComplex f
 
 /-- `Stacks.NaiveCotangentAffineMap.sectionsLegNegOne` at the canonical presentation of `𝒪_X`
 over `f^{-1}𝒪_Y` and the open `V`. -/
@@ -557,7 +557,7 @@ def comparisonMap :
     associatedNaiveCotangentComplex f hVU ⟶ restrictedNaiveCotangentComplex f (V := V) :=
   wholeStepMap V (naiveCotangentModules f) (nlSelfModD f hVU) (descDatumNegOne f hVU)
     (descDatumZero f hVU) (descDatum_comm f hVU)
-    (Scheme.naiveCotangentComplex_isZero_X f 1 (by decide) (by decide))
+    (AlgebraicGeometry.Scheme.naiveCotangentComplex_isZero_X f 1 (by decide) (by decide))
 
 end Concrete
 

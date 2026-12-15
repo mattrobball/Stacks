@@ -41,6 +41,7 @@ has invertible transpose `Lf'^*Lg^*𝒪[0] ≅ Lg'^*𝒪_X[0]`, a nonzero object
 `A'[0] ⟶ N` with `H⁰(N) ≅ A'` is surjective on `H⁰` because `A'` is a field.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
 attribute [local instance] AlgebraicGeometry.Space.etaleModulePullback_chartToSpace_additive
 attribute [local instance] AlgebraicGeometry.Space.hasRightDerivedFunctor_representedAffineSections
@@ -64,13 +65,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 -- global `HasDerivedCategory` instances in scope here (`Homology/DerivedCategory/LocallySmall` and
 -- others) compete with the standard model in which the derived functors used here are stated
@@ -79,8 +81,8 @@ attribute [-instance] AlgebraicGeometry.RingedSpace.hasDerivedCategoryOXMod
   Stacks.DerivedQCoh.hasDerivedCategoryQuasicoherent
 attribute [local instance] HasDerivedCategory.standard
 
-variable {U' U : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U)
+variable {U' U : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U)
   {X X' : AlgebraicSpaces B S hS} (f : X ⟶ ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
   (f' : X' ⟶ ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩) (i : X' ⟶ X)
 
@@ -104,7 +106,7 @@ theorem homEquiv_symm_derivedModulePushforwardStructureUnit {X Y : AlgebraicSpac
 
 /-- Transport of the transpose `A ⟶ Γ E` of `Φ A ⟶ M ⟶ E` along a base change `D` with
 `Φ ⋙ Lg ≅ D ⋙ Φ'`: after the unit of `Φ' ⊣ Γ'`, it is `Γ'` of `Lg` of the original map. -/
-theorem _root_.CategoryTheory.Adjunction.map_homEquiv_comp_unit_comp_map_eq
+theorem _root_.Stacks.CategoryTheory.Adjunction.map_homEquiv_comp_unit_comp_map_eq
     {DA DU DL DU' : Type*} [Category DA] [Category DU] [Category DL] [Category DU']
     {Φ : DA ⥤ DU} {Γ : DU ⥤ DA} (adjU : Φ ⊣ Γ) {Φ' : DL ⥤ DU'} {Γ' : DU' ⥤ DL}
     (adjU' : Φ' ⊣ Γ') {D : DA ⥤ DL} {Lg : DU ⥤ DU'} (β : Φ ⋙ Lg ≅ D ⋙ Φ') {A₀ : DA}
@@ -121,7 +123,7 @@ theorem _root_.CategoryTheory.Adjunction.map_homEquiv_comp_unit_comp_map_eq
     Category.assoc]
 
 /-- A morphism `w : F X ⟶ Y` whose transpose `X ⟶ G Y` vanishes is zero. -/
-theorem _root_.CategoryTheory.Adjunction.eq_zero_of_unit_comp_map_eq_zero
+theorem _root_.Stacks.CategoryTheory.Adjunction.eq_zero_of_unit_comp_map_eq_zero
     {C D : Type*} [Category C] [Category D] [HasZeroMorphisms C] [HasZeroMorphisms D]
     {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) [F.PreservesZeroMorphisms] {X : C} {Y : D}
     (w : F.obj X ⟶ Y) (h : adj.unit.app X ≫ G.map w = 0) : w = 0 := by
@@ -129,7 +131,7 @@ theorem _root_.CategoryTheory.Adjunction.eq_zero_of_unit_comp_map_eq_zero
     Functor.map_zero, zero_comp]
 
 /-- If `v : P ⟶ G T` is zero and its transpose `F P ⟶ T` is invertible, then `T` is zero. -/
-theorem _root_.CategoryTheory.Adjunction.isZero_of_eq_zero_of_isIso_homEquiv_symm
+theorem _root_.Stacks.CategoryTheory.Adjunction.isZero_of_eq_zero_of_isIso_homEquiv_symm
     {C D : Type*} [Category C] [Category D] [HasZeroMorphisms C] [HasZeroMorphisms D]
     {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) [F.PreservesZeroMorphisms] {P : C} {T : D}
     (v : P ⟶ G.obj T) [IsIso ((adj.homEquiv _ _).symm v)] (hv : v = 0) : IsZero T := by
@@ -139,7 +141,7 @@ theorem _root_.CategoryTheory.Adjunction.isZero_of_eq_zero_of_isIso_homEquiv_sym
   exact (congrArg (inv ((adj.homEquiv _ _).symm v) ≫ ·) hT).trans comp_zero
 
 /-- An object `N` of `D(R)` with `H⁰(N) ≅ R` is nonzero when `R` is a field. -/
-private theorem _root_.DerivedCategory.not_isZero_of_homologyFunctor_zero_iso_of_isField
+private theorem _root_.Stacks.DerivedCategory.not_isZero_of_homologyFunctor_zero_iso_of_isField
     {R : Type u} [CommRing R] [HasDerivedCategory (ModuleCat.{u} R)] (hR : IsField R)
     {N : DerivedCategory (ModuleCat.{u} R)}
     (eN : (DerivedCategory.homologyFunctor (ModuleCat.{u} R) 0).obj N ≅ ModuleCat.of R R) :
@@ -218,11 +220,11 @@ theorem cohomologyBaseChangeSurjective_of_isIso_smallEtaleDerivedBaseChangeMap
     have : Rf'.IsRightAdjoint := adjf'.isRightAdjoint
     have : (representedAffineDerivedAssociated B S hS U').IsLeftAdjoint := adjU'.isLeftAdjoint
     have : (smallEtaleDerivedModulePullback B S hS f').IsLeftAdjoint := adjf'.isLeftAdjoint
-    have hw := Adjunction.eq_zero_of_unit_comp_map_eq_zero adjU' _
-      ((Adjunction.map_homEquiv_comp_unit_comp_map_eq adjU adjU' β eU.hom ε bc).symm.trans
+    have hw := CategoryTheory.Adjunction.eq_zero_of_unit_comp_map_eq_zero adjU' _
+      ((CategoryTheory.Adjunction.map_homEquiv_comp_unit_comp_map_eq adjU adjU' β eU.hom ε bc).symm.trans
         ((congrArg (· ≫ chain1.hom) ((cancel_epi ι.inv).1 (h0.trans comp_zero.symm))).trans
           zero_comp))
-    have hZ := Adjunction.isZero_of_eq_zero_of_isIso_homEquiv_symm adjf' (Lg.map ε ≫ bc) (by
+    have hZ := CategoryTheory.Adjunction.isZero_of_eq_zero_of_isIso_homEquiv_symm adjf' (Lg.map ε ≫ bc) (by
       rw [← cancel_epi ((β.app _).symm ≪≫ Lg.mapIso eU).hom, comp_zero]
       exact (Category.assoc _ _ _).trans hw)
     exact DerivedCategory.not_isZero_of_homologyFunctor_zero_iso_of_isField hfield eN
@@ -233,7 +235,7 @@ theorem cohomologyBaseChangeSurjective_of_isIso_smallEtaleDerivedBaseChangeMap
 
 section ResidueField
 
-variable (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
   (p : Ideal Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) [p.IsPrime]
 
 /-- `U ⟶ S` read through `U ≅ Spec Γ(U)`, as a scheme over `S`. -/
@@ -245,17 +247,17 @@ abbrev specGlobalSectionsPoint : (specGlobalSectionsOver B S hS U).left := ⟨p,
 
 /-- The spectrum of the residue field `κ(𝔭)` is an object of the big fppf site `B`. -/
 theorem contains_spec_residueField_specGlobalSectionsPoint :
-    B.Contains (Spec ((specGlobalSectionsOver B S hS U).left.residueField
+    B.Contains (AlgebraicGeometry.Spec ((specGlobalSectionsOver B S hS U).left.residueField
       (specGlobalSectionsPoint B S hS U p))) := by
-  have hT : ((BigFppfOver.toScheme B S hS).obj U).size < B.cutoff := U.left.property
+  have hT : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) < B.cutoff := U.left.property
   rw [Scheme.size_congr ((BigFppfOver.toScheme B S hS).obj U).isoSpec] at hT
   exact B.residueField_spec_contains hT _
 
 /-- The site object `Spec κ(𝔭)` is affine. -/
-instance : IsAffine ((BigFppfOver.toScheme B S hS).obj (residueFieldSiteObject B hS
+instance : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (residueFieldSiteObject B hS
     (specGlobalSectionsPoint B S hS U p)
     (contains_spec_residueField_specGlobalSectionsPoint B S hS U p))) :=
-  inferInstanceAs (IsAffine (Spec _))
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
 
 /-- The map `Spec κ(𝔭) ⟶ U` in the big fppf site, for a prime `𝔭` of `Γ(U)`. -/
 def residueFieldSiteMapOfIsAffine :
@@ -270,7 +272,7 @@ def residueFieldSiteObjectRingEquivOfIsAffine :
     Γ((BigFppfOver.toScheme B S hS).obj (residueFieldSiteObject B hS
       (specGlobalSectionsPoint B S hS U p)
       (contains_spec_residueField_specGlobalSectionsPoint B S hS U p)), ⊤) ≃+* p.ResidueField :=
-  (Scheme.ΓSpecIso _ ≪≫ Scheme.Spec.residueFieldIso _ _).commRingCatIsoToRingEquiv
+  (AlgebraicGeometry.Scheme.ΓSpecIso _ ≪≫ AlgebraicGeometry.Scheme.Spec.residueFieldIso _ _).commRingCatIsoToRingEquiv
 
 /-- Under `Γ(Spec κ(𝔭)) ≃ κ(𝔭)`, the ring map `Γ(U) ⟶ Γ(Spec κ(𝔭))` induced by
 `residueFieldSiteMapOfIsAffine` is the canonical map `Γ(U) ⟶ κ(𝔭)`. -/
@@ -280,19 +282,19 @@ theorem residueFieldSiteObjectRingEquivOfIsAffine_comp :
         (representedAffineCommRingCatHom B S hS (residueFieldSiteMapOfIsAffine B S hS U p)).hom =
       algebraMap _ p.ResidueField := by
   have h : representedAffineCommRingCatHom B S hS (residueFieldSiteMapOfIsAffine B S hS U p) ≫
-      (Scheme.ΓSpecIso _ ≪≫ Scheme.Spec.residueFieldIso _ _).hom =
+      (AlgebraicGeometry.Scheme.ΓSpecIso _ ≪≫ AlgebraicGeometry.Scheme.Spec.residueFieldIso _ _).hom =
         CommRingCat.ofHom (algebraMap _ p.ResidueField) := by
-    have hrw := Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField
+    have hrw := AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField
       Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) (specGlobalSectionsPoint B S hS U p)
-    change ((Spec Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)).fromSpecResidueField
+    change ((AlgebraicGeometry.Spec Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)).fromSpecResidueField
       (specGlobalSectionsPoint B S hS U p) ≫
       ((BigFppfOver.toScheme B S hS).obj U).isoSpec.inv).appTop ≫
-      (Scheme.ΓSpecIso _ ≪≫
-        Scheme.Spec.residueFieldIso _ (specGlobalSectionsPoint B S hS U p)).hom = _
-    rw [← hrw, ← Spec.map_comp,
-      Scheme.Hom.comp_appTop, Stacks.Modules.isoSpec_inv_appTop, Category.assoc, Iso.trans_hom,
-      Scheme.ΓSpecIso_naturality_assoc, Category.assoc, Iso.inv_hom_id, Category.comp_id]
-    exact Iso.inv_hom_id_assoc (Scheme.ΓSpecIso _) _
+      (AlgebraicGeometry.Scheme.ΓSpecIso _ ≪≫
+        AlgebraicGeometry.Scheme.Spec.residueFieldIso _ (specGlobalSectionsPoint B S hS U p)).hom = _
+    rw [← hrw, ← AlgebraicGeometry.Spec.map_comp,
+      AlgebraicGeometry.Scheme.Hom.comp_appTop, Stacks.Modules.isoSpec_inv_appTop, Category.assoc, Iso.trans_hom,
+      AlgebraicGeometry.Scheme.ΓSpecIso_naturality_assoc, Category.assoc, Iso.inv_hom_id, Category.comp_id]
+    exact Iso.inv_hom_id_assoc (AlgebraicGeometry.Scheme.ΓSpecIso _) _
   exact congrArg CommRingCat.Hom.hom h
 
 end ResidueField
@@ -314,24 +316,24 @@ theorem exists_presieve_isStrictlyPerfect_iso_derivedModulePushforward_of_baseCh
     (hf : IsProper B S hS f.hom) (hfl : IsFlat B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom)
     (h : ∀ p : FieldValuedPoint B S hS Y.obj, Function.Bijective (algebraMap p.carrier
-      (globalFunctions B (Spec (.of p.carrier)) p.contained
+      (globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
         (fibreOverFieldValuedPoint B S hS f.hom p))))
     (hperf : ∀ (V : SmallEtale B S hS Y.obj),
       (smallEtaleRingedSite B S hS (chartSpace B S hS Y V).obj
           (chartSpace B S hS Y V).property).IsPerfect
         ((derivedModulePushforward B S hS (pullback.snd f (chartToSpace B S hS Y V))).obj
           ((DerivedCategory.singleFunctor _ 0).obj
-            (structureModule (pullback f (chartToSpace B S hS Y V))))))
+            (structureModule (Limits.pullback f (chartToSpace B S hS Y V))))))
     (hbc : ∀ (V : SmallEtale B S hS Y.obj) {U' : BigFppfOver B S hS}
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
       (g : U' ⟶ (SmallEtale.toOver B S hS Y.obj).obj V) {X' : AlgebraicSpaces B S hS}
-      (f' : X' ⟶ ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩) (i : X' ⟶ pullback f
+      (f' : X' ⟶ ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩) (i : X' ⟶ Limits.pullback f
         (chartToSpace B S hS Y V))
       (sq : IsPullback i f' (pullback.snd f (chartToSpace B S hS Y V))
         (representedSpaceMap B S hS g)),
       IsIso (smallEtaleDerivedModuleBaseChangeMap B S hS (pullback.snd f (chartToSpace B S hS Y V))
         (representedSpaceMap B S hS g) f' i sq.w
-        ((DerivedCategory.singleFunctor _ 0).obj (structureModule (pullback f
+        ((DerivedCategory.singleFunctor _ 0).obj (structureModule (Limits.pullback f
           (chartToSpace B S hS Y V))))))
     (U : SmallEtale B S hS Y.obj) :
     ∃ R : Presieve U, Sieve.generate R ∈ SmallEtale.topology B S hS Y.obj U ∧
@@ -345,7 +347,7 @@ theorem exists_presieve_isStrictlyPerfect_iso_derivedModulePushforward_of_baseCh
           Nonempty ((derivedModulePushforward B S hS
               (pullback.snd f (chartToSpace B S hS Y V))).obj
                 ((DerivedCategory.singleFunctor _ 0).obj
-                  (structureModule (pullback f (chartToSpace B S hS Y V)))) ≅
+                  (structureModule (Limits.pullback f (chartToSpace B S hS Y V)))) ≅
             (DerivedCategory.singleFunctor _ 0).obj (structureModule (chartSpace B S hS Y V)) ⊞
               DerivedCategory.Q.obj P) := by
   have H := fun {Y' : AlgebraicSpaces B S hS} (g : Y' ⟶ Y) =>
@@ -357,7 +359,7 @@ theorem exists_presieve_isStrictlyPerfect_iso_derivedModulePushforward_of_baseCh
   let U₀ := (SmallEtale.toOver B S hS Y.obj).obj V
   let g := residueFieldSiteMapOfIsAffine B S hS U₀ p
   let g'' := representedSpaceMap B S hS g ≫ chartToSpace B S hS Y V
-  let i : pullback f g'' ⟶ pullback f (chartToSpace B S hS Y V) :=
+  let i : Limits.pullback f g'' ⟶ Limits.pullback f (chartToSpace B S hS Y V) :=
     pullback.lift (pullback.fst f g'') (pullback.snd f g'' ≫ representedSpaceMap B S hS g)
       ((pullback.condition).trans (Category.assoc _ _ _).symm)
   have sq : IsPullback i (pullback.snd f g'') (pullback.snd f (chartToSpace B S hS Y V))
@@ -392,7 +394,7 @@ def etaleRestrictDerivedModulePushforwardStructureModuleIso (f : X ⟶ Y)
           ((DerivedCategory.singleFunctor _ 0).obj (structureModule X))) ≅
       (derivedModulePushforward B S hS (pullback.snd f (chartToSpace B S hS Y V))).obj
         ((DerivedCategory.singleFunctor _ 0).obj
-          (structureModule (pullback f (chartToSpace B S hS Y V)))) :=
+          (structureModule (Limits.pullback f (chartToSpace B S hS Y V)))) :=
   let sq := IsPullback.of_hasPullback f (chartToSpace B S hS Y V)
   let hi := isEtale_of_isPullback B S hS (pullback.snd f (chartToSpace B S hS Y V))
     (pullback.fst f (chartToSpace B S hS Y V)) (chartToSpace B S hS Y V) f sq.flip
@@ -422,24 +424,24 @@ theorem exists_presieve_isStrictlyPerfect_iso_etaleRestrict_of_baseChange (f : X
     (hf : IsProper B S hS f.hom) (hfl : IsFlat B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom)
     (h : ∀ p : FieldValuedPoint B S hS Y.obj, Function.Bijective (algebraMap p.carrier
-      (globalFunctions B (Spec (.of p.carrier)) p.contained
+      (globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
         (fibreOverFieldValuedPoint B S hS f.hom p))))
     (hperf : ∀ (V : SmallEtale B S hS Y.obj),
       (smallEtaleRingedSite B S hS (chartSpace B S hS Y V).obj
           (chartSpace B S hS Y V).property).IsPerfect
         ((derivedModulePushforward B S hS (pullback.snd f (chartToSpace B S hS Y V))).obj
           ((DerivedCategory.singleFunctor _ 0).obj
-            (structureModule (pullback f (chartToSpace B S hS Y V))))))
+            (structureModule (Limits.pullback f (chartToSpace B S hS Y V))))))
     (hbc : ∀ (V : SmallEtale B S hS Y.obj) {U' : BigFppfOver B S hS}
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
       (g : U' ⟶ (SmallEtale.toOver B S hS Y.obj).obj V) {X' : AlgebraicSpaces B S hS}
-      (f' : X' ⟶ ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩) (i : X' ⟶ pullback f
+      (f' : X' ⟶ ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩) (i : X' ⟶ Limits.pullback f
         (chartToSpace B S hS Y V))
       (sq : IsPullback i f' (pullback.snd f (chartToSpace B S hS Y V))
         (representedSpaceMap B S hS g)),
       IsIso (smallEtaleDerivedModuleBaseChangeMap B S hS (pullback.snd f (chartToSpace B S hS Y V))
         (representedSpaceMap B S hS g) f' i sq.w
-        ((DerivedCategory.singleFunctor _ 0).obj (structureModule (pullback f
+        ((DerivedCategory.singleFunctor _ 0).obj (structureModule (Limits.pullback f
           (chartToSpace B S hS Y V))))))
     (U : SmallEtale B S hS Y.obj) :
     ∃ R : Presieve U, Sieve.generate R ∈ SmallEtale.topology B S hS Y.obj U ∧
@@ -475,7 +477,7 @@ theorem exists_presieve_isPerfect_hasTorAmplitudeGE_iso_etaleRestrict (f : X ⟶
     (hf : IsProper B S hS f.hom) (hfl : IsFlat B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom)
     (h : ∀ p : FieldValuedPoint B S hS Y.obj, Function.Bijective (algebraMap p.carrier
-      (globalFunctions B (Spec (.of p.carrier)) p.contained
+      (globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
         (fibreOverFieldValuedPoint B S hS f.hom p))))
     (U : SmallEtale B S hS Y.obj) :
     ∃ R : Presieve U, Sieve.generate R ∈ SmallEtale.topology B S hS Y.obj U ∧
@@ -502,7 +504,7 @@ theorem exists_presieve_isPerfect_hasTorAmplitudeGE_iso_etaleRestrict (f : X ⟶
       ((isFlat_isStableUnderBaseChange B S hS).of_isPullback (sq V) hfl)
       ((isFinitePresentation_isStableUnderBaseChange (B := B) (S := S) (hS := hS)).of_isPullback
         (sq V) hfp)
-      _ (isPerfect_unit (pullback f (chartToSpace B S hS Y V)))
+      _ (isPerfect_unit (Limits.pullback f (chartToSpace B S hS Y V)))
   obtain ⟨R, hR, hP⟩ := exists_presieve_isStrictlyPerfect_iso_etaleRestrict_of_baseChange B S hS f
     hf hfl hfp h (fun V => (H V).1) (fun V _ _ g _ f' i sq => (H V).2 _ f' i sq) U
   refine ⟨R, hR, fun V g hg => ?_⟩
@@ -524,3 +526,5 @@ theorem exists_presieve_isPerfect_hasTorAmplitudeGE_iso_etaleRestrict (f : X ⟶
 end Restriction
 
 end AlgebraicGeometry.Space
+end
+end Stacks

@@ -101,13 +101,15 @@ problems small.
 * [Stacks Project, Tag 0F9R](https://stacks.math.columbia.edu/tag/0F9R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The comparison of the two base changes, as an isomorphism of arrows.** This is the one
 piece of the transport that is shared by every mechanism defining a property of morphisms of
@@ -121,28 +123,28 @@ morphism `ψ` of the site under the given representations of its source and targ
 restriction of `p` along `j` and the Yoneda image of the base change of `ψ` along `j` are the
 same arrow up to isomorphism. -/
 noncomputable def relocalizeRestrictArrowIso (B : BigFppfSite.{u})
-    (X T : Scheme.{u}) (hX : B.Contains X) (hT : B.Contains T) (j : B.obj hT ⟶ B.obj hX)
+    (X T : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (hT : B.Contains T) (j : B.obj hT ⟶ B.obj hX)
     {TL TV : BigFppfOver B X hX} (ψ : TL ⟶ TV)
     {L V : (BigFppfOver B X hX)ᵒᵖ ⥤ Type u} (p : L ⟶ V)
     (eL : L ≅ yoneda.obj TL) (eV : V ≅ yoneda.obj TV)
     (hψ : yoneda.map ψ = eL.inv ≫ p ≫ eV.hom) :
-    Arrow.mk ((OverShriek.relocalizeRestrict j).map p) ≅
+    Arrow.mk ((CategoryTheory.OverShriek.relocalizeRestrict j).map p) ≅
       Arrow.mk (yoneda.map ((Over.pullback j).map ψ)) := by
-  have key : (OverShriek.restrictYonedaIso j TL).inv ≫
+  have key : (CategoryTheory.OverShriek.restrictYonedaIso j TL).inv ≫
         yoneda.map ((Over.pullback j).map ψ) =
-      (OverShriek.relocalizeRestrict j).map (yoneda.map ψ) ≫
-        (OverShriek.restrictYonedaIso j TV).inv := by
-    rw [Iso.eq_comp_inv, Category.assoc, OverShriek.restrictYonedaIso_naturality,
+      (CategoryTheory.OverShriek.relocalizeRestrict j).map (yoneda.map ψ) ≫
+        (CategoryTheory.OverShriek.restrictYonedaIso j TV).inv := by
+    rw [Iso.eq_comp_inv, Category.assoc, CategoryTheory.OverShriek.restrictYonedaIso_naturality,
       Iso.inv_hom_id_assoc]
   refine Arrow.isoMk
-    ((OverShriek.relocalizeRestrict j).mapIso eL ≪≫ (OverShriek.restrictYonedaIso j TL).symm)
-    ((OverShriek.relocalizeRestrict j).mapIso eV ≪≫ (OverShriek.restrictYonedaIso j TV).symm)
+    ((CategoryTheory.OverShriek.relocalizeRestrict j).mapIso eL ≪≫ (CategoryTheory.OverShriek.restrictYonedaIso j TL).symm)
+    ((CategoryTheory.OverShriek.relocalizeRestrict j).mapIso eV ≪≫ (CategoryTheory.OverShriek.restrictYonedaIso j TV).symm)
     ?_
-  change ((OverShriek.relocalizeRestrict j).map eL.hom ≫
-      (OverShriek.restrictYonedaIso j TL).inv) ≫ yoneda.map ((Over.pullback j).map ψ) =
-    (OverShriek.relocalizeRestrict j).map p ≫
-      (OverShriek.relocalizeRestrict j).map eV.hom ≫
-        (OverShriek.restrictYonedaIso j TV).inv
+  change ((CategoryTheory.OverShriek.relocalizeRestrict j).map eL.hom ≫
+      (CategoryTheory.OverShriek.restrictYonedaIso j TL).inv) ≫ yoneda.map ((Over.pullback j).map ψ) =
+    (CategoryTheory.OverShriek.relocalizeRestrict j).map p ≫
+      (CategoryTheory.OverShriek.relocalizeRestrict j).map eV.hom ≫
+        (CategoryTheory.OverShriek.restrictYonedaIso j TV).inv
   rw [Category.assoc, key, hψ, ← Category.assoc, ← Functor.map_comp]
   simp
 
@@ -160,22 +162,22 @@ schemes underneath. It is the reading the relatively representable properties of
 being a closed immersion, an open immersion, an immersion — are defined by, so for those the
 hypothesis is the definition unfolded. -/
 theorem prop_toScheme_pullback_map_of_presheaf_relocalizeRestrict
-    (P : MorphismProperty Scheme.{u}) (hP : P.IsStableUnderBaseChange) (B : BigFppfSite.{u})
-    (X T : Scheme.{u}) (hX : B.Contains X) (hT : B.Contains T) (j : B.obj hT ⟶ B.obj hX)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hP : P.IsStableUnderBaseChange) (B : BigFppfSite.{u})
+    (X T : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (hT : B.Contains T) (j : B.obj hT ⟶ B.obj hX)
     {TL TV : BigFppfOver B X hX} (ψ : TL ⟶ TV)
     {L V : (BigFppfOver B X hX)ᵒᵖ ⥤ Type u} (p : L ⟶ V)
     (eL : L ≅ yoneda.obj TL) (eV : V ≅ yoneda.obj TV)
     (hψ : yoneda.map ψ = eL.inv ≫ p ≫ eV.hom)
     (hp : (P.inverseImage (BigFppfOver.toScheme B T hT)).presheaf
-      ((OverShriek.relocalizeRestrict j).map p)) :
+      ((CategoryTheory.OverShriek.relocalizeRestrict j).map p)) :
     P ((BigFppfOver.toScheme B T hT).map ((Over.pullback j).map ψ)) :=
   (Space.presheaf_yoneda_map_iff B T hT hP _).1
     ((MorphismProperty.arrow_mk_iso_iff _
       (relocalizeRestrictArrowIso B X T hX hT j ψ p eL eV hψ)).1 hp)
 
 /-- The chart condition for `P` transfers along an isomorphism of arrows of presheaves. -/
-private theorem holdsOnEveryEtaleChart_of_arrow_iso (P : MorphismProperty Scheme.{u})
-    (B : BigFppfSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+private theorem holdsOnEveryEtaleChart_of_arrow_iso (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (B : BigFppfSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
     {L V L' V' : (BigFppfOver B X hX)ᵒᵖ ⥤ Type u} {p : L ⟶ V} {p' : L' ⟶ V'}
     (e : Arrow.mk p ≅ Arrow.mk p') (hp : Space.HoldsOnEveryEtaleChart B X hX P p) :
     Space.HoldsOnEveryEtaleChart B X hX P p' := by
@@ -194,13 +196,13 @@ respects isomorphisms for every `P`
 (`AlgebraicGeometry.Space.holdsOnEveryEtaleChart_respectsIso_presheaf`), so the transport goes
 through unchanged; the chart condition is then read at the identity chart of a representable. -/
 theorem prop_toScheme_pullback_map_of_holdsOnEveryEtaleChart
-    (P : MorphismProperty Scheme.{u}) (B : BigFppfSite.{u})
-    (X T : Scheme.{u}) (hX : B.Contains X) (hT : B.Contains T) (j : B.obj hT ⟶ B.obj hX)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (B : BigFppfSite.{u})
+    (X T : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (hT : B.Contains T) (j : B.obj hT ⟶ B.obj hX)
     {TL TV : BigFppfOver B X hX} (ψ : TL ⟶ TV)
     {L V : (BigFppfOver B X hX)ᵒᵖ ⥤ Type u} (p : L ⟶ V)
     (eL : L ≅ yoneda.obj TL) (eV : V ≅ yoneda.obj TV)
     (hψ : yoneda.map ψ = eL.inv ≫ p ≫ eV.hom)
-    (hp : Space.HoldsOnEveryEtaleChart B T hT P ((OverShriek.relocalizeRestrict j).map p)) :
+    (hp : Space.HoldsOnEveryEtaleChart B T hT P ((CategoryTheory.OverShriek.relocalizeRestrict j).map p)) :
     P ((BigFppfOver.toScheme B T hT).map ((Over.pullback j).map ψ)) := by
   exact Space.prop_toScheme_map_of_holdsOnEveryEtaleChart B T hT
     (holdsOnEveryEtaleChart_of_arrow_iso P B T hT
@@ -217,8 +219,8 @@ Both are base changes of the same morphism of schemes
 subcategory, which the inclusion into schemes preserves, and the second in schemes; the
 comparison of the two fibre products of the target identifies the two cospans. -/
 theorem prop_overPullback_map_of_prop_toScheme_pullback_map
-    (P : MorphismProperty Scheme.{u}) [P.RespectsIso] (B : BigFppfSite.{u})
-    (X T : Scheme.{u}) (hX : B.Contains X) (hT : B.Contains T) (j : B.obj hT ⟶ B.obj hX)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso] (B : BigFppfSite.{u})
+    (X T : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (hT : B.Contains T) (j : B.obj hT ⟶ B.obj hX)
     (ρ : T ⟶ X) (hρ : B.inclusion.map j = ρ)
     {TL TV : BigFppfOver B X hX} (ψ : TL ⟶ TV)
     (h : Over.mk (B.inclusion.map TL.hom) ⟶ Over.mk (B.inclusion.map TV.hom))
@@ -238,18 +240,18 @@ theorem prop_overPullback_map_of_prop_toScheme_pullback_map
   have sqA : IsPullback ((BigFppfOver.toScheme B T hT).map ((Over.pullback j).map ψ))
       (B.inclusion.map (pullback.fst TL.hom j)) (B.inclusion.map (pullback.fst TV.hom j))
       ((BigFppfOver.toScheme B X hX).map ψ) :=
-    (OverShriek.isPullback_pullback_map j ψ).map B.inclusion
+    (CategoryTheory.OverShriek.isPullback_pullback_map j ψ).map B.inclusion
   have sqB : IsPullback ((Over.pullback ρ).map h).left
       (pullback.fst (B.inclusion.map TL.hom) ρ)
       (pullback.fst (B.inclusion.map TV.hom) ρ) h.left :=
-    OverShriek.isPullback_pullback_map ρ h
+    CategoryTheory.OverShriek.isPullback_pullback_map ρ h
   have sqA' : IsPullback
       ((BigFppfOver.toScheme B T hT).map ((Over.pullback j).map ψ) ≫ i₂.hom)
       (B.inclusion.map (pullback.fst TL.hom j))
       (pullback.fst (B.inclusion.map TV.hom) ρ) h.left :=
     sqA.of_iso (Iso.refl _) i₂ (Iso.refl _) (Iso.refl _) (by simp) (by simp)
       (by simpa using hi₂.symm) (by simp [hh])
-  rw [← prop_snd_iff_of_isPullback P sqA'.flip sqB.flip, P.cancel_right_of_respectsIso]
+  rw [← CategoryTheory.prop_snd_iff_of_isPullback P sqA'.flip sqB.flip, P.cancel_right_of_respectsIso]
   exact he
 
 /-- **The three components of a glueing triple, from the first reading to the third.** Let
@@ -268,8 +270,8 @@ single morphism `Spec R → Spec R'_{gf}` on schemes, and identifying the two is
 `CommRingCat` that has no business inside this transport. Keeping them as local constants
 carrying their equations is also what keeps the unifier's problems here small. -/
 theorem prop_of_presheaf_baseChange_triple
-    (P : MorphismProperty Scheme.{u}) (hP : P.IsStableUnderBaseChange) (B : BigFppfSite.{u})
-    (X T₁ T₂ T₃ : Scheme.{u}) (hX : B.Contains X)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hP : P.IsStableUnderBaseChange) (B : BigFppfSite.{u})
+    (X T₁ T₂ T₃ : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
     (hT₁ : B.Contains T₁) (hT₂ : B.Contains T₂) (hT₃ : B.Contains T₃)
     (j₁ : B.obj hT₁ ⟶ B.obj hX) (j₂ : B.obj hT₂ ⟶ B.obj hX) (j₃ : B.obj hT₃ ⟶ B.obj hX)
     (ρ₁ : T₁ ⟶ X) (ρ₂ : T₂ ⟶ X) (ρ₃ : T₃ ⟶ X)
@@ -282,11 +284,11 @@ theorem prop_of_presheaf_baseChange_triple
     (eL : L ≅ yoneda.obj TL) (eV : V ≅ yoneda.obj TV)
     (hψ : yoneda.map ψ = eL.inv ≫ p ≫ eV.hom)
     (hp₁ : (P.inverseImage (BigFppfOver.toScheme B T₁ hT₁)).presheaf
-      ((OverShriek.relocalizeRestrict j₁).map p))
+      ((CategoryTheory.OverShriek.relocalizeRestrict j₁).map p))
     (hp₂ : (P.inverseImage (BigFppfOver.toScheme B T₂ hT₂)).presheaf
-      ((OverShriek.relocalizeRestrict j₂).map p))
+      ((CategoryTheory.OverShriek.relocalizeRestrict j₂).map p))
     (hp₃ : (P.inverseImage (BigFppfOver.toScheme B T₃ hT₃)).presheaf
-      ((OverShriek.relocalizeRestrict j₃).map p))
+      ((CategoryTheory.OverShriek.relocalizeRestrict j₃).map p))
     (hcomponents : P ((Over.pullback ρ₁).map h).left → P ((Over.pullback ρ₂).map h).left →
       P ((Over.pullback ρ₃).map h).left → P h.left) :
     P h.left :=
@@ -305,7 +307,7 @@ theorem prop_of_presheaf_baseChange_triple
 /-- **The representation of `p` by `ψ`, as an isomorphism of arrows.** The shared content of the
 two statements carrying the conclusion of Stacks 0F9R back to the morphism of presheaves the
 argument started from. -/
-noncomputable def yonedaMapArrowIso (B : BigFppfSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+noncomputable def yonedaMapArrowIso (B : BigFppfSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
     {TL TV : BigFppfOver B X hX} (ψ : TL ⟶ TV)
     {L V : (BigFppfOver B X hX)ᵒᵖ ⥤ Type u} (p : L ⟶ V)
     (eL : L ≅ yoneda.obj TL) (eV : V ≅ yoneda.obj TV)
@@ -323,8 +325,8 @@ schemes underlying `ψ` has a base-change stable `P`, then the morphism of presh
 This is the converse direction of the dictionary, and it is what turns the conclusion of
 Stacks 0F9R back into a statement about the algebraic spaces the argument started from. -/
 theorem presheaf_of_prop_toScheme_map
-    (P : MorphismProperty Scheme.{u}) (hP : P.IsStableUnderBaseChange) (B : BigFppfSite.{u})
-    (X : Scheme.{u}) (hX : B.Contains X)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hP : P.IsStableUnderBaseChange) (B : BigFppfSite.{u})
+    (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
     {TL TV : BigFppfOver B X hX} (ψ : TL ⟶ TV)
     {L V : (BigFppfOver B X hX)ᵒᵖ ⥤ Type u} (p : L ⟶ V)
     (eL : L ≅ yoneda.obj TL) (eV : V ≅ yoneda.obj TV)
@@ -343,8 +345,8 @@ The morphism of the site satisfies the chart condition by
 isomorphisms, so it transfers to `p` along
 `AlgebraicGeometry.yonedaMapArrowIso`. -/
 theorem holdsOnEveryEtaleChart_of_prop_toScheme_map
-    (P : MorphismProperty Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
-    (B : BigFppfSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
+    (B : BigFppfSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
     {TL TV : BigFppfOver B X hX} (ψ : TL ⟶ TV)
     {L V : (BigFppfOver B X hX)ᵒᵖ ⥤ Type u} (p : L ⟶ V)
     (eL : L ≅ yoneda.obj TL) (eV : V ≅ yoneda.obj TV)
@@ -365,8 +367,8 @@ flatness together with local finite presentation states each of its three compon
 *conjunction* of two properties, so the consumer needs the legs one property at a time and
 assembles them itself. -/
 theorem prop_overPullback_map_of_holdsOnEveryEtaleChart
-    (P : MorphismProperty Scheme.{u}) [P.RespectsIso] (B : BigFppfSite.{u})
-    (X T : Scheme.{u}) (hX : B.Contains X) (hT : B.Contains T) (j : B.obj hT ⟶ B.obj hX)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso] (B : BigFppfSite.{u})
+    (X T : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (hT : B.Contains T) (j : B.obj hT ⟶ B.obj hX)
     (ρ : T ⟶ X) (hρ : B.inclusion.map j = ρ)
     {TL TV : BigFppfOver B X hX} (ψ : TL ⟶ TV)
     (h : Over.mk (B.inclusion.map TL.hom) ⟶ Over.mk (B.inclusion.map TV.hom))
@@ -374,7 +376,7 @@ theorem prop_overPullback_map_of_holdsOnEveryEtaleChart
     {L V : (BigFppfOver B X hX)ᵒᵖ ⥤ Type u} (p : L ⟶ V)
     (eL : L ≅ yoneda.obj TL) (eV : V ≅ yoneda.obj TV)
     (hψ : yoneda.map ψ = eL.inv ≫ p ≫ eV.hom)
-    (hp : Space.HoldsOnEveryEtaleChart B T hT P ((OverShriek.relocalizeRestrict j).map p)) :
+    (hp : Space.HoldsOnEveryEtaleChart B T hT P ((CategoryTheory.OverShriek.relocalizeRestrict j).map p)) :
     P ((Over.pullback ρ).map h).left :=
   prop_overPullback_map_of_prop_toScheme_pullback_map P B X T hX hT j ρ hρ ψ h hh
     (prop_toScheme_pullback_map_of_holdsOnEveryEtaleChart P B X T hX hT j ψ p eL eV hψ hp)
@@ -382,3 +384,4 @@ theorem prop_overPullback_map_of_holdsOnEveryEtaleChart
 end AlgebraicGeometry
 
 end
+end Stacks

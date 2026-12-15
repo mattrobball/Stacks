@@ -59,6 +59,7 @@ asks for.
 * [Stacks Project, Tag 09PK](https://stacks.math.columbia.edu/tag/09PK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
@@ -250,3 +251,4 @@ public theorem gradeHomologyEquivTotalGrade_mk (n : ℕ) (y : cycles d) (hy : (y
 end DividedPowers.TateResolution
 
 end
+end Stacks

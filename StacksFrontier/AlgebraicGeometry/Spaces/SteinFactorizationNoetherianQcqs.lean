@@ -78,8 +78,8 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {X Y : AlgebraicSpaces B S hS}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 end AlgebraicGeometry.Space
 
@@ -87,17 +87,17 @@ add_to_stacks 0A1B "part (3): f'_*O_X = O_{Y'} for the factorization X -> Y' -> 
 normalization of Stacks 0822 -- the structure map O_{Y'} -> f'_*O_X is an isomorphism of sheaves \
 of rings; proved for every quasi-compact, quasi-separated, universally closed f, which a proper f \
 is"
-  AlgebraicGeometry.Space.isIso_fSharp_toNormalizationInQcqs
+  Stacks.AlgebraicGeometry.Space.isIso_fSharp_toNormalizationInQcqs
 
 add_to_stacks 0A1B "part (4): Y' = Spec_Y(f_*O_X) for the factorization through the \
 normalization of Stacks 0822 -- pi is affine and the map pi_*O_{Y'} -> f_*O_X induced by f' is \
 an isomorphism of O_Y-algebras; proved for every quasi-compact, quasi-separated, universally \
 closed f, which a proper f is"
-  AlgebraicGeometry.Space.isIso_pushforwardAlgebraMap_toNormalizationInQcqsOver_of_universallyClosed
+  Stacks.AlgebraicGeometry.Space.isIso_pushforwardAlgebraMap_toNormalizationInQcqsOver_of_universallyClosed
 
 add_to_stacks 0A1B "part (5): the intermediate space Y' of the factorization X -> Y' -> Y is \
 the normalization of Y in X, in the characterization of Stacks 0823; proved for every \
 quasi-compact quasi-separated f, which a proper f is"
-  AlgebraicGeometry.Space.isRelativeNormalization_normalizationInQcqs
+  Stacks.AlgebraicGeometry.Space.isRelativeNormalization_normalizationInQcqs
 
 end

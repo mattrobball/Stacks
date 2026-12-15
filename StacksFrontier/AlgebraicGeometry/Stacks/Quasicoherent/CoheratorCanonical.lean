@@ -61,9 +61,10 @@ the canonical one, together with the properties of `LQCoh^fbc(𝒪_𝒳)` they c
 * [Stacks Project, Tag 0778](https://stacks.math.columbia.edu/tag/0778)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 universe u w
 
@@ -81,9 +82,9 @@ in `Mod(𝒪_𝒳)`, with its map to `𝓕`, is the kernel of `φ` in `QCoh(𝒪
 @[stacks 0GQL "part (3), the second half: Q(Ker φ), with its map to 𝓕, is the kernel of φ in \
   QCoh(𝒪_𝒳), for the coherator Q of Stacks 0778"]
 def isLimitKernelForkCoherator {F G : quasicoherentModules B S hS 𝒳} (φ : F ⟶ G) :
-    IsLimit (KernelFork.ofι (Abelian.coreflectorKernelι (coheratorAdjunction B S hS 𝒳) φ)
-      (Abelian.coreflectorKernelι_comp (coheratorAdjunction B S hS 𝒳) φ)) :=
-  Abelian.isLimitCoreflectorKernelFork (coheratorAdjunction B S hS 𝒳) φ
+    IsLimit (KernelFork.ofι (CategoryTheory.Abelian.coreflectorKernelι (coheratorAdjunction B S hS 𝒳) φ)
+      (CategoryTheory.Abelian.coreflectorKernelι_comp (coheratorAdjunction B S hS 𝒳) φ)) :=
+  CategoryTheory.Abelian.isLimitCoreflectorKernelFork (coheratorAdjunction B S hS 𝒳) φ
 
 section Stacks0779
 
@@ -215,7 +216,7 @@ theorem isMonoidal_lqcohSheafFbc :
     have hinc : ∀ M, lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒳
         ((quasicoherentInclusion B S hS 𝒳).obj M) :=
       lqcohSheafFbcFppfModules_quasicoherentInclusion B E h S hS 𝒳
-    hinc ⟨_, SheafOfModules.isQuasicoherentOnSite_unit
+    hinc ⟨_, Root.SheafOfModules.isQuasicoherentOnSite_unit
       (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf)⟩
 
 /-- **Stacks 0GQM, (iii), the inclusion `LQCoh^fbc(𝒪_𝒳) → Mod(𝒪_𝒳)`**: a functor of symmetric
@@ -258,7 +259,7 @@ theorem isIso_coherator_map_tensorHom_counit
       ι_map_lqcohSheafFbcCoheratorAdjunction_counit_app]
     simp
   have hrqc : ∀ M, L M →
-      ((FlatFppf.modulePullback B S hS 𝒳).obj M).IsQuasicoherentOnSite := fun M hM =>
+      (SheafOfModules.IsQuasicoherentOnSite ((FlatFppf.modulePullback B S hS 𝒳).obj M)) := fun M hM =>
     FlatFppf.isQuasicoherentOnSite_modulePullback_of_isCartesianAlongFlatAffine B S hS 𝒳 M
       (isCartesianAlongFlatAffine_of_lqcohSheafFbcFppfModules B E h S hS M hM)
   have hF := isParasitic_kernel_and_cokernel_coheratorAdjunction_counit B S hS 𝒳 E h F.obj
@@ -293,8 +294,8 @@ def coheratorBraided :
     letI := isMonoidal_lqcohSheafFbc B S hS 𝒳 E h
     ((lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒳).ι ⋙ coherator B S hS 𝒳).Braided :=
   letI := isMonoidal_lqcohSheafFbc B S hS 𝒳 E h
-  (lqcohSheafFbcCoheratorAdjunction B S hS 𝒳 E h).rightAdjointBraided
-    (isIso_coherator_map_tensorHom_counit B S hS 𝒳 E h)
+  (CategoryTheory.Adjunction.rightAdjointBraided (lqcohSheafFbcCoheratorAdjunction B S hS 𝒳 E h)
+    (isIso_coherator_map_tensorHom_counit B S hS 𝒳 E h))
 
 /-- **Stacks 0GQM, (iv), the tensor comparison.** For `𝓕, 𝓖` in `LQCoh^fbc(𝒪_𝒳)` the canonical
 map `Q(𝓕) ⊗ Q(𝓖) → Q(𝓕 ⊗ 𝓖)`, the adjoint transpose of the tensor product of the two counits,
@@ -307,7 +308,7 @@ theorem isIso_coheratorTensorComparison
     IsIso (Functor.LaxMonoidal.μ
       ((lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒳).ι ⋙ coherator B S hS 𝒳) F G) :=
   let := isMonoidal_lqcohSheafFbc B S hS 𝒳 E h
-  (lqcohSheafFbcCoheratorAdjunction B S hS 𝒳 E h).isIso_rightAdjointLaxMonoidal_μ F G
+  (CategoryTheory.Adjunction.isIso_rightAdjointLaxMonoidal_μ (lqcohSheafFbcCoheratorAdjunction B S hS 𝒳 E h)) F G
     (isIso_coherator_map_tensorHom_counit B S hS 𝒳 E h F G)
 
 /-- **Stacks 0GQM, (iv), the isomorphism `Q(𝓕) ⊗ Q(𝓖) ≅ Q(𝓕 ⊗ 𝓖)`** of the symmetric monoidal
@@ -354,7 +355,7 @@ theorem lqcohSheafFbc_kernel_quasicoherentInclusion {F G : quasicoherentModules 
     (φ : F ⟶ G) :
     lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒳
       (kernel ((quasicoherentInclusion B S hS 𝒳).map φ)) :=
-  Abelian.prop_kernel_map _ (lqcohSheafFbcFppfModules_quasicoherentInclusion B E h S hS 𝒳) φ
+  CategoryTheory.Abelian.prop_kernel_map _ (lqcohSheafFbcFppfModules_quasicoherentInclusion B E h S hS 𝒳) φ
 
 /-- **Stacks 0GQL, part (2), corrected, the image in `Mod(𝒪_𝒳)`.** For a map `φ : 𝓕 ⟶ 𝓖` of
 quasi-coherent modules on an algebraic stack, the image of `φ` computed in `Mod(𝒪_𝒳)` lies in
@@ -367,7 +368,7 @@ theorem lqcohSheafFbc_image_quasicoherentInclusion {F G : quasicoherentModules B
     (φ : F ⟶ G) :
     lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒳
       (Abelian.image ((quasicoherentInclusion B S hS 𝒳).map φ)) :=
-  Abelian.prop_image_map _ (lqcohSheafFbcFppfModules_quasicoherentInclusion B E h S hS 𝒳) φ
+  CategoryTheory.Abelian.prop_image_map _ (lqcohSheafFbcFppfModules_quasicoherentInclusion B E h S hS 𝒳) φ
 
 /-- **Stacks 0GQL, part (2), corrected, the image in `QCoh(𝒪_𝒳)`.** For a map `φ : 𝓕 ⟶ 𝓖` of
 quasi-coherent modules on an algebraic stack, `Q(Im φ)`, the coherator of the image computed in
@@ -378,10 +379,10 @@ quasi-coherent modules on an algebraic stack, `Q(Im φ)`, the coherator of the i
 @[stacks 0GQL "part (2), corrected, the second half: Q(Im φ) is the image of φ in QCoh(𝒪_𝒳), \
   for the coherator Q of Stacks 0778"]
 def coheratorImageIsImage {F G : quasicoherentModules B S hS 𝒳} (φ : F ⟶ G) :
-    IsImage (Abelian.coreflectorImageMonoFactorisation (coheratorAdjunction B S hS 𝒳) φ) :=
+    IsImage (CategoryTheory.Abelian.coreflectorImageMonoFactorisation (coheratorAdjunction B S hS 𝒳) φ) :=
   haveI := (preservesFiniteLimits_and_preservesFiniteColimits_lqcohSheafFbc_ι_comp_coherator
     B S hS 𝒳 E h).2
-  Abelian.coreflectorImageIsImage (coheratorAdjunction B S hS 𝒳)
+  CategoryTheory.Abelian.coreflectorImageIsImage (coheratorAdjunction B S hS 𝒳)
     (lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒳)
     (lqcohSheafFbcFppfModules_quasicoherentInclusion B E h S hS 𝒳) φ
 
@@ -390,3 +391,4 @@ end Stacks0GQL
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

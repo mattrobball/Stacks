@@ -100,7 +100,7 @@ include C p in
 `m|_{Z_ξ}` of `m` to the integral component `Z_ξ` at `ξ` is a meromorphic section of `M|_{Z_ξ}`,
 nonzero when `m` generates `M_ξ`, and this is its Weil divisor on `Z_ξ`. -/
 def restrictedWeilDivisorAt (x : X) (m : M.presheaf.stalk x) :
-    WeilDivisor (integralComponentAt x).subscheme :=
+    AlgebraicGeometry.WeilDivisor (integralComponentAt x).subscheme :=
   letI := isLocallyNoetherian_integralComponentAt C p x
   weilDivisorOfMeromorphicSection (isTrivializedNear_restrictModule (integralComponentAt x) M)
     (restrictStalk (integralComponentAt x) M (genericPointOf_integralComponentAt x) m)
@@ -121,7 +121,7 @@ theorem val_restrictedDivisor_eq_weilDivisorAlgebraicCycle (x : X) {n : ℤ}
 
 /-- **A divisor is supported in codimension one.** The cycle of a Weil divisor has a nonzero
 coefficient only at the generic point of a prime divisor, and such a point has coheight one. -/
-theorem coheight_eq_one_of_weilDivisorAlgebraicCycle_ne_zero {Y : Scheme.{u}} (D : WeilDivisor Y)
+theorem coheight_eq_one_of_weilDivisorAlgebraicCycle_ne_zero {Y : Scheme.{u}} (D : AlgebraicGeometry.WeilDivisor Y)
     {z : Y} (hz : weilDivisorAlgebraicCycle D z ≠ 0) : coheight z = 1 := by
   by_contra h
   exact hz (weilDivisorCoeff_eq_zero_of_coheight_ne_one D.val h)
@@ -130,14 +130,14 @@ theorem coheight_eq_one_of_weilDivisorAlgebraicCycle_ne_zero {Y : Scheme.{u}} (D
 
 section Trivialized
 
-variable {Y : Scheme.{u}} [IsIntegral Y] [IsLocallyNoetherian Y] {L : Y.Modules}
+variable {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian Y] {L : Y.Modules}
 
 /-- **A section trivializing `L` everywhere has order of vanishing zero.** If the germs of
 `t ∈ Γ(L, U)` are bases of the stalks of `L` then `1` is a coordinate of the generic value of
 `t` at every point of `U`, and the order of vanishing of `1` is zero. -/
 theorem orderOfVanishing_eq_zero_of_isStalkBasis_germ {U : Y.Opens} {t : Γ(L, U)}
     (ht : ∀ (y : Y) (hy : y ∈ U), IsStalkBasis L y (L.presheaf.germ U y hy t))
-    (hη : genericPoint Y ∈ U) {Z : PrimeDivisor Y} (hZ : Z.genericPoint ∈ U) :
+    (hη : genericPoint Y ∈ U) {Z : AlgebraicGeometry.PrimeDivisor Y} (hZ : Z.genericPoint ∈ U) :
     orderOfVanishing L (L.presheaf.germ U (genericPoint Y) hη t) Z = 0 := by
   have hcoord : IsCoordinateAt L Z.genericPoint (L.presheaf.germ U (genericPoint Y) hη t) 1 :=
     ⟨L.presheaf.germ U Z.genericPoint hZ t, ht _ hZ, by rw [one_smul, toGenericStalk_germ]⟩
@@ -244,7 +244,7 @@ theorem restrictedWeilDivisorAt_germ_one (x : X) :
 
 namespace KeyFormulaSituation
 
-variable [IsIntegral X] [IsLocallyNoetherian X] {L N : X.Modules}
+variable [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] {L N : X.Modules}
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
   (ℱ : KeyFormulaSituation L N)
@@ -269,9 +269,9 @@ def toKeyFormulaData : KeyFormulaData X where
   componentPoint := ℱ.componentPoint
   coheight_componentPoint := ℱ.coheight_componentPoint
   componentPoint_injective _ _ h :=
-    ℱ.component_injective (PrimeDivisor.genericPoint_injective h)
+    ℱ.component_injective (AlgebraicGeometry.PrimeDivisor.genericPoint_injective h)
   locallyFinite_component := by
-    simpa only [PrimeDivisor.support_eq_closure] using ℱ.locallyFinite_component
+    simpa only [AlgebraicGeometry.PrimeDivisor.support_eq_closure] using ℱ.locallyFinite_component
   orderL := ℱ.orderL
   orderN := ℱ.orderN
   restrictedDivisorL i :=

@@ -108,15 +108,17 @@ base-change clause of the scheme-level Stacks 01SA is discharged unconditionally
 * [Stacks Project, Tag 03M3](https://stacks.math.columbia.edu/tag/03M3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The `pushforward_obj` field of `AlgebraicGeometry.Space.AffineAlgebraAntiEquivalence` for the
 direct-image functor `AlgebraicGeometry.Space.affineQuasicoherentPushforwardAlgebraFunctor`: the
@@ -170,3 +172,4 @@ def AffineAlgebraAntiEquivalence.ofIsEquivalence
 end AlgebraicGeometry.Space
 
 end
+end Stacks

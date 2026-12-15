@@ -15,9 +15,10 @@ This is the second part of
 `StacksFrontier.AlgebraicGeometry.Spaces.Decent.FiniteSchemeFiltration`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v u₁ v₁
 
@@ -452,7 +453,7 @@ private theorem actionRelationSource_desc
     {S : Scheme.{u}} (U : Over S) (G : Type v) [Group G] [Small.{u} G] :
     (actionRelationUnderlyingIso U G).inv ≫
         (AlgebraicGeometry.Space.actionRelationSource U G).left =
-      Sigma.desc (fun _ : G ↦ 𝟙 U.left) := by
+      Limits.Sigma.desc (fun _ : G ↦ 𝟙 U.left) := by
   apply Sigma.hom_ext
   intro g
   rw [← Category.assoc, actionRelationUnderlyingIso_inv_ι]
@@ -465,7 +466,7 @@ private theorem actionRelationTarget_desc
     (a : G →* Aut U) :
     (actionRelationUnderlyingIso U G).inv ≫
         (AlgebraicGeometry.Space.actionRelationTarget U G a).left =
-      Sigma.desc (fun g : G ↦ (a g).asIso.hom.left) := by
+      Limits.Sigma.desc (fun g : G ↦ (a g).asIso.hom.left) := by
   apply Sigma.hom_ext
   intro g
   rw [← Category.assoc, actionRelationUnderlyingIso_inv_ι]
@@ -479,7 +480,7 @@ private theorem isFiniteLocallyFree_of_inv_comp_eq_sigmaDesc
     {S : Scheme.{u}} (U : Over S) (G : Type v) [Group G] [Small.{u} G] [Finite G]
     {Y : Scheme.{u}} (s : (AlgebraicGeometry.Space.actionRelationScheme U G).left ⟶ Y)
     (φ : G → (U.left ⟶ Y)) [∀ g, IsIso (φ g)]
-    (hs : (actionRelationUnderlyingIso U G).inv ≫ s = Sigma.desc φ) :
+    (hs : (actionRelationUnderlyingIso U G).inv ≫ s = Limits.Sigma.desc φ) :
     Stacks.Morphisms.IsFiniteLocallyFree s := by
   let e := actionRelationUnderlyingIso U G
   have hcomp : e.hom ≫ (e.inv ≫ s) = s := by simp
@@ -654,7 +655,7 @@ private theorem generate_mem_bigFppfTopology
   dsimp at h
   subst T'
   have heq : E.presieve₀ = E'.presieve₀ :=
-    PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hc
+    CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hc
   rw [heq]
   exact Precoverage.generate_mem_toGrothendieck ⟨E', rfl, hE'⟩
 
@@ -718,3 +719,4 @@ theorem exists_unique_descent_along_fppf_cover
 end AlgebraicGeometry.Space
 
 end
+end Stacks

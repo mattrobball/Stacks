@@ -56,15 +56,17 @@ and the two agree because the abbreviation is reducible.
 * [Stacks Project, Tag 04KG](https://stacks.math.columbia.edu/tag/04KG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS) (x : GeometricPoint B S hS X.obj)
 
 /-- **The length of the structure sheaf at a geometric point is the length of the étale local
@@ -96,3 +98,4 @@ theorem geometricLength_unit_eq_length_chartLocalRing (V : SmallEtaleNeighborhoo
 end AlgebraicGeometry.Space
 
 end
+end Stacks

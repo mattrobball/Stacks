@@ -73,7 +73,7 @@ stays independent.
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open AlgebraicGeometry TopologicalSpace
-open StrictlyPerfect AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
+open _root_.Stacks.StrictlyPerfect _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
 
 namespace Stacks.Cohomology.TorAmplitude.BoundedFlatRepresentative
 

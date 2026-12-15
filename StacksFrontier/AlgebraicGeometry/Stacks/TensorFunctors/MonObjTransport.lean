@@ -18,6 +18,7 @@ public import Mathlib.CategoryTheory.Monoidal.Subcategory
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory MonoidalCategory MonObj
 
 namespace CategoryTheory
@@ -52,6 +53,7 @@ theorem Functor.map_whiskerRight_mul {D : Type*} [Category* D] [MonoidalCategory
   rw [Functor.LaxMonoidal.μ_natural_left_assoc, ← F.map_comp, hκ, F.map_comp, Category.assoc]
 
 namespace ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable (P : ObjectProperty C) [P.IsMonoidal]
 
@@ -86,3 +88,4 @@ theorem whiskerRight_mul_monObjOfObj (X : P.FullSubcategory) [MonObj X.obj] (κ 
 end ObjectProperty
 
 end CategoryTheory
+end Stacks

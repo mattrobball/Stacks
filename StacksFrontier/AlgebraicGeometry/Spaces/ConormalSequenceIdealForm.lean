@@ -53,19 +53,21 @@ inverse images.
 * [Stacks Project, Tag 06CC](https://stacks.math.columbia.edu/tag/06CC)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Congr
 
@@ -193,7 +195,7 @@ theorem shortExact_conormalSequence_iff_idealForm :
     isIso_conormalPullbackComparison B S hS Z Y g₁ f₁ sq₁
   have : IsIso (conormalPullbackComparison B S hS W Z g₀ f₀ sq₀) :=
     isIso_conormalPullbackComparison B S hS W Z g₀ f₀ sq₀
-  refine ShortComplex.exists_shortExact_mk_iff_of_isIso _ _ _ _
+  refine CategoryTheory.ShortComplex.exists_shortExact_mk_iff_of_isIso _ _ _ _
     ((modulePullback B S hS f₀).map (conormalPullbackComparison B S hS Z Y g₁ f₁ sq₁) ≫
       (conormalPullbackCompIso B S hS W Z g₀ f₀ sq₀).hom.app
         ((modulePullback B S hS g₁).obj (definingIdealSheaf B S hS X₂ Y).toSheafOfModules))
@@ -245,7 +247,7 @@ theorem shortExact_pullback_iff_of_compatible
       ∃ h : (modulePullback B S hS ι).map ((modulePullback B S hS g₀').map φ₁') ≫
           (modulePullback B S hS ι).map φ₀' = 0,
         (ShortComplex.mk _ _ h).ShortExact :=
-  ShortComplex.exists_shortExact_mk_iff_of_localization φ₁ φ₀ φ₁' φ₀' ψ₂ ψ₁ ψ₀
+  CategoryTheory.ShortComplex.exists_shortExact_mk_iff_of_localization φ₁ φ₀ φ₁' φ₀' ψ₂ ψ₁ ψ₀
     (fun M => (modulePullbackCompIso B S hS c₀ g₀).hom.app M ≫
       (eqToHom (congrArg (fun k : X₀' ⟶ X₁ => modulePullback B S hS k) hc₀.symm)).app M ≫
         (modulePullbackCompIso B S hS g₀' c₁).inv.app M)
@@ -290,7 +292,7 @@ theorem shortExact_of_shortExact_localization [(modulePullback B S hS d).Faithfu
     (modulePullbackAdjunction B S hS d).isLeftAdjoint
   have : (modulePullback B S hS d).PreservesZeroMorphisms :=
     Functor.preservesZeroMorphisms_of_isLeftAdjoint _
-  exact ShortComplex.exists_shortExact_mk_of_map (modulePullback B S hS d) _ _
+  exact CategoryTheory.ShortComplex.exists_shortExact_mk_of_map (modulePullback B S hS d) _ _
     ((shortExact_pullback_iff_of_compatible B S hS hc₀ hc₁ φ₁ φ₀ φ₁' φ₀' ψ₂ ψ₁ ψ₀ hd H₁ H₀).mpr h)
 
 end AbstractLocalization
@@ -385,3 +387,4 @@ end Localization
 end AlgebraicGeometry.Space
 
 end
+end Stacks

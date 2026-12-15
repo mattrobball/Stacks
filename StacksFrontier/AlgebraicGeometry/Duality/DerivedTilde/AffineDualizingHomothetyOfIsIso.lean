@@ -59,7 +59,7 @@ def derivedTildeDerivedSheafHomSelfUnitIsoOfIsIso {ω : DerivedCategory (ModuleC
         ((derivedTildeStructureSheafModules R).obj ω) ≅
       𝟙_ (DerivedCategory (StructureSheafModules (Spec R).sheaf)) := by
   letI := derivedMonoidalStructure (Spec R).sheaf
-  exact affinePseudoCoherentDerivedSheafHomIso R ω ω hpc hplus ≪≫
+  exact AlgebraicGeometry.affinePseudoCoherentDerivedSheafHomIso R ω ω hpc hplus ≪≫
       (derivedTildeStructureSheafModules R).mapIso (@asIso _ _ _ _ _ hh).symm ≪≫
       ((tilde.functor R).mapDerivedCategorySingleFunctor 0).app
         (ModuleCat.of (R : Type u) R) ≪≫

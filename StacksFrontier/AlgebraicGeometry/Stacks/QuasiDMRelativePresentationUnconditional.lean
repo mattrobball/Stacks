@@ -37,15 +37,17 @@ For a 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks over `S` the following 
 * [Stacks Project, Tag 06UE](https://stacks.math.columbia.edu/tag/06UE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
 
@@ -95,3 +97,4 @@ theorem isQuasiDM_tfae_hasQuasiFiniteFlatSpaceCover_unconditional (f : 𝒳 ⟶ 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

@@ -58,6 +58,7 @@ This file collects the formalizations of [Stacks, Tag 013W], [Stacks, Tag 013X],
 * [Stacks, Tag 05TN](https://stacks.math.columbia.edu/tag/05TN)
 -/
 
+namespace Stacks
 section
 
 /-!
@@ -169,6 +170,7 @@ two factorizations is the full faithfulness of precomposition with a localizatio
 open CategoryTheory Limits Pretriangulated
 
 namespace HomotopyCategory.Plus
+open scoped _root_.HomotopyCategory _root_.HomotopyCategory.Plus
 
 variable {C : Type*} [Category C] [Abelian C]
 
@@ -198,7 +200,7 @@ Composition with a quasi-isomorphism into a bounded below complex of injectives 
 the acyclic complexes: every morphism to it from an acyclic bounded below complex is zero. -/
 private lemma rightOrthogonal_of_isKInjective (X : HomotopyCategory.Plus C)
     [CochainComplex.IsKInjective X.obj.as] :
-    (subcategoryAcyclic C).rightOrthogonal X := by
+    (_root_.HomotopyCategory.Plus.subcategoryAcyclic C).rightOrthogonal X := by
   intro A f hA
   apply (HomotopyCategory.Plus.ι C).map_injective
   rw [Functor.map_zero]
@@ -209,12 +211,12 @@ private lemma rightOrthogonal_of_isKInjective (X : HomotopyCategory.Plus C)
 `K⁺(C)` is K-injective, then precomposition with `w` is a bijection from the morphisms `L ⟶ X` of
 `K⁺(C)` onto the morphisms `K ⟶ X`. -/
 private lemma bijective_precomp_of_quasiIso {K L : HomotopyCategory.Plus C} (w : K ⟶ L)
-    (hw : quasiIso C w) (X : HomotopyCategory.Plus C)
+    (hw : _root_.HomotopyCategory.Plus.quasiIso C w) (X : HomotopyCategory.Plus C)
     [CochainComplex.IsKInjective X.obj.as] :
     Function.Bijective (fun g : L ⟶ X ↦ w ≫ g) := by
   have hX := rightOrthogonal_of_isKInjective X
   rw [← ObjectProperty.isLocal_trW] at hX
-  exact hX w (by rwa [← quasiIso_eq_subcategoryAcyclic_trW])
+  exact hX w (by rwa [← _root_.HomotopyCategory.Plus.quasiIso_eq_subcategoryAcyclic_trW])
 
 /-- The cochain complex underlying the image in `K⁺(C)` of an object of `K⁺(ℐ)` is K-injective:
 it is a bounded below complex of injective objects of `C`. This is Mathlib's instance for the same
@@ -222,7 +224,7 @@ complex viewed through `Functor.mapHomologicalComplex`, at the object of
 `CochainComplex.Plus (InjectiveObject C)` carried by `X`. -/
 private lemma isKInjective_localizerMorphism_functor_obj
     (X : HomotopyCategory.Plus (InjectiveObject C)) :
-    CochainComplex.IsKInjective (((localizerMorphism C).functor.obj X).obj.as) :=
+    CochainComplex.IsKInjective (((_root_.HomotopyCategory.Plus.localizerMorphism C).functor.obj X).obj.as) :=
   have h (L : CochainComplex.Plus (InjectiveObject C)) :
       CochainComplex.IsKInjective
         (((InjectiveObject.ι C).mapHomologicalComplex (ComplexShape.up ℤ)).obj L.obj) :=
@@ -236,33 +238,33 @@ bijection from the morphisms `X ⟶ Y` of `K⁺(ℐ)` onto the morphisms `K ⟶ 
 faithful. -/
 private lemma bijective_precomp_map {K : HomotopyCategory.Plus C}
     {X Y : HomotopyCategory.Plus (InjectiveObject C)}
-    (u : K ⟶ (localizerMorphism C).functor.obj X) (hu : quasiIso C u) :
-    Function.Bijective (fun g : X ⟶ Y ↦ u ≫ (localizerMorphism C).functor.map g) :=
+    (u : K ⟶ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.obj X) (hu : _root_.HomotopyCategory.Plus.quasiIso C u) :
+    Function.Bijective (fun g : X ⟶ Y ↦ u ≫ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.map g) :=
   have := isKInjective_localizerMorphism_functor_obj Y
-  (bijective_precomp_of_quasiIso u hu ((localizerMorphism C).functor.obj Y)).comp
+  (bijective_precomp_of_quasiIso u hu ((_root_.HomotopyCategory.Plus.localizerMorphism C).functor.obj Y)).comp
     ⟨fun _ _ h ↦ Functor.map_injective _ h, Functor.map_surjective _⟩
 
 /-- The lifting property as an equivalence of hom-sets; as `Y` varies it is natural in `Y`, which
 is what exhibits `ι` as a right adjoint. -/
 private noncomputable def precompEquiv {K : HomotopyCategory.Plus C}
     {X Y : HomotopyCategory.Plus (InjectiveObject C)}
-    (u : K ⟶ (localizerMorphism C).functor.obj X) (hu : quasiIso C u) :
-    (X ⟶ Y) ≃ (K ⟶ (localizerMorphism C).functor.obj Y) :=
+    (u : K ⟶ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.obj X) (hu : _root_.HomotopyCategory.Plus.quasiIso C u) :
+    (X ⟶ Y) ≃ (K ⟶ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.obj Y) :=
   Equiv.ofBijective _ (bijective_precomp_map u hu)
 
 /-- `precompEquiv u hu` is composition with `u`. -/
 private lemma precompEquiv_apply {K : HomotopyCategory.Plus C}
     {X Y : HomotopyCategory.Plus (InjectiveObject C)}
-    (u : K ⟶ (localizerMorphism C).functor.obj X) (hu : quasiIso C u) (g : X ⟶ Y) :
-    precompEquiv u hu g = u ≫ (localizerMorphism C).functor.map g :=
+    (u : K ⟶ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.obj X) (hu : _root_.HomotopyCategory.Plus.quasiIso C u) (g : X ⟶ Y) :
+    precompEquiv u hu g = u ≫ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.map g :=
   rfl
 
 /-- Two morphisms of `K⁺(ℐ)` which agree after composition with a quasi-isomorphism
 `u : K ⟶ ι X` of `K⁺(C)` are equal. -/
 private lemma hom_ext {K : HomotopyCategory.Plus C}
     {X Y : HomotopyCategory.Plus (InjectiveObject C)}
-    (u : K ⟶ (localizerMorphism C).functor.obj X) (hu : quasiIso C u) {g g' : X ⟶ Y}
-    (h : u ≫ (localizerMorphism C).functor.map g = u ≫ (localizerMorphism C).functor.map g') :
+    (u : K ⟶ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.obj X) (hu : _root_.HomotopyCategory.Plus.quasiIso C u) {g g' : X ⟶ Y}
+    (h : u ≫ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.map g = u ≫ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.map g') :
     g = g' :=
   (bijective_precomp_map u hu).injective h
 
@@ -270,26 +272,26 @@ private lemma hom_ext {K : HomotopyCategory.Plus C}
 this is the unique morphism `X ⟶ Y` of `K⁺(ℐ)` whose image under `ι` satisfies `u ≫ ι g = f`. -/
 private noncomputable def lift {K : HomotopyCategory.Plus C}
     {X Y : HomotopyCategory.Plus (InjectiveObject C)}
-    (u : K ⟶ (localizerMorphism C).functor.obj X) (hu : quasiIso C u)
-    (f : K ⟶ (localizerMorphism C).functor.obj Y) : X ⟶ Y :=
+    (u : K ⟶ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.obj X) (hu : _root_.HomotopyCategory.Plus.quasiIso C u)
+    (f : K ⟶ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.obj Y) : X ⟶ Y :=
   ((bijective_precomp_map u hu).surjective f).choose
 
 private lemma comp_map_lift {K : HomotopyCategory.Plus C}
     {X Y : HomotopyCategory.Plus (InjectiveObject C)}
-    (u : K ⟶ (localizerMorphism C).functor.obj X) (hu : quasiIso C u)
-    (f : K ⟶ (localizerMorphism C).functor.obj Y) :
-    u ≫ (localizerMorphism C).functor.map (lift u hu f) = f :=
+    (u : K ⟶ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.obj X) (hu : _root_.HomotopyCategory.Plus.quasiIso C u)
+    (f : K ⟶ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.obj Y) :
+    u ≫ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.map (lift u hu f) = f :=
   ((bijective_precomp_map u hu).surjective f).choose_spec
 
 /-- A morphism of `K⁺(ℐ)` which compares two quasi-isomorphisms from a fixed object of `K⁺(C)`
 to bounded below complexes of injectives is an isomorphism. -/
 private lemma isIso_of_comp_map_eq {K : HomotopyCategory.Plus C}
     {X Y : HomotopyCategory.Plus (InjectiveObject C)}
-    (u : K ⟶ (localizerMorphism C).functor.obj X) (hu : quasiIso C u)
-    (v : K ⟶ (localizerMorphism C).functor.obj Y) (hv : quasiIso C v) (f : X ⟶ Y)
-    (hf : u ≫ (localizerMorphism C).functor.map f = v) : IsIso f := by
+    (u : K ⟶ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.obj X) (hu : _root_.HomotopyCategory.Plus.quasiIso C u)
+    (v : K ⟶ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.obj Y) (hv : _root_.HomotopyCategory.Plus.quasiIso C v) (f : X ⟶ Y)
+    (hf : u ≫ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.map f = v) : IsIso f := by
   obtain ⟨g, hg⟩ := (bijective_precomp_map v hv).surjective u
-  replace hg : v ≫ (localizerMorphism C).functor.map g = u := hg
+  replace hg : v ≫ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.map g = u := hg
   refine ⟨g, hom_ext u hu ?_, hom_ext v hv ?_⟩
   · rw [Functor.map_comp, ← Category.assoc, hf, hg]
     simp
@@ -332,7 +334,7 @@ on `C` beyond `Abelian C`. -/
 @[stacks 013X "T_013X, uniqueness up to unique isomorphism; no hypothesis on `C`",
   sga "4½ Etat_0 3.2.3" "(4) uniqueness"]
 public theorem nonempty_isTerminal_rightResolution (C : Type*) [Category C] [Abelian C]
-    {K : HomotopyCategory.Plus C} (R : (localizerMorphism C).RightResolution K) :
+    {K : HomotopyCategory.Plus C} (R : (_root_.HomotopyCategory.Plus.localizerMorphism C).RightResolution K) :
     Nonempty (IsTerminal R) :=
   ⟨isTerminalOfExistsUniqueHom R fun R' ↦ (bijective_precomp_map R'.w R'.hw).existsUnique R.w⟩
 
@@ -340,7 +342,7 @@ public theorem nonempty_isTerminal_rightResolution (C : Type*) [Category C] [Abe
 
 section Functoriality
 
-variable (j : ∀ K : HomotopyCategory.Plus C, (localizerMorphism C).RightResolution K)
+variable (j : ∀ K : HomotopyCategory.Plus C, (_root_.HomotopyCategory.Plus.localizerMorphism C).RightResolution K)
 
 /-- The functor `K⁺(C) ⥤ K⁺(ℐ)` underlying a resolution functor. As `Y` varies,
 `precompEquiv (j K).w (j K).hw` is a hom-set equivalence natural in `Y`, so the resolutions
@@ -348,7 +350,7 @@ exhibit `ι : K⁺(ℐ) ⥤ K⁺(C)` as a right adjoint with `K ↦ (j K).X₁` 
 left adjoint; this is that left adjoint. -/
 private noncomputable def functorOfRightResolutions :
     HomotopyCategory.Plus C ⥤ HomotopyCategory.Plus (InjectiveObject C) :=
-  Adjunction.leftAdjointOfEquiv (G := (localizerMorphism C).functor)
+  Adjunction.leftAdjointOfEquiv (G := (_root_.HomotopyCategory.Plus.localizerMorphism C).functor)
     (F_obj := fun K ↦ (j K).X₁) (fun K _ ↦ precompEquiv (j K).w (j K).hw)
     (fun _ _ _ _ _ ↦ by
       rw [precompEquiv_apply, precompEquiv_apply, Functor.map_comp, Category.assoc])
@@ -356,7 +358,7 @@ private noncomputable def functorOfRightResolutions :
 /-- The defining property of the morphism map of `functorOfRightResolutions j`: it is the
 commutative square of the source. -/
 private lemma w_comp_map {K L : HomotopyCategory.Plus C} (f : K ⟶ L) :
-    (j K).w ≫ (localizerMorphism C).functor.map ((functorOfRightResolutions j).map f) =
+    (j K).w ≫ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.map ((functorOfRightResolutions j).map f) =
       f ≫ (j L).w := by
   simp only [functorOfRightResolutions, Adjunction.leftAdjointOfEquiv_obj,
     Adjunction.leftAdjointOfEquiv_map]
@@ -366,7 +368,7 @@ private lemma w_comp_map {K L : HomotopyCategory.Plus C} (f : K ⟶ L) :
 /-- The comparison maps `(j K).w` of a resolution functor, as a natural transformation
 `𝟭 K⁺(C) ⟶ j ⋙ ι`. -/
 private noncomputable def comparison : 𝟭 (HomotopyCategory.Plus C) ⟶ functorOfRightResolutions j ⋙
-    (localizerMorphism C).functor where
+    (_root_.HomotopyCategory.Plus.localizerMorphism C).functor where
   app K := (j K).w
   naturality {_K _L} f := (w_comp_map j f).symm
 
@@ -374,8 +376,8 @@ private noncomputable def comparison : 𝟭 (HomotopyCategory.Plus C) ⟶ functo
 `functorOfRightResolutions j`. -/
 private lemma eq_functorOfRightResolutions
     (F : HomotopyCategory.Plus C ⥤ HomotopyCategory.Plus (InjectiveObject C))
-    (α : 𝟭 (HomotopyCategory.Plus C) ⟶ F ⋙ (localizerMorphism C).functor)
-    (hα : ∀ K, quasiIso C (α.app K))
+    (α : 𝟭 (HomotopyCategory.Plus C) ⟶ F ⋙ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor)
+    (hα : ∀ K, _root_.HomotopyCategory.Plus.quasiIso C (α.app K))
     (h : ∀ K, LocalizerMorphism.RightResolution.mk (α.app K) (hα K) = j K) :
     F = functorOfRightResolutions j := by
   have hj : j = fun K ↦ LocalizerMorphism.RightResolution.mk (α.app K) (hα K) :=
@@ -394,8 +396,8 @@ is then a `2`-isomorphism over `D⁺(C)`, since its components are quasi-isomorp
 @[stacks 05TJ]
 public theorem existsUnique_functor_of_resolutionFunctor (j : ResolutionFunctor C) :
     ∃! F : HomotopyCategory.Plus C ⥤ HomotopyCategory.Plus (InjectiveObject C),
-      ∃ (α : 𝟭 (HomotopyCategory.Plus C) ⟶ F ⋙ (localizerMorphism C).functor)
-        (hα : ∀ K, quasiIso C (α.app K)),
+      ∃ (α : 𝟭 (HomotopyCategory.Plus C) ⟶ F ⋙ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor)
+        (hα : ∀ K, _root_.HomotopyCategory.Plus.quasiIso C (α.app K)),
         ∀ K, LocalizerMorphism.RightResolution.mk (α.app K) (hα K) = j K := by
   refine ⟨functorOfRightResolutions j, ⟨comparison j, fun K ↦ (j K).hw, fun K ↦ rfl⟩, ?_⟩
   rintro F ⟨α, hα, h⟩
@@ -418,28 +420,28 @@ private lemma commShift_ext {D E : Type*} [Category D] [Category E] {G : D ⥤ E
   rfl
 
 variable (F : HomotopyCategory.Plus C ⥤ HomotopyCategory.Plus (InjectiveObject C))
-  (α : 𝟭 (HomotopyCategory.Plus C) ⟶ F ⋙ (localizerMorphism C).functor)
-  (hα : ∀ K, quasiIso C (α.app K))
+  (α : 𝟭 (HomotopyCategory.Plus C) ⟶ F ⋙ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor)
+  (hα : ∀ K, _root_.HomotopyCategory.Plus.quasiIso C (α.app K))
 
 /-- Naturality of the comparison maps, in the form in which the proof uses it. -/
 private lemma app_naturality {K L : HomotopyCategory.Plus C} (f : K ⟶ L) :
-    α.app K ≫ (localizerMorphism C).functor.map (F.map f) = f ≫ α.app L :=
+    α.app K ≫ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.map (F.map f) = f ≫ α.app L :=
   (α.naturality f).symm
 
 private lemma app_naturality_assoc {K L : HomotopyCategory.Plus C} {X : HomotopyCategory.Plus C}
-    (f : K ⟶ L) (g : (localizerMorphism C).functor.obj (F.obj L) ⟶ X) :
-    α.app K ≫ (localizerMorphism C).functor.map (F.map f) ≫ g = f ≫ α.app L ≫ g := by
+    (f : K ⟶ L) (g : (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.obj (F.obj L) ⟶ X) :
+    α.app K ≫ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.map (F.map f) ≫ g = f ≫ α.app L ≫ g := by
   rw [← Category.assoc, app_naturality, Category.assoc]
 
 /-- The comparison quasi-isomorphism from `K⟦a⟧` to the image of `(F K)⟦a⟧`. -/
 private noncomputable def shiftedComparison (a : ℤ) (K : HomotopyCategory.Plus C) :
-    K⟦a⟧ ⟶ (localizerMorphism C).functor.obj ((F.obj K)⟦a⟧) :=
-  (α.app K)⟦a⟧' ≫ ((localizerMorphism C).functor.commShiftIso a).inv.app (F.obj K)
+    K⟦a⟧ ⟶ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.obj ((F.obj K)⟦a⟧) :=
+  (α.app K)⟦a⟧' ≫ ((_root_.HomotopyCategory.Plus.localizerMorphism C).functor.commShiftIso a).inv.app (F.obj K)
 
 include hα in
 private lemma quasiIso_shiftedComparison (a : ℤ) (K : HomotopyCategory.Plus C) :
-    quasiIso C (shiftedComparison F α a K) :=
-  (quasiIso C).comp_mem _ _ ((MorphismProperty.IsCompatibleWithShift.iff _ _ a).2 (hα K))
+    _root_.HomotopyCategory.Plus.quasiIso C (shiftedComparison F α a K) :=
+  (_root_.HomotopyCategory.Plus.quasiIso C).comp_mem _ _ ((MorphismProperty.IsCompatibleWithShift.iff _ _ a).2 (hα K))
     (MorphismProperty.of_isIso _ _)
 
 section
@@ -450,15 +452,15 @@ variable [F.CommShift ℤ]
 commutation fits the comparison square `α_{K⟦a⟧} ≫ ι ξ_K = (α_K)⟦a⟧`. -/
 private lemma natTrans_commShift_iff :
     NatTrans.CommShift α ℤ ↔ ∀ (a : ℤ) (K : HomotopyCategory.Plus C),
-      α.app (K⟦a⟧) ≫ (localizerMorphism C).functor.map ((F.commShiftIso a).hom.app K) =
-        (α.app K)⟦a⟧' ≫ ((localizerMorphism C).functor.commShiftIso a).inv.app (F.obj K) := by
+      α.app (K⟦a⟧) ≫ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.map ((F.commShiftIso a).hom.app K) =
+        (α.app K)⟦a⟧' ≫ ((_root_.HomotopyCategory.Plus.localizerMorphism C).functor.commShiftIso a).inv.app (F.obj K) := by
   constructor
   · intro hc a K
     have := hc
     have h := NatTrans.shift_app_comm (τ := α) a K
     rw [Functor.commShiftIso_id_hom_app, Functor.commShiftIso_comp_hom_app] at h
     refine (Iso.eq_comp_inv
-      (((localizerMorphism C).functor.commShiftIso a).app (F.obj K))).2 ?_
+      (((_root_.HomotopyCategory.Plus.localizerMorphism C).functor.commShiftIso a).app (F.obj K))).2 ?_
     rw [Category.assoc]
     exact ((Category.id_comp _).symm.trans h).symm
   · intro hsq
@@ -479,17 +481,17 @@ private noncomputable def commShiftIsoApp (a : ℤ) (K : HomotopyCategory.Plus C
 
 include hα in
 private lemma comp_map_commShiftIsoApp (a : ℤ) (K : HomotopyCategory.Plus C) :
-    α.app (K⟦a⟧) ≫ (localizerMorphism C).functor.map (commShiftIsoApp F α hα a K) =
-      (α.app K)⟦a⟧' ≫ ((localizerMorphism C).functor.commShiftIso a).inv.app (F.obj K) :=
+    α.app (K⟦a⟧) ≫ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.map (commShiftIsoApp F α hα a K) =
+      (α.app K)⟦a⟧' ≫ ((_root_.HomotopyCategory.Plus.localizerMorphism C).functor.commShiftIso a).inv.app (F.obj K) :=
   comp_map_lift _ _ _
 
 include hα in
 private lemma comp_map_commShiftIsoApp_assoc (a : ℤ) (K : HomotopyCategory.Plus C)
     {X : HomotopyCategory.Plus C}
-    (g : (localizerMorphism C).functor.obj ((F.obj K)⟦a⟧) ⟶ X) :
-    α.app (K⟦a⟧) ≫ (localizerMorphism C).functor.map (commShiftIsoApp F α hα a K) ≫ g =
+    (g : (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.obj ((F.obj K)⟦a⟧) ⟶ X) :
+    α.app (K⟦a⟧) ≫ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.map (commShiftIsoApp F α hα a K) ≫ g =
       (α.app K)⟦a⟧' ≫
-        ((localizerMorphism C).functor.commShiftIso a).inv.app (F.obj K) ≫ g := by
+        ((_root_.HomotopyCategory.Plus.localizerMorphism C).functor.commShiftIso a).inv.app (F.obj K) ≫ g := by
   rw [← Category.assoc, comp_map_commShiftIsoApp, Category.assoc]
 
 include hα in
@@ -497,8 +499,8 @@ include hα in
 morphism `F(K⟦a⟧) ⟶ (F K)⟦a⟧` whose image in `K⁺(C)` fits the comparison square is `ξ_K`. -/
 private lemma eq_commShiftIsoApp (a : ℤ) (K : HomotopyCategory.Plus C)
     (ξ : F.obj (K⟦a⟧) ⟶ (F.obj K)⟦a⟧)
-    (hξ : α.app (K⟦a⟧) ≫ (localizerMorphism C).functor.map ξ =
-      (α.app K)⟦a⟧' ≫ ((localizerMorphism C).functor.commShiftIso a).inv.app (F.obj K)) :
+    (hξ : α.app (K⟦a⟧) ≫ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.map ξ =
+      (α.app K)⟦a⟧' ≫ ((_root_.HomotopyCategory.Plus.localizerMorphism C).functor.commShiftIso a).inv.app (F.obj K)) :
     ξ = commShiftIsoApp F α hα a K :=
   hom_ext (α.app (K⟦a⟧)) (hα _) (hξ.trans (comp_map_commShiftIsoApp F α hα a K).symm)
 
@@ -595,25 +597,25 @@ lemma isTriangulated_of_quasiIso :
     letI := commShiftOfQuasiIso F α hα
     F.IsTriangulated := by
   let _ := commShiftOfQuasiIso F α hα
-  have : (quasiIso C).IsCompatibleWithTriangulation := by
-    rw [quasiIso_eq_subcategoryAcyclic_trW]
+  have : (_root_.HomotopyCategory.Plus.quasiIso C).IsCompatibleWithTriangulation := by
+    rw [_root_.HomotopyCategory.Plus.quasiIso_eq_subcategoryAcyclic_trW]
     infer_instance
   refine ⟨fun T hT ↦ ?_⟩
   obtain ⟨N, g₂, g₃, hT'⟩ := distinguished_cocone_triangle (F.map T.mor₁)
-  obtain ⟨c, hc, hc₂, hc₃⟩ := MorphismProperty.compatible_with_triangulation (W := quasiIso C)
-    T ((localizerMorphism C).functor.mapTriangle.obj (Triangle.mk (F.map T.mor₁) g₂ g₃)) hT
-    ((localizerMorphism C).functor.map_distinguished _ hT') (α.app T.obj₁) (α.app T.obj₂)
+  obtain ⟨c, hc, hc₂, hc₃⟩ := MorphismProperty.compatible_with_triangulation (W := _root_.HomotopyCategory.Plus.quasiIso C)
+    T ((_root_.HomotopyCategory.Plus.localizerMorphism C).functor.mapTriangle.obj (Triangle.mk (F.map T.mor₁) g₂ g₃)) hT
+    ((_root_.HomotopyCategory.Plus.localizerMorphism C).functor.map_distinguished _ hT') (α.app T.obj₁) (α.app T.obj₂)
     (hα _) (hα _) (app_naturality F α T.mor₁).symm
   obtain ⟨u, hu⟩ := (precompEquiv (α.app T.obj₃) (hα _)).surjective c
-  replace hu : α.app T.obj₃ ≫ (localizerMorphism C).functor.map u = c := hu
+  replace hu : α.app T.obj₃ ≫ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.map u = c := hu
   have hiso : IsIso u := isIso_of_comp_map_eq (α.app T.obj₃) (hα _) c hc u hu
   subst hu
-  replace hc₂ : T.mor₂ ≫ α.app T.obj₃ ≫ (localizerMorphism C).functor.map u =
-      α.app T.obj₂ ≫ (localizerMorphism C).functor.map g₂ := hc₂
+  replace hc₂ : T.mor₂ ≫ α.app T.obj₃ ≫ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.map u =
+      α.app T.obj₂ ≫ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.map g₂ := hc₂
   replace hc₃ : T.mor₃ ≫ (α.app T.obj₁)⟦(1 : ℤ)⟧' =
-      (α.app T.obj₃ ≫ (localizerMorphism C).functor.map u) ≫
-        (localizerMorphism C).functor.map g₃ ≫
-          ((localizerMorphism C).functor.commShiftIso 1).hom.app (F.obj T.obj₁) := hc₃
+      (α.app T.obj₃ ≫ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.map u) ≫
+        (_root_.HomotopyCategory.Plus.localizerMorphism C).functor.map g₃ ≫
+          ((_root_.HomotopyCategory.Plus.localizerMorphism C).functor.commShiftIso 1).hom.app (F.obj T.obj₁) := hc₃
   refine isomorphic_distinguished _ hT' _ (Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _)
     (@asIso _ _ _ _ u hiso) ?_ ?_ ?_)
   · change F.map T.mor₁ ≫ 𝟙 (F.obj T.obj₂) = 𝟙 (F.obj T.obj₁) ≫ F.map T.mor₁
@@ -646,7 +648,7 @@ variable (C) in
 below complexes of injectives to the bounded below derived category. -/
 private noncomputable abbrev ιCompQh [HasDerivedCategory C] :
     HomotopyCategory.Plus (InjectiveObject C) ⥤ DerivedCategory.Plus C :=
-  (localizerMorphism C).functor ⋙ DerivedCategory.Plus.Qh
+  (_root_.HomotopyCategory.Plus.localizerMorphism C).functor ⋙ DerivedCategory.Plus.Qh
 
 variable [HasDerivedCategory C]
 
@@ -658,13 +660,13 @@ private lemma ιCompQh_map_bijective (X Y : HomotopyCategory.Plus (InjectiveObje
     Function.Bijective ((ιCompQh C).map : (X ⟶ Y) → _) :=
   (DerivedCategory.Plus.Qh_map_bijective_of_isKInjective _ _
       (isKInjective_localizerMorphism_functor_obj Y)).comp
-    ((Functor.FullyFaithful.ofFullyFaithful (localizerMorphism C).functor).map_bijective X Y)
+    ((Functor.FullyFaithful.ofFullyFaithful (_root_.HomotopyCategory.Plus.localizerMorphism C).functor).map_bijective X Y)
 
 section
 
 variable {F : HomotopyCategory.Plus C ⥤ HomotopyCategory.Plus (InjectiveObject C)}
-  {α : 𝟭 (HomotopyCategory.Plus C) ⟶ F ⋙ (localizerMorphism C).functor}
-  (hα : ∀ K, quasiIso C (α.app K))
+  {α : 𝟭 (HomotopyCategory.Plus C) ⟶ F ⋙ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor}
+  (hα : ∀ K, _root_.HomotopyCategory.Plus.quasiIso C (α.app K))
 
 include hα
 
@@ -673,7 +675,7 @@ which inverts the quasi-isomorphisms. -/
 private noncomputable def isoCompQh : DerivedCategory.Plus.Qh ≅ F ⋙ ιCompQh C :=
   have _ (K : HomotopyCategory.Plus C) :
       IsIso ((Functor.whiskerRight α DerivedCategory.Plus.Qh).app K) :=
-    Localization.inverts DerivedCategory.Plus.Qh (quasiIso C) _ (hα K)
+    Localization.inverts DerivedCategory.Plus.Qh (_root_.HomotopyCategory.Plus.quasiIso C) _ (hα K)
   have _ := NatIso.isIso_of_isIso_app (Functor.whiskerRight α DerivedCategory.Plus.Qh)
   (Functor.leftUnitor _).symm ≪≫ asIso (Functor.whiskerRight α DerivedCategory.Plus.Qh)
 
@@ -714,7 +716,7 @@ private theorem existsUnique_whiskerLeft_eq
     ∃! τ : j₁ ⟶ j₂,
       Functor.whiskerLeft DerivedCategory.Plus.Qh τ = e₁.hom ≫ e₂.inv :=
   have ff := Localization.fullyFaithfulWhiskeringLeft DerivedCategory.Plus.Qh
-    (quasiIso C) (HomotopyCategory.Plus (InjectiveObject C))
+    (_root_.HomotopyCategory.Plus.quasiIso C) (HomotopyCategory.Plus (InjectiveObject C))
   ⟨ff.preimage (X := j₁) (Y := j₂) (e₁.hom ≫ e₂.inv), ff.map_preimage _,
     fun _ hτ ↦ ff.map_injective (hτ.trans (ff.map_preimage _).symm)⟩
 
@@ -728,10 +730,10 @@ over `F`. -/
 @[stacks 05TK]
 public theorem exists_equivalence_and_existsUnique_lift_of_quasiIso
     (F : HomotopyCategory.Plus C ⥤ HomotopyCategory.Plus (InjectiveObject C))
-    (α : 𝟭 (HomotopyCategory.Plus C) ⟶ F ⋙ (localizerMorphism C).functor)
-    (hα : ∀ K, quasiIso C (α.app K)) :
+    (α : 𝟭 (HomotopyCategory.Plus C) ⟶ F ⋙ (_root_.HomotopyCategory.Plus.localizerMorphism C).functor)
+    (hα : ∀ K, _root_.HomotopyCategory.Plus.quasiIso C (α.app K)) :
     (∃ e : DerivedCategory.Plus C ≌ HomotopyCategory.Plus (InjectiveObject C),
-      e.inverse = (localizerMorphism C).functor ⋙ DerivedCategory.Plus.Qh ∧
+      e.inverse = (_root_.HomotopyCategory.Plus.localizerMorphism C).functor ⋙ DerivedCategory.Plus.Qh ∧
         Nonempty (DerivedCategory.Plus.Qh ⋙ e.functor ≅ F)) ∧
     ∀ (j₁ j₂ : DerivedCategory.Plus C ⥤ HomotopyCategory.Plus (InjectiveObject C))
       (e₁ : DerivedCategory.Plus.Qh ⋙ j₁ ≅ F) (e₂ : DerivedCategory.Plus.Qh ⋙ j₂ ≅ F),
@@ -1258,6 +1260,7 @@ equivalence `e` of [Stacks, Tag 05TK], whose `inverse` is `ι ⋙ Q` on the nose
 open CategoryTheory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D : Type*} [Category C] [Category D] [Abelian C] [Abelian D]
   [HasDerivedCategory C] [HasDerivedCategory D]
@@ -1305,3 +1308,4 @@ end CategoryTheory.Functor
 end
 
 end
+end Stacks

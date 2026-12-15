@@ -133,7 +133,7 @@ invertible. This is condition (4) of Stacks 0C16, which
 `Stacks.Discriminant.isInvertible_iff_exists_chart_dualizingModule_invertible` identifies with
 invertibility of `ω_{Y/X}` as a sheaf."]
 theorem exists_chart_dualizingModule_invertible_of_locallyQuasiFinite_syntomic
-    (hf : Syntomic f) :
+    (hf : AlgebraicGeometry.Syntomic f) :
     ∀ y : Y, ∃ (U : X.affineOpens) (V : Y.affineOpens) (hVU : V.val ≤ f ⁻¹ᵁ U.val), y ∈ V.val ∧
       letI : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U V hVU).hom.toAlgebra
       ∀ F : FiniteOpenFactorization.{u, u, u} Γ(X, U.val) Γ(Y, V.val),
@@ -141,7 +141,7 @@ theorem exists_chart_dualizingModule_invertible_of_locallyQuasiFinite_syntomic
   have : Flat f := AlgebraicGeometry.flat hf
   intro y
   obtain ⟨V, U, hyV, hVU, n, P, -⟩ :=
-    hasLocalSquareRelativeGlobalCompleteIntersection_of_locallyQuasiFinite_syntomic
+    AlgebraicGeometry.hasLocalSquareRelativeGlobalCompleteIntersection_of_locallyQuasiFinite_syntomic
       inferInstance hf y
   refine ⟨U, V, hVU, hyV, ?_⟩
   let : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U V hVU).hom.toAlgebra
@@ -158,7 +158,7 @@ theorem exists_chart_dualizingModule_invertible_of_locallyQuasiFinite_syntomic
 /-- The relative dualizing module of a locally quasi-finite syntomic morphism of locally
 Noetherian schemes is an invertible `𝒪_Y`-module, for any chart datum `ω` of `ω_{Y/X}` in the
 sense of Stacks 0BVG. -/
-theorem isInvertible_of_locallyQuasiFinite_syntomic (hf : Syntomic f)
+theorem isInvertible_of_locallyQuasiFinite_syntomic (hf : AlgebraicGeometry.Syntomic f)
     (ω : RelativeDualizingModuleData f) :
     Stacks.SheafOfModules.IsInvertible Y.presheaf
       (structureSheafRing Y.toRingedSpace).property ω.sheaf :=

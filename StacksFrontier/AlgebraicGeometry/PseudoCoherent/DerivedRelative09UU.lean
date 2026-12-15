@@ -91,10 +91,11 @@ same declaration.
 * [The Stacks Project, Lemma 17.6.1 (01AX)](https://stacks.math.columbia.edu/tag/01AX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -106,16 +107,16 @@ attribute [local instance] HasDerivedCategory.standard
 
 /-- The preimage of an affine open under a closed immersion is an affine open: the restricted
 morphism `i ∣_ W : i ⁻¹ᵁ W ⟶ W` is a closed immersion, hence affine, and `W` is affine. -/
-public theorem isAffineOpen_preimage_of_isClosedImmersion {X P : Scheme.{u}} (i : X ⟶ P)
-    [IsClosedImmersion i] {W : P.Opens} (hW : IsAffineOpen W) : IsAffineOpen (i ⁻¹ᵁ W) :=
-  have : IsAffine (W : Scheme.{u}) := hW
-  isAffine_of_isAffineHom (i ∣_ W)
+public theorem isAffineOpen_preimage_of_isClosedImmersion {X P : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ P)
+    [AlgebraicGeometry.IsClosedImmersion i] {W : P.Opens} (hW : AlgebraicGeometry.IsAffineOpen W) : AlgebraicGeometry.IsAffineOpen (i ⁻¹ᵁ W) :=
+  have : AlgebraicGeometry.IsAffine (W : AlgebraicGeometry.Scheme.{u}) := hW
+  AlgebraicGeometry.isAffine_of_isAffineHom (i ∣_ W)
 
 /-- If an open `W` of `P` lies over an open `T` of `S` for `p : P ⟶ S`, then `i ⁻¹ᵁ W` lies over
 `T` for `i ≫ p`. -/
-public theorem preimage_le_comp_preimage {X P S : Scheme.{u}} (i : X ⟶ P) (p : P ⟶ S)
+public theorem preimage_le_comp_preimage {X P S : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ P) (p : P ⟶ S)
     {W : P.Opens} {T : S.Opens} (h : W ≤ p ⁻¹ᵁ T) : i ⁻¹ᵁ W ≤ (i ≫ p) ⁻¹ᵁ T := by
-  rw [Scheme.Hom.comp_preimage]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_preimage]
   exact fun x hx => h hx
 
 /-- The restriction of `i` over an open `W` of `P`, followed by the restriction of `p` from `W` to
@@ -123,14 +124,15 @@ an open `T` of `S` containing its image, is the restriction of `i ≫ p` from `i
 
 Both sides become `(i ⁻¹ᵁ W).ι ≫ i ≫ p` after composing with the inclusion of `T`, which is a
 monomorphism. -/
-public theorem morphismRestrict_comp_resLE {X P S : Scheme.{u}} (i : X ⟶ P) (p : P ⟶ S)
+public theorem morphismRestrict_comp_resLE {X P S : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ P) (p : P ⟶ S)
     {W : P.Opens} {T : S.Opens} (h : W ≤ p ⁻¹ᵁ T) :
     (i ∣_ W) ≫ p.resLE T W h =
       (i ≫ p).resLE T (i ⁻¹ᵁ W) (preimage_le_comp_preimage i p h) := by
-  rw [← cancel_mono T.ι, Category.assoc, Scheme.Hom.resLE_comp_ι, Scheme.Hom.resLE_comp_ι,
-    ← Category.assoc, morphismRestrict_ι, Category.assoc]
+  rw [← cancel_mono T.ι, Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι,
+    ← Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-! ### The restriction square on derived categories -/
 
@@ -144,19 +146,19 @@ restriction along an open immersion is exact — so each descends to the derived
 identified with the derived functor of the composite by
 `CategoryTheory.Functor.mapDerivedCategoryCompIso`, the left leg along the square itself and the
 right leg along the identity isomorphism. -/
-public def derivedRestrictPushforwardIso {X P : Scheme.{u}} (i : X ⟶ P) [IsClosedImmersion i]
+public def derivedRestrictPushforwardIso {X P : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ P) [AlgebraicGeometry.IsClosedImmersion i]
     (W : P.Opens) :
-    (pushforward i).mapDerivedCategory ⋙ (restrictFunctor W.ι).mapDerivedCategory ≅
-      (restrictFunctor (i ⁻¹ᵁ W).ι).mapDerivedCategory ⋙
-        (pushforward (i ∣_ W)).mapDerivedCategory := by
-  have : PreservesFiniteLimits (restrictFunctor (i ⁻¹ᵁ W).ι ⋙ pushforward (i ∣_ W)) :=
+    (AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory ⋙ (AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).mapDerivedCategory ≅
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor (i ⁻¹ᵁ W).ι).mapDerivedCategory ⋙
+        (AlgebraicGeometry.Scheme.Modules.pushforward (i ∣_ W)).mapDerivedCategory := by
+  have : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.restrictFunctor (i ⁻¹ᵁ W).ι ⋙ AlgebraicGeometry.Scheme.Modules.pushforward (i ∣_ W)) :=
     comp_preservesFiniteLimits _ _
-  have : PreservesFiniteColimits (restrictFunctor (i ⁻¹ᵁ W).ι ⋙ pushforward (i ∣_ W)) :=
+  have : PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.restrictFunctor (i ⁻¹ᵁ W).ι ⋙ AlgebraicGeometry.Scheme.Modules.pushforward (i ∣_ W)) :=
     comp_preservesFiniteColimits _ _
-  exact Functor.mapDerivedCategoryCompIsoOfCompIso
+  exact CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
       (Stacks.AlgebraicGeometry.AffinePushforward.restrictPushforwardIso i W) ≪≫
-    (Functor.mapDerivedCategoryCompIsoOfCompIso
-      (Iso.refl (restrictFunctor (i ⁻¹ᵁ W).ι ⋙ pushforward (i ∣_ W)))).symm
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
+      (Iso.refl (AlgebraicGeometry.Scheme.Modules.restrictFunctor (i ⁻¹ᵁ W).ι ⋙ AlgebraicGeometry.Scheme.Modules.pushforward (i ∣_ W)))).symm
 
 /-- **The local condition of Stacks 09UI crosses the restriction square.** Let `i : X ⟶ P` be a
 closed immersion, let `W` be an open of `P` and let `e : W ⟶ Y` be a closed immersion. Then
@@ -168,18 +170,18 @@ Both conditions unfold, by
 `AlgebraicGeometry.Scheme.Modules.isPseudoCoherentFromAfterPushforward_comp_iff`, to sheaf-level
 `m`-pseudo-coherence of `e_*` applied to the two corners of the derived restriction square
 `AlgebraicGeometry.Scheme.Modules.derivedRestrictPushforwardIso`, which are isomorphic. -/
-public theorem isPseudoCoherentFromAfterPushforward_morphismRestrict_iff {X P Y : Scheme.{u}}
-    (i : X ⟶ P) [IsClosedImmersion i] (W : P.Opens) (e : (W : Scheme.{u}) ⟶ Y)
-    [IsClosedImmersion e] (E : DerivedCategory X.Modules) (m : ℤ) :
+public theorem isPseudoCoherentFromAfterPushforward_morphismRestrict_iff {X P Y : AlgebraicGeometry.Scheme.{u}}
+    (i : X ⟶ P) [AlgebraicGeometry.IsClosedImmersion i] (W : P.Opens) (e : (W : AlgebraicGeometry.Scheme.{u}) ⟶ Y)
+    [AlgebraicGeometry.IsClosedImmersion e] (E : DerivedCategory X.Modules) (m : ℤ) :
     IsPseudoCoherentFromAfterPushforward e
-        ((restrictFunctor W.ι).mapDerivedCategory.obj
-          ((pushforward i).mapDerivedCategory.obj E)) m ↔
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).mapDerivedCategory.obj
+          ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.obj E)) m ↔
       IsPseudoCoherentFromAfterPushforward ((i ∣_ W) ≫ e)
-        ((restrictFunctor (i ⁻¹ᵁ W).ι).mapDerivedCategory.obj E) m := by
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (i ⁻¹ᵁ W).ι).mapDerivedCategory.obj E) m := by
   rw [isPseudoCoherentFromAfterPushforward_iff, isPseudoCoherentFromAfterPushforward_comp_iff]
-  exact ⟨fun h => h.of_iso ((pushforward e).mapDerivedCategory.mapIso
+  exact ⟨fun h => h.of_iso ((AlgebraicGeometry.Scheme.Modules.pushforward e).mapDerivedCategory.mapIso
       ((derivedRestrictPushforwardIso i W).app E)),
-    fun h => h.of_iso ((pushforward e).mapDerivedCategory.mapIso
+    fun h => h.of_iso ((AlgebraicGeometry.Scheme.Modules.pushforward e).mapDerivedCategory.mapIso
       ((derivedRestrictPushforwardIso i W).app E).symm)⟩
 
 end Scheme.Modules
@@ -202,17 +204,17 @@ space over `T`, which need not factor through `W` at all. Choose any closed imme
 `AlgebraicGeometry.exists_isClosedImmersion_affineSpace_resLE`; Stacks 09VC in the form
 `AlgebraicGeometry.Scheme.Modules.isPseudoCoherentFrom_some_iff_forall_fin` moves the hypothesis
 onto `(i ∣_ W) ≫ e`, and the restriction square carries it back onto `e`. -/
-public theorem isPseudoCoherentFromOnAffinePair_pushforward_iff {X P S : Scheme.{u}} (i : X ⟶ P)
-    (p : P ⟶ S) [IsClosedImmersion i] [LocallyOfFiniteType p] (E : DerivedCategory X.Modules)
+public theorem isPseudoCoherentFromOnAffinePair_pushforward_iff {X P S : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ P)
+    (p : P ⟶ S) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.LocallyOfFiniteType p] (E : DerivedCategory X.Modules)
     (m : ℤ) (W : P.affineOpens) (T : S.affineOpens) (hWT : W.val ≤ p ⁻¹ᵁ T.val) :
-    (i ≫ p).IsPseudoCoherentFromOnAffinePair E m
+    (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFromOnAffinePair (i ≫ p) E m
         ⟨i ⁻¹ᵁ W.val, isAffineOpen_preimage_of_isClosedImmersion i W.property⟩ T
-        (preimage_le_comp_preimage i p hWT) ↔
-      p.IsPseudoCoherentFromOnAffinePair
-        ((Scheme.Modules.pushforward i).mapDerivedCategory.obj E) m W T hWT := by
-  have hWaff : IsAffine (W.val : Scheme.{u}) := W.property
-  have hTaff : IsAffine (T.val : Scheme.{u}) := T.property
-  have hVaff : IsAffine ((i ⁻¹ᵁ W.val : X.Opens) : Scheme.{u}) :=
+        (preimage_le_comp_preimage i p hWT)) ↔
+      (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFromOnAffinePair p
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.obj E) m W T hWT) := by
+  have hWaff : AlgebraicGeometry.IsAffine (W.val : AlgebraicGeometry.Scheme.{u}) := W.property
+  have hTaff : AlgebraicGeometry.IsAffine (T.val : AlgebraicGeometry.Scheme.{u}) := T.property
+  have hVaff : AlgebraicGeometry.IsAffine ((i ⁻¹ᵁ W.val : X.Opens) : AlgebraicGeometry.Scheme.{u}) :=
     isAffineOpen_preimage_of_isClosedImmersion i W.property
   have := locallyOfFiniteType_resLE (i ≫ p) T.val (i ⁻¹ᵁ W.val)
     (preimage_le_comp_preimage i p hWT)
@@ -256,15 +258,15 @@ image. Those preimages are affine by
 (`AlgebraicGeometry.Scheme.Hom.preimage_iSup`). -/
 @[sga "6 III 2.1" "special case"]
 public theorem Scheme.Hom.isPseudoCoherentFrom_iff_pushforwardMapDerivedCategory
-    {X P S : Scheme.{u}} (i : X ⟶ P) (p : P ⟶ S) [IsClosedImmersion i] [LocallyOfFiniteType p]
+    {X P S : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ P) (p : P ⟶ S) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.LocallyOfFiniteType p]
     (E : DerivedCategory X.Modules) (m : ℤ) :
-    (i ≫ p).IsPseudoCoherentFrom E m ↔
-      p.IsPseudoCoherentFrom ((Scheme.Modules.pushforward i).mapDerivedCategory.obj E) m := by
+    (IsPseudoCoherentFrom (i ≫ p) E m) ↔
+      (IsPseudoCoherentFrom p ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.obj E) m) := by
   refine ⟨fun h => Scheme.Hom.isPseudoCoherentFrom_of_forall_affinePair p _ m fun W T hWT =>
     (isPseudoCoherentFromOnAffinePair_pushforward_iff i p E m W T hWT).mp
       (Scheme.Hom.isPseudoCoherentFromOnAffinePair_of_isPseudoCoherentFrom (i ≫ p) h _ T _),
     fun h => ?_⟩
-  refine ⟨S.affineOpens, id, iSup_affineOpens_eq_top S, fun T => ?_⟩
+  refine ⟨S.affineOpens, id, AlgebraicGeometry.iSup_affineOpens_eq_top S, fun T => ?_⟩
   refine ⟨{W : P.affineOpens // W.val ≤ p ⁻¹ᵁ (T : S.Opens)},
     fun W => ⟨i ⁻¹ᵁ W.val.val, isAffineOpen_preimage_of_isClosedImmersion i W.val.property⟩, ?_,
         fun W => ?_⟩
@@ -273,7 +275,7 @@ public theorem Scheme.Hom.isPseudoCoherentFrom_iff_pushforwardMapDerivedCategory
             (⨆ W : {W : P.affineOpens // W.val ≤ p ⁻¹ᵁ (T : S.Opens)}, (W.val.val : P.Opens)) :=
           (i.preimage_iSup _).symm
       _ = i ⁻¹ᵁ (p ⁻¹ᵁ (T : S.Opens)) := by rw [iSup_affineOpens_subtype_eq]
-      _ = (i ≫ p) ⁻¹ᵁ (T : S.Opens) := (Scheme.Hom.comp_preimage i p _).symm
+      _ = (i ≫ p) ⁻¹ᵁ (T : S.Opens) := (AlgebraicGeometry.Scheme.Hom.comp_preimage i p _).symm
   · exact ⟨preimage_le_comp_preimage i p W.property,
       (isPseudoCoherentFromOnAffinePair_pushforward_iff i p E m W.val T W.property).mpr
         (Scheme.Hom.isPseudoCoherentFromOnAffinePair_of_isPseudoCoherentFrom p h W.val T
@@ -293,13 +295,13 @@ exact `i_*` induces on derived categories; relative `m`-pseudo-coherence depends
 isomorphism class of its argument. -/
 @[stacks 09UU "the equivalence of clauses (1) and (2), at a closed immersion",
   sga "6 III 2.1" "special case"]
-public theorem Scheme.Hom.isPseudoCoherentFrom_iff_derivedPushforwardRelative {X P S : Scheme.{u}}
-    (i : X ⟶ P) (p : P ⟶ S) [IsClosedImmersion i] [LocallyOfFiniteType p]
+public theorem Scheme.Hom.isPseudoCoherentFrom_iff_derivedPushforwardRelative {X P S : AlgebraicGeometry.Scheme.{u}}
+    (i : X ⟶ P) (p : P ⟶ S) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.LocallyOfFiniteType p]
     (E : DerivedCategory X.Modules) (m : ℤ) :
-    (i ≫ p).IsPseudoCoherentFrom E m ↔
-      p.IsPseudoCoherentFrom
+    (IsPseudoCoherentFrom (i ≫ p) E m) ↔
+      (IsPseudoCoherentFrom p
         ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
-          i.toLRSHom.toShHom).obj E) m :=
+          i.toLRSHom.toShHom).obj E) m) :=
   (Scheme.Hom.isPseudoCoherentFrom_iff_pushforwardMapDerivedCategory i p E m).trans
     ⟨fun h => Scheme.Hom.IsPseudoCoherentFrom.of_iso p h
         ((Stacks.ClosedImmersion.derivedPushforwardIsoMapDerivedCategoryOfSchemes i).app E).symm,
@@ -309,3 +311,4 @@ public theorem Scheme.Hom.isPseudoCoherentFrom_iff_derivedPushforwardRelative {X
 end AlgebraicGeometry
 
 end
+end Stacks

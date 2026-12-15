@@ -46,6 +46,7 @@ are closed under extensions.
 * [The Stacks Project, Tag 0953](https://stacks.math.columbia.edu/tag/0953)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped Pointwise
@@ -265,3 +266,4 @@ theorem torsionBySet_quotient_primaryComponent_eq_bot_and_isIPowerTorsion_of_exa
   exact exists_pos_pow_smul_eq_zero hk
 
 end
+end Stacks

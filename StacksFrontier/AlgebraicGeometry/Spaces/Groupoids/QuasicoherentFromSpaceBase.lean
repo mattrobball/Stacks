@@ -135,15 +135,17 @@ The module universe is the universe of the structure rings, because
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
   {X : AlgebraicSpaces B S hS}
 
@@ -231,13 +233,13 @@ theorem spaceBaseDescent_cocycle (φ : G.objects ⟶ X) (hφ : G.target ≫ φ =
       G.comp ≫ G.source ≫ φ := e₂₃.trans (e₃₄.trans e₄₅)
   have c₃₅ : pullbackTransport M e₂₃ ≫ pullbackTransport M e₃₄ ≫
       pullbackTransport M e₄₅ = pullbackTransport M e₂₅ :=
-    (comp₂_congr rfl (pullbackTransport_comp M e₃₄ e₄₅ (e₃₄.trans e₄₅))).trans
+    (CategoryTheory.comp₂_congr rfl (pullbackTransport_comp M e₃₄ e₄₅ (e₃₄.trans e₄₅))).trans
       (pullbackTransport_comp M e₂₃ (e₃₄.trans e₄₅) e₂₅)
   have chain : pullbackTransport M e₀₁ ≫ pullbackTransport M e₁₂ ≫
       pullbackTransport M e₂₃ ≫ pullbackTransport M e₃₄ ≫ pullbackTransport M e₄₅ =
       pullbackTransport M e₀₅ :=
-    (comp₃_congr rfl rfl c₃₅).trans
-      ((comp₂_congr rfl (pullbackTransport_comp M e₁₂ e₂₅ (e₁₂.trans e₂₅))).trans
+    (CategoryTheory.comp₃_congr rfl rfl c₃₅).trans
+      ((CategoryTheory.comp₂_congr rfl (pullbackTransport_comp M e₁₂ e₂₅ (e₁₂.trans e₂₅))).trans
         (pullbackTransport_comp M e₀₁ (e₁₂.trans e₂₅) e₀₅))
   rw [groupoidPullbackTransition_eq_transitionReindex,
     transitionReindex_eq_modulePullbackReindex, groupoidTransitionComposite_eq,
@@ -265,7 +267,7 @@ theorem spaceBaseDescent_cocycle (φ : G.objects ⟶ X) (hφ : G.target ≫ φ =
           modulePullbackFlatten' φ K₄ K₅
             (pullbackTransport ((modulePullback B S hS φ).obj M)
               (GroupoidInAlgebraicSpaces.comp_comp_source G).symm) :=
-        comp₅_congr
+        CategoryTheory.comp₅_congr
           (modulePullbackFlatten'_pullbackTransport φ K₀ K₁
             (GroupoidInAlgebraicSpaces.comp_comp_target G) M e₀₁).symm
           (modulePullbackFlatten'_reindex_spaceBaseDescent B S hS G φ hφ M
@@ -299,7 +301,7 @@ theorem spaceBaseDescent_cocycle (φ : G.objects ⟶ X) (hφ : G.target ≫ φ =
                 (spaceBaseDescent B S hS G φ hφ M)) ≫
             pullbackTransport ((modulePullback B S hS φ).obj M)
               (GroupoidInAlgebraicSpaces.comp_comp_source G).symm) :=
-        congrArg (modulePullbackFlatten' φ K₀ K₅) (comp_assoc₅ _ _ _ _ _).symm
+        congrArg (modulePullbackFlatten' φ K₀ K₅) (CategoryTheory.comp_assoc₅ _ _ _ _ _).symm
 
 /-- **The unit condition of Stacks 0441 for the canonical transition morphism.** -/
 theorem spaceBaseDescent_unit (φ : G.objects ⟶ X) (hφ : G.target ≫ φ = G.source ≫ φ)
@@ -340,7 +342,7 @@ together with its canonical transition morphism is a quasi-coherent module on th
 a target which is an algebraic space"]
 def quasicoherentModuleOfSpaceBase (φ : G.objects ⟶ X)
     (hφ : G.target ≫ φ = G.source ≫ φ) (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) : QuasicoherentModule B S hS G where
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) : QuasicoherentModule B S hS G where
   F := ⟨(modulePullback B S hS φ).obj M,
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS φ M hM⟩
   alpha := spaceBaseDescent B S hS G φ hφ M
@@ -351,7 +353,7 @@ def quasicoherentModuleOfSpaceBase (φ : G.objects ⟶ X)
 `φ^*ℱ`. -/
 theorem quasicoherentModuleOfSpaceBase_F_obj (φ : G.objects ⟶ X)
     (hφ : G.target ≫ φ = G.source ≫ φ)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite) :
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     (quasicoherentModuleOfSpaceBase B S hS G φ hφ M hM).F.obj =
       (modulePullback B S hS φ).obj M :=
   rfl
@@ -365,7 +367,7 @@ groupoid is stated through these two projections, and the equation must be reach
 with them rather than by a conversion — see the implementation notes. -/
 theorem quasicoherentModuleOfSpaceBase_alpha (φ : G.objects ⟶ X)
     (hφ : G.target ≫ φ = G.source ≫ φ)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite) :
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     (quasicoherentModuleOfSpaceBase B S hS G φ hφ M hM).alpha =
       spaceBaseDescent B S hS G φ hφ M :=
   rfl
@@ -391,3 +393,4 @@ theorem quasicoherentModuleOfSpaceBase_comm (φ : G.objects ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

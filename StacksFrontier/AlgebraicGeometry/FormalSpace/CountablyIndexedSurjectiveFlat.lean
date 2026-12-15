@@ -82,13 +82,15 @@ Representable flatness is taken apart into its two components rather than used t
 * [Stacks Project, Tag 0AKS](https://stacks.math.columbia.edu/tag/0AKS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v v' w
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A monotone sequence dominating a given one -/
 
@@ -161,28 +163,28 @@ private noncomputable def isColimit_of_sequence_factors
 factors through a closed immersion factors through it: the ideal of the closed immersion is
 carried to zero on coordinate rings after the injection, hence before it. -/
 private theorem exists_factor_through_closedImmersion_of_injective
-    {P A C Z : Scheme.{u}} [IsAffine Z]
+    {P A C Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z]
     (p : P ⟶ A) (a : A ⟶ Z) (b : P ⟶ C) (c : C ⟶ Z)
     [_root_.AlgebraicGeometry.IsClosedImmersion c] (hp : Function.Injective p.appTop.hom)
     (h : p ≫ a = b ≫ c) : ∃ g : A ⟶ C, g ≫ c = a := by
   have hker : c.ker ≤ a.ker := by
     have heq : (p ≫ a).ker = a.ker := by
-      rw [Scheme.ker_of_isAffine, Scheme.ker_of_isAffine]
+      rw [AlgebraicGeometry.Scheme.ker_of_isAffine, AlgebraicGeometry.Scheme.ker_of_isAffine]
       congr 1
-      simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
         RingHom.ker_comp_of_injective a.appTop.hom hp
     rw [← heq, h]
-    exact Scheme.Hom.le_ker_comp b c
-  exact ⟨IsClosedImmersion.lift c a hker, IsClosedImmersion.lift_fac c a hker⟩
+    exact AlgebraicGeometry.Scheme.Hom.le_ker_comp b c
+  exact ⟨AlgebraicGeometry.IsClosedImmersion.lift c a hker, AlgebraicGeometry.IsClosedImmersion.lift_fac c a hker⟩
 
 /-- The previous lemma inside the big fppf category over `S`: the factorisation of schemes
 produced there has a source and target in the site, so it is the image of a morphism of the
 site, and it respects the structure morphisms because its composite with a closed immersion
 over `S` does. -/
 private theorem exists_factor_over_closedImmersion_of_injective
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {P A C Z : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Z)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z)]
     (p : P ⟶ A) (a : A ⟶ Z) (b : P ⟶ C) (c : C ⟶ Z)
     (hc : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map c))
@@ -209,11 +211,11 @@ private theorem exists_factor_over_closedImmersion_of_injective
 every represented base change of it is an isomorphism of the site, hence étale. This is
 `AlgebraicGeometry.relative_etale_id` for an arbitrary isomorphism. -/
 private theorem relative_etale_of_isIso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {T : BigFppfOver B S hS} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)}
     (e : (uliftYoneda.{u + 1}).obj T ⟶ F) [IsIso e] :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}) e := by
   refine ⟨Functor.relativelyRepresentable.of_isIso (uliftYoneda.{u + 1}) _, ?_⟩
   intro Z W g fst snd hpb
@@ -235,20 +237,20 @@ surjectivity of `f` on points, transported along the base change (**Stacks 0GHR*
 down to the scheme morphism by **Stacks 03H5**; the two together are faithful flatness by
 **Stacks 00HQ**. -/
 public theorem faithfullyFlat_of_isPullback_of_surjective_flat
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hrep : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS f.hom)
     (hsurj : IsSurjective B S hS f)
     (hflat : Space.HasPropertyULift.{u + 1} B S hS
       (fun _ _ a ↦ Space.HoldsOnEveryEtaleChartULift.{u + 1} B S hS
-        (@AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u}) a.hom) f.hom hrep)
+        (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) a.hom) f.hom hrep)
     {U V : BigFppfOver B S hS}
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-    {p : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X} {q : V ⟶ U}
-    {g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ Y}
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    {p : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X} {q : V ⟶ U}
+    {g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ Y}
     (sq : IsPullback p
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q) f g) :
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q) f g) :
     RingHom.FaithfullyFlat (((BigFppfOver.toScheme B S hS).map q).appTop).hom := by
   let := hU
   let := hV
@@ -256,7 +258,7 @@ public theorem faithfullyFlat_of_isPullback_of_surjective_flat
   let eV := sheafifiedYonedaObjIso B S hS V
   -- flatness, from the every-étale-chart condition read on the comparison isomorphism
   have hps : IsPullback
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q).hom p.hom g.hom f.hom :=
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q).hom p.hom g.hom f.hom :=
     sq.flip.map (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
   have hsq : IsPullback ((uliftYoneda.{u + 1}).map q) (eV.hom ≫ p.hom)
       (eU.hom ≫ g.hom) f.hom :=
@@ -268,10 +270,10 @@ public theorem faithfullyFlat_of_isPullback_of_surjective_flat
       (by rw [Category.comp_id]; exact hsq.isoPullback_hom_fst.symm)
   -- surjectivity, transported from `f` and pushed down to the scheme morphism
   have hsurjSheaf : IsSurjective B S hS
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q) :=
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q) :=
     IsSurjective.of_isPullback B S hS sq.flip hsurj
   have hnat : (uliftYoneda.{u + 1}).map q ≫ eU.hom = eV.hom ≫
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q).hom :=
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q).hom :=
     sheafifiedYonedaObjIso_naturality B S hS q
   have hinj : Function.Injective (Space.pointsMapULift.{u + 1} B S hS _ eU.hom) := by
     have h : Space.pointsMapULift.{u + 1} B S hS _ (inv eU.hom) ∘
@@ -302,7 +304,7 @@ stage of the presentation. This is
 `AlgebraicGeometry.exists_factor_through_thickening` with the quasi-compact algebraic space
 taken to be the presheaf represented by the object. -/
 private theorem factor_affine_stage_through_presentation
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (I : Type (u + 1)) [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (D : I ⥤ BigAffineFppf B S hS)
     (hD : ∀ ⦃i j : I⦄ (g : i ⟶ j),
@@ -310,19 +312,19 @@ private theorem factor_affine_stage_through_presentation
         ((BigAffineFppf.toScheme B S hS).map (D.map g)))
     (Z : FppfSheaf B S hS)
     (e : Z ≅ colimit (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ Z) :
-    ∃ i : I, ∃ k : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ Z) :
+    ∃ i : I, ∃ k : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
           ((BigAffineFppf.inclusion B S hS).obj (D.obj i)),
       k ≫ colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.inv = a := by
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.inv = a := by
   let J := BigFppfOver.topology B S hS
-  have hUobj : (Sheaf.sheafifiedYoneda J).obj U =
+  have hUobj : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj U =
       (presheafToSheaf J (Type (u + 1))).obj
         (yoneda.obj U ⋙ uliftFunctor.{u + 1, u}) := by
-    rw [Sheaf.sheafifiedYoneda_obj]
+    rw [CategoryTheory.Sheaf.sheafifiedYoneda_obj]
     rfl
   let eU := eqToIso hUobj
   obtain ⟨i, k, hk⟩ := AlgebraicGeometry.exists_factor_through_thickening
@@ -348,7 +350,7 @@ dominating the `λₙ` indexes a cofinal family of stages, and `Y` is its colimi
 The flatness hypothesis is the second component of
 `AlgebraicGeometry.FormalSpace.IsRepresentableFlat`. -/
 theorem isCountablyIndexed_target_of_surjective_flat
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hX : IsAffineFormalAlgebraicSpace B S hS X)
     (hY : IsAffineFormalAlgebraicSpace B S hS Y)
@@ -356,15 +358,15 @@ theorem isCountablyIndexed_target_of_surjective_flat
     (hsurj : IsSurjective B S hS f)
     (hflat : Space.HasPropertyULift.{u + 1} B S hS
       (fun _ _ a ↦ Space.HoldsOnEveryEtaleChartULift.{u + 1} B S hS
-        (@AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u}) a.hom) f.hom hrep)
+        (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) a.hom) f.hom hrep)
     (hXc : IsCountablyIndexed B S hS X) :
     IsCountablyIndexed B S hS Y := by
   classical
   let : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
-  let H := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let H := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let inc := BigAffineFppf.inclusion B S hS
   let T := BigFppfOver.toScheme B S hS
-  let FF := Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)
+  let FF := CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)
   obtain ⟨D_X, hD_X, ⟨eX⟩⟩ := hXc
   -- lift the index of the sequential presentation of `X` into `Type (u + 1)`
   let I_X := ULift.{u + 1, 0} ℕ
@@ -391,9 +393,9 @@ theorem isCountablyIndexed_target_of_surjective_flat
     have hm : Mono ((BigAffineFppf.toScheme B S hS).map (D_Y.map g)) := by
       let := (hD_Y g).1
       infer_instance
-    exact Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying _ T (inc.map (D_Y.map g)) hm
+    exact CategoryTheory.Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying _ T (inc.map (D_Y.map g)) hm
   have hιmono (i : I) : Mono (colimit.ι G i ≫ eY.inv) := by
-    let := Sheaf.mono_colimit_ι_of_mono_transition G hGmono i
+    let := CategoryTheory.Sheaf.mono_colimit_ι_of_mono_transition G hGmono i
     infer_instance
   -- step 1: each stage of `X` maps into a stage of `Y`
   have hsourceStageFactor (n : ℕ) :
@@ -415,11 +417,11 @@ theorem isCountablyIndexed_target_of_surjective_flat
         Function.Injective
           ((T.map (hRep.snd (colimit.ι G i ≫ eY.inv))).appTop).hom := by
     let ξ := colimit.ι G i ≫ eY.inv
-    have hU : IsAffine (T.obj (inc.obj (D_Y.obj i))) := (D_Y.obj i).property
-    have hpb : IsAffine (T.obj (hRep.pullback ξ)) := by
-      let : IsAffineHom (T.map (hRep.snd ξ)) := hfAffine.property_snd ξ
+    have hU : AlgebraicGeometry.IsAffine (T.obj (inc.obj (D_Y.obj i))) := (D_Y.obj i).property
+    have hpb : AlgebraicGeometry.IsAffine (T.obj (hRep.pullback ξ)) := by
+      let : AlgebraicGeometry.IsAffineHom (T.map (hRep.snd ξ)) := hfAffine.property_snd ξ
       let := hU
-      exact isAffine_of_isAffineHom (T.map (hRep.snd ξ))
+      exact AlgebraicGeometry.isAffine_of_isAffineHom (T.map (hRep.snd ξ))
     have hff := faithfullyFlat_of_isPullback_of_surjective_flat B S hS f hrep hsurj hflat
       hU hpb (hRep.isPullback ξ)
     obtain ⟨n, k, hk⟩ := factor_affine_stage_through_presentation B S hS I_X D_Xlift hD_Xlift
@@ -461,7 +463,7 @@ theorem isCountablyIndexed_target_of_surjective_flat
       rw [ha, hc]
       exact hb
     have hclosed : _root_.AlgebraicGeometry.IsClosedImmersion (T.map c) := (hD_Y (homOfLE hjk)).1
-    let : IsAffine (T.obj (inc.obj (D_Y.obj k₀))) := (D_Y.obj k₀).property
+    let : AlgebraicGeometry.IsAffine (T.obj (inc.obj (D_Y.obj k₀))) := (D_Y.obj k₀).property
     obtain ⟨q, hq⟩ := exists_factor_over_closedImmersion_of_injective
       B S hS p a b c hclosed (hfiberInjective i) hcomm
     refine ⟨n, H.map q, ?_⟩
@@ -479,10 +481,11 @@ theorem isCountablyIndexed_target_of_surjective_flat
       colimit.ι G i ≫ eY.inv
     simpa only [Category.assoc, colimit.w_assoc] using hk
   let hcolim := isColimit_of_sequence_factors G (colimit.cocone G) (colimit.isColimit G) s
-    (fun i => Sheaf.mono_colimit_ι_of_mono_transition G hGmono i) hcover
+    (fun i => CategoryTheory.Sheaf.mono_colimit_ι_of_mono_transition G hGmono i) hcover
   exact ⟨s ⋙ D_Y, fun _ _ g => hD_Y (s.map g),
     ⟨eY ≪≫ hcolim.coconePointUniqueUpToIso (colimit.isColimit (s ⋙ G))⟩⟩
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

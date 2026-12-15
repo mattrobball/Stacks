@@ -141,14 +141,14 @@ theorem isIso_tensorHom {M N M' N' : PresheafOfModules.{w}
     (hf : IsIso f) (hg : IsIso g) : IsIso (f ⊗ₘ g) :=
   Iso.isIso_hom (asIso f ⊗ᵢ asIso g)
 
-variable {A B : _root_.SheafOfModules.GradedAlgebra.{w, w}
+variable {A B : GradedAlgebra.{w, w}
   (TensorSheafification.structureSheaf O hO)}
 
 /-- Multiplying two homogeneous local sections and then comparing is comparing and then
 multiplying: the square of presheaves of modules which says that a unital homomorphism of sheaves
 of graded algebras preserves products in a fixed pair of degrees. -/
 theorem ofBilinear_mul_comp_unitalHom_app
-    (φ : _root_.SheafOfModules.GradedAlgebra.UnitalHom A B) (i j : ℤ)
+    (φ : GradedAlgebra.UnitalHom A B) (i j : ℤ)
     (mB : PresheafOfModules.tensorObj (B.piece i).val (B.piece j).val ⟶ (B.piece (i + j)).val)
     (hmB : ∀ (X : Cᵒᵖ) (x : (B.piece i).val.obj X) (y : (B.piece j).val.obj X),
       PresheafOfModules.Hom.app mB X (x ⊗ₜ[O.obj X] y) = (B.mul i j).app X x y) :
@@ -168,7 +168,7 @@ theorem ofBilinear_mul_comp_unitalHom_app
 is an epimorphism in their sum**, as soon as multiplication of the target in those two degrees is
 locally surjective: a local section of the target in degree `i + j` is then locally a sum of
 products of homogeneous sections, and each factor is already in the image. -/
-theorem epi_unitalHom_app_add (φ : _root_.SheafOfModules.GradedAlgebra.UnitalHom A B) (i j : ℤ)
+theorem epi_unitalHom_app_add (φ : GradedAlgebra.UnitalHom A B) (i j : ℤ)
     (hi : IsIso (φ.app i)) (hj : IsIso (φ.app j))
     (mB : PresheafOfModules.tensorObj (B.piece i).val (B.piece j).val ⟶ (B.piece (i + j)).val)
     (hmB : ∀ (X : Cᵒᵖ) (x : (B.piece i).val.obj X) (y : (B.piece j).val.obj X),

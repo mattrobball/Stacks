@@ -27,9 +27,10 @@ point to `𝔭` and the closed point to the closed point. The cardinality of `D`
 * [Stacks Project, Tag 0AP1](https://stacks.math.columbia.edu/tag/0AP1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing Cardinal
+open _root_.IsLocalRing _root_.Cardinal
 
 universe u
 
@@ -81,3 +82,4 @@ theorem exists_isAdicComplete_isDiscreteValuationRing_ker_eq {R : Type u} [CommR
 end IsLocalRing
 
 end
+end Stacks

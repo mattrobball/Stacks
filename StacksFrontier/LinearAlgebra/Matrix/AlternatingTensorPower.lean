@@ -62,11 +62,13 @@ identity index is `1`.
 * [Stacks Project, Tag 0A2L](https://stacks.math.columbia.edu/tag/0A2L)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Equiv Finset
 
 namespace Matrix
+open scoped _root_.Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n] (R : Type*) [CommRing R]
 
@@ -247,3 +249,4 @@ theorem altProj_mul_altProj :
 end Matrix
 
 end
+end Stacks

@@ -63,7 +63,7 @@ presentation to agree with the ring universe, which the sheaf-theoretic predicat
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry
 
 namespace Stacks.SheafOfModules
 
@@ -96,9 +96,9 @@ public theorem botTopologyOver {C : Type u} [Category.{v} C] (V : C) :
 /-- Quasi-coherence on the bottom topology supplies a global presentation after a
 split epimorphism over each object. -/
 public theorem splitPresentation_of_isQuasicoherent
-    (hX : X.J = ⊥) (hF : F.IsQuasicoherentOnSite) (V : X.C) :
+    (hX : X.J = ⊥) (hF : (IsQuasicoherentOnSite F)) (V : X.C) :
     ∃ (W : X.C) (f : W ⟶ V) (s : V ⟶ W),
-      s ≫ f = 𝟙 V ∧ (F.over W).HasGlobalPresentation := by
+      s ≫ f = 𝟙 V ∧ (HasGlobalPresentation (F.over W)) := by
   obtain ⟨I, W, f, hc, hpres⟩ := hF.locally_hasGlobalPresentation V
   obtain ⟨i, s, hs⟩ := splitArrow_of_bot_cover W f hX hc
   exact ⟨W i, f i, s, hs, hpres i⟩
@@ -321,10 +321,10 @@ private theorem isIso_homEquiv_symm_of_ulift {R S : Type k} [CommRing R] [CommRi
 
 private theorem baseChangeNat_isIso_unit {U V : X.C} (f : U ⟶ V) :
     IsIso ((baseChangeNat.{u,v,w,m} X f).app
-      (_root_.SheafOfModules.uliftForPresentation.{u,v,w,w,m}
+      (uliftForPresentation.{u,v,w,w,m}
         (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))) :=
   isIso_homEquiv_symm_of_ulift.{w,m} (X.O.obj.map f.op).hom
-    ((_root_.SheafOfModules.uliftForPresentation.{u,v,w,w,m}
+    ((uliftForPresentation.{u,v,w,w,m}
       (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))).val.map f.op)
     fun _ => rfl
 
@@ -343,18 +343,18 @@ private theorem siteEvaluation_preservesColimits_of_bot (hX : X.J = ⊥) (U : X.
 private theorem baseChangeNat_isIso_coproduct (hX : X.J = ⊥)
     {U V : X.C} (f : U ⟶ V) (I : Type (max w m))
     (P : _root_.SheafOfModules.{max w m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (ι : ∀ _ : I, _root_.SheafOfModules.uliftForPresentation.{u,v,w,w,m}
+    (ι : ∀ _ : I, uliftForPresentation.{u,v,w,w,m}
       (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⟶ P)
     (hP : IsColimit (Cofan.mk P ι)) :
     IsIso ((baseChangeNat X f).app P) := by
   let := siteEvaluation_preservesColimits_of_bot.{u,v,w,m} X hX (Opposite.op V)
   let := siteEvaluation_preservesColimits_of_bot.{u,v,w,m} X hX (Opposite.op U)
   let : IsIso (Functor.whiskerLeft
-      (Discrete.functor (fun _ : I => _root_.SheafOfModules.uliftForPresentation.{u,v,w,w,m}
+      (Discrete.functor (fun _ : I => uliftForPresentation.{u,v,w,w,m}
         (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
       (baseChangeNat X f)) := by
     let : ∀ i : Discrete I, IsIso ((Functor.whiskerLeft
-        (Discrete.functor (fun _ : I => _root_.SheafOfModules.uliftForPresentation.{u,v,w,w,m}
+        (Discrete.functor (fun _ : I => uliftForPresentation.{u,v,w,w,m}
           (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
         (baseChangeNat X f)).app i) :=
       fun _ => baseChangeNat_isIso_unit X f
@@ -362,7 +362,7 @@ private theorem baseChangeNat_isIso_coproduct (hX : X.J = ⊥)
   exact isIso_app_coconePt_of_preservesColimit
     (L := siteEvaluation X (Opposite.op V) ⋙ ModuleCat.extendScalars (X.O.obj.map f.op).hom)
     (L' := siteEvaluation X (Opposite.op U))
-    (Discrete.functor (fun _ : I => _root_.SheafOfModules.uliftForPresentation.{u,v,w,w,m}
+    (Discrete.functor (fun _ : I => uliftForPresentation.{u,v,w,w,m}
       (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
     (baseChangeNat X f) (Cofan.mk P ι) hP
 
@@ -396,7 +396,7 @@ private theorem baseChangeNat_isIso_ulift_iff
     (M : _root_.SheafOfModules.{max w m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     {U V : X.C} (f : U ⟶ V) :
     IsIso ((baseChangeNat X f).app
-      (_root_.SheafOfModules.uliftForPresentation.{u,v,w,max w m,k} M)) ↔
+      (uliftForPresentation.{u,v,w,max w m,k} M)) ↔
     IsIso ((baseChangeNat X f).app M) := by
   let := (X.O.obj.map f.op).hom.toAlgebra
   let e := TensorProduct.congr
@@ -405,9 +405,9 @@ private theorem baseChangeNat_isIso_ulift_iff
       (M := M.val.obj (Opposite.op V)))
   let c := (baseChangeNat X f).app M
   let c' := (baseChangeNat X f).app
-    (_root_.SheafOfModules.uliftForPresentation.{u,v,w,max w m,k} M)
+    (uliftForPresentation.{u,v,w,max w m,k} M)
   have he (z : (ModuleCat.extendScalars (X.O.obj.map f.op).hom).obj
-      ((_root_.SheafOfModules.uliftForPresentation.{u,v,w,max w m,k} M).val.obj (Opposite.op V))) :
+      ((uliftForPresentation.{u,v,w,max w m,k} M).val.obj (Opposite.op V))) :
       c (e z) = (c' z).down := by
     induction z using TensorProduct.inductionOn with
     | add x y hx hy =>
@@ -418,7 +418,7 @@ private theorem baseChangeNat_isIso_ulift_iff
       change c (a ⊗ₜ s.down) = (c' (a ⊗ₜ s)).down
       exact (baseChangeNat_apply_tmul X f M s.down a).trans
         (congrArg ULift.down (baseChangeNat_apply_tmul X f
-          (_root_.SheafOfModules.uliftForPresentation.{u,v,w,max w m,k} M) s a)).symm
+          (uliftForPresentation.{u,v,w,max w m,k} M) s a)).symm
   rw [ConcreteCategory.isIso_iff_bijective, ConcreteCategory.isIso_iff_bijective]
   constructor
   · rintro ⟨hi, hs⟩
@@ -447,7 +447,7 @@ private theorem baseChangeNat_isIso_ulift_iff
 
 private theorem baseChangeNat_isIso_of_globalPresentation
     (hX : X.J = ⊥) (M : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (hM : M.HasGlobalPresentation) {U V : X.C} (f : U ⟶ V) :
+    (hM : (HasGlobalPresentation M)) {U V : X.C} (f : U ⟶ V) :
     IsIso ((baseChangeNat.{u,v,w,0} X f).app M) := by
   obtain ⟨I, K, P, Q, ι, κ, hP, hQ, a, b, hab, hc⟩ := hM
   have := baseChangeNat_isIso_coproduct.{u,v,w,max u v w} X hX f I P ι hP.some
@@ -468,7 +468,7 @@ private theorem sliceRingedSite_J_eq_bot (hX : X.J = ⊥) (V : X.C) :
   rfl
 
 private theorem canonicalMap_isIso_of_isQuasicoherent
-    (hX : X.J = ⊥) (hF : F.IsQuasicoherentOnSite) {U V : X.C} (f : U ⟶ V) :
+    (hX : X.J = ⊥) (hF : (IsQuasicoherentOnSite F)) {U V : X.C} (f : U ⟶ V) :
     IsIso (canonicalMap X F f) := by
   obtain ⟨W, p, s, hs, hW⟩ := splitPresentation_of_isQuasicoherent X F hX hF V
   let Y := sliceRingedSite X W
@@ -480,7 +480,7 @@ private theorem canonicalMap_isIso_of_isQuasicoherent
 private noncomputable def terminalSectionHom (T : X.C) (hT : IsTerminal T)
     (M : _root_.SheafOfModules.{max w m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (x : M.val.obj (Opposite.op T)) :
-    _root_.SheafOfModules.uliftForPresentation.{u,v,w,w,m}
+    uliftForPresentation.{u,v,w,w,m}
       (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⟶ M where
   val := {
     app := fun Y => ModuleCat.ofHom (show
@@ -588,9 +588,9 @@ private theorem presentation_of_baseChange_isIso (hX : X.J = ⊥)
     (hM : ∀ (U : X.C), IsIso ((baseChangeNat X (hT.from U)).app M)) :
     ∃ (I K : Type (max w m))
       (P Q : _root_.SheafOfModules.{max w m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-      (ι : ∀ _ : I, _root_.SheafOfModules.uliftForPresentation.{u,v,w,w,m}
+      (ι : ∀ _ : I, uliftForPresentation.{u,v,w,w,m}
         (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⟶ P)
-      (κ : ∀ _ : K, _root_.SheafOfModules.uliftForPresentation.{u,v,w,w,m}
+      (κ : ∀ _ : K, uliftForPresentation.{u,v,w,w,m}
         (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⟶ Q),
       Nonempty (IsColimit (Cofan.mk P ι)) ∧ Nonempty (IsColimit (Cofan.mk Q κ)) ∧
       ∃ (a : Q ⟶ P) (b : P ⟶ M) (hab : a ≫ b = 0),
@@ -607,7 +607,7 @@ private theorem presentation_of_baseChange_isIso (hX : X.J = ⊥)
       (_root_.SheafOfModules.{max w m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
     fun J =>
       SheafOfModules.instHasColimitsOfShapeOfPresheafOfModulesObjFunctorOppositeRingCatIsSheaf _ _
-  let A := _root_.SheafOfModules.uliftForPresentation.{u,v,w,w,m}
+  let A := uliftForPresentation.{u,v,w,w,m}
     (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
   let I := M.val.obj (Opposite.op T)
   let P : _root_.SheafOfModules.{max w m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) :=
@@ -679,7 +679,7 @@ canonical base-change maps are isomorphisms. -/
 @[stacks 0GZN]
 public theorem isQuasicoherent_iff_canonicalMap_isIso
     (hX : X.J = ⊥) :
-    F.IsQuasicoherentOnSite ↔
+    (IsQuasicoherentOnSite F) ↔
       ∀ ⦃U V : X.C⦄ (f : U ⟶ V), IsIso (canonicalMap X F f) := by
   constructor
   · exact fun h _ _ f => canonicalMap_isIso_of_isQuasicoherent X F hX h f
@@ -694,7 +694,7 @@ public theorem isQuasicoherent_iff_canonicalMap_isIso
     · intro _
       let Y := sliceRingedSite X V
       have hY : Y.J = ⊥ := sliceRingedSite_J_eq_bot X hX _
-      let M := _root_.SheafOfModules.uliftForPresentation.{max u v,v,w,w,max u v w} (F.over V)
+      let M := uliftForPresentation.{max u v,v,w,w,max u v w} (F.over V)
       have hM (U : Y.C) : IsIso ((baseChangeNat Y (Over.mkIdTerminal.from U)).app M) := by
         apply (baseChangeNat_isIso_ulift_iff.{max u v,v,w,0,max u v w}
           Y (F.over V) _).mpr

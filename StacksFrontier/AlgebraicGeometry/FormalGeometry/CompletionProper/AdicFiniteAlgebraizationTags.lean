@@ -41,13 +41,15 @@ source.
 * [Stacks Project, Tag 0A42](https://stacks.math.columbia.edu/tag/0A42)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Grothendieck existence for finite sheaves of algebras -/
 
@@ -57,8 +59,8 @@ cartesian system of finite quasi-coherent algebra sheaves on the adic thickening
 member has proper relative spectrum is the pullback of a finite quasi-coherent algebra sheaf on `X`
 with proper relative spectrum. -/
 public theorem adicFiniteAlgebraAlgebraization_holds (A : Type u) [CommRing A]
-    [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] :
+    [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
     AdicFiniteAlgebraAlgebraization A I f :=
   adicFiniteAlgebraAlgebraization_of_hdata A I f
     fun hpullback B hqc hBtrans hMcoh hM0 P e =>
@@ -96,14 +98,14 @@ AlgebraicGeometry.exists_finite_algebraization_of_adicFiniteSystem is discharged
 AlgebraicGeometry.adicFiniteAlgebraAlgebraization_holds"]
 public theorem exists_finite_algebraization_of_adicFiniteSystem_holds
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
-    (Y : ℕ → Scheme.{u}) (y : ∀ n, Y n ⟶ adicBaseChange A I f n)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
+    (Y : ℕ → AlgebraicGeometry.Scheme.{u}) (y : ∀ n, Y n ⟶ adicBaseChange A I f n)
     (t : ∀ n, Y n ⟶ Y (n + 1))
     (hcart : ∀ n, IsPullback (t n) (y n) (y (n + 1)) (adicBaseChangeSucc A I f n))
-    (hfin : ∀ n, IsFinite (y n))
-    (hproper : IsProper (y 0 ≫ pullback.snd f (adicThickeningι A I 0))) :
-    ∃ (Z : Scheme.{u}) (a : Z ⟶ X), IsFinite a ∧ IsProper (a ≫ f) ∧
+    (hfin : ∀ n, AlgebraicGeometry.IsFinite (y n))
+    (hproper : AlgebraicGeometry.IsProper (y 0 ≫ pullback.snd f (adicThickeningι A I 0))) :
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (a : Z ⟶ X), AlgebraicGeometry.IsFinite a ∧ AlgebraicGeometry.IsProper (a ≫ f) ∧
       ∃ k : ∀ n, Y n ⟶ Z,
         (∀ n, IsPullback (k n) (y n ≫ pullback.snd f (adicThickeningι A I n)) (a ≫ f)
           (adicThickeningι A I n)) ∧
@@ -127,9 +129,9 @@ AlgebraicGeometry.adicFiniteAlgebraization_holds and \
 Stacks.AdicClosedSubschemeRigidity.adicRigidity"]
 public theorem existsUnique_algebraization_adicBaseChangeMap_holds
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A)
-    (hcomplete : IsAdicComplete I A) {X Y : Scheme.{u}}
-    (fX : X ⟶ Spec (.of A)) (fY : Y ⟶ Spec (.of A))
-    [IsProper fX] [IsSeparated fY] [LocallyOfFiniteType fY] [QuasiCompact fY]
+    (hcomplete : IsAdicComplete I A) {X Y : AlgebraicGeometry.Scheme.{u}}
+    (fX : X ⟶ AlgebraicGeometry.Spec (.of A)) (fY : Y ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.IsProper fX] [AlgebraicGeometry.IsSeparated fY] [AlgebraicGeometry.LocallyOfFiniteType fY] [AlgebraicGeometry.QuasiCompact fY]
     (g : ∀ n, adicBaseChange A I fX n ⟶ adicBaseChange A I fY n)
     (g_over : ∀ n, g n ≫ pullback.snd fY (adicThickeningι A I n) =
       pullback.snd fX (adicThickeningι A I n))
@@ -162,14 +164,14 @@ AlgebraicGeometry.adicFiniteAlgebraAlgebraization_holds, and its hrig binder by 
 AlgebraicGeometry.adicMorphismRigidity"]
 public theorem exists_closedImmersion_algebraization_of_isPullback_holds
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A)
-    (hcomplete : IsAdicComplete I A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
-    (Z : ℕ → Scheme.{u}) (j : ∀ n, Z n ⟶ adicBaseChange A I f n) (t : ∀ n, Z n ⟶ Z (n + 1))
+    (hcomplete : IsAdicComplete I A) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
+    (Z : ℕ → AlgebraicGeometry.Scheme.{u}) (j : ∀ n, Z n ⟶ adicBaseChange A I f n) (t : ∀ n, Z n ⟶ Z (n + 1))
     (hcart : ∀ n, IsPullback (t n) (j n) (j (n + 1)) (adicBaseChangeSucc A I f n))
-    (hclosed : IsClosedImmersion (j 0))
-    (hproper : IsProper (j 0 ≫ pullback.snd f (adicThickeningι A I 0))) :
-    ∃ (W : Scheme.{u}) (g : W ⟶ X) (k : ∀ n, Z n ⟶ W),
-      IsClosedImmersion g ∧ IsProper (g ≫ f) ∧
+    (hclosed : AlgebraicGeometry.IsClosedImmersion (j 0))
+    (hproper : AlgebraicGeometry.IsProper (j 0 ≫ pullback.snd f (adicThickeningι A I 0))) :
+    ∃ (W : AlgebraicGeometry.Scheme.{u}) (g : W ⟶ X) (k : ∀ n, Z n ⟶ W),
+      AlgebraicGeometry.IsClosedImmersion g ∧ AlgebraicGeometry.IsProper (g ≫ f) ∧
       (∀ n, IsPullback (k n) (j n ≫ pullback.snd f (adicThickeningι A I n)) (g ≫ f)
         (adicThickeningι A I n)) ∧
       (∀ n, k n ≫ g = j n ≫ pullback.fst f (adicThickeningι A I n)) ∧
@@ -183,3 +185,4 @@ public theorem exists_closedImmersion_algebraization_of_isPullback_holds
 end AlgebraicGeometry
 
 end
+end Stacks

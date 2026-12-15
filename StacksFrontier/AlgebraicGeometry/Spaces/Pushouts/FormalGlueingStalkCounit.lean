@@ -48,9 +48,10 @@ term mode: destructuring them with `obtain` against the goal exceeds the heartbe
 * [Stacks Project, Tag 05ER](https://stacks.math.columbia.edu/tag/05ER)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe u
 
@@ -64,8 +65,9 @@ theorem LocalizedModule.bijective_restrictScalars_map_powers_of_eq {R : Type*} [
   exact hb
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- If on the chart `V` the point set of `Z` is the zero locus of the `gᵢ`, every point of a chart
 `U` over `V` lying over the open complement of `Z` lies in the basic open of some restricted
@@ -95,7 +97,7 @@ theorem bijective_localPullbackGenericMap_of_chart (t : D.moduleGlueingData)
     (hy : y.image ∈
       Set.range (pointsMap B S hS (D.Z.preimage D.f).toFunctor (D.Z.preimage D.f).ι))
     (N₀ : SmallEtaleNeighborhood (geometricPointMap D.f y))
-    (hN₀ : IsAffine (chartScheme N₀.chart)) {r : ℕ}
+    (hN₀ : AlgebraicGeometry.IsAffine (chartScheme N₀.chart)) {r : ℕ}
     (g : Fin r → chartRing B S hS D.X D.algebraicSpace_X N₀.chart)
     (hg : chartPointsMap N₀.chart ⁻¹' Set.range (pointsMap B S hS D.Z.toFunctor D.Z.ι) =
       (chartScheme N₀.chart).zeroLocus (U := ⊤) (Set.range g))
@@ -106,8 +108,8 @@ theorem bijective_localPullbackGenericMap_of_chart (t : D.moduleGlueingData)
       (D.localN y t.obj) (D.localP y t.obj) (D.localQ y t.obj) (D.localA y t.obj)
       (D.localB y t.obj)) := by
   have hiso : IsIso t.obj.hom := t.property.1
-  have hl : t.obj.left.IsQuasicoherentOnSite := t.property.2.1
-  have hr : t.obj.right.IsQuasicoherentOnSite := t.property.2.2
+  have hl : (SheafOfModules.IsQuasicoherentOnSite t.obj.left) := t.property.2.1
+  have hr : (SheafOfModules.IsQuasicoherentOnSite t.obj.right) := t.property.2.2
   let fx : Fin r → D.localRingX y := fun i =>
     etaleLocalRingGerm B S hS D.X (geometricPointMap D.f y) (op N₀) (g i)
   let g' : Fin r → chartRing B S hS D.spaceY.obj D.spaceY.property U₀.chart := fun i =>
@@ -211,3 +213,4 @@ end FormalGlueingSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

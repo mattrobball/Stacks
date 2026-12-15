@@ -61,15 +61,17 @@ satisfying any property whatever.
 * [Stacks Project, Tag 07BG](https://stacks.math.columbia.edu/tag/07BG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.LisseEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The lisse-étale site of a scheme is subcanonical.** -/
 theorem subcanonical_topology (U : BigFppfOver B S hS) :
@@ -103,7 +105,7 @@ theorem hom_ext_of_isEmpty
   apply Over.OverMorphism.ext
   apply Over.OverMorphism.ext
   apply B.inclusion.map_injective
-  exact isInitialOfIsEmpty.hom_ext _ _
+  exact AlgebraicGeometry.isInitialOfIsEmpty.hom_ext _ _
 
 /-- An empty smooth object of the lisse-étale site of a scheme admits a morphism to any object:
 its underlying scheme is initial. -/
@@ -113,11 +115,11 @@ noncomputable def homOfIsEmpty
       ((toSchemes.{u, w} B S hS (schemeStack.{u, w} B S hS U)).obj V))] : V ⟶ W := by
   have : IsEmpty (B.inclusion.obj V.obj.left.left) := ‹IsEmpty _›
   let k := B.inclusion.preimage (X := V.obj.left.left) (Y := W.obj.left.left)
-    (isInitialOfIsEmpty.to _)
+    (AlgebraicGeometry.isInitialOfIsEmpty.to _)
   have hk : k ≫ W.obj.left.hom = V.obj.left.hom :=
-    B.inclusion.map_injective (isInitialOfIsEmpty.hom_ext _ _)
+    B.inclusion.map_injective (AlgebraicGeometry.isInitialOfIsEmpty.hom_ext _ _)
   exact ObjectProperty.homMk (Over.homMk (Over.homMk k hk)
-    (Over.OverMorphism.ext (B.inclusion.map_injective (isInitialOfIsEmpty.hom_ext _ _))))
+    (Over.OverMorphism.ext (B.inclusion.map_injective (AlgebraicGeometry.isInitialOfIsEmpty.hom_ext _ _))))
 
 /-- **The empty family covers an empty smooth object of the lisse-étale site of a scheme.** It is
 a chosen étale covering family of the big site, since the empty family of an empty scheme is
@@ -135,13 +137,13 @@ theorem bot_mem_topology_of_isEmpty
     exact i.elim
   have hE : IsCovering.{u, w} B S hS (schemeStack.{u, w} B S hS U) ⟨V, E⟩ := by
     refine ⟨⟨?_, ?_⟩, ?_⟩
-    · change (E.map G).presieve₀ ∈ Scheme.fppfPrecoverage.comap B.inclusion _
+    · change (E.map G).presieve₀ ∈ AlgebraicGeometry.Scheme.fppfPrecoverage.comap B.inclusion _
       rw [Precoverage.mem_comap_iff, ← PreZeroHypercover.presieve₀_map, hb]
-      exact Scheme.bot_mem_precoverage _ _
+      exact AlgebraicGeometry.Scheme.bot_mem_precoverage _ _
     · simp [E]
-    · change ((E.map G).map B.inclusion).presieve₀ ∈ Scheme.etalePrecoverage _
+    · change ((E.map G).map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.etalePrecoverage _
       rw [hb]
-      exact Scheme.bot_mem_precoverage _ _
+      exact AlgebraicGeometry.Scheme.bot_mem_precoverage _ _
   simpa [E] using (precoverage.{u, w} B S hS
     (schemeStack.{u, w} B S hS U)).generate_mem_toGrothendieck
       (R := E.presieve₀) ⟨E, rfl, hE⟩
@@ -149,3 +151,4 @@ theorem bot_mem_topology_of_isEmpty
 end AlgebraicGeometry.Stack.LisseEtale
 
 end
+end Stacks

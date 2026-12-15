@@ -65,13 +65,15 @@ assertions of a tag of its own.
   ring and of its strict henselisation are equivalent.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The fraction field of a strict henselisation of a normal local domain is algebraic over the
 fraction field of that domain.**
@@ -116,7 +118,7 @@ field of the scheme, and normality of the scheme makes that local ring integrall
 (`AlgebraicGeometry.IsNormal.stalk_normal`); so this is
 `AlgebraicGeometry.isAlgebraic_fractionField_of_isHenselization` at `A = 𝒪_{X,t}`. -/
 theorem isAlgebraic_functionField_fractionField_of_isHenselization_stalk
-    {X : Scheme.{u}} [IsIntegral X] [IsNormal X] (t : X)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsNormal X] (t : X)
     (κsep : Type u) [Field κsep] [Algebra (ResidueField ↥(X.presheaf.stalk t)) κsep]
     [IsSepClosure (ResidueField ↥(X.presheaf.stalk t)) κsep]
     (Ash : Type u) [CommRing Ash] [IsLocalRing Ash] [Algebra ↥(X.presheaf.stalk t) Ash]
@@ -139,8 +141,8 @@ scheme smooth over `k`, so this is the statement for one, and it is
 `AlgebraicGeometry.isAlgebraic_functionField_fractionField_of_isHenselization_stalk` with its
 normality hypothesis discharged. -/
 theorem isAlgebraic_functionField_fractionField_of_isHenselization_stalk_of_smooth
-    (k : Type u) [Field k] {X : Scheme.{u}} [IsIntegral X]
-    (f : X ⟶ Spec (CommRingCat.of k)) [Smooth f] (t : X)
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth f] (t : X)
     (κsep : Type u) [Field κsep] [Algebra (ResidueField ↥(X.presheaf.stalk t)) κsep]
     [IsSepClosure (ResidueField ↥(X.presheaf.stalk t)) κsep]
     (Ash : Type u) [CommRing Ash] [IsLocalRing Ash] [Algebra ↥(X.presheaf.stalk t) Ash]
@@ -150,7 +152,7 @@ theorem isAlgebraic_functionField_fractionField_of_isHenselization_stalk_of_smoo
     [Algebra X.functionField Ksh]
     [IsScalarTower ↥(X.presheaf.stalk t) X.functionField Ksh] :
     Algebra.IsAlgebraic X.functionField Ksh :=
-  have : IsNormal (Spec (CommRingCat.of k)) :=
+  have : IsNormal (AlgebraicGeometry.Spec (CommRingCat.of k)) :=
     isNormal_spec_iff.mpr (IsNormalRing.of_isIntegrallyClosed k)
   have : IsNormal X := isNormal_of_smooth f
   isAlgebraic_functionField_fractionField_of_isHenselization_stalk t κsep Ash Ksh
@@ -158,3 +160,4 @@ theorem isAlgebraic_functionField_fractionField_of_isHenselization_stalk_of_smoo
 end AlgebraicGeometry
 
 end
+end Stacks

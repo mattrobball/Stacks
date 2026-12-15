@@ -38,7 +38,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-variable {C S : Scheme.{u}} (j : S ⟶ C) [IsOpenImmersion j] [IsIntegral C] [IsIntegral S]
+variable {C S : Scheme.{u}} (j : S ⟶ C) [IsOpenImmersion j] [AlgebraicGeometry.IsIntegral C] [AlgebraicGeometry.IsIntegral S]
   [IsLocallyNoetherian C] [IsLocallyNoetherian S] [NoetherianSpace C]
 
 attribute [local instance] AlgebraicGeometry.isDominant_of_isOpenImmersion_of_isIntegral
@@ -54,7 +54,7 @@ omit [IsLocallyNoetherian C] [IsLocallyNoetherian S] [NoetherianSpace C] in
 of `u` in the function field of `S`. -/
 theorem dominantFunctionFieldMap_openUnitRationalFunction (u : Γ(S, ⊤)ˣ) :
     haveI : Nonempty (⊤ : S.Opens) := ⟨⟨Nonempty.some inferInstance, trivial⟩⟩
-    dominantFunctionFieldMap j (openUnitRationalFunction j u : C.functionField) =
+    AlgebraicGeometry.dominantFunctionFieldMap j (openUnitRationalFunction j u : C.functionField) =
       (S.germToFunctionField ⊤).hom (u : Γ(S, ⊤)) := by
   rw [← Stacks.Chow.functionFieldEquiv_openImmersion_eq_dominantFunctionFieldMap]
   exact RingEquiv.apply_symm_apply _ _
@@ -62,13 +62,13 @@ theorem dominantFunctionFieldMap_openUnitRationalFunction (u : Γ(S, ⊤)ˣ) :
 /-- The function field map of a dominant morphism sends the germ of a global section to the germ
 of its pullback. -/
 private theorem dominantFunctionFieldMap_germToFunctionField_top {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegral X] [IsIntegral Y] [IsDominant f] [Nonempty (⊤ : X.Opens)]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsDominant f] [Nonempty (⊤ : X.Opens)]
     [Nonempty (⊤ : Y.Opens)] (s : Γ(Y, ⊤)) :
-    dominantFunctionFieldMap f ((Y.germToFunctionField ⊤).hom s) =
+    AlgebraicGeometry.dominantFunctionFieldMap f ((Y.germToFunctionField ⊤).hom s) =
       (X.germToFunctionField ⊤).hom (f.appTop.hom s) := by
   obtain ⟨y⟩ : Nonempty X := inferInstance
   have h2 : f.appLE ⊤ ⊤ le_top = f.appTop := Scheme.Hom.appLE_eq_app f (U := ⊤)
-  have h3 := dominantFunctionFieldMap_germToFunctionField_of_mem f y ⊤ trivial ⊤ trivial le_top s
+  have h3 := AlgebraicGeometry.dominantFunctionFieldMap_germToFunctionField_of_mem f y ⊤ trivial ⊤ trivial le_top s
   rwa [h2] at h3
 
 /-- **The divisor of an invertible function on an open subcurve**, on the closed points of the
@@ -100,7 +100,7 @@ theorem openUnitDivisor_apply_eq_zero_of_mem_range (u : Γ(S, ⊤)ˣ) (b : close
 /-- **Invertible functions on `S` with trivial divisor are restrictions of invertible global
 functions** of the normal curve `C` (algebraic Hartogs). -/
 theorem exists_units_map_appTop_eq_of_openUnitDivisor_eq_zero {K : Type u} [Field K]
-    (g : C ⟶ Spec (.of K)) [IsCurve K g] [IsNormal C] (u : Γ(S, ⊤)ˣ)
+    (g : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K g] [AlgebraicGeometry.IsNormal C] (u : Γ(S, ⊤)ˣ)
     (hu : openUnitDivisor j (Additive.ofMul u) = 0) :
     ∃ s : Γ(C, ⊤)ˣ, Units.map j.appTop.hom.toMonoidHom s = u := by
   have : Nonempty (⊤ : S.Opens) := ⟨⟨Nonempty.some inferInstance, trivial⟩⟩
@@ -133,9 +133,9 @@ theorem openUnitDivisor_units_map_appTop (σ : C ⟶ C) (σS : S ⟶ S) [IsIso �
   · rw [openUnitDivisor_apply_eq_zero_of_mem_range j _ b hb,
       openUnitDivisor_apply_eq_zero_of_mem_range j _ b hb]
   have hf : (openUnitRationalFunction j (Units.map σS.appTop.hom.toMonoidHom u) :
-      C.functionField) = dominantFunctionFieldMap σ (openUnitRationalFunction j u) := by
+      C.functionField) = AlgebraicGeometry.dominantFunctionFieldMap σ (openUnitRationalFunction j u) := by
     apply (Stacks.Chow.functionFieldEquiv_openImmersion j).injective
-    have hc : dominantFunctionFieldMap (j ≫ σ) = dominantFunctionFieldMap (σS ≫ j) := by
+    have hc : AlgebraicGeometry.dominantFunctionFieldMap (j ≫ σ) = AlgebraicGeometry.dominantFunctionFieldMap (σS ≫ j) := by
       congr 1
       exact hcomm.symm
     rw [Stacks.Chow.functionFieldEquiv_openImmersion_eq_dominantFunctionFieldMap,

@@ -42,6 +42,7 @@ cohomology computation is phrased through the short complex `HomologicalComplex.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u v
@@ -144,3 +145,4 @@ public theorem twoPeriodicComplexMap_f {R : Type u} [Ring R]
   rfl
 
 end AlgebraicGeometry
+end Stacks

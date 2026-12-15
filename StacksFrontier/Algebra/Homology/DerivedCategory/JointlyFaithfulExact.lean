@@ -36,9 +36,11 @@ homotopy can be checked after applying the `F r`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 universe w w' v v' u u'
 
@@ -87,21 +89,22 @@ theorem eq_zero_of_forall_mapDerivedCategory_map_eq_zero
     (hinj : ∀ {M N : A} (g : M ⟶ N), (∀ r, (F r).map g = 0) → g = 0)
     {X Y : DerivedCategory A} (φ : X ⟶ Y) (hφ : ∀ r, (F r).mapDerivedCategory.map φ = 0) :
     φ = 0 := by
-  obtain ⟨I, hI, q, hq⟩ := hres (Q.objPreimage Y)
-  let eX := Q.objObjPreimageIso X
-  let eY : Q.obj I ≅ Y := (asIso (Q.map q)).symm ≪≫ Q.objObjPreimageIso Y
-  obtain ⟨f, hf⟩ := Q_map_surjective_of_isKInjective (Q.objPreimage X) I (eX.hom ≫ φ ≫ eY.inv)
-  suffices h : Q.map f = 0 by
-    rw [show φ = eX.inv ≫ Q.map f ≫ eY.hom by simp [hf], h, zero_comp, comp_zero]
+  obtain ⟨I, hI, q, hq⟩ := hres (_root_.DerivedCategory.Q.objPreimage Y)
+  let eX := _root_.DerivedCategory.Q.objObjPreimageIso X
+  let eY : _root_.DerivedCategory.Q.obj I ≅ Y := (asIso (_root_.DerivedCategory.Q.map q)).symm ≪≫ _root_.DerivedCategory.Q.objObjPreimageIso Y
+  obtain ⟨f, hf⟩ := Q_map_surjective_of_isKInjective (_root_.DerivedCategory.Q.objPreimage X) I (eX.hom ≫ φ ≫ eY.inv)
+  suffices h : _root_.DerivedCategory.Q.map f = 0 by
+    rw [show φ = eX.inv ≫ _root_.DerivedCategory.Q.map f ≫ eY.hom by simp [hf], h, zero_comp, comp_zero]
   have H : ∀ r, Homotopy (((F r).mapHomologicalComplex (ComplexShape.up ℤ)).map f) 0 := fun r => by
     have := hK r I hI
     have h₂ : (F r).mapDerivedCategoryFactors.hom.app _ ≫
-        Q.map (((F r).mapHomologicalComplex (ComplexShape.up ℤ)).map f) = 0 := by
+        _root_.DerivedCategory.Q.map (((F r).mapHomologicalComplex (ComplexShape.up ℤ)).map f) = 0 := by
       rw [← (F r).mapDerivedCategoryFactors_hom_naturality f, hf]
       simp [hφ r]
     exact CochainComplex.homotopyOfQMapEq
-      (((Preadditive.IsIso.comp_left_eq_zero _ _).mp h₂).trans (Q.map_zero _ _).symm)
+      (((Preadditive.IsIso.comp_left_eq_zero _ _).mp h₂).trans (_root_.DerivedCategory.Q.map_zero _ _).symm)
   obtain ⟨h⟩ := nonempty_homotopy_zero_of_forall F hglue hinj f H
-  rw [Q_map_eq_of_homotopy (C := A) h, Functor.map_zero]
+  rw [_root_.DerivedCategory.Q_map_eq_of_homotopy (C := A) h, Functor.map_zero]
 
 end DerivedCategory
+end Stacks

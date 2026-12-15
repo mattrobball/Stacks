@@ -35,19 +35,21 @@ quasi-coherence, between functors into all `𝒪_V`-modules.
 * [Stacks Project, Proposition 56.6.6 (Tag 0GPJ)](https://stacks.math.columbia.edu/tag/0GPJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Steps 6, 7 and 8 of [Stacks, Tag 0GPJ] -/
 
 section Reconstruction
 
-variable {X Y : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
   [QuasiSeparatedSpace Y]
   (e : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ≌
     (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
@@ -73,9 +75,9 @@ onto those supported on `T`.  Then `V` is affine and there are
 
 such that `F_U` is inverse image along `f_U` followed by `- ⊗_{𝒪_V} L_U`. -/
 theorem exists_schemeIso_invertibleSheaf_of_supportedCorrespondence (U : X.Opens)
-    (hUZ : (U : Set X) = Zᶜ) (hU : IsCompact (U : Set X)) (hUaff : IsAffineOpen U) (V : Y.Opens)
+    (hUZ : (U : Set X) = Zᶜ) (hU : IsCompact (U : Set X)) (hUaff : AlgebraicGeometry.IsAffineOpen U) (V : Y.Opens)
     (hVT : (V : Set Y) = Tᶜ) (hV : IsCompact (V : Set Y)) :
-    IsAffine V.toScheme ∧
+    AlgebraicGeometry.IsAffine V.toScheme ∧
       ∃ (F : (SheafOfModules.isQuasicoherent U.toScheme.ringCatSheaf).FullSubcategory ⥤
           (SheafOfModules.isQuasicoherent V.toScheme.ringCatSheaf).FullSubcategory)
         (f : V.toScheme ≅ U.toScheme) (L : SheafOfModules.{u} V.toScheme.ringCatSheaf),
@@ -87,8 +89,8 @@ theorem exists_schemeIso_invertibleSheaf_of_supportedCorrespondence (U : X.Opens
           Nonempty (F ⋙ ObjectProperty.ι
               (SheafOfModules.isQuasicoherent V.toScheme.ringCatSheaf) ≅
             pullbackTensorFunctor f.hom L) := by
-  have : IsAffine U.toScheme := hUaff
-  have : IsAffine V.toScheme :=
+  have : AlgebraicGeometry.IsAffine U.toScheme := hUaff
+  have : AlgebraicGeometry.IsAffine V.toScheme :=
     isAffine_of_supportedCorrespondence e Z T hcorr U hUZ hU hUaff V hVT hV
   refine ⟨inferInstance, ?_⟩
   obtain ⟨F, hF, ⟨sq⟩⟩ :=
@@ -104,3 +106,4 @@ end Reconstruction
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -53,15 +53,17 @@ and `structureSheaf_map` are the rewriting interface a ringed-site comparison ne
 * [Stacks Project, Tag 0DF9](https://stacks.math.columbia.edu/tag/0DF9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S)
 
 /-- Pullbacks of presheaves on the big fppf site of `S` (instance search times out without
 this shortcut). -/
@@ -174,3 +176,4 @@ noncomputable def structureSheaf (X : T.Spaces) :
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

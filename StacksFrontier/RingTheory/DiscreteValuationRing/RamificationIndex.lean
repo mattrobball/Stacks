@@ -223,7 +223,7 @@ open Pointwise
 fields `K → L`. If `L / K` is finite, then the residue-field extension is finite and its degree,
 multiplied by the ramification index of `B / A`, is at most `[L : K]`. -/
 @[stacks 09E5]
-theorem residueField_finite_and_ramificationIdx_mul_residueDegree_le_finrank
+theorem _root_.Stacks.IsDiscreteValuationRing.residueField_finite_and_ramificationIdx_mul_residueDegree_le_finrank
     (A B K L : Type*)
     [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
     [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
@@ -237,7 +237,7 @@ theorem residueField_finite_and_ramificationIdx_mul_residueDegree_le_finrank
       (IsLocalRing.maximalIdeal B).ramificationIdx A *
           Module.finrank (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B) ≤
         Module.finrank K L := by
-  have h031F := Ideal.isMaximal_and_finite_primesOver_and_module_finite_quotient
+  have h031F := Stacks.Ideal.isMaximal_and_finite_primesOver_and_module_finite_quotient
     A B K L (IsLocalRing.maximalIdeal A)
   let mA := IsLocalRing.maximalIdeal A
   let mB := IsLocalRing.maximalIdeal B
@@ -270,7 +270,7 @@ theorem residueField_finite_and_ramificationIdx_mul_residueDegree_le_finrank
     let e := (Submodule.quotEquivOfEq _ _ hideal).trans
       (Submodule.Quotient.restrictScalarsEquiv A I)
     rw [← e.length_eq, ← he]
-    refine (length_quotient_smul_le_finrank_mul A K (LinearMap.range f) hπ.ne_zero).trans ?_
+    refine (Stacks.length_quotient_smul_le_finrank_mul A K (LinearMap.range f) hπ.ne_zero).trans ?_
     rw [← hmA, ← pow_one mA,
       IsDiscreteValuationRing.length_quotient_pow_maximalIdeal A 1, Nat.cast_one, mul_one]
   have hmap : I = mB ^ Stacks.DiscreteValuationRing.Ramification.ramificationIdx A B := by
@@ -288,7 +288,7 @@ theorem residueField_finite_and_ramificationIdx_mul_residueDegree_le_finrank
 /-- Ramification indices and residue degrees multiply in a tower of extensions
 of discrete valuation rings. -/
 @[stacks 0BRL]
-theorem ramificationIdx_and_inertiaDeg_tower
+theorem _root_.Stacks.IsDiscreteValuationRing.ramificationIdx_and_inertiaDeg_tower
     (A B C : Type*)
     [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
     [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
@@ -320,7 +320,7 @@ theorem ramificationIdx_and_inertiaDeg_tower
 
 /-- Localizing a surjective ring map `f : R →+* S` at a prime `q` of `S` gives a surjection of the
 localization of `R` at the contraction `q.comap f` onto the localization of `S` at `q`. -/
-theorem localRingHom_surjective_of_surjective
+theorem _root_.Stacks.IsDiscreteValuationRing.localRingHom_surjective_of_surjective
     {R S : Type*} [CommRing R] [CommRing S]
     (f : R →+* S) (hf : Function.Surjective f) (q : Ideal S) [q.IsPrime] :
     Function.Surjective (Localization.localRingHom (q.comap f) q f rfl) := by

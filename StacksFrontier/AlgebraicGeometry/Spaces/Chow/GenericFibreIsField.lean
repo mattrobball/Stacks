@@ -39,19 +39,21 @@ A nontrivial reduced ring with a one-point spectrum is a field, by
 * [Stacks Project, Tag 0EQ4](https://stacks.math.columbia.edu/tag/0EQ4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.BigFppfSite.hasPullbacks_schemes
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### The spectrum of the residue field at a point -/
@@ -147,8 +149,8 @@ theorem isField_appTop_pullback_residueFieldMorphism {p : X ⟶ Y}
     (hrep : yoneda.relativelyRepresentable p) (hp : IsFinite B S hS p)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hdecX : IsDecentSpace B S hS X) (hdecY : IsDecentSpace B S hS Y)
-    (hredX : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsReduced T))
-    (hredY : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsReduced T))
+    (hredX : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
+    (hredY : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     (x : points B S hS X)
     (hdim : localRingDimension B S hS (pointsMap B S hS X p x) = 0)
     (hfib : ∀ y y' : points B S hS X, pointsMap B S hS X p y = pointsMap B S hS X p x →
@@ -158,7 +160,7 @@ theorem isField_appTop_pullback_residueFieldMorphism {p : X ⟶ Y}
         (pointsMap B S hS X p x))), ⊤) := by
   set T := (BigFppfOver.toScheme B S hS).obj
     (hrep.pullback (residueFieldMorphism B S hS Y hdecY (pointsMap B S hS X p x)))
-  have : IsAffine T := isAffine_toScheme_obj_pullback_fieldMorphism B S hS hrep
+  have : AlgebraicGeometry.IsAffine T := isAffine_toScheme_obj_pullback_fieldMorphism B S hS hrep
     (residueFieldRepresentative B S hS Y hdecY (pointsMap B S hS X p x)).val hp
   have : Nonempty T :=
     nonempty_toScheme_obj_pullback_residueFieldMorphism B S hS hrep hY hdecX hdecY x
@@ -168,8 +170,9 @@ theorem isField_appTop_pullback_residueFieldMorphism {p : X ⟶ Y}
   have : Subsingleton T :=
     subsingleton_toScheme_obj_pullback_residueFieldMorphism B S hS hrep hdecY _ hfib
   exact PrimeSpectrum.subsingleton_iff_isField_of_isReduced.mp
-    (Scheme.homeoOfIso T.isoSpec).symm.toEquiv.subsingleton
+    (AlgebraicGeometry.Scheme.homeoOfIso T.isoSpec).symm.toEquiv.subsingleton
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

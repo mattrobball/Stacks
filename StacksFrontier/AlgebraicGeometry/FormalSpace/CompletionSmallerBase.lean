@@ -51,17 +51,19 @@ conditions.
 * [Stacks Project, Tag 0AMC](https://stacks.math.columbia.edu/tag/0AMC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (V S : Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (V S : AlgebraicGeometry.Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
   (g : B.obj hV ⟶ B.obj hS)
   (X : Over (yoneda.obj (Over.mk g) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u))
   (T : Set (points B S hS X.left))
@@ -99,14 +101,14 @@ instance {W : BigFppfOver B S hS} {ψ : W.left ⟶ B.obj hV} (h : ψ ≫ g = W.h
 /-- A section of the lower-shriek extension of `X_V` has point-set image in `T_V` over `V` exactly
 when the corresponding section of `X` has point-set image in `T` over `S`. -/
 theorem hasImageIn_smallerBaseInverseRelocalizeEquiv_iff {W : (BigFppfOver B S hS)ᵒᵖ}
-    (y : ((OverShriek.relocalizePresheafFunctor g).obj
+    (y : ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj
       (smallerBaseInverse B V S hV hS g X)).obj W) :
     HasImageIn B V hV _ (smallerBaseInverseSet B V S hV hS g X T) (Over.mk y.val.1) y.val.2 ↔
       HasImageIn B S hS X.left T W.unop
         (smallerBaseInverseRelocalizeEquiv B V S hV hS g X W y) := by
   rw [hasImageIn_smallerBaseInverse_iff]
   exact (hasImageIn_map_iff_of_isIso B V S hV hS g X T
-    (smallerBaseFactorHom B V S hV hS g (OverShriek.relocalizeFactors g _ y)) _).symm
+    (smallerBaseFactorHom B V S hV hS g (CategoryTheory.OverShriek.relocalizeFactors g _ y)) _).symm
 
 /-- The morphism `X_{/T} ⟶ h_V` at the level of subfunctors: a section of `X` with point-set image
 in `T` goes to its image under the structural morphism `X ⟶ h_V`. -/
@@ -132,7 +134,7 @@ noncomputable def completionSubfunctorSmallerBaseEquiv (W : (BigFppfOver B S hS)
       ⟨⟨p.1.left, p.2.val.down⟩, Over.w p.1⟩).1 p.2.property⟩
   invFun t :=
     let y := (smallerBaseInverseRelocalizeEquiv B V S hV hS g X W).symm t.val.down
-    ⟨Over.homMk y.val.1 (OverShriek.relocalizeFactors g _ y), ⟨ULift.up y.val.2, by
+    ⟨Over.homMk y.val.1 (CategoryTheory.OverShriek.relocalizeFactors g _ y), ⟨ULift.up y.val.2, by
       have := (hasImageIn_smallerBaseInverseRelocalizeEquiv_iff B V S hV hS g X T y).2
       rw [Equiv.apply_symm_apply] at this
       exact this t.property⟩⟩
@@ -140,13 +142,13 @@ noncomputable def completionSubfunctorSmallerBaseEquiv (W : (BigFppfOver B S hS)
     rintro ⟨φ, ⟨x⟩, hx⟩
     have key := (smallerBaseInverseRelocalizeEquiv B V S hV hS g X W).symm_apply_apply
       ⟨⟨φ.left, x⟩, Over.w φ⟩
-    have hmk : ∀ (y y' : ((OverShriek.relocalizePresheafFunctor g).obj
+    have hmk : ∀ (y y' : ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj
         (smallerBaseInverse B V S hV hS g X)).obj W) (_ : y = y') hy hy',
-        (⟨Over.homMk y.val.1 (OverShriek.relocalizeFactors g _ y), ⟨ULift.up y.val.2, hy⟩⟩ :
+        (⟨Over.homMk y.val.1 (CategoryTheory.OverShriek.relocalizeFactors g _ y), ⟨ULift.up y.val.2, hy⟩⟩ :
           ((FormalSpace.smallerBasePresheafEquivalenceULift B V S hV hS g).functor.obj
             (completionSubfunctor B V hV (smallerBaseInverse B V S hV hS g X)
               (smallerBaseInverseSet B V S hV hS g X T)).toFunctor).left.obj W) =
-        ⟨Over.homMk y'.val.1 (OverShriek.relocalizeFactors g _ y'), ⟨ULift.up y'.val.2, hy'⟩⟩ := by
+        ⟨Over.homMk y'.val.1 (CategoryTheory.OverShriek.relocalizeFactors g _ y'), ⟨ULift.up y'.val.2, hy'⟩⟩ := by
       rintro y _ rfl _ _
       rfl
     exact (hmk _ _ key _ hx).trans rfl
@@ -247,3 +249,4 @@ noncomputable def completionSheafSmallerBaseIso (hX : IsAlgebraicSpace B S hS X.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

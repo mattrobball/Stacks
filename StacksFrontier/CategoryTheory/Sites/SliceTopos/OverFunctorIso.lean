@@ -35,24 +35,26 @@ statement; see `StacksFrontier.CategoryTheory.Sites.SliceTopos.InverseImage`.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Over
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe v u v' u'
 
-variable {A : Type u} [Category.{v} A] {C : Type u'} [Category.{v'} C] {X : C}
-  {F G : A ⥤ Over X}
+variable {A : Type u} [CategoryTheory.Category.{v} A] {C : Type u'} [CategoryTheory.Category.{v'} C] {X : C}
+  {F G : A ⥤ CategoryTheory.Over X}
 
 /-- An isomorphism `β` of the underlying functors of `F G : A ⥤ Over X` which commutes with the
 structure maps to `X` is an isomorphism `F ≅ G` in `A ⥤ Over X`.
 
 Only the triangles are an obligation: naturality of the lifted family holds because
 `Over.forget X` is faithful, so it suffices to know naturality of `β`. -/
-def natIsoOfForgetIso (β : F ⋙ forget X ≅ G ⋙ forget X)
+def natIsoOfForgetIso (β : F ⋙ CategoryTheory.Over.forget X ≅ G ⋙ CategoryTheory.Over.forget X)
     (h : ∀ a, β.hom.app a ≫ (G.obj a).hom = (F.obj a).hom) : F ≅ G :=
-  NatIso.ofComponents (fun a => Over.isoMk (β.app a) (h a))
-    (fun f => Over.OverMorphism.ext (β.hom.naturality f))
+  CategoryTheory.NatIso.ofComponents (fun a => CategoryTheory.Over.isoMk (β.app a) (h a))
+    (fun f => CategoryTheory.Over.OverMorphism.ext (β.hom.naturality f))
 
 /-- **The triangle at a terminal object suffices.**  If `A` has a terminal object and
 `β : F ⋙ Over.forget X ≅ G ⋙ Over.forget X` commutes with the structure maps at `⊤_ A`, then it
@@ -60,30 +62,31 @@ commutes with them at every object.
 
 The structure map of `F.obj a` is `(F.map (terminal.from a)).left ≫ (F.obj (⊤_ A)).hom` by
 `Over.w`, and likewise for `G`; naturality of `β` at `terminal.from a` interchanges the two. -/
-lemma comp_hom_of_terminal [HasTerminal A] (β : F ⋙ forget X ≅ G ⋙ forget X)
+lemma comp_hom_of_terminal [HasTerminal A] (β : F ⋙ CategoryTheory.Over.forget X ≅ G ⋙ CategoryTheory.Over.forget X)
     (h : β.hom.app (⊤_ A) ≫ (G.obj (⊤_ A)).hom = (F.obj (⊤_ A)).hom) (a : A) :
     β.hom.app a ≫ (G.obj a).hom = (F.obj a).hom := by
   have hG : (G.map (terminal.from a)).left ≫ (G.obj (⊤_ A)).hom = (G.obj a).hom :=
-    Over.w (G.map (terminal.from a))
+    CategoryTheory.Over.w (G.map (terminal.from a))
   have hF : (F.map (terminal.from a)).left ≫ (F.obj (⊤_ A)).hom = (F.obj a).hom :=
-    Over.w (F.map (terminal.from a))
+    CategoryTheory.Over.w (F.map (terminal.from a))
   have hnat : β.hom.app a ≫ (G.map (terminal.from a)).left =
       (F.map (terminal.from a)).left ≫ β.hom.app (⊤_ A) :=
     (β.hom.naturality (terminal.from a)).symm
-  rw [← hG, ← hF, ← Category.assoc, hnat, Category.assoc, h]
+  rw [← hG, ← hF, ← CategoryTheory.Category.assoc, hnat, CategoryTheory.Category.assoc, h]
 
 /-- `natIsoOfForgetIso` with the triangle checked only at a terminal object. -/
-def natIsoOfForgetIsoTerminal [HasTerminal A] (β : F ⋙ forget X ≅ G ⋙ forget X)
+def natIsoOfForgetIsoTerminal [HasTerminal A] (β : F ⋙ CategoryTheory.Over.forget X ≅ G ⋙ CategoryTheory.Over.forget X)
     (h : β.hom.app (⊤_ A) ≫ (G.obj (⊤_ A)).hom = (F.obj (⊤_ A)).hom) : F ≅ G :=
   natIsoOfForgetIso β (comp_hom_of_terminal β h)
 
 /-- The structure map of a terminal object of `Over X` is an isomorphism: a terminal object is
 isomorphic to `Over.mk (𝟙 X)`, and the underlying morphism of that isomorphism *is* the structure
 map, by `Over.w`. -/
-lemma isIso_hom_of_isTerminal {T : Over X} (hT : IsTerminal T) : IsIso T.hom := by
-  have h : (hT.uniqueUpToIso Over.mkIdTerminal).hom.left = T.hom := by
+lemma isIso_hom_of_isTerminal {T : CategoryTheory.Over X} (hT : IsTerminal T) : CategoryTheory.IsIso T.hom := by
+  have h : (hT.uniqueUpToIso CategoryTheory.Over.mkIdTerminal).hom.left = T.hom := by
     simp
-  exact h ▸ inferInstanceAs (IsIso ((forget X).mapIso
-    (hT.uniqueUpToIso (Over.mkIdTerminal (X := X)))).hom)
+  exact h ▸ inferInstanceAs (CategoryTheory.IsIso ((CategoryTheory.Over.forget X).mapIso
+    (hT.uniqueUpToIso (CategoryTheory.Over.mkIdTerminal (X := X)))).hom)
 
 end CategoryTheory.Over
+end Stacks

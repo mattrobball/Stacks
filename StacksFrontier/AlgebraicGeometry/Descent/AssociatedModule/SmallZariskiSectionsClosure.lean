@@ -115,15 +115,17 @@ identification.
 * [Stacks Project, Tag 0GN7](https://stacks.math.columbia.edu/tag/0GN7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallZariski
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### [Stacks, Tag 03DV] (2) for the sections-defined `𝓕ᵃ` -/
 
@@ -143,7 +145,7 @@ clause for the pullback-defined 𝓕ᵃ of Remark 03FH is \
 isQuasicoherentOnSite_associatedModule_of_isQuasicoherent; the two sheaves are identified by \
 associatedModuleIsoOfSections"]
 public theorem isQuasicoherentOnSite_associatedModuleOfSections (F : S.Modules)
-    [F.IsQuasicoherent] : (associatedModuleOfSections B S hS F).IsQuasicoherentOnSite :=
+    [F.IsQuasicoherent] : (Stacks.SheafOfModules.IsQuasicoherentOnSite (associatedModuleOfSections B S hS F)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso (associatedModuleIsoOfSections B S hS F)
     (isQuasicoherentOnSite_associatedModule_of_isQuasicoherent B S hS F inferInstance)
 
@@ -321,3 +323,4 @@ public theorem essImage_X₂_of_shortExact_associatedSheafFunctor
 end AlgebraicGeometry.SmallZariski
 
 end
+end Stacks

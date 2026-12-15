@@ -41,16 +41,18 @@ category, which is the natural categorical generality of the same argument.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A property of morphisms stable under base change, holding for the base change of a morphism
 to one stage of a diagram, holds for its base change to every later stage. -/
-private lemma prop_overPullback_map_of_comp {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u})
-    {i₀ : I} {X₀ Y₀ : Over (D.obj i₀)} (f₀ : X₀ ⟶ Y₀) (P : MorphismProperty Scheme.{u})
+private lemma prop_overPullback_map_of_comp {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u})
+    {i₀ : I} {X₀ Y₀ : Over (D.obj i₀)} (f₀ : X₀ ⟶ Y₀) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderBaseChange] {a b : I} (v : a ⟶ b) (w : b ⟶ i₀)
     (hp : P ((Over.pullback (D.map w)).map f₀).left) :
     P ((Over.pullback (D.map (v ≫ w))).map f₀).left := by
@@ -62,36 +64,36 @@ inverse system becomes étale over the limit, then it is étale at some later st
 @[stacks 07RP, ega "IV 17.7.8" "(ii) étale"]
 theorem exists_etale_pullback_of_isLimit
     {I : Type u} [Category.{u} I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c) (i₀ : I)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c) (i₀ : I)
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     (X₀ Y₀ : Over (D.obj i₀)) (f₀ : X₀ ⟶ Y₀)
     [CompactSpace (D.obj i₀)] [QuasiSeparatedSpace (D.obj i₀)]
     [CompactSpace X₀.left] [QuasiSeparatedSpace X₀.left]
     [CompactSpace Y₀.left] [QuasiSeparatedSpace Y₀.left]
-    [LocallyOfFinitePresentation f₀.left]
-    [Etale ((Over.pullback (c.π.app i₀)).map f₀).left] :
-    ∃ i : Over i₀, Etale ((Over.pullback (D.map i.hom)).map f₀).left := by
-  have : Smooth ((Over.pullback (c.π.app i₀)).map f₀).left := inferInstance
+    [AlgebraicGeometry.LocallyOfFinitePresentation f₀.left]
+    [AlgebraicGeometry.Etale ((Over.pullback (c.π.app i₀)).map f₀).left] :
+    ∃ i : Over i₀, AlgebraicGeometry.Etale ((Over.pullback (D.map i.hom)).map f₀).left := by
+  have : AlgebraicGeometry.Smooth ((Over.pullback (c.π.app i₀)).map f₀).left := inferInstance
   have : Unramified ((Over.pullback (c.π.app i₀)).map f₀).left := unramified_of_etale _
-  have : LocallyOfFiniteType f₀.left := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType f₀.left := inferInstance
   obtain ⟨i, gi, hs⟩ :=
     exists_smooth_baseChange_of_smooth_limitBaseChange D c i₀ X₀ Y₀ f₀ hc
   obtain ⟨j, gj, hu⟩ :=
     exists_unramified_baseChange_of_unramified_limitBaseChange D c i₀ X₀ Y₀ f₀ hc
   obtain ⟨k, ki, kj, h⟩ := IsCofiltered.cospan gi gj
-  have : MorphismProperty.RespectsIso (@Smooth : MorphismProperty Scheme.{u}) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have : MorphismProperty.RespectsIso
-      (@FormallyUnramified : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.FormallyUnramified : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hs' := prop_overPullback_map_of_comp D f₀ (@Smooth) ki gi hs
-  have hfu : FormallyUnramified ((Over.pullback (D.map gj)).map f₀).left :=
+  have hs' := prop_overPullback_map_of_comp D f₀ (@AlgebraicGeometry.Smooth) ki gi hs
+  have hfu : AlgebraicGeometry.FormallyUnramified ((Over.pullback (D.map gj)).map f₀).left :=
     (unramified_iff_locallyOfFiniteType_and_formallyUnramified _).mp hu |>.2
-  have hformal := prop_overPullback_map_of_comp D f₀ (@FormallyUnramified) kj gj hfu
+  have hformal := prop_overPullback_map_of_comp D f₀ (@AlgebraicGeometry.FormallyUnramified) kj gj hfu
   rw [← h] at hformal
-  have het : Etale ((Over.pullback (D.map (ki ≫ gi))).map f₀).left := by
-    have : Smooth ((Over.pullback (D.map (ki ≫ gi))).map f₀).left := hs'
-    exact (Etale.iff_flat_and_formallyUnramified).2 ⟨inferInstance, hformal, inferInstance⟩
+  have het : AlgebraicGeometry.Etale ((Over.pullback (D.map (ki ≫ gi))).map f₀).left := by
+    have : AlgebraicGeometry.Smooth ((Over.pullback (D.map (ki ≫ gi))).map f₀).left := hs'
+    exact (AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified).2 ⟨inferInstance, hformal, inferInstance⟩
   exact ⟨Over.mk (ki ≫ gi), het⟩
 
 /-- **Stacks 0EUU.** An open immersion obtained by base change to the inverse limit of an
@@ -99,32 +101,33 @@ affine-transition inverse system descends to some stage of the system. -/
 @[stacks 0EUU]
 lemma exists_isOpenImmersion_pullback
     {I : Type u} [Category.{u} I] [IsCofiltered I]
-    (S : I ⥤ Scheme.{u}) (c : Cone S) (hc : IsLimit c)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (S.map g)]
+    (S : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone S) (hc : IsLimit c)
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (S.map g)]
     (i₀ : I) [CompactSpace (S.obj i₀)] [QuasiSeparatedSpace (S.obj i₀)]
     (X₀ Y₀ : Over (S.obj i₀))
     [CompactSpace X₀.left] [QuasiSeparatedSpace X₀.left]
     [CompactSpace Y₀.left] [QuasiSeparatedSpace Y₀.left]
-    (f₀ : X₀ ⟶ Y₀) [LocallyOfFinitePresentation f₀.left]
-    (hf : IsOpenImmersion ((Over.pullback (c.π.app i₀)).map f₀).left) :
-    ∃ (i : I) (g : i ⟶ i₀), IsOpenImmersion ((Over.pullback (S.map g)).map f₀).left := by
-  have : IsOpenImmersion ((Over.pullback (c.π.app i₀)).map f₀).left := hf
+    (f₀ : X₀ ⟶ Y₀) [AlgebraicGeometry.LocallyOfFinitePresentation f₀.left]
+    (hf : AlgebraicGeometry.IsOpenImmersion ((Over.pullback (c.π.app i₀)).map f₀).left) :
+    ∃ (i : I) (g : i ⟶ i₀), AlgebraicGeometry.IsOpenImmersion ((Over.pullback (S.map g)).map f₀).left := by
+  have : AlgebraicGeometry.IsOpenImmersion ((Over.pullback (c.π.app i₀)).map f₀).left := hf
   obtain ⟨ii, hi⟩ := exists_etale_pullback_of_isLimit S c hc i₀ X₀ Y₀ f₀
   obtain ⟨j, gj, hj⟩ := exists_mono_baseChange_of_mono_limitBaseChange S c hc i₀ X₀ Y₀ f₀
   obtain ⟨k, ki, kj, hfac⟩ := IsCofiltered.cospan ii.hom gj
-  have : MorphismProperty.RespectsIso (@Flat : MorphismProperty Scheme.{u}) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hflat := prop_overPullback_map_of_comp S f₀ (@Flat) ki ii.hom
-    (Etale.iff_flat_and_formallyUnramified.mp hi |>.1)
+  have hflat := prop_overPullback_map_of_comp S f₀ (@AlgebraicGeometry.Flat) ki ii.hom
+    (AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified.mp hi |>.1)
   have hmono : Mono ((Over.pullback (S.map (ki ≫ ii.hom))).map f₀).left := by
     rw [hfac]
-    exact prop_overPullback_map_of_comp S f₀ (MorphismProperty.monomorphisms Scheme) kj gj hj
+    exact prop_overPullback_map_of_comp S f₀ (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme) kj gj hj
   refine ⟨k, ki ≫ ii.hom, ?_⟩
-  have : Flat ((Over.pullback (S.map (ki ≫ ii.hom))).map f₀).left := hflat
+  have : AlgebraicGeometry.Flat ((Over.pullback (S.map (ki ≫ ii.hom))).map f₀).left := hflat
   have : Mono ((Over.pullback (S.map (ki ≫ ii.hom))).map f₀).left := hmono
-  have : LocallyOfFinitePresentation ((Over.pullback (S.map (ki ≫ ii.hom))).map f₀).left :=
-    MorphismProperty.overPullbackMap (P := @LocallyOfFinitePresentation)
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((Over.pullback (S.map (ki ≫ ii.hom))).map f₀).left :=
+    MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.LocallyOfFinitePresentation)
       (S.map (ki ≫ ii.hom)) _ inferInstance
-  exact IsOpenImmersion.of_flat_of_mono _
+  exact AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono _
 
 end AlgebraicGeometry
+end Stacks

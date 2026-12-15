@@ -35,13 +35,15 @@ faithful inverse image functor (Stacks 04W1): its stages are of finite type over
 * [Stacks Project, Tag 09NS](https://stacks.math.columbia.edu/tag/09NS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Relative approximation over `Spec ℤ`, on any big fppf site.** A morphism `f : X ⟶ Y` of
 quasi-compact quasi-separated algebraic spaces over `Spec ℤ` is the limit of a directed inverse
@@ -50,34 +52,34 @@ transition morphisms. It is built on an enlargement of the site on which `X` and
 atlases, and descended. -/
 @[stacks 0GS3]
 theorem hasRelativeApproximation_of_isQuasiCompactSpace (B : BigFppfSite.{u})
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-    (f : X ⟶ Y) (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X)
-    (hY : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Y)
-    (hXqc : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ X)
-    (hYqc : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ Y)
-    (hXqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ X)
-    (hYqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ Y) :
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (f : X ⟶ Y) (hX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X)
+    (hY : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y)
+    (hXqc : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X)
+    (hYqc : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y)
+    (hXqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X)
+    (hYqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Y) :
     HasRelativeApproximation B hZ f := by
   classical
   obtain ⟨B', h, hcof⟩ := B.exists_isContained_lt_cof B.cutoff
   let hZ' := largerContains h hZ
-  let cbs := changeBigSite B B' h (⊤_ Scheme.{u}) hZ
-  let XA : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ := ⟨X, hX⟩
-  let YA : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ := ⟨Y, hY⟩
+  let cbs := changeBigSite B B' h (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+  let XA : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := ⟨X, hX⟩
+  let YA : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := ⟨Y, hY⟩
   let fA : XA ⟶ YA := ObjectProperty.homMk f
   -- on the enlarged site, every algebraic space coming from `B` has a small atlas
-  have hsmall : ∀ (Z : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ),
-      IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ Z.obj →
-      IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ Z.obj →
-      HasSmallNoetherianApproximation B' (⊤_ Scheme.{u}) hZ' hZ' (cbs.obj Z).obj := by
+  have hsmall : ∀ (Z : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ),
+      IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z.obj →
+      IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Z.obj →
+      HasSmallNoetherianApproximation B' (⊤_ AlgebraicGeometry.Scheme.{u}) hZ' hZ' (cbs.obj Z).obj := by
     intro Z hqc hqs
-    obtain ⟨U, -, q, -, -, hqs', hqe', -, -, -⟩ := exists_atlasKernelPair B (⊤_ Scheme.{u}) hZ Z
+    obtain ⟨U, -, q, -, -, hqs', hqe', -, -, -⟩ := exists_atlasKernelPair B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z
     obtain ⟨-, -, -, q', hq's, hq'e, -, -⟩ :=
-      changeBigSite_atlas B B' h (⊤_ Scheme.{u}) hZ Z q hqs' hqe'
+      changeBigSite_atlas B B' h (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z q hqs' hqe'
     exact hasSmallNoetherianApproximation_of_etaleAtlas (cbs.obj Z).property
-      (changeBigSite_isQuasiCompactSpace B B' h (⊤_ Scheme.{u}) hZ Z hqc)
-      (changeBigSite_isAbsolutelyQuasiSeparated B B' h (⊤_ Scheme.{u}) hZ Z hqc hqs) _ q' hq's
-      ((isEtale_iff_presheaf_of_yoneda B' (⊤_ Scheme.{u}) hZ' q').mpr hq'e)
+      (changeBigSite_isQuasiCompactSpace B B' h (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z hqc)
+      (changeBigSite_isAbsolutelyQuasiSeparated B B' h (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z hqc hqs) _ q' hq's
+      ((isEtale_iff_presheaf_of_yoneda B' (⊤_ AlgebraicGeometry.Scheme.{u}) hZ' q').mpr hq'e)
       (lt_trans U.left.property hcof)
   exact hasRelativeApproximation_of_changeBigSite B B' h hZ fA
     (hasRelativeApproximation_of_hasSmallNoetherianApproximation B' hZ' (cbs.map fA).hom
@@ -90,8 +92,8 @@ morphisms over `Y`: an inverse system `D` of algebraic spaces over `S` with morp
 `tᵢ : Xᵢ ⟶ Y` of finite presentation compatible with the affine transition morphisms, and a
 limit cone `X ⟶ Xᵢ` over `Y`. -/
 @[stacks 09NS]
-theorem exists_isLimit_finitePresentation (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isLimit_finitePresentation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hXqc : IsQuasiCompactSpace B S hS X)
@@ -107,15 +109,15 @@ theorem exists_isLimit_finitePresentation (B : BigFppfSite.{u}) (S : Scheme.{u})
         (∀ {i j : Iᵒᵖ} (g : i ⟶ j), IsAffineHom B S hS (D.map g)) := by
   classical
   let k : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
-  let L := OverShriek.relocalizePresheafFunctor k
-  have hXZ := isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ k X hX
-  have hYZ := isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ k Y hY
+  let L := CategoryTheory.OverShriek.relocalizePresheafFunctor k
+  have hXZ := isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ k X hX
+  have hYZ := isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ k Y hY
   have hXZqc := isQuasiCompactSpace_relocalize B S hS hZ k hXqc
   have hXZqs := isAbsolutelyQuasiSeparated_viewOverIntegers B S hS hZ X hXqs
   have hYZqs := isAbsolutelyQuasiSeparated_viewOverIntegers B S hS hZ Y hYqs
   obtain ⟨V, hV, ⟨fV, hfV⟩, hVqc⟩ :=
-    exists_quasiCompact_openSubspace_factor B (⊤_ Scheme.{u}) hZ hXZ hYZ hXZqc (L.map f)
-  have hVqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ V.toFunctor :=
+    exists_quasiCompact_openSubspace_factor B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hXZ hYZ hXZqc (L.map f)
+  have hVqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ V.toFunctor :=
     isAbsolutelyQuasiSeparated_of_mono _ _ _ _ hV.1 V.ι inferInstance hYZqs
   exact exists_isLimit_finitePresentation_of_hasRelativeApproximation B S hS f hY hYqs V hV
     hVqc fV hfV (hasRelativeApproximation_of_isQuasiCompactSpace B hZ fV hXZ hV.1 hXZqc hVqc
@@ -124,3 +126,4 @@ theorem exists_isLimit_finitePresentation (B : BigFppfSite.{u}) (S : Scheme.{u})
 end AlgebraicGeometry.Space
 
 end
+end Stacks

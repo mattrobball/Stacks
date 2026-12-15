@@ -93,7 +93,7 @@ place is `@[stacks 04BZ]`, whose statement needs neither of those two parts.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction Opposite TopologicalSpace
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction Opposite TopologicalSpace
 
 universe u
 
@@ -103,7 +103,7 @@ variable {S T T' Y Y' : Scheme.{u}} {i : T ⟶ T'} {j : Y ⟶ Y'} {a : T ⟶ Y} 
   [IsClosedImmersion i]
 
 variable (hi : i.ker ^ 2 = ⊥) (q : Y' ⟶ S) (ca : i ≫ a' = a ≫ j)
-  (θ : (Scheme.Modules.pullback a).obj (Scheme.Hom.relativeDifferentials (j ≫ q)) ⟶
+  (θ : (Scheme.Modules.pullback a).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j ≫ q)) ⟶
     Stacks.Conormal.conormalSheaf i)
 
 /-! ### The derivation as a square-zero perturbation of the lift -/
@@ -285,9 +285,9 @@ theorem derivationActionSheaf_comp_of_derivationSection_comm
     (ca₁ : i₁ ≫ a₁' = a₁ ≫ j₁) (ca₂ : i₂ ≫ a₂' = a₂ ≫ j₂)
     (cT : i₂ ≫ h' = h ≫ i₁) (cj : j₂ ≫ f' = f ≫ j₁) (cX : a₂ ≫ f = h ≫ a₁)
     (cA : a₂' ≫ f' = h' ≫ a₁')
-    {θ₁ : (Scheme.Modules.pullback a₁).obj (Scheme.Hom.relativeDifferentials (j₁ ≫ p₁)) ⟶
+    {θ₁ : (Scheme.Modules.pullback a₁).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j₁ ≫ p₁)) ⟶
       Stacks.Conormal.conormalSheaf i₁}
-    {θ₂ : (Scheme.Modules.pullback a₂).obj (Scheme.Hom.relativeDifferentials (j₂ ≫ p₂)) ⟶
+    {θ₂ : (Scheme.Modules.pullback a₂).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j₂ ≫ p₂)) ⟶
       Stacks.Conormal.conormalSheaf i₂}
     (hθ : ∀ (V : X₁'.Opens) (s : Γ(X₁', V)),
       (T₂'.presheaf.map (eqToHom (preimage_comp_eq cA V)).op).hom

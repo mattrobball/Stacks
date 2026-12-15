@@ -77,9 +77,9 @@ theorem coheight_eq_of_isWeaklyRegular_ker {U Z : Scheme.{u}} [IsLocallyNoetheri
     rw [hofl, ← hsupp]
     have h1 := Set.ext_iff.mp
       (V.property.fromSpec_preimage_zeroLocus
-          ((j.ker.ideal V : Ideal Γ(U, V.val)) : Set Γ(U, V.val))) q
+          ((j.ker.ideal V : _root_.Ideal Γ(U, V.val)) : Set Γ(U, V.val))) q
     have h2 : V.property.fromSpec q ∈
-        U.zeroLocus ((j.ker.ideal V : Ideal Γ(U, V.val)) : Set Γ(U, V.val)) ↔
+        U.zeroLocus ((j.ker.ideal V : _root_.Ideal Γ(U, V.val)) : Set Γ(U, V.val)) ↔
         j.ker.ideal V ≤ q.asIdeal := h1
     rw [← h2]
     have hqV : V.property.fromSpec q ∈ (V.val : Set U) := V.property.range_fromSpec ▸ ⟨q, rfl⟩

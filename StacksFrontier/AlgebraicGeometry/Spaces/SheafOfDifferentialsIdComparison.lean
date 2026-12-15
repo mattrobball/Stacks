@@ -33,15 +33,17 @@ evaluated at `Ω_{X/Y}`; in particular it is an isomorphism.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The direct-image unit law on underlying sheaves of sets -/
 
@@ -70,10 +72,10 @@ theorem modulePushforwardIdIso_eq (X : AlgebraicSpaces B S hS) :
 an identity with the identity functor.** -/
 theorem moduleSheafFunctor_map_pushforwardModulesIsoIdSmallEtale_hom_app
     (X : AlgebraicSpaces B S hS) (M : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         ((pushforwardModulesIsoIdSmallEtale B S hS X).hom.app M) =
       (smallEtaleDirectImageIdIso B S hS X).inv.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj M) :=
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj M) :=
   rfl
 
 set_option maxHeartbeats 1000000 in
@@ -84,12 +86,12 @@ theorem moduleSheafFunctor_map_eqToHom_pushforwardModules_eq_id_app
     (X : AlgebraicSpaces B S hS) (M : Modules.{u, u} B S hS X.obj X.property)
     (h : (smallEtaleRingedToposHom B S hS (𝟙 X)).pushforwardModules =
       modulePushforward B S hS (𝟙 X)) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map ((eqToHom h).app M) =
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map ((eqToHom h).app M) =
       𝟙 ((smallToposMorphismTypeU B S hS (𝟙 X)).pushforward.obj
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj M)) :=
-  ((congrArg (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj M)) :=
+  ((congrArg (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         (eqToHom_app h M)).trans
-      (eqToHom_map (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X))
+      (eqToHom_map (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X))
         (Functor.congr_obj h M))).trans
     (eqToHom_refl _ _)
 
@@ -110,10 +112,10 @@ theorem modulePushforwardIdIso_inv_app_eq (X : AlgebraicSpaces B S hS)
 identity is the unit law for the direct image of sheaves of sets.** -/
 theorem moduleSheafFunctor_map_modulePushforwardIdIso_inv_app (X : AlgebraicSpaces B S hS)
     (M : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         ((modulePushforwardIdIso B S hS X).inv.app M) =
       (smallEtaleDirectImageIdIso B S hS X).inv.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj M) := by
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj M) := by
   rw [modulePushforwardIdIso_inv_app_eq, CategoryTheory.Functor.map_comp, eqToIso.inv,
     moduleSheafFunctor_map_eqToHom_pushforwardModules_eq_id_app]
   exact (Category.comp_id _).trans
@@ -127,9 +129,9 @@ theorem modulePushforwardIdIso_inv_app_val_app_apply (X : AlgebraicSpaces B S hS
         X.property) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (m : M.val.obj U) :
     (((modulePushforwardIdIso B S hS X).inv.app M).val.app U).hom m =
       ((smallEtaleDirectImageIdIso B S hS X).inv.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj M)).hom.app U m :=
-  congrArg (fun s : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj M ⟶
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj M)).hom.app U m :=
+  congrArg (fun s : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj M ⟶
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
         ((modulePushforward B S hS (𝟙 X)).obj M) ↦ s.hom.app U m)
     (moduleSheafFunctor_map_modulePushforwardIdIso_inv_app B S hS X M)
 
@@ -151,7 +153,7 @@ theorem homEquiv_modulePullbackIdIso_hom_app (X : AlgebraicSpaces B S hS)
         ((modulePullbackIdIso B S hS X).hom.app M) =
       (modulePushforwardIdIso B S hS X).inv.app M := by
   rw [modulePullbackIdIso_eq]
-  exact Adjunction.homEquiv_leftAdjointIdIso_hom_app _ _ M
+  exact CategoryTheory.Adjunction.homEquiv_leftAdjointIdIso_hom_app _ _ M
 
 /-! ### The pushed-forward universal derivation at an identity -/
 
@@ -163,7 +165,7 @@ theorem pushforwardUniversalDerivationHom_id_eq (p : X ⟶ Y) :
     pushforwardUniversalDerivationHom B S hS (𝟙 X) p =
       universalDerivationHom B S hS p ≫
         (smallEtaleDirectImageIdIso B S hS X).inv.app
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
             (sheafOfDifferentials B S hS p)) :=
   (congrArg (fun m ↦ m ≫ (smallEtaleDirectImage B S hS (𝟙 X)).map
       (universalDerivationHom B S hS p)) (structureSharpSet_id B S hS X)).trans
@@ -177,7 +179,7 @@ theorem pushforwardUniversalDerivationHom_id_app (p : X ⟶ Y)
     (U : (SmallEtale B S hS X.obj)ᵒᵖ) (t : (structureRingSheaf B S hS X).obj.obj U) :
     (pushforwardUniversalDerivationHom B S hS (𝟙 X) p).hom.app U t =
       ((smallEtaleDirectImageIdIso B S hS X).inv.app
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
             (sheafOfDifferentials B S hS p))).hom.app U
         ((universalDerivation B S hS p).d t) :=
   congrArg (fun m ↦ m.hom.app U t) (pushforwardUniversalDerivationHom_id_eq B S hS p)
@@ -205,3 +207,4 @@ theorem isIso_of_isSheafOfDifferentialsMap_id (p : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

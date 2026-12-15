@@ -40,6 +40,7 @@ inverse is the exchange of the two factors, and the composite of `(x, y)` and `(
 * [Stacks Project, Tag 0APF](https://stacks.math.columbia.edu/tag/0APF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -50,8 +51,9 @@ open Stacks.Groupoids
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S X : Scheme.{u}} (f : X ⟶ S)
+variable {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- The arrow scheme of the pair groupoid of `f : X ⟶ S`: the scheme `X ×_S X` over `S`. -/
 abbrev pairArrows : Over S := Over.mk (pullback.fst f f ≫ f)
@@ -317,3 +319,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

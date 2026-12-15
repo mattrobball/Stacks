@@ -56,34 +56,36 @@ of the field spectrum, which is the morphism itself.
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Morphisms
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Morphisms
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism to the spectrum of a field is finite locally free of some rank bounded by any
 bound on the degrees of its fibres: the base change of the morphism along the identity of its
 target is the morphism itself. -/
 theorem exists_rank_le_of_boundsFiberDegrees_of_specTarget {k : Type u} [Field k]
-    {Z : Scheme.{u}} (g : Z ⟶ Spec (CommRingCat.of k)) {n : ℤ} (h : BoundsFiberDegrees g n) :
+    {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) {n : ℤ} (h : BoundsFiberDegrees g n) :
     ∃ r : ℕ, (r : ℤ) ≤ n ∧ IsFiniteLocallyFreeOfRank g r := by
   obtain ⟨r, hr, hrank⟩ := (boundsFiberDegrees_iff_field_baseChange g n).mp h k (𝟙 _)
   refine ⟨r, hr, ?_⟩
-  have hsq : IsPullback (pullback.fst (𝟙 (Spec (CommRingCat.of k))) g)
-      (pullback.snd (𝟙 (Spec (CommRingCat.of k))) g) (𝟙 _) g := IsPullback.of_hasPullback _ _
-  have : IsIso (pullback.snd (𝟙 (Spec (CommRingCat.of k))) g) := hsq.isIso_snd_of_isIso
+  have hsq : IsPullback (pullback.fst (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k))) g)
+      (pullback.snd (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k))) g) (𝟙 _) g := IsPullback.of_hasPullback _ _
+  have : IsIso (pullback.snd (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k))) g) := hsq.isIso_snd_of_isIso
   have h₁ : IsFiniteLocallyFreeOfRank.property r
-      (pullback.snd (𝟙 (Spec (CommRingCat.of k))) g ≫ g) := by
+      (pullback.snd (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k))) g ≫ g) := by
     rw [← hsq.w]
     simpa using hrank
   exact ((IsFiniteLocallyFreeOfRank.property r).cancel_left_of_respectsIso _ _).mp h₁
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The object of the big fppf site of `S` given by the spectrum of the residue field at a point
 of the scheme underlying an object `U`, with the structure morphism inherited from `U`. -/
@@ -154,7 +156,7 @@ site of `S`, the fibres of the associated morphism of representable presheaves a
 bounded exactly when the fibres of the morphism of schemes are. -/
 theorem hasUniversallyBoundedFibers_yoneda_map_iff {V U : BigFppfOver B S hS} (f : V ⟶ U) :
     HasUniversallyBoundedFibers B S hS V (yoneda.map f) ↔
-      _root_.AlgebraicGeometry.HasUniversallyBoundedFibers
+      AlgebraicGeometry.HasUniversallyBoundedFibers
         ((BigFppfOver.toScheme B S hS).map f) := by
   constructor
   · intro h
@@ -211,3 +213,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

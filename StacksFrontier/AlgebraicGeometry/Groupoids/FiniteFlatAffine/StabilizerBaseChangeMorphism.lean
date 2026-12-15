@@ -64,9 +64,10 @@ of `G'`.
 * [Stacks Project, Tag 0DT9](https://stacks.math.columbia.edu/tag/0DT9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 open CartesianMonoidalCategory
 
 noncomputable section
@@ -279,3 +280,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

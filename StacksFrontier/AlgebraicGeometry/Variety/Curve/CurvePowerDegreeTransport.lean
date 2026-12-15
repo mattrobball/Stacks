@@ -42,12 +42,12 @@ theorem comap_ker_of_isIso {Z Y Y' : Scheme.{u}} (i : Z ⟶ Y) [IsClosedImmersio
 
 /-- **The degree of a line bundle is unchanged by pullback along an isomorphism of curves.** -/
 theorem picardDegree_schemePullbackClass_of_isIso {k : Type u} [Field k] {Y Z : Scheme.{u}}
-    (fY : Y ⟶ Spec (.of k)) (fZ : Z ⟶ Spec (.of k)) [IsCurve k fY] [IsProper fY] [IsCurve k fZ]
+    (fY : Y ⟶ Spec (.of k)) (fZ : Z ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k fY] [IsProper fY] [AlgebraicGeometry.IsCurve k fZ]
     [IsProper fZ] (hY : topologicalKrullDim Y ≤ 1) (hZ : topologicalKrullDim Z ≤ 1) (e : Y ⟶ Z)
     [IsIso e] (he : e ≫ fZ = fY) (A : Stacks.Picard.ofScheme Z) :
-    picardDegree k fY hY (Stacks.GluePicard.picardModelAddEquiv Y.toRingedSpace
+    AlgebraicGeometry.picardDegree k fY hY (Stacks.GluePicard.picardModelAddEquiv Y.toRingedSpace
         (Stacks.Picard.schemePullbackClass e A)) =
-      picardDegree k fZ hZ (Stacks.GluePicard.picardModelAddEquiv Z.toRingedSpace A) := by
+      AlgebraicGeometry.picardDegree k fZ hZ (Stacks.GluePicard.picardModelAddEquiv Z.toRingedSpace A) := by
   have hid : Spec.map (CommRingCat.ofHom (algebraMap k k)) = 𝟙 (Spec (.of k)) := by
     rw [Algebra.algebraMap_self]
     exact Spec.map_id _
@@ -56,15 +56,15 @@ theorem picardDegree_schemePullbackClass_of_isIso {k : Type u} [Field k] {Y Z : 
     exact IsPullback.of_horiz_isIso ⟨by rw [he, Category.comp_id]⟩
   exact Stacks.PicardCurve.picardDegree_schemePullbackClass_of_isPullback hsq hZ hY A
 
-variable {k : Type u} [Field k] [IsAlgClosed k] (C : Over (Spec (.of k))) [IsCurve k C.hom]
+variable {k : Type u} [Field k] [IsAlgClosed k] (C : Over (Spec (.of k))) [AlgebraicGeometry.IsCurve k C.hom]
   [Smooth C.hom] [IsProper C.hom]
 
-attribute [local instance] smoothOfRelativeDimension_one_of_isCurve
+attribute [local instance] AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCurve
 
 omit [IsAlgClosed k] [Smooth C.hom] [IsProper C.hom] in
 /-- A curve has dimension one. -/
 theorem topologicalKrullDim_left_eq_one : topologicalKrullDim C.left = 1 :=
-  IsCurve.topologicalKrullDim_eq_one (f := C.hom)
+  AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := C.hom)
 
 omit [IsAlgClosed k] [Smooth C.hom] [IsProper C.hom] in
 /-- A curve has dimension at most one. -/
@@ -88,14 +88,14 @@ omit [Smooth C.hom] in
 theorem curveDeg_schemePullbackClass_coord (A : Stacks.Picard.ofScheme C.left) :
     curveDeg C (topologicalKrullDim_left_eq_one C)
         (Stacks.Picard.schemePullbackClass (coord C 1 0).left A) =
-      picardDegree k C.hom (topologicalKrullDim_left_le_one C)
+      AlgebraicGeometry.picardDegree k C.hom (topologicalKrullDim_left_le_one C)
         (Stacks.GluePicard.picardModelAddEquiv C.left.toRingedSpace A) := by
   have := isCurve_power_one C (topologicalKrullDim_left_eq_one C)
   rw [curveDeg_eq_picardDegree]
   exact picardDegree_schemePullbackClass_of_isIso _ _ _ _ (coord C 1 0).left (Over.w _) A
 
 /-- The isomorphism `C^2 ≅ C ×_k C`. -/
-abbrev powerTwoIso : (power C 2).left ⟶ pullback C.hom C.hom :=
+abbrev powerTwoIso : (power C 2).left ⟶ Limits.pullback C.hom C.hom :=
   pullback.map C.hom (power C 1).hom C.hom C.hom (𝟙 _) (coord C 1 0).left (𝟙 _)
     (by simp) (by rw [Category.comp_id]; exact Over.w (coord C 1 0))
 
@@ -107,13 +107,13 @@ instance isIso_powerTwoIso : IsIso (powerTwoIso C) := by
   refine ⟨pullback.map C.hom C.hom C.hom (power C 1).hom (𝟙 _) (inv (coord C 1 0).left) (𝟙 _)
     (by simp) hw.symm, ?_, ?_⟩ <;> apply pullback.hom_ext <;> simp [powerTwoIso]
 
-omit [IsAlgClosed k] [IsCurve k C.hom] [Smooth C.hom] [IsProper C.hom] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsCurve k C.hom] [Smooth C.hom] [IsProper C.hom] in
 /-- The first projection of `powerTwoIso C` is the first projection of `C^2`. -/
 theorem powerTwoIso_fst :
     powerTwoIso C ≫ pullback.fst C.hom C.hom = pullback.fst C.hom (power C 1).hom := by
   simp [powerTwoIso]
 
-omit [IsAlgClosed k] [IsCurve k C.hom] [Smooth C.hom] [IsProper C.hom] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsCurve k C.hom] [Smooth C.hom] [IsProper C.hom] in
 /-- The second projection of `powerTwoIso C` is the second projection of `C^2` followed by the
 coordinate `C^1 ⟶ C`. -/
 theorem powerTwoIso_snd :
@@ -121,7 +121,7 @@ theorem powerTwoIso_snd :
       pullback.snd C.hom (power C 1).hom ≫ (coord C 1 0).left := by
   simp [powerTwoIso]
 
-omit [IsAlgClosed k] [IsCurve k C.hom] [Smooth C.hom] [IsProper C.hom] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsCurve k C.hom] [Smooth C.hom] [IsProper C.hom] in
 /-- `doubleFirst C 0` followed by `powerTwoIso C` is the coordinate `C^1 ⟶ C` followed by the
 diagonal of `C`. -/
 theorem doubleFirst_comp_powerTwoIso :
@@ -129,9 +129,9 @@ theorem doubleFirst_comp_powerTwoIso :
       (coord C 1 0).left ≫
         AlgebraicGeometry.CurveGraph.graph C.hom (𝟙 C.left) (Category.id_comp _) := by
   apply pullback.hom_ext
-  · rw [Category.assoc, powerTwoIso_fst, Category.assoc, CurveGraph.graph_fst, Category.comp_id]
+  · rw [Category.assoc, powerTwoIso_fst, Category.assoc, AlgebraicGeometry.CurveGraph.graph_fst, Category.comp_id]
     exact congrArg Over.Hom.left (lift_coord (C := C) 2 (Fin.cons (coord C 1 0) (coord C 1)) 0)
-  · rw [Category.assoc, powerTwoIso_snd, Category.assoc, CurveGraph.graph_snd, Category.comp_id]
+  · rw [Category.assoc, powerTwoIso_snd, Category.assoc, AlgebraicGeometry.CurveGraph.graph_snd, Category.comp_id]
     exact congrArg Over.Hom.left (lift_coord (C := C) 2 (Fin.cons (coord C 1 0) (coord C 1)) 1)
 
 /-- The pullback of `[𝒪(D)]` is `[𝒪(D')]` when the pullback of `D` along `f` is the divisor `D'`. -/
@@ -148,12 +148,12 @@ omit [IsAlgClosed k] [IsProper C.hom] in
 /-- **The diagonal class of `C^2` is the pullback of `[𝒪(Δ_C)]`.** -/
 theorem schemePullbackClass_powerTwoIso_diagonal :
     Stacks.Picard.schemePullbackClass (powerTwoIso C)
-        (Stacks.Divisors.picardClass (CurveGraph.diagonalDivisor C.hom)) = diagClass C := by
-  have hD : (CurveGraph.diagonalDivisor C.hom).comap (powerTwoIso C) =
+        (Stacks.Divisors.picardClass (AlgebraicGeometry.CurveGraph.diagonalDivisor C.hom)) = diagClass C := by
+  have hD : (AlgebraicGeometry.CurveGraph.diagonalDivisor C.hom).comap (powerTwoIso C) =
       Stacks.Hilbert.pointIdeal C (power C 1) (coord C 1 0) := by
-    rw [CurveGraph.diagonalDivisor, CurveGraph.graphDivisor, comap_ker_of_isIso,
+    rw [AlgebraicGeometry.CurveGraph.diagonalDivisor, AlgebraicGeometry.CurveGraph.graphDivisor, comap_ker_of_isIso,
       Stacks.Hilbert.pointIdeal, pointGraph_eq_lift]
-    have h : CurveGraph.graph C.hom (𝟙 C.left) (Category.id_comp _) ≫ inv (powerTwoIso C) =
+    have h : AlgebraicGeometry.CurveGraph.graph C.hom (𝟙 C.left) (Category.id_comp _) ≫ inv (powerTwoIso C) =
         inv (coord C 1 0).left ≫ (doubleFirst C 0).left := by
       rw [IsIso.comp_inv_eq, Category.assoc, doubleFirst_comp_powerTwoIso, IsIso.inv_hom_id_assoc]
     rw [h, Scheme.Hom.ker_comp_of_isIso]
@@ -166,8 +166,8 @@ omit [IsAlgClosed k] [IsProper C.hom] in
 theorem schemePullbackClass_braid_diagonal :
     Stacks.Picard.schemePullbackClass (pullback.lift (pullback.snd C.hom C.hom)
         (pullback.fst C.hom C.hom) pullback.condition.symm)
-        (Stacks.Divisors.picardClass (CurveGraph.diagonalDivisor C.hom)) =
-      Stacks.Divisors.picardClass (CurveGraph.diagonalDivisor C.hom) := by
+        (Stacks.Divisors.picardClass (AlgebraicGeometry.CurveGraph.diagonalDivisor C.hom)) =
+      Stacks.Divisors.picardClass (AlgebraicGeometry.CurveGraph.diagonalDivisor C.hom) := by
   set s := pullback.lift (pullback.snd C.hom C.hom) (pullback.fst C.hom C.hom)
     pullback.condition.symm
   have hss : s ≫ s = 𝟙 _ := by
@@ -175,11 +175,11 @@ theorem schemePullbackClass_braid_diagonal :
     · rw [Category.assoc, pullback.lift_fst, pullback.lift_snd, Category.id_comp]
     · rw [Category.assoc, pullback.lift_snd, pullback.lift_fst, Category.id_comp]
   have : IsIso s := ⟨s, hss, hss⟩
-  have hD : (CurveGraph.diagonalDivisor C.hom).comap s = CurveGraph.diagonalDivisor C.hom := by
+  have hD : (AlgebraicGeometry.CurveGraph.diagonalDivisor C.hom).comap s = AlgebraicGeometry.CurveGraph.diagonalDivisor C.hom := by
     refine ker_comap_of_comp_eq _ _ ?_
     apply pullback.hom_ext
-    · rw [Category.assoc, pullback.lift_fst, CurveGraph.graph_snd, CurveGraph.graph_fst]
-    · rw [Category.assoc, pullback.lift_snd, CurveGraph.graph_fst, CurveGraph.graph_snd]
+    · rw [Category.assoc, pullback.lift_fst, AlgebraicGeometry.CurveGraph.graph_snd, AlgebraicGeometry.CurveGraph.graph_fst]
+    · rw [Category.assoc, pullback.lift_snd, AlgebraicGeometry.CurveGraph.graph_fst, AlgebraicGeometry.CurveGraph.graph_snd]
   exact schemePullbackClass_picardClass_of_comap_eq _ _ _ hD
 
 variable (φ : C.left ⟶ C.left) (w : φ ≫ C.hom = C.hom)
@@ -190,31 +190,31 @@ theorem curveDeg_graph_diagClass :
         (Stacks.Picard.schemePullbackClass
           (lift 2 (Fin.cons (coord C 1 0 ≫ Over.homMk φ w) fun _ => coord C 1 0)).left
           (diagClass C)) =
-      CurveGraph.fixedPointIntersection C.hom (topologicalKrullDim_left_le_one C) φ w := by
+      AlgebraicGeometry.CurveGraph.fixedPointIntersection C.hom (topologicalKrullDim_left_le_one C) φ w := by
   set γ := lift 2 (Fin.cons (coord C 1 0 ≫ Over.homMk φ w) fun _ => coord C 1 0)
-  have hγ : γ.left ≫ powerTwoIso C = (coord C 1 0).left ≫ CurveGraph.graph C.hom φ w ≫
+  have hγ : γ.left ≫ powerTwoIso C = (coord C 1 0).left ≫ AlgebraicGeometry.CurveGraph.graph C.hom φ w ≫
       pullback.lift (pullback.snd C.hom C.hom) (pullback.fst C.hom C.hom)
         pullback.condition.symm := by
     apply pullback.hom_ext
     · rw [Category.assoc, powerTwoIso_fst, Category.assoc, Category.assoc, pullback.lift_fst,
-        CurveGraph.graph_snd]
+        AlgebraicGeometry.CurveGraph.graph_snd]
       exact congrArg Over.Hom.left (lift_coord (C := C) 2
         (Fin.cons (coord C 1 0 ≫ Over.homMk φ w) fun _ => coord C 1 0) 0)
     · rw [Category.assoc, powerTwoIso_snd, Category.assoc, Category.assoc, pullback.lift_snd,
-        CurveGraph.graph_fst, Category.comp_id]
+        AlgebraicGeometry.CurveGraph.graph_fst, Category.comp_id]
       exact congrArg Over.Hom.left (lift_coord (C := C) 2
         (Fin.cons (coord C 1 0 ≫ Over.homMk φ w) fun _ => coord C 1 0) 1)
   rw [← schemePullbackClass_powerTwoIso_diagonal, Stacks.Picard.schemePullbackClass_comp, hγ,
     ← Stacks.Picard.schemePullbackClass_comp, ← Stacks.Picard.schemePullbackClass_comp,
     schemePullbackClass_braid_diagonal, curveDeg_schemePullbackClass_coord,
-    CurveGraph.fixedPointIntersection_eq_picardDegree]
+    AlgebraicGeometry.CurveGraph.fixedPointIntersection_eq_picardDegree]
 
 /-- **`φ^*[c]` has degree `deg φ`** on `C^1`. -/
 theorem curveDeg_graph_pointClass (c : power C 0 ⟶ C) :
     curveDeg C (topologicalKrullDim_left_eq_one C)
         (Stacks.Picard.schemePullbackClass (lift 1 fun _ => coord C 1 0 ≫ Over.homMk φ w).left
           (pointClass C c)) =
-      CurveGraph.curveMapDegree C.hom φ w := by
+      AlgebraicGeometry.CurveGraph.curveMapDegree C.hom φ w := by
   set e := (coord C 1 0).left
   set P := Stacks.Picard.schemePullbackClass (inv e) (pointClass C c)
   have hP : Stacks.Picard.schemePullbackClass e P = pointClass C c := by
@@ -225,7 +225,7 @@ theorem curveDeg_graph_pointClass (c : power C 0 ⟶ C) :
   have h1 := curveDeg_pointClass C (topologicalKrullDim_left_eq_one C) c
   rw [← hP, curveDeg_schemePullbackClass_coord] at h1
   rw [← hP, Stacks.Picard.schemePullbackClass_comp, hφ, ← Stacks.Picard.schemePullbackClass_comp,
-    curveDeg_schemePullbackClass_coord, CurveGraph.picardDegree_schemePullbackClass C.hom _ φ w,
+    curveDeg_schemePullbackClass_coord, AlgebraicGeometry.CurveGraph.picardDegree_schemePullbackClass C.hom _ φ w,
     h1, mul_one]
 
 end Stacks.CurvePower

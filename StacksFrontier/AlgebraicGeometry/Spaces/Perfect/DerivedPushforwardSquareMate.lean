@@ -75,6 +75,7 @@ categories it induces cannot be written down without it, and a consumer discharg
 * [Stacks Project, Tag 079P](https://stacks.math.columbia.edu/tag/079P)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.abelian_quasicoherentSheaves_algebraicSpace
 attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_isRightDerivedFunctor
 attribute [local instance]
@@ -97,18 +98,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
   isClosedUnderKernels_quasicoherentSheaves_schemeUniverse
   isClosedUnderCokernels_quasicoherentSheaves quasicoherentSheaves_abelian_of_closure
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {V W : AlgebraicSpaces B S hS} (j : V ⟶ W) (hj : IsEtale B S hS j.hom)
 
 /-- **The derived adjunction `j^* ⊣ Rj_*` on all modules**, Stacks 09T5 for the étale
@@ -141,7 +143,7 @@ theorem etaleDerivedModulePullbackPushforwardAdjunction_counit_fac
           (DerivedCategory.Q.obj K) =
       (etaleModulePullback.{u, u} B S hS j hj).mapDerivedCategoryFactors.hom.app
           (((modulePushforward B S hS j).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≫
-        DerivedCategory.Q.map ((Adjunction.mapHomologicalComplexAdjunction
+        DerivedCategory.Q.map ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
           (etaleModulePullbackAdjunction B S hS j hj) (ComplexShape.up ℤ)).counit.app K) :=
   let := isGrothendieckAbelian_modules B S hS V.obj V.property
   Stacks.DerivedModel.adjunctionOfExactMapDerivedCategory_counit_fac
@@ -192,7 +194,7 @@ theorem quasicoherentDerivedPullbackPushforwardAdjunction_counit_fac
           (((quasicoherentPushforward B S hS j
             (pushforwardPreservesQuasicoherence_of_qcqs B S hS j hjqc hjqs)).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj K) ≫
-        DerivedCategory.Q.map ((Adjunction.mapHomologicalComplexAdjunction
+        DerivedCategory.Q.map ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
           (quasicoherentPullbackFunctorAdjunction B S hS j hjqc hjqs)
           (ComplexShape.up ℤ)).counit.app K) :=
   let : IsGrothendieckAbelian.{u} (QuasicoherentSheaves.{u, u} B S hS V.obj V.property) :=
@@ -235,11 +237,11 @@ def derivedComparisonCompιEtalePullbackIso :
                 (smallEtaleRingedSite B S hS V.obj V.property).O)))).ι) :=
   Functor.isoWhiskerRight (quasicoherentDerivedComparisonCompιIso B S hS W.obj W.property)
       (etaleModulePullback.{u, u} B S hS j hj).mapDerivedCategory ≪≫
-    (Functor.mapDerivedCategoryComp (quasicoherentSheavesι B S hS W)
+    (CategoryTheory.Functor.mapDerivedCategoryComp (quasicoherentSheavesι B S hS W)
       (etaleModulePullback.{u, u} B S hS j hj)).symm ≪≫
     asIso (NatTrans.mapDerivedCategory
       (quasicoherentSheavesιCompEtaleModulePullbackIso B S hS j hj).hom) ≪≫
-    Functor.mapDerivedCategoryComp (quasicoherentPullbackFunctor B S hS j)
+    CategoryTheory.Functor.mapDerivedCategoryComp (quasicoherentPullbackFunctor B S hS j)
       (quasicoherentSheavesι B S hS V) ≪≫
     Functor.isoWhiskerLeft (quasicoherentPullbackFunctor B S hS j).mapDerivedCategory
       (quasicoherentDerivedComparisonCompιIso B S hS V.obj V.property).symm
@@ -391,3 +393,4 @@ end RestrictPush
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -86,9 +86,10 @@ bootstrap theorem is assumed.
 * [Stacks Project, Tag 06FH](https://stacks.math.columbia.edu/tag/06FH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.StackInGroupoids
 
@@ -127,6 +128,7 @@ theorem isEquivalence_of_isTwoFibreProduct {P Q : Bicategory.TwoCommSq f g}
 end CategoryTheory.StackInGroupoids
 
 namespace CategoryTheory.BasedCategory
+open scoped _root_.CategoryTheory.BasedCategory
 
 universe v₁ t₁ v₂ t₂ v₃ t₃ v₀ u₀
 
@@ -142,10 +144,11 @@ variable {𝒮 : Type u₀} [Category.{v₀} 𝒮]
 end CategoryTheory.BasedCategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- The canonical 1-morphism down from the universe lift is an equivalence of the underlying
 categories: it is `CategoryTheory.ULiftHom.down`. -/
@@ -157,13 +160,14 @@ instance isEquivalence_liftedFibredCategoryDown (X : AlgebraicSpaces C S hS) :
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack.QuotientAtlas
+open scoped _root_.AlgebraicGeometry
 
 universe u t
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
-attribute [local implicit_reducible] StackInGroupoids.bicategory
+attribute [local implicit_reducible] CategoryTheory.StackInGroupoids.bicategory
   Bicategory.InducedBicategory Bicategory.InducedBicategory.bicategory
   Bicategory.InducedBicategory.forget BasedNatTrans.forgetful
 
@@ -178,32 +182,32 @@ noncomputable def presentation (G : GroupoidInAlgebraicSpaces C S hS B)
     Presentation G := by
   classical
   let J := BigFppfOver.topology C S hS
-  let U : StackInGroupoids.{u, u, u + 1, u + 1, u + 1} (BigFppfOver C S hS) J :=
+  let U : CategoryTheory.StackInGroupoids.{u, u, u + 1, u + 1, u + 1} (BigFppfOver C S hS) J :=
     ⟨liftedFibredCategory G.objects, isStackInGroupoids_liftedFibredCategory.{u, u} G.objects⟩
-  let Q : StackInGroupoids.{u, u, u + 1, u + 1, u + 1} (BigFppfOver C S hS) J :=
+  let Q : CategoryTheory.StackInGroupoids.{u, u, u + 1, u + 1, u + 1} (BigFppfOver C S hS) J :=
     ⟨quotientStack G, isStackInGroupoids_quotientStack.{u, u} G⟩
   let π : U ⟶ Q := Bicategory.InducedBicategory.mkHom (liftedQuotientStackProjection G)
-  have hprod : (relativeProjection G).IsStackInGroupoids.{u} J :=
+  have hprod : (CategoryTheory.Functor.IsStackInGroupoids.{u} (relativeProjection G) J) :=
     relativeProjection_isStackInGroupoids.{u, u} G
-  have hR : Bicategory.IsTwoFibreProduct (relativeProductSquare π π hprod) :=
+  have hR : CategoryTheory.Bicategory.IsTwoFibreProduct (relativeProductSquare π π hprod) :=
     relativeProductIsTerminal π π hprod
-  have hP : Bicategory.IsTwoFibreProduct (quotientStackSquare G) :=
+  have hP : CategoryTheory.Bicategory.IsTwoFibreProduct (quotientStackSquare G) :=
     quotientStack_twoFibreProduct.{u, u} G
-  let a : Bicategory.TwoCommSq.PreHom (relativeProductSquare π π hprod) (quotientStackSquare G) :=
+  let a : CategoryTheory.Bicategory.TwoCommSq.PreHom (relativeProductSquare π π hprod) (quotientStackSquare G) :=
     _root_.Quotient.out (hP.from (relativeProductSquare π π hprod))
   have hae : a.hom.hom.toFunctor.IsEquivalence :=
-    StackInGroupoids.isEquivalence_of_isTwoFibreProduct hR hP a
+    CategoryTheory.StackInGroupoids.isEquivalence_of_isTwoFibreProduct hR hP a
   have hdown : Functor.IsEquivalence (liftedFibredCategoryDown G.arrows).toFunctor :=
     isEquivalence_liftedFibredCategoryDown G.arrows
   exact
     { representable := hπ
       square := quotientStackSelfSquare G
-      isTwoFibreProduct := CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare
+      isTwoFibreProduct := CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare
         (quotientStackProjectionHom G) (quotientStackProjectionHom G)
       fstRepresentable := isRepresentableByAlgebraicSpaces_baseChange.{u, u + 1, u + 1} C S hS
         _ _ _ (quotientStackProjectionHom G) (quotientStackProjectionHom G)
         (quotientStackSelfSquare G)
-        (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare
+        (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare
           (quotientStackProjectionHom G) (quotientStackProjectionHom G)) hπ
       arrowStack := fibredCategory C S hS G.arrows.obj
       objectStack := fibredCategory C S hS G.objects.obj
@@ -222,8 +226,8 @@ noncomputable def presentation (G : GroupoidInAlgebraicSpaces C S hS B)
         @Functor.isEquivalence_trans _ _ _ _ _ _ a.hom.hom.toFunctor
           (liftedFibredCategoryDown G.arrows).toFunctor hae hdown
       isEquivalence_toObjectStack := isEquivalence_liftedFibredCategoryDown G.objects
-      comm := (BasedCategory.whiskerRightIso
-        (Bicategory.InducedBicategory.isoHom
+      comm := (CategoryTheory.BasedCategory.whiskerRightIso
+        (CategoryTheory.Bicategory.InducedBicategory.isoHom
           (f := (relativeProductSquare π π hprod).fst) (g := a.hom ≫ (quotientStackSquare G).fst)
           a.isoFst)
         (liftedFibredCategoryDown G.objects)).symm
@@ -254,3 +258,4 @@ theorem hasRelativeProperty_of_representable {G : GroupoidInAlgebraicSpaces C S 
 end AlgebraicGeometry.Stack.QuotientAtlas
 
 end
+end Stacks

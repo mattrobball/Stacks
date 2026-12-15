@@ -51,13 +51,15 @@ The second item rests on a general fact about sheaves of sets, recorded first: a
 * [Stacks Project, Tag 05VM](https://stacks.math.columbia.edu/tag/05VM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### An isomorphism criterion for morphisms of sheaves of sets -/
 
@@ -117,7 +119,7 @@ theorem isIso_of_isPullback_of_isLocallySurjective {A Y X W W' : Cᵒᵖ ⥤ Typ
 end IsoCriterion
 
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace CartesianChartFamily
 
@@ -242,7 +244,7 @@ theorem isIso_quotientDesc_hom (Y : AlgebraicSpaces B S hS) (φ : yoneda.obj (F.
     (hφ : yoneda.map (F.siteMap pr₁) ≫ φ = yoneda.map (F.siteMap pr₂) ≫ φ) (q : Y ⟶ X)
     (hpb : IsPullback φ (yoneda.map (F.siteToChart V₂)) q.hom V₂.obj.hom)
     (hsurj : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
       V₂.obj.hom) :
     IsIso (F.quotientDesc pr₁ pr₂ hsq Y φ hφ).hom := by
   have hq : φ ≫ q.hom = F.siteToSpace V₂ := by
@@ -296,7 +298,7 @@ presenting chart**: the cartesian square of the family over `m` pasted with the 
 of the glued space over `V₂`. -/
 theorem isPullback_siteMap_comp_quotientChart
     (hsurj : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
       V₂.obj.hom) {V : SmallEtale B S hS X.obj} (m : V ⟶ V₂) :
     IsPullback (yoneda.map (F.siteMap m) ≫ F.quotientChart pr₁ pr₂ hsq)
       (yoneda.map (F.siteToChart V)) (F.quotientHom pr₁ pr₂ hsq).hom V.obj.hom := by
@@ -338,10 +340,10 @@ from the space glued over `W' ⇉ W` to the one glued over `V' ⇉ V₂` descend
 `F(W) ⟶ F(V₂) ⟶ F_X` is an isomorphism. -/
 theorem isIso_quotientDesc_quotientChartOfHom
     (hsurj : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
       V₂.obj.hom)
     (hsurjW : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
       W.obj.hom) :
     IsIso (F.quotientDesc q₁ q₂ hsqW (F.quotient pr₁ pr₂ hsq)
       (F.quotientChartOfHom pr₁ pr₂ hsq m)
@@ -379,7 +381,7 @@ theorem isPullback_chartKernelPair :
 
 /-- The second projection of the kernel pair of an étale chart is étale. -/
 theorem etale_chartKernelPairSnd :
-    Etale ((BigFppfOver.toScheme B S hS).map (chartKernelPairSnd W)) :=
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (chartKernelPairSnd W)) :=
   W.property.2 W.obj.hom (W.property.1.fst W.obj.hom) (W.property.1.snd W.obj.hom)
     (W.property.1.isPullback W.obj.hom)
 
@@ -411,3 +413,4 @@ end KernelPair
 end AlgebraicGeometry.Space
 
 end
+end Stacks

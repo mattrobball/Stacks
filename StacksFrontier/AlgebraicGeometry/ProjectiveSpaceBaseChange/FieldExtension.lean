@@ -165,25 +165,25 @@ the Čech complex of the standard charts of `ℙⁿ_B` with coefficients in `g^*
 when that of `ℱ` on `ℙⁿ_A` does. -/
 public theorem isZero_cechHomology_chart_baseChange_iff (n : ℕ) {A B : CommRingCat.{u}}
     (φ : A ⟶ B) (hff : φ.hom.FaithfullyFlat)
-    (F : (projectiveSpaceOverRing n A).Modules) [F.IsQuasicoherent] (p : ℕ) :
-    IsZero ((cechComplex.{u, u, u, u} (R := (projectiveSpaceOverRing n A).ringCatSheaf) ⊤
+    (F : (AlgebraicGeometry.projectiveSpaceOverRing n A).Modules) [F.IsQuasicoherent] (p : ℕ) :
+    IsZero ((cechComplex.{u, u, u, u} (R := (AlgebraicGeometry.projectiveSpaceOverRing n A).ringCatSheaf) ⊤
         (chartAtUniverse n A) (iSup_chartAtUniverse_eq_top n A).symm F).homology p) ↔
-      IsZero ((cechComplex.{u, u, u, u} (R := (projectiveSpaceOverRing n B).ringCatSheaf) ⊤
+      IsZero ((cechComplex.{u, u, u, u} (R := (AlgebraicGeometry.projectiveSpaceOverRing n B).ringCatSheaf) ⊤
         (chartAtUniverse n B) (iSup_chartAtUniverse_eq_top n B).symm
-        ((Scheme.Modules.pullback (projectiveSpaceOverRingMap n φ)).obj F)).homology p) := by
+        ((Scheme.Modules.pullback (AlgebraicGeometry.projectiveSpaceOverRingMap n φ)).obj F)).homology p) := by
   have h1 := isZero_homology_restrict_extend_iff
     ((pullback.fst (terminal.from (Spec A))
-      (terminal.from (projectiveSpaceAtUniverse.{u} n))).appLE ⊤ ⊤ (le_preimage_top _ ⊤)).hom
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))).appLE ⊤ ⊤ (le_preimage_top _ ⊤)).hom
     ((Spec.map φ).appLE ⊤ ⊤ (le_preimage_top _ ⊤)).hom
     (faithfullyFlat_appLE_spec_map φ hff)
-    (cechComplex.{u, u, u, u} (R := (projectiveSpaceOverRing n A).ringCatSheaf) ⊤
+    (cechComplex.{u, u, u, u} (R := (AlgebraicGeometry.projectiveSpaceOverRing n A).ringCatSheaf) ⊤
       (chartAtUniverse n A) (iSup_chartAtUniverse_eq_top n A).symm F) p
   have h2 := isZero_homology_restrictScalars_iff
     ((pullback.fst (terminal.from (Spec B))
-      (terminal.from (projectiveSpaceAtUniverse.{u} n))).appLE ⊤ ⊤ (le_preimage_top _ ⊤)).hom
-    (cechComplex.{u, u, u, u} (R := (projectiveSpaceOverRing n B).ringCatSheaf) ⊤
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))).appLE ⊤ ⊤ (le_preimage_top _ ⊤)).hom
+    (cechComplex.{u, u, u, u} (R := (AlgebraicGeometry.projectiveSpaceOverRing n B).ringCatSheaf) ⊤
       (chartAtUniverse n B) (iSup_chartAtUniverse_eq_top n B).symm
-      ((Scheme.Modules.pullback (projectiveSpaceOverRingMap n φ)).obj F)) p
+      ((Scheme.Modules.pullback (AlgebraicGeometry.projectiveSpaceOverRingMap n φ)).obj F)) p
   exact h1.symm.trans
     ((HomologicalComplex.homologyMapIso (cechBaseChangeIsoChart n φ F) p).isZero_iff.trans h2)
 
@@ -196,91 +196,91 @@ open Stacks.ProjectiveCohomology
 /-- **[Stacks, Tag 02KH] part (2) for projective space, as a vanishing criterion, in every
 degree.** For a faithfully flat ring map `A ⟶ B` and a quasi-coherent module `ℱ` on `ℙⁿ_A`, the
 cohomology `Hᵖ(ℙⁿ_A, ℱ)` vanishes if and only if `Hᵖ(ℙⁿ_B, g^*ℱ)` does. -/
-public theorem isZero_Hgroup_projectiveSpace_baseChange_iff (n : ℕ) {A B : CommRingCat.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.isZero_Hgroup_projectiveSpace_baseChange_iff (n : ℕ) {A B : CommRingCat.{u}}
     (φ : A ⟶ B) (hff : φ.hom.FaithfullyFlat)
-    (F : (projectiveSpaceOverRing n A).Modules) [F.IsQuasicoherent] (p : ℕ) :
-    IsZero (Hgroup (projectiveSpaceOverRing n A).ringCatSheaf ⊤ p F) ↔
-      IsZero (Hgroup (projectiveSpaceOverRing n B).ringCatSheaf ⊤ p
-        ((Scheme.Modules.pullback (projectiveSpaceOverRingMap n φ)).obj F)) :=
+    (F : (Stacks.AlgebraicGeometry.projectiveSpaceOverRing n A).Modules) [F.IsQuasicoherent] (p : ℕ) :
+    IsZero (Stacks.Hgroup (Stacks.AlgebraicGeometry.projectiveSpaceOverRing n A).ringCatSheaf ⊤ p F) ↔
+      IsZero (Stacks.Hgroup (Stacks.AlgebraicGeometry.projectiveSpaceOverRing n B).ringCatSheaf ⊤ p
+        ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.projectiveSpaceOverRingMap n φ)).obj F)) :=
   (Stacks.Cohomology.CechVanishing.isZero_Hgroup_iff_isZero_cechHomology
-      (projectiveSpaceOverRing n A) ⊤ (chartAtUniverse n A)
+      (Stacks.AlgebraicGeometry.projectiveSpaceOverRing n A) ⊤ (chartAtUniverse n A)
       (iSup_chartAtUniverse_eq_top n A).symm
       (fun _ s => isAffineOpen_iInf_chartAtUniverse n A s) F p).trans
     ((isZero_cechHomology_chart_baseChange_iff n φ hff F p).trans
       (Stacks.Cohomology.CechVanishing.isZero_Hgroup_iff_isZero_cechHomology
-        (projectiveSpaceOverRing n B) ⊤ (chartAtUniverse n B)
+        (Stacks.AlgebraicGeometry.projectiveSpaceOverRing n B) ⊤ (chartAtUniverse n B)
         (iSup_chartAtUniverse_eq_top n B).symm
         (fun _ s => isAffineOpen_iInf_chartAtUniverse n B s) _ p).symm)
 
 /-! ### Coherence of a twist -/
 
 /-- The pullback to `ℙⁿ_R` of the integral twisting sheaf is invertible. -/
-public theorem isInvertible_pullback_projectiveSpaceAtUniverseTwistingSheaf
+public theorem _root_.Stacks.AlgebraicGeometry.isInvertible_pullback_projectiveSpaceAtUniverseTwistingSheaf
     {R : Type u} [CommRing R] (n : ℕ) (d : ℤ) :
-    SheafOfModules.IsInvertible
-      (projectiveSpaceOverRing n (.of R)).presheaf
-      (projectiveSpaceOverRing n (.of R)).ringCatSheaf.property
+    Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible
+      (Stacks.AlgebraicGeometry.projectiveSpaceOverRing n (.of R)).presheaf
+      (Stacks.AlgebraicGeometry.projectiveSpaceOverRing n (.of R)).ringCatSheaf.property
       ((Scheme.Modules.pullback
-        (projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of R)))).obj
-        (projectiveSpaceAtUniverseTwistingSheaf n d)) := by
-  have h0 : SheafOfModules.IsInvertible
-      (projectiveSpaceAtUniverse.{u} n).presheaf
-      (projectiveSpaceAtUniverse.{u} n).ringCatSheaf.property
-      (projectiveSpaceAtUniverseTwistingSheaf n d) := by
-    dsimp [projectiveSpaceAtUniverseTwistingSheaf, projectiveSpaceAtUniverse]
-    exact ProjectiveSpectrum.Proj.projectiveSpace_isInvertible_twistingSheaf
+        (Stacks.AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of R)))).obj
+        (Stacks.AlgebraicGeometry.projectiveSpaceAtUniverseTwistingSheaf n d)) := by
+  have h0 : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible
+      (Stacks.AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n).presheaf
+      (Stacks.AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n).ringCatSheaf.property
+      (Stacks.AlgebraicGeometry.projectiveSpaceAtUniverseTwistingSheaf n d) := by
+    dsimp [Stacks.AlgebraicGeometry.projectiveSpaceAtUniverseTwistingSheaf, Stacks.AlgebraicGeometry.projectiveSpaceAtUniverse]
+    exact Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projectiveSpace_isInvertible_twistingSheaf
       (ULift.{u} ℤ) (n + 1) d
   have h1 : Stacks.SheafOfModules.IsInvertible
-      (projectiveSpaceAtUniverse.{u} n).presheaf
-      (structureSheafRing
-        (projectiveSpaceAtUniverse.{u} n).toRingedSpace).property
-      (projectiveSpaceAtUniverseTwistingSheaf n d) :=
+      (Stacks.AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n).presheaf
+      (Stacks.structureSheafRing
+        (Stacks.AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n).toRingedSpace).property
+      (Stacks.AlgebraicGeometry.projectiveSpaceAtUniverseTwistingSheaf n d) :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).2 h0
   exact (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).1
     (Stacks.Modules.isInvertible_pullback
-      (projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of R)))
-      (projectiveSpaceAtUniverseTwistingSheaf n d))
+      (Stacks.AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of R)))
+      (Stacks.AlgebraicGeometry.projectiveSpaceAtUniverseTwistingSheaf n d))
 
 /-- **A twist of a coherent module on projective space is coherent.** -/
-public theorem isCoherent_projectiveTwist {R : Type u} [CommRing R] (n : ℕ)
-    (F : (projectiveSpaceOverRing n (.of R)).Modules) [F.IsCoherent] (d : ℤ) :
-    (projectiveTwist n F d).IsCoherent :=
-  have := isInvertible_pullback_projectiveSpaceAtUniverseTwistingSheaf (R := R) n d
-  SheafOfModules.isCoherent_tensorSheaf_of_isInvertible
-    (projectiveSpaceOverRing n (.of R)) F _
+public theorem _root_.Stacks.AlgebraicGeometry.isCoherent_projectiveTwist {R : Type u} [CommRing R] (n : ℕ)
+    (F : (Stacks.AlgebraicGeometry.projectiveSpaceOverRing n (.of R)).Modules) [(Stacks.Root.SheafOfModules.IsCoherent F)] (d : ℤ) :
+    (Stacks.Root.SheafOfModules.IsCoherent (Stacks.AlgebraicGeometry.projectiveTwist n F d)) :=
+  have := Stacks.AlgebraicGeometry.isInvertible_pullback_projectiveSpaceAtUniverseTwistingSheaf (R := R) n d
+  Stacks.AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible
+    (Stacks.AlgebraicGeometry.projectiveSpaceOverRing n (.of R)) F _
 
 /-- A twist of a coherent module on projective space is quasi-coherent.
 
 `AlgebraicGeometry.isQuasicoherent_projectiveTwist` is the same conclusion under the weaker
 hypothesis that the module is quasi-coherent. -/
-public theorem isQuasicoherent_projectiveTwist_of_isCoherent {R : Type u} [CommRing R] (n : ℕ)
-    (F : (projectiveSpaceOverRing n (.of R)).Modules) [F.IsCoherent] (d : ℤ) :
-    (projectiveTwist n F d).IsQuasicoherent :=
-  have := isCoherent_projectiveTwist n F d
-  isQuasicoherent_of_isCoherent _
+public theorem _root_.Stacks.AlgebraicGeometry.isQuasicoherent_projectiveTwist_of_isCoherent {R : Type u} [CommRing R] (n : ℕ)
+    (F : (Stacks.AlgebraicGeometry.projectiveSpaceOverRing n (.of R)).Modules) [(Stacks.Root.SheafOfModules.IsCoherent F)] (d : ℤ) :
+    (Stacks.AlgebraicGeometry.projectiveTwist n F d).IsQuasicoherent :=
+  have := Stacks.AlgebraicGeometry.isCoherent_projectiveTwist n F d
+  Stacks.isQuasicoherent_of_isCoherent _
 
 /-! ### Tag 08A4 -/
 
 /-- **[Stacks, Tag 08A4].** Let `k ⊆ K` be an extension of fields and let `ℱ` be a coherent sheaf
 on `ℙⁿ_k`. Then `ℱ` is `m`-regular if and only if its pullback to `ℙⁿ_K` is `m`-regular. -/
 @[stacks 08A4]
-public theorem isMRegular_iff_fieldExtension (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (n : ℕ) (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent] (m : ℤ) :
-    letI : IsLocallyNoetherian (projectiveSpaceOverRing n (.of K)) :=
-      projectiveSpaceOver_isLocallyNoetherian n (Spec (.of K))
-    letI : ((Scheme.Modules.pullback
-      (projectiveSpaceFieldExtensionMap k K n)).obj F).IsCoherent :=
-      isCoherent_pullback (projectiveSpaceFieldExtensionMap k K n) F
-    IsMRegular k n F m ↔
-      IsMRegular K n
-        ((Scheme.Modules.pullback (projectiveSpaceFieldExtensionMap k K n)).obj F) m := by
+public theorem _root_.Stacks.AlgebraicGeometry.isMRegular_iff_fieldExtension (k K : Type u) [Field k] [Field K] [Algebra k K]
+    (n : ℕ) (F : (Stacks.AlgebraicGeometry.projectiveSpaceOverRing n (.of k)).Modules) [(Stacks.Root.SheafOfModules.IsCoherent F)] (m : ℤ) :
+    letI : IsLocallyNoetherian (Stacks.AlgebraicGeometry.projectiveSpaceOverRing n (.of K)) :=
+      Stacks.AlgebraicGeometry.projectiveSpaceOver_isLocallyNoetherian n (Spec (.of K))
+    letI : (Stacks.Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback
+      (Stacks.AlgebraicGeometry.projectiveSpaceFieldExtensionMap k K n)).obj F)) :=
+      Stacks.AlgebraicGeometry.isCoherent_pullback (Stacks.AlgebraicGeometry.projectiveSpaceFieldExtensionMap k K n) F
+    Stacks.AlgebraicGeometry.IsMRegular k n F m ↔
+      Stacks.AlgebraicGeometry.IsMRegular K n
+        ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.projectiveSpaceFieldExtensionMap k K n)).obj F) m := by
   have hff : (CommRingCat.ofHom (algebraMap k K)).hom.FaithfullyFlat :=
     RingHom.faithfullyFlat_algebraMap_iff.2 inferInstance
-  refine Iff.trans ?_ (isMRegular_pullback_iff_forall_isZero k K n F m).symm
+  refine Iff.trans ?_ (Stacks.AlgebraicGeometry.isMRegular_pullback_iff_forall_isZero k K n F m).symm
   refine forall_congr' fun i => forall_congr' fun _ => forall_congr' fun _ => ?_
-  have := isQuasicoherent_projectiveTwist_of_isCoherent n F (m - i)
-  exact isZero_Hgroup_projectiveSpace_baseChange_iff n
-    (CommRingCat.ofHom (algebraMap k K)) hff (projectiveTwist n F (m - i)) i
+  have := Stacks.AlgebraicGeometry.isQuasicoherent_projectiveTwist_of_isCoherent n F (m - i)
+  exact Stacks.AlgebraicGeometry.isZero_Hgroup_projectiveSpace_baseChange_iff n
+    (CommRingCat.ofHom (algebraMap k K)) hff (Stacks.AlgebraicGeometry.projectiveTwist n F (m - i)) i
 
 end AlgebraicGeometry
 

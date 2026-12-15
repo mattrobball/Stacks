@@ -70,6 +70,7 @@ and `affineChartι` exist.
 * [Stacks Project, Tag 0H3N](https://stacks.math.columbia.edu/tag/0H3N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -77,42 +78,43 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The algebra of an affine chart of relative weak normalization. On an affine
 inverse image `Spec B` of `Spec A`, this is `relativeWeakNormalization A B`.
 Using sections also describes the construction before reducing to an integral
 morphism by relative normalization. -/
 public abbrev affineWeakNormalizationAlgebra
-    {Y X : Scheme.{u}} (f : Y ⟶ X) (U : X.Opens) : CommRingCat.{u} :=
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (U : X.Opens) : CommRingCat.{u} :=
   letI := (f.app U).hom.toAlgebra
   CommRingCat.of (relativeWeakNormalization Γ(X, U) Γ(Y, f ⁻¹ᵁ U))
 
 /-- The map from the inverse image of an open to its weak normalization chart. -/
 public def affineWeakNormalizationFromSource
-    {Y X : Scheme.{u}} (f : Y ⟶ X) (U : X.Opens) :
-    (f ⁻¹ᵁ U).toScheme ⟶ Spec (affineWeakNormalizationAlgebra f U) :=
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (U : X.Opens) :
+    (f ⁻¹ᵁ U).toScheme ⟶ AlgebraicGeometry.Spec (affineWeakNormalizationAlgebra f U) :=
   letI := (f.app U).hom.toAlgebra
-  (f ⁻¹ᵁ U).toSpecΓ ≫ Spec.map (CommRingCat.ofHom
+  (f ⁻¹ᵁ U).toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (relativeWeakNormalization Γ(X, U) Γ(Y, f ⁻¹ᵁ U)).val.toRingHom)
 
 /-- The map from a weak normalization chart to the corresponding affine open. -/
 public def affineWeakNormalizationToBase
-    {Y X : Scheme.{u}} (f : Y ⟶ X) {U : X.Opens} (hU : IsAffineOpen U) :
-    Spec (affineWeakNormalizationAlgebra f U) ⟶ U :=
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
+    AlgebraicGeometry.Spec (affineWeakNormalizationAlgebra f U) ⟶ U :=
   letI := (f.app U).hom.toAlgebra
-  Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U)
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U)
     (relativeWeakNormalization Γ(X, U) Γ(Y, f ⁻¹ᵁ U)))) ≫ hU.isoSpec.inv
 
 /-- Both maps of an affine chart factor the restricted morphism. -/
 @[reassoc]
 public theorem affineWeakNormalization_fac
-    {Y X : Scheme.{u}} (f : Y ⟶ X) {U : X.Opens} (hU : IsAffineOpen U) :
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     affineWeakNormalizationFromSource f U ≫ affineWeakNormalizationToBase f hU = f ∣_ U := by
   dsimp [affineWeakNormalizationFromSource, affineWeakNormalizationToBase,
     affineWeakNormalizationAlgebra]
-  rw [Category.assoc, ← Spec.map_comp_assoc]
-  change (f ⁻¹ᵁ U).toSpecΓ ≫ Spec.map (f.app U) ≫ hU.isoSpec.inv = _
-  rw [← Category.assoc, Scheme.Opens.toSpecΓ_naturality]
+  rw [Category.assoc, ← AlgebraicGeometry.Spec.map_comp_assoc]
+  change (f ⁻¹ᵁ U).toSpecΓ ≫ AlgebraicGeometry.Spec.map (f.app U) ≫ hU.isoSpec.inv = _
+  rw [← Category.assoc, AlgebraicGeometry.Scheme.Opens.toSpecΓ_naturality]
   simp
 
 namespace UniversalHomeomorphismFactorization
@@ -122,75 +124,75 @@ normalizations. The pullback condition identifies each chart with the inverse
 image of its affine open, and `fromSource_ι` identifies the first leg as well.
 The transition maps along affine-open inclusions are consequently canonical;
 their pullback property is the gluing input supplied by Tag 0H3K. -/
-public structure AffineGluingData {Y X : Scheme.{u}} {f : Y ⟶ X}
+public structure AffineGluingData {Y X : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X}
     (F : UniversalHomeomorphismFactorization f) where
   /-- The inclusion of each affine weak normalization chart. -/
-  ι : ∀ (U : X.Opens) (_ : IsAffineOpen U),
-    Spec (affineWeakNormalizationAlgebra f U) ⟶ F.middle
+  ι : ∀ (U : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U),
+    AlgebraicGeometry.Spec (affineWeakNormalizationAlgebra f U) ⟶ F.middle
   /-- The chart is the entire inverse image of the affine open. -/
-  isPullback : ∀ (U : X.Opens) (hU : IsAffineOpen U),
+  isPullback : ∀ (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U),
     IsPullback (ι U hU) (affineWeakNormalizationToBase f hU) F.toBase U.ι
   /-- The source maps glue to the first leg of the factorization. -/
-  fromSource_ι : ∀ (U : X.Opens) (hU : IsAffineOpen U),
+  fromSource_ι : ∀ (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U),
     affineWeakNormalizationFromSource f U ≫ ι U hU = (f ⁻¹ᵁ U).ι ≫ F.toMiddle
 
 namespace AffineGluingData
 
-variable {Y X : Scheme.{u}} {f : Y ⟶ X}
+variable {Y X : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X}
     {F : UniversalHomeomorphismFactorization f} (D : F.AffineGluingData)
 
 /-- Each affine chart of the gluing data is an open immersion, being a base change of the open
 immersion of its affine open. -/
-public instance (U : X.Opens) (hU : IsAffineOpen U) : IsOpenImmersion (D.ι U hU) :=
+public instance (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) : AlgebraicGeometry.IsOpenImmersion (D.ι U hU) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback (D.isPullback U hU).flip
     inferInstance
 
 /-- The affine algebra chart is isomorphic to the restriction of the glued
 factorization over its affine open. -/
-public def restrictIso (U : X.Opens) (hU : IsAffineOpen U) :
-    Spec (affineWeakNormalizationAlgebra f U) ≅ (F.toBase ⁻¹ᵁ U).toScheme :=
-  (D.isPullback U hU).isoPullback ≪≫ pullbackRestrictIsoRestrict F.toBase U
+public def restrictIso (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
+    AlgebraicGeometry.Spec (affineWeakNormalizationAlgebra f U) ≅ (F.toBase ⁻¹ᵁ U).toScheme :=
+  (D.isPullback U hU).isoPullback ≪≫ AlgebraicGeometry.pullbackRestrictIsoRestrict F.toBase U
 
 /-- The identification of a chart with the restriction over its affine open is compatible with
 the inclusions into the middle scheme. -/
 @[reassoc (attr := simp)]
-public theorem restrictIso_hom_ι (U : X.Opens) (hU : IsAffineOpen U) :
+public theorem restrictIso_hom_ι (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     (D.restrictIso U hU).hom ≫ (F.toBase ⁻¹ᵁ U).ι = D.ι U hU := by
   simp [restrictIso]
 
 /-- The identification of a chart with the restriction over its affine open is compatible with
 the maps to the affine open. -/
 @[reassoc (attr := simp)]
-public theorem restrictIso_hom_toBase (U : X.Opens) (hU : IsAffineOpen U) :
+public theorem restrictIso_hom_toBase (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     (D.restrictIso U hU).hom ≫ F.toBase ∣_ U = affineWeakNormalizationToBase f hU := by
   simp [restrictIso]
 
 /-- The canonical transition map between two affine weak normalization charts. -/
-public def restriction {U V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
+public def restriction {U V : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
     (hUV : U ≤ V) :
-    Spec (affineWeakNormalizationAlgebra f U) ⟶ Spec (affineWeakNormalizationAlgebra f V) :=
+    AlgebraicGeometry.Spec (affineWeakNormalizationAlgebra f U) ⟶ AlgebraicGeometry.Spec (affineWeakNormalizationAlgebra f V) :=
   (D.isPullback V hV).lift (D.ι U hU)
     (affineWeakNormalizationToBase f hU ≫ X.homOfLE hUV)
-    (by rw [Category.assoc, Scheme.homOfLE_ι, (D.isPullback U hU).w])
+    (by rw [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, (D.isPullback U hU).w])
 
 /-- Transition maps commute with the inclusions of the charts into the middle scheme. -/
 @[reassoc (attr := simp)]
-public theorem restriction_ι {U V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
+public theorem restriction_ι {U V : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
     (hUV : U ≤ V) : D.restriction hU hV hUV ≫ D.ι V hV = D.ι U hU := by
   simp [restriction]
 
 /-- Transition maps cover the inclusion of affine opens of the base. -/
 @[reassoc (attr := simp)]
-public theorem restriction_toBase {U V : X.Opens} (hU : IsAffineOpen U)
-    (hV : IsAffineOpen V) (hUV : U ≤ V) :
+public theorem restriction_toBase {U V : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hUV : U ≤ V) :
     D.restriction hU hV hUV ≫ affineWeakNormalizationToBase f hV =
       affineWeakNormalizationToBase f hU ≫ X.homOfLE hUV := by
   simp [restriction]
 
 /-- Transition maps respect the first legs of the affine factorizations. -/
 @[reassoc]
-public theorem fromSource_restriction {U V : X.Opens} (hU : IsAffineOpen U)
-    (hV : IsAffineOpen V) (hUV : U ≤ V) :
+public theorem fromSource_restriction {U V : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hUV : U ≤ V) :
     affineWeakNormalizationFromSource f U ≫ D.restriction hU hV hUV =
       Y.homOfLE (f.preimage_mono hUV) ≫ affineWeakNormalizationFromSource f V := by
   rw [← cancel_mono (D.ι V hV)]
@@ -198,15 +200,15 @@ public theorem fromSource_restriction {U V : X.Opens} (hU : IsAffineOpen U)
 
 /-- The transition map from a chart to itself is the identity. -/
 @[simp]
-public theorem restriction_refl {U : X.Opens} (hU : IsAffineOpen U) :
+public theorem restriction_refl {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     D.restriction hU hU le_rfl = 𝟙 _ := by
   rw [← cancel_mono (D.ι U hU)]
   simp
 
 /-- Transition maps satisfy the cocycle identity for affine-open inclusions. -/
 @[reassoc (attr := simp)]
-public theorem restriction_comp {U V W : X.Opens} (hU : IsAffineOpen U)
-    (hV : IsAffineOpen V) (hW : IsAffineOpen W) (hUV : U ≤ V) (hVW : V ≤ W) :
+public theorem restriction_comp {U V W : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hW : AlgebraicGeometry.IsAffineOpen W) (hUV : U ≤ V) (hVW : V ≤ W) :
     D.restriction hU hV hUV ≫ D.restriction hV hW hVW =
       D.restriction hU hW (hUV.trans hVW) := by
   rw [← cancel_mono (D.ι W hW)]
@@ -215,8 +217,8 @@ public theorem restriction_comp {U V W : X.Opens} (hU : IsAffineOpen U)
 /-- Affine transitions identify the smaller chart with the base change of
 the larger one. This is the compatibility supplied by localization in the
 construction in Tag 0H3N. -/
-public theorem isPullback_restriction {U V : X.Opens} (hU : IsAffineOpen U)
-    (hV : IsAffineOpen V) (hUV : U ≤ V) :
+public theorem isPullback_restriction {U V : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hUV : U ≤ V) :
     IsPullback (D.restriction hU hV hUV) (affineWeakNormalizationToBase f hU)
       (affineWeakNormalizationToBase f hV) (X.homOfLE hUV) := by
   have H : IsPullback (D.restriction hU hV hUV ≫ D.ι V hV)
@@ -235,8 +237,8 @@ private lemma relativeWeakNormalization_restrict_mem
     [Algebra A B] [Algebra A' B']
     (a : A →+* A') (b : B →+* B')
     (hcompat : (algebraMap A' B').comp a = b.comp (algebraMap A B))
-    (hdom : IsDominant (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A' B')).op))
-    (hC : UniversalHomeomorphism (Scheme.Spec.map
+    (hdom : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A' B')).op))
+    (hC : UniversalHomeomorphism (AlgebraicGeometry.Scheme.Spec.map
       (CommRingCat.ofHom (algebraMap A (relativeWeakNormalization A B))).op))
     (c : relativeWeakNormalization A B) :
     b c.val ∈ relativeWeakNormalization A' B' := by
@@ -258,16 +260,16 @@ private lemma relativeWeakNormalization_restrict_mem
     simpa [e, D, RingHom.comp_apply] using
       (congrArg (fun g : A →+* B' => g x) hcompat).symm
   have hIntC : Algebra.IsIntegral A C := algebraMap_isIntegral_iff.mp <|
-    IsIntegralHom.SpecMap_iff.mp
+    AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mp
       ((universalHomeomorphism_iff_integral_universallyInjective_surjective
-        (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op)).mp hC).1
+        (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op)).mp hC).1
   have hIntD : Algebra.IsIntegral A' D := Algebra.IsIntegral.adjoin fun x hx => by
     rcases hx with ⟨c, rfl⟩
     have hc : _root_.IsIntegral A (c.val : B) := IsIntegral.map C.val (hIntC.isIntegral c)
     exact IsIntegral.map_of_comp_eq a b hcompat hc
-  have hIntSpec : IsIntegralHom
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A' D)).op) :=
-    IsIntegralHom.SpecMap_iff.mpr (algebraMap_isIntegral_iff.mpr hIntD)
+  have hIntSpec : AlgebraicGeometry.IsIntegralHom
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A' D)).op) :=
+    AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mpr (algebraMap_isIntegral_iff.mpr hIntD)
   have hker : RingHom.ker (algebraMap A' D) ≤ nilradical A' := fun x hx =>
     (PrimeSpectrum.denseRange_comap_iff_ker_le_nilRadical (algebraMap A' B')).mp
       hdom.denseRange <| RingHom.mem_ker.mpr <| by
@@ -317,20 +319,20 @@ private lemma relativeWeakNormalization_restrict_mem
 /-- The spectrum map of the sections of a dominant morphism over an affine open of the target is
 again dominant. -/
 theorem sections_specMap_isDominant
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [IsDominant f]
-    {U : X.Opens} (hU : IsAffineOpen U) : IsDominant (Spec.map (f.app U)) := by
-  have : IsDominant (f ∣_ U) := IsZariskiLocalAtTarget.restrict ‹IsDominant f› U
-  have : IsDominant ((f ⁻¹ᵁ U).toSpecΓ ≫ Spec.map (f.app U)) := by
-    rw [Scheme.Opens.toSpecΓ_naturality]
-    change IsDominant ((f ∣_ U) ≫ hU.isoSpec.hom)
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsDominant f]
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Spec.map (f.app U)) := by
+  have : AlgebraicGeometry.IsDominant (f ∣_ U) := AlgebraicGeometry.IsZariskiLocalAtTarget.restrict ‹AlgebraicGeometry.IsDominant f› U
+  have : AlgebraicGeometry.IsDominant ((f ⁻¹ᵁ U).toSpecΓ ≫ AlgebraicGeometry.Spec.map (f.app U)) := by
+    rw [AlgebraicGeometry.Scheme.Opens.toSpecΓ_naturality]
+    change AlgebraicGeometry.IsDominant ((f ∣_ U) ≫ hU.isoSpec.hom)
     infer_instance
-  exact IsDominant.of_comp (f ⁻¹ᵁ U).toSpecΓ (Spec.map (f.app U))
+  exact AlgebraicGeometry.IsDominant.of_comp (f ⁻¹ᵁ U).toSpecΓ (AlgebraicGeometry.Spec.map (f.app U))
 
 /-- The restriction map between two affine weak normalization charts along an inclusion of
 affine opens. -/
 private def weakNormalizationRestrictionOfLE
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [IsDominant f]
-    {U V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hUV : U ≤ V) :
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsDominant f]
+    {U V : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (hUV : U ≤ V) :
     affineWeakNormalizationAlgebra f V ⟶ affineWeakNormalizationAlgebra f U :=
   letI := (f.app U).hom.toAlgebra
   letI := (f.app V).hom.toAlgebra
@@ -347,27 +349,27 @@ private def weakNormalizationRestrictionOfLE
         (sections_specMap_isDominant f hV)))
 
 private def weakNormalizationRestriction
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [IsDominant f]
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsDominant f]
     {U V : X.AffineZariskiSite} (i : U ⟶ V) :
     affineWeakNormalizationAlgebra f V.val ⟶ affineWeakNormalizationAlgebra f U.val :=
   weakNormalizationRestrictionOfLE f U.property V.property
-    (Scheme.AffineZariskiSite.toOpens_mono i.le)
+    (AlgebraicGeometry.Scheme.AffineZariskiSite.toOpens_mono i.le)
 
 /-- The first legs of two affine charts are compatible with the restriction map between
 them. -/
 private lemma homOfLE_affineWeakNormalizationFromSource
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [IsDominant f]
-    {U V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hUV : U ≤ V) :
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsDominant f]
+    {U V : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (hUV : U ≤ V) :
     Y.homOfLE (f.preimage_mono hUV) ≫ affineWeakNormalizationFromSource f V =
       affineWeakNormalizationFromSource f U ≫
-        Spec.map (weakNormalizationRestrictionOfLE f hU hV hUV) := by
+        AlgebraicGeometry.Spec.map (weakNormalizationRestrictionOfLE f hU hV hUV) := by
   dsimp only [affineWeakNormalizationFromSource]
-  rw [← Scheme.Opens.toSpecΓ_SpecMap_presheaf_map_assoc (f ⁻¹ᵁ U) (f ⁻¹ᵁ V)
-    (f.preimage_mono hUV), Category.assoc, ← Spec.map_comp, ← Spec.map_comp]
+  rw [← AlgebraicGeometry.Scheme.Opens.toSpecΓ_SpecMap_presheaf_map_assoc (f ⁻¹ᵁ U) (f ⁻¹ᵁ V)
+    (f.preimage_mono hUV), Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
   rfl
 
 private def weakNormalizationDiagram
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [IsDominant f] :
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsDominant f] :
     X.AffineZariskiSiteᵒᵖ ⥤ CommRingCat where
   obj U := affineWeakNormalizationAlgebra f U.unop.val
   map i := weakNormalizationRestriction f i.unop
@@ -386,8 +388,8 @@ private def weakNormalizationDiagram
     rfl
 
 private def weakNormalizationDiagramMap
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [IsDominant f] :
-    (Scheme.AffineZariskiSite.toOpensFunctor X).op ⋙ X.presheaf ⟶
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsDominant f] :
+    (AlgebraicGeometry.Scheme.AffineZariskiSite.toOpensFunctor X).op ⋙ X.presheaf ⟶
       weakNormalizationDiagram f where
   app U := letI := (f.app U.unop.val).hom.toAlgebra
     CommRingCat.ofHom (algebraMap Γ(X, U.unop.val)
@@ -396,7 +398,7 @@ private def weakNormalizationDiagramMap
     ext x
     exact Subtype.ext
       congr($(f.naturality
-        (homOfLE (Scheme.AffineZariskiSite.toOpens_mono i.unop.le)).op) x)
+        (homOfLE (AlgebraicGeometry.Scheme.AffineZariskiSite.toOpens_mono i.unop.le)).op) x)
 
 /-- The compatibility of two structure maps with isomorphisms of the base ring and of the
 ambient algebra, transported to the inverse isomorphisms. -/
@@ -413,8 +415,8 @@ private def relativeWeakNormalizationRingEquiv
     {A B A' B' : Type u} [CommRing A] [CommRing B] [CommRing A'] [CommRing B']
     [Algebra A B] [Algebra A' B'] (a : A ≃+* A') (b : B ≃+* B')
     (hcompat : (algebraMap A' B').comp a.toRingHom = b.toRingHom.comp (algebraMap A B))
-    (hdom : IsDominant (Spec.map (CommRingCat.ofHom (algebraMap A B))))
-    (hdom' : IsDominant (Spec.map (CommRingCat.ofHom (algebraMap A' B')))) :
+    (hdom : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))))
+    (hdom' : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A' B')))) :
     relativeWeakNormalization A B ≃+*
       relativeWeakNormalization A' B' := by
   let C := relativeWeakNormalization A B
@@ -438,8 +440,8 @@ private lemma bijective_algebraMap_relativeWeakNormalization_of_ringEquiv
     {A B A' B' : Type u} [CommRing A] [CommRing B] [CommRing A'] [CommRing B']
     [Algebra A B] [Algebra A' B'] (a : A ≃+* A') (b : B ≃+* B')
     (hcompat : (algebraMap A' B').comp a.toRingHom = b.toRingHom.comp (algebraMap A B))
-    (hdom : IsDominant (Spec.map (CommRingCat.ofHom (algebraMap A B))))
-    (hdom' : IsDominant (Spec.map (CommRingCat.ofHom (algebraMap A' B'))))
+    (hdom : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))))
+    (hdom' : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A' B'))))
     (h : Function.Bijective (algebraMap A (relativeWeakNormalization A B))) :
     Function.Bijective (algebraMap A' (relativeWeakNormalization A' B')) := by
   have hab (x : A) : algebraMap A' B' (a x) = b (algebraMap A B x) :=
@@ -468,8 +470,8 @@ theorem bijective_algebraMap_relativeWeakNormalization_congr
     {A B A' B' : Type u} [CommRing A] [CommRing B] [CommRing A'] [CommRing B']
     [Algebra A B] [Algebra A' B'] (a : A ≃+* A') (b : B ≃+* B')
     (hcompat : (algebraMap A' B').comp a.toRingHom = b.toRingHom.comp (algebraMap A B))
-    (hdom : IsDominant (Spec.map (CommRingCat.ofHom (algebraMap A B))))
-    (hdom' : IsDominant (Spec.map (CommRingCat.ofHom (algebraMap A' B')))) :
+    (hdom : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))))
+    (hdom' : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A' B')))) :
     Function.Bijective (algebraMap A (relativeWeakNormalization A B)) ↔
       Function.Bijective (algebraMap A' (relativeWeakNormalization A' B')) :=
   ⟨bijective_algebraMap_relativeWeakNormalization_of_ringEquiv a b hcompat hdom hdom',
@@ -480,19 +482,19 @@ private lemma specMap_isDominant_of_ringEquiv
     {A B A' B' : Type u} [CommRing A] [CommRing B] [CommRing A'] [CommRing B']
     [Algebra A B] [Algebra A' B'] (a : A ≃+* A') (b : B ≃+* B')
     (hcompat : (algebraMap A' B').comp a.toRingHom = b.toRingHom.comp (algebraMap A B))
-    (hdom' : IsDominant (Spec.map (CommRingCat.ofHom (algebraMap A' B')))) :
-    IsDominant (Spec.map (CommRingCat.ofHom (algebraMap A B))) := by
-  let e : Arrow.mk (Spec.map (CommRingCat.ofHom (algebraMap A' B'))) ≅
-      Arrow.mk (Spec.map (CommRingCat.ofHom (algebraMap A B))) :=
-    Arrow.isoMk (Scheme.Spec.mapIso b.toCommRingCatIso.op)
-      (Scheme.Spec.mapIso a.toCommRingCatIso.op) (by
-        change Spec.map (CommRingCat.ofHom b.toRingHom) ≫
-            Spec.map (CommRingCat.ofHom (algebraMap A B)) =
-          Spec.map (CommRingCat.ofHom (algebraMap A' B')) ≫
-            Spec.map (CommRingCat.ofHom a.toRingHom)
-        rw [← Spec.map_comp, ← Spec.map_comp]
-        exact congrArg (fun g : A →+* B' => Spec.map (CommRingCat.ofHom g)) hcompat.symm)
-  exact (MorphismProperty.arrow_mk_iso_iff (P := @IsDominant) e).mp hdom'
+    (hdom' : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A' B')))) :
+    AlgebraicGeometry.IsDominant (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) := by
+  let e : Arrow.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A' B'))) ≅
+      Arrow.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) :=
+    Arrow.isoMk (AlgebraicGeometry.Scheme.Spec.mapIso b.toCommRingCatIso.op)
+      (AlgebraicGeometry.Scheme.Spec.mapIso a.toCommRingCatIso.op) (by
+        change AlgebraicGeometry.Spec.map (CommRingCat.ofHom b.toRingHom) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)) =
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A' B')) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom a.toRingHom)
+        rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
+        exact congrArg (fun g : A →+* B' => AlgebraicGeometry.Spec.map (CommRingCat.ofHom g)) hcompat.symm)
+  exact (MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.IsDominant) e).mp hdom'
 
 private lemma localizedSubalgebra_isLocalization
     {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
@@ -579,8 +581,8 @@ private lemma relativeWeakNormalization_isLocalization
     [Algebra A B] [Algebra A A'] [Algebra B B'] [Algebra A' B'] [Algebra A B']
     [IsScalarTower A A' B'] [IsScalarTower A B B'] (S : Submonoid A)
     [IsLocalization S A'] [IsLocalization (S.map (algebraMap A B)) B']
-    (hdom : IsDominant (Spec.map (CommRingCat.ofHom (algebraMap A B))))
-    (hdom' : IsDominant (Spec.map (CommRingCat.ofHom (algebraMap A' B'))))
+    (hdom : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))))
+    (hdom' : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A' B'))))
     (g : relativeWeakNormalization A B →+*
       relativeWeakNormalization A' B')
     (hg : ∀ c, (g c : B') = algebraMap B B' c.val) :
@@ -602,7 +604,7 @@ private lemma relativeWeakNormalization_isLocalization
     change algebraMap A' B' (a (algebraMap A L x)) = b (f (algebraMap A L x))
     rw [a.commutes, IsLocalization.map_eq, b.commutes]
     rw [← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply]
-  have hlocdom : IsDominant (Spec.map (CommRingCat.ofHom (algebraMap L LB))) :=
+  have hlocdom : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L LB))) :=
     specMap_isDominant_of_ringEquiv a.toRingEquiv b.toRingEquiv hab hdom'
   let D := relativeWeakNormalization L LB
   let H : Subalgebra L LB := Algebra.adjoin L (algebraMap B LB '' (C : Set B))
@@ -625,9 +627,9 @@ private lemma relativeWeakNormalization_isLocalization
   exact IsLocalization.isLocalization_of_algEquiv (S.map (algebraMap A C)) e
 
 private lemma coequifibered_weakNormalizationDiagramMap
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f]
-    [IsDominant f] : (weakNormalizationDiagramMap f).Coequifibered := by
-  refine Scheme.AffineZariskiSite.coequifibered_iff_forall_isLocalizationAway.mpr fun U r => ?_
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    [AlgebraicGeometry.IsDominant f] : (weakNormalizationDiagramMap f).Coequifibered := by
+  refine AlgebraicGeometry.Scheme.AffineZariskiSite.coequifibered_iff_forall_isLocalizationAway.mpr fun U r => ?_
   let := (f.app U.val).hom.toAlgebra
   let := (f.app (X.basicOpen r)).hom.toAlgebra
   let : Algebra Γ(X, U.val) Γ(X, X.basicOpen r) :=
@@ -641,7 +643,7 @@ private lemma coequifibered_weakNormalizationDiagramMap
       (Y.presheaf.map (homOfLE (Y.basicOpen_le _)).op).hom.toAlgebra
     dsimp +instances [inst]
     rw! (castMode := .all) [f.preimage_basicOpen r]
-    exact isLocalization_basicOpen_of_qcqs (f.isCompact_preimage U.property.isCompact)
+    exact AlgebraicGeometry.isLocalization_basicOpen_of_qcqs (f.isCompact_preimage U.property.isCompact)
       (f.isQuasiSeparated_preimage U.property.isQuasiSeparated) (f.app _ r)
   let : Algebra Γ(X, U.val) Γ(Y, f ⁻¹ᵁ X.basicOpen r) :=
     (f.appLE _ _ (f.preimage_mono (X.basicOpen_le _))).hom.toAlgebra
@@ -650,7 +652,7 @@ private lemma coequifibered_weakNormalizationDiagramMap
   have : IsScalarTower Γ(X, U.val) Γ(X, X.basicOpen r) Γ(Y, f ⁻¹ᵁ X.basicOpen r) :=
     .of_algebraMap_eq' <| by
       simp only [RingHom.algebraMap_toAlgebra, ← CommRingCat.hom_comp,
-        Scheme.Hom.app_eq_appLE, Scheme.Hom.map_appLE]
+        AlgebraicGeometry.Scheme.Hom.app_eq_appLE, AlgebraicGeometry.Scheme.Hom.map_appLE]
   have : IsLocalization ((Submonoid.powers r).map
       (algebraMap Γ(X, U.val) Γ(Y, f ⁻¹ᵁ U.val))) Γ(Y, f ⁻¹ᵁ X.basicOpen r) := by
     simpa only [Submonoid.map_powers] using
@@ -668,28 +670,28 @@ private lemma coequifibered_weakNormalizationDiagramMap
   exact H
 
 private def weakNormalizationGlueData
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f]
-    [IsDominant f] :=
-  Scheme.AffineZariskiSite.relativeGluingData (coequifibered_weakNormalizationDiagramMap f)
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    [AlgebraicGeometry.IsDominant f] :=
+  AlgebraicGeometry.Scheme.AffineZariskiSite.relativeGluingData (coequifibered_weakNormalizationDiagramMap f)
 
 private lemma relativeGluingData_hasColimit
-    {X : Scheme.{u}} {𝒰 : X.OpenCover} [Category 𝒰.I₀] [𝒰.LocallyDirected]
+    {X : AlgebraicGeometry.Scheme.{u}} {𝒰 : X.OpenCover} [Category 𝒰.I₀] [𝒰.LocallyDirected]
     [Small.{u} 𝒰.I₀] [Quiver.IsThin 𝒰.I₀] (D : 𝒰.RelativeGluingData) :
     Limits.HasColimit D.functor := by infer_instance
 
 /-- The compatibility of two affine charts needed to glue the first legs into a single
 morphism out of the source. -/
 private lemma pullbackRestrictIsoRestrict_hom_fromSource_comp
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [IsDominant f]
-    {U V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hUV : U ≤ V)
-    {G : Scheme.{u}} (cU : Spec (affineWeakNormalizationAlgebra f U) ⟶ G)
-    (cV : Spec (affineWeakNormalizationAlgebra f V) ⟶ G)
-    (hc : Spec.map (weakNormalizationRestrictionOfLE f hU hV hUV) ≫ cV = cU)
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsDominant f]
+    {U V : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (hUV : U ≤ V)
+    {G : AlgebraicGeometry.Scheme.{u}} (cU : AlgebraicGeometry.Spec (affineWeakNormalizationAlgebra f U) ⟶ G)
+    (cV : AlgebraicGeometry.Spec (affineWeakNormalizationAlgebra f V) ⟶ G)
+    (hc : AlgebraicGeometry.Spec.map (weakNormalizationRestrictionOfLE f hU hV hUV) ≫ cV = cU)
     (t : Limits.pullback f U.ι ⟶ Limits.pullback f V.ι)
     (ht : t ≫ Limits.pullback.fst f V.ι = Limits.pullback.fst f U.ι) :
-    t ≫ (pullbackRestrictIsoRestrict f V).hom ≫
+    t ≫ (AlgebraicGeometry.pullbackRestrictIsoRestrict f V).hom ≫
         affineWeakNormalizationFromSource f V ≫ cV =
-      (pullbackRestrictIsoRestrict f U).hom ≫
+      (AlgebraicGeometry.pullbackRestrictIsoRestrict f U).hom ≫
         affineWeakNormalizationFromSource f U ≫ cU := by
   have H := (Iso.inv_comp_eq _).mp
     (pullbackRestrictIsoRestrict_trans_eq_homOfLE f hUV t ht)
@@ -698,109 +700,109 @@ private lemma pullbackRestrictIsoRestrict_hom_fromSource_comp
     homOfLE_affineWeakNormalizationFromSource f hU hV hUV, Category.assoc, hc]
 
 private def toWeakNormalization
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f]
-    [IsDominant f] : Y ⟶ (weakNormalizationGlueData f).glued :=
-  Scheme.OpenCover.glueMorphismsOfLocallyDirected
-    ((Scheme.AffineZariskiSite.directedCover X).pullback₁ f)
-    (fun U => (pullbackRestrictIsoRestrict f U.val).hom ≫
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    [AlgebraicGeometry.IsDominant f] : Y ⟶ (weakNormalizationGlueData f).glued :=
+  AlgebraicGeometry.Scheme.OpenCover.glueMorphismsOfLocallyDirected
+    ((AlgebraicGeometry.Scheme.AffineZariskiSite.directedCover X).pullback₁ f)
+    (fun U => (AlgebraicGeometry.pullbackRestrictIsoRestrict f U.val).hom ≫
       affineWeakNormalizationFromSource f U.val ≫
         (weakNormalizationGlueData f).cover.f U) fun {U V : X.AffineZariskiSite} i => by
-  let : Preorder ((Scheme.AffineZariskiSite.directedCover X).pullback₁ f).I₀ :=
+  let : Preorder ((AlgebraicGeometry.Scheme.AffineZariskiSite.directedCover X).pullback₁ f).I₀ :=
     inferInstanceAs (Preorder X.AffineZariskiSite)
   let : Limits.HasColimit (weakNormalizationGlueData f).functor :=
     relativeGluingData_hasColimit (weakNormalizationGlueData f)
-  have hc : Spec.map (weakNormalizationRestrictionOfLE f U.property V.property
-        (Scheme.AffineZariskiSite.toOpens_mono i.le)) ≫
+  have hc : AlgebraicGeometry.Spec.map (weakNormalizationRestrictionOfLE f U.property V.property
+        (AlgebraicGeometry.Scheme.AffineZariskiSite.toOpens_mono i.le)) ≫
       (weakNormalizationGlueData f).cover.f V =
       (weakNormalizationGlueData f).cover.f U :=
     Limits.colimit.w (weakNormalizationGlueData f).functor i
   exact pullbackRestrictIsoRestrict_hom_fromSource_comp f U.property V.property
-    (Scheme.AffineZariskiSite.toOpens_mono i.le) _ _ hc
-    (Scheme.Cover.trans ((Scheme.AffineZariskiSite.directedCover X).pullback₁ f) i)
-    (Scheme.Cover.trans_map ((Scheme.AffineZariskiSite.directedCover X).pullback₁ f) i)
+    (AlgebraicGeometry.Scheme.AffineZariskiSite.toOpens_mono i.le) _ _ hc
+    (AlgebraicGeometry.Scheme.Cover.trans ((AlgebraicGeometry.Scheme.AffineZariskiSite.directedCover X).pullback₁ f) i)
+    (AlgebraicGeometry.Scheme.Cover.trans_map ((AlgebraicGeometry.Scheme.AffineZariskiSite.directedCover X).pullback₁ f) i)
 
 /-- The affine weak normalization chart over an affine open, as an open subscheme of the
 glued scheme. -/
 private def affineChartι
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f]
-    [IsDominant f] {U : X.Opens} (hU : IsAffineOpen U) :
-    Spec (affineWeakNormalizationAlgebra f U) ⟶ (weakNormalizationGlueData f).glued :=
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    [AlgebraicGeometry.IsDominant f] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
+    AlgebraicGeometry.Spec (affineWeakNormalizationAlgebra f U) ⟶ (weakNormalizationGlueData f).glued :=
   (weakNormalizationGlueData f).cover.f ⟨U, hU⟩
 
 private lemma ι_toWeakNormalization
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f]
-    [IsDominant f] (U : X.affineOpens) :
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    [AlgebraicGeometry.IsDominant f] (U : X.affineOpens) :
     (f ⁻¹ᵁ U.val).ι ≫ toWeakNormalization f =
       affineWeakNormalizationFromSource f U.val ≫ affineChartι f U.property := by
-  rw [← cancel_epi (pullbackRestrictIsoRestrict f U.val).hom, ← Category.assoc]
-  trans ((Scheme.AffineZariskiSite.directedCover X).pullback₁ f).f U ≫ toWeakNormalization f
+  rw [← cancel_epi (AlgebraicGeometry.pullbackRestrictIsoRestrict f U.val).hom, ← Category.assoc]
+  trans ((AlgebraicGeometry.Scheme.AffineZariskiSite.directedCover X).pullback₁ f).f U ≫ toWeakNormalization f
   · congr 1
-    simp only [pullbackRestrictIsoRestrict_hom_ι]
+    simp only [AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_ι]
     rfl
   delta toWeakNormalization
   generalize_proofs
-  apply Scheme.OpenCover.map_glueMorphismsOfLocallyDirected
+  apply AlgebraicGeometry.Scheme.OpenCover.map_glueMorphismsOfLocallyDirected
   assumption
 
 private noncomputable abbrev affineWeakNormalizationFactorization
     (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
-    (h : IsDominant (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
+    (h : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
     UniversalHomeomorphismFactorization
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op) where
-  middle := Spec (CommRingCat.of (relativeWeakNormalization A B))
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op) where
+  middle := AlgebraicGeometry.Spec (CommRingCat.of (relativeWeakNormalization A B))
   toMiddle :=
-    Scheme.Spec.map (CommRingCat.ofHom (relativeWeakNormalization A B).val.toRingHom).op
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (relativeWeakNormalization A B).val.toRingHom).op
   toBase :=
-    Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (relativeWeakNormalization A B))).op
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (relativeWeakNormalization A B))).op
   fac := by
-    rw [← Scheme.Spec.map_comp]
+    rw [← AlgebraicGeometry.Scheme.Spec.map_comp]
     rfl
   universalHomeomorphism := relativeWeakNormalization_isUniversalHomeomorphism A B h
 
 private noncomputable def affineWeakNormalizationFactorizationIsInitial
     (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
-    (h : IsDominant (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
+    (h : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
     Limits.IsInitial (affineWeakNormalizationFactorization A B h) := by
   classical
   let C := relativeWeakNormalization A B
   letI : CommRing C := inferInstance
   let F := affineWeakNormalizationFactorization A B h
   have key (T : UniversalHomeomorphismFactorization
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
       ∃ α : F ⟶ T, ∀ m : F ⟶ T, m = α := by
-    let : IsIntegralHom T.toBase :=
+    let : AlgebraicGeometry.IsIntegralHom T.toBase :=
       (universalHomeomorphism_iff_integral_universallyInjective_surjective
         T.toBase).mp T.universalHomeomorphism |>.1
-    let : IsAffine T.middle := isAffine_of_isAffineHom T.toBase
-    let e : T.middle ≅ Spec (CommRingCat.of Γ(T.middle, ⊤)) := T.middle.isoSpec
+    let : AlgebraicGeometry.IsAffine T.middle := AlgebraicGeometry.isAffine_of_isAffineHom T.toBase
+    let e : T.middle ≅ AlgebraicGeometry.Spec (CommRingCat.of Γ(T.middle, ⊤)) := T.middle.isoSpec
     let g₀ : CommRingCat.of Γ(T.middle, ⊤) ⟶ CommRingCat.of B :=
-      Spec.homEquiv (T.toMiddle ≫ e.hom)
+      AlgebraicGeometry.Spec.homEquiv (T.toMiddle ≫ e.hom)
     let a₀ : CommRingCat.of A ⟶ CommRingCat.of Γ(T.middle, ⊤) :=
-      Spec.homEquiv (e.inv ≫ T.toBase)
-    have hg : Spec.map g₀ = T.toMiddle ≫ e.hom := Spec.map_preimage _
-    have ha : Spec.map a₀ = e.inv ≫ T.toBase := Spec.map_preimage _
+      AlgebraicGeometry.Spec.homEquiv (e.inv ≫ T.toBase)
+    have hg : AlgebraicGeometry.Spec.map g₀ = T.toMiddle ≫ e.hom := AlgebraicGeometry.Spec.map_preimage _
+    have ha : AlgebraicGeometry.Spec.map a₀ = e.inv ≫ T.toBase := AlgebraicGeometry.Spec.map_preimage _
     have hcomp : a₀ ≫ g₀ = CommRingCat.ofHom (algebraMap A B) := by
-      apply Spec.map_injective
-      rw [Spec.map_comp, hg, ha]
+      apply AlgebraicGeometry.Spec.map_injective
+      rw [AlgebraicGeometry.Spec.map_comp, hg, ha]
       simp [Category.assoc, T.fac]
     let : Algebra A Γ(T.middle, ⊤) := a₀.hom.toAlgebra
     let g : Γ(T.middle, ⊤) →ₐ[A] B :=
       { toRingHom := g₀.hom
         commutes' := fun x =>
           congrArg (fun q : A →+* B => q x) (congrArg CommRingCat.Hom.hom hcomp) }
-    have hC : UniversalHomeomorphism (Spec.map a₀) := by
+    have hC : UniversalHomeomorphism (AlgebraicGeometry.Spec.map a₀) := by
       constructor
-      have hArrow : Arrow.mk (Spec.map a₀) ≅ Arrow.mk T.toBase :=
+      have hArrow : Arrow.mk (AlgebraicGeometry.Spec.map a₀) ≅ Arrow.mk T.toBase :=
         Arrow.isoMk e.symm (Iso.refl _) (by simp [ha])
       exact (MorphismProperty.arrow_mk_iso_iff
-        (P := MorphismProperty.universally (topologically @IsHomeomorph)) hArrow).mpr
+        (P := MorphismProperty.universally (AlgebraicGeometry.topologically @IsHomeomorph)) hArrow).mpr
           T.universalHomeomorphism.universally_isHomeomorph
     have hle := range_le_relativeWeakNormalization A B
       Γ(T.middle, ⊤) g h hC
     let ψ : Γ(T.middle, ⊤) →ₐ[A] C :=
       g.codRestrict C (fun x => hle ⟨x, rfl⟩)
-    let m₀ : Spec (CommRingCat.of C) ⟶ Spec (CommRingCat.of Γ(T.middle, ⊤)) :=
-      Spec.map (CommRingCat.ofHom ψ.toRingHom)
+    let m₀ : AlgebraicGeometry.Spec (CommRingCat.of C) ⟶ AlgebraicGeometry.Spec (CommRingCat.of Γ(T.middle, ⊤)) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.toRingHom)
     let mhom : F.middle ⟶ T.middle := m₀ ≫ e.inv
     have hψ : CommRingCat.ofHom (ψ : Γ(T.middle, ⊤) →+* C) ≫
         CommRingCat.ofHom C.val.toRingHom = g₀ := by
@@ -821,42 +823,42 @@ private noncomputable def affineWeakNormalizationFactorizationIsInitial
       · dsimp [mhom, m₀, F, affineWeakNormalizationFactorization]
         apply (cancel_mono e.hom).1
         calc
-          (Spec.map (CommRingCat.ofHom C.val.toRingHom) ≫
-              Spec.map (CommRingCat.ofHom (ψ : Γ(T.middle, ⊤) →+* C)) ≫ e.inv) ≫ e.hom =
-              Spec.map (CommRingCat.ofHom C.val.toRingHom) ≫
-                Spec.map (CommRingCat.ofHom (ψ : Γ(T.middle, ⊤) →+* C)) := by
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom C.val.toRingHom) ≫
+              AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ψ : Γ(T.middle, ⊤) →+* C)) ≫ e.inv) ≫ e.hom =
+              AlgebraicGeometry.Spec.map (CommRingCat.ofHom C.val.toRingHom) ≫
+                AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ψ : Γ(T.middle, ⊤) →+* C)) := by
                   simp [Category.assoc]
-          _ = Spec.map ((CommRingCat.ofHom (ψ : Γ(T.middle, ⊤) →+* C)) ≫
-              CommRingCat.ofHom C.val.toRingHom) := by rw [← Spec.map_comp]
-          _ = Spec.map g₀ := congrArg Spec.map hψ
+          _ = AlgebraicGeometry.Spec.map ((CommRingCat.ofHom (ψ : Γ(T.middle, ⊤) →+* C)) ≫
+              CommRingCat.ofHom C.val.toRingHom) := by rw [← AlgebraicGeometry.Spec.map_comp]
+          _ = AlgebraicGeometry.Spec.map g₀ := congrArg AlgebraicGeometry.Spec.map hψ
           _ = T.toMiddle ≫ e.hom := hg
       · dsimp [mhom, m₀, F, affineWeakNormalizationFactorization]
         calc
-          Spec.map (CommRingCat.ofHom (ψ : Γ(T.middle, ⊤) →+* C)) ≫ e.inv ≫ T.toBase =
-              Spec.map (CommRingCat.ofHom (ψ : Γ(T.middle, ⊤) →+* C)) ≫ Spec.map a₀ := by
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ψ : Γ(T.middle, ⊤) →+* C)) ≫ e.inv ≫ T.toBase =
+              AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ψ : Γ(T.middle, ⊤) →+* C)) ≫ AlgebraicGeometry.Spec.map a₀ := by
                 rw [ha]
-          _ = Spec.map (a₀ ≫ CommRingCat.ofHom (ψ : Γ(T.middle, ⊤) →+* C)) := by
-                rw [← Spec.map_comp]
-          _ = Spec.map (CommRingCat.ofHom (algebraMap A C)) := congrArg Spec.map hψBase
+          _ = AlgebraicGeometry.Spec.map (a₀ ≫ CommRingCat.ofHom (ψ : Γ(T.middle, ⊤) →+* C)) := by
+                rw [← AlgebraicGeometry.Spec.map_comp]
+          _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C)) := congrArg AlgebraicGeometry.Spec.map hψBase
     refine ⟨α, fun m => ?_⟩
     apply UniversalHomeomorphismFactorization.Hom.ext
     let k : CommRingCat.of Γ(T.middle, ⊤) ⟶ CommRingCat.of C :=
-      Spec.homEquiv (m.hom ≫ e.hom)
-    have hk : Spec.map k = m.hom ≫ e.hom := Spec.map_preimage _
+      AlgebraicGeometry.Spec.homEquiv (m.hom ≫ e.hom)
+    have hk : AlgebraicGeometry.Spec.map k = m.hom ≫ e.hom := AlgebraicGeometry.Spec.map_preimage _
     have hki : k ≫ CommRingCat.ofHom C.val.toRingHom = g₀ := by
-      apply Spec.map_injective
+      apply AlgebraicGeometry.Spec.map_injective
       have hm : F.toMiddle ≫ m.hom = T.toMiddle := m.toMiddle_hom
-      change Spec.map (CommRingCat.ofHom C.val.toRingHom) ≫ m.hom = T.toMiddle at hm
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom C.val.toRingHom) ≫ m.hom = T.toMiddle at hm
       calc
-        Spec.map (k ≫ CommRingCat.ofHom C.val.toRingHom) =
-            Spec.map (CommRingCat.ofHom C.val.toRingHom) ≫ Spec.map k := by
-              rw [Spec.map_comp]
-        _ = Spec.map (CommRingCat.ofHom C.val.toRingHom) ≫ (m.hom ≫ e.hom) :=
-              congrArg (fun q => Spec.map (CommRingCat.ofHom C.val.toRingHom) ≫ q) hk
-        _ = (Spec.map (CommRingCat.ofHom C.val.toRingHom) ≫ m.hom) ≫ e.hom :=
+        AlgebraicGeometry.Spec.map (k ≫ CommRingCat.ofHom C.val.toRingHom) =
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom C.val.toRingHom) ≫ AlgebraicGeometry.Spec.map k := by
+              rw [AlgebraicGeometry.Spec.map_comp]
+        _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom C.val.toRingHom) ≫ (m.hom ≫ e.hom) :=
+              congrArg (fun q => AlgebraicGeometry.Spec.map (CommRingCat.ofHom C.val.toRingHom) ≫ q) hk
+        _ = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom C.val.toRingHom) ≫ m.hom) ≫ e.hom :=
               (Category.assoc _ _ _).symm
         _ = T.toMiddle ≫ e.hom := congrArg (fun q => q ≫ e.hom) hm
-        _ = Spec.map g₀ := hg.symm
+        _ = AlgebraicGeometry.Spec.map g₀ := hg.symm
     have hkψ : k = CommRingCat.ofHom (ψ : Γ(T.middle, ⊤) →+* C) := by
       have hincl : k ≫ CommRingCat.ofHom C.val.toRingHom =
           CommRingCat.ofHom (ψ : Γ(T.middle, ⊤) →+* C) ≫
@@ -867,10 +869,10 @@ private noncomputable def affineWeakNormalizationFactorizationIsInitial
       change C.val.toRingHom (k.hom x) = C.val.toRingHom (ψ x)
       exact hx
     have hm_eq : m.hom ≫ e.hom =
-        Spec.map (CommRingCat.ofHom (ψ : Γ(T.middle, ⊤) →+* C)) := by
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ψ : Γ(T.middle, ⊤) →+* C)) := by
       rw [← hk, hkψ]
     have hm_eq' : m.hom ≫ e.hom =
-        Spec.map (CommRingCat.ofHom (ψ : Γ(T.middle, ⊤) →+* C)) := by
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ψ : Γ(T.middle, ⊤) →+* C)) := by
       simpa [F, affineWeakNormalizationFactorization] using hm_eq
     dsimp [F, affineWeakNormalizationFactorization] at hm_eq'
     have hm_final : m.hom = m₀ ≫ e.inv := by
@@ -881,36 +883,36 @@ private noncomputable def affineWeakNormalizationFactorizationIsInitial
   exact Limits.IsInitial.ofUniqueHom (fun T => (key T).choose) fun T m => (key T).choose_spec m
 
 private lemma opens_toSpecΓ_bijective
-    {Y : Scheme.{u}} (V : Y.Opens) (T : Scheme.{u}) [IsAffine T] :
-    Function.Bijective (fun h : Spec Γ(Y, V) ⟶ T => V.toSpecΓ ≫ h) := by
+    {Y : AlgebraicGeometry.Scheme.{u}} (V : Y.Opens) (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T] :
+    Function.Bijective (fun h : AlgebraicGeometry.Spec Γ(Y, V) ⟶ T => V.toSpecΓ ≫ h) := by
   constructor
   · intro g h H
     apply AlgebraicGeometry.ext_of_isAffine
-    have E := congrArg Scheme.Hom.appTop H
-    simp only [Scheme.Hom.comp_appTop, Scheme.Opens.toSpecΓ_appTop] at E
-    exact (cancel_mono ((Scheme.ΓSpecIso Γ(Y, V)).hom ≫ V.topIso.inv)).mp E
+    have E := congrArg AlgebraicGeometry.Scheme.Hom.appTop H
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Opens.toSpecΓ_appTop] at E
+    exact (cancel_mono ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(Y, V)).hom ≫ V.topIso.inv)).mp E
   · intro g
-    refine ⟨Spec.map (g.appTop ≫ V.topIso.hom) ≫ T.isoSpec.inv, ?_⟩
-    change (V.toScheme.toSpecΓ ≫ Spec.map V.topIso.inv) ≫
-      (Spec.map (g.appTop ≫ V.topIso.hom) ≫ T.isoSpec.inv) = g
-    rw [Category.assoc, ← Spec.map_comp_assoc]
+    refine ⟨AlgebraicGeometry.Spec.map (g.appTop ≫ V.topIso.hom) ≫ T.isoSpec.inv, ?_⟩
+    change (V.toScheme.toSpecΓ ≫ AlgebraicGeometry.Spec.map V.topIso.inv) ≫
+      (AlgebraicGeometry.Spec.map (g.appTop ≫ V.topIso.hom) ≫ T.isoSpec.inv) = g
+    rw [Category.assoc, ← AlgebraicGeometry.Spec.map_comp_assoc]
     simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id]
-    rw [← Category.assoc, ← Scheme.toSpecΓ_naturality]
+    rw [← Category.assoc, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality]
     simp
 
 private lemma affineChart_existsUnique_desc
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [IsDominant f]
-    {U : X.Opens} (hU : IsAffineOpen U)
-    (T : Scheme.{u}) (q : T ⟶ U.toScheme)
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsDominant f]
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (T : AlgebraicGeometry.Scheme.{u}) (q : T ⟶ U.toScheme)
     (hq : UniversalHomeomorphism q)
     (g : (f ⁻¹ᵁ U).toScheme ⟶ T) (hg : g ≫ q = f ∣_ U) :
-    ∃! m : Spec (affineWeakNormalizationAlgebra f U) ⟶ T,
+    ∃! m : AlgebraicGeometry.Spec (affineWeakNormalizationAlgebra f U) ⟶ T,
       affineWeakNormalizationFromSource f U ≫ m = g ∧
         m ≫ q = affineWeakNormalizationToBase f hU := by
-  have : IsAffine U.toScheme := hU
-  have : IsIntegralHom q :=
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsIntegralHom q :=
     ((universalHomeomorphism_iff_integral_universallyInjective_surjective q).mp hq).1
-  have : IsAffine T := isAffine_of_isAffineHom q
+  have : AlgebraicGeometry.IsAffine T := AlgebraicGeometry.isAffine_of_isAffineHom q
   let := (f.app U).hom.toAlgebra
   let A := Γ(X, U)
   let B := Γ(Y, f ⁻¹ᵁ U)
@@ -919,13 +921,13 @@ private lemma affineChart_existsUnique_desc
   change (f ⁻¹ᵁ U).toSpecΓ ≫ g₀ = g at hg₀
   let q₀ := q ≫ hU.isoSpec.hom
   have hq₀ : UniversalHomeomorphism q₀ := ⟨(MorphismProperty.cancel_right_of_respectsIso
-      (topologically @IsHomeomorph).universally q hU.isoSpec.hom).mpr hq.universally_isHomeomorph⟩
-  have hfac : g₀ ≫ q₀ = Spec.map (f.app U) := by
-    apply (opens_toSpecΓ_bijective (f ⁻¹ᵁ U) (Spec A)).1
+      (AlgebraicGeometry.topologically @IsHomeomorph).universally q hU.isoSpec.hom).mpr hq.universally_isHomeomorph⟩
+  have hfac : g₀ ≫ q₀ = AlgebraicGeometry.Spec.map (f.app U) := by
+    apply (opens_toSpecΓ_bijective (f ⁻¹ᵁ U) (AlgebraicGeometry.Spec A)).1
     change (f ⁻¹ᵁ U).toSpecΓ ≫ g₀ ≫ q ≫ hU.isoSpec.hom = _
     rw [← Category.assoc, hg₀, ← Category.assoc, hg]
-    exact (Scheme.Opens.toSpecΓ_naturality f U).symm
-  let G : UniversalHomeomorphismFactorization (Spec.map (f.app U)) :=
+    exact (AlgebraicGeometry.Scheme.Opens.toSpecΓ_naturality f U).symm
+  let G : UniversalHomeomorphismFactorization (AlgebraicGeometry.Spec.map (f.app U)) :=
     ⟨T, g₀, q₀, hfac, hq₀⟩
   let I := affineWeakNormalizationFactorizationIsInitial A B hdom
   let m := I.to G
@@ -953,11 +955,11 @@ lemma morphismProperty_congr {C : Type*} [Category C] (P : MorphismProperty C)
     {X Y : C} {g h : X ⟶ Y} (e : g = h) (hg : P g) : P h := e ▸ hg
 
 private lemma property_relativeGluing_toBase
-    {X : Scheme.{u}} {𝒰 : X.OpenCover} [Category 𝒰.I₀] [𝒰.LocallyDirected]
+    {X : AlgebraicGeometry.Scheme.{u}} {𝒰 : X.OpenCover} [Category 𝒰.I₀] [𝒰.LocallyDirected]
     [Small.{u} 𝒰.I₀] [Quiver.IsThin 𝒰.I₀]
-    (D : 𝒰.RelativeGluingData) (P : MorphismProperty Scheme.{u})
-    [IsZariskiLocalAtTarget P] (H : ∀ i, P (D.natTrans.app i)) : P D.toBase := by
-  apply IsZariskiLocalAtTarget.of_openCover (P := P) 𝒰
+    (D : 𝒰.RelativeGluingData) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsZariskiLocalAtTarget P] (H : ∀ i, P (D.natTrans.app i)) : P D.toBase := by
+  apply AlgebraicGeometry.IsZariskiLocalAtTarget.of_openCover (P := P) 𝒰
   intro i
   change P (Limits.pullback.snd D.toBase (𝒰.f i))
   exact (MorphismProperty.cancel_left_of_respectsIso P
@@ -967,64 +969,64 @@ private lemma property_relativeGluing_toBase
       (IsPullback.isoPullback_hom_snd (D.isPullback_natTrans_ι_toBase i).flip).symm (H i))
 
 private lemma weakNormalizationGlueData_toBase_universalHomeomorphism
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f]
-    [IsDominant f] : UniversalHomeomorphism (weakNormalizationGlueData f).toBase := by
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    [AlgebraicGeometry.IsDominant f] : UniversalHomeomorphism (weakNormalizationGlueData f).toBase := by
   have H (U : X.AffineZariskiSite) :
       UniversalHomeomorphism ((weakNormalizationGlueData f).natTrans.app U) := by
     let := (f.app U.val).hom.toAlgebra
     have h := relativeWeakNormalization_isUniversalHomeomorphism
       Γ(X, U.val) Γ(Y, f ⁻¹ᵁ U.val) (sections_specMap_isDominant f U.property)
     exact ⟨(MorphismProperty.cancel_right_of_respectsIso
-      (topologically @IsHomeomorph).universally _ U.property.isoSpec.inv).mpr
+      (AlgebraicGeometry.topologically @IsHomeomorph).universally _ U.property.isoSpec.inv).mpr
           h.universally_isHomeomorph⟩
-  have hzl : IsZariskiLocalAtTarget @IsIntegralHom :=
-    @HasAffineProperty.instIsZariskiLocalAtTarget _ _ IsIntegralHom.hasAffineProperty
+  have hzl : AlgebraicGeometry.IsZariskiLocalAtTarget @AlgebraicGeometry.IsIntegralHom :=
+    @AlgebraicGeometry.HasAffineProperty.instIsZariskiLocalAtTarget _ _ AlgebraicGeometry.IsIntegralHom.hasAffineProperty
   have H' (U : X.AffineZariskiSite) :=
     (universalHomeomorphism_iff_integral_universallyInjective_surjective _).mp (H U)
   exact (universalHomeomorphism_iff_integral_universallyInjective_surjective _).mpr
-    ⟨property_relativeGluing_toBase (weakNormalizationGlueData f) (@IsIntegralHom)
+    ⟨property_relativeGluing_toBase (weakNormalizationGlueData f) (@AlgebraicGeometry.IsIntegralHom)
         fun U => (H' U).1,
-      property_relativeGluing_toBase (weakNormalizationGlueData f) (@UniversallyInjective)
+      property_relativeGluing_toBase (weakNormalizationGlueData f) (@AlgebraicGeometry.UniversallyInjective)
         fun U => (H' U).2.1,
-      property_relativeGluing_toBase (weakNormalizationGlueData f) (@Surjective)
+      property_relativeGluing_toBase (weakNormalizationGlueData f) (@AlgebraicGeometry.Surjective)
         fun U => (H' U).2.2⟩
 
 /-- Over each affine open of the target, the glued first leg followed by the structure map of
 the gluing is the original morphism. -/
 private lemma ι_toWeakNormalization_comp_toBase
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f]
-    [IsDominant f] (U : X.affineOpens) :
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    [AlgebraicGeometry.IsDominant f] (U : X.affineOpens) :
     (f ⁻¹ᵁ U.val).ι ≫ toWeakNormalization f ≫ (weakNormalizationGlueData f).toBase =
       (f ⁻¹ᵁ U.val).ι ≫ f := by
-  have hU : IsAffineOpen U.val := U.property
+  have hU : AlgebraicGeometry.IsAffineOpen U.val := U.property
   rw [← Category.assoc, ι_toWeakNormalization, Category.assoc,
     show affineChartι f U.property ≫ (weakNormalizationGlueData f).toBase =
       affineWeakNormalizationToBase f hU ≫ U.val.ι from
         (weakNormalizationGlueData f).ι_toBase ⟨U.val, U.property⟩,
-    ← Category.assoc, affineWeakNormalization_fac, morphismRestrict_ι]
+    ← Category.assoc, affineWeakNormalization_fac, AlgebraicGeometry.morphismRestrict_ι]
 
 private def gluedWeakNormalizationFactorization
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f]
-    [IsDominant f] : UniversalHomeomorphismFactorization f where
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    [AlgebraicGeometry.IsDominant f] : UniversalHomeomorphismFactorization f where
   middle := (weakNormalizationGlueData f).glued
   toMiddle := toWeakNormalization f
   toBase := (weakNormalizationGlueData f).toBase
-  fac := Scheme.Cover.hom_ext (Y.openCoverOfIsOpenCover _
-    (.comap (iSup_affineOpens_eq_top X) f.base.hom')) _ _ fun U =>
+  fac := AlgebraicGeometry.Scheme.Cover.hom_ext (Y.openCoverOfIsOpenCover _
+    (.comap (AlgebraicGeometry.iSup_affineOpens_eq_top X) f.base.hom')) _ _ fun U =>
       ι_toWeakNormalization_comp_toBase f U
   universalHomeomorphism := weakNormalizationGlueData_toBase_universalHomeomorphism f
 
 private def gluedWeakNormalizationAffineGluingData
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f]
-    [IsDominant f] : (gluedWeakNormalizationFactorization f).AffineGluingData where
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    [AlgebraicGeometry.IsDominant f] : (gluedWeakNormalizationFactorization f).AffineGluingData where
   ι _ hU := affineChartι f hU
   isPullback U hU := ((weakNormalizationGlueData f).isPullback_natTrans_ι_toBase ⟨U, hU⟩).flip
   fromSource_ι U hU := (ι_toWeakNormalization f ⟨U, hU⟩).symm
 
 private lemma affineChart_global_existsUnique_desc
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [IsDominant f]
-    {U : X.Opens} (hU : IsAffineOpen U) (T : UniversalHomeomorphismFactorization f) :
-    ∃! m : Spec (affineWeakNormalizationAlgebra f U) ⟶ T.middle,
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsDominant f]
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (T : UniversalHomeomorphismFactorization f) :
+    ∃! m : AlgebraicGeometry.Spec (affineWeakNormalizationAlgebra f U) ⟶ T.middle,
       affineWeakNormalizationFromSource f U ≫ m = (f ⁻¹ᵁ U).ι ≫ T.toMiddle ∧
         m ≫ T.toBase = affineWeakNormalizationToBase f hU ≫ U.ι := by
   let q := Limits.pullback.snd T.toBase U.ι
@@ -1032,7 +1034,7 @@ private lemma affineChart_global_existsUnique_desc
     ⟨MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback T.toBase U.ι) T.universalHomeomorphism.universally_isHomeomorph⟩
   let g := Limits.pullback.lift ((f ⁻¹ᵁ U).ι ≫ T.toMiddle) (f ∣_ U)
-    (by rw [Category.assoc, T.fac, morphismRestrict_ι])
+    (by rw [Category.assoc, T.fac, AlgebraicGeometry.morphismRestrict_ι])
   obtain ⟨m, hm, huniq⟩ := affineChart_existsUnique_desc f hU _ q hq g
     (Limits.pullback.lift_snd _ _ _)
   refine ⟨m ≫ Limits.pullback.fst _ _, ⟨?_, ?_⟩, ?_⟩
@@ -1051,10 +1053,10 @@ private lemma affineChart_global_existsUnique_desc
 /-- The descent map of a larger affine chart, precomposed with a transition map, satisfies the
 characterizing equations of the descent map of the smaller chart. -/
 private lemma restriction_desc_compat
-    {Y X : Scheme.{u}} {f : Y ⟶ X} {F : UniversalHomeomorphismFactorization f}
+    {Y X : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} {F : UniversalHomeomorphismFactorization f}
     (D : F.AffineGluingData) {T : UniversalHomeomorphismFactorization f}
-    {U V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hUV : U ≤ V)
-    (mV : Spec (affineWeakNormalizationAlgebra f V) ⟶ T.middle)
+    {U V : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (hUV : U ≤ V)
+    (mV : AlgebraicGeometry.Spec (affineWeakNormalizationAlgebra f V) ⟶ T.middle)
     (hmV₁ : affineWeakNormalizationFromSource f V ≫ mV = (f ⁻¹ᵁ V).ι ≫ T.toMiddle)
     (hmV₂ : mV ≫ T.toBase = affineWeakNormalizationToBase f hV ≫ V.ι) :
     affineWeakNormalizationFromSource f U ≫ D.restriction hU hV hUV ≫ mV =
@@ -1063,16 +1065,16 @@ private lemma restriction_desc_compat
         affineWeakNormalizationToBase f hU ≫ U.ι := by
   refine ⟨?_, ?_⟩
   · rw [← Category.assoc, D.fromSource_restriction, Category.assoc, hmV₁, ← Category.assoc,
-      Scheme.homOfLE_ι]
+      AlgebraicGeometry.Scheme.homOfLE_ι]
   · rw [Category.assoc, hmV₂, ← Category.assoc, D.restriction_toBase, Category.assoc,
-      Scheme.homOfLE_ι]
+      AlgebraicGeometry.Scheme.homOfLE_ι]
 
 /-- A morphism of factorizations out of the glued one restricts on each affine chart to a
 morphism satisfying the characterizing equations of the chart's descent map. -/
 private lemma ι_desc_compat
-    {Y X : Scheme.{u}} {f : Y ⟶ X} {F : UniversalHomeomorphismFactorization f}
+    {Y X : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} {F : UniversalHomeomorphismFactorization f}
     (D : F.AffineGluingData) {T : UniversalHomeomorphismFactorization f} (n : F ⟶ T)
-    {U : X.Opens} (hU : IsAffineOpen U) :
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     affineWeakNormalizationFromSource f U ≫ D.ι U hU ≫ n.hom =
         (f ⁻¹ᵁ U).ι ≫ T.toMiddle ∧
       (D.ι U hU ≫ n.hom) ≫ T.toBase = affineWeakNormalizationToBase f hU ≫ U.ι := by
@@ -1082,17 +1084,17 @@ private lemma ι_desc_compat
     exact (D.isPullback U hU).w
 
 private def gluedWeakNormalizationIsInitial
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f]
-    [IsDominant f] : Limits.IsInitial (gluedWeakNormalizationFactorization f) := by
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    [AlgebraicGeometry.IsDominant f] : Limits.IsInitial (gluedWeakNormalizationFactorization f) := by
   classical
   let d := weakNormalizationGlueData f
-  letI : Small.{u} (Scheme.AffineZariskiSite.directedCover X).I₀ :=
+  letI : Small.{u} (AlgebraicGeometry.Scheme.AffineZariskiSite.directedCover X).I₀ :=
     inferInstanceAs (Small.{u} X.AffineZariskiSite)
-  letI : Quiver.IsThin (Scheme.AffineZariskiSite.directedCover X).I₀ :=
+  letI : Quiver.IsThin (AlgebraicGeometry.Scheme.AffineZariskiSite.directedCover X).I₀ :=
     inferInstanceAs (Quiver.IsThin X.AffineZariskiSite)
-  letI : (d.functor ⋙ Scheme.forget).IsLocallyDirected :=
-    Scheme.Cover.RelativeGluingData.instIsLocallyDirectedI₀CompFunctorForgetOfIsThin d
-  letI : Limits.HasColimit d.functor := Scheme.IsLocallyDirected.instHasColimit d.functor
+  letI : (d.functor ⋙ AlgebraicGeometry.Scheme.forget).IsLocallyDirected :=
+    AlgebraicGeometry.Scheme.Cover.RelativeGluingData.instIsLocallyDirectedI₀CompFunctorForgetOfIsThin d
+  letI : Limits.HasColimit d.functor := AlgebraicGeometry.Scheme.IsLocallyDirected.instHasColimit d.functor
   let D := gluedWeakNormalizationAffineGluingData f
   have hlocal (T : UniversalHomeomorphismFactorization f) (U : X.AffineZariskiSite) :=
     affineChart_global_existsUnique_desc f U.property T
@@ -1103,16 +1105,16 @@ private def gluedWeakNormalizationIsInitial
              naturality := fun {U V} i => by
                have ht : d.functor.map i =
                    D.restriction U.property V.property
-                     (Scheme.AffineZariskiSite.toOpens_mono i.le) := by
+                     (AlgebraicGeometry.Scheme.AffineZariskiSite.toOpens_mono i.le) := by
                  apply (cancel_mono (D.ι V.val V.property)).mp
                  change d.functor.map i ≫ Limits.colimit.ι d.functor V = _
                  rw [Limits.colimit.w]
                  exact (D.restriction_ι U.property V.property
-                   (Scheme.AffineZariskiSite.toOpens_mono i.le)).symm
+                   (AlgebraicGeometry.Scheme.AffineZariskiSite.toOpens_mono i.le)).symm
                change d.functor.map i ≫ m T V = m T U ≫ 𝟙 T.middle
                rw [ht, Category.comp_id]
                exact huniq T U _ (restriction_desc_compat D U.property V.property
-                 (Scheme.AffineZariskiSite.toOpens_mono i.le) (m T V) (hm T V).1
+                 (AlgebraicGeometry.Scheme.AffineZariskiSite.toOpens_mono i.le) (m T V) (hm T V).1
                  (hm T V).2) } }
   let g (T : UniversalHomeomorphismFactorization f) :
       (gluedWeakNormalizationFactorization f).middle ⟶ T.middle :=
@@ -1132,8 +1134,8 @@ private def gluedWeakNormalizationIsInitial
   let G (T : UniversalHomeomorphismFactorization f) :
       gluedWeakNormalizationFactorization f ⟶ T :=
     { hom := g T
-      toMiddle_hom := Scheme.Cover.hom_ext (Y.openCoverOfIsOpenCover _
-        (.comap (iSup_affineOpens_eq_top X) f.base.hom')) _ _ fun U => hmid T U
+      toMiddle_hom := AlgebraicGeometry.Scheme.Cover.hom_ext (Y.openCoverOfIsOpenCover _
+        (.comap (AlgebraicGeometry.iSup_affineOpens_eq_top X) f.base.hom')) _ _ fun U => hmid T U
       hom_toBase := d.cover.hom_ext _ _ fun U => hbase T U }
   refine Limits.IsInitial.ofUniqueHom G (fun T n => ?_)
   apply UniversalHomeomorphismFactorization.Hom.ext
@@ -1149,8 +1151,8 @@ dominant morphism `f : Y ⟶ X` has an initial factorization `Y ⟶ X' ⟶ X` wi
 homeomorphism, and this factorization is glued from the affine relative weak normalizations. -/
 @[stacks 0H3N "weak_initial"]
 public theorem exists_initial_universalHomeomorphismFactorization
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f]
-    [IsDominant f] :
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    [AlgebraicGeometry.IsDominant f] :
     ∃ F : UniversalHomeomorphismFactorization f,
       Nonempty (Limits.IsInitial F) ∧ Nonempty F.AffineGluingData :=
   ⟨gluedWeakNormalizationFactorization f, ⟨gluedWeakNormalizationIsInitial f⟩,
@@ -1158,25 +1160,26 @@ public theorem exists_initial_universalHomeomorphismFactorization
 
 /-- A chosen relative weak normalization factorization. -/
 public noncomputable def weakNormalizationFactorization
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f]
-    [IsDominant f] : UniversalHomeomorphismFactorization f :=
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    [AlgebraicGeometry.IsDominant f] : UniversalHomeomorphismFactorization f :=
   Classical.choose (exists_initial_universalHomeomorphismFactorization f)
 
 /-- The chosen relative weak normalization factorization is initial. -/
 public noncomputable def weakNormalizationFactorizationIsInitial
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f]
-    [IsDominant f] : Limits.IsInitial (weakNormalizationFactorization f) :=
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    [AlgebraicGeometry.IsDominant f] : Limits.IsInitial (weakNormalizationFactorization f) :=
   Classical.choice
     (Classical.choose_spec (exists_initial_universalHomeomorphismFactorization f)).1
 
 /-- The chosen factorization is the gluing of the affine relative weak
 normalizations, with both legs identified on each affine open. -/
 public def weakNormalizationAffineGluingData
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f]
-    [IsDominant f] : (weakNormalizationFactorization f).AffineGluingData :=
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    [AlgebraicGeometry.IsDominant f] : (weakNormalizationFactorization f).AffineGluingData :=
   Classical.choice
     (Classical.choose_spec (exists_initial_universalHomeomorphismFactorization f)).2
 
 end AlgebraicGeometry
 
 end
+end Stacks

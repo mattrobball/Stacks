@@ -44,17 +44,19 @@ No Stacks tag is attached: the push-forward is not itself a tag of the source.
   first proof
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Evaluating a global section in the residue field at a point is unchanged when the point is
 presented as an equal point. -/
-theorem Scheme.Γevaluation_residueFieldCongr_inv {X : Scheme.{u}} {x y : X} (h : x = y) :
+theorem Scheme.Γevaluation_residueFieldCongr_inv {X : AlgebraicGeometry.Scheme.{u}} {x y : X} (h : x = y) :
     X.Γevaluation y ≫ (X.residueFieldCongr h).inv = X.Γevaluation x := by
   subst h
   simp
@@ -66,26 +68,26 @@ a nonempty open `V ⊆ Spec A`. Then the fibres of `f` are geometrically irreduc
 nonempty open subscheme of `Spec R`, namely the image of `e.hom ⁻¹' V` under the inclusion of
 `W`. -/
 theorem exists_open_geometricallyIrreducible_of_restrictIsoSpec {R : CommRingCat.{u}}
-    {X : Scheme.{u}} (f : X ⟶ Spec R) {W : (Spec R).Opens} {A : CommRingCat.{u}}
-    (e : W.toScheme ≅ Spec A) {V : (Spec A).Opens} (hVne : Nonempty V)
-    (hV : GeometricallyIrreducible ((f ∣_ W ≫ e.hom) ∣_ V)) :
-    ∃ V' : (Spec R).Opens, Nonempty V' ∧ GeometricallyIrreducible (f ∣_ V') := by
-  have hri : MorphismProperty.RespectsIso @GeometricallyIrreducible.{u} :=
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec R) {W : (AlgebraicGeometry.Spec R).Opens} {A : CommRingCat.{u}}
+    (e : W.toScheme ≅ AlgebraicGeometry.Spec A) {V : (AlgebraicGeometry.Spec A).Opens} (hVne : Nonempty V)
+    (hV : AlgebraicGeometry.GeometricallyIrreducible ((f ∣_ W ≫ e.hom) ∣_ V)) :
+    ∃ V' : (AlgebraicGeometry.Spec R).Opens, Nonempty V' ∧ AlgebraicGeometry.GeometricallyIrreducible (f ∣_ V') := by
+  have hri : MorphismProperty.RespectsIso @AlgebraicGeometry.GeometricallyIrreducible.{u} :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   -- The fibres of `f` over the points of `W` that `e.hom` sends into `V`.
   have key : ∀ y : W.toScheme, e.hom y ∈ V →
-      GeometricallyIrreducible (f.fiberToSpecResidueField (W.ι y)) := by
+      AlgebraicGeometry.GeometricallyIrreducible (f.fiberToSpecResidueField (W.ι y)) := by
     intro y hy
     refine (prop_fiberToSpecResidueField_of_morphismRestrict
-      (P := @GeometricallyIrreducible) f W y).mp
-      ((prop_fiberToSpecResidueField_comp_iso_iff (P := @GeometricallyIrreducible)
+      (P := @AlgebraicGeometry.GeometricallyIrreducible) f W y).mp
+      ((prop_fiberToSpecResidueField_comp_iso_iff (P := @AlgebraicGeometry.GeometricallyIrreducible)
         (f ∣_ W) e y).mp ?_)
     simpa using (geometricallyIrreducible_morphismRestrict_iff_forall _ V).mp hV ⟨e.hom y, hy⟩
   have hsur : Set.range e.hom = Set.univ := e.hom.homeomorph.surjective.range_eq
   obtain ⟨v⟩ := hVne
   obtain ⟨y₀, hy₀⟩ : ∃ y₀ : W.toScheme, e.hom y₀ = V.ι v := by
     rw [← Set.mem_range, hsur]; trivial
-  refine ⟨⟨W.ι '' (e.hom ⁻¹' (V : Set (Spec A))),
+  refine ⟨⟨W.ι '' (e.hom ⁻¹' (V : Set (AlgebraicGeometry.Spec A))),
     W.ι.isOpenEmbedding.isOpenMap _ (V.isOpen.preimage e.hom.continuous)⟩,
     ⟨⟨W.ι y₀, y₀, ?_, rfl⟩⟩, ?_⟩
   · rw [Set.mem_preimage, hy₀]
@@ -100,3 +102,4 @@ theorem exists_open_geometricallyIrreducible_of_restrictIsoSpec {R : CommRingCat
 end AlgebraicGeometry
 
 end
+end Stacks

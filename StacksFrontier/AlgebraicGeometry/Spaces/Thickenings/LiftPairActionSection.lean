@@ -164,16 +164,18 @@ declarations which carry `hφ` have unconditional counterparts in
 * [Stacks Project, Tag 08TQ](https://stacks.math.columbia.edu/tag/08TQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X' Y' Bb : AlgebraicSpaces B S hS} {G : Subfunctor X'.obj}
   (hG : IsThickening B S hS X' G) (a' b' : X' ⟶ Y')
 
@@ -330,3 +332,4 @@ def liftPairGlobalSection (q : Y' ⟶ Bb) (hZ : IsFirstOrderThickening B S hS X'
 end AlgebraicGeometry.Space
 
 end
+end Stacks

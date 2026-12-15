@@ -136,57 +136,57 @@ namespace AlgebraicGeometry.ModuliEllipticCurves.PointedFamily
 open Stacks.AmplePullbackPart1 (natTensorPowCongr)
 open Stacks.AlgebraicGeometry.ProjChartRatioPullback
 
-variable {S T : Scheme.{u}} (E : PointedFamily S) [IsSeparated E.map]
+variable {S T : Scheme.{u}} (E : Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily S) [IsSeparated E.map]
   [SmoothOfRelativeDimension 1 E.map]
 
 /-- The invertible sheaf `O(0)` of the zero divisor. -/
-abbrev zeroSheaf : E.total.Modules :=
+abbrev _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.zeroSheaf : E.total.Modules :=
   invertibleSheaf' E.zeroDivisor
 
 /-- The sheaf `O(0)` is invertible. -/
-instance isInvertibleModule_zeroSheaf : Stacks.Ample.IsInvertibleModule E.total E.zeroSheaf :=
+instance _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.isInvertibleModule_zeroSheaf : Stacks.Ample.IsInvertibleModule E.total E.zeroSheaf :=
   invertibleSheaf_isInvertible E.zeroDivisor
 
 /-- The canonical section of `O(0)`, in degree one of its section ring. -/
-def zeroSection : Γ(natTensorPow E.zeroSheaf 1, ⊤) :=
+def _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.zeroSection : Γ(natTensorPow E.zeroSheaf 1, ⊤) :=
   twistOneSection E.zeroSheaf ((canonicalSection' E.zeroDivisor).val (op ⊤))
 
 /-- The identification of the pullback of `O(0)` to `E ×_{S,g} T` with `O(0)` of the pulled-back
 family, carrying the canonical section to the canonical section. -/
-def zeroSheafPullbackIso (g : T ⟶ S) :
+def _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.zeroSheafPullbackIso (g : T ⟶ S) :
     (Scheme.Modules.pullback (Limits.pullback.fst E.map g)).obj E.zeroSheaf ≅
       (E.pullback g).zeroSheaf :=
   Classical.choose (E.exists_pullback_zeroDivisor_invertibleSheaf_iso g)
 
 /-- The isomorphism `zeroSheafPullbackIso` carries the pullback of the canonical section of `O(0)`
 to the canonical section of `O(0)` of the pulled-back family. -/
-theorem zeroSheafPullbackIso_canonicalSection (g : T ⟶ S) :
+theorem _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.zeroSheafPullbackIso_canonicalSection (g : T ⟶ S) :
     Scheme.Modules.Hom.app (E.zeroSheafPullbackIso g).hom ⊤
         (pullbackCanonicalSection _ E.zeroDivisor) =
       (canonicalSection' (E.pullback g).zeroDivisor).val (op ⊤) :=
   Classical.choose_spec (E.exists_pullback_zeroDivisor_invertibleSheaf_iso g)
 
 /-- **The restriction of a section of a power of `O(0)` along base change** `E ×_{S,g} T ⟶ E`. -/
-def restrictSection (g : T ⟶ S) (n : ℕ) (x : Γ(natTensorPow E.zeroSheaf n, ⊤)) :
+def _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.restrictSection (g : T ⟶ S) (n : ℕ) (x : Γ(natTensorPow E.zeroSheaf n, ⊤)) :
     Γ(natTensorPow (E.pullback g).zeroSheaf n, ⊤) :=
   (natTensorPowCongr (E.zeroSheafPullbackIso g) n).hom.app ⊤
     (pullSection (Limits.pullback.fst E.map g) E.zeroSheaf n x)
 
 /-- **Restriction is multiplicative.** -/
-theorem restrictSection_mulSections (g : T ⟶ S) {n m : ℕ} (x : Γ(natTensorPow E.zeroSheaf n, ⊤))
+theorem _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.restrictSection_mulSections (g : T ⟶ S) {n m : ℕ} (x : Γ(natTensorPow E.zeroSheaf n, ⊤))
     (y : Γ(natTensorPow E.zeroSheaf m, ⊤)) :
     E.restrictSection g (n + m) (mulSections E.zeroSheaf x y) =
       mulSections (E.pullback g).zeroSheaf (E.restrictSection g n x)
         (E.restrictSection g m y) := by
-  rw [restrictSection,
+  rw [Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.restrictSection,
     Stacks.AlgebraicGeometry.ProjChartPullbackCotensorator.pullSection_mulSections,
     Stacks.AlgebraicGeometry.ProjTripleClassifying.mulSections_natTensorPowCongr]
   rfl
 
 /-- **Restriction carries the canonical section to the canonical section.** -/
-theorem restrictSection_zeroSection (g : T ⟶ S) :
+theorem _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.restrictSection_zeroSection (g : T ⟶ S) :
     E.restrictSection g 1 E.zeroSection = (E.pullback g).zeroSection := by
-  unfold restrictSection zeroSection
+  unfold Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.restrictSection Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.zeroSection
   refine (congrArg (fun z => (natTensorPowCongr (E.zeroSheafPullbackIso g) 1).hom.app ⊤ z)
     (pullSection_twistOneSection _ _ _)).trans ?_
   refine (natTensorPowCongr_one_twistOneSection _ _).trans ?_
@@ -194,23 +194,23 @@ theorem restrictSection_zeroSection (g : T ⟶ S) :
   exact E.zeroSheafPullbackIso_canonicalSection g
 
 /-- Restriction commutes with squaring a section of degree one. -/
-theorem restrictSection_sq (g : T ⟶ S) (a : Γ(natTensorPow E.zeroSheaf 1, ⊤)) :
-    E.restrictSection g 2 (sq E.zeroSheaf a) =
-      sq (E.pullback g).zeroSheaf (E.restrictSection g 1 a) :=
+theorem _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.restrictSection_sq (g : T ⟶ S) (a : Γ(natTensorPow E.zeroSheaf 1, ⊤)) :
+    E.restrictSection g 2 (Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.sq E.zeroSheaf a) =
+      Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.sq (E.pullback g).zeroSheaf (E.restrictSection g 1 a) :=
   E.restrictSection_mulSections g a a
 
 /-- Restriction commutes with cubing a section of degree one. -/
-theorem restrictSection_cube (g : T ⟶ S) (a : Γ(natTensorPow E.zeroSheaf 1, ⊤)) :
-    E.restrictSection g 3 (cube E.zeroSheaf a) =
-      cube (E.pullback g).zeroSheaf (E.restrictSection g 1 a) :=
-  (E.restrictSection_mulSections g (sq E.zeroSheaf a) a).trans
+theorem _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.restrictSection_cube (g : T ⟶ S) (a : Γ(natTensorPow E.zeroSheaf 1, ⊤)) :
+    E.restrictSection g 3 (Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.cube E.zeroSheaf a) =
+      Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.cube (E.pullback g).zeroSheaf (E.restrictSection g 1 a) :=
+  (E.restrictSection_mulSections g (Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.sq E.zeroSheaf a) a).trans
     (congrArg (fun z => mulSections _ z _) (E.restrictSection_sq g a))
 
 /-- **Restriction carries the Weierstrass monomials to the Weierstrass monomials.** -/
-theorem restrictSection_weierstrassMonomials (g : T ⟶ S) (x : Γ(natTensorPow E.zeroSheaf 2, ⊤))
+theorem _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.restrictSection_weierstrassMonomials (g : T ⟶ S) (x : Γ(natTensorPow E.zeroSheaf 2, ⊤))
     (y : Γ(natTensorPow E.zeroSheaf 3, ⊤)) (i : Fin 6) :
-    E.restrictSection g 6 (weierstrassMonomials E.zeroSheaf E.zeroSection x y i) =
-      weierstrassMonomials (E.pullback g).zeroSheaf (E.pullback g).zeroSection
+    E.restrictSection g 6 (Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.weierstrassMonomials E.zeroSheaf E.zeroSection x y i) =
+      Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.weierstrassMonomials (E.pullback g).zeroSheaf (E.pullback g).zeroSection
         (E.restrictSection g 2 x) (E.restrictSection g 3 y) i := by
   have hs := E.restrictSection_zeroSection g
   have hc := E.restrictSection_cube g E.zeroSection
@@ -238,9 +238,9 @@ theorem restrictSection_weierstrassMonomials (g : T ⟶ S) (x : Γ(natTensorPow 
     rfl
 
 /-- Restriction commutes with squaring a section of degree three. -/
-theorem restrictSection_ySq (g : T ⟶ S) (y : Γ(natTensorPow E.zeroSheaf 3, ⊤)) :
-    E.restrictSection g 6 (ySq E.zeroSheaf y) =
-      ySq (E.pullback g).zeroSheaf (E.restrictSection g 3 y) :=
+theorem _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.restrictSection_ySq (g : T ⟶ S) (y : Γ(natTensorPow E.zeroSheaf 3, ⊤)) :
+    E.restrictSection g 6 (Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.ySq E.zeroSheaf y) =
+      Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.ySq (E.pullback g).zeroSheaf (E.restrictSection g 3 y) :=
   E.restrictSection_mulSections g y y
 
 end AlgebraicGeometry.ModuliEllipticCurves.PointedFamily

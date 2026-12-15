@@ -85,9 +85,10 @@ too.
   used.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -490,3 +491,4 @@ theorem tensorBimoduleShiftIso_naturality
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

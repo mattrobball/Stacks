@@ -45,31 +45,33 @@ stage by `AlgebraicGeometry.exists_stage_forall_lift_mem_of_isLimit`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Geometric points lift along étale morphisms.** Let `e : N ⟶ M` be étale and let `z` be a
 geometric point of `M` with algebraically closed residue field, lying under a point `n` of `N`.
 Then `z` lifts through `e`. The fibre of `e` over `z` is étale over an algebraically closed field,
 hence locally of finite type with closed points, and a closed point of a scheme locally of finite
 type over an algebraically closed field is rational. -/
-theorem exists_lift_of_etale_of_isAlgClosed {N M : Scheme.{u}} (e : N ⟶ M) [Etale e]
-    {K : Type u} [Field K] [IsAlgClosed K] (z : Spec (.of K) ⟶ M) (n : N)
-    (hn : e n = z default) : ∃ m : Spec (.of K) ⟶ N, m ≫ e = z := by
-  obtain ⟨w, hw, _⟩ := Scheme.Pullback.exists_preimage_pullback (f := e) (g := z) n default hn
-  let : IsLocallyArtinian (pullback e z) :=
-    IsLocallyArtinian.of_locallyQuasiFinite (pullback.snd e z)
-  let pt := pointOfClosedPoint (pullback.snd e z) w isClosed_singleton
+theorem exists_lift_of_etale_of_isAlgClosed {N M : AlgebraicGeometry.Scheme.{u}} (e : N ⟶ M) [AlgebraicGeometry.Etale e]
+    {K : Type u} [Field K] [IsAlgClosed K] (z : AlgebraicGeometry.Spec (.of K) ⟶ M) (n : N)
+    (hn : e n = z default) : ∃ m : AlgebraicGeometry.Spec (.of K) ⟶ N, m ≫ e = z := by
+  obtain ⟨w, hw, _⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := e) (g := z) n default hn
+  let : AlgebraicGeometry.IsLocallyArtinian (pullback e z) :=
+    AlgebraicGeometry.IsLocallyArtinian.of_locallyQuasiFinite (pullback.snd e z)
+  let pt := AlgebraicGeometry.pointOfClosedPoint (pullback.snd e z) w isClosed_singleton
   refine ⟨pt ≫ pullback.fst e z, ?_⟩
   rw [Category.assoc, pullback.condition, ← Category.assoc,
-    pointOfClosedPoint_comp, Category.id_comp]
+    AlgebraicGeometry.pointOfClosedPoint_comp, Category.id_comp]
 
 /-- Composition with an étale object `U` of the small étale site of `X` composes structure
 morphisms. -/
-theorem smallEtalePostcompose_obj_obj_hom (B : BigEtaleSite.{u}) (X : Scheme.{u})
+theorem smallEtalePostcompose_obj_obj_hom (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u})
     (hX : B.Contains X) (U : SmallEtale B X hX)
     (A : SmallEtale B U.obj.left.obj U.obj.left.property) :
     ((smallEtalePostcompose B X hX U).obj A).obj.hom = A.obj.hom ≫ U.obj.hom := rfl
@@ -98,7 +100,7 @@ variable {X' X Y' Y : B.Scheme} {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {
   (sq : IsPullback (B.inclusion.map g') (B.inclusion.map f') (B.inclusion.map f)
     (B.inclusion.map g))
   (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1)))
-  {V XV : B.Scheme} (ιX : XV ⟶ X) [Etale (B.inclusion.map ιX)] {fV : XV ⟶ V} (ι : V ⟶ Y)
+  {V XV : B.Scheme} (ιX : XV ⟶ X) [AlgebraicGeometry.Etale (B.inclusion.map ιX)] {fV : XV ⟶ V} (ι : V ⟶ Y)
   (hV : ιX ≫ f = fV ≫ ι) (P : SmallEtaleIntegralStages B fV)
   (y' : GeometricPoint Y'.obj) (i : P.indexᵒᵖ) (x₀ : y'.source ⟶ B.inclusion.obj XV)
   (W : (geometricPointFiber B (P.diagram.obj i).obj (P.diagram.obj i).property
@@ -271,12 +273,12 @@ theorem exists_stage_forall_cylinderGerm_eq
     SmallEtale.toScheme_map_comp B _ _ bN.hom
   let M := pullback (incl.map Q.obj.hom) (incl.map ((smallEtaleBaseChange B f').obj V'.obj).obj.hom)
   let γ : TS.obj N.obj ⟶ M := pullback.lift α β (hα.trans hβ.symm)
-  have : Etale α := SmallEtale.etale_toScheme_map aN.hom
-  have : Etale (incl.map ((smallEtaleBaseChange B f').obj V'.obj).obj.hom) :=
+  have : AlgebraicGeometry.Etale α := SmallEtale.etale_toScheme_map aN.hom
+  have : AlgebraicGeometry.Etale (incl.map ((smallEtaleBaseChange B f').obj V'.obj).obj.hom) :=
     ((smallEtaleBaseChange B f').obj V'.obj).property
-  have hfstM : Etale (pullback.fst (incl.map Q.obj.hom)
+  have hfstM : AlgebraicGeometry.Etale (pullback.fst (incl.map Q.obj.hom)
       (incl.map ((smallEtaleBaseChange B f').obj V'.obj).obj.hom)) := inferInstance
-  have : Etale γ := MorphismProperty.of_postcomp (W' := @Etale) @Etale γ
+  have : AlgebraicGeometry.Etale γ := MorphismProperty.of_postcomp (W' := @AlgebraicGeometry.Etale) @AlgebraicGeometry.Etale γ
     (pullback.fst (incl.map Q.obj.hom) (incl.map ((smallEtaleBaseChange B f').obj V'.obj).obj.hom))
     hfstM (by rw [pullback.lift_fst]; infer_instance)
   let O : M.Opens := ⟨Set.range γ, γ.isOpenMap.isOpen_range⟩
@@ -385,8 +387,8 @@ theorem exists_stage_forall_cylinderGerm_eq
       ((congrArg Subtype.val aN.map_val).trans (pullback.lift_fst _ _ _).symm)
       ((congrArg Subtype.val bN.map_val).trans (pullback.lift_snd _ _ _).symm)
   have hO : (pullback.lift x₀ nb (rfl.trans hnbν.symm)) (default : y'.source) ∈ O' := by
-    refine (Scheme.Hom.mem_preimage (f := Θ)).mpr ⟨N.val.val default, ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, hNγ, hpt p₀ x₀ hx₀ rfl]
+    refine (AlgebraicGeometry.Scheme.Hom.mem_preimage (f := Θ)).mpr ⟨N.val.val default, ?_⟩
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hNγ, hpt p₀ x₀ hx₀ rfl]
   obtain ⟨j, a, hj⟩ := exists_stage_forall_lift_mem_of_isLimit (P.diagram ⋙ B.inclusion)
     (B.inclusion.mapCone (Cone.mk XV P.proj)) P.isLimit i (Over.mk ν) O' (default : y'.source) x₀ nb
     (rfl.trans hnbν.symm) hO
@@ -395,8 +397,8 @@ theorem exists_stage_forall_cylinderGerm_eq
     rw [← P.proj_comp_map a, Functor.map_comp, ← Category.assoc, hxj, Category.assoc]
   refine (hred p x hx hxi).mpr ?_
   have hmem := hj x (hxi.trans hnbν.symm) hxj
-  obtain ⟨ν₀, hν₀⟩ := (Scheme.Hom.mem_preimage (f := Θ)).mp hmem
-  rw [← Scheme.Hom.comp_apply] at hν₀
+  obtain ⟨ν₀, hν₀⟩ := (AlgebraicGeometry.Scheme.Hom.mem_preimage (f := Θ)).mp hmem
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply] at hν₀
   have hν₀' := hν₀.trans (congrArg (fun m : y'.source ⟶ M => m default) (hpt p x hx hxi))
   obtain ⟨n, hn⟩ := exists_lift_of_etale_of_isAlgClosed γ _ ν₀ hν₀'
   have hnα : n ≫ α = (qP p x hx hxi).val := by
@@ -423,3 +425,4 @@ theorem exists_stage_forall_cylinderGerm_eq
 end Cylinder
 
 end AlgebraicGeometry
+end Stacks

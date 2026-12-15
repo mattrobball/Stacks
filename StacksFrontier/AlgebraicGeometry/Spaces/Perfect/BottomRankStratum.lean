@@ -126,17 +126,19 @@ presentation of `j`, which for the identity would be quasi-compactness and quasi
 * [The Stacks Project, Definition 0409](https://stacks.math.columbia.edu/tag/0409)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.BottomRankStratum
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The derived pullback premise -/
 
@@ -270,7 +272,7 @@ algebraic spaces is a full subcategory of presheaves. -/
 theorem mono_of_isImmersion {Z : AlgebraicSpaces B S hS} {j : Z ⟶ X}
     (h : IsImmersion B S hS j.hom) : Mono j := by
   have hP : MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS) ≤
       MorphismProperty.monomorphisms (BigFppfOver B S hS) := by
     intro U V g hg
@@ -361,3 +363,4 @@ theorem isBottomRankStratum_id (hbc : BottomRankBaseChange hL E a r)
 end AlgebraicGeometry.Space.BottomRankStratum
 
 end
+end Stacks

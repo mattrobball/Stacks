@@ -97,7 +97,7 @@ variable {L}
 theorem toGenericStalk_smul {x : X} (r : X.presheaf.stalk x) (m : L.presheaf.stalk x) :
     toGenericStalk L x (r • m) =
       algebraMap (X.presheaf.stalk x) X.functionField r • toGenericStalk L x m := by
-  rw [toGenericStalk, toGenericStalk, Scheme.Modules.stalkSpecializes_smul]
+  rw [toGenericStalk, toGenericStalk, AlgebraicGeometry.Scheme.Modules.stalkSpecializes_smul]
   rfl
 
 /-- The generic value of the germ of a section at a point is its germ at the generic point. -/
@@ -127,7 +127,7 @@ end IrreducibleSpace
 
 section Coordinate
 
-variable [IsIntegral X] [IsLocallyNoetherian X] (L : X.Modules)
+variable [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] (L : X.Modules)
 
 /-- `a ∈ R(X)` is a **coordinate at `x`** of the meromorphic section `s` of `L`, given by its
 generic value `s ∈ L_η`, when `s = a · m` in `L_η` for some basis `m` of the stalk `L_x`; the
@@ -182,14 +182,14 @@ end Coordinate
 
 section OrderOfVanishing
 
-variable [IsIntegral X] [IsLocallyNoetherian X] (L : X.Modules)
+variable [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] (L : X.Modules)
 
 /-- The **order of vanishing of a meromorphic section along a prime divisor** (Stacks 02SF):
 the order of vanishing in the local ring `𝒪_{X, ξ}` at the generic point `ξ` of `Z` of any
 coordinate of `s` there, and `0` if `s` has no coordinate at `ξ`. The meromorphic section is
 given by its generic value `s ∈ L_η`. Where `L` is trivialized near `ξ` the value does not depend
 on the coordinate chosen (`Stacks.Divisors.orderOfVanishing_eq`). -/
-def orderOfVanishing (s : L.presheaf.stalk (genericPoint X)) (Z : PrimeDivisor X) : ℤ :=
+def orderOfVanishing (s : L.presheaf.stalk (genericPoint X)) (Z : AlgebraicGeometry.PrimeDivisor X) : ℤ :=
   open Classical in
   if h : ∃ a : X.functionField, IsCoordinateAt L Z.genericPoint s a then
     X.ord h.choose Z.genericPoint
@@ -200,7 +200,7 @@ variable {L}
 /-- **The characterization of the order of vanishing, Stacks 02SF.** Where `L` is trivialized
 near the generic point of `Z`, the order of vanishing of `s` along `Z` is the order of vanishing
 of any coordinate of `s` there. -/
-theorem orderOfVanishing_eq {s : L.presheaf.stalk (genericPoint X)} {Z : PrimeDivisor X}
+theorem orderOfVanishing_eq {s : L.presheaf.stalk (genericPoint X)} {Z : AlgebraicGeometry.PrimeDivisor X}
     (hL : IsTrivializedNear L Z.genericPoint) {a : X.functionField}
     (ha : IsCoordinateAt L Z.genericPoint s a) :
     orderOfVanishing L s Z = X.ord a Z.genericPoint := by
@@ -209,7 +209,7 @@ theorem orderOfVanishing_eq {s : L.presheaf.stalk (genericPoint X)} {Z : PrimeDi
 
 /-- The order of vanishing of the zero section is zero. -/
 @[simp]
-theorem orderOfVanishing_zero {Z : PrimeDivisor X} (hL : IsTrivializedNear L Z.genericPoint) :
+theorem orderOfVanishing_zero {Z : AlgebraicGeometry.PrimeDivisor X} (hL : IsTrivializedNear L Z.genericPoint) :
     orderOfVanishing L (0 : L.presheaf.stalk (genericPoint X)) Z = 0 := by
   obtain ⟨-, m, hm, -⟩ := exists_isCoordinateAt hL 0
   rw [orderOfVanishing_eq hL (a := 0) ⟨m, hm, by rw [zero_smul]⟩]
@@ -217,7 +217,7 @@ theorem orderOfVanishing_zero {Z : PrimeDivisor X} (hL : IsTrivializedNear L Z.g
 
 /-- **Stacks 02SH, coefficientwise.** Rescaling a nonzero meromorphic section by a nonzero
 rational function adds the order of vanishing of that function. -/
-theorem orderOfVanishing_smul {Z : PrimeDivisor X} (hL : IsTrivializedNear L Z.genericPoint)
+theorem orderOfVanishing_smul {Z : AlgebraicGeometry.PrimeDivisor X} (hL : IsTrivializedNear L Z.genericPoint)
     {c : X.functionField} (hc : c ≠ 0) {s : L.presheaf.stalk (genericPoint X)} (hs : s ≠ 0) :
     orderOfVanishing L (c • s) Z = X.ord c Z.genericPoint + orderOfVanishing L s Z := by
   obtain ⟨a, m, hm, hsa⟩ := exists_isCoordinateAt hL s
@@ -227,7 +227,7 @@ theorem orderOfVanishing_smul {Z : PrimeDivisor X} (hL : IsTrivializedNear L Z.g
 
 /-- **Stacks 02SH, coefficientwise.** The orders of vanishing of two nonzero meromorphic
 sections of `L` differ by the order of vanishing of their ratio. -/
-theorem orderOfVanishing_eq_add_ord_of_eq_smul {Z : PrimeDivisor X}
+theorem orderOfVanishing_eq_add_ord_of_eq_smul {Z : AlgebraicGeometry.PrimeDivisor X}
     (hL : IsTrivializedNear L Z.genericPoint)
     {s s' : L.presheaf.stalk (genericPoint X)} (hs' : s' ≠ 0) {f : X.functionField}
     (hf : f ≠ 0) (hsf : s = f • s') :
@@ -261,14 +261,14 @@ end OrderOfVanishing
 
 section WeilDivisor
 
-variable [IsIntegral X] [IsLocallyNoetherian X] {L : X.Modules}
+variable [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] {L : X.Modules}
 
 /-- **Stacks 02SG, second collection.** The prime divisors along which a meromorphic section of
 `L` has nonzero order form a locally finite collection of closed subsets of `X`. -/
 theorem locallyFinite_orderOfVanishing_ne_zero (hL : ∀ x : X, IsTrivializedNear L x)
     (s : L.presheaf.stalk (genericPoint X)) :
-    (fun Z : PrimeDivisor X => orderOfVanishing L s Z) ∈ WeilDivisor X := by
-  refine mem_weilDivisor_of_forall_exists_open fun x => ?_
+    (fun Z : AlgebraicGeometry.PrimeDivisor X => orderOfVanishing L s Z) ∈ AlgebraicGeometry.WeilDivisor X := by
+  refine AlgebraicGeometry.mem_weilDivisor_of_forall_exists_open fun x => ?_
   obtain ⟨W, hxW, t, ht⟩ := hL x
   have hηW : genericPoint X ∈ W := genericPoint_mem_of_mem hxW
   obtain ⟨f, hf⟩ := (ht _ hηW).surjective s
@@ -276,7 +276,7 @@ theorem locallyFinite_orderOfVanishing_ne_zero (hL : ∀ x : X, IsTrivializedNea
   obtain ⟨V, hV, hfin⟩ := Stacks.Chow.locallyFiniteSupport_ord X f x
   refine ⟨(W : Set X) ∩ interior V, W.isOpen.inter isOpen_interior,
     ⟨hxW, mem_interior_iff_mem_nhds.mpr hV⟩, ?_⟩
-  have hmaps : ∀ Z : PrimeDivisor X, Z.genericPoint ∈ (W : Set X) ∩ interior V →
+  have hmaps : ∀ Z : AlgebraicGeometry.PrimeDivisor X, Z.genericPoint ∈ (W : Set X) ∩ interior V →
       orderOfVanishing L s Z ≠ 0 →
       Z.genericPoint ∈ V ∩ Function.support (X.ord f) := by
     intro Z hZ hne
@@ -285,8 +285,8 @@ theorem locallyFinite_orderOfVanishing_ne_zero (hL : ∀ x : X, IsTrivializedNea
         rw [toGenericStalk_germ hZ.1 hηW, hf]⟩
     refine ⟨interior_subset hZ.2, ?_⟩
     rwa [Function.mem_support, ← orderOfVanishing_eq (hL _) hco]
-  refine Set.Finite.of_finite_image (f := PrimeDivisor.genericPoint)
-    (hfin.subset ?_) PrimeDivisor.genericPoint_injective.injOn
+  refine Set.Finite.of_finite_image (f := AlgebraicGeometry.PrimeDivisor.genericPoint)
+    (hfin.subset ?_) AlgebraicGeometry.PrimeDivisor.genericPoint_injective.injOn
   rintro - ⟨Z, ⟨hZU, hZne⟩, rfl⟩
   exact hmaps Z hZU hZne
 
@@ -294,13 +294,13 @@ theorem locallyFinite_orderOfVanishing_ne_zero (hL : ∀ x : X, IsTrivializedNea
 `div_L(s) = ∑_Z ord_{Z, L}(s) [Z] ∈ Div(X)`, where the sum is over prime divisors and the
 meromorphic section is given by its generic value `s ∈ L_η`. -/
 def weilDivisorOfMeromorphicSection (hL : ∀ x : X, IsTrivializedNear L x)
-    (s : L.presheaf.stalk (genericPoint X)) : WeilDivisor X :=
+    (s : L.presheaf.stalk (genericPoint X)) : AlgebraicGeometry.WeilDivisor X :=
   ⟨fun Z => orderOfVanishing L s Z, locallyFinite_orderOfVanishing_ne_zero hL s⟩
 
 /-- The coefficient of `div_L(s)` at a prime divisor is the order of vanishing of `s` there. -/
 @[simp]
 theorem weilDivisorOfMeromorphicSection_apply (hL : ∀ x : X, IsTrivializedNear L x)
-    (s : L.presheaf.stalk (genericPoint X)) (Z : PrimeDivisor X) :
+    (s : L.presheaf.stalk (genericPoint X)) (Z : AlgebraicGeometry.PrimeDivisor X) :
     (weilDivisorOfMeromorphicSection hL s).val Z = orderOfVanishing L s Z :=
   rfl
 

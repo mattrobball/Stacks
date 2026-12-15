@@ -57,18 +57,21 @@ of finite presentation.
 * [Stacks Project, Tag 080V](https://stacks.math.columbia.edu/tag/080V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits SheafOfModules Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.SheafOfModules Opposite _root_.TopologicalSpace
 open scoped ZeroObject
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-! ### The category of finitely presented modules over a given module -/
 
@@ -156,7 +159,7 @@ theorem essentiallySmall_finitePresentationOver (F : X.Modules) :
 /-- Taking the stalk at a point of a scheme, as a functor from `𝒪_X`-modules to abelian
 groups. -/
 noncomputable abbrev stalkAbelianFunctor (x : X) : X.Modules ⥤ AddCommGrpCat.{u} :=
-  Scheme.Modules.toPresheaf X ⋙ TopCat.Presheaf.stalkFunctor _ x
+  AlgebraicGeometry.Scheme.Modules.toPresheaf X ⋙ TopCat.Presheaf.stalkFunctor _ x
 
 /-- The morphism `𝒪_X ⟶ M` of `𝒪_X`-modules determined by a global section of `M`. -/
 noncomputable def homFromUnit (M : X.Modules) (s : Γ(M, ⊤)) :
@@ -171,7 +174,7 @@ noncomputable def homFromUnit (M : X.Modules) (s : Γ(M, ⊤)) :
 
 /-- `homFromUnit M s` sends the unit global section of `𝒪_X` to `s`. -/
 lemma homFromUnit_app_one (M : X.Modules) (s : Γ(M, ⊤)) :
-    ((toPresheaf X).map (homFromUnit M s)).app (op ⊤)
+    ((AlgebraicGeometry.Scheme.Modules.toPresheaf X).map (homFromUnit M s)).app (op ⊤)
       (1 : X.ringCatSheaf.obj.obj (op ⊤)) = s := by
   have h := congrArg (fun t => t.val (op ⊤))
     (show M.unitHomEquiv (homFromUnit M s) = _ from M.unitHomEquiv.apply_symm_apply _)
@@ -191,18 +194,18 @@ lemma preservesColimits_stalkAbelianFunctor (x : X) :
 /-- A morphism of `𝒪_X`-modules which is an isomorphism on every stalk is an isomorphism. -/
 lemma isIso_of_isIso_stalkAbelianFunctor_map {M N : X.Modules} (f : M ⟶ N)
     (h : ∀ x : X, IsIso ((stalkAbelianFunctor x).map f)) : IsIso f := by
-  have : IsIso ((toPresheaf X).map f) := by
-    have hApp (U : X.Opensᵒᵖ) : IsIso (((toPresheaf X).map f).app U) := by
+  have : IsIso ((AlgebraicGeometry.Scheme.Modules.toPresheaf X).map f) := by
+    have hApp (U : X.Opensᵒᵖ) : IsIso (((AlgebraicGeometry.Scheme.Modules.toPresheaf X).map f).app U) := by
       have h' (x : X) : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat x).map
           ((SheafOfModules.toSheaf X.ringCatSheaf).map f).hom) := h x
       exact TopCat.Presheaf.app_isIso_of_stalkFunctor_map_iso
         ((SheafOfModules.toSheaf X.ringCatSheaf).map f) U.unop
     exact NatIso.isIso_of_isIso_app _
-  exact isIso_of_reflects_iso f (toPresheaf X)
+  exact isIso_of_reflects_iso f (AlgebraicGeometry.Scheme.Modules.toPresheaf X)
 
 end Scheme.Modules
 
-open Scheme.Modules
+open Scheme.Modules _root_.AlgebraicGeometry.Scheme.Modules
 
 /-! ### Every germ comes from a finitely presented module over `F` -/
 
@@ -279,7 +282,7 @@ lemma exists_hom_stalkAbelianFunctor_map_eq_zero [CompactSpace X] [QuasiSeparate
     ∃ (j : FinitePresentationOver F) (f : i ⟶ j),
       (stalkAbelianFunctor x).map f.hom.left s = 0 := by
   have : i.obj.left.IsFinitePresentation := i.property
-  have : i.obj.left.IsQuasicoherent := _root_.isQuasicoherent_of_isFinitePresentation _
+  have : i.obj.left.IsQuasicoherent := isQuasicoherent_of_isFinitePresentation _
   have : (kernel i.obj.hom).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.QcohLimits.isQuasicoherent_kernel i.obj.hom
   have hex := (AlgebraicGeometry.SheafOfModules.exact_iff_stalkShortComplex_exact
@@ -309,7 +312,7 @@ lemma exists_hom_stalkAbelianFunctor_map_eq_zero [CompactSpace X] [QuasiSeparate
 stalk, as a cocone of types. -/
 noncomputable def isColimitStalkMapCoconeFinitePresentationOver [CompactSpace X]
     [QuasiSeparatedSpace X] (F : X.Modules) [F.IsQuasicoherent] (x : X) :
-    IsColimit ((stalkAbelianFunctor x ⋙ forget AddCommGrpCat).mapCocone
+    IsColimit ((stalkAbelianFunctor x ⋙ CategoryTheory.forget AddCommGrpCat).mapCocone
       (finitePresentationOverCocone F)) := by
   apply Types.FilteredColimit.isColimitOf'
   · intro s
@@ -334,7 +337,7 @@ noncomputable def isColimitStalkMapCoconeFinitePresentationOver [CompactSpace X]
 /-- A quasi-coherent module on a quasi-compact, quasi-separated scheme is a filtered colimit of
 finitely presented modules. -/
 @[stacks 01PJ]
-theorem exists_filtered_diagram_of_isFinitePresentation (X : Scheme.{u}) [CompactSpace X]
+theorem exists_filtered_diagram_of_isFinitePresentation (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
     [QuasiSeparatedSpace X] (F : X.Modules) [F.IsQuasicoherent] :
     ∃ (I : Type u) (inst : SmallCategory I),
       let _ := inst
@@ -354,10 +357,10 @@ theorem exists_filtered_diagram_of_isFinitePresentation (X : Scheme.{u}) [Compac
     refine isIso_of_isIso_stalkAbelianFunctor_map _ fun x => ?_
     have : PreservesColimits (stalkAbelianFunctor x) := preservesColimits_stalkAbelianFunctor x
     let h₁ := isColimitOfPreserves (stalkAbelianFunctor x) (colimit.isColimit D)
-    have : ReflectsColimit (D ⋙ stalkAbelianFunctor x) (forget AddCommGrpCat) :=
+    have : ReflectsColimit (D ⋙ stalkAbelianFunctor x) (CategoryTheory.forget AddCommGrpCat) :=
       reflectsColimit_of_reflectsIsomorphisms _ _
     have h₂ : IsColimit ((stalkAbelianFunctor x).mapCocone c) :=
-      isColimitOfReflects (forget AddCommGrpCat)
+      isColimitOfReflects (CategoryTheory.forget AddCommGrpCat)
         ((isColimitStalkMapCoconeFinitePresentationOver F x).whiskerEquivalence e)
     have heq : (stalkAbelianFunctor x).map q =
         h₁.desc ((stalkAbelianFunctor x).mapCocone c) :=
@@ -373,7 +376,7 @@ theorem exists_filtered_diagram_of_isFinitePresentation (X : Scheme.{u}) [Compac
 /-- A quasi-coherent module on a quasi-compact, quasi-separated scheme is a directed colimit of
 finitely presented modules. -/
 @[stacks 01PK]
-theorem exists_directed_system_of_isFinitePresentation (X : Scheme.{u}) [CompactSpace X]
+theorem exists_directed_system_of_isFinitePresentation (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
     [QuasiSeparatedSpace X] (F : X.Modules) [F.IsQuasicoherent] :
     ∃ (I : Type u) (_ : PartialOrder I) (_ : Nonempty I)
       (_ : IsDirected I (· ≤ ·)) (D : I ⥤ X.Modules)
@@ -400,7 +403,7 @@ attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
 
 /-- A quasi-coherent module of finite type on a quasi-compact, quasi-separated scheme is a
 quotient of a finitely presented module. -/
-theorem exists_finitePresentation_epi (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X]
+theorem exists_finitePresentation_epi (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] :
     ∃ (A : X.Modules) (_ : A.IsFinitePresentation) (f : A ⟶ F), Epi f := by
   obtain ⟨I, _, _, _, D, φ, hD, ⟨hc⟩⟩ := exists_directed_system_of_isFinitePresentation X F
@@ -423,7 +426,7 @@ theorem exists_finitePresentation_epi_isIso_restrict [CompactSpace X] [QuasiSepa
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (U : X.Opens) (hU : IsCompact U.carrier)
     [(F.restrict U.ι).IsFinitePresentation] :
     ∃ (G : X.Modules) (_ : G.IsFinitePresentation) (φ : G ⟶ F),
-      Epi φ ∧ IsIso ((Scheme.Modules.restrictFunctor U.ι).map φ) := by
+      Epi φ ∧ IsIso ((restrictFunctor U.ι).map φ) := by
   obtain ⟨A, hA, f, hf⟩ := exists_finitePresentation_epi X F
   have : A.IsFinitePresentation := hA
   exact exists_finitePresentation_epi_isIso_restrict_of_epi f hf U hU
@@ -431,3 +434,4 @@ theorem exists_finitePresentation_epi_isIso_restrict [CompactSpace X] [QuasiSepa
 end AlgebraicGeometry
 
 end
+end Stacks

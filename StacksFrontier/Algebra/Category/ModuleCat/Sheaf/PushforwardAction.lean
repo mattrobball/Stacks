@@ -52,14 +52,14 @@ variable {A B : Type u} [CommRing A] [CommRing B] (f : A →+* B) (N : ModuleCat
 
 /-- The action `N ⊗_A B ⟶ N`, `n ⊗ b ↦ b • n`, of `B` on a `B`-module seen as an `A`-module:
 the tensorator of the lax monoidal functor `restrictScalars f`, then the right unitor. -/
-def restrictScalarsAct :
+def _root_.Stacks.ModuleCat.restrictScalarsAct :
     (restrictScalars f).obj N ⊗ (restrictScalars f).obj (𝟙_ (ModuleCat.{u} B)) ⟶
       (restrictScalars f).obj N :=
   Functor.LaxMonoidal.μ (restrictScalars f) N (𝟙_ _) ≫ (restrictScalars f).map (ρ_ N).hom
 
-theorem restrictScalarsAct_tmul (n : N) (b : B) :
-    (restrictScalarsAct f N).hom (n ⊗ₜ b) = b • n := by
-  simp only [restrictScalarsAct, hom_comp, LinearMap.comp_apply, restrictScalars_μ_tmul]
+theorem _root_.Stacks.ModuleCat.restrictScalarsAct_tmul (n : N) (b : B) :
+    (Stacks.ModuleCat.restrictScalarsAct f N).hom (n ⊗ₜ b) = b • n := by
+  simp only [Stacks.ModuleCat.restrictScalarsAct, hom_comp, LinearMap.comp_apply, restrictScalars_μ_tmul]
   exact MonoidalCategory.rightUnitor_hom_apply n b
 
 end ModuleCat
@@ -70,7 +70,7 @@ variable {A C R : Type u} [CommRing A] [CommRing C] [CommRing R] (φ : A →+* C
 
 /-- **Multiplication by `c ∈ C` on `M ⊗_A C`**, natural in the `A`-module `M`, seen as an
 endomorphism of `M ↦ M ⊗_A C` viewed as an `R`-module along `f : R ⟶ C`. -/
-def extendScalarsSMul (c : C) :
+def _root_.Stacks.ModuleCat.extendScalarsSMul (c : C) :
     extendScalars φ ⋙ restrictScalars f ⟶ extendScalars φ ⋙ restrictScalars f where
   app M := (restrictScalars f).map (ModuleCat.ofHom (X := (extendScalars φ).obj M)
     (Y := (extendScalars φ).obj M) (c • LinearMap.id))
@@ -79,13 +79,13 @@ def extendScalarsSMul (c : C) :
     exact (((extendScalars φ).map k).hom.map_smul c y).symm
 
 /-- `C ≅ A ⊗_A C` is `C`-linear: `(y * c) ⊗ 1 = c • (y ⊗ 1)`. -/
-theorem ExtendScalars.objSelfIso_inv_hom_mul (y c : C) :
-    (ExtendScalars.objSelfIso φ).inv.hom (y * c) = c • (ExtendScalars.objSelfIso φ).inv.hom y :=
-  (congrArg (ExtendScalars.objSelfIso φ).inv.hom (mul_comm y c)).trans
-    ((ExtendScalars.objSelfIso φ).inv.hom.map_smul c y)
+theorem _root_.Stacks.ModuleCat.ExtendScalars.objSelfIso_inv_hom_mul (y c : C) :
+    (Stacks.ModuleCat.ExtendScalars.objSelfIso φ).inv.hom (y * c) = c • (Stacks.ModuleCat.ExtendScalars.objSelfIso φ).inv.hom y :=
+  (congrArg (Stacks.ModuleCat.ExtendScalars.objSelfIso φ).inv.hom (mul_comm y c)).trans
+    ((Stacks.ModuleCat.ExtendScalars.objSelfIso φ).inv.hom.map_smul c y)
 
-theorem extendScalarsSMul_app_apply (c : C) (M : ModuleCat.{u} A) (y : (extendScalars φ).obj M) :
-    ((extendScalarsSMul φ f c).app M).hom y = c • y :=
+theorem _root_.Stacks.ModuleCat.extendScalarsSMul_app_apply (c : C) (M : ModuleCat.{u} A) (y : (extendScalars φ).obj M) :
+    ((Stacks.ModuleCat.extendScalarsSMul φ f c).app M).hom y = c • y :=
   rfl
 
 end ModuleCat
@@ -97,47 +97,47 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 
 /-- The pushforward of presheaves of modules along `φ : S ⟶ F.op ⋙ R`, for presheaves of
 commutative rings. -/
-abbrev pushforwardComm : PresheafOfModules.{u} (R ⋙ forget₂ _ _) ⥤
+abbrev _root_.Stacks.PresheafOfModules.pushforwardComm : PresheafOfModules.{u} (R ⋙ forget₂ _ _) ⥤
     PresheafOfModules.{u} (S ⋙ forget₂ _ _) :=
   pushforward (Functor.whiskerRight φ (forget₂ CommRingCat RingCat))
 
 /-- **The action of the pushforward of the structure sheaf on the pushforward of a module**:
 `F_*N ⊗_S F_*R ⟶ F_*N`, on sections over `X` the action
 `N(F X) ⊗_{S(X)} R(F X) ⟶ N(F X)`, `n ⊗ s ↦ s • n`. -/
-def pushforwardAct (N : PresheafOfModules.{u} (R ⋙ forget₂ _ _)) :
-    PresheafOfModulesOfCommRing.Monoidal.tensorObj (R := S) ((pushforwardComm φ).obj N)
-        ((pushforwardComm φ).obj (unit _)) ⟶ (pushforwardComm φ).obj N where
-  app X := ModuleCat.restrictScalarsAct (φ.app X).hom (N.obj (op (F.obj X.unop)))
+def _root_.Stacks.PresheafOfModules.pushforwardAct (N : PresheafOfModules.{u} (R ⋙ forget₂ _ _)) :
+    PresheafOfModulesOfCommRing.Monoidal.tensorObj (R := S) ((Stacks.PresheafOfModules.pushforwardComm φ).obj N)
+        ((Stacks.PresheafOfModules.pushforwardComm φ).obj (unit _)) ⟶ (Stacks.PresheafOfModules.pushforwardComm φ).obj N where
+  app X := Stacks.ModuleCat.restrictScalarsAct (φ.app X).hom (N.obj (op (F.obj X.unop)))
   naturality {X X'} k := by
     refine ModuleCat.MonoidalCategory.tensor_ext fun n s => ?_
-    exact (congrArg (ModuleCat.restrictScalarsAct (φ.app X').hom (N.obj (op (F.obj X'.unop)))).hom
+    exact (congrArg (Stacks.ModuleCat.restrictScalarsAct (φ.app X').hom (N.obj (op (F.obj X'.unop)))).hom
       (PresheafOfModulesOfCommRing.Monoidal.tensorObj_map_tmul k n s)).trans
-        ((ModuleCat.restrictScalarsAct_tmul (φ.app X').hom (N.obj (op (F.obj X'.unop))) _ _).trans
+        ((Stacks.ModuleCat.restrictScalarsAct_tmul (φ.app X').hom (N.obj (op (F.obj X'.unop))) _ _).trans
           ((N.map_smul (F.op.map k) s n).symm.trans (congrArg (N.map (F.op.map k)).hom
-            (ModuleCat.restrictScalarsAct_tmul (φ.app X).hom (N.obj (op (F.obj X.unop))) n
+            (Stacks.ModuleCat.restrictScalarsAct_tmul (φ.app X).hom (N.obj (op (F.obj X.unop))) n
               s).symm)))
 
-theorem pushforwardAct_app_tmul (N : PresheafOfModules.{u} (R ⋙ forget₂ _ _)) (X : Cᵒᵖ)
+theorem _root_.Stacks.PresheafOfModules.pushforwardAct_app_tmul (N : PresheafOfModules.{u} (R ⋙ forget₂ _ _)) (X : Cᵒᵖ)
     (n : N.obj (op (F.obj X.unop))) (s : R.obj (op (F.obj X.unop))) :
-    ((pushforwardAct φ N).app X).hom (n ⊗ₜ s) = s • n :=
-  ModuleCat.restrictScalarsAct_tmul _ _ n s
+    ((Stacks.PresheafOfModules.pushforwardAct φ N).app X).hom (n ⊗ₜ s) = s • n :=
+  Stacks.ModuleCat.restrictScalarsAct_tmul _ _ n s
 
 /-- The action is natural in the module. -/
-theorem pushforwardAct_naturality {N N' : PresheafOfModules.{u} (R ⋙ forget₂ _ _)} (ψ : N ⟶ N') :
-    PresheafOfModulesOfCommRing.Monoidal.tensorHom (R := S) ((pushforwardComm φ).map ψ) (𝟙 _) ≫
-        pushforwardAct φ N' =
-      pushforwardAct φ N ≫ (pushforwardComm φ).map ψ := by
+theorem _root_.Stacks.PresheafOfModules.pushforwardAct_naturality {N N' : PresheafOfModules.{u} (R ⋙ forget₂ _ _)} (ψ : N ⟶ N') :
+    PresheafOfModulesOfCommRing.Monoidal.tensorHom (R := S) ((Stacks.PresheafOfModules.pushforwardComm φ).map ψ) (𝟙 _) ≫
+        Stacks.PresheafOfModules.pushforwardAct φ N' =
+      Stacks.PresheafOfModules.pushforwardAct φ N ≫ (Stacks.PresheafOfModules.pushforwardComm φ).map ψ := by
   refine PresheafOfModules.hom_ext fun X => ModuleCat.MonoidalCategory.tensor_ext fun n s => ?_
-  exact (pushforwardAct_app_tmul φ N' X _ s).trans
+  exact (Stacks.PresheafOfModules.pushforwardAct_app_tmul φ N' X _ s).trans
     (((ψ.app _).hom.map_smul s n).symm.trans
-      (congrArg (ψ.app _).hom (pushforwardAct_app_tmul φ N X n s).symm))
+      (congrArg (ψ.app _).hom (Stacks.PresheafOfModules.pushforwardAct_app_tmul φ N X n s).symm))
 
 /-- **On the structure sheaf the action is the multiplication**: `F_*R ⊗_S F_*R ⟶ F_*R` is the
 multiplication of the presheaf of `S`-algebras `X ↦ R(F X)`. -/
-theorem pushforwardAct_unit :
-    pushforwardAct φ (unit (R ⋙ forget₂ _ _)) = algebraPresheafMul φ := by
+theorem _root_.Stacks.PresheafOfModules.pushforwardAct_unit :
+    Stacks.PresheafOfModules.pushforwardAct φ (unit (R ⋙ forget₂ _ _)) = Stacks.PresheafOfModules.algebraPresheafMul φ := by
   refine PresheafOfModules.hom_ext fun X => ModuleCat.MonoidalCategory.tensor_ext fun a b => ?_
-  exact (pushforwardAct_app_tmul φ _ X a b).trans (mul_comm (toRingElem φ b) (toRingElem φ a))
+  exact (Stacks.PresheafOfModules.pushforwardAct_app_tmul φ _ X a b).trans (mul_comm (Stacks.PresheafOfModules.toRingElem φ b) (Stacks.PresheafOfModules.toRingElem φ a))
 
 end PresheafOfModules
 

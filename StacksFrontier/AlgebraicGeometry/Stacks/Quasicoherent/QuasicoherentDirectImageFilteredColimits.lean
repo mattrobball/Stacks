@@ -53,18 +53,20 @@ by `ι : Type u` and filtered colimits by filtered categories `J : Type u` with 
 * [Stacks Project, Tag 0771](https://stacks.math.columbia.edu/tag/0771)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FlatFppf.hasSheafify_fppf_addCommGrpCat
   FlatFppf.wEqualsLocallyBijective_fppf_addCommGrpCat
 
-variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff) (S : Scheme.{u})
+variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff) (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S) {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
 
 /-- A functor `R : Mod(𝒪_𝒳) ⥤ Mod(𝒪_𝒴)` carrying `LQCoh^fbc(𝒪_𝒳)` into `LQCoh^fbc(𝒪_𝒴)` and
@@ -181,3 +183,4 @@ theorem preservesCoproducts_and_filteredColimits_quasicoherentDirectImages_of_qc
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

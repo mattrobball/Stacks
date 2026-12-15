@@ -53,7 +53,7 @@ variable {S : Type u} {M : Type v} {σ : Type w} {τ : Type t}
 theorem subsingleton_moduleFiber_of_isIPowerTorsion
     (htor : IsIPowerTorsion S M (HomogeneousIdeal.irrelevant 𝒜).toIdeal)
     (x : ProjectiveSpectrum.top 𝒜) :
-    Subsingleton (ModuleFiber (M := M) 𝒜 x) := by
+    Subsingleton (ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒜 x) := by
   obtain ⟨f, hfI, hfx⟩ := not_le_iff_exists_mem_notMem.mp x.not_irrelevant_le
   refine LocalizedModule.subsingleton_iff.mpr fun m => ?_
   obtain ⟨n, -, hn⟩ := htor m
@@ -62,15 +62,15 @@ theorem subsingleton_moduleFiber_of_isIPowerTorsion
 
 /-- If every fiber is trivial then so is every section group of the associated sheaf. -/
 theorem subsingleton_moduleSections_of_subsingleton_moduleFiber
-    (hfib : ∀ x : ProjectiveSpectrum.top 𝒜, Subsingleton (ModuleFiber (M := M) 𝒜 x))
+    (hfib : ∀ x : ProjectiveSpectrum.top 𝒜, Subsingleton (ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒜 x))
     (U : Opens (ProjectiveSpectrum.top 𝒜)) :
-    Subsingleton (moduleSections 𝒜 𝒨 U) :=
+    Subsingleton (ProjectiveSpectrum.Proj.moduleSections 𝒜 𝒨 U) :=
   ⟨fun _ _ => Subtype.ext (funext fun x => (hfib x.val).elim _ _)⟩
 
 /-- If every fiber is trivial then the associated sheaf is a zero object. -/
 theorem isZero_associatedModuleSheaf_of_subsingleton_moduleFiber
-    (hfib : ∀ x : ProjectiveSpectrum.top 𝒜, Subsingleton (ModuleFiber (M := M) 𝒜 x)) :
-    Limits.IsZero (associatedModuleSheaf 𝒜 𝒨) := by
+    (hfib : ∀ x : ProjectiveSpectrum.top 𝒜, Subsingleton (ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒜 x)) :
+    Limits.IsZero (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨) := by
   rw [Limits.IsZero.iff_id_eq_zero]
   refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U => ModuleCat.hom_ext ?_)
   ext a
@@ -83,7 +83,7 @@ defined on the quotient category; stated for 𝒜₊-power torsion modules, with
 Noetherian or degree-one generation hypothesis", ega "II 2.5.6" "sufficiency clause"]
 theorem isZero_associatedModuleSheaf_of_isIPowerTorsion
     (htor : IsIPowerTorsion S M (HomogeneousIdeal.irrelevant 𝒜).toIdeal) :
-    Limits.IsZero (associatedModuleSheaf 𝒜 𝒨) :=
+    Limits.IsZero (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨) :=
   isZero_associatedModuleSheaf_of_subsingleton_moduleFiber 𝒜 𝒨
     (subsingleton_moduleFiber_of_isIPowerTorsion 𝒜 htor)
 
@@ -98,7 +98,7 @@ theorem exists_homogeneous_pos_degree_notMem (x : ProjectiveSpectrum.top 𝒜) :
 degrees `≥ N` is trivial. -/
 theorem subsingleton_moduleFiber_of_eventually_eq_zero [DirectSum.Decomposition 𝒨] {N : ℤ}
     (hN : ∀ n : ℤ, N ≤ n → ∀ m : M, m ∈ 𝒨 n → m = 0) (x : ProjectiveSpectrum.top 𝒜) :
-    Subsingleton (ModuleFiber (M := M) 𝒜 x) := by
+    Subsingleton (ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒜 x) := by
   obtain ⟨d, hd, g, hg, hgx⟩ := exists_homogeneous_pos_degree_notMem 𝒜 x
   refine LocalizedModule.subsingleton_iff.mpr fun m => ?_
   suffices hkill : ∃ k : ℕ, g ^ k • m = 0 by
@@ -139,7 +139,7 @@ large degrees; no finiteness hypothesis is used",
   ega "II 3.4.2" "special case"]
 theorem isZero_associatedModuleSheaf_of_eventually_eq_zero [DirectSum.Decomposition 𝒨] {N : ℤ}
     (hN : ∀ n : ℤ, N ≤ n → ∀ m : M, m ∈ 𝒨 n → m = 0) :
-    Limits.IsZero (associatedModuleSheaf 𝒜 𝒨) :=
+    Limits.IsZero (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨) :=
   isZero_associatedModuleSheaf_of_subsingleton_moduleFiber 𝒜 𝒨
     (subsingleton_moduleFiber_of_eventually_eq_zero 𝒜 𝒨 hN)
 

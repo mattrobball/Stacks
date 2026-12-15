@@ -34,14 +34,16 @@ units: `L.lan` is a monoidal functor.
   inclusion at `(c, 𝟙 (L c))`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open Limits MonoidalCategory
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 variable {C D : Type*} [Category* C] [Category* D] (L : C ⥤ D) (H : Type*) [Category* H]
-  [MonoidalCategory H] [∀ P : C ⥤ H, HasPointwiseLeftKanExtension L P]
+  [CategoryTheory.MonoidalCategory H] [∀ P : C ⥤ H, CategoryTheory.Functor.HasPointwiseLeftKanExtension L P]
 
 /-- **The oplax monoidal structure on the left Kan extension functor**, from the strictly
 monoidal precomposition functor through the adjunction `L.lan ⊣ (L ⋙ -)`. -/
@@ -56,30 +58,30 @@ variable {H}
 /-- The comparison `δ : L.lan (P ⊗ Q) ⟶ L.lan P ⊗ L.lan Q` is characterized by its restriction
 along the units: it carries the unit of `P ⊗ Q` to the tensor product of the units. -/
 theorem lanUnit_app_comp_whiskerLeft_δ (P Q : C ⥤ H) :
-    L.lanUnit.app (P ⊗ Q) ≫ L.whiskerLeft (OplaxMonoidal.δ L.lan P Q) =
+    L.lanUnit.app (P ⊗ Q) ≫ L.whiskerLeft (CategoryTheory.Functor.OplaxMonoidal.δ L.lan P Q) =
       L.lanUnit.app P ⊗ₘ L.lanUnit.app Q := by
   have h := ((L.lanAdjunction H).homEquiv _ _).apply_symm_apply
     (((L.lanAdjunction H).unit.app P ⊗ₘ (L.lanAdjunction H).unit.app Q) ≫
-      LaxMonoidal.μ ((whiskeringLeft _ _ H).obj L) _ _)
-  rw [Adjunction.homEquiv_unit, lanAdjunction_unit] at h
-  have hδ : OplaxMonoidal.δ L.lan P Q = ((L.lanAdjunction H).homEquiv _ _).symm
+      CategoryTheory.Functor.LaxMonoidal.μ ((CategoryTheory.Functor.whiskeringLeft _ _ H).obj L) _ _)
+  rw [CategoryTheory.Adjunction.homEquiv_unit, CategoryTheory.Functor.lanAdjunction_unit] at h
+  have hδ : CategoryTheory.Functor.OplaxMonoidal.δ L.lan P Q = ((L.lanAdjunction H).homEquiv _ _).symm
       (((L.lanAdjunction H).unit.app P ⊗ₘ (L.lanAdjunction H).unit.app Q) ≫
-        LaxMonoidal.μ ((whiskeringLeft _ _ H).obj L) _ _) := rfl
+        CategoryTheory.Functor.LaxMonoidal.μ ((CategoryTheory.Functor.whiskeringLeft _ _ H).obj L) _ _) := rfl
   rw [hδ]
-  simp only [lanAdjunction_unit]
-  change L.lanUnit.app (P ⊗ Q) ≫ ((whiskeringLeft C D H).obj L).map _ = _
+  simp only [CategoryTheory.Functor.lanAdjunction_unit]
+  change L.lanUnit.app (P ⊗ Q) ≫ ((CategoryTheory.Functor.whiskeringLeft C D H).obj L).map _ = _
   refine h.trans ?_
   ext X
   simp
 
 /-- The comparison at `X : D`, restricted to the leg of the colimit over `CostructuredArrow L X`
 at `f : L.obj Y ⟶ X`, is the tensor product of the legs. -/
-theorem lanUnit_app_app_map_δ_app (P Q : C ⥤ H) (X : D) (f : CostructuredArrow L X) :
+theorem lanUnit_app_app_map_δ_app (P Q : C ⥤ H) (X : D) (f : CategoryTheory.CostructuredArrow L X) :
     (L.lanUnit.app (P ⊗ Q)).app f.left ≫ (L.lan.obj (P ⊗ Q)).map f.hom ≫
-        (OplaxMonoidal.δ L.lan P Q).app X =
+        (CategoryTheory.Functor.OplaxMonoidal.δ L.lan P Q).app X =
       ((L.lanUnit.app P).app f.left ≫ (L.lan.obj P).map f.hom) ⊗ₘ
         ((L.lanUnit.app Q).app f.left ≫ (L.lan.obj Q).map f.hom) := by
-  rw [(OplaxMonoidal.δ L.lan P Q).naturality, ← Category.assoc]
+  rw [(CategoryTheory.Functor.OplaxMonoidal.δ L.lan P Q).naturality, ← CategoryTheory.Category.assoc]
   have h := congrArg (fun φ => φ.app f.left) (lanUnit_app_comp_whiskerLeft_δ L P Q)
   dsimp at h
   exact (congrArg (· ≫ (L.lan.obj P ⊗ L.lan.obj Q).map f.hom) h).trans
@@ -87,64 +89,64 @@ theorem lanUnit_app_app_map_δ_app (P Q : C ⥤ H) (X : D) (f : CostructuredArro
 
 section Monoidal
 
-variable [∀ X : D, IsFiltered (CostructuredArrow L X)]
-  [∀ (X : D) (M : H), PreservesColimitsOfShape (CostructuredArrow L X) ((curriedTensor H).obj M)]
+variable [∀ X : D, CategoryTheory.IsFiltered (CategoryTheory.CostructuredArrow L X)]
+  [∀ (X : D) (M : H), PreservesColimitsOfShape (CategoryTheory.CostructuredArrow L X) ((curriedTensor H).obj M)]
   [∀ (X : D) (M : H),
-    PreservesColimitsOfShape (CostructuredArrow L X) ((curriedTensor H).flip.obj M)]
+    PreservesColimitsOfShape (CategoryTheory.CostructuredArrow L X) ((curriedTensor H).flip.obj M)]
 
 /-- The pointwise colimit cocone of a left Kan extension. -/
-abbrev lanCoconeAt (P : C ⥤ H) (X : D) : Cocone (CostructuredArrow.proj L X ⋙ P) :=
-  (LeftExtension.mk _ (L.lanUnit.app P)).coconeAt X
+abbrev lanCoconeAt (P : C ⥤ H) (X : D) : Cocone (CategoryTheory.CostructuredArrow.proj L X ⋙ P) :=
+  (CategoryTheory.Functor.LeftExtension.mk _ (L.lanUnit.app P)).coconeAt X
 
 /-- The pointwise cocone of `L.lan P` at `X` is a colimit cocone. -/
 def isColimitLanCoconeAt (P : C ⥤ H) (X : D) : IsColimit (lanCoconeAt L P X) :=
-  isPointwiseLeftKanExtensionOfIsLeftKanExtension (L.lan.obj P) (L.lanUnit.app P) X
+  CategoryTheory.Functor.isPointwiseLeftKanExtensionOfIsLeftKanExtension (L.lan.obj P) (L.lanUnit.app P) X
 
-attribute [local instance] IsFiltered.isSifted in
+attribute [local instance] CategoryTheory.IsFiltered.isSifted in
 /-- **The tensor comparison of `L.lan` is an isomorphism** when the comma categories are filtered
 and the tensor product commutes with their colimits in each variable. -/
-instance isIso_δ_lan (P Q : C ⥤ H) : IsIso (OplaxMonoidal.δ L.lan P Q) := by
-  suffices ∀ X, IsIso ((OplaxMonoidal.δ L.lan P Q).app X) from NatIso.isIso_of_isIso_app _
+instance isIso_δ_lan (P Q : C ⥤ H) : CategoryTheory.IsIso (CategoryTheory.Functor.OplaxMonoidal.δ L.lan P Q) := by
+  suffices ∀ X, CategoryTheory.IsIso ((CategoryTheory.Functor.OplaxMonoidal.δ L.lan P Q).app X) from CategoryTheory.NatIso.isIso_of_isIso_app _
   intro X
   let hPQ := isColimitLanCoconeAt L (P ⊗ Q) X
   let hT : IsColimit ((lanCoconeAt L P X).tensor (lanCoconeAt L Q X)) :=
     (isColimitLanCoconeAt L P X).tensor (isColimitLanCoconeAt L Q X)
   let φ : lanCoconeAt L (P ⊗ Q) X ⟶ (lanCoconeAt L P X).tensor (lanCoconeAt L Q X) :=
-    { hom := (OplaxMonoidal.δ L.lan P Q).app X
+    { hom := (CategoryTheory.Functor.OplaxMonoidal.δ L.lan P Q).app X
       w := fun f => by
-        dsimp [LeftExtension.coconeAt]
-        exact (Category.assoc _ _ _).trans (lanUnit_app_app_map_δ_app L P Q X f) }
+        dsimp [CategoryTheory.Functor.LeftExtension.coconeAt]
+        exact (CategoryTheory.Category.assoc _ _ _).trans (lanUnit_app_app_map_δ_app L P Q X f) }
   have := IsColimit.hom_isIso hPQ hT φ
   exact (Cocone.forget _).map_isIso φ
 
-attribute [local instance] IsFiltered.isConnected in
+attribute [local instance] CategoryTheory.IsFiltered.isConnected in
 /-- **The unit comparison of `L.lan` is an isomorphism** when the comma categories are
 filtered. -/
-instance isIso_η_lan : IsIso (OplaxMonoidal.η (L.lan : (C ⥤ H) ⥤ (D ⥤ H))) := by
-  suffices ∀ X, IsIso ((OplaxMonoidal.η (L.lan : (C ⥤ H) ⥤ (D ⥤ H))).app X) from
-    NatIso.isIso_of_isIso_app _
+instance isIso_η_lan : CategoryTheory.IsIso (CategoryTheory.Functor.OplaxMonoidal.η (L.lan : (C ⥤ H) ⥤ (D ⥤ H))) := by
+  suffices ∀ X, CategoryTheory.IsIso ((CategoryTheory.Functor.OplaxMonoidal.η (L.lan : (C ⥤ H) ⥤ (D ⥤ H))).app X) from
+    CategoryTheory.NatIso.isIso_of_isIso_app _
   intro X
   let hU := isColimitLanCoconeAt L (𝟙_ (C ⥤ H)) X
-  let hC : IsColimit (constCocone (CostructuredArrow L X) (𝟙_ H)) :=
+  let hC : IsColimit (constCocone (CategoryTheory.CostructuredArrow L X) (𝟙_ H)) :=
     isColimitConstCocone _ (𝟙_ H)
-  let φ : lanCoconeAt L (𝟙_ (C ⥤ H)) X ⟶ constCocone (CostructuredArrow L X) (𝟙_ H) :=
-    { hom := (OplaxMonoidal.η (L.lan : (C ⥤ H) ⥤ (D ⥤ H))).app X
+  let φ : lanCoconeAt L (𝟙_ (C ⥤ H)) X ⟶ constCocone (CategoryTheory.CostructuredArrow L X) (𝟙_ H) :=
+    { hom := (CategoryTheory.Functor.OplaxMonoidal.η (L.lan : (C ⥤ H) ⥤ (D ⥤ H))).app X
       w := fun f => by
-        have hη : OplaxMonoidal.η (L.lan : (C ⥤ H) ⥤ (D ⥤ H)) =
+        have hη : CategoryTheory.Functor.OplaxMonoidal.η (L.lan : (C ⥤ H) ⥤ (D ⥤ H)) =
             ((L.lanAdjunction H).homEquiv _ _).symm
-              (LaxMonoidal.ε ((whiskeringLeft _ _ H).obj L)) := rfl
+              (CategoryTheory.Functor.LaxMonoidal.ε ((CategoryTheory.Functor.whiskeringLeft _ _ H).obj L)) := rfl
         have h := ((L.lanAdjunction H).homEquiv _ _).apply_symm_apply
-          (LaxMonoidal.ε ((whiskeringLeft _ _ H).obj L))
-        rw [Adjunction.homEquiv_unit, lanAdjunction_unit, ← hη] at h
+          (CategoryTheory.Functor.LaxMonoidal.ε ((CategoryTheory.Functor.whiskeringLeft _ _ H).obj L))
+        rw [CategoryTheory.Adjunction.homEquiv_unit, CategoryTheory.Functor.lanAdjunction_unit, ← hη] at h
         have h' : (L.lanUnit.app (𝟙_ (C ⥤ H))).app f.left ≫
-            (OplaxMonoidal.η (L.lan : (C ⥤ H) ⥤ (D ⥤ H))).app (L.obj f.left) = 𝟙 _ := by
+            (CategoryTheory.Functor.OplaxMonoidal.η (L.lan : (C ⥤ H) ⥤ (D ⥤ H))).app (L.obj f.left) = 𝟙 _ := by
           have := congrArg (fun φ => φ.app f.left) h
           simpa using this
-        have hn := (OplaxMonoidal.η (L.lan : (C ⥤ H) ⥤ (D ⥤ H))).naturality f.hom
-        dsimp [LeftExtension.coconeAt]
-        refine (Category.assoc _ _ _).trans ?_
+        have hn := (CategoryTheory.Functor.OplaxMonoidal.η (L.lan : (C ⥤ H) ⥤ (D ⥤ H))).naturality f.hom
+        dsimp [CategoryTheory.Functor.LeftExtension.coconeAt]
+        refine (CategoryTheory.Category.assoc _ _ _).trans ?_
         refine (congrArg (_ ≫ ·) hn).trans ?_
-        refine (Category.assoc _ _ _).symm.trans ?_
+        refine (CategoryTheory.Category.assoc _ _ _).symm.trans ?_
         refine (congrArg (· ≫ _) h').trans ?_
         simp }
   have := IsColimit.hom_isIso hU hC φ
@@ -162,22 +164,22 @@ attribute [local instance] lanMonoidal in
 of the unit of `L.lan ⊣ (L ⋙ -)` at the tensor unit: the colimit inclusion of the constant
 diagram at the object `(c, 𝟙 (L c))`. -/
 theorem lanMonoidal_ε_app (c : C) :
-    (LaxMonoidal.ε (L.lan : (C ⥤ H) ⥤ (D ⥤ H))).app (L.obj c) =
+    (CategoryTheory.Functor.LaxMonoidal.ε (L.lan : (C ⥤ H) ⥤ (D ⥤ H))).app (L.obj c) =
       (L.lanUnit.app (𝟙_ (C ⥤ H))).app c := by
-  have hη : OplaxMonoidal.η (L.lan : (C ⥤ H) ⥤ (D ⥤ H)) =
+  have hη : CategoryTheory.Functor.OplaxMonoidal.η (L.lan : (C ⥤ H) ⥤ (D ⥤ H)) =
       ((L.lanAdjunction H).homEquiv _ _).symm
-        (LaxMonoidal.ε ((whiskeringLeft _ _ H).obj L)) := rfl
+        (CategoryTheory.Functor.LaxMonoidal.ε ((CategoryTheory.Functor.whiskeringLeft _ _ H).obj L)) := rfl
   have h := ((L.lanAdjunction H).homEquiv _ _).apply_symm_apply
-    (LaxMonoidal.ε ((whiskeringLeft _ _ H).obj L))
-  rw [Adjunction.homEquiv_unit, lanAdjunction_unit, ← hη] at h
+    (CategoryTheory.Functor.LaxMonoidal.ε ((CategoryTheory.Functor.whiskeringLeft _ _ H).obj L))
+  rw [CategoryTheory.Adjunction.homEquiv_unit, CategoryTheory.Functor.lanAdjunction_unit, ← hη] at h
   have h' : (L.lanUnit.app (𝟙_ (C ⥤ H))).app c ≫
-      (OplaxMonoidal.η (L.lan : (C ⥤ H) ⥤ (D ⥤ H))).app (L.obj c) = 𝟙 _ := by
+      (CategoryTheory.Functor.OplaxMonoidal.η (L.lan : (C ⥤ H) ⥤ (D ⥤ H))).app (L.obj c) = 𝟙 _ := by
     have := congrArg (fun φ => φ.app c) h
     simpa using this
-  have hε : LaxMonoidal.ε (L.lan : (C ⥤ H) ⥤ (D ⥤ H)) =
-      CategoryTheory.inv (OplaxMonoidal.η (L.lan : (C ⥤ H) ⥤ (D ⥤ H))) := rfl
-  rw [← cancel_mono ((OplaxMonoidal.η (L.lan : (C ⥤ H) ⥤ (D ⥤ H))).app (L.obj c)), h', hε,
-    ← NatTrans.comp_app, IsIso.inv_hom_id, NatTrans.id_app]
+  have hε : CategoryTheory.Functor.LaxMonoidal.ε (L.lan : (C ⥤ H) ⥤ (D ⥤ H)) =
+      CategoryTheory.inv (CategoryTheory.Functor.OplaxMonoidal.η (L.lan : (C ⥤ H) ⥤ (D ⥤ H))) := rfl
+  rw [← CategoryTheory.cancel_mono ((CategoryTheory.Functor.OplaxMonoidal.η (L.lan : (C ⥤ H) ⥤ (D ⥤ H))).app (L.obj c)), h', hε,
+    ← CategoryTheory.NatTrans.comp_app, CategoryTheory.IsIso.inv_hom_id, CategoryTheory.NatTrans.id_app]
   rfl
 
 end Monoidal
@@ -185,3 +187,4 @@ end Monoidal
 end CategoryTheory.Functor
 
 end
+end Stacks

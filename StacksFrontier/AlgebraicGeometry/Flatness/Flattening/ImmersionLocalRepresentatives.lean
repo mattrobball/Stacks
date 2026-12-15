@@ -156,15 +156,15 @@ noncomputable def localRepresentativeDescentData' [∀ i, Mono (W i).hom]
   cocycle i j k := by
     change prod.map (localRepresentativeTransition' P hP (q i) (q j) (W i) (W j)
       ((h i (W i)).mpr ⟨𝟙 _⟩) (h j)) (𝟙 _) ≫
-      prodMapLastTwo (localRepresentativeTransition' P hP (q j) (q k) (W j) (W k)
+      CategoryTheory.Limits.prodMapLastTwo (localRepresentativeTransition' P hP (q j) (q k) (W j) (W k)
         ((h j (W j)).mpr ⟨𝟙 _⟩) (h k)) =
-      prodMapFirstThird (localRepresentativeTransition' P hP (q i) (q k) (W i) (W k)
+      CategoryTheory.Limits.prodMapFirstThird (localRepresentativeTransition' P hP (q i) (q k) (W i) (W k)
         ((h i (W i)).mpr ⟨𝟙 _⟩) (h k))
     refine prod.hom_ext (prod.hom_ext ?_ ?_) ?_
-    · simp [prodMapLastTwo, prodMapFirstThird]
-    · simp [prodMapLastTwo, prodMapFirstThird]
+    · simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird]
+    · simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird]
     · refine (cancel_mono (AlgebraicGeometry.structureMap (q k) (W k))).mp ?_
-      simp [prodMapLastTwo, prodMapFirstThird]
+      simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird]
 
 include hP in
 /-- **Local representatives by immersions glue** (Stacks 02W8 and 02YM). -/

@@ -61,15 +61,17 @@ the resulting atlas.
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The disjoint union inside the site of a size-bounded family, with its own size bound.**
 
@@ -82,13 +84,13 @@ the site into schemes is fully faithful and a morphism out of the disjoint union
 the structure morphisms as soon as its restrictions do. -/
 theorem BigFppfOver.exists_isColimit_cofan_size_le {K : Type u} (R : K → BigFppfOver B S hS)
     {μ : Cardinal.{u}} (hℵ : ℵ₀ ≤ μ) (hμ : μ < B.cutoff) (hK : #K ≤ μ)
-    (hsize : ∀ k, ((BigFppfOver.toScheme B S hS).obj (R k)).size ≤ μ) :
+    (hsize : ∀ k, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (R k))) ≤ μ) :
     ∃ (Z : BigFppfOver B S hS) (c : ∀ k, R k ⟶ Z), Nonempty (IsColimit (Cofan.mk Z c)) ∧
-      ((BigFppfOver.toScheme B S hS).obj Z).size ≤ μ := by
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z)) ≤ μ := by
   classical
-  have hle : (∐ fun k => (BigFppfOver.toScheme B S hS).obj (R k)).size ≤ μ :=
+  have hle : (AlgebraicGeometry.Scheme.size (∐ fun k => (BigFppfOver.toScheme B S hS).obj (R k))) ≤ μ :=
     schemeSize_coproduct_le _ μ hℵ hK hsize
-  have hZsize : (∐ fun k => (BigFppfOver.toScheme B S hS).obj (R k)).size < B.cutoff :=
+  have hZsize : (AlgebraicGeometry.Scheme.size (∐ fun k => (BigFppfOver.toScheme B S hS).obj (R k))) < B.cutoff :=
     hle.trans_lt hμ
   set Z : BigFppfOver B S hS := Over.mk (B.inclusion.preimage (X := B.obj hZsize)
     (Y := B.obj hS)
@@ -132,12 +134,12 @@ def IsAlgebraicSpaceAtlasSizeLE (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (μ 
   IsAlgebraicSpace B S hS F ∧
     ∃ (W : BigFppfOver B S hS) (a : yoneda.obj W ⟶ F),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) a ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) a ∧
-      ((BigFppfOver.toScheme B S hS).obj W).size ≤ μ
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W)) ≤ μ
 
 variable {B S hS}
 
@@ -168,7 +170,7 @@ The disjoint union of the atlases lies in the site by
 `AlgebraicGeometry.BigFppfOver.isColimit_cofan_sigmaOver`, so
 `AlgebraicGeometry.isAlgebraicSpace_coproduct` applies; its atlas is that disjoint union, whose
 size is bounded by `AlgebraicGeometry.schemeSize_coproduct_le`. -/
-theorem isAlgebraicSpaceAtlasSizeLE_coproduct (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isAlgebraicSpaceAtlasSizeLE_coproduct (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {I : Type u} (F : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     {μ : Cardinal.{u}} (hℵ : ℵ₀ ≤ μ) (hμ : μ < B.cutoff) (hI : #I ≤ μ)
     (hF : ∀ i, IsAlgebraicSpaceAtlasSizeLE B S hS (F i) μ)
@@ -185,11 +187,11 @@ theorem isAlgebraicSpaceAtlasSizeLE_coproduct (B : BigFppfSite.{u}) (S : Scheme.
   obtain ⟨v, hfac⟩ := exists_hom_yoneda_of_isColimit_cofan ι a hV
   have halgG : IsAlgebraicSpace B S hS G.obj :=
     isAlgebraicSpace_coproduct B S hS F halg G ι hG W a hsurj het V j hV
-  have key := fun {P₀ : MorphismProperty Scheme.{u}} =>
+  have key := fun {P₀ : MorphismProperty AlgebraicGeometry.Scheme.{u}} =>
     presheaf_inverseImage_of_isColimit_cofan (P₀ := P₀) ι hG
       (fun i => (halg i).diagonal_representable) hV hfac
   exact ⟨halgG, V, v, key inferInstance hsurj,
-    key (HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Etale) (Q := RingHom.Etale)) het,
+    key (AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @AlgebraicGeometry.Etale) (Q := RingHom.Etale)) het,
     hVsize⟩
 
 end Space
@@ -197,3 +199,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -46,16 +46,18 @@ have to see through `pullbackObject`.
 * [Stacks Project, Tag 0DLG](https://stacks.math.columbia.edu/tag/0DLG)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- Two identities of equal objects are heterogeneously equal. -/
 theorem heq_id_of_eq {C : Type*} [Category* C] {X Y : C} (h : X = Y) : HEq (𝟙 X) (𝟙 Y) := by
@@ -87,8 +89,9 @@ theorem fibreComp_fibreCompLeftInv_heq_conjHom {ι : Sort*} {C₀ : Type*} {C₁
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ComplexesSituation
 
@@ -97,9 +100,9 @@ variable (D : ComplexesSituation B S hS)
 /-- **`Complexes_{X/Y}` as a category fibred in groupoids over `(Sch/S)_fppf`**, by Stacks 0DLF. -/
 def complexesStack :
     letI : Category.{u + 1} (ComplexesObject D) := complexesCategory D
-    CatFiberedInGroupoids (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids (BigFppfOver B S hS) :=
   letI : Category.{u + 1} (ComplexesObject D) := complexesCategory D
-  CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (complexesFunctor D))
+  CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (complexesFunctor D))
     (complexesFunctor_isFiberedInGroupoids D)
 
 attribute [local instance] complexesCategory in
@@ -155,7 +158,7 @@ def overTestSpaces : Over T.left ⥤ AlgebraicSpaces B S hS where
     rw [CategoryTheory.Functor.map_comp, baseChangeMap_comp]
 
 /-- **The family of base changes `X ×_Y T' ⟶ X_T`** over the objects `T' ⟶ T` of `(Sch/T)`. -/
-def overTestCone : PullbackData.ConeTo (overTestSpaces T) (D.space T) where
+def overTestCone : CategoryTheory.PullbackData.ConeTo (overTestSpaces T) (D.space T) where
   leg g := D.relativeMap (overTestHom T g)
   w h := relativeMap_overTest_comp T h
 
@@ -320,7 +323,7 @@ theorem fillIn_comp_eq_of_heq (x : ComplexesObject D) (E' : derivedModules B S h
       (smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap k)) hk) ≪≫ σ)
     (hz : z.E = ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap k)).obj x.E)
     (m : ComplexesHom z ⟨x.T, E', p₁, p₂⟩) (hmb : m.base = k)
-    (hm : HEq m.fibre (Functor.conjHom σ α)) :
+    (hm : HEq m.fibre (CategoryTheory.Functor.conjHom σ α)) :
     ComplexesHom.comp (@fillIn B S hS D x y z Φ β (eqToHom e₁) hc) n = m := by
   obtain ⟨nb, nf, ni⟩ := n
   obtain ⟨mb, mf, mi⟩ := m
@@ -330,15 +333,15 @@ theorem fillIn_comp_eq_of_heq (x : ComplexesObject D) (E' : derivedModules B S h
   refine complexesHom_eq_of_heq hk ?_
   rw [ComplexesHom.comp_fibre]
   have hΦi := Φ.isIso_fibre
-  refine (Functor.fibreComp_fibreCompLeftInv_heq_conjHom
+  refine (CategoryTheory.Functor.fibreComp_fibreCompLeftInv_heq_conjHom
     (fun k : z.T ⟶ x.T => (smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap k))
     hk σ _ hσ hy hz Φ.fibre hΦ (eqToHom e₁) ?_ nf α hn).trans hm.symm
-  exact (eqToHom_heq_id_cod _ _ e₁).trans (Functor.heq_id_of_eq hz)
+  exact (eqToHom_heq_id_cod _ _ e₁).trans (CategoryTheory.Functor.heq_id_of_eq hz)
 
 /-- **The explicit pullbacks form a system of cartesian lifts**: they are strongly cartesian
 because `Complexes_{X/Y}` is fibred in groupoids. -/
 abbrev overTestLiftSystem (A : ComplexesObject D) :
-    Functor.CartesianLiftSystem (complexesFunctor D)
+    CategoryTheory.Functor.CartesianLiftSystem (complexesFunctor D)
       (⟨A, rfl⟩ : (complexesFunctor D).Fiber A.T.left) where
   obj g := overTestObject A g
   hom g := overTestObjectHom A g
@@ -356,3 +359,4 @@ end ComplexesSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -136,7 +136,7 @@ theorem finsum_pointClosureOrdBoundaryTerm_eq_zero (k : ℤ) (ξ : PointwiseKTwo
         (specializes_iff_mem_closure.mp hxy) z))).symm ?_
   exact (finsum_congr fun q ↦
     pointClosureOrdBoundaryTerm_eq_localMilnorBoundaryOrder C p k ξ x y hxy hdim2 q).trans
-    (sum_localMilnorBoundaryOrder_eq_zero hdim2 _)
+    (AlgebraicGeometry.sum_localMilnorBoundaryOrder_eq_zero hdim2 _)
 
 /-- **Stacks 0GU9.** The three locally finite direct sums of Milnor K-groups of the tag form a
 complex: the tame-symbol differential followed by the divisor differential of Stacks 0GU3 is the

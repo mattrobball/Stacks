@@ -98,13 +98,15 @@ Stacks 03G1.
 * [Stacks Project, Tag 0GFS](https://stacks.math.columbia.edu/tag/0GFS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w' w t' t v' v u' u
 
 namespace CategoryTheory.Pseudofunctor
+open scoped _root_.CategoryTheory.Pseudofunctor
 
 variable {C : Type u} [Category.{v} C]
 
@@ -121,7 +123,7 @@ pullback pseudofunctor of a fibred category; the proof is the same, since every 
 holds at an arbitrary pseudofunctor. -/
 theorem isEquivalence_toDescentData_of_homOver
     (F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', u'}) {U : C}
-    {𝒰 : PreZeroHypercover.{w} U} {𝒱 : PreZeroHypercover.{w'} U} (Φ : 𝒱.HomOver 𝒰 (𝟙 U))
+    {𝒰 : PreZeroHypercover.{w} U} {𝒱 : PreZeroHypercover.{w'} U} (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒱 𝒰 (𝟙 U)))
     [∀ i₁ i₂, HasPullback (𝒰.f i₁) (𝒰.f i₂)]
     [∀ i j, HasPullback (𝒰.f i) (𝒱.f j)]
     [∀ i₁ i₂ j, HasPullback (pullback.fst (𝒰.f i₁) (𝒰.f i₂) ≫ 𝒰.f i₁) (𝒱.f j)]
@@ -138,8 +140,8 @@ theorem isEquivalence_toDescentData_of_homOver
     intro i M N
     have hpre : F.IsPrestackFor
         (Sieve.pullback (𝒰.f i) (Sieve.ofArrows 𝒱.X 𝒱.f)).arrows := by
-      rw [← 𝒱.ofArrows_pullback₁ (𝒰.f i), Sieve.ofArrows, IsPrestackFor_generate_iff,
-        isPrestackFor_ofArrows_iff]
+      rw [← (CategoryTheory.PreZeroHypercover.ofArrows_pullback₁ 𝒱 (𝒰.f i)), Sieve.ofArrows, CategoryTheory.Pseudofunctor.IsPrestackFor_generate_iff,
+        CategoryTheory.Pseudofunctor.isPrestackFor_ofArrows_iff]
       exact h₃ i
     exact (F.isPrestackFor_iff_isSheafFor' _).1 hpre M N (𝟙 _)
   have H₄ : ∀ (i₁ i₂ : 𝒰.I₀) (M N : F.obj (.mk (op (𝒰.X i₁)))),
@@ -151,17 +153,17 @@ theorem isEquivalence_toDescentData_of_homOver
     have h := isSeparatedFor_presheafHom_of_faithful (F := F)
       (𝒱.pullback₁ (pullback.fst (𝒰.f i₁) (𝒰.f i₂) ≫ 𝒰.f i₁)).f
       (pullback.fst (𝒰.f i₁) (𝒰.f i₂)) M N
-    rwa [𝒱.ofArrows_pullback₁] at h
+    rwa [(CategoryTheory.PreZeroHypercover.ofArrows_pullback₁ 𝒱)] at h
   obtain ⟨hff⟩ := DescentData.nonempty_fullyFaithful_pullFunctor
     (F := F) (f := 𝒰.f) (f' := 𝒱.f) (α := Φ.s₀) (p' := Φ.h₀) w
-    (fun _ _ i ↦ H₃ i _ _) (fun i₁ i₂ ↦ .ofHasPullback _ _) (fun _ _ i₁ i₂ ↦ H₄ i₁ i₂ _ _)
+    (fun _ _ i ↦ H₃ i _ _) (fun i₁ i₂ ↦ Limits.ChosenPullback.ofHasPullback _ _) (fun _ _ i₁ i₂ ↦ H₄ i₁ i₂ _ _)
   have := hff.full
   have := hff.faithful
   have := h₂
-  set G := DescentData.pullFunctor F (f := 𝒰.f) (p := 𝟙 _) (f' := 𝒱.f) (p' := Φ.h₀)
+  set G := CategoryTheory.Pseudofunctor.DescentData.pullFunctor F (f := 𝒰.f) (p := 𝟙 _) (f' := 𝒱.f) (p' := Φ.h₀)
     (DescentData.w_comp_id w)
   have e : F.toDescentData 𝒰.f ⋙ G ≅ F.toDescentData 𝒱.f :=
-    DescentData.toDescentDataCompPullFunctorIso _ _ ≪≫
+    CategoryTheory.Pseudofunctor.DescentData.toDescentDataCompPullFunctorIso _ _ ≪≫
       Functor.isoWhiskerRight (Cat.Hom.toNatIso (F.mapId _)) _ ≪≫ Functor.leftUnitor _
   have := Functor.Faithful.of_comp_iso e
   have := Functor.Full.of_comp_faithful_iso e
@@ -172,8 +174,9 @@ theorem isEquivalence_toDescentData_of_homOver
 end CategoryTheory.Pseudofunctor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The three-way alternative on a morphism of algebraic spaces over `S` which Stacks 0GFU,
 0GFV and 0GFW ask for: it is surjective and integral, or surjective and proper, or surjective
@@ -232,7 +235,7 @@ theorem isEquivalence_toDescentData_singleton_of_representable_comp
     exact hdescent _ ((Functor.relativelyRepresentable.isStableUnderBaseChange yoneda).of_isPullback
       (AlgebraicSpaces.isPullback_hom _ _ _ sq) hrep)
       (IsSurjectiveIntegralProperOrFlatLfp.of_isPullback B S hS sq hcov)
-  refine Pseudofunctor.isEquivalence_toDescentData_of_homOver
+  refine CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_of_homOver
     (spacesEtalePseudofunctor B S hS)
     (𝒰 := ⟨Unit, fun _ => X, fun _ => f⟩) (𝒱 := ⟨Unit, fun _ => X', fun _ => π ≫ f⟩)
     { s₀ := fun _ => (), h₀ := fun _ => π, w₀ := fun _ => by simp } ?_ ?_ ?_
@@ -251,3 +254,4 @@ theorem isEquivalence_toDescentData_singleton_of_representable_comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

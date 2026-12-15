@@ -44,18 +44,19 @@ by using `liftEquiv_natural` in place of `naturality`.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
 universe u v
 
 variable (Λ A k : Type u) [CommRing Λ] [CommRing A] [Field k] [Algebra Λ A] [Algebra A k]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable {X : Type v} [Category X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
-  (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
   (hΩ : B.Contains (Spec (squareZeroRing A (differentialsModule Λ A))))
   (hk : B.Contains (Spec (squareZeroRing A (ModuleCat.of A k))))
   (baseMap : Spec (.of Λ) ⟶ S)
@@ -108,3 +109,4 @@ public theorem isPullbackOfSquareZeroLift_canonicalTangentMap (θ : Ω[A⁄Λ] �
     baseMap baseFactorization).representative_class] at h
 
 end Deformation.Artin
+end Stacks

@@ -72,17 +72,19 @@ Finally Stacks 08AJ pushes universal closedness down along the surjection `Z ⟶
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Lifting valuative diagrams through a proper cover -/
 
@@ -94,7 +96,7 @@ variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 algebraic space. -/
 private theorem isAlgebraicSpace_pullback_yoneda
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
-    (T : BigFppfOver B S hS) (φ : yoneda.obj T ⟶ Y) : IsAlgebraicSpace B S hS (pullback φ f) :=
+    (T : BigFppfOver B S hS) (φ : yoneda.obj T ⟶ Y) : IsAlgebraicSpace B S hS (Limits.pullback φ f) :=
   isAlgebraicSpace_pullback B S hS φ f (isAlgebraicSpace_yoneda B S hS _) hX hY
 
 /-- The first projection of a base change of a separated morphism of finite type is separated
@@ -117,17 +119,17 @@ gives a valuative diagram for `f` of the kind of condition (5) of Stacks 0H1X; i
 diagram for `f` has a dotted arrow, the diagram for `X' ⟶ T` has one too, by the valuative
 criterion of Stacks 0A40 for `p`. -/
 theorem hasLift_of_codimensionZeroLift
-    (A : CommRingCat.{u}) (hA : B.Contains (Spec A)) (a : Spec A ⟶ S)
+    (A : CommRingCat.{u}) (hA : B.Contains (AlgebraicGeometry.Spec A)) (a : AlgebraicGeometry.Spec A ⟶ S)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hlift : ∀ q : ValuativeSquare f, IsDiscreteValuationRing q.R →
       localRingDimension B S hS q.genericPoint = 0 → Nonempty q.Lift)
     (φ : yoneda.obj (siteObject B S hS hA a) ⟶ Y)
     (X' : BigFppfOver B S hS) (ψ : X' ⟶ siteObject B S hS hA a)
-    (p : yoneda.obj X' ⟶ pullback φ f) (hp : IsProper B S hS p)
+    (p : yoneda.obj X' ⟶ Limits.pullback φ f) (hp : IsProper B S hS p)
     (hpψ : p ≫ pullback.fst φ f = yoneda.map ψ)
     (D : _root_.AlgebraicGeometry.ValuativeCommSq ((BigFppfOver.toScheme B S hS).map ψ))
-    (hDVR : IsDiscreteValuationRing D.R) (hR : B.Contains (Spec (.of D.R)))
-    (hK : B.Contains (Spec (.of D.K)))
+    (hDVR : IsDiscreteValuationRing D.R) (hR : B.Contains (AlgebraicGeometry.Spec (.of D.R)))
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of D.K)))
     (hcodim : localRingDimension B S hS
       (pointsMap B S hS (yoneda.obj X') (p ≫ pullback.snd φ f)
         ((schemePointsHomeomorph B S hS X').symm (D.i₁ (IsLocalRing.closedPoint D.K)))) = 0) :
@@ -136,13 +138,13 @@ theorem hasLift_of_codimensionZeroLift
     isAlgebraicSpace_yoneda B S hS _
   have hX' : IsAlgebraicSpace B S hS (yoneda.obj X') := isAlgebraicSpace_yoneda B S hS X'
   have hXT := isAlgebraicSpace_pullback_yoneda B S hS hX hY f _ φ
-  let baseR : Spec (.of D.R) ⟶ S := D.i₂ ≫ a
+  let baseR : AlgebraicGeometry.Spec (.of D.R) ⟶ S := D.i₂ ≫ a
   let Robj : BigFppfOver B S hS := siteObject B S hS hR baseR
   let Kobj : BigFppfOver B S hS :=
-    siteObject B S hS hK (Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) ≫ baseR)
+    siteObject B S hS hK (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) ≫ baseR)
   let ιsite : Kobj ⟶ Robj :=
     Over.homMk (ObjectProperty.homMk
-      (Spec.map (CommRingCat.ofHom (algebraMap D.R D.K))) : B.obj hK ⟶ B.obj hR)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D.R D.K))) : B.obj hK ⟶ B.obj hR)
   let aT : Robj ⟶ siteObject B S hS hA a :=
     Over.homMk (ObjectProperty.homMk D.i₂ : B.obj hR ⟶ B.obj hA) (by rfl)
   -- the structure morphism of `X'` factors through that of `T`
@@ -154,12 +156,12 @@ theorem hasLift_of_codimensionZeroLift
     Over.homMk (ObjectProperty.homMk D.i₁ : B.obj hK ⟶ X'.left) (by
       apply ObjectProperty.hom_ext
       change D.i₁ ≫ (B.inclusion).map X'.hom =
-        Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) ≫ baseR
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) ≫ baseR
       rw [hX'hom, ← Category.assoc, D.commSq.w, Category.assoc])
   have hιaT : ιsite ≫ aT = kX' ≫ ψ := by
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
-    change Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) ≫ D.i₂ =
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) ≫ D.i₂ =
       D.i₁ ≫ (BigFppfOver.toScheme B S hS).map ψ
     exact D.commSq.w.symm
   -- the valuative square for `f` obtained by composing
@@ -182,7 +184,7 @@ theorem hasLift_of_codimensionZeroLift
   let pK : FieldValuedPoint B S hS (yoneda.obj X') :=
     { carrier := D.K
       contained := hK
-      toBase := Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) ≫ baseR
+      toBase := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) ≫ baseR
       value := yonedaEquiv (yoneda.map kX') }
   have hcl : pK.class B S hS (yoneda.obj X') =
       (schemePointsHomeomorph B S hS X').symm (D.i₁ (IsLocalRing.closedPoint D.K)) := by
@@ -198,7 +200,7 @@ theorem hasLift_of_codimensionZeroLift
   obtain ⟨L⟩ := hlift q₁ hDVR (hgp ▸ hcodim)
   -- the lift into the fibre product
   have hLsq : yoneda.map aT ≫ φ = L.map ≫ f := L.special_comm.symm
-  let c : yoneda.obj Robj ⟶ pullback φ f :=
+  let c : yoneda.obj Robj ⟶ Limits.pullback φ f :=
     pullback.lift (yoneda.map aT) L.map hLsq
   have hcfst : c ≫ pullback.fst φ f = yoneda.map aT := pullback.lift_fst _ _ _
   have hcsnd : c ≫ pullback.snd φ f = L.map := pullback.lift_snd _ _ _
@@ -231,7 +233,7 @@ theorem hasLift_of_codimensionZeroLift
     rw [yoneda.map_comp, hm]
     exact M.generic_comm
   refine ⟨⟨(BigFppfOver.toScheme B S hS).map m, ?_, ?_⟩⟩
-  · rw [show Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) =
+  · rw [show AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D.R D.K)) =
       (BigFppfOver.toScheme B S hS).map ιsite from rfl,
       ← (BigFppfOver.toScheme B S hS).map_comp, hmι]
     rfl
@@ -255,14 +257,14 @@ The cover `X'` is cut down to the closure `Z` of its generic points lying over p
 codimension zero of `X`, with its reduced induced structure; `Z` still covers the base change,
 and `Z ⟶ Spec A` is proper by Stacks 0208. -/
 theorem universallyClosed_pullback_fst_of_chowCover_of_codimensionZero
-    (A : CommRingCat.{u}) (hA : B.Contains (Spec A)) (a : Spec A ⟶ S) [IsNoetherianRing A]
+    (A : CommRingCat.{u}) (hA : B.Contains (AlgebraicGeometry.Spec A)) (a : AlgebraicGeometry.Spec A ⟶ S) [IsNoetherianRing A]
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hft : IsFiniteType B S hS f) (hsep : IsSeparated B S hS f)
     (hlift : ∀ q : ValuativeSquare f, IsDiscreteValuationRing q.R →
       localRingDimension B S hS q.genericPoint = 0 → Nonempty q.Lift)
     (φ : yoneda.obj (siteObject B S hS hA a) ⟶ Y) (hφ : IsEtale B S hS φ)
     (X' : BigFppfOver B S hS) (ψ : X' ⟶ siteObject B S hS hA a)
-    (p : yoneda.obj X' ⟶ pullback φ f)
+    (p : yoneda.obj X' ⟶ Limits.pullback φ f)
     (hp : IsProper B S hS p) (hpsurj : IsSurjective B S hS p)
     (hpψ : p ≫ pullback.fst φ f = yoneda.map ψ)
     (hqc : _root_.AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map ψ)) :
@@ -270,7 +272,7 @@ theorem universallyClosed_pullback_fst_of_chowCover_of_codimensionZero
   classical
   have : _root_.AlgebraicGeometry.IsNoetherian
       ((BigFppfOver.toScheme B S hS).obj (siteObject B S hS hA a)) :=
-    inferInstanceAs (_root_.AlgebraicGeometry.IsNoetherian (Spec A))
+    inferInstanceAs (_root_.AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.Spec A))
   have hT : IsAlgebraicSpace B S hS (yoneda.obj (siteObject B S hS hA a)) :=
     isAlgebraicSpace_yoneda B S hS _
   have hX' : IsAlgebraicSpace B S hS (yoneda.obj X') := isAlgebraicSpace_yoneda B S hS X'
@@ -291,11 +293,11 @@ theorem universallyClosed_pullback_fst_of_chowCover_of_codimensionZero
     have h := isEtale_of_isPullback B S hS p₁ p₂ φsp fsp hpull hφ
     simpa [p₂, Wsp, AlgebraicSpaces.fiberProduct, φsp, fsp] using h
   -- the base change is decent, being separated over an affine scheme
-  have hdec : IsDecentSpace B S hS (pullback φ f) :=
+  have hdec : IsDecentSpace B S hS (Limits.pullback φ f) :=
     isDecentSpace_of_isAbsolutelyQuasiSeparated B S hS _ hXT
       (isAbsolutelyQuasiSeparated_of_isAbsolutelySeparated B S hS B.contains_terminal _
         (isAbsolutelySeparated_of_isSeparated_to_affine B S hS B.contains_terminal
-          (siteObject B S hS hA a) (inferInstanceAs (IsAffine (Spec A))) _ hsepT))
+          (siteObject B S hS hA a) (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec A))) _ hsepT))
   -- the scheme `X'` is Noetherian
   have hlftSpace : IsLocallyOfFiniteType B S hS (yoneda.map ψ) := by
     rw [← hpψ]
@@ -304,10 +306,10 @@ theorem universallyClosed_pullback_fst_of_chowCover_of_codimensionZero
       ((BigFppfOver.toScheme B S hS).map ψ) :=
     (isLocallyOfFiniteType_yoneda_map_iff B S hS ψ).mp hlftSpace
   have : _root_.AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map ψ) := hqc
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj X') :=
-    LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map ψ)
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj X') :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map ψ)
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj X') :=
-    QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B S hS).map ψ)
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B S hS).map ψ)
   have : _root_.AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B S hS).obj X') := ⟨⟩
   -- the generic points of `X'` over points of codimension zero of `X`, and their closure
   set pt := (schemePointsHomeomorph B S hS X').symm with hptdef
@@ -318,12 +320,12 @@ theorem universallyClosed_pullback_fst_of_chowCover_of_codimensionZero
   have hEfin : E.Finite :=
     (genericPoints.finite NoetherianSpace.finite_irreducibleComponents).subset
       fun v hv ↦ hv.1
-  set I := Scheme.IdealSheafData.vanishingIdeal
+  set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
     (⟨closure E, isClosed_closure⟩ : Closeds ((BigFppfOver.toScheme B S hS).obj X')) with hIdef
   set ι := I.subschemeι with hιdef
   have hrange : Set.range ι = closure E := by
-    rw [hιdef, Scheme.IdealSheafData.range_subschemeι,
-      Scheme.IdealSheafData.coe_support_vanishingIdeal]
+    rw [hιdef, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
+      AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl
   have hZc : B.Contains I.subscheme := BigFppfSite.contains_of_mono B ι X'.left.property
   let Zobj : BigFppfOver B S hS := siteObject B S hS hZc (ι ≫ (B.inclusion).map X'.hom)
@@ -345,7 +347,7 @@ theorem universallyClosed_pullback_fst_of_chowCover_of_codimensionZero
     rw [← TopologicalSpace.forall_specializes_eq_of_mem_genericPoints hη ζ hζη]
     exact he
   -- the cover restricted to `Z`
-  set pZ : yoneda.obj Zobj ⟶ pullback φ f := yoneda.map ιsite ≫ p with hpZdef
+  set pZ : yoneda.obj Zobj ⟶ Limits.pullback φ f := yoneda.map ιsite ≫ p with hpZdef
   set ψZ : Zobj ⟶ siteObject B S hS hA a := ιsite ≫ ψ with hψZdef
   have hpZψ : pZ ≫ pullback.fst φ f = yoneda.map ψZ := by
     rw [hpZdef, hψZdef, Category.assoc, hpψ, yoneda.map_comp]
@@ -362,7 +364,7 @@ theorem universallyClosed_pullback_fst_of_chowCover_of_codimensionZero
     set Im := pointsMap B S hS (yoneda.obj X') p '' (pt '' closure E) with hImdef
     have hImclosed : IsClosed Im :=
       hclosedmap _ (pt.isClosedMap _ isClosed_closure)
-    have hcodimIm : ∀ x : points B S hS (pullback φ f),
+    have hcodimIm : ∀ x : points B S hS (Limits.pullback φ f),
         localRingDimension B S hS x = 0 → x ∈ Im := by
       intro x hx
       obtain ⟨x', rfl⟩ := hpsurj x
@@ -382,7 +384,7 @@ theorem universallyClosed_pullback_fst_of_chowCover_of_codimensionZero
       rw [pointsMap_comp, Function.comp_apply, h3,
         localRingDimension_pointsMap_of_etale B S hS hXT hX _ hsndEt]
       exact hx
-    have hsub : closure {x : points B S hS (pullback φ f) |
+    have hsub : closure {x : points B S hS (Limits.pullback φ f) |
         localRingDimension B S hS x = 0} ⊆ Im := closure_minimal hcodimIm hImclosed
     rw [(codimensionZeroPoints_dense B S hS hXT).closure_eq] at hsub
     intro x
@@ -411,9 +413,9 @@ theorem universallyClosed_pullback_fst_of_chowCover_of_codimensionZero
     have := hDVR
     have := hfrac
     have hKmem : B.Contains
-        (Spec (.of (((BigFppfOver.toScheme B S hS).obj Zobj).residueField η : Type u))) :=
+        (AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B S hS).obj Zobj).residueField η : Type u))) :=
       B.residueField_spec_contains hZc η
-    have hAmem : B.Contains (Spec (.of (A' : Type u))) :=
+    have hAmem : B.Contains (AlgebraicGeometry.Spec (.of (A' : Type u))) :=
       Scheme.size_Spec_lt_of_subring B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit A' hKmem
     have hsub : algebraMap A' (((BigFppfOver.toScheme B S hS).obj Zobj).residueField η : Type u) =
         A'.subtype := rfl
@@ -428,7 +430,7 @@ theorem universallyClosed_pullback_fst_of_chowCover_of_codimensionZero
           ((schemePointsHomeomorph B S hS Zobj).symm
             (D.i₁ (IsLocalRing.closedPoint D.K)))) = 0 := by
       have hpt : D.i₁ (IsLocalRing.closedPoint D.K) = η :=
-        Scheme.fromSpecResidueField_apply _ _
+        AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
       rw [hpt, hpZdef, Category.assoc, pointsMap_comp, Function.comp_apply,
         schemePointsHomeomorph_symm_naturality, hιsite]
       exact (hgenE η hη).2
@@ -456,7 +458,7 @@ rings (Stacks 03IT), and over each member Chow's lemma (Stacks 089J) supplies th
 `AlgebraicGeometry.Space.universallyClosed_pullback_fst_of_chowCover_of_codimensionZero`. -/
 theorem universallyClosed_of_codimensionZeroValuativeExistence
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
-    (hNoeth : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (hNoeth : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (hft : IsFiniteType B S hS f) (hsep : IsSeparated B S hS f)
     (hlift : ∀ q : ValuativeSquare f, IsDiscreteValuationRing q.R →
       localRingDimension B S hS q.genericPoint = 0 → Nonempty q.Lift) :
@@ -496,7 +498,7 @@ and universally closed by
 theorem isProper_tfae_of_isQuasiSeparated_of_codimensionZero
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hqs : IsQuasiSeparated B S hS f) (hft : IsFiniteType B S hS f)
-    (hNoeth : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} ↦ IsLocallyNoetherian T)) :
+    (hNoeth : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T)) :
     List.TFAE
       [ IsProper B S hS f,
         ValuativeCriterion f,
@@ -525,3 +527,4 @@ end Core
 end AlgebraicGeometry.Space
 
 end
+end Stacks

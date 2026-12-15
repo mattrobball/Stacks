@@ -44,9 +44,11 @@ position of `r₀`.
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Rows of a chain diagram -/
 
@@ -543,3 +545,4 @@ public lemma not_affine_system_F4 (m : Fin 4 → ℤ) (hpos : ∀ r, 0 < m r) (r
     · exact absurd h (hpos v2).ne'
 
 end AlgebraicGeometry
+end Stacks

@@ -18,9 +18,10 @@ of `X` at `F'`.
   sheaf only up to isomorphism, on the topoi and as a morphism of ringed topoi.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open _root_.CategoryTheory Opposite CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe v u
@@ -57,9 +58,9 @@ theorem functorPushforward_mem_elementTopology_mapIso_iff (Y : elementSite X F) 
     Sieve.functorPushforward (elementSiteMapIso X e) T ∈
         elementTopology X F' ((elementSiteMapIso X e).obj Y) ↔ T ∈ elementTopology X F Y := by
   simp only [elementTopology, elementProjection]
-  rw [Stacks.Topos.Localized.restrictedTopology_eq_topology,
-    Stacks.Topos.Localized.restrictedTopology_eq_topology,
-    Stacks.Topos.Localized.mem_topology_iff, Stacks.Topos.Localized.mem_topology_iff,
+  rw [CategoryTheory.Stacks.Topos.Localized.restrictedTopology_eq_topology,
+    CategoryTheory.Stacks.Topos.Localized.restrictedTopology_eq_topology,
+    CategoryTheory.Stacks.Topos.Localized.mem_topology_iff, CategoryTheory.Stacks.Topos.Localized.mem_topology_iff,
     ← Sieve.functorPushforward_comp]
   rfl
 
@@ -145,3 +146,4 @@ end OfIso
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -57,6 +57,7 @@ as it is the presheaves-of-abelian-groups adjunction (Sheaves, Section
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open CategoryTheory Opposite TopologicalSpace
@@ -145,3 +146,4 @@ noncomputable def canonicalAdjunction :
   PresheafOfModules.pullbackPushforwardAdjunction (F := Opens.map f) (iRings f O)
 
 end CanonicalCase
+end Stacks

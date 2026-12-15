@@ -76,13 +76,13 @@ universe; they add no hypotheses.
 * [Stacks Project, Tag 0E1X](https://stacks.math.columbia.edu/tag/0E1X)
 -/
 
-open StacksDraft.DerivedHom.Construction (KInjectiveObjects Q_map_surjective_of_isKInjective
+open _root_.Stacks.StacksDraft.DerivedHom.Construction (KInjectiveObjects Q_map_surjective_of_isKInjective
     postcomp_bijective postcomp_quasiIso_of_homotopyEquivalence precomp_bijective
     precomp_quasiIso_of_homotopyEquivalence)
 
 section ChangeOfRingsIsoComponents
 
-open CategoryTheory StacksDraft.DerivedHom
+open CategoryTheory _root_.Stacks.StacksDraft.DerivedHom
 
 namespace Stacks.DerivedHom.BaseChange
 
@@ -161,7 +161,7 @@ end ChangeOfRingsIsoComponents
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory StacksDraft.DerivedHom
+open CategoryTheory MonoidalCategory _root_.Stacks.StacksDraft.DerivedHom
 
 namespace Stacks.DerivedHom.ExtensionOfScalars
 
@@ -191,7 +191,7 @@ public noncomputable def internalHomBaseChange (F : C ⥤ D) [F.LaxMonoidal] (K 
     (tensorLeftComparison F K)
 
 /-- The abstract internal-Hom comparison is contravariantly natural in its first argument. -/
-public theorem internalHomBaseChange_whiskerLeft (F : Functor C D) [F.LaxMonoidal]
+public theorem internalHomBaseChange_whiskerLeft (F : CategoryTheory.Functor C D) [F.LaxMonoidal]
     {K K' : C} (f : K' ⟶ K) :
     (internalHomBaseChange F K).whiskerBottom (MonoidalClosed.pre (F.map f)) =
       (internalHomBaseChange F K').whiskerTop (MonoidalClosed.pre f) := by
@@ -364,7 +364,7 @@ end
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CochainComplex CochainComplex.HomComplex StacksDraft.DerivedHom
+open CochainComplex CochainComplex.HomComplex _root_.Stacks.StacksDraft.DerivedHom
 
 namespace Stacks.DerivedHom.BaseChangeIso
 
@@ -568,7 +568,7 @@ universe u
 
 variable {R : Type u} [CommRing R]
 
-open CochainComplex HomComplex HomologicalComplex TensorProduct
+open _root_.CochainComplex HomComplex _root_.HomologicalComplex TensorProduct
 
 section ChainAdjunction
 
@@ -618,22 +618,22 @@ private noncomputable def chainTensorHomAdjunction
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem transpose_theta (K L M : CochainComplex (ModuleCat R) ℤ) :
-    Stacks.DerivedTensorHomDiagonal.chainTensorHomEquiv (K ⊗ HomComplexR R M L) M (K ⊗ L)
+    Stacks.DerivedTensorHomDiagonal.chainTensorHomEquiv (K ⊗ Stacks.CochainComplex.HomComplexR R M L) M (K ⊗ L)
       (Stacks.HomComplex.TensorHomComparison.theta K L M) =
-      (α_ K (HomComplexR R M L) M).hom ≫
-        K ◁ Stacks.DerivedTensorHomDiagonal.chainTensorHomEquiv (HomComplexR R M L) M L (𝟙 _) := by
+      (α_ K (Stacks.CochainComplex.HomComplexR R M L) M).hom ≫
+        K ◁ Stacks.DerivedTensorHomDiagonal.chainTensorHomEquiv (Stacks.CochainComplex.HomComplexR R M L) M L (𝟙 _) := by
   ext n : 1
   apply GradedObject.Monoidal.tensorObj₃'_ext
   intro p q r h
   rw [GradedObject.Monoidal.ιTensorObj₃'_eq _ _ _ p q r n h (p + q) rfl]
-  change (ιTensorObj K (HomComplexR R M L) p q (p + q) rfl ▷ M.X r) ≫
-      ιTensorObj (K ⊗ HomComplexR R M L) M (p + q) r n h ≫ _ =
-    (ιTensorObj K (HomComplexR R M L) p q (p + q) rfl ▷ M.X r) ≫
-      ιTensorObj (K ⊗ HomComplexR R M L) M (p + q) r n h ≫
-        ((α_ K (HomComplexR R M L) M).hom.f n ≫
+  change (ιTensorObj K (Stacks.CochainComplex.HomComplexR R M L) p q (p + q) rfl ▷ M.X r) ≫
+      ιTensorObj (K ⊗ Stacks.CochainComplex.HomComplexR R M L) M (p + q) r n h ≫ _ =
+    (ιTensorObj K (Stacks.CochainComplex.HomComplexR R M L) p q (p + q) rfl ▷ M.X r) ≫
+      ιTensorObj (K ⊗ Stacks.CochainComplex.HomComplexR R M L) M (p + q) r n h ≫
+        ((α_ K (Stacks.CochainComplex.HomComplexR R M L) M).hom.f n ≫
           (K ◁ Stacks.DerivedTensorHomDiagonal.chainTensorHomEquiv
-            (HomComplexR R M L) M L (𝟙 _)).f n)
-  rw [reassoc_of% (CochainComplex.LeftDual.ι_associator_hom K (HomComplexR R M L) M
+            (Stacks.CochainComplex.HomComplexR R M L) M L (𝟙 _)).f n)
+  rw [reassoc_of% (CochainComplex.LeftDual.ι_associator_hom K (Stacks.CochainComplex.HomComplexR R M L) M
     p q r (p + q) (q + r) n rfl rfl h)]
   apply ModuleCat.hom_ext
   apply TensorProduct.ext'
@@ -642,18 +642,18 @@ private theorem transpose_theta (K L M : CochainComplex (ModuleCat R) ℤ) :
   | add x y hx hy => simpa [TensorProduct.add_tmul] using congrArg₂ (· + ·) hx hy
   | tmul x φ =>
     change Cochain M L q at φ
-    change (Stacks.DerivedTensorHomDiagonal.chainTensorHomEquiv (K ⊗ HomComplexR R M L) M (K ⊗ L)
+    change (Stacks.DerivedTensorHomDiagonal.chainTensorHomEquiv (K ⊗ Stacks.CochainComplex.HomComplexR R M L) M (K ⊗ L)
       (Stacks.HomComplex.TensorHomComparison.theta K L M)).f n
-      ((ιTensorObj (K ⊗ HomComplexR R M L) M (p + q) r n h)
-        ((ιTensorObj K (HomComplexR R M L) p q (p + q) rfl (x ⊗ₜ[R] φ)) ⊗ₜ[R] m)) = _
+      ((ιTensorObj (K ⊗ Stacks.CochainComplex.HomComplexR R M L) M (p + q) r n h)
+        ((ιTensorObj K (Stacks.CochainComplex.HomComplexR R M L) p q (p + q) rfl (x ⊗ₜ[R] φ)) ⊗ₜ[R] m)) = _
     rw [Stacks.DerivedTensorHomDiagonal.chainTensorHomEquiv_apply]
     change ((Stacks.HomComplex.TensorHomComparison.thetaDeg K L M (p + q))
-      ((ιTensorObj K (HomComplexR R M L) p q (p + q) rfl).hom (x ⊗ₜ[R] φ))).v r n (by omega) m = _
+      ((ιTensorObj K (Stacks.CochainComplex.HomComplexR R M L) p q (p + q) rfl).hom (x ⊗ₜ[R] φ))).v r n (by omega) m = _
     rw [Stacks.HomComplex.TensorHomComparison.theta_apply]
     change (ιTensorObj K L p (n - p) n (by omega)) (x ⊗ₜ[R] φ.v r (n - p) (by omega) m) =
-      (K ◁ Stacks.DerivedTensorHomDiagonal.chainTensorHomEquiv (HomComplexR R M L) M L (𝟙 _)).f n
-        ((ιTensorObj K (HomComplexR R M L ⊗ M) p (q + r) n (by omega))
-          (x ⊗ₜ[R] (ιTensorObj (HomComplexR R M L) M q r (q + r) rfl (φ ⊗ₜ[R] m))))
+      (K ◁ Stacks.DerivedTensorHomDiagonal.chainTensorHomEquiv (Stacks.CochainComplex.HomComplexR R M L) M L (𝟙 _)).f n
+        ((ιTensorObj K (Stacks.CochainComplex.HomComplexR R M L ⊗ M) p (q + r) n (by omega))
+          (x ⊗ₜ[R] (ιTensorObj (Stacks.CochainComplex.HomComplexR R M L) M q r (q + r) rfl (φ ⊗ₜ[R] m))))
     rw [← id_tensorHom, StacksDraft.DerivedHom.DerivedInternalHom.Model.tensorHom_apply,
       Stacks.DerivedTensorHomDiagonal.chainTensorHomEquiv_apply]
     have hn : n - p = q + r := by omega

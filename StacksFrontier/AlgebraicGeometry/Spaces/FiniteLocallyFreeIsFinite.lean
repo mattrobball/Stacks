@@ -41,32 +41,34 @@ the sense of Stacks 03ZP.
 * [Stacks Project, Tag 03ZW](https://stacks.math.columbia.edu/tag/03ZW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The base change over an affine chart -/
 
 /-- Finiteness of morphisms of schemes is invariant under isomorphism of arrows. -/
-private theorem isFinite_iff_of_arrow_iso {A B A' B' : Scheme.{u}} {f : A ⟶ B} {g : A' ⟶ B'}
+private theorem isFinite_iff_of_arrow_iso {A B A' B' : AlgebraicGeometry.Scheme.{u}} {f : A ⟶ B} {g : A' ⟶ B'}
     (e : Arrow.mk f ≅ Arrow.mk g) :
     _root_.AlgebraicGeometry.IsFinite f ↔ _root_.AlgebraicGeometry.IsFinite g :=
   have _hri := Stacks.Morphisms.isFinite_respectsIso.{u}
   MorphismProperty.arrow_mk_iso_iff
-    (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u}) e
+    (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) e
 
 /-- The sections of `f_*𝒪_X` over an affine étale chart of `Y` form a finite module for a finite
 locally free `f : X ⟶ Y`. -/
 theorem moduleFinite_sections_pushforwardStructureModule (f : X ⟶ Y)
     (hflf : IsFiniteLocallyFree B S hS f) (V : SmallEtale B S hS Y.obj)
-    (hV : IsAffine (chartScheme V)) :
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     Module.Finite (chartRing B S hS Y.obj Y.property V)
       ((pushforwardStructureModule B S hS f).val.obj (op V)) :=
   moduleFinite_sections_of_isFiniteType B S hS Y.obj Y.property
@@ -77,7 +79,7 @@ theorem moduleFinite_sections_pushforwardStructureModule (f : X ⟶ Y)
 chart form a finite module over the functions on the chart. -/
 theorem finite_appTop_chartSchemeBaseChangeProjection (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) (hflf : IsFiniteLocallyFree B S hS f)
-    (V : SmallEtale B S hS Y.obj) (hV : IsAffine (chartScheme V)) :
+    (V : SmallEtale B S hS Y.obj) (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     RingHom.Finite (chartSchemeBaseChangeProjection B S hS f hf V).appTop.hom := by
   have := moduleFinite_sections_pushforwardStructureModule B S hS f hflf V hV
   have hfin : Module.Finite (chartRing B S hS Y.obj Y.property V)
@@ -90,12 +92,12 @@ theorem finite_appTop_chartSchemeBaseChangeProjection (f : X ⟶ Y)
 chart is a finite morphism of schemes. -/
 theorem isFinite_chartSchemeBaseChangeProjection_of_isAffine (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) (hflf : IsFiniteLocallyFree B S hS f)
-    (V : SmallEtale B S hS Y.obj) (hV : IsAffine (chartScheme V)) :
+    (V : SmallEtale B S hS Y.obj) (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     _root_.AlgebraicGeometry.IsFinite (chartSchemeBaseChangeProjection B S hS f hf V) := by
-  have : IsAffine (chartScheme ((smallBaseChange B S hS f hf).obj V)) :=
+  have : AlgebraicGeometry.IsAffine (chartScheme ((smallBaseChange B S hS f hf).obj V)) :=
     isAffine_smallBaseChange_obj B S hS f hf hflf.1 V hV
   refine (isFinite_iff_of_arrow_iso
-    (arrowIsoSpecΓOfIsAffine (chartSchemeBaseChangeProjection B S hS f hf V))).2 ?_
+    (AlgebraicGeometry.arrowIsoSpecΓOfIsAffine (chartSchemeBaseChangeProjection B S hS f hf V))).2 ?_
   exact (_root_.AlgebraicGeometry.IsFinite.SpecMap_iff _).2
     (finite_appTop_chartSchemeBaseChangeProjection B S hS f hf hflf V hV)
 
@@ -108,11 +110,11 @@ theorem isFinite_chartSchemeBaseChangeProjection (f : X ⟶ Y)
     (V : SmallEtale B S hS Y.obj) :
     _root_.AlgebraicGeometry.IsFinite (chartSchemeBaseChangeProjection B S hS f hf V) := by
   have _hzar := isZariskiLocalAtTarget_isFinite.{u}
-  refine IsZariskiLocalAtTarget.of_iSup_eq_top
+  refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top
     (fun O : (chartScheme V).affineOpens => (O : (chartScheme V).Opens))
-    (iSup_affineOpens_eq_top (chartScheme V)) fun O => ?_
-  have hOaff : IsAffine (chartScheme (openChart B S hS Y.obj V (O : (chartScheme V).Opens))) :=
-    inferInstanceAs (IsAffine ((O : (chartScheme V).Opens) : Scheme.{u}))
+    (AlgebraicGeometry.iSup_affineOpens_eq_top (chartScheme V)) fun O => ?_
+  have hOaff : AlgebraicGeometry.IsAffine (chartScheme (openChart B S hS Y.obj V (O : (chartScheme V).Opens))) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine ((O : (chartScheme V).Opens) : AlgebraicGeometry.Scheme.{u}))
   have heq : (BigFppfOver.toScheme B S hS).map
       (openChartInclusion B S hS Y.obj V (O : (chartScheme V).Opens)).hom.left =
       (O : (chartScheme V).Opens).ι :=
@@ -127,7 +129,7 @@ theorem isFinite_chartSchemeBaseChangeProjection (f : X ⟶ Y)
       (O : (chartScheme V).Opens).ι :=
     heq ▸ isPullback_smallBaseChange_map B S hS f hf
       (openChartInclusion B S hS Y.obj V (O : (chartScheme V).Opens))
-  have hrestr := (isPullback_morphismRestrict
+  have hrestr := (AlgebraicGeometry.isPullback_morphismRestrict
     (chartSchemeBaseChangeProjection B S hS f hf V) (O : (chartScheme V).Opens)).flip
   refine (isFinite_iff_of_arrow_iso
     (Arrow.isoMk (hsmall.isoIsPullback _ _ hrestr) (Iso.refl _) ?_)).1
@@ -141,7 +143,7 @@ morphism of schemes. -/
 theorem presheaf_isFinite_of_isFiniteLocallyFree (f : X ⟶ Y)
     (hflf : IsFiniteLocallyFree B S hS f) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f.hom := by
   have hf := relativelyRepresentable_of_isAffineHom B S hS f hflf.1
   have _hri := Stacks.Morphisms.isFinite_respectsIso.{u}
@@ -176,3 +178,4 @@ theorem isFiniteLocallyFreeOfRank_of_presheaf_isFiniteLocallyFreeOfRank (f : X �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

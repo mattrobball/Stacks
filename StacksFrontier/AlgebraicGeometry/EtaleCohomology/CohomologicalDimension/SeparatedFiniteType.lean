@@ -62,13 +62,15 @@ from
 * SGA 4, Exposé X, Corollaire 4.3
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.EtaleCohomology
 
@@ -79,7 +81,7 @@ attribute [local instance high]
 /-- **The bottom edge of the Leray spectral sequence, as a vanishing criterion.** For a morphism
 `j : U ⟶ X` and an abelian sheaf `𝓖` on `U_ét`, `H^n(X, j_*𝓖) = 0` as soon as `H^n(U, 𝓖) = 0`
 and `H^s(X, R^pj_*𝓖) = 0` whenever `p ≥ 1` and `p + s + 1 = n`. -/
-theorem subsingleton_sheafH_etaleAbelianDirectImage_obj_of_subsingleton {U X : Scheme.{u}}
+theorem subsingleton_sheafH_etaleAbelianDirectImage_obj_of_subsingleton {U X : AlgebraicGeometry.Scheme.{u}}
     (j : U ⟶ X) (G : Sheaf U.smallEtaleTopology AddCommGrpCat.{u + 1}) (n : ℕ)
     (h₀ : Subsingleton (Sheaf.H.{u + 1, u + 1} G n))
     (h : ∀ p s : ℕ, 1 ≤ p → p + s + 1 = n → Subsingleton (Sheaf.H.{u + 1, u + 1}
@@ -92,7 +94,7 @@ theorem subsingleton_sheafH_etaleAbelianDirectImage_obj_of_subsingleton {U X : S
     at h₀ ⊢
   exact Stacks.CompositeDegreeVanishing.isZero_rightDerived_obj_of_isZero_comp_of_isZero
     (etaleAbelianDirectImage.{u, u + 1} j) (Sheaf.Γ X.smallEtaleTopology AddCommGrpCat.{u + 1})
-    G n (h₀.of_iso ((Functor.rightDerivedIsoOfNatIso
+    G n (h₀.of_iso ((CategoryTheory.Functor.rightDerivedIsoOfNatIso
       (etaleAbelianDirectImageCompΓIso.{u, u + 1} j) n).app G)) fun p s hp hps =>
         (Stacks.Cohomology.GlobalSections.subsingleton_sheafH_iff_isZero_rightDerivedΓ.{0, u, u + 1}
           _ _ _).1 (h p s hp hps)
@@ -102,7 +104,7 @@ theorem subsingleton_sheafH_etaleAbelianDirectImage_obj_of_subsingleton {U X : S
 torsion abelian sheaf `𝓕` on `X_ét`. -/
 @[sga "4 IX 5.7" "more general", sga "4 X 5.2" "special case", sga "4 XIV 3.2"]
 theorem isEtaleCohomologyBound_of_isAffine_of_isSepClosed (k : Type u) [Field k] [IsSepClosed k]
-    (X : Scheme.{u}) (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] [IsAffine X] (n : ℕ)
+    (X : AlgebraicGeometry.Scheme.{u}) (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.IsAffine X] (n : ℕ)
     (hX : topologicalKrullDim X ≤ n) :
     Scheme.IsEtaleCohomologyBound X (n : ℕ∞) := by
   intro F hF q hq
@@ -129,8 +131,8 @@ theorem isEmpty_of_topologicalKrullDim_add_one_le_zero {T : Type*} [TopologicalS
 transcendence degree at most `a`, `R^qf_*𝓕` is supported on points of transcendence degree at
 most `a - q`. -/
 theorem smallEtaleSupport_rightDerived_etaleAbelianDirectImage_subset_trdegLESet
-    (K : Type u) [Field K] {X Y : Scheme.{u}} (gX : X ⟶ Spec (.of K)) (gY : Y ⟶ Spec (.of K))
-    [LocallyOfFiniteType gX] [LocallyOfFiniteType gY] (f : X ⟶ Y) [IsAffineHom f]
+    (K : Type u) [Field K] {X Y : AlgebraicGeometry.Scheme.{u}} (gX : X ⟶ AlgebraicGeometry.Spec (.of K)) (gY : Y ⟶ AlgebraicGeometry.Spec (.of K))
+    [AlgebraicGeometry.LocallyOfFiniteType gX] [AlgebraicGeometry.LocallyOfFiniteType gY] (f : X ⟶ Y) [AlgebraicGeometry.IsAffineHom f]
     (hfg : f ≫ gY = gX) (a : ℕ) (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hF : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology F)
     (hsupp : smallEtaleSupport F ⊆ Scheme.trdegLESet K gX a) (q : ℕ) :
@@ -142,7 +144,7 @@ theorem smallEtaleSupport_rightDerived_etaleAbelianDirectImage_subset_trdegLESet
   simp only [Set.mem_ofPred_eq] at hy'
   simp only [Scheme.trdegLESet, Set.mem_ofPred_eq]
   set t := (let : Algebra K (Y.residueField y) :=
-    ((Scheme.ΓSpecIso (.of K)).inv ≫ gY.appTop ≫ Y.Γevaluation y).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ gY.appTop ≫ Y.Γevaluation y).hom.toAlgebra
     Algebra.trdeg K (Y.residueField y)) with ht
   obtain ⟨e, he⟩ := Cardinal.lt_aleph0.1
     ((le_self_add.trans hy').trans_lt Cardinal.natCast_lt_aleph0 : t < Cardinal.aleph0)
@@ -156,11 +158,11 @@ type, with `U` affine of dimension at most `m`, and suppose `cd(Z) ≤ 2d` for e
 dimension `d < m`; then `H^q(X, j_*𝓖) = 0` for `q > 2m` and every torsion abelian sheaf `𝓖` on
 `U_ét`. -/
 theorem subsingleton_sheafH_etaleAbelianDirectImage_of_isSepClosed (k : Type u) [Field k]
-    [IsSepClosed k] {U X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p]
-    [IsSeparated p] [CompactSpace X] (j : U ⟶ X) [IsAffineHom j] [QuasiSeparated j]
-    [LocallyOfFiniteType j] [IsAffine U] (m : ℕ)
-    (ih : ∀ d < m, ∀ (Z : Scheme.{u}) (g : Z ⟶ Spec (.of k)) [LocallyOfFiniteType g]
-      [IsSeparated g] [CompactSpace Z], topologicalKrullDim Z ≤ d →
+    [IsSepClosed k] {U X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p]
+    [AlgebraicGeometry.IsSeparated p] [CompactSpace X] (j : U ⟶ X) [AlgebraicGeometry.IsAffineHom j] [AlgebraicGeometry.QuasiSeparated j]
+    [AlgebraicGeometry.LocallyOfFiniteType j] [AlgebraicGeometry.IsAffine U] (m : ℕ)
+    (ih : ∀ d < m, ∀ (Z : AlgebraicGeometry.Scheme.{u}) (g : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType g]
+      [AlgebraicGeometry.IsSeparated g] [CompactSpace Z], topologicalKrullDim Z ≤ d →
         Scheme.IsEtaleCohomologyBound Z ((2 * d : ℕ) : ℕ∞))
     (hU : topologicalKrullDim U ≤ m) (G : Sheaf U.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hG : Stacks.Torsion.torsionSheafProperty U.smallEtaleTopology G) (q : ℕ) (hq : 2 * m < q) :
@@ -183,8 +185,8 @@ theorem subsingleton_sheafH_etaleAbelianDirectImage_of_isSepClosed (k : Type u) 
 /-- **Reduction to the open part.** Let `i : Z ⟶ X` be a closed immersion and `j : U ⟶ X` an open
 immersion onto its complement. If `H^q(X, i_*i^{-1}𝓕)`, `H^{q-1}(X, i_*i^{-1}j_*j^{-1}𝓕)` and
 `H^q(X, j_*j^{-1}𝓕)` vanish, with `q > 0`, then so does `H^q(X, 𝓕)`. -/
-theorem subsingleton_sheafH_of_subsingleton_openClosed {Z U X : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] (j : U ⟶ X) [IsOpenImmersion j]
+theorem subsingleton_sheafH_of_subsingleton_openClosed {Z U X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
     (hij : Set.range j.base = (Set.range i.base)ᶜ)
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) (q : ℕ) (hq : 0 < q)
     (hZ : Subsingleton (Sheaf.H.{u + 1, u + 1} ((etaleAbelianDirectImage.{u, u + 1} i).obj
@@ -220,7 +222,7 @@ theorem subsingleton_sheafH_of_subsingleton_openClosed {Z U X : Scheme.{u}} (i :
 /-- For an integral morphism `i : Z ⟶ X` with `cd(Z) ≤ c`, `H^s(X, i_*i^{-1}𝓐) = 0` for `s > c`
 and every torsion abelian sheaf `𝓐` on `X_ét`. -/
 theorem subsingleton_sheafH_etaleAbelianDirectImage_inverseImage_of_isEtaleCohomologyBound
-    {Z X : Scheme.{u}} (i : Z ⟶ X) [IsIntegralHom i] {c : ℕ∞}
+    {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsIntegralHom i] {c : ℕ∞}
     (hZ : Scheme.IsEtaleCohomologyBound Z c) (A : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hA : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology A) (s : ℕ) (hs : c < s) :
     Subsingleton (Sheaf.H.{u + 1, u + 1} ((etaleAbelianDirectImage.{u, u + 1} i).obj
@@ -231,64 +233,64 @@ theorem subsingleton_sheafH_etaleAbelianDirectImage_inverseImage_of_isEtaleCohom
 
 /-- An affine open `U` of `X` whose complement is the image of a map from an empty scheme is all
 of `X`, so `X` is affine. -/
-theorem isAffine_of_range_eq_compl {Z X : Scheme.{u}} [IsEmpty Z] (i : Z ⟶ X) (U : X.Opens)
-    (hU : IsAffineOpen U) (hrange : Set.range i.base = (U : Set X)ᶜ) : IsAffine X := by
+theorem isAffine_of_range_eq_compl {Z X : AlgebraicGeometry.Scheme.{u}} [IsEmpty Z] (i : Z ⟶ X) (U : X.Opens)
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hrange : Set.range i.base = (U : Set X)ᶜ) : AlgebraicGeometry.IsAffine X := by
   have hUtop : U = ⊤ := eq_top_iff.2 fun y _ => by
     by_contra hy
     obtain ⟨z, -⟩ : y ∈ Set.range i.base := hrange ▸ hy
     exact isEmptyElim z
   subst hUtop
-  have : IsAffine (⊤ : X.Opens).toScheme := hU
-  exact IsAffine.of_isIso X.topIso.inv
+  have : AlgebraicGeometry.IsAffine (⊤ : X.Opens).toScheme := hU
+  exact AlgebraicGeometry.IsAffine.of_isIso X.topIso.inv
 
 /-- **`cd(X) ≤ 2 dim X`** (SGA 4, Exposé X, Corollaire 4.3). Let `k` be a separably closed field
 and `X` a separated, quasi-compact scheme locally of finite type over `k` with `dim X ≤ n`. Then
 `H^q(X, 𝓕) = 0` for `q > 2n` and every torsion abelian sheaf `𝓕` on `X_ét`. -/
 @[sga "4 IX 5.7" "degree > 2 vanishing"]
 theorem isEtaleCohomologyBound_two_mul_of_isSepClosed (k : Type u) [Field k] [IsSepClosed k]
-    (n : ℕ) : ∀ (X : Scheme.{u}) (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] [IsSeparated p]
+    (n : ℕ) : ∀ (X : AlgebraicGeometry.Scheme.{u}) (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.IsSeparated p]
       [CompactSpace X], topologicalKrullDim X ≤ n →
         Scheme.IsEtaleCohomologyBound X ((2 * n : ℕ) : ℕ∞) := by
   induction n using Nat.strong_induction_on with
   | _ n ih =>
   intro X p _ _ _ hX F hF q hq
   have hq' : 2 * n < q := by exact_mod_cast hq
-  by_cases hA : IsAffine X
+  by_cases hA : AlgebraicGeometry.IsAffine X
   · exact isEtaleCohomologyBound_of_isAffine_of_isSepClosed k X p n hX F hF q
       (by exact_mod_cast (by omega : n < q))
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
-  have : IsNoetherian X := {}
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian p
+  have : AlgebraicGeometry.IsNoetherian X := {}
   obtain ⟨Fc, U₀, hAff, hcov, hle, hdense⟩ := exists_finite_dense_affine_open_cover (X := X)
-  obtain ⟨x⟩ : Nonempty X := not_isEmpty_iff.1 fun _ => hA isAffine_of_isEmpty
+  obtain ⟨x⟩ : Nonempty X := not_isEmpty_iff.1 fun _ => hA AlgebraicGeometry.isAffine_of_isEmpty
   obtain ⟨U, hUF, -⟩ := hcov x
   let W : TopologicalSpace.Closeds X := ⟨(U : Set X)ᶜ, U.isOpen.isClosed_compl⟩
-  let J := Scheme.IdealSheafData.vanishingIdeal W
+  let J := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal W
   let i : J.subscheme ⟶ X := J.subschemeι
   have hrange : Set.range i.base = (U : Set X)ᶜ := by
-    rw [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl
   have hWnd : IsNowhereDense ((U : Set X)ᶜ) := by
     rw [U.isOpen.isClosed_compl.isNowhereDense_iff, interior_compl,
       (hdense.mono (hle U hUF)).closure_eq, Set.compl_univ]
   have hZdim : topologicalKrullDim J.subscheme + 1 ≤ n := by
     rw [Stacks.Divisors.topologicalKrullDim_eq_range_of_isClosedImmersion i, hrange]
-    exact (hWnd.topologicalKrullDim_add_one_le U.isOpen.isClosed_compl).trans hX
+    exact ((Stacks.IsNowhereDense.topologicalKrullDim_add_one_le hWnd U.isOpen.isClosed_compl)).trans hX
   rcases n with _ | m
   · have := isEmpty_of_topologicalKrullDim_add_one_le_zero (T := J.subscheme)
       (by exact_mod_cast hZdim)
     exact (hA (isAffine_of_range_eq_compl i U (hAff U hUF) hrange)).elim
-  have : CompactSpace J.subscheme := (IsClosedImmersion.isClosedEmbedding i).compactSpace
+  have : CompactSpace J.subscheme := (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding i).compactSpace
   have hZm : topologicalKrullDim J.subscheme ≤ m := by
     rw [Stacks.Divisors.topologicalKrullDim_eq_range_of_isClosedImmersion i, hrange]
-    exact hWnd.topologicalKrullDim_le_of_le_natCast_succ U.isOpen.isClosed_compl m hX
+    exact (Stacks.IsNowhereDense.topologicalKrullDim_le_of_le_natCast_succ hWnd U.isOpen.isClosed_compl m hX)
   have hZ := ih m (by omega) J.subscheme (i ≫ p) hZm
   have hij : Set.range U.ι.base = (Set.range i.base)ᶜ := by
     rw [hrange, compl_compl]
-    exact Scheme.Opens.range_ι U
-  have : IsAffine U.toScheme := hAff U hUF
-  have : IsAffineHom U.ι :=
-    MorphismProperty.of_postcomp @IsAffineHom (W' := @IsSeparated) U.ι p ‹_›
-      (isAffineHom_of_isAffine _)
+    exact AlgebraicGeometry.Scheme.Opens.range_ι U
+  have : AlgebraicGeometry.IsAffine U.toScheme := hAff U hUF
+  have : AlgebraicGeometry.IsAffineHom U.ι :=
+    MorphismProperty.of_postcomp @AlgebraicGeometry.IsAffineHom (W' := @AlgebraicGeometry.IsSeparated) U.ι p ‹_›
+      (AlgebraicGeometry.isAffineHom_of_isAffine _)
   have hG := Scheme.Hom.torsionSheafProperty_etaleRestriction U.ι F hF
   exact subsingleton_sheafH_of_subsingleton_openClosed i U.ι hij F q (by omega)
     (subsingleton_sheafH_etaleAbelianDirectImage_inverseImage_of_isEtaleCohomologyBound i hZ F hF
@@ -302,3 +304,4 @@ theorem isEtaleCohomologyBound_two_mul_of_isSepClosed (k : Type u) [Field k] [Is
 end AlgebraicGeometry
 
 end
+end Stacks

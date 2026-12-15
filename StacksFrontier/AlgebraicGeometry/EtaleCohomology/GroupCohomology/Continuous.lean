@@ -39,7 +39,8 @@ discrete continuous modules.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits ZeroObject
+namespace Stacks
+open _root_.CategoryTheory Limits ZeroObject
 
 universe u v
 
@@ -204,7 +205,7 @@ derived functor of taking invariants. -/
 @[stacks 04JR "the cohomology functors"]
 abbrev continuousGroupCohomologyFunctor [IsTopologicalGroup G]
     (i : ℕ) : ContinuousGModule.{u, max u v} G ⥤ AddCommGrpCat.{max u v} :=
-  (continuousGModuleInvariants.{u, max u v} G).rightDerivedPlus i
+  (CategoryTheory.Functor.rightDerivedPlus (continuousGModuleInvariants.{u, max u v} G) i)
 
 /-- The continuous group cohomology group `Hⁱ(G, M)`. For discrete groups this
 is group cohomology, and for Galois groups it is Galois cohomology. When
@@ -214,3 +215,4 @@ abbrev continuousGroupCohomology [IsTopologicalGroup G]
     (i : ℕ) (M : ContinuousGModule.{u, max u v} G) : AddCommGrpCat.{max u v} :=
   (continuousGroupCohomologyFunctor G i).obj M
 
+end Stacks

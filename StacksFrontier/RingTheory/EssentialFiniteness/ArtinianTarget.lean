@@ -43,6 +43,7 @@ arbitrary base ring `R` acting on `S` via an `Algebra R S` instance, which makes
 reusable with `R` replaced by a finite-type subalgebra of `S` in the finite-type and
 essentially-finite-type cases. -/
 
+namespace Stacks
 open IsLocalRing in
 /-- A finitely generated `S`-module annihilated by the maximal ideal is a finite
 `R`-module, provided the residue field is finite over `R`. -/
@@ -320,3 +321,4 @@ theorem essFiniteType_iff_residue_essFiniteType (f : R →+* S) :
     fun h => by
       let := f.toAlgebra
       exact (essFiniteType_of_residueField_essFiniteType R S h : Algebra.EssFiniteType R S)⟩
+end Stacks

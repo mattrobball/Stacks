@@ -61,8 +61,8 @@ namespace Stacks.HigherDirectImage
 
 universe u w
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  (s : GeometricPoint Y.obj) [HasColimitsOfSize.{u, u} AddCommGrpCat.{w}]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
+  (s : AlgebraicGeometry.GeometricPoint Y.obj) [HasColimitsOfSize.{u, u} AddCommGrpCat.{w}]
   [HasProducts.{u} AddCommGrpCat.{w}]
   [HasSheafify (JX B (X := X)) AddCommGrpCat.{w}]
   [HasSheafify (JY B (Y := Y)) AddCommGrpCat.{w}]
@@ -75,13 +75,13 @@ sheafification of that presheaf by [Stacks, Tag 03Q8], and sheafification does n
 stalk. -/
 def higherDirectImageStalkIsoCohomologyPresheafStalk (p : ℕ) :
     (pushforward.{u, w} B f).rightDerived p ⋙
-        (geometricPointSitePoint B Y.obj Y.property s).sheafFiber ≅
+        (AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property s).sheafFiber ≅
       (preimageSectionsPresheaf.{u, w} B f).rightDerived p ⋙
-        (geometricPointSitePoint B Y.obj Y.property s).presheafFiber :=
+        (AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property s).presheafFiber :=
   Functor.isoWhiskerRight (higherDirectImageComparison B f p).iso _ ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _
-      ((geometricPointSitePoint B Y.obj Y.property s).presheafToSheafCompSheafFiberIso
+      ((AlgebraicGeometry.geometricPointSitePoint B Y.obj Y.property s).presheafToSheafCompSheafFiberIso
         AddCommGrpCat.{w})
 
 /-- **The first step of the proof of [Stacks, Tag 03Q9]**, at a fixed abelian sheaf and with both
@@ -92,9 +92,9 @@ that cohomology group by
 @[sga "4 VIII 5.1" "partial", sga "4½ Arcata 2.3.3"]
 def higherDirectImageEtaleStalkIsoCohomologyStalk
     (F : Sheaf (JX B (X := X)) AddCommGrpCat.{w}) (p : ℕ) :
-    etaleStalk B Y.obj Y.property s
+    AlgebraicGeometry.etaleStalk B Y.obj Y.property s
         (((pushforward.{u, w} B f).rightDerived p).obj F).obj ≅
-      etaleStalk B Y.obj Y.property s (preimageCohomologyPresheaf B f F p) :=
+      AlgebraicGeometry.etaleStalk B Y.obj Y.property s (preimageCohomologyPresheaf B f F p) :=
   (higherDirectImageStalkIsoCohomologyPresheafStalk B f s p).app F
 
 end Stacks.HigherDirectImage

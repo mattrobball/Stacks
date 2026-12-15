@@ -61,6 +61,7 @@ by a proof rather than canonical expressions.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory.RightModule
 
 universe w v u r
@@ -215,3 +216,4 @@ theorem shift_add (M : RightModule.{w} C) (n m : ℤ) :
       (e k) hab f
 
 end DGCategory.RightModule
+end Stacks

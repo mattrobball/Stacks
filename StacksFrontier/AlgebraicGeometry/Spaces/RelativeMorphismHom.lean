@@ -81,9 +81,10 @@ an equality of base changes.
 * [Stacks Project, Tag 05Y3](https://stacks.math.columbia.edu/tag/05Y3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v₁ u₁
 
@@ -102,6 +103,7 @@ private theorem yoneda_map_yonedaEquiv {V W : C} (γ : yoneda.obj W ⟶ yoneda.o
   yonedaEquiv.injective (yonedaEquiv_yoneda_map _)
 
 namespace Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 /-- **Maps into a sheaf extend uniquely along a morphism of presheaves which is injective on
 sections and locally surjective.** The hypotheses say that `m : A ⟶ P` is a monomorphism, as
@@ -208,8 +210,9 @@ end Presheaf
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {Z X Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {z : Z ⟶ Q} {x : X ⟶ Q}
 
 /-! ### Evaluating a pair at a point of the base change -/
@@ -219,8 +222,8 @@ variable {Z X Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {z : Z ⟶ Q} {x : X �
 theorem RelativeMorphism.restrict_morphism_mapFst
     {T T' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (t : T' ⟶ T)
     (p : RelativeMorphism B S hS Z X Q z x T) :
-    (RelativeMorphism.restrict t p).morphism = pullback.mapFst t p.base z ≫ p.morphism := by
-  rw [RelativeMorphism.restrict_morphism, pullback.map_id_eq_mapFst]
+    (RelativeMorphism.restrict t p).morphism = CategoryTheory.Limits.pullback.mapFst t p.base z ≫ p.morphism := by
+  rw [RelativeMorphism.restrict_morphism, CategoryTheory.Limits.pullback.map_id_eq_mapFst]
 
 /-- The value of a pair `(a, b)` over `T` at the point of `T ×_{a, Q} Z` presented by a morphism
 `γ : W ⟶ T` and a morphism `s : W ⟶ Z` which agree over `Q`. -/
@@ -269,11 +272,11 @@ theorem RelativeMorphism.comp_eval {T W W' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
 theorem pullback.lift_comp_mapFst {C : Type*} [Category C] {W W' A Y P : C} (t : W' ⟶ W)
     (a : W ⟶ Y) (zz : A ⟶ Y) [HasPullback a zz] [HasPullback (t ≫ a) zz] (γ : P ⟶ W')
     (s : P ⟶ A) (h : γ ≫ t ≫ a = s ≫ zz) (h' : (γ ≫ t) ≫ a = s ≫ zz) :
-    pullback.lift γ s h ≫ pullback.mapFst t a zz = pullback.lift (γ ≫ t) s h' := by
+    pullback.lift γ s h ≫ CategoryTheory.Limits.pullback.mapFst t a zz = pullback.lift (γ ≫ t) s h' := by
   refine pullback.hom_ext ?_ ?_
-  · rw [Category.assoc, pullback.mapFst_fst, ← Category.assoc, pullback.lift_fst,
+  · rw [Category.assoc, CategoryTheory.Limits.pullback.mapFst_fst, ← Category.assoc, pullback.lift_fst,
       pullback.lift_fst]
-  · rw [Category.assoc, pullback.mapFst_snd, pullback.lift_snd, pullback.lift_snd]
+  · rw [Category.assoc, CategoryTheory.Limits.pullback.mapFst_snd, pullback.lift_snd, pullback.lift_snd]
 
 /-- Evaluating a restricted pair is evaluating the original pair. -/
 theorem RelativeMorphism.eval_restrict {T T' W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -281,7 +284,7 @@ theorem RelativeMorphism.eval_restrict {T T' W : (BigFppfOver B S hS)ᵒᵖ ⥤ 
     (h : γ ≫ (RelativeMorphism.restrict t p).base = s ≫ z) (h' : (γ ≫ t) ≫ p.base = s ≫ z) :
     (RelativeMorphism.restrict t p).eval γ s h = p.eval (γ ≫ t) s h' := by
   have h₀ : γ ≫ t ≫ p.base = s ≫ z := h
-  have key : pullback.lift γ s h₀ ≫ pullback.mapFst t p.base z = pullback.lift (γ ≫ t) s h' :=
+  have key : pullback.lift γ s h₀ ≫ CategoryTheory.Limits.pullback.mapFst t p.base z = pullback.lift (γ ≫ t) s h' :=
     pullback.lift_comp_mapFst t p.base z γ s h₀ h'
   change pullback.lift γ s h ≫ (RelativeMorphism.restrict t p).morphism =
     pullback.lift (γ ≫ t) s h' ≫ p.morphism
@@ -391,7 +394,7 @@ theorem RelativeMorphism.evalPt_restrict {V W : BigFppfOver B S hS}
 /-! ### The pair attached to a morphism into the relative morphism functor -/
 
 /-- The projection of the relative morphism functor reads off the first component of a pair. -/
-theorem relativeHomProjection_app (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem relativeHomProjection_app (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (Z X Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (z : Z ⟶ Q)
     (x : X ⟶ Q) (hZ : IsAlgebraicSpace B S hS Z) (hX : IsAlgebraicSpace B S hS X)
     (hQ : IsAlgebraicSpace B S hS Q) (V : BigFppfOver B S hS)
@@ -592,7 +595,7 @@ theorem relativeMorphismOfHom_restrict {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
     change yonedaEquiv (η ≫ relativeHomBase v) = _
     rw [yonedaEquiv_comp]
   refine RelativeMorphism.ext_of_eval hbase fun W γ s hp hq => ?_
-  have hγ : γ = yoneda.map (yonedaEquiv γ) := (yoneda_map_yonedaEquiv γ).symm
+  have hγ : γ = yoneda.map (yonedaEquiv γ) := (CategoryTheory.yoneda_map_yonedaEquiv γ).symm
   have hp' : yoneda.map (yonedaEquiv γ) ≫
       (RelativeMorphism.restrict η (relativeMorphismOfHom v)).base = s ≫ z := by
     rwa [← hγ]
@@ -800,13 +803,13 @@ a monomorphism is a monomorphism. -/
 theorem hom_ext_comp_mapFst_functorInclusion {V : BigFppfOver B S hS} (R : Sieve V)
     (a : yoneda.obj V ⟶ Q) {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (u₁ u₂ : W ⟶ pullback (R.functorInclusion ≫ a) z)
-    (h : u₁ ≫ pullback.mapFst R.functorInclusion a z =
-      u₂ ≫ pullback.mapFst R.functorInclusion a z) : u₁ = u₂ := by
+    (h : u₁ ≫ CategoryTheory.Limits.pullback.mapFst R.functorInclusion a z =
+      u₂ ≫ CategoryTheory.Limits.pullback.mapFst R.functorInclusion a z) : u₁ = u₂ := by
   refine pullback.hom_ext ?_ ?_
   · refine (cancel_mono R.functorInclusion).mp ?_
-    rw [Category.assoc, Category.assoc, ← pullback.mapFst_fst R.functorInclusion a z,
+    rw [Category.assoc, Category.assoc, ← CategoryTheory.Limits.pullback.mapFst_fst R.functorInclusion a z,
       ← Category.assoc, ← Category.assoc, h]
-  · rw [← pullback.mapFst_snd R.functorInclusion a z, ← Category.assoc, ← Category.assoc, h]
+  · rw [← CategoryTheory.Limits.pullback.mapFst_snd R.functorInclusion a z, ← Category.assoc, ← Category.assoc, h]
 
 /-- **The base change of the inclusion of a covering sieve is locally surjective.** A
 scheme-valued point of `V ×_{a, Q} Z` lies in `R ×_{a, Q} Z` as soon as its first coordinate
@@ -818,15 +821,15 @@ theorem exists_comp_mapFst_functorInclusion_eq {V : BigFppfOver B S hS} (R : Sie
     ∃ R' : Sieve W, R' ∈ BigFppfOver.topology B S hS W ∧
       ∀ ⦃W' : BigFppfOver B S hS⦄ (g : W' ⟶ W), R' g →
         ∃ u : yoneda.obj W' ⟶ pullback (R.functorInclusion ≫ a) z,
-          u ≫ pullback.mapFst R.functorInclusion a z = yoneda.map g ≫ p := by
+          u ≫ CategoryTheory.Limits.pullback.mapFst R.functorInclusion a z = yoneda.map g ≫ p := by
   set k : W ⟶ V := yonedaEquiv (p ≫ pullback.fst a z) with hk
-  have hkmap : yoneda.map k = p ≫ pullback.fst a z := yoneda_map_yonedaEquiv _
+  have hkmap : yoneda.map k = p ≫ pullback.fst a z := CategoryTheory.yoneda_map_yonedaEquiv _
   refine ⟨R.pullback k, (BigFppfOver.topology B S hS).pullback_stable k hR, ?_⟩
   intro W' g hg
   have hgk : R (g ≫ k) := hg
   have hι : R.toFunctor (g ≫ k) hgk ≫ R.functorInclusion =
       yoneda.map g ≫ p ≫ pullback.fst a z := by
-    rw [Sieve.toFunctor_comp_functorInclusion, Functor.map_comp, hkmap]
+    rw [CategoryTheory.Sieve.toFunctor_comp_functorInclusion, Functor.map_comp, hkmap]
   have hcond : R.toFunctor (g ≫ k) hgk ≫ (R.functorInclusion ≫ a) =
       (yoneda.map g ≫ p ≫ pullback.snd a z) ≫ z := by
     rw [reassoc_of% hι]
@@ -834,9 +837,9 @@ theorem exists_comp_mapFst_functorInclusion_eq {V : BigFppfOver B S hS} (R : Sie
   refine ⟨pullback.lift (R.toFunctor (g ≫ k) hgk) (yoneda.map g ≫ p ≫ pullback.snd a z)
     hcond, ?_⟩
   refine pullback.hom_ext ?_ ?_
-  · rw [Category.assoc, pullback.mapFst_fst, ← Category.assoc, pullback.lift_fst, hι,
+  · rw [Category.assoc, CategoryTheory.Limits.pullback.mapFst_fst, ← Category.assoc, pullback.lift_fst, hι,
       Category.assoc]
-  · rw [Category.assoc, pullback.mapFst_snd, pullback.lift_snd, Category.assoc]
+  · rw [Category.assoc, CategoryTheory.Limits.pullback.mapFst_snd, pullback.lift_snd, Category.assoc]
 
 /-- **Maps into a sheaf descend along the base change of the inclusion of a covering sieve.**
 This is `CategoryTheory.Presheaf.IsSheaf.existsUnique_comp_eq` applied to the two preceding
@@ -846,10 +849,10 @@ theorem existsUnique_comp_mapFst_functorInclusion_eq
     (hG : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G) {V : BigFppfOver B S hS}
     (R : Sieve V) (hR : R ∈ BigFppfOver.topology B S hS V) (a : yoneda.obj V ⟶ Q)
     (c : pullback (R.functorInclusion ≫ a) z ⟶ G) :
-    ∃! b : pullback a z ⟶ G, pullback.mapFst R.functorInclusion a z ≫ b = c :=
-  hG.existsUnique_comp_eq (pullback.mapFst R.functorInclusion a z)
+    ∃! b : pullback a z ⟶ G, CategoryTheory.Limits.pullback.mapFst R.functorInclusion a z ≫ b = c :=
+  (CategoryTheory.Presheaf.IsSheaf.existsUnique_comp_eq hG (CategoryTheory.Limits.pullback.mapFst R.functorInclusion a z)
     (fun u₁ u₂ hu => hom_ext_comp_mapFst_functorInclusion R a u₁ u₂ hu)
-    (exists_comp_mapFst_functorInclusion_eq R hR a) c
+    (exists_comp_mapFst_functorInclusion_eq R hR a) c)
 
 /-- Precomposing the evaluation of a pair at a point of a represented presheaf with a morphism
 lying in a sieve is the evaluation of the restriction of the pair to the presheaf of the sieve. -/
@@ -862,7 +865,7 @@ private theorem comp_eval_restrict_functorInclusion {V W W' : BigFppfOver B S hS
         (RelativeMorphism.restrict R.functorInclusion p).eval (R.toFunctor (r ≫ k) hr)
           (yoneda.map r ≫ s) hres := by
   have hδ : yoneda.map r ≫ yoneda.map k = R.toFunctor (r ≫ k) hr ≫ R.functorInclusion := by
-    rw [Sieve.toFunctor_comp_functorInclusion, Functor.map_comp]
+    rw [CategoryTheory.Sieve.toFunctor_comp_functorInclusion, Functor.map_comp]
   have hrs : (yoneda.map r ≫ yoneda.map k) ≫ p.base = (yoneda.map r ≫ s) ≫ z := by
     rw [Category.assoc, hp, ← Category.assoc]
   have hδι : (R.toFunctor (r ≫ k) hr ≫ R.functorInclusion) ≫ p.base = (yoneda.map r ≫ s) ≫ z := by
@@ -895,7 +898,7 @@ theorem RelativeMorphism.ext_of_restrict_functorInclusion
     rwa [RelativeMorphism.restrict_base, RelativeMorphism.restrict_base] at hb
   refine RelativeMorphism.ext_of_eval hbase ?_
   intro W γ s hp₁ hp₂
-  obtain ⟨k, rfl⟩ : ∃ k, γ = yoneda.map k := ⟨_, (yoneda_map_yonedaEquiv γ).symm⟩
+  obtain ⟨k, rfl⟩ : ∃ k, γ = yoneda.map k := ⟨_, (CategoryTheory.yoneda_map_yonedaEquiv γ).symm⟩
   refine yonedaEquiv.injective ?_
   refine (hX'' (R.pullback k)
     ((BigFppfOver.topology B S hS).pullback_stable k hR)).isSeparatedFor.ext ?_
@@ -933,12 +936,12 @@ theorem existsUnique_restrict_functorInclusion_eq
     obtain ⟨w, -, hu⟩ := existsUnique_comp_mapFst_functorInclusion_eq hQ' R hR a
       (pullback.snd (R.functorInclusion ≫ a) z ≫ z)
     refine (hu (b ≫ x) ?_).trans (hu (pullback.snd a z ≫ z) ?_).symm
-    · change pullback.mapFst R.functorInclusion a z ≫ b ≫ x =
+    · change CategoryTheory.Limits.pullback.mapFst R.functorInclusion a z ≫ b ≫ x =
         pullback.snd (R.functorInclusion ≫ a) z ≫ z
       rw [← Category.assoc, hb, RelativeMorphism.eval_comp]
-    · change pullback.mapFst R.functorInclusion a z ≫ pullback.snd a z ≫ z =
+    · change CategoryTheory.Limits.pullback.mapFst R.functorInclusion a z ≫ pullback.snd a z ≫ z =
         pullback.snd (R.functorInclusion ≫ a) z ≫ z
-      rw [← Category.assoc, pullback.mapFst_snd]
+      rw [← Category.assoc, CategoryTheory.Limits.pullback.mapFst_snd]
   have hp : RelativeMorphism.restrict R.functorInclusion
       (⟨a, b, hcommutes⟩ : RelativeMorphism B S hS Z X Q z x (yoneda.obj V)) = q := by
     refine RelativeMorphism.ext_of_eval ha ?_
@@ -953,7 +956,7 @@ theorem existsUnique_restrict_functorInclusion_eq
             γ s hp₀
         = pullback.lift (γ ≫ R.functorInclusion) s hp₀' ≫ b :=
           RelativeMorphism.eval_restrict _ R.functorInclusion γ s hp₀ hp₀'
-      _ = (pullback.lift γ s h0 ≫ pullback.mapFst R.functorInclusion a z) ≫ b := by
+      _ = (pullback.lift γ s h0 ≫ CategoryTheory.Limits.pullback.mapFst R.functorInclusion a z) ≫ b := by
           rw [pullback.lift_comp_mapFst R.functorInclusion a z γ s h0 hp₀']
       _ = pullback.lift γ s h0 ≫ q.eval (pullback.fst (R.functorInclusion ≫ a) z)
             (pullback.snd (R.functorInclusion ≫ a) z) hc := by rw [Category.assoc, hb]
@@ -970,3 +973,4 @@ theorem existsUnique_restrict_functorInclusion_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

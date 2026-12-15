@@ -21,6 +21,7 @@ topology adically.
   the topology is the adic topology of any ideal of definition.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -114,3 +115,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

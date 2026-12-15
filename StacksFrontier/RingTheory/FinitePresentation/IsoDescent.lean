@@ -51,11 +51,13 @@ The `R₀`-algebra structures on the localizations are the ones they inherit fro
 `R₀`-algebras they localize, so the inverse is built as a map of `R₀`-algebras throughout.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace Algebra.FiniteTypeSystem
+open scoped _root_.Algebra
 
 variable {R : Type*} [CommRing R] (R₀ : Subring R)
 
@@ -501,3 +503,4 @@ theorem exists_forall_bijective_awayMap [Algebra.FiniteType ℤ R₀]
 end Algebra.FiniteTypeSystem
 
 end
+end Stacks

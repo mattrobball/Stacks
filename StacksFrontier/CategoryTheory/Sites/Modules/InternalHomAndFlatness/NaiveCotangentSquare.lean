@@ -79,7 +79,7 @@ namespace SheafOfModules
 
 /-- Restriction of scalars along the identity of a sheaf of rings is the identity functor: it
 changes neither the sections of a sheaf of modules nor its module structure. -/
-theorem restrictScalars_id {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
+theorem _root_.Stacks.SheafOfModules.restrictScalars_id {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
     (R : Sheaf J RingCat.{w}) :
     restrictScalars.{max w u v z} (𝟙 R) = 𝟭 (SheafOfModules.{max w u v z} R) :=
   rfl
@@ -88,7 +88,7 @@ end SheafOfModules
 
 namespace Stacks.SheafOfModules
 
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 open Stacks.Sites.Conormal (conormalSheafMapOfSquare tensorSheafMapOfSquare
   conormalSequence_f_naturality_square hom_of_square)
 
@@ -100,7 +100,7 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
 section FreeAlgebra
 
-variable (A A' : Sheaf J CommRingCat.{w}) (E E' : Functor Cᵒᵖ (Type w))
+variable (A A' : Sheaf J CommRingCat.{w}) (E E' : CategoryTheory.Functor Cᵒᵖ (Type w))
   (f : A ⟶ A') (h : E ⟶ E')
 
 /-- The morphism `A[E] ⟶ A'[E']` induced by a morphism `f : A ⟶ A'` of coefficients and a
@@ -454,7 +454,7 @@ end Base
 
 section FreeAlgebraComp
 
-variable (A A' A'' : Sheaf J CommRingCat.{w}) (E E' E'' : Functor Cᵒᵖ (Type w))
+variable (A A' A'' : Sheaf J CommRingCat.{w}) (E E' E'' : CategoryTheory.Functor Cᵒᵖ (Type w))
   (f : A ⟶ A') (f' : A' ⟶ A'') (h : E ⟶ E') (h' : E' ⟶ E'')
 
 omit [HasWeakSheafify J CommRingCat.{w}]
@@ -529,7 +529,7 @@ theorem naiveCotangentConormalMapOfSquare_comp :
           (underlyingRingHomOfSite β)).map
           (naiveCotangentConormalMapOfSquare.{v, u, w, z} J A' B' a' A'' B'' a'' f' β' hsq') =
       naiveCotangentConormalMapOfSquare.{v, u, w, z} J A B a A'' B'' a'' (f ≫ f') (β ≫ β')
-        (square_comp hsq hsq') := by
+        (CategoryTheory.square_comp hsq hsq') := by
   refine Eq.trans (Stacks.Sites.Conormal.conormalSheafMapOfSquare_comp.{v, u, w, z} J _ _ _
     B B' B''
     (Stacks.Sites.FreeAlgebra.canonicalPresentation J A B a)
@@ -553,7 +553,7 @@ theorem naiveCotangentTensorMapOfSquare_comp :
           (underlyingRingHomOfSite β)).map
           (naiveCotangentTensorMapOfSquare.{v, u, w, z} J A' B' a' A'' B'' a'' f' β' hsq') =
       naiveCotangentTensorMapOfSquare.{v, u, w, z} J A B a A'' B'' a'' (f ≫ f') (β ≫ β')
-        (square_comp hsq hsq') := by
+        (CategoryTheory.square_comp hsq hsq') := by
   refine Eq.trans (Stacks.Sites.Conormal.tensorSheafMapOfSquare_comp.{v, u, w, z} J A A' A''
     _ _ _ B B' B''
     (Stacks.Sites.FreeAlgebra.freeAlgebraSheafCoefficientMap J A _)
@@ -611,7 +611,7 @@ theorem naiveCotangentComplexMapOfSquare_comp :
             (underlyingRingHomOfSite β)).mapHomologicalComplex (ComplexShape.up ℤ)).map
           (naiveCotangentComplexMapOfSquare.{v, u, w, z} J A' B' a' A'' B'' a'' f' β' hsq') =
       naiveCotangentComplexMapOfSquare.{v, u, w, z} J A B a A'' B'' a'' (f ≫ f') (β ≫ β')
-        (square_comp hsq hsq') := by
+        (CategoryTheory.square_comp hsq hsq') := by
   refine naiveCotangentComplex_from_hom_ext.{v, u, w, z} J A B a ?_ ?_
   · simp only [HomologicalComplex.comp_f, Functor.mapHomologicalComplex_map_f,
       naiveCotangentComplexMapOfSquare_f_negOne, Functor.map_comp, Category.assoc,

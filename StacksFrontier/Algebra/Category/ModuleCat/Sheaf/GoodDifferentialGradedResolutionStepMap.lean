@@ -70,13 +70,15 @@ homomorphism underlying `A[S] ⟶ P ⟶ M` is the lift of `boundaryPairImageFami
 * [Stacks Project, Tag 0FS5](https://stacks.math.columbia.edu/tag/0FS5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t m v u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 open Stacks Stacks.SheafOfGradedSets
 
@@ -85,7 +87,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasWeakSheafify J (Type m)]
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrpCat.{m}]
   {Osharp : Sheaf J CommRingCat.{t}}
-  {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   {M P : DifferentialGradedModule.{t, m, m} A}
 
 /-! ### The family of primitives carried by the boundary pairs -/
@@ -97,7 +99,7 @@ second component of the boundary pair of degree `n` that this local section carr
 `SheafOfModules.DifferentialGradedModule.gradedShiftDown M`. -/
 noncomputable def primitiveFamily (τ : P ⟶ M) :
     GradedGeneratorFamily (boundaryPairs τ.toHomologicalComplex) (gradedShiftDown M) where
-  app n V s _ := homSections (boundaryPairPrimitive τ.toHomologicalComplex n) V (s.pair n)
+  app n V s _ := Root.SheafOfModules.homSections (boundaryPairPrimitive τ.toHomologicalComplex n) V (s.pair n)
   naturality := by
     intro n V W f s _ _
     exact homSections_naturality (boundaryPairPrimitive τ.toHomologicalComplex n) f (s.pair n)
@@ -107,7 +109,7 @@ noncomputable def primitiveFamily (τ : P ⟶ M) :
     (s : (boundaryPairs τ.toHomologicalComplex).sheaf.obj.obj V)
     (hs : (boundaryPairs τ.toHomologicalComplex).HasDegree V s n) :
     (primitiveFamily τ).app n V s hs =
-      homSections (boundaryPairPrimitive τ.toHomologicalComplex n) V (s.pair n) :=
+      Root.SheafOfModules.homSections (boundaryPairPrimitive τ.toHomologicalComplex n) V (s.pair n) :=
   rfl
 
 /-- **The differential of `M` carries the primitive attached to a local section of degree `j` to
@@ -117,8 +119,8 @@ produces it. -/
 theorem d_boundaryPairPrimitive (τ : P ⟶ M) (j : ℤ) (V : Cᵒᵖ)
     (s : (boundaryPairs τ.toHomologicalComplex).sheaf.obj.obj V)
     (hs : (boundaryPairs τ.toHomologicalComplex).HasDegree V s j) :
-    homSections (M.complex.d (j - 1) ((j - 1) + 1)) V
-        (homSections (boundaryPairPrimitive τ.toHomologicalComplex j) V (s.pair j)) =
+    Root.SheafOfModules.homSections (M.complex.d (j - 1) ((j - 1) + 1)) V
+        (Root.SheafOfModules.homSections (boundaryPairPrimitive τ.toHomologicalComplex j) V (s.pair j)) =
       castHom (GradedModule.ofDifferentialGraded M).piece
         (degEqSubOneSucc j) V
         (((GradedModule.ofDifferentialGradedMap τ).app j).val.app V
@@ -152,16 +154,16 @@ noncomputable def stepHomotopy (τ : P ⟶ M) (n : ℤ) :
 component of that pair.** -/
 theorem stepHomotopy_generator (τ : P ⟶ M) (n : ℤ) (V : Cᵒᵖ)
     (y : (boundaryPairObj τ.toHomologicalComplex (n + 1)).val.obj V) :
-    homSections (stepHomotopy τ n) V
+    Root.SheafOfModules.homSections (stepHomotopy τ n) V
         (freeGeneratorSection A.toGradedAlgebra (boundaryPairs τ.toHomologicalComplex)
           (n + 1) V (boundaryPairSection τ.toHomologicalComplex (n + 1) V y)
           (boundaryPairSection_hasDegree τ.toHomologicalComplex (n + 1) V y)) =
       castHom M.complex.X (degSuccSubOne n) V
-        (homSections (boundaryPairPrimitive τ.toHomologicalComplex (n + 1)) V y) :=
+        (Root.SheafOfModules.homSections (boundaryPairPrimitive τ.toHomologicalComplex (n + 1)) V y) :=
   (freeHomotopy_generator (boundaryPairs τ.toHomologicalComplex) A M (primitiveFamily τ) n V _
       (boundaryPairSection_hasDegree τ.toHomologicalComplex (n + 1) V y)).trans
     (congrArg (fun z => castHom M.complex.X (degSuccSubOne n) V
-        (homSections (boundaryPairPrimitive τ.toHomologicalComplex (n + 1)) V z))
+        (Root.SheafOfModules.homSections (boundaryPairPrimitive τ.toHomologicalComplex (n + 1)) V z))
       (boundaryPairSection_pair_self τ.toHomologicalComplex (n + 1) V y))
 
 /-- **The homotopy is right `A`-linear**, in the degree-shifted form a map out of a cone
@@ -230,3 +232,4 @@ theorem twistedExtensionInclusion_towerStepMap (τ : P ⟶ M) :
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

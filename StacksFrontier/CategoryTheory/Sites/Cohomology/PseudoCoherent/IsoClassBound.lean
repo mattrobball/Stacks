@@ -38,12 +38,14 @@ determined up to isomorphism by those sections with their structure
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Cardinal
 open Stacks.SheafOfModules.DenseSpan Stacks.SheafOfModules.DenseCode
 
 universe d t u'
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u', t, t})
   [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{t}]
@@ -74,7 +76,7 @@ theorem exists_family_quasiIso_of_isPseudoCoherentComplex {ν : Cardinal.{t}} (h
   let F : Code (R := R) c L → CochainComplex (SheafOfModules.{t} R) ℤ := fun a =>
     if h : ∃ (M : CochainComplex (SheafOfModules.{t} R) ℤ)
         (e : ∀ (n : ℤ) (i : ι), (M.X n).val.obj (op (c i)) → L),
-        (∀ n i, Function.Injective (e n i)) ∧ code M e = a then h.choose
+        (∀ n i, Function.Injective (e n i)) ∧ SheafOfModules.DenseCode.code M e = a then h.choose
     else HomologicalComplex.zero
   refine ⟨Code (R := R) c L, F, ?_, fun K hK => ?_⟩
   · exact mk_code_le h2ν hL.le (hι.trans hνle) (fun i j => (hHom j i).trans hνle)
@@ -99,9 +101,9 @@ theorem exists_family_quasiIso_of_isPseudoCoherentComplex {ν : Cardinal.{t}} (h
     fun n i => Classical.choice ((Cardinal.le_def _ _).1 (hsec n i))
   have hex : ∃ (M : CochainComplex (SheafOfModules.{t} R) ℤ)
       (e' : ∀ (n : ℤ) (i : ι), (M.X n).val.obj (op (c i)) → L),
-      (∀ n i, Function.Injective (e' n i)) ∧ code M e' = code (subcomplex hGd) (fun n i => e n i) :=
+      (∀ n i, Function.Injective (e' n i)) ∧ SheafOfModules.DenseCode.code M e' = SheafOfModules.DenseCode.code (subcomplex hGd) (fun n i => e n i) :=
     ⟨_, fun n i => e n i, fun n i => (e n i).injective, rfl⟩
-  have hF : F (code (subcomplex hGd) (fun n i => e n i)) = hex.choose := dite_eq_left hex
+  have hF : F (SheafOfModules.DenseCode.code (subcomplex hGd) (fun n i => e n i)) = hex.choose := dite_eq_left hex
   obtain ⟨iso⟩ := nonempty_iso_of_code_eq (c := c) _ _ hex.choose_spec.choose_spec.1
     (fun n i => (e n i).injective) hex.choose_spec.choose_spec.2
   exact ⟨_, eqToHom hF ≫ iso.hom ≫ incl hGd, inferInstance⟩
@@ -127,3 +129,4 @@ theorem exists_family_iso_of_isPseudoCoherent
   exact ⟨a, ⟨asIso (DerivedCategory.Q.map φ) ≪≫ eK⟩⟩
 
 end AlgebraicGeometry.RingedSite
+end Stacks

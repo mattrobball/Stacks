@@ -39,10 +39,11 @@ read on the spectrum.
 * [The Stacks Project, Lemma 36.61.8 (09VF)](https://stacks.math.columbia.edu/tag/09VF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry
 
@@ -52,7 +53,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 section Quasicoherent
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Quasi-coherent cohomology is inherited along an exact functor preserving
 quasi-coherence.** If `F` from `𝒪_X`-modules to `𝒪_Y`-modules is exact and carries quasi-coherent
@@ -74,38 +75,39 @@ public theorem isQuasicoherent_homology_mapDerivedCategory (F : X.Modules ⥤ Y.
 open immersion `g : Y ⟶ X` and an object `E` of `D(𝒪_X)` whose cohomology sheaves are all
 quasi-coherent, the cohomology sheaves of `E|_Y` are all quasi-coherent. -/
 public theorem isQuasicoherent_homology_restrictFunctor_mapDerivedCategory (g : Y ⟶ X)
-    [IsOpenImmersion g] {E : DerivedCategory X.Modules}
+    [AlgebraicGeometry.IsOpenImmersion g] {E : DerivedCategory X.Modules}
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
     (i : ℤ) :
     ((DerivedCategory.homologyFunctor Y.Modules i).obj
-      ((Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj E)).IsQuasicoherent :=
-  isQuasicoherent_homology_mapDerivedCategory (Scheme.Modules.restrictFunctor g)
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj E)).IsQuasicoherent :=
+  isQuasicoherent_homology_mapDerivedCategory (AlgebraicGeometry.Scheme.Modules.restrictFunctor g)
     (fun _ _ ↦ inferInstance) hE i
 
 end Quasicoherent
 
 namespace IsAffineOpen
+open scoped _root_.AlgebraicGeometry.IsAffineOpen
 
-variable {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U) (E : DerivedCategory X.Modules)
+variable {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (E : DerivedCategory X.Modules)
 
 /-- The restriction of `E` to an affine open `U`, carried to `Spec Γ(X, U)` along
 `AlgebraicGeometry.IsAffineOpen.isoSpec`. -/
-public abbrev derivedRestrictSpec : DerivedCategory (Spec Γ(X, U)).Modules :=
-  (Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapDerivedCategory.obj
-    ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E)
+public abbrev derivedRestrictSpec : DerivedCategory (AlgebraicGeometry.Spec Γ(X, U)).Modules :=
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapDerivedCategory.obj
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E)
 
 /-- `RΓ(Spec Γ(X, U), E|_U)`: the derived global sections, over `Γ(X, U)`, of the restriction of
 `E` to an affine open `U` read on `Spec Γ(X, U)`. -/
 public abbrev derivedSectionsSpec : DerivedCategory (ModuleCat.{u} Γ(X, U)) :=
-  (derivedGlobalSectionsOver (𝟙 (Spec Γ(X, U)))).obj (hU.derivedRestrictSpec E)
+  (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec Γ(X, U)))).obj ((AlgebraicGeometry.IsAffineOpen.derivedRestrictSpec hU E))
 
 /-- **The cohomology sheaves of `E|_U`, read on `Spec Γ(X, U)`, are quasi-coherent**, when those
 of `E` are. -/
 public theorem isQuasicoherent_homology_derivedRestrictSpec
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
     (i : ℤ) :
-    ((DerivedCategory.homologyFunctor (Spec Γ(X, U)).Modules i).obj
-      (hU.derivedRestrictSpec E)).IsQuasicoherent :=
+    ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec Γ(X, U)).Modules i).obj
+      ((AlgebraicGeometry.IsAffineOpen.derivedRestrictSpec hU E))).IsQuasicoherent :=
   isQuasicoherent_homology_restrictFunctor_mapDerivedCategory hU.isoSpec.inv
     (isQuasicoherent_homology_restrictFunctor_mapDerivedCategory U.ι hE) i
 
@@ -116,28 +118,28 @@ affine open of `X`. Then `E|_U` is isomorphic to the complex of quasi-coherent s
 `AlgebraicGeometry.IsAffineOpen.isoSpec`. -/
 public theorem nonempty_iso_derivedTilde_derivedSectionsSpec
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent) :
-    Nonempty ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E ≅
-      (Scheme.Modules.pushforward hU.isoSpec.inv).mapDerivedCategory.obj
-        ((tilde.functor Γ(X, U)).mapDerivedCategory.obj (hU.derivedSectionsSpec E))) := by
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E ≅
+      (AlgebraicGeometry.Scheme.Modules.pushforward hU.isoSpec.inv).mapDerivedCategory.obj
+        ((AlgebraicGeometry.tilde.functor Γ(X, U)).mapDerivedCategory.obj ((AlgebraicGeometry.IsAffineOpen.derivedSectionsSpec hU E)))) := by
   have hcounit := derivedTildeGlobalSectionsAdjunction_counit_isIso Γ(X, U)
-    ⟨hU.derivedRestrictSpec E, hU.isQuasicoherent_homology_derivedRestrictSpec E hE⟩
-  have etilde : (tilde.functor Γ(X, U)).mapDerivedCategory.obj (hU.derivedSectionsSpec E) ≅
-      hU.derivedRestrictSpec E :=
-    ((derivedTildeCompι Γ(X, U)).app (hU.derivedSectionsSpec E)).symm ≪≫ @asIso _ _ _ _ _ hcounit
-  have ecancel : (Scheme.Modules.pushforward hU.isoSpec.inv).mapDerivedCategory.obj
-      (hU.derivedRestrictSpec E) ≅
-      (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E :=
-    (Functor.mapDerivedCategoryCompIsoOfCompIso
+    ⟨(AlgebraicGeometry.IsAffineOpen.derivedRestrictSpec hU E), (isQuasicoherent_homology_derivedRestrictSpec hU E hE)⟩
+  have etilde : (AlgebraicGeometry.tilde.functor Γ(X, U)).mapDerivedCategory.obj ((AlgebraicGeometry.IsAffineOpen.derivedSectionsSpec hU E)) ≅
+      (AlgebraicGeometry.IsAffineOpen.derivedRestrictSpec hU E) :=
+    ((derivedTildeCompι Γ(X, U)).app ((AlgebraicGeometry.IsAffineOpen.derivedSectionsSpec hU E))).symm ≪≫ @asIso _ _ _ _ _ hcounit
+  have ecancel : (AlgebraicGeometry.Scheme.Modules.pushforward hU.isoSpec.inv).mapDerivedCategory.obj
+      ((AlgebraicGeometry.IsAffineOpen.derivedRestrictSpec hU E)) ≅
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E :=
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
         (Scheme.Modules.restrictFunctorCompPushforwardIso hU.isoSpec.inv)).app _ ≪≫
-      (Functor.mapDerivedCategoryId (U.toScheme).Modules).app _
+      (CategoryTheory.Functor.mapDerivedCategoryId (U.toScheme).Modules).app _
   exact ⟨ecancel.symm ≪≫
-    (Scheme.Modules.pushforward hU.isoSpec.inv).mapDerivedCategory.mapIso etilde.symm⟩
+    (AlgebraicGeometry.Scheme.Modules.pushforward hU.isoSpec.inv).mapDerivedCategory.mapIso etilde.symm⟩
 
 end IsAffineOpen
 
 section Comparison
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- For an object `E` of `D(𝒪_X)` with quasi-coherent cohomology sheaves,
 `AlgebraicGeometry.AffineDerivedSectionsPresentation E` holds as soon as `RΓ(Spec Γ(X, U), E|_U)`
@@ -145,10 +147,10 @@ is `RΓ(U, E)` on every affine open `U`. -/
 public theorem affineDerivedSectionsPresentation_of_isQuasicoherent_homology
     (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
-    (hΓ : ∀ (U : X.Opens) (hU : IsAffineOpen U),
-      Nonempty (hU.derivedSectionsSpec E ≅ (derivedSectionsUnbounded X U).obj E)) :
+    (hΓ : ∀ (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U),
+      Nonempty ((AlgebraicGeometry.IsAffineOpen.derivedSectionsSpec hU E) ≅ (derivedSectionsUnbounded X U).obj E)) :
     AffineDerivedSectionsPresentation E := fun U hU ↦
-  ⟨hU.derivedSectionsSpec E, hU.nonempty_iso_derivedTilde_derivedSectionsSpec E hE, hΓ U hU⟩
+  ⟨(AlgebraicGeometry.IsAffineOpen.derivedSectionsSpec hU E), (AlgebraicGeometry.IsAffineOpen.nonempty_iso_derivedTilde_derivedSectionsSpec hU E hE), hΓ U hU⟩
 
 /-- **Relative pseudo-coherence is detected on affine opens, granted that derived global sections
 on the spectrum of an affine open are the derived sections over that open.** For `f : X ⟶ S`
@@ -158,10 +160,10 @@ relative `m`-pseudo-coherence of `E`, the same for `RΓ(U, E)` over the members 
 nested affine open coverings, and the same over every compatible pair of affine opens — are
 equivalent. -/
 public theorem derivedSectionsPseudoCoherentComparison'_of_derivedSectionsSpec (f : X ⟶ S)
-    [LocallyOfFiniteType f] (E : DerivedCategory X.Modules)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
-    (hΓ : ∀ (U : X.Opens) (hU : IsAffineOpen U),
-      Nonempty (hU.derivedSectionsSpec E ≅ (derivedSectionsUnbounded X U).obj E))
+    (hΓ : ∀ (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U),
+      Nonempty ((AlgebraicGeometry.IsAffineOpen.derivedSectionsSpec hU E) ≅ (derivedSectionsUnbounded X U).obj E))
     (m : ℤ) :
     DerivedSectionsPseudoCoherentComparison' f E hE m :=
   derivedSectionsPseudoCoherentComparison'_of_affinePresentation f E hE
@@ -172,3 +174,4 @@ end Comparison
 end AlgebraicGeometry
 
 end
+end Stacks

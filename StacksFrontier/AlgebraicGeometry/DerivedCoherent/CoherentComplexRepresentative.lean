@@ -26,32 +26,34 @@ read concretely.
 * [Stacks Project, Tag 0G48](https://stacks.math.columbia.edu/tag/0G48)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.QuasicoherentDerived
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 section
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- **Every object of `D^b_Coh(𝒪_X)` is a bounded complex of coherent modules**, on a Noetherian
 scheme: by [Stacks, Tag 0FDB] it comes from an object of `D^b(Coh(𝒪_X))`, and that object has a
 representative strictly concentrated in the degrees where its cohomology lives. -/
-theorem exists_isCoherent_complex_iso_Q_obj [IsNoetherian X]
+theorem exists_isCoherent_complex_iso_Q_obj [AlgebraicGeometry.IsNoetherian X]
     (K : (DerivedCategoryB.derivedCategoryBBounded (coherentInModules X)).FullSubcategory) :
     ∃ (F : CochainComplex (SheafOfModules.{u} X.ringCatSheaf) ℤ) (a b : ℤ),
-      (∀ i, (F.X i).IsCoherent) ∧ F.IsStrictlyGE a ∧ F.IsStrictlyLE b ∧
+      (∀ i, (Root.SheafOfModules.IsCoherent (F.X i))) ∧ F.IsStrictlyGE a ∧ F.IsStrictlyLE b ∧
       Nonempty (DerivedCategory.Q.obj F ≅ K.obj) := by
   let Y := (coherentToModulesDerivedBounded X).objPreimage K
   have eY : ((coherentToModulesDerivedBounded X).obj Y).obj ≅ K.obj :=
@@ -66,17 +68,17 @@ theorem exists_isCoherent_complex_iso_Q_obj [IsNoetherian X]
       (coherentInModules X).ι.mapDerivedCategory.mapIso eF.symm ≪≫ eY⟩⟩
 
 /-- A lifted complex is strictly `≥ a` as soon as the original complex was. -/
-theorem isStrictlyGE_coherentLiftComplex {X : Scheme.{u}}
+theorem isStrictlyGE_coherentLiftComplex {X : AlgebraicGeometry.Scheme.{u}}
     (𝒢 : CochainComplex (SheafOfModules.{u} X.ringCatSheaf) ℤ)
-    (h : ∀ i, (𝒢.X i).IsCoherent) (a : ℤ) [𝒢.IsStrictlyGE a] :
+    (h : ∀ i, (Root.SheafOfModules.IsCoherent (𝒢.X i))) (a : ℤ) [𝒢.IsStrictlyGE a] :
     (coherentLiftComplex 𝒢 h).IsStrictlyGE a := by
   rw [CochainComplex.isStrictlyGE_iff]
   exact fun i hi => isZero_coherentLiftComplex_X 𝒢 h i (𝒢.isZero_of_isStrictlyGE a i hi)
 
 /-- A lifted complex is strictly `≤ b` as soon as the original complex was. -/
-theorem isStrictlyLE_coherentLiftComplex {X : Scheme.{u}}
+theorem isStrictlyLE_coherentLiftComplex {X : AlgebraicGeometry.Scheme.{u}}
     (𝒢 : CochainComplex (SheafOfModules.{u} X.ringCatSheaf) ℤ)
-    (h : ∀ i, (𝒢.X i).IsCoherent) (b : ℤ) [𝒢.IsStrictlyLE b] :
+    (h : ∀ i, (Root.SheafOfModules.IsCoherent (𝒢.X i))) (b : ℤ) [𝒢.IsStrictlyLE b] :
     (coherentLiftComplex 𝒢 h).IsStrictlyLE b := by
   rw [CochainComplex.isStrictlyLE_iff]
   exact fun i hi => isZero_coherentLiftComplex_X 𝒢 h i (𝒢.isZero_of_isStrictlyLE b i hi)
@@ -86,12 +88,12 @@ of bounded complexes of coherent modules**, on a Noetherian scheme: it is
 `inv (Q s) ≫ Q g` for a quasi-isomorphism `s : 𝓕' ⟶ 𝓕` and a morphism `g : 𝓕' ⟶ 𝓖`, where `𝓕'`
 is a complex of coherent modules in the same degrees as `𝓕`. By [Stacks, Tag 0FDB] the morphism
 comes from `D^b(Coh(𝒪_X))`, where the calculus of fractions provides the roof. -/
-theorem exists_isCoherent_roof [IsNoetherian X]
+theorem exists_isCoherent_roof [AlgebraicGeometry.IsNoetherian X]
     {F G : CochainComplex (SheafOfModules.{u} X.ringCatSheaf) ℤ}
-    (hF : ∀ i, (F.X i).IsCoherent) (hG : ∀ i, (G.X i).IsCoherent) (a b : ℤ)
+    (hF : ∀ i, (Root.SheafOfModules.IsCoherent (F.X i))) (hG : ∀ i, (Root.SheafOfModules.IsCoherent (G.X i))) (a b : ℤ)
     [F.IsStrictlyGE a] [F.IsStrictlyLE b] [G.IsStrictlyGE a] [G.IsStrictlyLE b]
     (f : DerivedCategory.Q.obj F ⟶ DerivedCategory.Q.obj G) :
-    ∃ (F' : CochainComplex (SheafOfModules.{u} X.ringCatSheaf) ℤ) (_ : ∀ i, (F'.X i).IsCoherent)
+    ∃ (F' : CochainComplex (SheafOfModules.{u} X.ringCatSheaf) ℤ) (_ : ∀ i, (Root.SheafOfModules.IsCoherent (F'.X i)))
       (_ : F'.IsStrictlyGE a) (_ : F'.IsStrictlyLE b) (s : F' ⟶ F)
       (_ : IsIso (DerivedCategory.Q.map s)) (g : F' ⟶ G),
       f = inv (DerivedCategory.Q.map s) ≫ DerivedCategory.Q.map g := by
@@ -147,27 +149,27 @@ end
 extension produced as a complex: `K` is represented by a bounded complex of coherent
 `𝒪_U`-modules by [Stacks, Tag 0FDB], that complex is moved to the image of `j` along the
 isomorphism `U ≅ j(U)`, extended to `X`, and restricting the extension along `j` returns it. -/
-theorem exists_bounded_isCoherent_complex_restrict_Q_iso {U X : Scheme.{u}} (j : U ⟶ X)
-    [IsOpenImmersion j] [IsNoetherian X]
+theorem exists_bounded_isCoherent_complex_restrict_Q_iso {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian X]
     (K : (DerivedCategoryB.derivedCategoryBBounded
-      (fun M : U.Modules => M.IsCoherent)).FullSubcategory) :
-    ∃ 𝒢 : CochainComplex X.Modules ℤ, (∀ i : ℤ, (𝒢.X i).IsCoherent) ∧
+      (fun M : U.Modules => (Root.SheafOfModules.IsCoherent M))).FullSubcategory) :
+    ∃ 𝒢 : CochainComplex X.Modules ℤ, (∀ i : ℤ, (Root.SheafOfModules.IsCoherent (𝒢.X i))) ∧
       (∃ a : ℤ, 𝒢.IsStrictlyGE a) ∧ (∃ b : ℤ, 𝒢.IsStrictlyLE b) ∧
-      Nonempty ((Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj
         (DerivedCategory.Q.obj 𝒢) ≅ K.obj) := by
-  have hUN : IsNoetherian U :=
-    { toIsLocallyNoetherian := isLocallyNoetherian_of_isOpenImmersion j
+  have hUN : AlgebraicGeometry.IsNoetherian U :=
+    { toIsLocallyNoetherian := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion j
       toCompactSpace :=
         have : TopologicalSpace.NoetherianSpace U :=
-          (Scheme.Hom.isOpenEmbedding j).isInducing.noetherianSpace
+          (AlgebraicGeometry.Scheme.Hom.isOpenEmbedding j).isInducing.noetherianSpace
         inferInstance }
   obtain ⟨ℱ, a, b, hℱcoh, hℱGE, hℱLE, ⟨eℱ⟩⟩ := exists_isCoherent_complex_iso_Q_obj U K
   let V := j.opensRange
-  let ρ := Scheme.Modules.restrictFunctor j.isoOpensRange.inv
+  let ρ := AlgebraicGeometry.Scheme.Modules.restrictFunctor j.isoOpensRange.inv
   let ℱV : CochainComplex V.toScheme.Modules ℤ :=
     (ρ.mapHomologicalComplex (ComplexShape.up ℤ)).obj ℱ
-  have hcoh : ∀ i, (ℱV.X i).IsCoherent := fun i =>
-    have : (ℱ.X i).IsCoherent := hℱcoh i
+  have hcoh : ∀ i, (Root.SheafOfModules.IsCoherent (ℱV.X i)) := fun i =>
+    have : (Root.SheafOfModules.IsCoherent (ℱ.X i)) := hℱcoh i
     Stacks.Algebraization.isCoherent_restrict_of_isOpenImmersion j.isoOpensRange.inv (ℱ.X i)
   have hGE : ℱV.IsStrictlyGE a := by
     rw [CochainComplex.isStrictlyGE_iff]
@@ -179,24 +181,25 @@ theorem exists_bounded_isCoherent_complex_restrict_Q_iso {U X : Scheme.{u}} (j :
     Stacks.AlgebraicGeometry.ExtendBoundedComplex.exists_bounded_isCoherent_complex_restrict_iso
       V a b ℱV hcoh hGE hLE
   refine ⟨𝒢, hGcoh, ⟨a, hGGE⟩, ⟨b, hGLE⟩, ⟨?_⟩⟩
-  let eJ : Scheme.Modules.restrictFunctor V.ι ⋙
-      Scheme.Modules.restrictFunctor j.isoOpensRange.hom ≅ Scheme.Modules.restrictFunctor j :=
-    (Scheme.Modules.restrictFunctorComp j.isoOpensRange.hom V.ι).symm ≪≫
-      Scheme.Modules.restrictFunctorCongr (Scheme.Hom.isoOpensRange_hom_ι j)
-  let eU : ρ ⋙ Scheme.Modules.restrictFunctor j.isoOpensRange.hom ≅ 𝟭 U.Modules :=
-    (Scheme.Modules.restrictFunctorComp j.isoOpensRange.hom j.isoOpensRange.inv).symm ≪≫
-      Scheme.Modules.restrictFunctorCongr j.isoOpensRange.hom_inv_id ≪≫
-      Scheme.Modules.restrictFunctorId
-  let eC : ((Scheme.Modules.restrictFunctor j).mapHomologicalComplex (ComplexShape.up ℤ)).obj 𝒢 ≅
+  let eJ : AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι ⋙
+      AlgebraicGeometry.Scheme.Modules.restrictFunctor j.isoOpensRange.hom ≅ AlgebraicGeometry.Scheme.Modules.restrictFunctor j :=
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp j.isoOpensRange.hom V.ι).symm ≪≫
+      AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι j)
+  let eU : ρ ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor j.isoOpensRange.hom ≅ 𝟭 U.Modules :=
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp j.isoOpensRange.hom j.isoOpensRange.inv).symm ≪≫
+      AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr j.isoOpensRange.hom_inv_id ≪≫
+      AlgebraicGeometry.Scheme.Modules.restrictFunctorId
+  let eC : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapHomologicalComplex (ComplexShape.up ℤ)).obj 𝒢 ≅
       ℱ :=
     ((Functor.mapHomologicalComplexCompIso eJ (ComplexShape.up ℤ)).app 𝒢).symm ≪≫
-      ((Scheme.Modules.restrictFunctor j.isoOpensRange.hom).mapHomologicalComplex
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j.isoOpensRange.hom).mapHomologicalComplex
         (ComplexShape.up ℤ)).mapIso eG ≪≫
       (Functor.mapHomologicalComplexCompIso eU (ComplexShape.up ℤ)).app ℱ ≪≫
       (Functor.mapHomologicalComplexIdIso U.Modules (ComplexShape.up ℤ)).app ℱ
-  exact (Scheme.Modules.restrictFunctor j).mapDerivedCategoryFactors.app 𝒢 ≪≫
+  exact (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategoryFactors.app 𝒢 ≪≫
     DerivedCategory.Q.mapIso eC ≪≫ eℱ
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -54,9 +54,10 @@ here at the standard model.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.AffineQcohPushforward
 open Stacks.AlgebraicGeometry.DerivedAffinePushforward
 open Stacks.SheafOfModules (StructureSheafModules)
@@ -66,13 +67,14 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `Z` be a scheme, let `E` be an object of `D(𝒪_Z)` which is pseudo-coherent and
 cohomologically bounded above, and let `F` lie in `D⁺_QCoh(𝒪_Z)`.  Then `R𝓗om_{𝒪_Z}(E, F)` lies
 in `D⁺_QCoh(𝒪_Z)`. -/
 @[stacks 0A6H "part (1) with the lower bound, on an arbitrary scheme, for a cohomologically \
 bounded-above pseudo-coherent first argument"]
-theorem derivedCategoryBPlus_derivedSheafHom_of_isPseudoCoherent (Z : Scheme.{u})
+theorem derivedCategoryBPlus_derivedSheafHom_of_isPseudoCoherent (Z : AlgebraicGeometry.Scheme.{u})
     (E F : DerivedCategory (StructureSheafModules Z.sheaf))
     (hE : RingedSpace.IsPseudoCoherent (X := Z.toRingedSpace) E)
     (hE' : DerivedCategoryB.IsBoundedAbove E)
@@ -83,23 +85,23 @@ theorem derivedCategoryBPlus_derivedSheafHom_of_isPseudoCoherent (Z : Scheme.{u}
   ⟨Stacks.SheafOfModules.isBoundedBelow_derivedSheafHom Z.sheaf E F hE' hF.1,
     derivedCategoryB_derivedSheafHom_of_isPseudoCoherent Z E F hE hF⟩
 
-variable {Y X : Scheme.{u}}
+variable {Y X : AlgebraicGeometry.Scheme.{u}}
 
 /-- For a finite pseudo-coherent morphism `f : Y ⟶ X`, the derived internal Hom
 `R𝓗om_{𝒪_X}(f_* 𝒪_Y, -)` carries `D⁺_QCoh(𝒪_X)` into `D⁺_QCoh(𝒪_X)`. -/
 @[stacks 0AX2 "the preservation clause with quasi-coherence read over 𝒪_X rather than over \
 f_* 𝒪_Y; the commutative-diagram clause is not proved"]
-theorem derivedCategoryBPlus_derivedSheafHom_pushforwardStructureSheaf (f : Y ⟶ X) [IsFinite f]
+theorem derivedCategoryBPlus_derivedSheafHom_pushforwardStructureSheaf (f : Y ⟶ X) [AlgebraicGeometry.IsFinite f]
     (hf : PseudoCoherent f) (K : DerivedCategory (StructureSheafModules X.sheaf))
     (hK : DerivedCategoryB.derivedCategoryBPlus
       (SheafOfModules.isQuasicoherent X.ringCatSheaf) K) :
     DerivedCategoryB.derivedCategoryBPlus (SheafOfModules.isQuasicoherent X.ringCatSheaf)
       (((Stacks.SheafOfModules.derivedSheafHom X.sheaf).obj
         (op ((DerivedCategory.singleFunctor X.Modules 0).obj
-          ((Scheme.Modules.pushforward f).obj (SheafOfModules.unit Y.ringCatSheaf))))).obj K) := by
+          ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj (SheafOfModules.unit Y.ringCatSheaf))))).obj K) := by
   have hE' : DerivedCategoryB.IsBoundedAbove
       ((DerivedCategory.singleFunctor X.Modules 0).obj
-        ((Scheme.Modules.pushforward f).obj (SheafOfModules.unit Y.ringCatSheaf))) :=
+        ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj (SheafOfModules.unit Y.ringCatSheaf))) :=
     ⟨0, (DerivedCategory.isLE_iff _ 0).1 inferInstance⟩
   exact derivedCategoryBPlus_derivedSheafHom_of_isPseudoCoherent X _ K
     ((pseudoCoherent_iff_isPseudoCoherent_pushforward_unit f).1 hf) hE' hK
@@ -111,14 +113,14 @@ along `𝒪_X ⟶ f_* 𝒪_Y` is the derived internal Hom `R𝓗om_{𝒪_X}(f_* 
 `D⁺_QCoh(𝒪_X)` into `D⁺_QCoh(f_* 𝒪_Y)`. -/
 @[stacks 0AX2 "the preservation clause, for a derived sheaf-Hom functor given together with its \
 identification of Tag 0BV1; the commutative-diagram clause is not proved"]
-theorem derivedCategoryBPlus_derivedSheafHom_of_pseudoCoherent (f : Y ⟶ X) [IsFinite f]
+theorem derivedCategoryBPlus_derivedSheafHom_of_pseudoCoherent (f : Y ⟶ X) [AlgebraicGeometry.IsFinite f]
     (hf : PseudoCoherent f)
     (derivedSheafHom : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf) ⥤
       DerivedCategory (SheafOfModules.{u} (pushforwardRing f.base Y.ringCatSheaf)))
     (hsplit : derivedSheafHom ⋙ (scalarRestriction f).mapDerivedCategory ≅
       (Stacks.SheafOfModules.derivedSheafHom X.sheaf).obj
         (op ((DerivedCategory.singleFunctor X.Modules 0).obj
-          ((Scheme.Modules.pushforward f).obj (SheafOfModules.unit Y.ringCatSheaf)))))
+          ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj (SheafOfModules.unit Y.ringCatSheaf)))))
     (K : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf))
     (hK : DerivedCategoryB.derivedCategoryBPlus
       (SheafOfModules.isQuasicoherent X.ringCatSheaf) K) :
@@ -134,3 +136,4 @@ theorem derivedCategoryBPlus_derivedSheafHom_of_pseudoCoherent (f : Y ⟶ X) [Is
 end AlgebraicGeometry
 
 end
+end Stacks

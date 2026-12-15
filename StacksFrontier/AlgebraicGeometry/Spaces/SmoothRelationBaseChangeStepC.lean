@@ -108,15 +108,17 @@ second one, `pr₂ : A ⟶ R`, not the first.
 * [Stacks Project, Tag 0DS9](https://stacks.math.columbia.edu/tag/0DS9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A chart square whose chart points are closed in their chart fibres -/
 
@@ -151,7 +153,7 @@ def HasClosedChartFibreSquare {W U U' Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (gsnd : M.chart.obj.left ⟶ P.chart.obj.left)
     (gh : P.chart.obj.left ⟶ Q.chart.obj.left)
     (gk : N.chart.obj.left ⟶ Q.chart.obj.left),
-    IsAffine (chartScheme N.chart) ∧ IsAffine (chartScheme Q.chart) ∧
+    AlgebraicGeometry.IsAffine (chartScheme N.chart) ∧ AlgebraicGeometry.IsAffine (chartScheme Q.chart) ∧
       M.chart.obj.hom ≫ π₁ = yoneda.map gfst ≫ N.chart.obj.hom ∧
         P.chart.obj.hom ≫ h = yoneda.map gh ≫ Q.chart.obj.hom ∧
           M.point ≫ gfst = N.point ∧ P.point ≫ gh = Q.point ∧
@@ -228,8 +230,9 @@ theorem exists_chart_square_hasClosedChartFibreSquare_of_isPullback
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.AlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U U' R : AlgebraicSpaces B S hS}
 
 /-- The **second `U'`-coordinate** of the doubled base change: the projection `R' ⟶ U'` of the
@@ -272,7 +275,7 @@ theorem isPullback_relationBaseChangeFst (h : U' ⟶ U) (s t : R ⟶ U) :
     IsPullback (relationBaseChangeFst B S hS h s t).hom
       (relationBaseChangeRight B S hS h s t).hom
       ((relationBaseChangeSnd B S hS h t).hom ≫ s.hom) h.hom :=
-  _root_.AlgebraicGeometry.AlgebraicSpaces.isPullback_hom B S hS
+  AlgebraicSpaces.isPullback_hom B S hS
     (IsPullback.of_hasPullback (pullback.snd h t ≫ s) h)
 
 /-- **The second leg of the doubled base change is a base change of `h`, on the underlying
@@ -295,7 +298,7 @@ projection of that fibre product which is a base change of `h`. -/
 theorem isPullback_relationBaseChangeSnd (h : U' ⟶ U) (t : R ⟶ U) :
     IsPullback (relationBaseChangeSnd B S hS h t).hom
       (relationBaseChangeMidFst B S hS h t).hom t.hom h.hom :=
-  _root_.AlgebraicGeometry.AlgebraicSpaces.isPullback_hom B S hS
+  AlgebraicSpaces.isPullback_hom B S hS
     (IsPullback.of_hasPullback h t).flip
 
 /-! ### The identity arrow, and the diagonal specialisation -/
@@ -493,8 +496,8 @@ on the diagonal, so the specialisation above does not supply them either. Closed
 hypothesis the whole of **Stacks 0DS9** turns on. -/
 theorem ringKrullDim_etaleLocalRing_stepC_of_isClosed (h : U' ⟶ U) (s t : R ⟶ U)
     (hh : IsSmooth B S hS h.hom)
-    (hNU : HasEtaleLocalProperty B S hS U.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hNR : HasEtaleLocalProperty B S hS R.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hNU : HasEtaleLocalProperty B S hS U.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hNR : HasEtaleLocalProperty B S hS R.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (r : GeometricPoint B S hS (relationBaseChange B S hS h s t).obj)
     (x' : GeometricPoint B S hS U'.obj)
     (hxfst : geometricPointMap (relationBaseChangeRight B S hS h s t).hom r = x')
@@ -536,8 +539,8 @@ which the source states it. -/
 theorem ringKrullDim_etaleLocalRing_stepC_unit_of_isClosed (h : U' ⟶ U) (s t : R ⟶ U)
     (e : U ⟶ R) (hes : e ≫ s = 𝟙 U) (het : e ≫ t = 𝟙 U)
     (hh : IsSmooth B S hS h.hom)
-    (hNU : HasEtaleLocalProperty B S hS U.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hNR : HasEtaleLocalProperty B S hS R.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hNU : HasEtaleLocalProperty B S hS U.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hNR : HasEtaleLocalProperty B S hS R.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (x' : GeometricPoint B S hS U'.obj)
     (hcl₁ : HasClosedChartFibreSquare B S hS h.hom
       (relationBaseChangeFst B S hS h s t).hom (relationBaseChangeRight B S hS h s t).hom
@@ -565,3 +568,4 @@ theorem ringKrullDim_etaleLocalRing_stepC_unit_of_isClosed (h : U' ⟶ U) (s t :
 end AlgebraicGeometry.Space.AlgebraicSpaces
 
 end
+end Stacks

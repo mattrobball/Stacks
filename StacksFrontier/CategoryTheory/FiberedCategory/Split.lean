@@ -28,11 +28,13 @@ the universe of `F` to that of `𝒮`.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ u₁ u₂
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.{v₂} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒮 : Type u₂} [CategoryTheory.Category.{v₂} 𝒮]
 
 /-- **Stacks 02XW.**
 A *split fibred category* over `𝒞` is a fibred category `p : 𝒮 ⥤ 𝒞` that is isomorphic over `𝒞`
@@ -41,17 +43,18 @@ to the fibred category `𝒮_F` attached to some presheaf of categories `F : �
 `𝒞`, is meant. -/
 @[stacks 02XW]
 def Functor.IsSplitFibered (p : 𝒮 ⥤ 𝒞) : Prop :=
-  p.IsFibered ∧ ∃ F : 𝒞ᵒᵖ ⥤ Cat.{v₂, u₂},
-    (BasedCategory.ofFunctor p).IsoOver (presheafOfCategories F)
+  p.IsFibered ∧ ∃ F : 𝒞ᵒᵖ ⥤ CategoryTheory.Cat.{v₂, u₂},
+    (BasedCategory.IsoOver (CategoryTheory.BasedCategory.ofFunctor p) (presheafOfCategories F))
 
 /-- A split fibred category is a fibred category. -/
-lemma Functor.IsSplitFibered.isFibered {p : 𝒮 ⥤ 𝒞} (h : p.IsSplitFibered) : p.IsFibered :=
+lemma Functor.IsSplitFibered.isFibered {p : 𝒮 ⥤ 𝒞} (h : (IsSplitFibered p)) : p.IsFibered :=
   h.1
 
 /-- The category over `𝒞` attached to a presheaf of categories `F : 𝒞ᵒᵖ ⥤ Cat` is split: it is
 isomorphic over `𝒞` to itself. This says the notion of Stacks 02XW is not vacuous. -/
 lemma Functor.isSplitFibered_presheafOfCategories
-    (F : 𝒞ᵒᵖ ⥤ Cat.{max v₁ v₂, max u₁ u₂}) : (presheafOfCategories F).p.IsSplitFibered :=
+    (F : 𝒞ᵒᵖ ⥤ CategoryTheory.Cat.{max v₁ v₂, max u₁ u₂}) : (IsSplitFibered (presheafOfCategories F).p) :=
   ⟨inferInstance, F, .refl _⟩
 
 end CategoryTheory
+end Stacks

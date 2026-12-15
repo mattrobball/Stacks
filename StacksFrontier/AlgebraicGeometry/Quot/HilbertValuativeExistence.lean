@@ -93,17 +93,19 @@ structure-sheaf extension.
 * [Stacks Project, Tag 0539](https://stacks.math.columbia.edu/tag/0539)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 open scoped nonZeroDivisors
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The existence part transports along an isomorphism over the target -/
 
@@ -272,3 +274,4 @@ theorem existsUnique_submodule_structureSheaf_flat_quotient
 end StacksDraft.GenericFibre
 
 end
+end Stacks

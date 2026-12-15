@@ -35,7 +35,9 @@ over `R` (`Algebra.isEtaleAt_iff_exists_notMem_etale`), which carries the tag.
 
 @[expose] public section
 
+namespace Stacks
 namespace Algebra
+open scoped _root_.Algebra
 
 variable (R : Type*) {S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
@@ -76,3 +78,4 @@ theorem isEtaleAt_iff_exists_notMem_etale [Algebra.FinitePresentation R S] (q : 
   ⟨fun _ ↦ Algebra.exists_etale_of_isEtaleAt q, isEtaleAt_of_exists_notMem_etale⟩
 
 end Algebra
+end Stacks

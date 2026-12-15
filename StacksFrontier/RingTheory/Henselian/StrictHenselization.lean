@@ -389,7 +389,7 @@ level of `R`; `R` local and both structure maps local are consequences of it, no
 `isLocalHom_indEtaleAlgHomOfResidue`, `comp_residue_indEtaleAlgHomOfResidue` and
 `indEtaleAlgHomOfResidue_unique` are its two properties and its uniqueness. See the module
 docstring.", no_expose, ega "IV 18.8.8.1" "existence of A^hs->B", ega "IV 18.8.8"]
-noncomputable def HenselianLocalRing.indEtaleAlgHomOfResidue
+noncomputable def _root_.Stacks.HenselianLocalRing.indEtaleAlgHomOfResidue
     (hind : (CommAlgCat.etale.{max u v} R).ind.{max u v}
       (CommAlgCat.of R (ULift.{u} Rsh)))
     (φ : ResidueField Rsh →+* ResidueField Ssh)
@@ -402,14 +402,14 @@ open CategoryTheory IsLocalRing in
 /-- `HenselianLocalRing.indEtaleAlgHomOfResidue` induces `φ` on residue fields. -/
 @[stacks 04GU "the defining property of `indEtaleAlgHomOfResidue`",
   ega "IV 18.8.8.1" "induces \\psi on residues", ega "IV 18.8.4" "partial"]
-public theorem HenselianLocalRing.comp_residue_indEtaleAlgHomOfResidue
+public theorem _root_.Stacks.HenselianLocalRing.comp_residue_indEtaleAlgHomOfResidue
     (hind : (CommAlgCat.etale.{max u v} R).ind.{max u v}
       (CommAlgCat.of R (ULift.{u} Rsh)))
     (φ : ResidueField Rsh →+* ResidueField Ssh)
     (hφ : φ.comp ((residue Rsh).comp (algebraMap R Rsh))
       = (residue Ssh).comp (algebraMap R Ssh)) :
     (residue Ssh).comp
-        (HenselianLocalRing.indEtaleAlgHomOfResidue hind φ hφ : Rsh →+* Ssh)
+        (Stacks.HenselianLocalRing.indEtaleAlgHomOfResidue hind φ hφ : Rsh →+* Ssh)
       = φ.comp (residue Rsh) :=
   Stacks.StrictHenselization.Functoriality.comp_residue_map hind φ hφ
 
@@ -417,20 +417,20 @@ open CategoryTheory IsLocalRing in
 /-- `HenselianLocalRing.indEtaleAlgHomOfResidue` is a local ring map. -/
 @[stacks 04GU "`indEtaleAlgHomOfResidue` is local, which the source asserts",
   ega "IV 18.8.8.1" "locality of A^hs->B"]
-public theorem HenselianLocalRing.isLocalHom_indEtaleAlgHomOfResidue
+public theorem _root_.Stacks.HenselianLocalRing.isLocalHom_indEtaleAlgHomOfResidue
     (hind : (CommAlgCat.etale.{max u v} R).ind.{max u v}
       (CommAlgCat.of R (ULift.{u} Rsh)))
     (φ : ResidueField Rsh →+* ResidueField Ssh)
     (hφ : φ.comp ((residue Rsh).comp (algebraMap R Rsh))
       = (residue Ssh).comp (algebraMap R Ssh)) :
-    IsLocalHom (HenselianLocalRing.indEtaleAlgHomOfResidue hind φ hφ) :=
+    IsLocalHom (Stacks.HenselianLocalRing.indEtaleAlgHomOfResidue hind φ hφ) :=
   Stacks.StrictHenselization.Functoriality.isLocalHom_map hind φ hφ
 
 open CategoryTheory IsLocalRing in
 /-- `HenselianLocalRing.indEtaleAlgHomOfResidue` is the only local `R`-algebra map `Rsh → Ssh`
 inducing `φ` on residue fields. -/
 @[stacks 04GU "uniqueness of `indEtaleAlgHomOfResidue`", ega "IV 18.8.8.1" "uniqueness of A^hs->B"]
-public theorem HenselianLocalRing.indEtaleAlgHomOfResidue_unique
+public theorem _root_.Stacks.HenselianLocalRing.indEtaleAlgHomOfResidue_unique
     (hind : (CommAlgCat.etale.{max u v} R).ind.{max u v}
       (CommAlgCat.of R (ULift.{u} Rsh)))
     (φ : ResidueField Rsh →+* ResidueField Ssh)
@@ -438,7 +438,7 @@ public theorem HenselianLocalRing.indEtaleAlgHomOfResidue_unique
       = (residue Ssh).comp (algebraMap R Ssh))
     (f : Rsh →ₐ[R] Ssh) (hfloc : IsLocalHom f)
     (hf : (residue Ssh).comp (f : Rsh →+* Ssh) = φ.comp (residue Rsh)) :
-    f = HenselianLocalRing.indEtaleAlgHomOfResidue hind φ hφ :=
+    f = Stacks.HenselianLocalRing.indEtaleAlgHomOfResidue hind φ hφ :=
   Stacks.StrictHenselization.Functoriality.map_unique hind φ hφ f hfloc hf
 
 end

@@ -60,7 +60,7 @@ namespace Stacks.Discriminant
 
 universe u v w x y
 
-open Topology
+open _root_.Topology
 
 /-- A finite algebra is its own finite-open factorization, through the identity. -/
 noncomputable def identityFactorization

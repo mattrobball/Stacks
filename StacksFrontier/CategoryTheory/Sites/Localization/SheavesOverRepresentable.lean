@@ -64,7 +64,8 @@ Tags covered: 00Y1.
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe v u
 
@@ -568,3 +569,4 @@ def sheafFunctorToOverForgetIsoOfAdjunction
 end
 
 end CategoryTheory.OverShriek
+end Stacks

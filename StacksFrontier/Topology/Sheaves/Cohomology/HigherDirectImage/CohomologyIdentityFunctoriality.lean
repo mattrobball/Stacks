@@ -124,9 +124,9 @@ variable {A : Type u} [Category.{v} A] [Abelian A]
 
 /-- **The degreewise identity comparison of the identity functor has identity components.** It is
 `Stacks.Cohomology.BaseChange.mapPlus` of `𝟙`. -/
-theorem mapHomotopyCategoryPlusIdIsoOf_refl_inv_app (K : HomotopyCategory.Plus A) :
-    (mapHomotopyCategoryPlusIdIsoOf (𝟭 A) (Iso.refl (𝟭 A))).inv.app K = 𝟙 _ := by
-  rw [mapHomotopyCategoryPlusIdIsoOf_inv_app, Iso.refl_inv,
+theorem _root_.Stacks.CategoryTheory.Functor.mapHomotopyCategoryPlusIdIsoOf_refl_inv_app (K : HomotopyCategory.Plus A) :
+    (Stacks.CategoryTheory.Functor.mapHomotopyCategoryPlusIdIsoOf (𝟭 A) (Iso.refl (𝟭 A))).inv.app K = 𝟙 _ := by
+  rw [Stacks.CategoryTheory.Functor.mapHomotopyCategoryPlusIdIsoOf_inv_app, Iso.refl_inv,
     Stacks.Cohomology.BaseChange.mapPlus_id]
   rfl
 
@@ -134,7 +134,7 @@ theorem mapHomotopyCategoryPlusIdIsoOf_refl_inv_app (K : HomotopyCategory.Plus A
 `HomologicalComplex.singleMapHomologicalComplex` of `M[0]` with `(𝟭 M)[0]` is the identity: in
 degree `0` both of its components are the identity of `M`, and in every other degree the source
 is a zero object. -/
-theorem singleMapHomologicalComplex_id_inv_app (M : A) :
+theorem _root_.Stacks.CategoryTheory.Functor.singleMapHomologicalComplex_id_inv_app (M : A) :
     (HomologicalComplex.singleMapHomologicalComplex (𝟭 A) (ComplexShape.up ℤ) 0).inv.app M =
       𝟙 _ := by
   ext i
@@ -152,14 +152,14 @@ variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
 /-- The forward half of `Stacks.DerivedIndexing.ι_map_singleFunctorPlusIsoCompQh_inv_app`: the
 components of `CategoryTheory.Functor.singleFunctorPlusIsoCompQh` are the `Plus.ι`-preimages of
 those of `DerivedCategory.singleFunctorIsoCompQh` in the forward direction too. -/
-theorem ι_map_singleFunctorPlusIsoCompQh_hom_app (M : A) :
-    DerivedCategory.Plus.ι.map ((singleFunctorPlusIsoCompQh (A := A) 0).hom.app M) =
+theorem _root_.Stacks.CategoryTheory.Functor.ι_map_singleFunctorPlusIsoCompQh_hom_app (M : A) :
+    DerivedCategory.Plus.ι.map ((Stacks.CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.app M) =
       (DerivedCategory.singleFunctorIsoCompQh A 0).hom.app M := by
-  have h1 : DerivedCategory.Plus.ι.map ((singleFunctorPlusIsoCompQh (A := A) 0).inv.app M) =
+  have h1 : DerivedCategory.Plus.ι.map ((Stacks.CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app M) =
       (DerivedCategory.singleFunctorIsoCompQh A 0).inv.app M :=
     Stacks.DerivedIndexing.ι_map_singleFunctorPlusIsoCompQh_inv_app M
-  have h2 : (singleFunctorPlusIsoCompQh (A := A) 0).hom.app M ≫
-      (singleFunctorPlusIsoCompQh (A := A) 0).inv.app M = 𝟙 _ := by
+  have h2 : (Stacks.CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.app M ≫
+      (Stacks.CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app M = 𝟙 _ := by
     rw [← NatTrans.comp_app, Iso.hom_inv_id, NatTrans.id_app]
   have h3 := congrArg DerivedCategory.Plus.ι.map h2
   rw [Functor.map_comp, h1, CategoryTheory.Functor.map_id] at h3
@@ -173,15 +173,15 @@ omit [EnoughInjectives A] in
 `Qh(𝟭(M[0]))` with `(𝟭 M)[0]` is the identification of `M[0]` in `D⁺(𝒜)` with `Qh(M[0])`: the
 only non-formal step in `CategoryTheory.Functor.mapSingleFunctorCompQhIso`, the comparison
 `HomologicalComplex.singleMapHomologicalComplex`, is the identity for `𝟭`. -/
-theorem mapSingleFunctorCompQhIso_id_app_inv (M : A) :
-    ((mapSingleFunctorCompQhIso (𝟭 A)).app M).inv =
-      (singleFunctorPlusIsoCompQh (A := A) 0).hom.app M :=
+theorem _root_.Stacks.CategoryTheory.Functor.mapSingleFunctorCompQhIso_id_app_inv (M : A) :
+    ((Stacks.CategoryTheory.Functor.mapSingleFunctorCompQhIso (𝟭 A)).app M).inv =
+      (Stacks.CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.app M :=
   have e1 : DerivedCategory.Qh.map ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).map
         ((HomologicalComplex.singleMapHomologicalComplex (𝟭 A) (ComplexShape.up ℤ) 0).inv.app M))
       = 𝟙 _ :=
     (congrArg (fun t => DerivedCategory.Qh.map
         ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).map t))
-      (singleMapHomologicalComplex_id_inv_app M)).trans
+      (Stacks.CategoryTheory.Functor.singleMapHomologicalComplex_id_inv_app M)).trans
       ((congrArg DerivedCategory.Qh.map (CategoryTheory.Functor.map_id
             (HomotopyCategory.quotient A (ComplexShape.up ℤ)) _)).trans
         (CategoryTheory.Functor.map_id DerivedCategory.Qh _))
@@ -189,19 +189,19 @@ theorem mapSingleFunctorCompQhIso_id_app_inv (M : A) :
     ((Stacks.DerivedIndexing.ι_map_mapSingleFunctorCompQhIso_inv_app (𝟭 A) M).trans
       ((congrArg (fun t =>
             (DerivedCategory.singleFunctorIsoCompQh A 0).hom.app ((𝟭 A).obj M) ≫ t) e1).trans
-        ((Category.comp_id _).trans (ι_map_singleFunctorPlusIsoCompQh_hom_app M).symm)))
+        ((Category.comp_id _).trans (Stacks.CategoryTheory.Functor.ι_map_singleFunctorPlusIsoCompQh_hom_app M).symm)))
 
 /-- **The comparison `R𝟭 ≅ 𝟭` on the image of the localization is the derived-functor unit.**
 This is `CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf_inv_app` with the degreewise
 comparison, which is an identity, cancelled. -/
-theorem rightDerivedFunctorPlusIdIsoOf_refl_inv_app_Qh (K : HomotopyCategory.Plus A) :
-    (rightDerivedFunctorPlusIdIsoOf (𝟭 A) (Iso.refl (𝟭 A))).inv.app
+theorem _root_.Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf_refl_inv_app_Qh (K : HomotopyCategory.Plus A) :
+    (Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf (𝟭 A) (Iso.refl (𝟭 A))).inv.app
         (DerivedCategory.Plus.Qh.obj K) =
       (𝟭 A).rightDerivedFunctorPlusUnith.app K :=
-  (rightDerivedFunctorPlusIdIsoOf_inv_app (𝟭 A) (Iso.refl (𝟭 A)) K).trans
+  (Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf_inv_app (𝟭 A) (Iso.refl (𝟭 A)) K).trans
     ((congrArg (fun t => DerivedCategory.Plus.Qh.map t ≫
           (𝟭 A).rightDerivedFunctorPlusUnith.app K)
-        (mapHomotopyCategoryPlusIdIsoOf_refl_inv_app K)).trans
+        (Stacks.CategoryTheory.Functor.mapHomotopyCategoryPlusIdIsoOf_refl_inv_app K)).trans
       ((congrArg (fun t => t ≫ (𝟭 A).rightDerivedFunctorPlusUnith.app K)
           (DerivedCategory.Plus.Qh.map_id _)).trans (Category.id_comp _)))
 
@@ -228,28 +228,28 @@ So the first factor of the arrow of [Stacks, Tag 01F9] degenerates at the identi
 invertible there, with the canonical inverse, and not merely isomorphic to such a map. -/
 theorem singleRightDerivedUnit_id_app (M : A) :
     (singleRightDerivedUnit (𝟭 A)).app M =
-      (Functor.rightDerivedFunctorPlusIdIsoOf (𝟭 A) (Iso.refl (𝟭 A))).inv.app
+      (CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf (𝟭 A) (Iso.refl (𝟭 A))).inv.app
         ((DerivedCategory.Plus.singleFunctor A 0).obj M) := by
-  have hnat : (Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.app M ≫
+  have hnat : (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.app M ≫
         (𝟭 A).rightDerivedFunctorPlusUnith.app ((HomotopyCategory.Plus.singleFunctor A 0).obj M) =
-      (Functor.rightDerivedFunctorPlusIdIsoOf (𝟭 A) (Iso.refl (𝟭 A))).inv.app
+      (CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf (𝟭 A) (Iso.refl (𝟭 A))).inv.app
           ((DerivedCategory.Plus.singleFunctor A 0).obj M) ≫
         (𝟭 A).rightDerivedFunctorPlus.map
-          ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.app M) :=
-    Functor.rightDerivedFunctorPlusIdIsoOf_refl_inv_app_Qh
+          ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.app M) :=
+    CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf_refl_inv_app_Qh
         ((HomotopyCategory.Plus.singleFunctor A 0).obj M) ▸
-      ((Functor.rightDerivedFunctorPlusIdIsoOf (𝟭 A) (Iso.refl (𝟭 A))).inv.naturality
-        ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.app M))
-  rw [singleRightDerivedUnit_app, Functor.mapSingleFunctorCompQhIso_id_app_inv]
+      ((CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf (𝟭 A) (Iso.refl (𝟭 A))).inv.naturality
+        ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.app M))
+  rw [singleRightDerivedUnit_app, CategoryTheory.Functor.mapSingleFunctorCompQhIso_id_app_inv]
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine Eq.trans (congrArg (fun t => t ≫ (𝟭 A).rightDerivedFunctorPlus.map
-      ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app M)) hnat) ?_
+      ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app M)) hnat) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine Eq.trans (congrArg (fun t =>
-      (Functor.rightDerivedFunctorPlusIdIsoOf (𝟭 A) (Iso.refl (𝟭 A))).inv.app
+      (CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf (𝟭 A) (Iso.refl (𝟭 A))).inv.app
         ((DerivedCategory.Plus.singleFunctor A 0).obj M) ≫ t)
     ((𝟭 A).rightDerivedFunctorPlus.mapIso
-      ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).app M)).hom_inv_id) ?_
+      ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).app M)).hom_inv_id) ?_
   exact Category.comp_id _
 
 namespace DerivedPushforwardSections
@@ -263,27 +263,27 @@ For `G = Γ(X, -)` this is the identification `RΓ(X, R𝟭(-)) ≅ RΓ(X, -)` o
 an identity morphism of ringed spaces, which is one of the two factors of the arrow of
 [Stacks, Tag 01F9]. -/
 theorem compComparison_id :
-    Functor.rightDerivedFunctorPlusComp (𝟭 A) G =
+    CategoryTheory.Functor.rightDerivedFunctorPlusComp (𝟭 A) G =
       Functor.whiskerRight
-        (Functor.rightDerivedFunctorPlusIdIsoOf (𝟭 A) (Iso.refl (𝟭 A))).inv
+        (CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf (𝟭 A) (Iso.refl (𝟭 A))).inv
         G.rightDerivedFunctorPlus := by
   refine Functor.rightDerived_ext ((𝟭 A ⋙ G).rightDerivedFunctorPlus)
     (𝟭 A ⋙ G).rightDerivedFunctorPlusUnith (HomotopyCategory.Plus.quasiIso A) _ _ _ ?_
-  rw [Functor.rightDerivedFunctorPlusComp_fac]
+  rw [CategoryTheory.Functor.rightDerivedFunctorPlusComp_fac]
   refine NatTrans.ext (funext fun K => ?_)
   have hnat : DerivedCategory.Plus.Qh.map (G.mapHomotopyCategoryPlus.map
-          ((Functor.mapHomotopyCategoryPlusIdIsoOf (𝟭 A) (Iso.refl (𝟭 A))).inv.app K)) ≫
+          ((CategoryTheory.Functor.mapHomotopyCategoryPlusIdIsoOf (𝟭 A) (Iso.refl (𝟭 A))).inv.app K)) ≫
         G.rightDerivedFunctorPlusUnith.app ((𝟭 A).mapHomotopyCategoryPlus.obj K) =
       G.rightDerivedFunctorPlusUnith.app K ≫
         G.rightDerivedFunctorPlus.map (DerivedCategory.Plus.Qh.map
-          ((Functor.mapHomotopyCategoryPlusIdIsoOf (𝟭 A) (Iso.refl (𝟭 A))).inv.app K)) :=
+          ((CategoryTheory.Functor.mapHomotopyCategoryPlusIdIsoOf (𝟭 A) (Iso.refl (𝟭 A))).inv.app K)) :=
     G.rightDerivedFunctorPlusUnith.naturality _
   have hkey : (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl ((𝟭 A) ⋙ G))).inv.app K =
       G.mapHomotopyCategoryPlus.map
-        ((Functor.mapHomotopyCategoryPlusIdIsoOf (𝟭 A) (Iso.refl (𝟭 A))).inv.app K) :=
+        ((CategoryTheory.Functor.mapHomotopyCategoryPlusIdIsoOf (𝟭 A) (Iso.refl (𝟭 A))).inv.app K) :=
     Eq.trans (show _ = 𝟙 _ from rfl)
       (Eq.symm (Eq.trans (congrArg G.mapHomotopyCategoryPlus.map
-          (Functor.mapHomotopyCategoryPlusIdIsoOf_refl_inv_app K))
+          (CategoryTheory.Functor.mapHomotopyCategoryPlusIdIsoOf_refl_inv_app K))
         (G.mapHomotopyCategoryPlus.map_id _)))
   change DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusCompIso
           (Iso.refl ((𝟭 A) ⋙ G))).inv.app K) ≫
@@ -291,9 +291,9 @@ theorem compComparison_id :
           G.rightDerivedFunctorPlus.map ((𝟭 A).rightDerivedFunctorPlusUnith.app K) =
       G.rightDerivedFunctorPlusUnith.app K ≫
         G.rightDerivedFunctorPlus.map
-          ((Functor.rightDerivedFunctorPlusIdIsoOf (𝟭 A) (Iso.refl (𝟭 A))).inv.app
+          ((CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf (𝟭 A) (Iso.refl (𝟭 A))).inv.app
             (DerivedCategory.Plus.Qh.obj K))
-  rw [Functor.rightDerivedFunctorPlusIdIsoOf_inv_app, Functor.map_comp]
+  rw [CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf_inv_app, Functor.map_comp]
   conv_rhs => rw [← Category.assoc, ← hnat]
   rw [← Category.assoc, ← hkey]
 
@@ -332,7 +332,7 @@ theorem map_singleRightDerivedUnit_comp_compIso_inv {A : Type u} [Category.{v} A
     [instA : HasDerivedCategory.{max u v} A] [EnoughInjectives A] [Abelian C]
     [instC : HasDerivedCategory.{max u₂ v₂} C] [instΦ : Φ.Additive] [instG : G.Additive]
     (hΦ : Φ = 𝟭 A)
-    (hFG : ∀ I : A, Injective I → G.rightAcyclic (Φ.obj I)) (M : A) :
+    (hFG : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (Φ.obj I))) (M : A) :
     G.rightDerivedFunctorPlus.map ((singleRightDerivedUnit Φ).app M) ≫
         (compIso Φ G hFG).inv.app ((DerivedCategory.Plus.singleFunctor A 0).obj M) =
       eqToHom (rightDerivedObj_eq_of_eq_id Φ G hΦ M) := by

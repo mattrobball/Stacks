@@ -63,11 +63,13 @@ twisted double `AlgebraicGeometry.TwistedDouble.𝔛`).
 * [Stacks Project, Tag 0AIU](https://stacks.math.columbia.edu/tag/0AIU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace TopologicalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace TopologicalRing
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -98,7 +100,7 @@ theorem LocallyTopologicallyRingedSpace.isPreAdmissible_iSup {X : LTRS.{u}} {ι 
 
 /-- An ideal of definition pulls back to an ideal of definition along a ring isomorphism which is a
 homeomorphism. -/
-theorem _root_.TopologicalRing.isIdealOfDefinition_comap_of_homeomorph {R S : Type u} [CommRing R]
+theorem _root_.Stacks.TopologicalRing.isIdealOfDefinition_comap_of_homeomorph {R S : Type u} [CommRing R]
     [TopologicalSpace R] [CommRing S] [TopologicalSpace S] (e : R ≃+* S) (h : R ≃ₜ S)
     (he : ∀ r, h r = e r) {J : Ideal S} (hJ : IsIdealOfDefinition J) :
     IsIdealOfDefinition (J.comap e.toRingHom) := by
@@ -192,8 +194,8 @@ fundamental system of ideals of definition for 𝔛, for ideal sheaves in the so
 theorem FormalScheme.exists_isFundamentalSystemOfIdealsOfDefinitionOn_of_isFppfColimitOfThickenings
     (X : FormalScheme.{u}) [CompactSpace ↥X.obj]
     (h : X.toMcQuillanFormalScheme.IsFppfColimitOfThickenings) :
-    ∃ 𝒮 : Set (IdealSheaf X.obj),
-      IsFundamentalSystemOfIdealsOfDefinitionOn 𝒮 (IsAffineFormalOpen X.obj) :=
+    ∃ 𝒮 : Set (LocallyTopologicallyRingedSpace.IdealSheaf X.obj),
+      LocallyTopologicallyRingedSpace.IsFundamentalSystemOfIdealsOfDefinitionOn 𝒮 (IsAffineFormalOpen X.obj) :=
   (X.isColimitOfThickenings_iff.mp
     ((McQuillanFormalScheme.isFppfColimitOfThickenings_iff _).mp h)).imp fun _ => And.right
 
@@ -216,11 +218,12 @@ FormalScheme.not_forall_isFppfColimitOfThickenings_of_exists; the direction from
 fundamental system holds for arbitrary ideal sheaves, \
 exists_isFundamentalSystemOfIdealsOfDefinitionOn_of_isFppfColimitOfThickenings"]
 theorem FormalScheme.isFppfColimitOfThickenings_iff (X : FormalScheme.{u}) [CompactSpace ↥X.obj] :
-    X.toMcQuillanFormalScheme.IsFppfColimitOfThickenings ↔ ∃ 𝒮 : Set (IdealSheaf X.obj),
+    X.toMcQuillanFormalScheme.IsFppfColimitOfThickenings ↔ ∃ 𝒮 : Set (LocallyTopologicallyRingedSpace.IdealSheaf X.obj),
       (∀ I ∈ 𝒮, I.IsCutOutOn (IsAffineFormalOpen X.obj)) ∧
-        IsFundamentalSystemOfIdealsOfDefinitionOn 𝒮 (IsAffineFormalOpen X.obj) :=
+        LocallyTopologicallyRingedSpace.IsFundamentalSystemOfIdealsOfDefinitionOn 𝒮 (IsAffineFormalOpen X.obj) :=
   (McQuillanFormalScheme.isFppfColimitOfThickenings_iff _).trans X.isColimitOfThickenings_iff
 
 end AlgebraicGeometry
 
 end
+end Stacks

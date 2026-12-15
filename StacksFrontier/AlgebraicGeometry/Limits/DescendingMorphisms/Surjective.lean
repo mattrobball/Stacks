@@ -35,26 +35,28 @@ nonempty, producing a point of the limit outside the image — contradicting sur
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A point of a base change lies in the image of the base-changed morphism exactly when its
 image in the original target lies in the image of the original morphism. -/
-private lemma mem_range_overPullback_map {B : Scheme.{u}} (X Y : Over B) (f : X ⟶ Y)
-    {T : Scheme.{u}} (g : T ⟶ B) (y : ((Over.pullback g).obj Y).left) :
+private lemma mem_range_overPullback_map {B : AlgebraicGeometry.Scheme.{u}} (X Y : Over B) (f : X ⟶ Y)
+    {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ B) (y : ((Over.pullback g).obj Y).left) :
     y ∈ Set.range (((Over.pullback g).map f).left.base) ↔
       (pullback.fst Y.hom g).base y ∈ Set.range f.left.base := by
   constructor
   · rintro ⟨x, rfl⟩
     refine ⟨(pullback.fst X.hom g).base x, ?_⟩
     have h := congrArg (fun q => q.base x) (overPullback_map_left_fst g f)
-    simp only [Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply] at h
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply] at h
     exact h.symm
   · rintro ⟨x, hx⟩
-    obtain ⟨z, hz₁, hz₂⟩ := Scheme.Pullback.exists_preimage_pullback x y hx
+    obtain ⟨z, hz₁, hz₂⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x y hx
     let q := pullback.fst Y.hom g
     have hq : q ≫ Y.hom = pullback.snd Y.hom g ≫ g := pullback.condition
     let φ : pullback f.left q ⟶ ((Over.pullback g).obj X).left :=
@@ -89,17 +91,17 @@ some later stage. -/
 @[stacks 07RR]
 theorem exists_surjective_baseChange_of_surjective_limitBaseChange
     {I : Type u} [Category.{u} I] [IsCofiltered I]
-    (S : I ⥤ Scheme.{u})
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (S.map g)]
+    (S : I ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (S.map g)]
     (c : Cone S) (hc : IsLimit c) (i₀ : I)
     (X₀ Y₀ : Over (S.obj i₀)) (f₀ : X₀ ⟶ Y₀)
     [CompactSpace (S.obj i₀)] [QuasiSeparatedSpace (S.obj i₀)]
     [CompactSpace X₀.left] [QuasiSeparatedSpace X₀.left]
     [CompactSpace Y₀.left] [QuasiSeparatedSpace Y₀.left]
-    [LocallyOfFinitePresentation f₀.left]
-    [Surjective ((Over.pullback (c.π.app i₀)).map f₀).left] :
+    [AlgebraicGeometry.LocallyOfFinitePresentation f₀.left]
+    [AlgebraicGeometry.Surjective ((Over.pullback (c.π.app i₀)).map f₀).left] :
     ∃ (i : I) (g : i ⟶ i₀),
-      Surjective ((Over.pullback (S.map g)).map f₀).left := by
+      AlgebraicGeometry.Surjective ((Over.pullback (S.map g)).map f₀).left := by
   classical
   let E : Set Y₀.left := Set.range f₀.left.base
   have hEcompl : Topology.IsLocallyConstructible Eᶜ :=
@@ -107,7 +109,7 @@ theorem exists_surjective_baseChange_of_surjective_limitBaseChange
       simpa [E] using f₀.left.isLocallyConstructible_image Topology.IsLocallyConstructible.univ
       ).isConstructible.compl.isLocallyConstructible
   let 𝒰 := (Y₀.left.affineCover).finiteSubcover
-  have hU : ∀ k : 𝒰.I₀, ∃ (T : Scheme.{u}) (_ : IsAffine T) (_ : CompactSpace T)
+  have hU : ∀ k : 𝒰.I₀, ∃ (T : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsAffine T) (_ : CompactSpace T)
       (t : T ⟶ Y₀.left), Set.range t.base = (Eᶜ ∩ Set.range (𝒰.f k).base) := by
     intro k
     let V := 𝒰.f k
@@ -117,14 +119,14 @@ theorem exists_surjective_baseChange_of_surjective_limitBaseChange
       exact hlocal.isConstructible
     obtain ⟨T, hTA, hTC, t, ht⟩ := exists_affine_scheme_with_range hconstructible
     refine ⟨T, hTA, hTC, t ≫ V, ?_⟩
-    rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, ht]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, ht]
     rw [Set.image_preimage_eq_inter_range]
   choose T hTAffine hT t ht using hU
   by_contra hns
   push Not at hns
   let J := Over i₀
   let G : J ⥤ Over Y₀.left := Over.post S ⋙ Over.pullback Y₀.hom
-  let F (k : 𝒰.I₀) : J ⥤ Scheme := G ⋙ Over.pullback (t k) ⋙ Over.forget (T k)
+  let F (k : 𝒰.I₀) : J ⥤ AlgebraicGeometry.Scheme := G ⋙ Over.pullback (t k) ⋙ Over.forget (T k)
   let Ylim := (Over.pullback (c.π.app i₀)).obj Y₀
   have hlimE : ∀ y : Ylim.left, (pullback.fst Y₀.hom (c.π.app i₀)).base y ∈ E := by
     intro y
@@ -133,12 +135,12 @@ theorem exists_surjective_baseChange_of_surjective_limitBaseChange
   have hpairE : ∀ p : c.pt, ∀ y : Y₀.left,
       (c.π.app i₀).base p = Y₀.hom.base y → y ∈ E := by
     intro p y hp
-    obtain ⟨z, hz₁, hz₂⟩ := Scheme.Pullback.exists_preimage_pullback p y hp
+    obtain ⟨z, hz₁, hz₂⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback p y hp
     let e := pullbackSymmetry (c.π.app i₀) Y₀.hom
     have hcoord : (pullback.fst Y₀.hom (c.π.app i₀)).base (e.hom.base z) = y := by
       calc
         _ = (e.hom ≫ pullback.fst Y₀.hom (c.π.app i₀)).base z :=
-          (Scheme.Hom.comp_apply _ _ _).symm
+          (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).symm
         _ = (pullback.snd (c.π.app i₀) Y₀.hom).base z := by rw [pullbackSymmetry_hom_comp_fst]
         _ = y := hz₂
     exact hcoord ▸ hlimE (e.hom.base z)
@@ -173,11 +175,11 @@ theorem exists_surjective_baseChange_of_surjective_limitBaseChange
         (pullback.fst Y₀.hom (S.map j.hom)).base y := by
       calc
         _ = (e.hom ≫ pullback.snd (S.map j.hom) Y₀.hom).base y :=
-          (Scheme.Hom.comp_apply _ _ _).symm
+          (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).symm
         _ = (pullback.fst Y₀.hom (S.map j.hom)).base y := by rw [pullbackSymmetry_hom_comp_snd]
     have hpair : Nonempty ((F k).obj j) := by
-      change Nonempty (pullback (C := Scheme) (pullback.snd (S.map j.hom) Y₀.hom) (t k))
-      obtain ⟨p, -, -⟩ := Scheme.Pullback.exists_preimage_pullback zG w (hzG.trans hw.symm)
+      change Nonempty (pullback (C := AlgebraicGeometry.Scheme) (pullback.snd (S.map j.hom) Y₀.hom) (t k))
+      obtain ⟨p, -, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback zG w (hzG.trans hw.symm)
       exact ⟨p⟩
     exact ⟨k, hpair⟩
   have hgood : ∃ k : 𝒰.I₀, ∀ j : J, Nonempty ((F k).obj j) := by
@@ -205,35 +207,35 @@ theorem exists_surjective_baseChange_of_surjective_limitBaseChange
   have hcF : IsLimit cF := isLimitOfPreserves _ (isLimitOfPreserves _
     (isLimitOfPreserves (Over.pullback Y₀.hom) (Over.isLimitConePost i₀ hc)))
   let F₀ := F k₀
-  have : ∀ {j j' : J} (a : j ⟶ j'), IsAffineHom (F₀.map a) := by
+  have : ∀ {j j' : J} (a : j ⟶ j'), AlgebraicGeometry.IsAffineHom (F₀.map a) := by
     intro j j' a
-    have : MorphismProperty.IsStableUnderBaseChangeAlong (@IsAffineHom) Y₀.hom :=
-      ⟨fun pb hf => isAffineHom_isStableUnderBaseChange.of_isPullback pb hf⟩
-    have : MorphismProperty.IsStableUnderBaseChangeAlong (@IsAffineHom) (t k₀) :=
-      ⟨fun pb hf => isAffineHom_isStableUnderBaseChange.of_isPullback pb hf⟩
-    have h₀ : IsAffineHom (((Over.post S).map a).left) := by
-      change IsAffineHom (S.map a.left)
+    have : MorphismProperty.IsStableUnderBaseChangeAlong (@AlgebraicGeometry.IsAffineHom) Y₀.hom :=
+      ⟨fun pb hf => AlgebraicGeometry.isAffineHom_isStableUnderBaseChange.of_isPullback pb hf⟩
+    have : MorphismProperty.IsStableUnderBaseChangeAlong (@AlgebraicGeometry.IsAffineHom) (t k₀) :=
+      ⟨fun pb hf => AlgebraicGeometry.isAffineHom_isStableUnderBaseChange.of_isPullback pb hf⟩
+    have h₀ : AlgebraicGeometry.IsAffineHom (((Over.post S).map a).left) := by
+      change AlgebraicGeometry.IsAffineHom (S.map a.left)
       infer_instance
-    have h₁ : IsAffineHom ((Over.pullback Y₀.hom).map ((Over.post S).map a)).left :=
-      MorphismProperty.overPullbackMap (P := @IsAffineHom) Y₀.hom _ h₀
-    have h₂ : IsAffineHom
+    have h₁ : AlgebraicGeometry.IsAffineHom ((Over.pullback Y₀.hom).map ((Over.post S).map a)).left :=
+      MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.IsAffineHom) Y₀.hom _ h₀
+    have h₂ : AlgebraicGeometry.IsAffineHom
         ((Over.pullback (t k₀)).map ((Over.pullback Y₀.hom).map ((Over.post S).map a))).left :=
-      MorphismProperty.overPullbackMap (P := @IsAffineHom) (t k₀) _ h₁
+      MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.IsAffineHom) (t k₀) _ h₁
     simpa [F₀, F, G] using h₂
   have : ∀ j : J, CompactSpace (F₀.obj j) := by
     intro j
-    have : MorphismProperty.IsStableUnderBaseChangeAlong (@IsAffineHom) Y₀.hom :=
-      ⟨fun pb hf => isAffineHom_isStableUnderBaseChange.of_isPullback pb hf⟩
+    have : MorphismProperty.IsStableUnderBaseChangeAlong (@AlgebraicGeometry.IsAffineHom) Y₀.hom :=
+      ⟨fun pb hf => AlgebraicGeometry.isAffineHom_isStableUnderBaseChange.of_isPullback pb hf⟩
     have : CompactSpace (T k₀) := hT k₀
-    have : IsAffineHom ((Over.post S).obj j).hom := by
-      change IsAffineHom (S.map j.hom)
+    have : AlgebraicGeometry.IsAffineHom ((Over.post S).obj j).hom := by
+      change AlgebraicGeometry.IsAffineHom (S.map j.hom)
       infer_instance
-    have : IsAffineHom (G.obj j).hom := by
+    have : AlgebraicGeometry.IsAffineHom (G.obj j).hom := by
       dsimp [G]
       exact MorphismProperty.pullback_snd _ _ inferInstance
-    exact QuasiCompact.compactSpace_of_compactSpace (pullback.snd _ (t k₀))
+    exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.snd _ (t k₀))
   have : ∀ j : J, Nonempty (F₀.obj j) := hgood₀
-  obtain ⟨p⟩ := Scheme.nonempty_of_isLimit F₀ cF hcF
+  obtain ⟨p⟩ := AlgebraicGeometry.Scheme.nonempty_of_isLimit F₀ cF hcF
   let ybase := (cG.pt.hom).base ((pullback.fst cG.pt.hom (t k₀)).base p)
   let tbase := (t k₀).base ((pullback.snd cG.pt.hom (t k₀)).base p)
   have htbase : tbase ∉ E := by
@@ -247,7 +249,7 @@ theorem exists_surjective_baseChange_of_surjective_limitBaseChange
     have hcond : pullback.fst cG.pt.hom (t k₀) ≫ cG.pt.hom =
         pullback.snd cG.pt.hom (t k₀) ≫ t k₀ := pullback.condition
     have h := congrArg (fun q => q.base p) hcond
-    simpa [Scheme.Hom.comp_base, TopCat.coe_comp] using h
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp] using h
   have hpair' : ybase = tbase := by
     simpa [ybase, tbase, zG] using hpair
   have hybase : ybase ∈ E := by
@@ -259,8 +261,9 @@ theorem exists_surjective_baseChange_of_surjective_limitBaseChange
       have h := congrArg (fun q => q zG)
         (pullback.condition : pullback.fst cOver.pt.hom Y₀.hom ≫ cOver.pt.hom =
           pullback.snd cOver.pt.hom Y₀.hom ≫ Y₀.hom)
-      simpa only [Scheme.Hom.comp_apply] using h
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using h
     exact hpairE pLim y₀ hlim
   exact htbase (hpair'.symm ▸ hybase)
 
 end AlgebraicGeometry
+end Stacks

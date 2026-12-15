@@ -83,18 +83,20 @@ automatically; that bookkeeping is isolated in the private lemmas of the `Termin
 * [Stacks Project, Tag 0041](https://stacks.math.columbia.edu/tag/0041)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe uu u v w uC vC uX vX
 
 section Bridge
 
 attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
-  Functor.SplitFiber.restrict Functor.chosenPullbacks AsSmall.up AsSmall.down
+  CategoryTheory.Functor.SplitFiber.restrict CategoryTheory.Functor.chosenPullbacks AsSmall.up AsSmall.down
 
 /-- **Morphisms of a filtered colimit in `Cat` between images of objects of one stage come from a
 single later stage.** This is `CategoryTheory.Cat.exists_stage_map_of_colimit` with the two
@@ -107,7 +109,7 @@ private lemma exists_stage_map_of_colimit_of_eq
     (f : (colimit.ι F j).toFunctor.obj a ⟶ (colimit.ι F j).toFunctor.obj b) :
     ∃ (k : I) (r : j ⟶ k) (g : (F.map r).toFunctor.obj a ⟶ (F.map r).toFunctor.obj b),
       HEq ((colimit.ι F k).toFunctor.map g) f := by
-  obtain ⟨l, s, t, g, hg⟩ := Cat.exists_stage_map_of_colimit.{uu, v, w} F j j a b f
+  obtain ⟨l, s, t, g, hg⟩ := CategoryTheory.Cat.exists_stage_map_of_colimit.{uu, v, w} F j j a b f
   have hst : s ≫ IsFiltered.coeqHom s t = t ≫ IsFiltered.coeqHom s t :=
     IsFiltered.coeq_condition s t
   have hcs := congrArg Cat.Hom.toFunctor (F.map_comp s (IsFiltered.coeqHom s t))
@@ -150,38 +152,38 @@ private theorem exists_stage_vertical_map_of_full (p : X ⥤ 𝒞) [p.IsFibered]
   let Bf : p.Fiber d.pt := ⟨Bo, hB⟩
   let FY := Deformation.Artin.fiberDiagram p E
   let K := Deformation.Artin.colimitComparison p E d
-  let oa : p.SplitFiber (E.obj m) := ⟨E.obj m, a, 𝟙 (E.obj m)⟩
-  let ob : p.SplitFiber (E.obj m) := ⟨E.obj m, b, 𝟙 (E.obj m)⟩
+  let oa : (CategoryTheory.Functor.SplitFiber p (E.obj m)) := ⟨E.obj m, a, 𝟙 (E.obj m)⟩
+  let ob : (CategoryTheory.Functor.SplitFiber p (E.obj m)) := ⟨E.obj m, b, 𝟙 (E.obj m)⟩
   let aSmall : (FY.obj (op m) : Type _) := AsSmall.up.{vX, max uC uX vC, max v w}.obj oa
   let bSmall : (FY.obj (op m) : Type _) := AsSmall.up.{vX, max uC uX vC, max v w}.obj ob
   have eqa : K.obj ((colimit.ι FY (op m)).toFunctor.obj aSmall) =
-      Functor.pullbackFiber p a (d.π.app m ≫ 𝟙 (E.obj m)) :=
+      CategoryTheory.Functor.pullbackFiber p a (d.π.app m ≫ 𝟙 (E.obj m)) :=
     Functor.congr_obj (Deformation.Artin.colimitComparison_ι p E d m) aSmall
   have eqb : K.obj ((colimit.ι FY (op m)).toFunctor.obj bSmall) =
-      Functor.pullbackFiber p b (d.π.app m ≫ 𝟙 (E.obj m)) :=
+      CategoryTheory.Functor.pullbackFiber p b (d.π.app m ≫ 𝟙 (E.obj m)) :=
     Functor.congr_obj (Deformation.Artin.colimitComparison_ι p E d m) bSmall
   have hαc : p.IsStronglyCartesian (d.π.app m ≫ 𝟙 (E.obj m)) α := by
     simpa using hα
   have hβc : p.IsStronglyCartesian (d.π.app m ≫ 𝟙 (E.obj m)) β := by
     simpa using hβ
-  let eA : Functor.pullbackFiber p a (d.π.app m ≫ 𝟙 (E.obj m)) ≅ Af :=
-    Functor.fiberIsoOfCartesian (d.π.app m ≫ 𝟙 (E.obj m))
+  let eA : CategoryTheory.Functor.pullbackFiber p a (d.π.app m ≫ 𝟙 (E.obj m)) ≅ Af :=
+    CategoryTheory.Functor.fiberIsoOfCartesian (d.π.app m ≫ 𝟙 (E.obj m))
       (Functor.IsPreFibered.pullbackMap a.property (d.π.app m ≫ 𝟙 (E.obj m))) α
       inferInstance inferInstance
-  let eB : Functor.pullbackFiber p b (d.π.app m ≫ 𝟙 (E.obj m)) ≅ Bf :=
-    Functor.fiberIsoOfCartesian (d.π.app m ≫ 𝟙 (E.obj m))
+  let eB : CategoryTheory.Functor.pullbackFiber p b (d.π.app m ≫ 𝟙 (E.obj m)) ≅ Bf :=
+    CategoryTheory.Functor.fiberIsoOfCartesian (d.π.app m ≫ 𝟙 (E.obj m))
       (Functor.IsPreFibered.pullbackMap b.property (d.π.app m ≫ 𝟙 (E.obj m))) β
       inferInstance inferInstance
   have hAinv : Functor.Fiber.fiberInclusion.map eA.inv ≫
       Functor.IsPreFibered.pullbackMap a.property (d.π.app m ≫ 𝟙 (E.obj m)) = α :=
-    Functor.fiberIsoOfCartesian_inv_fac (p := p) (d.π.app m ≫ 𝟙 (E.obj m))
-      (z := Functor.pullbackFiber p a (d.π.app m ≫ 𝟙 (E.obj m))) (z' := Af)
+    CategoryTheory.Functor.fiberIsoOfCartesian_inv_fac (p := p) (d.π.app m ≫ 𝟙 (E.obj m))
+      (z := CategoryTheory.Functor.pullbackFiber p a (d.π.app m ≫ 𝟙 (E.obj m))) (z' := Af)
       (Functor.IsPreFibered.pullbackMap a.property (d.π.app m ≫ 𝟙 (E.obj m))) α
       inferInstance inferInstance
   have hBinv : Functor.Fiber.fiberInclusion.map eB.inv ≫
       Functor.IsPreFibered.pullbackMap b.property (d.π.app m ≫ 𝟙 (E.obj m)) = β :=
-    Functor.fiberIsoOfCartesian_inv_fac (p := p) (d.π.app m ≫ 𝟙 (E.obj m))
-      (z := Functor.pullbackFiber p b (d.π.app m ≫ 𝟙 (E.obj m))) (z' := Bf)
+    CategoryTheory.Functor.fiberIsoOfCartesian_inv_fac (p := p) (d.π.app m ≫ 𝟙 (E.obj m))
+      (z := CategoryTheory.Functor.pullbackFiber p b (d.π.app m ≫ 𝟙 (E.obj m))) (z' := Bf)
       (Functor.IsPreFibered.pullbackMap b.property (d.π.app m ≫ 𝟙 (E.obj m))) β
       inferInstance inferInstance
   let χf : Af ⟶ Bf := ⟨χ, hχ⟩
@@ -193,32 +195,32 @@ private theorem exists_stage_vertical_map_of_full (p : X ⥤ 𝒞) [p.IsFibered]
     exists_stage_map_of_colimit_of_eq.{max vX uC uX vC, v, w} FY (op m) aSmall bSmall Φ
   obtain ⟨n⟩ := kop
   -- the two objects of the split fibre at the later stage `n`, and the morphism between them
-  let α₀ : (⟨E.obj m, a, E.map rop.unop ≫ 𝟙 (E.obj m)⟩ : p.SplitFiber (E.obj n)) ⟶
-      (⟨E.obj m, b, E.map rop.unop ≫ 𝟙 (E.obj m)⟩ : p.SplitFiber (E.obj n)) :=
+  let α₀ : (⟨E.obj m, a, E.map rop.unop ≫ 𝟙 (E.obj m)⟩ : (CategoryTheory.Functor.SplitFiber p (E.obj n))) ⟶
+      (⟨E.obj m, b, E.map rop.unop ≫ 𝟙 (E.obj m)⟩ : (CategoryTheory.Functor.SplitFiber p (E.obj n))) :=
     AsSmall.down.{vX, max uC uX vC, max v w}.map g'
   have hbase : d.π.app m ≫ 𝟙 (E.obj m) =
       d.π.app n ≫ E.map rop.unop ≫ 𝟙 (E.obj m) := by
     rw [← Category.assoc, d.w rop.unop]
-  have ef : Functor.pullbackFiber p a (d.π.app n ≫ E.map rop.unop ≫ 𝟙 (E.obj m)) =
-      Functor.pullbackFiber p a (d.π.app m ≫ 𝟙 (E.obj m)) :=
-    congrArg (fun g => Functor.pullbackFiber p a g) hbase.symm
-  have efb : Functor.pullbackFiber p b (d.π.app n ≫ E.map rop.unop ≫ 𝟙 (E.obj m)) =
-      Functor.pullbackFiber p b (d.π.app m ≫ 𝟙 (E.obj m)) :=
-    congrArg (fun g => Functor.pullbackFiber p b g) hbase.symm
-  have e1 : (Functor.pullbackFiber p a (d.π.app m ≫ 𝟙 (E.obj m))).val =
-      (Functor.pullbackFiber p a (d.π.app n ≫ E.map rop.unop ≫ 𝟙 (E.obj m))).val :=
+  have ef : CategoryTheory.Functor.pullbackFiber p a (d.π.app n ≫ E.map rop.unop ≫ 𝟙 (E.obj m)) =
+      CategoryTheory.Functor.pullbackFiber p a (d.π.app m ≫ 𝟙 (E.obj m)) :=
+    congrArg (fun g => CategoryTheory.Functor.pullbackFiber p a g) hbase.symm
+  have efb : CategoryTheory.Functor.pullbackFiber p b (d.π.app n ≫ E.map rop.unop ≫ 𝟙 (E.obj m)) =
+      CategoryTheory.Functor.pullbackFiber p b (d.π.app m ≫ 𝟙 (E.obj m)) :=
+    congrArg (fun g => CategoryTheory.Functor.pullbackFiber p b g) hbase.symm
+  have e1 : (CategoryTheory.Functor.pullbackFiber p a (d.π.app m ≫ 𝟙 (E.obj m))).val =
+      (CategoryTheory.Functor.pullbackFiber p a (d.π.app n ≫ E.map rop.unop ≫ 𝟙 (E.obj m))).val :=
     congrArg (fun z : p.Fiber d.pt => z.val) ef.symm
-  have e1b : (Functor.pullbackFiber p b (d.π.app m ≫ 𝟙 (E.obj m))).val =
-      (Functor.pullbackFiber p b (d.π.app n ≫ E.map rop.unop ≫ 𝟙 (E.obj m))).val :=
+  have e1b : (CategoryTheory.Functor.pullbackFiber p b (d.π.app m ≫ 𝟙 (E.obj m))).val =
+      (CategoryTheory.Functor.pullbackFiber p b (d.π.app n ≫ E.map rop.unop ≫ 𝟙 (E.obj m))).val :=
     congrArg (fun z : p.Fiber d.pt => z.val) efb.symm
   -- the comparison morphisms asked for
-  let A' : A ⟶ (Functor.pullbackFiber p a (E.map rop.unop ≫ 𝟙 (E.obj m))).val :=
+  let A' : A ⟶ (CategoryTheory.Functor.pullbackFiber p a (E.map rop.unop ≫ 𝟙 (E.obj m))).val :=
     Functor.Fiber.fiberInclusion.map eA.inv ≫ eqToHom e1 ≫
-      Functor.pullbackFiberProj a (E.map rop.unop ≫ 𝟙 (E.obj m)) (d.π.app n)
+      CategoryTheory.Functor.pullbackFiberProj a (E.map rop.unop ≫ 𝟙 (E.obj m)) (d.π.app n)
   have hβn : p.IsStronglyCartesian (E.map rop.unop ≫ 𝟙 (E.obj m))
       (Functor.IsPreFibered.pullbackMap b.property (E.map rop.unop ≫ 𝟙 (E.obj m))) := inferInstance
   have hβ₀ : p.IsHomLift (d.π.app m ≫ 𝟙 (E.obj m)) β := hβc.toIsHomLift
-  let B' : Bo ⟶ (Functor.pullbackFiber p b (E.map rop.unop ≫ 𝟙 (E.obj m))).val :=
+  let B' : Bo ⟶ (CategoryTheory.Functor.pullbackFiber p b (E.map rop.unop ≫ 𝟙 (E.obj m))).val :=
     Functor.IsStronglyCartesian.map p (E.map rop.unop ≫ 𝟙 (E.obj m))
       (Functor.IsPreFibered.pullbackMap b.property (E.map rop.unop ≫ 𝟙 (E.obj m))) hbase β
   have hB'fac : B' ≫ Functor.IsPreFibered.pullbackMap b.property
@@ -229,19 +231,19 @@ private theorem exists_stage_vertical_map_of_full (p : X ⥤ 𝒞) [p.IsFibered]
     Functor.IsStronglyCartesian.map_isHomLift p (E.map rop.unop ≫ 𝟙 (E.obj m))
       (Functor.IsPreFibered.pullbackMap b.property (E.map rop.unop ≫ 𝟙 (E.obj m))) hbase β
   have hφlift : p.IsHomLift (𝟙 (E.obj n))
-      (Functor.Fiber.fiberInclusion.map (Functor.SplitFiber.toFiberHom α₀)) :=
-    (Functor.SplitFiber.toFiberHom α₀).property
+      (Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.SplitFiber.toFiberHom α₀)) :=
+    (CategoryTheory.Functor.SplitFiber.toFiberHom α₀).property
   have heqlift : p.IsHomLift (𝟙 d.pt) (eqToHom e1) :=
     IsHomLift.eqToHom_domain_lift_id e1
-      (Functor.pullbackFiber p a (d.π.app m ≫ 𝟙 (E.obj m))).property
+      (CategoryTheory.Functor.pullbackFiber p a (d.π.app m ≫ 𝟙 (E.obj m))).property
   have hA'lift : p.IsHomLift (d.π.app n) A' := by
     have h₁ : p.IsHomLift (𝟙 d.pt) (Functor.Fiber.fiberInclusion.map eA.inv) := eA.inv.property
     have h₃ : p.IsHomLift (d.π.app n)
-        (Functor.pullbackFiberProj a (E.map rop.unop ≫ 𝟙 (E.obj m)) (d.π.app n)) :=
+        (CategoryTheory.Functor.pullbackFiberProj a (E.map rop.unop ≫ 𝟙 (E.obj m)) (d.π.app n)) :=
       inferInstance
     have h : p.IsHomLift (𝟙 d.pt ≫ 𝟙 d.pt ≫ d.π.app n)
         (Functor.Fiber.fiberInclusion.map eA.inv ≫ eqToHom e1 ≫
-          Functor.pullbackFiberProj a (E.map rop.unop ≫ 𝟙 (E.obj m)) (d.π.app n)) :=
+          CategoryTheory.Functor.pullbackFiberProj a (E.map rop.unop ≫ 𝟙 (E.obj m)) (d.π.app n)) :=
       inferInstance
     simpa using h
   -- `α₀` restricts to `χ`: the fullness datum, transported into the fibre over the cone point
@@ -252,45 +254,45 @@ private theorem exists_stage_vertical_map_of_full (p : X ⥤ 𝒞) [p.IsFibered]
       (colimit.ι FY (op m)).toFunctor.obj bSmall :=
     Functor.congr_obj (congrArg Cat.Hom.toFunctor (colimit.w FY rop)) bSmall
   have h2 : HEq (K.map ((colimit.ι FY (op n)).toFunctor.map g')) (K.map Φ) :=
-    Cat.map_heq_of_eq K hwa hwb hg'
+    CategoryTheory.Cat.map_heq_of_eq K hwa hwb hg'
   have h3 : HEq (K.map ((colimit.ι FY (op n)).toFunctor.map g'))
-      (Functor.SplitFiber.restrictHom (d.π.app n) (Functor.SplitFiber.toFiberHom α₀)) :=
+      (CategoryTheory.Functor.SplitFiber.restrictHom (d.π.app n) (CategoryTheory.Functor.SplitFiber.toFiberHom α₀)) :=
     Functor.hcongr_hom (Deformation.Artin.colimitComparison_ι p E d n) g'
-  have hheq : HEq (Functor.SplitFiber.restrictHom (d.π.app n)
-      (Functor.SplitFiber.toFiberHom α₀)) ψ :=
+  have hheq : HEq (CategoryTheory.Functor.SplitFiber.restrictHom (d.π.app n)
+      (CategoryTheory.Functor.SplitFiber.toFiberHom α₀)) ψ :=
     h3.symm.trans (h2.trans (heq_of_eq hΦ))
-  have hE1 := Cat.transport_hom_of_heq (ef.trans eqa.symm) (efb.trans eqb.symm) hheq
-  have hE1' : Functor.SplitFiber.restrictHom (d.π.app n) (Functor.SplitFiber.toFiberHom α₀) =
+  have hE1 := CategoryTheory.Cat.transport_hom_of_heq (ef.trans eqa.symm) (efb.trans eqb.symm) hheq
+  have hE1' : CategoryTheory.Functor.SplitFiber.restrictHom (d.π.app n) (CategoryTheory.Functor.SplitFiber.toFiberHom α₀) =
       eqToHom ef ≫ eA.hom ≫ χf ≫ eB.inv ≫ eqToHom efb.symm := by
     rw [(comp_eqToHom_iff _ _ _).mp hE1]
     dsimp only [ψ]
     simp only [Category.assoc, eqToHom_trans, eqToHom_trans_assoc]
   have hfac : Functor.Fiber.fiberInclusion.map
-        (Functor.SplitFiber.restrictHom (d.π.app n) (Functor.SplitFiber.toFiberHom α₀)) ≫
+        (CategoryTheory.Functor.SplitFiber.restrictHom (d.π.app n) (CategoryTheory.Functor.SplitFiber.toFiberHom α₀)) ≫
       Functor.IsPreFibered.pullbackMap b.property (d.π.app n ≫ E.map rop.unop ≫ 𝟙 (E.obj m)) =
-      Functor.pullbackFiberProj a (E.map rop.unop ≫ 𝟙 (E.obj m)) (d.π.app n) ≫
-        Functor.Fiber.fiberInclusion.map (Functor.SplitFiber.toFiberHom α₀) ≫
+      CategoryTheory.Functor.pullbackFiberProj a (E.map rop.unop ≫ 𝟙 (E.obj m)) (d.π.app n) ≫
+        Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.SplitFiber.toFiberHom α₀) ≫
         Functor.IsPreFibered.pullbackMap b.property (E.map rop.unop ≫ 𝟙 (E.obj m)) :=
-    Functor.SplitFiber.restrictHom_fac (d.π.app n) (Functor.SplitFiber.toFiberHom α₀)
-  have hmain : Functor.pullbackFiberProj a (E.map rop.unop ≫ 𝟙 (E.obj m)) (d.π.app n) ≫
-      Functor.Fiber.fiberInclusion.map (Functor.SplitFiber.toFiberHom α₀) ≫
+    CategoryTheory.Functor.SplitFiber.restrictHom_fac (d.π.app n) (CategoryTheory.Functor.SplitFiber.toFiberHom α₀)
+  have hmain : CategoryTheory.Functor.pullbackFiberProj a (E.map rop.unop ≫ 𝟙 (E.obj m)) (d.π.app n) ≫
+      Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.SplitFiber.toFiberHom α₀) ≫
       Functor.IsPreFibered.pullbackMap b.property (E.map rop.unop ≫ 𝟙 (E.obj m)) =
       eqToHom e1.symm ≫ Functor.Fiber.fiberInclusion.map eA.hom ≫ χ ≫ β := by
     rw [← hfac, hE1']
     simp only [Functor.map_comp, eqToHom_map, Category.assoc]
-    rw [Functor.eqToHom_comp_pullbackMap b hbase e1b, hBinv]
+    rw [CategoryTheory.Functor.eqToHom_comp_pullbackMap b hbase e1b, hBinv]
     rfl
   have hA'fac : A' ≫ Functor.IsPreFibered.pullbackMap a.property
       (E.map rop.unop ≫ 𝟙 (E.obj m)) = α := by
     dsimp only [A']
     simp only [Category.assoc]
-    rw [Functor.pullbackFiberProj_fac, Functor.eqToHom_comp_pullbackMap a hbase e1, hAinv]
+    rw [CategoryTheory.Functor.pullbackFiberProj_fac, CategoryTheory.Functor.eqToHom_comp_pullbackMap a hbase e1, hAinv]
   have hsquare : A' ≫ Functor.Fiber.fiberInclusion.map
-      (Functor.SplitFiber.toFiberHom α₀) = χ ≫ B' := by
+      (CategoryTheory.Functor.SplitFiber.toFiberHom α₀) = χ ≫ B' := by
     have h₁ : p.IsHomLift (d.π.app n) (A' ≫ Functor.Fiber.fiberInclusion.map
-        (Functor.SplitFiber.toFiberHom α₀)) := by
+        (CategoryTheory.Functor.SplitFiber.toFiberHom α₀)) := by
       simpa using (inferInstance : p.IsHomLift (d.π.app n ≫ 𝟙 (E.obj n))
-        (A' ≫ Functor.Fiber.fiberInclusion.map (Functor.SplitFiber.toFiberHom α₀)))
+        (A' ≫ Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.SplitFiber.toFiberHom α₀)))
     have h₂ : p.IsHomLift (d.π.app n) (χ ≫ B') := by
       simpa using (inferInstance : p.IsHomLift (𝟙 d.pt ≫ d.π.app n) (χ ≫ B'))
     refine Functor.IsStronglyCartesian.ext p (E.map rop.unop ≫ 𝟙 (E.obj m))
@@ -311,11 +313,11 @@ private theorem exists_stage_vertical_map_of_full (p : X ⥤ 𝒞) [p.IsFibered]
   have hβnc : p.IsStronglyCartesian (E.map rop.unop)
       (Functor.IsPreFibered.pullbackMap b.property (E.map rop.unop ≫ 𝟙 (E.obj m))) := by
     simpa using hβn
-  exact ⟨n, rop.unop, Functor.pullbackFiber p a (E.map rop.unop ≫ 𝟙 (E.obj m)),
-    Functor.pullbackFiber p b (E.map rop.unop ≫ 𝟙 (E.obj m)),
+  exact ⟨n, rop.unop, CategoryTheory.Functor.pullbackFiber p a (E.map rop.unop ≫ 𝟙 (E.obj m)),
+    CategoryTheory.Functor.pullbackFiber p b (E.map rop.unop ≫ 𝟙 (E.obj m)),
     Functor.IsPreFibered.pullbackMap a.property (E.map rop.unop ≫ 𝟙 (E.obj m)),
     Functor.IsPreFibered.pullbackMap b.property (E.map rop.unop ≫ 𝟙 (E.obj m)),
-    Functor.Fiber.fiberInclusion.map (Functor.SplitFiber.toFiberHom α₀), A', B',
+    Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.SplitFiber.toFiberHom α₀), A', B',
     hαnc, hβnc, hφlift, hA'lift, hB'lift, hA'fac, hB'fac, hsquare⟩
 
 end Bridge
@@ -345,7 +347,7 @@ private theorem exists_descent_datum_of_descent (p : X ⥤ 𝒞) [p.IsFibered]
     IsHomLift.of_fac' (𝟭 𝒞) (E.map j) _ x'.property y.property rfl
   refine ⟨i', j, x', xU, δ, β, eqToHom x'.property ≫ E.map j ≫ eqToHom y.property.symm,
     hδ, hβ, hβi, ?_, ?_⟩
-  · exact Functor.isFiberedInGroupoids_id.isStronglyCartesian_homLift _ _
+  · exact CategoryTheory.Functor.isFiberedInGroupoids_id.isStronglyCartesian_homLift _ _
   · refine eq_of_isHomLift_id (d.π.app i) _ _ ?_ ?_
     · have h₁ : (𝟭 𝒞).IsHomLift (d.π.app i') (p.map δ) :=
         have := hδ.toIsHomLift
@@ -380,7 +382,7 @@ private theorem exists_descent_of_descent_datum (p : X ⥤ 𝒞) [p.IsFibered]
     IsHomLift.of_fac' (𝟭 𝒞) (d.π.app i) (eqToHom x.property ≫ d.π.app i) x.property rfl (by simp)
   have := hlift
   have hSC : (𝟭 𝒞).IsStronglyCartesian (d.π.app i) (eqToHom x.property ≫ d.π.app i) :=
-    Functor.isFiberedInGroupoids_id.isStronglyCartesian_homLift _ _
+    CategoryTheory.Functor.isFiberedInGroupoids_id.isStronglyCartesian_homLift _ _
   obtain ⟨i', j, x', xU, δ, β, _, hδ, hβ, hβi, _, _⟩ :=
     h i ⟨E.obj i, rfl⟩ x (eqToHom x.property ≫ d.π.app i) hSC
   exact ⟨i', j, x', xU, δ, β, hδ, hβ, hβi⟩
@@ -390,7 +392,7 @@ by a strongly cartesian morphism over `π`. -/
 private theorem exists_stronglyCartesian_factor_pullback (p : X ⥤ 𝒞) [p.IsFibered]
     {a b c : 𝒞} (g : b ⟶ c) (π : a ⟶ b) (π' : a ⟶ c) (hfac : π' = π ≫ g)
     (x : p.Fiber c) {U : X} (δ : U ⟶ x.val) (hδ : p.IsStronglyCartesian π' δ) :
-    ∃ δ' : U ⟶ (Functor.pullbackFiber p x g).val,
+    ∃ δ' : U ⟶ (CategoryTheory.Functor.pullbackFiber p x g).val,
       δ' ≫ Functor.IsPreFibered.pullbackMap x.property g = δ ∧ p.IsHomLift π δ' ∧
         p.IsStronglyCartesian π δ' := by
   have := hδ.toIsHomLift
@@ -424,8 +426,8 @@ section Main
 attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
   Bicategory.InducedBicategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
   (pf : 𝒳 ⟶ 𝒴) (qf : 𝒵 ⟶ 𝒴)
 
 /-- **Stacks 07XM, part (1).** If the structure morphisms of `𝒳` and of `𝒵` to `(Sch/S)_{fppf}`
@@ -452,11 +454,11 @@ theorem isLimitPreservingOnObjects_toTerminalCFG_twoFibreProduct
   let inc := BigAffineFppf.inclusion B S hS
   let E := D ⋙ inc
   let d := inc.mapCone c
-  let Fp := CatFiberedInGroupoids.homFunctor pf
-  let Gq := CatFiberedInGroupoids.homFunctor qf
+  let Fp := CategoryTheory.CatFiberedInGroupoids.homFunctor pf
+  let Gq := CategoryTheory.CatFiberedInGroupoids.homFunctor qf
   let T := (BigFppfOver.twoFibreProduct.{u, u, u + 1} B S hS 𝒳 𝒴 𝒵 pf qf).val.p
-  have hFcomp : Fp ⋙ 𝒴.val.p = 𝒳.val.p := CatFiberedInGroupoids.homFunctor_comp_p pf
-  have hGcomp : Gq ⋙ 𝒴.val.p = 𝒵.val.p := CatFiberedInGroupoids.homFunctor_comp_p qf
+  have hFcomp : Fp ⋙ 𝒴.val.p = 𝒳.val.p := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p pf
+  have hGcomp : Gq ⋙ 𝒴.val.p = 𝒵.val.p := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p qf
   have hfibT : T.IsFibered :=
     (BigFppfOver.twoFibreProduct.{u, u, u + 1} B S hS 𝒳 𝒴 𝒵 pf qf).isFiberedInGroupoids.isFibered
   -- the two hypotheses, in the shape of a descent of objects
@@ -481,7 +483,7 @@ theorem isLimitPreservingOnObjects_toTerminalCFG_twoFibreProduct
   obtain ⟨i₂, j₂, z₂, zU, δz, βz, hδz, hβz, hβzi⟩ := hdZ i₁ z0
   -- bring the first component to the same stage as the second
   have hfac1 : d.π.app i₁ = d.π.app i₂ ≫ E.map j₂ := (d.w j₂).symm
-  let x₂ : 𝒳.val.p.Fiber (E.obj i₂) := Functor.pullbackFiber 𝒳.val.p x₁ (E.map j₂)
+  let x₂ : 𝒳.val.p.Fiber (E.obj i₂) := CategoryTheory.Functor.pullbackFiber 𝒳.val.p x₁ (E.map j₂)
   obtain ⟨δx₂, -, -, hδx₂⟩ := exists_stronglyCartesian_factor_pullback 𝒳.val.p (E.map j₂)
     (d.π.app i₂) _ hfac1 x₁ δx hδx
   -- the two objects of `𝒴` at that stage, and the vertical comparison over the limit
@@ -492,10 +494,10 @@ theorem isLimitPreservingOnObjects_toTerminalCFG_twoFibreProduct
   let χIso : Fp.obj xU.val ≅ Gq.obj zU.val :=
     Fp.mapIso (asIso βx) ≪≫ W.val.iso ≪≫ (Gq.mapIso (asIso βz)).symm
   have hFβx : 𝒴.val.p.IsStronglyCartesian (𝟙 d.pt) (Fp.map βx) :=
-    CatFiberedInGroupoids.isStronglyCartesian_map pf (𝟙 d.pt) βx
+    CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map pf (𝟙 d.pt) βx
   have hGβz : 𝒴.val.p.IsStronglyCartesian (𝟙 d.pt) (Gq.map (inv βz)) := by
     have : 𝒵.val.p.IsHomLift (𝟙 d.pt) (inv βz) := IsHomLift.lift_id_inv_isIso 𝒵.val.p d.pt βz
-    exact CatFiberedInGroupoids.isStronglyCartesian_map qf (𝟙 d.pt) (inv βz)
+    exact CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map qf (𝟙 d.pt) (inv βz)
   have hχ : 𝒴.val.p.IsHomLift (𝟙 d.pt) χIso.hom := by
     have h1 : 𝒴.val.p.IsHomLift (𝟙 d.pt) (Fp.map βx) := hFβx.toIsHomLift
     have h3 : 𝒴.val.p.IsHomLift (𝟙 d.pt) (Gq.map (inv βz)) := hGβz.toIsHomLift
@@ -504,19 +506,19 @@ theorem isLimitPreservingOnObjects_toTerminalCFG_twoFibreProduct
     rwa [Category.id_comp, Category.id_comp] at h
   have hα : 𝒴.val.p.IsStronglyCartesian (d.π.app i₂) (Fp.map δx₂) := by
     have := hδx₂.toIsHomLift
-    exact CatFiberedInGroupoids.isStronglyCartesian_map pf (d.π.app i₂) δx₂
+    exact CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map pf (d.π.app i₂) δx₂
   have hβ : 𝒴.val.p.IsStronglyCartesian (d.π.app i₂) (Gq.map δz) := by
     have := hδz.toIsHomLift
-    exact CatFiberedInGroupoids.isStronglyCartesian_map qf (d.π.app i₂) δz
+    exact CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map qf (d.π.app i₂) δz
   -- fullness of the comparison for `𝒴` descends the vertical comparison to a stage
   obtain ⟨n, rr, an, bn, αn, βn, φ, A', B', hαn, hβn, hφ, hA'lift, hB'lift, hA'fac, hB'fac,
       hsq⟩ := exists_stage_vertical_map_of_full 𝒴.val.p E d hfull i₂ aF bG
     (Fp.map δx₂) (Gq.map δz) hα hβ χIso.hom hχ
   -- the two components at the final stage
   have hfac2 : d.π.app i₂ = d.π.app n ≫ E.map rr := (d.w rr).symm
-  let xn : 𝒳.val.p.Fiber (E.obj n) := Functor.pullbackFiber 𝒳.val.p x₂ (E.map rr)
+  let xn : 𝒳.val.p.Fiber (E.obj n) := CategoryTheory.Functor.pullbackFiber 𝒳.val.p x₂ (E.map rr)
   let ζx' : xn.val ⟶ x₂.val := Functor.IsPreFibered.pullbackMap x₂.property (E.map rr)
-  let zn : 𝒵.val.p.Fiber (E.obj n) := Functor.pullbackFiber 𝒵.val.p z₂ (E.map rr)
+  let zn : 𝒵.val.p.Fiber (E.obj n) := CategoryTheory.Functor.pullbackFiber 𝒵.val.p z₂ (E.map rr)
   let ζz' : zn.val ⟶ z₂.val := Functor.IsPreFibered.pullbackMap z₂.property (E.map rr)
   obtain ⟨δxn, hδxnfac, hδxnlift, hδxnSC⟩ := exists_stronglyCartesian_factor_pullback
     𝒳.val.p (E.map rr) (d.π.app n) _ hfac2 x₂ δx₂ hδx₂
@@ -528,22 +530,22 @@ theorem isLimitPreservingOnObjects_toTerminalCFG_twoFibreProduct
   have hFζx : 𝒴.val.p.IsStronglyCartesian (E.map rr) (Fp.map ζx') := by
     have : 𝒳.val.p.IsHomLift (E.map rr) ζx' :=
       (inferInstance : 𝒳.val.p.IsStronglyCartesian (E.map rr) ζx').toIsHomLift
-    exact CatFiberedInGroupoids.isStronglyCartesian_map pf (E.map rr) ζx'
+    exact CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map pf (E.map rr) ζx'
   have hGζz : 𝒴.val.p.IsStronglyCartesian (E.map rr) (Gq.map ζz') := by
     have : 𝒵.val.p.IsHomLift (E.map rr) ζz' :=
       (inferInstance : 𝒵.val.p.IsStronglyCartesian (E.map rr) ζz').toIsHomLift
-    exact CatFiberedInGroupoids.isStronglyCartesian_map qf (E.map rr) ζz'
+    exact CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map qf (E.map rr) ζz'
   let u : xnF ≅ an :=
-    Functor.fiberIsoOfCartesian (p := 𝒴.val.p) (E.map rr) (z := xnF) (z' := an)
+    CategoryTheory.Functor.fiberIsoOfCartesian (p := 𝒴.val.p) (E.map rr) (z := xnF) (z' := an)
       (Fp.map ζx') αn inferInstance inferInstance
   let v : znG ≅ bn :=
-    Functor.fiberIsoOfCartesian (p := 𝒴.val.p) (E.map rr) (z := znG) (z' := bn)
+    CategoryTheory.Functor.fiberIsoOfCartesian (p := 𝒴.val.p) (E.map rr) (z := znG) (z' := bn)
       (Gq.map ζz') βn inferInstance inferInstance
   have hufac : Functor.Fiber.fiberInclusion.map u.hom ≫ αn = Fp.map ζx' :=
-    Functor.fiberIsoOfCartesian_hom_fac (p := 𝒴.val.p) (E.map rr) (z := xnF) (z' := an)
+    CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac (p := 𝒴.val.p) (E.map rr) (z := xnF) (z' := an)
       (Fp.map ζx') αn inferInstance inferInstance
   have hvinv : Functor.Fiber.fiberInclusion.map v.inv ≫ Gq.map ζz' = βn :=
-    Functor.fiberIsoOfCartesian_inv_fac (p := 𝒴.val.p) (E.map rr) (z := znG) (z' := bn)
+    CategoryTheory.Functor.fiberIsoOfCartesian_inv_fac (p := 𝒴.val.p) (E.map rr) (z := znG) (z' := bn)
       (Gq.map ζz') βn inferInstance inferInstance
   have hφiso : IsIso (⟨φ, hφ⟩ : an ⟶ bn) :=
     (𝒴.isFiberedInGroupoids.fiber_isGroupoid (E.obj n)).all_isIso _
@@ -556,7 +558,7 @@ theorem isLimitPreservingOnObjects_toTerminalCFG_twoFibreProduct
         (Fp.map δxn ≫ Functor.Fiber.fiberInclusion.map u.hom) := by
       have hl : 𝒴.val.p.IsHomLift (d.π.app n) (Fp.map δxn) := by
         have := hδxnlift
-        exact Functor.isHomLift_map_of_comp_eq hFcomp (d.π.app n) δxn
+        exact CategoryTheory.Functor.isHomLift_map_of_comp_eq hFcomp (d.π.app n) δxn
       have hr : 𝒴.val.p.IsHomLift (𝟙 (E.obj n))
           (Functor.Fiber.fiberInclusion.map u.hom) := u.hom.property
       have := hl
@@ -568,8 +570,8 @@ theorem isLimitPreservingOnObjects_toTerminalCFG_twoFibreProduct
     refine Functor.IsStronglyCartesian.ext 𝒴.val.p (E.map rr) αn (d.π.app n) ?_
     rw [Category.assoc, hufac, ← Functor.map_comp, hδxnfac, hA'fac]
   have hsquareW : Fp.map δxn ≫ Wiso.hom = χIso.hom ≫ Gq.map δzn := by
-    have := Functor.isHomLift_map_of_comp_eq hFcomp (d.π.app n) δxn
-    have := Functor.isHomLift_map_of_comp_eq hGcomp (d.π.app n) δzn
+    have := CategoryTheory.Functor.isHomLift_map_of_comp_eq hFcomp (d.π.app n) δxn
+    have := CategoryTheory.Functor.isHomLift_map_of_comp_eq hGcomp (d.π.app n) δzn
     have : 𝒴.val.p.IsHomLift (𝟙 (E.obj n)) Wiso.hom :=
       (u ≪≫ asIso (⟨φ, hφ⟩ : an ⟶ bn) ≪≫ v.symm).hom.property
     have : 𝒴.val.p.IsHomLift (d.π.app n) (χIso.hom ≫ Gq.map δzn) := by
@@ -589,7 +591,7 @@ theorem isLimitPreservingOnObjects_toTerminalCFG_twoFibreProduct
     rw [hvinv, ← Category.assoc (Fp.map δxn), hu, ← Category.assoc A', hsq,
       Category.assoc, hB'fac]
   -- the two objects of the 2-fibre product and the two morphisms between them
-  let WU : TwoFibreProductOver 𝒳.val.p 𝒵.val.p 𝒴.val.p Fp Gq :=
+  let WU : CategoryTheory.TwoFibreProductOver 𝒳.val.p 𝒵.val.p 𝒴.val.p Fp Gq :=
     { base := d.pt
       x := xU.val
       y := zU.val
@@ -597,7 +599,7 @@ theorem isLimitPreservingOnObjects_toTerminalCFG_twoFibreProduct
       hy := zU.property
       iso := χIso
       vertical := hχ }
-  let W' : TwoFibreProductOver 𝒳.val.p 𝒵.val.p 𝒴.val.p Fp Gq :=
+  let W' : CategoryTheory.TwoFibreProductOver 𝒳.val.p 𝒵.val.p 𝒴.val.p Fp Gq :=
     { base := E.obj n
       x := xn.val
       y := zn.val
@@ -629,7 +631,7 @@ theorem isLimitPreservingOnObjects_toTerminalCFG_twoFibreProduct
           CategoryTheory.Functor.map_id, Category.comp_id] }
   have hΔlift : T.IsHomLift (d.π.app n) Δ := IsHomLift.map T Δ
   have hΔSC : T.IsStronglyCartesian (d.π.app n) Δ :=
-    TwoFibreProductOver.isStronglyCartesian_of_components
+    CategoryTheory.TwoFibreProductOver.isStronglyCartesian_of_components
       (𝒴.isFiberedInGroupoids.isFibredOneMorphism hFcomp)
       (𝒴.isFiberedInGroupoids.isFibredOneMorphism hGcomp)
       (d.π.app n) Δ hΔlift hδxnSC hδznSC
@@ -637,7 +639,7 @@ theorem isLimitPreservingOnObjects_toTerminalCFG_twoFibreProduct
     apply IsHomLift.of_commsq T (𝟙 d.pt) Β rfl hW
     change eqToHom hW.symm ≫ eqToHom hW = eqToHom rfl ≫ 𝟙 d.pt
     simp
-  have hΒiso : IsIso Β := TwoFibreProductOver.isIso_of_components Β
+  have hΒiso : IsIso Β := CategoryTheory.TwoFibreProductOver.isIso_of_components Β
   exact exists_descent_datum_of_descent T E d i y W γ hγ n (rr ≫ j₂ ≫ j₁)
     ⟨W', rfl⟩ ⟨WU, rfl⟩ Δ Β hΔSC hΒlift hΒiso
 
@@ -648,8 +650,8 @@ section Cancellation
 attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
   Bicategory.InducedBicategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
   (f : 𝒳 ⟶ 𝒴)
 
 /-- **The cancellation for Stacks 06CU.** If the structure morphism `𝒳 ⟶ (Sch/S)_{fppf}` is
@@ -682,8 +684,8 @@ theorem isLimitPreservingOnObjects_of_toTerminalCFG
   let inc := BigAffineFppf.inclusion B S hS
   let E := D ⋙ inc
   let d := inc.mapCone c
-  let Fp := CatFiberedInGroupoids.homFunctor f
-  have hFcomp : Fp ⋙ 𝒴.val.p = 𝒳.val.p := CatFiberedInGroupoids.homFunctor_comp_p f
+  let Fp := CategoryTheory.CatFiberedInGroupoids.homFunctor f
+  have hFcomp : Fp ⋙ 𝒴.val.p = 𝒳.val.p := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f
   have hγ : 𝒴.val.p.IsStronglyCartesian (d.π.app i) γ := hγ₀
   have hfull : (Deformation.Artin.colimitComparison 𝒴.val.p E d).Full := (h𝒴 I D c hc).full
   -- condition (3): the object `x` of `𝒳` descends to a stage dominating `i`
@@ -691,7 +693,7 @@ theorem isLimitPreservingOnObjects_of_toTerminalCFG
     exists_descent_of_descent_datum 𝒳.val.p E d (h𝒳 I D c hc) i x
   -- pull the target object `y` back to that stage, and factor `γ` through the pullback
   have hfac1 : d.π.app i = d.π.app i₁ ≫ E.map j₁ := (d.w j₁).symm
-  let y₁ : 𝒴.val.p.Fiber (E.obj i₁) := Functor.pullbackFiber 𝒴.val.p y (E.map j₁)
+  let y₁ : 𝒴.val.p.Fiber (E.obj i₁) := CategoryTheory.Functor.pullbackFiber 𝒴.val.p y (E.map j₁)
   let ηy : y₁.val ⟶ y.val := Functor.IsPreFibered.pullbackMap y.property (E.map j₁)
   have hηy : 𝒴.val.p.IsStronglyCartesian (E.map j₁) ηy := inferInstance
   have := hγ.toIsHomLift
@@ -708,9 +710,9 @@ theorem isLimitPreservingOnObjects_of_toTerminalCFG
   let xF : 𝒴.val.p.Fiber d.pt := ⟨Fp.obj x.val, obj_eq_of_comp_eq hFcomp x.property⟩
   have hFδx : 𝒴.val.p.IsHomLift (d.π.app i₁) (Fp.map δx) := by
     have := hδx.toIsHomLift
-    exact Functor.isHomLift_map_of_comp_eq hFcomp (d.π.app i₁) δx
+    exact CategoryTheory.Functor.isHomLift_map_of_comp_eq hFcomp (d.π.app i₁) δx
   have hFβx : 𝒴.val.p.IsHomLift (𝟙 d.pt) (Fp.map βx) :=
-    Functor.isHomLift_map_of_comp_eq hFcomp (𝟙 d.pt) βx
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq hFcomp (𝟙 d.pt) βx
   -- condition (4), fullness only: the vertical comparison descends to a further stage
   obtain ⟨k, s, xk, yk, dx, dy, δk, ψ, hdx, hdy, hδk, hψ, hdxfac, hsq⟩ :=
     Deformation.Artin.descentHom_of_full 𝒴.val.p 𝒴.isFiberedInGroupoids E d
@@ -719,7 +721,7 @@ theorem isLimitPreservingOnObjects_of_toTerminalCFG
     𝒴.isFiberedInGroupoids.isStronglyCartesian_homLift (E.map s) dx
   -- the descended object of `𝒳` at that further stage
   have hfac2 : d.π.app i₁ = d.π.app k ≫ E.map s := (d.w s).symm
-  let xk' : 𝒳.val.p.Fiber (E.obj k) := Functor.pullbackFiber 𝒳.val.p x₁ (E.map s)
+  let xk' : 𝒳.val.p.Fiber (E.obj k) := CategoryTheory.Functor.pullbackFiber 𝒳.val.p x₁ (E.map s)
   let ζx : xk'.val ⟶ x₁.val := Functor.IsPreFibered.pullbackMap x₁.property (E.map s)
   have hζx : 𝒳.val.p.IsStronglyCartesian (E.map s) ζx := inferInstance
   have := hδx.toIsHomLift
@@ -730,13 +732,13 @@ theorem isLimitPreservingOnObjects_of_toTerminalCFG
   let xkF : 𝒴.val.p.Fiber (E.obj k) := ⟨Fp.obj xk'.val, obj_eq_of_comp_eq hFcomp xk'.property⟩
   have hFζx : 𝒴.val.p.IsStronglyCartesian (E.map s) (Fp.map ζx) := by
     have := hζx.toIsHomLift
-    exact CatFiberedInGroupoids.isStronglyCartesian_map f (E.map s) ζx
+    exact CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map f (E.map s) ζx
   let u : xkF ≅ xk :=
-    Functor.fiberIsoOfCartesian (p := 𝒴.val.p) (E.map s) (z := xkF) (z' := xk)
+    CategoryTheory.Functor.fiberIsoOfCartesian (p := 𝒴.val.p) (E.map s) (z := xkF) (z' := xk)
       (Fp.map ζx) dx inferInstance inferInstance
   let uh : Fp.obj xk'.val ⟶ xk.val := Functor.Fiber.fiberInclusion.map u.hom
   have huhfac : uh ≫ dx = Fp.map ζx :=
-    Functor.fiberIsoOfCartesian_hom_fac (p := 𝒴.val.p) (E.map s) (z := xkF) (z' := xk)
+    CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac (p := 𝒴.val.p) (E.map s) (z := xkF) (z' := xk)
       (Fp.map ζx) dx inferInstance inferInstance
   have huhlift : 𝒴.val.p.IsHomLift (𝟙 (E.obj k)) uh := u.hom.property
   -- through that identification the two comparisons over the limit agree
@@ -744,7 +746,7 @@ theorem isLimitPreservingOnObjects_of_toTerminalCFG
     have h₁ : 𝒴.val.p.IsHomLift (d.π.app k) (Fp.map δxk ≫ uh) := by
       have hl : 𝒴.val.p.IsHomLift (d.π.app k) (Fp.map δxk) := by
         have := hδxklift
-        exact Functor.isHomLift_map_of_comp_eq hFcomp (d.π.app k) δxk
+        exact CategoryTheory.Functor.isHomLift_map_of_comp_eq hFcomp (d.π.app k) δxk
       have := hl
       have := huhlift
       have h : 𝒴.val.p.IsHomLift (d.π.app k ≫ 𝟙 (E.obj k)) (Fp.map δxk ≫ uh) :=
@@ -770,3 +772,4 @@ end Cancellation
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -64,17 +64,19 @@ on the base.
 * [Stacks Project, Tag 03H4](https://stacks.math.columbia.edu/tag/03H4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace CoherentSituation
 
@@ -131,11 +133,11 @@ variable (hπ : π ≫ D.f = bX) (hopen : IsOpenImmersion B S hS π.hom) (T : Sc
 include hopen in
 /-- **The restriction of a module flat over `T` is flat over `T`**, the open immersion `π_T`
 being flat. -/
-theorem isFlatOver_modulePullback_baseChangeOfMap [G.IsQuasicoherentOnSite]
+theorem isFlatOver_modulePullback_baseChangeOfMap [(SheafOfModules.IsQuasicoherentOnSite G)]
     (hflat : IsFlatOver B S hS (D.space T).property (D.projection T).hom G) :
     IsFlatOver B S hS (baseChangeSpace bX T).property (baseChangeInclusion bX T).hom
       ((modulePullback B S hS (baseChangeOfMap D hπ T)).obj G) := by
-  have : ((modulePullback B S hS (baseChangeOfMap D hπ T)).obj G).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (baseChangeOfMap D hπ T)).obj G)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ G inferInstance
   rw [isFlatOver_iff_forall_isFlatOverAtGeometricPoint B S hS (D.projection T) G] at hflat
   rw [← baseChangeOfMap_comp_inclusion D hπ T, isFlatOver_iff_forall_isFlatOverAtGeometricPoint
@@ -147,7 +149,7 @@ theorem isFlatOver_modulePullback_baseChangeOfMap [G.IsQuasicoherentOnSite]
 
 /-- **The support of the restriction is the inverse image of the support** (Stacks 07TZ), for a
 quasi-coherent module of finite type. -/
-theorem supportOfSheaf_modulePullback_baseChangeOfMap [G.IsQuasicoherentOnSite]
+theorem supportOfSheaf_modulePullback_baseChangeOfMap [(SheafOfModules.IsQuasicoherentOnSite G)]
     [SheafOfModules.IsFiniteTypeOnSite G] :
     supportOfSheaf B S hS (baseChangeSpace bX T).obj ((SheafOfModules.toSheaf _).obj
         ((modulePullback B S hS (baseChangeOfMap D hπ T)).obj G)) =
@@ -159,7 +161,7 @@ include hopen in
 /-- **The support of the restriction of a module supported in `X_T` is proper over `T`.**  If the
 support of `G` is closed, proper over `T` and contained in `|X_T|`, then the support of `π_T^*G`
 — its inverse image in `|X_T|` — is proper over `T`. -/
-theorem isProperOver_supportOfSheaf_modulePullback_baseChangeOfMap [G.IsQuasicoherentOnSite]
+theorem isProperOver_supportOfSheaf_modulePullback_baseChangeOfMap [(SheafOfModules.IsQuasicoherentOnSite G)]
     [SheafOfModules.IsFiniteTypeOnSite G]
     (hpY : IsLocallyOfFiniteType B S hS (D.projection T).hom)
     (hpX : IsLocallyOfFiniteType B S hS (baseChangeInclusion bX T).hom)
@@ -335,3 +337,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

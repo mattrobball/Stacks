@@ -18,15 +18,17 @@ of all but one member of a finite affine open cover.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open CategoryTheory TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme covered by two opens, each quasi-separated, whose intersection is quasi-compact,
 is quasi-separated. -/
-public lemma quasiSeparatedSpace_of_sup {Y : Scheme.{u}} {A B : Y.Opens} (hAB : A ⊔ B = ⊤)
+public lemma quasiSeparatedSpace_of_sup {Y : AlgebraicGeometry.Scheme.{u}} {A B : Y.Opens} (hAB : A ⊔ B = ⊤)
     (hA : IsQuasiSeparated (A : Set Y)) (hB : IsQuasiSeparated (B : Set Y))
     (hAB' : IsCompact ((A ⊓ B : Y.Opens) : Set Y)) :
     QuasiSeparatedSpace Y := by
@@ -49,13 +51,13 @@ public lemma quasiSeparatedSpace_of_sup {Y : Scheme.{u}} {A B : Y.Opens} (hAB : 
     rw [he]
     exact h2
   refine QuasiSeparatedSpace.of_isTopologicalBasis
-    (b := fun U : {U : Y.Opens // IsAffineOpen U ∧ (U ≤ A ∨ U ≤ B)} => (U.val : Set Y)) ?_ ?_
+    (b := fun U : {U : Y.Opens // AlgebraicGeometry.IsAffineOpen U ∧ (U ≤ A ∨ U ≤ B)} => (U.val : Set Y)) ?_ ?_
   · refine isTopologicalBasis_of_isOpen_of_nhds ?_ ?_
     · rintro u ⟨U, rfl⟩
       exact U.val.isOpen
     · intro x u hxu hu
       have aux : ∀ C : Y.Opens, (C ≤ A ∨ C ≤ B) → x ∈ C → 
-          ∃ V : {U : Y.Opens // IsAffineOpen U ∧ (U ≤ A ∨ U ≤ B)},
+          ∃ V : {U : Y.Opens // AlgebraicGeometry.IsAffineOpen U ∧ (U ≤ A ∨ U ≤ B)},
             x ∈ (V.val : Set Y) ∧ (V.val : Set Y) ⊆ u := by
         intro C hC hx
         obtain ⟨V, hV, hxV, hVle⟩ := Opens.isBasis_iff_nbhd.mp Y.isBasis_affineOpens
@@ -82,3 +84,4 @@ public lemma quasiSeparatedSpace_of_sup {Y : Scheme.{u}} {A B : Y.Opens} (hAB : 
     · exact hB _ _ hU hUo hUc hV hVo hVc
 
 end AlgebraicGeometry
+end Stacks

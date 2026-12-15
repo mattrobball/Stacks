@@ -52,16 +52,18 @@ topology is chosen, and in particular for all five of the topologies the source 
 * [Stacks Project, Tag 06W0](https://stacks.math.columbia.edu/tag/06W0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe t u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (x : 𝒳) (P : 𝒳ᵒᵖ ⥤ Type t)
   (Q : (Over ((p ⋙ Over.forget (B.obj hS)).obj x))ᵒᵖ ⥤ Type t)
 
@@ -92,20 +94,20 @@ theorem isSheafFor_ofArrows_iff_overPost {I : Type*} {z : I → 𝒳} (φ : ∀ 
   set g : ∀ i, Over.mk (φ i) ⟶ Over.mk (𝟙 x) := fun i ↦ Over.homMk (φ i) (by simp) with hg
   have h1 : Presieve.IsSheafFor ((Over.forget x).op ⋙ P) (Presieve.ofArrows _ g) ↔
       Presieve.IsSheafFor P (Presieve.ofArrows z φ) :=
-    Presieve.isSheafFor_ofArrows_over_iff P g
+    CategoryTheory.Presieve.isSheafFor_ofArrows_over_iff P g
   have h2 : Presieve.IsSheafFor (F.op ⋙ Q) (Presieve.ofArrows _ g) ↔
       Presieve.IsSheafFor ((Over.forget x).op ⋙ P) (Presieve.ofArrows _ g) :=
     Presieve.isSheafFor_iff_of_iso e
   have h3 : Presieve.IsSheafFor Q
         (Presieve.ofArrows (fun i ↦ F.obj (Over.mk (φ i))) fun i ↦ F.map (g i)) ↔
       Presieve.IsSheafFor (F.op ⋙ Q) (Presieve.ofArrows _ g) :=
-    Presieve.isSheafFor_ofArrows_map_iff_of_isEquivalence F Q g
+    CategoryTheory.Presieve.isSheafFor_ofArrows_map_iff_of_isEquivalence F Q g
   let ε : F.obj (Over.mk (𝟙 x)) ≅ Over.mk (𝟙 ((p ⋙ Over.forget (B.obj hS)).obj x)) :=
     Over.isoMk (Iso.refl _) (by
       change 𝟙 _ ≫ 𝟙 ((p ⋙ Over.forget (B.obj hS)).obj x) =
         (p ⋙ Over.forget (B.obj hS)).map (𝟙 x)
       simp)
-  have h4 := Presieve.isSheafFor_ofArrows_comp_iso_iff Q ε
+  have h4 := CategoryTheory.Presieve.isSheafFor_ofArrows_comp_iso_iff Q ε
     (fun i ↦ F.obj (Over.mk (φ i))) fun i ↦ F.map (g i)
   have hfun : (fun i ↦ F.map (g i) ≫ ε.hom) =
       fun i ↦ (Over.homMk ((p ⋙ Over.forget (B.obj hS)).map (φ i)) (by simp) :
@@ -137,10 +139,11 @@ theorem isSheafFor_iff_overPost (R : Presieve x)
         (Over.forget ((p ⋙ Over.forget (B.obj hS)).obj x))
         (R.map (p ⋙ Over.forget (B.obj hS)))) := by
   obtain ⟨I, z, φ, rfl⟩ := R.exists_eq_ofArrows
-  rw [Presieve.map_ofArrows, Presieve.functorPullback_overForget_ofArrows,
+  rw [Presieve.map_ofArrows, CategoryTheory.Presieve.functorPullback_overForget_ofArrows,
     isSheafFor_ofArrows_iff_overPost B S hS p hp x P Q φ e]
   exact (Presieve.isSheafFor_ofArrows_comp_iff _ fun i ↦ Over.isoMk (Iso.refl _) (by simp)).symm
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

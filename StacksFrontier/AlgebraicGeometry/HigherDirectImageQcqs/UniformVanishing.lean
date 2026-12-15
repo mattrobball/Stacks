@@ -65,7 +65,7 @@ each comparison between them is made explicitly.
 
 public section
 
-open CategoryTheory CategoryTheory.Limits Opposite RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.RingedSpaceModuleAdjunction
 open CategoryTheory.Abelian
 open TopologicalSpace
 open AlgebraicGeometry
@@ -370,7 +370,7 @@ quasi-separated morphism are quasi-coherent. -/
 private lemma isQuasicoherent_rightDerived_pushforward {X S : Scheme.{u}} (f : X ⟶ S)
     [QuasiCompact f] [QuasiSeparated f] (F : X.Modules) [F.IsQuasicoherent] (n : ℕ) :
     (((Scheme.Modules.pushforward f).rightDerived n).obj F).IsQuasicoherent :=
-  have : (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F).IsQuasicoherent :=
+  have : (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F).IsQuasicoherent :=
     inferInstance
   (SheafOfModules.isQuasicoherent S.ringCatSheaf).prop_of_iso
     ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward f) n).app F).symm this
@@ -439,7 +439,7 @@ every quasi-coherent module vanishes. -/
 theorem exists_isZero_rightDerived_pushforward {X S : Scheme.{u}} (f : X ⟶ S)
     [QuasiCompact f] [QuasiSeparated f] [CompactSpace S] :
     ∃ n : ℤ, ∀ p : ℤ, n ≤ p → ∀ (F : X.Modules) [F.IsQuasicoherent],
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F) := by
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F) := by
   classical
   obtain ⟨C, hCX, hCS, hCf⟩ := exists_finiteAffineCoversWithBound f
   cases hCX
@@ -587,7 +587,7 @@ theorem exists_isZero_rightDerivedPlus_pushforward {X S : Scheme.{u}} (f : X ⟶
     [QuasiCompact f] [QuasiSeparated f] [CompactSpace S]
     [HasDerivedCategory.{w} X.Modules] [HasDerivedCategory.{w'} S.Modules] :
     ∃ N : ℤ, ∀ p : ℤ, N ≤ p → ∀ F : X.Modules, F.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F) := by
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F) := by
   obtain ⟨N, hN⟩ := exists_isZero_rightDerivedNat_pushforward f
   refine ⟨(N : ℤ) + 1, fun p hp F hF ↦ ?_⟩
   obtain ⟨n, rfl⟩ : ∃ n : ℕ, p = (n : ℤ) :=

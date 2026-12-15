@@ -97,11 +97,13 @@ not generate a covering sieve of the big étale topology, which is precisely the
 -/
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Relative
 
@@ -127,7 +129,7 @@ public def etaleInverseImageSectionHom (X : BigEtaleOver B S.obj S.property)
     (t : (etaleInverseImagePresheaf B S F).obj (op X)) :
     (⊤_ (Sheaf (SmallEtale.topology B X.left.obj X.left.property) (Type (u + 1)))) ⟶
       etaleSmallPullbackSheaf B S F X :=
-  Sheaf.ΓEquivHomTerminal (SmallEtale.topology B X.left.obj X.left.property) _
+  CategoryTheory.Sheaf.ΓEquivHomTerminal (SmallEtale.topology B X.left.obj X.left.property) _
     ((etaleInverseImageSectionsIso B S X).hom.app F t)
 
 /-- **The equality locus of two sections of `π_S⁻¹F`.** The largest open subscheme of `X` on
@@ -181,7 +183,7 @@ public theorem factorsThrough_etaleInverseImageEqLocus_iff
   rw [etaleInverseImageEqLocus_def, factorsThrough_openEqLocus_iff.{u, u + 1} B X.left Y.left
     (etaleSmallPullbackSheaf B S F X) (etaleInverseImageSectionHom B S F X t₁)
     (etaleInverseImageSectionHom B S F X t₂) h.left]
-  have key := fun s₁ s₂ => sheafPullbackSectionsRestriction_eq_iff
+  have key := fun s₁ s₂ => CategoryTheory.sheafPullbackSectionsRestriction_eq_iff
     (SmallEtale.topology B S.obj S.property)
     (SmallEtale.topology B X.left.obj X.left.property)
     (SmallEtale.topology B Y.left.obj Y.left.property)
@@ -218,13 +220,13 @@ public theorem BigEtaleSite.exists_factor_iff_forall_mem {X Y : B.Scheme} (f : Y
       ∀ y, (B.inclusion.map f) y ∈ V := by
   constructor
   · rintro ⟨q, hq⟩ y
-    rw [← hq, Scheme.Hom.comp_apply]
+    rw [← hq, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact (q y).property
   · intro hy
     refine ⟨(B.inclusion.obj Y).topIso.inv ≫
       (B.inclusion.map f).resLE V ⊤
-        (fun y _ => (Scheme.Hom.mem_preimage _).mpr (hy y)), ?_⟩
-    rw [Category.assoc, Scheme.Hom.resLE_comp_ι, ← Category.assoc,
+        (fun y _ => (AlgebraicGeometry.Scheme.Hom.mem_preimage _).mpr (hy y)), ?_⟩
+    rw [Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, ← Category.assoc,
       (B.inclusion.obj Y).toIso_inv_ι, Category.id_comp]
 
 /-- **The universal property of the equality locus, in terms of points.** Two sections of
@@ -279,7 +281,7 @@ public theorem BigEtaleOver.openObjι_comp_apply {X Y : BigEtaleOver B S.obj S.p
     (y : B.inclusion.obj (BigEtaleOver.openObj B S V).left) :
     (B.inclusion.map (BigEtaleOver.openObjι B S V ≫ h).left) y =
       (B.inclusion.map h.left) ((B.inclusion.map (BigEtaleOver.openObjι B S V).left) y) := by
-  rw [← Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply]
   rfl
 
 /-- **The equality locus is compatible with restriction.** The equality locus of the
@@ -307,7 +309,7 @@ public theorem etaleInverseImageEqLocus_preimage {X Y : BigEtaleOver B S.obj S.p
     exact y.property
   · -- The equality locus of the restrictions lies in the inverse image of the equality locus.
     intro y
-    rw [Scheme.Hom.mem_preimage, ← BigEtaleOver.openObjι_comp_apply]
+    rw [AlgebraicGeometry.Scheme.Hom.mem_preimage, ← BigEtaleOver.openObjι_comp_apply]
     refine (forall_mem_etaleInverseImageEqLocus_iff B S F t₁ t₂ _).mpr ?_ y
     rw [op_comp, Functor.map_comp_apply, Functor.map_comp_apply]
     exact (forall_mem_etaleInverseImageEqLocus_iff B S F _ _
@@ -415,11 +417,11 @@ private theorem exists_point_pullback {X Y Z : B.Scheme} (f : Y ⟶ X) (g : Z �
     ∃ w : B.inclusion.obj (Limits.pullback f g),
       B.inclusion.map (Limits.pullback.fst f g) w = y ∧
         B.inclusion.map (Limits.pullback.snd f g) w = z := by
-  obtain ⟨w, hy, hz⟩ := Scheme.Pullback.exists_preimage_pullback y z h
+  obtain ⟨w, hy, hz⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback y z h
   refine ⟨(PreservesPullback.iso B.inclusion f g).inv w, ?_, ?_⟩
-  · rw [← Scheme.Hom.comp_apply, PreservesPullback.iso_inv_fst]
+  · rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, PreservesPullback.iso_inv_fst]
     exact hy
-  · rw [← Scheme.Hom.comp_apply, PreservesPullback.iso_inv_snd]
+  · rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, PreservesPullback.iso_inv_snd]
     exact hz
 
 /-- A jointly surjective family stays jointly surjective after base change: first projections
@@ -461,7 +463,7 @@ public theorem existsUnique_preimage_eq_etaleInverseImageEqLocus
     {X : BigEtaleOver B S.obj S.property} {I : Type v}
     (Z : I → BigEtaleOver B S.obj S.property) (p : ∀ i, Z i ⟶ X)
     (hp : Presieve.ofArrows Z p ∈
-      Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S.obj S.property) X)
+      AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S.obj S.property) X)
     (x : ∀ i, (etaleInverseImagePresheaf B S F).obj (op (Z i)))
     (hx : Presieve.Arrows.Compatible (etaleInverseImagePresheaf B S F) p x)
     (t : (etaleInverseImagePresheaf B S F).obj (op X)) :
@@ -495,7 +497,7 @@ public theorem existsUnique_preimage_eq_etaleInverseImageEqLocus
     exact h1.trans h2.symm
   rw [← PreservesPullback.iso_inv_fst B.inclusion (p i).left (p j).left,
     ← PreservesPullback.iso_inv_snd B.inclusion (p i).left (p j).left,
-    Scheme.Hom.comp_preimage, Scheme.Hom.comp_preimage, hkey]
+    AlgebraicGeometry.Scheme.Hom.comp_preimage, AlgebraicGeometry.Scheme.Hom.comp_preimage, hkey]
 
 /-! ### The existence half, reduced to local representability -/
 
@@ -540,7 +542,7 @@ public theorem exists_isAmalgamation_of_locallyRepresentable
     (hrep : ∀ (X : BigEtaleOver B S.obj S.property) (I : Type (u + 1))
       (Z : I → BigEtaleOver B S.obj S.property) (p : ∀ i, Z i ⟶ X),
       Presieve.ofArrows Z p ∈
-        Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S.obj S.property) X →
+        AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S.obj S.property) X →
       ∀ x : ∀ i, (etaleInverseImagePresheaf B S F).obj (op (Z i)),
       Presieve.Arrows.Compatible (etaleInverseImagePresheaf B S F) p x →
       ∃ (K : Type (u + 1)) (V : K → BigEtaleOver B S.obj S.property) (v : ∀ k, V k ⟶ X)
@@ -553,7 +555,7 @@ public theorem exists_isAmalgamation_of_locallyRepresentable
             (etaleInverseImagePresheaf B S F).map
               (BigEtaleOver.pairProductSnd B S (v k) (p i)).op (x i))
     {X : BigEtaleOver B S.obj S.property} (R : Presieve X)
-    (hR : R ∈ Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S.obj S.property) X)
+    (hR : R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S.obj S.property) X)
     (y : Presieve.FamilyOfElements (etaleInverseImagePresheaf B S F) R) (hy : y.Compatible) :
     ∃ t, y.IsAmalgamation t := by
   obtain ⟨I, Z, p, rfl⟩ := R.exists_eq_ofArrows
@@ -600,7 +602,7 @@ public theorem exists_isAmalgamation_of_locallyRepresentable
 
 end Relative
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 09XN, the fpqc sheaf condition from local representability.** The presheaf
 `X ↦ Γ(X_ét, f_X⁻¹F)` on the big étale site over `S` — the underlying presheaf of `π_S⁻¹F` — is
@@ -618,7 +620,7 @@ public theorem bigEtaleToSmallEtale_inverseImage_isSheaf_fpqc_of_locallyRepresen
     (hrep : ∀ (X : BigEtaleOver B S hS) (I : Type (u + 1))
       (Z : I → BigEtaleOver B S hS) (p : ∀ i, Z i ⟶ X),
       Presieve.ofArrows Z p ∈
-        Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S hS) X →
+        AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S hS) X →
       ∀ x : ∀ i, (etaleInverseImagePresheaf B (B.obj S hS) F).obj (op (Z i)),
       Presieve.Arrows.Compatible (etaleInverseImagePresheaf B (B.obj S hS) F) p x →
       ∃ (K : Type (u + 1)) (V : K → BigEtaleOver B S hS) (v : ∀ k, V k ⟶ X)
@@ -630,10 +632,11 @@ public theorem bigEtaleToSmallEtale_inverseImage_isSheaf_fpqc_of_locallyRepresen
             (etaleInverseImagePresheaf B (B.obj S hS) F).map
               (BigEtaleOver.pairProductSnd B (B.obj S hS) (v k) (p i)).op (x i)) :
     Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S hS)).toGrothendieck)
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S hS)).toGrothendieck)
       ((bigEtaleToSmallEtaleMorphism B S hS).inverseImage.obj F).obj :=
   bigEtaleToSmallEtale_inverseImage_isSheaf_fpqc_of_exists_isAmalgamation B S hS F
     fun {_X} R hR x hx =>
       exists_isAmalgamation_of_locallyRepresentable B (B.obj S hS) F hrep R hR x hx
 
 end AlgebraicGeometry
+end Stacks

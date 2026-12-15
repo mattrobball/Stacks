@@ -32,15 +32,17 @@ The biduality morphism of the closed structure is the biduality morphism of [Sta
 * [Stacks Project, Tag 0A89](https://stacks.math.columbia.edu/tag/0A89)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory Opposite
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
@@ -125,12 +127,12 @@ theorem ihom_ev_app_derivedTensorMonoidalClosed
 /-- **The biduality of the closed structure is the biduality morphism of [Stacks, Tag 0A89].** -/
 theorem closedBidualityApp_eq_derivedBiduality
     (ω M : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    MonoidalClosed.closedBidualityApp ω M = derivedBiduality X ω M := by
+    CategoryTheory.MonoidalClosed.closedBidualityApp ω M = derivedBiduality X ω M := by
   apply MonoidalClosed.uncurry_injective
   have e1 := uncurry_derivedTensorMonoidalClosed X (A := M) (Z := ω) (𝟙 ((ihom M).obj ω))
   have e2 := uncurry_derivedTensorMonoidalClosed X (A := derivedDualInto X ω M) (Z := ω)
     (derivedBiduality X ω M)
-  refine (MonoidalClosed.uncurry_closedBidualityApp ω M).trans ?_
+  refine (CategoryTheory.MonoidalClosed.uncurry_closedBidualityApp ω M).trans ?_
   refine (whisker_eq _ (MonoidalClosed.uncurry_id_eq_ev (A := M) (X := ω)).symm).trans ?_
   refine (whisker_eq _ e1).trans ?_
   refine (Iso.hom_inv_id_assoc _ _).trans ((map_id_app_derivedSheafHomCounit X M ω).trans ?_)
@@ -140,3 +142,4 @@ theorem closedBidualityApp_eq_derivedBiduality
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

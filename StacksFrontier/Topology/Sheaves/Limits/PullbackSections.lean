@@ -43,7 +43,8 @@ which is bijective. Pullback sheaves are taken in the germ model `GermPullback.s
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace TopCat Opposite
+namespace Stacks
+open CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.TopCat Opposite
 
 universe v u
 universe v'
@@ -265,8 +266,8 @@ lemma exists_projFun_mem_diff_of_forall_nonempty {j : J} {W S : Set (D.F.obj j)}
     refine isClosed_inter_constructible ?_ ?_
     · exact (((D.isSpectralMap_mapFun B.hom).isCompact_preimage_of_isOpen hWo
         hWc).isClopen_constructibleTopology_of_isOpen (hWo.preimage (D.mapFun_continuous B.hom))).1
-    · exact (hS.isClosed_compl.preimage
-        (D.mapFun_continuous B.hom)).isClosed_constructibleTopology
+    · exact (Stacks.IsClosed.isClosed_constructibleTopology (hS.isClosed_compl.preimage
+        (D.mapFun_continuous B.hom)))
   have hcomp : ∀ {B B' : Over j} (f : B' ⟶ B),
       D.F.map f.left '' (D.mapFun B'.hom ⁻¹' (W \ S)) ⊆ D.mapFun B.hom ⁻¹' (W \ S) := by
     rintro B B' f z ⟨y, hy, rfl⟩
@@ -754,3 +755,5 @@ theorem bijective_canonicalMap [UnivLE.{max v v', max v u}] (hU : IsCompact (U :
   ⟨D.injective_canonicalMap U 𝒢 hU, D.surjective_canonicalMap U 𝒢 hU⟩
 
 end SpectralDiagram
+end
+end Stacks

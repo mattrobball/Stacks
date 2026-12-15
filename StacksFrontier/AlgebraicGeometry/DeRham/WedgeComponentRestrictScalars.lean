@@ -38,17 +38,19 @@ multiplication. The comparison is an epimorphism, so the two morphisms have the 
 * [Stacks Project, Tag 03CU](https://stacks.math.columbia.edu/tag/03CU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
 
 /-! Sheaves of modules over a ring sheaf form an abelian category. Finding that at these binders
@@ -58,7 +60,7 @@ exceeds the default instance-synthesis budget, so the global instance is made a 
 sections over the base ring sheaf to their pure tensor over the structure sheaf. -/
 theorem laxComparison_val_app_tensorSheafUnit
     (M N : _root_.SheafOfModules.{u}
-      (Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf))
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf))
     (U : (Opens X.carrier)ᵒᵖ) (x : M.val.obj U) (y : N.val.obj U) :
     (Stacks.SheafOfModules.TensorRestrictScalars.laxComparison A X.sheaf φ M N).val.app U
         ((PresheafOfModules.tensorSheafUnit
@@ -77,16 +79,16 @@ theorem laxComparison_comp_restrictScalars_mulSheaf (p q : ℕ) :
     Stacks.SheafOfModules.TensorRestrictScalars.laxComparison A X.sheaf φ
           (B.exteriorPower p) (B.exteriorPower q) ≫
         (_root_.SheafOfModules.restrictScalars (underlyingRingHom (φ := φ))).map
-          (_root_.SheafOfModules.GradedAlgebra.mulSheaf B.exterior (p : ℤ) (q : ℤ)) =
+          (SheafOfModules.GradedAlgebra.mulSheaf B.exterior (p : ℤ) (q : ℤ)) =
       exteriorProductComponent B p q := by
   refine PresheafOfModules.tensorSheaf_hom_ext (Osharp := A) (F := deRhamTerm B p)
     (G := deRhamTerm B q) (Q := deRhamTerm B (p + q)) fun U x y => ?_
   refine Eq.trans ?_ (exteriorProductComponent_unit_apply B p q U x y).symm
   refine Eq.trans (congrArg
-    ((_root_.SheafOfModules.GradedAlgebra.mulSheaf B.exterior (p : ℤ) (q : ℤ)).val.app U)
+    ((SheafOfModules.GradedAlgebra.mulSheaf B.exterior (p : ℤ) (q : ℤ)).val.app U)
     (laxComparison_val_app_tensorSheafUnit (φ := φ) (B.exteriorPower p)
       (B.exteriorPower q) U x y)) ?_
-  exact _root_.SheafOfModules.GradedAlgebra.mulSheaf_unit B.exterior (p : ℤ) (q : ℤ) U x y
+  exact SheafOfModules.GradedAlgebra.mulSheaf_unit B.exterior (p : ℤ) (q : ℤ) U x y
 
 /-- The image of the wedge component `exteriorProductComponent B p q` over the base ring equals
 the image of the restriction of scalars along `φ` of the exterior multiplication
@@ -95,7 +97,7 @@ theorem imageSubobject_exteriorProductComponent (p q : ℕ) :
     Limits.imageSubobject (exteriorProductComponent B p q) =
       Limits.imageSubobject
         ((_root_.SheafOfModules.restrictScalars (underlyingRingHom (φ := φ))).map
-          (_root_.SheafOfModules.GradedAlgebra.mulSheaf B.exterior (p : ℤ) (q : ℤ))) := by
+          (SheafOfModules.GradedAlgebra.mulSheaf B.exterior (p : ℤ) (q : ℤ))) := by
   rw [← laxComparison_comp_restrictScalars_mulSheaf B p q]
   exact Stacks.CategoryTheory.Subobject.imageSubobject_epi_comp _
     (Stacks.SheafOfModules.TensorRestrictScalars.epi_laxComparison A X.sheaf φ
@@ -104,3 +106,4 @@ theorem imageSubobject_exteriorProductComponent (p q : ℕ) :
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

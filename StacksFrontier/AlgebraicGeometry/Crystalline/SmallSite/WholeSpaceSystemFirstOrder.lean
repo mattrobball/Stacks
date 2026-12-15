@@ -79,6 +79,7 @@ restriction on the coefficient sheaf is still carried and no statement of [Stack
 * [Stacks Project, Tag 07J2](https://stacks.math.columbia.edu/tag/07J2)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -88,8 +89,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite Simplicial
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite Simplicial
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -192,3 +193,4 @@ theorem bijective_levelExtensionSectionsMap_wholeSpace_of_exists_bigCrystal (n :
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

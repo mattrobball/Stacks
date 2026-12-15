@@ -37,15 +37,17 @@ degree zero.
   its naturality in the derived object, and its value on the image of a complex.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u v w
 
 namespace CochainComplex.DerivedExtensionScalars
+open scoped _root_.CochainComplex
 
 /-- For a flat ring map `f : R →+* S` and an object `X` of `D(R)`, the `i`-th cohomology of
 `X ⊗ᴸ_R S` is the extension of scalars of the `i`-th cohomology of `X`. -/
@@ -306,3 +308,4 @@ def derivedExtensionScalarsSingleIso
 end CochainComplex.DerivedExtensionScalars
 
 end
+end Stacks

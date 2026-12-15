@@ -45,9 +45,10 @@ This is [Stacks, Tag 04K3], the analogue for algebraic spaces of [Stacks, Tag 04
 * [Stacks Project, Tag 03QT](https://stacks.math.columbia.edu/tag/03QT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
@@ -78,8 +79,9 @@ def Functor.colimitTypeEquivOfTerminal {J : Type u} [Category.{v} J] {F : J ⥤ 
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The identity chart of a representable presheaf -/
 
@@ -170,7 +172,7 @@ def tautologicalStalkIsoEvaluation (x : GeometricPoint B S hS F) :
       (evaluation (SmallEtale B S hS (yoneda.obj x.val.siteObject))ᵒᵖ (Type (u + 1))).obj
         (Opposite.op (idChart B S hS x.val.siteObject)) := by
   refine NatIso.ofComponents (fun P => Equiv.toIso
-    (Functor.colimitTypeEquivOfTerminal (F := SmallEtaleNeighborhood.sections (x := _) P)
+    (CategoryTheory.Functor.colimitTypeEquivOfTerminal (F := SmallEtaleNeighborhood.sections (x := _) P)
       (Opposite.op (idNeighborhood B S hS x)) (isInitial_idNeighborhood B S hS x).op)) ?_
   intro P Q α
   ext z
@@ -202,19 +204,19 @@ theorem globalSections_isEquivalence_of_geometricPoint (x : GeometricPoint B S h
   let A := Type (u + 1)
   let T := x.val.siteObject
   let E := associatedBigEtaleSite B
-  have hK : E.Contains (Spec (.of x.val.carrier)) := x.val.contained
+  have hK : E.Contains (AlgebraicGeometry.Spec (.of x.val.carrier)) := x.val.contained
   let e := representedSmallEtaleEquivalence B S hS T
   let J := SmallEtale.topology B S hS (yoneda.obj T)
-  let K := _root_.AlgebraicGeometry.SmallEtale.topology E (Spec (.of x.val.carrier)) hK
+  let K := AlgebraicGeometry.SmallEtale.topology E (AlgebraicGeometry.Spec (.of x.val.carrier)) hK
   have htop : e.functor.inducedTopology K = J :=
     representedSmallEtaleEquivalence_topology B S hS T
   have : e.inverse.IsDenseSubsite K J := by
     rw [← htop]
     exact inferInstanceAs
       (e.symm.functor.IsDenseSubsite K (e.symm.inverse.inducedTopology K))
-  let cK := _root_.AlgebraicGeometry.SmallEtale.final E (Spec (.of x.val.carrier)) hK
+  let cK := AlgebraicGeometry.SmallEtale.final E (AlgebraicGeometry.Spec (.of x.val.carrier)) hK
   have hcK : IsTerminal cK :=
-    _root_.AlgebraicGeometry.SmallEtale.finalIsTerminal E (Spec (.of x.val.carrier)) hK
+    AlgebraicGeometry.SmallEtale.finalIsTerminal E (AlgebraicGeometry.Spec (.of x.val.carrier)) hK
   let i : e.inverse.obj cK ≅ idChart B S hS T :=
     (hcK.isTerminalObj e.inverse).uniqueUpToIso (isTerminal_idChart B S hS T)
   have : IsAlgClosed x.val.carrier := x.property
@@ -264,3 +266,4 @@ def smallEtaleStalkIsoPullbackGlobalSections (x : GeometricPoint B S hS X.obj) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

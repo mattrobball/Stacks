@@ -96,159 +96,159 @@ namespace AlgebraicGeometry.Stack
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- `ε_*` on modules of an algebraic stack at module universe `u + 1`. -/
-abbrev etaleComparisonPushforwardSucc (𝒵 : AlgebraicStacks.{u, w} B S hS) :
-    SheafOfModules.{u + 1} (FibredSite.ringStructureSheafCore B S hS 𝒵.val.val.p
+abbrev _root_.Stacks.AlgebraicGeometry.Stack.etaleComparisonPushforwardSucc (𝒵 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS) :
+    SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS 𝒵.val.val.p
       𝒵.val.isFiberedInGroupoids .fppf) ⥤
-    SheafOfModules.{u + 1} (FibredSite.ringStructureSheafCore B S hS 𝒵.val.val.p
+    SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS 𝒵.val.val.p
       𝒵.val.isFiberedInGroupoids .etale) :=
   Stacks.SheafOfModules.comparisonPushforward.{u + 1, u, u, u + 1}
-    (BigFppfOver.associatedTopology_le_fppf B S hS 𝒵.val.val.p .etale)
-    (fppfSiteRingSheaf B S hS 𝒵.val.val.p 𝒵.val.isFiberedInGroupoids)
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology_le_fppf B S hS 𝒵.val.val.p .etale)
+    (Stacks.AlgebraicGeometry.Stack.fppfSiteRingSheaf B S hS 𝒵.val.val.p 𝒵.val.isFiberedInGroupoids)
 
 /-- `ε_*` commutes with the universe lift of modules. -/
-def etaleComparisonPushforwardULiftIso (𝒵 : AlgebraicStacks.{u, w} B S hS) :
-    etaleComparisonPushforward B S hS 𝒵.val.val.p 𝒵.val.isFiberedInGroupoids ⋙
-        stackModuleULift B S hS .etale 𝒵 ≅
-      stackModuleULift B S hS .fppf 𝒵 ⋙ etaleComparisonPushforwardSucc B S hS 𝒵 :=
+def _root_.Stacks.AlgebraicGeometry.Stack.etaleComparisonPushforwardULiftIso (𝒵 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS) :
+    Stacks.AlgebraicGeometry.Stack.etaleComparisonPushforward B S hS 𝒵.val.val.p 𝒵.val.isFiberedInGroupoids ⋙
+        Stacks.AlgebraicGeometry.Stack.stackModuleULift B S hS .etale 𝒵 ≅
+      Stacks.AlgebraicGeometry.Stack.stackModuleULift B S hS .fppf 𝒵 ⋙ Stacks.AlgebraicGeometry.Stack.etaleComparisonPushforwardSucc B S hS 𝒵 :=
   NatIso.ofComponents (fun _ ↦ (SheafOfModules.fullyFaithfulForget _).preimageIso
     (PresheafOfModules.isoMk (fun _ ↦ Iso.refl _) (fun _ _ _ ↦ rfl))) (fun _ ↦ rfl)
 
-variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
+variable {𝒳 𝒴 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
 
 /-- `ε_* ∘ f_{fppf,*} ≅ f_{ét,*} ∘ ε_*` at module universe `u + 1`. -/
-def stackModuleDirectImageSuccEtaleComparisonIso :
-    stackModuleDirectImageSucc B S hS f .fppf ⋙ etaleComparisonPushforwardSucc B S hS 𝒴 ≅
-      etaleComparisonPushforwardSucc B S hS 𝒳 ⋙ stackModuleDirectImageSucc B S hS f .etale := by
+def _root_.Stacks.AlgebraicGeometry.Stack.stackModuleDirectImageSuccEtaleComparisonIso :
+    Stacks.AlgebraicGeometry.Stack.stackModuleDirectImageSucc B S hS f .fppf ⋙ Stacks.AlgebraicGeometry.Stack.etaleComparisonPushforwardSucc B S hS 𝒴 ≅
+      Stacks.AlgebraicGeometry.Stack.etaleComparisonPushforwardSucc B S hS 𝒳 ⋙ Stacks.AlgebraicGeometry.Stack.stackModuleDirectImageSucc B S hS f .etale := by
   letI : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
   letI : 𝒴.val.val.p.IsFibered := 𝒴.val.isFiberedInGroupoids.isFibered
   have hF := 𝒴.val.isFiberedInGroupoids.isFibredOneMorphism
-    (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+    (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
   letI := (hF.isContinuous_and_isCocontinuous_inheritedTopology
-    (BigFppfOver.baseOverTopology B S hS .fppf)).1
+    (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS .fppf)).1
   letI := (hF.isContinuous_and_isCocontinuous_inheritedTopology
-    (BigFppfOver.baseOverTopology B S hS .fppf)).2
+    (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS .fppf)).2
   letI := (hF.isContinuous_and_isCocontinuous_inheritedTopology
-    (BigFppfOver.baseOverTopology B S hS .etale)).1
+    (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS .etale)).1
   letI := (hF.isContinuous_and_isCocontinuous_inheritedTopology
-    (BigFppfOver.baseOverTopology B S hS .etale)).2
+    (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS .etale)).2
   exact Stacks.SheafOfModules.directImageOfEqComparisonPushforwardIso
-    (CatFiberedInGroupoids.homFunctor f.hom)
-    (BigFppfOver.associatedTopology_le_fppf B S hS 𝒳.val.val.p .etale)
-    (BigFppfOver.associatedTopology_le_fppf B S hS 𝒴.val.val.p .etale) _
+    (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology_le_fppf B S hS 𝒳.val.val.p .etale)
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology_le_fppf B S hS 𝒴.val.val.p .etale) _
     (Stacks.RelativeCech.ringStructureSheafCore_eq_pushforward B S hS 𝒳.val.val.p 𝒴.val.val.p
-      𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor f.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p f.hom) .fppf)
+      𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+      (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) .fppf)
     (Stacks.RelativeCech.ringStructureSheafCore_eq_pushforward B S hS 𝒳.val.val.p 𝒴.val.val.p
-      𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor f.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p f.hom) .etale)
+      𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+      (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) .etale)
 
 /-- **`ε_* ∘ f_{fppf,*} ≅ f_{ét,*} ∘ ε_*`** for a `1`-morphism of algebraic stacks at module
 universe `u`: through the fully faithful universe lift, this is the `u + 1` statement. -/
-def stackModuleDirectImageEtaleComparisonIso :
-    stackModuleDirectImage B S hS f .fppf ⋙
-        etaleComparisonPushforward B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids ≅
-      etaleComparisonPushforward B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids ⋙
-        stackModuleDirectImage B S hS f .etale :=
-  ((stackModuleULiftFullyFaithful B S hS .etale 𝒴).whiskeringRight _).preimageIso
+def _root_.Stacks.AlgebraicGeometry.Stack.stackModuleDirectImageEtaleComparisonIso :
+    Stacks.AlgebraicGeometry.Stack.stackModuleDirectImage B S hS f .fppf ⋙
+        Stacks.AlgebraicGeometry.Stack.etaleComparisonPushforward B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids ≅
+      Stacks.AlgebraicGeometry.Stack.etaleComparisonPushforward B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids ⋙
+        Stacks.AlgebraicGeometry.Stack.stackModuleDirectImage B S hS f .etale :=
+  ((Stacks.AlgebraicGeometry.Stack.stackModuleULiftFullyFaithful B S hS .etale 𝒴).whiskeringRight _).preimageIso
     (Functor.associator _ _ _ ≪≫
-      Functor.isoWhiskerLeft _ (etaleComparisonPushforwardULiftIso B S hS 𝒴) ≪≫
+      Functor.isoWhiskerLeft _ (Stacks.AlgebraicGeometry.Stack.etaleComparisonPushforwardULiftIso B S hS 𝒴) ≪≫
       (Functor.associator _ _ _).symm ≪≫
-      Functor.isoWhiskerRight (stackModuleDirectImageULiftIso B S hS f .fppf) _ ≪≫
+      Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Stack.stackModuleDirectImageULiftIso B S hS f .fppf) _ ≪≫
       Functor.associator _ _ _ ≪≫
-      Functor.isoWhiskerLeft _ (stackModuleDirectImageSuccEtaleComparisonIso B S hS f) ≪≫
+      Functor.isoWhiskerLeft _ (Stacks.AlgebraicGeometry.Stack.stackModuleDirectImageSuccEtaleComparisonIso B S hS f) ≪≫
       (Functor.associator _ _ _).symm ≪≫
-      Functor.isoWhiskerRight (etaleComparisonPushforwardULiftIso B S hS 𝒳).symm _ ≪≫
+      Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Stack.etaleComparisonPushforwardULiftIso B S hS 𝒳).symm _ ≪≫
       Functor.associator _ _ _ ≪≫
-      Functor.isoWhiskerLeft _ (stackModuleDirectImageULiftIso B S hS f .etale).symm ≪≫
+      Functor.isoWhiskerLeft _ (Stacks.AlgebraicGeometry.Stack.stackModuleDirectImageULiftIso B S hS f .etale).symm ≪≫
       (Functor.associator _ _ _).symm)
 
-attribute [local instance] enoughInjectives_moduleRingSheaf
+attribute [local instance] Stacks.AlgebraicGeometry.Stack.enoughInjectives_moduleRingSheaf
 
 /-- `ε_*` on the modules of an algebraic stack, read between the categories `StackModules` in
 which the direct images `AlgebraicGeometry.Stack.stackModuleDirectImage` are stated. -/
-def stackModulesEtaleComparison (𝒵 : AlgebraicStacks.{u, w} B S hS) :
-    StackModules B S hS .fppf 𝒵 ⥤ StackModules B S hS .etale 𝒵 :=
-  etaleComparisonPushforward B S hS 𝒵.val.val.p 𝒵.val.isFiberedInGroupoids
+def _root_.Stacks.AlgebraicGeometry.Stack.stackModulesEtaleComparison (𝒵 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS) :
+    Stacks.AlgebraicGeometry.Stack.StackModules B S hS .fppf 𝒵 ⥤ Stacks.AlgebraicGeometry.Stack.StackModules B S hS .etale 𝒵 :=
+  Stacks.AlgebraicGeometry.Stack.etaleComparisonPushforward B S hS 𝒵.val.val.p 𝒵.val.isFiberedInGroupoids
 
 /-- `ε^*`, fppf sheafification, on the modules of an algebraic stack, read between the
 categories `StackModules`. -/
-def stackModulesEtaleComparisonPullback (𝒵 : AlgebraicStacks.{u, w} B S hS) :
-    StackModules B S hS .etale 𝒵 ⥤ StackModules B S hS .fppf 𝒵 :=
+def _root_.Stacks.AlgebraicGeometry.Stack.stackModulesEtaleComparisonPullback (𝒵 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS) :
+    Stacks.AlgebraicGeometry.Stack.StackModules B S hS .etale 𝒵 ⥤ Stacks.AlgebraicGeometry.Stack.StackModules B S hS .fppf 𝒵 :=
   Stacks.Cohomology.CompareTopologies.pullback.{u + 1, u, u, u}
-    (BigFppfOver.associatedTopology_le_fppf B S hS 𝒵.val.val.p .etale)
-    (fppfSiteRingSheaf B S hS 𝒵.val.val.p 𝒵.val.isFiberedInGroupoids)
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology_le_fppf B S hS 𝒵.val.val.p .etale)
+    (Stacks.AlgebraicGeometry.Stack.fppfSiteRingSheaf B S hS 𝒵.val.val.p 𝒵.val.isFiberedInGroupoids)
 
 /-- The comparison functor `ε_*` on modules of an algebraic stack is additive. -/
-instance (𝒵 : AlgebraicStacks.{u, w} B S hS) : (stackModulesEtaleComparison B S hS 𝒵).Additive :=
-  SheafOfModules.pushforward_additive _
+instance _root_.Stacks.AlgebraicGeometry.Stack.instAdditiveStackModulesFppfEtaleStackModulesEtaleComparison (𝒵 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS) : (Stacks.AlgebraicGeometry.Stack.stackModulesEtaleComparison B S hS 𝒵).Additive :=
+  Stacks.Root.SheafOfModules.pushforward_additive _
 
 /-- The comparison functor `ε_*` on modules of an algebraic stack preserves finite limits. -/
-instance (𝒵 : AlgebraicStacks.{u, w} B S hS) :
-    PreservesFiniteLimits (stackModulesEtaleComparison B S hS 𝒵) :=
-  preservesFiniteLimits_etaleComparisonPushforward B S hS 𝒵.val.val.p 𝒵.val.isFiberedInGroupoids
+instance _root_.Stacks.AlgebraicGeometry.Stack.instPreservesFiniteLimitsStackModulesFppfEtaleStackModulesEtaleComparison (𝒵 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS) :
+    PreservesFiniteLimits (Stacks.AlgebraicGeometry.Stack.stackModulesEtaleComparison B S hS 𝒵) :=
+  Stacks.AlgebraicGeometry.Stack.preservesFiniteLimits_etaleComparisonPushforward B S hS 𝒵.val.val.p 𝒵.val.isFiberedInGroupoids
 
 /-- The comparison functor `ε_*` on modules of an algebraic stack preserves injective objects. -/
-instance (𝒵 : AlgebraicStacks.{u, w} B S hS) :
-    (stackModulesEtaleComparison B S hS 𝒵).PreservesInjectiveObjects :=
-  preservesInjectiveObjects_etaleComparisonPushforward B S hS 𝒵.val.val.p
+instance _root_.Stacks.AlgebraicGeometry.Stack.instPreservesInjectiveObjectsStackModulesFppfEtaleStackModulesEtaleComparison (𝒵 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS) :
+    (Stacks.AlgebraicGeometry.Stack.stackModulesEtaleComparison B S hS 𝒵).PreservesInjectiveObjects :=
+  Stacks.AlgebraicGeometry.Stack.preservesInjectiveObjects_etaleComparisonPushforward B S hS 𝒵.val.val.p
     𝒵.val.isFiberedInGroupoids
 
 /-- The functor `ε^*` on modules of an algebraic stack is additive. -/
-instance (𝒵 : AlgebraicStacks.{u, w} B S hS) :
-    (stackModulesEtaleComparisonPullback B S hS 𝒵).Additive :=
+instance _root_.Stacks.AlgebraicGeometry.Stack.instAdditiveStackModulesEtaleFppfStackModulesEtaleComparisonPullback (𝒵 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS) :
+    (Stacks.AlgebraicGeometry.Stack.stackModulesEtaleComparisonPullback B S hS 𝒵).Additive :=
   Stacks.Cohomology.CompareTopologies.additive_pullback _ _
 
 /-- The functor `ε^*` on modules of an algebraic stack preserves finite limits. -/
-instance (𝒵 : AlgebraicStacks.{u, w} B S hS) :
-    PreservesFiniteLimits (stackModulesEtaleComparisonPullback B S hS 𝒵) :=
+instance _root_.Stacks.AlgebraicGeometry.Stack.instPreservesFiniteLimitsStackModulesEtaleFppfStackModulesEtaleComparisonPullback (𝒵 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS) :
+    PreservesFiniteLimits (Stacks.AlgebraicGeometry.Stack.stackModulesEtaleComparisonPullback B S hS 𝒵) :=
   Stacks.Cohomology.CompareTopologies.preservesFiniteLimits_pullback _ _
 
 /-- The functor `ε^*` on modules of an algebraic stack preserves finite colimits. -/
-instance (𝒵 : AlgebraicStacks.{u, w} B S hS) :
-    PreservesFiniteColimits (stackModulesEtaleComparisonPullback B S hS 𝒵) :=
+instance _root_.Stacks.AlgebraicGeometry.Stack.instPreservesFiniteColimitsStackModulesEtaleFppfStackModulesEtaleComparisonPullback (𝒵 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS) :
+    PreservesFiniteColimits (Stacks.AlgebraicGeometry.Stack.stackModulesEtaleComparisonPullback B S hS 𝒵) :=
   Stacks.Cohomology.CompareTopologies.preservesFiniteColimits_pullback _ _
 
 /-- `ε^*ε_* ≅ 𝟭`: `ε_*` is fully faithful. -/
-def stackModulesEtaleComparisonCounitIso (𝒵 : AlgebraicStacks.{u, w} B S hS) :
-    stackModulesEtaleComparison B S hS 𝒵 ⋙ stackModulesEtaleComparisonPullback B S hS 𝒵 ≅
+def _root_.Stacks.AlgebraicGeometry.Stack.stackModulesEtaleComparisonCounitIso (𝒵 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS) :
+    Stacks.AlgebraicGeometry.Stack.stackModulesEtaleComparison B S hS 𝒵 ⋙ Stacks.AlgebraicGeometry.Stack.stackModulesEtaleComparisonPullback B S hS 𝒵 ≅
       𝟭 _ :=
-  have hFull : (etaleComparisonPushforward B S hS 𝒵.val.val.p 𝒵.val.isFiberedInGroupoids).Full :=
+  have hFull : (Stacks.AlgebraicGeometry.Stack.etaleComparisonPushforward B S hS 𝒵.val.val.p 𝒵.val.isFiberedInGroupoids).Full :=
     ⟨fun g => ⟨⟨g.val⟩, rfl⟩⟩
-  have hFaith : (etaleComparisonPushforward B S hS 𝒵.val.val.p
+  have hFaith : (Stacks.AlgebraicGeometry.Stack.etaleComparisonPushforward B S hS 𝒵.val.val.p
       𝒵.val.isFiberedInGroupoids).Faithful :=
     ⟨fun h => SheafOfModules.hom_ext (congrArg (fun k => k.val) h)⟩
-  @asIso _ _ _ _ (etaleComparisonAdjunction B S hS 𝒵.val.val.p 𝒵.val.isFiberedInGroupoids).counit
+  @asIso _ _ _ _ (Stacks.AlgebraicGeometry.Stack.etaleComparisonAdjunction B S hS 𝒵.val.val.p 𝒵.val.isFiberedInGroupoids).counit
     (@Adjunction.counit_isIso_of_R_fully_faithful _ _ _ _ _ _
-      (etaleComparisonAdjunction B S hS 𝒵.val.val.p 𝒵.val.isFiberedInGroupoids) hFull hFaith)
+      (Stacks.AlgebraicGeometry.Stack.etaleComparisonAdjunction B S hS 𝒵.val.val.p 𝒵.val.isFiberedInGroupoids) hFull hFaith)
 
 /-- `f_{ét,*} ∘ ε_* ≅ ε_* ∘ f_{fppf,*}`, in the `StackModules` reading. -/
-def stackModulesDirectImageEtaleComparisonIso :
-    stackModuleDirectImage B S hS f .fppf ⋙ stackModulesEtaleComparison B S hS 𝒴 ≅
-      stackModulesEtaleComparison B S hS 𝒳 ⋙ stackModuleDirectImage B S hS f .etale :=
-  stackModuleDirectImageEtaleComparisonIso B S hS f
+def _root_.Stacks.AlgebraicGeometry.Stack.stackModulesDirectImageEtaleComparisonIso :
+    Stacks.AlgebraicGeometry.Stack.stackModuleDirectImage B S hS f .fppf ⋙ Stacks.AlgebraicGeometry.Stack.stackModulesEtaleComparison B S hS 𝒴 ≅
+      Stacks.AlgebraicGeometry.Stack.stackModulesEtaleComparison B S hS 𝒳 ⋙ Stacks.AlgebraicGeometry.Stack.stackModuleDirectImage B S hS f .etale :=
+  Stacks.AlgebraicGeometry.Stack.stackModuleDirectImageEtaleComparisonIso B S hS f
 
 /-- **Stacks 075R (3) for an `ε_*`-acyclic module**: for a `1`-morphism `f : 𝒳 ⟶ 𝒴` of
 algebraic stacks and `ℱ` with `R^nε_*ℱ = 0` for `n > 0`, `R^if_*ℱ` on the fppf sites is the fppf
 sheafification `ε^*` of `R^if_*(ε_*ℱ)` on the étale sites. -/
-theorem nonempty_rightDerived_stackModuleDirectImage_iso_of_isZero
-    (F : StackModules B S hS .fppf 𝒳)
-    (hF : ∀ n, 0 < n → IsZero (((stackModulesEtaleComparison B S hS 𝒳).rightDerived n).obj F))
+theorem _root_.Stacks.AlgebraicGeometry.Stack.nonempty_rightDerived_stackModuleDirectImage_iso_of_isZero
+    (F : Stacks.AlgebraicGeometry.Stack.StackModules B S hS .fppf 𝒳)
+    (hF : ∀ n, 0 < n → IsZero (((Stacks.AlgebraicGeometry.Stack.stackModulesEtaleComparison B S hS 𝒳).rightDerived n).obj F))
     (i : ℕ) :
-    Nonempty (((stackModuleDirectImage B S hS f .fppf).rightDerived i).obj F ≅
-      (stackModulesEtaleComparisonPullback B S hS 𝒴).obj
-        (((stackModuleDirectImage B S hS f .etale).rightDerived i).obj
-          ((stackModulesEtaleComparison B S hS 𝒳).obj F))) := by
-  have : (stackModulesEtaleComparisonPullback B S hS 𝒴).PreservesHomology :=
+    Nonempty (((Stacks.AlgebraicGeometry.Stack.stackModuleDirectImage B S hS f .fppf).rightDerived i).obj F ≅
+      (Stacks.AlgebraicGeometry.Stack.stackModulesEtaleComparisonPullback B S hS 𝒴).obj
+        (((Stacks.AlgebraicGeometry.Stack.stackModuleDirectImage B S hS f .etale).rightDerived i).obj
+          ((Stacks.AlgebraicGeometry.Stack.stackModulesEtaleComparison B S hS 𝒳).obj F))) := by
+  have : (Stacks.AlgebraicGeometry.Stack.stackModulesEtaleComparisonPullback B S hS 𝒴).PreservesHomology :=
     Functor.preservesHomologyOfExact _
   have key := Stacks.RightDerivedComp.nonempty_rightDerived_obj_iso_of_comm
-    (stackModuleDirectImage B S hS f .fppf) (stackModuleDirectImage B S hS f .etale)
-    (stackModulesEtaleComparison B S hS 𝒳) (stackModulesEtaleComparison B S hS 𝒴)
-    (stackModulesEtaleComparisonPullback B S hS 𝒴)
-    (stackModulesEtaleComparisonCounitIso B S hS 𝒴)
-    (stackModulesDirectImageEtaleComparisonIso B S hS f) hF i
+    (Stacks.AlgebraicGeometry.Stack.stackModuleDirectImage B S hS f .fppf) (Stacks.AlgebraicGeometry.Stack.stackModuleDirectImage B S hS f .etale)
+    (Stacks.AlgebraicGeometry.Stack.stackModulesEtaleComparison B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.stackModulesEtaleComparison B S hS 𝒴)
+    (Stacks.AlgebraicGeometry.Stack.stackModulesEtaleComparisonPullback B S hS 𝒴)
+    (Stacks.AlgebraicGeometry.Stack.stackModulesEtaleComparisonCounitIso B S hS 𝒴)
+    (Stacks.AlgebraicGeometry.Stack.stackModulesDirectImageEtaleComparisonIso B S hS f) hF i
   exact key
 
 end AlgebraicGeometry.Stack

@@ -91,7 +91,8 @@ this file.
 * [Stacks Project, Tag 0653](https://stacks.math.columbia.edu/tag/0653)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace StacksDraft.TorAmplitude
 
@@ -394,7 +395,7 @@ public theorem isIso_termwiseDerivedCounit_app_of_flat {S : Type w} [CommRing S]
     IsIso ((termwiseDerivedCounit N).app P) := by
   obtain ⟨d, hd⟩ := hbounded
   have hPLE : P.IsStrictlyLE d := (CochainComplex.isStrictlyLE_iff P d).2 hd
-  have hPKF : P.KFlat := CochainComplex.KFlat.kFlat_of_flat P d
+  have hPKF : (Stacks.CochainComplex.KFlat P) := CochainComplex.KFlat.kFlat_of_flat P d
   obtain ⟨P', m, π, hP'LE, hP'proj, hπ⟩ := exists_projective_resolution P d
   have : P'.IsKProjective := CochainComplex.isKProjective_of_projective P' m
   have h1 : IsIso ((termwiseDerivedCounit N).app P') := isIso_termwiseDerivedCounit_app N P'
@@ -534,3 +535,4 @@ public theorem cokernel_flat_of_torAmplitude
 end
 
 end StacksDraft.TorAmplitude
+end Stacks

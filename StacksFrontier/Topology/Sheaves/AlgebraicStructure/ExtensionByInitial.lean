@@ -55,7 +55,8 @@ sheaf of algebraic structures in Stacks (Section 0071).
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite TopCat.Presheaf
+namespace Stacks
+open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite _root_.TopCat.Presheaf
   TopCat.Presheaf.ExtensionByInitial Stacks.Topology
 
 universe v u
@@ -117,10 +118,10 @@ theorem isIso_stalkFunctor_map_toSheafify (P : TopCat.Presheaf S.C X) (x : X) :
       rw [← J.whiskerRight_toSheafify_sheafifyCompIso_hom, Category.assoc, Iso.hom_inv_id,
         Category.comp_id]
     have h2 : J.toSheafify (P ⋙ S.F) =
-        toSheafify J (P ⋙ S.F) ≫ (plusPlusIsoSheafify J (Type v) (P ⋙ S.F)).inv := by
+        CategoryTheory.toSheafify J (P ⋙ S.F) ≫ (plusPlusIsoSheafify J (Type v) (P ⋙ S.F)).inv := by
       rw [← toSheafify_plusPlusIsoSheafify_hom, Category.assoc, Iso.hom_inv_id,
         Category.comp_id]
-    have h3 : IsIso ((TopCat.Presheaf.stalkFunctor (Type v) x).map (toSheafify J (P ⋙ S.F))) :=
+    have h3 : IsIso ((TopCat.Presheaf.stalkFunctor (Type v) x).map (CategoryTheory.toSheafify J (P ⋙ S.F))) :=
       TopCat.Presheaf.stalkFunctor_map_unit_toSheafify_isIso x (Type v) (P ⋙ S.F)
     change IsIso ((TopCat.Presheaf.stalkFunctor (Type v) x).map
       (Functor.whiskerRight (J.toSheafify P) S.F))
@@ -151,13 +152,13 @@ variable [HasInitial S.C] {X} (U : Opens X)
 object `j_{p!}` is a left adjoint of the restriction functor `j_p`. -/
 @[stacks 00A6 "(1) j_{p!} is a left adjoint to the restriction functor j_p"]
 noncomputable def extendByInitialAdjunction :
-    extendByInitialFunctor (C := S.C) U ⊣ restrictToOpen U :=
+    TopCat.Presheaf.extendByInitialFunctor (C := S.C) U ⊣ TopCat.Presheaf.restrictToOpen U :=
   TopCat.Presheaf.extendByInitialAdjunction U
 
 /-- **Stacks 00A6 (4).** On presheaves of algebraic structures on `U`, `j_p j_{p!} = id`. -/
 @[stacks 00A6 "(4) on presheaves of algebraic structures on U we have j_p j_{p!} = id"]
 noncomputable def restrictExtendByInitialIso :
-    extendByInitialFunctor (C := S.C) U ⋙ restrictToOpen U ≅ 𝟭 (TopCat.Presheaf S.C (sp U)) :=
+    TopCat.Presheaf.extendByInitialFunctor (C := S.C) U ⋙ TopCat.Presheaf.restrictToOpen U ≅ 𝟭 (TopCat.Presheaf S.C (sp U)) :=
   TopCat.Presheaf.restrictExtendByInitialIso U
 
 /-- **Extension by the initial object of a sheaf of algebraic structures.** For `(C, F)` a type
@@ -168,7 +169,7 @@ applied twice, which exists for every type of algebraic structure, so no sheafif
 hypothesis on `C` is made. -/
 @[stacks 00A4 "(4)"]
 noncomputable def extendByInitialSheaf : TopCat.Sheaf S.C (sp U) ⥤ TopCat.Sheaf S.C X :=
-  sheafToPresheaf _ _ ⋙ extendByInitialFunctor U ⋙ S.sheafifyFunctor X
+  sheafToPresheaf _ _ ⋙ TopCat.Presheaf.extendByInitialFunctor U ⋙ S.sheafifyFunctor X
 
 /-- **Stacks 00A6 (2).** `j_!` is a left adjoint of the restriction `j^{-1} : Sh(X, C) ⥤ Sh(U, C)`,
 `𝓖 ↦ 𝓖|_U`: `Mor(j_!𝓕, 𝓖) = Mor(𝓕, 𝓖|_U)` bifunctorially in `𝓕` and `𝓖`. -/
@@ -207,13 +208,13 @@ noncomputable def restrictExtendByInitialSheafIso :
 /-- The stalk of `j_{p!}𝓕` at a point outside `U` is initial: every open neighbourhood of the
 point is not contained in `U`, so the colimit is over initial objects. -/
 noncomputable def isInitialStalkExtendByInitial (F : TopCat.Presheaf S.C (sp U)) {x : X}
-    (hx : x ∉ U) : IsInitial ((CategoryStalk.stalkFunctor S.C x).obj (extendByInitial U F)) := by
+    (hx : x ∉ U) : IsInitial ((CategoryStalk.stalkFunctor S.C x).obj (TopCat.Presheaf.extendByInitial U F)) := by
   haveI : HasColimitsOfShape (OpenNhds x)ᵒᵖ S.C :=
     HasFilteredColimitsOfSize.HasColimitsOfShape (OpenNhds x)ᵒᵖ
   have hD : ∀ V : (OpenNhds x)ᵒᵖ,
-      IsInitial (((OpenNhds.inclusion x).op ⋙ extendByInitial U F).obj V) := fun V =>
+      IsInitial (((OpenNhds.inclusion x).op ⋙ TopCat.Presheaf.extendByInitial U F).obj V) := fun V =>
     isInitial_obj U F fun hle => hx (hle V.unop.property)
-  change IsInitial (colimit ((OpenNhds.inclusion x).op ⋙ extendByInitial U F))
+  change IsInitial (colimit ((OpenNhds.inclusion x).op ⋙ TopCat.Presheaf.extendByInitial U F))
   exact IsInitial.ofUniqueHom
     (fun Y => colimit.desc _
       { pt := Y
@@ -224,13 +225,13 @@ noncomputable def isInitialStalkExtendByInitial (F : TopCat.Presheaf S.C (sp U))
 /-- The stalk of `j_{p!}𝓕` at a point `y ∈ U` is the stalk of `𝓕` at `y`: the open
 neighbourhoods of `y` contained in `U` are cofinal, and on them `j_{p!}𝓕` is `𝓕`. -/
 noncomputable def stalkExtendByInitialIso (F : TopCat.Presheaf S.C (sp U)) (y : sp U) :
-    (CategoryStalk.stalkFunctor S.C y.val).obj (extendByInitial U F) ≅
+    (CategoryStalk.stalkFunctor S.C y.val).obj (TopCat.Presheaf.extendByInitial U F) ≅
       (CategoryStalk.stalkFunctor S.C y).obj F := by
   haveI : HasColimitsOfShape (OpenNhds y.val)ᵒᵖ S.C :=
     HasFilteredColimitsOfSize.HasColimitsOfShape (OpenNhds y.val)ᵒᵖ
   haveI : (nhdsLift' X U y.val y.property).op.Final := Functor.final_op_of_initial _
   exact (Functor.Final.colimitIso (nhdsLift' X U y.val y.property).op
-      ((OpenNhds.inclusion y.val).op ⋙ extendByInitial U F)).symm ≪≫
+      ((OpenNhds.inclusion y.val).op ⋙ TopCat.Presheaf.extendByInitial U F)).symm ≪≫
     (CategoryStalk.stalkFunctor S.C y).mapIso (restrictExtendIso U F)
 
 /-- **Stacks 00A6 (3), points outside `U`.** For a sheaf `𝓕` of algebraic structures on `U`
@@ -362,3 +363,4 @@ theorem extendByInitialSheaf_full_faithful_and_mem_essImage_iff :
     exact (S.extendByInitialSheafAdjunction U).mem_essImage_of_counit_isIso G
 
 end AlgebraicStructureType
+end Stacks

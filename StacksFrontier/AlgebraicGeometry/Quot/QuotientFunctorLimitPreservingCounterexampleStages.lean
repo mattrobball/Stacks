@@ -39,11 +39,13 @@ lifted to the universe of the schemes with `ULift`.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Polynomial
 
 universe u
 
 namespace AlgebraicGeometry.QuotientFunctorCounterexample
+open scoped _root_.AlgebraicGeometry
 
 /-- The polynomial ring `ℚ[t]` is countable. -/
 theorem countable_polynomial : Countable ℚ[X] := by
@@ -408,3 +410,4 @@ def isColimitFractionCocone : IsColimit fractionCocone.{u} := by
     rw [this]
 
 end AlgebraicGeometry.QuotientFunctorCounterexample
+end Stacks

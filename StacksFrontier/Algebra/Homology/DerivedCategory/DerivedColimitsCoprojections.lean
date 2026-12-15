@@ -28,11 +28,12 @@ The two predicates differ only in how the second map of the defining triangle is
 `Sigma.desc` of the `Q(ιₙ)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
-open CategoryTheory Limits Pretriangulated
+open _root_.CategoryTheory Limits Pretriangulated
 
 /-- **Stacks 0949 with the coprojections of the derived colimit named.** Let `A` be an abelian
 category in which colimits over `ℕ` exist and are exact and let `L : ℕ ⥤ CochainComplex A ℤ` be a
@@ -57,13 +58,14 @@ theorem DerivedCategory.isHomotopyColimitWithCoprojections_Q_obj_colimit
     [HasColimitsOfShape ℕ A] [HasExactColimitsOfShape ℕ A] (L : ℕ ⥤ CochainComplex A ℤ)
     [HasCoproduct (L ⋙ DerivedCategory.Q).obj] :
     ∃ c : DerivedCategory.Q.obj (colimit L) ⟶ (∐ (L ⋙ DerivedCategory.Q).obj)⟦(1 : ℤ)⟧,
-      IsHomotopyColimitWithCoprojections (L ⋙ DerivedCategory.Q)
+      CategoryTheory.Pretriangulated.IsHomotopyColimitWithCoprojections (L ⋙ DerivedCategory.Q)
         (DerivedCategory.Q.obj (colimit L))
         (fun n => DerivedCategory.Q.map (colimit.ι L n)) c := by
   obtain ⟨p, q, hT, hp⟩ := DerivedCategory.isHomotopyColimitWith_Q_obj_colimit L
   obtain rfl : p = Sigma.desc (f := (L ⋙ DerivedCategory.Q).obj)
       fun n => DerivedCategory.Q.map (colimit.ι L n) :=
     Sigma.hom_ext _ _ fun n => by rw [Sigma.ι_comp_desc]; exact hp n
-  exact ⟨q, isHomotopyColimitWithCoprojections_of_distTriang _ _ hT⟩
+  exact ⟨q, CategoryTheory.Pretriangulated.isHomotopyColimitWithCoprojections_of_distTriang _ _ hT⟩
 
 end
+end Stacks

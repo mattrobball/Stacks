@@ -39,24 +39,26 @@ records how it meets the minimal primes:
 * [Stacks Project, Tag 01J7](https://stacks.math.columbia.edu/tag/01J7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Generic points of a scheme and maximal generizations -/
 
 /-- The image of a minimal prime of a local ring of a scheme is a generic point of an irreducible
 component. -/
-theorem fromSpecStalk_mem_genericPoints {T : Scheme.{u}} (x : T)
+theorem fromSpecStalk_mem_genericPoints {T : AlgebraicGeometry.Scheme.{u}} (x : T)
     (p : PrimeSpectrum (T.presheaf.stalk x)) (hp : p.asIdeal ∈ minimalPrimes (T.presheaf.stalk x)) :
     T.fromSpecStalk x p ∈ genericPoints T :=
   TopologicalSpace.mem_genericPoints_of_forall_specializes_eq
@@ -64,12 +66,12 @@ theorem fromSpecStalk_mem_genericPoints {T : Scheme.{u}} (x : T)
 
 /-- A prime of a local ring of a scheme whose image is a generic point of an irreducible
 component is a minimal prime. -/
-theorem mem_minimalPrimes_of_fromSpecStalk_mem_genericPoints {T : Scheme.{u}} (x : T)
+theorem mem_minimalPrimes_of_fromSpecStalk_mem_genericPoints {T : AlgebraicGeometry.Scheme.{u}} (x : T)
     (p : PrimeSpectrum (T.presheaf.stalk x)) (hp : T.fromSpecStalk x p ∈ genericPoints T) :
     p.asIdeal ∈ minimalPrimes (T.presheaf.stalk x) := by
-  have hpx : T.fromSpecStalk x p ⤳ x := (Scheme.range_fromSpecStalk (x := x)).subset ⟨p, rfl⟩
+  have hpx : T.fromSpecStalk x p ⤳ x := (AlgebraicGeometry.Scheme.range_fromSpecStalk (x := x)).subset ⟨p, rfl⟩
   obtain ⟨q, hq, hqp⟩ := (Stacks.Chow.bijOn_fromSpecStalk_minimalPrimes_bot x).surjOn
-    ⟨hpx, forall_specializes_eq_of_mem_genericPoints hp⟩
+    ⟨hpx, TopologicalSpace.forall_specializes_eq_of_mem_genericPoints hp⟩
   exact (T.fromSpecStalk x).isEmbedding.injective hqp ▸ hq
 
 /-! ### Generic points of a chart -/
@@ -174,7 +176,7 @@ theorem fromSpecStalk_comap_closedSubspaceBaseChangeStalkMap (U : SmallEtale B S
       closedSubspaceBaseChangeChartProj B S hS hX W.subspace W.isClosedSubspace U
         ((chartScheme (closedSubspaceBaseChangeChart B S hS hX W.subspace W.isClosedSubspace
           U)).fromSpecStalk q p') :=
-  congrArg (fun φ => φ.base p') (Scheme.SpecMap_stalkMap_fromSpecStalk
+  congrArg (fun φ => φ.base p') (AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk
     (closedSubspaceBaseChangeChartProj B S hS hX W.subspace W.isClosedSubspace U) (x := q))
 
 include hXdec hWcomp in
@@ -207,9 +209,9 @@ theorem nonZeroDivisors_le_comap_closedSubspaceBaseChangeStalkMap (U : SmallEtal
     ((chartScheme U).presheaf.stalk u)⁰ ≤
       ((chartScheme (closedSubspaceBaseChangeChart B S hS hX W.subspace W.isClosedSubspace
         U)).presheaf.stalk q)⁰.comap (closedSubspaceBaseChangeStalkMap B S hS hX W U u q hq) := by
-  have : IsReduced (chartScheme (closedSubspaceBaseChangeChart B S hS hX W.subspace
+  have : AlgebraicGeometry.IsReduced (chartScheme (closedSubspaceBaseChangeChart B S hS hX W.subspace
       W.isClosedSubspace U)) :=
-    (exists_atlas_iff_forall_etale B S hS W.subspace.toFunctor (fun Y : Scheme.{u} => IsReduced Y)
+    (exists_atlas_iff_forall_etale B S hS W.subspace.toFunctor (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y)
       W.isClosedSubspace.1).mp W.isIntegralSpace.1 _ _
       (closedSubspaceBaseChangeChart B S hS hX W.subspace W.isClosedSubspace U).property
   exact fun x hx => mem_nonZeroDivisors_of_forall_notMem_minimalPrimes fun J hJ hxJ =>
@@ -244,11 +246,11 @@ theorem ker_closedSubspaceBaseChangeStalkMap_le_iff (U : SmallEtale B S hS X)
   · rintro ⟨Q, hQ⟩
     have hspec : (chartScheme U).fromSpecStalk _ p ⤳
         closedSubspaceBaseChangeChartProj B S hS hX W.subspace W.isClosedSubspace U q :=
-      Scheme.range_fromSpecStalk.subset ⟨p, rfl⟩
+      AlgebraicGeometry.Scheme.range_fromSpecStalk.subset ⟨p, rfl⟩
     rw [← hQ] at hspec
     obtain ⟨p', rfl⟩ : Q ∈ Set.range ((chartScheme (closedSubspaceBaseChangeChart B S hS hX
         W.subspace W.isClosedSubspace U)).fromSpecStalk q) := by
-      rw [Scheme.range_fromSpecStalk]
+      rw [AlgebraicGeometry.Scheme.range_fromSpecStalk]
       exact ((closedSubspaceBaseChangeChartProj B S hS hX W.subspace W.isClosedSubspace
         U).isClosedEmbedding.isInducing.specializes_iff).mp hspec
     have heq : PrimeSpectrum.comap ((closedSubspaceBaseChangeChartProj B S hS hX W.subspace
@@ -263,7 +265,7 @@ theorem ker_closedSubspaceBaseChangeStalkMap_le_iff (U : SmallEtale B S hS X)
 /-- The localization of a local ring of a scheme at a prime has the length of the local ring at
 the image of that prime: the canonical morphism `Spec 𝒪_{T, x} ⟶ T` is an isomorphism on stalks
 (`AlgebraicGeometry.isIso_stalkMap_fromSpecStalk`). -/
-theorem length_localizationAtPrime_eq_length_stalk_fromSpecStalk {T : Scheme.{u}} (x : T)
+theorem length_localizationAtPrime_eq_length_stalk_fromSpecStalk {T : AlgebraicGeometry.Scheme.{u}} (x : T)
     (p : PrimeSpectrum (T.presheaf.stalk x)) :
     Module.length (Localization.AtPrime p.asIdeal) (Localization.AtPrime p.asIdeal) =
       Module.length (T.presheaf.stalk (T.fromSpecStalk x p))
@@ -271,7 +273,7 @@ theorem length_localizationAtPrime_eq_length_stalk_fromSpecStalk {T : Scheme.{u}
   have : IsIso ((T.fromSpecStalk x).stalkMap p) := isIso_stalkMap_fromSpecStalk x p
   let e : T.presheaf.stalk (T.fromSpecStalk x p) ≃+* Localization.AtPrime p.asIdeal :=
     (asIso ((T.fromSpecStalk x).stalkMap p)).commRingCatIsoToRingEquiv.trans
-      (Spec.stalkIso (CommRingCat.of (T.presheaf.stalk x)) p).commRingCatIsoToRingEquiv
+      (AlgebraicGeometry.Spec.stalkIso (CommRingCat.of (T.presheaf.stalk x)) p).commRingCatIsoToRingEquiv
   exact (length_self_eq_of_ringEquiv (RingHom.id _) rfl e).symm
 
 include hX in
@@ -294,3 +296,4 @@ theorem minimalPrimeLength_eq_toNat_geometricLength (U : SmallEtale B S hS X) (u
 end AlgebraicGeometry.Space
 
 end
+end Stacks

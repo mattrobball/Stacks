@@ -39,13 +39,15 @@ presheaf level.
 * [Stacks Project, Tag 076T](https://stacks.math.columbia.edu/tag/076T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
 
@@ -63,38 +65,39 @@ This is `CategoryTheory.unit_conjugateEquiv` at
 composite units unfolded and the comparison of the composite restrictions evaluated at `⊤` by
 `AlgebraicGeometry.SmallEtale.restrictModuleBaseChangeIso_inv_app_app`. -/
 public theorem associatedModuleBaseChangeIso_inv_unit_sections_top (𝓖 : Y.obj.Modules) :
-    (Scheme.Modules.Hom.app
-          ((Scheme.Modules.pullbackPushforwardAdjunction (schemeHom B a)).unit.app 𝓖) ⊤ ≫
-        Scheme.Modules.Hom.app
-          ((Scheme.Modules.pushforward (schemeHom B a)).map
+    (AlgebraicGeometry.Scheme.Modules.Hom.app
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (schemeHom B a)).unit.app 𝓖) ⊤ ≫
+        AlgebraicGeometry.Scheme.Modules.Hom.app
+          ((AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).map
             ((associatedModuleAdjunction B X.obj X.property).unit.app
-              ((Scheme.Modules.pullback (schemeHom B a)).obj 𝓖))) ⊤) ≫
+              ((AlgebraicGeometry.Scheme.Modules.pullback (schemeHom B a)).obj 𝓖))) ⊤) ≫
       ((associatedModule B X.obj X.property).obj
-          ((Scheme.Modules.pullback (schemeHom B a)).obj 𝓖)).val.presheaf.map
+          ((AlgebraicGeometry.Scheme.Modules.pullback (schemeHom B a)).obj 𝓖)).val.presheaf.map
         ((baseChangeOpensIso B a).inv.app ⊤).op =
-    (Scheme.Modules.Hom.app
+    (AlgebraicGeometry.Scheme.Modules.Hom.app
           ((associatedModuleAdjunction B Y.obj Y.property).unit.app 𝓖) ⊤ ≫
-        Scheme.Modules.Hom.app
+        AlgebraicGeometry.Scheme.Modules.Hom.app
           ((restrictModule B Y.obj Y.property).map
             ((SheafOfModules.pullbackPushforwardAdjunction.{u}
                 (smallEtaleStructureMapRing B a)).unit.app
               ((associatedModule B Y.obj Y.property).obj 𝓖))) ⊤) ≫
-      Scheme.Modules.Hom.app
+      AlgebraicGeometry.Scheme.Modules.Hom.app
         ((restrictModule B Y.obj Y.property).map
           ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).map
             ((associatedModuleBaseChangeIso B a).inv.app 𝓖))) ⊤ := by
   have key := CategoryTheory.unit_conjugateEquiv
-    ((Scheme.Modules.pullbackPushforwardAdjunction (schemeHom B a)).comp
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (schemeHom B a)).comp
       (associatedModuleAdjunction B X.obj X.property))
     ((associatedModuleAdjunction B Y.obj Y.property).comp
       (SheafOfModules.pullbackPushforwardAdjunction.{u} (smallEtaleStructureMapRing B a)))
     (associatedModuleBaseChangeIso B a).inv 𝓖
   rw [conjugateEquiv_associatedModuleBaseChangeIso_inv] at key
-  have key2 := congrArg (fun t => Scheme.Modules.Hom.app t (⊤ : Y.obj.Opens)) key
-  simp only [Adjunction.comp_unit_app, Scheme.Modules.Hom.comp_app, Functor.comp_map,
+  have key2 := congrArg (fun t => AlgebraicGeometry.Scheme.Modules.Hom.app t (⊤ : Y.obj.Opens)) key
+  simp only [Adjunction.comp_unit_app, AlgebraicGeometry.Scheme.Modules.Hom.comp_app, Functor.comp_map,
     Functor.comp_obj, restrictModuleBaseChangeIso_inv_app_app] at key2
   exact key2
 
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

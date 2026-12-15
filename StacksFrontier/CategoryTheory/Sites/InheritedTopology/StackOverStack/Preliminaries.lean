@@ -26,9 +26,11 @@ morphism presheaves along a 1-morphism of fibred categories.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃ ua ub va vb
 
@@ -40,7 +42,7 @@ variable {𝒞 : Type u₁} {𝒳 : Type u₂} {𝒴 : Type u₃} [Category.{v�
 /-- Every morphism into `p.obj a` has a strongly cartesian lift into `a`. -/
 private lemma exists_isStronglyCartesian_isHomLift (p : 𝒳 ⥤ 𝒞) [p.IsFibered] {a : 𝒳} {V : 𝒞}
     (f : V ⟶ p.obj a) : ∃ (c : 𝒳) (h : c ⟶ a), p.IsStronglyCartesian f h ∧ p.IsHomLift f h := by
-  obtain ⟨c, h, hc⟩ := IsPreFibered.exists_isCartesian' (p := p) (a := a) f
+  obtain ⟨c, h, hc⟩ := Functor.IsPreFibered.exists_isCartesian' (p := p) (a := a) f
   have : p.IsCartesian f h := hc
   exact ⟨c, h, inferInstance, inferInstance⟩
 
@@ -58,9 +60,9 @@ lemma comp_cart (p : 𝒳 ⥤ 𝒞) (q : 𝒴 ⥤ 𝒳) [p.IsFibered] [q.IsFiber
     IsStronglyCartesian.comp_functor q p ((q ⋙ p).map θ) (q.map θ₀) θ₀
   obtain ⟨α, hαlift, hα⟩ :
     ∃ α : y' ≅ y₀, (q ⋙ p).IsHomLift (𝟙 (p.obj (q.obj y'))) α.hom ∧ α.hom ≫ θ₀ = θ :=
-    ⟨IsCartesian.domainUniqueUpToIso (q ⋙ p) ((q ⋙ p).map θ) θ₀ θ,
-      IsCartesian.domainUniqueUpToIso_inv_isHomLift (q ⋙ p) ((q ⋙ p).map θ) θ₀ θ,
-      IsCartesian.fac (q ⋙ p) ((q ⋙ p).map θ) θ₀ θ⟩
+    ⟨Functor.IsCartesian.domainUniqueUpToIso (q ⋙ p) ((q ⋙ p).map θ) θ₀ θ,
+      Functor.IsCartesian.domainUniqueUpToIso_inv_isHomLift (q ⋙ p) ((q ⋙ p).map θ) θ₀ θ,
+      Functor.IsCartesian.fac (q ⋙ p) ((q ⋙ p).map θ) θ₀ θ⟩
   have hqα : q.map α.hom ≫ q.map θ₀ = q.map θ := by rw [← q.map_comp, hα]
   have : (q ⋙ p).IsHomLift (𝟙 (p.obj (q.obj y'))) α.hom := hαlift
   have : p.IsHomLift (𝟙 (p.obj (q.obj y'))) (q.map α.hom) :=
@@ -123,7 +125,7 @@ uniquely through that lift by a morphism lying over an identity. -/
 lemma factor_over_cart (p : 𝒳 ⥤ 𝒞) {V U : 𝒞} (f : V ⟶ U) {b a c : 𝒳} (β : b ⟶ a)
     [p.IsStronglyCartesian f β] (h : c ⟶ a) [p.IsHomLift f h] :
     ∃! δ : c ⟶ b, p.IsHomLift (𝟙 V) δ ∧ δ ≫ β = h :=
-  IsStronglyCartesian.universal_property p f β (𝟙 V) f (by simp) h
+  Functor.IsStronglyCartesian.universal_property p f β (𝟙 V) f (by simp) h
 
 /-- The morphism induced between two strongly cartesian lifts whose base morphisms are composable
 is itself strongly cartesian. -/
@@ -132,7 +134,7 @@ private lemma isStronglyCartesian_induced (p : 𝒳 ⥤ 𝒞) {W V U : 𝒞} (k 
     [p.IsStronglyCartesian (k ≫ f) γ] (δ : c ⟶ b) [p.IsHomLift k δ] (hδ : δ ≫ β = γ) :
     p.IsStronglyCartesian k δ := by
   have : p.IsStronglyCartesian (k ≫ f) (δ ≫ β) := hδ ▸ inferInstance
-  exact IsStronglyCartesian.of_comp p (f := k) (g := f) (φ := δ) (ψ := β)
+  exact Functor.IsStronglyCartesian.of_comp p (f := k) (g := f) (φ := δ) (ψ := β)
 
 section AbstractSheaf
 
@@ -208,3 +210,4 @@ end Comparison
 end Prelude
 
 end CategoryTheory.Functor
+end Stacks

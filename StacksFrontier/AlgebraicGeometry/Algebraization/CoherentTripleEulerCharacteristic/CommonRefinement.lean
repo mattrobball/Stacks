@@ -94,12 +94,13 @@ lemma closedFibreAdjunctionMap_comp
     (closedImmersion A f)).homEquiv_naturality_left g α
 
 lemma isCoherent_biprod {X : Scheme.{u}} (F G : X.Modules)
-    (hF : F.IsCoherent) (hG : G.IsCoherent) : (F ⊞ G).IsCoherent :=
-  (_root_.SheafOfModules.isCoherent_iff _).mpr
+    (hF : Root.SheafOfModules.IsCoherent F) (hG : Root.SheafOfModules.IsCoherent G) :
+    Root.SheafOfModules.IsCoherent (F ⊞ G : X.Modules) :=
+  (SheafOfModules.isCoherent_iff _).mpr
     (Stacks.SheafOfModules.isCoherent_X₂_of_shortExact
       (ShortComplex.Splitting.ofHasBinaryBiproduct F G).shortExact
-      ((_root_.SheafOfModules.isCoherent_iff F).mp hF)
-      ((_root_.SheafOfModules.isCoherent_iff G).mp hG))
+      ((SheafOfModules.isCoherent_iff F).mp hF)
+      ((SheafOfModules.isCoherent_iff G).mp hG))
 
 lemma isIso_restrict_kernel_ι_of_map_eq_zero {X Y : Scheme.{u}}
     (f : X ⟶ Y) [IsOpenImmersion f] {F G : Y.Modules} (φ : F ⟶ G)
@@ -452,7 +453,7 @@ private lemma exists_coherent_refinement_over_puncturedSpectrum
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     (f : A) (T : CoherentTriple A f) (P Q : PreparedExtension A f T) :
     ∃ (G : (baseScheme A).Modules) (a : G ⟶ P.F') (b : G ⟶ Q.F'),
-      G.IsCoherent ∧
+      (Root.SheafOfModules.IsCoherent G) ∧
       (∀ V : (baseScheme A).Opens,
         IsSMulRegular Γ(G, V) ((baseScheme A).presheaf.map
           (homOfLE (le_top : V ≤ ⊤)).op
@@ -478,15 +479,17 @@ private lemma exists_coherent_refinement_over_puncturedSpectrum
   let a : G ⟶ P.F' := kernel.ι d ≫ biprod.fst
   let b : G ⟶ Q.F' := kernel.ι d ≫ biprod.snd
   have : IsLocallyNoetherian (baseScheme A) := inferInstance
-  have : P.F'.IsCoherent := P.coherent
-  have : Q.F'.IsCoherent := Q.coherent
-  have : T.F.IsCoherent := T.coherent_F
+  have : (Root.SheafOfModules.IsCoherent P.F') := P.coherent
+  have : (Root.SheafOfModules.IsCoherent Q.F') := Q.coherent
+  have : (Root.SheafOfModules.IsCoherent T.F) := T.coherent_F
   have : T.F.IsQuasicoherent := isQuasicoherent_of_isCoherent T.F
-  have : (P.F' ⊞ Q.F').IsCoherent := isCoherent_biprod _ _ P.coherent Q.coherent
-  have : (P.F' ⊞ Q.F').IsQuasicoherent := isQuasicoherent_of_isCoherent _
+  have hcohBiprod : Root.SheafOfModules.IsCoherent (P.F' ⊞ Q.F' : (baseScheme A).Modules) :=
+    isCoherent_biprod _ _ P.coherent Q.coherent
+  have : (P.F' ⊞ Q.F').IsQuasicoherent :=
+    @isQuasicoherent_of_isCoherent _ _ _ (P.F' ⊞ Q.F' : (baseScheme A).Modules) hcohBiprod
   have : ((Scheme.Modules.pushforward j).obj T.F).IsQuasicoherent := inferInstance
   have : G.IsQuasicoherent := inferInstance
-  have hcoh : G.IsCoherent :=
+  have hcoh : (Root.SheafOfModules.IsCoherent G) :=
     StacksDraft.AlgebraicGeometry.CoherentSubquotients.QuasicoherentSubmodule.isCoherent_of_mono
       (kernel.ι d)
   have hright : IsIso (R.map right) :=
@@ -510,7 +513,7 @@ power of the maximal ideal: the submodule form of
 `Stacks.Algebraization.maximalIdealPower_smul_eq_bot_of_isZero_restrict`. -/
 lemma maximalIdealPower_smul_top_eq_bot
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    (F : (baseScheme A).Modules) (hcoh : _root_.SheafOfModules.IsCoherent F)
+    (F : (baseScheme A).Modules) (hcoh : Root.SheafOfModules.IsCoherent F)
     (hF : IsZero ((Scheme.Modules.restrictFunctor
       (Stacks.Divisors.puncturedSpectrum A).ι).obj F)) :
     ∃ n : ℕ, IsLocalRing.maximalIdeal A ^ n •
@@ -524,7 +527,7 @@ lemma exists_compatible_coherent_refinement
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     (f : A) (T : CoherentTriple A f) (P Q : PreparedExtension A f T) :
     ∃ (G : (baseScheme A).Modules) (a : G ⟶ P.F') (b : G ⟶ Q.F'),
-      G.IsCoherent ∧
+      (Root.SheafOfModules.IsCoherent G) ∧
       (∀ V : (baseScheme A).Opens,
         IsSMulRegular Γ(G, V) ((baseScheme A).presheaf.map
           (homOfLE (le_top : V ≤ ⊤)).op
@@ -548,13 +551,13 @@ lemma exists_compatible_coherent_refinement
   let R := Scheme.Modules.restrictFunctor j
   let δ := L.map a ≫ P.alpha₀' - L.map b ≫ Q.alpha₀'
   let d := closedFibreAdjunctionMap A f δ
-  have : H.IsCoherent := hH
-  have : T.F₀.IsCoherent := T.coherent_F₀
+  have : (Root.SheafOfModules.IsCoherent H) := hH
+  have : (Root.SheafOfModules.IsCoherent T.F₀) := T.coherent_F₀
   have : T.F₀.IsQuasicoherent := isQuasicoherent_of_isCoherent _
   have : IsClosedImmersion i := IsClosedImmersion.spec_of_surjective
     (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {f}))) Ideal.Quotient.mk_surjective
   have : IsFinite i := inferInstance
-  have : ((Scheme.Modules.pushforward i).obj T.F₀).IsCoherent := inferInstance
+  have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj T.F₀)) := inferInstance
   have hδ : (Scheme.Modules.restrictFunctor j₀).map δ = 0 := by
     have heq := preparedExtension_closedFibreMap_restrict_eq A P Q a b hopen
     have e := Scheme.Modules.restrictFunctorIsoPullback j₀
@@ -566,7 +569,7 @@ lemma exists_compatible_coherent_refinement
   have hd : R.map d = 0 := restrict_closedFibreAdjunctionMap_eq_zero A f δ hδ
   let G := kernel d
   let c : G ⟶ H := kernel.ι d
-  have : G.IsCoherent := SheafOfModules.kernel_isCoherent d
+  have : (Root.SheafOfModules.IsCoherent G) := SheafOfModules.kernel_isCoherent d
   have hc : IsIso (R.map c) := isIso_restrict_kernel_ι_of_map_eq_zero j d hd
   have hclosed : L.map (c ≫ a) ≫ P.alpha₀' = L.map (c ≫ b) ≫ Q.alpha₀' := by
     apply sub_eq_zero.mp

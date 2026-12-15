@@ -49,19 +49,21 @@ object in the same way.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Splitting a scheme over a coproduct -/
 
 /-- A scheme `T` with a morphism `t : T ⟶ A ⨿ B` is the disjoint union of the pullbacks of the
 two summands. -/
-def isColimitPullbackCoprod {T A B : Scheme.{u}} (t : T ⟶ A ⨿ B) :
+def isColimitPullbackCoprod {T A B : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ A ⨿ B) :
     IsColimit (BinaryCofan.mk (pullback.fst t (coprod.inl : A ⟶ A ⨿ B))
       (pullback.fst t (coprod.inr : B ⟶ A ⨿ B))) :=
   Classical.choice <| ((BinaryCofan.isVanKampen_iff _).mp
@@ -74,14 +76,14 @@ def isColimitPullbackCoprod {T A B : Scheme.{u}} (t : T ⟶ A ⨿ B) :
 
 /-- On the pullback of the first summand of `Y ⨿ Y`, the two maps `coprod.desc (𝟙 Y) (𝟙 Y)`
 and `coprod.desc (𝟙 Y) σ` agree. -/
-lemma pullback_fst_inl_comp_coprodDesc {T Y : Scheme.{u}} (σ : Y ⟶ Y) (t : T ⟶ Y ⨿ Y) :
+lemma pullback_fst_inl_comp_coprodDesc {T Y : AlgebraicGeometry.Scheme.{u}} (σ : Y ⟶ Y) (t : T ⟶ Y ⨿ Y) :
     pullback.fst t (coprod.inl : Y ⟶ Y ⨿ Y) ≫ t ≫ coprod.desc (𝟙 Y) (𝟙 Y) =
       pullback.fst t (coprod.inl : Y ⟶ Y ⨿ Y) ≫ t ≫ coprod.desc (𝟙 Y) σ := by
   simp only [pullback.condition_assoc, coprod.inl_desc]
 
 /-- On the pullback of the second summand of `Y ⨿ Y`, `coprod.desc (𝟙 Y) (𝟙 Y)` followed by
 `σ` is `coprod.desc (𝟙 Y) σ`. -/
-lemma pullback_fst_inr_comp_coprodDesc {T Y : Scheme.{u}} (σ : Y ⟶ Y) (t : T ⟶ Y ⨿ Y) :
+lemma pullback_fst_inr_comp_coprodDesc {T Y : AlgebraicGeometry.Scheme.{u}} (σ : Y ⟶ Y) (t : T ⟶ Y ⨿ Y) :
     pullback.fst t (coprod.inr : Y ⟶ Y ⨿ Y) ≫ t ≫ coprod.desc (𝟙 Y) (𝟙 Y) ≫ σ =
       pullback.fst t (coprod.inr : Y ⟶ Y ⨿ Y) ≫ t ≫ coprod.desc (𝟙 Y) σ := by
   simp only [pullback.condition_assoc, coprod.inr_desc, coprod.inr_desc_assoc, Category.id_comp]
@@ -90,11 +92,11 @@ lemma pullback_fst_inr_comp_coprodDesc {T Y : Scheme.{u}} (σ : Y ⟶ Y) (t : T 
 `(𝟙, 𝟙)` and `(𝟙, σ)`, then two morphisms out of a scheme carrying maps `u v : T ⟶ Y` which
 agree over `S` are equal as soon as they agree after every base change on which `u = v` and
 after every base change on which `u ≫ σ = v`. -/
-lemma hom_ext_of_isPullback_coprodDesc {Y S : Scheme.{u}} {π : Y ⟶ S} {σ : Y ⟶ Y}
+lemma hom_ext_of_isPullback_coprodDesc {Y S : AlgebraicGeometry.Scheme.{u}} {π : Y ⟶ S} {σ : Y ⟶ Y}
     (hπ : IsPullback (coprod.desc (𝟙 Y) (𝟙 Y)) (coprod.desc (𝟙 Y) σ) π π)
-    {T Z : Scheme.{u}} (u v : T ⟶ Y) (huv : u ≫ π = v ≫ π) {f g : T ⟶ Z}
-    (h₁ : ∀ ⦃T' : Scheme.{u}⦄ (k : T' ⟶ T), k ≫ u = k ≫ v → k ≫ f = k ≫ g)
-    (h₂ : ∀ ⦃T' : Scheme.{u}⦄ (k : T' ⟶ T), k ≫ u ≫ σ = k ≫ v → k ≫ f = k ≫ g) :
+    {T Z : AlgebraicGeometry.Scheme.{u}} (u v : T ⟶ Y) (huv : u ≫ π = v ≫ π) {f g : T ⟶ Z}
+    (h₁ : ∀ ⦃T' : AlgebraicGeometry.Scheme.{u}⦄ (k : T' ⟶ T), k ≫ u = k ≫ v → k ≫ f = k ≫ g)
+    (h₂ : ∀ ⦃T' : AlgebraicGeometry.Scheme.{u}⦄ (k : T' ⟶ T), k ≫ u ≫ σ = k ≫ v → k ≫ f = k ≫ g) :
     f = g := by
   obtain ⟨t, ht₁, ht₂⟩ : ∃ t : T ⟶ Y ⨿ Y,
       t ≫ coprod.desc (𝟙 Y) (𝟙 Y) = u ∧ t ≫ coprod.desc (𝟙 Y) σ = v :=
@@ -108,32 +110,32 @@ lemma hom_ext_of_isPullback_coprodDesc {Y S : Scheme.{u}} {π : Y ⟶ S} {σ : Y
 /-! ### The overlap -/
 
 /-- The open subscheme of `W` lying over `X ∩ σ⁻¹ X`, for `p : W ⟶ X` with `X ⊆ Y` open. -/
-abbrev involutionOverlap {Y : Scheme.{u}} (σ : Y ⟶ Y) (X : Y.Opens) {W : Scheme.{u}}
+abbrev involutionOverlap {Y : AlgebraicGeometry.Scheme.{u}} (σ : Y ⟶ Y) (X : Y.Opens) {W : AlgebraicGeometry.Scheme.{u}}
     (p : W ⟶ X.toScheme) : W.Opens :=
   p ⁻¹ᵁ (X.ι ⁻¹ᵁ (σ ⁻¹ᵁ X))
 
 /-- A generalized point `a` of `W` whose image under `σ` lies in `X` factors through the
 overlap. -/
-def liftInvolutionOverlap {Y : Scheme.{u}} {σ : Y ⟶ Y} {X : Y.Opens} {W : Scheme.{u}}
-    {p : W ⟶ X.toScheme} {T : Scheme.{u}} (a : T ⟶ W) (c : T ⟶ X.toScheme)
+def liftInvolutionOverlap {Y : AlgebraicGeometry.Scheme.{u}} {σ : Y ⟶ Y} {X : Y.Opens} {W : AlgebraicGeometry.Scheme.{u}}
+    {p : W ⟶ X.toScheme} {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ W) (c : T ⟶ X.toScheme)
     (h : a ≫ p ≫ X.ι ≫ σ = c ≫ X.ι) : T ⟶ (involutionOverlap σ X p).toScheme :=
-  (isPullback_morphismRestrict (p ≫ X.ι ≫ σ) X).lift c a h.symm
+  (AlgebraicGeometry.isPullback_morphismRestrict (p ≫ X.ι ≫ σ) X).lift c a h.symm
 
 /-- The lift of a generalized point through the overlap recovers the point. -/
 @[reassoc (attr := simp)]
-lemma liftInvolutionOverlap_ι {Y : Scheme.{u}} {σ : Y ⟶ Y} {X : Y.Opens} {W : Scheme.{u}}
-    {p : W ⟶ X.toScheme} {T : Scheme.{u}} (a : T ⟶ W) (c : T ⟶ X.toScheme)
+lemma liftInvolutionOverlap_ι {Y : AlgebraicGeometry.Scheme.{u}} {σ : Y ⟶ Y} {X : Y.Opens} {W : AlgebraicGeometry.Scheme.{u}}
+    {p : W ⟶ X.toScheme} {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ W) (c : T ⟶ X.toScheme)
     (h : a ≫ p ≫ X.ι ≫ σ = c ≫ X.ι) :
     liftInvolutionOverlap a c h ≫ (involutionOverlap σ X p).ι = a :=
-  (isPullback_morphismRestrict (p ≫ X.ι ≫ σ) X).lift_snd _ _ _
+  (AlgebraicGeometry.isPullback_morphismRestrict (p ≫ X.ι ≫ σ) X).lift_snd _ _ _
 
 /-! ### The gluing map -/
 
 section Gluing
 
-variable {Y S : Scheme.{u}} {π : Y ⟶ S} {σ : Y ⟶ Y}
+variable {Y S : AlgebraicGeometry.Scheme.{u}} {π : Y ⟶ S} {σ : Y ⟶ Y}
   (hπ : IsPullback (coprod.desc (𝟙 Y) (𝟙 Y)) (coprod.desc (𝟙 Y) σ) π π)
-  {X : Y.Opens} {W : Scheme.{u}} {p : W ⟶ X.toScheme}
+  {X : Y.Opens} {W : AlgebraicGeometry.Scheme.{u}} {p : W ⟶ X.toScheme}
   (ρ : (involutionOverlap σ X p).toScheme ⟶ (involutionOverlap σ X p).toScheme)
 
 /-- The map `W ×_S X ⟶ Y ⨿ Y` recording in which piece of `Y ×_S Y` a point lies. -/
@@ -189,14 +191,14 @@ lemma involutionGluingMap_inr :
 
 /-- The operation on generalized points: a point `a` of `W` and a point `b` of `X` lying over
 the same point of `S` give the point of `W` over `b` obtained by the gluing map. -/
-def involutionMove {T : Scheme.{u}} (a : T ⟶ W) (b : T ⟶ X.toScheme)
+def involutionMove {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ W) (b : T ⟶ X.toScheme)
     (h : a ≫ p ≫ X.ι ≫ π = b ≫ X.ι ≫ π) : T ⟶ W :=
   pullback.lift a b h ≫ involutionGluingMap hπ ρ
 
 variable {hπ ρ}
 
 /-- `involutionMove` depends only on its two points. -/
-lemma involutionMove_congr {T : Scheme.{u}} {a a' : T ⟶ W} {b b' : T ⟶ X.toScheme}
+lemma involutionMove_congr {T : AlgebraicGeometry.Scheme.{u}} {a a' : T ⟶ W} {b b' : T ⟶ X.toScheme}
     {h : a ≫ p ≫ X.ι ≫ π = b ≫ X.ι ≫ π} {h' : a' ≫ p ≫ X.ι ≫ π = b' ≫ X.ι ≫ π}
     (ha : a = a') (hb : b = b') :
     involutionMove hπ ρ a b h = involutionMove hπ ρ a' b' h' := by
@@ -205,7 +207,7 @@ lemma involutionMove_congr {T : Scheme.{u}} {a a' : T ⟶ W} {b b' : T ⟶ X.toS
 
 /-- `involutionMove` commutes with change of test object. -/
 @[reassoc]
-lemma comp_involutionMove {T T' : Scheme.{u}} (k : T' ⟶ T) (a : T ⟶ W)
+lemma comp_involutionMove {T T' : AlgebraicGeometry.Scheme.{u}} (k : T' ⟶ T) (a : T ⟶ W)
     (b : T ⟶ X.toScheme) (h : a ≫ p ≫ X.ι ≫ π = b ≫ X.ι ≫ π) :
     k ≫ involutionMove hπ ρ a b h =
       involutionMove hπ ρ (k ≫ a) (k ≫ b) (by simp only [Category.assoc, h]) := by
@@ -215,7 +217,7 @@ lemma comp_involutionMove {T T' : Scheme.{u}} (k : T' ⟶ T) (a : T ⟶ W)
     simp only [Category.assoc, pullback.lift_fst, pullback.lift_snd]
 
 /-- On the diagonal piece the operation returns the given point of `W`. -/
-lemma involutionMove_eq_self {T : Scheme.{u}} (a : T ⟶ W) (b : T ⟶ X.toScheme)
+lemma involutionMove_eq_self {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ W) (b : T ⟶ X.toScheme)
     (h : a ≫ p ≫ X.ι ≫ π = b ≫ X.ι ≫ π) (hab : a ≫ p ≫ X.ι = b ≫ X.ι) :
     involutionMove hπ ρ a b h = a := by
   have hm : pullback.lift a b h ≫ involutionSplit hπ =
@@ -232,7 +234,7 @@ lemma involutionMove_eq_self {T : Scheme.{u}} (a : T ⟶ W) (b : T ⟶ X.toSchem
     ← hg, pullback.lift_fst]
 
 /-- On the exchanged piece the operation is `ρ`. -/
-lemma involutionMove_eq_rho {T : Scheme.{u}} (a : T ⟶ W) (b : T ⟶ X.toScheme)
+lemma involutionMove_eq_rho {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ W) (b : T ⟶ X.toScheme)
     (h : a ≫ p ≫ X.ι ≫ π = b ≫ X.ι ≫ π) (hab : a ≫ p ≫ X.ι ≫ σ = b ≫ X.ι)
     (l : T ⟶ (involutionOverlap σ X p).toScheme) (hl : l ≫ (involutionOverlap σ X p).ι = a) :
     involutionMove hπ ρ a b h = l ≫ ρ ≫ (involutionOverlap σ X p).ι := by
@@ -254,7 +256,7 @@ lemma involutionMove_eq_rho {T : Scheme.{u}} (a : T ⟶ W) (b : T ⟶ X.toScheme
 
 /-- The moved point lies over the given point of `X`. -/
 @[reassoc]
-lemma involutionMove_comp {T : Scheme.{u}} (a : T ⟶ W) (b : T ⟶ X.toScheme)
+lemma involutionMove_comp {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ W) (b : T ⟶ X.toScheme)
     (h : a ≫ p ≫ X.ι ≫ π = b ≫ X.ι ≫ π)
     (hρ : ρ ≫ (involutionOverlap σ X p).ι ≫ p ≫ X.ι =
       (involutionOverlap σ X p).ι ≫ p ≫ X.ι ≫ σ) :
@@ -275,7 +277,7 @@ lemma involutionMove_comp {T : Scheme.{u}} (a : T ⟶ W) (b : T ⟶ X.toScheme)
 
 /-- **The operation is invariant under `ρ`**: moving `ρ w` and moving `w` give the same
 point. -/
-lemma involutionMove_rho {T : Scheme.{u}} (l : T ⟶ (involutionOverlap σ X p).toScheme)
+lemma involutionMove_rho {T : AlgebraicGeometry.Scheme.{u}} (l : T ⟶ (involutionOverlap σ X p).toScheme)
     (c : T ⟶ X.toScheme)
     (h₁ : (l ≫ ρ ≫ (involutionOverlap σ X p).ι) ≫ p ≫ X.ι ≫ π = c ≫ X.ι ≫ π)
     (h₂ : (l ≫ (involutionOverlap σ X p).ι) ≫ p ≫ X.ι ≫ π = c ≫ X.ι ≫ π)
@@ -310,7 +312,7 @@ lemma involutionMove_rho {T : Scheme.{u}} (l : T ⟶ (involutionOverlap σ X p).
     simp only [Category.assoc]
 
 /-- **Moving twice is moving once.** -/
-lemma involutionMove_involutionMove {T : Scheme.{u}} (a : T ⟶ W) (b c : T ⟶ X.toScheme)
+lemma involutionMove_involutionMove {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ W) (b c : T ⟶ X.toScheme)
     (h : a ≫ p ≫ X.ι ≫ π = b ≫ X.ι ≫ π)
     (h' : involutionMove hπ ρ a b h ≫ p ≫ X.ι ≫ π = c ≫ X.ι ≫ π)
     (h'' : a ≫ p ≫ X.ι ≫ π = c ≫ X.ι ≫ π)
@@ -347,9 +349,9 @@ end Gluing
 
 section Datum
 
-variable {Y S : Scheme.{u}} (π : Y ⟶ S) (σ : Y ⟶ Y) (hσ : σ ≫ σ = 𝟙 Y)
+variable {Y S : AlgebraicGeometry.Scheme.{u}} (π : Y ⟶ S) (σ : Y ⟶ Y) (hσ : σ ≫ σ = 𝟙 Y)
   (hπ : IsPullback (coprod.desc (𝟙 Y) (𝟙 Y)) (coprod.desc (𝟙 Y) σ) π π)
-  (X : Y.Opens) {W : Scheme.{u}} (p : W ⟶ X.toScheme)
+  (X : Y.Opens) {W : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ X.toScheme)
   (ρ : (involutionOverlap σ X p).toScheme ⟶ (involutionOverlap σ X p).toScheme)
   (hρ : ρ ≫ (involutionOverlap σ X p).ι ≫ p ≫ X.ι =
     (involutionOverlap σ X p).ι ≫ p ≫ X.ι ≫ σ)
@@ -390,7 +392,7 @@ effective, then `W` is the base change along `X ⟶ S` of a scheme `U` over `S`,
 projection `W ⟶ U` is invariant under `ρ` on the overlap. -/
 theorem exists_isPullback_of_isEffective_involutionDatum
     (hD : (involutionDatum π σ hσ hπ X p ρ hρ hρρ).IsEffective) :
-    ∃ (U : Scheme.{u}) (g : U ⟶ S) (Φ : W ⟶ U), IsPullback Φ p g (X.ι ≫ π) ∧
+    ∃ (U : AlgebraicGeometry.Scheme.{u}) (g : U ⟶ S) (Φ : W ⟶ U), IsPullback Φ p g (X.ι ≫ π) ∧
       (involutionOverlap σ X p).ι ≫ Φ = ρ ≫ (involutionOverlap σ X p).ι ≫ Φ := by
   obtain ⟨Q⟩ := DescentDatum.nonempty_descended_of_isEffective hD
   refine ⟨Q.base.left, Q.base.hom, Q.proj, Q.isPullback.flip, ?_⟩
@@ -420,3 +422,4 @@ end Datum
 end AlgebraicGeometry
 
 end
+end Stacks

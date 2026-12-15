@@ -37,13 +37,15 @@ map on `H⁰` is determined by `g` alone.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.PreZeroHypercover
+open scoped _root_.CategoryTheory _root_.CategoryTheory.PreZeroHypercover
 
-open Opposite Limits
+open Opposite _root_.CategoryTheory.Limits
 
 universe w w' w'' t v u
 
-variable {C : Type u} [Category.{v} C] {U V W : C} (F : Cᵒᵖ ⥤ Type t)
+variable {C : Type u} [CategoryTheory.Category.{v} C] {U V W : C} (F : Cᵒᵖ ⥤ Type t)
 
 /-! ### Matching families -/
 
@@ -53,13 +55,13 @@ sources commuting over `U`, the two restrictions of `s_i` and `s_j` to `T` agree
 
 No fibre products are required. Where they exist this is the source's condition —
 see `isMatching_iff_isCompatible`. -/
-def IsMatching (E : PreZeroHypercover.{w} U) (s : ∀ i, F.obj (op (E.X i))) : Prop :=
+def IsMatching (E : CategoryTheory.PreZeroHypercover.{w} U) (s : ∀ i, F.obj (op (E.X i))) : Prop :=
   ∀ i j (T : C) (a : T ⟶ E.X i) (b : T ⟶ E.X j),
     a ≫ E.f i = b ≫ E.f j → F.map a.op (s i) = F.map b.op (s j)
 
 /-- The source's form of the matching condition, on the fibre products `U_i ×_U U_j` that the
 equalizer diagram of 00VN is written with. -/
-def IsCompatible (E : PreZeroHypercover.{w} U) [∀ i j, HasPullback (E.f i) (E.f j)]
+def IsCompatible (E : CategoryTheory.PreZeroHypercover.{w} U) [∀ i j, HasPullback (E.f i) (E.f j)]
     (s : ∀ i, F.obj (op (E.X i))) : Prop :=
   ∀ i j, F.map (pullback.fst (E.f i) (E.f j)).op (s i)
        = F.map (pullback.snd (E.f i) (E.f j)).op (s j)
@@ -73,31 +75,31 @@ supplies a chosen `U_i ×_X U_j` with a pullback witness for each pair, rather t
 instantiate `IsMatching` at the exhibited cone, whose commutativity is `IsPullback.w`.
 Backwards, an arbitrary commuting cone `(T, a, b)` factors through the exhibited one via
 `IsPullback.lift`, and pulling the agreement of `s` back along that lift gives the equality. -/
-lemma isMatching_iff_of_isPullback (E : PreZeroHypercover.{w} U)
+lemma isMatching_iff_of_isPullback (E : CategoryTheory.PreZeroHypercover.{w} U)
     (P : E.I₀ → E.I₀ → C) (fst : ∀ i j, P i j ⟶ E.X i) (snd : ∀ i j, P i j ⟶ E.X j)
-    (hP : ∀ i j, IsPullback (fst i j) (snd i j) (E.f i) (E.f j))
+    (hP : ∀ i j, CategoryTheory.IsPullback (fst i j) (snd i j) (E.f i) (E.f j))
     (s : ∀ i, F.obj (op (E.X i))) :
     IsMatching F E s ↔ ∀ i j, F.map (fst i j).op (s i) = F.map (snd i j).op (s j) := by
   refine ⟨fun h i j => h i j _ _ _ (hP i j).w, fun h i j T a b hab => ?_⟩
   have := congrArg (F.map ((hP i j).lift a b hab).op) (h i j)
-  simpa only [← Functor.map_comp_apply, ← op_comp, (hP i j).lift_fst, (hP i j).lift_snd] using this
+  simpa only [← CategoryTheory.Functor.map_comp_apply, ← CategoryTheory.op_comp, (hP i j).lift_fst, (hP i j).lift_snd] using this
 
 /-- The pullback-free matching condition agrees with the source's fibre-product condition
 wherever the latter is defined. This is `isMatching_iff_of_isPullback` at Mathlib's chosen
 pullbacks. -/
-lemma isMatching_iff_isCompatible (E : PreZeroHypercover.{w} U)
+lemma isMatching_iff_isCompatible (E : CategoryTheory.PreZeroHypercover.{w} U)
     [∀ i j, HasPullback (E.f i) (E.f j)] (s : ∀ i, F.obj (op (E.X i))) :
     IsMatching F E s ↔ IsCompatible F E s :=
-  isMatching_iff_of_isPullback F E _ _ _ (fun _ _ => IsPullback.of_hasPullback _ _) s
+  isMatching_iff_of_isPullback F E _ _ _ (fun _ _ => CategoryTheory.IsPullback.of_hasPullback _ _) s
 
 /-- **Stacks 00W1.** The zeroth Čech cohomology `H⁰(𝒰, F)`: the matching families of sections.
 -/
-def H0 (E : PreZeroHypercover.{w} U) : Type _ := { s : ∀ i, F.obj (op (E.X i)) // IsMatching F E s }
+def H0 (E : CategoryTheory.PreZeroHypercover.{w} U) : Type _ := { s : ∀ i, F.obj (op (E.X i)) // IsMatching F E s }
 
 /-- Two elements of `H⁰(𝒰, F)` agreeing in every section are equal, since being matching is a
 proposition. -/
 @[ext]
-lemma H0.ext {E : PreZeroHypercover.{w} U} {s t : H0 F E} (h : ∀ i, s.val i = t.val i) : s = t :=
+lemma H0.ext {E : CategoryTheory.PreZeroHypercover.{w} U} {s t : H0 F E} (h : ∀ i, s.val i = t.val i) : s = t :=
   Subtype.ext (funext h)
 
 /-! ### Pullback along a morphism of families -/
@@ -107,36 +109,36 @@ lemma H0.ext {E : PreZeroHypercover.{w} U} {s t : H0 F E} (h : ∀ i, s.val i = 
 
 That this again matches uses only `φ.w₀` and the matching property of `s` at a shifted cone —
 no fibre products. -/
-def H0.mapOver {E : PreZeroHypercover.{w} U} {G : PreZeroHypercover.{w'} V} {g : U ⟶ V}
-    (φ : E.HomOver G g) (s : H0 F G) : H0 F E :=
+def H0.mapOver {E : CategoryTheory.PreZeroHypercover.{w} U} {G : CategoryTheory.PreZeroHypercover.{w'} V} {g : U ⟶ V}
+    (φ : (HomOver E G g)) (s : H0 F G) : H0 F E :=
   ⟨fun i => F.map (φ.h₀ i).op (s.val (φ.s₀ i)), by
     intro i j T a b hab
-    simp only [← Functor.map_comp_apply, ← op_comp]
+    simp only [← CategoryTheory.Functor.map_comp_apply, ← CategoryTheory.op_comp]
     refine s.property _ _ T (a ≫ φ.h₀ i) (b ≫ φ.h₀ j) ?_
-    rw [Category.assoc, φ.w₀, ← Category.assoc, hab, Category.assoc, ← φ.w₀, Category.assoc]⟩
+    rw [CategoryTheory.Category.assoc, φ.w₀, ← CategoryTheory.Category.assoc, hab, CategoryTheory.Category.assoc, ← φ.w₀, CategoryTheory.Category.assoc]⟩
 
 /-- The `i`-th section of `φ^* s` is `F(φ.h₀ i)(s_{φ.s₀ i})`. -/
 @[simp]
-lemma H0.mapOver_apply {E : PreZeroHypercover.{w} U} {G : PreZeroHypercover.{w'} V} {g : U ⟶ V}
-    (φ : E.HomOver G g) (s : H0 F G) (i : E.I₀) :
+lemma H0.mapOver_apply {E : CategoryTheory.PreZeroHypercover.{w} U} {G : CategoryTheory.PreZeroHypercover.{w'} V} {g : U ⟶ V}
+    (φ : (HomOver E G g)) (s : H0 F G) (i : E.I₀) :
     (H0.mapOver F φ s).val i = F.map (φ.h₀ i).op (s.val (φ.s₀ i)) :=
   rfl
 
 /-- The identity morphism of families induces the identity on `H⁰`. -/
 @[simp]
-lemma H0.mapOver_id (E : PreZeroHypercover.{w} U) (s : H0 F E) :
+lemma H0.mapOver_id (E : CategoryTheory.PreZeroHypercover.{w} U) (s : H0 F E) :
     H0.mapOver F (HomOver.id E) s = s := by
   refine H0.ext F fun i => ?_
-  simp only [H0.mapOver, HomOver.id, op_id, F.map_id]
+  simp only [H0.mapOver, HomOver.id, CategoryTheory.op_id, F.map_id]
   rfl
 
 /-- Pullback is contravariantly functorial in the morphism of families. -/
-lemma H0.mapOver_comp {E : PreZeroHypercover.{w} U} {G : PreZeroHypercover.{w'} V}
-    {H : PreZeroHypercover.{w''} W} {g : U ⟶ V} {h : V ⟶ W} {k : U ⟶ W}
-    (φ : E.HomOver G g) (ψ : G.HomOver H h) (hk : g ≫ h = k) (s : H0 F H) :
+lemma H0.mapOver_comp {E : CategoryTheory.PreZeroHypercover.{w} U} {G : CategoryTheory.PreZeroHypercover.{w'} V}
+    {H : CategoryTheory.PreZeroHypercover.{w''} W} {g : U ⟶ V} {h : V ⟶ W} {k : U ⟶ W}
+    (φ : (HomOver E G g)) (ψ : (HomOver G H h)) (hk : g ≫ h = k) (s : H0 F H) :
     H0.mapOver F (φ.comp ψ hk) s = H0.mapOver F φ (H0.mapOver F ψ s) := by
   refine H0.ext F fun i => ?_
-  simp only [H0.mapOver, HomOver.comp, ← Functor.map_comp_apply, ← op_comp]
+  simp only [H0.mapOver, HomOver.comp, ← CategoryTheory.Functor.map_comp_apply, ← CategoryTheory.op_comp]
   rfl
 
 /-! ### Stacks 00W7 and 00W8 -/
@@ -150,8 +152,8 @@ induced map depends on `g` alone. The proof applies the matching property of `s`
 cone `(U_i, φ.h₀ i, ψ.h₀ i)`, which commutes over `V` precisely because both morphisms lie
 over `g`. -/
 @[stacks 00W7]
-theorem H0.mapOver_eq_of_homOver {E : PreZeroHypercover.{w} U} {G : PreZeroHypercover.{w'} V}
-    {g : U ⟶ V} (φ ψ : E.HomOver G g) : H0.mapOver F φ = H0.mapOver F ψ :=
+theorem H0.mapOver_eq_of_homOver {E : CategoryTheory.PreZeroHypercover.{w} U} {G : CategoryTheory.PreZeroHypercover.{w'} V}
+    {g : U ⟶ V} (φ ψ : (HomOver E G g)) : H0.mapOver F φ = H0.mapOver F ψ :=
   funext fun s => H0.ext F fun i =>
     s.property (φ.s₀ i) (ψ.s₀ i) (E.X i) (φ.h₀ i) (ψ.h₀ i) (by rw [φ.w₀, ψ.w₀])
 
@@ -159,19 +161,19 @@ theorem H0.mapOver_eq_of_homOver {E : PreZeroHypercover.{w} U} {G : PreZeroHyper
 and the whole argument is 00W7 applied to the composite: `φ.comp ψ (Category.comp_id _)` is a
 morphism `𝒰 → 𝒰` over `𝟙 U`, hence induces the same map as `HomOver.id`, which is the
 identity. -/
-lemma H0.mapOver_mapOver {E G : PreZeroHypercover.{w} U}
-    (φ : E.HomOver G (𝟙 U)) (ψ : G.HomOver E (𝟙 U)) (s : H0 F E) :
+lemma H0.mapOver_mapOver {E G : CategoryTheory.PreZeroHypercover.{w} U}
+    (φ : (HomOver E G (𝟙 U))) (ψ : (HomOver G E (𝟙 U))) (s : H0 F E) :
     H0.mapOver F φ (H0.mapOver F ψ s) = s := by
-  rw [← H0.mapOver_comp F φ ψ (Category.comp_id _),
-    H0.mapOver_eq_of_homOver F (φ.comp ψ (Category.comp_id _)) (HomOver.id E),
+  rw [← H0.mapOver_comp F φ ψ (CategoryTheory.Category.comp_id _),
+    H0.mapOver_eq_of_homOver F (φ.comp ψ (CategoryTheory.Category.comp_id _)) (HomOver.id E),
     H0.mapOver_id]
 
 /-- **Stacks 00W8.** If `𝒰` refines `𝒱` and `𝒱` refines `𝒰`, the two induced pullback maps on
 `H⁰` are mutually inverse bijections, so there is a canonical identification
 `H⁰(𝒰, F) = H⁰(𝒱, F)`. -/
 @[stacks 00W8]
-theorem H0.mapOver_bijective_of_mutual_refinement {E G : PreZeroHypercover.{w} U}
-    (φ : E.HomOver G (𝟙 U)) (ψ : G.HomOver E (𝟙 U)) :
+theorem H0.mapOver_bijective_of_mutual_refinement {E G : CategoryTheory.PreZeroHypercover.{w} U}
+    (φ : (HomOver E G (𝟙 U))) (ψ : (HomOver G E (𝟙 U))) :
     (∀ s : H0 F E, H0.mapOver F φ (H0.mapOver F ψ s) = s) ∧
       (∀ t : H0 F G, H0.mapOver F ψ (H0.mapOver F φ t) = t) :=
   ⟨H0.mapOver_mapOver F φ ψ, H0.mapOver_mapOver F ψ φ⟩
@@ -179,8 +181,8 @@ theorem H0.mapOver_bijective_of_mutual_refinement {E G : PreZeroHypercover.{w} U
 /-- **Stacks 00W8**, packaged as the bijection `H⁰(𝒱, F) ≃ H⁰(𝒰, F)` determined by mutual
 refinements. By 00W7 it does not depend on which refinements are chosen. -/
 @[stacks 00W8]
-def H0.refinementEquiv {E G : PreZeroHypercover.{w} U}
-    (φ : E.HomOver G (𝟙 U)) (ψ : G.HomOver E (𝟙 U)) : H0 F G ≃ H0 F E where
+def H0.refinementEquiv {E G : CategoryTheory.PreZeroHypercover.{w} U}
+    (φ : (HomOver E G (𝟙 U))) (ψ : (HomOver G E (𝟙 U))) : H0 F G ≃ H0 F E where
   toFun := H0.mapOver F φ
   invFun := H0.mapOver F ψ
   left_inv := H0.mapOver_mapOver F ψ φ
@@ -189,9 +191,10 @@ def H0.refinementEquiv {E G : PreZeroHypercover.{w} U}
 /-- **Stacks 00W8**, the independence clause: the identification above is canonical, since any
 two refinements `𝒰 → 𝒱` induce the same map. This is 00W7 at `g = 𝟙 U`. -/
 @[stacks 00W8, sga "3 IV 1.12" "Clause, special case"]
-theorem H0.refinementEquiv_eq {E G : PreZeroHypercover.{w} U}
-    (φ φ' : E.HomOver G (𝟙 U)) (ψ ψ' : G.HomOver E (𝟙 U)) :
+theorem H0.refinementEquiv_eq {E G : CategoryTheory.PreZeroHypercover.{w} U}
+    (φ φ' : (HomOver E G (𝟙 U))) (ψ ψ' : (HomOver G E (𝟙 U))) :
     H0.refinementEquiv F φ ψ = H0.refinementEquiv F φ' ψ' :=
   Equiv.coe_inj.mp (H0.mapOver_eq_of_homOver F φ φ')
 
 end CategoryTheory.PreZeroHypercover
+end Stacks

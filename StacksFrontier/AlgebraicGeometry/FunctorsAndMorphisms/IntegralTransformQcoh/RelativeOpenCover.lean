@@ -23,10 +23,11 @@ chart of `U ⊓ V`, because `pr_1^{-1}` preserves intersections.
 * [Stacks Project, Tag 0GPA](https://stacks.math.columbia.edu/tag/0GPA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -53,3 +54,4 @@ end Relative
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -73,6 +73,7 @@ extension of scalars on *all* algebras preserving coproducts.
 * [Stacks Project, Tag 06Z3](https://stacks.math.columbia.edu/tag/06Z3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -344,3 +345,4 @@ end FrontHalf
 end AdequateFunctor
 
 end
+end Stacks

@@ -45,6 +45,7 @@ perfect object on an affine has perfect derived sections, so every `K ⊗_R R_i`
 * [Stacks Project, Tag 068T](https://stacks.math.columbia.edu/tag/068T)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
   AlgebraicGeometry.Space.preservesFiniteColimits_representedAffineAssociated
@@ -58,22 +59,23 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.AffineTilde in
 /-- **The associated module commutes with pullback along a morphism of affine representables.**
 For `g : U' ⟶ U` with affine underlying schemes, `g^*(M^~) ≅ (Γ(U') ⊗_{Γ(U)} M)^~`, naturally in
 the `Γ(U)`-module `M`. -/
-def representedAffineAssociatedModulePullbackIso (B : BigFppfSite.{u}) (S : Scheme.{u})
+def representedAffineAssociatedModulePullbackIso (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {U' U : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U) :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U) :
     representedAffineAssociated B S hS U ⋙ modulePullback B S hS (representedSpaceMap B S hS g) ≅
-      ModuleCat.extendScalars.{u, u, u} (Scheme.Hom.appTop (B.inclusion.map g.left)).hom ⋙
+      ModuleCat.extendScalars.{u, u, u} (AlgebraicGeometry.Scheme.Hom.appTop (B.inclusion.map g.left)).hom ⋙
         representedAffineAssociated B S hS U' :=
   Functor.associator (tildeOf ((BigFppfOver.toScheme B S hS).obj U))
       (representedAssociatedModuleFunctor B S hS U) _ ≪≫
@@ -82,8 +84,8 @@ def representedAffineAssociatedModulePullbackIso (B : BigFppfSite.{u}) (S : Sche
         (relativelyRepresentable_yoneda_map B S hS g)) ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
-      (@tildeOfPullbackIso _ _ ‹IsAffine ((BigFppfOver.toScheme B S hS).obj U')›
-        ‹IsAffine ((BigFppfOver.toScheme B S hS).obj U)› (B.inclusion.map g.left))
+      (@tildeOfPullbackIso _ _ ‹AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')›
+        ‹AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)› (B.inclusion.map g.left))
       (representedAssociatedModuleFunctor B S hS U') ≪≫
     Functor.associator _ _ _
 
@@ -98,7 +100,7 @@ attribute [local instance] etaleModulePullback_additive preservesFiniteLimits_et
 
 attribute [local instance] RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- The étale pullback of the structure sheaf is the structure sheaf: étale pullback is
 restriction of sections along the identity map of structure sheaves. -/
@@ -173,8 +175,8 @@ attribute [local instance] etaleModulePullback_additive preservesFiniteLimits_et
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
   enoughInjectives_modules_ringUniverse isGrothendieckAbelian_modules_ringUniverse
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 /-- **A perfect object of `D(𝒪_{yoneda.obj U})` lies in `D_QCoh`**, being pseudo-coherent
 (Stacks 08JL). -/
@@ -222,11 +224,11 @@ theorem isPerfect_representedAffineDerivedSections_obj
   obtain ⟨n, V, φ, haff, hmemSm, -, hpre⟩ := SmallEtale.exists_finite_affine_etale_ofArrows_le
     B S hS (yoneda.obj U) (isAffineChart_representedAffineFinalChart B S hS U) hSm
   let Ui : Fin n → BigFppfOver B S hS := fun i => (SmallEtale.toOver B S hS _).obj (V i)
-  have hUi : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (Ui i)) := haff
+  have hUi : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Ui i)) := haff
   let g : ∀ i, Ui i ⟶ U := fun i => (SmallEtale.toOver B S hS _).map (φ i)
   let f : ∀ i, Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) →+*
       Γ((BigFppfOver.toScheme B S hS).obj (Ui i), ⊤) := fun i =>
-    (Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map (g i))).hom
+    (AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map (g i))).hom
   have hloc : ∀ i, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
       (((ModuleCat.extendScalars.{u, u, u} (f i)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj K₀)) := by
@@ -318,3 +320,4 @@ end Sections
 end AlgebraicGeometry.Space
 
 end
+end Stacks

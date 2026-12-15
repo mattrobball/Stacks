@@ -52,10 +52,11 @@ pushing forward along the identity is the objectwise restriction used here.
 * [Stacks Project, Tag 07IC](https://stacks.math.columbia.edu/tag/07IC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory Opposite TopologicalSpace _root_.AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 open Stacks.Thickenings
 
 universe u
@@ -63,6 +64,7 @@ universe u
 noncomputable section
 
 namespace AlgebraicGeometry.Scheme.Opens
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Opens
 
 variable {X : Scheme.{u}} (V : X.Opens)
   (N : (SheafOfModules.unit X.ringCatSheaf).Submodule)
@@ -82,7 +84,7 @@ def restrictSubmodule : (SheafOfModules.unit V.toScheme.ringCatSheaf).Submodule 
 the image of `W` in `X`. -/
 @[simp]
 theorem restrictSubmodule_obj (W : V.toScheme.Opensᵒᵖ) :
-    (V.restrictSubmodule N).obj W = N.obj (op (V.ι ''ᵁ W.unop)) :=
+    ((Opens.restrictSubmodule V N)).obj W = N.obj (op (V.ι ''ᵁ W.unop)) :=
   rfl
 
 /-- **The identification of `𝒪_V` with the pushforward of `𝒪_X` along an open immersion.**  On
@@ -106,11 +108,11 @@ def restrictRingHom' : V.toScheme.ringCatSheaf ⟶
     (V.ι.opensFunctor.sheafPushforwardContinuous RingCat.{u}
       (Opens.grothendieckTopology V.toScheme) (Opens.grothendieckTopology X)).obj
       X.ringCatSheaf :=
-  ⟨Functor.whiskerRight V.restrictPresheafHom (forget₂ CommRingCat RingCat)⟩
+  ⟨Functor.whiskerRight (Opens.restrictPresheafHom V) (forget₂ CommRingCat RingCat)⟩
 
 /-- **The two comparison morphisms agree.**  On an open immersion of the form `V.ι` the morphism
 on sections is the identity. -/
-theorem restrictRingHom'_eq : V.restrictRingHom' = V.restrictRingHom := by
+theorem restrictRingHom'_eq : (Opens.restrictRingHom' V) = (Opens.restrictRingHom V) := by
   refine Sheaf.hom_ext (NatTrans.ext (funext fun U ↦ ?_))
   have h : (V.ι.appIso U.unop).inv = 𝟙 Γ(V.toScheme, U.unop) := by
     rw [Scheme.Opens.ι_appIso]; rfl
@@ -122,16 +124,16 @@ theorem restrictRingHom'_eq : V.restrictRingHom' = V.restrictRingHom := by
 quasi-coherent.**  It is the pushforward of the given subsheaf along the identification of `𝒪_V`
 with the pushforward of `𝒪_X`, hence isomorphic to its Mathlib restriction. -/
 theorem isQuasicoherent_restrictSubmodule [N.toSheafOfModules.IsQuasicoherent] :
-    (V.restrictSubmodule N).toSheafOfModules.IsQuasicoherent :=
+    ((Opens.restrictSubmodule V N)).toSheafOfModules.IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent V.toScheme.ringCatSheaf).prop_of_iso
-    ((SheafOfModules.pushforwardCongr V.restrictRingHom'_eq).app N.toSheafOfModules)
+    ((SheafOfModules.pushforwardCongr (Opens.restrictRingHom'_eq V)).app N.toSheafOfModules)
     (Scheme.Modules.isQuasicoherent_restrictFunctor.{u} V.ι N.toSheafOfModules)
 
 end AlgebraicGeometry.Scheme.Opens
 
 namespace Crystalline
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 /-- **The restriction of a divided power structure on an ideal subsheaf of `𝒪_X` to an open
 subscheme.**  Over an open `W` of `V` it is the given divided power structure on the sections over
@@ -139,7 +141,7 @@ the image of `W` in `X`. -/
 def DividedPowerStructure.restrictOpen {X : Scheme.{u}} (V : X.Opens)
     {N : (SheafOfModules.unit X.ringCatSheaf).Submodule}
     (gamma : DividedPowerStructure.{u, u, u} X.sheaf N) :
-    DividedPowerStructure.{u, u, u} V.toScheme.sheaf (V.restrictSubmodule N) where
+    DividedPowerStructure.{u, u, u} V.toScheme.sheaf ((AlgebraicGeometry.Scheme.Opens.restrictSubmodule V N)) where
   dividedPowers W := gamma.dividedPowers (op (V.ι ''ᵁ W.unop))
   naturality f := gamma.naturality (V.ι.opensFunctor.map f.unop).op
 
@@ -161,8 +163,8 @@ the open subscheme `V`, and its ideal sheaf and divided power structure are the 
 those of `X`. -/
 def restrict : DividedPowerScheme.{u} where
   scheme := V.toScheme
-  ideal := V.restrictSubmodule X.ideal
-  isQuasicoherent := V.isQuasicoherent_restrictSubmodule X.ideal
+  ideal := (AlgebraicGeometry.Scheme.Opens.restrictSubmodule V X.ideal)
+  isQuasicoherent := (AlgebraicGeometry.Scheme.Opens.isQuasicoherent_restrictSubmodule V X.ideal)
   dividedPowers := X.dividedPowers.restrictOpen V
 
 /-- The underlying scheme of `X.restrict V` is the open subscheme `V`. -/
@@ -171,7 +173,7 @@ theorem restrict_scheme : (X.restrict V).scheme = V.toScheme := rfl
 
 /-- The ideal sheaf of `X.restrict V` is the restriction of the ideal sheaf of `X` to `V`. -/
 @[simp]
-theorem restrict_ideal : (X.restrict V).ideal = V.restrictSubmodule X.ideal := rfl
+theorem restrict_ideal : (X.restrict V).ideal = (AlgebraicGeometry.Scheme.Opens.restrictSubmodule V X.ideal) := rfl
 
 /-- The divided power structure of `X.restrict V` is the restriction of that of `X` to `V`. -/
 @[simp]
@@ -278,3 +280,4 @@ end Crystalline
 end
 
 end
+end Stacks

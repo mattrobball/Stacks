@@ -35,17 +35,19 @@ the definition's own rather than a re-elaboration of the same text.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Generic
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The `.hom` of the composite of the five isomorphisms of a chain
 `φ^*π^*M ≅ (φ ≫ π)^*M = (q ≫ v)^*M ≅ q^*v^*M ≅ q^*Z ≅ Z_q` (the comparisons of Stacks 03LU, the
@@ -94,3 +96,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

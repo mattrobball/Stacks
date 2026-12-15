@@ -55,6 +55,7 @@ because `(E.op ⋙ P).obj (Opposite.op X)` is `P.obj (Opposite.op (E.obj X))` an
 spellings by rewriting rather than by relying on that.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -133,3 +134,4 @@ public theorem PresheafGluesAt.of_natIsoFunctor {D : Type u₂} [Category.{v₂}
 end Deformation.Artin
 
 end
+end Stacks

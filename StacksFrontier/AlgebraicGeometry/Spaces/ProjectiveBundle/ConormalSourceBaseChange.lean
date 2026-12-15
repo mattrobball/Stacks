@@ -34,21 +34,23 @@ reading is the map from the reading of `x^*(Ker(q) ⊗ ℒ^{⊗ -1})` to the sou
   the isomorphism of `AlgebraicGeometry.Space.modulePullbackKernelTensorInverseIso`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.preservesZeroMorphisms_modulePullback
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 attribute [local instance] Stacks.ProjectiveBundleConormal.monoidalSheafTensor
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section General
 
@@ -107,7 +109,7 @@ end General
 section Section
 
 variable (X : AlgebraicSpaces B S hS) (E : SheafOfModules.{u} (structureRingSheaf B S hS X))
-  (hE : E.IsQuasicoherentOnSite) (Q : InvertibleQuotient X E)
+  (hE : (SheafOfModules.IsQuasicoherentOnSite E)) (Q : InvertibleQuotient X E)
 
 /-- The kernel of `g^*q` is the kernel of the quotient map of the base change of `Q` along `g`
 read along the identity of `g^*ℰ`. -/
@@ -168,3 +170,4 @@ end Section
 end AlgebraicGeometry.Space
 
 end
+end Stacks

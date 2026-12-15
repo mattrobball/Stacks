@@ -53,15 +53,17 @@ is a variant of the declaration `X` of `StacksFrontier.AlgebraicGeometry.FormalS
 * [Stacks Project, Tag 0AKX](https://stacks.math.columbia.edu/tag/0AKX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A representable étale morphism of fppf sheaves is representable flat. -/
 theorem IsRepresentableEtale.isRepresentableFlat {X Y : FppfSheaf B S hS} {f : X ⟶ Y}
@@ -134,7 +136,7 @@ theorem hasAffineEtaleRefinementWithProperty (P : FppfSheaf B S hS → Prop)
     isRepresentableEtale_pullback_snd B S hS (fi i) g (hXiet i)
   have hfstet : ∀ i, IsRepresentableEtale B S hS (pullback.fst (fi i) g) := fun i ↦
     isRepresentableEtale_of_isPullback B S hS (IsPullback.of_hasPullback (fi i) g).flip hg
-  have hTi : ∀ i, IsFormalAlgebraicSpace B S hS (pullback (fi i) g) := fun i ↦
+  have hTi : ∀ i, IsFormalAlgebraicSpace B S hS (Limits.pullback (fi i) g) := fun i ↦
     isFormalAlgebraicSpace_of_isRepresentableEtale B S hS (pullback.snd (fi i) g)
       (isFormalAlgebraicSpace_of_isAffineFormalAlgebraicSpace B S hS hY) (hsndet i)
   choose M V v hVaff hVet hVsurj using fun i ↦ (hTi i).2
@@ -142,9 +144,9 @@ theorem hasAffineEtaleRefinementWithProperty (P : FppfSheaf B S hS → Prop)
       IsRepresentableEtale B S hS (v n.1 n.2 ≫ pullback.snd (fi n.1) g) := fun n ↦
     IsRepresentableEtale.comp B S hS (hVet n.1 n.2) (hsndet n.1)
   have hwsurj : Sheaf.IsLocallySurjective
-      (Sigma.desc fun n : Σ i, M i ↦ v n.1 n.2 ≫ pullback.snd (fi n.1) g) :=
-    Sheaf.isLocallySurjective_sigmaDesc_comp (fun i ↦ pullback.snd (fi i) g) v
-      (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd g fi hXisurj) hVsurj
+      (Limits.Sigma.desc fun n : Σ i, M i ↦ v n.1 n.2 ≫ pullback.snd (fi n.1) g) :=
+    CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_comp (fun i ↦ pullback.snd (fi i) g) v
+      (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd g fi hXisurj) hVsurj
   obtain ⟨T, Yred, iY, hTcompact, ⟨eT⟩, hiY⟩ :=
     exists_isReduction_uliftYoneda_of_isAffineFormalAlgebraicSpace B S hS Y hY
   obtain ⟨t, ht⟩ := exists_finite_jointly_surjective_of_isQuasiCompactSpaceULift B S hS hiY
@@ -153,13 +155,13 @@ theorem hasAffineEtaleRefinementWithProperty (P : FppfSheaf B S hS → Prop)
   have hZaff : ∀ n : {n : Σ i, M i // n ∈ t},
       IsAffineFormalAlgebraicSpace B S hS (V n.val.1 n.val.2) := fun n ↦ hVaff n.val.1 n.val.2
   have hdescet : IsRepresentableEtale B S hS
-      (Sigma.desc fun n : {n : Σ i, M i // n ∈ t} ↦
+      (Limits.Sigma.desc fun n : {n : Σ i, M i // n ∈ t} ↦
         v n.val.1 n.val.2 ≫ pullback.snd (fi n.val.1) g) :=
     coproductsRepresentableEtale' B S hS {n : Σ i, M i // n ∈ t}
       (fun n ↦ V n.val.1 n.val.2) Y (fun n ↦ v n.val.1 n.val.2 ≫ pullback.snd (fi n.val.1) g)
       inferInstance fun n ↦ hwet n.val
   refine ⟨∐ fun n : {n : Σ i, M i // n ∈ t} ↦ V n.val.1 n.val.2,
-    Sigma.desc fun n : {n : Σ i, M i // n ∈ t} ↦ v n.val.1 n.val.2 ≫ pullback.snd (fi n.val.1) g,
+    Limits.Sigma.desc fun n : {n : Σ i, M i // n ∈ t} ↦ v n.val.1 n.val.2 ≫ pullback.snd (fi n.val.1) g,
     finiteCoproductsAffineFormal' B S hS _ _ inferInstance hZaff,
     hPsigma _ _ inferInstance hZaff
         (fun n ↦ hPetale (v n.val.1 n.val.2 ≫ pullback.fst (fi n.val.1) g)
@@ -172,7 +174,7 @@ theorem hasAffineEtaleRefinementWithProperty (P : FppfSheaf B S hS → Prop)
     (Sigma.ι (fun n : {n : Σ i, M i // n ∈ t} ↦ V n.val.1 n.val.2) ⟨n, hnt⟩).hom y, ?_⟩
   refine (Space.pointsMapULift_comp_apply B S hS
     (Sigma.ι (fun n : {n : Σ i, M i // n ∈ t} ↦ V n.val.1 n.val.2) ⟨n, hnt⟩).hom
-    (Sigma.desc fun n : {n : Σ i, M i // n ∈ t} ↦
+    (Limits.Sigma.desc fun n : {n : Σ i, M i // n ∈ t} ↦
       v n.val.1 n.val.2 ≫ pullback.snd (fi n.val.1) g).hom y).symm.trans ?_
   refine Eq.trans (congrArg (Space.pointsMapULift B S hS _ · y) ?_) hy
   rw [← ObjectProperty.FullSubcategory.comp_hom, Sigma.ι_comp_desc]
@@ -297,3 +299,4 @@ theorem hasAffineEtaleChartProperty_iff_atlas_isNoetherian_unconditional
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

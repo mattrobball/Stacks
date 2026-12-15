@@ -63,22 +63,24 @@ general case is reduced to the complete one by
 * [Stacks Project, Tag 0BFY](https://stacks.math.columbia.edu/tag/0BFY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace IsLocalRing
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A modification of the spectrum of a Noetherian local domain has the dimension of that
 ring.** A proper morphism is closed and a birational morphism of integral schemes of finite type
 over a Noetherian base preserves dimension. -/
 theorem topologicalKrullDim_eq_of_isModification_spec (A : Type u) [CommRing A]
-    [IsNoetherianRing A] [IsDomain A] {Z : Scheme.{u}} (g : Z ⟶ Spec (.of A))
+    [IsNoetherianRing A] [IsDomain A] {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ AlgebraicGeometry.Spec (.of A))
     (hg : IsModification g) : topologicalKrullDim Z = ringKrullDim A := by
-  let : IsProper g := hg.2.1
-  let : IsIntegral Z := hg.2.2
+  let : AlgebraicGeometry.IsProper g := hg.2.1
+  let : AlgebraicGeometry.IsIntegral Z := hg.2.2
   rw [← PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim]
   exact hg.1.topologicalKrullDim_eq_of_isClosedMap g.isClosedMap
 
@@ -94,43 +96,43 @@ globalize over `Z`, and the chain over `Z` composes with the chain reaching `Z`.
 theorem hasResolutionByNormalizedBlowUps_of_isResolution_of_isAdicComplete
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A]
     [IsAdicComplete (maximalIdeal A) A] (hdim : ringKrullDim A = 2)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (hf : IsResolution f)
-    (hlocal : ∀ (Z : Scheme.{u}) [IsNormal Z] (g : Z ⟶ Spec (.of A)) (h : Z ⟶ X),
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsResolution f)
+    (hlocal : ∀ (Z : AlgebraicGeometry.Scheme.{u}) [IsNormal Z] (g : Z ⟶ AlgebraicGeometry.Spec (.of A)) (h : Z ⟶ X),
       IsModification g → h ≫ f = g → ∀ z ∈ singularLocus Z,
-        HasResolutionByNormalizedBlowUps (Spec (Z.presheaf.stalk z))) :
-    HasResolutionByNormalizedBlowUps (Spec (.of A)) := by
-  let : IsProper f := hf.1.2.1
-  let : IsLocallyNoetherian (Spec (.of A)) := isLocallyNoetherian_Spec.mpr inferInstance
-  have hNagata : IsNagataScheme (Spec (.of A)) :=
+        HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (Z.presheaf.stalk z))) :
+    HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (.of A)) := by
+  let : AlgebraicGeometry.IsProper f := hf.1.2.1
+  let : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of A)) := AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
+  have hNagata : IsNagataScheme (AlgebraicGeometry.Spec (.of A)) :=
     isNagataScheme_spec_of_isNagataRing _ IsNagataRing.of_isPrecomplete_maximalIdeal
-  have hdimA : topologicalKrullDim (Spec (.of A)) = 2 := by
+  have hdimA : topologicalKrullDim (AlgebraicGeometry.Spec (.of A)) = 2 := by
     change topologicalKrullDim (PrimeSpectrum A) = 2
     rw [PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim, hdim]
   -- Step 2: dominate the resolution by a chain of normalized blowups.
   obtain ⟨Z, g, h, hchain, hhg⟩ :=
     Stacks.ResolutionOfSurfaces.exists_normalizedBlowUpChain_dominating hNagata hdimA f hf.1.1
   have hgmod : IsModification g := isModification_of_normalizedBlowUpChain hdimA hchain
-  let : IsProper g := hgmod.2.1
-  let : IsIntegral Z := hgmod.2.2
+  let : AlgebraicGeometry.IsProper g := hgmod.2.1
+  let : AlgebraicGeometry.IsIntegral Z := hgmod.2.2
   let : IsNormal Z := hchain.isNormal
-  let : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian g
-  let : CompactSpace Z := (quasiCompact_iff_compactSpace g).mp inferInstance
-  let : IsNoetherian Z := {}
+  let : AlgebraicGeometry.IsLocallyNoetherian Z := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
+  let : CompactSpace Z := (AlgebraicGeometry.quasiCompact_iff_compactSpace g).mp inferInstance
+  let : AlgebraicGeometry.IsNoetherian Z := {}
   have hdimZ : topologicalKrullDim Z = 2 := by
     rw [topologicalKrullDim_eq_of_isModification_spec A g hgmod, hdim]
   -- Step 3: the normalization of the stage, its finitely many singular points.
   let hZ : ∀ U : Z.Opens, IsCompact (U : Set Z) → (irreducibleComponents U).Finite :=
     Stacks.ResolutionOfSurfaces.finite_irreducibleComponents_isCompactOpen_of_isNoetherian
-  let N := Z.normalizationScheme hZ
+  let N := (AlgebraicGeometry.Scheme.normalizationScheme Z hZ)
   let ν := Scheme.normalization Z hZ
   let : IsIso ν := (Scheme.isIso_normalization_iff_isNormal Z hZ).2 inferInstance
   let : IsNormal N := Scheme.isNormal_normalizationScheme Z hZ
-  let : IsLocallyNoetherian N := isLocallyNoetherian_of_isOpenImmersion ν
-  let : CompactSpace N := QuasiCompact.compactSpace_of_compactSpace ν
-  let : IsNoetherian N := {}
+  let : AlgebraicGeometry.IsLocallyNoetherian N := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion ν
+  let : CompactSpace N := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ν
+  let : AlgebraicGeometry.IsNoetherian N := {}
   have hνmod : IsModification (ν ≫ g) :=
     ⟨(isBirational_of_iso (asIso ν)).comp hgmod.1, inferInstance,
-      IsIntegral.of_isIso (inv ν)⟩
+      AlgebraicGeometry.IsIntegral.of_isIso (inv ν)⟩
   have hdimN : topologicalKrullDim N ≤ 2 := (topologicalKrullDim_le_of_isIntegralHom ν).trans_eq
     hdimZ
   have hsing : (singularLocus N).Finite :=
@@ -155,14 +157,14 @@ general case reduces to it along the completion by
 theorem hasResolutionByNormalizedBlowUps_of_isResolution_of_local
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A]
     (hdim : ringKrullDim A = 2)
-    (hres : ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), IsResolution f)
+    (hres : ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsResolution f)
     (hlocal : ∀ (B : Type u) [CommRing B] [IsNoetherianRing B] [IsLocalRing B]
       [IsNormalDomain B] [IsAdicComplete (maximalIdeal B) B], ringKrullDim B = 2 →
-      ∀ (X : Scheme.{u}) (f : X ⟶ Spec (.of B)), IsResolution f →
-      ∀ (Z : Scheme.{u}) [IsNormal Z] (g : Z ⟶ Spec (.of B)) (h : Z ⟶ X),
+      ∀ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of B)), IsResolution f →
+      ∀ (Z : AlgebraicGeometry.Scheme.{u}) [IsNormal Z] (g : Z ⟶ AlgebraicGeometry.Spec (.of B)) (h : Z ⟶ X),
         IsModification g → h ≫ f = g → ∀ z ∈ singularLocus Z,
-          HasResolutionByNormalizedBlowUps (Spec (Z.presheaf.stalk z))) :
-    HasResolutionByNormalizedBlowUps (Spec (.of A)) :=
+          HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (Z.presheaf.stalk z))) :
+    HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (.of A)) :=
   hasResolutionByNormalizedBlowUps_of_isResolution_of_complete A hdim hres
     fun B _ _ _ _ _ hdimB ⟨X, f, hf⟩ =>
       hasResolutionByNormalizedBlowUps_of_isResolution_of_isAdicComplete B hdimB f hf
@@ -181,17 +183,17 @@ hypothesis `h0B4Q` stands for [Stacks, Tag 0B4Q]. The hypothesis `hrational` is 
 theorem hasResolutionByNormalizedBlowUps_of_isResolution_of_isAdicComplete_of_rational
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A]
     [IsAdicComplete (maximalIdeal A) A] (hdim : ringKrullDim A = 2)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (hf : IsResolution f)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsResolution f)
     (h0B4Q : ∀ (B : Type u) [CommRing B] [IsDomain B] [IsRegularLocalRing B] [IsNagataRing B],
       ringKrullDim B = 2 → DefinesRationalSingularity B)
-    (hrational : ∀ (Z : Scheme.{u}) [IsNormal Z] (g : Z ⟶ Spec (.of A)), IsModification g →
+    (hrational : ∀ (Z : AlgebraicGeometry.Scheme.{u}) [IsNormal Z] (g : Z ⟶ AlgebraicGeometry.Spec (.of A)), IsModification g →
       ∀ z ∈ singularLocus Z, DefinesRationalSingularity (Z.presheaf.stalk z) →
-        HasResolutionByNormalizedBlowUps (Spec (Z.presheaf.stalk z))) :
-    HasResolutionByNormalizedBlowUps (Spec (.of A)) :=
+        HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (Z.presheaf.stalk z))) :
+    HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (.of A)) :=
   hasResolutionByNormalizedBlowUps_of_isResolution_of_isAdicComplete A hdim f hf
     fun Z _ g h hg hhg z hz => hrational Z g hg z hz
       (definesRationalSingularity_stalk_of_mem_singularLocus A hdim h0B4Q f hf
-        (fun x ↦ have : IsProper f := hf.1.isProper
+        (fun x ↦ have : AlgebraicGeometry.IsProper f := hf.1.isProper
           isNagataRing_stalk_of_locallyOfFiniteType_of_isPrecomplete A f x) g h hg hhg z hz)
 
 /-- **Steps 1 to 5 of [Stacks, Tag 0BGM].** Let `A` be a two-dimensional Noetherian local normal
@@ -206,15 +208,15 @@ The hypothesis `hrational` is the content of [Stacks, Tags 0BBV, 0BFY and 0BGE].
 theorem hasResolutionByNormalizedBlowUps_of_isResolution_of_rational
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A]
     (hdim : ringKrullDim A = 2)
-    (hres : ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), IsResolution f)
+    (hres : ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsResolution f)
     (h0B4Q : ∀ (B : Type u) [CommRing B] [IsDomain B] [IsRegularLocalRing B] [IsNagataRing B],
       ringKrullDim B = 2 → DefinesRationalSingularity B)
     (hrational : ∀ (B : Type u) [CommRing B] [IsNoetherianRing B] [IsLocalRing B]
       [IsNormalDomain B] [IsAdicComplete (maximalIdeal B) B], ringKrullDim B = 2 →
-      ∀ (Z : Scheme.{u}) [IsNormal Z] (g : Z ⟶ Spec (.of B)), IsModification g →
+      ∀ (Z : AlgebraicGeometry.Scheme.{u}) [IsNormal Z] (g : Z ⟶ AlgebraicGeometry.Spec (.of B)), IsModification g →
         ∀ z ∈ singularLocus Z, DefinesRationalSingularity (Z.presheaf.stalk z) →
-          HasResolutionByNormalizedBlowUps (Spec (Z.presheaf.stalk z))) :
-    HasResolutionByNormalizedBlowUps (Spec (.of A)) :=
+          HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (Z.presheaf.stalk z))) :
+    HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (.of A)) :=
   hasResolutionByNormalizedBlowUps_of_isResolution_of_complete A hdim hres
     fun B _ _ _ _ _ hdimB ⟨_, f, hf⟩ =>
       hasResolutionByNormalizedBlowUps_of_isResolution_of_isAdicComplete_of_rational B hdimB f hf
@@ -223,3 +225,4 @@ theorem hasResolutionByNormalizedBlowUps_of_isResolution_of_rational
 end AlgebraicGeometry
 
 end
+end Stacks

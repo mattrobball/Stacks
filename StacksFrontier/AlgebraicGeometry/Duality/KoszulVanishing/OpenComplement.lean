@@ -135,7 +135,7 @@ theorem isIso_stalkFunctor_map_tilde_map_smul_id {R : CommRingCat.{u}}
       (algebraMap (R : Type u) (Module.End (R : Type u)
         (ModuleCat.of (R : Type u) ((tilde M).presheaf.stalk x))) a) m := by
     intro m
-    rw [tilde.toStalk_map (a • 𝟙 M) x m]
+    rw [AlgebraicGeometry.tilde.toStalk_map (a • 𝟙 M) x m]
     have h1 : (ModuleCat.Hom.hom (a • 𝟙 M)) = a • (LinearMap.id : M →ₗ[R] M) := by simp
     rw [h1, map_smul, IsLocalizedModule.map_id, Module.algebraMap_end_apply]
     rfl

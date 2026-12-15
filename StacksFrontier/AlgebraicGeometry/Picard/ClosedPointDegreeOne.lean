@@ -43,14 +43,16 @@ Cartier divisor by
 * [Stacks Project, Tag 02IL](https://stacks.math.columbia.edu/tag/02IL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.Divisors (IsEffectiveCartierDivisor)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGroup
 
@@ -58,59 +60,59 @@ attribute [local instance] AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGrou
 
 section Point
 
-variable (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [LocallyOfFiniteType f] {x : X} (hx : IsClosed ({x} : Set X))
+variable (k : Type u) [Field k] [IsAlgClosed k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+  [AlgebraicGeometry.LocallyOfFiniteType f] {x : X} (hx : IsClosed ({x} : Set X))
 
 /-- A `k`-point of `X` is a closed immersion: it is a section of `f`, and `Spec k` is a one-point
 space. This is the step Mathlib takes inside
 `AlgebraicGeometry.pointEquivClosedPoint`, named here because the divisor below needs it. -/
 theorem isClosedImmersion_pointOfClosedPoint :
-    IsClosedImmersion (pointOfClosedPoint f x hx) :=
-  isClosedImmersion_of_comp_eq_id f _ (pointOfClosedPoint_comp f x hx)
+    AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.pointOfClosedPoint f x hx) :=
+  AlgebraicGeometry.isClosedImmersion_of_comp_eq_id f _ (AlgebraicGeometry.pointOfClosedPoint_comp f x hx)
 
 /-- **The closed subscheme cut out by a `k`-point maps isomorphically to `Spec k`.** This is
 `AlgebraicGeometry.isIso_subschemeι_ker_comp_of_section` at the section
 `AlgebraicGeometry.pointOfClosedPoint`, and it is what makes the ring of functions on the point
 equal to `k`. -/
 theorem isIso_subschemeι_ker_pointOfClosedPoint_comp :
-    IsIso ((pointOfClosedPoint f x hx).ker.subschemeι ≫ f) :=
+    IsIso ((AlgebraicGeometry.pointOfClosedPoint f x hx).ker.subschemeι ≫ f) :=
   have := isClosedImmersion_pointOfClosedPoint k f hx
-  isIso_subschemeι_ker_comp_of_section f _ (pointOfClosedPoint_comp f x hx)
+  isIso_subschemeι_ker_comp_of_section f _ (AlgebraicGeometry.pointOfClosedPoint_comp f x hx)
 
 /-- **The ring of functions on the closed subscheme cut out by a `k`-point is `k`**, in the shape
 `AlgebraicGeometry.picardDegree_divisorSchemePicardClass_eq_one` takes it as an instance. The
 closed subscheme maps isomorphically to `Spec k`, and taking global sections carries that
 isomorphism to one of rings. -/
 theorem isIso_ΓSpecIso_inv_comp_appTop_subschemeι_ker_pointOfClosedPoint :
-    IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫
-      ((pointOfClosedPoint f x hx).ker.subschemeι ≫ f).appTop) :=
+    IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
+      ((AlgebraicGeometry.pointOfClosedPoint f x hx).ker.subschemeι ≫ f).appTop) :=
   have := isIso_subschemeι_ker_pointOfClosedPoint_comp k f hx
   have := Stacks.AlgebraicGeometry.isIso_appTop_of_isIso
-    ((pointOfClosedPoint f x hx).ker.subschemeι ≫ f)
+    ((AlgebraicGeometry.pointOfClosedPoint f x hx).ker.subschemeι ≫ f)
   inferInstance
 
 /-- The support of the ideal sheaf of a `k`-point is the point: the point map of
 `AlgebraicGeometry.pointOfClosedPoint` is constant at `x`, and the support of a kernel is the
 closure of the range. -/
 theorem support_ker_pointOfClosedPoint :
-    (pointOfClosedPoint f x hx).ker.support = Closeds.closure ({x} : Set X) := by
+    (AlgebraicGeometry.pointOfClosedPoint f x hx).ker.support = Closeds.closure ({x} : Set X) := by
   have := isClosedImmersion_pointOfClosedPoint k f hx
-  have h := Scheme.Hom.support_ker (pointOfClosedPoint f x hx)
-  rw [Set.range_eq_singleton (pointOfClosedPoint_apply f x hx)] at h
+  have h := AlgebraicGeometry.Scheme.Hom.support_ker (AlgebraicGeometry.pointOfClosedPoint f x hx)
+  rw [Set.range_eq_singleton (AlgebraicGeometry.pointOfClosedPoint_apply f x hx)] at h
   exact SetLike.coe_injective h
 
 /-- The closed subscheme cut out by a `k`-point is reduced: it is isomorphic to `Spec k`. -/
 theorem isReduced_subscheme_ker_pointOfClosedPoint :
-    IsReduced (pointOfClosedPoint f x hx).ker.subscheme :=
+    AlgebraicGeometry.IsReduced (AlgebraicGeometry.pointOfClosedPoint f x hx).ker.subscheme :=
   have := isIso_subschemeι_ker_pointOfClosedPoint_comp k f hx
-  isReduced_of_isOpenImmersion ((pointOfClosedPoint f x hx).ker.subschemeι ≫ f)
+  AlgebraicGeometry.isReduced_of_isOpenImmersion ((AlgebraicGeometry.pointOfClosedPoint f x hx).ker.subschemeι ≫ f)
 
 /-- **The closed subscheme cut out by a `k`-point is the reduced point.** Its support is `{x}`
 and it is reduced, and the reduced closed subscheme structure on a closed subset is unique,
 which is the uniqueness half of [Stacks, Tag 01J3]. -/
 theorem ker_pointOfClosedPoint_eq_vanishingIdeal :
-    (pointOfClosedPoint f x hx).ker =
-      Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X)) :=
+    (AlgebraicGeometry.pointOfClosedPoint f x hx).ker =
+      AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X)) :=
   have := isReduced_subscheme_ker_pointOfClosedPoint k f hx
   Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme _ _
     (support_ker_pointOfClosedPoint k f hx)
@@ -121,15 +123,15 @@ end Point
 
 section Curve
 
-variable (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] {x : X} (hx : IsClosed ({x} : Set X))
+variable (k : Type u) [Field k] [IsAlgClosed k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] {x : X} (hx : IsClosed ({x} : Set X))
 
 /-- **A `k`-point of a smooth curve is an effective Cartier divisor.** It cuts out the reduced
 point by `AlgebraicGeometry.ker_pointOfClosedPoint_eq_vanishingIdeal`, which is an effective
 Cartier divisor by
 `AlgebraicGeometry.IsCurve.isEffectiveCartierDivisor_vanishingIdeal_closure_singleton`. -/
 theorem isEffectiveCartierDivisor_ker_pointOfClosedPoint :
-    IsEffectiveCartierDivisor (pointOfClosedPoint f x hx).ker := by
+    IsEffectiveCartierDivisor (AlgebraicGeometry.pointOfClosedPoint f x hx).ker := by
   rw [ker_pointOfClosedPoint_eq_vanishingIdeal k f hx]
   exact IsCurve.isEffectiveCartierDivisor_vanishingIdeal_closure_singleton k f hx
 
@@ -137,10 +139,10 @@ theorem isEffectiveCartierDivisor_ker_pointOfClosedPoint :
 nonzero value of `AlgebraicGeometry.picardDegree` computed in this library: the point is an
 effective Cartier divisor whose ring of functions is `k`, so
 `AlgebraicGeometry.picardDegree_divisorSchemePicardClass_eq_one` applies to it. -/
-theorem picardDegree_divisorSchemePicardClass_pointOfClosedPoint_eq_one [IsProper f]
+theorem picardDegree_divisorSchemePicardClass_pointOfClosedPoint_eq_one [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) :
     letI := isEffectiveCartierDivisor_ker_pointOfClosedPoint k f hx
-    picardDegree k f hdim (divisorSchemePicardClass (pointOfClosedPoint f x hx).ker) = 1 :=
+    picardDegree k f hdim (divisorSchemePicardClass (AlgebraicGeometry.pointOfClosedPoint f x hx).ker) = 1 :=
   have := isEffectiveCartierDivisor_ker_pointOfClosedPoint k f hx
   have := isIso_ΓSpecIso_inv_comp_appTop_subschemeι_ker_pointOfClosedPoint k f hx
   picardDegree_divisorSchemePicardClass_eq_one k f hdim _
@@ -156,10 +158,10 @@ integer is the degree of one of its multiples.
 This is the hypothesis `hdeg` carried through the étale cohomology of a projective curve,
 [Stacks, Tag 03RQ]. -/
 theorem surjective_picardDegree_of_isAlgClosed (k : Type u) [Field k] [IsAlgClosed k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [IsCurve k f] [Smooth f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [IsCurve k f] [AlgebraicGeometry.Smooth f]
     (hdim : topologicalKrullDim X ≤ 1) :
     Function.Surjective (picardDegree k f hdim) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   obtain ⟨x, hx⟩ := closedPoints_nonempty X
   have := isEffectiveCartierDivisor_ker_pointOfClosedPoint k f
     (mem_closedPoints_iff.mp hx)
@@ -170,3 +172,4 @@ theorem surjective_picardDegree_of_isAlgClosed (k : Type u) [Field k] [IsAlgClos
 end AlgebraicGeometry
 
 end
+end Stacks

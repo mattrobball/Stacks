@@ -76,12 +76,14 @@ Stacks 0AHY.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite CategoryTheory.Limits
 open scoped Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalRing
 
@@ -420,3 +422,4 @@ theorem spfLTRSEquiv_apply (f : TopCommRingCat.of A ⟶ TopCommRingCat.of B) :
 end
 
 end AlgebraicGeometry
+end Stacks

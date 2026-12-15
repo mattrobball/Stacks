@@ -121,13 +121,13 @@ inverse image with the restriction carries it to the restriction of the section 
 `AlgebraicGeometry.Scheme.Opens.ι_image_top`, which is injective. -/
 theorem pullbackSection_ι_injective {X : Scheme.{u}} (L : X.Modules) (W : X.Opens) :
     Function.Injective
-      (Scheme.Modules.pullbackSection W.ι L W ⊤ W.ι_preimage_self.ge) := by
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection W.ι L W ⊤ W.ι_preimage_self.ge) := by
   intro a₁ a₂ h
   have key : ∀ a : Γ(L, W),
       ((Scheme.Modules.restrictFunctorIsoPullback W.ι).inv.app L).val.app (op ⊤)
-          (Scheme.Modules.pullbackSection W.ι L W ⊤ W.ι_preimage_self.ge a) =
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection W.ι L W ⊤ W.ι_preimage_self.ge a) =
         L.presheaf.map (homOfLE W.ι_image_top.le).op a := fun a =>
-    Scheme.Modules.restrictFunctorIsoPullback_inv_pullbackSection W.ι L W ⊤
+    AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback_inv_pullbackSection W.ι L W ⊤
       W.ι_preimage_self.ge W.ι_image_top.le a
   exact val_map_ι_image_top_injective L W
     (((key a₁).symm.trans (congrArg
@@ -146,15 +146,15 @@ theorem eq_of_smul_pullbackSection_eq {X : Scheme.{u}} {L : X.Modules} {W : X.Op
     (frame : Γ(L, W) ≃ₗ[Γ(X, W)] Γ(X, W)) {t : Γ(L, W)} (ht : frame t = 1)
     {r₁ r₂ : Γ((↑W : Scheme.{u}), ⊤)}
     (h : (((Scheme.Modules.pullback W.ι).obj L).smul r₁).asHom.hom
-          (Scheme.Modules.pullbackSection W.ι L W ⊤ W.ι_preimage_self.ge t) =
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection W.ι L W ⊤ W.ι_preimage_self.ge t) =
         (((Scheme.Modules.pullback W.ι).obj L).smul r₂).asHom.hom
-          (Scheme.Modules.pullbackSection W.ι L W ⊤ W.ι_preimage_self.ge t)) :
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection W.ι L W ⊤ W.ι_preimage_self.ge t)) :
     r₁ = r₂ := by
   have hsurj := (ConcreteCategory.bijective_of_isIso
     (W.ι.appLE W ⊤ W.ι_preimage_self.ge)).surjective
   obtain ⟨c₁, rfl⟩ := hsurj r₁
   obtain ⟨c₂, rfl⟩ := hsurj r₂
-  rw [← Scheme.Modules.pullbackSection_smul, ← Scheme.Modules.pullbackSection_smul] at h
+  rw [← AlgebraicGeometry.Scheme.Modules.pullbackSection_smul, ← AlgebraicGeometry.Scheme.Modules.pullbackSection_smul] at h
   have hsm := congrArg frame (pullbackSection_ι_injective L W h)
   rw [map_smul, map_smul, ht, smul_eq_mul, smul_eq_mul, mul_one, mul_one] at hsm
   rw [hsm]
@@ -195,10 +195,10 @@ theorem appLE_eq_awayToSection_of_res_eq_smul {Y : Scheme.{u}} {p q : S} (hp : p
     (ε : (Scheme.Modules.pullback f).obj F ≅ Stacks.TwistPullbackRatio.O1 𝒮)
     {T : Y.Opens} (hT : (⊤ : (AlgebraicGeometry.Proj 𝒮).Opens) ≤ f ⁻¹ᵁ T)
     (tp tq : Γ(F, T))
-    (hεp : ε.hom.val.app (op ⊤) (Scheme.Modules.pullbackSection f F T ⊤ hT tp) =
-      degreeSection 𝒮 1 ⟨p, hp⟩)
-    (hεq : ε.hom.val.app (op ⊤) (Scheme.Modules.pullbackSection f F T ⊤ hT tq) =
-      degreeSection 𝒮 1 ⟨q, hq⟩)
+    (hεp : ε.hom.val.app (op ⊤) (AlgebraicGeometry.Scheme.Modules.pullbackSection f F T ⊤ hT tp) =
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 1 ⟨p, hp⟩)
+    (hεq : ε.hom.val.app (op ⊤) (AlgebraicGeometry.Scheme.Modules.pullbackSection f F T ⊤ hT tq) =
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 1 ⟨q, hq⟩)
     {U : Y.Opens} (hUT : U ≤ T)
     (hDU : AlgebraicGeometry.Proj.basicOpen 𝒮 q ≤ f ⁻¹ᵁ U) (g : Γ(Y, U))
     (hg : F.presheaf.map (homOfLE hUT).op tp =
@@ -207,20 +207,20 @@ theorem appLE_eq_awayToSection_of_res_eq_smul {Y : Scheme.{u}} {p q : S} (hp : p
       (AlgebraicGeometry.Proj.awayToSection 𝒮 q).hom
         (HomogeneousLocalization.Away.mk 𝒮 hq 1 p (by simpa using hp)) := by
   have hpull : ∀ t : Γ(F, T),
-      Scheme.Modules.pullbackSection f F U (AlgebraicGeometry.Proj.basicOpen 𝒮 q) hDU
+      AlgebraicGeometry.Scheme.Modules.pullbackSection f F U (AlgebraicGeometry.Proj.basicOpen 𝒮 q) hDU
           (F.presheaf.map (homOfLE hUT).op t) =
         ((Scheme.Modules.pullback f).obj F).presheaf.map
             (homOfLE (le_top (a := AlgebraicGeometry.Proj.basicOpen 𝒮 q))).op
-          (Scheme.Modules.pullbackSection f F T ⊤ hT t) := fun t =>
-    (Scheme.Modules.pullbackSection_res f F hUT (AlgebraicGeometry.Proj.basicOpen 𝒮 q) hDU
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection f F T ⊤ hT t) := fun t =>
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection_res f F hUT (AlgebraicGeometry.Proj.basicOpen 𝒮 q) hDU
         t).trans
-      (pullbackSection_res_target f F
+      (AlgebraicGeometry.pullbackSection_res_target f F
         (le_top (a := AlgebraicGeometry.Proj.basicOpen 𝒮 q)) hT _ t).symm
   have key := (hpull tp).symm.trans
     ((congrArg
-        (Scheme.Modules.pullbackSection f F U (AlgebraicGeometry.Proj.basicOpen 𝒮 q) hDU)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection f F U (AlgebraicGeometry.Proj.basicOpen 𝒮 q) hDU)
         hg).trans
-      ((Scheme.Modules.pullbackSection_smul f F U (AlgebraicGeometry.Proj.basicOpen 𝒮 q) hDU g
+      ((AlgebraicGeometry.Scheme.Modules.pullbackSection_smul f F U (AlgebraicGeometry.Proj.basicOpen 𝒮 q) hDU g
             (F.presheaf.map (homOfLE hUT).op tq)).trans
         (congrArg
           (fun z => (((Scheme.Modules.pullback f).obj F).smul
@@ -230,20 +230,20 @@ theorem appLE_eq_awayToSection_of_res_eq_smul {Y : Scheme.{u}} {p q : S} (hp : p
       ε.hom.val.app (op (AlgebraicGeometry.Proj.basicOpen 𝒮 q))
           (((Scheme.Modules.pullback f).obj F).presheaf.map
             (homOfLE (le_top (a := AlgebraicGeometry.Proj.basicOpen 𝒮 q))).op
-            (Scheme.Modules.pullbackSection f F T ⊤ hT t)) =
+            (AlgebraicGeometry.Scheme.Modules.pullbackSection f F T ⊤ hT t)) =
         (Stacks.TwistPullbackRatio.O1 𝒮).presheaf.map
           (homOfLE (le_top (a := AlgebraicGeometry.Proj.basicOpen 𝒮 q))).op
-          (ε.hom.val.app (op ⊤) (Scheme.Modules.pullbackSection f F T ⊤ hT t)) := fun t =>
+          (ε.hom.val.app (op ⊤) (AlgebraicGeometry.Scheme.Modules.pullbackSection f F T ⊤ hT t)) := fun t =>
     PresheafOfModules.naturality_apply ε.hom.val
       (homOfLE (le_top (a := AlgebraicGeometry.Proj.basicOpen 𝒮 q))).op _
   have step : (Stacks.TwistPullbackRatio.O1 𝒮).presheaf.map
           (homOfLE (le_top (a := AlgebraicGeometry.Proj.basicOpen 𝒮 q))).op
-          (degreeSection 𝒮 1 ⟨p, hp⟩) =
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 1 ⟨p, hp⟩) =
       ((Stacks.TwistPullbackRatio.O1 𝒮).smul
             (f.appLE U (AlgebraicGeometry.Proj.basicOpen 𝒮 q) hDU g)).asHom.hom
         ((Stacks.TwistPullbackRatio.O1 𝒮).presheaf.map
           (homOfLE (le_top (a := AlgebraicGeometry.Proj.basicOpen 𝒮 q))).op
-          (degreeSection 𝒮 1 ⟨q, hq⟩)) :=
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 1 ⟨q, hq⟩)) :=
     (congrArg
           ((Stacks.TwistPullbackRatio.O1 𝒮).presheaf.map
             (homOfLE (le_top (a := AlgebraicGeometry.Proj.basicOpen 𝒮 q))).op)
@@ -333,50 +333,50 @@ theorem transport_pullbackSection_chartSection (m : Γ(E, W)) :
                   (tautologicalTwist E (symPieces E))).val.app (op ⊤)
               (((Scheme.Modules.pullback (chartSection E hW hσ)).map
                     (chartTwistIso E (symPieces E) hW).inv).val.app (op ⊤)
-                (Scheme.Modules.pullbackSection (chartSection E hW hσ)
-                  (twistingSheaf (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) (1 : ℤ)) ⊤ ⊤
+                (AlgebraicGeometry.Scheme.Modules.pullbackSection (chartSection E hW hσ)
+                  (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) (1 : ℤ)) ⊤ ⊤
                   (top_le_chartSection_preimage_top E hσ hW)
                   (SymmetricAlgebra.toTwistSections Γ(X, W) Γ(E, W) m)))))) =
-      Scheme.Modules.pullbackSection W.ι Q.L W ⊤ W.ι_preimage_self.ge (Q.q.app W m) := by
+      AlgebraicGeometry.Scheme.Modules.pullbackSection W.ι Q.L W ⊤ W.ι_preimage_self.ge (Q.q.app W m) := by
   have hT := chartTwistIso_hom_pullbackSection E (symPieces E) hW m
   have h₁ :
       ((Scheme.Modules.pullback (chartSection E hW hσ)).map
             (chartTwistIso E (symPieces E) hW).inv).val.app (op ⊤)
-          (Scheme.Modules.pullbackSection (chartSection E hW hσ)
-            (twistingSheaf (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) (1 : ℤ)) ⊤ ⊤
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection (chartSection E hW hσ)
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) (1 : ℤ)) ⊤ ⊤
             (top_le_chartSection_preimage_top E hσ hW)
             (SymmetricAlgebra.toTwistSections Γ(X, W) Γ(E, W) m)) =
-        Scheme.Modules.pullbackSection (chartSection E hW hσ)
+        AlgebraicGeometry.Scheme.Modules.pullbackSection (chartSection E hW hσ)
           ((Scheme.Modules.pullback (chartMap E (symPieces E) hW)).obj
             (tautologicalTwist E (symPieces E))) ⊤ ⊤
           (top_le_chartSection_preimage_top E hσ hW)
-          (Scheme.Modules.pullbackSection (chartMap E (symPieces E) hW)
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection (chartMap E (symPieces E) hW)
             (tautologicalTwist E (symPieces E)) ((bundle E).toBase ⁻¹ᵁ W) ⊤
             (top_le_chartMap_preimage E (symPieces E) hW)
             (tautologicalSectionOver E W m)) :=
     (congrArg
         (fun z => ((Scheme.Modules.pullback (chartSection E hW hσ)).map
               (chartTwistIso E (symPieces E) hW).inv).val.app (op ⊤)
-            (Scheme.Modules.pullbackSection (chartSection E hW hσ)
-              (twistingSheaf (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) (1 : ℤ)) ⊤ ⊤
+            (AlgebraicGeometry.Scheme.Modules.pullbackSection (chartSection E hW hσ)
+              (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) (1 : ℤ)) ⊤ ⊤
               (top_le_chartSection_preimage_top E hσ hW) z))
         hT.symm).trans
       ((congrArg
           (((Scheme.Modules.pullback (chartSection E hW hσ)).map
             (chartTwistIso E (symPieces E) hW).inv).val.app (op ⊤))
-          (Scheme.Modules.pullbackSection_naturality (chartSection E hW hσ)
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality (chartSection E hW hσ)
             (chartTwistIso E (symPieces E) hW).hom ⊤ ⊤
             (top_le_chartSection_preimage_top E hσ hW) _).symm).trans
         (pullback_map_inv_hom_app (chartSection E hW hσ)
           (chartTwistIso E (symPieces E) hW) ⊤ _))
-  have h₂ := Scheme.Modules.pullbackSection_comp (chartSection E hW hσ)
+  have h₂ := AlgebraicGeometry.Scheme.Modules.pullbackSection_comp (chartSection E hW hσ)
     (chartMap E (symPieces E) hW) (tautologicalTwist E (symPieces E))
     ((bundle E).toBase ⁻¹ᵁ W) ⊤ ⊤
     (top_le_chartMap_preimage E (symPieces E) hW)
     (top_le_chartSection_preimage_top E hσ hW)
     (top_le_chartSection_comp_chartMap_preimage E hσ hW)
     (tautologicalSectionOver E W m)
-  have h₃ := Scheme.Modules.pullbackSection_congr (chartSection_comp_chartMap E hW hσ)
+  have h₃ := AlgebraicGeometry.Scheme.Modules.pullbackSection_congr (chartSection_comp_chartMap E hW hσ)
     (tautologicalTwist E (symPieces E)) ((bundle E).toBase ⁻¹ᵁ W) ⊤
     (top_le_chartSection_comp_chartMap_preimage E hσ hW)
     (top_le_ι_comp_section_preimage E hσ)
@@ -384,26 +384,26 @@ theorem transport_pullbackSection_chartSection (m : Γ(E, W)) :
   have h₄ :
       ((Scheme.Modules.pullbackComp W.ι σ).inv.app
             (tautologicalTwist E (symPieces E))).val.app (op ⊤)
-          (Scheme.Modules.pullbackSection (W.ι ≫ σ) (tautologicalTwist E (symPieces E))
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection (W.ι ≫ σ) (tautologicalTwist E (symPieces E))
             ((bundle E).toBase ⁻¹ᵁ W) ⊤ (top_le_ι_comp_section_preimage E hσ)
             (tautologicalSectionOver E W m)) =
-        Scheme.Modules.pullbackSection W.ι
+        AlgebraicGeometry.Scheme.Modules.pullbackSection W.ι
           ((Scheme.Modules.pullback σ).obj (tautologicalTwist E (symPieces E))) W ⊤
           W.ι_preimage_self.ge
-          (Scheme.Modules.pullbackSection σ (tautologicalTwist E (symPieces E))
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection σ (tautologicalTwist E (symPieces E))
             ((bundle E).toBase ⁻¹ᵁ W) W (preimage_toBase_preimage E hσ W).ge
             (tautologicalSectionOver E W m)) :=
     (congrArg
         (((Scheme.Modules.pullbackComp W.ι σ).inv.app
           (tautologicalTwist E (symPieces E))).val.app (op ⊤))
-        (Scheme.Modules.pullbackSection_comp W.ι σ (tautologicalTwist E (symPieces E))
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection_comp W.ι σ (tautologicalTwist E (symPieces E))
           ((bundle E).toBase ⁻¹ᵁ W) W ⊤ (preimage_toBase_preimage E hσ W).ge
           W.ι_preimage_self.ge (top_le_ι_comp_section_preimage E hσ)
           (tautologicalSectionOver E W m)).symm).trans
       (Stacks.AlgebraicGeometry.PullbackUnit.natIso_inv_hom_app
         (Scheme.Modules.pullbackComp W.ι σ) (tautologicalTwist E (symPieces E)) ⊤ _)
-  have h₅ := Scheme.Modules.pullbackSection_naturality W.ι e.hom W ⊤ W.ι_preimage_self.ge
-    (Scheme.Modules.pullbackSection σ (tautologicalTwist E (symPieces E))
+  have h₅ := AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality W.ι e.hom W ⊤ W.ι_preimage_self.ge
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection σ (tautologicalTwist E (symPieces E))
       ((bundle E).toBase ⁻¹ᵁ W) W (preimage_toBase_preimage E hσ W).ge
       (tautologicalSectionOver E W m))
   have h₆ := hom_pullbackSection_tautologicalMap E Q hσ e hqe W m
@@ -436,7 +436,7 @@ theorem transport_pullbackSection_chartSection (m : Γ(E, W)) :
             h₄).trans
           (h₅.trans
             (congrArg
-              (Scheme.Modules.pullbackSection W.ι Q.L W ⊤ W.ι_preimage_self.ge) h₆)))))
+              (AlgebraicGeometry.Scheme.Modules.pullbackSection W.ι Q.L W ⊤ W.ι_preimage_self.ge) h₆)))))
 
 /-! ### The transport as a single morphism -/
 
@@ -449,7 +449,7 @@ Packaging the five factors is what lets a scalar pass through the whole transpor
 application of `Stacks.ProjectiveBundleConormal.val_app_smul`, rather than five. -/
 def chartTwistTransport :
     (Scheme.Modules.pullback (chartSection E hW hσ)).obj
-        (twistingSheaf (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) (1 : ℤ)) ⟶
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) (1 : ℤ)) ⟶
       (Scheme.Modules.pullback W.ι).obj Q.L :=
   (Scheme.Modules.pullback (chartSection E hW hσ)).map
       (chartTwistIso E (symPieces E) hW).inv ≫
@@ -468,11 +468,11 @@ on a section as the composite of the actions, so the two statements are definiti
 same. -/
 theorem chartTwistTransport_pullbackSection (m : Γ(E, W)) :
     (chartTwistTransport E Q hσ e hW).val.app (op ⊤)
-        (Scheme.Modules.pullbackSection (chartSection E hW hσ)
-          (twistingSheaf (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) (1 : ℤ)) ⊤ ⊤
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (chartSection E hW hσ)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) (1 : ℤ)) ⊤ ⊤
           (top_le_chartSection_preimage_top E hσ hW)
           (SymmetricAlgebra.toTwistSections Γ(X, W) Γ(E, W) m)) =
-      Scheme.Modules.pullbackSection W.ι Q.L W ⊤ W.ι_preimage_self.ge (Q.q.app W m) :=
+      AlgebraicGeometry.Scheme.Modules.pullbackSection W.ι Q.L W ⊤ W.ι_preimage_self.ge (Q.q.app W m) :=
   transport_pullbackSection_chartSection E Q hσ e hqe hW m
 
 /-! ### The ratio identity in the vocabulary of the chart's linear form -/
@@ -490,9 +490,9 @@ elaborator discover the identity definitionally, makes it unfold the sheaf of mo
 theorem toTwistSections_eq_degreeSection {A : Type*} [CommRing A] {M : Type*} [AddCommGroup M]
     [Module A M] (m : M) :
     SymmetricAlgebra.toTwistSections A M m =
-      degreeSection (SymmetricAlgebra.grading A M) 1
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (SymmetricAlgebra.grading A M) 1
         ⟨SymmetricAlgebra.ι A M m, SymmetricAlgebra.ι_mem_grading_one m⟩ :=
-  congrArg (degreeSection (SymmetricAlgebra.grading A M) 1)
+  congrArg (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (SymmetricAlgebra.grading A M) 1)
     (Subtype.ext (SymmetricAlgebra.coe_toGradingOne A M m))
 
 omit [SheafOfModules.IsQuasicoherent E] in
@@ -521,12 +521,12 @@ theorem pullbackSection_chartSection_ratio (s m : Γ(E, W))
     (hg : chartSection E hW hσ ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen
       (SymmetricAlgebra.grading Γ(X, W) Γ(E, W))
       (SymmetricAlgebra.ι Γ(X, W) Γ(E, W) s) = ⊤) :
-    Scheme.Modules.pullbackSection (chartSection E hW hσ)
-        (twistingSheaf (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) (1 : ℤ)) ⊤ ⊤
+    AlgebraicGeometry.Scheme.Modules.pullbackSection (chartSection E hW hσ)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) (1 : ℤ)) ⊤ ⊤
         (top_le_chartSection_preimage_top E hσ hW)
         (SymmetricAlgebra.toTwistSections Γ(X, W) Γ(E, W) m) =
       (((Scheme.Modules.pullback (chartSection E hW hσ)).obj
-            (twistingSheaf (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) (1 : ℤ))).smul
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) (1 : ℤ))).smul
           ((Stacks.AlgebraicGeometry.ProjF1DegreeOneChart.chartHomEquiv
                 (SymmetricAlgebra.grading Γ(X, W) Γ(E, W))
                 (SymmetricAlgebra.ι_mem_grading_one s) Nat.one_pos (↑W : Scheme.{u})
@@ -535,16 +535,16 @@ theorem pullbackSection_chartSection_ratio (s m : Γ(E, W))
               (SymmetricAlgebra.ι_mem_grading_one s) 1
               (SymmetricAlgebra.ι Γ(X, W) Γ(E, W) m)
               (SymmetricAlgebra.ι_mem_grading_smul m)))).asHom.hom
-        (Scheme.Modules.pullbackSection (chartSection E hW hσ)
-          (twistingSheaf (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) (1 : ℤ)) ⊤ ⊤
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (chartSection E hW hσ)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) (1 : ℤ)) ⊤ ⊤
           (top_le_chartSection_preimage_top E hσ hW)
           (SymmetricAlgebra.toTwistSections Γ(X, W) Γ(E, W) s)) := by
   have hbr : ∀ k : Γ(E, W),
-      Scheme.Modules.pullbackSection (chartSection E hW hσ)
-          (twistingSheaf (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) (1 : ℤ)) ⊤ ⊤
+      AlgebraicGeometry.Scheme.Modules.pullbackSection (chartSection E hW hσ)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) (1 : ℤ)) ⊤ ⊤
           (top_le_chartSection_preimage_top E hσ hW)
           (SymmetricAlgebra.toTwistSections Γ(X, W) Γ(E, W) k) =
-        Scheme.Modules.pullbackSection (chartSection E hW hσ)
+        AlgebraicGeometry.Scheme.Modules.pullbackSection (chartSection E hW hσ)
           (Stacks.TwistPullbackRatio.O1 (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)))
           (AlgebraicGeometry.Proj.basicOpen (SymmetricAlgebra.grading Γ(X, W) Γ(E, W))
             (SymmetricAlgebra.ι Γ(X, W) Γ(E, W) s)) ⊤ hg.ge
@@ -553,20 +553,20 @@ theorem pullbackSection_chartSection_ratio (s m : Γ(E, W))
             (homOfLE (le_top (a := AlgebraicGeometry.Proj.basicOpen
               (SymmetricAlgebra.grading Γ(X, W) Γ(E, W))
               (SymmetricAlgebra.ι Γ(X, W) Γ(E, W) s)))).op
-            (degreeSection (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) 1
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) 1
               ⟨SymmetricAlgebra.ι Γ(X, W) Γ(E, W) k,
                 SymmetricAlgebra.ι_mem_grading_one k⟩)) := fun k =>
     (congrArg
-        (Scheme.Modules.pullbackSection (chartSection E hW hσ)
-          (twistingSheaf (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) (1 : ℤ)) ⊤ ⊤
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (chartSection E hW hσ)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) (1 : ℤ)) ⊤ ⊤
           (top_le_chartSection_preimage_top E hσ hW))
         (toTwistSections_eq_degreeSection k)).trans
-      (Scheme.Modules.pullbackSection_res (chartSection E hW hσ)
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection_res (chartSection E hW hσ)
         (Stacks.TwistPullbackRatio.O1 (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)))
         (le_top (a := AlgebraicGeometry.Proj.basicOpen
           (SymmetricAlgebra.grading Γ(X, W) Γ(E, W))
           (SymmetricAlgebra.ι Γ(X, W) Γ(E, W) s))) ⊤ hg.ge
-        (degreeSection (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) 1
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) 1
           ⟨SymmetricAlgebra.ι Γ(X, W) Γ(E, W) k,
             SymmetricAlgebra.ι_mem_grading_one k⟩)).symm
   exact (hbr m).trans
@@ -575,7 +575,7 @@ theorem pullbackSection_chartSection_ratio (s m : Γ(E, W))
           (SymmetricAlgebra.ι_mem_grading_one s) (chartSection E hW hσ) hg).trans
       (congrArg
         (fun z => (((Scheme.Modules.pullback (chartSection E hW hσ)).obj
-              (twistingSheaf (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) (1 : ℤ))).smul
+              (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) (1 : ℤ))).smul
             ((Stacks.AlgebraicGeometry.ProjF1DegreeOneChart.chartHomEquiv
                   (SymmetricAlgebra.grading Γ(X, W) Γ(E, W))
                   (SymmetricAlgebra.ι_mem_grading_one s) Nat.one_pos (↑W : Scheme.{u})
@@ -599,7 +599,7 @@ theorem pullbackSection_app_eq_smul (s m : Γ(E, W))
     (hg : chartSection E hW hσ ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen
       (SymmetricAlgebra.grading Γ(X, W) Γ(E, W))
       (SymmetricAlgebra.ι Γ(X, W) Γ(E, W) s) = ⊤) :
-    Scheme.Modules.pullbackSection W.ι Q.L W ⊤ W.ι_preimage_self.ge (Q.q.app W m) =
+    AlgebraicGeometry.Scheme.Modules.pullbackSection W.ι Q.L W ⊤ W.ι_preimage_self.ge (Q.q.app W m) =
       (((Scheme.Modules.pullback W.ι).obj Q.L).smul
           ((Stacks.AlgebraicGeometry.ProjF1DegreeOneChart.chartHomEquiv
                 (SymmetricAlgebra.grading Γ(X, W) Γ(E, W))
@@ -609,7 +609,7 @@ theorem pullbackSection_app_eq_smul (s m : Γ(E, W))
               (SymmetricAlgebra.ι_mem_grading_one s) 1
               (SymmetricAlgebra.ι Γ(X, W) Γ(E, W) m)
               (SymmetricAlgebra.ι_mem_grading_smul m)))).asHom.hom
-        (Scheme.Modules.pullbackSection W.ι Q.L W ⊤ W.ι_preimage_self.ge (Q.q.app W s)) :=
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection W.ι Q.L W ⊤ W.ι_preimage_self.ge (Q.q.app W s)) :=
   (chartTwistTransport_pullbackSection E Q hσ e hqe hW m).symm.trans
     ((congrArg ((chartTwistTransport E Q hσ e hW).val.app (op ⊤))
           (pullbackSection_chartSection_ratio E hσ hW s m hg)).trans
@@ -622,8 +622,8 @@ theorem pullbackSection_app_eq_smul (s m : Γ(E, W))
                 (SymmetricAlgebra.ι_mem_grading_one s) 1
                 (SymmetricAlgebra.ι Γ(X, W) Γ(E, W) m)
                 (SymmetricAlgebra.ι_mem_grading_smul m)))
-            (Scheme.Modules.pullbackSection (chartSection E hW hσ)
-              (twistingSheaf (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) (1 : ℤ)) ⊤ ⊤
+            (AlgebraicGeometry.Scheme.Modules.pullbackSection (chartSection E hW hσ)
+              (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (SymmetricAlgebra.grading Γ(X, W) Γ(E, W)) (1 : ℤ)) ⊤ ⊤
               (top_le_chartSection_preimage_top E hσ hW)
               (SymmetricAlgebra.toTwistSections Γ(X, W) Γ(E, W) s))).trans
         (congrArg
@@ -670,9 +670,9 @@ theorem chartHomEquiv_chartSection_mk_ι (eL : Γ(Q.L, W) ≃ₗ[Γ(X, W)] Γ(X,
     ((pullbackSection_app_eq_smul E Q hσ e hqe hW s m
           (chartSection_preimage_basicOpen_eq_top E Q hσ e hqe hW s
             (span_singleton_app_eq_top_of_chartLinearForm_eq_one Q W eL hs))).symm.trans
-      ((congrArg (Scheme.Modules.pullbackSection W.ι Q.L W ⊤ W.ι_preimage_self.ge)
+      ((congrArg (AlgebraicGeometry.Scheme.Modules.pullbackSection W.ι Q.L W ⊤ W.ι_preimage_self.ge)
             (app_eq_chartLinearForm_smul E Q eL s m hs)).trans
-        (Scheme.Modules.pullbackSection_smul W.ι Q.L W ⊤ W.ι_preimage_self.ge
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection_smul W.ι Q.L W ⊤ W.ι_preimage_self.ge
           (chartLinearForm Q W eL m) (Q.q.app W s))))
 
 /-- **The tautological ratio of the chart is `ι m / ι s`.** Let `W` be an affine open, `s` and `m`

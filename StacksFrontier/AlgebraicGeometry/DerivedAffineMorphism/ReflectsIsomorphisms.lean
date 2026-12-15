@@ -60,17 +60,19 @@ affine case is kept here because its proof is the independent one through [Stack
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ v₂ v₃ u₁ u₂ u₃ u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **An equivalence can be cancelled from the left in a reflection statement.** If `F` is an
 equivalence and `F ⋙ G` reflects isomorphisms, then `G` reflects isomorphisms, since `G` is
@@ -84,6 +86,7 @@ public theorem reflectsIsomorphisms_of_isEquivalence_comp {C : Type u₁} {D : T
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section
 
@@ -99,7 +102,7 @@ public theorem reflectsIsomorphisms_mapDerivedCategory_restrictScalars :
   reflects {K L} ψ h := by
     rw [DerivedCategory.isIso_iff]
     intro n
-    have := ((ModuleCat.restrictScalars φ.hom).isIso_mapDerivedCategory_map_iff ψ).1 h n
+    have := ((CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff (ModuleCat.restrictScalars φ.hom) ψ)).1 h n
     exact isIso_of_reflects_iso _ (ModuleCat.restrictScalars φ.hom)
 
 /-- **[Stacks, Tag 08I8] for a morphism of affine schemes.** Let `φ : R ⟶ S` and let
@@ -112,20 +115,21 @@ Derived sheafification is an equivalence `D(S) ≌ D_QCoh(𝒪_{Spec S})` [Stack
 isomorphisms. -/
 @[stacks 08I8 "a morphism Spec φ of affine schemes"]
 public theorem reflectsIsomorphisms_derivedQuasicoherentPushforward_specMap :
-    (derivedQuasicoherentPushforward (Spec.map φ)).ReflectsIsomorphisms :=
+    (derivedQuasicoherentPushforward (AlgebraicGeometry.Spec.map φ)).ReflectsIsomorphisms :=
   have hrs : ((ModuleCat.restrictScalars φ.hom).mapDerivedCategory ⋙
       derivedTilde R).ReflectsIsomorphisms :=
     @reflectsIsomorphisms_comp _ _ _ _ _ _ _ _
       (reflectsIsomorphisms_mapDerivedCategory_restrictScalars φ) inferInstance
   have hcomp : (derivedTilde S ⋙
-      derivedQuasicoherentPushforward (Spec.map φ)).ReflectsIsomorphisms :=
+      derivedQuasicoherentPushforward (AlgebraicGeometry.Spec.map φ)).ReflectsIsomorphisms :=
     @reflectsIsomorphisms_of_iso _ _ _ _ _ _
       (derivedTildeCompDerivedQuasicoherentPushforwardIso φ).symm hrs
-  @Functor.reflectsIsomorphisms_of_isEquivalence_comp _ _ _ _ _ _ (derivedTilde S)
-    (derivedQuasicoherentPushforward (Spec.map φ)) inferInstance hcomp
+  @CategoryTheory.Functor.reflectsIsomorphisms_of_isEquivalence_comp _ _ _ _ _ _ (derivedTilde S)
+    (derivedQuasicoherentPushforward (AlgebraicGeometry.Spec.map φ)) inferInstance hcomp
 
 end
 
 end AlgebraicGeometry
 
 end
+end Stacks

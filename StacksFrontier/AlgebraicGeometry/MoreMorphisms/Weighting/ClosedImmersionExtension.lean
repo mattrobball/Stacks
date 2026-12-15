@@ -55,11 +55,13 @@ isomorphism being compatible with the structure maps by functoriality of
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section ResidueField
 
@@ -67,7 +69,7 @@ section ResidueField
 does not change the separable degree of the residue-field extension there: the two extensions
 have the same base field and isomorphic top fields, compatibly with the structure maps. -/
 private lemma finSepDegree_residueFieldMap_comp_of_isIso
-    {Z U V : Scheme.{u}} (i : Z ⟶ U) (π : U ⟶ V) (z : Z)
+    {Z U V : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ U) (π : U ⟶ V) (z : Z)
     (hres : IsIso (i.residueFieldMap z)) :
     letI := ((i ≫ π).residueFieldMap z).hom.toAlgebra
     letI := (π.residueFieldMap (i z)).hom.toAlgebra
@@ -90,7 +92,7 @@ private lemma finSepDegree_residueFieldMap_comp_of_isIso
     intro a
     change (i.residueFieldMap z).hom ((π.residueFieldMap (i z)).hom a) =
       ((i ≫ π).residueFieldMap z).hom a
-    rw [Scheme.residueFieldMap_comp]
+    rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
     rfl
   exact (Field.finSepDegree_eq_of_equiv (V.residueField (π (i z)))
     (U.residueField (i z)) (Z.residueField z) (AlgEquiv.ofCommutes _ hcompat)).symm
@@ -100,20 +102,20 @@ which induces an isomorphism on the residue field at the point in question. This
 counterpart, for immersions, of
 `AlgebraicGeometry.separableDegreeWeightedFiberTerm_comp_isPreimmersion`. -/
 lemma separableDegreeWeightedFiberTerm_comp_of_isIso_residueFieldMap
-    {Z U V : Scheme.{u}} (i : Z ⟶ U) (π : U ⟶ V) (w : U → ℤ) (v : V) (z : Z)
+    {Z U V : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ U) (π : U ⟶ V) (w : U → ℤ) (v : V) (z : Z)
     (hres : IsIso (i.residueFieldMap z)) :
     separableDegreeWeightedFiberTerm (i ≫ π) (w ∘ i) v z =
       separableDegreeWeightedFiberTerm π w v (i z) := by
   by_cases hv : π (i z) = v
   · subst hv
-    have hp := Scheme.Hom.comp_apply i π z
+    have hp := AlgebraicGeometry.Scheme.Hom.comp_apply i π z
     cases hp
-    simp only [separableDegreeWeightedFiberTerm, Function.comp_apply, Scheme.Hom.comp_apply,
+    simp only [separableDegreeWeightedFiberTerm, Function.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply,
       reduceIte]
     rw [finSepDegree_residueFieldMap_comp_of_isIso i π z hres]
   · rw [separableDegreeWeightedFiberTerm_of_notMem_fiber π w hv,
       separableDegreeWeightedFiberTerm_of_notMem_fiber (i ≫ π) (w ∘ i)
-        (by simpa only [Scheme.Hom.comp_apply] using hv)]
+        (by simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using hv)]
 
 end ResidueField
 
@@ -124,12 +126,12 @@ morphism `U ×_X Z ⟶ Z ×_Y V` induced by the pulled-back chart is again an op
 because it is the base change along `Z ×_Y V ⟶ X ×_Y V` of the open immersion
 `U ⟶ X ×_Y V`. -/
 private lemma isOpenImmersion_lift_pullback_fst
-    {Z X Y U V : Scheme.{u}} (j : Z ⟶ X) {f : X ⟶ Y}
+    {Z X Y U V : AlgebraicGeometry.Scheme.{u}} (j : Z ⟶ X) {f : X ⟶ Y}
     (h : U ⟶ X) (π : U ⟶ V) (g : V ⟶ Y) (comm : h ≫ f = π ≫ g)
-    (hU : IsOpenImmersion (pullback.lift h π comm))
+    (hU : AlgebraicGeometry.IsOpenImmersion (pullback.lift h π comm))
     (commZ : pullback.snd h j ≫ (j ≫ f) = (pullback.fst h j ≫ π) ≫ g) :
-    IsOpenImmersion (pullback.lift (pullback.snd h j) (pullback.fst h j ≫ π) commZ) := by
-  let jQ : (pullback (j ≫ f) g : Scheme) ⟶ (pullback f g : Scheme) :=
+    AlgebraicGeometry.IsOpenImmersion (pullback.lift (pullback.snd h j) (pullback.fst h j ≫ π) commZ) := by
+  let jQ : (pullback (j ≫ f) g : AlgebraicGeometry.Scheme) ⟶ (pullback f g : AlgebraicGeometry.Scheme) :=
     pullback.map (j ≫ f) g f g j (𝟙 V) (𝟙 Y) (by simp) (by simp)
   have hjQ₁ : jQ ≫ pullback.fst f g = pullback.fst (j ≫ f) g ≫ j := by
     simp only [jQ, pullback.map, pullback.lift_fst]
@@ -154,12 +156,12 @@ private lemma isOpenImmersion_lift_pullback_fst
     refine IsPullback.of_bot ?_ hm₂.symm hA.flip
     rw [hm₁, pullback.lift_fst]
     exact IsPullback.of_hasPullback h j
-  exact MorphismProperty.of_isPullback (P := @IsOpenImmersion) hTop hU
+  exact MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsOpenImmersion) hTop hU
 
 /-- The weighted fibre sum of a chart of `f` for a weight supported on a closed subscheme equals
 the weighted fibre sum of the pulled-back chart of `j ≫ f` for the restricted weight. -/
 private lemma separableDegreeWeightedFiberSum_eq_of_extendByZero
-    {Z X U V : Scheme.{u}} (j : Z ⟶ X) [IsClosedImmersion j]
+    {Z X U V : AlgebraicGeometry.Scheme.{u}} (j : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion j]
     (h : U ⟶ X) (π : U ⟶ V) (w : X → ℤ) (wZ : Z → ℤ)
     (hw : ∀ x : X, x ∉ Set.range j → w x = 0)
     (hwj : ∀ z : Z, w (j z) = wZ z) :
@@ -170,15 +172,15 @@ private lemma separableDegreeWeightedFiberSum_eq_of_extendByZero
     funext x
     change wZ (pullback.snd h j x) = w (h (pullback.fst h j x))
     have hx : h (pullback.fst h j x) = j (pullback.snd h j x) := by
-      simpa only [Scheme.Hom.comp_apply] using
-        congrArg (fun q : (pullback h j : Scheme) ⟶ X => q x)
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using
+        congrArg (fun q : (pullback h j : AlgebraicGeometry.Scheme) ⟶ X => q x)
           (pullback.condition : pullback.fst h j ≫ h = pullback.snd h j ≫ j)
     rw [hx, hwj]
   funext v
   have hvan : ∀ u : U, u ∉ Set.range (pullback.fst h j) →
       separableDegreeWeightedFiberTerm π (w ∘ h) v u = 0 := by
     intro u hu
-    rw [Scheme.Pullback.range_fst] at hu
+    rw [AlgebraicGeometry.Scheme.Pullback.range_fst] at hu
     have hzero : w (h u) = 0 := hw (h u) (by simpa using hu)
     by_cases huv : π u = v
     · rw [separableDegreeWeightedFiberTerm_of_mem_fiber π (w ∘ h) huv]
@@ -194,10 +196,10 @@ private lemma separableDegreeWeightedFiberSum_eq_of_extendByZero
       = ∑ᶠ u ∈ Set.range (pullback.fst h j),
           separableDegreeWeightedFiberTerm π (w ∘ h) v u := by
         rw [finsum_mem_def, hind]
-    _ = ∑ᶠ x : (pullback h j : Scheme),
+    _ = ∑ᶠ x : (pullback h j : AlgebraicGeometry.Scheme),
           separableDegreeWeightedFiberTerm π (w ∘ h) v (pullback.fst h j x) :=
         finsum_mem_range (pullback.fst h j).isEmbedding.injective
-    _ = ∑ᶠ x : (pullback h j : Scheme),
+    _ = ∑ᶠ x : (pullback h j : AlgebraicGeometry.Scheme),
           separableDegreeWeightedFiberTerm (pullback.fst h j ≫ π)
             ((w ∘ h) ∘ pullback.fst h j) v x := finsum_congr fun x ↦
         (separableDegreeWeightedFiberTerm_comp_isPreimmersion (pullback.fst h j) π (w ∘ h) v x).symm
@@ -206,8 +208,8 @@ private lemma separableDegreeWeightedFiberSum_eq_of_extendByZero
 morphism: if `j : Z ⟶ X` is a closed immersion, `wZ` is a weighting of `j ≫ f`, and `w` is an
 integer-valued function on `X` vanishing off the range of `j` and restricting to `wZ` along `j`,
 then `w` is a weighting of `f`. -/
-theorem IsWeighting.extendByZero_of_isClosedImmersion {Z X Y : Scheme.{u}}
-    (j : Z ⟶ X) [IsClosedImmersion j] {f : X ⟶ Y} {wZ : Z → ℤ}
+theorem IsWeighting.extendByZero_of_isClosedImmersion {Z X Y : AlgebraicGeometry.Scheme.{u}}
+    (j : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion j] {f : X ⟶ Y} {wZ : Z → ℤ}
     (hwZ : IsWeighting (j ≫ f) wZ) (w : X → ℤ)
     (hw : ∀ x : X, x ∉ Set.range j → w x = 0)
     (hwj : ∀ z : Z, w (j z) = wZ z) :
@@ -222,3 +224,4 @@ theorem IsWeighting.extendByZero_of_isClosedImmersion {Z X Y : Scheme.{u}}
 end ClosedChart
 
 end AlgebraicGeometry
+end Stacks

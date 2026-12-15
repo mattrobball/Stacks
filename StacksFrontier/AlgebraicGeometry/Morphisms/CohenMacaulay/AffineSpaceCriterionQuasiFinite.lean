@@ -33,7 +33,8 @@ Results complementing
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits
 
 universe u
 
@@ -41,7 +42,7 @@ namespace AlgebraicGeometry
 
 section FiberFlatness
 
-open IsLocalRing Algebra.TensorProduct TensorProduct
+open _root_.IsLocalRing _root_.Algebra.TensorProduct _root_.TensorProduct
 
 section FiberLocalization
 
@@ -52,7 +53,7 @@ end FiberLocalization
 
 section Core
 
-open Localization.AtPrime
+open _root_.Localization.AtPrime
 
 variable {R T : Type*} [CommRing R] [CommRing T] [Algebra R T] {σ : Type*} [Finite σ]
   [Algebra (MvPolynomial σ R) T] [IsScalarTower R (MvPolynomial σ R) T]
@@ -201,7 +202,7 @@ public theorem exists_affine_flat_quasiFinite_mvPolynomial {X S : Scheme.{u}} (f
   have hcomp : Flat (hU₁.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom θ)) := by
     rw [hθ]
     infer_instance
-  exact hU₁.flat_of_flat_isoSpec_hom_comp θ hcomp
+  exact (AlgebraicGeometry.IsAffineOpen.flat_of_flat_isoSpec_hom_comp hU₁ θ hcomp)
 
 /-- **Cohen–Macaulayness at a point of an affine chart from the fibre algebra.** Let `f` be flat
 and locally of finite presentation and `U ⊆ f⁻¹(V)` affine opens. If the localization of the fibre
@@ -239,3 +240,4 @@ public theorem isCohenMacaulayAt_fromSpec_of_isCohenMacaulayLocalRing {X S : Sch
           (maxCM_self_iff_CohenMacaulayLocalRing (Localization.AtPrime Q)).mpr hCM⟩
 
 end AlgebraicGeometry
+end Stacks

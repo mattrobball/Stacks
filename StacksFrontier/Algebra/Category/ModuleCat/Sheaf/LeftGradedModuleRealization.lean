@@ -150,46 +150,46 @@ namespace SheafOfModules.LeftGradedModule
 section Presheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
-  {A : GradedAlgebra.{t, a} R} (M : LeftGradedModule.{t, a, m} A)
+  {A : Stacks.SheafOfModules.GradedAlgebra.{t, a} R} (M : Stacks.SheafOfModules.LeftGradedModule.{t, a, m} A)
 
 /-- The module of sections of the ungraded realization of a left graded module over an object of
 the site: the direct sum of the homogeneous components, as a type synonym carrying the module
 structure over the ungraded realization of the algebra. -/
-def Total (X : Cᵒᵖ) : Type m :=
+def _root_.Stacks.SheafOfModules.LeftGradedModule.Total (X : Cᵒᵖ) : Type m :=
   Stacks.DirectSumType (fun n : ℤ => (M.piece n).val) X
 
 /-- The additive group structure on the sections of the ungraded realization. -/
-noncomputable instance (X : Cᵒᵖ) : AddCommGroup (M.Total X) :=
+noncomputable instance _root_.Stacks.SheafOfModules.LeftGradedModule.instAddCommGroupTotal (X : Cᵒᵖ) : AddCommGroup (M.Total X) :=
   inferInstanceAs (AddCommGroup (Stacks.DirectSumType (fun n : ℤ => (M.piece n).val) X))
 
 /-- The module structure on the sections of the ungraded realization over the base ring. -/
-noncomputable instance (X : Cᵒᵖ) : Module (R.obj.obj X) (M.Total X) :=
+noncomputable instance _root_.Stacks.SheafOfModules.LeftGradedModule.instModuleCarrierObjOppositeRingCatObjFunctorIsSheafTotal (X : Cᵒᵖ) : Module (R.obj.obj X) (M.Total X) :=
   inferInstanceAs (Module (R.obj.obj X)
     (Stacks.DirectSumType (fun n : ℤ => (M.piece n).val) X))
 
 /-- The graded action of the homogeneous components of the algebra on those of the module, over
 a fixed object of the site. -/
 @[instance_reducible]
-def gsmul (X : Cᵒᵖ) :
+def _root_.Stacks.SheafOfModules.LeftGradedModule.gsmul (X : Cᵒᵖ) :
     GradedMonoid.GSMul (fun i : ℤ => ((A.piece i).val.obj X : Type a))
       (fun n : ℤ => ((M.piece n).val.obj X : Type m)) :=
   ⟨fun {i n} x y => M.smul i n X x y⟩
 
 /-- The graded ring structure on the homogeneous components of the algebra over an object of
 the site. -/
-local instance gringInstance (X : Cᵒᵖ) :
+local instance _root_.Stacks.SheafOfModules.LeftGradedModule.gringInstance (X : Cᵒᵖ) :
     DirectSum.GRing (fun i : ℤ => ((A.piece i).val.obj X : Type a)) :=
   A.toPresheafGradedAlgebra.gring X
 
 /-- The graded action `gsmul`, as an instance. -/
-local instance gsmulInstance (X : Cᵒᵖ) :
+local instance _root_.Stacks.SheafOfModules.LeftGradedModule.gsmulInstance (X : Cᵒᵖ) :
     GradedMonoid.GSMul (fun i : ℤ => ((A.piece i).val.obj X : Type a))
       (fun n : ℤ => ((M.piece n).val.obj X : Type m)) :=
   M.gsmul X
 
 /-- The homogeneous components of the module form a graded module over the homogeneous
 components of the algebra, over an object of the site. -/
-local instance gmoduleInstance (X : Cᵒᵖ) :
+local instance _root_.Stacks.SheafOfModules.LeftGradedModule.gmoduleInstance (X : Cᵒᵖ) :
     DirectSum.Gmodule (fun i : ℤ => ((A.piece i).val.obj X : Type a))
       (fun n : ℤ => ((M.piece n).val.obj X : Type m)) :=
   letI gmulaction : GradedMonoid.GMulAction
@@ -217,36 +217,36 @@ local instance gmoduleInstance (X : Cᵒᵖ) :
 
 /-- The sections of the ungraded realization of a left graded module form a module over the
 sections of the ungraded realization of the algebra. -/
-noncomputable instance moduleTotal (X : Cᵒᵖ) :
+noncomputable instance _root_.Stacks.SheafOfModules.LeftGradedModule.moduleTotal (X : Cᵒᵖ) :
     Module (A.toPresheafGradedAlgebra.Total X) (M.Total X) :=
   inferInstanceAs (Module (DirectSum ℤ fun i => ((A.piece i).val.obj X : Type a))
     (DirectSum ℤ fun n => ((M.piece n).val.obj X : Type m)))
 
 /-- A homogeneous local section of a left graded module, viewed in the ungraded realization. -/
-def incl {X : Cᵒᵖ} (n : ℤ) (x : (M.piece n).val.obj X) : M.Total X := DirectSum.of _ n x
+def _root_.Stacks.SheafOfModules.LeftGradedModule.incl {X : Cᵒᵖ} (n : ℤ) (x : (M.piece n).val.obj X) : M.Total X := DirectSum.of _ n x
 
 /-- `incl` sends zero to zero. -/
 @[simp]
-lemma incl_zero {X : Cᵒᵖ} (n : ℤ) : M.incl n (0 : (M.piece n).val.obj X) = 0 := map_zero _
+lemma _root_.Stacks.SheafOfModules.LeftGradedModule.incl_zero {X : Cᵒᵖ} (n : ℤ) : M.incl n (0 : (M.piece n).val.obj X) = 0 := map_zero _
 
 /-- `incl` is additive. -/
 @[simp]
-lemma incl_add {X : Cᵒᵖ} (n : ℤ) (x y : (M.piece n).val.obj X) :
+lemma _root_.Stacks.SheafOfModules.LeftGradedModule.incl_add {X : Cᵒᵖ} (n : ℤ) (x y : (M.piece n).val.obj X) :
     M.incl n (x + y) = M.incl n x + M.incl n y := map_add _ x y
 
 /-- `incl` commutes with the action of the base ring. -/
-lemma incl_smul_base {X : Cᵒᵖ} (n : ℤ) (r : R.obj.obj X) (x : (M.piece n).val.obj X) :
+lemma _root_.Stacks.SheafOfModules.LeftGradedModule.incl_smul_base {X : Cᵒᵖ} (n : ℤ) (r : R.obj.obj X) (x : (M.piece n).val.obj X) :
     M.incl n (r • x) = r • M.incl n x := DirectSum.of_smul _ _ _ _
 
 /-- Every section of the ungraded realization is a finite sum of homogeneous ones. -/
-lemma incl_induction {X : Cᵒᵖ} {motive : M.Total X → Prop} (z : M.Total X) (zero : motive 0)
+lemma _root_.Stacks.SheafOfModules.LeftGradedModule.incl_induction {X : Cᵒᵖ} {motive : M.Total X → Prop} (z : M.Total X) (zero : motive 0)
     (incl : ∀ (n : ℤ) (x : (M.piece n).val.obj X), motive (M.incl n x))
     (add : ∀ z z', motive z → motive z' → motive (z + z')) : motive z :=
   DirectSum.induction_on (β := fun n => ((M.piece n).val.obj X : Type m)) z zero incl add
 
 /-- **The action of the ungraded realization agrees with the graded action on homogeneous local
 sections.** -/
-lemma incl_smul_incl {X : Cᵒᵖ} (i n : ℤ) (x : (A.piece i).val.obj X)
+lemma _root_.Stacks.SheafOfModules.LeftGradedModule.incl_smul_incl {X : Cᵒᵖ} (i n : ℤ) (x : (A.piece i).val.obj X)
     (y : (M.piece n).val.obj X) :
     A.toPresheafGradedAlgebra.incl i x • M.incl n y = M.incl (i + n) (M.smul i n X x y) := by
   change DirectSum.of (fun k => ((A.piece k).val.obj X : Type a)) i x •
@@ -258,19 +258,19 @@ lemma incl_smul_incl {X : Cᵒᵖ} (i n : ℤ) (x : (A.piece i).val.obj X)
 
 /-- Restriction of sections of the ungraded realization of a left graded module, as an additive
 map. -/
-noncomputable def totalRestrict {X Y : Cᵒᵖ} (f : X ⟶ Y) : M.Total X →+ M.Total Y :=
+noncomputable def _root_.Stacks.SheafOfModules.LeftGradedModule.totalRestrict {X Y : Cᵒᵖ} (f : X ⟶ Y) : M.Total X →+ M.Total Y :=
   Stacks.directSumRestrict (fun n : ℤ => (M.piece n).val) f
 
 /-- Restriction of a homogeneous section of the ungraded realization is the homogeneous section
 given by its restriction. -/
 @[simp]
-lemma totalRestrict_incl {X Y : Cᵒᵖ} (f : X ⟶ Y) (n : ℤ) (x : (M.piece n).val.obj X) :
+lemma _root_.Stacks.SheafOfModules.LeftGradedModule.totalRestrict_incl {X Y : Cᵒᵖ} (f : X ⟶ Y) (n : ℤ) (x : (M.piece n).val.obj X) :
     M.totalRestrict f (M.incl n x) = M.incl n (Stacks.sectionRestrict (M.piece n).val f x) :=
   Stacks.directSumRestrict_of (fun k : ℤ => (M.piece k).val) f n x
 
 /-- **Restriction of sections of the ungraded realization is semilinear** over the restriction of
 the ungraded realization of the algebra. -/
-lemma totalRestrict_smul {X Y : Cᵒᵖ} (f : X ⟶ Y) (r : A.toPresheafGradedAlgebra.Total X)
+lemma _root_.Stacks.SheafOfModules.LeftGradedModule.totalRestrict_smul {X Y : Cᵒᵖ} (f : X ⟶ Y) (r : A.toPresheafGradedAlgebra.Total X)
     (z : M.Total X) :
     M.totalRestrict f (r • z) =
       A.toPresheafGradedAlgebra.totalRestrict f r • M.totalRestrict f z := by
@@ -291,7 +291,7 @@ lemma totalRestrict_smul {X Y : Cᵒᵖ} (f : X ⟶ Y) (r : A.toPresheafGradedAl
 
 /-- The objectwise direct sum of the homogeneous components is a module over the sections of
 `Stacks.GradedAlgebra.totalPresheaf`. -/
-noncomputable instance moduleDirectSumAb (X : Cᵒᵖ) :
+noncomputable instance _root_.Stacks.SheafOfModules.LeftGradedModule.moduleDirectSumAb (X : Cᵒᵖ) :
     Module (A.toPresheafGradedAlgebra.totalPresheaf.obj X)
       ((Stacks.directSumAb (fun n : ℤ => (M.piece n).val)).obj X) :=
   inferInstanceAs (Module (A.toPresheafGradedAlgebra.Total X) (M.Total X))
@@ -299,7 +299,7 @@ noncomputable instance moduleDirectSumAb (X : Cᵒᵖ) :
 /-- **The ungraded realization of a left graded module, as a presheaf of modules over the
 ungraded realization of the algebra.** Its sections over an object of the site are the direct sum
 of the homogeneous components, acted on by the graded action. -/
-noncomputable def ungradedPresheaf :
+noncomputable def _root_.Stacks.SheafOfModules.LeftGradedModule.ungradedPresheaf :
     PresheafOfModules.{m} A.toPresheafGradedAlgebra.totalPresheaf :=
   PresheafOfModules.ofPresheaf (Stacks.directSumAb (fun n : ℤ => (M.piece n).val))
     (fun _ _ f r z => M.totalRestrict_smul f r z)
@@ -307,7 +307,7 @@ noncomputable def ungradedPresheaf :
 /-- The abelian presheaf underlying the ungraded realization is the objectwise direct sum of the
 homogeneous components. -/
 @[simp]
-lemma ungradedPresheaf_presheaf :
+lemma _root_.Stacks.SheafOfModules.LeftGradedModule.ungradedPresheaf_presheaf :
     M.ungradedPresheaf.presheaf = Stacks.directSumAb (fun n : ℤ => (M.piece n).val) := rfl
 
 end Presheaf
@@ -315,7 +315,7 @@ end Presheaf
 section Sheafify
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
-  {A : GradedAlgebra.{w, w} R} (M : LeftGradedModule.{w, w, m} A)
+  {A : Stacks.SheafOfModules.GradedAlgebra.{w, w} R} (M : Stacks.SheafOfModules.LeftGradedModule.{w, w, m} A)
   [HasSheafify J RingCat.{w}] [J.WEqualsLocallyBijective RingCat.{w}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasWeakSheafify J AddCommGrpCat.{m}]
 
@@ -330,7 +330,7 @@ along the sheafification unit `Stacks.GradedAlgebra.toTotalSheaf` of the algebra
 Quasi-coherence is not asserted here. Over a scheme it follows from quasi-coherence of the
 coproduct of the homogeneous pieces, by `coprodIsoUnderlyingModule` and [Stacks, Tag 0H88]; see
 `Stacks.RelativeSpec.isQuasicoherent_gradedModuleSheaf`. -/
-noncomputable def ungradedSheafModule : SheafOfModules.{m} A.ungradedSheaf :=
+noncomputable def _root_.Stacks.SheafOfModules.LeftGradedModule.ungradedSheafModule : SheafOfModules.{m} A.ungradedSheaf :=
   (PresheafOfModules.sheafification (A.toPresheafGradedAlgebra.toTotalSheaf J)).obj
     M.ungradedPresheaf
 
@@ -339,7 +339,7 @@ end Sheafify
 section UnderlyingModule
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
-  {A : GradedAlgebra.{w, w} R} (M : LeftGradedModule.{w, w, w} A)
+  {A : Stacks.SheafOfModules.GradedAlgebra.{w, w} R} (M : Stacks.SheafOfModules.LeftGradedModule.{w, w, w} A)
   [HasSheafify J RingCat.{w}] [J.WEqualsLocallyBijective RingCat.{w}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
 
@@ -347,7 +347,7 @@ omit [HasSheafify J RingCat.{w}] [J.WEqualsLocallyBijective RingCat.{w}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}] in
 /-- The action of the ungraded realization and the action of the base ring on the objectwise
 direct sum are compatible. -/
-lemma smul_smul_total {X : Cᵒᵖ} (r : R.obj.obj X) (b : A.toPresheafGradedAlgebra.Total X)
+lemma _root_.Stacks.SheafOfModules.LeftGradedModule.smul_smul_total {X : Cᵒᵖ} (r : R.obj.obj X) (b : A.toPresheafGradedAlgebra.Total X)
     (z : M.Total X) : (r • b) • z = r • (b • z) := by
   induction b using Stacks.GradedAlgebra.incl_induction with
   | zero => simp
@@ -364,14 +364,14 @@ omit [HasSheafify J RingCat.{w}] [J.WEqualsLocallyBijective RingCat.{w}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}] in
 /-- The module structure of the objectwise direct sum over the base ring is the action of the
 image of the structure map of the ungraded realization. -/
-lemma base_smul_eq_structureMap_smul {X : Cᵒᵖ} (r : R.obj.obj X) (z : M.Total X) :
+lemma _root_.Stacks.SheafOfModules.LeftGradedModule.base_smul_eq_structureMap_smul {X : Cᵒᵖ} (r : R.obj.obj X) (z : M.Total X) :
     r • z = A.toPresheafGradedAlgebra.structureMap X r • z := by
   have h : A.toPresheafGradedAlgebra.structureMap X r • z =
       (r • (1 : A.toPresheafGradedAlgebra.Total X)) • z := rfl
   rw [h, M.smul_smul_total, _root_.one_smul]
 
 /-- The sheafification unit of the ungraded realization of a left graded module. -/
-noncomputable def toUngradedSheafModule :
+noncomputable def _root_.Stacks.SheafOfModules.LeftGradedModule.toUngradedSheafModule :
     M.ungradedPresheaf ⟶ (PresheafOfModules.restrictScalars
       (A.toPresheafGradedAlgebra.toTotalSheaf J)).obj M.ungradedSheafModule.val :=
   (PresheafOfModules.sheafificationAdjunction
@@ -380,7 +380,7 @@ noncomputable def toUngradedSheafModule :
 /-- The comparison morphism from the objectwise direct sum of the homogeneous components of a
 left graded module to the `𝒪`-module underlying its ungraded realization: the sheafification
 unit, read as a morphism of presheaves of modules over the base ring. -/
-noncomputable def ungradedDirectSumHom :
+noncomputable def _root_.Stacks.SheafOfModules.LeftGradedModule.ungradedDirectSumHom :
     Stacks.directSum (fun n : ℤ => (M.piece n).val) ⟶
       ((SheafOfModules.restrictScalars.{w} A.ungradedStructureMap).obj
         M.ungradedSheafModule).val where
@@ -398,14 +398,14 @@ noncomputable def ungradedDirectSumHom :
     exact PresheafOfModules.naturality_apply M.toUngradedSheafModule f z
 
 /-- The comparison morphism is locally injective, being the sheafification unit. -/
-lemma isLocallyInjective_ungradedDirectSumHom :
+lemma _root_.Stacks.SheafOfModules.LeftGradedModule.isLocallyInjective_ungradedDirectSumHom :
     Presheaf.IsLocallyInjective J
       ((PresheafOfModules.toPresheaf R.obj).map M.ungradedDirectSumHom) :=
   ⟨fun x y h => Presheaf.equalizerSieve_mem J
     (CategoryTheory.toSheafify J M.ungradedPresheaf.presheaf) x y h⟩
 
 /-- The comparison morphism is locally surjective, being the sheafification unit. -/
-lemma isLocallySurjective_ungradedDirectSumHom :
+lemma _root_.Stacks.SheafOfModules.LeftGradedModule.isLocallySurjective_ungradedDirectSumHom :
     Presheaf.IsLocallySurjective J
       ((PresheafOfModules.toPresheaf R.obj).map M.ungradedDirectSumHom) :=
   ⟨fun s => Presheaf.imageSieve_mem J
@@ -414,19 +414,19 @@ lemma isLocallySurjective_ungradedDirectSumHom :
 omit [HasSheafify J RingCat.{w}] [J.WEqualsLocallyBijective RingCat.{w}] in
 /-- Shortcut instance: coproducts of sheaves of modules indexed by `ℤ` (the search times out
 otherwise). -/
-local instance hasColimitsOfShape_discrete_int :
+local instance _root_.Stacks.SheafOfModules.LeftGradedModule.hasColimitsOfShape_discrete_int :
     HasColimitsOfShape (Discrete ℤ) (SheafOfModules.{w} R) :=
   inferInstance
 
 omit [HasSheafify J RingCat.{w}] [J.WEqualsLocallyBijective RingCat.{w}] in
 /-- Shortcut instance: coproducts of sheaves of modules indexed by `ℕ`. -/
-local instance hasColimitsOfShape_discrete_nat :
+local instance _root_.Stacks.SheafOfModules.LeftGradedModule.hasColimitsOfShape_discrete_nat :
     HasColimitsOfShape (Discrete ℕ) (SheafOfModules.{w} R) :=
   inferInstance
 
 /-- **The `𝒪`-module underlying the ungraded realization of a left graded module is the
 sheafification of the objectwise direct sum of its homogeneous components.** -/
-noncomputable def directSumIsoUnderlyingModule :
+noncomputable def _root_.Stacks.SheafOfModules.LeftGradedModule.directSumIsoUnderlyingModule :
     (PresheafOfModules.sheafification (𝟙 R.obj)).obj
         (Stacks.directSum fun n : ℤ => (M.piece n).val) ≅
       (SheafOfModules.restrictScalars.{w} A.ungradedStructureMap).obj M.ungradedSheafModule :=
@@ -435,7 +435,7 @@ noncomputable def directSumIsoUnderlyingModule :
 
 /-- `directSumIsoUnderlyingModule` is the sheafification transpose of the comparison morphism
 `ungradedDirectSumHom`. -/
-theorem directSumIsoUnderlyingModule_hom :
+theorem _root_.Stacks.SheafOfModules.LeftGradedModule.directSumIsoUnderlyingModule_hom :
     M.directSumIsoUnderlyingModule.hom =
       Stacks.sheafifyHomOfPresheafHom M.ungradedDirectSumHom :=
   rfl
@@ -444,7 +444,7 @@ theorem directSumIsoUnderlyingModule_hom :
 coproduct of its homogeneous pieces over all of `ℤ`.** Unlike `coprodIsoUnderlyingModule` this
 needs no hypothesis on which degrees are occupied: the sheafification of the objectwise direct
 sum over `ℤ` *is* the `ℤ`-indexed coproduct, by `Stacks.sheafifyDirectSumIso`. -/
-noncomputable def intCoprodIsoUnderlyingModule :
+noncomputable def _root_.Stacks.SheafOfModules.LeftGradedModule.intCoprodIsoUnderlyingModule :
     (∐ fun n : ℤ => M.piece n) ≅
       (SheafOfModules.restrictScalars.{w} A.ungradedStructureMap).obj M.ungradedSheafModule :=
   (Stacks.sheafifyDirectSumIso (fun n : ℤ => M.piece n)).symm ≪≫
@@ -461,7 +461,7 @@ only form in which it can be compared with a degreewise action: an equality of m
 `∐ₙ ℱₙ` is checked summand by summand. The counit factor is unavoidable — the coproduct is the
 sheafification of the objectwise direct sum, so the degree-`n` summand reaches it only through
 the sheafification of `ℱₙ`. -/
-theorem ι_comp_intCoprodIsoUnderlyingModule_hom (n : ℤ) :
+theorem _root_.Stacks.SheafOfModules.LeftGradedModule.ι_comp_intCoprodIsoUnderlyingModule_hom (n : ℤ) :
     Sigma.ι (fun k : ℤ => M.piece k) n ≫ M.intCoprodIsoUnderlyingModule.hom =
       (Stacks.sheafificationDirectSumComponentIso (fun k : ℤ => M.piece k)).inv.app ⟨n⟩ ≫
         (PresheafOfModules.sheafification (𝟙 R.obj)).map
@@ -475,7 +475,7 @@ theorem ι_comp_intCoprodIsoUnderlyingModule_hom (n : ℤ) :
 
 /-- `SheafOfModules.LeftGradedModule.ungradedDirectSumHom`, restricted to the nonnegative
 degrees. -/
-noncomputable def coprodDirectSumHom :
+noncomputable def _root_.Stacks.SheafOfModules.LeftGradedModule.coprodDirectSumHom :
     Stacks.directSum (fun n : ℕ => (M.piece (n : ℤ)).val) ⟶
       ((SheafOfModules.restrictScalars.{w} A.ungradedStructureMap).obj
         M.ungradedSheafModule).val :=
@@ -483,7 +483,7 @@ noncomputable def coprodDirectSumHom :
 
 /-- **The `𝒪`-module underlying the ungraded realization of a left graded module concentrated in
 nonnegative degrees is the coproduct of its homogeneous pieces.** -/
-noncomputable def coprodIsoUnderlyingModule (hzero : ∀ n : ℤ, n < 0 → IsZero (M.piece n)) :
+noncomputable def _root_.Stacks.SheafOfModules.LeftGradedModule.coprodIsoUnderlyingModule (hzero : ∀ n : ℤ, n < 0 → IsZero (M.piece n)) :
     (∐ fun n : ℕ => M.piece (n : ℤ)) ≅
       (SheafOfModules.restrictScalars.{w} A.ungradedStructureMap).obj M.ungradedSheafModule :=
   (Stacks.sheafifyDirectSumIso (fun n : ℕ => M.piece (n : ℤ))).symm ≪≫
@@ -504,40 +504,40 @@ end SheafOfModules.LeftGradedModule
 namespace SheafOfModules.GradedModule
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
-  {A : GradedAlgebra.{t, a} R} (M : GradedModule.{t, a, m} A)
+  {A : Stacks.SheafOfModules.GradedAlgebra.{t, a} R} (M : Stacks.SheafOfModules.GradedModule.{t, a, m} A)
 
 /-- The right action of a graded module, with the degree of its target given by a free variable
 and an equation. The right action of Tag 0FQZ lands a section of degree `n` and a homogeneous
 element of degree `i` in degree `n + i`, while a left action lands them in `i + n`; writing the
 target degree as a variable is what lets the two be compared without a cast appearing anywhere
 downstream. -/
-def smulOfEq (n i k : ℤ) (h : n + i = k) (X : Cᵒᵖ) :
+def _root_.Stacks.SheafOfModules.GradedModule.smulOfEq (n i k : ℤ) (h : n + i = k) (X : Cᵒᵖ) :
     (M.piece n).val.obj X →+ (A.piece i).val.obj X →+ (M.piece k).val.obj X := by
   subst h
   exact M.smul n i X
 
 /-- `smulOfEq` agrees with the right action, as a heterogeneous equality. -/
-lemma heq_smulOfEq (n i k : ℤ) (h : n + i = k) (X : Cᵒᵖ) (x : (M.piece n).val.obj X)
+lemma _root_.Stacks.SheafOfModules.GradedModule.heq_smulOfEq (n i k : ℤ) (h : n + i = k) (X : Cᵒᵖ) (x : (M.piece n).val.obj X)
     (y : (A.piece i).val.obj X) : HEq (M.smulOfEq n i k h X x y) (M.smul n i X x y) := by
   subst h
   rfl
 
 /-- `smulOfEq` commutes with the action of the base ring on the module variable. -/
-lemma smulOfEq_smul_left (n i k : ℤ) (h : n + i = k) (X : Cᵒᵖ) (r : R.obj.obj X)
+lemma _root_.Stacks.SheafOfModules.GradedModule.smulOfEq_smul_left (n i k : ℤ) (h : n + i = k) (X : Cᵒᵖ) (r : R.obj.obj X)
     (x : (M.piece n).val.obj X) (y : (A.piece i).val.obj X) :
     M.smulOfEq n i k h X (r • x) y = r • M.smulOfEq n i k h X x y := by
   subst h
   exact M.smul_smul_left n i X r x y
 
 /-- `smulOfEq` commutes with the action of the base ring on the algebra variable. -/
-lemma smulOfEq_smul_right (n i k : ℤ) (h : n + i = k) (X : Cᵒᵖ) (r : R.obj.obj X)
+lemma _root_.Stacks.SheafOfModules.GradedModule.smulOfEq_smul_right (n i k : ℤ) (h : n + i = k) (X : Cᵒᵖ) (r : R.obj.obj X)
     (x : (M.piece n).val.obj X) (y : (A.piece i).val.obj X) :
     M.smulOfEq n i k h X x (r • y) = r • M.smulOfEq n i k h X x y := by
   subst h
   exact M.smul_smul_right n i X r x y
 
 /-- `smulOfEq` commutes with restriction. -/
-lemma smulOfEq_naturality (n i k : ℤ) (h : n + i = k) {X Y : Cᵒᵖ} (f : X ⟶ Y)
+lemma _root_.Stacks.SheafOfModules.GradedModule.smulOfEq_naturality (n i k : ℤ) (h : n + i = k) {X Y : Cᵒᵖ} (f : X ⟶ Y)
     (x : (M.piece n).val.obj X) (y : (A.piece i).val.obj X) :
     (M.piece k).val.map f (M.smulOfEq n i k h X x y) =
       M.smulOfEq n i k h Y ((M.piece n).val.map f x) ((A.piece i).val.map f y) := by
@@ -546,7 +546,7 @@ lemma smulOfEq_naturality (n i k : ℤ) (h : n + i = k) {X Y : Cᵒᵖ} (f : X �
 
 /-- The right action of a graded module, as a heterogeneous equality, is insensitive to the
 degree of the algebra variable. -/
-lemma smul_heq_right (n : ℤ) {i i' : ℤ} (h : i = i') (X : Cᵒᵖ) (x : (M.piece n).val.obj X)
+lemma _root_.Stacks.SheafOfModules.GradedModule.smul_heq_right (n : ℤ) {i i' : ℤ} (h : i = i') (X : Cᵒᵖ) (x : (M.piece n).val.obj X)
     {y : (A.piece i).val.obj X} {y' : (A.piece i').val.obj X} (hy : HEq y y') :
     HEq (M.smul n i X x y) (M.smul n i' X x y') := by
   subst h
@@ -554,7 +554,7 @@ lemma smul_heq_right (n : ℤ) {i i' : ℤ} (h : i = i') (X : Cᵒᵖ) (x : (M.p
 
 /-- The right action of a graded module, as a heterogeneous equality, is insensitive to the
 degree of the module variable. -/
-lemma smul_heq_left {n n' : ℤ} (h : n = n') (i : ℤ) (X : Cᵒᵖ)
+lemma _root_.Stacks.SheafOfModules.GradedModule.smul_heq_left {n n' : ℤ} (h : n = n') (i : ℤ) (X : Cᵒᵖ)
     {x : (M.piece n).val.obj X} {x' : (M.piece n').val.obj X} (hx : HEq x x')
     (y : (A.piece i).val.obj X) : HEq (M.smul n i X x y) (M.smul n' i X x' y) := by
   subst h
@@ -567,7 +567,7 @@ include hc in
 /-- **A right graded module over a sheaf of graded algebras with commutative homogeneous
 multiplication, read as a left graded module.** The hypothesis `hc` is the one the algebra-side
 construction `Stacks.RelativeSpec.gradedAlgebraSheaf` already carries. -/
-def toLeftGradedModuleOfComm : LeftGradedModule.{t, a, m} A where
+def _root_.Stacks.SheafOfModules.GradedModule.toLeftGradedModuleOfComm : Stacks.SheafOfModules.LeftGradedModule.{t, a, m} A where
   piece := M.piece
   smul i n X := AddMonoidHom.flip (M.smulOfEq n i (i + n) (add_comm n i) X)
   smul_smul_left i n X r x y := M.smulOfEq_smul_right n i (i + n) (add_comm n i) X r y x
@@ -586,7 +586,7 @@ def toLeftGradedModuleOfComm : LeftGradedModule.{t, a, m} A where
 /-- The homogeneous pieces of `toLeftGradedModuleOfComm` are those of the right graded
 module. -/
 @[simp]
-lemma toLeftGradedModuleOfComm_piece : (M.toLeftGradedModuleOfComm hc).piece = M.piece := rfl
+lemma _root_.Stacks.SheafOfModules.GradedModule.toLeftGradedModuleOfComm_piece : (M.toLeftGradedModuleOfComm hc).piece = M.piece := rfl
 
 end SheafOfModules.GradedModule
 

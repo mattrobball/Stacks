@@ -25,7 +25,8 @@ of Stacks 0DQX is `AlgebraicGeometry.Stack.versalRing_powerSeries_comparison`.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u w
 
@@ -52,3 +53,4 @@ theorem exists_isVersalRingAt
       exact ⟨hp, hT⟩
 
 end AlgebraicGeometry.Stack
+end Stacks

@@ -53,15 +53,17 @@ That the square of spectra is cartesian is Mathlib's
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A commuting square of commutative rings whose two horizontal edges carry bases indexed by
 the same type, the lower one expanding the images of the upper one, is a pushout square.** -/
@@ -174,15 +176,15 @@ theorem isPushout_carrier_map (φ : R →+* S) (m : FiniteFreeAlgebra R d) :
 /-- **The spectrum of the algebra of a free `d`-dimensional structure with extended scalars is
 the base change of the spectrum of the algebra of the structure.** -/
 theorem isPullback_specCover_map (φ : R →+* S) (m : FiniteFreeAlgebra R d) :
-    IsPullback (Spec.map (ofHom (Carrier.mapRingHom φ m)))
-      (Spec.map (ofHom (algebraMap S (Carrier (m.map φ)))))
-      (Spec.map (ofHom (algebraMap R (Carrier m)))) (Spec.map (ofHom φ)) :=
-  isPullback_SpecMap_of_isPushout _ _ _ _ (isPushout_carrier_map φ m)
+    IsPullback (AlgebraicGeometry.Spec.map (ofHom (Carrier.mapRingHom φ m)))
+      (AlgebraicGeometry.Spec.map (ofHom (algebraMap S (Carrier (m.map φ)))))
+      (AlgebraicGeometry.Spec.map (ofHom (algebraMap R (Carrier m)))) (AlgebraicGeometry.Spec.map (ofHom φ)) :=
+  AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _ (isPushout_carrier_map φ m)
 
 /-- The spectrum of the algebra of `m.map φ`, as the base change along `Spec φ` of the spectrum
 of the algebra of `m`: an isomorphism of schemes over `Spec S`. -/
 noncomputable def specCoverBaseChangeIso (φ : R →+* S) (m : FiniteFreeAlgebra R d) :
-    (Over.pullback (Spec.map (ofHom φ))).obj (specCover m) ≅ specCover (m.map φ) :=
+    (Over.pullback (AlgebraicGeometry.Spec.map (ofHom φ))).obj (specCover m) ≅ specCover (m.map φ) :=
   Over.isoMk (isPullback_specCover_map φ m).isoPullback.symm
     (IsPullback.isoPullback_inv_snd (isPullback_specCover_map φ m))
 
@@ -191,3 +193,4 @@ end FiniteFreeAlgebra
 end AlgebraicGeometry
 
 end
+end Stacks

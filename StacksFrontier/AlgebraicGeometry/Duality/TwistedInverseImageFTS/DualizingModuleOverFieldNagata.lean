@@ -38,9 +38,9 @@ statements, so it is dropped.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -102,7 +102,7 @@ Nagata compactification, carries the normalization of `ω_X^•` on each open `W
 to the canonical `(f^! 𝒪_{Spec(k)})|_W ≅ (W → Spec(k))^! 𝒪_{Spec(k)}`. -/
 @[stacks 0AWJ "for X separated over k, omega_X^bullet = f^! O_{Spec k}"]
 theorem existsUnique_iso_upperShriekPlus_of_field [IsSeparated p]
-    (j : CompactificationOf (Over.mk p)) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk p)) :
     haveI := isNoetherian_spec_of_field k
     ∃! e : (normalizedDualizingComplex (isFiniteTypeOverNoetherian_of_field p)
         (derivedStructureSheafPlus (Spec (.of k)))
@@ -162,7 +162,7 @@ theorem dualizingModuleOfCompactifications_nagata_of_isProper [IsProper p] :
     Nonempty (dualizingModuleOfCompactifications nagataCompactification p ≅
         relativeDualizingModule p (isQuasicoherent_homology_derivedPushforward_of_qcqs p)
           (DerivedPushforward.derivedStructureSheaf (Spec (.of k)))) ∧
-      (dualizingModuleOfCompactifications nagataCompactification p).IsCoherent ∧
+      (Root.SheafOfModules.IsCoherent (dualizingModuleOfCompactifications nagataCompactification p)) ∧
       (Nonempty X → IsDualizingModuleOf
         (dualizingModuleOfCompactifications nagataCompactification p)
         (normalizedDualizingComplex (isFiniteTypeOverNoetherian_of_field p)

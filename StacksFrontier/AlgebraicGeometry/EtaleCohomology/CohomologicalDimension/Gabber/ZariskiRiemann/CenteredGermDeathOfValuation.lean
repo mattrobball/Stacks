@@ -70,10 +70,11 @@ The argument:
 * O. Zariski, P. Samuel, *Commutative Algebra*, Vol. II, Chapter VI, §17
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -133,7 +134,7 @@ def Refinement.DeadAt {M' M : ProperModel B} (φ : Refinement M' M)
 def Refinement.germPoint {M' M : ProperModel B} (φ : Refinement M' M) (U : M.Y.Etale)
     {Ω : Type u} [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ M'.Y)
     {t : Spec (.of Ω) ⟶ M.Y} (ht : s ≫ φ.π = t) (ℓ : (Scheme.pointSmallEtale t).fiber.obj U) :
-    ↥(pullback U.hom φ.π) :=
+    ↥(Limits.pullback U.hom φ.π) :=
   pullback.lift (etaleLiftHom ℓ) s (by rw [ht]; exact etaleLiftHom_comp ℓ) (default : Spec (.of Ω))
 
 /-- **The dead set** of `g` on a refinement: the points of `U ×_Y Y'` with an open
@@ -142,8 +143,8 @@ def Refinement.deadSet {M' M : ProperModel B} (φ : Refinement M' M)
     (F : Sheaf (Spec (.of (FractionRing B))).smallEtaleTopology AddCommGrpCat.{u + 1}) (q : ℕ)
     (U : M.Y.Etale)
     (g : (((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F).obj.obj (op U)) :
-    Set ↥(pullback U.hom φ.π) :=
-  {u' | ∃ O : Set ↥(pullback U.hom φ.π), IsOpen O ∧ u' ∈ O ∧
+    Set ↥(Limits.pullback U.hom φ.π) :=
+  {u' | ∃ O : Set ↥(Limits.pullback U.hom φ.π), IsOpen O ∧ u' ∈ O ∧
     ∀ (Ω : Type u) [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ M'.Y)
       (t : Spec (.of Ω) ⟶ M.Y) (ht : s ≫ φ.π = t) (ℓ : (Scheme.pointSmallEtale t).fiber.obj U),
       φ.germPoint U s ht ℓ ∈ O → φ.DeadAt F q U g s ht ℓ}
@@ -274,12 +275,12 @@ then it contains every point over `w` and `y'`, for all `y'` in some open neighb
 in the fibre of `π` through `y₀`. (The points over `w` form `Spec κ(w) ×_Y Y'`, which is finite
 over the fibre of `Y'` over the image of `w`, hence maps closed sets to closed sets.) -/
 def FibreOpenOverEtale : Prop :=
-  ∀ {Y Y' : Scheme.{u}} (π : Y' ⟶ Y) (U : Y.Etale) (O : Set ↥(pullback U.hom π)), IsOpen O →
+  ∀ {Y Y' : Scheme.{u}} (π : Y' ⟶ Y) (U : Y.Etale) (O : Set ↥(Limits.pullback U.hom π)), IsOpen O →
     ∀ (w : ↥U.left) (y₀ : ↥Y'),
-      (∀ u' : ↥(pullback U.hom π), pullback.fst U.hom π u' = w →
+      (∀ u' : ↥(Limits.pullback U.hom π), pullback.fst U.hom π u' = w →
         pullback.snd U.hom π u' = y₀ → u' ∈ O) →
       ∃ N : Set ↥Y', IsOpen N ∧ y₀ ∈ N ∧ ∀ y' ∈ N, π y' = π y₀ →
-        ∀ u' : ↥(pullback U.hom π), pullback.fst U.hom π u' = w →
+        ∀ u' : ↥(Limits.pullback U.hom π), pullback.fst U.hom π u' = w →
           pullback.snd U.hom π u' = y' → u' ∈ O
 
 /-- **Points in the closure of `j(η)` are centers**: a point `y` of a proper model over the
@@ -360,7 +361,7 @@ theorem centeredGermDeath_of_valuationGermDeath {n : ℕ} (hVGD : ValuationGermD
         ∀ (V' : ValuationSubring (FractionRing B))
           (hV' : ∀ b : B, algebraMap B (FractionRing B) b ∈ V'),
           M.centerPoint V' hV' = U.hom w → (∀ x ∈ S, x ∈ V') →
-          ∀ u' : ↥(pullback U.hom φ.π), pullback.fst U.hom φ.π u' = w →
+          ∀ u' : ↥(Limits.pullback U.hom φ.π), pullback.fst U.hom φ.π u' = w →
             pullback.snd U.hom φ.π u' = M₁.centerPoint V' hV' → u' ∈ φ.deadSet F q U g := by
     intro V hV hloc hc
     obtain ⟨Ω, _, _, v, hv⟩ := exists_geometricPoint_closedPoint V
@@ -382,7 +383,7 @@ theorem centeredGermDeath_of_valuationGermDeath {n : ℕ} (hVGD : ValuationGermD
       obtain ⟨ρ, hρℓ⟩ := hρ ℓ
       exact (hstab B M₁ (M₂ ℓ) M ρ (φ₂ ℓ) F q U g Ω _ _ (hcen ρ) _ (hcen _)
         (hcen (ρ.comp _)) ℓ.val (hφ₂ ℓ)).of_eq hρℓ
-    have hcd : ∀ u' : ↥(pullback U.hom φ.π), pullback.fst U.hom φ.π u' = w →
+    have hcd : ∀ u' : ↥(Limits.pullback U.hom φ.π), pullback.fst U.hom φ.π u' = w →
         pullback.snd U.hom φ.π u' = M₁.centerPoint V hV → u' ∈ φ.deadSet F q U g := by
       intro u' hu1 hu2
       have hs : pullback.snd U.hom φ.π u' = (v ≫ M₁.center V hV) (default : Spec (.of Ω)) := by
@@ -425,7 +426,7 @@ theorem centeredGermDeath_of_valuationGermDeath {n : ℕ} (hVGD : ValuationGermD
   obtain ⟨M'', ψ, hρ⟩ := ProperModel.exists_refinement_factoring_all (hcof B) M
     (fun i : J ↦ M₁ i.val) (fun i ↦ φ₁ i.val)
   -- Step 4: every point of `U ×_Y Y''` over `w` is dead.
-  have hall : ∀ u'' : ↥(pullback U.hom ψ.π), pullback.fst U.hom ψ.π u'' = w →
+  have hall : ∀ u'' : ↥(Limits.pullback U.hom ψ.π), pullback.fst U.hom ψ.π u'' = w →
       u'' ∈ ψ.deadSet F q U g := by
     intro u'' hu
     have hπ : ψ.π (pullback.snd U.hom ψ.π u'') = U.hom w := by
@@ -508,3 +509,4 @@ theorem centeredGermDeath_of_valuationGermDeath {n : ℕ} (hVGD : ValuationGermD
 end AlgebraicGeometry.Scheme.ZariskiRiemann
 
 end
+end Stacks

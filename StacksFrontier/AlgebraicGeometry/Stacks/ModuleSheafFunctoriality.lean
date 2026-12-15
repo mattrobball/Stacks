@@ -50,9 +50,10 @@ condition changes.
 * [Stacks Project, Tag 06WD](https://stacks.math.columbia.edu/tag/06WD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
 
@@ -61,7 +62,7 @@ universe u v w m v' w' n
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
 
@@ -157,7 +158,7 @@ condition. -/
 noncomputable def moduleSheafPushforward :
     SheafOfModules.{max u v w m v' w'} (ringStructureSheafCore B S hS p hp τ hτ) ⥤
       SheafOfModules.{max u v w m v' w'} (ringStructureSheafCore B S hS q hq τ hτ) :=
-  have hF : Functor.IsFibredOneMorphism p q f := hq.isFibredOneMorphism hf
+  have hF : CategoryTheory.Functor.IsFibredOneMorphism p q f := hq.isFibredOneMorphism hf
   have : p.IsFibered := hp.isFibered
   have : q.IsFibered := hq.isFibered
   have := (hF.isContinuous_and_isCocontinuous_inheritedTopology (τ.over (B.obj hS))).1
@@ -212,3 +213,4 @@ noncomputable def moduleSheafFunctoriality :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -52,13 +52,15 @@ The module universe is `max u v w`, and the families are indexed by types in tha
 * [Stacks Project, Tag 0FT9](https://stacks.math.columbia.edu/tag/0FT9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   {A : DifferentialGradedAlgebra.{u, v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
@@ -107,7 +109,7 @@ variable [HasSheafify X.J AddCommGrpCat.{max u v w}]
 /-- The K-injective modules are objects local for the quasi-isomorphisms, and every object of
 the homotopy category admits a quasi-isomorphism into one of them. -/
 theorem localResolutions (hres : HasKInjectiveResolutions.{u, v, w} A) :
-    (quasiIsomorphisms.{u, v, max u v w} A).LocalResolutions (fun Z => IsKInjective Z.as) where
+    (CategoryTheory.MorphismProperty.LocalResolutions (quasiIsomorphisms.{u, v, max u v w} A) (fun Z => IsKInjective Z.as)) where
   bijective_comp {Z₁ Z₂} s hs I hI := by
     obtain ⟨b, rfl⟩ := (HomotopyCategory.quotient A).map_surjective s
     have hbq : QuasiIso b.toHomologicalComplex := (quasiIsomorphisms_quotient_map_iff b).1 hs
@@ -269,3 +271,4 @@ end Derived
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

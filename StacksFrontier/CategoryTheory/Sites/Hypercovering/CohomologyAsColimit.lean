@@ -97,7 +97,7 @@ namespace CategoryTheory.Limits
 
 /-- **A cocone whose legs are all isomorphisms is a colimit cocone**, provided the index
 category is connected. -/
-def isColimit_of_isIso_cocone_ι {I : Type u₁} [Category.{v₁} I] [IsConnected I]
+def _root_.Stacks.CategoryTheory.Limits.isColimit_of_isIso_cocone_ι {I : Type u₁} [Category.{v₁} I] [IsConnected I]
     {A : Type u} [Category.{v} A] {D : I ⥤ A} (c : Cocone D)
     (hc : ∀ i, IsIso (c.ι.app i)) : IsColimit c :=
   haveI := hc
@@ -116,7 +116,7 @@ def isColimit_of_isIso_cocone_ι {I : Type u₁} [Category.{v₁} I] [IsConnecte
 end CategoryTheory.Limits
 
 /-- A monomorphism of abelian groups reflects zero: an element with zero image is zero. -/
-private theorem eq_zero_of_mono_hom_apply_eq_zero {A B : AddCommGrpCat.{v}} (f : A ⟶ B) [Mono f]
+private theorem _root_.Stacks.eq_zero_of_mono_hom_apply_eq_zero {A B : AddCommGrpCat.{v}} (f : A ⟶ B) [Mono f]
     (x : ToType A) (hx : ConcreteCategory.hom f x = 0) : x = 0 :=
   (AddCommGrpCat.mono_iff_injective f).1 inferInstance (hx.trans (map_zero _).symm)
 
@@ -131,11 +131,11 @@ variable {D A : Type*} [Category* D] [Category* A] [Abelian A]
 infinity page**, at a bidegree and a page where the differentials into and out of it vanish. -/
 lemma pageInfinityIso_inv_naturality
     {E E' : E₂CohomologicalSpectralSequenceNat A} (f : E ⟶ E') (p q : ℕ) (r : ℤ)
-    [E.HasEdgeMonoAtFrom (p, q) r] [E.HasEdgeEpiAtFrom (p, q) r]
-    [E'.HasEdgeMonoAtFrom (p, q) r] [E'.HasEdgeEpiAtFrom (p, q) r] (hr : 2 ≤ r := by lia) :
-    (f.hom r).f (p, q) ≫ (E'.pageInfinityIso (p, q) r).inv =
-      (E.pageInfinityIso (p, q) r).inv ≫ SpectralSequence.Hom.mapPageInfinity f (p, q) := by
-  rw [SpectralSequence.Hom.mapPageInfinity_eq f (p, q) r]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E (p, q) r)] [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E (p, q) r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E' (p, q) r)] [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E' (p, q) r)] (hr : 2 ≤ r := by lia) :
+    (f.hom r).f (p, q) ≫ ((CategoryTheory.SpectralSequence.pageInfinityIso E' (p, q) r)).inv =
+      ((CategoryTheory.SpectralSequence.pageInfinityIso E (p, q) r)).inv ≫ CategoryTheory.SpectralSequence.Hom.mapPageInfinity f (p, q) := by
+  rw [CategoryTheory.SpectralSequence.Hom.mapPageInfinity_eq f (p, q) r]
   simp
 
 /-- **A morphism of spectral sequences commutes with the identification of the infinity page with
@@ -143,11 +143,11 @@ a page** on which the differentials into and out of the bidegree have vanished, 
 that reads the infinity page off on that page. -/
 lemma mapPageInfinity_comp_pageInfinityIso_hom
     {E E' : E₂CohomologicalSpectralSequenceNat A} (f : E ⟶ E') (p q : ℕ) (r : ℤ)
-    [E.HasEdgeMonoAtFrom (p, q) r] [E.HasEdgeEpiAtFrom (p, q) r]
-    [E'.HasEdgeMonoAtFrom (p, q) r] [E'.HasEdgeEpiAtFrom (p, q) r] (hr : 2 ≤ r := by lia) :
-    SpectralSequence.Hom.mapPageInfinity f (p, q) ≫ (E'.pageInfinityIso (p, q) r).hom =
-      (E.pageInfinityIso (p, q) r).hom ≫ (f.hom r).f (p, q) := by
-  rw [SpectralSequence.Hom.mapPageInfinity_eq f (p, q) r]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E (p, q) r)] [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E (p, q) r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E' (p, q) r)] [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E' (p, q) r)] (hr : 2 ≤ r := by lia) :
+    CategoryTheory.SpectralSequence.Hom.mapPageInfinity f (p, q) ≫ ((CategoryTheory.SpectralSequence.pageInfinityIso E' (p, q) r)).hom =
+      ((CategoryTheory.SpectralSequence.pageInfinityIso E (p, q) r)).hom ≫ (f.hom r).f (p, q) := by
+  rw [CategoryTheory.SpectralSequence.Hom.mapPageInfinity_eq f (p, q) r]
   simp
 
 /-- **A morphism of spectral sequences of abelian groups kills an element of the infinity page at
@@ -155,13 +155,13 @@ lemma mapPageInfinity_comp_pageInfinityIso_hom
 reached.** -/
 lemma mapPageInfinity_apply_eq_zero
     {E E' : E₂CohomologicalSpectralSequenceNat AddCommGrpCat.{v}} (f : E ⟶ E') (p q : ℕ) (r : ℤ)
-    [E.HasEdgeMonoAtFrom (p, q) r] [E.HasEdgeEpiAtFrom (p, q) r]
-    [E'.HasEdgeMonoAtFrom (p, q) r] [E'.HasEdgeEpiAtFrom (p, q) r] (hr : 2 ≤ r)
-    (x : ToType (E.pageInfinity (p, q)))
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E (p, q) r)] [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E (p, q) r)]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E' (p, q) r)] [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E' (p, q) r)] (hr : 2 ≤ r)
+    (x : ToType ((CategoryTheory.SpectralSequence.pageInfinity E (p, q))))
     (hx : ConcreteCategory.hom ((f.hom r hr).f (p, q))
-      (ConcreteCategory.hom (E.pageInfinityIso (p, q) r).hom x) = 0) :
-    ConcreteCategory.hom (SpectralSequence.Hom.mapPageInfinity f (p, q)) x = 0 := by
-  refine eq_zero_of_mono_hom_apply_eq_zero (E'.pageInfinityIso (p, q) r).hom _ ?_
+      (ConcreteCategory.hom ((CategoryTheory.SpectralSequence.pageInfinityIso E (p, q) r)).hom x) = 0) :
+    ConcreteCategory.hom (CategoryTheory.SpectralSequence.Hom.mapPageInfinity f (p, q)) x = 0 := by
+  refine eq_zero_of_mono_hom_apply_eq_zero ((CategoryTheory.SpectralSequence.pageInfinityIso E' (p, q) r)).hom _ ?_
   rw [← ConcreteCategory.comp_apply, mapPageInfinity_comp_pageInfinityIso_hom f p q r hr,
     ConcreteCategory.comp_apply]
   exact hx
@@ -173,16 +173,16 @@ variable (h : FunctorialFirstQuadrantAbutsTo E H)
 /-- The projection of the zeroth filtration step of the abutment in degree zero onto the zeroth
 graded piece is invertible, the first step being zero. -/
 lemma isIso_grMapπ_zero (K : D) :
-    IsIso (FilteredObject.grMapπ (FilteredObject.succHom (0 : ℤ))
+    IsIso (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (0 : ℤ))
       ((h.filtration 0).obj K)) :=
   cokernel.π_of_zero
-    (((Filtration.subobject_eq_bot_iff ((h.filtration 0).obj K).filtration
+    (((CategoryTheory.Filtration.subobject_eq_bot_iff ((h.filtration 0).obj K).filtration
       (op ((0 : ℤ) + 1))).1 (h.isBot K 0)).some.isZero.eq_zero_of_src _)
 
 /-- The zeroth filtration step of the abutment is the whole abutment, in every degree. -/
 lemma isIso_ι_app_zero (n : ℕ) (K : D) :
     IsIso (((h.filtration n).obj K).filtration.ι.app (op (0 : ℤ))) :=
-  (Filtration.subobject_eq_top_iff _ _).1 (h.isTop K n)
+  (CategoryTheory.Filtration.subobject_eq_top_iff _ _).1 (h.isTop K n)
 
 attribute [local instance] isIso_grMapπ_zero isIso_ι_app_zero
 
@@ -190,9 +190,9 @@ attribute [local instance] isIso_grMapπ_zero isIso_ι_app_zero
 piece of the abutment in degree zero. -/
 lemma pageTwoCornerSquare {K L : D} (φ : K ⟶ L) :
     ((E.map φ).hom 2).f (0, 0) ≫
-        (((E.obj L).pageInfinityIso (0, 0) 2).symm ≪≫ h.gradedIso L 0 0).hom =
-      (((E.obj K).pageInfinityIso (0, 0) 2).symm ≪≫ h.gradedIso K 0 0).hom ≫
-        (FilteredObject.gr (0 : ℤ)).map ((h.filtration 0).map φ) := by
+        (((CategoryTheory.SpectralSequence.pageInfinityIso (E.obj L) (0, 0) 2)).symm ≪≫ h.gradedIso L 0 0).hom =
+      (((CategoryTheory.SpectralSequence.pageInfinityIso (E.obj K) (0, 0) 2)).symm ≪≫ h.gradedIso K 0 0).hom ≫
+        (CategoryTheory.FilteredObject.gr (0 : ℤ)).map ((h.filtration 0).map φ) := by
   simp only [Iso.trans_hom, Iso.symm_hom]
   rw [← Category.assoc, pageInfinityIso_inv_naturality (E.map φ) 0 0 2, Category.assoc,
     h.gradedIso_naturality φ 0 0, Category.assoc]
@@ -202,28 +202,28 @@ zero**, naturally. -/
 def pageTwoCornerGrIso :
     E ⋙ CategoryTheory.SpectralSequence.pageFunctor _ _ 2 2 ⋙
         HomologicalComplex.eval _ _ ((0 : ℕ), (0 : ℕ)) ≅
-      h.filtration 0 ⋙ FilteredObject.gr (0 : ℤ) :=
+      h.filtration 0 ⋙ CategoryTheory.FilteredObject.gr (0 : ℤ) :=
   NatIso.ofComponents
-    (fun K ↦ ((E.obj K).pageInfinityIso (0, 0) 2).symm ≪≫ h.gradedIso K 0 0)
+    (fun K ↦ ((CategoryTheory.SpectralSequence.pageInfinityIso (E.obj K) (0, 0) 2)).symm ≪≫ h.gradedIso K 0 0)
     (fun {_ _} φ ↦ h.pageTwoCornerSquare φ)
 
 /-- **The zeroth graded piece of the abutment in degree zero is the zeroth filtration step**,
 naturally, the first step being zero. -/
 def grZeroIsoEval :
-    h.filtration 0 ⋙ FilteredObject.gr (0 : ℤ) ≅
-      h.filtration 0 ⋙ FilteredObject.eval (op (0 : ℤ)) :=
+    h.filtration 0 ⋙ CategoryTheory.FilteredObject.gr (0 : ℤ) ≅
+      h.filtration 0 ⋙ CategoryTheory.FilteredObject.eval (op (0 : ℤ)) :=
   NatIso.ofComponents
-    (fun K ↦ (asIso (FilteredObject.grMapπ (FilteredObject.succHom (0 : ℤ))
+    (fun K ↦ (asIso (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (0 : ℤ))
       ((h.filtration 0).obj K))).symm)
     (fun {_ _} φ ↦ by
-      dsimp only [Functor.comp_map, Iso.symm_hom, asIso_inv, FilteredObject.eval_map]
+      dsimp only [Functor.comp_map, Iso.symm_hom, asIso_inv, CategoryTheory.FilteredObject.eval_map]
       rw [IsIso.eq_inv_comp, ← Category.assoc, IsIso.comp_inv_eq]
-      exact FilteredObject.grMapπ_map _ ((h.filtration 0).map φ))
+      exact CategoryTheory.FilteredObject.grMapπ_map _ ((h.filtration 0).map φ))
 
 /-- **The zeroth filtration step of the abutment in degree zero is the whole abutment**,
 naturally. -/
 def evalZeroIsoForget :
-    h.filtration 0 ⋙ FilteredObject.eval (op (0 : ℤ)) ≅
+    h.filtration 0 ⋙ CategoryTheory.FilteredObject.eval (op (0 : ℤ)) ≅
       h.filtration 0 ⋙ FilteredObject.forget :=
   NatIso.ofComponents
     (fun K ↦ asIso (((h.filtration 0).obj K).filtration.ι.app (op (0 : ℤ))))
@@ -241,13 +241,13 @@ def pageTwoCornerIso :
 /-- **The inclusion `F^j H^n ⟶ H^n` of a step of the abutment filtration into the abutment**,
 natural in the parameter: the inclusion carried by the filtered object, followed by the
 identification of the filtered object with the asserted abutment. -/
-def stepToAbutment (n : ℕ) (j : ℤ) : h.filtration n ⋙ FilteredObject.eval (op j) ⟶ H n where
+def stepToAbutment (n : ℕ) (j : ℤ) : h.filtration n ⋙ CategoryTheory.FilteredObject.eval (op j) ⟶ H n where
   app K := ((h.filtration n).obj K).filtration.ι.app (op j) ≫ (h.abutmentIso n).hom.app K
   naturality K L φ := by
     have hcomm := FilteredObject.Hom.comm ((h.filtration n).map φ) (op j)
     have hnat : ((h.filtration n).map φ).hom ≫ (h.abutmentIso n).hom.app L =
         (h.abutmentIso n).hom.app K ≫ (H n).map φ := (h.abutmentIso n).hom.naturality φ
-    dsimp only [Functor.comp_map, FilteredObject.eval_map]
+    dsimp only [Functor.comp_map, CategoryTheory.FilteredObject.eval_map]
     rw [← Category.assoc, hcomm, Category.assoc, hnat, ← Category.assoc]
 
 /-- The value of the inclusion of a filtration step at an object of the parameter category. -/
@@ -268,10 +268,10 @@ lemma stepToAbutment_naturality (n : ℕ) (j : ℤ) {K L : D} (φ : K ⟶ L) :
 /-- **Passing from the `(j+1)`-st step of the abutment filtration to the `j`-th does not change
 the inclusion into the abutment.** -/
 lemma step_comp_stepToAbutment (n : ℕ) (j : ℤ) (K : D) :
-    ((h.filtration n).obj K).filtration.step (FilteredObject.succHom j) ≫
+    (CategoryTheory.Filtration.step ((h.filtration n).obj K).filtration (CategoryTheory.FilteredObject.succHom j)) ≫
         (h.stepToAbutment n j).app K = (h.stepToAbutment n (j + 1)).app K := by
   rw [h.stepToAbutment_app, h.stepToAbutment_app, ← Category.assoc,
-    Filtration.step_comp_ι_app]
+    CategoryTheory.Filtration.step_comp_ι_app]
 
 /-- **The zeroth step of the abutment filtration is the whole abutment**: its inclusion is an
 isomorphism, the zeroth step being the top one (`isTop`). -/
@@ -296,7 +296,7 @@ of the abutment filtration is an epimorphism. -/
 lemma epi_bottomRowGrHom_comp_grIsoEval_hom_app (i : ℕ) (K : D) :
     Epi ((h.bottomRowGrHom i).app K ≫ (h.grIsoEval i).hom.app K) :=
   have h₁ : Epi ((h.bottomRowGrHom i).app K) :=
-    epi_comp' (inferInstanceAs (Epi ((E.obj K).edgeEpi (i, 0) 2)))
+    epi_comp' (inferInstanceAs (Epi ((CategoryTheory.SpectralSequence.edgeEpi (E.obj K) (i, 0) 2))))
       (inferInstanceAs (Epi (h.bottomGradedIso i K).hom))
   epi_comp' h₁ (inferInstanceAs (Epi ((h.grIsoEval i).hom.app K)))
 
@@ -326,10 +326,10 @@ lemma gradedPiece_map_apply_eq_zero
     {E : D ⥤ E₂CohomologicalSpectralSequenceNat AddCommGrpCat.{v}}
     {H : ℕ → D ⥤ AddCommGrpCat.{v}} (h : FunctorialFirstQuadrantAbutsTo E H)
     {K L : D} (φ : K ⟶ L) (p q : ℕ)
-    (y : ToType ((FilteredObject.gr (p : ℤ)).obj ((h.filtration (p + q)).obj K)))
-    (hy : ConcreteCategory.hom (SpectralSequence.Hom.mapPageInfinity (E.map φ) (p, q))
+    (y : ToType ((CategoryTheory.FilteredObject.gr (p : ℤ)).obj ((h.filtration (p + q)).obj K)))
+    (hy : ConcreteCategory.hom (CategoryTheory.SpectralSequence.Hom.mapPageInfinity (E.map φ) (p, q))
       (ConcreteCategory.hom (h.gradedIso K p q).inv y) = 0) :
-    ConcreteCategory.hom ((FilteredObject.gr (p : ℤ)).map ((h.filtration (p + q)).map φ)) y
+    ConcreteCategory.hom ((CategoryTheory.FilteredObject.gr (p : ℤ)).map ((h.filtration (p + q)).map φ)) y
       = 0 := by
   have hinv : ConcreteCategory.hom (h.gradedIso K p q).hom
       (ConcreteCategory.hom (h.gradedIso K p q).inv y) = y := by
@@ -369,13 +369,13 @@ lemma edgeEpi_apply_eq_zero_of_bottomRowEdge_apply_eq_zero
     {H : ℕ → D ⥤ AddCommGrpCat.{v}} (h : FunctorialFirstQuadrantAbutsTo E H) (i : ℕ) (K : D)
     (z : ToType (((E.obj K).page 2 le_rfl).X (i, 0)))
     (hz : ConcreteCategory.hom ((h.bottomRowEdge i).app K) z = 0) :
-    ConcreteCategory.hom ((E.obj K).edgeEpi (i, 0) 2) z = 0 := by
+    ConcreteCategory.hom ((CategoryTheory.SpectralSequence.edgeEpi (E.obj K) (i, 0) 2)) z = 0 := by
   have h1 : ConcreteCategory.hom ((h.bottomRowGrHom i).app K) z = 0 := by
     refine eq_zero_of_mono_hom_apply_eq_zero ((h.grIsoEval i).hom.app K ≫
       (h.evalHomForget i).app K ≫ (h.abutmentIso i).hom.app K) _ ?_
     exact (apply_apply_eq_of_comp_eq (h.bottomRowEdge_app_eq' i K).symm z).trans hz
   exact eq_zero_of_mono_hom_apply_eq_zero (h.bottomGradedIso i K).hom _
-    ((ConcreteCategory.comp_apply ((E.obj K).edgeEpi (i, 0) 2)
+    ((ConcreteCategory.comp_apply ((CategoryTheory.SpectralSequence.edgeEpi (E.obj K) (i, 0) 2))
       (h.bottomGradedIso i K).hom z).symm.trans h1)
 
 /-- **An element of the `j`-th step of a filtration of abelian groups whose class in `gr^j`
@@ -383,25 +383,25 @@ is killed by a morphism comes, after that morphism, from the `(j+1)`-st step.** 
 lemma exists_step_apply_eq_natTrans_app_apply
     {A B : FilteredObject AddCommGrpCat.{v} ℤᵒᵖ} (φ : A ⟶ B) (j : ℤ)
     (η : ToType (A.filtration.obj (op j)))
-    (hη : ConcreteCategory.hom ((FilteredObject.gr j).map φ)
-      (ConcreteCategory.hom (FilteredObject.grMapπ (FilteredObject.succHom j) A) η) = 0) :
+    (hη : ConcreteCategory.hom ((CategoryTheory.FilteredObject.gr j).map φ)
+      (ConcreteCategory.hom (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom j) A) η) = 0) :
     ∃ η' : ToType (B.filtration.obj (op (j + 1))),
-      ConcreteCategory.hom (B.filtration.step (FilteredObject.succHom j)) η' =
+      ConcreteCategory.hom ((CategoryTheory.Filtration.step B.filtration (CategoryTheory.FilteredObject.succHom j))) η' =
         ConcreteCategory.hom (φ.natTrans.app (op j)) η := by
-  have e1 : ConcreteCategory.hom (FilteredObject.grMapπ (FilteredObject.succHom j) A ≫
-      (FilteredObject.gr j).map φ) η =
-      ConcreteCategory.hom ((FilteredObject.gr j).map φ)
-        (ConcreteCategory.hom (FilteredObject.grMapπ (FilteredObject.succHom j) A) η) :=
+  have e1 : ConcreteCategory.hom (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom j) A ≫
+      (CategoryTheory.FilteredObject.gr j).map φ) η =
+      ConcreteCategory.hom ((CategoryTheory.FilteredObject.gr j).map φ)
+        (ConcreteCategory.hom (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom j) A) η) :=
     ConcreteCategory.comp_apply _ _ η
   have e2 := ConcreteCategory.congr_hom
-    (FilteredObject.grMapπ_map (FilteredObject.succHom j) φ) η
+    (CategoryTheory.FilteredObject.grMapπ_map (CategoryTheory.FilteredObject.succHom j) φ) η
   have e3 : ConcreteCategory.hom (φ.natTrans.app (op j) ≫
-      FilteredObject.grMapπ (FilteredObject.succHom j) B) η =
-      ConcreteCategory.hom (FilteredObject.grMapπ (FilteredObject.succHom j) B)
+      CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom j) B) η =
+      ConcreteCategory.hom (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom j) B)
         (ConcreteCategory.hom (φ.natTrans.app (op j)) η) :=
     ConcreteCategory.comp_apply _ _ η
   exact (ShortComplex.ab_exact_iff _).1
-    (FilteredObject.stepShortComplex_shortExact (FilteredObject.succHom j) B).exact _
+    (CategoryTheory.FilteredObject.stepShortComplex_shortExact (CategoryTheory.FilteredObject.succHom j) B).exact _
     (e3.symm.trans (e2.symm.trans (e1.trans hη)))
 
 end Stacks.Cohomology.Leray
@@ -415,20 +415,20 @@ variable {ι : Type*} {c : ℤ → ComplexShape ι} {r₀ : ℤ}
 /-- **The kernel of the one-step edge epimorphism out of `pq` on the page `r` is the image of the
 differential into `pq` on that page**: the page `r + 1` at `pq` is the cokernel of that
 differential. -/
-lemma exists_d_apply_eq_of_edgeEpiStep_apply_eq_zero
-    {E : SpectralSequence AddCommGrpCat.{v} c r₀} (pq : ι) (r r' : ℤ) [E.HasEdgeEpiAt pq r]
+lemma _root_.Stacks.CategoryTheory.SpectralSequence.exists_d_apply_eq_of_edgeEpiStep_apply_eq_zero
+    {E : SpectralSequence AddCommGrpCat.{v} c r₀} (pq : ι) (r r' : ℤ) [(Stacks.CategoryTheory.SpectralSequence.HasEdgeEpiAt E pq r)]
     (hrr' : r + 1 = r')
-    (y : ToType ((E.page r (E.le₀_of_hasEdgeEpiAt pq r)).X pq))
-    (hy : ConcreteCategory.hom (E.edgeEpiStep pq r r' hrr') y = 0) :
-    ∃ z : ToType ((E.page r (E.le₀_of_hasEdgeEpiAt pq r)).X ((c r).prev pq)),
+    (y : ToType ((E.page r ((Stacks.CategoryTheory.SpectralSequence.le₀_of_hasEdgeEpiAt E pq r))).X pq))
+    (hy : ConcreteCategory.hom ((Stacks.CategoryTheory.SpectralSequence.edgeEpiStep E pq r r' hrr')) y = 0) :
+    ∃ z : ToType ((E.page r ((Stacks.CategoryTheory.SpectralSequence.le₀_of_hasEdgeEpiAt E pq r))).X ((c r).prev pq)),
       ConcreteCategory.hom
-        ((E.page r (E.le₀_of_hasEdgeEpiAt pq r)).d ((c r).prev pq) pq) z = y :=
+        ((E.page r ((Stacks.CategoryTheory.SpectralSequence.le₀_of_hasEdgeEpiAt E pq r))).d ((c r).prev pq) pq) z = y :=
   (ShortComplex.ab_exact_iff _).1
-    (E.edgeEpiStepShortComplex_exact ((c r).prev pq) pq r r' rfl hrr') y hy
+    ((Stacks.CategoryTheory.SpectralSequence.edgeEpiStepShortComplex_exact E ((c r).prev pq) pq r r' rfl hrr')) y hy
 
 /-- **A morphism of spectral sequences of abelian groups commutes with the differentials of a
 page**, read on elements. -/
-lemma d_apply_naturality {E E' : SpectralSequence AddCommGrpCat.{v} c r₀} (f : E ⟶ E')
+lemma _root_.Stacks.CategoryTheory.SpectralSequence.d_apply_naturality {E E' : SpectralSequence AddCommGrpCat.{v} c r₀} (f : E ⟶ E')
     (r : ℤ) (hr : r₀ ≤ r) (pq pq' : ι) (z : ToType ((E.page r hr).X pq)) :
     ConcreteCategory.hom ((f.hom r hr).f pq')
         (ConcreteCategory.hom ((E.page r hr).d pq pq') z) =
@@ -440,70 +440,70 @@ lemma d_apply_naturality {E E' : SpectralSequence AddCommGrpCat.{v} c r₀} (f :
 
 /-- **A morphism of spectral sequences of abelian groups commutes with the composite edge
 epimorphism**, read on elements. -/
-lemma edgeEpiSteps_apply_naturality {E E' : SpectralSequence AddCommGrpCat.{v} c r₀} (f : E ⟶ E')
-    (pq : ι) (r r' : ℤ) [E.HasPageInfinityAt pq] [E'.HasPageInfinityAt pq]
-    [E.HasEdgeEpiAtFrom pq r] [E'.HasEdgeEpiAtFrom pq r] (hrr' : r ≤ r') (hr₀ : r₀ ≤ r)
+lemma _root_.Stacks.CategoryTheory.SpectralSequence.edgeEpiSteps_apply_naturality {E E' : SpectralSequence AddCommGrpCat.{v} c r₀} (f : E ⟶ E')
+    (pq : ι) (r r' : ℤ) [(Stacks.CategoryTheory.SpectralSequence.HasPageInfinityAt E pq)] [(Stacks.CategoryTheory.SpectralSequence.HasPageInfinityAt E' pq)]
+    [(Stacks.CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E pq r)] [(Stacks.CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E' pq r)] (hrr' : r ≤ r') (hr₀ : r₀ ≤ r)
     (hr₀' : r₀ ≤ r') (z : ToType ((E.page r hr₀).X pq)) :
     ConcreteCategory.hom ((f.hom r' hr₀').f pq)
-        (ConcreteCategory.hom (E.edgeEpiSteps pq r r' hrr') z) =
-      ConcreteCategory.hom (E'.edgeEpiSteps pq r r' hrr')
+        (ConcreteCategory.hom ((Stacks.CategoryTheory.SpectralSequence.edgeEpiSteps E pq r r' hrr')) z) =
+      ConcreteCategory.hom ((Stacks.CategoryTheory.SpectralSequence.edgeEpiSteps E' pq r r' hrr'))
         (ConcreteCategory.hom ((f.hom r hr₀).f pq) z) :=
   (_root_.Stacks.Cohomology.Leray.apply_apply_eq_of_comp_eq
-      (Hom.edgeEpiSteps_naturality f pq r r' hrr' hr₀) z).trans
+      (Stacks.CategoryTheory.SpectralSequence.Hom.edgeEpiSteps_naturality f pq r r' hrr' hr₀) z).trans
     (ConcreteCategory.comp_apply _ _ z)
 
 /-- **The composite edge epimorphism splits off its last one-step edge epimorphism**, read on
 elements. -/
-lemma edgeEpiSteps_apply_succ {E : SpectralSequence AddCommGrpCat.{v} c r₀} (pq : ι)
-    (r r' r'' : ℤ) [E.HasPageInfinityAt pq] [E.HasEdgeEpiAtFrom pq r] [E.HasEdgeEpiAt pq r']
+lemma _root_.Stacks.CategoryTheory.SpectralSequence.edgeEpiSteps_apply_succ {E : SpectralSequence AddCommGrpCat.{v} c r₀} (pq : ι)
+    (r r' r'' : ℤ) [(Stacks.CategoryTheory.SpectralSequence.HasPageInfinityAt E pq)] [(Stacks.CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E pq r)] [(Stacks.CategoryTheory.SpectralSequence.HasEdgeEpiAt E pq r')]
     (h₁ : r ≤ r') (h₂ : r' + 1 = r'')
-    (z : ToType ((E.page r (E.le₀_of_hasEdgeEpiAtFrom pq r)).X pq)) :
-    ConcreteCategory.hom (E.edgeEpiSteps pq r r'' (by omega)) z =
-      ConcreteCategory.hom (E.edgeEpiStep pq r' r'' h₂)
-        (ConcreteCategory.hom (E.edgeEpiSteps pq r r' h₁) z) :=
+    (z : ToType ((E.page r ((Stacks.CategoryTheory.SpectralSequence.le₀_of_hasEdgeEpiAtFrom E pq r))).X pq)) :
+    ConcreteCategory.hom ((Stacks.CategoryTheory.SpectralSequence.edgeEpiSteps E pq r r'' (by omega))) z =
+      ConcreteCategory.hom ((Stacks.CategoryTheory.SpectralSequence.edgeEpiStep E pq r' r'' h₂))
+        (ConcreteCategory.hom ((Stacks.CategoryTheory.SpectralSequence.edgeEpiSteps E pq r r' h₁)) z) :=
   (ConcreteCategory.congr_hom
-      (E.edgeEpiSteps_eq_edgeEpiSteps_comp_edgeEpiStep pq r r' r'' h₁ h₂) z).trans
+      ((Stacks.CategoryTheory.SpectralSequence.edgeEpiSteps_eq_edgeEpiSteps_comp_edgeEpiStep E pq r r' r'' h₁ h₂)) z).trans
     (ConcreteCategory.comp_apply _ _ z)
 
 /-- **A class whose image under the composite edge epimorphism `E_r^{pq'} ⟶ E_{r'}^{pq'}` is the
 image of a differential that a morphism of spectral sequences kills is itself killed by that
 morphism followed by the composite edge epimorphism.** -/
-lemma edgeEpiSteps_map_apply_eq_zero {E E' : SpectralSequence AddCommGrpCat.{v} c r₀}
+lemma _root_.Stacks.CategoryTheory.SpectralSequence.edgeEpiSteps_map_apply_eq_zero {E E' : SpectralSequence AddCommGrpCat.{v} c r₀}
     (f : E ⟶ E') (pq pq' : ι) (r r' : ℤ)
-    [E.HasPageInfinityAt pq'] [E'.HasPageInfinityAt pq']
-    [E.HasEdgeEpiAtFrom pq' r] [E'.HasEdgeEpiAtFrom pq' r]
+    [(Stacks.CategoryTheory.SpectralSequence.HasPageInfinityAt E pq')] [(Stacks.CategoryTheory.SpectralSequence.HasPageInfinityAt E' pq')]
+    [(Stacks.CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E pq' r)] [(Stacks.CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E' pq' r)]
     (hrr' : r ≤ r') (hr₀ : r₀ ≤ r) (hr₀' : r₀ ≤ r')
     (z : ToType ((E.page r hr₀).X pq')) (zz : ToType ((E.page r' hr₀').X pq))
     (hzz : ConcreteCategory.hom ((E.page r' hr₀').d pq pq') zz =
-      ConcreteCategory.hom (E.edgeEpiSteps pq' r r' hrr') z)
+      ConcreteCategory.hom ((Stacks.CategoryTheory.SpectralSequence.edgeEpiSteps E pq' r r' hrr')) z)
     (hg : ConcreteCategory.hom ((f.hom r' hr₀').f pq) zz = 0) :
-    ConcreteCategory.hom (E'.edgeEpiSteps pq' r r' hrr')
+    ConcreteCategory.hom ((Stacks.CategoryTheory.SpectralSequence.edgeEpiSteps E' pq' r r' hrr'))
       (ConcreteCategory.hom ((f.hom r hr₀).f pq') z) = 0 := by
-  rw [← edgeEpiSteps_apply_naturality f pq' r r' hrr' hr₀ hr₀' z, ← hzz,
-    d_apply_naturality f r' hr₀' pq pq' zz, hg, map_zero]
+  rw [← Stacks.CategoryTheory.SpectralSequence.edgeEpiSteps_apply_naturality f pq' r r' hrr' hr₀ hr₀' z, ← hzz,
+    Stacks.CategoryTheory.SpectralSequence.d_apply_naturality f r' hr₀' pq pq' zz, hg, map_zero]
 
 /-- **The composite edge epimorphism from a page to that same page is injective**: it is the
 identification of the page with itself. -/
-lemma eq_zero_of_edgeEpiSteps_apply_eq_zero {E : SpectralSequence AddCommGrpCat.{v} c r₀}
-    (pq : ι) (r r' : ℤ) [E.HasPageInfinityAt pq] [E.HasEdgeEpiAtFrom pq r] (h : r = r')
-    (z : ToType ((E.page r (E.le₀_of_hasEdgeEpiAtFrom pq r)).X pq))
-    (hz : ConcreteCategory.hom (E.edgeEpiSteps pq r r' h.le) z = 0) : z = 0 := by
-  rw [E.edgeEpiSteps_eq_of_eq pq r r' h] at hz
-  exact eq_zero_of_mono_hom_apply_eq_zero
-    (E.pageXIsoOfEq pq r r' h (E.le₀_of_hasEdgeEpiAtFrom pq r)).hom z hz
+lemma _root_.Stacks.CategoryTheory.SpectralSequence.eq_zero_of_edgeEpiSteps_apply_eq_zero {E : SpectralSequence AddCommGrpCat.{v} c r₀}
+    (pq : ι) (r r' : ℤ) [(Stacks.CategoryTheory.SpectralSequence.HasPageInfinityAt E pq)] [(Stacks.CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E pq r)] (h : r = r')
+    (z : ToType ((E.page r ((Stacks.CategoryTheory.SpectralSequence.le₀_of_hasEdgeEpiAtFrom E pq r))).X pq))
+    (hz : ConcreteCategory.hom ((Stacks.CategoryTheory.SpectralSequence.edgeEpiSteps E pq r r' h.le)) z = 0) : z = 0 := by
+  rw [(Stacks.CategoryTheory.SpectralSequence.edgeEpiSteps_eq_of_eq E pq r r' h)] at hz
+  exact Stacks.eq_zero_of_mono_hom_apply_eq_zero
+    (E.pageXIsoOfEq pq r r' h ((Stacks.CategoryTheory.SpectralSequence.le₀_of_hasEdgeEpiAtFrom E pq r))).hom z hz
 
 /-- **A class on the bottom row killed by the edge epimorphism onto the infinity page is killed by
 the composite edge epimorphism to any page from which the position is stable.** -/
-lemma edgeEpiSteps_apply_eq_zero_of_edgeEpi_apply_eq_zero
+lemma _root_.Stacks.CategoryTheory.SpectralSequence.edgeEpiSteps_apply_eq_zero_of_edgeEpi_apply_eq_zero
     {E : SpectralSequence AddCommGrpCat.{v} c r₀} (pq : ι) (r r' : ℤ) (hrr' : r ≤ r')
-    [E.HasPageInfinityAt pq] [E.HasEdgeEpiAtFrom pq r]
-    [E.HasEdgeMonoAtFrom pq r'] [E.HasEdgeEpiAtFrom pq r']
-    (z : ToType ((E.page r (E.le₀_of_hasEdgeEpiAtFrom pq r)).X pq))
-    (hz : ConcreteCategory.hom (E.edgeEpi pq r) z = 0) :
-    ConcreteCategory.hom (E.edgeEpiSteps pq r r' hrr') z = 0 := by
-  exact eq_zero_of_mono_hom_apply_eq_zero (E.pageInfinityIso pq r').inv _
+    [(Stacks.CategoryTheory.SpectralSequence.HasPageInfinityAt E pq)] [(Stacks.CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E pq r)]
+    [(Stacks.CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E pq r')] [(Stacks.CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E pq r')]
+    (z : ToType ((E.page r ((Stacks.CategoryTheory.SpectralSequence.le₀_of_hasEdgeEpiAtFrom E pq r))).X pq))
+    (hz : ConcreteCategory.hom ((Stacks.CategoryTheory.SpectralSequence.edgeEpi E pq r)) z = 0) :
+    ConcreteCategory.hom ((Stacks.CategoryTheory.SpectralSequence.edgeEpiSteps E pq r r' hrr')) z = 0 := by
+  exact Stacks.eq_zero_of_mono_hom_apply_eq_zero ((Stacks.CategoryTheory.SpectralSequence.pageInfinityIso E pq r')).inv _
     ((_root_.Stacks.Cohomology.Leray.apply_apply_eq_of_comp_eq
-      (E.edgeEpiSteps_pageInfinityIso_inv' pq r r' hrr') z).trans hz)
+      ((Stacks.CategoryTheory.SpectralSequence.edgeEpiSteps_pageInfinityIso_inv' E pq r r' hrr')) z).trans hz)
 
 end CategoryTheory.SpectralSequence
 
@@ -513,17 +513,17 @@ namespace CategoryTheory.CohomologicalSpectralSequenceNat
 abelian groups that the composite edge epimorphism to the page `r + 1` kills is either killed
 already by the composite to the page `r`, or its image there is the image of the differential from
 a position off the bottom row.** -/
-lemma eq_zero_or_exists_d_apply_eq
+lemma _root_.Stacks.CategoryTheory.CohomologicalSpectralSequenceNat.eq_zero_or_exists_d_apply_eq
     (E : CohomologicalSpectralSequenceNat AddCommGrpCat.{v} 2) (n : ℕ) (r r' : ℤ) (hr : 2 ≤ r)
-    [E.HasEdgeEpiAt (n, 0) r] (hrr' : r + 1 = r') (hr' : 2 ≤ r')
+    [(Stacks.CategoryTheory.SpectralSequence.HasEdgeEpiAt E (n, 0) r)] (hrr' : r + 1 = r') (hr' : 2 ≤ r')
     (z : ToType ((E.page 2 le_rfl).X (n, 0)))
-    (hz : ConcreteCategory.hom (E.edgeEpiSteps (n, 0) 2 r' hr') z = 0) :
-    ConcreteCategory.hom (E.edgeEpiSteps (n, 0) 2 r hr) z = 0 ∨
+    (hz : ConcreteCategory.hom ((Stacks.CategoryTheory.SpectralSequence.edgeEpiSteps E (n, 0) 2 r' hr')) z = 0) :
+    ConcreteCategory.hom ((Stacks.CategoryTheory.SpectralSequence.edgeEpiSteps E (n, 0) 2 r hr)) z = 0 ∨
       ∃ (p q : ℕ) (_ : 0 < q) (zz : ToType ((E.page r hr).X (p, q))),
         ConcreteCategory.hom ((E.page r hr).d (p, q) (n, 0)) zz =
-          ConcreteCategory.hom (E.edgeEpiSteps (n, 0) 2 r hr) z := by
-  have hy := (SpectralSequence.edgeEpiSteps_apply_succ (n, 0) 2 r r' hr hrr' z).symm.trans hz
-  obtain ⟨zz, hzz⟩ := SpectralSequence.exists_d_apply_eq_of_edgeEpiStep_apply_eq_zero
+          ConcreteCategory.hom ((Stacks.CategoryTheory.SpectralSequence.edgeEpiSteps E (n, 0) 2 r hr)) z := by
+  have hy := (Stacks.CategoryTheory.SpectralSequence.edgeEpiSteps_apply_succ (n, 0) 2 r r' hr hrr' z).symm.trans hz
+  obtain ⟨zz, hzz⟩ := Stacks.CategoryTheory.SpectralSequence.exists_d_apply_eq_of_edgeEpiStep_apply_eq_zero
     (n, 0) r r' hrr' _ hy
   rcases Nat.eq_zero_or_pos
       ((ComplexShape.spectralSequenceNat (r, 1 - r)).prev (n, 0)).2 with hq | hq
@@ -541,7 +541,7 @@ variable {D : Type*} [Category* D]
 
 /-- **A composite of two morphisms of the parameter category acts on a page as the composite of
 what each does**, read on an element. -/
-lemma map_comp_apply (E : D ⥤ CohomologicalSpectralSequenceNat AddCommGrpCat.{v} 2) (r : ℤ)
+lemma _root_.Stacks.CategoryTheory.CohomologicalSpectralSequenceNat.map_comp_apply (E : D ⥤ CohomologicalSpectralSequenceNat AddCommGrpCat.{v} 2) (r : ℤ)
     (hr : 2 ≤ r) {K L M : D} (g₁ : K ⟶ L) (g₂ : L ⟶ M) (pq : ℕ × ℕ)
     (z : ToType (((E.obj K).page r hr).X pq)) :
     ConcreteCategory.hom (((E.map (g₁ ≫ g₂)).hom r hr).f pq) z =
@@ -554,7 +554,7 @@ lemma map_comp_apply (E : D ⥤ CohomologicalSpectralSequenceNat AddCommGrpCat.{
 bottom row all die after a morphism of the parameter category, the kernel of the composite edge
 epimorphism `E₂^{n,0} ⟶ E_r^{n,0}` dies after such a morphism.** The hypothesis `hdeg` is the
 degeneration off the bottom row. -/
-theorem exists_map_pageTwo_eq_zero
+theorem _root_.Stacks.CategoryTheory.CohomologicalSpectralSequenceNat.exists_map_pageTwo_eq_zero
     (E : D ⥤ CohomologicalSpectralSequenceNat AddCommGrpCat.{v} 2) (n : ℕ)
     (hdeg : ∀ (q : ℕ), 0 < q → ∀ (r : ℤ) (hr : 2 ≤ r) (p : ℕ) (K : D)
       (x : ToType (((E.obj K).page r hr).X (p, q))),
@@ -562,47 +562,47 @@ theorem exists_map_pageTwo_eq_zero
     (k : ℕ) :
     ∀ (r : ℤ) (hr : 2 ≤ r) (_ : 2 + (k : ℤ) = r) (K : D)
       (z : ToType (((E.obj K).page 2 le_rfl).X (n, 0)))
-      (_ : ConcreteCategory.hom ((E.obj K).edgeEpiSteps (n, 0) 2 r hr) z = 0),
+      (_ : ConcreteCategory.hom ((Stacks.CategoryTheory.SpectralSequence.edgeEpiSteps (E.obj K) (n, 0) 2 r hr)) z = 0),
       ∃ (L : D) (g : K ⟶ L),
         ConcreteCategory.hom (((E.map g).hom 2 le_rfl).f (n, 0)) z = 0 := by
   induction k with
   | zero =>
     intro r hr hk K z hz
     refine ⟨K, 𝟙 K, ?_⟩
-    rw [SpectralSequence.eq_zero_of_edgeEpiSteps_apply_eq_zero (n, 0) 2 r (by omega) z hz,
+    rw [Stacks.CategoryTheory.SpectralSequence.eq_zero_of_edgeEpiSteps_apply_eq_zero (n, 0) 2 r (by omega) z hz,
       map_zero]
   | succ k ih =>
     intro r hr hk K z hz
     have hr' : (2 : ℤ) ≤ r - 1 := by omega
-    have := hasEdgeEpiAt (E.obj K) (n, 0) (r - 1) (by omega) hr'
-    rcases eq_zero_or_exists_d_apply_eq (E.obj K) n (r - 1) r hr' (by omega) hr z hz with
+    have := Stacks.CategoryTheory.CohomologicalSpectralSequenceNat.hasEdgeEpiAt (E.obj K) (n, 0) (r - 1) (by omega) hr'
+    rcases Stacks.CategoryTheory.CohomologicalSpectralSequenceNat.eq_zero_or_exists_d_apply_eq (E.obj K) n (r - 1) r hr' (by omega) hr z hz with
       h0 | ⟨p, q, hq, zz, hzz⟩
     · exact ih (r - 1) hr' (by omega) K z h0
     · obtain ⟨L, g, hg⟩ := hdeg q hq (r - 1) hr' p K zz
       obtain ⟨M, g', hg'⟩ := ih (r - 1) hr' (by omega) L
         (ConcreteCategory.hom (((E.map g).hom 2 le_rfl).f (n, 0)) z)
-        (SpectralSequence.edgeEpiSteps_map_apply_eq_zero (E.map g) (p, q) (n, 0) 2
+        (Stacks.CategoryTheory.SpectralSequence.edgeEpiSteps_map_apply_eq_zero (E.map g) (p, q) (n, 0) 2
           (r - 1) hr' le_rfl hr' z zz hzz hg)
-      exact ⟨M, g ≫ g', (map_comp_apply E 2 le_rfl g g' (n, 0) z).trans hg'⟩
+      exact ⟨M, g ≫ g', (Stacks.CategoryTheory.CohomologicalSpectralSequenceNat.map_comp_apply E 2 le_rfl g g' (n, 0) z).trans hg'⟩
 
 /-- **For a functorial first-quadrant spectral sequence of abelian groups whose terms off the
 bottom row all die after a morphism of the parameter category, the kernel of the edge epimorphism
 `E₂^{n,0} ⟶ E_∞^{n,0}` dies after such a morphism.** -/
-theorem exists_map_eq_zero_of_edgeEpi_apply_eq_zero
+theorem _root_.Stacks.CategoryTheory.CohomologicalSpectralSequenceNat.exists_map_eq_zero_of_edgeEpi_apply_eq_zero
     (E : D ⥤ CohomologicalSpectralSequenceNat AddCommGrpCat.{v} 2) (n : ℕ)
     (hdeg : ∀ (q : ℕ), 0 < q → ∀ (r : ℤ) (hr : 2 ≤ r) (p : ℕ) (K : D)
       (x : ToType (((E.obj K).page r hr).X (p, q))),
       ∃ (L : D) (g : K ⟶ L), ConcreteCategory.hom (((E.map g).hom r hr).f (p, q)) x = 0)
     (K : D) (z : ToType (((E.obj K).page 2 le_rfl).X (n, 0)))
-    (hz : ConcreteCategory.hom ((E.obj K).edgeEpi (n, 0) 2) z = 0) :
+    (hz : ConcreteCategory.hom ((Stacks.CategoryTheory.SpectralSequence.edgeEpi (E.obj K) (n, 0) 2)) z = 0) :
     ∃ (L : D) (g : K ⟶ L),
       ConcreteCategory.hom (((E.map g).hom 2 le_rfl).f (n, 0)) z = 0 := by
-  have : (E.obj K).HasEdgeMonoAtFrom (n, 0) ((n : ℤ) + 2) :=
-    hasEdgeMonoAtFrom (E.obj K) (n, 0) ((n : ℤ) + 2)
-  have : (E.obj K).HasEdgeEpiAtFrom (n, 0) ((n : ℤ) + 2) :=
-    hasEdgeEpiAtFrom (E.obj K) (n, 0) ((n : ℤ) + 2)
-  exact exists_map_pageTwo_eq_zero E n hdeg n ((n : ℤ) + 2) (by omega) (by omega) K z
-    (SpectralSequence.edgeEpiSteps_apply_eq_zero_of_edgeEpi_apply_eq_zero (n, 0) 2 ((n : ℤ) + 2)
+  have : (Stacks.CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom (E.obj K) (n, 0) ((n : ℤ) + 2)) :=
+    Stacks.CategoryTheory.CohomologicalSpectralSequenceNat.hasEdgeMonoAtFrom (E.obj K) (n, 0) ((n : ℤ) + 2)
+  have : (Stacks.CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom (E.obj K) (n, 0) ((n : ℤ) + 2)) :=
+    Stacks.CategoryTheory.CohomologicalSpectralSequenceNat.hasEdgeEpiAtFrom (E.obj K) (n, 0) ((n : ℤ) + 2)
+  exact Stacks.CategoryTheory.CohomologicalSpectralSequenceNat.exists_map_pageTwo_eq_zero E n hdeg n ((n : ℤ) + 2) (by omega) (by omega) K z
+    (Stacks.CategoryTheory.SpectralSequence.edgeEpiSteps_apply_eq_zero_of_edgeEpi_apply_eq_zero (n, 0) 2 ((n : ℤ) + 2)
       (by omega) z hz)
 
 end CategoryTheory.CohomologicalSpectralSequenceNat
@@ -616,7 +616,7 @@ variable {C : Type u} [Category.{v} C] [HasPullbacks C]
 /-- **The hypercoverings of `X` form a connected category.** -/
 instance isConnected_hypercoverings (J : Pretopology C)
     [Precoverage.IsStableUnderComposition J.toPrecoverage] (X : C) :
-    IsConnected (Hypercoverings.{w} J X) := by
+    CategoryTheory.IsConnected (Hypercoverings.{w} J X) := by
   have : Nonempty (Hypercoverings.{w} J X) := nonempty_hypercoverings.{w} J X
   refine IsConnected.of_constant_of_preserves_morphisms (fun {α} F hF K L ↦ ?_)
   have hKL : IsHypercovering J (K.obj ⨯ L.obj) :=
@@ -698,7 +698,7 @@ pretopology under composition"]
 def isColimit_cechCohomologyZeroCocone
     [Precoverage.IsStableUnderComposition J.toPrecoverage] :
     IsColimit (cechCohomologyZeroCocone X J) :=
-  isColimit_of_isIso_cocone_ι _ (fun K ↦
+  Limits.isColimit_of_isIso_cocone_ι _ (fun K ↦
     inferInstanceAs (IsIso ((Functor.curry.mapIso (cechCohomologyZeroIsoCohomology X J) ≪≫
       hypercoveringCohomologyZeroIsoConst X J).hom.app K)))
 
@@ -710,16 +710,16 @@ page. -/
 lemma hasEdgeMonoAtFrom_hypercoveringSpectralSequence (pq : ℕ × ℕ) (r : ℤ)
     (hp : (pq.1 : ℤ) + 1 ≤ r) (hr : 2 ≤ r)
     (KF : (HypercoveringCat X J)ᵒᵖ × Sheaf J.toGrothendieck AddCommGrpCat.{v}) :
-    ((hypercoveringSpectralSequence X J).obj KF).HasEdgeMonoAtFrom pq r :=
-  _root_.CategoryTheory.CohomologicalSpectralSequenceNat.hasEdgeMonoAtFrom
+    (CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom ((hypercoveringSpectralSequence X J).obj KF) pq r) :=
+  CategoryTheory.CohomologicalSpectralSequenceNat.hasEdgeMonoAtFrom
     _ pq r hp hr
 
 /-- The differentials out of `(p, q)` have all vanished on the page `r` as soon as `q + 2 ≤ r`. -/
 lemma hasEdgeEpiAtFrom_hypercoveringSpectralSequence (pq : ℕ × ℕ) (r : ℤ)
     (hq : (pq.2 : ℤ) + 2 ≤ r) (hr : 2 ≤ r)
     (KF : (HypercoveringCat X J)ᵒᵖ × Sheaf J.toGrothendieck AddCommGrpCat.{v}) :
-    ((hypercoveringSpectralSequence X J).obj KF).HasEdgeEpiAtFrom pq r :=
-  _root_.CategoryTheory.CohomologicalSpectralSequenceNat.hasEdgeEpiAtFrom
+    (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom ((hypercoveringSpectralSequence X J).obj KF) pq r) :=
+  CategoryTheory.CohomologicalSpectralSequenceNat.hasEdgeEpiAtFrom
     _ pq r hq hr
 
 /-- **Every element of the infinity page `E_∞^{p,q}` of the hypercovering spectral sequence dies
@@ -728,9 +728,9 @@ theorem exists_hypercovering_map_pageInfinity_eq_zero
     [Precoverage.IsStableUnderComposition J.toPrecoverage]
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{v}) (q : ℕ) (hq : 0 < q) (p : ℕ)
     (K : (HypercoveringCat X J)ᵒᵖ)
-    (x : ToType (((hypercoveringSpectralSequence X J).obj (K, F)).pageInfinity (p, q))) :
+    (x : ToType ((CategoryTheory.SpectralSequence.pageInfinity ((hypercoveringSpectralSequence X J).obj (K, F)) (p, q)))) :
     ∃ (L : (HypercoveringCat X J)ᵒᵖ) (g : K ⟶ L),
-      ConcreteCategory.hom (_root_.CategoryTheory.SpectralSequence.Hom.mapPageInfinity
+      ConcreteCategory.hom (CategoryTheory.SpectralSequence.Hom.mapPageInfinity
         ((hypercoveringSpectralSequence X J).map (g ×ₘ 𝟙 F)) (p, q)) x = 0 := by
   have hr : (2 : ℤ) ≤ (p : ℤ) + (q : ℤ) + 2 := by omega
   have := hasEdgeMonoAtFrom_hypercoveringSpectralSequence X J (p, q)
@@ -739,8 +739,8 @@ theorem exists_hypercovering_map_pageInfinity_eq_zero
     ((p : ℤ) + (q : ℤ) + 2) (by omega) hr (K, F)
   obtain ⟨L, g, hg⟩ := exists_hypercovering_map_page_eq_zero X J F q hq
     ((p : ℤ) + (q : ℤ) + 2) hr p K
-    (ConcreteCategory.hom (((hypercoveringSpectralSequence X J).obj (K, F)).pageInfinityIso
-      (p, q) ((p : ℤ) + (q : ℤ) + 2)).hom x)
+    (ConcreteCategory.hom ((CategoryTheory.SpectralSequence.pageInfinityIso ((hypercoveringSpectralSequence X J).obj (K, F))
+      (p, q) ((p : ℤ) + (q : ℤ) + 2))).hom x)
   have := hasEdgeMonoAtFrom_hypercoveringSpectralSequence X J (p, q)
     ((p : ℤ) + (q : ℤ) + 2) (by omega) hr (L, F)
   have := hasEdgeEpiAtFrom_hypercoveringSpectralSequence X J (p, q)
@@ -779,8 +779,8 @@ theorem exists_hypercovering_map_filtration_step
     ∃ (L : (HypercoveringCat X J)ᵒᵖ) (g : K ⟶ L)
       (η' : ToType ((((hypercoveringCohomologyAbutment X J).filtration (p + q)).obj
         (L, F)).filtration.obj (op ((p : ℤ) + 1)))),
-      ConcreteCategory.hom ((((hypercoveringCohomologyAbutment X J).filtration (p + q)).obj
-          (L, F)).filtration.step (FilteredObject.succHom (p : ℤ))) η' =
+      ConcreteCategory.hom ((Filtration.step (((hypercoveringCohomologyAbutment X J).filtration (p + q)).obj
+          (L, F)).filtration (FilteredObject.succHom (p : ℤ)))) η' =
         ConcreteCategory.hom ((((hypercoveringCohomologyAbutment X J).filtration (p + q)).map
           (g ×ₘ 𝟙 F)).natTrans.app (op (p : ℤ))) η := by
   obtain ⟨L, g, hg⟩ := exists_hypercovering_map_gradedPiece_eq_zero X J F q hq p K
@@ -828,8 +828,8 @@ theorem exists_hypercovering_map_filtration_stepInt
     ∃ (L : (HypercoveringCat X J)ᵒᵖ) (g : K ⟶ L)
       (η' : ToType ((((hypercoveringCohomologyAbutment X J).filtration n).obj
         (L, F)).filtration.obj (op (j + 1)))),
-      ConcreteCategory.hom ((((hypercoveringCohomologyAbutment X J).filtration n).obj
-          (L, F)).filtration.step (FilteredObject.succHom j)) η' =
+      ConcreteCategory.hom ((Filtration.step (((hypercoveringCohomologyAbutment X J).filtration n).obj
+          (L, F)).filtration (FilteredObject.succHom j))) η' =
         ConcreteCategory.hom ((((hypercoveringCohomologyAbutment X J).filtration n).map
           (g ×ₘ 𝟙 F)).natTrans.app (op j)) η := by
   obtain ⟨p, rfl⟩ : ∃ p : ℕ, j = (p : ℤ) := ⟨j.toNat, by omega⟩
@@ -1047,7 +1047,7 @@ theorem exists_hypercovering_map_cechHypercovering_apply_eq_zero
     (hypercoveringCohomologyAbutment X J) n (K, F)
     (ConcreteCategory.hom (cechIsoPageTwoZero X J n F K).hom c) hz
   obtain ⟨L, g, hg⟩ :=
-    exists_map_eq_zero_of_edgeEpi_apply_eq_zero
+    CategoryTheory.CohomologicalSpectralSequenceNat.exists_map_eq_zero_of_edgeEpi_apply_eq_zero
       (hypercoveringSpectralSequenceAt X J F) n
       (exists_hypercoveringSpectralSequenceAt_map_page_eq_zero X J F) K
       (ConcreteCategory.hom (cechIsoPageTwoZero X J n F K).hom c) hz'

@@ -47,14 +47,16 @@ are variables subject to equations, so that the vertical pasting law is an insta
 * [Stacks Project, Tag 0EXD](https://stacks.math.columbia.edu/tag/0EXD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (p : ℕ) [Fact p.Prime]
 
@@ -62,7 +64,7 @@ variable (p : ℕ) [Fact p.Prime]
 
 section Triangle
 
-variable {Q R S T : Scheme.{u}}
+variable {Q R S T : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The associativity pentagon of the triangle comparisons, on the finite locally free
 modules.** For composable `f`, `g`, `h` and morphisms `fg`, `gh`, `fgh` filling the four
@@ -91,7 +93,7 @@ theorem frobeniusColimitVectorBundlesPullbackTriangleIso_pentagon_app (f : Q ⟶
 end Triangle
 
 section Loc
-variable {X' Z E V' W D V₂' W₂ D₂ : Scheme.{u}}
+variable {X' Z E V' W D V₂' W₂ D₂ : AlgebraicGeometry.Scheme.{u}}
   (q : E ⟶ X') (e : E ⟶ Z) (qV : D ⟶ V') (eV : D ⟶ W) (q₂ : D₂ ⟶ V₂') (e₂ : D₂ ⟶ W₂)
   (ιV' : V' ⟶ X') (ιW : W ⟶ Z) (ιD : D ⟶ E)
   (κV' : V₂' ⟶ V') (κW : W₂ ⟶ W) (κD : D₂ ⟶ D)
@@ -261,7 +263,7 @@ end Loc
 /-! ### Compatibility with the comparison functors -/
 
 section LocMore
-variable {X X' Z E V V' W D V₂ V₂' W₂ D₂ : Scheme.{u}}
+variable {X X' Z E V V' W D V₂ V₂' W₂ D₂ : AlgebraicGeometry.Scheme.{u}}
   (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
   (bV : V' ⟶ V) (zV : W ⟶ V) (qV : D ⟶ V') (eV : D ⟶ W)
   (b₂ : V₂' ⟶ V₂) (z₂ : W₂ ⟶ V₂) (q₂ : D₂ ⟶ V₂') (e₂ : D₂ ⟶ W₂)
@@ -333,7 +335,7 @@ end LocMore
 /-! ### The pentagon of the composition comparisons -/
 
 section LocPentagon
-variable {X' Z E V' W D V₂' W₂ D₂ V₃' W₃ D₃ : Scheme.{u}}
+variable {X' Z E V' W D V₂' W₂ D₂ V₃' W₃ D₃ : AlgebraicGeometry.Scheme.{u}}
   (q : E ⟶ X') (e : E ⟶ Z) (qV : D ⟶ V') (eV : D ⟶ W) (q₂ : D₂ ⟶ V₂') (e₂ : D₂ ⟶ W₂)
   (q₃ : D₃ ⟶ V₃') (e₃ : D₃ ⟶ W₃)
   (ιV' : V' ⟶ X') (ιW : W ⟶ Z) (ιD : D ⟶ E)
@@ -394,3 +396,4 @@ end LocPentagon
 end AlgebraicGeometry
 
 end
+end Stacks

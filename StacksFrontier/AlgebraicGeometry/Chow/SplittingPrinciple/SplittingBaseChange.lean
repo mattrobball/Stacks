@@ -105,11 +105,11 @@ private theorem injective_flatPullbackChow_pullbackFst_projectiveBundleStep
     Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree E
   have : ((Scheme.Modules.pullback f).obj E).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree.{u} _
-  obtain ⟨e₀, he₀⟩ := projectiveBundleBaseChangeComparison f E (bundlePieces E)
+  obtain ⟨e₀, he₀⟩ := AlgebraicGeometry.projectiveBundleBaseChangeComparison f E (bundlePieces E)
     ((Scheme.Modules.pullback f).obj E) (bundlePieces _) (Iso.refl _)
   -- the base change of the bottom layer
-  let a : pullback f D.π ⟶ Y := pullback.fst f D.π
-  let e : D'.P ≅ pullback f D.π := e₀
+  let a : Limits.pullback f D.π ⟶ Y := pullback.fst f D.π
+  let e : D'.P ≅ Limits.pullback f D.π := e₀
   have he : e.hom ≫ a = D'.π := he₀
   have : IsOpenImmersion e.inv := IsOpenImmersion.of_isIso e.inv
   have hrela := relativeDimension_pullback_fst f D.π D.relDim
@@ -154,15 +154,15 @@ theorem IsProjectiveBundleTower.injective_flatPullbackChow_of_isPullback
     intro Y sY _ f Y' sY' _ π' _ _ hπ' q sq hrel k hfac
     let D := projectiveBundleStep C sX E m hE
     -- the base change of the bottom layer
-    let a : pullback f D.π ⟶ Y := pullback.fst f D.π
-    let b : pullback f D.π ⟶ D.P := pullback.snd f D.π
+    let a : Limits.pullback f D.π ⟶ Y := pullback.fst f D.π
+    let b : Limits.pullback f D.π ⟶ D.P := pullback.snd f D.π
     have hab : IsPullback b a D.π f := (IsPullback.of_hasPullback f D.π).flip
     have hrela := relativeDimension_pullback_fst f D.π D.relDim
     -- the factorization of `π'` through the base change of the bottom layer
     let q' : Y' ⟶ T.P := q
     have sq₀ : IsPullback q' π' (T.π ≫ D.π) f := sq
     have hw : π' ≫ f = (q' ≫ T.π) ≫ D.π := sq₀.w.symm.trans (Category.assoc _ _ _).symm
-    let h : Y' ⟶ pullback f D.π := pullback.lift π' (q' ≫ T.π) hw
+    let h : Y' ⟶ Limits.pullback f D.π := pullback.lift π' (q' ≫ T.π) hw
     have hha : h ≫ a = π' := pullback.lift_fst _ _ _
     have hhb : h ≫ b = q' ≫ T.π := pullback.lift_snd _ _ _
     have sq' : IsPullback q' h T.π b := IsPullback.of_bot (by rwa [hha]) hhb.symm hab

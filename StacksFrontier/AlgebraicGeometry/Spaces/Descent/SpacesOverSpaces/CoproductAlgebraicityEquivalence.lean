@@ -51,13 +51,15 @@ functor, is `AlgebraicGeometry.Space.Descent.familyCoproductEquivalenceOfAdmitsC
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u v w
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 /-- **The full subcategory on a property that holds of every object is the whole category.**
 
@@ -75,8 +77,9 @@ public def fullSubcategoryEquivalenceOfForall {C : Type*} [Category C] (P : Obje
 end CategoryTheory.ObjectProperty
 
 namespace AlgebraicGeometry.Space.Descent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {I : Type v} [Small.{u} I] [B.AdmitsCoproductIndex I]
   {X : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (f : ∀ i, X i ⟶ T) (hT : IsAlgebraicSpace B S hS T)
@@ -114,7 +117,7 @@ of every descent datum, by
 of the full subcategory is an equivalence. -/
 public def algebraicCoproductDescentDataEquivalence :
     AlgebraicCoproductDescentData f hT hX ≌ DescentData f hT hX :=
-  ObjectProperty.fullSubcategoryEquivalenceOfForall _
+  CategoryTheory.ObjectProperty.fullSubcategoryEquivalenceOfForall _
     (nonempty_algebraicSheafCoproduct_descentData f hT hX)
 
 /-- The inverse of the subcategory equivalence is the tautological inclusion of a descent
@@ -183,3 +186,4 @@ public theorem exists_fullFamilyCoproductEquivalence :
 end AlgebraicGeometry.Space.Descent
 
 end
+end Stacks

@@ -29,6 +29,7 @@ projection `V ×_X U ⟶ V` covers `V`, so the sections of `N` over `V` inject i
   `u`-small sections.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleRingedToposHom
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -36,11 +37,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 -- No global `HasDerivedCategory` instance applies to modules on the small étale site, which is
 -- not a `SmallCategory`; at low priority the standard model chooses nothing where a global one
@@ -51,7 +53,7 @@ attribute [local instance 5000] Space.SmallEtale.instHasSheafify
 
 open Space.SimplicialSpacesEtaleSite Stacks.Cohomology.DerivedPullbackOfToposHom
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S) {X U : T.Spaces} (a : U ⟶ X)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S) {X U : T.Spaces} (a : U ⟶ X)
   (ha : Space.IsEtale T.fppfSite S T.fppf_mem a.hom)
 
 /-- The structure map of restriction along postcomposition with an étale `a`: the rings of
@@ -173,7 +175,7 @@ theorem exists_toSpacesEtaleDerivedModules_obj_iso_of_derivedPullback_iso
   have eN : (spacesEtaleRingedToposHom a).toModulesHom.pullbackModules.obj N ≅
       (Space.toSpacesEtaleModules T.fppfSite S T.fppf_mem U).obj
         ((DerivedCategory.homologyFunctor _ q).obj L₀) :=
-    ((Functor.mapDerivedCategoryHomologyFunctorIso
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso
         (spacesEtaleRingedToposHom a).toModulesHom.pullbackModules q).app K).symm ≪≫
       (DerivedCategory.homologyFunctor _ q).mapIso (ε.app K).symm ≪≫
       (DerivedCategory.homologyFunctor _ q).mapIso e ≪≫
@@ -185,10 +187,11 @@ theorem exists_toSpacesEtaleDerivedModules_obj_iso_of_derivedPullback_iso
         ((SheafOfModules.forget _).mapIso eN)).toLinearEquiv.toEquiv)
   obtain ⟨M, ⟨i⟩⟩ :=
     ((Space.toSpacesEtaleModules_full_faithful_essImage T.fppfSite S T.fppf_mem X).2.2 N).2 hsmall
-  have : ((Space.toSpacesEtaleModules T.fppfSite S T.fppf_mem X).obj M).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite ((Space.toSpacesEtaleModules T.fppfSite S T.fppf_mem X).obj M)) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso i.symm (hK q)
   exact ⟨M, Space.isQuasicoherentOnSite_of_toSpacesEtaleModules T.fppfSite S T.fppf_mem X M, ⟨i⟩⟩
 
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

@@ -23,27 +23,30 @@ the comparison precise.
 
 @[expose] public section
 
+namespace Stacks
 universe w v u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-variable (C : Type u) [Category.{v} C]
+variable (C : Type u) [CategoryTheory.Category.{v} C]
 
 /-- An abelian category is *Artinian* if every object is Artinian, i.e. satisfies the
 descending chain condition on subobjects. Unlike mathlib's `Artinian`, no smallness
 condition is imposed. -/
 @[stacks 0FCF "part (2): an abelian category is Artinian if every object is Artinian; part (1) is
 mathlib's `IsArtinianObject`"]
-class IsArtinianCategory [Abelian C] : Prop where
-  isArtinianObject : ∀ X : C, IsArtinianObject X
+class IsArtinianCategory [CategoryTheory.Abelian C] : Prop where
+  isArtinianObject : ∀ X : C, CategoryTheory.IsArtinianObject X
 
 attribute [instance] IsArtinianCategory.isArtinianObject
 
 /-- Mathlib's `Artinian` is Stacks' Artinian abelian category together with essential
 smallness. -/
-lemma artinian_iff_essentiallySmall_and [Abelian C] :
-    Artinian.{v, u, w} C ↔ EssentiallySmall.{w} C ∧ IsArtinianCategory C :=
+lemma artinian_iff_essentiallySmall_and [CategoryTheory.Abelian C] :
+    CategoryTheory.Artinian.{v, u, w} C ↔ CategoryTheory.EssentiallySmall.{w} C ∧ IsArtinianCategory C :=
   ⟨fun h => ⟨h.toEssentiallySmall, ⟨h.isArtinianObject⟩⟩,
     fun ⟨h₁, h₂⟩ => { toEssentiallySmall := h₁, isArtinianObject := h₂.isArtinianObject }⟩
 
 end CategoryTheory
+end Stacks

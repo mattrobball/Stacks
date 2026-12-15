@@ -91,15 +91,17 @@ induced map is the zero map; no statement below separates the two cases.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a v₁ u₁ v u w
 
 /-! ### The map induced by a morphism of sheaves of modules -/
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 section Site
 
@@ -170,11 +172,12 @@ end SheafOfModules.GradedAlgebra
 /-! ### The induced map for a package of tensor, exterior and symmetric algebras -/
 
 namespace SheafOfModules.TensorExteriorSymmetricAlgebras
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  {F F' F'' : SheafOfModules.{w} (Sheaf.toRingCat J Osharp)}
+  {F F' F'' : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- **The map on degree-`n` exterior powers induced by a morphism of sheaves of modules**, for
 the exterior algebras carried by two `TensorExteriorSymmetricAlgebras` packages. -/
@@ -204,8 +207,9 @@ end SheafOfModules.TensorExteriorSymmetricAlgebras
 /-! ### The exterior power functor on a scheme -/
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}} {F F' F'' : X.Modules}
+variable {X : AlgebraicGeometry.Scheme.{u}} {F F' F'' : X.Modules}
 
 /-- **The map `⋀ⁿ F ⟶ ⋀ⁿ F'` induced by a morphism `F ⟶ F'` of sheaves of modules on a
 scheme**, by the universal property of the exterior algebra. -/
@@ -236,14 +240,14 @@ instance isIso_exteriorPowerMap (f : F ⟶ F') [hf : IsIso f] (n : ℤ) :
   sga "6 X 5.1" "special case",
   sga "6 X 6.1" "partial",
   sga "6 X 6.2" "special case"]
-noncomputable def exteriorPowerFunctor (X : Scheme.{u}) (n : ℤ) : X.Modules ⥤ X.Modules where
+noncomputable def exteriorPowerFunctor (X : AlgebraicGeometry.Scheme.{u}) (n : ℤ) : X.Modules ⥤ X.Modules where
   obj F := exteriorPower F n
   map f := exteriorPowerMap f n
   map_id F := exteriorPowerMap_id F n
   map_comp f f' := exteriorPowerMap_comp f f' n
 
 /-- The degree-`n` exterior power functor sends `F` to `exteriorPower F n`. -/
-@[simp] theorem exteriorPowerFunctor_obj (X : Scheme.{u}) (n : ℤ) (F : X.Modules) :
+@[simp] theorem exteriorPowerFunctor_obj (X : AlgebraicGeometry.Scheme.{u}) (n : ℤ) (F : X.Modules) :
     (exteriorPowerFunctor X n).obj F = exteriorPower F n :=
   rfl
 
@@ -255,3 +259,4 @@ noncomputable def exteriorPowerFunctor (X : Scheme.{u}) (n : ℤ) : X.Modules �
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

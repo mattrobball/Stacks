@@ -24,9 +24,10 @@ isomorphism of the underlying functor, which transports an adjoint.
   underlying functor.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w u₁ u₂ v₁ v₂
 
@@ -37,7 +38,7 @@ private lemma rootMorphismOfSites_of_adjunction
     (F : C ⥤ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D) [F.IsContinuous J K]
     {L : Sheaf J (Type w) ⥤ Sheaf K (Type w)}
     (adj : L ⊣ F.sheafPushforwardContinuous (Type w) J K) [Limits.PreservesFiniteLimits L] :
-    _root_.IsMorphismOfSites.{w} F J K :=
+    IsMorphismOfSites.{w} F J K :=
   { hasExactLeftAdjoint := ⟨L, ⟨adj⟩, inferInstance⟩ }
 
 /-- Between small sites, the bundled notion of a morphism of sites gives the universe-polymorphic
@@ -45,7 +46,7 @@ one. -/
 public lemma rootMorphismOfSites_of_small
     {C D : Type w} [SmallCategory C] [SmallCategory D] (F : C ⥤ D)
     (J : GrothendieckTopology C) (K : GrothendieckTopology D)
-    (h : F.IsMorphismOfSites J K) : _root_.IsMorphismOfSites.{w} F J K := by
+    (h : (CategoryTheory.Functor.IsMorphismOfSites F J K)) : IsMorphismOfSites.{w} F J K := by
   have := h.isContinuous
   have := h.preservesFiniteLimits
   exact rootMorphismOfSites_of_adjunction F J K (F.sheafAdjunctionContinuous (Type w) J K)
@@ -54,7 +55,7 @@ public lemma rootMorphismOfSites_of_small
 public lemma rootMorphismOfSites_of_equivalence
     {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
     (e : C ≌ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
-    [e.inverse.IsDenseSubsite K J] : _root_.IsMorphismOfSites.{w} e.functor J K := by
+    [e.inverse.IsDenseSubsite K J] : IsMorphismOfSites.{w} e.functor J K := by
   let E := e.sheafCongr J K (Type w)
   exact rootMorphismOfSites_of_adjunction e.functor J K (E.toAdjunction.ofNatIsoRight (Iso.refl _))
 
@@ -63,7 +64,7 @@ public lemma rootMorphismOfSites_of_equivalence_inverse
     {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
     (e : C ≌ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
     [e.inverse.IsDenseSubsite K J] [e.inverse.IsContinuous K J] :
-    _root_.IsMorphismOfSites.{w} e.inverse K J := by
+    IsMorphismOfSites.{w} e.inverse K J := by
   let E := e.sheafCongr J K (Type w)
   exact rootMorphismOfSites_of_adjunction e.inverse K J
     (E.symm.toAdjunction.ofNatIsoRight (Iso.refl _))
@@ -72,11 +73,12 @@ public lemma rootMorphismOfSites_of_equivalence_inverse
 public lemma rootMorphismOfSites_of_iso
     {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
     {F G : C ⥤ D} (e : F ≅ G) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
-    [G.IsContinuous J K] (hG : _root_.IsMorphismOfSites.{w} G J K) :
-    _root_.IsMorphismOfSites.{w} F J K := by
+    [G.IsContinuous J K] (hG : IsMorphismOfSites.{w} G J K) :
+    IsMorphismOfSites.{w} F J K := by
   have : F.IsContinuous J K := Functor.isContinuous_of_iso e.symm J K
   obtain ⟨L, ⟨adj⟩, hL⟩ := hG.hasExactLeftAdjoint
   let ePush := Functor.sheafPushforwardContinuousIso e (Type w) J K
   exact rootMorphismOfSites_of_adjunction F J K (adj.ofNatIsoRight ePush.symm)
 
 end
+end Stacks

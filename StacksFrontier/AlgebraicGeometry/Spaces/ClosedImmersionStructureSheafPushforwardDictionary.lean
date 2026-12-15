@@ -51,6 +51,7 @@ inclusion of subfunctors on the nose.
 * [Stacks Project, Tag 05VV](https://stacks.math.columbia.edu/tag/05VV)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -58,13 +59,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Z T : AlgebraicSpaces B S hS}
 
 /-- The sequence `𝓘 ⟶ 𝒪_X ⟶ i_*𝒪_Z` of a morphism `i : Z ⟶ X` of algebraic spaces, with the
@@ -94,13 +96,13 @@ kernel is the kernel ideal sheaf of `i`, whose finite type is finite presentatio
 (Stacks 084Q). -/
 theorem isFinitePresentation_of_isFinitePresentationOnSite_structureSheafPushforward
     (i : Z ⟶ X) (hi : IsClosedImmersion B S hS i.hom)
-    (h : (structureSheafPushforward B S hS i).IsFinitePresentationOnSite) :
+    (h : (SheafOfModules.IsFinitePresentationOnSite (structureSheafPushforward B S hS i))) :
     IsFinitePresentation B S hS i.hom := by
   have : ∀ (U : (smallEtaleRingedSite B S hS X.obj X.property).C)
       (N : _root_.SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS X.obj X.property).O).over U)),
       Small.{u, u + 1} N.sections :=
-    fun _ N => _root_.SheafOfModules.small_sections_of_isTerminal Over.mkIdTerminal N
+    fun _ N => SheafOfModules.small_sections_of_isTerminal Over.mkIdTerminal N
   have hker : SheafOfModules.IsFiniteTypeOnSite
       (SheafOfModules.Submodule.ker (pushforwardStructureProjection B S hS i)).toSheafOfModules :=
     Stacks.SheafOfModules.isFiniteTypeOnSite_X₁_of_shortExact_of_small
@@ -119,8 +121,8 @@ theorem isFlat_comp_of_isFlatOver_structureSheafPushforward (i : Z ⟶ X)
     (hi : IsClosedImmersion B S hS i.hom) (p : X ⟶ T)
     (h : IsFlatOver B S hS X.property p.hom (structureSheafPushforward B S hS i)) :
     IsFlat B S hS (i ≫ p).hom := by
-  have : (chartDirectImage.{u, u} B S hS i hi
-      (structureSheafModule B S hS Z)).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite (chartDirectImage.{u, u} B S hS i hi
+      (structureSheafModule B S hS Z))) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso
       (modulePushforwardIsoChartDirectImage B S hS i hi _)
       (isQuasicoherentOnSite_structureSheafPushforward B S hS i hi)
@@ -130,3 +132,4 @@ theorem isFlat_comp_of_isFlatOver_structureSheafPushforward (i : Z ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

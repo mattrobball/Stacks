@@ -43,15 +43,17 @@ local-to-global argument of Stacks 0D7M:
 * [Stacks Project, Tag 0D7M](https://stacks.math.columbia.edu/tag/0D7M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Sheaves.ToposPullback Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Sheaves.ToposPullback Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite.Hom
+open scoped _root_.AlgebraicGeometry
 
-attribute [local instance] Functor.isContinuous_overPost_of_isContinuous
+attribute [local instance] CategoryTheory.Functor.isContinuous_overPost_of_isContinuous
 
 variable {T : Type u} [SmallCategory T] {JT : GrothendieckTopology T} (R : Sheaf JT RingCat.{u})
   {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y) {G : X.C ⥤ T} {G' : Y.C ⥤ T}
@@ -144,7 +146,7 @@ variable [hGc : G.IsCocontinuous X.J JT] [hG'c : G'.IsCocontinuous Y.J JT]
 localized transition is invertible at every module on `T/G'(V)` with a global presentation. -/
 theorem isIso_sliceTransitionPullback_app_of_hasGlobalPresentation
     (hunit : IsIso ((f.siteTransitionPullback R τ ψ ψ' hτ).app (SheafOfModules.unit R)))
-    {N : SheafOfModules.{u} (sliceRing R V)} (hN : N.HasGlobalPresentation) :
+    {N : SheafOfModules.{u} (sliceRing R V)} (hN : (Stacks.SheafOfModules.HasGlobalPresentation N)) :
     IsIso ((f.sliceTransitionPullback R τ ψ ψ' hτ V).app N) := by
   have := isContinuous_sliceLeft (G' := G') (hG' := hG') V
   have := f.isContinuous_sliceRight (hG := hG) τ V
@@ -181,8 +183,8 @@ theorem isIso_siteTransitionPullback_app_of_coversTop
     (hunit : IsIso ((f.siteTransitionPullback R τ ψ ψ' hτ).app (SheafOfModules.unit R)))
     (M : SheafOfModules.{u} R) {ι : Type*} {V : ι → Y.C}
     (hV : X.J.CoversTop fun i ↦ f.u.obj (V i))
-    (hM : ∀ i, ((restrictionModules (JT.over (G'.obj (V i))) JT (Over.forget (G'.obj (V i)))
-      R).obj M).HasGlobalPresentation) :
+    (hM : ∀ i, (Stacks.SheafOfModules.HasGlobalPresentation ((restrictionModules (JT.over (G'.obj (V i))) JT (Over.forget (G'.obj (V i)))
+      R).obj M))) :
     IsIso ((f.siteTransitionPullback R τ ψ ψ' hτ).app M) := by
   refine Stacks.AlgebraicGeometry.QcohRestrictEquiv.isIso_of_coversTop hV _ fun i W g ↦ ?_
   have h := (f.isIso_sliceTransitionPullback_app_iff R τ ψ ψ' hτ (V i) M).mp
@@ -197,21 +199,22 @@ theorem isIso_siteTransitionPullback_app_of_locally
     (hunit : IsIso ((f.siteTransitionPullback R τ ψ ψ' hτ).app (SheafOfModules.unit R)))
     (M : SheafOfModules.{u} R)
     (hM : ∀ U : Y.C, ∃ S : Presieve U, Sieve.generate S ∈ Y.J U ∧ ∀ ⦃W : Y.C⦄ (g : W ⟶ U), S g →
-      ((restrictionModules (JT.over (G'.obj W)) JT (Over.forget (G'.obj W)) R).obj
-        M).HasGlobalPresentation) :
+      (Stacks.SheafOfModules.HasGlobalPresentation ((restrictionModules (JT.over (G'.obj W)) JT (Over.forget (G'.obj W)) R).obj
+        M))) :
     IsIso ((f.siteTransitionPullback R τ ψ ψ' hτ).app M) := by
   have := f.isMorphismOfSites.isContinuous
   have := f.isMorphismOfSites.preservesFiniteLimits
   exact f.isIso_siteTransitionPullback_app_of_coversTop R τ ψ ψ' hτ hunit M
-    (GrothendieckTopology.coversTop_obj_subtype f.u Y.J X.J
+    (CategoryTheory.GrothendieckTopology.coversTop_obj_subtype f.u Y.J X.J
       (Stacks.Sites.coversTop_obj_of_preservesFiniteLimits f.u Y.J X.J) _ hM)
     (fun i ↦ i.property)
 
 end AlgebraicGeometry.RingedSite.Hom
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
-attribute [local instance] Functor.isContinuous_overPost_of_isContinuous
+attribute [local instance] CategoryTheory.Functor.isContinuous_overPost_of_isContinuous
 
 variable {T : Type u} [SmallCategory T] {JT : GrothendieckTopology T} (R : Sheaf JT RingCat.{u})
   {Y : RingedSite.{u, u, u}} {G' : Y.C ⥤ T} [hG' : G'.IsContinuous Y.J JT]
@@ -224,11 +227,11 @@ presentation, there is a globally presented module `P` on `T/G'(V)` with a map
 `c : P ⟶ M|_{G'(V)}` whose restriction `q^*c` along `q = Over.post G'` is invertible. -/
 theorem exists_hasGlobalPresentation_isIso_sliceLeft_map (hψ' : IsIso ψ') (V : Y.C)
     (M : SheafOfModules.{u} R)
-    (hM : ((Y.overRestrictionModules V).obj
-      ((SheafOfModules.pushforward.{u} (F := G') ψ').obj M)).HasGlobalPresentation) :
+    (hM : (Stacks.SheafOfModules.HasGlobalPresentation ((Y.overRestrictionModules V).obj
+      ((SheafOfModules.pushforward.{u} (F := G') ψ').obj M)))) :
     ∃ (P : SheafOfModules.{u} (Hom.sliceRing R V))
       (c : P ⟶ (restrictionModules (JT.over (G'.obj V)) JT (Over.forget (G'.obj V)) R).obj M),
-      P.HasGlobalPresentation ∧
+      (Stacks.SheafOfModules.HasGlobalPresentation P) ∧
         haveI := Hom.isContinuous_sliceLeft (G' := G') (hG' := hG') V
         IsIso ((SheafOfModules.pushforward.{u} (F := Over.post (X := V) G') (J := (Y.over V).J)
           (K := JT.over (G'.obj V)) (Hom.sliceRingMapLeft R V ψ')).map c) := by
@@ -243,3 +246,4 @@ theorem exists_hasGlobalPresentation_isIso_sliceLeft_map (hψ' : IsIso ψ') (V :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -54,19 +54,21 @@ For base change the square is an arbitrary cartesian square, not a chosen fibre 
 * [Stacks Project, Tag 0DF9](https://stacks.math.columbia.edu/tag/0DF9), the structure maps
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 0DF7 "small étale direct images" Space.spacesBaseChange_pushforward_comp
 
 section Comp
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y Z : T.Spaces} (f : X ⟶ Y) (g : Y ⟶ Z)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y Z : T.Spaces} (f : X ⟶ Y) (g : Y ⟶ Z)
 
 /-- The direct images of composable morphisms of big étale topoi agree canonically with the direct
 image of the composite. -/
@@ -102,7 +104,7 @@ end Comp
 
 section BaseChange
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S) {Y' Y X' X : T.Spaces}
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S) {Y' Y X' X : T.Spaces}
   (g' : Y' ⟶ Y) (f' : Y' ⟶ X') (f : Y ⟶ X) (g : X' ⟶ X) (h : IsPullback g' f' f g)
 
 /-- The comparison of the two descriptions of the small étale site of `X'` inside the big
@@ -126,7 +128,7 @@ def smallEtaleCartesianIndexIso :
       dsimp [inclusionFunctor]
       exact (Functor.associator incX' (Over.map g) (Over.pullback f)).symm
     _ ≅ incX' ⋙ (Over.pullback f' ⋙ Over.map g') :=
-      Functor.isoWhiskerLeft incX' (overPullbackBaseChangeIso g' f' f g h)
+      Functor.isoWhiskerLeft incX' (CategoryTheory.overPullbackBaseChangeIso g' f' f g h)
     _ ≅ (incX' ⋙ Over.pullback f') ⋙ Over.map g' :=
       (Functor.associator incX' (Over.pullback f') (Over.map g')).symm
     _ ≅ (b.functor ⋙ incY') ⋙ Over.map g' :=
@@ -221,7 +223,7 @@ def bigEtalePushforwardBaseChangeIso :
         (T.bigEtaleTopology X') (T.bigEtaleTopology X) (T.bigEtaleTopology Y)
     _ ≅ (Over.pullback f' ⋙ Over.map g').sheafPushforwardContinuous (Type (u + 1))
           (T.bigEtaleTopology X') (T.bigEtaleTopology Y) :=
-      Functor.sheafPushforwardContinuousIso (overPullbackBaseChangeIso g' f' f g h)
+      Functor.sheafPushforwardContinuousIso (CategoryTheory.overPullbackBaseChangeIso g' f' f g h)
         (Type (u + 1)) (T.bigEtaleTopology X') (T.bigEtaleTopology Y)
     _ ≅ (Over.map g').sheafPushforwardContinuous (Type (u + 1))
           (T.bigEtaleTopology Y') (T.bigEtaleTopology Y) ⋙
@@ -239,7 +241,7 @@ end BaseChange
 
 section BaseChangeModules
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 /-- **Stacks 0DF9, item (3), along a morphism.** The structure map of the comparison morphism
 `i_g` from the big étale site of `X` to the spaces-étale site of `X'` attached to
@@ -299,7 +301,7 @@ private theorem smallEtaleCartesianIndexIso_inv_app
     (U : Space.SpacesEtale T.fppfSite S T.fppf_mem X') :
     (smallEtaleCartesianIndexIso T g' f' f g h).inv.app U =
       (Over.map g').map ((smallBaseChange_comp_inclusionIso T f').hom.app U) ≫
-        (overPullbackBaseChangeIso g' f' f g h).inv.app
+        (CategoryTheory.overPullbackBaseChangeIso g' f' f g h).inv.app
           ((Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem X').obj U) :=
   rfl
 
@@ -307,9 +309,9 @@ private theorem smallEtaleCartesianIndexIso_inv_app
 the projection of the fibre product over `X` it is the projection of the fibre product
 over `X'`. -/
 private theorem overPullbackBaseChangeIso_inv_app_left_fst (W : Over X') :
-    ((overPullbackBaseChangeIso g' f' f g h).inv.app W).left ≫
+    ((CategoryTheory.overPullbackBaseChangeIso g' f' f g h).inv.app W).left ≫
         pullback.fst (W.hom ≫ g) f = pullback.fst W.hom f' := by
-  simp [overPullbackBaseChangeIso]
+  simp [CategoryTheory.overPullbackBaseChangeIso]
 
 /-- **Projection coherence.** The comparison of the two descriptions of the small étale site of
 `X'` inside the big étale site of `Y` is the cartesian comparison: its underlying map, followed by
@@ -324,7 +326,7 @@ theorem smallEtaleCartesianIndexIso_projection
       (Space.spacesBaseChange T.fppfSite S T.fppf_mem f').projection.app U := by
   rw [smallEtaleCartesianIndexIso_inv_app T g' f' f g h U]
   change ((smallBaseChange_comp_inclusionIso T f').hom.app U).left ≫
-      ((overPullbackBaseChangeIso g' f' f g h).inv.app
+      ((CategoryTheory.overPullbackBaseChangeIso g' f' f g h).inv.app
           ((Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem X').obj U)).left ≫
         pullback.fst
           (((Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem X').obj U).hom ≫ g) f = _
@@ -383,3 +385,4 @@ end BaseChangeModules
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

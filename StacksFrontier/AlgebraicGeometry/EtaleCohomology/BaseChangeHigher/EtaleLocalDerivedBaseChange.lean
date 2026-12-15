@@ -91,12 +91,12 @@ pasting step into the conclusion of the theorem.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -230,7 +230,7 @@ extension by zero, and extension by zero is exact. -/
 private theorem isKInjective_mapHomologicalComplex_etaleAbelianInverseImage
     {U X : Scheme.{u}} (j : U ⟶ X) [Etale j]
     (I : CochainComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) ℤ)
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X; I.IsKInjective] :
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X; I.IsKInjective] :
     CochainComplex.IsKInjective
       (((etaleAbelianInverseImage.{u, v} j).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj I) :=
@@ -249,10 +249,10 @@ K-injective resolutions. -/
 private theorem isIso_etaleAbelianDerivedDirectImageUnit_app_quotient {X Y : Scheme.{u}}
     (f : X ⟶ Y)
     (I : CochainComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) ℤ)
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X; I.IsKInjective] :
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X; I.IsKInjective] :
     IsIso ((etaleAbelianDerivedDirectImageUnit.{u, v} f).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     (etaleAbelianPushforwardToDerivedCategory.{u, v} f)
     Stacks.DerivedFunctor.exists_quasiIso_isKInjective).2
     DerivedCategory.Qh _ _ I inferInstance
@@ -261,7 +261,7 @@ private theorem isIso_etaleAbelianDerivedDirectImageUnit_app_quotient {X Y : Sch
 isomorphic to the class of a K-injective complex.**  Such sheaves form a Grothendieck abelian
 category, so every complex admits a K-injective resolution by Stacks 079P. -/
 private theorem exists_isKInjective_qh_iso (X : Scheme.{u})
-    (Z : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (Z : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       DerivedCategory (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})) :
     ∃ I : CochainComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) ℤ,
       I.IsKInjective ∧
@@ -304,10 +304,10 @@ the proof of
 the invertibility of the two units turned from a consequence of integrality into a hypothesis. -/
 private theorem isIso_etaleAbelianDerivedBaseChange_app_quotient
     (I : CochainComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) ℤ)
-    (hu : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hu : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       IsIso ((etaleAbelianDerivedDirectImageUnit.{u, v} f).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)))
-    (hu' : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hu' : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       IsIso ((etaleAbelianDerivedDirectImageUnit.{u, v} f').app
       (((etaleAbelianInverseImage.{u, v} g').mapHomotopyCategory (ComplexShape.up ℤ)).obj
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I))))
@@ -415,8 +415,8 @@ private theorem isIso_etaleAbelianDerivedInverseImage_map_app
     IsIso ((etaleAbelianDerivedInverseImage.{u, 0} (D.u i)).map
       ((etaleAbelianDerivedBaseChange.{u, 0} D.g D.f D.e D.h D.cartesian.w.symm).app K)) := by
   have hv : Etale (D.v i) := D.etale_v i
-  have hY : Etale (D.toY_i i) := Etale.etale_of_isPullback_snd (D.upper_cartesian i)
-  have hT : Etale (D.toT_i i) := Etale.etale_of_isPullback_snd (D.lower_cartesian i)
+  have hY : Etale (D.toY_i i) := AlgebraicGeometry.Scheme.Etale.etale_of_isPullback_snd (D.upper_cartesian i)
+  have hT : Etale (D.toT_i i) := AlgebraicGeometry.Scheme.Etale.etale_of_isPullback_snd (D.lower_cartesian i)
   have hyp := rectangle_comm D i
   have hA := etaleAbelianDerivedBaseChange_comp_app.{u, 0} D.f D.g D.h D.e (D.u i) (D.h_i i)
     (D.toY_i i) D.cartesian.w.symm (D.upper_cartesian i).w.symm
@@ -463,7 +463,7 @@ private theorem isIso_of_isIso_etaleAbelianDerivedInverseImage
       (Sheaf (D.U i).smallEtaleTopology Ab.{u + 1}) n).map
         ((etaleAbelianDerivedInverseImage.{u, 0} (D.u i)).map φ)))
   exact (NatIso.isIso_map_iff
-    ((etaleAbelianInverseImage.{u, 0} (D.u i)).mapDerivedCategoryCompHomologyFunctorIso n)
+    ((CategoryTheory.Functor.mapDerivedCategoryCompHomologyFunctorIso (etaleAbelianInverseImage.{u, 0} (D.u i)) n))
     φ).mp hi
 
 /-- **Stacks 0EZR, part (2).**  Let

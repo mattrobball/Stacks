@@ -32,6 +32,7 @@ The shifted fourth vertical map of the morphism of triangles is `shiftMap a 1`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace DifferentialGradedModule
@@ -105,3 +106,4 @@ theorem exists_mappingConeMap_of_homotopic_square
     rfl
 
 end DifferentialGradedModule
+end Stacks

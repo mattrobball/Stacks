@@ -24,17 +24,19 @@ charts of the thickened space.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- Discrete limits of presheaves of sets on the small étale site (instance search times out
@@ -68,13 +70,13 @@ theorem globalSectionMap_comp_forget_map_app
     (j : StructuredArrow (op (chartBaseChange B S hS f V)) (comparisonFunctor B S hS X).op)
     (p : (⊤_ Sheaf (SmallEtale.topology B S hS X.obj) (Type u)).obj.obj j.right)
     (q : (⊤_ Sheaf (SmallEtale.topology B S hS Y.obj) (Type u)).obj.obj (op V)) :
-    ((smallEtaleRingedToposHom B S hS f).toToposHom.inverseImage.globalSectionMap σ ≫
+    ((CategoryTheory.Functor.globalSectionMap (smallEtaleRingedToposHom B S hS f).toToposHom.inverseImage σ) ≫
         (sheafCompose (SmallEtale.topology B S hS X.obj) (forget CommRingCat.{u})).map ψ).hom.app
           j.right p =
       inverseImageHomChartRingHom B S hS f A ψ V j (σ.hom.app (op V) q) := by
   let F := (smallEtaleRingedToposHom B S hS f).toToposHom.inverseImage
   let adj := (smallEtaleRingedToposHom B S hS f).toToposHom.adj
-  let ρ := F.globalSectionMap σ ≫
+  let ρ := (CategoryTheory.Functor.globalSectionMap F σ) ≫
     (sheafCompose (SmallEtale.topology B S hS X.obj) (forget CommRingCat.{u})).map ψ
   have hF : F.map σ ≫
       (sheafCompose (SmallEtale.topology B S hS X.obj) (forget CommRingCat.{u})).map ψ =
@@ -117,3 +119,4 @@ theorem globalSectionMap_comp_forget_map_app
 end AlgebraicGeometry.Space
 
 end
+end Stacks

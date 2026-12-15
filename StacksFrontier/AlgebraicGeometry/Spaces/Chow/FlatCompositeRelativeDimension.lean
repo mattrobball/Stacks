@@ -31,18 +31,20 @@ algebraic spaces over a base and let `f : X ⟶ Y` and `g : Y ⟶ Z` be flat of 
 * [Stacks Project, Tag 0EPA](https://stacks.math.columbia.edu/tag/0EPA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- For composable morphisms `f : X ⟶ Y` and `g : Y ⟶ Z` of algebraic spaces over `S` which are
 locally of finite type and have relative dimensions `r` and `s`, with `f` flat, the composite has
 relative dimension `r + s`. -/
-theorem hasRelativeDimension_comp_of_isFlat (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem hasRelativeDimension_comp_of_isFlat (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hZ : IsAlgebraicSpace B S hS Z) (f : X ⟶ Y) (g : Y ⟶ Z)
@@ -87,3 +89,4 @@ theorem isFlat_and_hasRelativeDimension_comp (D : BaseSpaceDimensionSituation.{u
 end AlgebraicGeometry.Space
 
 end
+end Stacks

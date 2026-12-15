@@ -32,9 +32,11 @@ For the algebra, the localizations at corresponding primes are identified by
 algebra isomorphism over the base; `Algebra.FormallySmooth.iff_of_equiv` then applies.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Algebra
+open scoped _root_.Algebra
 
 universe u v w
 
@@ -109,3 +111,4 @@ end Congr
 end Algebra
 
 end
+end Stacks

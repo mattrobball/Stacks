@@ -178,7 +178,7 @@ include hV hgen in
 /-- **The chart over an affine open is a closed subscheme of `ℙⁿ` over that open**, given
 `n + 1` degree-one generators of its graded ring of sections. -/
 def chartToProjectiveSpace :
-    AlgebraicGeometry.Proj (A.grading V) ⟶ projectiveSpaceOver n V.toScheme :=
+    AlgebraicGeometry.Proj (A.grading V) ⟶ AlgebraicGeometry.projectiveSpaceOver n V.toScheme :=
   chartToProjPoly A halg x hx hgen ≫ projCompare ↥Γ(S, V) n ≫
     Stacks.FiniteMorphismProjective.baseTransport n hV.isoSpec.symm
 
@@ -194,7 +194,7 @@ include hgen in
 theorem chartToProjectiveSpace_over (hV : IsAffineOpen V)
     (hC : ∀ r : ↥Γ(S, V), algebraMap ↥Γ(S, V) (A.sectionRing V) r = A.strHom V r) :
     chartToProjectiveSpace A hV halg x hx hgen ≫
-        (projectiveSpaceOver n V.toScheme ↘ V.toScheme) =
+        (AlgebraicGeometry.projectiveSpaceOver n V.toScheme ↘ V.toScheme) =
       projInclusionToOpen A V hV := by
   rw [Stacks.HProjective.over_projectiveSpaceOver, chartToProjectiveSpace]
   simp only [Category.assoc, Stacks.FiniteMorphismProjective.baseTransport_fst, Iso.symm_hom]
@@ -248,7 +248,7 @@ a closed subscheme of `ℙⁿ_V` over `V`; and the composite is a closed immersi
 theorem isProjectiveMorphism_pullback_snd (P : RelativeProjData A) (i : Y ⟶ P.scheme)
     (hi : IsClosedImmersion i) (hif : i ≫ P.toBase = f) (hV : IsAffineOpen V)
     (hC : ∀ r : ↥Γ(S, V), algebraMap ↥Γ(S, V) (A.sectionRing V) r = A.strHom V r) :
-    IsProjectiveMorphism (pullback.snd f V.ι) := by
+    AlgebraicGeometry.IsProjectiveMorphism (pullback.snd f V.ι) := by
   have hch := P.chart_isPullback V hV
   have hw : (pullback.fst f V.ι ≫ i) ≫ P.toBase = pullback.snd f V.ι ≫ V.ι := by
     rw [Category.assoc, hif]
@@ -293,7 +293,7 @@ theorem isProjectiveMorphism_pullback_snd_of_degreeOne (A : SheafGradedAlgebra S
     {n : ℕ} (y : Fin (n + 1) → A.sectionRing V) (hy : ∀ j, y j ∈ A.grading V 1)
     (hspan : ∀ z ∈ A.grading V 1,
       ∃ c : Fin (n + 1) → ↥Γ(S, V), z = ∑ j, A.strHom V (c j) * y j) :
-    IsProjectiveMorphism (pullback.snd f V.ι) := by
+    AlgebraicGeometry.IsProjectiveMorphism (pullback.snd f V.ι) := by
   let : Algebra ↥Γ(S, V) (A.sectionRing V) := (A.strHom V).toAlgebra
   have hC : ∀ r : ↥Γ(S, V), algebraMap ↥Γ(S, V) (A.sectionRing V) r = A.strHom V r := fun r => by
     rw [RingHom.algebraMap_toAlgebra]

@@ -37,7 +37,7 @@ III.8].
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale Stacks.EtaleCohomology
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.EtaleCohomology
   Stacks.Frobenius
 
 universe u
@@ -51,15 +51,15 @@ variable (k : Type u) [Field k] [Fintype k] (A : Type u) [CommRing A] [Algebra k
 /-- **The Artin–Schreier character at the geometric Frobenius of a closed point `y` is
 `ψ(Tr_{κ(y)/𝔽_q}(g(y)))`**, the geometric Frobenius element being transported to the base point
 along a path `t`. -/
-public theorem artinSchreierCharacter_frobenius (x : GeometricPoint (Spec (.of A)))
-    (p₀ : (finiteEtaleFiberFunctor x).obj (cover k A g)) (y : closedPoints (Spec (.of A)))
+public theorem artinSchreierCharacter_frobenius (x : AlgebraicGeometry.GeometricPoint (Spec (.of A)))
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g)) (y : closedPoints (Spec (.of A)))
     [Finite ((Spec (.of A)).residueField y.val)]
-    (t : finiteEtaleFiberFunctor (geometricPointAt _ y.val) ≅ finiteEtaleFiberFunctor x) :
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor (geometricPointAt _ y.val) ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x) :
     (artinSchreierCharacter k A g ψ x p₀
-        (etaleFundamentalGroupMulEquiv t (frobeniusDataOfPath x y t).localElement⁻¹) : O) =
+        (AlgebraicGeometry.etaleFundamentalGroupMulEquiv t (frobeniusDataOfPath x y t).localElement⁻¹) : O) =
       ψ (letI := residueAlgebra k A y.val; Algebra.trace k _ (residueRingHom A y.val g)) := by
   let := residueAlgebra k A y.val
-  set q₀ : (finiteEtaleFiberFunctor (geometricPointAt _ y.val)).obj (cover k A g) :=
+  set q₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (geometricPointAt _ y.val)).obj (cover k A g) :=
     (t.inv.app (cover k A g)).hom p₀
   have h1 := (torsorCover k A g).character_etaleFundamentalGroupMulEquiv t q₀ p₀
     (frobeniusDataOfPath x y t).localElement⁻¹
@@ -73,43 +73,43 @@ public theorem artinSchreierCharacter_frobenius (x : GeometricPoint (Spec (.of A
   rw [toAdd_inv, neg_neg]
   exact h2
 
-variable (B : BigEtaleSite.{u}) (hX : schemeSizeBelow B.cutoff (Spec (.of A)))
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of A)))
   {ℓ : ℕ} [Fact ℓ.Prime] [Algebra ℤ_[ℓ] O] {d : ℕ} (b : Module.Basis (Fin d) ℤ_[ℓ] O) {r : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [∀ n : ℕ,
-      HasWeakSheafify (SmallEtale.topology B (specObject A B hX).obj (specObject A B hX).property)
+      HasWeakSheafify (topology B (specObject A B hX).obj (specObject A B hX).property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian (Spec (.of A))]
-  (x : GeometricPoint (Spec (.of A))) (p₀ : (finiteEtaleFiberFunctor x).obj (cover k A g))
-  (ρ : EtaleFundamentalGroup (specObject A B hX).obj x →* GL (Fin r) O)
+  [AlgebraicGeometry.IsNoetherian (Spec (.of A))]
+  (x : AlgebraicGeometry.GeometricPoint (Spec (.of A))) (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g))
+  (ρ : AlgebraicGeometry.EtaleFundamentalGroup (specObject A B hX).obj x →* GL (Fin r) O)
 
 section
 
 omit [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [∀ n : ℕ,
-      HasWeakSheafify (SmallEtale.topology B (specObject A B hX).obj (specObject A B hX).property)
+      HasWeakSheafify (topology B (specObject A B hX).obj (specObject A B hX).property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [AlgebraicGeometry.IsNoetherian (Spec (.of A))]
 
 /-- The restriction of scalars of a twist is the product of the restriction of scalars of `ρ`
 with the scalar matrices of the character. -/
 public theorem restrictScalarsRepresentation_characterTwist
-    (χ : EtaleFundamentalGroup (specObject A B hX).obj x →* Oˣ)
-    (σ : EtaleFundamentalGroup (specObject A B hX).obj x) :
+    (χ : AlgebraicGeometry.EtaleFundamentalGroup (specObject A B hX).obj x →* Oˣ)
+    (σ : AlgebraicGeometry.EtaleFundamentalGroup (specObject A B hX).obj x) :
     restrictScalarsRepresentation B (specObject A B hX) x b (characterTwist ρ χ) σ =
       restrictScalarsRepresentation B (specObject A B hX) x b ρ σ *
         Units.map (coefficientScalarRingHom b r).toMonoidHom (χ σ) := by
@@ -126,7 +126,7 @@ public theorem continuous_restrictScalarsRepresentation_artinSchreierTwist
       (characterTwist ρ (artinSchreierCharacter k A g ψ x p₀))) := by
   let : TopologicalSpace (Multiplicative k) := ⊥
   have : DiscreteTopology (Multiplicative k) := ⟨rfl⟩
-  have hχ : Continuous fun σ : EtaleFundamentalGroup (specObject A B hX).obj x =>
+  have hχ : Continuous fun σ : AlgebraicGeometry.EtaleFundamentalGroup (specObject A B hX).obj x =>
       Units.map (coefficientScalarRingHom b r).toMonoidHom
         (artinSchreierCharacter k A g ψ x p₀ σ) :=
     (continuous_of_discreteTopology (f := fun m : Multiplicative k =>
@@ -159,11 +159,11 @@ element transported to the base point along a path `t`. -/
 public theorem trace_artinSchreierTwistSheaf_frobenius
     (hρ : Continuous (restrictScalarsRepresentation B (specObject A B hX) x b ρ))
     (y : closedPoints (Spec (.of A))) [Finite ((Spec (.of A)).residueField y.val)]
-    (t : finiteEtaleFiberFunctor (geometricPointAt _ y.val) ≅ finiteEtaleFiberFunctor x) :
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor (geometricPointAt _ y.val) ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x) :
     LinearMap.trace O _ ((artinSchreierTwistSheaf k A g ψ B hX b x p₀ ρ hρ).stalkEnd
         (frobeniusPointHom _ y.val)) =
       ψ (letI := residueAlgebra k A y.val; Algebra.trace k _ (residueRingHom A y.val g)) *
-        (ρ (etaleFundamentalGroupMulEquiv t
+        (ρ (AlgebraicGeometry.etaleFundamentalGroupMulEquiv t
           (frobeniusDataOfPath x y t).localElement⁻¹)).val.trace := by
   rw [artinSchreierTwistSheaf, trace_characterTwist_stalkEnd B (specObject A B hX) x b ρ _ _ t
     (frobeniusPointHom _ y.val) _ (inv_localElement_hom x y t)]

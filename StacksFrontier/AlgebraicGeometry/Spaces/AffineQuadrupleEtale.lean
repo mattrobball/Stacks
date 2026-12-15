@@ -20,13 +20,15 @@ restricts `K'`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The induced chart of a fibre product of étale charts is étale.** In a cartesian square
 `g' ≫ f = f' ≫ g` of algebraic spaces, for étale `a : U ⟶ X`, `b : V ⟶ Y`, `c : V' ⟶ Y'` and a
@@ -75,3 +77,4 @@ theorem isEtale_of_isPullback_of_etaleQuadruple {X Y X' Y' U V V' U' : Algebraic
     (isEtale_of_isPullback B S hS _ s c f' hssq.flip hc)
 
 end AlgebraicGeometry.Space
+end Stacks

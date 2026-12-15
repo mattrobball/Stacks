@@ -165,7 +165,7 @@ class, computed in a commutative subring containing them. -/
 theorem isNewtonPowerSums_of_powerSumEval {s : Set (TotalChowClass C sX)}
     (hs : ∀ x ∈ s, ∀ y ∈ s, x * y = y * x) (c : TotalChowClass C sX)
     (hc : ∀ i, TotalChowClass.homComponent i c ∈ Subring.closure s) (P : ℕ → TotalChowClass C sX)
-    (hP : ∀ p, p ≠ 0 → P p = ((@powerSumEval (Subring.closure s)
+    (hP : ∀ p, p ≠ 0 → P p = ((@AlgebraicGeometry.powerSumEval (Subring.closure s)
       (haveI := Subring.isMulCommutative_closure (s := s) fun x hx y hy _ => hs x hx y hy
       inferInstance)
       (fun i => ⟨TotalChowClass.homComponent i c, hc i⟩) p : Subring.closure s) :
@@ -173,7 +173,7 @@ theorem isNewtonPowerSums_of_powerSumEval {s : Set (TotalChowClass C sX)}
     IsNewtonPowerSums c P := by
   have := Subring.isMulCommutative_closure (s := s) fun x hx y hy _ => hs x hx y hy
   intro p
-  rw [hP (p + 1) (Nat.succ_ne_zero p), powerSumEval_succ]
+  rw [hP (p + 1) (Nat.succ_ne_zero p), AlgebraicGeometry.powerSumEval_succ]
   push_cast
   congr 1
   · refine Finset.sum_congr rfl fun j hj => ?_
@@ -389,8 +389,8 @@ product of two classes whose degree-`0` parts are `1` are the sums of those of t
 theorem powerSumEval_chernUnitSeq_mul {x y : TotalChowClass C sX} (hx : HasChernUnitParts C sX x)
     (hy : HasChernUnitParts C sX y) (hx0 : TotalChowClass.homComponent 0 x = 1)
     (hy0 : TotalChowClass.homComponent 0 y = 1) (p : ℕ) :
-    powerSumEval (chernUnitSeq C sX (hx.mul C sX hy)) p =
-      powerSumEval (chernUnitSeq C sX hx) p + powerSumEval (chernUnitSeq C sX hy) p := by
+    AlgebraicGeometry.powerSumEval (chernUnitSeq C sX (hx.mul C sX hy)) p =
+      AlgebraicGeometry.powerSumEval (chernUnitSeq C sX hx) p + AlgebraicGeometry.powerSumEval (chernUnitSeq C sX hy) p := by
   have h : chernUnitSeq C sX (hx.mul C sX hy) =
       fun n => ∑ j ∈ range (n + 1), chernUnitSeq C sX hx (n - j) * chernUnitSeq C sX hy j := by
     funext n
@@ -399,11 +399,11 @@ theorem powerSumEval_chernUnitSeq_mul {x y : TotalChowClass C sX} (hx : HasChern
     push_cast
     exact TotalChowClass.homComponent_mul_sum n x y
   rw [h]
-  exact powerSumEval_convolution _ _ (Subtype.ext hx0) (Subtype.ext hy0) p
+  exact AlgebraicGeometry.powerSumEval_convolution _ _ (Subtype.ext hx0) (Subtype.ext hy0) p
 
 /-- The universal power sums of the homogeneous parts of `1` vanish. -/
 theorem powerSumEval_chernUnitSeq_one (p : ℕ) :
-    powerSumEval (chernUnitSeq C sX (hasChernUnitParts_one C sX)) p = 0 := by
+    AlgebraicGeometry.powerSumEval (chernUnitSeq C sX (hasChernUnitParts_one C sX)) p = 0 := by
   have h := powerSumEval_chernUnitSeq_mul C sX (hasChernUnitParts_one C sX)
     (hasChernUnitParts_one C sX) (isHomogeneous_one.homComponent_self)
     (isHomogeneous_one.homComponent_self) p
@@ -426,7 +426,7 @@ theorem powerSumEval_chernUnitSeq_inv (u : (TotalChowClass C sX)ˣ)
     (hu : HasChernUnitParts C sX (u : TotalChowClass C sX))
     (hu' : HasChernUnitParts C sX ((u⁻¹ : (TotalChowClass C sX)ˣ) : TotalChowClass C sX))
     (hu0 : TotalChowClass.homComponent 0 (u : TotalChowClass C sX) = 1) (p : ℕ) :
-    powerSumEval (chernUnitSeq C sX hu') p = -powerSumEval (chernUnitSeq C sX hu) p := by
+    AlgebraicGeometry.powerSumEval (chernUnitSeq C sX hu') p = -AlgebraicGeometry.powerSumEval (chernUnitSeq C sX hu) p := by
   have h := powerSumEval_chernUnitSeq_mul C sX hu hu' hu0 (homPart_zero_inv u hu0) p
   rw [chernUnitSeq_congr C sX u.mul_inv _ (hasChernUnitParts_one C sX),
     powerSumEval_chernUnitSeq_one] at h
@@ -438,10 +438,10 @@ theorem powerSumTotal_eq_powerSumEval_chernUnitSeq (E : X.Modules) (r : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] {p : ℕ}
     (hp : p ≠ 0) :
     powerSumTotal C sX E r p =
-      ((powerSumEval (chernUnitSeq C sX (hasChernUnitParts_totalChern C sX E r)) p :
+      ((AlgebraicGeometry.powerSumEval (chernUnitSeq C sX (hasChernUnitParts_totalChern C sX E r)) p :
         chernUnitRing C sX) : TotalChowClass C sX) := by
   rw [powerSumTotal_of_ne_zero C sX E r hp]
-  exact map_coe_powerSumEval_closure (RingHom.id _) (chernSet_commute C sX)
+  exact AlgebraicGeometry.map_coe_powerSumEval_closure (RingHom.id _) (chernSet_commute C sX)
     (chernUnitSet_commute C sX) _ (homPart_totalChern_mem_chernSet C sX E r) _
     (fun i => Or.inl (homPart_totalChern_mem_chernSet C sX E r i)) (fun _ => rfl)
     (fun x hx => Subring.subset_closure (Or.inl hx)) p
@@ -463,7 +463,7 @@ degree-`0` part is `1`, and its universal power sums are `(-1)^n P_p(P^n)`. -/
 theorem complexChernFactor_spec (n : ℤ) :
     ∃ h : HasChernUnitParts C sY (complexChernFactor C sY P ρ hP n : TotalChowClass C sY),
       TotalChowClass.homComponent 0 (complexChernFactor C sY P ρ hP n : TotalChowClass C sY) = 1 ∧
-      ∀ p, p ≠ 0 → ((powerSumEval (chernUnitSeq C sY h) p : chernUnitRing C sY) :
+      ∀ p, p ≠ 0 → ((AlgebraicGeometry.powerSumEval (chernUnitSeq C sY h) p : chernUnitRing C sY) :
         TotalChowClass C sY) =
           (n.negOnePow : ℤ) • (letI := hP n; powerSumTotal C sY (P.X n) (ρ n) p) := by
   let := hP n
@@ -496,7 +496,7 @@ theorem complexChernFactor_list_prod_spec (l : List ℤ) :
         TotalChowClass C sY),
       TotalChowClass.homComponent 0
         ((l.map (complexChernFactor C sY P ρ hP)).prod : TotalChowClass C sY) = 1 ∧
-      ∀ p, p ≠ 0 → ((powerSumEval (chernUnitSeq C sY h) p : chernUnitRing C sY) :
+      ∀ p, p ≠ 0 → ((AlgebraicGeometry.powerSumEval (chernUnitSeq C sY h) p : chernUnitRing C sY) :
         TotalChowClass C sY) =
           (l.map fun n => (n.negOnePow : ℤ) •
             (letI := hP n; powerSumTotal C sY (P.X n) (ρ n) p)).sum := by
@@ -525,7 +525,7 @@ homogeneous parts are the power sums `P_p(P) = ∑_n (-1)^n P_p(P^n)`, for `p �
 theorem complexChernBounded_spec :
     ∃ h : HasChernUnitParts C sY (complexChernBounded C sY P ρ hP),
       TotalChowClass.homComponent 0 (complexChernBounded C sY P ρ hP) = 1 ∧
-      ∀ p, p ≠ 0 → ((powerSumEval (chernUnitSeq C sY h) p : chernUnitRing C sY) :
+      ∀ p, p ≠ 0 → ((AlgebraicGeometry.powerSumEval (chernUnitSeq C sY h) p : chernUnitRing C sY) :
         TotalChowClass C sY) = powerSumComplexBounded C sY P ρ hP p := by
   obtain ⟨h, h0, hP'⟩ := complexChernFactor_list_prod_spec C sY P ρ hP (ρ.support.sort (· ≤ ·))
   have hb : complexChernBounded C sY P ρ hP =

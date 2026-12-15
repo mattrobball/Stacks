@@ -88,7 +88,7 @@ once `DerivedCategory.Qh.map_comp` has been read backwards.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward derivedPushforwardUnit
   exists_quasiIso_isKInjective)
 open Stacks.EdgeCompat (preimageRestrictScalars preimageSectionsModelComparison

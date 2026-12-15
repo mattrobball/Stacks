@@ -36,13 +36,15 @@ quasi-compact morphisms of schemes.
 * [Stacks Project, Tag 086U](https://stacks.math.columbia.edu/tag/086U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -52,21 +54,21 @@ quasi-compact morphism of schemes. Then there is a decreasing chain of opens
 through `V d` exactly when the base change of `g` along it either fails to be finite or is
 finite locally free of some rank at least `d`. -/
 theorem exists_antitone_opens_factors_iff_fibreDegree_ge_of_quasiCompact
-    {Z Y : Scheme.{u}} (g : Z ⟶ Y) [Flat g] [LocallyOfFinitePresentation g]
-    [_root_.AlgebraicGeometry.IsSeparated g] [LocallyQuasiFinite g] [QuasiCompact g] :
+    {Z Y : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ Y) [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFinitePresentation g]
+    [_root_.AlgebraicGeometry.IsSeparated g] [AlgebraicGeometry.LocallyQuasiFinite g] [AlgebraicGeometry.QuasiCompact g] :
     ∃ V : ℕ → Y.Opens, V 0 = ⊤ ∧ Antitone V ∧
-      ∀ (d : ℕ) (k : Type u) (_ : Field k) (c : Spec (.of k) ⟶ Y),
-        (∃ h : Spec (.of k) ⟶ (V d).toScheme, h ≫ (V d).ι = c) ↔
+      ∀ (d : ℕ) (k : Type u) (_ : Field k) (c : AlgebraicGeometry.Spec (.of k) ⟶ Y),
+        (∃ h : AlgebraicGeometry.Spec (.of k) ⟶ (V d).toScheme, h ≫ (V d).ι = c) ↔
           (¬ _root_.AlgebraicGeometry.IsFinite (pullback.fst c g) ∨
             ∃ r : ℕ, d ≤ r ∧
               Stacks.Morphisms.IsFiniteLocallyFreeOfRank (pullback.fst c g) r) := by
   obtain ⟨V, h0, hanti, hiff⟩ := exists_antitone_opens_iff_fibreDegree_ge_of_quasiCompact g
   refine ⟨V, h0, hanti, fun d k hk c => ?_⟩
   refine (factors_through_open_iff_mem k c (V d)).trans ?_
-  rw [Subsingleton.elim (default : Spec (.of k)) (IsLocalRing.closedPoint k)]
+  rw [Subsingleton.elim (default : AlgebraicGeometry.Spec (.of k)) (IsLocalRing.closedPoint k)]
   exact hiff d k hk c
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /- Instance search for pullbacks of presheaves on `BigFppfOver B S hS` times out under
 Lean v4.35.0: supply them directly. -/
@@ -82,11 +84,11 @@ stratification for morphisms of schemes. Then there is a decreasing chain of ope
 exactly when the fibre of `f` over it has degree at least `d`, a nonfinite fibre counting as
 having infinite degree. -/
 theorem exists_antitone_openSubspaces_iff_fibreDegree_ge_of_h086R
-    (h086R : ∀ {Z Y : Scheme.{u}} (g : Z ⟶ Y), Flat g → LocallyOfFinitePresentation g →
-      _root_.AlgebraicGeometry.IsSeparated g → LocallyQuasiFinite g →
+    (h086R : ∀ {Z Y : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ Y), AlgebraicGeometry.Flat g → AlgebraicGeometry.LocallyOfFinitePresentation g →
+      _root_.AlgebraicGeometry.IsSeparated g → AlgebraicGeometry.LocallyQuasiFinite g →
       ∃ V : ℕ → Y.Opens, V 0 = ⊤ ∧ Antitone V ∧
-        ∀ (d : ℕ) (k : Type u) (_ : Field k) (c : Spec (.of k) ⟶ Y),
-          (∃ h : Spec (.of k) ⟶ (V d).toScheme, h ≫ (V d).ι = c) ↔
+        ∀ (d : ℕ) (k : Type u) (_ : Field k) (c : AlgebraicGeometry.Spec (.of k) ⟶ Y),
+          (∃ h : AlgebraicGeometry.Spec (.of k) ⟶ (V d).toScheme, h ≫ (V d).ι = c) ↔
             (¬ _root_.AlgebraicGeometry.IsFinite (pullback.fst c g) ∨
               ∃ r : ℕ, d ≤ r ∧
                 Stacks.Morphisms.IsFiniteLocallyFreeOfRank (pullback.fst c g) r))
@@ -100,7 +102,7 @@ theorem exists_antitone_openSubspaces_iff_fibreDegree_ge_of_h086R
         (∃ g : yoneda.obj (FieldValuedPoint.siteObject B S hS X p) ⟶ (U d).toFunctor,
           g ≫ (U d).ι = yonedaEquiv.symm p.value) ↔
         (¬ (MorphismProperty.inverseImage
-              (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+              (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
               (BigFppfOver.toScheme B S hS)).presheaf
                 (pullback.fst (yonedaEquiv.symm p.value) f) ∨
           ∃ r : ℕ, d ≤ r ∧
@@ -119,26 +121,26 @@ chain of open subspaces `X = U 0 ⊇ U 1 ⊇ …`, a field-valued point lying in
 fibre of `φ` over it has degree at least `d`, such that every point represented by a
 quasi-compact field-valued point lies in some stratum `U p \ U (p + 1)`. -/
 theorem exists_openFiltration_quasiCompactPoint_mem_stratum_of_h086R
-    (h086R : ∀ {Z Y : Scheme.{u}} (g : Z ⟶ Y), Flat g → LocallyOfFinitePresentation g →
-      _root_.AlgebraicGeometry.IsSeparated g → LocallyQuasiFinite g →
+    (h086R : ∀ {Z Y : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ Y), AlgebraicGeometry.Flat g → AlgebraicGeometry.LocallyOfFinitePresentation g →
+      _root_.AlgebraicGeometry.IsSeparated g → AlgebraicGeometry.LocallyQuasiFinite g →
       ∃ V : ℕ → Y.Opens, V 0 = ⊤ ∧ Antitone V ∧
-        ∀ (d : ℕ) (k : Type u) (_ : Field k) (c : Spec (.of k) ⟶ Y),
-          (∃ h : Spec (.of k) ⟶ (V d).toScheme, h ≫ (V d).ι = c) ↔
+        ∀ (d : ℕ) (k : Type u) (_ : Field k) (c : AlgebraicGeometry.Spec (.of k) ⟶ Y),
+          (∃ h : AlgebraicGeometry.Spec (.of k) ⟶ (V d).toScheme, h ≫ (V d).ι = c) ↔
             (¬ _root_.AlgebraicGeometry.IsFinite (pullback.fst c g) ∨
               ∃ r : ℕ, d ≤ r ∧
                 Stacks.Morphisms.IsFiniteLocallyFreeOfRank (pullback.fst c g) r))
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hqc : IsQuasiCompactSpace B S hS X) :
     ∃ (A : BigFppfOver B S hS) (φ : yoneda.obj A ⟶ X) (U : ℕ → Subfunctor X),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf φ ∧
       IsEtale B S hS φ ∧
       (∀ p, IsOpenSubspace B S hS (U p)) ∧ U 0 = ⊤ ∧ Antitone U ∧
       (∀ (d : ℕ) (q : FieldValuedPoint B S hS X),
         q.class B S hS X ∈ Set.range (pointsMap B S hS (U d).toFunctor (U d).ι) ↔
           (¬ (MorphismProperty.inverseImage
-                (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+                (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
                 (BigFppfOver.toScheme B S hS)).presheaf
                   (pullback.fst (yonedaEquiv.symm q.value) φ) ∨
             ∃ r : ℕ, d ≤ r ∧
@@ -158,3 +160,4 @@ theorem exists_openFiltration_quasiCompactPoint_mem_stratum_of_h086R
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -202,7 +202,7 @@ from the first component of relative ampleness rather than assumed.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample Stacks.ProjectiveFromSections Stacks.AmpleProjectiveImmersion
 open Stacks.SectionProduct Stacks.TensorSectionNonvanishing Stacks.SectionsToProjectiveSpace
 open Stacks.ProductFamilyTwist Stacks.ProductFamilyRatio
@@ -326,10 +326,10 @@ what the induction needs and what it costs a consumer. -/
 def FamilyImmersion {S : Scheme.{u}} (f : X ⟶ S) (M : X.Modules) [IsInvertibleModule X M] :
     Prop :=
   ∃ (n : ℕ) (s : Fin (n + 1) → Γ(M, ⊤)), GeneratesStalks s ∧
-    ∀ p : X ⟶ projectiveSpaceOver n S,
+    ∀ p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S,
       p ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f →
-        (∀ i, (nvCover s i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f →
+        (∀ i, (nvCover s i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
           toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i)) →
         IsImmersion p
 
@@ -398,14 +398,14 @@ theorem familyImmersion_tensor {S : Scheme.{u}} (f : X ⟶ S) {F G H : X.Modules
   · rintro ⟨α, β⟩
     have hpre := Stacks.AmpleImmersionReduction.preimage_standardChart
       (prodTensorFamily e s t) hgen q hqchart (segreIdx n m α β)
-    refine ⟨q.resLE (projectiveSpaceOver.standardChart (n * m + n + m) S (segreIdx n m α β))
+    refine ⟨q.resLE (AlgebraicGeometry.projectiveSpaceOver.standardChart (n * m + n + m) S (segreIdx n m α β))
       (nvCover (prodTensorFamily e s t) (segreIdx n m α β)) hpre.ge, ?_,
       Scheme.Hom.resLE_comp_ι _ _⟩
     have hcomp := resLE_comp_chartProj (prodTensorFamily e s t) s q hqf j hjf α β
       (hqchart (segreIdx n m α β)) (hjchart α) (nvCover_prodTensorFamily_le_left e s t α β)
       (ratio_prodTensorFamily e s t α β) hpre.ge
     have hcomp' : IsImmersion
-        (q.resLE (projectiveSpaceOver.standardChart (n * m + n + m) S (segreIdx n m α β))
+        (q.resLE (AlgebraicGeometry.projectiveSpaceOver.standardChart (n * m + n + m) S (segreIdx n m α β))
           (nvCover (prodTensorFamily e s t) (segreIdx n m α β)) hpre.ge ≫
             chartProj.{u} n m S α β) := by
       rw [hcomp]; infer_instance

@@ -76,7 +76,7 @@ abbrev FiniteComponentsOnCompactOpens (X : Scheme.{u}) : Prop :=
 /-- Germs of regular sections are precisely the nonzerodivisors. -/
 @[stacks 02OW "part (3)"]
 theorem regularSectionGerms_eq_nonZeroDivisors
-    (X : Scheme.{u}) [IsReduced X]
+    (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hfinite : FiniteComponentsOnCompactOpens X) (x : X) :
     (⨆ (U : Opens X) (hx : x ∈ U),
       ((X.presheaf.submonoidPresheafOfStalk
@@ -89,7 +89,7 @@ theorem regularSectionGerms_eq_nonZeroDivisors
 /-- A stalk of the meromorphic-function sheaf is the total quotient ring of the local ring. -/
 @[stacks 02OW "part (4)"]
 theorem stalk_totalQuotientPresheaf_isFractionRing
-    (X : Scheme.{u}) [IsReduced X]
+    (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hfinite : FiniteComponentsOnCompactOpens X) (x : X) :
     letI : Algebra (X.presheaf.stalk x) (X.presheaf.totalQuotientPresheaf.stalk x) :=
       ((TopCat.Presheaf.stalkFunctor CommRingCat x).map
@@ -104,7 +104,7 @@ quotient ring of its functions. The hypotheses are not used. This is not part (5
 [Stacks, Tag 02OW], which concerns the sections of the sheafification `K_X`; that statement is
 `AlgebraicGeometry.isLocalization_totalQuotientSheaf_obj_of_isReduced`. -/
 theorem isLocalization_totalQuotientPresheaf_obj_of_isAffineOpen
-    (X : Scheme.{u}) [IsReduced X]
+    (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (_hfinite : FiniteComponentsOnCompactOpens X)
     (U : X.Opens) (hU : IsAffineOpen U) :
     letI : Algebra Γ(X, U)
@@ -112,6 +112,6 @@ theorem isLocalization_totalQuotientPresheaf_obj_of_isAffineOpen
       (X.presheaf.toTotalQuotientPresheaf.app (Opposite.op U)).hom.toAlgebra
     IsLocalization (nonZeroDivisors Γ(X, U))
       ((X.presheaf.totalQuotientPresheaf).obj (Opposite.op U)) :=
-  _root_.AlgebraicGeometry.isLocalization_totalQuotientPresheaf_obj_of_isAffineOpen X U hU
+  AlgebraicGeometry.isLocalization_totalQuotientPresheaf_obj_of_isAffineOpen X U hU
 
 end Stacks.AlgebraicGeometry.ReducedTotalQuotient

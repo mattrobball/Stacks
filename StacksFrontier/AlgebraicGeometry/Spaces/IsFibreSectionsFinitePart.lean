@@ -67,15 +67,17 @@ rewriting along it fail its motive check.
 * [Stacks Project, Tag 05Y9](https://stacks.math.columbia.edu/tag/05Y9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Z Q : AlgebraicSpaces B S hS}
 
 /-- Pullbacks in presheaves on the big fppf site over `S` (instance search times out without
@@ -99,7 +101,7 @@ variable (x : X ⟶ Z) (z : Z ⟶ Q)
 /-- **The base change `T ×_Q X ⟶ T ×_Q Z` of `x : X ⟶ Z`** along the projection
 `T ×_Q Z ⟶ Z`, written as the comparison of two fibre products over `Q`. -/
 noncomputable def pairAmbientProjection {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : T ⟶ Q.obj) :
-    pullback a (x ≫ z).hom ⟶ pullback a z.hom :=
+    Limits.pullback a (x ≫ z).hom ⟶ Limits.pullback a z.hom :=
   pullback.map a (x ≫ z).hom a z.hom (𝟙 T) x.hom (𝟙 Q.obj) (by simp)
     (by simp [show (x ≫ z).hom = x.hom ≫ z.hom from rfl])
 
@@ -108,7 +110,7 @@ to `T`. -/
 @[simp] theorem pairAmbientProjection_comp_fst {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (a : T ⟶ Q.obj) :
     pairAmbientProjection x z a ≫ pullback.fst a z.hom = pullback.fst a (x ≫ z).hom := by
-  rw [pairAmbientProjection, pullback.map_fst, Category.comp_id]
+  rw [pairAmbientProjection, CategoryTheory.Limits.pullback.map_fst, Category.comp_id]
 
 /-- The second component of `AlgebraicGeometry.Space.pairAmbientProjection` is the projection
 to `X` followed by `x`. -/
@@ -116,7 +118,7 @@ to `X` followed by `x`. -/
     (a : T ⟶ Q.obj) :
     pairAmbientProjection x z a ≫ pullback.snd a z.hom =
       pullback.snd a (x ≫ z).hom ≫ x.hom := by
-  rw [pairAmbientProjection, pullback.map_snd]
+  rw [pairAmbientProjection, CategoryTheory.Limits.pullback.map_snd]
 
 /-- **`T ×_Q X ⟶ T ×_Q Z` is a base change of `x`.** -/
 theorem isPullback_pairAmbientProjection {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : T ⟶ Q.obj) :
@@ -129,13 +131,13 @@ theorem isPullback_pairAmbientProjection {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
 
 /-- The ambient fibre product `T ×_Q Z` of a pair is an algebraic space. -/
 theorem isAlgebraicSpace_pullback_base {T : BigFppfOver B S hS} (a : yoneda.obj T ⟶ Q.obj) :
-    IsAlgebraicSpace B S hS (pullback a z.hom) :=
+    IsAlgebraicSpace B S hS (Limits.pullback a z.hom) :=
   isAlgebraicSpace_pullback B S hS a z.hom (isAlgebraicSpace_yoneda B S hS T) Z.property
     Q.property
 
 /-- The ambient fibre product `T ×_Q X` of a pair is an algebraic space. -/
 theorem isAlgebraicSpace_pullback_total {T : BigFppfOver B S hS} (a : yoneda.obj T ⟶ Q.obj) :
-    IsAlgebraicSpace B S hS (pullback a (x ≫ z).hom) :=
+    IsAlgebraicSpace B S hS (Limits.pullback a (x ≫ z).hom) :=
   isAlgebraicSpace_pullback B S hS a (x ≫ z).hom (isAlgebraicSpace_yoneda B S hS T) X.property
     Q.property
 
@@ -163,7 +165,7 @@ variable {x : X ⟶ Z} {z : Z ⟶ Q} {T : BigFppfOver B S hS}
 /-- **The second component of a pair, read as a morphism `T ×_Q Z ⟶ T ×_Q X`**: the projection
 to `T` on the first component and the second component of the pair on the second. -/
 noncomputable def pairLift (p : RestrictionPair B S hS x z (yoneda.obj T)) :
-    pullback p.base z.hom ⟶ pullback p.base (x ≫ z).hom :=
+    Limits.pullback p.base z.hom ⟶ Limits.pullback p.base (x ≫ z).hom :=
   pullback.lift (pullback.fst p.base z.hom) p.lift (by
     have hover : p.lift ≫ x.hom ≫ z.hom = pullback.snd p.base z.hom ≫ z.hom := by
       rw [← Category.assoc, p.over]
@@ -182,7 +184,7 @@ pair. -/
 
 /-- **`pairLift p` is a section of the base change of `x`.** -/
 theorem pairLift_comp_pairAmbientProjection (p : RestrictionPair B S hS x z (yoneda.obj T)) :
-    pairLift p ≫ pairAmbientProjection x z p.base = 𝟙 (pullback p.base z.hom) := by
+    pairLift p ≫ pairAmbientProjection x z p.base = 𝟙 (Limits.pullback p.base z.hom) := by
   refine pullback.hom_ext ?_ ?_
   · rw [Category.assoc, pairAmbientProjection_comp_fst, pairLift_comp_fst, Category.id_comp]
   · rw [Category.assoc, pairAmbientProjection_comp_snd, ← Category.assoc, pairLift_comp_snd,
@@ -204,7 +206,7 @@ theorem isOpenImmersion_pairLift (hx : IsEtale B S hS x.hom)
 
 /-- **`T ×_Q Z` is isomorphic to the image of `pairLift p` in `T ×_Q X`.** -/
 noncomputable def pairLiftRangeIso (p : RestrictionPair B S hS x z (yoneda.obj T)) :
-    pullback p.base z.hom ≅ (Subfunctor.range (pairLift p)).toFunctor :=
+    Limits.pullback p.base z.hom ≅ (Subfunctor.range (pairLift p)).toFunctor :=
   haveI := mono_pairLift p
   asIso (Subfunctor.toRange (pairLift p))
 
@@ -224,11 +226,11 @@ theorem isOpenImmersion_range_pairLift (hx : IsEtale B S hS x.hom)
     (p : RestrictionPair B S hS x z (yoneda.obj T)) :
     IsOpenImmersion B S hS (Subfunctor.range (pairLift p)).ι := by
   change (MorphismProperty.inverseImage
-    (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf (Subfunctor.range (pairLift p)).ι
   rw [← MorphismProperty.cancel_left_of_respectsIso
     (P := (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf) (pairLiftRangeIso p).hom]
   simpa using isOpenImmersion_pairLift hx p
 
@@ -271,7 +273,7 @@ theorem isFinite_range_pairLift_projection (hz : IsFinite B S hS z.hom)
       Category.id_comp]
   have hpre := MorphismProperty.RespectsIso.precomp
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
     (pairLiftRangeIso p).inv (pullback.fst p.base z.hom) hbase.2
   rw [heq] at hpre
@@ -318,7 +320,7 @@ theorem restrictionPairFinitePart_subspace (hx : IsEtale B S hS x.hom)
 components are related by `hba : b = k ≫ a`. -/
 noncomputable def ambientBaseChangeMap (z : Z ⟶ Q)
     {T₁ T₂ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (k : T₁ ⟶ T₂) (a : T₂ ⟶ Q.obj) (b : T₁ ⟶ Q.obj)
-    (hba : b = k ≫ a) : pullback b z.hom ⟶ pullback a z.hom :=
+    (hba : b = k ≫ a) : Limits.pullback b z.hom ⟶ Limits.pullback a z.hom :=
   pullback.map b z.hom a z.hom k (𝟙 Z.obj) (𝟙 Q.obj) (by rw [hba]; simp) (by simp)
 
 /-- The first component of `AlgebraicGeometry.Space.ambientBaseChangeMap` is the projection to
@@ -327,7 +329,7 @@ noncomputable def ambientBaseChangeMap (z : Z ⟶ Q)
     {T₁ T₂ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (k : T₁ ⟶ T₂) (a : T₂ ⟶ Q.obj) (b : T₁ ⟶ Q.obj)
     (hba : b = k ≫ a) :
     ambientBaseChangeMap z k a b hba ≫ pullback.fst a z.hom = pullback.fst b z.hom ≫ k := by
-  rw [ambientBaseChangeMap, pullback.map_fst]
+  rw [ambientBaseChangeMap, CategoryTheory.Limits.pullback.map_fst]
 
 /-- The second component of `AlgebraicGeometry.Space.ambientBaseChangeMap` is the projection to
 `Z`. -/
@@ -335,7 +337,7 @@ noncomputable def ambientBaseChangeMap (z : Z ⟶ Q)
     {T₁ T₂ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (k : T₁ ⟶ T₂) (a : T₂ ⟶ Q.obj) (b : T₁ ⟶ Q.obj)
     (hba : b = k ≫ a) :
     ambientBaseChangeMap z k a b hba ≫ pullback.snd a z.hom = pullback.snd b z.hom := by
-  rw [ambientBaseChangeMap, pullback.map_snd, Category.comp_id]
+  rw [ambientBaseChangeMap, CategoryTheory.Limits.pullback.map_snd, Category.comp_id]
 
 /-- **The ambient fibre product of a base-changed pair is a base change of the ambient fibre
 product.** -/
@@ -353,7 +355,7 @@ theorem isPullback_ambientBaseChangeMap (z : Z ⟶ Q)
 `h`.** -/
 noncomputable def pairRestrictAmbient {T T' : BigFppfOver B S hS} (h : T' ⟶ T)
     (p : RestrictionPair B S hS x z (yoneda.obj T)) :
-    pullback (RestrictionPair.restrict (yoneda.map h) p).base z.hom ⟶ pullback p.base z.hom :=
+    Limits.pullback (RestrictionPair.restrict (yoneda.map h) p).base z.hom ⟶ Limits.pullback p.base z.hom :=
   ambientBaseChangeMap z (yoneda.map h) p.base
     (RestrictionPair.restrict (yoneda.map h) p).base rfl
 
@@ -465,7 +467,7 @@ theorem restrictionPairFinitePart_injective (hx : IsEtale B S hS x.hom)
   have h1 : ((pairLiftRangeIso (⟨pb, ql, qo⟩ : RestrictionPair B S hS x z _)).hom ≫
         Subfunctor.homOfLe hR.ge) ≫
       (pairLiftRangeIso (⟨pb, pl, po⟩ : RestrictionPair B S hS x z _)).inv =
-      𝟙 (pullback pb z.hom) := by
+      𝟙 (Limits.pullback pb z.hom) := by
     rw [← range_pairLift_ι_comp_pairAmbientProjection
       (⟨pb, pl, po⟩ : RestrictionPair B S hS x z _), ← Category.assoc, hlι,
       pairLift_comp_pairAmbientProjection]
@@ -490,3 +492,4 @@ end FinitePart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

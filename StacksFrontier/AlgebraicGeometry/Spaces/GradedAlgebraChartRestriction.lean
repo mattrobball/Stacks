@@ -98,15 +98,17 @@ them.
 * [Stacks Project, Tag 0FQW](https://stacks.math.columbia.edu/tag/0FQW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite PresheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.PresheafOfModules
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.SheafSymmetricAlgebra
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A heterogeneous equality of local sections is preserved by the universe lift of the
 sections.  The two sides of every law of a graded algebra lie in the pieces of two degrees which
@@ -120,7 +122,7 @@ theorem heq_ulift_up {α β : Type u} {a : α} {b : β} (h : HEq a b) :
 
 section ChartRestriction
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : AlgebraicSpaces B S hS}
 
 /-! ### The restricted pieces, as presheaves of modules on the chart -/
@@ -262,7 +264,7 @@ quasi-coherent on the small étale site of `X` has a quasi-coherent Zariski rest
 chart's scheme, by the étale-to-Zariski direction of Descent, Stacks 03DX, in the form
 `AlgebraicGeometry.Space.isQuasicoherent_restrictToChartScheme`. -/
 theorem chartSheafAlgebra_isQuasicoherent
-    (hA : ∀ n : ℤ, (A.piece n).IsQuasicoherentOnSite) (n : ℤ) :
+    (hA : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (A.piece n))) (n : ℤ) :
     ((chartSheafAlgebra A V).piece n).IsQuasicoherent :=
   isQuasicoherent_restrictToChartScheme B S hS X (A.piece n) (hA n) V
 
@@ -284,7 +286,7 @@ def relativeProjChartAlgebra
       (b : (A.piece j).val.obj W), HEq ((A.mul i j).app W a b) ((A.mul j i).app W b a))
     (hneg : ∀ (n : ℤ), n < 0 → ∀ (W : (SmallEtale B S hS X.obj)ᵒᵖ)
       (y : (A.piece n).val.obj W), y = 0)
-    (hA : ∀ n : ℤ, (A.piece n).IsQuasicoherentOnSite) :
+    (hA : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (A.piece n))) :
     SheafGradedAlgebra (chartScheme V) :=
   toSheafGradedAlgebra (chartSheafAlgebra A V)
     (chartSheafAlgebra_isCommutative A V hcomm)
@@ -298,7 +300,7 @@ theorem relativeProjChartAlgebra_piece
       (b : (A.piece j).val.obj W), HEq ((A.mul i j).app W a b) ((A.mul j i).app W b a))
     (hneg : ∀ (n : ℤ), n < 0 → ∀ (W : (SmallEtale B S hS X.obj)ᵒᵖ)
       (y : (A.piece n).val.obj W), y = 0)
-    (hA : ∀ n : ℤ, (A.piece n).IsQuasicoherentOnSite) (n : ℤ) :
+    (hA : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (A.piece n))) (n : ℤ) :
     (relativeProjChartAlgebra A V hcomm hneg hA).piece n =
       restrictToChartScheme B S hS X.obj X.property (A.piece n) V :=
   rfl
@@ -308,3 +310,4 @@ end ChartRestriction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

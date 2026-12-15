@@ -40,17 +40,19 @@ Proposition 03DX (2) at an arbitrary universe of module sections
 * [Stacks Project, Tag 03FJ](https://stacks.math.columbia.edu/tag/03FJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace SmallEtale
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
   (G : Modules.{u, u + 1} B S hS X.obj X.property)
 
 /-- The slice of the small étale site at a chart has finite limits; local, as in
@@ -108,7 +110,7 @@ theorem moduleSectionsRestrict_smul {V V' : SmallEtale B S hS X.obj} (g : V' ⟶
 
 section Slice
 
-variable {W : SmallEtale B S hS X.obj} [IsAffine (chartScheme W)]
+variable {W : SmallEtale B S hS X.obj} [AlgebraicGeometry.IsAffine (chartScheme W)]
 
 /-- The module structure over the coordinate ring of the terminal object of the slice at `W`. -/
 local instance moduleTerminalOverModuleSections :
@@ -209,13 +211,13 @@ This is cartesianness of `G` on affine charts (Descent, Proposition 03DX (2), at
 universe of module sections), read through `Stacks.RingSquare.tensorMap`, which identifies the
 tensor product over the lifted coordinate ring of `W` that the Amitsur side uses with the tensor
 product over the ring of sections of the structure sheaf over `W`. -/
-theorem bijective_moduleBaseChangeComparisonApp (hG : G.IsQuasicoherentOnSite)
-    (Zo : (Over W)ᵒᵖ) (hZ : IsAffine (chartScheme Zo.unop.left)) :
+theorem bijective_moduleBaseChangeComparisonApp (hG : (SheafOfModules.IsQuasicoherentOnSite G))
+    (Zo : (Over W)ᵒᵖ) (hZ : AlgebraicGeometry.IsAffine (chartScheme Zo.unop.left)) :
     Function.Bijective (moduleBaseChangeComparisonApp B S hS X G Zo).hom := by
   let f : Zo.unop.left ⟶ W := Zo.unop.hom
   have hbij : Function.Bijective (sectionsBaseChange G f) :=
     isCartesianOnAffineCharts_of_isQuasicoherentOnSite_anyUniverse B S hS X.obj X.property G hG
-      W Zo.unop.left ‹IsAffine (chartScheme W)› hZ f
+      W Zo.unop.left ‹AlgebraicGeometry.IsAffine (chartScheme W)› hZ f
   let algWZ : Algebra (chartRing B S hS X.obj X.property W)
       (chartRing B S hS X.obj X.property Zo.unop.left) := chartAlgebra f
   let modWZ : Module (chartRing B S hS X.obj X.property W) (G.val.obj (op Zo.unop.left)) :=
@@ -253,8 +255,8 @@ theorem bijective_moduleBaseChangeComparisonApp (hG : G.IsQuasicoherentOnSite)
 
 /-- **The base-change comparison is an isomorphism at an object of the slice whose chart is
 affine.** -/
-theorem isIso_moduleBaseChangeComparisonApp (hG : G.IsQuasicoherentOnSite)
-    (Zo : (Over W)ᵒᵖ) (hZ : IsAffine (chartScheme Zo.unop.left)) :
+theorem isIso_moduleBaseChangeComparisonApp (hG : (SheafOfModules.IsQuasicoherentOnSite G))
+    (Zo : (Over W)ᵒᵖ) (hZ : AlgebraicGeometry.IsAffine (chartScheme Zo.unop.left)) :
     IsIso (moduleBaseChangeComparisonApp B S hS X G Zo) :=
   (ConcreteCategory.isIso_iff_bijective _).2
     (bijective_moduleBaseChangeComparisonApp B S hS X G hG Zo hZ)
@@ -265,10 +267,10 @@ attribute [local instance] AlgebraicGeometry.Space.SmallEtale.moduleSliceAlgModu
 
 /-- **The Čech cohomology of a quasi-coherent module with sections in the universe of the étale
 charts vanishes in positive degrees on a finite affine covering family of an affine chart.** -/
-theorem isZero_cechCohomology_moduleCoefficients (hG : G.IsQuasicoherentOnSite)
-    {W : SmallEtale B S hS X.obj} (hW : IsAffine (chartScheme W))
+theorem isZero_cechCohomology_moduleCoefficients (hG : (SheafOfModules.IsQuasicoherentOnSite G))
+    {W : SmallEtale B S hS X.obj} (hW : AlgebraicGeometry.IsAffine (chartScheme W))
     (E : PreZeroHypercover.{u + 1} W) (hfin : Finite E.I₀)
-    (haff : ∀ i, IsAffine (chartScheme (E.X i)))
+    (haff : ∀ i, AlgebraicGeometry.IsAffine (chartScheme (E.X i)))
     (hcov : E.sieve₀ ∈ SmallEtale.topology B S hS X.obj W)
     (p : ℕ) (hp : 0 < p) :
     IsZero (Stacks.CechSite.cechCohomology E (moduleCoefficients B S hS X G) p) :=
@@ -284,3 +286,4 @@ end SmallEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

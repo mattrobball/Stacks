@@ -57,6 +57,7 @@ is of that form, and an index below `-1` is handled by the same base case.
 * [Stacks Project, Tag 010Q](https://stacks.math.columbia.edu/tag/010Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory.Limits
@@ -64,28 +65,29 @@ open CategoryTheory.Limits
 universe v v' u u'
 
 namespace CategoryTheory.DeltaFunctor
+open scoped _root_.CategoryTheory
 
-variable {A : Type u} [Category.{v} A] {B : Type u'} [Category.{v'} B] [Abelian A] [Abelian B]
+variable {A : Type u} [CategoryTheory.Category.{v} A] {B : Type u'} [CategoryTheory.Category.{v'} B] [CategoryTheory.Abelian A] [CategoryTheory.Abelian B]
   (F : DeltaFunctor A B) (K : CochainComplex A ℤ) (p : ℕ)
 
 variable (hK : K.Acyclic)
   (hz : ∀ (i : ℤ) (q : ℕ), q ≠ p + 1 → IsZero ((F.functor q).obj (K.X i)))
   (hGE : ∀ i : ℤ, i < 0 → IsZero (K.X i))
-  (hmono : ∀ {X Y : A} (g : X ⟶ Y), Mono g → Mono ((F.functor 0).map g))
+  (hmono : ∀ {X Y : A} (g : X ⟶ Y), CategoryTheory.Mono g → CategoryTheory.Mono ((F.functor 0).map g))
 
 include hK hz hGE in
 /-- The vanishing of `Fᵠ(Zⁱ(K))` above the top degree, by induction on `i` from `i = -1`. -/
 private theorem isZero_functor_cycles_of_gt_aux (q : ℕ) (hq : p + 1 < q) (i : ℤ) :
     IsZero ((F.functor q).obj (K.cycles i)) := by
   have hneg : ∀ (i : ℤ), i < 0 → ∀ q : ℕ, IsZero ((F.functor q).obj (K.cycles i)) :=
-    fun i hi q => Functor.map_isZero _ (IsZero.of_mono (K.iCycles i) (hGE i hi))
+    fun i hi q => CategoryTheory.Functor.map_isZero _ (IsZero.of_mono (K.iCycles i) (hGE i hi))
   rcases lt_or_ge i (-1) with hi | hi
   · exact hneg i (by omega) q
   · induction i, hi using Int.leInduction generalizing q with
     | base => exact hneg _ (by omega) q
     | succ i _ ih =>
-      have hS := K.cyclesShortComplex_shortExact (show (ComplexShape.up ℤ).Rel i (i + 1) from rfl)
-        (hK (i + 1))
+      have hS := (HomologicalComplex.cyclesShortComplex_shortExact K (show (ComplexShape.up ℤ).Rel i (i + 1) from rfl)
+        (hK (i + 1)))
       exact (F.exact_δ₁ hS q).isZero_X₂ ((hz _ q (by omega)).eq_of_src _ _)
         ((ih (q + 1) (by omega)).eq_of_tgt _ _)
 
@@ -111,7 +113,7 @@ theorem isZero_functor_cycles_of_lt :
   | succ q ih =>
     intro hq i
     have hrel : (ComplexShape.up ℤ).Rel i (i + 1) := rfl
-    have hS := K.cyclesShortComplex_shortExact hrel (hK (i + 1))
+    have hS := (HomologicalComplex.cyclesShortComplex_shortExact K hrel (hK (i + 1)))
     exact (F.exact_δ₂ hS q).isZero_X₂ ((ih (by omega) (i + 1)).eq_of_src _ _)
       ((hz i (q + 1) (by omega)).eq_of_tgt _ _)
 
@@ -122,8 +124,8 @@ connecting morphism, and the second stays an epimorphism because `F ᵖ⁺²(Z�
 outgoing one. -/
 theorem shortExact_map_cyclesShortComplex (i j : ℤ) (hij : (ComplexShape.up ℤ).Rel i j) :
     ((HomologicalComplex.cyclesShortComplex K i j).map (F.functor (p + 1))).ShortExact := by
-  have hS := K.cyclesShortComplex_shortExact hij (hK j)
-  refine ShortComplex.ShortExact.mk' (F.exact_map hS (p + 1)) ?_ ?_
+  have hS := (HomologicalComplex.cyclesShortComplex_shortExact K hij (hK j))
+  refine CategoryTheory.ShortComplex.ShortExact.mk' (F.exact_map hS (p + 1)) ?_ ?_
   · exact (F.exact_δ₂ hS p).mono_g
       ((isZero_functor_cycles_of_lt F K p hK hz hmono p le_rfl j).eq_of_src _ _)
   · exact (F.exact_δ₁ hS (p + 1)).epi_f
@@ -140,3 +142,4 @@ theorem acyclic_mapHomologicalComplex_top :
 end CategoryTheory.DeltaFunctor
 
 end
+end Stacks

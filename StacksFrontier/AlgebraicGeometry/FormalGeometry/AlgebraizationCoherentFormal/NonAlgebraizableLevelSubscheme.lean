@@ -90,7 +90,7 @@ immersion of the subscheme and the structure map
 public theorem exists_subschemeIso_levelOpen (n : ℕ) :
     ∃ e : (idealOnOpen (situation k) ^ n).subscheme ≅ (levelOpen k n).toScheme,
       e.hom ≫ levelStructureMap k n = (idealOnOpen (situation k) ^ n).subschemeι :=
-  Scheme.IdealSheafData.exists_subschemeIso_resLE (levelToAmbient k n)
+  AlgebraicGeometry.Scheme.IdealSheafData.exists_subschemeIso_resLE (levelToAmbient k n)
     (preimage_U_levelToAmbient k n) (idealOnOpen_pow_eq_comap_ker k n)
 
 end Stacks.Algebraization.NonAlgebraizableExample

@@ -92,17 +92,19 @@ is a monomorphism in the category of algebraic spaces over `S`. Clause (3) reads
 * [Stacks Project, Tag 06DV](https://stacks.math.columbia.edu/tag/06DV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 namespace AlgebraicStacks
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- **Clause (4) of Stacks 04ZZ.** There are an algebraic space `W`, represented by `𝒲`, and a
@@ -110,15 +112,15 @@ surjective, flat 1-morphism `g : 𝒲 ⟶ 𝒴` locally of finite presentation, 
 `V = 𝒳 ×_𝒴 W` of a 2-fibre product square `Q` over the cospan `(g, f)` is an algebraic space and
 the induced morphism `V ⟶ W` is a monomorphism of algebraic spaces over `S`. -/
 abbrev HasMonomorphicFppfSpaceBaseChange (f : 𝒳 ⟶ 𝒴) : Prop :=
-  ∃ (𝒲 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+  ∃ (𝒲 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hW : IsAlgebraicSpace B S hS W)
     (eW : StacksRepresentableCFG.EquivalenceOver
-      𝒲.val.p (presheafOfCategories (W ⋙ typeToCat)).p)
+      𝒲.val.p (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p)
     (g : 𝒲 ⟶ 𝒴.val), IsSurjectiveFlatLocallyOfFinitePresentation B S hS g ∧
-    ∃ (Q : Bicategory.TwoCommSq g f.hom) (_ : Bicategory.IsTwoFibreProduct Q)
+    ∃ (Q : CategoryTheory.Bicategory.TwoCommSq g f.hom) (_ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
       (V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hV : IsAlgebraicSpace B S hS V)
       (eV : StacksRepresentableCFG.EquivalenceOver
-        Q.pt.val.p (presheafOfCategories (V ⋙ typeToCat)).p),
+        Q.pt.val.p (CategoryTheory.presheafOfCategories (V ⋙ typeToCat)).p),
       Mono (ObjectProperty.homMk (representingMap B S hS Q.pt 𝒲 V W eV eW Q.fst) :
         (⟨V, hV⟩ : AlgebraicSpaces B S hS) ⟶ (⟨W, hW⟩ : AlgebraicSpaces B S hS))
 
@@ -140,10 +142,10 @@ theorem hasMonomorphicFppfSpaceBaseChange_of_isMonomorphism (f : 𝒳 ⟶ 𝒴)
     have h := haprop V yv hyv F hF he
     ⟨h.1, Space.isFlat_of_isSmooth B S hS _ h.2,
       Space.isLocallyOfFinitePresentation_of_isSmooth B S hS h.2⟩
-  let Q : Bicategory.TwoCommSq g f.hom :=
-    CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u} g f.hom
-  have hQ : Bicategory.IsTwoFibreProduct Q :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u} g f.hom
+  let Q : CategoryTheory.Bicategory.TwoCommSq g f.hom :=
+    CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u} g f.hom
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u} g f.hom
   obtain ⟨V, hV, ⟨eV⟩⟩ := exists_isAlgebraicSpace_pt B S hS 𝒳.val 𝒴.val
     (schemeFibredCategory B S hS U) f.hom g hf.1 Q hQ W hW eW
   exact ⟨schemeFibredCategory B S hS U, W, hW, eW, g, hg, Q, hQ, V, hV, eV,
@@ -164,8 +166,8 @@ surjective `W ⟶ 𝒴` by `CategoryTheory.Functor.full_and_faithful_of_full_and
 Representability of `f` is not needed. -/
 theorem full_and_faithful_homFunctor_of_hasMonomorphicFppfSpaceBaseChange (f : 𝒳 ⟶ 𝒴)
     (hf : HasMonomorphicFppfSpaceBaseChange B S hS f) :
-    (CatFiberedInGroupoids.homFunctor f.hom).Full ∧
-      (CatFiberedInGroupoids.homFunctor f.hom).Faithful := by
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Full ∧
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Faithful := by
   obtain ⟨𝒲, W, hW, eW, g, hg, Q, hQ, V, hV, eV, hmono⟩ := hf
   -- the projection `Q.fst : V ⟶ W` is fully faithful, by Stacks 05UK
   have hrep : IsRepresentableByAlgebraicSpaces B S hS Q.fst.hom :=
@@ -176,22 +178,22 @@ theorem full_and_faithful_homFunctor_of_hasMonomorphicFppfSpaceBaseChange (f : �
   obtain ⟨hQfull, hQfaith⟩ := full_and_faithful_homFunctor_of_mono_representingMaps B S hS Q.fst
     hrep fun U y hy F hF he => (Space.mono_hom_iff_mono B S hS _).2 (hrel U y hy F hF he)
   -- so is the first projection of the canonical 2-fibre product
-  let C : Bicategory.TwoCommSq g f.hom :=
-    CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u} g f.hom
-  have hC : Bicategory.IsTwoFibreProduct C :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u} g f.hom
-  let a : Bicategory.TwoCommSq.PreHom Q C := Quotient.out (hC.from Q)
-  let b : Bicategory.TwoCommSq.PreHom C Q := Quotient.out (hQ.from C)
+  let C : CategoryTheory.Bicategory.TwoCommSq g f.hom :=
+    CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u} g f.hom
+  have hC : CategoryTheory.Bicategory.IsTwoFibreProduct C :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u} g f.hom
+  let a : CategoryTheory.Bicategory.TwoCommSq.PreHom Q C := Quotient.out (hC.from Q)
+  let b : CategoryTheory.Bicategory.TwoCommSq.PreHom C Q := Quotient.out (hQ.from C)
   obtain ⟨e₂, -, -⟩ := Quotient.exact (hC.hom_ext (Quotient.mk _ (b.comp a)) (𝟙 C))
   obtain ⟨e₁, -, -⟩ := Quotient.exact (hQ.hom_ext (Quotient.mk _ (a.comp b)) (𝟙 Q))
   have hb : b.hom.hom.toFunctor.IsEquivalence :=
     (CategoryTheory.Equivalence.mk b.hom.hom.toFunctor a.hom.hom.toFunctor
-      (CatFiberedInGroupoids.underlyingIso e₂).symm
-      (CatFiberedInGroupoids.underlyingIso e₁)).isEquivalence_functor
-  have e := (CatFiberedInGroupoids.underlyingIso b.isoFst).symm
+      (CategoryTheory.CatFiberedInGroupoids.underlyingIso e₂).symm
+      (CategoryTheory.CatFiberedInGroupoids.underlyingIso e₁)).isEquivalence_functor
+  have e := (CategoryTheory.CatFiberedInGroupoids.underlyingIso b.isoFst).symm
   -- full faithfulness descends along `g`
-  exact Functor.full_and_faithful_of_full_and_faithful_fst
-    (CatFiberedInGroupoids.homFunctor_comp_p g) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+  exact CategoryTheory.Functor.full_and_faithful_of_full_and_faithful_fst
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
     𝒴.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids 𝒴.property.choose_spec.1.1
     𝒳.property.choose_spec.1.1
     (locallyEssSurjOnFibers_of_isSurjective_isFlat_isLocallyOfFinitePresentation B S hS 𝒲
@@ -217,15 +219,15 @@ Stacks 04Y5), (1) ⟹ (4) is
 theorem isMonomorphism_tfae_of_bootstrap (f : 𝒳 ⟶ 𝒴) :
     List.TFAE
       [IsMonomorphism B S hS f,
-        (CatFiberedInGroupoids.homFunctor f.hom).Full ∧
-          (CatFiberedInGroupoids.homFunctor f.hom).Faithful,
-        (CatFiberedInGroupoids.homFunctor
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Full ∧
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Faithful,
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor
           (relativeDiagonalAlgebraicStacks B S hS f).hom).IsEquivalence,
         HasMonomorphicFppfSpaceBaseChange B S hS f] := by
   tfae_have 1 → 2 := full_and_faithful_homFunctor_of_isMonomorphism B S hS f
-  tfae_have 2 ↔ 3 := TwoFibreProductOver.full_and_faithful_iff_isEquivalence_diagonal
+  tfae_have 2 ↔ 3 := CategoryTheory.TwoFibreProductOver.full_and_faithful_iff_isEquivalence_diagonal
     𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
   tfae_have 2 → 1 := fun h => isMonomorphism_of_full_and_faithful B S hS f h.1 h.2
   tfae_have 1 → 4 := hasMonomorphicFppfSpaceBaseChange_of_isMonomorphism B S hS f
   tfae_have 4 → 2 := full_and_faithful_homFunctor_of_hasMonomorphicFppfSpaceBaseChange B S hS f
@@ -236,3 +238,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

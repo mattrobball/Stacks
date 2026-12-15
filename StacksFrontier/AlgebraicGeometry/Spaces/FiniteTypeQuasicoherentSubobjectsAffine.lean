@@ -37,6 +37,7 @@ an isomorphism.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -48,13 +49,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Terminal
 
@@ -71,7 +73,7 @@ theorem isEtaleChart_mk_inv : IsEtaleChart B S hS V (CostructuredArrow.mk e.inv)
     rwa [h.isoIsPullback_hom_snd _ _ h'] at h2
   have _ : IsIso snd := isIso_of_reflects_iso snd yoneda
   have _ : IsIso ((BigFppfOver.toScheme B S hS).map snd) := inferInstance
-  change Etale ((BigFppfOver.toScheme B S hS).map snd)
+  change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map snd)
   infer_instance
 
 /-- The chart of an algebraic space `V` given by an isomorphism `e : V ≅ yoneda.obj T₀`, with
@@ -99,8 +101,8 @@ theorem toIsoChart_unique {W : SmallEtale B S hS V} (a b : W ⟶ invIsoChart B S
   exact ObjectProperty.hom_ext _ (CostructuredArrow.hom_ext _ _ h₂)
 
 /-- If `T₀` is affine, then the scheme underlying the chart `invIsoChart B S hS e` is affine. -/
-theorem isAffine_isoChart (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
-    IsAffine ((SmallEtale.toOver B S hS V ⋙ BigFppfOver.toScheme B S hS).obj
+theorem isAffine_isoChart (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)) :
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS V ⋙ BigFppfOver.toScheme B S hS).obj
       (invIsoChart B S hS e)) := hT
 
 end Terminal
@@ -145,14 +147,14 @@ theorem isoChartSectionHom_app_one (n : H.val.obj (op (invIsoChart B S hS e)))
 
 /-- The image of a morphism out of the structure sheaf is a finite type quasi-coherent
 subobject. -/
-theorem imageSubobject_unit_mem [H.IsQuasicoherentOnSite]
+theorem imageSubobject_unit_mem [(SheafOfModules.IsQuasicoherentOnSite H)]
     (u : SheafOfModules.unit _ ⟶ H) :
     finiteTypeQuasicoherentSubobjectProperty B S hS V hV H (imageSubobject u) := by
   refine ⟨isQuasicoherentOnSite_image B S hS V hV
     (isClosedUnderKernels_quasicoherentSheaves B S hS V hV
       (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS V hV))
     (isClosedUnderCokernels_quasicoherentSheaves B S hS V hV) u
-    (SheafOfModules.isQuasicoherentOnSite_unit _) inferInstance, ?_⟩
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _) inferInstance, ?_⟩
   have : Epi (factorThruImageSubobject u) := by
     dsimp [factorThruImageSubobject]
     apply epi_comp
@@ -169,7 +171,7 @@ is the whole module. -/
 theorem nonempty_isColimit_finiteTypeQuasicoherentSubobjectCocone_of_isAffineSpace
     {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hV : IsAlgebraicSpace B S hS V)
     (hVa : IsAffineSpace B S hS V) (H : Modules.{u, u} B S hS V hV)
-    [hH : H.IsQuasicoherentOnSite] :
+    [hH : (SheafOfModules.IsQuasicoherentOnSite H)] :
     Nonempty (IsColimit (finiteTypeQuasicoherentSubobjectCocone B S hS V hV H)) := by
   classical
   have hes : EssentiallySmall.{u} (smallEtaleRingedSite B S hS V hV).C := by
@@ -229,3 +231,4 @@ theorem nonempty_isColimit_finiteTypeQuasicoherentSubobjectCocone_of_isAffineSpa
 end AlgebraicGeometry.Space
 
 end
+end Stacks

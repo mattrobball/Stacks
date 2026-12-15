@@ -66,19 +66,21 @@ see the implementation notes of
 * [Stacks Project, Tag 08K2](https://stacks.math.columbia.edu/tag/08K2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
-open AlgebraicGeometry.Space.QuasiCoherentDescent (pullbackComparison)
+open _root_.Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent (pullbackComparison)
 
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : CoherentSituation B S hS)
 
 /-- The two conditions on a module on `X_T` beyond finite presentation which make it, with `T`, an
@@ -112,7 +114,7 @@ def FlatProperSupportDescends : Prop :=
     (_ : β.left = eqToHom hA₀ ≫ ((BigAffineFppf.inclusion B S hS).mapCone c).π.app k.left)
     (Q : Modules.{u, u} B S hS (D.space ((D.stageTestSystem E g).obj k)).obj
       (D.space ((D.stageTestSystem E g).obj k)).property)
-    (_ : Q.IsFinitePresentationOnSite)
+    (_ : (SheafOfModules.IsFinitePresentationOnSite Q))
     (_ : (modulePullback B S hS (D.relativeMap β)).obj Q ≅ A₀.F),
     ∃ (j : Over i) (e : j ⟶ k), D.IsFlatWithProperSupport ((D.stageTestSystem E g).obj j)
       ((modulePullback B S hS (D.relativeMap ((D.stageTestSystem E g).map e))).obj Q)
@@ -274,7 +276,7 @@ theorem descentObj_coherent (hY : IsLocallyOfFinitePresentation B S hS (terminal
       properSupport := hfps.2 }
   let δ : CoherentHom A₀ xi :=
     { base := cT.π.app j
-      fibre := (pullbackComparison B S hS (D.relativeMap (cT.π.app j))
+      fibre := (QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap (cT.π.app j))
           (D.relativeMap ((D.stageTestSystem E g).map e)) (D.relativeMap (cT.π.app k))
           (D.relativeMap_cone_comp _ cT e) Q).inv ≫ α.inv
       isIso_fibre := inferInstance }
@@ -288,3 +290,4 @@ end Descent
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

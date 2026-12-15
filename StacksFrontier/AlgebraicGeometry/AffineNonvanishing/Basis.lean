@@ -38,13 +38,15 @@ instance and no transparency option is needed here.
 * [Stacks Project, Tag 01PV](https://stacks.math.columbia.edu/tag/01PV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 open Stacks.SheafOfModules Stacks.SheafOfModules.Invertible
 
@@ -82,3 +84,4 @@ public theorem isBasis_affine_nonvanishingOpens
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

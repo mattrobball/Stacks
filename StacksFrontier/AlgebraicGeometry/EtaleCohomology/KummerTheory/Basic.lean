@@ -56,8 +56,9 @@ type of pair isomorphisms is empty.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry MonoidalCategory
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible
   tensorLeftFunctorUniversal tensorLeftFunctor_isEquivalence)
 open Stacks.SheafOfModules.Invertible
 open Stacks.SheafOfModules (terminalSectionToEnd terminalSectionToEnd_apply)
@@ -846,8 +847,8 @@ end AlgebraicGeometry
 /-! ### Kummer theory: further declarations -/
 
 @[expose] public section
-open CategoryTheory AlgebraicGeometry MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible
+open _root_.CategoryTheory AlgebraicGeometry _root_.AlgebraicGeometry MonoidalCategory
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible
   tensorLeftFunctorUniversal tensorLeftFunctor_isEquivalence)
 open Stacks.SheafOfModules.Invertible
 open Stacks.SheafOfModules (terminalSectionToEnd terminalSectionToEnd_apply)
@@ -879,8 +880,8 @@ end AlgebraicGeometry
 end
 
 @[expose] public section
-open CategoryTheory AlgebraicGeometry MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible
+open _root_.CategoryTheory AlgebraicGeometry _root_.AlgebraicGeometry MonoidalCategory
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible
   tensorLeftFunctorUniversal tensorLeftFunctor_isEquivalence)
 open Stacks.SheafOfModules.Invertible
 open Stacks.SheafOfModules (terminalSectionToEnd terminalSectionToEnd_apply)
@@ -906,8 +907,8 @@ end AlgebraicGeometry
 end
 
 @[expose] public section
-open CategoryTheory AlgebraicGeometry MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible
+open _root_.CategoryTheory AlgebraicGeometry _root_.AlgebraicGeometry MonoidalCategory
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible
   tensorLeftFunctorUniversal tensorLeftFunctor_isEquivalence)
 open Stacks.SheafOfModules.Invertible
 open Stacks.SheafOfModules (terminalSectionToEnd terminalSectionToEnd_apply)
@@ -932,8 +933,8 @@ end AlgebraicGeometry
 end
 
 @[expose] public section
-open CategoryTheory AlgebraicGeometry MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible
+open _root_.CategoryTheory AlgebraicGeometry _root_.AlgebraicGeometry MonoidalCategory
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible
   tensorLeftFunctorUniversal tensorLeftFunctor_isEquivalence)
 open Stacks.SheafOfModules.Invertible
 open Stacks.SheafOfModules (terminalSectionToEnd terminalSectionToEnd_apply)
@@ -958,8 +959,8 @@ end AlgebraicGeometry
 end
 
 @[expose] public section
-open CategoryTheory AlgebraicGeometry MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible
+open _root_.CategoryTheory AlgebraicGeometry _root_.AlgebraicGeometry MonoidalCategory
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible
   tensorLeftFunctorUniversal tensorLeftFunctor_isEquivalence)
 open Stacks.SheafOfModules.Invertible
 open Stacks.SheafOfModules (terminalSectionToEnd terminalSectionToEnd_apply)
@@ -979,8 +980,8 @@ end AlgebraicGeometry
 end
 
 @[expose] public section
-open CategoryTheory AlgebraicGeometry MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible
+open _root_.CategoryTheory AlgebraicGeometry _root_.AlgebraicGeometry MonoidalCategory
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible
   tensorLeftFunctorUniversal tensorLeftFunctor_isEquivalence)
 open Stacks.SheafOfModules.Invertible
 open Stacks.SheafOfModules (terminalSectionToEnd terminalSectionToEnd_apply)
@@ -1017,8 +1018,8 @@ end AlgebraicGeometry
 end
 
 @[expose] public section
-open CategoryTheory AlgebraicGeometry MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible
+open _root_.CategoryTheory AlgebraicGeometry _root_.AlgebraicGeometry MonoidalCategory
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible
   tensorLeftFunctorUniversal tensorLeftFunctor_isEquivalence)
 open Stacks.SheafOfModules.Invertible
 open Stacks.SheafOfModules (terminalSectionToEnd terminalSectionToEnd_apply)
@@ -1056,8 +1057,8 @@ end AlgebraicGeometry
 end
 
 @[expose] public section
-open CategoryTheory AlgebraicGeometry MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible
+open _root_.CategoryTheory AlgebraicGeometry _root_.AlgebraicGeometry MonoidalCategory
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible
   tensorLeftFunctorUniversal tensorLeftFunctor_isEquivalence)
 open Stacks.SheafOfModules.Invertible
 open Stacks.SheafOfModules (terminalSectionToEnd terminalSectionToEnd_apply)
@@ -1094,8 +1095,8 @@ end AlgebraicGeometry
 end
 
 @[expose] public section
-open CategoryTheory AlgebraicGeometry MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible
+open _root_.CategoryTheory AlgebraicGeometry _root_.AlgebraicGeometry MonoidalCategory
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible
   tensorLeftFunctorUniversal tensorLeftFunctor_isEquivalence)
 open Stacks.SheafOfModules.Invertible
 namespace AlgebraicGeometry
@@ -1126,3 +1127,4 @@ public theorem tensorPowerMap_trans_eq {S : Scheme.{u}}
 
 end AlgebraicGeometry
 end
+end Stacks

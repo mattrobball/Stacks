@@ -26,15 +26,17 @@ the stalks of the two sites at a geometric point.
   identification.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The inclusion of a big étale site sends the identity of a contained scheme to the identity. -/
 public theorem inclusion_map_id_of_contains : B.inclusion.map (𝟙 (B.obj S hS)) = 𝟙 S :=
@@ -65,10 +67,10 @@ public theorem preservesPullbacks_toEtaleSite :
     PreservesLimitsOfShape WalkingCospan (SmallEtale.toEtaleSite B S hS) :=
   have : PreservesLimitsOfShape WalkingCospan
       (SmallEtale.toEtaleSite B S hS ⋙
-        Scheme.Etale.forget S ⋙ CategoryTheory.Over.forget S) :=
+        AlgebraicGeometry.Scheme.Etale.forget S ⋙ CategoryTheory.Over.forget S) :=
     inferInstanceAs (PreservesLimitsOfShape WalkingCospan (SmallEtale.toScheme B S hS))
   preservesLimitsOfShape_of_reflects_of_preserves (SmallEtale.toEtaleSite B S hS)
-    (Scheme.Etale.forget S ⋙ CategoryTheory.Over.forget S)
+    (AlgebraicGeometry.Scheme.Etale.forget S ⋙ CategoryTheory.Over.forget S)
 
 /-- The inclusion into Mathlib's small étale site preserves finite limits. -/
 public theorem preservesFiniteLimits_toEtaleSite :
@@ -89,7 +91,7 @@ variable (s : GeometricPoint S)
 /-- The fibre of Mathlib's point at a geometric point, restricted along the inclusion, is the
 bounded site's own fibre. -/
 public def toEtaleSiteFiberIso :
-    SmallEtale.toEtaleSite B S hS ⋙ (Scheme.pointSmallEtale s.hom).fiber ≅
+    SmallEtale.toEtaleSite B S hS ⋙ (AlgebraicGeometry.Scheme.pointSmallEtale s.hom).fiber ≅
       geometricPointFiber B S hS s :=
   NatIso.ofComponents (fun U ↦ Equiv.toIso
     { toFun f := ⟨f.left, Over.w f⟩
@@ -111,10 +113,10 @@ through the identification of the two sheaf categories, is the bounded site's ow
 stalk functor at that point. -/
 public def sheafEquivCompSheafFiberIso :
     (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{w} Λ)).functor ⋙
-        (Scheme.pointSmallEtale s.hom).sheafFiber ≅
+        (AlgebraicGeometry.Scheme.pointSmallEtale s.hom).sheafFiber ≅
       etaleModuleStalkFunctor B X Λ s :=
   sheafFiberIsoOfAdjOfFiberIso (geometricSitePoint B X s)
-    (Scheme.pointSmallEtale s.hom) (SmallEtale.toEtaleSite B X.obj X.property)
+    (AlgebraicGeometry.Scheme.pointSmallEtale s.hom) (SmallEtale.toEtaleSite B X.obj X.property)
     (toEtaleSiteFiberIso B X.obj X.property s)
     (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{w} Λ)).toAdjunction
 
@@ -122,7 +124,7 @@ public def sheafEquivCompSheafFiberIso :
 public theorem finite_sheafFiber_sheafEquiv
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))
     (hF : Module.Finite Λ ((etaleModuleStalkFunctor B X Λ s).obj F)) :
-    Module.Finite Λ (((Scheme.pointSmallEtale s.hom).sheafFiber (A := ModuleCat.{w} Λ)).obj
+    Module.Finite Λ (((AlgebraicGeometry.Scheme.pointSmallEtale s.hom).sheafFiber (A := ModuleCat.{w} Λ)).obj
       ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{w} Λ)).functor.obj F)) :=
   Module.Finite.equiv ((sheafEquivCompSheafFiberIso B X Λ s).app F).symm.toLinearEquiv
 
@@ -131,3 +133,4 @@ end Modules
 end AlgebraicGeometry
 
 end
+end Stacks

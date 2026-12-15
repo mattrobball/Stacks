@@ -81,7 +81,6 @@ by `rfl` because its two sides are genuinely defeq — is its first piece.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.Sites.InverseSystem
 
 universe v u w t s
 
@@ -95,7 +94,7 @@ transport along the induced equality of composites.
 This is what makes a chain of direct-image comparisons telescope: the comparisons of
 `CategoryTheory.Functor.sheafPushforwardContinuous` are built from
 `...sheafPushforwardContinuousIso`, whose components are exactly such whiskerings. -/
-public theorem whiskerRight_natTransOp_eqToHom {A : Type*} [Category A] {B : Type*} [Category B]
+public theorem _root_.Stacks.CategoryTheory.whiskerRight_natTransOp_eqToHom {A : Type*} [Category A] {B : Type*} [Category B]
     {E : Type*} [Category E] {u u' : A ⥤ B} (h : u = u') (P : Bᵒᵖ ⥤ E) :
     Functor.whiskerRight (NatTrans.op (eqToHom h)) P =
       eqToHom (congrArg (fun v : A ⥤ B => v.op ⋙ P) h.symm) := by
@@ -106,7 +105,7 @@ public theorem whiskerRight_natTransOp_eqToHom {A : Type*} [Category A] {B : Typ
 this for no coefficient category; it is the second rewrite a chain of direct-image comparisons
 needs in order to telescope, the comparisons being `eqToHom`s of sheaves whose presheaf maps the
 computation sees. -/
-public theorem Sheaf.eqToHom_hom {C : Type*} [Category C] {J : GrothendieckTopology C}
+public theorem _root_.Stacks.CategoryTheory.Sheaf.eqToHom_hom {C : Type*} [Category C] {J : GrothendieckTopology C}
     {A : Type*} [Category A] {S S' : Sheaf J A} (h : S = S') :
     (eqToHom h : S ⟶ S').hom = eqToHom (congrArg (fun T : Sheaf J A => T.obj) h) := by
   subst h
@@ -120,7 +119,7 @@ Mathlib has `CategoryTheory.Functor.whiskerLeft_twice` for the interchange of tw
 `whiskerLeft_eqToHom` for an `eqToHom` in the *transformation* argument, but nothing for an
 equality in the *functor* argument; that is what an inverse system of sites needs, its `comp` and
 `id_map` being equalities of transition functors. -/
-public theorem whiskerLeft_congr {A : Type*} [Category A] {B : Type*} [Category B]
+public theorem _root_.Stacks.CategoryTheory.whiskerLeft_congr {A : Type*} [Category A] {B : Type*} [Category B]
     {E : Type*} [Category E] {F F' : A ⥤ B} (h : F = F') {G G' : B ⥤ E} (α : G ⟶ G') :
     Functor.whiskerLeft F α =
       eqToHom (congrArg (fun v : A ⥤ B => v ⋙ G) h) ≫ Functor.whiskerLeft F' α ≫
@@ -137,7 +136,7 @@ combination is what a consumer wants: `whiskerLeft_twice` alone introduces
 `CategoryTheory.Functor.associator`s, whose components are identities but which are not
 syntactically `𝟙` as natural transformations, so a goal carrying them does not close by rewriting.
 -/
-public theorem whiskerLeft_whiskerLeft_congr {A : Type*} [Category A] {B : Type*} [Category B]
+public theorem _root_.Stacks.CategoryTheory.whiskerLeft_whiskerLeft_congr {A : Type*} [Category A] {B : Type*} [Category B]
     {E : Type*} [Category E] {Z : Type*} [Category Z] {F : A ⥤ B} {G : B ⥤ E} {H : A ⥤ E}
     (h : F ⋙ G = H) {X Y : E ⥤ Z} (α : X ⟶ Y) :
     Functor.whiskerLeft F (Functor.whiskerLeft G α) =
@@ -151,7 +150,7 @@ end CategoryTheory
 
 namespace Stacks.WeakSites.ColimitSiteCohomology
 
-open InverseSystemOfFiniteSites
+open InverseSystemOfFiniteSites _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites
 
 variable (D : InverseSystemOfFiniteSites.{v, u, w})
 
@@ -204,7 +203,7 @@ public theorem pushforwardTransition_id_eqToHom (j : D.I) :
           G.obj (F.obj j))
         (abelianSheafPushforward_id.{v, u, w, t} D j).symm) := by
   apply Sheaf.hom_ext
-  rw [pushforwardTransition_hom, transition_id_eq, Sheaf.eqToHom_hom]
+  rw [pushforwardTransition_hom, transition_id_eq, CategoryTheory.Sheaf.eqToHom_hom]
   rfl
 
 /-- The arrow of the pushed-down diagram attached to `f : B ⟶ A` in `Over i`: the transition of
@@ -246,7 +245,7 @@ public theorem pushforwardTransition_comp_eqToHom {i j k : D.I} (a : i ⟶ j) (b
           G.obj (F.obj i))
         (abelianSheafPushforward_comp.{v, u, w, t} D a b))).hom
   rw [transition_comp_eq]
-  simp only [abelianSheafPushforward_map_hom, pushforwardTransition_hom, Sheaf.eqToHom_hom,
+  simp only [abelianSheafPushforward_map_hom, pushforwardTransition_hom, CategoryTheory.Sheaf.eqToHom_hom,
     Category.assoc]
   rfl
 
@@ -343,7 +342,7 @@ public theorem sheafHomMk_leg_eq (hι : IsCompatible.{v, u, w, t} D uC hu F 𝒢
   change ι j = _
   rw [hι a]
   simp only [ObjectProperty.FullSubcategory.comp_hom, pushforwardTransition_hom,
-    abelianSheafPushforward_map_hom, Sheaf.eqToHom_hom]
+    abelianSheafPushforward_map_hom, CategoryTheory.Sheaf.eqToHom_hom]
   rfl
 
 /-- **The legs of the pushed-down diagram are compatible with its arrows.** For `f : B ⟶ A` in
@@ -394,7 +393,7 @@ sheaf.** `Sheaf.Γ` of `pushedSystemLeg` lands in `Γ_i((uC i)_* 𝒢)`; one app
 (`InverseSystemOfFiniteSites.exists_isMorphismOfSites_sections_pullback_of_colimit`) supplies it
 for the functors to the colimit site. -/
 public def pushedSystemGammaLeg
-    (hM : ∀ j, (uC j).IsMorphismOfSites (Dn.J j) K.toGrothendieck) (i : Dn.I) (A : Over i) :
+    (hM : ∀ j, (CategoryTheory.Functor.IsMorphismOfSites (uC j) (Dn.J j) K.toGrothendieck)) (i : Dn.I) (A : Over i) :
     (Sheaf.Γ (Dn.J i) (Ab.{max u v w})).obj
         ((abelianSheafPushforward.{v, u, max u v w, max u v w} Dn A.hom).obj (Fn.obj A.left)) ⟶
       (Sheaf.Γ K.toGrothendieck (Ab.{max u v w})).obj 𝒢 :=
@@ -410,7 +409,7 @@ The compatibility of the legs with the diagram is no longer carried: it is
 presentation's own `IsCompatible` for the family `ι`, which a consumer has as the first component
 of `IsColimitPresentation`. -/
 public def pushedSystemGammaCocone
-    (hM : ∀ j, (uC j).IsMorphismOfSites (Dn.J j) K.toGrothendieck)
+    (hM : ∀ j, (CategoryTheory.Functor.IsMorphismOfSites (uC j) (Dn.J j) K.toGrothendieck))
     (hι : IsCompatible.{v, u, max u v w, max u v w} Dn uC hu Fn 𝒢.obj ι)
     (i : Dn.I) :
     Cocone (pushedSystemDiagram.{v, u, max u v w, max u v w} Dn Fn i ⋙
@@ -484,12 +483,12 @@ factorisations equal does not help either — both are maps into the same limit,
 `CategoryTheory.Limits.IsLimit.hom_ext` reduces that equality to the very compatibility at
 issue. -/
 public def pushedSystemGammaRho
-    (hM : ∀ j, (uC j).IsMorphismOfSites (Dn.J j) K.toGrothendieck) (i : Dn.I) {n : Dn.I}
+    (hM : ∀ j, (CategoryTheory.Functor.IsMorphismOfSites (uC j) (Dn.J j) K.toGrothendieck)) (i : Dn.I) {n : Dn.I}
     (a : n ⟶ i) :
     (Sheaf.Γ (Dn.J n) (Ab.{max u v w})).obj (Fn.obj n) ⟶
       (Sheaf.Γ K.toGrothendieck (Ab.{max u v w})).obj 𝒢 :=
   letI := Dn.continuous a
-  Sheaf.ΓPushforwardComparison (Dn.u a) (Dn.J i) (Dn.J n) (Ab.{max u v w}) (Fn.obj n) ≫
+  CategoryTheory.Sheaf.ΓPushforwardComparison (Dn.u a) (Dn.J i) (Dn.J n) (Ab.{max u v w}) (Fn.obj n) ≫
     pushedSystemGammaLeg Dn uC hu K 𝒢 Fn ι hM i (Over.mk a)
 
 /-- **The level half of the restriction compatibility of `pushedSystemGammaRho`.** Restricting to
@@ -506,7 +505,7 @@ Mathlib's `CategoryTheory.Sheaf.ΓRes_naturality` followed by
 public theorem ΓRes_pushforwardComparison_pushedSystemLeg (i : Dn.I) (A : Over i)
     (V : Dn.C i) :
     letI := Dn.continuous A.hom
-    Sheaf.ΓPushforwardComparison (Dn.u A.hom) (Dn.J i) (Dn.J A.left) (Ab.{max u v w})
+    CategoryTheory.Sheaf.ΓPushforwardComparison (Dn.u A.hom) (Dn.J i) (Dn.J A.left) (Ab.{max u v w})
           (Fn.obj A.left) ≫
         (Sheaf.Γ (Dn.J i) (Ab.{max u v w})).map
             (pushedSystemLeg.{v, u, max u v w, max u v w} Dn Fn uC hu K 𝒢 ι i A) ≫
@@ -519,7 +518,7 @@ public theorem ΓRes_pushforwardComparison_pushedSystemLeg (i : Dn.I) (A : Over 
   have key : ∀ f : ((Dn.u A.hom).sheafPushforwardContinuous (Ab.{max u v w}) (Dn.J i)
         (Dn.J A.left)).obj (Fn.obj A.left) ⟶
       ((uC i).sheafPushforwardContinuous (Ab.{max u v w}) (Dn.J i) K.toGrothendieck).obj 𝒢,
-      Sheaf.ΓPushforwardComparison (Dn.u A.hom) (Dn.J i) (Dn.J A.left) (Ab.{max u v w})
+      CategoryTheory.Sheaf.ΓPushforwardComparison (Dn.u A.hom) (Dn.J i) (Dn.J A.left) (Ab.{max u v w})
             (Fn.obj A.left) ≫
           (Sheaf.Γ (Dn.J i) (Ab.{max u v w})).map f ≫
             Sheaf.ΓRes
@@ -527,7 +526,7 @@ public theorem ΓRes_pushforwardComparison_pushedSystemLeg (i : Dn.I) (A : Over 
                 K.toGrothendieck).obj 𝒢) (op V) =
         Sheaf.ΓRes (Fn.obj A.left) (op ((Dn.u A.hom).obj V)) ≫ f.hom.app (op V) := by
     intro f
-    rw [Sheaf.ΓRes_naturality, ← Category.assoc, Sheaf.ΓRes_ΓPushforwardComparison]
+    rw [Sheaf.ΓRes_naturality, ← Category.assoc, CategoryTheory.Sheaf.ΓRes_ΓPushforwardComparison]
     rfl
   exact key _
 

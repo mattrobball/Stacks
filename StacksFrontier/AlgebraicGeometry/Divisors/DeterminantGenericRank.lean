@@ -51,21 +51,23 @@ not the constancy of the generic rank.
 * [Stacks Project, Tag 0B3T](https://stacks.math.columbia.edu/tag/0B3T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.SheafOfModules.SheafHomStalk
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The trivialization of a module which is finite locally free of rank `r` over a nonempty
 open of an integral scheme, read at the generic point, where it lies in the one spelling of the
 stalk that the rest of this development uses. -/
-theorem nonempty_stalkLinearEquiv_fin_genericPoint [IsIntegral X] (F : X.Modules)
+theorem nonempty_stalkLinearEquiv_fin_genericPoint [AlgebraicGeometry.IsIntegral X] (F : X.Modules)
     (U : X.Opens) (r : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (F.over U) r] (hU : ∃ x : X, x ∈ U) :
     Nonempty (F.presheaf.stalk (genericPoint X) ≃ₗ[(X.presheaf.stalk (genericPoint X) : Type u)]
@@ -75,7 +77,7 @@ theorem nonempty_stalkLinearEquiv_fin_genericPoint [IsIntegral X] (F : X.Modules
 
 /-- The stalk at the generic point of a module which is finite locally free over a nonempty
 open is a finite module over the function field. -/
-theorem finite_stalk_genericPoint_of_isFiniteLocallyFreeOfRank_over [IsIntegral X]
+theorem finite_stalk_genericPoint_of_isFiniteLocallyFreeOfRank_over [AlgebraicGeometry.IsIntegral X]
     (F : X.Modules) (U : X.Opens) (r : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (F.over U) r] (hU : ∃ x : X, x ∈ U) :
     Module.Finite (X.presheaf.stalk (genericPoint X)) (F.presheaf.stalk (genericPoint X)) :=
@@ -84,7 +86,7 @@ theorem finite_stalk_genericPoint_of_isFiniteLocallyFreeOfRank_over [IsIntegral 
 /-- **The stalk at the generic point of an integral scheme of a module which is finite locally
 free of rank `r` over a nonempty open has dimension `r` over the function field.** The generic
 point lies in every nonempty open, so the trivialization is available there. -/
-theorem finrank_stalk_genericPoint_eq_of_isFiniteLocallyFreeOfRank_over [IsIntegral X]
+theorem finrank_stalk_genericPoint_eq_of_isFiniteLocallyFreeOfRank_over [AlgebraicGeometry.IsIntegral X]
     (F : X.Modules) (U : X.Opens) (r : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (F.over U) r] (hU : ∃ x : X, x ∈ U) :
     Module.finrank (X.presheaf.stalk (genericPoint X))
@@ -95,7 +97,7 @@ theorem finrank_stalk_genericPoint_eq_of_isFiniteLocallyFreeOfRank_over [IsInteg
 /-- **The rank of the torsion-free quotient of the stalk is the generic rank, at every point.**
 This is the shape of the hypotheses `hr` and `hr'` of
 `AlgebraicGeometry.exists_pow_le_min_tensorIso_detMap`. -/
-theorem finrank_quotient_torsion_stalk_eq_of_isFiniteLocallyFreeOfRank_over [IsIntegral X]
+theorem finrank_quotient_torsion_stalk_eq_of_isFiniteLocallyFreeOfRank_over [AlgebraicGeometry.IsIntegral X]
     (F : X.Modules) [F.IsQuasicoherent] (U : X.Opens) (r : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (F.over U) r] (hU : ∃ x : X, x ∈ U)
     (x : X) :
@@ -107,7 +109,7 @@ theorem finrank_quotient_torsion_stalk_eq_of_isFiniteLocallyFreeOfRank_over [IsI
 
 /-- The previous statement in the `ringStalk`/`modStalk` spelling, the one in which
 `AlgebraicGeometry.exists_pow_le_min_tensorIso_detMap` reads its rank hypotheses. -/
-theorem finrank_quotient_torsion_modStalk_eq_of_isFiniteLocallyFreeOfRank_over [IsIntegral X]
+theorem finrank_quotient_torsion_modStalk_eq_of_isFiniteLocallyFreeOfRank_over [AlgebraicGeometry.IsIntegral X]
     (F : X.Modules) [F.IsQuasicoherent] (U : X.Opens) (r : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (F.over U) r] (hU : ∃ x : X, x ∈ U)
     (x : X) :
@@ -118,3 +120,4 @@ theorem finrank_quotient_torsion_modStalk_eq_of_isFiniteLocallyFreeOfRank_over [
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

@@ -25,6 +25,7 @@ functor.  Then `Φ(E) ⊗ᴸ Φ(K) ≅ Φ(E ⊗ᴸ_A K)`, naturally in `E` and `
   bifunctors `Φ(-) ⊗ᴸ Φ(-) ≅ Φ(- ⊗ᴸ_A -)`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedStalkFunctor
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -32,12 +33,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 
 namespace CochainComplex.DerivedTensor
+open scoped _root_.CochainComplex
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -45,7 +47,7 @@ variable (R : Type u) [CommRing R]
 
 /-- The K-flat complexes of `R`-modules. -/
 abbrev kFlatModuleComplexes : ObjectProperty (CochainComplex (ModuleCat.{u} R) ℤ) :=
-  ObjectProperty.complexSubcategory
+  CategoryTheory.ObjectProperty.complexSubcategory
     (CochainComplex.KFlatBifunctor.kFlatObjects (curriedTensor (ModuleCat.{u} R)))
 
 /-- The K-flat complexes of `R`-modules, in `D(R)`. -/
@@ -61,11 +63,12 @@ abbrev kFlatModuleComplexQuasiIso : MorphismProperty (kFlatModuleComplexes R).Fu
 quasi-isomorphisms between them (Stacks 06Y4 supplies the resolutions). -/
 instance kFlatModuleComplexQ_isLocalization :
     (kFlatModuleComplexQ R).IsLocalization (kFlatModuleComplexQuasiIso R) :=
-  ObjectProperty.ι_comp_Q_isLocalization _
+  CategoryTheory.ObjectProperty.ι_comp_Q_isLocalization _
 
 end CochainComplex.DerivedTensor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -73,7 +76,7 @@ attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preserves
 
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### K-flatness at the geometric points -/
 
@@ -99,9 +102,9 @@ variable (B S hS) in
 /-- **The associated complex of a K-flat complex is K-flat.**  For a K-flat complex `P` of
 `A`-modules, the stalk of `P^~` at a geometric point `x̄` is `P ⊗_A 𝒪_{x̄}`, which is K-flat. -/
 theorem isKFlat_representedAffineToposAssociated (U : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (P : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ)
-    (hP : P.KFlat) :
+    (hP : (Stacks.CochainComplex.KFlat P)) :
     Stacks.SheafOfModules.IsKFlat
       (smallEtaleRingedSite B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)).O
       (((representedAffineToposAssociated B S hS U).mapHomologicalComplex
@@ -114,7 +117,7 @@ theorem isKFlat_representedAffineToposAssociated (U : BigFppfOver B S hS)
 
 section Tensor
 
-variable (B S hS) (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable (B S hS) (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 /-- At `M = A` the isomorphism `(A ⊗_A N)^~ ≅ A^~ ⊗ N^~` is the left unitor followed by the unit
 constraint `N^~ ≅ A^~ ⊗ N^~`. -/
@@ -164,7 +167,7 @@ theorem representedAffineAssociatedTensorIso_hom_naturality_right
           ((representedAffineAssociated B S hS U).map g) := by
   have := (representedAffineAssociatedAdjunction B S hS U).leftAdjoint_preservesColimits
   have : PreservesColimitsOfSize.{u, u}
-      (tensorRight N : ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) ⥤ _) :=
+      (MonoidalCategory.tensorRight N : ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) ⥤ _) :=
     preservesColimits_of_natIso (BraidedCategory.tensorLeftIsoTensorRight N)
   have h : Functor.whiskerRight ((tensoringRight _).map g) (representedAffineAssociated B S hS U) ≫
       (representedAffineAssociatedTensorIso B S hS U N').hom =
@@ -592,3 +595,4 @@ end Tensor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -72,15 +72,17 @@ the pullback of modules.
 * [Stacks Project, Tag 0FQW](https://stacks.math.columbia.edu/tag/0FQW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U X Z ZU : AlgebraicSpaces B S hS}
 
 /-! ### The comparison of the two inverse images around a commutative square -/
@@ -166,3 +168,4 @@ theorem conormalAlgebra_piece_one_etaleRestriction (iU : ZU ⟶ U) (i : Z ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

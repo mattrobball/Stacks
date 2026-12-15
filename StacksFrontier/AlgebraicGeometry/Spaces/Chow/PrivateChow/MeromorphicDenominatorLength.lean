@@ -26,24 +26,26 @@ the lengths taken at a geometric point over `ξ`.
   the order of vanishing of `t` along `Z` is `length_ξ(ℒ / t 𝓘) - length_ξ(𝒪_X / 𝓘)`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_structureSheaf
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS) (hdec : IsDecentSpace B S hS X.obj)
   (hInt : IsIntegralSpace B S hS X.obj)
-  (hN : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+  (hN : HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
   (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS X, localRingDimension B S hS z = 0)
   (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj)
   (L : Modules.{u, u} B S hS X.obj X.property) (hL : IsInvertibleModule X L)
@@ -68,7 +70,7 @@ theorem toNat_geometricLength_numeratorQuotient_sub_eq_orderOfVanishingSection
         Ring.KrullDimLE 1 ↥(W.genericHenselianLocalRing B S hS X.property hdec) := fun W =>
       W.krullDimLE_genericHenselianLocalRing B S hS X.property hdec hInt hN
     haveI : Fact (HasEtaleLocalProperty B S hS X.obj
-        (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y)) :=
+        (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y)) :=
       ⟨hN⟩
     ((geometricLength B S hS X xbar (meromorphicNumeratorQuotient B S hS X L t
         (Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _ hL))).toNat : ℤ) -
@@ -77,7 +79,7 @@ theorem toNat_geometricLength_numeratorQuotient_sub_eq_orderOfVanishingSection
       orderOfVanishingSection.{u, u} B S hS X.property hdec Z L t
         (Z.canonicalLocalRatio B S hS X.property hdec L hL hInt hN) := by
   have hL' := Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _ hL
-  have : Fact (HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y)) :=
+  have : Fact (HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y)) :=
     ⟨hN⟩
   obtain ⟨V, hV, v, e, hc, hf, -, -, -, hv, hcu, -⟩ :=
     exists_affine_chart_isUnit_chartRatio B S hS X hwa hfin L L hL hL t ht t ht
@@ -91,10 +93,10 @@ theorem toNat_geometricLength_numeratorQuotient_sub_eq_orderOfVanishingSection
     isCoherent_cokernel B S hS X.obj X.property hIc inferInstance _
   have hQ₂ : IsCoherent B S hS X.obj X.property (meromorphicNumeratorQuotient B S hS X L t hL') :=
     isCoherent_cokernel B S hS X.obj X.property hIc hLc _
-  have : IsAffine (chartScheme V) := hV
+  have : AlgebraicGeometry.IsAffine (chartScheme V) := hV
   let : Algebra Γ(chartScheme V, ⊤) ((chartScheme V).presheaf.stalk v) :=
     ((chartScheme V).presheaf.germ ⊤ v trivial).hom.toAlgebra
-  have hU : IsAffineOpen (⊤ : (chartScheme V).Opens) := isAffineOpen_top _
+  have hU : AlgebraicGeometry.IsAffineOpen (⊤ : (chartScheme V).Opens) := AlgebraicGeometry.isAffineOpen_top _
   have hloc₀ : IsLocalization.AtPrime ((chartScheme V).presheaf.stalk v)
       (hU.primeIdealOf ⟨v, trivial⟩).asIdeal :=
     hU.isLocalization_stalk ⟨v, trivial⟩
@@ -149,7 +151,7 @@ theorem toNat_geometricLength_numeratorQuotient_sub_eq_orderOfVanishingSection
     have : IsFractionRing (chartRing B S hS X.obj X.property V)
         ((meromorphicFunctionSheaf B S hS X.obj X.property).obj.obj (op V)) := hK
     obtain ⟨⟨p, q⟩, hpq⟩ := IsLocalization.mk'_surjective (chartRing B S hS X.obj X.property V)⁰ c
-    refine ⟨q, (hI q).2 ⟨p, ?_⟩, (chartScheme V).nonZeroDivisors_le_comap_germ_top v q.property⟩
+    refine ⟨q, (hI q).2 ⟨p, ?_⟩, (AlgebraicGeometry.Scheme.nonZeroDivisors_le_comap_germ_top (chartScheme V) v q.property)⟩
     rw [← hpq, mul_comm]
     exact (IsLocalization.mk'_spec _ p q).symm
   exact Ring.toNat_length_quotient_map_sub_eq_ordTotalFracInt
@@ -161,3 +163,4 @@ theorem toNat_geometricLength_numeratorQuotient_sub_eq_orderOfVanishingSection
 end AlgebraicGeometry.Space
 
 end
+end Stacks

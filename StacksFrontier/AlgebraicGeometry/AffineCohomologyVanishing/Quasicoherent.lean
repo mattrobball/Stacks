@@ -91,7 +91,7 @@ module along an affine morphism of schemes are quasi-coherent in every degree.
 In negative degrees and in positive degrees they vanish; in degree `0` the higher direct image
 is the direct image, which is quasi-coherent by [Stacks, Tag 02KG]. -/
 theorem isQuasicoherent_rightDerivedPlus_pushforward_of_isAffineHom (p : ℤ) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).IsQuasicoherent := by
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F).IsQuasicoherent := by
   rcases lt_trichotomy p 0 with hp | rfl | hp
   · exact Stacks.AlgebraicGeometry.HigherDirectImage.isQuasicoherent_higherDirectImage_of_neg
       f F p hp

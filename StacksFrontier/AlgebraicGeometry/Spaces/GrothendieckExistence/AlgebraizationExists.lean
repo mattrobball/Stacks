@@ -49,6 +49,7 @@ The system is indexed by `ℕᵒᵖ` and is zero-indexed: the term at `n` is the
 * [Stacks Project, Tag 0889](https://stacks.math.columbia.edu/tag/0889)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_ι_coherentModules
 attribute [local instance] AlgebraicGeometry.Space.epi_completionTermProjection
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
@@ -64,13 +65,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
@@ -232,8 +234,8 @@ end Lifts
 section Completion
 
 variable [Fact (HasEtaleLocalProperty B S hS F
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))]
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))]
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
 
 /-- **The image of a map into a completion whose cokernel is annihilated by a power of `𝓘` is a
 completion.**  Let `α : E ⟶ G^∧` have levelwise cokernels annihilated by `𝓘 ^ t`.  Write `C` for
@@ -249,7 +251,7 @@ completion of `g` exactly when it is killed by `γ`.  By left exactness of the c
 (Stacks 08B5) the completion of `Q` is the kernel of the completion of `g`, hence the kernel of
 `γ`, and the factorization of `α` through the kernel of its own cokernel is an epimorphism in
 the abelian category `Coh(F, 𝓘)` (Stacks 089P). -/
-theorem exists_image_algebraization (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_image_algebraization (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hN : IsNoetherian B S hS hZ F)
     {G : CoherentModules.{u, u} B S hS F hF} {E : CoherentAdicSystems B S hS F hF 𝓘}
     (α : E ⟶ (completionFunctor B S hS F hF 𝓘 hI).obj G) (t : ℕ) (ht : 0 < t)
@@ -353,7 +355,7 @@ injective: a morphism into `P^∧` killed by `c` is killed by `a^∧`, so by lef
 completion (Stacks 08B5) it factors through the completion of `ker a`, and from level `m` on the
 composite of that completion with `c` is a monomorphism, because `ker a ≅ ker p_m` maps
 isomorphically onto its own completion there and injects into `E_m`. -/
-theorem exists_algebraization_of_epi (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_algebraization_of_epi (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hN : IsNoetherian B S hS hZ F)
     {Q : CoherentModules.{u, u} B S hS F hF} {E : CoherentAdicSystems B S hS F hF 𝓘}
     (p : E ⟶ (completionFunctor B S hS F hF 𝓘 hI).obj Q) (hp : Epi p) (t : ℕ) (ht : 0 < t)
@@ -381,8 +383,8 @@ theorem exists_algebraization_of_epi (hZ : B.Contains (⊤_ Scheme.{u}))
   have hπQ : Epi πQ :=
     (ObjectProperty.ι (isCoherent.{u, u} B S hS F hF)).epi_of_epi_map
       (epi_completionTermProjection B S hS F hF 𝓘 hI Q m)
-  let a : pullback πQ pm ⟶ Q := pullback.fst πQ pm
-  let q : pullback πQ pm ⟶ Em := pullback.snd πQ pm
+  let a : Limits.pullback πQ pm ⟶ Q := pullback.fst πQ pm
+  let q : Limits.pullback πQ pm ⟶ Em := pullback.snd πQ pm
   have hcond : q.hom ≫ p.hom.app (op m) =
       a.hom ≫ completionTermProjection B S hS F hF 𝓘 hI Q m :=
     (congrArg InducedCategory.Hom.hom (pullback.condition (f := πQ) (g := pm))).symm
@@ -392,7 +394,7 @@ theorem exists_algebraization_of_epi (hZ : B.Contains (⊤_ Scheme.{u}))
       (((completionFunctor B S hS F hF 𝓘 hI).obj Q).obj.map (homOfLE (Nat.le_succ (m + j))).op)
       (p.hom.app (op (m + j))) := fun j =>
     hm₀ (m + j) (by omega) (m + j + 1) (Nat.le_succ (m + j))
-  let y : ∀ j : ℕ, (pullback πQ pm).obj ⟶
+  let y : ∀ j : ℕ, (Limits.pullback πQ pm).obj ⟶
       ((completionFunctor B S hS F hF 𝓘 hI).obj Q).obj.obj (op (m + j)) := fun j =>
     a.hom ≫ completionTermProjection B S hS F hF 𝓘 hI Q (m + j)
   have hy : ∀ j : ℕ, y (j + 1) ≫
@@ -400,36 +402,36 @@ theorem exists_algebraization_of_epi (hZ : B.Contains (⊤_ Scheme.{u}))
         y j := fun j => by
     simp only [y, Category.assoc]
     rw [completionTermProjection_transition]
-  let φ : ∀ l : ℕ, (pullback πQ pm).obj ⟶ E.obj.obj (op l) :=
+  let φ : ∀ l : ℕ, (Limits.pullback πQ pm).obj ⟶ E.obj.obj (op l) :=
     compatibleLiftAt B S hS F hF 𝓘 p m hsq y hy q.hom hcond
   have hφp : ∀ l : ℕ, φ l ≫ p.hom.app (op l) =
       a.hom ≫ completionTermProjection B S hS F hF 𝓘 hI Q l := fun l => by
     rw [compatibleLiftAt_comp]
     simp only [y, Category.assoc]
     rw [completionTermProjection_transition]
-  have hφzero : ∀ l : ℕ, (idealPowerMultiple B S hS F hF 𝓘 (l + 1) (pullback πQ pm).obj).ι ≫
+  have hφzero : ∀ l : ℕ, (idealPowerMultiple B S hS F hF 𝓘 (l + 1) (Limits.pullback πQ pm).obj).ι ≫
       φ l = 0 := fun l => by
     have h := idealPowerMultiple_ι_comp_comp_eq_zero B S hS F hF 𝓘 (l + 1) (φ l) (𝟙 _)
       ((Category.comp_id _).trans (submodule_ι_eq_zero_of_eq_bot B S hS F hF (E.property.2.1 l)))
     rwa [Category.comp_id] at h
   -- the comparison morphism `c : P^∧ ⟶ E`
   let cl : ∀ l : ℕ,
-      ((completionFunctor B S hS F hF 𝓘 hI).obj (pullback πQ pm)).obj.obj (op l) ⟶
+      ((completionFunctor B S hS F hF 𝓘 hI).obj (Limits.pullback πQ pm)).obj.obj (op l) ⟶
         E.obj.obj (op l) := fun l => cokernel.desc _ (φ l) (hφzero l)
-  have hcl : ∀ l : ℕ, completionTermProjection B S hS F hF 𝓘 hI (pullback πQ pm) l ≫ cl l = φ l :=
+  have hcl : ∀ l : ℕ, completionTermProjection B S hS F hF 𝓘 hI (Limits.pullback πQ pm) l ≫ cl l = φ l :=
     fun l => cokernel.π_desc _ _ _
   have hclnat : ∀ (l l' : ℕ) (h : l ≤ l'),
-      ((completionFunctor B S hS F hF 𝓘 hI).obj (pullback πQ pm)).obj.map (homOfLE h).op ≫ cl l =
+      ((completionFunctor B S hS F hF 𝓘 hI).obj (Limits.pullback πQ pm)).obj.map (homOfLE h).op ≫ cl l =
         cl l' ≫ E.obj.map (homOfLE h).op := by
     intro l l' h
-    refine (cancel_epi (completionTermProjection B S hS F hF 𝓘 hI (pullback πQ pm) l')).1 ?_
+    refine (cancel_epi (completionTermProjection B S hS F hF 𝓘 hI (Limits.pullback πQ pm) l')).1 ?_
     refine ((Category.assoc _ _ _).symm.trans ?_).trans (Category.assoc _ _ _)
     refine (congrArg (· ≫ cl l)
-      (completionTermProjection_transition B S hS F hF 𝓘 hI (pullback πQ pm) h)).trans ?_
+      (completionTermProjection_transition B S hS F hF 𝓘 hI (Limits.pullback πQ pm) h)).trans ?_
     refine (hcl l).trans ?_
     refine Eq.trans ?_ (congrArg (· ≫ E.obj.map (homOfLE h).op) (hcl l')).symm
     exact (compatibleLiftAt_comp_map B S hS F hF 𝓘 p m hsq y hy q.hom hcond h).symm
-  let c : (completionFunctor B S hS F hF 𝓘 hI).obj (pullback πQ pm) ⟶ E :=
+  let c : (completionFunctor B S hS F hF 𝓘 hI).obj (Limits.pullback πQ pm) ⟶ E :=
     ObjectProperty.homMk
       { app := fun x => cl x.unop
         naturality := by
@@ -437,13 +439,13 @@ theorem exists_algebraization_of_epi (hZ : B.Contains (⊤_ Scheme.{u}))
           have h : l ≤ l' := leOfHom f.unop
           obtain rfl : f = (homOfLE h).op := Subsingleton.elim _ _
           exact hclnat l l' h }
-  have hc : ∀ l : ℕ, completionTermProjection B S hS F hF 𝓘 hI (pullback πQ pm) l ≫
+  have hc : ∀ l : ℕ, completionTermProjection B S hS F hF 𝓘 hI (Limits.pullback πQ pm) l ≫
       c.hom.app (op l) = φ l := hcl
   have hcp : c ≫ p = (completionFunctor B S hS F hF 𝓘 hI).map a := by
     ext1
     refine NatTrans.ext (funext fun lv => ?_)
     obtain ⟨l⟩ := lv
-    refine (cancel_epi (completionTermProjection B S hS F hF 𝓘 hI (pullback πQ pm) l)).1 ?_
+    refine (cancel_epi (completionTermProjection B S hS F hF 𝓘 hI (Limits.pullback πQ pm) l)).1 ?_
     change _ ≫ c.hom.app (op l) ≫ p.hom.app (op l) = _
     rw [← Category.assoc, hc, hφp, completionTermProjection_naturality]
   -- surjectivity of `c`
@@ -458,7 +460,7 @@ theorem exists_algebraization_of_epi (hZ : B.Contains (⊤_ Scheme.{u}))
     have := epi_map_homOfLE_of_isCoherentAdicSystem B S hS F hF 𝓘 E.property (Nat.zero_le m)
     have hφ0 : Epi (φ 0) := by rw [h0]; infer_instance
     rw [← hc 0] at hφ0
-    exact epi_of_epi (completionTermProjection B S hS F hF 𝓘 hI (pullback πQ pm) 0) _
+    exact epi_of_epi (completionTermProjection B S hS F hF 𝓘 hI (Limits.pullback πQ pm) 0) _
   -- the kernel of `a`
   have hDq : Mono (kernel.ι a ≫ q) := by
     refine Preadditive.mono_of_cancel_zero _ fun {T} x hx => ?_
@@ -517,7 +519,7 @@ theorem exists_algebraization_of_epi (hZ : B.Contains (⊤_ Scheme.{u}))
   let := abelian_coherentAdicSystems B S hS F hF 𝓘 hZ hN hIcart
   have : IsIso c := isIso_of_mono_of_epi c
   have haepi : Epi a := Abelian.epi_pullback_of_epi_g πQ pm
-  refine ⟨pullback πQ pm, a, (asIso c).symm, haepi, hDann, ?_⟩
+  refine ⟨Limits.pullback πQ pm, a, (asIso c).symm, haepi, hDann, ?_⟩
   rw [Iso.symm_hom, asIso_inv, IsIso.inv_comp_eq, hcp]
 
 /-! ### Stacks 08BB -/
@@ -531,7 +533,7 @@ cokernel are annihilated by a power of `𝓘` and an isomorphism `β : E ≅ M^�
 completion of a coherent submodule `Q ⊆ G`, with `α = p ≫ (Q ⊆ G)^∧` for a surjection `p`;
 the levelwise kernels of `p` lie in those of `α`, and
 `AlgebraicGeometry.Space.exists_algebraization_of_epi` algebraizes `p`. -/
-theorem exists_algebraization (hZ : B.Contains (⊤_ Scheme.{u})) (hN : IsNoetherian B S hS hZ F)
+theorem exists_algebraization (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hN : IsNoetherian B S hS hZ F)
     {G : CoherentModules.{u, u} B S hS F hF} {E : CoherentAdicSystems B S hS F hF 𝓘}
     (α : E ⟶ (completionFunctor B S hS F hF 𝓘 hI).obj G)
     (hα : ∃ t : ℕ, 0 < t ∧ ∀ k : ℕ,
@@ -574,7 +576,7 @@ Existence is `AlgebraicGeometry.Space.exists_algebraization`, uniqueness is
 `AlgebraicGeometry.Space.existsUnique_iso_of_algebraization_of_isNoetherian`.  The `Fact`
 instance on the étale charts is the instance argument of the completion functor of Stacks 08B4,
 needed for `G^∧` to be formed; it is implied by the Noetherian hypothesis (it is `hN.2.2`). -/
-theorem existsUnique_algebraization (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem existsUnique_algebraization (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hN : IsNoetherian B S hS hZ F)
     {G : CoherentModules.{u, u} B S hS F hF} {E : CoherentAdicSystems B S hS F hF 𝓘}
     (α : E ⟶ (completionFunctor B S hS F hF 𝓘 hI).obj G)
@@ -601,3 +603,4 @@ end Completion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

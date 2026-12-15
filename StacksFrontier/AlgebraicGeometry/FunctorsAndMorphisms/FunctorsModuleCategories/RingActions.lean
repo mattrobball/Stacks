@@ -49,11 +49,13 @@ with additive functors out of `SingleObj A`.
 
 @[expose] public section
 
+namespace Stacks
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 universe w v u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 variable (A : Type u) [Ring A]
 variable (B : Type v) [Category.{w} B] [Preadditive B]
@@ -214,7 +216,7 @@ private theorem existsUnique_natTrans_whiskerLeft {D : Type*} [Category D]
     (β : (finitelyPresentedModule.{u, u} Aᵐᵒᵖ).ι ⋙ F₁ ⟶
       (finitelyPresentedModule.{u, u} Aᵐᵒᵖ).ι ⋙ F₂) :
     ∃! φ : F₁ ⟶ F₂, Functor.whiskerLeft (finitelyPresentedModule.{u, u} Aᵐᵒᵖ).ι φ = β :=
-  ObjectProperty.existsUnique_natTrans_of_preservesFilteredColimits
+  CategoryTheory.ObjectProperty.existsUnique_natTrans_of_preservesFilteredColimits
     (finitelyPresentedModule.{u, u} Aᵐᵒᵖ)
     (finitelyPresentedModule_le_isFinitelyPresentable Aᵐᵒᵖ)
     (ind_finitelyPresentedModule.{u, u} Aᵐᵒᵖ) F₁ F₂ β
@@ -488,3 +490,4 @@ public lemma functorToRingActions_isEquivalence :
   infer_instance
 
 end ModuleCat
+end Stacks

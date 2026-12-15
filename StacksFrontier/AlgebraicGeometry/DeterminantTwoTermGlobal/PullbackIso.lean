@@ -28,17 +28,19 @@ Stacks 0FJX, these results give Stacks 0FJY for that functor:
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u
 
-open CategoryTheory TopologicalSpace Opposite TwoTermDeterminant
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite TwoTermDeterminant
 open AlgebraicGeometry.StandardModel
-open scoped TensorProduct ChangeOfRings
+open scoped _root_.TensorProduct ChangeOfRings
 
 namespace AlgebraicGeometry.DeterminantTwoTerm
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) (K : PerfectTwoTermAmplitude Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (K : PerfectTwoTermAmplitude Y)
 
 /-- The pieces of an affine open `W ≤ f⁻¹U`: affine opens `W' ≤ W` mapping into an affine open
 `V ≤ U`. -/
@@ -64,13 +66,13 @@ theorem pullbackDetMap_restrict (V : Y.affineOpens) {W W' : X.affineOpens}
     (h : (W : X.Opens) ≤ f ⁻¹ᵁ V) (hWW : (W' : X.Opens) ≤ W) (x : localDet K V.property.fromSpec) :
     (detSystem (pullbackObj f K)).map hWW (pullbackDetMap f K V W h x) =
       pullbackDetMap f K V W' (hWW.trans h) x := by
-  have hg : Spec.map (f.appLE V W h ≫ X.presheaf.map (homOfLE hWW).op) ≫ V.property.fromSpec =
+  have hg : AlgebraicGeometry.Spec.map (f.appLE V W h ≫ X.presheaf.map (homOfLE hWW).op) ≫ V.property.fromSpec =
       W'.property.fromSpec ≫ f := by
-    rw [Scheme.Hom.appLE_map]
-    exact IsAffineOpen.SpecMap_appLE_fromSpec f V.property W'.property _
+    rw [AlgebraicGeometry.Scheme.Hom.appLE_map]
+    exact AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f V.property W'.property _
   rw [pullbackDetMap, detSystem_map_pullbackDetMapAt f K V _ _ hWW hg]
-  exact pullbackDetMapAt_congr f K V W' (by rw [Scheme.Hom.appLE_map]) hg
-    (IsAffineOpen.SpecMap_appLE_fromSpec f V.property W'.property _) x
+  exact pullbackDetMapAt_congr f K V W' (by rw [AlgebraicGeometry.Scheme.Hom.appLE_map]) hg
+    (AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f V.property W'.property _) x
 
 /-- Restricting from `V` to `V' ≤ V` and then mapping along `f` over `W ≤ f⁻¹V'` is the map of
 local determinants along `f` from `V` over `W`. -/
@@ -78,13 +80,13 @@ theorem pullbackDetMap_detSystem_map {V V' : Y.affineOpens} (W : X.affineOpens)
     (hVV : (V' : Y.Opens) ≤ V) (h : (W : X.Opens) ≤ f ⁻¹ᵁ V') (x : localDet K V.property.fromSpec) :
     pullbackDetMap f K V' W h ((detSystem K).map hVV x) =
       pullbackDetMap f K V W (h.trans (f.preimage_mono hVV)) x := by
-  have hg : Spec.map (Y.presheaf.map (homOfLE hVV).op ≫ f.appLE V' W h) ≫ V.property.fromSpec =
+  have hg : AlgebraicGeometry.Spec.map (Y.presheaf.map (homOfLE hVV).op ≫ f.appLE V' W h) ≫ V.property.fromSpec =
       W.property.fromSpec ≫ f := by
-    rw [Scheme.Hom.map_appLE]
-    exact IsAffineOpen.SpecMap_appLE_fromSpec f V.property W.property _
+    rw [AlgebraicGeometry.Scheme.Hom.map_appLE]
+    exact AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f V.property W.property _
   rw [pullbackDetMap, pullbackDetMapAt_detSystem_map f K W hVV _ _ hg]
-  exact pullbackDetMapAt_congr f K V W (by rw [Scheme.Hom.map_appLE]) hg
-    (IsAffineOpen.SpecMap_appLE_fromSpec f V.property W.property _) x
+  exact pullbackDetMapAt_congr f K V W (by rw [AlgebraicGeometry.Scheme.Hom.map_appLE]) hg
+    (AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f V.property W.property _) x
 
 /-- For `V ≤ U` and `W' ≤ W` with `W' ≤ f⁻¹V` and `W ≤ f⁻¹U`, the image of `r ∈ Γ(Y, U)` under
 restriction to `V` followed by `f.appLE` equals its image under `f.app U` followed by the
@@ -95,7 +97,7 @@ theorem appLE_presheaf_map {U V : Y.Opens} (hVU : V ≤ U) {W W' : X.Opens} (h :
       X.presheaf.map (homOfLE hW'W).op (X.presheaf.map (homOfLE hW).op (f.app U r)) := by
   simp only [← ConcreteCategory.comp_apply]
   congr 1
-  simp only [Scheme.Hom.map_appLE, Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_map]
+  simp only [AlgebraicGeometry.Scheme.Hom.map_appLE, AlgebraicGeometry.Scheme.Hom.app_eq_appLE, AlgebraicGeometry.Scheme.Hom.appLE_map]
 
 /-- Two sections over an affine open `W ≤ f⁻¹U` agree if their restrictions to every piece of
 `PbIdx f U W` agree. -/
@@ -230,7 +232,7 @@ theorem pbSections_restrict {U U' : Y.Opens} (hUU : U' ≤ U) (s : (detSystem K)
 
 /-- The pulled-back sections, as a map of presheaves of abelian groups. -/
 def detPushforwardPresheaf : (detModule K).presheaf ⟶
-    ((Scheme.Modules.pushforward f).obj (detModule (pullbackObj f K))).presheaf where
+    ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj (detModule (pullbackObj f K))).presheaf where
   app U := AddCommGrpCat.ofHom (pbSectionsₛₗ f K U.unop).toAddMonoidHom
   naturality {U U'} i := by
     ext s
@@ -238,7 +240,7 @@ def detPushforwardPresheaf : (detModule K).presheaf ⟶
 
 /-- **The pulled-back local determinants glue to `det(K) → f_* det(Lf^*K)`.** -/
 def detPushforwardMap :
-    detModule K ⟶ (Scheme.Modules.pushforward f).obj (detModule (pullbackObj f K)) :=
+    detModule K ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj (detModule (pullbackObj f K)) :=
   ⟨PresheafOfModules.homMk (detPushforwardPresheaf f K) fun U r s =>
     (pbSectionsₛₗ f K U.unop).map_smulₛₗ r s⟩
 
@@ -249,19 +251,19 @@ theorem detPushforwardMap_app (U : Y.Opens) (s : Γ(detModule K, U)) :
 /-- **The comparison `f^* det(K) → det(Lf^*K)`**, adjoint to the glued pulled-back local
 determinants. -/
 def pullbackDetHom :
-    (Scheme.Modules.pullback f).obj (detModule K) ⟶ detModule (pullbackObj f K) :=
-  ((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).symm (detPushforwardMap f K)
+    (AlgebraicGeometry.Scheme.Modules.pullback f).obj (detModule K) ⟶ detModule (pullbackObj f K) :=
+  ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).symm (detPushforwardMap f K)
 
 /-- `pullbackDetHom f K` over `f⁻¹U`, applied to the image of a section `a` under the unit of the
 pullback–pushforward adjunction, is `detPushforwardMap f K` applied to `a`. -/
 theorem pullbackDetHom_unit (U : Y.Opens) (a : Γ(detModule K, U)) :
     (pullbackDetHom f K).val.app (op (f ⁻¹ᵁ U))
-        (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app (detModule K)).val.app
+        (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app (detModule K)).val.app
           (op U) a) = (detPushforwardMap f K).app U a := by
-  have h := (Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv_unit (detModule K)
+  have h := (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv_unit (detModule K)
     (detModule (pullbackObj f K)) (pullbackDetHom f K)
   rw [pullbackDetHom, Equiv.apply_symm_apply] at h
-  exact (congrArg (fun q : detModule K ⟶ (Scheme.Modules.pushforward f).obj
+  exact (congrArg (fun q : detModule K ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj
     (detModule (pullbackObj f K)) => q.val.app (op U) a) h).symm
 
 /-- `pullbackDetHom f K` sends the pullback to `W ≤ f⁻¹U` of a section `a` of `det(K)` over `U` to
@@ -345,7 +347,7 @@ local determinants (`detSectionsEquiv_pullbackDetIso_hom`), for the determinant 
 from the local determinants. For the determinant functor of Stacks 0FJX this is
 `pullbackDeterminantIso`, transported along `detModuleIso`. -/
 def pullbackDetIso :
-    (Scheme.Modules.pullback f).obj (detModule K) ≅ detModule (pullbackObj f K) :=
+    (AlgebraicGeometry.Scheme.Modules.pullback f).obj (detModule K) ≅ detModule (pullbackObj f K) :=
   asIso (pullbackDetHom f K)
 
 /-- For affine opens `V ⊆ Y` and `W ⊆ f⁻¹V`, the identification `f^* det(K) ≅ det(Lf^*K)` sends the
@@ -386,3 +388,4 @@ theorem pullbackDetIso_hom_deltaSection (hK : IsRankZero K) :
   exact Subtype.ext (funext fun W => pbValue_deltaSection f K hK W.val (W.property.trans le_top))
 
 end AlgebraicGeometry.DeterminantTwoTerm
+end Stacks

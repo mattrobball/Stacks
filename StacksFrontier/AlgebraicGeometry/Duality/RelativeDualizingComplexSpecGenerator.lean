@@ -29,10 +29,11 @@ algebraic input of Stacks 0E2Y.
   base change of a generator is a generator.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
@@ -77,10 +78,11 @@ theorem map_preimageIso_conj {F' : C' ⥤ E} (hF' : F'.FullyFaithful) {A B A' B'
 end CategoryTheory
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) {R A : CommRingCat.{u}} [Algebra R A]
-  (eX : X ≅ Spec A) (eS : S ≅ Spec R)
-  (hf : eX.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap R A)) = f ≫ eS.hom)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {R A : CommRingCat.{u}} [Algebra R A]
+  (eX : X ≅ AlgebraicGeometry.Spec A) (eS : S ≅ AlgebraicGeometry.Spec R)
+  (hf : eX.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) = f ≫ eS.hom)
 
 /-- **The dictionary for generators on `Spec(A ⊗_R A)`.** A morphism `ξ : Δ_*𝒪_X ⟶ L pr₁^*K`
 generates its Hom group under precomposition by endomorphisms of `Δ_*𝒪_X` exactly when the
@@ -88,7 +90,7 @@ corresponding morphism `A ⟶ K_A ⊗ᴸ_A (A ⊗_R A)` of `D(A ⊗_R A)` does. 
 theorem ofSpec_isPostcompGenerator_iff [Module.Flat R A] (K : DerivedCategory X.Modules)
     (KA : DerivedCategory (ModuleCat.{u} A))
     (eK : (derivedPullback eX.inv.toLRSHom.toShHom).obj K ≅
-      (tilde.functor A).mapDerivedCategory.obj KA)
+      (AlgebraicGeometry.tilde.functor A).mapDerivedCategory.obj KA)
     (ξ : (ofSpec f eX eS hf).diagonalObject ⟶ (ofSpec f eX eS hf).derivedPullbackProj K) :
     Dualizing.IsPostcompGenerator ξ ↔ Dualizing.IsPostcompGenerator
       ((StandardModel.mapDerivedCategoryFullyFaithful (envelopingRing R A)).preimage
@@ -97,14 +99,14 @@ theorem ofSpec_isPostcompGenerator_iff [Module.Flat R A] (K : DerivedCategory X.
   let hff := StandardModel.mapDerivedCategoryFullyFaithful (envelopingRing R A)
   have := hff.full
   have := hff.faithful
-  rw [← Dualizing.IsPostcompGenerator.map_iff_of_bijective (tilde.functor _).mapDerivedCategory
+  rw [← Dualizing.IsPostcompGenerator.map_iff_of_bijective (AlgebraicGeometry.tilde.functor _).mapDerivedCategory
     _ (hff.map_bijective _ _) (hff.map_surjective), hff.map_preimage]
   exact (Dualizing.IsPostcompGenerator.conj_iff (ofSpecDiagonalObjectIso f eX eS hf)
     (ofSpecDerivedPullbackProjIso f eX eS hf K KA eK) ξ).symm
 
-variable {X' S' : Scheme.{u}} (f' : X' ⟶ S') {R' : CommRingCat.{u}} [Algebra R R']
-  (eX' : X' ≅ Spec (CommRingCat.of (A ⊗[R] R'))) (eS' : S' ≅ Spec R')
-  (hf' : eX'.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap R' (A ⊗[R] R'))) = f' ≫ eS'.hom)
+variable {X' S' : AlgebraicGeometry.Scheme.{u}} (f' : X' ⟶ S') {R' : CommRingCat.{u}} [Algebra R R']
+  (eX' : X' ≅ AlgebraicGeometry.Spec (CommRingCat.of (A ⊗[R] R'))) (eS' : S' ≅ AlgebraicGeometry.Spec R')
+  (hf' : eX'.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R' (A ⊗[R] R'))) = f' ≫ eS'.hom)
 
 variable (R A R') in
 /-- `A ⊗_R A ⟶ A' ⊗_{R'} A'` for `A' = A ⊗_R R'`, as a morphism of commutative rings. -/
@@ -121,24 +123,24 @@ diagonal objects and `ψ` of the projections. -/
 theorem ofSpec_isPostcompGenerator_baseChange [Module.Flat R A] [Algebra.FinitePresentation R A]
     (K : DerivedCategory X.Modules) (KA : DerivedCategory (ModuleCat.{u} A))
     (eK : (derivedPullback eX.inv.toLRSHom.toShHom).obj K ≅
-      (tilde.functor A).mapDerivedCategory.obj KA)
+      (AlgebraicGeometry.tilde.functor A).mapDerivedCategory.obj KA)
     (hKA : Dualizing.IsRelativeDualizingComplex R A KA)
     (K' : DerivedCategory X'.Modules)
     (eK' : haveI : Module.Flat R' (A ⊗[R] R') := Dualizing.flat_baseChange R A R'
       (derivedPullback eX'.inv.toLRSHom.toShHom).obj K' ≅
-        (tilde.functor (CommRingCat.of (A ⊗[R] R'))).mapDerivedCategory.obj
+        (AlgebraicGeometry.tilde.functor (CommRingCat.of (A ⊗[R] R'))).mapDerivedCategory.obj
           ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
             (Algebra.TensorProduct.includeLeftRingHom : A →+* A ⊗[R] R')).functor.obj KA))
     (ξ : (ofSpec f eX eS hf).diagonalObject ⟶ (ofSpec f eX eS hf).derivedPullbackProj K)
     (hξ : Dualizing.IsPostcompGenerator ξ)
     (φ : (ofSpec f' eX' eS' hf').diagonalObject ≅
-      (derivedPullback (Spec.map (envelopingBaseChangeHom R A R')).toLRSHom.toShHom).obj
+      (derivedPullback (AlgebraicGeometry.Spec.map (envelopingBaseChangeHom R A R')).toLRSHom.toShHom).obj
         (ofSpec f eX eS hf).diagonalObject)
-    (ψ : (derivedPullback (Spec.map (envelopingBaseChangeHom R A R')).toLRSHom.toShHom).obj
+    (ψ : (derivedPullback (AlgebraicGeometry.Spec.map (envelopingBaseChangeHom R A R')).toLRSHom.toShHom).obj
         ((ofSpec f eX eS hf).derivedPullbackProj K) ≅
       (ofSpec f' eX' eS' hf').derivedPullbackProj K') :
     Dualizing.IsPostcompGenerator (φ.hom ≫
-      (derivedPullback (Spec.map (envelopingBaseChangeHom R A R')).toLRSHom.toShHom).map ξ ≫
+      (derivedPullback (AlgebraicGeometry.Spec.map (envelopingBaseChangeHom R A R')).toLRSHom.toShHom).map ξ ≫
         ψ.hom) := by
   have : Module.Flat R' (A ⊗[R] R') := Dualizing.flat_baseChange R A R'
   let B := envelopingRing R A
@@ -148,10 +150,10 @@ theorem ofSpec_isPostcompGenerator_baseChange [Module.Flat R A] [Algebra.FiniteP
   let hff' := StandardModel.mapDerivedCategoryFullyFaithful B'
   have := hff'.full
   have := hff'.faithful
-  let F' := (tilde.functor B').mapDerivedCategory
+  let F' := (AlgebraicGeometry.tilde.functor B').mapDerivedCategory
   let BC := (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
     γ.hom).functor
-  let Lw := derivedPullback (Spec.map γ).toLRSHom.toShHom
+  let Lw := derivedPullback (AlgebraicGeometry.Spec.map γ).toLRSHom.toShHom
   let c := StandardModel.affinePullbackComparison B B' γ
   let D₁ := ofSpecDiagonalObjectIso f eX eS hf
   let D₂ := ofSpecDerivedPullbackProjIso f eX eS hf K KA eK
@@ -169,8 +171,8 @@ theorem ofSpec_isPostcompGenerator_baseChange [Module.Flat R A] [Algebra.FiniteP
       (ofSpec f' eX' eS' hf').derivedPullbackProj K' :=
     (c.app _).symm ≪≫ Lw.mapIso D₂.symm ≪≫ ψ
   have hξ' : φ.hom ≫ Lw.map ξ ≫ ψ.hom = α.hom ≫ F'.map (BC.map ξr) ≫ β.hom := by
-    have h := conj_map_eq_of_natIso c D₁ D₂ ξr φ ψ
-    rwa [← eq_hom_map_inv_of_preimage hff D₁ D₂ ξ] at h
+    have h := CategoryTheory.conj_map_eq_of_natIso c D₁ D₂ ξr φ ψ
+    rwa [← CategoryTheory.eq_hom_map_inv_of_preimage hff D₁ D₂ ξ] at h
   let eΔ := hff'.preimageIso (α.symm ≪≫ D₁')
   let eM := hff'.preimageIso (β ≪≫ D₂')
   have hgen' : Dualizing.IsPostcompGenerator (F'.map (eΔ.inv ≫ BC.map ξr ≫ eM.hom)) :=
@@ -178,10 +180,11 @@ theorem ofSpec_isPostcompGenerator_baseChange [Module.Flat R A] [Algebra.FiniteP
       (hKA.span_derivedBaseChange_diagonalGenerator R' ξr hspan eΔ eM)) F'
   have hF : F'.map (eΔ.inv ≫ BC.map ξr ≫ eM.hom) =
       D₁'.inv ≫ (α.hom ≫ F'.map (BC.map ξr) ≫ β.hom) ≫ D₂'.hom :=
-    map_preimageIso_conj hff' α D₁' β D₂' (BC.map ξr)
+    CategoryTheory.map_preimageIso_conj hff' α D₁' β D₂' (BC.map ξr)
   rw [hF, ← hξ'] at hgen'
   exact (Dualizing.IsPostcompGenerator.conj_iff D₁' D₂' _).1 hgen'
 
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 end
+end Stacks

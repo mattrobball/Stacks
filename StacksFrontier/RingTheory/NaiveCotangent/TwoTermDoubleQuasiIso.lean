@@ -37,7 +37,7 @@ quasi-isomorphism of two-term complexes induces a quasi-isomorphism of the assoc
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits NaiveCotangent
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.NaiveCotangent
 
 universe u v
 

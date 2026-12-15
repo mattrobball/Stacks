@@ -177,7 +177,7 @@ theorem hasRightDerivedFunctor_of_isGrothendieckAbelian
     ⟨(Stacks.Injectives.kInjectiveResolutionFunctor A).obj K,
       (Stacks.Injectives.kInjectiveResolutionInclusion A).app K, inferInstance, inferInstance⟩
   have :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{v, v',
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{v, v',
       v, u, u', u} F hA).1
   infer_instance
 
@@ -262,7 +262,7 @@ theorem isLeftAdjoint_quasiCoherentDerivedPushforward
       ((ofObj E).shiftClosure ℤ).rightOrthogonal K → IsZero K) :
     (quasiCoherentDerivedPushforward f hpush).IsLeftAdjoint := by
   obtain ⟨_, adj, _, _⟩ :=
-    Pretriangulated.exists_isTriangulated_rightAdjoint_of_compactlyGenerated
+    CategoryTheory.Pretriangulated.exists_isTriangulated_rightAdjoint_of_compactlyGenerated
       (quasiCoherentDerivedPushforward f hpush) E hE
   exact adj.isLeftAdjoint
 

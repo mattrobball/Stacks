@@ -38,6 +38,7 @@ presentation, hence universally open; consequently every base change of it is an
 * [Stacks Project, Tag 01UA](https://stacks.math.columbia.edu/tag/01UA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory
@@ -103,3 +104,4 @@ theorem IsIntegralClosure.isOpenMap_of_isPullback (A : Type u) (K : Type v) (L :
   c.isOpenMap
 
 end
+end Stacks

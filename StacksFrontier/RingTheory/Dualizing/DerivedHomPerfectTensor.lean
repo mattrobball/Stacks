@@ -72,9 +72,10 @@ mind — only freeness of the homogeneous pieces over `R` enters.
   with the regular bimodule.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGraded DifferentialGradedModule
+open _root_.CategoryTheory DifferentialGraded DifferentialGradedModule
 
 universe u
 
@@ -235,3 +236,4 @@ theorem exists_derivedHom_iso_derivedTensor
 end Dualizing
 
 end
+end Stacks

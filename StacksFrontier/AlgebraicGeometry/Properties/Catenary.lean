@@ -36,22 +36,24 @@ induced topological space carries a `TopologicalSpace.DimensionFunction`.
 * [Stacks Project, Tag 02IY](https://stacks.math.columbia.edu/tag/02IY)
 -/
 
+namespace Stacks
 public section
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 open IrreducibleClosedsCodim
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A locally Noetherian scheme is catenary if and only if every point has an open
 neighbourhood admitting a dimension function. -/
 @[stacks 02IY, sga "6 X 1.6" "more general"]
 public theorem isCatenarySpace_iff_locally_dimensionFunction
-    (S : Scheme.{u}) [IsLocallyNoetherian S] :
+    (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian S] :
     IrreducibleClosedsCodim.IsCatenarySpace S ↔
-      ∀ x : S, ∃ U : Set S, IsOpen U ∧ x ∈ U ∧ Nonempty (DimensionFunction U) := by
+      ∀ x : S, ∃ U : Set S, IsOpen U ∧ x ∈ U ∧ Nonempty (TopologicalSpace.DimensionFunction U) := by
   refine ⟨fun hCat x => ?_, fun hLocal => ?_⟩
   · exact TopologicalSpace.exists_open_nhd_with_dimension_function S
       (isLocallyNoetherianSpace_of_isLocallyNoetherian S) hCat.isTopologicallyCatenary x
@@ -70,3 +72,4 @@ end AlgebraicGeometry
 add_to_stacks 02IW IrreducibleClosedsCodim.IsCatenarySpace
 
 end
+end Stacks

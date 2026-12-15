@@ -58,8 +58,9 @@ irreducibility of `F` is used.
 
 @[expose] public noncomputable section
 
-open CategoryTheory MvPolynomial
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (idealOfClosedSubscheme chartFraction
+namespace Stacks
+open _root_.CategoryTheory _root_.MvPolynomial
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (idealOfClosedSubscheme chartFraction
   mem_idealOfClosedSubscheme chartFraction_mem_ker_app_of_mem_idealOfClosedSubscheme
   mem_idealOfClosedSubscheme_of_forall_chartFraction_mem_ker
   projectiveSpace_ker_eq_zeroScheme_of_idealOfClosedSubscheme_eq_span)
@@ -68,6 +69,7 @@ open Stacks.ProjectiveSpace.Cohomology
 universe u
 
 namespace AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -79,12 +81,12 @@ variable (k : Type u) [Field k]
 For a proper scheme `p : B ⟶ Spec k` and an isomorphism `e : A ≅ B`, `H^n` of the structure sheaf
 of `A` over `e ≫ p` has the same dimension as that of `B` over `p`: the square with `e` on top is
 a base change along the identity of `Spec k`. -/
-theorem finrank_structureSheafCohomology_iso_comp {A B : Scheme.{u}} (p : B ⟶ Spec (.of k))
-    [IsProper p] (e : A ≅ B) (n : ℕ) :
+theorem finrank_structureSheafCohomology_iso_comp {A B : AlgebraicGeometry.Scheme.{u}} (p : B ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper p] (e : A ≅ B) (n : ℕ) :
     Module.finrank k (structureSheafCohomology (e.hom ≫ p) n) =
       Module.finrank k (structureSheafCohomology p n) := by
-  have h : IsPullback e.hom (e.hom ≫ p) p (Spec.map (CommRingCat.ofHom (algebraMap k k))) := by
-    rw [show Spec.map (CommRingCat.ofHom (algebraMap k k)) = 𝟙 (Spec (.of k)) by simp]
+  have h : IsPullback e.hom (e.hom ≫ p) p (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k))) := by
+    rw [show AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k)) = 𝟙 (AlgebraicGeometry.Spec (.of k)) by simp]
     exact IsPullback.of_horiz_isIso ⟨by simp⟩
   calc
     Module.finrank k (structureSheafCohomology (e.hom ≫ p) n)
@@ -92,7 +94,7 @@ theorem finrank_structureSheafCohomology_iso_comp {A B : Scheme.{u}} (p : B ⟶ 
             (SheafOfModules.unit A.ringCatSheaf) n) :=
       (structureSheafCohomologyIsoCohomologyOverField k (e.hom ≫ p) n).toLinearEquiv.finrank_eq
     _ = Module.finrank k (cohomologyOverField k (e.hom ≫ p)
-          ((Scheme.Modules.pullback e.hom).obj (SheafOfModules.unit B.ringCatSheaf)) n) :=
+          ((AlgebraicGeometry.Scheme.Modules.pullback e.hom).obj (SheafOfModules.unit B.ringCatSheaf)) n) :=
       (finrank_cohomologyOverField_eq_of_iso k (e.hom ≫ p)
         (Scheme.Modules.pullbackUnitIso e.hom) n).symm
     _ = Module.finrank k (cohomologyOverField k p (SheafOfModules.unit B.ringCatSheaf) n) :=
@@ -112,9 +114,9 @@ cubic into `P²_R` exactly when some `fᵏ · a` lies in `(F)`. -/
 theorem awayToSection_mem_ker_app_embeddingOf_iff {m : ℕ} {f : MvPolynomial (Fin 3) R}
     (hf : f ∈ homogeneousSubmodule (Fin 3) R m) (hm : 0 < m) (n : ℕ) (a : MvPolynomial (Fin 3) R)
     (ha : a ∈ homogeneousSubmodule (Fin 3) R (n • m)) :
-    (Proj.awayToSection (homogeneousSubmodule (Fin 3) R) f).hom
+    (AlgebraicGeometry.Proj.awayToSection (homogeneousSubmodule (Fin 3) R) f).hom
         (HomogeneousLocalization.Away.mk _ hf n a ha) ∈
-        RingHom.ker ((embeddingOf C).app (Proj.basicOpen _ f)).hom ↔
+        RingHom.ker ((embeddingOf C).app (AlgebraicGeometry.Proj.basicOpen _ f)).hom ↔
       ∃ k : ℕ, f ^ k * a ∈ (cubicIdealOf C).toIdeal := by
   refine (Stacks.ProjQuotientChartIdeal.awayToSection_mem_ker_app_projMap_iff
     (Stacks.HomogeneousIdeal.quotientMk (cubicIdealOf C)) _ hf hm _).trans ?_
@@ -140,14 +142,14 @@ theorem cubicOf_mem_idealOfClosedSubscheme :
 theorem exists_X_one_pow_mul_mem_of_mem_idealOfClosedSubscheme {m : ℕ}
     (b : homogeneousSubmodule (Fin 3) R m)
     (hb : (b : MvPolynomial (Fin 3) R) ∈ idealOfClosedSubscheme _ (embeddingOf C)) :
-    ∃ k : ℕ, X 1 ^ k * (b : MvPolynomial (Fin 3) R) ∈ (cubicIdealOf C).toIdeal := by
+    ∃ k : ℕ, _root_.MvPolynomial.X 1 ^ k * (b : MvPolynomial (Fin 3) R) ∈ (cubicIdealOf C).toIdeal := by
   have hgen := MvPolynomial.adjoin_homogeneousSubmodule_one_eq_top (Fin 3) R
   have inst : ∀ j : ℤ, SheafOfModules.IsInvertible
       (AlgebraicGeometry.Proj (homogeneousSubmodule (Fin 3) R)).sheaf.obj
       (AlgebraicGeometry.Proj (homogeneousSubmodule (Fin 3) R)).ringCatSheaf.property
       (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf _ j) :=
     AlgebraicGeometry.ProjectiveSpectrum.Proj.algebraicGeometry_isInvertible_twistingSheaf _ hgen
-  have hX : (X 1 : MvPolynomial (Fin 3) R) ∈ homogeneousSubmodule (Fin 3) R 1 :=
+  have hX : (_root_.MvPolynomial.X 1 : MvPolynomial (Fin 3) R) ∈ homogeneousSubmodule (Fin 3) R 1 :=
     isHomogeneous_X R 1
   have hb1 : (b : MvPolynomial (Fin 3) R) ∈ homogeneousSubmodule (Fin 3) R (m • 1) := by
     rw [smul_eq_mul, mul_one]
@@ -157,13 +159,13 @@ theorem exists_X_one_pow_mul_mem_of_mem_idealOfClosedSubscheme {m : ℕ}
       (embeddingOf C) m ⟨_, hb1⟩ hb)
 
 /-- The Weierstrass cubic takes the value `-1` at `(1 : 0 : 0)`. -/
-theorem eval_cubicOf_one_zero_zero : eval ![1, 0, 0] (cubicOf C) = -1 := by
+theorem eval_cubicOf_one_zero_zero : _root_.MvPolynomial.eval ![1, 0, 0] (cubicOf C) = -1 := by
   simp [cubicOf, WeierstrassCurve.Projective.polynomial]
 
 /-- The coordinate `y` does not divide the Weierstrass cubic. -/
-theorem not_X_one_dvd_cubicOf [Nontrivial R] : ¬ (X 1 : MvPolynomial (Fin 3) R) ∣ cubicOf C := by
+theorem not_X_one_dvd_cubicOf [Nontrivial R] : ¬ (_root_.MvPolynomial.X 1 : MvPolynomial (Fin 3) R) ∣ cubicOf C := by
   rintro ⟨q, hq⟩
-  have h := congrArg (eval ![1, 0, 0]) hq
+  have h := congrArg (_root_.MvPolynomial.eval ![1, 0, 0]) hq
   rw [eval_cubicOf_one_zero_zero, map_mul, eval_X] at h
   simp at h
 
@@ -173,8 +175,8 @@ theorem cubicOf_ne_zero [Nontrivial R] : cubicOf C ≠ 0 := fun h =>
 
 /-- The embedding of the plane cubic into `P²_R` is a morphism over the degree-zero parts. -/
 theorem embeddingOf_toSpecZero :
-    embeddingOf C ≫ Proj.toSpecZero (homogeneousSubmodule (Fin 3) R) =
-      Proj.toSpecZero (gradingOf C) ≫ Spec.map (CommRingCat.ofHom
+    embeddingOf C ≫ AlgebraicGeometry.Proj.toSpecZero (homogeneousSubmodule (Fin 3) R) =
+      AlgebraicGeometry.Proj.toSpecZero (gradingOf C) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Stacks.HomogeneousIdeal.quotientMk (cubicIdealOf C)).gradedZeroRingHom) :=
   AlgebraicGeometry.Proj.map_toSpecZero _ _
 
@@ -194,8 +196,8 @@ theorem embeddingOf_projToSpecCoeff :
   unfold Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff
   rw [← Category.assoc]
   refine (congrArg (· ≫ _) (embeddingOf_toSpecZero C)).trans ((Category.assoc _ _ _).trans ?_)
-  refine (congrArg (Proj.toSpecZero (gradingOf C) ≫ ·) (Spec.map_comp _ _).symm).trans ?_
-  exact congrArg (fun φ => Proj.toSpecZero (gradingOf C) ≫ Spec.map φ) key
+  refine (congrArg (AlgebraicGeometry.Proj.toSpecZero (gradingOf C) ≫ ·) (AlgebraicGeometry.Spec.map_comp _ _).symm).trans ?_
+  exact congrArg (fun φ => AlgebraicGeometry.Proj.toSpecZero (gradingOf C) ≫ AlgebraicGeometry.Spec.map φ) key
 
 end Ring
 
@@ -215,7 +217,7 @@ theorem idealOfClosedSubscheme_embeddingOf :
     rw [Ideal.mem_span_singleton] at hp
     rw [SetLike.mem_coe, Ideal.mem_span_singleton]
     let _ := UniqueFactorizationMonoid.toGCDMonoid (MvPolynomial (Fin 3) k)
-    have hrel : IsRelPrime (cubicOf C) ((X 1 : MvPolynomial (Fin 3) k) ^ p) :=
+    have hrel : IsRelPrime (cubicOf C) ((_root_.MvPolynomial.X 1 : MvPolynomial (Fin 3) k) ^ p) :=
       (((MvPolynomial.prime_X (R := k) (i := (1 : Fin 3))).irreducible.isRelPrime_iff_not_dvd.mpr
         (not_X_one_dvd_cubicOf C)).pow_left).symm
     exact hrel.dvd_of_dvd_mul_left hp
@@ -250,3 +252,4 @@ theorem genus_projectionOf : genus (projectionOf C) = 1 := by
 end Field
 
 end AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
+end Stacks

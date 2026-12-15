@@ -17,9 +17,10 @@ of the standard model.
 * `CategoryTheory.Pretriangulated.exists_roof_of_locallySmall`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits Pretriangulated ObjectProperty
+open _root_.CategoryTheory Category Limits Pretriangulated ObjectProperty
 
 namespace CategoryTheory.Pretriangulated
 
@@ -105,3 +106,4 @@ theorem exists_roof_of_locallySmall
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

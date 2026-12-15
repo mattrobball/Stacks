@@ -42,7 +42,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X' X Y' Y : RingedSite.{u, u, u}}
+variable {X' X Y' Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X'.J.HasSheafCompose (forget RingCat.{u})] [X.J.HasSheafCompose (forget RingCat.{u})]
   [Y'.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -57,8 +57,8 @@ variable {X' X Y' Y : RingedSite.{u, u, u}}
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X'.J (Type u)] [HasSheafify X.J (Type u)]
   [HasSheafify Y'.J (Type u)] [HasSheafify Y.J (Type u)]
-  {f : RingedToposHom X Y} {g : RingedToposHom Y' Y} {f' : RingedToposHom X' Y'}
-  {g' : RingedToposHom X' X} (s : RingedToposHom.TwoIso (g.comp f') (f.comp g'))
+  {f : AlgebraicGeometry.RingedToposHom X Y} {g : AlgebraicGeometry.RingedToposHom Y' Y} {f' : AlgebraicGeometry.RingedToposHom X' Y'}
+  {g' : AlgebraicGeometry.RingedToposHom X' X} (s : AlgebraicGeometry.RingedToposHom.TwoIso (g.comp f') (f.comp g'))
 
 /-- A bifunctor, viewed on the product category, sends a product of isomorphisms to one. -/
 private theorem isIso_map_prod {C C' D : Type*} [Category C] [Category C'] [Category D]
@@ -93,10 +93,10 @@ theorem isIso_derivedPullback_map_projectionFormulaMap_of_isIso
             (E, (derivedPullback f).obj K) ≫
           (Functor.uncurry.obj (derivedTensorProductFunctor X'.O)).map
             (𝟙 ((derivedPullback g').obj E) ×ₘ
-              (RingedToposHom.TwoIso.derivedPullbackSquareIso s).inv.app K))) := by
+              (AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s).inv.app K))) := by
     have := isIso_map_prod (Functor.uncurry.obj (derivedTensorProductFunctor X'.O))
       (𝟙 ((derivedPullback g').obj E))
-      ((RingedToposHom.TwoIso.derivedPullbackSquareIso s).inv.app K)
+      ((AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s).inv.app K)
     exact Functor.map_isIso _ _
   exact (isIso_comp_right_iff _ _).1 hL
 

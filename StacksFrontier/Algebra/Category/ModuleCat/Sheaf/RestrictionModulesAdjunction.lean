@@ -100,32 +100,32 @@ omit [J.HasSheafCompose (forget RingCat.{w})] [K.HasSheafCompose (forget RingCat
 /-- Restriction along `G` carries the addition of a module to the addition of its restriction,
 the two products being compared by the product comparison of `G^s`. -/
 theorem sheafPushforwardContinuous_map_moduleAddHom :
-    (G.sheafPushforwardContinuous (Type w) J K).map (Sheaf.moduleAddHom O M) =
-      prodComparison (G.sheafPushforwardContinuous (Type w) J K) (Sheaf.moduleSheaf O M)
-          (Sheaf.moduleSheaf O M) ≫
-        Sheaf.moduleAddHom ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)
+    (G.sheafPushforwardContinuous (Type w) J K).map (CategoryTheory.Sheaf.moduleAddHom O M) =
+      prodComparison (G.sheafPushforwardContinuous (Type w) J K) (CategoryTheory.Sheaf.moduleSheaf O M)
+          (CategoryTheory.Sheaf.moduleSheaf O M) ≫
+        CategoryTheory.Sheaf.moduleAddHom ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)
           ((restrictionModules J K G O).obj M) := by
-  refine Sheaf.hom_ext_sections fun X p => ?_
-  have hL : (Sheaf.sectionsFunctor J X).map
-        ((G.sheafPushforwardContinuous (Type w) J K).map (Sheaf.moduleAddHom O M)) p =
-      (Sheaf.sectionsFunctor K (G.op.obj X)).map prod.fst p +
-        (Sheaf.sectionsFunctor K (G.op.obj X)).map prod.snd p :=
-    Eq.trans (congrArg ((Sheaf.sectionsFunctor K (G.op.obj X)).map (Sheaf.moduleAddHom O M))
-      (Functor.prodObjMk_map_fst_map_snd (P := Sheaf.sectionsFunctor K (G.op.obj X)) p).symm)
-      (Sheaf.sectionsFunctor_map_moduleAddHom O M _ _ _)
-  have hR : (Sheaf.sectionsFunctor J X).map
-        (prodComparison (G.sheafPushforwardContinuous (Type w) J K) (Sheaf.moduleSheaf O M)
-            (Sheaf.moduleSheaf O M) ≫
-          Sheaf.moduleAddHom ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)
+  refine CategoryTheory.Sheaf.hom_ext_sections fun X p => ?_
+  have hL : (CategoryTheory.Sheaf.sectionsFunctor J X).map
+        ((G.sheafPushforwardContinuous (Type w) J K).map (CategoryTheory.Sheaf.moduleAddHom O M)) p =
+      (CategoryTheory.Sheaf.sectionsFunctor K (G.op.obj X)).map prod.fst p +
+        (CategoryTheory.Sheaf.sectionsFunctor K (G.op.obj X)).map prod.snd p :=
+    Eq.trans (congrArg ((CategoryTheory.Sheaf.sectionsFunctor K (G.op.obj X)).map (CategoryTheory.Sheaf.moduleAddHom O M))
+      (CategoryTheory.Functor.prodObjMk_map_fst_map_snd (P := CategoryTheory.Sheaf.sectionsFunctor K (G.op.obj X)) p).symm)
+      (CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom O M _ _ _)
+  have hR : (CategoryTheory.Sheaf.sectionsFunctor J X).map
+        (prodComparison (G.sheafPushforwardContinuous (Type w) J K) (CategoryTheory.Sheaf.moduleSheaf O M)
+            (CategoryTheory.Sheaf.moduleSheaf O M) ≫
+          CategoryTheory.Sheaf.moduleAddHom ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)
             ((restrictionModules J K G O).obj M)) p =
-      (Sheaf.sectionsFunctor K (G.op.obj X)).map prod.fst p +
-        (Sheaf.sectionsFunctor K (G.op.obj X)).map prod.snd p :=
-    Eq.trans (congrArg ((Sheaf.sectionsFunctor J X).map
-        (Sheaf.moduleAddHom ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)
+      (CategoryTheory.Sheaf.sectionsFunctor K (G.op.obj X)).map prod.fst p +
+        (CategoryTheory.Sheaf.sectionsFunctor K (G.op.obj X)).map prod.snd p :=
+    Eq.trans (congrArg ((CategoryTheory.Sheaf.sectionsFunctor J X).map
+        (CategoryTheory.Sheaf.moduleAddHom ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)
           ((restrictionModules J K G O).obj M)))
-      (Functor.map_prodComparison_apply (P := Sheaf.sectionsFunctor J X)
+      (CategoryTheory.Functor.map_prodComparison_apply (P := CategoryTheory.Sheaf.sectionsFunctor J X)
         (G.sheafPushforwardContinuous (Type w) J K) _ _ p))
-      (Sheaf.sectionsFunctor_map_moduleAddHom
+      (CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom
         ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)
         ((restrictionModules J K G O).obj M) X _ _)
   exact hL.trans hR.symm
@@ -133,32 +133,32 @@ theorem sheafPushforwardContinuous_map_moduleAddHom :
 /-- Restriction along `G` carries the scalar action of a module to the action of its
 restriction over the restricted sheaf of rings. -/
 theorem sheafPushforwardContinuous_map_moduleSMulHom :
-    (G.sheafPushforwardContinuous (Type w) J K).map (Sheaf.moduleSMulHom O M) =
-      prodComparison (G.sheafPushforwardContinuous (Type w) J K) (Sheaf.ringSheaf O)
-          (Sheaf.moduleSheaf O M) ≫
-        Sheaf.moduleSMulHom ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)
+    (G.sheafPushforwardContinuous (Type w) J K).map (CategoryTheory.Sheaf.moduleSMulHom O M) =
+      prodComparison (G.sheafPushforwardContinuous (Type w) J K) (CategoryTheory.Sheaf.ringSheaf O)
+          (CategoryTheory.Sheaf.moduleSheaf O M) ≫
+        CategoryTheory.Sheaf.moduleSMulHom ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)
           ((restrictionModules J K G O).obj M) := by
-  refine Sheaf.hom_ext_sections fun X p => ?_
-  have hL : (Sheaf.sectionsFunctor J X).map
-        ((G.sheafPushforwardContinuous (Type w) J K).map (Sheaf.moduleSMulHom O M)) p =
-      (Sheaf.sectionsFunctor K (G.op.obj X)).map prod.fst p •
-        (Sheaf.sectionsFunctor K (G.op.obj X)).map prod.snd p :=
-    Eq.trans (congrArg ((Sheaf.sectionsFunctor K (G.op.obj X)).map (Sheaf.moduleSMulHom O M))
-      (Functor.prodObjMk_map_fst_map_snd (P := Sheaf.sectionsFunctor K (G.op.obj X)) p).symm)
-      (Sheaf.sectionsFunctor_map_moduleSMulHom O M _ _ _)
-  have hR : (Sheaf.sectionsFunctor J X).map
-        (prodComparison (G.sheafPushforwardContinuous (Type w) J K) (Sheaf.ringSheaf O)
-            (Sheaf.moduleSheaf O M) ≫
-          Sheaf.moduleSMulHom ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)
+  refine CategoryTheory.Sheaf.hom_ext_sections fun X p => ?_
+  have hL : (CategoryTheory.Sheaf.sectionsFunctor J X).map
+        ((G.sheafPushforwardContinuous (Type w) J K).map (CategoryTheory.Sheaf.moduleSMulHom O M)) p =
+      (CategoryTheory.Sheaf.sectionsFunctor K (G.op.obj X)).map prod.fst p •
+        (CategoryTheory.Sheaf.sectionsFunctor K (G.op.obj X)).map prod.snd p :=
+    Eq.trans (congrArg ((CategoryTheory.Sheaf.sectionsFunctor K (G.op.obj X)).map (CategoryTheory.Sheaf.moduleSMulHom O M))
+      (CategoryTheory.Functor.prodObjMk_map_fst_map_snd (P := CategoryTheory.Sheaf.sectionsFunctor K (G.op.obj X)) p).symm)
+      (CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom O M _ _ _)
+  have hR : (CategoryTheory.Sheaf.sectionsFunctor J X).map
+        (prodComparison (G.sheafPushforwardContinuous (Type w) J K) (CategoryTheory.Sheaf.ringSheaf O)
+            (CategoryTheory.Sheaf.moduleSheaf O M) ≫
+          CategoryTheory.Sheaf.moduleSMulHom ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)
             ((restrictionModules J K G O).obj M)) p =
-      (Sheaf.sectionsFunctor K (G.op.obj X)).map prod.fst p •
-        (Sheaf.sectionsFunctor K (G.op.obj X)).map prod.snd p :=
-    Eq.trans (congrArg ((Sheaf.sectionsFunctor J X).map
-        (Sheaf.moduleSMulHom ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)
+      (CategoryTheory.Sheaf.sectionsFunctor K (G.op.obj X)).map prod.fst p •
+        (CategoryTheory.Sheaf.sectionsFunctor K (G.op.obj X)).map prod.snd p :=
+    Eq.trans (congrArg ((CategoryTheory.Sheaf.sectionsFunctor J X).map
+        (CategoryTheory.Sheaf.moduleSMulHom ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)
           ((restrictionModules J K G O).obj M)))
-      (Functor.map_prodComparison_apply (P := Sheaf.sectionsFunctor J X)
+      (CategoryTheory.Functor.map_prodComparison_apply (P := CategoryTheory.Sheaf.sectionsFunctor J X)
         (G.sheafPushforwardContinuous (Type w) J K) _ _ p))
-      (Sheaf.sectionsFunctor_map_moduleSMulHom
+      (CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom
         ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)
         ((restrictionModules J K G O).obj M) X _ _)
   exact hL.trans hR.symm
@@ -171,51 +171,51 @@ omit [J.HasSheafCompose (forget RingCat.{w})] [K.HasSheafCompose (forget RingCat
 /-- The addition of a module transported along `G^s ⋙ P` is the addition of its restriction
 transported along `P`. -/
 theorem moduleAddObj_restrictionModules
-    (a b : P.obj (Sheaf.moduleSheaf ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)
+    (a b : P.obj (CategoryTheory.Sheaf.moduleSheaf ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)
       ((restrictionModules J K G O).obj M))) :
-    Sheaf.moduleAddObj O M (G.sheafPushforwardContinuous (Type w) J K ⋙ P) a b =
-      Sheaf.moduleAddObj ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)
+    CategoryTheory.Sheaf.moduleAddObj O M (G.sheafPushforwardContinuous (Type w) J K ⋙ P) a b =
+      CategoryTheory.Sheaf.moduleAddObj ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)
         ((restrictionModules J K G O).obj M) P a b := by
   refine Eq.trans (congrArg
-    (fun m => P.map m (Functor.prodObjMk (P := G.sheafPushforwardContinuous (Type w) J K ⋙ P)
-      (A := Sheaf.moduleSheaf O M) (B := Sheaf.moduleSheaf O M) a b))
+    (fun m => P.map m (CategoryTheory.Functor.prodObjMk (P := G.sheafPushforwardContinuous (Type w) J K ⋙ P)
+      (A := CategoryTheory.Sheaf.moduleSheaf O M) (B := CategoryTheory.Sheaf.moduleSheaf O M) a b))
     (sheafPushforwardContinuous_map_moduleAddHom J K G O M)) ?_
   refine Eq.trans (P.map_comp_apply _ _ _) ?_
   refine congrArg
-    (P.map (Sheaf.moduleAddHom ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)
+    (P.map (CategoryTheory.Sheaf.moduleAddHom ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)
       ((restrictionModules J K G O).obj M))) ?_
-  refine Eq.trans (Functor.map_prodComparison_apply (P := P)
+  refine Eq.trans (CategoryTheory.Functor.map_prodComparison_apply (P := P)
     (G.sheafPushforwardContinuous (Type w) J K) _ _ _) ?_
-  exact congrArg₂ Functor.prodObjMk
-    (Functor.map_fst_prodObjMk (P := G.sheafPushforwardContinuous (Type w) J K ⋙ P)
-      (A := Sheaf.moduleSheaf O M) (B := Sheaf.moduleSheaf O M) a b)
-    (Functor.map_snd_prodObjMk (P := G.sheafPushforwardContinuous (Type w) J K ⋙ P)
-      (A := Sheaf.moduleSheaf O M) (B := Sheaf.moduleSheaf O M) a b)
+  exact congrArg₂ CategoryTheory.Functor.prodObjMk
+    (CategoryTheory.Functor.map_fst_prodObjMk (P := G.sheafPushforwardContinuous (Type w) J K ⋙ P)
+      (A := CategoryTheory.Sheaf.moduleSheaf O M) (B := CategoryTheory.Sheaf.moduleSheaf O M) a b)
+    (CategoryTheory.Functor.map_snd_prodObjMk (P := G.sheafPushforwardContinuous (Type w) J K ⋙ P)
+      (A := CategoryTheory.Sheaf.moduleSheaf O M) (B := CategoryTheory.Sheaf.moduleSheaf O M) a b)
 
 /-- The scalar action of a module transported along `G^s ⋙ P` is the action of its restriction
 transported along `P`. -/
 theorem moduleSMulObj_restrictionModules
-    (r : P.obj (Sheaf.ringSheaf ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)))
-    (a : P.obj (Sheaf.moduleSheaf ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)
+    (r : P.obj (CategoryTheory.Sheaf.ringSheaf ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)))
+    (a : P.obj (CategoryTheory.Sheaf.moduleSheaf ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)
       ((restrictionModules J K G O).obj M))) :
-    Sheaf.moduleSMulObj O M (G.sheafPushforwardContinuous (Type w) J K ⋙ P) r a =
-      Sheaf.moduleSMulObj ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)
+    CategoryTheory.Sheaf.moduleSMulObj O M (G.sheafPushforwardContinuous (Type w) J K ⋙ P) r a =
+      CategoryTheory.Sheaf.moduleSMulObj ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)
         ((restrictionModules J K G O).obj M) P r a := by
   refine Eq.trans (congrArg
-    (fun m => P.map m (Functor.prodObjMk (P := G.sheafPushforwardContinuous (Type w) J K ⋙ P)
-      (A := Sheaf.ringSheaf O) (B := Sheaf.moduleSheaf O M) r a))
+    (fun m => P.map m (CategoryTheory.Functor.prodObjMk (P := G.sheafPushforwardContinuous (Type w) J K ⋙ P)
+      (A := CategoryTheory.Sheaf.ringSheaf O) (B := CategoryTheory.Sheaf.moduleSheaf O M) r a))
     (sheafPushforwardContinuous_map_moduleSMulHom J K G O M)) ?_
   refine Eq.trans (P.map_comp_apply _ _ _) ?_
   refine congrArg
-    (P.map (Sheaf.moduleSMulHom ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)
+    (P.map (CategoryTheory.Sheaf.moduleSMulHom ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)
       ((restrictionModules J K G O).obj M))) ?_
-  refine Eq.trans (Functor.map_prodComparison_apply (P := P)
+  refine Eq.trans (CategoryTheory.Functor.map_prodComparison_apply (P := P)
     (G.sheafPushforwardContinuous (Type w) J K) _ _ _) ?_
-  exact congrArg₂ Functor.prodObjMk
-    (Functor.map_fst_prodObjMk (P := G.sheafPushforwardContinuous (Type w) J K ⋙ P)
-      (A := Sheaf.ringSheaf O) (B := Sheaf.moduleSheaf O M) r a)
-    (Functor.map_snd_prodObjMk (P := G.sheafPushforwardContinuous (Type w) J K ⋙ P)
-      (A := Sheaf.ringSheaf O) (B := Sheaf.moduleSheaf O M) r a)
+  exact congrArg₂ CategoryTheory.Functor.prodObjMk
+    (CategoryTheory.Functor.map_fst_prodObjMk (P := G.sheafPushforwardContinuous (Type w) J K ⋙ P)
+      (A := CategoryTheory.Sheaf.ringSheaf O) (B := CategoryTheory.Sheaf.moduleSheaf O M) r a)
+    (CategoryTheory.Functor.map_snd_prodObjMk (P := G.sheafPushforwardContinuous (Type w) J K ⋙ P)
+      (A := CategoryTheory.Sheaf.ringSheaf O) (B := CategoryTheory.Sheaf.moduleSheaf O M) r a)
 
 end Operations
 
@@ -223,9 +223,9 @@ omit [J.HasSheafCompose (forget RingCat.{w})] in
 /-- The identification of the inverse image of a module with its restriction is the identity on
 underlying sheaves of sets. -/
 theorem moduleSheafFunctor_map_restrictionModuleIso_hom_app (M : SheafOfModules.{w} O) :
-    (Sheaf.moduleSheafFunctor (inverseImageRingSheaf (restrictionMorphism J K G adj) O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf (restrictionMorphism J K G adj) O)).map
         ((restrictionModuleIso J K G O).hom.app M) = 𝟙 _ :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-- **Restriction of modules is left adjoint to the direct image**, as an equivalence of
 morphism types: a morphism of `O|_C`-modules `M|_C ⟶ N` corresponds to a morphism of
@@ -256,14 +256,14 @@ theorem restrictScalars_restrictionRingIso_map_injective
 theorem moduleSheafFunctor_map_restrictionModulesHomEquiv (M : SheafOfModules.{w} O)
     (N : SheafOfModules.{w} ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O))
     (a : (restrictionModules J K G O).obj M ⟶ N) :
-    (Sheaf.moduleSheafFunctor O).map (restrictionModulesHomEquiv J K G adj O M N a) =
-      adj.homEquiv ((Sheaf.moduleSheafFunctor O).obj M)
-        ((Sheaf.moduleSheafFunctor (inverseImageRingSheaf (restrictionMorphism J K G adj) O)).obj
+    (CategoryTheory.Sheaf.moduleSheafFunctor O).map (restrictionModulesHomEquiv J K G adj O M N a) =
+      adj.homEquiv ((CategoryTheory.Sheaf.moduleSheafFunctor O).obj M)
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf (restrictionMorphism J K G adj) O)).obj
             ((SheafOfModules.restrictScalars (restrictionRingIso J K G O).hom).obj N))
-        ((Sheaf.moduleSheafFunctor (inverseImageRingSheaf (restrictionMorphism J K G adj) O)).map
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf (restrictionMorphism J K G adj) O)).map
             ((SheafOfModules.restrictScalars (restrictionRingIso J K G O).hom).map a)) := by
   refine (moduleSheafFunctor_map_toposModulesHomEquiv _ _ _).trans ?_
-  exact congrArg (adj.homEquiv _ _) (Sheaf.hom_ext_sections fun _ _ ↦ rfl)
+  exact congrArg (adj.homEquiv _ _) (CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl)
 
 /-- On underlying sheaves of sets, the inverse of `restrictionModulesHomEquiv` is the inverse of
 the adjunction `G^s ⊣ P`. -/
@@ -271,13 +271,13 @@ theorem moduleSheafFunctor_map_restrictionModulesHomEquiv_symm (M : SheafOfModul
     (N : SheafOfModules.{w} ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O))
     (b : M ⟶ (directImageModules (restrictionMorphism J K G adj) O).obj
         ((SheafOfModules.restrictScalars (restrictionRingIso J K G O).hom).obj N)) :
-    (Sheaf.moduleSheafFunctor (inverseImageRingSheaf (restrictionMorphism J K G adj) O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf (restrictionMorphism J K G adj) O)).map
         ((SheafOfModules.restrictScalars (restrictionRingIso J K G O).hom).map
             ((restrictionModulesHomEquiv J K G adj O M N).symm b)) =
-      (adj.homEquiv ((Sheaf.moduleSheafFunctor O).obj M)
-        ((Sheaf.moduleSheafFunctor (inverseImageRingSheaf (restrictionMorphism J K G adj) O)).obj
+      (adj.homEquiv ((CategoryTheory.Sheaf.moduleSheafFunctor O).obj M)
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf (restrictionMorphism J K G adj) O)).obj
             ((SheafOfModules.restrictScalars (restrictionRingIso J K G O).hom).obj N))).symm
-        ((Sheaf.moduleSheafFunctor O).map b) := by
+        ((CategoryTheory.Sheaf.moduleSheafFunctor O).map b) := by
   have h := moduleSheafFunctor_map_restrictionModulesHomEquiv J K G adj O M N
     ((restrictionModulesHomEquiv J K G adj O M N).symm b)
   rw [Equiv.apply_symm_apply] at h
@@ -288,20 +288,20 @@ omit [J.HasSheafCompose (forget RingCat.{w})] in
 restriction as a morphism of sheaves of sets. -/
 theorem moduleSheafFunctor_map_restrictionModules_map {M M' : SheafOfModules.{w} O}
     (g : M ⟶ M') :
-    (Sheaf.moduleSheafFunctor (inverseImageRingSheaf (restrictionMorphism J K G adj) O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf (restrictionMorphism J K G adj) O)).map
         ((SheafOfModules.restrictScalars (restrictionRingIso J K G O).hom).map
             ((restrictionModules J K G O).map g)) =
-      (G.sheafPushforwardContinuous (Type w) J K).map ((Sheaf.moduleSheafFunctor O).map g) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+      (G.sheafPushforwardContinuous (Type w) J K).map ((CategoryTheory.Sheaf.moduleSheafFunctor O).map g) :=
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-- On underlying sheaves of sets, the direct image of a morphism of modules is `P` of it. -/
 theorem moduleSheafFunctor_map_restrictionModulesRightAdjoint_map
     {N N' : SheafOfModules.{w} ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)}
     (k : N ⟶ N') :
-    (Sheaf.moduleSheafFunctor O).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor O).map
         ((directImageModules (restrictionMorphism J K G adj) O).map
             ((SheafOfModules.restrictScalars (restrictionRingIso J K G O).hom).map k)) =
-      P.map ((Sheaf.moduleSheafFunctor (inverseImageRingSheaf
+      P.map ((CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf
           (restrictionMorphism J K G adj) O)).map ((SheafOfModules.restrictScalars
               (restrictionRingIso J K G O).hom).map k)) :=
   moduleSheafFunctor_map_directImageModules_map (restrictionMorphism J K G adj) O _
@@ -351,8 +351,8 @@ noncomputable def restrictionModulesAdjunction :
 /-- The unit of `restrictionModulesAdjunction` is the unit of `G^s ⊣ P` on underlying sheaves of
 sets. -/
 theorem moduleSheafFunctor_map_restrictionModulesAdjunction_unit_app (M : SheafOfModules.{w} O) :
-    (Sheaf.moduleSheafFunctor O).map ((restrictionModulesAdjunction J K G adj O).unit.app M) =
-      adj.unit.app ((Sheaf.moduleSheafFunctor O).obj M) :=
+    (CategoryTheory.Sheaf.moduleSheafFunctor O).map ((restrictionModulesAdjunction J K G adj O).unit.app M) =
+      adj.unit.app ((CategoryTheory.Sheaf.moduleSheafFunctor O).obj M) :=
   (moduleSheafFunctor_map_restrictionModulesHomEquiv J K G adj O M _ (𝟙 _)).trans
     (adj.homEquiv_id _)
 
@@ -360,10 +360,10 @@ theorem moduleSheafFunctor_map_restrictionModulesAdjunction_unit_app (M : SheafO
 sheaves of sets. -/
 theorem moduleSheafFunctor_map_restrictionModulesAdjunction_counit_app
     (N : SheafOfModules.{w} ((G.sheafPushforwardContinuous RingCat.{w} J K).obj O)) :
-    (Sheaf.moduleSheafFunctor (inverseImageRingSheaf (restrictionMorphism J K G adj) O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf (restrictionMorphism J K G adj) O)).map
         ((SheafOfModules.restrictScalars (restrictionRingIso J K G O).hom).map
             ((restrictionModulesAdjunction J K G adj O).counit.app N)) =
-      adj.counit.app ((Sheaf.moduleSheafFunctor (inverseImageRingSheaf
+      adj.counit.app ((CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf
           (restrictionMorphism J K G adj) O)).obj ((SheafOfModules.restrictScalars
               (restrictionRingIso J K G O).hom).obj N)) :=
   (moduleSheafFunctor_map_restrictionModulesHomEquiv_symm J K G adj O _ N (𝟙 _)).trans

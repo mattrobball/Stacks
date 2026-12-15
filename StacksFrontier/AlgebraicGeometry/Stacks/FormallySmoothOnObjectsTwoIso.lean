@@ -36,9 +36,10 @@ lie over the morphism of the site they are required to, by
 * [Stacks Project, Tag 06D0](https://stacks.math.columbia.edu/tag/06D0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Stack
@@ -47,13 +48,13 @@ universe u v w
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-variable {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+variable {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
 
 /-- The component at an object of the forward 2-morphism of a 2-isomorphism, followed by the
 component of its inverse, is the identity. -/
 lemma app_hom_comp_app_inv {p q : 𝒳 ⟶ 𝒴} (ε : p ≅ q) (x : 𝒳.val.obj) :
     ε.hom.hom.toNatTrans.app x ≫ ε.inv.hom.toNatTrans.app x =
-      𝟙 ((CatFiberedInGroupoids.homFunctor p).obj x) := by
+      𝟙 ((CategoryTheory.CatFiberedInGroupoids.homFunctor p).obj x) := by
   have h := congrArg (fun t : p ⟶ p => t.hom.toNatTrans.app x) ε.hom_inv_id
   exact h
 
@@ -61,7 +62,7 @@ lemma app_hom_comp_app_inv {p q : 𝒳 ⟶ 𝒴} (ε : p ≅ q) (x : 𝒳.val.ob
 component of the forward one, is the identity. -/
 lemma app_inv_comp_app_hom {p q : 𝒳 ⟶ 𝒴} (ε : p ≅ q) (x : 𝒳.val.obj) :
     ε.inv.hom.toNatTrans.app x ≫ ε.hom.hom.toNatTrans.app x =
-      𝟙 ((CatFiberedInGroupoids.homFunctor q).obj x) := by
+      𝟙 ((CategoryTheory.CatFiberedInGroupoids.homFunctor q).obj x) := by
   have h := congrArg (fun t : q ⟶ q => t.hom.toNatTrans.app x) ε.inv_hom_id
   exact h
 
@@ -77,20 +78,20 @@ theorem hasFirstOrderObjectLifts_of_iso {p q : 𝒳 ⟶ 𝒴} (ε : p ≅ q)
     (hp : HasFirstOrderObjectLifts B S hS p) : HasFirstOrderObjectLifts B S hS q := by
   intro U U' i hU hU' hi x y' a ha
   have hεx : 𝒴.val.p.IsHomLift (𝟙 (𝒳.val.p.obj x.val)) (ε.hom.hom.toNatTrans.app x.val) :=
-    CatFiberedInGroupoids.isHomLift_app ε.hom x.val
+    CategoryTheory.CatFiberedInGroupoids.isHomLift_app ε.hom x.val
   have ha' : 𝒴.val.p.IsHomLift i (ε.hom.hom.toNatTrans.app x.val ≫ a) :=
     @IsHomLift.comp_lift_id_left' _ _ _ _ 𝒴.val.p _ _ _ (𝒳.val.p.obj x.val)
       (ε.hom.hom.toNatTrans.app x.val) hεx _ _ i a ha
   obtain ⟨x', b, c, hb, hc, hbc⟩ :=
     hp U U' i hU hU' hi x y' (ε.hom.hom.toNatTrans.app x.val ≫ a) ha'
   have hεx' : 𝒴.val.p.IsHomLift (𝟙 (𝒳.val.p.obj x'.val)) (ε.inv.hom.toNatTrans.app x'.val) :=
-    CatFiberedInGroupoids.isHomLift_app ε.inv x'.val
+    CategoryTheory.CatFiberedInGroupoids.isHomLift_app ε.inv x'.val
   refine ⟨x', b, ε.inv.hom.toNatTrans.app x'.val ≫ c, hb, ?_, ?_⟩
   · exact @IsHomLift.comp_lift_id_left' _ _ _ _ 𝒴.val.p _ _ _ (𝒳.val.p.obj x'.val)
       (ε.inv.hom.toNatTrans.app x'.val) hεx' _ _ (𝟙 U') c hc
-  · have hnat : (CatFiberedInGroupoids.homFunctor q).map b ≫
+  · have hnat : (CategoryTheory.CatFiberedInGroupoids.homFunctor q).map b ≫
         ε.inv.hom.toNatTrans.app x'.val =
-          ε.inv.hom.toNatTrans.app x.val ≫ (CatFiberedInGroupoids.homFunctor p).map b :=
+          ε.inv.hom.toNatTrans.app x.val ≫ (CategoryTheory.CatFiberedInGroupoids.homFunctor p).map b :=
       ε.inv.hom.toNatTrans.naturality b
     rw [← Category.assoc, hnat, Category.assoc, hbc, ← Category.assoc,
       app_inv_comp_app_hom B S hS ε x.val, Category.id_comp]
@@ -108,3 +109,4 @@ theorem isFormallySmoothOnObjects_of_iso {p q : 𝒳 ⟶ 𝒴} (ε : p ≅ q)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

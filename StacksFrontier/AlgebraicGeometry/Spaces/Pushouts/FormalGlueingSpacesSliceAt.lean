@@ -39,18 +39,20 @@ of `F` on such a pair needs clause (1) only for situations over an affine base.
 * [Stacks Project, Tag 0AF6](https://stacks.math.columbia.edu/tag/0AF6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullback_presheaf_FormalGlueingSpacesSliceAt
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (Limits.functorCategoryHasLimitsOfShape :
@@ -58,11 +60,11 @@ local instance (priority := high) hasPullback_presheaf_FormalGlueingSpacesSliceA
 
 /-- Pullbacks in presheaves on `BigFppfOver B S hS`, given directly (see above). -/
 local instance (priority := high) hasPullbacks_presheaf_FormalGlueingSpacesSliceAt
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The closed-immersion construction in the slice over one space `Qq` over `X`: a morphism of
 glueing data `ψ : G ⟶ F Qq` whose two legs are closed immersions is the restriction of a morphism
@@ -95,9 +97,9 @@ theorem closedSliceRealizationAt_of_essSurj (D : FormalGlueingSituation B S hS)
   have hYsq := IsPullback.of_hasPullback D.f Qq.obj.hom
   obtain ⟨T', hT', θU, θY, hθU, hθY⟩ :=
     exists_iso_restrictionDiagram_of_closedLegs D (D.baseChangeAlong Qq.property Qq.obj.hom)
-      hYsq (Subfunctor.isPullback_mapOfEqPreimage D.U Qq.obj.hom hU)
-      (Subfunctor.isPullback_mapOfEqPreimage D.V (pullback.fst D.f Qq.obj.hom) hV)
-      (Subfunctor.mapOfEqPreimage_comm D.U hYsq hU hV)
+      hYsq (CategoryTheory.Subfunctor.isPullback_mapOfEqPreimage D.U Qq.obj.hom hU)
+      (CategoryTheory.Subfunctor.isPullback_mapOfEqPreimage D.V (pullback.fst D.f Qq.obj.hom) hV)
+      (CategoryTheory.Subfunctor.mapOfEqPreimage_comm D.U hYsq hU hV)
       hess G ψ.hom.left ψ.hom.right ψ.hom.w hl hr
   have : Mono ψ.hom.right.left := mono_of_isClosedImmersion B S hS _ hr
   exact exists_iso_formalGlueingFunctor_of_legs D ψ T' hT' θU θY hθU hθY
@@ -154,3 +156,4 @@ theorem exists_map_eq_of_closedSliceRealizationAt (D : FormalGlueingSituation B 
 end AlgebraicGeometry.Space.FormalGlueingSituation
 
 end
+end Stacks

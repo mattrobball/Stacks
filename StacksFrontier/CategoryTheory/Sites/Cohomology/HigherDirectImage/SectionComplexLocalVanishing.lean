@@ -142,7 +142,7 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 the restriction of `F`. -/
 abbrev restrictedResolution {F : Sheaf K AddCommGrpCat.{t}} (I : InjectiveResolution F) :
     InjectiveResolution (((Ψ ⋙ u).sheafPushforwardContinuous AddCommGrpCat.{t} K₀ K).obj F) :=
-  I.mapOfPreservesInjectives ((Ψ ⋙ u).sheafPushforwardContinuous AddCommGrpCat.{t} K₀ K)
+  (CategoryTheory.InjectiveResolution.mapOfPreservesInjectives (I := I) ((Ψ ⋙ u).sheafPushforwardContinuous AddCommGrpCat.{t} K₀ K))
 
 /-- The homology presheaf of the restricted section complex of `I`, further restricted along
 `Ψ`, is the homology presheaf of the section complex of the restricted resolution. -/

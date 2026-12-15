@@ -54,20 +54,22 @@ equalities of its fields.
 * [Stacks Project, Tag 05K1](https://stacks.math.columbia.edu/tag/05K1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The relative assassin of a finite direct image is the image of the relative assassin of the
 module itself. This is the relative-assassin form of [Stacks, Tag 0CUD]. -/
-theorem relativeAssassin_pushforward_eq_image {Z X T : Scheme.{u}} (q : Z ⟶ X) (h : X ⟶ T)
-    [IsFinite q] [LocallyOfFiniteType h] [LocallyOfFiniteType (q ≫ h)] (G : Z.Modules)
+theorem relativeAssassin_pushforward_eq_image {Z X T : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ X) (h : X ⟶ T)
+    [AlgebraicGeometry.IsFinite q] [AlgebraicGeometry.LocallyOfFiniteType h] [AlgebraicGeometry.LocallyOfFiniteType (q ≫ h)] (G : Z.Modules)
     [G.IsQuasicoherent] :
-    Stacks.Divisors.relativeAssassin h ((Scheme.Modules.pushforward q).obj G) =
+    Stacks.Divisors.relativeAssassin h ((AlgebraicGeometry.Scheme.Modules.pushforward q).obj G) =
       q '' Stacks.Divisors.relativeAssassin (q ≫ h) G := by
   rw [← relativeWeaklyAssociatedPoints_eq_relativeAssassin h,
     relativeWeaklyAssociatedPoints_pushforward_eq_image,
@@ -77,7 +79,7 @@ theorem relativeAssassin_pushforward_eq_image {Z X T : Scheme.{u}} (q : Z ⟶ X)
 point with a fibre: for `q : Z ⟶ X` which is a closed embedding on spaces and `k = q ≫ h`, the
 closure of `q y` misses the fibre of `h` over `t` exactly when the closure of `y` misses the
 fibre of `k` over `t`. -/
-theorem disjoint_closure_range_fiberι_comp_iff {Z X T : Scheme.{u}} (q : Z ⟶ X) (h : X ⟶ T)
+theorem disjoint_closure_range_fiberι_comp_iff {Z X T : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ X) (h : X ⟶ T)
     (k : Z ⟶ T) (hq : IsClosedEmbedding q.base) (hcomm : q ≫ h = k) (y : Z) (t : T) :
     Disjoint (closure {q.base y}) (Set.range (h.fiberι t)) ↔
       Disjoint (closure {y}) (Set.range (k.fiberι t)) := by
@@ -85,7 +87,7 @@ theorem disjoint_closure_range_fiberι_comp_iff {Z X T : Scheme.{u}} (q : Z ⟶ 
     rw [← Set.image_singleton]
     exact hq.closure_image_eq {y}
   have hfib : ∀ z : Z, q.base z ∈ Set.range (h.fiberι t) ↔ z ∈ Set.range (k.fiberι t) := fun z ↦ by
-    simp only [h.range_fiberι, k.range_fiberι, ← hcomm, Set.mem_preimage, Scheme.Hom.comp_apply]
+    simp only [h.range_fiberι, k.range_fiberι, ← hcomm, Set.mem_preimage, AlgebraicGeometry.Scheme.Hom.comp_apply]
   rw [Set.disjoint_left, Set.disjoint_left, hclosure]
   constructor
   · exact fun hdis z hz hzf ↦ hdis ⟨z, hz, rfl⟩ ((hfib z).2 hzf)
@@ -94,8 +96,8 @@ theorem disjoint_closure_range_fiberι_comp_iff {Z X T : Scheme.{u}} (q : Z ⟶ 
 
 section ClosedImmersion
 
-variable {Z X S : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] (f : X ⟶ S)
-  [LocallyOfFiniteType f] [QuasiCompact f] (F : Z.Modules) [F.IsFiniteType] [F.IsQuasicoherent]
+variable {Z X S : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (f : X ⟶ S)
+  [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (F : Z.Modules) [F.IsFiniteType] [F.IsQuasicoherent]
   (s : S)
 
 /-- The pre-pure situation of a finite type quasi-coherent module on the source of a closed
@@ -113,7 +115,7 @@ abbrev prePureSituationPushforward : PrePureSituation.{u} where
   S := S
   X := X
   f := f
-  F := (Scheme.Modules.pushforward i).obj F
+  F := (AlgebraicGeometry.Scheme.Modules.pushforward i).obj F
   isFiniteType := (isFiniteType_iff_pushforward_isFiniteType i F).mp inferInstance
   s := s
 
@@ -123,31 +125,31 @@ assassin upstairs lying above the chosen one. -/
 private theorem exists_isImpurity_prePureSituationComp
     (D : ImpurityDiagram (prePureSituationPushforward i f F s))
     (hD : IsImpurity _ D) :
-    ∃ (X_T : Scheme.{u}) (toX : X_T ⟶ Z) (toT : X_T ⟶ D.T)
+    ∃ (X_T : AlgebraicGeometry.Scheme.{u}) (toX : X_T ⟶ Z) (toT : X_T ⟶ D.T)
       (hpb : IsPullback toX toT (i ≫ f) D.g) (xi : X_T) (hxi : toT.base xi = D.t'),
       IsImpurity (prePureSituationComp i f F s)
         { T := D.T, g := D.g, t' := D.t', t := D.t, specializes := D.specializes
           mapsToChosenPoint := D.mapsToChosenPoint
           X_T := X_T, toX := toX, toT := toT, isPullback := hpb
           xi := xi, xi_liesOver := hxi } := by
-  have : LocallyOfFiniteType D.toT := MorphismProperty.of_isPullback D.isPullback inferInstance
-  let q : pullback i D.toX ⟶ D.X_T := pullback.snd i D.toX
-  let z : pullback i D.toX ⟶ Z := pullback.fst i D.toX
+  have : AlgebraicGeometry.LocallyOfFiniteType D.toT := MorphismProperty.of_isPullback D.isPullback inferInstance
+  let q : Limits.pullback i D.toX ⟶ D.X_T := pullback.snd i D.toX
+  let z : Limits.pullback i D.toX ⟶ Z := pullback.fst i D.toX
   have hsmall : IsPullback z q i D.toX := IsPullback.of_hasPullback i D.toX
-  have : IsClosedImmersion q := MorphismProperty.of_isPullback hsmall ‹IsClosedImmersion i›
+  have : AlgebraicGeometry.IsClosedImmersion q := MorphismProperty.of_isPullback hsmall ‹AlgebraicGeometry.IsClosedImmersion i›
   let d : BaseChangeDiagram :=
-    { X' := pullback i D.toX, X := Z, S' := D.X_T, S := X
+    { X' := Limits.pullback i D.toX, X := Z, S' := D.X_T, S := X
       g' := z, f' := q, f := i, g := D.toX, isPullback := hsmall, F := F }
   have : d.F.IsQuasicoherent := d.isQuasicoherent
   have hAss : D.xi ∈ Stacks.Divisors.relativeAssassin D.toT
-      ((Scheme.Modules.pushforward q).obj d.pulledBack) := by
+      ((AlgebraicGeometry.Scheme.Modules.pushforward q).obj d.pulledBack) := by
     rw [← relativeAssassin_eq_of_moduleIso D.toT (pullbackPushforwardFiberIso d)]
     exact hD.1
   rw [relativeAssassin_pushforward_eq_image q D.toT d.pulledBack] at hAss
   obtain ⟨y, hyAss, hxy⟩ := hAss
   have hxi : (q ≫ D.toT).base y = D.t' := by
-    simpa only [Scheme.Hom.comp_apply, hxy] using D.xi_liesOver
-  refine ⟨pullback i D.toX, z, q ≫ D.toT, hsmall.paste_vert D.isPullback, y, hxi, hyAss, ?_⟩
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply, hxy] using D.xi_liesOver
+  refine ⟨Limits.pullback i D.toX, z, q ≫ D.toT, hsmall.paste_vert D.isPullback, y, hxi, hyAss, ?_⟩
   refine Set.disjoint_iff_inter_eq_empty.mp
     ((disjoint_closure_range_fiberι_comp_iff q D.toT (q ≫ D.toT) q.isClosedEmbedding rfl y
       D.t).mp ?_)
@@ -158,38 +160,38 @@ an impurity of its direct image, over the same base datum: push the chosen point
 the base change of the closed immersion. -/
 private theorem exists_isImpurity_prePureSituationPushforward
     (D : ImpurityDiagram (prePureSituationComp i f F s)) (hD : IsImpurity _ D) :
-    ∃ (X_T : Scheme.{u}) (toX : X_T ⟶ X) (toT : X_T ⟶ D.T)
+    ∃ (X_T : AlgebraicGeometry.Scheme.{u}) (toX : X_T ⟶ X) (toT : X_T ⟶ D.T)
       (hpb : IsPullback toX toT f D.g) (xi : X_T) (hxi : toT.base xi = D.t'),
       IsImpurity (prePureSituationPushforward i f F s)
         { T := D.T, g := D.g, t' := D.t', t := D.t, specializes := D.specializes
           mapsToChosenPoint := D.mapsToChosenPoint
           X_T := X_T, toX := toX, toT := toT, isPullback := hpb
           xi := xi, xi_liesOver := hxi } := by
-  have : LocallyOfFiniteType D.toT := MorphismProperty.of_isPullback D.isPullback inferInstance
-  let p : pullback f D.g ⟶ X := pullback.fst f D.g
-  let r : pullback f D.g ⟶ D.T := pullback.snd f D.g
+  have : AlgebraicGeometry.LocallyOfFiniteType D.toT := MorphismProperty.of_isPullback D.isPullback inferInstance
+  let p : Limits.pullback f D.g ⟶ X := pullback.fst f D.g
+  let r : Limits.pullback f D.g ⟶ D.T := pullback.snd f D.g
   have hcompat : (D.toX ≫ i) ≫ f = D.toT ≫ D.g := by
     simpa only [Category.assoc] using D.isPullback.w
-  let q : D.X_T ⟶ pullback f D.g := pullback.lift (D.toX ≫ i) D.toT hcompat
+  let q : D.X_T ⟶ Limits.pullback f D.g := pullback.lift (D.toX ≫ i) D.toT hcompat
   have hqsnd : q ≫ r = D.toT := pullback.lift_snd (D.toX ≫ i) D.toT hcompat
   have houter : IsPullback D.toX (q ≫ r) (i ≫ f) D.g := hqsnd ▸ D.isPullback
   have hsmall : IsPullback D.toX q i p :=
     (IsPullback.paste_vert_iff (IsPullback.of_hasPullback f D.g)
       (pullback.lift_fst (D.toX ≫ i) D.toT hcompat).symm).mp houter
-  have : IsClosedImmersion q := MorphismProperty.of_isPullback hsmall ‹IsClosedImmersion i›
+  have : AlgebraicGeometry.IsClosedImmersion q := MorphismProperty.of_isPullback hsmall ‹AlgebraicGeometry.IsClosedImmersion i›
   let d : BaseChangeDiagram :=
-    { X' := D.X_T, X := Z, S' := pullback f D.g, S := X
+    { X' := D.X_T, X := Z, S' := Limits.pullback f D.g, S := X
       g' := D.toX, f' := q, f := i, g := p, isPullback := hsmall, F := F }
   have : d.F.IsQuasicoherent := d.isQuasicoherent
   have hxi : r.base (q.base D.xi) = D.t' := by
     refine Eq.trans ?_ D.xi_liesOver
-    simpa only [Scheme.Hom.comp_apply] using congrArg (fun m : D.X_T ⟶ D.T ↦ m.base D.xi) hqsnd
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun m : D.X_T ⟶ D.T ↦ m.base D.xi) hqsnd
   have hAssAmbient : q.base D.xi ∈ Stacks.Divisors.relativeAssassin r
-      ((Scheme.Modules.pullback p).obj ((Scheme.Modules.pushforward i).obj F)) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback p).obj ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F)) := by
     rw [relativeAssassin_eq_of_moduleIso r (pullbackPushforwardFiberIso d),
       relativeAssassin_pushforward_eq_image q r d.pulledBack]
     exact ⟨D.xi, hqsnd ▸ hD.1, rfl⟩
-  refine ⟨pullback f D.g, p, r, IsPullback.of_hasPullback f D.g, q.base D.xi, hxi,
+  refine ⟨Limits.pullback f D.g, p, r, IsPullback.of_hasPullback f D.g, q.base D.xi, hxi,
     hAssAmbient, ?_⟩
   exact Set.disjoint_iff_inter_eq_empty.mp
     ((disjoint_closure_range_fiberι_comp_iff q r D.toT q.isClosedEmbedding hqsnd D.xi D.t).mpr
@@ -236,3 +238,4 @@ end ClosedImmersion
 end AlgebraicGeometry
 
 end
+end Stacks

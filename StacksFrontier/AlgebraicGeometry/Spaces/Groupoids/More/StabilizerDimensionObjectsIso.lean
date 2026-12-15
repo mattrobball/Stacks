@@ -35,15 +35,17 @@ underlying scheme, which is the shape of `AlgebraicGeometry.Stack.FieldSpectrum`
 * [Stacks Project, Tag 06FF](https://stacks.math.columbia.edu/tag/06FF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06FF.** Let `G` be a groupoid in algebraic spaces over `S` whose space of objects
 is the spectrum of a field `k`, viewed as an algebraic space through Yoneda, and whose source
@@ -55,9 +57,9 @@ equality of algebraic spaces; the equality case is
 `AlgebraicGeometry.Space.dimension_arrows_eq_dimension_stabilizer`. -/
 @[stacks 06FF "with the space of objects isomorphic to the spectrum of the field"]
 theorem dimension_arrows_eq_dimension_stabilizer_of_objects_iso {k : Type u} [Field k]
-    (hk : B.Contains (Spec (.of k))) (structureMap : Spec (.of k) ⟶ S)
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S)
     {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
-    (objects_iso : G.objects ≅ _root_.AlgebraicGeometry.schemeSpace
+    (objects_iso : G.objects ≅ schemeSpace
       (Over.mk (⟨structureMap⟩ : B.obj hk ⟶ B.obj hS)))
     (hs : IsLocallyOfFiniteType B S hS G.source.hom)
     (ht : IsLocallyOfFiniteType B S hS G.target.hom) :
@@ -75,3 +77,4 @@ theorem dimension_arrows_eq_dimension_stabilizer_of_objects_iso {k : Type u} [Fi
 end AlgebraicGeometry.Space
 
 end
+end Stacks

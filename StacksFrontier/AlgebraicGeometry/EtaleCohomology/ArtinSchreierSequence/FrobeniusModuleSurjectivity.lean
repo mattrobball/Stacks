@@ -45,14 +45,16 @@ equivalent statement that the morphism is an epimorphism.
 * [Stacks Project, Tag 0GKU](https://stacks.math.columbia.edu/tag/0GKU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 open Stacks.Frobenius
 
 universe u v₁ u₁
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-- The additive map induced on the sections over an object by a morphism between the sheaves
 of abelian groups underlying two sheaves of modules. -/
@@ -65,6 +67,7 @@ noncomputable def sectionsAddHom {C : Type u₁} [Category.{v₁} C] {J : Grothe
 end SheafOfModules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A ring in which a prime `p` vanishes and which is nontrivial has characteristic `p`. -/
 private theorem charP_of_prime_natCast_eq_zero (R : Type*) [CommRing R] [Nontrivial R] (p : ℕ)
@@ -146,10 +149,10 @@ private theorem finite_generatingSections_span
 /-- The object of the small étale site given by an étale morphism to the underlying object of
 `U`. -/
 private abbrev smallEtaleOfEtale
-    {B : BigEtaleSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (U : SmallEtale B S hS)
-    {Y : _} (g : Y ⟶ U.obj.left) (hg : Etale (B.inclusion.map g)) : SmallEtale B S hS :=
+    {B : BigEtaleSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (U : SmallEtale B S hS)
+    {Y : _} (g : Y ⟶ U.obj.left) (hg : AlgebraicGeometry.Etale (B.inclusion.map g)) : SmallEtale B S hS :=
   ⟨Over.mk (g ≫ U.obj.hom), by
-    change Etale (B.inclusion.map (g ≫ U.obj.hom))
+    change AlgebraicGeometry.Etale (B.inclusion.map (g ≫ U.obj.hom))
     rw [B.inclusion.map_comp]
     let := hg
     infer_instance⟩
@@ -157,10 +160,10 @@ private abbrev smallEtaleOfEtale
 /-- A family of objects of the small étale site of `S` whose image in schemes is an étale
 covering generates a covering sieve for the small étale topology. -/
 private theorem etale_family_mem
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : SmallEtale B S hS} (E : PreZeroHypercover.{u + 1} X)
     (hE : (E.map (SmallEtale.toScheme B S hS)).presieve₀ ∈
-      Scheme.etalePrecoverage ((SmallEtale.toScheme B S hS).obj X)) :
+      AlgebraicGeometry.Scheme.etalePrecoverage ((SmallEtale.toScheme B S hS).obj X)) :
     Sieve.generate E.presieve₀ ∈ SmallEtale.topology B S hS X := by
   let H := SmallEtale.inclusion B S hS ⋙ Over.forget (B.obj S hS)
   let D := E.map H
@@ -169,11 +172,11 @@ private theorem etale_family_mem
   rcases hcomb with ⟨ht, hcomb⟩
   cases ht
   obtain ⟨β, hX, hf⟩ := hcomb.2
-  have he (i : R.I₀) : Etale (B.inclusion.map (R.f i)) := by
+  have he (i : R.I₀) : AlgebraicGeometry.Etale (B.inclusion.map (R.f i)) := by
     have h := hR.1
-    let P : MorphismProperty Scheme := fun {X Y} f => Etale f
-    change Presieve.ofArrows _ _ ∈ Scheme.precoverage P _ at h
-    rw [Scheme.ofArrows_mem_precoverage_iff] at h
+    let P : MorphismProperty AlgebraicGeometry.Scheme := fun {X Y} f => AlgebraicGeometry.Etale f
+    change Presieve.ofArrows _ _ ∈ AlgebraicGeometry.Scheme.precoverage P _ at h
+    rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] at h
     exact h.2 i
   let G : PreZeroHypercover.{u + 1} X := {
     I₀ := R.I₀
@@ -293,29 +296,29 @@ private theorem frobeniusEquationAlgebra_spec_surjective
 /-- On a scheme in characteristic `p`, a system of Frobenius equations with global
 coefficients acquires a solution over a surjective quasi-compact étale cover. -/
 private theorem exists_etale_roots
-    (p n : ℕ) [Fact p.Prime] (X : Scheme.{u}) (hX : IsInCharacteristic X p)
+    (p n : ℕ) [Fact p.Prime] (X : AlgebraicGeometry.Scheme.{u}) (hX : IsInCharacteristic X p)
     (a : Fin n → Fin n → Γ(X, ⊤)) (b : Fin n → Γ(X, ⊤)) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ X), Etale f ∧ Surjective f ∧ QuasiCompact f ∧
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ X), AlgebraicGeometry.Etale f ∧ AlgebraicGeometry.Surjective f ∧ AlgebraicGeometry.QuasiCompact f ∧
       ∃ x : Fin n → Γ(Y, ⊤), ∀ i,
         (∑ j, f.appTop (a j i) * x j ^ p) - x i = f.appTop (b i) := by
   let A := Γ(X, ⊤)
   let Q := frobeniusEquationAlgebra p n A a b
   let : Algebra.Etale A Q := Algebra.frobeniusEquationAlgebra_isEtale p n A hX a b
-  let g : Spec (.of Q) ⟶ Spec A := Spec.map (CommRingCat.ofHom (algebraMap A Q))
-  let : Etale g := (HasRingHomProperty.Spec_iff (P := @Etale)).2
+  let g : AlgebraicGeometry.Spec (.of Q) ⟶ AlgebraicGeometry.Spec A := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Q))
+  let : AlgebraicGeometry.Etale g := (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).2
     (RingHom.etale_algebraMap.mpr inferInstance)
-  let : Surjective g := ⟨frobeniusEquationAlgebra_spec_surjective p n A hX a b⟩
+  let : AlgebraicGeometry.Surjective g := ⟨frobeniusEquationAlgebra_spec_surjective p n A hX a b⟩
   let Y := pullback g X.toSpecΓ
   let f : Y ⟶ X := pullback.snd g X.toSpecΓ
   let q : Q →+* Γ(Y, ⊤) :=
-    ((Scheme.ΓSpecIso (.of Q)).inv ≫ (pullback.fst g X.toSpecΓ).appTop).hom
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of Q)).inv ≫ (pullback.fst g X.toSpecΓ).appTop).hom
   have hc : (CommRingCat.ofHom (algebraMap A Q)) ≫ CommRingCat.ofHom q = f.appTop := by
-    change CommRingCat.ofHom (algebraMap A Q) ≫ (Scheme.ΓSpecIso (.of Q)).inv ≫
+    change CommRingCat.ofHom (algebraMap A Q) ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of Q)).inv ≫
       (pullback.fst g X.toSpecΓ).appTop = f.appTop
-    rw [← Category.assoc, Scheme.ΓSpecIso_inv_naturality, Category.assoc,
-      ← Scheme.Hom.comp_appTop, pullback.condition, Scheme.Hom.comp_appTop,
-      Scheme.toSpecΓ_appTop]
-    change (Scheme.ΓSpecIso A).inv ≫ (Scheme.ΓSpecIso A).hom ≫ f.appTop = _
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, Category.assoc,
+      ← AlgebraicGeometry.Scheme.Hom.comp_appTop, pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_appTop,
+      AlgebraicGeometry.Scheme.toSpecΓ_appTop]
+    change (AlgebraicGeometry.Scheme.ΓSpecIso A).inv ≫ (AlgebraicGeometry.Scheme.ΓSpecIso A).hom ≫ f.appTop = _
     rw [Iso.inv_hom_id_assoc]
   have hq (c : A) : q (algebraMap A Q c) = f.appTop c := ConcreteCategory.congr_hom hc c
   let x (i : Fin n) : Γ(Y, ⊤) := q (Ideal.Quotient.mk _ (MvPolynomial.X i))
@@ -354,7 +357,7 @@ Frobenius-semilinear endomorphism minus the identity, when a spanning family is 
 @[sga "1 XI 6.7" "more general"]
 private theorem imageSieve_mem_of_span
     (p : ℕ) [Fact p.Prime]
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (E : SheafOfModules.{u} (SmallEtale.structureSheaf B S hS))
     (F : ((SheafOfModules.toSheaf (SmallEtale.structureSheaf B S hS)).obj E) ⟶
       ((SheafOfModules.toSheaf (SmallEtale.structureSheaf B S hS)).obj E))
@@ -393,10 +396,10 @@ private theorem imageSieve_mem_of_span
   }
   have hD : Sieve.generate D.presieve₀ ∈ SmallEtale.topology B S hS U := by
     apply etale_family_mem B S hS D
-    let P : MorphismProperty Scheme := fun {X Y} f => Etale f
+    let P : MorphismProperty AlgebraicGeometry.Scheme := fun {X Y} f => AlgebraicGeometry.Etale f
     change Presieve.ofArrows (fun _ : PUnit.{u + 2} => Y) (fun _ => f) ∈
-      Scheme.precoverage P X
-    rw [Scheme.ofArrows_mem_precoverage_iff]
+      AlgebraicGeometry.Scheme.precoverage P X
+    rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     exact ⟨fun x => ⟨PUnit.unit, f.surjective x⟩, fun _ => hf⟩
   apply (SmallEtale.topology B S hS).superset_covering _ hD
   apply (Sieve.generate_le_iff _ _).2
@@ -429,7 +432,7 @@ cokernel half of Stacks 0GKU, whose full statement, with the constructibility of
 @[sga "4½ Fonctions_L 3.1" "partial"]
 theorem epi_frobeniusSemilinear_sub_id
     (p : ℕ) [Fact p.Prime]
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     [∀ V : SmallEtale B S hS,
       HasWeakSheafify ((SmallEtale.topology B S hS).over V) AddCommGrpCat.{u}]
     [∀ V : SmallEtale B S hS,
@@ -467,3 +470,4 @@ theorem epi_frobeniusSemilinear_sub_id
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -28,6 +28,7 @@ are now one application of it; the geometric content is in neither the base nor 
 only in the factorization through the image.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -35,15 +36,16 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The closed subscheme cut out by a section is the base.** If `σ : S ⟶ X` is a closed
 immersion with `σ ≫ f = 𝟙 S`, then the closed subscheme of `X` cut out by `σ.ker` maps
 isomorphically to `S` along `f`. -/
-theorem isIso_subschemeι_ker_comp_of_section {X S : Scheme.{u}} (f : X ⟶ S) (σ : S ⟶ X)
-    [IsClosedImmersion σ] (hσ : σ ≫ f = 𝟙 S) : IsIso (σ.ker.subschemeι ≫ f) := by
+theorem isIso_subschemeι_ker_comp_of_section {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (σ : S ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion σ] (hσ : σ ≫ f = 𝟙 S) : IsIso (σ.ker.subschemeι ≫ f) := by
   have h : IsIso σ.toImage := inferInstance
   have hfac : σ.toImage ≫ (σ.imageι ≫ f) = 𝟙 S := by
-    rw [← Category.assoc, Scheme.Hom.toImage_imageι, hσ]
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι, hσ]
   have : IsIso (σ.toImage ≫ (σ.imageι ≫ f)) := by
     rw [hfac]
     infer_instance
@@ -52,3 +54,4 @@ theorem isIso_subschemeι_ker_comp_of_section {X S : Scheme.{u}} (f : X ⟶ S) (
 end AlgebraicGeometry
 
 end
+end Stacks

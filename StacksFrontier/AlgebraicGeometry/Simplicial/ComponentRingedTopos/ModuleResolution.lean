@@ -93,9 +93,10 @@ The construction applies to sheaves of possibly noncommutative rings.
 * [Stacks Project, Tag 0D72](https://stacks.math.columbia.edu/tag/0D72)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Simplicial
 
 universe u v w
@@ -124,7 +125,7 @@ public noncomputable def componentFreePresheaf (S : SimplicialSiteSituation.{u})
     PresheafOfModules.{u} O.obj :=
   PresheafOfModules.freeObj (simplexIndices.{u, u} S n)
 
-open CategoryTheory.Limits CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Pseudofunctor
 
 attribute [local implicit_reducible] SimplicialSite.totalPseudofunctor
   Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete totalCategory Quiver.Hom.toLoc
@@ -289,7 +290,7 @@ private lemma sections_bijective_of_terminal {C D : Type u}
 
 section
 
-open CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory.Pseudofunctor
 
 private def componentSectionInl (C : SimplicialSite.{u})
     (G : Sheaf C.totalTopology (Type w))
@@ -442,7 +443,7 @@ private lemma coGrothendieck_factor (C : SimplicialSite.{u})
     {X Y : CoGrothendieck C.totalPseudofunctor} (f : X ⟶ Y) :
     (CoGrothendieck.ι C.totalPseudofunctor X.base).map f.fiber ≫
       (continuousInclusionTransition C f.base.unop).app Y.fiber = f :=
-  CoGrothendieck.ι_map_comp_ιNatTrans_app C.totalPseudofunctor f.base f.fiber
+  Pseudofunctor.CoGrothendieck.ι_map_comp_ιNatTrans_app C.totalPseudofunctor f.base f.fiber
 
 private def simplexHomOfSectionInl (C : SimplicialSite.{u})
     (G : Sheaf C.totalTopology (Type w)) (n : SimplexCategory)
@@ -598,7 +599,7 @@ private lemma simplexHomSection_bijective (S : SimplicialSiteSituation.{u})
 end
 
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 open scoped ZeroObject
 
 private lemma epi_map_kernelLift_of_exact
@@ -1567,3 +1568,4 @@ public theorem exists_simplicialModuleResolutionActual_homEquiv_augmentation
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

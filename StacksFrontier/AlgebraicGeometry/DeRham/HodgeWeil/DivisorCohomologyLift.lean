@@ -115,12 +115,12 @@ def pushforwardSingleToSingle (p : ℕ) :
           (ComplexShape.up ℤ) 0).obj
         ((StacksDraft.KFlat.modulePushforward (Stacks.DeRhamBaseChange.inverseImageBaseMap
           I.subschemeι (I.subschemeι ≫ f) f (𝟙 S) (subschemeι_square f I))).obj
-          ((Scheme.Hom.deRhamComplex (I.subschemeι ≫ f)).X p)) :=
+          ((AlgebraicGeometry.Scheme.Hom.deRhamComplex (I.subschemeι ≫ f)).X p)) :=
   HomologicalComplex.mkHomToSingle
     ((StacksDraft.KFlat.modulePushforward (Stacks.DeRhamBaseChange.inverseImageBaseMap
       I.subschemeι (I.subschemeι ≫ f) f (𝟙 S) (subschemeι_square f I))).map
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
-        ((Scheme.Hom.deRhamComplex (I.subschemeι ≫ f)).X p)).hom)
+        ((AlgebraicGeometry.Scheme.Hom.deRhamComplex (I.subschemeι ≫ f)).X p)).hom)
     (fun k _ => by
       have hd : ((pushforwardComplex (Stacks.DeRhamBaseChange.inverseImageBaseMap I.subschemeι
           (I.subschemeι ≫ f) f (𝟙 S) (subschemeι_square f I))).obj
@@ -177,7 +177,7 @@ theorem cohomologyMap_eq_zero_of_cohomologyPullback_eq_zero {Z Z' : RingedSpace.
 `i^* a = 0` in `H^q(Y, Ω^p_{Y/S})`, then `a` is the image of a class of `H^q(X, 𝒦^p)`. -/
 theorem exists_kernelForms_lift_of_hodgePullback_eq_zero (p : ℕ) (q : ℤ)
     (a : AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent
-      (Scheme.Hom.deRhamAlgebras f) p q)
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p q)
     (ha : hodgePullback I.subschemeι (I.subschemeι ≫ f) f (𝟙 S) (subschemeι_square f I) p q a = 0) :
     ∃ a' : cohomologyModule (S := Stacks.DeRhamDirectImage.inverseImageBase f)
         (DerivedCategory.Q.obj

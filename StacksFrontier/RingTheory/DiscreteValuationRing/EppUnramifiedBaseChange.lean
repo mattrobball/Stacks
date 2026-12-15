@@ -88,30 +88,30 @@ becomes an intermediate field of `L / K`.
 This is the form in which the perfect core is used below: an intermediate field carries the
 `K`-algebra structure and the scalar tower `K → perfectCore → L` that the separability and
 primitive-element arguments need. -/
-def perfectCoreIntermediateField : IntermediateField K L :=
-  (perfectCore L p).toIntermediateField fun x => mem_perfectCore_of_perfectRing (algebraMap K L) x
+def _root_.Stacks.perfectCoreIntermediateField : IntermediateField K L :=
+  (Stacks.perfectCore L p).toIntermediateField fun x => Stacks.mem_perfectCore_of_perfectRing (algebraMap K L) x
 
 variable {K L p}
 
 /-- An element of `L` lies in `perfectCoreIntermediateField K L p` if and only if it lies in
 `perfectCore L p`. -/
 @[simp]
-theorem mem_perfectCoreIntermediateField_iff {x : L} :
-    x ∈ perfectCoreIntermediateField K L p ↔ x ∈ perfectCore L p :=
+theorem _root_.Stacks.mem_perfectCoreIntermediateField_iff {x : L} :
+    x ∈ Stacks.perfectCoreIntermediateField K L p ↔ x ∈ Stacks.perfectCore L p :=
   Iff.rfl
 
 /-- The underlying set of `perfectCoreIntermediateField K L p` is that of `perfectCore L p`. -/
-theorem coe_perfectCoreIntermediateField :
-    (perfectCoreIntermediateField K L p : Set L) = perfectCore L p :=
+theorem _root_.Stacks.coe_perfectCoreIntermediateField :
+    (Stacks.perfectCoreIntermediateField K L p : Set L) = Stacks.perfectCore L p :=
   rfl
 
 /-- **Layer (a): Epp's condition is separability of the perfect core.**
 
 If every element of the perfect core of `L` is separable algebraic over `K`, then the perfect core,
 as an intermediate field, is a separable extension of `K`. -/
-theorem isSeparable_perfectCoreIntermediateField
-    (h : ∀ x : L, x ∈ perfectCore L p → IsSeparable K x) :
-    Algebra.IsSeparable K (perfectCoreIntermediateField K L p) :=
+theorem _root_.Stacks.isSeparable_perfectCoreIntermediateField
+    (h : ∀ x : L, x ∈ Stacks.perfectCore L p → IsSeparable K x) :
+    Algebra.IsSeparable K (Stacks.perfectCoreIntermediateField K L p) :=
   (le_separableClosure_iff K L _).mp fun x hx => mem_separableClosure_iff.mpr (h x hx)
 
 end PerfectCoreIntermediateField
@@ -122,7 +122,7 @@ end PerfectCoreIntermediateField
 
 The residue map `A → κ_A` of a local ring is surjective, so every monic polynomial over `κ_A` is
 the reduction of a monic polynomial over `A` (of the same degree). -/
-theorem exists_monic_lift_map_residue_eq (A : Type*) [CommRing A] [IsLocalRing A]
+theorem _root_.Stacks.exists_monic_lift_map_residue_eq (A : Type*) [CommRing A] [IsLocalRing A]
     {q : (ResidueField A)[X]} (hq : q.Monic) :
     ∃ P : A[X], P.Monic ∧ P.map (residue A) = q := by
   obtain ⟨P, hmap, -, hmonic⟩ :=
@@ -138,7 +138,7 @@ namespace AdjoinRoot
 
 If `α` generates `E` over `K` then `E` is `K`-isomorphic to `K[X] ⧸ (minpoly K α)`.  This is
 Mathlib's `IntermediateField.adjoinRootEquivAdjoin` with `K⟮α⟯ = ⊤` folded in. -/
-noncomputable def algEquivOfPrimitiveElement {K E : Type*} [Field K] [Field E] [Algebra K E]
+noncomputable def _root_.Stacks.AdjoinRoot.algEquivOfPrimitiveElement {K E : Type*} [Field K] [Field E] [Algebra K E]
     {α : E} (hα : IsIntegral K α) (htop : IntermediateField.adjoin K {α} = ⊤) :
     AdjoinRoot (minpoly K α) ≃ₐ[K] E :=
   (IntermediateField.adjoinRootEquivAdjoin K hα).trans
@@ -154,14 +154,14 @@ a `κ_A`-algebra.
 
 This is `AdjoinRoot.eval₂_residue_root_eq_zero` with the two legs of the commuting square
 `A → A[X] ⧸ (P) → κ_{A[X] ⧸ (P)}` and `A → κ_A → κ_{A[X] ⧸ (P)}` identified. -/
-theorem aeval_residue_root_map_residue_eq_zero :
+theorem _root_.Stacks.AdjoinRoot.aeval_residue_root_map_residue_eq_zero :
     Polynomial.aeval (residue (AdjoinRoot P) (AdjoinRoot.root P)) (P.map (residue A)) = 0 := by
   have hcomp :
       (algebraMap (ResidueField A) (ResidueField (AdjoinRoot P))).comp (residue A) =
         (residue (AdjoinRoot P)).comp (algebraMap A (AdjoinRoot P)) :=
     RingHom.ext fun _ => rfl
   rw [Polynomial.aeval_def, Polynomial.eval₂_map, hcomp]
-  exact AdjoinRoot.eval₂_residue_root_eq_zero
+  exact Stacks.AdjoinRoot.eval₂_residue_root_eq_zero
 
 /-- **Layer (c)/(d): the residue field of the unramified extension is the residue extension.**
 
@@ -172,7 +172,7 @@ The map is the evaluation of `P̄` at the residue of the adjoined root, which is
 `AdjoinRoot.aeval_residue_root_map_residue_eq_zero`.  It is injective because its source is a
 field, and then surjective because both sides have `κ_A`-dimension `deg P`
 (`AdjoinRoot.finrank_residueField_eq_natDegree`). -/
-noncomputable def residueFieldAlgEquiv [IsDomain (AdjoinRoot P)] (hP : P.Monic)
+noncomputable def _root_.Stacks.AdjoinRoot.residueFieldAlgEquiv [IsDomain (AdjoinRoot P)] (hP : P.Monic)
     (hirr : Irreducible (P.map (residue A))) (hd : 0 < P.natDegree) :
     AdjoinRoot (P.map (residue A)) ≃ₐ[ResidueField A] ResidueField (AdjoinRoot P) := by
   have hmonic : (P.map (residue A)).Monic := hP.map (residue A)
@@ -183,12 +183,12 @@ noncomputable def residueFieldAlgEquiv [IsDomain (AdjoinRoot P)] (hP : P.Monic)
   set φ : AdjoinRoot (P.map (residue A)) →ₐ[ResidueField A] ResidueField (AdjoinRoot P) :=
     AdjoinRoot.liftAlgHom _ (Algebra.ofId (ResidueField A) (ResidueField (AdjoinRoot P)))
       (residue (AdjoinRoot P) (AdjoinRoot.root P))
-      (aeval_residue_root_map_residue_eq_zero (P := P) :)
+      (Stacks.AdjoinRoot.aeval_residue_root_map_residue_eq_zero (P := P) :)
   have hinj : Function.Injective φ := RingHom.injective φ.toRingHom
   have hrank : Module.finrank (ResidueField A) (AdjoinRoot (P.map (residue A))) =
       Module.finrank (ResidueField A) (ResidueField (AdjoinRoot P)) := by
-    rw [AdjoinRoot.finrank_eq_natDegree hmonic,
-      AdjoinRoot.finrank_residueField_eq_natDegree hP hirr hd, hP.natDegree_map (residue A)]
+    rw [Stacks.AdjoinRoot.finrank_eq_natDegree hmonic,
+      Stacks.AdjoinRoot.finrank_residueField_eq_natDegree hP hirr hd, hP.natDegree_map (residue A)]
   exact AlgEquiv.ofBijective φ
     ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hrank
       (f := φ.toLinearMap)).mp hinj⟩

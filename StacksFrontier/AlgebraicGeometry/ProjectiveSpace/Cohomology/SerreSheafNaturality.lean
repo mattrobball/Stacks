@@ -38,14 +38,14 @@ universe uX uR uM u
 
 attribute [local instance] ModuleCat.hasLimitsOfSize
 attribute [local instance] AddCommGrpCat.hasLimitsOfSize
-attribute [local implicit_reducible] CechCochains.Cochain
-attribute [local implicit_reducible] CechCochains.OrdCochain
+attribute [local implicit_reducible] Stacks.CechCochains.Cochain
+attribute [local implicit_reducible] Stacks.CechCochains.OrdCochain
 attribute [local implicit_reducible] Stacks.Cohomology.CechSheaf.cechComplex
 
 /-! ### Two pasting lemmas -/
 
 /-- A commuting square followed by a pair of isomorphisms, stated on variables. -/
-theorem sq_comp_inv {C : Type*} [Category* C] {A A' B B' D D' : C} (f : A ⟶ A')
+theorem _root_.Stacks.sq_comp_inv {C : Type*} [Category* C] {A A' B B' D D' : C} (f : A ⟶ A')
     (g : A ⟶ B) (g' : A' ⟶ B') (h : B ⟶ B') (e : D ≅ B) (e' : D' ≅ B') (k : D ⟶ D')
     (h₁ : f ≫ g' = g ≫ h) (h₂ : k ≫ e'.hom = e.hom ≫ h) :
     f ≫ g' ≫ e'.inv = (g ≫ e.inv) ≫ k := by
@@ -53,7 +53,7 @@ theorem sq_comp_inv {C : Type*} [Category* C] {A A' B B' D D' : C} (f : A ⟶ A'
     Category.assoc, h₂, Category.assoc, Iso.inv_hom_id_assoc, h₁]
 
 /-- Two commuting squares of complexes pasted, read on homology, stated on variables. -/
-theorem homologyMap_sq {C : Type*} [Category* C] [HasZeroMorphisms C] {κ : Type*}
+theorem _root_.Stacks.homologyMap_sq {C : Type*} [Category* C] [HasZeroMorphisms C] {κ : Type*}
     {c : ComplexShape κ} {K₁ K₂ L₁ L₂ M₁ M₂ : HomologicalComplex C c} (a : K₁ ⟶ K₂)
     (b₁ : K₁ ⟶ L₁) (b₂ : K₂ ⟶ L₂) (c₁ : L₁ ⟶ M₁) (c₂ : L₂ ⟶ M₂) (m : M₁ ⟶ M₂)
     (h : a ≫ b₂ ≫ c₂ = b₁ ≫ c₁ ≫ m) (p : κ) [K₁.HasHomology p] [K₂.HasHomology p]
@@ -65,7 +65,7 @@ theorem homologyMap_sq {C : Type*} [Category* C] [HasZeroMorphisms C] {κ : Type
   simp only [← HomologicalComplex.homologyMap_comp, Category.assoc, h]
 
 /-- Three commuting squares pasted side by side, stated on variables. -/
-theorem paste_three {C : Type*} [Category* C] {A₀ A₁ A₂ A₃ B₀ B₁ B₂ B₃ : C}
+theorem _root_.Stacks.paste_three {C : Type*} [Category* C] {A₀ A₁ A₂ A₃ B₀ B₁ B₂ B₃ : C}
     (a : A₀ ⟶ B₀) (b : A₁ ⟶ B₁) (c : A₂ ⟶ B₂) (d : A₃ ⟶ B₃)
     (f₁ : A₀ ⟶ A₁) (f₂ : A₁ ⟶ A₂) (f₃ : A₂ ⟶ A₃) (g₁ : B₀ ⟶ B₁) (g₂ : B₁ ⟶ B₂) (g₃ : B₂ ⟶ B₃)
     (h₁ : a ≫ g₁ = f₁ ≫ b) (h₂ : b ≫ g₂ = f₂ ≫ c) (h₃ : c ≫ g₃ = f₃ ≫ d) :
@@ -74,14 +74,14 @@ theorem paste_three {C : Type*} [Category* C] {A₀ A₁ A₂ A₃ B₀ B₁ B�
   simp only [Category.assoc]
 
 /-- Two commuting squares pasted side by side, stated on variables. -/
-theorem paste_two {C : Type*} [Category* C] {A₀ A₁ A₂ B₀ B₁ B₂ : C}
+theorem _root_.Stacks.paste_two {C : Type*} [Category* C] {A₀ A₁ A₂ B₀ B₁ B₂ : C}
     (a : A₀ ⟶ B₀) (b : A₁ ⟶ B₁) (c : A₂ ⟶ B₂) (f₁ : A₀ ⟶ A₁) (f₂ : A₁ ⟶ A₂) (g₁ : B₀ ⟶ B₁)
     (g₂ : B₁ ⟶ B₂) (h₁ : a ≫ g₁ = f₁ ≫ b) (h₂ : b ≫ g₂ = f₂ ≫ c) :
     a ≫ (g₁ ≫ g₂) = (f₁ ≫ f₂) ≫ c := by
   rw [reassoc_of% h₁, h₂, Category.assoc]
 
 /-- A commuting square of isomorphisms, inverted, stated on variables. -/
-theorem sq_inv {C : Type*} [Category* C] {A A' B B' : C} (f : A ⟶ A') (h : B ⟶ B')
+theorem _root_.Stacks.sq_inv {C : Type*} [Category* C] {A A' B B' : C} (f : A ⟶ A') (h : B ⟶ B')
     (e : A ≅ B) (e' : A' ≅ B') (w : f ≫ e'.hom = e.hom ≫ h) : h ≫ e'.inv = e.inv ≫ f := by
   rw [Iso.eq_inv_comp, ← Category.assoc, ← w, Category.assoc, Iso.hom_inv_id, Category.comp_id]
 
@@ -423,8 +423,8 @@ variable (R : Type u) [CommRing R] (n : ℕ)
 /-- The morphism of ordered Čech complexes of the standard cover induced by a morphism of
 twists. -/
 abbrev twistOrderedMap {d e : ℤ}
-    (φ : ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d ⟶
-      ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) e) :
+    (φ : AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d ⟶
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) e) :
     twistOrderedComplex R n d ⟶ twistOrderedComplex R n e :=
   orderedModuleMap (⊤ : (AlgebraicGeometry.Proj (polyGrading R n)).Opens)
     (basicOpenXAtUniverse R n) (iSup_basicOpenXAtUniverse_eq_top R n).symm φ
@@ -432,8 +432,8 @@ abbrev twistOrderedMap {d e : ℤ}
 /-- The comparison of [Stacks, Tag 01XD] for the standard cover of `ℙⁿ_R` is natural in the
 twist. -/
 theorem cechHomologyIsoRightDerivedTwistingSheaf_naturality {d e : ℤ}
-    (φ : ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d ⟶
-      ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) e) (q : ℕ) :
+    (φ : AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d ⟶
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) e) (q : ℕ) :
     ((Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.Proj (polyGrading R n))
           ⊤).rightDerived q).map φ ≫ (cechHomologyIsoRightDerivedTwistingSheaf R n e q).hom =
       (cechHomologyIsoRightDerivedTwistingSheaf R n d q).hom ≫
@@ -449,17 +449,17 @@ theorem cechHomologyIsoRightDerivedTwistingSheaf_naturality {d e : ℤ}
 /-- The comparison of the ordered Čech complex of the standard cover of `ℙⁿ_R` with the
 module-valued Čech complex is natural in the twist. -/
 theorem orderedCechHomologyTwist_naturality {d e : ℤ}
-    (φ : ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d ⟶
-      ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) e) (q : ℕ) :
+    (φ : AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d ⟶
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) e) (q : ℕ) :
     HomologicalComplex.homologyMap
           ((cechComplexFunctorOfCover (⊤ : (AlgebraicGeometry.Proj (polyGrading R n)).Opens)
             (basicOpenXAtUniverse R n) (iSup_basicOpenXAtUniverse_eq_top R n).symm).map φ) q ≫
         (orderedCechHomologyModuleIso (⊤ : (AlgebraicGeometry.Proj (polyGrading R n)).Opens)
           (basicOpenXAtUniverse R n) (iSup_basicOpenXAtUniverse_eq_top R n).symm
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) e) q).inv =
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) e) q).inv =
       (orderedCechHomologyModuleIso (⊤ : (AlgebraicGeometry.Proj (polyGrading R n)).Opens)
           (basicOpenXAtUniverse R n) (iSup_basicOpenXAtUniverse_eq_top R n).symm
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) q).inv ≫
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) q).inv ≫
         HomologicalComplex.homologyMap (twistOrderedMap R n φ) q :=
   sq_inv _ _ _ _ (orderedCechHomologyModuleIso_naturality
     (⊤ : (AlgebraicGeometry.Proj (polyGrading R n)).Opens) (basicOpenXAtUniverse R n)
@@ -468,8 +468,8 @@ theorem orderedCechHomologyTwist_naturality {d e : ℤ}
 /-- **The identification of the cohomology of a twist with the homology of the ordered Čech
 complex of the standard cover is natural in the twist.** -/
 theorem sheafCohomologyIsoOrderedHomology_naturality {d e : ℤ}
-    (φ : ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d ⟶
-      ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) e) (q : ℕ) :
+    (φ : AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d ⟶
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) e) (q : ℕ) :
     ((Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.Proj (polyGrading R n))
           ⊤).rightDerived q).map φ ≫ (sheafCohomologyIsoOrderedHomology R n e q).hom =
       (sheafCohomologyIsoOrderedHomology R n d q).hom ≫
@@ -477,19 +477,19 @@ theorem sheafCohomologyIsoOrderedHomology_naturality {d e : ℤ}
   change _ ≫ ((cechHomologyIsoRightDerivedTwistingSheaf R n e q).hom ≫
       (orderedCechHomologyModuleIso (⊤ : (AlgebraicGeometry.Proj (polyGrading R n)).Opens)
         (basicOpenXAtUniverse R n) (iSup_basicOpenXAtUniverse_eq_top R n).symm
-        (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) e) q).inv) =
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) e) q).inv) =
     ((cechHomologyIsoRightDerivedTwistingSheaf R n d q).hom ≫
       (orderedCechHomologyModuleIso (⊤ : (AlgebraicGeometry.Proj (polyGrading R n)).Opens)
         (basicOpenXAtUniverse R n) (iSup_basicOpenXAtUniverse_eq_top R n).symm
-        (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) q).inv) ≫ _
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) q).inv) ≫ _
   exact paste_two _ _ _ _ _ _ _ (cechHomologyIsoRightDerivedTwistingSheaf_naturality R n φ q)
     (orderedCechHomologyTwist_naturality R n φ q)
 
 /-- **The identification of the cohomology of a twist, as an `R`-module, with the homology of the
 ordered Čech complex is natural in the twist.** -/
 theorem twistCohomologyIsoOrderedHomology_naturality {d e : ℤ}
-    (φ : ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d ⟶
-      ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) e) (q : ℕ) :
+    (φ : AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d ⟶
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) e) (q : ℕ) :
     (ModuleCat.restrictScalars.{u} (coeffScalar R n)).map
           (((Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.Proj (polyGrading R n))
             ⊤).rightDerived q).map φ) ≫ (twistCohomologyIsoOrderedHomology R n e q).hom =

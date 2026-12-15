@@ -181,9 +181,10 @@ separable closure of the residue field of the base ring.
 
 section
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 /-- The flatness and maximal-ideal assertions of Stacks 07QM for an independently
 specified henselization. The residue extension, base, and target have independent universes;
@@ -192,10 +193,10 @@ public theorem faithfullyFlat_and_map_maximalIdeal_of_isHenselization.{u, v}
     {R : Type u} [CommRing R] [IsLocalRing R]
     {L : Type v} [Field L] [Algebra (ResidueField R) L]
     {S : Type u} [CommRing S] [IsLocalRing S] [Algebra R S]
-    [IsHenselization R L S] :
+    [Stacks.IsLocalRing.IsHenselization R L S] :
     Module.FaithfullyFlat R S ∧
       (maximalIdeal R).map (algebraMap R S) = maximalIdeal S :=
-  ⟨IsHenselization.faithfullyFlat (L := L), IsHenselization.map_maximalIdeal (L := L)⟩
+  ⟨Stacks.IsLocalRing.IsHenselization.faithfullyFlat (L := L), Stacks.IsLocalRing.IsHenselization.map_maximalIdeal (L := L)⟩
 
 section
 
@@ -252,7 +253,7 @@ private theorem basis_quotient_of_flat_of_nilpotent {A : Type u} {B : Type v}
   let IB := IA.map (algebraMap (A ⧸ I) (B ⧸ I.map f))
   let : Algebra (A ⧸ I) (B ⧸ I.map f) :=
     Ideal.Quotient.algebraQuotientOfLEComap Ideal.le_comap_map
-  let : Module.Flat (A ⧸ I) (B ⧸ I.map f) := flat_quotient_map I
+  let : Module.Flat (A ⧸ I) (B ⧸ I.map f) := Root.flat_quotient_map I
   let : Algebra ((A ⧸ I) ⧸ IA) ((B ⧸ I.map f) ⧸ IB) :=
     Ideal.Quotient.algebraQuotientOfLEComap Ideal.le_comap_map
   let : Algebra (A ⧸ J) (B ⧸ JB) :=
@@ -418,7 +419,7 @@ section
 
 universe u v
 
-open CategoryTheory Limits IsLocalRing
+open _root_.CategoryTheory Limits _root_.IsLocalRing
 
 private theorem formallyEtale_of_ind_etale (R S : Type u) [CommRing R] [CommRing S]
     [Algebra R S] (h : (CommAlgCat.etale.{u} R).ind.{u} (CommAlgCat.of R S)) :
@@ -509,8 +510,8 @@ public theorem henselization_formallyEtale_and_isFormallySmooth
     (κsep : Type v)
     [Field κsep] [Algebra (ResidueField R) κsep]
     [IsSepClosure (ResidueField R) κsep]
-    [IsHenselization R (ResidueField R) Rh]
-    [IsHenselization R κsep Rsh]
+    [Stacks.IsLocalRing.IsHenselization R (ResidueField R) Rh]
+    [Stacks.IsLocalRing.IsHenselization R κsep Rsh]
     [IsLocalHom (algebraMap Rh Rsh)] :
     Algebra.FormallyEtale R Rh ∧
       Algebra.FormallyEtale Rh Rsh ∧
@@ -535,9 +536,9 @@ public theorem henselization_formallyEtale_and_isFormallySmooth
        IsFormallySmooth (algebraMap R Rsh)) := by
   have hRh : Algebra.FormallyEtale R Rh :=
     formallyEtale_of_ind_etale R Rh
-      (IsHenselization.ind_etale_of_universe_le (R := R) (L := ResidueField R))
+      (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le (R := R) (L := ResidueField R))
   have hRsh : Algebra.FormallyEtale R Rsh :=
-    formallyEtale_of_ind_etale R Rsh (IsHenselization.ind_etale_of_universe_le (R := R) (L := κsep))
+    formallyEtale_of_ind_etale R Rsh (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le (R := R) (L := κsep))
   have hmid : Algebra.FormallyEtale Rh Rsh :=
     Algebra.FormallyEtale.of_restrictScalars (R := R) (A := Rh) (B := Rsh)
   exact ⟨hRh, hmid, hRsh, isFormallySmooth_adic_of_formallyEtale R Rh hRh,
@@ -556,7 +557,7 @@ section
 
 section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
@@ -735,7 +736,7 @@ section
 
 section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
@@ -794,3 +795,4 @@ public theorem nilradical_map_eq_henselization_and_strictHenselization
 end
 
 end
+end Stacks

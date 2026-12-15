@@ -128,7 +128,7 @@ own constructions and none is the statement of a tag, exactly as recorded for
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedOpenImmersion (derivedPullbackOpenImmersionIso)
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.SheafOfModules.SupportedSections
@@ -139,7 +139,7 @@ open Stacks.Perfect.SupportPushExcision (foldZeroIso
   isRightDerivedFunctor_postcompose_closedPushforward
   isRightDerivedFunctor_derivedSupportedPushforward_comp_pullback
   isRightDerivedFunctor_pullback_comp_derivedSupportedPushforward)
-open StacksDraft.DerivedCategoryHomology (mapDerivedCategoryHomologyIso)
+open _root_.Stacks.StacksDraft.DerivedCategoryHomology (mapDerivedCategoryHomologyIso)
 
 universe wA vA uA wA' vA' uA' u
 
@@ -466,7 +466,7 @@ theorem supportCohomologyPullbackIso_hom_eq_supportedSectionsRightDerivedPullbac
           (_root_.SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)) 0).obj F)))
     ((mapDerivedCategoryHomologyIso_eq
         (modulePullback (Y.toRingedSpace.ofRestrict W.isOpenEmbedding)) (n : ℤ)).trans
-      (Functor.mapDerivedCategoryHomologyIso_eq_mapDerivedCategoryHomologyFunctorIso
+      (CategoryTheory.Functor.mapDerivedCategoryHomologyIso_eq_mapDerivedCategoryHomologyFunctorIso
         (modulePullback (Y.toRingedSpace.ofRestrict W.isOpenEmbedding)) (n : ℤ)).symm)
   have hvi := respell_cancel _ _ _ h2 (Iso.inv_hom_id_app _ _)
   -- steps 3 and 4: the derived/classical square, and the classical excision across 0G6N

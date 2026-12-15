@@ -76,14 +76,16 @@ topological spaces and needs no model.
 * [Stacks Project, Tag 0B4T](https://stacks.math.columbia.edu/tag/0B4T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.RelativeProj
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The fibres of a blowup at a closed point of a surface are at most curves -/
 
@@ -100,11 +102,11 @@ than the generic one [Stacks, Tag 0B2K] therefore gives
 supremum of its local dimensions. Over the generic point the fibre is a single point. -/
 @[sga "4½ Arcata 3.4.3" "n = 2 over a field"]
 theorem topologicalKrullDim_fiber_blowUpToBase_vanishingIdeal_singleton_le_one
-    {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsNoetherian X]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNoetherian X]
     (hdim : topologicalKrullDim X = 2) (w : X) (hw : IsClosed ({w} : Set X)) (y : X) :
-    topologicalKrullDim ((blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
+    topologicalKrullDim ((blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{w}, hw⟩ : Closeds X))).fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞) := by
-  set M := Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X) with hM
+  set M := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X) with hM
   have hne : M ≠ ⊥ := Stacks.ResolutionOfSurfaces.vanishingIdeal_singleton_ne_bot hdim w hw
   have : AlgebraicGeometry.IsIntegral (blowUp M) := isIntegral_blowUp M hne
   set g := blowUpToBase M with hg
@@ -146,12 +148,12 @@ theorem topologicalKrullDim_fiber_blowUpToBase_vanishingIdeal_singleton_le_one
     have hpoint : fiberHomeomorphOfEq g hy (g.asFiber (g.fiberι y t)) = t := by
       refine (g.fiberι y).isEmbedding.injective ?_
       rw [fiberι_fiberHomeomorphOfEq]
-      simp [Scheme.Hom.fiberι_asFiber]
+      simp [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
     rw [← hpoint, ← topologicalKrullDimAt_eq_of_homeomorph (fiberHomeomorphOfEq g hy)]
     exact hlocAt (g.fiberι y t) hy
-  rw [topologicalKrullDim_eq_iSup_localKrullDim]
+  rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   exact iSup_le fun t => by
-    simpa only [topologicalKrullDimAt_eq_localKrullDim] using hlocal t
+    simpa only [TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim] using hlocal t
 
 /-! ### The vanishing above degree one -/
 
@@ -169,12 +171,12 @@ are bounded by
 blowup of a locally Noetherian scheme is proper. -/
 @[sga "6 VII 3.5" "Clause (i)"]
 theorem isZero_rightDerivedPlus_pushforward_blowUp_vanishingIdeal_singleton_of_one_lt
-    {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsNoetherian X]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNoetherian X]
     (hdim : topologicalKrullDim X = 2) (w : X) (hw : IsClosed ({w} : Set X))
-    (F : (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X))).Modules)
+    (F : (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X))).Modules)
     [F.IsQuasicoherent] (q : ℤ) (hq : 1 < q) :
-    IsZero (((Scheme.Modules.pushforward (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
-      (⟨{w}, hw⟩ : Closeds X)))).rightDerivedPlus q).obj F) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+      (⟨{w}, hw⟩ : Closeds X)))) q)).obj F) :=
   Stacks.AlgebraicGeometry.TopDegreeBaseChange.isZero_higherDirectImage_of_one_lt_of_isProper
     _ (topologicalKrullDim_fiber_blowUpToBase_vanishingIdeal_singleton_le_one hdim w hw) F q hq
 
@@ -189,16 +191,16 @@ relative `Proj`. Unlike the degree-one statement
 regularity of the local ring at the centre and holds for every `n`, not only for `n ≥ -1`. -/
 @[sga "6 VII 3.5" "Clause (i)"]
 theorem isZero_rightDerivedPlus_pushforward_blowUpTwist_pointIdeal_of_one_lt
-    {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsNoetherian X]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNoetherian X]
     (hdim : topologicalKrullDim X = 2) (w : X) (hw : IsClosed ({w} : Set X)) (n : ℤ) (q : ℤ)
     (hq : 1 < q) :
-    IsZero (((Scheme.Modules.pushforward (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
-        (⟨{w}, hw⟩ : Closeds X)))).rightDerivedPlus q).obj
-      (blowUpTwist (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X)) n)) :=
-  have : (blowUpTwist (Scheme.IdealSheafData.vanishingIdeal
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+        (⟨{w}, hw⟩ : Closeds X)))) q)).obj
+      (blowUpTwist (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X)) n)) :=
+  have : (blowUpTwist (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{w}, hw⟩ : Closeds X)) n).IsQuasicoherent :=
     inferInstanceAs ((Situation.twistSheaf (reesSituation
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X))) n).IsQuasicoherent)
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X))) n).IsQuasicoherent)
   isZero_rightDerivedPlus_pushforward_blowUp_vanishingIdeal_singleton_of_one_lt hdim w hw _ q hq
 
 /-- **`Rᵠ b_* 𝒪_{X'}(E) = 0` for `q ≥ 2`**, with `E` the exceptional divisor of the blowing up of
@@ -211,11 +213,11 @@ an integral Noetherian scheme of dimension two at a closed point.
 with `AlgebraicGeometry.isZero_rightDerivedPlus_one_pushforward_exceptionalTwist_pointIdeal` it
 says that `Rb_*𝒪_{X'}(E)` is concentrated in degree zero. -/
 theorem isZero_rightDerivedPlus_pushforward_exceptionalTwist_pointIdeal_of_one_lt
-    {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsNoetherian X]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNoetherian X]
     (hdim : topologicalKrullDim X = 2) (w : X) (hw : IsClosed ({w} : Set X)) (q : ℤ) (hq : 1 < q) :
-    IsZero (((Scheme.Modules.pushforward (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
-        (⟨{w}, hw⟩ : Closeds X)))).rightDerivedPlus q).obj
-      (blowUpTwist (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X)) (-1))) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+        (⟨{w}, hw⟩ : Closeds X)))) q)).obj
+      (blowUpTwist (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds X)) (-1))) :=
   isZero_rightDerivedPlus_pushforward_blowUpTwist_pointIdeal_of_one_lt hdim w hw (-1) q hq
 
 end Vanishing
@@ -223,3 +225,4 @@ end Vanishing
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -207,7 +207,7 @@ exact, and `M ⊗ N → M ⊗ N''` is surjective. Here `Tor₁(M, -)` is `(Tor' 
 the first left derived functor of `- ⊗ N` evaluated at `M`, and the maps other than `δ` are the
 functorial ones. -/
 @[stacks 00M0]
-public theorem exists_Tor'_one_composableArrows_exact_and_epi {R : Type u} [CommRing R]
+public theorem _root_.Stacks.CategoryTheory.ShortComplex.ShortExact.exists_Tor'_one_composableArrows_exact_and_epi {R : Type u} [CommRing R]
     {S : ShortComplex (ModuleCat.{u} R)} (hS : S.ShortExact) (M : ModuleCat.{u} R) :
     (∃ δ : ((Tor' (ModuleCat.{u} R) 1).obj M).obj S.X₃ ⟶ M ⊗ S.X₁,
         (ComposableArrows.mk₅ (((Tor' (ModuleCat.{u} R) 1).obj M).map S.f)

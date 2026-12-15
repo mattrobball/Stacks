@@ -82,11 +82,12 @@ source of Tag 0H9L asserts a non-canonical isomorphism, its conclusion is `Nonem
 -/
 
 
+namespace Stacks
 section
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 namespace Rlim.Pro
 
@@ -210,8 +211,8 @@ section
 
 noncomputable section
 
-open CategoryTheory Limits Opposite
-open InverseSequence.ProIso (tr_refl tr_trans)
+open _root_.CategoryTheory Limits Opposite
+open _root_.Stacks.InverseSequence.ProIso (tr_refl tr_trans)
 
 namespace Rlim.Pro
 
@@ -775,3 +776,4 @@ end Rlim.Pro
 end
 
 end
+end Stacks

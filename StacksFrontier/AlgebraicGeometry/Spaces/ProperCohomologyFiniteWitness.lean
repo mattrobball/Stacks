@@ -46,6 +46,7 @@ its cohomology is the cohomology on `h_V`, finite by the scheme-level [Stacks, T
 * `AlgebraicGeometry.Space.hasCoherentWitnessOnIntegralSubspaces_hasFiniteGlobalCohomologyOver`
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.modules_enoughInjectives
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -53,7 +54,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.SiteModules
 open Stacks.Ample
@@ -63,14 +64,15 @@ attribute [local instance] AlgebraicGeometry.Space.pointTopology
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The coherent witness on integral closed subspaces for finiteness of cohomology over an
 affine Noetherian base.** -/
 theorem hasCoherentWitnessOnIntegralSubspaces_hasFiniteGlobalCohomologyOver
-    (hZtop : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS}
-    [hTa : IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    (hZtop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS}
+    [hTa : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     [hTn : _root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
     (f : X ⟶ schemeSpace T) (hf : IsProper B S hS f.hom) :
     HasCoherentWitnessOnIntegralSubspaces B S hS X (HasFiniteGlobalCohomologyOver B S hS f) := by
@@ -83,7 +85,7 @@ theorem hasCoherentWitnessOnIntegralSubspaces_hasFiniteGlobalCohomologyOver
   have hrep : ∀ W : BigFppfOver B S hS,
       _root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W) →
         HasEtaleLocalProperty B S hS (yoneda.obj W)
-          (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) :=
+          (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) :=
     fun W hW => hasEtaleLocalProperty_of_representable B S hS _ _ W (Iso.refl _) hW
   have hXN := isLocallyNoetherian_of_isLocallyOfFiniteType B S hS X.property (schemeSpace
       T).property f.hom
@@ -102,7 +104,7 @@ theorem hasCoherentWitnessOnIntegralSubspaces_hasFiniteGlobalCohomologyOver
     isProper_toScheme_map_of_isProper B S hS g (by rwa [hyg])
   have hVln : _root_.AlgebraicGeometry.IsLocallyNoetherian
       ((BigFppfOver.toScheme B S hS).obj V) :=
-    LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map g)
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map g)
   have hZsep : IsAbsolutelySeparated B S hS hZtop Zs.obj :=
     isAbsolutelySeparated_of_isSeparated_to_affine B S hS hZtop T hTa (i ≫ f).hom hq.1
   have hZqc : IsQuasiCompactSpace B S hS Zs.obj :=
@@ -112,7 +114,7 @@ theorem hasCoherentWitnessOnIntegralSubspaces_hasFiniteGlobalCohomologyOver
     SmallEtale.exists_affineObject_coversTop B S hS Zs.obj Zs.property hZqc
   have hUln := isLocallyNoetherian_chart B S hS hZN U
   obtain ⟨d₀, hd₀⟩ := exists_isZero_rightDerived_modulePushforward_representedModuleOf B S hS
-    hZtop hZsep p hρp U hUaff (GrothendieckTopology.coversTop_punit hUcov) L hamp
+    hZtop hZsep p hρp U hUaff (CategoryTheory.GrothendieckTopology.coversTop_punit hUcov) L hamp
   obtain ⟨d, hd, σ, hσ⟩ :=
     Stacks.AmpleGlobalGeneration.exists_le_generatingSections_tensorPowModule L hamp d₀
   have : Finite σ.I := hσ
@@ -197,3 +199,4 @@ theorem hasCoherentWitnessOnIntegralSubspaces_hasFiniteGlobalCohomologyOver
 end AlgebraicGeometry.Space
 
 end
+end Stacks

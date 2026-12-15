@@ -41,18 +41,20 @@ relative to `{a l}` (Stacks 04W3).
 * [Stacks Project, Tag 04W3](https://stacks.math.columbia.edu/tag/04W3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open QuasiCoherentDescent (pullbackComparison pair pairFst pairSnd pair_condition DescentDatum
+open _root_.Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent (pullbackComparison pair pairFst pairSnd pair_condition DescentDatum
   transitionOn)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A descent diagram for `Coh_{X/Y}` over a family `{fP l : P_l ⟶ U}`.**  Objects over the
 members, over the pairwise fibre products and over the triple fibre products, joined by morphisms
@@ -182,7 +184,7 @@ abbrev member (l : L) : AlgebraicSpaces B S hS := D.space (Δ.P l).T
 
 /-- **The identification of the pairwise fibre product of the base changes with the base change
 of the object over the pairwise fibre product.** -/
-def pairLift (l m : L) : pair B S hS Δ.member (Δ.memberMap g hg) l m ⟶ D.space (Δ.Q l m).T :=
+def pairLift (l m : L) : QuasiCoherentDescent.pair B S hS Δ.member (Δ.memberMap g hg) l m ⟶ D.space (Δ.Q l m).T :=
   (Δ.isPullback_pair g hg l m).lift (pairFst B S hS Δ.member (Δ.memberMap g hg) l m)
     (pairSnd B S hS Δ.member (Δ.memberMap g hg) l m)
     (pair_condition B S hS Δ.member (Δ.memberMap g hg) l m)
@@ -211,7 +213,7 @@ def transition (l m : L) :
 /-- The pairwise isomorphism read on a test space is the span isomorphism along the composite
 with the identification of the pairwise fibre product. -/
 theorem transitionOn_eq {W : AlgebraicSpaces B S hS} (l m : L)
-    (v : W ⟶ pair B S hS Δ.member (Δ.memberMap g hg) l m) (vl : W ⟶ Δ.member l)
+    (v : W ⟶ QuasiCoherentDescent.pair B S hS Δ.member (Δ.memberMap g hg) l m) (vl : W ⟶ Δ.member l)
     (vm : W ⟶ Δ.member m) (hl : v ≫ pairFst B S hS Δ.member (Δ.memberMap g hg) l m = vl)
     (hm : v ≫ pairSnd B S hS Δ.member (Δ.memberMap g hg) l m = vm) :
     transitionOn B S hS Δ.member (Δ.memberMap g hg) (fun l => (Δ.P l).F) (Δ.transition g hg)
@@ -238,7 +240,7 @@ theorem spanIso_eq_comp {l m : L} {A₀ : CoherentObject D} {W : AlgebraicSpaces
 /-- The base change of an object over a triple fibre product, mapped to the outer pairwise one. -/
 theorem triple_lift_outer {W : AlgebraicSpaces B S hS} (l m n : L)
     (τ : W ⟶ D.space (Δ.T l m n).T) (vl : W ⟶ Δ.member l) (vn : W ⟶ Δ.member n)
-    (vik : W ⟶ pair B S hS Δ.member (Δ.memberMap g hg) l n)
+    (vik : W ⟶ QuasiCoherentDescent.pair B S hS Δ.member (Δ.memberMap g hg) l n)
     (hik₀ : vik ≫ pairFst B S hS Δ.member (Δ.memberMap g hg) l n = vl)
     (hik₁ : vik ≫ pairSnd B S hS Δ.member (Δ.memberMap g hg) l n = vn)
     (h₁ : τ ≫ D.relativeMap ((Δ.b₁₂ l m n).comp (Δ.c l m)).base = vl)
@@ -257,9 +259,9 @@ theorem triple_lift_outer {W : AlgebraicSpaces B S hS} (l m n : L)
 /-- **The cocycle condition of the module descent datum.** -/
 theorem transition_cocycle (l m n : L) (W : AlgebraicSpaces B S hS)
     (vi : W ⟶ Δ.member l) (vj : W ⟶ Δ.member m) (vk : W ⟶ Δ.member n)
-    (vij : W ⟶ pair B S hS Δ.member (Δ.memberMap g hg) l m)
-    (vjk : W ⟶ pair B S hS Δ.member (Δ.memberMap g hg) m n)
-    (vik : W ⟶ pair B S hS Δ.member (Δ.memberMap g hg) l n)
+    (vij : W ⟶ QuasiCoherentDescent.pair B S hS Δ.member (Δ.memberMap g hg) l m)
+    (vjk : W ⟶ QuasiCoherentDescent.pair B S hS Δ.member (Δ.memberMap g hg) m n)
+    (vik : W ⟶ QuasiCoherentDescent.pair B S hS Δ.member (Δ.memberMap g hg) l n)
     (hij₀ : vij ≫ pairFst B S hS Δ.member (Δ.memberMap g hg) l m = vi)
     (hij₁ : vij ≫ pairSnd B S hS Δ.member (Δ.memberMap g hg) l m = vj)
     (hjk₀ : vjk ≫ pairFst B S hS Δ.member (Δ.memberMap g hg) m n = vj)
@@ -310,3 +312,4 @@ end CoherentDescentDiagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

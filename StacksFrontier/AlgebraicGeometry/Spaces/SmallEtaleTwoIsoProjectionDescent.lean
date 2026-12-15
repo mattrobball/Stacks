@@ -39,22 +39,24 @@ an isomorphism.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Charts of the target that are atlases -/
 
 /-- An étale scheme chart of an algebraic space whose structure morphism is in addition
 surjective: an étale scheme atlas, read as an object of the small étale site. -/
 def IsSurjectiveChart {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (V : SmallEtale B S hS F) : Prop :=
-  (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf V.obj.hom
 
 /-- Every algebraic space has a surjective étale scheme chart: its atlas. -/
@@ -86,11 +88,11 @@ theorem eq_of_chartHom_projection {X Y : AlgebraicSpaces B S hS} (a b : X ⟶ Y)
           (((Category.assoc _ _ _).symm.trans
               (congrArg (fun m ↦ m ≫ V.obj.hom) hyε)).trans
             (hb.w V.obj.hom).symm)))
-  have hsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have hsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (hb.fst V.obj.hom) :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
       (hb.isPullback V.obj.hom).flip hV
-  have hetale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hetale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (hb.fst V.obj.hom) :=
     isEtaleChart_representablePullback B S hS b hb V
   exact ObjectProperty.hom_ext _ (hom_ext_of_etale_atlas B S hS X.property.isSheaf
@@ -131,3 +133,4 @@ theorem eq_of_twoIso_of_isProjectionCompatible (hcompat : IsProjectionCompatible
 end AlgebraicGeometry.Space
 
 end
+end Stacks

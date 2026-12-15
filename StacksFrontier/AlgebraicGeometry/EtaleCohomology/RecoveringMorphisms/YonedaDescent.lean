@@ -66,13 +66,15 @@ What remains for Stacks 04I6 is therefore, in the numbering of the module docume
 * [Stacks Project, Tag 04HR](https://stacks.math.columbia.edu/tag/04HR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme}
 
@@ -114,3 +116,4 @@ def smallEtalePushforwardIsoOfInverseImageYonedaIso (a : X ⟶ Y)
 end AlgebraicGeometry
 
 end
+end Stacks

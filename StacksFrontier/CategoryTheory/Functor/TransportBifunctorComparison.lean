@@ -17,18 +17,20 @@ as soon as it does at the images of a family of objects to which every object is
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 open scoped CategoryTheory.Prod
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {Cs Cl Ds Dl : Type*} [Category Cs] [Category Cl] [Category Ds] [Category Dl]
   (GC : Cs ⥤ Cl) (GD : Ds ⥤ Dl) {Ts : Cs ⥤ Cs ⥤ Cs} {Tl : Cl ⥤ Cl ⥤ Cl}
   {Ts' : Ds ⥤ Ds ⥤ Ds} {Tl' : Dl ⥤ Dl ⥤ Dl} {Ls : Cs ⥤ Ds} {Ll : Cl ⥤ Dl}
   (pb : Ls ⋙ GD ≅ GC ⋙ Ll)
-  (τC : GC ⋙ Tl ⋙ (whiskeringLeft _ _ _).obj GC ≅ Ts ⋙ (whiskeringRight _ _ _).obj GC)
-  (τD : GD ⋙ Tl' ⋙ (whiskeringLeft _ _ _).obj GD ≅ Ts' ⋙ (whiskeringRight _ _ _).obj GD)
-  (δs : uncurry.obj Ts ⋙ Ls ⟶ Ls.prod Ls ⋙ uncurry.obj Ts')
+  (τC : GC ⋙ Tl ⋙ (Functor.whiskeringLeft _ _ _).obj GC ≅ Ts ⋙ (Functor.whiskeringRight _ _ _).obj GC)
+  (τD : GD ⋙ Tl' ⋙ (Functor.whiskeringLeft _ _ _).obj GD ≅ Ts' ⋙ (Functor.whiskeringRight _ _ _).obj GD)
+  (δs : Functor.uncurry.obj Ts ⋙ Ls ⟶ Ls.prod Ls ⋙ Functor.uncurry.obj Ts')
 
 /-- The action of a bifunctor on a pair of morphisms is functorial in the pair. -/
 lemma bifunctor_map_comp_map {C E : Type*} [Category C] [Category E] (T : C ⥤ C ⥤ E)
@@ -43,7 +45,7 @@ variables. -/
 @[reassoc]
 lemma whiskering_iso_inv_naturality {Cs Cl : Type*} [Category Cs] [Category Cl] (GC : Cs ⥤ Cl)
     {Ts : Cs ⥤ Cs ⥤ Cs} {Tl : Cl ⥤ Cl ⥤ Cl}
-    (τC : GC ⋙ Tl ⋙ (whiskeringLeft _ _ _).obj GC ≅ Ts ⋙ (whiskeringRight _ _ _).obj GC)
+    (τC : GC ⋙ Tl ⋙ (Functor.whiskeringLeft _ _ _).obj GC ≅ Ts ⋙ (Functor.whiskeringRight _ _ _).obj GC)
     {K K' L L' : Cs} (u : K ⟶ K') (v : L ⟶ L') :
     GC.map ((Ts.map u).app _ ≫ (Ts.obj _).map v) ≫ (τC.inv.app K').app L' =
       (τC.inv.app K).app L ≫ (Tl.map (GC.map u)).app _ ≫ (Tl.obj _).map (GC.map v) := by
@@ -134,3 +136,4 @@ theorem eq_comp_of_squares {C : Type*} [Category C]
 
 end CategoryTheory.Functor
 
+end Stacks

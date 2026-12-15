@@ -43,13 +43,15 @@ As for Stacks 07SL, the system is unbundled and the base changes of `f₀` are w
 * [Stacks Project, Tag 05W5](https://stacks.math.columbia.edu/tag/05W5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Chart squares of a base change -/
 
@@ -78,8 +80,8 @@ theorem isPullback_pullbackMap_of_comp_eq {X Y Bs B₁ B₂ : A} (x : X ⟶ Bs) 
 end BaseChangeSquares
 
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 attribute [local instance] MorphismProperty.relative_isStableUnderBaseChange
 
@@ -125,15 +127,15 @@ theorem exists_isSurjective_pullbackMap_of_isCutoffBoundedSystem {I : Type u} [P
   obtain ⟨hSize, ⟨ν, hν, hHomSize⟩, hB⟩ := hD
   obtain ⟨U, b, hU, hbS, hbE⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS Y₀ hY₀).mp hY₀qc
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
-  have hfibSpace : IsAlgebraicSpace B S hS (pullback f₀ b) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have hfibSpace : IsAlgebraicSpace B S hS (Limits.pullback f₀ b) :=
     isAlgebraicSpace_pullback B S hS f₀ b hX₀ (isAlgebraicSpace_yoneda B S hS U) hY₀
-  have hfib : IsQuasiCompactSpace B S hS (pullback f₀ b) :=
+  have hfib : IsQuasiCompactSpace B S hS (Limits.pullback f₀ b) :=
     isQuasiCompactSpace_pullback B S hS hZ f₀ b hX₀ hY₀ hX₀qc
       (isQuasiCompactSpace_yoneda_obj B S hS inferInstance) hY₀qs
   obtain ⟨V, cover, hV, hcS, hcE⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS _ hfibSpace).mp hfib
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hV
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hV
   have hbE' := (isEtale_iff_presheaf_of_yoneda B S hS b).mp hbE
   have hcE' := (isEtale_iff_presheaf_of_yoneda B S hS cover).mp hcE
   have hcover : IsSurjective B S hS cover :=
@@ -144,13 +146,13 @@ theorem exists_isSurjective_pullbackMap_of_isCutoffBoundedSystem {I : Type u} [P
   have hr : yoneda.map r = cover ≫ pullback.snd f₀ b := yoneda.map_preimage _
   let a : yoneda.obj V ⟶ X₀ := cover ≫ pullback.fst f₀ b
   have haE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a := by
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a := by
     have := isMultiplicative_presheaf_etale B S hS
     exact MorphismProperty.comp_mem _ _ _ hcE'
       (MorphismProperty.of_isPullback (IsPullback.of_hasPullback f₀ b).flip hbE')
   have hcomm : yoneda.map r ≫ b = a ≫ f₀ := by
     simp only [hr, a, Category.assoc, pullback.condition]
-  have hrfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map r) :=
+  have hrfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map r) :=
     fp _ _ a b r haE hbE' hcomm
   have htransfer : ∀ (B' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B S hS B' →
       ∀ (t : B' ⟶ D.obj (op i₀)) (W : BigFppfOver B S hS) (p : yoneda.obj W ⟶ B')
@@ -158,9 +160,9 @@ theorem exists_isSurjective_pullbackMap_of_isCutoffBoundedSystem {I : Type u} [P
       (IsSurjective B S hS (pullback.map t x t y (𝟙 _) f₀ (𝟙 _) (by simp) (by simp [hf₀])) ↔
         AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (pullback.snd r q))) := by
     intro B' hB' t W p q hp
-    have hX' : IsAlgebraicSpace B S hS (pullback t x) :=
+    have hX' : IsAlgebraicSpace B S hS (Limits.pullback t x) :=
       isAlgebraicSpace_pullback B S hS t x hB' hX₀ (hDalg i₀)
-    have hY' : IsAlgebraicSpace B S hS (pullback t y) :=
+    have hY' : IsAlgebraicSpace B S hS (Limits.pullback t y) :=
       isAlgebraicSpace_pullback B S hS t y hB' hY₀ (hDalg i₀)
     rw [surjective_map_pullback_snd_iff, hr]
     exact (isSurjective_chart_iff hX₀ hY₀ hX' hY' (isAlgebraicSpace_yoneda B S hS _)
@@ -195,17 +197,17 @@ theorem exists_isSurjective_pullbackMap_of_isCutoffBoundedSystem {I : Type u} [P
       _root_.AlgebraicGeometry.IsAffineHom (C.schemeDiagram.map g) :=
     fun g => C.isAffineHom_map g
   have := C.isAffine_obj j₀
-  have hj₀aff : IsAffine (T.obj (C.siteDiagram.obj j₀)) := C.isAffine_obj j₀
-  have hUaff : IsAffine (T.obj U) := hU
+  have hj₀aff : AlgebraicGeometry.IsAffine (T.obj (C.siteDiagram.obj j₀)) := C.isAffine_obj j₀
+  have hUaff : AlgebraicGeometry.IsAffine (T.obj U) := hU
   have hfstAff : _root_.AlgebraicGeometry.IsAffineHom (pullback.fst (T.map r) (T.map (qs j₀))) :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback _ _).flip
-      (isAffineHom_of_isAffine (T.map (qs j₀)))
-  have : IsAffine X₁.left := isAffine_of_isAffineHom (pullback.fst (T.map r) (T.map (qs j₀)))
-  have hY₁aff : IsAffine Y₁.left := C.isAffine_obj j₀
-  have : LocallyOfFinitePresentation φ₁.left :=
+      (AlgebraicGeometry.isAffineHom_of_isAffine (T.map (qs j₀)))
+  have : AlgebraicGeometry.IsAffine X₁.left := AlgebraicGeometry.isAffine_of_isAffineHom (pullback.fst (T.map r) (T.map (qs j₀)))
+  have hY₁aff : AlgebraicGeometry.IsAffine Y₁.left := C.isAffine_obj j₀
+  have : AlgebraicGeometry.LocallyOfFinitePresentation φ₁.left :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback (T.map r) (T.map (qs j₀))) hrfp
   have : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   let cL := T.mapCone L.cone
   have hqL' : cL.π.app j₀ ≫ T.map (qs j₀) = T.map qL := by
@@ -214,8 +216,8 @@ theorem exists_isSurjective_pullbackMap_of_isCutoffBoundedSystem {I : Type u} [P
   have hpL : IsPullback L.toLimit (yoneda.map qL) (limit.π D (op i₀)) (b ≫ y) :=
     hqL ▸ L.isPullback
   have : AlgebraicGeometry.Surjective ((Over.pullback (cL.π.app j₀)).map φ₁).left := by
-    refine (prop_overPullback_map_left_iff_pullback_snd _ fbase (cL.π.app j₀)).mpr ?_
-    refine (prop_iteratedPullback_snd_iff T _ r (qs j₀) qL (cL.π.app j₀) hqL').mpr ?_
+    refine (CategoryTheory.prop_overPullback_map_left_iff_pullback_snd _ fbase (cL.π.app j₀)).mpr ?_
+    refine (CategoryTheory.prop_iteratedPullback_snd_iff T _ r (qs j₀) qL (cL.π.app j₀) hqL').mpr ?_
     exact (htransfer (limit D) hlim (limit.π D (op i₀)) L.cone.pt L.toLimit qL hpL).mp surj
   obtain ⟨j, g, hjj⟩ := exists_surjective_baseChange_of_surjective_limitBaseChange
     C.schemeDiagram cL L.schemeIsLimit j₀ X₁ Y₁ φ₁
@@ -229,8 +231,8 @@ theorem exists_isSurjective_pullbackMap_of_isCutoffBoundedSystem {I : Type u} [P
     change T.map (C.siteDiagram.map g) ≫ _ = _
     rw [← Functor.map_comp, hqs_comp g]
   refine (htransfer _ (hDalg _) _ _ (C.stageMap j) (qs j) hp).mpr ?_
-  exact (prop_iteratedPullback_snd_iff T _ r (qs j₀) (qs j) (C.schemeDiagram.map g)
-    hqj).mp ((prop_overPullback_map_left_iff_pullback_snd _ fbase
+  exact (CategoryTheory.prop_iteratedPullback_snd_iff T _ r (qs j₀) (qs j) (C.schemeDiagram.map g)
+    hqj).mp ((CategoryTheory.prop_overPullback_map_left_iff_pullback_snd _ fbase
       (C.schemeDiagram.map g)).mp hjj)
 
 /-! ### Stacks 084X -/
@@ -265,12 +267,12 @@ theorem exists_universallyInjective_pullbackMap_of_isCutoffBoundedSystem {I : Ty
             exact pullback.condition (f := t) (g := x) :
               pullback.fst t x ≫ t =
                 pullback.snd t x ≫ pullback.diagonal f₀ ≫ pullback.fst f₀ f₀ ≫ x) :
-          pullback t x ⟶ pullback t (pullback.fst f₀ f₀ ≫ x)) := by
+          Limits.pullback t x ⟶ Limits.pullback t (pullback.fst f₀ f₀ ≫ x)) := by
     intro B' t
     apply pullback.hom_ext
     · exact (pullback.lift_fst _ _ _).trans (pullback.lift_fst _ _ _).symm
     · exact (pullback.lift_snd _ _ _).trans (pullback.lift_snd _ _ _).symm
-  have hP : IsAlgebraicSpace B S hS (pullback f₀ f₀) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback f₀ f₀) :=
     isAlgebraicSpace_pullback B S hS f₀ f₀ hX₀ hX₀ hY₀
   have hlim := isAlgebraicSpace_limit_of_isCutoffBoundedSystem B S hS D hD hDalg hDaff
   have hsurjLim : IsSurjective B S hS (pullback.map (limit.π D (op i₀)) x (limit.π D (op i₀))
@@ -331,10 +333,10 @@ theorem exists_isIso_pullbackMap_of_isCutoffBoundedSystem {I : Type u} [Preorder
   obtain ⟨j, hjk, hj₃⟩ := directed_of (· ≤ ·) k i₃
   have hj : i₀ ≤ j := hi₁.trans (hk₁.trans hjk)
   have halgX : ∀ {i : I} (hi : i₀ ≤ i),
-      IsAlgebraicSpace B S hS (pullback (D.map (homOfLE hi).op) x) :=
+      IsAlgebraicSpace B S hS (Limits.pullback (D.map (homOfLE hi).op) x) :=
     fun hi => isAlgebraicSpace_pullback B S hS _ x (hDalg _) hX₀ (hDalg i₀)
   have halgY : ∀ {i : I} (hi : i₀ ≤ i),
-      IsAlgebraicSpace B S hS (pullback (D.map (homOfLE hi).op) y) :=
+      IsAlgebraicSpace B S hS (Limits.pullback (D.map (homOfLE hi).op) y) :=
     fun hi => isAlgebraicSpace_pullback B S hS _ y (hDalg _) hY₀ (hDalg i₀)
   have hcomp : ∀ {i : I} (hi : i₀ ≤ i) (hij : i ≤ j),
       D.map (homOfLE hij).op ≫ D.map (homOfLE hi).op = D.map (homOfLE hj).op := fun hi hij => by
@@ -368,3 +370,4 @@ theorem exists_isIso_pullbackMap_of_isCutoffBoundedSystem {I : Type u} [Preorder
 end AlgebraicGeometry.Space
 
 end
+end Stacks

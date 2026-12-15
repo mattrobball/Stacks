@@ -108,7 +108,7 @@ constructions, not the statement of a tag, exactly as recorded for
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedOpenImmersion (derivedPullbackOpenImmersionIso)
 open Stacks.Cohomology.SupportedComplexes

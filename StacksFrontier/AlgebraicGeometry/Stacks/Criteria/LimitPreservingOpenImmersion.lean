@@ -75,21 +75,23 @@ no instance in scope.
 * [Stacks Project, Tag 04XB](https://stacks.math.columbia.edu/tag/04XB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w vI wI
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
 /-- Limit preservation on objects for index categories in the universe `u` of the schemes implies
 it for every index category in universes `vI` and `wI` bounded by `u`: such a category is
 essentially small, and the condition is invariant under replacing the index category by an
 equivalent one. -/
 theorem isLimitPreservingOnObjects_of_univLE [hv : UnivLE.{vI, u}] [hw : UnivLE.{wI, u}]
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (hf : IsLimitPreservingOnObjects.{u, u, u} B S hS 𝒳 𝒴 f) :
     IsLimitPreservingOnObjects.{u, vI, wI} B S hS 𝒳 𝒴 f := by
   intro I _ _ D c hc i y x γ hγ
@@ -116,9 +118,10 @@ theorem isLimitPreservingOnObjects_of_univLE [hv : UnivLE.{vI, u}] [hw : UnivLE.
 end AlgebraicGeometry.BigFppfOver
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
 
 /-- A 1-morphism of categories fibred in groupoids over the big fppf site of `S` which is
 representable by algebraic spaces and an open immersion in the sense of Stacks 04XB has the
@@ -183,7 +186,7 @@ which are the source's, the conclusion holds outright:
 theorem isLimitPreservingOnObjects_of_isOpenImmersion_of_criterion
     (p : 𝒳 ⟶ 𝒴) (hp : IsRepresentableByAlgebraicSpaces B S hS p.hom)
     (hopen : IsOpenImmersion B S hS p)
-    (h06CX : ∀ (𝒳' 𝒴' : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+    (h06CX : ∀ (𝒳' 𝒴' : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
       (q : 𝒳' ⟶ 𝒴') (hq : IsRepresentableByAlgebraicSpaces B S hS q.hom),
       HasRelativeProperty.{u, v, w, u} B S hS
         (Space.locallyOfFinitePresentationProperty B S hS) q hq →
@@ -195,3 +198,4 @@ theorem isLimitPreservingOnObjects_of_isOpenImmersion_of_criterion
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

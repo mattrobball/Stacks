@@ -57,17 +57,19 @@ admitting a monomorphism into that chart (`AlgebraicGeometry.Scheme.size_le_of_m
 * [Stacks Project, Tag 06N3](https://stacks.math.columbia.edu/tag/06N3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory
+open _root_.Cardinal _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Stack.pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The slice as an object of the site, with the uniform size bound.** Let `U₀` and `U` be
 schemes of the site with `size U ≤ size U₀` — the relation **Stacks 06FX** delivers for the smooth
@@ -76,18 +78,18 @@ the slice `V(f₁, …, f_r) ⊆ U` of the chart construction of **Stacks 06N3**
 an object of the site over `U`, of size at most `2 ^ 2 ^ size U₀`, and the morphism of the site
 realizing `ι` is `ι` itself. -/
 theorem exists_siteObject_toScheme_map_eq_size_le (U₀ U : BigFppfOver B S hS)
-    (hUsize : ((BigFppfOver.toScheme B S hS).obj U).size ≤
-      ((BigFppfOver.toScheme B S hS).obj U₀).size)
-    {T : Scheme.{u}} (ι : T ⟶ (BigFppfOver.toScheme B S hS).obj U) [Mono ι] :
+    (hUsize : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) ≤
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀)))
+    {T : AlgebraicGeometry.Scheme.{u}} (ι : T ⟶ (BigFppfOver.toScheme B S hS).obj U) [Mono ι] :
     ∃ (hT : B.Contains T) (j : siteObject B S hS hT (ι ≫ B.inclusion.map U.hom) ⟶ U),
       (BigFppfOver.toScheme B S hS).map j = ι ∧
-        T.size ≤ (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
-          ((BigFppfOver.toScheme B S hS).obj U₀).size := by
+        (AlgebraicGeometry.Scheme.size T) ≤ (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
+          (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀)) := by
   refine ⟨BigFppfSite.contains_of_mono B ι U.left.property,
     Over.homMk (ObjectProperty.homMk ι) rfl, rfl, ?_⟩
   refine (Scheme.size_le_of_mono ι).trans (max_le ?_ ?_)
   · exact power_le_power_left two_ne_zero
-      (((BigFppfOver.toScheme B S hS).obj U).mk_le_two_pow_size.trans
+      ((AlgebraicGeometry.Scheme.mk_le_two_pow_size ((BigFppfOver.toScheme B S hS).obj U)).trans
         (power_le_power_left two_ne_zero hUsize))
   · exact hUsize.trans ((Cardinal.cantor _).le.trans (Cardinal.cantor _).le)
 
@@ -106,9 +108,9 @@ theorem exists_etaleChartFamily_of_forall_isFiniteTypePoint
         ∃ (Z : BigFppfOver B S hS) (c : schemeStack.{u, w} B S hS Z ⟶ 𝒳),
           IsRelativelyEtale B S hS c.hom ∧
           x ∈ Set.range (AlgebraicStacks.pointsMap B S hS c) ∧
-          ((BigFppfOver.toScheme B S hS).obj Z).size ≤
+          (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z)) ≤
             (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
-              ((BigFppfOver.toScheme B S hS).obj U₀).size) :
+              (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀))) :
     ∃ (I : Type u) (Z : I → BigFppfOver B S hS)
       (_hsum : B.Contains (∐ fun i => (BigFppfOver.toScheme B S hS).obj (Z i)))
       (f : ∀ i, schemeStack.{u, w} B S hS (Z i) ⟶ 𝒳),
@@ -117,15 +119,15 @@ theorem exists_etaleChartFamily_of_forall_isFiniteTypePoint
           ⋃ i, Set.range (AlgebraicStacks.pointsMap B S hS (f i)) := by
   classical
   let := pointTopology B S hS (schemeFibredCategory B S hS U₀)
-  have hU₀ : ((BigFppfOver.toScheme B S hS).obj U₀).size < B.cutoff := U₀.left.property
+  have hU₀ : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀)) < B.cutoff := U₀.left.property
   have hc : (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
-      ((BigFppfOver.toScheme B S hS).obj U₀).size < B.cutoff :=
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀)) < B.cutoff :=
     B.cutoff_isStrongPrelimit (B.cutoff_isStrongPrelimit hU₀)
   have hI : Cardinal.mk {v : (BigFppfOver.toScheme B S hS).obj U₀ //
       IsFiniteTypePoint.{u, w} B S hS 𝒳 (AlgebraicStacks.pointsMap B S hS a₀
         ((pointsHomeomorphScheme B S hS U₀).symm v))} < B.cutoff :=
     (Cardinal.mk_subtype_le _).trans_lt
-      (((BigFppfOver.toScheme B S hS).obj U₀).mk_le_two_pow_size.trans_lt
+      ((AlgebraicGeometry.Scheme.mk_le_two_pow_size ((BigFppfOver.toScheme B S hS).obj U₀)).trans_lt
         (B.cutoff_isStrongPrelimit hU₀))
   choose Z f hetale hmem hsize using fun
       (i : {v : (BigFppfOver.toScheme B S hS).obj U₀ //
@@ -152,15 +154,15 @@ theorem isDeligneMumfordStack_of_forall_exists_isRelativelyEtale_chart
         ∃ (Z : BigFppfOver B S hS) (c : schemeStack.{u, w} B S hS Z ⟶ 𝒳),
           IsRelativelyEtale B S hS c.hom ∧
           x ∈ Set.range (AlgebraicStacks.pointsMap B S hS c) ∧
-          ((BigFppfOver.toScheme B S hS).obj Z).size ≤
+          (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z)) ≤
             (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
-              ((BigFppfOver.toScheme B S hS).obj U₀).size) :
+              (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀))) :
     IsDeligneMumfordStack.{u, w} B S hS 𝒳.val.val := by
   obtain ⟨I, Z, hsum, f, hetale, hft⟩ :=
     exists_etaleChartFamily_of_forall_isFiniteTypePoint.{u, w} B S hS 𝒳 U₀ a₀ ha₀surj hchart
   exact isDeligneMumfordStack_of_forall_isRelativelyEtale.{u, w} B S hS 𝒳 Z hsum f hetale hft
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **The chart construction of Stacks 06N3 reduced to its local half.** If every DM algebraic
 stack admits, at each of its finite type points and against each of its smooth surjective scheme
@@ -177,9 +179,9 @@ theorem existsEtaleChartFamilyOfIsAbsolutelyDM_of_forall_exists_chart
             ∃ (Z : BigFppfOver B S hS) (c : schemeStack.{u, w} B S hS Z ⟶ 𝒳),
               IsRelativelyEtale B S hS c.hom ∧
               x ∈ Set.range (AlgebraicStacks.pointsMap B S hS c) ∧
-              ((BigFppfOver.toScheme B S hS).obj Z).size ≤
+              (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z)) ≤
                 (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
-                  ((BigFppfOver.toScheme B S hS).obj U₀).size) :
+                  (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀))) :
     ExistsEtaleChartFamilyOfIsAbsolutelyDM.{u, w} B S hS hZ := by
   intro 𝒳 h𝒳
   obtain ⟨U₀, a₀, ha₀sm, ha₀surj⟩ := exists_smooth_surjective_schemeStack.{u, w} B S hS 𝒳
@@ -201,9 +203,9 @@ theorem existsEtalePresentationOfIsAbsolutelyDM_of_forall_exists_chart
             ∃ (Z : BigFppfOver B S hS) (c : schemeStack.{u, w} B S hS Z ⟶ 𝒳),
               IsRelativelyEtale B S hS c.hom ∧
               x ∈ Set.range (AlgebraicStacks.pointsMap B S hS c) ∧
-              ((BigFppfOver.toScheme B S hS).obj Z).size ≤
+              (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z)) ≤
                 (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
-                  ((BigFppfOver.toScheme B S hS).obj U₀).size) :
+                  (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀))) :
     ExistsEtalePresentationOfIsAbsolutelyDM.{u, w} B S hS hZ :=
   existsEtalePresentationOfIsAbsolutelyDM_of_existsEtaleChartFamily.{u, w} B S hS hZ
     (existsEtaleChartFamilyOfIsAbsolutelyDM_of_forall_exists_chart.{u, w} B S hS hZ hchart)
@@ -211,3 +213,4 @@ theorem existsEtalePresentationOfIsAbsolutelyDM_of_forall_exists_chart
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

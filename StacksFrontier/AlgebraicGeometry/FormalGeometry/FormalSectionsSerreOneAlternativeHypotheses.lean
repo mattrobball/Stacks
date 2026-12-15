@@ -73,7 +73,7 @@ open Stacks.LocalCohomology Stacks.AlgebraicGeometry.ReflexiveModules
 of a Noetherian ring of finite Krull dimension: its range is finite. -/
 public theorem exists_isGreatest_isLeast_image_dimensionFunction {A : Type u} [CommRing A]
     [IsNoetherianRing A] (hA : ringKrullDim A < ⊤)
-    (δ : DimensionFunction (PrimeSpectrum A)) {S : Set (PrimeSpectrum A)} (hS : S.Nonempty) :
+    (δ : TopologicalSpace.DimensionFunction (PrimeSpectrum A)) {S : Set (PrimeSpectrum A)} (hS : S.Nonempty) :
     (∃ m : ℤ, IsGreatest (δ.toFun '' S) m) ∧ ∃ m : ℤ, IsLeast (δ.toFun '' S) m := by
   have hfin : (δ.toFun '' S).Finite :=
     (finite_range_dimensionFunction δ hA).subset (Set.image_subset_range _ _)
@@ -104,10 +104,10 @@ public theorem depth_stalk_eq_depth_localizedModule_of_iso
         (maximalIdeal (Localization.AtPrime p.asIdeal))
         (LocalizedModule p.asIdeal.primeCompl M) :=
   by
-  have h1 := Scheme.Modules.depth_stalk_congr e x
-  have h2 := Scheme.Modules.depth_stalk_restrict (complementZeroLocus A a).ι
+  have h1 := AlgebraicGeometry.Scheme.Modules.depth_stalk_congr e x
+  have h2 := AlgebraicGeometry.Scheme.Modules.depth_stalk_restrict (complementZeroLocus A a).ι
     ((tilde.functor (CommRingCat.of A)).obj M) x
-  have h3 := depth_stalk_tilde_eq_depth_localizedModule (R := CommRingCat.of A) M
+  have h3 := AlgebraicGeometry.depth_stalk_tilde_eq_depth_localizedModule (R := CommRingCat.of A) M
     ((complementZeroLocus A a).ι.base x) p hp
   rw [h1, h2]
   exact h3
@@ -123,10 +123,10 @@ public theorem supportDim_stalk_eq_supportDim_localizedModule_of_iso
       Module.supportDim (Localization.AtPrime p.asIdeal)
         (LocalizedModule p.asIdeal.primeCompl M) :=
   by
-  have h1 := Scheme.Modules.supportDim_stalk_congr e x
-  have h2 := Scheme.Modules.supportDim_stalk_restrict (complementZeroLocus A a).ι
+  have h1 := AlgebraicGeometry.Scheme.Modules.supportDim_stalk_congr e x
+  have h2 := AlgebraicGeometry.Scheme.Modules.supportDim_stalk_restrict (complementZeroLocus A a).ι
     ((tilde.functor (CommRingCat.of A)).obj M) x
-  have h3 := supportDim_stalk_tilde_eq_supportDim_localizedModule (R := CommRingCat.of A) M
+  have h3 := AlgebraicGeometry.supportDim_stalk_tilde_eq_supportDim_localizedModule (R := CommRingCat.of A) M
     ((complementZeroLocus A a).ι.base x) p hp
   rw [h1, h2]
   exact h3
@@ -137,13 +137,13 @@ module of depth zero has the maximal ideal among its associated primes. This is 
 `Stacks.Divisors.notMem_associatedPoints_of_one_le_depth`. -/
 @[ega "0 16.4.6" "(i)"]
 public theorem mem_associatedPoints_of_depth_stalk_eq_zero {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (G : X.Modules) [G.IsCoherent] (x : X)
+    [IsLocallyNoetherian X] (G : X.Modules) [(Root.SheafOfModules.IsCoherent G)] (x : X)
     (h : Module.depth (X.presheaf.stalk x) (maximalIdeal (X.presheaf.stalk x))
         (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf x) = 0) :
     x ∈ Stacks.Divisors.associatedPoints G := by
   have : Module.Finite (X.presheaf.stalk x)
       (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf x) :=
-    Scheme.Modules.finite_stalk_of_isCoherent G x
+    AlgebraicGeometry.Scheme.Modules.finite_stalk_of_isCoherent G x
   exact (isAssociatedPrimeStacks_iff_mem_associatedPrimes _).2
     (Module.depth_eq_zero_iff_maximalIdeal_mem_associatedPrimes.1 h)
 
@@ -154,7 +154,7 @@ end Stalks
 section Hypotheses
 
 variable {A : Type u} [CommRing A] [IsNoetherianRing A] {I a : Ideal A}
-  {F : (complementZeroLocus A a : Scheme).Modules} [F.IsCoherent] {M : ModuleCat.{u} A}
+  {F : (complementZeroLocus A a : Scheme).Modules} [(Root.SheafOfModules.IsCoherent F)] {M : ModuleCat.{u} A}
   [Module.Finite A M]
   (e : F ≅ ((tilde.functor (CommRingCat.of A)).obj M).restrict (complementZeroLocus A a).ι)
 
@@ -230,7 +230,7 @@ public theorem algebraizationHypotheses_of_formalSectionsHypotheses
         (cohomologicalDimension A I I.fg_of_isNoetherianRing) omega δ δmax δmin := by
   obtain ⟨omega, homega⟩ := h.dualizing
   have hA := Dualizing.ringKrullDim_lt_top_of_isDualizingComplex homega
-  obtain ⟨δ', hδ'⟩ : ∃ δ' : DimensionFunction (PrimeSpectrum A),
+  obtain ⟨δ', hδ'⟩ : ∃ δ' : TopologicalSpace.DimensionFunction (PrimeSpectrum A),
       ¬ IsSerreOneOffVanishing A I a F →
         ∀ x z : PrimeSpectrum A, a ≤ x.asIdeal → a ≤ z.asIdeal → δ' x ≤ δ' z + 2 := by
     rcases h.serreOneOrSmallDimension with h3 | ⟨δ, hδ⟩
@@ -267,8 +267,8 @@ public theorem algebraizationHypotheses_of_formalSectionsHypotheses
         (mem_opensOffVanishing A I a x).2 hpI
       let x' : (opensOffVanishing A I a).toScheme := ⟨x, hxW⟩
       have hS := min_supportDim_le_depth_of_sheafHasPropertySk _ 1 h3 x'
-      have hdep := Scheme.Modules.depth_stalk_restrict (opensOffVanishing A I a).ι F x'
-      have hsd := Scheme.Modules.supportDim_stalk_restrict (opensOffVanishing A I a).ι F x'
+      have hdep := AlgebraicGeometry.Scheme.Modules.depth_stalk_restrict (opensOffVanishing A I a).ι F x'
+      have hsd := AlgebraicGeometry.Scheme.Modules.supportDim_stalk_restrict (opensOffVanishing A I a).ι F x'
       have hdep' := depth_stalk_eq_depth_localizedModule_of_iso e
         ((opensOffVanishing A I a).ι.base x') p rfl
       have hsd' := supportDim_stalk_eq_supportDim_localizedModule_of_iso e

@@ -118,12 +118,13 @@ exactly that.
   sequences.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open DifferentialGradedModule
 
 namespace AlgebraicGeometry.RingedSite
@@ -221,16 +222,16 @@ theorem exists_distTriang_isIso_tensorWithComplexDerivedCounit
       (_ : IsIso ((tensorWithComplexDerivedCounit.{u, v, w, t, s, 0} X ℤ K).app T.obj₃)),
       Nonempty (Arrow.mk ((quasiIsomorphisms (Rep.{u, v, w, t, s, 0} X ℤ K).algebra).Q.map T.mor₁) ≅
         Arrow.mk g) := by
-  have hres : (LeftDerivedByResolutions.inclusionLocalizerMorphism
+  have hres : (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism
       (quasiIsomorphisms (Rep.{u, v, w, t, s, 0} X ℤ K).algebra)
       (acyclic (Rep.{u, v, w, t, s, 0} X ℤ K).algebra).leftOrthogonal).HasLeftResolutions :=
     fun Y => by
       obtain ⟨P, hP, f, hf⟩ := exists_quasiIso_leftOrthogonal_acyclic_rep.{u, v, w, t, s} X K Y
       exact ⟨{ X₁ := ⟨P, hP⟩, w := f, hw := hf }⟩
-  have := LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism
+  have := CategoryTheory.LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism
     (quasiIsomorphisms (Rep.{u, v, w, t, s, 0} X ℤ K).algebra)
     (acyclic (Rep.{u, v, w, t, s, 0} X ℤ K).algebra).leftOrthogonal
-  have := LeftDerivedByResolutions.hasRightCalculusOfFractions_inverseImage_ι
+  have := CategoryTheory.LeftDerivedByResolutions.hasRightCalculusOfFractions_inverseImage_ι
     (quasiIsomorphisms (Rep.{u, v, w, t, s, 0} X ℤ K).algebra)
     (acyclic (Rep.{u, v, w, t, s, 0} X ℤ K).algebra).leftOrthogonal
   have : ((acyclic (Rep.{u, v, w, t, s, 0} X ℤ K).algebra).leftOrthogonal.ι ⋙
@@ -238,7 +239,7 @@ theorem exists_distTriang_isIso_tensorWithComplexDerivedCounit
       ((quasiIsomorphisms (Rep.{u, v, w, t, s, 0} X ℤ K).algebra).inverseImage
         (acyclic (Rep.{u, v, w, t, s, 0} X ℤ K).algebra).leftOrthogonal.ι) :=
     LocalizerMorphism.IsLocalizedEquivalence.isLocalization
-      (LeftDerivedByResolutions.inclusionLocalizerMorphism
+      (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism
         (quasiIsomorphisms (Rep.{u, v, w, t, s, 0} X ℤ K).algebra)
         (acyclic (Rep.{u, v, w, t, s, 0} X ℤ K).algebra).leftOrthogonal)
       (quasiIsomorphisms (Rep.{u, v, w, t, s, 0} X ℤ K).algebra).Q
@@ -354,3 +355,4 @@ end Cone
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

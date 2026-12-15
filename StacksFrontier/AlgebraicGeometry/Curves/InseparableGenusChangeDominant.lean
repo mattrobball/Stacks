@@ -71,7 +71,7 @@ needed, and what that file supplies, is `f` read on the sections of that chart â
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (idealOfClosedSubscheme)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (idealOfClosedSubscheme)
 open Stacks.RingTheory.HomogeneousQuotient (quotientGrading quotientMk)
 open Stacks.AlgebraicGeometry.ProjShared (mapDomain)
 open Stacks.AlgebraicGeometry.ProjTwistChain (mapHom mapHom_preimage_basicOpen)

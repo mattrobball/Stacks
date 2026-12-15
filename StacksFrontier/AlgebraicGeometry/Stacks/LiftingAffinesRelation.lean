@@ -36,13 +36,15 @@ square is cartesian. This is the source's "a monomorphism by Stacks 0BPG part (6
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -72,7 +74,7 @@ theorem isThickeningHom_prodMap {X Y : AlgebraicSpaces B S hS} {i : X ⟶ Y}
     Space.IsThickeningHom.of_isPullback B S hS (i := i)
       (g := (ObjectProperty.homMk prod.snd : P₃ ⟶ Y))
       (l := (ObjectProperty.homMk prod.snd : P₂ ⟶ X))
-      (Space.isPullback_of_isPullback_hom B S hS (IsPullback.of_prod_snd_with_id i.hom Y.obj))
+      (Space.isPullback_of_isPullback_hom B S hS (CategoryTheory.IsPullback.of_prod_snd_with_id i.hom Y.obj))
       hi
   have hc : (ObjectProperty.homMk (prod.map i.hom i.hom) : P₁ ⟶ P₃) = j₁ ≫ j₂ :=
     ObjectProperty.hom_ext _ (by
@@ -244,3 +246,4 @@ theorem isEquivalenceRelation_ambient (hpb : IsPullback (Hom.base σ₁) (Hom.ba
 end EtaleSmoothLift
 
 end AlgebraicGeometry.Stack
+end Stacks

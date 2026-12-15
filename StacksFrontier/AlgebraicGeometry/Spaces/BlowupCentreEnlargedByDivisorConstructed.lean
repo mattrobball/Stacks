@@ -103,17 +103,19 @@ sections of `F` supported on `|f^{-1}D|` to the chart.
 * [Stacks Project, Tag 0809](https://stacks.math.columbia.edu/tag/0809)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Part (1) from the construction data of Stacks 085Q -/
 
@@ -428,3 +430,4 @@ end StrictTransform
 end AlgebraicGeometry.Space
 
 end
+end Stacks

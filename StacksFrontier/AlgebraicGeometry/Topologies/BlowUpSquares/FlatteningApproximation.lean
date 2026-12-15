@@ -64,13 +64,15 @@ here assumes nothing beyond the hypotheses of the tag.
 * [Stacks Project, Tag 0815](https://stacks.math.columbia.edu/tag/0815)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Base change of the conclusion -/
 
@@ -84,13 +86,13 @@ almost blowup squares by [Stacks, Tag 0EV7], the right-hand one because `(Z·�
 `(Z·𝒪_X)·𝒪_{X'}` are both the inverse image of `Z` along the common composite `X' ⟶ Y`; and the
 relative morphism base changes to the relative morphism of the new diagram, so it stays flat and
 of finite presentation. This is the last sentence of the proof of the tag. -/
-public theorem HasFlatAlmostBlowUpSquarePair.of_isPullback {X Y X' Y' : Scheme.{u}}
+public theorem HasFlatAlmostBlowUpSquarePair.of_isPullback {X Y X' Y' : AlgebraicGeometry.Scheme.{u}}
     {f : X ⟶ Y} {q : Y' ⟶ Y} {f' : X' ⟶ Y'} {p : X' ⟶ X} (hcart : IsPullback p f' f q)
     (V : Y.Opens) (h : HasFlatAlmostBlowUpSquarePair f V) :
     HasFlatAlmostBlowUpSquarePair f' (q ⁻¹ᵁ V) := by
   obtain ⟨Z, Y₁, b, X₁, k, g, hleft, hright, hdisj, hcomm, hflat, hfp⟩ := h
   have hcentre : (Z.comap q).comap f' = (Z.comap f).comap p := by
-    rw [← Scheme.IdealSheafData.comap_comp, ← Scheme.IdealSheafData.comap_comp, hcart.w]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, ← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, hcart.w]
   have hlift : (pullback.fst p k ≫ f') ≫ q = (pullback.snd p k ≫ g) ≫ b := by
     calc (pullback.fst p k ≫ f') ≫ q = (pullback.fst p k ≫ p) ≫ f := by
           rw [Category.assoc, ← hcart.w, Category.assoc]
@@ -102,14 +104,14 @@ public theorem HasFlatAlmostBlowUpSquarePair.of_isPullback {X Y X' Y' : Scheme.{
     rw [show pullback.lift _ _ hlift ≫ pullback.fst q b = pullback.fst p k ≫ f' from
       pullback.lift_fst _ _ _, hcomm]
     exact (IsPullback.of_hasPullback p k).flip.paste_vert hcart
-  refine ⟨Z.comap q, pullback q b, pullback.fst q b, pullback p k, pullback.fst p k,
+  refine ⟨Z.comap q, Limits.pullback q b, pullback.fst q b, Limits.pullback p k, pullback.fst p k,
     pullback.lift _ _ hlift, isAlmostBlowUpSquare_baseChange Z b q hleft, ?_, ?_,
     pullback.lift_fst _ _ _, MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq hflat,
     FinitePresentation.of_isPullback hsq hfp⟩
   · rw [hcentre]
     exact isAlmostBlowUpSquare_baseChange (Z.comap f) k p hright
   · have hsupp : ((Z.comap q).support : Set Y') = q.base ⁻¹' (Z.support : Set Y) := by
-      rw [Scheme.IdealSheafData.support_comap]
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
       rfl
     rw [hsupp, show ((q ⁻¹ᵁ V : Y'.Opens) : Set Y') = q.base ⁻¹' (V : Set Y) from rfl]
     exact hdisj.preimage q.base
@@ -119,28 +121,28 @@ public theorem HasFlatAlmostBlowUpSquarePair.of_isPullback {X Y X' Y' : Scheme.{
 /-- The restriction of `p : Z ⟶ S` over an open `U` of `S`, read as a morphism of schemes over
 `S` from the open subscheme `p ⁻¹ᵁ U` to the open subscheme `U`. This is the shape in which
 [Stacks, Tag 04AI] descends flatness of `p` over `U`. -/
-private def restrictOver {Z S : Scheme.{u}} (p : Z ⟶ S) (U : S.Opens) :
+private def restrictOver {Z S : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ S) (U : S.Opens) :
     (Over.mk (p ∣_ U ≫ U.ι) : Over S) ⟶ Over.mk U.ι :=
   Over.homMk (p ∣_ U) rfl
 
 /-- Flatness of a morphism does not depend on the choice of pullback square it sits in. -/
-private lemma flat_iff_of_isPullback {Z S T A B : Scheme.{u}} {p : Z ⟶ S} {b : T ⟶ S}
+private lemma flat_iff_of_isPullback {Z S T A B : AlgebraicGeometry.Scheme.{u}} {p : Z ⟶ S} {b : T ⟶ S}
     {a₁ : A ⟶ Z} {f₁ : A ⟶ T} {a₂ : B ⟶ Z} {f₂ : B ⟶ T}
-    (sq₁ : IsPullback a₁ f₁ p b) (sq₂ : IsPullback a₂ f₂ p b) : Flat f₁ ↔ Flat f₂ :=
-  have : MorphismProperty.RespectsIso (@Flat : MorphismProperty Scheme.{u}) :=
+    (sq₁ : IsPullback a₁ f₁ p b) (sq₂ : IsPullback a₂ f₂ p b) : AlgebraicGeometry.Flat f₁ ↔ AlgebraicGeometry.Flat f₂ :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  prop_iff_of_isPullback (@Flat) sq₁ sq₂
+  prop_iff_of_isPullback (@AlgebraicGeometry.Flat) sq₁ sq₂
 
 /-- Base changing along `k ≫ b` is flat exactly when base changing the base change along `b`
 by `k` is. -/
-private lemma flat_pullback_snd_comp_iff {Z S T T' : Scheme.{u}} (p : Z ⟶ S) (b : T ⟶ S)
-    (k : T' ⟶ T) : Flat (pullback.snd p (k ≫ b)) ↔ Flat (pullback.snd (pullback.snd p b) k) :=
+private lemma flat_pullback_snd_comp_iff {Z S T T' : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ S) (b : T ⟶ S)
+    (k : T' ⟶ T) : AlgebraicGeometry.Flat (pullback.snd p (k ≫ b)) ↔ AlgebraicGeometry.Flat (pullback.snd (pullback.snd p b) k) :=
   flat_iff_of_isPullback (IsPullback.of_hasPullback p (k ≫ b)) (isPullback_pullback_snd_comp p b k)
 
 /-- Base changing the target of a base change: if `Z ×_S T ⟶ T` is flat, so is `Z ×_S T' ⟶ T'`
 for any `T' ⟶ T` over `S`. -/
-private lemma flat_pullback_snd_comp {Z S T T' : Scheme.{u}} (p : Z ⟶ S) (b : T ⟶ S)
-    (k : T' ⟶ T) (h : Flat (pullback.snd p b)) : Flat (pullback.snd p (k ≫ b)) :=
+private lemma flat_pullback_snd_comp {Z S T T' : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ S) (b : T ⟶ S)
+    (k : T' ⟶ T) (h : AlgebraicGeometry.Flat (pullback.snd p b)) : AlgebraicGeometry.Flat (pullback.snd p (k ≫ b)) :=
   (flat_pullback_snd_comp_iff p b k).mpr <| MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (IsPullback.of_hasPullback (pullback.snd p b) k) h
 
@@ -151,12 +153,12 @@ is flat exactly when the base change of `p` along the inclusion of `b ⁻¹ᵁ U
 The comparison is in two steps: the base change of `p ∣_ U` along `b` is a base change of `p`
 itself, along the composite `Z ×_S U ⟶ U ⟶ S`; and that composite is the inclusion of
 `b ⁻¹ᵁ U` precomposed with the comparison isomorphism `T ×_S U ≅ b ⁻¹ᵁ U`. -/
-private lemma flat_overPullback_map_restrictOver_iff {Z S T : Scheme.{u}} (p : Z ⟶ S)
+private lemma flat_overPullback_map_restrictOver_iff {Z S T : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ S)
     (U : S.Opens) (b : T ⟶ S) :
-    Flat ((Over.pullback b).map (restrictOver p U)).left ↔
-      Flat (pullback.snd p ((b ⁻¹ᵁ U).ι ≫ b)) := by
-  have hstep : Flat ((Over.pullback b).map (restrictOver p U)).left ↔
-      Flat (pullback.snd p (pullback.snd U.ι b ≫ b)) := by
+    AlgebraicGeometry.Flat ((Over.pullback b).map (restrictOver p U)).left ↔
+      AlgebraicGeometry.Flat (pullback.snd p ((b ⁻¹ᵁ U).ι ≫ b)) := by
+  have hstep : AlgebraicGeometry.Flat ((Over.pullback b).map (restrictOver p U)).left ↔
+      AlgebraicGeometry.Flat (pullback.snd p (pullback.snd U.ι b ≫ b)) := by
     refine (flat_iff_of_isPullback
       (overPullback_isPullback b _ _ (restrictOver p U))
       (IsPullback.of_hasPullback (p ∣_ U) (pullback.fst U.ι b))).trans ?_
@@ -164,12 +166,12 @@ private lemma flat_overPullback_map_restrictOver_iff {Z S T : Scheme.{u}} (p : Z
       (isPullback_pullback_snd_morphismRestrict p U (pullback.fst U.ι b)
         (pullback.snd U.ι b ≫ b) pullback.condition)
       (IsPullback.of_hasPullback p (pullback.snd U.ι b ≫ b))
-  have hι : (pullbackSymmetry U.ι b ≪≫ pullbackRestrictIsoRestrict b U).hom ≫ (b ⁻¹ᵁ U).ι =
+  have hι : (pullbackSymmetry U.ι b ≪≫ AlgebraicGeometry.pullbackRestrictIsoRestrict b U).hom ≫ (b ⁻¹ᵁ U).ι =
       pullback.snd U.ι b := by
     simp
   rw [hstep]
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
-  · rw [show (b ⁻¹ᵁ U).ι ≫ b = (pullbackSymmetry U.ι b ≪≫ pullbackRestrictIsoRestrict b U).inv ≫
+  · rw [show (b ⁻¹ᵁ U).ι ≫ b = (pullbackSymmetry U.ι b ≪≫ AlgebraicGeometry.pullbackRestrictIsoRestrict b U).inv ≫
         (pullback.snd U.ι b ≫ b) by rw [← hι, Category.assoc, Iso.inv_hom_id_assoc]]
     exact flat_pullback_snd_comp p _ _ h
   · rw [← hι, Category.assoc]
@@ -183,16 +185,16 @@ flatness half of [Stacks, Tag 0815] as the hypothesis
 `AlgebraicGeometry.AffineChartFlatteningCentre`;
 `AlgebraicGeometry.finitePresentationHasAffineChartFlatteningCentre` supplies it from flatness of
 the restriction of `p` over `U`. -/
-private lemma hasFlatAlmostBlowUpSquarePair_of_flat_morphismRestrict {Z S : Scheme.{u}}
-    [IsLocallyNoetherian S] [CompactSpace S] [QuasiSeparatedSpace S] (p : Z ⟶ S)
+private lemma hasFlatAlmostBlowUpSquarePair_of_flat_morphismRestrict {Z S : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian S] [CompactSpace S] [QuasiSeparatedSpace S] (p : Z ⟶ S)
     (hp : FinitePresentation p) (U : S.Opens) (hU : IsCompact (U : Set S))
-    (hflat : Flat (p ∣_ U)) : HasFlatAlmostBlowUpSquarePair p U := by
-  have : LocallyOfFinitePresentation p := hp.locallyOfFinitePresentation
-  have : QuasiCompact p := hp.quasiCompact
-  have : CompactSpace Z := QuasiCompact.compactSpace_of_compactSpace p
+    (hflat : AlgebraicGeometry.Flat (p ∣_ U)) : HasFlatAlmostBlowUpSquarePair p U := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation p := hp.locallyOfFinitePresentation
+  have : AlgebraicGeometry.QuasiCompact p := hp.quasiCompact
+  have : CompactSpace Z := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace p
   refine hasFlatAlmostBlowUpSquarePair p hp U hU
     (finitePresentationHasAffineChartFlatteningCentre p U hU ?_)
-  rwa [Scheme.Hom.resLE_eq_morphismRestrict]
+  rwa [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
 
 /-- If `f` is a base change of `p` along `q` and `q` factors as `r ≫ m`, then `f` is a base change
 of `pullback.snd p m` along `r`. -/
@@ -212,18 +214,18 @@ quasi-separated and locally Noetherian, and the base change of `p` along the com
 inclusion of `g ⁻¹ᵁ W` with `g` is flat, then `f` admits the diagram of the tag relative to
 `q ⁻¹ᵁ W`. -/
 private theorem hasFlatAlmostBlowUpSquarePair_of_isPullback_of_flat_stage
-    {X Y P S T : Scheme.{u}} [IsLocallyNoetherian T] [CompactSpace T] [QuasiSeparatedSpace T]
+    {X Y P S T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian T] [CompactSpace T] [QuasiSeparatedSpace T]
     {f : X ⟶ Y} {a : X ⟶ P} {p : P ⟶ S} {q : Y ⟶ S} (hA : IsPullback a f p q)
     (hp : FinitePresentation p) (W : S.Opens) (hW : IsCompact (W : Set S)) (g : T ⟶ S)
-    [QuasiCompact g] (r : Y ⟶ T) (hr : r ≫ g = q)
-    (hflat : Flat (pullback.snd p ((g ⁻¹ᵁ W).ι ≫ g))) :
+    [AlgebraicGeometry.QuasiCompact g] (r : Y ⟶ T) (hr : r ≫ g = q)
+    (hflat : AlgebraicGeometry.Flat (pullback.snd p ((g ⁻¹ᵁ W).ι ≫ g))) :
     HasFlatAlmostBlowUpSquarePair f (q ⁻¹ᵁ W) := by
-  have hflatStage : Flat (pullback.snd p g ∣_ (g ⁻¹ᵁ W)) := by
+  have hflatStage : AlgebraicGeometry.Flat (pullback.snd p g ∣_ (g ⁻¹ᵁ W)) := by
     refine (flat_iff_of_isPullback
-      (isPullback_morphismRestrict (pullback.snd p g) (g ⁻¹ᵁ W)).flip
+      (AlgebraicGeometry.isPullback_morphismRestrict (pullback.snd p g) (g ⁻¹ᵁ W)).flip
       (IsPullback.of_hasPullback (pullback.snd p g) (g ⁻¹ᵁ W).ι)).mpr ?_
     exact (flat_pullback_snd_comp_iff p g _).mp hflat
-  rw [← hr, Scheme.Hom.comp_preimage]
+  rw [← hr, AlgebraicGeometry.Scheme.Hom.comp_preimage]
   exact HasFlatAlmostBlowUpSquarePair.of_isPullback (isPullback_pullbackLift_of_fac hA hr) _
     (hasFlatAlmostBlowUpSquarePair_of_flat_morphismRestrict _
       (FinitePresentation.of_isPullback (IsPullback.of_hasPullback p g) hp) _
@@ -238,30 +240,30 @@ open of that stage over whose inverse image `f` is flat. Then `f` admits the dia
 relative to the inverse image of `W`. -/
 private theorem hasFlatAlmostBlowUpSquarePair_of_isLimit_of_isPullback
     {I : Type*} [Category* I] [EssentiallySmall.{u} I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] [∀ i, IsLocallyNoetherian (D.obj i)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] [∀ i, AlgebraicGeometry.IsLocallyNoetherian (D.obj i)]
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
-    {X P : Scheme.{u}} {j : I} {f : X ⟶ c.pt} {a : X ⟶ P} {p : P ⟶ D.obj j}
+    {X P : AlgebraicGeometry.Scheme.{u}} {j : I} {f : X ⟶ c.pt} {a : X ⟶ P} {p : P ⟶ D.obj j}
     (hA : IsPullback a f p (c.π.app j)) (hp : FinitePresentation p) (W : (D.obj j).Opens)
-    (hW : IsCompact (W : Set (D.obj j))) (hflat : Flat (pullback.snd f (c.π.app j ⁻¹ᵁ W).ι)) :
+    (hW : IsCompact (W : Set (D.obj j))) (hflat : AlgebraicGeometry.Flat (pullback.snd f (c.π.app j ⁻¹ᵁ W).ι)) :
     HasFlatAlmostBlowUpSquarePair f (c.π.app j ⁻¹ᵁ W) := by
-  have : LocallyOfFinitePresentation p := hp.1
-  have : QuasiCompact p := hp.2.1
-  have : CompactSpace P := QuasiCompact.compactSpace_of_compactSpace p
-  have : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian p
+  have : AlgebraicGeometry.LocallyOfFinitePresentation p := hp.1
+  have : AlgebraicGeometry.QuasiCompact p := hp.2.1
+  have : CompactSpace P := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace p
+  have : AlgebraicGeometry.IsLocallyNoetherian P := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian p
   have : CompactSpace (Over.mk W.ι : Over (D.obj j)).left :=
     (isCompact_iff_compactSpace.mp hW : CompactSpace W.toScheme)
   have : QuasiSeparatedSpace (Over.mk W.ι : Over (D.obj j)).left :=
     inferInstanceAs (QuasiSeparatedSpace W.toScheme)
   have : CompactSpace (Over.mk (p ∣_ W ≫ W.ι) : Over (D.obj j)).left :=
-    (isCompact_iff_compactSpace.mp (Scheme.Hom.isCompact_preimage p hW) :
+    (isCompact_iff_compactSpace.mp (AlgebraicGeometry.Scheme.Hom.isCompact_preimage p hW) :
       CompactSpace (p ⁻¹ᵁ W).toScheme)
   have : QuasiSeparatedSpace (Over.mk (p ∣_ W ≫ W.ι) : Over (D.obj j)).left :=
     inferInstanceAs (QuasiSeparatedSpace (p ⁻¹ᵁ W).toScheme)
-  have : LocallyOfFinitePresentation (restrictOver p W).left :=
-    inferInstanceAs (LocallyOfFinitePresentation (p ∣_ W))
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (restrictOver p W).left :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (p ∣_ W))
   -- Flatness over the open at the limit, in the shape tag 04AI descends.
-  have : Flat ((Over.pullback (c.π.app j)).map (restrictOver p W)).left := by
+  have : AlgebraicGeometry.Flat ((Over.pullback (c.π.app j)).map (restrictOver p W)).left := by
     rw [flat_overPullback_map_restrictOver_iff]
     exact (flat_iff_of_isPullback
       ((IsPullback.of_hasPullback f (c.π.app j ⁻¹ᵁ W).ι).paste_horiz hA)
@@ -289,9 +291,9 @@ assertion of [Stacks, Tag 0815], is proved at each Noetherian stage by
 exactly the hypotheses of the tag. -/
 @[stacks 0EVC "the full statement under the source's hypotheses; the flatness of `X_V ⟶ V` is \
 read as flatness of the projection `X ×_Y V ⟶ V`"]
-public theorem hasFlatAlmostBlowUpSquarePair_of_flat {X Y : Scheme.{u}}
+public theorem hasFlatAlmostBlowUpSquarePair_of_flat {X Y : AlgebraicGeometry.Scheme.{u}}
     [CompactSpace Y] [QuasiSeparatedSpace Y] (f : X ⟶ Y) (hf : FinitePresentation f)
-    (V : Y.Opens) (hV : IsCompact (V : Set Y)) (hflat : Flat (pullback.snd f V.ι)) :
+    (V : Y.Opens) (hV : IsCompact (V : Set Y)) (hflat : AlgebraicGeometry.Flat (pullback.snd f V.ι)) :
     HasFlatAlmostBlowUpSquarePair f V := by
   -- Write `Y` as the limit of a directed system of schemes of finite type over `ℤ`.
   let Q := LimitFPObjectDescent.finiteTypeSchemeApproximation Y
@@ -301,34 +303,34 @@ public theorem hasFlatAlmostBlowUpSquarePair_of_flat {X Y : Scheme.{u}}
   let D := Q.stages
   let c : Cone D := Cone.mk Y Q.projection
   have hc : IsLimit c := Q.limit
-  let : ∀ {i j : Q.indexTypeᵒᵖ} (e : i ⟶ j), IsAffineHom (D.map e) := Q.transition_affine
-  let : ∀ i : Q.indexTypeᵒᵖ, LocallyOfFiniteType (terminal.from (D.obj i)) :=
+  let : ∀ {i j : Q.indexTypeᵒᵖ} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e) := Q.transition_affine
+  let : ∀ i : Q.indexTypeᵒᵖ, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj i)) :=
     Q.stage_locallyOfFiniteType
-  let : ∀ i : Q.indexTypeᵒᵖ, QuasiCompact (terminal.from (D.obj i)) := Q.stage_quasiCompact
-  have hnoeth : ∀ i : Q.indexTypeᵒᵖ, IsNoetherian (D.obj i) := fun i ↦
+  let : ∀ i : Q.indexTypeᵒᵖ, AlgebraicGeometry.QuasiCompact (terminal.from (D.obj i)) := Q.stage_quasiCompact
+  have hnoeth : ∀ i : Q.indexTypeᵒᵖ, AlgebraicGeometry.IsNoetherian (D.obj i) := fun i ↦
     isNoetherian_of_locallyOfFiniteType_terminal_from (D.obj i)
   let : ∀ i : Q.indexTypeᵒᵖ, CompactSpace (D.obj i) := fun i ↦ (hnoeth i).toCompactSpace
-  let : ∀ i : Q.indexTypeᵒᵖ, IsLocallyNoetherian (D.obj i) := fun i ↦
+  let : ∀ i : Q.indexTypeᵒᵖ, AlgebraicGeometry.IsLocallyNoetherian (D.obj i) := fun i ↦
     (hnoeth i).toIsLocallyNoetherian
   let : ∀ i : Q.indexTypeᵒᵖ, QuasiSeparatedSpace (D.obj i) := fun i ↦ inferInstance
   -- Descend `f` and `V` to stages, then pass to a stage below both.
   obtain ⟨i₀, X₀, hfp₀, ⟨e₀⟩⟩ :=
     LimitFPObjectDescent.exists_model_of_finitePresentation D c hc (Over.mk f) hf
-  obtain ⟨i₁, W₁, hW₁, hW₁V⟩ := exists_preimage_eq D c hc V hV
+  obtain ⟨i₁, W₁, hW₁, hW₁V⟩ := AlgebraicGeometry.exists_preimage_eq D c hc V hV
   obtain ⟨j, u, ⟨v⟩⟩ : ∃ (j : Q.indexTypeᵒᵖ) (_ : j ⟶ i₀), Nonempty (j ⟶ i₁) :=
     ⟨IsCofiltered.min i₀ i₁, IsCofiltered.minToLeft i₀ i₁, ⟨IsCofiltered.minToRight i₀ i₁⟩⟩
   -- The quasi-compact open at that stage.
   let W : (D.obj j).Opens := D.map v ⁻¹ᵁ W₁
-  have hWcpt : IsCompact (W : Set (D.obj j)) := Scheme.Hom.isCompact_preimage (D.map v) hW₁
+  have hWcpt : IsCompact (W : Set (D.obj j)) := AlgebraicGeometry.Scheme.Hom.isCompact_preimage (D.map v) hW₁
   have hWV : c.π.app j ⁻¹ᵁ W = V :=
-    (by rw [← Scheme.Hom.comp_preimage, c.w v, hW₁V] : c.π.app j ⁻¹ᵁ (D.map v ⁻¹ᵁ W₁) = V)
+    (by rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w v, hW₁V] : c.π.app j ⁻¹ᵁ (D.map v ⁻¹ᵁ W₁) = V)
   -- `f` is the base change of the model of `f`, hence of its base change to that stage.
-  let eL₀ : X ≅ pullback X₀.hom (c.π.app i₀) := (Over.forget Y).mapIso e₀
+  let eL₀ : X ≅ Limits.pullback X₀.hom (c.π.app i₀) := (Over.forget Y).mapIso e₀
   have hew₀ : eL₀.hom ≫ pullback.snd X₀.hom (c.π.app i₀) = f := Over.w e₀.hom
   have hA₀ : IsPullback (eL₀.hom ≫ pullback.fst X₀.hom (c.π.app i₀)) f X₀.hom (c.π.app i₀) :=
     IsPullback.of_iso_pullback
       ⟨by rw [Category.assoc, pullback.condition, ← Category.assoc, hew₀]⟩ eL₀ rfl hew₀
-  let pj : pullback X₀.hom (D.map u) ⟶ D.obj j := pullback.snd X₀.hom (D.map u)
+  let pj : Limits.pullback X₀.hom (D.map u) ⟶ D.obj j := pullback.snd X₀.hom (D.map u)
   have hA : IsPullback _ f pj (c.π.app j) := isPullback_pullbackLift_of_fac hA₀ (c.w u)
   have hfpj : FinitePresentation pj :=
     FinitePresentation.of_isPullback (IsPullback.of_hasPullback X₀.hom (D.map u)) hfp₀
@@ -338,3 +340,4 @@ public theorem hasFlatAlmostBlowUpSquarePair_of_flat {X Y : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

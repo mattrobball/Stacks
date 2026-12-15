@@ -37,10 +37,11 @@ Tag 0FZH.
 * [Stacks Project, Tag 0FZG](https://stacks.math.columbia.edu/tag/0FZG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -165,7 +166,7 @@ omit [CompactSpace X.left] in
 affine open `U` of `X` and a quasi-coherent `N` on `U`, the integrand of a kernel `K` at
 `(U ↪ X)_* N` has no positive higher direct images along the second projection. -/
 theorem isZero_rightDerived_integralTransformIntegrand_pushforward
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom)) (U : X.left.affineOpens)
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)) (U : X.left.affineOpens)
     (N : Scheme.QuasicoherentModules (U : X.left.Opens).toScheme) (q : ℕ) (hq : 0 < q) :
     IsZero (((Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).rightDerived q).obj
       ((integralTransformIntegrand R X Y K).obj
@@ -192,7 +193,7 @@ For a quasi-coherent kernel `K` flat over `X` whose integral transform `F_K` is 
 integrand `pr_1^*G ⊗ K` has no positive higher direct images along the second projection, for
 every quasi-coherent `G` on `X`. -/
 theorem isZero_rightDerived_integralTransformIntegrand_of_exactFunctor
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom))
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom))
     (hK : IsFlatOver (pullback.fst X.hom Y.hom).toLRSHom.toShHom K.obj)
     (hE : exactFunctor _ _ (quasicoherentIntegralTransform R X Y K))
     (G : Scheme.QuasicoherentModules X.left) (q : ℕ) (hq : 0 < q) :
@@ -280,3 +281,4 @@ end Vanishing
 end AlgebraicGeometry
 
 end
+end Stacks

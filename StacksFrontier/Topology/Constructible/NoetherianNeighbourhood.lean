@@ -36,6 +36,7 @@ nonempty and `U ∩ Y ⊆ Eᶜ`. This contradicts the assumed density of `E ∩ 
 
 @[expose] public section
 
+namespace Stacks
 open Set Topology TopologicalSpace
 
 namespace Topology
@@ -160,7 +161,7 @@ lemma IsConstructible.exists_isOpen_inter_subset_of_subset_closure_inter [Noethe
     obtain ⟨V, hVo, rfl⟩ := hW
     obtain ⟨w, hwV, hwF, hwY⟩ := mem_closure_iff.mp (hFY hzY) V hVo hzW
     exact ⟨⟨w, hwY⟩, hwV, hwF⟩
-  obtain ⟨V, hVo, hVne, hVF⟩ := hFc.exists_isOpen_nonempty_subset_of_dense hFd
+  obtain ⟨V, hVo, hVne, hVF⟩ := (exists_isOpen_nonempty_subset_of_dense hFc hFd)
   rw [isOpen_induced_iff] at hVo
   obtain ⟨U, hUo, rfl⟩ := hVo
   refine ⟨U, hUo, ?_, fun z hz => hVF (show (⟨z, hz.2⟩ : ↥Y) ∈ _ from hz.1)⟩
@@ -184,10 +185,11 @@ theorem IsConstructible.mem_nhds_iff_forall_subset_closure_inter [NoetherianSpac
     obtain ⟨Y, hYc, hxY, hxcl, hYmin⟩ := exists_minimal_isClosed_mem_closure_inter hxF
     have hYirr : IsIrreducible Y := isIrreducible_of_minimal hYc hxY hxcl hYmin
     obtain ⟨U, hUo, ⟨y, hyU, hyY⟩, hUYF⟩ :=
-      hE.compl.exists_isOpen_inter_subset_of_subset_closure_inter hYirr
-        (subset_closure_inter_of_minimal hYc hxY hxcl hYmin)
+      (exists_isOpen_inter_subset_of_subset_closure_inter hE.compl hYirr
+        (subset_closure_inter_of_minimal hYc hxY hxcl hYmin))
     refine absurd (hdense Y hYc hYirr hxY hyY) fun hy => ?_
     obtain ⟨z, hzU, hzE, hzY⟩ := mem_closure_iff.mp hy U hUo hyU
     exact hUYF ⟨hzU, hzY⟩ hzE
 
 end Topology
+end Stacks

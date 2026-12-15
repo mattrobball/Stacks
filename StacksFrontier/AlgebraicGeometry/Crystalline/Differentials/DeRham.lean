@@ -68,6 +68,7 @@ Mathlib's canonical `⋀[B]^0`, not `B` itself.
 * [Stacks Project, Tag 07I0](https://stacks.math.columbia.edu/tag/07I0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Crystalline
@@ -931,3 +932,4 @@ end DividedPowerDeRham
 end Crystalline
 
 end
+end Stacks

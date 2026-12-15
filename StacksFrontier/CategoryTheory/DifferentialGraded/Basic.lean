@@ -36,12 +36,12 @@ the assertion of the source and is tagged directly rather than wrapped in a theo
 * [Stacks Project, Tag 09L9](https://stacks.math.columbia.edu/tag/09L9)
 -/
 
-add_to_stacks 09L7 "category_of_complexes" DGCategory.Cocycle
-add_to_stacks 09L7 "category_of_complexes" DGCategory.Comp
-add_to_stacks 09L7 "category_of_complexes" DGCategory.instCategoryComp
+add_to_stacks 09L7 "category_of_complexes" Stacks.DGCategory.Cocycle
+add_to_stacks 09L7 "category_of_complexes" Stacks.DGCategory.Comp
+add_to_stacks 09L7 "category_of_complexes" Stacks.DGCategory.instCategoryComp
 
-add_to_stacks 09L7 "homotopy_category" DGCategory.K
-add_to_stacks 09L7 "homotopy_category" DGCategory.HomotopyClass
-add_to_stacks 09L7 "homotopy_category" DGCategory.instCategoryK
+add_to_stacks 09L7 "homotopy_category" Stacks.DGCategory.K
+add_to_stacks 09L7 "homotopy_category" Stacks.DGCategory.HomotopyClass
+add_to_stacks 09L7 "homotopy_category" Stacks.DGCategory.instCategoryK
 
-add_to_stacks 09L9 "hom_differential" DGCategory.d_d
+add_to_stacks 09L9 "hom_differential" Stacks.DGCategory.d_d

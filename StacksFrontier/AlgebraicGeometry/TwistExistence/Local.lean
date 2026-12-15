@@ -69,7 +69,7 @@ namespace LocalModuleHom
 /-- **A local map of presheaves of `𝒪`-modules on the whole space is a morphism.** The components
 are the local map's own, and the naturality condition is its compatibility with the restriction
 maps. -/
-public def toHom (g : LocalModuleHom M N ⊤) : M ⟶ N where
+public def _root_.Stacks.TopCat.Sheaf.LocalModuleHom.toHom (g : Stacks.TopCat.Sheaf.LocalModuleHom M N ⊤) : M ⟶ N where
   app Y := g.app Y.unop le_top
   naturality {Y Z} h := by
     have hZY : Z.unop ≤ Y.unop := leOfHom h.unop
@@ -77,8 +77,8 @@ public def toHom (g : LocalModuleHom M N ⊤) : M ⟶ N where
     exact ModuleCat.hom_ext (LinearMap.ext fun s => g.naturality le_top hZY s)
 
 /-- The morphism of a local map acts on sections as the local map. -/
-public theorem toHom_app (g : LocalModuleHom M N ⊤) (V : Opens X) (s : M.obj (op V)) :
-    (toHom g).app (op V) s = g.app V le_top s :=
+public theorem _root_.Stacks.TopCat.Sheaf.LocalModuleHom.toHom_app (g : Stacks.TopCat.Sheaf.LocalModuleHom M N ⊤) (V : Opens X) (s : M.obj (op V)) :
+    (Stacks.TopCat.Sheaf.LocalModuleHom.toHom g).app (op V) s = g.app V le_top s :=
   rfl
 
 end LocalModuleHom
@@ -88,9 +88,9 @@ namespace LocalModuleEquiv
 /-- **A local isomorphism of presheaves of `𝒪`-modules on the whole space is an isomorphism.**
 The two directions are the morphisms of the local map and of its inverse, and the two composites
 are the identity because each component is a linear equivalence. -/
-public def toPresheafIso (e : LocalModuleEquiv M N ⊤) : M ≅ N where
-  hom := LocalModuleHom.toHom e.toLocalModuleHom
-  inv := LocalModuleHom.toHom e.symmLocalModuleHom
+public def _root_.Stacks.TopCat.Sheaf.LocalModuleEquiv.toPresheafIso (e : Stacks.TopCat.Sheaf.LocalModuleEquiv M N ⊤) : M ≅ N where
+  hom := Stacks.TopCat.Sheaf.LocalModuleHom.toHom e.toLocalModuleHom
+  inv := Stacks.TopCat.Sheaf.LocalModuleHom.toHom e.symmLocalModuleHom
   hom_inv_id :=
     PresheafOfModules.hom_ext fun Y =>
       ModuleCat.hom_ext (LinearMap.ext fun s => (e.app Y.unop le_top).symm_apply_apply s)
@@ -99,12 +99,12 @@ public def toPresheafIso (e : LocalModuleEquiv M N ⊤) : M ≅ N where
       ModuleCat.hom_ext (LinearMap.ext fun t => (e.app Y.unop le_top).apply_symm_apply t)
 
 /-- The forward direction of the isomorphism acts on sections as the local isomorphism. -/
-public theorem toPresheafIso_hom_app (e : LocalModuleEquiv M N ⊤) (V : Opens X)
+public theorem _root_.Stacks.TopCat.Sheaf.LocalModuleEquiv.toPresheafIso_hom_app (e : Stacks.TopCat.Sheaf.LocalModuleEquiv M N ⊤) (V : Opens X)
     (s : M.obj (op V)) : e.toPresheafIso.hom.app (op V) s = e.app V le_top s :=
   rfl
 
 /-- Its inverse acts on sections as the inverse of the local isomorphism. -/
-public theorem toPresheafIso_inv_app (e : LocalModuleEquiv M N ⊤) (V : Opens X)
+public theorem _root_.Stacks.TopCat.Sheaf.LocalModuleEquiv.toPresheafIso_inv_app (e : Stacks.TopCat.Sheaf.LocalModuleEquiv M N ⊤) (V : Opens X)
     (t : N.obj (op V)) : e.toPresheafIso.inv.app (op V) t = (e.app V le_top).symm t :=
   rfl
 

@@ -83,16 +83,18 @@ comparison of two readings of [Stacks Project, Tag 03G8] internal to this develo
   an input of.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X W : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
 
 /-! ### The chart reading as a ring homomorphism -/
@@ -243,3 +245,4 @@ theorem eq_structureSharpThroughThickening_of_thickeningLiftChartAppTop
 end AlgebraicGeometry.Space
 
 end
+end Stacks

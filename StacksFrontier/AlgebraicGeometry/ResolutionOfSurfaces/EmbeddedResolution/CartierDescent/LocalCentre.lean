@@ -80,7 +80,7 @@ public theorem comap_vanishingIdeal_fromSpecStalk {Y : Scheme.{u}} (y : Y)
       Scheme.IdealSheafData.ofIdealTop
         (Ideal.map (Scheme.ΓSpecIso (Y.presheaf.stalk y)).inv.hom
           (IsLocalRing.maximalIdeal (Y.presheaf.stalk y))) := by
-  rw [vanishingIdeal_singleton_comap_fromSpecStalk y hy, Scheme.ker_SpecMap]
+  rw [AlgebraicGeometry.vanishingIdeal_singleton_comap_fromSpecStalk y hy, AlgebraicGeometry.Scheme.ker_SpecMap]
   exact congrArg (fun I ↦ Scheme.IdealSheafData.ofIdealTop
     (Ideal.map (Scheme.ΓSpecIso (Y.presheaf.stalk y)).inv.hom I))
     (IsLocalRing.ker_residue (R := ↥(Y.presheaf.stalk y)))

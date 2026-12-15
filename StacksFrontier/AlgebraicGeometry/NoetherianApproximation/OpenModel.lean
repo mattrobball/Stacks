@@ -78,19 +78,19 @@ open Stacks.FiniteTypeOpenModel (IsOpenModel openModel_of_chart_data
 /-- The canonical factorization `W ⟶ Spec R ⟶ Spec A` of a morphism into an affine scheme
 through a subalgebra of its ring.  The codomain is written out, which is what makes the
 composite elaborate: `CommRingCat.ofHom A.subtype` does not determine it. -/
-noncomputable def toSpecSubalgebra {R : Type u} [CommRing R] {W : Scheme.{u}}
+noncomputable def _root_.Stacks.AlgebraicGeometry.toSpecSubalgebra {R : Type u} [CommRing R] {W : Scheme.{u}}
     (f : W ⟶ Spec (.of R)) (A : Subalgebra ℤ R) : W ⟶ Spec (.of A) :=
   f ≫ Spec.map (CommRingCat.ofHom A.subtype)
 
 /-- Being an open model is a property of the subalgebra alone: the morphism `g` the definition
 asks for is *determined* by the factorization equation, being
 `AlgebraicGeometry.toSpecSubalgebra` itself. -/
-theorem isFiniteTypeOpenModel_iff {R : Type u} [CommRing R] {W : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isFiniteTypeOpenModel_iff {R : Type u} [CommRing R] {W : Scheme.{u}}
     (f : W ⟶ Spec (.of R)) (A : Subalgebra ℤ R) :
-    IsOpenModel f A ↔ A.FG ∧ IsOpenImmersion (toSpecSubalgebra f A) := by
+    IsOpenModel f A ↔ A.FG ∧ IsOpenImmersion (Stacks.AlgebraicGeometry.toSpecSubalgebra f A) := by
   refine ⟨fun h => ⟨h.1, ?_⟩, fun h => ⟨h.1, _, h.2, rfl⟩⟩
   obtain ⟨g, hg, hfac⟩ := h.2
-  unfold toSpecSubalgebra
+  unfold Stacks.AlgebraicGeometry.toSpecSubalgebra
   rw [hfac]
   exact hg
 
@@ -102,8 +102,8 @@ This is the morphism the Stacks proof of [Stacks, Tag 07RN] glues `V_i` to `Spec
 along. -/
 theorem _root_.Stacks.FiniteTypeOpenModel.IsOpenModel.isOpenImmersion {R : Type u} [CommRing R]
     {W : Scheme.{u}} {f : W ⟶ Spec (.of R)} {A : Subalgebra ℤ R} (h : IsOpenModel f A) :
-    IsOpenImmersion (toSpecSubalgebra f A) :=
-  ((isFiniteTypeOpenModel_iff f A).mp h).2
+    IsOpenImmersion (Stacks.AlgebraicGeometry.toSpecSubalgebra f A) :=
+  ((Stacks.AlgebraicGeometry.isFiniteTypeOpenModel_iff f A).mp h).2
 
 /-- An open model is of finite type over the integers. -/
 theorem _root_.Stacks.FiniteTypeOpenModel.IsOpenModel.finiteType {R : Type u} [CommRing R]
@@ -117,7 +117,7 @@ directedness that the index set of Noetherian approximation needs and that neith
 `Stacks.FiniteTypeOpenModel.openModelCocone_isColimit` (which places one *element*) provides:
 finitely many elements of `R` must lie in a common open model, and the subalgebra they generate
 is an arbitrary finitely generated subalgebra. -/
-theorem exists_isFiniteTypeOpenModel_ge {R : Type u} [CommRing R] {W : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.exists_isFiniteTypeOpenModel_ge {R : Type u} [CommRing R] {W : Scheme.{u}}
     (f : W ⟶ Spec (.of R))
     [LocallyOfFiniteType (terminal.from W)]
     [QuasiCompact (terminal.from W)] [IsOpenImmersion f]
@@ -129,12 +129,12 @@ theorem exists_isFiniteTypeOpenModel_ge {R : Type u} [CommRing R] {W : Scheme.{u
     (fun i => hA₀C (hrA₀ i)) (chartNumerators_mono hA₀C hnums), le_sup_right⟩
 
 /-- Finitely many elements of `R` lie in a common open model. -/
-theorem exists_isFiniteTypeOpenModel_forall_mem {R : Type u} [CommRing R] {W : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.exists_isFiniteTypeOpenModel_forall_mem {R : Type u} [CommRing R] {W : Scheme.{u}}
     (f : W ⟶ Spec (.of R))
     [LocallyOfFiniteType (terminal.from W)]
     [QuasiCompact (terminal.from W)] [IsOpenImmersion f] (s : Finset R) :
     ∃ C : Subalgebra ℤ R, IsOpenModel f C ∧ ∀ x ∈ s, x ∈ C := by
-  obtain ⟨C, hC, hle⟩ := exists_isFiniteTypeOpenModel_ge f (Algebra.adjoin ℤ (s : Set R))
+  obtain ⟨C, hC, hle⟩ := Stacks.AlgebraicGeometry.exists_isFiniteTypeOpenModel_ge f (Algebra.adjoin ℤ (s : Set R))
     (Subalgebra.fg_adjoin_finset s)
   exact ⟨C, hC, fun x hx => hle (Algebra.subset_adjoin hx)⟩
 

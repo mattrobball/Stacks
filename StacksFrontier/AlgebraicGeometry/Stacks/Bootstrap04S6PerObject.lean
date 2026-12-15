@@ -36,15 +36,17 @@ site, and hence from condition (1), `AlgebraicGeometry.Space.Bootstrap04S6Quotie
 * [Stacks Project, Tag 03XZ](https://stacks.math.columbia.edu/tag/03XZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -60,8 +62,8 @@ local instance (priority := high) hasPullback_presheaf_Bootstrap04S6PerObject
 /-- If a property of scheme morphisms is preserved by precomposition with étale morphisms, a
 morphism of presheaves with the property after every represented base change has it on every
 étale chart of each of its represented base changes. -/
-private theorem holdsOnEveryEtaleChart_pullback_fst_of_presheaf (P : MorphismProperty Scheme.{u})
-    (hP : ∀ {X Y Z : Scheme.{u}} (i : X ⟶ Y) (p : Y ⟶ Z), Etale i → P p → P (i ≫ p))
+private theorem holdsOnEveryEtaleChart_pullback_fst_of_presheaf (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (hP : ∀ {X Y Z : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y) (p : Y ⟶ Z), AlgebraicGeometry.Etale i → P p → P (i ≫ p))
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : F ⟶ G}
     (hf : (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf f)
     (U : BigFppfOver B S hS) (ξ : yoneda.obj U ⟶ G) :
@@ -73,12 +75,12 @@ private theorem holdsOnEveryEtaleChart_pullback_fst_of_presheaf (P : MorphismPro
 base change is flat in the sense of Stacks 03XZ. -/
 theorem hasProperty_flatProperty_of_presheaf
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
-    (hflat : (MorphismProperty.inverseImage (@Flat.{u} : MorphismProperty Scheme.{u})
+    (hflat : (MorphismProperty.inverseImage (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f) :
     HasProperty B S hS (flatProperty B S hS) f hf :=
   holdsOnEveryEtaleChart_pullback_fst_of_presheaf B S hS _
-    (fun i p (_ : Etale i) (_ : Flat p) => inferInstance) hflat
+    (fun i p (_ : AlgebraicGeometry.Etale i) (_ : AlgebraicGeometry.Flat p) => inferInstance) hflat
 
 /-- A morphism of presheaves on the big fppf site of `S` which is locally of finite presentation
 after every represented base change is locally of finite presentation in the sense of
@@ -86,18 +88,19 @@ Stacks 03XZ. -/
 theorem hasProperty_locallyOfFinitePresentationProperty_of_presheaf
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     (hlfp : (MorphismProperty.inverseImage
-      (@LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f) :
     HasProperty B S hS (locallyOfFinitePresentationProperty B S hS) f hf :=
   holdsOnEveryEtaleChart_pullback_fst_of_presheaf B S hS _
-    (fun i p (_ : Etale i) (_ : LocallyOfFinitePresentation p) => inferInstance) hlfp
+    (fun i p (_ : AlgebraicGeometry.Etale i) (_ : AlgebraicGeometry.LocallyOfFinitePresentation p) => inferInstance) hlfp
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 
 /-- If `AlgebraicGeometry.Space.IsBootstrapAlgebraicSpaceAlongFlatSurjection` holds over every
 object of the big fppf site over `S`, then `AlgebraicGeometry.Stack.Bootstrap04S6` holds. -/
@@ -130,3 +133,4 @@ theorem bootstrap04S6_of_quotientSheaf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

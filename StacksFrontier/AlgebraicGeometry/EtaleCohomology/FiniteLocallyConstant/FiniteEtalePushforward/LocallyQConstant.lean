@@ -29,7 +29,7 @@ namespace Stacks.ConstantSheaf
 
 section LocallyQConstant
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 /-- Sheafification transports along an equivalence of sites. -/
 private lemma hasWeakSheafify_of_equivalence {C D : Type*} [Category* C] [Category* D]

@@ -144,7 +144,7 @@ theorem varietyGradeEquiv_extCycleClassUntw (V : (SmoothProjective k).FullSubcat
 
 omit [CharZero F] in
 /-- A product with a class equal to the unit, read in the expected degree, is the class. -/
-theorem _root_.ExternallyGradedAlgebra.degreeCast_mul_eq_of_heq_one
+theorem _root_.Stacks.ExternallyGradedAlgebra.degreeCast_mul_eq_of_heq_one
     (A : ExternallyGradedAlgebra.{v, v} F) {i j n : ℤ} (h : i + j = n) (h' : i = n)
     (x : A.piece i) {z : A.piece j} (hz : z ≍ A.one) :
     ExternallyGraded.degreeCast (R := F) (X := A.piece) h (A.mul i j x z) =

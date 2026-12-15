@@ -136,9 +136,9 @@ right adjoint is fully faithful is an isomorphism; the adjunction is [Stacks, Ta
 def extendRestrictScalarsCounitIso (M : SheafOfModules.{u} (commRingSheaf J A₂ h₂)) :
     (extendScalars J θ h₁ h₂).obj
         ((_root_.SheafOfModules.restrictScalars (commRingSheafMap J θ h₁ h₂)).obj M) ≅ M :=
-  haveI := (_root_.SheafOfModules.fullyFaithfulRestrictScalarsOfIsIso
+  haveI := (fullyFaithfulRestrictScalarsOfIsIso
     (commRingSheafMap J θ h₁ h₂)).full
-  haveI := (_root_.SheafOfModules.fullyFaithfulRestrictScalarsOfIsIso
+  haveI := (fullyFaithfulRestrictScalarsOfIsIso
     (commRingSheafMap J θ h₁ h₂)).faithful
   asIso ((extendRestrictScalarsAdjunction J θ h₁ h₂).counit.app M)
 

@@ -37,11 +37,13 @@ associated point at `x` is minimality of the corresponding prime among the assoc
 
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Serre's condition `(S₁)` for a module transports along a surjective ring isomorphism. -/
 private lemma module_serreSk_one_congr_of_ringEquiv {A B : Type*} [CommRing A] [CommRing B]
@@ -59,7 +61,7 @@ private lemma module_serreSk_one_congr_of_ringEquiv {A B : Type*} [CommRing A] [
 
 /-- The two module structures on the stalk of a presheaf of modules over the structure sheaf of
 a scheme agree. -/
-lemma stalkModule_eq_presheafInstance {X : Scheme.{u}}
+lemma stalkModule_eq_presheafInstance {X : AlgebraicGeometry.Scheme.{u}}
     (M : PresheafOfModules.{u} (X.presheaf ⋙ forget₂ CommRingCat RingCat)) (x : X) :
     Stacks.SheafOfModules.TensorStalkRingedSpace.stalkModule X.toSheafedSpace M x =
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
@@ -68,8 +70,8 @@ lemma stalkModule_eq_presheafInstance {X : Scheme.{u}}
 
 /-- On an affine open, Serre's condition `(S₁)` for the localized module of sections at the
 prime of `x` is Serre's condition for the stalk at `x`. -/
-private lemma affine_stalk_serre_iff {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules)
-    [F.IsCoherent] (U : X.Opens) (hU : IsAffineOpen U) (x : X) (hx : x ∈ U) :
+private lemma affine_stalk_serre_iff {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules)
+    [(Root.SheafOfModules.IsCoherent F)] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (x : X) (hx : x ∈ U) :
     letI : Module (X.presheaf.stalk x)
         (↑(TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x)) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
@@ -151,8 +153,8 @@ private lemma affine_stalk_serre_iff {X : Scheme.{u}} [IsLocallyNoetherian X] (F
       module_serreSk_one_congr_of_ringEquiv e.toRingEquiv N hsurj halg hmax
 
 /-- Every prime of the sections over an affine open is the prime of its image point. -/
-private lemma exists_fromSpec_mem_primeIdealOf_eq {X : Scheme.{u}} {U : X.Opens}
-    (hU : IsAffineOpen U) (p : PrimeSpectrum Γ(X, U)) :
+private lemma exists_fromSpec_mem_primeIdealOf_eq {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (p : PrimeSpectrum Γ(X, U)) :
     ∃ h : hU.fromSpec p ∈ U, hU.primeIdealOf ⟨hU.fromSpec p, h⟩ = p := by
   have h : hU.fromSpec p ∈ U := by
     change hU.fromSpec p ∈ (U : Set X)
@@ -163,9 +165,9 @@ private lemma exists_fromSpec_mem_primeIdealOf_eq {X : Scheme.{u}} {U : X.Opens}
 
 /-- On an affine open, having no embedded associated point at `x` is minimality of the
 corresponding prime among the associated primes of the module of sections. -/
-private lemma not_embedded_iff_minimal_associatedPrime_at {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent] (U : X.Opens)
-    (hU : IsAffineOpen U) (x : X) (hx : x ∈ U) :
+private lemma not_embedded_iff_minimal_associatedPrime_at {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (U : X.Opens)
+    (hU : AlgebraicGeometry.IsAffineOpen U) (x : X) (hx : x ∈ U) :
     ¬ IsEmbeddedAssociatedPoint F x ↔
       ((hU.primeIdealOf ⟨x, hx⟩).asIdeal ∈ associatedPrimes Γ(X, U) Γ(F, U) →
         Minimal (· ∈ associatedPrimes Γ(X, U) Γ(F, U)) (hU.primeIdealOf ⟨x, hx⟩).asIdeal) := by
@@ -176,7 +178,7 @@ private lemma not_embedded_iff_minimal_associatedPrime_at {X : Scheme.{u}}
   let p := hU.primeIdealOf ⟨x, hx⟩
   let R : Type u := Γ(X, U)
   let M : Type u := Γ(F, U)
-  have hnoeth : IsNoetherianRing R := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+  have hnoeth : IsNoetherianRing R := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   have hassoc (z : X) (hz : z ∈ U) :
       (hU.primeIdealOf ⟨z, hz⟩).asIdeal ∈ associatedPrimes R M ↔
         Stacks.Divisors.IsAssociatedPoint F z := by
@@ -227,8 +229,8 @@ private lemma not_embedded_iff_minimal_associatedPrime_at {X : Scheme.{u}}
 /-- **Stacks Project, Tag 0346.** A coherent sheaf on a locally Noetherian scheme has no
 embedded associated points if and only if it satisfies Serre's condition `(S₁)`. -/
 @[stacks 0346]
-theorem hasNoEmbeddedAssociatedPoints_iff_hasPropertySk_one (X : Scheme.{u})
-    [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent] :
+theorem hasNoEmbeddedAssociatedPoints_iff_hasPropertySk_one (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     HasNoEmbeddedAssociatedPoints F ↔ SheafHasPropertySk X F 1 := by
   have hqft :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F
@@ -236,11 +238,11 @@ theorem hasNoEmbeddedAssociatedPoints_iff_hasPropertySk_one (X : Scheme.{u})
   have hft : F.IsFiniteType := hqft.2
   constructor
   · intro hNo x
-    obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset (U := (⊤ : X.Opens)) (x := x)
+    obtain ⟨U, hU, hxU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := (⊤ : X.Opens)) (x := x)
       (by simp)
     let R : Type u := Γ(X, U)
     let M : Type u := Γ(F, U)
-    have hnoeth : IsNoetherianRing R := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+    have hnoeth : IsNoetherianRing R := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
     have hfinM : Module.Finite R M := moduleFinite_sections_on_affine F U hU
     have hmin : ∀ p : PrimeSpectrum R, p.asIdeal ∈ associatedPrimes R M →
         Minimal (· ∈ associatedPrimes R M) p.asIdeal := by
@@ -261,11 +263,11 @@ theorem hasNoEmbeddedAssociatedPoints_iff_hasPropertySk_one (X : Scheme.{u})
     rw [stalkModule_eq_presheafInstance]
     exact hSkx
   · intro hSk x
-    obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset (U := (⊤ : X.Opens)) (x := x)
+    obtain ⟨U, hU, hxU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := (⊤ : X.Opens)) (x := x)
       (by simp)
     let R : Type u := Γ(X, U)
     let M : Type u := Γ(F, U)
-    have hnoeth : IsNoetherianRing R := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+    have hnoeth : IsNoetherianRing R := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
     have hfinM : Module.Finite R M := moduleFinite_sections_on_affine F U hU
     have hmodule : ∀ p : PrimeSpectrum R,
         min 1 (Module.supportDim (Localization.AtPrime p.asIdeal)
@@ -287,3 +289,4 @@ theorem hasNoEmbeddedAssociatedPoints_iff_hasPropertySk_one (X : Scheme.{u})
       (hmin (hU.primeIdealOf ⟨x, hxU⟩))
 
 end AlgebraicGeometry
+end Stacks

@@ -69,17 +69,19 @@ morphism is representable, hence an algebraic space, and that is all that
 * [Stacks Project, Tag 03ED](https://stacks.math.columbia.edu/tag/03ED)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### The open subspace cut out by a chart -/
@@ -269,3 +271,4 @@ noncomputable def openChartGlobalSectionsIso (C : SmallEtale B S hS F)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

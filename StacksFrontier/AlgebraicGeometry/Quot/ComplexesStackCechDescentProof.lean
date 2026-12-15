@@ -44,11 +44,12 @@ congruence (`heq_congr`), never by `rw`.
 * [Stacks Project, Tag 0DLH](https://stacks.math.columbia.edu/tag/0DLH)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Simplicial
 
 universe u
 
@@ -56,8 +57,9 @@ attribute [local instance] AlgebraicGeometry.BigFppfSite.hasPullbacks_schemes
   AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ComplexesSituation
 
@@ -78,10 +80,10 @@ theorem isHypercoverDescentCocycle_of_one {A : Type u₁} [Category.{v₁} A] {D
     (α : (pull s).obj K₀ ≅ (pull t).obj K₀) (v₀ v₁ v₂ : U₂ ⟶ U₀) (h₀ : e₀₁ ≫ s = v₀)
     (h₁ : e₀₁ ≫ t = v₁) (h₁' : e₁₂ ≫ s = v₁) (h₂ : e₁₂ ≫ t = v₂) (h₀' : e₀₂ ≫ s = v₀)
     (h₂' : e₀₂ ≫ t = v₂)
-    (H : hypercoverEdgeRestrict pull comp α.hom e₀₁ h₀ h₁ ≫
-        hypercoverEdgeRestrict pull comp α.hom e₁₂ h₁' h₂ =
-      hypercoverEdgeRestrict pull comp α.hom e₀₂ h₀' h₂') :
-    IsHypercoverDescentCocycle pull comp s t e₀₁ e₁₂ e₀₂ α := by
+    (H : CategoryTheory.hypercoverEdgeRestrict pull comp α.hom e₀₁ h₀ h₁ ≫
+        CategoryTheory.hypercoverEdgeRestrict pull comp α.hom e₁₂ h₁' h₂ =
+      CategoryTheory.hypercoverEdgeRestrict pull comp α.hom e₀₂ h₀' h₂') :
+    CategoryTheory.IsHypercoverDescentCocycle pull comp s t e₀₁ e₁₂ e₀₂ α := by
   intro w₀ w₁ w₂ g₀ g₁ g₁' g₂ g₀' g₂'
   obtain rfl : w₀ = v₀ := g₀.symm.trans h₀
   obtain rfl : w₁ = v₁ := g₁.symm.trans h₁
@@ -95,9 +97,9 @@ theorem hypercoverPullTriangle_hom_app_congr {A : Type u₁} [Category.{v₁} A]
     (comp : ∀ {a b c : A} (f : a ⟶ b) (g : b ⟶ c), pull (f ≫ g) ≅ pull g ⋙ pull f)
     {a b c : A} {f : a ⟶ b} {g : b ⟶ c} {k k' : a ⟶ c} (hk : f ≫ g = k) (hk' : f ≫ g = k')
     (M : D' c) :
-    (hypercoverPullTriangle pull comp hk).hom.app M =
+    (CategoryTheory.hypercoverPullTriangle pull comp hk).hom.app M =
       eqToHom (congrArg (fun m : a ⟶ c => (pull m).obj M) (hk.symm.trans hk')) ≫
-        (hypercoverPullTriangle pull comp hk').hom.app M := by
+        (CategoryTheory.hypercoverPullTriangle pull comp hk').hom.app M := by
   subst hk hk'
   rw [eqToHom_refl, Category.id_comp]
 
@@ -109,8 +111,8 @@ theorem hypercoverPullTriangle_inv_app_congr {A : Type u₁} [Category.{v₁} A]
     (comp : ∀ {a b c : A} (f : a ⟶ b) (g : b ⟶ c), pull (f ≫ g) ≅ pull g ⋙ pull f)
     {a b c : A} {f : a ⟶ b} {g : b ⟶ c} {k k' : a ⟶ c} (hk : f ≫ g = k) (hk' : f ≫ g = k')
     (M : D' c) :
-    (hypercoverPullTriangle pull comp hk).inv.app M =
-      (hypercoverPullTriangle pull comp hk').inv.app M ≫
+    (CategoryTheory.hypercoverPullTriangle pull comp hk).inv.app M =
+      (CategoryTheory.hypercoverPullTriangle pull comp hk').inv.app M ≫
         eqToHom (congrArg (fun m : a ⟶ c => (pull m).obj M) (hk'.symm.trans hk)) := by
   subst hk hk'
   rw [eqToHom_refl, Category.comp_id]
@@ -125,7 +127,7 @@ of the derived pullbacks. -/
 theorem compComparison_eq_hypercoverPullTriangle {Z T₁ T₀ : SchemesOver D.Y} (h : Z ⟶ T₁)
     (h' : T₁ ⟶ T₀) :
     D.compComparison h h' =
-      hypercoverPullTriangle (smallEtaleDerivedPullbackData B S hS).pull
+      CategoryTheory.hypercoverPullTriangle (smallEtaleDerivedPullbackData B S hS).pull
         (smallEtaleDerivedPullbackData B S hS).compIso (f := D.relativeMap h)
         (g := D.relativeMap h') (k := D.relativeMap (h ≫ h')) (relativeMap_comp h h') :=
   rfl
@@ -146,10 +148,10 @@ theorem isHypercoverDescentCocycle_of_edgeRestrict_eqToHom {A : Type u₁} [Cate
     (q₁ : k₀₁s = k₀₂s) (q₂ : k₀₁t = k₁₂s) (q₃ : k₁₂t = k₀₂t)
     (p₁ : (pull k₀₁s).obj K₀ = (pull k₀₂s).obj K₀) (p₂ : (pull k₀₁t).obj K₀ = (pull k₁₂s).obj K₀)
     (p₃ : (pull k₀₂t).obj K₀ = (pull k₁₂t).obj K₀)
-    (H : hypercoverEdgeRestrict @pull @comp α.hom e₀₁ h₀₁s h₀₁t ≫ eqToHom p₂ ≫
-        hypercoverEdgeRestrict @pull @comp α.hom e₁₂ h₁₂s h₁₂t =
-      eqToHom p₁ ≫ hypercoverEdgeRestrict @pull @comp α.hom e₀₂ h₀₂s h₀₂t ≫ eqToHom p₃) :
-    IsHypercoverDescentCocycle @pull @comp s t e₀₁ e₁₂ e₀₂ α := by
+    (H : CategoryTheory.hypercoverEdgeRestrict @pull @comp α.hom e₀₁ h₀₁s h₀₁t ≫ eqToHom p₂ ≫
+        CategoryTheory.hypercoverEdgeRestrict @pull @comp α.hom e₁₂ h₁₂s h₁₂t =
+      eqToHom p₁ ≫ CategoryTheory.hypercoverEdgeRestrict @pull @comp α.hom e₀₂ h₀₂s h₀₂t ≫ eqToHom p₃) :
+    CategoryTheory.IsHypercoverDescentCocycle @pull @comp s t e₀₁ e₁₂ e₀₂ α := by
   intro v₀ v₁ v₂ g₀ g₁ g₁' g₂ g₀' g₂'
   subst q₁ q₂ q₃
   obtain rfl : k₀₁s = v₀ := h₀₁s.symm.trans g₀
@@ -167,9 +169,9 @@ theorem comp_inv_eq_of_comp_fibreComp_eq {C₀ C₁ C₂ C₁' : Type*} [Categor
     (τ : Lpa ≅ La ⋙ Lp) (τ' : Lqa ≅ La' ⋙ Lq) {M : C₂} {K₁ : C₁} {K₂ : C₁'} {Q : C₀}
     (ψ₁ : La.obj M ⟶ K₁) (ψ₂ : La'.obj M ⟶ K₂) (nf : Lp.obj K₁ ⟶ Q) (mf : Lq.obj K₂ ⟶ Q)
     [hmf : IsIso mf] (x : Lpa.obj M ⟶ Lqa.obj M)
-    (h : x ≫ Functor.fibreComp τ' mf ψ₂ = Functor.fibreComp τ nf ψ₁) :
+    (h : x ≫ CategoryTheory.Functor.fibreComp τ' mf ψ₂ = CategoryTheory.Functor.fibreComp τ nf ψ₁) :
     τ.hom.app M ≫ Lp.map ψ₁ ≫ (nf ≫ inv mf) = x ≫ τ'.hom.app M ≫ Lq.map ψ₂ := by
-  simp only [Functor.fibreComp] at h
+  simp only [CategoryTheory.Functor.fibreComp] at h
   rw [← Category.assoc, ← Category.assoc, IsIso.comp_inv_eq]
   simp only [Category.assoc]
   exact h.symm
@@ -182,11 +184,11 @@ directly so that no instance of a generic statement has to be compared with it).
 theorem smallEtale_hypercoverPullTriangle_hom_app_congr {X Y Z : AlgebraicSpaces B S hS}
     {f : X ⟶ Y} {g : Y ⟶ Z} {k k' : X ⟶ Z} (hk : f ≫ g = k) (hk' : f ≫ g = k')
     (M : derivedModules B S hS Z) :
-    (hypercoverPullTriangle (smallEtaleDerivedPullbackData B S hS).pull
+    (CategoryTheory.hypercoverPullTriangle (smallEtaleDerivedPullbackData B S hS).pull
         (smallEtaleDerivedPullbackData B S hS).compIso hk).hom.app M =
       eqToHom (congrArg (fun m : X ⟶ Z => ((smallEtaleDerivedPullbackData B S hS).pull m).obj M)
           (hk.symm.trans hk')) ≫
-        (hypercoverPullTriangle (smallEtaleDerivedPullbackData B S hS).pull
+        (CategoryTheory.hypercoverPullTriangle (smallEtaleDerivedPullbackData B S hS).pull
           (smallEtaleDerivedPullbackData B S hS).compIso hk').hom.app M :=
   hypercoverPullTriangle_hom_app_congr _ _ hk hk' M
 
@@ -199,10 +201,10 @@ theorem restrictComparison_eq_hypercoverEdgeRestrict {Z₀ Z₁ Z : SchemesOver 
     (φ : ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap a)).obj M ⟶
       ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap b)).obj M) (e : Z ⟶ Z₁) :
     D.restrictComparison φ e =
-      hypercoverEdgeRestrict (@PullbackData.pull _ _ _ _ (smallEtaleDerivedPullbackData B S hS))
-        (@PullbackData.compIso _ _ _ _ (smallEtaleDerivedPullbackData B S hS)) φ
+      CategoryTheory.hypercoverEdgeRestrict (@CategoryTheory.PullbackData.pull _ _ _ _ (smallEtaleDerivedPullbackData B S hS))
+        (@CategoryTheory.PullbackData.compIso _ _ _ _ (smallEtaleDerivedPullbackData B S hS)) φ
         (D.relativeMap e) (relativeMap_comp e a) (relativeMap_comp e b) := by
-  delta hypercoverEdgeRestrict ComplexesSituation.restrictComparison
+  delta CategoryTheory.hypercoverEdgeRestrict ComplexesSituation.restrictComparison
   exact eq_of_heq (by heq_congr)
 
 /-- **The cocycle condition of Stacks 0DLA from morphisms of `Complexes_{X/Y}`.** Let
@@ -216,9 +218,9 @@ theorem isHypercoverDescentCocycle_of_complexesHom {Q A₁ A₀ : ComplexesObjec
       ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap m.base)).obj A₀.E)
     (hα : homComparison n m = α.hom)
     (e₁ : c₁.comp n = c₃.comp n) (e₂ : c₁.comp m = d.comp n) (e₃ : d.comp m = c₃.comp m) :
-    IsHypercoverDescentCocycle
-      (@PullbackData.pull _ _ _ _ (smallEtaleDerivedPullbackData B S hS))
-      (@PullbackData.compIso _ _ _ _ (smallEtaleDerivedPullbackData B S hS))
+    CategoryTheory.IsHypercoverDescentCocycle
+      (@CategoryTheory.PullbackData.pull _ _ _ _ (smallEtaleDerivedPullbackData B S hS))
+      (@CategoryTheory.PullbackData.compIso _ _ _ _ (smallEtaleDerivedPullbackData B S hS))
       (D.relativeMap n.base) (D.relativeMap m.base)
       (D.relativeMap c₁.base) (D.relativeMap d.base) (D.relativeMap c₃.base) α := by
   have h₁ : c₁.base ≫ n.base = c₃.base ≫ n.base := congrArg ComplexesHom.base e₁
@@ -230,8 +232,8 @@ theorem isHypercoverDescentCocycle_of_complexesHom {Q A₁ A₀ : ComplexesObjec
     relativeMapComparison_hom_app, relativeMapComparison_hom_app,
     relativeMapComparison_inv_app'] at H
   refine isHypercoverDescentCocycle_of_edgeRestrict_eqToHom
-    (@PullbackData.pull _ _ _ _ (smallEtaleDerivedPullbackData B S hS))
-    (@PullbackData.compIso _ _ _ _ (smallEtaleDerivedPullbackData B S hS))
+    (@CategoryTheory.PullbackData.pull _ _ _ _ (smallEtaleDerivedPullbackData B S hS))
+    (@CategoryTheory.PullbackData.compIso _ _ _ _ (smallEtaleDerivedPullbackData B S hS))
     (D.relativeMap n.base) (D.relativeMap m.base) (D.relativeMap c₁.base)
     (D.relativeMap d.base) (D.relativeMap c₃.base) α (relativeMap_comp c₁.base n.base)
     (relativeMap_comp c₁.base m.base) (relativeMap_comp d.base n.base)
@@ -257,18 +259,18 @@ theorem comp_eq_of_isHypercoverDescentCompatible {A₁ A₀ X : ComplexesObject 
     (α : ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap n.base)).obj A₀.E ≅
       ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap m.base)).obj A₀.E)
     (hα : homComparison n m = α.hom) (hb : n.base ≫ a = m.base ≫ a)
-    (hc : IsHypercoverDescentCompatible
-      (@PullbackData.pull _ _ _ _ (smallEtaleDerivedPullbackData B S hS))
-      (@PullbackData.compIso _ _ _ _ (smallEtaleDerivedPullbackData B S hS))
+    (hc : CategoryTheory.IsHypercoverDescentCompatible
+      (@CategoryTheory.PullbackData.pull _ _ _ _ (smallEtaleDerivedPullbackData B S hS))
+      (@CategoryTheory.PullbackData.compIso _ _ _ _ (smallEtaleDerivedPullbackData B S hS))
       (D.relativeMap a) (D.relativeMap n.base) (D.relativeMap m.base) α X.E β) :
     n.comp ⟨a, β.hom, Iso.isIso_hom β⟩ = m.comp ⟨a, β.hom, Iso.isIso_hom β⟩ := by
   refine comp_mk_eq_comp_mk n m β.hom β.hom _ _ hb ⟨?_⟩
   have h := hc (D.relativeMap (n.base ≫ a)) (relativeMap_comp n.base a)
     ((relativeMap_comp m.base a).trans (congrArg D.relativeMap hb.symm))
   have hN : ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap n.base)).map β.inv ≫
-      (hypercoverPullTriangle (smallEtaleDerivedPullbackData B S hS).pull
+      (CategoryTheory.hypercoverPullTriangle (smallEtaleDerivedPullbackData B S hS).pull
         (smallEtaleDerivedPullbackData B S hS).compIso (relativeMap_comp n.base a)).inv.app X.E ≫
-      (hypercoverPullTriangle (smallEtaleDerivedPullbackData B S hS).pull
+      (CategoryTheory.hypercoverPullTriangle (smallEtaleDerivedPullbackData B S hS).pull
         (smallEtaleDerivedPullbackData B S hS).compIso
         ((relativeMap_comp m.base a).trans (congrArg D.relativeMap hb.symm))).hom.app X.E ≫
       ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap m.base)).map β.hom = α.hom :=
@@ -405,7 +407,7 @@ theorem isPullback_baseCover :
 
 /-- The base change `Z ×_T V ⟶ Z` is a covering of the big fppf site. -/
 theorem baseCover_mem_topology :
-    Sieve.ofArrows (fun _ : PUnit.{u + 1} => pullback z.left R.q)
+    Sieve.ofArrows (fun _ : PUnit.{u + 1} => Limits.pullback z.left R.q)
         (fun _ => pullback.fst z.left R.q) ∈ BigFppfOver.topology B S hS Z.left := by
   refine (BigFppfOver.topology B S hS).superset_covering ?_
     ((BigFppfOver.topology B S hS).pullback_stable z.left R.covering)
@@ -537,7 +539,7 @@ theorem smallEtaleHypercoverDescent_nerve (h0DLA : SmallEtaleHypercoverDescent B
           (D.relativeMap (R.testSchemeMap (SimplexCategory.δ (1 : Fin 2))))).obj K₀ ≅
         ((smallEtaleDerivedPullbackData B S hS).pull
           (D.relativeMap (R.testSchemeMap (SimplexCategory.δ (0 : Fin 2))))).obj K₀),
-      IsHypercoverDescentCocycle (smallEtaleDerivedPullbackData B S hS).pull
+      CategoryTheory.IsHypercoverDescentCocycle (smallEtaleDerivedPullbackData B S hS).pull
         (smallEtaleDerivedPullbackData B S hS).compIso
         (D.relativeMap (R.testSchemeMap (SimplexCategory.δ (1 : Fin 2))))
         (D.relativeMap (R.testSchemeMap (SimplexCategory.δ (0 : Fin 2))))
@@ -554,7 +556,7 @@ theorem smallEtaleHypercoverDescent_nerve (h0DLA : SmallEtaleHypercoverDescent B
         (β : ((smallEtaleDerivedPullbackData B S hS).pull
           (D.relativeMap (R.testSchemeHom 0))).obj K ≅ K₀),
         IsSmallEtaleQuasicoherentComplex B S hS (D.space T) K ∧
-          IsHypercoverDescentCompatible (smallEtaleDerivedPullbackData B S hS).pull
+          CategoryTheory.IsHypercoverDescentCompatible (smallEtaleDerivedPullbackData B S hS).pull
             (smallEtaleDerivedPullbackData B S hS).compIso (D.relativeMap (R.testSchemeHom 0))
             (D.relativeMap (R.testSchemeMap (SimplexCategory.δ (1 : Fin 2))))
             (D.relativeMap (R.testSchemeMap (SimplexCategory.δ (0 : Fin 2)))) α K β :=
@@ -813,3 +815,4 @@ theorem cechDescentOfSmallEtaleHypercoverDescent :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

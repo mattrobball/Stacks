@@ -50,16 +50,18 @@ The argument:
 * `AlgebraicGeometry.Space.restrictionUnitPushforwardEpi_of_injective`: the conclusion.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.abelian_quasicoherentSheaves_algebraicSpace
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_quasicoherentSheavesι
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -82,13 +84,13 @@ theorem exists_comp_map_unit_eq_of_forall_exists_map_eq {C D E : Type*} [Categor
   rw [← Adjunction.homEquiv_naturality_right, Category.assoc, hs', Iso.hom_inv_id_assoc]
   exact Equiv.apply_symm_apply _ t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Surjectivity on the sections over a terminal affine chart propagates to every affine chart,
 for a morphism of quasi-coherent modules. -/
 theorem surjective_val_app_of_surjective_val_app_isTerminal (Y : AlgebraicSpaces B S hS)
-    {M N : Modules.{u, u} B S hS Y.obj Y.property} (_hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (φ : M ⟶ N) {V₀ : SmallEtale B S hS Y.obj}
+    {M N : Modules.{u, u} B S hS Y.obj Y.property} (_hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (φ : M ⟶ N) {V₀ : SmallEtale B S hS Y.obj}
     (hV₀ : IsTerminal V₀) (hV₀aff : IsAffineChart B S hS Y.obj V₀)
     (V : SmallEtale B S hS Y.obj) (hV : IsAffineChart B S hS Y.obj V)
     (h : Function.Surjective (φ.val.app (op V₀)).hom) :
@@ -110,8 +112,8 @@ theorem surjective_val_app_of_surjective_val_app_isTerminal (Y : AlgebraicSpaces
 quasi-coherent modules on an affine algebraic space is an epimorphism as soon as every morphism
 `𝒪 ⟶ Q` factors through `φ`. -/
 theorem epi_of_forall_unit_lift (Y : AlgebraicSpaces B S hS) (hY : IsAffineSpace B S hS Y.obj)
-    {M Q : Modules.{u, u} B S hS Y.obj Y.property} (hM : M.IsQuasicoherentOnSite)
-    (hQ : Q.IsQuasicoherentOnSite) (φ : M ⟶ Q)
+    {M Q : Modules.{u, u} B S hS Y.obj Y.property} (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hQ : (SheafOfModules.IsQuasicoherentOnSite Q)) (φ : M ⟶ Q)
     (h : ∀ t : SheafOfModules.unit
         (Stacks.SheafOfModules.Tensor.ringSheaf
             (smallEtaleRingedSite B S hS Y.obj Y.property).O) ⟶ Q,
@@ -142,10 +144,10 @@ theorem epi_of_forall_unit_lift (Y : AlgebraicSpaces B S hS) (hY : IsAffineSpace
 an injective quasi-coherent module on a Noetherian algebraic space.  By Stacks 07UM a morphism
 `𝒪_U ⟶ 𝒩|_U`, `U = X ∖ V(ℐ)`, is the restriction of a morphism `ℐⁿ ⟶ 𝒩`, and injectivity of `𝒩`
 in `QCoh(𝒪_X)` extends that along `ℐⁿ ⊆ 𝒪_X`. -/
-theorem exists_restrictToIdealComplement_map_eq_of_injective (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_restrictToIdealComplement_map_eq_of_injective (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hN : IsNoetherian B S hS hZ X.obj)
-    (I : IdealSheaves B S hS X.obj X.property) (hIq : I.toSheafOfModules.IsQuasicoherentOnSite)
-    (𝒩 : Modules.{u, u} B S hS X.obj X.property) (h𝒩 : 𝒩.IsQuasicoherentOnSite)
+    (I : IdealSheaves B S hS X.obj X.property) (hIq : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
+    (𝒩 : Modules.{u, u} B S hS X.obj X.property) (h𝒩 : (SheafOfModules.IsQuasicoherentOnSite 𝒩))
     (hinj : Injective (⟨𝒩, h𝒩⟩ : QuasicoherentSheaves.{u, u} B S hS X.obj X.property))
     (u : (restrictToIdealComplement B S hS X I).obj
         (SheafOfModules.unit
@@ -157,7 +159,7 @@ theorem exists_restrictToIdealComplement_map_eq_of_injective (hZ : B.Contains (�
             (smallEtaleRingedSite B S hS X.obj X.property).O) ⟶ 𝒩,
       (restrictToIdealComplement B S hS X I).map s = u := by
   have : Fact (HasEtaleLocalProperty B S hS X.obj
-    (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hN.2.2⟩
+    (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hN.2.2⟩
   have hG := isCoherent_structureSheaf B S hS X.obj X.property
   obtain ⟨n, Ψ, hΨ⟩ := exists_homRestrict_eq B S hS X I
     (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X.obj X.property
@@ -169,7 +171,7 @@ theorem exists_restrictToIdealComplement_map_eq_of_injective (hZ : B.Contains (�
     hZ hN hIq hG n
   let A : QuasicoherentSheaves.{u, u} B S hS X.obj X.property := ⟨_, hq⟩
   let O : QuasicoherentSheaves.{u, u} B S hS X.obj X.property :=
-    ⟨_, SheafOfModules.isQuasicoherentOnSite_unit _⟩
+    ⟨_, Root.SheafOfModules.isQuasicoherentOnSite_unit _⟩
   let ι' : A ⟶ O := ObjectProperty.homMk (idealPowModuleι I n _)
   have : Mono ι' := (ObjectProperty.ι _).mono_of_mono_map
     (show Mono (idealPowModuleι I n _) from inferInstance)
@@ -185,7 +187,7 @@ theorem exists_restrictToIdealComplement_map_eq_of_injective (hZ : B.Contains (�
 complement of the reduced sheaf of ideals of the closed complement of its image. -/
 theorem exists_iso_idealComplement_of_isOpenImmersion (X : AlgebraicSpaces B S hS)
     {P : AlgebraicSpaces B S hS} (k : P ⟶ X) (hko : IsOpenImmersion B S hS k.hom) :
-    ∃ (I : IdealSheaves B S hS X.obj X.property) (_ : I.toSheafOfModules.IsQuasicoherentOnSite)
+    ∃ (I : IdealSheaves B S hS X.obj X.property) (_ : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
       (φ : P ≅ idealComplement B S hS X I), φ.hom ≫ idealComplementι B S hS X I = k := by
   have hopen := isOpen_range_pointsMap_of_isOpenImmersion B S hS k.hom hko
   let I : IdealSheaves B S hS X.obj X.property := reducedIdealSheaf B S hS X _ hopen.isClosed_compl
@@ -233,9 +235,9 @@ theorem exists_iso_idealComplement_of_isOpenImmersion (X : AlgebraicSpaces B S h
 of morphisms out of the structure sheaf: for a Noetherian algebraic space `X`, an injective object
 `𝒩` of `QCoh(𝒪_X)` and an open immersion `k : P ⟶ X`, every morphism `𝒪_P ⟶ 𝒩|_P` is the
 restriction of a morphism `𝒪_X ⟶ 𝒩`. -/
-theorem exists_etaleModulePullback_map_eq_of_injective (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_etaleModulePullback_map_eq_of_injective (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hN : IsNoetherian B S hS hZ X.obj)
-    (𝒩 : Modules.{u, u} B S hS X.obj X.property) (h𝒩 : 𝒩.IsQuasicoherentOnSite)
+    (𝒩 : Modules.{u, u} B S hS X.obj X.property) (h𝒩 : (SheafOfModules.IsQuasicoherentOnSite 𝒩))
     (hinj : Injective (⟨𝒩, h𝒩⟩ : QuasicoherentSheaves.{u, u} B S hS X.obj X.property))
     {P : AlgebraicSpaces B S hS} (k : P ⟶ X) (hk : IsEtale B S hS k.hom)
     (hko : IsOpenImmersion B S hS k.hom)
@@ -269,10 +271,10 @@ theorem exists_etaleModulePullback_map_eq_of_injective (hZ : B.Contains (⊤_ Sc
 to an affine space.**  Let `V` be a Noetherian affine algebraic space, `𝒩` an injective object of
 `QCoh(𝒪_V)`, `k : P ⟶ V` a quasi-compact open subspace and `b : V ⟶ T` a morphism to an affine
 algebraic space.  Then `b_*` of the unit `𝒩 ⟶ k_*(𝒩|_P)` is an epimorphism. -/
-theorem epi_modulePushforward_map_unit_of_injective (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem epi_modulePushforward_map_unit_of_injective (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {V P T : AlgebraicSpaces B S hS} (hV : IsAffineSpace B S hS V.obj)
     (hVN : IsNoetherian B S hS hZ V.obj) (𝒩 : Modules.{u, u} B S hS V.obj V.property)
-    (h𝒩 : 𝒩.IsQuasicoherentOnSite)
+    (h𝒩 : (SheafOfModules.IsQuasicoherentOnSite 𝒩))
     (hinj : Injective (⟨𝒩, h𝒩⟩ : QuasicoherentSheaves.{u, u} B S hS V.obj V.property))
     (k : P ⟶ V) (hk : IsEtale B S hS k.hom) (hko : IsOpenImmersion B S hS k.hom)
     (hPqc : IsQuasiCompactSpace B S hS P.obj) (b : V ⟶ T) (hT : IsAffineSpace B S hS T.obj) :
@@ -300,8 +302,8 @@ surjective after direct image to an affine space.**  Let `W` be an object of the
 whose underlying scheme is affine with Noetherian ring of global functions, with `schemeSpace W`
 Noetherian, and let `𝒥` be an injective object of `QCoh(𝒪_W)`.  Then `𝒥` has the property
 `AlgebraicGeometry.Space.RestrictionUnitPushforwardEpi`. -/
-theorem restrictionUnitPushforwardEpi_of_injective (hZ : B.Contains (⊤_ Scheme.{u}))
-    (W : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
+theorem restrictionUnitPushforwardEpi_of_injective (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    (W : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
     [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj W, ⊤)]
     (hWN : IsNoetherian B S hS hZ (schemeSpace W).obj)
     (J : QuasicoherentSheaves.{u, u} B S hS (schemeSpace W).obj (schemeSpace W).property)
@@ -317,3 +319,4 @@ theorem restrictionUnitPushforwardEpi_of_injective (hZ : B.Contains (⊤_ Scheme
 end AlgebraicGeometry.Space
 
 end
+end Stacks

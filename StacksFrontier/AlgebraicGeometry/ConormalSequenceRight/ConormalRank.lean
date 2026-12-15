@@ -59,34 +59,34 @@ theorem isFiniteLocallyFree_conormalSheaf_of_smooth :
   have hS := conormalShortComplex_shortExact ι p inferInstance
   set T := conormalShortComplex ι p
   have : Epi T.g := hS.epi_g
-  have := Scheme.Hom.isFiniteLocallyFree_relativeDifferentials p
+  have := AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFree_relativeDifferentials p
   have hker := Stacks.ProjectiveBundleSplitting.isFiniteLocallyFree_kernel_of_epi T.g
     inferInstance (Stacks.Chow.isFiniteLocallyFree_pullback ι _ inferInstance)
-    (Scheme.Hom.isFiniteLocallyFree_relativeDifferentials (ι ≫ p))
+    (AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFree_relativeDifferentials (ι ≫ p))
   exact AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso
     (kernelConormalSheafIso ι p) (h := hker)
 
 /-- **The conormal sheaf of an immersion of smooth schemes is finite locally free of rank
 `n - m`**, for `X` smooth of relative dimension `n` and `Z` smooth of relative dimension `m`
 over `S`: it is the kernel of the surjection `ι^*Ω_{X/S} ⟶ Ω_{Z/S}` (Tag 06AA). -/
-theorem isFiniteLocallyFreeOfRank_conormalSheaf (hX : RelativeDimension p n)
-    (hZ : RelativeDimension (ι ≫ p) m) :
+theorem isFiniteLocallyFreeOfRank_conormalSheaf (hX : AlgebraicGeometry.RelativeDimension p n)
+    (hZ : AlgebraicGeometry.RelativeDimension (ι ≫ p) m) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (Stacks.Conormal.conormalSheaf ι) (n - m) := by
   have hS := conormalShortComplex_shortExact ι p inferInstance
   set T := conormalShortComplex ι p
   have : Epi T.g := hS.epi_g
-  have := Scheme.Hom.isFiniteLocallyFreeOfRank_relativeDifferentials_of_relativeDimension p hX
+  have := AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFreeOfRank_relativeDifferentials_of_relativeDimension p hX
   have hker := Stacks.ProjectiveBundleSplitting.isFiniteLocallyFreeOfRank_kernel_of_epi T.g
     inferInstance n m (AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback _ _ n)
-    (Scheme.Hom.isFiniteLocallyFreeOfRank_relativeDifferentials_of_relativeDimension _ hZ)
+    (AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFreeOfRank_relativeDifferentials_of_relativeDimension _ hZ)
   exact AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso
     (kernelConormalSheafIso ι p) hker
 
 /-- **The conormal sheaf, as the degree-one piece of the conormal algebra, is finite locally
 free of rank `n - m`** in the situation of `isFiniteLocallyFreeOfRank_conormalSheaf`. -/
-theorem isFiniteLocallyFreeOfRank_conormalSheafDegreeOne (hX : RelativeDimension p n)
-    (hZ : RelativeDimension (ι ≫ p) m) :
+theorem isFiniteLocallyFreeOfRank_conormalSheafDegreeOne (hX : AlgebraicGeometry.RelativeDimension p n)
+    (hZ : AlgebraicGeometry.RelativeDimension (ι ≫ p) m) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (Stacks.Conormal.conormalSheafDegreeOne ι) (n - m) :=
   AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso

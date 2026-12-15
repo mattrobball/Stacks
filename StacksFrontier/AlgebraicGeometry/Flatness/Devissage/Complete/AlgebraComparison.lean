@@ -87,55 +87,58 @@ isomorphism recorded by the dévissage; the restriction-of-scalars module struct
 * [Stacks Project, Tag 05I0](https://stacks.math.columbia.edu/tag/05I0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Geometric irreducibility of a morphism of schemes is invariant under pre- and
 postcomposition with an isomorphism. -/
 instance geometricallyIrreducible_respectsIso :
-    MorphismProperty.RespectsIso @GeometricallyIrreducible := by
-  rw [GeometricallyIrreducible.eq_geometrically, geometrically_eq_universally]
+    MorphismProperty.RespectsIso @AlgebraicGeometry.GeometricallyIrreducible := by
+  rw [AlgebraicGeometry.GeometricallyIrreducible.eq_geometrically, AlgebraicGeometry.geometrically_eq_universally]
   exact MorphismProperty.universally_respectsIso _
 
 /-- A morphism of affine schemes with geometrically irreducible fibres induces a map of
 functions whose spectrum again has geometrically irreducible fibres. -/
-lemma geometricallyIrreducible_specMap_appTop {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
-    (g : X ⟶ Y) (hg : GeometricallyIrreducible g) :
-    GeometricallyIrreducible (Spec.map g.appTop) := by
-  have h : Spec.map g.appTop = X.isoSpec.inv ≫ g ≫ Y.isoSpec.hom := by
-    rw [← Scheme.isoSpec_hom_naturality]; simp
+lemma geometricallyIrreducible_specMap_appTop {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+    (g : X ⟶ Y) (hg : AlgebraicGeometry.GeometricallyIrreducible g) :
+    AlgebraicGeometry.GeometricallyIrreducible (AlgebraicGeometry.Spec.map g.appTop) := by
+  have h : AlgebraicGeometry.Spec.map g.appTop = X.isoSpec.inv ≫ g ≫ Y.isoSpec.hom := by
+    rw [← AlgebraicGeometry.Scheme.isoSpec_hom_naturality]; simp
   rw [h]
   exact MorphismProperty.RespectsIso.precomp _ X.isoSpec.inv _
     (MorphismProperty.RespectsIso.postcomp _ Y.isoSpec.hom _ hg)
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- An isomorphism of modules on a scheme restricts to a linear equivalence of the sections
 over any open. -/
-def sectionsLinearEquiv {X : Scheme.{u}} {M N : X.Modules} (e : M ≅ N) (U : X.Opens) :
+def sectionsLinearEquiv {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (e : M ≅ N) (U : X.Opens) :
     Γ(M, U) ≃ₗ[Γ(X, U)] Γ(N, U) where
   toFun := e.hom.app U
   map_add' _ _ := map_add _ _ _
-  map_smul' r x := Hom.app_smul e.hom r x
+  map_smul' r x := AlgebraicGeometry.Scheme.Modules.Hom.app_smul e.hom r x
   invFun := e.inv.app U
   left_inv x := by
-    rw [← ConcreteCategory.comp_apply, ← Hom.comp_app, e.hom_inv_id, Hom.id_app]
+    rw [← ConcreteCategory.comp_apply, ← AlgebraicGeometry.Scheme.Modules.Hom.comp_app, e.hom_inv_id, AlgebraicGeometry.Scheme.Modules.Hom.id_app]
     simp
   right_inv x := by
-    rw [← ConcreteCategory.comp_apply, ← Hom.comp_app, e.inv_hom_id, Hom.id_app]
+    rw [← ConcreteCategory.comp_apply, ← AlgebraicGeometry.Scheme.Modules.Hom.comp_app, e.inv_hom_id, AlgebraicGeometry.Scheme.Modules.Hom.id_app]
     simp
 
 end Scheme.Modules
 
 namespace OneStepDevissage
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {s : S}
-  [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {s : S}
+  [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
 
 variable (D : OneStepDevissage f F s)
 
@@ -144,21 +147,21 @@ lemma surjective_i_appTop : Function.Surjective (D.i.appTop).hom := by
   have := D.affine_X
   have := D.affine_Z
   have := D.closed_immersion
-  exact (IsClosedImmersion.isAffine_surjective_of_isAffine (f := D.i)).2
+  exact (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine (f := D.i)).2
 
 /-- The closed immersion of a one-step dévissage is of finite presentation on functions. -/
 lemma finitePresentation_i_appTop : (D.i.appTop).hom.FinitePresentation := by
   have := D.affine_X
   have := D.affine_Z
-  exact (HasRingHomProperty.iff_of_isAffine
-    (P := @LocallyOfFinitePresentation)).1 D.finite_presentation.1
+  exact (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine
+    (P := @AlgebraicGeometry.LocallyOfFinitePresentation)).1 D.finite_presentation.1
 
 /-- The finite morphism of a one-step dévissage is a finite ring map on functions. -/
 lemma finite_π_appTop : (D.π.appTop).hom.Finite := by
   have := D.affine_Y
   have := D.affine_Z
   have := D.finite
-  exact Scheme.Hom.finite_appTop D.π
+  exact AlgebraicGeometry.Scheme.Hom.finite_appTop D.π
 
 /-- The structure morphism of the smooth scheme of a one-step dévissage is a smooth ring map
 on functions. -/
@@ -166,7 +169,7 @@ lemma smooth_g_appTop : (D.g.appTop).hom.Smooth := by
   have := D.affine_Y
   have := D.affine_S
   have := D.smooth
-  exact (HasRingHomProperty.iff_of_isAffine (P := @Smooth)).1 ‹_›
+  exact (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Smooth)).1 ‹_›
 
 /-- The functions on the smooth scheme of a one-step dévissage form a smooth algebra over the
 functions on the base. -/
@@ -181,8 +184,8 @@ geometrically irreducible fibres over the spectrum of the functions on the base.
 shape in which `Module.CompleteDevissage` records the condition. -/
 lemma geometricallyIrreducible_specMap_algebraMap :
     letI := (D.g.appTop).hom.toAlgebra
-    GeometricallyIrreducible
-      (Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) Γ(D.Y, ⊤)))) := by
+    AlgebraicGeometry.GeometricallyIrreducible
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) Γ(D.Y, ⊤)))) := by
   have := D.affine_Y
   have := D.affine_S
   exact geometricallyIrreducible_specMap_appTop D.g D.geometrically_irreducible
@@ -200,26 +203,26 @@ lemma map_isPrime_g_appTop (r : Ideal Γ(S, ⊤)) [r.IsPrime] :
 
 /-- The three maps of a one-step dévissage commute on functions. -/
 lemma appTop_over_base : f.appTop ≫ D.i.appTop = D.g.appTop ≫ D.π.appTop := by
-  rw [← Scheme.Hom.comp_appTop, ← Scheme.Hom.comp_appTop, D.over_base]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, D.over_base]
 
 /-- The module on the closed subscheme of a one-step dévissage has finite global sections. -/
 instance finite_sections_closedModule : Module.Finite Γ(D.Z, ⊤) Γ(D.G, ⊤) := by
   have := D.affine_Z
   have := D.quasi_coherent_G
   have := D.finite_type_G
-  exact Stacks.AlgebraicGeometry.CoherentFinite.finite_sections D.G (isAffineOpen_top D.Z)
+  exact Stacks.AlgebraicGeometry.CoherentFinite.finite_sections D.G (AlgebraicGeometry.isAffineOpen_top D.Z)
 
 /-- The global sections of the module being dévissed are the global sections of the module on
 the closed subscheme, with scalars restricted along the closed immersion. -/
 def closedSectionsLinearEquiv :
-    Γ(F, ⊤) ≃ₗ[Γ(X, ⊤)] Γ((Scheme.Modules.pushforward D.i).obj D.G, (⊤ : X.Opens)) :=
+    Γ(F, ⊤) ≃ₗ[Γ(X, ⊤)] Γ((AlgebraicGeometry.Scheme.Modules.pushforward D.i).obj D.G, (⊤ : X.Opens)) :=
   Scheme.Modules.sectionsLinearEquiv D.module_iso ⊤
 
 /-- The restriction of scalars appearing in `closedSectionsLinearEquiv` is the one
 `Module.CompleteDevissage` uses. -/
 lemma module_pushforward_sections_eq_compHom :
     (inferInstance :
-        Module Γ(X, ⊤) Γ((Scheme.Modules.pushforward D.i).obj D.G, (⊤ : X.Opens))) =
+        Module Γ(X, ⊤) Γ((AlgebraicGeometry.Scheme.Modules.pushforward D.i).obj D.G, (⊤ : X.Opens))) =
       Module.compHom Γ(D.G, (⊤ : D.Z.Opens)) (D.i.appTop).hom :=
   rfl
 
@@ -238,8 +241,8 @@ empty one. -/
 
 /-- A one-step dévissage at a point requires the point to lie in the support of the fibre
 module, so a zero module has none. -/
-lemma isEmpty_oneStepDevissageAt_of_isZero {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (x : X)
+lemma isEmpty_oneStepDevissageAt_of_isZero {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (x : X)
     (hF : Limits.IsZero F) : IsEmpty (OneStepDevissageAt f F x) := by
   refine ⟨fun D => ?_⟩
   have h := D.mem_fiber_support
@@ -249,8 +252,8 @@ lemma isEmpty_oneStepDevissageAt_of_isZero {X S : Scheme.{u}} (f : X ⟶ S)
 
 /-- The one-step dévissage at the current point carried by the first stage of a pointed
 dévissage chain. -/
-private def atPointOfPointedChain {S : Scheme.{u}} {s : S} {X : Scheme.{u}} {f : X ⟶ S}
-    {F : X.Modules} {hl : LocallyOfFiniteType f} {hq : F.IsQuasicoherent}
+private def atPointOfPointedChain {S : AlgebraicGeometry.Scheme.{u}} {s : S} {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    {F : X.Modules} {hl : AlgebraicGeometry.LocallyOfFiniteType f} {hq : F.IsQuasicoherent}
     {ht : F.IsFiniteType} {x : X} {c : DevissageChain s X f F hl hq ht}
     (P : PointedDevissageChain s X f F hl hq ht x c) :
     @OneStepDevissageAt X S f F x hl hq ht := by
@@ -260,22 +263,23 @@ private def atPointOfPointedChain {S : Scheme.{u}} {s : S} {X : Scheme.{u}} {f :
 
 /-- A zero module has no nonempty complete dévissage at a point: every stage of one is a
 one-step dévissage at a point of the support of the fibre module, and that support is empty. -/
-lemma isEmpty_nonemptyCompleteDevissageAt_of_isZero {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (x : X)
+lemma isEmpty_nonemptyCompleteDevissageAt_of_isZero {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (x : X)
     (hF : Limits.IsZero F) : IsEmpty (NonemptyCompleteDevissageAt f F x) :=
   ⟨fun D => (isEmpty_oneStepDevissageAt_of_isZero f F x hF).elim
     (atPointOfPointedChain D.pointed)⟩
 
 /-- A zero module has the empty complete dévissage at every point, and by
 `AlgebraicGeometry.isEmpty_nonemptyCompleteDevissageAt_of_isZero` that is the only one. -/
-lemma nonempty_completeDevissageAt_of_isZero {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (x : X)
+lemma nonempty_completeDevissageAt_of_isZero {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (x : X)
     (hF : Limits.IsZero F) : Nonempty (CompleteDevissageAt f F x) :=
   ⟨.empty hF⟩
 
 end AlgebraicGeometry
 
 namespace Module
+open scoped _root_.Module
 
 variable {R : Type u} {S : Type*} {N : Type*} [CommRing R] [CommRing S] [Algebra R S]
   [Algebra.FiniteType R S] [AddCommGroup N] [Module S N] [Module.Finite S N]
@@ -288,3 +292,4 @@ lemma nonempty_completeDevissageAt_of_subsingleton (q : Ideal S) [q.IsPrime]
 end Module
 
 end
+end Stacks

@@ -32,15 +32,17 @@ do, the isomorphism being natural and bijective.
 * [Stacks Project, Tag 0DM2](https://stacks.math.columbia.edu/tag/0DM2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- **The equalizer locus of two points of `Hilb_{X/Y}`.** For `f : X ⟶ Y` of finite presentation,
 two `a`-valued points of the Hilbert presheaf over the same point of `Y` agree after restriction
@@ -83,9 +85,10 @@ closed immersions of schemes locally of finite presentation. -/
 theorem diagonal_hilbertPresheafToBase (f : X ⟶ Y) (hf : IsFinitePresentation B S hS f.hom) :
     (closedImmersionFinitePresentation (B := B) (S := S) (hS := hS)).relative uliftYoneda.{u + 1}
       (pullback.diagonal (hilbertPresheafToBase f)) :=
-  MorphismProperty.relative_pullbackDiagonal_of_equalizerLoci _ _
+  CategoryTheory.MorphismProperty.relative_pullbackDiagonal_of_equalizerLoci _ _
     fun a x y hxy => exists_equalizerLocus_hilbertPresheaf f hf a x y hxy
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

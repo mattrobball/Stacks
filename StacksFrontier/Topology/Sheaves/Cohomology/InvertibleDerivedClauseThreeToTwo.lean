@@ -33,7 +33,7 @@ In the namespace `Stacks.Cohomology.InvertibleDerived`:
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open StrictlyPerfect Stacks.SheafOfModules.DerivedMonoidal
+open _root_.Stacks.StrictlyPerfect Stacks.SheafOfModules.DerivedMonoidal
 
 universe u d
 
@@ -51,7 +51,7 @@ public theorem isLocalRing_restrict_stalk (hloc : ∀ x : X.carrier, IsLocalRing
 
 /-- Bijectivity of multiplication against the restriction of a section does not depend on how
 the open set is written. -/
-public theorem bijective_smul_res_congr (F : Mod X.sheaf) {W : Opens X.carrier}
+public theorem bijective_smul_res_congr (F : SheafOfModules.DerivedMonoidal.Mod X.sheaf) {W : Opens X.carrier}
     (s : F.val.obj (op W)) {A B : Opens X.carrier} (hAB : A = B) (hA : A ≤ W) (hB : B ≤ W)
     (h : Function.Bijective fun c : X.presheaf.obj (op A) =>
       ringSec (U := op A) c • F.val.map (homOfLE hA).op s) :
@@ -78,7 +78,7 @@ neighbourhood `W ≤ U` and a section `s` of `F` over `W` such that `c ↦ c •
 `𝒪_X(W') → F(W')` for every open `W' ≤ W`. -/
 public theorem exists_smul_bijective_of_iso_restrict
     (hloc : ∀ x : X.carrier, IsLocalRing (X.presheaf.stalk x)) {U : Opens X.carrier}
-    (F : Mod X.sheaf) {L : OXMod.{u, u} (X.restrict U.isOpenEmbedding)}
+    (F : SheafOfModules.DerivedMonoidal.Mod X.sheaf) {L : OXMod.{u, u} (X.restrict U.isOpenEmbedding)}
     (hL : IsInvertibleModule _ L) (φ : (restrictModules X U).obj F ≅ L) {x : X.carrier}
     (hx : x ∈ U) :
     ∃ W : Opens X.carrier, x ∈ W ∧ W ≤ U ∧ ∃ s : F.val.obj (op W), ∀ (W' : Opens X.carrier)
@@ -87,9 +87,9 @@ public theorem exists_smul_bijective_of_iso_restrict
   let Y := X.restrict U.isOpenEmbedding
   have : ∀ y : Y.carrier, IsLocalRing (Y.presheaf.stalk y) := isLocalRing_restrict_stalk hloc U
   have : Stacks.SheafOfModules.IsInvertible Y.presheaf
-      (_root_.structureSheafRing Y).property ((restrictModules X U).obj F) :=
+      (structureSheafRing Y).property ((restrictModules X U).obj F) :=
     have : Stacks.SheafOfModules.IsInvertible Y.presheaf
-      (_root_.structureSheafRing Y).property L := hL
+      (structureSheafRing Y).property L := hL
     Stacks.SheafOfModules.isInvertible_of_iso _ _ φ.symm
   obtain ⟨I, Xs, hcov, hiso⟩ :=
     (Stacks.SheafOfModules.Invertible.isLocallyTrivial_of_isInvertible
@@ -111,7 +111,7 @@ public theorem exists_smul_bijective_of_iso_restrict
     (he (op (Over.mk (homOfLE hVX))))
 
 /-- Sections of a sheaf of `𝒪_X`-modules agree if they agree on the members of a covering. -/
-public theorem mod_eq_of_locally_eq (F : Mod X.sheaf) {ι : Type*} (U : ι → Opens X.carrier)
+public theorem mod_eq_of_locally_eq (F : SheafOfModules.DerivedMonoidal.Mod X.sheaf) {ι : Type*} (U : ι → Opens X.carrier)
     (V : Opens X.carrier) (iUV : ∀ i, U i ⟶ V) (hcover : V ≤ iSup U) (m m' : F.val.obj (op V))
     (h : ∀ i, F.val.map (iUV i).op m = F.val.map (iUV i).op m') : m = m' :=
   TopCat.Sheaf.eq_of_locally_eq' (⟨F.val.presheaf, F.isSheaf⟩ : TopCat.Sheaf AddCommGrpCat.{u} _)
@@ -124,7 +124,7 @@ public theorem presheaf_eq_of_isEmpty {V : Opens X.carrier} (hV : ∀ x, x ∉ V
     (fun x hx => (hV x hx).elim) s t fun i => i.elim
 
 /-- **Where the restriction of a module vanishes, so do its sections.** -/
-public theorem eq_zero_of_isZero_restrict {U : Opens X.carrier} {F : Mod X.sheaf}
+public theorem eq_zero_of_isZero_restrict {U : Opens X.carrier} {F : SheafOfModules.DerivedMonoidal.Mod X.sheaf}
     (hF : IsZero ((restrictModules X U).obj F)) {W : Opens X.carrier} (hW : W ≤ U)
     (m : F.val.obj (op W)) : m = 0 := by
   let V : Opens (X.restrict U.isOpenEmbedding).carrier :=
@@ -138,7 +138,7 @@ public theorem eq_zero_of_isZero_restrict {U : Opens X.carrier} {F : Mod X.sheaf
   exact key m
 
 /-- Where the restriction of a module vanishes, its sections form a subsingleton. -/
-private theorem subsingleton_obj_of_isZero_restrict {U : Opens X.carrier} {F : Mod X.sheaf}
+private theorem subsingleton_obj_of_isZero_restrict {U : Opens X.carrier} {F : SheafOfModules.DerivedMonoidal.Mod X.sheaf}
     (hF : IsZero ((restrictModules X U).obj F)) {W : Opens X.carrier} (hW : W ≤ U) :
     Subsingleton (F.val.obj (op W)) :=
   ⟨fun a b => (eq_zero_of_isZero_restrict hF hW a).trans (eq_zero_of_isZero_restrict hF hW b).symm⟩
@@ -149,7 +149,7 @@ private theorem subsingleton_obj_of_isZero_restrict {U : Opens X.carrier} {F : M
 of `𝒪_X` are local rings: on the overlap the cohomology sheaf `H^{n_i}(E)` would be both the
 invertible module of `U_i`, which is locally free of rank one, and zero. -/
 public theorem not_mem_of_degree_ne (hloc : ∀ x : X.carrier, IsLocalRing (X.presheaf.stalk x))
-    (E : CochainComplex (Mod X.sheaf) ℤ) {U U' : Opens X.carrier} {n n' : ℤ}
+    (E : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.sheaf) ℤ) {U U' : Opens X.carrier} {n n' : ℤ}
     {L : OXMod.{u, u} (X.restrict U.isOpenEmbedding)}
     {L' : OXMod.{u, u} (X.restrict U'.isOpenEmbedding)} (hL : IsInvertibleModule _ L)
     (f : (CochainComplex.singleFunctor _ n).obj L ⟶
@@ -240,7 +240,7 @@ public theorem globalRes_indicator_of_le (n : ℤ) {i : I} {V : Opens X.carrier}
   · exact map_zero _
 
 /-- Restricting a multiple of a section by a global section. -/
-public theorem res_smulHom (t : X.presheaf.obj (op ⊤)) (F : Mod X.sheaf) {W V : Opens X.carrier}
+public theorem res_smulHom (t : X.presheaf.obj (op ⊤)) (F : SheafOfModules.DerivedMonoidal.Mod X.sheaf) {W V : Opens X.carrier}
     (h : V ≤ W) (m : F.val.obj (op W)) :
     F.val.map (homOfLE h).op ((smulHom t F).val.app (op W) m) =
       ringSec (U := op V) (globalRes t V) • F.val.map (homOfLE h).op m :=
@@ -249,7 +249,7 @@ public theorem res_smulHom (t : X.presheaf.obj (op ⊤)) (F : Mod X.sheaf) {W V 
       a • F.val.map (homOfLE h).op m) (map_globalRes t (homOfLE h).op))
 
 /-- Multiplying a section `m` by `if p then 1 else 0` gives `if p then m else 0`. -/
-public theorem smul_ite_eq (F : Mod X.sheaf) {V : Opens X.carrier} (p : Prop) [Decidable p]
+public theorem smul_ite_eq (F : SheafOfModules.DerivedMonoidal.Mod X.sheaf) {V : Opens X.carrier} (p : Prop) [Decidable p]
     (m : F.val.obj (op V)) :
     ringSec (U := op V) (if p then (1 : X.presheaf.obj (op V)) else 0) • m =
       if p then m else 0 := by
@@ -259,7 +259,7 @@ public theorem smul_ite_eq (F : Mod X.sheaf) {V : Opens X.carrier} (p : Prop) [D
 
 /-- **The indicator of degree `n` acts on `H^k(E)` as the identity for `k = n` and as zero
 otherwise**, when `H^k(E)` vanishes on every member of the covering whose degree is not `k`. -/
-public theorem actsOnHomology_indicator (E : CochainComplex (Mod X.sheaf) ℤ)
+public theorem actsOnHomology_indicator (E : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.sheaf) ℤ)
     (hz : ∀ i k, k ≠ deg i → IsZero ((restrictModules X (U i)).obj (E.homology k))) :
     ActsOnHomology (fun n => smulNatTrans ((indicatorIdempotents U hU deg hdisj).e n)) E := by
   intro n k
@@ -311,7 +311,7 @@ indicator sections of the degrees are a locally finite complete family of orthog
 (`exists_smul_bijective_of_iso_restrict`), and `hasInvertibleModuleDecomposition_of_idempotents`
 assembles the decomposition, with `𝒪_n` the corner `e_n 𝒪_X` and `ℋ^n = H^n(M)`. -/
 public theorem hasInvertibleModuleDecomposition_of_hasLocalInvertibleDegree
-    [HasDerivedCategory.{d} (Mod X.sheaf)] (M : DerivedModules X.sheaf)
+    [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)] (M : DerivedModules X.sheaf)
     (hM : HasLocalInvertibleDegree M)
     (hloc : ∀ x : X.carrier, IsLocalRing (X.presheaf.stalk x)) :
     HasInvertibleModuleDecomposition X M := by
@@ -354,7 +354,7 @@ locally finite direct product decomposition `𝒪_X = ∏ 𝒪_n` with invertibl
 `n_i` — clause (3). -/
 @[stacks 0FPG "if every stalk of 𝒪_X is a local ring, clauses (2) and (3) are equivalent"]
 public theorem hasInvertibleModuleDecomposition_iff_hasLocalInvertibleDegree
-    [HasDerivedCategory.{d} (Mod X.sheaf)] (M : DerivedModules X.sheaf)
+    [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)] (M : DerivedModules X.sheaf)
     (hloc : ∀ x : X.carrier, IsLocalRing (X.presheaf.stalk x)) :
     HasInvertibleModuleDecomposition X M ↔ HasLocalInvertibleDegree M :=
   ⟨fun h => hasLocalInvertibleDegree_of_hasInvertibleModuleDecomposition M h hloc,

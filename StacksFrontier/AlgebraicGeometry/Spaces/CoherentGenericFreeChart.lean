@@ -57,13 +57,15 @@ of `M_r` for some `r ∉ 𝔭`, and the basic open `D(r)` is the chart.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -139,7 +141,7 @@ end Algebra
 
 section Chart
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Over a morphism of affine charts the sections of a module cartesian on affine charts are
 the base change of the sections over the target**, with restriction of sections as the
@@ -148,7 +150,7 @@ structure map.  This is the bijectivity of `AlgebraicGeometry.Space.sectionsBase
 theorem isBaseChange_chartRestrictLinear {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {hF : IsAlgebraicSpace B S hS F} (G : Modules.{u, u} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G) {U V : SmallEtale B S hS F}
-    (hU : IsAffine (chartScheme U)) (hV : IsAffine (chartScheme V)) (f : V ⟶ U) :
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (f : V ⟶ U) :
     letI := chartAlgebra (hF := hF) f
     letI := chartSectionsModule G f
     haveI := chartSections_isScalarTower G f
@@ -164,7 +166,7 @@ every affine chart above it**, for a module cartesian on affine charts. -/
 theorem exists_basis_restrict {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {hF : IsAlgebraicSpace B S hS F} (G : Modules.{u, u} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G) {U V : SmallEtale B S hS F}
-    (hU : IsAffine (chartScheme U)) (hV : IsAffine (chartScheme V)) (f : V ⟶ U) {ι : Type*}
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (f : V ⟶ U) {ι : Type*}
     (b : Module.Basis ι (chartRing B S hS F hF U) (G.val.obj (op U))) :
     ∃ b' : Module.Basis ι (chartRing B S hS F hF V) (G.val.obj (op V)),
       ∀ i, b' i = G.val.map f.op (b i) := by
@@ -179,9 +181,9 @@ variable (B S hS) (X : AlgebraicSpaces B S hS)
 /-- The scheme of every étale chart of a locally Noetherian algebraic space is locally
 Noetherian. -/
 theorem isLocallyNoetherian_chartScheme
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
-    (V : SmallEtale B S hS X.obj) : IsLocallyNoetherian (chartScheme V) :=
-  (exists_atlas_iff_forall_etale B S hS X.obj (fun Y : Scheme.{u} => IsLocallyNoetherian Y)
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
+    (V : SmallEtale B S hS X.obj) : AlgebraicGeometry.IsLocallyNoetherian (chartScheme V) :=
+  (exists_atlas_iff_forall_etale B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y)
     X.property).mp hN V.obj.left V.obj.hom V.property
 
 /-- **A Noetherian algebraic space with a point has an affine open immersion chart with a
@@ -189,10 +191,10 @@ point.**  The space is quasi-separated, hence Zariski locally quasi-separated, h
 its schematic locus is a dense open subspace which is a scheme by [Stacks, Tag 06NH] — dense in
 a nonempty space, so nonempty — and an affine open of that scheme around one of its points is
 the chart. -/
-theorem exists_isOpenImmersion_isAffine_chart (hZt : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isOpenImmersion_isAffine_chart (hZt : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hN : IsNoetherian B S hS hZt X.obj) (x : points B S hS X.obj) :
     ∃ C : SmallEtale B S hS X.obj, IsOpenImmersion B S hS C.obj.hom ∧
-      IsAffine (chartScheme C) ∧ Nonempty (chartScheme C) := by
+      AlgebraicGeometry.IsAffine (chartScheme C) ∧ Nonempty (chartScheme C) := by
   have hqs :=
     isZariskiLocallyQuasiSeparatedOver_of_quasiSeparated B S hS hZt X.obj X.property hN.2.1
   have hdec := isDecentSpace_of_isZariskiLocallyQuasiSeparatedOver B S hS hZt X.obj X.property hqs
@@ -207,7 +209,7 @@ theorem exists_isOpenImmersion_isAffine_chart (hZt : B.Contains (⊤_ Scheme.{u}
     ⟨CostructuredArrow.mk q, presheaf_etale_of_isOpenImmersion B S hS hq⟩
   let y : chartScheme C₀ :=
     pointsToScheme B S hS H.toFunctor.reprX (pointsMap B S hS H.toFunctor e.inv w)
-  obtain ⟨O, hO, hyO, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (Set.mem_univ y)
+  obtain ⟨O, hO, hyO, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (Set.mem_univ y)
   exact ⟨openChart B S hS X.obj C₀ O, isOpenImmersion_openChart C₀ hq O, hO, ⟨⟨y, hyO⟩⟩⟩
 
 /-- **The generic trivialization of a coherent module.**  On a Noetherian, étale-locally
@@ -222,29 +224,29 @@ nontrivial, reduced and Noetherian, and `G(C₀)` is a finite `A`-module because
 chart, it has a point because a nonzero function on a reduced scheme has a nonempty basic open,
 its ring is `A_r` and the sections of `G` over it are `G(C₀)_r`, because a coherent module is
 cartesian on affine charts. -/
-theorem exists_isOpenImmersion_isAffine_chart_basis (hZt : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isOpenImmersion_isAffine_chart_basis (hZt : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hN : IsNoetherian B S hS hZt X.obj)
-    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} => IsReduced Y))
+    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y))
     (x : points B S hS X.obj) (G : Modules.{u, u} B S hS X.obj X.property)
     (hG : IsCoherent B S hS X.obj X.property G) :
     ∃ C : SmallEtale B S hS X.obj, IsOpenImmersion B S hS C.obj.hom ∧
-      IsAffine (chartScheme C) ∧ Nonempty (chartScheme C) ∧
+      AlgebraicGeometry.IsAffine (chartScheme C) ∧ Nonempty (chartScheme C) ∧
       ∃ n : ℕ, Nonempty (Module.Basis (Fin n) (chartRing B S hS X.obj X.property C)
           (G.val.obj (op C))) := by
   obtain ⟨C₀, hC₀, hC₀aff, ⟨c⟩⟩ := exists_isOpenImmersion_isAffine_chart B S hS X hZt hN x
   have hGcart : IsCartesianOnAffineCharts G :=
     isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X.obj X.property G
       hG.toIsQuasicoherentOnSite
-  have _ : IsReduced (chartScheme C₀) := isReduced_chartScheme B S hS X hred C₀
-  have _ : IsLocallyNoetherian (chartScheme C₀) :=
+  have _ : AlgebraicGeometry.IsReduced (chartScheme C₀) := isReduced_chartScheme B S hS X hred C₀
+  have _ : AlgebraicGeometry.IsLocallyNoetherian (chartScheme C₀) :=
     isLocallyNoetherian_chartScheme B S hS X hN.2.2 C₀
   have hnt : Nontrivial (chartRing B S hS X.obj X.property C₀) :=
     ⟨⟨1, 0, one_ne_zero_structureRingSheaf_obj B S hS C₀ c⟩⟩
   have hredR : _root_.IsReduced (chartRing B S hS X.obj X.property C₀) :=
     inferInstanceAs (_root_.IsReduced Γ(chartScheme C₀, ⊤))
   have hnoeth : IsNoetherianRing (chartRing B S hS X.obj X.property C₀) :=
-    IsLocallyNoetherian.component_noetherian (X := chartScheme C₀)
-      ⟨⊤, isAffineOpen_top (chartScheme C₀)⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian (X := chartScheme C₀)
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top (chartScheme C₀)⟩
   have hfin : Module.Finite (chartRing B S hS X.obj X.property C₀) (G.val.obj (op C₀)) :=
     moduleFinite_sections_of_isCoherent B S hS X.obj X.property G hG hC₀aff
   obtain ⟨r, n, hr, ⟨b⟩⟩ :=
@@ -270,3 +272,4 @@ end Chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

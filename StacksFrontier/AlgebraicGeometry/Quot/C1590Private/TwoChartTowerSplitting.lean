@@ -32,6 +32,7 @@ presentation, so only the presentation is stated here.
   split presentation.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v w
@@ -204,3 +205,4 @@ end Tower
 end AlgebraicGeometry.C1590Private.TwoChartTower
 
 end
+end Stacks

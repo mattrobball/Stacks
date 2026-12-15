@@ -28,6 +28,7 @@ Tags covered: 04D9.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
@@ -100,3 +101,4 @@ theorem sheafPushforwardContinuous_reflectsEpimorphisms_of_isCoverDense
     (u.sheafPushforwardContinuous A J K).ReflectsEpimorphisms :=
   have := sheafPushforwardContinuous_faithful_of_isCoverDense u J K A
   Functor.reflectsEpimorphisms_of_faithful _
+end Stacks

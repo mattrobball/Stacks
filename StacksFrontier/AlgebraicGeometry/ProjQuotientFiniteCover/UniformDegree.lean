@@ -137,14 +137,14 @@ theorem exists_pow_mul_mem_idealOfClosedSubscheme_of_cover_uniform (hd : 0 < d)
     (hcov : ⨆ j, AlgebraicGeometry.Proj.basicOpen 𝒮 (g j) = ⊤)
     {f : S} (hf : f ∈ 𝒮 d) {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮)
     [IsClosedImmersion i] (n : ℕ) (b : 𝒮 (n • d))
-    (hb : chartFraction 𝒮 hf n b ∈ RingHom.ker (i.app (AlgebraicGeometry.Proj.basicOpen 𝒮 f)).hom) :
-    ∃ N : ℕ, f ^ N * (b : S) ∈ idealOfClosedSubscheme 𝒮 i := by
+    (hb : AlgebraicGeometry.ProjectiveSpectrum.Proj.chartFraction 𝒮 hf n b ∈ RingHom.ker (i.app (AlgebraicGeometry.Proj.basicOpen 𝒮 f)).hom) :
+    ∃ N : ℕ, f ^ N * (b : S) ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.idealOfClosedSubscheme 𝒮 i := by
   classical
   have := Fintype.ofFinite ι
   choose NN hNN using fun j : ι =>
-    exists_pow_mul_chartFraction_mem_ker_uniform 𝒮 hd hf (hg j) i n b hb
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.exists_pow_mul_chartFraction_mem_ker_uniform 𝒮 hd hf (hg j) i n b hb
   refine ⟨Finset.univ.sup NN,
-    mem_idealOfClosedSubscheme_of_forall_chartFraction_mem_ker_uniform 𝒮 hd g hg hcov i
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.mem_idealOfClosedSubscheme_of_forall_chartFraction_mem_ker_uniform 𝒮 hd g hg hcov i
       ⟨f ^ Finset.univ.sup NN * (b : S), pow_mul_mem_graded 𝒮 hf b.property _⟩ fun j C hC => ?_⟩
   obtain ⟨M, hM⟩ := Nat.exists_eq_add_of_le
     (Finset.le_sup (f := NN) (Finset.mem_univ j))
@@ -152,9 +152,9 @@ theorem exists_pow_mul_mem_idealOfClosedSubscheme_of_cover_uniform (hd : 0 < d)
   have hum : f ^ M ∈ 𝒮 (M • d) := SetLike.pow_mem_graded (A := 𝒮) M hf
   have hvm := pow_mul_mem_graded 𝒮 hf b.property (NN j)
   have hwm := pow_mul_mem_graded 𝒮 hf hvm M
-  rw [chartFraction_eq_of_cross 𝒮 (hg j) (Finset.univ.sup NN + n) (M + (NN j + n)) C
+  rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.chartFraction_eq_of_cross 𝒮 (hg j) (Finset.univ.sup NN + n) (M + (NN j + n)) C
       ⟨_, hwm⟩ (by rw [hC', hM]; ring),
-    chartFraction_mul 𝒮 (hg j) M (NN j + n) ⟨f ^ M, hum⟩ ⟨_, hvm⟩ ⟨_, hwm⟩ rfl]
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.chartFraction_mul 𝒮 (hg j) M (NN j + n) ⟨f ^ M, hum⟩ ⟨_, hvm⟩ ⟨_, hwm⟩ rfl]
   exact Ideal.mul_mem_left _ _ (hNN j ⟨_, hvm⟩ rfl)
 
 /-- **The chart comparison at a uniform positive degree, both directions.** For `f` of degree `d`,
@@ -170,16 +170,16 @@ theorem app_awayMk_eq_zero_iff_of_cover_uniform (hd : 0 < d)
     [IsClosedImmersion i] (n : ℕ) (a : S) (ha : a ∈ 𝒮 (n • d)) :
     (i.app (AlgebraicGeometry.Proj.basicOpen 𝒮 f)).hom
         ((AlgebraicGeometry.Proj.awayToSection 𝒮 f).hom (Away.mk 𝒮 hf n a ha)) = 0 ↔
-      ∃ j : ℕ, f ^ j * a ∈ idealOfClosedSubscheme 𝒮 i := by
+      ∃ j : ℕ, f ^ j * a ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.idealOfClosedSubscheme 𝒮 i := by
   refine ⟨fun h => exists_pow_mul_mem_idealOfClosedSubscheme_of_cover_uniform 𝒮 hd g hg hcov hf i n
     ⟨a, ha⟩ h, ?_⟩
   rintro ⟨j, hj⟩
   have hmem := pow_mul_mem_graded 𝒮 hf ha j
-  have := algebraicGeometry_isInvertible_twistingSheaf_smul 𝒮
-    (ratioLocus_eq_top_of_iSup_basicOpen_degree 𝒮 g hg hcov) (j + n)
-  have h1 := chartFraction_mem_ker_app_of_mem_idealOfClosedSubscheme 𝒮 hf hd i
+  have := AlgebraicGeometry.ProjectiveSpectrum.Proj.algebraicGeometry_isInvertible_twistingSheaf_smul 𝒮
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.ratioLocus_eq_top_of_iSup_basicOpen_degree 𝒮 g hg hcov) (j + n)
+  have h1 := AlgebraicGeometry.ProjectiveSpectrum.Proj.chartFraction_mem_ker_app_of_mem_idealOfClosedSubscheme 𝒮 hf hd i
     (j + n) ⟨f ^ j * a, hmem⟩ hj
-  rw [chartFraction_eq_of_cross 𝒮 hf (j + n) n ⟨f ^ j * a, hmem⟩ ⟨a, ha⟩
+  rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.chartFraction_eq_of_cross 𝒮 hf (j + n) n ⟨f ^ j * a, hmem⟩ ⟨a, ha⟩
     (by change f ^ j * a * f ^ n = a * f ^ (j + n); ring)] at h1
   exact RingHom.mem_ker.mp h1
 

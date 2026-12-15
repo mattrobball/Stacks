@@ -47,9 +47,10 @@ also the transport appearing in `Stacks.Blowup.nonempty_over_iso_blowUpToBase`; 
 * [Stacks Project, Tag 0804](https://stacks.math.columbia.edu/tag/0804)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u
 
@@ -101,3 +102,4 @@ public theorem nonempty_over_iso_blowUpToBase_vanishingIdeal (A : Type u) [CommR
 end AlgebraicGeometry
 
 end
+end Stacks

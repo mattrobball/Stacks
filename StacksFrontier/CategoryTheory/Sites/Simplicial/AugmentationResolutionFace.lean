@@ -75,9 +75,10 @@ reduced transparency and fails between them.
 * [Stacks Project, Tag 0D79](https://stacks.math.columbia.edu/tag/0D79)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Simplicial
 
 universe u
@@ -302,3 +303,4 @@ end Summand
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

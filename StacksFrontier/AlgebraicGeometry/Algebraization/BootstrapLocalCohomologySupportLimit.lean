@@ -56,7 +56,7 @@ there. The local cohomology of the adic quotients appearing in the limit is
 
 open CategoryTheory CategoryTheory.Limits Opposite
 open Stacks.LocalCohomology
-open AlgebraicGeometry.ProEtale (adicQuotientModuleSystem)
+open _root_.Stacks.AlgebraicGeometry.ProEtale (adicQuotientModuleSystem)
 
 attribute [local instance] HasDerivedCategory.standard
 

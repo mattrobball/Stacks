@@ -36,7 +36,7 @@ element `F_y` of `π₁(X, x̄)`, well defined up to conjugation. The characteri
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
   Stacks.Frobenius
 
 universe u
@@ -45,15 +45,15 @@ namespace Stacks.EtaleCohomology
 
 section Element
 
-variable {X : Scheme.{u}} [ConnectedSpace X] (base : GeometricPoint X) (y : closedPoints X)
+variable {X : Scheme.{u}} [ConnectedSpace X] (base : AlgebraicGeometry.GeometricPoint X) (y : closedPoints X)
   [Finite (X.residueField y.val)]
 
 /-- The Frobenius data at a closed point `y` with finite residue field given by the algebraic
 closure `AlgebraicClosure κ(y)`, whose geometric point is `geometricPointAt X y`, and a path from
 it to the base point. -/
 public def frobeniusDataOfPath
-    (t : finiteEtaleFiberFunctor (geometricPointAt X y.val) ≅ finiteEtaleFiberFunctor base) :
-    FrobeniusData base y where
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor (geometricPointAt X y.val) ≅ AlgebraicGeometry.finiteEtaleFiberFunctor base) :
+    AlgebraicGeometry.FrobeniusData base y where
   closure := AlgebraicClosure (X.residueField y.val)
   finite_residueField := inferInstance
   path := t
@@ -61,17 +61,17 @@ public def frobeniusDataOfPath
 /-- The arithmetic Frobenius element of `π₁(X, ȳ)` acts on geometric fibres by precomposition with
 the arithmetic Frobenius of `ȳ`. -/
 public theorem localElement_app_coe
-    (t : finiteEtaleFiberFunctor (geometricPointAt X y.val) ≅ finiteEtaleFiberFunctor base)
-    (V : FiniteEtaleOver X) (q : finiteEtaleFiber (geometricPointAt X y.val) V) :
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor (geometricPointAt X y.val) ≅ AlgebraicGeometry.finiteEtaleFiberFunctor base)
+    (V : AlgebraicGeometry.FiniteEtaleOver X) (q : AlgebraicGeometry.finiteEtaleFiber (geometricPointAt X y.val) V) :
     (((frobeniusDataOfPath base y t).localElement.asIso.app V).hom q).val =
       Spec.map (CommRingCat.ofHom (residueGeometricFrobenius X y.val).symm.toAlgHom.toRingHom) ≫
         q.val := by
   let : Fintype (X.residueField y.val) := Fintype.ofFinite _
-  refine (congrArg Subtype.val (etaleFundamentalGroupMonoidHom_app_apply
+  refine (congrArg Subtype.val (AlgebraicGeometry.etaleFundamentalGroupMonoidHom_app_apply
     (X.fromSpecResidueField y.val)
-    (algebraicClosureGeometricPoint (X.residueField y.val)
+    (AlgebraicGeometry.algebraicClosureGeometricPoint (X.residueField y.val)
         (AlgebraicClosure (X.residueField y.val)))
-    V (galoisEquivEtaleFundamentalGroup (X.residueField y.val)
+    V (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup (X.residueField y.val)
       (AlgebraicClosure (X.residueField y.val)) (AlgebraicClosure (X.residueField y.val))
       (FiniteField.frobeniusAlgEquivOfAlgebraic (X.residueField y.val)
         (AlgebraicClosure (X.residueField y.val)))) q)).trans ?_
@@ -79,8 +79,8 @@ public theorem localElement_app_coe
       (AlgebraicClosure (X.residueField y.val)))) = 𝟙 _ := by
     rw [Algebra.algebraMap_self]
     exact Spec.map_id _
-  have hproj : ∀ p, (finiteEtaleFiberProjection (X.fromSpecResidueField y.val)
-      (algebraicClosureGeometricPoint (X.residueField y.val)
+  have hproj : ∀ p, (AlgebraicGeometry.finiteEtaleFiberProjection (X.fromSpecResidueField y.val)
+      (AlgebraicGeometry.algebraicClosureGeometricPoint (X.residueField y.val)
           (AlgebraicClosure (X.residueField y.val)))
       V p).val = p.val ≫ pullback.fst V.hom (X.fromSpecResidueField y.val) := fun _ => rfl
   have hσ : FiniteField.frobeniusAlgEquivOfAlgebraic (X.residueField y.val)
@@ -88,17 +88,17 @@ public theorem localElement_app_coe
     ext z
     rw [residueGeometricFrobenius_symm_apply, FiniteField.coe_frobeniusAlgEquivOfAlgebraic,
       Nat.card_eq_fintype_card]
-  have hg := galoisEquivEtaleFundamentalGroup_apply (X.residueField y.val)
+  have hg := AlgebraicGeometry.galoisEquivEtaleFundamentalGroup_apply (X.residueField y.val)
     (AlgebraicClosure (X.residueField y.val)) (AlgebraicClosure (X.residueField y.val))
-    ((finiteEtaleBaseChange (X.fromSpecResidueField y.val)).obj V)
+    ((AlgebraicGeometry.finiteEtaleBaseChange (X.fromSpecResidueField y.val)).obj V)
     (FiniteField.frobeniusAlgEquivOfAlgebraic (X.residueField y.val)
       (AlgebraicClosure (X.residueField y.val)))
-    ((finiteEtaleFiberProjectionEquiv (X.fromSpecResidueField y.val)
-      (algebraicClosureGeometricPoint (X.residueField y.val)
+    ((AlgebraicGeometry.finiteEtaleFiberProjectionEquiv (X.fromSpecResidueField y.val)
+      (AlgebraicGeometry.algebraicClosureGeometricPoint (X.residueField y.val)
           (AlgebraicClosure (X.residueField y.val)))
       V).symm q)
-    ((finiteEtaleFiberProjectionEquiv (X.fromSpecResidueField y.val)
-      (algebraicClosureGeometricPoint (X.residueField y.val)
+    ((AlgebraicGeometry.finiteEtaleFiberProjectionEquiv (X.fromSpecResidueField y.val)
+      (AlgebraicGeometry.algebraicClosureGeometricPoint (X.residueField y.val)
           (AlgebraicClosure (X.residueField y.val)))
       V).symm q).val (by rw [hid]; exact (Category.id_comp _).symm)
   rw [hproj, hg, hid, Category.id_comp]
@@ -110,22 +110,22 @@ omit [ConnectedSpace X] in
 /-- An automorphism of the fibre functor at `ȳ` acting by precomposition with the arithmetic
 Frobenius has inverse acting by precomposition with the geometric Frobenius. -/
 public theorem inv_hom_eq_finiteEtaleFiberMap_frobeniusPointHom
-    (σ : Aut (finiteEtaleFiberFunctor (geometricPointAt X y.val)))
+    (σ : Aut (AlgebraicGeometry.finiteEtaleFiberFunctor (geometricPointAt X y.val)))
     (hσ : ∀ V q, ((σ.asIso.hom.app V) q).val =
       Spec.map (CommRingCat.ofHom (residueGeometricFrobenius X y.val).symm.toAlgHom.toRingHom) ≫
         q.val) :
-    σ⁻¹.asIso.hom = finiteEtaleFiberMap (frobeniusPointHom X y.val) := by
+    σ⁻¹.asIso.hom = AlgebraicGeometry.finiteEtaleFiberMap (frobeniusPointHom X y.val) := by
   apply NatTrans.ext
   funext V
   ext q
   have hinv' : ∀ z, σ.asIso.inv.app V (σ.asIso.hom.app V z) = z := fun z =>
     ConcreteCategory.congr_hom (σ.asIso.app V).hom_inv_id z
-  change σ.asIso.inv.app V q = (finiteEtaleFiberMap (frobeniusPointHom X y.val)).app V q
-  rw [← hinv' ((finiteEtaleFiberMap (frobeniusPointHom X y.val)).app V q)]
+  change σ.asIso.inv.app V q = (AlgebraicGeometry.finiteEtaleFiberMap (frobeniusPointHom X y.val)).app V q
+  rw [← hinv' ((AlgebraicGeometry.finiteEtaleFiberMap (frobeniusPointHom X y.val)).app V q)]
   congr 1
   apply Subtype.ext
   symm
-  rw [hσ, finiteEtaleFiberMap_app_coe, frobeniusPointHom_hom, ← Category.assoc,
+  rw [hσ, AlgebraicGeometry.finiteEtaleFiberMap_app_coe, frobeniusPointHom_hom, ← Category.assoc,
     ← Spec.map_comp, ← CommRingCat.ofHom_comp]
   have : (residueGeometricFrobenius X y.val).symm.toAlgHom.toRingHom.comp
       (residueGeometricFrobenius X y.val).toAlgHom.toRingHom = RingHom.id _ := by
@@ -137,9 +137,9 @@ public theorem inv_hom_eq_finiteEtaleFiberMap_frobeniusPointHom
 geometric fibres by precomposition with the geometric Frobenius `frobeniusPointHom X y` of
 `ȳ`. -/
 public theorem inv_localElement_hom
-    (t : finiteEtaleFiberFunctor (geometricPointAt X y.val) ≅ finiteEtaleFiberFunctor base) :
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor (geometricPointAt X y.val) ≅ AlgebraicGeometry.finiteEtaleFiberFunctor base) :
     ((frobeniusDataOfPath base y t).localElement⁻¹).asIso.hom =
-      finiteEtaleFiberMap (frobeniusPointHom X y.val) :=
+      AlgebraicGeometry.finiteEtaleFiberMap (frobeniusPointHom X y.val) :=
   inv_hom_eq_finiteEtaleFiberMap_frobeniusPointHom y _ (localElement_app_coe base y t)
 
 end Element
@@ -147,15 +147,15 @@ end Element
 
 section Sheaf
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+    ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [IsNoetherian X.obj]
-  (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [AlgebraicGeometry.IsNoetherian X.obj]
+  (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
 
 /-- **The geometric Frobenius on the stalk of `ℱ_ρ` at a closed point `y` with finite residue
 field has the characteristic polynomial of `ρ(F_y)`**, where `F_y` is the geometric Frobenius
@@ -163,17 +163,17 @@ element (the inverse of the arithmetic Frobenius element `FrobeniusData.element`
 any path `t` from the geometric point over `y` to `x̄`. -/
 public theorem charpoly_rationalStalkFrobenius_representationSheaf (y : closedPoints X.obj)
     [Finite (X.obj.residueField y.val)]
-    (t : finiteEtaleFiberFunctor (geometricPointAt X.obj y.val) ≅ finiteEtaleFiberFunctor x) :
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor (geometricPointAt X.obj y.val) ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x) :
     (LAdicSheaf.rationalStalkFrobenius B X ℓ (LAdicSheaf.representationSheaf B X x ρ hρ) y.val
         inferInstance).charpoly =
       (ρ (frobeniusDataOfPath x y t).element⁻¹).val.charpoly := by
-  have := compactSpace_etaleFundamentalGroup X.obj x
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj x
   have h := charpoly_rationalStalkEnd_representationLAdicSheaf B X x (integralModel ρ hρ)
     (continuous_integralModel ρ hρ) t (frobeniusPointHom X.obj y.val)
     ((frobeniusDataOfPath x y t).localElement⁻¹) (inv_localElement_hom x y t)
-  have he : etaleFundamentalGroupMulEquiv t (frobeniusDataOfPath x y t).localElement⁻¹ =
+  have he : AlgebraicGeometry.etaleFundamentalGroupMulEquiv t (frobeniusDataOfPath x y t).localElement⁻¹ =
       (frobeniusDataOfPath x y t).element⁻¹ :=
-    MulEquiv.map_inv (etaleFundamentalGroupMulEquiv t) _
+    MulEquiv.map_inv (AlgebraicGeometry.etaleFundamentalGroupMulEquiv t) _
   rw [he] at h
   exact h.trans (charpoly_integralModel ρ hρ _)
 
@@ -182,21 +182,21 @@ end Sheaf
 section Family
 
 variable {k : Type u} [Field k] [Finite k] {X : Scheme.{u}} [ConnectedSpace X]
-  (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (base : GeometricPoint X)
+  (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (base : AlgebraicGeometry.GeometricPoint X)
 
 /-- **The geometric Frobenius elements `F_y ∈ π₁(X, x̄)` at the closed points `y` of a connected
 scheme of finite type over a finite field**: the inverse of the Frobenius element
 `FrobeniusData.element` of the Frobenius data at `y` given by the algebraic closure
 `AlgebraicClosure κ(y)` and a chosen path to the base point. Each is well defined up to
 conjugation (`FrobeniusData.element_path_trans`). -/
-public def geometricFrobeniusFamily (y : closedPoints X) : EtaleFundamentalGroup X base :=
+public def geometricFrobeniusFamily (y : closedPoints X) : AlgebraicGeometry.EtaleFundamentalGroup X base :=
   haveI := finite_residueField f y.val y.property
   (frobeniusDataOfPath base y
-    (nonempty_finiteEtaleFiberFunctorIso X (geometricPointAt X y.val) base).some).element⁻¹
+    (AlgebraicGeometry.nonempty_finiteEtaleFiberFunctorIso X (geometricPointAt X y.val) base).some).element⁻¹
 
 /-- The geometric Frobenius element at `y` is the inverse of a Frobenius element at `y`. -/
 public theorem inv_geometricFrobeniusFamily_mem_frobeniusElements (y : closedPoints X) :
-    (geometricFrobeniusFamily f base y)⁻¹ ∈ frobeniusElements base Set.univ := by
+    (geometricFrobeniusFamily f base y)⁻¹ ∈ AlgebraicGeometry.frobeniusElements base Set.univ := by
   have := finite_residueField f y.val y.property
   exact ⟨y, Set.mem_univ _, _, (inv_inv _).symm⟩
 
@@ -204,16 +204,16 @@ end Family
 
 section SheafFamily
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+    ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [IsNoetherian X.obj]
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [AlgebraicGeometry.IsNoetherian X.obj]
   {k : Type u} [Field k] [Finite k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-  (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
+  (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
 
 /-- **The geometric Frobenius `π_y^*` on the rational stalk of `ℱ_ρ` at a closed point `y` has the
 characteristic polynomial of `ρ(F_y)`**, for the geometric Frobenius elements

@@ -28,17 +28,19 @@ This module is a helper and carries no `@[stacks]` attribute.
 * [Stacks Project, Tag 0CYF](https://stacks.math.columbia.edu/tag/0CYF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 open Deformation.ToposThickening
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y Z : AlgebraicSpaces B S hS}
 
 /-- **The morphism of small étale ringed topoi of `g`, relating those of `f` and of `k`**, for
@@ -136,15 +138,16 @@ theorem moduleSheafFunctor_map_smallEtaleThickenedModulesCompIso_hom_app (f : X 
     (g : Y ⟶ Z) (k : X ⟶ Z) (hk : f ≫ g = k)
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedTopos B S hS X).O)) :
-    (Sheaf.moduleSheafFunctor.{u, u, u + 1} (J := (smallEtaleRingedTopos B S hS Z).J)
+    (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (J := (smallEtaleRingedTopos B S hS Z).J)
         (Stacks.SheafOfModules.Tensor.ringSheaf
           (baseRing.{u, u + 1, u, u, u + 1, u} (smallEtaleRingedToposHom B S hS k)))).map
         ((smallEtaleThickenedModulesCompIso f g k hk).hom.app M) =
       (smallEtaleThickeningTargetPushforwardIso f g k hk).hom.app
-        (Sheaf.moduleSheaf.{u, u, u + 1} (J := (smallEtaleRingedTopos B S hS X).J)
+        (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (J := (smallEtaleRingedTopos B S hS X).J)
           (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O) M) :=
   (smallEtaleThickenedModulesCompIsoWithSheafMap f g k hk).property M
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

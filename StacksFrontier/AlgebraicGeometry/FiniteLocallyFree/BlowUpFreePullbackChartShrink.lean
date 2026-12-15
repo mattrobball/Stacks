@@ -144,9 +144,9 @@ namespace AlgebraicGeometry
 `AlgebraicGeometry.Scheme.Modules.pullbackComp` followed by
 `AlgebraicGeometry.Scheme.Modules.pullbackCongr`, one at a module and one as an isomorphism of
 functors. -/
-theorem pullbackCompIsoOfEq_eq {A B C : Scheme.{u}} (c : A ⟶ B) (p : B ⟶ C) {k : A ⟶ C}
+theorem _root_.Stacks.AlgebraicGeometry.pullbackCompIsoOfEq_eq {A B C : Scheme.{u}} (c : A ⟶ B) (p : B ⟶ C) {k : A ⟶ C}
     (hk : c ≫ p = k) (M : C.Modules) :
-    pullbackCompIsoOfEq c p hk M = (modulesPullbackTriangleIso c p k hk).app M :=
+    Stacks.AlgebraicGeometry.pullbackCompIsoOfEq c p hk M = (Stacks.AlgebraicGeometry.modulesPullbackTriangleIso c p k hk).app M :=
   rfl
 
 /-- **The free comparison of an inverse image is pseudo-functorial, with the composite kept as a
@@ -154,16 +154,16 @@ variable.**  This is
 `AlgebraicGeometry.Scheme.Modules.pullbackComp_hom_app_free_comp_pullbackFreeIso_hom` stated for a
 morphism `m` presented as the composite rather than for the literal composite, which is what lets
 two such identities for *different* presentations of one composite be compared. -/
-theorem Scheme.Modules.pullbackFreeIso_comp_of_eq {A B C : Scheme.{u}} (c : A ⟶ B) (p : B ⟶ C)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso_comp_of_eq {A B C : Scheme.{u}} (c : A ⟶ B) (p : B ⟶ C)
     {m : A ⟶ C} (hm : c ≫ p = m) (I : Type u) :
-    (Scheme.Modules.pullback c).map (Scheme.Modules.pullbackFreeIso p I).hom ≫
-        (Scheme.Modules.pullbackFreeIso c I).hom =
-      (pullbackCompIsoOfEq c p hm (_root_.SheafOfModules.free (R := C.ringCatSheaf) I)).hom ≫
-        (Scheme.Modules.pullbackFreeIso m I).hom := by
+    (Scheme.Modules.pullback c).map (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso p I).hom ≫
+        (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso c I).hom =
+      (Stacks.AlgebraicGeometry.pullbackCompIsoOfEq c p hm (_root_.SheafOfModules.free (R := C.ringCatSheaf) I)).hom ≫
+        (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso m I).hom := by
   subst hm
   refine Eq.trans
-    (Scheme.Modules.pullbackComp_hom_app_free_comp_pullbackFreeIso_hom c p I).symm ?_
-  exact congrArg (· ≫ (Scheme.Modules.pullbackFreeIso (c ≫ p) I).hom)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackComp_hom_app_free_comp_pullbackFreeIso_hom c p I).symm ?_
+  exact congrArg (· ≫ (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso (c ≫ p) I).hom)
     (Category.comp_id ((Scheme.Modules.pullbackComp c p).hom.app
       (_root_.SheafOfModules.free (R := C.ringCatSheaf) I))).symm
 
@@ -182,31 +182,31 @@ which is what keeps the equation -- between morphisms of three-fold iterated inv
 inside the kernel's budget.  The proof is
 `AlgebraicGeometry.modulesPullbackTriangleIso_pentagon_app` three times, for the three triangles
 cut out by `n` and `n'`. -/
-theorem modulesPullbackTriangleIso_square_paste {T S WW WW' QQ QQ' : Scheme.{u}} (v : S ⟶ T)
+theorem _root_.Stacks.AlgebraicGeometry.modulesPullbackTriangleIso_square_paste {T S WW WW' QQ QQ' : Scheme.{u}} (v : S ⟶ T)
     (q : QQ ⟶ S) {q' : QQ' ⟶ S} (bb : QQ' ⟶ QQ) (r : QQ ⟶ WW) (r' : QQ' ⟶ WW') (w : WW ⟶ T)
     {w' : WW' ⟶ T} (cc : WW' ⟶ WW) {m : QQ' ⟶ WW} {n : QQ ⟶ T} {n' : QQ' ⟶ T}
     (e3 : bb ≫ q = q') (e4 : cc ≫ w = w') (e5 : bb ≫ r = m) (e6 : r' ≫ cc = m)
     (en1 : q ≫ v = n) (en2 : r ≫ w = n) (en1' : q' ≫ v = n') (en2' : r' ≫ w' = n')
     (N : T.Modules) :
-    (modulesPullbackTriangleIso bb q q' e3).hom.app
+    (Stacks.AlgebraicGeometry.modulesPullbackTriangleIso bb q q' e3).hom.app
           ((Scheme.Modules.pullback v).obj N) ≫
-        (modulesPullbackTriangleIso q' v n' en1').hom.app N ≫
-        (modulesPullbackTriangleIso r' w' n' en2').inv.app N ≫
+        (Stacks.AlgebraicGeometry.modulesPullbackTriangleIso q' v n' en1').hom.app N ≫
+        (Stacks.AlgebraicGeometry.modulesPullbackTriangleIso r' w' n' en2').inv.app N ≫
         (Scheme.Modules.pullback r').map
-          ((modulesPullbackTriangleIso cc w w' e4).inv.app N) ≫
-        (modulesPullbackTriangleIso r' cc m e6).hom.app
+          ((Stacks.AlgebraicGeometry.modulesPullbackTriangleIso cc w w' e4).inv.app N) ≫
+        (Stacks.AlgebraicGeometry.modulesPullbackTriangleIso r' cc m e6).hom.app
           ((Scheme.Modules.pullback w).obj N) =
       (Scheme.Modules.pullback bb).map
-          ((modulesPullbackTriangleIso q v n en1).hom.app N ≫
-            (modulesPullbackTriangleIso r w n en2).inv.app N) ≫
-        (modulesPullbackTriangleIso bb r m e5).hom.app
+          ((Stacks.AlgebraicGeometry.modulesPullbackTriangleIso q v n en1).hom.app N ≫
+            (Stacks.AlgebraicGeometry.modulesPullbackTriangleIso r w n en2).inv.app N) ≫
+        (Stacks.AlgebraicGeometry.modulesPullbackTriangleIso bb r m e5).hom.app
           ((Scheme.Modules.pullback w).obj N) := by
   have hn' : bb ≫ n = n' := by rw [← en1, ← Category.assoc, e3, en1']
   have hmw : m ≫ w = n' := by rw [← e5, Category.assoc, en2, hn']
-  have P1 := modulesPullbackTriangleIso_pentagon_app bb q v q' n n' e3 en1 hn' en1' N
-  have P2 := modulesPullbackTriangleIso_pentagon_app bb r w m n n' e5 en2 hn' hmw N
-  have P3 := modulesPullbackTriangleIso_pentagon_app r' cc w m w' n' e6 e4 en2' hmw N
-  rw [← Iso.cancel_iso_hom_right _ _ ((modulesPullbackTriangleIso m w n' hmw).app N)]
+  have P1 := Stacks.AlgebraicGeometry.modulesPullbackTriangleIso_pentagon_app bb q v q' n n' e3 en1 hn' en1' N
+  have P2 := Stacks.AlgebraicGeometry.modulesPullbackTriangleIso_pentagon_app bb r w m n n' e5 en2 hn' hmw N
+  have P3 := Stacks.AlgebraicGeometry.modulesPullbackTriangleIso_pentagon_app r' cc w m w' n' e6 e4 en2' hmw N
+  rw [← Iso.cancel_iso_hom_right _ _ ((Stacks.AlgebraicGeometry.modulesPullbackTriangleIso m w n' hmw).app N)]
   simp only [Iso.app_hom, Functor.map_comp, Category.assoc, P2, P3, reassoc_of% P1]
   simp only [← CategoryTheory.Functor.map_comp_assoc, Iso.inv_hom_id_app,
     CategoryTheory.Functor.map_id, Category.id_comp, Category.comp_id]
@@ -215,7 +215,7 @@ variable {X X' : Scheme.{u}} (b : X' ⟶ X) {I : Type u}
 
 /-- Associativity bookkeeping: a composite of six, cut after the fourth factor, is the same
 composite cut after the first, with the second and third and the fourth and fifth paired. -/
-theorem comp_reassoc₆ {D : Type*} [Category D] {X₀ X₁ X₂ X₃ X₄ X₅ X₆ : D}
+theorem _root_.Stacks.AlgebraicGeometry.comp_reassoc₆ {D : Type*} [Category D] {X₀ X₁ X₂ X₃ X₄ X₅ X₆ : D}
     (u₁ : X₀ ⟶ X₁) (u₂ : X₁ ⟶ X₂) (u₃ : X₂ ⟶ X₃) (u₄ : X₃ ⟶ X₄) (u₅ : X₄ ⟶ X₅)
     (u₆ : X₅ ⟶ X₆) :
     (u₁ ≫ u₂ ≫ u₃ ≫ u₄) ≫ u₅ ≫ u₆ = u₁ ≫ (u₂ ≫ u₃) ≫ (u₄ ≫ u₅) ≫ u₆ := by
@@ -228,11 +228,11 @@ along `b ∣_ W` of the inverse image of `N` along the inclusion of `W`.
 This is `AlgebraicGeometry.restrictPullbackPreimageIso` with both of its passages between
 restriction and inverse image left off, so that nothing but the inverse-image pseudofunctor
 occurs. -/
-def pullbackPreimageSquareIso (W : X.Opens) (N : X.Modules) :
+def _root_.Stacks.AlgebraicGeometry.pullbackPreimageSquareIso (W : X.Opens) (N : X.Modules) :
     (Scheme.Modules.pullback (b ⁻¹ᵁ W).ι).obj ((Scheme.Modules.pullback b).obj N) ≅
       (Scheme.Modules.pullback (b ∣_ W)).obj ((Scheme.Modules.pullback W.ι).obj N) :=
-  pullbackCompIsoOfEq (b ⁻¹ᵁ W).ι b (morphismRestrict_ι b W).symm N ≪≫
-    (pullbackCompIsoOfEq (b ∣_ W) W.ι rfl N).symm
+  Stacks.AlgebraicGeometry.pullbackCompIsoOfEq (b ⁻¹ᵁ W).ι b (morphismRestrict_ι b W).symm N ≪≫
+    (Stacks.AlgebraicGeometry.pullbackCompIsoOfEq (b ∣_ W) W.ι rfl N).symm
 
 /-- **The trivialisation of `b^*N` over the preimage of `W`, in the inverse-image world.**
 This is `AlgebraicGeometry.pullbackFreeTrivIso` with its source read as an inverse image rather
@@ -241,14 +241,14 @@ than a restriction, and with the trivialisation of `N` over `W` given on the inv
 Keeping the trivialisation on the inverse image is what makes the whole composite a statement
 about the inverse-image pseudofunctor and the free comparison alone:  that is what
 `AlgebraicGeometry.pullbackFreeTrivPullbackIso_shrink` needs. -/
-def pullbackFreeTrivPullbackIso (W : X.Opens) (N : X.Modules)
+def _root_.Stacks.AlgebraicGeometry.pullbackFreeTrivPullbackIso (W : X.Opens) (N : X.Modules)
     (τ : (Scheme.Modules.pullback W.ι).obj N ≅
       _root_.SheafOfModules.free (R := W.toScheme.ringCatSheaf) I) :
     (Scheme.Modules.pullback (b ⁻¹ᵁ W).ι).obj ((Scheme.Modules.pullback b).obj N) ≅
       _root_.SheafOfModules.free (R := (b ⁻¹ᵁ W).toScheme.ringCatSheaf) I :=
-  pullbackPreimageSquareIso b W N ≪≫
+  Stacks.AlgebraicGeometry.pullbackPreimageSquareIso b W N ≪≫
     (Scheme.Modules.pullback (b ∣_ W)).mapIso τ ≪≫
-    Scheme.Modules.pullbackFreeIso (b ∣_ W) I
+    Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso (b ∣_ W) I
 
 /-- **The trivialisation of `b^*N` over the preimage of `W` is the identification of the
 restriction with the inverse image followed by the inverse-image trivialisation.**
@@ -259,21 +259,21 @@ the trivialisation of `N` is carried to the inverse image by the one factor
 opposite sides of the cut.  Nothing is unfolded:  the transparency obstruction recorded in
 `StacksFrontier/AlgebraicGeometry/FiniteLocallyFree/RestrictFreeIsoComp.lean` makes a goal about a
 free module on a scheme unrewritable, so the reassociation is applied by hand in term mode. -/
-theorem pullbackFreeTrivIso_eq (W : X.Opens) (N : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.pullbackFreeTrivIso_eq (W : X.Opens) (N : X.Modules)
     (τ : Scheme.Modules.restrict N W.ι ≅
       _root_.SheafOfModules.free (R := W.toScheme.ringCatSheaf) I) :
-    pullbackFreeTrivIso b W N τ =
+    Stacks.AlgebraicGeometry.pullbackFreeTrivIso b W N τ =
       (Scheme.Modules.restrictFunctorIsoPullback (b ⁻¹ᵁ W).ι).app
           ((Scheme.Modules.pullback b).obj N) ≪≫
-        pullbackFreeTrivPullbackIso b W N
+        Stacks.AlgebraicGeometry.pullbackFreeTrivPullbackIso b W N
           (((Scheme.Modules.restrictFunctorIsoPullback W.ι).app N).symm ≪≫ τ) :=
-  Iso.ext ((comp_reassoc₆ _ _ _ _ _ _).trans
+  Iso.ext ((Stacks.AlgebraicGeometry.comp_reassoc₆ _ _ _ _ _ _).trans
     (congrArg (fun z =>
       (Scheme.Modules.restrictFunctorIsoPullback (b ⁻¹ᵁ W).ι).hom.app
           ((Scheme.Modules.pullback b).obj N) ≫
-        ((pullbackCompIsoOfEq (b ⁻¹ᵁ W).ι b (morphismRestrict_ι b W).symm N).hom ≫
-            (pullbackCompIsoOfEq (b ∣_ W) W.ι rfl N).inv) ≫
-          z ≫ (Scheme.Modules.pullbackFreeIso (b ∣_ W) I).hom)
+        ((Stacks.AlgebraicGeometry.pullbackCompIsoOfEq (b ⁻¹ᵁ W).ι b (morphismRestrict_ι b W).symm N).hom ≫
+            (Stacks.AlgebraicGeometry.pullbackCompIsoOfEq (b ∣_ W) W.ι rfl N).inv) ≫
+          z ≫ (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso (b ∣_ W) I).hom)
       ((Scheme.Modules.pullback (b ∣_ W)).map_comp
         ((Scheme.Modules.restrictFunctorIsoPullback W.ι).app N).inv τ.hom).symm))
 
@@ -281,21 +281,21 @@ theorem pullbackFreeTrivIso_eq (W : X.Opens) (N : X.Modules)
 larger one, shrunk.**  This is
 `AlgebraicGeometry.modulesPullbackTriangleIso_square_paste` at the two squares cut out by `W` and
 by `W'`, whose shrinking square is `AlgebraicGeometry.morphismRestrict_homOfLE`. -/
-theorem pullbackPreimageSquareIso_shrink {W W' : X.Opens} (hW : W' ≤ W) (N : X.Modules) :
-    (pullbackCompIsoOfEq (X'.homOfLE (b.preimage_mono hW)) (b ⁻¹ᵁ W).ι
+theorem _root_.Stacks.AlgebraicGeometry.pullbackPreimageSquareIso_shrink {W W' : X.Opens} (hW : W' ≤ W) (N : X.Modules) :
+    (Stacks.AlgebraicGeometry.pullbackCompIsoOfEq (X'.homOfLE (b.preimage_mono hW)) (b ⁻¹ᵁ W).ι
           (Scheme.homOfLE_ι X' (b.preimage_mono hW))
           ((Scheme.Modules.pullback b).obj N)).hom ≫
-        (pullbackPreimageSquareIso b W' N).hom ≫
+        (Stacks.AlgebraicGeometry.pullbackPreimageSquareIso b W' N).hom ≫
         (Scheme.Modules.pullback (b ∣_ W')).map
-          (pullbackCompIsoOfEq (X.homOfLE hW) W.ι (Scheme.homOfLE_ι X hW) N).inv ≫
-        (pullbackCompIsoOfEq (b ∣_ W') (X.homOfLE hW)
+          (Stacks.AlgebraicGeometry.pullbackCompIsoOfEq (X.homOfLE hW) W.ι (Scheme.homOfLE_ι X hW) N).inv ≫
+        (Stacks.AlgebraicGeometry.pullbackCompIsoOfEq (b ∣_ W') (X.homOfLE hW)
             (morphismRestrict_homOfLE b W' W hW)
             ((Scheme.Modules.pullback W.ι).obj N)).hom =
       (Scheme.Modules.pullback (X'.homOfLE (b.preimage_mono hW))).map
-          (pullbackPreimageSquareIso b W N).hom ≫
-        (pullbackCompIsoOfEq (X'.homOfLE (b.preimage_mono hW)) (b ∣_ W) rfl
+          (Stacks.AlgebraicGeometry.pullbackPreimageSquareIso b W N).hom ≫
+        (Stacks.AlgebraicGeometry.pullbackCompIsoOfEq (X'.homOfLE (b.preimage_mono hW)) (b ∣_ W) rfl
           ((Scheme.Modules.pullback W.ι).obj N)).hom :=
-  modulesPullbackTriangleIso_square_paste b (b ⁻¹ᵁ W).ι
+  Stacks.AlgebraicGeometry.modulesPullbackTriangleIso_square_paste b (b ⁻¹ᵁ W).ι
     (X'.homOfLE (b.preimage_mono hW)) (b ∣_ W) (b ∣_ W') W.ι (X.homOfLE hW)
     (Scheme.homOfLE_ι X' (b.preimage_mono hW)) (Scheme.homOfLE_ι X hW) rfl
     (morphismRestrict_homOfLE b W' W hW) (morphismRestrict_ι b W).symm rfl
@@ -311,58 +311,58 @@ opens:  the paste law is `AlgebraicGeometry.pullbackPreimageSquareIso_shrink`, t
 pseudo-functorialities of the free comparison are
 `AlgebraicGeometry.Scheme.Modules.pullbackFreeIso_comp_of_eq`, and the two naturalities are those
 of `AlgebraicGeometry.modulesPullbackTriangleIso`. -/
-theorem pullbackFreeTrivPullbackIso_shrink {W W' : X.Opens} (hW : W' ≤ W) (N : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.pullbackFreeTrivPullbackIso_shrink {W W' : X.Opens} (hW : W' ≤ W) (N : X.Modules)
     (τ : (Scheme.Modules.pullback W.ι).obj N ≅
       _root_.SheafOfModules.free (R := W.toScheme.ringCatSheaf) I)
     (τ' : (Scheme.Modules.pullback W'.ι).obj N ≅
       _root_.SheafOfModules.free (R := W'.toScheme.ringCatSheaf) I)
-    (hτ : (pullbackCompIsoOfEq (X.homOfLE hW) W.ι (Scheme.homOfLE_ι X hW) N).hom ≫ τ'.hom =
+    (hτ : (Stacks.AlgebraicGeometry.pullbackCompIsoOfEq (X.homOfLE hW) W.ι (Scheme.homOfLE_ι X hW) N).hom ≫ τ'.hom =
       (Scheme.Modules.pullback (X.homOfLE hW)).map τ.hom ≫
-        (Scheme.Modules.pullbackFreeIso (X.homOfLE hW) I).hom) :
-    (pullbackCompIsoOfEq (X'.homOfLE (b.preimage_mono hW)) (b ⁻¹ᵁ W).ι
+        (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso (X.homOfLE hW) I).hom) :
+    (Stacks.AlgebraicGeometry.pullbackCompIsoOfEq (X'.homOfLE (b.preimage_mono hW)) (b ⁻¹ᵁ W).ι
           (Scheme.homOfLE_ι X' (b.preimage_mono hW))
           ((Scheme.Modules.pullback b).obj N)).hom ≫
-        (pullbackFreeTrivPullbackIso b W' N τ').hom =
+        (Stacks.AlgebraicGeometry.pullbackFreeTrivPullbackIso b W' N τ').hom =
       (Scheme.Modules.pullback (X'.homOfLE (b.preimage_mono hW))).map
-          (pullbackFreeTrivPullbackIso b W N τ).hom ≫
-        (Scheme.Modules.pullbackFreeIso (X'.homOfLE (b.preimage_mono hW)) I).hom :=
+          (Stacks.AlgebraicGeometry.pullbackFreeTrivPullbackIso b W N τ).hom ≫
+        (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso (X'.homOfLE (b.preimage_mono hW)) I).hom :=
   Stacks.AlgebraicGeometry.ModuleLimits.trivShrink_of_paste
     (Scheme.Modules.pullback (b ∣_ W)) (Scheme.Modules.pullback (X.homOfLE hW))
     (Scheme.Modules.pullback (X'.homOfLE (b.preimage_mono hW)))
     (Scheme.Modules.pullback (b ∣_ W'))
     (Scheme.Modules.pullback (X'.homOfLE (b.preimage_mono hW) ≫ (b ∣_ W)))
-    (pullbackPreimageSquareIso b W N).hom τ.hom
-    (Scheme.Modules.pullbackFreeIso (b ∣_ W) I).hom
-    (Scheme.Modules.pullbackFreeIso (X'.homOfLE (b.preimage_mono hW)) I).hom
-    (pullbackCompIsoOfEq (X'.homOfLE (b.preimage_mono hW)) (b ⁻¹ᵁ W).ι
+    (Stacks.AlgebraicGeometry.pullbackPreimageSquareIso b W N).hom τ.hom
+    (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso (b ∣_ W) I).hom
+    (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso (X'.homOfLE (b.preimage_mono hW)) I).hom
+    (Stacks.AlgebraicGeometry.pullbackCompIsoOfEq (X'.homOfLE (b.preimage_mono hW)) (b ⁻¹ᵁ W).ι
       (Scheme.homOfLE_ι X' (b.preimage_mono hW)) ((Scheme.Modules.pullback b).obj N)).hom
-    (pullbackPreimageSquareIso b W' N).hom τ'.hom
-    (Scheme.Modules.pullbackFreeIso (b ∣_ W') I).hom
-    (Scheme.Modules.pullbackFreeIso (X.homOfLE hW) I).hom
-    (Scheme.Modules.pullbackFreeIso (X'.homOfLE (b.preimage_mono hW) ≫ (b ∣_ W)) I).hom
-    (pullbackCompIsoOfEq (X'.homOfLE (b.preimage_mono hW)) (b ∣_ W) rfl
+    (Stacks.AlgebraicGeometry.pullbackPreimageSquareIso b W' N).hom τ'.hom
+    (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso (b ∣_ W') I).hom
+    (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso (X.homOfLE hW) I).hom
+    (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso (X'.homOfLE (b.preimage_mono hW) ≫ (b ∣_ W)) I).hom
+    (Stacks.AlgebraicGeometry.pullbackCompIsoOfEq (X'.homOfLE (b.preimage_mono hW)) (b ∣_ W) rfl
       ((Scheme.Modules.pullback W.ι).obj N)).hom
-    (pullbackCompIsoOfEq (X'.homOfLE (b.preimage_mono hW)) (b ∣_ W) rfl
+    (Stacks.AlgebraicGeometry.pullbackCompIsoOfEq (X'.homOfLE (b.preimage_mono hW)) (b ∣_ W) rfl
       (_root_.SheafOfModules.free (R := W.toScheme.ringCatSheaf) I)).hom
-    (pullbackCompIsoOfEq (b ∣_ W') (X.homOfLE hW) (morphismRestrict_homOfLE b W' W hW)
+    (Stacks.AlgebraicGeometry.pullbackCompIsoOfEq (b ∣_ W') (X.homOfLE hW) (morphismRestrict_homOfLE b W' W hW)
       ((Scheme.Modules.pullback W.ι).obj N)).hom
-    (pullbackCompIsoOfEq (b ∣_ W') (X.homOfLE hW) (morphismRestrict_homOfLE b W' W hW)
+    (Stacks.AlgebraicGeometry.pullbackCompIsoOfEq (b ∣_ W') (X.homOfLE hW) (morphismRestrict_homOfLE b W' W hW)
       (_root_.SheafOfModules.free (R := W.toScheme.ringCatSheaf) I)).hom
-    (pullbackCompIsoOfEq (X.homOfLE hW) W.ι (Scheme.homOfLE_ι X hW) N).hom
-    (pullbackCompIsoOfEq (X.homOfLE hW) W.ι (Scheme.homOfLE_ι X hW) N).inv
-    (pullbackPreimageSquareIso_shrink b hW N).symm
-    ((modulesPullbackTriangleIso (X'.homOfLE (b.preimage_mono hW)) (b ∣_ W)
+    (Stacks.AlgebraicGeometry.pullbackCompIsoOfEq (X.homOfLE hW) W.ι (Scheme.homOfLE_ι X hW) N).hom
+    (Stacks.AlgebraicGeometry.pullbackCompIsoOfEq (X.homOfLE hW) W.ι (Scheme.homOfLE_ι X hW) N).inv
+    (Stacks.AlgebraicGeometry.pullbackPreimageSquareIso_shrink b hW N).symm
+    ((Stacks.AlgebraicGeometry.modulesPullbackTriangleIso (X'.homOfLE (b.preimage_mono hW)) (b ∣_ W)
       (X'.homOfLE (b.preimage_mono hW) ≫ (b ∣_ W)) rfl).hom.naturality τ.hom)
-    (Scheme.Modules.pullbackFreeIso_comp_of_eq (X'.homOfLE (b.preimage_mono hW)) (b ∣_ W) rfl I)
-    ((modulesPullbackTriangleIso (b ∣_ W') (X.homOfLE hW)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso_comp_of_eq (X'.homOfLE (b.preimage_mono hW)) (b ∣_ W) rfl I)
+    ((Stacks.AlgebraicGeometry.modulesPullbackTriangleIso (b ∣_ W') (X.homOfLE hW)
       (X'.homOfLE (b.preimage_mono hW) ≫ (b ∣_ W))
       (morphismRestrict_homOfLE b W' W hW)).hom.naturality τ.hom)
-    (Scheme.Modules.pullbackFreeIso_comp_of_eq (b ∣_ W') (X.homOfLE hW)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso_comp_of_eq (b ∣_ W') (X.homOfLE hW)
       (morphismRestrict_homOfLE b W' W hW) I)
-    hτ (pullbackCompIsoOfEq (X.homOfLE hW) W.ι (Scheme.homOfLE_ι X hW) N).inv_hom_id
+    hτ (Stacks.AlgebraicGeometry.pullbackCompIsoOfEq (X.homOfLE hW) W.ι (Scheme.homOfLE_ι X hW) N).inv_hom_id
 
 /-- Moving the last factor of a composite of isomorphisms to the other side. -/
-theorem iso_trans_eq_iff {D : Type*} [Category D] {A B C : D} (e : A ≅ B) (f : B ≅ C)
+theorem _root_.Stacks.AlgebraicGeometry.iso_trans_eq_iff {D : Type*} [Category D] {A B C : D} (e : A ≅ B) (f : B ≅ C)
     (g : A ≅ C) : e ≪≫ f = g ↔ e = g ≪≫ f.symm := by
   constructor
   · rintro rfl; simp
@@ -370,20 +370,20 @@ theorem iso_trans_eq_iff {D : Type*} [Category D] {A B C : D} (e : A ≅ B) (f :
 
 /-- A chart comparison ending in the free comparison of a restriction is the same as one ending in
 the inverse-image form of that comparison. -/
-private theorem restrictChartIso_comp_free_iff {P' P T : Scheme.{u}} {p : P' ⟶ P} {c : T ⟶ P'}
+private theorem _root_.Stacks.AlgebraicGeometry.restrictChartIso_comp_free_iff {P' P T : Scheme.{u}} {p : P' ⟶ P} {c : T ⟶ P'}
     {k : T ⟶ P} (hk : c ≫ p = k) [IsOpenImmersion p] [IsOpenImmersion c] [IsOpenImmersion k]
     {M : P.Modules} {σ₀ σ : Scheme.Modules.restrict M p ≅
       _root_.SheafOfModules.free (R := P'.ringCatSheaf) I}
     {g₀ g : Scheme.Modules.restrict M k ≅ _root_.SheafOfModules.free (R := T.ringCatSheaf) I}
     (hσ : σ₀ = σ) (hg : g₀ = g) :
-    restrictChartIso p σ c hk = g ≪≫ (Stacks.Modules.restrictFreeIso c I).symm ↔
-      restrictChartIso p σ₀ c hk ≪≫
+    Stacks.AlgebraicGeometry.restrictChartIso p σ c hk = g ≪≫ (Stacks.Modules.restrictFreeIso c I).symm ↔
+      Stacks.AlgebraicGeometry.restrictChartIso p σ₀ c hk ≪≫
         ((Scheme.Modules.restrictFunctorIsoPullback c).app
             (_root_.SheafOfModules.free (R := P'.ringCatSheaf) I) ≪≫
-          Scheme.Modules.pullbackFreeIso c I) = g₀ := by
+          Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso c I) = g₀ := by
   subst hσ hg
   rw [← Stacks.Modules.restrictFreeIso_eq c I]
-  exact (iso_trans_eq_iff _ _ _).symm
+  exact (Stacks.AlgebraicGeometry.iso_trans_eq_iff _ _ _).symm
 
 /-- **The trivialisation of `b^*N` over the preimage of `W` is compatible with shrinking the
 open.**  For `W' ≤ W` and trivialisations `τ`, `τ'` of `N` over `W` and `W'` that agree over the
@@ -402,37 +402,37 @@ carried to the inverse images by
 `AlgebraicGeometry.pullbackCompIsoOfEq_hom_comp_of_restrictChartIso`, and the three comparison
 factors the conclusion comes with are recognised by
 `AlgebraicGeometry.pullbackFreeTrivIso_eq` and `Stacks.Modules.restrictFreeIso_eq`. -/
-theorem restrictChartIso_pullbackFreeTrivIso {W W' : X.Opens} (hW : W' ≤ W) (N : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.restrictChartIso_pullbackFreeTrivIso {W W' : X.Opens} (hW : W' ≤ W) (N : X.Modules)
     (τ : Scheme.Modules.restrict N W.ι ≅
       _root_.SheafOfModules.free (R := W.toScheme.ringCatSheaf) I)
     (τ' : Scheme.Modules.restrict N W'.ι ≅
       _root_.SheafOfModules.free (R := W'.toScheme.ringCatSheaf) I)
-    (hτ : restrictChartIso W.ι τ (X.homOfLE hW) (Scheme.homOfLE_ι X hW) =
+    (hτ : Stacks.AlgebraicGeometry.restrictChartIso W.ι τ (X.homOfLE hW) (Scheme.homOfLE_ι X hW) =
       τ' ≪≫ (Stacks.Modules.restrictFreeIso (X.homOfLE hW) I).symm) :
-    restrictChartIso (b ⁻¹ᵁ W).ι (pullbackFreeTrivIso b W N τ)
+    Stacks.AlgebraicGeometry.restrictChartIso (b ⁻¹ᵁ W).ι (Stacks.AlgebraicGeometry.pullbackFreeTrivIso b W N τ)
           (X'.homOfLE (b.preimage_mono hW))
           (Scheme.homOfLE_ι X' (b.preimage_mono hW)) =
-      pullbackFreeTrivIso b W' N τ' ≪≫
+      Stacks.AlgebraicGeometry.pullbackFreeTrivIso b W' N τ' ≪≫
         (Stacks.Modules.restrictFreeIso (X'.homOfLE (b.preimage_mono hW)) I).symm := by
-  have hmain := restrictChartIso_pullback_trans (b ⁻¹ᵁ W).ι
+  have hmain := Stacks.AlgebraicGeometry.restrictChartIso_pullback_trans (b ⁻¹ᵁ W).ι
     (X'.homOfLE (b.preimage_mono hW)) (Scheme.homOfLE_ι X' (b.preimage_mono hW))
-    (pullbackFreeTrivPullbackIso b W N
+    (Stacks.AlgebraicGeometry.pullbackFreeTrivPullbackIso b W N
       (((Scheme.Modules.restrictFunctorIsoPullback W.ι).app N).symm ≪≫ τ))
-    (Scheme.Modules.pullbackFreeIso (X'.homOfLE (b.preimage_mono hW)) I)
-    (pullbackFreeTrivPullbackIso b W' N
+    (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso (X'.homOfLE (b.preimage_mono hW)) I)
+    (Stacks.AlgebraicGeometry.pullbackFreeTrivPullbackIso b W' N
       (((Scheme.Modules.restrictFunctorIsoPullback W'.ι).app N).symm ≪≫ τ'))
-    (pullbackFreeTrivPullbackIso_shrink b hW N
+    (Stacks.AlgebraicGeometry.pullbackFreeTrivPullbackIso_shrink b hW N
       (((Scheme.Modules.restrictFunctorIsoPullback W.ι).app N).symm ≪≫ τ)
       (((Scheme.Modules.restrictFunctorIsoPullback W'.ι).app N).symm ≪≫ τ')
-      (pullbackCompIsoOfEq_hom_comp_of_restrictChartIso W.ι (X.homOfLE hW)
+      (Stacks.AlgebraicGeometry.pullbackCompIsoOfEq_hom_comp_of_restrictChartIso W.ι (X.homOfLE hW)
         (Scheme.homOfLE_ι X hW)
         (((Scheme.Modules.restrictFunctorIsoPullback W.ι).app N).symm ≪≫ τ)
-        (Scheme.Modules.pullbackFreeIso (X.homOfLE hW) I)
+        (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso (X.homOfLE hW) I)
         (((Scheme.Modules.restrictFunctorIsoPullback W'.ι).app N).symm ≪≫ τ')
-        ((restrictChartIso_comp_free_iff _ (Iso.self_symm_id_assoc _ τ)
+        ((Stacks.AlgebraicGeometry.restrictChartIso_comp_free_iff _ (Iso.self_symm_id_assoc _ τ)
           (Iso.self_symm_id_assoc _ τ')).1 hτ)))
-  exact (restrictChartIso_comp_free_iff _ (pullbackFreeTrivIso_eq b W N τ).symm
-    (pullbackFreeTrivIso_eq b W' N τ').symm).2 hmain
+  exact (Stacks.AlgebraicGeometry.restrictChartIso_comp_free_iff _ (Stacks.AlgebraicGeometry.pullbackFreeTrivIso_eq b W N τ).symm
+    (Stacks.AlgebraicGeometry.pullbackFreeTrivIso_eq b W' N τ').symm).2 hmain
 
 end AlgebraicGeometry
 

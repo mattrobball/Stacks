@@ -27,8 +27,8 @@ geometric Frobenius at a rational point `y` lying over the closed point `x` is t
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.FilteredDerived AlgebraicGeometry
-  AlgebraicGeometry.SmallEtale Stacks.ConstantSheaf Stacks.Frobenius
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.FilteredDerived AlgebraicGeometry
+  _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.ConstantSheaf Stacks.Frobenius
 
 open scoped Matrix
 
@@ -74,8 +74,8 @@ public theorem linearEquivOfBijectiveSMul_apply {R V W : Type*} [Semiring R] [Ad
 
 section Stalks
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
-  (σ : EtaleFundamentalGroup X.obj x →* GL (Fin m) O)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
+  (σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin m) O)
   (hρ : Continuous ((Units.map (coefficientMatrixRingHom b m).toMonoidHom).comp σ))
 
 local notation "e₀" => canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x
@@ -83,22 +83,22 @@ local notation "e₀" => canonicalFiniteLocallyConstantAbelianSheafEquivalence B
 /-- **An endomorphism `a` of the geometric point acts on the stalk of the `Λ'_k`-sheaf by the
 reduction of `Res_b σ(g)`**, `g` the transport along `t` of the automorphism of the fibre
 functor given by `a`. -/
-public theorem coeffLevelStalkIso_geometricPointStalkMap {s : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x) (a : GeometricPoint.Hom s s)
-    (g : EtaleFundamentalGroup X.obj s) (hg : g.asIso.hom = finiteEtaleFiberMap a) (k : ℕ)
-    (v : (etaleStalk B X.obj X.property s (coeffLevelStacksSheaf b B X x σ hρ k).obj :
+public theorem coeffLevelStalkIso_geometricPointStalkMap {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x) (a : AlgebraicGeometry.GeometricPoint.Hom s s)
+    (g : AlgebraicGeometry.EtaleFundamentalGroup X.obj s) (hg : g.asIso.hom = AlgebraicGeometry.finiteEtaleFiberMap a) (k : ℕ)
+    (v : (AlgebraicGeometry.etaleStalk B X.obj X.property s (coeffLevelStacksSheaf b B X x σ hρ k).obj :
       ModuleCat.{u + 1} (coeffLevelRing ℓ O k))) :
     ((coeffLevelStalkIso b B X x σ hρ t k).hom
-        (((geometricPointStalkMap B X.obj X.property a
+        (((AlgebraicGeometry.geometricPointStalkMap B X.obj X.property a
             (ModuleCat.{u + 1} (coeffLevelRing ℓ O k))).app
           (coeffLevelStacksSheaf b B X x σ hρ k).obj).hom v)).down =
       levelRepresentation ((Units.map (coefficientMatrixRingHom b m).toMonoidHom).comp σ) k
-        (etaleFundamentalGroupMulEquiv t g)
+        (AlgebraicGeometry.etaleFundamentalGroupMulEquiv t g)
         ((coeffLevelStalkIso b B X x σ hρ t k).hom v).down := by
-  have h1 := geometricPointStalkMap_preservesColimitIso B X.obj X.property
+  have h1 := AlgebraicGeometry.geometricPointStalkMap_preservesColimitIso B X.obj X.property
     (forget₂ (ModuleCat.{u + 1} (coeffLevelRing ℓ O k)) AddCommGrpCat.{u + 1}) a
     (coeffLevelStacksSheaf b B X x σ hρ k).obj
-  have h2 := geometricPointStalkMap_preservesColimitIso B X.obj X.property
+  have h2 := AlgebraicGeometry.geometricPointStalkMap_preservesColimitIso B X.obj X.property
     (forget₂ (ModuleCat.{u + 1} (ZMod (ℓ ^ k))) AddCommGrpCat.{u + 1}) a
     (representationLevelSheaf B X x e₀
       ((Units.map (coefficientMatrixRingHom b m).toMonoidHom).comp σ) hρ k).obj
@@ -111,30 +111,30 @@ public theorem coeffLevelStalkIso_geometricPointStalkMap {s : GeometricPoint X.o
   have e1 := ConcreteCategory.congr_hom h1 v
   have e2 := ConcreteCategory.congr_hom h2 z
   have e3 : ΦZ.hom z = Φ₁.hom v := Iso.inv_hom_id_apply ΦZ (Φ₁.hom v)
-  have e4 : ΦZ.inv (Φ₁.hom (((geometricPointStalkMap B X.obj X.property a
+  have e4 : ΦZ.inv (Φ₁.hom (((AlgebraicGeometry.geometricPointStalkMap B X.obj X.property a
       (ModuleCat.{u + 1} (coeffLevelRing ℓ O k))).app
         (coeffLevelStacksSheaf b B X x σ hρ k).obj).hom v)) =
       (forget₂ (ModuleCat.{u + 1} (ZMod (ℓ ^ k))) AddCommGrpCat.{u + 1}).map
-        ((geometricPointStalkMap B X.obj X.property a (ModuleCat.{u + 1} (ZMod (ℓ ^ k)))).app
+        ((AlgebraicGeometry.geometricPointStalkMap B X.obj X.property a (ModuleCat.{u + 1} (ZMod (ℓ ^ k)))).app
           (representationLevelSheaf B X x e₀
             ((Units.map (coefficientMatrixRingHom b m).toMonoidHom).comp σ) hρ k).obj) z := by
     refine (congrArg ΦZ.inv (e1.trans ?_)).trans (Iso.hom_inv_id_apply ΦZ _)
     exact (congrArg _ e3.symm).trans e2.symm
   change ((representationLevelStalkIso B X x _ hρ t k).hom (ΦZ.inv (Φ₁.hom
-    (((geometricPointStalkMap B X.obj X.property a (ModuleCat.{u + 1} (coeffLevelRing ℓ O k))).app
+    (((AlgebraicGeometry.geometricPointStalkMap B X.obj X.property a (ModuleCat.{u + 1} (coeffLevelRing ℓ O k))).app
       (coeffLevelStacksSheaf b B X x σ hρ k).obj).hom v)))).down = _
   rw [e4]
   exact representationLevelStalkIso_geometricPointStalkMap B X x _ hρ t a g hg k z
 
 /-- **The stalk of the `Λ'_k`-sheaf is `(Λ'_k)^m`, linearly over `Λ'_k`**, along a path `t`. -/
-public theorem exists_coeffLevelStalkLinearEquiv {s : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x) (k : ℕ) :
-    ∃ L : (etaleStalk B X.obj X.property s (coeffLevelStacksSheaf b B X x σ hρ k).obj :
+public theorem exists_coeffLevelStalkLinearEquiv {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x) (k : ℕ) :
+    ∃ L : (AlgebraicGeometry.etaleStalk B X.obj X.property s (coeffLevelStacksSheaf b B X x σ hρ k).obj :
         ModuleCat.{u + 1} (coeffLevelRing ℓ O k)) ≃ₗ[coeffLevelRing ℓ O k]
           (Fin m → coeffLevelRing ℓ O k),
       ∀ v, L v = coeffLevelVecEquiv ℓ b m k ((coeffLevelStalkIso b B X x σ hρ t k).hom v).down := by
   have hb := ConcreteCategory.bijective_of_isIso (coeffLevelStalkIso b B X x σ hρ t k).hom
-  let Ψ : (etaleStalk B X.obj X.property s (coeffLevelStacksSheaf b B X x σ hρ k).obj :
+  let Ψ : (AlgebraicGeometry.etaleStalk B X.obj X.property s (coeffLevelStacksSheaf b B X x σ hρ k).obj :
       ModuleCat.{u + 1} (coeffLevelRing ℓ O k)) →+ (Fin (m * d) → ZMod (ℓ ^ k)) :=
     { toFun := fun v => ((coeffLevelStalkIso b B X x σ hρ t k).hom v).down
       map_zero' := congrArg ULift.down ((coeffLevelStalkIso b B X x σ hρ t k).hom.hom.map_zero)
@@ -154,30 +154,30 @@ public theorem exists_coeffLevelStalkLinearEquiv {s : GeometricPoint X.obj}
 
 /-- **The `Λ'_k`-trace of an endomorphism `a` of the geometric point on the stalk of the
 `Λ'_k`-sheaf is the image of `tr σ(g)`.** -/
-public theorem trace_geometricPointStalkMap_coeffLevelStacksSheaf {s : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x) (a : GeometricPoint.Hom s s)
-    (g : EtaleFundamentalGroup X.obj s) (hg : g.asIso.hom = finiteEtaleFiberMap a) (k : ℕ) :
+public theorem trace_geometricPointStalkMap_coeffLevelStacksSheaf {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x) (a : AlgebraicGeometry.GeometricPoint.Hom s s)
+    (g : AlgebraicGeometry.EtaleFundamentalGroup X.obj s) (hg : g.asIso.hom = AlgebraicGeometry.finiteEtaleFiberMap a) (k : ℕ) :
     LinearMap.trace (coeffLevelRing ℓ O k)
-        (etaleStalk B X.obj X.property s (coeffLevelStacksSheaf b B X x σ hρ k).obj :
+        (AlgebraicGeometry.etaleStalk B X.obj X.property s (coeffLevelStacksSheaf b B X x σ hρ k).obj :
           ModuleCat.{u + 1} (coeffLevelRing ℓ O k))
-        ((geometricPointStalkMap B X.obj X.property a
+        ((AlgebraicGeometry.geometricPointStalkMap B X.obj X.property a
             (ModuleCat.{u + 1} (coeffLevelRing ℓ O k))).app
           (coeffLevelStacksSheaf b B X x σ hρ k).obj).hom =
-      coeffLevelRing.of ℓ O k (σ (etaleFundamentalGroupMulEquiv t g)).val.trace := by
+      coeffLevelRing.of ℓ O k (σ (AlgebraicGeometry.etaleFundamentalGroupMulEquiv t g)).val.trace := by
   obtain ⟨L, hL⟩ := exists_coeffLevelStalkLinearEquiv b B X x σ hρ t k
-  let φ : (etaleStalk B X.obj X.property s (coeffLevelStacksSheaf b B X x σ hρ k).obj :
+  let φ : (AlgebraicGeometry.etaleStalk B X.obj X.property s (coeffLevelStacksSheaf b B X x σ hρ k).obj :
       ModuleCat.{u + 1} (coeffLevelRing ℓ O k)) →ₗ[coeffLevelRing ℓ O k]
-        (etaleStalk B X.obj X.property s (coeffLevelStacksSheaf b B X x σ hρ k).obj :
+        (AlgebraicGeometry.etaleStalk B X.obj X.property s (coeffLevelStacksSheaf b B X x σ hρ k).obj :
           ModuleCat.{u + 1} (coeffLevelRing ℓ O k)) :=
-    ((geometricPointStalkMap B X.obj X.property a (ModuleCat.{u + 1} (coeffLevelRing ℓ O k))).app
+    ((AlgebraicGeometry.geometricPointStalkMap B X.obj X.property a (ModuleCat.{u + 1} (coeffLevelRing ℓ O k))).app
       (coeffLevelStacksSheaf b B X x σ hρ k).obj).hom
   have hφ : ∀ v, (coeffLevelStalkIso b B X x σ hρ t k).hom (φ v) =
       (coeffLevelStalkIso b B X x σ hρ t k).hom
-        (((geometricPointStalkMap B X.obj X.property a
+        (((AlgebraicGeometry.geometricPointStalkMap B X.obj X.property a
             (ModuleCat.{u + 1} (coeffLevelRing ℓ O k))).app
           (coeffLevelStacksSheaf b B X x σ hρ k).obj).hom v) := fun v => rfl
   have hconj : L.conj φ =
-      ((σ (etaleFundamentalGroupMulEquiv t g)).val.map (coeffLevelRing.of ℓ O k)).mulVecLin := by
+      ((σ (AlgebraicGeometry.etaleFundamentalGroupMulEquiv t g)).val.map (coeffLevelRing.of ℓ O k)).mulVecLin := by
     refine LinearMap.ext fun w => ?_
     obtain ⟨v, rfl⟩ := L.surjective w
     rw [LinearEquiv.conj_apply_apply, LinearEquiv.symm_apply_apply, Matrix.mulVecLin_apply, hL, hL,
@@ -192,8 +192,8 @@ end Stalks
 
 section Comparison
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (R : Type) [CommRing R]
-  (G : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} R))
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (R : Type) [CommRing R]
+  (G : Sheaf (topology B X.obj X.property) (ModuleCat.{u + 1} R))
   (xc : X.obj) [Finite (X.obj.residueField xc)] {k : Type u} [Field k] [Fintype k]
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime]
   [CharP kbar p]
@@ -206,26 +206,26 @@ geometric point over `y`, intertwining `frobeniusPointHom X x` with the geometri
 @[sga "4½ Rapport 1.5"]
 public theorem exists_etaleStalk_iso_frobenius_comm (hcard : Fintype.card k = p ^ q)
     (y : Spec (.of k) ⟶ X.obj)
-    (θ : GeometricPoint.Hom (rationalGeometricPoint kbar y) (geometricPointAt X.obj xc))
+    (θ : AlgebraicGeometry.GeometricPoint.Hom (rationalGeometricPoint kbar y) (geometricPointAt X.obj xc))
     (hres : Nat.card (X.obj.residueField xc) = Fintype.card k) :
-    ∃ e : etaleStalk B X.obj X.property (geometricPointAt X.obj xc) G.obj ≅
+    ∃ e : AlgebraicGeometry.etaleStalk B X.obj X.property (geometricPointAt X.obj xc) G.obj ≅
         (rationalPointStalkFunctor R kbar y).obj
-          ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} R)).functor.obj G),
-      (geometricPointStalkMap B X.obj X.property (frobeniusPointHom X.obj xc)
+          ((sheafEquiv B X.obj X.property (ModuleCat.{u + 1} R)).functor.obj G),
+      (AlgebraicGeometry.geometricPointStalkMap B X.obj X.property (frobeniusPointHom X.obj xc)
           (ModuleCat.{u + 1} R)).app
           G.obj ≫ e.hom =
         e.hom ≫ (geometricFrobeniusStalkFunctor (ModuleCat.{u + 1} R) kbar p q hcard y).app
-          ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} R)).functor.obj G) := by
-  have := smallEtalePointHom_isIso X.obj θ
+          ((sheafEquiv B X.obj X.property (ModuleCat.{u + 1} R)).functor.obj G) := by
+  have := AlgebraicGeometry.smallEtalePointHom_isIso X.obj θ
   let e₁ :=
-    ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X R (geometricPointAt X.obj xc)).app G).symm
-  let e₂ := (GrothendieckTopology.Point.sheafFiberIsoOfIso (A := ModuleCat.{u + 1} R)
-      (asIso (smallEtalePointHom X.obj θ))).app
-        ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} R)).functor.obj G)
+    ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X R (geometricPointAt X.obj xc)).app G).symm
+  let e₂ := (CategoryTheory.GrothendieckTopology.Point.sheafFiberIsoOfIso (A := ModuleCat.{u + 1} R)
+      (asIso (AlgebraicGeometry.smallEtalePointHom X.obj θ))).app
+        ((sheafEquiv B X.obj X.property (ModuleCat.{u + 1} R)).functor.obj G)
   have h₁ := congrArg (fun α => α.app G)
-    (sheafEquivCompSheafFiberIso_inv_naturality.{u, u + 1, 0} B X R (frobeniusPointHom X.obj xc))
+    (AlgebraicGeometry.sheafEquivCompSheafFiberIso_inv_naturality.{u, u + 1, 0} B X R (frobeniusPointHom X.obj xc))
   have h₂ := congrArg (fun α => α.app
-      ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} R)).functor.obj G))
+      ((sheafEquiv B X.obj X.property (ModuleCat.{u + 1} R)).functor.obj G))
     (frobeniusStalkFunctor_comm_of_hom_to (ModuleCat.{u + 1} R) X.obj xc kbar p q hcard y θ hres)
   dsimp only [NatTrans.comp_app, Functor.whiskerLeft_app] at h₁ h₂
   exact ⟨e₁ ≪≫ e₂, (CommSq.vert_comp ⟨h₁.symm⟩ ⟨h₂.symm⟩).w⟩
@@ -236,15 +236,15 @@ section LocalTerm
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
-  (σ : EtaleFundamentalGroup X.obj x →* GL (Fin m) O)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
+  (σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin m) O)
   (hρ : Continuous ((Units.map (coefficientMatrixRingHom b m).toMonoidHom).comp σ))
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [IsNoetherian X.obj]
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [AlgebraicGeometry.IsNoetherian X.obj]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
   [QuasiCompact f] [IsSeparated f]
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime]
@@ -258,8 +258,8 @@ omit [QuasiCompact f] [IsSeparated f] [AlgebraicGeometry.IsNoetherian X.obj]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint] in
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint] in
 /-- **The local term at a rational point `y` of the twisted trace formula is the image of
 `tr σ(F_x)`**, `x` the closed point of degree one hit by `y` and `F_x` its geometric Frobenius
 element. -/
@@ -283,17 +283,17 @@ public theorem eval_localTerm_coeffLevelComplex [Module.Finite ℤ_[ℓ] O] (n :
     (coeffLevelStacksSheaf b B X x σ hρ (n + 1)) xc.val kbar p q hcard y.val
     (rationalGeometricPointHom kbar y.val) hres
   have := isIso_coeffLevelStacksSheafHom b B X x σ hρ n
-  let ι : (SmallEtale.sheafEquiv B X.obj X.property
+  let ι : (sheafEquiv B X.obj X.property
         (ModuleCat.{u + 1} (coeffLevelRing ℓ O (n + 1)))).functor.obj
       (coeffLevelStacksSheaf b B X x σ hρ (n + 1)) ≅ coeffLevelEtaleSheaf b B X x e₀ σ hρ n :=
-    (SmallEtale.sheafEquiv B X.obj X.property
+    (sheafEquiv B X.obj X.property
         (ModuleCat.{u + 1} (coeffLevelRing ℓ O (n + 1)))).functor.mapIso
       (asIso (coeffLevelStacksSheafHom b B X x σ hρ n)) ≪≫
-    (SmallEtale.sheafEquiv B X.obj X.property
+    (sheafEquiv B X.obj X.property
         (ModuleCat.{u + 1} (coeffLevelRing ℓ O (n + 1)))).counitIso.app
       (coeffLevelEtaleSheaf b B X x e₀ σ hρ n)
   let e' := e ≪≫ (rationalPointStalkFunctor (coeffLevelRing ℓ O (n + 1)) kbar y.val).mapIso ι
-  have he' : (geometricPointStalkMap B X.obj X.property (frobeniusPointHom X.obj xc.val)
+  have he' : (AlgebraicGeometry.geometricPointStalkMap B X.obj X.property (frobeniusPointHom X.obj xc.val)
       (ModuleCat.{u + 1} (coeffLevelRing ℓ O (n + 1)))).app
         (coeffLevelStacksSheaf b B X x σ hρ (n + 1)).obj ≫ e'.hom =
       e'.hom ≫ (geometricFrobeniusStalkFunctor (ModuleCat.{u + 1} (coeffLevelRing ℓ O (n + 1)))
@@ -301,7 +301,7 @@ public theorem eval_localTerm_coeffLevelComplex [Module.Finite ℤ_[ℓ] O] (n :
     exact (CommSq.vert_comp ⟨he⟩ ⟨((geometricFrobeniusStalkFunctor
       (ModuleCat.{u + 1} (coeffLevelRing ℓ O (n + 1))) kbar p q hcard y.val).naturality
         ι.hom).symm⟩).w
-  let t := (nonempty_finiteEtaleFiberFunctorIso X.obj (geometricPointAt X.obj xc.val) x).some
+  let t := (AlgebraicGeometry.nonempty_finiteEtaleFiberFunctorIso X.obj (geometricPointAt X.obj xc.val) x).some
   obtain ⟨L, -⟩ := exists_coeffLevelStalkLinearEquiv b B X x σ hρ t (n + 1)
   let eL := (e'.toLinearEquiv.symm.trans L).symm
   have : Module.Free (coeffLevelRing ℓ O (n + 1))
@@ -317,11 +317,11 @@ public theorem eval_localTerm_coeffLevelComplex [Module.Finite ℤ_[ℓ] O] (n :
   have hg := inv_localElement_hom x xc t
   refine (trace_geometricPointStalkMap_coeffLevelStacksSheaf b B X x σ hρ t
     (frobeniusPointHom X.obj xc.val) _ hg (n + 1)).trans ?_
-  have hel : etaleFundamentalGroupMulEquiv t (frobeniusDataOfPath x xc t).localElement⁻¹ =
-      (frobeniusDataOfPath x xc t).element⁻¹ := MulEquiv.map_inv (etaleFundamentalGroupMulEquiv t) _
+  have hel : AlgebraicGeometry.etaleFundamentalGroupMulEquiv t (frobeniusDataOfPath x xc t).localElement⁻¹ =
+      (frobeniusDataOfPath x xc t).element⁻¹ := MulEquiv.map_inv (AlgebraicGeometry.etaleFundamentalGroupMulEquiv t) _
   exact congrArg (fun g => coeffLevelRing.of ℓ O (n + 1) (σ g).val.trace) hel
 
-variable (J : CompactificationOf (Over.mk f)) [Algebra.IsAlgebraic k kbar] [CharP k p]
+variable (J : AlgebraicGeometry.CompactificationOf (Over.mk f)) [Algebra.IsAlgebraic k kbar] [CharP k p]
 
 /-- **The trace formula at the `n`-th level of `ℱ_ρ`, twisted by `c ∈ O`, with explicit local
 terms**: for `X` of dimension at most one over `k` and `ℓ ≠ p`, `RΓ_c(X_k̄, ℱ_{ρ,n})` is perfect

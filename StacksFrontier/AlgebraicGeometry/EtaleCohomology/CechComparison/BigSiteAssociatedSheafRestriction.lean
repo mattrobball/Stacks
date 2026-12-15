@@ -85,18 +85,19 @@ part the source delimits, and this file is in any case only the degree-zero inpu
 * [Stacks Project, Tag 070S](https://stacks.math.columbia.edu/tag/070S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Adequate
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry
 
-variable (S : Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent] (τ : CoveringTopology)
-  (B : BigSite.{u} τ) (hS : S.size < cutoff τ B)
+variable (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent] (τ : CoveringTopology)
+  (B : BigSite.{u} τ) (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B)
 
 /-- **`Fᵃ` as an abelian sheaf on a localized big `τ`-site of `S`**, obtained by restricting
 `AlgebraicGeometry.fpqcOverAssociatedSheaf` along `AlgebraicGeometry.overToSlice`.  Its value at
@@ -106,7 +107,7 @@ This is the sheaf whose higher cohomology on affine objects vanishes by
 `AlgebraicGeometry.isZero_sheafCohomology_succ_overAffine`. -/
 public abbrev bigOverAssociatedSheaf : Sheaf (overTopology τ B S hS) AddCommGrpCat.{u} :=
   ((overToSlice τ B S hS).sheafPushforwardContinuous AddCommGrpCat.{u}
-    (overTopology τ B S hS) (Scheme.fpqcTopology.{u}.over S)).obj (fpqcOverAssociatedSheaf S F)
+    (overTopology τ B S hS) (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S)).obj (fpqcOverAssociatedSheaf S F)
 
 /-- **The direct image `ε_*` of abelian sheaves along `ε : (Sch/S)_τ ⟶ S_Zar`**, as the sheaf
 pushforward along the continuous functor `Stacks.Adequate.opensBelowToOver`, with coefficients at
@@ -128,15 +129,15 @@ section before pulling it back changes nothing — and
 `AlgebraicGeometry.pullbackSectionsMap_pullbackSectionHom` — the presheaf of 03DS carries
 pullbacks of sections to pullbacks of sections. -/
 public def bigOverSectionsUnit :
-    Scheme.Modules.presheaf F ⟶
+    AlgebraicGeometry.Scheme.Modules.presheaf F ⟶
       (opensBelowToOver (κ := cutoff τ B) hS).op ⋙ (overToSlice τ B S hS).op ⋙
         quasiCoherentPresheafFunctor S F where
-  app V := pullbackSectionHom (Scheme.Opens.ι V.unop) F V.unop ⊤
+  app V := pullbackSectionHom (AlgebraicGeometry.Scheme.Opens.ι V.unop) F V.unop ⊤
     (Scheme.Opens.top_le_ι_preimage le_rfl)
   naturality {U V} h := by
     ext a
     have hUV : V.unop ≤ U.unop := leOfHom h.unop
-    refine Eq.trans (pullbackSectionHom_map (Scheme.Opens.ι V.unop) F U.unop V.unop hUV ⊤
+    refine Eq.trans (pullbackSectionHom_map (AlgebraicGeometry.Scheme.Opens.ι V.unop) F U.unop V.unop hUV ⊤
       (Scheme.Opens.top_le_ι_preimage le_rfl) (Scheme.Opens.top_le_ι_preimage hUV) a) ?_
     exact (pullbackSectionsMap_pullbackSectionHom F
       ((overToSlice τ B S hS).map ((opensBelowToOver (κ := cutoff τ B) hS).map h.unop))
@@ -148,7 +149,7 @@ pulls a section back to the open subscheme. -/
 @[simp]
 public theorem bigOverSectionsUnit_app (V : (S.Opens)ᵒᵖ) :
     (bigOverSectionsUnit S F τ B hS).app V =
-      pullbackSectionHom (Scheme.Opens.ι V.unop) F V.unop ⊤
+      pullbackSectionHom (AlgebraicGeometry.Scheme.Opens.ι V.unop) F V.unop ⊤
         (Scheme.Opens.top_le_ι_preimage le_rfl) :=
   rfl
 
@@ -178,3 +179,4 @@ public def bigOverSectionsUnitIso :
 end AlgebraicGeometry
 
 end
+end Stacks

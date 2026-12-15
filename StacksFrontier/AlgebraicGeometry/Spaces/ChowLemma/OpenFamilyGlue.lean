@@ -42,15 +42,17 @@ morphism into a sheaf glues along such a family. Applied to the `d` opens `gᵢ�
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Family
 
@@ -164,7 +166,7 @@ end Family
 
 section UnionPreimage
 
-variable (Z : BigFppfOver B S hS) {Y : Scheme.{u}} {n : ℕ}
+variable (Z : BigFppfOver B S hS) {Y : AlgebraicGeometry.Scheme.{u}} {n : ℕ}
     (g : Fin n → (Z.left.obj ⟶ Y)) (W : Y.Opens)
 
 /-- The `d` opens `gᵢ⁻¹(W)` of `AlgebraicGeometry.Space.unionPreimageObj`, reindexed by
@@ -189,7 +191,7 @@ theorem ofArrows_uliftUnionPreimageIncl_mem_topology :
   rw [show (BigFppfOver.toScheme B S hS).map (uliftUnionPreimageIncl B S hS Z g W ⟨i⟩) =
     Z.left.obj.homOfLE (preimage_le_unionPreimageOpens B S hS Z g W i) from rfl]
   exact Subtype.ext (congrArg Subtype.val
-    (Scheme.homOfLE_apply' (preimage_le_unionPreimageOpens B S hS Z g W i) x.val hi))
+    (AlgebraicGeometry.Scheme.homOfLE_apply' (preimage_le_unionPreimageOpens B S hS Z g W i) x.val hi))
 
 /-- A family of morphisms from the `d` opens `gᵢ⁻¹(W)` into an algebraic space `X` which agree on
 every common refinement glues to a unique morphism `X' ⟶ X` out of
@@ -216,3 +218,4 @@ end UnionPreimage
 end AlgebraicGeometry.Space
 
 end
+end Stacks

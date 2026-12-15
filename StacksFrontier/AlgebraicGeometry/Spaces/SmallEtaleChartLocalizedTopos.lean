@@ -40,9 +40,10 @@ an equivalence of topoi whose composite with the localization morphism is the mo
   localization morphism is the morphism of small étale ringed topoi of `U ⟶ X`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u' u
 
@@ -65,8 +66,9 @@ theorem inducedTopology_yonedaCostructuredArrowOverEquiv_inverse {C : Type u'} [
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 attribute [local instance] smallEtaleTopology_subcanonical
@@ -84,7 +86,7 @@ noncomputable def chartElementEquivalence (U : SmallEtale B S hS X.obj) :
     SmallEtale B S hS (chartSpace B S hS X U).obj ≌
       RingedSite.elementSite (smallEtaleRingedTopos B S hS X) (chartSheaf B S hS X U) :=
   (SmallEtale.chartLocalizationEquivalence B S hS X.obj U).trans
-    (yonedaCostructuredArrowOverEquiv U).symm
+    (CategoryTheory.yonedaCostructuredArrowOverEquiv U).symm
 
 /-- The equivalence of sites followed by the projection of the site of elements is
 postcomposition with the structure morphism of the chart. -/
@@ -110,10 +112,10 @@ theorem chartElementEquivalence_inducedTopology (U : SmallEtale B S hS X.obj) :
     (G := SmallEtale.chartLocalization B S hS X.obj U)
     (K := (SmallEtale.topology B S hS X.obj).over U) R
   refine h1.trans (Iff.trans ?_ h2.symm)
-  rw [← inducedTopology_yonedaCostructuredArrowOverEquiv_inverse,
+  rw [← CategoryTheory.inducedTopology_yonedaCostructuredArrowOverEquiv_inverse,
     Functor.mem_inducedTopology_iff_of_isCoverDense]
   exact Iff.of_eq (congrArg (· ∈ _) (Sieve.functorPushforward_comp
-    (SmallEtale.chartLocalization B S hS X.obj U) (yonedaCostructuredArrowOverEquiv U).inverse R))
+    (SmallEtale.chartLocalization B S hS X.obj U) (CategoryTheory.yonedaCostructuredArrowOverEquiv U).inverse R))
 
 /-- The equivalence of sites of a chart with the site of elements is a dense subsite inclusion. -/
 theorem isDenseSubsite_chartElementEquivalence (U : SmallEtale B S hS X.obj) :
@@ -246,3 +248,4 @@ noncomputable def chartLocalizationHom_fullyFaithful (U : SmallEtale B S hS X.ob
 end AlgebraicGeometry.Space
 
 end
+end Stacks

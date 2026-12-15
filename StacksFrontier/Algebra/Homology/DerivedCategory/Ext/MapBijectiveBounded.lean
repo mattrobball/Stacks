@@ -48,6 +48,7 @@ hypothesis.
 * [Stacks Project, Tag 0G2H](https://stacks.math.columbia.edu/tag/0G2H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
@@ -55,6 +56,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
 universe t t' w w' v v' u u'
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u} [Category.{v} 𝒞] [Abelian 𝒞] {𝒟 : Type u'} [Category.{v'} 𝒟] [Abelian 𝒟]
   (Φ : 𝒞 ⥤ 𝒟) [Φ.Additive] [PreservesFiniteLimits Φ] [PreservesFiniteColimits Φ]
@@ -101,7 +103,7 @@ public lemma bijective_mapExtAddHom_of_boundedFullyFaithful
     obtain ⟨⟨a, ha⟩, ⟨b, hb⟩⟩ := hsingle Y
     exact ⟨⟨a - (n : ℤ), DerivedCategory.TStructure.t.isGE_shift _ a _ _ (by lia)⟩,
       ⟨b - (n : ℤ), DerivedCategory.TStructure.t.isLE_shift _ b _ _ (by lia)⟩⟩
-  have hmap := Φ.bijective_mapDerivedCategory_map_of_bounded (hsingle X) hYb
+  have hmap := (bijective_mapDerivedCategory_map_of_bounded Φ (hsingle X) hYb)
   set α : Φ.mapDerivedCategory.obj ((DerivedCategory.singleFunctor 𝒞 0).obj X) ≅
       (DerivedCategory.singleFunctor 𝒟 0).obj (Φ.obj X) :=
     (Φ.mapDerivedCategorySingleFunctor 0).app X with hα
@@ -128,3 +130,4 @@ public lemma bijective_mapExtAddHom_of_boundedFullyFaithful
 end CategoryTheory.Functor
 
 end
+end Stacks

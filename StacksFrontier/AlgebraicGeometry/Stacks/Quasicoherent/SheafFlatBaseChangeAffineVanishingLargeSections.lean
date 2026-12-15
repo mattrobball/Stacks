@@ -42,17 +42,19 @@ No `@[stacks]` attribute is claimed: these are helpers of Stacks 0771 at module 
 * [Stacks Project, Tag 03F9](https://stacks.math.columbia.edu/tag/03F9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
@@ -74,16 +76,16 @@ cartesian on flat affine arrows. -/
 theorem isZero_rightDerived_sheafSections_of_isCartesianOnFlatAffineArrows_succ
     (F : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS p hp B.topology le_rfl))
     (hF : IsCartesianOnFlatAffineArrows.{u, u + 1, u, u} B S hS p hp B.topology le_rfl F.val)
-    (x : 𝒳) (hx : IsAffine ((toScheme B S hS p).obj x)) (n : ℕ) (hn : 0 < n) :
+    (x : 𝒳) (hx : AlgebraicGeometry.IsAffine ((toScheme B S hS p).obj x)) (n : ℕ) (hn : 0 < n) :
     IsZero ((((sheafSections (associatedTopology B S hS p B.topology)
       AddCommGrpCat.{u + 1}).obj (op x)).rightDerived n).obj
         ((SheafOfModules.toSheaf.{u + 1} _).obj F)) := by
   classical
   have : HasPullbacks 𝒳 := hasPullbacks_fibred B S hS p hp
   let J := associatedTopology B S hS p B.topology
-  let Bset : Set 𝒳 := {y | IsAffine ((toScheme B S hS p).obj y)}
+  let Bset : Set 𝒳 := {y | AlgebraicGeometry.IsAffine ((toScheme B S hS p).obj y)}
   let Cov : ∀ y : 𝒳, Set {𝒰 : PreZeroHypercover.{u} y // 𝒰.sieve₀ ∈ J y} := fun y ↦
-    {𝒰 | ∃ hy : IsAffine ((toScheme B S hS p).obj y),
+    {𝒰 | ∃ hy : AlgebraicGeometry.IsAffine ((toScheme B S hS p).obj y),
       @IsStandardCovering .fppf _ hy _ (fun i ↦ (toScheme B S hS p).obj (𝒰.val.X i))
         (fun i ↦ (toScheme B S hS p).map (𝒰.val.f i))}
   have hProducts : ∀ {y : 𝒳} (𝒰 : {𝒰 : PreZeroHypercover.{u} y // 𝒰.sieve₀ ∈ J y}),
@@ -97,20 +99,20 @@ theorem isZero_rightDerived_sheafSections_of_isCartesianOnFlatAffineArrows_succ
     have hstd := h𝒰.2
     refine ⟨hy, fun i ↦ hstd.affine_source i, fun m i ↦ ?_⟩
     have := hProducts 𝒰 h𝒰
-    have : MorphismProperty.IsStableUnderComposition @IsAffineHom :=
+    have : MorphismProperty.IsStableUnderComposition @AlgebraicGeometry.IsAffineHom :=
       ⟨fun _ _ hf hg ↦ by have := hf; have := hg; infer_instance⟩
-    have : MorphismProperty.RespectsIso @IsAffineHom :=
+    have : MorphismProperty.RespectsIso @AlgebraicGeometry.IsAffineHom :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
-    have haff := prop_toScheme_map_cechProduct_hom B S hS p hp @IsAffineHom 𝒰.val
+    have haff := prop_toScheme_map_cechProduct_hom B S hS p hp @AlgebraicGeometry.IsAffineHom 𝒰.val
       (fun j ↦ by have := hstd.affine_source j; infer_instance) m i
-    exact isAffine_of_isAffineHom
+    exact AlgebraicGeometry.isAffine_of_isAffineHom
       ((toScheme B S hS p).map (∏ᶜ (fun a ↦ Over.mk (𝒰.val.f (i a)))).hom)
   · intro y hy R hR
-    have : IsAffine ((toScheme B S hS p).obj y) := hy
+    have : AlgebraicGeometry.IsAffine ((toScheme B S hS p).obj y) := hy
     obtain ⟨𝒰, h𝒰J, hstd, hle⟩ := exists_standardFppfFamily_le_of_mem_fppf B S hS p hp hR
     exact ⟨⟨𝒰, h𝒰J⟩, ⟨hy, hstd⟩, hle⟩
   · intro y 𝒰 h𝒰 m hm
-    have : IsAffine ((toScheme B S hS p).obj y) := h𝒰.1
+    have : AlgebraicGeometry.IsAffine ((toScheme B S hS p).obj y) := h𝒰.1
     have := hProducts 𝒰 h𝒰
     exact isZero_cechCohomology_of_isCartesianOnFlatAffineArrows.{u, u + 1, u, u} B S hS p hp
       B.topology le_rfl F.val hF 𝒰.val h𝒰.2 m hm
@@ -123,7 +125,7 @@ theorem isZero_rightDerived_sheafSections_of_sheafFlatBaseChange_succ
     (F : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS p hp B.topology le_rfl))
     (hF : IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, u + 1, u, u + 1}
       B E h S hS p hp F.val)
-    (x : 𝒳) (hx : IsAffine ((toScheme B S hS p).obj x)) (n : ℕ) (hn : 0 < n) :
+    (x : 𝒳) (hx : AlgebraicGeometry.IsAffine ((toScheme B S hS p).obj x)) (n : ℕ) (hn : 0 < n) :
     IsZero ((((sheafSections (associatedTopology B S hS p B.topology)
       AddCommGrpCat.{u + 1}).obj (op x)).rightDerived n).obj
         ((SheafOfModules.toSheaf.{u + 1} _).obj F)) :=
@@ -136,3 +138,4 @@ theorem isZero_rightDerived_sheafSections_of_sheafFlatBaseChange_succ
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -225,7 +225,7 @@ public theorem completionFullyFaithful_of_depth (A : Type u) [CommRing A] [IsNoe
   have hHfree : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (internalHomCoherent (complementZeroLocus A a : Scheme) P Q).obj :=
     Stacks.AlgebraicGeometry.SheafHomLocallyFree.isFiniteLocallyFree_internalHomCoherent P Q hP hQ
-  have : _root_.SheafOfModules.IsCoherent
+  have : Root.SheafOfModules.IsCoherent
       (R := (AlgebraicGeometry.zeroLocusCompl (A := CommRingCat.of A) a).toScheme.ringCatSheaf)
       (internalHomCoherent (complementZeroLocus A a : Scheme) P Q).obj :=
     (internalHomCoherent (complementZeroLocus A a : Scheme) P Q).property
@@ -235,9 +235,9 @@ public theorem completionFullyFaithful_of_depth (A : Type u) [CommRing A] [IsNoe
       (A := CommRingCat.of A) a (internalHomCoherent (complementZeroLocus A a : Scheme) P Q).obj
   have := hMfin
   -- Hence `M_f` is a finite locally free `A_f`-module.
-  have hres : Scheme.Modules.IsFiniteLocallyFree
+  have hres : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree
       ((tilde M).restrict (AlgebraicGeometry.zeroLocusCompl (A := CommRingCat.of A) a).ι) :=
-    (Scheme.Modules.isFiniteLocallyFree_iff _).2
+    (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).2
       (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso eM.symm (h := hHfree))
   have hfree :=
     Module.isFiniteLocallyFree_localization_away_of_mem_of_isFiniteLocallyFree_zeroLocusCompl

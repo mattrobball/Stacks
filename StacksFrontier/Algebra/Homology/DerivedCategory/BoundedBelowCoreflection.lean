@@ -84,14 +84,16 @@ determined up to unique isomorphism by the comparison functor itself.
 * [Stacks Project, Tag 08J5](https://stacks.math.columbia.edu/tag/08J5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-  CategoryTheory.Triangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+  _root_.CategoryTheory.Triangulated
 
 universe v u v' u'
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-! ### Exact functors and boundedness below -/
 
@@ -108,25 +110,25 @@ theorem isGE_obj_mapDerivedCategory (X : DerivedCategory C) (n : ℤ) (hX : X.Is
   rw [DerivedCategory.isGE_iff]
   intro i hi
   exact (F.map_isZero ((DerivedCategory.isGE_iff X n).1 hX i hi)).of_iso
-    ((F.mapDerivedCategoryHomologyIso i).app X)
+    (((mapDerivedCategoryHomologyIso F i)).app X)
 
 /-- **An exact functor preserves boundedness below on `D⁺`.** -/
 theorem isGE_mapDerivedCategoryPlus_obj (X : DerivedCategory.Plus C) (n : ℤ) (hX : X.IsGE n) :
-    (F.mapDerivedCategoryPlus.obj X).IsGE n := by
+    ((mapDerivedCategoryPlus F).obj X).IsGE n := by
   rw [← DerivedCategory.Plus.isGE_ι_obj_iff]
   exact isGE_obj_mapDerivedCategory F _ n ((DerivedCategory.Plus.isGE_ι_obj_iff X n).2 hX)
 
 /-- The action of an exact functor on the bounded below derived category commutes with the
 shift, being the lift of a shift-compatible functor through a shift-stable subcategory. -/
 noncomputable instance commShift_mapDerivedCategoryPlus :
-    (F.mapDerivedCategoryPlus).CommShift ℤ := by
+    ((mapDerivedCategoryPlus F)).CommShift ℤ := by
   dsimp only [Functor.mapDerivedCategoryPlus]
   infer_instance
 
 /-- The action of an exact functor on the bounded below derived category is triangulated, being
 the lift of a triangulated functor through a triangulated subcategory. -/
 instance isTriangulated_mapDerivedCategoryPlus :
-    (F.mapDerivedCategoryPlus).IsTriangulated := by
+    ((mapDerivedCategoryPlus F)).IsTriangulated := by
   dsimp only [Functor.mapDerivedCategoryPlus]
   infer_instance
 
@@ -135,17 +137,18 @@ end Exact
 end CategoryTheory.Functor
 
 namespace DerivedCategory.Plus
+open scoped _root_.DerivedCategory _root_.DerivedCategory.Plus
 
 /-! ### Dévissage of a natural transformation on the bounded below derived category -/
 
 section Devissage
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory C]
-  {H₁ H₂ : Plus C ⥤ Plus C} [H₁.CommShift ℤ] [H₂.CommShift ℤ]
+  {H₁ H₂ : _root_.DerivedCategory.Plus C ⥤ _root_.DerivedCategory.Plus C} [H₁.CommShift ℤ] [H₂.CommShift ℤ]
   [H₁.IsTriangulated] [H₂.IsTriangulated] (η : H₁ ⟶ H₂) [NatTrans.CommShift η ℤ]
 
 /-- The objects of `D⁺(C)` at which `η` is invertible. -/
-private abbrev plusIsoLocus : ObjectProperty (Plus C) := fun K ↦ IsIso (η.app K)
+private abbrev plusIsoLocus : ObjectProperty (_root_.DerivedCategory.Plus C) := fun K ↦ IsIso (η.app K)
 
 private instance plusIsoLocus_isTriangulated : (plusIsoLocus η).IsTriangulated :=
   Stacks.DerivedCategoryComparisons.isIso_app_isTriangulated H₁ H₂ η
@@ -157,32 +160,32 @@ private instance plusIsoLocus_isClosedUnderIsomorphisms :
 /-- **Invertibility on an object of `C` placed in degree zero gives invertibility on it placed
 in any degree.** -/
 theorem isIso_app_singleFunctor_obj_plus (M : C) (q : ℤ)
-    (hM : IsIso (η.app ((singleFunctor C 0).obj M))) :
-    IsIso (η.app ((singleFunctor C q).obj M)) :=
+    (hM : IsIso (η.app ((_root_.DerivedCategory.Plus.singleFunctor C 0).obj M))) :
+    IsIso (η.app ((_root_.DerivedCategory.Plus.singleFunctor C q).obj M)) :=
   prop_singleFunctor_obj (plusIsoLocus η) M q hM
 
 /-- **The bounded case of the dévissage on `D⁺(C)`.** If `K` has no cohomology outside the
 window `[a, a + n]` and `η` is invertible on each cohomology object of `K` placed in degree
 zero, then `η` is invertible at `K`. -/
 theorem isIso_app_of_isGE_of_isLE_plus (a : ℤ) :
-    ∀ (n : ℕ) (K : Plus C), K.IsGE a → K.IsLE (a + (n : ℤ)) →
+    ∀ (n : ℕ) (K : _root_.DerivedCategory.Plus C), K.IsGE a → K.IsLE (a + (n : ℤ)) →
       (∀ q : ℤ, a ≤ q → q ≤ a + (n : ℤ) →
-        IsIso (η.app ((singleFunctor C 0).obj ((homologyFunctor C q).obj K)))) →
+        IsIso (η.app ((_root_.DerivedCategory.Plus.singleFunctor C 0).obj ((_root_.DerivedCategory.Plus.homologyFunctor C q).obj K)))) →
       IsIso (η.app K) :=
   prop_of_isGE_of_isLE (plusIsoLocus η) a
 
 omit [H₁.CommShift ℤ] [H₂.CommShift ℤ] [H₁.IsTriangulated] [H₂.IsTriangulated]
   [NatTrans.CommShift η ℤ] in
 /-- The naturality square of `η` at a morphism `g`, read on cohomology in a fixed degree. -/
-private theorem isIso_homologyMap_app_plus_of_isIso {X Y : Plus C} (g : X ⟶ Y) (q : ℤ)
-    (h₁ : IsIso ((homologyFunctor C q).map (H₁.map g)))
-    (h₂ : IsIso ((homologyFunctor C q).map (H₂.map g)))
-    (hX : IsIso ((homologyFunctor C q).map (η.app X))) :
-    IsIso ((homologyFunctor C q).map (η.app Y)) := by
-  have hcomm : (homologyFunctor C q).map (H₁.map g) ≫ (homologyFunctor C q).map (η.app Y) =
-      (homologyFunctor C q).map (η.app X) ≫ (homologyFunctor C q).map (H₂.map g) := by
+private theorem isIso_homologyMap_app_plus_of_isIso {X Y : _root_.DerivedCategory.Plus C} (g : X ⟶ Y) (q : ℤ)
+    (h₁ : IsIso ((_root_.DerivedCategory.Plus.homologyFunctor C q).map (H₁.map g)))
+    (h₂ : IsIso ((_root_.DerivedCategory.Plus.homologyFunctor C q).map (H₂.map g)))
+    (hX : IsIso ((_root_.DerivedCategory.Plus.homologyFunctor C q).map (η.app X))) :
+    IsIso ((_root_.DerivedCategory.Plus.homologyFunctor C q).map (η.app Y)) := by
+  have hcomm : (_root_.DerivedCategory.Plus.homologyFunctor C q).map (H₁.map g) ≫ (_root_.DerivedCategory.Plus.homologyFunctor C q).map (η.app Y) =
+      (_root_.DerivedCategory.Plus.homologyFunctor C q).map (η.app X) ≫ (_root_.DerivedCategory.Plus.homologyFunctor C q).map (H₂.map g) := by
     simpa only [Functor.map_comp] using
-      congrArg (fun m ↦ (homologyFunctor C q).map m) (η.naturality g)
+      congrArg (fun m ↦ (_root_.DerivedCategory.Plus.homologyFunctor C q).map m) (η.naturality g)
   exact IsIso.of_isIso_fac_left hcomm
 
 /-- **Invertibility on `D⁺(C)`, from invertibility on the cohomology objects.** Let
@@ -198,34 +201,34 @@ case, while `H₁` and `H₂` of the inclusion `τ_{≤q}K ⟶ K` are both inver
 the third vertex of the truncation triangle lies in `D^{≥q+1}` and both functors keep it there.
 The naturality square of `η` then forces the remaining map. -/
 theorem isIso_app_of_bounded_below
-    (hH₁ : ∀ (L : Plus C) (m : ℤ), L.IsGE m → (H₁.obj L).IsGE m)
-    (hH₂ : ∀ (L : Plus C) (m : ℤ), L.IsGE m → (H₂.obj L).IsGE m)
-    (K : Plus C) (a : ℤ) (hGE : K.IsGE a)
-    (hH : ∀ q : ℤ, IsIso (η.app ((singleFunctor C 0).obj ((homologyFunctor C q).obj K)))) :
+    (hH₁ : ∀ (L : _root_.DerivedCategory.Plus C) (m : ℤ), L.IsGE m → (H₁.obj L).IsGE m)
+    (hH₂ : ∀ (L : _root_.DerivedCategory.Plus C) (m : ℤ), L.IsGE m → (H₂.obj L).IsGE m)
+    (K : _root_.DerivedCategory.Plus C) (a : ℤ) (hGE : K.IsGE a)
+    (hH : ∀ q : ℤ, IsIso (η.app ((_root_.DerivedCategory.Plus.singleFunctor C 0).obj ((_root_.DerivedCategory.Plus.homologyFunctor C q).obj K)))) :
     IsIso (η.app K) := by
-  rw [isIso_iff]
+  rw [_root_.DerivedCategory.Plus.isIso_iff]
   intro q
   by_cases haq : a ≤ q
-  · have hT := TStructure.t.triangleLEGT_distinguished q K
-    have hU : IsIso (η.app ((TStructure.t.truncLE q).obj K)) := by
+  · have hT := _root_.DerivedCategory.Plus.TStructure.t.triangleLEGT_distinguished q K
+    have hU : IsIso (η.app ((_root_.DerivedCategory.Plus.TStructure.t.truncLE q).obj K)) := by
       refine isIso_app_of_isGE_of_isLE_plus η a (q - a).toNat _ inferInstance ?_
         fun p hp₁ hp₂ ↦ ?_
       · rw [show a + ((q - a).toNat : ℤ) = q by omega]
         infer_instance
-      · have hiso : IsIso ((homologyFunctor C p).map ((TStructure.t.truncLEι q).app K)) :=
+      · have hiso : IsIso ((_root_.DerivedCategory.Plus.homologyFunctor C p).map ((_root_.DerivedCategory.Plus.TStructure.t.truncLEι q).app K)) :=
           isIso_homologyMap_truncLEι_app K p q (by omega)
         exact (plusIsoLocus η).prop_of_iso
-          ((singleFunctor C 0).mapIso (asIso ((homologyFunctor C p).map
-            ((TStructure.t.truncLEι q).app K)))).symm (hH p)
-    have hV : ((TStructure.t.truncGT q).obj K).IsGE (q + 1) := inferInstance
-    have key : ∀ (H : Plus C ⥤ Plus C) [H.CommShift ℤ] [H.IsTriangulated],
-        (∀ (L : Plus C) (m : ℤ), L.IsGE m → (H.obj L).IsGE m) →
-        IsIso ((homologyFunctor C q).map (H.map ((TStructure.t.truncLEι q).app K))) :=
+          ((_root_.DerivedCategory.Plus.singleFunctor C 0).mapIso (asIso ((_root_.DerivedCategory.Plus.homologyFunctor C p).map
+            ((_root_.DerivedCategory.Plus.TStructure.t.truncLEι q).app K)))).symm (hH p)
+    have hV : ((_root_.DerivedCategory.Plus.TStructure.t.truncGT q).obj K).IsGE (q + 1) := inferInstance
+    have key : ∀ (H : _root_.DerivedCategory.Plus C ⥤ _root_.DerivedCategory.Plus C) [H.CommShift ℤ] [H.IsTriangulated],
+        (∀ (L : _root_.DerivedCategory.Plus C) (m : ℤ), L.IsGE m → (H.obj L).IsGE m) →
+        IsIso ((_root_.DerivedCategory.Plus.homologyFunctor C q).map (H.map ((_root_.DerivedCategory.Plus.TStructure.t.truncLEι q).app K))) :=
       fun H _ _ hH ↦ isIso_homologyMap_mor₁_of_isGE₃ _ (H.map_distinguished _ hT) q (q + 1)
         (hH _ (q + 1) hV) (by omega)
     have h₁ := key H₁ hH₁
     have h₂ := key H₂ hH₂
-    exact isIso_homologyMap_app_plus_of_isIso η ((TStructure.t.truncLEι q).app K) q h₁ h₂
+    exact isIso_homologyMap_app_plus_of_isIso η ((_root_.DerivedCategory.Plus.TStructure.t.truncLEι q).app K) q h₁ h₂
       inferInstance
   · have hz₁ := hH₁ K a hGE
     have hz₂ := hH₂ K a hGE
@@ -238,7 +241,7 @@ end DerivedCategory.Plus
 
 namespace DerivedCategoryB
 
-open DerivedCategory CategoryTheory.ObjectProperty
+open DerivedCategory _root_.DerivedCategory _root_.CategoryTheory.ObjectProperty
 
 /-! ### The comparison functor `D⁺(ℬ) ⥤ D⁺_ℬ(𝒜)` -/
 
@@ -255,8 +258,8 @@ variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory A]
 theorem derivedCategoryBPlus_obj_mapDerivedCategory (X : Plus P.FullSubcategory) :
     derivedCategoryBPlus P ((Plus.ι ⋙ P.ι.mapDerivedCategory).obj X) := by
   obtain ⟨n, hn⟩ := X.property
-  exact ⟨(isBoundedBelow_iff_exists_isGE _).2 ⟨n, P.ι.isGE_obj_mapDerivedCategory _ n hn⟩,
-    fun m ↦ P.prop_of_iso ((P.ι.mapDerivedCategoryHomologyIso m).app (Plus.ι.obj X)).symm
+  exact ⟨(isBoundedBelow_iff_exists_isGE _).2 ⟨n, (CategoryTheory.Functor.isGE_obj_mapDerivedCategory P.ι _ n hn)⟩,
+    fun m ↦ P.prop_of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso P.ι m)).app (Plus.ι.obj X)).symm
       (P.prop_ι_obj _)⟩
 
 /-- **The comparison functor `D⁺(ℬ) ⥤ D⁺_ℬ(𝒜)`** of [Stacks, Tag 06UP]: the inclusion
@@ -277,7 +280,7 @@ theorem boundedBelowComparison_ι :
 followed by the inclusion of `D⁺(𝒜)` into `D(𝒜)`. -/
 theorem boundedBelowComparison_ι' :
     boundedBelowComparison P ⋙ (derivedCategoryBPlus P).ι =
-      P.ι.mapDerivedCategoryPlus ⋙ Plus.ι :=
+      (CategoryTheory.Functor.mapDerivedCategoryPlus P.ι) ⋙ Plus.ι :=
   rfl
 
 end Comparison
@@ -292,7 +295,7 @@ variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory A]
   [PreservesFiniteLimits P.ι] [PreservesFiniteColimits P.ι]
   [HasDerivedCategory P.FullSubcategory]
   (Ψ : Plus A ⥤ Plus P.FullSubcategory) [Ψ.CommShift ℤ] [Ψ.IsTriangulated]
-  (adj : P.ι.mapDerivedCategoryPlus ⊣ Ψ) [adj.CommShift ℤ]
+  (adj : (CategoryTheory.Functor.mapDerivedCategoryPlus P.ι) ⊣ Ψ) [adj.CommShift ℤ]
   (hΨ : ∀ (L : Plus A) (m : ℤ), L.IsGE m → (Ψ.obj L).IsGE m)
 
 include hΨ
@@ -308,7 +311,7 @@ theorem isIso_unit_of_isIso_app_singleFunctor
     intro K
     obtain ⟨a, ha⟩ := K.property
     exact Plus.isIso_app_of_bounded_below adj.unit (fun L m hL ↦ hL)
-      (fun L m hL ↦ hΨ _ m (P.ι.isGE_mapDerivedCategoryPlus_obj L m hL)) K a
+      (fun L m hL ↦ hΨ _ m ((CategoryTheory.Functor.isGE_mapDerivedCategoryPlus_obj P.ι L m hL))) K a
       ((Plus.isGE_ι_obj_iff K a).1 ha) fun q ↦ hunit _
   exact NatIso.isIso_of_isIso_app _
 
@@ -322,7 +325,7 @@ theorem isIso_counit_app_of_derivedCategoryBPlus
     IsIso (adj.counit.app K) := by
   obtain ⟨a, ha⟩ := K.property
   exact Plus.isIso_app_of_bounded_below adj.counit
-    (fun L m hL ↦ P.ι.isGE_mapDerivedCategoryPlus_obj _ m (hΨ L m hL))
+    (fun L m hL ↦ (CategoryTheory.Functor.isGE_mapDerivedCategoryPlus_obj P.ι _ m (hΨ L m hL)))
     (fun L m hL ↦ hL) K a ((Plus.isGE_ι_obj_iff K a).1 ha) fun q ↦ hcounit _ (hK.2 q)
 
 /-- **[Stacks, Tag 06ZV] in general form: the comparison functor `D⁺(ℬ) ⥤ D⁺_ℬ(𝒜)` is an
@@ -342,13 +345,13 @@ theorem isEquivalence_boundedBelowComparison
     (hcounit : ∀ (M : A), P M → IsIso (adj.counit.app ((Plus.singleFunctor A 0).obj M))) :
     (boundedBelowComparison P).IsEquivalence := by
   have hu : IsIso adj.unit := isIso_unit_of_isIso_app_singleFunctor P Ψ adj hΨ hunit
-  have hff : (P.ι.mapDerivedCategoryPlus).FullyFaithful := adj.fullyFaithfulLOfIsIsoUnit
-  have hfull : (P.ι.mapDerivedCategoryPlus).Full := hff.full
-  have hfaithful : (P.ι.mapDerivedCategoryPlus).Faithful := hff.faithful
+  have hff : ((CategoryTheory.Functor.mapDerivedCategoryPlus P.ι)).FullyFaithful := adj.fullyFaithfulLOfIsIsoUnit
+  have hfull : ((CategoryTheory.Functor.mapDerivedCategoryPlus P.ι)).Full := hff.full
+  have hfaithful : ((CategoryTheory.Functor.mapDerivedCategoryPlus P.ι)).Faithful := hff.faithful
   have h₁ : (Plus.ι ⋙ P.ι.mapDerivedCategory).Full :=
-    show (P.ι.mapDerivedCategoryPlus ⋙ Plus.ι).Full from inferInstance
+    show ((CategoryTheory.Functor.mapDerivedCategoryPlus P.ι) ⋙ Plus.ι).Full from inferInstance
   have h₂ : (Plus.ι ⋙ P.ι.mapDerivedCategory).Faithful :=
-    show (P.ι.mapDerivedCategoryPlus ⋙ Plus.ι).Faithful from inferInstance
+    show ((CategoryTheory.Functor.mapDerivedCategoryPlus P.ι) ⋙ Plus.ι).Faithful from inferInstance
   have hFull : (boundedBelowComparison P).Full := by
     dsimp only [boundedBelowComparison]
     infer_instance
@@ -395,3 +398,4 @@ end Equivalence
 end DerivedCategoryB
 
 end
+end Stacks

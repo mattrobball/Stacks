@@ -98,15 +98,17 @@ without any affineness hypothesis on `formalSpectrum D₃`.
 * [Stacks Project, Tag 0AN0](https://stacks.math.columbia.edu/tag/0AN0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A₁ A₂ A₃ : Type u} [CommRing A₁] [CommRing A₂] [CommRing A₃]
   [TopologicalSpace A₁] [TopologicalSpace A₂] [TopologicalSpace A₃]
 
@@ -153,24 +155,24 @@ def ContinuousHom.comp (hw₂ : TopologicalRing.IsWeaklyAdmissible A₂)
       refine Ideal.Quotient.ringHom_ext ?_
       ext a
       rfl
-    calc Spec.map (CommRingCat.ofHom
+    calc AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Ideal.quotientMap K.val (q.toRingHom.comp r.toRingHom) h)) ≫ D₃.overS J
-        = Spec.map (CommRingCat.ofHom
+        = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
               (Ideal.quotientMap K.val (q.toRingHom.comp r.toRingHom) h)) ≫
-            Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hMJ)) ≫ D₃.overS M := by
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hMJ)) ≫ D₃.overS M := by
           rw [D₃.compatible M J hMJ]
-      _ = Spec.map (CommRingCat.ofHom
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
               ((Ideal.quotientMap K.val (q.toRingHom.comp r.toRingHom) h).comp
                 (Ideal.Quotient.factor hMJ))) ≫ D₃.overS M := by
-          rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
-      _ = Spec.map (CommRingCat.ofHom ((Ideal.quotientMap K.val q.toRingHom hJ₂).comp
+          rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Ideal.quotientMap K.val q.toRingHom hJ₂).comp
               (Ideal.quotientMap J₂.val r.toRingHom hMJ₂))) ≫ D₃.overS M := by
           rw [he]
-      _ = Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val q.toRingHom hJ₂)) ≫
-            Spec.map (CommRingCat.ofHom
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val q.toRingHom hJ₂)) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom
               (Ideal.quotientMap J₂.val r.toRingHom hMJ₂)) ≫ D₃.overS M := by
-          rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
-      _ = Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val q.toRingHom hJ₂)) ≫
+          rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val q.toRingHom hJ₂)) ≫
             D₂.overS J₂ := by rw [r.overS M J₂ hMJ₂]
       _ = D₁.overS K := q.overS J₂ K hJ₂
 
@@ -328,3 +330,4 @@ end Composition
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

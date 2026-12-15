@@ -37,9 +37,10 @@ instance arguments of `SheafOfModules.IsFiniteLocallyFree` require it.
 * [Stacks Project, Tag 01C6](https://stacks.math.columbia.edu/tag/01C6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
@@ -53,7 +54,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- Lifting the sections of a sheaf of modules into the universe they already live in does not
 change it. -/
 public noncomputable def uliftSelfIso (M : _root_.SheafOfModules.{max u v w} R) :
-    _root_.SheafOfModules.uliftForPresentation.{u, v, w, max u v w, max u v w} M ≅ M :=
+    SheafOfModules.uliftForPresentation.{u, v, w, max u v w, max u v w} M ≅ M :=
   (_root_.SheafOfModules.fullyFaithfulForget R).preimageIso <| PresheafOfModules.isoMk
     (fun U => by
       letI := (M.val.obj U).isModule
@@ -95,10 +96,10 @@ private theorem hasGlobalPresentation_of_coproductIso
     (M : _root_.SheafOfModules.{w} R)
     (N : _root_.SheafOfModules.{max u v w} R) (I : Type w)
     [HasCoproduct (fun _ : I =>
-      _root_.SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w} M)]
+      SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w} M)]
     (e : (∐ fun _ : I =>
-      _root_.SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w} M) ≅ N)
-    (hM : M.HasGlobalPresentation) : N.HasGlobalPresentation := by
+      SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w} M) ≅ N)
+    (hM : (SheafOfModules.HasGlobalPresentation M)) : (SheafOfModules.HasGlobalPresentation N) := by
   classical
   have := Stacks.SheafOfModules.coefficientSheafification.{u, v, max u v w} J
   have := Stacks.SheafOfModules.coefficientLocallyBijective.{u, v, max u v w} J
@@ -203,7 +204,7 @@ private noncomputable def basisEval
     (s : _root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U) ⟶
       F.over U) :
     (X.internalHomSheaf F G).over U ⟶
-      _root_.SheafOfModules.uliftForPresentation.{max u v, v, w, w, max u v w} (G.over U) where
+      SheafOfModules.uliftForPresentation.{max u v, v, w, w, max u v w} (G.over U) where
   val := {
     app V := by
       letI := (((X.internalHomSheaf F G).over U).val.obj V).isModule
@@ -253,9 +254,9 @@ private noncomputable def basisPiIso
     (h : IsColimit (Cofan.mk (F.over U) ι)) :
     (X.internalHomSheaf F G).over U ≅
       ∏ᶜ (fun _ : I =>
-        _root_.SheafOfModules.uliftForPresentation.{max u v, v, w, w, max u v w}
+        SheafOfModules.uliftForPresentation.{max u v, v, w, w, max u v w}
           (G.over U)) := by
-  let L := _root_.SheafOfModules.uliftForPresentation.{max u v, v, w, w, max u v w} (G.over U)
+  let L := SheafOfModules.uliftForPresentation.{max u v, v, w, w, max u v w} (G.over U)
   let e : (X.internalHomSheaf F G).over U ⟶ ∏ᶜ (fun _ : I => L) :=
     Pi.lift (fun i => basisEval X F G (ι i))
   have he (V : (Over U)ᵒᵖ) : IsIso (e.val.app V) := by
@@ -307,12 +308,12 @@ private theorem hasGlobalPresentation_internalHom_over
     (ι : I → (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U) ⟶
       F.over U))
     (h : IsColimit (Cofan.mk (F.over U) ι))
-    (hG : (G.over U).HasGlobalPresentation) :
-    ((X.internalHomSheaf F G).over U).HasGlobalPresentation := by
+    (hG : (SheafOfModules.HasGlobalPresentation (G.over U))) :
+    (SheafOfModules.HasGlobalPresentation ((X.internalHomSheaf F G).over U)) := by
   let : HasFiniteBiproducts
       (_root_.SheafOfModules.{max u v w} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U)) :=
     HasFiniteBiproducts.of_hasFiniteProducts
-  let L := _root_.SheafOfModules.uliftForPresentation.{max u v, v, w, w, max u v w} (G.over U)
+  let L := SheafOfModules.uliftForPresentation.{max u v, v, w, w, max u v w} (G.over U)
   exact SheafOfModules.hasGlobalPresentation_of_coproductIso (G.over U) _ I
     ((biproductIso (fun _ : I => L)).symm ≪≫ (basisPiIso X F G ι h).symm) hG
 
@@ -323,9 +324,9 @@ quasi-coherent. -/
 public theorem internalHomSheaf_isQuasicoherent
     [∀ U : X.C, HasWeakSheafify (X.J.over U) AddCommGrpCat.{w}]
     [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
-    [F.IsQuasicoherentOnSite] [G.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F)] [(SheafOfModules.IsQuasicoherentOnSite G)]
     [SheafOfModules.IsFiniteLocallyFree.{w, v, u} F] :
-    (X.internalHomSheaf F G).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite (X.internalHomSheaf F G)) := by
   classical
   obtain ⟨q, hq, hfin⟩ :=
     (inferInstance : SheafOfModules.IsFiniteLocallyFree F).exists_isFiniteLocallyFreeData
@@ -342,7 +343,7 @@ public theorem internalHomSheaf_isQuasicoherent
   intro U
   let K := Σ W : X.C, (W ⟶ U) × (Σ i : q.I, W ⟶ q.X i)
   choose dI dV df hcov hpres using fun W : X.C =>
-    _root_.SheafOfModules.IsQuasicoherentOnSite.locally_hasGlobalPresentation (M := G) W
+    SheafOfModules.IsQuasicoherentOnSite.locally_hasGlobalPresentation (M := G) W
   let T := Σ k : K, dI k.1
   let V : T → X.C := fun t => dV t.1.1 t.2
   let f : ∀ t : T, V t ⟶ U := fun t => df t.1.1 t.2 ≫ t.1.2.1
@@ -372,3 +373,4 @@ end RingedSite
 end AlgebraicGeometry
 
 end
+end Stacks

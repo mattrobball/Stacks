@@ -55,9 +55,10 @@ of `X` over `k`.
 * [Stacks Project, Tag 0FCY](https://stacks.math.columbia.edu/tag/0FCY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.Ample Stacks.Tag01VMVeryAmple
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjSeparated (isSeparated_toBase)
@@ -66,22 +67,23 @@ open Stacks.Tag01VMRelativeVeryAmple (symAlgebra)
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] [IsAlgClosed k] {X Y : Scheme.{u}}
+variable {k : Type u} [Field k] [IsAlgClosed k] {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Separation of tangent vectors makes a morphism formally unramified.** Let `φ : X ⟶ Y` be a
 morphism of `k`-schemes with `X` locally of finite type over `k`, let `θ : φ^* ℳ ≅ ℒ` and let `ψ`
 be obtained from a family `t` of global sections of `ℳ` by pulling back along `φ` and
 transporting along `θ`. If `ψ` separates the tangent vectors of `X` over `k`, then `φ` is
 formally unramified. -/
-theorem formallyUnramified_of_separatesTangentVectors (f : X ⟶ Y) (p : X ⟶ Spec (.of k))
-    (q : Y ⟶ Spec (.of k)) (h : f ≫ q = p) [LocallyOfFiniteType p]
-    {M : Y.Modules} {L : X.Modules} (θ : (Scheme.Modules.pullback f).obj M ≅ L)
+theorem formallyUnramified_of_separatesTangentVectors (f : X ⟶ Y) (p : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (q : Y ⟶ AlgebraicGeometry.Spec (.of k)) (h : f ≫ q = p) [AlgebraicGeometry.LocallyOfFiniteType p]
+    {M : Y.Modules} {L : X.Modules} (θ : (AlgebraicGeometry.Scheme.Modules.pullback f).obj M ≅ L)
     {V : Type v} {t : V → M.val.obj (op ⊤)} {ψ : V → L.val.obj (op ⊤)}
     (htψ : ∀ v, θ.hom.val.app (op ⊤) (pullbackSectionTop f M (t v)) = ψ v)
-    (htangent : SeparatesTangentVectors p ψ) : FormallyUnramified f := by
+    (htangent : SeparatesTangentVectors p ψ) : AlgebraicGeometry.FormallyUnramified f := by
   subst h
-  have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace (f ≫ q)
+  have : JacobsonSpace X := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace (f ≫ q)
   refine formallyUnramified_of_unramifiedAt_closedPoints f fun x hx => ?_
   have : IsIso (f.residueFieldMap x) := isIso_residueFieldMap_of_isClosed f q x hx
   exact (injective_tangentMap_iff_unramifiedAt_of_locallyOfFiniteType_base f _ q x rfl).mp
@@ -93,15 +95,15 @@ separated over `k`, let `θ : φ^* ℳ ≅ ℒ` and let `ψ` be obtained from a 
 sections of `ℳ` by pulling back along `φ` and transporting along `θ`. If `ψ` separates the closed
 points of `X` and separates the tangent vectors of `X` over `k`, then `φ` is a closed immersion. -/
 theorem isClosedImmersion_of_separatesClosedPoints_of_separatesTangentVectors (f : X ⟶ Y)
-    (p : X ⟶ Spec (.of k)) (q : Y ⟶ Spec (.of k)) (h : f ≫ q = p) [IsProper p] [IsSeparated q]
-    {M : Y.Modules} {L : X.Modules} (θ : (Scheme.Modules.pullback f).obj M ≅ L)
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) (q : Y ⟶ AlgebraicGeometry.Spec (.of k)) (h : f ≫ q = p) [AlgebraicGeometry.IsProper p] [AlgebraicGeometry.IsSeparated q]
+    {M : Y.Modules} {L : X.Modules} (θ : (AlgebraicGeometry.Scheme.Modules.pullback f).obj M ≅ L)
     {V : Type v} {t : V → M.val.obj (op ⊤)} {ψ : V → L.val.obj (op ⊤)}
     (htψ : ∀ v, θ.hom.val.app (op ⊤) (pullbackSectionTop f M (t v)) = ψ v)
     (hpoints : SeparatesClosedPoints ψ) (htangent : SeparatesTangentVectors p ψ) :
-    IsClosedImmersion f := by
+    AlgebraicGeometry.IsClosedImmersion f := by
   subst h
-  have : IsProper f := IsProper.of_comp f q
-  have : FormallyUnramified f :=
+  have : AlgebraicGeometry.IsProper f := AlgebraicGeometry.IsProper.of_comp f q
+  have : AlgebraicGeometry.FormallyUnramified f :=
     formallyUnramified_of_separatesTangentVectors f _ q rfl θ htψ htangent
   refine isClosedImmersion_of_isProper_of_formallyUnramified f q fun a b ha hb hab => ?_
   exact injective_of_separatesClosedPoints f _ θ htψ hpoints a b ha hb hab
@@ -113,15 +115,15 @@ carrying a module `ℳ` with `φ^* ℳ ≅ ℒ`. If the transported family of gl
 separates the closed points of `X` and separates the tangent vectors of `X` over `k`, then `φ` is
 a closed immersion. -/
 theorem isClosedImmersion_projectiveSpaceOfModule_of_separates {W : Type u} [AddCommGroup W]
-    [Module k W] [FiniteDimensional k W] [Nontrivial W] (p : X ⟶ Spec (.of k)) [IsProper p]
+    [Module k W] [FiniteDimensional k W] [Nontrivial W] (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p]
     (f : X ⟶ projectiveSpaceOfModule k W)
     (h : f ≫ projectiveSpaceOfModuleToSpec k W = p)
     {M : (projectiveSpaceOfModule k W).Modules} {L : X.Modules}
-    (θ : (Scheme.Modules.pullback f).obj M ≅ L)
+    (θ : (AlgebraicGeometry.Scheme.Modules.pullback f).obj M ≅ L)
     {V : Type v} {t : V → M.val.obj (op ⊤)} {ψ : V → L.val.obj (op ⊤)}
     (htψ : ∀ v, θ.hom.val.app (op ⊤) (pullbackSectionTop f M (t v)) = ψ v)
     (hpoints : SeparatesClosedPoints ψ) (htangent : SeparatesTangentVectors p ψ) :
-    IsClosedImmersion f :=
+    AlgebraicGeometry.IsClosedImmersion f :=
   isClosedImmersion_of_separatesClosedPoints_of_separatesTangentVectors f p
     (projectiveSpaceOfModuleToSpec k W) h θ htψ hpoints htangent
 
@@ -131,18 +133,18 @@ field, let `X` be proper over `k` through `p`, let `E` be a quasi-coherent `k`-m
 transported family of global sections of `𝒪_{𝐏(E)}(1)` separates the closed points of `X` and
 separates the tangent vectors of `X` over `k`, then `ℒ` is very ample relative to `p`. -/
 theorem isRelativelyVeryAmple_of_separatesClosedPoints_of_separatesTangentVectors
-    {E : (Spec (CommRingCat.of k)).Modules} [E.IsQuasicoherent] (p : X ⟶ Spec (.of k))
-    [IsProper p] (i : X ⟶ (relativeProj (symAlgebra E)).scheme)
+    {E : (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules} [E.IsQuasicoherent] (p : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper p] (i : X ⟶ (relativeProj (symAlgebra E)).scheme)
     (h : i ≫ (relativeProj (symAlgebra E)).toBase = p)
     {L : X.Modules} [IsInvertibleModule X L]
-    (θ : (Scheme.Modules.pullback i).obj (twistOne E) ≅ L)
+    (θ : (AlgebraicGeometry.Scheme.Modules.pullback i).obj (twistOne E) ≅ L)
     {V : Type v} {t : V → (twistOne E).val.obj (op ⊤)} {ψ : V → L.val.obj (op ⊤)}
     (htψ : ∀ v, θ.hom.val.app (op ⊤) (pullbackSectionTop i (twistOne E) (t v)) = ψ v)
     (hpoints : SeparatesClosedPoints ψ) (htangent : SeparatesTangentVectors p ψ) :
     IsRelativelyVeryAmple p L := by
-  have hsep : IsSeparated (relativeProj (symAlgebra E)).toBase :=
+  have hsep : AlgebraicGeometry.IsSeparated (relativeProj (symAlgebra E)).toBase :=
     isSeparated_toBase (symAlgebra E) (relativeProj (symAlgebra E))
-  have hci : IsClosedImmersion i :=
+  have hci : AlgebraicGeometry.IsClosedImmersion i :=
     isClosedImmersion_of_separatesClosedPoints_of_separatesTangentVectors i p
       (relativeProj (symAlgebra E)).toBase h θ htψ hpoints htangent
   exact isRelativelyVeryAmple_of_immersion p L E i inferInstance h θ.symm
@@ -150,3 +152,4 @@ theorem isRelativelyVeryAmple_of_separatesClosedPoints_of_separatesTangentVector
 end AlgebraicGeometry
 
 end
+end Stacks

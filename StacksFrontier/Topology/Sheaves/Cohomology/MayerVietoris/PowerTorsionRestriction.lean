@@ -45,15 +45,15 @@ terminal, so that ring is `Γ(X, 𝒪_X)`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
 open Opposite
 open Stacks.Cohomology.SiteModules
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 open scoped IsMulCommutative
 
 universe u
@@ -185,8 +185,8 @@ public theorem homPowerTorsion_jShriek (a : GlobalSectionRing O)
     (h : HomPowerTorsion (restrictGlobalSection U O a) A ((derivedRestriction O U).obj F)) :
     HomPowerTorsion a ((jShriek U O).mapDerivedCategory.obj A) F := by
   intro φ
-  obtain ⟨k, hk⟩ := h ((jShriekAdjunction U O).mapDerivedCategory.homEquiv A F φ)
-  refine ⟨k, (jShriekAdjunction U O).mapDerivedCategory.homEquiv A F |>.injective ?_⟩
+  obtain ⟨k, hk⟩ := h ((CategoryTheory.Adjunction.mapDerivedCategory (ExtensionByZeroModules.jShriekAdjunction U O)).homEquiv A F φ)
+  refine ⟨k, (CategoryTheory.Adjunction.mapDerivedCategory (ExtensionByZeroModules.jShriekAdjunction U O)).homEquiv A F |>.injective ?_⟩
   rw [Adjunction.homEquiv_apply, Adjunction.homEquiv_apply, CategoryTheory.Functor.map_zero,
     comp_zero, derivedRestriction_map_smul, restrictGlobalSection_pow, Linear.comp_smul]
   rwa [Adjunction.homEquiv_apply] at hk

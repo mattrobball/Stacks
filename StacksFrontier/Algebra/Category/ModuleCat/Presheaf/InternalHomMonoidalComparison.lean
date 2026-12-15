@@ -80,7 +80,7 @@ def tensorLeftInternalHomAdjunction :
 /-- **The two internal homs out of `M` agree.** Both `PresheafOfModules.ihom M` and Stacks
 03EM's `internalHom O M -` are right adjoint to `M ⊗ -`, so they are isomorphic as functors. -/
 def ihomIsoInternalHomFunctor :
-    ihom M ≅ internalHomSecondFunctor.{v, u, max u v w, u} O M :=
+    CategoryTheory.ihom M ≅ internalHomSecondFunctor.{v, u, max u v w, u} O M :=
   Adjunction.rightAdjointUniq (ihom.adjunction M) (tensorLeftInternalHomAdjunction O M)
 
 /-- **The monoidal-closed internal hom is Stacks 03EM's internal Hom.** The internal hom of the
@@ -88,7 +88,7 @@ monoidal closed structure on presheaves of `O`-modules, realized as the linear s
 `coind M N`, is the internal Hom presheaf of Stacks 03EM, whose sections over `U` are the
 morphisms `M|_U ⟶ N|_U` on the slice site. -/
 def ihomIsoInternalHom (N : _root_.PresheafOfModules.{max u v w} (Oforget O)) :
-    _root_.PresheafOfModules.ihom M N ≅ internalHom O M N :=
+    ihom M N ≅ internalHom O M N :=
   (ihomIsoInternalHomFunctor O M).app N
 
 end Stacks.PresheafOfModules.InternalHom

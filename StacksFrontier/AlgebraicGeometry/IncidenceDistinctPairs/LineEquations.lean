@@ -81,9 +81,10 @@ subspace cut out by a kernel with the single point of that functional.
 * [Stacks Project, Tag 0B0E](https://stacks.math.columbia.edu/tag/0B0E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -276,3 +277,4 @@ public theorem mem_linearSubspace_lineSubmodule_of_forall_det_eq_zero
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

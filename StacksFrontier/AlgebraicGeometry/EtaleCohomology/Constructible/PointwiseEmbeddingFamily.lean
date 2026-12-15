@@ -49,14 +49,16 @@ Only stalks of sheaves on the source are used, never the stalk formula for a fin
 * [Stacks Project, Tag 03RZ](https://stacks.math.columbia.edu/tag/03RZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Topology
 open scoped ZeroObject
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 3000] Abelian.hasFiniteBiproducts
 
@@ -71,7 +73,7 @@ instance (priority := high) hasLimitsOfSize_moduleCat_of_univ_succ (R : Type (u 
 /-- A monomorphism into a sheaf of `Λ`-modules whose stalk at a geometric point vanishes has a
 source with vanishing stalk there: stalks are the fibre functor of a point of the site, which is
 left exact. -/
-theorem isZero_etaleStalk_of_mono_module (S : Scheme.{u}) (hS : B.Contains S)
+theorem isZero_etaleStalk_of_mono_module (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (t : GeometricPoint S) {K L : Sheaf (SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ)}
     (m : K ⟶ L) [Mono m] (hL : IsZero (etaleStalk B S hS t L.obj)) :
     IsZero (etaleStalk B S hS t K.obj) := by
@@ -87,7 +89,7 @@ theorem isZero_etaleStalk_of_mono_module (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- Vanishing of the stalk of a sheaf of modules transfers between geometric points over the same
 point. -/
-private theorem isZero_etaleStalk_of_eq_base (S : Scheme.{u}) (hS : B.Contains S)
+private theorem isZero_etaleStalk_of_eq_base (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {p q : GeometricPoint S} (h : p.hom default = q.hom default)
     (K : Sheaf (SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ))
     (hq : IsZero (etaleStalk B S hS q K.obj)) : IsZero (etaleStalk B S hS p K.obj) :=
@@ -151,7 +153,7 @@ private theorem isConstructible_support_kernel_pullback {X Y : B.Scheme} [Compac
       ¬ IsZero (etaleStalk B Y.obj Y.property t (kernel ψ).obj)} := by
   let P : ObjectProperty (Sheaf (SmallEtale.topology B Y.obj Y.property)
       (ModuleCat.{u + 1} Λ)) := fun H => IsConstructibleModuleSheaf B Y Λ H
-  let _ : P.IsWeakSerreClass :=
+  let _ : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) :=
     SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, u + 1, u + 1} B _ Λ
   exact isConstructible_support_moduleSheaf.{u + 1, u, u + 1} B Y Λ _
     (P.prop_kernel ψ (isConstructibleModuleSheaf_pullback B Λ f F hF) hG)
@@ -167,8 +169,8 @@ theorem exists_mono_biproduct_lift_of_forall_isZero_etaleStalk_kernel (X : B.Sch
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
     (hF : IsConstructibleModuleSheaf B X Λ F)
     (Y : X.obj → B.Scheme) (f : ∀ x, Y x ⟶ X)
-    [hfin : ∀ x, IsFinite (B.inclusion.map (f x))]
-    [hfp : ∀ x, LocallyOfFinitePresentation (B.inclusion.map (f x))]
+    [hfin : ∀ x, AlgebraicGeometry.IsFinite (B.inclusion.map (f x))]
+    [hfp : ∀ x, AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (f x))]
     (G : ∀ x, Sheaf (SmallEtale.topology B (Y x).obj (Y x).property) (ModuleCat.{u + 1} Λ))
     (hG : ∀ x, IsConstructibleModuleSheaf B (Y x) Λ (G x))
     (ψ : ∀ x, ((smallEtaleBaseChange B (f x)).sheafPullback (ModuleCat.{u + 1} Λ)
@@ -185,9 +187,9 @@ theorem exists_mono_biproduct_lift_of_forall_isZero_etaleStalk_kernel (X : B.Sch
   have : CompactSpace (B.inclusion.obj X) := ‹CompactSpace X.obj›
   have : QuasiSeparatedSpace (B.inclusion.obj X) := ‹QuasiSeparatedSpace X.obj›
   have hqc : ∀ x, CompactSpace (Y x).obj := fun x =>
-    QuasiCompact.compactSpace_of_compactSpace (B.inclusion.map (f x))
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (B.inclusion.map (f x))
   have hqs : ∀ x, QuasiSeparatedSpace (Y x).obj := fun x =>
-    quasiSeparatedSpace_of_quasiSeparated (B.inclusion.map (f x))
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (B.inclusion.map (f x))
   let supp : ∀ x, Set (Y x).obj := fun x =>
     {y | ∃ t : GeometricPoint (Y x).obj, t.LiesOver y ∧
       ¬ IsZero (etaleStalk B (Y x).obj (Y x).property t (kernel (ψ x)).obj)}
@@ -204,7 +206,7 @@ theorem exists_mono_biproduct_lift_of_forall_isZero_etaleStalk_kernel (X : B.Sch
   let _ : SpectralSpace X.obj := ⟨⟩
   obtain ⟨s, hs⟩ := @IsCompact.elim_finite_subcover X.obj (constructibleTopology X.obj)
     Set.univ X.obj (@isCompact_univ X.obj (constructibleTopology X.obj)
-      (compactSpace_constructibleTopology X.obj)) L (fun x => (hL x).isOpen_constructibleTopology)
+      (compactSpace_constructibleTopology X.obj)) L (fun x => (Topology.IsConstructible.isOpen_constructibleTopology (hL x)))
     (fun x _ => Set.mem_iUnion.2 ⟨x, hxL x⟩)
   let e : s ≃ Fin (Fintype.card s) := Fintype.equivFin s
   let p : Fin (Fintype.card s) → X.obj := fun k => (e.symm k).val
@@ -231,3 +233,4 @@ theorem exists_mono_biproduct_lift_of_forall_isZero_etaleStalk_kernel (X : B.Sch
 end AlgebraicGeometry
 
 end
+end Stacks

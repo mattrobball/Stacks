@@ -46,9 +46,10 @@ represented by an arbitrary limit cone of the tower `n ↦ A/Iⁿ⁺¹A`.
 * [Stacks Project, Tag 0EEU](https://stacks.math.columbia.edu/tag/0EEU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u v
 
@@ -112,7 +113,7 @@ theorem isDerivedLimitWithProjections_Q_of_isLimit
           DerivedCategory.Q.map (F.map (homOfLE (Nat.le_succ n)).op))
       (e.inv ≫ (DerivedCategory.triangleOfSES hS).mor₃)
   refine ⟨e.inv ≫ (DerivedCategory.triangleOfSES hS).mor₃,
-    isomorphic_distinguished _ hT T₂
+    Pretriangulated.isomorphic_distinguished _ hT T₂
       (Triangle.isoMk (DerivedCategory.triangleOfSES hS) T₂ (Iso.refl _) e e
       ?_ ?_ ?_).symm⟩
   · apply Pi.hom_ext
@@ -154,7 +155,7 @@ def singleFunctorCompTensorObjSingleIso
         T.tensor.obj ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj P) ≅
       tensorLeft P ⋙ DerivedCategory.singleFunctor (ModuleCat.{u} R) 0 :=
   let K := (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj P
-  let hK : K.KFlat := CochainComplex.DerivedTensor.kFlat_single_of_flat P
+  let hK : (CochainComplex.KFlat K) := CochainComplex.DerivedTensor.kFlat_single_of_flat P
   let eS := DerivedCategory.singleFunctorIsoCompQ (ModuleCat.{u} R) 0
   Functor.isoWhiskerRight eS _ ≪≫
     Functor.isoWhiskerLeft _ (T.tensor.mapIso (eS.app P) ≪≫
@@ -639,3 +640,4 @@ end Main
 end NoetherianAdicCompletion
 
 end
+end Stacks

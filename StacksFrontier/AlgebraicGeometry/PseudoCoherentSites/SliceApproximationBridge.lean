@@ -74,13 +74,15 @@ which is not a clause of 08FU or of any other tag.
 * [Stacks Project, Tag 04IX](https://stacks.math.columbia.edu/tag/04IX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w d d'
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section Bridge
 
@@ -344,3 +346,4 @@ end Bridge
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -55,7 +55,7 @@ of `k` and a finite ring `Λ` whose cardinality is prime to that of `k`, the tra
 `Tr(π_X^* | RΓ_c(X_k̄, K)) = ∑_{x ∈ X(k)} Tr(π_x | K_x̄)` holds for every separated scheme `X` of
 finite type over `k` of dimension at most one, every compactification of `X` and every
 `K ∈ D_ctf(X, Λ)`. -/
-theorem traceFormulaUpToDim_one (B : BigEtaleSite.{u}) (Λ : Type) [Ring Λ] [Finite Λ]
+theorem traceFormulaUpToDim_one (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type) [Ring Λ] [Finite Λ]
     {k : Type u} [Field k] [Fintype k] (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
     [Algebra k kbar] [Algebra.IsAlgebraic k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
     [CharP kbar p] (hcard : Fintype.card k = p ^ q)
@@ -75,21 +75,21 @@ points are perfect and
 
 in `Λ^♮`. -/
 @[stacks 03UG]
-theorem exists_compactification_and_traceFormulaUpToDim_one (B : BigEtaleSite.{u}) (Λ : Type)
+theorem exists_compactification_and_traceFormulaUpToDim_one (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type)
     [Ring Λ] [Finite Λ] {k : Type u} [Field k] [Fintype k] (kbar : Type u) [Field kbar]
     [IsAlgClosed kbar] [Algebra k kbar] [Algebra.IsAlgebraic k kbar] (p q : ℕ) [Fact p.Prime]
     [CharP k p] [CharP kbar p] (hcard : Fintype.card k = p ^ q)
     (hcop : Nat.Coprime (Nat.card Λ) (Fintype.card k)) :
     (∀ (X : B.Scheme) (f : X.obj ⟶ Spec (.of k)) [QuasiCompact f] [LocallyOfFiniteType f]
       [IsSeparated f], topologicalKrullDim X.obj ≤ ((1 : ℕ) : WithBot ℕ∞) →
-      Nonempty (CompactificationOf (Over.mk f))) ∧
+      Nonempty (AlgebraicGeometry.CompactificationOf (Over.mk f))) ∧
     TraceFormulaUpToDim B Λ kbar p q hcard 1 := by
   refine ⟨fun X f _ _ _ hX => ?_, traceFormulaUpToDim_one B Λ kbar p q hcard hcop⟩
   obtain ⟨Y, q', j, hj, hjq, hproj, -, -, -, -⟩ :=
     Stacks.CurveProjectiveCompletion.exists_projective_completion_of_dimension_le_one k f
       (by exact_mod_cast hX)
   have := hj
-  have : IsProper q' := isProper_of_isProjectiveMorphism q' hproj
+  have : IsProper q' := AlgebraicGeometry.isProper_of_isProjectiveMorphism q' hproj
   exact ⟨⟨StructuredArrow.mk (Y := Over.mk q') (Over.homMk (U := Over.mk f) j hjq),
     ⟨inferInstanceAs (IsOpenImmersion j), inferInstanceAs (IsProper q')⟩⟩⟩
 

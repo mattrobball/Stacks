@@ -77,15 +77,17 @@ add.
 * [Stacks Project, Tag 0371](https://stacks.math.columbia.edu/tag/0371)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe t z w u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (G : Type w) [Group G]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type w) [Group G]
   [HasWeakSheafify (BigFppfOver.topology B S hS) GrpCat.{w}]
 
 /-- The constant sheaf of groups with value `G` on the big fppf site `(Sch/U)_fppf` of an
@@ -93,7 +95,7 @@ object `U` of `(Sch/S)_fppf`, which is the localization at `U` of the big fppf s
 `S`. -/
 abbrev constantGroupSheaf (U : BigFppfOver B S hS) :
     SheafOfGroups.{w} (C := Over U) ((BigFppfOver.topology B S hS).over U) :=
-  constantSheafOfGroupsOver (BigFppfOver.topology B S hS) G U
+  CategoryTheory.constantSheafOfGroupsOver (BigFppfOver.topology B S hS) G U
 
 variable (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type z) (ρ : G →* Aut X)
 
@@ -117,7 +119,7 @@ structure AbstractGroupQuotientStack where
   /-- `φ` is `G`-equivariant: `G` acts on the torsor through the constant sheaf of groups
   and on `X` through `ρ`. -/
   toTarget_equivariant : ∀ (W : (Over base)ᵒᵖ) (g : G) (s : torsor.presheaf.obj W),
-    toTarget W (torsor.act W (constantSheafOfGroupsUnit
+    toTarget W (torsor.act W (CategoryTheory.constantSheafOfGroupsUnit
         (BigFppfOver.topology B S hS) G (op W.unop.left) g) s) =
       (ρ g).asIso.hom.app (op W.unop.left) (toTarget W s)
 
@@ -142,7 +144,7 @@ def totalMap (A : AbstractGroupQuotientStack B S hS G X ρ)
 torsor of an object of `[[X/G]]`. -/
 def totalSmul (A : AbstractGroupQuotientStack B S hS G X ρ)
     {V : (BigFppfOver B S hS)ᵒᵖ}
-    (γ : (constantSheafOfGroups (BigFppfOver.topology B S hS) G).presheaf.obj V)
+    (γ : (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology B S hS) G).presheaf.obj V)
     (p : A.Total V) : A.Total V :=
   ⟨p.1, A.torsor.act (op (Over.mk p.1)) γ p.2⟩
 
@@ -169,7 +171,7 @@ structure Hom (A A' : AbstractGroupQuotientStack B S hS G X ρ) where
     map W (totalMap A h p) = totalMap A' h (map V p)
   /-- `g` is equivariant for the constant sheaf of groups with value `G`. -/
   map_equivariant : ∀ (V : (BigFppfOver B S hS)ᵒᵖ)
-    (γ : (constantSheafOfGroups (BigFppfOver.topology B S hS) G).presheaf.obj V)
+    (γ : (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology B S hS) G).presheaf.obj V)
     (p : A.Total V), map V (totalSmul A γ p) = totalSmul A' γ (map V p)
   /-- `g` is an isomorphism onto `f^{-1}P'`: over every `a : V ⟶ U` it is a bijection from
   the sections of `P` over `(V, a)` to the sections of `P'` over `(V, a ≫ f)`. -/
@@ -244,3 +246,4 @@ end AbstractGroupQuotientStack
 end AlgebraicGeometry
 
 end
+end Stacks

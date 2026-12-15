@@ -43,13 +43,15 @@ is an open subspace of `F` and it is representable (Stacks 03JH).
 * [Stacks Project, Tag 03JH](https://stacks.math.columbia.edu/tag/03JH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v u
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 variable {C : Type u} [Category.{v} C] {F F' : Cᵒᵖ ⥤ Type w}
 
@@ -57,7 +59,7 @@ variable {C : Type u} [Category.{v} C] {F F' : Cᵒᵖ ⥤ Type w}
 into a subfunctor `G` of `F`, then the image of `N` in `G` is contained in `G`. -/
 theorem range_comp_ι_le (G : Subfunctor F) (g : F' ⟶ F) (N : Subfunctor F')
     (hN : ∀ (W : Cᵒᵖ) (x : F'.obj W), x ∈ N.obj W → g.app W x ∈ G.obj W) :
-    range (N.ι ≫ g) ≤ G := by
+    CategoryTheory.Subfunctor.range (N.ι ≫ g) ≤ G := by
   rintro W _ ⟨x, rfl⟩
   exact hN W x.val x.property
 
@@ -65,23 +67,23 @@ theorem range_comp_ι_le (G : Subfunctor F) (g : F' ⟶ F) (N : Subfunctor F')
 `g : F' ⟶ F` carries into a subfunctor `G` of `F` is the fibre product of `G.ι` and `g`. -/
 theorem isPullback_lift (G : Subfunctor F) (g : F' ⟶ F) (N : Subfunctor F')
     (hN : ∀ (W : Cᵒᵖ) (x : F'.obj W), x ∈ N.obj W ↔ g.app W x ∈ G.obj W) :
-    IsPullback (lift (N.ι ≫ g) (range_comp_ι_le G g N fun W x hx => (hN W x).1 hx))
+    IsPullback (CategoryTheory.Subfunctor.lift (N.ι ≫ g) (range_comp_ι_le G g N fun W x hx => (hN W x).1 hx))
       N.ι G.ι g := by
-  have hfac : lift (N.ι ≫ g) (range_comp_ι_le G g N fun W x hx => (hN W x).1 hx) ≫ G.ι
-      = N.ι ≫ g := lift_ι _ _
-  have key : ∀ c : PullbackCone G.ι g, range c.snd ≤ N := by
+  have hfac : CategoryTheory.Subfunctor.lift (N.ι ≫ g) (range_comp_ι_le G g N fun W x hx => (hN W x).1 hx) ≫ G.ι
+      = N.ι ≫ g := CategoryTheory.Subfunctor.lift_ι _ _
+  have key : ∀ c : PullbackCone G.ι g, CategoryTheory.Subfunctor.range c.snd ≤ N := by
     rintro c W _ ⟨z, rfl⟩
     refine (hN W _).2 ?_
     have h : (c.fst ≫ G.ι).app W z = (c.snd ≫ g).app W z := by rw [c.condition]
-    simp only [NatTrans.comp_app, types_comp_apply, ι_app] at h
+    simp only [NatTrans.comp_app, types_comp_apply, CategoryTheory.Subfunctor.ι_app] at h
     exact h ▸ (c.fst.app W z).property
   refine IsPullback.of_isLimit' (CommSq.mk hfac)
-    (PullbackCone.IsLimit.mk hfac (fun c => lift c.snd (key c)) (fun c => ?_)
+    (PullbackCone.IsLimit.mk hfac (fun c => CategoryTheory.Subfunctor.lift c.snd (key c)) (fun c => ?_)
       (fun c => rfl) (fun c m _ h₂ => ?_))
   · rw [← cancel_mono G.ι, Category.assoc, hfac]
     exact c.condition.symm ▸ rfl
   · rw [← cancel_mono N.ι]
-    exact h₂.trans (lift_ι _ _).symm
+    exact h₂.trans (CategoryTheory.Subfunctor.lift_ι _ _).symm
 
 /-- Two subfunctors of a sheaf which are themselves sheaves and contain the same sections
 in the image of a locally surjective morphism are equal. -/
@@ -109,8 +111,9 @@ theorem eq_of_isLocallySurjective {J : GrothendieckTopology C}
 end CategoryTheory.Subfunctor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The inclusion of the sheafification of a union of open subspaces is an open immersion. -/
 theorem isOpenImmersion_sheafify_iSup_ι {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -134,7 +137,7 @@ theorem isOpenImmersion_sheafify_iSup_ι {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
     ⟨_, _, _, fun i => (hX i).rep.isPullback g, fun i => (hX i).property_snd g⟩
   set V : ((BigFppfOver.toScheme B S hS).obj a).Opens :=
     ⨆ i, ((BigFppfOver.toScheme B S hS).map (si i)).opensRange with hVdef
-  have hVmem : B.Contains (↑V : Scheme.{u}) := B.contains_coe_opens a.left.property V
+  have hVmem : B.Contains (↑V : AlgebraicGeometry.Scheme.{u}) := B.contains_coe_opens a.left.property V
   set Pobj : BigFppfOver B S hS :=
     Over.mk (ObjectProperty.homMk (X := B.obj hVmem) (Y := B.obj hS)
       (V.ι ≫ B.inclusion.map a.hom)) with hPobjdef
@@ -145,7 +148,7 @@ theorem isOpenImmersion_sheafify_iSup_ι {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
   have hrange : ∀ i, Set.range ((BigFppfOver.toScheme B S hS).map (si i)) ⊆
       Set.range V.ι := by
     intro i x hx
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact le_iSup
       (fun j => ((BigFppfOver.toScheme B S hS).map (si j)).opensRange) i hx
   have hlf : ∀ i, AlgebraicGeometry.IsOpenImmersion.lift V.ι
@@ -183,11 +186,11 @@ theorem isOpenImmersion_sheafify_iSup_ι {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
     intro x
     have hxV : V.ι x ∈ V := by
       have hmr : V.ι x ∈ Set.range V.ι := ⟨x, rfl⟩
-      rwa [Scheme.Opens.range_ι] at hmr
+      rwa [AlgebraicGeometry.Scheme.Opens.range_ι] at hmr
     obtain ⟨i, y, hy⟩ := TopologicalSpace.Opens.mem_iSup.1 hxV
     refine ⟨i, y, ?_⟩
     apply V.ι.isOpenEmbedding.injective
-    rw [htimap, ← Scheme.Hom.comp_apply, hlf i, hy]
+    rw [htimap, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hlf i, hy]
   have hgen : Sieve.ofArrows Pi ti ∈ BigFppfOver.topology B S hS Pobj :=
     BigFppfOver.ofArrows_mem_topology_of_isOpenImmersion B S hS ti
       (fun i => (htimap i) ▸ hlfoi i) hcov
@@ -262,7 +265,7 @@ theorem isOpenImmersion_sheafify_iSup_ι {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
       exact (BigFppfOver.topology B S hS).superset_covering hle hx
   obtain ⟨fstN, hpbN⟩ : ∃ fstN, IsPullback fstN (Subfunctor.range (yoneda.map sn)).ι
       ((⨆ i, X i).sheafify (BigFppfOver.topology B S hS)).ι g :=
-    ⟨_, Subfunctor.isPullback_lift _ g _ fun W x => hNiff W.unop x⟩
+    ⟨_, CategoryTheory.Subfunctor.isPullback_lift _ g _ fun W x => hNiff W.unop x⟩
   refine ⟨Pobj, e.hom ≫ fstN, sn, hpbN.of_iso' e (Iso.refl _) (Iso.refl _) (Iso.refl _)
     (by simp) (by simpa using he) (by simp) (by simp), ?_⟩
   exact (inferInstance : AlgebraicGeometry.IsOpenImmersion V.ι)
@@ -292,7 +295,7 @@ theorem isRepresentable_sheafify_iSup
       fun i => by rw [Category.assoc, Subfunctor.homOfLe_ι]⟩
   have hfi : ∀ i, IsOpenImmersion B S hS (f i) := by
     intro i
-    refine MorphismProperty.presheaf_of_comp_mono _
+    refine CategoryTheory.MorphismProperty.presheaf_of_comp_mono _
       (m := ((⨆ j, X j).sheafify (BigFppfOver.topology B S hS)).ι) ?_
     rw [hfL i]
     exact MorphismProperty.RespectsIso.precomp _ (w i).hom (X i).ι (hXopen i)
@@ -384,3 +387,4 @@ theorem isRepresentable_schematicLocus
 end AlgebraicGeometry.Space
 
 end
+end Stacks

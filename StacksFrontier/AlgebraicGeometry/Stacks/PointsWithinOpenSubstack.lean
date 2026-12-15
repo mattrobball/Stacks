@@ -47,15 +47,17 @@ from open substacks of `𝒳` to open subsets of `|𝒳|` is surjective.
 * [Stacks Project, Tag 06M3](https://stacks.math.columbia.edu/tag/06M3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Two algebraic spaces over an object `U` of the big fppf site of `S` which are isomorphic as
 presheaves have structural morphisms with the same properties, read as morphisms of algebraic
@@ -74,11 +76,11 @@ theorem prop_algebraicSpaceMap_congr
             ⟨F', hF'⟩)) := by
   rw [prop_algebraicSpaceMap_iff B S hS P U F hF, prop_algebraicSpaceMap_iff B S hS P U F' hF']
   refine P.arrow_mk_iso_iff (Arrow.isoMk
-    (ObjectProperty.isoMk _ ((OverShriek.relocalizePresheafFunctor U.hom).mapIso i))
+    (ObjectProperty.isoMk _ ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).mapIso i))
     (Iso.refl _) ?_)
   apply ObjectProperty.hom_ext
-  change (OverShriek.relocalizePresheafFunctor U.hom).map i.hom ≫
-    OverShriek.relocalizeToYoneda U.hom F' = _ ≫ 𝟙 _
+  change (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).map i.hom ≫
+    CategoryTheory.OverShriek.relocalizeToYoneda U.hom F' = _ ≫ 𝟙 _
   exact (relocalizeToYoneda_naturality B U.left.obj S U.left.property hS U.hom i.hom).trans
     (Category.comp_id _).symm
 
@@ -89,7 +91,7 @@ structural morphism with `P`. -/
 theorem hasRelativeProperty_of_exists_representing
     (P : MorphismProperty (AlgebraicSpaces B S hS)) [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, v} B S hS)]
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (h : ∀ (U : BigFppfOver B S hS)
       (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
@@ -97,27 +99,27 @@ theorem hasRelativeProperty_of_exists_representing
       ∃ (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-            (CatFiberedInGroupoids.homFunctor f))
-          (presheafOfCategories (F ⋙ typeToCat)).p) ∧
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) ∧
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩))) :
     HasRelativeProperty B S hS P f hf := by
   intro U y hy F' hF' he'
   obtain ⟨e'⟩ := he'
   obtain ⟨F, hF, ⟨e⟩, hP⟩ := h U y hy
-  have hfib : (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-      (CatFiberedInGroupoids.homFunctor f)).IsFiberedInGroupoids :=
+  have hfib : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f))) :=
     fst_isFiberedInGroupoids_overMap U.hom 𝒳.val.p 𝒴.val.p y
-      (CatFiberedInGroupoids.homFunctor f) 𝒳.isFiberedInGroupoids 𝒴.isFiberedInGroupoids hy
-      (CatFiberedInGroupoids.homFunctor_comp_p f)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f) 𝒳.isFiberedInGroupoids 𝒴.isFiberedInGroupoids hy
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)
   exact (prop_algebraicSpaceMap_congr B S hS P U hF hF'
     (representingIso B U.left.obj U.left.property
-      (𝒲 := CatFiberedInGroupoids.mk (BasedCategory.ofFunctor _) hfib) F F' e e')).mp hP
+      (𝒲 := CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor _) hfib) F F' e e')).mp hP
 
 /-- The inclusion of a subfunctor of `yoneda` of the terminal object of the big fppf site of `W`
 is its structural morphism `AlgebraicGeometry.Space.toYonedaId`. -/
-theorem subfunctor_ι_eq_toYonedaId (W : Scheme.{u}) (hW : B.Contains W)
+theorem subfunctor_ι_eq_toYonedaId (W : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W)
     (G : Subfunctor (yoneda.obj (Over.mk (𝟙 (B.obj hW))) :
       (BigFppfOver B W hW)ᵒᵖ ⥤ Type u)) :
     G.ι = Space.toYonedaId B W hW G.toFunctor := by
@@ -137,11 +139,11 @@ theorem isOpenImmersion_algebraicSpaceMap_of_isOpenSubspace (U : BigFppfOver B S
   have := Space.openImmersion_isLocalAtTarget_fpqc.{u, u} B S hS
   refine (prop_algebraicSpaceMap_iff B S hS (Space.openImmersionProperty B S hS) U
     G.toFunctor hG.1).mpr ?_
-  change Space.IsOpenImmersion B S hS (OverShriek.relocalizeToYoneda U.hom G.toFunctor)
+  change Space.IsOpenImmersion B S hS (CategoryTheory.OverShriek.relocalizeToYoneda U.hom G.toFunctor)
   have _ := isIso_relocalizeToYoneda_yonedaId B U.left.obj S U.left.property hS U.hom
   rw [← relocalizeToYoneda_eq_map_toYonedaId B U.left.obj S U.left.property hS U.hom G.toFunctor]
   refine (MorphismProperty.cancel_right_of_respectsIso _ _ _).mpr ?_
-  refine OverShriek.presheaf_map_relocalize U.hom (fun _ hm => hm) ?_
+  refine CategoryTheory.OverShriek.presheaf_map_relocalize U.hom (fun _ hm => hm) ?_
   rw [← subfunctor_ι_eq_toYonedaId B U.left.obj U.left.property G]
   exact hG.2
 
@@ -214,3 +216,4 @@ theorem exists_openSubstack_pointSet_eq
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

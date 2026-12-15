@@ -70,7 +70,7 @@ projective `Y` over `k`, then `H^i(Y') ≠ 0` for some equidimensional smooth pr
 (`SmoothProjectiveScheme.exists_retraction_relativeDimension`), and `s^* ∘ g^* = id`. -/
 theorem exists_relativeDimension_grade_ne_bot
     {Y : (SmoothProjectiveScheme k).FullSubcategory} {i : ℤ} (hY : W.grade Y i ≠ ⊥) :
-    ∃ (Y' : (SmoothProjectiveScheme k).FullSubcategory) (e : ℕ), RelativeDimension Y'.obj.hom e ∧
+    ∃ (Y' : (SmoothProjectiveScheme k).FullSubcategory) (e : ℕ), AlgebraicGeometry.RelativeDimension Y'.obj.hom e ∧
       W.grade Y' i ≠ ⊥ := by
   obtain ⟨e, Y', g, s, hsg, he⟩ := exists_retraction_relativeDimension Y
   obtain ⟨a, ha, ha0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hY
@@ -109,7 +109,7 @@ theorem kunnethMap_tmul_ne_zero (hB : W.Kunneth)
 `i + j`. -/
 theorem kunnethMap_tmul_mem_grade {P Q : (SmoothProjectiveScheme k).FullSubcategory}
     {p : W.H P} {q : W.H Q} {i j : ℤ} (hp : p ∈ W.grade P i) (hq : q ∈ W.grade Q j) :
-    W.kunnethMap P Q (p ⊗ₜ q) ∈ W.grade (prod P Q) (i + j) := by
+    W.kunnethMap P Q (p ⊗ₜ q) ∈ W.grade (WeilCohomology.SmoothProjectiveScheme.prod P Q) (i + j) := by
   rw [kunnethMap_tmul]
   exact SetLike.GradedMul.mul_mem (W.pull_grade _ i p hp) (W.pull_grade _ j q hq)
 
@@ -142,10 +142,10 @@ theorem exists_not_globalSections_criterion [CharZero F] (hA : W.PoincareDuality
     ⟨⟨(projectiveLinePowPoint m).hom.left.base isNonemptyEquidimensional_point.nonempty.some⟩,
       relativeDimension_projectiveLinePow m⟩
   obtain ⟨b, hb, hb0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot (grade_top_ne_bot hA hB hC hZ)
-  let X := prod (prod Y Y) Z
-  have hXd : RelativeDimension X.obj.hom (m + (e + e)) :=
+  let X := WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.prod Y Y) Z
+  have hXd : AlgebraicGeometry.RelativeDimension X.obj.hom (m + (e + e)) :=
     relativeDimension_prodBase k _ _ (relativeDimension_prodBase k _ _ he he) hZ.relativeDimension
-  let c : W.H X := W.kunnethMap (prod Y Y) Z (W.kunnethMap Y Y (a ⊗ₜ a) ⊗ₜ b)
+  let c : W.H X := W.kunnethMap (WeilCohomology.SmoothProjectiveScheme.prod Y Y) Z (W.kunnethMap Y Y (a ⊗ₜ a) ⊗ₜ b)
   have hc : c ∈ W.grade X 0 := by
     have := kunnethMap_tmul_mem_grade (kunnethMap_tmul_mem_grade ha ha) hb
     rwa [show i + i + 2 * (m : ℤ) = 0 by omega] at this
@@ -167,7 +167,7 @@ theorem exists_not_globalSections_criterion [CharZero F] (hA : W.PoincareDuality
         (topologicalKrullDim_eq_zero_of_isNonemptyEquidimensional
           (isNonemptyEquidimensional_closedPointObj (hx j) (hs j))) hi.ne
     have hz : W.pull (closedPointHom (hx j) (hs j))
-        (W.pull (fst (prod Y Y) Z) (W.pull (fst Y Y) a)) = 0 := by
+        (W.pull (fst (WeilCohomology.SmoothProjectiveScheme.prod Y Y) Z) (W.pull (fst Y Y) a)) = 0 := by
       rw [← AlgHom.comp_apply, ← AlgHom.comp_apply, ← W.pull_comp, ← W.pull_comp]
       exact pull_eq_zero_of_grade_eq_bot hpt _ ha
     simp only [c, kunnethMap_tmul, map_mul, hz, zero_mul]

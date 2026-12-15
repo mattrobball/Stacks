@@ -44,6 +44,7 @@ which is the term-by-term form of the identity `C(α_n)^• = I ^ n • C(α)^�
 * [Stacks Project, Tag 0G4M](https://stacks.math.columbia.edu/tag/0G4M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
@@ -52,6 +53,7 @@ open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.AlgebraicGeometry.IdealPower
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Ideal powers of a split sheaf of modules -/
 
@@ -68,7 +70,7 @@ that same fact, applied to `inl` and to `inr`, puts both summands of `fst ≫ in
 applied to the section inside `I ^ n • C`, and the completeness relation says their sum is the
 section itself. The idempotent relations of a direct sum decomposition are not used, and no
 quasi-coherence hypothesis is needed. -/
-public lemma mem_idealPowerMultiple_iff_of_total {X : Scheme.{u}} (I : X.IdealSheafData) (n : ℕ)
+public lemma mem_idealPowerMultiple_iff_of_total {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (n : ℕ)
     {A B C : X.Modules} (inl : A ⟶ C) (inr : B ⟶ C) (fst : C ⟶ A) (snd : C ⟶ B)
     (htotal : fst ≫ inl + snd ≫ inr = 𝟙 C) (U : X.Opens) (x : Γ(C, U)) :
     x ∈ (idealPowerMultiple I n C).toSubmodule.obj (op U) ↔
@@ -91,7 +93,7 @@ public lemma mem_idealPowerMultiple_iff_of_total {X : Scheme.{u}} (I : X.IdealSh
 
 This is `AlgebraicGeometry.mem_idealPowerMultiple_iff_of_total` for the completeness relation
 `CategoryTheory.Limits.biprod.total` of a binary biproduct. -/
-public lemma mem_idealPowerMultiple_biprod_iff {X : Scheme.{u}} (I : X.IdealSheafData) (n : ℕ)
+public lemma mem_idealPowerMultiple_biprod_iff {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (n : ℕ)
     (M N : X.Modules) (U : X.Opens) (x : Γ(M ⊞ N, U)) :
     x ∈ (idealPowerMultiple I n (M ⊞ N)).toSubmodule.obj (op U) ↔
       (((biprod.fst : M ⊞ N ⟶ M).val.app (op U)).hom x ∈
@@ -113,7 +115,7 @@ a section of `C(α)^p` lies in `I ^ n • C(α)^p` exactly when its `F^(p + 1)`-
 term of the ideal-power subcomplex of the cone is the direct sum of the degree `p + 1` term of
 `I ^ n • F^•` and the degree `p` term of `I ^ n • G^•`, which is the degree `p` term of the cone
 of the morphism of ideal-power subcomplexes that `α` restricts to. -/
-public lemma mem_idealPowerMultiple_mappingCone_iff {X : Scheme.{u}} (I : X.IdealSheafData)
+public lemma mem_idealPowerMultiple_mappingCone_iff {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
     (n : ℕ) {F G : CochainComplex X.Modules ℤ} (α : F ⟶ G) (p q : ℤ) (hpq : p + 1 = q)
     (U : X.Opens) (x : Γ((CochainComplex.mappingCone α).X p, U)) :
     x ∈ (idealPowerMultiple I n ((CochainComplex.mappingCone α).X p)).toSubmodule.obj (op U) ↔
@@ -131,3 +133,4 @@ public lemma mem_idealPowerMultiple_mappingCone_iff {X : Scheme.{u}} (I : X.Idea
 end AlgebraicGeometry
 
 end
+end Stacks

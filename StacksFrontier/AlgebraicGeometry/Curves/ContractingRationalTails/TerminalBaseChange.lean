@@ -49,11 +49,12 @@ since `Y_K` has no rational tails, its dualizing sheaf being the pullback of `ω
 * [Stacks Project, Tag 0E32](https://stacks.math.columbia.edu/tag/0E32)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.SheafOfModules.Invertible (tensorPower tensorPower_isInvertible)
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -65,7 +66,7 @@ namespace AlgebraicGeometry
 `g^*ℒ^{⊗ n}` is globally generated, so has a nonzero global section, and
 `n · deg(g^*ℒ) = deg(g^*ℒ^{⊗ n}) ≥ 0` ([Stacks, Tag 0B40]). -/
 theorem invertibleCurveDegree_pullback_nonneg_of_isGeneratedByGlobalSections (k : Type u)
-    [Field k] {C Y : Scheme.{u}} (f : C ⟶ Spec (.of k)) [IsProper f] [IsIntegral C]
+    [Field k] {C Y : Scheme.{u}} (f : C ⟶ Spec (.of k)) [IsProper f] [AlgebraicGeometry.IsIntegral C]
     (hdim : topologicalKrullDim C ≤ 1) (g : C ⟶ Y) (L : Y.Modules)
     [SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L] (n : ℕ) (hn : 0 < n)
     (hL : SheafOfModules.IsGeneratedByGlobalSections
@@ -110,11 +111,11 @@ private theorem baseChange_curve_facts (k K : Type u) [Field k] [Field K]
       IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫
         (pullback.snd fX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).appTop) ∧
       topologicalKrullDim
-        (pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) = 1 ∧
-      letI : (pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).Over (Spec (.of K)) :=
+        (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) = 1 ∧
+      letI : (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).Over (Spec (.of K)) :=
         ⟨pullback.snd fX (Spec.map (CommRingCat.ofHom (algebraMap k K)))⟩
       Stacks.Curves.HasAtWorstNodalSingularities K
-        (pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) := by
+        (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) := by
   have hpb : IsPullback (pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap k K))))
       (pullback.snd fX (Spec.map (CommRingCat.ofHom (algebraMap k K)))) fX
       (Spec.map (CommRingCat.ofHom (algebraMap k K))) := IsPullback.of_hasPullback _ _
@@ -130,7 +131,7 @@ private theorem baseChange_curve_facts (k K : Type u) [Field k] [Field K]
 private theorem isReduced_of_nodal_over (K : Type u) [Field K] {Z : Scheme.{u}}
     (fZ : Z ⟶ Spec (.of K)) [LocallyOfFiniteType fZ]
     (h : letI : Z.Over (Spec (.of K)) := ⟨fZ⟩
-      Stacks.Curves.HasAtWorstNodalSingularities K Z) : IsReduced Z := by
+      Stacks.Curves.HasAtWorstNodalSingularities K Z) : AlgebraicGeometry.IsReduced Z := by
   let : Z.Over (Spec (.of K)) := ⟨fZ⟩
   have : LocallyOfFiniteType (Z ↘ Spec (.of K)) := inferInstanceAs (LocallyOfFiniteType fZ)
   exact Stacks.Curves.isReduced_of_hasAtWorstNodalSingularities K _ h
@@ -147,40 +148,40 @@ theorem forall_not_isRationalTail_baseChange (k K : Type u) [Field k] [Field K] 
     (hnodal : letI : Y.Over (Spec (.of k)) := ⟨fY⟩
       Stacks.Curves.HasAtWorstNodalSingularities k Y)
     (htail : ∀ C : Y.IdealSheafData, ¬ @IsRationalTail k _ Y ⟨fY⟩ C) (hgenus : 1 ≤ genus fY) :
-    ∀ D : (pullback fY (Spec.map (CommRingCat.ofHom (algebraMap k K)))).IdealSheafData,
-      ¬ @IsRationalTail K _ (pullback fY (Spec.map (CommRingCat.ofHom (algebraMap k K))))
+    ∀ D : (Limits.pullback fY (Spec.map (CommRingCat.ofHom (algebraMap k K)))).IdealSheafData,
+      ¬ @IsRationalTail K _ (Limits.pullback fY (Spec.map (CommRingCat.ofHom (algebraMap k K))))
         ⟨pullback.snd fY (Spec.map (CommRingCat.ofHom (algebraMap k K)))⟩ D := by
   set g : Spec (.of K) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k K))
   intro D hD
   have hpb : IsPullback (pullback.fst fY g) (pullback.snd fY g) fY g :=
     IsPullback.of_hasPullback fY g
   let : Y.Over (Spec (.of k)) := ⟨fY⟩
-  let : (pullback fY g).Over (Spec (.of K)) := ⟨pullback.snd fY g⟩
+  let : (Limits.pullback fY g).Over (Spec (.of K)) := ⟨pullback.snd fY g⟩
   have : IsProper (Y ↘ Spec (.of k)) := inferInstanceAs (IsProper fY)
   have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (Y ↘ Spec (.of k)).appTop) :=
     inferInstanceAs (IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ fY.appTop))
   obtain ⟨_, _, hdimK, hnodalK⟩ := baseChange_curve_facts k K fY hdim hnodal
-  have : IsProper (pullback fY g ↘ Spec (.of K)) :=
+  have : IsProper (Limits.pullback fY g ↘ Spec (.of K)) :=
     inferInstanceAs (IsProper (pullback.snd fY g))
-  have : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ (pullback fY g ↘ Spec (.of K)).appTop) :=
+  have : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ (Limits.pullback fY g ↘ Spec (.of K)).appTop) :=
     inferInstanceAs (IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ (pullback.snd fY g).appTop))
   have hneg := invertibleCurveDegree_pullback_dualizingSheafOverField_neg_of_isRationalTail
     hdimK hnodalK D hD
   have hDdim := Stacks.Curves.topologicalKrullDim_subscheme_eq_one_of_isRationalTail K
-    (pullback fY g) hdimK D hD
-  have : IsIntegral D.subscheme := hD.isIntegral
+    (Limits.pullback fY g) hdimK D hD
+  have : AlgebraicGeometry.IsIntegral D.subscheme := hD.isIntegral
   have := connectedSpace_of_isIso_globalSections k fY
-  have := connectedSpace_of_isIso_globalSections K (pullback fY g ↘ Spec (.of K))
+  have := connectedSpace_of_isIso_globalSections K (Limits.pullback fY g ↘ Spec (.of K))
   let hω : SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property
       (Stacks.Duality.dualizingSheafOverField fY) :=
     isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k Y hdim hnodal
   let hωK := isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities K
-    (pullback fY g) hdimK hnodalK
+    (Limits.pullback fY g) hdimK hnodalK
   let := Stacks.AlgebraicGeometry.Tag09NY.isInvertible_modulePullback D.subschemeι
-    (Stacks.Duality.dualizingSheafOverField (pullback fY g ↘ Spec (.of K))) hωK
+    (Stacks.Duality.dualizingSheafOverField (Limits.pullback fY g ↘ Spec (.of K))) hωK
   -- `ω_{Y_K}|_D ≅ (D ⟶ Y)^* ω_Y`
   let e : (Scheme.Modules.pullback D.subschemeι).obj
-      (Stacks.Duality.dualizingSheafOverField (pullback fY g ↘ Spec (.of K))) ≅
+      (Stacks.Duality.dualizingSheafOverField (Limits.pullback fY g ↘ Spec (.of K))) ≅
       (Scheme.Modules.pullback (D.subschemeι ≫ pullback.fst fY g)).obj
         (Stacks.Duality.dualizingSheafOverField fY) :=
     (Scheme.Modules.pullback D.subschemeι).mapIso
@@ -192,8 +193,8 @@ theorem forall_not_isRationalTail_baseChange (k K : Type u) [Field k] [Field K] 
         (Stacks.Duality.dualizingSheafOverField fY)) :=
     Stacks.Modules.isInvertible_pullback _ _
   have hdeg := invertibleCurveDegree_eq_of_iso (k := K)
-    (D.subschemeι ≫ (pullback fY g ↘ Spec (.of K))) hDdim.le e
-  have hnn : 0 ≤ invertibleCurveDegree K (D.subschemeι ≫ (pullback fY g ↘ Spec (.of K)))
+    (D.subschemeι ≫ (Limits.pullback fY g ↘ Spec (.of K))) hDdim.le e
+  have hnn : 0 ≤ invertibleCurveDegree K (D.subschemeι ≫ (Limits.pullback fY g ↘ Spec (.of K)))
       hDdim.le ((Scheme.Modules.pullback (D.subschemeι ≫ pullback.fst fY g)).obj
         (Stacks.Duality.dualizingSheafOverField fY)) := by
     by_cases h1 : genus fY = 1
@@ -206,7 +207,7 @@ theorem forall_not_isRationalTail_baseChange (k K : Type u) [Field k] [Field K] 
         (Scheme.Modules.pullback (D.subschemeι ≫ pullback.fst fY g)).mapIso φ ≪≫
           Scheme.Modules.pullbackUnitIso _
       rw [invertibleCurveDegree_eq_of_iso (k := K)
-        (D.subschemeι ≫ (pullback fY g ↘ Spec (.of K))) hDdim.le ψ,
+        (D.subschemeι ≫ (Limits.pullback fY g ↘ Spec (.of K))) hDdim.le ψ,
         invertibleCurveDegree_unit_eq_zero]
     · exact invertibleCurveDegree_pullback_nonneg_of_isGeneratedByGlobalSections K _ hDdim.le
         (D.subschemeι ≫ pullback.fst fY g) _ 2 (by norm_num) <|
@@ -259,7 +260,7 @@ theorem comp_eq_of_isContractionOfRationalTail_baseChange (k K : Type u) [Field 
     (hZnodal : letI : Z.Over (Spec (.of K)) := ⟨fZ⟩
       Stacks.Curves.HasAtWorstNodalSingularities K Z)
     (hZtail : ∀ D : Z.IdealSheafData, ¬ @IsRationalTail K _ Z ⟨fZ⟩ D) (hZgenus : 1 ≤ genus fZ)
-    {d : pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) ⟶ Z}
+    {d : Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) ⟶ Z}
     (hd : d ≫ fZ = pullback.snd fX (Spec.map (CommRingCat.ofHom (algebraMap k K))))
     (hdO : IsIso (SheafOfModules.unitToPushforwardObjUnit d.toRingCatSheafHom)) :
     pullback.map fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) (complementaryCurveι C ≫ fX)
@@ -276,7 +277,7 @@ theorem comp_eq_of_isContractionOfRationalTail_baseChange (k K : Type u) [Field 
     (Spec.map (CommRingCat.ofHom (algebraMap k K))) ι (𝟙 _) (𝟙 _) (by simp) (by simp) with hιK
   set pX := pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) with hpX
   let : X.Over (Spec (.of k)) := ⟨fX⟩
-  let : (pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).Over (Spec (.of K)) :=
+  let : (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).Over (Spec (.of K)) :=
     ⟨pullback.snd fX (Spec.map (CommRingCat.ofHom (algebraMap k K)))⟩
   have : IsProper (X ↘ Spec (.of k)) := inferInstanceAs (IsProper fX)
   have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop) :=
@@ -284,22 +285,22 @@ theorem comp_eq_of_isContractionOfRationalTail_baseChange (k K : Type u) [Field 
   have hpb : IsPullback pX (pullback.snd fX (Spec.map (CommRingCat.ofHom (algebraMap k K)))) fX
       (Spec.map (CommRingCat.ofHom (algebraMap k K))) := IsPullback.of_hasPullback _ _
   obtain ⟨_, _, hdimK, hnodalK⟩ := baseChange_curve_facts k K fX hdim hnodal
-  have : IsProper (pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) ↘
+  have : IsProper (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) ↘
       Spec (.of K)) :=
     inferInstanceAs (IsProper (pullback.snd fX (Spec.map (CommRingCat.ofHom (algebraMap k K)))))
   have : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫
-      (pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) ↘ Spec (.of K)).appTop) :=
+      (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) ↘ Spec (.of K)).appTop) :=
     inferInstanceAs (IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫
       (pullback.snd fX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).appTop))
-  have : IsReduced (pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) :=
+  have : AlgebraicGeometry.IsReduced (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) :=
     isReduced_of_nodal_over K _ hnodalK
   -- [Stacks, Tag 0E3I]: `C_K` is a disjoint union of rational tails `Dⱼ`
   obtain ⟨J, hJ, D, hD, e, he⟩ : ∃ (J : Type u) (_ : Finite J)
-      (D : J → (pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).IdealSheafData)
-      (_ : ∀ j, IsRationalTail K (pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))))
+      (D : J → (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).IdealSheafData)
+      (_ : ∀ j, IsRationalTail K (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))))
         (D j))
       (e : (∐ fun j ↦ (D j).subscheme) ≅ (C.comap pX).subscheme),
-      e.hom ≫ (C.comap pX).subschemeι = Sigma.desc fun j ↦ (D j).subschemeι :=
+      e.hom ≫ (C.comap pX).subschemeι = Limits.Sigma.desc fun j ↦ (D j).subschemeι :=
     exists_iso_sigma_isRationalTail_baseChange k K X hdim hnodal C hC
   have hDι (j : J) : Sigma.ι (fun j ↦ (D j).subscheme) j ≫ e.hom ≫ (C.comap pX).subschemeι =
       (D j).subschemeι :=
@@ -315,7 +316,7 @@ theorem comp_eq_of_isContractionOfRationalTail_baseChange (k K : Type u) [Field 
   -- the ranges of `ι`, `ι_K` and `C_K`
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian fX
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace fX
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   have hrangeι : Set.range ι = closure ((C.support : Set X)ᶜ) := by
     change Set.range (complementaryCurveIdeal C).subschemeι = _
     rw [Scheme.IdealSheafData.range_subschemeι]
@@ -346,14 +347,14 @@ theorem comp_eq_of_isContractionOfRationalTail_baseChange (k K : Type u) [Field 
   have hrangeι' : Set.range ι = ((complementaryCurveIdeal C).support : Set X) := by
     change Set.range (complementaryCurveIdeal C).subschemeι = _
     exact Scheme.IdealSheafData.range_subschemeι _
-  have : IsLocallyNoetherian (pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+  have : IsLocallyNoetherian (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
       Scheme.{u}) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.snd fX (Spec.map (CommRingCat.ofHom
         (algebraMap k K))))
-  have : CompactSpace (pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) :=
+  have : CompactSpace (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.snd fX (Spec.map (CommRingCat.ofHom
         (algebraMap k K))))
-  have : IsNoetherian (pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+  have : AlgebraicGeometry.IsNoetherian (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
       Scheme.{u}) := ⟨⟩
   -- the attaching point of `Dⱼ` lies over `X'`
   have hattach (j : J) : pX ((D j).subschemeι (hD j).attachingPoint) ∈ Set.range ι := by
@@ -367,15 +368,15 @@ theorem comp_eq_of_isContractionOfRationalTail_baseChange (k K : Type u) [Field 
       rw [Scheme.IdealSheafData.support_sup] at hmem
       exact hmem.2
     have hJcl : ((complementaryCurveIdeal (D j)).support : Set _) =
-        closure (((D j).support : Set (pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K)))
+        closure (((D j).support : Set (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K)))
             : Scheme.{u})))ᶜ := by
       change ((Scheme.Opens.ι (D j).support.compl).ker.support :
-        Set (pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})) = _
+        Set (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})) = _
       rw [Scheme.Hom.support_ker, Scheme.Opens.range_ι]
       rfl
     rw [hJcl] at hx'J
     by_contra hnot
-    set F : Set (pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) :=
+    set F : Set (Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) :=
       ⋃ i ∈ ({i | i ≠ j} : Set J), Set.range (D i).subschemeι with hF
     have hFcl : IsClosed F := (Set.toFinite _).isClosed_biUnion fun i _ ↦
       (D i).subschemeι.isClosedEmbedding.isClosed_range
@@ -410,7 +411,7 @@ theorem comp_eq_of_isContractionOfRationalTail_baseChange (k K : Type u) [Field 
         rw [hrangeιK]
         change pX z ∈ Set.range ι
         rwa [hrangeι']
-      refine ⟨(coprod.inl : pullback (ι ≫ fX) (Spec.map (CommRingCat.ofHom (algebraMap k K))) ⟶
+      refine ⟨(coprod.inl : Limits.pullback (ι ≫ fX) (Spec.map (CommRingCat.ofHom (algebraMap k K))) ⟶
         _ ⨿ _) w, ?_⟩
       rw [← Scheme.Hom.comp_apply, coprod.inl_desc]
       exact hw⟩
@@ -454,7 +455,7 @@ theorem comp_eq_of_isContractionOfRationalTail_baseChange (k K : Type u) [Field 
     simp only [qC, Category.assoc, ← pullback.condition]
     rw [← Category.assoc, Scheme.IdealSheafData.comapIso_hom_fst]
   let u : (C.comap pX).subscheme ⟶
-      pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) (Spec.map (CommRingCat.ofHom
+      Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) (Spec.map (CommRingCat.ofHom
           (algebraMap k A))) :=
     pullback.lift ((C.comap pX).subschemeι ≫ pullback.snd fX (Spec.map (CommRingCat.ofHom
         (algebraMap k K)))) (qC ≫ C.subscheme.toSpecΓ)
@@ -462,9 +463,9 @@ theorem comp_eq_of_isContractionOfRationalTail_baseChange (k K : Type u) [Field 
         rw [Category.assoc, ← pullback.condition, ← Category.assoc, hqC]
         simp only [Category.assoc]
         exact congrArg (qC ≫ ·) hfΓ.symm)
-  let v : pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) (Spec.map (CommRingCat.ofHom
+  let v : Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) (Spec.map (CommRingCat.ofHom
       (algebraMap k A))) ⟶
-      pullback (ι ≫ fX) (Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
+      Limits.pullback (ι ≫ fX) (Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
     pullback.lift (pullback.snd _ _ ≫ w) (pullback.fst _ _)
       (by rw [Category.assoc, hwb, ← pullback.condition])
   have huv : (C.comap pX).subschemeι ≫ contK = u ≫ v := by
@@ -475,11 +476,11 @@ theorem comp_eq_of_isContractionOfRationalTail_baseChange (k K : Type u) [Field 
       exact (pullback.lift_fst _ _ _).symm
   have : Module.Finite K (K ⊗[k] A) := inferInstance
   have : IsArtinianRing (K ⊗[k] A) := IsArtinianRing.of_finite K _
-  have : T2Space (pullback (Spec.map (CommRingCat.ofHom (algebraMap k K)))
+  have : T2Space (Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k K)))
       (Spec.map (CommRingCat.ofHom (algebraMap k A))) : Scheme.{u}) :=
     (pullbackSpecIso k K A).hom.homeomorph.isEmbedding.t2Space
   have hconK (j : J) : (Set.range ((D j).subschemeι ≫ contK)).Subsingleton := by
-    have : IsIntegral (D j).subscheme := (hD j).isIntegral
+    have : AlgebraicGeometry.IsIntegral (D j).subscheme := (hD j).isIntegral
     rw [← hDι j, Category.assoc, Category.assoc, huv]
     have hirr : IsPreirreducible
         (Set.range (Sigma.ι (fun j ↦ (D j).subscheme) j ≫ e.hom ≫ u)) := by
@@ -574,10 +575,10 @@ theorem IsIteratedContractionOfRationalTails.exists_comp_eq_baseChange (k K : Ty
     (hZnodal : letI : Z.Over (Spec (.of K)) := ⟨fZ⟩
       Stacks.Curves.HasAtWorstNodalSingularities K Z)
     (hZtail : ∀ D : Z.IdealSheafData, ¬ @IsRationalTail K _ Z ⟨fZ⟩ D) (hZgenus : 1 ≤ genus fZ)
-    {d : pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) ⟶ Z} (hd : d ≫ fZ =
+    {d : Limits.pullback fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) ⟶ Z} (hd : d ≫ fZ =
         pullback.snd fX (Spec.map (CommRingCat.ofHom (algebraMap k K))))
     (hdO : IsIso (SheafOfModules.unitToPushforwardObjUnit d.toRingCatSheafHom)) :
-    ∃ φ : pullback fY (Spec.map (CommRingCat.ofHom (algebraMap k K))) ⟶ Z,
+    ∃ φ : Limits.pullback fY (Spec.map (CommRingCat.ofHom (algebraMap k K))) ⟶ Z,
       pullback.map fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) fY (Spec.map
           (CommRingCat.ofHom (algebraMap k K))) c (𝟙 _) (𝟙 _)
         (by rw [Category.comp_id, hseq.comp_structureMap]) (by simp) ≫ φ = d := by
@@ -613,7 +614,7 @@ theorem IsIteratedContractionOfRationalTails.exists_comp_eq_baseChange (k K : Ty
     let c₁K := pullback.map f₀ (Spec.map (CommRingCat.ofHom (algebraMap k K))) f₁ (Spec.map
         (CommRingCat.ofHom (algebraMap k K))) c₁ (𝟙 _) (𝟙 _) (by rw [Category.comp_id, hbase])
       (by simp)
-    let d' : pullback f₁ (Spec.map (CommRingCat.ofHom (algebraMap k K))) ⟶ Z := eK ≫ pullback.map
+    let d' : Limits.pullback f₁ (Spec.map (CommRingCat.ofHom (algebraMap k K))) ⟶ Z := eK ≫ pullback.map
         (complementaryCurveι C ≫ f₀) (Spec.map (CommRingCat.ofHom (algebraMap k K))) f₀ (Spec.map
         (CommRingCat.ofHom (algebraMap k K)))
       (complementaryCurveι C) (𝟙 _) (𝟙 _) (by simp) (by simp) ≫ d
@@ -653,7 +654,7 @@ theorem IsIteratedContractionOfRationalTails.exists_comp_eq_baseChange (k K : Ty
 a dominant morphism**: `c ≫ a = c ≫ b` gives `a = b`, first after composing with the separated
 structure morphism `s`, whose target is separated, and then outright. -/
 @[ega "I 7.2.2.1" "Base S separated", ega "IV 11.10.1" "(a) ⇒ (d), special case"]
-theorem hom_ext_of_isDominant_of_isSeparated {W A B S : Scheme.{u}} [IsReduced A] [S.IsSeparated]
+theorem hom_ext_of_isDominant_of_isSeparated {W A B S : Scheme.{u}} [AlgebraicGeometry.IsReduced A] [S.IsSeparated]
     (c : W ⟶ A) [IsDominant c] (s : B ⟶ S) [IsSeparated s] {a b : A ⟶ B} (h : c ≫ a = c ≫ b) :
     a = b :=
   ext_of_isDominant_of_isSeparated s
@@ -684,12 +685,12 @@ theorem IsIteratedContractionOfRationalTails.existsUnique_iso_baseChange (k K : 
     (hgenus : 1 ≤ genus fX)
     (hseq : IsIteratedContractionOfRationalTails k fX fY c)
     (hterminal : ∀ C : Y.IdealSheafData, ¬ @IsRationalTail k _ Y ⟨fY⟩ C)
-    {Z : Scheme.{u}} {fZ : Z ⟶ Spec (.of K)} {d : pullback fX (Spec.map (CommRingCat.ofHom
+    {Z : Scheme.{u}} {fZ : Z ⟶ Spec (.of K)} {d : Limits.pullback fX (Spec.map (CommRingCat.ofHom
         (algebraMap k K))) ⟶ Z}
     (hd : IsIteratedContractionOfRationalTails K (pullback.snd fX (Spec.map (CommRingCat.ofHom
         (algebraMap k K)))) fZ d)
     (hdterminal : ∀ C : Z.IdealSheafData, ¬ @IsRationalTail K _ Z ⟨fZ⟩ C) :
-    ∃! e : pullback fY (Spec.map (CommRingCat.ofHom (algebraMap k K))) ≅ Z,
+    ∃! e : Limits.pullback fY (Spec.map (CommRingCat.ofHom (algebraMap k K))) ≅ Z,
       pullback.map fX (Spec.map (CommRingCat.ofHom (algebraMap k K))) fY (Spec.map
           (CommRingCat.ofHom (algebraMap k K))) c (𝟙 _) (𝟙 _)
         (by rw [Category.comp_id, hseq.comp_structureMap]) (by simp) ≫ e.hom = d := by
@@ -746,12 +747,12 @@ theorem IsIteratedContractionOfRationalTails.existsUnique_iso_baseChange (k K : 
     hZdim hZnodal hdterminal hZgenus hd.comp_structureMap hdO
   obtain ⟨ψ, hψ, -, -⟩ := hd.exists_comp_eq_of_forall_not_isRationalTail inferInstance hdimK
     inferInstance hnodalK hYKdim hYKnodal hYKtail hYKgenus hcKs hcKO
-  have : IsReduced (pullback fY (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) :=
+  have : AlgebraicGeometry.IsReduced (Limits.pullback fY (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) :=
     isReduced_of_nodal_over K _ hYKnodal
-  have : IsReduced Z := isReduced_of_nodal_over K fZ hZnodal
+  have : AlgebraicGeometry.IsReduced Z := isReduced_of_nodal_over K fZ hZnodal
   have hφ' : cK ≫ φ = d := hφ
-  have : IsDominant cK := cK.isDominant_of_isIso_unitToPushforwardObjUnit hcKO
-  have : IsDominant d := d.isDominant_of_isIso_unitToPushforwardObjUnit hdO
+  have : IsDominant cK := (AlgebraicGeometry.Scheme.Hom.isDominant_of_isIso_unitToPushforwardObjUnit cK hcKO)
+  have : IsDominant d := (AlgebraicGeometry.Scheme.Hom.isDominant_of_isIso_unitToPushforwardObjUnit d hdO)
   have h1 : φ ≫ ψ = 𝟙 _ := hom_ext_of_isDominant_of_isSeparated cK (pullback.snd fY (Spec.map
       (CommRingCat.ofHom (algebraMap k K))))
     (by rw [← Category.assoc, hφ', hψ, Category.comp_id])
@@ -763,3 +764,4 @@ theorem IsIteratedContractionOfRationalTails.existsUnique_iso_baseChange (k K : 
 end AlgebraicGeometry
 
 end
+end Stacks

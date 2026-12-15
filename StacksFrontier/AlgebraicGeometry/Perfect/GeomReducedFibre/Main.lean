@@ -29,14 +29,15 @@ splitting holds over `Spec Γ(S, W)_a` and `Γ(S, W)_h ⊗ Γ(f⁻¹W, 𝒪)` is
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
+open scoped _root_.TensorProduct
 
 universe w u
 
@@ -49,19 +50,19 @@ Tor amplitude in `[1, b]`) gives one for `f ∣_ U`. -/
 theorem exists_splitting_restrict_of_isPullback {X S T Y : Scheme.{u}} (f : X ⟶ S) {gT : Y ⟶ T}
     {ψ : T ⟶ S}
     [IsOpenImmersion ψ] {qT : Y ⟶ X} (hsq : IsPullback qT gT f ψ) [IsProper gT] [Flat gT]
-    (hfp : FinitePresentation gT) (U : S.Opens) (hU : U ≤ ψ.opensRange) (b : ℤ) :
+    (hfp : AlgebraicGeometry.FinitePresentation gT) (U : S.Opens) (hU : U ≤ ψ.opensRange) (b : ℤ) :
     letI := HasDerivedCategory.standard Y.Modules
     letI := HasDerivedCategory.standard T.Modules
     letI := HasDerivedCategory.standard (f ⁻¹ᵁ U).toScheme.Modules
     letI := HasDerivedCategory.standard U.toScheme.Modules
     (∃ X₁ P : DerivedCategory T.Modules,
-      Nonempty (ProperFlatFibreEulerCharacteristic.derivedPushforwardModule gT
-        (Scheme.unitModule Y) ≅ X₁ ⊞ P) ∧
+      Nonempty (AlgebraicGeometry.ProperFlatFibreEulerCharacteristic.derivedPushforwardModule gT
+        (AlgebraicGeometry.Scheme.unitModule Y) ≅ X₁ ⊞ P) ∧
       HasTorAmplitudeStd T X₁ 0 0 ∧ Stacks.Duality.CompactBoundedness.IsPerfectStd P ∧
       HasTorAmplitudeStd T P 1 b) →
     ∃ X₁ P : DerivedCategory U.toScheme.Modules,
-      Nonempty (ProperFlatFibreEulerCharacteristic.derivedPushforwardModule (f ∣_ U)
-          (Scheme.unitModule (f ⁻¹ᵁ U).toScheme) ≅ X₁ ⊞ P) ∧
+      Nonempty (AlgebraicGeometry.ProperFlatFibreEulerCharacteristic.derivedPushforwardModule (f ∣_ U)
+          (AlgebraicGeometry.Scheme.unitModule (f ⁻¹ᵁ U).toScheme) ≅ X₁ ⊞ P) ∧
       HasTorAmplitudeStd U.toScheme X₁ 0 0 ∧ Stacks.Duality.CompactBoundedness.IsPerfectStd P ∧
       HasTorAmplitudeStd U.toScheme P 1 b := by
   let j : U.toScheme ⟶ T := IsOpenImmersion.lift ψ U.ι (by rwa [Scheme.Opens.range_ι])
@@ -87,7 +88,7 @@ private theorem isPullback_morphismRestrict_isoSpec {X S : Scheme.{u}} (f : X �
 /-- A morphism that is locally of finite presentation, quasi-compact and quasi-separated is of
 finite presentation. -/
 private theorem finitePresentation_of_instances {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFinitePresentation f] [QuasiCompact f] [QuasiSeparated f] : FinitePresentation f :=
+    [LocallyOfFinitePresentation f] [QuasiCompact f] [QuasiSeparated f] : AlgebraicGeometry.FinitePresentation f :=
   ⟨inferInstance, inferInstance, inferInstance⟩
 
 /-- If `Γ(S, U) → Γ(X, f⁻¹U)` is finite and etale for an affine open `U`, then so is
@@ -113,8 +114,8 @@ neighbourhood `U` of `s` such that
   (so in `[1, ∞)`), at every model of the derived categories. -/
 @[stacks 0G7Y]
 theorem exists_open_finiteEtale_and_derivedPushforward_splitting {X S : Scheme.{u}} (f : X ⟶ S)
-    (hfp : FinitePresentation f) [IsProper f] [Flat f] (s : S)
-    (hred : GeometricallyReduced (f.fiberToSpecResidueField s)) :
+    (hfp : AlgebraicGeometry.FinitePresentation f) [IsProper f] [Flat f] (s : S)
+    (hred : AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField s)) :
     ∃ U : S.Opens, s ∈ U ∧ IsAffineOpen U ∧
       (∀ V : S.affineOpens, V.val ≤ U →
         letI : Algebra Γ(S, V.val) Γ(X, f ⁻¹ᵁ V.val) := (f.app V.val).hom.toAlgebra
@@ -132,11 +133,11 @@ theorem exists_open_finiteEtale_and_derivedPushforward_splitting {X S : Scheme.{
           @Stacks.Cohomology.TorAmplitude.HasTorAmplitude U.toScheme.toRingedSpace hU P 1 b ∧
           Nonempty ((DerivedCategory.singleFunctor U.toScheme.Modules 0).obj
               ((Scheme.Modules.pushforward (f ∣_ U)).obj
-                (Scheme.unitModule (f ⁻¹ᵁ U).toScheme)) ⊞ P ≅
+                (AlgebraicGeometry.Scheme.unitModule (f ⁻¹ᵁ U).toScheme)) ⊞ P ≅
             (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
               (f ∣_ U).toLRSHom.toShHom).obj
               ((DerivedCategory.singleFunctor (f ⁻¹ᵁ U).toScheme.Modules 0).obj
-                (Scheme.unitModule (f ⁻¹ᵁ U).toScheme))) := by
+                (AlgebraicGeometry.Scheme.unitModule (f ⁻¹ᵁ U).toScheme))) := by
   have := hred
   obtain ⟨_, _, _⟩ := hfp
   obtain ⟨W, hW, hsW, -⟩ :=
@@ -147,7 +148,7 @@ theorem exists_open_finiteEtale_and_derivedPushforward_splitting {X S : Scheme.{
   have hsq : IsPullback (f ⁻¹ᵁ W).ι g f φ := isPullback_morphismRestrict_isoSpec f hW
   have : IsProper g := by dsimp [g]; infer_instance
   have : Flat g := by dsimp [g]; infer_instance
-  have hgfp : FinitePresentation g := by
+  have hgfp : AlgebraicGeometry.FinitePresentation g := by
     dsimp [g]; exact finitePresentation_of_instances _
   let x : PrimeSpectrum R := hW.primeIdealOf ⟨s, hsW⟩
   have hx : φ x = s := hW.fromSpec_primeIdealOf ⟨s, hsW⟩
@@ -171,7 +172,7 @@ theorem exists_open_finiteEtale_and_derivedPushforward_splitting {X S : Scheme.{
       Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away a)))
     have hsq' := (IsPullback.of_hasPullback g ιa).paste_horiz hsq
     obtain ⟨_, _, _⟩ := hgfp
-    have hfp' : FinitePresentation (pullback.snd g ιa) := finitePresentation_of_instances _
+    have hfp' : AlgebraicGeometry.FinitePresentation (pullback.snd g ιa) := finitePresentation_of_instances _
     have hrange : U ≤ (ιa ≫ φ).opensRange := by
       rw [Scheme.Hom.opensRange_comp, Scheme.Hom.opensRange_localizationAway,
         hW.fromSpec_image_basicOpen]
@@ -186,3 +187,4 @@ theorem exists_open_finiteEtale_and_derivedPushforward_splitting {X S : Scheme.{
 end StacksDraft.Perfect.GeomReducedFibre
 
 end
+end Stacks

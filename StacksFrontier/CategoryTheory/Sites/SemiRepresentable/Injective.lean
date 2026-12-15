@@ -45,11 +45,13 @@ category.
 * [Stacks Project, Tag 01DR](https://stacks.math.columbia.edu/tag/01DR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.SemiRepresentable
+open scoped _root_.CategoryTheory
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w t u' a b c
 
@@ -104,3 +106,4 @@ theorem injective_localizationInverseImage_obj
 end CategoryTheory.SemiRepresentable
 
 end
+end Stacks

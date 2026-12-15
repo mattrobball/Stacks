@@ -66,12 +66,14 @@ every negative index `k` satisfies the hypothesis.
 * [Stacks Project, Tag 0ESQ](https://stacks.math.columbia.edu/tag/0ESQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open scoped AlgebraicGeometry _root_.AlgebraicGeometry
 
 noncomputable section
 
@@ -81,34 +83,34 @@ universe u w
 disjoint from `U`: the support of an ideal sheaf meets an affine open in the zero locus of its
 ideal there, and the zero locus of the unit ideal is empty. -/
 theorem Scheme.IdealSheafData.disjoint_support_of_forall_exists_ideal_eq_top
-    {X : Scheme.{u}} (I : X.IdealSheafData) (U : X.Opens)
+    {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (U : X.Opens)
     (h : ∀ x ∈ U, ∃ V : X.affineOpens, x ∈ V.val ∧ I.ideal V = ⊤) :
     Disjoint (U : Set X) (I.support : Set X) := by
   rw [Set.disjoint_left]
   intro x hxU hxI
   obtain ⟨V, hxV, hV⟩ := h x hxU
-  have hx := (Scheme.IdealSheafData.mem_support_iff_of_mem (I := I) (U := V) hxV).mp hxI
+  have hx := (AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem (I := I) (U := V) hxV).mp hxI
   rw [hV] at hx
-  simp only [Scheme.mem_zeroLocus_iff] at hx
+  simp only [AlgebraicGeometry.Scheme.mem_zeroLocus_iff] at hx
   have h1 := hx 1 Submodule.mem_top
-  rw [Scheme.basicOpen_one] at h1
+  rw [AlgebraicGeometry.Scheme.basicOpen_one] at h1
   exact h1 hxV
 
 /-- An affine open on which an ideal sheaf has zero ideal is contained in its support: every
 point of the affine open lies in the zero locus of the zero ideal. -/
-theorem Scheme.IdealSheafData.subset_support_of_ideal_eq_bot {X : Scheme.{u}}
+theorem Scheme.IdealSheafData.subset_support_of_ideal_eq_bot {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (U : X.affineOpens) (h : I.ideal U = ⊥) :
     (U.val : Set X) ⊆ (I.support : Set X) := by
   intro x hx
-  refine (Scheme.IdealSheafData.mem_support_iff_of_mem (I := I) (U := U) hx).mpr ?_
+  refine (AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem (I := I) (U := U) hx).mpr ?_
   rw [h]
-  simp only [Scheme.mem_zeroLocus_iff]
+  simp only [AlgebraicGeometry.Scheme.mem_zeroLocus_iff]
   intro f hf
   have hf0 : f = 0 := hf
   subst hf0
   simp
 
-variable {X : Scheme.{u}} [HasDerivedCategory.{w} X.Modules]
+variable {X : AlgebraicGeometry.Scheme.{u}} [HasDerivedCategory.{w} X.Modules]
 
 /-- **The reverse inclusion of the local description of [Stacks, Tag 0ESP], reduced to one
 quasi-coherent ideal sheaf.** A quasi-coherent sheaf of ideals which on every affine open is
@@ -125,7 +127,7 @@ theorem le_fittingIdealSheaf_of_le_minorIdeal
       (_ : Nonempty (DerivedCategory.Q.obj K ≅ E)) (M : FreeModel K U.val),
       J.ideal U ≤ minorIdeal (M.matrix p) (M.toFreeData.minorSize p k).toNat) :
     J ≤ fittingIdealSheaf E p k :=
-  Scheme.IdealSheafData.le_ofIdeals_iff.mpr fun U =>
+  AlgebraicGeometry.Scheme.IdealSheafData.le_ofIdeals_iff.mpr fun U =>
     le_iInf fun K => le_iInf fun hK => le_iInf fun M => hJ U K hK M
 
 /-- **The local description of [Stacks, Tag 0ESP], granted a quasi-coherent ideal sheaf realizing
@@ -163,7 +165,7 @@ theorem isFiniteType_fittingIdealSheaf
     (hJ' : ∀ U : X.affineOpens, ∃ (K : CochainComplex X.Modules ℤ)
       (_ : Nonempty (DerivedCategory.Q.obj K ≅ E)) (M : FreeModel K U.val),
       minorIdeal (M.matrix p) (M.toFreeData.minorSize p k).toNat ≤ J.ideal U) :
-    (fittingIdealSheaf E p k).IsFiniteType := by
+    (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (fittingIdealSheaf E p k)) := by
   intro U
   obtain ⟨K, hK, M, hM⟩ := hJ' U
   rw [ideal_fittingIdealSheaf_eq_minorIdeal E p k J hJ U K hK M hM]
@@ -232,3 +234,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

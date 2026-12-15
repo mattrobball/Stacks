@@ -100,7 +100,7 @@ at a sheaf, and the right triangle identity makes its component a two-sided inve
 unit. -/
 theorem bijective_sheafifyUnit_forget (N : SheafOfModules.{a} R) (Z : Cᵒᵖ) :
     Function.Bijective fun x => _root_.PresheafOfModules.Hom.app
-      (_root_.PresheafOfModules.sheafifyUnit α
+      (sheafifyUnit α
         ((SheafOfModules.forget R ⋙ _root_.PresheafOfModules.restrictScalars α).obj N)) Z x := by
   set G := SheafOfModules.forget R ⋙ _root_.PresheafOfModules.restrictScalars α with hG
   have hiso : IsIso ((_root_.PresheafOfModules.sheafificationAdjunction.{a} α).counit.app N) :=
@@ -112,8 +112,8 @@ theorem bijective_sheafifyUnit_forget (N : SheafOfModules.{a} R) (Z : Cᵒᵖ) :
   have hcomp : (fun x => _root_.PresheafOfModules.Hom.app
       (G.map ((_root_.PresheafOfModules.sheafificationAdjunction.{a} α).counit.app N)) Z x) ∘
       (fun x => _root_.PresheafOfModules.Hom.app
-        (_root_.PresheafOfModules.sheafifyUnit α (G.obj N)) Z x) = id :=
-    funext fun x => (_root_.PresheafOfModules.hom_congr_apply' htri Z x).trans rfl
+        (sheafifyUnit α (G.obj N)) Z x) = id :=
+    funext fun x => (hom_congr_apply' htri Z x).trans rfl
   exact (hg.of_comp_iff' _).1 (hcomp ▸ Function.bijective_id)
 
 /-- **Surjectivity of the sheafification unit on the sections over one object, from a locally
@@ -127,7 +127,7 @@ theorem surjective_sheafifyUnit_app_iff {P : _root_.PresheafOfModules.{a} R₀}
     (hinj : _root_.PresheafOfModules.IsLocallyInjective J u)
     (hsurj : _root_.PresheafOfModules.IsLocallySurjective J u) (Z : Cᵒᵖ) :
     (Function.Surjective fun x =>
-        _root_.PresheafOfModules.Hom.app (_root_.PresheafOfModules.sheafifyUnit α P) Z x) ↔
+        _root_.PresheafOfModules.Hom.app (sheafifyUnit α P) Z x) ↔
       (Function.Surjective fun x => _root_.PresheafOfModules.Hom.app u Z x) := by
   have := hinj
   have := hsurj
@@ -137,11 +137,11 @@ theorem surjective_sheafifyUnit_app_iff {P : _root_.PresheafOfModules.{a} R₀}
       ((_root_.PresheafOfModules.sheafification.{a} α).map u)))
   have hpsi := bijective_hom_app (((_root_.PresheafOfModules.sheafification.{a} α).map u).val) Z
   have hN := bijective_sheafifyUnit_forget α N Z
-  have hnat := fun x => _root_.PresheafOfModules.unit_naturality_apply (α := α) u Z x
+  have hnat := fun x => unit_naturality_apply (α := α) u Z x
   constructor
   · intro hs t
     obtain ⟨w, hw⟩ := hpsi.2 (_root_.PresheafOfModules.Hom.app
-      (_root_.PresheafOfModules.sheafifyUnit α
+      (sheafifyUnit α
         ((SheafOfModules.forget R ⋙ _root_.PresheafOfModules.restrictScalars α).obj N)) Z t)
     obtain ⟨x, hx⟩ := hs w
     exact ⟨x, hN.1 (((hnat x).symm.trans (congrArg _ hx)).trans hw)⟩

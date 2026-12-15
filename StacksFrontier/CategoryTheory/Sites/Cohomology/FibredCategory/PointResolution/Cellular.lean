@@ -45,7 +45,7 @@ variable {A : Type*} [Category* A] [Abelian A]
 
 omit [Abelian A] in
 /-- The functor `ℕ ⥤ A` all of whose transition maps are `𝟙 K` sends every morphism to `𝟙 K`. -/
-lemma ofSequence_id_map (K : A) {i j : ℕ} (h : i ⟶ j) :
+lemma _root_.Stacks.CochainComplex.ofSequence_id_map (K : A) {i j : ℕ} (h : i ⟶ j) :
     (Functor.ofSequence (fun _ : ℕ => 𝟙 K)).map h = 𝟙 K := by
   obtain ⟨⟨hij⟩⟩ := h
   change Functor.OfSequence.map (fun _ : ℕ => 𝟙 K) i j hij = 𝟙 K
@@ -61,21 +61,21 @@ lemma ofSequence_id_map (K : A) {i j : ℕ} (h : i ⟶ j) :
         Functor.OfSequence.map_le_succ, Category.comp_id]
 
 /-- **A bounded above complex with terms satisfying `P` is `P`-cellular.** -/
-lemma isPCellular_of_isStrictlyLE (P : ObjectProperty A) (K : CochainComplex A ℤ)
+lemma _root_.Stacks.CochainComplex.isPCellular_of_isStrictlyLE (P : ObjectProperty A) (K : CochainComplex A ℤ)
     [K.IsStrictlyLE 0] (hK : ∀ n, P (K.X n)) :
-    StacksDraft.UnboundedLeftDerivedFunctor.IsPCellular P K := by
+    Stacks.StacksDraft.UnboundedLeftDerivedFunctor.IsPCellular P K := by
   let c : Cocone (Functor.ofSequence (fun _ : ℕ => 𝟙 K)) :=
     { pt := K
       ι := { app := fun _ => 𝟙 K
              naturality := fun _ _ h => by
-              rw [ofSequence_id_map]
+              rw [Stacks.CochainComplex.ofSequence_id_map]
               rfl } }
   have hc : IsColimit c :=
     { desc := fun s => s.ι.app 0
       fac := fun s j => by
         change 𝟙 K ≫ s.ι.app 0 = s.ι.app j
         have h := s.w (homOfLE (Nat.zero_le j))
-        rw [ofSequence_id_map] at h
+        rw [Stacks.CochainComplex.ofSequence_id_map] at h
         exact (Category.id_comp _).trans (h.symm.trans (Category.id_comp _))
       uniq := fun s m hm => (Category.id_comp m).symm.trans (hm 0) }
   refine ⟨fun _ => K, fun _ => 𝟙 K, c, hc, Iso.refl _,

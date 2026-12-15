@@ -28,9 +28,10 @@ Artinian lift from non-versality, located at one stage of a factorisation of a s
 Artinian local algebras into small extensions.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Cardinal TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal _root_.TopologicalSpace
 open Stacks.Thickenings
 
 namespace Deformation.Artin
@@ -137,16 +138,16 @@ theorem artinianLocalAlg_spec_contains
     (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}}
     (hX : B.Contains X) {Λ : Type u} {k : Type u}
     [CommRing Λ] [Field k] [Algebra Λ k]
-    (hk : Cardinal.mk k ≤ X.size)
+    (hk : Cardinal.mk k ≤ (AlgebraicGeometry.Scheme.size X))
     (A : Deformation.ArtinianLocalAlgCat.{u, u, u} Λ k) :
     B.Contains (Spec (.of A.carrier)) := by
   let : CommRing A.carrier := A.commRing
-  apply Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff
+  apply AlgebraicGeometry.Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff
     B.cutoff_isStrongPrelimit _ hX
   calc
     Cardinal.mk A.carrier ≤ (max ℵ₀ (Cardinal.mk k)) ^ ℵ₀ := artinianLocalAlg_card_le A
-    _ ≤ X.size ^ ℵ₀ := Cardinal.power_le_power_right
-      (max_le X.aleph0_le_size hk)
+    _ ≤ (AlgebraicGeometry.Scheme.size X) ^ ℵ₀ := Cardinal.power_le_power_right
+      (max_le (AlgebraicGeometry.Scheme.aleph0_le_size X) hk)
 
 -- A square-zero kernel stays square-zero on global sections of the spectrum:
 -- `Deformation.Artin.specMap_appTop_ker_sq`, public in
@@ -226,19 +227,19 @@ private theorem pullbackCone_spec_contains
     {C A : CommRingCat.{u}} (q : Γ(U, ⊤) ⟶ A) (p : C ⟶ A)
     (hC : B.Contains (Spec C)) :
     B.Contains (Spec (.of (CommRingCat.pullbackCone q p).pt)) := by
-  let κ := max U.size (Spec C).size
-  have hκ : ℵ₀ ≤ κ := le_trans U.aleph0_le_size (le_max_left _ _)
-  have hR : Cardinal.mk (Γ(U, ⊤)) ≤ U.size :=
-    U.mk_sections_le_size ⟨⊤, isAffineOpen_top U⟩
-  have hCcard : Cardinal.mk C ≤ (Spec C).size := by
-    rw [Scheme.size_Spec]
+  let κ := max (AlgebraicGeometry.Scheme.size U) (AlgebraicGeometry.Scheme.size (Spec C))
+  have hκ : ℵ₀ ≤ κ := le_trans (AlgebraicGeometry.Scheme.aleph0_le_size U) (le_max_left _ _)
+  have hR : Cardinal.mk (Γ(U, ⊤)) ≤ (AlgebraicGeometry.Scheme.size U) :=
+    (AlgebraicGeometry.Scheme.mk_sections_le_size U ⟨⊤, isAffineOpen_top U⟩)
+  have hCcard : Cardinal.mk C ≤ (AlgebraicGeometry.Scheme.size (Spec C)) := by
+    rw [AlgebraicGeometry.Scheme.size_Spec]
     exact le_max_right _ _
   have hP' : Cardinal.mk (CommRingCat.pullbackCone q p).pt ≤ κ := by
     refine (pullbackCone_card_le q p).trans ?_
     apply max_le hκ (max_le (hR.trans (le_max_left _ _)) ?_)
     exact hCcard.trans (le_max_right _ _)
-  have hsize : (Spec (.of (CommRingCat.pullbackCone q p).pt)).size ≤ κ := by
-    rw [Scheme.size_Spec]
+  have hsize : (AlgebraicGeometry.Scheme.size (Spec (.of (CommRingCat.pullbackCone q p).pt))) ≤ κ := by
+    rw [AlgebraicGeometry.Scheme.size_Spec]
     exact max_le hκ hP'
   exact lt_of_le_of_lt hsize (max_lt hU hC)
 
@@ -526,7 +527,7 @@ noncomputable def pullbackStages
       intro hj
       have hj' : j < n := Nat.lt_of_succ_le hj
       let α := f j hj'
-      exact (Functor.chosenPullbacks p).pullbackFunctor α |>.obj
+      exact (CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor α |>.obj
         (ih (Nat.le_of_lt hj'))
 
 noncomputable def pullbackStageArrow
@@ -540,7 +541,7 @@ noncomputable def pullbackStageArrow
     (pullbackStages p X f x₀ (j + 1) (Nat.succ_le_of_lt hj)).val ⟶
       (pullbackStages p X f x₀ j (Nat.le_of_lt hj)).val := by
   let α := f j hj
-  exact (Functor.chosenPullbacks p).map α
+  exact (CategoryTheory.Functor.chosenPullbacks p).map α
     (pullbackStages p X f x₀ j (Nat.le_of_lt hj))
 
 private theorem pullbackStageArrow_isStronglyCartesian
@@ -553,7 +554,7 @@ private theorem pullbackStageArrow_isStronglyCartesian
     (j : ℕ) (hj : j < n) :
     p.IsStronglyCartesian (f j hj) (pullbackStageArrow p X f x₀ j hj) := by
   let α := f j hj
-  exact (Functor.chosenPullbacks p).isStronglyCartesian α
+  exact (CategoryTheory.Functor.chosenPullbacks p).isStronglyCartesian α
     (pullbackStages p X f x₀ j (Nat.le_of_lt hj))
 
 theorem pullbackStageArrow_isHomLift
@@ -674,3 +675,4 @@ theorem exists_failed_pullbackStage
 end Deformation.Artin
 
 end
+end Stacks

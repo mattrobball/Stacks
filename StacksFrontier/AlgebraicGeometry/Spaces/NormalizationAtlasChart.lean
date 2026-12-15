@@ -45,9 +45,10 @@ immersion and surjective, hence an isomorphism, because its base change to `V` i
 * [Stacks Project, Tag 0ABP](https://stacks.math.columbia.edu/tag/0ABP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -649,14 +650,14 @@ theorem exists_chartMapToSpace :
       (yoneda.map (chartNormProj B S hS (hrep.snd w'))) hbWν) :=
     presheaf_of_surjectiveEtaleChart
       (isEffectiveDescentAlongSurjectiveEtale_isOpenImmersion B S hS) hNWsheaf hPsheaf
-      hc₁s hc₁e (MorphismProperty.presheaf_of_isIso _ _)
+      hc₁s hc₁e (CategoryTheory.MorphismProperty.presheaf_of_isIso _ _)
   have hβsurj : (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (Limits.pullback.lift bW
       (yoneda.map (chartNormProj B S hS (hrep.snd w'))) hbWν) :=
     (presheaf_surjective_and_etale_of_surjectiveEtaleChart_unconditional B S hS hNWsheaf
-      hPsheaf hc₁s hc₁e (MorphismProperty.presheaf_of_isIso _ _)
-      (MorphismProperty.presheaf_of_isIso _ _) (MorphismProperty.presheaf_of_isIso _ _)).1
+      hPsheaf hc₁s hc₁e (CategoryTheory.MorphismProperty.presheaf_of_isIso _ _)
+      (CategoryTheory.MorphismProperty.presheaf_of_isIso _ _) (CategoryTheory.MorphismProperty.presheaf_of_isIso _ _)).1
   have _ : IsIso (Limits.pullback.lift bW
       (yoneda.map (chartNormProj B S hS (hrep.snd w'))) hbWν) :=
     isIso_of_presheaf_isOpenImmersion_of_presheafSurjective B S hS _ hβOI hβsurj
@@ -670,3 +671,4 @@ end ArbitraryChart
 end AlgebraicGeometry.Space.NormalizationGluing
 
 end
+end Stacks

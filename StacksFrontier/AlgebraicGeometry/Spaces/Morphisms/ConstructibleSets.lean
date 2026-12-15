@@ -141,17 +141,19 @@ hypothesis despite the module it is stated in.
 * [Stacks Project, Tag 0BAY](https://stacks.math.columbia.edu/tag/0BAY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -194,10 +196,10 @@ theorem isEtaleLocallyConstructible_preimage
     rw [← pointsMap_comp_apply, hcomm, pointsMap_comp_apply,
       schemePointsHomeomorph_symm_naturality]
     rfl
-  refine ((schemePointsHomeomorph B S hS U).symm.isLocallyConstructible_preimage_iff _).mp ?_
+  refine ((Homeomorph.isLocallyConstructible_preimage_iff (schemePointsHomeomorph B S hS U).symm _)).mp ?_
   rw [hsets]
   exact isLocallyConstructible_preimage _
-    (((schemePointsHomeomorph B S hS V).symm.isLocallyConstructible_preimage_iff _).mpr
+    (((Homeomorph.isLocallyConstructible_preimage_iff (schemePointsHomeomorph B S hS V).symm _)).mpr
       (hE V q (isEtale_of_presheaf_etale B S hS hq_etale)))
 
 /-- **Stacks 0ECX, Chevalley's theorem for algebraic spaces.** The image of an étale-locally
@@ -220,7 +222,7 @@ theorem isEtaleLocallyConstructible_image
     (E : Set (points B S hS X)) (hE : IsEtaleLocallyConstructible B S hS X E) :
     IsEtaleLocallyConstructible B S hS Y (pointsMap B S hS X f '' E) := by
   refine (forall_etale_iff_forall_affine_etale B S hS Y _).2 fun V hV g hg ↦ ?_
-  let : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hV
+  let : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hV
   -- The base change of `f` along the affine chart `g`, as an algebraic space over `S`.
   let Vsp : AlgebraicSpaces B S hS := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
   let Xsp : AlgebraicSpaces B S hS := ⟨X, hX⟩
@@ -236,7 +238,7 @@ theorem isEtaleLocallyConstructible_image
       (isQuasiCompactSpace_yoneda_obj B S hS inferInstance) g
   obtain ⟨T, t, hT, htSurj, htEtale⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS W.obj W.property).mp hWqc
-  let : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
+  let : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
   -- `T` sits over `V` by a morphism of the site and over `X` by an étale chart.
   let q : T ⟶ V := yonedaEquiv (t ≫ p₁.hom)
   have hqmap : yoneda.map q = t ≫ p₁.hom := by
@@ -249,18 +251,18 @@ theorem isEtaleLocallyConstructible_image
     rw [sq.w]
   have hcomm : yoneda.map q ≫ g = (t ≫ p₂.hom) ≫ f := by
     rw [hqmap, Category.assoc, Category.assoc, hsqhom]
-  have : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) :=
     hfp T V (t ≫ p₂.hom) g q
       ((isEtale_iff_presheaf_of_yoneda B S hS (t ≫ p₂.hom)).1 hTXEtale)
       ((isEtale_iff_presheaf_of_yoneda B S hS g).1 hg) hcomm
-  have : QuasiCompact ((BigFppfOver.toScheme B S hS).map q) := by
+  have : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map q) := by
     have : _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map q) :=
       inferInstance
     infer_instance
   -- Chevalley for schemes, applied to the inverse image of `E` on `T`.
   have hET : IsConstructible ((schemePointsHomeomorph B S hS T).symm ⁻¹'
       (pointsMap B S hS (yoneda.obj T) (t ≫ p₂.hom) ⁻¹' E)) :=
-    ((schemePointsHomeomorph B S hS T).symm.isConstructible_preimage_iff _).mpr
+    ((Homeomorph.isConstructible_preimage_iff (schemePointsHomeomorph B S hS T).symm _)).mpr
       ((forall_etale_iff_forall_affine_etale B S hS X E).mp hE T hT (t ≫ p₂.hom) hTXEtale)
   have himage := ((BigFppfOver.toScheme B S hS).map q).isConstructible_image hET
   -- The image on `V` is the inverse image under `g` of the image of `E` under `f`.
@@ -290,7 +292,7 @@ theorem isEtaleLocallyConstructible_image
         rw [← schemePointsHomeomorph_symm_naturality, Homeomorph.symm_apply_apply, hqmap,
           pointsMap_comp_apply, hx, hw₁]
   rw [hsets] at himage
-  exact ((schemePointsHomeomorph B S hS V).symm.isConstructible_preimage_iff _).mp himage
+  exact ((Homeomorph.isConstructible_preimage_iff (schemePointsHomeomorph B S hS V).symm _)).mp himage
 
 /-! ### Nagata spaces -/
 
@@ -306,8 +308,8 @@ Nagata target, whence `U` is Nagata by Stacks 035A and `p` is the required chart
 theorem isNagata_of_isLocallyOfFiniteType
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f)
-    (hN : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsNagataScheme T)) :
-    HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsNagataScheme T) := by
+    (hN : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => IsNagataScheme T)) :
+    HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => IsNagataScheme T) := by
   obtain ⟨V, q, hq_surjective, hq_etale, hV⟩ := hN
   obtain ⟨U, p, α, hcomm, hp_surjective, hp_etale⟩ :=
     exists_surjective_etale_presentation_lift B S hS hX hY f V q hq_surjective hq_etale
@@ -319,12 +321,12 @@ theorem isNagata_of_isLocallyOfFiniteType
 locally of finite type, so Stacks 035A applies.
 
 `AlgebraicGeometry.isNagataScheme_spec_of_field` is the case of a field. -/
-private theorem isNagataScheme_of_iso_spec {R : Type u} [CommRing R] {Z : Scheme.{u}}
-    (e : Z ≅ Spec (.of R)) (hR : IsNagataRing R) : IsNagataScheme Z :=
+private theorem isNagataScheme_of_iso_spec {R : Type u} [CommRing R] {Z : AlgebraicGeometry.Scheme.{u}}
+    (e : Z ≅ AlgebraicGeometry.Spec (.of R)) (hR : IsNagataRing R) : IsNagataScheme Z :=
   isNagataScheme_of_locallyOfFiniteType e.hom (fun _ =>
-    ⟨⟨⊤, isAffineOpen_top _⟩, Set.mem_univ _,
+    ⟨⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩, Set.mem_univ _,
       CommRing.isNagataRing_propertyIsLocal.of_ringEquiv
-        (Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv hR⟩)
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv hR⟩)
 
 variable (X) in
 /-- **Stacks 0BAV, part (1).** An algebraic space over `S` locally of finite type over a
@@ -333,10 +335,10 @@ Nagata scheme is Nagata. -/
 theorem isNagata_of_isLocallyOfFiniteType_over_nagataScheme (hX : IsAlgebraicSpace B S hS X)
     (T : BigFppfOver B S hS) (hT : IsNagataScheme ((BigFppfOver.toScheme B S hS).obj T))
     (f : X ⟶ yoneda.obj T) (hf : IsLocallyOfFiniteType B S hS f) :
-    HasEtaleLocalProperty B S hS X (fun Z : Scheme.{u} => IsNagataScheme Z) :=
+    HasEtaleLocalProperty B S hS X (fun Z : AlgebraicGeometry.Scheme.{u} => IsNagataScheme Z) :=
   isNagata_of_isLocallyOfFiniteType B S hS hX (isAlgebraicSpace_yoneda B S hS T) f hf
     ((exists_atlas_iff_of_representable B S hS (yoneda.obj T)
-      (fun Z : Scheme.{u} => IsNagataScheme Z) T (Iso.refl _)).2 hT)
+      (fun Z : AlgebraicGeometry.Scheme.{u} => IsNagataScheme Z) T (Iso.refl _)).2 hT)
 
 variable (X) in
 /-- **Stacks 0BAV, part (2).** An algebraic space over `S` locally of finite type over a field
@@ -344,9 +346,9 @@ is Nagata. -/
 @[stacks 0BAV "part (2): over a field"]
 theorem isNagata_of_isLocallyOfFiniteType_over_field (hX : IsAlgebraicSpace B S hS X)
     (k : Type u) [Field k] (T : BigFppfOver B S hS)
-    (e : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of k))
+    (e : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of k))
     (f : X ⟶ yoneda.obj T) (hf : IsLocallyOfFiniteType B S hS f) :
-    HasEtaleLocalProperty B S hS X (fun Z : Scheme.{u} => IsNagataScheme Z) :=
+    HasEtaleLocalProperty B S hS X (fun Z : AlgebraicGeometry.Scheme.{u} => IsNagataScheme Z) :=
   isNagata_of_isLocallyOfFiniteType_over_nagataScheme B S hS X hX T
     (isNagataScheme_of_iso_spec e IsNagataRing.of_field) f hf
 
@@ -358,9 +360,9 @@ Noetherian complete local ring is Nagata. Completeness is
 theorem isNagata_of_isLocallyOfFiniteType_over_completeLocalRing (hX : IsAlgebraicSpace B S hS X)
     (R : Type u) [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     [IsPrecomplete (IsLocalRing.maximalIdeal R) R] (T : BigFppfOver B S hS)
-    (e : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of R))
+    (e : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of R))
     (f : X ⟶ yoneda.obj T) (hf : IsLocallyOfFiniteType B S hS f) :
-    HasEtaleLocalProperty B S hS X (fun Z : Scheme.{u} => IsNagataScheme Z) :=
+    HasEtaleLocalProperty B S hS X (fun Z : AlgebraicGeometry.Scheme.{u} => IsNagataScheme Z) :=
   isNagata_of_isLocallyOfFiniteType_over_nagataScheme B S hS X hX T
     (isNagataScheme_of_iso_spec e IsNagataRing.of_isPrecomplete_maximalIdeal) f hf
 
@@ -372,10 +374,10 @@ universe", which is the spectrum of `ULift ℤ`. -/
 theorem isNagata_of_isLocallyOfFiniteType_over_int (hX : IsAlgebraicSpace B S hS X)
     (T : BigFppfOver B S hS) (hT : IsTerminal ((BigFppfOver.toScheme B S hS).obj T))
     (f : X ⟶ yoneda.obj T) (hf : IsLocallyOfFiniteType B S hS f) :
-    HasEtaleLocalProperty B S hS X (fun Z : Scheme.{u} => IsNagataScheme Z) :=
+    HasEtaleLocalProperty B S hS X (fun Z : AlgebraicGeometry.Scheme.{u} => IsNagataScheme Z) :=
   have : Algebra.FiniteType ℤ (ULift.{u} ℤ) := Module.Finite.finiteType _
   isNagata_of_isLocallyOfFiniteType_over_nagataScheme B S hS X hX T
-    (isNagataScheme_of_iso_spec (hT.uniqueUpToIso specULiftZIsTerminal)
+    (isNagataScheme_of_iso_spec (hT.uniqueUpToIso AlgebraicGeometry.specULiftZIsTerminal)
       (IsNagataRing.of_finiteType (A := ℤ) Int.isNagataRing)) f hf
 
 variable (X) in
@@ -384,9 +386,9 @@ Dedekind domain of characteristic zero is Nagata. -/
 @[stacks 0BAV "part (5): over a Dedekind domain of characteristic zero"]
 theorem isNagata_of_isLocallyOfFiniteType_over_dedekindDomain (hX : IsAlgebraicSpace B S hS X)
     (R : Type u) [CommRing R] [IsDedekindDomain R] [CharZero R] (T : BigFppfOver B S hS)
-    (e : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of R))
+    (e : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of R))
     (f : X ⟶ yoneda.obj T) (hf : IsLocallyOfFiniteType B S hS f) :
-    HasEtaleLocalProperty B S hS X (fun Z : Scheme.{u} => IsNagataScheme Z) :=
+    HasEtaleLocalProperty B S hS X (fun Z : AlgebraicGeometry.Scheme.{u} => IsNagataScheme Z) :=
   isNagata_of_isLocallyOfFiniteType_over_nagataScheme B S hS X hX T
     (isNagataScheme_of_iso_spec e IsNagataRing.of_isDedekindDomain_of_charZero) f hf
 
@@ -394,7 +396,7 @@ theorem isNagata_of_isLocallyOfFiniteType_over_dedekindDomain (hX : IsAlgebraicS
 
 /-- The germ property of Stacks 04NK at the germ of a morphism of schemes, phrased with the
 numerical residue-field transcendence degree used by the dimension formula for schemes. -/
-private theorem hasResidueFieldTranscendenceDegree_ofSchemeHom_iff_eq {U V : Scheme.{u}}
+private theorem hasResidueFieldTranscendenceDegree_ofSchemeHom_iff_eq {U V : AlgebraicGeometry.Scheme.{u}}
     (r : ℕ∞) (g : U ⟶ V) (u : U) :
     MorphismOfGerms.HasResidueFieldTranscendenceDegree r (MorphismOfGerms.ofSchemeHom g u) ↔
       residueFieldTranscendenceDegree g u = r :=
@@ -462,16 +464,16 @@ specializing to the given one, and codimension zero is étale-invariant by Stack
 @[stacks 0BAX "finiteness of the family entering the maximum", ega "IV 13.2.6" "more general"]
 theorem finite_zeroDimensionalSpecializations (f : X ⟶ Y)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
-    (hNoeth : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hNoeth : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hf : IsLocallyOfFiniteType B S hS f) (x : points B S hS X) :
     {ξ : points B S hS X | x ∈ closure {ξ} ∧ localRingDimension B S hS ξ = 0}.Finite := by
   obtain ⟨T, g, y, hTaff, hg, hy⟩ := exists_affine_etale_chart_of_point B S hS X hX x
   have hT : IsAlgebraicSpace B S hS (yoneda.obj T) := isAlgebraicSpace_yoneda B S hS T
   have hgE : IsEtale B S hS g := (isEtale_iff_presheaf_of_yoneda B S hS g).mpr hg
   have hqc : IsQuasiCompactSpace B S hS (yoneda.obj T) := by
-    let _ : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hTaff
+    let _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hTaff
     exact isQuasiCompactSpace_yoneda_obj B S hS
-      (Scheme.compactSpace_of_isAffine ((BigFppfOver.toScheme B S hS).obj T))
+      (AlgebraicGeometry.Scheme.compactSpace_of_isAffine ((BigFppfOver.toScheme B S hS).obj T))
   have hzero :=
     (hasLocallyFiniteIrreducibleComponents_iff_finite_codimensionZeroPoints B S hS).mp
       (hasLocallyFiniteIrreducibleComponents_of_isLocallyNoetherian B S hS X hX
@@ -519,7 +521,7 @@ chosen point maps to a codimension-zero point specializing to it (Stacks 0BAQ). 
 @[stacks 0BAX "attainment of the maximum"]
 theorem exists_genericResidueFieldTranscendenceDegreeAt_eq (f : X ⟶ Y)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
-    (hNoeth : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hNoeth : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hf : IsLocallyOfFiniteType B S hS f) (x : points B S hS X) :
     ∃ ξ : {ξ : points B S hS X // x ∈ closure {ξ} ∧ localRingDimension B S hS ξ = 0},
       genericResidueFieldTranscendenceDegreeAt B S hS f x =
@@ -551,9 +553,9 @@ induced morphism of charts at that point. -/
 private theorem residueFieldTranscendenceDegreeAt_chart (f : X ⟶ Y)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y) (h : U ⟶ V)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hcomm : yoneda.map h ≫ b = a ≫ f) (z : points B S hS (yoneda.obj U)) :
     residueFieldTranscendenceDegreeAt B S hS f (pointsMap B S hS (yoneda.obj U) a z) =
@@ -593,7 +595,7 @@ Stacks 0A4H. -/
 @[stacks 0BAX "dimension inequality", ega "IV 5.6.5" "more general"]
 theorem localRingDimension_add_residueFieldTranscendenceDegree_le (f : X ⟶ Y)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
-    (hNoeth : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hNoeth : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hf : IsLocallyOfFiniteType B S hS f) (x : points B S hS X) :
     (localRingDimension B S hS x : WithBot ℕ∞) +
         (residueFieldTranscendenceDegreeAt B S hS f x : WithBot ℕ∞) ≤
@@ -601,7 +603,7 @@ theorem localRingDimension_add_residueFieldTranscendenceDegree_le (f : X ⟶ Y)
         (genericResidueFieldTranscendenceDegreeAt B S hS f x : WithBot ℕ∞) := by
   obtain ⟨c⟩ := exists_etaleChartAtPoint B S hS hX hY f x
   have hpt : (IsLocalRing.closedPoint c.representative.carrier :
-      Spec (CommRingCat.of c.representative.carrier)) = c.point := Subsingleton.elim _ _
+      AlgebraicGeometry.Spec (CommRingCat.of c.representative.carrier)) = c.point := Subsingleton.elim _ _
   have hsource : pointsToScheme B S hS c.U (c.representative.class B S hS (yoneda.obj c.U)) =
       c.sourcePoint B S hS :=
     congrArg ((BigFppfOver.toScheme B S hS).map c.representative.value) hpt
@@ -623,19 +625,19 @@ theorem localRingDimension_add_residueFieldTranscendenceDegree_le (f : X ⟶ Y)
     rwa [pointsToScheme_pointsMap, hsource, ← pointsMap_comp_apply, c.comm,
       pointsMap_comp_apply, c.maps_to] at hcp
   -- the hypotheses of the dimension formula on the chart
-  have hNoethV : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj c.V) :=
+  have hNoethV : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj c.V) :=
     (exists_atlas_iff_forall_etale B S hS Y
-      (fun W : Scheme.{u} => IsLocallyNoetherian W) hY).mp hNoeth c.V c.b c.b_etale
-  have hLft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h) :=
+      (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W) hY).mp hNoeth c.V c.b c.b_etale
+  have hLft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h) :=
     hf c.U c.V c.a c.b c.h c.a_etale c.b_etale c.comm
   -- the two residue-field degrees, read on the chart
   have hdegx := residueFieldTranscendenceDegreeAt_chart B S hS f hX hY c.U c.V c.a c.b c.h
     c.a_etale c.b_etale c.comm (c.representative.class B S hS (yoneda.obj c.U))
   rw [c.maps_to, hsource] at hdegx
-  have hgeneric : _root_.AlgebraicGeometry.genericResidueFieldTranscendenceDegreeAt
+  have hgeneric : AlgebraicGeometry.genericResidueFieldTranscendenceDegreeAt
       ((BigFppfOver.toScheme B S hS).map c.h) (c.sourcePoint B S hS) ≤
       genericResidueFieldTranscendenceDegreeAt B S hS f x := by
-    unfold _root_.AlgebraicGeometry.genericResidueFieldTranscendenceDegreeAt
+    unfold AlgebraicGeometry.genericResidueFieldTranscendenceDegreeAt
       genericResidueFieldTranscendenceDegreeAt
     refine iSup_le ?_
     rintro ⟨⟨ηpt, hηgen⟩, hηspec⟩
@@ -659,7 +661,7 @@ theorem localRingDimension_add_residueFieldTranscendenceDegree_le (f : X ⟶ Y)
             (c.sourcePoint B S hS) : WithBot ℕ∞) := by rw [hdimX, hdegx]
     _ ≤ ringKrullDim (((BigFppfOver.toScheme B S hS).obj c.V).presheaf.stalk
             ((BigFppfOver.toScheme B S hS).map c.h (c.sourcePoint B S hS))) +
-          (_root_.AlgebraicGeometry.genericResidueFieldTranscendenceDegreeAt
+          (AlgebraicGeometry.genericResidueFieldTranscendenceDegreeAt
             ((BigFppfOver.toScheme B S hS).map c.h)
             (c.sourcePoint B S hS) : WithBot ℕ∞) :=
       ringKrullDim_stalk_add_residueFieldTranscendenceDegree_le _ _
@@ -676,7 +678,7 @@ point and so is bounded by the supremum over all of them. -/
 @[stacks 0BAY]
 theorem dimension_le_add_iSup_residueFieldTranscendenceDegree (f : X ⟶ Y)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
-    (hNoeth : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hNoeth : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hf : IsLocallyOfFiniteType B S hS f) :
     dimension B S hS X hX ≤ dimension B S hS Y hY +
       ((⨆ ξ : {ξ : points B S hS X // localRingDimension B S hS ξ = 0},
@@ -705,3 +707,4 @@ theorem dimension_le_add_iSup_residueFieldTranscendenceDegree (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

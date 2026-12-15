@@ -73,32 +73,32 @@ private theorem isClosed_coe_of_inf_eq_bot_of_sup_eq_top {α : Type*} [Topologic
 /-- The preimage of the punctured base is the preimage of the standard open of the coordinate. -/
 private theorem preimage_puncturedAffineSpace_eq_preimage_basicOpen (k : Type u) [Field k]
     (T : Over (Spec (.of (MvPolynomial (Fin 1) k)))) :
-    T.hom ⁻¹ᵁ puncturedAffineSpace k 1 =
+    T.hom ⁻¹ᵁ AlgebraicGeometry.puncturedAffineSpace k 1 =
       T.hom ⁻¹ᵁ PrimeSpectrum.basicOpen (MvPolynomial.X (0 : Fin 1)) := by
-  rw [puncturedAffineSpace_one]
+  rw [AlgebraicGeometry.puncturedAffineSpace_one]
 
 /-! ### The charts of the doubled origin as relative points -/
 
 /-- The two charts of the doubled origin, as morphisms of schemes over the base. -/
 def doubledChartOver (k : Type u) [Field k] (i : Fin 2) :
-    Over.mk (𝟙 (Spec (.of (MvPolynomial (Fin 1) k)))) ⟶ Over.mk (coordinateMorphism k 1) :=
-  Over.homMk (chartInclusion k 1 i) (by simpa using (coordinateMorphismData k 1).property i)
+    Over.mk (𝟙 (Spec (.of (MvPolynomial (Fin 1) k)))) ⟶ Over.mk (AlgebraicGeometry.coordinateMorphism k 1) :=
+  Over.homMk (AlgebraicGeometry.chartInclusion k 1 i) (by simpa using (AlgebraicGeometry.coordinateMorphismData k 1).property i)
 
 /-- The morphism of schemes underlying a chart viewed over the base is that chart. -/
 @[simp]
 theorem doubledChartOver_left (k : Type u) [Field k] (i : Fin 2) :
-    (doubledChartOver k i).left = chartInclusion k 1 i :=
+    (doubledChartOver k i).left = AlgebraicGeometry.chartInclusion k 1 i :=
   rfl
 
 /-- A chart of the doubled origin is an open immersion. -/
 instance isOpenImmersion_doubledChartOver_left (k : Type u) [Field k] (i : Fin 2) :
     IsOpenImmersion (doubledChartOver k i).left :=
-  inferInstanceAs (IsOpenImmersion (chartInclusion k 1 i))
+  inferInstanceAs (IsOpenImmersion (AlgebraicGeometry.chartInclusion k 1 i))
 
 /-- The relative point of the doubled origin given by a chart: the unique morphism to the
 terminal object `Over.mk (𝟙 S)` of `Over S`, followed by that chart. -/
 def doubledChartPoint (k : Type u) [Field k] (T : Over (Spec (.of (MvPolynomial (Fin 1) k))))
-    (i : Fin 2) : T ⟶ Over.mk (coordinateMorphism k 1) :=
+    (i : Fin 2) : T ⟶ Over.mk (AlgebraicGeometry.coordinateMorphism k 1) :=
   Over.homMk T.hom ≫ doubledChartOver k i
 
 /-- The morphism of schemes underlying a chart point is the structure morphism followed by the
@@ -106,14 +106,14 @@ chart. -/
 @[simp]
 theorem doubledChartPoint_left (k : Type u) [Field k]
     (T : Over (Spec (.of (MvPolynomial (Fin 1) k)))) (i : Fin 2) :
-    (doubledChartPoint k T i).left = T.hom ≫ chartInclusion k 1 i :=
+    (doubledChartPoint k T i).left = T.hom ≫ AlgebraicGeometry.chartInclusion k 1 i :=
   rfl
 
 /-- The open of `X ×_S T` lying over the `i`-th chart of the doubled origin. -/
 def doubledChartFamilyOpen (k : Type u) [Field k] (T : Over (Spec (.of (MvPolynomial (Fin 1) k))))
     (i : Fin 2) :
-    ((Over.pullback T.hom).obj (Over.mk (coordinateMorphism k 1))).left.Opens :=
-  familyProjection (Over.mk (coordinateMorphism k 1)) T ⁻¹ᵁ (chartInclusion k 1 i).opensRange
+    ((Over.pullback T.hom).obj (Over.mk (AlgebraicGeometry.coordinateMorphism k 1))).left.Opens :=
+  familyProjection (Over.mk (AlgebraicGeometry.coordinateMorphism k 1)) T ⁻¹ᵁ (AlgebraicGeometry.chartInclusion k 1 i).opensRange
 
 /-- The image of `S ×_S T ⟶ X ×_S T` induced by a chart is the open lying over that chart. -/
 theorem range_familyAmbientMap_doubledChartOver (k : Type u) [Field k]
@@ -126,17 +126,17 @@ theorem range_familyAmbientMap_doubledChartOver (k : Type u) [Field k]
 theorem doubledChartFamilyOpen_inf (k : Type u) [Field k]
     (T : Over (Spec (.of (MvPolynomial (Fin 1) k)))) :
     doubledChartFamilyOpen k T 0 ⊓ doubledChartFamilyOpen k T 1 =
-      ((Over.pullback T.hom).obj (Over.mk (coordinateMorphism k 1))).hom ⁻¹ᵁ
-        (T.hom ⁻¹ᵁ puncturedAffineSpace k 1) := by
+      ((Over.pullback T.hom).obj (Over.mk (AlgebraicGeometry.coordinateMorphism k 1))).hom ⁻¹ᵁ
+        (T.hom ⁻¹ᵁ AlgebraicGeometry.puncturedAffineSpace k 1) := by
   have hfp := congrArg
-    (fun f : ((Over.pullback T.hom).obj (Over.mk (coordinateMorphism k 1))).left ⟶
-        Spec (.of (MvPolynomial (Fin 1) k)) => f ⁻¹ᵁ puncturedAffineSpace k 1)
-    (familyProjection_comp (Over.mk (coordinateMorphism k 1)) T)
+    (fun f : ((Over.pullback T.hom).obj (Over.mk (AlgebraicGeometry.coordinateMorphism k 1))).left ⟶
+        Spec (.of (MvPolynomial (Fin 1) k)) => f ⁻¹ᵁ AlgebraicGeometry.puncturedAffineSpace k 1)
+    (familyProjection_comp (Over.mk (AlgebraicGeometry.coordinateMorphism k 1)) T)
   simp only [Scheme.Hom.comp_preimage] at hfp
   have h : doubledChartFamilyOpen k T 0 ⊓ doubledChartFamilyOpen k T 1 =
-      familyProjection (Over.mk (coordinateMorphism k 1)) T ⁻¹ᵁ
-        ((chartInclusion k 1 0).opensRange ⊓ (chartInclusion k 1 1).opensRange) := rfl
-  rw [h, ← preimage_puncturedAffineSpace_coordinateMorphism]
+      familyProjection (Over.mk (AlgebraicGeometry.coordinateMorphism k 1)) T ⁻¹ᵁ
+        ((AlgebraicGeometry.chartInclusion k 1 0).opensRange ⊓ (AlgebraicGeometry.chartInclusion k 1 1).opensRange) := rfl
+  rw [h, ← AlgebraicGeometry.preimage_puncturedAffineSpace_coordinateMorphism]
   exact hfp
 
 /-- The two opens lying over the two charts cover `X ×_S T`. -/
@@ -144,9 +144,9 @@ theorem doubledChartFamilyOpen_sup (k : Type u) [Field k]
     (T : Over (Spec (.of (MvPolynomial (Fin 1) k)))) :
     doubledChartFamilyOpen k T 0 ⊔ doubledChartFamilyOpen k T 1 = ⊤ := by
   refine top_le_iff.mp fun x _ ↦ ?_
-  have hx : familyProjection (Over.mk (coordinateMorphism k 1)) T x ∈
-      ⨆ i : Fin 2, (chartInclusion k 1 i).opensRange := by
-    rw [iSup_opensRange_chartInclusion]; trivial
+  have hx : familyProjection (Over.mk (AlgebraicGeometry.coordinateMorphism k 1)) T x ∈
+      ⨆ i : Fin 2, (AlgebraicGeometry.chartInclusion k 1 i).opensRange := by
+    rw [AlgebraicGeometry.iSup_opensRange_chartInclusion]; trivial
   obtain ⟨i, hi⟩ := Opens.mem_iSup.mp hx
   rcases (by omega : i = 0 ∨ i = 1) with rfl | rfl
   · exact Or.inl hi
@@ -159,18 +159,18 @@ punctured base to be clopen.** The preimage in `T` of the punctured base is alwa
 degree-one Hilbert family of the doubled origin exists over `T`, it is also closed. -/
 theorem isClosed_preimage_puncturedAffineSpace_of_hilbertFamily (k : Type u) [Field k]
     (T : Over (Spec (.of (MvPolynomial (Fin 1) k))))
-    (Z : HilbertFamily (Over.mk (coordinateMorphism k 1)) T 1) :
-    IsClosed ((T.hom ⁻¹ᵁ puncturedAffineSpace k 1 : T.left.Opens) : Set T.left) := by
+    (Z : HilbertFamily (Over.mk (AlgebraicGeometry.coordinateMorphism k 1)) T 1) :
+    IsClosed ((T.hom ⁻¹ᵁ AlgebraicGeometry.puncturedAffineSpace k 1 : T.left.Opens) : Set T.left) := by
   have hiso : IsIso Z.structural :=
     Stacks.Morphisms.isIso_of_isFiniteLocallyFreeOfRank_one Z.structural
       Z.isFiniteLocallyFreeOfRank_structural
   have hstr : ∀ z : Z.ideal.subscheme,
-      ((Over.pullback T.hom).obj (Over.mk (coordinateMorphism k 1))).hom
+      ((Over.pullback T.hom).obj (Over.mk (AlgebraicGeometry.coordinateMorphism k 1))).hom
         (Z.ideal.subschemeι z) = Z.structural z := fun z ↦
     (Scheme.Hom.comp_apply _ _ z).symm
   have hmq : ∀ (i : Fin 2) (w : ((Over.pullback T.hom).obj
       (Over.mk (𝟙 (Spec (.of (MvPolynomial (Fin 1) k)))))).left),
-      ((Over.pullback T.hom).obj (Over.mk (coordinateMorphism k 1))).hom
+      ((Over.pullback T.hom).obj (Over.mk (AlgebraicGeometry.coordinateMorphism k 1))).hom
         (familyAmbientMap (doubledChartOver k i) T w) =
       ((Over.pullback T.hom).obj
         (Over.mk (𝟙 (Spec (.of (MvPolynomial (Fin 1) k)))))).hom w := fun i w ↦ by
@@ -178,12 +178,12 @@ theorem isClosed_preimage_puncturedAffineSpace_of_hilbertFamily (k : Type u) [Fi
         (Over.mk (𝟙 (Spec (.of (MvPolynomial (Fin 1) k)))))).left ⟶ T.left => g w)
       (familyAmbientMap_comp_hom (doubledChartOver k i) T)
     simpa [Scheme.Hom.comp_apply] using h
-  have hcoord : ∀ w : ((Over.pullback T.hom).obj (Over.mk (coordinateMorphism k 1))).left,
-      coordinateMorphism k 1 (familyProjection (Over.mk (coordinateMorphism k 1)) T w) =
-        T.hom (((Over.pullback T.hom).obj (Over.mk (coordinateMorphism k 1))).hom w) := fun w ↦ by
+  have hcoord : ∀ w : ((Over.pullback T.hom).obj (Over.mk (AlgebraicGeometry.coordinateMorphism k 1))).left,
+      AlgebraicGeometry.coordinateMorphism k 1 (familyProjection (Over.mk (AlgebraicGeometry.coordinateMorphism k 1)) T w) =
+        T.hom (((Over.pullback T.hom).obj (Over.mk (AlgebraicGeometry.coordinateMorphism k 1))).hom w) := fun w ↦ by
     have h := congrArg (fun g : ((Over.pullback T.hom).obj
-        (Over.mk (coordinateMorphism k 1))).left ⟶ Spec (.of (MvPolynomial (Fin 1) k)) => g w)
-      (familyProjection_comp (Over.mk (coordinateMorphism k 1)) T)
+        (Over.mk (AlgebraicGeometry.coordinateMorphism k 1))).left ⟶ Spec (.of (MvPolynomial (Fin 1) k)) => g w)
+      (familyProjection_comp (Over.mk (AlgebraicGeometry.coordinateMorphism k 1)) T)
     simpa [Scheme.Hom.comp_apply] using h
   have hclosed : ∀ i : Fin 2, IsClosed (Z.structural ''
       (Z.ideal.subschemeι ⁻¹' (doubledChartFamilyOpen k T i : Set _))) := by
@@ -209,29 +209,29 @@ theorem isClosed_preimage_puncturedAffineSpace_of_hilbertFamily (k : Type u) [Fi
     exact ((Over.pullback T.hom).obj
       (Over.mk (𝟙 (Spec (.of (MvPolynomial (Fin 1) k)))))).hom.homeomorph.isClosedMap _
       (hζ.preimage (familyAmbientMap (doubledChartOver k i) T).continuous)
-  have hkey : ((T.hom ⁻¹ᵁ puncturedAffineSpace k 1 : T.left.Opens) : Set T.left) =
+  have hkey : ((T.hom ⁻¹ᵁ AlgebraicGeometry.puncturedAffineSpace k 1 : T.left.Opens) : Set T.left) =
       (Z.structural '' (Z.ideal.subschemeι ⁻¹' (doubledChartFamilyOpen k T 0 : Set _))) ∩
         (Z.structural '' (Z.ideal.subschemeι ⁻¹' (doubledChartFamilyOpen k T 1 : Set _))) := by
     refine Set.Subset.antisymm (fun t ht ↦ ?_) ?_
     · obtain ⟨z, rfl⟩ := Z.structural.homeomorph.surjective t
-      have hbase : T.hom (Z.structural z) ∈ puncturedAffineSpace k 1 := ht
-      have hmem : familyProjection (Over.mk (coordinateMorphism k 1)) T
+      have hbase : T.hom (Z.structural z) ∈ AlgebraicGeometry.puncturedAffineSpace k 1 := ht
+      have hmem : familyProjection (Over.mk (AlgebraicGeometry.coordinateMorphism k 1)) T
           (Z.ideal.subschemeι z) ∈
-          coordinateMorphism k 1 ⁻¹ᵁ puncturedAffineSpace k 1 := by
-        change coordinateMorphism k 1 (familyProjection (Over.mk (coordinateMorphism k 1)) T
-          (Z.ideal.subschemeι z)) ∈ puncturedAffineSpace k 1
+          AlgebraicGeometry.coordinateMorphism k 1 ⁻¹ᵁ AlgebraicGeometry.puncturedAffineSpace k 1 := by
+        change AlgebraicGeometry.coordinateMorphism k 1 (familyProjection (Over.mk (AlgebraicGeometry.coordinateMorphism k 1)) T
+          (Z.ideal.subschemeι z)) ∈ AlgebraicGeometry.puncturedAffineSpace k 1
         rw [hcoord (Z.ideal.subschemeι z), hstr z]
         exact hbase
-      rw [preimage_puncturedAffineSpace_coordinateMorphism] at hmem
+      rw [AlgebraicGeometry.preimage_puncturedAffineSpace_coordinateMorphism] at hmem
       exact ⟨⟨z, hmem.1, rfl⟩, ⟨z, hmem.2, rfl⟩⟩
     · rintro t ⟨⟨z₀, hz₀, hz₀'⟩, ⟨z₁, hz₁, hz₁'⟩⟩
       have hzz : z₀ = z₁ := Z.structural.homeomorph.injective (hz₀'.trans hz₁'.symm)
       rw [← hzz] at hz₁
-      have hmem : familyProjection (Over.mk (coordinateMorphism k 1)) T
+      have hmem : familyProjection (Over.mk (AlgebraicGeometry.coordinateMorphism k 1)) T
           (Z.ideal.subschemeι z₀) ∈
-          (chartInclusion k 1 0).opensRange ⊓ (chartInclusion k 1 1).opensRange := ⟨hz₀, hz₁⟩
-      rw [← preimage_puncturedAffineSpace_coordinateMorphism] at hmem
-      change T.hom t ∈ puncturedAffineSpace k 1
+          (AlgebraicGeometry.chartInclusion k 1 0).opensRange ⊓ (AlgebraicGeometry.chartInclusion k 1 1).opensRange := ⟨hz₀, hz₁⟩
+      rw [← AlgebraicGeometry.preimage_puncturedAffineSpace_coordinateMorphism] at hmem
+      change T.hom t ∈ AlgebraicGeometry.puncturedAffineSpace k 1
       rw [← hz₀', ← hstr z₀, ← hcoord (Z.ideal.subschemeι z₀)]
       exact hmem
   rw [hkey]
@@ -242,7 +242,7 @@ open of the coordinate to be clopen.** If a degree-one Hilbert family of the dou
 over `T`, the preimage in `T` of the standard open of the single coordinate is closed. -/
 theorem isClosed_preimage_basicOpen_of_hilbertFamily (k : Type u) [Field k]
     (T : Over (Spec (.of (MvPolynomial (Fin 1) k))))
-    (Z : HilbertFamily (Over.mk (coordinateMorphism k 1)) T 1) :
+    (Z : HilbertFamily (Over.mk (AlgebraicGeometry.coordinateMorphism k 1)) T 1) :
     IsClosed ((T.hom ⁻¹ᵁ PrimeSpectrum.basicOpen (MvPolynomial.X (0 : Fin 1)) : T.left.Opens) :
       Set T.left) := by
   rw [← preimage_puncturedAffineSpace_eq_preimage_basicOpen]
@@ -281,24 +281,24 @@ theorem familyAmbientMap_doubledChartOver_eq (k : Type u) [Field k]
     (T : Over (Spec (.of (MvPolynomial (Fin 1) k)))) (i : Fin 2) :
     familyAmbientMap (doubledChartOver k i) T =
       ((Over.pullback T.hom).obj (Over.mk (𝟙 (Spec (.of (MvPolynomial (Fin 1) k)))))).hom ≫
-        pointGraph (Over.mk (coordinateMorphism k 1)) T (doubledChartPoint k T i) := by
+        pointGraph (Over.mk (AlgebraicGeometry.coordinateMorphism k 1)) T (doubledChartPoint k T i) := by
   have hcond : familyProjection (Over.mk (𝟙 (Spec (.of (MvPolynomial (Fin 1) k))))) T =
       ((Over.pullback T.hom).obj (Over.mk (𝟙 (Spec (.of (MvPolynomial (Fin 1) k)))))).hom ≫
         T.hom :=
     (Category.comp_id _).symm.trans
       (familyProjection_comp (Over.mk (𝟙 (Spec (.of (MvPolynomial (Fin 1) k))))) T)
   have hmfst : familyAmbientMap (doubledChartOver k i) T ≫
-      pullback.fst (Over.mk (coordinateMorphism k 1)).hom T.hom =
+      pullback.fst (Over.mk (AlgebraicGeometry.coordinateMorphism k 1)).hom T.hom =
       ((Over.pullback T.hom).obj (Over.mk (𝟙 (Spec (.of (MvPolynomial (Fin 1) k)))))).hom ≫
-        T.hom ≫ chartInclusion k 1 i := by
+        T.hom ≫ AlgebraicGeometry.chartInclusion k 1 i := by
     have h1 : familyAmbientMap (doubledChartOver k i) T ≫
-        pullback.fst (Over.mk (coordinateMorphism k 1)).hom T.hom =
+        pullback.fst (Over.mk (AlgebraicGeometry.coordinateMorphism k 1)).hom T.hom =
         familyProjection (Over.mk (𝟙 (Spec (.of (MvPolynomial (Fin 1) k))))) T ≫
-          chartInclusion k 1 i :=
+          AlgebraicGeometry.chartInclusion k 1 i :=
       familyAmbientMap_comp_fst (doubledChartOver k i) T
     rw [h1, hcond, Category.assoc]
   have hmsnd : familyAmbientMap (doubledChartOver k i) T ≫
-      pullback.snd (Over.mk (coordinateMorphism k 1)).hom T.hom =
+      pullback.snd (Over.mk (AlgebraicGeometry.coordinateMorphism k 1)).hom T.hom =
       ((Over.pullback T.hom).obj (Over.mk (𝟙 (Spec (.of (MvPolynomial (Fin 1) k)))))).hom :=
     familyAmbientMap_comp_hom (doubledChartOver k i) T
   refine pullback.hom_ext ?_ ?_
@@ -312,12 +312,12 @@ theorem isClosedImmersion_pointGraph_doubledChartPoint (k : Type u) [Field k]
     (hT : (T.hom ⁻¹ᵁ PrimeSpectrum.basicOpen (MvPolynomial.X (0 : Fin 1)) : T.left.Opens) = ⊥)
     (i : Fin 2) :
     IsClosedImmersion
-      (pointGraph (Over.mk (coordinateMorphism k 1)) T (doubledChartPoint k T i)) := by
+      (pointGraph (Over.mk (AlgebraicGeometry.coordinateMorphism k 1)) T (doubledChartPoint k T i)) := by
   have := isClosedImmersion_familyAmbientMap_doubledChartOver k T hT i
   have h : inv ((Over.pullback T.hom).obj
           (Over.mk (𝟙 (Spec (.of (MvPolynomial (Fin 1) k)))))).hom ≫
         familyAmbientMap (doubledChartOver k i) T =
-      pointGraph (Over.mk (coordinateMorphism k 1)) T (doubledChartPoint k T i) := by
+      pointGraph (Over.mk (AlgebraicGeometry.coordinateMorphism k 1)) T (doubledChartPoint k T i) := by
     rw [IsIso.inv_comp_eq]
     exact familyAmbientMap_doubledChartOver_eq k T i
   rw [← h]
@@ -327,11 +327,11 @@ theorem isClosedImmersion_pointGraph_doubledChartPoint (k : Type u) [Field k]
 preimage of the punctured base is empty: the graphs of the two chart points. -/
 def doubledChartFamily (k : Type u) [Field k] (T : Over (Spec (.of (MvPolynomial (Fin 1) k))))
     (hT : (T.hom ⁻¹ᵁ PrimeSpectrum.basicOpen (MvPolynomial.X (0 : Fin 1)) : T.left.Opens) = ⊥)
-    (i : Fin 2) : HilbertFamily (Over.mk (coordinateMorphism k 1)) T 1 where
-  ideal := pointIdeal (Over.mk (coordinateMorphism k 1)) T (doubledChartPoint k T i)
+    (i : Fin 2) : HilbertFamily (Over.mk (AlgebraicGeometry.coordinateMorphism k 1)) T 1 where
+  ideal := pointIdeal (Over.mk (AlgebraicGeometry.coordinateMorphism k 1)) T (doubledChartPoint k T i)
   isFiniteLocallyFreeOfRank :=
     haveI := isClosedImmersion_pointGraph_doubledChartPoint k T hT i
-    isFiniteLocallyFreeOfRank_pointIdeal (Over.mk (coordinateMorphism k 1)) T
+    isFiniteLocallyFreeOfRank_pointIdeal (Over.mk (AlgebraicGeometry.coordinateMorphism k 1)) T
       (doubledChartPoint k T i)
 
 end Stacks.Hilbert

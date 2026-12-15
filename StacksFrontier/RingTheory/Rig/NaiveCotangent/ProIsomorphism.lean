@@ -80,9 +80,10 @@ what `map_smul_top_le_map_smul_top` and `smul_top_le_conormalSub` both run on.
 * [Stacks Project, Tag 0AL4](https://stacks.math.columbia.edu/tag/0AL4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Algebra Function
+open _root_.Algebra Function
 
 namespace NaiveCotangent.TwoTerm
 
@@ -366,3 +367,4 @@ end CompletedNaiveCotangentComplex
 end Rig
 
 end
+end Stacks

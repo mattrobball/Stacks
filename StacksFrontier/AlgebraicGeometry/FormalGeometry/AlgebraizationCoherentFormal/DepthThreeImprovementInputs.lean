@@ -61,7 +61,7 @@ of `U = Spec(A) ∖ V(𝔞)` has an affine open neighbourhood in `U` whose ring 
 dualizing complex: a basic open `D(f) ⊆ U` with `f ∈ 𝔞`, whose ring of sections is `A_f`. -/
 public theorem hasDualizingComplexOnAffineCover_U
     (hdual : ∃ K : DerivedCategory (ModuleCat.{u} S.A), Dualizing.IsDualizingComplex K) :
-    HasDualizingComplexOnAffineCover S.U.toScheme := by
+    AlgebraicGeometry.HasDualizingComplexOnAffineCover S.U.toScheme := by
   obtain ⟨K, hK⟩ := hdual
   intro y
   set x : PrimeSpectrum S.A := S.U.ι.base y with hx
@@ -143,7 +143,7 @@ specialization inside `Y`: a point of `Y` between them is a generization of a po
 `U`, hence lies in `U`. -/
 public theorem isImmediateSpecialization_Y {y y' : S.U.toScheme} {z z' : S.Y}
     (hyz : S.U.ι.base y = S.Yι.base z) (hyz' : S.U.ι.base y' = S.Yι.base z')
-    (h : IsImmediateSpecialization y y') : IsImmediateSpecialization z z' := by
+    (h : TopologicalSpace.IsImmediateSpecialization y y') : TopologicalSpace.IsImmediateSpecialization z z' := by
   have hY : Topology.IsClosedEmbedding S.Yι.base := S.Yι.isClosedEmbedding
   have hU : Topology.IsOpenEmbedding S.U.ι.base := S.U.ι.isOpenEmbedding
   obtain ⟨hspec, hne, hbetween⟩ := h
@@ -179,7 +179,7 @@ universally catenary, `y` is a point of `U ∩ Y` and `y ⇝ y'` is an immediate
 `U` with `δ^Y_Z(y') ≤ 1`, then `δ^Y_Z(y) ≤ 2`. -/
 public theorem mem_distanceToZSublevel_two_of_isImmediateSpecialization
     (hcat : Ring.IsUniversallyCatenary S.A) (y y' : S.U.toScheme)
-    (hy : y ∈ (idealOnOpen S).support) (h : IsImmediateSpecialization y y')
+    (hy : y ∈ (idealOnOpen S).support) (h : TopologicalSpace.IsImmediateSpecialization y y')
     (hy' : y' ∈ S.distanceToZSublevel 1) : y ∈ S.distanceToZSublevel 2 := by
   obtain ⟨z, hyz⟩ := (S.mem_support_idealOnOpen_iff y).mp hy
   obtain ⟨z', hyz', hz'⟩ := hy'
@@ -194,7 +194,7 @@ public theorem mem_distanceToZSublevel_two_of_isImmediateSpecialization
 construction of the improved system takes it, when `A` has a dualizing complex. -/
 public theorem forall_mem_distanceToZSublevel_two_of_isImmediateSpecialization
     (hdual : ∃ K : DerivedCategory (ModuleCat.{u} S.A), Dualizing.IsDualizingComplex K) :
-    ∀ y y' : S.U.toScheme, y ∈ (idealOnOpen S).support → IsImmediateSpecialization y y' →
+    ∀ y y' : S.U.toScheme, y ∈ (idealOnOpen S).support → TopologicalSpace.IsImmediateSpecialization y y' →
       y' ∈ S.distanceToZSublevel 1 → y ∈ S.distanceToZSublevel 2 := by
   obtain ⟨K, hK⟩ := hdual
   exact S.mem_distanceToZSublevel_two_of_isImmediateSpecialization

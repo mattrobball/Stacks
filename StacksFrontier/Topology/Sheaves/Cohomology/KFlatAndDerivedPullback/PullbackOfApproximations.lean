@@ -61,12 +61,14 @@ reason.
 * [Stacks Project, Tag 09U7](https://stacks.math.columbia.edu/tag/09U7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry TopologicalSpace StrictlyPerfect ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.AlgebraicGeometry TopologicalSpace StrictlyPerfect ZeroObject
 
 namespace AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 universe v u
 
@@ -227,3 +229,4 @@ theorem homologyBounds_modulePullback (h :
 end AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
 
 end
+end Stacks

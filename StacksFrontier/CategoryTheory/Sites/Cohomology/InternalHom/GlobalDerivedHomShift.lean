@@ -96,9 +96,10 @@ whose degree-zero input is the model-independence of Tag 08JA in
 * [Stacks Project, Tag 0A97](https://stacks.math.columbia.edu/tag/0A97)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections
 open Stacks.Cohomology.SiteModules
 
@@ -221,3 +222,4 @@ def globalDerivedHomModulesDegreeEquiv
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

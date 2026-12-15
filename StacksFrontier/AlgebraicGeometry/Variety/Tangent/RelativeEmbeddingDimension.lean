@@ -119,13 +119,15 @@ residue-field instance above is not found at a point presented in that way.
 * [Stacks Project, Tag 0B2G](https://stacks.math.columbia.edu/tag/0B2G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Scheme.Hom.isIso_residueFieldMap_of_surjectiveOnStalks
 
@@ -133,15 +135,15 @@ attribute [local instance] Scheme.Hom.isIso_residueFieldMap_of_surjectiveOnStalk
 open neighbourhood `U` admitting a closed immersion over `S` into a scheme smooth over `S` of
 relative dimension `e`. See the module documentation for why this is the notion that Remark 07MR
 means by "`X/S₀` has embedding dimension `e`". -/
-def Scheme.Hom.HasEmbeddingDimensionLE {X S : Scheme.{u}} (f : X ⟶ S) (e : ℕ) : Prop :=
-  ∀ x : X, ∃ (U : X.Opens) (_ : x ∈ U) (Y : Scheme.{u}) (i : U.toScheme ⟶ Y) (g : Y ⟶ S),
-    IsClosedImmersion i ∧ SmoothOfRelativeDimension e g ∧ i ≫ g = U.ι ≫ f
+def Scheme.Hom.HasEmbeddingDimensionLE {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (e : ℕ) : Prop :=
+  ∀ x : X, ∃ (U : X.Opens) (_ : x ∈ U) (Y : AlgebraicGeometry.Scheme.{u}) (i : U.toScheme ⟶ Y) (g : Y ⟶ S),
+    AlgebraicGeometry.IsClosedImmersion i ∧ AlgebraicGeometry.SmoothOfRelativeDimension e g ∧ i ≫ g = U.ι ≫ f
 
 /-- A scheme which is a closed subscheme of a scheme smooth of relative dimension `e` over `S` has
 embedding dimension at most `e` over `S`. -/
-theorem Scheme.Hom.hasEmbeddingDimensionLE_of_isClosedImmersion {X Y S : Scheme.{u}} (i : X ⟶ Y)
-    (g : Y ⟶ S) (e : ℕ) [IsClosedImmersion i] [SmoothOfRelativeDimension e g] :
-    (i ≫ g).HasEmbeddingDimensionLE e := by
+theorem Scheme.Hom.hasEmbeddingDimensionLE_of_isClosedImmersion {X Y S : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y)
+    (g : Y ⟶ S) (e : ℕ) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.SmoothOfRelativeDimension e g] :
+    (HasEmbeddingDimensionLE (i ≫ g) e) := by
   intro x
   have : IsIso (⊤ : X.Opens).ι := ⟨X.topIso.inv, X.ι_toIso_inv, X.toIso_inv_ι⟩
   exact ⟨⊤, TopologicalSpace.Opens.mem_top x, Y, (⊤ : X.Opens).ι ≫ i, g, inferInstance,
@@ -149,62 +151,62 @@ theorem Scheme.Hom.hasEmbeddingDimensionLE_of_isClosedImmersion {X Y S : Scheme.
 
 /-- A morphism smooth of relative dimension `e` has embedding dimension at most `e`: it is a closed
 subscheme of itself. -/
-theorem SmoothOfRelativeDimension.hasEmbeddingDimensionLE {X S : Scheme.{u}} (f : X ⟶ S) (e : ℕ)
-    [SmoothOfRelativeDimension e f] : f.HasEmbeddingDimensionLE e := by
+theorem SmoothOfRelativeDimension.hasEmbeddingDimensionLE {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (e : ℕ)
+    [AlgebraicGeometry.SmoothOfRelativeDimension e f] : (AlgebraicGeometry.Scheme.Hom.HasEmbeddingDimensionLE f e) := by
   simpa using Scheme.Hom.hasEmbeddingDimensionLE_of_isClosedImmersion (𝟙 X) f e
 
 /-- **A morphism of bounded embedding dimension is locally of finite type.** Locally the source is
 a closed subscheme of a smooth scheme over the base, and both a closed immersion and a smooth
 morphism are locally of finite type; local finite type is local on the source. -/
-theorem Scheme.Hom.locallyOfFiniteType_of_hasEmbeddingDimensionLE {X S : Scheme.{u}} (f : X ⟶ S)
-    (e : ℕ) (hf : f.HasEmbeddingDimensionLE e) : LocallyOfFiniteType f := by
-  have : IsZariskiLocalAtSource (@LocallyOfFiniteType.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
+theorem Scheme.Hom.locallyOfFiniteType_of_hasEmbeddingDimensionLE {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (e : ℕ) (hf : (HasEmbeddingDimensionLE f e)) : AlgebraicGeometry.LocallyOfFiniteType f := by
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
   choose U hU Y i g hi hg hig using hf
-  refine IsZariskiLocalAtSource.of_iSup_eq_top (fun x : X ↦ U x) ?_ fun x ↦ ?_
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_iSup_eq_top (fun x : X ↦ U x) ?_ fun x ↦ ?_
   · rw [eq_top_iff]
     intro z _
     exact TopologicalSpace.Opens.mem_iSup.mpr ⟨z, hU z⟩
   · rw [← hig x]
     have := hi x
     have := hg x
-    have : Smooth (g x) := SmoothOfRelativeDimension.smooth e (g x)
+    have : AlgebraicGeometry.Smooth (g x) := AlgebraicGeometry.SmoothOfRelativeDimension.smooth e (g x)
     infer_instance
 
 /-- **The pointwise bound gives the relative bound.** If `f` is locally of finite type and all its
 relative tangent spaces have dimension `e`, then `f` has embedding dimension at most `e`. This is
 Tag 0CBL: near each point such a morphism factors as a closed immersion into a scheme smooth of
 relative dimension `e` over an affine open of the base. -/
-theorem Scheme.Hom.hasEmbeddingDimensionLE_of_finrank_dottedTangentArrow {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFiniteType f] (e : ℕ)
+theorem Scheme.Hom.hasEmbeddingDimensionLE_of_finrank_dottedTangentArrow {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (e : ℕ)
     (he : ∀ x : X, Module.finrank (X.residueField x) (DottedTangentArrow f x) = e) :
-    f.HasEmbeddingDimensionLE e := by
+    (HasEmbeddingDimensionLE f e) := by
   intro x
   obtain ⟨W, hW, hxW, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := S) (x := f x) (U := ⊤)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := S) (x := f x) (U := ⊤)
       (TopologicalSpace.Opens.mem_top _)
   obtain ⟨U, hxU, hUW, D, j, g, hj, hg, hjg⟩ :=
     exists_closedImmersion_smoothFactorization f x ⟨W, hW⟩ hxW e
       ((finrank_relativeCotangentSpace_eq_finrank_dottedTangentArrow f x).trans (he x))
   refine ⟨U.val, hxU, D, j, g ≫ W.ι, hj, ?_, ?_⟩
   · have := hg
-    have h : SmoothOfRelativeDimension (e + 0) (g ≫ W.ι) := inferInstance
+    have h : AlgebraicGeometry.SmoothOfRelativeDimension (e + 0) (g ≫ W.ι) := inferInstance
     rwa [Nat.add_zero] at h
-  · rw [← Category.assoc, hjg, Scheme.Hom.resLE_comp_ι]
+  · rw [← Category.assoc, hjg, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
 
 /-- **The pointwise bound gives the relative bound, over a field.** A scheme locally of finite type
 over a field all of whose embedding dimensions in the sense of Tag 0C2H equal `e` has embedding
 dimension at most `e` as a morphism. -/
 theorem Scheme.Hom.hasEmbeddingDimensionLE_of_embeddingDimension (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (e : ℕ)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (e : ℕ)
     (he : ∀ x : X, Scheme.Hom.embeddingDimension k f x = e) :
-    f.HasEmbeddingDimensionLE e :=
-  f.hasEmbeddingDimensionLE_of_finrank_dottedTangentArrow e he
+    (HasEmbeddingDimensionLE f e) :=
+  (hasEmbeddingDimensionLE_of_finrank_dottedTangentArrow f e he)
 
 /-- **The tangent map of a closed immersion is injective.** A closed immersion is unramified
 (Tag 02GC), so its tangent map at every point is injective (Tag 0B2G). -/
-theorem injective_tangentMap_of_isClosedImmersion {X Y S : Scheme.{u}} (i : X ⟶ Y) (p : X ⟶ S)
-    (q : Y ⟶ S) (x : X) (h : i ≫ q = p) [IsClosedImmersion i] :
+theorem injective_tangentMap_of_isClosedImmersion {X Y S : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y) (p : X ⟶ S)
+    (q : Y ⟶ S) (x : X) (h : i ≫ q = p) [AlgebraicGeometry.IsClosedImmersion i] :
     Function.Injective (tangentMap i p q h x) :=
   (injective_tangentMap_iff_unramifiedAt i p q x h).mpr (Unramified.unramifiedAt (f := i) x)
 
@@ -214,10 +216,10 @@ closed subscheme of a scheme `Y` smooth of relative dimension `e` over `S`, in s
 relative tangent space of `U/S` at the point injects into the relative tangent space of `Y/S` at
 its image. Bounding the latter by `e` is the step that is not available; see the module
 documentation. -/
-theorem exists_injective_tangentMap_of_hasEmbeddingDimensionLE {X S : Scheme.{u}} (f : X ⟶ S)
-    (e : ℕ) (hf : f.HasEmbeddingDimensionLE e) (x : X) :
-    ∃ (U : X.Opens) (Y : Scheme.{u}) (i : U.toScheme ⟶ Y) (g : Y ⟶ S) (y : U.toScheme)
-      (_ : U.ι.base y = x) (_ : IsClosedImmersion i) (_ : SmoothOfRelativeDimension e g)
+theorem exists_injective_tangentMap_of_hasEmbeddingDimensionLE {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (e : ℕ) (hf : (AlgebraicGeometry.Scheme.Hom.HasEmbeddingDimensionLE f e)) (x : X) :
+    ∃ (U : X.Opens) (Y : AlgebraicGeometry.Scheme.{u}) (i : U.toScheme ⟶ Y) (g : Y ⟶ S) (y : U.toScheme)
+      (_ : U.ι.base y = x) (_ : AlgebraicGeometry.IsClosedImmersion i) (_ : AlgebraicGeometry.SmoothOfRelativeDimension e g)
       (h : i ≫ g = U.ι ≫ f),
       Function.Injective (tangentMap i (U.ι ≫ f) g h y) := by
   obtain ⟨U, hx, Y, i, g, hi, hg, hig⟩ := hf x
@@ -227,3 +229,4 @@ theorem exists_injective_tangentMap_of_hasEmbeddingDimensionLE {X S : Scheme.{u}
 end AlgebraicGeometry
 
 end
+end Stacks

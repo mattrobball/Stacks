@@ -52,12 +52,13 @@ isomorphisms only.
 * [Stacks Project, Tag 08TY](https://stacks.math.columbia.edu/tag/08TY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
-open Deformation.ToposThickening.InverseImageExtension (invImage)
+open _root_.Stacks.Deformation.ToposThickening.InverseImageExtension (invImage)
 
 universe u
 
@@ -87,7 +88,7 @@ the change of base ring `(f₁ ∘ g)⁻¹𝒪_{ℬ₁} ≅ g⁻¹f₁⁻¹𝒪_
 of that group with `Ext¹_{𝒪₂}(Lg^*NL_{𝒪₁/𝒪_{ℬ₁}}, 𝒢₂)`. Here `NL_{𝒪₁/𝒪_{ℬ₁}}` is the naive
 cotangent complex of `f₁^♯ : f₁⁻¹𝒪_{ℬ₁} ⟶ 𝒪₁` and `Lg^*` the derived pullback of Tag 06YY. -/
 def obstructionClass :
-    @DerivedCategory.Ext _ _ _ (HasDerivedCategory.standard _)
+    @CategoryTheory.DerivedCategory.Ext _ _ _ (HasDerivedCategory.standard _)
       ((Stacks.Cohomology.DerivedPullbackOfToposHom.derivedPullback D.g).obj
         ((@DerivedCategory.Q _ _ _ (HasDerivedCategory.standard _)).obj
           (Stacks.SheafOfModules.naiveCotangentComplex.{u, u, u, u} X₁.J
@@ -95,7 +96,7 @@ def obstructionClass :
             D.S₁.f.fSharpInverseImage)))
       ((@DerivedCategory.singleFunctor _ _ _ (HasDerivedCategory.standard _) 0).obj D.S₂.G) 1 :=
   letI := HasDerivedCategory.standard
-    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf ((invImage D.g).obj X₁.O)))
+    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf ((InverseImageExtension.invImage D.g).obj X₁.O)))
   (LiftingMorphismDerived.rhoEquiv (f := D.S₁.f) (G := D.S₂.G) D.g).symm
     (DerivedCategory.Q.map (LiftingMorphismDerived.baseIsoChange (f := D.S₁.f) D.g) ≫
       FirstOrderLiftDiagram.obstructionClass.{u + 1, u, u, u} (toFirstOrderLiftDiagram D)
@@ -122,3 +123,4 @@ theorem obstructionClass_eq_zero_iff :
 end Deformation.ToposThickening.RingedToposLiftDiagram
 
 end
+end Stacks

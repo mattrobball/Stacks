@@ -38,6 +38,7 @@ The ring `A ⊗[R] R'` carries `Algebra R' (A ⊗[R] R')` via `Algebra.TensorPro
 and `Algebra A (A ⊗[R] R')` via `Algebra.TensorProduct.leftAlgebra`; both are introduced
 explicitly in the statement of `finitePresentation_relative_baseChange`.
 -/
+namespace Stacks
 open scoped TensorProduct
 
 /-- If `R → A` is of finite type, then so is `R' → A ⊗[R] R'` for any `R → R'`. -/
@@ -380,3 +381,4 @@ theorem finitelyPresentedRelative_baseChange
   · exact (hβ.comp (MvPolynomial.map_surjective α.toRingHom hα)).comp e.surjective
   · exact fp_transport (e : MvPolynomial (Fin (m + n)) R ≃+*
       MvPolynomial (Fin m) (MvPolynomial (Fin n) R))
+end Stacks

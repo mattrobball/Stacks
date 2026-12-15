@@ -88,9 +88,10 @@ the flip is moved past the two `ℕ`-to-`ℤ` extensions performed here.
 * [Stacks Project, Tag 0130](https://stacks.math.columbia.edu/tag/0130)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology Opposite
 
 universe u
 
@@ -215,3 +216,4 @@ public theorem acyclic_total_cosimplicialDoubleComplex
 end Crystalline
 
 end
+end Stacks

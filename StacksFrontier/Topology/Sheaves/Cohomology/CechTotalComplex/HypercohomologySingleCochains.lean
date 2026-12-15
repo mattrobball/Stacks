@@ -34,7 +34,7 @@ refinement.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
+open CategoryTheory CategoryTheory.Limits ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite TopologicalSpace
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.CechSheaf (SectionRing sectionsPresheafFunctor sectionsPresheaf coverObject
   abSections mmk mcomp md rawcomp mcomp_mmk mcech_ext mcomp_add mcomp_zero res_mcomp

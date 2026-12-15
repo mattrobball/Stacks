@@ -92,30 +92,32 @@ reachable by instance synthesis at the transparency this context provides.
 * [Stacks Project, Tag 01CD](https://stacks.math.columbia.edu/tag/01CD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory TopologicalSpace RingedSpaceModuleAdjunction
+open _root_.CategoryTheory MonoidalCategory _root_.TopologicalSpace RingedSpaceModuleAdjunction
 open Stacks.Ample (IsInvertibleModule tensorPowModule)
 open scoped Stacks.ModuleStalk
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.SheafInternalHom.schemeMonoidalCategory
   Stacks.SectionRingGeometric.schemeBraidedCategory
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- The restriction to an open subscheme of a twist by a tensor power of an invertible module,
 identified with the twist formed on that open subscheme:
 `(F ⊗ L^{⊗ k})|_U ≅ F|_U ⊗ (L|_U)^{⊗ k}`. -/
 private def restrictTwistIso (U : X.Opens) (F L : X.Modules) [IsInvertibleModule X L] (k : ℕ) :
-    (Scheme.Modules.restrictFunctor U.ι).obj (F ⊗ tensorPowModule X L (k : ℤ)) ≅
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj (F ⊗ tensorPowModule X L (k : ℤ)) ≅
       ((modulePullback U.ι.toLRSHom.toShHom).obj F) ⊗
         tensorPowModule U.toScheme ((modulePullback U.ι.toLRSHom.toShHom).obj L) (k : ℤ) :=
-  ((Scheme.Modules.restrictFunctorIsoPullback U.ι).app _) ≪≫
-    (Scheme.Modules.pullback U.ι).mapIso
+  ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).app _) ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback U.ι).mapIso
       (Stacks.SheafOfModules.tensorObjIso X.presheaf
         (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X) F
         (tensorPowModule X L (k : ℤ))) ≪≫
@@ -142,7 +144,7 @@ private theorem isQuasicoherent_restrictPullback (U : X.Opens) (F : X.Modules)
     [F.IsQuasicoherent] :
     ((modulePullback U.ι.toLRSHom.toShHom).obj F).IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent U.toScheme.ringCatSheaf).prop_of_iso
-    ((Scheme.Modules.restrictFunctorIsoPullback U.ι).app F)
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).app F)
     inferInstance
 
 /-- Over the preimage of an affine open of the base, every sufficiently positive twist of a
@@ -151,9 +153,9 @@ sections. -/
 private theorem exists_generatingSections (f : X ⟶ Y) (L : X.Modules)
     [IsInvertibleModule X L] (hL : Stacks.RelativeAmple.IsRelativelyAmple f L) (F : X.Modules)
     [F.IsQuasicoherent] [SheafOfModules.IsFiniteType.{u, u, u} F]
-    (V : Y.Opens) (hV : IsAffineOpen V) :
+    (V : Y.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) :
     ∃ n₀ : ℤ, ∀ k : ℕ, n₀ ≤ (k : ℤ) →
-      ∃ σ : ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj
+      ∃ σ : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj
         (F ⊗ tensorPowModule X L (k : ℤ))).GeneratingSections, Finite σ.I := by
   have hamp := Stacks.RelativeAmple.IsRelativelyAmple.isAmple_preimage f L hL V hV
   have hqc := isQuasicoherent_restrictPullback (f ⁻¹ᵁ V) F
@@ -182,46 +184,46 @@ private theorem stalk_map_germ {M N : X.Modules} (φ : M ⟶ N) (x : X)
 
 section RestrictStalk
 
-variable {U : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j] {M N : X.Modules} (x : U)
+variable {U : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] {M N : X.Modules} (x : U)
 
 /-- The comparison of the stalk at `x` of the restriction of `M` along an open immersion `j` with
 the stalk of `M` at `j x`, as a map of underlying types. -/
 private def restrictStalkHom (M : X.Modules) :
     ((SheafOfModules.stalkFunctor U.ringCatSheaf x).obj
-        ((Scheme.Modules.restrictFunctor j).obj M) : Type u) →
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).obj M) : Type u) →
       ((SheafOfModules.stalkFunctor X.ringCatSheaf (j.base x)).obj M : Type u) :=
-  fun z => ((Scheme.Modules.restrictStalkNatIso j x).hom.app M).hom z
+  fun z => ((AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso j x).hom.app M).hom z
 
 /-- The stalk comparison for a restriction along an open immersion is bijective. -/
 private theorem bijective_restrictStalkHom (M : X.Modules) :
     Function.Bijective (restrictStalkHom j x M) :=
-  ConcreteCategory.bijective_of_isIso ((Scheme.Modules.restrictStalkNatIso j x).hom.app M)
+  ConcreteCategory.bijective_of_isIso ((AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso j x).hom.app M)
 
 /-- The stalk comparison for a restriction along an open immersion is natural in the module. -/
 private theorem restrictStalkHom_naturality (φ : M ⟶ N) (z) :
     restrictStalkHom j x N
         (((SheafOfModules.stalkFunctor U.ringCatSheaf x).map
-          ((Scheme.Modules.restrictFunctor j).map φ)).hom z) =
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).map φ)).hom z) =
       ((SheafOfModules.stalkFunctor X.ringCatSheaf (j.base x)).map φ).hom
         (restrictStalkHom j x M z) :=
-  ConcreteCategory.congr_hom ((Scheme.Modules.restrictStalkNatIso j x).hom.naturality φ) z
+  ConcreteCategory.congr_hom ((AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso j x).hom.naturality φ) z
 
 /-- The stalk comparison for a restriction along an open immersion carries the germ of a section
 over an open to the germ of that section over its image. -/
 private theorem restrictStalkHom_germ (M : X.Modules) (W : U.Opens) (hw : x ∈ W)
-    (s : Γ((Scheme.Modules.restrictFunctor j).obj M, W)) :
+    (s : Γ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).obj M, W)) :
     restrictStalkHom j x M
-        ((TopCat.Presheaf.germ ((Scheme.Modules.restrictFunctor j).obj M).val.presheaf W x
+        ((TopCat.Presheaf.germ ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).obj M).val.presheaf W x
           hw).hom s) =
       (TopCat.Presheaf.germ M.presheaf (j ''ᵁ W) (j.base x) (by simpa using hw)).hom s :=
   ConcreteCategory.congr_hom
-    (Scheme.Modules.germ_restrictStalkNatIso_hom_app j x M (U := W) hw) s
+    (AlgebraicGeometry.Scheme.Modules.germ_restrictStalkNatIso_hom_app j x M (U := W) hw) s
 
 /-- A morphism of `𝒪_X`-modules surjective on the stalk at `x` of its restriction along an open
 immersion is surjective on the stalk at the image of `x`. -/
 private theorem surjective_stalk_of_restrict (φ : M ⟶ N)
     (h : Function.Surjective ((SheafOfModules.stalkFunctor U.ringCatSheaf x).map
-            ((Scheme.Modules.restrictFunctor j).map φ)).hom) :
+            ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).map φ)).hom) :
     Function.Surjective ((SheafOfModules.stalkFunctor X.ringCatSheaf (j.base x)).map φ).hom := by
   intro y
   obtain ⟨ζ, hζ⟩ := (bijective_restrictStalkHom j x N).2 y
@@ -234,7 +236,7 @@ range of the stalk map of the restriction of `φ` along an open immersion. -/
 private theorem mem_range_restrict_of_mem_range (φ : M ⟶ N) (w) (h : restrictStalkHom j x N w ∈
       Set.range ((SheafOfModules.stalkFunctor X.ringCatSheaf (j.base x)).map φ).hom) :
     w ∈ Set.range ((SheafOfModules.stalkFunctor U.ringCatSheaf x).map
-      ((Scheme.Modules.restrictFunctor j).map φ)).hom := by
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).map φ)).hom := by
   obtain ⟨η, hη⟩ := h
   obtain ⟨ξ, hξ⟩ := (bijective_restrictStalkHom j x M).2 η
   refine ⟨ξ, (bijective_restrictStalkHom j x N).1 ?_⟩
@@ -244,12 +246,12 @@ private theorem mem_range_restrict_of_mem_range (φ : M ⟶ N) (w) (h : restrict
 `φ` has, read as a section of the restriction of `N`, its germ in the range of the stalk map of
 the restriction of `φ`. -/
 private theorem mem_range_restrict_germ (φ : M ⟶ N) (W : U.Opens) (hw : x ∈ W)
-    (s : Γ((Scheme.Modules.restrictFunctor j).obj N, W))
+    (s : Γ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).obj N, W))
     (h : (TopCat.Presheaf.germ N.presheaf (j ''ᵁ W) (j.base x) (by simpa using hw)).hom s ∈
       Set.range ((SheafOfModules.stalkFunctor X.ringCatSheaf (j.base x)).map φ).hom) :
-    (TopCat.Presheaf.germ ((Scheme.Modules.restrictFunctor j).obj N).val.presheaf W x hw).hom s ∈
+    (TopCat.Presheaf.germ ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).obj N).val.presheaf W x hw).hom s ∈
       Set.range ((SheafOfModules.stalkFunctor U.ringCatSheaf x).map
-        ((Scheme.Modules.restrictFunctor j).map φ)).hom :=
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).map φ)).hom :=
   mem_range_restrict_of_mem_range j x φ _ (by rw [restrictStalkHom_germ]; exact h)
 
 end RestrictStalk
@@ -287,21 +289,21 @@ private theorem app_naturality {M N : X.Modules} (φ : M ⟶ N) {U V : X.Opens} 
 section of `G` in the image of `e` lies in the range of the stalk map of the transpose of `q ≫ e`
 along `pullback f ⊣ pushforward f`. -/
 private theorem mem_range_stalk_pushforward (f : X ⟶ Y) {E' E : Y.Modules} {G : X.Modules}
-    (q : E' ⟶ E) [Epi q] (e : E ⟶ (Scheme.Modules.pushforward f).obj G)
+    (q : E' ⟶ E) [Epi q] (e : E ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj G)
     (V : Y.Opens) (a : Γ(E, V)) (x : X) (hx : f.base x ∈ V) :
     (TopCat.Presheaf.germ G.presheaf (f ⁻¹ᵁ V) x hx).hom (e.app V a) ∈
       Set.range ((SheafOfModules.stalkFunctor X.ringCatSheaf x).map
-        (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv E' G).symm (q ≫ e))).hom := by
-  have hunit : q ≫ e = (Scheme.Modules.pullbackPushforwardAdjunction f).unit.app E' ≫
-      (Scheme.Modules.pushforward f).map
-        (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv E' G).symm (q ≫ e)) := by
+        (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv E' G).symm (q ≫ e))).hom := by
+  have hunit : q ≫ e = (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app E' ≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward f).map
+        (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv E' G).symm (q ≫ e)) := by
     exact (Equiv.apply_symm_apply _ _).symm.trans (Adjunction.homEquiv_unit _ _ _ _)
   obtain ⟨b, hb⟩ := (epi_iff_stalk_surjective Y.ringCatSheaf q).mp ‹Epi q› (f.base x)
       ((TopCat.Presheaf.germ E.presheaf V (f.base x) hx).hom a)
   obtain ⟨W, hyW, a', ha'⟩ := TopCat.Presheaf.exists_germ_eq E'.presheaf b
-  have h1 : (TopCat.Presheaf.germ ((Scheme.Modules.pushforward f).obj G).presheaf W
+  have h1 : (TopCat.Presheaf.germ ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj G).presheaf W
           (f.base x) hyW).hom ((q ≫ e).app W a') =
-      (TopCat.Presheaf.germ ((Scheme.Modules.pushforward f).obj G).presheaf V
+      (TopCat.Presheaf.germ ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj G).presheaf V
           (f.base x) hx).hom (e.app V a) :=
     (stalk_map_germ (q ≫ e) (f.base x) W hyW a').symm.trans
       ((stalk_map_comp q e (f.base x)
@@ -312,21 +314,21 @@ private theorem mem_range_stalk_pushforward (f : X ⟶ Y) {E' E : Y.Modules} {G 
               ((SheafOfModules.stalkFunctor Y.ringCatSheaf (f.base x)).map q).hom w)
               ha').trans hb)).trans (stalk_map_germ e (f.base x) V hx a)))
   obtain ⟨W', hyW', iW, iV, heq⟩ := TopCat.Presheaf.germ_eq
-    ((Scheme.Modules.pushforward f).obj G).presheaf (f.base x) hyW hx
+    ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj G).presheaf (f.base x) hyW hx
     ((q ≫ e).app W a') (e.app V a) h1
   rw [app_naturality (q ≫ e) iW a'] at heq
-  refine ⟨(TopCat.Presheaf.germ ((Scheme.Modules.pullback f).obj E').presheaf (f ⁻¹ᵁ W') x
-    hyW').hom (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app E').app W'
+  refine ⟨(TopCat.Presheaf.germ ((AlgebraicGeometry.Scheme.Modules.pullback f).obj E').presheaf (f ⁻¹ᵁ W') x
+    hyW').hom (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app E').app W'
       (E'.presheaf.map iW.op a')), ?_⟩
   rw [stalk_map_germ _ x (f ⁻¹ᵁ W') hyW'
-    (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app E').app W'
+    (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app E').app W'
       (E'.presheaf.map iW.op a'))]
-  have h2 : (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv E' G).symm
+  have h2 : (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv E' G).symm
         (q ≫ e)).app (f ⁻¹ᵁ W')
-        (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app E').app W'
+        (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app E').app W'
           (E'.presheaf.map iW.op a')) =
       (q ≫ e).app W' (E'.presheaf.map iW.op a') :=
-    (congrArg (fun ψ => Scheme.Modules.Hom.app ψ W' (E'.presheaf.map iW.op a')) hunit).symm
+    (congrArg (fun ψ => AlgebraicGeometry.Scheme.Modules.Hom.app ψ W' (E'.presheaf.map iW.op a')) hunit).symm
   rw [h2, heq]
   exact TopCat.Presheaf.germ_res_apply G.presheaf
     ((TopologicalSpace.Opens.map f.base).map iV) x hyW' (e.app V a)
@@ -342,9 +344,9 @@ neighbourhood over which the target is generated by sections whose germs lie in 
 stalk map. -/
 private theorem epi_of_forall_open_generators {M N : X.Modules} (φ : M ⟶ N)
     (h : ∀ x : X, ∃ (W : X.Opens) (hx : x ∈ W)
-      (σ : ((Scheme.Modules.restrictFunctor W.ι).obj N).GeneratingSections), ∀ i,
+      (σ : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).obj N).GeneratingSections), ∀ i,
         (TopCat.Presheaf.germ N.presheaf (W.ι ''ᵁ ⊤) x
-            (by rw [Scheme.Opens.ι_image_top]; exact hx)).hom ((σ.s i).eval (Opposite.op ⊤)) ∈
+            (by rw [AlgebraicGeometry.Scheme.Opens.ι_image_top]; exact hx)).hom ((σ.s i).eval (Opposite.op ⊤)) ∈
           Set.range ((SheafOfModules.stalkFunctor X.ringCatSheaf x).map φ).hom) :
     Epi φ := by
   refine epi_of_stalk_surjective φ fun x => ?_
@@ -352,7 +354,7 @@ private theorem epi_of_forall_open_generators {M N : X.Modules} (φ : M ⟶ N)
   refine surjective_stalk_of_restrict W.ι (⟨x, hx⟩ : W.toScheme) φ ?_
   refine surjective_stalk_of_span W.toScheme.ringCatSheaf _ σ.s (⟨x, hx⟩ : W.toScheme)
     ((freeHom_stalk_surjective_iff_span W.toScheme.ringCatSheaf
-      ((Scheme.Modules.restrictFunctor W.ι).obj N) σ.s (⟨x, hx⟩ : W.toScheme)).mp
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).obj N) σ.s (⟨x, hx⟩ : W.toScheme)).mp
       ((epi_iff_stalk_surjective _ _).mp σ.epi _)) fun i => ?_
   exact mem_range_restrict_germ W.ι (⟨x, hx⟩ : W.toScheme) φ ⊤ trivial _ (hmem i)
 
@@ -362,9 +364,9 @@ private theorem isFiniteLocallyFree_pullbackTensor (f : X ⟶ Y) (E' : Y.Modules
     (hE' : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) E')
     (L : X.Modules) [IsInvertibleModule X L] (n : ℤ) :
     SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      (((Scheme.Modules.pullback f).obj E' ⊗ tensorPowModule X L n : X.Modules)) := by
+      (((AlgebraicGeometry.Scheme.Modules.pullback f).obj E' ⊗ tensorPowModule X L n : X.Modules)) := by
   have h1 : Stacks.FiniteLocallyFree.IsFiniteLocallyFree (R := X.ringCatSheaf)
-      ((Scheme.Modules.pullback f).obj E') :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).obj E') :=
     SheafOfModules.IsFiniteLocallyFree.pullback_scheme f E' hE'
   have h2 : Stacks.FiniteLocallyFree.IsFiniteLocallyFree (R := X.ringCatSheaf)
       (tensorPowModule X L n) :=
@@ -379,22 +381,22 @@ private theorem isFiniteLocallyFree_pullbackTensor (f : X ⟶ Y) (E' : Y.Modules
 
 /-- The intersection of an affine open of `X` with the preimage of a compact open of a
 quasi-separated base along a quasi-compact morphism is compact. -/
-private theorem isCompact_inter_preimage (f : X ⟶ Y) [QuasiSeparatedSpace Y] [QuasiCompact f]
+private theorem isCompact_inter_preimage (f : X ⟶ Y) [QuasiSeparatedSpace Y] [AlgebraicGeometry.QuasiCompact f]
     (A : X.affineOpens) (V : Y.Opens) (hV : IsCompact (V : Set Y)) :
     IsCompact (((A : X.Opens) : Set X) ∩ ((f ⁻¹ᵁ V : X.Opens) : Set X)) := by
   have hA := A.property
   have hcs : CompactSpace (A : X.Opens).toScheme := inferInstance
   have h1 : IsCompact (((A : X.Opens).ι ≫ f).base ⁻¹' (V : Set Y)) :=
-    QuasiCompact.isCompact_preimage (f := (A : X.Opens).ι ≫ f) _ V.isOpen hV
+    AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := (A : X.Opens).ι ≫ f) _ V.isOpen hV
   have hsub : ((A : X.Opens) : Set X) ∩ ((f ⁻¹ᵁ V : X.Opens) : Set X) ⊆
       Set.range (A : X.Opens).ι.base := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact Set.inter_subset_left
   have hpre : (A : X.Opens).ι.base ⁻¹'
         (((A : X.Opens) : Set X) ∩ ((f ⁻¹ᵁ V : X.Opens) : Set X)) =
       ((A : X.Opens).ι ≫ f).base ⁻¹' (V : Set Y) := by
     ext w
-    simp only [Set.mem_preimage, Set.mem_inter_iff, Scheme.Hom.comp_base, TopCat.comp_app,
+    simp only [Set.mem_preimage, Set.mem_inter_iff, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app,
       SetLike.mem_coe, TopologicalSpace.Opens.map_coe, and_iff_right_iff_imp]
     exact fun _ => w.property
   have h2 := ((A : X.Opens).ι.isOpenEmbedding.isEmbedding.isCompact_iff
@@ -405,11 +407,11 @@ private theorem isCompact_inter_preimage (f : X ⟶ Y) [QuasiSeparatedSpace Y] [
 /-- The source of a quasi-compact morphism to a quasi-compact, quasi-separated scheme is
 quasi-separated as soon as the preimage of every affine open of the target is. -/
 private theorem quasiSeparatedSpace_of_forall_preimage (f : X ⟶ Y) [CompactSpace Y]
-    [QuasiSeparatedSpace Y] [QuasiCompact f]
+    [QuasiSeparatedSpace Y] [AlgebraicGeometry.QuasiCompact f]
     (h : ∀ V : Y.affineOpens, QuasiSeparatedSpace (f ⁻¹ᵁ (V : Y.Opens)).toScheme) :
     QuasiSeparatedSpace X := by
   obtain ⟨t, ht⟩ := Y.isBasis_affineOpens.isOpenCover.exists_finite_of_compactSpace
-  rw [quasiSeparatedSpace_iff_forall_affineOpens]
+  rw [AlgebraicGeometry.quasiSeparatedSpace_iff_forall_affineOpens]
   intro A B
   have hcov : ((A : X.Opens) : Set X) ∩ ((B : X.Opens) : Set X) =
       ⋃ V ∈ (t : Set Y.affineOpens),
@@ -436,23 +438,23 @@ private theorem quasiSeparatedSpace_of_forall_preimage (f : X ⟶ Y) [CompactSpa
 quasi-separated scheme is quasi-separated. -/
 private theorem quasiSeparated_of_isRelativelyAmple (f : X ⟶ Y) [CompactSpace Y]
     [QuasiSeparatedSpace Y] (L : X.Modules) [IsInvertibleModule X L]
-    (hL : Stacks.RelativeAmple.IsRelativelyAmple f L) : QuasiSeparated f :=
-  haveI : QuasiCompact f := Stacks.RelativeAmple.IsRelativelyAmple.quasiCompact f L hL
+    (hL : Stacks.RelativeAmple.IsRelativelyAmple f L) : AlgebraicGeometry.QuasiSeparated f :=
+  haveI : AlgebraicGeometry.QuasiCompact f := Stacks.RelativeAmple.IsRelativelyAmple.quasiCompact f L hL
   haveI := quasiSeparatedSpace_of_forall_preimage f fun V =>
     (Stacks.AmpleLocalGeneration.quasiSeparatedSpace_and_isEventuallyGloballyGenerated_of_isAmple
       _ (Stacks.RelativeAmple.IsRelativelyAmple.isAmple_preimage f L hL V.val V.property)).1
-  QuasiSeparated.of_quasiSeparatedSpace f
+  AlgebraicGeometry.QuasiSeparated.of_quasiSeparatedSpace f
 
 /-- **Stacks Tag 0FDD.** If `f : X ⟶ Y` is a morphism of schemes, `Y` is quasi-compact,
 quasi-separated and has the resolution property, and `L` is an invertible `𝒪_X`-module ample
 relative to `f`, then `X` has the resolution property. -/
 @[stacks 0FDD]
-theorem hasResolutionProperty_of_isRelativelyAmple {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem hasResolutionProperty_of_isRelativelyAmple {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     [CompactSpace Y] [QuasiSeparatedSpace Y] [HasResolutionProperty Y]
     (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
     (hL : Stacks.RelativeAmple.IsRelativelyAmple f L) : HasResolutionProperty X := by
-  have : QuasiCompact f := Stacks.RelativeAmple.IsRelativelyAmple.quasiCompact f L hL
-  have : QuasiSeparated f := quasiSeparated_of_isRelativelyAmple f L hL
+  have : AlgebraicGeometry.QuasiCompact f := Stacks.RelativeAmple.IsRelativelyAmple.quasiCompact f L hL
+  have : AlgebraicGeometry.QuasiSeparated f := quasiSeparated_of_isRelativelyAmple f L hL
   constructor
   intro F _ _
   obtain ⟨t, ht⟩ := Y.isBasis_affineOpens.isOpenCover.exists_finite_of_compactSpace
@@ -471,13 +473,13 @@ theorem hasResolutionProperty_of_isRelativelyAmple {X Y : Scheme.{u}} (f : X ⟶
     Stacks.Tag07RMSectionLift.exists_hom_forall_mem_range_pushforward f
       (F ⊗ tensorPowModule X L (k : ℤ)) (fun p : (j : J) × (σ j).I => V p.1)
       (fun p => (F ⊗ tensorPowModule X L (k : ℤ)).presheaf.map
-        (eqToHom (Scheme.Opens.ι_image_top (f ⁻¹ᵁ (V p.1).val)).symm).op
+        (eqToHom (AlgebraicGeometry.Scheme.Opens.ι_image_top (f ⁻¹ᵁ (V p.1).val)).symm).op
         (((σ p.1).s p.2).eval (Opposite.op ⊤)))
   have := hEqc
   have := hEft
   obtain ⟨E', hE'flf, q, hq⟩ := HasResolutionProperty.exists_finiteLocallyFree_quotient E
   have : Epi q := hq
-  have hepi : Epi (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv E'
+  have hepi : Epi (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv E'
       (F ⊗ tensorPowModule X L (k : ℤ))).symm (q ≫ e)) := by
     refine epi_of_forall_open_generators _ fun x => ?_
     obtain ⟨j, hj⟩ := ht.exists_mem (f.base x)
@@ -486,14 +488,15 @@ theorem hasResolutionProperty_of_isRelativelyAmple {X Y : Scheme.{u}} (f : X ⟶
     have hmem := mem_range_stalk_pushforward f q e (V j).val a x hj
     rw [ha] at hmem
     exact TopCat.Presheaf.germ_res_apply (F ⊗ tensorPowModule X L (k : ℤ)).presheaf
-      (eqToHom (Scheme.Opens.ι_image_top (f ⁻¹ᵁ (V j).val)).symm) x hj
+      (eqToHom (AlgebraicGeometry.Scheme.Opens.ι_image_top (f ⁻¹ᵁ (V j).val)).symm) x hj
       (((σ j).s i).eval (Opposite.op ⊤)) ▸ hmem
-  exact ⟨(Scheme.Modules.pullback f).obj E' ⊗ tensorPowModule X L (-(k : ℤ)),
+  exact ⟨(AlgebraicGeometry.Scheme.Modules.pullback f).obj E' ⊗ tensorPowModule X L (-(k : ℤ)),
     isFiniteLocallyFree_pullbackTensor f E' hE'flf L (-(k : ℤ)),
-    (tensorRight (tensorPowModule X L (-(k : ℤ)))).map _ ≫
+    (MonoidalCategory.tensorRight (tensorPowModule X L (-(k : ℤ)))).map _ ≫
       (Stacks.AmpleGlobalGeneration.twistCancelIso L F (k : ℤ)).hom,
     epi_comp' (Stacks.AmpleEventualGeneration.epi_map_tensorRight _ _ hepi) inferInstance⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

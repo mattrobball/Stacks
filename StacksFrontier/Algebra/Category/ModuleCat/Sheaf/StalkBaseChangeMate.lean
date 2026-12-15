@@ -308,7 +308,7 @@ theorem mateEquiv_symm_restrictScalarsSheafStalkNatIso :
             (SitePointBaseChange.stalkRingHom θ Φ))).symm
         (restrictScalarsSheafStalkNatIso Φ θ h₁ h₂).hom =
       (extendScalarsSheafStalkNatIso Φ θ h₁ h₂).inv :=
-  mateEquiv_symm_eq_of_unit _ _ _ _ (unit_square Φ θ h₁ h₂)
+  CategoryTheory.mateEquiv_symm_eq_of_unit _ _ _ _ (unit_square Φ θ h₁ h₂)
 
 /-- **The counit square.**  The restriction-of-scalars square, extended along the stalk of `θ`
 and followed by the multiplication map, is the interchange read backwards followed by the stalk
@@ -324,7 +324,7 @@ theorem map_restrictScalarsSheafStalk_comp_counit
           ((SheafOfModules.restrictScalars (commRingSheafMap J θ h₁ h₂)).obj M) ≫
         (sheafStalk Φ A₂ h₂).map
           ((extendRestrictScalarsAdjunction J θ h₁ h₂).counit.app M) :=
-  map_counit_comp_of_unit _ _ _ _ (unit_square Φ θ h₁ h₂) M
+  CategoryTheory.map_counit_comp_of_unit _ _ _ _ (unit_square Φ θ h₁ h₂) M
 
 /-- **The stalk of the counit of Stacks 03CZ is the multiplication map.**  Read through the
 interchange `Stacks.Sheaves.StalkPullback.extendScalarsSheafStalkNatIso` and the

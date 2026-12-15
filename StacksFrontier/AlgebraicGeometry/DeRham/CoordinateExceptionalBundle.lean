@@ -73,7 +73,7 @@ variable (R : Type u) [CommRing R] (m n : ℕ)
 
 /-- The exceptional divisor `E` of the standard coordinate blowup, as a scheme. -/
 abbrev coordinateExceptionalScheme : Scheme.{u} :=
-  exceptionalDivisor (Stacks.MoreMorphisms.coordinateIdeal R m n)
+  AlgebraicGeometry.exceptionalDivisor (Stacks.MoreMorphisms.coordinateIdeal R m n)
 
 /-- The closed immersion `E ⟶ L` of the exceptional divisor into the standard coordinate
 blowup. -/
@@ -155,7 +155,7 @@ theorem isPullback_coordinateExceptionalι :
 
 namespace CoordinateExceptional
 
-open MvPolynomial Stacks.MoreMorphisms
+open _root_.MvPolynomial Stacks.MoreMorphisms
 
 /-- **For `n = 1` the projection `E ⟶ Z` is an isomorphism.** -/
 theorem isIso_coordinateExceptionalToCentre :

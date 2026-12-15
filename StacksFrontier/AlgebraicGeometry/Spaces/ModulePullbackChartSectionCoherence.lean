@@ -129,15 +129,17 @@ laws on sections over a chart.
 * [Stacks Project, Tag 03G4](https://stacks.math.columbia.edu/tag/03G4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Reading a chart projection of the direct image through the Kan-extension form -/
 
@@ -218,7 +220,7 @@ theorem chartProjection_idIndex_smallEtaleDirectImageRanIdIso_inv
         (((smallEtaleDirectImageRanIdIso B S hS X).inv.app F).hom.app (op V) s) = s :=
   (smallEtaleDirectImageRanIdIso_hom_app_apply B S hS X F V
       (((smallEtaleDirectImageRanIdIso B S hS X).inv.app F).hom.app (op V) s)).symm.trans
-    (Sheaf.hom_congr_app_apply
+    (CategoryTheory.Sheaf.hom_congr_app_apply
       (Iso.inv_hom_id_app (smallEtaleDirectImageRanIdIso B S hS X) F) (op V) s)
 
 /-- The identification `(𝟙 X)_* ≅ 𝟭` of sheaves of sets is the comparison with the
@@ -257,7 +259,7 @@ theorem moduleChartProjection_idIndex_modulePushforwardIdIso_inv_app
     ((modulePushforwardIdIso_inv_app_val_app_apply B S hS X M (op V) s).trans
       (smallEtaleDirectImageIdIso_inv_app_apply B S hS X
         (moduleSetSheaf B S hS X M) V s))) ?_
-  exact Sheaf.hom_congr_app_apply
+  exact CategoryTheory.Sheaf.hom_congr_app_apply
     (Iso.inv_hom_id_app (smallEtaleDirectImageRanIso B S hS (𝟙 X))
       (moduleSetSheaf B S hS X M)) (op V) _
 
@@ -738,3 +740,4 @@ end Composite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

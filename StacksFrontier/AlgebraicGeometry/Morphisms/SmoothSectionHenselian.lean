@@ -27,9 +27,10 @@ If moreover `κ` is separably closed, the closed fibre of `p`, if nonempty, has 
   nonempty has a section.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
@@ -71,79 +72,80 @@ private theorem exists_algHom_of_smooth_of_henselian (R : Type u) [CommRing R]
   exact ⟨σ₀.comp f'⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A point of the closed fibre with residue field `κ` extends to a section** of a smooth
 morphism to the spectrum of a henselian local ring. -/
 theorem exists_section_of_smooth_of_henselian (R : Type u) [CommRing R] [HenselianLocalRing R]
-    {Y : Scheme.{u}} (p : Y ⟶ Spec (.of R)) [Smooth p]
-    (y : Spec (.of (ResidueField R)) ⟶ Y)
-    (hy : y ≫ p = Spec.map (CommRingCat.ofHom (residue R))) :
-    ∃ σ : Spec (.of R) ⟶ Y, σ ≫ p = 𝟙 _ := by
+    {Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.Smooth p]
+    (y : AlgebraicGeometry.Spec (.of (ResidueField R)) ⟶ Y)
+    (hy : y ≫ p = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residue R))) :
+    ∃ σ : AlgebraicGeometry.Spec (.of R) ⟶ Y, σ ≫ p = 𝟙 _ := by
   -- an affine open neighbourhood of the point
-  let pt : Spec (.of (ResidueField R)) := IsLocalRing.closedPoint _
-  obtain ⟨V, hV, hpt, -⟩ := exists_isAffineOpen_mem_and_subset (x := y.base pt) (U := ⊤) trivial
+  let pt : AlgebraicGeometry.Spec (.of (ResidueField R)) := IsLocalRing.closedPoint _
+  obtain ⟨V, hV, hpt, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := y.base pt) (U := ⊤) trivial
   -- the point factors through `Spec B → Y`, `B = Γ(Y, V)`
   have hrange : Set.range y.base ⊆ Set.range hV.fromSpec.base := by
     rw [hV.range_fromSpec]
     rintro _ ⟨q, rfl⟩
     obtain rfl : q = pt := Subsingleton.elim _ _
     exact hpt
-  let z : Spec (.of (ResidueField R)) ⟶ Spec Γ(Y, V) := IsOpenImmersion.lift hV.fromSpec y hrange
+  let z : AlgebraicGeometry.Spec (.of (ResidueField R)) ⟶ AlgebraicGeometry.Spec Γ(Y, V) := AlgebraicGeometry.IsOpenImmersion.lift hV.fromSpec y hrange
   have e : V ≤ p ⁻¹ᵁ ⊤ := by simp
   -- the `R`-algebra structure of `B`
   let φ : CommRingCat.of R ⟶ Γ(Y, V) :=
-    (Scheme.ΓSpecIso (.of R)).inv ≫ p.appLE ⊤ V e
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ p.appLE ⊤ V e
   let : Algebra R Γ(Y, V) := φ.hom.toAlgebra
   have : Algebra.Smooth R Γ(Y, V) := by
-    have h1 := HasRingHomProperty.appLE (P := @Smooth) p (inferInstance : Smooth p)
-      ⟨⊤, isAffineOpen_top _⟩ ⟨V, hV⟩ e
-    have h0 : (Scheme.ΓSpecIso (.of R)).inv.hom.Smooth :=
+    have h1 := AlgebraicGeometry.HasRingHomProperty.appLE (P := @AlgebraicGeometry.Smooth) p (inferInstance : AlgebraicGeometry.Smooth p)
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ ⟨V, hV⟩ e
+    have h0 : (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv.hom.Smooth :=
       RingHom.Smooth.of_bijective (ConcreteCategory.bijective_of_isIso _)
     exact (RingHom.Smooth.comp h0 h1).toAlgebra
   -- the point as an `R`-algebra map `B ⟶ R/𝔪`
-  let ψ : Γ(Y, V) ⟶ CommRingCat.of (ResidueField R) := Spec.preimage z
-  have htop : (isAffineOpen_top (Spec (.of R))).fromSpec =
-      Spec.map (Scheme.ΓSpecIso (.of R)).inv := by
-    rw [IsAffineOpen.fromSpec_top, Scheme.isoSpec_Spec_inv]
-  have hsq := IsAffineOpen.SpecMap_appLE_fromSpec p (isAffineOpen_top (Spec (.of R))) hV e
+  let ψ : Γ(Y, V) ⟶ CommRingCat.of (ResidueField R) := AlgebraicGeometry.Spec.preimage z
+  have htop : (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of R))).fromSpec =
+      AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv := by
+    rw [AlgebraicGeometry.IsAffineOpen.fromSpec_top, AlgebraicGeometry.Scheme.isoSpec_Spec_inv]
+  have hsq := AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec p (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of R))) hV e
   have hψ : ψ.hom.comp φ.hom = residue R := by
-    have hφ : Spec.map φ =
-        Spec.map (p.appLE ⊤ V e) ≫ Spec.map (Scheme.ΓSpecIso (.of R)).inv := Spec.map_comp _ _
-    have h2 : Spec.map (φ ≫ ψ) = Spec.map (CommRingCat.ofHom (residue R)) := by
-      rw [Spec.map_comp, Spec.map_preimage, hφ, ← htop, hsq, ← Category.assoc,
-        IsOpenImmersion.lift_fac, hy]
-    exact congrArg CommRingCat.Hom.hom (Spec.map_injective h2)
+    have hφ : AlgebraicGeometry.Spec.map φ =
+        AlgebraicGeometry.Spec.map (p.appLE ⊤ V e) ≫ AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv := AlgebraicGeometry.Spec.map_comp _ _
+    have h2 : AlgebraicGeometry.Spec.map (φ ≫ ψ) = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residue R)) := by
+      rw [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_preimage, hφ, ← htop, hsq, ← Category.assoc,
+        AlgebraicGeometry.IsOpenImmersion.lift_fac, hy]
+    exact congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_injective h2)
   let f : Γ(Y, V) →ₐ[R] R ⧸ maximalIdeal R :=
     { ψ.hom with commutes' := DFunLike.congr_fun hψ }
   obtain ⟨g⟩ := exists_algHom_of_smooth_of_henselian R f
   -- the section
-  refine ⟨Spec.map (CommRingCat.ofHom g.toRingHom) ≫ hV.fromSpec, ?_⟩
-  rw [Category.assoc, ← hsq, ← Spec.map_comp_assoc]
+  refine ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom g.toRingHom) ≫ hV.fromSpec, ?_⟩
+  rw [Category.assoc, ← hsq, ← AlgebraicGeometry.Spec.map_comp_assoc]
   have hcomp : p.appLE ⊤ V e ≫ CommRingCat.ofHom g.toRingHom =
-      (Scheme.ΓSpecIso (.of R)).hom := by
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).hom := by
     have hg : φ ≫ CommRingCat.ofHom g.toRingHom = 𝟙 _ := by
       ext r
       exact g.commutes r
-    rw [← Iso.hom_inv_id_assoc (Scheme.ΓSpecIso (.of R)) (p.appLE ⊤ V e), Category.assoc]
-    change (Scheme.ΓSpecIso (.of R)).hom ≫ φ ≫ _ = _
+    rw [← Iso.hom_inv_id_assoc (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)) (p.appLE ⊤ V e), Category.assoc]
+    change (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).hom ≫ φ ≫ _ = _
     rw [hg, Category.comp_id]
-  rw [hcomp, htop, ← Spec.map_comp, Iso.inv_hom_id, Spec.map_id]
+  rw [hcomp, htop, ← AlgebraicGeometry.Spec.map_comp, Iso.inv_hom_id, AlgebraicGeometry.Spec.map_id]
 
 /-- **A smooth morphism to the spectrum of a henselian local ring with separably closed residue
 field has a section** as soon as its closed fibre is nonempty: the closed fibre is smooth over the
 separably closed residue field, so it has a rational point ([Stacks, Tag 056U]), which extends to
 a section (`AlgebraicGeometry.exists_section_of_smooth_of_henselian`). -/
 theorem exists_section_of_smooth_of_strictlyHenselian (R : Type u) [CommRing R]
-    [StrictlyHenselianLocalRing R] {Y : Scheme.{u}} (p : Y ⟶ Spec (.of R)) [Smooth p]
+    [StrictlyHenselianLocalRing R] {Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.Smooth p]
     (hne : ∃ y : Y, p.base y = IsLocalRing.closedPoint R) :
-    ∃ σ : Spec (.of R) ⟶ Y, σ ≫ p = 𝟙 _ := by
-  let r : Spec (.of (ResidueField R)) ⟶ Spec (.of R) := Spec.map (CommRingCat.ofHom (residue R))
+    ∃ σ : AlgebraicGeometry.Spec (.of R) ⟶ Y, σ ≫ p = 𝟙 _ := by
+  let r : AlgebraicGeometry.Spec (.of (ResidueField R)) ⟶ AlgebraicGeometry.Spec (.of R) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residue R))
   obtain ⟨y, hy⟩ := hne
   have hr : r.base (IsLocalRing.closedPoint (ResidueField R)) = IsLocalRing.closedPoint R :=
     IsLocalRing.comap_closedPoint (residue R)
-  obtain ⟨z, -, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := p) (g := r) y
+  obtain ⟨z, -, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := p) (g := r) y
     (IsLocalRing.closedPoint (ResidueField R)) (hy.trans hr.symm)
-  have : Nonempty ↥(pullback p r) := ⟨z⟩
+  have : Nonempty ↥(Limits.pullback p r) := ⟨z⟩
   obtain ⟨τ, hτ⟩ := Stacks.RigidifiedPicard.exists_section_of_smooth_of_isSepClosed
     (ResidueField R) (pullback.snd p r)
   refine exists_section_of_smooth_of_henselian R p (τ ≫ pullback.fst p r) ?_
@@ -152,3 +154,4 @@ theorem exists_section_of_smooth_of_strictlyHenselian (R : Type u) [CommRing R]
 end AlgebraicGeometry
 
 end
+end Stacks

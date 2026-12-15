@@ -90,9 +90,10 @@ supplies it as an instance.
 * [Stacks Project, Tag 01CG](https://stacks.math.columbia.edu/tag/01CG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -110,7 +111,7 @@ a sheaf of modules returns it, by the counit `SheafOfModules.sheafifySectionsIso
 `SheafOfModules.presheafModelExteriorPowerIso` at that model, in degree two. -/
 def dpSecondExteriorPowerIso :
     dpSecondExteriorPower T Y f ≅
-      Scheme.Modules.exteriorPower (dpDifferentialsSheaf T Y f) 2 :=
+      AlgebraicGeometry.Scheme.Modules.exteriorPower (dpDifferentialsSheaf T Y f) 2 :=
   SheafOfModules.presheafModelExteriorPowerIso _ (dpDifferentialsModules T Y f)
     (SheafOfModules.algebras _ (dpDifferentialsSheaf T Y f))
     (SheafOfModules.sheafifySectionsIso (dpDifferentialsSheaf T Y f)).symm 2
@@ -124,7 +125,7 @@ instance dpSecondExteriorPower_isQuasicoherent :
     (dpSecondExteriorPower T Y f).IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent T.scheme.ringCatSheaf).prop_of_iso
     (dpSecondExteriorPowerIso T Y f).symm
-    (Scheme.Modules.isQuasicoherent_exteriorPower (dpDifferentialsSheaf T Y f) 2)
+    (AlgebraicGeometry.Scheme.Modules.isQuasicoherent_exteriorPower (dpDifferentialsSheaf T Y f) 2)
 
 /-- **The identification of `Ω²_{T/Y,δ}` with `⋀² Ω_{T/Y,δ}`, read as presheaves of modules.**
 This is the spelling in which the second-order universal thickening consumes `Ω²_{T/Y,δ}` — it is
@@ -133,9 +134,10 @@ it is recorded alongside the identification of sheaves it is the image of. -/
 def dpSecondExteriorModulesIso :
     dpSecondExteriorModules T Y f ≅
       (Scheme.Modules.toPresheafOfModules T.scheme).obj
-        (Scheme.Modules.exteriorPower (dpDifferentialsSheaf T Y f) 2) :=
+        (AlgebraicGeometry.Scheme.Modules.exteriorPower (dpDifferentialsSheaf T Y f) 2) :=
   (Scheme.Modules.toPresheafOfModules T.scheme).mapIso (dpSecondExteriorPowerIso T Y f)
 
 end Crystalline
 
 end
+end Stacks

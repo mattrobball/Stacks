@@ -58,9 +58,10 @@ is vacuous here because the morphisms of a preorder category form a subsingleton
 * [Stacks Project, Tag 04EX](https://stacks.math.columbia.edu/tag/04EX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -175,7 +176,7 @@ theorem exists_finiteOrderThickening_presentation_formalSpectrum
     [IsTopologicalRing A] [IsLinearTopology A A] [IsNoetherianRing A]
     {I : Ideal A} (hI : _root_.IsAdic I) (D : QuotientSystem B S hS A) :
     ∃ E : ℕ ⥤ BigAffineFppf B S hS,
-      IsReduced ((BigAffineFppf.toScheme B S hS).obj (E.obj 0)) ∧
+      AlgebraicGeometry.IsReduced ((BigAffineFppf.toScheme B S hS).obj (E.obj 0)) ∧
       (∀ n, IsLocallyNoetherian ((BigAffineFppf.toScheme B S hS).obj (E.obj n))) ∧
       (∀ ⦃n m : ℕ⦄ (f : n ⟶ m), Stacks.Thickenings.IsFiniteOrderThickening
         ((BigAffineFppf.toScheme B S hS).map (E.map f))) ∧
@@ -183,7 +184,7 @@ theorem exists_finiteOrderThickening_presentation_formalSpectrum
         ((BigAffineFppf.toScheme B S hS).map (E.map (homOfLE (Nat.zero_le m)))).ker ^ (n + 1) =
           ((BigAffineFppf.toScheme B S hS).map (E.map (homOfLE hnm))).ker) ∧
       Nonempty (formalSpectrum D ≅ colimit (E ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) := by
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) := by
   set a : Ideal A := topologicalNilradical A with ha
   have hadic : _root_.IsAdic a := TopologicalRing.isAdic_topologicalNilradical hI
   have hdef : TopologicalRing.IsIdealOfDefinition a :=
@@ -191,7 +192,7 @@ theorem exists_finiteOrderThickening_presentation_formalSpectrum
   have hpow : ∀ {n m : ℕ}, n ≤ m → a ^ (m + 1) ≤ a ^ (n + 1) := fun h ↦
     Ideal.pow_le_pow_right (Nat.succ_le_succ h)
   refine ⟨powChain hdef hadic ⋙ D.diagram, ?_, ?_, ?_, ?_, ?_⟩
-  · change IsReduced (Spec (.of (A ⧸ a ^ (0 + 1))))
+  · change AlgebraicGeometry.IsReduced (Spec (.of (A ⧸ a ^ (0 + 1))))
     have : _root_.IsReduced (A ⧸ a ^ (0 + 1)) :=
       (Ideal.isRadical_iff_quotient_reduced _).mp
         (by simpa using TopologicalRing.topologicalNilradical_isRadical (B := A))
@@ -219,3 +220,4 @@ theorem exists_finiteOrderThickening_presentation_formalSpectrum
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

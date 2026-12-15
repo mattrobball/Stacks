@@ -58,21 +58,23 @@ say.  The same convention is followed by
 * [Stacks Project, Tag 0GUV](https://stacks.math.columbia.edu/tag/0GUV)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.instEssentiallySmallSmallEtaleRingedSite
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The dual of a finite locally free module on an algebraic space is finite locally free.**
 The dual is `AlgebraicGeometry.Space.smallEtaleInternalHomSmall` into the monoidal unit of
@@ -109,3 +111,4 @@ theorem isFiniteLocallyFreeOnSite_dual_pushforwardStructureModule (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

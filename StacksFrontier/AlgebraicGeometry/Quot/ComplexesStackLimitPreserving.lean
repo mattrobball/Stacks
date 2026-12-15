@@ -80,11 +80,12 @@ clause.
 * [Stacks Project, Tag 07XL](https://stacks.math.columbia.edu/tag/07XL)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -101,8 +102,9 @@ theorem CategoryTheory.eq_of_comp_isIso {C : Type*} [Category C] {X Y Z : C} {a 
   simpa only [Category.assoc, h₁, Category.comp_id] using congrArg (· ≫ g') h
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable (D : ComplexesSituation B S hS)
 
@@ -227,7 +229,7 @@ abbrev conjAt {k o : I} (t : k ⟶ o) {E E' : derivedModules B S hS (D.space (F.
       ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap (F.map t))).obj E') :
     ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap (d.π.app o))).obj E ⟶
       ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap (d.π.app o))).obj E' :=
-  Functor.conjHom (D.tri (d.w t)) ψ
+  CategoryTheory.Functor.conjHom (D.tri (d.w t)) ψ
 
 variable (F) in
 /-- A morphism between the pullbacks of two objects of a stage `o` along `t : k ⟶ o`, carried to a
@@ -238,7 +240,7 @@ abbrev transfer {k k' o : I} {t : k ⟶ o} {u : k' ⟶ k} {t' : k' ⟶ o} (h : u
       ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap (F.map t))).obj E') :
     ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap (F.map t'))).obj E ⟶
       ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap (F.map t'))).obj E' :=
-  Functor.conjHom (D.tri ((F.map_comp u t).symm.trans (congrArg F.map h))) ψ
+  CategoryTheory.Functor.conjHom (D.tri ((F.map_comp u t).symm.trans (congrArg F.map h))) ψ
 
 /-- **Carrying a morphism to a later stage does not change its image at the cone point.** -/
 theorem conjAt_transfer {k k' o : I} {t : k ⟶ o} {u : k' ⟶ k} {t' : k' ⟶ o} (h : u ≫ t = t')
@@ -246,7 +248,7 @@ theorem conjAt_transfer {k k' o : I} {t : k ⟶ o} {u : k' ⟶ k} {t' : k' ⟶ o
     (ψ : ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap (F.map t))).obj E ⟶
       ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap (F.map t))).obj E') :
     D.conjAt d t' (D.transfer F h ψ) = D.conjAt d t ψ :=
-  (Functor.conjHom_comp (D.tri ((F.map_comp u t).symm.trans (congrArg F.map h)))
+  (CategoryTheory.Functor.conjHom_comp (D.tri ((F.map_comp u t).symm.trans (congrArg F.map h)))
     (D.tri (d.w t')) (D.tri (d.w t)) (D.tri (d.w u))
     ((smallEtaleDerivedPullbackData_isCoherent B S hS).triangle_comp' _ _ _ _) ψ).symm
 
@@ -259,7 +261,7 @@ theorem transfer_eq_of_pull_map_eq {k k' o : I} {t : k ⟶ o} {u : k' ⟶ k} {t'
     (e : ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap (F.map u))).map ψ =
       ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap (F.map u))).map χ) :
     D.transfer F h ψ = D.transfer F h χ := by
-  rw [transfer, transfer, Functor.conjHom, Functor.conjHom, e]
+  rw [transfer, transfer, CategoryTheory.Functor.conjHom, CategoryTheory.Functor.conjHom, e]
 
 /-- **Isomorphisms descend**, from the clauses of Stacks 0DKW on morphisms: an isomorphism at the
 cone point between the pullbacks of two relatively perfect objects of a stage is, at a later
@@ -298,30 +300,30 @@ theorem exists_stage_iso [IsCofiltered I]
   have c₂ : D.conjAt d (u₁ ≫ t₁) χ₃ = Φ.inv := (D.conjAt_transfer d _ χ₂).trans h₂.symm
   have hE₃ := D.relativelyPerfectBaseChange (F.map (u₁ ≫ t₁)) E hE
   have hE₃' := D.relativelyPerfectBaseChange (F.map (u₁ ≫ t₁)) E' hE'
-  have e₁ := Functor.map_eq_of_conjHom_eq (D.tri (d.w (u₁ ≫ t₁))) _ _
-    (((Functor.conjHom_comp_morphism _ ψ₃ χ₃).trans ((congrArg₂ (· ≫ ·) c₁ c₂).trans
+  have e₁ := CategoryTheory.Functor.map_eq_of_conjHom_eq (D.tri (d.w (u₁ ≫ t₁))) _ _
+    (((CategoryTheory.Functor.conjHom_comp_morphism _ ψ₃ χ₃).trans ((congrArg₂ (· ≫ ·) c₁ c₂).trans
       Φ.hom_inv_id)).trans
-      (Functor.conjHom_id_morphism _ E).symm)
-  have e₂ := Functor.map_eq_of_conjHom_eq (D.tri (d.w (u₁ ≫ t₁))) _ _
-    (((Functor.conjHom_comp_morphism _ χ₃ ψ₃).trans ((congrArg₂ (· ≫ ·) c₂ c₁).trans
+      (CategoryTheory.Functor.conjHom_id_morphism _ E).symm)
+  have e₂ := CategoryTheory.Functor.map_eq_of_conjHom_eq (D.tri (d.w (u₁ ≫ t₁))) _ _
+    (((CategoryTheory.Functor.conjHom_comp_morphism _ χ₃ ψ₃).trans ((congrArg₂ (· ≫ ·) c₂ c₁).trans
       Φ.inv_hom_id)).trans
-      (Functor.conjHom_id_morphism _ E').symm)
+      (CategoryTheory.Functor.conjHom_id_morphism _ E').symm)
   obtain ⟨k₄, u₄, e₄⟩ := heq k₃ _ _ hE₃ hE₃ _ _ e₁
   obtain ⟨k₅, u₅, e₅⟩ := heq k₃ _ _ hE₃' hE₃' _ _ e₂
   obtain ⟨k₆, v₄, v₅, hv⟩ := IsCofiltered.cospan u₄ u₅
   let ψ₆ := D.transfer F (rfl : (v₄ ≫ u₄) ≫ u₁ ≫ t₁ = (v₄ ≫ u₄) ≫ u₁ ≫ t₁) ψ₃
   let χ₆ := D.transfer F (rfl : (v₄ ≫ u₄) ≫ u₁ ≫ t₁ = (v₄ ≫ u₄) ≫ u₁ ≫ t₁) χ₃
   have i₁ : ψ₆ ≫ χ₆ = 𝟙 _ :=
-    ((Functor.conjHom_comp_morphism _ ψ₃ χ₃).symm.trans (D.transfer_eq_of_pull_map_eq
+    ((CategoryTheory.Functor.conjHom_comp_morphism _ ψ₃ χ₃).symm.trans (D.transfer_eq_of_pull_map_eq
       (rfl : (v₄ ≫ u₄) ≫ u₁ ≫ t₁ = (v₄ ≫ u₄) ≫ u₁ ≫ t₁)
       (D.pull_map_eq_of_tri (F.map_comp v₄ u₄).symm e₄))).trans
-        (Functor.conjHom_id_morphism _ E)
+        (CategoryTheory.Functor.conjHom_id_morphism _ E)
   have i₂ : χ₆ ≫ ψ₆ = 𝟙 _ := by
     have e₅' := D.pull_map_eq_of_tri (F.map_comp v₅ u₅).symm e₅
     rw [← hv] at e₅'
-    exact ((Functor.conjHom_comp_morphism _ χ₃ ψ₃).symm.trans
+    exact ((CategoryTheory.Functor.conjHom_comp_morphism _ χ₃ ψ₃).symm.trans
       (D.transfer_eq_of_pull_map_eq (rfl : (v₄ ≫ u₄) ≫ u₁ ≫ t₁ = (v₄ ≫ u₄) ≫ u₁ ≫ t₁)
-        e₅')).trans (Functor.conjHom_id_morphism _ E')
+        e₅')).trans (CategoryTheory.Functor.conjHom_id_morphism _ E')
   exact ⟨k₆, (v₄ ≫ u₄) ≫ u₁ ≫ t₁, ⟨ψ₆, χ₆, i₁, i₂⟩,
     ((D.conjAt_transfer d (rfl : (v₄ ≫ u₄) ≫ u₁ ≫ t₁ = (v₄ ≫ u₄) ≫ u₁ ≫ t₁) ψ₃).trans c₁).symm⟩
 
@@ -339,8 +341,8 @@ def RelativelyPerfectColimit : Prop :=
   ∀ (I : Type u) [Category.{u} I] [IsCofiltered I] (F : I ⥤ SchemesOver D.Y) (d : Cone F),
     IsLimit ((CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y ⋙
       BigFppfOver.toScheme B S hS).mapCone d) →
-    (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (F.obj i).left)) →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj d.pt.left) →
+    (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (F.obj i).left)) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.pt.left) →
     (∀ E : derivedModules B S hS (D.space d.pt), D.IsRelativelyPerfect d.pt E →
       ∃ (i : I) (Ei : derivedModules B S hS (D.space (F.obj i))),
         D.IsRelativelyPerfect (F.obj i) Ei ∧
@@ -369,7 +371,7 @@ that a point `y : T₀ ⟶ T` with values in a field lands in `W` exactly when t
 self-extensions of the derived pullback of `E` to the fibre `X_y` vanish. -/
 def FibreExtLocusIsOpen : Prop :=
   ∀ (T : SchemesOver D.Y) (E : derivedModules B S hS (D.space T)),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj T.left) → D.IsRelativelyPerfect T E →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left) → D.IsRelativelyPerfect T E →
     ∃ W : ((BigFppfOver.toScheme B S hS).obj T.left).Opens,
       ∀ (T₀ : SchemesOver D.Y), Stack.IsFieldObject B S hS T₀.left → ∀ y : T₀ ⟶ T,
         (Set.range ((BigFppfOver.toScheme B S hS).map y.left).base ⊆ W ↔
@@ -387,10 +389,10 @@ theorem fibre_identity₁ {f : T₀ ⟶ T₁} {g : T₁ ⟶ T₂} {p : T₂ ⟶ 
     (hkr : k ≫ p = r) (M : derivedModules B S hS (D.space T₃))
     {X : derivedModules B S hS (D.space T₀)} (a : ((smallEtaleDerivedPullbackData B S hS).pull
         (D.relativeMap r)).obj M ⟶ X) :
-    Functor.fibreComp (D.tri hr) ((D.tri hk).inv.app
+    CategoryTheory.Functor.fibreComp (D.tri hr) ((D.tri hk).inv.app
         (((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap p)).obj M) ≫
       (D.tri hkr).inv.app M ≫ a) ((D.tri hq).hom.app M) = a := by
-  rw [Functor.fibreComp, ← Category.assoc, ← D.tri_assoc hk hq hr hkr M, Category.assoc,
+  rw [CategoryTheory.Functor.fibreComp, ← Category.assoc, ← D.tri_assoc hk hq hr hkr M, Category.assoc,
     Iso.hom_inv_id_app_assoc, Iso.hom_inv_id_app_assoc]
 
 /-- The comparison identity behind `δₖ ≫ ψ ≫ d_y = φ ≫ ε` in the descent of morphisms. -/
@@ -407,14 +409,14 @@ theorem fibre_identity₂ {f : T₀ ⟶ T₁} {g : T₁ ⟶ T₂} {k : T₀ ⟶ 
         (((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap my)).obj yiE) ⟶
             ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap g)).obj
                 (((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap mx)).obj xiE))
-    (hΦ : Functor.conjHom (D.tri hk) ψ =
+    (hΦ : CategoryTheory.Functor.conjHom (D.tri hk) ψ =
       (D.tri hεm).inv.app yiE ≫ fε ≫ gδ ≫ (D.tri hδm).hom.app xiE) :
-    Functor.fibreComp (D.tri hb) ((D.tri hk).inv.app
+    CategoryTheory.Functor.fibreComp (D.tri hb) ((D.tri hk).inv.app
         (((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap mx)).obj xiE) ≫
       (D.tri hδm).inv.app xiE ≫ fδ) ((D.tri hq).hom.app yiE ≫ ψ) = fε := by
   have a := D.tri_assoc hk hq hb hεm yiE
-  rw [Functor.conjHom] at hΦ
-  rw [Functor.fibreComp, Functor.map_comp]
+  rw [CategoryTheory.Functor.conjHom] at hΦ
+  rw [CategoryTheory.Functor.fibreComp, Functor.map_comp]
   calc _ = ((D.tri hb).hom.app yiE ≫ ((smallEtaleDerivedPullbackData B S hS).pull
       (D.relativeMap f)).map ((D.tri hq).hom.app yiE)) ≫
         ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap f)).map ψ ≫
@@ -453,7 +455,7 @@ theorem fibre_identity₁' {f : T₀ ⟶ T₁} {g : T₁ ⟶ T₂} {p : T₂ ⟶
     (hkr : k ≫ p = r) (M : derivedModules B S hS (D.space T₃))
     {X : derivedModules B S hS (D.space T₀)} (a : ((smallEtaleDerivedPullbackData B S hS).pull
         (D.relativeMap r)).obj M ⟶ X) :
-    Functor.fibreComp (D.tri hr) ((D.triApp hk (((smallEtaleDerivedPullbackData B S hS).pull
+    CategoryTheory.Functor.fibreComp (D.tri hr) ((D.triApp hk (((smallEtaleDerivedPullbackData B S hS).pull
         (D.relativeMap p)).obj M)).inv ≫ (D.triApp hkr M).inv ≫ a)
       (D.triApp hq M).hom = a :=
   D.fibre_identity₁ hk hq hr hkr M a
@@ -473,9 +475,9 @@ theorem fibre_identity₂' {f : T₀ ⟶ T₁} {g : T₁ ⟶ T₂} {k : T₀ ⟶
         (((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap my)).obj yiE) ⟶
             ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap g)).obj
                 (((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap mx)).obj xiE))
-    (hΦ : Functor.conjHom (D.tri hk) ψ =
+    (hΦ : CategoryTheory.Functor.conjHom (D.tri hk) ψ =
       (D.triApp hεm yiE).inv ≫ fε ≫ gδ ≫ (D.triApp hδm xiE).hom) :
-    Functor.fibreComp (D.tri hb) ((D.triApp hk (((smallEtaleDerivedPullbackData B S hS).pull
+    CategoryTheory.Functor.fibreComp (D.tri hb) ((D.triApp hk (((smallEtaleDerivedPullbackData B S hS).pull
         (D.relativeMap mx)).obj xiE)).inv ≫
       (D.triApp hδm xiE).inv ≫ fδ) ((D.triApp hq yiE).hom ≫ ψ) = fε :=
   D.fibre_identity₂ hk hδm hεm hq hb fδ gδ hgδ fε ψ hΦ
@@ -646,8 +648,8 @@ theorem subsingleton_fibreExt_comp_iff {T₀ T T' : SchemesOver D.Y} (y : T₀ �
         (((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap h)).obj E))⟦i⟧) ↔
     Subsingleton (((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap (y ≫ h))).obj E ⟶
       (((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap (y ≫ h))).obj E)⟦i⟧) :=
-  ⟨subsingleton_hom_shift_of_iso ((D.compComparison y h).app E).symm i,
-    subsingleton_hom_shift_of_iso ((D.compComparison y h).app E) i⟩
+  ⟨CategoryTheory.subsingleton_hom_shift_of_iso ((D.compComparison y h).app E).symm i,
+    CategoryTheory.subsingleton_hom_shift_of_iso ((D.compComparison y h).app E) i⟩
 
 /-- The vanishing of a negative self-extension on a fibre transports along an isomorphism of
 complexes. -/
@@ -657,9 +659,9 @@ theorem subsingleton_fibreExt_iso_iff {T₀ T : SchemesOver D.Y} (y : T₀ ⟶ T
         (((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap y)).obj E)⟦i⟧) ↔
     Subsingleton (((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap y)).obj E' ⟶
       (((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap y)).obj E')⟦i⟧) :=
-  ⟨subsingleton_hom_shift_of_iso
+  ⟨CategoryTheory.subsingleton_hom_shift_of_iso
       (((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap y)).mapIso e) i,
-    subsingleton_hom_shift_of_iso
+    CategoryTheory.subsingleton_hom_shift_of_iso
       (((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap y)).mapIso e.symm) i⟩
 
 /-- Every point of a test scheme over `Y` is the image of a point with values in a field, its
@@ -668,7 +670,7 @@ theorem exists_fieldPoint (T : SchemesOver D.Y) (t : (BigFppfOver.toScheme B S h
     ∃ (T₀ : SchemesOver D.Y) (y : T₀ ⟶ T), Stack.IsFieldObject B S hS T₀.left ∧
       t ∈ Set.range ((BigFppfOver.toScheme B S hS).map y.left).base := by
   let X := (BigFppfOver.toScheme B S hS).obj T.left
-  have hl : B.Contains (Spec (.of (X.residueField t))) :=
+  have hl : B.Contains (AlgebraicGeometry.Spec (.of (X.residueField t))) :=
     B.residueField_spec_contains T.left.left.property t
   let ρ : B.obj hl ⟶ T.left.left := ObjectProperty.homMk (X.fromSpecResidueField t)
   let U : BigFppfOver B S hS := Over.mk (ρ ≫ T.left.hom)
@@ -706,11 +708,11 @@ theorem exists_opens_mem_iff {A : BigFppfOver B S hS} (W : OpenSubspaces B S hS 
     have hl : l ≫ yoneda.map j = yoneda.map a := hpb.lift_snd _ _ _
     obtain ⟨l', hl'⟩ := yoneda.map_surjective l
     rw [← hl', ← yoneda.map_comp] at hl
-    rw [← yoneda.map_injective hl, Functor.map_comp, Scheme.Hom.comp_base, TopCat.coe_comp,
+    rw [← yoneda.map_injective hl, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp,
       Set.range_comp]
     exact Set.image_subset_range _ _
   · let lift := AlgebraicGeometry.IsOpenImmersion.lift ((BigFppfOver.toScheme B S hS).map j)
-      ((BigFppfOver.toScheme B S hS).map a) (by simpa [Scheme.Hom.coe_opensRange] using ha)
+      ((BigFppfOver.toScheme B S hS).map a) (by simpa [AlgebraicGeometry.Scheme.Hom.coe_opensRange] using ha)
     have hlift : lift ≫ (BigFppfOver.toScheme B S hS).map j = (BigFppfOver.toScheme B S hS).map a :=
       AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
     let l' : Z ⟶ hrep.pullback (𝟙 (yoneda.obj A)) :=
@@ -745,9 +747,9 @@ theorem subsingleton_baseChangeProjection_iff {X Y : AlgebraicSpaces B S hS} (f 
   let φ : Z ≅ baseChangeSpace f T₀ := hpb.isoIsPullback _ _ hT
   have hφ : φ.hom ≫ baseChangeProjection f T₀ = p := hpb.isoIsPullback_hom_fst _ _ hT
   have hφ' : φ.inv ≫ p = baseChangeProjection f T₀ := by rw [← hφ, Iso.inv_hom_id_assoc]
-  exact ⟨fun h => subsingleton_hom_shift_of_iso ((P.triangle hφ).app E).symm i
+  exact ⟨fun h => CategoryTheory.subsingleton_hom_shift_of_iso ((P.triangle hφ).app E).symm i
       (subsingleton_hom_shift_pull_of_iso φ _ i h),
-    fun h => subsingleton_hom_shift_of_iso ((P.triangle hφ').app E).symm i
+    fun h => CategoryTheory.subsingleton_hom_shift_of_iso ((P.triangle hφ').app E).symm i
       (subsingleton_hom_shift_pull_of_iso φ.symm _ i h)⟩
 
 /-- **Stacks 0DLC (1) gives the open of Stacks 0DLJ.**  Part (1) of Stacks 0DLC, in the shape
@@ -817,13 +819,13 @@ theorem descentObj (hY : IsLocallyOfFinitePresentation B S hS (terminal.from D.Y
       ((BigAffineFppf.toScheme B S hS).mapCone c).π.app k.left) t₀ ∈ W
     rw [← e₁]
     exact hsub ⟨t₀, rfl⟩
-  have : ∀ j, IsAffine ((Dg ⋙ BigAffineFppf.toScheme B S hS).obj j) := fun j => (Dg.obj j).property
+  have : ∀ j, AlgebraicGeometry.IsAffine ((Dg ⋙ BigAffineFppf.toScheme B S hS).obj j) := fun j => (Dg.obj j).property
   have : ∀ j, CompactSpace ((Dg ⋙ BigAffineFppf.toScheme B S hS).obj j) := fun j =>
     (inferInstance : CompactSpace ((BigAffineFppf.toScheme B S hS).obj (Dg.obj j)))
   have : ∀ {j j' : I} (f : j ⟶ j'),
       _root_.AlgebraicGeometry.IsAffineHom ((Dg ⋙ BigAffineFppf.toScheme B S hS).map f) :=
-    fun f => isAffineHom_of_isAffine _
-  obtain ⟨j, s, hj⟩ := exists_map_eq_top (Dg ⋙ BigAffineFppf.toScheme B S hS) _ hc W hTW
+    fun f => AlgebraicGeometry.isAffineHom_of_isAffine _
+  obtain ⟨j, s, hj⟩ := AlgebraicGeometry.exists_map_eq_top (Dg ⋙ BigAffineFppf.toScheme B S hS) _ hc W hTW
   let j' : Over i := Over.mk (s ≫ k.hom)
   let s' : j' ⟶ k := Over.homMk s rfl
   let xj : ComplexesObject D :=
@@ -852,12 +854,12 @@ theorem pull_map_eq_of_comp_eq {A A' A'' : ComplexesObject D} (m : ComplexesHom 
     (h : m.comp ⟨b, f, hf⟩ = m.comp ⟨b, f', hf'⟩) :
     ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap m.base)).map f =
       ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap m.base)).map f' := by
-  have h₀ : (⟨m.base ≫ b, Functor.fibreComp (D.compComparison m.base b) m.fibre f,
+  have h₀ : (⟨m.base ≫ b, CategoryTheory.Functor.fibreComp (D.compComparison m.base b) m.fibre f,
       (m.comp ⟨b, f, hf⟩).isIso_fibre⟩ : ComplexesHom A A'') =
-      ⟨m.base ≫ b, Functor.fibreComp (D.compComparison m.base b) m.fibre f',
+      ⟨m.base ≫ b, CategoryTheory.Functor.fibreComp (D.compComparison m.base b) m.fibre f',
         (m.comp ⟨b, f', hf'⟩).isIso_fibre⟩ := h
   have := m.isIso_fibre
-  exact Functor.map_eq_of_fibreComp_eq _ m.fibre
+  exact CategoryTheory.Functor.map_eq_of_fibreComp_eq _ m.fibre
     (eq_of_heq (ComplexesHom.mk.inj h₀).2)
 
 omit [IsCofiltered I] in
@@ -871,9 +873,9 @@ theorem comp_eq_of_pull_map_eq {A A' A'' : ComplexesObject D} (m : ComplexesHom 
       ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap m.base)).map f') :
     m.comp ⟨b, f, hf⟩ = m.comp ⟨b, f', hf'⟩ := by
   refine complexesHom_eq_of_heq (rfl : m.base ≫ b = m.base ≫ b) (heq_of_eq ?_)
-  change Functor.fibreComp (D.compComparison m.base b) m.fibre f =
-    Functor.fibreComp (D.compComparison m.base b) m.fibre f'
-  rw [Functor.fibreComp, Functor.fibreComp, h]
+  change CategoryTheory.Functor.fibreComp (D.compComparison m.base b) m.fibre f =
+    CategoryTheory.Functor.fibreComp (D.compComparison m.base b) m.fibre f'
+  rw [CategoryTheory.Functor.fibreComp, CategoryTheory.Functor.fibreComp, h]
 
 omit [IsCofiltered I] in
 /-- A composite of morphisms of `Complexes_{X/Y}` is a given morphism as soon as the base maps
@@ -881,13 +883,13 @@ compose to its base map and the comparisons compose to its comparison. -/
 theorem comp_eq_of_fibre {X A A' : ComplexesObject D} (m : ComplexesHom X A) (b : A.T ⟶ A'.T)
     (c : ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap b)).obj A'.E ⟶ A.E)
     (hc : IsIso c) (n : ComplexesHom X A') (hb : m.base ≫ b = n.base)
-    (hf : Functor.fibreComp (D.tri hb) m.fibre c = n.fibre) :
+    (hf : CategoryTheory.Functor.fibreComp (D.tri hb) m.fibre c = n.fibre) :
     m.comp ⟨b, c, hc⟩ = n := by
   obtain ⟨nb, nf, ni⟩ := n
   change m.base ≫ b = nb at hb
   subst hb
   refine complexesHom_eq_of_heq (rfl : m.base ≫ b = m.base ≫ b) (heq_of_eq ?_)
-  change Functor.fibreComp (D.compComparison m.base b) m.fibre c = nf
+  change CategoryTheory.Functor.fibreComp (D.compComparison m.base b) m.fibre c = nf
   rw [tri_rfl] at hf
   exact hf
 
@@ -1074,7 +1076,7 @@ theorem descentHom (hY : IsLocallyOfFinitePresentation B S hS (terminal.from D.Y
     rw [hψc]
     refine D.comp_eq_of_fibre δk _ _ _ _ hb₂ (D.fibre_identity₂' (d.w t) hδm hεm hq' hb₂
       (δ : ComplexesHom _ _).fibre eδ.inv eδ.inv_hom_id φε.fibre ψ.hom ?_)
-    exact hψ.symm.trans (Iso.trans₄_symm_hom _ _ _ _)
+    exact hψ.symm.trans (CategoryTheory.Iso.trans₄_symm_hom _ _ _ _)
 
 end Descent
 
@@ -1089,7 +1091,7 @@ theorem isLimitPreserving_of_fibreExtLocusIsOpen
     (hY : IsLocallyOfFinitePresentation B S hS (terminal.from D.Y.obj))
     (h0DKW : D.RelativelyPerfectColimit) (h0DLC : D.FibreExtLocusIsOpen) :
     Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u + 1} B S hS
-      (CatFiberedInGroupoids.mk (complexesBasedCategory D)
+      (CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D)
         (complexesFunctor_isFiberedInGroupoids D)) := by
   intro I _ _ Dg c hc
   have hp := complexesFunctor_isFiberedInGroupoids D
@@ -1112,7 +1114,7 @@ theorem isLimitPreserving_of_existsNegativeExtLocus
     (hY : IsLocallyOfFinitePresentation B S hS (terminal.from D.Y.obj))
     (h0DKW : D.RelativelyPerfectColimit) (h0DLC : ExistsNegativeExtLocus B S hS) :
     Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u + 1} B S hS
-      (CatFiberedInGroupoids.mk (complexesBasedCategory D)
+      (CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D)
         (complexesFunctor_isFiberedInGroupoids D)) :=
   isLimitPreserving_of_fibreExtLocusIsOpen hY h0DKW
     (D.fibreExtLocusIsOpen_of_existsNegativeExtLocus h0DLC)
@@ -1122,3 +1124,4 @@ end Main
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

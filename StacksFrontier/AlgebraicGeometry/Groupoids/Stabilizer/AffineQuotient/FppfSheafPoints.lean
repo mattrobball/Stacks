@@ -39,10 +39,11 @@ functor of points of a scheme over `S` is a sheaf on the localized site, and a f
 morphism locally of finite presentation induces a locally surjective map of functors of points.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 noncomputable section
 
@@ -62,12 +63,12 @@ private theorem relationMap_mono {S : Scheme.{u}} (G : GroupoidScheme S)
   exact ((Stacks.Groupoids.isEquivalenceRelation_iff_mono_and_isPreEquivalenceRelation j).mp hj).1
 
 private theorem schemeCutoff_terminal_size_lt (B : AlgebraicGeometry.BigFppfSite.{u}) :
-    (⊤_ Scheme.{u}).size < B.cutoff := by
+    (AlgebraicGeometry.Scheme.size (⊤_ Scheme.{u})) < B.cutoff := by
   have e : (⊤_ Scheme.{u}) ≅ Spec (CommRingCat.of (ULift.{u} ℤ)) :=
     IsTerminal.uniqueUpToIso terminalIsTerminal specULiftZIsTerminal
-  have hsize : (⊤_ Scheme.{u}).size = Cardinal.aleph0 := by
+  have hsize : (AlgebraicGeometry.Scheme.size (⊤_ Scheme.{u})) = Cardinal.aleph0 := by
     calc
-      (⊤_ Scheme.{u}).size = (Spec (CommRingCat.of (ULift.{u} ℤ))).size := Scheme.size_congr e
+      (AlgebraicGeometry.Scheme.size (⊤_ Scheme.{u})) = (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of (ULift.{u} ℤ)))) := Scheme.size_congr e
       _ = max Cardinal.aleph0 (Cardinal.mk (ULift.{u} ℤ)) :=
         Scheme.size_Spec (CommRingCat.of (ULift.{u} ℤ))
       _ = Cardinal.aleph0 := by simp
@@ -76,7 +77,7 @@ private theorem schemeCutoff_terminal_size_lt (B : AlgebraicGeometry.BigFppfSite
 private theorem schemeCutoff_isClosedUnderLimitsOfShape_empty
     (B : AlgebraicGeometry.BigFppfSite.{u}) {J : Type*} [Category J] [IsEmpty J] :
     ObjectProperty.IsClosedUnderLimitsOfShape
-      (fun X : Scheme.{u} ↦ X.size < B.cutoff) J := by
+      (fun X : Scheme.{u} ↦ (AlgebraicGeometry.Scheme.size X) < B.cutoff) J := by
   apply ObjectProperty.IsClosedUnderLimitsOfShape.mk'
   rintro _ ⟨F, hF⟩
   have hterm : IsTerminal (limit F) :=
@@ -271,3 +272,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

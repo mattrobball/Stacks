@@ -43,15 +43,17 @@ are.
 * [Stacks Project, Tag 0CQ4](https://stacks.math.columbia.edu/tag/0CQ4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Flattening an algebraic stack by flattening an affine smooth chart.** Let
 `f : 𝒳 ⟶ Y` be a quasi-compact quasi-separated 1-morphism from an algebraic stack to an algebraic
@@ -108,7 +110,7 @@ theorem exists_isClosedSubstack_isFlat_isFinitePresentation_of_flatteningBlowup
   -- the chart `U_{Y'} ⟶ 𝒳_{Y'}`
   let Q :=
     twoFibreProductSquare B S hS (algebraicSpaceStackMap.{u, w} B S hS Y'.property hY b.hom) f
-  have hQ : Bicategory.IsTwoFibreProduct Q := isTwoFibreProduct_twoFibreProductSquare B S hS _ f
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q := isTwoFibreProduct_twoFibreProductSquare B S hS _ f
   let P := Space.strictTransformPullback B S hS g b
   obtain ⟨c', hc'sm, hc'su, ⟨ec'⟩, -⟩ := Stack.exists_smooth_surjective_baseChangedChart B S hS
     hY Y'.property hUsp P.property f b.hom c φ ec (IsPullback.of_hasPullback φ b.hom).flip Q hQ
@@ -131,3 +133,4 @@ theorem exists_isClosedSubstack_isFlat_isFinitePresentation_of_flatteningBlowup
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

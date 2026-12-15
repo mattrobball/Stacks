@@ -129,13 +129,15 @@ rather than for an arbitrary closed subspace.
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -163,7 +165,7 @@ theorem le_of_subspacePointSet_subset_of_integral
   obtain ⟨g, hg⟩ := (exists_lift_closedSubspace_iff_pointsMap_range_subset D.site D.base
     D.base_mem hX W.isClosedSubspace.1 Y hY
     W.isIntegralSpace.hasEtaleLocalProperty_isReduced W.subspace.ι).mpr hsub
-  exact Subfunctor.le_of_comp_eq_ι g hg
+  exact CategoryTheory.Subfunctor.le_of_comp_eq_ι g hg
 
 /-- The point set of a subfunctor is monotone in the subfunctor: the inclusion of the smaller
 one factors through the inclusion of the larger one. -/
@@ -509,3 +511,4 @@ end Rule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

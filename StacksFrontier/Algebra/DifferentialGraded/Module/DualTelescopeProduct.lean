@@ -53,9 +53,10 @@ The tower is indexed by `ℕ`, so its product is `uliftProduct`, the product ove
   [Tag 09KL](https://stacks.math.columbia.edu/tag/09KL), of which it is the dual.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -96,3 +97,4 @@ theorem exists_isAdmissibleShortExact_uliftProduct {I : DifferentialGradedModule
 end DifferentialGradedModule
 
 end
+end Stacks

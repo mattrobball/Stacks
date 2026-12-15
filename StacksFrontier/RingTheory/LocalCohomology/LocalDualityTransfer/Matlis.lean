@@ -25,6 +25,7 @@ image of another.
 
 @[expose] public section
 
+namespace Stacks
 open Function
 
 universe u v w
@@ -255,3 +256,4 @@ theorem LinearMap.forall_ker_comp_iff_of_dual_addEquiv [Module.Injective R J]
     rw [(key ψ).1, (key ψ).2, h]
 
 end Transport
+end Stacks

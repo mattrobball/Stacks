@@ -65,7 +65,8 @@ induce isomorphisms `H₁(NL(α) ⊗_S S') ≅ H₁(NL(α'))` and `Ω_{S/R} ⊗_
 
 @[expose] public section
 
-open Algebra TensorProduct
+namespace Stacks
+open _root_.Algebra TensorProduct
 
 namespace FlatBaseChangeNL
 
@@ -214,3 +215,4 @@ theorem statement3_isQuasiIso [Module.Flat R R'] :
 end FlatBaseChange
 
 end FlatBaseChangeNL
+end Stacks

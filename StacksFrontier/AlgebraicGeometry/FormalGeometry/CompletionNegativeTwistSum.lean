@@ -136,9 +136,9 @@ public theorem negativeTwistSum_hom_ext {M : X.Modules} (f g : negativeTwistSum 
 /-- **The finite sum of negative twists is coherent:** on a locally Noetherian scheme,
 `(L ^⊗ (-d)) ^⊕ t` is a coherent `𝒪_X`-module. -/
 public theorem isCoherent_negativeTwistSum [AlgebraicGeometry.IsLocallyNoetherian X] :
-    (negativeTwistSum L d t).IsCoherent := by
-  let P : ObjectProperty X.Modules := fun N => N.IsCoherent
-  let _ : P.IsWeakSerreClass := _root_.SheafOfModules.coherentModules_isWeakSerreClass
+    (Root.SheafOfModules.IsCoherent (negativeTwistSum L d t)) := by
+  let P : ObjectProperty X.Modules := fun N => (Root.SheafOfModules.IsCoherent N)
+  let _ : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) := Root.SheafOfModules.coherentModules_isWeakSerreClass
   exact P.prop_of_iso
     (biproduct.isoCoproduct fun _ : Fin t => Stacks.Ample.tensorPowModule X L (-d)).symm
     (Stacks.AlgebraicGeometry.ProperMapping.isCoherent_sigma_modules _ fun _ =>

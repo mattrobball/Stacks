@@ -7,6 +7,7 @@ public import StacksCore.FieldTheory.MvRatFunc.Basic
 
 @[expose] public section
 
+namespace Stacks
 namespace MvRatFunc
 
 attribute [local instance] MvPolynomial.algebraMvPolynomial
@@ -66,3 +67,4 @@ finite over `MvRatFunc σ R` iff `S` is finite over `R`. -/
   simp [← Module.rank_lt_aleph0_iff]
 
 end MvRatFunc
+end Stacks

@@ -48,9 +48,10 @@ into multiplication by `AlgebraicGeometry.rootUnit`,
 * [Stacks Project, Tag 040Q](https://stacks.math.columbia.edu/tag/040Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.Torsors (AbelianTorsor torsorSetoid torsorIsoClassesEquivH1)
 open Stacks.Cohomology.Torsors.Generators
 open Stacks.SheafOfModules (IsInvertible)
@@ -58,11 +59,12 @@ open Stacks.SheafOfModules (IsInvertible)
 universe t v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section
 
-variable {C : Type v} [Category.{u} C] (J : GrothendieckTopology C) (F : C ⥤ Scheme.{u})
-    (hO : Presheaf.IsSheaf J (F.op ⋙ Scheme.Γ))
+variable {C : Type v} [Category.{u} C] (J : GrothendieckTopology C) (F : C ⥤ AlgebraicGeometry.Scheme.{u})
+    (hO : Presheaf.IsSheaf J (F.op ⋙ AlgebraicGeometry.Scheme.Γ))
     (h : Presheaf.IsSheaf J (unitsPresheaf F)) (n : ℕ)
     [(schemeFunctionsRingedSite J F hO).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [HasWeakSheafify (schemeFunctionsRingedSite J F hO).J AddCommGrpCat.{u}]
@@ -135,3 +137,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

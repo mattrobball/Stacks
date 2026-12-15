@@ -89,15 +89,17 @@ that one ideal by a universe lift.
 * [Stacks Project, Tag 0AT8](https://stacks.math.columbia.edu/tag/0AT8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w x y z
 
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- The base change of the quotient map `A → A ⧸ I` along `A → R` is bijective exactly when `I`
 dies in `R`: the identification `TensorProduct.quotTensorEquivQuotSMul` turns `I.mkQ ⊗ R` into the
@@ -135,6 +137,7 @@ theorem bijective_rTensor_mkQ_iff {A : Type u} [CommRing A] (I : Ideal A) (R : T
 end Ideal
 
 namespace Module.FlatAtPointSituation
+open scoped _root_.Module
 
 /-- **A finitely generated flattening ideal inside the maximal ideal, unconditionally.** If
 `A → B` is of finite presentation and `M` is a finitely presented `B`-module, there is a finitely
@@ -231,7 +234,7 @@ holds if and only if `f ⊗ R` is bijective, where `f : P → Q` is a surjection
 `A`-algebra `R` the condition holds if and only if `I R = 0`. -/
 theorem exists_fg_ideal_flatAtClosedFiberPrimes_iff_map_eq_bot
     (S : FlatAtPointSituation.{u, v, w}) [HenselianLocalRing S.A]
-    (hB : (algebraMap S.A S.B).EssentiallyOfFinitePresentation)
+    (hB : (RingHom.EssentiallyOfFinitePresentation (algebraMap S.A S.B)))
     [Module.FinitePresentation S.B S.M]
     {P : Type y} [AddCommGroup P] [Module S.A P] [Module.Projective S.A P]
     {Q : Type z} [AddCommGroup Q] [Module S.A Q] (f : P →ₗ[S.A] Q)
@@ -295,3 +298,4 @@ theorem exists_ideal_condition_iff_exists_bijective_rTensor_mkQ
 end Module.FlatAtPointSituation
 
 end
+end Stacks

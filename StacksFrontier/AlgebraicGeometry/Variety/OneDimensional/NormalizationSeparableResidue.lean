@@ -44,17 +44,18 @@ at `x` descends along the normalization.
 * [Stacks Project, Tag 0C3P](https://stacks.math.columbia.edu/tag/0C3P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open AlgebraicGeometry
+open _root_.CategoryTheory
+open _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry
 
 
-open CategoryTheory.Limits TopologicalSpace TensorProduct
+open _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.TensorProduct
 
 private theorem isGeometricallyRegular_of_isRegularRing_charZero
     (k : Type u) (A : Type u) [Field k] [CommRing A] [Algebra k A]
@@ -248,19 +249,19 @@ private theorem normalizationStalk_isGeometricallyRegular
 
 private theorem algebra_isGeometricallyReduced_of_geometricallyReduced
     (k : Type u) [Field k] (A : Type u) [CommRing A] [Algebra k A]
-    (h : _root_.GeometricallyReduced.{u, u, u} k A) :
+    (h : GeometricallyReduced.{u, u, u} k A) :
     Algebra.IsGeometricallyReduced k A :=
   (Algebra.isGeometricallyReduced_tfae k (ringExpChar k) A
     (perfectClosure k (AlgebraicClosure k)) (AlgebraicClosure k)).out 5 6
-      (by simp [_root_.GeometricallyReduced]) (by rfl) |>.mp h
+      (by simp [GeometricallyReduced]) (by rfl) |>.mp h
 
 private theorem geometricallyReduced_of_algebra_isGeometricallyReduced
     (k : Type u) [Field k] (A : Type u) [CommRing A] [Algebra k A]
     (h : Algebra.IsGeometricallyReduced k A) :
-    _root_.GeometricallyReduced.{u, u, u} k A :=
+    GeometricallyReduced.{u, u, u} k A :=
   (Algebra.isGeometricallyReduced_tfae k (ringExpChar k) A
     (perfectClosure k (AlgebraicClosure k)) (AlgebraicClosure k)).out 6 5
-      (by rfl) (by simp [_root_.GeometricallyReduced]) |>.mp h
+      (by rfl) (by simp [GeometricallyReduced]) |>.mp h
 
 /-- The `k`-algebra maps on stalks of a `k`-scheme are compatible with specialization maps. -/
 private theorem stalkMap_algebraMap_eq_stalkSpecializes
@@ -378,9 +379,9 @@ private theorem normalizationGeneralizationStalk_isGeometricallyReduced
     ext a
     simp only [RingHom.coe_comp, RingHom.algebraMap_toAlgebra, Function.comp_apply]
     exact stalkMap_algebraMap_eq_stalkSpecializes k g hz _
-  let hredAll : _root_.GeometricallyReduced.{u, u, u} k S :=
+  let hredAll : GeometricallyReduced.{u, u, u} k S :=
     geometricallyReduced_of_algebra_isGeometricallyReduced k S hredB
-  have hTAll : _root_.GeometricallyReduced.{u, u, u} k T :=
+  have hTAll : GeometricallyReduced.{u, u, u} k T :=
     geometricallyReduced_localization k S M T hredAll
   exact algebra_isGeometricallyReduced_of_geometricallyReduced k T hTAll
 
@@ -611,3 +612,4 @@ public theorem isGeometricallyRegularAt_normalization_of_residueField_isSeparabl
 end AlgebraicGeometry
 
 end
+end Stacks

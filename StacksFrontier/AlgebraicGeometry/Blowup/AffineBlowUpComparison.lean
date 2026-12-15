@@ -94,7 +94,7 @@ theorem nonempty_over_iso_blowUpToBase :
   obtain ⟨θ, hθiso, hθ⟩ : ∃ θ : blowUpSpec K ⟶ blowUpSpec (ℐ.ideal U), IsIso θ ∧
       θ ≫ toSpec (ℐ.ideal U) = toSpec K ≫ Spec.map (CommRingCat.ofHom e.hom.hom) :=
     ⟨Proj.map (reesGradedHom e.hom.hom (ℐ.ideal U) K hJ)
-        (Proj.irrelevant_le_map_of_surjective _
+        (AlgebraicGeometry.Proj.irrelevant_le_map_of_surjective _
           (surjective_reesGradedHom e.hom.hom (ℐ.ideal U) K hJ e.inv.hom hI hφψ)),
       isIso_map_reesGradedHom e.hom.hom (ℐ.ideal U) K hJ e.inv.hom hI hψφ hφψ,
       map_reesGradedHom_comp_toSpec e.hom.hom (ℐ.ideal U) K hJ _⟩

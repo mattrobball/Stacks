@@ -101,15 +101,17 @@ proved rather than assumed.
 * [Stacks Project, Tag 04T9](https://stacks.math.columbia.edu/tag/04T9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X₁ X₂ Y₁ Y₂ X₁' X₂' P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {f : Y₁ ⟶ X₁} {φ : X₂ ⟶ X₁} {g : Y₂ ⟶ Y₁} {f₂ : Y₂ ⟶ X₂}
     {ν₁ : X₁' ⟶ X₁} {f₁' : Y₁ ⟶ X₁'} {ν₂ : X₂' ⟶ X₂} {f₂' : Y₂ ⟶ X₂'}
@@ -208,3 +210,4 @@ end IsRelativeNormalization
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -40,6 +40,7 @@ of `j`, and `j` reflects as well as preserves covering sieves.
 * [Stacks Project, Tag 07ML](https://stacks.math.columbia.edu/tag/07ML)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -49,7 +50,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -135,3 +136,4 @@ theorem mem_smallTopology_iff_functorPushforward_mem [IsOpenImmersion f.hom]
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

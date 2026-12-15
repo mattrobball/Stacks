@@ -42,15 +42,17 @@ computation on a field-valued point (Stacks 0D4M).
 * [Stacks Project, Tag 0A4T](https://stacks.math.columbia.edu/tag/0A4T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Over a one-point base the dimension is the fibre dimension.** If `g : X ⟶ T` is a
 morphism from an algebraic space to a representable presheaf whose scheme has at most one
@@ -82,9 +84,9 @@ theorem dimension_pullback_eq_of_subsingleton {X Y : (BigFppfOver B S hS)ᵒᵖ 
     (hT : Subsingleton ((BigFppfOver.toScheme B S hS).obj T)) (c : yoneda.obj T ⟶ Y)
     (t : points B S hS (yoneda.obj T)) (p : FieldValuedPoint B S hS Y)
     (hp : pointsMap B S hS (yoneda.obj T) c t = p.class B S hS Y) :
-    dimension B S hS (pullback f c)
+    dimension B S hS (Limits.pullback f c)
         (isAlgebraicSpace_pullback B S hS f c hX (isAlgebraicSpace_yoneda B S hS T) hY) =
-      dimension B S hS (pullback (yonedaEquiv.symm p.value) f)
+      dimension B S hS (Limits.pullback (yonedaEquiv.symm p.value) f)
         (isAlgebraicSpace_pullback B S hS (yonedaEquiv.symm p.value) f
           (isAlgebraicSpace_yoneda B S hS (p.siteObject B S hS Y)) hX hY) := by
   rw [dimension_eq_fiberDimension_of_subsingleton B S hS _ hT (pullback.snd f c) t,
@@ -95,3 +97,4 @@ theorem dimension_pullback_eq_of_subsingleton {X Y : (BigFppfOver B S hS)ᵒᵖ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

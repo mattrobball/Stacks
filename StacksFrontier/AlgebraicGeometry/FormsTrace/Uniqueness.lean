@@ -146,7 +146,7 @@ namespace AlgebraicGeometry
 /-- **The cartesian square of an affine open and its preimage**: for affine opens `U ⊆ X` and
 `f⁻¹U ⊆ Y`, the square `Spec Γ(Y, f⁻¹U) → Y` over `Spec Γ(X, U) → X` (the canonical open
 immersions) with vertical maps `f` and `Spec(f.app U)` is cartesian. -/
-theorem isPullback_fromSpec {X Y : Scheme.{u}} (f : Y ⟶ X) {U : X.Opens} (hU : IsAffineOpen U)
+theorem _root_.Stacks.AlgebraicGeometry.isPullback_fromSpec {X Y : Scheme.{u}} (f : Y ⟶ X) {U : X.Opens} (hU : IsAffineOpen U)
     (hV : IsAffineOpen (f ⁻¹ᵁ U)) :
     IsPullback hV.fromSpec (Spec.map (f.app U)) f hU.fromSpec := by
   have hsq : Spec.map (f.app U) ≫ hU.isoSpec.inv = hV.isoSpec.inv ≫ f ∣_ U := by
@@ -159,40 +159,40 @@ theorem isPullback_fromSpec {X Y : Scheme.{u}} (f : Y ⟶ X) {U : X.Opens} (hU :
 
 namespace FormsTraceRule
 
-variable {Θ Θ' : FormsTraceRule.{u}}
+variable {Θ Θ' : Stacks.AlgebraicGeometry.FormsTraceRule.{u}}
 
 /-- **Transferring equality along a base change, surjective case.** If `Θ`, `Θ'` satisfy
 condition (2), agree on `f` over `U`, and every form of `Y'` over `f'⁻¹U'` is the restriction of
 the pull-back of a form of `Y` over `f⁻¹U`, they agree on the base change `f'` over `U'`. -/
-theorem app_eq_of_isPullback_of_surjective (h₂ : Θ.IsBaseChange) (h₂' : Θ'.IsBaseChange)
+theorem _root_.Stacks.AlgebraicGeometry.FormsTraceRule.app_eq_of_isPullback_of_surjective (h₂ : Θ.IsBaseChange) (h₂' : Θ'.IsBaseChange)
     {X Y X' Y' : Scheme.{u}} (f : Y ⟶ X) (f' : Y' ⟶ X') (a : X' ⟶ X) (b : Y' ⟶ Y)
-    (sq : IsPullback b f' f a) [IsFinite f] [IsFinite f'] (hf : Syntomic f) (hf' : Syntomic f')
+    (sq : IsPullback b f' f a) [IsFinite f] [IsFinite f'] (hf : Stacks.AlgebraicGeometry.Syntomic f) (hf' : Stacks.AlgebraicGeometry.Syntomic f')
     (p : ℕ) (U : X.Opens) (U' : X'.Opens) (hU : U' ≤ a ⁻¹ᵁ U)
-    (heq : ∀ η : Γ(Scheme.absoluteDifferentialForms Y p, f ⁻¹ᵁ U),
+    (heq : ∀ η : Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p, f ⁻¹ᵁ U),
       (Θ f hf p).app U η = (Θ' f hf p).app U η)
-    (hsurj : ∀ ζ : Γ(Scheme.absoluteDifferentialForms Y' p, f' ⁻¹ᵁ U'), ∃ η,
-      (Scheme.absoluteDifferentialForms Y' p).presheaf.map
-        (homOfLE (AlgebraicGeometry.preimage_le_preimage_of_comm sq.w.symm hU)).op
-        (b.absoluteFormsPullback p (f ⁻¹ᵁ U) η) = ζ)
-    (ζ : Γ(Scheme.absoluteDifferentialForms Y' p, f' ⁻¹ᵁ U')) :
+    (hsurj : ∀ ζ : Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y' p, f' ⁻¹ᵁ U'), ∃ η,
+      (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y' p).presheaf.map
+        (homOfLE (Stacks.AlgebraicGeometry.preimage_le_preimage_of_comm sq.w.symm hU)).op
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsPullback b p (f ⁻¹ᵁ U) η)) = ζ)
+    (ζ : Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y' p, f' ⁻¹ᵁ U')) :
     (Θ f' hf' p).app U' ζ = (Θ' f' hf' p).app U' ζ := by
   obtain ⟨η, rfl⟩ := hsurj ζ
   rw [h₂ f f' a b sq hf hf' p U U' hU η, h₂' f f' a b sq hf hf' p U U' hU η]
-  exact congrArg (fun z => (Scheme.absoluteDifferentialForms X' p).presheaf.map (homOfLE hU).op
-    (a.absoluteFormsPullback p U z)) (heq η)
+  exact congrArg (fun z => (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms X' p).presheaf.map (homOfLE hU).op
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsPullback a p U z))) (heq η)
 
 /-- **Transferring equality along a base change, injective case.** If `Θ`, `Θ'` satisfy
 condition (2) and agree on the base change `f'` over `U'`, and the pull-back of forms of `X` over
 `U` to forms of `X'` over `U'` is injective, they agree on `f` over `U`. -/
-theorem app_eq_of_isPullback_of_injective (h₂ : Θ.IsBaseChange) (h₂' : Θ'.IsBaseChange)
+theorem _root_.Stacks.AlgebraicGeometry.FormsTraceRule.app_eq_of_isPullback_of_injective (h₂ : Θ.IsBaseChange) (h₂' : Θ'.IsBaseChange)
     {X Y X' Y' : Scheme.{u}} (f : Y ⟶ X) (f' : Y' ⟶ X') (a : X' ⟶ X) (b : Y' ⟶ Y)
-    (sq : IsPullback b f' f a) [IsFinite f] [IsFinite f'] (hf : Syntomic f) (hf' : Syntomic f')
+    (sq : IsPullback b f' f a) [IsFinite f] [IsFinite f'] (hf : Stacks.AlgebraicGeometry.Syntomic f) (hf' : Stacks.AlgebraicGeometry.Syntomic f')
     (p : ℕ) (U : X.Opens) (U' : X'.Opens) (hU : U' ≤ a ⁻¹ᵁ U)
-    (heq : ∀ ζ : Γ(Scheme.absoluteDifferentialForms Y' p, f' ⁻¹ᵁ U'),
+    (heq : ∀ ζ : Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y' p, f' ⁻¹ᵁ U'),
       (Θ f' hf' p).app U' ζ = (Θ' f' hf' p).app U' ζ)
-    (hinj : Function.Injective fun ω : Γ(Scheme.absoluteDifferentialForms X p, U) =>
-      (Scheme.absoluteDifferentialForms X' p).presheaf.map (homOfLE hU).op
-        (a.absoluteFormsPullback p U ω)) (η : Γ(Scheme.absoluteDifferentialForms Y p, f ⁻¹ᵁ U)) :
+    (hinj : Function.Injective fun ω : Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms X p, U) =>
+      (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms X' p).presheaf.map (homOfLE hU).op
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsPullback a p U ω))) (η : Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p, f ⁻¹ᵁ U)) :
     (Θ f hf p).app U η = (Θ' f hf p).app U η :=
   hinj <| (h₂ f f' a b sq hf hf' p U U' hU η).symm.trans
     ((heq _).trans (h₂' f f' a b sq hf hf' p U U' hU η))
@@ -205,14 +205,14 @@ variable {X Y : Scheme.{u}}
 
 /-- The sections over `U` of a morphism out of a pushforward, on a section of the source over
 `f⁻¹U`. -/
-theorem pushforward_val_app_apply (f : Y ⟶ X) {M : Y.Modules} {N : X.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.pushforward_val_app_apply (f : Y ⟶ X) {M : Y.Modules} {N : X.Modules}
     (φ : (Scheme.Modules.pushforward f).obj M ⟶ N) (U : X.Opens) (s : Γ(M, f ⁻¹ᵁ U)) :
     (φ.val.app (op U)).hom s = φ.app U s :=
   rfl
 
 /-- A `Γ(Y, f⁻¹U)`-linear identification `e` of the sections of `M` over `f⁻¹U` with a module `P`,
 read as a `Γ(X, U)`-linear map from `P` to the sections over `U` of `f_*M`. -/
-def sectionsToPushforward (f : Y ⟶ X) {M : Y.Modules} {U : X.Opens} {P : Type*} [AddCommGroup P]
+def _root_.Stacks.AlgebraicGeometry.sectionsToPushforward (f : Y ⟶ X) {M : Y.Modules} {U : X.Opens} {P : Type*} [AddCommGroup P]
     [Algebra Γ(X, U) Γ(Y, f ⁻¹ᵁ U)] [Module Γ(Y, f ⁻¹ᵁ U) P] [Module Γ(X, U) P]
     [IsScalarTower Γ(X, U) Γ(Y, f ⁻¹ᵁ U) P]
     (halg : algebraMap Γ(X, U) Γ(Y, f ⁻¹ᵁ U) = (f.app U).hom)
@@ -225,65 +225,65 @@ def sectionsToPushforward (f : Y ⟶ X) {M : Y.Modules} {U : X.Opens} {P : Type*
     rwa [algebraMap_smul, halg] at h
 
 /-- A morphism out of `f_*M` on the image of `AlgebraicGeometry.sectionsToPushforward`. -/
-theorem val_app_sectionsToPushforward (f : Y ⟶ X) {M : Y.Modules} {N : X.Modules} {U : X.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.val_app_sectionsToPushforward (f : Y ⟶ X) {M : Y.Modules} {N : X.Modules} {U : X.Opens}
     {P : Type*} [AddCommGroup P] [Algebra Γ(X, U) Γ(Y, f ⁻¹ᵁ U)] [Module Γ(Y, f ⁻¹ᵁ U) P]
     [Module Γ(X, U) P] [IsScalarTower Γ(X, U) Γ(Y, f ⁻¹ᵁ U) P]
     (halg : algebraMap Γ(X, U) Γ(Y, f ⁻¹ᵁ U) = (f.app U).hom)
     (e : Γ(M, f ⁻¹ᵁ U) ≃ₗ[Γ(Y, f ⁻¹ᵁ U)] P) (φ : (Scheme.Modules.pushforward f).obj M ⟶ N)
-    (x : P) : (φ.val.app (op U)).hom (sectionsToPushforward f halg e x) = φ.app U (e.symm x) :=
+    (x : P) : (φ.val.app (op U)).hom (Stacks.AlgebraicGeometry.sectionsToPushforward f halg e x) = φ.app U (e.symm x) :=
   rfl
 
 /-- **The ring-level family of a rule over an affine open**: the maps
 `Ω^q_{Γ(Y, f⁻¹U)} → Ω^q_{Γ(X, U)}` corresponding to `Θ^q_{Y/X}` on sections over `U`, for affine
 `U` and `f⁻¹U`. -/
-def sectionsFamily (Θ : FormsTraceRule.{u}) (f : Y ⟶ X) [IsFinite f] (hf : Syntomic f)
+def _root_.Stacks.AlgebraicGeometry.sectionsFamily (Θ : Stacks.AlgebraicGeometry.FormsTraceRule.{u}) (f : Y ⟶ X) [IsFinite f] (hf : Stacks.AlgebraicGeometry.Syntomic f)
     {U : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen (f ⁻¹ᵁ U)) (q : ℕ) :
     letI := (f.app U).hom.toAlgebra
     ⋀[Γ(Y, f ⁻¹ᵁ U)]^q Ω[Γ(Y, f ⁻¹ᵁ U)⁄ℤ] →ₗ[Γ(X, U)] ⋀[Γ(X, U)]^q Ω[Γ(X, U)⁄ℤ] :=
   letI := (f.app U).hom.toAlgebra
-  (Scheme.absoluteFormsSectionsEquiv X hU q).toLinearMap ∘ₗ ((Θ f hf q).val.app (op U)).hom ∘ₗ
-    sectionsToPushforward f rfl (Scheme.absoluteFormsSectionsEquiv Y hV q)
+  (Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv X hU q).toLinearMap ∘ₗ ((Θ f hf q).val.app (op U)).hom ∘ₗ
+    Stacks.AlgebraicGeometry.sectionsToPushforward f rfl (Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv Y hV q)
 
 /-- `sectionsFamily` unfolded. -/
-theorem sectionsFamily_apply (Θ : FormsTraceRule.{u}) (f : Y ⟶ X) [IsFinite f] (hf : Syntomic f)
+theorem _root_.Stacks.AlgebraicGeometry.sectionsFamily_apply (Θ : Stacks.AlgebraicGeometry.FormsTraceRule.{u}) (f : Y ⟶ X) [IsFinite f] (hf : Stacks.AlgebraicGeometry.Syntomic f)
     {U : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen (f ⁻¹ᵁ U)) (q : ℕ)
     (x : ⋀[Γ(Y, f ⁻¹ᵁ U)]^q Ω[Γ(Y, f ⁻¹ᵁ U)⁄ℤ]) :
-    sectionsFamily Θ f hf hU hV q x = Scheme.absoluteFormsSectionsEquiv X hU q
-      ((Θ f hf q).app U ((Scheme.absoluteFormsSectionsEquiv Y hV q).symm x)) := by
+    Stacks.AlgebraicGeometry.sectionsFamily Θ f hf hU hV q x = Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv X hU q
+      ((Θ f hf q).app U ((Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv Y hV q).symm x)) := by
   let := (f.app U).hom.toAlgebra
-  exact congrArg (Scheme.absoluteFormsSectionsEquiv X hU q)
-    (val_app_sectionsToPushforward f rfl (Scheme.absoluteFormsSectionsEquiv Y hV q) (Θ f hf q) x)
+  exact congrArg (Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv X hU q)
+    (Stacks.AlgebraicGeometry.val_app_sectionsToPushforward f rfl (Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv Y hV q) (Θ f hf q) x)
 
 /-- **Condition (1) on an affine open makes the ring-level family a trace map on forms.** -/
-theorem isFormsTrace_sectionsFamily {Θ : FormsTraceRule.{u}} (h₁ : Θ.IsTrace) (f : Y ⟶ X)
-    [IsFinite f] (hf : Syntomic f) {U : X.Opens} (hU : IsAffineOpen U)
+theorem _root_.Stacks.AlgebraicGeometry.isFormsTrace_sectionsFamily {Θ : Stacks.AlgebraicGeometry.FormsTraceRule.{u}} (h₁ : Θ.IsTrace) (f : Y ⟶ X)
+    [IsFinite f] (hf : Stacks.AlgebraicGeometry.Syntomic f) {U : X.Opens} (hU : IsAffineOpen U)
     (hV : IsAffineOpen (f ⁻¹ᵁ U)) :
     letI := (f.app U).hom.toAlgebra
-    haveI := AlgebraicGeometry.flat hf
-    haveI := AlgebraicGeometry.locallyOfFinitePresentation hf
-    haveI := f.moduleFinite_app U hU
-    haveI := f.moduleProjective_app U hU
-    Stacks.FormsTrace.IsFormsTrace Γ(X, U) Γ(Y, f ⁻¹ᵁ U) (sectionsFamily Θ f hf hU hV) := by
+    haveI := Stacks.AlgebraicGeometry.flat hf
+    haveI := Stacks.AlgebraicGeometry.locallyOfFinitePresentation hf
+    haveI := (Stacks.AlgebraicGeometry.Scheme.Hom.moduleFinite_app f U hU)
+    haveI := (Stacks.AlgebraicGeometry.Scheme.Hom.moduleProjective_app f U hU)
+    Stacks.FormsTrace.IsFormsTrace Γ(X, U) Γ(Y, f ⁻¹ᵁ U) (Stacks.AlgebraicGeometry.sectionsFamily Θ f hf hU hV) := by
   let := (f.app U).hom.toAlgebra
-  have := AlgebraicGeometry.flat hf
-  have := AlgebraicGeometry.locallyOfFinitePresentation hf
-  have := f.moduleFinite_app U hU
-  have := f.moduleProjective_app U hU
+  have := Stacks.AlgebraicGeometry.flat hf
+  have := Stacks.AlgebraicGeometry.locallyOfFinitePresentation hf
+  have := (Stacks.AlgebraicGeometry.Scheme.Hom.moduleFinite_app f U hU)
+  have := (Stacks.AlgebraicGeometry.Scheme.Hom.moduleProjective_app f U hU)
   intro q b ω
-  have hpull : (Scheme.absoluteFormsSectionsEquiv Y hV q).symm
+  have hpull : (Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv Y hV q).symm
       (Stacks.FormsTrace.formsMap Γ(X, U) Γ(Y, f ⁻¹ᵁ U) q ω) =
-      f.absoluteFormsPullback q U ((Scheme.absoluteFormsSectionsEquiv X hU q).symm ω) := by
+      (Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsPullback f q U ((Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv X hU q).symm ω)) := by
     rw [LinearEquiv.symm_apply_eq,
-      Scheme.Hom.absoluteFormsSectionsEquiv_absoluteFormsPullback_app f hU hV q,
+      Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsSectionsEquiv_absoluteFormsPullback_app f hU hV q,
       LinearEquiv.apply_symm_apply]
-  rw [sectionsFamily_apply, map_smul, hpull, h₁ f hf q U b, map_smul,
-    LinearEquiv.apply_symm_apply, f.finiteTrace_app_of_isAffineOpen U hU]
+  rw [Stacks.AlgebraicGeometry.sectionsFamily_apply, map_smul, hpull, h₁ f hf q U b, map_smul,
+    LinearEquiv.apply_symm_apply, (Stacks.AlgebraicGeometry.Scheme.Hom.finiteTrace_app_of_isAffineOpen f U hU)]
 
 end Sections
 
 /-- Over `Spec`, the map on global sections of `Spec φ` for a surjective ring map `φ` is
 surjective. -/
-theorem appLE_top_surjective {R S : CommRingCat.{u}} (φ : R ⟶ S) (hφ : Function.Surjective φ)
+theorem _root_.Stacks.AlgebraicGeometry.appLE_top_surjective {R S : CommRingCat.{u}} (φ : R ⟶ S) (hφ : Function.Surjective φ)
     (h : (⊤ : (Spec S).Opens) ≤ Spec.map φ ⁻¹ᵁ ⊤) :
     Function.Surjective ((Spec.map φ).appLE ⊤ ⊤ h) := by
   have h1 : (Spec.map φ).appLE ⊤ ⊤ h = (Spec.map φ).appTop :=
@@ -299,7 +299,7 @@ theorem appLE_top_surjective {R S : CommRingCat.{u}} (φ : R ⟶ S) (hφ : Funct
 
 /-- The map on sections of the canonical open immersion `Spec Γ(X, U) → X`, from `U` to the
 whole of `Spec Γ(X, U)`, is bijective. -/
-theorem fromSpec_appLE_bijective {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
+theorem _root_.Stacks.AlgebraicGeometry.fromSpec_appLE_bijective {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
     (h : (⊤ : (Spec Γ(X, U)).Opens) ≤ hU.fromSpec ⁻¹ᵁ U) :
     Function.Bijective (hU.fromSpec.appLE U ⊤ h) := by
   have hle : homOfLE h = eqToHom hU.fromSpec_preimage_self.symm := Subsingleton.elim _ _
@@ -310,55 +310,55 @@ theorem fromSpec_appLE_bijective {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOp
 
 /-- **Every form is a pulled back form** along a morphism which is surjective on the sections over
 affine opens `V' ≤ b⁻¹V`. -/
-theorem exists_absoluteFormsPullback_eq {Y Y' : Scheme.{u}} (b : Y' ⟶ Y) {V : Y.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.exists_absoluteFormsPullback_eq {Y Y' : Scheme.{u}} (b : Y' ⟶ Y) {V : Y.Opens}
     (hV : IsAffineOpen V) {V' : Y'.Opens} (hV' : IsAffineOpen V') (h : V' ≤ b ⁻¹ᵁ V)
     (hs : Function.Surjective (b.appLE V V' h)) (p : ℕ)
-    (ζ : Γ(Scheme.absoluteDifferentialForms Y' p, V')) :
-    ∃ η, (Scheme.absoluteDifferentialForms Y' p).presheaf.map (homOfLE h).op
-      (b.absoluteFormsPullback p V η) = ζ := by
+    (ζ : Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y' p, V')) :
+    ∃ η, (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y' p).presheaf.map (homOfLE h).op
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsPullback b p V η)) = ζ := by
   let := (b.appLE V V' h).hom.toAlgebra
   obtain ⟨x, hx⟩ := Stacks.FormsTrace.DescentAux.formsMap_surjective hs p
-    (Scheme.absoluteFormsSectionsEquiv _ hV' p ζ)
-  refine ⟨(Scheme.absoluteFormsSectionsEquiv _ hV p).symm x, ?_⟩
-  apply (Scheme.absoluteFormsSectionsEquiv _ hV' p).injective
-  rw [Scheme.absoluteFormsSectionsEquiv_absoluteFormsPullback b hV hV' h p,
+    (Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv _ hV' p ζ)
+  refine ⟨(Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv _ hV p).symm x, ?_⟩
+  apply (Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv _ hV' p).injective
+  rw [Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv_absoluteFormsPullback b hV hV' h p,
     LinearEquiv.apply_symm_apply, hx]
 
 /-- **Pulling forms back is injective** along a morphism which is bijective on the sections over
 affine opens `U' ≤ a⁻¹U`. -/
-theorem absoluteFormsPullback_injective {X X' : Scheme.{u}} (a : X' ⟶ X) {U : X.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.absoluteFormsPullback_injective {X X' : Scheme.{u}} (a : X' ⟶ X) {U : X.Opens}
     (hU : IsAffineOpen U) {U' : X'.Opens} (hU' : IsAffineOpen U') (h : U' ≤ a ⁻¹ᵁ U)
     (hb : Function.Bijective (a.appLE U U' h)) (p : ℕ) :
-    Function.Injective fun ω : Γ(Scheme.absoluteDifferentialForms X p, U) =>
-      (Scheme.absoluteDifferentialForms X' p).presheaf.map (homOfLE h).op
-        (a.absoluteFormsPullback p U ω) := by
+    Function.Injective fun ω : Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms X p, U) =>
+      (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms X' p).presheaf.map (homOfLE h).op
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsPullback a p U ω)) := by
   let := (a.appLE U U' h).hom.toAlgebra
   intro ω ω' hωω'
-  have e := congrArg (Scheme.absoluteFormsSectionsEquiv _ hU' p) hωω'
-  simp only [Scheme.absoluteFormsSectionsEquiv_absoluteFormsPullback a hU hU' h p] at e
-  exact (Scheme.absoluteFormsSectionsEquiv X hU p).injective
+  have e := congrArg (Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv _ hU' p) hωω'
+  simp only [Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv_absoluteFormsPullback a hU hU' h p] at e
+  exact (Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv X hU p).injective
     (Stacks.FormsTrace.formsMap_injective_of_bijective hb p e)
 
 namespace FormsTraceRule
 
-variable {Θ Θ' : FormsTraceRule.{u}}
+variable {Θ Θ' : Stacks.AlgebraicGeometry.FormsTraceRule.{u}}
 
 /-- **Uniqueness on the spectrum of a nice pair.** If `S` is a finite projective `R`-algebra with
 a nice element (Stacks.FormsTrace.IsNiceElement) and `g = Spec(R → S)` is finite syntomic, two
 rules with condition (1) agree on `g` over the whole of `Spec R`. -/
-theorem app_top_eq_of_isNiceElement (h₁ : Θ.IsTrace) (h₁' : Θ'.IsTrace) {R S : Type u}
+theorem _root_.Stacks.AlgebraicGeometry.FormsTraceRule.app_top_eq_of_isNiceElement (h₁ : Θ.IsTrace) (h₁' : Θ'.IsTrace) {R S : Type u}
     [CommRing R] [CommRing S] [Algebra R S] [Module.Finite R S] [Module.Projective R S]
     (g : Spec (.of S) ⟶ Spec (.of R)) (hgdef : g = Spec.map (CommRingCat.ofHom (algebraMap R S)))
-    [IsFinite g] (hg : Syntomic g) {h : R} (hh : Stacks.FormsTrace.IsNiceElement R S h) (p : ℕ)
-    (η : Γ(Scheme.absoluteDifferentialForms (Spec (.of S)) p, g ⁻¹ᵁ ⊤)) :
+    [IsFinite g] (hg : Stacks.AlgebraicGeometry.Syntomic g) {h : R} (hh : Stacks.FormsTrace.IsNiceElement R S h) (p : ℕ)
+    (η : Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms (Spec (.of S)) p, g ⁻¹ᵁ ⊤)) :
     (Θ g hg p).app ⊤ η = (Θ' g hg p).app ⊤ η := by
-  have := AlgebraicGeometry.flat hg
-  have := AlgebraicGeometry.locallyOfFinitePresentation hg
+  have := Stacks.AlgebraicGeometry.flat hg
+  have := Stacks.AlgebraicGeometry.locallyOfFinitePresentation hg
   have hR : IsAffineOpen (⊤ : (Spec (.of R)).Opens) := isAffineOpen_top _
   have hV : IsAffineOpen (g ⁻¹ᵁ ⊤) := isAffineOpen_top _
   let := (g.app ⊤).hom.toAlgebra
-  have := g.moduleFinite_app ⊤ hR
-  have := g.moduleProjective_app ⊤ hR
+  have := (Stacks.AlgebraicGeometry.Scheme.Hom.moduleFinite_app g) ⊤ hR
+  have := (Stacks.AlgebraicGeometry.Scheme.Hom.moduleProjective_app g) ⊤ hR
   let eA : R ≃+* Γ(Spec (.of R), ⊤) := (Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv
   let eB : S ≃+* Γ(Spec (.of S), g ⁻¹ᵁ ⊤) :=
     (Scheme.ΓSpecIso (.of S)).symm.commRingCatIsoToRingEquiv
@@ -367,24 +367,24 @@ theorem app_top_eq_of_isNiceElement (h₁ : Θ.IsTrace) (h₁' : Θ'.IsTrace) {R
     exact congrArg (fun φ => φ.hom r)
       (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap R S)))
   have heq := Stacks.FormsTrace.IsFormsTrace.eq_of_ringEquiv eA eB hcomm hh
-    (isFormsTrace_sectionsFamily h₁ g hg hR hV) (isFormsTrace_sectionsFamily h₁' g hg hR hV)
-  have k (T : FormsTraceRule.{u}) :
-      sectionsFamily T g hg hR hV p (Scheme.absoluteFormsSectionsEquiv _ hV p η) =
-        Scheme.absoluteFormsSectionsEquiv _ hR p ((T g hg p).app ⊤ η) := by
-    rw [sectionsFamily_apply, LinearEquiv.symm_apply_apply]
-  exact (Scheme.absoluteFormsSectionsEquiv (Spec (.of R)) hR p).injective
+    (Stacks.AlgebraicGeometry.isFormsTrace_sectionsFamily h₁ g hg hR hV) (Stacks.AlgebraicGeometry.isFormsTrace_sectionsFamily h₁' g hg hR hV)
+  have k (T : Stacks.AlgebraicGeometry.FormsTraceRule.{u}) :
+      Stacks.AlgebraicGeometry.sectionsFamily T g hg hR hV p (Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv _ hV p η) =
+        Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv _ hR p ((T g hg p).app ⊤ η) := by
+    rw [Stacks.AlgebraicGeometry.sectionsFamily_apply, LinearEquiv.symm_apply_apply]
+  exact (Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv (Spec (.of R)) hR p).injective
     ((k Θ).symm.trans ((LinearMap.congr_fun (congrFun heq p) _).trans (k Θ')))
 
 /-- **Uniqueness over a framed affine open.** Two rules with conditions (1) and (2) agree on `f`
 over an affine open `U` carrying a frame `F` of `Γ(Y, f⁻¹U)` over `Γ(X, U)`. -/
-private theorem app_eq_of_chartFrame (h₁ : Θ.IsTrace) (h₂ : Θ.IsBaseChange) (h₁' : Θ'.IsTrace)
-    (h₂' : Θ'.IsBaseChange) {X Y : Scheme.{u}} (f : Y ⟶ X) [IsFinite f] (hf : Syntomic f) (p : ℕ)
+private theorem _root_.Stacks.AlgebraicGeometry.FormsTraceRule.app_eq_of_chartFrame (h₁ : Θ.IsTrace) (h₂ : Θ.IsBaseChange) (h₁' : Θ'.IsTrace)
+    (h₂' : Θ'.IsBaseChange) {X Y : Scheme.{u}} (f : Y ⟶ X) [IsFinite f] (hf : Stacks.AlgebraicGeometry.Syntomic f) (p : ℕ)
     {U : X.Opens} (hU : IsAffineOpen U) {d : ℕ} [NeZero d]
     (F : @Stacks.FormsTrace.ChartFrame d _ Γ(X, U) Γ(Y, f ⁻¹ᵁ U) _ _ (f.app U).hom.toAlgebra)
-    (η : Γ(Scheme.absoluteDifferentialForms Y p, f ⁻¹ᵁ U)) :
+    (η : Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p, f ⁻¹ᵁ U)) :
     (Θ f hf p).app U η = (Θ' f hf p).app U η := by
-  have := AlgebraicGeometry.flat hf
-  have := AlgebraicGeometry.locallyOfFinitePresentation hf
+  have := Stacks.AlgebraicGeometry.flat hf
+  have := Stacks.AlgebraicGeometry.locallyOfFinitePresentation hf
   have hV : IsAffineOpen (f ⁻¹ᵁ U) := hU.preimage f
   let : Algebra Γ(X, U) Γ(Y, f ⁻¹ᵁ U) := (f.app U).hom.toAlgebra
   let := F.algebraChart
@@ -400,50 +400,50 @@ private theorem app_eq_of_chartFrame (h₁ : Θ.IsTrace) (h₂ : Θ.IsBaseChange
   have sq₂ : IsPullback b gA g a :=
     isPullback_SpecMap_of_isPushout _ _ _ _
       (CommRingCat.isPushout_of_isPushout F.Chart F.ChartAlgebra Γ(X, U) Γ(Y, f ⁻¹ᵁ U))
-  have sq₁ : IsPullback hV.fromSpec gA f hU.fromSpec := isPullback_fromSpec f hU hV
+  have sq₁ : IsPullback hV.fromSpec gA f hU.fromSpec := Stacks.AlgebraicGeometry.isPullback_fromSpec f hU hV
   have : IsFinite g := by
     rw [IsFinite.SpecMap_iff]
     exact RingHom.finite_algebraMap.mpr inferInstance
-  have hg : Syntomic g := by
+  have hg : Stacks.AlgebraicGeometry.Syntomic g := by
     refine HasRingHomProperty.Spec_iff.mpr ?_
-    change RingHom.Syntomic (algebraMap F.Chart F.ChartAlgebra)
-    rw [RingHom.syntomic_iff, toAlgebra_algebraMap]
+    change Stacks.RingHom.Syntomic (algebraMap F.Chart F.ChartAlgebra)
+    rw [Stacks.RingHom.syntomic_iff, toAlgebra_algebraMap]
     exact Stacks.FormsTrace.universalChartRing_syntomic.{u} Γ(X, U) F.good
   have : IsFinite gA := MorphismProperty.of_isPullback sq₁ inferInstance
-  have hgA : Syntomic gA := MorphismProperty.of_isPullback sq₁ hf
-  have hG := app_top_eq_of_isNiceElement h₁ h₁' g rfl hg F.nice p
+  have hgA : Stacks.AlgebraicGeometry.Syntomic gA := MorphismProperty.of_isPullback sq₁ hf
+  have hG := Stacks.AlgebraicGeometry.FormsTraceRule.app_top_eq_of_isNiceElement h₁ h₁' g rfl hg F.nice p
   have hle₂ : (⊤ : (Spec Γ(X, U)).Opens) ≤ a ⁻¹ᵁ ⊤ := le_refl _
-  have hh := AlgebraicGeometry.preimage_le_preimage_of_comm sq₂.w.symm hle₂
-  have hA := app_eq_of_isPullback_of_surjective h₂ h₂' g gA a b sq₂ hg hgA p ⊤ ⊤ hle₂ hG
-    (exists_absoluteFormsPullback_eq b (isAffineOpen_top _) (isAffineOpen_top _) hh
-      (appLE_top_surjective _ (Stacks.FormsTrace.algebraMap_surjective_of_isPushout F.Chart
+  have hh := Stacks.AlgebraicGeometry.preimage_le_preimage_of_comm sq₂.w.symm hle₂
+  have hA := Stacks.AlgebraicGeometry.FormsTraceRule.app_eq_of_isPullback_of_surjective h₂ h₂' g gA a b sq₂ hg hgA p ⊤ ⊤ hle₂ hG
+    (Stacks.AlgebraicGeometry.exists_absoluteFormsPullback_eq b (isAffineOpen_top _) (isAffineOpen_top _) hh
+      (Stacks.AlgebraicGeometry.appLE_top_surjective _ (Stacks.FormsTrace.algebraMap_surjective_of_isPushout F.Chart
         F.ChartAlgebra Γ(X, U) Γ(Y, f ⁻¹ᵁ U) F.eval_surjective) hh) p)
   have hle₁ : (⊤ : (Spec Γ(X, U)).Opens) ≤ hU.fromSpec ⁻¹ᵁ U := hU.fromSpec_preimage_self.ge
-  exact app_eq_of_isPullback_of_injective h₂ h₂' f gA hU.fromSpec hV.fromSpec sq₁ hf hgA p U ⊤
-    hle₁ hA (absoluteFormsPullback_injective hU.fromSpec hU (isAffineOpen_top _) hle₁
-      (fromSpec_appLE_bijective hU hle₁) p) η
+  exact Stacks.AlgebraicGeometry.FormsTraceRule.app_eq_of_isPullback_of_injective h₂ h₂' f gA hU.fromSpec hV.fromSpec sq₁ hf hgA p U ⊤
+    hle₁ hA (Stacks.AlgebraicGeometry.absoluteFormsPullback_injective hU.fromSpec hU (isAffineOpen_top _) hle₁
+      (Stacks.AlgebraicGeometry.fromSpec_appLE_bijective hU hle₁) p) η
 
 /-- **Uniqueness of trace maps on forms** (Stacks, Lemma 0FLB, uniqueness): two rules
 `f ↦ Θ^p_{Y/X}` on finite syntomic morphisms satisfying conditions (1) and (2) of Lemma 0FLB are
 equal. -/
-theorem eq_of_isTrace_of_isBaseChange (h₁ : Θ.IsTrace) (h₂ : Θ.IsBaseChange)
+theorem _root_.Stacks.AlgebraicGeometry.FormsTraceRule.eq_of_isTrace_of_isBaseChange (h₁ : Θ.IsTrace) (h₂ : Θ.IsBaseChange)
     (h₁' : Θ'.IsTrace) (h₂' : Θ'.IsBaseChange) : Θ = Θ' := by
   funext X Y f _ hf p
-  have := AlgebraicGeometry.flat hf
-  have := AlgebraicGeometry.locallyOfFinitePresentation hf
+  have := Stacks.AlgebraicGeometry.flat hf
+  have := Stacks.AlgebraicGeometry.locallyOfFinitePresentation hf
   have hB : Opens.IsBasis (Set.range fun U : {U : X.Opens // Stacks.FormsTrace.IsFramedOpen f U} =>
       U.val) := by
     rw [Subtype.range_coe_subtype]
     exact Stacks.FormsTrace.isBasis_framedOpens f hf
-  refine Scheme.Hom.formsMap_ext_of_isBasis f hB p _ _ fun U η => ?_
+  refine Stacks.AlgebraicGeometry.Scheme.Hom.formsMap_ext_of_isBasis f hB p _ _ fun U η => ?_
   obtain ⟨U, hUf⟩ := U
   change (Θ f hf p).app U η = (Θ' f hf p).app U η
   rcases hUf.2 with hsub | ⟨d, hd, ⟨F⟩⟩
-  · have : Subsingleton Γ(Scheme.absoluteDifferentialForms Y p, f ⁻¹ᵁ U) :=
+  · have : Subsingleton Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p, f ⁻¹ᵁ U) :=
       Module.subsingleton Γ(Y, f ⁻¹ᵁ U) _
     rw [show η = 0 from Subsingleton.elim _ _]
     exact ((Θ f hf p).app U).hom.map_zero.trans ((Θ' f hf p).app U).hom.map_zero.symm
-  · exact app_eq_of_chartFrame h₁ h₂ h₁' h₂' f hf p hUf.1 F η
+  · exact Stacks.AlgebraicGeometry.FormsTraceRule.app_eq_of_chartFrame h₁ h₂ h₁' h₂' f hf p hUf.1 F η
 
 end FormsTraceRule
 

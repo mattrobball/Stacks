@@ -37,13 +37,15 @@ This is the injectivity half of step M5 of the proof of Stacks 0D0X: restricting
 * [Stacks Project, Tag 0D0X](https://stacks.math.columbia.edu/tag/0D0X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **A Leibniz map vanishing on the image of a formally unramified ring map is zero**, with
 values in a module of an arbitrary universe: it is a derivation over the source, and the module
@@ -91,19 +93,19 @@ theorem leibnizHom_comp_eq_of_formallyUnramified {A B₁ B₂ : CommRingCat.{u}}
     change δ₂ (m (g a)) - ρ (δ₁ (g a)) = 0
     rw [hA, sub_self]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- **The restriction `𝒪_X(ε Z) ⟶ 𝒪_X(A)` along a morphism from an affine chart is formally
 unramified**, for `Z` an affine open of `X₀`: the structure morphism of `A` is étale and factors
 through that of `ε(Z)`. -/
 theorem formallyUnramified_representedStructureSheaf_map
     {A : SmallEtale B S hS (yoneda.obj U)} {Z : ((BigFppfOver.toScheme B S hS).obj U).Opens}
-    (j : A ⟶ (representedEpsilonFunctor B S hS U).obj Z) (hZ : IsAffineOpen Z)
-    (hA : IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj
+    (j : A ⟶ (representedEpsilonFunctor B S hS U).obj Z) (hZ : AlgebraicGeometry.IsAffineOpen Z)
+    (hA : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj
       A)) :
     ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.map
       j.op).hom.FormallyUnramified := by
-  have hetA : Etale ((BigFppfOver.toScheme B S hS).map (yonedaEquiv A.obj.hom)) :=
+  have hetA : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (yonedaEquiv A.obj.hom)) :=
     etale_toScheme_representedChartBase B S hS U A
   have hfac : (BigFppfOver.toScheme B S hS).map j.hom.left ≫
       (BigFppfOver.toScheme B S hS).map
@@ -112,7 +114,7 @@ theorem formallyUnramified_representedStructureSheaf_map
     rw [← Functor.map_comp]
     congr 1
     apply yoneda.map_injective
-    rw [Functor.map_comp, yoneda_map_yonedaEquiv, yoneda_map_yonedaEquiv]
+    rw [Functor.map_comp, CategoryTheory.yoneda_map_yonedaEquiv, CategoryTheory.yoneda_map_yonedaEquiv]
     exact j.hom.w
   have : _root_.AlgebraicGeometry.FormallyUnramified
       ((BigFppfOver.toScheme B S hS).map j.hom.left ≫ (BigFppfOver.toScheme B S hS).map
@@ -123,16 +125,16 @@ theorem formallyUnramified_representedStructureSheaf_map
       ((BigFppfOver.toScheme B S hS).map j.hom.left) :=
     _root_.AlgebraicGeometry.FormallyUnramified.of_comp _ ((BigFppfOver.toScheme B S hS).map
       (yonedaEquiv ((representedEpsilonFunctor B S hS U).obj Z).obj.hom))
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((representedEpsilonFunctor B S hS U).obj Z).obj.left) :=
     isAffine_representedEpsilonFunctor_obj B S hS U hZ
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
   have he : (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.map j.op
       = ((BigFppfOver.toScheme B S hS).map j.hom.left).appLE ⊤ ⊤ le_rfl :=
-    (Scheme.Γ_map_op _).trans (Scheme.Hom.appLE_eq_app _).symm
+    (AlgebraicGeometry.Scheme.Γ_map_op _).trans (AlgebraicGeometry.Scheme.Hom.appLE_eq_app _).symm
   rw [he]
   exact ((BigFppfOver.toScheme B S hS).map j.hom.left).formallyUnramified_appLE
-    (isAffineOpen_top _) (isAffineOpen_top _) le_rfl
+    (AlgebraicGeometry.isAffineOpen_top _) (AlgebraicGeometry.isAffineOpen_top _) le_rfl
 
 variable {U}
 variable {T : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -151,8 +153,8 @@ theorem derivation_d_eq_of_hom_representedEpsilonFunctor
       (x : ToType ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.obj
         (op ((representedEpsilonFunctor B S hS U).obj Z)))), D₁.d x = D₂.d x)
     {A : SmallEtale B S hS (yoneda.obj U)} {Z : ((BigFppfOver.toScheme B S hS).obj U).Opens}
-    (j : A ⟶ (representedEpsilonFunctor B S hS U).obj Z) (hZ : IsAffineOpen Z)
-    (hA : IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj
+    (j : A ⟶ (representedEpsilonFunctor B S hS U).obj Z) (hZ : AlgebraicGeometry.IsAffineOpen Z)
+    (hA : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj
       A))
     (a : ToType ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.obj
       (op A))) :
@@ -187,7 +189,7 @@ theorem derivation_d_eq_of_forall_representedEpsilonFunctor
       (op A))) :
     D₁.d a = D₂.d a := by
   have step1 : ∀ (A' : SmallEtale B S hS (yoneda.obj U))
-      (Z : ((BigFppfOver.toScheme B S hS).obj U).Opens) (_ : IsAffineOpen Z)
+      (Z : ((BigFppfOver.toScheme B S hS).obj U).Opens) (_ : AlgebraicGeometry.IsAffineOpen Z)
       (_ : A' ⟶ (representedEpsilonFunctor B S hS U).obj Z)
       (a' : ToType ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.obj
         (op A'))), D₁.d a' = D₂.d a' := by
@@ -223,13 +225,13 @@ theorem representedEpsilonDerivationRestriction_injective
   refine derivation_d_eq_of_forall_representedEpsilonFunctor B S hS D₁ D₂ φ (fun Z x => ?_)
     A.unop a
   have e : ((representedToZariskiRingedToposSiteHom B S hS U).fSharp.hom.app (op Z)).hom
-      ((Scheme.Opens.topIso Z).hom.hom x) = x :=
+      ((AlgebraicGeometry.Scheme.Opens.topIso Z).hom.hom x) = x :=
     (representedToZariskiRingedToposSiteHom_fSharp_app_apply B S hS U Z _).trans
-      (ConcreteCategory.congr_hom (Scheme.Opens.topIso Z).hom_inv_id x)
+      (ConcreteCategory.congr_hom (AlgebraicGeometry.Scheme.Opens.topIso Z).hom_inv_id x)
   have hd : (representedEpsilonDerivationRestriction B S hS φ T D₁).d (X := op Z)
-      ((Scheme.Opens.topIso Z).hom.hom x) =
+      ((AlgebraicGeometry.Scheme.Opens.topIso Z).hom.hom x) =
         (representedEpsilonDerivationRestriction B S hS φ T D₂).d (X := op Z)
-          ((Scheme.Opens.topIso Z).hom.hom x) := by
+          ((AlgebraicGeometry.Scheme.Opens.topIso Z).hom.hom x) := by
     rw [h]
   exact (congrArg (D₁.d (X := op ((representedEpsilonFunctor B S hS U).obj Z))) e).symm.trans
     (hd.trans (congrArg (D₂.d (X := op ((representedEpsilonFunctor B S hS U).obj Z))) e))
@@ -237,3 +239,4 @@ theorem representedEpsilonDerivationRestriction_injective
 end AlgebraicGeometry.Space
 
 end
+end Stacks

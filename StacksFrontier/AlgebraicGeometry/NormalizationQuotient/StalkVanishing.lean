@@ -65,13 +65,13 @@ open Stacks.NormalizationStalkAmbient
 /-- Surjectivity of the normalization stalk map is surjectivity of the ring map from the local ring
 to its integral closure in its fraction ring (Tag 0C3B(2)). -/
 private theorem surjective_normalizationStalkMap_iff_surjective_algebraMap_integralClosure
-    (X : Scheme.{u}) [IsReduced X]
+    (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) (x : X) :
     Function.Surjective (ConcreteCategory.hom
       ((TopCat.Presheaf.stalkFunctor CommRingCat x).map (Scheme.normalization X hX).c)) ↔
     Function.Surjective (algebraMap (X.presheaf.stalk x)
       (integralClosure (X.presheaf.stalk x) (FractionRing (X.presheaf.stalk x)))) := by
-  let _ : IsReduced (X.presheaf.stalk x) := AlgebraicGeometry.isReduced_stalk_of_isReduced X x
+  let _ : _root_.IsReduced (X.presheaf.stalk x) := AlgebraicGeometry.isReduced_stalk_of_isReduced X x
   let _ : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=
     normalizationPushforwardStalkAlgebra X hX x
   let e := normalizationStalkAlgEquivIntegralClosureSelf X hX x
@@ -87,7 +87,7 @@ private theorem surjective_normalizationStalkMap_iff_surjective_algebraMap_integ
 by Tag 0C3B(2) the target is the integral closure, and integral closedness says the ring is all
 of it. -/
 public theorem normalizationStalkMap_surjective_of_isIntegrallyClosed (X : Scheme.{u})
-    [IsReduced X]
+    [AlgebraicGeometry.IsReduced X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) (x : X)
     (hclosed : IsIntegrallyClosed (X.presheaf.stalk x)) :
     Function.Surjective (ConcreteCategory.hom
@@ -102,7 +102,7 @@ public theorem normalizationStalkMap_surjective_of_isIntegrallyClosed (X : Schem
 the image of the ring in its integral closure is everything, so the quotient measuring the
 delta invariant is trivial. -/
 public theorem deltaInvariant_eq_zero_of_surjective_normalizationStalkMap (X : Scheme.{u})
-    [IsReduced X]
+    [AlgebraicGeometry.IsReduced X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) (x : X)
     (hsurj : Function.Surjective (ConcreteCategory.hom
       ((TopCat.Presheaf.stalkFunctor CommRingCat x).map (Scheme.normalization X hX).c))) :
@@ -142,7 +142,7 @@ public theorem isZero_normalizationQuotientStalk_iff_surjective_stalkMap (X : Sc
 
 /-- The stalk of the normalization quotient of a reduced one-dimensional Nagata scheme vanishes
 exactly at the regular points. -/
-public theorem isZero_normalizationQuotientStalk_iff_regular (X : Scheme.{u}) [IsReduced X]
+public theorem isZero_normalizationQuotientStalk_iff_regular (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hX : IsNagataScheme X) (hdim : topologicalKrullDim X = 1) (x : X) :
     IsZero (normalizationQuotientStalk X
         (Stacks.AlgebraicGeometry.Normalization.finite_irreducibleComponents_of_isNagataScheme
@@ -150,7 +150,7 @@ public theorem isZero_normalizationQuotientStalk_iff_regular (X : Scheme.{u}) [I
   let hfin :=
     Stacks.AlgebraicGeometry.Normalization.finite_irreducibleComponents_of_isNagataScheme X hX
   let A := X.presheaf.stalk x
-  let _ : IsReduced A := AlgebraicGeometry.isReduced_stalk_of_isReduced X x
+  let _ : _root_.IsReduced A := AlgebraicGeometry.isReduced_stalk_of_isReduced X x
   let hA : IsNagataRing A := stalk_isNagataRing X hX x
   let _ : IsNoetherianRing A := hA.isNoetherianRing
   have hdimLE : ringKrullDim A ≤ 1 := by
@@ -202,7 +202,7 @@ one-dimensional Nagata scheme is nonzero exactly at the singular points. -/
 -- `normalizationQuotientIsoCoproductSkyscraper` -- the covering declaration for that label.
 -- It is not repeated here: one label, one tag, and the attribute refuses a duplicate.
 public theorem normalizationQuotientStalk_nonzero_iff_mem_singularLocus (X : Scheme.{u})
-    [IsReduced X] (hX : IsNagataScheme X) (hdim : topologicalKrullDim X = 1) (x : X) :
+    [AlgebraicGeometry.IsReduced X] (hX : IsNagataScheme X) (hdim : topologicalKrullDim X = 1) (x : X) :
     ¬ IsZero (normalizationQuotientStalk X
         (Stacks.AlgebraicGeometry.Normalization.finite_irreducibleComponents_of_isNagataScheme
           X hX) x) ↔ x ∈ singularLocus X :=

@@ -28,9 +28,11 @@ along `k → k'` is represented by the canonical pullback projection to `Spec k'
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CommRingCat
 
@@ -40,27 +42,27 @@ universe u
 if its base change along any field extension is geometrically irreducible. -/
 @[stacks 054P]
 public theorem geometricallyIrreducible_iff_baseChange_fieldExtension
-    (k k' : Type u) [Field k] [Field k'] [Algebra k k'] {X : Scheme.{u}}
-    (f : X ⟶ Spec (of k)) :
-    GeometricallyIrreducible f ↔
-      GeometricallyIrreducible
-        (pullback.snd f (Spec.map (ofHom (algebraMap k k')))) := by
+    (k k' : Type u) [Field k] [Field k'] [Algebra k k'] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (of k)) :
+    AlgebraicGeometry.GeometricallyIrreducible f ↔
+      AlgebraicGeometry.GeometricallyIrreducible
+        (pullback.snd f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k k')))) := by
   refine ⟨fun _ => inferInstance, fun h => ?_⟩
-  rw [GeometricallyIrreducible.eq_geometrically] at h ⊢
-  rw [geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms]
+  rw [AlgebraicGeometry.GeometricallyIrreducible.eq_geometrically] at h ⊢
+  rw [AlgebraicGeometry.geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms]
   intro K _ _
   obtain ⟨M, _, _, _, _, _, _⟩ := exists_common_extension k k' K
-  let φ := Spec.map (ofHom (algebraMap k k'))
-  let θ := Spec.map (ofHom (algebraMap k' M))
-  let A : Scheme.{u} := pullback (pullback.snd f φ) θ
+  let φ := AlgebraicGeometry.Spec.map (ofHom (algebraMap k k'))
+  let θ := AlgebraicGeometry.Spec.map (ofHom (algebraMap k' M))
+  let A : AlgebraicGeometry.Scheme.{u} := pullback (pullback.snd f φ) θ
   have : IrreducibleSpace A :=
-    (geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms.mp h) M
-  let χ : Spec (of M) ⟶ Spec (of K) := Spec.map (ofHom (algebraMap K M))
-  let ψ : Spec (of K) ⟶ Spec (of k) := Spec.map (ofHom (algebraMap k K))
-  let μ : Spec (of M) ⟶ Spec (of k) := Spec.map (ofHom (algebraMap k M))
+    (AlgebraicGeometry.geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms.mp h) M
+  let χ : AlgebraicGeometry.Spec (of M) ⟶ AlgebraicGeometry.Spec (of K) := AlgebraicGeometry.Spec.map (ofHom (algebraMap K M))
+  let ψ : AlgebraicGeometry.Spec (of K) ⟶ AlgebraicGeometry.Spec (of k) := AlgebraicGeometry.Spec.map (ofHom (algebraMap k K))
+  let μ : AlgebraicGeometry.Spec (of M) ⟶ AlgebraicGeometry.Spec (of k) := AlgebraicGeometry.Spec.map (ofHom (algebraMap k M))
   obtain ⟨hcomp, hcomp'⟩ : χ ≫ ψ = μ ∧ θ ≫ φ = μ := by
     constructor <;> dsimp only [χ, ψ, θ, φ, μ] <;>
-      rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq]
+      rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq]
   let e₁ := pullbackRightPullbackFstIso φ f θ ≪≫ pullback.congrHom hcomp' rfl
   let e₂ := pullbackRightPullbackFstIso ψ f χ ≪≫ pullback.congrHom hcomp rfl
   let q : A ⟶ pullback θ (pullback.fst φ f) :=
@@ -71,3 +73,4 @@ public theorem geometricallyIrreducible_iff_baseChange_fieldExtension
   exact r.surjective.irreducibleSpace r.continuous
 
 end AlgebraicGeometry
+end Stacks

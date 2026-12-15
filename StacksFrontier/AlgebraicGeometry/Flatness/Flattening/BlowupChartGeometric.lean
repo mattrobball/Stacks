@@ -73,7 +73,7 @@ namespace AlgebraicGeometry
 on an open of the target.** This is the pointwise form of
 `Stacks.Modules.exists_restrict_iso_free_of_isOpenImmersion`, taking the trivialising open and
 the isomorphism as data rather than reading them off a finite-local-freeness hypothesis. -/
-theorem exists_restrict_iso_free_of_mem {X Y : Scheme.{u}} (g : Y ⟶ X) [IsOpenImmersion g]
+theorem _root_.Stacks.AlgebraicGeometry.exists_restrict_iso_free_of_mem {X Y : Scheme.{u}} (g : Y ⟶ X) [IsOpenImmersion g]
     (F : X.Modules) (J : Type u) (y : Y) (W : Y.Opens) (hyW : y ∈ W)
     (e : (F.restrict g).restrict W.ι ≅ SheafOfModules.free.{u} J) :
     ∃ V : X.Opens, g.base y ∈ V ∧
@@ -128,11 +128,11 @@ and contracts back to it.** For a flat `R`-algebra `A` all of whose fibres are g
 integral and any `R`-algebra `T`, the fibres of `T → A ⊗[R] T` are domains, so a prime of `T`
 extends to a prime of `A ⊗[R] T`. -/
 @[ega "0 6.5.1" "special case"]
-public theorem Ideal.isPrime_map_comap_includeRight {R A : Type u} [CommRing R] [CommRing A]
+public theorem _root_.Stacks.Ideal.isPrime_map_comap_includeRight {R A : Type u} [CommRing R] [CommRing A]
     [Algebra R A] [Module.Flat R A]
     (hfibre : ∀ (p : Ideal R) (hp : p.IsPrime),
       letI := hp
-      Algebra.IsGeometricallyIntegral p.ResidueField (p.Fiber A))
+      Stacks.Algebra.IsGeometricallyIntegral p.ResidueField (p.Fiber A))
     (T : Type u) [CommRing T] [Algebra R T] (p' : Ideal T) [p'.IsPrime] :
     (Ideal.map (Algebra.TensorProduct.includeRight : T →ₐ[R] A ⊗[R] T) p').IsPrime ∧
       (Ideal.map (Algebra.TensorProduct.includeRight : T →ₐ[R] A ⊗[R] T) p').comap
@@ -149,15 +149,15 @@ public theorem Ideal.isPrime_map_comap_includeRight {R A : Type u} [CommRing R] 
     have : Module.Flat T (T ⊗[R] A) := Module.Flat.baseChange R T A
     Module.Flat.of_linearEquiv (Algebra.TensorProduct.commRight R T A).symm.toLinearEquiv
   have hprime : (Ideal.map (algebraMap T (A ⊗[R] T)) p').IsPrime :=
-    Ideal.isPrime_map_of_flat_of_isDomain_fiber' p' (isDomain_fiber_baseChange hfibre p')
-  exact ⟨hprime, comap_map_eq_of_flat_isPrime (algebraMap T (A ⊗[R] T))
+    Stacks.Ideal.isPrime_map_of_flat_of_isDomain_fiber' p' (Stacks.isDomain_fiber_baseChange hfibre p')
+  exact ⟨hprime, Stacks.comap_map_eq_of_flat_isPrime (algebraMap T (A ⊗[R] T))
     (RingHom.flat_algebraMap_iff.mpr hflat) p' hprime⟩
 
 /-! ### Transporting freeness of a torsion quotient -/
 
 /-- **Transporting rank-`r` freeness of a torsion quotient of a base change along an isomorphism
 of the algebra being changed to.** -/
-public theorem nonempty_free_quotient_torsion_of_algEquiv
+public theorem _root_.Stacks.nonempty_free_quotient_torsion_of_algEquiv
     {A : Type u} [CommRing A] {B B₀ : Type u} [CommRing B] [CommRing B₀]
     [Algebra A B] [Algebra A B₀]
     (M : Type u) [AddCommGroup M] [Module A M]
@@ -189,8 +189,8 @@ public theorem nonempty_free_quotient_torsion_of_algEquiv
         (Submodule.torsion' B (B ⊗[A] M) (Submonoid.powers (algebraMap A B c)))
       = (Submodule.torsion' B₀ (B₀ ⊗[A] M)
           (Submonoid.powers (algebraMap A B₀ c))).restrictScalars B := by
-    rw [Submodule.map_torsion'_powers (algebraMap A B c) ψB, ← halg c,
-      Submodule.restrictScalars_torsion'_powers_algebraMap B (algebraMap A B c)]
+    rw [Stacks.Submodule.map_torsion'_powers (algebraMap A B c) ψB, ← halg c,
+      Stacks.Submodule.restrictScalars_torsion'_powers_algebraMap B (algebraMap A B c)]
   let θ : ((B ⊗[A] M) ⧸ Submodule.torsion' B (B ⊗[A] M)
         (Submonoid.powers (algebraMap A B c)))
       ≃ₗ[B] ((B₀ ⊗[A] M) ⧸ Submodule.torsion' B₀ (B₀ ⊗[A] M)
@@ -198,14 +198,14 @@ public theorem nonempty_free_quotient_torsion_of_algEquiv
     (Submodule.Quotient.equiv _ _ ψB hsub).trans
       (Submodule.Quotient.restrictScalarsEquiv B
         (Submodule.torsion' B₀ (B₀ ⊗[A] M) (Submonoid.powers (algebraMap A B₀ c))))
-  exact Module.nonempty_linearEquiv_pi_localizedModule_away_of_bijective
+  exact Stacks.Module.nonempty_linearEquiv_pi_localizedModule_away_of_bijective
     (B := B) (C := B₀) eB.bijective θ g r h
 
 /-! ### Freeness on a basic open from freeness of a localized section module -/
 
 /-- **A rank-`r` basis of the localization of the sections over an affine open gives a free
 restriction on an open around the corresponding point.** -/
-public theorem exists_restrict_iso_free_of_basis_away {Z : Scheme.{u}} (G : Z.Modules)
+public theorem _root_.Stacks.exists_restrict_iso_free_of_basis_away {Z : Scheme.{u}} (G : Z.Modules)
     [G.IsQuasicoherent] {V : Z.Opens} (hV : IsAffineOpen V) (g : Γ(Z, V)) (r : ℕ)
     (y : Spec Γ(Z, V)) (hy : g ∉ y.asIdeal)
     (hfree : Nonempty (LocalizedModule (Submonoid.powers g) Γ(G, V)
@@ -214,13 +214,13 @@ public theorem exists_restrict_iso_free_of_basis_away {Z : Scheme.{u}} (G : Z.Mo
       Nonempty (G.restrict W.ι ≅ SheafOfModules.free.{u} (ULift.{u} (Fin r))) := by
   have := hV.isOpenImmersion_fromSpec
   have hiso : Nonempty ((AlgebraicGeometry.tilde (R := Γ(Z, V))
-      (ModuleCat.of Γ(Z, V) Γ(G, V))).restrict (specBasicOpen Γ(Z, V) g).ι ≅
+      (ModuleCat.of Γ(Z, V) Γ(G, V))).restrict (Stacks.specBasicOpen Γ(Z, V) g).ι ≅
       SheafOfModules.free.{u} (ULift.{u} (Fin r))) :=
-    (tilde_restrict_basicOpen_rank_iff Γ(Z, V) Γ(G, V) g r).mpr
+    (Stacks.tilde_restrict_basicOpen_rank_iff Γ(Z, V) Γ(G, V) g r).mpr
       ⟨Module.Basis.ofEquivFun hfree.some⟩
-  exact exists_restrict_iso_free_of_mem hV.fromSpec G (ULift.{u} (Fin r)) y
-    (specBasicOpen Γ(Z, V) g) hy
-    ((Scheme.Modules.restrictFunctor (specBasicOpen Γ(Z, V) g).ι).mapIso
+  exact Stacks.AlgebraicGeometry.exists_restrict_iso_free_of_mem hV.fromSpec G (ULift.{u} (Fin r)) y
+    (Stacks.specBasicOpen Γ(Z, V) g) hy
+    ((Scheme.Modules.restrictFunctor (Stacks.specBasicOpen Γ(Z, V) g).ι).mapIso
       (Stacks.Modules.tildeIsoRestrictFromSpec G hV).symm ≪≫ hiso.some)
 
 /-! ### The point of a base change over a point of the chart -/
@@ -231,7 +231,7 @@ isomorphism `e : B ≃+* B₀`, a prime `p₀` of `C`, maps `κ : C → T` and `
 back, the ideal of `B₀` corresponding to that extension is a prime which contracts to `p₀`
 along any `φ : C → B₀` with `e⁻¹ ∘ φ = ψ ∘ κ`, and which avoids the image of anything avoiding
 the extension. -/
-public theorem exists_prime_comap_of_ringEquiv {B B₀ C T : Type u} [CommRing B] [CommRing B₀]
+public theorem _root_.Stacks.exists_prime_comap_of_ringEquiv {B B₀ C T : Type u} [CommRing B] [CommRing B₀]
     [CommRing C] [CommRing T] {FT : Type*} [FunLike FT T B] [RingHomClass FT T B]
     (e : B ≃+* B₀) (φ : C →+* B₀) (ψ : FT) (κ : C →+* T)
     (ι : T →+* C) (hφ : ∀ x, e.symm (φ x) = ψ (κ x)) (hικ : ∀ x, ι (κ x) = x)

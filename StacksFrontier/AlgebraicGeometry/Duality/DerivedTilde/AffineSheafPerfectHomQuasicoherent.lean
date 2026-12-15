@@ -63,15 +63,17 @@ only then checked against the next step at default transparency.
 * [Stacks Project, Tag 06Z0](https://stacks.math.columbia.edu/tag/06Z0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0A6H, part (2), on the spectrum of a ring.** Let `E` be a perfect
 object of `D(𝒪_{Spec R})` and let `F` be an object of `D_QCoh(𝒪_{Spec R})`. Then the derived
@@ -85,26 +87,27 @@ object `L` of `D(R)`, with no condition on `L`.
 `R𝓗om_{𝒪_{Spec R}}(K̃, L̃)` in `D_QCoh(𝒪_{Spec R})`, and the two variables of the derived internal
 Hom carry the isomorphisms to one onto `R𝓗om_{𝒪_{Spec R}}(E, F)`. -/
 theorem derivedCategoryB_affineDerivedSheafHom_of_isPerfect (R : CommRingCat.{u})
-    (E : DerivedCategory (Spec R).Modules)
-    (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := (Spec R).toRingedSpace) E)
-    (F : DerivedCategory (Spec R).Modules)
-    (hF : DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf) F) :
-    DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)
-      (((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj (op E)).obj F) := by
-  have hperf : RingedSpace.IsPerfect (X := (Spec R).toRingedSpace) E := hE
+    (E : DerivedCategory (AlgebraicGeometry.Spec R).Modules)
+    (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := (AlgebraicGeometry.Spec R).toRingedSpace) E)
+    (F : DerivedCategory (AlgebraicGeometry.Spec R).Modules)
+    (hF : DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf) F) :
+    DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)
+      (((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj (op E)).obj F) := by
+  have hperf : RingedSpace.IsPerfect (X := (AlgebraicGeometry.Spec R).toRingedSpace) E := hE
   obtain ⟨K, ⟨eK⟩⟩ := StandardModel.exists_iso_mapDerivedCategory R E
-    (isQuasicoherentDerived_of_isPseudoCoherent (Spec R) E hperf.isPseudoCoherent)
+    (isQuasicoherentDerived_of_isPseudoCoherent (AlgebraicGeometry.Spec R) E hperf.isPseudoCoherent)
   obtain ⟨L, ⟨eL⟩⟩ := StandardModel.exists_iso_mapDerivedCategory R F hF
   have hK := (isPerfect_tilde_iff K).1 (hperf.of_iso eK.symm)
   have h := derivedCategoryB_affinePerfectDerivedSheafHom R K L hK
-  have e := ((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).mapIso eK.symm.op).app
-      ((tilde.functor R).mapDerivedCategory.obj L) ≪≫
-    ((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj (op E)).mapIso eL
-  exact fun n => (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).prop_of_iso
+  have e := ((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).mapIso eK.symm.op).app
+      ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj L) ≪≫
+    ((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj (op E)).mapIso eL
+  exact fun n => (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf).prop_of_iso
     ((DerivedCategory.homologyFunctor _ n).mapIso e) (h n)
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -356,14 +356,14 @@ noncomputable def deltaFunctorOfExactCochainComplex
     {B : Type*} [Category B] [Abelian B]
     (G : A ⥤ CochainComplex B ℕ)
     (hG : exactFunctor A (CochainComplex B ℕ) G) :
-    { F : DeltaFunctor A B //
+    { F : CategoryTheory.DeltaFunctor A B //
       ∀ n : ℕ, F.functor n = G ⋙
         HomologicalComplex.homologyFunctor B (ComplexShape.up ℕ) n } := by
   let hG' := (exactFunctor_iff G).mp hG
   have : PreservesFiniteLimits G := hG'.1
   have : PreservesFiniteColimits G := hG'.2
   letI : G.Additive := exactFunctor_le_additiveFunctor _ _ G hG
-  let F : DeltaFunctor A B :=
+  let F : CategoryTheory.DeltaFunctor A B :=
     { functor := fun n => G ⋙ HomologicalComplex.homologyFunctor B (ComplexShape.up ℕ) n
       additive := fun n => inferInstance
       δ := fun {S} hS n =>
@@ -413,7 +413,7 @@ morphisms, form a cohomological delta functor. -/
 @[implicit_reducible, stacks 08RZ "cohomological delta functor"]
 noncomputable def cochainReplacementDeltaFunctor
     (C : Type u) [SmallCategory C] :
-    {D : DeltaFunctor (Cᵒᵖ ⥤ AddCommGrpCat.{max u v}) AddCommGrpCat.{max u v} //
+    {D : CategoryTheory.DeltaFunctor (Cᵒᵖ ⥤ AddCommGrpCat.{max u v}) AddCommGrpCat.{max u v} //
       ∀ n, D.functor n = cochainReplacementComplex C ⋙
         HomologicalComplex.homologyFunctor AddCommGrpCat.{max u v} (ComplexShape.up ℕ) n} :=
   deltaFunctorOfExactCochainComplex (cochainReplacementComplex C)
@@ -656,7 +656,7 @@ homotopy equivalent to a point. -/
 theorem pointSimplicialReplacement_contractible
     (C : Type u) [SmallCategory C] (U : C) :
     ∃ f : nerve (Under U) ⟶ ⊤_ SSet.{u},
-      SimplicialObject.homotopyEquivalences (Type u) f := by
+      CategoryTheory.SimplicialObject.homotopyEquivalences (Type u) f := by
   let X := (nerve (Under U)).augmentOfIsTerminal Types.isTerminalPUnit
   let ed := nerveExtraDegeneracy (Under.mkIdInitial (X := U))
   let e := (CategoryTheory.Functor.isTerminalConst SimplexCategoryᵒᵖ
@@ -944,10 +944,10 @@ def productHomologyIso {B : Type*} [Category B] [Abelian B]
     (L : I → CochainComplex B ℕ) (n : ℕ) :
     (∏ᶜ L).homology n ≅ ∏ᶜ fun i ↦ (L i).homology n := by
   let e (k : ℕ) := PreservesProduct.iso (HomologicalComplex.eval B (ComplexShape.up ℕ) k) L
-  let eS : (∏ᶜ L).sc n ≅ ShortComplex.pi (fun i ↦ (L i).sc n) :=
+  let eS : (∏ᶜ L).sc n ≅ CategoryTheory.ShortComplex.pi (fun i ↦ (L i).sc n) :=
     ShortComplex.isoMk (e _) (e _) (e _)
       (by
-        simp only [e, PreservesProduct.iso_hom, ShortComplex.pi_f]
+        simp only [e, PreservesProduct.iso_hom, CategoryTheory.ShortComplex.pi_f]
         exact piComparison_comp_pi_map_eq
           (HomologicalComplex.eval B (ComplexShape.up ℕ) ((ComplexShape.up ℕ).prev n))
           (HomologicalComplex.eval B (ComplexShape.up ℕ) n) L
@@ -955,7 +955,7 @@ def productHomologyIso {B : Type*} [Category B] [Abelian B]
           ((∏ᶜ L).d ((ComplexShape.up ℕ).prev n) n)
           (fun i ↦ (Pi.π L i).comm _ _))
       (by
-        simp only [e, PreservesProduct.iso_hom, ShortComplex.pi_g]
+        simp only [e, PreservesProduct.iso_hom, CategoryTheory.ShortComplex.pi_g]
         exact piComparison_comp_pi_map_eq
           (HomologicalComplex.eval B (ComplexShape.up ℕ) n)
           (HomologicalComplex.eval B (ComplexShape.up ℕ) ((ComplexShape.up ℕ).next n)) L
@@ -963,7 +963,7 @@ def productHomologyIso {B : Type*} [Category B] [Abelian B]
           ((∏ᶜ L).d n ((ComplexShape.up ℕ).next n))
           (fun i ↦ (Pi.π L i).comm _ _))
   exact (ShortComplex.homologyFunctor B).mapIso eS ≪≫
-    ShortComplex.piHomologyIso (fun i ↦ (L i).sc n)
+    CategoryTheory.ShortComplex.piHomologyIso (fun i ↦ (L i).sc n)
 
 /-- A product of pushforwards from points is acyclic in positive degrees. -/
 @[stacks 08RZ "product acyclicity"]
@@ -1065,7 +1065,7 @@ theorem cochainReplacementHomologyIsoSiteCohomology
   let D := (cochainReplacementDeltaFunctor.{u, u} C).val
   let R := ModuleSheafCohomology.extDeltaFunctor E Z
   have hD : D.IsUniversal := by
-    apply DeltaFunctor.isUniversal_of_forall_exists_mono
+    apply CategoryTheory.DeltaFunctor.isUniversal_of_forall_exists_mono
     intro k F
     obtain ⟨I, U, A, f, hf⟩ := presheafEmbedsInPointProduct C F
     exact ⟨_, f, hf,
@@ -1077,7 +1077,7 @@ theorem cochainReplacementHomologyIsoSiteCohomology
   let e0 : D.functor 0 ≅ R.functor 0 :=
     eL ≪≫ CategoryTheory.Functor.isoWhiskerLeft E
         (r ≪≫ (ModuleSheafCohomology.extZeroIsoCoyoneda Z).symm)
-  let e := DeltaFunctor.IsUniversal.isoOfIso e0
+  let e := CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso e0
   let en : D.functor n ≅ R.functor n :=
     { hom := e.hom.app n
       inv := e.inv.app n

@@ -30,22 +30,24 @@ The index category is `ℤᵒᵖ`, the convention for Stacks' decreasing `ℤ`-f
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace CategoryTheory.FilteredObject
+open scoped _root_.CategoryTheory _root_.CategoryTheory.FilteredObject
 
-open Opposite Limits
+open Opposite _root_.CategoryTheory.Limits
 
 variable (k : Type u) [Field k]
 
 /-- The steps `F^nV = V` for `n < 0` and `F^nV = 0` for `n ≥ 0` of the filtration of Stacks 0108
 on `V = k`. -/
-noncomputable def negSubobject (n : ℤ) : Subobject (ModuleCat.of k k) :=
+noncomputable def negSubobject (n : ℤ) : CategoryTheory.Subobject (ModuleCat.of k k) :=
   if n < 0 then ⊤ else ⊥
 
 /-- The steps `F^nW = W` for `n ≤ 0` and `F^nW = 0` for `n > 0` of the filtration of Stacks 0108
 on `W = k`. -/
-noncomputable def nonposSubobject (n : ℤ) : Subobject (ModuleCat.of k k) :=
+noncomputable def nonposSubobject (n : ℤ) : CategoryTheory.Subobject (ModuleCat.of k k) :=
   if n ≤ 0 then ⊤ else ⊥
 
 /-- The steps `negSubobject k n` decrease in `n`. -/
@@ -70,21 +72,21 @@ lemma negSubobject_le_nonposSubobject (n : ℤ) : negSubobject k n ≤ nonposSub
 
 /-- The filtered vector space `V = k` of Stacks 0108, with `F^nV = V` for `n < 0` and
 `F^nV = 0` for `n ≥ 0`. -/
-noncomputable abbrev negFiltered : FilteredObject (ModuleCat.{u} k) ℤᵒᵖ :=
+noncomputable abbrev negFiltered : CategoryTheory.FilteredObject (ModuleCat.{u} k) ℤᵒᵖ :=
   ⟨ModuleCat.of k k, Filtration.ofAntitone _ (antitone_negSubobject k)⟩
 
 /-- The filtered vector space `W = k` of Stacks 0108, with `F^nW = W` for `n ≤ 0` and
 `F^nW = 0` for `n > 0`. -/
-noncomputable abbrev nonposFiltered : FilteredObject (ModuleCat.{u} k) ℤᵒᵖ :=
+noncomputable abbrev nonposFiltered : CategoryTheory.FilteredObject (ModuleCat.{u} k) ℤᵒᵖ :=
   ⟨ModuleCat.of k k, Filtration.ofAntitone _ (antitone_nonposSubobject k)⟩
 
 /-- The `n`-th step of `V`, as a subobject, is `negSubobject k n`. -/
-lemma negFiltered_subobject (n : ℤ) : (negFiltered k).subobject (op n) = negSubobject k n :=
+lemma negFiltered_subobject (n : ℤ) : (subobject (negFiltered k) (op n)) = negSubobject k n :=
   Filtration.subobject_ofAntitone _ (antitone_negSubobject k) n
 
 /-- The `n`-th step of `W`, as a subobject, is `nonposSubobject k n`. -/
 lemma nonposFiltered_subobject (n : ℤ) :
-    (nonposFiltered k).subobject (op n) = nonposSubobject k n :=
+    (subobject (nonposFiltered k) (op n)) = nonposSubobject k n :=
   Filtration.subobject_ofAntitone _ (antitone_nonposSubobject k) n
 
 /-- The inclusion of the `n`-th step of `V` is the arrow of `negSubobject k n`. -/
@@ -98,15 +100,15 @@ noncomputable def negToNonpos : negFiltered k ⟶ nonposFiltered k :=
     induction i with
     | op n =>
       rw [nonposFiltered_subobject, negFiltered_ι_app]
-      exact Subobject.factors_of_le _ (negSubobject_le_nonposSubobject k n)
-        (Subobject.factors_self _)
+      exact CategoryTheory.Subobject.factors_of_le _ (negSubobject_le_nonposSubobject k n)
+        (CategoryTheory.Subobject.factors_self _)
 
 /-- The underlying morphism of `negToNonpos k` is the identity of `k`. -/
 @[simp] lemma negToNonpos_hom : (negToNonpos k).hom = 𝟙 (ModuleCat.of k k) :=
   homMk'_hom _ _
 
 /-- The vector space `k` has a proper subobject: `⊥ ≠ ⊤`. -/
-private lemma bot_ne_top_subobject : (⊥ : Subobject (ModuleCat.of k k)) ≠ ⊤ := by
+private lemma bot_ne_top_subobject : (⊥ : CategoryTheory.Subobject (ModuleCat.of k k)) ≠ ⊤ := by
   intro h
   have := congrArg (ModuleCat.subobjectModule (ModuleCat.of k k)) h
   rw [OrderIso.map_bot, OrderIso.map_top] at this
@@ -123,27 +125,27 @@ lemma nonposSubobject_zero : nonposSubobject k 0 = ⊤ := by
 /-- The morphism `f : V ⟶ W` of Stacks 0108 is not strict: `f(F^0V) = 0` while
 `f(V) ∩ F^0W = k`. -/
 theorem not_isStrict_negToNonpos : ¬ IsStrict (negToNonpos k) := by
-  have : Mono (negToNonpos k).hom := by rw [negToNonpos_hom]; infer_instance
+  have : CategoryTheory.Mono (negToNonpos k).hom := by rw [negToNonpos_hom]; infer_instance
   rw [isStrict_iff_isStrictHom_of_mono, isStrictHom_iff]
   intro h
   have h0 := h (op 0)
   rw [nonposFiltered_subobject, negFiltered_subobject, nonposSubobject_zero, negSubobject_zero,
-    Subobject.pullback_top] at h0
+    CategoryTheory.Subobject.pullback_top] at h0
   exact bot_ne_top_subobject k h0.symm
 
 /-- The morphism `f : V ⟶ W` of Stacks 0108 is not an isomorphism of filtered objects. -/
-theorem not_isIso_negToNonpos : ¬ IsIso (negToNonpos k) := fun _ =>
+theorem not_isIso_negToNonpos : ¬ CategoryTheory.IsIso (negToNonpos k) := fun _ =>
   not_isStrict_negToNonpos k inferInstance
 
 /-- `negToNonpos k` is a monomorphism of filtered objects. -/
-instance mono_negToNonpos : Mono (negToNonpos k) := by
-  have : Mono (negToNonpos k).hom := by
+instance mono_negToNonpos : CategoryTheory.Mono (negToNonpos k) := by
+  have : CategoryTheory.Mono (negToNonpos k).hom := by
     rw [negToNonpos_hom]; infer_instance
   exact mono_of_mono_hom _
 
 /-- `negToNonpos k` is an epimorphism of filtered objects. -/
-instance epi_negToNonpos : Epi (negToNonpos k) := by
-  have : Epi (negToNonpos k).hom := by
+instance epi_negToNonpos : CategoryTheory.Epi (negToNonpos k) := by
+  have : CategoryTheory.Epi (negToNonpos k).hom := by
     rw [negToNonpos_hom]; infer_instance
   exact epi_of_epi_hom _
 
@@ -153,7 +155,7 @@ additive structure and the kernels and cokernels of Stacks 0122 (1), (3)) is not
 So `Fil(Mod_k)` fails the defining condition of an abelian category, Stacks 0109. -/
 @[stacks 0122 "(4) `Coim(f) ⟶ Im(f)` is not an isomorphism in `Fil(Mod_k)`, Stacks 0108"]
 theorem not_isIso_coimageImageComparison_negToNonpos :
-    ¬ IsIso (Abelian.coimageImageComparison (negToNonpos k)) := fun h =>
+    ¬ CategoryTheory.IsIso (CategoryTheory.Abelian.coimageImageComparison (negToNonpos k)) := fun h =>
   not_isStrict_negToNonpos k ((isStrict_iff_isIso_coimageImageComparison _).2 h)
 
 /-- Stacks 0122 (4): the category `Fil(Mod_k)` of filtered vector spaces over a field `k` is not
@@ -161,13 +163,14 @@ abelian. There is no abelian category structure on it at all, for any preadditiv
 the morphism `f : V ⟶ W` of Stacks 0108 is a monomorphism and an epimorphism but not an
 isomorphism, and abelian categories are balanced. -/
 @[stacks 0122 "(4) `Fil(Mod_k)` admits no abelian structure, for any field `k`"]
-theorem isEmpty_abelian_moduleCat : IsEmpty (Abelian (FilteredObject (ModuleCat.{u} k) ℤᵒᵖ)) :=
+theorem isEmpty_abelian_moduleCat : IsEmpty (CategoryTheory.Abelian (CategoryTheory.FilteredObject (ModuleCat.{u} k) ℤᵒᵖ)) :=
   ⟨fun inst => by
-    have : Balanced (FilteredObject (ModuleCat.{u} k) ℤᵒᵖ) :=
-      @balanced_of_strongEpiCategory _ _ (@strongEpiCategory_of_regularEpiCategory _ _
-        (@regularEpiCategoryOfNormalEpiCategory _ _
-          (@Preadditive.preadditiveHasZeroMorphisms _ _ inst.toPreadditive)
+    have : CategoryTheory.Balanced (CategoryTheory.FilteredObject (ModuleCat.{u} k) ℤᵒᵖ) :=
+      @CategoryTheory.balanced_of_strongEpiCategory _ _ (@CategoryTheory.strongEpiCategory_of_regularEpiCategory _ _
+        (@CategoryTheory.regularEpiCategoryOfNormalEpiCategory _ _
+          (@CategoryTheory.Preadditive.preadditiveHasZeroMorphisms _ _ inst.toPreadditive)
           inst.toIsNormalEpiCategory))
-    exact not_isIso_negToNonpos k (isIso_of_mono_of_epi _)⟩
+    exact not_isIso_negToNonpos k (CategoryTheory.isIso_of_mono_of_epi _)⟩
 
 end CategoryTheory.FilteredObject
+end Stacks

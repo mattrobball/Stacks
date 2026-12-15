@@ -43,11 +43,13 @@ are registered where they are proved; this is the composite the local-ring crite
 * [Stacks Project, Tag 0G0R](https://stacks.math.columbia.edu/tag/0G0R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The stalk map of a finite-type morphism over a locally Noetherian base is essentially of
 finite presentation**, in the single-universe spelling `IsEssentiallyOfFinitePresentation` that
@@ -57,8 +59,8 @@ Over a locally Noetherian target, locally of finite type and locally of finite p
 coincide, so this follows from
 `AlgebraicGeometry.LocallyOfFinitePresentation.essentiallyOfFinitePresentation_stalkMap` and the
 bridge between the two spellings of [Stacks, Tag 00QM] (2). -/
-theorem LocallyOfFiniteType.isEssentiallyOfFinitePresentation_stalkMap {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsLocallyNoetherian Y] [LocallyOfFiniteType f] (x : X) :
+theorem LocallyOfFiniteType.isEssentiallyOfFinitePresentation_stalkMap {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     IsEssentiallyOfFinitePresentation (Y.presheaf.stalk (f x)) (X.presheaf.stalk x)
       (f.stalkMap x).hom :=
   (LocallyOfFinitePresentation.essentiallyOfFinitePresentation_stalkMap f
@@ -67,3 +69,4 @@ theorem LocallyOfFiniteType.isEssentiallyOfFinitePresentation_stalkMap {X Y : Sc
 end AlgebraicGeometry
 
 end
+end Stacks

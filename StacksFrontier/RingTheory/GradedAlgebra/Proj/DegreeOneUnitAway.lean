@@ -52,7 +52,7 @@ plus a constant.
 
 namespace Stacks.DegreeOneUnitAway
 
-open HomogeneousLocalization
+open _root_.HomogeneousLocalization
 
 universe u v
 

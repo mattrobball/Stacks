@@ -42,17 +42,19 @@ whose underlying presheaf is representable on the big fppf site.
 * [Stacks Project, Tag 07VY](https://stacks.math.columbia.edu/tag/07VY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -146,9 +148,9 @@ theorem isRepresentable_pushoutBaseChangeFunctor_obj_right
       (isAffineHom_inl_of_isPushout hatlas hi hf (IsPushout.of_hasPushout i f))
   have := hZ
   have key := (isAffineHom_tfae_of_isAlgebraicSpace B S hS
-    (pullback.fst Z.hom (pushout.inl i f)).hom (pullback Z.hom (pushout.inl i f)).property
+    (pullback.fst Z.hom (pushout.inl i f)).hom (Limits.pullback Z.hom (pushout.inl i f)).property
     Z.left.property).out 2 1
-  exact Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable _
+  exact CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable _
     (key.mp hfst).1
 
 /-- **A pushout of a thickening and an affine morphism between schemes is a scheme.**  If
@@ -221,3 +223,4 @@ theorem isRepresentable_pushoutGluingFunctor_obj (T : pushoutGluingData B S hS i
 end AlgebraicGeometry.Space
 
 end
+end Stacks

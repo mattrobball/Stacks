@@ -184,34 +184,34 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard
   AlgebraicGeometry.SmallEtale.moduleSheafMonoidal
-  SheafOfModules.hasSheafify_commRingCat
-  SheafOfModules.wEqualsLocallyBijective_commRingCat
-  GrothendieckTopology.hasSheafify_addCommGrpCat
-  SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
+  AlgebraicGeometry.SheafOfModules.hasSheafify_commRingCat
+  AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_commRingCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
+  AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type (max (u + 1) w)) [CommRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type (max (u + 1) w)) [CommRing Λ]
   [IsNoetherianRing Λ]
   [∀ (S S' : B.Scheme) (f : S' ⟶ S),
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{max (u + 1) w} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B S'.obj S'.property)).IsRightAdjoint]
+    ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{max (u + 1) w} Λ)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B S'.obj S'.property)).IsRightAdjoint]
   [(curriedTensor
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))).Additive]
-  [∀ F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ),
-    ((curriedTensor (Sheaf (SmallEtale.topology B X.obj X.property)
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))).Additive]
+  [∀ F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ),
+    ((curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ))).obj F).Additive]
   [∀ (P G : CochainComplex
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)) ℤ),
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)) ℤ),
     HomologicalComplex.HasMapBifunctor P G
       (curriedTensor
-        (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)))
+        (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)))
       (ComplexShape.up ℤ)]
 
-variable (T : DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+variable (T : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)) ⥤
-    DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+    DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)) ⥤
-    DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+    DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)))
 
 /-- **The hypothesis identifying `T` as the derived tensor product.** The value of `T` at the
@@ -226,15 +226,15 @@ sheaf which it determines, the notion
 establishes for a flat constructible sheaf. -/
 def IsDerivedTensorOnFlatComplexes : Prop :=
   ∀ (P G : CochainComplex
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)) ℤ) (q : ℤ),
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)) ℤ) (q : ℤ),
     G.IsStrictlyLE q →
     (∀ i : ℤ, Stacks.SheafOfModules.IsFlat.{u, u + 1, max (u + 1) w, max (u + 1) w}
-      (moduleSheafOverConstantCoefficients.{u, max (u + 1) w, max (u + 1) w} B X Λ (G.X i))) →
+      (AlgebraicGeometry.moduleSheafOverConstantCoefficients.{u, max (u + 1) w, max (u + 1) w} B X Λ (G.X i))) →
     Nonempty
       ((T.obj (DerivedCategory.Q.obj P)).obj (DerivedCategory.Q.obj G) ≅
         DerivedCategory.Q.obj (HomologicalComplex.mapBifunctor P G
           (curriedTensor
-            (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)))
+            (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)))
           (ComplexShape.up ℤ)))
 
 /-- **The engine of Tag 0961.** Let `X` be a quasi-compact quasi-separated scheme, `Λ` a
@@ -248,13 +248,13 @@ and its bound above is the sum of the two bounds. -/
 theorem exists_isStrictlyLE_isConstructibleModuleSheaf_derivedTensor
     [CompactSpace X.obj] [QuasiSeparatedSpace X.obj]
     (hcomp : IsDerivedTensorOnFlatComplexes.{u, w} B X Λ T)
-    (K L : DerivedCategory.Minus (Sheaf (SmallEtale.topology B X.obj X.property)
+    (K L : DerivedCategory.Minus (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)))
     (hK : IsConstructible B X Λ K.obj) (hL : IsConstructible B X Λ L.obj) :
     ∃ (M : CochainComplex
-        (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)) ℤ)
+        (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)) ℤ)
       (n : ℤ), M.IsStrictlyLE n ∧
-        (∀ i : ℤ, IsConstructibleModuleSheaf B X Λ (M.X i)) ∧
+        (∀ i : ℤ, AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ (M.X i)) ∧
         Nonempty (DerivedCategory.Q.obj M ≅ (T.obj K.obj).obj L.obj) := by
   obtain ⟨a, ha⟩ := K.property
   obtain ⟨b, hb⟩ := L.property
@@ -267,20 +267,20 @@ theorem exists_isStrictlyLE_isConstructibleModuleSheaf_derivedTensor
   obtain ⟨p, hp⟩ := hPminus
   obtain ⟨q, hq⟩ := hGminus
   obtain ⟨e⟩ := hcomp P G q hq (fun i =>
-    isFlat_moduleSheafOverConstantCoefficients_of_isConstructibleFlatModuleSheaf B X Λ _
+    AlgebraicGeometry.isFlat_moduleSheafOverConstantCoefficients_of_isConstructibleFlatModuleSheaf B X Λ _
       (hGterm i))
-  have := isWeakSerreClass_isConstructibleModuleSheafProperty.{u, max (u + 1) w} B X Λ
+  have := AlgebraicGeometry.isWeakSerreClass_isConstructibleModuleSheafProperty.{u, max (u + 1) w} B X Λ
   have : ObjectProperty.IsClosedUnderFiniteCoproducts
-      (isConstructibleModuleSheafProperty.{u, max (u + 1) w, max (u + 1) w} B X Λ) :=
+      (AlgebraicGeometry.isConstructibleModuleSheafProperty.{u, max (u + 1) w, max (u + 1) w} B X Λ) :=
     Stacks.ConstantSheaf.isClosedUnderFiniteCoproducts_of_isWeakSerreClass _
   refine ⟨HomologicalComplex.mapBifunctor P G (curriedTensor _) (ComplexShape.up ℤ), p + q,
     Stacks.ConstantSheaf.isStrictlyLE_mapBifunctor _ P G p q, fun i => ?_,
     ⟨e.symm ≪≫ (T.mapIso eP).app (DerivedCategory.Q.obj G) ≪≫ (T.obj K.obj).mapIso eG⟩⟩
   exact Stacks.ConstantSheaf.prop_mapBifunctor_of_isStrictlyLE (curriedTensor _) P G p q
-    (isConstructibleModuleSheafProperty.{u, max (u + 1) w, max (u + 1) w} B X Λ)
+    (AlgebraicGeometry.isConstructibleModuleSheafProperty.{u, max (u + 1) w, max (u + 1) w} B X Λ)
     (fun a' b' => isConstructibleModuleSheaf_tensor B X Λ _ _
-      (isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf B X Λ (hPterm a'))
-      (isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf B X Λ (hGterm b'))) i
+      (AlgebraicGeometry.isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf B X Λ (hPterm a'))
+      (AlgebraicGeometry.isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf B X Λ (hGterm b'))) i
 
 /-- **The conclusion of Tag 0961 for a quasi-compact quasi-separated scheme.** Let `X` be a
 quasi-compact quasi-separated scheme, let `Λ` be a Noetherian ring and let
@@ -303,17 +303,17 @@ sheaves because its terms are constructible and Tag 03RZ (3) is a weak Serre con
 theorem minus_and_isConstructible_derivedTensor_of_flat
     [CompactSpace X.obj] [QuasiSeparatedSpace X.obj]
     (hcomp : IsDerivedTensorOnFlatComplexes.{u, w} B X Λ T)
-    (K L : DerivedCategory.Minus (Sheaf (SmallEtale.topology B X.obj X.property)
+    (K L : DerivedCategory.Minus (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)))
     (hK : IsConstructible B X Λ K.obj) (hL : IsConstructible B X Λ L.obj) :
-    (DerivedCategory.TStructure.t (C := Sheaf (SmallEtale.topology B X.obj X.property)
+    (DerivedCategory.TStructure.t (C := Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (ModuleCat.{max (u + 1) w} Λ))).minus ((T.obj K.obj).obj L.obj) ∧
       IsConstructible B X Λ ((T.obj K.obj).obj L.obj) := by
   obtain ⟨M, n, hn, hterm, ⟨e⟩⟩ :=
     exists_isStrictlyLE_isConstructibleModuleSheaf_derivedTensor B X Λ T hcomp K L hK hL
   refine ⟨⟨n, DerivedCategory.TStructure.t.isLE_of_iso e n⟩, ?_⟩
   exact isConstructible_of_forall_isConstructibleModuleSheaf B X Λ
-    (isWeakSerreClass_isConstructibleModuleSheafProperty.{u, max (u + 1) w} B X Λ) M hterm _ e
+    (AlgebraicGeometry.isWeakSerreClass_isConstructibleModuleSheafProperty.{u, max (u + 1) w} B X Λ) M hterm _ e
 
 end Stacks.EtaleCohomology
 

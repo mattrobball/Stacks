@@ -113,13 +113,13 @@ noncomputable def torTwoSelfIsoTorOneIdeal (hf : Function.Surjective (algebraMap
           (ModuleCat.of P (RingHom.ker (algebraMap P B)))).obj (ModuleCat.of P B) := by
   have hS := kerShortComplex_shortExact hf
   set F := tensorRightTarget P B with hF
-  set δ := F.leftDerivedδ hS 1 with hδ
+  set δ := (CategoryTheory.Functor.leftDerivedδ F hS 1) with hδ
   haveI : Mono δ :=
-    (F.leftDerived_exact_δ₁ hS 1).mono_g
+    ((CategoryTheory.Functor.leftDerived_exact_δ₁ F hS 1)).mono_g
       (IsZero.eq_of_src
         (F.isZero_leftDerived_obj_projective_succ 1 (kerShortComplex P B).X₂) _ _)
   haveI : Epi δ :=
-    (F.leftDerived_exact_δ₂ hS 1).epi_f
+    ((CategoryTheory.Functor.leftDerived_exact_δ₂ F hS 1)).epi_f
       (IsZero.eq_of_tgt
         (F.isZero_leftDerived_obj_projective_succ 0 (kerShortComplex P B).X₂) _ _)
   haveI : IsIso δ := isIso_of_mono_of_epi δ
@@ -165,15 +165,15 @@ noncomputable def torOneIdealIsoMulKernel (hf : Function.Surjective (algebraMap 
   set G := tensorLeftIdeal P B
   set z₁ := G.leftDerivedZeroIsoSelf.app (kerShortComplex P B).X₁
   set z₂ := G.leftDerivedZeroIsoSelf.app (kerShortComplex P B).X₂
-  set δ := G.leftDerivedδ hS 0 with hδ
+  set δ := (CategoryTheory.Functor.leftDerivedδ G hS 0) with hδ
   have hnat : (G.leftDerived 0).map (kerShortComplex P B).f ≫ z₂.hom =
       z₁.hom ≫ G.map (kerShortComplex P B).f :=
     G.leftDerivedZeroIsoSelf.hom.naturality (kerShortComplex P B).f
   have hzero : (δ ≫ z₁.hom) ≫ G.map (kerShortComplex P B).f = 0 := by
-    rw [Category.assoc, ← hnat, ← Category.assoc, hδ, G.leftDerivedδ_comp_map_f hS 0, zero_comp]
+    rw [Category.assoc, ← hnat, ← Category.assoc, hδ, (CategoryTheory.Functor.leftDerivedδ_comp_map_f G hS 0), zero_comp]
   -- the segment `Tor₁^P(J, B) → J ⊗ J → J ⊗ P` is exact
   have hex : (ShortComplex.mk (δ ≫ z₁.hom) (G.map (kerShortComplex P B).f) hzero).Exact := by
-    refine ShortComplex.exact_of_iso ?_ (G.leftDerived_exact_δ₂ hS 0)
+    refine ShortComplex.exact_of_iso ?_ ((CategoryTheory.Functor.leftDerived_exact_δ₂ G hS 0))
     exact ShortComplex.isoMk (Iso.refl _) z₁ z₂ (by simp [hδ]) hnat.symm
   -- `J ⊗ J → J ⊗ P` has the kernel of multiplication as its kernel
   have hfex : Function.Exact (δ ≫ z₁.hom).hom (G.map (kerShortComplex P B).f).hom :=
@@ -187,7 +187,7 @@ noncomputable def torOneIdealIsoMulKernel (hf : Function.Surjective (algebraMap 
     rw [← LinearMap.exact_iff.mp hfex, hmap, ker_lTensor_subtype]
   -- `δ ≫ z₁` is injective
   haveI : Mono δ :=
-    (G.leftDerived_exact_δ₁ hS 0).mono_g
+    ((CategoryTheory.Functor.leftDerived_exact_δ₁ G hS 0)).mono_g
       (IsZero.eq_of_src
         (G.isZero_leftDerived_obj_projective_succ 0 (kerShortComplex P B).X₂) _ _)
   have hinj : Function.Injective (δ ≫ z₁.hom).hom :=

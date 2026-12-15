@@ -121,10 +121,11 @@ product.
 * [Stacks Project, Tag 06DN](https://stacks.math.columbia.edu/tag/06DN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Cardinal Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.Cardinal Opposite
+open scoped _root_.TensorProduct
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
@@ -454,34 +455,35 @@ theorem isPullback_relocalizeRestrictCounit {T : (Over U)ᵒᵖ ⥤ Type v}
 end CategoryTheory.OverShriek
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The morphism of the chosen big fppf site underlying a field extension `K/k`: the morphism
 `Spec K ⟶ Spec k` of spectra, lifted to the site's underlying full subcategory. -/
 noncomputable def fieldExtensionMap (B : BigFppfSite.{u}) (k K : Type u) [Field k] [Field K]
-    [Algebra k K] (hk : B.Contains (Spec (.of k))) (hK : B.Contains (Spec (.of K))) :
+    [Algebra k K] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) :
     B.obj hK ⟶ B.obj hk :=
-  B.inclusion.preimage (Spec.map (CommRingCat.ofHom (algebraMap k K)))
+  B.inclusion.preimage (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
 
 /-- The morphism of schemes underlying `AlgebraicGeometry.Space.fieldExtensionMap`. -/
 @[simp]
 theorem map_fieldExtensionMap (B : BigFppfSite.{u}) (k K : Type u) [Field k] [Field K]
-    [Algebra k K] (hk : B.Contains (Spec (.of k))) (hK : B.Contains (Spec (.of K))) :
+    [Algebra k K] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) :
     B.inclusion.map (fieldExtensionMap B k K hk hK) =
-      Spec.map (CommRingCat.ofHom (algebraMap k K)) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) :=
   B.inclusion.map_preimage _
 
 /-- A tower of field extensions `k ⊆ k' ⊆ K` gives a factorization of the site morphism of
 `K/k` through the site morphism of `k'/k`. -/
 theorem fieldExtensionMap_comp (B : BigFppfSite.{u}) (k k' K : Type u)
     [Field k] [Field k'] [Field K] [Algebra k k'] [Algebra k' K] [Algebra k K]
-    [IsScalarTower k k' K] (hk : B.Contains (Spec (.of k)))
-    (hk' : B.Contains (Spec (.of k'))) (hK : B.Contains (Spec (.of K))) :
+    [IsScalarTower k k' K] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (hk' : B.Contains (AlgebraicGeometry.Spec (.of k'))) (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) :
     fieldExtensionMap B k' K hk' hK ≫ fieldExtensionMap B k k' hk hk' =
       fieldExtensionMap B k K hk hK := by
   apply B.inclusion.map_injective
   rw [B.inclusion.map_comp, map_fieldExtensionMap, map_fieldExtensionMap,
-    map_fieldExtensionMap, ← Spec.map_comp]
-  refine congrArg Spec.map (CommRingCat.hom_ext ?_)
+    map_fieldExtensionMap, ← AlgebraicGeometry.Spec.map_comp]
+  refine congrArg AlgebraicGeometry.Spec.map (CommRingCat.hom_ext ?_)
   ext x
   exact (IsScalarTower.algebraMap_apply k k' K x).symm
 
@@ -491,26 +493,26 @@ whose spectrum lies in the chosen big fppf site the base change `X_K` has a conn
 of points. -/
 @[stacks 0A0Z]
 def IsGeometricallyConnected (B : BigFppfSite.{u}) (k : Type u) [Field k]
-    (hk : B.Contains (Spec (.of k)))
-    (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u) : Prop :=
-  ∀ (K : Type u) [Field K] [Algebra k K] (hK : B.Contains (Spec (.of K))),
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u) : Prop :=
+  ∀ (K : Type u) [Field K] [Algebra k K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K))),
     @ConnectedSpace
-      (points B (Spec (.of K)) hK
-        ((OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X))
-      (pointTopology B (Spec (.of K)) hK _)
+      (points B (AlgebraicGeometry.Spec (.of K)) hK
+        ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X))
+      (pointTopology B (AlgebraicGeometry.Spec (.of K)) hK _)
 
 /-! ### Points under restriction to a smaller base -/
 
 section Restriction
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- A field-valued point of the restriction of `F` to the smaller base `S` is a field-valued
 point of `F` itself: compose its structure morphism with `g`. -/
 noncomputable def FieldValuedPoint.ofRelocalizeRestrict
     (F : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u)
-    (p : FieldValuedPoint B S hS ((OverShriek.relocalizeRestrict g).obj F)) :
+    (p : FieldValuedPoint B S hS ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F)) :
     FieldValuedPoint B S' hS' F where
   carrier := p.carrier
   field := p.field
@@ -522,9 +524,9 @@ noncomputable def FieldValuedPoint.ofRelocalizeRestrict
 presheaf preserves common extensions. -/
 theorem FieldValuedPoint.hasCommonExtension_ofRelocalizeRestrict
     (F : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u)
-    {p q : FieldValuedPoint B S hS ((OverShriek.relocalizeRestrict g).obj F)}
+    {p q : FieldValuedPoint B S hS ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F)}
     (hpq : FieldValuedPoint.HasCommonExtension B S hS
-      ((OverShriek.relocalizeRestrict g).obj F) p q) :
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F) p q) :
     FieldValuedPoint.HasCommonExtension B S' hS' F
       (FieldValuedPoint.ofRelocalizeRestrict B S S' hS hS' g F p)
       (FieldValuedPoint.ofRelocalizeRestrict B S S' hS hS' g F q) := by
@@ -539,7 +541,7 @@ theorem FieldValuedPoint.hasCommonExtension_ofRelocalizeRestrict
 /-- The map on point sets induced by restricting a presheaf on the big fppf site of `S'` to
 the smaller base `S`. -/
 noncomputable def pointsOfRelocalizeRestrict (F : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u) :
-    points B S hS ((OverShriek.relocalizeRestrict g).obj F) → points B S' hS' F :=
+    points B S hS ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F) → points B S' hS' F :=
   Quot.map (FieldValuedPoint.ofRelocalizeRestrict B S S' hS hS' g F)
     (fun _ _ h ↦ FieldValuedPoint.hasCommonExtension_ofRelocalizeRestrict B S S' hS hS' g F h)
 
@@ -547,9 +549,9 @@ noncomputable def pointsOfRelocalizeRestrict (F : (BigFppfOver B S' hS')ᵒᵖ �
 the class of the corresponding field-valued point over `S'`. -/
 @[simp]
 theorem pointsOfRelocalizeRestrict_class (F : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u)
-    (p : FieldValuedPoint B S hS ((OverShriek.relocalizeRestrict g).obj F)) :
+    (p : FieldValuedPoint B S hS ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F)) :
     pointsOfRelocalizeRestrict B S S' hS hS' g F
-        (p.class B S hS ((OverShriek.relocalizeRestrict g).obj F)) =
+        (p.class B S hS ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F)) =
       (FieldValuedPoint.ofRelocalizeRestrict B S S' hS hS' g F p).class B S' hS' F := rfl
 
 /-- A field-valued point of a represented presheaf over `S` is a field-valued point of the
@@ -625,11 +627,11 @@ theorem continuous_pointsOverMap (U : BigFppfOver B S hS) :
 an open continuous surjection on points, hence a quotient map, and the composite of
 restriction with it factors through the represented case. -/
 theorem continuous_pointsOfRelocalizeRestrict (F : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u)
-    (hG : IsAlgebraicSpace B S hS ((OverShriek.relocalizeRestrict g).obj F)) :
-    @Continuous _ _ (pointTopology B S hS ((OverShriek.relocalizeRestrict g).obj F))
+    (hG : IsAlgebraicSpace B S hS ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F)) :
+    @Continuous _ _ (pointTopology B S hS ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F))
       (pointTopology B S' hS' F) (pointsOfRelocalizeRestrict B S S' hS hS' g F) := by
   classical
-  set G := (OverShriek.relocalizeRestrict g).obj F with hGdef
+  set G := (CategoryTheory.OverShriek.relocalizeRestrict g).obj F with hGdef
   let : TopologicalSpace (points B S hS G) := pointTopology B S hS G
   let : TopologicalSpace (points B S' hS' F) := pointTopology B S' hS' F
   obtain ⟨U, a, haSurj, haEtale⟩ := hG.exists_atlas
@@ -641,9 +643,9 @@ theorem continuous_pointsOfRelocalizeRestrict (F : (BigFppfOver B S' hS')ᵒᵖ 
     change G.obj (Opposite.op U)
     exact yonedaEquiv a
   let a' : yoneda.obj U' ⟶ F := yonedaEquiv.symm ξ
-  let i : yoneda.obj U ⟶ (OverShriek.relocalizeRestrict g).obj (yoneda.obj U') :=
+  let i : yoneda.obj U ⟶ (CategoryTheory.OverShriek.relocalizeRestrict g).obj (yoneda.obj U') :=
     yonedaEquiv.symm (𝟙 U')
-  have hi : a = i ≫ (OverShriek.relocalizeRestrict g).map a' := by
+  have hi : a = i ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map a' := by
     apply yonedaEquiv.injective
     rw [yonedaEquiv_comp]
     change ξ = F.map (𝟙 (Opposite.op U')) ξ
@@ -664,7 +666,7 @@ theorem continuous_pointsOfRelocalizeRestrict (F : (BigFppfOver B S' hS')ᵒᵖ 
         a'.app (Opposite.op ((Over.map g).obj p.siteObject)) ((Over.map g).map p.value)
       have hiapp : i.app (Opposite.op p.siteObject) p.value = (Over.map g).map p.value := by
         dsimp [i]
-        change (((OverShriek.relocalizeRestrict g).obj (yoneda.obj U')).map p.value.op) (𝟙 U') =
+        change (((CategoryTheory.OverShriek.relocalizeRestrict g).obj (yoneda.obj U')).map p.value.op) (𝟙 U') =
           (Over.map g).map p.value
         change (Over.map g).map p.value ≫ 𝟙 U' = _
         exact Category.comp_id _
@@ -710,24 +712,24 @@ field extension whose spectrum lies in the site: a quotient of their tensor prod
 maximal ideal, which is small enough because the site's cutoff is a strong prelimit. -/
 theorem exists_fieldExtension_common (B : BigFppfSite.{u}) (k E F : Type u)
     [Field k] [Field E] [Field F] [Algebra k E] [Algebra k F]
-    (hE : B.Contains (Spec (.of E))) (hF : B.Contains (Spec (.of F))) :
+    (hE : B.Contains (AlgebraicGeometry.Spec (.of E))) (hF : B.Contains (AlgebraicGeometry.Spec (.of F))) :
     ∃ (M : Type u) (_ : Field M) (_ : Algebra k M) (_ : Algebra E M) (_ : Algebra F M)
-      (_ : B.Contains (Spec (.of M))), IsScalarTower k E M ∧ IsScalarTower k F M := by
+      (_ : B.Contains (AlgebraicGeometry.Spec (.of M))), IsScalarTower k E M ∧ IsScalarTower k F M := by
   obtain ⟨I, hI⟩ := Ideal.exists_maximal (E ⊗[k] F)
   let : I.IsMaximal := hI
   let : Field ((E ⊗[k] F) ⧸ I) := Ideal.Quotient.field I
-  have hcard : ∀ (A : Type u) [Field A], B.Contains (Spec (.of A)) → #A < B.cutoff := by
+  have hcard : ∀ (A : Type u) [Field A], B.Contains (AlgebraicGeometry.Spec (.of A)) → #A < B.cutoff := by
     intro A _ hA
-    have h : (Spec (CommRingCat.of A)).size < B.cutoff := hA
+    have h : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of A))) < B.cutoff := hA
     rw [Scheme.size_Spec] at h
     exact lt_of_le_of_lt (le_max_right _ _) h
   have hEcard := hcard E hE
   have hFcard := hcard F hF
-  have hTensorSize : (Spec (CommRingCat.of (E ⊗[k] F))).size < B.cutoff := by
+  have hTensorSize : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of (E ⊗[k] F)))) < B.cutoff := by
     rw [Scheme.size_Spec]
     exact max_lt B.aleph0_lt_cutoff (Cardinal.mk_tensorProduct_le.trans_lt
       (max_lt B.aleph0_lt_cutoff (max_lt hEcard hFcard)))
-  have hMSize : (Spec (.of ((E ⊗[k] F) ⧸ I))).size < B.cutoff :=
+  have hMSize : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of ((E ⊗[k] F) ⧸ I)))) < B.cutoff :=
     Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hTensorSize
       ((mk_le_of_surjective (Ideal.Quotient.mk_surjective (I := I))).trans (le_max_right _ _))
   exact ⟨(E ⊗[k] F) ⧸ I, inferInstance, inferInstance, inferInstance, inferInstance, hMSize,
@@ -740,15 +742,15 @@ points of any restricted presheaf: a field-valued point over `K` can be amalgama
 inside the site. -/
 theorem surjective_pointsOfRelocalizeRestrict_fieldExtension (B : BigFppfSite.{u})
     (K M : Type u) [Field K] [Field M]
-    (hK : B.Contains (Spec (.of K))) (hM : B.Contains (Spec (.of M)))
-    (g : B.obj hM ⟶ B.obj hK) (F : (BigFppfOver B (Spec (.of K)) hK)ᵒᵖ ⥤ Type u) :
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (hM : B.Contains (AlgebraicGeometry.Spec (.of M)))
+    (g : B.obj hM ⟶ B.obj hK) (F : (BigFppfOver B (AlgebraicGeometry.Spec (.of K)) hK)ᵒᵖ ⥤ Type u) :
     Function.Surjective
-      (pointsOfRelocalizeRestrict B (Spec (.of M)) (Spec (.of K)) hM hK g F) := by
+      (pointsOfRelocalizeRestrict B (AlgebraicGeometry.Spec (.of M)) (AlgebraicGeometry.Spec (.of K)) hM hK g F) := by
   classical
   intro x
   obtain ⟨p, rfl⟩ := Quot.exists_rep x
-  let α := Spec.homEquiv (B.inclusion.map g)
-  let β := Spec.homEquiv p.toBase
+  let α := AlgebraicGeometry.Spec.homEquiv (B.inclusion.map g)
+  let β := AlgebraicGeometry.Spec.homEquiv p.toBase
   let : Algebra K M := α.hom.toAlgebra
   let : Algebra K p.carrier := β.hom.toAlgebra
   have hα : α.hom = algebraMap K M := (RingHom.algebraMap_toAlgebra α.hom).symm
@@ -761,20 +763,20 @@ theorem surjective_pointsOfRelocalizeRestrict_fieldExtension (B : BigFppfSite.{u
   let : Algebra p.carrier N := hpN
   let : IsScalarTower K M N := hKMN
   let : IsScalarTower K p.carrier N := hKpN
-  let nM : Spec (.of N) ⟶ Spec (.of M) := Spec.map (CommRingCat.ofHom (algebraMap M N))
-  let nL : Spec (.of N) ⟶ Spec (.of p.carrier) :=
-    Spec.map (CommRingCat.ofHom (algebraMap p.carrier N))
-  have hαMap : B.inclusion.map g = Spec.map α :=
-    (Spec.homEquiv.symm_apply_apply (B.inclusion.map g)).symm
-  have hβMap : p.toBase = Spec.map β := (Spec.homEquiv.symm_apply_apply p.toBase).symm
+  let nM : AlgebraicGeometry.Spec (.of N) ⟶ AlgebraicGeometry.Spec (.of M) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap M N))
+  let nL : AlgebraicGeometry.Spec (.of N) ⟶ AlgebraicGeometry.Spec (.of p.carrier) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap p.carrier N))
+  have hαMap : B.inclusion.map g = AlgebraicGeometry.Spec.map α :=
+    (AlgebraicGeometry.Spec.homEquiv.symm_apply_apply (B.inclusion.map g)).symm
+  have hβMap : p.toBase = AlgebraicGeometry.Spec.map β := (AlgebraicGeometry.Spec.homEquiv.symm_apply_apply p.toBase).symm
   have hbase : nL ≫ p.toBase = nM ≫ B.inclusion.map g := by
-    rw [hβMap, hαMap, ← Spec.map_comp, ← Spec.map_comp]
-    refine congrArg Spec.map (CommRingCat.hom_ext ?_)
+    rw [hβMap, hαMap, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
+    refine congrArg AlgebraicGeometry.Spec.map (CommRingCat.hom_ext ?_)
     ext b
     change (algebraMap p.carrier N) (β.hom b) = (algebraMap M N) (α.hom b)
     rw [hα, hβ, ← IsScalarTower.algebraMap_apply K p.carrier N,
       ← IsScalarTower.algebraMap_apply K M N]
-  let A : BigFppfOver B (Spec (.of M)) hM := Over.mk (⟨nM⟩ : B.obj hN ⟶ B.obj hM)
+  let A : BigFppfOver B (AlgebraicGeometry.Spec (.of M)) hM := Over.mk (⟨nM⟩ : B.obj hN ⟶ B.obj hM)
   let e : B.obj hN ⟶ B.obj p.contained := B.inclusion.preimage nL
   have he : e ≫ p.siteObject.hom = A.hom ≫ g := by
     apply B.inclusion.map_injective
@@ -785,11 +787,11 @@ theorem surjective_pointsOfRelocalizeRestrict_fieldExtension (B : BigFppfSite.{u
              contained := hN
              toBase := nM
              value := F.map f.op p.value } :
-      FieldValuedPoint B (Spec (.of M)) hM
-        ((OverShriek.relocalizeRestrict g).obj F)).class B (Spec (.of M)) hM _, ?_⟩
+      FieldValuedPoint B (AlgebraicGeometry.Spec (.of M)) hM
+        ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F)).class B (AlgebraicGeometry.Spec (.of M)) hM _, ?_⟩
   rw [pointsOfRelocalizeRestrict_class]
-  exact FieldValuedPoint.class_eq_class_of_hasCommonExtension B (Spec (.of K)) hK F
-    ⟨_, FieldValuedPoint.dominates_refl B (Spec (.of K)) hK F _, ⟨f, rfl⟩⟩
+  exact FieldValuedPoint.class_eq_class_of_hasCommonExtension B (AlgebraicGeometry.Spec (.of K)) hK F
+    ⟨_, FieldValuedPoint.dominates_refl B (AlgebraicGeometry.Spec (.of K)) hK F _, ⟨f, rfl⟩⟩
 
 /-- **Stacks 0A10.** A presheaf on the big fppf site over a field `k` — in particular an
 algebraic space over `k` — is geometrically connected over `k` if and only if its base change
@@ -797,22 +799,22 @@ to a field extension `k'` of `k` is geometrically connected over `k'`. -/
 @[stacks 0A10]
 theorem isGeometricallyConnected_iff_relocalizeRestrict (B : BigFppfSite.{u})
     (k k' : Type u) [Field k] [Field k'] [Algebra k k']
-    (hk : B.Contains (Spec (.of k))) (hk' : B.Contains (Spec (.of k')))
-    (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X) :
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hk' : B.Contains (AlgebraicGeometry.Spec (.of k')))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X) :
     IsGeometricallyConnected B k hk X ↔
       IsGeometricallyConnected B k' hk'
-        ((OverShriek.relocalizeRestrict (fieldExtensionMap B k k' hk hk')).obj X) := by
+        ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k k' hk hk')).obj X) := by
   constructor
   · intro hgeom K hKfield hKalg hK
     let : Field K := hKfield
     let : Algebra k' K := hKalg
     let : Algebra k K := ((algebraMap k' K).comp (algebraMap k k')).toAlgebra
     let : IsScalarTower k k' K := IsScalarTower.of_algebraMap_eq' rfl
-    exact connectedSpace_points_of_iso B (Spec (.of K)) hK
-      ((OverShriek.relocalizeRestrictComp (fieldExtensionMap B k' K hk' hK)
+    exact connectedSpace_points_of_iso B (AlgebraicGeometry.Spec (.of K)) hK
+      ((CategoryTheory.OverShriek.relocalizeRestrictComp (fieldExtensionMap B k' K hk' hK)
             (fieldExtensionMap B k k' hk hk') X ≪≫
-          eqToIso (congrArg (fun f ↦ (OverShriek.relocalizeRestrict f).obj X)
+          eqToIso (congrArg (fun f ↦ (CategoryTheory.OverShriek.relocalizeRestrict f).obj X)
             (fieldExtensionMap_comp B k k' K hk hk' hK))).symm)
       (hgeom K hK)
   · intro hgeom' K hKfield hKalg hK
@@ -830,35 +832,35 @@ theorem isGeometricallyConnected_iff_relocalizeRestrict (B : BigFppfSite.{u})
         fieldExtensionMap B k' M hk' hM ≫ fieldExtensionMap B k k' hk hk' :=
       (fieldExtensionMap_comp B k K M hk hK hM).trans
         (fieldExtensionMap_comp B k k' M hk hk' hM).symm
-    have hconn : @ConnectedSpace _ (pointTopology B (Spec (.of M)) hM
-        ((OverShriek.relocalizeRestrict (fieldExtensionMap B K M hK hM)).obj
-          ((OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X))) :=
-      connectedSpace_points_of_iso B (Spec (.of M)) hM
-        (OverShriek.relocalizeRestrictComp (fieldExtensionMap B k' M hk' hM)
+    have hconn : @ConnectedSpace _ (pointTopology B (AlgebraicGeometry.Spec (.of M)) hM
+        ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B K M hK hM)).obj
+          ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X))) :=
+      connectedSpace_points_of_iso B (AlgebraicGeometry.Spec (.of M)) hM
+        (CategoryTheory.OverShriek.relocalizeRestrictComp (fieldExtensionMap B k' M hk' hM)
               (fieldExtensionMap B k k' hk hk') X ≪≫
-          eqToIso (congrArg (fun f ↦ (OverShriek.relocalizeRestrict f).obj X) hroute.symm) ≪≫
-          (OverShriek.relocalizeRestrictComp (fieldExtensionMap B K M hK hM)
+          eqToIso (congrArg (fun f ↦ (CategoryTheory.OverShriek.relocalizeRestrict f).obj X) hroute.symm) ≪≫
+          (CategoryTheory.OverShriek.relocalizeRestrictComp (fieldExtensionMap B K M hK hM)
             (fieldExtensionMap B k K hk hK) X).symm)
         (hgeom' M hM)
-    let : TopologicalSpace (points B (Spec (.of M)) hM
-        ((OverShriek.relocalizeRestrict (fieldExtensionMap B K M hK hM)).obj
-          ((OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X))) :=
-      pointTopology B (Spec (.of M)) hM _
-    let : ConnectedSpace (points B (Spec (.of M)) hM
-        ((OverShriek.relocalizeRestrict (fieldExtensionMap B K M hK hM)).obj
-          ((OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X))) := hconn
-    let : TopologicalSpace (points B (Spec (.of K)) hK
-        ((OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X)) :=
-      pointTopology B (Spec (.of K)) hK _
-    have hXK : IsAlgebraicSpace B (Spec (.of K)) hK
-        ((OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X) :=
-      isAlgebraicSpace_relocalizeRestrict B (Spec (.of K)) (Spec (.of k)) hK hk
+    let : TopologicalSpace (points B (AlgebraicGeometry.Spec (.of M)) hM
+        ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B K M hK hM)).obj
+          ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X))) :=
+      pointTopology B (AlgebraicGeometry.Spec (.of M)) hM _
+    let : ConnectedSpace (points B (AlgebraicGeometry.Spec (.of M)) hM
+        ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B K M hK hM)).obj
+          ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X))) := hconn
+    let : TopologicalSpace (points B (AlgebraicGeometry.Spec (.of K)) hK
+        ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X)) :=
+      pointTopology B (AlgebraicGeometry.Spec (.of K)) hK _
+    have hXK : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of K)) hK
+        ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X) :=
+      isAlgebraicSpace_relocalizeRestrict B (AlgebraicGeometry.Spec (.of K)) (AlgebraicGeometry.Spec (.of k)) hK hk
         (fieldExtensionMap B k K hk hK) X hX
     exact (surjective_pointsOfRelocalizeRestrict_fieldExtension B K M hK hM
       (fieldExtensionMap B K M hK hM) _).connectedSpace
-      (continuous_pointsOfRelocalizeRestrict B (Spec (.of M)) (Spec (.of K)) hM hK
+      (continuous_pointsOfRelocalizeRestrict B (AlgebraicGeometry.Spec (.of M)) (AlgebraicGeometry.Spec (.of K)) hM hK
         (fieldExtensionMap B K M hK hM) _
-        (isAlgebraicSpace_relocalizeRestrict B (Spec (.of M)) (Spec (.of K)) hM hK
+        (isAlgebraicSpace_relocalizeRestrict B (AlgebraicGeometry.Spec (.of M)) (AlgebraicGeometry.Spec (.of K)) hM hK
           (fieldExtensionMap B K M hK hM) _ hXK))
 
 /-! ### The Galois action on a base change -/
@@ -866,7 +868,7 @@ theorem isGeometricallyConnected_iff_relocalizeRestrict (B : BigFppfSite.{u})
 section GaloisAction
 
 variable (B : BigFppfSite.{u}) (k K : Type u) [Field k] [Field K] [Algebra k K]
-  (hk : B.Contains (Spec (.of k))) (hK : B.Contains (Spec (.of K)))
+  (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
 
 /-- The automorphism of the site object `Spec K` attached to a `k`-algebra automorphism
 of `K`. -/
@@ -906,7 +908,7 @@ theorem siteMapAlgAut_comp_fieldExtensionMap (σ : K ≃ₐ[k] K) :
   rw [B.inclusion.map_comp, map_siteMapAlgAut, map_fieldExtensionMap,
     specMapAlgAut_comp_structureMap]
 
-variable (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+variable (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
 
 /-- **Stacks 0A14, the action.** The canonical action of the opposite group of `k`-algebra
 automorphisms of `K` on the base change `X_K`, viewed again as a presheaf over `k`. For a
@@ -916,22 +918,22 @@ The action is over `k`, not over `K`: an automorphism changes only the `K`-coord
 section. -/
 @[implicit_reducible, stacks 0A14 "the action"]
 noncomputable def galoisActionOnBaseChange :
-    Action ((BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u) (MulOpposite (K ≃ₐ[k] K)) where
-  V := (OverShriek.relocalizePresheafFunctor (fieldExtensionMap B k K hk hK)).obj
+    Action ((BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u) (MulOpposite (K ≃ₐ[k] K)) where
+  V := (CategoryTheory.OverShriek.relocalizePresheafFunctor (fieldExtensionMap B k K hk hK)).obj
     ((Over.map (fieldExtensionMap B k K hk hK)).op ⋙ X)
   ρ :=
-    { toFun := fun σ ↦ End.of (OverShriek.relocalizeTwist (fieldExtensionMap B k K hk hK) X
+    { toFun := fun σ ↦ End.of (CategoryTheory.OverShriek.relocalizeTwist (fieldExtensionMap B k K hk hK) X
         (siteMapAlgAut B k K hK σ.unop)
         (siteMapAlgAut_comp_fieldExtensionMap B k K hk hK σ.unop))
       map_one' := by
         ext1
         simp only [MulOpposite.unop_one, siteMapAlgAut_one, End.one_asHom]
-        exact OverShriek.relocalizeTwist_id (fieldExtensionMap B k K hk hK) X _
+        exact CategoryTheory.OverShriek.relocalizeTwist_id (fieldExtensionMap B k K hk hK) X _
       map_mul' := fun σ τ ↦ by
         have hunop : (σ * τ).unop = τ.unop * σ.unop := rfl
         ext1
         simp only [hunop, siteMapAlgAut_mul, End.mul_asHom]
-        exact OverShriek.relocalizeTwist_comp (fieldExtensionMap B k K hk hK) X _ _
+        exact CategoryTheory.OverShriek.relocalizeTwist_comp (fieldExtensionMap B k K hk hK) X _ _
           (siteMapAlgAut_comp_fieldExtensionMap B k K hk hK τ.unop)
           (siteMapAlgAut_comp_fieldExtensionMap B k K hk hK σ.unop) _ }
 
@@ -939,31 +941,31 @@ noncomputable def galoisActionOnBaseChange :
 change of `X` to `K`, viewed over `k` by the lower-shriek extension. -/
 theorem galoisActionOnBaseChange_V :
     (galoisActionOnBaseChange B k K hk hK X).V =
-      (OverShriek.relocalizePresheafFunctor (fieldExtensionMap B k K hk hK)).obj
-        ((OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X) := rfl
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor (fieldExtensionMap B k K hk hK)).obj
+        ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X) := rfl
 
 /-- **Stacks 0A14, the action on the `K`-coordinate.** An automorphism `σ` acts on a section
 of `X_K` over a `k`-scheme by composing its morphism to `Spec K` with the automorphism of
 `Spec K` induced by `σ`. -/
 @[stacks 0A14 "the action on the K-coordinate of a section"]
 theorem galoisActionOnBaseChange_ρ_app_fst (σ : MulOpposite (K ≃ₐ[k] K))
-    (W : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ)
-    (x : ((OverShriek.relocalizePresheafFunctor (fieldExtensionMap B k K hk hK)).obj
-      ((OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X)).obj W) :
+    (W : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ)
+    (x : ((CategoryTheory.OverShriek.relocalizePresheafFunctor (fieldExtensionMap B k K hk hK)).obj
+      ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X)).obj W) :
     (((galoisActionOnBaseChange B k K hk hK X).ρ σ).asHom.app W x).val.1 =
       x.val.1 ≫ siteMapAlgAut B k K hK σ.unop :=
-  OverShriek.relocalizeTwist_app_fst (fieldExtensionMap B k K hk hK) X _ _ W.unop x
+  CategoryTheory.OverShriek.relocalizeTwist_app_fst (fieldExtensionMap B k K hk hK) X _ _ W.unop x
 
 /-- **Stacks 0A14, the action on the section.** An automorphism leaves the section of `X`
 itself untouched. The equality is heterogeneous because the type of the section is indexed by
 the morphism to `Spec K`, which the action does change. -/
 @[stacks 0A14 "the action on the section"]
 theorem galoisActionOnBaseChange_ρ_app_snd (σ : MulOpposite (K ≃ₐ[k] K))
-    (W : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ)
-    (x : ((OverShriek.relocalizePresheafFunctor (fieldExtensionMap B k K hk hK)).obj
-      ((OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X)).obj W) :
+    (W : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ)
+    (x : ((CategoryTheory.OverShriek.relocalizePresheafFunctor (fieldExtensionMap B k K hk hK)).obj
+      ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X)).obj W) :
     HEq (((galoisActionOnBaseChange B k K hk hK X).ρ σ).asHom.app W x).val.2 x.val.2 :=
-  OverShriek.relocalizeTwist_app_snd (fieldExtensionMap B k K hk hK) X _ _ W.unop x
+  CategoryTheory.OverShriek.relocalizeTwist_app_snd (fieldExtensionMap B k K hk hK) X _ _ W.unop x
 
 end GaloisAction
 
@@ -971,24 +973,24 @@ end GaloisAction
 
 section Product
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
+variable (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
 
 /-- The site morphism carried by a field-valued point of a presheaf over `k` is the morphism
 of the field extension it defines. -/
 theorem siteObject_hom_eq_fieldExtensionMap
-    {Y : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
-    (q : FieldValuedPoint B (Spec (.of k)) hk Y)
+    {Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+    (q : FieldValuedPoint B (AlgebraicGeometry.Spec (.of k)) hk Y)
     [Algebra k q.carrier]
-    (halg : (Spec.homEquiv q.toBase).hom = algebraMap k q.carrier) :
+    (halg : (AlgebraicGeometry.Spec.homEquiv q.toBase).hom = algebraMap k q.carrier) :
     q.siteObject.hom = fieldExtensionMap B k q.carrier hk q.contained := by
   apply B.inclusion.map_injective
-  have hqSpec : q.toBase = Spec.map (Spec.homEquiv q.toBase) :=
-    (Spec.homEquiv.symm_apply_apply q.toBase).symm
-  have halg' : Spec.homEquiv q.toBase = CommRingCat.ofHom (algebraMap k q.carrier) :=
+  have hqSpec : q.toBase = AlgebraicGeometry.Spec.map (AlgebraicGeometry.Spec.homEquiv q.toBase) :=
+    (AlgebraicGeometry.Spec.homEquiv.symm_apply_apply q.toBase).symm
+  have halg' : AlgebraicGeometry.Spec.homEquiv q.toBase = CommRingCat.ofHom (algebraMap k q.carrier) :=
     CommRingCat.hom_ext halg
   change q.toBase = B.inclusion.map (fieldExtensionMap B k q.carrier hk q.contained)
   rw [map_fieldExtensionMap, hqSpec, halg']
@@ -1004,57 +1006,57 @@ its fibre over the point represented by a field-valued point `Spec K ⟶ Y` is t
 the bijection. -/
 @[stacks 0A11]
 theorem bijective_connectedComponents_pullback_of_isGeometricallyConnected
-    {X Y : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
-    (hY : IsAlgebraicSpace B (Spec (.of k)) hk Y)
+    {X Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
+    (hY : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk Y)
     (hXconn : IsGeometricallyConnected B k hk X)
     (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk))))
     (g : Y ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk)))) :
     Function.Bijective
-      (continuous_pointsMap B (Spec (.of k)) hk
+      (continuous_pointsMap B (AlgebraicGeometry.Spec (.of k)) hk
         (pullback.snd f g)).connectedComponentsMap := by
   classical
   refine bijective_connectedComponentsMap_of_isOpenMap _ _ ?_ ?_
-  · exact isOpenMap_pointsMap_of_comp_isIso B (Spec (.of k)) hk (pullbackSymmetry f g).hom
+  · exact isOpenMap_pointsMap_of_comp_isIso B (AlgebraicGeometry.Spec (.of k)) hk (pullbackSymmetry f g).hom
       (pullbackSymmetry_hom_comp_fst f g)
-      (universallyOpen_to_field B (Spec (.of k)) hk hX (k := k) (Iso.refl _) f Y hY g)
+      (universallyOpen_to_field B (AlgebraicGeometry.Spec (.of k)) hk hX (k := k) (Iso.refl _) f Y hY g)
   · intro y
     obtain ⟨q, rfl⟩ := Quot.exists_rep y
-    let : Algebra k q.carrier := (Spec.homEquiv q.toBase).hom.toAlgebra
+    let : Algebra k q.carrier := (AlgebraicGeometry.Spec.homEquiv q.toBase).hom.toAlgebra
     have hqMor : q.siteObject.hom = fieldExtensionMap B k q.carrier hk q.contained :=
       siteObject_hom_eq_fieldExtensionMap B k hk q
-        (RingHom.algebraMap_toAlgebra (Spec.homEquiv q.toBase).hom).symm
+        (RingHom.algebraMap_toAlgebra (AlgebraicGeometry.Spec.homEquiv q.toBase).hom).symm
     -- the base change of `X` to the field of definition of `q` has connected point space
-    let : ConnectedSpace (points B (Spec (.of q.carrier)) q.contained
-        ((OverShriek.relocalizeRestrict q.siteObject.hom).obj X)) :=
-      connectedSpace_points_of_iso B (Spec (.of q.carrier)) q.contained
-        (eqToIso (congrArg (fun t ↦ (OverShriek.relocalizeRestrict t).obj X) hqMor.symm))
+    let : ConnectedSpace (points B (AlgebraicGeometry.Spec (.of q.carrier)) q.contained
+        ((CategoryTheory.OverShriek.relocalizeRestrict q.siteObject.hom).obj X)) :=
+      connectedSpace_points_of_iso B (AlgebraicGeometry.Spec (.of q.carrier)) q.contained
+        (eqToIso (congrArg (fun t ↦ (CategoryTheory.OverShriek.relocalizeRestrict t).obj X) hqMor.symm))
         (hXconn q.carrier q.contained)
     -- viewed again over `k`, its point space is the same
-    let e := relocalizedPointsHomeomorph B (Spec (.of q.carrier)) (Spec (.of k)) q.contained hk
-      q.siteObject.hom ((OverShriek.relocalizeRestrict q.siteObject.hom).obj X)
-      (isAlgebraicSpace_relocalizeRestrict B (Spec (.of q.carrier)) (Spec (.of k)) q.contained hk
+    let e := relocalizedPointsHomeomorph B (AlgebraicGeometry.Spec (.of q.carrier)) (AlgebraicGeometry.Spec (.of k)) q.contained hk
+      q.siteObject.hom ((CategoryTheory.OverShriek.relocalizeRestrict q.siteObject.hom).obj X)
+      (isAlgebraicSpace_relocalizeRestrict B (AlgebraicGeometry.Spec (.of q.carrier)) (AlgebraicGeometry.Spec (.of k)) q.contained hk
         q.siteObject.hom X hX)
-    let : ConnectedSpace (points B (Spec (.of k)) hk
-        ((OverShriek.relocalizePresheafFunctor q.siteObject.hom).obj
-          ((OverShriek.relocalizeRestrict q.siteObject.hom).obj X))) :=
+    let : ConnectedSpace (points B (AlgebraicGeometry.Spec (.of k)) hk
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor q.siteObject.hom).obj
+          ((CategoryTheory.OverShriek.relocalizeRestrict q.siteObject.hom).obj X))) :=
       e.surjective.connectedSpace e.continuous
     -- and it is the fibre product of `X` with the field spectrum over `k`
     set qmap : yoneda.obj (Over.mk q.siteObject.hom) ⟶ Y := yonedaEquiv.symm q.value with hqmap
-    have hsq₁ := OverShriek.isPullback_relocalizeRestrictCounit q.siteObject.hom X
-      (fun W ↦ OverShriek.subsingleton_yoneda_obj_mkId W) f (qmap ≫ g)
+    have hsq₁ := CategoryTheory.OverShriek.isPullback_relocalizeRestrictCounit q.siteObject.hom X
+      (fun W ↦ CategoryTheory.OverShriek.subsingleton_yoneda_obj_mkId W) f (qmap ≫ g)
     have hsq₂ : IsPullback (pullback.fst (pullback.snd f g) qmap ≫ pullback.fst f g)
         (pullback.snd (pullback.snd f g) qmap) f (qmap ≫ g) :=
       (IsPullback.of_hasPullback (pullback.snd f g) qmap).paste_horiz
         (IsPullback.of_hasPullback f g)
-    let : ConnectedSpace (points B (Spec (.of k)) hk
-        (fieldFibre B (Spec (.of k)) hk (pullback.snd f g) q)) :=
-      connectedSpace_points_of_iso B (Spec (.of k)) hk
+    let : ConnectedSpace (points B (AlgebraicGeometry.Spec (.of k)) hk
+        (fieldFibre B (AlgebraicGeometry.Spec (.of k)) hk (pullback.snd f g) q)) :=
+      connectedSpace_points_of_iso B (AlgebraicGeometry.Spec (.of k)) hk
         (hsq₁.isoPullback ≪≫ hsq₂.isoPullback.symm) inferInstance
-    change IsConnected (setFibre B (Spec (.of k)) hk (pullback.snd f g) q)
-    rw [← range_pointsMap_fst_fieldFibre B (Spec (.of k)) hk (pullback.snd f g) q,
+    change _root_.IsConnected (setFibre B (AlgebraicGeometry.Spec (.of k)) hk (pullback.snd f g) q)
+    rw [← range_pointsMap_fst_fieldFibre B (AlgebraicGeometry.Spec (.of k)) hk (pullback.snd f g) q,
       ← Set.image_univ]
-    exact isConnected_univ.image _ (continuous_pointsMap B (Spec (.of k)) hk
+    exact isConnected_univ.image _ (continuous_pointsMap B (AlgebraicGeometry.Spec (.of k)) hk
       (pullback.fst (pullback.snd f g) (yonedaEquiv.symm q.value))).continuousOn
 
 end Product
@@ -1063,25 +1065,25 @@ end Product
 
 section SepClosed
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 attribute [local instance] pointTopology
 
 /-- Restriction to a smaller base, read on points, is the lower-shriek extension followed by
 the counit: both send a field-valued point to the same field spectrum with its structure
 morphism composed with the morphism of bases, and the same section. -/
-theorem pointsOfRelocalizeRestrict_eq (B : BigFppfSite.{u}) (S S' : Scheme.{u})
+theorem pointsOfRelocalizeRestrict_eq (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (hS' : B.Contains S') (g : B.obj hS ⟶ B.obj hS')
     (F : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u) :
     pointsOfRelocalizeRestrict B S S' hS hS' g F =
-      pointsMap B S' hS' _ (OverShriek.relocalizeRestrictCounit g F) ∘
-        relocalizedPointsMap B S S' hS hS' g ((OverShriek.relocalizeRestrict g).obj F) := by
+      pointsMap B S' hS' _ (CategoryTheory.OverShriek.relocalizeRestrictCounit g F) ∘
+        relocalizedPointsMap B S S' hS hS' g ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F) := by
   funext x
   induction x using Quot.ind with | _ p => ?_
   refine congrArg (FieldValuedPoint.class B S' hS' F) ?_
   exact congrArg (fun v ↦ (FieldValuedPoint.mk p.carrier p.contained
       (p.toBase ≫ B.inclusion.map g) v : FieldValuedPoint B S' hS' F))
-    (OverShriek.relocalizeDescend_self g (𝟙 ((OverShriek.relocalizeRestrict g).obj F))
+    (CategoryTheory.OverShriek.relocalizeDescend_self g (𝟙 ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F))
       p.siteObject.hom p.value).symm
 
 /-- A map which, up to a homeomorphism of its source, is a map with bijective induced map on
@@ -1115,7 +1117,7 @@ private theorem bijective_connectedComponentsMap_of_homeomorph {A D E : Type*}
     exact hd
 
 variable (B : BigFppfSite.{u}) (k K : Type u) [Field k] [Field K] [Algebra k K]
-  (hk : B.Contains (Spec (.of k))) (hK : B.Contains (Spec (.of K)))
+  (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
 
 /-- The fibre product of the spectra of two field extensions of a separably closed field is
 connected: the spectrum of a field extension of a separably closed field is geometrically
@@ -1127,15 +1129,15 @@ base changes along open maps out of connected schemes. -/
   sga "3 X 9.7.2" "special case"]
 theorem connectedSpace_pullback_spec_of_isSepClosed [IsSepClosed k] (L : Type u) [Field L]
     [Algebra k L] :
-    ConnectedSpace (pullback (C := Scheme.{u})
-      (Spec.map (CommRingCat.ofHom (algebraMap k K)))
-      (Spec.map (CommRingCat.ofHom (algebraMap k L)))) := by
-  let f : Spec (.of K) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let gL : Spec (.of L) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k L))
-  let : GeometricallyConnected f :=
+    ConnectedSpace (pullback (C := AlgebraicGeometry.Scheme.{u})
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L)))) := by
+  let f : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let gL : AlgebraicGeometry.Spec (.of L) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L))
+  let : AlgebraicGeometry.GeometricallyConnected f :=
     (geometricallyConnected_spec_iff k K).2
       ((Algebra.isGeometricallyConnected_iff_connectedSpace_primeSpectrum k K).2 inferInstance)
-  exact GeometricallyConnected.connectedSpace (pullback.snd f gL) (pullback.snd f gL).isOpenMap
+  exact AlgebraicGeometry.GeometricallyConnected.connectedSpace (pullback.snd f gL) (pullback.snd f gL).isOpenMap
 
 /-- **Over a separably closed field the spectrum of a field extension is geometrically
 connected.** The base change of `Spec K` to a further field extension `L` of `k` is the fibre
@@ -1145,37 +1147,37 @@ theorem isGeometricallyConnected_yoneda_fieldExtensionMap [IsSepClosed k] :
       (yoneda.obj (Over.mk (fieldExtensionMap B k K hk hK))) := by
   intro L _ _ hL
   have _ : HasPullbacks B.Schemes := inferInstance
-  have hT : ConnectedSpace ((BigFppfOver.toScheme B (Spec (.of L)) hL).obj
+  have hT : ConnectedSpace ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of L)) hL).obj
       ((Over.pullback (fieldExtensionMap B k L hk hL)).obj
         (Over.mk (fieldExtensionMap B k K hk hK)))) := by
     have hp := IsPullback.map B.inclusion (IsPullback.of_hasPullback
       (Over.mk (fieldExtensionMap B k K hk hK)).hom (fieldExtensionMap B k L hk hL))
-    have hconn : ConnectedSpace (pullback (C := Scheme.{u})
+    have hconn : ConnectedSpace (pullback (C := AlgebraicGeometry.Scheme.{u})
         (B.inclusion.map (Over.mk (fieldExtensionMap B k K hk hK)).hom)
         (B.inclusion.map (fieldExtensionMap B k L hk hL))) := by
       rw [show (Over.mk (fieldExtensionMap B k K hk hK)).hom
             = fieldExtensionMap B k K hk hK from rfl,
         map_fieldExtensionMap, map_fieldExtensionMap]
       exact connectedSpace_pullback_spec_of_isSepClosed k K L
-    exact (Scheme.homeoOfIso hp.isoPullback).connectedSpace_iff.mpr hconn
-  exact (pointsHomeomorphOfIso B (Spec (.of L)) hL
-      (OverShriek.restrictYonedaIso (fieldExtensionMap B k L hk hL)
+    exact (AlgebraicGeometry.Scheme.homeoOfIso hp.isoPullback).connectedSpace_iff.mpr hconn
+  exact (pointsHomeomorphOfIso B (AlgebraicGeometry.Spec (.of L)) hL
+      (CategoryTheory.OverShriek.restrictYonedaIso (fieldExtensionMap B k L hk hL)
         (Over.mk (fieldExtensionMap B k K hk hK)))).connectedSpace_iff.mp
-    ((schemePointsHomeomorph B (Spec (.of L)) hL _).connectedSpace_iff.mpr hT)
+    ((schemePointsHomeomorph B (AlgebraicGeometry.Spec (.of L)) hL _).connectedSpace_iff.mpr hT)
 
 /-- The point space of a presheaf on the big fppf site over `S` and that of its lower-shriek
 extension to the site over `Z` are homeomorphic for the point topologies: the uniqueness in
 Tag 03BX identifies the point topology with the one induced along the canonical bijection. -/
-noncomputable def relocalizedPointsHomeo (B : BigFppfSite.{u}) (S Z : Scheme.{u})
+noncomputable def relocalizedPointsHomeo (B : BigFppfSite.{u}) (S Z : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (hZ : B.Contains Z) (g : B.obj hS ⟶ B.obj hZ)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F) :
-    points B S hS F ≃ₜ points B Z hZ ((OverShriek.relocalizePresheafFunctor g).obj F) :=
+    points B S hS F ≃ₜ points B Z hZ ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) :=
   (relocalizedPointsEquiv B S Z hS hZ g F).toHomeomorphOfIsInducing
     ⟨congrArg (fun T : PointTopologyFamily B S hS ↦ T.topology F hF)
       (PointTopologyFamily.eq B S hS (pointTopologyFamily B S hS)
         (relocalizedPointTopologyFamily B S Z hS hZ g))⟩
 
-variable (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+variable (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
 
 /-- **Stacks 0A12, the bijection on connected components.** Let `k` be a separably closed
 field, let `K/k` be a field extension whose spectrum lies in the chosen big fppf site and let
@@ -1187,54 +1189,54 @@ Viewed again over `k`, the base change `X_K` is the product `Spec K ×_k X`
 geometrically connected over `k`, so Stacks 0A11 applies to the projection to `X`. -/
 @[stacks 0A12 "bijection on connected components", ega "IV 4.4.6" "more general"]
 theorem bijective_connectedComponents_relocalizeRestrict_of_isSepClosed [IsSepClosed k]
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X) :
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X) :
     Function.Bijective
-      (continuous_pointsOfRelocalizeRestrict B (Spec (.of K)) (Spec (.of k)) hK hk
+      (continuous_pointsOfRelocalizeRestrict B (AlgebraicGeometry.Spec (.of K)) (AlgebraicGeometry.Spec (.of k)) hK hk
         (fieldExtensionMap B k K hk hK) X
-        (isAlgebraicSpace_relocalizeRestrict B (Spec (.of K)) (Spec (.of k)) hK hk
+        (isAlgebraicSpace_relocalizeRestrict B (AlgebraicGeometry.Spec (.of K)) (AlgebraicGeometry.Spec (.of k)) hK hk
           (fieldExtensionMap B k K hk hK) X hX)).connectedComponentsMap := by
   classical
   set g := fieldExtensionMap B k K hk hK with hgdef
-  set π : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk))) := OverShriek.toYonedaMkId X with hπ
+  set π : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk))) := CategoryTheory.OverShriek.toYonedaMkId X with hπ
   set τ : yoneda.obj (Over.mk g) ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk))) :=
-    OverShriek.toYonedaMkId (yoneda.obj (Over.mk g)) with hτ
+    CategoryTheory.OverShriek.toYonedaMkId (yoneda.obj (Over.mk g)) with hτ
   have hsq : IsPullback
-      (OverShriek.relocalizeToYoneda g ((OverShriek.relocalizeRestrict g).obj X))
-      (OverShriek.relocalizeRestrictCounit g X) τ π :=
-    (OverShriek.isPullback_relocalizeRestrictCounit g X
-      (fun W ↦ OverShriek.subsingleton_yoneda_obj_mkId W) π τ).flip
-  have hXK := isAlgebraicSpace_relocalizeRestrict B (Spec (.of K)) (Spec (.of k)) hK hk g X hX
+      (CategoryTheory.OverShriek.relocalizeToYoneda g ((CategoryTheory.OverShriek.relocalizeRestrict g).obj X))
+      (CategoryTheory.OverShriek.relocalizeRestrictCounit g X) τ π :=
+    (CategoryTheory.OverShriek.isPullback_relocalizeRestrictCounit g X
+      (fun W ↦ CategoryTheory.OverShriek.subsingleton_yoneda_obj_mkId W) π τ).flip
+  have hXK := isAlgebraicSpace_relocalizeRestrict B (AlgebraicGeometry.Spec (.of K)) (AlgebraicGeometry.Spec (.of k)) hK hk g X hX
   refine bijective_connectedComponentsMap_of_homeomorph
-    ((relocalizedPointsHomeo B (Spec (.of K)) (Spec (.of k)) hK hk g
-        ((OverShriek.relocalizeRestrict g).obj X) hXK).trans
-      (pointsHomeomorphOfIso B (Spec (.of k)) hk hsq.isoPullback))
+    ((relocalizedPointsHomeo B (AlgebraicGeometry.Spec (.of K)) (AlgebraicGeometry.Spec (.of k)) hK hk g
+        ((CategoryTheory.OverShriek.relocalizeRestrict g).obj X) hXK).trans
+      (pointsHomeomorphOfIso B (AlgebraicGeometry.Spec (.of k)) hk hsq.isoPullback))
     (bijective_connectedComponents_pullback_of_isGeometricallyConnected B k hk
-      (isAlgebraicSpace_yoneda B (Spec (.of k)) hk (Over.mk g)) hX
+      (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of k)) hk (Over.mk g)) hX
       (isGeometricallyConnected_yoneda_fieldExtensionMap B k K hk hK) τ π) _ ?_
   intro a
   have hcounit : hsq.isoPullback.hom ≫ pullback.snd τ π =
-      OverShriek.relocalizeRestrictCounit g X := hsq.isoPullback_hom_snd
-  have hstep := congrFun (pointsMap_comp B (Spec (.of k)) hk
-      ((OverShriek.relocalizePresheafFunctor g).obj ((OverShriek.relocalizeRestrict g).obj X))
+      CategoryTheory.OverShriek.relocalizeRestrictCounit g X := hsq.isoPullback_hom_snd
+  have hstep := congrFun (pointsMap_comp B (AlgebraicGeometry.Spec (.of k)) hk
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj ((CategoryTheory.OverShriek.relocalizeRestrict g).obj X))
       hsq.isoPullback.hom (pullback.snd τ π))
-    (relocalizedPointsMap B (Spec (.of K)) (Spec (.of k)) hK hk g
-      ((OverShriek.relocalizeRestrict g).obj X) a)
+    (relocalizedPointsMap B (AlgebraicGeometry.Spec (.of K)) (AlgebraicGeometry.Spec (.of k)) hK hk g
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).obj X) a)
   rw [hcounit, Function.comp_apply] at hstep
-  have h1 := congrFun (pointsOfRelocalizeRestrict_eq B (Spec (.of K)) (Spec (.of k)) hK hk g X) a
+  have h1 := congrFun (pointsOfRelocalizeRestrict_eq B (AlgebraicGeometry.Spec (.of K)) (AlgebraicGeometry.Spec (.of k)) hK hk g X) a
   rw [Function.comp_apply] at h1
   exact h1.trans hstep
 
 /-- The restriction of a presheaf along the morphism of the trivial field extension is the
 presheaf itself. -/
 private noncomputable def relocalizeRestrictSelfIso :
-    (OverShriek.relocalizeRestrict (fieldExtensionMap B k k hk hk)).obj X ≅ X := by
+    (CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k k hk hk)).obj X ≅ X := by
   have hid : fieldExtensionMap B k k hk hk = 𝟙 (B.obj hk) := by
     apply B.inclusion.map_injective
-    rw [map_fieldExtensionMap, Algebra.algebraMap_self, CommRingCat.ofHom_id, Spec.map_id]
+    rw [map_fieldExtensionMap, Algebra.algebraMap_self, CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id]
     exact (B.inclusion.map_id (B.obj hk)).symm
-  exact eqToIso (congrArg (fun t ↦ (OverShriek.relocalizeRestrict t).obj X) hid) ≪≫
+  exact eqToIso (congrArg (fun t ↦ (CategoryTheory.OverShriek.relocalizeRestrict t).obj X) hid) ≪≫
     Functor.isoWhiskerRight (NatIso.op (Over.mapId (B.obj hk))) X ≪≫
-      Functor.isoWhiskerRight (Functor.opId (BigFppfOver B (Spec (.of k)) hk)) X ≪≫
+      Functor.isoWhiskerRight (Functor.opId (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)) X ≪≫
         Functor.leftUnitor X
 
 /-- Connectedness of a space is nonemptiness together with there being at most one connected
@@ -1258,11 +1260,11 @@ private theorem connectedSpace_iff_nonempty_subsingleton (α : Type*) [Topologic
 is geometrically connected exactly when its space of points is connected. -/
 @[stacks 0A12 "geometric connectedness"]
 theorem isGeometricallyConnected_iff_connectedSpace_of_isSepClosed [IsSepClosed k]
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X) :
-    IsGeometricallyConnected B k hk X ↔ ConnectedSpace (points B (Spec (.of k)) hk X) := by
-  refine ⟨fun h ↦ connectedSpace_points_of_iso B (Spec (.of k)) hk
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X) :
+    IsGeometricallyConnected B k hk X ↔ ConnectedSpace (points B (AlgebraicGeometry.Spec (.of k)) hk X) := by
+  refine ⟨fun h ↦ connectedSpace_points_of_iso B (AlgebraicGeometry.Spec (.of k)) hk
     (relocalizeRestrictSelfIso B k hk X) (h k hk), fun h L _ _ hL ↦ ?_⟩
-  let : ConnectedSpace (points B (Spec (.of k)) hk X) := h
+  let : ConnectedSpace (points B (AlgebraicGeometry.Spec (.of k)) hk X) := h
   have hbij :=
     bijective_connectedComponents_relocalizeRestrict_of_isSepClosed B k L hk hL X hX
   obtain ⟨hne, hsub⟩ := (connectedSpace_iff_nonempty_subsingleton _).mp h
@@ -1291,16 +1293,16 @@ and over the separably closed field `K` that is connectedness by Stacks 0A12. -/
 @[stacks 0A13]
 theorem isGeometricallyConnected_iff_connectedSpace_sepClosure (B : BigFppfSite.{u})
     (k K : Type u) [Field k] [Field K] [Algebra k K] [IsSepClosure k K]
-    (hk : B.Contains (Spec (.of k))) (hK : B.Contains (Spec (.of K)))
-    (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X) :
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X) :
     IsGeometricallyConnected B k hk X ↔
-      ConnectedSpace (points B (Spec (.of K)) hK
-        ((OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X)) := by
+      ConnectedSpace (points B (AlgebraicGeometry.Spec (.of K)) hK
+        ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj X)) := by
   let : IsSepClosed K := IsSepClosure.sep_closed k
   exact (isGeometricallyConnected_iff_relocalizeRestrict B k K hk hK X hX).trans
     (isGeometricallyConnected_iff_connectedSpace_of_isSepClosed B K hK _
-      (isAlgebraicSpace_relocalizeRestrict B (Spec (.of K)) (Spec (.of k)) hK hk
+      (isAlgebraicSpace_relocalizeRestrict B (AlgebraicGeometry.Spec (.of K)) (AlgebraicGeometry.Spec (.of k)) hK hk
         (fieldExtensionMap B k K hk hK) X hX))
 
 end SepClosure
@@ -1308,3 +1310,4 @@ end SepClosure
 end AlgebraicGeometry.Space
 
 end
+end Stacks

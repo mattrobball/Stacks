@@ -78,6 +78,7 @@ extracted by testing against `PUnit`, which is terminal there.
 * [Stacks Project, Tag 07RN](https://stacks.math.columbia.edu/tag/07RN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -287,3 +288,4 @@ theorem nonempty_isColimit_of_isPullback (hc : IsColimit c)
 end RingFibreProduct
 
 end
+end Stacks

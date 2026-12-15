@@ -54,7 +54,7 @@ variable {k : Type u} [Field k]
 `k⟦t⟧/(tⁿ⁺²) ⟶ k⟦t⟧/(tⁿ⁺¹)`, whose kernel `(tⁿ⁺¹)/(tⁿ⁺²)` has square zero. -/
 public theorem isFirstOrderThickening_adicThickeningSucc (n : ℕ) :
     Stacks.Thickenings.IsFirstOrderThickening
-      (adicThickeningSucc (PowerSeries k) (uniformizer k) n) := by
+      (AlgebraicGeometry.adicThickeningSucc (PowerSeries k) (uniformizer k) n) := by
   let ψ := Ideal.Quotient.factorPow (uniformizer k) (Nat.le_succ (n + 1))
   have hsurj : Function.Surjective ψ := Ideal.Quotient.factor_surjective _
   have hker : RingHom.ker ψ ^ 2 = ⊥ := by
@@ -75,13 +75,13 @@ Sₙ ──→ S_{n+1}
 is cartesian: both `Xₙ` and `X_{n+1}` are base changes of `X`. -/
 public theorem isPullback_thickeningSucc_adicThickeningSucc {X : Scheme.{u}} (fX : X ⟶ base k)
     (n : ℕ) :
-    IsPullback (thickeningSucc fX n) (pullback.snd fX (adicThickeningι _ (uniformizer k) n))
-      (pullback.snd fX (adicThickeningι _ (uniformizer k) (n + 1)))
-      (adicThickeningSucc _ (uniformizer k) n) := by
+    IsPullback (thickeningSucc fX n) (pullback.snd fX (AlgebraicGeometry.adicThickeningι _ (uniformizer k) n))
+      (pullback.snd fX (AlgebraicGeometry.adicThickeningι _ (uniformizer k) (n + 1)))
+      (AlgebraicGeometry.adicThickeningSucc _ (uniformizer k) n) := by
   refine IsPullback.of_right ?_ (pullback.lift_snd _ _ _)
-    (IsPullback.of_hasPullback fX (adicThickeningι _ (uniformizer k) (n + 1)))
-  rw [thickeningSucc, adicBaseChangeSucc, pullback.lift_fst, adicThickeningSucc_ι]
-  exact IsPullback.of_hasPullback fX (adicThickeningι _ (uniformizer k) n)
+    (IsPullback.of_hasPullback fX (AlgebraicGeometry.adicThickeningι _ (uniformizer k) (n + 1)))
+  rw [thickeningSucc, AlgebraicGeometry.adicBaseChangeSucc, pullback.lift_fst, AlgebraicGeometry.adicThickeningSucc_ι]
+  exact IsPullback.of_hasPullback fX (AlgebraicGeometry.adicThickeningι _ (uniformizer k) n)
 
 /-- The transition `Xₙ ⟶ X_{n+1}` is a first-order thickening. -/
 public theorem isFirstOrderThickening_thickeningSucc {X : Scheme.{u}} (fX : X ⟶ base k)
@@ -99,14 +99,14 @@ Sₙ ──→    S
 is cartesian: `Xₙ = X_{n+1} ×_S Sₙ`, because `Sₙ ⟶ S` factors through the monomorphism
 `S_{n+1} ⟶ S`. -/
 public theorem isPullback_thickeningSucc {X : Scheme.{u}} (fX : X ⟶ base k) (n : ℕ) :
-    IsPullback (thickeningSucc fX n) (pullback.snd fX (adicThickeningι _ (uniformizer k) n))
-      (thickeningToTotal fX (n + 1) ≫ fX) (adicThickeningι _ (uniformizer k) n) := by
-  have hB : IsPullback (adicThickeningSucc _ (uniformizer k) n) (𝟙 _)
-      (adicThickeningι _ (uniformizer k) (n + 1)) (adicThickeningι _ (uniformizer k) n) := by
-    have : IsClosedImmersion (adicThickeningι (PowerSeries k) (uniformizer k) (n + 1)) :=
+    IsPullback (thickeningSucc fX n) (pullback.snd fX (AlgebraicGeometry.adicThickeningι _ (uniformizer k) n))
+      (thickeningToTotal fX (n + 1) ≫ fX) (AlgebraicGeometry.adicThickeningι _ (uniformizer k) n) := by
+  have hB : IsPullback (AlgebraicGeometry.adicThickeningSucc _ (uniformizer k) n) (𝟙 _)
+      (AlgebraicGeometry.adicThickeningι _ (uniformizer k) (n + 1)) (AlgebraicGeometry.adicThickeningι _ (uniformizer k) n) := by
+    have : IsClosedImmersion (AlgebraicGeometry.adicThickeningι (PowerSeries k) (uniformizer k) (n + 1)) :=
       IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
-    have : Mono (adicThickeningι (PowerSeries k) (uniformizer k) (n + 1)) := inferInstance
-    exact IsPullback.of_vert_isIso_mono ⟨by rw [adicThickeningSucc_ι, Category.id_comp]⟩
+    have : Mono (AlgebraicGeometry.adicThickeningι (PowerSeries k) (uniformizer k) (n + 1)) := inferInstance
+    exact IsPullback.of_vert_isIso_mono ⟨by rw [AlgebraicGeometry.adicThickeningSucc_ι, Category.id_comp]⟩
   have h := (isPullback_thickeningSucc_adicThickeningSucc fX n).paste_vert hB
   rw [Category.comp_id, ← pullback.condition] at h
   exact h
@@ -128,11 +128,11 @@ public theorem topologicalKrullDim_thickening {X : Scheme.{u}} (fX : X ⟶ base 
 
 /-- The thickenings of a Noetherian scheme over `Spec k⟦t⟧` are Noetherian: they are closed
 subschemes of it. -/
-public theorem isNoetherian_thickening {X : Scheme.{u}} (fX : X ⟶ base k) [IsNoetherian X]
-    (n : ℕ) : IsNoetherian (thickening fX n) := by
-  have : IsClosedImmersion (adicThickeningι (PowerSeries k) (uniformizer k) n) :=
+public theorem isNoetherian_thickening {X : Scheme.{u}} (fX : X ⟶ base k) [AlgebraicGeometry.IsNoetherian X]
+    (n : ℕ) : AlgebraicGeometry.IsNoetherian (thickening fX n) := by
+  have : IsClosedImmersion (AlgebraicGeometry.adicThickeningι (PowerSeries k) (uniformizer k) n) :=
     IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
-  exact isNoetherian_of_isClosedImmersion (thickeningToTotal fX n)
+  exact AlgebraicGeometry.isNoetherian_of_isClosedImmersion (thickeningToTotal fX n)
 
 section Site
 
@@ -143,28 +143,28 @@ include hS in
 /-- The thickening `Sₙ` of the closed point of `S = Spec k⟦t⟧` belongs to every big fppf site
 containing `S`: it is a closed subscheme of `S`. -/
 public theorem contains_adicThickening (n : ℕ) :
-    B.Contains (adicThickening (PowerSeries k) (uniformizer k) n) := by
-  have : IsClosedImmersion (adicThickeningι (PowerSeries k) (uniformizer k) n) :=
+    B.Contains (AlgebraicGeometry.adicThickening (PowerSeries k) (uniformizer k) n) := by
+  have : IsClosedImmersion (AlgebraicGeometry.adicThickeningι (PowerSeries k) (uniformizer k) n) :=
     IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   exact lt_of_le_of_lt
-    (Scheme.size_le_of_mono_quasiCompact (adicThickeningι (PowerSeries k) (uniformizer k) n)) hS
+    (AlgebraicGeometry.Scheme.size_le_of_mono_quasiCompact (AlgebraicGeometry.adicThickeningι (PowerSeries k) (uniformizer k) n)) hS
 
 /-- The closed immersion `Sₙ ⟶ S`, as a morphism of the big fppf site. -/
 public def truncationι (n : ℕ) : B.obj (contains_adicThickening B hS n) ⟶ B.obj hS :=
-  ObjectProperty.homMk (adicThickeningι (PowerSeries k) (uniformizer k) n)
+  ObjectProperty.homMk (AlgebraicGeometry.adicThickeningι (PowerSeries k) (uniformizer k) n)
 
 public instance mono_truncationι (n : ℕ) : Mono (truncationι B hS n) := by
-  have : IsClosedImmersion (adicThickeningι (PowerSeries k) (uniformizer k) n) :=
+  have : IsClosedImmersion (AlgebraicGeometry.adicThickeningι (PowerSeries k) (uniformizer k) n) :=
     IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   have : Mono (B.inclusion.map (truncationι B hS n)) :=
-    (inferInstance : Mono (adicThickeningι (PowerSeries k) (uniformizer k) n))
+    (inferInstance : Mono (AlgebraicGeometry.adicThickeningι (PowerSeries k) (uniformizer k) n))
   exact B.inclusion.mono_of_mono_map this
 
 /-- The square `Xₙ ⟶ X_{n+1}`, `Xₙ ⟶ Sₙ`, `X_{n+1} ⟶ S`, `Sₙ ⟶ S` is cartesian in the big
 fppf site. -/
 public theorem isPullback_thickeningObjSucc_left (n : ℕ) :
     IsPullback (thickeningObjSucc B hS fX hXn n).left
-      (ObjectProperty.homMk (pullback.snd fX (adicThickeningι _ (uniformizer k) n)) :
+      (ObjectProperty.homMk (pullback.snd fX (AlgebraicGeometry.adicThickeningι _ (uniformizer k) n)) :
         B.obj (hXn n) ⟶ B.obj (contains_adicThickening B hS n))
       (thickeningObj B hS fX hXn (n + 1)).hom (truncationι B hS n) :=
   IsPullback.of_map_of_faithful (F := B.inclusion) (isPullback_thickeningSucc fX n)
@@ -184,7 +184,7 @@ public def thickeningObjIsoBaseChange (n : ℕ) :
 transition `Xₙ ⟶ X_{n+1}`. -/
 public theorem thickeningObjIsoBaseChange_hom_baseChangeFst (n : ℕ) :
     (thickeningObjIsoBaseChange B hS fX hXn n).hom ≫
-        Sheaf.baseChangeFst (truncationι B hS n) (thickeningObj B hS fX hXn (n + 1)) =
+        CategoryTheory.Sheaf.baseChangeFst (truncationι B hS n) (thickeningObj B hS fX hXn (n + 1)) =
       thickeningObjSucc B hS fX hXn n := by
   apply Over.OverMorphism.ext
   exact (isPullback_thickeningObjSucc_left B hS fX hXn n).isoPullback_hom_fst
@@ -193,11 +193,11 @@ public theorem thickeningObjIsoBaseChange_hom_baseChangeFst (n : ℕ) :
 change of `Sₙ ⟶ S_{n+1}` along `X_{n+1} ⟶ S_{n+1}`. -/
 public theorem isFirstOrderThickening_baseChangeFst (n : ℕ) :
     Stacks.Thickenings.IsFirstOrderThickening (B.inclusion.map
-      (Sheaf.baseChangeFst (truncationι B hS n) (thickeningObj B hS fX hXn (n + 1))).left) := by
+      (CategoryTheory.Sheaf.baseChangeFst (truncationι B hS n) (thickeningObj B hS fX hXn (n + 1))).left) := by
   let h := isPullback_thickeningObjSucc_left B hS fX hXn n
   have hinv := h.isoPullback_inv_fst
   have hsq : IsPullback
-      (B.inclusion.map (Sheaf.baseChangeFst (truncationι B hS n)
+      (B.inclusion.map (CategoryTheory.Sheaf.baseChangeFst (truncationι B hS n)
         (thickeningObj B hS fX hXn (n + 1))).left)
       (B.inclusion.map h.isoPullback.inv) (𝟙 _) (thickeningSucc fX n) :=
     IsPullback.of_vert_isIso ⟨by
@@ -233,20 +233,20 @@ lies in an `H²` of a vector bundle on the curve `X₀` — is carried out cohom
 `AlgebraicGeometry.surjective_cohomologyPresheaf_map_baseChangeFst_pointsSheaf`, applied to the
 first-order thickening `Xₙ = X_{n+1} ×_S Sₙ ⟶ X_{n+1}`. -/
 public theorem surjective_restrictSucc_pointsSheaf (A : Over (base k)) [GrpObj A]
-    [IsCommMonObj A] [Smooth A.hom] (hA : B.Contains A.left) [IsNoetherian X]
+    [IsCommMonObj A] [Smooth A.hom] (hA : B.Contains A.left) [AlgebraicGeometry.IsNoetherian X]
     (hdim : topologicalKrullDim (thickening fX 0) ≤ 1) (n : ℕ) :
-    Function.Surjective (restrictSucc B hS fX hXn (pointsSheaf B (base k) hS A hA) n) := by
-  have : IsNoetherian (B.inclusion.obj (thickeningObj B hS fX hXn (n + 1)).left) :=
+    Function.Surjective (restrictSucc B hS fX hXn (AlgebraicGeometry.pointsSheaf B (base k) hS A hA) n) := by
+  have : AlgebraicGeometry.IsNoetherian (B.inclusion.obj (thickeningObj B hS fX hXn (n + 1)).left) :=
     isNoetherian_thickening fX (n + 1)
-  have hsurj := surjective_cohomologyPresheaf_map_baseChangeFst_pointsSheaf B hS
+  have hsurj := AlgebraicGeometry.surjective_cohomologyPresheaf_map_baseChangeFst_pointsSheaf B hS
     (contains_adicThickening B hS n) (truncationι B hS n) A hA (thickeningObj B hS fX hXn (n + 1))
     (isFirstOrderThickening_baseChangeFst B hS fX hXn n)
     ((topologicalKrullDim_thickening fX (n + 1)).le.trans hdim)
   let e := thickeningObjIsoBaseChange B hS fX hXn n
   intro x
-  obtain ⟨y, hy⟩ := hsurj (((pointsSheaf B (base k) hS A hA).cohomologyPresheaf 1).map e.inv.op x)
+  obtain ⟨y, hy⟩ := hsurj (((AlgebraicGeometry.pointsSheaf B (base k) hS A hA).cohomologyPresheaf 1).map e.inv.op x)
   refine ⟨y, ?_⟩
-  change ((pointsSheaf B (base k) hS A hA).cohomologyPresheaf 1).map
+  change ((AlgebraicGeometry.pointsSheaf B (base k) hS A hA).cohomologyPresheaf 1).map
     (thickeningObjSucc B hS fX hXn n).op y = x
   rw [← thickeningObjIsoBaseChange_hom_baseChangeFst B hS fX hXn n, op_comp, Functor.map_comp,
     ConcreteCategory.comp_apply, hy, ← ConcreteCategory.comp_apply, ← Functor.map_comp,

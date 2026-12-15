@@ -111,19 +111,19 @@ variable (X : Scheme.{u})
 /-- The reduction of a scheme is universally homeomorphic to the scheme through `X_red ⟶ X`:
 this is Stacks 054M for the closed subscheme cut out by the nilradical. -/
 @[ega "I 5.1.3" "partial", ega "IV 2.4.8" "(ii)"]
-instance universalHomeomorphism_reductionι : UniversalHomeomorphism X.reductionι :=
-  inferInstanceAs (UniversalHomeomorphism X.nilradical.subschemeι)
+instance _root_.Stacks.AlgebraicGeometry.Scheme.universalHomeomorphism_reductionι : Stacks.AlgebraicGeometry.UniversalHomeomorphism (Stacks.AlgebraicGeometry.Scheme.reductionι X) :=
+  inferInstanceAs (Stacks.AlgebraicGeometry.UniversalHomeomorphism X.nilradical.subschemeι)
 
 /-- `X_red ⟶ X` is surjective, as a morphism property. -/
 @[ega "I 5.1.3" "partial"]
-instance reductionι_surjective : Surjective X.reductionι :=
-  ⟨X.surjective_reductionι⟩
+instance _root_.Stacks.AlgebraicGeometry.Scheme.reductionι_surjective : Surjective (Stacks.AlgebraicGeometry.Scheme.reductionι X) :=
+  ⟨(Stacks.AlgebraicGeometry.Scheme.surjective_reductionι X)⟩
 
 /-- The reduction of a locally Noetherian scheme is locally Noetherian: `X_red ⟶ X` is a closed
 immersion, hence locally of finite type. -/
-instance isLocallyNoetherian_reduction [IsLocallyNoetherian X] :
-    IsLocallyNoetherian X.reduction :=
-  LocallyOfFiniteType.isLocallyNoetherian X.reductionι
+instance _root_.Stacks.AlgebraicGeometry.Scheme.isLocallyNoetherian_reduction [IsLocallyNoetherian X] :
+    IsLocallyNoetherian (Stacks.AlgebraicGeometry.Scheme.reduction X) :=
+  LocallyOfFiniteType.isLocallyNoetherian (Stacks.AlgebraicGeometry.Scheme.reductionι X)
 
 end AlgebraicGeometry.Scheme
 
@@ -141,16 +141,16 @@ induces isomorphisms on all residue fields. The invariance of Stacks Remark 0H5Y
 source writes it, with the source replaced by its reduction too, is
 `Stacks.Chow.relativeCyclesAddEquivReductionReduction`. -/
 def relativeCyclesAddEquivReduction :
-    ↥(relativeCycles f r) ≃+ ↥(relativeCycles (pullback.snd f S.reductionι) r) :=
-  relativeCyclesAddEquivOfUniversalHomeomorphism f S.reductionι
+    ↥(relativeCycles f r) ≃+ ↥(relativeCycles (pullback.snd f (AlgebraicGeometry.Scheme.reductionι S)) r) :=
+  relativeCyclesAddEquivOfUniversalHomeomorphism f (AlgebraicGeometry.Scheme.reductionι S)
     (fun _ => inferInstance) r
 
 /-- The equivalence of `Stacks.Chow.relativeCyclesAddEquivReduction` is base change along
 `S_red ⟶ S`, read on the underlying families of cycles on fibres. -/
 @[simp]
 theorem relativeCyclesAddEquivReduction_coe (α : ↥(relativeCycles f r)) :
-    (relativeCyclesAddEquivReduction f r α).val = baseChangeFamily f S.reductionι r α.val :=
-  relativeCyclesAddEquivOfUniversalHomeomorphism_coe f S.reductionι
+    (relativeCyclesAddEquivReduction f r α).val = baseChangeFamily f (AlgebraicGeometry.Scheme.reductionι S) r α.val :=
+  relativeCyclesAddEquivOfUniversalHomeomorphism_coe f (AlgebraicGeometry.Scheme.reductionι S)
     (fun _ => inferInstance) r α
 
 /-- The monoid of effective relative `r`-cycles does not change when the base is replaced by its
@@ -165,13 +165,13 @@ This is the reason the remark gives for the functor `S' ↦ z^eff(S' ×_S X / S'
 representable: it takes the same value on `S'` and on `S'_red`. -/
 def effectiveRelativeCyclesAddEquivReduction :
     ↥(effectiveRelativeCycles f r) ≃+
-      ↥(effectiveRelativeCycles (pullback.snd f S.reductionι) r) where
+      ↥(effectiveRelativeCycles (pullback.snd f (AlgebraicGeometry.Scheme.reductionι S)) r) where
   toFun α := ⟨relativeCyclesAddEquivReduction f r α.val, by
     rw [mem_effectiveRelativeCycles, relativeCyclesAddEquivReduction_coe]
-    exact isEffectiveFamily_baseChangeFamily f S.reductionι r α.val.val α.property⟩
+    exact isEffectiveFamily_baseChangeFamily f (AlgebraicGeometry.Scheme.reductionι S) r α.val.val α.property⟩
   invFun β := ⟨(relativeCyclesAddEquivReduction f r).symm β.val, by
     rw [mem_effectiveRelativeCycles]
-    refine (isEffectiveFamily_iff_baseChangeFamily f S.reductionι r _).mpr ?_
+    refine (isEffectiveFamily_iff_baseChangeFamily f (AlgebraicGeometry.Scheme.reductionι S) r _).mpr ?_
     rw [← relativeCyclesAddEquivReduction_coe f r,
       (relativeCyclesAddEquivReduction f r).apply_symm_apply]
     exact β.property⟩
@@ -184,7 +184,7 @@ along `S_red ⟶ S`, read on the underlying families of cycles on fibres. -/
 @[simp]
 theorem effectiveRelativeCyclesAddEquivReduction_coe (α : ↥(effectiveRelativeCycles f r)) :
     (effectiveRelativeCyclesAddEquivReduction f r α).val.val =
-      baseChangeFamily f S.reductionι r α.val.val :=
+      baseChangeFamily f (AlgebraicGeometry.Scheme.reductionι S) r α.val.val :=
   relativeCyclesAddEquivReduction_coe f r α.val
 
 end Stacks.Chow
@@ -194,29 +194,29 @@ end Stacks.Chow
 namespace AlgebraicGeometry.Scheme
 
 /-- The closed immersion `X_red ⟶ X ×_S S_red`. -/
-noncomputable def reductionToPullback {X S : Scheme.{u}} (f : X ⟶ S) :
-    X.reduction ⟶ pullback f S.reductionι :=
-  pullback.lift X.reductionι (reductionMap f) (reductionMap_comp_reductionι f).symm
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.reductionToPullback {X S : Scheme.{u}} (f : X ⟶ S) :
+    (Stacks.AlgebraicGeometry.Scheme.reduction X) ⟶ pullback f (Stacks.AlgebraicGeometry.Scheme.reductionι S) :=
+  pullback.lift (Stacks.AlgebraicGeometry.Scheme.reductionι X) (Stacks.AlgebraicGeometry.Scheme.reductionMap f) (Stacks.AlgebraicGeometry.Scheme.reductionMap_comp_reductionι f).symm
 
 /-- `X_red ⟶ X ×_S S_red` is a thickening: it is a closed immersion, `X ×_S S_red ⟶ X` being one,
 and surjective, `X ×_S S_red ⟶ X` being injective. -/
-theorem isThickening_reductionToPullback {X S : Scheme.{u}} (f : X ⟶ S) :
-    Stacks.Thickenings.IsThickening (reductionToPullback f) := by
-  have h : reductionToPullback f ≫ pullback.fst f S.reductionι = X.reductionι :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isThickening_reductionToPullback {X S : Scheme.{u}} (f : X ⟶ S) :
+    Stacks.Thickenings.IsThickening (Stacks.AlgebraicGeometry.Scheme.reductionToPullback f) := by
+  have h : Stacks.AlgebraicGeometry.Scheme.reductionToPullback f ≫ pullback.fst f (Stacks.AlgebraicGeometry.Scheme.reductionι S) = (Stacks.AlgebraicGeometry.Scheme.reductionι X) :=
     pullback.lift_fst _ _ _
-  have : IsClosedImmersion (reductionToPullback f ≫ pullback.fst f S.reductionι) :=
+  have : IsClosedImmersion (Stacks.AlgebraicGeometry.Scheme.reductionToPullback f ≫ pullback.fst f (Stacks.AlgebraicGeometry.Scheme.reductionι S)) :=
     h ▸ inferInstance
-  refine ⟨IsClosedImmersion.of_comp _ (pullback.fst f S.reductionι), fun y => ?_⟩
-  obtain ⟨x, hx⟩ := X.surjective_reductionι (pullback.fst f S.reductionι y)
-  refine ⟨x, (pullback.fst f S.reductionι).isEmbedding.injective ?_⟩
+  refine ⟨IsClosedImmersion.of_comp _ (pullback.fst f (Stacks.AlgebraicGeometry.Scheme.reductionι S)), fun y => ?_⟩
+  obtain ⟨x, hx⟩ := (Stacks.AlgebraicGeometry.Scheme.surjective_reductionι X (pullback.fst f (Stacks.AlgebraicGeometry.Scheme.reductionι S) y))
+  refine ⟨x, (pullback.fst f (Stacks.AlgebraicGeometry.Scheme.reductionι S)).isEmbedding.injective ?_⟩
   simpa [← h] using hx
 
-instance isClosedImmersion_reductionToPullback {X S : Scheme.{u}} (f : X ⟶ S) :
-    IsClosedImmersion (reductionToPullback f) :=
-  (isThickening_reductionToPullback f).1
+instance _root_.Stacks.AlgebraicGeometry.Scheme.isClosedImmersion_reductionToPullback {X S : Scheme.{u}} (f : X ⟶ S) :
+    IsClosedImmersion (Stacks.AlgebraicGeometry.Scheme.reductionToPullback f) :=
+  (Stacks.AlgebraicGeometry.Scheme.isThickening_reductionToPullback f).1
 
-theorem reductionToPullback_snd {X S : Scheme.{u}} (f : X ⟶ S) :
-    reductionToPullback f ≫ pullback.snd f S.reductionι = reductionMap f :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.reductionToPullback_snd {X S : Scheme.{u}} (f : X ⟶ S) :
+    Stacks.AlgebraicGeometry.Scheme.reductionToPullback f ≫ pullback.snd f (Stacks.AlgebraicGeometry.Scheme.reductionι S) = Stacks.AlgebraicGeometry.Scheme.reductionMap f :=
   pullback.lift_snd _ _ _
 
 end AlgebraicGeometry.Scheme
@@ -232,11 +232,11 @@ Base change along `S_red ⟶ S` identifies `z(X/S, r)` with `z(X ×_S S_red / S_
 `S_red`, along which proper pushforward identifies the groups of relative cycles (Tag 0H5E). -/
 @[stacks 0H5Y "the invariance z(X/S, r) = z(X_red/S_red, r)"]
 noncomputable def relativeCyclesAddEquivReductionReduction :
-    ↥(relativeCycles f r) ≃+ ↥(relativeCycles (Scheme.reductionMap f) r) :=
+    ↥(relativeCycles f r) ≃+ ↥(relativeCycles (AlgebraicGeometry.Scheme.reductionMap f) r) :=
   (relativeCyclesAddEquivReduction f r).trans
-    (relativeCyclesAddEquivOfIsThickening (Scheme.reductionMap f) (pullback.snd f S.reductionι)
-      (Scheme.reductionToPullback f) (Scheme.reductionToPullback_snd f)
-      (Scheme.isThickening_reductionToPullback f) r).symm
+    (relativeCyclesAddEquivOfIsThickening (AlgebraicGeometry.Scheme.reductionMap f) (pullback.snd f (AlgebraicGeometry.Scheme.reductionι S))
+      (AlgebraicGeometry.Scheme.reductionToPullback f) (AlgebraicGeometry.Scheme.reductionToPullback_snd f)
+      (AlgebraicGeometry.Scheme.isThickening_reductionToPullback f) r).symm
 
 end Stacks.Chow
 

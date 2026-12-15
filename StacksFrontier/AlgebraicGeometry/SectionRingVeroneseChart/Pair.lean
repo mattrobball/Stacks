@@ -101,7 +101,7 @@ down to degree one is the sibling
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite MonoidalCategory
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
 open HomogeneousLocalization
 open Stacks.AmpleFiniteAvoidance (grading nvOpen)
 open Stacks.GradedSections (powSections sectionRing)
@@ -109,7 +109,7 @@ open Stacks.NonvanishingOpen (nonvanishingOpen)
 open Stacks.TensorPowerTrivialize (resTop)
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.AlgebraicGeometry.ProjChartFromRatios
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open Stacks.AlgebraicGeometry.MorphismsIntoProj (toProj pullbackTwist)
 open Stacks.AlgebraicGeometry.ProjChartAlphaInstance (pullbackDegreeSection)
 open Stacks.AlgebraicGeometry.MorphismToProjUniversal (psiSection IsCompatible)
@@ -140,7 +140,7 @@ global section `a` of `L ^⊗ d`.** The degree-`d` piece is by definition the ra
 `DirectSum.of _ d`, so this is destructuring rather than a theorem; it is stated in the bundled
 form because every statement below needs the replacement performed before the statements about
 `X_a` apply. -/
-theorem exists_eq_of {d : ℕ} (g : grading L d) :
+theorem exists_eq_of {d : ℕ} (g : AmpleFiniteAvoidance.grading L d) :
     ∃ a : powSections L d, g = ⟨DirectSum.of (powSections L) d a,
       Stacks.ExternalGrading.of_mem_summand d a⟩ := by
   obtain ⟨a, ha⟩ := g.property
@@ -151,9 +151,9 @@ theorem exists_eq_of {d : ℕ} (g : grading L d) :
 /-- **The preimage of the standard open `D₊(g)` under the canonical morphism of Stacks Tag
 01PZ**, for `g` homogeneous of degree `d`. This is the family `W` that the uniqueness engine of
 Stacks Tag 01N8 compares two morphisms over. -/
-def chartOpen (hL : Stacks.Ample.IsAmple X L) {d : ℕ} (g : grading L d) : X.Opens :=
+def chartOpen (hL : Stacks.Ample.IsAmple X L) {d : ℕ} (g : AmpleFiniteAvoidance.grading L d) : X.Opens :=
   Stacks.SectionRingProjMorphism.projHomOfIsAmple L hL ⁻¹ᵁ
-    AlgebraicGeometry.Proj.basicOpen (grading L) (g : sectionRing L)
+    AlgebraicGeometry.Proj.basicOpen (AmpleFiniteAvoidance.grading L) (g : sectionRing L)
 
 /-- **`chartOpen` at `DirectSum.of _ d a` is `X_a`.** Clause (1) of Stacks Tag 01PZ. -/
 theorem chartOpen_of (hL : Stacks.Ample.IsAmple X L) {d : ℕ} (hd : 0 < d)
@@ -166,17 +166,17 @@ theorem chartOpen_of (hL : Stacks.Ample.IsAmple X L) {d : ℕ} (hd : 0 < d)
 `chartOpen_of` on one side and `nonvanishingOpen_pow` in degree one on the other, the two being
 `X_a` and `X_{a¹}`. -/
 theorem chartOpen_eq_nonvanishingOpen_psiSection (hL : Stacks.Ample.IsAmple X L) {d : ℕ}
-    (hd : 0 < d) (g : grading L d) :
+    (hd : 0 < d) (g : AmpleFiniteAvoidance.grading L d) :
     chartOpen L hL g
       = nonvanishingOpen X (natTensorPow L d)
-          (psiSection (grading L) (sectionRingVeronese L d) g) := by
+          (psiSection (AmpleFiniteAvoidance.grading L) (sectionRingVeronese L d) g) := by
   obtain ⟨a, rfl⟩ := exists_eq_of L g
   have h1 : nvOpen L (Stacks.SectionExtension.powSec L a 1) = nvOpen L a :=
     Opens.ext (by
       rw [Stacks.AmpleFiniteAvoidance.coe_nvOpen, Stacks.AmpleFiniteAvoidance.coe_nvOpen,
         Stacks.SectionExtension.nvLocus_powSec_one])
   rw [chartOpen_of L hL hd a,
-    Stacks.AlgebraicGeometry.MorphismToProjUniversal.nonvanishingOpen_psiSection (grading L)
+    Stacks.AlgebraicGeometry.MorphismToProjUniversal.nonvanishingOpen_psiSection (AmpleFiniteAvoidance.grading L)
       (sectionRingVeronese L d), nonvanishingOpen_pow, h1]
 
 /-! ### The pair of Stacks Tag 01N8 -/
@@ -186,35 +186,35 @@ theorem chartOpen_eq_nonvanishingOpen_psiSection (hL : Stacks.Ample.IsAmple X L)
 unique by `Stacks.AlgebraicGeometry.MorphismToProjUniversal.existsUnique_pair`, whose generation
 hypothesis is `iSup_nonvanishingOpen_psiSection_eq_top`. -/
 def pair {d : ℕ} (hd : 0 < d) (hcov : (⨆ a : powSections L d, nvOpen L a) = ⊤) :
-    Stacks.AlgebraicGeometry.ProjSectionsUnique.Pair (grading L) (natTensorPow L d) d :=
-  (Stacks.AlgebraicGeometry.MorphismToProjUniversal.existsUnique_pair (grading L) hd
+    Stacks.AlgebraicGeometry.ProjSectionsUnique.Pair (AmpleFiniteAvoidance.grading L) (natTensorPow L d) d :=
+  (Stacks.AlgebraicGeometry.MorphismToProjUniversal.existsUnique_pair (AmpleFiniteAvoidance.grading L) hd
     (sectionRingVeronese L d) (iSup_nonvanishingOpen_psiSection_eq_top L d hcov)).choose
 
 /-- The pair of Stacks Tag 01N8 is compatible with the datum it was produced from. -/
 theorem isCompatible_pair {d : ℕ} (hd : 0 < d)
     (hcov : (⨆ a : powSections L d, nvOpen L a) = ⊤) :
-    IsCompatible (grading L) (sectionRingVeronese L d) (pair L hd hcov) :=
-  (Stacks.AlgebraicGeometry.MorphismToProjUniversal.existsUnique_pair (grading L) hd
+    IsCompatible (AmpleFiniteAvoidance.grading L) (sectionRingVeronese L d) (pair L hd hcov) :=
+  (Stacks.AlgebraicGeometry.MorphismToProjUniversal.existsUnique_pair (AmpleFiniteAvoidance.grading L) hd
     (sectionRingVeronese L d) (iSup_nonvanishingOpen_psiSection_eq_top L d hcov)).choose_spec.1
 
 /-- The preimage of `D₊(g)` under the pair's morphism is `chartOpen`. This is
 `Stacks.AlgebraicGeometry.MorphismToProjUniversal.preimage_basicOpen_eq`, which is a consequence
 of compatibility and not a further hypothesis. -/
 theorem preimage_basicOpen_pair (hL : Stacks.Ample.IsAmple X L) {d : ℕ} (hd : 0 < d)
-    (hcov : (⨆ a : powSections L d, nvOpen L a) = ⊤) (g : grading L d) :
-    toProj (grading L) (pair L hd hcov).1
-        ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen (grading L) (g : sectionRing L)
+    (hcov : (⨆ a : powSections L d, nvOpen L a) = ⊤) (g : AmpleFiniteAvoidance.grading L d) :
+    toProj (AmpleFiniteAvoidance.grading L) (pair L hd hcov).1
+        ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen (AmpleFiniteAvoidance.grading L) (g : sectionRing L)
       = chartOpen L hL g := by
-  rw [Stacks.AlgebraicGeometry.MorphismToProjUniversal.preimage_basicOpen_eq (grading L)
+  rw [Stacks.AlgebraicGeometry.MorphismToProjUniversal.preimage_basicOpen_eq (AmpleFiniteAvoidance.grading L)
       (isCompatible_pair L hd hcov) g,
     chartOpen_eq_nonvanishingOpen_psiSection L hL hd g]
 
 /-- The preimage of `D₊(g)` under the lift of the canonical morphism is `chartOpen`, by
 definition of `chartOpen` once the lift is read back as a morphism into `Proj S`. -/
 theorem preimage_basicOpen_degreeLift (hL : Stacks.Ample.IsAmple X L) {d : ℕ} (hd : 0 < d)
-    (hcov : (⨆ a : powSections L d, nvOpen L a) = ⊤) (g : grading L d) :
-    toProj (grading L) (degreeLift L hL hd hcov)
-        ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen (grading L) (g : sectionRing L)
+    (hcov : (⨆ a : powSections L d, nvOpen L a) = ⊤) (g : AmpleFiniteAvoidance.grading L d) :
+    toProj (AmpleFiniteAvoidance.grading L) (degreeLift L hL hd hcov)
+        ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen (AmpleFiniteAvoidance.grading L) (g : sectionRing L)
       = chartOpen L hL g := by
   rw [chartOpen, toProj_degreeLift]
 
@@ -234,14 +234,14 @@ canonical morphism the chart's ring map satisfies it, because the canonical morp
 theorem pair_fst_eq_degreeLift (hL : Stacks.Ample.IsAmple X L) {d : ℕ} (hd : 0 < d)
     (hcov : (⨆ a : powSections L d, nvOpen L a) = ⊤) :
     (pair L hd hcov).1 = degreeLift L hL hd hcov := by
-  refine Stacks.AlgebraicGeometry.ProjSectionsUnique.eq_of_appLE_eq_on_away (grading L) hd
+  refine Stacks.AlgebraicGeometry.ProjSectionsUnique.eq_of_appLE_eq_on_away (AmpleFiniteAvoidance.grading L) hd
     (W := chartOpen L hL) (preimage_basicOpen_pair L hL hd hcov)
     (preimage_basicOpen_degreeLift L hL hd hcov) ?_
   intro g₀ n x hx
   obtain ⟨a, rfl⟩ := exists_eq_of L g₀
-  have hmem : x ∈ grading L (n * d) := by simpa [smul_eq_mul] using hx
+  have hmem : x ∈ AmpleFiniteAvoidance.grading L (n * d) := by simpa [smul_eq_mul] using hx
   set hf := Stacks.ExternalGrading.of_mem_summand d a with hfdef
-  set g : grading L d := ⟨DirectSum.of (powSections L) d a, hf⟩ with hgdef
+  set g : AmpleFiniteAvoidance.grading L d := ⟨DirectSum.of (powSections L) d a, hf⟩ with hgdef
   -- the chart open and the two inequalities it satisfies
   have hVW : chartOpen L hL g ≤ nvOpen L a := le_of_eq (chartOpen_of L hL hd a)
   have hW₀ : nvOpen L a ≤ nonvanishingOpen X (natTensorPow (natTensorPow L d) 1)
@@ -250,18 +250,18 @@ theorem pair_fst_eq_degreeLift (hL : Stacks.Ample.IsAmple X L) {d : ℕ} (hd : 0
   have hVle : chartOpen L hL g ≤ nonvanishingOpen X (natTensorPow (natTensorPow L d) 1)
       ((sectionRingVeronese L d).pow hf 1) := hVW.trans hW₀
   -- the canonical morphism restricted to the chart open is Tag 01N8's chart at `a`
-  have hΦ : (chartOpen L hL g).ι ≫ toProj (grading L) (degreeLift L hL hd hcov)
+  have hΦ : (chartOpen L hL g).ι ≫ toProj (AmpleFiniteAvoidance.grading L) (degreeLift L hL hd hcov)
       = ((sectionRingVeronese L d).homogeneousRatios hf hVle).chartToProj hd := by
     rw [← X.homOfLE_ι hVW, Category.assoc, toProj_degreeLift,
       Stacks.SectionRingProjImmersion.ι_comp_projHomOfIsAmple L hL a hd,
       ← chartToProj_eq_chartHom L d a hd,
-      Stacks.AlgebraicGeometry.MorphismToProjUniversal.homOfLE_chartToProj (grading L)
+      Stacks.AlgebraicGeometry.MorphismToProjUniversal.homOfLE_chartToProj (AmpleFiniteAvoidance.grading L)
         (sectionRingVeronese L d) hf hd hW₀ hVW]
   -- the value of the canonical morphism's ring map on the fraction
   have h2 := Stacks.AlgebraicGeometry.ProjChartGluing.appLE_awayToSection
     ((sectionRingVeronese L d).homogeneousRatios hf hVle) hd hΦ
     (preimage_basicOpen_degreeLift L hL hd hcov g).ge
-    (Away.mk (grading L) hf n x hx)
+    (Away.mk (AmpleFiniteAvoidance.grading L) hf n x hx)
   -- the local identity for the pair and for the chart
   have h1 := (isCompatible_pair L hd hcov).2 g (chartOpen L hL g)
     (preimage_basicOpen_pair L hL hd hcov g).ge n x hx ⟨x, hmem⟩ rfl
@@ -277,7 +277,7 @@ theorem pair_fst_eq_degreeLift (hL : Stacks.Ample.IsAmple X L) {d : ℕ} (hd : 0
 Stacks Tag 01PZ. -/
 theorem toProj_pair_fst (hL : Stacks.Ample.IsAmple X L) {d : ℕ} (hd : 0 < d)
     (hcov : (⨆ a : powSections L d, nvOpen L a) = ⊤) :
-    toProj (grading L) (pair L hd hcov).1
+    toProj (AmpleFiniteAvoidance.grading L) (pair L hd hcov).1
       = Stacks.SectionRingProjMorphism.projHomOfIsAmple L hL := by
   rw [pair_fst_eq_degreeLift L hL hd hcov, toProj_degreeLift]
 
@@ -288,11 +288,11 @@ morphism of Stacks Tag 01PZ. -/
 def twistIso (hL : Stacks.Ample.IsAmple X L) {d : ℕ} (hd : 0 < d)
     (hcov : (⨆ a : powSections L d, nvOpen L a) = ⊤) :
     (Scheme.Modules.pullback (Stacks.SectionRingProjMorphism.projHomOfIsAmple L hL)).obj
-        (twistingSheaf (grading L) (d : ℤ))
+        (twistingSheaf (AmpleFiniteAvoidance.grading L) (d : ℤ))
       ≅ natTensorPow L d :=
   eqToIso (congrArg
-      (fun φ : X ⟶ AlgebraicGeometry.Proj (grading L) =>
-        (Scheme.Modules.pullback φ).obj (twistingSheaf (grading L) (d : ℤ)))
+      (fun φ : X ⟶ AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L) =>
+        (Scheme.Modules.pullback φ).obj (twistingSheaf (AmpleFiniteAvoidance.grading L) (d : ℤ)))
       (toProj_pair_fst L hL hd hcov).symm) ≪≫
     (pair L hd hcov).2
 
@@ -302,11 +302,11 @@ the degree-one clause of compatibility, through
 `Stacks.AlgebraicGeometry.MorphismToProjUniversal.app_top_pullbackDegreeSection`, and it is what
 makes `twistIso` *the* comparison rather than some isomorphism of the two sides. -/
 theorem pair_snd_hom_app_top {d : ℕ} (hd : 0 < d)
-    (hcov : (⨆ a : powSections L d, nvOpen L a) = ⊤) (g : grading L d) :
+    (hcov : (⨆ a : powSections L d, nvOpen L a) = ⊤) (g : AmpleFiniteAvoidance.grading L d) :
     (pair L hd hcov).2.hom.app ⊤
-        (pullbackDegreeSection (grading L) (pair L hd hcov).1 g)
-      = psiSection (grading L) (sectionRingVeronese L d) g :=
-  Stacks.AlgebraicGeometry.MorphismToProjUniversal.app_top_pullbackDegreeSection (grading L)
+        (pullbackDegreeSection (AmpleFiniteAvoidance.grading L) (pair L hd hcov).1 g)
+      = psiSection (AmpleFiniteAvoidance.grading L) (sectionRingVeronese L d) g :=
+  Stacks.AlgebraicGeometry.MorphismToProjUniversal.app_top_pullbackDegreeSection (AmpleFiniteAvoidance.grading L)
     (isCompatible_pair L hd hcov) g
 
 end Monoidal

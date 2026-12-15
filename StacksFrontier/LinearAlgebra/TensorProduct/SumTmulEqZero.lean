@@ -34,9 +34,11 @@ equivalent to a finitely supported function on `I × J` (`Finsupp.finsuppProdEqu
 
 @[expose] public section
 
+namespace Stacks
 open Function
 
 namespace TensorProduct
+open scoped _root_.TensorProduct
 
 variable {R M N I J : Type*}
 
@@ -47,11 +49,11 @@ variable [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Modu
 /-- Under `M ⊗_R (J →₀ R) ≃ (J →₀ M)`, the element corresponding to `m` maps, along the map
 `M ⊗_R (J →₀ R) → M ⊗_R N` induced by `e_j ↦ y_j`, to `∑_j m_j ⊗ y_j`. -/
 theorem lTensor_linearCombination_finsuppScalarRight_symm [DecidableEq J] (y : J → N) (m : J →₀ M) :
-    (Finsupp.linearCombination R y).lTensor M ((finsuppScalarRight R R M J).symm m) =
+    (Finsupp.linearCombination R y).lTensor M ((TensorProduct.finsuppScalarRight R R M J).symm m) =
       m.sum fun j mj ↦ mj ⊗ₜ[R] y j := by
   induction m using Finsupp.induction_linear with
   | zero => simp
-  | add f g hf hg => simp [hf, hg, Finsupp.sum_add_index', add_tmul]
+  | add f g hf hg => simp [hf, hg, Finsupp.sum_add_index', TensorProduct.add_tmul]
   | single j mj => simp
 
 end Semiring
@@ -81,16 +83,16 @@ theorem sum_tmul_eq_zero_iff_exists_finsupp {x : I → M}
     have hψ : Surjective (Finsupp.linearCombination R x) :=
       (span_range_eq_top_iff_surjective_finsuppLinearCombination R).1 hx
     obtain ⟨t, ht⟩ := (lTensor_exact M (LinearMap.exact_subtype_ker_map φ) hφ
-      ((finsuppScalarRight R R M J).symm m)).1 h
+      ((TensorProduct.finsuppScalarRight R R M J).symm m)).1 h
     obtain ⟨s, rfl⟩ := LinearMap.rTensor_surjective (LinearMap.ker φ) hψ t
-    obtain ⟨k, rfl⟩ := (finsuppScalarLeft R (LinearMap.ker φ) I).symm.surjective s
-    have hm : (finsuppScalarRight R R M J).symm m =
+    obtain ⟨k, rfl⟩ := (TensorProduct.finsuppScalarLeft R (LinearMap.ker φ) I).symm.surjective s
+    have hm : (TensorProduct.finsuppScalarRight R R M J).symm m =
         k.sum fun i kᵢ ↦ x i ⊗ₜ[R] (kᵢ : J →₀ R) := by
       rw [← ht]
       clear ht
       induction k using Finsupp.induction_linear with
       | zero => simp
-      | add f g hf hg => simp [hf, hg, Finsupp.sum_add_index', tmul_add]
+      | add f g hf hg => simp [hf, hg, Finsupp.sum_add_index', TensorProduct.tmul_add]
       | single i kᵢ => simp
     rw [LinearEquiv.symm_apply_eq] at hm
     refine ⟨Finsupp.mapRange (fun v : LinearMap.ker φ ↦ (v : J →₀ R)) rfl k, fun j ↦ ?_, fun i ↦ ?_⟩
@@ -99,7 +101,7 @@ theorem sum_tmul_eq_zero_iff_exists_finsupp {x : I → M}
     · rw [Finsupp.mapRange_apply, ← Finsupp.linearCombination_apply]
       exact (k i).property
   · rintro ⟨a, ha, ha'⟩
-    have hm : (finsuppScalarRight R R M J).symm m = a.sum fun i aᵢ ↦ x i ⊗ₜ[R] aᵢ := by
+    have hm : (TensorProduct.finsuppScalarRight R R M J).symm m = a.sum fun i aᵢ ↦ x i ⊗ₜ[R] aᵢ := by
       rw [LinearEquiv.symm_apply_eq]
       ext j
       simp [map_finsuppSum, Finsupp.sum_apply, ha j]
@@ -108,3 +110,4 @@ theorem sum_tmul_eq_zero_iff_exists_finsupp {x : I → M}
     simp [Finsupp.linearCombination_apply, ha' i]
 
 end TensorProduct
+end Stacks

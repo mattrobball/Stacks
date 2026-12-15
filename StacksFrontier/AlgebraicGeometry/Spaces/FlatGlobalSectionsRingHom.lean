@@ -92,9 +92,10 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03ED](https://stacks.math.columbia.edu/tag/03ED)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance] AlgebraicGeometry.RingedSite.globalSectionsCommRing
 
@@ -103,6 +104,7 @@ noncomputable section
 universe u
 
 namespace RingHom.Flat
+open scoped _root_.RingHom _root_.RingHom.Flat
 
 /-- **Flatness of a ring map transports across a commutative square whose horizontal maps are
 bijective.**  If `a : A ≃ R` and `a' : A' ≃ R'` are bijective ring maps intertwining
@@ -121,8 +123,9 @@ theorem of_bijective_comm_square {A A' R R' : Type*} [CommRing A] [CommRing A'] 
 end RingHom.Flat
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The terminal chart of a representable presheaf -/
 
@@ -135,20 +138,20 @@ def etaleChartOfIso {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T : BigFppfOver
     (e : F ≅ yoneda.obj T) : SmallEtale B S hS F :=
   ⟨CostructuredArrow.mk e.inv, by
     have hId : MorphismProperty.ContainsIdentities
-        (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.IsMultiplicative.toContainsIdentities
     have hIso : MorphismProperty.RespectsIso
-        (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
     have hId' : MorphismProperty.ContainsIdentities
-        (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)) :=
       MorphismProperty.ContainsIdentities.inverseImage (BigFppfOver.toScheme B S hS)
     have hIso' : MorphismProperty.RespectsIso
-        (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)) :=
       MorphismProperty.RespectsIso.inverseImage _ (BigFppfOver.toScheme B S hS)
-    exact MorphismProperty.presheaf_of_isIso _ e.inv⟩
+    exact CategoryTheory.MorphismProperty.presheaf_of_isIso _ e.inv⟩
 
 /-- **The chart of a presheaf given by an isomorphism with a representable presheaf is a
 terminal object of the small étale site.**
@@ -247,7 +250,7 @@ theorem globalSectionsChartEval_globalSectionsRingHomSite (f : X ⟶ Y)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
     (a : RingCat.sectionsSubring (structureRingSheaf B S hS Y).obj) :
     globalSectionsChartEval B S hS X d.U (globalSectionsRingHomSite B S hS f a) =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op).hom
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op).hom
         (globalSectionsChartEval B S hS Y d.V a) :=
   globalSectionsRingHomSite_val_chartDiagram B S hS f a d
 
@@ -278,8 +281,8 @@ theorem flat_globalSectionsRingHomSite_of_isFlat_of_isAffineSpace {Y Y' : Algebr
     (globalSectionsRingHomSite B S hS g).Flat := by
   obtain ⟨T, hT, ⟨e⟩⟩ := hY
   obtain ⟨T', hT', ⟨e'⟩⟩ := hY'
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj T') := hT'
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') := hT'
   -- the morphism of the site representing `g`
   let h : T' ⟶ T := yoneda.preimage (e'.inv ≫ g.hom ≫ e.hom)
   have hcomm : (etaleChartOfIso B S hS e').obj.hom ≫ g.hom =
@@ -291,12 +294,12 @@ theorem flat_globalSectionsRingHomSite_of_isFlat_of_isAffineSpace {Y Y' : Algebr
     hg T' T e'.inv e.inv h (etaleChartOfIso B S hS e').property
       (etaleChartOfIso B S hS e).property hcomm.symm
   have hring : RingHom.Flat
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map h).op).hom := by
-    rw [Scheme.Γ_map_op]
-    exact HasRingHomProperty.appTop (P := @_root_.AlgebraicGeometry.Flat.{u}) _ hflat
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map h).op).hom := by
+    rw [AlgebraicGeometry.Scheme.Γ_map_op]
+    exact AlgebraicGeometry.HasRingHomProperty.appTop (P := @_root_.AlgebraicGeometry.Flat.{u}) _ hflat
   have hsq : (globalSectionsChartEval B S hS Y' (etaleChartOfIso B S hS e')).comp
         (globalSectionsRingHomSite B S hS g) =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map h).op).hom.comp
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map h).op).hom.comp
         (globalSectionsChartEval B S hS Y (etaleChartOfIso B S hS e)) :=
     RingHom.ext fun a => globalSectionsChartEval_globalSectionsRingHomSite B S hS g
       ⟨etaleChartOfIso B S hS e', etaleChartOfIso B S hS e, h, hcomm⟩ a
@@ -333,3 +336,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

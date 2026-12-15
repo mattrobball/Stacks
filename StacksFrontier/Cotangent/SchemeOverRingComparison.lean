@@ -55,13 +55,15 @@ So `L_{(p⁻¹𝒪)_x/Λ̲_x} = L_{Λ_{p(x)}/Λ} = 0` by item (3) of Tag 08R2
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u t
 
 namespace AlgebraicGeometry.SchemeOverRing
+open scoped _root_.AlgebraicGeometry
 
-variable (Λ : Type u) [CommRing Λ] {X : Scheme.{u}} (p : X ⟶ Spec (CommRingCat.of Λ))
+variable (Λ : Type u) [CommRing Λ] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of Λ))
 
 section Stalks
 
@@ -130,13 +132,13 @@ abbrev pullbackStalkComparison (x : X) :=
   Stacks.Sheaves.PullbackUnit.stalkComparison (structureRingedSpaceHom Λ p).hom.base
     CommRingCat.{u}
     ((Stacks.Sheaves.RingedSpaceDifferentials.sheafAdjunction
-      (structureRingedSpaceHom Λ p)).unit.app (Spec (CommRingCat.of Λ)).toRingedSpace.sheaf).hom x
+      (structureRingedSpaceHom Λ p)).unit.app (AlgebraicGeometry.Spec (CommRingCat.of Λ)).toRingedSpace.sheaf).hom x
 
 /-- The comparison of stalks is compatible with the maps from `Λ`. -/
 theorem toStalk_comp_pullbackStalkComparison (x : X) :
-    StructureSheaf.toStalk Λ ((structureRingedSpaceHom Λ p).hom.base x) ≫
+    AlgebraicGeometry.StructureSheaf.toStalk Λ ((structureRingedSpaceHom Λ p).hom.base x) ≫
       pullbackStalkComparison Λ p x = pullbackStalkMap Λ p x :=
-  (Category.assoc _ _ _).trans (congrArg (fun t => (Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫ t)
+  (Category.assoc _ _ _).trans (congrArg (fun t => (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫ t)
     (Stacks.Sheaves.PullbackUnit.germ_stalkComparison (structureRingedSpaceHom Λ p).hom.base
       CommRingCat.{u} _ x ⊤ trivial))
 
@@ -165,17 +167,17 @@ theorem isLocalization_pullbackStalkMap (x : X) :
     IsLocalization.AtPrime (CategoryTheory.Sheaf.stalkRing (X := X.carrier) x
       (pullbackStructureSheaf Λ p)) (imagePrime Λ p x).asIdeal := by
   let := (pullbackStalkMap Λ p x).hom.toAlgebra
-  let : Algebra Λ ((Spec.structureSheaf Λ).presheaf.stalk (imagePrime Λ p x)) :=
-    StructureSheaf.stalkAlgebra Λ (imagePrime Λ p x)
-  have : IsLocalization.AtPrime ((Spec.structureSheaf Λ).presheaf.stalk (imagePrime Λ p x))
+  let : Algebra Λ ((AlgebraicGeometry.Spec.structureSheaf Λ).presheaf.stalk (imagePrime Λ p x)) :=
+    AlgebraicGeometry.StructureSheaf.stalkAlgebra Λ (imagePrime Λ p x)
+  have : IsLocalization.AtPrime ((AlgebraicGeometry.Spec.structureSheaf Λ).presheaf.stalk (imagePrime Λ p x))
       (imagePrime Λ p x).asIdeal :=
-    StructureSheaf.IsLocalization.to_stalk Λ (imagePrime Λ p x)
+    AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk Λ (imagePrime Λ p x)
   have hiso := Stacks.Sheaves.PullbackUnit.isIso_stalkComparison
-    (structureRingedSpaceHom Λ p).hom.base (Spec (CommRingCat.of Λ)).toRingedSpace.sheaf x
-  let e : (Spec.structureSheaf Λ).presheaf.stalk (imagePrime Λ p x) ≃+*
+    (structureRingedSpaceHom Λ p).hom.base (AlgebraicGeometry.Spec (CommRingCat.of Λ)).toRingedSpace.sheaf x
+  let e : (AlgebraicGeometry.Spec.structureSheaf Λ).presheaf.stalk (imagePrime Λ p x) ≃+*
       CategoryTheory.Sheaf.stalkRing (X := X.carrier) x (pullbackStructureSheaf Λ p) :=
     (@asIso _ _ _ _ (pullbackStalkComparison Λ p x) hiso).commRingCatIsoToRingEquiv
-  let e' : (Spec.structureSheaf Λ).presheaf.stalk (imagePrime Λ p x) ≃ₐ[Λ]
+  let e' : (AlgebraicGeometry.Spec.structureSheaf Λ).presheaf.stalk (imagePrime Λ p x) ≃ₐ[Λ]
       CategoryTheory.Sheaf.stalkRing (X := X.carrier) x (pullbackStructureSheaf Λ p) :=
     AlgEquiv.ofCommutes e (fun r =>
       ConcreteCategory.congr_hom (toStalk_comp_pullbackStalkComparison Λ p x) r)
@@ -231,3 +233,4 @@ theorem isIso_constantComparison
   (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).2 (quasiIso_constantComparison Λ p)
 
 end AlgebraicGeometry.SchemeOverRing
+end Stacks

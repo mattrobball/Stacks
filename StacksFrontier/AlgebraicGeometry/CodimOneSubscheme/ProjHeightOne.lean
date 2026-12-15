@@ -112,9 +112,10 @@ already forces the codimension to be one.
 * [Stacks Project, Tag 0B5Q](https://stacks.math.columbia.edu/tag/0B5Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace HomogeneousLocalization
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.HomogeneousLocalization
 open Stacks.GradedChartAssociatedPrimes Stacks.GradedLaurent
 
 universe u
@@ -155,8 +156,9 @@ theorem codimension_eq_one_of_topologicalKrullDim_add_one {T : Type*} [Topologic
     exact absurd (by exact_mod_cast hheight : d + 1 = d) (by omega)
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.ProjectiveSpectrum _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 /-! ### A prime omitting the irrelevant ideal omits a degree-one element -/
 
@@ -199,8 +201,8 @@ by the same fractions, and `chartFraction` is by definition `awayToSection` appl
 `HomogeneousLocalization.Away.mk`. -/
 theorem map_awayToSection_under_eq_ker [IsNoetherianRing A]
     (hgen : Algebra.adjoin (𝒜 0) ((𝒜 1 : Set A)) = ⊤) (hf : f ∈ 𝒜 1)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒜) [IsClosedImmersion i] :
-    Ideal.map (Proj.awayToSection 𝒜 f).hom
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒜) [IsClosedImmersion i] :
+    Ideal.map (ProjectiveSpectrum.Proj.awayToSection 𝒜 f).hom
         (((idealOfClosedSubscheme 𝒜 i).map
           (algebraMap A (Localization.Away f))).under (Away 𝒜 f))
       = RingHom.ker (i.app (Proj.basicOpen 𝒜 f)).hom := by
@@ -225,10 +227,10 @@ codimension one. Then every prime associated to the homogeneous ideal `I(Z)` has
 This is the geometric input that Tag 0BXL needs, read on a standard chart `D₊(f)` with `f` of
 degree one avoiding the prime; see the module docstring for the four steps. -/
 theorem height_eq_one_of_mem_associatedPrimes_idealOfClosedSubscheme [IsNoetherianRing A]
-    (hgen : Algebra.adjoin (𝒜 0) ((𝒜 1 : Set A)) = ⊤) {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒜)
+    (hgen : Algebra.adjoin (𝒜 0) ((𝒜 1 : Set A)) = ⊤) {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒜)
     [IsClosedImmersion i] (hno : HasNoEmbeddedPoints Z)
     (hcodim : ∀ W ∈ irreducibleComponents Z, ∀ x : Z,
-      IsGenericPoint x W → codimension (IrreducibleCloseds.closureSingleton (i.base x)) = 1)
+      IsGenericPoint x W → codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton (i.base x)) = 1)
     {p : Ideal A} (hp : p ∈ Submodule.associatedPrimes (idealOfClosedSubscheme 𝒜 i)) :
     p.height = 1 := by
   have hprime : p.IsPrime := hp.toIsPrime
@@ -243,9 +245,9 @@ theorem height_eq_one_of_mem_associatedPrimes_idealOfClosedSubscheme [IsNoetheri
   -- transport it to the ring of sections, where the geometric statement lives. The underlying
   -- ring homomorphism of the chart isomorphism is `awayToSection` definitionally, so `exact`
   -- crosses the two spellings where `rw` would not.
-  let e : Away 𝒜 f ≃+* Γ(Proj 𝒜, Proj.basicOpen 𝒜 f) :=
+  let e : Away 𝒜 f ≃+* Γ(AlgebraicGeometry.Proj 𝒜, Proj.basicOpen 𝒜 f) :=
     (Proj.basicOpenIsoAway 𝒜 f hf Nat.one_pos).commRingCatIsoToRingEquiv
-  have hqe : Ideal.map (Proj.awayToSection 𝒜 f).hom
+  have hqe : Ideal.map (ProjectiveSpectrum.Proj.awayToSection 𝒜 f).hom
       ((p.map (algebraMap A (Localization.Away f))).under (Away 𝒜 f))
         ∈ Submodule.associatedPrimes (RingHom.ker (i.app (Proj.basicOpen 𝒜 f)).hom) := by
     rw [← map_awayToSection_under_eq_ker 𝒜 hgen hf i]
@@ -269,9 +271,9 @@ This is `height_eq_one_of_mem_associatedPrimes_idealOfClosedSubscheme` fed to
 `idealOfClosedSubscheme_isPrincipal_of_height_eq_one`. -/
 theorem idealOfClosedSubscheme_isPrincipal_of_codimension_one [IsDomain A] [IsNoetherianRing A]
     [UniqueFactorizationMonoid A] (hgen : Algebra.adjoin (𝒜 0) ((𝒜 1 : Set A)) = ⊤)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒜) [IsClosedImmersion i] (hno : HasNoEmbeddedPoints Z)
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒜) [IsClosedImmersion i] (hno : HasNoEmbeddedPoints Z)
     (hcodim : ∀ W ∈ irreducibleComponents Z, ∀ x : Z,
-      IsGenericPoint x W → codimension (IrreducibleCloseds.closureSingleton (i.base x)) = 1) :
+      IsGenericPoint x W → codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton (i.base x)) = 1) :
     (idealOfClosedSubscheme 𝒜 i).IsPrincipal :=
   idealOfClosedSubscheme_isPrincipal_of_height_eq_one 𝒜 i fun _ hp =>
     height_eq_one_of_mem_associatedPrimes_idealOfClosedSubscheme 𝒜 hgen i hno hcodim hp
@@ -293,10 +295,10 @@ single homogeneous equation see
 @[stacks 0BXL]
 theorem projectiveSpace_idealOfClosedSubscheme_isPrincipal_of_codimension_one (R : Type u)
     [CommRing R] [IsDomain R] [IsNoetherianRing R] [UniqueFactorizationMonoid R] (n : ℕ)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R))
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R))
     [IsClosedImmersion i] (hno : HasNoEmbeddedPoints Z)
     (hcodim : ∀ W ∈ irreducibleComponents Z, ∀ x : Z,
-      IsGenericPoint x W → codimension (IrreducibleCloseds.closureSingleton (i.base x)) = 1) :
+      IsGenericPoint x W → codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton (i.base x)) = 1) :
     (idealOfClosedSubscheme
       (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) i).IsPrincipal :=
   idealOfClosedSubscheme_isPrincipal_of_codimension_one _
@@ -312,10 +314,10 @@ asserts only principality, so the tag sits on
 `projectiveSpace_idealOfClosedSubscheme_isPrincipal_of_codimension_one` alone and not here. -/
 theorem projectiveSpace_exists_homogeneous_eq_idealOfClosedSubscheme_of_codimension_one
     (R : Type u) [CommRing R] [IsDomain R] [IsNoetherianRing R] [UniqueFactorizationMonoid R]
-    (n : ℕ) {Z : Scheme.{u}} (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R))
+    (n : ℕ) {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R))
     [IsClosedImmersion i] (hno : HasNoEmbeddedPoints Z)
     (hcodim : ∀ W ∈ irreducibleComponents Z, ∀ x : Z,
-      IsGenericPoint x W → codimension (IrreducibleCloseds.closureSingleton (i.base x)) = 1) :
+      IsGenericPoint x W → codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton (i.base x)) = 1) :
     ∃ (d : ℕ) (F : MvPolynomial (Fin (n + 1)) R),
       F ∈ MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R d ∧
         idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) i =
@@ -336,17 +338,17 @@ Projective space over a field is irreducible and of dimension `n`, the closure o
 homeomorphic to `W`; so this is
 `codimension_eq_one_of_topologicalKrullDim_add_one`. -/
 theorem projectiveSpace_codimension_closureSingleton_eq_one (k : Type u) [Field k] (n : ℕ)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k))
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k))
     [IsClosedImmersion i] {W : Set Z} {x : Z} (hx : IsGenericPoint x W)
     (hW : topologicalKrullDim W + 1 = (n : WithBot ℕ∞)) :
-    codimension (IrreducibleCloseds.closureSingleton (i.base x)) = 1 := by
+    codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton (i.base x)) = 1 := by
   have hdimP : topologicalKrullDim
-      (Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k)) = (n : WithBot ℕ∞) := by
+      (AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k)) = (n : WithBot ℕ∞) := by
     simpa using Stacks.ProjectiveSpace.topologicalKrullDim_proj_fin k (r := n + 1) n.succ_pos
   refine codimension_eq_one_of_topologicalKrullDim_add_one hdimP _ ?_
-  have himage : (IrreducibleCloseds.closureSingleton (i.base x) :
-      Set (Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k))) = i.base '' W := by
-    rw [IrreducibleCloseds.coe_closureSingleton, ← hx.def, ← Set.image_singleton,
+  have himage : (TopologicalSpace.IrreducibleCloseds.closureSingleton (i.base x) :
+      Set (AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k))) = i.base '' W := by
+    rw [TopologicalSpace.IrreducibleCloseds.coe_closureSingleton, ← hx.def, ← Set.image_singleton,
       i.isClosedEmbedding.closure_image_eq]
   rw [himage, ← hW,
     IsHomeomorph.topologicalKrullDim_eq _ (i.isClosedEmbedding.isEmbedding.homeomorphImage
@@ -363,7 +365,7 @@ dimension `n - 1` has codimension one, so this is a special case of Tag 0BXL in 
 `projectiveSpace_idealOfClosedSubscheme_isPrincipal_of_codimension_one`. -/
 @[stacks 0BXU]
 theorem projectiveSpace_idealOfClosedSubscheme_isPrincipal_of_dimension (k : Type u) [Field k]
-    (n : ℕ) {Z : Scheme.{u}} (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k))
+    (n : ℕ) {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k))
     [IsClosedImmersion i] (hno : HasNoEmbeddedPoints Z)
     (hdim : ∀ W ∈ irreducibleComponents Z, topologicalKrullDim W + 1 = (n : WithBot ℕ∞)) :
     (idealOfClosedSubscheme
@@ -376,3 +378,4 @@ end ProjectiveSpace
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 end
+end Stacks

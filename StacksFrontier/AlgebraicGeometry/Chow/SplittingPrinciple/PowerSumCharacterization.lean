@@ -33,6 +33,7 @@ the sum of the `p`th powers.
 
 public noncomputable section
 
+namespace Stacks
 namespace AlgebraicGeometry
 
 open MvPolynomial
@@ -139,3 +140,4 @@ public theorem eq_powerSumPolynomial_iff_eval_esymm
   exact eval₂Hom_esymm_fin_powerSumPolynomial p hp n hn
 
 end AlgebraicGeometry
+end Stacks

@@ -44,15 +44,17 @@ implication (1) ⇒ (2).
 * [Stacks Project, Tag 0GB7](https://stacks.math.columbia.edu/tag/0GB7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The universe-lifted Yoneda image of a morphism of the big fppf site of `S` is surjective on
 points if and only if the underlying morphism of schemes is surjective. -/
@@ -72,7 +74,7 @@ representable by algebraic spaces with that property is surjective on points. -/
 private theorem isSurjectiveULift_of_relative_surjective
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} {a : F ⟶ G}
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}) a) :
     Space.IsSurjectiveULift.{u + 1} B S hS a := by
   have hrep : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS a := fun A ξ ↦
@@ -108,7 +110,7 @@ private theorem relative_etale_of_hasPropertyULift
     (het : Space.HasPropertyULift.{u + 1} B S hS
       (fun _ _ k ↦ Space.IsEtaleULift.{u + 1} B S hS k.hom) a hrep) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}) a := by
   refine ⟨hsite, ?_⟩
   intro A b g p m hpb
@@ -130,7 +132,7 @@ private theorem relative_surjective_of_isSurjectiveULift
     (hsite : (uliftYoneda.{u + 1} (C := BigFppfOver B S hS)).relativelyRepresentable a)
     (hsurj : Space.IsSurjectiveULift.{u + 1} B S hS a) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}) a := by
   refine ⟨hsite, ?_⟩
   intro A b g p m hpb
@@ -190,18 +192,18 @@ theorem IsQuasiCompactSpace.isQuasiCompactSpaceULift_of_isReduction
   have hsmooth : Space.HasPropertyULift.{u + 1} B S hS
       (Space.smoothPropertyULift.{u + 1} B S hS) c.hom hc.1 := fun U ξ ↦
     holdsOnEveryEtaleChartULift_of_isEtaleULift_over_site B S hS
-      (@AlgebraicGeometry.Smooth.{u} : MorphismProperty Scheme.{u})
-      (fun k hk ↦ by have : Etale k := hk; infer_instance) _ (hc.2 U ξ)
+      (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (fun k hk ↦ by have : AlgebraicGeometry.Etale k := hk; infer_instance) _ (hc.2 U ξ)
   have sq : IsPullback (pullback.fst c i) (pullback.snd c i) c i :=
     IsPullback.of_hasPullback c i
-  have hP : IsReduction B S hS Y (pullback c i) (pullback.fst c i) :=
+  have hP : IsReduction B S hS Y (Limits.pullback c i) (pullback.fst c i) :=
     isReduction_pullback_reduction_of_smooth B S hS hY hX hc.1 hsmooth hi sq
   -- the affine case of Stacks 0AIN presents that reduction by an affine object of the site
   obtain ⟨Y₀, i₀, T, hTaff, ⟨e₀⟩, h₀⟩ :=
     exists_isReduction_isAffine_of_isAffineFormalAlgebraicSpace B S hS Y haffine
-  obtain ⟨k, hk, -⟩ := h₀.universal (pullback c i) hP.algebraic hP.reduced (pullback.fst c i)
+  obtain ⟨k, hk, -⟩ := h₀.universal (Limits.pullback c i) hP.algebraic hP.reduced (pullback.fst c i)
   have _ : IsIso k := IsReduction.isIso_of_comp_eq B S hS hP h₀ hk
-  have e : (uliftYoneda.{u + 1}).obj T ≅ (pullback c i).obj :=
+  have e : (uliftYoneda.{u + 1}).obj T ≅ (Limits.pullback c i).obj :=
     e₀ ≪≫ ((sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))).mapIso
       (asIso k)).symm
   -- the second projection is representable by algebraic spaces, étale and surjective
@@ -212,7 +214,7 @@ theorem IsQuasiCompactSpace.isQuasiCompactSpaceULift_of_isReduction
       (isSurjective_of_isLocallySurjective B S hS hsurjective)
   have _ := hTaff
   exact isQuasiCompactSpaceULift_of_isEtale_of_isSurjective_of_schemeSource B S hS
-    (pullback.snd c i).hom T e (Scheme.compactSpace_of_isAffine _) hsnd.1 hsnd.2 hsndSurj
+    (pullback.snd c i).hom T e (AlgebraicGeometry.Scheme.compactSpace_of_isAffine _) hsnd.1 hsnd.2 hsndSurj
 
 /-! ### The implication (1) ⇒ (2) -/
 
@@ -282,7 +284,7 @@ theorem isLocallySurjective_sigmaDesc_of_jointlySurjective_points {I : Type (u +
       (z : Space.pointsULift.{u + 1} B S hS (Xi i).obj),
       Space.pointsMapULift.{u + 1} B S hS (Xi i).obj (f i).hom z = p) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-    Sheaf.IsLocallySurjective (Sigma.desc f) := by
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc f) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   -- Stacks 0AIG: each member is representable by objects of the site
   have hrep : ∀ i, (uliftYoneda.{u + 1} (C := BigFppfOver B S hS)).relativelyRepresentable
@@ -290,7 +292,7 @@ theorem isLocallySurjective_sigmaDesc_of_jointlySurjective_points {I : Type (u +
     relativelyRepresentable_of_isEtale_of_isAffineFormal B S hS (f i) (haffine i)
       (hf i).1 (hf i).2
   have hetRel : ∀ i, (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}) (f i).hom := fun i ↦
     relative_etale_of_hasPropertyULift B S hS (hrep i) (hf i).2
   constructor
@@ -338,13 +340,13 @@ theorem isLocallySurjective_sigmaDesc_of_jointlySurjective_points {I : Type (u +
   refine (Sieve.generate_le_iff _ _).mpr ?_
   rintro W k ⟨i⟩
   refine ⟨uliftYonedaEquiv.{u + 1} ((hrep i).fst ξ ≫ (Sigma.ι Xi i).hom), ?_⟩
-  have hι : (Sigma.ι Xi i).hom ≫ (Sigma.desc f).hom = (f i).hom := by
-    have h : (Sigma.ι Xi i ≫ Sigma.desc f).hom = (f i).hom := by rw [Sigma.ι_comp_desc]
+  have hι : (Sigma.ι Xi i).hom ≫ (Limits.Sigma.desc f).hom = (f i).hom := by
+    have h : (Sigma.ι Xi i ≫ Limits.Sigma.desc f).hom = (f i).hom := by rw [Sigma.ι_comp_desc]
     exact h
-  calc (Sigma.desc f).hom.app _ (uliftYonedaEquiv.{u + 1}
+  calc (Limits.Sigma.desc f).hom.app _ (uliftYonedaEquiv.{u + 1}
           ((hrep i).fst ξ ≫ (Sigma.ι Xi i).hom))
       = uliftYonedaEquiv.{u + 1}
-          (((hrep i).fst ξ ≫ (Sigma.ι Xi i).hom) ≫ (Sigma.desc f).hom) :=
+          (((hrep i).fst ξ ≫ (Sigma.ι Xi i).hom) ≫ (Limits.Sigma.desc f).hom) :=
         (uliftYonedaEquiv_comp.{u + 1} _ _).symm
     _ = uliftYonedaEquiv.{u + 1} ((hrep i).fst ξ ≫ (f i).hom) := by
         rw [Category.assoc, hι]
@@ -383,12 +385,12 @@ theorem exists_finite_subcover_of_isQuasiCompactSpaceULift_reduction
     (hWetale : ∀ j, IsRepresentableEtale B S hS (w j))
     (hWcover : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc w))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc w))
     (hi : IsReduction B S hS X Xred i)
     (hqc : Space.IsQuasiCompactSpaceULift.{u + 1} B S hS Xred.obj) :
     ∃ (σ : Type (u + 1)) (_ : Finite σ) (κ : σ → I),
       letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc fun s ↦ w (κ s)) := by
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc fun s ↦ w (κ s)) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   obtain ⟨U, φ, hUcompact, hφSurj, -⟩ := hqc
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj U) := hUcompact
@@ -478,3 +480,4 @@ theorem tfae_isQuasiCompactSpace_of_isReduction
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

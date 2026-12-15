@@ -94,18 +94,20 @@ quasi-compact object; injectivity needs no such hypothesis.
 * [Stacks Project, Tag 01LX](https://stacks.math.columbia.edu/tag/01LX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.AffineAlgebraEquivalence Stacks.RelativeSpec
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace GradedAlgebraCone
 
-variable (X : Scheme.{u}) (A : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf)
+variable (X : AlgebraicGeometry.Scheme.{u}) (A : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf)
   (hc : ∀ (i j : ℤ) (W : (Opens ↥X)ᵒᵖ) (a : (A.piece i).val.obj W) (b : (A.piece j).val.obj W),
     HEq ((A.mul i j).app W a b) ((A.mul j i).app W b a))
   [AlgebraSheaf.IsQuasicoherent (gradedAlgebraSheaf X A hc)]
@@ -116,7 +118,7 @@ def projection : relativeSpec (gradedAlgebraSheaf X A hc) ⟶ X :=
   relativeSpecToBase (gradedAlgebraSheaf X A hc)
 
 /-- The projection of the relative spectrum of a quasi-coherent algebra is affine. -/
-instance isAffineHom_projection : IsAffineHom (projection X A hc) :=
+instance isAffineHom_projection : AlgebraicGeometry.IsAffineHom (projection X A hc) :=
   isAffineHom_relativeSpecToBase (gradedAlgebraSheaf X A hc)
 
 /-- **The direct image `π_* 𝒪` of the relative spectrum of the ungraded realization of a sheaf of
@@ -303,7 +305,7 @@ end GradedAlgebraCone
 
 namespace AbstractCone
 
-variable (S : Scheme.{u}) (E : SheafOfModules.{u} S.ringCatSheaf) [E.IsQuasicoherent]
+variable (S : AlgebraicGeometry.Scheme.{u}) (E : SheafOfModules.{u} S.ringCatSheaf) [E.IsQuasicoherent]
 
 /-- Quasi-coherence of `Sym(ℰ)` in the spelling the cone construction takes it: the instance of
 Tag 01CK is stated for `AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf`, whose head
@@ -362,7 +364,7 @@ namespace VectorBundle
 
 section OfModule
 
-variable (S : Scheme.{u}) (E : SheafOfModules.{u} S.ringCatSheaf) [E.IsQuasicoherent]
+variable (S : AlgebraicGeometry.Scheme.{u}) (E : SheafOfModules.{u} S.ringCatSheaf) [E.IsQuasicoherent]
 
 /-- **Stacks Project, Tag 01M2.**  *The vector bundle associated to a quasi-coherent
 `𝒪_S`-module `ℰ`*, `𝐕(ℰ) = Spec_S(Sym(ℰ))`, as a vector bundle over `S` in the sense of Tag
@@ -401,13 +403,13 @@ end OfModule
 
 /-- The functor `V ↦ (π_* 𝒪_V)_1` from vector bundles over `S` to quasi-coherent
 `𝒪_S`-modules is essentially surjective. -/
-instance essSurj_degreeOneFunctor' (S : Scheme.{u}) : (degreeOneFunctor S).EssSurj :=
+instance essSurj_degreeOneFunctor' (S : AlgebraicGeometry.Scheme.{u}) : (degreeOneFunctor S).EssSurj :=
   essSurj_degreeOneFunctor S fun E hE =>
     haveI := hE
     AbstractCone.symmetricPresentation S E
 
 /-- The functor `V ↦ ℰ_1` is an equivalence: it is faithful, full and essentially surjective. -/
-instance isEquivalence_degreeOneFunctor (S : Scheme.{u}) :
+instance isEquivalence_degreeOneFunctor (S : AlgebraicGeometry.Scheme.{u}) :
     (degreeOneFunctor S).IsEquivalence where
 
 /-- The category of vector bundles over a scheme `S` is anti-equivalent to the category of
@@ -419,12 +421,12 @@ standard forms of an anti-equivalence this is the one with the opposite taken on
 side, which is the side the source's two functors are contravariant on, and it is the form of
 Tag 01SA's `(AffineOver S)ᵒᵖ ≌ QuasicoherentAlgebra S` that this one restricts. -/
 @[stacks 062N "the anti-equivalence between vector bundles over S and quasi-coherent O_S-modules"]
-def degreeOneEquivalence (S : Scheme.{u}) :
+def degreeOneEquivalence (S : AlgebraicGeometry.Scheme.{u}) :
     (VectorBundle S)ᵒᵖ ≌ Scheme.QuasicoherentModules S :=
   (degreeOneFunctor S).asEquivalence
 
 /-- The functor of `degreeOneEquivalence S` is `degreeOneFunctor S`. -/
-@[simp] theorem degreeOneEquivalence_functor (S : Scheme.{u}) :
+@[simp] theorem degreeOneEquivalence_functor (S : AlgebraicGeometry.Scheme.{u}) :
     (degreeOneEquivalence S).functor = degreeOneFunctor S := rfl
 
 end VectorBundle
@@ -432,3 +434,4 @@ end VectorBundle
 end AlgebraicGeometry
 
 end
+end Stacks

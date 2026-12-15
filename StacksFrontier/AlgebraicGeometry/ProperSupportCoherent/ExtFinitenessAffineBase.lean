@@ -172,12 +172,13 @@ end Affine
 
 /-- A coherent module on the spectrum of a Noetherian ring has finite global sections. -/
 theorem moduleFinite_moduleSpecΓ_of_isCoherent {A : Type u} [CommRing A] [IsNoetherianRing A]
-    (M : (Spec (CommRingCat.of A)).Modules) (hM : M.IsCoherent) :
+    (M : (Spec (CommRingCat.of A)).Modules) (hM : (Root.SheafOfModules.IsCoherent M)) :
     Module.Finite A (AlgebraicGeometry.moduleSpecΓFunctor.obj M) := by
   obtain ⟨hqc, hft⟩ := CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent M
   exact (AlgebraicGeometry.tilde_isFiniteType_iff
       (AlgebraicGeometry.moduleSpecΓFunctor.obj M)).mp
-    (hft.of_iso (asIso M.fromTildeΓ).symm)
+    (Stacks.SheafOfModules.IsFiniteType.of_iso (R := (Spec (CommRingCat.of A)).ringCatSheaf)
+      hft (asIso M.fromTildeΓ).symm)
 
 /-- On an affine Noetherian base, the degree-zero cohomology of derived global sections of a
 complex with quasi-coherent cohomology sheaves whose degree-zero cohomology sheaf is coherent is
@@ -187,8 +188,8 @@ theorem moduleFinite_homologyZero_derivedGlobalSections
     (N : DerivedCategory (Spec (CommRingCat.of A)).Modules)
     (hqc : ∀ i : ℤ, ((DerivedCategory.homologyFunctor (Spec (CommRingCat.of A)).Modules i).obj
       N).IsQuasicoherent)
-    (hcoh : ((DerivedCategory.homologyFunctor (Spec (CommRingCat.of A)).Modules 0).obj
-      N).IsCoherent) :
+    (hcoh : (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (Spec (CommRingCat.of A)).Modules 0).obj
+      N))) :
     Module.Finite A ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) 0).obj
       ((derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).obj N)) := by
   let E : (DerivedCategoryB.derivedCategoryB (A := (Spec (CommRingCat.of A)).Modules)

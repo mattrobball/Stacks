@@ -31,6 +31,7 @@ assumed coherent), so this is not Cayley–Hamilton for `Hⁱ(M)` itself.
   Stacks 0DIR over an affine `X = Spec R`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Polynomial
@@ -201,3 +202,4 @@ theorem exists_ideal_finite_quotient_homologyMap_eq_zero {A : Type u} [CommRing 
 end StacksDraft.PseudoCoherence
 
 end
+end Stacks

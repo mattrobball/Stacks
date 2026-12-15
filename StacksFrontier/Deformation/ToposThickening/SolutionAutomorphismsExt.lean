@@ -46,10 +46,11 @@ of automorphisms of `P` fitting into the diagram of Tag 08V4 is canonically isom
 * [Stacks Project, Tag 08UK](https://stacks.math.columbia.edu/tag/08UK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 universe t v u w v' u' w'
@@ -57,13 +58,14 @@ universe t v u w v' u' w'
 /-! ## Derivations of `O` into `G` are maps out of `Ω_f`, and those are `Ext⁰_O(L_f, G)` -/
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 variable {X : RingedSite.{u, v, max u v w}} {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{max u v w})]
   [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{max u v w} RingCat.{max u v w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
-  (f : RingedToposHom X Y) (G : Sheaf.targetModules.{u, v, w} X.J X.O)
+  (f : RingedToposHom X Y) (G : CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O)
 
 /-- The `f⁻¹O_Y`-derivations of `O_X` with values in a sheaf of `O_X`-modules `G` are the module
 maps `Ω_f ⟶ G`, a derivation corresponding to the map through which it factors and a map to the
@@ -88,88 +90,88 @@ theorem derivationEquivHomDifferentials_app (D : f.Derivation G) (U : X.Cᵒᵖ)
     (f.derivationEquivHomDifferentials G D).val.app U ((f.universalDerivation).d x) = D.d x :=
   PresheafOfModulesOfCommRing.Derivation.congr_d (f.postcomp_derivationEquivHomDifferentials G D) x
 
-variable [haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
-    HasDerivedCategory.{t} (Sheaf.targetModules.{u, v, w} X.J X.O)]
+variable [haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    HasDerivedCategory.{t} (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O)]
 
 /-- The module `G`, viewed in `D(O_X)` as a complex concentrated in degree `0`. -/
 noncomputable abbrev singleDerived :
-    haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
-    DerivedCategory (Sheaf.targetModules.{u, v, w} X.J X.O) :=
-  haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
-  (DerivedCategory.singleFunctor (Sheaf.targetModules.{u, v, w} X.J X.O) 0).obj G
+    haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    DerivedCategory (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O) :=
+  haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+  (DerivedCategory.singleFunctor (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O) 0).obj G
 
 /-- `Ext^i_{O_X}(L_f, G)`, formed in the derived category of sheaves of `O_X`-modules. -/
 noncomputable abbrev cotangentExt (i : ℤ) : Type _ :=
-  haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
-  DerivedCategory.Ext f.cotangentComplexDerived (singleDerived G) i
+  haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+  CategoryTheory.DerivedCategory.Ext f.cotangentComplexDerived (singleDerived G) i
 
 /-- The cotangent complex of a morphism of ringed topoi is concentrated in non-positive
 degrees. -/
 instance cotangentComplexDerived_isLE :
-    haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
     (f.cotangentComplexDerived).IsLE 0 :=
-  haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
   (DerivedCategory.isLE_iff (f.cotangentComplexDerived) 0).2 fun i hi =>
     IsZero.of_iso
       (HomologicalComplex.ExactAt.of_isZero (f.cotangentComplex_isZero_pos i hi)).isZero_homology
-      ((DerivedCategory.homologyFunctorFactors (Sheaf.targetModules.{u, v, w} X.J X.O) i).app
+      ((DerivedCategory.homologyFunctorFactors (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O) i).app
         f.cotangentComplex)
 
 /-- The degree-zero homology of `L_f`, formed in the derived category, is `Ω_f`. -/
 noncomputable def cotangentComplexDerivedHomologyZeroIso :
-    haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
-    (DerivedCategory.homologyFunctor (Sheaf.targetModules.{u, v, w} X.J X.O) 0).obj
+    haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    (DerivedCategory.homologyFunctor (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O) 0).obj
         f.cotangentComplexDerived ≅ f.differentials :=
-  haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
-  (DerivedCategory.homologyFunctorFactors (Sheaf.targetModules.{u, v, w} X.J X.O) 0).app
+  haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+  (DerivedCategory.homologyFunctorFactors (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O) 0).app
       f.cotangentComplex ≪≫ f.cotangentComplex_homologyZeroIso
 
 /-- Degree-zero homology of `G` placed in degree `0` is `G`. -/
 noncomputable def singleDerivedHomologyIso :
-    haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
-    (DerivedCategory.homologyFunctor (Sheaf.targetModules.{u, v, w} X.J X.O) 0).obj
+    haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    (DerivedCategory.homologyFunctor (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O) 0).obj
         (singleDerived G) ≅ G :=
-  haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
   (DerivedCategory.singleFunctorCompHomologyFunctorIso
-    (Sheaf.targetModules.{u, v, w} X.J X.O) 0).app G
+    (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O) 0).app G
 
 /-- Taking degree-zero homology sends a class of `Ext⁰_{O_X}(L_f, G)` to a map `Ω_f ⟶ G`. -/
 noncomputable def extZeroToHomDifferentials :
-    haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
     f.cotangentExt G 0 →+ (f.differentials ⟶ G) :=
-  haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
   AddMonoidHom.mk'
     (fun e => (f.cotangentComplexDerivedHomologyZeroIso).inv ≫
-      ((DerivedCategory.homologyFunctor (Sheaf.targetModules.{u, v, w} X.J X.O) 0).shiftMap
+      ((DerivedCategory.homologyFunctor (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O) 0).shiftMap
           e 0 0 (zero_add 0) :
-        (DerivedCategory.homologyFunctor (Sheaf.targetModules.{u, v, w} X.J X.O) 0).obj
+        (DerivedCategory.homologyFunctor (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O) 0).obj
             f.cotangentComplexDerived ⟶
-          (DerivedCategory.homologyFunctor (Sheaf.targetModules.{u, v, w} X.J X.O) 0).obj
+          (DerivedCategory.homologyFunctor (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O) 0).obj
             (singleDerived G)) ≫ (singleDerivedHomologyIso G).hom)
     fun a b => by
-      rw [Functor.shiftMap_add]
-      exact Preadditive.comp_add_comp_assoc (f.cotangentComplexDerivedHomologyZeroIso).inv _ _
+      rw [CategoryTheory.Functor.shiftMap_add]
+      exact CategoryTheory.Preadditive.comp_add_comp_assoc (f.cotangentComplexDerivedHomologyZeroIso).inv _ _
         (singleDerivedHomologyIso G).hom
 
 /-- Taking degree-zero homology identifies `Ext⁰_{O_X}(L_f, G)` with `Hom_{O_X}(Ω_f, G)`. -/
 theorem extZeroToHomDifferentials_bijective :
-    haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
     Function.Bijective (f.extZeroToHomDifferentials G) := by
-  have := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  have := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+  have := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  have := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
   have hb := DerivedCategory.bijective_homologyFunctor_shiftMap_of_isLE_of_isGE
     (f.cotangentComplexDerived) (singleDerived G) 0 0 0 0 (zero_add 0) le_rfl
   exact ((f.cotangentComplexDerivedHomologyZeroIso).homCongr
@@ -177,11 +179,11 @@ theorem extZeroToHomDifferentials_bijective :
 
 /-- `Hom_{O_X}(Ω_f, G) = Ext⁰_{O_X}(L_f, G)`, the inverse of taking degree-zero homology. -/
 noncomputable def homDifferentialsEquivExtZero :
-    haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
     (f.differentials ⟶ G) ≃+ f.cotangentExt G 0 :=
-  haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
   (AddEquiv.ofBijective (f.extZeroToHomDifferentials G)
     (f.extZeroToHomDifferentials_bijective G)).symm
 
@@ -201,7 +203,7 @@ variable {X : RingedSite.{u, v, max u v w}} {B : RingedSite.{u', v', w'}}
 variable (S) in
 /-- The prescribed module `G` of the problem, read as a sheaf of modules over the structure sheaf
 of the source in the spelling of the cotangent complex. -/
-noncomputable abbrev targetG : Sheaf.targetModules.{u, v, w} X.J X.O := S.G
+noncomputable abbrev targetG : CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O := S.G
 
 namespace CompatibleFirstOrderThickening
 
@@ -251,11 +253,11 @@ noncomputable def derivationAb (δ : Derivation P) : abSheaf P.extension ⟶ abG
 
 /-- A derivation of a solution kills the kernel of the reduction. -/
 theorem kernel_ι_derivationAb (δ : Derivation P) :
-    haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
     kernel.ι (reductionAb P) ≫ derivationAb P δ = 0 := by
-  have := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  have := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+  have := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  have := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
   ext U x
   have hx : P.reduction.hom.app U ((kernel.ι (reductionAb P)).hom.app U x) = 0 :=
     congrArg (fun k => k.hom.app U x) (kernel.condition (reductionAb P))
@@ -266,19 +268,19 @@ theorem kernel_ι_derivationAb (δ : Derivation P) :
 
 /-- The reduction of a solution is the cokernel of its kernel. -/
 noncomputable def reductionAbIsCokernel :
-    haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
     IsColimit (CokernelCofork.ofπ (reductionAb P) (kernel.condition (reductionAb P))) :=
-  haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
   have := epi_reductionAb P
   Abelian.epiIsCokernelOfKernel (Fork.ofι (kernel.ι (reductionAb P)) (kernel.condition _))
     (kernelIsKernel (reductionAb P))
 
 /-- The descended map of sheaves of abelian groups `O ⟶ G` of a derivation of a solution. -/
 noncomputable def descendAb (δ : Derivation P) : abSheaf X.O ⟶ abG (S := S) :=
-  haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
   (reductionAbIsCokernel P).desc (CokernelCofork.ofπ (derivationAb P δ)
     (kernel_ι_derivationAb P δ))
 
@@ -302,7 +304,7 @@ theorem descendAb_naturality (δ : Derivation P) {U V : X.Cᵒᵖ} (g : U ⟶ V)
       (descendAb P δ).hom.app V (X.O.obj.map g x) :=
   (ConcreteCategory.congr_hom ((descendAb P δ).hom.naturality g) x).symm
 
-attribute [local instance] Sheaf.moduleOfSections
+attribute [local instance] CategoryTheory.Sheaf.moduleOfSections
 
 /-- The `f⁻¹O_B`-derivation `D` of `O` with values in `G` attached to a derivation `δ` of the
 thickened structure sheaf `O'` of a solution, determined by `D(x mod G) = δ(x)`. -/
@@ -310,15 +312,15 @@ noncomputable def descendDerivation (δ : Derivation P) : S.f.Derivation S.G whe
   d {U} := ((descendAb P δ).hom.app U).hom
   d_map g x := (descendAb_naturality P δ g x).symm
   d_mul {U} x y := by
-    have := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    have := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    have := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    have := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
     let MT : Sheaf X.J (Type (max u v w)) := (sheafCompose X.J (forget AddCommGrpCat)).obj
       ((SheafOfModules.toSheaf _).obj S.G)
     let ct := Functor.whiskerRight P.reduction.hom (forget CommRingCat)
     have : Presheaf.IsLocallySurjective X.J ct :=
       (Presheaf.isLocallySurjective_iff_whisker_forget X.J P.reduction.hom).mp
         P.locallySurjective
-    refine Sheaf.eq_of_isLocallySurjective_binary X.J ct MT
+    refine CategoryTheory.Sheaf.eq_of_isLocallySurjective_binary X.J ct MT
       (fun U (x y : X.O.obj.obj U) => (descendAb P δ).hom.app U (x * y))
       (fun U (x y : X.O.obj.obj U) =>
         toRingSection X.J x • (show P.toSituation.G.val.obj U from (descendAb P δ).hom.app U y) +
@@ -353,8 +355,8 @@ noncomputable def descendDerivation (δ : Derivation P) : S.f.Derivation S.G whe
       rw [← map_mul, descendAb_reduction, descendAb_reduction, descendAb_reduction]
       exact δ.leibniz' U x' y'
   d_app {U} a := by
-    have := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    have := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    have := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    have := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
     let MT : Sheaf X.J (Type (max u v w)) := (sheafCompose X.J (forget AddCommGrpCat)).obj
       ((SheafOfModules.toSheaf _).obj S.G)
     let ct := Functor.whiskerRight
@@ -363,7 +365,7 @@ noncomputable def descendDerivation (δ : Derivation P) : S.f.Derivation S.G whe
       (Presheaf.isLocallySurjective_iff_whisker_forget X.J _).mp
         (Stacks.Sheaves.ToposPushforward.isLocallySurjective_inverseImageCommRingFunctor_map
           S.f.toToposHom S.baseReduction S.baseLocallySurjective)
-    refine Sheaf.eq_of_isLocallySurjective_binary X.J ct MT
+    refine CategoryTheory.Sheaf.eq_of_isLocallySurjective_binary X.J ct MT
       (fun U (x _ : ((inverseImageCommRingFunctor S.f.toToposHom).obj B.O).obj.obj U) =>
         (descendAb P δ).hom.app U (S.f.fSharpInverseImage.hom.app U x))
       (fun U _ _ => (0 : S.G.val.obj U)) ?_ ?_ ?_ U a a
@@ -432,7 +434,7 @@ noncomputable def derivationEquivFSharp : Derivation P ≃ S.f.Derivation S.G wh
       (Presheaf.isLocallySurjective_iff_whisker_forget X.J P.reduction.hom).mp
         P.locallySurjective
     refine PresheafOfModulesOfCommRing.Derivation.ext (funext fun U => AddMonoidHom.ext fun x => ?_)
-    refine Sheaf.eq_of_isLocallySurjective_binary X.J ct MT
+    refine CategoryTheory.Sheaf.eq_of_isLocallySurjective_binary X.J ct MT
       (fun U (x _ : X.O.obj.obj U) => (descendDerivation P (derivationOfFSharp P D)).d x)
       (fun U (x _ : X.O.obj.obj U) => D.d x) ?_ ?_ ?_ U x x
     · rintro U V g x -
@@ -459,7 +461,7 @@ theorem derivationEquivFSharp_add_d (δ ε : Derivation P) (U : X.Cᵒᵖ) (x : 
   have : Presheaf.IsLocallySurjective X.J ct :=
     (Presheaf.isLocallySurjective_iff_whisker_forget X.J P.reduction.hom).mp
       P.locallySurjective
-  refine Sheaf.eq_of_isLocallySurjective_binary X.J ct MT
+  refine CategoryTheory.Sheaf.eq_of_isLocallySurjective_binary X.J ct MT
     (fun U (x _ : X.O.obj.obj U) => (derivationEquivFSharp P (δ + ε)).d x)
     (fun U (x _ : X.O.obj.obj U) =>
       (derivationEquivFSharp P δ).d x + (derivationEquivFSharp P ε).d x) ?_ ?_ ?_ U x x
@@ -513,18 +515,18 @@ noncomputable def derivationEquivHomDifferentials :
 
 variable [X.J.HasSheafCompose (forget CommRingCat.{max u v w})]
   [(forget CommRingCat.{max u v w}).ReflectsIsomorphisms]
-  [haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J;
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J;
-    HasDerivedCategory.{t} (Sheaf.targetModules.{u, v, w} X.J X.O)]
+  [haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J;
+    haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J;
+    HasDerivedCategory.{t} (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O)]
 
 /-- The bijection between the automorphisms of a solution and `Ext⁰_O(L_f, G)`, as a map of sets.
 -/
 noncomputable def autEquivExtZero :
-    haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
     P.AutomorphismGroup ≃ S.f.cotangentExt (targetG S) 0 :=
-  haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
   ((autEquivDerivation P).trans (derivationEquivHomDifferentials P)).trans
     (S.f.homDifferentialsEquivExtZero (targetG S)).toEquiv
 
@@ -539,8 +541,8 @@ noncomputable def autMulEquivExtZero :
     P.AutomorphismGroup ≃* Multiplicative (S.f.cotangentExt (targetG S) 0) where
   toEquiv := (autEquivExtZero P).trans Multiplicative.ofAdd
   map_mul' a b := by
-    have := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    have := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    have := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    have := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
     change Multiplicative.ofAdd (autEquivExtZero P (a * b)) =
       Multiplicative.ofAdd (autEquivExtZero P a) * Multiplicative.ofAdd (autEquivExtZero P b)
     rw [← ofAdd_add]
@@ -557,14 +559,14 @@ noncomputable def autMulEquivExtZero :
 it induces sends `d(x mod G)` to the section `g` of `G` with `a(x) = x + g`. -/
 theorem incl_extZeroToHomDifferentials_autMulEquivExtZero (a : P.AutomorphismGroup)
     (U : X.Cᵒᵖ) (x : P.extension.obj.obj U) :
-    haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
     P.incl ((S.f.extZeroToHomDifferentials (targetG S)
         (Multiplicative.toAdd (autMulEquivExtZero P a))).val.app U
           ((S.f.universalDerivation).d (P.reduction.hom.app U x))) =
       a.asIso.hom.hom.hom.hom.app U x - x := by
-  have := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  have := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+  have := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  have := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
   change P.incl ((S.f.extZeroToHomDifferentials (targetG S)
       (S.f.homDifferentialsEquivExtZero (targetG S)
       (derivationToHomDifferentials P (autEquivDerivation P a)))).val.app U _) = _
@@ -581,3 +583,4 @@ end CompatibleFirstOrderThickening
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

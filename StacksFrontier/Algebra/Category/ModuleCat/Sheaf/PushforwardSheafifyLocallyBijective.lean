@@ -168,7 +168,7 @@ index type is free: `isQuasicoherent_symmetricAlgebraSheaf` takes it in any `Typ
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
-  AlgebraicGeometry TopologicalSpace RingedSpaceModuleAdjunction
+  AlgebraicGeometry TopologicalSpace _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe w t v u v' u'
 
@@ -239,8 +239,8 @@ open PresheafOfModules
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {O : Cᵒᵖ ⥤ CommRingCat.{w}} {Osharp : Sheaf J CommRingCat.{w}} (a : O ⟶ Osharp.obj)
-  [Presheaf.IsLocallyInjective J (toRingCatMap J a)]
-  [Presheaf.IsLocallySurjective J (toRingCatMap J a)]
+  [Presheaf.IsLocallyInjective J (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)]
+  [Presheaf.IsLocallySurjective J (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)]
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
   (F : PresheafOfModules.{w} (O ⋙ forget₂ CommRingCat RingCat))
 
@@ -260,29 +260,29 @@ variable {Cs : Type u} [Category.{v} Cs] {Ct : Type u'} [Category.{v'} Ct]
   [Js.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Jt.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify Jt AddCommGrpCat.{w}]
   [Js.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify Js AddCommGrpCat.{w}]
-  (M : _root_.SheafOfModules.{w} (toRingCat Jt Osharp)) (n : ℕ)
+  (M : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat Jt Osharp)) (n : ℕ)
 
 section Symmetric
 
-variable (A : _root_.SheafOfModules.GradedAlgebra.{w, w} (toRingCat Jt Osharp))
+variable (A : GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat Jt Osharp))
   (gen : M ⟶ A.piece 1)
-  (hA : _root_.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra A gen)
-  (B : _root_.SheafOfModules.GradedAlgebra.{w, w}
-    (toRingCat Js (pushforwardCommRingSheaf Js G (Osharp := Osharp))))
-  (gen' : (sheafPushforwardFunctor.{w} Js G (toRingCat Jt Osharp)).obj M ⟶ B.piece 1)
-  (hB : _root_.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra B gen')
+  (hA : GradedAlgebra.IsSymmetricAlgebra A gen)
+  (B : GradedAlgebra.{w, w}
+    (CategoryTheory.Sheaf.toRingCat Js (pushforwardCommRingSheaf Js G (Osharp := Osharp))))
+  (gen' : (sheafPushforwardFunctor.{w} Js G (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj M ⟶ B.piece 1)
+  (hB : GradedAlgebra.IsSymmetricAlgebra B gen')
 
 end Symmetric
 
 section Exterior
 
-variable (A : _root_.SheafOfModules.GradedAlgebra.{w, w} (toRingCat Jt Osharp))
+variable (A : GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat Jt Osharp))
   (gen : M ⟶ A.piece 1)
-  (hA : _root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A gen)
-  (B : _root_.SheafOfModules.GradedAlgebra.{w, w}
-    (toRingCat Js (pushforwardCommRingSheaf Js G (Osharp := Osharp))))
-  (gen' : (sheafPushforwardFunctor.{w} Js G (toRingCat Jt Osharp)).obj M ⟶ B.piece 1)
-  (hB : _root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra B gen')
+  (hA : GradedAlgebra.IsExteriorAlgebra A gen)
+  (B : GradedAlgebra.{w, w}
+    (CategoryTheory.Sheaf.toRingCat Js (pushforwardCommRingSheaf Js G (Osharp := Osharp))))
+  (gen' : (sheafPushforwardFunctor.{w} Js G (CategoryTheory.Sheaf.toRingCat Jt Osharp)).obj M ⟶ B.piece 1)
+  (hB : GradedAlgebra.IsExteriorAlgebra B gen')
 
 end Exterior
 
@@ -311,7 +311,7 @@ variable {X : RingedSpace.{u, u}} (U : Opens X.carrier)
 
 variable (F : _root_.SheafOfModules.{u} (structureSheafRing X))
 
-variable (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable (A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) F)
 
 /-! #### The conclusions -/
@@ -320,7 +320,7 @@ section Conclusions
 
 variable {X : RingedSpace.{u, u}} (F : _root_.SheafOfModules.{u} (structureSheafRing X))
   [F.IsQuasicoherent]
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) F)
 
 end Conclusions

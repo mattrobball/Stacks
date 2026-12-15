@@ -60,15 +60,17 @@ and these a point of an algebraic stack at two.
 * [Stacks Project, Tag 06FY](https://stacks.math.columbia.edu/tag/06FY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06FY.** A point of an algebraic stack `𝒳` over `S` is a *finite type point* when
 some field-valued point representing it has a locally-of-finite-type 1-morphism `Spec k → 𝒳`.
@@ -92,3 +94,4 @@ abbrev finiteTypePoints (𝒳 : AlgebraicStacks.{u, w} B S hS) :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

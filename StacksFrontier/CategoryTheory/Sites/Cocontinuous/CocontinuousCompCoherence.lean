@@ -40,6 +40,7 @@ strictness into the three coherences, through `CategoryTheory.conjugateEquiv_ass
 * [Stacks Project, Tag 03L5](https://stacks.math.columbia.edu/tag/03L5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor CategoryTheory.Adjunction
@@ -117,11 +118,11 @@ public theorem ranOpCompIso_assoc (u : C ⥤ D) (v : D ⥤ E) (w : E ⥤ F) :
       (ranOpCompIso (u ⋙ v) w).hom ≫
         Functor.whiskerRight (ranOpCompIso u v).hom w.op.ran := by
   rw [ranOpCompIso_def, ranOpCompIso_def, ranOpCompIso_def, ranOpCompIso_def]
-  simp only [Functor.op_comp_eq]
-  rw [whiskerLeft_rightAdjointUniq_hom ((v.op ⋙ w.op).ranAdjunction (Type u))
+  simp only [CategoryTheory.Functor.op_comp_eq]
+  rw [CategoryTheory.Adjunction.whiskerLeft_rightAdjointUniq_hom ((v.op ⋙ w.op).ranAdjunction (Type u))
       ((w.op.ranAdjunction (Type u)).comp (v.op.ranAdjunction (Type u)))
       (u.op.ranAdjunction (Type u)),
-    whiskerRight_rightAdjointUniq_hom ((u.op ⋙ v.op).ranAdjunction (Type u))
+    CategoryTheory.Adjunction.whiskerRight_rightAdjointUniq_hom ((u.op ⋙ v.op).ranAdjunction (Type u))
       ((v.op.ranAdjunction (Type u)).comp (u.op.ranAdjunction (Type u)))
       (w.op.ranAdjunction (Type u)),
     rightAdjointUniq_trans, rightAdjointUniq_trans,
@@ -130,7 +131,7 @@ public theorem ranOpCompIso_assoc (u : C ⥤ D) (v : D ⥤ E) (w : E ⥤ F) :
         ((v.op.ranAdjunction (Type u)).comp (u.op.ranAdjunction (Type u))))
       (((w.op.ranAdjunction (Type u)).comp (v.op.ranAdjunction (Type u))).comp
         (u.op.ranAdjunction (Type u))),
-    rightAdjointUniq_comp_assoc_hom, Category.comp_id]
+    CategoryTheory.Adjunction.rightAdjointUniq_comp_assoc_hom, Category.comp_id]
   rfl
 
 /-- The left unit law for the right Kan extension compositor of Stacks 03L5: the compositor at
@@ -143,10 +144,10 @@ public theorem ranOpCompIso_id_left (f : C ⥤ D) :
           f.op.ran =
       𝟙 f.op.ran := by
   rw [ranOpCompIso_def,
-    whiskerRight_rightAdjointUniq_hom ((𝟭 C).op.ranAdjunction (Type u)) Adjunction.id
+    CategoryTheory.Adjunction.whiskerRight_rightAdjointUniq_hom ((𝟭 C).op.ranAdjunction (Type u)) Adjunction.id
       (f.op.ranAdjunction (Type u)),
     rightAdjointUniq_trans]
-  exact rightAdjointUniq_comp_id_hom (f.op.ranAdjunction (Type u))
+  exact CategoryTheory.Adjunction.rightAdjointUniq_comp_id_hom (f.op.ranAdjunction (Type u))
 
 /-- The right unit law for the right Kan extension compositor of Stacks 03L5: the compositor at
 `f ≫ 𝟭`, followed by the identification of the right Kan extension along the identity with the
@@ -157,9 +158,10 @@ public theorem ranOpCompIso_id_right (f : C ⥤ D) :
           (Adjunction.rightAdjointUniq ((𝟭 D).op.ranAdjunction (Type u)) Adjunction.id).hom =
       𝟙 f.op.ran := by
   rw [ranOpCompIso_def,
-    whiskerLeft_rightAdjointUniq_hom ((𝟭 D).op.ranAdjunction (Type u)) Adjunction.id
+    CategoryTheory.Adjunction.whiskerLeft_rightAdjointUniq_hom ((𝟭 D).op.ranAdjunction (Type u)) Adjunction.id
       (f.op.ranAdjunction (Type u)),
     rightAdjointUniq_trans]
-  exact rightAdjointUniq_id_comp_hom (f.op.ranAdjunction (Type u))
+  exact CategoryTheory.Adjunction.rightAdjointUniq_id_comp_hom (f.op.ranAdjunction (Type u))
 
 end
+end Stacks

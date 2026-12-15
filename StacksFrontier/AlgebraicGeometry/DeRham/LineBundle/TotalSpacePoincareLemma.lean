@@ -171,7 +171,7 @@ theorem Situation.quasiIso_sections_deRhamPushforward
     (b : Module.Basis PUnit.{u + 1} Γ(D.X, U) Γ(D.L, U)) :
     QuasiIso (((abelianSections.{u, u} D.X.carrier U).mapHomologicalComplex
       (ComplexShape.up ℕ)).map D.deRhamPushforward) := by
-  let : Algebra ℚ Γ(D.X, U) := Scheme.Hom.sectionsRatAlgebra (D.f ≫ g) U
+  let : Algebra ℚ Γ(D.X, U) := AlgebraicGeometry.Scheme.Hom.sectionsRatAlgebra (D.f ≫ g) U
   let : Algebra Γ(D.S, V) Γ(D.X, U) := (D.f.appLE V U e).hom.toAlgebra
   let : Algebra Γ(D.S, V) Γ(D.totalSpace, D.totalSpaceToBase ⁻¹ᵁ U) :=
     ((D.totalSpaceToBase ≫ D.f).appLE V _ (Situation.preimage_le_preimage_comp e)).hom.toAlgebra
@@ -235,25 +235,25 @@ include g in
 inverted in `D⁺`. -/
 theorem Situation.isIso_Q_map_deRhamAbelianPushforwardMapPlus :
     IsIso (DerivedCategory.Plus.Q.map
-      (Scheme.Hom.deRhamAbelianPushforwardMapPlus D.totalSpaceToBase D.f
+      (AlgebraicGeometry.Scheme.Hom.deRhamAbelianPushforwardMapPlus D.totalSpaceToBase D.f
         (D.totalSpaceToBase ≫ D.f) (𝟙 D.S) D.totalSpaceToBase_comp)) := by
   have := D.quasiIso_deRhamPushforward g
   have : QuasiIso (HomologicalComplex.extendMap D.deRhamPushforward
       ComplexShape.embeddingUpNat) :=
     (HomologicalComplex.quasiIso_extendMap_iff _ _).2 inferInstance
-  have hq : QuasiIso (Scheme.Hom.deRhamAbelianPushforwardMapPlus D.totalSpaceToBase D.f
+  have hq : QuasiIso (AlgebraicGeometry.Scheme.Hom.deRhamAbelianPushforwardMapPlus D.totalSpaceToBase D.f
       (D.totalSpaceToBase ≫ D.f) (𝟙 D.S) D.totalSpaceToBase_comp).hom := by
     change QuasiIso (HomologicalComplex.extendMap D.deRhamPushforward
       ComplexShape.embeddingUpNat ≫ _)
     have h₂ := quasiIso_of_isIso (HomologicalComplex.mapHomologicalComplexExtendIso
       (abelianPushforward.{u, u} D.totalSpaceToBase.base)
-      (SheafOfModules.deRhamAbelianComplex (Scheme.Hom.deRhamAlgebras (D.totalSpaceToBase ≫ D.f))
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (D.totalSpaceToBase ≫ D.f))))
+      (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (D.totalSpaceToBase ≫ D.f))
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (D.totalSpaceToBase ≫ D.f))))
       ComplexShape.embeddingUpNat).hom
     exact quasiIso_comp (hφ := ‹QuasiIso (HomologicalComplex.extendMap D.deRhamPushforward
       ComplexShape.embeddingUpNat)›) (hφ' := h₂)
   have : IsIso (DerivedCategory.Plus.ι.map (DerivedCategory.Plus.Q.map
-      (Scheme.Hom.deRhamAbelianPushforwardMapPlus D.totalSpaceToBase D.f
+      (AlgebraicGeometry.Scheme.Hom.deRhamAbelianPushforwardMapPlus D.totalSpaceToBase D.f
         (D.totalSpaceToBase ≫ D.f) (𝟙 D.S) D.totalSpaceToBase_comp))) := by
     change IsIso (DerivedCategory.Q.map _)
     rw [DerivedCategory.isIso_Q_map_iff_quasiIso]
@@ -269,7 +269,7 @@ include g in
 isomorphism in every degree, when `S` lies over `Spec ℚ` (here over `Spec R` for any
 `ℚ`-algebra `R`)"]
 theorem Situation.isIso_deRhamCohomologyPullback (i : ℤ) :
-    IsIso (Scheme.Hom.deRhamCohomologyPullback D.totalSpaceToBase D.f
+    IsIso (AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback D.totalSpaceToBase D.f
       (D.totalSpaceToBase ≫ D.f) (𝟙 D.S) D.totalSpaceToBase_comp i) :=
   D.isIso_deRhamCohomologyPullback_of_isIso_derivedComparison
     (D.isIso_Q_map_deRhamAbelianPushforwardMapPlus g) i

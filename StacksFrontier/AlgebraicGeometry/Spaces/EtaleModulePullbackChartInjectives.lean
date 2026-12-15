@@ -75,15 +75,17 @@ site, and stating the slice over an object of the latter collapses that maximum,
 * [Stacks Project, Tag 03LX](https://stacks.math.columbia.edu/tag/03LX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace SmallEtale
 
@@ -104,7 +106,7 @@ theorem coverPreserving_chartLocalizationInverse :
       (topology B S hS (yoneda.obj ((toOver B S hS F).obj X)))
       (chartLocalizationInverse B S hS F X) := by
   rw [over_topology_eq B S hS F X]
-  refine coverPreserving_of_generators (chartLocalizationInverse B S hS F X) _ _ ?_
+  refine CategoryTheory.coverPreserving_of_generators (chartLocalizationInverse B S hS F X) _ _ ?_
   intro A R hR
   change R.map (Over.forget X) ∈ precoverage B S hS F ((Over.forget X).obj A) at hR
   obtain ⟨E, hEeq, hE⟩ := (mem_precoverage_iff B S hS F
@@ -256,3 +258,4 @@ theorem preservesInjectiveObjects_etaleModulePullback_chartToSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

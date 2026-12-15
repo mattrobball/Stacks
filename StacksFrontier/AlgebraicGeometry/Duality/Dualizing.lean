@@ -51,7 +51,7 @@ sense of Mathlib with a morphism group of the derived category.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry StacksDraft.InjectiveDimension
+open CategoryTheory AlgebraicGeometry _root_.Stacks.StacksDraft.InjectiveDimension
 open scoped TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
@@ -65,7 +65,7 @@ does. -/
 private theorem subsingleton_ext_iff_of_iso {R : Type u} [CommRing R] {M M' N N' : ModuleCat.{u} R}
     (e : M ≅ M') (e' : N ≅ N') (n : ℕ) :
     Subsingleton (CategoryTheory.Abelian.Ext.{u} M N n) ↔
-      Subsingleton (DerivedCategory.Ext ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M')
+      Subsingleton (CategoryTheory.DerivedCategory.Ext ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M')
         ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj N') (n : ℤ)) :=
   (Equiv.subsingleton_congr (CategoryTheory.Abelian.Ext.homEquiv.trans
     (Iso.homCongr ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).mapIso e)
@@ -88,7 +88,7 @@ theorem isGorensteinLocalRing_of_flat (A B : Type u) [CommRing A] [CommRing B]
     Module.Finite.equiv (Shrink.linearEquiv A (A ⧸ IsLocalRing.maximalIdeal A)).symm
   obtain ⟨a, bnd, hamp⟩ := hB.finiteInjectiveDimension
   have hvanish : ∀ (N : ModuleCat.{u} B) (i : ℤ), bnd < i →
-      Subsingleton (DerivedCategory.Ext
+      Subsingleton (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} B) 0).obj N)
         ((DerivedCategory.singleFunctor (ModuleCat.{u} B) 0).obj (ModuleCat.of B B)) i) :=
     fun N i hi =>

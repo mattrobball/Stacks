@@ -30,10 +30,11 @@ The base-changed sequence is `KoszulH1.fp f`, the family `i ↦ f i ⊗ 1` of `B
 * [Stacks Project, Tag 063U](https://stacks.math.columbia.edu/tag/063U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open RingTheory.Sequence
-open scoped TensorProduct
+open _root_.RingTheory.Sequence
+open scoped _root_.TensorProduct
 
 add_to_stacks 0FUD "quasi-regularity and constant length after base change"
   Koszul.quasiRegular_and_h1Regular_baseChange_of_quotient_flat
@@ -89,10 +90,10 @@ theorem isRegular_atPrime_baseChange_of_isQuasiRegular
     [CommRing A'] [Algebra A A'] [Module.Flat A B]
     [Algebra.FinitePresentation A B] {r : ℕ} (f : Fin r → B)
     (hflat : Module.Flat A (B ⧸ Ideal.span (Set.range f)))
-    (hf : IsQuasiRegular B (List.ofFn f))
+    (hf : RingTheory.Sequence.IsQuasiRegular B (List.ofFn f))
     (q : Ideal (B ⊗[A] A')) [q.IsPrime]
     (hq : Ideal.span (Set.range (KoszulH1.fp (A := A) (A' := A') f)) ≤ q) :
-    IsRegular (Localization.AtPrime q)
+    RingTheory.Sequence.IsRegular (Localization.AtPrime q)
       ((List.ofFn (KoszulH1.fp (A := A) (A' := A') f)).map
         (algebraMap (B ⊗[A] A') (Localization.AtPrime q))) := by
   let C := B ⊗[A] A'
@@ -103,7 +104,7 @@ theorem isRegular_atPrime_baseChange_of_isQuasiRegular
   let _ : Algebra.FinitePresentation A' (A' ⊗[A] B) :=
     Algebra.FinitePresentation.baseChange (R := A) (A := B) A'
   let _ : Algebra.FinitePresentation A' C := Algebra.FinitePresentation.equiv eC
-  have hqr : IsQuasiRegular C (List.ofFn g) :=
+  have hqr : RingTheory.Sequence.IsQuasiRegular C (List.ofFn g) :=
     (Koszul.quasiRegular_and_h1Regular_baseChange_of_quotient_flat f hflat).1 hf
   have hflatC : Module.Flat A' (C ⧸ Ideal.span (Set.range g)) :=
     flat_quotient_span_range_baseChange f hflat
@@ -116,3 +117,4 @@ theorem isRegular_atPrime_baseChange_of_isQuasiRegular
 end AlgebraicGeometry
 
 end
+end Stacks

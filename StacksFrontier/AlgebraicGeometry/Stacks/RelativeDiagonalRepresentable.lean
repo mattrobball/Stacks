@@ -81,16 +81,18 @@ part key *diagonal_locally_finite_type*.
 * [Stacks Project, Tag 045G](https://stacks.math.columbia.edu/tag/045G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 04XS, part (1).** The relative diagonal `Δ_f : 𝒳 ⟶ 𝒳 ×_{f, 𝒴, f} 𝒳` of a
 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks over the big fppf site of `S` is representable by
@@ -101,7 +103,7 @@ Only the representability of the absolute diagonals of `𝒳` and of `𝒴` — 
 `AlgebraicGeometry.Stack.isRepresentableByAlgebraicSpaces_relativeDiagonal`. -/
 @[stacks 04XS "diagonal_representable"]
 theorem isRepresentableByAlgebraicSpaces_relativeDiagonal_of_isAlgebraicStack
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
       (BigFppfOver B S hS))
     (f : 𝒳 ⟶ 𝒴)
     (h𝒳 : IsAlgebraicStack.{u, t} B S hS 𝒳.val)
@@ -145,14 +147,14 @@ to prove it, which is the opposite of the source's order; the comparison is medi
 `CategoryTheory.uliftFunctor` because the presheaf of vertical morphisms takes values in the
 morphism universe of `𝒳` while an algebraic space is a presheaf of `Type u`. -/
 theorem isAlgebraicSpace_relVertHomPresheaf_of_isAlgebraicStack
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
       (BigFppfOver B S hS))
     (f : 𝒳 ⟶ 𝒴)
     (h𝒳 : IsAlgebraicStack.{u, t} B S hS 𝒳.val)
     (h𝒴 : IsAlgebraicStack.{u, t} B S hS 𝒴.val)
     (U : BigFppfOver B S hS)
     (Y : BigFppfOver B U.left.obj U.left.property ⥤
-      TwoFibreProductOver 𝒳.val.p 𝒳.val.p 𝒴.val.p f.hom.toFunctor f.hom.toFunctor)
+      CategoryTheory.TwoFibreProductOver 𝒳.val.p 𝒳.val.p 𝒴.val.p f.hom.toFunctor f.hom.toFunctor)
     (hY : Y ⋙ RelProdP 𝒳.val.p 𝒴.val.p f.hom.toFunctor = Over.map U.hom) :
     ∃ F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u,
       IsAlgebraicSpace B U.left.obj U.left.property F ∧
@@ -165,3 +167,4 @@ theorem isAlgebraicSpace_relVertHomPresheaf_of_isAlgebraicStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

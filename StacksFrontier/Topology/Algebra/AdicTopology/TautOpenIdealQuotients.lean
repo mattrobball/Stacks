@@ -45,6 +45,7 @@ two iterated quotients with `A ⧸ I` and `C ⧸ closure (I C)`.
 * [Stacks Project, Tag 0GXL](https://stacks.math.columbia.edu/tag/0GXL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -76,6 +77,7 @@ public theorem closure_map_eq_sup_closure_map_of_le (φ : A →+* C) {I₀ I : I
 end TopologicalRing
 
 namespace RingHom
+open scoped _root_.RingHom
 
 variable {A C : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   [IsLinearTopology A A] [CommRing C] [TopologicalSpace C] [IsTopologicalRing C]
@@ -133,3 +135,4 @@ public theorem faithfullyFlat_closure_quotientMap_of_isOpen
 end RingHom
 
 end
+end Stacks

@@ -88,9 +88,9 @@ This is `Stacks.ChaoticSite.RingedPointSituation.topology_eq_trivial` with the u
 one-object category left free; see the implementation notes for the expiry condition on the
 duplication. -/
 theorem star_inheritedTopology_bot (C : Type u) [Category.{v} C] :
-    (Functor.star.{u₀, v, u} C).inheritedTopology
-      (⊥ : GrothendieckTopology (Discrete PUnit.{u₀ + 1})) = ⊥ := by
-  rw [Functor.inheritedTopology_eq]
+    (CategoryTheory.Functor.inheritedTopology (Functor.star.{u₀, v, u} C)
+      (⊥ : GrothendieckTopology (Discrete PUnit.{u₀ + 1}))) = ⊥ := by
+  rw [CategoryTheory.Functor.inheritedTopology_eq]
   refine le_antisymm ((Precoverage.toGrothendieck_le_iff_le_toPrecoverage).2 ?_) bot_le
   intro X R hR
   rw [GrothendieckTopology.mem_toPrecoverage_iff]
@@ -139,8 +139,8 @@ Generalises `Stacks.ChaoticSite.star_isFibredOneMorphism`, its case `f = Functor
 the implementation notes for the expiry condition on the duplication. -/
 theorem star_isFibredOneMorphism_of_functor
     (C : Type u) (C' : Type u') [Category.{v} C] [Category.{v'} C'] (f : C' ⥤ C) :
-    (Functor.star.{max u u', v', u'} C').IsFibredOneMorphism
-      (Functor.star.{max u u', v, u} C) f where
+    (CategoryTheory.Functor.IsFibredOneMorphism (Functor.star.{max u u', v', u'} C')
+      (Functor.star.{max u u', v, u} C) f) where
   comp_eq := rfl
   map_isStronglyCartesian := by
     intro R T g a b φ hφ
@@ -199,8 +199,8 @@ noncomputable def functorSituation (C : Type u) (C' : Type u')
 theorem functorSituation_totalTopology (C : Type u) (C' : Type u')
     [Category.{v} C] [Category.{v'} C'] (f : C' ⥤ C) (B : CommRingCat.{max w u u' v v'}) :
     (functorSituation.{w} C C' f B).totalTopology = GrothendieckTopology.trivial C := by
-  change (Functor.star.{max u u', v, u} C).inheritedTopology
-    (GrothendieckTopology.trivial (Discrete PUnit.{max u u' + 1})) =
+  change (CategoryTheory.Functor.inheritedTopology (Functor.star.{max u u', v, u} C)
+    (GrothendieckTopology.trivial (Discrete PUnit.{max u u' + 1}))) =
       GrothendieckTopology.trivial C
   simpa [GrothendieckTopology.trivial_eq_bot] using star_inheritedTopology_bot C
 
@@ -208,8 +208,8 @@ theorem functorSituation_totalTopology (C : Type u) (C' : Type u')
 theorem functorSituation_sourceTopology (C : Type u) (C' : Type u')
     [Category.{v} C] [Category.{v'} C'] (f : C' ⥤ C) (B : CommRingCat.{max w u u' v v'}) :
     (functorSituation.{w} C C' f B).sourceTopology = GrothendieckTopology.trivial C' := by
-  change (Functor.star.{max u u', v', u'} C').inheritedTopology
-    (GrothendieckTopology.trivial (Discrete PUnit.{max u u' + 1})) =
+  change (CategoryTheory.Functor.inheritedTopology (Functor.star.{max u u', v', u'} C')
+    (GrothendieckTopology.trivial (Discrete PUnit.{max u u' + 1}))) =
       GrothendieckTopology.trivial C'
   simpa [GrothendieckTopology.trivial_eq_bot] using star_inheritedTopology_bot C'
 

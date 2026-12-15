@@ -36,7 +36,7 @@ variable {C : Type*} [Category* C] [Abelian C]
 filtration of `H^0` has the single graded piece `E_∞^{0,0}`, and `E_∞^{0,0} = E_2^{0,0}` since
 every differential into or out of `(0, 0)` vanishes from the second page on. -/
 def zeroIso : H 0 ≅ (E.page 2).X (0, 0) :=
-  (D.topIso 0).symm ≪≫ (D.topGradedIso 0).symm ≪≫ E.pageInfinityIso (0, 0) 2
+  (D.topIso 0).symm ≪≫ (D.topGradedIso 0).symm ≪≫ (CategoryTheory.SpectralSequence.pageInfinityIso E (0, 0) 2)
 
 include D in
 /-- **The five term exact sequence, up to isomorphism of its terms.** If `E_2^{1,0} ≅ A`,

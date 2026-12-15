@@ -34,13 +34,15 @@ limit, in the category of schemes over `P.S`, of a cofiltered system of affine s
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe w v u
 
-variable {J : Type v} [Category.{w} J] (D : J ⥤ Scheme.{u})
+variable {J : Type v} [Category.{w} J] (D : J ⥤ AlgebraicGeometry.Scheme.{u})
 
 /-- A filtered colimit of commutative rings is the directed union of the images of its
 structure maps. -/
@@ -82,10 +84,10 @@ private theorem jointly_surjective_of_isColimit
 /-- Given a diagram `D` of schemes and an open `U` of `D.obj i`, this is the diagram of the
 preimages of `U` in the schemes of the system that map to `D.obj i`. -/
 @[simps] private noncomputable def affineOpensDiagram (i : J)
-    (U : (D.obj i).Opens) : Over i ⥤ Scheme.{u} where
+    (U : (D.obj i).Opens) : Over i ⥤ AlgebraicGeometry.Scheme.{u} where
   obj j := D.map j.hom ⁻¹ᵁ U
   map {j k} f := (D.map f.left).resLE _ _
-    (by rw [← Scheme.Hom.comp_preimage, ← D.map_comp, Over.w f])
+    (by rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← D.map_comp, Over.w f])
   map_id j := by
     apply (cancel_mono (D.map j.hom ⁻¹ᵁ U).ι).mp
     simp
@@ -96,12 +98,12 @@ preimages of `U` in the schemes of the system that map to `D.obj i`. -/
 /-- The inclusion of the diagram of preimages of `U` into the original diagram. -/
 @[simps] private noncomputable def affineOpensDiagramι (i : J) (U : (D.obj i).Opens) :
     affineOpensDiagram D i U ⟶ Over.forget i ⋙ D where
-  app _ := Scheme.Opens.ι _
-  naturality _ _ f := Scheme.Hom.resLE_comp_ι (D.map f.left) _
+  app _ := AlgebraicGeometry.Scheme.Opens.ι _
+  naturality _ _ f := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι (D.map f.left) _
 
 private instance (i : J) (U : (D.obj i).Opens) (j : Over i) :
-    IsOpenImmersion ((affineOpensDiagramι D i U).app j) :=
-  inferInstanceAs (IsOpenImmersion (D.map j.hom ⁻¹ᵁ U).ι)
+    AlgebraicGeometry.IsOpenImmersion ((affineOpensDiagramι D i U).app j) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (D.map j.hom ⁻¹ᵁ U).ι)
 
 /-- The preimage of `U` under the projection of a cone over `D` is a cone over the diagram of
 preimages of `U`. -/
@@ -109,12 +111,12 @@ preimages of `U`. -/
     (i : J) (U : (D.obj i).Opens) : Cone (affineOpensDiagram D i U) where
   pt := c.π.app i ⁻¹ᵁ U
   π :=
-    { app j := (c.π.app j.left).resLE _ _ (by rw [← Scheme.Hom.comp_preimage, c.w])
+    { app j := (c.π.app j.left).resLE _ _ (by rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w])
       naturality j k f := by
         apply (cancel_mono (D.map k.hom ⁻¹ᵁ U).ι).mp
         simp only [affineOpensDiagram, Functor.const_obj_map,
-          Scheme.Hom.resLE_comp_ι, Category.assoc]
-        rw [← Category.assoc _ _ (D.map f.left), Scheme.Hom.resLE_comp_ι,
+          AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, Category.assoc]
+        rw [← Category.assoc _ _ (D.map f.left), AlgebraicGeometry.Scheme.Hom.resLE_comp_ι,
           Category.assoc, c.w f.left]
         simp }
 
@@ -124,11 +126,11 @@ variable (c : Cone D)
 
 /-- Restricting a morphism to an open and its full preimage gives a cartesian square of open
 immersions. -/
-private theorem isPullback_resLE_ι {X Y : Scheme.{u}} (g : X ⟶ Y) (V : Y.Opens)
+private theorem isPullback_resLE_ι {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (V : Y.Opens)
     (W : X.Opens) (e : W ≤ g ⁻¹ᵁ V) (he : g ⁻¹ᵁ V = W) :
     IsPullback (g.resLE V W e) W.ι V.ι g :=
-  IsOpenImmersion.isPullback _ _ _ _ (Scheme.Hom.resLE_comp_ι g e).symm
-    (by simp only [Scheme.Opens.opensRange_ι, he])
+  AlgebraicGeometry.IsOpenImmersion.isPullback _ _ _ _ (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι g e).symm
+    (by simp only [AlgebraicGeometry.Scheme.Opens.opensRange_ι, he])
 
 /-- The preimage of an open `U` of `D.obj i` under the projection of a limit cone over a
 cofiltered diagram is the limit of the diagram of preimages of `U`. -/
@@ -137,51 +139,51 @@ private noncomputable def isLimitAffineOpensCone [IsCofiltered J] (hc : IsLimit 
   isLimitOfIsPullbackOfIsConnected (affineOpensDiagramι D i U) (affineOpensCone D c i U)
     (c.whisker (Over.forget i))
     { hom := (c.π.app i ⁻¹ᵁ U).ι
-      w j := (Scheme.Hom.resLE_comp_ι (c.π.app j.left) _).symm }
+      w j := (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι (c.π.app j.left) _).symm }
     (fun j => isPullback_resLE_ι (c.π.app j.left) (D.map j.hom ⁻¹ᵁ U) (c.π.app i ⁻¹ᵁ U) _
-      (by rw [← Scheme.Hom.comp_preimage, c.w]))
+      (by rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w]))
     ((Functor.Initial.isLimitWhiskerEquiv (Over.forget i) c).symm hc)
 
 /-- A section of `X` over `O` is the image of a section of `Y` over `W` under `g.appLE` as soon
 as the global sections of the restricted schemes say so. -/
-private theorem appLE_eq_of_resLE_appTop {X Y : Scheme.{u}} (g : X ⟶ Y) (W : Y.Opens)
+private theorem appLE_eq_of_resLE_appTop {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (W : Y.Opens)
     (O : X.Opens) (e : O ≤ g ⁻¹ᵁ W) (s : Γ(Y, W)) (r : Γ(X, O))
     (hs : (g.resLE W O e).appTop (W.topIso.inv s) = O.topIso.inv r) :
     r = g.appLE W O e s := by
-  rw [Scheme.Hom.appTop, Scheme.Hom.resLE_app_top] at hs
+  rw [AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.resLE_app_top] at hs
   simp only [CommRingCat.comp_apply, Iso.inv_hom_id_apply] at hs
   exact (O.topIso.commRingCatIsoToRingEquiv.symm.injective hs).symm
 
 /-- The preimages of the affine opens of the schemes of a cofiltered system with affine
 transition maps form a basis of the limit. -/
 private theorem isBasis_preimage_affineOpen [IsCofiltered J] (hc : IsLimit c)
-    [∀ {i j : J} (f : i ⟶ j), IsAffineHom (D.map f)] :
+    [∀ {i j : J} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] :
     TopologicalSpace.Opens.IsBasis
-      { (c.π.app i ⁻¹ᵁ V : c.pt.Opens) | (i : J) (V : (D.obj i).Opens) (_ : IsAffineOpen V) } := by
+      { (c.π.app i ⁻¹ᵁ V : c.pt.Opens) | (i : J) (V : (D.obj i).Opens) (_ : AlgebraicGeometry.IsAffineOpen V) } := by
   refine TopologicalSpace.Opens.isBasis_iff_nbhd.mpr fun {U x} hxU => ?_
   obtain ⟨i⟩ := IsCofiltered.nonempty (C := J)
-  obtain ⟨_, ⟨V, hV : IsAffineOpen V, rfl⟩, hxV, -⟩ :=
+  obtain ⟨_, ⟨V, hV : AlgebraicGeometry.IsAffineOpen V, rfl⟩, hxV, -⟩ :=
     (D.obj i).isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (c.π.app i x)) isOpen_univ
-  have (j : _) : IsAffine ((affineOpensDiagram D i V).op.obj j).unop := hV.preimage _
-  have (j : _) : IsAffine ((affineOpensDiagram D i V).obj j) := hV.preimage _
-  obtain ⟨r, hrU, hxr⟩ := IsAffineOpen.exists_basicOpen_le
-    (Scheme.isAffine_of_isLimit _ (isLimitAffineOpensCone D c hc i V)) (V := U) ⟨x, hxU⟩ hxV
+  have (j : _) : AlgebraicGeometry.IsAffine ((affineOpensDiagram D i V).op.obj j).unop := hV.preimage _
+  have (j : _) : AlgebraicGeometry.IsAffine ((affineOpensDiagram D i V).obj j) := hV.preimage _
+  obtain ⟨r, hrU, hxr⟩ := AlgebraicGeometry.IsAffineOpen.exists_basicOpen_le
+    (AlgebraicGeometry.Scheme.isAffine_of_isLimit _ (isLimitAffineOpensCone D c hc i V)) (V := U) ⟨x, hxU⟩ hxV
   obtain ⟨⟨j⟩, s, hs⟩ := jointly_surjective_of_isColimit _
-    (isColimitOfPreserves Scheme.Γ (isLimitAffineOpensCone D c hc i V).op)
+    (isColimitOfPreserves AlgebraicGeometry.Scheme.Γ (isLimitAffineOpensCone D c hc i V).op)
     ((c.π.app i ⁻¹ᵁ V).topIso.inv r)
   obtain ⟨s, rfl⟩ := (D.map j.hom ⁻¹ᵁ V).topIso.symm.commRingCatIsoToRingEquiv.surjective s
   have h : c.π.app j.left ⁻¹ᵁ D.map j.hom ⁻¹ᵁ V = c.π.app i ⁻¹ᵁ V := congr($(c.w j.hom) ⁻¹ᵁ V)
   have : r = (c.π.app j.left).appLE (D.map j.hom ⁻¹ᵁ V) (c.π.app i ⁻¹ᵁ V) h.ge s :=
     appLE_eq_of_resLE_appTop (c.π.app j.left) (D.map j.hom ⁻¹ᵁ V) (c.π.app i ⁻¹ᵁ V) h.ge s r hs
   refine ⟨_, ⟨j.left, _, (hV.preimage _).basicOpen s, rfl⟩, ?_⟩
-  simp only [Functor.const_obj_obj, Scheme.preimage_basicOpen] at this ⊢
+  simp only [Functor.const_obj_obj, AlgebraicGeometry.Scheme.preimage_basicOpen] at this ⊢
   rw [← c.pt.basicOpen_res_eq _ (eqToHom h.symm).op, ← CommRingCat.comp_apply,
-    Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_map, ← this]
+    AlgebraicGeometry.Scheme.Hom.app_eq_appLE, AlgebraicGeometry.Scheme.Hom.appLE_map, ← this]
   exact ⟨hxr, hrU⟩
 
 /-- A point of the limit specialises another as soon as it does so at every stage. -/
 private theorem mem_closure_singleton_of_isLimit [IsCofiltered J] (hc : IsLimit c)
-    [∀ {i j : J} (f : i ⟶ j), IsAffineHom (D.map f)]
+    [∀ {i j : J} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
     (x y : c.pt) (h : ∀ i, c.π.app i y ∈ closure {c.π.app i x}) :
     y ∈ closure {x} := by
   rw [mem_closure_iff]
@@ -194,7 +196,7 @@ private theorem mem_closure_singleton_of_isLimit [IsCofiltered J] (hc : IsLimit 
 /-- In a cofiltered limit of schemes with affine transition maps, a quasi-compact set disjoint from
 the closure of a point is disjoint from the preimage of the closure of its image at some stage. -/
 private theorem exists_disjoint_closure_of_isLimit [IsCofiltered J] (hc : IsLimit c)
-    [∀ {i j : J} (f : i ⟶ j), IsAffineHom (D.map f)]
+    [∀ {i j : J} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
     (x : c.pt) (K : Set c.pt) (hK : IsCompact K)
     (hx : Disjoint K (closure {x})) :
     ∃ i, Disjoint K ((c.π.app i) ⁻¹' closure {c.π.app i x}) := by
@@ -206,25 +208,25 @@ private theorem exists_disjoint_closure_of_isLimit [IsCofiltered J] (hc : IsLimi
       (mem_closure_singleton_of_isLimit D c hc x y (Set.mem_iInter.mp hy))
   · intro i j
     refine ⟨IsCofiltered.min i j, fun y hy => ?_, fun y hy => ?_⟩
-    · simpa only [← Scheme.Hom.comp_apply, c.w, Set.image_singleton, Set.mem_preimage] using
+    · simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply, c.w, Set.image_singleton, Set.mem_preimage] using
         image_closure_subset_closure_image (D.map (IsCofiltered.minToLeft i j)).continuous
           ⟨c.π.app (IsCofiltered.min i j) y, hy, rfl⟩
-    · simpa only [← Scheme.Hom.comp_apply, c.w, Set.image_singleton, Set.mem_preimage] using
+    · simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply, c.w, Set.image_singleton, Set.mem_preimage] using
         image_closure_subset_closure_image (D.map (IsCofiltered.minToRight i j)).continuous
           ⟨c.π.app (IsCofiltered.min i j) y, hy, rfl⟩
 
 section Impurity
 
 /-- Being locally of finite type is stable under base change along any fixed morphism. -/
-private instance locallyOfFiniteType_isStableUnderBaseChangeAlong {X Y : Scheme.{u}} (g : X ⟶ Y) :
-    MorphismProperty.IsStableUnderBaseChangeAlong (P := @LocallyOfFiniteType) g :=
-  ⟨fun pb h => locallyOfFiniteType_isStableUnderBaseChange.of_isPullback pb h⟩
+private instance locallyOfFiniteType_isStableUnderBaseChangeAlong {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) :
+    MorphismProperty.IsStableUnderBaseChangeAlong (P := @AlgebraicGeometry.LocallyOfFiniteType) g :=
+  ⟨fun pb h => AlgebraicGeometry.locallyOfFiniteType_isStableUnderBaseChange.of_isPullback pb h⟩
 
 /-- Map an impurity diagram along a morphism of its base-change schemes over the original
 base. The new base change is the chosen categorical pullback, and its point is the canonical
 image of the old point. -/
 public noncomputable def mapBase {P : AlgebraicGeometry.PrePureSituation.{u}}
-    (D : AlgebraicGeometry.ImpurityDiagram P) {T' : Scheme.{u}} (g' : T' ⟶ P.S)
+    (D : AlgebraicGeometry.ImpurityDiagram P) {T' : AlgebraicGeometry.Scheme.{u}} (g' : T' ⟶ P.S)
     (p : D.T ⟶ T') (hp : p ≫ g' = D.g) : AlgebraicGeometry.ImpurityDiagram P where
   T := T'
   g := g'
@@ -232,24 +234,24 @@ public noncomputable def mapBase {P : AlgebraicGeometry.PrePureSituation.{u}}
   t := p.base D.t
   specializes := p.base.hom.map_specializes D.specializes
   mapsToChosenPoint := by
-    rw [← D.mapsToChosenPoint, ← Scheme.Hom.comp_apply]
+    rw [← D.mapsToChosenPoint, ← AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact congrArg (fun f : D.T ⟶ P.S => f D.t) hp
-  X_T := pullback P.f g'
+  X_T := Limits.pullback P.f g'
   toX := pullback.fst P.f g'
   toT := pullback.snd P.f g'
   isPullback := IsPullback.of_hasPullback P.f g'
   xi := pullback.lift D.toX (D.toT ≫ p)
     (by rw [Category.assoc, hp, D.isPullback.w]) D.xi
   xi_liesOver := by
-    rw [← D.xi_liesOver, ← Scheme.Hom.comp_apply]
+    rw [← D.xi_liesOver, ← AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact congrArg (fun f : D.X_T ⟶ T' => f D.xi)
       (pullback.lift_snd D.toX (D.toT ≫ p)
         (by rw [Category.assoc, hp, D.isPullback.w]))
 
 /-- Base change of `f` along a diagram of schemes over its target. -/
-private noncomputable abbrev impurityBaseChangeDiagram {S X : Scheme.{u}} (f : X ⟶ S)
-    {I : Type v} [Category.{w} I] (F : I ⥤ Over S) : I ⥤ Scheme.{u} where
-  obj i := pullback f (F.obj i).hom
+private noncomputable abbrev impurityBaseChangeDiagram {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    {I : Type v} [Category.{w} I] (F : I ⥤ Over S) : I ⥤ AlgebraicGeometry.Scheme.{u} where
+  obj i := Limits.pullback f (F.obj i).hom
   map {i j} a := pullback.map _ _ _ _ (𝟙 X) (F.map a).left (𝟙 S) (by simp) (by simp)
   map_id i := by simp
   map_comp a b := by simp [pullback.map_comp]
@@ -291,7 +293,7 @@ private noncomputable def isLimitImpurityBaseChangeCone
     {I : Type v} [Category.{w} I] [IsCofiltered I]
     (F : I ⥤ Over P.S) (c : Cone F) (hc : IsLimit c) (e : Over.mk D.g ≅ c.pt) :
     IsLimit (impurityBaseChangeCone D F c e) := by
-  have : IsConnected I := IsCofiltered.isConnected _
+  have : CategoryTheory.IsConnected I := IsCofiltered.isConnected _
   let cT : Cone (F ⋙ Over.forget P.S) :=
     { pt := D.T
       π :=
@@ -314,81 +316,81 @@ private noncomputable def isLimitImpurityBaseChangeCone
 /-- A cartesian square of schemes is surjective onto compatible pairs of points. -/
 @[sga "3 V 3.1"]
 private theorem exists_preimage_of_isPullback
-    {A X T S : Scheme.{u}} {a : A ⟶ X} {b : A ⟶ T} {f : X ⟶ S} {g : T ⟶ S}
+    {A X T S : AlgebraicGeometry.Scheme.{u}} {a : A ⟶ X} {b : A ⟶ T} {f : X ⟶ S} {g : T ⟶ S}
     (h : IsPullback a b f g) (x : X) (y : T) (hxy : f x = g y) :
     ∃ z, a z = x ∧ b z = y := by
-  obtain ⟨z, hz₁, hz₂⟩ := Scheme.Pullback.exists_preimage_pullback x y hxy
+  obtain ⟨z, hz₁, hz₂⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x y hxy
   refine ⟨h.isoPullback.inv z, ?_, ?_⟩
-  · simpa only [← Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_fst] using hz₁
-  · simpa only [← Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_snd] using hz₂
+  · simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_fst] using hz₁
+  · simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_snd] using hz₂
 
 /-- An associated point of the pullback of a module along an isomorphism maps to an associated
 point of the module. -/
 private theorem mem_associatedPoints_image_iso
-    {X Y : Scheme.{u}} (a : X ⟶ Y) [IsIso a] [IsLocallyNoetherian X]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ Y) [IsIso a] [AlgebraicGeometry.IsLocallyNoetherian X]
     (F : Y.Modules) [F.IsQuasicoherent] (x : X)
-    (hx : x ∈ Stacks.Divisors.associatedPoints ((Scheme.Modules.pullback a).obj F)) :
+    (hx : x ∈ Stacks.Divisors.associatedPoints ((AlgebraicGeometry.Scheme.Modules.pullback a).obj F)) :
     a x ∈ Stacks.Divisors.associatedPoints F := by
-  have : (Scheme.Modules.pushforward a).IsEquivalence :=
-    Functor.IsEquivalence.mk' (Scheme.Modules.pushforward (inv a))
-      (Scheme.Modules.pushforwardComp a (inv a) ≪≫
-        Scheme.Modules.pushforwardCongr (IsIso.hom_inv_id a) ≪≫
-        Scheme.Modules.pushforwardId X).symm
-      (Scheme.Modules.pushforwardComp (inv a) a ≪≫
-        Scheme.Modules.pushforwardCongr (IsIso.inv_hom_id a) ≪≫
-        Scheme.Modules.pushforwardId Y)
+  have : (AlgebraicGeometry.Scheme.Modules.pushforward a).IsEquivalence :=
+    Functor.IsEquivalence.mk' (AlgebraicGeometry.Scheme.Modules.pushforward (inv a))
+      (AlgebraicGeometry.Scheme.Modules.pushforwardComp a (inv a) ≪≫
+        AlgebraicGeometry.Scheme.Modules.pushforwardCongr (IsIso.hom_inv_id a) ≪≫
+        AlgebraicGeometry.Scheme.Modules.pushforwardId X).symm
+      (AlgebraicGeometry.Scheme.Modules.pushforwardComp (inv a) a ≪≫
+        AlgebraicGeometry.Scheme.Modules.pushforwardCongr (IsIso.inv_hom_id a) ≪≫
+        AlgebraicGeometry.Scheme.Modules.pushforwardId Y)
   have hm : a x ∈ Stacks.Divisors.associatedPoints
-      ((Scheme.Modules.pushforward a).obj ((Scheme.Modules.pullback a).obj F)) := by
+      ((AlgebraicGeometry.Scheme.Modules.pushforward a).obj ((AlgebraicGeometry.Scheme.Modules.pullback a).obj F)) := by
     rw [← image_associatedPoints_eq_associatedPoints_pushforward a]
     exact ⟨x, hx, rfl⟩
   have he : Stacks.Divisors.associatedPoints F = Stacks.Divisors.associatedPoints
-      ((Scheme.Modules.pushforward a).obj ((Scheme.Modules.pullback a).obj F)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pushforward a).obj ((AlgebraicGeometry.Scheme.Modules.pullback a).obj F)) :=
     Stacks.Divisors.associatedPoints_congr
-      (asIso ((Scheme.Modules.pullbackPushforwardAdjunction a).unit.app F))
+      (asIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction a).unit.app F))
   rwa [he]
 
 /-- The relative assassin is carried along an isomorphism of sources over the base. -/
 private theorem mem_relativeAssassin_image_iso
-    {X Y S : Scheme.{u}} (a : X ⟶ Y) [IsIso a]
-    (f : Y ⟶ S) [LocallyOfFiniteType f] (G : Y.Modules) [G.IsQuasicoherent]
-    (H : X.Modules) (eH : H ≅ (Scheme.Modules.pullback a).obj G)
+    {X Y S : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ Y) [IsIso a]
+    (f : Y ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (G : Y.Modules) [G.IsQuasicoherent]
+    (H : X.Modules) (eH : H ≅ (AlgebraicGeometry.Scheme.Modules.pullback a).obj G)
     (b : X ⟶ S) (hb : a ≫ f = b) (x : X)
     (hx : x ∈ Stacks.Divisors.relativeAssassin b H) :
     a x ∈ Stacks.Divisors.relativeAssassin f G := by
   obtain ⟨s, z, hz, rfl⟩ := (Stacks.Divisors.mem_relativeAssassin b H x).mp hx
-  have : LocallyOfFiniteType b := hb ▸ inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType b := hb ▸ inferInstance
   let q : b.fiber s ⟶ f.fiber s :=
     pullback.map _ _ _ _ a (𝟙 _) (𝟙 S) (by simpa using hb.symm) (by simp)
   have hq : q ≫ f.fiberι s = b.fiberι s ≫ a := pullback.lift_fst _ _ _
   have : IsIso q := pullback.map_isIso _ _ _ _ a (𝟙 _) (𝟙 S) _ _
-  have : IsLocallyNoetherian (b.fiber s) := isLocallyNoetherian_fiber_of_locallyOfFiniteType b s
-  let eF : (Scheme.Modules.pullback (b.fiberι s)).obj H ≅
-      (Scheme.Modules.pullback q).obj ((Scheme.Modules.pullback (f.fiberι s)).obj G) :=
-    (Scheme.Modules.pullback (b.fiberι s)).mapIso eH ≪≫
-      (Scheme.Modules.pullbackComp (b.fiberι s) a).app G ≪≫
-      (Scheme.Modules.pullbackCongr hq.symm).app G ≪≫
-      ((Scheme.Modules.pullbackComp q (f.fiberι s)).app G).symm
+  have : AlgebraicGeometry.IsLocallyNoetherian (b.fiber s) := isLocallyNoetherian_fiber_of_locallyOfFiniteType b s
+  let eF : (AlgebraicGeometry.Scheme.Modules.pullback (b.fiberι s)).obj H ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback q).obj ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj G) :=
+    (AlgebraicGeometry.Scheme.Modules.pullback (b.fiberι s)).mapIso eH ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (b.fiberι s) a).app G ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr hq.symm).app G ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp q (f.fiberι s)).app G).symm
   exact (Stacks.Divisors.mem_relativeAssassin f G _).mpr
-    ⟨s, q z, mem_associatedPoints_image_iso q ((Scheme.Modules.pullback (f.fiberι s)).obj G)
+    ⟨s, q z, mem_associatedPoints_image_iso q ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj G)
       z ((Stacks.Divisors.associatedPoints_congr eF) ▸ hz),
       congrArg (fun k : b.fiber s ⟶ Y => k z) hq⟩
 
 /-- A point of the relative assassin of an arbitrary base change maps into the relative
 assassin of the original morphism. -/
 private theorem mem_relativeAssassin_of_isPullback
-    {A X T S : Scheme.{u}} (a : A ⟶ X) (b : A ⟶ T)
+    {A X T S : AlgebraicGeometry.Scheme.{u}} (a : A ⟶ X) (b : A ⟶ T)
     (f : X ⟶ S) (g : T ⟶ S) (h : IsPullback a b f g)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent]
-    (H : A.Modules) (eH : H ≅ (Scheme.Modules.pullback a).obj F)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent]
+    (H : A.Modules) (eH : H ≅ (AlgebraicGeometry.Scheme.Modules.pullback a).obj F)
     (x : A) (hx : x ∈ Stacks.Divisors.relativeAssassin b H) :
     a x ∈ Stacks.Divisors.relativeAssassin f F := by
   let e := h.isoPullback
   have he₁ : e.hom ≫ pullback.fst f g = a := h.isoPullback_hom_fst
-  let eM : H ≅ (Scheme.Modules.pullback e.hom).obj
-      ((Scheme.Modules.pullback (pullback.fst f g)).obj F) :=
-    eH ≪≫ (Scheme.Modules.pullbackCongr he₁.symm).app F ≪≫
-      ((Scheme.Modules.pullbackComp e.hom (pullback.fst f g)).app F).symm
-  simpa only [← Scheme.Hom.comp_apply, he₁] using
+  let eM : H ≅ (AlgebraicGeometry.Scheme.Modules.pullback e.hom).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj F) :=
+    eH ≪≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr he₁.symm).app F ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp e.hom (pullback.fst f g)).app F).symm
+  simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply, he₁] using
     ((mem_relativeAssassin_pullback_iff f g F (e.hom x)).mp
       (mem_relativeAssassin_image_iso e.hom (pullback.snd f g) _ H eM b
         h.isoPullback_hom_snd x hx)).1
@@ -401,13 +403,13 @@ public theorem exists_isImpurity_mapBase_of_isLimit
     {I : Type v} [Category.{w} I] [IsCofiltered I]
     (F : I ⥤ Over P.S) (c : Cone F) (hc : IsLimit c)
     (D : AlgebraicGeometry.ImpurityDiagram P) (e : Over.mk D.g ≅ c.pt)
-    (hF : ∀ i, IsAffine (F.obj i).left) (hD : AlgebraicGeometry.IsImpurity P D) :
+    (hF : ∀ i, AlgebraicGeometry.IsAffine (F.obj i).left) (hD : AlgebraicGeometry.IsImpurity P D) :
     ∃ i, AlgebraicGeometry.IsImpurity P
       (mapBase D (F.obj i).hom (e.hom ≫ c.π.app i).left (e.hom ≫ c.π.app i).w) := by
-  have (i : I) : IsAffine (F.obj i).left := hF i
-  have : QuasiCompact D.toT :=
-    MorphismProperty.of_isPullback D.isPullback (inferInstance : QuasiCompact P.f)
-  have {i j : I} (a : i ⟶ j) : IsAffineHom ((impurityBaseChangeDiagram P.f F).map a) := by
+  have (i : I) : AlgebraicGeometry.IsAffine (F.obj i).left := hF i
+  have : AlgebraicGeometry.QuasiCompact D.toT :=
+    MorphismProperty.of_isPullback D.isPullback (inferInstance : AlgebraicGeometry.QuasiCompact P.f)
+  have {i j : I} (a : i ⟶ j) : AlgebraicGeometry.IsAffineHom ((impurityBaseChangeDiagram P.f F).map a) := by
     let m := (impurityBaseChangeDiagram P.f F).map a
     have hsq : IsPullback m (pullback.snd P.f (F.obj i).hom)
         (pullback.snd P.f (F.obj j).hom) (F.map a).left := by
@@ -418,19 +420,19 @@ public theorem exists_isImpurity_mapBase_of_isLimit
       · simp [m, impurityBaseChangeDiagram]
       · exact .of_hasPullback _ _
     exact MorphismProperty.of_isPullback hsq.flip
-      (inferInstance : IsAffineHom (F.map a).left)
+      (inferInstance : AlgebraicGeometry.IsAffineHom (F.map a).left)
   obtain ⟨i, hi⟩ := exists_disjoint_closure_of_isLimit (impurityBaseChangeDiagram P.f F)
     (impurityBaseChangeCone D F c e) (isLimitImpurityBaseChangeCone D F c hc e) D.xi
     (D.toT ⁻¹' {D.t}) (D.toT.isCompact_preimage_singleton D.t) (by
-      rw [← Scheme.Hom.range_fiberι, disjoint_comm, Set.disjoint_iff_inter_eq_empty]
+      rw [← AlgebraicGeometry.Scheme.Hom.range_fiberι, disjoint_comm, Set.disjoint_iff_inter_eq_empty]
       exact hD.2)
   let a := (impurityBaseChangeCone D F c e).π.app i
   have ha : a ≫ pullback.fst P.f (F.obj i).hom = D.toX := by
     simp [a, impurityBaseChangeCone]
-  let G := (Scheme.Modules.pullback (pullback.fst P.f (F.obj i).hom)).obj P.F
-  let eG : D.pulledBack P ≅ (Scheme.Modules.pullback a).obj G :=
-    (Scheme.Modules.pullbackCongr ha.symm).app P.F ≪≫
-      ((Scheme.Modules.pullbackComp a (pullback.fst P.f (F.obj i).hom)).app P.F).symm
+  let G := (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst P.f (F.obj i).hom)).obj P.F
+  let eG : D.pulledBack P ≅ (AlgebraicGeometry.Scheme.Modules.pullback a).obj G :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr ha.symm).app P.F ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp a (pullback.fst P.f (F.obj i).hom)).app P.F).symm
   have hsq := impurityBaseChangeCone_isPullback D F c e i
   refine ⟨i, ?_, ?_⟩
   · exact mem_relativeAssassin_of_isPullback a D.toT (pullback.snd P.f (F.obj i).hom)
@@ -438,10 +440,11 @@ public theorem exists_isImpurity_mapBase_of_isLimit
   · rw [Set.eq_empty_iff_forall_notMem]
     rintro y ⟨hy, hyt⟩
     change y ∈ closure {a D.xi} at hy
-    rw [Scheme.Hom.range_fiberι] at hyt
+    rw [AlgebraicGeometry.Scheme.Hom.range_fiberι] at hyt
     obtain ⟨z, hz₁, hz₂⟩ := exists_preimage_of_isPullback hsq y D.t hyt
     exact Set.disjoint_left.mp hi hz₂ (show a z ∈ closure {a D.xi} by rwa [hz₁])
 
 end Impurity
 
 end AlgebraicGeometry
+end Stacks

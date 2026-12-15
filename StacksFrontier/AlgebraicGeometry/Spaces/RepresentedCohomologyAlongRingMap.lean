@@ -35,15 +35,17 @@ the base and the scalars made arbitrary.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- The modules on the small étale site of a represented algebraic space form an abelian
 category, over any base; stated with the universes pinned. -/
@@ -65,7 +67,7 @@ def isTerminal_representedSmallEtaleEquivalence_functor_obj_idChartAlong :
 /-- The open `⊤` of the scheme underlying `U`, as an object of its small étale site, maps to the
 image of the identity chart: both are terminal. -/
 def representedTopToIdChartAlong :
-    _root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+    SmallEtale.opensObj (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⊤ ⟶
       (representedSmallEtaleEquivalence B S hS U).functor.obj
         (idChart B S hS U) :=
@@ -75,7 +77,7 @@ def representedTopToIdChartAlong :
 chart is, on underlying schemes, the inclusion of `⊤`. -/
 theorem representedTopToIdChartAlong_hom_left :
     (representedTopToIdChartAlong B S hS U).hom.left =
-      (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+      (SmallEtale.opensObj (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⊤).obj.hom :=
   (Category.comp_id _).symm.trans (Over.w (representedTopToIdChartAlong B S hS U).hom)
 
@@ -90,9 +92,9 @@ small étale site of `T`. -/
 def representedIdChartToTopAlong :
     (representedSmallEtaleEquivalence B S hS U).functor.obj
         (idChart B S hS U) ⟶
-      _root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+      SmallEtale.opensObj (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⊤ :=
-  (_root_.AlgebraicGeometry.SmallEtale.isTerminalOpensObjTop (associatedBigEtaleSite B)
+  (SmallEtale.isTerminalOpensObjTop (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj U) U.left.property).from _
 
 /-- Restricting along `f` and then `g` is the identity at a terminal object. -/
@@ -117,13 +119,13 @@ variable {B S hS U} in
 /-- Restriction from the open `⊤` to the image of the identity chart and back is the identity. -/
 theorem map_representedTopToIdChartAlong_map_representedIdChartToTopAlong
     (M : SheafOfModules.{u} (representedSchemeStructureSheaf B S hS U))
-    (x : M.val.presheaf.obj (op (_root_.AlgebraicGeometry.SmallEtale.opensObj
+    (x : M.val.presheaf.obj (op (SmallEtale.opensObj
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U)
       U.left.property ⊤))) :
     M.val.presheaf.map (representedTopToIdChartAlong B S hS U).op
       (M.val.presheaf.map (representedIdChartToTopAlong B S hS U).op x) = x := by
   exact map_op_map_op_of_isTerminal _
-    (_root_.AlgebraicGeometry.SmallEtale.isTerminalOpensObjTop (associatedBigEtaleSite B)
+    (SmallEtale.isTerminalOpensObjTop (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property) _ _ x
 
 /-- The `A`-linear map from the global sections of a module on the small étale site of
@@ -134,7 +136,7 @@ def representedGlobalSectionsLinearMapAlong
       (representedTopToIdChartAlong B S hS U).op
       ((Stacks.Cohomology.SiteModules.globalSectionEval (representedStructureRingSheaf B S hS U)
         (op (idChart B S hS U))) (ψ a)) =
-      (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+      (SmallEtale.structureMap (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).hom.app (op ⊤) (ρ a))
     (M : SheafOfModules.{u} (representedSchemeStructureSheaf B S hS U)) :
     (ModuleCat.restrictScalars (ψ)).obj
@@ -144,7 +146,7 @@ def representedGlobalSectionsLinearMapAlong
     (ModuleCat.uliftFunctor.{u + 1} A).obj
       ((zariskiSectionsOver ((BigFppfOver.toScheme B S hS).obj U)
         (ρ)).obj
-        ((_root_.AlgebraicGeometry.SmallEtale.restrictModuleOfSheaf (associatedBigEtaleSite B)
+        ((SmallEtale.restrictModuleOfSheaf (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj M)) where
   toFun s := ULift.up (M.val.presheaf.map (representedTopToIdChartAlong B S hS U).op
     (s.eval (op (idChart B S hS U))))
@@ -163,7 +165,7 @@ theorem bijective_representedGlobalSectionsLinearMapAlong
       (representedTopToIdChartAlong B S hS U).op
       ((Stacks.Cohomology.SiteModules.globalSectionEval (representedStructureRingSheaf B S hS U)
         (op (idChart B S hS U))) (ψ a)) =
-      (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+      (SmallEtale.structureMap (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).hom.app (op ⊤) (ρ a))
     (M : SheafOfModules.{u} (representedSchemeStructureSheaf B S hS U)) :
     Function.Bijective (representedGlobalSectionsLinearMapAlong B S hS U A ψ ρ hψρ M) := by
@@ -197,13 +199,13 @@ def representedGlobalSectionsIsoAlong
       (representedTopToIdChartAlong B S hS U).op
       ((Stacks.Cohomology.SiteModules.globalSectionEval (representedStructureRingSheaf B S hS U)
         (op (idChart B S hS U))) (ψ a)) =
-      (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+      (SmallEtale.structureMap (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).hom.app (op ⊤) (ρ a)) :
     (representedSmallEtaleModuleEquivalence B S hS U).functor ⋙
         Stacks.Cohomology.SiteModules.globalSectionsFunctor.{u + 1, u, u, u}
           (representedStructureRingSheaf B S hS U) ⋙
         ModuleCat.restrictScalars (ψ) ≅
-      _root_.AlgebraicGeometry.SmallEtale.restrictModuleOfSheaf (associatedBigEtaleSite B)
+      SmallEtale.restrictModuleOfSheaf (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⋙
         zariskiSectionsOver ((BigFppfOver.toScheme B S hS).obj U)
           (ρ) ⋙
@@ -227,7 +229,7 @@ def representedCohomologyAssociatedModuleIsoAlong
       (representedTopToIdChartAlong B S hS U).op
       ((Stacks.Cohomology.SiteModules.globalSectionEval (representedStructureRingSheaf B S hS U)
         (op (idChart B S hS U))) (ψ a)) =
-      (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+      (SmallEtale.structureMap (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).hom.app (op ⊤) (ρ a))
     (F : SheafOfModules.{u} ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf)
     (hF : SheafOfModules.IsQuasicoherent F) (n : ℕ) :
@@ -235,17 +237,17 @@ def representedCohomologyAssociatedModuleIsoAlong
       (((Stacks.Cohomology.SiteModules.globalSectionsFunctor.{u + 1, u, u, u}
         (representedStructureRingSheaf B S hS U)).rightDerived n).obj
         ((representedSmallEtaleModuleEquivalence B S hS U).functor.obj
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModuleOfSheaf (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj F))) ≅
       (ModuleCat.uliftFunctor.{u + 1} A).obj
         ((ModuleCat.restrictScalars.{u} (ρ)).obj
-          (((SheafOfModules.evaluation
+          (((_root_.SheafOfModules.evaluation
             ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf (op ⊤)).rightDerived
               n).obj F)) := by
   let _ : Abelian (SheafOfModules.{u} (representedSchemeStructureSheaf B S hS U)) :=
     _root_.SheafOfModules.instAbelian _
   have : EnoughInjectives (SheafOfModules.{u} (representedSchemeStructureSheaf B S hS U)) :=
-    _root_.AlgebraicGeometry.SmallEtale.enoughInjectives_sheafOfModules_structureSheaf
+    SmallEtale.enoughInjectives_sheafOfModules_structureSheaf
       (associatedBigEtaleSite B) _ U.left.property
   have : HasInjectiveResolutions
       (SheafOfModules.{u} (representedSchemeStructureSheaf B S hS U)) :=
@@ -272,13 +274,13 @@ def representedCohomologyAssociatedModuleIsoAlong
           (representedStructureRingSheaf B S hS U)) ⋙
               (ModuleCat.restrictScalars.{u + 1} ψ)) :=
     @comp_preservesFiniteLimits _ _ _ _ _ _ _ _ hΓ hR
-  have : (_root_.AlgebraicGeometry.SmallEtale.restrictModuleOfSheaf (associatedBigEtaleSite B)
+  have : (SmallEtale.restrictModuleOfSheaf (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).Additive := ⟨rfl⟩
   have : E.functor.Additive := ⟨rfl⟩
   have hA' : ∀ p, 0 < p → IsZero ((E.functor.rightDerived p).obj
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf (associatedBigEtaleSite B)
+      ((SmallEtale.associatedModuleOfSheaf (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj F)) :=
-    fun p hp => Functor.isZero_rightDerived_of_exact E.functor _ p hp
+    fun p hp => CategoryTheory.Functor.isZero_rightDerived_of_exact E.functor _ p hp
   have hGT : ∀ Y : SheafOfModules.{u} (representedSchemeStructureSheaf B S hS U),
       Injective Y → Stacks.RightDerivedComp.acyclic
           ((Stacks.Cohomology.SiteModules.globalSectionsFunctor.{u + 1, u, u, u}
@@ -305,19 +307,20 @@ def representedCohomologyAssociatedModuleIsoAlong
                 (ModuleCat.restrictScalars.{u + 1} (ψ))) hA' hGT n).symm ≪≫
     (rightDerivedIsoOfIso (representedGlobalSectionsIsoAlong B S hS U A ψ ρ hψρ) n).app _ ≪≫
     ((Stacks.Cohomology.ModuleComparison.rightDerivedCompIso
-        ((_root_.AlgebraicGeometry.SmallEtale.restrictModuleOfSheaf (associatedBigEtaleSite B)
+        ((SmallEtale.restrictModuleOfSheaf (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property) ⋙
                 (zariskiSectionsOver ((BigFppfOver.toScheme B S hS).obj U)
                     (ρ))) (ModuleCat.uliftFunctor.{u + 1} A)
-      ((_root_.AlgebraicGeometry.SmallEtale.restrictModuleOfSheaf (associatedBigEtaleSite B)
+      ((SmallEtale.restrictModuleOfSheaf (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property) ⋙
               (zariskiSectionsOver ((BigFppfOver.toScheme B S hS).obj U)
                   (ρ)) ⋙ (ModuleCat.uliftFunctor.{u + 1} A))
                       (Functor.associator _ _ _) n).app _).symm ≪≫
     (ModuleCat.uliftFunctor.{u + 1} A).mapIso
-        (_root_.AlgebraicGeometry.SmallEtale.rightDerivedRestrictModuleCompAssociatedModuleIso
+        (SmallEtale.rightDerivedRestrictModuleCompAssociatedModuleIso
       (associatedBigEtaleSite B) _ U.left.property (ρ) F hF n)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

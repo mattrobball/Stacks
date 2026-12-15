@@ -164,7 +164,7 @@ every finite `A`-module `M` with `𝒢 ≅ M̃|_U` the local cohomology `H^i_Z(M
 private theorem finite_localCohomologyModule_of_three_le_depth_add_distanceToZ
     (S : AlgebraizationSituation.{u})
     (hdual : ∃ K : DerivedCategory (ModuleCat.{u} S.A), Dualizing.IsDualizingComplex K)
-    (G : S.U.toScheme.Modules) [G.IsCoherent]
+    (G : S.U.toScheme.Modules) [(Root.SheafOfModules.IsCoherent G)]
     (htop : ∀ y : S.U.toScheme, (∀ z : S.Y, S.U.ι.base y ≠ S.Yι.base z) →
       Module.depth (S.U.toScheme.presheaf.stalk y)
         (maximalIdeal (S.U.toScheme.presheaf.stalk y)) (G.presheaf.stalk y) = ⊤)
@@ -200,9 +200,9 @@ private theorem finite_localCohomologyModule_of_three_le_depth_add_distanceToZ
           (maximalIdeal (Localization.AtPrime p.asIdeal))
           (LocalizedModule p.asIdeal.primeCompl M) := by
       let e'' : G ≅ (tilde M').restrict S.U.ι := e
-      rw [Scheme.Modules.depth_stalk_congr e'' y]
-      exact (Scheme.Modules.depth_stalk_restrict S.U.ι (tilde M') y).trans
-        (depth_stalk_tilde_eq_depth_localizedModule (R := CommRingCat.of S.A) M'
+      rw [AlgebraicGeometry.Scheme.Modules.depth_stalk_congr e'' y]
+      exact (AlgebraicGeometry.Scheme.Modules.depth_stalk_restrict S.U.ι (tilde M') y).trans
+        (AlgebraicGeometry.depth_stalk_tilde_eq_depth_localizedModule (R := CommRingCat.of S.A) M'
           (p : S.X) p rfl)
     by_cases hY : ∃ z : S.Y, S.U.ι.base y = S.Yι.base z
     · obtain ⟨z, hyz⟩ := hY
@@ -226,7 +226,7 @@ private theorem finite_localCohomologyModule_of_three_le_depth_add_distanceToZ
 private theorem finite_cohomology_and_sections_of_three_le_depth_add_distanceToZ
     (S : AlgebraizationSituation.{u})
     (hdual : ∃ K : DerivedCategory (ModuleCat.{u} S.A), Dualizing.IsDualizingComplex K)
-    (G : S.U.toScheme.Modules) [G.IsCoherent]
+    (G : S.U.toScheme.Modules) [(Root.SheafOfModules.IsCoherent G)]
     (htop : ∀ y : S.U.toScheme, (∀ z : S.Y, S.U.ι.base y ≠ S.Yι.base z) →
       Module.depth (S.U.toScheme.presheaf.stalk y)
         (maximalIdeal (S.U.toScheme.presheaf.stalk y)) (G.presheaf.stalk y) = ⊤)
@@ -239,7 +239,7 @@ private theorem finite_cohomology_and_sections_of_three_le_depth_add_distanceToZ
         (show (complementZeroLocus S.A S.a : Scheme).Modules from G)) := by
   have hI : S.a.FG := Ideal.fg_of_isNoetherianRing S.a
   let G' : (complementZeroLocus S.A S.a : Scheme).Modules := G
-  have : G'.IsCoherent := ‹G.IsCoherent›
+  have : (Root.SheafOfModules.IsCoherent G') := ‹(Root.SheafOfModules.IsCoherent G)›
   obtain ⟨⟨M, hM, ⟨e⟩⟩, hrest⟩ := coherent_complement_affine S.A S.a hI G'
   have := hM
   have hlc := finite_localCohomologyModule_of_three_le_depth_add_distanceToZ S hdual G htop
@@ -255,7 +255,7 @@ and with
 public theorem finite_complementSheafCohomology_of_three_le_depth_add_distanceToZ
     (S : AlgebraizationSituation.{u})
     (hdual : ∃ K : DerivedCategory (ModuleCat.{u} S.A), Dualizing.IsDualizingComplex K)
-    (G : S.U.toScheme.Modules) [G.IsCoherent]
+    (G : S.U.toScheme.Modules) [(Root.SheafOfModules.IsCoherent G)]
     (htop : ∀ y : S.U.toScheme, (∀ z : S.Y, S.U.ι.base y ≠ S.Yι.base z) →
       Module.depth (S.U.toScheme.presheaf.stalk y)
         (maximalIdeal (S.U.toScheme.presheaf.stalk y)) (G.presheaf.stalk y) = ⊤)
@@ -273,7 +273,7 @@ module `Γ(U, 𝒢)` of sections over `U`, read over `A`, is finite. -/
 public theorem finite_complementGlobalSections_of_three_le_depth_add_distanceToZ
     (S : AlgebraizationSituation.{u})
     (hdual : ∃ K : DerivedCategory (ModuleCat.{u} S.A), Dualizing.IsDualizingComplex K)
-    (G : S.U.toScheme.Modules) [G.IsCoherent]
+    (G : S.U.toScheme.Modules) [(Root.SheafOfModules.IsCoherent G)]
     (htop : ∀ y : S.U.toScheme, (∀ z : S.Y, S.U.ι.base y ≠ S.Yι.base z) →
       Module.depth (S.U.toScheme.presheaf.stalk y)
         (maximalIdeal (S.U.toScheme.presheaf.stalk y)) (G.presheaf.stalk y) = ⊤)

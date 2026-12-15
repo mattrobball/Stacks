@@ -40,23 +40,25 @@ resolution.
 
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Finiteness of a morphism of schemes, packaged as a morphism property. -/
-def finiteProp : MorphismProperty Scheme.{u} := @IsFinite
+def finiteProp : MorphismProperty AlgebraicGeometry.Scheme.{u} := @AlgebraicGeometry.IsFinite
 
 /-- A morphism is finite exactly when, over every affine open of its target, its source is
 affine and its map of sections is a finite ring map. -/
 local instance hasAffineProperty_finiteProp :
-    HasAffineProperty finiteProp.{u} (affineAnd RingHom.Finite) := by
-  rw [HasAffineProperty.affineAnd_iff _ RingHom.finite_respectsIso
+    AlgebraicGeometry.HasAffineProperty finiteProp.{u} (AlgebraicGeometry.affineAnd RingHom.Finite) := by
+  rw [AlgebraicGeometry.HasAffineProperty.affineAnd_iff _ RingHom.finite_respectsIso
     RingHom.finite_localizationPreserves.away RingHom.finite_ofLocalizationSpan]
   intro X Y f
-  simp [finiteProp, isFinite_iff]
+  simp [finiteProp, AlgebraicGeometry.isFinite_iff]
 
 /-- The Japanese condition on a domain says that the integral closure in its fraction field is
 a finite module over it. -/
@@ -68,32 +70,32 @@ private theorem japanese_fractionField_integralClosure_finite
 /-- Over an affine open whose ring of sections is Japanese, the normalization morphism is
 finite: it is the spectrum map of the inclusion of that ring into its integral closure. -/
 private theorem normalization_restrict_isFinite_of_isJapanese
-    (X : Scheme.{u}) [IsIntegral X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (hfinite : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (U : X.affineOpens) [Nonempty U.val]
     (hU : IsJapaneseRing Γ(X, U.val)) :
-    IsFinite (Scheme.normalization X hfinite ∣_ U.val) := by
+    AlgebraicGeometry.IsFinite (Scheme.normalization X hfinite ∣_ U.val) := by
   let A := Γ(X, U.val)
   let B := integralClosure A (FractionRing A)
-  let e : Spec (.of A) ≅ U.val.toScheme := U.property.isoSpec.symm
-  have : IsAffine U.val.toScheme := U.property
+  let e : AlgebraicGeometry.Spec (.of A) ≅ U.val.toScheme := U.property.isoSpec.symm
+  have : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
   let νU := preimageNormalizationIsoSpecIntegralClosure hfinite U.val e
   have hB : Module.Finite A B := japanese_fractionField_integralClosure_finite A hU
-  have hSpec : IsFinite (Spec.map (CommRingCat.ofHom (algebraMap A B))) :=
-    (IsFinite.SpecMap_iff _).mpr (RingHom.finite_algebraMap.mpr hB)
+  have hSpec : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) :=
+    (AlgebraicGeometry.IsFinite.SpecMap_iff _).mpr (RingHom.finite_algebraMap.mpr hB)
   have hcomm :=
     preimageNormalizationIsoSpecIntegralClosure_hom_comp
       (X := X) (hX := hfinite) (U := U.val) (e := e)
   let arrowIso :
       CategoryTheory.Arrow.mk (Scheme.normalization X hfinite ∣_ U.val) ≅
-        CategoryTheory.Arrow.mk (Spec.map (CommRingCat.ofHom (algebraMap A B))) :=
+        CategoryTheory.Arrow.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) :=
     CategoryTheory.Arrow.isoMk νU e.symm (by simpa [νU, A, B] using hcomm)
   exact (MorphismProperty.arrow_mk_iso_iff finiteProp.{u} arrowIso).mpr hSpec
 
 /-- **Stacks Project, Tag 035R.** The normalization morphism of an integral Japanese scheme is
 finite. -/
 @[stacks 035R]
-theorem normalization_isFinite (X : Scheme.{u}) [IsIntegral X]
+theorem normalization_isFinite (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (hX : IsJapaneseScheme X) :
     let hfinite : ∀ U : X.Opens,
         IsCompact (U : Set X) → (irreducibleComponents U).Finite := by
@@ -107,7 +109,7 @@ theorem normalization_isFinite (X : Scheme.{u}) [IsIntegral X]
           let : Nonempty U := hU
           rw [irreducibleComponents_eq_singleton]
           exact Set.finite_singleton _
-    IsFinite (Scheme.normalization X hfinite) := by
+    AlgebraicGeometry.IsFinite (Scheme.normalization X hfinite) := by
   intro hfinite
   let U : X → X.affineOpens := fun x => (hX x).choose
   have hcontains (x : X) : x ∈ (U x : X.Opens) := (hX x).choose_spec.choose
@@ -117,9 +119,10 @@ theorem normalization_isFinite (X : Scheme.{u}) [IsIntegral X]
     (hX x).choose_spec.choose_spec
   have hcover : (⨆ x : X, (U x : X.Opens)) = ⊤ :=
     top_unique fun x _ => Opens.mem_iSup.mpr ⟨x, hcontains x⟩
-  refine (IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := finiteProp.{u})
+  refine (AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := finiteProp.{u})
     (fun x : X => (U x : X.Opens)) hcover).mpr fun x => ?_
   have : Nonempty (U x).val := ⟨⟨x, hcontains x⟩⟩
   exact normalization_restrict_isFinite_of_isJapanese X hfinite (U x) (hJapanese x)
 
 end AlgebraicGeometry
+end Stacks

@@ -51,11 +51,13 @@ These are private helpers of Stacks 08W8 and 08WA; no declaration here carries a
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C₀ C₁ C₂ : Type*} [Category* C₀] [Category* C₁] [Category* C₂]
 
@@ -63,7 +65,7 @@ variable {C₀ C₁ C₂ : Type*} [Category* C₀] [Category* C₁] [Category* C
 `τ ≪≫ isoWhiskerRight γ La ≪≫ leftUnitor La` is trivial. -/
 private theorem comparison_comp_map_app_eq_id {La : C₁ ⥤ C₀} {Lb : C₁ ⥤ C₁}
     (τ : La ≅ Lb ⋙ La) (γ : Lb ≅ 𝟭 C₁)
-    (hfac : τ ≪≫ isoWhiskerRight γ La ≪≫ leftUnitor La = eqToIso (rfl : La = La)) (F : C₁) :
+    (hfac : τ ≪≫ Functor.isoWhiskerRight γ La ≪≫ Functor.leftUnitor La = eqToIso (rfl : La = La)) (F : C₁) :
     τ.hom.app F ≫ La.map (γ.hom.app F) = 𝟙 _ := by
   simpa using NatTrans.congr_app (congrArg Iso.hom hfac) F
 
@@ -72,7 +74,7 @@ identified with an equality `Lab = La` is, up to that equality, a fibre morphism
 isomorphism of its sources. -/
 theorem exists_iso_of_heq_fibreComp {La Lab : C₁ ⥤ C₀} {Lb : C₁ ⥤ C₁} (τ : Lab ≅ Lb ⋙ La)
     (γ : Lb ≅ 𝟭 C₁) (hL : Lab = La)
-    (hfac : τ ≪≫ isoWhiskerRight γ La ≪≫ leftUnitor La = eqToIso hL)
+    (hfac : τ ≪≫ Functor.isoWhiskerRight γ La ≪≫ Functor.leftUnitor La = eqToIso hL)
     {F₁ F₂ : C₁} {N : C₀} (fib : Lb.obj F₂ ⟶ F₁) [IsIso fib] (f₁ : La.obj F₁ ⟶ N)
     (f₂ : La.obj F₂ ⟶ N) (hk : HEq (fibreComp τ f₁ fib) f₂) :
     ∃ e : F₁ ≅ F₂, La.map e.hom ≫ f₂ = f₁ := by
@@ -90,7 +92,7 @@ theorem exists_iso_of_heq_fibreComp {La Lab : C₁ ⥤ C₀} {Lb : C₁ ⥤ C₁
 morphisms over `γ`. -/
 theorem heq_fibreComp_of_iso {La Lab : C₁ ⥤ C₀} {Lb : C₁ ⥤ C₁} (τ : Lab ≅ Lb ⋙ La)
     (γ : Lb ≅ 𝟭 C₁) (hL : Lab = La)
-    (hfac : τ ≪≫ isoWhiskerRight γ La ≪≫ leftUnitor La = eqToIso hL)
+    (hfac : τ ≪≫ Functor.isoWhiskerRight γ La ≪≫ Functor.leftUnitor La = eqToIso hL)
     {F₁ F₂ : C₁} {N : C₀} (e : F₁ ≅ F₂) (f₁ : La.obj F₁ ⟶ N)
     (f₂ : La.obj F₂ ⟶ N) (he : La.map e.hom ≫ f₂ = f₁) :
     HEq (fibreComp τ f₁ (γ.hom.app F₂ ≫ e.inv)) f₂ := by
@@ -125,10 +127,11 @@ theorem map_inv_comp_eq_of_heq_fibreComp {La : C₁ ⥤ C₀} {Lb : C₂ ⥤ C�
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
 
 namespace ThickeningLift
 
@@ -143,7 +146,7 @@ theorem isIsomorphic_of_comp_eq (L₁ L₂ : D.ThickeningLift ξ h)
   subst hb
   have hk := heq_fibre_of_eq hc
   simp only [CoherentHom.comp_fibre] at hk
-  exact Functor.exists_iso_of_heq_fibreComp (D.compComparison h (𝟙 T'))
+  exact CategoryTheory.Functor.exists_iso_of_heq_fibreComp (D.compComparison h (𝟙 T'))
     (D.idComparison (modulePushforwardCoherence B S hS) T')
     (congrArg (fun k => modulePullback B S hS (D.relativeMap k)) (Category.comp_id h))
     (comp_idComparison_fac (modulePushforwardCoherence B S hS) D h) fib L₁.fibre L₂.fibre hk
@@ -162,7 +165,7 @@ theorem comp_isoHom {L₁ L₂ : D.ThickeningLift ξ h} (e : L₁.F ≅ L₂.F)
     L₁.toHom.comp (isoHom e) = L₂.toHom := by
   refine coherentHom_eq_of_heq (Category.comp_id h) ?_
   simp only [CoherentHom.comp_fibre]
-  exact Functor.heq_fibreComp_of_iso (D.compComparison h (𝟙 T'))
+  exact CategoryTheory.Functor.heq_fibreComp_of_iso (D.compComparison h (𝟙 T'))
       (D.idComparison (modulePushforwardCoherence B S hS) T')
       (congrArg (fun k => modulePullback B S hS (D.relativeMap k)) (Category.comp_id h))
       (comp_idComparison_fac (modulePushforwardCoherence B S hS) D h) e L₁.fibre L₂.fibre he
@@ -197,7 +200,7 @@ theorem isIsomorphic_pullbackLift_of_comp_eq (L : D.ThickeningLift ξ h)
   simp only [CoherentHom.comp_fibre] at hk
   refine ⟨(asIso fib).symm, ?_⟩
   rw [Iso.symm_hom, asIso_inv]
-  exact Functor.map_inv_comp_eq_of_heq_fibreComp (D.compComparison h₂ g)
+  exact CategoryTheory.Functor.map_inv_comp_eq_of_heq_fibreComp (D.compComparison h₂ g)
     (congrArg (fun k => modulePullback B S hS (D.relativeMap k)) hg) (pullbackComparison g hg)
     (pullbackComparison_eq g hg) fib L'.fibre L.fibre hk
 
@@ -205,7 +208,7 @@ end ThickeningLift
 
 
 /-- A morphism `f ≫ eqToHom e = g` of a transport identifies `g` with `f` heterogeneously. -/
-theorem _root_.CategoryTheory.heq_of_comp_eqToHom_eq {C : Type*} [Category* C] {X Y Y' : C}
+theorem _root_.Stacks.CategoryTheory.heq_of_comp_eqToHom_eq {C : Type*} [Category* C] {X Y Y' : C}
     (e : Y = Y') {f : X ⟶ Y} {g : X ⟶ Y'} (h : f ≫ eqToHom e = g) : HEq g f := by
   subst e
   simp only [eqToHom_refl, Category.comp_id] at h
@@ -214,8 +217,8 @@ theorem _root_.CategoryTheory.heq_of_comp_eqToHom_eq {C : Type*} [Category* C] {
 
 /-- In a category fibred in groupoids, two objects of a fibre related by a morphism of the fibre
 are isomorphic in the fibre. -/
-theorem _root_.CategoryTheory.Functor.Fiber.isIsomorphic_of_hom {𝒳 𝒮 : Type*} {_ : Category* 𝒳}
-    {_ : Category* 𝒮} {p : 𝒳 ⥤ 𝒮} (hp : p.IsFiberedInGroupoids) {S₀ : 𝒮} {a b : p.Fiber S₀}
+theorem _root_.Stacks.CategoryTheory.Functor.Fiber.isIsomorphic_of_hom {𝒳 𝒮 : Type*} {_ : Category* 𝒳}
+    {_ : Category* 𝒮} {p : 𝒳 ⥤ 𝒮} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {S₀ : 𝒮} {a b : p.Fiber S₀}
     (φ : a ⟶ b) : IsIsomorphic a b := by
   have : p.IsHomLift (𝟙 S₀) φ.val := φ.property
   have := hp.isStronglyCartesian_homLift (𝟙 S₀) φ.val
@@ -227,7 +230,7 @@ theorem _root_.CategoryTheory.Functor.Fiber.isIsomorphic_of_hom {𝒳 𝒮 : Typ
 
 /-- A morphism of objects under `x` whose right component lies over a transport lies, under
 `Under.post p`, over the identity of the common image. -/
-theorem _root_.CategoryTheory.Under.post_isHomLift_id_of_map_right {X C : Type*}
+theorem _root_.Stacks.CategoryTheory.Under.post_isHomLift_id_of_map_right {X C : Type*}
     {_ : Category* X} {_ : Category* C} (p : X ⥤ C) {x : X} {U : Under (p.obj x)}
     {a b : Under x} (ha : (Under.post p).obj a = U) (hb : (Under.post p).obj b = U) (f : a ⟶ b)
     (h : p.map f.right =
@@ -327,7 +330,7 @@ theorem terminalTestMap_comp_eqToHom
 through the identification of test schemes. -/
 theorem fiber_base_heq (y : (Under.post (coherentCFG D).val.p).Fiber (Under.mk b)) :
     HEq (fiberArrow y).base (D.terminalTestMap hY x b) :=
-  heq_of_comp_eqToHom_eq _ (terminalTestMap_comp_eqToHom hY y)
+  CategoryTheory.heq_of_comp_eqToHom_eq _ (terminalTestMap_comp_eqToHom hY y)
 
 /-- A morphism of lifts of `x` along `b` lies over the identification of their test schemes. -/
 theorem fiberHom_base {y y' : (Under.post (coherentCFG D).val.p).Fiber (Under.mk b)}
@@ -368,7 +371,7 @@ private theorem exists_lift_of_fiber (y : (Under.post (coherentCFG D).val.p).Fib
 /-- **The class of the lift of the module of `x` attached to a class of lifts of `x` along
 `b`.** -/
 def fiberLiftClass :
-    Quotient (isIsomorphicSetoid ((Under.post (coherentCFG D).val.p).Fiber (Under.mk b))) →
+    _root_.Quotient (isIsomorphicSetoid ((Under.post (coherentCFG D).val.p).Fiber (Under.mk b))) →
       D.ThickeningLiftClass x (D.terminalTestMap hY x b) :=
   Quotient.lift (fun y => liftClassOf y.val.right (fiberArrow y) (fiber_T_eq hY y)
     (fiber_base_heq hY y)) (by
@@ -401,11 +404,11 @@ theorem isIsomorphic_of_coherentHom
     (Θ : CoherentHom y.val.right y'.val.right)
     (hΘ : Θ.base = eqToHom ((fiber_T_eq hY y).trans (fiber_T_eq hY y').symm))
     (hc : (fiberArrow y).comp Θ = fiberArrow y') : IsIsomorphic y y' := by
-  refine Functor.Fiber.isIsomorphic_of_hom
+  refine CategoryTheory.Functor.Fiber.isIsomorphic_of_hom
     (Deformation.Artin.underPost_isFiberedInGroupoids _ (coherentCFG D).property x)
     (a := y) (b := y') ⟨Under.homMk (T := (coherentCFG D).val.obj)
       (Θ : y.val.right ⟶ y'.val.right) hc,
-          Under.post_isHomLift_id_of_map_right _ y.property y'.property _ ?_⟩
+          CategoryTheory.Under.post_isHomLift_id_of_map_right _ y.property y'.property _ ?_⟩
   exact (congrArg CommaMorphism.left hΘ).trans
     ((CostructuredArrow.eqToHom_left _).trans (eqToHom_trans _ _).symm)
 
@@ -437,7 +440,7 @@ theorem fiberLiftClass_surjective : Function.Surjective (D.fiberLiftClass hY (b 
 
 /-- **Classes of lifts of `x` along `b : T ⟶ U` are classes of lifts of its module to `X_U`.** -/
 def fiberLiftClassEquiv :
-    Quotient (isIsomorphicSetoid ((Under.post (coherentCFG D).val.p).Fiber (Under.mk b))) ≃
+    _root_.Quotient (isIsomorphicSetoid ((Under.post (coherentCFG D).val.p).Fiber (Under.mk b))) ≃
       D.ThickeningLiftClass x (D.terminalTestMap hY x b) :=
   Equiv.ofBijective _ ⟨fiberLiftClass_injective hY, fiberLiftClass_surjective hY⟩
 
@@ -520,3 +523,4 @@ theorem fiberLiftClass_naturality {V : BigFppfOver B S hS}
 end FiberClasses
 
 end AlgebraicGeometry.Space.CoherentSituation
+end Stacks

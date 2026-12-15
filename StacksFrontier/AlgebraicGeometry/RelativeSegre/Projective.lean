@@ -49,21 +49,21 @@ projective over the base** (Stacks 01W8), with no hypothesis on the base: the re
 morphism is a closed immersion over `X` into the projective bundle of `H ⊗ G`. -/
 theorem isProjective_pullback_fst_toBase (H G : X.Modules) [H.IsQuasicoherent]
     [G.IsQuasicoherent] (hH : H.IsFiniteType) (hG : G.IsFiniteType) :
-    IsProjective (pullback.fst (bun H).toBase (bun G).toBase ≫ (bun H).toBase) := by
+    AlgebraicGeometry.IsProjective (pullback.fst (bun H).toBase (bun G).toBase ≫ (bun H).toBase) := by
   have : (tens H G).IsFiniteType :=
     Stacks.AmpleCharacterization.isFiniteType_tensor H G hH hG
   have := isClosedImmersion_segre H G
-  exact isProjective_of_isClosedImmersion (tens H G) (segre H G) (segre_toBase H G)
+  exact AlgebraicGeometry.isProjective_of_isClosedImmersion (tens H G) (segre H G) (segre_toBase H G)
 
 /-- **A projective bundle over a projective `X`-scheme, pulled back from `X`, is projective over
 `X`.** If `g : Y ⟶ X` is projective, `G` is a quasi-coherent `𝒪_X`-module of finite type and
 `G' ≅ g^*G`, then `𝐏(G') ⟶ Y ⟶ X` is projective (Stacks 01W8), with no hypothesis on `X`. -/
-theorem isProjective_bundle_comp {Y : Scheme.{u}} {g : Y ⟶ X} (hg : IsProjective g)
+theorem isProjective_bundle_comp {Y : Scheme.{u}} {g : Y ⟶ X} (hg : AlgebraicGeometry.IsProjective g)
     (G : X.Modules) [G.IsQuasicoherent] (hG : G.IsFiniteType) (G' : Y.Modules)
     [G'.IsQuasicoherent] (e : G' ≅ (Scheme.Modules.pullback g).obj G) :
-    IsProjective ((bun G').toBase ≫ g) := by
+    AlgebraicGeometry.IsProjective ((bun G').toBase ≫ g) := by
   obtain ⟨H, hHq, hHf, hqc, i, hi, hig⟩ := hg
-  obtain ⟨b, hb⟩ := projectiveBundleBaseChangeComparison g G
+  obtain ⟨b, hb⟩ := AlgebraicGeometry.projectiveBundleBaseChangeComparison g G
     (Stacks.SymGraded.isQuasicoherentPieces_of_isQuasicoherent G) G'
     (Stacks.SymGraded.isQuasicoherentPieces_of_isQuasicoherent G') e
   -- the base change of the closed immersion `i : Y ⟶ 𝐏(H)` along `𝐏(H) ×_X 𝐏(G) ⟶ 𝐏(H)`
@@ -71,7 +71,7 @@ theorem isProjective_bundle_comp {Y : Scheme.{u}} {g : Y ⟶ X} (hg : IsProjecti
   have hw : (pullback.fst g (bun G).toBase ≫ i) ≫ (bun H).toBase =
       pullback.snd g (bun G).toBase ≫ (bun G).toBase := by
     rw [Category.assoc, hcomm, pullback.condition]
-  set j : pullback g (bun G).toBase ⟶ pullback (bun H).toBase (bun G).toBase :=
+  set j : Limits.pullback g (bun G).toBase ⟶ Limits.pullback (bun H).toBase (bun G).toBase :=
     pullback.lift _ _ hw with hj_def
   have hs : IsPullback (j ≫ pullback.snd (bun H).toBase (bun G).toBase)
       (pullback.fst g (bun G).toBase) (bun G).toBase (i ≫ (bun H).toBase) := by

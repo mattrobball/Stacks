@@ -66,8 +66,8 @@ have direct sums.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -107,7 +107,7 @@ as all the ordinary right derived functors of `F` commute with direct sums of th
 theorem rightAcyclic_X_coproduct_of_injective
     (hsums : ∀ p : ℕ, PreservesColimitsOfShape (Discrete I) (F.rightDerived p))
     (M : I → CochainComplex A ℤ) (hinj : ∀ i n, Injective ((M i).X n)) (n : ℤ) :
-    F.rightAcyclic ((∐ M).X n) := by
+    (CategoryTheory.Functor.rightAcyclic F ((∐ M).X n)) := by
   have hev := isColimitOfPreserves (HomologicalComplex.eval A (ComplexShape.up ℤ) n)
     (coproductIsCoproduct M)
   let e' : (∐ M).X n ≅ ∐ (fun i ↦ (M i).X n) :=
@@ -155,14 +155,14 @@ theorem preservesColimit_of_isGE_of_isRightDerivedFunctor
       comp_preservesColimit _ _
     exact isColimitOfPreserves (HomologicalComplex.eval A (ComplexShape.up ℤ) i ⋙ F) hs
   let β := Stacks.Injectives.complexUnit F RF α
-  have hβ (L : CochainComplex A ℤ) (hL : L.IsStrictlyGE a) (hLac : ∀ n, F.rightAcyclic (L.X n)) :
+  have hβ (L : CochainComplex A ℤ) (hL : L.IsStrictlyGE a) (hLac : ∀ n, (CategoryTheory.Functor.rightAcyclic F (L.X n))) :
       IsIso (β.app L) := by
     have := Stacks.DerivedAcyclic.isIso_app_of_plus_of_rightAcyclic F RF α L ⟨a, hL⟩ hLac
     rw [Stacks.Injectives.complexUnit_app]
     exact IsIso.comp_isIso' ((DerivedCategory.quotientCompQhIso B).symm.app _).isIso_hom
       (IsIso.comp_isIso' this (RF.mapIso ((DerivedCategory.quotientCompQhIso A).app L)).isIso_hom)
   have hlegs (j : Discrete I) : IsIso (β.app ((Discrete.functor M).obj j)) :=
-    hβ (M j.as) (hM j.as) fun n ↦ have := hinj j.as n; F.rightAcyclic_of_injective _
+    hβ (M j.as) (hM j.as) fun n ↦ have := hinj j.as n; (CategoryTheory.Functor.rightAcyclic_of_injective F _)
   have hapex : IsIso (β.app (∐ M)) := hβ (∐ M) (CochainComplex.isStrictlyGE_coproduct M a)
     (rightAcyclic_X_coproduct_of_injective F hsums M hinj)
   have := CochainComplex.KFlat.CoproductBridge.preservesCoproducts_Q_of_grothendieck (A := A) I

@@ -59,7 +59,7 @@ public theorem isIso_higherBaseChangeMapAb_app_of_eq_id {X B : Scheme.{u}} (g : 
 /-- The stalk at a geometric point `x` of `X_V` of `𝟙⁻¹ R^r h₀_* e₀⁻¹ F₀`: the group in which the
 obstruction class of [Stacks, Tag 0F07] is chosen. -/
 public abbrev obstructionStalk {X_V T₀ Y₀ : Scheme.{u}} (h₀ : Y₀ ⟶ X_V) (e₀ : Y₀ ⟶ T₀)
-    (F₀ : Sheaf (smallEtaleTopology T₀) Ab.{u + 1}) (r : ℕ) (x : GeometricPoint X_V) :
+    (F₀ : Sheaf (smallEtaleTopology T₀) Ab.{u + 1}) (r : ℕ) (x : AlgebraicGeometry.GeometricPoint X_V) :
     Ab.{u + 1} :=
   (smallEtaleStalkAb x.hom).obj ((smallEtalePullbackAb (𝟙 X_V)).obj
     (((smallEtalePushforwardAb h₀).rightDerived r).obj ((smallEtalePullbackAb e₀).obj F₀)))
@@ -77,7 +77,7 @@ The pullback map is the base change map of the square `h' ≫ 𝟙 = y ≫ h₀`
 identification `y⁻¹e₀⁻¹ ≅ e'⁻¹π⁻¹` of the two inverse images along `y ≫ e₀ = e' ≫ π`. -/
 public def ObstructionSurvives {V X_V T₀ Y₀ : Scheme.{u}} (fV : X_V ⟶ V) (g₀ : T₀ ⟶ V)
     (h₀ : Y₀ ⟶ X_V) (e₀ : Y₀ ⟶ T₀) (F₀ : Sheaf (smallEtaleTopology T₀) Ab.{u + 1}) (r : ℕ)
-    (x : GeometricPoint X_V) (ξ : obstructionStalk h₀ e₀ F₀ r x) (W : Scheme.{u})
+    (x : AlgebraicGeometry.GeometricPoint X_V) (ξ : obstructionStalk h₀ e₀ F₀ r x) (W : Scheme.{u})
     (π : W ⟶ T₀) : Prop :=
   ∃ (Y' : Scheme.{u}) (h' : Y' ⟶ X_V) (e' : Y' ⟶ W) (g' : W ⟶ V) (_hg : g' = π ≫ g₀)
     (sq' : IsPullback h' e' fV g') (y : Y' ⟶ Y₀) (hy : y ≫ e₀ = e' ≫ π)
@@ -101,7 +101,7 @@ public theorem exists_obstructionSurvives_self {V X_V T₀ Y₀ : Scheme.{u}} (f
     (hmono : Mono ((higherBaseChangeMapAb fV g₀ h₀ e₀ sq₀.w r).app
       ((smallEtalePullbackAb (𝟙 T₀)).obj F₀)))
     (hni : ¬ IsIso ((higherBaseChangeMapAb fV g₀ h₀ e₀ sq₀.w r).app F₀)) :
-    ∃ (x : GeometricPoint X_V) (ξ : obstructionStalk h₀ e₀ F₀ r x),
+    ∃ (x : AlgebraicGeometry.GeometricPoint X_V) (ξ : obstructionStalk h₀ e₀ F₀ r x),
       ObstructionSurvives fV g₀ h₀ e₀ F₀ r x ξ T₀ (𝟙 T₀) := by
   set β := (higherBaseChangeMapAb fV g₀ h₀ e₀ sq₀.w r).app
     ((smallEtalePullbackAb (𝟙 T₀)).obj F₀)
@@ -141,7 +141,7 @@ for the cartesian square it provides, the base change map of `π⁻¹F₀` in de
 isomorphism: its stalk at `x` misses `ξ'`. -/
 public theorem not_isIso_of_obstructionSurvives {V X_V T₀ Y₀ : Scheme.{u}} {fV : X_V ⟶ V}
     {g₀ : T₀ ⟶ V} {h₀ : Y₀ ⟶ X_V} {e₀ : Y₀ ⟶ T₀} {F₀ : Sheaf (smallEtaleTopology T₀) Ab.{u + 1}}
-    {r : ℕ} {x : GeometricPoint X_V} {ξ : obstructionStalk h₀ e₀ F₀ r x} {W : Scheme.{u}}
+    {r : ℕ} {x : AlgebraicGeometry.GeometricPoint X_V} {ξ : obstructionStalk h₀ e₀ F₀ r x} {W : Scheme.{u}}
     {π : W ⟶ T₀} (hP : ObstructionSurvives fV g₀ h₀ e₀ F₀ r x ξ W π) :
     ∃ (Y' : Scheme.{u}) (h' : Y' ⟶ X_V) (e' : Y' ⟶ W) (g' : W ⟶ V) (_hg : g' = π ≫ g₀)
       (sq' : IsPullback h' e' fV g'),

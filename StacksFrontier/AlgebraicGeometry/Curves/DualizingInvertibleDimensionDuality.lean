@@ -71,15 +71,17 @@ free `ℰ` of constant rank in place of `ℒ`.
 * [Stacks Project, Tag 0B8K](https://stacks.math.columbia.edu/tag/0B8K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.SheafOfModules (dualSheaf)
 open Stacks.SheafOfModules.Invertible (mulNegOneIso tensorPowerModule tensorProductIso)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **`dim_k H¹(X, ℒ) = dim_k H⁰(X, ℒ^{⊗ -1} ⊗ ω_X)`** for an invertible `𝒪_X`-module `ℒ` on a
 proper scheme `X` of dimension at most one over a field `k`, with
@@ -96,7 +98,7 @@ used. -/
 at an invertible L and the dualizing sheaf of Tag 0BS2, for every proper X of dimension at most \
 one over k; the Remark's Cohen-Macaulay and equidimensionality conditions are not needed"]
 public theorem finrank_cohomologyOverField_one_eq_zero_tensorPowerModuleNegOneTensorDualizing
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞)) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     Module.finrank k (cohomologyOverField k f L 1) =
@@ -126,7 +128,7 @@ equality of the dimensions of a vector space and of its dual, and the identifica
 for X proper over k, Cohen-Macaulay and equidimensional of dimension one, at the dualizing sheaf \
 of Tag 0BS2"]
 public theorem finrank_cohomologyOverField_zero_eq_one_tensorPowerModuleNegOneTensorDualizing
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (hcm : AlgebraicGeometry.IsCohenMacaulay X) (hequi : TopologicalSpace.Equidimensional X)
     (hdim : topologicalKrullDim X = 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
@@ -154,3 +156,4 @@ public theorem finrank_cohomologyOverField_zero_eq_one_tensorPowerModuleNegOneTe
 end AlgebraicGeometry
 
 end
+end Stacks

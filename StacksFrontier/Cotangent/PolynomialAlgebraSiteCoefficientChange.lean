@@ -244,7 +244,7 @@ def freeSummandι (X : Cᵒᵖ) (s : F.obj X) :
 /-- The component of `Stacks.ChaoticSite.freeCopowerIso` at an object of the site: over `X` the
 free module on `F(X)` is the direct sum of `F(X)`-many copies of `R(X)`. -/
 def freeCopowerIsoApp (X : Cᵒᵖ) :
-    ((ringAbelianPresheaf R).copower F).obj X ≅
+    ((CategoryTheory.Functor.copower (ringAbelianPresheaf R) F)).obj X ≅
       ((PresheafOfModules.toPresheaf R).obj ((PresheafOfModules.free R).obj F)).obj X :=
   (AddCommGrpCat.finsuppCopowerIso ((ringAbelianPresheaf R).obj X) (F.obj X)).symm
 
@@ -295,13 +295,13 @@ in `RingCat.{u}`. At `F` the presheaf represented by an object `W` this is the e
 `j_{W!}R_W` of [Stacks, Tag 08RX], in the copower form in which
 `Stacks.ChaoticSite.extensionByZeroPresheaf` records it. -/
 def freeCopowerIso :
-    (ringAbelianPresheaf R).copower F ≅
+    (CategoryTheory.Functor.copower (ringAbelianPresheaf R) F) ≅
       (PresheafOfModules.toPresheaf R).obj ((PresheafOfModules.free R).obj F) :=
   NatIso.ofComponents (freeCopowerIsoApp R F) (by
     intro X Y f
     apply Sigma.hom_ext
     intro s
-    rw [Functor.copower_map, Sigma.ι_comp_map'_assoc, ι_freeCopowerIsoApp_hom, ← Category.assoc,
+    rw [CategoryTheory.Functor.copower_map, Sigma.ι_comp_map'_assoc, ι_freeCopowerIsoApp_hom, ← Category.assoc,
       ι_freeCopowerIsoApp_hom]
     exact freeSummandι_naturality R F f s)
 
@@ -389,19 +389,19 @@ lemma freeCopowerIso_hom_comp_map_freeExtendScalarsUnit (F : Cᵒᵖ ⥤ Type u)
         (PresheafOfModules.toPresheaf O).map (freeExtendScalarsUnit a F) ≫
           (PresheafOfModules.restrictScalarsCompToPresheaf.{u} a).hom.app
             ((PresheafOfModules.free.{u} O').obj F) =
-      Functor.copowerMap (Functor.whiskerRight a (forget₂ RingCat.{u} AddCommGrpCat.{u}))
+      CategoryTheory.Functor.copowerMap (Functor.whiskerRight a (forget₂ RingCat.{u} AddCommGrpCat.{u}))
           (𝟙 F) ≫ (freeCopowerIso O' F).hom := by
   apply NatTrans.ext
   funext X
   apply Sigma.hom_ext
   intro s
   ext (r : (ringAbelianPresheaf O).obj X)
-  have hL : (Functor.copowerMap (Functor.whiskerRight a
+  have hL : (CategoryTheory.Functor.copowerMap (Functor.whiskerRight a
           (forget₂ RingCat.{u} AddCommGrpCat.{u})) (𝟙 F)).app X
         (Sigma.ι (fun _ : F.obj X => (ringAbelianPresheaf O).obj X) s r) =
       Sigma.ι (fun _ : F.obj X => (ringAbelianPresheaf O').obj X) s
         ((Functor.whiskerRight a (forget₂ RingCat.{u} AddCommGrpCat.{u})).app X r) := by
-    have h := ConcreteCategory.congr_hom (Functor.ι_copowerMap_app
+    have h := ConcreteCategory.congr_hom (CategoryTheory.Functor.ι_copowerMap_app
       (Functor.whiskerRight a (forget₂ RingCat.{u} AddCommGrpCat.{u})) (𝟙 F) X s) r
     simpa only [CategoryTheory.comp_apply, NatTrans.id_app, CategoryTheory.id_apply] using h
   have hM := ConcreteCategory.congr_hom (ι_freeCopowerIsoApp_hom O F X s) r
@@ -455,7 +455,7 @@ theorem quasiIso_mooreCochainComplex_map_copowerMap (hU : IsPointResolution U) (
     (hθ : ∀ n, IsIso (((colim : (Cᵒᵖ ⥤ AddCommGrpCat.{u}) ⥤ AddCommGrpCat.{u}).leftDerived
       n).map θ)) :
     QuasiIso ((AbelianValued.mooreCochainComplex U).map
-      (Functor.copowerMap θ (𝟙 (yoneda.obj W)))) := by
+      (CategoryTheory.Functor.copowerMap θ (𝟙 (yoneda.obj W)))) := by
   rw [quasiIso_mooreCochainComplex_map_iff]
   intro n
   exact (isIso_leftDerivedColimit_map_iff U hU _ n).1
@@ -483,7 +483,7 @@ theorem quasiIso_mooreCochainComplex_map_unit_free (hU : IsPointResolution U)
       ((PresheafOfModules.toPresheaf O).map ((changeOfRingsAdjunction a).unit.app
         ((PresheafOfModules.free.{u} O).obj (yoneda.obj W))))) := by
   have hcop : QuasiIso ((AbelianValued.mooreCochainComplex U).map
-      (Functor.copowerMap (Functor.whiskerRight a
+      (CategoryTheory.Functor.copowerMap (Functor.whiskerRight a
         (forget₂ RingCat.{u} AddCommGrpCat.{u})) (𝟙 (yoneda.obj W)))) :=
     quasiIso_mooreCochainComplex_map_copowerMap U hU W _ ha
   have hq : QuasiIso ((AbelianValued.mooreCochainComplex U).map
@@ -719,7 +719,7 @@ theorem isIso_map_derivedExtendScalarsAdjunction_unit_app_Qh_iff {E : Type*} [Ca
     IsIso (Φ.map ((derivedExtendScalarsAdjunction a).unit.app (DerivedCategory.Qh.obj
         ((HomotopyCategory.quotient (PresheafOfModules.{u} O) (ComplexShape.up ℤ)).obj P)))) ↔
       IsIso (Φ.map (DerivedCategory.Qh.map
-        (((changeOfRingsAdjunction a).mapHomotopyCategory (ComplexShape.up ℤ)).unit.app
+        (((CategoryTheory.Adjunction.mapHomotopyCategory (changeOfRingsAdjunction a) (ComplexShape.up ℤ))).unit.app
           ((HomotopyCategory.quotient (PresheafOfModules.{u} O) (ComplexShape.up ℤ)).obj P)))) := by
   have := Stacks.CategoryHomology.hasPointwiseLeftDerivedFunctor_of_enoughProjectives
     (extendScalars a)
@@ -731,13 +731,13 @@ theorem isIso_map_derivedExtendScalarsAdjunction_unit_app_Qh_iff {E : Type*} [Ca
       ((HomotopyCategory.quotient (PresheafOfModules.{u} O) (ComplexShape.up ℤ)).obj P)) :=
     Stacks.Homology.isIso_leftDerivedCounit_app_of_isKProjective _ _ P
   have key := Adjunction.derivedη_fac_app
-    ((changeOfRingsAdjunction a).mapHomotopyCategory (ComplexShape.up ℤ))
+    ((CategoryTheory.Adjunction.mapHomotopyCategory (changeOfRingsAdjunction a) (ComplexShape.up ℤ)))
     (HomotopyCategory.quasiIso (PresheafOfModules.{u} O) (ComplexShape.up ℤ))
     (derivedExtendScalarsCounit a)
     (PresheafOfModules.restrictScalars.{u} a).mapDerivedCategoryFactorsh.inv
     ((HomotopyCategory.quotient (PresheafOfModules.{u} O) (ComplexShape.up ℤ)).obj P)
   have hunit : (derivedExtendScalarsAdjunction a).unit =
-      Adjunction.derivedη ((changeOfRingsAdjunction a).mapHomotopyCategory (ComplexShape.up ℤ))
+      Adjunction.derivedη ((CategoryTheory.Adjunction.mapHomotopyCategory (changeOfRingsAdjunction a) (ComplexShape.up ℤ)))
         (HomotopyCategory.quasiIso (PresheafOfModules.{u} O) (ComplexShape.up ℤ))
         (derivedExtendScalarsCounit a)
         (PresheafOfModules.restrictScalars.{u} a).mapDerivedCategoryFactorsh.inv := rfl
@@ -868,19 +868,19 @@ variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A)
 
 /-- An `A`-algebra over `B`, read as a ring in `Type u`: forget the structure morphism to `B`,
 then the `A`-algebra structure. -/
-def overRingFunctor : Over B ⥤ RingCat.{u} :=
+def _root_.Stacks.CommAlgCat.overRingFunctor : Over B ⥤ RingCat.{u} :=
   Over.forget B ⋙ forget₂ (CommAlgCat.{u} A) CommRingCat.{u} ⋙
     forget₂ CommRingCat.{u} RingCat.{u}
 
 /-- The ring underlying `B`. -/
-abbrev ringOfBase : RingCat.{u} :=
+abbrev _root_.Stacks.CommAlgCat.ringOfBase : RingCat.{u} :=
   (forget₂ CommRingCat.{u} RingCat.{u}).obj ((forget₂ (CommAlgCat.{u} A) CommRingCat.{u}).obj B)
 
 /-- **The augmentation of an `A`-algebra over `B`**, read as a morphism of rings into `B`: the
 structure morphism of the object of `Over B`. It is natural in that object, the square being the
 commutativity of a morphism over `B`. -/
-def overStructureAugmentation :
-    overRingFunctor A B ⟶ (Functor.const (Over B)).obj (ringOfBase A B) where
+def _root_.Stacks.CommAlgCat.overStructureAugmentation :
+    Stacks.CommAlgCat.overRingFunctor A B ⟶ (Functor.const (Over B)).obj (Stacks.CommAlgCat.ringOfBase A B) where
   app P := (forget₂ CommRingCat.{u} RingCat.{u}).map
     ((forget₂ (CommAlgCat.{u} A) CommRingCat.{u}).map P.hom)
   naturality P Q f := by
@@ -896,37 +896,37 @@ variable (κ : Cardinal.{u})
 /-- An object of the small model of the restricted site, read as an `A`-algebra over `B`: undo the
 two opposites, pass to the restricted category of polynomial augmentations through the small
 model's fully faithful inclusion, and forget the polynomiality. -/
-abbrev smallSiteToOver : (smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ Over B :=
-  unopUnop (SmallBoundedPolynomialAugmentation A B κ) ⋙
-    smallBoundedPolynomialAugmentationι A B κ ⋙ (IsPolynomialAlgebraOverBelow A B κ).ι
+abbrev _root_.Stacks.CommAlgCat.smallSiteToOver : (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ Over B :=
+  unopUnop (Stacks.CommAlgCat.SmallBoundedPolynomialAugmentation A B κ) ⋙
+    Stacks.CommAlgCat.smallBoundedPolynomialAugmentationι A B κ ⋙ (Stacks.CommAlgCat.IsPolynomialAlgebraOverBelow A B κ).ι
 
 /-- **The tautological presheaf of rings `𝒪` on the small model of `C_{B/A}`**, sending an object
 `(P, α)` to the ring `P`, with sections in `Type u`. It is a sheaf for the chaotic topology of
 `C_{B/A}`, every presheaf being one. -/
-def smallPolynomialStructurePresheaf :
-    (smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ RingCat.{u} :=
-  smallSiteToOver A B κ ⋙ overRingFunctor A B
+def _root_.Stacks.CommAlgCat.smallPolynomialStructurePresheaf :
+    (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ RingCat.{u} :=
+  Stacks.CommAlgCat.smallSiteToOver A B κ ⋙ Stacks.CommAlgCat.overRingFunctor A B
 
 /-- **The constant presheaf of rings `B̲` on the small model of `C_{B/A}`**, with sections in
 `Type u`. -/
-abbrev smallPolynomialConstantPresheaf :
-    (smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ RingCat.{u} :=
-  (Functor.const (smallBoundedPolynomialSite A B κ)ᵒᵖ).obj (ringOfBase A B)
+abbrev _root_.Stacks.CommAlgCat.smallPolynomialConstantPresheaf :
+    (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ RingCat.{u} :=
+  (Functor.const (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ).obj (Stacks.CommAlgCat.ringOfBase A B)
 
 /-- **The map of presheaves of rings `𝒪 ⟶ B̲` on the small model of `C_{B/A}`**, given by the
 augmentations `α : P → B`. This is the morphism of coefficients whose effect on derived lower
 shriek [Stacks, Tag 08QJ] describes. -/
-def smallPolynomialAugmentation :
-    smallPolynomialStructurePresheaf A B κ ⟶ smallPolynomialConstantPresheaf A B κ :=
-  Functor.whiskerLeft (smallSiteToOver A B κ) (overStructureAugmentation A B)
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentation :
+    Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ ⟶ Stacks.CommAlgCat.smallPolynomialConstantPresheaf A B κ :=
+  Functor.whiskerLeft (Stacks.CommAlgCat.smallSiteToOver A B κ) (Stacks.CommAlgCat.overStructureAugmentation A B)
 
 /-- The augmentation evaluated at an object of the small model is the structure morphism of the
 `A`-algebra that object names. -/
-lemma smallPolynomialAugmentation_app (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    (smallPolynomialAugmentation A B κ).app X =
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentation_app (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    (Stacks.CommAlgCat.smallPolynomialAugmentation A B κ).app X =
       (forget₂ CommRingCat.{u} RingCat.{u}).map
         ((forget₂ (CommAlgCat.{u} A) CommRingCat.{u}).map
-          ((smallSiteToOver A B κ).obj X).hom) :=
+          ((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).hom) :=
   rfl
 
 /-! ### The same two presheaves on the unrestricted site, and the two identifications -/
@@ -935,34 +935,34 @@ lemma smallPolynomialAugmentation_app (X : ((smallBoundedPolynomialSite A B κ)�
 with sections in `Type u`.** This is `CommAlgCat.polynomialStructurePresheaf` without the
 universe lift: that one has its sections in `CommRingCat.{u + 1}`, the universe in which the
 morphism of topoi `π` of [Stacks, Tag 08PR] is formed. -/
-def polynomialStructurePresheafRing : (polynomialSite A B)ᵒᵖ ⥤ RingCat.{u} :=
-  unopUnop (PolynomialAugmentation A B) ⋙ (IsPolynomialAlgebraOver A B).ι ⋙
-    overRingFunctor A B
+def _root_.Stacks.CommAlgCat.polynomialStructurePresheafRing : (Stacks.CommAlgCat.polynomialSite A B)ᵒᵖ ⥤ RingCat.{u} :=
+  unopUnop (Stacks.CommAlgCat.PolynomialAugmentation A B) ⋙ (Stacks.CommAlgCat.IsPolynomialAlgebraOver A B).ι ⋙
+    Stacks.CommAlgCat.overRingFunctor A B
 
 /-- **The map `𝒪 ⟶ B̲` on the unrestricted site**, with sections in `Type u`. -/
-def polynomialAugmentationRing :
-    polynomialStructurePresheafRing A B ⟶
-      (Functor.const (polynomialSite A B)ᵒᵖ).obj (ringOfBase A B) :=
+def _root_.Stacks.CommAlgCat.polynomialAugmentationRing :
+    Stacks.CommAlgCat.polynomialStructurePresheafRing A B ⟶
+      (Functor.const (Stacks.CommAlgCat.polynomialSite A B)ᵒᵖ).obj (Stacks.CommAlgCat.ringOfBase A B) :=
   Functor.whiskerLeft
-    (unopUnop (PolynomialAugmentation A B) ⋙ (IsPolynomialAlgebraOver A B).ι)
-    (overStructureAugmentation A B)
+    (unopUnop (Stacks.CommAlgCat.PolynomialAugmentation A B) ⋙ (Stacks.CommAlgCat.IsPolynomialAlgebraOver A B).ι)
+    (Stacks.CommAlgCat.overStructureAugmentation A B)
 
 /-- **The structure presheaf of the small model is the restriction of the one on the unrestricted
 site**, on the nose: the inclusion of the small model into the unrestricted site is, on objects,
 the passage from an index to the `A`-algebra over `B` it names, which is what both sides apply
 `CommAlgCat.overRingFunctor` to. -/
-lemma smallPolynomialStructurePresheaf_eq :
-    smallPolynomialStructurePresheaf A B κ =
-      (smallBoundedPolynomialSiteToPolynomialSite A B κ).op ⋙
-        polynomialStructurePresheafRing A B :=
+lemma _root_.Stacks.CommAlgCat.smallPolynomialStructurePresheaf_eq :
+    Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ =
+      (Stacks.CommAlgCat.smallBoundedPolynomialSiteToPolynomialSite A B κ).op ⋙
+        Stacks.CommAlgCat.polynomialStructurePresheafRing A B :=
   rfl
 
 /-- **The augmentation of the small model is the restriction of the one on the unrestricted
 site**, on the nose. -/
-lemma smallPolynomialAugmentation_eq :
-    smallPolynomialAugmentation A B κ =
-      Functor.whiskerLeft (smallBoundedPolynomialSiteToPolynomialSite A B κ).op
-        (polynomialAugmentationRing A B) :=
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentation_eq :
+    Stacks.CommAlgCat.smallPolynomialAugmentation A B κ =
+      Functor.whiskerLeft (Stacks.CommAlgCat.smallBoundedPolynomialSiteToPolynomialSite A B κ).op
+        (Stacks.CommAlgCat.polynomialAugmentationRing A B) :=
   rfl
 
 /-! ### Evaluation on the cosimplicial object of a resolution -/
@@ -971,22 +971,22 @@ section Resolution
 
 variable {P : SimplicialObject (CommAlgCat.{u} A)}
   (ε : P ⟶ (SimplicialObject.const (CommAlgCat.{u} A)).obj B)
-  (hP : ∀ n, IsPolynomialAlgebra A (P.obj n))
+  (hP : ∀ n, Stacks.CommAlgCat.IsPolynomialAlgebra A (P.obj n))
 
 /-- **Evaluating the structure presheaf on the cosimplicial object of a resolution returns the
 simplicial algebra itself**, read as a simplicial ring, on the nose. This is the identification
 that lets the criterion of [Stacks, Tag 08QI] be read as a statement about the Moore complex of
 the evaluation of `𝒪` on a point resolution. -/
-lemma polynomialStructurePresheafRing_comp_resolution :
-    (resolutionCosimplicialObject ε hP).op ⋙ polynomialStructurePresheafRing A B =
+lemma _root_.Stacks.CommAlgCat.polynomialStructurePresheafRing_comp_resolution :
+    (Stacks.CommAlgCat.resolutionCosimplicialObject ε hP).op ⋙ Stacks.CommAlgCat.polynomialStructurePresheafRing A B =
       P ⋙ forget₂ (CommAlgCat.{u} A) CommRingCat.{u} ⋙ forget₂ CommRingCat.{u} RingCat.{u} :=
   rfl
 
 /-- **Evaluating the augmentation `𝒪 ⟶ B̲` on the cosimplicial object of a resolution returns the
 augmentation `ε` of that resolution**, read on the underlying simplicial rings, on the nose. -/
-lemma polynomialAugmentationRing_comp_resolution :
-    Functor.whiskerLeft (resolutionCosimplicialObject ε hP).op
-        (polynomialAugmentationRing A B) =
+lemma _root_.Stacks.CommAlgCat.polynomialAugmentationRing_comp_resolution :
+    Functor.whiskerLeft (Stacks.CommAlgCat.resolutionCosimplicialObject ε hP).op
+        (Stacks.CommAlgCat.polynomialAugmentationRing A B) =
       Functor.whiskerRight ε
         (forget₂ (CommAlgCat.{u} A) CommRingCat.{u} ⋙ forget₂ CommRingCat.{u} RingCat.{u}) :=
   rfl
@@ -1000,10 +1000,10 @@ the morphism of abelian sheaves whose derived lower shriek the second hypothesis
 [Stacks, Tag 08RX] requires to be invertible, namely `Lπ_!(𝒪) ⟶ Lπ_!(B̲)`: the derived lower
 shriek of [Stacks, Tag 08Q6] takes coefficients in `AddCommGrpCat.{u}`, so the presheaves of rings
 have to be forgotten to abelian presheaves before it can be applied to them. -/
-abbrev smallPolynomialAugmentationAbelian :
-    smallPolynomialStructurePresheaf A B κ ⋙ forget₂ RingCat.{u} AddCommGrpCat.{u} ⟶
-      smallPolynomialConstantPresheaf A B κ ⋙ forget₂ RingCat.{u} AddCommGrpCat.{u} :=
-  Functor.whiskerRight (smallPolynomialAugmentation A B κ)
+abbrev _root_.Stacks.CommAlgCat.smallPolynomialAugmentationAbelian :
+    Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ ⋙ forget₂ RingCat.{u} AddCommGrpCat.{u} ⟶
+      Stacks.CommAlgCat.smallPolynomialConstantPresheaf A B κ ⋙ forget₂ RingCat.{u} AddCommGrpCat.{u} :=
+  Functor.whiskerRight (Stacks.CommAlgCat.smallPolynomialAugmentation A B κ)
     (forget₂ RingCat.{u} AddCommGrpCat.{u})
 
 /-! ### Evaluation on a bounded resolution, in the small model -/
@@ -1014,7 +1014,7 @@ open AlgebraicTopology
 
 variable {P : SimplicialObject (CommAlgCat.{u} A)}
   (ε : P ⟶ (SimplicialObject.const (CommAlgCat.{u} A)).obj B)
-  (hPκ : ∀ n, IsPolynomialAlgebraBelow A κ (P.obj n))
+  (hPκ : ∀ n, Stacks.CommAlgCat.IsPolynomialAlgebraBelow A κ (P.obj n))
 
 /-- **`𝒪(P_•, ε) ≅ P_•` in the small model of `C_{B/A}`.** Evaluating the tautological presheaf of
 rings on the cosimplicial object of a resolution `ε : P_• ⟶ B` whose terms are polynomial algebras
@@ -1027,11 +1027,11 @@ comparison isomorphism: the objects of the model are only isomorphic to the term
 resolution, and the transport is the restriction of `CommAlgCat.smallResolutionCosimplicialObjectι`
 to `𝒪`, exactly as `CommAlgCat.smallResolutionCotangentModuleIso` is its restriction to
 `i^*Ω_{𝒪/A}`. -/
-def smallResolutionStructureRingIso :
-    (smallResolutionCosimplicialObject ε κ hPκ).op ⋙ smallPolynomialStructurePresheaf A B κ ≅
+def _root_.Stacks.CommAlgCat.smallResolutionStructureRingIso :
+    (Stacks.CommAlgCat.smallResolutionCosimplicialObject ε κ hPκ).op ⋙ Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ ≅
       P ⋙ forget₂ (CommAlgCat.{u} A) CommRingCat.{u} ⋙ forget₂ CommRingCat.{u} RingCat.{u} :=
-  Functor.isoWhiskerRight (NatIso.op (smallResolutionCosimplicialObjectι ε κ hPκ)).symm
-    (polynomialStructurePresheafRing A B)
+  Functor.isoWhiskerRight (NatIso.op (Stacks.CommAlgCat.smallResolutionCosimplicialObjectι ε κ hPκ)).symm
+    (Stacks.CommAlgCat.polynomialStructurePresheafRing A B)
 
 /-- **Evaluating the augmentation `𝒪 ⟶ B̲` on the cosimplicial object of a bounded resolution
 returns the augmentation `ε` of that resolution**, read in the small model of the restricted site
@@ -1044,15 +1044,15 @@ of `CommAlgCat.smallResolutionCosimplicialObjectι`, the other leg of the natura
 the identity because `B̲` is constant, together with
 `CommAlgCat.polynomialAugmentationRing_comp_resolution`, which says that the augmentation
 evaluated at the cosimplicial object of the resolution is `ε` itself. -/
-lemma smallPolynomialAugmentation_comp_resolution :
-    Functor.whiskerLeft (smallResolutionCosimplicialObject ε κ hPκ).op
-        (smallPolynomialAugmentation A B κ) =
-      (smallResolutionStructureRingIso A B κ ε hPκ).hom ≫
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentation_comp_resolution :
+    Functor.whiskerLeft (Stacks.CommAlgCat.smallResolutionCosimplicialObject ε κ hPκ).op
+        (Stacks.CommAlgCat.smallPolynomialAugmentation A B κ) =
+      (Stacks.CommAlgCat.smallResolutionStructureRingIso A B κ ε hPκ).hom ≫
         Functor.whiskerRight ε
           (forget₂ (CommAlgCat.{u} A) CommRingCat.{u} ⋙ forget₂ CommRingCat.{u} RingCat.{u}) :=
   NatTrans.ext (funext fun n =>
-    (((polynomialAugmentationRing A B).naturality
-      ((NatIso.op (smallResolutionCosimplicialObjectι ε κ hPκ)).symm.hom.app n)).trans
+    (((Stacks.CommAlgCat.polynomialAugmentationRing A B).naturality
+      ((NatIso.op (Stacks.CommAlgCat.smallResolutionCosimplicialObjectι ε κ hPκ)).symm.hom.app n)).trans
         (Category.comp_id _)).symm)
 
 /-- **The augmentation `𝒪 ⟶ B̲` becomes a quasi-isomorphism on the Moore complex of a bounded
@@ -1077,17 +1077,17 @@ two routes from `CommAlgCat.{u} A` to `AddCommGrpCat.{u}` — through `CommRingC
 which is how `𝒪` is built, and through `AlgCat A` and `ModuleCat A`, which is how
 [Stacks, Tag 08QI] is stated — are the same functor on the nose, so no further comparison
 enters. -/
-theorem quasiIso_mooreCochainComplex_map_smallPolynomialAugmentation
-    (hres : IsResolution A B P ε)
+theorem _root_.Stacks.CommAlgCat.quasiIso_mooreCochainComplex_map_smallPolynomialAugmentation
+    (hres : Stacks.CommAlgCat.IsResolution A B P ε)
     (hε : ∀ n, Function.Surjective ((ε.app n).hom)) :
     QuasiIso ((Stacks.ChaoticSite.AbelianValued.mooreCochainComplex
-      (smallResolutionCosimplicialObject ε κ hPκ)).map
-        (smallPolynomialAugmentationAbelian A B κ)) := by
+      (Stacks.CommAlgCat.smallResolutionCosimplicialObject ε κ hPκ)).map
+        (Stacks.CommAlgCat.smallPolynomialAugmentationAbelian A B κ)) := by
   have h₀ : QuasiIso ((alternatingFaceMapComplex AddCommGrpCat.{u}).map
       (Functor.whiskerRight ε (forget₂ (CommAlgCat.{u} A) (AlgCat.{u} A) ⋙
         forget₂ (AlgCat.{u} A) (ModuleCat.{u} A) ⋙
         forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u}))) :=
-    ((isResolution_quasiIso_homotopyEquivalence_tfae A B P ε
+    ((Stacks.CommAlgCat.isResolution_quasiIso_homotopyEquivalence_tfae A B P ε
       (fun n => (hPκ n).isPolynomialAlgebra) hε).out 1 2).mp hres
   have h08QI : QuasiIso
       (((Functor.whiskeringRight SimplexCategoryᵒᵖ RingCat.{u} AddCommGrpCat.{u}).obj
@@ -1097,22 +1097,22 @@ theorem quasiIso_mooreCochainComplex_map_smallPolynomialAugmentation
           (forget₂ (CommAlgCat.{u} A) CommRingCat.{u} ⋙
             forget₂ CommRingCat.{u} RingCat.{u}))) := h₀
   have hcomp : QuasiIso ((Stacks.ChaoticSite.cosimplicialMooreComplex
-      (smallResolutionCosimplicialObject ε κ hPκ)).map
-        (smallPolynomialAugmentationAbelian A B κ)) := by
+      (Stacks.CommAlgCat.smallResolutionCosimplicialObject ε κ hPκ)).map
+        (Stacks.CommAlgCat.smallPolynomialAugmentationAbelian A B κ)) := by
     have key : (Stacks.ChaoticSite.cosimplicialMooreComplex
-          (smallResolutionCosimplicialObject ε κ hPκ)).map
-            (smallPolynomialAugmentationAbelian A B κ) =
+          (Stacks.CommAlgCat.smallResolutionCosimplicialObject ε κ hPκ)).map
+            (Stacks.CommAlgCat.smallPolynomialAugmentationAbelian A B κ) =
         ((Functor.whiskeringRight SimplexCategoryᵒᵖ RingCat.{u} AddCommGrpCat.{u}).obj
               (forget₂ RingCat.{u} AddCommGrpCat.{u}) ⋙
             alternatingFaceMapComplex AddCommGrpCat.{u}).map
-            (smallResolutionStructureRingIso A B κ ε hPκ).hom ≫
+            (Stacks.CommAlgCat.smallResolutionStructureRingIso A B κ ε hPκ).hom ≫
           ((Functor.whiskeringRight SimplexCategoryᵒᵖ RingCat.{u} AddCommGrpCat.{u}).obj
               (forget₂ RingCat.{u} AddCommGrpCat.{u}) ⋙
             alternatingFaceMapComplex AddCommGrpCat.{u}).map
             (Functor.whiskerRight ε
               (forget₂ (CommAlgCat.{u} A) CommRingCat.{u} ⋙
                 forget₂ CommRingCat.{u} RingCat.{u})) := by
-      rw [← Functor.map_comp, ← smallPolynomialAugmentation_comp_resolution A B κ ε hPκ]
+      rw [← Functor.map_comp, ← Stacks.CommAlgCat.smallPolynomialAugmentation_comp_resolution A B κ ε hPκ]
       rfl
     rw [key]
     exact quasiIso_comp (hφ' := h08QI) _ _
@@ -1139,25 +1139,25 @@ invertibility in `D(Ab)` is
 [Stacks, Tag 08Q9]: derived lower shriek inverts a morphism of abelian presheaves placed in degree
 zero exactly when the induced morphism of extended Moore complexes of its evaluation on a point
 resolution is a quasi-isomorphism. -/
-theorem isIso_totalDerivedColimit_smallPolynomialAugmentation :
+theorem _root_.Stacks.CommAlgCat.isIso_totalDerivedColimit_smallPolynomialAugmentation :
     IsIso ((Stacks.CategoryHomology.totalDerivedColimit
-        (smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))
+        (Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))
         AddCommGrpCat.{u}).map
       (DerivedCategory.Q.map
         ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).map
-          (smallPolynomialAugmentationAbelian A B (standardResolutionVarCardinal A B))))) := by
+          (Stacks.CommAlgCat.smallPolynomialAugmentationAbelian A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))))) := by
   have hε : ∀ n : SimplexCategoryᵒᵖ,
-      Function.Surjective (((standardResolution.{u, u} A B).hom.app n).hom) := fun n => by
+      Function.Surjective (((Stacks.CommAlgCat.standardResolution.{u, u} A B).hom.app n).hom) := fun n => by
     have hn : n = op (SimplexCategory.mk n.unop.len) := by rw [SimplexCategory.mk_len]
     rw [hn]
-    exact surjective_standardResolution_augmentation A B n.unop.len
+    exact Stacks.CommAlgCat.surjective_standardResolution_augmentation A B n.unop.len
   exact (Stacks.ChaoticSite.AbelianValued.isIso_totalDerivedColimit_single_map_iff
-      (standardResolutionSmallCosimplicialObject A B)
-      (isPointResolution_standardResolutionSmallCosimplicialObject A B) _).2
-    (quasiIso_mooreCochainComplex_map_smallPolynomialAugmentation A B
-      (standardResolutionVarCardinal A B) (standardResolution.{u, u} A B).hom
-      (standardResolution_isPolynomialAlgebraBelow A B)
-      (standardResolution_isResolution.{u, u} A B) hε)
+      (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)
+      (Stacks.CommAlgCat.isPointResolution_standardResolutionSmallCosimplicialObject A B) _).2
+    (Stacks.CommAlgCat.quasiIso_mooreCochainComplex_map_smallPolynomialAugmentation A B
+      (Stacks.CommAlgCat.standardResolutionVarCardinal A B) (Stacks.CommAlgCat.standardResolution.{u, u} A B).hom
+      (Stacks.CommAlgCat.standardResolution_isPolynomialAlgebraBelow A B)
+      (Stacks.CommAlgCat.standardResolution_isResolution.{u, u} A B) hε)
 
 /-- **`L_nπ_!` inverts the augmentation `𝒪 ⟶ B̲` in every degree**, on the small model of
 `C_{B/A}` at the cardinal `CommAlgCat.standardResolutionVarCardinal A B` bounding the standard
@@ -1172,25 +1172,25 @@ in `D(Ab)` into a quasi-isomorphism of extended Moore complexes; the reindexing 
 reflects quasi-isomorphisms, so the Moore complex of the evaluation on the standard resolution is
 itself a quasi-isomorphism; and the degreewise form of [Stacks, Tag 08Q9],
 `Stacks.ChaoticSite.isIso_leftDerivedColimit_map_iff`, reads that degree by degree. -/
-theorem isIso_leftDerivedColimit_map_smallPolynomialAugmentationAbelian (n : ℕ) :
-    IsIso (((colim : ((smallBoundedPolynomialSite A B
-            (standardResolutionVarCardinal A B))ᵒᵖ ⥤ AddCommGrpCat.{u}) ⥤
+theorem _root_.Stacks.CommAlgCat.isIso_leftDerivedColimit_map_smallPolynomialAugmentationAbelian (n : ℕ) :
+    IsIso (((colim : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B
+            (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤ AddCommGrpCat.{u}) ⥤
           AddCommGrpCat.{u}).leftDerived n).map
-      (smallPolynomialAugmentationAbelian A B (standardResolutionVarCardinal A B))) := by
+      (Stacks.CommAlgCat.smallPolynomialAugmentationAbelian A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))) := by
   have hq : QuasiIso ((Stacks.ChaoticSite.AbelianValued.mooreCochainComplex
-      (standardResolutionSmallCosimplicialObject A B)).map
-        (smallPolynomialAugmentationAbelian A B (standardResolutionVarCardinal A B))) :=
+      (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)).map
+        (Stacks.CommAlgCat.smallPolynomialAugmentationAbelian A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))) :=
     (Stacks.ChaoticSite.AbelianValued.isIso_totalDerivedColimit_single_map_iff
-        (standardResolutionSmallCosimplicialObject A B)
-        (isPointResolution_standardResolutionSmallCosimplicialObject A B) _).1
-      (isIso_totalDerivedColimit_smallPolynomialAugmentation A B)
+        (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)
+        (Stacks.CommAlgCat.isPointResolution_standardResolutionSmallCosimplicialObject A B) _).1
+      (Stacks.CommAlgCat.isIso_totalDerivedColimit_smallPolynomialAugmentation A B)
   have hq' : QuasiIso ((Stacks.ChaoticSite.cosimplicialMooreComplex
-      (standardResolutionSmallCosimplicialObject A B)).map
-        (smallPolynomialAugmentationAbelian A B (standardResolutionVarCardinal A B))) :=
+      (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)).map
+        (Stacks.CommAlgCat.smallPolynomialAugmentationAbelian A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))) :=
     (HomologicalComplex.quasiIso_extendMap_iff _
       (ComplexShape.embeddingUpIntLE (0 : ℤ))).1 hq
   exact (Stacks.ChaoticSite.isIso_leftDerivedColimit_map_iff _
-    (isPointResolution_standardResolutionSmallCosimplicialObject A B) _ n).2
+    (Stacks.CommAlgCat.isPointResolution_standardResolutionSmallCosimplicialObject A B) _ n).2
       ((quasiIsoAt_iff_isIso_homologyMap _ n).mp (hq'.quasiIsoAt n))
 
 /-- **The generator step of [Stacks, Tag 08RX] for the augmentation `𝒪 ⟶ B̲` of the small model of
@@ -1205,17 +1205,17 @@ invert the augmentation itself in every degree — is discharged by
 below assumes nothing. No flatness enters either: on a chaotic site the generator `j_{W!}𝒪_W` is
 the free module on a representable, hence projective
 (`PresheafOfModules.freeYonedaProjective`). -/
-theorem isIso_leftDerivedColimit_map_extensionByZero_smallPolynomialAugmentation
-    (W : smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B)) (n : ℕ) :
-    IsIso (((colim : ((smallBoundedPolynomialSite A B
-            (standardResolutionVarCardinal A B))ᵒᵖ ⥤ AddCommGrpCat.{u}) ⥤
+theorem _root_.Stacks.CommAlgCat.isIso_leftDerivedColimit_map_extensionByZero_smallPolynomialAugmentation
+    (W : Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) (n : ℕ) :
+    IsIso (((colim : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B
+            (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤ AddCommGrpCat.{u}) ⥤
           AddCommGrpCat.{u}).leftDerived n).map
-      (Functor.copowerMap
-        (smallPolynomialAugmentationAbelian A B (standardResolutionVarCardinal A B))
+      (Stacks.CategoryTheory.Functor.copowerMap
+        (Stacks.CommAlgCat.smallPolynomialAugmentationAbelian A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))
         (𝟙 (yoneda.obj W)))) :=
   Stacks.ChaoticSite.isIso_leftDerivedColimit_map_copowerMap _
-    (isPointResolution_standardResolutionSmallCosimplicialObject A B) W _
-    (isIso_leftDerivedColimit_map_smallPolynomialAugmentationAbelian A B) n
+    (Stacks.CommAlgCat.isPointResolution_standardResolutionSmallCosimplicialObject A B) W _
+    (Stacks.CommAlgCat.isIso_leftDerivedColimit_map_smallPolynomialAugmentationAbelian A B) n
 
 /-- **The column step of [Stacks, Tag 08RX] for the augmentation `𝒪 ⟶ B̲` of the small model of
 `C_{B/A}`, with no hypothesis left undischarged**: for every object `W` of the model, the unit
@@ -1230,22 +1230,22 @@ coefficients of [Stacks, Tag 08QJ] rests on at the generators. The two inputs ar
 `Lπ_!(𝒪) = Lπ_!(B̲)` read degreewise, and
 `CommAlgCat.isPointResolution_standardResolutionSmallCosimplicialObject`, which is
 [Stacks, Tag 08PS] at this model; neither is assumed. -/
-theorem quasiIso_mooreCochainComplex_map_unit_free_smallPolynomialAugmentation
-    (W : smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B)) :
+theorem _root_.Stacks.CommAlgCat.quasiIso_mooreCochainComplex_map_unit_free_smallPolynomialAugmentation
+    (W : Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) :
     QuasiIso ((Stacks.ChaoticSite.AbelianValued.mooreCochainComplex
-        (standardResolutionSmallCosimplicialObject A B)).map
+        (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)).map
       ((PresheafOfModules.toPresheaf
-          (smallPolynomialStructurePresheaf A B (standardResolutionVarCardinal A B))).map
+          (Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))).map
         ((Stacks.ChaoticSite.changeOfRingsAdjunction
-            (smallPolynomialAugmentation A B (standardResolutionVarCardinal A B))).unit.app
+            (Stacks.CommAlgCat.smallPolynomialAugmentation A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))).unit.app
           ((PresheafOfModules.free.{u}
-            (smallPolynomialStructurePresheaf A B
-              (standardResolutionVarCardinal A B))).obj (yoneda.obj W))))) :=
+            (Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B
+              (Stacks.CommAlgCat.standardResolutionVarCardinal A B))).obj (yoneda.obj W))))) :=
   Stacks.ChaoticSite.quasiIso_mooreCochainComplex_map_unit_free
-    (standardResolutionSmallCosimplicialObject A B)
-    (isPointResolution_standardResolutionSmallCosimplicialObject A B)
-    (smallPolynomialAugmentation A B (standardResolutionVarCardinal A B)) W
-    (isIso_leftDerivedColimit_map_smallPolynomialAugmentationAbelian A B)
+    (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)
+    (Stacks.CommAlgCat.isPointResolution_standardResolutionSmallCosimplicialObject A B)
+    (Stacks.CommAlgCat.smallPolynomialAugmentation A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) W
+    (Stacks.CommAlgCat.isIso_leftDerivedColimit_map_smallPolynomialAugmentationAbelian A B)
 
 /-- **The change of coefficients of [Stacks, Tag 08QJ].** Let `A → B` be a ring map and let
 `𝒪`, `B̲` and `π` be as in [Stacks, Tag 08PR], read on the small model of `C_{B/A}` at the
@@ -1273,20 +1273,20 @@ at this model, and
 is `Stacks.ChaoticSite.isIso_derivedColimitTensorComparison_app_single`. -/
 @[stacks 08QJ "for an `𝒪`-module in cohomological degree zero, on the small model of the site \
 `C_{B/A}`; on a chaotic site `Li^*ℱ` and `ℱ ⊗^L_𝒪 B̲` are the same object"]
-public theorem isIso_derivedColimitTensorComparison_smallPolynomialAugmentation
+public theorem _root_.Stacks.CommAlgCat.isIso_derivedColimitTensorComparison_smallPolynomialAugmentation
     (F : PresheafOfModules.{u}
-      (smallPolynomialStructurePresheaf A B (standardResolutionVarCardinal A B))) :
+      (Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))) :
     IsIso ((Stacks.ChaoticSite.derivedColimitTensorComparison
-        (smallPolynomialAugmentation A B (standardResolutionVarCardinal A B))).app
+        (Stacks.CommAlgCat.smallPolynomialAugmentation A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))).app
       (DerivedCategory.Q.obj
         ((HomologicalComplex.single (PresheafOfModules.{u}
-          (smallPolynomialStructurePresheaf A B (standardResolutionVarCardinal A B)))
+          (Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)))
             (ComplexShape.up ℤ) 0).obj F))) :=
   Stacks.ChaoticSite.isIso_derivedColimitTensorComparison_app_single
-    (standardResolutionSmallCosimplicialObject A B)
-    (smallPolynomialAugmentation A B (standardResolutionVarCardinal A B))
-    (isPointResolution_standardResolutionSmallCosimplicialObject A B)
-    (isIso_leftDerivedColimit_map_smallPolynomialAugmentationAbelian A B) F
+    (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)
+    (Stacks.CommAlgCat.smallPolynomialAugmentation A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))
+    (Stacks.CommAlgCat.isPointResolution_standardResolutionSmallCosimplicialObject A B)
+    (Stacks.CommAlgCat.isIso_leftDerivedColimit_map_smallPolynomialAugmentationAbelian A B) F
 
 end Standard
 

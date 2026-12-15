@@ -42,13 +42,15 @@ applies to the map of sections precomposed with the identification
 * [Stacks Project, Tag 05UF](https://stacks.math.columbia.edu/tag/05UF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Universal injectivity of a localized map survives precomposing the map with a linear
 equivalence: the localization of the equivalence is surjective. -/
@@ -96,61 +98,61 @@ image `π_* 𝒢` of a stage is flat over the base at the generic point of the f
 then there is a function `a` on `S` not vanishing at `s` such that the map of global sections of
 the free map `α` of the stage, localized at `a`, is universally injective over `Γ(S, ⊤)`. -/
 theorem exists_universallyInjective_away
-    {X S : Scheme.{u}} {f : X ⟶ S} [LocallyOfFiniteType f] {F : X.Modules}
+    {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} [AlgebraicGeometry.LocallyOfFiniteType f] {F : X.Modules}
     [F.IsQuasicoherent] [F.IsFiniteType] {s : S} (stage : DevissageStage f F s)
     (hf : FinitePresentation f) [F.IsFinitePresentation]
     (hflat : IsFlatOverAt stage.oneStep.g.toLRSHom.toShHom
-      ((Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G)
+      ((AlgebraicGeometry.Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G)
       (stage.oneStep.g.fiberι s stage.genericPoint)) :
     letI : Algebra Γ(S, ⊤) Γ(stage.oneStep.Y, ⊤) := stage.oneStep.g.appTop.hom.toAlgebra
     letI : Module Γ(S, ⊤)
         Γ(Scheme.Modules.free stage.oneStep.Y (ULift.{u} (Fin stage.rank)), ⊤) :=
       Module.compHom _ stage.oneStep.g.appTop.hom
     letI : Module Γ(S, ⊤)
-        Γ((Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G, ⊤) :=
+        Γ((AlgebraicGeometry.Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G, ⊤) :=
       Module.compHom _ stage.oneStep.g.appTop.hom
     haveI : IsScalarTower Γ(S, ⊤) Γ(stage.oneStep.Y, ⊤)
         Γ(Scheme.Modules.free stage.oneStep.Y (ULift.{u} (Fin stage.rank)), ⊤) :=
       IsScalarTower.of_algebraMap_smul fun _ _ => rfl
     haveI : IsScalarTower Γ(S, ⊤) Γ(stage.oneStep.Y, ⊤)
-        Γ((Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G, ⊤) :=
+        Γ((AlgebraicGeometry.Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G, ⊤) :=
       IsScalarTower.of_algebraMap_smul fun _ _ => rfl
     ∃ a : Γ(S, ⊤), s ∈ S.basicOpen a ∧ ∀ (Q : Type u) [AddCommGroup Q] [Module Γ(S, ⊤) Q],
       Function.Injective (((LocalizedModule.map (Submonoid.powers a)
         ((schemeAppLinearMap (G := Scheme.Modules.free stage.oneStep.Y
           (ULift.{u} (Fin stage.rank))) stage.alpha ⊤).restrictScalars Γ(S, ⊤))).restrictScalars
             Γ(S, ⊤)).rTensor Q) := by
-  have hY : IsAffine stage.oneStep.Y := stage.oneStep.affine_Y
-  have hS : IsAffine S := stage.oneStep.affine_S
+  have hY : AlgebraicGeometry.IsAffine stage.oneStep.Y := stage.oneStep.affine_Y
+  have hS : AlgebraicGeometry.IsAffine S := stage.oneStep.affine_S
   let : Algebra Γ(S, ⊤) Γ(stage.oneStep.Y, ⊤) := stage.oneStep.g.appTop.hom.toAlgebra
   let : Module Γ(S, ⊤)
       Γ(Scheme.Modules.free stage.oneStep.Y (ULift.{u} (Fin stage.rank)), ⊤) :=
     Module.compHom _ stage.oneStep.g.appTop.hom
   let : Module Γ(S, ⊤)
-      Γ((Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G, ⊤) :=
+      Γ((AlgebraicGeometry.Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G, ⊤) :=
     Module.compHom _ stage.oneStep.g.appTop.hom
   have : IsScalarTower Γ(S, ⊤) Γ(stage.oneStep.Y, ⊤)
       Γ(Scheme.Modules.free stage.oneStep.Y (ULift.{u} (Fin stage.rank)), ⊤) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   have : IsScalarTower Γ(S, ⊤) Γ(stage.oneStep.Y, ⊤)
-      Γ((Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G, ⊤) :=
+      Γ((AlgebraicGeometry.Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G, ⊤) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  have : LocallyOfFinitePresentation f := hf.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.1
   have hsm : Algebra.Smooth Γ(S, ⊤) Γ(stage.oneStep.Y, ⊤) :=
     stage.oneStep.algebraSmooth_g_appTop
-  have hgi : GeometricallyIrreducible
-      (Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) Γ(stage.oneStep.Y, ⊤)))) :=
+  have hgi : AlgebraicGeometry.GeometricallyIrreducible
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) Γ(stage.oneStep.Y, ⊤)))) :=
     stage.oneStep.geometricallyIrreducible_specMap_algebraMap
-  have : GeometricallyIntegral
-      (Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) Γ(stage.oneStep.Y, ⊤)))) :=
+  have : AlgebraicGeometry.GeometricallyIntegral
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) Γ(stage.oneStep.Y, ⊤)))) :=
     geometricallyIntegral_of_smooth_of_geometricallyIrreducible Γ(S, ⊤) Γ(stage.oneStep.Y, ⊤)
   have hNfp := stage.oneStep.isFinitePresentation_pushforward
-  have : IsFinite stage.oneStep.π := stage.oneStep.finite
+  have : AlgebraicGeometry.IsFinite stage.oneStep.π := stage.oneStep.finite
   have : stage.oneStep.G.IsQuasicoherent := stage.oneStep.quasi_coherent_G
-  have : ((Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G).IsQuasicoherent :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffinePushforward.pushforward_isQuasicoherent_of_isAffineHom _ _
   have : Module.FinitePresentation Γ(stage.oneStep.Y, ⊤)
-      Γ((Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G, ⊤) :=
+      Γ((AlgebraicGeometry.Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G, ⊤) :=
     Stacks.AlgebraicGeometry.ModuleLimits.finitePresentation_sectionsTop _
   -- the primes of `s` and of the generic point `ξ` of the fibre
   let r : Ideal Γ(S, ⊤) := (S.isoSpec.hom s).asIdeal
@@ -172,7 +174,7 @@ theorem exists_universallyInjective_away
       Finsupp.domLCongr (Equiv.ulift.{u, 0} (α := Fin stage.rank)).symm ≪≫ₗ
       (freeSectionsEquiv stage.oneStep.Y (ULift.{u} (Fin stage.rank))).symm
   let a' : (Fin stage.rank → Γ(stage.oneStep.Y, ⊤)) →ₗ[Γ(stage.oneStep.Y, ⊤)]
-      Γ((Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G, ⊤) :=
+      Γ((AlgebraicGeometry.Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G, ⊤) :=
     schemeAppLinearMap (G := Scheme.Modules.free stage.oneStep.Y (ULift.{u} (Fin stage.rank)))
       stage.alpha ⊤ ∘ₗ e.toLinearMap
   -- the generic-fibre condition
@@ -198,12 +200,12 @@ theorem exists_universallyInjective_away
   -- flatness at `ξ`
   have hflatq : Module.Flat Γ(S, ⊤)
       (LocalizedModule q.primeCompl
-        Γ((Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G, ⊤)) := by
+        Γ((AlgebraicGeometry.Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G, ⊤)) := by
     have hUV : (⊤ : stage.oneStep.Y.Opens) ≤ stage.oneStep.g ⁻¹ᵁ (⊤ : S.Opens) :=
       fun _ _ ↦ trivial
     have hkey := flat_localizedModule_sections_of_isFlatOverAt stage.oneStep.g
-      ((Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G) (isAffineOpen_top S)
-      (isAffineOpen_top stage.oneStep.Y) hUV (Set.mem_univ z) hflat
+      ((AlgebraicGeometry.Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G) (AlgebraicGeometry.isAffineOpen_top S)
+      (AlgebraicGeometry.isAffineOpen_top stage.oneStep.Y) hUV (Set.mem_univ z) hflat
     rwa [Stacks.AffineAlgebraEquivalence.appLE_top_top stage.oneStep.g hUV,
       primeIdealOf_top] at hkey
   obtain ⟨a, ha, hinj⟩ :=
@@ -212,10 +214,11 @@ theorem exists_universallyInjective_away
   refine ⟨a, ?_, fun Q _ _ ↦ injective_rTensor_localizedModuleMap_of_comp_linearEquiv
     (schemeAppLinearMap (G := Scheme.Modules.free stage.oneStep.Y (ULift.{u} (Fin stage.rank)))
       stage.alpha ⊤) e _ Q (hinj Q)⟩
-  rwa [← Scheme.map_PrimeSpectrum_basicOpen_of_affine]
+  rwa [← AlgebraicGeometry.Scheme.map_PrimeSpectrum_basicOpen_of_affine]
 
 end DevissageStage
 
 end AlgebraicGeometry
 
 end
+end Stacks

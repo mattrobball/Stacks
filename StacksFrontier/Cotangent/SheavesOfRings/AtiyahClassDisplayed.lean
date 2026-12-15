@@ -48,13 +48,14 @@ of the short exact sequence of [Stacks, Tag 09DG]. The cotangent complex `L_{ℬ
   homomorphism of sheaves of rings.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 open Stacks.SimplicialModules (projection projectionTopology projectionRing
   derivedProjectionLowerShriek derivedProjectionLowerShriekRestrictionIso)
@@ -62,6 +63,7 @@ open Stacks.SimplicialModules (projection projectionTopology projectionRing
 universe u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -149,3 +151,4 @@ theorem resolutionAtiyahClass_mem_distinguished (F : SheafOfModules.{u} (targetR
 end CategoryTheory.Sheaf
 
 end
+end Stacks

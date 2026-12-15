@@ -68,23 +68,25 @@ local instance, since a global monoidal instance on sheaves of modules is not wa
 * [Stacks Project, Tag 05JU](https://stacks.math.columbia.edu/tag/05JU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite _root_.TopologicalSpace
 open Stacks.Blowup Stacks.SheafOfModules.OnSpace
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The sheaves of modules on a scheme with the sheafified tensor product: the tensor product is
 the sheafified tensor product and the unit is the structure sheaf. -/
 @[sga "4 IV 12.7" "special case"]
-local instance modulesMonoidal (X : Scheme.{u}) : MonoidalCategory X.Modules :=
+local instance modulesMonoidal (X : AlgebraicGeometry.Scheme.{u}) : MonoidalCategory X.Modules :=
   Stacks.SheafOfModules.OnSpace.monoidal X.toRingedSpace
 
-variable {S : Scheme.{u}} (ℐ : S.IdealSheafData) (c : ℕ)
+variable {S : AlgebraicGeometry.Scheme.{u}} (ℐ : S.IdealSheafData) (c : ℕ)
 
 /-- The inclusion `𝒪_B(c) ⟶ 𝒪_B` of the ideal sheaf of the `c`-fold thickening of the
 exceptional divisor of a blowup into the structure sheaf. -/
@@ -140,8 +142,8 @@ private theorem twistSection_smul_eq_zero (F : (blowUp ℐ).Modules)
   have haff : ∀ V : (blowUp ℐ).affineOpens,
       (exceptionalIdeal ℐ).ideal V ^ c ≤ Module.annihilator Γ(blowUp ℐ, V.val) Γ(F, V.val) := by
     intro V
-    have hle := Scheme.IdealSheafData.le_ofIdeals_iff.1 h V
-    rwa [Scheme.IdealSheafData.ideal_pow] at hle
+    have hle := AlgebraicGeometry.Scheme.IdealSheafData.le_ofIdeals_iff.1 h V
+    rwa [AlgebraicGeometry.Scheme.IdealSheafData.ideal_pow] at hle
   apply TopCat.Presheaf.IsSheaf.section_ext (X := (blowUp ℐ).toTopCat)
     (A := AddCommGrpCat.{u}) (F := F.val.presheaf) (U := op U) (s := a • s) (t := 0) F.isSheaf
   intro z hz
@@ -197,9 +199,9 @@ the ideal sheaf of `Y_c`. -/
 private theorem le_annihilatorIdeal_of_exceptionalTwistContraction_eq_zero (F : (blowUp ℐ).Modules)
     (h : exceptionalTwistContraction ℐ c F = 0) :
     exceptionalIdeal ℐ ^ c ≤ Scheme.Modules.annihilatorIdeal F := by
-  rw [Scheme.Modules.annihilatorIdeal, Scheme.IdealSheafData.le_ofIdeals_iff]
+  rw [Scheme.Modules.annihilatorIdeal, AlgebraicGeometry.Scheme.IdealSheafData.le_ofIdeals_iff]
   intro U
-  rw [Scheme.IdealSheafData.ideal_pow]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_pow]
   intro a ha
   rw [Module.mem_annihilator]
   intro s
@@ -241,3 +243,4 @@ theorem schemeTheoreticSupport_iff_exceptionalTwistContraction_eq_zero
 end AlgebraicGeometry
 
 end
+end Stacks

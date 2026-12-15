@@ -122,18 +122,20 @@ state.
 * [Stacks Project, Tag 01XB](https://stacks.math.columbia.edu/tag/01XB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### The homological inputs of the Čech criterion -/
@@ -192,7 +194,7 @@ hypothesis `hEss` discharged by
 `AlgebraicGeometry.Space.exists_sliceAssociatedModule_iso_of_isQuasicoherentOnSite`: the
 restriction of a quasi-coherent module to the slice at an affine chart *is* an `Mᵃ`. -/
 theorem isZero_cechCohomology_succ_of_isQuasicoherentOnSite
-    (M : Modules.{u, u} B S hS F hF) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS F hF) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (W : SmallEtale B S hS F) (hW : IsAffineChart B S hS F W)
     (E : PreZeroHypercover.{u} W) (hfin : Finite E.I₀)
     (haff : ∀ i, IsAffineChart B S hS F (E.X i))
@@ -226,25 +228,25 @@ theorem isAffine_chartScheme_piObj {W : SmallEtale B S hS F}
   let : ∀ (q : ℕ) (j : Fin (q + 1) → E.I₀),
       HasProduct (fun a ↦ Over.mk (E.f (j a))) := fun q j ↦
     Stacks.Sites.hasProduct_fibreProducts E (fun _ _ _ ↦ inferInstance) q j
-  let u : SmallEtale B S hS F ⥤ Scheme.{u} :=
+  let u : SmallEtale B S hS F ⥤ AlgebraicGeometry.Scheme.{u} :=
     SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS
   let A : Fin (p + 1) → Over W := fun a ↦ Over.mk (E.f (i a))
-  have _ : IsAffine (u.obj W) := hW
+  have _ : AlgebraicGeometry.IsAffine (u.obj W) := hW
   have _ : PreservesLimit (Discrete.functor A) (Over.post (X := W) u) :=
     Stacks.Sites.preservesLimit_fibreProducts_overPost u E
       (fun _ _ _ ↦ inferInstance) (fun _ _ _ ↦ inferInstance) p i
   have haffhom : ∀ a, _root_.AlgebraicGeometry.IsAffineHom
       ((Over.post (X := W) u).obj (A a)).hom := fun a ↦ by
-    have _ : IsAffine ((Over.post (X := W) u).obj (A a)).left := hX (i a)
-    exact isAffineHom_of_isAffine _
+    have _ : AlgebraicGeometry.IsAffine ((Over.post (X := W) u).obj (A a)).left := hX (i a)
+    exact AlgebraicGeometry.isAffineHom_of_isAffine _
   have _ : _root_.AlgebraicGeometry.IsAffineHom
       (∏ᶜ (fun a ↦ (Over.post (X := W) u).obj (A a))).hom :=
     isAffineHom_over_finiteProduct _ haffhom
-  have haff := isAffine_of_isAffineHom (∏ᶜ (fun a ↦ (Over.post (X := W) u).obj (A a))).hom
+  have haff := AlgebraicGeometry.isAffine_of_isAffineHom (∏ᶜ (fun a ↦ (Over.post (X := W) u).obj (A a))).hom
   have e : chartScheme (∏ᶜ (fun a ↦ Over.mk (E.f (i a)))).left ≅
       (∏ᶜ (fun a ↦ (Over.post (X := W) u).obj (A a))).left :=
     (Over.forget (u.obj W)).mapIso (PreservesProduct.iso (Over.post (X := W) u) A)
-  exact IsAffine.of_isIso e.hom
+  exact AlgebraicGeometry.IsAffine.of_isIso e.hom
 
 /-! ### The vanishing -/
 
@@ -271,7 +273,7 @@ vanishing, `AlgebraicGeometry.Space.isZero_cechCohomology_succ_of_isQuasicoheren
 The `Ext` universe is the universe `u + 1` of the objects of the site, which is where the `Ext`
 groups of abelian sheaves at coefficient universe `u` live. -/
 theorem isZero_sheafCohomology_succ_of_isAffineChart
-    (M : Modules.{u, u} B S hS F hF) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS F hF) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (U : SmallEtale B S hS F) (hU : IsAffineChart B S hS F U) (p : ℕ) (hp : 0 < p) :
     IsZero (Sheaf.H'.{u + 1}
       ((SheafOfModules.toSheaf
@@ -306,9 +308,9 @@ This is `AlgebraicGeometry.Space.isZero_sheafCohomology_succ_of_isAffineChart` r
 comparison of module cohomology with the cohomology of the underlying abelian sheaf on a site
 whose objects need not be small. -/
 theorem isZero_rightDerived_evaluation_of_isAffineChart
-    (M : Modules.{u, u} B S hS F hF) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS F hF) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (U : SmallEtale B S hS F) (hU : IsAffineChart B S hS F U) (p : ℕ) (hp : 0 < p) :
-    IsZero (((SheafOfModules.evaluation
+    IsZero (((_root_.SheafOfModules.evaluation
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))
       (op U)).rightDerived p).obj M) := by
   obtain ⟨n, rfl⟩ : ∃ n, p = n + 1 := ⟨p - 1, by omega⟩
@@ -328,12 +330,12 @@ Forgetting the module structure is exact, so it commutes with right derived func
 (`Stacks.Cohomology.rightDerived_comp_iso_of_preservesHomology`); and a module is a zero object
 exactly when its underlying abelian group is. -/
 theorem isZero_rightDerived_sectionsFunctor_of_isAffineChart
-    (M : Modules.{u, u} B S hS F hF) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS F hF) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (U : SmallEtale B S hS F) (hU : IsAffineChart B S hS F U) (p : ℕ) (hp : 0 < p) :
     IsZero (((Stacks.Cohomology.SiteInverseLimits.sectionsFunctor
       (smallEtaleRingedSite B S hS F hF) U).rightDerived p).obj M) := by
   obtain ⟨e⟩ := Stacks.Cohomology.rightDerived_comp_iso_of_preservesHomology
-    (SheafOfModules.evaluation
+    (_root_.SheafOfModules.evaluation
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)) (op U))
     (forget₂ (ModuleCat.{u, u}
       (((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -345,3 +347,4 @@ theorem isZero_rightDerived_sectionsFunctor_of_isAffineChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

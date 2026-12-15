@@ -66,15 +66,17 @@ are to be proved.
 * [Stacks Project, Tag 02Z2](https://stacks.math.columbia.edu/tag/02Z2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Morphisms with property `P` **descend effectively over the affine base objects** of the big
 fppf site of `S` when the following holds. Let `f : X ⟶ Y` be a morphism of presheaves with `X`
@@ -89,13 +91,13 @@ family rather than a saturated covering sieve. For a property below the monomorp
 predicates are in fact equivalent, by
 `AlgebraicGeometry.Space.isEffectiveDescentAlongCoveringSieve_of_isEffectiveDescentOnAffineBase`
 in one direction and by restriction in the other. -/
-def IsEffectiveDescentOnAffineBase (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (P : MorphismProperty Scheme.{u}) : Prop :=
+def IsEffectiveDescentOnAffineBase (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) : Prop :=
   ∀ ⦃X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y),
     Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
     Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
     ∀ ⦃a : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (E : PreZeroHypercover.{u + 1} a),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
       BigFppfOver.IsCovering B S hS ⟨a, E⟩ →
       (∀ i, (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
         (pullback.snd f (yoneda.map (E.f i) ≫ h))) →
@@ -112,9 +114,9 @@ contains a chosen covering family, by
 `AlgebraicGeometry.BigFppfOver.exists_isCovering_of_mem_topology`, and the hypothesis of the
 descent problem restricts to it for free, being a condition on the arrows of the sieve. -/
 theorem isEffectiveDescentAlongCoveringSieve_of_isEffectiveDescentOnAffineBase
-    {P : MorphismProperty Scheme.{u}} [IsZariskiLocalAtTarget P]
-    [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
-    (hPmono : P ≤ MorphismProperty.monomorphisms Scheme.{u})
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsZariskiLocalAtTarget P]
+    [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
+    (hPmono : P ≤ MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u})
     (H : IsEffectiveDescentOnAffineBase B S hS P) :
     IsEffectiveDescentAlongCoveringSieve B S hS P := by
   refine isEffectiveDescentAlongCoveringSieve_of_affineBase_of_le_monomorphisms hPmono ?_
@@ -128,9 +130,9 @@ affine base objects.** This is the hypothesis of
 property is below the monomorphisms, so the reduction asks nothing of the site's cutoff. -/
 theorem IsEffectiveDescentOnAffineBase.monomorphisms_inf_locallyOfFiniteType
     (H : IsEffectiveDescentOnAffineBase B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType)) :
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType)) :
     IsEffectiveDescentAlongCoveringSieve B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType) :=
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType) :=
   have _h1 := monomorphisms_inf_locallyOfFiniteType_isZariskiLocalAtTarget.{u}
   have _h2 := monomorphisms_inf_locallyOfFiniteType_descendsAlong_fppf.{u}
   isEffectiveDescentAlongCoveringSieve_of_isEffectiveDescentOnAffineBase
@@ -146,12 +148,12 @@ This is `AlgebraicGeometry.Space.isAlgebraicSpace_quotientSheaf_relation_of_diag
 its hypothesis weakened; it is to the arbitrary-object case what
 `AlgebraicGeometry.Space.isAlgebraicSpace_quotientSheaf_of_affineBase` is to the affine case.
 The hypothesis is undischarged, so no attribute is placed. -/
-theorem isAlgebraicSpace_quotient_of_affineBaseDescent (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isAlgebraicSpace_quotient_of_affineBaseDescent (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
     {R U : BigFppfOver B S hS} (s t : R ⟶ U)
     [Stacks.Groupoids.IsEtaleEquivalenceRelation (relation B S hS s t)]
     (H : IsEffectiveDescentOnAffineBase B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType)) :
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType)) :
     IsAlgebraicSpace B S hS
       (Stacks.Groupoids.quotientSheaf (BigFppfOver.topology B S hS)
         (Over.post B.inclusion) (relation B S hS s t)).obj :=
@@ -166,16 +168,17 @@ nothing else.
 
 This is `AlgebraicGeometry.Space.isAlgebraicSpace_actionQuotient` with its hypothesis weakened in
 the same way. The hypothesis is undischarged, so no attribute is placed. -/
-theorem isAlgebraicSpace_actionQuotient_of_affineBaseDescent {S : Scheme.{u}} (G : Type v)
+theorem isAlgebraicSpace_actionQuotient_of_affineBaseDescent {S : AlgebraicGeometry.Scheme.{u}} (G : Type v)
     [Group G] [Small.{u} G] (B : BigFppfSite.{u}) (hS : B.Contains S) (V : BigFppfOver B S hS)
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
     (a : G →* Aut (underlyingOver B hS V))
     (ha : ActsNontriviallyOnFixedResidueFields (underlyingOver B hS V) G a)
     (H : IsEffectiveDescentOnAffineBase B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType)) :
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType)) :
     IsAlgebraicSpace B S hS (actionQuotient G B hS V a) :=
   isAlgebraicSpace_actionQuotient G B hS V a ha H.monomorphisms_inf_locallyOfFiniteType
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

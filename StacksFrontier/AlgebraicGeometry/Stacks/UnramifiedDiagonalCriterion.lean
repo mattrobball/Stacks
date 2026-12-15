@@ -115,15 +115,17 @@ immersion (**Stacks 025G**).
 * [Stacks Project, Tag 0CJ0](https://stacks.math.columbia.edu/tag/0CJ0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -157,14 +159,14 @@ theorem isOpenImmersion_diagonal_of_isEtale_diagonal
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hf : IsEtale B S hS (pullback.diagonal f)) :
     IsOpenImmersion B S hS (pullback.diagonal f) := by
-  have hXX : IsAlgebraicSpace B S hS (pullback f f) :=
+  have hXX : IsAlgebraicSpace B S hS (Limits.pullback f f) :=
     isAlgebraicSpace_pullback B S hS f f hX hX hY
   have hmono := monomorphisms_diagonal B S hS hX f
   have hetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.diagonal f) :=
     (holdsOnEveryEtaleChart_iff_relative B S hS
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       etale_isEtaleLocalOnSourceAndTarget hX hXX (pullback.diagonal f) hmono.rep).1
       ((isEtale_iff_holdsOnEveryEtaleChart B S hS hX hXX (pullback.diagonal f)).1 hf)
   refine ⟨hetale.rep, fun a b gg fst snd hsq => ?_⟩
@@ -200,12 +202,12 @@ abbrev HasDiagonalDescentChart {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 
     (η : (associatedMap B S hS h).val ≫ b.hom ≅ a.hom ≫ f.hom),
       IsSurjective B S hS a ∧
       IsSurjectiveOnObjects B S hS (fibredCategory B S hS U).val.p 𝒳.val.val.p
-        (CatFiberedInGroupoids.homFunctor a.hom) ∧
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom) ∧
       IsRelativelySmooth B S hS a.hom ∧
       IsRelativelySmooth B S hS b.hom ∧
-      (∀ (Q : Bicategory.TwoCommSq b.hom f.hom)
-        (_hQ : Bicategory.IsTwoFibreProduct Q)
-        (k : Bicategory.TwoCommSq.PreHom (diagramCone B S hS f.hom a.hom b.hom h η) Q),
+      (∀ (Q : CategoryTheory.Bicategory.TwoCommSq b.hom f.hom)
+        (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+        (k : CategoryTheory.Bicategory.TwoCommSq.PreHom (diagramCone B S hS f.hom a.hom b.hom h η) Q),
           IsRelativelyEtale B S hS k.hom) ∧
       ∀ (P : MorphismProperty (AlgebraicSpaces B S hS))
         [P.IsStableUnderBaseChange]
@@ -216,7 +218,7 @@ abbrev HasDiagonalDescentChart {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 
             (isRepresentableByAlgebraicSpaces_relativeDiagonal_algebraicStacks B S hS f) ↔
           P (ObjectProperty.homMk (pullback.diagonal h) :
             (⟨U, hU⟩ : AlgebraicSpaces B S hS) ⟶
-              ⟨pullback h h, isAlgebraicSpace_pullback B S hS h h hU hU hV⟩))
+              ⟨Limits.pullback h h, isAlgebraicSpace_pullback B S hS h h hU hU hV⟩))
 
 namespace AlgebraicStacks
 
@@ -285,3 +287,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

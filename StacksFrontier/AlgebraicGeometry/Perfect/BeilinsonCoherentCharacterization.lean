@@ -161,8 +161,8 @@ finitely many of them are nonzero.  The `k`-module structure is the one the stru
 def HasFiniteTotalExt (k : Type u) [Field k] (X : Over (Spec (CommRingCat.of k)))
     (E L : DerivedCategory X.left.Modules) : Prop :=
   letI : Linear k X.left.Modules := AlgebraicGeometry.modulesLinear k X
-  (∀ i : ℤ, Module.Finite k (DerivedCategory.Ext E L i)) ∧
-    {i : ℤ | ¬ Subsingleton (DerivedCategory.Ext E L i)}.Finite
+  (∀ i : ℤ, Module.Finite k (CategoryTheory.DerivedCategory.Ext E L i)) ∧
+    {i : ℤ | ¬ Subsingleton (CategoryTheory.DerivedCategory.Ext E L i)}.Finite
 
 variable {k : Type u} [Field k] {X : Over (Spec (CommRingCat.of k))}
 
@@ -233,7 +233,7 @@ abbrev projSpaceOver : Over (Spec (CommRingCat.of k)) :=
 
 /-- The ringed site of opens of `ℙⁿ_k`, the shape in which the derived tensor product of
 [Stacks, Tag 06YU] and its commutativity constraint are available. -/
-abbrev projSpaceSite : _root_.AlgebraicGeometry.RingedSite.{u, u, u} :=
+abbrev projSpaceSite : RingedSite.{u, u, u} :=
   ringedSiteOfSpace (projectiveSpaceOverRing n (CommRingCat.of k)).toRingedSpace
 
 /-- The canonical derived tensor product of [Stacks, Tag 06YU] on `D(𝒪_{ℙⁿ_k})`. -/
@@ -246,7 +246,7 @@ abbrev projDerivedTensor :
 def IsBoundedCoherent
     (K : DerivedCategory (projectiveSpaceOverRing n (CommRingCat.of k)).Modules) : Prop :=
   DerivedCategoryB.derivedCategoryBBounded
-    (fun M : (projectiveSpaceOverRing n (CommRingCat.of k)).Modules => M.IsCoherent) K
+    (fun M : (projectiveSpaceOverRing n (CommRingCat.of k)).Modules => (Root.SheafOfModules.IsCoherent M)) K
 
 /-- **Condition (2) of [Stacks, Tag 0FYB]**: `∑_{i ∈ ℤ} dim_k H^i(ℙⁿ_k, E ⊗^𝐋 K)` is finite for
 every perfect object `E` of `D(𝒪_{ℙⁿ_k})`.  Cohomology is `Ext` from the structure sheaf placed

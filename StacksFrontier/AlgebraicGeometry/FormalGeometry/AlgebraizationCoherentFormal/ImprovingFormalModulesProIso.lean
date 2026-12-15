@@ -58,11 +58,11 @@ open Stacks.ModuleSkyscraper
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
-variable {X : Scheme.{u}} [IsNoetherian X] {I : X.IdealSheafData}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {I : X.IdealSheafData}
   (F : Stacks.Coherent.CoherentAdicSystems I) (T : Set X) (hT : StableUnderSpecialization T)
 
 /-! ### Stalks -/
@@ -89,13 +89,13 @@ omit [AlgebraicGeometry.IsNoetherian X] in
 theorem ker_stalk_cokernel_π_idealPowerMultiple (r : ℕ) (M : X.Modules) [M.IsQuasicoherent] :
     LinearMap.ker ((modulesStalkFunctor X y).map
         (cokernel.π (C := X.Modules) (idealPowerMultiple I r M).ι)).hom =
-      IdealSheafData.stalk I y ^ r •
+      AlgebraicGeometry.IdealSheafData.stalk I y ^ r •
         (⊤ : Submodule (X.presheaf.stalk y) ((modulesStalkFunctor X y).obj M)) := by
   rw [← range_stalk_submodule_ι_eq_ker_stalk_cokernel_π, stalk_idealPowerMultiple]
 
 /-- The stalk of `ℱ_n` is annihilated by the `(n+1)`-st power of the stalk of `ℐ`. -/
 theorem pow_smul_top_stalk_eq_bot (n : ℕ) :
-    IdealSheafData.stalk I y ^ (n + 1) •
+    AlgebraicGeometry.IdealSheafData.stalk I y ^ (n + 1) •
         (⊤ : Submodule (X.presheaf.stalk y) ((modulesStalkFunctor X y).obj (F.obj.obj (op n)))) =
       ⊥ := by
   have hr : LinearMap.range (completedStalkProj F y n) = ⊤ :=
@@ -108,7 +108,7 @@ theorem pow_smul_top_stalk_eq_bot (n : ℕ) :
 /-- The kernel of a transition map of a coherent adic system on stalks. -/
 theorem ker_stalk_map {n k : ℕ} (h : n ≤ k) :
     LinearMap.ker ((modulesStalkFunctor X y).map (F.obj.map (homOfLE h).op)).hom =
-      IdealSheafData.stalk I y ^ (n + 1) •
+      AlgebraicGeometry.IdealSheafData.stalk I y ^ (n + 1) •
         (⊤ : Submodule (X.presheaf.stalk y)
           ((modulesStalkFunctor X y).obj (F.obj.obj (op k)))) := by
   apply le_antisymm
@@ -134,7 +134,7 @@ of the stalk of the depth-one quotient map. -/
 theorem range_stalk_supportedImageMap_eq_map {n k : ℕ} (h : n ≤ k) :
     LinearMap.range ((modulesStalkFunctor X y).map (supportedImageMap F T hT h)).hom =
       (LinearMap.ker ((modulesStalkFunctor X y).map
-        (toDepthOneQuotient X T hT (F.obj.obj (op k)))).hom).map
+        (AlgebraicGeometry.toDepthOneQuotient X T hT (F.obj.obj (op k)))).hom).map
           ((modulesStalkFunctor X y).map (F.obj.map (homOfLE h).op)).hom := by
   rw [← range_stalk_kernel_ι, supportedImageMap, Functor.map_comp, ModuleCat.hom_comp,
     LinearMap.range_comp]
@@ -147,7 +147,7 @@ end Stalks
 def improvedCoherentSystem :
     ℕᵒᵖ ⥤ AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf :=
   ObjectProperty.lift _ (improvedSystem T hT F.obj)
-    (fun n => (depthOneQuotient_spec X T hT (F.obj.obj n)).1)
+    (fun n => (AlgebraicGeometry.depthOneQuotient_spec X T hT (F.obj.obj n)).1)
 
 /-- The completions of the depth-one quotients, an inverse system of objects of `Coh(X, ℐ)`. -/
 abbrev improvedCompletionSystem : ℕᵒᵖ ⥤ Stacks.Coherent.CoherentAdicSystems I :=
@@ -159,7 +159,7 @@ abbrev improvedQuotient (n m : ℕ) : X.Modules :=
 
 /-- The projection `ℱ'_m → ℱ'_m / ℐ^{n+1} ℱ'_m`. -/
 abbrev improvedQuotientProj (n m : ℕ) :
-    depthOneQuotient X T hT (F.obj.obj (op m)) ⟶ improvedQuotient F T hT n m :=
+    AlgebraicGeometry.depthOneQuotient X T hT (F.obj.obj (op m)) ⟶ improvedQuotient F T hT n m :=
   completionProjection X I ((improvedCoherentSystem F T hT).obj (op m)) n
 
 /-- The map `ℱ'_{m'} / ℐ^{n+1} ℱ'_{m'} → ℱ'_m / ℐ^{n+1} ℱ'_m` for `m ≤ m'`. -/
@@ -179,7 +179,7 @@ theorem improvedQuotientProj_comp_eqToHom (n m : ℕ) :
     improvedQuotientProj F T hT n m ≫ eqToHom (completionFunctor_obj X I
         ((improvedCoherentSystem F T hT).obj (op m)) n) =
       cokernel.π (C := X.Modules) (idealPowerMultiple I (n + 1)
-        (depthOneQuotient X T hT (F.obj.obj (op m)))).ι :=
+        (AlgebraicGeometry.depthOneQuotient X T hT (F.obj.obj (op m)))).ι :=
   Stacks.Coherent.completionProjection_comp_eqToHom X I _ n
 
 /-- The projection `ℱ'_m → ℱ'_m / ℐ^{n+1} ℱ'_m` is an epimorphism. -/
@@ -190,11 +190,11 @@ instance (n m : ℕ) : Epi (improvedQuotientProj F T hT n m) :=
 `ℐ_y^{n+1} ℱ'_{m,y}`. -/
 theorem ker_stalk_improvedQuotientProj (y : X) (n m : ℕ) :
     LinearMap.ker ((modulesStalkFunctor X y).map (improvedQuotientProj F T hT n m)).hom =
-      IdealSheafData.stalk I y ^ (n + 1) • (⊤ : Submodule (X.presheaf.stalk y)
-        ((modulesStalkFunctor X y).obj (depthOneQuotient X T hT (F.obj.obj (op m))))) := by
-  have : (depthOneQuotient X T hT (F.obj.obj (op m))).IsCoherent :=
-    (depthOneQuotient_spec X T hT (F.obj.obj (op m))).1
-  have : (depthOneQuotient X T hT (F.obj.obj (op m))).IsQuasicoherent :=
+      AlgebraicGeometry.IdealSheafData.stalk I y ^ (n + 1) • (⊤ : Submodule (X.presheaf.stalk y)
+        ((modulesStalkFunctor X y).obj (AlgebraicGeometry.depthOneQuotient X T hT (F.obj.obj (op m))))) := by
+  have : (Root.SheafOfModules.IsCoherent (AlgebraicGeometry.depthOneQuotient X T hT (F.obj.obj (op m)))) :=
+    (AlgebraicGeometry.depthOneQuotient_spec X T hT (F.obj.obj (op m))).1
+  have : (AlgebraicGeometry.depthOneQuotient X T hT (F.obj.obj (op m))).IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent _).1
   rw [← ker_stalk_cokernel_π_idealPowerMultiple y (n + 1)]
   have hinj : Function.Injective ((modulesStalkFunctor X y).map (eqToHom (completionFunctor_obj X I
@@ -214,8 +214,8 @@ theorem ker_stalk_improvedQuotientProj (y : X) (n m : ℕ) :
 /-- The depth-one quotient map `ℱ_k → ℱ'_k` is surjective on stalks. -/
 private theorem surjective_stalk_toDepthOneQuotient (y : X) (k : ℕ) :
     Function.Surjective ((modulesStalkFunctor X y).map
-      (toDepthOneQuotient X T hT (F.obj.obj (op k)))).hom :=
-  have := (depthOneQuotient_spec X T hT (F.obj.obj (op k))).2.1
+      (AlgebraicGeometry.toDepthOneQuotient X T hT (F.obj.obj (op k)))).hom :=
+  have := (AlgebraicGeometry.depthOneQuotient_spec X T hT (F.obj.obj (op k))).2.1
   surjective_stalk_of_epi y _
 
 /-- On stalks, the projections `ℱ'_m → ℱ'_m / ℐ^{n+1} ℱ'_m` commute with the maps induced by
@@ -233,8 +233,8 @@ private theorem stalk_improvedQuotientMap_improvedQuotientProj_apply (y : X) (n 
 /-- On stalks, the depth-one quotient maps `ℱ_m → ℱ'_m` commute with the transition maps. -/
 private theorem stalk_improvedMap_toDepthOneQuotient_apply (y : X) {m m' : ℕ} (h : m ≤ m') :
     ∀ w, ((modulesStalkFunctor X y).map (improvedMap T hT F.obj (homOfLE h).op)).hom
-      (((modulesStalkFunctor X y).map (toDepthOneQuotient X T hT (F.obj.obj (op m')))).hom w) =
-        ((modulesStalkFunctor X y).map (toDepthOneQuotient X T hT (F.obj.obj (op m)))).hom
+      (((modulesStalkFunctor X y).map (AlgebraicGeometry.toDepthOneQuotient X T hT (F.obj.obj (op m')))).hom w) =
+        ((modulesStalkFunctor X y).map (AlgebraicGeometry.toDepthOneQuotient X T hT (F.obj.obj (op m)))).hom
           (((modulesStalkFunctor X y).map (F.obj.map (homOfLE h).op)).hom w) := by
   intro w
   rw [← ModuleCat.comp_apply, ← Functor.map_comp, toDepthOneQuotient_comp_improvedMap,
@@ -245,15 +245,15 @@ the sections of `ℱ_n` supported in `T`. -/
 private theorem map_mem_range_stalk_supportedImageMap_of_proj_eq_zero (y : X) {n k : ℕ} (h : n ≤ k)
     (w : (modulesStalkFunctor X y).obj (F.obj.obj (op k)))
     (hw : ((modulesStalkFunctor X y).map (improvedQuotientProj F T hT n k)).hom
-      (((modulesStalkFunctor X y).map (toDepthOneQuotient X T hT (F.obj.obj (op k)))).hom w) = 0) :
+      (((modulesStalkFunctor X y).map (AlgebraicGeometry.toDepthOneQuotient X T hT (F.obj.obj (op k)))).hom w) = 0) :
     ((modulesStalkFunctor X y).map (F.obj.map (homOfLE h).op)).hom w ∈
       LinearMap.range ((modulesStalkFunctor X y).map (supportedImageMap F T hT h)).hom := by
   let S := modulesStalkFunctor X y
-  let τ := toDepthOneQuotient X T hT (F.obj.obj (op k))
+  let τ := AlgebraicGeometry.toDepthOneQuotient X T hT (F.obj.obj (op k))
   rw [← LinearMap.mem_ker, ker_stalk_improvedQuotientProj] at hw
-  have hmap : IdealSheafData.stalk I y ^ (n + 1) • (⊤ : Submodule (X.presheaf.stalk y)
-      ((modulesStalkFunctor X y).obj (depthOneQuotient X T hT (F.obj.obj (op k))))) =
-      (IdealSheafData.stalk I y ^ (n + 1) • (⊤ : Submodule (X.presheaf.stalk y)
+  have hmap : AlgebraicGeometry.IdealSheafData.stalk I y ^ (n + 1) • (⊤ : Submodule (X.presheaf.stalk y)
+      ((modulesStalkFunctor X y).obj (AlgebraicGeometry.depthOneQuotient X T hT (F.obj.obj (op k))))) =
+      (AlgebraicGeometry.IdealSheafData.stalk I y ^ (n + 1) • (⊤ : Submodule (X.presheaf.stalk y)
         ((modulesStalkFunctor X y).obj (F.obj.obj (op k))))).map (S.map τ).hom := by
     rw [Submodule.map_smul'', Submodule.map_top,
       LinearMap.range_eq_top.mpr (surjective_stalk_toDepthOneQuotient F T hT y k)]
@@ -279,7 +279,7 @@ theorem isIso_improvedQuotientMap (n : ℕ) {m m' : ℕ} (hnm : n ≤ m) (h : m 
   intro y
   rw [ConcreteCategory.isIso_iff_bijective]
   let S := modulesStalkFunctor X y
-  let τ := fun k => toDepthOneQuotient X T hT (F.obj.obj (op k))
+  let τ := fun k => AlgebraicGeometry.toDepthOneQuotient X T hT (F.obj.obj (op k))
   have hpsurj : ∀ k, Function.Surjective (S.map (improvedQuotientProj F T hT n k)).hom :=
     fun k => surjective_stalk_of_epi y _
   change Function.Bijective (S.map (improvedQuotientMap F T hT n h)).hom
@@ -297,7 +297,7 @@ theorem isIso_improvedQuotientMap (n : ℕ) {m m' : ℕ} (hnm : n ≤ m) (h : m 
       rwa [← ModuleCat.comp_apply, ← Functor.map_comp, ← F.obj.map_comp] at this
     rw [← hstab y, range_stalk_supportedImageMap_eq_map] at hmem
     obtain ⟨k', hk', hk'w⟩ := hmem
-    have hdiff : w - k' ∈ IdealSheafData.stalk I y ^ (n + 1) • (⊤ : Submodule (X.presheaf.stalk y)
+    have hdiff : w - k' ∈ AlgebraicGeometry.IdealSheafData.stalk I y ^ (n + 1) • (⊤ : Submodule (X.presheaf.stalk y)
         ((modulesStalkFunctor X y).obj (F.obj.obj (op m')))) := by
       rw [← ker_stalk_map F y (hnm.trans h), LinearMap.mem_ker, map_sub, hk'w, sub_self]
     have hτdiff : (S.map (τ m')).hom (w - k') ∈
@@ -424,7 +424,7 @@ factoring the depth-one quotient comes from the sections supported in `T`. -/
 theorem mem_range_stalk_supportedImageMap_of_comp_eq_zero (y : X) {n k : ℕ} (h : n ≤ k)
     (g : F.obj.obj (op n) ⟶ improvedQuotient F T hT n k)
     (hg : F.obj.map (homOfLE h).op ≫ g =
-      toDepthOneQuotient X T hT (F.obj.obj (op k)) ≫ improvedQuotientProj F T hT n k)
+      AlgebraicGeometry.toDepthOneQuotient X T hT (F.obj.obj (op k)) ≫ improvedQuotientProj F T hT n k)
     (v : (modulesStalkFunctor X y).obj (F.obj.obj (op n)))
     (hv : ((modulesStalkFunctor X y).map g).hom v = 0) :
     v ∈ LinearMap.range ((modulesStalkFunctor X y).map (supportedImageMap F T hT h)).hom := by
@@ -437,19 +437,19 @@ theorem mem_range_stalk_supportedImageMap_of_comp_eq_zero (y : X) {n k : ℕ} (h
 
 /-- The `n`-th depth-one quotient is annihilated by `ℐ^{n+1}`. -/
 private theorem idealPowerMultiple_depthOneQuotient_eq_bot (n : ℕ) :
-    idealPowerMultiple I (n + 1) (depthOneQuotient X T hT (F.obj.obj (op n))) = ⊥ := by
+    idealPowerMultiple I (n + 1) (AlgebraicGeometry.depthOneQuotient X T hT (F.obj.obj (op n))) = ⊥ := by
   have : (F.obj.obj (op n)).IsQuasicoherent := F.property.isQuasicoherent n
-  have : (depthOneQuotient X T hT (F.obj.obj (op n))).IsCoherent :=
-    (depthOneQuotient_spec X T hT (F.obj.obj (op n))).1
-  have : (depthOneQuotient X T hT (F.obj.obj (op n))).IsQuasicoherent :=
+  have : (Root.SheafOfModules.IsCoherent (AlgebraicGeometry.depthOneQuotient X T hT (F.obj.obj (op n)))) :=
+    (AlgebraicGeometry.depthOneQuotient_spec X T hT (F.obj.obj (op n))).1
+  have : (AlgebraicGeometry.depthOneQuotient X T hT (F.obj.obj (op n))).IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent _).1
-  have := (depthOneQuotient_spec X T hT (F.obj.obj (op n))).2.1
-  exact idealPowerMultiple_eq_bot_of_epi I (n + 1) (toDepthOneQuotient X T hT (F.obj.obj (op n)))
+  have := (AlgebraicGeometry.depthOneQuotient_spec X T hT (F.obj.obj (op n))).2.1
+  exact idealPowerMultiple_eq_bot_of_epi I (n + 1) (AlgebraicGeometry.toDepthOneQuotient X T hT (F.obj.obj (op n)))
     (F.property.idealPowerMultiple_eq_bot n)
 
 /-- The map `ℱ'_m / ℐ^{n+1} ℱ'_m → ℱ'_n` induced by the transition map, for `n ≤ m`. -/
 private def improvedQuotientToDepthOne {n m : ℕ} (h : n ≤ m) :
-    improvedQuotient F T hT n m ⟶ depthOneQuotient X T hT (F.obj.obj (op n)) :=
+    improvedQuotient F T hT n m ⟶ AlgebraicGeometry.depthOneQuotient X T hT (F.obj.obj (op n)) :=
   eqToHom (completionFunctor_obj X I ((improvedCoherentSystem F T hT).obj (op m)) n) ≫
     cokernel.desc (C := X.Modules) _ (improvedMap T hT F.obj (homOfLE h).op)
       (comp_eq_zero_of_idealPowerMultiple_eq_bot I (n + 1) _
@@ -473,7 +473,7 @@ the transition maps of the diagonal system. -/
 private theorem map_comp_eq_comp_diagonalMap {μ : ℕ → ℕ} (hμ : ∀ n, n ≤ μ n) (hμmono : Monotone μ)
     (φc : ∀ n, F.obj.obj (op n) ⟶ improvedQuotient F T hT n (μ n))
     (hφc : ∀ n, F.obj.map (homOfLE (hμ n)).op ≫ φc n =
-      toDepthOneQuotient X T hT (F.obj.obj (op (μ n))) ≫ improvedQuotientProj F T hT n (μ n))
+      AlgebraicGeometry.toDepthOneQuotient X T hT (F.obj.obj (op (μ n))) ≫ improvedQuotientProj F T hT n (μ n))
     {n n' : ℕ} (h : n ≤ n') :
     F.obj.map (homOfLE h).op ≫ φc n = φc n' ≫ diagonalMap F T hT hμmono h := by
   have := F.property.epi_map (hμ n')
@@ -508,10 +508,10 @@ private theorem comp_improvedQuotientToDepthOne_eq_toDepthOneQuotient {μ : ℕ 
     (hμ : ∀ n, n ≤ μ n)
     (φc : ∀ n, F.obj.obj (op n) ⟶ improvedQuotient F T hT n (μ n))
     (hφc : ∀ n, F.obj.map (homOfLE (hμ n)).op ≫ φc n =
-      toDepthOneQuotient X T hT (F.obj.obj (op (μ n))) ≫ improvedQuotientProj F T hT n (μ n))
+      AlgebraicGeometry.toDepthOneQuotient X T hT (F.obj.obj (op (μ n))) ≫ improvedQuotientProj F T hT n (μ n))
     (n : ℕ) :
     φc n ≫ improvedQuotientToDepthOne F T hT (hμ n) =
-      toDepthOneQuotient X T hT (F.obj.obj (op n)) := by
+      AlgebraicGeometry.toDepthOneQuotient X T hT (F.obj.obj (op n)) := by
   have := F.property.epi_map (hμ n)
   apply (cancel_epi (F.obj.map (homOfLE (hμ n)).op)).mp
   rw [reassoc_of% (hφc n), improvedQuotientProj_comp_improvedQuotientToDepthOne,
@@ -522,8 +522,8 @@ private theorem comp_improvedQuotientToDepthOne_eq_toDepthOneQuotient {μ : ℕ 
 private theorem idealPowerMultiple_kernel_eq_bot_of_fac {n k : ℕ} (h : n ≤ k)
     (g : F.obj.obj (op n) ⟶ improvedQuotient F T hT n k)
     (hg : F.obj.map (homOfLE h).op ≫ g =
-      toDepthOneQuotient X T hT (F.obj.obj (op k)) ≫ improvedQuotientProj F T hT n k) (c : ℕ)
-    (hann : ∀ y : X, ∀ a ∈ IdealSheafData.stalk I y ^ c,
+      AlgebraicGeometry.toDepthOneQuotient X T hT (F.obj.obj (op k)) ≫ improvedQuotientProj F T hT n k) (c : ℕ)
+    (hann : ∀ y : X, ∀ a ∈ AlgebraicGeometry.IdealSheafData.stalk I y ^ c,
       ∀ v ∈ LinearMap.range ((modulesStalkFunctor X y).map (supportedImageMap F T hT h)).hom,
         a • v = 0) :
     idealPowerMultiple I c (kernel g) = ⊥ := by
@@ -561,7 +561,7 @@ theorem exists_coherentAdicSystem_improvement (hTY : T ⊆ I.support)
     ∃ (μ : ℕ → ℕ) (hμ : ∀ n, n ≤ μ n) (hμmono : Monotone μ)
       (G : Stacks.Coherent.CoherentAdicSystems I) (φ : F ⟶ G)
       (ψ : G.obj ⟶ improvedSystem T hT F.obj)
-      (π : ∀ m, depthOneQuotient X T hT (F.obj.obj (op (μ m))) ⟶ G.obj.obj (op m)),
+      (π : ∀ m, AlgebraicGeometry.depthOneQuotient X T hT (F.obj.obj (op (μ m))) ⟶ G.obj.obj (op m)),
       φ.hom ≫ ψ = toImprovedSystem T hT F.obj ∧
       (∀ m, π m ≫ ψ.app (op m) = improvedMap T hT F.obj (homOfLE (hμ m)).op) ∧
       (∀ {m m' : ℕ} (h : m ≤ m'), improvedMap T hT F.obj (homOfLE (hμmono h)).op ≫ π m =
@@ -575,8 +575,8 @@ theorem exists_coherentAdicSystem_improvement (hTY : T ⊆ I.support)
       (fun y => hstab n _ _ (hμmono (Nat.le_succ n)) y)
   let G : Stacks.Coherent.CoherentAdicSystems I :=
     ⟨diagonalSystem F T hT hμmono, isCoherentAdicSystem_diagonalSystem F T hT hiso⟩
-  let τ := fun k => toDepthOneQuotient X T hT (F.obj.obj (op k))
-  have hτepi : ∀ k, Epi (τ k) := fun k => (depthOneQuotient_spec X T hT (F.obj.obj (op k))).2.1
+  let τ := fun k => AlgebraicGeometry.toDepthOneQuotient X T hT (F.obj.obj (op k))
+  have hτepi : ∀ k, Epi (τ k) := fun k => (AlgebraicGeometry.depthOneQuotient_spec X T hT (F.obj.obj (op k))).2.1
   have hφex : ∀ n, ∃ g : F.obj.obj (op n) ⟶ G.obj.obj (op n),
       F.obj.map (homOfLE (hμ n)).op ≫ g = τ (μ n) ≫ improvedQuotientProj F T hT n (μ n) :=
     fun n => Stacks.Coherent.exists_coherentAdicSystemDesc I F n (μ n) (hμ n)

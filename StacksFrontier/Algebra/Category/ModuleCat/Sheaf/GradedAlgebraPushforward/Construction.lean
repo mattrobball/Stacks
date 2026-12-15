@@ -39,7 +39,7 @@ and its multiplication and unit are induced by those of the original algebra.
 
 open CategoryTheory CategoryTheory.Limits
 
-open AlgebraicGeometry Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
+open _root_.Stacks.AlgebraicGeometry Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace Stacks.Sheaves.GradedAlgebraPushforward
 
@@ -311,9 +311,9 @@ public theorem pushedSectionEquiv_map
     (x : (f.pushforwardModules.obj M).val.obj U) :
     pushedSectionEquiv f N U ((f.pushforwardModules.map g).val.app U x) =
       pushedSectionEquiv f M U x ≫
-        (Sheaf.moduleSheafFunctor
+        (CategoryTheory.Sheaf.moduleSheafFunctor
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)).map g :=
   transposedSectionEquiv_comp f U
-    ((Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)).map g) x
+    ((CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)).map g) x
 
 end Stacks.Sheaves.GradedAlgebraPushforward

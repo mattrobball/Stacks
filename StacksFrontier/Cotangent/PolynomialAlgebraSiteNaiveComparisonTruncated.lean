@@ -47,9 +47,10 @@ onto `B`, so `(𝒥 ⊗_𝒪 B̲)(P_•)` is the simplicial conormal module `n �
 `1` by `Stacks.Cotangent.isLE_conormalComplex`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicTopology Simplicial
 open scoped TensorProduct
 
 universe u
@@ -57,17 +58,18 @@ universe u
 /-! ### `B ⊗_P J = J/J²` for a surjection -/
 
 namespace Algebra.Extension
+open scoped _root_.Algebra _root_.Algebra.Extension
 
 variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] (E : Algebra.Extension.{u} R S)
 
 /-- The map `S ⊗_P J → J/J²`, `s ⊗ j ↦ s · [j]`, for an extension `P → S` with kernel `J`. -/
 def tensorKerToCotangent : S ⊗[E.Ring] E.ker →ₗ[S] E.Cotangent :=
-  (Cotangent.mk (P := E)).liftBaseChange S
+  (_root_.Algebra.Extension.Cotangent.mk (P := E)).liftBaseChange S
 
 /-- `tensorKerToCotangent` sends `s ⊗ j` to `s · [j]`. -/
 @[simp]
 theorem tensorKerToCotangent_tmul (s : S) (j : E.ker) :
-    E.tensorKerToCotangent (s ⊗ₜ j) = s • Cotangent.mk j :=
+    (Extension.tensorKerToCotangent E (s ⊗ₜ j)) = s • _root_.Algebra.Extension.Cotangent.mk j :=
   rfl
 
 /-- The `P`-linear map `J/J² → S ⊗_P J`, `[j] ↦ 1 ⊗ j`, well defined because `J` acts by zero
@@ -81,39 +83,40 @@ def cotangentToTensorKerAux : E.ker.Cotangent →ₗ[E.Ring] S ⊗[E.Ring] E.ker
 
 /-- The map `J/J² → S ⊗_P J`, `[j] ↦ 1 ⊗ j`. -/
 def cotangentToTensorKer (c : E.Cotangent) : S ⊗[E.Ring] E.ker :=
-  E.cotangentToTensorKerAux c.val
+  (Extension.cotangentToTensorKerAux E c.val)
 
 /-- `cotangentToTensorKer` is a left inverse of `tensorKerToCotangent`. -/
 theorem cotangentToTensorKer_tensorKerToCotangent (t : S ⊗[E.Ring] E.ker) :
-    E.cotangentToTensorKer (E.tensorKerToCotangent t) = t := by
+    (Extension.cotangentToTensorKer E ((Extension.tensorKerToCotangent E t))) = t := by
   induction t using TensorProduct.inductionOn with
   | tmul s j =>
     rw [tensorKerToCotangent_tmul]
-    change E.cotangentToTensorKerAux (s • Cotangent.mk j).val = _
-    rw [Cotangent.val_smul, map_smul, Cotangent.val_mk]
+    change (Extension.cotangentToTensorKerAux E (s • _root_.Algebra.Extension.Cotangent.mk j).val) = _
+    rw [_root_.Algebra.Extension.Cotangent.val_smul, map_smul, _root_.Algebra.Extension.Cotangent.val_mk]
     change E.σ s • Ideal.Cotangent.lift _ _ (Ideal.toCotangent _ j) = _
     rw [Ideal.Cotangent.lift_toCotangent]
     change E.σ s • ((1 : S) ⊗ₜ[E.Ring] j) = _
     rw [TensorProduct.smul_tmul', Algebra.smul_def, mul_one, E.algebraMap_σ]
   | add x y hx hy =>
-    change E.cotangentToTensorKerAux (E.tensorKerToCotangent (x + y)).val = x + y
+    change (Extension.cotangentToTensorKerAux E ((Extension.tensorKerToCotangent E (x + y))).val) = x + y
     rw [map_add]
-    change E.cotangentToTensorKerAux ((E.tensorKerToCotangent x).val +
-      (E.tensorKerToCotangent y).val) = x + y
+    change (Extension.cotangentToTensorKerAux E (((Extension.tensorKerToCotangent E x)).val +
+      ((Extension.tensorKerToCotangent E y)).val)) = x + y
     rw [map_add]
     exact congrArg₂ (· + ·) hx hy
 
 /-- **`S ⊗_P J = J/J²`** for an extension `P → S` with kernel `J`: the sheaf `𝒥 ⊗_𝒪 B̲` of
 Remark 08R7 has sections `J/J²` at every surjective augmentation. -/
 def tensorKerEquivCotangent : S ⊗[E.Ring] E.ker ≃ₗ[S] E.Cotangent :=
-  LinearEquiv.ofBijective E.tensorKerToCotangent
-    ⟨Function.LeftInverse.injective E.cotangentToTensorKer_tensorKerToCotangent, fun c => by
-      obtain ⟨j, rfl⟩ := Cotangent.mk_surjective c
+  LinearEquiv.ofBijective (Extension.tensorKerToCotangent E)
+    ⟨Function.LeftInverse.injective (Extension.cotangentToTensorKer_tensorKerToCotangent E), fun c => by
+      obtain ⟨j, rfl⟩ := _root_.Algebra.Extension.Cotangent.mk_surjective c
       exact ⟨(1 : S) ⊗ₜ j, by rw [tensorKerToCotangent_tmul, one_smul]⟩⟩
 
 end Algebra.Extension
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 open Stacks.CategoryHomology Stacks.Cotangent
 
@@ -322,3 +325,4 @@ def conormalComplexToTruncGECotangentComplex (U : polynomialSite A B) :
 end CommAlgCat
 
 end
+end Stacks

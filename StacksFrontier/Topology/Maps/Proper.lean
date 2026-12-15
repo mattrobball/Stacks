@@ -34,6 +34,7 @@ The fibre product `Z ×_Y X` is Mathlib's `Function.Pullback g f`, the subspace
 
 @[expose] public section
 
+namespace Stacks
 open Function Topology
 
 namespace StacksDraft.Topology
@@ -80,7 +81,7 @@ private theorem isClosedMap_prodMap_swap {A B C D : Type*} [TopologicalSpace A]
   ((Homeomorph.prodComm B D).isClosedMap.comp h).comp (Homeomorph.prodComm C A).isClosedMap
 
 /-- A Mathlib-proper map is Bourbaki-proper, in every universe. -/
-theorem _root_.IsProperMap.isBourbakiProperMap (h : _root_.IsProperMap f) :
+theorem _root_.Stacks.IsProperMap.isBourbakiProperMap (h : _root_.IsProperMap f) :
     IsBourbakiProperMap.{u, v, w} f := by
   intro Z _
   exact isClosedMap_prodMap_swap (h.universally_closed Z)
@@ -90,7 +91,7 @@ Bourbaki-properness. Compare `isProperMap_iff_universally_closed`, which is the 
 with the two factors of the product interchanged. -/
 theorem isProperMap_iff_isBourbakiProperMap :
     _root_.IsProperMap f ↔ Continuous f ∧ IsBourbakiProperMap.{u, v, u} f := by
-  refine ⟨fun h => ⟨h.continuous, h.isBourbakiProperMap⟩, fun ⟨hf, h⟩ => ?_⟩
+  refine ⟨fun h => ⟨h.continuous, (IsProperMap.isBourbakiProperMap h)⟩, fun ⟨hf, h⟩ => ?_⟩
   rw [isProperMap_iff_universally_closed]
   refine ⟨hf, fun Z _ => ?_⟩
   exact isClosedMap_prodMap_swap (h Z)
@@ -103,7 +104,7 @@ continuous `g : Z → Y` the base change `Z ×_Y X → Z` is a closed map. Mathl
 product `Z ×_Y X` is the preimage of the graph of `g` in `Z × X`, and the image of a closed
 subset `C` of it under the first projection is the preimage of the closed set
 `Prod.map id f '' C` under `z ↦ (z, g z)`. -/
-theorem _root_.IsProperMap.isUniversallyClosedMap (h : _root_.IsProperMap f) :
+theorem _root_.Stacks.IsProperMap.isUniversallyClosedMap (h : _root_.IsProperMap f) :
     IsUniversallyClosedMap.{u, v, w} f := by
   intro Z _ g hg s hs
   obtain ⟨C, hC, rfl⟩ := isClosed_induced_iff.1 hs
@@ -117,7 +118,7 @@ theorem _root_.IsProperMap.isUniversallyClosedMap (h : _root_.IsProperMap f) :
       obtain ⟨rfl, hfx⟩ := Prod.ext_iff.1 heq
       exact ⟨⟨(z', x), hfx.symm⟩, hmem, rfl⟩
   rw [himg]
-  exact (h.isBourbakiProperMap Z C hC).preimage (continuous_id.prodMk hg)
+  exact ((IsProperMap.isBourbakiProperMap h Z C hC)).preimage (continuous_id.prodMk hg)
 
 /-- A continuous map which is universally closed in the sense of Stacks 005O (4) is proper in
 the sense of Mathlib's `IsProperMap`: base changing along the second projection `Z × Y → Y`
@@ -154,7 +155,7 @@ Stacks 005O (5) is stated as `IsSeparatedMap f ∧ IsProperMap f`. -/
 theorem isSeparatedMap_and_isUniversallyClosedMap_iff (hf : Continuous f) :
     IsSeparatedMap f ∧ IsUniversallyClosedMap.{u, v, max u v} f ↔
       IsSeparatedMap f ∧ _root_.IsProperMap f :=
-  and_congr_right fun _ => ⟨fun h => h.isProperMap hf, fun h => h.isUniversallyClosedMap⟩
+  and_congr_right fun _ => ⟨fun h => h.isProperMap hf, fun h => (IsProperMap.isUniversallyClosedMap h)⟩
 
 /-- **Stacks 08YD.** A continuous map from a quasi-compact space to a Hausdorff space is
 universally closed (Stacks 005O (4)). Mathlib supplies the two halves of the argument:
@@ -165,7 +166,7 @@ fibre-product form. -/
 @[stacks 08YD]
 theorem isUniversallyClosedMap_of_compactSpace [CompactSpace X] [T2Space Y]
     (hf : Continuous f) : IsUniversallyClosedMap.{u, v, w} f :=
-  hf.isProperMap.isUniversallyClosedMap
+  (IsProperMap.isUniversallyClosedMap hf.isProperMap)
 
 /-! ### Universally closed maps are closed -/
 
@@ -205,3 +206,4 @@ theorem IsUniversallyClosedMap.isClosedMap (hf : Continuous f)
   exact h Y id continuous_id _ ((isClosedEmbedding_graphPullback hf).isClosedMap _ hs)
 
 end StacksDraft.Topology
+end Stacks

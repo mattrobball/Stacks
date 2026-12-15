@@ -70,7 +70,7 @@ immersion, hence locally quasi-finite. This is the hypothesis that
 `Stacks.Chow.flatPullback` along `U.ι` takes. -/
 theorem relativeDimension_opensι {X : Scheme.{u}} (U : X.Opens) :
     AlgebraicGeometry.RelativeDimension U.ι 0 :=
-  (locallyQuasiFinite_iff_relativeDimension_zero _).mp inferInstance
+  (AlgebraicGeometry.locallyQuasiFinite_iff_relativeDimension_zero _).mp inferInstance
 
 /-- The inverse image along an open immersion `j : U ⟶ X` of the reduced closure of `j z` is the
 reduced closure of `z`.
@@ -85,7 +85,7 @@ theorem comap_integralComponentAt_of_isOpenImmersion {U X : Scheme.{u}} (j : U �
     (integralComponentAt (j.base z)).comap j = integralComponentAt z := by
   set I : U.IdealSheafData := integralComponentAt z with hI
   set J : X.IdealSheafData := integralComponentAt (j.base z) with hJ
-  set p : pullback j J.subschemeι ⟶ U := pullback.fst j J.subschemeι with hp
+  set p : Limits.pullback j J.subschemeι ⟶ U := pullback.fst j J.subschemeι with hp
   have hqopen : IsOpenImmersion (pullback.snd j J.subschemeι) := inferInstance
   have hpclosed : IsClosedImmersion p := inferInstance
   have hpre : j.base ⁻¹' closure ({j.base z} : Set X) = closure ({z} : Set U) := by
@@ -100,20 +100,20 @@ theorem comap_integralComponentAt_of_isOpenImmersion {U X : Scheme.{u}} (j : U �
     apply SetLike.coe_injective
     simpa [hI, hJ, integralComponentAt, Closeds.coe_preimage,
       Scheme.IdealSheafData.coe_support_vanishingIdeal] using hpre
-  have hJred : IsReduced J.subscheme :=
-    Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
-  have hpullred : IsReduced (pullback j J.subschemeι) :=
+  have hJred : AlgebraicGeometry.IsReduced J.subscheme :=
+    AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+  have hpullred : AlgebraicGeometry.IsReduced (Limits.pullback j J.subschemeι) :=
     isReduced_of_isOpenImmersion (pullback.snd j J.subschemeι)
   have hkeq : p.ker = (p.ker.subschemeι).ker := by simp
   have hliftiso : IsIso (IsClosedImmersion.lift p p.ker.subschemeι hkeq.le) :=
     IsClosedImmersion.isIso_lift p p.ker.subschemeι hkeq
-  have hkerred : IsReduced p.ker.subscheme :=
+  have hkerred : AlgebraicGeometry.IsReduced p.ker.subscheme :=
     isReduced_of_isOpenImmersion (asIso (IsClosedImmersion.lift p p.ker.subschemeι hkeq.le)).hom
-  have hIred : IsReduced I.subscheme :=
-    Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+  have hIred : AlgebraicGeometry.IsReduced I.subscheme :=
+    AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
   have hIeq : p.ker = I :=
-    (Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme p.ker I.support hsupp).trans
-      (Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme I I.support rfl).symm
+    (AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme p.ker I.support hsupp).trans
+      (AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme I I.support rfl).symm
   exact hker.symm.trans hIeq
 
 /-- **Stacks 02QU.** A point of an open subscheme `U ⊆ X` occurs with multiplicity one in the
@@ -125,7 +125,7 @@ theorem flatPullbackWeight_opensι (C : ChowSituation.{u}) {X : Scheme.{u}} (f :
     (hz : relativeDimension C.dimensionFunction f (U.ι.base z) = j) :
     flatPullbackWeight C (U.ι ≫ f) U.ι j z = 1 := by
   have hcomap := comap_integralComponentAt_of_isOpenImmersion U.ι z
-  have hint : IsIntegral (integralComponentAt z).subscheme := isIntegral_integralComponentAt z
+  have hint : AlgebraicGeometry.IsIntegral (integralComponentAt z).subscheme := isIntegral_integralComponentAt z
   have hmem : genericPoint (integralComponentAt z).subscheme ∈
       genericPoints (integralComponentAt z).subscheme :=
     genericPoint_mem_genericPoints _

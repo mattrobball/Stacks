@@ -64,16 +64,18 @@ The glued space depends on a presentation of `X`, which is chosen once and for a
 * [Stacks Project, Tag 0ERT](https://stacks.math.columbia.edu/tag/0ERT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
-  (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+  (E : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
 
 /-! ### The chart bundles are proper and lie in the site -/
 
@@ -141,7 +143,7 @@ theorem isPullback_projectiveBundlePresentation (X : AlgebraicSpaces B S hS) :
 /-- The presenting chart is surjective. -/
 theorem surjective_projectiveBundlePresentation (X : AlgebraicSpaces B S hS) :
     MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
       (presentationChart (projectiveBundlePresentation X)).obj.hom :=
   (projectiveBundlePresentation X).surjective
 
@@ -193,3 +195,4 @@ theorem isPullback_projectiveBundleProj :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

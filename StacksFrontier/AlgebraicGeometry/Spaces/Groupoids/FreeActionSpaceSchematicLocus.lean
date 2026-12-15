@@ -89,9 +89,10 @@ rather than the kernel pair of a chart, is
 * [Stacks Project, Tag 071S](https://stacks.math.columbia.edu/tag/071S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -119,11 +120,11 @@ theorem exists_groupCopies (G : Type u) [Finite G] [Nonempty G] (U : BigFppfOver
         Surjective ((BigFppfOver.toScheme B S hS).map fold) := by
   classical
   set Y : G → Scheme.{u} := fun _ => (BigFppfOver.toScheme B S hS).obj U with hYdef
-  have hZsize : (∐ Y).size < B.cutoff := by
-    refine (schemeSize_coproduct_le Y ((BigFppfOver.toScheme B S hS).obj U).size
+  have hZsize : (AlgebraicGeometry.Scheme.size (∐ Y)) < B.cutoff := by
+    refine (schemeSize_coproduct_le Y (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U))
       (Scheme.aleph0_le_size _) ?_ fun _ => le_rfl).trans_lt U.left.property
     exact Cardinal.mk_le_aleph0.trans (Scheme.aleph0_le_size _)
-  set τ : (∐ Y) ⟶ S := Sigma.desc fun _ => B.inclusion.map U.hom with hτdef
+  set τ : (∐ Y) ⟶ S := Limits.Sigma.desc fun _ => B.inclusion.map U.hom with hτdef
   set W : BigFppfOver B S hS := Over.mk (B.inclusion.preimage
     (X := B.obj hZsize) (Y := B.obj hS)
     (show B.inclusion.obj (B.obj hZsize) ⟶ B.inclusion.obj (B.obj hS) from τ)) with hWdef
@@ -134,9 +135,9 @@ theorem exists_groupCopies (G : Type u) [Finite G] [Nonempty G] (U : BigFppfOver
     rw [hWhom, hτdef, Sigma.ι_comp_desc]
   choose incl hinclmap using hincl
   have hfold : ∃ ψ : W ⟶ U, (BigFppfOver.toScheme B S hS).map ψ =
-      Sigma.desc fun _ : G => 𝟙 ((BigFppfOver.toScheme B S hS).obj U) := by
+      Limits.Sigma.desc fun _ : G => 𝟙 ((BigFppfOver.toScheme B S hS).obj U) := by
     refine BigFppfOver.exists_hom_of_comp_eq B S hS (X := W) (Y := U)
-      (Sigma.desc fun _ : G => 𝟙 ((BigFppfOver.toScheme B S hS).obj U)) ?_
+      (Limits.Sigma.desc fun _ : G => 𝟙 ((BigFppfOver.toScheme B S hS).obj U)) ?_
     rw [hWhom, hτdef]
     refine Sigma.hom_ext _ _ fun g => ?_
     rw [← Category.assoc, Sigma.ι_comp_desc, Sigma.ι_comp_desc, Category.id_comp]
@@ -158,7 +159,7 @@ theorem exists_groupCopies (G : Type u) [Finite G] [Nonempty G] (U : BigFppfOver
     exact Stacks.Morphisms.isFiniteLocallyFree_sigmaDesc _
       fun _ => Stacks.Morphisms.isFiniteLocallyFree_id _
   · rw [hfoldmap]
-    have _ : IsSplitEpi (Sigma.desc fun _ : G => 𝟙 ((BigFppfOver.toScheme B S hS).obj U)) :=
+    have _ : IsSplitEpi (Limits.Sigma.desc fun _ : G => 𝟙 ((BigFppfOver.toScheme B S hS).obj U)) :=
       ⟨⟨⟨Sigma.ι Y (Classical.arbitrary G), by rw [Sigma.ι_comp_desc]⟩⟩⟩
     exact surjective_of_isSplitEpi _
 
@@ -240,7 +241,7 @@ theorem hom_ext_of_comp_fold_of_app
       rw [smul_right_cancel_of_nonempty B S hS G X hfree (not_isEmpty_iff.mp hempty) _ hsmul]
   refine BigFppfOver.hom_ext_of_openCover
     (W := fun p : G × G =>
-      pullback (pullback.fst r (incl p.1)) (pullback.fst r' (incl p.2)))
+      Limits.pullback (pullback.fst r (incl p.1)) (pullback.fst r' (incl p.2)))
     (fun p => pullback.fst _ _ ≫ pullback.fst r (incl p.1))
     (fun p => ?_) (fun z => ?_) (fun p => ?_)
   · rw [Functor.map_comp]
@@ -517,3 +518,4 @@ end Quotient
 end AlgebraicGeometry.Space
 
 end
+end Stacks

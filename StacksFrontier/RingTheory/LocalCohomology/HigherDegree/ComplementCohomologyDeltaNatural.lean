@@ -70,7 +70,7 @@ The natural isomorphism is obtained from the transformation by
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
 open Stacks.Cohomology.SectionsWithSupport
 open Stacks.LocalCohomologyTilde
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

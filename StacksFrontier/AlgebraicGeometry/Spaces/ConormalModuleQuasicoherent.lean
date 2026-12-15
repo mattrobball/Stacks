@@ -29,15 +29,17 @@ inverse image along `i` of the kernel ideal sheaf `𝓘 ⊆ 𝒪_X`.  This file 
 * [Stacks Project, Tag 03DO](https://stacks.math.columbia.edu/tag/03DO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {Z X : AlgebraicSpaces B S hS}
 
@@ -46,7 +48,7 @@ quasi-coherent.**  For `i : Z ⟶ X` quasi-compact, the degree-one piece `i^*�
 algebra of Stacks 09RN is a quasi-coherent `𝒪_Z`-module. -/
 theorem isQuasicoherentOnSite_conormalAlgebra_piece_one (i : Z ⟶ X)
     (hi : IsQuasiCompact B S hS i.hom) :
-    ((conormalAlgebra B S hS i).piece 1).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite ((conormalAlgebra B S hS i).piece 1)) := by
   rw [conormalAlgebra_piece_one]
   exact isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS i _
     (isQuasicoherentOnSite_kernelIdealSheaf B S hS i hi)
@@ -54,3 +56,4 @@ theorem isQuasicoherentOnSite_conormalAlgebra_piece_one (i : Z ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

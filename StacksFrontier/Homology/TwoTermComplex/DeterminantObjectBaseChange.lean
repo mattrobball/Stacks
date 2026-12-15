@@ -48,10 +48,11 @@ ambient algebra structure have different `smul` fields and are not definitionall
 * [Stacks Project, Lemma 36.39.1 (Tag 0FJX)](https://stacks.math.columbia.edu/tag/0FJX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex.DerivedExtensionScalars
-open scoped TensorProduct
+open _root_.CategoryTheory CochainComplex.DerivedExtensionScalars
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -172,3 +173,4 @@ theorem detBaseChange_one_tmul_delta
 end TwoTermDeterminant
 
 end
+end Stacks

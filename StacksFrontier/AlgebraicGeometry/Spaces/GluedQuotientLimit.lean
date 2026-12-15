@@ -65,7 +65,7 @@ namespace CategoryTheory.Limits
 /-- **A commutative square of presheaves is cartesian when it has unique lifts against
 representable presheaves.** Limits of presheaves are computed objectwise, and an element of a
 presheaf at `Y` is a morphism from the presheaf represented by `Y`. -/
-theorem isPullback_of_yoneda_lifts {C : Type*} [Category.{v} C] {P Q R T : Cᵒᵖ ⥤ Type v}
+theorem _root_.Stacks.CategoryTheory.Limits.isPullback_of_yoneda_lifts {C : Type*} [Category.{v} C] {P Q R T : Cᵒᵖ ⥤ Type v}
     {t : P ⟶ Q} {l : P ⟶ R} {r : Q ⟶ T} {b : R ⟶ T} (w : t ≫ r = l ≫ b)
     (huniq : ∀ (Y : C) (x y : yoneda.obj Y ⟶ P), x ≫ t = y ≫ t → x ≫ l = y ≫ l → x = y)
     (hex : ∀ (Y : C) (a : yoneda.obj Y ⟶ Q) (c : yoneda.obj Y ⟶ R), a ≫ r = c ≫ b →
@@ -91,45 +91,45 @@ end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-local notation "F" => BigFppfOver.toScheme B S hS
+local notation "F" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
 
-attribute [local instance] hasSheafify_bigFppfOver
+attribute [local instance] Stacks.AlgebraicGeometry.hasSheafify_bigFppfOver
 
 namespace OpenKernelPairExtension
 
-variable {X X' X'' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V W V' W' V'' W'' : BigFppfOver B S hS}
+variable {X X' X'' : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V W V' W' V'' W'' : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
 
 /-- The quotient of an extended relation is an fppf sheaf. -/
-theorem isSheaf_quotient (E : OpenKernelPairExtension B S hS X V W) :
-    Presheaf.IsSheaf (BigFppfOver.topology B S hS) E.quotient :=
-  (quotientSheaf (BigFppfOver.topology B S hS) (Over.post (X := B.obj hS) B.inclusion)
-    (relation B S hS E.s E.t)).property
+theorem _root_.Stacks.AlgebraicGeometry.Space.OpenKernelPairExtension.isSheaf_quotient (E : Stacks.AlgebraicGeometry.Space.OpenKernelPairExtension B S hS X V W) :
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) E.quotient :=
+  (quotientSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post (X := B.obj hS) B.inclusion)
+    (Stacks.AlgebraicGeometry.Space.relation B S hS E.s E.t)).property
 
 namespace Transition
 
-variable {E : OpenKernelPairExtension B S hS X V W} {E' : OpenKernelPairExtension B S hS X' V' W'}
-  {E'' : OpenKernelPairExtension B S hS X'' V'' W''}
+variable {E : Stacks.AlgebraicGeometry.Space.OpenKernelPairExtension B S hS X V W} {E' : Stacks.AlgebraicGeometry.Space.OpenKernelPairExtension B S hS X' V' W'}
+  {E'' : Stacks.AlgebraicGeometry.Space.OpenKernelPairExtension B S hS X'' V'' W''}
 
 /-- A transition of an extended relation to itself over the identity of `V` induces the identity
 of the quotient. -/
-theorem φ_eq_id (T : Transition E E) (h : T.v = 𝟙 V) : T.φ = 𝟙 _ := by
-  have e := quotientSheafMap_eq_of_obj_eq (BigFppfOver.topology B S hS)
-    (Over.post (X := B.obj hS) B.inclusion) (relation B S hS E.s E.t) (relation B S hS E.s E.t)
+theorem _root_.Stacks.AlgebraicGeometry.Space.OpenKernelPairExtension.Transition.φ_eq_id (T : Stacks.AlgebraicGeometry.Space.OpenKernelPairExtension.Transition E E) (h : T.v = 𝟙 V) : T.φ = 𝟙 _ := by
+  have e := quotientSheafMap_eq_of_obj_eq (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
+    (Over.post (X := B.obj hS) B.inclusion) (Stacks.AlgebraicGeometry.Space.relation B S hS E.s E.t) (Stacks.AlgebraicGeometry.Space.relation B S hS E.s E.t)
     ((Over.post (X := B.obj hS) B.inclusion).map T.r) (𝟙 _)
     ((Over.post (X := B.obj hS) B.inclusion).map T.v) (𝟙 _) T.post_r_source T.post_r_target
     (by rw [Category.id_comp, Category.comp_id]) (by rw [Category.id_comp, Category.comp_id])
     (by rw [h, CategoryTheory.Functor.map_id])
-  unfold φ
+  unfold Stacks.AlgebraicGeometry.Space.OpenKernelPairExtension.Transition.φ
   rw [e, quotientSheafMap_id]
   rfl
 
 /-- The morphisms of quotients induced by transitions compose along composable transitions of
 the ambient objects. -/
-theorem φ_comp (T₁ : Transition E E') (T₂ : Transition E' E'') (T₃ : Transition E E'')
+theorem _root_.Stacks.AlgebraicGeometry.Space.OpenKernelPairExtension.Transition.φ_comp (T₁ : Stacks.AlgebraicGeometry.Space.OpenKernelPairExtension.Transition E E') (T₂ : Stacks.AlgebraicGeometry.Space.OpenKernelPairExtension.Transition E' E'') (T₃ : Stacks.AlgebraicGeometry.Space.OpenKernelPairExtension.Transition E E'')
     (h : T₁.v ≫ T₂.v = T₃.v) : T₁.φ ≫ T₂.φ = T₃.φ := by
-  unfold φ
+  unfold Stacks.AlgebraicGeometry.Space.OpenKernelPairExtension.Transition.φ
   change (quotientSheafMap _ _ _ _ _ _ _ _ ≫ quotientSheafMap _ _ _ _ _ _ _ _).hom = _
   rw [quotientSheafMap_comp]
   exact congrArg InducedCategory.Hom.hom (quotientSheafMap_eq_of_obj_eq _ _ _ _ _ _ _ _ _ _ _ _
@@ -141,99 +141,99 @@ end OpenKernelPairExtension
 
 namespace ElementaryChart
 
-variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V : BigFppfOver B S hS}
+variable {X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
 
 /-- **A stage system with `V` as the limit of its ambient objects.** A stage system
 (`AlgebraicGeometry.Space.ElementaryChart.StageSystem`) whose transition morphisms of the
 ambient objects `V_i` are the identity at `i ≤ i`, compose, are affine morphisms of schemes, and
 exhibit `V` as their limit: compatible morphisms to the `V_i` beyond any given stage come from a
 morphism to `V`. -/
-structure LimitStageSystem (C : ElementaryChart X V) (I : Type u) [Preorder I] extends
+structure _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.LimitStageSystem (C : Stacks.AlgebraicGeometry.Space.ElementaryChart X V) (I : Type u) [Preorder I] extends
     C.StageSystem I where
   v_refl : ∀ i, (T (le_refl i)).v = 𝟙 _
   v_trans : ∀ {i i' i'' : I} (h : i ≤ i') (h' : i' ≤ i''),
     (T h').v ≫ (T h).v = (T (h.trans h')).v
   isAffineHom_v : ∀ {i i' : I} (h : i ≤ i'), _root_.AlgebraicGeometry.IsAffineHom ((F).map (T h).v)
-  lift_V : ∀ (i₀ : I) {Y : BigFppfOver B S hS} (x : ∀ i, i₀ ≤ i → (Y ⟶ Vi i)),
+  lift_V : ∀ (i₀ : I) {Y : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (x : ∀ i, i₀ ≤ i → (Y ⟶ Vi i)),
     (∀ i i' (hi : i₀ ≤ i) (hi' : i₀ ≤ i') (h : i ≤ i'), x i' hi' ≫ (T h).v = x i hi) →
     ∃ y : Y ⟶ V, ∀ i (hi : i₀ ≤ i), y ≫ (M i).v = x i hi
 
 namespace LimitStageSystem
 
-variable {C : ElementaryChart X V} {I : Type u} [Preorder I] (D : C.LimitStageSystem I)
+variable {C : Stacks.AlgebraicGeometry.Space.ElementaryChart X V} {I : Type u} [Preorder I] (D : C.LimitStageSystem I)
 
 /-- **Step (a) of Stacks 07SU.** The quotients `X_i = V_i/R_i` form an inverse system. -/
-noncomputable def diagram : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u where
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.LimitStageSystem.diagram : Iᵒᵖ ⥤ (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u where
   obj i := (D.E i.unop).quotient
   map f := (D.T (leOfHom f.unop)).φ
-  map_id i := OpenKernelPairExtension.Transition.φ_eq_id _ (D.v_refl i.unop)
-  map_comp f g := (OpenKernelPairExtension.Transition.φ_comp _ _ _
+  map_id i := Stacks.AlgebraicGeometry.Space.OpenKernelPairExtension.Transition.φ_eq_id _ (D.v_refl i.unop)
+  map_comp f g := (Stacks.AlgebraicGeometry.Space.OpenKernelPairExtension.Transition.φ_comp _ _ _
     (D.v_trans (leOfHom g.unop) (leOfHom f.unop))).symm
 
 /-- The chart `V_i ⟶ X_i`, with target the stage of the system of quotients. -/
-noncomputable def stageπ (i : I) : yoneda.obj (D.Vi i) ⟶ D.diagram.obj (op i) := (D.E i).π
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.LimitStageSystem.stageπ (i : I) : yoneda.obj (D.Vi i) ⟶ D.diagram.obj (op i) := (D.E i).π
 
 /-- The transition morphism `X_{i'} ⟶ X_i` of the system of quotients, for `i ≤ i'`. -/
-noncomputable def stageφ {i i' : I} (h : i ≤ i') : D.diagram.obj (op i') ⟶ D.diagram.obj (op i) :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.LimitStageSystem.stageφ {i i' : I} (h : i ≤ i') : D.diagram.obj (op i') ⟶ D.diagram.obj (op i) :=
   D.diagram.map (homOfLE h).op
 
 /-- For `i ≤ i'`, the square formed by the charts `V_{i'} ⟶ X_{i'}` and `V_i ⟶ X_i`, the
 transition `V_{i'} ⟶ V_i` and the transition `X_{i'} ⟶ X_i` is cartesian. -/
-theorem isPullback_stageπ {i i' : I} (h : i ≤ i') :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.LimitStageSystem.isPullback_stageπ {i i' : I} (h : i ≤ i') :
     IsPullback (D.stageπ i') (yoneda.map (D.T h).v) (D.stageφ h) (D.stageπ i) :=
   (D.T h).isPullback_π_φ
 
 /-- For `i ≤ i'`, the charts commute with the transition morphisms: `V_{i'} ⟶ X_{i'} ⟶ X_i`
 equals `V_{i'} ⟶ V_i ⟶ X_i`. -/
-theorem stageπ_stageφ {i i' : I} (h : i ≤ i') :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.LimitStageSystem.stageπ_stageφ {i i' : I} (h : i ≤ i') :
     D.stageπ i' ≫ D.stageφ h = yoneda.map (D.T h).v ≫ D.stageπ i :=
   (D.isPullback_stageπ h).w
 
 /-- The relation `R_i` with its target and source maps is the kernel pair of the chart
 `V_i ⟶ X_i`. -/
-theorem isPullback_kernelPair_stageπ (i : I) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.LimitStageSystem.isPullback_kernelPair_stageπ (i : I) :
     IsPullback (yoneda.map (D.E i).t) (yoneda.map (D.E i).s) (D.stageπ i) (D.stageπ i) :=
   (D.E i).isPullback_π
 
 /-- The cone over the system of quotients with vertex `V`. -/
-noncomputable def coneπ : (Functor.const Iᵒᵖ).obj (yoneda.obj V) ⟶ D.diagram where
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.LimitStageSystem.coneπ : (Functor.const Iᵒᵖ).obj (yoneda.obj V) ⟶ D.diagram where
   app i := yoneda.map (D.M i.unop).v ≫ D.stageπ i.unop
   naturality i j f := by
     change 𝟙 _ ≫ yoneda.map (D.M j.unop).v ≫ D.stageπ j.unop =
       (yoneda.map (D.M i.unop).v ≫ D.stageπ i.unop) ≫ D.stageφ (leOfHom f.unop)
-    rw [Category.id_comp, Category.assoc, stageπ_stageφ, ← Category.assoc, ← Functor.map_comp,
+    rw [Category.id_comp, Category.assoc, Stacks.AlgebraicGeometry.Space.ElementaryChart.LimitStageSystem.stageπ_stageφ, ← Category.assoc, ← Functor.map_comp,
       D.comm_v]
 
 /-- The morphism `V ⟶ lim X_i`. -/
-noncomputable def πV : yoneda.obj V ⟶ limit D.diagram :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.LimitStageSystem.πV : yoneda.obj V ⟶ limit D.diagram :=
   limit.lift D.diagram ⟨yoneda.obj V, D.coneπ⟩
 
 /-- The composite of `V ⟶ lim X_i` with the projection to `X_i` is `V ⟶ V_i ⟶ X_i`. -/
 @[reassoc (attr := simp)]
-theorem πV_π (i : I) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.LimitStageSystem.πV_π (i : I) :
     D.πV ≫ limit.π D.diagram (op i) = yoneda.map (D.M i).v ≫ D.stageπ i :=
   limit.lift_π _ _
 
 /-- For `i ≤ i'`, the projection `lim X_i ⟶ X_{i'}` followed by the transition `X_{i'} ⟶ X_i`
 is the projection `lim X_i ⟶ X_i`. -/
 @[reassoc]
-theorem limit_π_stageφ {i i' : I} (h : i ≤ i') :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.LimitStageSystem.limit_π_stageφ {i i' : I} (h : i ≤ i') :
     limit.π D.diagram (op i') ≫ D.stageφ h = limit.π D.diagram (op i) :=
   limit.w D.diagram (homOfLE h).op
 
 /-- **Step (b) of Stacks 07SU: the limit of a cartesian natural transformation is cartesian.**
 The square formed by `V ⟶ lim X_i`, `V ⟶ V_{i₀}`, the projection `lim X_i ⟶ X_{i₀}` and the
 chart `V_{i₀} ⟶ X_{i₀}` is cartesian. -/
-theorem isPullback_πV [IsDirected I (· ≤ ·)] (i₀ : I) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.LimitStageSystem.isPullback_πV [IsDirected I (· ≤ ·)] (i₀ : I) :
     IsPullback D.πV (yoneda.map (D.M i₀).v) (limit.π D.diagram (op i₀)) (D.stageπ i₀) := by
-  refine isPullback_of_yoneda_lifts (by rw [πV_π]) ?_ ?_
+  refine Stacks.CategoryTheory.Limits.isPullback_of_yoneda_lifts (by rw [Stacks.AlgebraicGeometry.Space.ElementaryChart.LimitStageSystem.πV_π]) ?_ ?_
   · intro Y x y h₁ h₂
     obtain ⟨x, rfl⟩ := yoneda.map_surjective x
     obtain ⟨y, rfl⟩ := yoneda.map_surjective y
     congr 1
     refine D.hom_ext_V i₀ _ _ fun i hi ↦ yoneda.map_injective ?_
     refine (D.isPullback_stageπ hi).hom_ext ?_ ?_
-    · simpa only [Category.assoc, πV_π, Functor.map_comp] using
+    · simpa only [Category.assoc, Stacks.AlgebraicGeometry.Space.ElementaryChart.LimitStageSystem.πV_π, Functor.map_comp] using
         congrArg (· ≫ limit.π D.diagram (op i)) h₁
     · rw [← Functor.map_comp, ← Functor.map_comp, Category.assoc, Category.assoc, D.comm_v,
         Functor.map_comp, Functor.map_comp, h₂]
@@ -251,21 +251,21 @@ theorem isPullback_πV [IsDirected I (· ≤ ·)] (i₀ : I) :
       simp only [y, Functor.map_comp, Functor.FullyFaithful.map_preimage, IsPullback.lift_snd]
     obtain ⟨z, hz⟩ := D.lift_V i₀ y fun i i' hi hi' h ↦ yoneda.map_injective (by
       refine (D.isPullback_stageπ hi).hom_ext ?_ ?_
-      · rw [Functor.map_comp, Category.assoc, ← stageπ_stageφ, ← Category.assoc, hy₁,
+      · rw [Functor.map_comp, Category.assoc, ← Stacks.AlgebraicGeometry.Space.ElementaryChart.LimitStageSystem.stageπ_stageφ, ← Category.assoc, hy₁,
           Category.assoc, D.limit_π_stageφ, hy₁]
       · rw [← Functor.map_comp, ← Functor.map_comp, Category.assoc, D.v_trans, hy₂, hy₂])
     refine ⟨yoneda.map z, ?_, ?_⟩
     · refine limit.hom_ext fun j ↦ ?_
       obtain ⟨k, hjk, hk⟩ := directed_of (· ≤ ·) j.unop i₀
       change (yoneda.map z ≫ D.πV) ≫ limit.π D.diagram (op j.unop) = _
-      rw [Category.assoc, πV_π, ← D.comm_v hjk, Functor.map_comp, Category.assoc,
-        ← stageπ_stageφ, ← Category.assoc, ← Functor.map_comp, hz k hk, ← Category.assoc, hy₁,
+      rw [Category.assoc, Stacks.AlgebraicGeometry.Space.ElementaryChart.LimitStageSystem.πV_π, ← D.comm_v hjk, Functor.map_comp, Category.assoc,
+        ← Stacks.AlgebraicGeometry.Space.ElementaryChart.LimitStageSystem.stageπ_stageφ, ← Category.assoc, ← Functor.map_comp, hz k hk, ← Category.assoc, hy₁,
         Category.assoc, D.limit_π_stageφ]
     · rw [← Functor.map_comp, hz i₀ le_rfl]
       simpa only [D.v_refl, Category.comp_id] using hy₂ i₀ le_rfl
 
 /-- A property of the charts `V_i ⟶ X_i` stable under base change passes to `V ⟶ lim X_i`. -/
-private theorem presheaf_πV_of_π [Nonempty I] [IsDirected I (· ≤ ·)]
+private theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.LimitStageSystem.presheaf_πV_of_π [Nonempty I] [IsDirected I (· ≤ ·)]
     (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
     (h : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage P (F))) (D.E i).π) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage P (F))) D.πV := by
@@ -276,35 +276,35 @@ private theorem presheaf_πV_of_π [Nonempty I] [IsDirected I (· ≤ ·)]
   exact MorphismProperty.of_isPullback (D.isPullback_πV i₀).flip (h i₀)
 
 /-- For a nonempty directed index set, the morphism `V ⟶ lim X_i` is surjective. -/
-theorem πV_surjective [Nonempty I] [IsDirected I (· ≤ ·)] :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.LimitStageSystem.πV_surjective [Nonempty I] [IsDirected I (· ≤ ·)] :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Surjective.{u} : MorphismProperty Scheme.{u}) (F))) D.πV :=
   D.presheaf_πV_of_π _ fun i ↦ (D.E i).π_surjective
 
 /-- For a nonempty directed index set, the morphism `V ⟶ lim X_i` is étale. -/
-theorem πV_etale [Nonempty I] [IsDirected I (· ≤ ·)] :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.LimitStageSystem.πV_etale [Nonempty I] [IsDirected I (· ≤ ·)] :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u}) (F))) D.πV :=
   D.presheaf_πV_of_π _ fun i ↦ (D.E i).π_etale
 
 /-- **Step (c) of Stacks 07SU.** The kernel pair of `V ⟶ lim X_i` is the kernel pair
 `R = V ×_X V` of the chart `f : V ⟶ X`. -/
-theorem isPullback_kernelPair [Nonempty I] [IsDirected I (· ≤ ·)]
-    (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.LimitStageSystem.isPullback_kernelPair [Nonempty I] [IsDirected I (· ≤ ·)]
+    (hX : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) X) :
     IsPullback (yoneda.map C.s) (yoneda.map C.t) D.πV D.πV := by
-  refine isPullback_of_yoneda_lifts ?_ ?_ ?_
+  refine Stacks.CategoryTheory.Limits.isPullback_of_yoneda_lifts ?_ ?_ ?_
   · refine limit.hom_ext fun j ↦ ?_
     obtain ⟨ρ, hρt, hρs⟩ := (D.M j.unop).exists_lift_of_eq C.s C.t C.isPullback.w
     change (yoneda.map C.s ≫ D.πV) ≫ limit.π D.diagram (op j.unop) =
       (yoneda.map C.t ≫ D.πV) ≫ limit.π D.diagram (op j.unop)
-    rw [Category.assoc, Category.assoc, πV_π, ← Category.assoc, ← Category.assoc,
+    rw [Category.assoc, Category.assoc, Stacks.AlgebraicGeometry.Space.ElementaryChart.LimitStageSystem.πV_π, ← Category.assoc, ← Category.assoc,
       ← Functor.map_comp, ← Functor.map_comp, ← hρt, ← hρs, Functor.map_comp, Functor.map_comp,
       Category.assoc, Category.assoc, (D.isPullback_kernelPair_stageπ j.unop).w]
   · intro Y x y h₁ h₂
     obtain ⟨x, rfl⟩ := yoneda.map_surjective x
     obtain ⟨y, rfl⟩ := yoneda.map_surjective y
     congr 1
-    exact kernelPair_hom_ext B S hS C.isPullback x y
+    exact Stacks.AlgebraicGeometry.Space.kernelPair_hom_ext B S hS C.isPullback x y
       (yoneda.map_injective (by simpa only [Functor.map_comp] using h₁))
       (yoneda.map_injective (by simpa only [Functor.map_comp] using h₂))
   · intro Y a c h
@@ -314,43 +314,43 @@ theorem isPullback_kernelPair [Nonempty I] [IsDirected I (· ≤ ·)]
         ρ ≫ (D.E i).s = c ≫ (D.M i).v := by
       have hi : yoneda.map (a ≫ (D.M i).v) ≫ D.stageπ i =
           yoneda.map (c ≫ (D.M i).v) ≫ D.stageπ i := by
-        simpa only [Category.assoc, πV_π, Functor.map_comp] using
+        simpa only [Category.assoc, Stacks.AlgebraicGeometry.Space.ElementaryChart.LimitStageSystem.πV_π, Functor.map_comp] using
           congrArg (· ≫ limit.π D.diagram (op i)) h
       let ρ := Yoneda.fullyFaithful.preimage ((D.isPullback_kernelPair_stageπ i).lift _ _ hi)
       refine ⟨ρ, yoneda.map_injective ?_, yoneda.map_injective ?_⟩ <;>
         simp only [ρ, Functor.map_comp, Functor.FullyFaithful.map_preimage, IsPullback.lift_fst,
           IsPullback.lift_snd]
     exact ⟨yoneda.map
-      (kernelPairLift B S hS C.isPullback a c (D.eq_of_forall_exists_lift hX a c H)),
-      by rw [← Functor.map_comp, kernelPairLift_fst],
-      by rw [← Functor.map_comp, kernelPairLift_snd]⟩
+      (Stacks.AlgebraicGeometry.Space.kernelPairLift B S hS C.isPullback a c (D.eq_of_forall_exists_lift hX a c H)),
+      by rw [← Functor.map_comp, Stacks.AlgebraicGeometry.Space.kernelPairLift_fst],
+      by rw [← Functor.map_comp, Stacks.AlgebraicGeometry.Space.kernelPairLift_snd]⟩
 
 /-- **The end of the proof of Stacks 07SU: `X ≅ lim X_i`.** For a surjective chart `f`, the
 fppf sheaf `X` is isomorphic to the limit of the quotients `X_i = V_i/R_i`, compatibly with `f`
 and `V ⟶ lim X_i`. -/
-theorem exists_iso_limit [Nonempty I] [IsDirected I (· ≤ ·)]
-    (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X)
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.LimitStageSystem.exists_iso_limit [Nonempty I] [IsDirected I (· ≤ ·)]
+    (hX : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) X)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Surjective.{u} : MorphismProperty Scheme.{u}) (F))) C.f) :
     ∃ e : X ≅ limit D.diagram, C.f ≫ e.hom = D.πV :=
-  exists_iso_of_common_presentation_of_isSheaf B S hS C.isPullback (D.isPullback_kernelPair hX)
-    hX (isSheaf_limit B S hS D.diagram fun i ↦ (D.E i.unop).isSheaf_quotient) hsurj C.etale_f
+  Stacks.AlgebraicGeometry.Space.exists_iso_of_common_presentation_of_isSheaf B S hS C.isPullback (D.isPullback_kernelPair hX)
+    hX (Stacks.AlgebraicGeometry.Space.isSheaf_limit B S hS D.diagram fun i ↦ (D.E i.unop).isSheaf_quotient) hsurj C.etale_f
     D.πV_surjective D.πV_etale
 
 /-- **The conclusion of Stacks 07SU from a limit stage system.** If the chart `f` is surjective
 and every quotient `X_i = V_i/R_i` is quasi-separated and of finite type over `Spec ℤ`, then `X`
 has a Noetherian approximation, by the system of the `X_i`. -/
-theorem hasNoetherianApproximation [Nonempty I] [IsDirected I (· ≤ ·)]
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.LimitStageSystem.hasNoetherianApproximation [Nonempty I] [IsDirected I (· ≤ ·)]
     (hZ : B.Contains (⊤_ Scheme.{u}))
-    (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X)
+    (hX : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) X)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Surjective.{u} : MorphismProperty Scheme.{u}) (F))) C.f)
-    (hqs : ∀ i, IsAbsolutelyQuasiSeparated B S hS hZ (D.E i).quotient)
-    (hft : ∀ i, IsFiniteType B (⊤_ Scheme.{u}) hZ
-      (terminal.from (viewOverIntegers B S hS hZ (D.E i).quotient))) :
-    HasNoetherianApproximation B S hS hZ X := by
+    (hqs : ∀ i, Stacks.AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ (D.E i).quotient)
+    (hft : ∀ i, Stacks.AlgebraicGeometry.Space.IsFiniteType B (⊤_ Scheme.{u}) hZ
+      (terminal.from (Stacks.AlgebraicGeometry.Space.viewOverIntegers B S hS hZ (D.E i).quotient))) :
+    Stacks.AlgebraicGeometry.Space.HasNoetherianApproximation B S hS hZ X := by
   obtain ⟨e, -⟩ := D.exists_iso_limit hX hsurj
-  refine ⟨(noetherianApproximationLimit B S hS hZ D.diagram
+  refine ⟨(Stacks.AlgebraicGeometry.Space.noetherianApproximationLimit B S hS hZ D.diagram
     (fun j ↦ (D.E j.unop).isAlgebraicSpace_quotient) (fun {j j'} g ↦ ?_)
     (fun j ↦ hqs j.unop) (fun j ↦ hft j.unop)).ofIso e.symm⟩
   have := D.isAffineHom_v (leOfHom g.unop)

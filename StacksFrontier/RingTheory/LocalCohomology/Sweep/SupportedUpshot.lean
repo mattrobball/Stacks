@@ -66,27 +66,27 @@ private def supportedPlusUnit :
         DerivedCategory.Plus.Qh ⟶
       DerivedCategory.Plus.Qh ⋙
         ((supportedSectionsFunctor.{u, v} A T).rightDerivedFunctorPlus ⋙
-          (supportModuleProperty A T :
-            ObjectProperty (ModuleCat.{max u v} A)).ι.mapDerivedCategoryPlus) :=
+          (CategoryTheory.Functor.mapDerivedCategoryPlus (supportModuleProperty A T :
+            ObjectProperty (ModuleCat.{max u v} A)).ι)) :=
   Functor.whiskerRight (Functor.mapHomotopyCategoryPlusCompIso
       ((supportModuleProperty A T).liftCompιIso (sectionsWithSupportInFunctor.{u, v} A T)
         (sectionsWithSupportIn_supported.{u, v} A T))).inv DerivedCategory.Plus.Qh ≫
     Functor.whiskerLeft (supportedSectionsFunctor.{u, v} A T).mapHomotopyCategoryPlus
-      ((supportModuleProperty A T :
-        ObjectProperty (ModuleCat.{max u v} A)).ι.mapDerivedCategoryPlusFactorsh).inv ≫
+      ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (supportModuleProperty A T :
+        ObjectProperty (ModuleCat.{max u v} A)).ι)).inv ≫
     Functor.whiskerRight (supportedSectionsFunctor.{u, v} A T).rightDerivedFunctorPlusUnith
-      (supportModuleProperty A T :
-        ObjectProperty (ModuleCat.{max u v} A)).ι.mapDerivedCategoryPlus
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (supportModuleProperty A T :
+        ObjectProperty (ModuleCat.{max u v} A)).ι)
 
 private instance isRightDerivedFunctor_supportedPlusUnit :
     ((supportedSectionsFunctor.{u, v} A T).rightDerivedFunctorPlus ⋙
-        (supportModuleProperty A T :
-          ObjectProperty (ModuleCat.{max u v} A)).ι.mapDerivedCategoryPlus).IsRightDerivedFunctor
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (supportModuleProperty A T :
+          ObjectProperty (ModuleCat.{max u v} A)).ι)).IsRightDerivedFunctor
       (supportedPlusUnit.{u, v} A T) (HomotopyCategory.Plus.quasiIso (ModuleCat.{max u v} A)) :=
   (HomotopyCategory.Plus.localizerMorphism_derives _).isRightDerivedFunctor_of_isIso _
     fun _ ↦ IsIso.comp_isIso' inferInstance (IsIso.comp_isIso'
-      (Iso.isIso_inv (((supportModuleProperty A T :
-        ObjectProperty (ModuleCat.{max u v} A)).ι.mapDerivedCategoryPlusFactorsh).app _))
+      (Iso.isIso_inv (((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (supportModuleProperty A T :
+        ObjectProperty (ModuleCat.{max u v} A)).ι)).app _))
       (by dsimp only [Functor.whiskerRight_app]; infer_instance))
 
 /-- **The two constructions of `RΓ_T` on `D^+(A)` agree.** Deriving degree-zero sections with
@@ -94,8 +94,8 @@ support in `T` on bounded-below objects as a functor into `Mod_{A,T}` and then i
 `D^+(A)` is isomorphic to deriving it as a functor into `Mod_A`. -/
 theorem nonempty_rightDerivedFunctorPlus_supportedSections_comp_iso :
     Nonempty ((supportedSectionsFunctor.{u, v} A T).rightDerivedFunctorPlus ⋙
-        (supportModuleProperty A T :
-          ObjectProperty (ModuleCat.{max u v} A)).ι.mapDerivedCategoryPlus ≅
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (supportModuleProperty A T :
+          ObjectProperty (ModuleCat.{max u v} A)).ι) ≅
       derivedSectionsWithSupportInPlus.{u, v} A T) :=
   ⟨Functor.rightDerivedUnique _
     (sectionsWithSupportInFunctor.{u, v} A T).rightDerivedFunctorPlus

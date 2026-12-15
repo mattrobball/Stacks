@@ -116,13 +116,15 @@ not mathematical hypotheses of the tag, and the products among them always exist
 * [Stacks Project, Tag 08JJ](https://stacks.math.columbia.edu/tag/08JJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard hasFiniteBiproducts_sheafOfModules
 
@@ -213,7 +215,7 @@ theorem derivedTensorRightUnitIso_inv_naturality
   (Stacks.SheafOfModules.canonicalDerivedTensorProduct X).unitIso_inv_naturality X a
 
 variable {r : ℕ} [HasWeakSheafify X.J CommRingCat.{u}]
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- **The interchange morphism of [Stacks, Tag 0BYU] is invertible at a Koszul complex.** The
@@ -283,7 +285,7 @@ theorem interchangeDualComparison_naturality
     (derivedTensorRightUnitIso X K).hom).symm
 
 variable {r : ℕ} [HasWeakSheafify X.J CommRingCat.{u}]
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- **The comparison of [Stacks, Tag 0BYU] at the structure sheaf is the trivialisation
@@ -481,11 +483,11 @@ theorem isDerivedLimit_tensorDerivedDualSystem_koszulPowerSystem_completion
     [HasProduct fun n : ℕ ↦ (tensorDerivedDualSystem X
       (Stacks.SheafOfModules.canonicalDerivedTensorProduct X)
       (koszulPowerSystem X f ⋙ DerivedCategory.Q) K).obj (op n)] :
-    IsDerivedLimit (tensorDerivedDualSystem X
+    CategoryTheory.Pretriangulated.IsDerivedLimit (tensorDerivedDualSystem X
         (Stacks.SheafOfModules.canonicalDerivedTensorProduct X)
         (koszulPowerSystem X f ⋙ DerivedCategory.Q) K)
       ((completionFunctor X f).obj K) :=
-  IsDerivedLimit.of_natIso (koszulTensorDualSystemIso X f K).symm
+  CategoryTheory.Pretriangulated.IsDerivedLimit.of_natIso (koszulTensorDualSystemIso X f K).symm
     (isDerivedLimit_derivedSheafHom_of_isHomotopyColimit' X
       (koszulPowerSystem X f ⋙ DerivedCategory.Q) K (isHomotopyColimit_koszulPowerSystem X f))
 
@@ -494,3 +496,4 @@ end Formula
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

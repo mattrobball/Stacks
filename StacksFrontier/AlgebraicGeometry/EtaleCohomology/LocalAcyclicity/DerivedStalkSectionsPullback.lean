@@ -46,10 +46,11 @@ provide on derived categories through
 * [Stacks Project, Tag 0GJS](https://stacks.math.columbia.edu/tag/0GJS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -86,14 +87,14 @@ whole input: each side is a transformation out of the degreewise action of the s
 right derived functor of its action on homotopy categories. -/
 public theorem vanishingCyclesMap_pullback
     (hι : q' ≫ strictHenselizationSquareMap B hX' hX g x' = ι ≫ q) :
-    (Functor.mapDerivedCategoryCompIsoOfCompIso (smallEtaleStalkPullbackAbIso g x'.hom)).inv ≫
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (smallEtaleStalkPullbackAbIso g x'.hom)).inv ≫
         Functor.whiskerLeft (smallEtaleDerivedPullbackAb g)
             (vanishingCyclesMap B X' hX' x' q') ≫
           (Functor.associator (smallEtaleDerivedPullbackAb g)
               (smallEtaleDerivedPullbackAb
                 (q' ≫ strictHenselizationToBase B X' hX' x'))
               (smallEtaleDerivedGlobalSections T')).inv ≫
-            Functor.whiskerRight (Functor.mapDerivedCategoryCompIsoOfCompIso
+            Functor.whiskerRight (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
                 (smallEtalePullbackAbCompIso
                   (q' ≫ strictHenselizationToBase B X' hX' x') g)).hom
               (smallEtaleDerivedGlobalSections T') =
@@ -105,7 +106,7 @@ public theorem vanishingCyclesMap_pullback
                 (q ≫ strictHenselizationToBase B X hX (x'.map g)))
               (smallEtaleDerivedPullbackAb ι)
               (smallEtaleDerivedGlobalSections T')).inv ≫
-            Functor.whiskerRight (Functor.mapDerivedCategoryCompIsoOfCompIso
+            Functor.whiskerRight (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
                 (smallEtalePullbackAbCompIso ι
                     (q ≫ strictHenselizationToBase B X hX (x'.map g)) ≪≫
                   eqToIso (congrArg (fun m : T' ⟶ X => smallEtalePullbackAb m)
@@ -136,3 +137,4 @@ end Pullback
 end AlgebraicGeometry
 
 end
+end Stacks

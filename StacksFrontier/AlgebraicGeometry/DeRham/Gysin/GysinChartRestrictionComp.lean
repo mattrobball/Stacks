@@ -88,7 +88,7 @@ universe u
 
 namespace Stacks.AlgebraicGeometry.DifferentialsRestrict
 
-open AlgebraicGeometry.Scheme.Hom
+open _root_.AlgebraicGeometry.Scheme.Hom
 
 variable {X'' X' X S'' S' S : Scheme.{u}}
 
@@ -111,14 +111,14 @@ theorem toRestrictForms_comp (f : X' ⟶ X) (f' : X'' ⟶ X') [IsOpenImmersion f
     (g' : S'' ⟶ S') (g'' : S'' ⟶ S) (hcomm : f ≫ p = p' ≫ g) (hcomm' : f' ≫ p' = p'' ≫ g')
     (hcomm'' : (f' ≫ f) ≫ p = p'' ≫ g'') (n : ℤ) :
     toRestrictForms (f' ≫ f) p p'' g'' hcomm'' n =
-      (Scheme.Modules.restrictFunctorComp f' f).hom.app (relativeDifferentialForms p n) ≫
+      (Scheme.Modules.restrictFunctorComp f' f).hom.app (Scheme.Hom.relativeDifferentialForms p n) ≫
         (Scheme.Modules.restrictFunctor f').map (toRestrictForms f p p' g hcomm n) ≫
           toRestrictForms f' p' p'' g' hcomm' n := by
   have hnat := (Scheme.Modules.restrictFunctorIsoPullback f').hom.naturality
-    (relativeDifferentialFormsMap f p p' g hcomm n)
+    (Scheme.Hom.relativeDifferentialFormsMap f p p' g hcomm n)
   rw [toRestrictForms, toRestrictForms, toRestrictForms,
     ModuleLimits.restrictFunctorIsoPullback_hom_app_comp f' f,
-    relativeDifferentialFormsMap_comp f f' p p' p'' g g' g'' hcomm hcomm' hcomm'' n,
+    Scheme.Hom.relativeDifferentialFormsMap_comp f f' p p' p'' g g' g'' hcomm hcomm' hcomm'' n,
     Functor.map_comp]
   simp only [Category.assoc]
   rw [Iso.hom_inv_id_app_assoc, ← reassoc_of% hnat]
@@ -130,7 +130,7 @@ theorem toRestrictForms_congr {f k : X' ⟶ X} [IsOpenImmersion f] [IsOpenImmers
     (hfk : f = k) (p : X ⟶ S) (p' : X' ⟶ S') (g : S' ⟶ S) (hcomm : f ≫ p = p' ≫ g)
     (hcommk : k ≫ p = p' ≫ g) (n : ℤ) :
     toRestrictForms k p p' g hcommk n =
-      (Scheme.Modules.restrictFunctorCongr hfk).inv.app (relativeDifferentialForms p n) ≫
+      (Scheme.Modules.restrictFunctorCongr hfk).inv.app (Scheme.Hom.relativeDifferentialForms p n) ≫
         toRestrictForms f p p' g hcomm n := by
   subst hfk
   obtain rfl : hcommk = hcomm := rfl
@@ -147,7 +147,7 @@ theorem restrictFormsIso_comp (f : X' ⟶ X) (f' : X'' ⟶ X') [IsOpenImmersion 
     (hcomm : f ≫ p = p' ≫ g) (hcomm' : f' ≫ p' = p'' ≫ g')
     (hcomm'' : (f' ≫ f) ≫ p = p'' ≫ g'') (n : ℤ) :
     restrictFormsIso (f' ≫ f) p p'' g'' hcomm'' n =
-      (Scheme.Modules.restrictFunctorComp f' f).app (relativeDifferentialForms p n) ≪≫
+      (Scheme.Modules.restrictFunctorComp f' f).app (Scheme.Hom.relativeDifferentialForms p n) ≪≫
         (Scheme.Modules.restrictFunctor f').mapIso (restrictFormsIso f p p' g hcomm n) ≪≫
           restrictFormsIso f' p' p'' g' hcomm' n :=
   Iso.ext (toRestrictForms_comp f f' p p' p'' g g' g'' hcomm hcomm' hcomm'' n)
@@ -166,8 +166,8 @@ theorem homOfLE_comp_ι_comp {W' W : X.Opens} (e : W' ≤ W) :
 taken along `AlgebraicGeometry.Scheme.homOfLE`.  This is the chart-to-chart leg of the
 identification of the coefficient module in `Stacks.Gysin.chartTargetHom`. -/
 def relativeDifferentialFormsRestrictLEIso {W' W : X.Opens} (e : W' ≤ W) (n : ℤ) :
-    Scheme.Modules.restrict (relativeDifferentialForms (W.ι ≫ π) n) (X.homOfLE e) ≅
-      relativeDifferentialForms (W'.ι ≫ π) n :=
+    Scheme.Modules.restrict (Scheme.Hom.relativeDifferentialForms (W.ι ≫ π) n) (X.homOfLE e) ≅
+      Scheme.Hom.relativeDifferentialForms (W'.ι ≫ π) n :=
   restrictFormsIso (X.homOfLE e) (W.ι ≫ π) (W'.ι ≫ π) (𝟙 S) (homOfLE_comp_ι_comp π e) n
 
 /-- **The identification `(Ω^n_{X/S})|_W ≅ Ω^n_{W/S}` of the coefficient module is compatible
@@ -180,7 +180,7 @@ identification for `W`, restricted along `X.homOfLE e`, followed by the identifi
 of [Stacks, Tag 0G86] needs.** -/
 theorem relativeDifferentialFormsRestrictIso_hom_comp {W' W : X.Opens} (e : W' ≤ W) (n : ℤ) :
     (relativeDifferentialFormsRestrictIso π W' n).hom =
-      (ModuleLimits.restrictLEIso e).inv.app (relativeDifferentialForms π n) ≫
+      (ModuleLimits.restrictLEIso e).inv.app (Scheme.Hom.relativeDifferentialForms π n) ≫
         (Scheme.Modules.restrictFunctor (X.homOfLE e)).map
             (relativeDifferentialFormsRestrictIso π W n).hom ≫
           (relativeDifferentialFormsRestrictLEIso π e n).hom := by
@@ -200,9 +200,9 @@ theorem relativeDifferentialFormsRestrictIso_inv_comp {W' W : X.Opens} (e : W' �
       (relativeDifferentialFormsRestrictLEIso π e n).inv ≫
         (Scheme.Modules.restrictFunctor (X.homOfLE e)).map
             (relativeDifferentialFormsRestrictIso π W n).inv ≫
-          (ModuleLimits.restrictLEIso e).hom.app (relativeDifferentialForms π n) := by
+          (ModuleLimits.restrictLEIso e).hom.app (Scheme.Hom.relativeDifferentialForms π n) := by
   have h : relativeDifferentialFormsRestrictIso π W' n =
-      ((ModuleLimits.restrictLEIso e).app (relativeDifferentialForms π n)).symm ≪≫
+      ((ModuleLimits.restrictLEIso e).app (Scheme.Hom.relativeDifferentialForms π n)).symm ≪≫
         (Scheme.Modules.restrictFunctor (X.homOfLE e)).mapIso
             (relativeDifferentialFormsRestrictIso π W n) ≪≫
           relativeDifferentialFormsRestrictLEIso π e n :=

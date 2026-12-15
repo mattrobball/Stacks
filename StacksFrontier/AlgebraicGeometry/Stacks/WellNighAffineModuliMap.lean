@@ -36,15 +36,17 @@ and lets `f : 𝒳 ⟶ M` be the 1-morphism corresponding by Stacks 0DUH to the 
 * [Stacks Project, Tag 03BE](https://stacks.math.columbia.edu/tag/03BE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Morphisms
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Morphisms
 
 namespace AlgebraicGeometry.Stack.WellNighAffineChart
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS} (K : WellNighAffineChart.{u, w} B S hS 𝒳)
 
 /-- The groupoid scheme `(U, R, s, t, c)` of the chart, over `S`. -/
@@ -52,11 +54,11 @@ noncomputable abbrev groupoidScheme : Stacks.Groupoids.GroupoidScheme S :=
   Space.representedGroupoidScheme K.s K.t K.c K.pointwise
 
 /-- The object scheme `U` of the groupoid scheme is affine. -/
-instance isAffine_groupoidScheme_objects : IsAffine K.groupoidScheme.objects.left :=
+instance isAffine_groupoidScheme_objects : AlgebraicGeometry.IsAffine K.groupoidScheme.objects.left :=
   K.isAffine_U
 
 /-- The arrow scheme `R` of the groupoid scheme is affine. -/
-instance isAffine_groupoidScheme_arrows : IsAffine K.groupoidScheme.arrows.left :=
+instance isAffine_groupoidScheme_arrows : AlgebraicGeometry.IsAffine K.groupoidScheme.arrows.left :=
   K.isAffine_V
 
 /-- The source morphism `s : R ⟶ U` of the groupoid scheme is finite locally free. -/
@@ -72,7 +74,7 @@ instance isFiniteLocallyFree_groupoidScheme_target :
 /-- The spectrum of the ring of invariant functions lies in the site: it is no larger than the
 affine scheme `U`. -/
 theorem contains_invariantSpectrum :
-    B.Contains (Spec (.of (invariantRing K.groupoidScheme))) := by
+    B.Contains (AlgebraicGeometry.Spec (.of (invariantRing K.groupoidScheme))) := by
   refine lt_of_le_of_lt ?_ K.U.left.property
   rw [Scheme.size_Spec]
   change _ ≤ Scheme.size K.groupoidScheme.objects.left
@@ -88,8 +90,8 @@ noncomputable abbrev moduliObject : BigFppfOver B S hS :=
 
 /-- The underlying scheme of `M = Spec C` is affine. -/
 instance isAffine_moduliObject :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj K.moduliObject) :=
-  inferInstanceAs (IsAffine (Spec (.of (invariantRing K.groupoidScheme))))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj K.moduliObject) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (invariantRing K.groupoidScheme))))
 
 /-- **The quotient map `U ⟶ M`** as a morphism of the site. -/
 noncomputable abbrev quotientMap : K.U ⟶ K.moduliObject :=
@@ -156,3 +158,4 @@ theorem chart_comp_moduliMap :
 end AlgebraicGeometry.Stack.WellNighAffineChart
 
 end
+end Stacks

@@ -15,6 +15,7 @@ Tensoring a cochain complex on the right with the tensor unit is the identity fu
   isomorphic to the identity functor.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
@@ -38,3 +39,4 @@ public noncomputable def trightCochainTensorUnitIso (C : Type*) [Category* C] [P
   simp
 
 end
+end Stacks

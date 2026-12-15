@@ -20,19 +20,21 @@ The definitions shared by the construction of local charts for the descent probl
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.DescentLocus
+open scoped _root_.AlgebraicGeometry
 
 /-- The dimension of the global sections of `E` on the fibre of `f` over `s`. -/
-def fibreH0 {X S : Scheme.{u}} (f : X ⟶ S) (E : X.Modules) (s : S) : ℕ :=
+def fibreH0 {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (E : X.Modules) (s : S) : ℕ :=
   @Module.finrank (S.residueField s)
-    Γ((Scheme.Modules.pullback (pullback.fst f (S.fromSpecResidueField s))).obj E, ⊤) _ _
+    Γ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (S.fromSpecResidueField s))).obj E, ⊤) _ _
     (Stacks.Cech.sectionsModule (A := S.residueField s)
       (pullback.snd f (S.fromSpecResidueField s))
-      ((Scheme.Modules.pullback (pullback.fst f (S.fromSpecResidueField s))).obj E) ⊤)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (S.fromSpecResidueField s))).obj E) ⊤)
 
 /-- **A local chart of the descent locus** at the prime `p` of the Noetherian stage `St`: a basic
 open `D(g) ∋ p` of `Spec A₀`, a rank `r` and an immersion of finite presentation `Z ⟶ Spec A₀`
@@ -40,25 +42,26 @@ such that over `D(g)` the fibre dimension of the sections of `E` is at most `r`,
 over `p`; the rank of a free pullback of `E` to a field point over `p` is `r`; and a test morphism
 landing over `D(g)` and in the rank-`r` base open satisfies the descent condition exactly when it
 factors through `Z`. -/
-def HasChart {X S : Scheme.{u}} (f : X ⟶ S) (E : X.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] [UniversallyClosed f]
-    {V : S.Opens} {hV : IsAffineOpen V} (St : NoetherianStage f E hV)
+def HasChart {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (E : X.Modules)
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] [AlgebraicGeometry.UniversallyClosed f]
+    {V : S.Opens} {hV : AlgebraicGeometry.IsAffineOpen V} (St : NoetherianStage f E hV)
     (p : PrimeSpectrum St.A₀) : Prop :=
-  ∃ (g : St.A₀) (_ : p ∈ PrimeSpectrum.basicOpen g) (r : ℕ) (Z : Over (Spec (.of St.A₀))),
-    IsImmersion Z.hom ∧ FinitePresentation Z.hom ∧
-    (∀ x : Spec Γ(S, V), Spec.map (CommRingCat.ofHom St.φ) x ∈ PrimeSpectrum.basicOpen g →
+  ∃ (g : St.A₀) (_ : p ∈ PrimeSpectrum.basicOpen g) (r : ℕ) (Z : Over (AlgebraicGeometry.Spec (.of St.A₀))),
+    AlgebraicGeometry.IsImmersion Z.hom ∧ FinitePresentation Z.hom ∧
+    (∀ x : AlgebraicGeometry.Spec Γ(S, V), AlgebraicGeometry.Spec.map (CommRingCat.ofHom St.φ) x ∈ PrimeSpectrum.basicOpen g →
       fibreH0 f E (hV.fromSpec x) ≤ r) ∧
-    (∀ x : Spec Γ(S, V), Spec.map (CommRingCat.ofHom St.φ) x = p →
+    (∀ x : AlgebraicGeometry.Spec Γ(S, V), AlgebraicGeometry.Spec.map (CommRingCat.ofHom St.φ) x = p →
       fibreH0 f E (hV.fromSpec x) = r) ∧
-    (∀ (K : Type u) [Field K] (k : Spec (.of K) ⟶ Spec Γ(S, V)) (m : ℕ),
-      (k ≫ Spec.map (CommRingCat.ofHom St.φ)) (IsLocalRing.closedPoint K) = p →
-      Nonempty ((Scheme.Modules.pullback (pullback.fst f (k ≫ hV.fromSpec))).obj E ≅
+    (∀ (K : Type u) [Field K] (k : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec Γ(S, V)) (m : ℕ),
+      (k ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom St.φ)) (IsLocalRing.closedPoint K) = p →
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (k ≫ hV.fromSpec))).obj E ≅
         SheafOfModules.free (ULift.{u} (Fin m))) → m = r) ∧
-    ∀ {T : Scheme.{u}} (h : T ⟶ Spec Γ(S, V)),
-      Set.range (h ≫ Spec.map (CommRingCat.ofHom St.φ)) ⊆
+    ∀ {T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ AlgebraicGeometry.Spec Γ(S, V)),
+      Set.range (h ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom St.φ)) ⊆
         (PrimeSpectrum.basicOpen g : Set (PrimeSpectrum St.A₀)) →
       Set.range (h ≫ hV.fromSpec) ⊆ Scheme.Modules.rankBaseOpen f E r →
-      ((∃ l : T ⟶ Z.left, l ≫ Z.hom = h ≫ Spec.map (CommRingCat.ofHom St.φ)) ↔
+      ((∃ l : T ⟶ Z.left, l ≫ Z.hom = h ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom St.φ)) ↔
         DescendsFromBase f E (h ≫ hV.fromSpec))
 
 end AlgebraicGeometry.DescentLocus
+end Stacks

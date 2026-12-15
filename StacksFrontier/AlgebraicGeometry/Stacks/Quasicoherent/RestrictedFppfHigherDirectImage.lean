@@ -47,14 +47,16 @@ The proof is the source's. **Stacks 0771 (4)(a)**,
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u t
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0GQH.** Let `f : 𝒳 ⟶ 𝒴` be a quasi-compact (`hqc`), quasi-separated (`hqs`)
 1-morphism of algebraic stacks which is representable by algebraic spaces (`hrep`). Let `ℱ` be in
@@ -86,11 +88,11 @@ theorem restrictedFppfModulesHigherDirectImage {𝒳 𝒴 : AlgebraicStacks.{u, 
     (∃ U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u, IsAlgebraicSpace B S hS U ∧
       Nonempty (StacksRepresentableCFG.EquivalenceOver
         (twoFibreProductSquareAlgebraicStacks B S hS f y).pt.val.val.p
-        (presheafOfCategories (U ⋙ typeToCat)).p)) ∧
+        (CategoryTheory.presheafOfCategories (U ⋙ typeToCat)).p)) ∧
     ∀ (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
       (eU : StacksRepresentableCFG.EquivalenceOver
         (twoFibreProductSquareAlgebraicStacks B S hS f y).pt.val.val.p
-        (presheafOfCategories (U ⋙ typeToCat)).p) (i : ℕ),
+        (CategoryTheory.presheafOfCategories (U ⋙ typeToCat)).p) (i : ℕ),
       Nonempty ((AlgebraicGeometry.RingedToposHom.pushforwardModules
           (Space.projectionRingedToposHom B S hS (yoneda.obj V)
             (schemeStack.{u, t} B S hS V).val.val.p
@@ -123,3 +125,4 @@ theorem restrictedFppfModulesHigherDirectImage {𝒳 𝒴 : AlgebraicStacks.{u, 
     restrictedStackModuleHigherDirectImageIsoOfScheme B S hS f y U hU eU i _⟩
 
 end AlgebraicGeometry.Stack
+end Stacks

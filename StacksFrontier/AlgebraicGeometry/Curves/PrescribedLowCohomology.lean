@@ -81,15 +81,17 @@ assertion (2).
 * [Stacks Project, Tag 0BEF](https://stacks.math.columbia.edu/tag/0BEF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-! ### A linear map hitting a nonzero vector of a line is surjective -/
 
@@ -158,17 +160,17 @@ invertible `ℒ'` and a short exact sequence `0 ⟶ ℒ' ⟶ ℒ ⟶ i_* i^* ℒ
 On a proper curve over an algebraically closed field this holds by
 `AlgebraicGeometry.exists_pointTwistDown`, with `ℒ' = ℐ ⊗ ℒ` for `ℐ` the ideal sheaf of a
 nonsingular closed point. -/
-public def HasPointTwistDown (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) : Prop :=
+public def HasPointTwistDown (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) : Prop :=
   ∀ L : X.Modules, SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L →
     0 < Module.finrank k (cohomologyOverField k f L 0) →
-    ∃ (Z : Scheme.{u}) (i : Z ⟶ X) (_ : IsClosedImmersion i) (L' : X.Modules) (α : L' ⟶ L)
-      (β : L ⟶ (Scheme.Modules.pushforward i).obj ((Scheme.Modules.pullback i).obj L))
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (i : Z ⟶ X) (_ : AlgebraicGeometry.IsClosedImmersion i) (L' : X.Modules) (α : L' ⟶ L)
+      (β : L ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward i).obj ((AlgebraicGeometry.Scheme.Modules.pullback i).obj L))
       (w : α ≫ β = 0),
       (ShortComplex.mk α β w).ShortExact ∧
         SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L' ∧
         Module.finrank k
-            (cohomologyOverField k (i ≫ f) ((Scheme.Modules.pullback i).obj L) 0) = 1 ∧
+            (cohomologyOverField k (i ≫ f) ((AlgebraicGeometry.Scheme.Modules.pullback i).obj L) 0) = 1 ∧
         ∃ a, cohomologyOverFieldMap k f β 0 a ≠ 0
 
 /-! ### The induction -/
@@ -179,7 +181,7 @@ nonzero global section, an invertible `ℒ'` with `dim_k H⁰(X, ℒ') + 1 = dim
 cohomology from `AlgebraicGeometry.finrank_cohomologyOverField_zero_add_one_eq_of_shortExact`;
 the dimension count on the point is transported from `Z` to `X` along
 `AlgebraicGeometry.cohomologyOverFieldPushforwardIsoOfIsClosedImmersion`. -/
-private theorem exists_invertible_finrank_add_one_eq [IsAlgClosed k] [IsProper f] [IsCurve k f]
+private theorem exists_invertible_finrank_add_one_eq [IsAlgClosed k] [AlgebraicGeometry.IsProper f] [IsCurve k f]
     (L : X.Modules) (hL : SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
     (hvan : IsZero (cohomologyOverField k f L 1))
     (hpos : 0 < Module.finrank k (cohomologyOverField k f L 0)) :
@@ -191,9 +193,9 @@ private theorem exists_invertible_finrank_add_one_eq [IsAlgClosed k] [IsProper f
   obtain ⟨Z, i, hi, L', α, β, w, hSE, hL', hone, a, ha⟩ := exists_pointTwistDown k f L hL hpos
   have _ := hi
   have hone' : Module.finrank k (cohomologyOverField k f
-      ((Scheme.Modules.pushforward i).obj ((Scheme.Modules.pullback i).obj L)) 0) = 1 := by
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj ((AlgebraicGeometry.Scheme.Modules.pullback i).obj L)) 0) = 1 := by
     rw [← (cohomologyOverFieldPushforwardIsoOfIsClosedImmersion k i f
-      ((Scheme.Modules.pullback i).obj L) 0).toLinearEquiv.finrank_eq]
+      ((AlgebraicGeometry.Scheme.Modules.pullback i).obj L) 0).toLinearEquiv.finrank_eq]
     exact hone
   obtain ⟨hrk, hv, hfd⟩ := finrank_cohomologyOverField_zero_add_one_eq_of_shortExact k f hSE
     (FiniteDimensional.of_finrank_pos hpos) hone' hvan ha
@@ -203,7 +205,7 @@ private theorem exists_invertible_finrank_add_one_eq [IsAlgClosed k] [IsProper f
 with `H¹ = 0` whose `H⁰` has dimension `m + n` one reaches, in `n` steps, an invertible module
 with `H¹ = 0` whose `H⁰` has dimension exactly `m`. Finite dimensionality of `H⁰` is carried
 along, so that the endpoint `m = 0` gives the vanishing of `H⁰` and not merely `dim_k H⁰ = 0`. -/
-private theorem exists_invertible_finrank_eq_of_finrank_eq_add [IsAlgClosed k] [IsProper f]
+private theorem exists_invertible_finrank_eq_of_finrank_eq_add [IsAlgClosed k] [AlgebraicGeometry.IsProper f]
     [IsCurve k f] (m : ℕ) :
     ∀ (n : ℕ) (L : X.Modules),
       SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L →
@@ -235,7 +237,7 @@ twisting down `dim_k H⁰(X, ℒ₀) - 1` times by
 the vanishing of `H¹`. -/
 @[stacks 0B8Z "assertion (1)"]
 public theorem exists_invertible_finrank_cohomologyOverField_zero_eq_one [IsAlgClosed k]
-    [IsProper f] [IsCurve k f] :
+    [AlgebraicGeometry.IsProper f] [IsCurve k f] :
     ∃ L : X.Modules, SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L ∧
       Module.finrank k (cohomologyOverField k f L 0) = 1 ∧
         IsZero (cohomologyOverField k f L 1) := by
@@ -253,7 +255,7 @@ The same descent as for assertion (1), run one step further, down to `dim_k H⁰
 vanishing of `H⁰` — rather than only its dimension — comes from the finite dimensionality
 carried along the induction. -/
 @[stacks 0B8Z "assertion (2), the vanishing of both `H⁰` and `H¹`"]
-public theorem exists_invertible_isZero_cohomologyOverField_zero_one [IsAlgClosed k] [IsProper f]
+public theorem exists_invertible_isZero_cohomologyOverField_zero_one [IsAlgClosed k] [AlgebraicGeometry.IsProper f]
     [IsCurve k f] :
     ∃ N : X.Modules, SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N ∧
       IsZero (cohomologyOverField k f N 0) ∧ IsZero (cohomologyOverField k f N 1) := by
@@ -268,3 +270,4 @@ public theorem exists_invertible_isZero_cohomologyOverField_zero_one [IsAlgClose
 end AlgebraicGeometry
 
 end
+end Stacks

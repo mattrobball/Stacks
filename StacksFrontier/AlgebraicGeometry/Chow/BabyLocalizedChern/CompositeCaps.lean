@@ -55,7 +55,7 @@ theorem chowPush_heq_of_pullback_comp {Y X T A : Scheme.{u}} (sY : Y ⟶ C.S)
     [LocallyOfFiniteType sY] (sA : A ⟶ C.S) [LocallyOfFiniteType sA] {f f' : Y ⟶ X}
     (hff : f = f') (t : T ⟶ X) [LocallyOfFiniteType t]
     [LocallyOfFiniteType (pullback.fst f t ≫ sY)] [LocallyOfFiniteType (pullback.fst f' t ≫ sY)]
-    (u : A ⟶ pullback f t) [IsProper u] (u' : A ⟶ pullback f' t) [IsProper u']
+    (u : A ⟶ Limits.pullback f t) [IsProper u] (u' : A ⟶ Limits.pullback f' t) [IsProper u']
     (h₁ : u ≫ pullback.fst f t = u' ≫ pullback.fst f' t)
     (h₂ : u ≫ pullback.snd f t = u' ≫ pullback.snd f' t)
     (hu : u ≫ pullback.fst f t ≫ sY = sA) (hu' : u' ≫ pullback.fst f' t ≫ sY = sA) (k : ℤ)

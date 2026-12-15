@@ -50,22 +50,24 @@ covering set, so no lemma below can earn part of it.
 * [Stacks Project, Tag 0E8Q](https://stacks.math.columbia.edu/tag/0E8Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
+variable {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
   (hs : ∀ i, s i ∈ closedPoints S)
 
 /-- Carrying a model from a stage of the system of affine open neighbourhoods to a smaller
 stage: the comparison between the iterated base change and the direct one, taken at the cone's
 own compatibility equation. -/
 noncomputable def shrinkModelIso {x : S} {W W' : AffineOpenNhds S x} (e : W ⟶ W')
-    (Z : Over (Scheme.Opens.toScheme (X := S) W'.obj.val)) :
+    (Z : Over (AlgebraicGeometry.Scheme.Opens.toScheme (X := S) W'.obj.val)) :
     (Over.pullback ((specStalkCone S x).π.app W)).obj
         ((Over.pullback ((affineOpenNhdsDiagram S x).map e)).obj Z) ≅
       (Over.pullback ((specStalkCone S x).π.app W')).obj Z :=
@@ -74,12 +76,12 @@ noncomputable def shrinkModelIso {x : S} {W W' : AffineOpenNhds S x} (e : W ⟶ 
 
 /-- A model over some stage `W₁` of the system of affine open neighbourhoods of `x` is carried
 along every map `W ⟶ W₁` by base change. -/
-private theorem exists_model_of_hom (x : S) (B : Over (Spec (S.presheaf.stalk x)))
+private theorem exists_model_of_hom (x : S) (B : Over (AlgebraicGeometry.Spec (S.presheaf.stalk x)))
     (hB : FinitePresentation B.hom) :
     ∃ W₁ : AffineOpenNhds S x, ∀ W : AffineOpenNhds S x, (W ⟶ W₁) →
-      ∃ Z : Over (Scheme.Opens.toScheme (X := S) W.obj.val), FinitePresentation Z.hom ∧
+      ∃ Z : Over (AlgebraicGeometry.Scheme.Opens.toScheme (X := S) W.obj.val), FinitePresentation Z.hom ∧
         Nonempty (B ≅ (Over.pullback
-          (Scheme.Opens.fromSpecStalkOfMem (X := S) W.obj.val x W.obj.property)).obj Z) := by
+          (AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem (X := S) W.obj.val x W.obj.property)).obj Z) := by
   obtain ⟨W₁, Z₁, hZ₁, ⟨β₁⟩⟩ := LimitFPObjectDescent.exists_model_of_finitePresentation
     (affineOpenNhdsDiagram S x) (specStalkCone S x) (isLimitSpecStalkCone S x) B hB
   exact ⟨W₁, fun W e => ⟨(Over.pullback ((affineOpenNhdsDiagram S x).map e)).obj Z₁,
@@ -96,11 +98,11 @@ avoidance is what makes the two charts cover
 Tag 01ZM part (1) produces a model over some neighbourhood; the shrinking lemma then replaces it
 by one avoiding the other points, and the model is carried along by base change. -/
 theorem exists_affineOpenNhds_model_avoiding (hinj : Function.Injective s) (i : I)
-    (B : Over (Spec (S.presheaf.stalk (s i)))) (hB : FinitePresentation B.hom) :
-    ∃ (W : AffineOpenNhds S (s i)) (Z : Over (Scheme.Opens.toScheme (X := S) W.obj.val)),
+    (B : Over (AlgebraicGeometry.Spec (S.presheaf.stalk (s i)))) (hB : FinitePresentation B.hom) :
+    ∃ (W : AffineOpenNhds S (s i)) (Z : Over (AlgebraicGeometry.Scheme.Opens.toScheme (X := S) W.obj.val)),
       (∀ j, j ≠ i → s j ∉ W.obj.val) ∧ FinitePresentation Z.hom ∧
         Nonempty (B ≅ (Over.pullback
-          (Scheme.Opens.fromSpecStalkOfMem (X := S) W.obj.val (s i) W.obj.property)).obj Z) := by
+          (AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem (X := S) W.obj.val (s i) W.obj.property)).obj Z) := by
   obtain ⟨W₁, hW₁⟩ := exists_model_of_hom (s i) B hB
   obtain ⟨W, hleW₁, havoid⟩ := exists_affineOpenNhds_le_avoiding s hs hinj i W₁
   obtain ⟨Z, hZ, hBZ⟩ := hW₁ W (ObjectProperty.homMk (homOfLE hleW₁))
@@ -111,12 +113,12 @@ include hs in
 of affine open neighbourhoods is cofiltered, so a common refinement of the stage the descent
 lands on and the prescribed neighbourhood exists unconditionally. -/
 theorem exists_affineOpenNhds_model_avoiding_le (hinj : Function.Injective s) (i : I)
-    (W₀ : AffineOpenNhds S (s i)) (B : Over (Spec (S.presheaf.stalk (s i))))
+    (W₀ : AffineOpenNhds S (s i)) (B : Over (AlgebraicGeometry.Spec (S.presheaf.stalk (s i))))
     (hB : FinitePresentation B.hom) :
-    ∃ (W : AffineOpenNhds S (s i)) (Z : Over (Scheme.Opens.toScheme (X := S) W.obj.val)),
+    ∃ (W : AffineOpenNhds S (s i)) (Z : Over (AlgebraicGeometry.Scheme.Opens.toScheme (X := S) W.obj.val)),
       W.obj.val ≤ W₀.obj.val ∧ (∀ j, j ≠ i → s j ∉ W.obj.val) ∧ FinitePresentation Z.hom ∧
         Nonempty (B ≅ (Over.pullback
-          (Scheme.Opens.fromSpecStalkOfMem (X := S) W.obj.val (s i) W.obj.property)).obj Z) := by
+          (AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem (X := S) W.obj.val (s i) W.obj.property)).obj Z) := by
   obtain ⟨W₁, hW₁⟩ := exists_model_of_hom (s i) B hB
   obtain ⟨W, hleW₁, havoid⟩ := exists_affineOpenNhds_le_avoiding s hs hinj i
     (IsCofiltered.min W₁ W₀)
@@ -130,3 +132,4 @@ theorem exists_affineOpenNhds_model_avoiding_le (hinj : Function.Injective s) (i
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -47,10 +47,11 @@ unfolding the functor and has to be moved across an `AddEquiv`.
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -58,7 +59,7 @@ namespace AlgebraicGeometry
 
 /-- The presheaf of abelian groups of Stacks 03DS, restricted along a functor from a site of
 `S`-schemes. -/
-noncomputable abbrev quasiCoherentSectionsPresheaf (S : Scheme.{u}) (F : S.Modules)
+noncomputable abbrev quasiCoherentSectionsPresheaf (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules)
     [F.IsQuasicoherent] {C : Type (u + 1)} [Category.{u} C] (toOver : C ⥤ Over S) :
     Cᵒᵖ ⥤ AddCommGrpCat.{u} :=
   toOver.op ⋙ quasiCoherentPresheafFunctor S F
@@ -67,7 +68,7 @@ noncomputable abbrev quasiCoherentSectionsPresheaf (S : Scheme.{u}) (F : S.Modul
 module over the global functions of that object, by transport along the prescribed isomorphism
 with the global sections of a pullback. -/
 @[instance_reducible]
-noncomputable def quasiCoherentSectionsModule (S : Scheme.{u}) (F : S.Modules)
+noncomputable def quasiCoherentSectionsModule (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules)
     [F.IsQuasicoherent] {C : Type (u + 1)} [Category.{u} C] (toOver : C ⥤ Over S) (X : Cᵒᵖ) :
     Module ((Stacks.Sites.structurePresheaf S toOver).obj X)
       ((quasiCoherentSectionsPresheaf S F toOver).obj X) := by
@@ -79,7 +80,7 @@ noncomputable def quasiCoherentSectionsModule (S : Scheme.{u}) (F : S.Modules)
 /-- **The restriction maps of the presheaf of Stacks 03DS are semilinear.**  A restriction map of
 the presheaf of pullback sections carries the action of a global function to the action of its
 restriction. -/
-theorem quasiCoherentSectionsPresheaf_map_smul (S : Scheme.{u}) (F : S.Modules)
+theorem quasiCoherentSectionsPresheaf_map_smul (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules)
     [F.IsQuasicoherent] {C : Type (u + 1)} [Category.{u} C] (toOver : C ⥤ Over S) {X Y : Cᵒᵖ}
     (f : X ⟶ Y) (r : (Stacks.Sites.structurePresheaf S toOver).obj X)
     (m : (quasiCoherentSectionsPresheaf S F toOver).obj X) :
@@ -107,7 +108,7 @@ theorem quasiCoherentSectionsPresheaf_map_smul (S : Scheme.{u}) (F : S.Modules)
       ((quasiCoherentSectionsPresheaf S F toOver).obj Y)
     exact quasiCoherentSectionsModule S F toOver Y
   let : Module ((Stacks.Sites.structurePresheaf S toOver).obj Y)
-      (Γ((Scheme.Modules.pullback TY.unop.hom).obj F, ⊤)) := by
+      (Γ((AlgebraicGeometry.Scheme.Modules.pullback TY.unop.hom).obj F, ⊤)) := by
     change Module RY _
     infer_instance
   have hmap (z : Q.functor.obj TX) :
@@ -151,7 +152,7 @@ theorem quasiCoherentSectionsPresheaf_map_smul (S : Scheme.{u}) (F : S.Modules)
 /-- **The pullback-sections presheaf as a presheaf of modules.**  For a quasi-coherent module
 `F` on `S` and a site of `S`-schemes, the presheaf `T ↦ Γ(T, T.hom⁺ F)` is a presheaf of modules
 over the presheaf of rings `T ↦ Γ(T, 𝒪_T)`. -/
-noncomputable def quasiCoherentSectionsPresheafOfModules (S : Scheme.{u}) (F : S.Modules)
+noncomputable def quasiCoherentSectionsPresheafOfModules (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules)
     [F.IsQuasicoherent] {C : Type (u + 1)} [Category.{u} C] (toOver : C ⥤ Over S) :
     PresheafOfModules.{u} (Stacks.Sites.structurePresheaf S toOver) :=
   letI : ∀ X, Module ((Stacks.Sites.structurePresheaf S toOver).obj X)
@@ -163,7 +164,7 @@ noncomputable def quasiCoherentSectionsPresheafOfModules (S : Scheme.{u}) (F : S
 /-- The presheaf of abelian groups underlying
 `AlgebraicGeometry.quasiCoherentSectionsPresheafOfModules` is the presheaf of Stacks 03DS. -/
 @[simp]
-theorem quasiCoherentSectionsPresheafOfModules_presheaf (S : Scheme.{u}) (F : S.Modules)
+theorem quasiCoherentSectionsPresheafOfModules_presheaf (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules)
     [F.IsQuasicoherent] {C : Type (u + 1)} [Category.{u} C] (toOver : C ⥤ Over S) :
     (quasiCoherentSectionsPresheafOfModules S F toOver).presheaf =
       quasiCoherentSectionsPresheaf S F toOver :=
@@ -171,7 +172,7 @@ theorem quasiCoherentSectionsPresheafOfModules_presheaf (S : Scheme.{u}) (F : S.
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The pullback-sections presheaf of modules on the big fppf site.**  For a quasi-coherent
 module `F` on `S`, the presheaf on the big fppf category of `S`-schemes sending `T ⟶ S` to
@@ -194,3 +195,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

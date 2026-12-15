@@ -46,7 +46,7 @@ variable {k : Type u} [Field k] (Y : Over (Spec (.of k))) (kbar : Type u) [Field
 /-- **Vanishing of `Hⁱ(Y_k̄, F)` above `b` for a flat sheaf `F` of `ℤ/pᵐℤ`-modules** whose
 `p`-torsion `F[p] ≅ F / pF` has cohomology vanishing above `b` on `Y_k̄`. -/
 theorem isZero_homology_fieldBaseChangeCohomology_of_reduction
-    {F₀ : EtaleModules.{u, 0} (ZMod (p ^ m)) Y.left} (hF : PowExact p m F₀) (b : ℤ)
+    {F₀ : EtaleModules.{u, 0} (ZMod (p ^ m)) Y.left} (hF : CategoryTheory.Abelian.PowExact p m F₀) (b : ℤ)
     (hb : ∀ i, b < i → IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u + 1} (ZMod p)) i).obj
       (derivedDirectImageSections (pullback.snd Y.hom (specAlgebraMap k kbar)) (ZMod p)
         ((etaleModuleCoextendScalars (torsionCoeff p m) _).obj
@@ -73,7 +73,7 @@ theorem isZero_homology_fieldBaseChangeCohomology_of_reduction
 end FieldBaseChange
 
 variable {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (p : ℕ) [Fact p.Prime] (m : ℕ) [NeZero m]
 
 omit [Fintype k] in
@@ -81,7 +81,7 @@ omit [Fintype k] in
 extension by zero to the compactification has, modulo `p`, cohomology on `X̄_k̄` vanishing above
 `b`. -/
 theorem isZero_homology_compactSupportFrobeniusCohomology_single_of_reduction
-    (F : EtaleModules.{u, 0} (ZMod (p ^ m)) X) (hF : PowExact p m F) (b : ℤ)
+    (F : EtaleModules.{u, 0} (ZMod (p ^ m)) X) (hF : CategoryTheory.Abelian.PowExact p m F) (b : ℤ)
     (hb : ∀ i, b < i → IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u + 1} (ZMod p)) i).obj
       (derivedDirectImageSections (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))
         (ZMod p) ((etaleModuleCoextendScalars (torsionCoeff p m) _).obj
@@ -93,7 +93,7 @@ theorem isZero_homology_compactSupportFrobeniusCohomology_single_of_reduction
         (compactSupportFrobeniusCohomology.{u, 0} (ZMod (p ^ m)) f j kbar
           ⟨(CochainComplex.singleFunctor _ 0).obj F,
             CochainComplex.plus_singleFunctor_obj F⟩))) := by
-  have hF' : PowExact p m ((etaleModuleExtensionByZero.{u, 0} _ j.immersion).obj F) :=
+  have hF' : CategoryTheory.Abelian.PowExact p m ((etaleModuleExtensionByZero.{u, 0} _ j.immersion).obj F) :=
     hF.map _ (etaleModules_pow_nsmul_id F)
   refine (isZero_homology_fieldBaseChangeCohomology_of_reduction (Over.mk j.toBase) kbar p m hF'
     b hb i hi).of_iso ((DerivedCategory.homologyFunctor _ i).mapIso ?_)

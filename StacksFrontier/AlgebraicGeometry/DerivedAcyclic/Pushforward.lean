@@ -64,20 +64,22 @@ play at equal priority instance search no longer resolves `HasDerivedCategory.{u
 * [Stacks Project, Tag 0G9N](https://stacks.math.columbia.edu/tag/0G9N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.SchemeCohomology (ringedSpace hom)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (pushforwardToDerivedCategory
   derivedPushforward derivedPushforwardUnit)
-open StacksDraft.PseudoCoherence (mapDerivedCategoryCompHomologyFunctorIso)
+open _root_.Stacks.StacksDraft.PseudoCoherence (mapDerivedCategoryCompHomologyFunctorIso)
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The two spellings of the module category
 
@@ -90,44 +92,44 @@ definitional unfolding during instance search.
 /-- Termwise direct image along a morphism of schemes, followed by localization to the derived
 category of the target, is the functor of [Stacks, Tag 079W] for the underlying morphism of
 ringed spaces. -/
-theorem pushforwardToDerivedCategory_scheme_eq {X S : Scheme.{u}} (f : X ⟶ S) :
-    (Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+theorem pushforwardToDerivedCategory_scheme_eq {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
+    (AlgebraicGeometry.Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh (C := S.Modules) =
       pushforwardToDerivedCategory (hom f) :=
   rfl
 
 /-- Pullback of module sheaves along a morphism of schemes is the pullback of the underlying
 morphism of ringed spaces. -/
-theorem pullback_scheme_eq {X S : Scheme.{u}} (f : X ⟶ S) :
-    Scheme.Modules.pullback f = modulePullback (hom f) :=
+theorem pullback_scheme_eq {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
+    AlgebraicGeometry.Scheme.Modules.pullback f = modulePullback (hom f) :=
   rfl
 
 /-- Termwise direct image along a morphism of schemes, followed by localization, has a right
 derived functor: K-injective resolutions compute it. -/
 instance pushforwardToDerivedCategory_scheme_hasRightDerivedFunctor
-    {X S : Scheme.{u}} (f : X ⟶ S) :
-    ((Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
+    ((AlgebraicGeometry.Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh (C := S.Modules)).HasRightDerivedFunctor
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)) :=
   Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.pushforward_hasRightDerivedFunctor (hom f)
 
 /-- The derived direct image of [Stacks, Tag 079W], read as a functor `D(𝒪_X) ⥤ D(𝒪_S)` for a
 morphism of schemes. -/
-abbrev schemeDerivedPushforward {X S : Scheme.{u}} (f : X ⟶ S) :
+abbrev schemeDerivedPushforward {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
     DerivedCategory X.Modules ⥤ DerivedCategory S.Modules :=
   derivedPushforward (hom f)
 
 /-- The canonical comparison exhibiting `AlgebraicGeometry.schemeDerivedPushforward` as a right
 derived functor of termwise direct image. -/
-abbrev schemeDerivedPushforwardUnit {X S : Scheme.{u}} (f : X ⟶ S) :
-    (Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+abbrev schemeDerivedPushforwardUnit {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
+    (AlgebraicGeometry.Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ schemeDerivedPushforward f :=
   derivedPushforwardUnit (hom f)
 
 /-- `AlgebraicGeometry.schemeDerivedPushforward f`, with the comparison
 `AlgebraicGeometry.schemeDerivedPushforwardUnit f`, is a right derived functor of termwise direct
 image with respect to quasi-isomorphisms. -/
-instance schemeDerivedPushforward_isRightDerivedFunctor {X S : Scheme.{u}} (f : X ⟶ S) :
+instance schemeDerivedPushforward_isRightDerivedFunctor {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
     (schemeDerivedPushforward f).IsRightDerivedFunctor (schemeDerivedPushforwardUnit f)
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)) :=
   inferInstanceAs ((derivedPushforward (hom f)).IsRightDerivedFunctor
@@ -140,17 +142,17 @@ instance schemeDerivedPushforward_isRightDerivedFunctor {X S : Scheme.{u}} (f : 
 /-- The cohomology sheaves in the derived category of a complex of quasi-coherent
 `𝒪_X`-modules are quasi-coherent: quasi-coherent modules are a weak Serre subcategory, hence
 closed under the homology of a complex of its members. -/
-theorem isQuasicoherent_derived_homology {X : Scheme.{u}} (K : CochainComplex X.Modules ℤ)
+theorem isQuasicoherent_derived_homology {X : AlgebraicGeometry.Scheme.{u}} (K : CochainComplex X.Modules ℤ)
     (hqc : ∀ n, (K.X n).IsQuasicoherent) (i : ℤ) :
     ((DerivedCategory.homologyFunctor X.Modules i).obj
       (DerivedCategory.Q.obj K)).IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
     ((DerivedCategory.homologyFunctorFactors X.Modules i).app K).symm
-    ((SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_homology K i hqc)
+    ((CategoryTheory.ObjectProperty.prop_homology (SheafOfModules.isQuasicoherent X.ringCatSheaf) K i hqc))
 
 /-- The terms of a stupid truncation in degrees `≤ a` of a complex of quasi-coherent modules are
 quasi-coherent: each is either a term of the complex or zero. -/
-theorem isQuasicoherent_stupidTruncLE {X : Scheme.{u}} (K : CochainComplex X.Modules ℤ)
+theorem isQuasicoherent_stupidTruncLE {X : AlgebraicGeometry.Scheme.{u}} (K : CochainComplex X.Modules ℤ)
     (hqc : ∀ n, (K.X n).IsQuasicoherent) (a i : ℤ) :
     ((K.stupidTrunc (ComplexShape.embeddingUpIntLE a)).X i).IsQuasicoherent := by
   by_cases hi : i ≤ a
@@ -168,27 +170,27 @@ theorem isQuasicoherent_stupidTruncLE {X : Scheme.{u}} (K : CochainComplex X.Mod
 /-- Pullback of module sheaves along an open immersion of schemes is left exact: it is
 isomorphic to restriction to the open subscheme, which is computed on underlying presheaves of
 abelian groups. -/
-theorem pullback_preservesFiniteLimits_of_isOpenImmersion {V S : Scheme.{u}}
-    (j : V ⟶ S) [IsOpenImmersion j] :
-    PreservesFiniteLimits (Scheme.Modules.pullback j) :=
-  preservesFiniteLimits_of_natIso (Scheme.Modules.restrictFunctorIsoPullback j)
+theorem pullback_preservesFiniteLimits_of_isOpenImmersion {V S : AlgebraicGeometry.Scheme.{u}}
+    (j : V ⟶ S) [AlgebraicGeometry.IsOpenImmersion j] :
+    PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback j) :=
+  preservesFiniteLimits_of_natIso (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback j)
 
 /-- A pullback square of schemes along an open immersion remains a pullback square of the
 underlying sheafed spaces: both forgetful functors preserve such a pullback. -/
 theorem isPullback_toShHom
-    {X Y X' Y' : Scheme.{u}} (i : X' ⟶ X) (g : X' ⟶ Y')
-    (f : X ⟶ Y) (j : Y' ⟶ Y) [IsOpenImmersion j]
+    {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} (i : X' ⟶ X) (g : X' ⟶ Y')
+    (f : X ⟶ Y) (j : Y' ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j]
     (h : IsPullback i g f j) :
     IsPullback i.toLRSHom.toShHom g.toLRSHom.toShHom
       f.toLRSHom.toShHom j.toLRSHom.toShHom :=
   have hL : IsPullback i.toLRSHom g.toLRSHom f.toLRSHom j.toLRSHom :=
-    have : PreservesLimit (cospan f j) Scheme.forgetToLocallyRingedSpace := inferInstance
-    h.map Scheme.forgetToLocallyRingedSpace
+    have : PreservesLimit (cospan f j) AlgebraicGeometry.Scheme.forgetToLocallyRingedSpace := inferInstance
+    h.map AlgebraicGeometry.Scheme.forgetToLocallyRingedSpace
   have : PreservesLimit (cospan f.toLRSHom j.toLRSHom)
-      LocallyRingedSpace.forgetToSheafedSpace :=
-    LocallyRingedSpace.IsOpenImmersion.forget_preservesPullback_of_right
+      AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace :=
+    AlgebraicGeometry.LocallyRingedSpace.IsOpenImmersion.forget_preservesPullback_of_right
       j.toLRSHom f.toLRSHom
-  hL.map LocallyRingedSpace.forgetToSheafedSpace
+  hL.map AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace
 
 /-! ### A bound on the cohomological dimension of a derived direct image -/
 
@@ -201,10 +203,10 @@ This is [Stacks, Tag 08D5] for the chosen derived direct image, transported to a
 through the uniqueness of right derived functors, and shifted so that the bound of the source is
 not assumed to be zero. -/
 theorem isLE_rightDerived_obj_of_isQuasicoherent
-    {X S : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     [CompactSpace S]
     (Rf : DerivedCategory X.Modules ⥤ DerivedCategory S.Modules)
-    (α : (Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+    (α : (AlgebraicGeometry.Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ Rf)
     [Rf.IsRightDerivedFunctor α
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ))] :
@@ -242,7 +244,7 @@ theorem isLE_rightDerived_obj_of_isQuasicoherent
 direct image sees `σ^{≥a}K → K` as an isomorphism on `H^q`: the third term of the stupid
 truncation triangle lies in `D^{≤a-1}`, so its image lies in `D^{≤a+N-2}`, which `q` exceeds. -/
 theorem isIso_homologyFunctor_map_rightDerived_stupidTrunc
-    {X : Scheme.{u}} {B : Type*} [Category* B] [Abelian B] [HasDerivedCategory B]
+    {X : AlgebraicGeometry.Scheme.{u}} {B : Type*} [Category* B] [Abelian B] [HasDerivedCategory B]
     (Rf : DerivedCategory X.Modules ⥤ DerivedCategory B)
     [Rf.CommShift ℤ] [Rf.IsTriangulated]
     (N : ℤ)
@@ -291,17 +293,17 @@ theorem isIso_homologyFunctor_map_rightDerived_stupidTrunc
 /-- Pullback along an open immersion preserves quasi-coherence of a cohomology sheaf of an
 object of the derived category. -/
 theorem isQuasicoherent_homology_mapDerivedCategory_pullback
-    {X U : Scheme.{u}} (i : U ⟶ X) [IsOpenImmersion i]
-    [PreservesFiniteLimits (Scheme.Modules.pullback i)] (E : DerivedCategory X.Modules) (n : ℤ)
+    {X U : AlgebraicGeometry.Scheme.{u}} (i : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion i]
+    [PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback i)] (E : DerivedCategory X.Modules) (n : ℤ)
     (hqc : ((DerivedCategory.homologyFunctor X.Modules n).obj E).IsQuasicoherent) :
     ((DerivedCategory.homologyFunctor U.Modules n).obj
-      ((Scheme.Modules.pullback i).mapDerivedCategory.obj E)).IsQuasicoherent := by
-  have hres : ((Scheme.Modules.restrictFunctor i).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback i).mapDerivedCategory.obj E)).IsQuasicoherent := by
+  have hres : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor i).obj
     ((DerivedCategory.homologyFunctor X.Modules n).obj E)).IsQuasicoherent := inferInstance
   exact (SheafOfModules.isQuasicoherent U.ringCatSheaf).prop_of_iso
-    ((mapDerivedCategoryCompHomologyFunctorIso (Scheme.Modules.pullback i) n).app E).symm
+    ((mapDerivedCategoryCompHomologyFunctorIso (AlgebraicGeometry.Scheme.Modules.pullback i) n).app E).symm
     ((SheafOfModules.isQuasicoherent U.ringCatSheaf).prop_of_iso
-      ((Scheme.Modules.restrictFunctorIsoPullback i).app _) hres)
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback i).app _) hres)
 
 /-- **The bound of [Stacks, Tag 08D5], after restriction to a quasi-compact open of the
 target.** For `j : V ⟶ S` an open immersion with `V` quasi-compact, the composite of `Rf_*` with
@@ -312,25 +314,25 @@ The square cut out by `V` is a pullback, so [Stacks, Tag 08FE] identifies the co
 the derived direct image along the restricted morphism `f⁻¹V ⟶ V`, whose target is
 quasi-compact. -/
 theorem isLE_rightDerived_pullback_obj
-    {X S V : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f]
-    (j : V ⟶ S) [IsOpenImmersion j] [CompactSpace V]
+    {X S V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    (j : V ⟶ S) [AlgebraicGeometry.IsOpenImmersion j] [CompactSpace V]
     (Rf : DerivedCategory X.Modules ⥤ DerivedCategory S.Modules)
-    (α : (Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+    (α : (AlgebraicGeometry.Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ Rf)
     [Rf.IsRightDerivedFunctor α
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ))]
-    [PreservesFiniteLimits (Scheme.Modules.pullback j)] :
+    [PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback j)] :
     ∃ N : ℤ, ∀ (E : DerivedCategory X.Modules) (d : ℤ),
       (∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent) →
       E.IsLE d →
-      (((Rf ⋙ (Scheme.Modules.pullback j).mapDerivedCategory).obj E)).IsLE (d + N - 1) := by
+      (((Rf ⋙ (AlgebraicGeometry.Scheme.Modules.pullback j).mapDerivedCategory).obj E)).IsLE (d + N - 1) := by
   let U := Limits.pullback f j
   let i : U ⟶ X := Limits.pullback.fst f j
   let g : U ⟶ V := Limits.pullback.snd f j
-  have : PreservesFiniteLimits (Scheme.Modules.pullback i) :=
+  have : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback i) :=
     pullback_preservesFiniteLimits_of_isOpenImmersion i
-  let Fi := Scheme.Modules.pullback i
-  let Fj := Scheme.Modules.pullback j
+  let Fi := AlgebraicGeometry.Scheme.Modules.pullback i
+  let Fj := AlgebraicGeometry.Scheme.Modules.pullback j
   let Ri := Fi.mapDerivedCategory
   let Rj := Fj.mapDerivedCategory
   let αi := Fi.mapDerivedCategoryFactorsh.inv
@@ -375,22 +377,22 @@ For each cohomological degree `q`, the stupid truncation `σ^{≥a}K` with `a` s
 bounded below with right-acyclic terms, so the comparison is invertible there; and both sides of
 the naturality square for `σ^{≥a}K → K` see that map as an isomorphism on `H^q`. -/
 theorem isIso_homologyFunctor_map_pullback_app
-    {X S V : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f]
-    (j : V ⟶ S) [IsOpenImmersion j] [CompactSpace V]
+    {X S V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    (j : V ⟶ S) [AlgebraicGeometry.IsOpenImmersion j] [CompactSpace V]
     (K : CochainComplex X.Modules ℤ)
     (hqc : ∀ n, (K.X n).IsQuasicoherent)
-    (hacyclic : ∀ n, (Scheme.Modules.pushforward f).rightAcyclic (K.X n))
+    (hacyclic : ∀ n, (CategoryTheory.Functor.rightAcyclic (AlgebraicGeometry.Scheme.Modules.pushforward f) (K.X n)))
     (Rf : DerivedCategory X.Modules ⥤ DerivedCategory S.Modules)
-    (α : (Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+    (α : (AlgebraicGeometry.Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ Rf)
     [Rf.IsRightDerivedFunctor α
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ))]
-    [PreservesFiniteLimits (Scheme.Modules.pullback j)] (q : ℤ) :
-    IsIso (((Scheme.Modules.pullback j).mapDerivedCategory ⋙
+    [PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback j)] (q : ℤ) :
+    IsIso (((AlgebraicGeometry.Scheme.Modules.pullback j).mapDerivedCategory ⋙
       DerivedCategory.homologyFunctor V.Modules q).map
         (α.app ((HomotopyCategory.quotient _ _).obj K))) := by
-  let F := Scheme.Modules.pushforward f
-  let Fj := Scheme.Modules.pullback j
+  let F := AlgebraicGeometry.Scheme.Modules.pushforward f
+  let Fj := AlgebraicGeometry.Scheme.Modules.pullback j
   let Rj := Fj.mapDerivedCategory
   let Φ := Rj ⋙ DerivedCategory.homologyFunctor V.Modules q
   let : Rf.CommShift ℤ := Functor.IsRightDerivedFunctor.commShift Rf α
@@ -431,12 +433,12 @@ right acyclic for `f_*`. Then `f_* K` represents `Rf_* K` in `D(𝒪_S)`: the ca
 from the termwise direct image to any right derived direct image is an isomorphism at `K`. -/
 @[stacks 0G9N]
 theorem isIso_to_rightDerived_of_termwise_acyclic
-    {X S : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (K : CochainComplex X.Modules ℤ)
     (hqc : ∀ n, (K.X n).IsQuasicoherent)
-    (hacyclic : ∀ n, (Scheme.Modules.pushforward f).rightAcyclic (K.X n))
+    (hacyclic : ∀ n, (CategoryTheory.Functor.rightAcyclic (AlgebraicGeometry.Scheme.Modules.pushforward f) (K.X n)))
     (Rf : DerivedCategory X.Modules ⥤ DerivedCategory S.Modules)
-    (α : (Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+    (α : (AlgebraicGeometry.Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ Rf)
     [Rf.IsRightDerivedFunctor α
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ))] :
@@ -444,20 +446,21 @@ theorem isIso_to_rightDerived_of_termwise_acyclic
   rw [DerivedCategory.isIso_iff]
   intro q
   refine Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_isIso_restrict _
-    (fun V : S.affineOpens => (V : S.Opens)) (IsOpenCover.mk (iSup_affineOpens_eq_top S))
+    (fun V : S.affineOpens => (V : S.Opens)) (IsOpenCover.mk (AlgebraicGeometry.iSup_affineOpens_eq_top S))
     fun V => ?_
   let j : (V : S.Opens).toScheme ⟶ S := (V : S.Opens).ι
-  have : IsAffine (V : S.Opens).toScheme := V.property
+  have : AlgebraicGeometry.IsAffine (V : S.Opens).toScheme := V.property
   have : CompactSpace (V : S.Opens).toScheme :=
-    Scheme.compactSpace_of_isAffine (V : S.Opens).toScheme
-  have : PreservesFiniteLimits (Scheme.Modules.pullback j) :=
+    AlgebraicGeometry.Scheme.compactSpace_of_isAffine (V : S.Opens).toScheme
+  have : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback j) :=
     pullback_preservesFiniteLimits_of_isOpenImmersion j
-  exact (NatIso.isIso_map_iff (Scheme.Modules.restrictFunctorIsoPullback j) _).2
+  exact (NatIso.isIso_map_iff (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback j) _).2
     ((NatIso.isIso_map_iff
-      (mapDerivedCategoryCompHomologyFunctorIso (Scheme.Modules.pullback j) q)
+      (mapDerivedCategoryCompHomologyFunctorIso (AlgebraicGeometry.Scheme.Modules.pullback j) q)
       (α.app ((HomotopyCategory.quotient _ _).obj K))).1
       (isIso_homologyFunctor_map_pullback_app f j K hqc hacyclic Rf α q))
 
 end AlgebraicGeometry
 
 end
+end Stacks

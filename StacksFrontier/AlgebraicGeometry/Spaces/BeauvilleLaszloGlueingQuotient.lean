@@ -71,9 +71,10 @@ the underlying presheaves of two fppf sheaves is a morphism of fppf sheaves.
 * [Stacks Project, Tag 0F9U](https://stacks.math.columbia.edu/tag/0F9U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.OverShriek
 
@@ -109,10 +110,11 @@ instance preservesColimits_relocalizeRestrict :
 end CategoryTheory.OverShriek
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {site : BigFppfSite.{u}} {S S' : Scheme.{u}}
+variable {site : BigFppfSite.{u}} {S S' : AlgebraicGeometry.Scheme.{u}}
   {hS : site.Contains S} {hS' : site.Contains S'}
   (g : site.obj hS' ⟶ site.obj hS)
 
@@ -148,12 +150,12 @@ restricted relation. -/
 theorem existsUnique_desc_relocalizeRestrict_quotientSheaf (j : PreRelation R U)
     {A : (BigFppfOver site S' hS')ᵒᵖ ⥤ Type u}
     (hA : Presheaf.IsSheaf (BigFppfOver.topology site S' hS') A)
-    (k : (OverShriek.relocalizeRestrict g).obj U.left ⟶ A)
-    (hk : (OverShriek.relocalizeRestrict g).map j.target.left ≫ k =
-      (OverShriek.relocalizeRestrict g).map j.source.left ≫ k) :
-    ∃! d : (OverShriek.relocalizeRestrict g).obj (quotientSheaf j).obj ⟶ A,
-      (OverShriek.relocalizeRestrict g).map (toQuotientSheaf j) ≫ d = k := by
-  have adj := OverShriek.relocalizeRestrictPullbackAdjunction g (C := site.Schemes)
+    (k : (CategoryTheory.OverShriek.relocalizeRestrict g).obj U.left ⟶ A)
+    (hk : (CategoryTheory.OverShriek.relocalizeRestrict g).map j.target.left ≫ k =
+      (CategoryTheory.OverShriek.relocalizeRestrict g).map j.source.left ≫ k) :
+    ∃! d : (CategoryTheory.OverShriek.relocalizeRestrict g).obj (quotientSheaf j).obj ⟶ A,
+      (CategoryTheory.OverShriek.relocalizeRestrict g).map (toQuotientSheaf j) ≫ d = k := by
+  have adj := CategoryTheory.OverShriek.relocalizeRestrictPullbackAdjunction g (C := site.Schemes)
   -- the transpose of `k`: a morphism out of `U` into a sheaf, invariant under `j`
   set m : U.left ⟶ relocalizePullback g A := adj.homEquiv U.left A k with hm
   have hmInv : j.target.left ≫ m = j.source.left ≫ m := by
@@ -191,30 +193,30 @@ comparison with `G.functor.obj (T/W)`. -/
 theorem exists_iso_relocalizeRestrict_quotientSheaf (j : PreRelation R U)
     {Q : (BigFppfOver site S' hS')ᵒᵖ ⥤ Type u}
     (hQ : Presheaf.IsSheaf (BigFppfOver.topology site S' hS') Q)
-    (π : (OverShriek.relocalizeRestrict g).obj U.left ⟶ Q)
-    (hπ : (OverShriek.relocalizeRestrict g).map j.target.left ≫ π =
-      (OverShriek.relocalizeRestrict g).map j.source.left ≫ π)
+    (π : (CategoryTheory.OverShriek.relocalizeRestrict g).obj U.left ⟶ Q)
+    (hπ : (CategoryTheory.OverShriek.relocalizeRestrict g).map j.target.left ≫ π =
+      (CategoryTheory.OverShriek.relocalizeRestrict g).map j.source.left ≫ π)
     (huniv : ∀ {A : (BigFppfOver site S' hS')ᵒᵖ ⥤ Type u},
       Presheaf.IsSheaf (BigFppfOver.topology site S' hS') A →
-      ∀ k : (OverShriek.relocalizeRestrict g).obj U.left ⟶ A,
-        (OverShriek.relocalizeRestrict g).map j.target.left ≫ k =
-          (OverShriek.relocalizeRestrict g).map j.source.left ≫ k →
+      ∀ k : (CategoryTheory.OverShriek.relocalizeRestrict g).obj U.left ⟶ A,
+        (CategoryTheory.OverShriek.relocalizeRestrict g).map j.target.left ≫ k =
+          (CategoryTheory.OverShriek.relocalizeRestrict g).map j.source.left ≫ k →
         ∃! d : Q ⟶ A, π ≫ d = k) :
-    ∃ e : (OverShriek.relocalizeRestrict g).obj (quotientSheaf j).obj ≅ Q,
-      (OverShriek.relocalizeRestrict g).map (toQuotientSheaf j) ≫ e.hom = π := by
+    ∃ e : (CategoryTheory.OverShriek.relocalizeRestrict g).obj (quotientSheaf j).obj ≅ Q,
+      (CategoryTheory.OverShriek.relocalizeRestrict g).map (toQuotientSheaf j) ≫ e.hom = π := by
   have hQuot : Presheaf.IsSheaf (BigFppfOver.topology site S' hS')
-      ((OverShriek.relocalizeRestrict g).obj (quotientSheaf j).obj) :=
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).obj (quotientSheaf j).obj) :=
     isSheaf_relocalizeRestrict site S' S hS' hS g _ (quotientSheaf j).property
-  have hπQuot : (OverShriek.relocalizeRestrict g).map j.target.left ≫
-      (OverShriek.relocalizeRestrict g).map (toQuotientSheaf j) =
-      (OverShriek.relocalizeRestrict g).map j.source.left ≫
-        (OverShriek.relocalizeRestrict g).map (toQuotientSheaf j) := by
+  have hπQuot : (CategoryTheory.OverShriek.relocalizeRestrict g).map j.target.left ≫
+      (CategoryTheory.OverShriek.relocalizeRestrict g).map (toQuotientSheaf j) =
+      (CategoryTheory.OverShriek.relocalizeRestrict g).map j.source.left ≫
+        (CategoryTheory.OverShriek.relocalizeRestrict g).map (toQuotientSheaf j) := by
     rw [← Functor.map_comp, ← Functor.map_comp, target_toQuotientSheaf_eq_source]
   obtain ⟨a, ha, -⟩ := existsUnique_desc_relocalizeRestrict_quotientSheaf g j hQ π hπ
   obtain ⟨b, hb, -⟩ := huniv hQuot
-    ((OverShriek.relocalizeRestrict g).map (toQuotientSheaf j)) hπQuot
+    ((CategoryTheory.OverShriek.relocalizeRestrict g).map (toQuotientSheaf j)) hπQuot
   obtain ⟨_, -, hPuniq⟩ := existsUnique_desc_relocalizeRestrict_quotientSheaf g j hQuot
-    ((OverShriek.relocalizeRestrict g).map (toQuotientSheaf j)) hπQuot
+    ((CategoryTheory.OverShriek.relocalizeRestrict g).map (toQuotientSheaf j)) hπQuot
   obtain ⟨_, -, hQuniq⟩ := huniv hQ π hπ
   exact ⟨⟨a, b, comp_eq_id_of_unique _ _ _ _ ha hb hPuniq,
     comp_eq_id_of_unique _ _ _ _ hb ha hQuniq⟩, ha⟩
@@ -228,17 +230,17 @@ theorem existsUnique_desc_baseChange_quotientSheaf (j : PreRelation R U)
     (halg : IsAlgebraicSpace site S hS (quotientSheaf j).obj)
     {A : (BigFppfOver site S' hS')ᵒᵖ ⥤ Type u}
     (hA : Presheaf.IsSheaf (BigFppfOver.topology site S' hS') A)
-    (k : (OverShriek.relocalizeRestrict g).obj U.left ⟶ A)
-    (hk : (OverShriek.relocalizeRestrict g).map j.target.left ≫ k =
-      (OverShriek.relocalizeRestrict g).map j.source.left ≫ k) :
+    (k : (CategoryTheory.OverShriek.relocalizeRestrict g).obj U.left ⟶ A)
+    (hk : (CategoryTheory.OverShriek.relocalizeRestrict g).map j.target.left ≫ k =
+      (CategoryTheory.OverShriek.relocalizeRestrict g).map j.source.left ≫ k) :
     ∃! d : ((BeauvilleLaszlo.Space.baseChange site S' S hS' hS g).obj
         ⟨(quotientSheaf j).obj, halg⟩).obj ⟶ A,
-      (OverShriek.relocalizeRestrict g).map (toQuotientSheaf j) ≫ d = k :=
+      (CategoryTheory.OverShriek.relocalizeRestrict g).map (toQuotientSheaf j) ≫ d = k :=
   existsUnique_desc_relocalizeRestrict_quotientSheaf g j hA k hk
 
 end AlgebraicGeometry.Space
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 namespace BeauvilleLaszlo.Space
 
@@ -330,3 +332,4 @@ theorem overX'_map_glueingDataIsoOfComponents_hom
 end BeauvilleLaszlo.Space
 
 end
+end Stacks

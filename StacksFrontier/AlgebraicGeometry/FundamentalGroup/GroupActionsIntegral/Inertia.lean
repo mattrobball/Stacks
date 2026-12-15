@@ -39,9 +39,11 @@ base-change result.
 
 @[expose] public section
 
+namespace Stacks
 open scoped Pointwise
 
 namespace MulSemiringAction
+open scoped _root_.MulSemiringAction
 
 variable {G R A : Type*} [Group G] [CommRing R] [MulSemiringAction G R]
 
@@ -126,3 +128,4 @@ public theorem inertia_eq_inertia_baseChange
       hg (Algebra.TensorProduct.includeRight r)
 
 end MulSemiringAction
+end Stacks

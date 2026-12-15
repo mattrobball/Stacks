@@ -70,15 +70,17 @@ the vertices are definitionally but not syntactically chosen pullbacks.
 * [Stacks Project, Tag 084R](https://stacks.math.columbia.edu/tag/084R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {I : Type u} [Category.{u} I] [IsCofiltered I]
   (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (i : I)
   {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : T ⟶ D.obj i)
@@ -233,7 +235,7 @@ include hD hAffine hT in
 /-- Every stage of the restricted system is quasi-separated, as soon as `T` is: the
 projection to `T` is affine, hence quasi-separated. -/
 theorem isAbsolutelyQuasiSeparated_restrictDiagram_obj
-    {hZ : B.Contains (⊤_ Scheme.{u})}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
     (hTqs : IsAbsolutelyQuasiSeparated B S hS hZ T) (j : Over i) :
     IsAbsolutelyQuasiSeparated B S hS hZ ((restrictDiagram B S hS D i g).obj j) :=
   isAbsolutelyQuasiSeparated_of_isQuasiSeparated B S hS hZ
@@ -249,8 +251,9 @@ image of `V` in `limit D`: both are the fibre product of `limit D` with `V` over
 noncomputable def restrictConePtIsoPreimage (V : Subfunctor (D.obj i)) :
     (restrictCone B S hS D i V.ι).pt ≅ (V.preimage (limit.π D i)).toFunctor :=
   (isPullback_restrictCone B S hS D i V.ι).isoIsPullback _ _
-    (Subfunctor.isPullback_preimage (limit.π D i) V).flip
+    (CategoryTheory.Subfunctor.isPullback_preimage (limit.π D i) V).flip
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

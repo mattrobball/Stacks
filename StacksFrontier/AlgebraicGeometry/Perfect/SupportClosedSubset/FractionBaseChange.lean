@@ -164,7 +164,7 @@ public theorem fractionCochain_restrict (p : ℕ) (V : X'.Opens)
     (eqToHom (inter_image f g V p q)) _ _).symm
   refine Eq.trans (restrict_smul_eq g F _ _ _) ?_
   refine smul_congr F ?_ ?_
-  · refine Eq.trans ?_ (map_ringInverse (eqToHom (inter_image f g V p q))
+  · refine Eq.trans ?_ (SupportedFraction.map_ringInverse (eqToHom (inter_image f g V p q))
       (isUnit_prodEquations f (g ''ᵁ V) p q)).symm
     refine Eq.trans (hom_ringInverse _
       (isUnit_prodEquations (fun j => g.appTop (f j)) V p q)) ?_

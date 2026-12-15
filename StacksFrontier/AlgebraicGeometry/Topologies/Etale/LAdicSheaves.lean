@@ -55,13 +55,15 @@ The module universe is left free. The coefficient rings are `ZMod _`, which live
 * [Stacks Project, Tag 03UM](https://stacks.math.columbia.edu/tag/03UM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
@@ -131,7 +133,7 @@ sheaves whose successive scalar reductions are isomorphisms. -/
   sga "4½ Rapport 2.1" "Z_ℓ-sheaf definition",
   sga "5 V 3.1.1" "A=Z_ℓ, J=(ℓ), étale site",
   sga "5 VI 1.1.1", sga "5 VI 1.2" "Z_ℓ-sheaf definition"]
-public structure LAdicSheaf [IsNoetherian X.obj] [Fact ℓ.Prime] where
+public structure LAdicSheaf [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime] where
   /-- The sheaf at each finite level. -/
   level : (n : ℕ) → FiniteLevelSheaf.{u, m} B X ℓ n
   /-- Every finite level is constructible. -/
@@ -149,7 +151,7 @@ finite levels. -/
   sga "5 V 3.1" "morphisms, ℓ-adic case",
   sga "5 VI 1.1.1" "morphisms",
   sga "5 VI 1.2" "morphisms", sga "4½ Rapport 2.6" "hom(F,G)"]
-public structure LAdicSheaf.Hom [IsNoetherian X.obj] [Fact ℓ.Prime]
+public structure LAdicSheaf.Hom [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
     (F G : LAdicSheaf.{u, m} B X ℓ) where
   /-- The morphism at each finite level. -/
   app : ∀ n, F.level n ⟶ G.level n
@@ -160,7 +162,7 @@ public structure LAdicSheaf.Hom [IsNoetherian X.obj] [Fact ℓ.Prime]
 
 /-- Two morphisms of ℓ-adic sheaves agreeing at every finite level are equal. -/
 @[ext]
-public theorem LAdicSheaf.Hom.ext [IsNoetherian X.obj] [Fact ℓ.Prime]
+public theorem LAdicSheaf.Hom.ext [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
     {F G : LAdicSheaf.{u, m} B X ℓ} {f g : LAdicSheaf.Hom B X ℓ F G}
     (h : ∀ n, f.app n = g.app n) : f = g := by
   cases f
@@ -170,7 +172,7 @@ public theorem LAdicSheaf.Hom.ext [IsNoetherian X.obj] [Fact ℓ.Prime]
   exact h n
 
 /-- ℓ-adic sheaves form the category of compatible inverse systems. -/
-public instance LAdicSheaf.category [IsNoetherian X.obj] [Fact ℓ.Prime] :
+public instance LAdicSheaf.category [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime] :
     Category (LAdicSheaf.{u, m} B X ℓ) where
   Hom := LAdicSheaf.Hom B X ℓ
   id F := ⟨fun _ => 𝟙 _, by intro n; simp⟩
@@ -185,7 +187,7 @@ public instance LAdicSheaf.category [IsNoetherian X.obj] [Fact ℓ.Prime] :
 /-- **Stacks 03UM.** A lisse ℓ-adic sheaf has locally constant sheaves at every finite
 level. -/
 @[stacks 03UM "lisse"]
-public abbrev LAdicSheaf.IsLisse [IsNoetherian X.obj] [Fact ℓ.Prime]
+public abbrev LAdicSheaf.IsLisse [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
     (F : LAdicSheaf.{u, m} B X ℓ) : Prop :=
   ∀ n, Stacks.ConstantSheaf.IsLocallyConstant
     (SmallEtale.topology B X.obj X.property) (F.level n)
@@ -193,3 +195,4 @@ public abbrev LAdicSheaf.IsLisse [IsNoetherian X.obj] [Fact ℓ.Prime]
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

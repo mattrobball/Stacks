@@ -57,18 +57,20 @@ the radical of the annihilator.
 * [Stacks Project, Tag 0FD0](https://stacks.math.columbia.edu/tag/0FD0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.IdealPowerSmul (closedIdeal)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance_reducible] AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- A section of the structure sheaf over an affine open which lies in the ideal of the closed
 complement of `V` is nonvanishing only inside `V`: the closed set it cuts out contains that
@@ -80,9 +82,9 @@ theorem basicOpen_le_of_mem_closedIdeal (V : X.Opens) (W : X.affineOpens) (a : �
   by_contra hxV
   have hxW : x ∈ W.val := X.basicOpen_le a hx
   have hxsupp : x ∈ (closedIdeal ⟨(V : Set X)ᶜ, isClosed_compl_iff.mpr V.is_open'⟩).support :=
-    (Scheme.IdealSheafData.coe_support_vanishingIdeal
+    (AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal
       (⟨(V : Set X)ᶜ, isClosed_compl_iff.mpr V.is_open'⟩ : Closeds X)).ge hxV
-  rw [Scheme.IdealSheafData.mem_support_iff_of_mem hxW, Scheme.mem_zeroLocus_iff] at hxsupp
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem hxW, AlgebraicGeometry.Scheme.mem_zeroLocus_iff] at hxsupp
   exact hxsupp a ha hx
 
 /-- **The annihilation step on one affine open.** Let `N` be a quasi-coherent submodule of a
@@ -95,14 +97,14 @@ open of `a`; those sections are the localization of the sections over the affine
 `a`, so every section is killed by a power of `a`, and finiteness of the module of sections turns
 the pointwise powers into one. That says `a` lies in the radical of the annihilator, and the
 annihilator contains a power of a finitely generated ideal lying in its radical. -/
-theorem exists_pow_smul_submodule_obj_eq_bot [IsLocallyNoetherian X] (M : X.Modules)
-    [M.IsCoherent] (N : M.Submodule) (hN : N.toSheafOfModules.IsQuasicoherent) (V : X.Opens)
+theorem exists_pow_smul_submodule_obj_eq_bot [AlgebraicGeometry.IsLocallyNoetherian X] (M : X.Modules)
+    [(Root.SheafOfModules.IsCoherent M)] (N : M.Submodule) (hN : N.toSheafOfModules.IsQuasicoherent) (V : X.Opens)
     (hvan : ∀ W₀ : X.Opens, W₀ ≤ V → N.toSubmodule.obj (op W₀) = ⊥) (W : X.affineOpens) :
     ∃ k : ℕ, (closedIdeal ⟨(V : Set X)ᶜ, isClosed_compl_iff.mpr V.is_open'⟩).ideal W ^ k •
       (show Submodule Γ(X, W.val) Γ(M, W.val) from N.toSubmodule.obj (op W.val)) = ⊥ := by
   classical
   have hNqc : (N.toSheafOfModules : X.Modules).IsQuasicoherent := hN
-  have hring : IsNoetherianRing Γ(X, W.val) := IsLocallyNoetherian.component_noetherian W
+  have hring : IsNoetherianRing Γ(X, W.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian W
   have hMfin : Module.Finite Γ(X, W.val) Γ(M, W.val) := moduleFinite_sections M W
   have hMnoeth : _root_.IsNoetherian Γ(X, W.val) Γ(M, W.val) := inferInstance
   set NW : Submodule Γ(X, W.val) Γ(M, W.val) := N.toSubmodule.obj (op W.val) with hNW
@@ -163,8 +165,8 @@ of `p` on `K` are annihilated by a power of `ℐ`, and Artin–Rees on that one 
 from a high enough ideal power. Vanishing of the intersection then spreads from `W` to all of its
 opens because the intersection is quasi-coherent, and the two halves of `V ⊔ W` are glued by the
 locality of vanishing. -/
-theorem exists_submodule_eq_of_injective_sup_affine [IsLocallyNoetherian X] (M F : X.Modules)
-    [M.IsCoherent] [F.IsCoherent] (p : M ⟶ F) (K : M.Submodule)
+theorem exists_submodule_eq_of_injective_sup_affine [AlgebraicGeometry.IsLocallyNoetherian X] (M F : X.Modules)
+    [(Root.SheafOfModules.IsCoherent M)] [(Root.SheafOfModules.IsCoherent F)] (p : M ⟶ F) (K : M.Submodule)
     (hK : K.toSheafOfModules.IsQuasicoherent) (V : X.Opens)
     (hinj : ∀ W₀ : X.Opens, W₀ ≤ V → ∀ s ∈ K.toSubmodule.obj (op W₀),
       (p.val.app (op W₀)) s = 0 → s = 0)
@@ -177,7 +179,7 @@ theorem exists_submodule_eq_of_injective_sup_affine [IsLocallyNoetherian X] (M F
   have hKqc : (K.toSheafOfModules : X.Modules).IsQuasicoherent := hK
   have hMqc : M.IsQuasicoherent := isQuasicoherent_of_isCoherent M
   have hFqc : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
-  have hKcoh : (K.toSheafOfModules : X.Modules).IsCoherent :=
+  have hKcoh : (Root.SheafOfModules.IsCoherent (K.toSheafOfModules : X.Modules)) :=
     Stacks.AlgebraicGeometry.IdealPowerSmul.isCoherent_of_isQuasicoherent_submodule M K hK
   set ℐ : X.IdealSheafData := closedIdeal ⟨(V : Set X)ᶜ, isClosed_compl_iff.mpr V.is_open'⟩ with hℐ
   set ψ : (K.toSheafOfModules : X.Modules) ⟶ F := K.ι ≫ p with hψ
@@ -282,3 +284,4 @@ theorem exists_submodule_eq_of_injective_sup_affine [IsLocallyNoetherian X] (M F
 end AlgebraicGeometry
 
 end
+end Stacks

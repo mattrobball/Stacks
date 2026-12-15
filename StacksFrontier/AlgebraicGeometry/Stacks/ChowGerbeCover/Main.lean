@@ -38,15 +38,17 @@ and Stacks 0CPI (`h0CPI`, extending a section after an admissible blowup).
 * [Stacks Project, Tag 0CQ7](https://stacks.math.columbia.edu/tag/0CQ7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Situation (d) of the proof of Stacks 0CQ7.** Over a quasi-compact quasi-separated base
 `q₀ : Y₀ ⟶ Y`, a family of local sections and a quasi-compact open `V₀` lying over the gerbe
@@ -313,3 +315,4 @@ theorem hasProperCompactifiableCover_of_isGerbeOver_of
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

@@ -53,17 +53,19 @@ Both point spaces carry the topologies of Stacks 03BX and Stacks 04XL as local i
 * [Stacks Project, Tag 0GW7](https://stacks.math.columbia.edu/tag/0GW7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology pointTopology
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A point of a closed set maximal for specialization -/
 
@@ -99,7 +101,7 @@ scheme which is surjective on points.** The smooth surjective presentation of St
 surjective comparison 1-morphism from the algebraic stack of the algebraic space that scheme
 represents gives a chart of the shape Stacks 0GVZ consumes. -/
 private theorem exists_smoothDiagram_schemeChart_surjective
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val) :
     ∃ (U : BigFppfOver B S hS) (f : fibredCategory B S hS (yoneda.obj U) ⟶ 𝒳),
       HasPropertyOnSomeSmoothDiagram B S hS
@@ -128,7 +130,7 @@ maximality of `u` forces `u' = u` and hence `x' = φ u`. Applied to `x₁` and t
 which specialize to `φ u` because `φ u ∈ C`, this gives `x₁ = φ u = x₂`. -/
 @[stacks 0GW7]
 theorem t0Space_points_of_isDecent
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (hdecent : IsDecent B S hS 𝒳) :
     T0Space (points B S hS 𝒳.val 𝒳.property) := by
@@ -167,3 +169,4 @@ theorem t0Space_points_of_isDecent
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

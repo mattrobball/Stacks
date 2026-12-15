@@ -72,6 +72,7 @@ which `AlgebraicGeometry.Space.exists_isLE_of_isPerfect` is stated.
 * [Stacks Project, Tag 071X](https://stacks.math.columbia.edu/tag/071X)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -81,19 +82,20 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance] smallEtaleRingedSite_hasSheafify_addCommGrpCat
   smallEtaleRingedSite_wEqualsLocallyBijective_addCommGrpCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
   (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
 
 /-- **[Stacks, Tag 0GFG].** Let `S` be a scheme, let `X` be a quasi-compact and quasi-separated
@@ -119,8 +121,8 @@ theorem eventually_subsingleton_hom_iff_truncLE_of_isPerfect
     (P : DerivedCategory (Modules.{u, u} B S hS X hX))
     (hP : (smallEtaleRingedSite B S hS X hX).IsPerfect P)
     (E : DerivedCategory (Modules.{u, u} B S hS X hX))
-    (_hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) i).obj
-      E).IsQuasicoherentOnSite)
+    (_hE : ∀ i : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) i).obj
+      E)))
     (a : ℤ) :
     (∃ N : ℤ, ∀ i : ℤ, i ≤ N → Subsingleton (P⟦-i⟧ ⟶ E)) ↔
       ∃ N : ℤ, ∀ i : ℤ, i ≤ N →
@@ -131,3 +133,4 @@ theorem eventually_subsingleton_hom_iff_truncLE_of_isPerfect
 end AlgebraicGeometry.Space
 
 end
+end Stacks

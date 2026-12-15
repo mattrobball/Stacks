@@ -35,29 +35,31 @@ Stacks 0B3V at the section `s_{x'}` of `𝐏((x'^*ℰ)_Zar)` and the identificat
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 attribute [local instance] Stacks.ProjectiveBundleConormal.monoidalSheafTensor
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable (X : AlgebraicSpaces B S hS) (E : SheafOfModules.{u} (structureRingSheaf B S hS X))
-  (hE : E.IsQuasicoherentOnSite) (Q : InvertibleQuotient X E)
+  (hE : (SheafOfModules.IsQuasicoherentOnSite E)) (Q : InvertibleQuotient X E)
 
 /-- **The reading of a glued isomorphism at a point through a chart** (generic): if `R` reads
 `φu` as the five-fold composite through `s`, `θ`, `F`, `Z` and `Ch`, and the base change along
 `P` carries every factor to the corresponding factor at the point (`hsq`, `hθ`, `hF`, `hz`, the
 paste `hpaste` of the target maps), then `R'` reads `φx` followed by the target map `tx` and `Zx`
 as `sx ≫ θx ≫ Fx`. -/
-theorem _root_.CategoryTheory.Functor.conormalGlue_point {𝒜 ℬ 𝒞 𝒟 : Type*} [Category 𝒜]
+theorem _root_.Stacks.CategoryTheory.Functor.conormalGlue_point {𝒜 ℬ 𝒞 𝒟 : Type*} [Category 𝒜]
     [Category ℬ] [Category 𝒞] [Category 𝒟] (P : 𝒞 ⥤ 𝒟) (R : ℬ ⥤ 𝒞) (R' : 𝒜 ⥤ 𝒟)
     (Φ : ℬ ⥤ 𝒜) {Ku Cu Nk : ℬ} {Kx Cx Nk' : 𝒜} {a₁ a₂ a₃ : 𝒞} {b₁ b₂ b₃ : 𝒟}
     (φu : Ku ⟶ Cu) (φx : Kx ⟶ Cx) (Ch : Cu ≅ Nk) (tx : Cx ⟶ Nk')
@@ -221,7 +223,7 @@ theorem zariskiReading_pointPullback_sectionConormal_of
         (Stacks.SheafOfModules.Invertible.tensorPower (structureCommRings B S hS X)
         (structureRingSheaf B S hS X).property Q.L (-1)))
         (isQuasicoherentOnSite_sectionConormalSource X E hE Q) x h).hom ≫
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map (s T x) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map (s T x) ≫
       (Stacks.Divisors.conormalSourceBaseChange ((BigFppfOver.toScheme B S hS).map h)
         (pointZariskiModule X E T x) (pointZariskiModule X E T' (yoneda.map h ≫ x))
         (pointZariskiModuleBaseChangeIso X E hE x h) (sectionPointQuotient X E hE Q T x)
@@ -279,7 +281,7 @@ theorem zariskiReading_pointPullback_sectionConormal_of
       ((projectiveBundleSituation X E hE hb).relativeProjPoints.fibreComparison T x h)
     (isPullback_sectionFibreLift_fibreComparison X E hE hb σ hσ h x).w.symm
     (toScheme_map_sectionFibreLift_comp_fibreComparison X E hE hb x h σ hσ)
-  exact CategoryTheory.Functor.conormalGlue_point (Scheme.Modules.pullback
+  exact CategoryTheory.Functor.conormalGlue_point (AlgebraicGeometry.Scheme.Modules.pullback
       ((BigFppfOver.toScheme B S hS).map h)) (zariskiReadingFunctor T) (zariskiReadingFunctor T')
       (modulePullback B S hS (yonedaSpaceMap h))
     ((modulePullback B S hS (pointHom x)).map φ) ((modulePullback B S hS
@@ -402,7 +404,7 @@ theorem zariskiReading_pointPullback_sectionConormalIso_of
           (Stacks.SheafOfModules.Invertible.tensorPower (structureCommRings B S hS X)
           (structureRingSheaf B S hS X).property Q.L (-1)))
         (isQuasicoherentOnSite_sectionConormalSource X E hE Q) x h).hom ≫
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map (s T x) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map (s T x) ≫
       (Stacks.Divisors.conormalSourceBaseChange ((BigFppfOver.toScheme B S hS).map h)
         (pointZariskiModule X E T x) (pointZariskiModule X E T' (yoneda.map h ≫ x))
         (pointZariskiModuleBaseChangeIso X E hE x h) (sectionPointQuotient X E hE Q T x)
@@ -449,12 +451,12 @@ is the explicit source reading at `u ∘ h`, Stacks 0B3V at `s_{u ∘ h}` and th
 theorem zariskiReading_pointPullback_sectionConormalIso
     (hc : ∀ {T T' : BigFppfOver B S hS} (h : T' ⟶ T),
       ∀ (N M : Modules.{u, u} B S hS (yonedaSpace B S hS T).obj (yonedaSpace B S hS T).property)
-      (hN : N.IsQuasicoherentOnSite) (hM : M.IsQuasicoherentOnSite),
+      (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hM : (SheafOfModules.IsQuasicoherentOnSite M)),
       CategoryTheory.Functor.TensorPasteUpper
       (ℬ := ((BigFppfOver.toScheme B S hS).obj T').Modules)
-      (iℬ := Scheme.Modules.instCategory)
+      (iℬ := AlgebraicGeometry.Scheme.Modules.instCategory)
       (𝒞 := ((BigFppfOver.toScheme B S hS).obj T).Modules)
-      (i𝒞 := Scheme.Modules.instCategory)
+      (i𝒞 := AlgebraicGeometry.Scheme.Modules.instCategory)
       (D' := (MonoidalCategory.tensorObj (C := Modules.{u, u} B S hS (yoneda.obj T)
           (isAlgebraicSpace_yoneda B S hS T)) (N) (M)))
       (C' := (((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -463,9 +465,9 @@ theorem zariskiReading_pointPullback_sectionConormalIso
           (forget₂ CommRingCat RingCat)
               ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf.property⟩)).obj
               ((zariskiReadingFunctor T).obj (N))).obj ((zariskiReadingFunctor T).obj (M)))
-      (Y₁ := (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
+      (Y₁ := (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
           ((zariskiReadingFunctor T).obj (N)))
-      (Y₂ := (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
+      (Y₂ := (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
           ((zariskiReadingFunctor T).obj (M)))
       (W₁ := (zariskiReadingFunctor T').obj ((modulePullback B S hS
           (representedSpaceMap B S hS h)).obj (N)))
@@ -478,7 +480,7 @@ theorem zariskiReading_pointPullback_sectionConormalIso
           (isAlgebraicSpace_yoneda B S hS T')) ((modulePullback B S hS
           (representedSpaceMap B S hS h)).obj (N)) ((modulePullback B S hS
           (representedSpaceMap B S hS h)).obj (M))))
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)) (zariskiReadingFunctor T)
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)) (zariskiReadingFunctor T)
           (zariskiReadingFunctor T') (Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((BigFppfOver.toScheme B S hS).obj T').presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ ((BigFppfOver.toScheme B S hS).obj T').presheaf
@@ -512,7 +514,7 @@ theorem zariskiReading_pointPullback_sectionConormalIso
       haveI : IsInvertible (structureCommRings B S hS X) (structureRingSheaf B S hS X).property
           Q.L := Q.invertible.toAlgebraicGeometry
       (CategoryTheory.Functor.compBifunctorMap (𝒞 := ((BigFppfOver.toScheme B S hS).obj T).Modules)
-          (iC := Scheme.Modules.instCategory)
+          (iC := AlgebraicGeometry.Scheme.Modules.instCategory)
       (Stacks.SheafOfModules.Tensor.sheafTensor ⟨((BigFppfOver.toScheme B S hS).obj T).presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ ((BigFppfOver.toScheme B S hS).obj T).presheaf
           (forget₂ CommRingCat RingCat)
@@ -550,7 +552,7 @@ theorem zariskiReading_pointPullback_sectionConormalIso
       haveI : IsInvertible (structureCommRings B S hS X) (structureRingSheaf B S hS X).property
           Q.L := Q.invertible.toAlgebraicGeometry
       (CategoryTheory.Functor.compBifunctorMap (𝒞 := ((BigFppfOver.toScheme B S hS).obj T).Modules)
-          (iC := Scheme.Modules.instCategory)
+          (iC := AlgebraicGeometry.Scheme.Modules.instCategory)
       (Stacks.SheafOfModules.Tensor.sheafTensor ⟨((BigFppfOver.toScheme B S hS).obj T).presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ ((BigFppfOver.toScheme B S hS).obj T).presheaf
           (forget₂ CommRingCat RingCat)
@@ -585,3 +587,4 @@ end Point
 end AlgebraicGeometry.Space
 
 end
+end Stacks

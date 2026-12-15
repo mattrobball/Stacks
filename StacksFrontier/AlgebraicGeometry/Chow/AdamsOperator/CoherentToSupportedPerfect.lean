@@ -92,15 +92,17 @@ connecting morphism is corrected by the shift-commutation isomorphism.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated StrictlyPerfect
 
 universe w v u
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 /-- **The cohomology of an object placed in degree zero vanishes away from degree zero.** For an
 object `A` of an abelian category, the `n`-th cohomology of `A[0]` is the `n`-th homology of the
@@ -108,9 +110,9 @@ cochain complex with `A` in degree zero, which is zero for `n ≠ 0` because tha
 concentrated in degree zero. -/
 theorem isZero_homology_singleFunctor_obj {C : Type u} [Category.{v} C] [Abelian C]
     [HasDerivedCategory.{w} C] (A : C) {n : ℤ} (hn : n ≠ 0) :
-    IsZero ((homologyFunctor C n).obj ((singleFunctor C 0).obj A)) := by
+    IsZero ((DerivedCategory.homologyFunctor C n).obj ((DerivedCategory.singleFunctor C 0).obj A)) := by
   refine IsZero.of_iso ?_
-    ((homologyFunctorFactors C n).app ((CochainComplex.singleFunctor C 0).obj A))
+    ((DerivedCategory.homologyFunctorFactors C n).app ((CochainComplex.singleFunctor C 0).obj A))
   rcases lt_or_gt_of_ne hn with h | h
   · exact CochainComplex.isZero_of_isGE _ 0 n h
   · exact CochainComplex.isZero_of_isLE _ 0 n h
@@ -169,10 +171,11 @@ theorem cls_add_of_shortExact {C : Type u} [Category.{v} C] [Abelian C]
 end CategoryTheory.Pretriangulated.K0
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] (hX : IsRegular X)
+variable {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (hX : IsRegular X)
 
 /-- **A coherent module on a closed subscheme of a regular scheme, pushed forward and placed in
 degree zero, is a perfect complex supported on that subscheme.** The direct image `i_*ℱ` of a
@@ -183,11 +186,11 @@ other degrees vanish. -/
 def singlePushforwardSupportedPerfect (F : Stacks.SheafOfModules.CoherentModules Z.ringCatSheaf) :
     supportedPerfectDerivedCategory i :=
   ⟨(DerivedCategory.singleFunctor (OXMod.{u, u} X.toRingedSpace) 0).obj
-      ((Scheme.Modules.pushforward i).obj F.obj),
-    have : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
-    have : SheafOfModules.IsCoherent (F.obj : Z.Modules) :=
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F.obj),
+    have : AlgebraicGeometry.IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+    have : Root.SheafOfModules.IsCoherent (F.obj : Z.Modules) :=
       CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
-    have : SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj F.obj) :=
+    have : Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F.obj) :=
       isCoherent_pushforward_of_isClosedImmersion i (F.obj : Z.Modules)
     isPerfect_single_of_isCoherent_of_isRegular hX _, by
     intro n
@@ -195,16 +198,16 @@ def singlePushforwardSupportedPerfect (F : Stacks.SheafOfModules.CoherentModules
     · subst hn
       refine (SheafOfModules.supp_eq_of_iso ((DerivedCategory.singleFunctorCompHomologyFunctorIso
         (OXMod.{u, u} X.toRingedSpace) 0).app
-          ((Scheme.Modules.pushforward i).obj F.obj))).subset.trans ?_
+          ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F.obj))).subset.trans ?_
       intro x hx
       by_contra hxr
       exact notMem_supp_pushforward_of_notMemRange i (F.obj : Z.Modules) x hxr hx
     · have hz := DerivedCategory.isZero_homology_singleFunctor_obj
-        (C := OXMod.{u, u} X.toRingedSpace) ((Scheme.Modules.pushforward i).obj F.obj) hn
+        (C := OXMod.{u, u} X.toRingedSpace) ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F.obj) hn
       have h0 : SheafOfModules.supp
           ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) n).obj
             ((DerivedCategory.singleFunctor (OXMod.{u, u} X.toRingedSpace) 0).obj
-              ((Scheme.Modules.pushforward i).obj F.obj))) = ∅ :=
+              ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F.obj))) = ∅ :=
         SheafOfModules.supp_eq_empty_of_isZero hz
       exact h0.subset.trans (Set.empty_subset _)⟩
 
@@ -215,7 +218,7 @@ theorem singlePushforwardSupportedPerfect_obj
     (F : Stacks.SheafOfModules.CoherentModules Z.ringCatSheaf) :
     (singlePushforwardSupportedPerfect i hX F).obj =
       (DerivedCategory.singleFunctor (OXMod.{u, u} X.toRingedSpace) 0).obj
-        ((Scheme.Modules.pushforward i).obj F.obj) :=
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F.obj) :=
   rfl
 
 /-- **The class of `(i_*ℱ)[0]` is additive along short exact sequences of coherent modules.** The
@@ -227,22 +230,22 @@ the three direct images placed in degree zero. -/
 theorem cls_singlePushforwardSupportedPerfect_add
     (S : ShortComplex (Stacks.SheafOfModules.CoherentModules Z.ringCatSheaf))
     (hS : S.ShortExact) :
-    Pretriangulated.K0.cls (singlePushforwardSupportedPerfect i hX S.X₂) =
-      Pretriangulated.K0.cls (singlePushforwardSupportedPerfect i hX S.X₁) +
-        Pretriangulated.K0.cls (singlePushforwardSupportedPerfect i hX S.X₃) := by
+    CategoryTheory.Pretriangulated.K0.cls (singlePushforwardSupportedPerfect i hX S.X₂) =
+      CategoryTheory.Pretriangulated.K0.cls (singlePushforwardSupportedPerfect i hX S.X₁) +
+        CategoryTheory.Pretriangulated.K0.cls (singlePushforwardSupportedPerfect i hX S.X₃) := by
   have : PreservesFiniteLimits (SheafOfModules.pushforward.{u} i.toRingCatSheafHom) :=
-    inferInstanceAs (PreservesFiniteLimits (Scheme.Modules.pushforward i))
+    inferInstanceAs (PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pushforward i))
   have : PreservesFiniteColimits (SheafOfModules.pushforward.{u} i.toRingCatSheafHom) :=
     Scheme.Modules.preservesFiniteColimits_pushforward_of_isClosedImmersion i
   have : (SheafOfModules.pushforward.{u} i.toRingCatSheafHom).PreservesZeroMorphisms :=
-    inferInstanceAs ((Scheme.Modules.pushforward i).PreservesZeroMorphisms)
+    inferInstanceAs ((AlgebraicGeometry.Scheme.Modules.pushforward i).PreservesZeroMorphisms)
   have : (ObjectProperty.ι
       (Stacks.SheafOfModules.coherentModules Z.ringCatSheaf)).PreservesZeroMorphisms :=
     Functor.preservesZeroMorphisms_of_full _
   have hS₁ := hS.map_of_exact
     (ObjectProperty.ι (Stacks.SheafOfModules.coherentModules Z.ringCatSheaf))
   have hS₂ := hS₁.map_of_exact (SheafOfModules.pushforward.{u} i.toRingCatSheafHom)
-  exact Pretriangulated.K0.cls_add_of_shortExact (C := OXMod.{u, u} X.toRingedSpace) hS₂
+  exact CategoryTheory.Pretriangulated.K0.cls_add_of_shortExact (C := OXMod.{u, u} X.toRingedSpace) hS₂
     (singlePushforwardSupportedPerfect i hX S.X₁) (singlePushforwardSupportedPerfect i hX S.X₂)
     (singlePushforwardSupportedPerfect i hX S.X₃) rfl rfl rfl
 
@@ -258,8 +261,8 @@ degree-zero complexes. -/
 @[stacks 0FEQ]
 def coherentToSupportedPerfectHom :
     KZero (Stacks.SheafOfModules.CoherentModules Z.ringCatSheaf) →+
-      Pretriangulated.K0 (supportedPerfectDerivedCategory i) :=
-  KZero.lift (fun F => Pretriangulated.K0.cls (singlePushforwardSupportedPerfect i hX F))
+      CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i) :=
+  KZero.lift (fun F => CategoryTheory.Pretriangulated.K0.cls (singlePushforwardSupportedPerfect i hX F))
     (cls_singlePushforwardSupportedPerfect_add i hX)
 
 /-- **Stacks Project, Tag 0FEQ.** The canonical homomorphism
@@ -269,9 +272,10 @@ of the perfect complex `(i_*ℱ)[0]`. -/
 theorem coherentToSupportedPerfectHom_mk
     (F : Stacks.SheafOfModules.CoherentModules Z.ringCatSheaf) :
     coherentToSupportedPerfectHom i hX (KZero.mk _ F) =
-      Pretriangulated.K0.cls (singlePushforwardSupportedPerfect i hX F) :=
+      CategoryTheory.Pretriangulated.K0.cls (singlePushforwardSupportedPerfect i hX F) :=
   KZero.lift_mk _ _ _
 
 end AlgebraicGeometry
 
 end
+end Stacks

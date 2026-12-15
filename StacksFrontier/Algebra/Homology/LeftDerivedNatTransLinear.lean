@@ -51,17 +51,19 @@ Note the contrast with `CategoryTheory.Functor.linear_rightDerived`, which is li
 resolution functor to be linear, hence an `R`-linear source category. The two are independent.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe v u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 /-! ### A scalar multiple of an identity under a functor -/
 
 section MapSmulId
 
-variable {R : Type*} [Semiring R] {C D : Type*} [Category* C] [Category* D] [Preadditive C]
+variable {R : Type*} [Semiring R] {C D : Type*} [Category* C] [Category* D] [CategoryTheory.Preadditive C]
   [CategoryTheory.Linear R C]
 
 /-- **A scalar multiple of an identity commutes with every morphism, and its image under any
@@ -69,7 +71,7 @@ functor still does.** Both sides are the image of `r • f`. -/
 theorem Functor.map_smul_id_comp (F : C ⥤ D) {X Y : C} (f : X ⟶ Y) (r : R) :
     F.map (r • 𝟙 X) ≫ F.map f = F.map f ≫ F.map (r • 𝟙 Y) := by
   rw [← F.map_comp, ← F.map_comp, CategoryTheory.Linear.smul_comp,
-    CategoryTheory.Linear.comp_smul, Category.id_comp, Category.comp_id]
+    CategoryTheory.Linear.comp_smul, CategoryTheory.Category.id_comp, CategoryTheory.Category.comp_id]
 
 end MapSmulId
 
@@ -77,7 +79,7 @@ end MapSmulId
 
 section MapHomologicalComplex
 
-variable {W₁ W₂ : Type*} [Category* W₁] [Category* W₂] [Preadditive W₁] [Preadditive W₂]
+variable {W₁ W₂ : Type*} [Category* W₁] [Category* W₂] [CategoryTheory.Preadditive W₁] [CategoryTheory.Preadditive W₂]
   {ι : Type*} (c : ComplexShape ι) {F G : W₁ ⥤ W₂}
   [F.PreservesZeroMorphisms] [G.PreservesZeroMorphisms]
 
@@ -85,17 +87,17 @@ variable {W₁ W₂ : Type*} [Category* W₁] [Category* W₂] [Preadditive W₁
 act in each degree as the sum of the components. -/
 @[simp]
 theorem NatTrans.mapHomologicalComplex_add (α β : F ⟶ G) :
-    NatTrans.mapHomologicalComplex (α + β) c =
-      NatTrans.mapHomologicalComplex α c + NatTrans.mapHomologicalComplex β c := by
+    CategoryTheory.NatTrans.mapHomologicalComplex (α + β) c =
+      CategoryTheory.NatTrans.mapHomologicalComplex α c + CategoryTheory.NatTrans.mapHomologicalComplex β c := by
   ext K n
   rfl
 
 /-- **Applying a natural transformation degreewise to complexes is `R`-linear in it.** Both
 sides act in each degree as the scalar multiple of a component. -/
 @[simp]
-theorem NatTrans.mapHomologicalComplex_smul {R : Type*} [Semiring R] [Linear R W₂]
+theorem NatTrans.mapHomologicalComplex_smul {R : Type*} [Semiring R] [CategoryTheory.Linear R W₂]
     (α : F ⟶ G) (r : R) :
-    NatTrans.mapHomologicalComplex (r • α) c = r • NatTrans.mapHomologicalComplex α c := by
+    CategoryTheory.NatTrans.mapHomologicalComplex (r • α) c = r • CategoryTheory.NatTrans.mapHomologicalComplex α c := by
   ext K n
   rfl
 
@@ -105,27 +107,27 @@ end MapHomologicalComplex
 
 section MapHomotopyCategory
 
-variable {V W : Type*} [Category* V] [Category* W] [Preadditive V] [Preadditive W]
+variable {V W : Type*} [Category* V] [Category* W] [CategoryTheory.Preadditive V] [CategoryTheory.Preadditive W]
   {ι : Type*} (c : ComplexShape ι) {F G : V ⥤ W} [F.Additive] [G.Additive]
 
 /-- **The homotopy-category version of a natural transformation is additive in it.** The
 quotient functor to the homotopy category is additive, so the sum passes through it. -/
 @[simp]
 theorem NatTrans.mapHomotopyCategory_add (α β : F ⟶ G) :
-    NatTrans.mapHomotopyCategory (α + β) c =
-      NatTrans.mapHomotopyCategory α c + NatTrans.mapHomotopyCategory β c := by
+    CategoryTheory.NatTrans.mapHomotopyCategory (α + β) c =
+      CategoryTheory.NatTrans.mapHomotopyCategory α c + CategoryTheory.NatTrans.mapHomotopyCategory β c := by
   ext K
-  simp [NatTrans.mapHomotopyCategory]
+  simp [CategoryTheory.NatTrans.mapHomotopyCategory]
   rfl
 
 /-- **The homotopy-category version of a natural transformation is `R`-linear in it.** The
 quotient functor to the homotopy category is `R`-linear, so the scalar passes through it. -/
 @[simp]
-theorem NatTrans.mapHomotopyCategory_smul {R : Type*} [Semiring R] [Linear R W]
+theorem NatTrans.mapHomotopyCategory_smul {R : Type*} [Semiring R] [CategoryTheory.Linear R W]
     (α : F ⟶ G) (r : R) :
-    NatTrans.mapHomotopyCategory (r • α) c = r • NatTrans.mapHomotopyCategory α c := by
+    CategoryTheory.NatTrans.mapHomotopyCategory (r • α) c = r • CategoryTheory.NatTrans.mapHomotopyCategory α c := by
   ext K
-  simp [NatTrans.mapHomotopyCategory]
+  simp [CategoryTheory.NatTrans.mapHomotopyCategory]
   rfl
 
 end MapHomotopyCategory
@@ -134,47 +136,47 @@ end MapHomotopyCategory
 
 section LeftDerived
 
-variable {C : Type u} [Category.{v} C] {D : Type*} [Category* D]
-  [Abelian C] [HasProjectiveResolutions C] [Abelian D]
+variable {C : Type u} [CategoryTheory.Category.{v} C] {D : Type*} [Category* D]
+  [CategoryTheory.Abelian C] [CategoryTheory.HasProjectiveResolutions C] [CategoryTheory.Abelian D]
   {F G : C ⥤ D} [F.Additive] [G.Additive]
 
 /-- The homotopy-category-valued left derived functor of a natural transformation is
 additive in it. -/
 @[simp]
 theorem NatTrans.leftDerivedToHomotopyCategory_add (α β : F ⟶ G) :
-    NatTrans.leftDerivedToHomotopyCategory (α + β) =
-      NatTrans.leftDerivedToHomotopyCategory α + NatTrans.leftDerivedToHomotopyCategory β := by
+    CategoryTheory.NatTrans.leftDerivedToHomotopyCategory (α + β) =
+      CategoryTheory.NatTrans.leftDerivedToHomotopyCategory α + CategoryTheory.NatTrans.leftDerivedToHomotopyCategory β := by
   ext X
-  simp [NatTrans.leftDerivedToHomotopyCategory]
+  simp [CategoryTheory.NatTrans.leftDerivedToHomotopyCategory]
   rfl
 
 /-- **Passing to left derived functors is additive in the natural transformation.** -/
 @[simp]
 theorem NatTrans.leftDerived_add (α β : F ⟶ G) (n : ℕ) :
-    NatTrans.leftDerived (α + β) n =
-      NatTrans.leftDerived α n + NatTrans.leftDerived β n := by
+    CategoryTheory.NatTrans.leftDerived (α + β) n =
+      CategoryTheory.NatTrans.leftDerived α n + CategoryTheory.NatTrans.leftDerived β n := by
   ext X
-  simp [NatTrans.leftDerived]
+  simp [CategoryTheory.NatTrans.leftDerived]
   rfl
 
-variable {R : Type*} [Semiring R] [Linear R D]
+variable {R : Type*} [Semiring R] [CategoryTheory.Linear R D]
 
 /-- The homotopy-category-valued left derived functor of a natural transformation is
 `R`-linear in it. -/
 @[simp]
 theorem NatTrans.leftDerivedToHomotopyCategory_smul (α : F ⟶ G) (r : R) :
-    NatTrans.leftDerivedToHomotopyCategory (r • α) =
-      r • NatTrans.leftDerivedToHomotopyCategory α := by
+    CategoryTheory.NatTrans.leftDerivedToHomotopyCategory (r • α) =
+      r • CategoryTheory.NatTrans.leftDerivedToHomotopyCategory α := by
   ext X
-  simp [NatTrans.leftDerivedToHomotopyCategory]
+  simp [CategoryTheory.NatTrans.leftDerivedToHomotopyCategory]
   rfl
 
 /-- **Passing to left derived functors is `R`-linear in the natural transformation.** -/
 @[simp]
 theorem NatTrans.leftDerived_smul (α : F ⟶ G) (r : R) (n : ℕ) :
-    NatTrans.leftDerived (r • α) n = r • NatTrans.leftDerived α n := by
+    CategoryTheory.NatTrans.leftDerived (r • α) n = r • CategoryTheory.NatTrans.leftDerived α n := by
   ext X
-  simp [NatTrans.leftDerived]
+  simp [CategoryTheory.NatTrans.leftDerived]
   rfl
 
 /-- **A scalar multiple of an identity derives to the same scalar multiple of an identity.**
@@ -182,13 +184,13 @@ This is the statement that the scalar action obtained through the left derived f
 construction agrees with the ambient `R`-linear structure of the target category. -/
 @[simp]
 theorem NatTrans.leftDerived_smul_id (F : C ⥤ D) [F.Additive] (r : R) (n : ℕ) :
-    NatTrans.leftDerived (r • 𝟙 F) n = r • 𝟙 (F.leftDerived n) := by
-  rw [NatTrans.leftDerived_smul, NatTrans.leftDerived_id]
+    CategoryTheory.NatTrans.leftDerived (r • 𝟙 F) n = r • 𝟙 (F.leftDerived n) := by
+  rw [NatTrans.leftDerived_smul, CategoryTheory.NatTrans.leftDerived_id]
 
 /-- Passing to left derived functors, bundled as an `R`-linear map on hom-modules. -/
 def NatTrans.leftDerivedLinearMap (F G : C ⥤ D) [F.Additive] [G.Additive] (n : ℕ) :
     (F ⟶ G) →ₗ[R] (F.leftDerived n ⟶ G.leftDerived n) where
-  toFun α := NatTrans.leftDerived α n
+  toFun α := CategoryTheory.NatTrans.leftDerived α n
   map_add' α β := NatTrans.leftDerived_add α β n
   map_smul' r α := NatTrans.leftDerived_smul α r n
 
@@ -196,7 +198,7 @@ def NatTrans.leftDerivedLinearMap (F G : C ⥤ D) [F.Additive] [G.Additive] (n :
 `NatTrans.leftDerived α n`. -/
 @[simp]
 theorem NatTrans.leftDerivedLinearMap_apply (n : ℕ) (α : F ⟶ G) :
-    NatTrans.leftDerivedLinearMap (R := R) F G n α = NatTrans.leftDerived α n :=
+    NatTrans.leftDerivedLinearMap (R := R) F G n α = CategoryTheory.NatTrans.leftDerived α n :=
   rfl
 
 end LeftDerived
@@ -204,3 +206,4 @@ end LeftDerived
 end CategoryTheory
 
 end
+end Stacks

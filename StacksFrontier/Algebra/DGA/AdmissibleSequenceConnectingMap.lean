@@ -67,6 +67,7 @@ family `δ^n = s^n ≫ d^n_B ≫ π^{n+1} : C^n → A^{n+1}` is a morphism of co
   homomorphism of the long exact sequence, followed by the inverse of the shift isomorphism.
 -/
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits CochainComplex
 
 /-- An *admissible* (degreewise-split) short exact sequence of cochain complexes:
@@ -242,3 +243,4 @@ theorem main_theorem_delta_eq_connecting
   -- `comp_id` will not fire: the identity's object carries the functor spelling while the arrow
   -- carries the `homology` one. `exact` unifies at default transparency.
   exact (Category.comp_id _).symm
+end Stacks

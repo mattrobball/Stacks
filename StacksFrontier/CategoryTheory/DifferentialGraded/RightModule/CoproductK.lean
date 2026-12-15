@@ -57,6 +57,7 @@ the device of `DGCategory.rightModuleCategory` and of
 `DGCategory.RightModule.coprod` themselves.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DGCategory
@@ -238,3 +239,4 @@ instance hasCoproducts_rightModuleHomotopyCategory :
 end DGCategory
 
 end
+end Stacks

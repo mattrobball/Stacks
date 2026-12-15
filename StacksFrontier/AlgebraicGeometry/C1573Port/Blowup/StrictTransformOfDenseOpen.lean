@@ -61,35 +61,35 @@ private theorem range_subset_range_ι_of_forall_mem {X T : Scheme.{u}} (U : X.Op
 
 include hK in
 /-- The blowup is an isomorphism over the complement `D` of the support of its centre. -/
-theorem C1573.isIso_blowUpToBase_restrict : IsIso (blowUpToBase K ∣_ D) :=
-  isIso_blowUpToBase_restrict_of_subset_compl_support K D fun z hz hzK => by
+theorem C1573.isIso_blowUpToBase_restrict : IsIso (AlgebraicGeometry.blowUpToBase K ∣_ D) :=
+  AlgebraicGeometry.isIso_blowUpToBase_restrict_of_subset_compl_support K D fun z hz hzK => by
     have : z ∈ K.supportSet := hzK
     rw [hK] at this
     exact this hz
 
 /-- The section of the blowup over the complement of its centre. -/
-def C1573.sectionOver : D.toScheme ⟶ blowUp K :=
+def C1573.sectionOver : D.toScheme ⟶ AlgebraicGeometry.blowUp K :=
   haveI := isIso_blowUpToBase_restrict D K hK
-  inv (blowUpToBase K ∣_ D) ≫ (blowUpToBase K ⁻¹ᵁ D).ι
+  inv (AlgebraicGeometry.blowUpToBase K ∣_ D) ≫ (AlgebraicGeometry.blowUpToBase K ⁻¹ᵁ D).ι
 
 /-- The section over `D` composed with the blowup is the inclusion of `D`. -/
 @[reassoc]
-theorem C1573.sectionOver_comp : sectionOver D K hK ≫ blowUpToBase K = D.ι := by
+theorem C1573.sectionOver_comp : sectionOver D K hK ≫ AlgebraicGeometry.blowUpToBase K = D.ι := by
   have := isIso_blowUpToBase_restrict D K hK
   rw [sectionOver, Category.assoc, ← morphismRestrict_ι, IsIso.inv_hom_id_assoc]
 
 /-- A morphism to the blowup landing over `D` factors through the section over `D`. -/
-theorem C1573.eq_comp_sectionOver {T : Scheme.{u}} (x : T ⟶ blowUp K) (y : T ⟶ D.toScheme)
-    (hxy : x ≫ blowUpToBase K = y ≫ D.ι) : x = y ≫ sectionOver D K hK := by
+theorem C1573.eq_comp_sectionOver {T : Scheme.{u}} (x : T ⟶ AlgebraicGeometry.blowUp K) (y : T ⟶ D.toScheme)
+    (hxy : x ≫ AlgebraicGeometry.blowUpToBase K = y ≫ D.ι) : x = y ≫ sectionOver D K hK := by
   have := isIso_blowUpToBase_restrict D K hK
-  have hr : Set.range x.base ⊆ Set.range (blowUpToBase K ⁻¹ᵁ D).ι.base :=
+  have hr : Set.range x.base ⊆ Set.range (AlgebraicGeometry.blowUpToBase K ⁻¹ᵁ D).ι.base :=
     range_subset_range_ι_of_forall_mem _ x fun t => by
-      change (x ≫ blowUpToBase K).base t ∈ D
+      change (x ≫ AlgebraicGeometry.blowUpToBase K).base t ∈ D
       rw [hxy]
       exact (y.base t).property
-  set x' := IsOpenImmersion.lift (blowUpToBase K ⁻¹ᵁ D).ι x hr
-  have hx' : x' ≫ (blowUpToBase K ⁻¹ᵁ D).ι = x := IsOpenImmersion.lift_fac _ _ _
-  have hy : x' ≫ (blowUpToBase K ∣_ D) = y := by
+  set x' := IsOpenImmersion.lift (AlgebraicGeometry.blowUpToBase K ⁻¹ᵁ D).ι x hr
+  have hx' : x' ≫ (AlgebraicGeometry.blowUpToBase K ⁻¹ᵁ D).ι = x := IsOpenImmersion.lift_fac _ _ _
+  have hy : x' ≫ (AlgebraicGeometry.blowUpToBase K ∣_ D) = y := by
     rw [← cancel_mono D.ι, Category.assoc, morphismRestrict_ι, ← Category.assoc, hx', hxy]
   rw [sectionOver, ← hy, Category.assoc, IsIso.hom_inv_id_assoc, hx']
 
@@ -97,12 +97,12 @@ include hK in
 /-- The complement of the inverse image of the exceptional divisor is the inverse image of
 `D`. -/
 theorem C1573.mem_exceptionalComplement_iff {P : Scheme.{u}} (g : P ⟶ Z)
-    (q : Stacks.StrictTransform.baseChange g (blowUpToBase K)) :
-    q ∈ Stacks.StrictTransform.exceptionalComplement g (blowUpToBase K) (exceptionalIdeal K) ↔
-      g.base ((pullback.fst g (blowUpToBase K)).base q) ∈ D := by
-  change (pullback.snd g (blowUpToBase K)).base q ∉ (K.comap (blowUpToBase K)).support ↔ _
+    (q : Stacks.StrictTransform.baseChange g (AlgebraicGeometry.blowUpToBase K)) :
+    q ∈ Stacks.StrictTransform.exceptionalComplement g (AlgebraicGeometry.blowUpToBase K) (AlgebraicGeometry.exceptionalIdeal K) ↔
+      g.base ((pullback.fst g (AlgebraicGeometry.blowUpToBase K)).base q) ∈ D := by
+  change (pullback.snd g (AlgebraicGeometry.blowUpToBase K)).base q ∉ (K.comap (AlgebraicGeometry.blowUpToBase K)).support ↔ _
   rw [Scheme.IdealSheafData.support_comap]
-  change (blowUpToBase K).base ((pullback.snd g (blowUpToBase K)).base q) ∉ K.supportSet ↔ _
+  change (AlgebraicGeometry.blowUpToBase K).base ((pullback.snd g (AlgebraicGeometry.blowUpToBase K)).base q) ∉ K.supportSet ↔ _
   rw [hK, Set.notMem_compl_iff, ← Scheme.Hom.comp_apply, ← pullback.condition,
     Scheme.Hom.comp_apply]
   rfl
@@ -120,7 +120,7 @@ def C1573.toOpen : W ⟶ D.toScheme :=
   IsOpenImmersion.lift D.ι (w₀ ≫ g) (range_comp_subset D g w₀ hw₀)
 
 /-- The lift `W ⟶ P ×_Z Z'` of `w₀` and of the section of the blowup over `D`. -/
-def C1573.liftOver : W ⟶ pullback g (blowUpToBase K) :=
+def C1573.liftOver : W ⟶ pullback g (AlgebraicGeometry.blowUpToBase K) :=
   pullback.lift w₀ (toOpen D g w₀ hw₀ ≫ sectionOver D K hK)
     (by rw [Category.assoc, sectionOver_comp, toOpen, IsOpenImmersion.lift_fac])
 
@@ -128,30 +128,30 @@ def C1573.liftOver : W ⟶ pullback g (blowUpToBase K) :=
 open immersion onto `g⁻¹D`. -/
 theorem C1573.ker_liftOver [IsOpenImmersion w₀] :
     (liftOver D K hK g w₀ hw₀).ker =
-      Stacks.StrictTransform.ideal g (blowUpToBase K) (exceptionalIdeal K) := by
+      Stacks.StrictTransform.ideal g (AlgebraicGeometry.blowUpToBase K) (AlgebraicGeometry.exceptionalIdeal K) := by
   rw [Stacks.StrictTransform.ideal_eq_ker_ι]
-  set O := Stacks.StrictTransform.exceptionalComplement g (blowUpToBase K) (exceptionalIdeal K)
+  set O := Stacks.StrictTransform.exceptionalComplement g (AlgebraicGeometry.blowUpToBase K) (AlgebraicGeometry.exceptionalIdeal K)
   set w := liftOver D K hK g w₀ hw₀
-  have hwf : w ≫ pullback.fst g (blowUpToBase K) = w₀ := pullback.lift_fst _ _ _
+  have hwf : w ≫ pullback.fst g (AlgebraicGeometry.blowUpToBase K) = w₀ := pullback.lift_fst _ _ _
   have hwO : Set.range w.base ⊆ Set.range O.ι.base :=
     range_subset_range_ι_of_forall_mem _ _ fun t => by
       rw [mem_exceptionalComplement_iff D K hK g]
-      have h2 : (pullback.fst g (blowUpToBase K)).base (w.base t) = w₀.base t := by
+      have h2 : (pullback.fst g (AlgebraicGeometry.blowUpToBase K)).base (w.base t) = w₀.base t := by
         rw [← Scheme.Hom.comp_apply, hwf]
       rw [h2]
       exact comp_mem_of_range_eq D g w₀ hw₀ t
   set w' := IsOpenImmersion.lift O.ι w hwO
   have hw' : w' ≫ O.ι = w := IsOpenImmersion.lift_fac _ _ _
-  have hOr : Set.range (O.ι ≫ pullback.fst g (blowUpToBase K)).base ⊆ Set.range w₀.base := by
+  have hOr : Set.range (O.ι ≫ pullback.fst g (AlgebraicGeometry.blowUpToBase K)).base ⊆ Set.range w₀.base := by
     rw [hw₀]
     rintro _ ⟨o, rfl⟩
     exact (mem_exceptionalComplement_iff D K hK g (O.ι.base o)).1 o.property
-  set r := IsOpenImmersion.lift w₀ (O.ι ≫ pullback.fst g (blowUpToBase K)) hOr
-  have hr : r ≫ w₀ = O.ι ≫ pullback.fst g (blowUpToBase K) := IsOpenImmersion.lift_fac _ _ _
+  set r := IsOpenImmersion.lift w₀ (O.ι ≫ pullback.fst g (AlgebraicGeometry.blowUpToBase K)) hOr
+  have hr : r ≫ w₀ = O.ι ≫ pullback.fst g (AlgebraicGeometry.blowUpToBase K) := IsOpenImmersion.lift_fac _ _ _
   have hrw : r ≫ w = O.ι := by
     apply pullback.hom_ext
     · rw [Category.assoc, hwf, hr]
-    · have h1 : O.ι ≫ pullback.snd g (blowUpToBase K) =
+    · have h1 : O.ι ≫ pullback.snd g (AlgebraicGeometry.blowUpToBase K) =
           (r ≫ toOpen D g w₀ hw₀) ≫ sectionOver D K hK := by
         refine eq_comp_sectionOver D K hK _ _ ?_
         rw [Category.assoc, ← pullback.condition, ← Category.assoc, ← hr, Category.assoc,

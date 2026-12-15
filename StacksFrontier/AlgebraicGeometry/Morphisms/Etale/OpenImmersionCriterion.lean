@@ -46,6 +46,7 @@ first implication; the tag for it is recorded on that declaration below.
 * [Stacks Project, Tag 06NC](https://stacks.math.columbia.edu/tag/06NC)
 -/
 
+namespace Stacks
 add_to_stacks 02GP AlgebraicGeometry.Etale.instOfIsOpenImmersion
 
 @[expose] public section
@@ -55,6 +56,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 025G.** For a morphism of schemes, being an open immersion, being universally
 injective and étale, and being a flat monomorphism locally of finite presentation are
@@ -64,25 +66,26 @@ equivalent. -/
   sga "3 X 3.7" "partial",
   sga "3 XXII 5.4.10" "more general",
   sga "7 IX 3.1.3" "more general"]
-theorem tfae_isOpenImmersion {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    List.TFAE [IsOpenImmersion f,
-      UniversallyInjective f ∧ Etale f,
-      Flat f ∧ Mono f ∧ LocallyOfFinitePresentation f] := by
+theorem tfae_isOpenImmersion {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
+    List.TFAE [AlgebraicGeometry.IsOpenImmersion f,
+      AlgebraicGeometry.UniversallyInjective f ∧ AlgebraicGeometry.Etale f,
+      AlgebraicGeometry.Flat f ∧ Mono f ∧ AlgebraicGeometry.LocallyOfFinitePresentation f] := by
   tfae_have 1 → 2 := fun _ ↦ ⟨inferInstance, inferInstance⟩
   tfae_have 2 → 3 := by
     rintro ⟨hui, het⟩
     have hunr : Unramified f := inferInstance
-    have hoi : IsOpenImmersion (pullback.diagonal f) := inferInstance
+    have hoi : AlgebraicGeometry.IsOpenImmersion (pullback.diagonal f) := inferInstance
     have hepi : Epi (pullback.diagonal f).base :=
-      (TopCat.epi_iff_surjective _).mpr ((UniversallyInjective.iff_diagonal f).mp hui).surj
+      (TopCat.epi_iff_surjective _).mpr ((AlgebraicGeometry.UniversallyInjective.iff_diagonal f).mp hui).surj
     have : IsIso (pullback.diagonal f) :=
-      (isIso_iff_isOpenImmersion_and_epi_base _).mpr ⟨hoi, hepi⟩
+      (AlgebraicGeometry.isIso_iff_isOpenImmersion_and_epi_base _).mpr ⟨hoi, hepi⟩
     exact ⟨inferInstance, (pullback.isIso_diagonal_iff f).mp inferInstance, inferInstance⟩
   tfae_have 3 → 1 := by
     rintro ⟨hflat, hmono, hfp⟩
-    exact IsOpenImmersion.of_flat_of_mono f
+    exact AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono f
   tfae_finish
 
 end AlgebraicGeometry
 
 end
+end Stacks

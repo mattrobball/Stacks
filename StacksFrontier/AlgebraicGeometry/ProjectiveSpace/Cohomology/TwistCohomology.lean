@@ -70,7 +70,7 @@ transport.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
 open CategoryTheory.Limits
 
 universe u
@@ -79,7 +79,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 /-- The grading action of a non-negative ring degree on an integer module degree, as in every
 file that needs it. -/
-local instance instVAddNatIntTwistCohomology : VAdd ℕ ℤ where
+local instance _root_.Stacks.instVAddNatIntTwistCohomology : VAdd ℕ ℤ where
   vadd n z := (n : ℤ) + z
 
 namespace Stacks.ProjectiveSpace.Cohomology
@@ -123,7 +123,7 @@ because it is what makes the monomial computations of `LaurentCharts` and `TopCe
 about the complex whose cohomology
 `Stacks.ProjectiveSpace.Cohomology.isZero_homology_gradedCechComplex_X` controls. -/
 theorem mem_gradedCechTerm_iff_mem_twistSections (R : Type u) [CommRing R] (n : ℕ) (e : ℤ)
-    (p : ℕ) {z : Cech.cechTerm (MvPolynomial.X : Fin (n + 1) → MvPolynomial (Fin (n + 1)) R)
+    (p : ℕ) {z : Root.Cech.cechTerm (MvPolynomial.X : Fin (n + 1) → MvPolynomial (Fin (n + 1)) R)
       (MvPolynomial (Fin (n + 1)) R) p} :
     z ∈ Cech.gradedCechTerm (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
         (integerGrading (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R))

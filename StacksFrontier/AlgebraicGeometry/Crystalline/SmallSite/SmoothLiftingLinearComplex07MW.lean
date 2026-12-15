@@ -34,6 +34,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07IZ](https://stacks.math.columbia.edu/tag/07IZ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -46,9 +47,9 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open AlgebraicGeometry.Scheme.Hom
-open scoped AlgebraicGeometry TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
+open _root_.AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct
 
 universe u
 
@@ -64,9 +65,9 @@ of `Cris(X/S)`, read through `Γ(W, 𝒪_Y) = Γ(𝒪_{X/S}, (X, Y, γ)|_W)`, an
 theorem sectionRingEquiv_baseSection (W : T.Y.Opens) (a : Γ(S.S.scheme, ⊤)) :
     (sectionRingEquiv T.crystallineThickening W
       (baseSection a (op (T.crystallineThickening.restrictOpen W))) : Γ(T.Y, W)) =
-     ((inverseImageStructureMap T.toBase).hom.app (op W)).hom
-       ((basePullbackRingSheaf T.toBase).obj.map (isTerminalTop.from W).op
-         (baseToInverseImageRingHom T.toBase a)) := by
+     ((AlgebraicGeometry.inverseImageStructureMap T.toBase).hom.app (op W)).hom
+       ((AlgebraicGeometry.Scheme.Hom.basePullbackRingSheaf T.toBase).obj.map (isTerminalTop.from W).op
+         (AlgebraicGeometry.Scheme.Hom.baseToInverseImageRingHom T.toBase a)) := by
   have h1 : (sectionRingEquiv T.crystallineThickening W
       (baseSection a (op (T.crystallineThickening.restrictOpen W))) : Γ(T.Y, W)) =
         T.toBase.appLE ⊤ W le_top a := by
@@ -74,7 +75,7 @@ theorem sectionRingEquiv_baseSection (W : T.Y.Opens) (a : Γ(S.S.scheme, ⊤)) :
       (crysBaseAppLE_restrictOpen T.crystallineThickening.obj W)
     have e2 := congrArg (fun φ => φ.hom a)
       (Scheme.Hom.appLE_eq_app (T.crystallineThickening.restrictOpen W).obj.toBase.hom)
-    have h2 : (_root_.Crystalline.openTopRes W).hom (T.toBase.appLE ⊤ W le_top a) =
+    have h2 : (openTopRes W).hom (T.toBase.appLE ⊤ W le_top a) =
         baseSection a (op (T.crystallineThickening.restrictOpen W)) := e1.trans e2
     rw [← h2]
     exact (openTopResEquiv T.crystallineThickening W).symm_apply_apply _
@@ -82,25 +83,25 @@ theorem sectionRingEquiv_baseSection (W : T.Y.Opens) (a : Γ(S.S.scheme, ⊤)) :
   let adj := TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat T.toBase.base
   have key : adj.unit.app S.S.scheme.sheaf ≫
       (TopCat.Sheaf.pushforward CommRingCat T.toBase.base).map
-        (inverseImageStructureMap T.toBase) = ⟨T.toBase.c⟩ :=
+        (AlgebraicGeometry.inverseImageStructureMap T.toBase) = ⟨T.toBase.c⟩ :=
     (Adjunction.homEquiv_unit adj _ _ _).symm.trans ((adj.homEquiv _ _).apply_symm_apply _)
   have key2 := congrArg (fun φ => (φ.hom.app (op ⊤)).hom a) key
-  have hnat := ConcreteCategory.congr_hom ((inverseImageStructureMap T.toBase).hom.naturality
+  have hnat := ConcreteCategory.congr_hom ((AlgebraicGeometry.inverseImageStructureMap T.toBase).hom.naturality
     (homOfLE (show W ≤ T.toBase ⁻¹ᵁ ⊤ from le_top)).op)
     ((adj.unit.app S.S.scheme.sheaf).hom.app (op ⊤) a)
-  have hA : (basePullbackRingSheaf T.toBase).obj.map (isTerminalTop.from W).op
-      ((basePullbackSheaf T.toBase).presheaf.map
-        (homOfLE (top_le_preimage_top T.toBase)).op
+  have hA : (AlgebraicGeometry.Scheme.Hom.basePullbackRingSheaf T.toBase).obj.map (isTerminalTop.from W).op
+      ((AlgebraicGeometry.Scheme.Hom.basePullbackSheaf T.toBase).presheaf.map
+        (homOfLE (AlgebraicGeometry.Scheme.Hom.top_le_preimage_top T.toBase)).op
         ((adj.unit.app S.S.scheme.sheaf).hom.app (op ⊤) a)) =
-      (basePullbackSheaf T.toBase).presheaf.map (homOfLE (show W ≤ T.toBase ⁻¹ᵁ ⊤ from le_top)).op
+      (AlgebraicGeometry.Scheme.Hom.basePullbackSheaf T.toBase).presheaf.map (homOfLE (show W ≤ T.toBase ⁻¹ᵁ ⊤ from le_top)).op
         ((adj.unit.app S.S.scheme.sheaf).hom.app (op ⊤) a) := by
-    change ((basePullbackSheaf T.toBase).presheaf.map _ ≫
-      (basePullbackSheaf T.toBase).presheaf.map _) _ = _
+    change ((AlgebraicGeometry.Scheme.Hom.basePullbackSheaf T.toBase).presheaf.map _ ≫
+      (AlgebraicGeometry.Scheme.Hom.basePullbackSheaf T.toBase).presheaf.map _) _ = _
     rw [← Functor.map_comp]
     rfl
-  change (T.toBase.appLE ⊤ W le_top) a = (inverseImageStructureMap T.toBase).hom.app (op W)
-    ((basePullbackRingSheaf T.toBase).obj.map (isTerminalTop.from W).op
-      ((basePullbackSheaf T.toBase).presheaf.map (homOfLE (top_le_preimage_top T.toBase)).op
+  change (T.toBase.appLE ⊤ W le_top) a = (AlgebraicGeometry.inverseImageStructureMap T.toBase).hom.app (op W)
+    ((AlgebraicGeometry.Scheme.Hom.basePullbackRingSheaf T.toBase).obj.map (isTerminalTop.from W).op
+      ((AlgebraicGeometry.Scheme.Hom.basePullbackSheaf T.toBase).presheaf.map (homOfLE (AlgebraicGeometry.Scheme.Hom.top_le_preimage_top T.toBase)).op
         ((adj.unit.app S.S.scheme.sheaf).hom.app (op ⊤) a)))
   rw [hA]
   refine Eq.trans ?_ hnat.symm
@@ -118,7 +119,7 @@ theorem twistedFormsRestrictionIso_hom_baseAction (q : ℕ) (a : Γ(S.S.scheme, 
     Functor.whiskerLeft (CrystallineThickening.restrictOpenFunctor T.crystallineThickening).op
         (tensorFormsBaseAction F q a).asHom.hom ≫ (T.twistedFormsRestrictionIso F q).hom =
       (T.twistedFormsRestrictionIso F q).hom ≫
-        (T.twistedBaseAction (twistedTerm T.toBase (T.liftingModule F) q) a).asHom.hom := by
+        (T.twistedBaseAction (AlgebraicGeometry.Scheme.Hom.twistedTerm T.toBase (T.liftingModule F) q) a).asHom.hom := by
   have := isLocallyInjective_toSheafify (tensorDifferentialFormsPresheaf F q)
   have := isLocallySurjective_toSheafify (tensorDifferentialFormsPresheaf F q)
   refine CrystallineThickening.restrictOpenSheafify_hom_ext T.crystallineThickening
@@ -140,7 +141,7 @@ theorem twistedFormsRestrictionIso_hom_baseAction (q : ℕ) (a : Γ(S.S.scheme, 
       (CrystallineThickening.restrictOpenFunctor T.crystallineThickening).op
         (presheafBaseAction _ a).asHom ≫ tensorFormsAmbientUnitULift F (T.formsComparison q) =
       tensorFormsAmbientUnitULift F (T.formsComparison q) ≫
-        (T.twistedBaseAction (twistedTerm T.toBase (T.liftingModule F) q) a).asHom.hom := by
+        (T.twistedBaseAction (AlgebraicGeometry.Scheme.Hom.twistedTerm T.toBase (T.liftingModule F) q) a).asHom.hom := by
     refine NatTrans.ext (funext fun V => AddCommGrpCat.ext fun p => ?_)
     obtain ⟨t⟩ := p
     induction t using TensorProduct.inductionOn with
@@ -152,7 +153,7 @@ theorem twistedFormsRestrictionIso_hom_baseAction (q : ℕ) (a : Γ(S.S.scheme, 
       change Stacks.PullbackTensorCoherence.tmul
           T.crystallineThickening.obj.thickening.target.scheme.toRingedSpace
           (crysAmbientSchemeModules F T.crystallineThickening)
-          (relativeDifferentialForms T.toBase (q : ℤ)) V
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms T.toBase (q : ℤ)) V
           (baseSection a (op (T.crystallineThickening.restrictOpen V.unop)) •
             (show (F.val : PresheafOfModules.{u}
                 (structurePresheaf S ⋙ forget₂ CommRingCat RingCat)).obj
@@ -160,24 +161,24 @@ theorem twistedFormsRestrictionIso_hom_baseAction (q : ℕ) (a : Γ(S.S.scheme, 
           ((T.formsComparison q).toFun V.unop ω) =
         (show (Stacks.RingedSpace.structureRingSheaf
             T.crystallineThickening.obj.thickening.target.scheme.toRingedSpace).obj.obj V from
-          ((inverseImageStructureMap T.toBase).hom.app V).hom
-            ((basePullbackRingSheaf T.toBase).obj.map (isTerminalTop.from V.unop).op
-              (baseToInverseImageRingHom T.toBase a))) •
+          ((AlgebraicGeometry.inverseImageStructureMap T.toBase).hom.app V).hom
+            ((AlgebraicGeometry.Scheme.Hom.basePullbackRingSheaf T.toBase).obj.map (isTerminalTop.from V.unop).op
+              (AlgebraicGeometry.Scheme.Hom.baseToInverseImageRingHom T.toBase a))) •
           Stacks.PullbackTensorCoherence.tmul
             T.crystallineThickening.obj.thickening.target.scheme.toRingedSpace
             (crysAmbientSchemeModules F T.crystallineThickening)
-            (relativeDifferentialForms T.toBase (q : ℤ)) V x ((T.formsComparison q).toFun V.unop ω)
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms T.toBase (q : ℤ)) V x ((T.formsComparison q).toFun V.unop ω)
       have e3 := crysAmbient_smul F T.crystallineThickening V.unop
         (baseSection a (op (T.crystallineThickening.restrictOpen V.unop))) x
       have e4 := T.sectionRingEquiv_baseSection V.unop a
       exact (congrArg (fun z => Stacks.PullbackTensorCoherence.tmul
           T.crystallineThickening.obj.thickening.target.scheme.toRingedSpace
           (crysAmbientSchemeModules F T.crystallineThickening)
-          (relativeDifferentialForms T.toBase (q : ℤ)) V z ((T.formsComparison q).toFun V.unop ω))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms T.toBase (q : ℤ)) V z ((T.formsComparison q).toFun V.unop ω))
           e3).trans ((congrArg (fun r => Stacks.PullbackTensorCoherence.tmul
           T.crystallineThickening.obj.thickening.target.scheme.toRingedSpace
           (crysAmbientSchemeModules F T.crystallineThickening)
-          (relativeDifferentialForms T.toBase (q : ℤ)) V
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms T.toBase (q : ℤ)) V
           (r • (show (crysAmbientSchemeModules F T.crystallineThickening).val.obj V from x))
           ((T.formsComparison q).toFun V.unop ω))
           e4).trans (Stacks.PullbackTensorCoherence.tmul_smul_left _ _ _ _))
@@ -186,7 +187,7 @@ theorem twistedFormsRestrictionIso_hom_baseAction (q : ℕ) (a : Γ(S.S.scheme, 
     (e2.trans (Functor.whiskerLeft_comp _ _ _)))).trans ((Category.assoc _ _ _).trans
       ((congrArg (_ ≫ ·) h1).trans (key3.trans ((reassoc_of% h1) _).symm))))
 
-variable (hF : F.IsQuasicoherentOnSite)
+variable (hF : (SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- The `A`-linear morphism `(F ⊗ Ω^q_{X/S})_T ⟶ F_Y ⊗ Ω^q_{Y/S}` underlying
 `twistedFormsRestrictionIso`. -/
@@ -238,7 +239,7 @@ def twistedComplexIso :
   HomologicalComplex.Hom.isoOfComponents
     (fun q => @asIso _ _ _ _ (T.twistedTermHom hF q) (T.isIso_twistedTermHom hF q)) (by
     rintro i j (rfl : i + 1 = j)
-    simp only [Functor.mapHomologicalComplex_obj_d, ModuleWithConnection.complex_d,
+    simp only [Functor.mapHomologicalComplex_obj_d, AlgebraicGeometry.Scheme.Hom.ModuleWithConnection.complex_d,
       crystalDeRhamLinearNatComplex, CochainComplex.of_d, asIso_hom]
     refine (CrystallineThickening.ambientForget T.crystallineThickening).map_injective ?_
     rw [Functor.map_comp, Functor.map_comp]
@@ -250,3 +251,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite.Situation07MW
 end
 
 end
+end Stacks

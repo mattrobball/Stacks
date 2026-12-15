@@ -26,6 +26,7 @@ and maps `α n : F_{a n} → G_n` such that `α (b n) ≫ β n` is the transitio
 * [Stacks Project, Tag 02N0](https://stacks.math.columbia.edu/tag/02N0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -101,3 +102,4 @@ theorem isMittagLefflerCategorical_of_proDominated {A : Type u} [Ring A]
     (fun _ _ h => Nat.add_le_add_right h c) (fun n => by omega) hG β hβ α hαβ
 
 end
+end Stacks

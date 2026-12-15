@@ -98,8 +98,8 @@ commutes with direct sums ([Stacks, Tag 03Q5]), and through the edge map the `j`
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -207,10 +207,10 @@ theorem preservesColimitsOfShape_discrete_sheafSections_smallEtale {X : Scheme.{
   have : E.Additive := Functor.additive_of_preserves_binary_products _
   let : HasCoproducts.{u + 1}
       (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) :=
-    ⟨fun _ => Scheme.hasColimitsOfShape_sheaf_smallEtaleTopology.{u, 0} X _⟩
+    ⟨fun _ => AlgebraicGeometry.Scheme.hasColimitsOfShape_sheaf_smallEtaleTopology.{u, 0} X _⟩
   let : HasColimitsOfShape (Finset (Discrete α))
       (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) :=
-    Scheme.hasColimitsOfShape_sheaf_smallEtaleTopology.{u, 0} X _
+    AlgebraicGeometry.Scheme.hasColimitsOfShape_sheaf_smallEtaleTopology.{u, 0} X _
   have : PreservesColimitsOfShape (Finset (Discrete α)) (E.rightDerived 0) :=
     ⟨fun {K} =>
       have := isIso_colimit_post_rightDerived_sheafSections_smallEtale_of_qcqs.{0} 0 U K
@@ -341,7 +341,7 @@ theorem bijective_toAddMonoid_scalarExtensionLeg_app {ι : Type*} [DecidableEq �
     hP.of_iso (Scheme.ΓSpecIso (.of k)) (Iso.refl _) (Scheme.ΓSpecIso (.of k')) (Iso.refl _)
       (by simp) (Scheme.ΓSpecIso_naturality φ) (by simp) (by simp)
   let S := Γ(U.left, ⊤)
-  let S' := Γ(pullback U.hom (scalarExtensionFst k k' f), ⊤)
+  let S' := Γ(Limits.pullback U.hom (scalarExtensionFst k k' f), ⊤)
   let : Algebra k S := ((Scheme.ΓSpecIso (.of k)).inv ≫ (U.hom ≫ f).appTop).hom.toAlgebra
   let : Algebra S S' := p.appTop.hom.toAlgebra
   let : Algebra k' S' := ((Scheme.ΓSpecIso (.of k')).inv ≫ iY.appTop).hom.toAlgebra
@@ -368,9 +368,9 @@ sections over an affine object commute with direct sums
 are the direct sum by `bijective_toAddMonoid_scalarExtensionLeg_app`. -/
 theorem isIso_sigmaDesc_scalarExtensionLeg {J : Type (u + 1)}
     (e : Module.Basis J k k') [HasCoproduct fun _ : J => additiveSheaf.{u, 0} X] :
-    IsIso (Sigma.desc fun j => scalarExtensionLeg k k' f (e j)) := by
+    IsIso (Limits.Sigma.desc fun j => scalarExtensionLeg k k' f (e j)) := by
   classical
-  set Sg := Sigma.desc fun j => scalarExtensionLeg k k' f (e j)
+  set Sg := Limits.Sigma.desc fun j => scalarExtensionLeg k k' f (e j)
   refine Functor.IsCoverDense.iso_of_restrict_iso (G := Scheme.AffineEtale.Spec X)
     (K := X.smallEtaleTopology) Sg ?_
   have hZ : ∀ Z : (Scheme.AffineEtale X)ᵒᵖ,
@@ -448,8 +448,8 @@ theorem additiveCohomologyRestriction_scalarExtension_coefficientUniverse
     simp only [e, Module.Basis.reindex_apply, Equiv.symm_symm, Module.Basis.extend_apply_self]
     rfl
   have : HasCoproduct fun _ : J => additiveSheaf.{u, 0} X :=
-    Scheme.hasColimit_sheaf_smallEtaleTopology.{u, 0} X _
-  let Sg := Sigma.desc fun j => scalarExtensionLeg k k' f (e j)
+    AlgebraicGeometry.Scheme.hasColimit_sheaf_smallEtaleTopology.{u, 0} X _
+  let Sg := Limits.Sigma.desc fun j => scalarExtensionLeg k k' f (e j)
   have hSg : IsIso Sg := isIso_sigmaDesc_scalarExtensionLeg k k' f e
   have : IsAffineHom π := isAffineHom_pullback_fst _ _
   have hedge := bijective_etaleCohomologyDirectImageEdge.{u, 0, u + 1} π q
@@ -512,7 +512,7 @@ theorem chgUniv_sheafH_map {Z : Scheme.{u}}
     Ext.chgUniv.{w'} (Sheaf.H.map.{w} g q x) = Sheaf.H.map.{w'} g q (Ext.chgUniv.{w'} x) := by
   change Ext.chgUniv (x.comp (Ext.mk₀ g) (add_zero q)) =
     (Ext.chgUniv x).comp (Ext.mk₀ g) (add_zero q)
-  rw [Ext.chgUniv_comp, Ext.chgUniv_mk₀]
+  rw [CategoryTheory.Abelian.Ext.chgUniv_comp, CategoryTheory.Abelian.Ext.chgUniv_mk₀]
 
 /-- The change of `Ext` universe commutes with restriction on the cohomology of `𝐆_a`. -/
 theorem chgUniv_additiveCohomologyRestriction (q : ℕ) (x : Sheaf.H.{w} (additiveSheaf.{u, 0} X) q) :
@@ -520,11 +520,11 @@ theorem chgUniv_additiveCohomologyRestriction (q : ℕ) (x : Sheaf.H.{w} (additi
       additiveCohomologyRestriction.{u, 0, w'} π q (Ext.chgUniv.{w'} x) := by
   simp only [additiveCohomologyRestriction, AddMonoidHom.coe_comp, Function.comp_apply]
   rw [chgUniv_sheafH_map, etaleCohomologyRestrictionMap_apply, etaleCohomologyRestrictionMap_apply,
-    Ext.chgUniv_comp, Ext.chgUniv_mk₀]
+    CategoryTheory.Abelian.Ext.chgUniv_comp, CategoryTheory.Abelian.Ext.chgUniv_mk₀]
   exact congrArg (fun z => Sheaf.H.map.{w'} (additiveInverseImageComparisonGeneral.{u, 0} π) q
     ((Ext.mk₀ ((etaleAbelianInverseImageConstantIso.{u, 0} π).app
       (AddCommGrpCat.of (ULift.{u + 1} ℤ))).inv).comp z (zero_add q)))
-    (Ext.chgUniv_mapExactFunctor.{w, w', w, w'} (etaleAbelianInverseImage.{u, 0} π) x)
+    (CategoryTheory.Abelian.Ext.chgUniv_mapExactFunctor.{w, w', w, w'} (etaleAbelianInverseImage.{u, 0} π) x)
 
 end ChangeOfUniverse
 
@@ -557,9 +557,9 @@ theorem additiveCohomologyRestriction_scalarExtension [CompactSpace X] [QuasiSep
     additiveCohomologyRestriction_scalarExtension_coefficientUniverse k k' f q
   set π := scalarExtensionFst k k' f
   let EX : Sheaf.H.{w} (additiveSheaf.{u, 0} X) q ≃+ Sheaf.H.{u + 1} (additiveSheaf.{u, 0} X) q :=
-    Ext.chgUnivAddEquiv
+    CategoryTheory.Abelian.Ext.chgUnivAddEquiv
   let EY : Sheaf.H.{w} (additiveSheaf.{u, 0} (scalarExtension k k' f)) q ≃+
-      Sheaf.H.{u + 1} (additiveSheaf.{u, 0} (scalarExtension k k' f)) q := Ext.chgUnivAddEquiv
+      Sheaf.H.{u + 1} (additiveSheaf.{u, 0} (scalarExtension k k' f)) q := CategoryTheory.Abelian.Ext.chgUnivAddEquiv
   have hR : ∀ x, EY (additiveCohomologyRestriction.{u, 0, w} π q x) =
       additiveCohomologyRestriction.{u, 0, u + 1} π q (EX x) :=
     chgUniv_additiveCohomologyRestriction.{w, u + 1, u} π q

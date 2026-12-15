@@ -47,15 +47,17 @@ There are no new definitions.
 * [Stacks Project, Tag 06FC](https://stacks.math.columbia.edu/tag/06FC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06Q8.** Let `f : 𝒳 ⟶ 𝒴` be a 1-morphism of algebraic stacks over `S` and let
 `g : 𝒵 ⟶ 𝒴` be surjective, flat and locally of finite presentation. If the base change
@@ -78,14 +80,14 @@ theorem isLocallyOfFinitePresentation_of_baseChange
     MorphismProperty.IsLocalAtTarget.of_le
       (Space.fppfPrecoverage_le_fpqcPrecoverage B S hS)
   have hsome : Stack.HasPropertyOnSomeSmoothDiagram B S hS P
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom f.hom).fst :=
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom f.hom).fst :=
     Stack.hasPropertyOnSomeSmoothDiagram_fst_of_isTwoFibreProduct B S hS P
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom g.hom).swap
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom f.hom)
-      (Bicategory.isTwoFibreProduct_swap
-        (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom g.hom).swap
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom f.hom)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+        (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
           f.hom g.hom))
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         g.hom f.hom)
       ((Stack.hasPropertyOnEverySmoothDiagram_iff_some.{u, w} B S hS P hP
         (Stack.twoFibreProductSquareAlgebraicStacks B S hS f g).pt.property 𝒵.property
@@ -97,3 +99,4 @@ theorem isLocallyOfFinitePresentation_of_baseChange
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

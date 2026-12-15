@@ -53,17 +53,19 @@ the `eqToIso` of `AlgebraicGeometry.Space.representedSpaceMap_comp`.
 * [Stacks Project, Tag 0D6D](https://stacks.math.columbia.edu/tag/0D6D)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v₀ v₁ v₂ w₀ w₁ w₂ s₀ s₁ s₂ t₀ t₁ t₂ u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section Crossing
 
@@ -113,6 +115,7 @@ end Crossing
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -125,7 +128,7 @@ attribute [local instance] additive_extendScalars_representedAffineRingHom
 
 attribute [local instance 6000] preadditive_smallEtaleModules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The comparison of a factorisation, on components -/
 
@@ -151,7 +154,7 @@ theorem canonicalPullbackData_triangle_inv_app {f : X ⟶ Y} {g : Y ⟶ Z} {k : 
         (eqToIso (congrArg (fun m : X ⟶ Z ↦ smallEtaleDerivedModulePullback B S hS m)
           h.symm)).inv.app A := by
   subst h
-  rw [PullbackData.triangle_rfl, canonicalPullbackData_compIso_eq_smallEtale,
+  rw [CategoryTheory.PullbackData.triangle_rfl, canonicalPullbackData_compIso_eq_smallEtale,
     smallEtaleDerivedPullbackData_compIso_eq]
   exact (Category.comp_id _).symm
 
@@ -161,9 +164,9 @@ end Triangle
 
 section TriangleLaw
 
-variable {U U' U'' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U'')] (g : U' ⟶ U) (g₂ : U'' ⟶ U')
+variable {U U' U'' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'')] (g : U' ⟶ U) (g₂ : U'' ⟶ U')
 
 /-- **The affine base change isomorphisms compose along a triangle, read against the comparison
 of the factorisation of `AlgebraicGeometry.Space.canonicalPullbackData`.**  This is
@@ -195,9 +198,9 @@ end TriangleLaw
 
 section HomEquiv
 
-variable {U U' U'' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U'')]
+variable {U U' U'' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'')]
 
 /-- **`AlgebraicGeometry.Space.representedAffineDerivedPullbackHomEquiv` is characterised by the
 affine base change isomorphism**: the image of `φ` under the bijection is the unique morphism of
@@ -240,7 +243,7 @@ theorem representedAffineDerivedPullbackHomEquiv_factorHom (g : U' ⟶ U) (g₂ 
     representedAffineDerivedPullbackHomEquiv B S hS (g₂ ≫ g) M N
         ((canonicalPullbackData B S hS).factorHom
           (representedSpaceMap_comp B S hS g₂ g) φ) =
-      Functor.conjHom (RingTheory.TorIndependence.totalDerivedExtensionScalarsCompOfEq
+      CategoryTheory.Functor.conjHom (RingTheory.TorIndependence.totalDerivedExtensionScalarsCompOfEq
             (representedAffineCommRingCatHom B S hS g).hom
             (representedAffineCommRingCatHom B S hS g₂).hom
             (representedAffineCommRingCatHom B S hS (g₂ ≫ g)).hom
@@ -250,7 +253,7 @@ theorem representedAffineDerivedPullbackHomEquiv_factorHom (g : U' ⟶ U) (g₂ 
   have h₁ := representedAffineDerivedBaseChangeIso_hom_app_comp_map_pullbackHomEquiv B S hS
     (g₂ ≫ g) M N ((canonicalPullbackData B S hS).factorHom
       (representedSpaceMap_comp B S hS g₂ g) φ)
-  have h₂ := Functor.conjHom_crossing_eq _ _ _ _ _
+  have h₂ := CategoryTheory.Functor.conjHom_crossing_eq _ _ _ _ _
     (representedAffineDerivedBaseChange_canonicalTriangle B S hS g g₂) φ _
     (representedAffineDerivedBaseChangeIso_hom_app_comp_map_pullbackHomEquiv B S hS g M N
       φ).symm
@@ -263,3 +266,4 @@ end HomEquiv
 end AlgebraicGeometry.Space
 
 end
+end Stacks

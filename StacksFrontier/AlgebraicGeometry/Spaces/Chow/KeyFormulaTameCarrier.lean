@@ -53,13 +53,15 @@ the members at which the generator is not so normalized**.
 * [Stacks Project, Section 0EAH](https://stacks.math.columbia.edu/tag/0EAH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -354,3 +356,4 @@ end Carrier
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -38,6 +38,7 @@ object `U` of the spaces-étale site of `X`** from the clause over `X`.
 * [Stacks Project, Tag 03LV](https://stacks.math.columbia.edu/tag/03LV)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -47,19 +48,20 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AddCommGrpCat (HasCountableCohomology)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AddCommGrpCat (HasCountableCohomology)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] hasMapBifunctor_sheafTensor_smallEtaleModel
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The dual tensor commutes with étale restriction.**  For an étale morphism `g : U ⟶ X` of
 algebraic spaces, a perfect `E ∈ D(𝒪_X)` and an arbitrary `K ∈ D(𝒪_X)`,
@@ -102,21 +104,21 @@ object of `D(𝒪_X)`, let `K` be an object of `D(𝒪_X)`, and suppose the coho
 `X`.  Then `Ext^i_{𝒪_U}(E|_U, K|_U)` is countable for every quasi-compact absolutely
 quasi-separated object `U` of the spaces-étale site of `X`. -/
 theorem countable_ext_etaleRestrict_of_countable_sections_derivedDualTensor
-    (X : AlgebraicSpaces B S hS) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (X : AlgebraicSpaces B S hS) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (K : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
     (hE : RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.obj X.property) E)
     (hqcL : ∀ q : ℤ,
-        ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) q).obj
+        (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) q).obj
       (((smallEtaleDerivedTensor B S hS X).obj
-        (smallEtaleDerivedDual B S hS X E)).obj K)).IsQuasicoherentOnSite)
+        (smallEtaleDerivedDual B S hS X E)).obj K))))
     (hcount : ∀ v : SmallEtale B S hS X.obj, IsAffineChart B S hS X.obj v → ∀ q : ℤ,
       Countable (((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) q).obj
         (((smallEtaleDerivedTensor B S hS X).obj
           (smallEtaleDerivedDual B S hS X E)).obj K)).val.obj (op v)))
     (U : SpacesEtale B S hS X) (hUqc : IsQuasiCompactSpace B S hS U.obj.left.obj)
     (hUqs : IsAbsolutelyQuasiSeparated B S hS hZ U.obj.left.obj) (i : ℤ) :
-    Countable (DerivedCategory.Ext
+    Countable (CategoryTheory.DerivedCategory.Ext
       ((etaleModulePullback.{u, u} B S hS U.obj.hom U.property).mapDerivedCategory.obj E)
       ((etaleModulePullback.{u, u} B S hS U.obj.hom U.property).mapDerivedCategory.obj K) i) :=
   have hEU : RingedSite.IsPerfect (smallEtaleRingedSite B S hS U.obj.left.obj U.obj.left.property)
@@ -136,3 +138,4 @@ theorem countable_ext_etaleRestrict_of_countable_sections_derivedDualTensor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

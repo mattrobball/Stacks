@@ -44,20 +44,22 @@ closed under kernels and cokernels ([Stacks, Tag 01BY]).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace ComplexShape.finDown
+open scoped _root_.ComplexShape
 
 variable (N : ℕ)
 
 /-- The embedding `j ↦ j + 1` of `ComplexShape.finDown N` into `ComplexShape.down ℕ`. -/
 def embeddingSucc : (ComplexShape.finDown N).Embedding (ComplexShape.down ℕ) :=
-  Embedding.mk' _ _ (fun i => (i : ℕ) + 1) (fun i j h => Fin.ext (by simpa using h))
+  ComplexShape.Embedding.mk' _ _ (fun i => (i : ℕ) + 1) (fun i j h => Fin.ext (by simpa using h))
     (fun i j => by simp [ComplexShape.finDown])
 
 /-- The embedding `j ↦ -j` of `ComplexShape.finDown N` into `ComplexShape.up ℤ`. -/
 def embeddingNeg : (ComplexShape.finDown N).Embedding (ComplexShape.up ℤ) :=
-  Embedding.mk' _ _ (fun i => -((i : ℕ) : ℤ)) (fun i j h => Fin.ext (by simpa using h))
+  ComplexShape.Embedding.mk' _ _ (fun i => -((i : ℕ) : ℤ)) (fun i j h => Fin.ext (by simpa using h))
     (fun i j => by simp only [ComplexShape.finDown, ComplexShape.up_Rel]; omega)
 
 /-- The embedding `ComplexShape.finDown.embeddingSucc N` sends `i` to `i + 1`. -/
@@ -87,6 +89,7 @@ instance : (embeddingNeg N).IsRelIff where
 end ComplexShape.finDown
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {V : Type*} [Category* V] [HasZeroMorphisms V] [HasZeroObject V]
 
@@ -99,27 +102,28 @@ def brutalTruncationSucc (C : ChainComplex V ℕ) (N : ℕ) : CochainComplex V �
 end HomologicalComplex
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-open HomologicalComplex ComplexShape.finDown
+open HomologicalComplex _root_.HomologicalComplex ComplexShape.finDown
 
 /-- **The homology of a short complex of coherent modules is coherent**, coherent modules being
 closed under kernels and cokernels ([Stacks, Tag 01BY]). -/
-theorem isCoherent_homology_of_isCoherent {W : Scheme.{u}} (S : ShortComplex W.Modules)
-    (h₁ : S.X₁.IsCoherent) (h₂ : S.X₂.IsCoherent) (h₃ : S.X₃.IsCoherent) :
-    S.homology.IsCoherent := by
+theorem isCoherent_homology_of_isCoherent {W : AlgebraicGeometry.Scheme.{u}} (S : ShortComplex W.Modules)
+    (h₁ : (Root.SheafOfModules.IsCoherent S.X₁)) (h₂ : (Root.SheafOfModules.IsCoherent S.X₂)) (h₃ : (Root.SheafOfModules.IsCoherent S.X₃)) :
+    (Root.SheafOfModules.IsCoherent S.homology) := by
   have := CoherentAbelian.coherentModules_isClosedUnderKernels (R := W.ringCatSheaf)
   have := CoherentAbelian.coherentModules_isClosedUnderCokernels (R := W.ringCatSheaf)
-  have hc : S.cycles.IsCoherent :=
+  have hc : (Root.SheafOfModules.IsCoherent S.cycles) :=
     isCoherent_of_moduleIso (S.cyclesIsKernel.conePointUniqueUpToIso (limit.isLimit _)).symm
-      (ObjectProperty.prop_kernel (P := fun M : SheafOfModules W.ringCatSheaf => M.IsCoherent)
+      (ObjectProperty.prop_kernel (P := fun M : SheafOfModules W.ringCatSheaf => (Root.SheafOfModules.IsCoherent M))
         S.g h₂ h₃)
   exact isCoherent_of_moduleIso
     ((cokernelIsCokernel _).coconePointUniqueUpToIso S.homologyIsCokernel)
-    (ObjectProperty.prop_cokernel (P := fun M : SheafOfModules W.ringCatSheaf => M.IsCoherent)
+    (ObjectProperty.prop_cokernel (P := fun M : SheafOfModules W.ringCatSheaf => (Root.SheafOfModules.IsCoherent M))
       S.toCycles h₁ hc)
 
 /-- **[Stacks, Tag 0FZ5], the brutal truncation step:**
@@ -128,7 +132,7 @@ theorem isCoherent_homology_of_isCoherent {W : Scheme.{u}} (S : ShortComplex W.M
 between `-N` and `0`, and coherent cohomology throughout. -/
 theorem brutalTruncationOfAcyclicResolution : BrutalTruncationOfAcyclicResolution.{u} := by
   intro W _ C hac hcoh N hN
-  set L := C.brutalTruncationSucc N
+  set L := (HomologicalComplex.brutalTruncationSucc C N)
   set D := C.restriction (embeddingSucc N)
   -- The terms.
   have hXzero : ∀ i : ℤ, (∀ j : Fin (N + 1), -((j : ℕ) : ℤ) ≠ i) → IsZero (L.X i) :=
@@ -143,14 +147,14 @@ theorem brutalTruncationOfAcyclicResolution : BrutalTruncationOfAcyclicResolutio
     rw [CochainComplex.isStrictlyLE_iff]
     intro i hi
     exact hXzero i fun j hj => by omega
-  have hXcoh : ∀ i : ℤ, (L.X i).IsCoherent := by
+  have hXcoh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent (L.X i)) := by
     intro i
     by_cases h : ∃ j : Fin (N + 1), -((j : ℕ) : ℤ) = i
     · obtain ⟨j, rfl⟩ := h
       exact isCoherent_of_moduleIso (hXiso j).symm (hcoh _)
     · have := CoherentAbelian.coherentModules_containsZero (R := W.ringCatSheaf)
       exact isCoherent_of_moduleIso (hXzero i fun j hj => h ⟨j, hj⟩).isoZero.symm
-        (ObjectProperty.prop_zero (fun M : SheafOfModules W.ringCatSheaf => M.IsCoherent))
+        (ObjectProperty.prop_zero (fun M : SheafOfModules W.ringCatSheaf => (Root.SheafOfModules.IsCoherent M)))
   have hH : ∀ i : ℤ, (DerivedCategory.homologyFunctor W.Modules i).obj (DerivedCategory.Q.obj L)
       ≅ L.homology i := fun i => (DerivedCategory.homologyFunctorFactors W.Modules i).app L
   refine ⟨L, hLge, hLle, fun j hj => ⟨hXiso ⟨j, by omega⟩⟩, ⟨?_⟩, ?_, ?_⟩
@@ -199,3 +203,4 @@ theorem brutalTruncationOfAcyclicResolution : BrutalTruncationOfAcyclicResolutio
       (isCoherent_homology_of_isCoherent (L.sc i) (hXcoh _) (hXcoh _) (hXcoh _))
 
 end AlgebraicGeometry
+end Stacks

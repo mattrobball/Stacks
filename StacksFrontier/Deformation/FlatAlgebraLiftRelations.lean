@@ -38,6 +38,7 @@ theory:
 * [Stacks Project, Tag 00MK](https://stacks.math.columbia.edu/tag/00MK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped TensorProduct
@@ -820,3 +821,4 @@ end Transfer
 end Deformation.RelationLift
 
 end
+end Stacks

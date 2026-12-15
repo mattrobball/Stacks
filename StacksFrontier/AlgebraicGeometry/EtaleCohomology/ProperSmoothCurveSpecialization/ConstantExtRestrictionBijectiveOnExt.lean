@@ -38,8 +38,8 @@ attribute [local instance] isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
 /-- **Postcomposition with an isomorphism of degree zero is bijective on `Ext`.** -/
 theorem bijective_comp_mk₀_of_iso {𝒞 : Type*} [Category* 𝒞] [Abelian 𝒞] [HasExt.{u + 1} 𝒞]
     {A B B' : 𝒞} (e : B ≅ B') (q : ℕ) :
-    Function.Bijective (fun x : Ext.{u + 1} A B q => x.comp (Ext.mk₀ e.hom) (add_zero q)) := by
-  have key : ∀ {C D : 𝒞} (e : C ≅ D) (x : Ext.{u + 1} A C q),
+    Function.Bijective (fun x : Abelian.Ext.{u + 1} A B q => x.comp (Ext.mk₀ e.hom) (add_zero q)) := by
+  have key : ∀ {C D : 𝒞} (e : C ≅ D) (x : Abelian.Ext.{u + 1} A C q),
       (x.comp (Ext.mk₀ e.hom) (add_zero q)).comp (Ext.mk₀ e.inv) (add_zero q) = x := fun e x => by
     rw [Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀, e.hom_inv_id, Ext.comp_mk₀_id]
   exact Function.bijective_iff_has_inverse.2

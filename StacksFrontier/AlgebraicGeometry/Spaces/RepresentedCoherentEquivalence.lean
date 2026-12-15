@@ -110,23 +110,25 @@ Proposition 03DX (2).
 * [Stacks Project, Tag 05VG](https://stacks.math.columbia.edu/tag/05VG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- **The algebraic space represented by a locally Noetherian scheme is locally Noetherian**, in
 the form `AlgebraicGeometry.Space.HasEtaleLocalProperty` that the coherence theory of algebraic
 spaces is stated with: the identity chart is a surjective étale chart with locally Noetherian
 scheme. -/
 theorem hasEtaleLocalProperty_yoneda_isLocallyNoetherian
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)] :
-    HasEtaleLocalProperty B S hS (yoneda.obj U) (fun V : Scheme.{u} => IsLocallyNoetherian V) :=
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)] :
+    HasEtaleLocalProperty B S hS (yoneda.obj U) (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V) :=
   hasEtaleLocalProperty_of_representable B S hS _ _ U (Iso.refl _) inferInstance
 
 /-- **Coherence is invariant under the comparison of a scheme with the algebraic space it
@@ -135,14 +137,14 @@ quasi-coherent `𝒪_T`-module.  Then `𝓕^a`, the `𝒪`-module that `𝓕` be
 of `yoneda.obj U` through `AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence`, is
 coherent (Stacks 07UA) if and only if `𝓕` is coherent (Stacks 01BV). -/
 theorem isCoherent_representedQuasicoherentSchemeEquivalence_iff
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)]
     (M : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
     IsCoherent B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)
         ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj M).obj ↔
-      SheafOfModules.IsCoherent M.obj := by
+      Root.SheafOfModules.IsCoherent M.obj := by
   have : Fact (HasEtaleLocalProperty B S hS (yoneda.obj U)
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :=
     ⟨hasEtaleLocalProperty_yoneda_isLocallyNoetherian B S hS U⟩
   have : SheafOfModules.IsQuasicoherent M.obj := M.property
   refine (isCoherent_iff_isQuasicoherentOnSite_and_isFiniteType B S hS _ _ _).trans ⟨?_, ?_⟩
@@ -166,16 +168,16 @@ theorem isCoherent_representedQuasicoherentSchemeEquivalence_iff
 
 /-- The inclusion `Coh(𝒪_X) ⥤ QCoh(𝒪_X)` of the coherent modules of a scheme into its
 quasi-coherent ones: a coherent module is quasi-coherent (Stacks 01XZ, (1) ⇒ (2)). -/
-noncomputable def coherentToQuasicoherent (X : Scheme.{u}) :
+noncomputable def coherentToQuasicoherent (X : AlgebraicGeometry.Scheme.{u}) :
     SheafOfModules.CoherentModules X.ringCatSheaf ⥤
       (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory :=
   ObjectProperty.lift _ (ObjectProperty.ι _) fun M =>
-    have : SheafOfModules.IsCoherent M.obj := M.property
+    have : Root.SheafOfModules.IsCoherent M.obj := M.property
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent M.obj).1
 
 /-- The inclusion of the coherent modules of a scheme into its quasi-coherent ones is fully
 faithful, both being full subcategories of the modules. -/
-noncomputable def fullyFaithfulCoherentToQuasicoherent (X : Scheme.{u}) :
+noncomputable def fullyFaithfulCoherentToQuasicoherent (X : AlgebraicGeometry.Scheme.{u}) :
     (coherentToQuasicoherent X).FullyFaithful :=
   Functor.FullyFaithful.ofCompFaithful
     (G := (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι)
@@ -185,7 +187,7 @@ noncomputable def fullyFaithfulCoherentToQuasicoherent (X : Scheme.{u}) :
 underlying `U`.  On underlying modules this is the functor of
 `AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence`, on the nose. -/
 noncomputable def representedCoherentSchemeFunctor
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)] :
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)] :
     SheafOfModules.CoherentModules ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf ⥤
       CoherentModules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) :=
   ObjectProperty.lift _
@@ -196,7 +198,7 @@ noncomputable def representedCoherentSchemeFunctor
 /-- The underlying module of the comparison of a coherent module is the module of
 `AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence`, by `rfl`. -/
 theorem representedCoherentSchemeFunctor_obj_obj
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)]
     (M : SheafOfModules.CoherentModules ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf) :
     ((representedCoherentSchemeFunctor B S hS U).obj M).obj =
       ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj
@@ -205,7 +207,7 @@ theorem representedCoherentSchemeFunctor_obj_obj
 
 /-- **The comparison `Coh(𝒪_T) ⥤ Coh(yoneda.obj U)` is fully faithful.** -/
 noncomputable def fullyFaithfulRepresentedCoherentSchemeFunctor
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)] :
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)] :
     (representedCoherentSchemeFunctor B S hS U).FullyFaithful :=
   Functor.FullyFaithful.ofCompFaithful
     (G := (isCoherent.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)).ι)
@@ -215,7 +217,7 @@ noncomputable def fullyFaithfulRepresentedCoherentSchemeFunctor
 
 /-- **The comparison `Coh(𝒪_T) ⥤ Coh(yoneda.obj U)` is essentially surjective.** -/
 theorem essSurj_representedCoherentSchemeFunctor
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)] :
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)] :
     (representedCoherentSchemeFunctor B S hS U).EssSurj where
   mem_essImage N := by
     let E := representedQuasicoherentSchemeEquivalence B S hS U
@@ -233,7 +235,7 @@ attribute [local instance] AlgebraicGeometry.Space.essSurj_representedCoherentSc
 
 /-- The comparison `Coh(𝒪_T) ⥤ Coh(yoneda.obj U)` is an equivalence of categories. -/
 theorem isEquivalence_representedCoherentSchemeFunctor
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)] :
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)] :
     (representedCoherentSchemeFunctor B S hS U).IsEquivalence where
   faithful := (fullyFaithfulRepresentedCoherentSchemeFunctor B S hS U).faithful
   full := (fullyFaithfulRepresentedCoherentSchemeFunctor B S hS U).full
@@ -246,7 +248,7 @@ algebraic space it represents**: `Coh(𝒪_T) ≌ Coh(yoneda.obj U)` for `T` the
 restriction to the coherent modules of
 `AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence`. -/
 noncomputable def representedCoherentSchemeEquivalence
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)] :
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)] :
     SheafOfModules.CoherentModules ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf ≌
       CoherentModules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) :=
   (representedCoherentSchemeFunctor B S hS U).asEquivalence
@@ -254,7 +256,7 @@ noncomputable def representedCoherentSchemeEquivalence
 /-- The functor of `AlgebraicGeometry.Space.representedCoherentSchemeEquivalence` is
 `AlgebraicGeometry.Space.representedCoherentSchemeFunctor`. -/
 theorem representedCoherentSchemeEquivalence_functor
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)] :
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)] :
     (representedCoherentSchemeEquivalence B S hS U).functor =
       representedCoherentSchemeFunctor B S hS U :=
   rfl
@@ -262,3 +264,4 @@ theorem representedCoherentSchemeEquivalence_functor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

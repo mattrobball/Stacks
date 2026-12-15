@@ -36,16 +36,17 @@ datum the Example reads off the conclusion of 07XH, and the passage from 07XH in
 * [Stacks Project, Tag 07XH](https://stacks.math.columbia.edu/tag/07XH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace Deformation.Artin.GRingNecessity
 
 variable {Λ : Type u} [CommRing Λ] [IsNoetherianRing Λ] (𝔪 : Ideal Λ) [𝔪.IsMaximal]
-  (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of Λ)))
+  (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of Λ)))
 
 /-- **Stacks Example 98.12.8 (Tag 07XI), the properties of `𝒳` and `ξ`.** Let `C` be a finite
 type `Λ`-algebra and `φ : C → Λ_𝔪^∧` a `Λ`-algebra map. The category `𝒳 = 𝒮_F` fibred in sets
@@ -60,7 +61,7 @@ has an effective, versal formal object `ξ` over `R = Λ_𝔪^∧`"]
 theorem isLimitPreservingOnObjects_and_formalObject_isEffective_isVersal
     (C : Type u) [CommRing C] [Algebra Λ C] [Algebra.FiniteType Λ C]
     (φ : C →ₐ[Λ] Completion 𝔪) :
-    BigFppfOver.IsLimitPreservingOnObjects.{u, u, u, u, u + 1} B (Spec (.of Λ)) hS
+    AlgebraicGeometry.BigFppfOver.IsLimitPreservingOnObjects.{u, u, u, u, u + 1} B (Spec (.of Λ)) hS
         (factorizationCategory 𝔪 C B hS)
         (Approximation.baseFiberedCategory B (Spec (.of Λ)) hS)
         (Approximation.structureMorphism B (Spec (.of Λ)) hS (factorizationCategory 𝔪 C B hS)) ∧
@@ -112,7 +113,7 @@ def AlgebraizationLemmaHolds (C : Type u) [CommRing C] [Algebra Λ C] : Prop :=
   ∀ (ξ : FormalObject B (Spec (.of Λ)) hS (factorizationCategory 𝔪 C B hS).val.p),
     FormalObject.IsEffective B (Spec (.of Λ)) hS (factorizationCategory 𝔪 C B hS).val.p
       (factorizationCategory 𝔪 C B hS).property ξ →
-    BigFppfOver.IsLimitPreservingOnObjects.{u, u, u, u, u + 1} B (Spec (.of Λ)) hS
+    AlgebraicGeometry.BigFppfOver.IsLimitPreservingOnObjects.{u, u, u, u, u + 1} B (Spec (.of Λ)) hS
       (factorizationCategory 𝔪 C B hS)
       (Approximation.baseFiberedCategory B (Spec (.of Λ)) hS)
       (Approximation.structureMorphism B (Spec (.of Λ)) hS (factorizationCategory 𝔪 C B hS)) →
@@ -145,3 +146,4 @@ theorem algebraizationConclusion_of_algebraizationLemmaHolds (C : Type u) [CommR
 end Deformation.Artin.GRingNecessity
 
 end
+end Stacks

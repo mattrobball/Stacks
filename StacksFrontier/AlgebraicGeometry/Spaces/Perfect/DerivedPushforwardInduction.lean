@@ -35,6 +35,7 @@ affine `Y` étale over `X` and every `E` in `𝓔_Y`, then `Rx_* E` lies in `P` 
 * [Stacks Project, Tag 08JK](https://stacks.math.columbia.edu/tag/08JK)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
@@ -43,18 +44,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
-  CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty
+  _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section RestrictPush
 
@@ -175,7 +177,7 @@ affine `Y` étale over `X` along `y`, every right derived functor of `(y ≫ x)_
 into `P`, then every right derived functor of `x_*` carries `𝓔_X` into `P`. This is the
 induction principle of Stacks 08GP run with the relative Mayer–Vietoris triangle of Stacks 08JK
 (`AlgebraicGeometry.Space.prop_derivedPushforward_of_square`). -/
-theorem prop_derivedPushforward_of_affine (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem prop_derivedPushforward_of_affine (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Z : AlgebraicSpaces B S hS} (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) (x : X ⟶ Z)
     (P : ObjectProperty (DerivedCategory (Modules.{u, u} B S hS Z.obj Z.property)))
@@ -274,3 +276,4 @@ end Induction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

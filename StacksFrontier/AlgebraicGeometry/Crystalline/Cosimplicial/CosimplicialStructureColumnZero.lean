@@ -78,6 +78,7 @@ separate what is proved here from that:
 * [Stacks Project, Equation 60.17.3, Tag 07JF](https://stacks.math.columbia.edu/tag/07JF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -87,9 +88,9 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicTopology
-open DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.AlgebraicTopology
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u v w uC
 
@@ -111,7 +112,7 @@ It is stated at the projection `(E.structureModule p).carrier b` and not at
 unfold it, so `Crystalline.instIsAdicCompleteCompletedDividedPowerRing` alone does not fire at
 this goal. -/
 instance instStructureModuleCarrierIsAdicComplete (b : ℕ) :
-    IsAdicComplete (pAdicIdeal (A := E.completedRing p b) p)
+    IsAdicComplete (DividedPowers.pAdicIdeal (A := E.completedRing p b) p)
       ((E.structureModule p).carrier b) :=
   instIsAdicCompleteCompletedDividedPowerRing p
 
@@ -121,7 +122,7 @@ this is a second spelling of
 `Crystalline.CosimplicialDPAlgebra.instStructureModuleCarrierIsAdicComplete` and not a
 consequence of it at instance transparency. -/
 instance instStructurePairCarrierIsAdicComplete (b : ℕ) :
-    IsAdicComplete (pAdicIdeal (A := E.completedRing p b) p)
+    IsAdicComplete (DividedPowers.pAdicIdeal (A := E.completedRing p b) p)
       ((E.structurePair p).carrier b) :=
   instIsAdicCompleteCompletedDividedPowerRing p
 
@@ -183,7 +184,7 @@ envelope.**  `Crystalline.envelopeStructurePair` is a `def`, so this is a third 
 `Crystalline.CosimplicialDPAlgebra.instStructureModuleCarrierIsAdicComplete`; without it the
 instantiation below does not synthesize. -/
 instance instEnvelopeStructurePairCarrierIsAdicComplete (b : ℕ) :
-    IsAdicComplete (pAdicIdeal (A := (envelopeDPAlgebra s f).completedRing s.p b) s.p)
+    IsAdicComplete (DividedPowers.pAdicIdeal (A := (envelopeDPAlgebra s f).completedRing s.p b) s.p)
       ((envelopeStructurePair s f).carrier b) :=
   instIsAdicCompleteCompletedDividedPowerRing s.p
 
@@ -209,3 +210,4 @@ end Envelope
 end Crystalline
 
 end
+end Stacks

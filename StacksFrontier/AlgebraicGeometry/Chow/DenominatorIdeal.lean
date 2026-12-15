@@ -79,13 +79,15 @@ functor; `AlgebraicGeometry.toMeromorphicSectionSheafRestrict_app` is then true 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- The sheaf of total quotient rings of a scheme as a sheaf of (not necessarily commutative)
 rings. This is the form in which the `SheafOfModules` API indexes modules, and it is the
@@ -93,13 +95,13 @@ counterpart for `AlgebraicGeometry.totalQuotientSheaf` of `AlgebraicGeometry.Sch
 for the structure sheaf. -/
 abbrev Scheme.totalQuotientRingCatSheaf : TopCat.Sheaf RingCat.{u} X :=
   (sheafCompose (Opens.grothendieckTopology X) (forget₂ CommRingCat RingCat.{u})).obj
-    (_root_.AlgebraicGeometry.totalQuotientSheaf X.sheaf)
+    (AlgebraicGeometry.totalQuotientSheaf X.sheaf)
 
 /-- The canonical morphism from the structure sheaf to the sheaf of total quotient rings, as a
 morphism of sheaves of (not necessarily commutative) rings. -/
-abbrev Scheme.toTotalQuotientRingCatSheaf : X.ringCatSheaf ⟶ X.totalQuotientRingCatSheaf :=
+abbrev Scheme.toTotalQuotientRingCatSheaf : X.ringCatSheaf ⟶ (totalQuotientRingCatSheaf X) :=
   (sheafCompose (Opens.grothendieckTopology X) (forget₂ CommRingCat RingCat.{u})).map
-    (_root_.AlgebraicGeometry.toTotalQuotientSheaf X.sheaf)
+    (AlgebraicGeometry.toTotalQuotientSheaf X.sheaf)
 
 variable {X}
 
@@ -108,7 +110,7 @@ restricting scalars along `𝒪_X ⟶ K_X`. The module `L` maps to it by
 `AlgebraicGeometry.toMeromorphicSectionSheafRestrict`. -/
 abbrev meromorphicSectionSheafRestrict (L : SheafOfModules.{u} X.ringCatSheaf) :
     SheafOfModules.{u} X.ringCatSheaf :=
-  (SheafOfModules.restrictScalars X.toTotalQuotientRingCatSheaf).obj
+  (SheafOfModules.restrictScalars (Scheme.toTotalQuotientRingCatSheaf X)).obj
     (meromorphicSectionSheaf X.sheaf L)
 
 /-- The canonical morphism `L ⟶ K_X(L)` of sheaves of `𝒪_X`-modules: the unit of extension of
@@ -118,9 +120,9 @@ sheafification of the sectionwise tensor product; see
 def toMeromorphicSectionSheafRestrict (L : SheafOfModules.{u} X.ringCatSheaf) :
     L ⟶ meromorphicSectionSheafRestrict L :=
   (SheafOfModules.fullyFaithfulForget X.ringCatSheaf).preimage
-    (Stacks.PresheafOfModules.ChangeOfRings.unitHom (_root_.AlgebraicGeometry.toTotalQuotientSheaf
+    (Stacks.PresheafOfModules.ChangeOfRings.unitHom (toTotalQuotientSheaf
       X.sheaf).hom
-      (PresheafOfModules.sheafificationHomEquiv (𝟙 X.totalQuotientRingCatSheaf.obj)
+      (PresheafOfModules.sheafificationHomEquiv (𝟙 (Scheme.totalQuotientRingCatSheaf X).obj)
         (𝟙 (meromorphicSectionSheaf X.sheaf L))))
 
 /-- Multiplication by a meromorphic section `s` of `L`, as a morphism `𝒪_X ⟶ K_X(L)` of
@@ -155,7 +157,7 @@ ideal sheaf contained in the ideals of `Γ(X, U)`, for `U` affine, cut out by th
 the sheaf of denominators in the structure sheaf. -/
 def denominatorIdealSheafData (L : SheafOfModules.{u} X.ringCatSheaf)
     (s : MeromorphicSection X.sheaf L) : X.IdealSheafData :=
-  Scheme.IdealSheafData.ofIdeals fun U ↦
+  AlgebraicGeometry.Scheme.IdealSheafData.ofIdeals fun U ↦
     ((denominatorIdealSheafι L s).val.app (op U.val)).hom.range
 
 /-- The sheaf of denominators of `s`, presented as a sheaf of modules on the underlying ringed
@@ -173,12 +175,12 @@ variable (L : SheafOfModules.{u} X.ringCatSheaf) (s : MeromorphicSection X.sheaf
 the pure tensor `1 ⊗ l` under the sheafification map of the sectionwise tensor product. -/
 theorem toMeromorphicSectionSheafRestrict_app (V : (Opens X)ᵒᵖ) (l : L.val.obj V) :
     ((toMeromorphicSectionSheafRestrict L).val.app V).hom l =
-      letI := ((_root_.AlgebraicGeometry.toTotalQuotientSheaf X.sheaf).hom.app V).hom.toAlgebra
+      letI := ((toTotalQuotientSheaf X.sheaf).hom.app V).hom.toAlgebra
       ((CategoryTheory.toSheafify (Opens.grothendieckTopology X)
           ((Stacks.PresheafOfModules.ChangeOfRings.changeOfRings
-              (_root_.AlgebraicGeometry.toTotalQuotientSheaf X.sheaf).hom).obj
+              (toTotalQuotientSheaf X.sheaf).hom).obj
             L.val).presheaf).app V).hom
-        ((1 : (_root_.AlgebraicGeometry.totalQuotientSheaf X.sheaf).obj.obj V) ⊗ₜ l) := rfl
+        ((1 : (totalQuotientSheaf X.sheaf).obj.obj V) ⊗ₜ l) := rfl
 
 /-- Multiplication by a meromorphic section, as a morphism out of the structure sheaf, is
 multiplication by it as a morphism out of the sheaf of total quotient rings, precomposed with
@@ -187,7 +189,7 @@ theorem mulMeromorphicSection_app (V : (Opens X)ᵒᵖ)
     (f : (SheafOfModules.unit X.ringCatSheaf).val.obj V) :
     ((mulMeromorphicSection L s).val.app V).hom f =
       (((meromorphicSectionSheaf X.sheaf L).unitHomEquiv.symm s).val.app V).hom
-        ((X.toTotalQuotientRingCatSheaf.hom.app V).hom f) := rfl
+        (((Scheme.toTotalQuotientRingCatSheaf X).hom.app V).hom f) := rfl
 
 /-- **The denominator rule.** A section `f` of the structure sheaf over an open set `V` is a
 denominator of the meromorphic section `s` exactly when `f s` is the image of a section of `L`
@@ -237,3 +239,4 @@ theorem mono_denominatorIdealSheafι_of_mono
 end Regular
 
 end AlgebraicGeometry
+end Stacks

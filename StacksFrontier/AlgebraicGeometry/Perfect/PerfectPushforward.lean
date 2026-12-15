@@ -338,7 +338,7 @@ this file consumes.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction StrictlyPerfect
+open _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.StrictlyPerfect
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 namespace Stacks.Cohomology.PerfectPushforward
@@ -358,7 +358,7 @@ site at which the derived tensor product of [Stacks, Tag 06YU] and the unit cons
 [Stacks, Tag 0FPT] are stated.  This is
 `Stacks.Cohomology.SpaceInverseSystems.ringedSiteOfSpace` at `X.toRingedSpace`, named here only
 so that the instance arguments those declarations carry are written at one spelling. -/
-abbrev schemeSite (X : Scheme.{u}) : RingedSite.{u, u, u} :=
+abbrev schemeSite (X : Scheme.{u}) : AlgebraicGeometry.RingedSite.{u, u, u} :=
   Stacks.Cohomology.SpaceInverseSystems.ringedSiteOfSpace X.toRingedSpace
 
 /-! ### The criterion of Stacks 08EV -/
@@ -379,22 +379,22 @@ induction principles consume. Clause (3) reads `K` in `D(f⁻¹𝒪_S)` through
 `AlgebraicGeometry.Scheme.Hom.derivedScalarRestriction` and measures its Tor dimension with a
 certified derived tensor product `D` on the inverse-image ringed space `(X, f⁻¹𝒪_S)`. -/
 structure PushforwardPerfectionInput [LocallyOfFiniteType f]
-    (D : RingedSpace.CertifiedDerivedSheafTensoring
-      (RingedSpace.inverseImage S.toRingedSpace f.base))
+    (D : AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring
+      (AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base))
     (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) : Prop where
   /-- Only finitely many cohomology sheaves of `K` are nonzero. -/
   bounded : ∃ a b : ℤ, ∀ i : ℤ, i ∉ Set.Icc a b →
     IsZero ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj K)
   /-- Every cohomology sheaf of `K` is coherent. -/
   isCoherent : ∀ i : ℤ,
-    ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj K).IsCoherent
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj K))
   /-- The support of every cohomology sheaf of `K` lies in a closed subset proper over `S`. -/
-  properSupport : ∀ i : ℤ, ∃ Z : Closeds X, IsProperOver f Z ∧
+  properSupport : ∀ i : ℤ, ∃ Z : Closeds X, AlgebraicGeometry.IsProperOver f Z ∧
     SheafOfModules.supp
       ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj K) ⊆ (Z : Set X)
   /-- `K` has finite Tor dimension over `f⁻¹𝒪_S`. -/
   hasFiniteTorDimension :
-    D.HasFiniteTorDimension ((Scheme.Hom.derivedScalarRestriction f).obj K)
+    D.HasFiniteTorDimension ((AlgebraicGeometry.Scheme.Hom.derivedScalarRestriction f).obj K)
 
 /-- **[Stacks, Tag 08EV], read as a property of the derived direct image along `f`.**  A functor
 `Rf` has this property when it carries every object of `D(𝒪_X)` satisfying
@@ -409,12 +409,12 @@ this property.  What the results below carry instead are that theorem's own two 
 `Stacks.Cohomology.PerfectPushforward.PushforwardCoherenceResidue` and
 `Stacks.Cohomology.PerfectPushforward.PushforwardTorDimensionResidue`. -/
 def PushforwardPerfectionCriterion [LocallyOfFiniteType f]
-    (D : RingedSpace.CertifiedDerivedSheafTensoring
-      (RingedSpace.inverseImage S.toRingedSpace f.base))
+    (D : AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring
+      (AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base))
     (Rf : DerivedCategory (OXMod.{u, u} X.toRingedSpace) ⥤
       DerivedCategory (OXMod.{u, u} S.toRingedSpace)) : Prop :=
   ∀ K : DerivedCategory (OXMod.{u, u} X.toRingedSpace),
-    PushforwardPerfectionInput f D K → RingedSpace.IsPerfect (X := S.toRingedSpace) (Rf.obj K)
+    PushforwardPerfectionInput f D K → AlgebraicGeometry.RingedSpace.IsPerfect (X := S.toRingedSpace) (Rf.obj K)
 
 /-- **The first residue of [Stacks, Tag 08EV]**: [Stacks, Tag 08E2] for the direct-image functor
 `Rf`, read through [Stacks, Tag 08E8].  Granted a closed subset `T` of `X` proper over `S`
@@ -431,11 +431,11 @@ functor `Rf`. -/
 def PushforwardCoherenceResidue [LocallyOfFiniteType f]
     (Rf : DerivedCategory (OXMod.{u, u} X.toRingedSpace) ⥤
       DerivedCategory (OXMod.{u, u} S.toRingedSpace)) : Prop :=
-  ∀ (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) (T : Closeds X), IsProperOver f T →
+  ∀ (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) (T : Closeds X), AlgebraicGeometry.IsProperOver f T →
     ProperSupportPerfection.SuppHomologySubset K T →
     (∀ i : ℤ,
-      ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj K).IsCoherent) →
-    RingedSpace.IsPseudoCoherent (X := S.toRingedSpace) (Rf.obj K)
+      (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj K))) →
+    AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := S.toRingedSpace) (Rf.obj K)
 
 /-- **The second residue of [Stacks, Tag 08EV]**: the closing step of the source's proof of that
 tag.  Granted a closed subset `T` of `X` proper over `S` carrying the cohomological support of
@@ -450,13 +450,13 @@ quantified over `K`.  For the canonical derived tensor product on `(X, f⁻¹�
 arbitrary certified datum `D` the hypothesis `D.HasFiniteTorDimension` is about the underived
 tensor product carried by `D`, not about the tensor product of modules, and does not give it. -/
 def PushforwardTorDimensionResidue [LocallyOfFiniteType f]
-    (D : RingedSpace.CertifiedDerivedSheafTensoring
-      (RingedSpace.inverseImage S.toRingedSpace f.base))
+    (D : AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring
+      (AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base))
     (Rf : DerivedCategory (OXMod.{u, u} X.toRingedSpace) ⥤
       DerivedCategory (OXMod.{u, u} S.toRingedSpace)) : Prop :=
-  ∀ (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) (T : Closeds X), IsProperOver f T →
+  ∀ (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) (T : Closeds X), AlgebraicGeometry.IsProperOver f T →
     ProperSupportPerfection.SuppHomologySubset K T →
-    D.HasFiniteTorDimension ((Scheme.Hom.derivedScalarRestriction f).obj K) →
+    D.HasFiniteTorDimension ((AlgebraicGeometry.Scheme.Hom.derivedScalarRestriction f).obj K) →
     Stacks.Cohomology.TorAmplitude.HasFiniteTorDimension S.toRingedSpace (Rf.obj K)
 
 /-- **The conditional form of [Stacks, Tag 08EV] discharges the criterion.**  The four clauses of
@@ -475,8 +475,8 @@ The functor is `Stacks.Cohomology.ProperSupportPerfection.derivedPushforwardOX f
 what that conditional form concludes about.  Only the two residues are quantified over a functor,
 which is right: each is a property *of* a functor, and the theorem applies both to this one. -/
 theorem pushforwardPerfectionCriterion_of_residues [IsLocallyNoetherian S] [LocallyOfFiniteType f]
-    (D : RingedSpace.CertifiedDerivedSheafTensoring
-      (RingedSpace.inverseImage S.toRingedSpace f.base))
+    (D : AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring
+      (AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base))
     (hcoh : PushforwardCoherenceResidue f (derivedPushforwardOX f))
     (htor : PushforwardTorDimensionResidue f D (derivedPushforwardOX f)) :
     PushforwardPerfectionCriterion f D (derivedPushforwardOX f) := fun K h =>
@@ -523,8 +523,8 @@ functoriality of `DerivedCategory.homologyFunctor`, of
 `AlgebraicGeometry.Scheme.Hom.derivedScalarRestriction` and of the derived tensor product for the
 other two. -/
 theorem PushforwardPerfectionInput.of_iso [LocallyOfFiniteType f]
-    {D : RingedSpace.CertifiedDerivedSheafTensoring
-      (RingedSpace.inverseImage S.toRingedSpace f.base)}
+    {D : AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring
+      (AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base)}
     {K K' : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
     (h : PushforwardPerfectionInput f D K) (e : K ≅ K') :
     PushforwardPerfectionInput f D K' where
@@ -534,7 +534,7 @@ theorem PushforwardPerfectionInput.of_iso [LocallyOfFiniteType f]
     exact (DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).mapIso e.symm
   isCoherent i :=
     (show ObjectProperty (OXMod.{u, u} X.toRingedSpace) from
-        fun M => M.IsCoherent).prop_of_iso
+        fun M => (Root.SheafOfModules.IsCoherent M)).prop_of_iso
       ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).mapIso e)
       (h.isCoherent i)
   properSupport i := by
@@ -548,7 +548,7 @@ theorem PushforwardPerfectionInput.of_iso [LocallyOfFiniteType f]
     refine ⟨a, b, fun F i hi => (hab F i hi).of_iso ?_⟩
     exact (DerivedCategory.homologyFunctor _ i).mapIso
       ((D.derivedTensor.mapIso
-        ((Scheme.Hom.derivedScalarRestriction f).mapIso e.symm)).app _)
+        ((AlgebraicGeometry.Scheme.Hom.derivedScalarRestriction f).mapIso e.symm)).app _)
 
 /-! ### The hypothesis on the complex `𝒢` in Stacks 0DJQ -/
 
@@ -565,11 +565,11 @@ structure FlatProperSupportComplex [LocallyOfFiniteType f]
   /-- `𝒢` is a bounded complex. -/
   bounded : ∃ a b : ℤ, G.IsStrictlyGE a ∧ G.IsStrictlyLE b
   /-- Every term of `𝒢` is a coherent `𝒪_X`-module. -/
-  isCoherent : ∀ i : ℤ, (G.X i).IsCoherent
+  isCoherent : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent (G.X i))
   /-- Every term of `𝒢` is flat over `S`. -/
-  isFlatOver : ∀ i : ℤ, IsFlatOver f.toLRSHom.toShHom (G.X i)
+  isFlatOver : ∀ i : ℤ, AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom (G.X i)
   /-- The support of `𝒢` is contained in a closed subset proper over `S`. -/
-  properSupport : ∃ Z : Closeds X, IsProperOver f Z ∧
+  properSupport : ∃ Z : Closeds X, AlgebraicGeometry.IsProperOver f Z ∧
     ∀ i : ℤ, SheafOfModules.supp (G.X i) ⊆ (Z : Set X)
 
 /-! ### The local identification of `E ⊗^L_{𝒪_X} 𝒢`
@@ -629,8 +629,8 @@ private def restrictedFactorIso (U : Opens X)
     (fP : P ⟶ AlgebraicGeometry.RingedSpace.restrictComplex E' U) (hfP : QuasiIso fP) :
     DerivedCategory.Q.obj P ≅
       DerivedCategory.Q.obj (AlgebraicGeometry.RingedSpace.restrictComplex A U) :=
-  _root_.CochainComplex.derivedIsoOfQuasiIso fP hfP ≪≫
-    (_root_.CochainComplex.derivedIsoOfQuasiIso
+  Stacks.CochainComplex.derivedIsoOfQuasiIso fP hfP ≪≫
+    (Stacks.CochainComplex.derivedIsoOfQuasiIso
       (((AlgebraicGeometry.RingedSpace.restrictModules X.toRingedSpace U).mapHomologicalComplex
         (ComplexShape.up ℤ)).map p)
       (@HomologicalComplex.quasiIso_map_of_preservesHomology _ _ _ _ _ _ _ _ _ _ p
@@ -701,7 +701,7 @@ theorem exists_local_tensorComplex_models
         (ComplexShape.up ℤ)]
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (G : CochainComplex (OXMod.{u, u} X.toRingedSpace) ℤ)
-    (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E) :
+    (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E) :
     ∃ A : CochainComplex (OXMod.{u, u} X.toRingedSpace) ℤ,
       AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.KFlat X.toRingedSpace A ∧
       Nonempty (DerivedCategory.Q.obj
@@ -725,7 +725,7 @@ theorem exists_local_tensorComplex_models
     AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.exists_kFlatResolution
       X.toRingedSpace E'
   exact ⟨A, hA, ⟨tensorKFlatRepresentativeIso X T E A G hA
-      (_root_.CochainComplex.derivedIsoOfQuasiIso p hpq ≪≫ eEK)⟩,
+      (Stacks.CochainComplex.derivedIsoOfQuasiIso p hpq ≪≫ eEK)⟩,
     I, U, hU, fun i => ⟨P i, hP i,
       ⟨localTensorModelIso (U i) E' A G p hpq hA (P i) (hP i) (fP i) (hfP i)⟩⟩⟩
 
@@ -885,7 +885,7 @@ theorem supp_homology_derivedTensor_subset
         (ComplexShape.up ℤ)]
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (G : CochainComplex (OXMod.{u, u} X.toRingedSpace) ℤ)
-    (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
+    (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E)
     (Z : Set X) (hZ : ∀ q : ℤ, SheafOfModules.supp (G.X q) ⊆ Z) (i : ℤ) :
     SheafOfModules.supp ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj
         ((T.tensor.obj E).obj (DerivedCategory.Q.obj G))) ⊆ Z := by
@@ -1141,7 +1141,7 @@ private theorem exists_isZero_of_cover_bounds {I : Type u} (U : I → Opens X) (
   obtain ⟨c, hc⟩ := (s.finite_toSet.image b).bddAbove
   obtain ⟨d, hd⟩ := (s.finite_toSet.image a).bddBelow
   refine ⟨d, c, fun n hn => ?_⟩
-  refine _root_.SheafOfModules.isZero_of_supp_eq_empty _
+  refine SheafOfModules.isZero_of_supp_eq_empty _
     (Set.eq_empty_iff_forall_notMem.2 fun x hx => ?_)
   obtain ⟨i, his, hxi⟩ := Set.mem_iUnion₂.mp (hs (hsupp n hx))
   have hni : n ∉ Set.Icc (a i) (b i) := by
@@ -1172,7 +1172,7 @@ of modules with empty support is zero (`SheafOfModules.isZero_of_supp_eq_empty`)
 
 Only the `bounded` and `properSupport` fields of `hG` are used; coherence and flatness of the
 terms of `𝒢` play no part in this clause. -/
-theorem exists_isZero_homology_derivedTensor [IsNoetherian S] [LocallyOfFiniteType f]
+theorem exists_isZero_homology_derivedTensor [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f]
     (T : Stacks.DerivedTensor.RingedSite.DerivedTensorProduct X.toRingedSpace.sheaf)
     [(Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u} X.toRingedSpace.sheaf).Additive]
     [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
@@ -1183,7 +1183,7 @@ theorem exists_isZero_homology_derivedTensor [IsNoetherian S] [LocallyOfFiniteTy
         (ComplexShape.up ℤ)]
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (G : CochainComplex (OXMod.{u, u} X.toRingedSpace) ℤ)
-    (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
+    (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E)
     (hG : FlatProperSupportComplex f G) :
     ∃ a b : ℤ, ∀ i : ℤ, i ∉ Set.Icc a b →
       IsZero ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj
@@ -1198,7 +1198,7 @@ theorem exists_isZero_homology_derivedTensor [IsNoetherian S] [LocallyOfFiniteTy
     · exact G.isZero_of_isStrictlyLE bG q hq
   obtain ⟨A, -, ⟨eA⟩, I, U, hU, hmodels⟩ := exists_local_tensorComplex_models X T E G hE
   choose P hP hePn using hmodels
-  exact exists_isZero_of_cover_bounds U hU (isCompact_of_isProperOver f Z hZ)
+  exact exists_isZero_of_cover_bounds U hU (AlgebraicGeometry.isCompact_of_isProperOver f Z hZ)
     (fun n => (DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) n).obj
       ((T.tensor.obj E).obj (DerivedCategory.Q.obj G)))
     (fun n => supp_homology_derivedTensor_subset X T E G hE _ hZsupp n) fun i =>
@@ -1229,8 +1229,8 @@ private def sigmaSubtypeIsoOfIsZero {C : Type*} [Category C] [Preadditive C]
     [HasCoproduct fun j : Subtype p => M j.val]
     (h : ∀ j, ¬ p j → IsZero (M j)) :
     (∐ fun j : Subtype p => M j.val) ≅ ∐ M where
-  hom := Sigma.desc fun j => Sigma.ι M j.val
-  inv := Sigma.desc fun j =>
+  hom := Limits.Sigma.desc fun j => Sigma.ι M j.val
+  inv := Limits.Sigma.desc fun j =>
     if hj : p j then Sigma.ι (fun k : Subtype p => M k.val) ⟨j, hj⟩ else 0
   hom_inv_id := by
     refine Sigma.hom_ext _ _ fun j => ?_
@@ -1332,7 +1332,7 @@ private theorem isCoherent_tensorComplex_X (Y : Scheme.{u}) [IsLocallyNoetherian
     (P Gr : CochainComplex (OXMod.{u, u} Y.toRingedSpace) ℤ) (a b : ℤ)
     (hPz : ∀ p : ℤ, p < a ∨ b < p → IsZero (P.X p))
     (hPs : ∀ p : ℤ, IsDirectSummandOfFiniteFree (P.X p))
-    (hGc : ∀ q : ℤ, (Gr.X q).IsCoherent) (n : ℤ) :
+    (hGc : ∀ q : ℤ, (Root.SheafOfModules.IsCoherent (Gr.X q))) (n : ℤ) :
     Stacks.SheafOfModules.IsCoherent
       ((((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSpace.sheaf).obj P).obj Gr).X n) :=
   prop_mapBifunctor_X
@@ -1373,7 +1373,7 @@ restrict along `AlgebraicGeometry.RingedSpace.restrictModules` while that result
 `AlgebraicGeometry.Scheme.Modules.restrictFunctor`; the two coherence classes of the repository
 are crossed by `SheafOfModules.IsCoherent.stacksIsCoherent` and
 `Stacks.SheafOfModules.IsCoherent.rootIsCoherent`. -/
-theorem isCoherent_homology_derivedTensor [IsNoetherian S] [LocallyOfFiniteType f]
+theorem isCoherent_homology_derivedTensor [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f]
     (T : Stacks.DerivedTensor.RingedSite.DerivedTensorProduct X.toRingedSpace.sheaf)
     [(Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u} X.toRingedSpace.sheaf).Additive]
     [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
@@ -1384,10 +1384,10 @@ theorem isCoherent_homology_derivedTensor [IsNoetherian S] [LocallyOfFiniteType 
         (ComplexShape.up ℤ)]
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (G : CochainComplex (OXMod.{u, u} X.toRingedSpace) ℤ)
-    (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
+    (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E)
     (hG : FlatProperSupportComplex f G) (i : ℤ) :
-    ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj
-      ((T.tensor.obj E).obj (DerivedCategory.Q.obj G))).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj
+      ((T.tensor.obj E).obj (DerivedCategory.Q.obj G)))) := by
   classical
   have hX : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   obtain ⟨A, -, ⟨eA⟩, I, U, hU, hmodels⟩ := exists_local_tensorComplex_models X T E G hE
@@ -1403,7 +1403,7 @@ theorem isCoherent_homology_derivedTensor [IsNoetherian S] [LocallyOfFiniteType 
     Stacks.Cohomology.TorAmplitude.exists_bounds_of_isStrictlyPerfect (P j) (hP j)
   have hNU : IsLocallyNoetherian (Scheme.Opens.toScheme (X := X) (U j)) :=
     isLocallyNoetherian_of_isOpenImmersion (Scheme.Opens.ι (X := X) (U j))
-  refine ObjectProperty.prop_homology
+  refine CategoryTheory.ObjectProperty.prop_homology
     (fun M : OXMod.{u, u} (X.toRingedSpace.restrict (U j).isOpenEmbedding) =>
       Stacks.SheafOfModules.IsCoherent M) _ i fun m => ?_
   exact isCoherent_tensorComplex_X (Scheme.Opens.toScheme (X := X) (U j)) (P j)
@@ -1447,18 +1447,18 @@ still-carried clause needs on top of it is listed in the implementation notes of
 
 The first two fields are what the source asks of `E` and of `𝒢`. -/
 structure TensorPushforwardData [LocallyOfFiniteType f]
-    (D : RingedSpace.CertifiedDerivedSheafTensoring
-      (RingedSpace.inverseImage S.toRingedSpace f.base))
+    (D : AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring
+      (AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base))
     (T : Stacks.DerivedTensor.RingedSite.DerivedTensorProduct X.toRingedSpace.sheaf)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (G : CochainComplex (OXMod.{u, u} X.toRingedSpace) ℤ) : Prop where
   /-- `E` is a perfect object of `D(𝒪_X)`. -/
-  isPerfect : RingedSpace.IsPerfect (X := X.toRingedSpace) E
+  isPerfect : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E
   /-- `𝒢` is a bounded complex of coherent modules flat over `S` with proper support. -/
   flatProperSupport : FlatProperSupportComplex f G
   /-- `E ⊗^L_{𝒪_X} 𝒢` has finite Tor dimension over `f⁻¹𝒪_S`.  Carried, not derived. -/
   hasFiniteTorDimension :
-    D.HasFiniteTorDimension ((Scheme.Hom.derivedScalarRestriction f).obj
+    D.HasFiniteTorDimension ((AlgebraicGeometry.Scheme.Hom.derivedScalarRestriction f).obj
       ((T.tensor.obj E).obj (DerivedCategory.Q.obj G)))
 
 /-- **The coherence clause of [Stacks, Tag 08EV] for `E ⊗^L_{𝒪_X} 𝒢`**, derived rather than
@@ -1466,9 +1466,9 @@ carried: it is `Stacks.Cohomology.PerfectPushforward.isCoherent_homology_derived
 the `isPerfect` and `flatProperSupport` fields.  This declaration replaces what used to be a field
 of `Stacks.Cohomology.PerfectPushforward.TensorPushforwardData`, so a consumer writing
 `h.isCoherent` is unaffected. -/
-theorem TensorPushforwardData.isCoherent [IsNoetherian S] [LocallyOfFiniteType f]
-    {D : RingedSpace.CertifiedDerivedSheafTensoring
-      (RingedSpace.inverseImage S.toRingedSpace f.base)}
+theorem TensorPushforwardData.isCoherent [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f]
+    {D : AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring
+      (AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base)}
     {T : Stacks.DerivedTensor.RingedSite.DerivedTensorProduct X.toRingedSpace.sheaf}
     [(Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u} X.toRingedSpace.sheaf).Additive]
     [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
@@ -1480,8 +1480,8 @@ theorem TensorPushforwardData.isCoherent [IsNoetherian S] [LocallyOfFiniteType f
     {E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
     {G : CochainComplex (OXMod.{u, u} X.toRingedSpace) ℤ}
     (h : TensorPushforwardData f D T E G) (i : ℤ) :
-    ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj
-      ((T.tensor.obj E).obj (DerivedCategory.Q.obj G))).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj
+      ((T.tensor.obj E).obj (DerivedCategory.Q.obj G)))) :=
   isCoherent_homology_derivedTensor f T E G h.isPerfect h.flatProperSupport i
 
 /-- **The boundedness clause of [Stacks, Tag 08EV] for `E ⊗^L_{𝒪_X} 𝒢`**, derived rather than
@@ -1490,9 +1490,9 @@ carried: it is
 `isPerfect` and `flatProperSupport` fields.  This declaration replaces what used to be a field of
 `Stacks.Cohomology.PerfectPushforward.TensorPushforwardData`, so a consumer writing `h.bounded`
 is unaffected. -/
-theorem TensorPushforwardData.bounded [IsNoetherian S] [LocallyOfFiniteType f]
-    {D : RingedSpace.CertifiedDerivedSheafTensoring
-      (RingedSpace.inverseImage S.toRingedSpace f.base)}
+theorem TensorPushforwardData.bounded [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f]
+    {D : AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring
+      (AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base)}
     {T : Stacks.DerivedTensor.RingedSite.DerivedTensorProduct X.toRingedSpace.sheaf}
     [(Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u} X.toRingedSpace.sheaf).Additive]
     [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
@@ -1519,9 +1519,9 @@ cohomology sheaves of `E ⊗^L_{𝒪_X} 𝒢`.  The coherence clause is
 is `Stacks.Cohomology.PerfectPushforward.TensorPushforwardData.bounded`, which is where the
 `AlgebraicGeometry.IsNoetherian` hypothesis on `S` is spent: it supplies the `CompactSpace S`
 that makes `Z` quasi-compact. -/
-theorem TensorPushforwardData.input [IsNoetherian S] [LocallyOfFiniteType f]
-    {D : RingedSpace.CertifiedDerivedSheafTensoring
-      (RingedSpace.inverseImage S.toRingedSpace f.base)}
+theorem TensorPushforwardData.input [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f]
+    {D : AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring
+      (AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base)}
     {T : Stacks.DerivedTensor.RingedSite.DerivedTensorProduct X.toRingedSpace.sheaf}
     [(Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u} X.toRingedSpace.sheaf).Additive]
     [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
@@ -1576,9 +1576,9 @@ The tag itself is proved with none of these inputs, as
 and registered at the canonical derived tensor product as
 `Stacks.Cohomology.PerfectPushforward.isPerfect_derivedPushforward_derivedTensorProductFunctor`;
 this conditional form is kept because the reduction of [Stacks, Tag 0B6F] below runs through it. -/
-theorem isPerfect_derivedPushforward_derivedTensor [IsNoetherian S] [LocallyOfFiniteType f]
-    (D : RingedSpace.CertifiedDerivedSheafTensoring
-      (RingedSpace.inverseImage S.toRingedSpace f.base))
+theorem isPerfect_derivedPushforward_derivedTensor [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f]
+    (D : AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring
+      (AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base))
     (T : Stacks.DerivedTensor.RingedSite.DerivedTensorProduct X.toRingedSpace.sheaf)
     [(Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u} X.toRingedSpace.sheaf).Additive]
     [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
@@ -1592,7 +1592,7 @@ theorem isPerfect_derivedPushforward_derivedTensor [IsNoetherian S] [LocallyOfFi
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (G : CochainComplex (OXMod.{u, u} X.toRingedSpace) ℤ)
     (h : TensorPushforwardData f D T E G) :
-    RingedSpace.IsPerfect (X := S.toRingedSpace)
+    AlgebraicGeometry.RingedSpace.IsPerfect (X := S.toRingedSpace)
       ((derivedPushforwardOX f).obj ((T.tensor.obj E).obj (DerivedCategory.Q.obj G))) :=
   pushforwardPerfectionCriterion_of_residues f D hcoh htor _ h.input
 
@@ -1614,8 +1614,8 @@ closed immersion into `X` is an isomorphism (Mathlib's
 `AlgebraicGeometry.Scheme.IdealSheafData.isIso_subschemeι_iff_eq_bot`); properness of the
 composite of either with `f` therefore follows from properness of `f`, and
 `AlgebraicGeometry.isProperOver_iff_exists_isProper` says that one such composite suffices. -/
-theorem isProperOver_top_of_isProper [IsProper f] : IsProperOver f (⊤ : Closeds X) := by
-  rw [isProperOver_iff_exists_isProper]
+theorem isProperOver_top_of_isProper [IsProper f] : AlgebraicGeometry.IsProperOver f (⊤ : Closeds X) := by
+  rw [AlgebraicGeometry.isProperOver_iff_exists_isProper]
   exact ⟨⊥, Scheme.IdealSheafData.support_bot, inferInstance⟩
 
 /-- **The structure sheaf of a locally Noetherian scheme is coherent**, at the
@@ -1626,7 +1626,7 @@ modules are the same sheaf of modules, but neither identification is one instanc
 crosses, so the transfer is made once here. -/
 @[sga "6 I 3.6"]
 theorem isCoherent_structureModule (X : Scheme.{u}) [IsLocallyNoetherian X] :
-    (structureModule X.toRingedSpace).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (structureModule X.toRingedSpace)) :=
   Stacks.AlgebraicGeometry.CoherentKernel.structureSheaf_isCoherent X
 
 /-- **Every term of `𝒪_X` in degree zero is a coherent `𝒪_X`-module** when `X` is locally
@@ -1634,15 +1634,15 @@ Noetherian: in degree zero it is the structure sheaf, coherent by [Stacks, Tag 0
 every other degree it is a zero object, coherent by
 `Stacks.SheafOfModules.isCoherent_of_isZero`. -/
 theorem isCoherent_structureComplex_X (X : Scheme.{u}) [IsLocallyNoetherian X] (i : ℤ) :
-    ((structureComplex X).X i).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((structureComplex X).X i)) := by
   by_cases hi : i = 0
   · subst hi
     exact (show ObjectProperty (OXMod.{u, u} X.toRingedSpace) from
-        fun M => M.IsCoherent).prop_of_iso
+        fun M => (Root.SheafOfModules.IsCoherent M)).prop_of_iso
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) (0 : ℤ)
         (structureModule X.toRingedSpace)).symm (isCoherent_structureModule X)
   · exact (show ObjectProperty (OXMod.{u, u} X.toRingedSpace) from
-        fun M => M.IsCoherent).prop_of_isZero
+        fun M => (Root.SheafOfModules.IsCoherent M)).prop_of_isZero
       (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0
         (structureModule X.toRingedSpace) i hi)
 
@@ -1724,7 +1724,7 @@ This is the `StrictlyPerfect.OXMod` spelling.  A statement of the same fact for
 categories are the same, so when it is available this declaration should be replaced by it
 rather than kept alongside. -/
 theorem isFlatOver_of_isZero_oxMod (M : OXMod.{u, u} X.toRingedSpace) (hM : IsZero M) :
-    IsFlatOver f.toLRSHom.toShHom M := by
+    AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom M := by
   intro x
   have hstalk : IsZero
       (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) M.val.presheaf x) :=
@@ -1745,7 +1745,7 @@ and `Stacks.Cohomology.PerfectPushforward.flat_compHom_of_addEquiv` transports f
 it, restricting scalars along the stalk map of `f` on both sides. -/
 @[stacks 02N3 "the structure sheaf of the source is flat over the target", ega "IV 2.1.1" "partial"]
 theorem isFlatOver_structureModule [Flat f] :
-    IsFlatOver f.toLRSHom.toShHom (structureModule X.toRingedSpace) := fun x =>
+    AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom (structureModule X.toRingedSpace) := fun x =>
   flat_compHom_of_addEquiv _ (f.toLRSHom.toShHom.hom.stalkMap x).hom
     ((LocallyFreeRank.unitStalkLEquiv
         (structureSheafOfRings X.toRingedSpace).obj x).toAddEquiv.trans
@@ -1760,10 +1760,10 @@ Flatness over the base depends only on the isomorphism class of the module
 (`AlgebraicGeometry.isFlatOver_iff_of_moduleIso`), which is what carries the degree-zero term to
 the structure sheaf itself. -/
 theorem isFlatOver_structureComplex [Flat f] (i : ℤ) :
-    IsFlatOver f.toLRSHom.toShHom ((structureComplex X).X i) := by
+    AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom ((structureComplex X).X i) := by
   by_cases hi : i = 0
   · subst hi
-    rw [isFlatOver_iff_of_moduleIso f.toLRSHom.toShHom
+    rw [AlgebraicGeometry.isFlatOver_iff_of_moduleIso f.toLRSHom.toShHom
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) (0 : ℤ)
         (structureModule X.toRingedSpace))]
     exact isFlatOver_structureModule f
@@ -1777,7 +1777,7 @@ them is flat over `S`, and its support is contained in `⊤`, which is proper ov
 
 Flatness over `S` is `Stacks.Cohomology.PerfectPushforward.isFlatOver_structureComplex`, i.e.
 flatness of `f` itself ([Stacks, Tag 02N3]). -/
-theorem flatProperSupportComplex_structureComplex [IsNoetherian S] [Flat f] [IsProper f] :
+theorem flatProperSupportComplex_structureComplex [AlgebraicGeometry.IsNoetherian S] [Flat f] [IsProper f] :
     FlatProperSupportComplex f (structureComplex X) where
   bounded := ⟨0, 0,
     inferInstanceAs (CochainComplex.IsStrictlyGE
@@ -1836,9 +1836,9 @@ This is the boundedness clause of [Stacks, Tag 0DJQ] read at `𝒢 = 𝒪_X`, bu
 `𝒢 = 𝒪_X` the support of `𝒢` is all of `X`, so the compactness used by
 `Stacks.Cohomology.PerfectPushforward.exists_isZero_homology_derivedTensor` is compactness of `X`
 itself and the derived tensor product plays no part. -/
-theorem exists_isZero_homology_of_isProper [IsNoetherian S] [IsProper f]
+theorem exists_isZero_homology_of_isProper [AlgebraicGeometry.IsNoetherian S] [IsProper f]
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
-    (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E) :
+    (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E) :
     ∃ a b : ℤ, ∀ i : ℤ, i ∉ Set.Icc a b →
       IsZero ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj E) := by
   classical
@@ -1878,14 +1878,14 @@ Everything else in the reduction of [Stacks, Tag 0B6F] to [Stacks, Tag 0DJQ] is 
 of `𝒪_X` over `S` included
 (`Stacks.Cohomology.PerfectPushforward.isFlatOver_structureComplex`). -/
 structure FlatProperPushforwardData [IsProper f]
-    (D : RingedSpace.CertifiedDerivedSheafTensoring
-      (RingedSpace.inverseImage S.toRingedSpace f.base))
+    (D : AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring
+      (AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base))
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) : Prop where
   /-- `E` is a perfect object of `D(𝒪_X)`. -/
-  isPerfect : RingedSpace.IsPerfect (X := X.toRingedSpace) E
+  isPerfect : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E
   /-- `E` has finite Tor dimension over `f⁻¹𝒪_S`.  Carried, not derived. -/
   hasFiniteTorDimension :
-    D.HasFiniteTorDimension ((Scheme.Hom.derivedScalarRestriction f).obj E)
+    D.HasFiniteTorDimension ((AlgebraicGeometry.Scheme.Hom.derivedScalarRestriction f).obj E)
 
 /-- **The coherence clause of [Stacks, Tag 08EV] for `E`**, derived rather than carried: the
 cohomology sheaves of a perfect object on a locally Noetherian scheme are coherent, which is
@@ -1894,12 +1894,12 @@ locally Noetherian because a proper morphism is locally of finite type and `S` i
 This declaration replaces what used to be a field of
 `Stacks.Cohomology.PerfectPushforward.FlatProperPushforwardData`, so a consumer writing
 `h.isCoherent` is unaffected. -/
-theorem FlatProperPushforwardData.isCoherent [IsNoetherian S] [IsProper f]
-    {D : RingedSpace.CertifiedDerivedSheafTensoring
-      (RingedSpace.inverseImage S.toRingedSpace f.base)}
+theorem FlatProperPushforwardData.isCoherent [AlgebraicGeometry.IsNoetherian S] [IsProper f]
+    {D : AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring
+      (AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base)}
     {E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
     (h : FlatProperPushforwardData f D E) (i : ℤ) :
-    ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj E).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj E)) :=
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   Stacks.AlgebraicGeometry.PerfectCohomology.isCoherent_homology X E h.isPerfect i
 
@@ -1908,9 +1908,9 @@ theorem FlatProperPushforwardData.isCoherent [IsNoetherian S] [IsProper f]
 `isPerfect` field.  This declaration replaces what used to be a field of
 `Stacks.Cohomology.PerfectPushforward.FlatProperPushforwardData`, so a consumer writing
 `h.bounded` is unaffected. -/
-theorem FlatProperPushforwardData.bounded [IsNoetherian S] [IsProper f]
-    {D : RingedSpace.CertifiedDerivedSheafTensoring
-      (RingedSpace.inverseImage S.toRingedSpace f.base)}
+theorem FlatProperPushforwardData.bounded [AlgebraicGeometry.IsNoetherian S] [IsProper f]
+    {D : AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring
+      (AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base)}
     {E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
     (h : FlatProperPushforwardData f D E) :
     ∃ a b : ℤ, ∀ i : ℤ, i ∉ Set.Icc a b →
@@ -1927,9 +1927,9 @@ clause is
 `Stacks.Cohomology.PerfectPushforward.FlatProperPushforwardData.bounded`, which is where the
 `AlgebraicGeometry.IsNoetherian` hypothesis on `S` is spent: it supplies the `CompactSpace S`
 from which quasi-compactness of `X` is read off. -/
-theorem FlatProperPushforwardData.input [IsNoetherian S] [IsProper f]
-    {D : RingedSpace.CertifiedDerivedSheafTensoring
-      (RingedSpace.inverseImage S.toRingedSpace f.base)}
+theorem FlatProperPushforwardData.input [AlgebraicGeometry.IsNoetherian S] [IsProper f]
+    {D : AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring
+      (AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base)}
     {E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
     (h : FlatProperPushforwardData f D E) : PushforwardPerfectionInput f D E where
   bounded := h.bounded
@@ -1972,9 +1972,9 @@ hypothesis: its conditional form at this spelling is proved in
 through `Stacks.Cohomology.PerfectPushforward.pushforwardPerfectionCriterion_of_residues`, so
 `hcoh` and `htor` — its two residues, [Stacks, Tag 08E2] for `Rf_*` and the source's closing
 Tor-dimension estimate, both statements about that same functor — stand in its place. -/
-theorem isPerfect_derivedPushforward_of_flatProper [IsNoetherian S] [Flat f] [IsProper f]
-    (D : RingedSpace.CertifiedDerivedSheafTensoring
-      (RingedSpace.inverseImage S.toRingedSpace f.base))
+theorem isPerfect_derivedPushforward_of_flatProper [AlgebraicGeometry.IsNoetherian S] [Flat f] [IsProper f]
+    (D : AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring
+      (AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base))
     (T : Stacks.DerivedTensor.RingedSite.DerivedTensorProduct X.toRingedSpace.sheaf)
     [(Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u} X.toRingedSpace.sheaf).Additive]
     [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
@@ -1987,7 +1987,7 @@ theorem isPerfect_derivedPushforward_of_flatProper [IsNoetherian S] [Flat f] [Is
     (htor : PushforwardTorDimensionResidue f D (derivedPushforwardOX f))
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (h : FlatProperPushforwardData f D E) :
-    RingedSpace.IsPerfect (X := S.toRingedSpace) ((derivedPushforwardOX f).obj E) := by
+    AlgebraicGeometry.RingedSpace.IsPerfect (X := S.toRingedSpace) ((derivedPushforwardOX f).obj E) := by
   have hiso := tensorStructureComplexIso (X := X) T E
   have hin := PushforwardPerfectionInput.of_iso f h.input hiso.symm
   have key := isPerfect_derivedPushforward_derivedTensor f D T hcoh htor E (structureComplex X)

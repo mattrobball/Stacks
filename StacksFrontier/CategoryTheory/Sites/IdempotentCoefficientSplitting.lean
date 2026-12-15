@@ -42,10 +42,11 @@ constant sheaves. So it preserves local constancy with finite projective values.
 * [Stacks Project, Tag 03UZ](https://stacks.math.columbia.edu/tag/03UZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 universe w r t u₁ v₁ u₂ v₂
 
@@ -74,43 +75,44 @@ public theorem GrothendieckTopology.Point.Hom.presheafFiber_app_comp_presheafFib
     f.presheafFiber.app (P ⋙ G) ≫ (Φ₁.presheafFiberCompIso G).hom.app P =
       (Φ₂.presheafFiberCompIso G).hom.app P ≫ G.map (f.presheafFiber.app P) := by
   ext X x
-  simp only [Point.Hom.presheafFiber_app, Point.toPresheafFiber_presheafFiberDesc_assoc,
-    Point.toPresheafFiber_presheafFiberCompIso_hom_app,
-    Point.toPresheafFiber_presheafFiberCompIso_hom_app_assoc, ← G.map_comp,
-    Point.toPresheafFiber_presheafFiberDesc]
+  simp only [CategoryTheory.GrothendieckTopology.Point.Hom.presheafFiber_app, CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_presheafFiberDesc_assoc,
+    CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_presheafFiberCompIso_hom_app,
+    CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_presheafFiberCompIso_hom_app_assoc, ← G.map_comp,
+    CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_presheafFiberDesc]
 
 end CategoryTheory
 
 variable {Λ : Type r} [CommRing Λ] {e : Λ} (he : IsIdempotentElem e)
 
 namespace IsIdempotentElem
+open scoped _root_.IsIdempotentElem
 
 /-! ### The module-level functors -/
 
 /-- The section `a ↦ a e` is a section of the structure map of `Λ ⧸ (1 - e)`. -/
 public theorem algebraMap_quotientSection (t : Λ ⧸ Ideal.span {1 - e}) :
-    algebraMap Λ (Λ ⧸ Ideal.span {1 - e}) (he.quotientSection t) = t :=
-  he.mk_quotientSection t
+    algebraMap Λ (Λ ⧸ Ideal.span {1 - e}) ((quotientSection he t)) = t :=
+  (mk_quotientSection he t)
 
 /-- Restriction of scalars along `Λ → Λ ⧸ (1 - e)` is left adjoint to base change. -/
 public def restrictScalarsBaseChangeAdj :
     ModuleCat.restrictScalars.{max w r} (algebraMap Λ (Λ ⧸ Ideal.span {1 - e})) ⊣
       Stacks.ModuleCat.baseChangeFunctor.{max w r} Λ (Λ ⧸ Ideal.span {1 - e}) :=
-  Stacks.ModuleCat.restrictScalarsBaseChangeAdjOfSection he.quotientSection
-    he.algebraMap_quotientSection
+  Stacks.ModuleCat.restrictScalarsBaseChangeAdjOfSection (quotientSection he)
+    (Stacks.IsIdempotentElem.algebraMap_quotientSection he)
 
 /-- The section `a ↦ a e` followed by the quotient map onto `Λ ⧸ (e)` is zero. -/
 public theorem algebraMap_one_sub_quotientSection (t : Λ ⧸ Ideal.span {1 - e}) :
-    algebraMap Λ (Λ ⧸ Ideal.span {1 - (1 - e)}) (he.quotientSection t) = 0 := by
+    algebraMap Λ (Λ ⧸ Ideal.span {1 - (1 - e)}) ((quotientSection he t)) = 0 := by
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective t
-  rw [he.quotientSection_mk, map_mul, sub_sub_cancel, Ideal.Quotient.algebraMap_eq,
+  rw [(quotientSection_mk he), map_mul, sub_sub_cancel, Ideal.Quotient.algebraMap_eq,
     Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self e), mul_zero]
 
 /-- The two sections add up to `1`. -/
 public theorem quotientSection_one_add :
-    he.quotientSection 1 + he.one_sub.quotientSection 1 = 1 := by
+    (quotientSection he 1) + (quotientSection he.one_sub 1) = 1 := by
   rw [← map_one (Ideal.Quotient.mk (Ideal.span {1 - e})), ← map_one (Ideal.Quotient.mk
-    (Ideal.span {1 - (1 - e)})), he.quotientSection_mk, he.one_sub.quotientSection_mk]
+    (Ideal.span {1 - (1 - e)})), (quotientSection_mk he), (quotientSection_mk he.one_sub)]
   ring
 
 /-! ### Sheaves -/
@@ -162,35 +164,35 @@ public def sheafIncl (F : Sheaf J (ModuleCat.{max w r} Λ)) :
 public theorem sheafIncl_sheafProj (F : Sheaf J (ModuleCat.{max w r} Λ)) :
     sheafIncl.{w} he J F ≫ sheafProj.{w} he J F = 𝟙 _ := by
   refine Sheaf.hom_ext (NatTrans.ext (funext fun U => ?_))
-  exact Stacks.ModuleCat.sectionSMul_comp_tmulOne he.quotientSection he.algebraMap_quotientSection
+  exact Stacks.ModuleCat.sectionSMul_comp_tmulOne (quotientSection he) (Stacks.IsIdempotentElem.algebraMap_quotientSection he)
     (F.obj.obj U)
 
 /-- The section of `Λ ⧸ (e)`, `a ↦ a (1 - e)`, followed by the quotient map onto `Λ ⧸ (1 - e)`, is
 zero. -/
 public theorem algebraMap_quotientSection_one_sub (t : Λ ⧸ Ideal.span {1 - (1 - e)}) :
-    algebraMap Λ (Λ ⧸ Ideal.span {1 - e}) (he.one_sub.quotientSection t) = 0 := by
+    algebraMap Λ (Λ ⧸ Ideal.span {1 - e}) ((quotientSection he.one_sub t)) = 0 := by
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective t
-  rw [he.one_sub.quotientSection_mk, map_mul, Ideal.Quotient.algebraMap_eq,
+  rw [(quotientSection_mk he.one_sub), map_mul, Ideal.Quotient.algebraMap_eq,
     Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self (1 - e)), mul_zero]
 
 /-- The inclusion for `e₁` followed by the projection for `e₂` vanishes if the section for `e₁`
 followed by `Λ → Λ ⧸ (1 - e₂)` is zero. -/
 private theorem sheafIncl_comp_sheafProj_eq_zero {e₁ e₂ : Λ} (he₁ : IsIdempotentElem e₁)
     (he₂ : IsIdempotentElem e₂) (F : Sheaf J (ModuleCat.{max w r} Λ))
-    (h : ∀ t, algebraMap Λ (Λ ⧸ Ideal.span {1 - e₂}) (he₁.quotientSection t) = 0) :
+    (h : ∀ t, algebraMap Λ (Λ ⧸ Ideal.span {1 - e₂}) ((quotientSection he₁ t)) = 0) :
     sheafIncl.{w} he₁ J F ≫ sheafProj.{w} he₂ J F = 0 := by
   refine Sheaf.hom_ext (NatTrans.ext (funext fun U => ?_))
-  exact Stacks.ModuleCat.sectionSMul_comp_tmulOne_eq_zero he₁.quotientSection h (F.obj.obj U)
+  exact Stacks.ModuleCat.sectionSMul_comp_tmulOne_eq_zero (quotientSection he₁) h (F.obj.obj U)
 
 /-- The two summands are orthogonal. -/
 public theorem sheafIncl_sheafProj_one_sub (F : Sheaf J (ModuleCat.{max w r} Λ)) :
     sheafIncl.{w} he J F ≫ sheafProj.{w} he.one_sub J F = 0 :=
-  sheafIncl_comp_sheafProj_eq_zero J he he.one_sub F he.algebraMap_one_sub_quotientSection
+  sheafIncl_comp_sheafProj_eq_zero J he he.one_sub F (Stacks.IsIdempotentElem.algebraMap_one_sub_quotientSection he)
 
 /-- The two summands are orthogonal. -/
 public theorem sheafIncl_one_sub_sheafProj (F : Sheaf J (ModuleCat.{max w r} Λ)) :
     sheafIncl.{w} he.one_sub J F ≫ sheafProj.{w} he J F = 0 :=
-  sheafIncl_comp_sheafProj_eq_zero J he.one_sub he F he.algebraMap_quotientSection_one_sub
+  sheafIncl_comp_sheafProj_eq_zero J he.one_sub he F (Stacks.IsIdempotentElem.algebraMap_quotientSection_one_sub he)
 
 /-- **`F` is the biproduct of `Λ₁ ⊗_Λ F` and `Λ₂ ⊗_Λ F`**, `Λ₁ = Λ ⧸ (1 - e)` and `Λ₂ = Λ ⧸ (e)`,
 both read as sheaves of `Λ`-modules. -/
@@ -213,8 +215,8 @@ public theorem sheafBinaryBicone_total (F : Sheaf J (ModuleCat.{max w r} Λ)) :
       sheafProj.{w} he.one_sub J F ≫ sheafIncl.{w} he.one_sub J F = 𝟙 F := by
   refine Sheaf.hom_ext (NatTrans.ext (funext fun U => ?_))
   refine ModuleCat.hom_ext (LinearMap.ext fun m => ?_)
-  change he.quotientSection 1 • m + he.one_sub.quotientSection 1 • m = m
-  rw [← add_smul, he.quotientSection_one_add, one_smul]
+  change (quotientSection he 1) • m + (quotientSection he.one_sub 1) • m = m
+  rw [← add_smul, (Stacks.IsIdempotentElem.quotientSection_one_add he), one_smul]
 
 /-- **The splitting is a biproduct.** -/
 public def isBilimit_sheafBinaryBicone (F : Sheaf J (ModuleCat.{max w r} Λ)) :
@@ -296,3 +298,4 @@ public theorem isFiniteProjectiveLocallyConstant_sheafBaseChange
 end IsIdempotentElem
 
 end
+end Stacks

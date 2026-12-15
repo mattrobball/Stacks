@@ -109,7 +109,7 @@ theorem idealPowerMultiple_ι_comp_eq_zero {M N : Y.Modules} (f : M ⟶ N) {r s 
     (idealPowerMultiple J r M).ι ≫ f = 0 := by
   have h : idealPowerMultiple J r M ≤ kernelSubmodule f := by
     have := idealPowerMultiple_le_sheafSubmoduleComap_of_pow_le (I := J) (J := J)
-      (Scheme.IdealSheafData.pow_le_pow_of_le J hrs) f
+      (AlgebraicGeometry.Scheme.IdealSheafData.pow_le_pow_of_le J hrs) f
     rwa [hN] at this
   refine (submodule_ι_comp_eq_zero_iff _ f).mpr fun U x hx => ?_
   have hx' := SheafOfModules.Submodule.le_iff.mp h U hx
@@ -193,7 +193,7 @@ def replacementReduction (n : ℕ) : P.obj (op (L.k n)) ⟶ replacementQuotient 
 /-- The map between consecutive quotients. -/
 def replacementDrop (n : ℕ) : replacementQuotient I P L (n + 1) ⟶ replacementQuotient I P L n :=
   idealPowerQuotientMap I I (n + 1 + 1) (n + 1)
-    (Scheme.IdealSheafData.pow_le_pow_of_le I (Nat.le_succ _))
+    (AlgebraicGeometry.Scheme.IdealSheafData.pow_le_pow_of_le I (Nat.le_succ _))
     (P.map (homOfLE (L.mono_m (Nat.le_succ n))).op)
 
 /-- The reductions are compatible with the transition maps: the reduction at index `n + 1` followed
@@ -281,11 +281,11 @@ theorem replacementπ_map {a b : ℕ} (h : a ≤ b) :
       map_homOfLE_op_comp P (L.mono_k hab) (L.mono_k (Nat.le_succ b)), ← Category.assoc,
       replacementπ_map_succ, Category.assoc, ih, Category.assoc]
 
-variable [∀ n, (P.obj n).IsCoherent]
+variable [∀ n, (Root.SheafOfModules.IsCoherent (P.obj n))]
 
 /-- On a locally Noetherian scheme, every term of the replacement is coherent. -/
 theorem isCoherent_replacementTerm [IsLocallyNoetherian X] (n : ℕ) :
-    _root_.SheafOfModules.IsCoherent.{u} ((replacementSystem I P L).obj (op n)) :=
+    Root.SheafOfModules.IsCoherent.{u} ((replacementSystem I P L).obj (op n)) :=
   Stacks.AlgebraicGeometry.ProperMapping.isCoherent_image_modules inferInstance
     (isCoherent_idealPowerQuotient I (n + 1) _) _
 
@@ -334,10 +334,10 @@ end Construction
 section Local
 
 variable {Y : Scheme.{u}} {J : Y.IdealSheafData} {P : ℕᵒᵖ ⥤ Y.Modules}
-  [∀ n, (P.obj n).IsCoherent] {L : ReplacementLevels} {N : CoherentAdicSystems J}
+  [∀ n, (Root.SheafOfModules.IsCoherent (P.obj n))] {L : ReplacementLevels} {N : CoherentAdicSystems J}
   (e : InverseSequence.ProIso P N.obj) (hm : ∀ n, e.α n ≤ L.m n)
 
-omit [∀ n, (P.obj n).IsCoherent] in
+omit [∀ n, (Root.SheafOfModules.IsCoherent (P.obj n))] in
 include hm in
 /-- The transition map `P_{m n} ⟶ P_{α n}` followed by the forward map `φ n : P_{α n} ⟶ N_n` of the
 pro-isomorphism kills `𝒥 ⁿ⁺¹ P_{m n}`. -/
@@ -398,7 +398,7 @@ include hm in
 theorem mono_termToReplacementQuotient (n : ℕ) : Mono (termToReplacementQuotient e (L := L) n) :=
   mono_of_mono_fac (termToReplacementQuotient_comp e hm n)
 
-omit [∀ n, (P.obj n).IsCoherent] in
+omit [∀ n, (Root.SheafOfModules.IsCoherent (P.obj n))] in
 /-- The forward maps of a pro-isomorphism onto a coherent adic system are epimorphisms, even after
 precomposition with a transition map. -/
 theorem epi_map_comp_proIsoφ {K : ℕ} (n : ℕ) (h : e.α n ≤ K) :
@@ -448,7 +448,7 @@ theorem termToReplacementQuotient_drop (n : ℕ) :
   have h0 : cokernel.π (C := Y.Modules)
         (idealPowerMultiple J (n + 1 + 1) (P.obj (op (L.m (n + 1))))).ι ≫
       idealPowerQuotientMap J J (n + 1 + 1) (n + 1)
-        (Scheme.IdealSheafData.pow_le_pow_of_le J (Nat.le_succ _))
+        (AlgebraicGeometry.Scheme.IdealSheafData.pow_le_pow_of_le J (Nat.le_succ _))
         (P.map (homOfLE (L.mono_m (Nat.le_succ n))).op) =
       P.map (homOfLE (L.mono_m (Nat.le_succ n))).op ≫ cokernel.π (C := Y.Modules)
         (idealPowerMultiple J (n + 1) (P.obj (op (L.m n)))).ι :=
@@ -482,12 +482,12 @@ theorem exists_iso_of_epi_mono_fac {C : Type*} [Category C] [Abelian C] {A B I�
 
 section Restrict
 
-variable {X : Scheme.{u}} [IsNoetherian X] (I : X.IdealSheafData) (P : ℕᵒᵖ ⥤ X.Modules)
-  [∀ n, (P.obj n).IsCoherent] (L : ReplacementLevels) (U : X.Opens)
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData) (P : ℕᵒᵖ ⥤ X.Modules)
+  [∀ n, (Root.SheafOfModules.IsCoherent (P.obj n))] (L : ReplacementLevels) (U : X.Opens)
 
 /-- The restriction to an open `U` of every term of `P` is coherent. -/
 instance isCoherent_restrict_obj (n : ℕᵒᵖ) :
-    ((P ⋙ Scheme.Modules.restrictFunctor U.ι).obj n).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((P ⋙ Scheme.Modules.restrictFunctor U.ι).obj n)) :=
   @isCoherent_restrict_of_isOpenImmersion X U.toScheme U.ι _ _ (P.obj n) inferInstance
 
 /-- The restriction of `P_{m n} / ℐ ⁿ⁺¹ P_{m n}` to `U` is the corresponding quotient of the
@@ -528,10 +528,10 @@ theorem restrict_replacementDrop (n : ℕ) :
   have h2 := cokernel_π_comp_restrictIdealPowerQuotientIso U.ι I (n + 1)
     (P.obj (op (L.m n)))
   have h3 := idealPowerQuotientMap_π (I.comap U.ι) (I.comap U.ι) (n + 1 + 1) (n + 1)
-    (Scheme.IdealSheafData.pow_le_pow_of_le (I.comap U.ι) (Nat.le_succ _))
+    (AlgebraicGeometry.Scheme.IdealSheafData.pow_le_pow_of_le (I.comap U.ι) (Nat.le_succ _))
     ((P ⋙ Scheme.Modules.restrictFunctor U.ι).map (homOfLE (L.mono_m (Nat.le_succ n))).op)
   have h4 := idealPowerQuotientMap_π I I (n + 1 + 1) (n + 1)
-    (Scheme.IdealSheafData.pow_le_pow_of_le I (Nat.le_succ _))
+    (AlgebraicGeometry.Scheme.IdealSheafData.pow_le_pow_of_le I (Nat.le_succ _))
     (P.map (homOfLE (L.mono_m (Nat.le_succ n))).op)
   rw [restrictReplacementQuotientIso, restrictReplacementQuotientIso]
   refine (Category.assoc (obj := U.toScheme.Modules) _ _ _).symm.trans ?_
@@ -720,7 +720,7 @@ theorem LocalProAdicDatum.restrict_comp_map_eq_zero (D : LocalProAdicDatum I P U
     have h' := congrArg (fun t => t ≫ (restrictReplacementQuotientIso I P L U (β j)).inv) h
     simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id, zero_comp] at h'
     rwa [Category.assoc]
-  have : Mono (C := U.toScheme.Modules) S.ι := Scheme.Modules.mono_submodule_ι S
+  have : Mono (C := U.toScheme.Modules) S.ι := AlgebraicGeometry.Scheme.Modules.mono_submodule_ι S
   have hk : IsLimit (KernelFork.ofι (C := U.toScheme.Modules) S.ι
       (cokernel.condition (C := U.toScheme.Modules) S.ι)) :=
     Abelian.monoIsKernelOfCokernel
@@ -825,11 +825,11 @@ end ProIsoAdic
 section Global
 
 variable {X : Scheme.{u}} {I : X.IdealSheafData} {P : ℕᵒᵖ ⥤ X.Modules}
-  [∀ n, (P.obj n).IsCoherent] {L : ReplacementLevels} {β : ℕ → ℕ} {ι : Type u}
+  [∀ n, (Root.SheafOfModules.IsCoherent (P.obj n))] {L : ReplacementLevels} {β : ℕ → ℕ} {ι : Type u}
   {U : ι → X.Opens} (hU : TopologicalSpace.IsOpenCover U) {D : ∀ i, LocalProAdicDatum I P (U i)}
   (hD : ∀ i, (D i).Fits L β)
 
-omit [∀ n, (P.obj n).IsCoherent] in
+omit [∀ n, (Root.SheafOfModules.IsCoherent (P.obj n))] in
 include hU in
 /-- Two morphisms of `𝒪_X`-modules which agree after restriction to every member of an open cover
 are equal. -/
@@ -842,7 +842,7 @@ theorem hom_ext_of_isOpenCover {M N : X.Modules} (f g : M ⟶ N)
 
 include hU hD in
 /-- The replacement is a coherent adic system. -/
-theorem isCoherentAdicSystem_replacementSystem [IsNoetherian X] :
+theorem isCoherentAdicSystem_replacementSystem [AlgebraicGeometry.IsNoetherian X] :
     IsCoherentAdicSystem I (replacementSystem I P L) := by
   refine ⟨fun n => isCoherent_replacementTerm I P L n,
     fun n => idealPowerMultiple_replacementTerm_eq_bot I P L n, fun n => ?_⟩
@@ -890,7 +890,7 @@ end Global
 section Lift
 
 variable {X : Scheme.{u}} {I : X.IdealSheafData} {P : ℕᵒᵖ ⥤ X.Modules}
-  [∀ n, (P.obj n).IsCoherent] (L : ReplacementLevels) (F : CoherentAdicSystems I)
+  [∀ n, (Root.SheafOfModules.IsCoherent (P.obj n))] (L : ReplacementLevels) (F : CoherentAdicSystems I)
   (τ : F.obj ⟶ P)
 
 /-- There is a map `g : F_n ⟶ P_{m n} / ℐ ⁿ⁺¹ P_{m n}` whose composite with the transition map
@@ -986,7 +986,7 @@ end Lift
 
 section Main
 
-variable {X : Scheme.{u}} [IsNoetherian X] (I : X.IdealSheafData)
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
 
 /-- The levels attached to a finite family of local data. -/
 def levelsOfFinset (t : Finset X) (a b : X → ℕ → ℕ) (ha : ∀ x, Monotone (a x))
@@ -1011,7 +1011,7 @@ the pro-isomorphism, and on every open `U` the restriction of `(Hₙ)` is, compa
 isomorphic to any object of `Coh(U, ℐ|_U)` to which `(Pₙ|_U)` is pro-isomorphic compatibly with
 `τ`. -/
 theorem exists_coherentAdicReplacement (F : CoherentAdicSystems I) (P : ℕᵒᵖ ⥤ X.Modules)
-    [∀ n, (P.obj n).IsCoherent] (τ : F.obj ⟶ P)
+    [∀ n, (Root.SheafOfModules.IsCoherent (P.obj n))] (τ : F.obj ⟶ P)
     (hloc : ∀ x : X, ∃ (U : X.Opens) (_ : x ∈ U) (N : CoherentAdicSystems (I.comap U.ι)),
       Nonempty (InverseSequence.ProIso (P ⋙ Scheme.Modules.restrictFunctor U.ι) N.obj)) :
     ∃ (H : CoherentAdicSystems I) (e : InverseSequence.ProIso P H.obj) (σ : F ⟶ H),

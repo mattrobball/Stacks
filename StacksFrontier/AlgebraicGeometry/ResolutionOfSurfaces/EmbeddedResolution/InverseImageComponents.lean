@@ -295,9 +295,9 @@ public theorem maximal_or_exists_component_coe_support_componentIdeal_comap {W Y
 point is an isomorphism over the complement of that point. -/
 public theorem isIso_morphismRestrict_blowUpToBase_vanishingIdeal_singleton {Y : Scheme.{u}}
     (w : Y) (hw : IsClosed ({w} : Set Y)) :
-    IsIso (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds Y)) ∣_
+    IsIso (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds Y)) ∣_
       (⟨{w}ᶜ, hw.isOpen_compl⟩ : Y.Opens)) := by
-  refine isIso_blowUpToBase_restrict_of_subset_compl_support _ _ fun z hz => ?_
+  refine AlgebraicGeometry.isIso_blowUpToBase_restrict_of_subset_compl_support _ _ fun z hz => ?_
   simp only [Set.mem_compl_iff, Scheme.IdealSheafData.coe_support_vanishingIdeal]
   exact hz
 
@@ -305,9 +305,9 @@ public theorem isIso_morphismRestrict_blowUpToBase_vanishingIdeal_singleton {Y :
 image of that blowup. -/
 public theorem mem_range_blowUpToBase_vanishingIdeal_singleton {Y : Scheme.{u}} (w : Y)
     (hw : IsClosed ({w} : Set Y)) (y : Y) (hy : y ≠ w) :
-    y ∈ Set.range (blowUpToBase
+    y ∈ Set.range (AlgebraicGeometry.blowUpToBase
       (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds Y))).base := by
-  obtain ⟨z, hz⟩ := exists_blowUpToBase_eq_of_notMem_support
+  obtain ⟨z, hz⟩ := AlgebraicGeometry.exists_blowUpToBase_eq_of_notMem_support
     (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds Y)) (x := y) (by
       simp only [Scheme.IdealSheafData.coe_support_vanishingIdeal]
       exact hy)
@@ -333,10 +333,10 @@ private theorem componentIdeal_eq_vanishingIdeal {W : Scheme.{u}} (D : W.IdealSh
 when it is maximal among the irreducible subsets of the fibre over `a`. -/
 public def IsExceptionalFibreComponent {A : Scheme.{u}} (a : A) (ha : IsClosed ({a} : Set A))
     (T : Closeds
-      (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A)))) : Prop :=
+      (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A)))) : Prop :=
   Maximal (fun D : Set
-      (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))) =>
-    IsIrreducible D ∧ D ⊆ (blowUpToBase
+      (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))) =>
+    IsIrreducible D ∧ D ⊆ (AlgebraicGeometry.blowUpToBase
       (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))).base ⁻¹' {a}) (T : Set _)
 
 /-- The **reduced strict transform** of a closed subscheme under the blowup at a closed point:
@@ -344,11 +344,11 @@ the reduced structure on the closure of the part of the inverse image lying off 
 that point. -/
 public def reducedStrictTransform {A : Scheme.{u}} (a : A) (ha : IsClosed ({a} : Set A))
     (I : A.IdealSheafData) :
-    (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))).IdealSheafData :=
+    (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))).IdealSheafData :=
   Scheme.IdealSheafData.vanishingIdeal ⟨closure
-    ((blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
+    ((AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
         (⟨{a}, ha⟩ : Closeds A))).base ⁻¹' (I.support : Set A) \
-      (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
+      (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
         (⟨{a}, ha⟩ : Closeds A))).base ⁻¹' {a}), isClosed_closure⟩
 
 section OneBlowup
@@ -368,22 +368,22 @@ This is the first sentence of the source's proof of [Stacks, Tag 0BIC]: "the inv
 `Z` is supported on the strict transform of `Z` and the exceptional divisor". -/
 public theorem isExceptionalFibreComponent_or_exists_eq_reducedStrictTransform
     (E : W.IdealSheafData)
-    (C : irreducibleComponents (E.comap (blowUpToBase centre)).subscheme) :
+    (C : irreducibleComponents (E.comap (AlgebraicGeometry.blowUpToBase centre)).subscheme) :
     IsExceptionalFibreComponent w hw
-        (componentIdeal (E.comap (blowUpToBase centre)) C).support ∨
+        (componentIdeal (E.comap (AlgebraicGeometry.blowUpToBase centre)) C).support ∨
       ∃ C' : irreducibleComponents E.subscheme,
-        componentIdeal (E.comap (blowUpToBase centre)) C =
+        componentIdeal (E.comap (AlgebraicGeometry.blowUpToBase centre)) C =
           reducedStrictTransform w hw (componentIdeal E C') := by
   have := isIso_morphismRestrict_blowUpToBase_vanishingIdeal_singleton w hw
   obtain hmax | ⟨C', hC'eq⟩ := maximal_or_exists_component_coe_support_componentIdeal_comap
-    (blowUpToBase centre) w hw (mem_range_blowUpToBase_vanishingIdeal_singleton w hw) E C
+    (AlgebraicGeometry.blowUpToBase centre) w hw (mem_range_blowUpToBase_vanishingIdeal_singleton w hw) E C
   · exact Or.inl hmax
   · refine Or.inr ⟨C', ?_⟩
     rw [reducedStrictTransform]
     exact componentIdeal_eq_vanishingIdeal _ C
-      (T := ⟨closure ((blowUpToBase centre).base ⁻¹'
+      (T := ⟨closure ((AlgebraicGeometry.blowUpToBase centre).base ⁻¹'
         ((componentIdeal E C').support : Set W) \
-        (blowUpToBase centre).base ⁻¹' {w}), isClosed_closure⟩) hC'eq
+        (AlgebraicGeometry.blowUpToBase centre).base ⁻¹' {w}), isClosed_closure⟩) hC'eq
 
 /-- **One blowup at a closed point.** A property of closed subschemes which holds of every
 exceptional fibre component and passes to reduced strict transforms holds of every irreducible
@@ -391,17 +391,17 @@ component of the inverse image of `E` under the blowup at a closed point, as soo
 every irreducible component of `E`. -/
 public theorem forall_componentIdeal_comap_blowUp (Q : ∀ A : Scheme.{u}, A.IdealSheafData → Prop)
     (hexc : ∀ (A : Scheme.{u}) (a : A) (ha : IsClosed ({a} : Set A))
-      (T : Closeds (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A)))),
+      (T : Closeds (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A)))),
       IsExceptionalFibreComponent a ha T → Q _ (Scheme.IdealSheafData.vanishingIdeal T))
     (hstr : ∀ (A : Scheme.{u}) (a : A) (ha : IsClosed ({a} : Set A)) (I : A.IdealSheafData),
       Q A I → Q _ (reducedStrictTransform a ha I))
     (E : W.IdealSheafData)
     (hE : ∀ C : irreducibleComponents E.subscheme, Q W (componentIdeal E C))
-    (C : irreducibleComponents (E.comap (blowUpToBase centre)).subscheme) :
-    Q (blowUp centre) (componentIdeal (E.comap (blowUpToBase centre)) C) := by
+    (C : irreducibleComponents (E.comap (AlgebraicGeometry.blowUpToBase centre)).subscheme) :
+    Q (AlgebraicGeometry.blowUp centre) (componentIdeal (E.comap (AlgebraicGeometry.blowUpToBase centre)) C) := by
   obtain hmax | ⟨C', hC'⟩ :=
     isExceptionalFibreComponent_or_exists_eq_reducedStrictTransform w hw E C
-  · have h := hexc W w hw (componentIdeal (E.comap (blowUpToBase centre)) C).support hmax
+  · have h := hexc W w hw (componentIdeal (E.comap (AlgebraicGeometry.blowUpToBase centre)) C).support hmax
     rwa [vanishingIdeal_support_componentIdeal] at h
   · rw [hC']
     exact hstr W w hw (componentIdeal E C') (hE C')
@@ -423,7 +423,7 @@ source appeals to there: regularity of the exceptional curve, which is part (1) 
 public theorem forall_componentIdeal_comap_of_pointBlowupChain
     (Q : ∀ A : Scheme.{u}, A.IdealSheafData → Prop)
     (hexc : ∀ (A : Scheme.{u}) (a : A) (ha : IsClosed ({a} : Set A))
-      (T : Closeds (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A)))),
+      (T : Closeds (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A)))),
       IsExceptionalFibreComponent a ha T → Q _ (Scheme.IdealSheafData.vanishingIdeal T))
     (hstr : ∀ (A : Scheme.{u}) (a : A) (ha : IsClosed ({a} : Set A)) (I : A.IdealSheafData),
       Q A I → Q _ (reducedStrictTransform a ha I))

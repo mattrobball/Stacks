@@ -78,7 +78,7 @@ theorem eq_zero_of_isZero_inverseImage_of_mono_unit {U : Scheme.{u}} (jU : U ⟶
 /-- **A morphism from a punctual sheaf to a locally constant sheaf on an integral normal scheme
 vanishes**: the unit of the restriction to every nonempty open is an isomorphism there
 (Tag 09Z5 (2)). -/
-theorem IsPunctualEtaleModule.eq_zero_of_isLocallyConstantWith [IsIntegral X] [IsNormal X]
+theorem IsPunctualEtaleModule.eq_zero_of_isLocallyConstantWith [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X]
     {P F : EtaleModules.{u, 0} Λ X} (hP : IsPunctualEtaleModule Λ P)
     (Q : ModuleCat.{u + 1} Λ → Prop)
     (hF : Stacks.ConstantSheaf.IsLocallyConstantWith Λ X.smallEtaleTopology Q F) (f : P ⟶ F) :

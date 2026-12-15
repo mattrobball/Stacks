@@ -100,17 +100,19 @@ quasi-finite, unramified, flat and étale, are
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Two facts re-derived from public statements -/
 
@@ -355,3 +357,4 @@ theorem eq_preimage_of_isGreatest_hasRelativeDimensionLE (d : ℕ)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

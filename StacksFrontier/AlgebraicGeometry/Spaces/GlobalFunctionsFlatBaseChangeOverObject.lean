@@ -49,14 +49,16 @@ over a base object `Z` in place of the terminal object:
 * [Stacks Project, Tag 0792](https://stacks.math.columbia.edu/tag/0792)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The algebraic step -/
 
@@ -112,7 +114,7 @@ theorem bijective_of_tensor_equalizer {A T G C D G' C' D' : Type*} [CommRing A] 
     rw [hΦ, ← AlgHom.comp_apply, ← Algebra.TensorProduct.map_comp, AlgHom.comp_id, hcompA, hx',
       hz]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Base change of charts along an object of the site -/
 
@@ -126,7 +128,7 @@ include hX' in
 /-- The base change of a chart. For a chart `a : U ⟶ X` whose composite with `f : X ⟶ Z` is the
 morphism `s : U ⟶ Z` of the site, the morphism `U ×_Z Z' ⟶ X'` it induces. -/
 def overObjectBaseChangeChartMap {U : BigFppfOver B S hS} (a : yoneda.obj U ⟶ X) (s : U ⟶ Z)
-    (hs : a ≫ f = yoneda.map s) : yoneda.obj (pullback s g) ⟶ X' :=
+    (hs : a ≫ f = yoneda.map s) : yoneda.obj (Limits.pullback s g) ⟶ X' :=
   hX'.lift (yoneda.map (pullback.fst s g) ≫ a) (yoneda.map (pullback.snd s g)) (by
     rw [Category.assoc, hs, ← Functor.map_comp, pullback.condition, Functor.map_comp])
 
@@ -155,7 +157,7 @@ theorem isPullback_overObjectBaseChangeChartMap {U : BigFppfOver B S hS} (a : yo
 
 /-- The base change of a morphism `α : V ⟶ U` of the site over `Z`. -/
 def overObjectBaseChangeHom {U V : BigFppfOver B S hS} (α : V ⟶ U) (sU : U ⟶ Z) (sV : V ⟶ Z)
-    (h : α ≫ sU = sV) : pullback sV g ⟶ pullback sU g :=
+    (h : α ≫ sU = sV) : Limits.pullback sV g ⟶ Limits.pullback sU g :=
   pullback.lift (pullback.fst sV g ≫ α) (pullback.snd sV g)
     (by rw [Category.assoc, h, pullback.condition])
 
@@ -244,7 +246,7 @@ theorem appTop_comp_apply_toScheme {U V Z : BigFppfOver B S hS} (f : V ⟶ U) (k
     ((BigFppfOver.toScheme B S hS).map (f ≫ k)).appTop.hom x =
       ((BigFppfOver.toScheme B S hS).map f).appTop.hom
         (((BigFppfOver.toScheme B S hS).map k).appTop.hom x) := by
-  rw [Functor.map_comp, Scheme.Hom.comp_appTop]
+  rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   rfl
 
 /-- **The functions of a base change of affine objects of the site.**  For affine objects
@@ -252,9 +254,9 @@ theorem appTop_comp_apply_toScheme {U V Z : BigFppfOver B S hS} (f : V ⟶ U) (k
 `Γ(Z') ⊗_{Γ(Z)} Γ(U)`, the algebra structures being pullback along `g` and `s`: `Γ` carries
 the cartesian square of affine schemes to a cocartesian square of rings. -/
 def overObjectBaseChangeTensorRingEquiv {Z Z' U : BigFppfOver B S hS} (g : Z' ⟶ Z) (s : U ⟶ Z)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Z)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Z')]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z')]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     [Algebra Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj Z', ⊤)]
     (hT : algebraMap Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤)
@@ -267,10 +269,10 @@ def overObjectBaseChangeTensorRingEquiv {Z Z' U : BigFppfOver B S hS} (g : Z' �
       ((BigFppfOver.toScheme B S hS).map s).appTop.hom) :
     Γ((BigFppfOver.toScheme B S hS).obj Z', ⊤) ⊗[Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤)]
       Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) ≃+*
-      Γ((BigFppfOver.toScheme B S hS).obj (pullback s g), ⊤) :=
+      Γ((BigFppfOver.toScheme B S hS).obj (Limits.pullback s g), ⊤) :=
   have _ := preservesLimitsOfShape_walkingCospan_toScheme B S hS
   have hpo :=
-    isPushout_appTop_of_isPullback
+    AlgebraicGeometry.isPushout_appTop_of_isPullback
       ((IsPullback.of_hasPullback s g).map (BigFppfOver.toScheme B S hS))
   have ten := CommRingCat.isPushout_tensorProduct Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤)
     Γ((BigFppfOver.toScheme B S hS).obj Z', ⊤) Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
@@ -292,9 +294,9 @@ private theorem ofHom_algebraMap_eq_of_eq {R T : CommRingCat} [Algebra R T] (f :
 /-- The isomorphism `overObjectBaseChangeTensorRingEquiv` sends `t ⊗ₜ c` to the product of the
 pullbacks of `t` and `c` along the two projections of `U ×_Z Z'`. -/
 theorem overObjectBaseChangeTensorRingEquiv_tmul {Z Z' U : BigFppfOver B S hS} (g : Z' ⟶ Z)
-    (s : U ⟶ Z) [IsAffine ((BigFppfOver.toScheme B S hS).obj Z)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Z')]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    (s : U ⟶ Z) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z')]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     [Algebra Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj Z', ⊤)]
     (hT : algebraMap Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤)
@@ -312,7 +314,7 @@ theorem overObjectBaseChangeTensorRingEquiv_tmul {Z Z' U : BigFppfOver B S hS} (
         ((BigFppfOver.toScheme B S hS).map (pullback.fst s g)).appTop.hom c := by
   have _ := preservesLimitsOfShape_walkingCospan_toScheme B S hS
   have hpo :=
-    isPushout_appTop_of_isPullback
+    AlgebraicGeometry.isPushout_appTop_of_isPullback
       ((IsPullback.of_hasPullback s g).map (BigFppfOver.toScheme B S hS))
   have ten := CommRingCat.isPushout_tensorProduct Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤)
     Γ((BigFppfOver.toScheme B S hS).obj Z', ⊤) Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
@@ -333,10 +335,10 @@ theorem overObjectBaseChangeTensorRingEquiv_tmul {Z Z' U : BigFppfOver B S hS} (
 base change of a morphism `α : V ⟶ U` over `Z` is `Γ(Z') ⊗_{Γ(Z)}` restriction along `α`. -/
 theorem overObjectBaseChangeTensorRingEquiv_naturality {Z Z' U V : BigFppfOver B S hS}
     (g : Z' ⟶ Z) (α : V ⟶ U) (sU : U ⟶ Z) (sV : V ⟶ Z) (h : α ≫ sU = sV)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Z)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Z')]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z')]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     [Algebra Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj Z', ⊤)]
     (hT : algebraMap Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤)
@@ -394,10 +396,10 @@ affine surjective étale chart `U` of `W` has an affine kernel pair `V` (Stacks 
 `Γ(Z') ⊗_{Γ(Z)}` those of `U` and `V`, and flatness makes the tensor product commute with the
 equalizer (`AlgebraicGeometry.Space.bijective_of_tensor_equalizer`). -/
 @[sga "3 VIB 11.1" "special case"]
-theorem bijective_globalFunctions_baseChange_of_flat (hZ : B.Contains (⊤_ Scheme.{u}))
-    {Z Z' : BigFppfOver B S hS} (g : Z' ⟶ Z) [IsAffine ((BigFppfOver.toScheme B S hS).obj Z)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Z')]
-    [Flat ((BigFppfOver.toScheme B S hS).map g)]
+theorem bijective_globalFunctions_baseChange_of_flat (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    {Z Z' : BigFppfOver B S hS} (g : Z' ⟶ Z) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z')]
+    [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g)]
     {W W' : AlgebraicSpaces B S hS} (p : W.obj ⟶ yoneda.obj Z) (q : W' ⟶ W)
     (r : W'.obj ⟶ yoneda.obj Z') (hsq : IsPullback q.hom r p (yoneda.map g))
     (hqc : IsQuasiCompactSpace B S hS W.obj) (hsep : IsAbsolutelySeparated B S hS hZ W.obj)
@@ -428,13 +430,13 @@ theorem bijective_globalFunctions_baseChange_of_flat (hZ : B.Contains (⊤_ Sche
   obtain ⟨U, a, hUaff, hasurj, haet⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS W.obj
       W.property).mp hqc
-  have hid : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hid : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
       (yoneda.map (𝟙 U)) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (𝟙 U)).2
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (𝟙 U)).2
       (by rw [CategoryTheory.Functor.map_id]; infer_instance)
-  have haet' : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have haet' : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
       a := by
     have h := haet U (yoneda.map (𝟙 U)) hid
@@ -445,8 +447,8 @@ theorem bijective_globalFunctions_baseChange_of_flat (hZ : B.Contains (⊤_ Sche
     ⟨yoneda.preimage pV, yoneda.map_preimage pV⟩
   let β : (BigAffineFppf.inclusion B S hS).obj Vq ⟶ U := β0
   have hkp : IsPullback (yoneda.map α) (yoneda.map β) a a := by rw [hα0]; exact hkp0
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hUaff
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hUaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((BigAffineFppf.inclusion B S hS).obj Vq)) := Vq.property
   -- The structure morphisms to `Z`.
   set sU : U ⟶ Z := yoneda.preimage (a ≫ p) with hsUdef
@@ -455,7 +457,7 @@ theorem bijective_globalFunctions_baseChange_of_flat (hZ : B.Contains (⊤_ Sche
   have hβ : β ≫ sU = sV := yoneda.map_injective (by
     rw [Functor.map_comp, Functor.map_comp, ← hsU, ← Category.assoc, ← Category.assoc, hkp.w])
   -- The charts of `W`.
-  have hαet : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hαet : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) α :=
     haet'.property a (yoneda.map β) α hkp.flip
   let Uc : SmallEtale B S hS W.obj := ⟨CostructuredArrow.mk a, haet'⟩
@@ -464,7 +466,7 @@ theorem bijective_globalFunctions_baseChange_of_flat (hZ : B.Contains (⊤_ Sche
   let αc : Vc ⟶ Uc := ObjectProperty.homMk (CostructuredArrow.homMk α rfl)
   let βc : Vc ⟶ Uc := ObjectProperty.homMk (CostructuredArrow.homMk β hkp.w.symm)
   have hcov : (SmallEtale.topology B S hS W.obj).CoversTop (fun _ : Unit => Uc) :=
-    GrothendieckTopology.coversTop_punit
+    CategoryTheory.GrothendieckTopology.coversTop_punit
       (SmallEtale.coversTop_of_isSurjective B S hS W.obj W.property Uc
         (isSurjective_of_presheafSurjective B S hS a hasurj))
   -- The charts of `W'`.
@@ -474,10 +476,10 @@ theorem bijective_globalFunctions_baseChange_of_flat (hZ : B.Contains (⊤_ Sche
   let β' := overObjectBaseChangeHom B S hS g β sU sV hβ
   have hkp' : IsPullback (yoneda.map α') (yoneda.map β') a' a' :=
     isPullback_kernelPair_overObjectBaseChangeChartMap B S hS g p hsq α β hkp sU sV rfl hβ hsU
-  have haet'' : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have haet'' : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a' :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback hcP haet'
-  have hα'et : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hα'et : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) α' :=
     haet''.property a' (yoneda.map β') α' hkp'.flip
   let Uc' : SmallEtale B S hS W'.obj := ⟨CostructuredArrow.mk a', haet''⟩
@@ -488,7 +490,7 @@ theorem bijective_globalFunctions_baseChange_of_flat (hZ : B.Contains (⊤_ Sche
   let βc' : Vc' ⟶ Uc' := ObjectProperty.homMk (CostructuredArrow.homMk β' hkp'.w.symm)
   have hcov' : (SmallEtale.topology B S hS W'.obj).CoversTop (fun _ : Unit => Uc') := by
     have hsurj' := (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback hcP hasurj
-    exact GrothendieckTopology.coversTop_punit
+    exact CategoryTheory.GrothendieckTopology.coversTop_punit
       (SmallEtale.coversTop_of_isSurjective B S hS W'.obj W'.property Uc'
         (isSurjective_of_presheafSurjective B S hS _ hsurj'))
   -- The algebra structures on the functions of the charts.
@@ -556,3 +558,4 @@ end FlatBaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

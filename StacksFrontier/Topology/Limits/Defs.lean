@@ -19,18 +19,21 @@ sets.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 add_to_stacks 08ZT "the category of topological spaces has limits" TopCat.topCat_hasLimits
 add_to_stacks 08ZT "the forgetful functor to sets preserves limits" TopCat.forget_preservesLimits
 
 namespace TopCat
+open scoped _root_.TopCat
 
 variable {J : Type*} [Category J] (F : J ⥤ TopCat)
 
 /-- The projections of the explicit limit cone `TopCat.limitCone F` are the coordinate maps. -/
-lemma limitCone_π_app_apply (j : J) (u : (limitCone F).pt) :
-    (limitCone F).π.app j u = u.val j :=
+lemma limitCone_π_app_apply (j : J) (u : (TopCat.limitCone F).pt) :
+    (TopCat.limitCone F).π.app j u = u.val j :=
   rfl
 
 end TopCat
+end Stacks

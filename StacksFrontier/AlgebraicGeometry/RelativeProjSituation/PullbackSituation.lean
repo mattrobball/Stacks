@@ -108,14 +108,14 @@ of `ℳ` over `W` to an open `W' ≤ g⁻¹W` gives the product of the pullbacks
 public theorem pullbackSection_leftGradedPullback_smul (i n : ℤ) (W : s.base.Opens)
     (W' : S'.Opens) (h : W' ≤ g ⁻¹ᵁ W) (a : (s.algebra.piece i).val.obj (op W))
     (x : (ℳ.piece n).val.obj (op W)) :
-    Scheme.Modules.pullbackSection g (ℳ.piece (i + n)) W W' h (ℳ.smul i n (op W) a x) =
+    AlgebraicGeometry.Scheme.Modules.pullbackSection g (ℳ.piece (i + n)) W W' h (ℳ.smul i n (op W) a x) =
       (Stacks.Conormal.leftGradedPullback g ℳ).smul i n (op W')
-        (Scheme.Modules.pullbackSection g (s.algebra.piece i) W W' h a)
-        (Scheme.Modules.pullbackSection g (ℳ.piece n) W W' h x) := by
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g (s.algebra.piece i) W W' h a)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g (ℳ.piece n) W W' h x) := by
   have h1 := Stacks.Conormal.leftGradedPullback_smul_pullbackSection g ℳ i n W a x
   have h2 := (Stacks.Conormal.leftGradedPullback g ℳ).smul_naturality i n (homOfLE h).op
-      (Scheme.Modules.pullbackSection g (s.algebra.piece i) W (g ⁻¹ᵁ W) le_rfl a)
-      (Scheme.Modules.pullbackSection g (ℳ.piece n) W (g ⁻¹ᵁ W) le_rfl x)
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection g (s.algebra.piece i) W (g ⁻¹ᵁ W) le_rfl a)
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection g (ℳ.piece n) W (g ⁻¹ᵁ W) le_rfl x)
   rw [h1] at h2
   rw [← Stacks.AlgebraicGeometry.ModuleLimits.pullbackSection_shrink g
       (ℳ.piece (i + n)) W (g ⁻¹ᵁ W) W' le_rfl h h,

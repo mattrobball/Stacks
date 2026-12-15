@@ -78,7 +78,7 @@ derived functor is evaluated. -/
 abbrev twistSectionsModule (d : ℤ) : ModuleCat.{u} R :=
   (ModuleCat.restrictScalars.{u} (coeffScalar R n)).obj
     ((Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.Proj (polyGrading R n)) ⊤).obj
-      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d))
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d))
 
 /-- **The degree-`d` forms are `Γ(ℙⁿ_R, 𝒪(d))` as `R`-modules**, for `d ≥ 0`: the degree-zero
 row of [Stacks, Tag 01XT] with its cohomological side replaced by the honest module of
@@ -105,7 +105,7 @@ theorem coeffScalar_val (r : R)
 abbrev degreeSectionCoeff (d : ℕ)
     (a : MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R d) :
     twistSectionsModule R n (d : ℤ) :=
-  degreeSection (polyGrading R n) d a
+  AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (polyGrading R n) d a
 
 /-- **The degree-`d` section map is linear over the coefficients.** -/
 theorem degreeSection_smul (d : ℕ) (r : R)
@@ -158,7 +158,7 @@ def degreeSectionLinear (d : ℕ) :
 polynomial grading. -/
 @[simp] theorem degreeSectionLinear_apply (d : ℕ)
     (a : MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R d) :
-    degreeSectionLinear R n d a = degreeSection (polyGrading R n) d a := rfl
+    degreeSectionLinear R n d a = AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (polyGrading R n) d a := rfl
 
 /-! ### Injectivity -/
 
@@ -169,7 +169,7 @@ coefficients. -/
 theorem injective_degreeSectionLinear {A : Type u} [CommRing A] (n d : ℕ) :
     Function.Injective (degreeSectionLinear A n d) := by
   refine (injective_iff_map_eq_zero (degreeSectionLinear A n d)).mpr fun c hc => ?_
-  obtain ⟨m, hm⟩ := exists_pow_mul_eq_zero_of_degreeSection_eq_zero (polyGrading A n) c hc
+  obtain ⟨m, hm⟩ := AlgebraicGeometry.ProjectiveSpectrum.Proj.exists_pow_mul_eq_zero_of_degreeSection_eq_zero (polyGrading A n) c hc
     (Stacks.AlgebraicGeometry.ProjPolyChart.X_mem_one A n 0)
   exact Subtype.ext
     ((MvPolynomial.isRegular_X_pow m).left (hm.trans (mul_zero ((MvPolynomial.X 0) ^ m)).symm))
@@ -190,14 +190,14 @@ theorem bijective_degreeSectionLinear {A : Type u} [CommRing A] (n d : ℕ) :
 /-- **Every global section of `𝒪(d)` on `ℙⁿ_A` is the section of a form of degree `d`**, and of
 exactly one. -/
 theorem bijective_degreeSection {A : Type u} [CommRing A] (n d : ℕ) :
-    Function.Bijective (degreeSection (polyGrading A n) d) :=
+    Function.Bijective (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (polyGrading A n) d) :=
   bijective_degreeSectionLinear n d
 
 /-- **Every global section of `𝒪(d)` on `ℙⁿ_A` comes from a form of degree `d`.** -/
 theorem exists_degreeSection_eq {A : Type u} [CommRing A] (n d : ℕ)
-    (s : twistGlobalSections (polyGrading A n) d) :
+    (s : AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections (polyGrading A n) d) :
     ∃ a : MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A d,
-      degreeSection (polyGrading A n) d a = s :=
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (polyGrading A n) d a = s :=
   (bijective_degreeSection n d).2 s
 
 end Stacks.ProjectiveSpace.Cohomology

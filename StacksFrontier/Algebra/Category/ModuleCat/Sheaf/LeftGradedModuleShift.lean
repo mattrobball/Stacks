@@ -61,13 +61,15 @@ the sign convention of Tag 0FQ1 must not use this.
 * [Stacks Project, Tag 0FQZ](https://stacks.math.columbia.edu/tag/0FQZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {A : GradedAlgebra.{t, a} R}
@@ -175,3 +177,4 @@ end LeftGradedModule
 end SheafOfModules
 
 end
+end Stacks

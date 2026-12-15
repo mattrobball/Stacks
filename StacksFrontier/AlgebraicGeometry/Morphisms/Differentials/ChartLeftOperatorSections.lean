@@ -53,7 +53,7 @@ an open `U'` of `X` whose preimage in the chart's first factor is everything, th
 `Γ(Spec Γ(X, U), F)` attached to `D` carries the global section of the inverse image coming from
 `s` to the one coming from `D s`. -/
 theorem leftDiffOpEquiv_apply_modulesPullbackUnitTop (D : DiffOp.GlobalOp F F')
-    (hD : DiffOp.IsGlobalDiffOpOfOrder a.relativeStructureSheafMap k D)
+    (hD : DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap a) k D)
     (U' : X.Opens) (hU : c.fromSpecLeft ⁻¹ᵁ U' = ⊤) (s : Γ(F, U')) :
     (c.leftDiffOpEquiv hl F F' k
           ⟨D.restrict c.fromSpecLeft.opensRange, hD c.fromSpecLeft.opensRange⟩).val
@@ -75,7 +75,7 @@ theorem leftDiffOpEquiv_apply_modulesPullbackUnitTop (D : DiffOp.GlobalOp F F')
           Scheme.Modules.restrict F c.fromSpecLeft ↦
         Scheme.Modules.Hom.app φ ⊤ (F.presheaf.map (homOfLE hle).op s))
       ((Scheme.Modules.restrictFunctorIsoPullback c.fromSpecLeft).app F).hom_inv_id
-  have hnat := DiffOp.RawOp.isNatural_of_isDiffOpOfOrder a.relativeStructureSheafMap k _ (hD ⊤)
+  have hnat := DiffOp.RawOp.isNatural_of_isDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap a) k _ (hD ⊤)
     (Over.mk (homOfLE (le_top : c.fromSpecLeft ''ᵁ (⊤ : (Spec Γ(X, c.left)).Opens) ≤ ⊤)))
     (Over.mk (homOfLE (le_top : U' ≤ ⊤))) (Over.homMk (homOfLE hle) (Subsingleton.elim _ _)) s
   exact (c.leftDiffOpEquiv_apply hl F F' k _ _).trans ((congrArg

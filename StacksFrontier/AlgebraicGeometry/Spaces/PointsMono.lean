@@ -32,18 +32,20 @@ also receives the second.
 * [Stacks Project, Tag 06RV](https://stacks.math.columbia.edu/tag/06RV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Two field-valued points of the source of a monomorphism whose images have a common
 extension have a common extension themselves. -/
 private theorem hasCommonExtension_of_map
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : F ⟶ G) [Mono f]
     {p q : FieldValuedPoint B S hS F}
@@ -65,7 +67,7 @@ private theorem hasCommonExtension_of_map
 field-valued points. -/
 @[stacks 06RV]
 theorem pointsMap_injective_of_mono
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : F ⟶ G) [Mono f] :
     Function.Injective (pointsMap B S hS F f) := by
@@ -79,3 +81,4 @@ theorem pointsMap_injective_of_mono
 end AlgebraicGeometry.Space
 
 end
+end Stacks

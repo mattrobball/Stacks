@@ -48,7 +48,8 @@ category with no coherence data.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe uι v₁ u₁ v₂ u₂ v₃ u₃
 
@@ -155,7 +156,7 @@ public def lift {𝒟 : Type u₃} [Category.{v₃} 𝒟] (q : 𝒟 ⥤ 𝒞) (F
   map {a b} f :=
     { hbase := q.map f
       component i := (F i).map f
-      hcomponent i := Functor.isHomLift_map_of_comp_eq (hF i) (q.map f) f }
+      hcomponent i := CategoryTheory.Functor.isHomLift_map_of_comp_eq (hF i) (q.map f) f }
   map_id a := by apply Hom.ext' <;> simp
   map_comp f g := by apply Hom.ext' <;> simp
 
@@ -204,7 +205,7 @@ public theorem piBasedCategory_isCofiberedInGroupoids
     (𝓖 : ι → BasedCategory.{v₂, u₂} 𝒮)
     (h𝓖 : ∀ i, IsCofiberedInGroupoids (𝓖 i).p) :
     IsCofiberedInGroupoids (piBasedCategory 𝓖).p := by
-  change (PiOver.structureFunctor (fun i ↦ (𝓖 i).p)).op.IsFiberedInGroupoids
+  change (CategoryTheory.Functor.IsFiberedInGroupoids (PiOver.structureFunctor (fun i ↦ (𝓖 i).p)).op)
   constructor
   · intro V U f x hx
     let x₀ : PiOver (fun i ↦ (𝓖 i).p) := Opposite.unop x
@@ -304,3 +305,4 @@ public theorem piBasedCategory_isCofiberedInGroupoids
         exact Quiver.Hom.op_inj ((key _ hηmap hηcomp).trans (key _ (hχi i).1 (hχi i).2).symm)
 
 end Deformation
+end Stacks

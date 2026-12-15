@@ -43,7 +43,7 @@ gives the bound there.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -69,7 +69,7 @@ theorem topologicalKrullDim_fiber_comp_ι_le {X Y : Scheme.{u}} (f : X ⟶ Y) (V
 
 namespace NormalizedOnOpens
 
-variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
   {X Y S : Scheme.{u}} {f : X ⟶ Y} {q : Y ⟶ S} {p : X ⟶ S}
   {hp : IsFiniteTypeOverNoetherian p} {hq : IsFiniteTypeOverNoetherian q}
   {ωS : quasiCoherentDerivedCategoryPlusOfModel.{u, u} S}
@@ -108,15 +108,15 @@ theorem hasTorAmplitude_derivedScalarRestriction_newShriek [Flat f] (d : ℕ)
     (hd : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ (d : WithBot ℕ∞)) :
     letI := HasDerivedCategory.standard (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace)
     letI := HasDerivedCategory.standard
-      (StrictlyPerfect.OXMod.{u, u} (RingedSpace.inverseImage Y.toRingedSpace f.base))
+      (StrictlyPerfect.OXMod.{u, u} (AlgebraicGeometry.RingedSpace.inverseImage Y.toRingedSpace f.base))
     Stacks.Cohomology.TorAmplitude.HasTorAmplitude
-      (RingedSpace.inverseImage Y.toRingedSpace f.base)
-      ((Scheme.Hom.derivedScalarRestriction f).obj (newShriekStructureSheaf c f 𝒦X 𝒦Y))
+      (AlgebraicGeometry.RingedSpace.inverseImage Y.toRingedSpace f.base)
+      ((AlgebraicGeometry.Scheme.Hom.derivedScalarRestriction f).obj (newShriekStructureSheaf c f 𝒦X 𝒦Y))
       (-(d : ℤ)) 0 := by
   let std : ∀ (C : Type (u + 1)) [Category.{u} C] [Abelian C], HasDerivedCategory.{u + 1} C :=
     fun C _ _ => HasDerivedCategory.standard C
   have := hq.source_noetherian
-  let Xinv := RingedSpace.inverseImage Y.toRingedSpace f.base
+  let Xinv := AlgebraicGeometry.RingedSpace.inverseImage Y.toRingedSpace f.base
   let W : X.affineOpens → Opens Xinv.carrier := fun V => V.val
   refine Stacks.Cohomology.TorAmplitude.hasTorAmplitude_of_iSup_eq_top (X := Xinv) _ _ _ W
     (iSup_affineOpens_eq_top X) fun V => ?_
@@ -128,26 +128,26 @@ theorem hasTorAmplitude_derivedScalarRestriction_newShriek [Flat f] (d : ℕ)
         (relativeDualizingComplexObj (ftsHomSelf hsh) (c _ hsh)) :=
     newShriekStructureSheafRestrictIso c 𝒦X 𝒦Y hpe hωS V.val hsh ≪≫
       upperShriekStdStructureIso c (hq := hq) V.val hsh
-  let j := Scheme.Hom.inverseImageOpenMap f V.val.ι
+  let j := AlgebraicGeometry.Scheme.Hom.inverseImageOpenMap f V.val.ι
   have hrange : Set.range (Xinv.ofRestrict (W V).isOpenEmbedding).hom.base ⊆
       Set.range j.hom.base := by
     rintro _ ⟨⟨z, hz⟩, rfl⟩
     exact ⟨⟨z, hz⟩, rfl⟩
-  let σ := RingedSpace.openImmersionLift j (Xinv.ofRestrict (W V).isOpenEmbedding) hrange
+  let σ := AlgebraicGeometry.RingedSpace.openImmersionLift j (Xinv.ofRestrict (W V).isOpenEmbedding) hrange
   have hV : Stacks.Cohomology.TorAmplitude.HasTorAmplitude _
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback j).obj
-        ((Scheme.Hom.derivedScalarRestriction f).obj (newShriekStructureSheaf c f 𝒦X 𝒦Y)))
+        ((AlgebraicGeometry.Scheme.Hom.derivedScalarRestriction f).obj (newShriekStructureSheaf c f 𝒦X 𝒦Y)))
       (-(d : ℤ)) 0 :=
     Stacks.Cohomology.TorAmplitude.FlatOpcycles.hasTorAmplitude_of_iso
       (hasTorAmplitude_derivedScalarRestriction_upperShriek (ftsHomSelf hsh) (c _ hsh) d
         fun y => (topologicalKrullDim_fiber_comp_ι_le f V.val y).trans (hd y))
-      ((Scheme.Hom.derivedScalarRestrictionOpenImmersionIso f V.val.ι _).symm ≪≫
-        (Scheme.Hom.derivedScalarRestriction (V.val.ι ≫ f)).mapIso e)
+      ((AlgebraicGeometry.Scheme.Hom.derivedScalarRestrictionOpenImmersionIso f V.val.ι _).symm ≪≫
+        (AlgebraicGeometry.Scheme.Hom.derivedScalarRestriction (V.val.ι ≫ f)).mapIso e)
   exact Stacks.Cohomology.TorAmplitude.FlatOpcycles.hasTorAmplitude_of_iso
     (Stacks.Cohomology.TorAmplitude.Pullback.hasTorAmplitude_derivedPullback σ _ _ _ hV)
-    ((RingedSpace.derivedRestrictModulesIsoDerivedPullback Xinv (W V)).app _ ≪≫
+    ((AlgebraicGeometry.RingedSpace.derivedRestrictModulesIsoDerivedPullback Xinv (W V)).app _ ≪≫
       ((Stacks.Cohomology.TorAmplitude.derivedPullbackFactorIso σ j _
-        (RingedSpace.openImmersionLift_fac _ _ _)).app _).symm)
+        (AlgebraicGeometry.RingedSpace.openImmersionLift_fac _ _ _)).app _).symm)
 
 end NormalizedOnOpens
 

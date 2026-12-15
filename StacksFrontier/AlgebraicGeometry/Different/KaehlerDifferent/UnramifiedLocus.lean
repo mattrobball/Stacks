@@ -66,17 +66,17 @@ closed subscheme cut out by the Kähler different of `f` if and only if `f` is n
 that point. -/
 theorem mem_range_kaehlerDifferent_subschemeι_iff_not_unramifiedAt {Y X : Scheme.{u}}
     (f : Y ⟶ X) [LocallyOfFiniteType f] (y : Y) :
-    y ∈ Set.range (kaehlerDifferent f).subschemeι ↔ ¬ UnramifiedAt f y := by
-  change y ∈ Set.range (fittingIdeal (Scheme.Hom.relativeDifferentials f) 0).subschemeι ↔ _
+    y ∈ Set.range (kaehlerDifferent f).subschemeι ↔ ¬ AlgebraicGeometry.UnramifiedAt f y := by
+  change y ∈ Set.range (AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) 0).subschemeι ↔ _
   rw [Scheme.IdealSheafData.range_subschemeι,
-    show ((fittingIdeal (Scheme.Hom.relativeDifferentials f) 0).support : Set Y) =
-      SheafOfModules.supp (Scheme.Hom.relativeDifferentials f) from
-      fittingIdeal_zero_support_eq_supp _]
+    show ((AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) 0).support : Set Y) =
+      SheafOfModules.supp (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) from
+      AlgebraicGeometry.fittingIdeal_zero_support_eq_supp _]
   change y ∈ SheafOfModules.supp
-      (show SheafOfModules.{u} Y.ringCatSheaf from Scheme.Hom.relativeDifferentials f) ↔ _
+      (show SheafOfModules.{u} Y.ringCatSheaf from AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) ↔ _
   rw [SheafOfModules.mem_supp_iff_nontrivial_stalk
-      (F := show SheafOfModules.{u} Y.ringCatSheaf from Scheme.Hom.relativeDifferentials f),
-    unramifiedAt_iff_subsingleton_relativeDifferentialStalk f y]
+      (F := show SheafOfModules.{u} Y.ringCatSheaf from AlgebraicGeometry.Scheme.Hom.relativeDifferentials f),
+    AlgebraicGeometry.unramifiedAt_iff_subsingleton_relativeDifferentialStalk f y]
   exact not_subsingleton_iff_nontrivial.symm
 
 /-- **Stacks Project, Tag 0BVY** and **Stacks Project, Tag 0C3J.** For a morphism of schemes
@@ -87,7 +87,7 @@ unramified. -/
 @[stacks 0BVY, stacks 0C3J]
 theorem range_kaehlerDifferent_subschemeι {Y X : Scheme.{u}} (f : Y ⟶ X)
     [LocallyOfFiniteType f] :
-    Set.range (kaehlerDifferent f).subschemeι = {y : Y | ¬ UnramifiedAt f y} :=
+    Set.range (kaehlerDifferent f).subschemeι = {y : Y | ¬ AlgebraicGeometry.UnramifiedAt f y} :=
   Set.ext fun y => mem_range_kaehlerDifferent_subschemeι_iff_not_unramifiedAt f y
 
 end Stacks.Discriminant

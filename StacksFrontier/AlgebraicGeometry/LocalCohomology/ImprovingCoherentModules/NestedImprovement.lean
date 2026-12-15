@@ -116,21 +116,23 @@ in place of `IsIso`, which is all that proof uses of its hypothesis.
 * [Stacks Project, Tag 0338](https://stacks.math.columbia.edu/tag/0338)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The three local conditions defining an improvement of a coherent module `F` along a nested
 pair `T' ⊆ T` of subsets: an isomorphism on stalks outside `T`, surjective on stalks with target
 of depth at least one at the points of `T` outside `T'`, and target of depth at least two at the
 points of `T'`. -/
-public def IsNestedImprovement {X : Scheme.{u}} (T T' : Set X) {F G : X.Modules}
+public def IsNestedImprovement {X : AlgebraicGeometry.Scheme.{u}} (T T' : Set X) {F G : X.Modules}
     (φ : F ⟶ G) : Prop :=
-  G.IsCoherent ∧
+  (Root.SheafOfModules.IsCoherent G) ∧
     (∀ x : X, x ∉ T →
       IsIso ((TopCat.Presheaf.stalkFunctor Ab.{u} x).map φ.mapPresheaf)) ∧
     (∀ x : X, x ∈ T → x ∉ T' →
@@ -153,7 +155,7 @@ public def IsNestedImprovement {X : Scheme.{u}} (T T' : Set X) {F G : X.Modules}
 
 /-- The target of an improvement along `T' ⊆ T` has depth at least one at every point of `T`:
 at least one at the points outside `T'` and at least two at the points of `T'`. -/
-public theorem one_le_depth_stalk_of_isNestedImprovement {X : Scheme.{u}} {T T' : Set X}
+public theorem one_le_depth_stalk_of_isNestedImprovement {X : AlgebraicGeometry.Scheme.{u}} {T T' : Set X}
     {F G : X.Modules} {φ : F ⟶ G} (h : IsNestedImprovement T T' φ) (x : X) (hx : x ∈ T) :
     letI : Module (X.presheaf.stalk x)
         (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf x) :=
@@ -168,7 +170,7 @@ public theorem one_le_depth_stalk_of_isNestedImprovement {X : Scheme.{u}} {T T' 
 
 /-- Depth is unchanged by a stalkwise isomorphism: the stalk map is then a linear equivalence of
 modules over the local ring at the point. -/
-private lemma depth_stalk_eq_of_isIso_stalkMap {X : Scheme.{u}} {M N : X.Modules}
+private lemma depth_stalk_eq_of_isIso_stalkMap {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules}
     (f : M ⟶ N) (x : X) (h : IsIso (SheafOfModules.stalkMap X.ringCatSheaf x f)) :
     letI : Module (X.presheaf.stalk x)
         (TopCat.Presheaf.stalk (C := Ab.{u}) M.val.presheaf x) :=
@@ -187,12 +189,12 @@ private lemma depth_stalk_eq_of_isIso_stalkMap {X : Scheme.{u}} {M N : X.Modules
   Module.depth_eq_depth_of_linearEquiv _ (LinearEquiv.ofBijective _ hbij)
 
 /-- The stalk functor on abelian presheaves takes a composite of module maps to the composite. -/
-private lemma stalkFunctor_map_comp_mapPresheaf {X : Scheme.{u}} {F G H : X.Modules}
+private lemma stalkFunctor_map_comp_mapPresheaf {X : AlgebraicGeometry.Scheme.{u}} {F G H : X.Modules}
     (f : F ⟶ G) (g : G ⟶ H) (x : X) :
     (TopCat.Presheaf.stalkFunctor Ab.{u} x).map (f ≫ g).mapPresheaf =
       (TopCat.Presheaf.stalkFunctor Ab.{u} x).map f.mapPresheaf ≫
         (TopCat.Presheaf.stalkFunctor Ab.{u} x).map g.mapPresheaf :=
-  (Scheme.Modules.toPresheaf X ⋙ TopCat.Presheaf.stalkFunctor Ab.{u} x).map_comp f g
+  (AlgebraicGeometry.Scheme.Modules.toPresheaf X ⋙ TopCat.Presheaf.stalkFunctor Ab.{u} x).map_comp f g
 
 /-- An improvement of `F` along `T' ⊆ T` factors uniquely through the depth-one quotient of `F`
 along `T`, and the factoring map is a depth-two extension along `T'`.
@@ -201,13 +203,13 @@ This is the factorization `F → F' → F''` of the source's proof, read backwar
 conditions of an improvement give depth at least one along `T`, which is the universal property
 of the depth-one quotient, and the resulting map is a monomorphism, hence an isomorphism on the
 stalks at the points of `T` outside `T'`, where the improvement is surjective. -/
-public theorem isDepthTwoExtension_lift_of_isNestedImprovement {X : Scheme.{u}} [IsNoetherian X]
+public theorem isDepthTwoExtension_lift_of_isNestedImprovement {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     {T T' : Set X} (hT : StableUnderSpecialization T)
-    (F : X.Modules) [F.IsCoherent] {G : X.Modules} (φ : F ⟶ G)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] {G : X.Modules} (φ : F ⟶ G)
     (hφ : IsNestedImprovement T T' φ) :
     ∃! l : depthOneQuotient X T hT F ⟶ G,
       toDepthOneQuotient X T hT F ≫ l = φ ∧ IsDepthTwoExtension T' l := by
-  let : G.IsCoherent := hφ.1
+  let : (Root.SheafOfModules.IsCoherent G) := hφ.1
   have hq := depthOneQuotient_spec X T hT F
   obtain ⟨l, hl, hluniq⟩ := depthOneQuotient_lift X T hT F G φ
     fun x hx => one_le_depth_stalk_of_isNestedImprovement hφ x hx
@@ -241,9 +243,9 @@ same pair of subsets are isomorphic by a unique isomorphism compatible with the 
 Each one factors through the depth-one quotient of its source along `T` by a depth-two extension
 along `T'`, so the comparison is the one of [Stacks, Tag 0EI3], transported across the
 epimorphism onto the depth-one quotient. -/
-public theorem nestedImprovement_unique (X : Scheme.{u}) [IsNoetherian X]
+public theorem nestedImprovement_unique (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (T T' : Set X) (hT : StableUnderSpecialization T)
-    (F G H : X.Modules) [F.IsCoherent] (φ : F ⟶ G) (ψ : F ⟶ H)
+    (F G H : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (φ : F ⟶ G) (ψ : F ⟶ H)
     (hφ : IsNestedImprovement T T' φ) (hψ : IsNestedImprovement T T' ψ) :
     ∃! e : G ≅ H, φ ≫ e.hom = ψ := by
   have hq := depthOneQuotient_spec X T hT F
@@ -273,11 +275,11 @@ specializations into `T'`, so neither of those two hypotheses of the source appe
 inputs are theorems of this library, and existence at the source's hypotheses is
 `AlgebraicGeometry.exists_isNestedImprovement_of_hasDualizingComplex`.  See the implementation
 notes of this module. -/
-public theorem exists_isNestedImprovement (X : Scheme.{u}) [IsNoetherian X]
+public theorem exists_isNestedImprovement (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (T T' : Set X) (hTT' : T' ⊆ T) (hT : StableUnderSpecialization T)
-    (F : X.Modules) [F.IsCoherent]
-    (hdepthOutside : ∀ (V : X.Opens) (H : X.Modules), H.IsCoherent →
-      IsIso ((Scheme.Modules.pullbackPushforwardAdjunction V.ι).unit.app H) →
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (hdepthOutside : ∀ (V : X.Opens) (H : X.Modules), (Root.SheafOfModules.IsCoherent H) →
+      IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction V.ι).unit.app H) →
       ∀ y : X, y ∉ (V : Set X) →
         letI : Module (X.presheaf.stalk y)
             (TopCat.Presheaf.stalk (C := Ab.{u}) H.val.presheaf y) :=
@@ -321,11 +323,11 @@ public theorem exists_isNestedImprovement (X : Scheme.{u}) [IsNoetherian X]
 
 /-- A stalkwise isomorphism stays one after pullback along any morphism of schemes: the stalk of
 a pullback is an extension of scalars of the stalk, so a bijective stalk map stays bijective. -/
-private lemma isIso_stalk_pullback_map_of_isIso {X Y : Scheme.{u}} (f : Y ⟶ X)
+private lemma isIso_stalk_pullback_map_of_isIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     {F G : X.Modules} (φ : F ⟶ G) (y : Y)
     (hiso : IsIso ((TopCat.Presheaf.stalkFunctor Ab.{u} (f.base y)).map φ.mapPresheaf)) :
     IsIso ((TopCat.Presheaf.stalkFunctor Ab.{u} y).map
-      ((Scheme.Modules.pullback f).map φ).mapPresheaf) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ).mapPresheaf) := by
   have hbij : Function.Bijective
       (stalkMapLinear (R := X.presheaf) F.val G.val φ.val (f.base y)) := by
     let p := (TopCat.Presheaf.stalkFunctor Ab.{u} (f.base y)).map φ.mapPresheaf
@@ -338,7 +340,7 @@ private lemma isIso_stalk_pullback_map_of_isIso {X Y : Scheme.{u}} (f : Y ⟶ X)
     exact hp
   have hpb := modulePullback_stalkMap_bijective f.toLRSHom.toShHom F G φ y hbij
   let q := (TopCat.Presheaf.stalkFunctor Ab.{u} y).map
-    (Scheme.Modules.Hom.mapPresheaf ((Scheme.Modules.pullback f).map φ))
+    (AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ))
   have hq : Function.Bijective q.hom := by
     change Function.Bijective
       ((TopCat.Presheaf.stalkFunctor Ab.{u} y).map
@@ -352,8 +354,8 @@ private lemma isIso_stalk_pullback_map_of_isIso {X Y : Scheme.{u}} (f : Y ⟶ X)
 /-- A lower bound on the depth of a stalk is inherited by the pullback along a morphism which is
 flat on the local ring at the point: the stalk of the pullback is the base change of the stalk,
 whose depth is the depth of the stalk plus the depth of the fibre. -/
-private lemma le_depth_stalk_pullback_of_flat_stalkMap {X Y : Scheme.{u}}
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (f : Y ⟶ X)
+private lemma le_depth_stalk_pullback_of_flat_stalkMap {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] (f : Y ⟶ X)
     (G : X.Modules) [G.IsFiniteType] (y : Y) (hflat : (f.stalkMap y).hom.Flat) (n : ℕ∞)
     (hdepth :
       letI : Module (X.presheaf.stalk (f.base y))
@@ -365,23 +367,23 @@ private lemma le_depth_stalk_pullback_of_flat_stalkMap {X Y : Scheme.{u}}
         (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf (f.base y))) :
     letI : Module (Y.presheaf.stalk y)
         (TopCat.Presheaf.stalk (C := Ab.{u})
-          ((Scheme.Modules.pullback f).obj G).val.presheaf y) :=
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf y) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-        (R := Y.presheaf) ((Scheme.Modules.pullback f).obj G).val y
+        (R := Y.presheaf) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val y
     n ≤ Module.depth (Y.presheaf.stalk y)
       (IsLocalRing.maximalIdeal (Y.presheaf.stalk y))
       (TopCat.Presheaf.stalk (C := Ab.{u})
-        ((Scheme.Modules.pullback f).obj G).val.presheaf y) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf y) := by
   dsimp only at hdepth ⊢
   let R := X.presheaf.stalk (f.base y)
   let S := Y.presheaf.stalk y
   let M := TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf (f.base y)
   let N := TopCat.Presheaf.stalk (C := Ab.{u})
-    ((Scheme.Modules.pullback f).obj G).val.presheaf y
+    ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf y
   let := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
     (R := X.presheaf) G.val (f.base y)
   let := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-    (R := Y.presheaf) ((Scheme.Modules.pullback f).obj G).val y
+    (R := Y.presheaf) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val y
   let : Algebra R S := (f.stalkMap y).hom.toAlgebra
   let : IsNoetherianRing R := inferInstance
   let : IsNoetherianRing S := inferInstance
@@ -405,11 +407,11 @@ pullback of an improvement along a morphism with locally Noetherian source is ag
 
 A pullback of a coherent module needs only a locally Noetherian source, so neither flatness nor
 Cohen-Macaulayness of the morphism is used. -/
-public theorem isCoherent_pullback_of_isNestedImprovement {X Y : Scheme.{u}}
-    [IsLocallyNoetherian Y] (f : Y ⟶ X) {T T' : Set X} {F G : X.Modules} (φ : F ⟶ G)
+public theorem isCoherent_pullback_of_isNestedImprovement {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian Y] (f : Y ⟶ X) {T T' : Set X} {F G : X.Modules} (φ : F ⟶ G)
     (hφ : IsNestedImprovement T T' φ) :
-    ((Scheme.Modules.pullback f).obj G).IsCoherent :=
-  letI : G.IsCoherent := hφ.1
+    (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G)) :=
+  letI : (Root.SheafOfModules.IsCoherent G) := hφ.1
   isCoherent_pullback f G
 
 /-- **Stacks Project, Tag 0EI4, the pullback clause, condition (1).** The pullback of an
@@ -418,11 +420,11 @@ the inverse image of `T`.
 
 The stalk of a pullback is the base change of the stalk, so a bijective stalk map stays
 bijective; no hypothesis on the morphism is used. -/
-public theorem isIso_stalk_pullback_of_isNestedImprovement {X Y : Scheme.{u}} (f : Y ⟶ X)
+public theorem isIso_stalk_pullback_of_isNestedImprovement {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     {T T' : Set X} {F G : X.Modules} (φ : F ⟶ G) (hφ : IsNestedImprovement T T' φ)
     (y : Y) (hy : y ∉ f.base ⁻¹' T) :
     IsIso ((TopCat.Presheaf.stalkFunctor Ab.{u} y).map
-      ((Scheme.Modules.pullback f).map φ).mapPresheaf) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ).mapPresheaf) :=
   isIso_stalk_pullback_map_of_isIso f φ y (hφ.2.1 (f.base y) hy)
 
 /-- **Stacks Project, Tag 0EI4, the pullback clause, the depth bound of condition (2).** The
@@ -433,22 +435,22 @@ inverse image of `T'`.
 Only the flatness half of the Cohen-Macaulay hypothesis is used: the depth of the base change of
 a stalk along a flat local homomorphism is the depth of the stalk plus the depth of the fibre, so
 the bound downstairs is inherited. -/
-public theorem one_le_depth_stalk_pullback_of_isNestedImprovement {X Y : Scheme.{u}}
-    [IsNoetherian X] [IsNoetherian Y] {T T' : Set X} {F G : X.Modules} (φ : F ⟶ G)
+public theorem one_le_depth_stalk_pullback_of_isNestedImprovement {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] {T T' : Set X} {F G : X.Modules} (φ : F ⟶ G)
     (hφ : IsNestedImprovement T T' φ) (f : Y ⟶ X)
-    (hfib : ∀ x : X, IsLocallyNoetherian (f.fiber x)) (hcm : f.IsCohenMacaulay hfib)
+    (hfib : ∀ x : X, AlgebraicGeometry.IsLocallyNoetherian (f.fiber x)) (hcm : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f hfib))
     (y : Y) (hy : y ∈ f.base ⁻¹' T) (hy' : y ∉ f.base ⁻¹' T') :
     letI : Module (Y.presheaf.stalk y)
         (TopCat.Presheaf.stalk (C := Ab.{u})
-          ((Scheme.Modules.pullback f).obj G).val.presheaf y) :=
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf y) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-        (R := Y.presheaf) ((Scheme.Modules.pullback f).obj G).val y
+        (R := Y.presheaf) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val y
     (1 : ℕ∞) ≤ Module.depth (Y.presheaf.stalk y)
       (IsLocalRing.maximalIdeal (Y.presheaf.stalk y))
       (TopCat.Presheaf.stalk (C := Ab.{u})
-        ((Scheme.Modules.pullback f).obj G).val.presheaf y) :=
-  letI : G.IsCoherent := hφ.1
-  letI : G.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf y) :=
+  letI : (Root.SheafOfModules.IsCoherent G) := hφ.1
+  letI : G.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   le_depth_stalk_pullback_of_flat_stalkMap f G y (hcm y).1 1
     (hφ.2.2.1 (f.base y) hy hy').2
 
@@ -458,38 +460,38 @@ least two at every point of the inverse image of `T'`.
 
 Only the flatness half of the Cohen-Macaulay hypothesis is used, by the same depth formula along
 a flat local homomorphism. -/
-public theorem two_le_depth_stalk_pullback_of_isNestedImprovement {X Y : Scheme.{u}}
-    [IsNoetherian X] [IsNoetherian Y] {T T' : Set X} {F G : X.Modules} (φ : F ⟶ G)
+public theorem two_le_depth_stalk_pullback_of_isNestedImprovement {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] {T T' : Set X} {F G : X.Modules} (φ : F ⟶ G)
     (hφ : IsNestedImprovement T T' φ) (f : Y ⟶ X)
-    (hfib : ∀ x : X, IsLocallyNoetherian (f.fiber x)) (hcm : f.IsCohenMacaulay hfib)
+    (hfib : ∀ x : X, AlgebraicGeometry.IsLocallyNoetherian (f.fiber x)) (hcm : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f hfib))
     (y : Y) (hy' : y ∈ f.base ⁻¹' T') :
     letI : Module (Y.presheaf.stalk y)
         (TopCat.Presheaf.stalk (C := Ab.{u})
-          ((Scheme.Modules.pullback f).obj G).val.presheaf y) :=
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf y) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-        (R := Y.presheaf) ((Scheme.Modules.pullback f).obj G).val y
+        (R := Y.presheaf) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val y
     (2 : ℕ∞) ≤ Module.depth (Y.presheaf.stalk y)
       (IsLocalRing.maximalIdeal (Y.presheaf.stalk y))
       (TopCat.Presheaf.stalk (C := Ab.{u})
-        ((Scheme.Modules.pullback f).obj G).val.presheaf y) :=
-  letI : G.IsCoherent := hφ.1
-  letI : G.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf y) :=
+  letI : (Root.SheafOfModules.IsCoherent G) := hφ.1
+  letI : G.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   le_depth_stalk_pullback_of_flat_stalkMap f G y (hcm y).1 2 (hφ.2.2.2 (f.base y) hy')
 
 /-! ### Surjectivity on stalks under pullback -/
 
 /-- Pullback of modules along a morphism of schemes preserves cokernels, being a left adjoint. -/
-private noncomputable def modulePullbackCokernelIso {X Y : Scheme.{u}} (f : Y ⟶ X)
+private noncomputable def modulePullbackCokernelIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     {M N : X.Modules} (α : M ⟶ N) :
-    (Scheme.Modules.pullback f).obj (cokernel α) ≅
-      cokernel ((Scheme.Modules.pullback f).map α) :=
-  haveI : PreservesColimitsOfSize.{u, u} (Scheme.Modules.pullback f) :=
-    (Scheme.Modules.pullbackPushforwardAdjunction f).leftAdjoint_preservesColimits
-  PreservesCokernel.iso (Scheme.Modules.pullback f) α
+    (AlgebraicGeometry.Scheme.Modules.pullback f).obj (cokernel α) ≅
+      cokernel ((AlgebraicGeometry.Scheme.Modules.pullback f).map α) :=
+  haveI : PreservesColimitsOfSize.{u, u} (AlgebraicGeometry.Scheme.Modules.pullback f) :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).leftAdjoint_preservesColimits
+  PreservesCokernel.iso (AlgebraicGeometry.Scheme.Modules.pullback f) α
 
 /-- Where a map is an epimorphism on the stalk at `x`, the stalk of its cokernel at `x` vanishes:
 the projection to the cokernel dies on that stalk, and it is an epimorphism there. -/
-private lemma isZero_stalk_cokernel_of_epi_stalkAb {X : Scheme.{u}} {M N : X.Modules}
+private lemma isZero_stalk_cokernel_of_epi_stalkAb {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules}
     (f : M ⟶ N) (x : X) (h : Epi ((stalkAb X x).map f)) :
     IsZero ((stalkAb X x).obj (cokernel f)) := by
   have hepi : Epi ((stalkAb X x).map (cokernel.π f)) := epi_stalkAb_of_epi _ x
@@ -506,16 +508,16 @@ private lemma isZero_stalk_cokernel_of_epi_stalkAb {X : Scheme.{u}} {M N : X.Mod
 /-- A module whose stalk at the image point vanishes has vanishing stalk after pullback: the
 stalk of the pullback is an extension of scalars of that stalk, and an extension of scalars of
 the zero module is zero. -/
-private lemma isZero_stalk_pullback_of_isZero_stalk {X Y : Scheme.{u}} (f : Y ⟶ X)
+private lemma isZero_stalk_pullback_of_isZero_stalk {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (H : X.Modules) (y : Y) (h : IsZero ((stalkAb X (f.base y)).obj H)) :
-    IsZero ((stalkAb Y y).obj ((Scheme.Modules.pullback f).obj H)) := by
+    IsZero ((stalkAb Y y).obj ((AlgebraicGeometry.Scheme.Modules.pullback f).obj H)) := by
   let R := X.presheaf.stalk (f.base y)
   let S := Y.presheaf.stalk y
   let M := TopCat.Presheaf.stalk (C := Ab.{u}) H.val.presheaf (f.base y)
   let := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
     (R := X.presheaf) H.val (f.base y)
   let := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-    (R := Y.presheaf) ((Scheme.Modules.pullback f).obj H).val y
+    (R := Y.presheaf) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj H).val y
   let : Algebra R S := (f.stalkMap y).hom.toAlgebra
   obtain ⟨E, -⟩ :=
     RingedSpaceModuleAdjunction.exists_modulePullbackStalkLinearEquiv f.toLRSHom.toShHom H y
@@ -525,7 +527,7 @@ private lemma isZero_stalk_pullback_of_isZero_stalk {X Y : Scheme.{u}} (f : Y �
     induction z using TensorProduct.inductionOn with
     | tmul s m => rw [Subsingleton.elim m (0 : M), TensorProduct.tmul_zero]
     | add p q hp hq => rw [hp, hq, add_zero]
-  have hN : Subsingleton ((stalkAb Y y).obj ((Scheme.Modules.pullback f).obj H)) :=
+  have hN : Subsingleton ((stalkAb Y y).obj ((AlgebraicGeometry.Scheme.Modules.pullback f).obj H)) :=
     ⟨fun a b => E.injective ((hzero (E a)).trans (hzero (E b)).symm)⟩
   exact AddCommGrpCat.isZero_of_subsingleton _
 
@@ -534,16 +536,16 @@ private lemma isZero_stalk_pullback_of_isZero_stalk {X Y : Scheme.{u}} (f : Y �
 Epimorphy on a stalk is the vanishing of the stalk of the cokernel there; the pullback of modules
 preserves cokernels, being a left adjoint, and the stalk of a pullback is an extension of scalars
 of the stalk, which carries the zero module to the zero module. -/
-private lemma epi_stalk_pullback_map_of_epi_stalk {X Y : Scheme.{u}} (f : Y ⟶ X)
+private lemma epi_stalk_pullback_map_of_epi_stalk {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     {F G : X.Modules} (φ : F ⟶ G) (y : Y)
     (hepi : Epi ((TopCat.Presheaf.stalkFunctor Ab.{u} (f.base y)).map φ.mapPresheaf)) :
     Epi ((TopCat.Presheaf.stalkFunctor Ab.{u} y).map
-      ((Scheme.Modules.pullback f).map φ).mapPresheaf) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ).mapPresheaf) := by
   have h1 : IsZero ((stalkAb X (f.base y)).obj (cokernel φ)) :=
     isZero_stalk_cokernel_of_epi_stalkAb φ (f.base y) hepi
-  have h2 : IsZero ((stalkAb Y y).obj ((Scheme.Modules.pullback f).obj (cokernel φ))) :=
+  have h2 : IsZero ((stalkAb Y y).obj ((AlgebraicGeometry.Scheme.Modules.pullback f).obj (cokernel φ))) :=
     isZero_stalk_pullback_of_isZero_stalk f (cokernel φ) y h1
-  have h3 : IsZero ((stalkAb Y y).obj (cokernel ((Scheme.Modules.pullback f).map φ))) :=
+  have h3 : IsZero ((stalkAb Y y).obj (cokernel ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ))) :=
     h2.of_iso ((stalkAb Y y).mapIso (modulePullbackCokernelIso f φ).symm)
   exact epi_stalkAb_of_isZero_stalk_cokernel _ y h3
 
@@ -556,11 +558,11 @@ Cohen-Macaulay hypothesis only the flatness half is used, for the two depth boun
 for the change in depth along a flat local homomorphism [Stacks, Tag 0338]; the fibre never has to
 be identified.  Surjectivity in condition (2) is epimorphy on a stalk, which is the vanishing of
 the stalk of the cokernel, and the pullback preserves cokernels and kills the zero module. -/
-public theorem isNestedImprovement_pullback {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y]
+public theorem isNestedImprovement_pullback {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     {T T' : Set X} {F G : X.Modules} (φ : F ⟶ G) (hφ : IsNestedImprovement T T' φ) (f : Y ⟶ X)
-    (hfib : ∀ x : X, IsLocallyNoetherian (f.fiber x)) (hcm : f.IsCohenMacaulay hfib) :
+    (hfib : ∀ x : X, AlgebraicGeometry.IsLocallyNoetherian (f.fiber x)) (hcm : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f hfib)) :
     IsNestedImprovement (f.base ⁻¹' T) (f.base ⁻¹' T')
-      ((Scheme.Modules.pullback f).map φ) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).map φ) :=
   ⟨isCoherent_pullback_of_isNestedImprovement f φ hφ,
     fun y hy => isIso_stalk_pullback_of_isNestedImprovement f φ hφ y hy,
     fun y hy hy' =>
@@ -571,3 +573,4 @@ public theorem isNestedImprovement_pullback {X Y : Scheme.{u}} [IsNoetherian X] 
 end AlgebraicGeometry
 
 end
+end Stacks

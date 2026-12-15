@@ -49,15 +49,17 @@ every point of `|Y'|` has transcendence degree `0` over its image in `|Y|` — f
 * [Stacks Project, Tag 03H4](https://stacks.math.columbia.edu/tag/03H4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 local notation "𝐓" => BigFppfOver.toScheme B S hS
 
@@ -82,14 +84,14 @@ assassin of `N` along `α`, then `w` lies in the relative weak assassin of the p
 along `P ⟶ V'`. -/
 theorem isRelativeWeaklyAssociatedPoint_representedPullback_of_isAlgebraic
     {U V V' : BigFppfOver B S hS} (α : U ⟶ V) (β : V' ⟶ V)
-    [LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map α)]
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map α)]
     (alg : ∀ v' : (BigFppfOver.toScheme B S hS).obj V',
       letI := (((BigFppfOver.toScheme B S hS).map β).residueFieldMap v').hom.toAlgebra
       Algebra.IsAlgebraic (((BigFppfOver.toScheme B S hS).obj V).residueField
         ((BigFppfOver.toScheme B S hS).map β v'))
         (((BigFppfOver.toScheme B S hS).obj V').residueField v'))
     (N : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
-    (hN : N.IsQuasicoherentOnSite) (w : points B S hS (yoneda.obj (pullback α β)))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (w : points B S hS (yoneda.obj (Limits.pullback α β)))
     (hw : IsRelativeWeaklyAssociatedPoint B S hS (representedSpaceMap B S hS α) N
       (pointsMap B S hS _ (yoneda.map (pullback.fst α β)) w)) :
     IsRelativeWeaklyAssociatedPoint B S hS (representedSpaceMap B S hS (pullback.snd α β))
@@ -107,33 +109,33 @@ theorem isRelativeWeaklyAssociatedPoint_representedPullback_of_isAlgebraic
     sqS.isoPullback_hom_fst
   have hesnd : e.hom ≫ pullback.snd (𝐓.map α) (𝐓.map β) = 𝐓.map (pullback.snd α β) :=
     sqS.isoPullback_hom_snd
-  set t := pointsToScheme B S hS (pullback α β) w
+  set t := pointsToScheme B S hS (Limits.pullback α β) w
   have h2 : e.hom t ∈ pullback.fst (𝐓.map α) (𝐓.map β) ⁻¹'
       Stacks.Divisors.relativeAssassin (𝐓.map α) (representedChartModule B S hS N) := by
-    rwa [Set.mem_preimage, ← Scheme.Hom.comp_apply, hefst]
+    rwa [Set.mem_preimage, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hefst]
   rw [preimage_relativeAssassin_eq_pullback_of_isAlgebraic_residueField (𝐓.map α) (𝐓.map β)
     (representedChartModule B S hS N) alg] at h2
-  have : ((Scheme.Modules.pullback (pullback.fst (𝐓.map α) (𝐓.map β))).obj
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst (𝐓.map α) (𝐓.map β))).obj
       (representedChartModule B S hS N)).IsQuasicoherent :=
     @SheafOfModules.modulePullback_isQuasicoherent _ _
       (pullback.fst (𝐓.map α) (𝐓.map β)).toLRSHom.toShHom (representedChartModule B S hS N) hMqc
   have h3 := (mem_relativeAssassin_isoOver_iff e (pullback.snd (𝐓.map α) (𝐓.map β))
-    ((Scheme.Modules.pullback (pullback.fst (𝐓.map α) (𝐓.map β))).obj
+    ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst (𝐓.map α) (𝐓.map β))).obj
       (representedChartModule B S hS N)) t).2 h2
   rw [hesnd] at h3
-  have hmod : (Scheme.Modules.pullback e.hom).obj
-        ((Scheme.Modules.pullback (pullback.fst (𝐓.map α) (𝐓.map β))).obj
+  have hmod : (AlgebraicGeometry.Scheme.Modules.pullback e.hom).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst (𝐓.map α) (𝐓.map β))).obj
           (representedChartModule B S hS N)) ≅
       representedChartModule B S hS
         ((modulePullback B S hS (representedSpaceMap B S hS (pullback.fst α β))).obj N) :=
-    (Scheme.Modules.pullbackComp e.hom (pullback.fst (𝐓.map α) (𝐓.map β))).app
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp e.hom (pullback.fst (𝐓.map α) (𝐓.map β))).app
         (representedChartModule B S hS N) ≪≫
-      eqToIso (congrArg (fun m ↦ (Scheme.Modules.pullback m).obj
+      eqToIso (congrArg (fun m ↦ (AlgebraicGeometry.Scheme.Modules.pullback m).obj
         (representedChartModule B S hS N)) hefst) ≪≫
       (nonempty_restrictToChartScheme_baseChange_of_isQuasicoherent
         (pullback.fst α β) N hN).some.symm
   rw [relativeAssassin_eq_of_moduleIso _ hmod] at h3
-  have : LocallyOfFiniteType (𝐓.map (pullback.snd α β)) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType (𝐓.map (pullback.snd α β)) := by
     rw [← hesnd]; infer_instance
   rw [← relativeWeaklyAssociatedPoints_eq_relativeAssassin] at h3
   have hqc' := isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
@@ -182,25 +184,25 @@ commuting square of étale scheme charts `V' ⟶ Y'`, `V ⟶ Y` over `g`, with m
 image in `X` lies in `WeakAss_{X/Y}(F)` lies in `WeakAss_{X'/Y'}((g')^*F)`. -/
 theorem isRelativeWeaklyAssociatedPoint_baseChange_of_isAlgebraic_charts
     (sq : IsPullback g'.hom f'.hom f.hom g.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] (f_lft : IsLocallyOfFiniteType B S hS f.hom)
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (f_lft : IsLocallyOfFiniteType B S hS f.hom)
     (alg : ∀ (V' V : BigFppfOver B S hS) (a : yoneda.obj V' ⟶ Y'.obj) (b : yoneda.obj V ⟶ Y.obj)
       (β : V' ⟶ V),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) 𝐓).presheaf a →
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) 𝐓).presheaf b →
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) 𝐓).presheaf a →
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) 𝐓).presheaf b →
       yoneda.map β ≫ b = a ≫ g.hom → ∀ v' : 𝐓.obj V',
         letI := ((𝐓.map β).residueFieldMap v').hom.toAlgebra
         Algebra.IsAlgebraic ((𝐓.obj V).residueField (𝐓.map β v')) ((𝐓.obj V').residueField v'))
     {x' : points B S hS X'.obj}
     (hx : IsRelativeWeaklyAssociatedPoint B S hS f F (pointsMap B S hS X'.obj g'.hom x')) :
     IsRelativeWeaklyAssociatedPoint B S hS f' ((modulePullback B S hS g').obj F) x' := by
-  have hF : F.IsQuasicoherentOnSite := inferInstance
+  have hF : (SheafOfModules.IsQuasicoherentOnSite F) := inferInstance
   have sqA : IsPullback g' f' f g := isPullback_of_isPullback_hom B S hS sq
   obtain ⟨V, b, b_surj, b_et⟩ := Y.property.exists_atlas
   let ψ : schemeSpace V ⟶ Y := ObjectProperty.homMk b
   have ψ_et : IsEtale B S hS ψ.hom := (isEtale_iff_presheaf_of_yoneda B S hS b).2 b_et
   have ψ_surj : Function.Surjective (pointsMap B S hS (yoneda.obj V) b) :=
     (surjective_iff_surjective_pointsMap B S hS Y.obj Y.property V b).1 b_surj
-  let XV : AlgebraicSpaces B S hS := ⟨pullback f.hom ψ.hom,
+  let XV : AlgebraicSpaces B S hS := ⟨Limits.pullback f.hom ψ.hom,
     isAlgebraicSpace_pullback B S hS f.hom ψ.hom X.property (schemeSpace V).property Y.property⟩
   let prX : XV ⟶ X := ObjectProperty.homMk (pullback.fst f.hom ψ.hom)
   let fV : XV ⟶ schemeSpace V := ObjectProperty.homMk (pullback.snd f.hom ψ.hom)
@@ -209,7 +211,7 @@ theorem isRelativeWeaklyAssociatedPoint_baseChange_of_isAlgebraic_charts
   have prX_et : IsEtale B S hS prX.hom :=
     isEtale_of_isPullback B S hS fV prX ψ f sqX.flip ψ_et
   obtain ⟨U, φ, α, φ_et, φ_surj, hφα⟩ := exists_etale_surjective_schemeSpace_chart B S hS V fV
-  let Y'V : AlgebraicSpaces B S hS := ⟨pullback g.hom ψ.hom,
+  let Y'V : AlgebraicSpaces B S hS := ⟨Limits.pullback g.hom ψ.hom,
     isAlgebraicSpace_pullback B S hS g.hom ψ.hom Y'.property (schemeSpace V).property Y.property⟩
   let prY : Y'V ⟶ Y' := ObjectProperty.homMk (pullback.fst g.hom ψ.hom)
   let gV : Y'V ⟶ schemeSpace V := ObjectProperty.homMk (pullback.snd g.hom ψ.hom)
@@ -222,7 +224,7 @@ theorem isRelativeWeaklyAssociatedPoint_baseChange_of_isAlgebraic_charts
   have e'_et : IsEtale B S hS e'.hom := isEtale_comp B S hS φ'_et prY_et
   have he' : schemeSpaceMap β ≫ ψ = e' ≫ g := by
     rw [← hφ'β, Category.assoc, Category.assoc, sqY.w]
-  let X'' : AlgebraicSpaces B S hS := ⟨pullback fV.hom (schemeSpaceMap β).hom,
+  let X'' : AlgebraicSpaces B S hS := ⟨Limits.pullback fV.hom (schemeSpaceMap β).hom,
     isAlgebraicSpace_pullback B S hS fV.hom (schemeSpaceMap β).hom XV.property
         (schemeSpace V').property
       (schemeSpace V).property⟩
@@ -234,7 +236,7 @@ theorem isRelativeWeaklyAssociatedPoint_baseChange_of_isAlgebraic_charts
   have sqP : IsPullback (schemeSpaceMap (pullback.fst α β)) (schemeSpaceMap (pullback.snd α β))
       (schemeSpaceMap α) (schemeSpaceMap β) :=
     isPullback_of_isPullback_hom B S hS ((IsPullback.of_hasPullback α β).map yoneda)
-  let ρ₁ : schemeSpace (pullback α β) ⟶ X'' :=
+  let ρ₁ : schemeSpace (Limits.pullback α β) ⟶ X'' :=
     sq''.lift (schemeSpaceMap (pullback.fst α β) ≫ φ) (schemeSpaceMap (pullback.snd α β))
       (by rw [Category.assoc, hφα, sqP.w])
   have sq₁ : IsPullback (schemeSpaceMap (pullback.fst α β)) ρ₁ φ p₁ :=
@@ -277,26 +279,26 @@ theorem isRelativeWeaklyAssociatedPoint_baseChange_of_isAlgebraic_charts
     change _ = ρ₁ ≫ ρ₂ ≫ f'
     rw [hρ₂snd, reassoc_of% hρ₁snd]
   have hιu : pointsMap B S hS _ ι.hom u = pointsMap B S hS X'.obj g'.hom x' := by
-    have key := congrArg (fun k : schemeSpace (pullback α β) ⟶ X ↦
+    have key := congrArg (fun k : schemeSpace (Limits.pullback α β) ⟶ X ↦
       pointsMap B S hS _ k.hom w) hfstι
     change pointsMap B S hS _ ((schemeSpaceMap (pullback.fst α β)).hom ≫ ι.hom) w =
       pointsMap B S hS _ (ρ.hom ≫ g'.hom) w at key
     rw [pointsMap_comp, pointsMap_comp, Function.comp_apply, Function.comp_apply, hwu,
       hρw] at key
     exact key
-  have hwu' : pointsMap B S hS (yoneda.obj (pullback α β)) (yoneda.map (pullback.fst α β)) w =
+  have hwu' : pointsMap B S hS (yoneda.obj (Limits.pullback α β)) (yoneda.map (pullback.fst α β)) w =
       u := hwu
   have h₁ : IsRelativeWeaklyAssociatedPoint B S hS (ι ≫ f) ((modulePullback B S hS ι).obj F) u :=
     (isRelativeWeaklyAssociatedPoint_modulePullback_iff B S hS ι ι_et f F u).2 (hιu ▸ hx)
   rw [hια] at h₁
   have h₂ := isRelativeWeaklyAssociatedPoint_of_comp_of_isEtale B S hS (schemeSpaceMap α) ψ ψ_et
     _ h₁
-  have : LocallyOfFiniteType (𝐓.map α) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType (𝐓.map α) :=
     f_lft U V ι.hom b α ((isEtale_iff_presheaf_of_yoneda B S hS ι.hom).1 ι_et) b_et
       (congrArg (fun k ↦ k.hom) hια).symm
   have halg := alg V' V e'.hom b β ((isEtale_iff_presheaf_of_yoneda B S hS e'.hom).1 e'_et) b_et
     (congrArg (fun k ↦ k.hom) he')
-  have hNqc : ((modulePullback B S hS ι).obj F).IsQuasicoherentOnSite :=
+  have hNqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS ι).obj F)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS ι F hF
   have h₃ := isRelativeWeaklyAssociatedPoint_representedPullback_of_isAlgebraic B S hS α β halg
     ((modulePullback B S hS ι).obj F) hNqc w (by rwa [hwu'])
@@ -320,11 +322,11 @@ theorem isRelativeWeaklyAssociatedPoint_baseChange_of_isAlgebraic_charts
 `(g')^*F` along `f'` is the inverse image under `|g'|` of that of `F` along `f`. -/
 private theorem relativeWeaklyAssociatedPoints_modulePullback_eq_preimage_of_isAlgebraic_charts
     (sq : IsPullback g'.hom f'.hom f.hom g.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] (f_lft : IsLocallyOfFiniteType B S hS f.hom)
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (f_lft : IsLocallyOfFiniteType B S hS f.hom)
     (alg : ∀ (V' V : BigFppfOver B S hS) (a : yoneda.obj V' ⟶ Y'.obj) (b : yoneda.obj V ⟶ Y.obj)
       (β : V' ⟶ V),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) 𝐓).presheaf a →
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) 𝐓).presheaf b →
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) 𝐓).presheaf a →
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) 𝐓).presheaf b →
       yoneda.map β ≫ b = a ≫ g.hom → ∀ v' : 𝐓.obj V',
         letI := ((𝐓.map β).residueFieldMap v').hom.toAlgebra
         Algebra.IsAlgebraic ((𝐓.obj V).residueField (𝐓.map β v')) ((𝐓.obj V').residueField v')) :
@@ -351,7 +353,7 @@ transcendence degree of `y'/g(y')` is `0` (Stacks 04NM). Then the relative weak 
 @[stacks 0CV3]
 theorem relativeWeaklyAssociatedPoints_modulePullback_eq_preimage
     (sq : IsPullback g'.hom f'.hom f.hom g.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] (f_lft : IsLocallyOfFiniteType B S hS f.hom)
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (f_lft : IsLocallyOfFiniteType B S hS f.hom)
     (g_trdeg : ∀ y' : points B S hS Y'.obj, HasTranscendenceDegreeAt B S hS g.hom y' 0) :
     relativeWeaklyAssociatedPoints B S hS f' ((modulePullback B S hS g').obj F) =
       pointsMap B S hS X'.obj g'.hom ⁻¹' relativeWeaklyAssociatedPoints B S hS f F := by
@@ -382,14 +384,14 @@ quasi-coherent `𝒪_X`-module `F`, the relative weak assassin of `(g')^*F` alon
 image under `|g'|` of the relative weak assassin of `F` along `f`. -/
 theorem relativeWeaklyAssociatedPoints_modulePullback_eq_preimage_of_isLocallyQuasiFinite
     (sq : IsPullback g'.hom f'.hom f.hom g.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] (f_lft : IsLocallyOfFiniteType B S hS f.hom)
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (f_lft : IsLocallyOfFiniteType B S hS f.hom)
     (g_lqf : IsLocallyQuasiFinite B S hS g.hom) :
     relativeWeaklyAssociatedPoints B S hS f' ((modulePullback B S hS g').obj F) =
       pointsMap B S hS X'.obj g'.hom ⁻¹' relativeWeaklyAssociatedPoints B S hS f F := by
   refine relativeWeaklyAssociatedPoints_modulePullback_eq_preimage_of_isAlgebraic_charts B S hS
     sq F f_lft fun V' V a b β a_et b_et comm v' ↦ ?_
   obtain ⟨-, hqf⟩ := g_lqf V' V a b β a_et b_et comm
-  have : LocallyQuasiFinite (𝐓.map β) := hqf
+  have : AlgebraicGeometry.LocallyQuasiFinite (𝐓.map β) := hqf
   let := ((𝐓.map β).residueFieldMap v').hom.toAlgebra
   have := residueField_finite_of_locallyQuasiFinite (𝐓.map β) v'
   exact Algebra.IsAlgebraic.of_finite _ _
@@ -397,3 +399,4 @@ theorem relativeWeaklyAssociatedPoints_modulePullback_eq_preimage_of_isLocallyQu
 end AlgebraicGeometry.Space
 
 end
+end Stacks

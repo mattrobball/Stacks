@@ -31,6 +31,7 @@ The comparison map agrees with the composite identification
 `IsBaseChange.tensorEquiv` for the pushout and whose outer steps are `TensorProduct.comm`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -38,6 +39,7 @@ open TensorProduct
 universe u
 
 namespace Algebra.IsPushout
+open scoped _root_.Algebra _root_.Algebra.IsPushout
 
 variable {R S R' S' : Type*} [CommRing R] [CommRing S] [CommRing R'] [CommRing S']
   [Algebra R S] [Algebra R R'] [Algebra S S'] [Algebra R' S'] [Algebra R S']
@@ -94,3 +96,4 @@ theorem isBaseChange_restrictScalars (ℓ : M →ₗ[S] N) (hℓ : IsBaseChange 
 end Algebra.IsPushout
 
 end
+end Stacks

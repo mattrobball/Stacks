@@ -101,7 +101,7 @@ summand, so the degree-`n` component of the image of a polynomial sees only its 
 homogeneous component. -/
 theorem isQuasiRegular_of_basisTcomp (f : Fin c → R)
     (b : ∀ k : ℕ, Module.Basis {d : Fin c →₀ ℕ | d.degree = k} (qrRbar f) (Tcomp R f k)) :
-    _root_.RingTheory.Sequence.IsQuasiRegular R (List.ofFn f) := by
+    Sequence.IsQuasiRegular R (List.ofFn f) := by
   have hcomp : ∀ (p : MvPolynomial (Fin c) (qrRbar f)), associatedGradedMap f p = 0 →
       ∀ k : ℕ, MvPolynomial.homogeneousComponent k p = 0 := by
     intro p hp k
@@ -237,7 +237,7 @@ theorem tcompEquiv_smul (r : qrRbar P.f) (x : Tcomp R P.f n) :
 of the ideal, for a quasi-regular generating sequence. -/
 @[ega "IV 16.9.3" "(i)", sga "1 II 4.14" "(ii)"]
 noncomputable def basis
-    (hqr : _root_.RingTheory.Sequence.IsQuasiRegular R (List.ofFn P.f)) :
+    (hqr : Sequence.IsQuasiRegular R (List.ofFn P.f)) :
     Module.Basis {d : Fin c →₀ ℕ | d.degree = n} S N :=
   Stacks.SemilinearTransport.basisOfAddEquiv P.ringEquiv P.tcompEquiv P.tcompEquiv_smul
     (basisTcomp P.f (bijective_associatedGradedMap_of_isQuasiRegular P.f hqr) n)
@@ -265,7 +265,7 @@ variable {S : Type*} [CommRing S] {N : Type*} [AddCommGroup N] [Module S N]
 indexed by the generating sequence itself. -/
 @[ega "IV 16.9.3" "(i), special case"]
 noncomputable def basisOne
-    (hqr : _root_.RingTheory.Sequence.IsQuasiRegular R (List.ofFn P.f)) :
+    (hqr : Sequence.IsQuasiRegular R (List.ofFn P.f)) :
     Module.Basis (Fin c) S N :=
   Stacks.SemilinearTransport.basisOfAddEquiv P.ringEquiv P.tcompEquiv P.tcompEquiv_smul
     (basisGeneratorClass P.f
@@ -275,7 +275,7 @@ include P in
 /-- The degree-one piece of a presentation by a quasi-regular sequence is a finite
 `S`-module. -/
 theorem finite_of_presentationOne
-    (hqr : _root_.RingTheory.Sequence.IsQuasiRegular R (List.ofFn P.f)) : Module.Finite S N :=
+    (hqr : Sequence.IsQuasiRegular R (List.ofFn P.f)) : Module.Finite S N :=
   Module.Finite.of_basis (basisOne P hqr)
 
 end GradedPresentation

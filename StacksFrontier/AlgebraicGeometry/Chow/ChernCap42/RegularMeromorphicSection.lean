@@ -42,14 +42,14 @@ namespace Stacks.ChernCap42
 
 /-- On an integral scheme every nonzero germ of a meromorphic function is a unit. -/
 @[ega "IV 20.1.8" "special case"]
-theorem isUnit_of_ne_zero_stalk_totalQuotientSheaf (X : Scheme.{u}) [IsIntegral X] (x : X)
-    {r : ↑(X.totalQuotientSheaf.presheaf.stalk x)} (hr : r ≠ 0) : IsUnit r := by
-  let _ : Algebra ↑(X.presheaf.stalk x) ↑(X.totalQuotientSheaf.presheaf.stalk x) :=
+theorem isUnit_of_ne_zero_stalk_totalQuotientSheaf (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (x : X)
+    {r : ↑((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.stalk x)} (hr : r ≠ 0) : IsUnit r := by
+  let _ : Algebra ↑(X.presheaf.stalk x) ↑((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.stalk x) :=
     ((TopCat.Presheaf.stalkFunctor CommRingCat x).map
-      X.toTotalQuotientSheaf.hom).hom.toAlgebra
-  have _ : IsFractionRing ↑(X.presheaf.stalk x) ↑(X.totalQuotientSheaf.presheaf.stalk x) :=
-    stalk_totalQuotientSheaf_isFractionRing_of_weaklyAssociated X
-      (le_of_eq (weaklyAssociatedPointsOfScheme_eq_genericPoints X))
+      (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom).hom.toAlgebra
+  have _ : IsFractionRing ↑(X.presheaf.stalk x) ↑((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.stalk x) :=
+    AlgebraicGeometry.stalk_totalQuotientSheaf_isFractionRing_of_weaklyAssociated X
+      (le_of_eq (AlgebraicGeometry.weaklyAssociatedPointsOfScheme_eq_genericPoints X))
       (fun U _ => Stacks.Divisors.finite_irreducibleComponents_opens X U) x
   obtain ⟨b, hb⟩ :=
     (@Field.toIsField _ (IsFractionRing.toField ↑(X.presheaf.stalk x))).mul_inv_cancel hr
@@ -59,12 +59,12 @@ theorem isUnit_of_ne_zero_stalk_totalQuotientSheaf (X : Scheme.{u}) [IsIntegral 
 action of the sheaf of meromorphic functions. -/
 private theorem unitHomEquiv_symm_val_app_apply {X : Scheme.{u}} (L : X.Modules)
     (σ : AlgebraicGeometry.MeromorphicSection X.sheaf L) (V : (Opens X)ᵒᵖ)
-    (z : ↑((Stacks.Sheaves.Differentials.ringSheaf (totalQuotientSheaf X.sheaf)).obj.obj V)) :
+    (z : ↑((Stacks.Sheaves.Differentials.ringSheaf (AlgebraicGeometry.totalQuotientSheaf X.sheaf)).obj.obj V)) :
     (((AlgebraicGeometry.meromorphicSectionSheaf X.sheaf L).unitHomEquiv.symm σ).val.app V).hom z =
       z • σ.eval V := rfl
 
 /-- On an integral scheme a meromorphic section with nowhere vanishing germs is regular. -/
-theorem isRegularMeromorphicSection_of_germ_ne_zero (X : Scheme.{u}) [IsIntegral X]
+theorem isRegularMeromorphicSection_of_germ_ne_zero (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (L : X.Modules) (σ : AlgebraicGeometry.MeromorphicSection X.sheaf L)
     (hσ : ∀ x : X, Stacks.ModuleStalk.germ
       (AlgebraicGeometry.meromorphicSectionSheaf X.sheaf L).val ⊤ x trivial
@@ -73,7 +73,7 @@ theorem isRegularMeromorphicSection_of_germ_ne_zero (X : Scheme.{u}) [IsIntegral
   refine CategoryTheory.SheafOfModules.mono_of_forall_app_injective _ fun V z z' hzz' => ?_
   have hz := (unitHomEquiv_symm_val_app_apply L σ V z).symm.trans
     (hzz'.trans (unitHomEquiv_symm_val_app_apply L σ V z'))
-  refine TopCat.Presheaf.section_ext X.totalQuotientSheaf V.unop z z' fun x hx => ?_
+  refine TopCat.Presheaf.section_ext (AlgebraicGeometry.Scheme.totalQuotientSheaf X) V.unop z z' fun x hx => ?_
   have hsec : Stacks.ModuleStalk.res
       (AlgebraicGeometry.meromorphicSectionSheaf X.sheaf L).val (le_top (a := V.unop))
         (σ.eval (op ⊤)) = σ.eval V :=
@@ -85,11 +85,11 @@ theorem isRegularMeromorphicSection_of_germ_ne_zero (X : Scheme.{u}) [IsIntegral
           (σ.eval (op ⊤)) := by
     rw [← hsec]
     exact Stacks.ModuleStalk.germ_res _ le_top hx _
-  have hgs : ∀ w : ↑((Stacks.Sheaves.Differentials.ringSheaf (totalQuotientSheaf X.sheaf)).obj.obj
+  have hgs : ∀ w : ↑((Stacks.Sheaves.Differentials.ringSheaf (AlgebraicGeometry.totalQuotientSheaf X.sheaf)).obj.obj
     V),
       Stacks.ModuleStalk.germ (AlgebraicGeometry.meromorphicSectionSheaf X.sheaf L).val
           V.unop x hx (w • σ.eval V) =
-        X.totalQuotientSheaf.presheaf.germ V.unop x hx w •
+        (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.germ V.unop x hx w •
           Stacks.ModuleStalk.germ (AlgebraicGeometry.meromorphicSectionSheaf X.sheaf L).val
             V.unop x hx (σ.eval V) :=
     fun w => Stacks.ModuleStalk.presheafGerm_smul _ hx w _
@@ -105,7 +105,7 @@ theorem isRegularMeromorphicSection_of_germ_ne_zero (X : Scheme.{u}) [IsIntegral
 
 /-- On an integral scheme the canonical meromorphic image of a nonzero global section of an
 invertible module is a regular meromorphic section. -/
-theorem isRegularMeromorphicSection_of_ne_zero (X : Scheme.{u}) [IsIntegral X]
+theorem isRegularMeromorphicSection_of_ne_zero (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : Γ(L, ⊤)) (hs : s ≠ 0) :

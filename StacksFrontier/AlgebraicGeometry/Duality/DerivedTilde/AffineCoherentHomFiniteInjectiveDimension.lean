@@ -73,14 +73,16 @@ Noetherian hypothesis enters ([Stacks, Tag 0A6I]).
 * [Stacks Project, Tag 08I0](https://stacks.math.columbia.edu/tag/08I0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-  TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
+  _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.AffineExt
+open scoped _root_.AlgebraicGeometry
 
 -- Standard model only: `AlgebraicGeometry.AffineExt.cohomologySheaf`,
 --   `AlgebraicGeometry.AffineExt.localizedExt`, `Stacks.SheafOfModules.derivedSheafHom`.
@@ -122,9 +124,9 @@ injective amplitude in `[a, b]` over `R_f` ([Stacks, Tag 0A6I]). -/
 theorem isLE_affineDerivedSheafHom_of_isGE_of_hasInjectiveAmplitude [IsNoetherianRing R]
     (Z L : DerivedCategory (ModuleCat.{u} R)) (p a b : ℤ) (hZ : Z.IsGE p)
     (hL : StacksDraft.InjectiveDimension.HasInjectiveAmplitude L a b) :
-    (((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj
-        (op ((tilde.functor R).mapDerivedCategory.obj Z))).obj
-      ((tilde.functor R).mapDerivedCategory.obj L)).IsLE (b - p) := by
+    (((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj
+        (op ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj Z))).obj
+      ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj L)).IsLE (b - p) := by
   rw [DerivedCategory.isLE_iff]
   intro i hi
   refine isZero_cohomologySheaf_of_forall_localizedExt_eq_zero R Z L i (fun g α => ?_)
@@ -135,6 +137,7 @@ theorem isLE_affineDerivedSheafHom_of_isGE_of_hasInjectiveAmplitude [IsNoetheria
 end AlgebraicGeometry.AffineExt
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 -- Standard model only: `StacksDraft.DerivedHom.derivedHomAdjunction`,
 --   `Stacks.SheafOfModules.derivedSheafHom`.
@@ -194,7 +197,7 @@ theorem isIso_affineDerivedTildeHomComparison_of_finite_homology (R : CommRingCa
   obtain ⟨δ, hMT⟩ := StacksDraft.DerivedHom.exists_distinguished_derivedHom
     (StacksDraft.DerivedHom.derivedHomAdjunction (R := R)) L T hT
   obtain ⟨δ', hST⟩ := Stacks.SheafOfModules.exists_distinguished_derivedSheafHom_first
-    (Spec R).sheaf ((tildeDer R).obj L)
+    (AlgebraicGeometry.Spec R).sheaf ((tildeDer R).obj L)
     ((tildeDer R).mapTriangle.obj T)
     ((tildeDer R).map_distinguished T hT)
   -- both error terms vanish in degrees `n` and `n + 1`
@@ -207,14 +210,14 @@ theorem isIso_affineDerivedTildeHomComparison_of_finite_homology (R : CommRingCa
       ((StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).hom.obj
         (op T.obj₃, L))).IsLE (n - 1) := by
     have := hmod
-    exact Stacks.Homology.isLE_mapDerivedCategory_obj (tilde.functor R) _ (n - 1)
-  have hsheaf : (((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj
+    exact Stacks.Homology.isLE_mapDerivedCategory_obj (AlgebraicGeometry.tilde.functor R) _ (n - 1)
+  have hsheaf : (((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj
       (op ((tildeDer R).obj T.obj₃))).obj
       ((tildeDer R).obj L)).IsLE (n - 1) :=
     hc ▸ AffineExt.isLE_affineDerivedSheafHom_of_isGE_of_hasInjectiveAmplitude R T.obj₃ L
       c a b inferInstance hab
   -- so in degree `n` the two triangles identify `K` with `τ^{<c}K` on both sides
-  have h1 : IsIso ((DerivedCategory.homologyFunctor (Spec R).Modules n).map
+  have h1 : IsIso ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).map
       ((tildeDer R).map
         ((StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).hom.map
           (X := (op K, L)) (Y := (op T.obj₁, L)) (T.mor₁.op, 𝟙 L)))) :=
@@ -225,31 +228,31 @@ theorem isIso_affineDerivedTildeHomComparison_of_finite_homology (R : CommRingCa
         ((StacksDraft.DerivedHom.derivedHomFunctor
           (StacksDraft.DerivedHom.derivedHomAdjunction (R := R)) L).map T.mor₁.op) δ))
       ((tildeDer R).map_distinguished _ hMT) n (n - 1) hmod' (by omega)
-  have h2 : IsIso ((DerivedCategory.homologyFunctor (Spec R).Modules n).map
+  have h2 : IsIso ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).map
       (affineDerivedTildeHomComparison R T.obj₁ L)) := by
     have := hγ
     exact CategoryTheory.Functor.map_isIso _ _
-  have h3 : IsIso ((DerivedCategory.homologyFunctor (Spec R).Modules n).map
-      (((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).map
+  have h3 : IsIso ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).map
+      (((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).map
         ((tildeDer R).map T.mor₁).op).app
           ((tildeDer R).obj L))) :=
     DerivedCategory.isIso_homologyMap_mor₂_of_isLE₁ (Triangle.mk
-      (((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).flip.obj
+      (((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).flip.obj
         ((tildeDer R).obj L)).map
           ((tildeDer R).mapTriangle.obj T).mor₂.op)
-      (((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).flip.obj
+      (((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).flip.obj
         ((tildeDer R).obj L)).map
           ((tildeDer R).mapTriangle.obj T).mor₁.op) δ')
       hST n (n - 1) hsheaf (by omega)
   -- and the comparison is a morphism of triangles
-  have key := congrArg (DerivedCategory.homologyFunctor (Spec R).Modules n).map
+  have key := congrArg (DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).map
     (affineDerivedTildeHomComparison_natural_left R (K := K) (K' := T.obj₁) T.mor₁ L)
   rw (transparency := .default) [Functor.map_comp, Functor.map_comp] at key
-  have h12 : IsIso ((DerivedCategory.homologyFunctor (Spec R).Modules n).map
+  have h12 : IsIso ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).map
       ((tildeDer R).map
         ((StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).hom.map
           (X := (op K, L)) (Y := (op T.obj₁, L)) (T.mor₁.op, 𝟙 L))) ≫
-      (DerivedCategory.homologyFunctor (Spec R).Modules n).map
+      (DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).map
         (affineDerivedTildeHomComparison R T.obj₁ L)) := IsIso.comp_isIso' h1 h2
   -- the two instance arguments are supplied explicitly: the two spellings of the sheaf category
   -- agree only up to unfolding, so instance synthesis does not see `h3` and `h12`
@@ -258,3 +261,4 @@ theorem isIso_affineDerivedTildeHomComparison_of_finite_homology (R : CommRingCa
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -49,9 +49,10 @@ precoverages, Stacks 022C.
 * [Stacks Project, Tag 0ETK](https://stacks.math.columbia.edu/tag/0ETK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u v
 
@@ -74,7 +75,7 @@ public theorem isVCovering_of_mem_fpqcPrecoverage {T : Scheme.{u}} {I : Type v}
   obtain ⟨V, hfin, ⟨φ⟩⟩ := hrefine U.ι
   obtain ⟨J, ⟨e⟩⟩ := Small.equiv_small.{u} (α := V.I₀)
   have : Finite V.I₀ := hfin
-  let W : U.toScheme.AffineCover.{u} (@Flat.{u}) := V.reindex e.symm
+  let W : U.toScheme.AffineCover.{u} (@Flat.{u}) := (AlgebraicGeometry.Scheme.AffineCover.reindex V e.symm)
   have hWfin : Finite W.I₀ := Finite.of_equiv V.I₀ e
   refine ⟨W.cover.toPreZeroHypercover, hWfin, fun j ↦ inferInstanceAs (IsAffine (Spec (W.X j))),
     isStandardVCovering_of_flat_affineCover W, ⟨?_⟩⟩
@@ -133,3 +134,4 @@ public theorem isVCovering_of_mem_zariskiPrecoverage {T : Scheme.{u}} {I : Type 
 end AlgebraicGeometry
 
 end
+end Stacks

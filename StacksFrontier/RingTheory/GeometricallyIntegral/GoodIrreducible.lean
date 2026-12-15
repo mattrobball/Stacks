@@ -91,15 +91,17 @@ is proved, and the statements about Stacks 055B remain conditional on the other 
 * [Stacks Project, Tag 05DY](https://stacks.math.columbia.edu/tag/05DY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open PrimeSpectrum Topology
+open _root_.PrimeSpectrum _root_.Topology
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 section Fibre
 
@@ -234,7 +236,7 @@ theorem exists_ne_zero_forall_not_mem_geometricallyIrreducibleFibreLocus_of_free
     fun _ => isConstructible_comap_image hfp isConstructible_basicOpen
   have key : ∀ x : E ⊗[D] T, ¬ IsNilpotent x → ∃ h : E, h ≠ 0 ∧ ∀ q : PrimeSpectrum E,
       h ∉ q.asIdeal → ¬ IsNilpotent ((1 : q.asIdeal.ResidueField) ⊗ₜ[E] x) := fun x hx => by
-    obtain ⟨h, h0, hsub⟩ := exists_ne_zero_basicOpen_subset_of_isConstructible (hcon x)
+    obtain ⟨h, h0, hsub⟩ := Stacks.PrimeSpectrum.exists_ne_zero_basicOpen_subset_of_isConstructible (hcon x)
       (bot_mem_comap_image_basicOpen_of_free hx)
     refine ⟨h, h0, fun q hq => ?_⟩
     obtain ⟨P, hP, hPq⟩ := hsub ((mem_basicOpen h q).mpr hq)
@@ -247,8 +249,8 @@ theorem exists_ne_zero_forall_not_mem_geometricallyIrreducibleFibreLocus_of_free
   obtain ⟨n, hn⟩ := hab
   have hprod : ((1 : q.asIdeal.ResidueField) ⊗ₜ[E] a) *
       ((1 : q.asIdeal.ResidueField) ⊗ₜ[E] b) ∈ nilradical _ := by
-    rw [TensorProduct.tmul_mul_tmul, one_mul, mem_nilradical]
-    exact ⟨n, by rw [TensorProduct.tmul_pow, one_pow, hn, _root_.TensorProduct.tmul_zero]⟩
+    rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul, mem_nilradical]
+    exact ⟨n, by rw [Algebra.TensorProduct.tmul_pow, one_pow, hn, _root_.TensorProduct.tmul_zero]⟩
   rcases hirr.mem_or_mem hprod with hmem | hmem
   · exact h₁q q (fun hh => hq (q.asIdeal.mul_mem_right _ hh)) (mem_nilradical.mp hmem)
   · exact h₂q q (fun hh => hq (q.asIdeal.mul_mem_left _ hh)) (mem_nilradical.mp hmem)
@@ -286,7 +288,7 @@ theorem exists_ne_zero_disjoint_geometricallyIrreducibleFibreLocus_of_not_irredu
   have hK' : ¬ (nilradical (K ⊗[D] T)).IsPrime := by
     rw [← PrimeSpectrum.irreducibleSpace_iff_isPrime_nilradical]
     exact fun h => hK ((irreducibleSpace_primeSpectrum_congr
-      (TensorProduct.comm D T K).toRingEquiv).mpr h)
+      (Algebra.TensorProduct.comm D T K).toRingEquiv).mpr h)
   -- the witnesses, and the finite set of elements of `K` they involve
   obtain ⟨c, hwit⟩ : ∃ c : Finset K, Subsingleton (K ⊗[D] T) ∨
       ∃ (x y : K ⊗[D] T) (s t : Finset (K × T)), ¬ IsNilpotent x ∧ ¬ IsNilpotent y ∧
@@ -433,3 +435,4 @@ theorem projective_of_geometricallyIntegral_fibres_of_isConstructible_halves
 end Algebra
 
 end
+end Stacks

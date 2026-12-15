@@ -27,11 +27,13 @@ projection `prod.lift t s`.
   presents the base change of the diagonal of its target along `prod.map q q`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
 /-- A morphism property which is stable under composition and under base change is stable
 under binary products of morphisms: if `P f` and `P g`, then `P (prod.map f g)`. -/
@@ -123,3 +125,4 @@ theorem isPullback_diagonal_prod_of_kernelPair {C : Type*} [Category* C]
 end CategoryTheory.Limits
 
 end
+end Stacks

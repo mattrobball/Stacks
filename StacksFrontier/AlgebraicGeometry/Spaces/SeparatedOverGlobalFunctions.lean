@@ -84,25 +84,27 @@ morphisms inducing a surjection on global functions, the content of Stacks 07V4.
 * [Stacks Project, Tag 03H4](https://stacks.math.columbia.edu/tag/03H4)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.CohomologyVanishingSituation.instCommRingGlobalFunctions
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace CohomologyVanishingSituation
 
 variable (T : CohomologyVanishingSituation.{u, u})
-    (V : BigFppfOver T.site (⊤_ Scheme.{u}) T.containsTerminal)
-    [IsAffine ((BigFppfOver.toScheme T.site (⊤_ Scheme.{u}) T.containsTerminal).obj V)]
-    (e : Γ((BigFppfOver.toScheme T.site (⊤_ Scheme.{u}) T.containsTerminal).obj V, ⊤) ≃+*
+    (V : BigFppfOver T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal).obj V)]
+    (e : Γ((BigFppfOver.toScheme T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal).obj V, ⊤) ≃+*
       T.globalFunctions)
 
 /-- **Stacks 07V5.** In the situation of Stacks 07UY, over an arbitrary base scheme `S`, the
@@ -117,7 +119,7 @@ the statement is then
 `AlgebraicGeometry.Space.isSeparated_of_surjective_pullbackToGlobalFunctions`. -/
 @[stacks 07V5]
 theorem isSeparated_toSpecGlobalFunctionsOverIntegers :
-    IsSeparated T.site (⊤_ Scheme.{u}) T.containsTerminal
+    IsSeparated T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal
       (toSpecGlobalFunctionsOverIntegers T V e).hom :=
   isSeparated_of_surjective_pullbackToGlobalFunctions T.containsTerminal
     T.surjective_sectionsMap_spaceOverIntegers T.isQuasiCompactSpace_spaceOverIntegers
@@ -133,15 +135,15 @@ theorem isAbsolutelySeparated :
     IsAbsolutelySeparated T.site T.base T.containsBase T.containsTerminal T.space.obj := by
   let M := T.modelOverIntegers
   let V₀ := T.specA
-  have : IsAffine ((BigFppfOver.toScheme T.site (⊤_ Scheme.{u}) T.containsTerminal).obj V₀) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal).obj V₀) :=
     isAffine_toScheme_obj_specGlobalFunctions _ _ _ _ _ _
-  let e₀ : Γ((BigFppfOver.toScheme T.site (⊤_ Scheme.{u}) T.containsTerminal).obj V₀, ⊤) ≃+*
+  let e₀ : Γ((BigFppfOver.toScheme T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal).obj V₀, ⊤) ≃+*
       T.globalFunctions :=
-    ((Scheme.ΓSpecIso M.ring).commRingCatIsoToRingEquiv.trans M.equiv).trans
+    ((AlgebraicGeometry.Scheme.ΓSpecIso M.ring).commRingCatIsoToRingEquiv.trans M.equiv).trans
       T.spaceOverIntegersGlobalFunctionsEquiv
   exact (isAbsolutelySeparated_viewOverIntegers_iff T.site T.base T.containsBase
       T.containsTerminal T.space.obj).1
-    (isAbsolutelySeparated_of_isSeparated_to_affine T.site (⊤_ Scheme.{u}) T.containsTerminal
+    (isAbsolutelySeparated_of_isSeparated_to_affine T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal
       T.containsTerminal V₀ inferInstance (toSpecGlobalFunctionsOverIntegers T V₀ e₀).hom
       (isSeparated_toSpecGlobalFunctionsOverIntegers T V₀ e₀))
 
@@ -150,3 +152,4 @@ end CohomologyVanishingSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

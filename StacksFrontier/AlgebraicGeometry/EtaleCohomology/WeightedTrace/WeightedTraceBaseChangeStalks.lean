@@ -47,21 +47,23 @@ geometric points.
 * [Stacks Project, Tag 0F5F](https://stacks.math.columbia.edu/tag/0F5F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped DirectSum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.DirectSum
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Transport
 
 /-- Moving a germ across the identification of the stalks at two geometric points with the same
 residue field and equal structure morphisms. -/
-public theorem etaleGerm_eqToHom (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (r : Type u) [Field r] [IsAlgClosed r] {m m' : Spec (.of r) ⟶ S} (hm : m = m')
+public theorem etaleGerm_eqToHom (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (r : Type u) [Field r] [IsAlgClosed r] {m m' : AlgebraicGeometry.Spec (.of r) ⟶ S} (hm : m = m')
     (P : (SmallEtale B S hS)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v})
     (W : SmallEtale B S hS)
     (q : (geometricPointFiber B S hS ⟨r, m⟩).obj W)
@@ -82,7 +84,7 @@ end Transport
 section Criterion
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- **The summandwise criterion for the weighted trace behaviour on geometric stalks.** A
 morphism `τ : f_! f^{-1}F ⟶ F` has the behaviour on geometric stalks which characterises the
@@ -149,7 +151,7 @@ public theorem fiberPointBaseChange_weight (sq : IsPullback p f' f g) (w : X.obj
       w ((fiberPointBaseChange B p f' f g sq t x).val default) := by
   change w ((B.inclusion.map p) (x.val default)) =
     w ((x.val ≫ B.inclusion.map p) default)
-  rw [Scheme.Hom.comp_apply]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 /-- The base-change comparison of the two direct sums of stalks of Stacks 0F5J carries the
 summand indexed by the image in the geometric fibre of `f` of a point `x` of the geometric fibre
@@ -203,3 +205,4 @@ end BaseChange
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

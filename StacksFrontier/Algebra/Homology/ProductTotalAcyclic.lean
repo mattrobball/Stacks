@@ -47,6 +47,7 @@ invariant, with the step function extracted by `choose`, as in the proof of Stac
 `StacksFrontier/Algebra/Homology/AbelianGroupComplexResolutions.lean`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -54,6 +55,7 @@ open CategoryTheory
 universe u
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 variable {K : HomologicalComplex₂ AddCommGrpCat.{u} (ComplexShape.up ℕ) (ComplexShape.up ℤ)}
 
@@ -119,14 +121,14 @@ variable (K) in
 cocycle `x` is the horizontal image of the vertical boundary of `a`, up to the sign `(-1)^p`.
 The degree in which the identity is read is quantified over; it is determined by the equation
 `p + e = n + 1`. -/
-private def Carried (n : ℤ) (x : K.productTotalX (n + 1)) (p : ℕ)
+private def Carried (n : ℤ) (x : (productTotalX K (n + 1))) (p : ℕ)
     (a : (K.X p).X (n - (p : ℤ))) : Prop :=
   ∀ (e : ℤ) (he : (p : ℤ) + e = n + 1),
     (K.d p (p + 1)).f e (x ⟨(p, e), he⟩) =
       ((-1 : ℤ) ^ p) • (K.d p (p + 1)).f e ((K.X p).d (n - (p : ℤ)) e a)
 
-variable (hK : ∀ p : ℕ, (K.X p).Acyclic) (n : ℤ) (x : K.productTotalX (n + 1))
-  (hx : K.productTotalD (n + 1) x = 0)
+variable (hK : ∀ p : ℕ, (K.X p).Acyclic) (n : ℤ) (x : (productTotalX K (n + 1)))
+  (hx : (productTotalD K (n + 1) x) = 0)
 
 include hK hx in
 /-- The first component of a primitive: it exists because the top component of the cocycle is a
@@ -140,8 +142,8 @@ private lemma carried_base :
   have hcocycle : (K.X 0).d (n + 1 - ((0 : ℕ) : ℤ)) (n + 2 - ((0 : ℕ) : ℤ))
       (x ⟨(0, n + 1 - ((0 : ℕ) : ℤ)), by push_cast; ring⟩) = 0 := by
     have h := congrFun hx ⟨(0, n + 2 - ((0 : ℕ) : ℤ)), by push_cast; ring⟩
-    rw [K.productTotalD_apply_zero_left (n + 1) x (n + 2 - ((0 : ℕ) : ℤ))
-      (n + 1 - ((0 : ℕ) : ℤ)) (by ring) (by push_cast; ring) (by push_cast; ring)] at h
+    rw [(productTotalD_apply_zero_left K (n + 1) x (n + 2 - ((0 : ℕ) : ℤ))
+      (n + 1 - ((0 : ℕ) : ℤ)) (by ring) (by push_cast; ring) (by push_cast; ring))] at h
     exact h
   obtain ⟨a, ha⟩ := column_exact hK 0 (n - ((0 : ℕ) : ℤ)) (n + 1 - ((0 : ℕ) : ℤ))
     (n + 2 - ((0 : ℕ) : ℤ)) (by ring) (by ring) _ hcocycle
@@ -163,8 +165,8 @@ private lemma carried_step (p : ℕ) (a : (K.X p).X (n - (p : ℤ))) (ha : Carri
       ((-1 : ℤ) ^ (p + 1)) • (K.X (p + 1)).d (n - (p : ℤ)) (n + 1 - (p : ℤ))
         (x ⟨(p + 1, n - (p : ℤ)), by push_cast; ring⟩) = 0 := by
     have h := congrFun hx ⟨(p + 1, n + 1 - (p : ℤ)), by push_cast; ring⟩
-    rw [K.productTotalD_apply_succ (n + 1) x p (n + 1 - (p : ℤ)) (n - (p : ℤ))
-      (by ring) (by push_cast; ring) (by push_cast; ring)] at h
+    rw [(productTotalD_apply_succ K (n + 1) x p (n + 1 - (p : ℤ)) (n - (p : ℤ))
+      (by ring) (by push_cast; ring) (by push_cast; ring))] at h
     exact h
   -- the vertical differential of the correction `z` vanishes
   have hzv : (K.X (p + 1)).d (n - (p : ℤ)) (n + 1 - (p : ℤ))
@@ -189,27 +191,27 @@ private lemma carried_step (p : ℕ) (a : (K.X p).X (n - (p : ℤ))) (ha : Carri
 include hK hx in
 /-- A cocycle of the product total complex is a coboundary. -/
 private lemma exists_productTotal_primitive :
-    ∃ y : K.productTotalX n, K.productTotalD n y = x := by
+    ∃ y : (productTotalX K n), (productTotalD K n y) = x := by
   obtain ⟨a₀, ha₀, hI₀⟩ := carried_base hK n x hx
   choose b hb₁ hb₂ using carried_step hK n x hx
   let Y : ∀ p : ℕ, {a : (K.X p).X (n - (p : ℤ)) // Carried K n x p a} := fun p =>
     Nat.rec (motive := fun p => {a : (K.X p).X (n - (p : ℤ)) // Carried K n x p a})
       ⟨a₀, hI₀⟩ (fun p a => ⟨b p a.val a.property, hb₂ p a.val a.property⟩) p
-  let y : K.productTotalX n := fun i => ((K.X i.val.1).XIsoOfEq
+  let y : (productTotalX K n) := fun i => ((K.X i.val.1).XIsoOfEq
     (show n - (i.val.1 : ℤ) = i.val.2 by have := i.property; omega)).hom (Y i.val.1).val
   refine ⟨y, ?_⟩
   funext ⟨⟨p, q⟩, h⟩
   rcases p with _ | p
   · obtain rfl : q = n + 1 - ((0 : ℕ) : ℤ) := by push_cast at h ⊢; omega
-    rw [K.productTotalD_apply_zero_left n y (n + 1 - ((0 : ℕ) : ℤ)) (n - ((0 : ℕ) : ℤ))
-      (by ring) h (by push_cast; ring)]
+    rw [(productTotalD_apply_zero_left K n y (n + 1 - ((0 : ℕ) : ℤ)) (n - ((0 : ℕ) : ℤ))
+      (by ring) h (by push_cast; ring))]
     change (K.X 0).d (n - ((0 : ℕ) : ℤ)) (n + 1 - ((0 : ℕ) : ℤ))
       (((K.X 0).XIsoOfEq (by push_cast; ring)).hom (Y 0).val) = _
     simp only [HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom, ConcreteCategory.id_apply]
     exact ha₀
   · obtain rfl : q = n - (p : ℤ) := by push_cast at h ⊢; omega
-    rw [K.productTotalD_apply_succ n y p (n - (p : ℤ)) (n - ((p + 1 : ℕ) : ℤ))
-      (by push_cast; ring) h (by push_cast; ring)]
+    rw [(productTotalD_apply_succ K n y p (n - (p : ℤ)) (n - ((p + 1 : ℕ) : ℤ))
+      (by push_cast; ring) h (by push_cast; ring))]
     change (K.d p (p + 1)).f (n - (p : ℤ))
         (((K.X p).XIsoOfEq (by ring)).hom (Y p).val) +
       ((-1 : ℤ) ^ (p + 1)) • (K.X (p + 1)).d (n - ((p + 1 : ℕ) : ℤ)) (n - (p : ℤ))
@@ -227,19 +229,20 @@ end
 /-- **The product total complex of a double complex with acyclic columns is acyclic**, in the
 given degree. -/
 theorem exactAt_productTotal (hK : ∀ p : ℕ, (K.X p).Acyclic) (i : ℤ) :
-    K.productTotal.ExactAt i := by
+    (productTotal K).ExactAt i := by
   obtain ⟨n, rfl⟩ : ∃ n : ℤ, n + 1 = i := ⟨i - 1, by omega⟩
   rw [exactAt_succ_iff]
   intro z hz
-  have hz' : K.productTotalD (n + 1) z = 0 := by
-    rw [← K.productTotal_d (n + 1)]; exact hz
+  have hz' : (productTotalD K (n + 1) z) = 0 := by
+    rw [← (productTotal_d K (n + 1))]; exact hz
   obtain ⟨y, hy⟩ := exists_productTotal_primitive hK n z hz'
-  exact ⟨y, by rw [K.productTotal_d n]; exact hy⟩
+  exact ⟨y, by rw [(productTotal_d K n)]; exact hy⟩
 
 /-- **The product total complex of a double complex with acyclic columns is acyclic.** -/
-theorem acyclic_productTotal (hK : ∀ p : ℕ, (K.X p).Acyclic) : K.productTotal.Acyclic :=
+theorem acyclic_productTotal (hK : ∀ p : ℕ, (K.X p).Acyclic) : (productTotal K).Acyclic :=
   fun i => exactAt_productTotal hK i
 
 end HomologicalComplex₂
 
 end
+end Stacks

@@ -84,11 +84,11 @@ monomorphism. -/
 public noncomputable def kerIsLimit {M N : X.Modules} (f : M ⟶ N) :
     IsLimit (KernelFork.ofι (kerInclusion f) (kerInclusion_comp f)) :=
   KernelFork.IsLimit.ofι' _ _ fun {P} k hk ↦
-    ⟨(SheafOfModules.Submodule.ker f).factorThru k fun W x ↦
+    ⟨(SheafOfModules.Submodule.factorThru (SheafOfModules.Submodule.ker f) k) fun W x ↦
         (SheafOfModules.Submodule.mem_ker f W _).2 (by
           rw [show PresheafOfModules.Hom.app f.val W (PresheafOfModules.Hom.app k.val W x)
             = PresheafOfModules.Hom.app (k ≫ f).val W x from rfl, hk]; rfl),
-      (SheafOfModules.Submodule.ker f).factorThru_ι k _⟩
+      (SheafOfModules.Submodule.factorThru_ι (SheafOfModules.Submodule.ker f) k _)⟩
 
 /-- The subsheaf `ker f` of `M` is the categorical kernel of `f`. -/
 public noncomputable def kerIso {M N : X.Modules} (f : M ⟶ N) : kerMod f ≅ kernel f :=

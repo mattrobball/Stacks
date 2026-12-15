@@ -56,7 +56,7 @@ so that `Submodule.fg_iSup` applies with the finiteness of the index type coming
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace DirectSum
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj
   (twistSheafOfModules twistedGlobalSections)
 open scoped Stacks.GradedLocalization
 

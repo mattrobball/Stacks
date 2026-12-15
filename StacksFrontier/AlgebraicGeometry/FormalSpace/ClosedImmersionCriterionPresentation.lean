@@ -52,15 +52,17 @@ carry a morphism to `S`.
 * [Stacks Project, Tag 0AI9](https://stacks.math.columbia.edu/tag/0AI9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] sheaf_hasColimits
 
@@ -80,10 +82,10 @@ theorem exists_isPresentingRing_of_hasAffineClosedImmersionCriterion
       (_ : IsLinearTopology A A), IsPresentingRing B S hS A X := by
   classical
   obtain ⟨⟨-, I, pre, hne, hdir, D, hD, ⟨e⟩⟩, A, fmap, hf⟩ := hX
-  let Fs := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let Fs := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let Tf := BigAffineFppf.inclusion B S hS
   let G := D ⋙ Tf ⋙ Fs
-  let q : ∀ i : I, (BigAffineFppf.toScheme B S hS).obj (D.obj i) ⟶ Spec A :=
+  let q : ∀ i : I, (BigAffineFppf.toScheme B S hS).obj (D.obj i) ⟶ AlgebraicGeometry.Spec A :=
     fun i ↦ fmap.app (Tf.obj (D.obj i)) (colimit.ι G i ≫ e.inv)
   have hqcomp : ∀ ⦃i j : I⦄ (φ : i ⟶ j),
       q i = (BigAffineFppf.toScheme B S hS).map (D.map φ) ≫ q j := by
@@ -95,21 +97,21 @@ theorem exists_isPresentingRing_of_hasAffineClosedImmersionCriterion
   let Rst : I → Type u := fun i ↦ Γ((BigAffineFppf.toScheme B S hS).obj (D.obj i), ⊤)
   let τ : ∀ ⦃i j : I⦄, i ≤ j → Rst j →+* Rst i := fun {_ _} h ↦
     (((BigAffineFppf.toScheme B S hS).map (D.map (homOfLE h))).appTop).hom
-  let ρ : ∀ i : I, Γ(Spec A, ⊤) →+* Rst i := fun i ↦ ((q i).appTop).hom
-  have hτnil : ∀ ⦃i j : I⦄ (h : i ≤ j), (RingHom.ker (τ h)).LocallyNilpotent := by
+  let ρ : ∀ i : I, Γ(AlgebraicGeometry.Spec A, ⊤) →+* Rst i := fun i ↦ ((q i).appTop).hom
+  have hτnil : ∀ ⦃i j : I⦄ (h : i ≤ j), (Ideal.LocallyNilpotent (RingHom.ker (τ h))) := by
     intro i j h
-    have : IsAffine ((BigAffineFppf.toScheme B S hS).obj (D.obj j)) := (D.obj j).property
+    have : AlgebraicGeometry.IsAffine ((BigAffineFppf.toScheme B S hS).obj (D.obj j)) := (D.obj j).property
     exact locallyNilpotent_ker_appTop_of_isThickening (hD (homOfLE h))
   have hρsurj : ∀ i, Function.Surjective (ρ i) := by
     intro i
-    have : IsClosedImmersion (q i) :=
+    have : AlgebraicGeometry.IsClosedImmersion (q i) :=
       hf (D.obj i) _ (isClosedImmersionInto_colimitι B S hS D hD X e.symm i)
-    exact (IsClosedImmersion.isAffine_surjective_of_isAffine (q i)).2
-  have hρcompat : ∀ ⦃i j : I⦄ (h : i ≤ j) (x : Γ(Spec A, ⊤)), τ h (ρ j x) = ρ i x := by
+    exact (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine (q i)).2
+  have hρcompat : ∀ ⦃i j : I⦄ (h : i ≤ j) (x : Γ(AlgebraicGeometry.Spec A, ⊤)), τ h (ρ j x) = ρ i x := by
     intro i j h x
     change (((BigAffineFppf.toScheme B S hS).map (D.map (homOfLE h))).appTop).hom
         (((q j).appTop).hom x) = ((q i).appTop).hom x
-    rw [hqcomp (homOfLE h), Scheme.Hom.comp_appTop]
+    rw [hqcomp (homOfLE h), AlgebraicGeometry.Scheme.Hom.comp_appTop]
     exact (CommRingCat.comp_apply _ _ x).symm
   obtain ⟨A', hCR, hTS, hTR, hLT, π, hWA, hπsurj, hπcompat, hπker, hπbasis⟩ :=
     TopologicalRing.exists_isWeaklyAdmissible_proj_of_surjective_family hτnil hρsurj hρcompat
@@ -139,3 +141,4 @@ theorem exists_isPresentingRing_of_hasSchemeClosedImmersionCriterion
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

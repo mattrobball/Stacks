@@ -38,22 +38,24 @@ parts as the space has connected components.
 * [Stacks Project, Tag 055D](https://stacks.math.columbia.edu/tag/055D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A space partitioned into finitely many nonempty pairwise disjoint closed subsets has at
 least that many connected components: each part is clopen, hence contains the connected
 component of any of its points. -/
 private lemma natCard_le_natCard_connectedComponents_of_isClosed_partition
-    {α : Type*} {ι : Type*} [TopologicalSpace α] [Finite (ConnectedComponents α)] [Finite ι]
+    {α : Type*} {ι : Type*} [TopologicalSpace α] [Finite (_root_.ConnectedComponents α)] [Finite ι]
     (S : ι → Set α) (hclosed : ∀ i, IsClosed (S i)) (hcover : ∀ x, ∃ i, x ∈ S i)
     (hdisjoint : ∀ i j, i ≠ j → Disjoint (S i) (S j)) (hnonempty : ∀ i, (S i).Nonempty) :
-    Nat.card ι ≤ Nat.card (ConnectedComponents α) := by
+    Nat.card ι ≤ Nat.card (_root_.ConnectedComponents α) := by
   classical
   choose x hx using hnonempty
   have hclopen : ∀ i, IsClopen (S i) := by
@@ -81,8 +83,8 @@ private lemma natCard_le_natCard_connectedComponents_of_isClosed_partition
     (hsub (ConnectedComponents.coe_eq_coe'.mp hij))
 
 /-- Every fibre of a finite type morphism has finitely many connected components. -/
-private lemma finite_connectedComponents_fiber {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [QuasiCompact f] (y : Y) : Finite (ConnectedComponents (f.fiber y)) :=
+private lemma finite_connectedComponents_fiber {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (y : Y) : Finite (_root_.ConnectedComponents (f.fiber y)) :=
   have := fiber_isNoetherian f y
   TopologicalSpace.NoetherianSpace.finite_connectedComponents (f.fiber y)
 
@@ -90,18 +92,18 @@ private lemma finite_connectedComponents_fiber {X Y : Scheme.{u}} (f : X ⟶ Y)
 disjoint have disjoint traces on every fibre over some open neighbourhood of that point: the
 closed subscheme cut out by their intersection is quasi-compact over the base and misses the
 generic point, hence misses a neighbourhood of it by Stacks Tag 02NE. -/
-private theorem exists_open_fibers_disjoint_of_generic_disjoint {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [QuasiCompact f] (η : Y) (hη : IsGenericPoint η Set.univ) (A B : Set X) (hA : IsClosed A)
+private theorem exists_open_fibers_disjoint_of_generic_disjoint {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.QuasiCompact f] (η : Y) (hη : IsGenericPoint η Set.univ) (A B : Set X) (hA : IsClosed A)
     (hB : IsClosed B) (hηdisj : Disjoint (f.fiberι η ⁻¹' A) (f.fiberι η ⁻¹' B)) :
     ∃ V : Y.Opens, η ∈ V ∧
       ∀ y ∈ V, Disjoint (f.fiberι y ⁻¹' A) (f.fiberι y ⁻¹' B) := by
-  let I : X.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal ⟨A ∩ B, hA.inter hB⟩
+  let I : X.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨A ∩ B, hA.inter hB⟩
   let g : I.subscheme ⟶ Y := I.subschemeι ≫ f
   have hsupport : (I.support : Set X) = A ∩ B :=
-    Scheme.IdealSheafData.coe_support_vanishingIdeal ⟨A ∩ B, hA.inter hB⟩
+    AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal ⟨A ∩ B, hA.inter hB⟩
   have hmem : ∀ x : X, x ∈ Set.range I.subschemeι ↔ x ∈ A ∩ B := fun x => by
     rw [I.range_subschemeι, hsupport]
-  have : QuasiCompact g := quasiCompact_comp I.subschemeι f
+  have : AlgebraicGeometry.QuasiCompact g := AlgebraicGeometry.quasiCompact_comp I.subschemeι f
   have : PreirreducibleSpace Y := ⟨by simpa using hη.isIrreducible.isPreirreducible⟩
   have : IrreducibleSpace Y := ⟨⟨η⟩⟩
   have hηgp : η ∈ genericPoints Y := by
@@ -118,7 +120,7 @@ private theorem exists_open_fibers_disjoint_of_generic_disjoint {X Y : Scheme.{u
   obtain ⟨V, hηV, hpre⟩ := exists_open_nhds_disjoint_range_of_quasiCompact g η hηgp hηg
   refine ⟨V, hηV, fun y hy => Set.disjoint_left.mpr fun z hzA hzB => ?_⟩
   obtain ⟨t, ht⟩ := (hmem (f.fiberι y z)).2 ⟨hzA, hzB⟩
-  have htg : g t = y := by simpa [g] using (congrArg f ht).trans (f.apply_fiberι y z)
+  have htg : g t = y := by simpa [g] using (congrArg f ht).trans ((AlgebraicGeometry.Scheme.Hom.apply_fiberι f y z))
   have htV : t ∈ g ⁻¹ᵁ V := by
     change g t ∈ V
     rwa [htg]
@@ -127,8 +129,8 @@ private theorem exists_open_fibers_disjoint_of_generic_disjoint {X Y : Scheme.{u
 
 /-- The closed subscheme cut out by the closure of a nonempty closed subset of the generic fibre
 meets every fibre over some open neighbourhood of the generic point. -/
-private lemma exists_open_fiber_preimage_componentClosure_nonempty {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [LocallyOfFiniteType f] [QuasiCompact f] (η : Y)
+private lemma exists_open_fiber_preimage_componentClosure_nonempty {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (η : Y)
     (hη : IsGenericPoint η Set.univ) (C : Set (f.fiber η)) (hC : IsClosed C)
     (hne : C.Nonempty) :
     ∃ V : Set Y, IsOpen V ∧ η ∈ V ∧ ∀ y ∈ V,
@@ -136,14 +138,14 @@ private lemma exists_open_fiber_preimage_componentClosure_nonempty {X Y : Scheme
   obtain ⟨c, hc⟩ := hne
   rw [← componentClosureSubscheme_preimage_support f η C hC] at hc
   set I := componentClosureSubscheme f η C
-  have : IsReduced I.subscheme :=
+  have : AlgebraicGeometry.IsReduced I.subscheme :=
     Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal
       (⟨closure (f.fiberι η '' C), isClosed_closure⟩ : Closeds X)
   obtain ⟨x, hx⟩ : f.fiberι η c ∈ Set.range I.subschemeι := by
     rw [I.range_subschemeι]
     exact hc
   obtain ⟨V, hVopen, hηV, hV⟩ := componentClosure_exists_open_image f I η hη
-    ⟨x, by rw [Scheme.Hom.comp_apply, hx, f.apply_fiberι]⟩
+    ⟨x, by rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hx, (AlgebraicGeometry.Scheme.Hom.apply_fiberι f)]⟩
   refine ⟨V, hVopen, hηV, fun y hy => ?_⟩
   obtain ⟨x', hx'⟩ := hV y hy
   refine ⟨(f.fiberHomeo y).symm ⟨I.subschemeι x', by simpa using hx'⟩, ?_⟩
@@ -154,13 +156,13 @@ private lemma exists_open_fiber_preimage_componentClosure_nonempty {X Y : Scheme
 subsets, every fibre over some nonempty open subset of the base has at least that many
 connected components. -/
 @[ega "IV 9.7.1" "more general"]
-private theorem exists_open_natCard_fiber_components_ge_of_partition {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [LocallyOfFiniteType f] [QuasiCompact f] (η : Y)
+private theorem exists_open_natCard_fiber_components_ge_of_partition {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (η : Y)
     (hη : IsGenericPoint η Set.univ) {ι : Type v} [Finite ι] (C : ι → Set (f.fiber η))
     (hCclosed : ∀ i, IsClosed (C i)) (hCcover : ∀ x : f.fiber η, ∃ i, x ∈ C i)
     (hCdisjoint : ∀ i j, i ≠ j → Disjoint (C i) (C j)) (hCnonempty : ∀ i, (C i).Nonempty) :
     ∃ V : Set Y, IsOpen V ∧ V.Nonempty ∧
-      ∀ y ∈ V, Nat.card ι ≤ Nat.card (ConnectedComponents (f.fiber y)) := by
+      ∀ y ∈ V, Nat.card ι ≤ Nat.card (_root_.ConnectedComponents (f.fiber y)) := by
   classical
   let I : ι → X.IdealSheafData := fun i => componentClosureSubscheme f η (C i)
   let Z : ι → Set X := fun i => ((I i).support : Set X)
@@ -205,15 +207,15 @@ private theorem exists_open_natCard_fiber_components_ge_of_partition {X Y : Sche
 generic point, the number of connected components of the fibres is at least the number for the
 generic fibre on a nonempty open subset of the base. -/
 @[stacks 055D, ega "IV 9.7.1" "connected components"]
-theorem exists_open_natCard_connectedComponents_fiber_ge {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [QuasiCompact f] (η : Y) (hη : IsGenericPoint η Set.univ) (n : ℕ)
-    (hcomp : Nat.card (ConnectedComponents (f.fiber η)) = n) :
+theorem exists_open_natCard_connectedComponents_fiber_ge {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (η : Y) (hη : IsGenericPoint η Set.univ) (n : ℕ)
+    (hcomp : Nat.card (_root_.ConnectedComponents (f.fiber η)) = n) :
     ∃ V : Set Y, IsOpen V ∧ V.Nonempty ∧
-      ∀ y ∈ V, n ≤ Nat.card (ConnectedComponents (f.fiber y)) := by
+      ∀ y ∈ V, n ≤ Nat.card (_root_.ConnectedComponents (f.fiber y)) := by
   classical
   have := finite_connectedComponents_fiber f η
   choose rep hrep using ConnectedComponents.surjective_coe (α := f.fiber η)
-  let C : ConnectedComponents (f.fiber η) → Set (f.fiber η) := fun c => connectedComponent (rep c)
+  let C : _root_.ConnectedComponents (f.fiber η) → Set (f.fiber η) := fun c => connectedComponent (rep c)
   have hCcover : ∀ x : f.fiber η, ∃ c, x ∈ C c := by
     intro x
     refine ⟨ConnectedComponents.mk x, ?_⟩
@@ -234,3 +236,4 @@ theorem exists_open_natCard_connectedComponents_fiber_ge {X Y : Scheme.{u}} (f :
 end AlgebraicGeometry
 
 end
+end Stacks

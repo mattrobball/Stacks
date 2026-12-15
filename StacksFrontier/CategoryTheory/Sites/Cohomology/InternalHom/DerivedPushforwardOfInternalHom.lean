@@ -177,7 +177,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 namespace Stacks.Cohomology.DerivedInternalHomPushforward
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -192,11 +192,11 @@ variable {X Y : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
       (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ))]
-  (hmos : f.u.IsMorphismOfSites Y.J X.J)
+  (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
   (A : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
 
 /-! ### Stacks 07A4 with the first tensor slot fixed -/
@@ -241,10 +241,10 @@ this file. -/
 def derivedPullbackTensorSheafHomAdjunction :
     derivedPullback f ⋙
         (derivedTensorProductFunctor X.O).obj ((derivedPullback f).obj A) ⊣
-      (RingedSite.derivedSheafHomBifunctor X).obj
+      (AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj
           (op ((derivedPullback f).obj A)) ⋙ derivedPushforward f :=
   (derivedAdjunction f hmos).comp
-    (RingedSite.interfaceDerivedTensorSheafHomAdjunction X
+    (AlgebraicGeometry.RingedSite.interfaceDerivedTensorSheafHomAdjunction X
       ((derivedPullback f).obj A))
 
 /-- The composite of the tensor–internal-hom adjunction of Stacks 08J8 on the target topos with
@@ -257,8 +257,8 @@ file. -/
 def derivedTensorPullbackSheafHomAdjunction :
     (derivedTensorProductFunctor Y.O).obj A ⋙ derivedPullback f ⊣
       derivedPushforward f ⋙
-        (RingedSite.derivedSheafHomBifunctor Y).obj (op A) :=
-  (RingedSite.interfaceDerivedTensorSheafHomAdjunction Y A).comp
+        (AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y).obj (op A) :=
+  (AlgebraicGeometry.RingedSite.interfaceDerivedTensorSheafHomAdjunction Y A).comp
     (derivedAdjunction f hmos)
 
 /-- `derivedTensorPullbackSheafHomAdjunction` transported along Stacks 07A4 so that it has the
@@ -267,7 +267,7 @@ def derivedTensorPullbackSheafHomAdjunction' :
     derivedPullback f ⋙
         (derivedTensorProductFunctor X.O).obj ((derivedPullback f).obj A) ⊣
       derivedPushforward f ⋙
-        (RingedSite.derivedSheafHomBifunctor Y).obj (op A) :=
+        (AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y).obj (op A) :=
   Adjunction.ofNatIsoLeft (derivedTensorPullbackSheafHomAdjunction f hmos A)
     (derivedPullbackTensorIsoFixedSource f hmos A)
 
@@ -287,10 +287,10 @@ source topos, the second by composing them the other way round and transporting 
 monoidality of derived pullback, Stacks 07A4.  The isomorphism is the uniqueness of right
 adjoints, so it is not an unconstrained morphism between the two functors. -/
 def derivedPushforwardSheafHomIso :
-    (RingedSite.derivedSheafHomBifunctor X).obj
+    (AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj
           (op ((derivedPullback f).obj A)) ⋙ derivedPushforward f ≅
       derivedPushforward f ⋙
-        (RingedSite.derivedSheafHomBifunctor Y).obj (op A) :=
+        (AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y).obj (op A) :=
   Adjunction.rightAdjointUniq (derivedPullbackTensorSheafHomAdjunction f hmos A)
     (derivedTensorPullbackSheafHomAdjunction' f hmos A)
 
@@ -299,9 +299,9 @@ the value of `derivedPushforwardSheafHomIso`. -/
 def derivedPushforwardSheafHomObjIso
     (M : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     (derivedPushforward f).obj
-        (((RingedSite.derivedSheafHomBifunctor X).obj
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj
           (op ((derivedPullback f).obj A))).obj M) ≅
-      ((RingedSite.derivedSheafHomBifunctor Y).obj (op A)).obj
+      ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y).obj (op A)).obj
         ((derivedPushforward f).obj M) :=
   (derivedPushforwardSheafHomIso f hmos A).app M
 
@@ -310,11 +310,11 @@ theorem derivedPushforwardSheafHomObjIso_naturality
     {M M' : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
     (g : M ⟶ M') :
     (derivedPushforward f).map
-          (((RingedSite.derivedSheafHomBifunctor X).obj
+          (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj
             (op ((derivedPullback f).obj A))).map g) ≫
         (derivedPushforwardSheafHomObjIso f hmos A M').hom =
       (derivedPushforwardSheafHomObjIso f hmos A M).hom ≫
-        ((RingedSite.derivedSheafHomBifunctor Y).obj (op A)).map
+        ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y).obj (op A)).map
           ((derivedPushforward f).map g) :=
   (derivedPushforwardSheafHomIso f hmos A).hom.naturality g
 
@@ -342,7 +342,7 @@ end Stacks.Cohomology.DerivedInternalHomPushforward
 
 namespace AlgebraicGeometry.RingedSite
 
-variable (Z : RingedSite.{u, u, u})
+variable (Z : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify Z.J AddCommGrpCat.{u}]
   [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u} Z.O).Additive]
@@ -357,18 +357,18 @@ variable (Z : RingedSite.{u, u, u})
 alone**: the three-variable square `derivedCurryIso_natural` with identities in the source and
 the target.  It is the companion of `derivedCurryIso_natural_fst` and
 `derivedCurryIso_natural_thd`. -/
-theorem derivedCurryIso_natural_snd
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedCurryIso_natural_snd
     (A : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)))
     {B B' : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))}
     (v : B' ⟶ B)
     (W : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))) :
-    ((derivedSheafHomBifunctor Z).obj (op A)).map
-          (((derivedSheafHomBifunctor Z).map v.op).app W) ≫
-        (derivedCurryIso Z A B' W).hom =
-      (derivedCurryIso Z A B W).hom ≫
-        ((derivedSheafHomBifunctor Z).map
+    ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Z).obj (op A)).map
+          (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Z).map v.op).app W) ≫
+        (Stacks.AlgebraicGeometry.RingedSite.derivedCurryIso Z A B' W).hom =
+      (Stacks.AlgebraicGeometry.RingedSite.derivedCurryIso Z A B W).hom ≫
+        ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Z).map
           (((Stacks.SheafOfModules.derivedTensorProductFunctor Z).obj A).map v).op).app W := by
-  have h := derivedCurryIso_natural Z (𝟙 A) v (𝟙 W)
+  have h := Stacks.AlgebraicGeometry.RingedSite.derivedCurryIso_natural Z (𝟙 A) v (𝟙 W)
   simp only [op_id, CategoryTheory.Functor.map_id, NatTrans.id_app, Category.id_comp,
     Category.comp_id] at h
   exact h
@@ -376,29 +376,29 @@ theorem derivedCurryIso_natural_snd
 /-- The derived currying isomorphism of Stacks 08J9 read on degree-zero global
 hypercohomology is natural in the middle variable: the square `derivedCurryIso_natural_snd`
 pushed through `H⁰(C, -)`, on elements. -/
-theorem homologyGlobalSections_derivedCurryIso_naturality_snd
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.homologyGlobalSections_derivedCurryIso_naturality_snd
     (A : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)))
     {B B' : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))}
     (v : B' ⟶ B)
     (W : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)))
     (x : ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).obj
       ((derivedModuleGlobalSections Z).obj
-        (((derivedSheafHomBifunctor Z).obj (op A)).obj
-          (((derivedSheafHomBifunctor Z).obj (op B)).obj W))) : Type u)) :
+        (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Z).obj (op A)).obj
+          (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Z).obj (op B)).obj W))) : Type u)) :
     (DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
-        ((derivedModuleGlobalSections Z).map (derivedCurryIso Z A B' W).hom)
+        ((derivedModuleGlobalSections Z).map (Stacks.AlgebraicGeometry.RingedSite.derivedCurryIso Z A B' W).hom)
         ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
           ((derivedModuleGlobalSections Z).map
-            (((derivedSheafHomBifunctor Z).obj (op A)).map
-              (((derivedSheafHomBifunctor Z).map v.op).app W))) x) =
+            (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Z).obj (op A)).map
+              (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Z).map v.op).app W))) x) =
       (DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
         ((derivedModuleGlobalSections Z).map
-          (((derivedSheafHomBifunctor Z).map
+          (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Z).map
             (((Stacks.SheafOfModules.derivedTensorProductFunctor Z).obj A).map v).op).app W))
         ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
-          ((derivedModuleGlobalSections Z).map (derivedCurryIso Z A B W).hom) x) := by
-  rw [homologyGlobalSections_map_comp_apply, derivedCurryIso_natural_snd,
-    ← homologyGlobalSections_map_comp_apply]
+          ((derivedModuleGlobalSections Z).map (Stacks.AlgebraicGeometry.RingedSite.derivedCurryIso Z A B W).hom) x) := by
+  rw [Stacks.AlgebraicGeometry.RingedSite.homologyGlobalSections_map_comp_apply, Stacks.AlgebraicGeometry.RingedSite.derivedCurryIso_natural_snd,
+    ← Stacks.AlgebraicGeometry.RingedSite.homologyGlobalSections_map_comp_apply]
 
 /-- One half of the transport of `derivedCurryIso_natural_snd` to morphism groups: the
 transpose of `GS x ≫ RSheafHom(v, W)` is `GS` of the class obtained by applying the derived
@@ -406,46 +406,46 @@ internal Hom of `v` and then the derived currying isomorphism.
 
 It is the naturality of Stacks 08JA in the target variable followed by Stacks 08J9 read on
 degree-zero global hypercohomology. -/
-theorem derivedCurryHomEquiv_globalSections_homologyMap_snd
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_globalSections_homologyMap_snd
     (A : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)))
     {B B' : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))}
     (v : B' ⟶ B)
     (W : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)))
     (x : ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).obj
       ((derivedModuleGlobalSections Z).obj
-        (((derivedSheafHomBifunctor Z).obj (op A)).obj
-          (((derivedSheafHomBifunctor Z).obj (op B)).obj W))) : Type u)) :
-    derivedCurryHomEquiv Z A B' W
-        (derivedSheafHomGlobalSectionsEquiv Z A
-            (((derivedSheafHomBifunctor Z).obj (op B)).obj W) x ≫
-          ((derivedSheafHomBifunctor Z).map v.op).app W) =
-      derivedSheafHomGlobalSectionsEquiv Z
+        (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Z).obj (op A)).obj
+          (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Z).obj (op B)).obj W))) : Type u)) :
+    Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv Z A B' W
+        (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomGlobalSectionsEquiv Z A
+            (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Z).obj (op B)).obj W) x ≫
+          ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Z).map v.op).app W) =
+      Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomGlobalSectionsEquiv Z
         (((Stacks.SheafOfModules.derivedTensorProductFunctor Z).obj A).obj B') W
         ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
-          ((derivedModuleGlobalSections Z).map (derivedCurryIso Z A B' W).hom)
+          ((derivedModuleGlobalSections Z).map (Stacks.AlgebraicGeometry.RingedSite.derivedCurryIso Z A B' W).hom)
           ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
             ((derivedModuleGlobalSections Z).map
-              (((derivedSheafHomBifunctor Z).obj (op A)).map
-                (((derivedSheafHomBifunctor Z).map v.op).app W))) x)) := by
-  rw [← derivedSheafHomGlobalSectionsEquiv_naturality_target_globalMap Z
-      (((derivedSheafHomBifunctor Z).map v.op).app W) x,
-    derivedCurryHomEquiv_globalSections_homologyMap, derivedHomGlobalMap_snd_eq]
+              (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Z).obj (op A)).map
+                (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Z).map v.op).app W))) x)) := by
+  rw [← Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomGlobalSectionsEquiv_naturality_target_globalMap Z
+      (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Z).map v.op).app W) x,
+    Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_globalSections_homologyMap, Stacks.AlgebraicGeometry.RingedSite.derivedHomGlobalMap_snd_eq]
 
 /-- The other half: the naturality of Stacks 08JA in the source variable, with the induced map
 written as the one the derived internal Hom gives rather than through
 `derivedHomGlobalMap`. -/
-theorem derivedSheafHomGlobalSectionsEquiv_homologyMap_fst
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomGlobalSectionsEquiv_homologyMap_fst
     {A A' W : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))}
     (u : A' ⟶ A)
     (z : ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).obj
       ((derivedModuleGlobalSections Z).obj
-        (((derivedSheafHomBifunctor Z).obj (op A)).obj W)) : Type u)) :
-    derivedSheafHomGlobalSectionsEquiv Z A' W
+        (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Z).obj (op A)).obj W)) : Type u)) :
+    Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomGlobalSectionsEquiv Z A' W
         ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
           ((derivedModuleGlobalSections Z).map
-            (((derivedSheafHomBifunctor Z).map u.op).app W)) z) =
-      u ≫ derivedSheafHomGlobalSectionsEquiv Z A W z := by
-  rw [← derivedHomGlobalMap_fst_eq, derivedSheafHomGlobalSectionsEquiv_naturality_source]
+            (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Z).map u.op).app W)) z) =
+      u ≫ Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomGlobalSectionsEquiv Z A W z := by
+  rw [← Stacks.AlgebraicGeometry.RingedSite.derivedHomGlobalMap_fst_eq, Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomGlobalSectionsEquiv_naturality_source]
 
 /-- **Stacks 08J8 is natural in its middle object.**  For `v : B' ⟶ B` and
 `h : A ⟶ RSheafHom(B, W)`, the morphism `A ⊗^𝐋_O B' ⟶ W` matched with
@@ -457,45 +457,45 @@ out, and it is what makes the formula of this file natural in `A`.  The proof is
 source and target clauses take there: the object-level square `derivedCurryIso_natural_snd` of
 Stacks 08J9 read on degree-zero global hypercohomology, transported at both ends by the
 naturality of Stacks 08JA in its two variables. -/
-theorem derivedCurryHomEquiv_naturality_snd
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_naturality_snd
     {A B B' W : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))}
     (v : B' ⟶ B)
-    (h : A ⟶ ((derivedSheafHomBifunctor Z).obj (op B)).obj W) :
-    derivedCurryHomEquiv Z A B' W (h ≫ ((derivedSheafHomBifunctor Z).map v.op).app W) =
+    (h : A ⟶ ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Z).obj (op B)).obj W) :
+    Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv Z A B' W (h ≫ ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Z).map v.op).app W) =
       ((Stacks.SheafOfModules.derivedTensorProductFunctor Z).obj A).map v ≫
-        derivedCurryHomEquiv Z A B W h := by
-  obtain ⟨x, rfl⟩ := (derivedSheafHomGlobalSectionsEquiv Z A
-    (((derivedSheafHomBifunctor Z).obj (op B)).obj W)).surjective h
-  rw [derivedCurryHomEquiv_globalSections_homologyMap_snd,
-    homologyGlobalSections_derivedCurryIso_naturality_snd,
-    derivedSheafHomGlobalSectionsEquiv_homologyMap_fst,
-    derivedCurryHomEquiv_globalSections_homologyMap]
+        Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv Z A B W h := by
+  obtain ⟨x, rfl⟩ := (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomGlobalSectionsEquiv Z A
+    (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Z).obj (op B)).obj W)).surjective h
+  rw [Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_globalSections_homologyMap_snd,
+    Stacks.AlgebraicGeometry.RingedSite.homologyGlobalSections_derivedCurryIso_naturality_snd,
+    Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomGlobalSectionsEquiv_homologyMap_fst,
+    Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_globalSections_homologyMap]
 
 /-- `derivedCurryHomEquiv_naturality_snd` read through the inverse bijection: the transpose
 of `(K ⊗ g) ≫ φ` is the transpose of `φ` followed by `RSheafHom(g, M)`. -/
-theorem derivedCurryHomEquiv_symm_naturality_middle
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_symm_naturality_middle
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)))
     {L L' : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))}
     (g : L' ⟶ L)
     (M : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)))
     (φ : ((Stacks.SheafOfModules.derivedTensorProductFunctor Z).obj K).obj L ⟶ M) :
-    (derivedCurryHomEquiv Z K L' M).symm
+    (Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv Z K L' M).symm
         (((Stacks.SheafOfModules.derivedTensorProductFunctor Z).obj K).map g ≫ φ) =
-      (derivedCurryHomEquiv Z K L M).symm φ ≫
-        ((derivedSheafHomBifunctor Z).map g.op).app M := by
-  apply (derivedCurryHomEquiv Z K L' M).injective
-  rw [AddEquiv.apply_symm_apply, derivedCurryHomEquiv_naturality_snd,
+      (Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv Z K L M).symm φ ≫
+        ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Z).map g.op).app M := by
+  apply (Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv Z K L' M).injective
+  rw [AddEquiv.apply_symm_apply, Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_naturality_snd,
     AddEquiv.apply_symm_apply]
 
 /-- The hom-set bijection of the adjunction
 `AlgebraicGeometry.RingedSite.derivedTensorSheafHomAdjunction` of Stacks 08J8 is the inverse of
 the tensor-internal-hom bijection `derivedCurryHomEquiv`, which is how it is built. -/
-theorem derivedTensorSheafHomAdjunction_homEquiv
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedTensorSheafHomAdjunction_homEquiv
     (B K M : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)))
     (φ : ((Stacks.SheafOfModules.derivedTensorProductFunctor Z).obj K).obj B ⟶ M) :
-    (derivedTensorSheafHomAdjunction Z B).homEquiv K M φ =
-      (derivedCurryHomEquiv Z K B M).symm φ := by
-  rw [derivedTensorSheafHomAdjunction, Adjunction.mkOfHomEquiv_homEquiv, Equiv.coe_fn_mk]
+    (Stacks.AlgebraicGeometry.RingedSite.derivedTensorSheafHomAdjunction Z B).homEquiv K M φ =
+      (Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv Z K B M).symm φ := by
+  rw [Stacks.AlgebraicGeometry.RingedSite.derivedTensorSheafHomAdjunction, Adjunction.mkOfHomEquiv_homEquiv, Equiv.coe_fn_mk]
 
 /-- **Stacks 08J8 as an adjunction with a parameter**, tensoring on the second slot: the family
 `- ⊗^𝐋_O B ⊣ RSheafHom(B, -)` of `derivedTensorSheafHomAdjunction` is natural in `B`.
@@ -504,13 +504,13 @@ The naturality axiom is `derivedCurryHomEquiv_symm_naturality_middle`, i.e. the 
 Stacks 08J8 in its middle object.  It is what makes `RSheafHom(g, -)` the conjugate of
 `- ⊗^𝐋_O g`, hence what makes the right-hand side of the formula of this file natural in `A`
 rather than only defined at each `A` separately. -/
-def derivedTensorSheafHomParametrizedAdjunctionFlip :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.derivedTensorSheafHomParametrizedAdjunctionFlip :
     (Stacks.SheafOfModules.derivedTensorProductFunctor Z).flip ⊣₂
-      derivedSheafHomBifunctor Z :=
-  ParametrizedAdjunction.mk' (fun B => derivedTensorSheafHomAdjunction Z B)
+      Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Z :=
+  ParametrizedAdjunction.mk' (fun B => Stacks.AlgebraicGeometry.RingedSite.derivedTensorSheafHomAdjunction Z B)
     (fun {B B'} g {K M} φ => by
-      rw [derivedTensorSheafHomAdjunction_homEquiv, derivedTensorSheafHomAdjunction_homEquiv,
-        Functor.flip_map_app, derivedCurryHomEquiv_symm_naturality_middle])
+      rw [Stacks.AlgebraicGeometry.RingedSite.derivedTensorSheafHomAdjunction_homEquiv, Stacks.AlgebraicGeometry.RingedSite.derivedTensorSheafHomAdjunction_homEquiv,
+        Functor.flip_map_app, Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_symm_naturality_middle])
 
 /-- **Stacks 08J8 as an adjunction with a parameter**, tensoring on the first slot and over
 `Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor`, the derived tensor product the
@@ -523,12 +523,12 @@ members along — the flip comparison `derivedTensorFlipNatIso` and the comparis
 `Stacks.SheafOfModules.DerivedMonoidal.interfaceTensorCanonicalIso` of the site's two derived
 tensor products. -/
 @[sga "7 VIII 1.1" "more general"]
-def derivedTensorSheafHomParametrizedAdjunction :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.derivedTensorSheafHomParametrizedAdjunction :
     Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Z.O ⊣₂
-      derivedSheafHomBifunctor Z :=
+      Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Z :=
   Stacks.Duality.parametrizedOfNatIsoLeft
     (Stacks.Duality.parametrizedOfNatIsoLeft
-      (derivedTensorSheafHomParametrizedAdjunctionFlip Z) (derivedTensorFlipNatIso Z).symm)
+      (Stacks.AlgebraicGeometry.RingedSite.derivedTensorSheafHomParametrizedAdjunctionFlip Z) (Stacks.AlgebraicGeometry.RingedSite.derivedTensorFlipNatIso Z).symm)
     (Stacks.SheafOfModules.DerivedMonoidal.interfaceTensorCanonicalIso Z)
 
 end AlgebraicGeometry.RingedSite
@@ -537,7 +537,7 @@ end AlgebraicGeometry.RingedSite
 
 namespace Stacks.Cohomology.DerivedInternalHomPushforward
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -552,11 +552,11 @@ variable {X Y : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
       (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ))]
-  (hmos : f.u.IsMorphismOfSites Y.J X.J)
+  (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
 
 /-- **Stacks 07A4 with its first tensor slot fixed, as an isomorphism of bifunctors.**  The
 family `derivedPullbackTensorIsoFixedSource` is natural in the fixed object `A` as well, because
@@ -601,7 +601,7 @@ def derivedPullbackTensorSheafHomParametrizedAdjunction :
           (DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))).obj
             (derivedPullback f)) ⊣₂
       (((derivedPullback f).op ⋙
-          RingedSite.derivedSheafHomBifunctor X) ⋙
+          AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X) ⋙
         (Functor.whiskeringRight
           (DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
           (DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
@@ -609,7 +609,7 @@ def derivedPullbackTensorSheafHomParametrizedAdjunction :
             (derivedPushforward f)) :=
   Stacks.Duality.parametrizedCompSource
     (Stacks.Duality.parametrizedCompParam
-      (RingedSite.derivedTensorSheafHomParametrizedAdjunction X)
+      (AlgebraicGeometry.RingedSite.derivedTensorSheafHomParametrizedAdjunction X)
       (derivedPullback f))
     (derivedAdjunction f hmos)
 
@@ -622,14 +622,14 @@ def derivedTensorPullbackSheafHomParametrizedAdjunction :
           (DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
           (DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))).obj
             (derivedPullback f)) ⊣₂
-      (RingedSite.derivedSheafHomBifunctor Y ⋙
+      (AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y ⋙
         (Functor.whiskeringLeft
           (DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
           (DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
           (DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))).obj
             (derivedPushforward f)) :=
   Stacks.Duality.parametrizedCompTarget
-    (RingedSite.derivedTensorSheafHomParametrizedAdjunction Y)
+    (AlgebraicGeometry.RingedSite.derivedTensorSheafHomParametrizedAdjunction Y)
     (derivedAdjunction f hmos)
 
 /-- **`Rf_* RSheafHom_{O'}(Lf^*A, M) ≅ RSheafHom_O(A, Rf_*M)`, naturally in `A` and in `M`.**
@@ -647,13 +647,13 @@ reduced to the naturality of Stacks 08J8 in its middle object, which is what
 `AlgebraicGeometry.RingedSite.derivedTensorSheafHomParametrizedAdjunction` packages. -/
 def derivedPushforwardSheafHomBifunctorIso :
     (((derivedPullback f).op ⋙
-          RingedSite.derivedSheafHomBifunctor X) ⋙
+          AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X) ⋙
         (Functor.whiskeringRight
           (DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
           (DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
           (DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))).obj
             (derivedPushforward f)) ≅
-      (RingedSite.derivedSheafHomBifunctor Y ⋙
+      (AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y ⋙
         (Functor.whiskeringLeft
           (DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
           (DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
@@ -676,9 +676,9 @@ which a derived-limit argument consumes the formula. -/
 def derivedPushforwardSheafHomIsoOfObj
     (M : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     (derivedPullback f).op ⋙
-        (RingedSite.derivedSheafHomBifunctor X).flip.obj M ⋙
+        (AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).flip.obj M ⋙
           derivedPushforward f ≅
-      (RingedSite.derivedSheafHomBifunctor Y).flip.obj
+      (AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y).flip.obj
         ((derivedPushforward f).obj M) :=
   NatIso.ofComponents
     (fun A => ((derivedPushforwardSheafHomBifunctorIso f hmos).app A).app M)

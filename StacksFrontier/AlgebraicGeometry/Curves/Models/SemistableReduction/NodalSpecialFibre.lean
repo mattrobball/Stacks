@@ -69,7 +69,7 @@ namespace AlgebraicGeometry
 `f : Spec F ⟶ Y` a morphism from the spectrum of a field whose induced map of residue fields
 `κ(y) ⟶ F` (at the image point `y`) is an isomorphism. Then the scheme-theoretic fibre of `h` at
 `y` is the pullback of `h` along `f`, over `W` and over `Spec κ(y) ≅ Spec F`. -/
-theorem exists_iso_fiber_pullback_of_isIso_descResidueField {W Y : Scheme.{u}} (h : W ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.exists_iso_fiber_pullback_of_isIso_descResidueField {W Y : Scheme.{u}} (h : W ⟶ Y)
     {F : Type u} [Field F] (f : Spec (.of F) ⟶ Y)
     [IsIso (Y.descResidueField (Scheme.stalkClosedPointTo f))] :
     ∃ e : h.fiber (f (IsLocalRing.closedPoint F)) ≅ pullback h f,
@@ -79,14 +79,14 @@ theorem exists_iso_fiber_pullback_of_isIso_descResidueField {W Y : Scheme.{u}} (
   set i := Spec.map (Y.descResidueField (Scheme.stalkClosedPointTo f))
   have hfac : i ≫ Y.fromSpecResidueField (f (IsLocalRing.closedPoint F)) = f :=
     Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField F Y f
-  obtain ⟨e, he⟩ := exists_iso_fiber_pullback_of_fac h _ hfac
+  obtain ⟨e, he⟩ := Stacks.AlgebraicGeometry.exists_iso_fiber_pullback_of_fac h _ hfac
   refine ⟨e, he, ?_⟩
   rw [← cancel_mono (Y.fromSpecResidueField (f (IsLocalRing.closedPoint F))), Category.assoc,
     Category.assoc, hfac, ← pullback.condition, ← Category.assoc, he, Scheme.Hom.fiber_fac]
 
 /-- The residue field map at the image of the point `Spec F ⟶ Spec R` induced by a ring map
 `φ : R → F` is compatible with `φ`: composed with the canonical map `R → κ(y)` it is `φ`. -/
-theorem descResidueField_residueFieldIso_inv_algebraMap {R F : Type u} [CommRing R] [Field F]
+theorem _root_.Stacks.AlgebraicGeometry.descResidueField_residueFieldIso_inv_algebraMap {R F : Type u} [CommRing R] [Field F]
     (φ : R →+* F) (r : R) :
     (Spec (.of R)).descResidueField (Scheme.stalkClosedPointTo (Spec.map (CommRingCat.ofHom φ)))
         ((Scheme.Spec.residueFieldIso (.of R) _).inv (algebraMap R _ r)) = φ r := by
@@ -99,19 +99,19 @@ theorem descResidueField_residueFieldIso_inv_algebraMap {R F : Type u} [CommRing
 /-- **The residue field map is an isomorphism at a surjective point.** If `φ : R → F` is
 surjective onto a field, the residue field of `Spec R` at the image of `Spec F` maps
 isomorphically onto `F`. -/
-theorem isIso_descResidueField_of_surjective {R F : Type u} [CommRing R] [Field F]
+theorem _root_.Stacks.AlgebraicGeometry.isIso_descResidueField_of_surjective {R F : Type u} [CommRing R] [Field F]
     (φ : R →+* F) (hφ : Function.Surjective φ) :
     IsIso ((Spec (.of R)).descResidueField
       (Scheme.stalkClosedPointTo (Spec.map (CommRingCat.ofHom φ)))) := by
   rw [ConcreteCategory.isIso_iff_bijective]
   refine ⟨RingHom.injective _, fun z => ?_⟩
   obtain ⟨r, rfl⟩ := hφ z
-  exact ⟨_, descResidueField_residueFieldIso_inv_algebraMap φ r⟩
+  exact ⟨_, Stacks.AlgebraicGeometry.descResidueField_residueFieldIso_inv_algebraMap φ r⟩
 
 /-- **The residue field map is an isomorphism at the generic point.** For a domain `R` with
 fraction field `K`, the residue field of `Spec R` at the image of `Spec K` maps isomorphically
 onto `K`. -/
-theorem isIso_descResidueField_algebraMap_of_isFractionRing (R K : Type u) [CommRing R]
+theorem _root_.Stacks.AlgebraicGeometry.isIso_descResidueField_algebraMap_of_isFractionRing (R K : Type u) [CommRing R]
     [IsDomain R] [Field K] [Algebra R K] [IsFractionRing R K] :
     IsIso ((Spec (.of R)).descResidueField
       (Scheme.stalkClosedPointTo (Spec.map (CommRingCat.ofHom (algebraMap R K))))) := by
@@ -120,19 +120,19 @@ theorem isIso_descResidueField_algebraMap_of_isFractionRing (R K : Type u) [Comm
   obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective (A := R) z
   refine ⟨(Scheme.Spec.residueFieldIso (.of R) _).inv (algebraMap R _ a) /
     (Scheme.Spec.residueFieldIso (.of R) _).inv (algebraMap R _ b), ?_⟩
-  rw [map_div₀, descResidueField_residueFieldIso_inv_algebraMap,
-    descResidueField_residueFieldIso_inv_algebraMap]
+  rw [map_div₀, Stacks.AlgebraicGeometry.descResidueField_residueFieldIso_inv_algebraMap,
+    Stacks.AlgebraicGeometry.descResidueField_residueFieldIso_inv_algebraMap]
 
 /-- **A Gorenstein scheme locally of finite type over a field stays Gorenstein after any
 extension of the field** (Tag 0C03, at every point of the base change). -/
-theorem isGorenstein_pullback_specMap_algebraMap (k K : Type u) [Field k] [Field K]
+theorem _root_.Stacks.AlgebraicGeometry.isGorenstein_pullback_specMap_algebraMap (k K : Type u) [Field k] [Field K]
     [Algebra k K] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-    [IsGorenstein X] :
-    IsGorenstein (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) := by
-  refine (isGorenstein_iff _).2 ⟨LocallyOfFiniteType.isLocallyNoetherian
+    [Stacks.AlgebraicGeometry.IsGorenstein X] :
+    Stacks.AlgebraicGeometry.IsGorenstein (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) := by
+  refine (Stacks.AlgebraicGeometry.isGorenstein_iff _).2 ⟨LocallyOfFiniteType.isLocallyNoetherian
     (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))), fun x' => ?_⟩
-  exact (isGorensteinLocalRing_stalk_iff_of_locallyOfFiniteType k K X f _ x' rfl).1
-    (IsGorenstein.isGorensteinLocalRing _)
+  exact (Stacks.AlgebraicGeometry.isGorensteinLocalRing_stalk_iff_of_locallyOfFiniteType k K X f _ x' rfl).1
+    (Stacks.AlgebraicGeometry.IsGorenstein.isGorensteinLocalRing _)
 
 end AlgebraicGeometry
 
@@ -152,16 +152,16 @@ theorem isNode_of_isIso_of_comp_eq {k : Type u} [Field k] {X Y : Scheme.{u}}
     (h : letI : X.Over (Spec (.of k)) := ⟨f⟩; IsNode k X (e y)) :
     letI : Y.Over (Spec (.of k)) := ⟨e ≫ f⟩; IsNode k Y y := by
   set a := Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))
-  obtain ⟨hx, xbar, hxbar, hodp⟩ : IsClosed ({e y} : Set X) ∧ ∃ xbar : (pullback f a : Scheme.{u}),
+  obtain ⟨hx, xbar, hxbar, hodp⟩ : IsClosed ({e y} : Set X) ∧ ∃ xbar : (Limits.pullback f a : Scheme.{u}),
       (pullback.fst f a) xbar = e y ∧
-        (let : (pullback f a).Over (Spec (.of (AlgebraicClosure k))) := ⟨pullback.snd f a⟩
-         IsOrdinaryDoublePoint (AlgebraicClosure k) (pullback f a) xbar) := h
-  change IsClosed ({y} : Set Y) ∧ ∃ ybar : (pullback (e ≫ f) a : Scheme.{u}),
+        (let : (Limits.pullback f a).Over (Spec (.of (AlgebraicClosure k))) := ⟨pullback.snd f a⟩
+         IsOrdinaryDoublePoint (AlgebraicClosure k) (Limits.pullback f a) xbar) := h
+  change IsClosed ({y} : Set Y) ∧ ∃ ybar : (Limits.pullback (e ≫ f) a : Scheme.{u}),
       (pullback.fst (e ≫ f) a) ybar = y ∧
-        (let : (pullback (e ≫ f) a).Over (Spec (.of (AlgebraicClosure k))) :=
+        (let : (Limits.pullback (e ≫ f) a).Over (Spec (.of (AlgebraicClosure k))) :=
           ⟨pullback.snd (e ≫ f) a⟩
-         IsOrdinaryDoublePoint (AlgebraicClosure k) (pullback (e ≫ f) a) ybar)
-  let E : pullback (e ≫ f) a ⟶ pullback f a :=
+         IsOrdinaryDoublePoint (AlgebraicClosure k) (Limits.pullback (e ≫ f) a) ybar)
+  let E : Limits.pullback (e ≫ f) a ⟶ Limits.pullback f a :=
     pullback.map (e ≫ f) a f a e (𝟙 _) (𝟙 _) (by simp) (by simp)
   have : IsIso E := by
     dsimp only [E]
@@ -183,15 +183,15 @@ theorem isNode_of_isIso_of_comp_eq {k : Type u} [Field k] {X Y : Scheme.{u}}
     rw [hfst]
     change (pullback.fst f a) (E (inv E xbar)) = e y
     rwa [hEinv]
-  · let : (pullback f a).Over (Spec (.of (AlgebraicClosure k))) := ⟨pullback.snd f a⟩
-    let : (pullback (e ≫ f) a).Over (Spec (.of (AlgebraicClosure k))) :=
+  · let : (Limits.pullback f a).Over (Spec (.of (AlgebraicClosure k))) := ⟨pullback.snd f a⟩
+    let : (Limits.pullback (e ≫ f) a).Over (Spec (.of (AlgebraicClosure k))) :=
       ⟨pullback.snd (e ≫ f) a⟩
-    have : LocallyOfFiniteType ((pullback f a) ↘ Spec (.of (AlgebraicClosure k))) :=
+    have : LocallyOfFiniteType ((Limits.pullback f a) ↘ Spec (.of (AlgebraicClosure k))) :=
       inferInstanceAs (LocallyOfFiniteType (pullback.snd f a))
-    have : LocallyOfFiniteType ((pullback (e ≫ f) a) ↘ Spec (.of (AlgebraicClosure k))) :=
+    have : LocallyOfFiniteType ((Limits.pullback (e ≫ f) a) ↘ Spec (.of (AlgebraicClosure k))) :=
       inferInstanceAs (LocallyOfFiniteType (pullback.snd (e ≫ f) a))
     refine isOrdinaryDoublePoint_of_isIso (AlgebraicClosure k) (AlgebraicClosure k)
-      (pullback f a) (pullback (e ≫ f) a) E (inv E xbar) ?_
+      (Limits.pullback f a) (Limits.pullback (e ≫ f) a) E (inv E xbar) ?_
     rwa [hEinv]
 
 /-- **At-worst-nodal singularities are preserved by isomorphisms over an isomorphism of the base
@@ -249,12 +249,12 @@ a closed point of `X_{k̄}` at which `X_{k̄}` is not smooth, and that point is 
 point that `Stacks.Curves.IsNode` asks for. -/
 theorem hasAtWorstNodalSingularities_of_baseChange_algebraicClosure (k : Type u) [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-    (h : ∀ y : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))) :
+    (h : ∀ y : (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))) :
           Scheme.{u}), IsClosed ({y} : Set _) →
         ¬ InfinitesimalLifting.SmoothAt
           (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) y →
         @IsOrdinaryDoublePoint (AlgebraicClosure k) _ _
-          (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))
+          (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))
           ⟨pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))⟩ y) :
     letI : X.Over (Spec (.of k)) := ⟨f⟩; HasAtWorstNodalSingularities k X := by
   let : X.Over (Spec (.of k)) := ⟨f⟩
@@ -265,7 +265,7 @@ theorem hasAtWorstNodalSingularities_of_baseChange_algebraicClosure (k : Type u)
   · right
     have : Surjective a := ⟨fun z => ⟨IsLocalRing.closedPoint _, Subsingleton.elim _ _⟩⟩
     obtain ⟨y, hy⟩ := (pullback.fst f a).surjective x
-    have hyc : IsClosed ({y} : Set (pullback f a : Scheme.{u})) :=
+    have hyc : IsClosed ({y} : Set (Limits.pullback f a : Scheme.{u})) :=
       isClosed_singleton_baseChange_of_isClosed k (AlgebraicClosure k) X f y (by
         change IsClosed {(pullback.fst f a) y}
         rwa [hy])
@@ -281,14 +281,14 @@ separable), so a non-smooth point is a non-regular point, hence a multicross sin
 an ordinary double point by Tag 0CDZ. -/
 theorem isOrdinaryDoublePoint_of_not_smoothAt (K : Type u) [Field K] [IsAlgClosed K]
     (Y : Scheme.{u}) [Y.Over (Spec (.of K))] [LocallyOfFiniteType (Y ↘ Spec (.of K))]
-    [IsGorenstein Y]
+    [AlgebraicGeometry.IsGorenstein Y]
     (h : ∀ y : Y, ¬ IsRegularLocalRing (Y.presheaf.stalk y) → IsMulticrossSingularity K Y y)
     (y : Y) (hy : ¬ InfinitesimalLifting.SmoothAt (Y ↘ Spec (.of K)) y) :
     IsOrdinaryDoublePoint K Y y := by
   refine isOrdinaryDoublePoint_of_isGorenstein K Y y (h y fun hreg => hy ?_)
   let : Algebra K (Y.residueField y) :=
     ((Scheme.ΓSpecIso (.of K)).inv ≫ (Y ↘ Spec (.of K)).appTop ≫ Y.Γevaluation y).hom.toAlgebra
-  exact (smoothAt_iff_isRegularLocalRing_stalk (Y ↘ Spec (.of K)) y
+  exact (AlgebraicGeometry.smoothAt_iff_isRegularLocalRing_stalk (Y ↘ Spec (.of K)) y
     (Algebra.isTranscendentalSeparable_of_perfectField K _)).2 hreg
 
 end Stacks.Curves
@@ -342,13 +342,13 @@ the residue field of its point through an isomorphism of fields. -/
 theorem isAtWorstNodalOfRelativeDimensionOne_of_specialFiber
     (h : letI : S.specialFiber.Over (Spec (.of S.k)) := ⟨S.specialFiberToSpec⟩
       Stacks.Curves.HasAtWorstNodalSingularities S.k S.specialFiber) :
-    IsAtWorstNodalOfRelativeDimensionOne S.X_to_R := by
+    AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne S.X_to_R := by
   rw [← Stacks.Curves.hasAtWorstNodalFibresOfDimensionOne_iff]
-  have hrd := (relativeDimension_iff _ 1).1 S.relativeDimension_model
+  have hrd := (AlgebraicGeometry.relativeDimension_iff _ 1).1 S.relativeDimension_model
   refine ⟨inferInstance, inferInstance, fun t ht => ⟨(hrd t ht).1, (hrd t ht).2, ?_⟩⟩
   rcases S.eq_specMap_algebraMap_fraction_or_residue t with rfl | rfl
-  · have := isIso_descResidueField_algebraMap_of_isFractionRing S.R S.K
-    obtain ⟨E, -, hE⟩ := exists_iso_fiber_pullback_of_isIso_descResidueField S.X_to_R
+  · have := AlgebraicGeometry.isIso_descResidueField_algebraMap_of_isFractionRing S.R S.K
+    obtain ⟨E, -, hE⟩ := AlgebraicGeometry.exists_iso_fiber_pullback_of_isIso_descResidueField S.X_to_R
       (Spec.map (CommRingCat.ofHom (algebraMap S.R S.K)))
     let : S.C.Over (Spec (.of S.K)) := ⟨S.C_to_K⟩
     have : Smooth (S.C ↘ Spec (.of S.K)) := S.smooth
@@ -361,8 +361,8 @@ theorem isAtWorstNodalOfRelativeDimensionOne_of_specialFiber
         pullback.snd S.X_to_R (Spec.map (CommRingCat.ofHom (algebraMap S.R S.K))) := by
       rw [← S.genericFiberIso_over_K, Iso.inv_hom_id_assoc]
     rwa [Category.assoc, reassoc_of% hinv]
-  · have := isIso_descResidueField_of_surjective (algebraMap S.R S.k) S.surjective_algebraMap
-    obtain ⟨E, -, hE⟩ := exists_iso_fiber_pullback_of_isIso_descResidueField S.X_to_R
+  · have := AlgebraicGeometry.isIso_descResidueField_of_surjective (algebraMap S.R S.k) S.surjective_algebraMap
+    obtain ⟨E, -, hE⟩ := AlgebraicGeometry.exists_iso_fiber_pullback_of_isIso_descResidueField S.X_to_R
       (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k)))
     exact Stacks.Curves.hasAtWorstNodalSingularities_of_isIso S.specialFiberToSpec _
       (S.topologicalKrullDim_specialFiber S.nonempty_specialFiber) E.hom
@@ -371,8 +371,8 @@ theorem isAtWorstNodalOfRelativeDimensionOne_of_specialFiber
 
 /-- The special fibre of a regular model is a Gorenstein scheme (Tag 0C60): it is isomorphic
 to the closed subscheme of the model it cuts out. -/
-theorem isGorenstein_specialFiber : IsGorenstein S.specialFiber :=
-  (isGorenstein_iff_of_iso (asIso S.specialFiberι.toImage)).2 S.isGorenstein_specialFiberIdeal
+theorem isGorenstein_specialFiber : AlgebraicGeometry.IsGorenstein S.specialFiber :=
+  (AlgebraicGeometry.isGorenstein_iff_of_iso (asIso S.specialFiberι.toImage)).2 S.isGorenstein_specialFiberIdeal
 
 attribute [local instance] AddSubgroup.torsionBy.zmodModule in
 /-- **The closing step of Sections 0CEG and 0CEI.** Let `X̄ = X_k ×_k k̄` be the base change of the
@@ -388,56 +388,56 @@ and so is `X̄` (Tag 0C03), so every multicross singularity of `X̄` is an ordin
 (Tag 0CDZ); and a closed point of `X_k` at which `X_k` is not smooth lies under such a point. -/
 theorem hasAtWorstNodalSingularities_specialFiber_of_le_finrank
     (h0C20 : ∀ (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [IsProper (X ↘ Spec (.of k))] [IsReduced X] (_hdim : topologicalKrullDim (X : Type u) = 1)
+      [IsProper (X ↘ Spec (.of k))] [AlgebraicGeometry.IsReduced X] (_hdim : topologicalKrullDim (X : Type u) = 1)
       (ℓ : ℕ) [Fact ℓ.Prime] (_hℓ : (ℓ : k) ≠ 0),
       FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy (Stacks.Picard.ofScheme X) (ℓ : ℤ)) ∧
         Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (Stacks.Picard.ofScheme X) (ℓ : ℤ)) ≤
-          genus (X ↘ Spec (.of k)) + geometricGenus k (X ↘ Spec (.of k)))
+          AlgebraicGeometry.genus (X ↘ Spec (.of k)) + AlgebraicGeometry.geometricGenus k (X ↘ Spec (.of k)))
     (h0C20eq : ∀ (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u})
-      [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))] [IsReduced X]
+      [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))] [AlgebraicGeometry.IsReduced X]
       (_hdim : topologicalKrullDim (X : Type u) = 1) (ℓ : ℕ) [Fact ℓ.Prime] (_hℓ : (ℓ : k) ≠ 0),
       FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy (Stacks.Picard.ofScheme X) (ℓ : ℤ)) ∧
         (Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (Stacks.Picard.ofScheme X) (ℓ : ℤ)) =
-            genus (X ↘ Spec (.of k)) + geometricGenus k (X ↘ Spec (.of k)) ↔
+            AlgebraicGeometry.genus (X ↘ Spec (.of k)) + AlgebraicGeometry.geometricGenus k (X ↘ Spec (.of k)) ↔
           ∀ x : X, ¬ IsRegularLocalRing (X.presheaf.stalk x) →
             Stacks.Curves.IsMulticrossSingularity k X x))
-    (hred : IsReduced (pullback S.specialFiberToSpec
+    (hred : AlgebraicGeometry.IsReduced (Limits.pullback S.specialFiberToSpec
       (Spec.map (CommRingCat.ofHom (algebraMap S.k (AlgebraicClosure S.k))))))
     (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : (ℓ : S.k) ≠ 0)
-    (hge : genus (pullback.snd S.specialFiberToSpec
+    (hge : AlgebraicGeometry.genus (pullback.snd S.specialFiberToSpec
         (Spec.map (CommRingCat.ofHom (algebraMap S.k (AlgebraicClosure S.k))))) +
-      geometricGenus (AlgebraicClosure S.k) (pullback.snd S.specialFiberToSpec
+      AlgebraicGeometry.geometricGenus (AlgebraicClosure S.k) (pullback.snd S.specialFiberToSpec
         (Spec.map (CommRingCat.ofHom (algebraMap S.k (AlgebraicClosure S.k))))) ≤
-      Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (Stacks.Picard.ofScheme (pullback
+      Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (Stacks.Picard.ofScheme (Limits.pullback
         S.specialFiberToSpec (Spec.map (CommRingCat.ofHom
           (algebraMap S.k (AlgebraicClosure S.k)))))) (ℓ : ℤ))) :
     letI : S.specialFiber.Over (Spec (.of S.k)) := ⟨S.specialFiberToSpec⟩
     Stacks.Curves.HasAtWorstNodalSingularities S.k S.specialFiber := by
   set a := Spec.map (CommRingCat.ofHom (algebraMap S.k (AlgebraicClosure S.k)))
-  let : (pullback S.specialFiberToSpec a).Over (Spec (.of (AlgebraicClosure S.k))) :=
+  let : (Limits.pullback S.specialFiberToSpec a).Over (Spec (.of (AlgebraicClosure S.k))) :=
     ⟨pullback.snd S.specialFiberToSpec a⟩
-  have : IsProper ((pullback S.specialFiberToSpec a) ↘ Spec (.of (AlgebraicClosure S.k))) :=
+  have : IsProper ((Limits.pullback S.specialFiberToSpec a) ↘ Spec (.of (AlgebraicClosure S.k))) :=
     inferInstanceAs (IsProper (pullback.snd S.specialFiberToSpec a))
   have : LocallyOfFiniteType
-      ((pullback S.specialFiberToSpec a) ↘ Spec (.of (AlgebraicClosure S.k))) :=
+      ((Limits.pullback S.specialFiberToSpec a) ↘ Spec (.of (AlgebraicClosure S.k))) :=
     inferInstanceAs (LocallyOfFiniteType (pullback.snd S.specialFiberToSpec a))
-  have : IsGorenstein S.specialFiber := S.isGorenstein_specialFiber
-  have : IsGorenstein (pullback S.specialFiberToSpec a) :=
-    isGorenstein_pullback_specMap_algebraMap S.k (AlgebraicClosure S.k) S.specialFiberToSpec
-  have hdim : topologicalKrullDim (pullback S.specialFiberToSpec a : Scheme.{u}) = 1 := by
-    rw [topologicalKrullDim_baseChange S.k (AlgebraicClosure S.k) (pullback.fst _ _)
+  have : AlgebraicGeometry.IsGorenstein S.specialFiber := S.isGorenstein_specialFiber
+  have : AlgebraicGeometry.IsGorenstein (Limits.pullback S.specialFiberToSpec a) :=
+    AlgebraicGeometry.isGorenstein_pullback_specMap_algebraMap S.k (AlgebraicClosure S.k) S.specialFiberToSpec
+  have hdim : topologicalKrullDim (Limits.pullback S.specialFiberToSpec a : Scheme.{u}) = 1 := by
+    rw [AlgebraicGeometry.topologicalKrullDim_baseChange S.k (AlgebraicClosure S.k) (pullback.fst _ _)
       (pullback.snd _ _) S.specialFiberToSpec (IsPullback.of_hasPullback _ _)]
     exact S.topologicalKrullDim_specialFiber S.nonempty_specialFiber
   have hℓ' : (ℓ : AlgebraicClosure S.k) ≠ 0 := by
     rw [← map_natCast (algebraMap S.k (AlgebraicClosure S.k))]
     exact (map_ne_zero _).2 hℓ
   have heq := le_antisymm
-    (h0C20 (AlgebraicClosure S.k) (pullback S.specialFiberToSpec a) hdim ℓ hℓ').2 hge
-  have hmult := ((h0C20eq (AlgebraicClosure S.k) (pullback S.specialFiberToSpec a) hdim ℓ
+    (h0C20 (AlgebraicClosure S.k) (Limits.pullback S.specialFiberToSpec a) hdim ℓ hℓ').2 hge
+  have hmult := ((h0C20eq (AlgebraicClosure S.k) (Limits.pullback S.specialFiberToSpec a) hdim ℓ
     hℓ').2).1 heq
   exact Stacks.Curves.hasAtWorstNodalSingularities_of_baseChange_algebraicClosure S.k
     S.specialFiberToSpec fun y _ hns => Stacks.Curves.isOrdinaryDoublePoint_of_not_smoothAt
-      (AlgebraicClosure S.k) (pullback S.specialFiberToSpec a) hmult y hns
+      (AlgebraicClosure S.k) (Limits.pullback S.specialFiberToSpec a) hmult y hns
 
 end RegularProperModelSituation
 

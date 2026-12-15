@@ -71,10 +71,11 @@ and `rw` rejects motives mixing the two, while the elaborator identifies them.
 * [Stacks Project, Tag 08ME](https://stacks.math.columbia.edu/tag/08ME)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe e v u w v' u' w'
@@ -576,7 +577,7 @@ theorem trivialExtensionShortComplex_shortExact :
 /-- The trivial extension `0 ⟶ K ⟶ F'_{c,triv} ⟶ F ⟶ 0`, as an extension in the sense of
 Stacks 08MB. -/
 noncomputable def trivialExtension :
-    Abelian.YonedaExtension
+    CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (show Stacks.SheafOfModules.Tensor.ringSheaf Y.O ⟶
       Stacks.SheafOfModules.Tensor.ringSheaf
@@ -587,7 +588,7 @@ noncomputable def trivialExtension :
       Stacks.SheafOfModules.Tensor.ringSheaf
         ((pushforwardCommRingFunctor i.toToposHom).obj X.O) from
     (sheafCompose Y.J (forget₂ CommRingCat RingCat)).map i.fSharp)).obj K) 0 :=
-  Abelian.shortExactYonedaExtension (trivialExtensionShortComplex_shortExact hi π F K c)
+  CategoryTheory.Abelian.shortExactYonedaExtension (trivialExtensionShortComplex_shortExact hi π F K c)
 
 /-- **The canonical map of the trivial extension is `c`**: `c_{F'_{c,triv}} = c`. A section `a` of
 the ideal acts on `(m, k)` by `(q a · m, q a · k + c(d a ⊗ m)) = (0, c(a ⊗ m))`, because `q` kills
@@ -804,7 +805,7 @@ theorem splitRestrictionExtHom_extClass_of_hom
 `Ext¹_{O'}(F, K)` under `splitRestrictionExtHom`; in particular it only depends on the
 isomorphism class of the extension. -/
 theorem underlyingExtensionClass_eq_splitRestrictionExtHom
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (show Stacks.SheafOfModules.Tensor.ringSheaf Y.O ⟶
       Stacks.SheafOfModules.Tensor.ringSheaf
@@ -833,7 +834,7 @@ theorem splitRestrictionExtHom_mapExtAddHom (x : Abelian.Ext F K 1) :
     (sheafCompose Y.J (forget₂ CommRingCat RingCat)).map i.fSharp)).mapExtAddHom F K 1 x) =
       x := by
   obtain ⟨N, f, g, w₀, h₀, hx⟩ :=
-    (Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum _ F K).1 x
+    (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum _ F K).1 x
   subst hx
   rw [Functor.mapExtAddHom_apply, Abelian.Ext.mapExactFunctor_extClass]
   exact splitRestrictionExtHom_extClass_of_hom hi π F K
@@ -892,7 +893,7 @@ theorem trivialExtension_bijective_underlyingExtensionClass
         r • z = (structureApp i U r • z.1, structureApp i U r • z.2 +
           extensionPairing hi F K c U (trivializationDerivation hi π U r) z.1)) ∧
       (extensionActionMap hi (trivialExtension hi π F K c)).val = c ∧
-      (∀ E : Abelian.YonedaExtension
+      (∀ E : CategoryTheory.Abelian.YonedaExtension
           ((SheafOfModules.restrictScalars
             (show Stacks.SheafOfModules.Tensor.ringSheaf Y.O ⟶
       Stacks.SheafOfModules.Tensor.ringSheaf
@@ -907,7 +908,7 @@ theorem trivialExtension_bijective_underlyingExtensionClass
           splitRestrictionExtHom hi π F K (extensionClass F K E)) ∧
       Function.Bijective (fun ξ : FixedActionExtensionClass.{_, _, _, _, _, _, e} hi F K c =>
         splitRestrictionExtHom hi π F K ξ.val) ∧
-      (∀ η : Abelian.Ext F K 1, ∃ E : Abelian.YonedaExtension
+      (∀ η : Abelian.Ext F K 1, ∃ E : CategoryTheory.Abelian.YonedaExtension
           ((SheafOfModules.restrictScalars
             (show Stacks.SheafOfModules.Tensor.ringSheaf Y.O ⟶
       Stacks.SheafOfModules.Tensor.ringSheaf
@@ -919,7 +920,7 @@ theorem trivialExtension_bijective_underlyingExtensionClass
         ((pushforwardCommRingFunctor i.toToposHom).obj X.O) from
     (sheafCompose Y.J (forget₂ CommRingCat RingCat)).map i.fSharp)).obj K) 0,
         (extensionActionMap hi E).val = c ∧ underlyingExtensionClass i hi π F K E = η) ∧
-      (∀ E E' : Abelian.YonedaExtension
+      (∀ E E' : CategoryTheory.Abelian.YonedaExtension
           ((SheafOfModules.restrictScalars
             (show Stacks.SheafOfModules.Tensor.ringSheaf Y.O ⟶
       Stacks.SheafOfModules.Tensor.ringSheaf
@@ -987,7 +988,7 @@ theorem trivialExtension_bijective_underlyingExtensionClass
           rw [← hfac, ← hfac]
           exact h)
       exact congrArg Subtype.val this
-    exact ((Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
+    exact ((CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
       (SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (R.obj F) (R.obj K)).2.1
       E.Z.left E'.Z.left E.f E.g _ E'.f E'.g _
       (yonedaExtension_shortExact E) (yonedaExtension_shortExact E')).1 hcl
@@ -997,3 +998,4 @@ end Remark
 end Deformation.ToposThickening
 
 end
+end Stacks

@@ -32,9 +32,11 @@ Stacks 0CK6 along `Φ_m` is linear (`AlgebraicGeometry.Stack.EtaleSmoothLift.pos
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 universe v u
 
@@ -46,22 +48,23 @@ theorem isPullback_of_eq_preimage (f : V ⟶ U) {G' : Subfunctor V} {G : Subfunc
     (hG : G' = G.preimage f) (r : G'.toFunctor ⟶ G.toFunctor) (hr : r ≫ G.ι = G'.ι ≫ f) :
     IsPullback r G'.ι G.ι f := by
   subst hG
-  have : r = G.fromPreimage f := (cancel_mono G.ι).1 (hr.trans (fromPreimage_ι G f).symm)
+  have : r = G.fromPreimage f := (cancel_mono G.ι).1 (hr.trans (CategoryTheory.Subfunctor.fromPreimage_ι G f).symm)
   subst this
   exact isPullback_preimage f G
 
 /-- The inverse of the isomorphism onto the range, followed by the morphism, is the inclusion of
 the range. -/
-theorem inv_toRange_comp (f : V ⟶ U) [IsIso (toRange f)] : inv (toRange f) ≫ f = (range f).ι :=
-  (cancel_epi (toRange f)).1 (by rw [IsIso.hom_inv_id_assoc]; exact (toRange_ι f).symm)
+theorem inv_toRange_comp (f : V ⟶ U) [IsIso (CategoryTheory.Subfunctor.toRange f)] : inv (CategoryTheory.Subfunctor.toRange f) ≫ f = (CategoryTheory.Subfunctor.range f).ι :=
+  (cancel_epi (CategoryTheory.Subfunctor.toRange f)).1 (by rw [IsIso.hom_inv_id_assoc]; exact (CategoryTheory.Subfunctor.toRange_ι f).symm)
 
 end CategoryTheory.Subfunctor
 
 namespace AlgebraicGeometry.Stack.EtaleSmoothLift
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -99,7 +102,7 @@ theorem zProjection_comp_inclusion :
     zProjection hι₁ ξ ≫ ξ.inclusion = Space.subspaceInclusion B S hS ξ.ambient (liftsZ hι₁ ξ) :=
   ObjectProperty.hom_ext _ ((Category.assoc _ _ _).trans ((congrArg
     (Subfunctor.lift (liftsZ hι₁ ξ).val.ι (range_ι_le_range_inclusion hι₁ ξ) ≫ ·)
-    (@Subfunctor.inv_toRange_comp _ _ _ _ ξ.inclusion.hom ξ.isThickeningHom_inclusion.1)).trans
+    (@CategoryTheory.Subfunctor.inv_toRange_comp _ _ _ _ ξ.inclusion.hom ξ.isThickeningHom_inclusion.1)).trans
       (Subfunctor.lift_ι _ _)))
 
 end Projection
@@ -120,7 +123,7 @@ change. -/
 theorem isEtale_liftsZRestriction : Space.IsEtale B S hS (liftsZRestriction hι₁ m).hom := by
   have hG : (liftsZ hι₁ η).val = (liftsZ hι₁ ξ).val.preimage m.ambient.hom :=
     congrArg Subtype.val (liftsZ_eq_preimageSubspace hι₁ m)
-  have hpb := Subfunctor.isPullback_of_eq_preimage m.ambient.hom hG
+  have hpb := CategoryTheory.Subfunctor.isPullback_of_eq_preimage m.ambient.hom hG
     (liftsZRestriction hι₁ m).hom (congrArg (fun g => g.hom) (liftsZRestriction_square hι₁ m)).symm
   have hpb' : IsPullback (liftsZRestriction hι₁ m)
       (Space.subspaceInclusion B S hS η.ambient (liftsZ hι₁ η))
@@ -190,3 +193,4 @@ theorem postcompParam_comp_globalFunctionsSmul (θ : LiftsActingGroup hι₁ η)
 end Scalars
 
 end AlgebraicGeometry.Stack.EtaleSmoothLift
+end Stacks

@@ -34,7 +34,7 @@ part of the development must cite this rather than restate it.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

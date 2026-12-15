@@ -37,6 +37,7 @@ so what this file adds is exactly the description of the essential image:
 
 @[expose] public section
 
+namespace Stacks
 open TopologicalSpace CategoryTheory Limits Opposite
 
 namespace ExtensionByZero
@@ -160,3 +161,4 @@ theorem jExt_essImage (G : TopCat.Sheaf AddCommGrpCat.{u} X) :
       ((jExt U).obj_mem_essImage _)
 
 end ExtensionByZero
+end Stacks

@@ -17,7 +17,6 @@ which is the base text, unchanged.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.Sites.InverseSystem
 
 universe u₁ u₂ w v₁ v₂ v₃ v₄ t₁ t₂
 

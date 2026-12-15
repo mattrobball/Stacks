@@ -74,9 +74,10 @@ The base `B` is an arbitrary algebraic space over `S` rather than `S` itself, wh
 * [Stacks Project, Tag 04TS](https://stacks.math.columbia.edu/tag/04TS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped MonoidalCategory CategoryTheory.MonObj
 
 universe u v
@@ -202,3 +203,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

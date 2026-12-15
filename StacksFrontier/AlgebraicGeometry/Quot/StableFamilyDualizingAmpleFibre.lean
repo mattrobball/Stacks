@@ -29,13 +29,15 @@ sheaf is constructed over affine opens of the base.
 * [Stacks Project, Tag 0D32](https://stacks.math.columbia.edu/tag/0D32)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CurveFamily
 
@@ -57,7 +59,7 @@ theorem isRelativelyAmple_fibre_iff_of_iso {X : CurveFamily B hZ}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (Space.smallEtaleRingedSite B integerBase hZ Y.obj Y.property).O)).property ω)
     {s : (BigFppfOver.toScheme B integerBase hZ).obj X.base} {V : BigFppfOver B integerBase hZ}
-    {v : V ⟶ residuePoint B hZ X s} [IsProper (fibreMap B hZ X s v)]
+    {v : V ⟶ residuePoint B hZ X s} [AlgebraicGeometry.IsProper (fibreMap B hZ X s v)]
     (q : yoneda.obj V ⟶ Y.obj)
     (e : Space.baseChangeModule B integerBase hZ ω V q ≅
       Stacks.Duality.dualizingSheafOverField (fibreMap B hZ X s v)) :
@@ -78,8 +80,8 @@ theorem isRelativelyAmple_fibre_iff_of_iso {X : CurveFamily B hZ}
     (Space.baseChangeModuleCompIso B integerBase hZ
       (ObjectProperty.homMk q : schemeSpace V ⟶ Y) ω V (𝟙 _)).symm ≪≫
       eqToIso (congrArg (Space.baseChangeModule B integerBase hZ ω V) (Category.id_comp q)) ≪≫ e
-  have : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj (residuePoint B hZ X s)) :=
-    inferInstanceAs (IsAffine (Spec _))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj (residuePoint B hZ X s)) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
   constructor
   · intro hamp
     obtain ⟨hL, hrel⟩ := hamp.2 (residuePoint B hZ X s) V (𝟙 _) (𝟙 _) v
@@ -124,3 +126,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

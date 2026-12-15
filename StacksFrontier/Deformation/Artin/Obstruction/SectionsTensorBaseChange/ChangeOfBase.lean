@@ -21,10 +21,11 @@ product `W_A = Spec A ×_{Spec Λ} W` (`tensorBaseChangeIso`, `tensorBaseChangeS
 See `StacksFrontier.Deformation.Artin.Obstruction.SectionsTensorBaseChange` for the overview.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
-open scoped CategoryTheory.Prod TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
+open scoped CategoryTheory.Prod _root_.TensorProduct
 
 universe u
 
@@ -74,13 +75,13 @@ private theorem tensorSheaf_map_pushforward_comp_adjunctionTensorMap {X W : Sche
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩)).map
         ((Scheme.Modules.pushforward p).map ι ×ₘ 𝟙 F) ≫
-      adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction p)
+      CategoryTheory.adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction p)
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩))
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩))
         (comparisonNatTrans p.toLRSHom.toShHom) G' F =
-    adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction p)
+    CategoryTheory.adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction p)
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩))
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
@@ -90,7 +91,7 @@ private theorem tensorSheaf_map_pushforward_comp_adjunctionTensorMap {X W : Sche
         ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩)).map
           (ι ×ₘ 𝟙 ((Scheme.Modules.pullback p).obj F))) := by
-  have e := adjunctionTensorMap_natural (Scheme.Modules.pullbackPushforwardAdjunction p)
+  have e := CategoryTheory.adjunctionTensorMap_natural (Scheme.Modules.pullbackPushforwardAdjunction p)
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩))
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
@@ -103,7 +104,7 @@ theorem projectionFormulaIsoOfIsPullback_hom_pullbackUnitIso :
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩)).map
         ((Scheme.Modules.pushforward p).map (pullbackUnitIso π).hom ×ₘ 𝟙 F) ≫
-      adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction p)
+      CategoryTheory.adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction p)
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩))
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
@@ -158,7 +159,7 @@ theorem tensorBaseChangeUnitIsoGen_inv_eq :
             ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩)).map
           (((tensorBaseChangeFirstIso φ h (ModuleCat.of A A)).hom ≫
             (Scheme.Modules.pushforward p).map (pullbackUnitIso π).hom) ×ₘ 𝟙 F) ≫
-        adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction p)
+        CategoryTheory.adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction p)
           (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
                 ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩))
           (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
@@ -279,7 +280,7 @@ variable {Λ A' A : CommRingCat.{u}} (φ₀ : Λ ⟶ A') (φ : A' ⟶ A) {W X' X
 `CategoryTheory.adjunctionTensorMap` of `i^* ⊣ i_*`. -/
 theorem projectionFormulaIsoGen_hom_eq [IsClosedImmersion i] (F' : X'.Modules) (G : X.Modules) :
     (projectionFormulaIsoGen i F' G).hom =
-      adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction i)
+      CategoryTheory.adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction i)
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨X'.toRingedSpace.presheaf, X'.toRingedSpace.IsSheaf⟩))
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
@@ -296,7 +297,7 @@ theorem projectionFormulaIsoOfIsPullback_hom_naturality_firstFactor (M : ModuleC
     ((Scheme.Modules.pushforward p).map
         ((Scheme.Modules.pullback π').map (tildePushforwardIso φ M).inv ≫
           (affineBaseChangeIsoGen φ π' π i hsq ((tilde.functor A).obj M)).hom) ×ₘ 𝟙 F) ≫
-      adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction p)
+      CategoryTheory.adjunctionTensorMap (Scheme.Modules.pullbackPushforwardAdjunction p)
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩))
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
@@ -609,3 +610,4 @@ end Instance
 end Deformation.Artin.SectionsSheaf
 
 end
+end Stacks

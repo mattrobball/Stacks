@@ -88,15 +88,17 @@ input from Stacks 03ZU.
 * [Stacks Project, Tag 03H4](https://stacks.math.columbia.edu/tag/03H4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of presheaves on the big fppf site of `S` which is representable by algebraic
 spaces and surjective on the point sets of Stacks 03BU is surjective after every representable
@@ -203,3 +205,4 @@ theorem isAlgebraicSpace_relativeHom_of_isFiniteLocallyFree
 end AlgebraicGeometry.Space
 
 end
+end Stacks

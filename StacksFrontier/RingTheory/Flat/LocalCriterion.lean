@@ -167,14 +167,14 @@ forming it in `ModuleCat R` puts `M` in the universe of `R`.",
   ega "IV 11.3.12" "b⇒a, special case",
   sga "1 IV 4.3" "case (b): (iv) ⇒ (iii)",
   sga "1 IV 5.6" "(ii)⇒(i), special case"]
-theorem of_isZero_Tor'_one_residueField {R : Type u} (S : Type v) (M : Type u) [CommRing R]
+theorem _root_.Stacks.Module.Flat.of_isZero_Tor'_one_residueField {R : Type u} (S : Type v) (M : Type u) [CommRing R]
     [CommRing S] [IsLocalRing R] [IsLocalRing S] [IsNoetherianRing R] [IsNoetherianRing S]
     [Algebra R S] [IsLocalHom (algebraMap R S)] [AddCommGroup M] [Module R M] [Module S M]
     [IsScalarTower R S M] [Module.Finite S M]
     (hTor : IsZero (((Tor' (ModuleCat.{u} R) 1).obj
       (ModuleCat.of R (ResidueField R))).obj (ModuleCat.of R M))) :
     Module.Flat R M :=
-  of_rTensor_subtype_injective_of_flat_quotient S M (maximalIdeal R)
+  Stacks.Module.Flat.of_rTensor_subtype_injective_of_flat_quotient S M (maximalIdeal R)
     (maximalIdeal.isMaximal R).ne_top
     (Stacks.LocalCriterionForFlatness.rTensor_subtype_injective_of_isZero_Tor'_one M hTor)
     (by let := Ideal.Quotient.field (maximalIdeal R); exact Module.Flat.of_free)

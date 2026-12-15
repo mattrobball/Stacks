@@ -22,17 +22,19 @@ first is a site containing the second.
 * [Stacks Project, Tag 05ZT](https://stacks.math.columbia.edu/tag/05ZT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SiteEnlargement
+open scoped _root_.AlgebraicGeometry
 
-open Space Space.SquareZeroExtension Functor
+open Space Space.SquareZeroExtension _root_.Functor _root_.CategoryTheory.Functor
 
-variable {B B' : BigFppfSite.{u}} (h : IsContained (τ := .fppf) B B') {S : Scheme.{u}}
+variable {B B' : BigFppfSite.{u}} (h : IsContained (τ := .fppf) B B') {S : AlgebraicGeometry.Scheme.{u}}
   {hS : B.Contains S} (hS' : B'.Contains S) {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
   (E : SquareZeroExtension B S hS f)
 
@@ -40,10 +42,10 @@ variable {B B' : BigFppfSite.{u}} (h : IsContained (τ := .fppf) B B') {S : Sche
 both for `B` and for `B'`. -/
 private theorem map_preimage_opens_ι (A : BigFppfOver B S hS)
     (O : ((BigFppfOver.toScheme B S hS).obj A).Opens) :
-    B'.inclusion.map (B'.inclusion.preimage (show B'.inclusion.obj ⟨(O : Scheme),
+    B'.inclusion.map (B'.inclusion.preimage (show B'.inclusion.obj ⟨(O : AlgebraicGeometry.Scheme),
       lt_of_le_of_lt (Scheme.size_coe_opens_le _ O) ((inclusionOver h S hS).obj A).left.property⟩ ⟶
         B'.inclusion.obj ((inclusionOver h S hS).obj A).left from O.ι)) = O.ι ∧
-    B.inclusion.map (B.inclusion.preimage (show B.inclusion.obj ⟨(O : Scheme),
+    B.inclusion.map (B.inclusion.preimage (show B.inclusion.obj ⟨(O : AlgebraicGeometry.Scheme),
       lt_of_le_of_lt (Scheme.size_coe_opens_le _ O) A.left.property⟩ ⟶
         B.inclusion.obj A.left from O.ι)) = O.ι :=
   ⟨B'.inclusion.map_preimage _, B.inclusion.map_preimage _⟩
@@ -104,8 +106,8 @@ def chartTransportOpenChartFunctorIso (V : Space.SmallEtale B S hS X.obj) :
 restriction of the transported extension to the transported chart is that of the given extension
 to the chart, on the same scheme. -/
 def chartZariskiSheafTransportIso (V : Space.SmallEtale B S hS X.obj) :
-    chartZariskiSheaf B' S hS' (transportExtension h hS' E) ((chartTransport B B' h S hS X).obj V) ≅
-      chartZariskiSheaf B S hS E V :=
+    SquareZeroExtension.chartZariskiSheaf B' S hS' (transportExtension h hS' E) ((chartTransport B B' h S hS X).obj V) ≅
+      SquareZeroExtension.chartZariskiSheaf B S hS E V :=
   (fullyFaithfulSheafToPresheaf _ _).preimageIso
     (isoWhiskerRight (NatIso.op (chartTransportOpenChartFunctorIso h V))
         (transportExtension h hS' E).A.obj ≪≫
@@ -117,9 +119,9 @@ extension: the two schemes have the same points and isomorphic structure sheaves
 def chartThickeningTransportIso (V : Space.SmallEtale B S hS X.obj) :
     chartThickening B' S hS' (transportExtension h hS' E) ((chartTransport B B' h S hS X).obj V) ≅
       chartThickening B S hS E V :=
-  Scheme.fullyFaithfulForgetToLocallyRingedSpace.preimageIso
-    (LocallyRingedSpace.isoOfSheafedSpaceIso (SheafedSpace.isoMk
-      (PresheafedSpace.isoOfComponents (Iso.refl _)
+  AlgebraicGeometry.Scheme.fullyFaithfulForgetToLocallyRingedSpace.preimageIso
+    (AlgebraicGeometry.LocallyRingedSpace.isoOfSheafedSpaceIso (AlgebraicGeometry.SheafedSpace.isoMk
+      (AlgebraicGeometry.PresheafedSpace.isoOfComponents (Iso.refl _)
         ((sheafToPresheaf _ _).mapIso (chartZariskiSheafTransportIso h hS' E V)))))
 
 /-- **A site containing a thickened chart contains the thickened transported chart.** -/
@@ -132,3 +134,4 @@ theorem contains_chartThickening_transport (V : Space.SmallEtale B S hS X.obj)
 end AlgebraicGeometry.SiteEnlargement
 
 end
+end Stacks

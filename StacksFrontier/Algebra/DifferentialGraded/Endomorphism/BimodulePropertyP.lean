@@ -50,9 +50,10 @@ grading and its differential; it is converted to Mathlib's `QuasiIso` at the two
 * [Stacks Project, Tag 09KP](https://stacks.math.columbia.edu/tag/09KP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -127,3 +128,4 @@ theorem exists_propertyP_resolution (A B : DifferentialGradedAlgebra.{u, u} R)
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

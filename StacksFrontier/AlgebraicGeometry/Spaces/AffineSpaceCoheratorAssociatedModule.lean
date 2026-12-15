@@ -81,19 +81,21 @@ sections functor, both right adjoints of the same inclusion.
 * [Stacks Project, Tag 01BH](https://stacks.math.columbia.edu/tag/01BH)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.additive_affineChartAssociatedModuleEquivalence_functor
 attribute [local instance] AlgebraicGeometry.Space.additive_affineChartGlobalSections
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (hAffine : IsAffineSpace B S hS F)
 
@@ -105,7 +107,7 @@ def affineSpaceAffineChart : BigFppfOver B S hS := hAffine.choose
 
 /-- The underlying scheme of `AlgebraicGeometry.Space.affineSpaceAffineChart` is affine. -/
 theorem isAffine_affineSpaceAffineChart :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (affineSpaceAffineChart B S hS F hAffine)) :=
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (affineSpaceAffineChart B S hS F hAffine)) :=
   hAffine.choose_spec.1
 
 /-- An affine algebraic space is isomorphic to the presheaf represented by
@@ -242,3 +244,4 @@ def coheratorIsoGlobalSectionsAssociated_of_isAffineSpace :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -81,11 +81,12 @@ Stacks 07UM, whose attribute is placed where both clauses close.
 * [Stacks Project, Tag 04JS](https://stacks.math.columbia.edu/tag/04JS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -252,7 +253,7 @@ The two cartesianness hypotheses are discharged by Descent, Proposition 03DX (2)
 `AlgebraicGeometry.Space.isCartesianOnAffineCharts_of_isQuasicoherentOnSite`. -/
 theorem chartSubmodule_idealPowSubmodule_eq_of_isQuasicoherentOnSite
     (I : IdealSheaves B S hS F hF) (n : ℕ) (M : Modules.{u, u} B S hS F hF)
-    (hM : M.IsQuasicoherentOnSite) (hI : I.toSheafOfModules.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hI : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
     (V : SmallEtale B S hS F)
     (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V)) :
     chartSubmodule B S hS F hF (idealPowSubmodule I n M) V
@@ -265,3 +266,4 @@ theorem chartSubmodule_idealPowSubmodule_eq_of_isQuasicoherentOnSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

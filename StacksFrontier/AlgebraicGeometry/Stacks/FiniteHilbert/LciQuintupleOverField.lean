@@ -92,18 +92,20 @@ field of the data without transport.
 * [Stacks Project, Tag 06DA](https://stacks.math.columbia.edu/tag/06DA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 universe u w v₂ u₂
 
 namespace AlgebraicGeometry.Stack.FiniteHilbert
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 𝒴 : StackInGroupoids.{w, u, v₂, u + 1, u₂} (BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, v₂, u + 1, u₂} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory}
 
@@ -120,8 +122,8 @@ theorem exists_lciLocus_object_of_isFieldObject
       ∀ (P : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hP : IsAlgebraicSpace B U.left.obj U.left.property P),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
-            F.toFunctor) (presheafOfCategories (P ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
+            F.toFunctor) (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) →
         Space.IsSurjective B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨P, hP⟩)).hom)
     (hFlfp : ∀ (U : BigFppfOver B S hS)
@@ -130,8 +132,8 @@ theorem exists_lciLocus_object_of_isFieldObject
       ∀ (P : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hP : IsAlgebraicSpace B U.left.obj U.left.property P),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
-            F.toFunctor) (presheafOfCategories (P ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
+            F.toFunctor) (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) →
         Space.IsLocallyOfFinitePresentation B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨P, hP⟩)).hom)
     (U : BigFppfOver B S hS) (hU : IsFieldObject B S hS U)
@@ -144,23 +146,23 @@ theorem exists_lciLocus_object_of_isFieldObject
     𝒴.isStackInGroupoids.isFiberedInGroupoids.isFibered
   -- the scheme-valued point of `𝒴` extending `y`, by the 2-Yoneda lemma
   set yp : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.toBasedCategory.obj :=
-    Functor.slicePointOfObject 𝒴.toBasedCategory.p U y hy with hypdef
+    CategoryTheory.Functor.slicePointOfObject 𝒴.toBasedCategory.p U y hy with hypdef
   have hypcomp : yp ⋙ 𝒴.toBasedCategory.p = Over.map U.hom :=
-    Functor.slicePointOfObject_comp 𝒴.toBasedCategory.p U y hy
+    CategoryTheory.Functor.slicePointOfObject_comp 𝒴.toBasedCategory.p U y hy
   set yUnit : yp.obj (Over.mk (𝟙 U.left)) ⟶ y :=
-    Functor.slicePointUnit 𝒴.toBasedCategory.p U y hy with hyunitdef
+    CategoryTheory.Functor.slicePointUnit 𝒴.toBasedCategory.p U y hy with hyunitdef
   have hyUnit : 𝒴.toBasedCategory.p.IsHomLift (𝟙 U) yUnit :=
-    Functor.isHomLift_slicePointUnit 𝒴.toBasedCategory.p U y hy
+    CategoryTheory.Functor.isHomLift_slicePointUnit 𝒴.toBasedCategory.p U y hy
   -- the fibre `X_y`, by representability of `F`
   obtain ⟨Xy, hXy, ⟨e⟩⟩ := hFrep U yp hypcomp
   -- `U` is nonempty, being the spectrum of a field
   have hUne : Nonempty ((BigFppfOver.toScheme B S hS).obj U) :=
-    ⟨ek.inv.base (Classical.choice (inferInstance : Nonempty (Spec (.of k))))⟩
+    ⟨ek.inv.base (Classical.choice (inferInstance : Nonempty (AlgebraicGeometry.Spec (.of k))))⟩
   -- a nonempty étale chart of `X_y`, locally of finite presentation over `U`
   obtain ⟨T, φ, hφet, hTne, hTlfp⟩ :=
     Space.exists_nonempty_etaleChart_locallyOfFinitePresentation B S hS U Xy hXy
       (hFsurj U yp hypcomp Xy hXy ⟨e⟩) (hFlfp U yp hypcomp Xy hXy ⟨e⟩) hUne
-  have : LocallyOfFinitePresentation (B.inclusion.map T.hom) := hTlfp
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map T.hom) := hTlfp
   -- the regular slice of the chart, finite locally free of positive degree over the field
   obtain ⟨d, hd, Z, i, hiimm, hreg, hflf⟩ :=
     Stacks.AlgebraicGeometry.exists_isRegularImmersion_isFiniteLocallyFreeOfRank_of_field k
@@ -197,26 +199,26 @@ theorem exists_lciLocus_object_of_isFieldObject
   have hαinv : 𝒴.toBasedCategory.p.IsHomLift
       (𝟙 ((Over.map U.hom).obj Zu)) α.inv :=
     IsHomLift.lift_id_inv 𝒴.toBasedCategory.p _ α
-  have hmapToMkId := Functor.isHomLift_map_toMkId 𝒴.toBasedCategory.p U yp hypcomp Zu
-  have hright : 𝒴.toBasedCategory.p.IsHomLift (Functor.structHom U Zu)
-      (yp.map (Functor.toMkId U Zu) ≫ yUnit) :=
-    IsHomLift.comp_lift_id_right' 𝒴.toBasedCategory.p (Functor.structHom U Zu)
-      (yp.map (Functor.toMkId U Zu)) U yUnit
-  have hαover : 𝒴.toBasedCategory.p.IsHomLift (Functor.structHom U Zu)
-      (α.inv ≫ yp.map (Functor.toMkId U Zu) ≫ yUnit) :=
+  have hmapToMkId := CategoryTheory.Functor.isHomLift_map_toMkId 𝒴.toBasedCategory.p U yp hypcomp Zu
+  have hright : 𝒴.toBasedCategory.p.IsHomLift (CategoryTheory.Functor.structHom U Zu)
+      (yp.map (CategoryTheory.Functor.toMkId U Zu) ≫ yUnit) :=
+    IsHomLift.comp_lift_id_right' 𝒴.toBasedCategory.p (CategoryTheory.Functor.structHom U Zu)
+      (yp.map (CategoryTheory.Functor.toMkId U Zu)) U yUnit
+  have hαover : 𝒴.toBasedCategory.p.IsHomLift (CategoryTheory.Functor.structHom U Zu)
+      (α.inv ≫ yp.map (CategoryTheory.Functor.toMkId U Zu) ≫ yUnit) :=
     IsHomLift.comp_lift_id_left' 𝒴.toBasedCategory.p ((Over.map U.hom).obj Zu) α.inv
-      (Functor.structHom U Zu) (yp.map (Functor.toMkId U Zu) ≫ yUnit)
+      (CategoryTheory.Functor.structHom U Zu) (yp.map (CategoryTheory.Functor.toMkId U Zu) ≫ yUnit)
   -- the quintuple
   refine ⟨d, hd,
     { U := U
       Z := (Over.map U.hom).obj Zu
-      q := Functor.structHom U Zu
+      q := CategoryTheory.Functor.structHom U Zu
       finiteLocallyFree := hflf'
       y := y
       y_over := hy
       x := x
       x_over := hx
-      α := α.inv ≫ yp.map (Functor.toMkId U Zu) ≫ yUnit
+      α := α.inv ≫ yp.map (CategoryTheory.Functor.toMkId U Zu) ≫ yUnit
       α_over := hαover }, ?_, rfl⟩
   -- membership of the locus, tested on the datum just assembled
   refine (lciLocus_iff
@@ -237,3 +239,4 @@ theorem exists_lciLocus_object_of_isFieldObject
 end AlgebraicGeometry.Stack.FiniteHilbert
 
 end
+end Stacks

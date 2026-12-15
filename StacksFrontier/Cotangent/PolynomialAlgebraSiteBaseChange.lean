@@ -52,12 +52,14 @@ products are stated, so no transport along a `RingHom` equality is needed.
 * [Stacks Project, Tag 08PR](https://stacks.math.columbia.edu/tag/08PR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 universe u
 
@@ -194,3 +196,4 @@ theorem polynomialBaseChange_map_left {X Y : polynomialSite A B} (f : X ⟶ Y) :
 end CommAlgCat
 
 end
+end Stacks

@@ -27,9 +27,10 @@ indexed by a factorization through `U` to that factorization.
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
 
 universe u v w
 
@@ -42,7 +43,7 @@ category of `U`. -/
 @[stacks 0402]
 theorem exists_algebraicSpace_over_baseChange
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (hf : Stack.IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (U : BigFppfOver B S hS)
@@ -52,11 +53,11 @@ theorem exists_algebraicSpace_over_baseChange
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F)
       (Fy : SpacesOverSmallerBase B U.left.obj S U.left.property hS U.hom),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor f))
-        (presheafOfCategories (F ⋙ typeToCat)).p) ∧
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) ∧
       Fy = (spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩ ∧
-      ∃ (ι : Fy.obj.left ≅ (OverShriek.relocalizePresheafFunctor U.hom).obj F),
+      ∃ (ι : Fy.obj.left ≅ (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj F),
         ∀ (W : BigFppfOver B S hS) (s : Fy.obj.left.obj (op W)),
           (Fy.obj.hom.app (op W) s).left = (ι.hom.app (op W) s).val.1 := by
   obtain ⟨F, hF, hEquiv⟩ := hf U y hy
@@ -80,3 +81,4 @@ theorem exists_algebraicSpace_over_baseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

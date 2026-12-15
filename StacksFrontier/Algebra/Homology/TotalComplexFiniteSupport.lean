@@ -37,11 +37,13 @@ of the comparison. `isIso_totalMapf_of_finite` asks it for a single total degree
 its conclusion concerns.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 variable {C : Type*} [Category* C] [Preadditive C]
   {I₁ I₂ I₁₂ : Type*} {c₁ : ComplexShape I₁} {c₂ : ComplexShape I₂}
@@ -60,6 +62,7 @@ lemma isZero_total_X_of_isZero (n : I₁₂)
 end HomologicalComplex₂
 
 namespace HomologicalComplex₂.TotalMap
+open scoped _root_.HomologicalComplex₂
 
 variable {C : Type*} {D : Type*} [Category* C] [Category* D] [Preadditive C] [Preadditive D]
   {I₁ I₂ I₁₂ : Type*} {c₁ : ComplexShape I₁} {c₂ : ComplexShape I₂} {c₁₂ : ComplexShape I₁₂}
@@ -104,3 +107,4 @@ theorem totalIsoOfFinite_hom_eq_totalMap
 end HomologicalComplex₂.TotalMap
 
 end
+end Stacks

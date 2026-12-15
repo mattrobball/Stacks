@@ -25,19 +25,21 @@ fppf site `B`, and let `𝓕` be a quasi-coherent `𝒪_X`-module. Then `R^n f_*
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 open Stacks.Cohomology.ModuleDirectImageOnACover in
 /-- For an affine morphism `f : X ⟶ Y` of algebraic spaces over `S`, a quasi-coherent
@@ -46,7 +48,7 @@ open Stacks.Cohomology.ModuleDirectImageOnACover in
 theorem isZero_rightDerived_modulePushforward_of_isQuasicoherentOnSite
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (haff : IsAffineHom B S hS f.hom)
     (G : Modules.{u, u} B S hS X.obj
-        X.property) (hG : G.IsQuasicoherentOnSite) (n : ℕ) (hn : 0 < n) :
+        X.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (n : ℕ) (hn : 0 < n) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     IsZero (((modulePushforward B S hS f).rightDerived n).obj G) := by
   have hres := hasInjectiveResolutions_modules B S hS X.obj X.property
@@ -69,3 +71,4 @@ theorem isZero_rightDerived_modulePushforward_of_isQuasicoherentOnSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -83,7 +83,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.AlgebraicGeometry.ProjPolyChart (projToSpecCoeff)
 open Stacks.ProjectiveBundleDeRham (projectiveTwistOne isInvertible_projectiveTwistOne)
 open Stacks.AlgebraicGeometry.ProjectiveSpaceHodge (projectiveTwistingSheafOnePicardClass)
-open AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent reindexHodgeDeg hodgeCohomologyCup)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent reindexHodgeDeg hodgeCohomologyCup)
 open scoped TensorProduct
 
 universe u

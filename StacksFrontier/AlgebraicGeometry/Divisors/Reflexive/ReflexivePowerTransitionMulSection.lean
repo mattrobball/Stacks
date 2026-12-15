@@ -536,9 +536,9 @@ system* to `𝒪_V →^{s|_V} ℱ|_V →^{s|_V} (ℱ|_V)^{⊗ 2} → ⋯`, which
 [Stacks, Tag 01PW] is about.  The reflexive hull contributes nothing: it is cancelled by
 `restrict_toDoubleDual_comp_restrictPowerSuccIso_hom`, and the passage from the restriction of
 multiplication by `s` to multiplication by `s|_V` is `restrict_mulSection`. -/
-theorem restrict_reflexivePowerTransition_comp_restrictPowerIso_hom' [IsIntegral X]
+theorem restrict_reflexivePowerTransition_comp_restrictPowerIso_hom' [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] (F : X.Modules) (V : X.Opens)
-    (hF : _root_.SheafOfModules.IsCoherent F) [Nonempty V.toScheme]
+    (hF : Root.SheafOfModules.IsCoherent F) [Nonempty V.toScheme]
     (hV : Stacks.SheafOfModules.IsInvertible V.toScheme.sheaf.obj
       V.toScheme.ringCatSheaf.property ((Scheme.Modules.restrictFunctor V.ι).obj F))
     (s : F.sections) (n : ℕ) :

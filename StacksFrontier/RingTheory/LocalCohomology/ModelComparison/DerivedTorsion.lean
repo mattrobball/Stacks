@@ -173,17 +173,17 @@ def derivedSectionsWithSupportInIsoDerivedPowerTorsion
     letI P : ObjectProperty (ModuleCat.{max u v} A) := fun M ↦ IsIPowerTorsion A M I
     letI : P.IsSerreClass := isSerreClass_isIPowerTorsion I hI
     letI : PreservesFiniteLimits P.ι :=
-      ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
+      CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
     letI : PreservesFiniteColimits P.ι :=
-      ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
+      CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
     derivedSectionsWithSupportIn.{u, v} A (PrimeSpectrum.zeroLocus (I : Set A)) ≅
       Dualizing.derivedPowerTorsion.{u, v} A I hI ⋙ P.ι.mapDerivedCategory := by
   let P : ObjectProperty (ModuleCat.{max u v} A) := fun M ↦ IsIPowerTorsion A M I
   let : P.IsSerreClass := isSerreClass_isIPowerTorsion I hI
   let : PreservesFiniteLimits P.ι :=
-    ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
+    CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
   let : PreservesFiniteColimits P.ι :=
-    ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
+    CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
   set W := HomotopyCategory.quasiIso (ModuleCat.{max u v} A) (ComplexShape.up ℤ) with hW
   set T := PrimeSpectrum.zeroLocus (I : Set A) with hT
   set β : (sectionsWithSupportInFunctor.{u, v} A T).mapHomotopyCategory (ComplexShape.up ℤ) ⋙

@@ -51,7 +51,7 @@ coherent sheaves whose supports all have delta-dimension at most `k`. -/
 @[stacks 02QZ]
 theorem cycleAssociatedToCoherentSheaf_add (C : ChowSituation.{u}) (f : X ⟶ C.S)
     [LocallyOfFiniteType f] (E : ShortComplex X.Modules) (hE : E.ShortExact)
-    [E.X₁.IsCoherent] [E.X₂.IsCoherent] [E.X₃.IsCoherent] (k : ℤ)
+    [(Root.SheafOfModules.IsCoherent E.X₁)] [(Root.SheafOfModules.IsCoherent E.X₂)] [(Root.SheafOfModules.IsCoherent E.X₃)] (k : ℤ)
     (hk₁ : schemeDeltaDimension C ((reducedSupport E.X₁).subschemeι ≫ f) ≤ (k : EInt))
     (hk₂ : schemeDeltaDimension C ((reducedSupport E.X₂).subschemeι ≫ f) ≤ (k : EInt))
     (hk₃ : schemeDeltaDimension C ((reducedSupport E.X₃).subschemeι ≫ f) ≤ (k : EInt)) :

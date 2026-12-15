@@ -82,9 +82,10 @@ matched with `LocallyOfFiniteType` and `LocallyOfFinitePresentation` of schemes.
 * [Stacks Project, Tag 0F9R](https://stacks.math.columbia.edu/tag/0F9R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -94,7 +95,7 @@ namespace BeauvilleLaszlo.Space
 
 section RespectsIso
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The square of an isomorphism of arrows `e : f ≅ f'` with horizontal sides the components of
 `e.inv` is a pullback square. -/
@@ -105,7 +106,7 @@ private theorem isPullback_arrowIso {C : Type*} [Category C] {f f' : Arrow C} (e
 /-- Finiteness of morphisms of algebraic spaces respects isomorphisms of arrows. -/
 private theorem isFinite_respectsIso :
     MorphismProperty.RespectsIso
-      (fun {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (k : F ⟶ G) ↦
+      (fun {F G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (k : F ⟶ G) ↦
         AlgebraicGeometry.Space.IsFinite B S hS k) :=
   MorphismProperty.RespectsIso.of_respects_arrow_iso _ fun _ _ e hf ↦
     AlgebraicGeometry.Space.isFinite_of_isPullback B S hS (isPullback_arrowIso e) hf
@@ -113,7 +114,7 @@ private theorem isFinite_respectsIso :
 /-- Quasi-compactness of morphisms of algebraic spaces respects isomorphisms of arrows. -/
 private theorem isQuasiCompact_respectsIso :
     MorphismProperty.RespectsIso
-      (fun {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (k : F ⟶ G) ↦
+      (fun {F G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (k : F ⟶ G) ↦
         AlgebraicGeometry.Space.IsQuasiCompact B S hS k) :=
   MorphismProperty.RespectsIso.of_respects_arrow_iso _ fun _ _ e hf ↦
     AlgebraicGeometry.Space.isQuasiCompact_of_isPullback B S hS (isPullback_arrowIso e) hf
@@ -121,7 +122,7 @@ private theorem isQuasiCompact_respectsIso :
 /-- Quasi-separatedness of morphisms of algebraic spaces respects isomorphisms of arrows. -/
 private theorem isQuasiSeparated_respectsIso :
     MorphismProperty.RespectsIso
-      (fun {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (k : F ⟶ G) ↦
+      (fun {F G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (k : F ⟶ G) ↦
         AlgebraicGeometry.Space.IsQuasiSeparated B S hS k) :=
   MorphismProperty.RespectsIso.of_respects_arrow_iso _ fun _ _ e hf ↦
     AlgebraicGeometry.Space.isQuasiSeparated_of_isPullback B S hS (isPullback_arrowIso e) hf
@@ -136,7 +137,7 @@ private theorem respectsIso_and {C : Type*} [Category C] (P₁ P₂ : MorphismPr
 /-- Finite type of morphisms of algebraic spaces respects isomorphisms of arrows. -/
 private theorem isFiniteType_respectsIso :
     MorphismProperty.RespectsIso
-      (fun {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (k : F ⟶ G) ↦
+      (fun {F G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (k : F ⟶ G) ↦
         AlgebraicGeometry.Space.IsFiniteType B S hS k) :=
   @respectsIso_and _ _
     (fun ⦃_ _⦄ k ↦ AlgebraicGeometry.Space.IsLocallyOfFiniteType B S hS k)
@@ -148,7 +149,7 @@ private theorem isFiniteType_respectsIso :
 isomorphisms of arrows. -/
 private theorem isFlat_and_isFinitePresentation_respectsIso :
     MorphismProperty.RespectsIso
-      (fun {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (k : F ⟶ G) ↦
+      (fun {F G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (k : F ⟶ G) ↦
         AlgebraicGeometry.Space.IsFlat B S hS k ∧
           AlgebraicGeometry.Space.IsFinitePresentation B S hS k) :=
   @respectsIso_and _ _
@@ -171,16 +172,16 @@ end RespectsIso
 
 section Representable
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of the site between objects with affine underlying schemes is of finite type as
 a morphism of algebraic spaces exactly when its underlying morphism of schemes is locally of
 finite type: quasi-compactness holds on both sides. -/
-private theorem isFiniteType_yoneda_map_iff_of_isAffine {V W : BigFppfOver B S hS} (ψ : V ⟶ W)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W)) :
+private theorem isFiniteType_yoneda_map_iff_of_isAffine {V W : AlgebraicGeometry.BigFppfOver B S hS} (ψ : V ⟶ W)
+    (hV : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V))
+    (hW : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W)) :
     AlgebraicGeometry.Space.IsFiniteType B S hS (yoneda.map ψ) ↔
-      LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map ψ) :=
+      LocallyOfFiniteType ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ψ) :=
   ⟨fun h ↦ (AlgebraicGeometry.Space.isLocallyOfFiniteType_yoneda_map_iff B S hS ψ).1 h.1,
     fun h ↦ ⟨(AlgebraicGeometry.Space.isLocallyOfFiniteType_yoneda_map_iff B S hS ψ).2 h,
       AlgebraicGeometry.Space.isQuasiCompact_of_presheaf_quasiCompact B S hS
@@ -192,19 +193,19 @@ presentation as a morphism of algebraic spaces exactly when its underlying morph
 is flat and locally of finite presentation: quasi-compactness and quasi-separatedness hold on
 both sides. -/
 private theorem isFlat_and_isFinitePresentation_yoneda_map_iff_of_isAffine
-    {V W : BigFppfOver B S hS} (ψ : V ⟶ W)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W)) :
+    {V W : AlgebraicGeometry.BigFppfOver B S hS} (ψ : V ⟶ W)
+    (hV : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V))
+    (hW : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W)) :
     (AlgebraicGeometry.Space.IsFlat B S hS (yoneda.map ψ) ∧
         AlgebraicGeometry.Space.IsFinitePresentation B S hS (yoneda.map ψ)) ↔
-      (Flat ((BigFppfOver.toScheme B S hS).map ψ) ∧
-        LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map ψ)) := by
+      (Flat ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ψ) ∧
+        LocallyOfFinitePresentation ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ψ)) := by
   refine and_congr (AlgebraicGeometry.Space.holdsOnEveryEtaleChart_yoneda_map_iff B S hS
-    Flat.isEtaleLocalOnSourceAndTarget ψ) ⟨fun h ↦ ?_, fun h ↦ ⟨?_, ?_, ?_⟩⟩
+    AlgebraicGeometry.Flat.isEtaleLocalOnSourceAndTarget ψ) ⟨fun h ↦ ?_, fun h ↦ ⟨?_, ?_, ?_⟩⟩
   · exact (AlgebraicGeometry.Space.holdsOnEveryEtaleChart_yoneda_map_iff B S hS
-      LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget ψ).1 h.1
+      AlgebraicGeometry.LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget ψ).1 h.1
   · exact (AlgebraicGeometry.Space.holdsOnEveryEtaleChart_yoneda_map_iff B S hS
-      LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget ψ).2 h
+      AlgebraicGeometry.LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget ψ).2 h
   · exact AlgebraicGeometry.Space.isQuasiCompact_of_presheaf_quasiCompact B S hS
       ((AlgebraicGeometry.Space.presheaf_yoneda_map_iff B S hS inferInstance ψ).2 inferInstance)
   · exact (AlgebraicGeometry.Space.isQuasiSeparated_yoneda_map_iff B S hS ψ).2 inferInstance
@@ -221,13 +222,13 @@ underneath `j` of the morphism of schemes underneath `ψ` are isomorphic arrows.
 biconditional form of `AlgebraicGeometry.prop_overPullback_map_of_prop_toScheme_pullback_map`,
 with the same proof. -/
 private theorem prop_toScheme_pullback_map_iff_prop_overPullback_map
-    (P : MorphismProperty Scheme.{u}) [P.RespectsIso] (B : BigFppfSite.{u})
+    (P : MorphismProperty Scheme.{u}) [P.RespectsIso] (B : AlgebraicGeometry.BigFppfSite.{u})
     (X T : Scheme.{u}) (hX : B.Contains X) (hT : B.Contains T) (j : B.obj hT ⟶ B.obj hX)
     (ρ : T ⟶ X) (hρ : B.inclusion.map j = ρ)
-    {TL TV : BigFppfOver B X hX} (ψ : TL ⟶ TV)
+    {TL TV : AlgebraicGeometry.BigFppfOver B X hX} (ψ : TL ⟶ TV)
     (h : Over.mk (B.inclusion.map TL.hom) ⟶ Over.mk (B.inclusion.map TV.hom))
-    (hh : h.left = (BigFppfOver.toScheme B X hX).map ψ) :
-    P ((BigFppfOver.toScheme B T hT).map ((Over.pullback j).map ψ)) ↔
+    (hh : h.left = (AlgebraicGeometry.BigFppfOver.toScheme B X hX).map ψ) :
+    P ((AlgebraicGeometry.BigFppfOver.toScheme B T hT).map ((Over.pullback j).map ψ)) ↔
       P ((Over.pullback ρ).map h).left := by
   let : PreservesLimitsOfShape WalkingCospan B.inclusion := inferInstance
   have hTVsq : IsPullback (B.inclusion.map (pullback.fst TV.hom j))
@@ -239,29 +240,29 @@ private theorem prop_toScheme_pullback_map_iff_prop_overPullback_map
   have hi₂ : i₂.hom ≫ pullback.fst (B.inclusion.map TV.hom) ρ =
       B.inclusion.map (pullback.fst TV.hom j) :=
     hTVsq.isoIsPullback_hom_fst _ _ _
-  have sqA : IsPullback ((BigFppfOver.toScheme B T hT).map ((Over.pullback j).map ψ))
+  have sqA : IsPullback ((AlgebraicGeometry.BigFppfOver.toScheme B T hT).map ((Over.pullback j).map ψ))
       (B.inclusion.map (pullback.fst TL.hom j)) (B.inclusion.map (pullback.fst TV.hom j))
-      ((BigFppfOver.toScheme B X hX).map ψ) :=
-    (OverShriek.isPullback_pullback_map j ψ).map B.inclusion
+      ((AlgebraicGeometry.BigFppfOver.toScheme B X hX).map ψ) :=
+    (CategoryTheory.OverShriek.isPullback_pullback_map j ψ).map B.inclusion
   have sqB : IsPullback ((Over.pullback ρ).map h).left
       (pullback.fst (B.inclusion.map TL.hom) ρ)
       (pullback.fst (B.inclusion.map TV.hom) ρ) h.left :=
-    OverShriek.isPullback_pullback_map ρ h
+    CategoryTheory.OverShriek.isPullback_pullback_map ρ h
   have sqA' : IsPullback
-      ((BigFppfOver.toScheme B T hT).map ((Over.pullback j).map ψ) ≫ i₂.hom)
+      ((AlgebraicGeometry.BigFppfOver.toScheme B T hT).map ((Over.pullback j).map ψ) ≫ i₂.hom)
       (B.inclusion.map (pullback.fst TL.hom j))
       (pullback.fst (B.inclusion.map TV.hom) ρ) h.left :=
     sqA.of_iso (Iso.refl _) i₂ (Iso.refl _) (Iso.refl _) (by simp) (by simp)
       (by simpa using hi₂.symm) (by simp [hh])
-  rw [← prop_snd_iff_of_isPullback P sqA'.flip sqB.flip, P.cancel_right_of_respectsIso]
+  rw [← CategoryTheory.prop_snd_iff_of_isPullback P sqA'.flip sqB.flip, P.cancel_right_of_respectsIso]
 
 /-- The base change along a morphism of affine bases of an object of the site with affine
 underlying scheme has affine underlying scheme. -/
-private theorem isAffine_toScheme_overPullback_obj (B : BigFppfSite.{u}) (X T : Scheme.{u})
+private theorem isAffine_toScheme_overPullback_obj (B : AlgebraicGeometry.BigFppfSite.{u}) (X T : Scheme.{u})
     (hX : B.Contains X) (hT : B.Contains T) [IsAffine X] [IsAffine T]
-    (j : B.obj hT ⟶ B.obj hX) {T₀ : BigFppfOver B X hX}
-    (hT₀ : IsAffine ((BigFppfOver.toScheme B X hX).obj T₀)) :
-    IsAffine ((BigFppfOver.toScheme B T hT).obj ((Over.pullback j).obj T₀)) := by
+    (j : B.obj hT ⟶ B.obj hX) {T₀ : AlgebraicGeometry.BigFppfOver B X hX}
+    (hT₀ : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B X hX).obj T₀)) :
+    IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B T hT).obj ((Over.pullback j).obj T₀)) := by
   have hpb : IsPullback (B.inclusion.map (pullback.fst T₀.hom j))
       (B.inclusion.map (pullback.snd T₀.hom j))
       (B.inclusion.map T₀.hom) (B.inclusion.map j) :=
@@ -278,25 +279,25 @@ schemes, the restriction along `j` of a morphism `p` represented by `ψ` has `Q`
 base change along the underlying morphism of schemes `ρ` of a morphism `h` of schemes over `X`
 underlying `ψ` has `P`. -/
 private theorem prop_relocalizeRestrict_map_iff_prop_overPullback_map
-    (B : BigFppfSite.{u}) (X T : Scheme.{u}) (hX : B.Contains X) (hT : B.Contains T)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (X T : Scheme.{u}) (hX : B.Contains X) (hT : B.Contains T)
     [IsAffine X] [IsAffine T]
-    (Q : MorphismProperty ((BigFppfOver B T hT)ᵒᵖ ⥤ Type u)) [Q.RespectsIso]
+    (Q : MorphismProperty ((AlgebraicGeometry.BigFppfOver B T hT)ᵒᵖ ⥤ Type u)) [Q.RespectsIso]
     (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    (hQP : ∀ {V W : BigFppfOver B T hT} (ψ : V ⟶ W),
-      IsAffine ((BigFppfOver.toScheme B T hT).obj V) →
-      IsAffine ((BigFppfOver.toScheme B T hT).obj W) →
-      (Q (yoneda.map ψ) ↔ P ((BigFppfOver.toScheme B T hT).map ψ)))
+    (hQP : ∀ {V W : AlgebraicGeometry.BigFppfOver B T hT} (ψ : V ⟶ W),
+      IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B T hT).obj V) →
+      IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B T hT).obj W) →
+      (Q (yoneda.map ψ) ↔ P ((AlgebraicGeometry.BigFppfOver.toScheme B T hT).map ψ)))
     (j : B.obj hT ⟶ B.obj hX) (ρ : T ⟶ X) (hρ : B.inclusion.map j = ρ)
-    {TL TV : BigFppfOver B X hX}
-    (hTL : IsAffine ((BigFppfOver.toScheme B X hX).obj TL))
-    (hTV : IsAffine ((BigFppfOver.toScheme B X hX).obj TV)) (ψ : TL ⟶ TV)
+    {TL TV : AlgebraicGeometry.BigFppfOver B X hX}
+    (hTL : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B X hX).obj TL))
+    (hTV : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B X hX).obj TV)) (ψ : TL ⟶ TV)
     (h : Over.mk (B.inclusion.map TL.hom) ⟶ Over.mk (B.inclusion.map TV.hom))
-    (hh : h.left = (BigFppfOver.toScheme B X hX).map ψ)
-    {L V : (BigFppfOver B X hX)ᵒᵖ ⥤ Type u} (p : L ⟶ V)
+    (hh : h.left = (AlgebraicGeometry.BigFppfOver.toScheme B X hX).map ψ)
+    {L V : (AlgebraicGeometry.BigFppfOver B X hX)ᵒᵖ ⥤ Type u} (p : L ⟶ V)
     (eL : L ≅ yoneda.obj TL) (eV : V ≅ yoneda.obj TV)
     (hψ : yoneda.map ψ = eL.inv ≫ p ≫ eV.hom) :
-    Q ((OverShriek.relocalizeRestrict j).map p) ↔ P ((Over.pullback ρ).map h).left :=
-  ((Q.arrow_mk_iso_iff (relocalizeRestrictArrowIso B X T hX hT j ψ p eL eV hψ)).trans
+    Q ((CategoryTheory.OverShriek.relocalizeRestrict j).map p) ↔ P ((Over.pullback ρ).map h).left :=
+  ((Q.arrow_mk_iso_iff (AlgebraicGeometry.relocalizeRestrictArrowIso B X T hX hT j ψ p eL eV hψ)).trans
     (hQP _ (isAffine_toScheme_overPullback_obj B X T hX hT j hTL)
       (isAffine_toScheme_overPullback_obj B X T hX hT j hTV))).trans
     (prop_toScheme_pullback_map_iff_prop_overPullback_map P B X T hX hT j ρ hρ ψ h hh)
@@ -308,7 +309,7 @@ end Transport
 section Generic
 
 variable {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-  (B : BigFppfSite.{u})
+  (B : AlgebraicGeometry.BigFppfSite.{u})
   (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
   (hU : B.Contains (Spec (.of (Localization.Away f))))
   (hX' : B.Contains (Spec (.of R')))
@@ -337,7 +338,7 @@ changes to `U`, `U'` and `X'` do. -/
 private def AffineSchemeRow (P : MorphismProperty Scheme.{u}) : Prop :=
   letI : Algebra R R' := g.toAlgebra
   ∀ (A C : Type u) [CommRing A] [CommRing C] [Algebra R A] [Algebra R C],
-    (_root_.BeauvilleLaszlo.beauvilleLaszloModuleSequence (S := R') C f).ShortExact →
+    (beauvilleLaszloModuleSequence (S := R') C f).ShortExact →
     ∀ h : Over.mk (Spec.map (CommRingCat.ofHom (algebraMap R A))) ⟶
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap R C))),
     P h.left ↔
@@ -356,57 +357,57 @@ over `X = Spec R`, with `L` and `V` affine and `V` glueable, has `Q` if and only
 changes to `U`, `U'` and `X'` have `Q`. -/
 private theorem prop_iff_prop_baseChange_of_isAffineSpace
     (Q : ∀ (T : Scheme.{u}) (hT : B.Contains T),
-      MorphismProperty ((BigFppfOver B T hT)ᵒᵖ ⥤ Type u))
+      MorphismProperty ((AlgebraicGeometry.BigFppfOver B T hT)ᵒᵖ ⥤ Type u))
     (hQi : ∀ (T : Scheme.{u}) (hT : B.Contains T), (Q T hT).RespectsIso)
     (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    (hQP : ∀ (T : Scheme.{u}) (hT : B.Contains T) {V W : BigFppfOver B T hT} (ψ : V ⟶ W),
-      IsAffine ((BigFppfOver.toScheme B T hT).obj V) →
-      IsAffine ((BigFppfOver.toScheme B T hT).obj W) →
-      (Q T hT (yoneda.map ψ) ↔ P ((BigFppfOver.toScheme B T hT).map ψ)))
+    (hQP : ∀ (T : Scheme.{u}) (hT : B.Contains T) {V W : AlgebraicGeometry.BigFppfOver B T hT} (ψ : V ⟶ W),
+      IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B T hT).obj V) →
+      IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B T hT).obj W) →
+      (Q T hT (yoneda.map ψ) ↔ P ((AlgebraicGeometry.BigFppfOver.toScheme B T hT).map ψ)))
     (hscheme : AffineSchemeRow g f P)
-    {L V : AlgebraicSpaces B (Spec (.of R)) hX} (p : L ⟶ V)
+    {L V : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX} (p : L ⟶ V)
     (hLa : AlgebraicGeometry.Space.IsAffineSpace B (Spec (.of R)) hX L.obj)
     (hVa : AlgebraicGeometry.Space.IsAffineSpace B (Spec (.of R)) hX V.obj)
     (hVg : AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX V) :
     Q _ hX p.hom ↔
-      Q _ hU ((OverShriek.relocalizeRestrict (canJU f B hU hX)).map p.hom) ∧
-        Q _ hU' ((OverShriek.relocalizeRestrict
+      Q _ hU ((CategoryTheory.OverShriek.relocalizeRestrict (canJU f B hU hX)).map p.hom) ∧
+        Q _ hU' ((CategoryTheory.OverShriek.relocalizeRestrict
           (canGU g f B hU' hU ≫ canJU f B hU hX)).map p.hom) ∧
-          Q _ hX' ((OverShriek.relocalizeRestrict (canJX' g B hX' hX)).map p.hom) := by
+          Q _ hX' ((CategoryTheory.OverShriek.relocalizeRestrict (canJX' g B hX' hX)).map p.hom) := by
   let : Algebra R R' := g.toAlgebra
   obtain ⟨TL, hTL, ⟨eL0⟩⟩ := hLa
-  obtain ⟨A, hA, φA, ⟨eL1⟩⟩ := BigFppfOver.exists_specOver B hX TL hTL
+  obtain ⟨A, hA, φA, ⟨eL1⟩⟩ := AlgebraicGeometry.BigFppfOver.exists_specOver B hX TL hTL
   obtain ⟨TV, hTV, ⟨eV0⟩⟩ := hVa
-  obtain ⟨C, hC, φC, ⟨eV1⟩⟩ := BigFppfOver.exists_specOver B hX TV hTV
+  obtain ⟨C, hC, φC, ⟨eV1⟩⟩ := AlgebraicGeometry.BigFppfOver.exists_specOver B hX TV hTV
   let : Algebra R A := φA.hom.toAlgebra
   let : Algebra R C := φC.hom.toAlgebra
   obtain ⟨eL, eV, ψ, hψ⟩ :
-      ∃ (eL : L.obj ≅ yoneda.obj (BigFppfOver.specOver B hX hA φA))
-        (eV : V.obj ≅ yoneda.obj (BigFppfOver.specOver B hX hC φC))
-        (ψ : BigFppfOver.specOver B hX hA φA ⟶ BigFppfOver.specOver B hX hC φC),
+      ∃ (eL : L.obj ≅ yoneda.obj (AlgebraicGeometry.BigFppfOver.specOver B hX hA φA))
+        (eV : V.obj ≅ yoneda.obj (AlgebraicGeometry.BigFppfOver.specOver B hX hC φC))
+        (ψ : AlgebraicGeometry.BigFppfOver.specOver B hX hA φA ⟶ AlgebraicGeometry.BigFppfOver.specOver B hX hC φC),
         yoneda.map ψ = eL.inv ≫ p.hom ≫ eV.hom :=
     ⟨eL0 ≪≫ yoneda.mapIso eL1, eV0 ≪≫ yoneda.mapIso eV1,
       yoneda.preimage ((eL0 ≪≫ yoneda.mapIso eL1).inv ≫ p.hom ≫
         (eV0 ≪≫ yoneda.mapIso eV1).hom), yoneda.map_preimage _⟩
   have hCgs : AlgebraicGeometry.Space.IsGlueableGlobalSections g f B hX
-      (BigFppfOver.specOver B hX hC φC) :=
-    hVg (BigFppfOver.specOver B hX hC φC) eV.inv
-      (BigFppfOver.isAffine_toScheme_obj_specOver B hX hC φC)
+      (AlgebraicGeometry.BigFppfOver.specOver B hX hC φC) :=
+    hVg (AlgebraicGeometry.BigFppfOver.specOver B hX hC φC) eV.inv
+      (AlgebraicGeometry.BigFppfOver.isAffine_toScheme_obj_specOver B hX hC φC)
       (AlgebraicGeometry.Space.isEtale_of_isIso B (Spec (.of R)) hX eV.inv)
-  have hCg : (_root_.BeauvilleLaszlo.beauvilleLaszloModuleSequence (S := R')
+  have hCg : (beauvilleLaszloModuleSequence (S := R')
       (C : Type u) f).ShortExact :=
-    (_root_.BeauvilleLaszlo.isGlueableFor_iff_beauvilleLaszloModuleSequence_shortExact _ f).1
+    (isGlueableFor_iff_beauvilleLaszloModuleSequence_shortExact _ f).1
       (isGlueableFor_of_isGlueableGlobalSections g f B hX (C : Type u) hC hCgs)
   let h : Over.mk (Spec.map (CommRingCat.ofHom (algebraMap R (A : Type u)))) ⟶
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap R (C : Type u)))) :=
-    Over.homMk ((BigFppfOver.toScheme B (Spec (.of R)) hX).map ψ)
-      (BigFppfOver.specOverHomMap_comp B hX hA hC φA φC ψ)
-  have hh : h.left = (BigFppfOver.toScheme B (Spec (.of R)) hX).map ψ := rfl
-  have hAa := BigFppfOver.isAffine_toScheme_obj_specOver B hX hA φA
-  have hCa := BigFppfOver.isAffine_toScheme_obj_specOver B hX hC φC
+    Over.homMk ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of R)) hX).map ψ)
+      (AlgebraicGeometry.BigFppfOver.specOverHomMap_comp B hX hA hC φA φC ψ)
+  have hh : h.left = (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of R)) hX).map ψ := rfl
+  have hAa := AlgebraicGeometry.BigFppfOver.isAffine_toScheme_obj_specOver B hX hA φA
+  have hCa := AlgebraicGeometry.BigFppfOver.isAffine_toScheme_obj_specOver B hX hC φC
   have := hQi _ hX
   have hspace : Q _ hX p.hom ↔ P h.left :=
-    ((Q _ hX).arrow_mk_iso_iff (yonedaMapArrowIso B _ hX ψ p.hom eL eV hψ)).symm.trans
+    ((Q _ hX).arrow_mk_iso_iff (AlgebraicGeometry.yonedaMapArrowIso B _ hX ψ p.hom eL eV hψ)).symm.trans
       (hQP _ hX ψ hAa hCa)
   have := hQi _ hU
   have := hQi _ hU'
@@ -427,13 +428,13 @@ under the glueing functor have `Q`. -/
 private theorem prop_iff_prop_canonicalAffineGlueableRestriction_map
     (hcomm : canGU g f B hU' hU ≫ canJU f B hU hX = canGX' g f B hU' hX' ≫ canJX' g B hX' hX)
     (Q : ∀ (T : Scheme.{u}) (hT : B.Contains T),
-      MorphismProperty ((BigFppfOver B T hT)ᵒᵖ ⥤ Type u))
+      MorphismProperty ((AlgebraicGeometry.BigFppfOver B T hT)ᵒᵖ ⥤ Type u))
     (hQi : ∀ (T : Scheme.{u}) (hT : B.Contains T), (Q T hT).RespectsIso)
     (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    (hQP : ∀ (T : Scheme.{u}) (hT : B.Contains T) {V W : BigFppfOver B T hT} (ψ : V ⟶ W),
-      IsAffine ((BigFppfOver.toScheme B T hT).obj V) →
-      IsAffine ((BigFppfOver.toScheme B T hT).obj W) →
-      (Q T hT (yoneda.map ψ) ↔ P ((BigFppfOver.toScheme B T hT).map ψ)))
+    (hQP : ∀ (T : Scheme.{u}) (hT : B.Contains T) {V W : AlgebraicGeometry.BigFppfOver B T hT} (ψ : V ⟶ W),
+      IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B T hT).obj V) →
+      IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B T hT).obj W) →
+      (Q T hT (yoneda.map ψ) ↔ P ((AlgebraicGeometry.BigFppfOver.toScheme B T hT).map ψ)))
     (hscheme : AffineSchemeRow g f P)
     {Y Z : (affineGlueableSpaces g f B hX).FullSubcategory} (φ : Y ⟶ Z) :
     Q _ hX φ.hom.hom ↔
@@ -456,15 +457,15 @@ components under the inverse of the equivalence of Stacks 0F9Q has `Q` exactly w
 components of `β` have `Q`. -/
 private theorem prop_affineGlueingEquivalence_inverse_map_iff
     (hcomm : canGU g f B hU' hU ≫ canJU f B hU hX = canGX' g f B hU' hX' ≫ canJX' g B hX' hX)
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f)
+    (hglue : IsGlueingPair g f)
     (Q : ∀ (T : Scheme.{u}) (hT : B.Contains T),
-      MorphismProperty ((BigFppfOver B T hT)ᵒᵖ ⥤ Type u))
+      MorphismProperty ((AlgebraicGeometry.BigFppfOver B T hT)ᵒᵖ ⥤ Type u))
     (hQi : ∀ (T : Scheme.{u}) (hT : B.Contains T), (Q T hT).RespectsIso)
     (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    (hQP : ∀ (T : Scheme.{u}) (hT : B.Contains T) {V W : BigFppfOver B T hT} (ψ : V ⟶ W),
-      IsAffine ((BigFppfOver.toScheme B T hT).obj V) →
-      IsAffine ((BigFppfOver.toScheme B T hT).obj W) →
-      (Q T hT (yoneda.map ψ) ↔ P ((BigFppfOver.toScheme B T hT).map ψ)))
+    (hQP : ∀ (T : Scheme.{u}) (hT : B.Contains T) {V W : AlgebraicGeometry.BigFppfOver B T hT} (ψ : V ⟶ W),
+      IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B T hT).obj V) →
+      IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B T hT).obj W) →
+      (Q T hT (yoneda.map ψ) ↔ P ((AlgebraicGeometry.BigFppfOver.toScheme B T hT).map ψ)))
     (hscheme : AffineSchemeRow g f P)
     {T₁ T₂ : (affineComponents B _ _ _ hU' hU hX' (canGU g f B hU' hU)
       (canGX' g f B hU' hX')).FullSubcategory} (β : T₁ ⟶ T₂) :
@@ -502,7 +503,7 @@ spaces is finite if and only if the three components of the morphism of triples 
 @[stacks 0F9R "P = finite; morphisms of affine glueable spaces"]
 theorem isFinite_iff_canonicalAffineGlueableRestriction_map
     {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f) (B : BigFppfSite.{u})
+    (hglue : IsGlueingPair g f) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R'))) (hX : B.Contains (Spec (.of R)))
@@ -532,7 +533,7 @@ theorem isFinite_iff_canonicalAffineGlueableRestriction_map
     (by
       let : Algebra R R' := g.toAlgebra
       exact fun _ _ _ _ _ _ _ h ↦
-        _root_.BeauvilleLaszlo.isFinite_iff_baseChange f hglue h) φ
+        isFinite_iff_baseChange f hglue h) φ
 
 /-- **Stacks 0F9R for `P` finite, on the inverse equivalence.** Let `(g : R → R', f)` be a glueing
 pair. For every morphism `β` of glueing triples over `U ← U' → X'` with affine components, the
@@ -541,7 +542,7 @@ equivalence of Stacks 0F9Q is finite if and only if the three components of `β`
 @[stacks 0F9R "P = finite; morphisms of triples with affine components"]
 theorem isFinite_affineGlueingEquivalence_inverse_map_iff
     {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f) (B : BigFppfSite.{u})
+    (hglue : IsGlueingPair g f) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R'))) (hX : B.Contains (Spec (.of R)))
@@ -568,7 +569,7 @@ theorem isFinite_affineGlueingEquivalence_inverse_map_iff
     (by
       let : Algebra R R' := g.toAlgebra
       exact fun _ _ _ _ _ _ _ h ↦
-        _root_.BeauvilleLaszlo.isFinite_iff_baseChange f hglue h) β
+        isFinite_iff_baseChange f hglue h) β
 
 /-- **Stacks 0F9R for `P` closed immersion, on the glueing functor.** Let `(g : R → R', f)` be a
 glueing pair and let `F` be the glueing functor of Stacks 0F9N restricted, as in Stacks 0F9Q, to
@@ -578,7 +579,7 @@ such spaces is a closed immersion if and only if the three components of the mor
 @[stacks 0F9R "P = closed immersion; morphisms of affine glueable spaces"]
 theorem isClosedImmersion_iff_canonicalAffineGlueableRestriction_map
     {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f) (B : BigFppfSite.{u})
+    (hglue : IsGlueingPair g f) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R'))) (hX : B.Contains (Spec (.of R)))
@@ -609,7 +610,7 @@ theorem isClosedImmersion_iff_canonicalAffineGlueableRestriction_map
     (by
       let : Algebra R R' := g.toAlgebra
       exact fun _ _ _ _ _ _ _ h ↦
-        _root_.BeauvilleLaszlo.isClosedImmersion_iff_baseChange f hglue h) φ
+        isClosedImmersion_iff_baseChange f hglue h) φ
 
 /-- Let `(g : R → R', f)` be a glueing pair. For every morphism `β` of glueing triples over
 `U ← U' → X'` with affine components, the morphism of affine glueable algebraic spaces over
@@ -618,7 +619,7 @@ immersion if and only if the three components of `β` are closed immersions. -/
 @[stacks 0F9R "P = closed immersion; morphisms of triples with affine components"]
 theorem isClosedImmersion_affineGlueingEquivalence_inverse_map_iff
     {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f) (B : BigFppfSite.{u})
+    (hglue : IsGlueingPair g f) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R'))) (hX : B.Contains (Spec (.of R)))
@@ -646,7 +647,7 @@ theorem isClosedImmersion_affineGlueingEquivalence_inverse_map_iff
     (by
       let : Algebra R R' := g.toAlgebra
       exact fun _ _ _ _ _ _ _ h ↦
-        _root_.BeauvilleLaszlo.isClosedImmersion_iff_baseChange f hglue h) β
+        isClosedImmersion_iff_baseChange f hglue h) β
 
 /-- **Stacks 0F9R for `P` flat, on the glueing functor.** Let `(g : R → R', f)` be a glueing pair
 and let `F` be the glueing functor of Stacks 0F9N restricted, as in Stacks 0F9Q, to the affine
@@ -656,7 +657,7 @@ spaces is flat if and only if the three components of the morphism of triples `F
 @[stacks 0F9R "P = flat; morphisms of affine glueable spaces"]
 theorem isFlat_iff_canonicalAffineGlueableRestriction_map
     {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f) (B : BigFppfSite.{u})
+    (hglue : IsGlueingPair g f) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R'))) (hX : B.Contains (Spec (.of R)))
@@ -684,11 +685,11 @@ theorem isFlat_iff_canonicalAffineGlueableRestriction_map
       AlgebraicGeometry.Space.holdsOnEveryEtaleChart_respectsIso_presheaf B T hT _)
     @AlgebraicGeometry.Flat.{u}
     (fun T hT _ _ ψ _ _ ↦ AlgebraicGeometry.Space.holdsOnEveryEtaleChart_yoneda_map_iff B T hT
-      Flat.isEtaleLocalOnSourceAndTarget ψ)
+      AlgebraicGeometry.Flat.isEtaleLocalOnSourceAndTarget ψ)
     (by
       let : Algebra R R' := g.toAlgebra
       exact fun _ _ _ _ _ _ hC h ↦
-        _root_.BeauvilleLaszlo.flat_iff_baseChange f hglue hC h) φ
+        flat_iff_baseChange f hglue hC h) φ
 
 /-- **Stacks 0F9R for `P` flat, on the inverse equivalence.** Let `(g : R → R', f)` be a glueing
 pair. For every morphism `β` of glueing triples over `U ← U' → X'` with affine components, the
@@ -697,7 +698,7 @@ equivalence of Stacks 0F9Q is flat if and only if the three components of `β` a
 @[stacks 0F9R "P = flat; morphisms of triples with affine components"]
 theorem isFlat_affineGlueingEquivalence_inverse_map_iff
     {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f) (B : BigFppfSite.{u})
+    (hglue : IsGlueingPair g f) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R'))) (hX : B.Contains (Spec (.of R)))
@@ -722,11 +723,11 @@ theorem isFlat_affineGlueingEquivalence_inverse_map_iff
       AlgebraicGeometry.Space.holdsOnEveryEtaleChart_respectsIso_presheaf B T hT _)
     @AlgebraicGeometry.Flat.{u}
     (fun T hT _ _ ψ _ _ ↦ AlgebraicGeometry.Space.holdsOnEveryEtaleChart_yoneda_map_iff B T hT
-      Flat.isEtaleLocalOnSourceAndTarget ψ)
+      AlgebraicGeometry.Flat.isEtaleLocalOnSourceAndTarget ψ)
     (by
       let : Algebra R R' := g.toAlgebra
       exact fun _ _ _ _ _ _ hC h ↦
-        _root_.BeauvilleLaszlo.flat_iff_baseChange f hglue hC h) β
+        flat_iff_baseChange f hglue hC h) β
 
 /-- **Stacks 0F9R for `P` finite type, on the glueing functor.** Let `(g : R → R', f)` be a glueing
 pair and let `F` be the glueing functor of Stacks 0F9N restricted, as in Stacks 0F9Q, to the
@@ -736,7 +737,7 @@ such spaces is of finite type if and only if the three components of the morphis
 @[stacks 0F9R "P = finite type; morphisms of affine glueable spaces"]
 theorem isFiniteType_iff_canonicalAffineGlueableRestriction_map
     {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f) (B : BigFppfSite.{u})
+    (hglue : IsGlueingPair g f) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R'))) (hX : B.Contains (Spec (.of R)))
@@ -766,7 +767,7 @@ theorem isFiniteType_iff_canonicalAffineGlueableRestriction_map
     (by
       let : Algebra R R' := g.toAlgebra
       exact fun _ _ _ _ _ _ _ h ↦
-        _root_.BeauvilleLaszlo.locallyOfFiniteType_iff_baseChange f hglue h) φ
+        locallyOfFiniteType_iff_baseChange f hglue h) φ
 
 /-- **Stacks 0F9R for `P` finite type, on the inverse equivalence.** Let `(g : R → R', f)` be a
 glueing pair. For every morphism `β` of glueing triples over `U ← U' → X'` with affine
@@ -776,7 +777,7 @@ of `β` are of finite type. -/
 @[stacks 0F9R "P = finite type; morphisms of triples with affine components"]
 theorem isFiniteType_affineGlueingEquivalence_inverse_map_iff
     {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f) (B : BigFppfSite.{u})
+    (hglue : IsGlueingPair g f) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R'))) (hX : B.Contains (Spec (.of R)))
@@ -803,7 +804,7 @@ theorem isFiniteType_affineGlueingEquivalence_inverse_map_iff
     (by
       let : Algebra R R' := g.toAlgebra
       exact fun _ _ _ _ _ _ _ h ↦
-        _root_.BeauvilleLaszlo.locallyOfFiniteType_iff_baseChange f hglue h) β
+        locallyOfFiniteType_iff_baseChange f hglue h) β
 
 /-- **Stacks 0F9R for `P` flat and finite presentation, on the glueing functor.** Let
 `(g : R → R', f)` be a glueing pair and let `F` be the glueing functor of Stacks 0F9N
@@ -814,7 +815,7 @@ only if the three components of the morphism of triples `F.map φ`, over `U = Sp
 @[stacks 0F9R "P = flat and finite presentation; morphisms of affine glueable spaces"]
 theorem isFlat_and_isFinitePresentation_iff_canonicalAffineGlueableRestriction_map
     {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f) (B : BigFppfSite.{u})
+    (hglue : IsGlueingPair g f) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R'))) (hX : B.Contains (Spec (.of R)))
@@ -865,7 +866,7 @@ theorem isFlat_and_isFinitePresentation_iff_canonicalAffineGlueableRestriction_m
     (by
       let : Algebra R R' := g.toAlgebra
       exact fun _ _ _ _ _ _ hC h ↦
-        _root_.BeauvilleLaszlo.flat_and_locallyOfFinitePresentation_iff_baseChange f hglue
+        flat_and_locallyOfFinitePresentation_iff_baseChange f hglue
         hC h) φ
 
 /-- **Stacks 0F9R for `P` flat and finite presentation, on the inverse equivalence.** Let
@@ -876,7 +877,7 @@ presentation if and only if the three components of `β` are flat and of finite 
 @[stacks 0F9R "P = flat and finite presentation; morphisms of triples with affine components"]
 theorem isFlat_and_isFinitePresentation_affineGlueingEquivalence_inverse_map_iff
     {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f) (B : BigFppfSite.{u})
+    (hglue : IsGlueingPair g f) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R'))) (hX : B.Contains (Spec (.of R)))
@@ -920,7 +921,7 @@ theorem isFlat_and_isFinitePresentation_affineGlueingEquivalence_inverse_map_iff
     (by
       let : Algebra R R' := g.toAlgebra
       exact fun _ _ _ _ _ _ hC h ↦
-        _root_.BeauvilleLaszlo.flat_and_locallyOfFinitePresentation_iff_baseChange f hglue
+        flat_and_locallyOfFinitePresentation_iff_baseChange f hglue
         hC h) β
 
 /-- **Stacks 0F9R for `P` étale, on the glueing functor.** Let `(g : R → R', f)` be a glueing pair
@@ -931,7 +932,7 @@ spaces is étale if and only if the three components of the morphism of triples 
 @[stacks 0F9R "P = étale; morphisms of affine glueable spaces"]
 theorem isEtale_iff_canonicalAffineGlueableRestriction_map
     {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f) (B : BigFppfSite.{u})
+    (hglue : IsGlueingPair g f) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R'))) (hX : B.Contains (Spec (.of R)))
@@ -963,7 +964,7 @@ theorem isEtale_iff_canonicalAffineGlueableRestriction_map
     (by
       let : Algebra R R' := g.toAlgebra
       exact fun _ _ _ _ _ _ hC h ↦
-        _root_.BeauvilleLaszlo.etale_iff_baseChange f hglue hC h) φ
+        etale_iff_baseChange f hglue hC h) φ
 
 /-- **Stacks 0F9R for `P` étale, on the inverse equivalence.** Let `(g : R → R', f)` be a glueing
 pair. For every morphism `β` of glueing triples over `U ← U' → X'` with affine components, the
@@ -972,7 +973,7 @@ equivalence of Stacks 0F9Q is étale if and only if the three components of `β`
 @[stacks 0F9R "P = étale; morphisms of triples with affine components"]
 theorem isEtale_affineGlueingEquivalence_inverse_map_iff
     {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f) (B : BigFppfSite.{u})
+    (hglue : IsGlueingPair g f) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R'))) (hX : B.Contains (Spec (.of R)))
@@ -1001,8 +1002,9 @@ theorem isEtale_affineGlueingEquivalence_inverse_map_iff
     (by
       let : Algebra R R' := g.toAlgebra
       exact fun _ _ _ _ _ _ hC h ↦
-        _root_.BeauvilleLaszlo.etale_iff_baseChange f hglue hC h) β
+        etale_iff_baseChange f hglue hC h) β
 
 end BeauvilleLaszlo.Space
 
 end
+end Stacks

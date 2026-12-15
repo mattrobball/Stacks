@@ -80,14 +80,18 @@ that give complexes of `𝒪_X`-modules cohomology are then found automatically.
 * [The Stacks Project, Lemma 20.46.4 (08C6)](https://stacks.math.columbia.edu/tag/08C6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Preadditive Opposite TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Preadditive Opposite TopologicalSpace
   StrictlyPerfect
 
-open SheafOfModules (overFunctor overRestrict overUnitHom unitSection)
+open _root_.SheafOfModules (overFunctor)
+open _root_.Stacks.Root.SheafOfModules (unitSection)
+open _root_.Stacks.SheafOfModules (overRestrict overUnitHom)
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -105,7 +109,7 @@ Indeed the composite is `∑ j, F (π j) ≫ F (ι j) ≫ γ = F (∑ j, π j �
 the source category; the generalization is what a map defined only after restriction needs. -/
 public theorem retractMapBiproduct_i_desc_of_hom {J : Type} [Fintype J] (F : C ⥤ D) [F.Additive]
     (c : J → C) [HasBiproduct c] [HasBiproduct (F.obj ∘ c)] {Z : D} (γ : F.obj (⨁ c) ⟶ Z) :
-    (F.retractMapBiproduct c).i ≫
+    ((retractMapBiproduct F c)).i ≫
       biproduct.desc (fun j => F.map (biproduct.ι c j) ≫ γ) = γ := by
   change F.biproductComparison c ≫ biproduct.desc (fun j => F.map (biproduct.ι c j) ≫ γ) = γ
   rw [CategoryTheory.Functor.biproductComparison, biproduct.lift_desc,
@@ -123,18 +127,19 @@ public theorem retractMapBiproduct_i_desc_of_hom_comp {J : Type} [Fintype J] (F 
     [F.Additive] (c : J → C) [HasBiproduct c] [HasBiproduct (F.obj ∘ c)] {Y Z : D}
     (γ : F.obj (⨁ c) ⟶ Z) (p : Y ⟶ Z) (b : ∀ j, (F.obj ∘ c) j ⟶ Y)
     (hb : ∀ j, b j ≫ p = F.map (biproduct.ι c j) ≫ γ) :
-    ((F.retractMapBiproduct c).i ≫ biproduct.desc b) ≫ p = γ :=
-  calc ((F.retractMapBiproduct c).i ≫ biproduct.desc b) ≫ p
-      = (F.retractMapBiproduct c).i ≫ (biproduct.desc b ≫ p) := Category.assoc _ _ _
-    _ = (F.retractMapBiproduct c).i ≫
+    (((retractMapBiproduct F c)).i ≫ biproduct.desc b) ≫ p = γ :=
+  calc (((retractMapBiproduct F c)).i ≫ biproduct.desc b) ≫ p
+      = ((retractMapBiproduct F c)).i ≫ (biproduct.desc b ≫ p) := Category.assoc _ _ _
+    _ = ((retractMapBiproduct F c)).i ≫
           biproduct.desc fun j => F.map (biproduct.ι c j) ≫ γ := by
         refine congrArg _ (biproduct.hom_ext' _ _ fun j => ?_)
         rw [← Category.assoc, biproduct.ι_desc, biproduct.ι_desc, hb j]
-    _ = γ := F.retractMapBiproduct_i_desc_of_hom c γ
+    _ = γ := (Functor.retractMapBiproduct_i_desc_of_hom F c γ)
 
 end CategoryTheory.Functor
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 universe v u
 
@@ -156,26 +161,27 @@ right-hand side of `CochainComplex.IsNullHomotopyAt`. -/
 public theorem nonempty_homotopy_zero_of_isNullHomotopyAt (α : E ⟶ F)
     (h : ∀ p q : ℤ, q + 1 = p → (E.X p ⟶ F.X q)) (hall : ∀ p : ℤ, IsNullHomotopyAt α h p) :
     Nonempty (Homotopy α 0) := by
-  refine ⟨(HomComplex.Cochain.equivHomotopy α 0).symm
-    ⟨HomComplex.Cochain.mk fun p q hpq => h p q (by omega), ?_⟩⟩
-  rw [HomComplex.Cochain.ofHom_zero, add_zero]
+  refine ⟨(_root_.CochainComplex.HomComplex.Cochain.equivHomotopy α 0).symm
+    ⟨_root_.CochainComplex.HomComplex.Cochain.mk fun p q hpq => h p q (by omega), ?_⟩⟩
+  rw [_root_.CochainComplex.HomComplex.Cochain.ofHom_zero, add_zero]
   ext p
-  rw [HomComplex.Cochain.ofHom_v,
-    HomComplex.δ_v (-1) 0 (by omega) _ p p (add_zero p) (p - 1) (p + 1) rfl rfl]
-  simp only [HomComplex.Cochain.mk_v, Int.negOnePow_zero, one_smul]
+  rw [_root_.CochainComplex.HomComplex.Cochain.ofHom_v,
+    _root_.CochainComplex.HomComplex.δ_v (-1) 0 (by omega) _ p p (add_zero p) (p - 1) (p + 1) rfl rfl]
+  simp only [_root_.CochainComplex.HomComplex.Cochain.mk_v, Int.negOnePow_zero, one_smul]
   exact hall p (p - 1) (p + 1) (by omega) rfl
 
 end CochainComplex
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- Restriction to an open subset `W` of a complex of `𝒪_X`-modules, and of a morphism of such
 complexes, applied degreewise in the slice idiom. -/
-public abbrev restrictComplexOver (X : RingedSpace.{u, u}) (W : Opens X.carrier) :
+public abbrev restrictComplexOver (X : AlgebraicGeometry.RingedSpace.{u, u}) (W : Opens X.carrier) :
     CochainComplex (StrictlyPerfect.OXMod.{u, u} X) ℤ ⥤
       CochainComplex (SheafOfModules.{u} ((structureSheafOfRings X).over W)) ℤ :=
   (overFunctor (structureSheafOfRings X) W).mapHomologicalComplex (ComplexShape.up ℤ)
@@ -394,3 +400,4 @@ public theorem exists_local_isNullHomotopyAt
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

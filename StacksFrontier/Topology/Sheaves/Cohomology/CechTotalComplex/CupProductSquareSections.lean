@@ -132,7 +132,7 @@ attribute [local instance] ModuleCat.hasLimitsOfSize ModuleCat.hasColimitsOfSize
 open Stacks.Cohomology.GlobalKunneth (baseRing baseSections tensorBase)
 open Stacks.Cohomology.DerivedSectionsLeray
 open Stacks.Cohomology.DerivedGlobalCupProduct (globalSections)
-open CochainComplex.DerivedTensor.ToTotal (canonicalDerivedToTensorNatTrans)
+open _root_.Stacks.CochainComplex.DerivedTensor.ToTotal (canonicalDerivedToTensorNatTrans)
 
 variable (S : RingedSpace.{u, u})
   (K M : CochainComplex (SheafOfModules.{u} (ringSheaf.{u, u, u} S.sheaf)) ℤ)
@@ -325,7 +325,7 @@ theorem sectionsToBaseSections_app_eq
 
 open Stacks.Cech.SheafTensorPairing (sectionsAtTerminal sectionsAtTerminalIso naiveCupProductA
   naiveCupProductEval evalComplex)
-open CochainComplex.DerivedTensor.ToTotal (canonicalDerivedToTensorComp
+open _root_.Stacks.CochainComplex.DerivedTensor.ToTotal (canonicalDerivedToTensorComp
   canonicalDerivedToTensorNatTrans_naturality)
 
 /-- A pasting of commutative squares, with every object and morphism a variable. -/

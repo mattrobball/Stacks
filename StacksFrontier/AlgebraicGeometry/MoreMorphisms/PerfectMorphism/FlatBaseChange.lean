@@ -53,16 +53,18 @@ local instance, so it is re-declared here.
 * [The Stacks Project, Lemma 15.66.4 (0654)](https://stacks.math.columbia.edu/tag/0654)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StacksDraft.TorAmplitude
-open scoped AlgebraicGeometry TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StacksDraft.TorAmplitude
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- Flat extension of scalars preserves Tor amplitude in an arbitrary interval: Tor amplitude in
 `[a, b]` is the existence of a flat representative concentrated in `[a, b]` (Stacks 0654), a
@@ -109,7 +111,7 @@ theorem isPerfectRingMap_of_isPushout_of_flat
     IsPerfectRingMap A' B' D'.tensor D'.comparison D'.isLeftDerived := by
   obtain ⟨hpc, a, b, hamp⟩ := h (canonicalCertifiedDerivedTensoring A)
   refine ⟨hpc.of_isPushout_of_flat, a, b, ?_⟩
-  have hφ : (algebraMap A A').Flat := flat_algebraMap_iff.mpr ‹Module.Flat A A'›
+  have hφ : (algebraMap A A').Flat := RingHom.flat_algebraMap_iff.mpr ‹Module.Flat A A'›
   have hext := hasTorAmplitude_extendScalars_of_flat hφ (canonicalCertifiedDerivedTensoring A) D'
     (ModuleCat.of A B) a b hamp
   let e : (ModuleCat.extendScalars.{u, u, u} (algebraMap A A')).obj (ModuleCat.of A B) ≅
@@ -130,10 +132,10 @@ open `V` of `S` is a perfect ring map.
 The square of section rings is a pushout square, by
 `AlgebraicGeometry.algebra_isPushout_appLE_of_isPullback`, and `Γ(S, V) → Γ(S', V')` is flat, so
 this is `RingHom.isPerfectRingMap_of_isPushout_of_flat`. -/
-private theorem isPerfectRingMap_appLE_of_isPullback {X X' S S' : Scheme.{u}} {f : X ⟶ S}
-    {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'} (sq : IsPullback g' f' f g) [Flat g] [Perfect f]
-    {V : S.Opens} (hV : IsAffineOpen V) {U : X.Opens} (hU : IsAffineOpen U) (hUV : U ≤ f ⁻¹ᵁ V)
-    {V' : S'.Opens} (hV' : IsAffineOpen V') (hV'V : V' ≤ g ⁻¹ᵁ V)
+private theorem isPerfectRingMap_appLE_of_isPullback {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'} (sq : IsPullback g' f' f g) [AlgebraicGeometry.Flat g] [Perfect f]
+    {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hUV : U ≤ f ⁻¹ᵁ V)
+    {V' : S'.Opens} (hV' : AlgebraicGeometry.IsAffineOpen V') (hV'V : V' ≤ g ⁻¹ᵁ V)
     {U' : X'.Opens} (hU' : U' = g' ⁻¹ᵁ U ⊓ f' ⁻¹ᵁ V') :
     ∀ D : CertifiedDerivedTensoring.{u, u} Γ(S', V'),
       letI := (f'.appLE V' U' (hU'.le.trans inf_le_right)).hom.toAlgebra
@@ -154,17 +156,17 @@ private theorem isPerfectRingMap_appLE_of_isPullback {X X' S S' : Scheme.{u}} {f
   have := algebra_isPushout_appLE_of_isPullback sq hV hU hUV hV' hV'V hU'
     (fun _ ↦ rfl) (fun _ ↦ rfl) (fun _ ↦ rfl) (fun _ ↦ rfl)
   have : Module.Flat Γ(S, V) Γ(S', V') :=
-    HasRingHomProperty.appLE @Flat g ‹Flat g› ⟨V, hV⟩ ⟨V', hV'⟩ hV'V
+    AlgebraicGeometry.HasRingHomProperty.appLE @AlgebraicGeometry.Flat g ‹AlgebraicGeometry.Flat g› ⟨V, hV⟩ ⟨V', hV'⟩ hV'V
   exact RingHom.isPerfectRingMap_of_isPushout_of_flat (Perfect.perfect_appLE f U hU V hV hUV) D
 
 /-- **Stacks 0688.** A flat base change of a perfect morphism of schemes is perfect: if
 `f : X ⟶ S` is perfect, `g : S' ⟶ S` is flat and the square with sides `g' : X' ⟶ X` and
 `f' : X' ⟶ S'` is cartesian, then `f'` is perfect. -/
 @[stacks 0688]
-theorem perfect_of_isPullback_of_flat {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
-    {g' : X' ⟶ X} {f' : X' ⟶ S'} (sq : IsPullback g' f' f g) [Flat g] [Perfect f] :
+theorem perfect_of_isPullback_of_flat {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
+    {g' : X' ⟶ X} {f' : X' ⟶ S'} (sq : IsPullback g' f' f g) [AlgebraicGeometry.Flat g] [Perfect f] :
     Perfect f' := by
-  have : LocallyOfFiniteType f' := MorphismProperty.of_isPullback sq inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType f' := MorphismProperty.of_isPullback sq inferInstance
   refine (perfect_iff_exists_affine_openCover f').mpr
     ⟨Σ V : S.affineOpens, {V' : S'.affineOpens // (V' : S'.Opens) ≤ g ⁻¹ᵁ (V : S.Opens)},
       fun j ↦ (j.2.val : S'.Opens), ?_, fun j ↦ j.2.val.property, fun j ↦ ?_⟩
@@ -192,10 +194,11 @@ theorem perfect_of_isPullback_of_flat {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g 
 
 /-- The `pullback` spelling of `AlgebraicGeometry.perfect_of_isPullback_of_flat`: the projection
 to a flat base from the fibre product of a perfect morphism with it is perfect. -/
-theorem perfect_pullback_snd {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) [Flat g]
+theorem perfect_pullback_snd {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) [AlgebraicGeometry.Flat g]
     [Perfect f] : Perfect (Limits.pullback.snd f g) :=
   perfect_of_isPullback_of_flat (IsPullback.of_hasPullback f g)
 
 end AlgebraicGeometry
 
 end
+end Stacks

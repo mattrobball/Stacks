@@ -88,10 +88,11 @@ the route through `unit_app_id` is the only one.
   class of a Hom complex with a morphism of the homotopy category, which `unit_app_id` is about.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
-open CategoryTheory.Pretriangulated CategoryTheory.ObjectProperty
+open _root_.CategoryTheory CategoryTheory.Category _root_.CategoryTheory.Limits
+open _root_.CategoryTheory.Pretriangulated _root_.CategoryTheory.ObjectProperty
 
 namespace DGCategory
 
@@ -152,8 +153,8 @@ def phiDerivedHomLiftIdentification
     (fun _ _ n s z ↦ derivedHomPhiQh_covariant A K L hL hη hΦ s n z)
     unit_app_id
 
-variable (h : (CochainComplex.homToDerivedCategoryForget A K).IsRightDerivable
-  (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))
+variable (h : (CategoryTheory.Functor.IsRightDerivable (CochainComplex.homToDerivedCategoryForget A K)
+  (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))))
 
 /-- **Step 3 of [Stacks, Tag 09LK], as invertibility of the canonical comparison.** Under Tag
 09LK's own hypothesis `h` and the owed elementwise computation `unit_app_id`, the comparison
@@ -225,3 +226,4 @@ theorem isRightDerivedFunctor_phiReflectorForget
 end DGCategory
 
 end
+end Stacks

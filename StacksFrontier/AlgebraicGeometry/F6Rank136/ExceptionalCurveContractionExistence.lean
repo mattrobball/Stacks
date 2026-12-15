@@ -65,13 +65,15 @@ say anything about `𝒪_{Y, y}`.
 * [Stacks Project, Tag 0BFP](https://stacks.math.columbia.edu/tag/0BFP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A morphism whose classifying morphism to a blowup is an isomorphism is a contraction.**
 Let `f : X ⟶ Y` be a morphism to a Noetherian scheme and let `y` be a closed point of `Y` whose
@@ -84,19 +86,19 @@ The hypothesis `hclassify` is the one step of [Stacks, Tag 0C2L] this developmen
 perform; it is equivalent to the existential form, because the classifying morphism is unique
 by the uniqueness half of [Stacks, Tag 0806]. -/
 public theorem isContractionOfExceptionalCurve_of_isIso_blowUpClassifying
-    {X Y : Scheme.{u}} [IsNoetherian Y] (y : Y) (hy : IsClosed ({y} : Set Y))
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] (y : Y) (hy : IsClosed ({y} : Set Y))
     (hreg : IsRegularLocalRing (Y.presheaf.stalk y))
     (hdim : ringKrullDim (Y.presheaf.stalk y) = 2) (f : X ⟶ Y)
     (hcartier : Stacks.Divisors.IsEffectiveCartierDivisor
-      ((Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).comap f))
+      ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).comap f))
     (hclassify : ∀ g : X ⟶ AlgebraicGeometry.blowUp
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)),
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)),
       g ≫ AlgebraicGeometry.blowUpToBase
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) = f → IsIso g) :
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) = f → IsIso g) :
     IsContractionOfExceptionalCurve
-      ((Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).comap f) f := by
+      ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).comap f) f := by
   obtain ⟨g, hg⟩ := Stacks.Blowup.exists_hom_blowUp_of_isEffectiveCartierDivisor
-    (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) f hcartier
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) f hcartier
   have : IsIso g := hclassify g hg
   exact ⟨inferInstance, y, hy, hreg, hdim, rfl, asIso g, hg⟩
 
@@ -111,17 +113,17 @@ blowup at `y` is an isomorphism. The properness of `f` and its quasi-finiteness 
 the source uses to obtain exactly those three, are not needed once they are granted, so they do
 not appear. -/
 public theorem exists_isContractionOfExceptionalCurve_of_isIso_blowUpClassifying
-    {X Y : Scheme.{u}} [IsNoetherian Y] {D : X.IdealSheafData} {k : Type u} [Field k]
-    {e : projectiveLineProj k ≅ D.subscheme} (hE : D.IsExceptionalCurveOfFirstKind k e)
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] {D : X.IdealSheafData} {k : Type u} [Field k]
+    {e : projectiveLineProj k ≅ D.subscheme} (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e))
     (y : Y) (hy : IsClosed ({y} : Set Y))
     (hreg : IsRegularLocalRing (Y.presheaf.stalk y))
     (hdim : ringKrullDim (Y.presheaf.stalk y) = 2) (f : X ⟶ Y)
-    (hfibre : D = (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).comap f)
+    (hfibre : D = (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).comap f)
     (hclassify : ∀ g : X ⟶ AlgebraicGeometry.blowUp
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)),
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)),
       g ≫ AlgebraicGeometry.blowUpToBase
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) = f → IsIso g) :
-    ∃ (Z : Scheme.{u}) (b : X ⟶ Z), IsContractionOfExceptionalCurve D b := by
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) = f → IsIso g) :
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (b : X ⟶ Z), IsContractionOfExceptionalCurve D b := by
   subst hfibre
   exact ⟨Y, f, isContractionOfExceptionalCurve_of_isIso_blowUpClassifying y hy hreg hdim f
     hE.isEffectiveCartierDivisor hclassify⟩
@@ -129,3 +131,4 @@ public theorem exists_isContractionOfExceptionalCurve_of_isIso_blowUpClassifying
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -89,11 +89,13 @@ at all but finitely many height-one primes.
 * [Stacks Project, Tag 0GU9](https://stacks.math.columbia.edu/tag/0GU9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -391,3 +393,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

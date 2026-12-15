@@ -70,6 +70,7 @@ they are proved by induction on `StacksComplex.IsSumOfTrivials`.
 
 @[expose] public section
 
+namespace Stacks
 namespace StacksComplex
 
 variable {R : Type*} [CommRing R] [Nontrivial R] {e : ℕ}
@@ -532,3 +533,4 @@ theorem minorIdeal_eq_top (C : Complex R e) (hC : IsoToSumOfTrivials C)
   exact minorIdeal_eq_top_of_sum hD k
 
 end StacksComplex
+end Stacks

@@ -379,13 +379,15 @@ whence `u = 0` and the degreewise pieces of `E = End(K)`, which are the homogene
   object is [Tag 05S9](https://stacks.math.columbia.edu/tag/05S9).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄ w w' u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {D : Type u₁} [Category.{v₁} D] {D' : Type u₂} [Category.{v₂} D']
   {D'' : Type u₃} [Category.{v₃} D''] {E : Type u₄} [Category.{v₄} E]
@@ -396,17 +398,17 @@ then `G.mapCocone c` exhibits `G.obj c.pt` as a value of `R(F ⋙ G)` at `X`. Es
 of an ind-object needs nothing of `G`. -/
 theorem IsRightDerivedValueAt.comp {F : D ⥤ D'} {W : MorphismProperty D} {X : D}
     {c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F)}
-    (h : F.IsRightDerivedValueAt W X c) (G : D' ⥤ D'') :
-    (F ⋙ G).IsRightDerivedValueAt W X (G.mapCocone c) := by
-  obtain ⟨s₀, r, hr⟩ := (F.isRightDerivedValueAt_iff W X c).1 h
-  exact ((F ⋙ G).isRightDerivedValueAt_iff W X _).2 ⟨s₀, G.map r, hr.map G⟩
+    (h : (Functor.IsRightDerivedValueAt F W X c)) (G : D' ⥤ D'') :
+    (Functor.IsRightDerivedValueAt (F ⋙ G) W X (G.mapCocone c)) := by
+  obtain ⟨s₀, r, hr⟩ := ((isRightDerivedValueAt_iff F W X c)).1 h
+  exact ((isRightDerivedValueAt_iff (F ⋙ G) W X _)).2 ⟨s₀, G.map r, hr.map G⟩
 
 /-- Every functor preserves the colimit that computes a value of a right derived functor: if the
 cocone `c` exhibits a value of `RF` at `X` in the sense of Tag 05S9, then `G` carries every
 colimit cocone on the ind-object `X/W ⟶ ℋ`, `(s : X ⟶ X') ↦ F(X')` to a colimit cocone. -/
 theorem preservesColimit_of_isRightDerivedValueAt {F : D ⥤ D'} {W : MorphismProperty D} {X : D}
     {c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F)}
-    (h : F.IsRightDerivedValueAt W X c) (G : D' ⥤ D'') :
+    (h : (Functor.IsRightDerivedValueAt F W X c)) (G : D' ⥤ D'') :
     Limits.PreservesColimit
       (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F) G :=
   (Limits.preservesColimit_iff_isColimit_mapCocone h.isColimit).2 ⟨(h.comp G).isColimit⟩
@@ -422,13 +424,13 @@ localization, which by finality of the comparison functor of
 ind-object; the latter is preserved by `G` because a value of `RF` is a retract of a term of the
 ind-object. Essential surjectivity of `L` spreads the pointwise statement to every object. -/
 theorem preservesLeftKanExtension_of_isRightDerivable (F : D ⥤ D')
-    (W : MorphismProperty D) [W.HasLeftCalculusOfFractions] (hF : F.IsRightDerivable W)
+    (W : MorphismProperty D) [W.HasLeftCalculusOfFractions] (hF : (Functor.IsRightDerivable F W))
     (L : D ⥤ E) [L.IsLocalization W] (G : D' ⥤ D'') :
     G.PreservesLeftKanExtension F L := by
   have hpd : F.HasPointwiseRightDerivedFunctor W :=
-    F.hasPointwiseRightDerivedFunctor_of_isRightDerivable W hF
-  have hple : HasPointwiseLeftKanExtension L F :=
-    hasPointwiseLeftKanExtension_of_hasPointwiseRightDerivedFunctor F L W
+    (hasPointwiseRightDerivedFunctor_of_isRightDerivable F W hF)
+  have hple : Functor.HasPointwiseLeftKanExtension L F :=
+    Functor.hasPointwiseLeftKanExtension_of_hasPointwiseRightDerivedFunctor F L W
   have hcol : ∀ X : D,
       Limits.PreservesColimit (CostructuredArrow.proj L (L.obj X) ⋙ F) G := by
     intro X
@@ -436,26 +438,27 @@ theorem preservesLeftKanExtension_of_isRightDerivable (F : D ⥤ D')
     have h₁ : Limits.PreservesColimit
         (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F) G :=
       preservesColimit_of_isRightDerivedValueAt hc G
-    have hfin : (W.underToCostructuredArrow L X).Final :=
-      W.final_underToCostructuredArrow L X
-    have h₂ : Limits.PreservesColimit (W.underToCostructuredArrow L X ⋙
+    have hfin : ((CategoryTheory.MorphismProperty.underToCostructuredArrow W L X)).Final :=
+      (CategoryTheory.MorphismProperty.final_underToCostructuredArrow W L X)
+    have h₂ : Limits.PreservesColimit ((CategoryTheory.MorphismProperty.underToCostructuredArrow W L X) ⋙
         CostructuredArrow.proj L (L.obj X) ⋙ F) G :=
       Limits.preservesColimit_of_iso_diagram G
-        (F.underToCostructuredArrowCompProjCompIso W L X).symm
-    exact Final.preservesColimit_of_comp (W.underToCostructuredArrow L X)
+        ((underToCostructuredArrowCompProjCompIso F W L X)).symm
+    exact Functor.Final.preservesColimit_of_comp ((CategoryTheory.MorphismProperty.underToCostructuredArrow W L X))
   have hall : G.PreservesPointwiseLeftKanExtension F L := by
     intro Y
     have := Localization.essSurj L W
-    have hpw := pointwiseLeftKanExtensionIsPointwiseLeftKanExtension L F
+    have hpw := Functor.pointwiseLeftKanExtensionIsPointwiseLeftKanExtension L F
     have := hcol (L.objPreimage Y)
-    exact PreservesPointwiseLeftKanExtensionAt.mk' G F L Y (hpw Y)
-      (LeftExtension.isPointwiseLeftKanExtensionAtOfIso' _
+    exact Functor.PreservesPointwiseLeftKanExtensionAt.mk' G F L Y (hpw Y)
+      (Functor.LeftExtension.isPointwiseLeftKanExtensionAtOfIso' _
         ((hpw (L.obj (L.objPreimage Y))).postcompose G) (L.objObjPreimageIso Y))
   infer_instance
 
 end CategoryTheory.Functor
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable (B : Type u) [Category.{0} B] [Preadditive B] (K : CochainComplex B ℤ)
 
@@ -540,9 +543,9 @@ conservative. The tag's reduction clause for the assembled functor is
 theorem isRightDerivedValueAt_homToDerivedCategoryForget {X : HomotopyCategory B (.up ℤ)}
     {c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙
       homToDerivedCategory B K)}
-    (h : (homToDerivedCategory B K).IsRightDerivedValueAt W X c) :
-    (homToDerivedCategoryForget B K).IsRightDerivedValueAt W X
-      ((DifferentialGradedModule.derivedForget (endAlgebra B K)).mapCocone c) :=
+    (h : (CategoryTheory.Functor.IsRightDerivedValueAt (homToDerivedCategory B K) W X c)) :
+    (CategoryTheory.Functor.IsRightDerivedValueAt (homToDerivedCategoryForget B K) W X
+      ((DifferentialGradedModule.derivedForget (endAlgebra B K)).mapCocone c)) :=
   h.comp _
 
 /-- **The corrected hypothesis of Tag 09LK implies the source's.** If the right derived functor
@@ -550,8 +553,8 @@ of the differential-graded-module-valued `Hom(K, -) : K(B) ⥤ D(E, d)` is defin
 then so is the right derived functor of the abelian-group-valued `Hom(K, -) : K(B) ⥤ D(Ab)`,
 which is what the source assumes. -/
 theorem isRightDerivable_homToDerivedCategoryForget
-    (h : (homToDerivedCategory B K).IsRightDerivable W) :
-    (homToDerivedCategoryForget B K).IsRightDerivable W := fun X => by
+    (h : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategory B K) W)) :
+    (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategoryForget B K) W) := fun X => by
   obtain ⟨c, hc⟩ := h X
   exact ⟨_, hc.comp _⟩
 
@@ -559,15 +562,16 @@ theorem isRightDerivable_homToDerivedCategoryForget
 quasi-isomorphisms of `K(B)`: derivability of the differential-graded-module-valued
 `Hom(K, -)` implies the hypothesis of Tag 09LK as stated. -/
 theorem isRightDerivable_homToDerivedCategoryForget_quasiIso [CategoryWithHomology B]
-    (h : (homToDerivedCategory B K).IsRightDerivable
-      (HomotopyCategory.quasiIso B (ComplexShape.up ℤ))) :
-    (homToDerivedCategoryForget B K).IsRightDerivable
-      (HomotopyCategory.quasiIso B (ComplexShape.up ℤ)) :=
+    (h : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategory B K)
+      (HomotopyCategory.quasiIso B (ComplexShape.up ℤ)))) :
+    (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategoryForget B K)
+      (HomotopyCategory.quasiIso B (ComplexShape.up ℤ))) :=
   isRightDerivable_homToDerivedCategoryForget B K _ h
 
 end CochainComplex
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable (A : Type u) [Category.{0} A] [Abelian A] [HasDerivedCategory.{w'} A]
   (K : CochainComplex A ℤ)
@@ -577,12 +581,12 @@ omit [HasDerivedCategory.{w'} A] in
 derived functor of `Hom(K, -) : K(A) ⥤ D(E, d)` is defined at every object of `K(A)`, then that
 functor has a left Kan extension along the localization at the quasi-isomorphisms. -/
 theorem hasRightDerivedFunctor_homToDerivedCategory
-    (h : (homToDerivedCategory A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) :
+    (h : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategory A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))) :
     (homToDerivedCategory A K).HasRightDerivedFunctor
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) :=
-  have := (homToDerivedCategory A K).hasPointwiseRightDerivedFunctor_of_isRightDerivable
-    (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) h
+  have := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_of_isRightDerivable (homToDerivedCategory A K)
+    (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) h)
   Functor.hasRightDerivedFunctor_of_hasPointwiseRightDerivedFunctor (homToDerivedCategory A K)
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
 
@@ -607,8 +611,8 @@ functor is not the forgetful functor of a differential graded algebra and is nei
 exact, so it refutes the general lemma and not this instance. Deriving the `D(E, d)`-valued
 functor is also the step the Stacks Project's own proof of 09LK takes. -/
 def derivedHomFunctor
-    (h : (homToDerivedCategory A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) :
+    (h : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategory A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))) :
     DerivedCategory A ⥤ DifferentialGradedModule.derivedCategory' (endAlgebra A K) :=
   have := hasRightDerivedFunctor_homToDerivedCategory A K h
   (homToDerivedCategory A K).totalRightDerived DerivedCategory.Qh
@@ -617,8 +621,8 @@ def derivedHomFunctor
 /-- The canonical comparison `Hom(K, -) ⟶ Qh ⋙ R Hom(K, -)` of Tag 09LK: the unit exhibiting
 `CochainComplex.derivedHomFunctor` as the right derived functor. -/
 def derivedHomFunctorUnit
-    (h : (homToDerivedCategory A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) :
+    (h : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategory A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))) :
     homToDerivedCategory A K ⟶ DerivedCategory.Qh ⋙ derivedHomFunctor A K h :=
   have := hasRightDerivedFunctor_homToDerivedCategory A K h
   (homToDerivedCategory A K).totalRightDerivedUnit DerivedCategory.Qh
@@ -628,8 +632,8 @@ def derivedHomFunctorUnit
 canonical comparison it is a right derived functor of `Hom(K, -) : K(A) ⥤ D(E, d)`, i.e. a left
 Kan extension along the localization `K(A) ⥤ D(A)`. -/
 theorem derivedHomFunctor_isRightDerivedFunctor
-    (h : (homToDerivedCategory A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) :
+    (h : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategory A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))) :
     (derivedHomFunctor A K h).IsRightDerivedFunctor (derivedHomFunctorUnit A K h)
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) :=
   have := hasRightDerivedFunctor_homToDerivedCategory A K h
@@ -663,15 +667,15 @@ functor is not the forgetful functor of a differential graded algebra and is nei
 exact, so it refutes the general lemma and not this instance. Deriving the `D(E, d)`-valued
 functor is also the step the Stacks Project's own proof of 09LK takes. -/
 theorem derivedHomFunctor_comp_derivedForget_isRightDerivedFunctor
-    (h : (homToDerivedCategory A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) :
+    (h : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategory A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))) :
     (derivedHomFunctor A K h ⋙
         DifferentialGradedModule.derivedForget (endAlgebra A K)).IsRightDerivedFunctor
       (Functor.whiskerRight (derivedHomFunctorUnit A K h)
           (DifferentialGradedModule.derivedForget (endAlgebra A K)) ≫
         (Functor.associator _ _ _).hom)
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) := by
-  have hpres := Functor.preservesLeftKanExtension_of_isRightDerivable
+  have hpres := CategoryTheory.Functor.preservesLeftKanExtension_of_isRightDerivable
     (homToDerivedCategory A K) (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) h
     DerivedCategory.Qh (DifferentialGradedModule.derivedForget (endAlgebra A K))
   have hder := derivedHomFunctor_isRightDerivedFunctor A K h
@@ -684,3 +688,4 @@ theorem derivedHomFunctor_comp_derivedForget_isRightDerivedFunctor
 end CochainComplex
 
 end
+end Stacks

@@ -80,14 +80,16 @@ lemma rather than an instance, so it is installed locally in each section.
 * [Stacks Project, Tag 00XR](https://stacks.math.columbia.edu/tag/00XR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The small Zariski site inside the big Zariski site -/
 
@@ -110,7 +112,7 @@ morphism of ringed topoi. -/
 public noncomputable def smallZariskiToBigZariskiToposHom :
     MorphismOfTopoi (Sheaf (SmallZariski.topology B T.obj T.property) (Type u))
       (Sheaf (BigZariskiOver.topology B S.obj S.property) (Type u)) :=
-  Functor.morphismOfTopoi_of_isCocontinuous (smallZariskiToBigZariskiFunctor B T S f)
+  CategoryTheory.Functor.morphismOfTopoi_of_isCocontinuous (smallZariskiToBigZariskiFunctor B T S f)
     (SmallZariski.topology B T.obj T.property) (BigZariskiOver.topology B S.obj S.property)
 
 /-- The inverse image of `i_f` is restriction along `V/T ↦ V/S`, on the nose. -/
@@ -200,7 +202,7 @@ private instance essentiallySmall_bigEtaleOver :
 public noncomputable def smallEtaleToBigEtaleToposHom :
     MorphismOfTopoi (Sheaf (SmallEtale.topology B T.obj T.property) (Type u))
       (Sheaf (BigEtaleOver.topology B S.obj S.property) (Type u)) :=
-  Functor.morphismOfTopoi_of_isCocontinuous (smallEtaleToBigEtaleFunctor B T S f)
+  CategoryTheory.Functor.morphismOfTopoi_of_isCocontinuous (smallEtaleToBigEtaleFunctor B T S f)
     (SmallEtale.topology B T.obj T.property) (BigEtaleOver.topology B S.obj S.property)
 
 /-- The inverse image of `i_f` is restriction along `V/T ↦ V/S`, on the nose. -/
@@ -266,3 +268,4 @@ end Etale
 end AlgebraicGeometry
 
 end
+end Stacks

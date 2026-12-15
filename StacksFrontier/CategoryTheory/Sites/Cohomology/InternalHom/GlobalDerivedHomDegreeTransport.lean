@@ -66,10 +66,11 @@ forwards, on the composite the naturality statement already contains.
 * [Stacks Project, Tag 0B6E](https://stacks.math.columbia.edu/tag/0B6E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open Stacks.Cohomology.ModuleSections CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open Stacks.Cohomology.ModuleSections _root_.CochainComplex.HomComplex
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -195,7 +196,7 @@ theorem homComplexToGlobalDerivedHom_homology_degree
       ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} n).map
         (homComplexToGlobalDerivedHom X A B) η),
     hsrc,
-    homComplexHomologyAddEquiv_conj u h n
+    CochainComplex.HomComplex.homComplexHomologyAddEquiv_conj u h n
       (((DerivedCategory.homologyFunctorFactors AddCommGrpCat.{u} n).app
         (A.HomComplex B)).hom η),
     localizationHomAddHom_conj X u (h⟦n⟧')
@@ -212,3 +213,4 @@ theorem homComplexToGlobalDerivedHom_homology_degree
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

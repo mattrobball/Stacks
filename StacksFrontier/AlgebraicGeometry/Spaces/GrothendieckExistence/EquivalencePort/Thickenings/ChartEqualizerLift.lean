@@ -6,7 +6,9 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.GrothendieckExistence.Equi
 public import StacksFrontier.AlgebraicGeometry.Spaces.Thickenings.FiniteOrderChartLift
 public import StacksFrontier.AlgebraicGeometry.Spaces.PointsAndCoverings.RelativeProperties
 
+namespace Stacks
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -38,14 +40,15 @@ scheme-level statement asks for are obtained by pasting.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.C1573 _root_.AlgebraicGeometry.Space.C1573
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+open _root_.Stacks.AlgebraicGeometry.C1573 _root_.Stacks.AlgebraicGeometry.Space.C1573
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Base change of representable charts is functorial.** Let `i : G ⟶ X` be a morphism of
 presheaves, and let `V₀ ⟶ V` and `V'₀ ⟶ V'` be base changes of `i` along charts `v` and `v'`
@@ -70,7 +73,7 @@ theorem C1573.exists_isPullback_baseChange {X G : (BigFppfOver B S hS)ᵒᵖ ⥤
 
 /-- A property of schemes stable under base change and isomorphism passes from a chart `w'` to the
 base change `k` of `i` along `w'`, read through `G ≅ T`. -/
-private theorem map_of_isPullback_of_presheaf {P : MorphismProperty Scheme.{u}}
+private theorem map_of_isPullback_of_presheaf {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     [P.IsStableUnderBaseChange] {X G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {i : G ⟶ X}
     {T W W' : BigFppfOver B S hS} {w' : yoneda.obj W' ⟶ X} {j : W ⟶ W'} {η : yoneda.obj W ⟶ G}
     (hW : IsPullback η (yoneda.map j) i w') (e : G ≅ yoneda.obj T) {k : W ⟶ T}
@@ -93,15 +96,15 @@ kernel on global sections and `k : U ⟶ T` its projection read through `G ≅ T
 regular function `z` on `T` has a lift `y` on `U'` with `q₁^* y = q₂^* y` and `j^* y = k^* z`. -/
 theorem C1573.exists_appTop_eq_of_isThickeningHom_chart
     {X G : AlgebraicSpaces B S hS} (i : G ⟶ X) (hi : IsThickeningHom B S hS i)
-    {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (e : G.obj ≅ yoneda.obj T)
-    {W' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj W')]
+    {W' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W')]
     (w' : yoneda.obj W' ⟶ X.obj)
-    (hw'e : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hw'e : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf w')
-    (hw's : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hw's : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf w')
-    {R' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj R')]
+    {R' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R')]
     (q₁ q₂ : R' ⟶ W') (hR' : IsPullback (yoneda.map q₁) (yoneda.map q₂) w' w')
     {W : BigFppfOver B S hS} (j : W ⟶ W') (η : yoneda.obj W ⟶ G.obj)
     (hW : IsPullback η (yoneda.map j) i.hom w')
@@ -117,18 +120,18 @@ theorem C1573.exists_appTop_eq_of_isThickeningHom_chart
   have hpres := preservesLimitsOfShape_walkingCospan_toScheme B S hS
   have hci := hi.isClosedImmersion
   -- The chart and its overlaps.
-  have hq₁e : Etale (F.map q₁) := hw'e.2 w' (yoneda.map q₂) q₁ hR'.flip
+  have hq₁e : AlgebraicGeometry.Etale (F.map q₁) := hw'e.2 w' (yoneda.map q₂) q₁ hR'.flip
   have hjci : _root_.AlgebraicGeometry.IsClosedImmersion (F.map j) := hci.property w' η j hW
-  have : IsAffine (F.obj W) := isAffine_of_isAffineHom (F.map j)
+  have : AlgebraicGeometry.IsAffine (F.obj W) := AlgebraicGeometry.isAffine_of_isAffineHom (F.map j)
   -- `k` is étale and surjective.
-  have hke : Etale (F.map k) := map_of_isPullback_of_presheaf hW e hk hw'e
-  have hks : Surjective (F.map k) := map_of_isPullback_of_presheaf hW e hk hw's
+  have hke : AlgebraicGeometry.Etale (F.map k) := map_of_isPullback_of_presheaf hW e hk hw'e
+  have hks : AlgebraicGeometry.Surjective (F.map k) := map_of_isPullback_of_presheaf hW e hk hw's
   -- The base change of the double overlap.
   set r' : yoneda.obj R' ⟶ X.obj := yoneda.map q₁ ≫ w'
   have hR₀ := hci.rep.isPullback r'
   set ρ₀ := hci.rep.snd r'
   have hρ₀ci : _root_.AlgebraicGeometry.IsClosedImmersion (F.map ρ₀) := hci.property r' _ ρ₀ hR₀
-  have : IsAffine (F.obj (hci.rep.pullback r')) := isAffine_of_isAffineHom (F.map ρ₀)
+  have : AlgebraicGeometry.IsAffine (F.obj (hci.rep.pullback r')) := AlgebraicGeometry.isAffine_of_isAffineHom (F.map ρ₀)
   obtain ⟨r₁, hr₁η, hP₁⟩ := exists_isPullback_baseChange i.hom hR₀ hW q₁ rfl
   obtain ⟨r₂, hr₂η, hP₂⟩ := exists_isPullback_baseChange i.hom hR₀ hW q₂ hR'.w
   -- The base change of the double overlap is `U ×_T U`.
@@ -144,12 +147,12 @@ theorem C1573.exists_appTop_eq_of_isThickeningHom_chart
   set c₀₁ := pullback.fst q₂ q₁
   set c₁₂ := pullback.snd q₂ q₁
   have hR''site : IsPullback c₀₁ c₁₂ q₂ q₁ := IsPullback.of_hasPullback q₂ q₁
-  have : IsAffine (F.obj (pullback q₂ q₁)) := IsAffine.of_isPullback (hR''site.map F)
+  have : AlgebraicGeometry.IsAffine (F.obj (Limits.pullback q₂ q₁)) := AlgebraicGeometry.IsAffine.of_isPullback (hR''site.map F)
   have hc : (yoneda.map (c₀₁ ≫ q₁)) ≫ w' = (yoneda.map (c₁₂ ≫ q₂)) ≫ w' := by
     simp only [Functor.map_comp, Category.assoc, hR'.w]
     rw [← Category.assoc, ← Functor.map_comp, hR''site.w, Functor.map_comp, Category.assoc,
       ← hR'.w]
-  set c₀₂ : pullback q₂ q₁ ⟶ R' := yoneda.preimage (hR'.lift _ _ hc)
+  set c₀₂ : Limits.pullback q₂ q₁ ⟶ R' := yoneda.preimage (hR'.lift _ _ hc)
   have h₀₂₀ : c₀₂ ≫ q₁ = c₀₁ ≫ q₁ :=
     yoneda.map_injective (by rw [Functor.map_comp, Functor.map_preimage, hR'.lift_fst])
   have h₀₂₁ : c₀₂ ≫ q₂ = c₁₂ ≫ q₂ :=
@@ -162,17 +165,17 @@ theorem C1573.exists_appTop_eq_of_isThickeningHom_chart
   set e₁₂ := pullback.fst r₁ r₂
   set e₀₁ := pullback.snd r₁ r₂
   have hL : IsPullback e₁₂ e₀₁ r₁ r₂ := IsPullback.of_hasPullback r₁ r₂
-  have : IsAffine (F.obj (pullback r₁ r₂)) := IsAffine.of_isPullback (hL.map F)
+  have : AlgebraicGeometry.IsAffine (F.obj (Limits.pullback r₁ r₂)) := AlgebraicGeometry.IsAffine.of_isPullback (hL.map F)
   have hr₂w : (e₀₁ ≫ ρ₀) ≫ q₂ = (e₁₂ ≫ ρ₀) ≫ q₁ := by
     rw [Category.assoc, ← hw₂, ← Category.assoc, ← hL.w, Category.assoc, hP₁site.w,
       Category.assoc]
-  set ρ₂ : pullback r₁ r₂ ⟶ pullback q₂ q₁ := pullback.lift _ _ hr₂w
+  set ρ₂ : Limits.pullback r₁ r₂ ⟶ Limits.pullback q₂ q₁ := pullback.lift _ _ hr₂w
   have hρ₂₀₁ : ρ₂ ≫ c₀₁ = e₀₁ ≫ ρ₀ := pullback.lift_fst _ _ _
   have hρ₂₁₂ : ρ₂ ≫ c₁₂ = e₁₂ ≫ ρ₀ := pullback.lift_snd _ _ _
   have he₀₂w : (e₀₁ ≫ r₁) ≫ j = (ρ₂ ≫ c₀₂) ≫ q₁ := by
     simp only [Category.assoc, h₀₂₀]
     rw [← Category.assoc ρ₂, hρ₂₀₁, Category.assoc, hP₁site.w]
-  set e₀₂ : pullback r₁ r₂ ⟶ hci.rep.pullback r' := hP₁site.lift _ _ he₀₂w
+  set e₀₂ : Limits.pullback r₁ r₂ ⟶ hci.rep.pullback r' := hP₁site.lift _ _ he₀₂w
   have he₀₂ : e₀₂ ≫ ρ₀ = ρ₂ ≫ c₀₂ := hP₁site.lift_snd _ _ _
   have hR₂ : IsPullback ρ₂ e₀₁ c₀₁ ρ₀ := by
     refine (IsPullback.of_bot ?_ hρ₂₀₁.symm hR''site).flip
@@ -195,3 +198,4 @@ theorem C1573.exists_appTop_eq_of_isThickeningHom_chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

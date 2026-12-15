@@ -78,11 +78,13 @@ without unfolding.
 * [Stacks Project, Tag 03YP](https://stacks.math.columbia.edu/tag/03YP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 026O.** A category over the big fppf site of `S` is an *algebraic stack* when it is
 fibred in groupoids, is a stack for the fppf topology, has a diagonal representable
@@ -97,12 +99,12 @@ The stack clause is a conjunction of the two renderings of Stacks 02ZJ, the siev
 second conjunct is a consequence of the first — see the implementation notes. -/
 @[stacks 026O]
 abbrev IsAlgebraicStack.{u, w, v, t}
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)) : Prop :=
-  ∃ (h𝒳 : 𝒳.p.IsFiberedInGroupoids),
-    let 𝒳' := CatFiberedInGroupoids.mk 𝒳 h𝒳
-    (𝒳.p.IsStack (BigFppfOver.topology B S hS) ∧
-        𝒳.p.IsStackInGroupoids.{w} (BigFppfOver.topology B S hS)) ∧
+  ∃ (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p)),
+    let 𝒳' := CategoryTheory.CatFiberedInGroupoids.mk 𝒳 h𝒳
+    ((CategoryTheory.Functor.IsStack 𝒳.p (BigFppfOver.topology B S hS)) ∧
+        (CategoryTheory.Functor.IsStackInGroupoids.{w} 𝒳.p (BigFppfOver.topology B S hS))) ∧
     IsRepresentableByAlgebraicSpaces B S hS (diagonalBasedFunctor B S hS 𝒳') ∧
       ∃ (U : BigFppfOver B S hS)
         (f : (schemeFibredCategory B S hS U).val ⥤ᵇ 𝒳'.val),
@@ -113,9 +115,9 @@ abbrev IsAlgebraicStack.{u, w, v, t}
             (F : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
             (hF : IsAlgebraicSpace B V.left.obj V.left.property F),
             Nonempty (StacksRepresentableCFG.EquivalenceOver
-              (TwoFibreProductOver.fst (Over.map V.hom)
+              (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom)
                 (schemeFibredCategory B S hS U).val.p 𝒳.p y f.toFunctor)
-              (presheafOfCategories (F ⋙ typeToCat)).p) →
+              (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
               (let g := (algebraicSpaceMap B S hS V
                 ((spacesOverSmallerBaseFunctor
                   B V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩)).hom
@@ -127,10 +129,10 @@ algebraic stacks. Its 1-morphisms and 2-morphisms are those of the ambient 2-cat
 further condition. -/
 @[stacks 03YP]
 abbrev AlgebraicStacks.{u, w}
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :=
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :=
   Bicategory.InducedBicategory
-    (CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
-    (Subtype.val (p := fun 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (Subtype.val (p := fun 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS) ↦ IsAlgebraicStack.{u, w} B S hS 𝒳.val))
 
 /-- **The family-indexed stack condition of Stacks 02ZI for an algebraic stack**, at the descent
@@ -140,13 +142,14 @@ universe `w` of the predicate: the second conjunct of the stack clause of
 This is the form in which the stack clause was stated before the sieve-indexed conjunct was
 added, kept available as a lemma so that no consumer loses a statement. -/
 theorem isStackInGroupoids_of_isAlgebraicStack.{u, w, v, t}
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)}
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳) :
-    𝒳.p.IsStackInGroupoids.{w} (BigFppfOver.topology B S hS) := by
+    (CategoryTheory.Functor.IsStackInGroupoids.{w} 𝒳.p (BigFppfOver.topology B S hS)) := by
   obtain ⟨-, hst, -⟩ := h𝒳
   exact hst.2
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -8,7 +8,8 @@ import StacksCore.FieldTheory.PrimitiveElement
 
 @[expose] public section
 
-open IntermediateField Filter Topology
+namespace Stacks
+open _root_.IntermediateField Filter Topology
 
 /-- **Stacks 0BMJ** (action is continuous).
 For `x : L` and `y : L` algebraic over `K`, the set of `σ ∈ Gal(L/K)` sending `x` to `y` is
@@ -48,7 +49,7 @@ theorem hasBasis_nhds_krullTopology {K L : Type*} [Field K] [Field L] [Algebra K
     (𝓝 σ).HasBasis (fun _ ↦ True) fun x : L ↦ {τ | τ x = σ x} := by
   refine ⟨fun u ↦ ⟨fun hu ↦ ?_, ?_⟩⟩
   · obtain ⟨E, _, hE⟩ := exists_finiteDimensional_of_mem_nhds_krullTopology hu
-    obtain ⟨x, -, rfl⟩ := E.exists_primitive_element
+    obtain ⟨x, -, rfl⟩ := (IntermediateField.exists_primitive_element E)
     refine ⟨x, trivial, fun τ (hτx : _ = _) ↦ ?_⟩
     simpa using hE (σ⁻¹ * τ) <| by simp [hτx]
   · rintro ⟨x, -, hx⟩
@@ -65,7 +66,8 @@ theorem continuous_krullTopology {K L X : Type*} [Field K] [Field L] [Algebra K 
   continuous_iff_continuousAt.mpr fun x u hx ↦ by
     obtain ⟨E, _, hE⟩ := exists_finiteDimensional_of_mem_nhds_krullTopology hx
     obtain ⟨s, rfl⟩ := (essFiniteType_iff (K := E)).mp inferInstance
-    refine mem_map.mpr <| mem_of_superset
+    refine Filter.mem_map.mpr <| mem_of_superset
       ((isOpen_biInter_finset (s := s) fun i _ ↦ hf i (f x i)).mem_nhds (x := x) (by simp))
       fun i hi ↦ ?_
     simpa using hE ((f x)⁻¹ * f i) <| by simpa [AlgEquiv.symm_apply_eq] using hi
+end Stacks

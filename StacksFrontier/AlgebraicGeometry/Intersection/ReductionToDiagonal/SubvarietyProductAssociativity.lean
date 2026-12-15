@@ -88,7 +88,7 @@ in particular on a variety — is automatic.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open AlgebraicGeometry.TorFormula
+open _root_.Stacks.AlgebraicGeometry.TorFormula
 open Stacks.Chow
 
 namespace Stacks.Intersection.ReductionToDiagonal
@@ -152,7 +152,7 @@ This is the main case of Tag 0B1L, the one in which the triple intersection is n
 whole lemma, at every expected dimension and with the properness of the two outer intersections,
 is `torFormulaCycleIntersectionProduct_assoc`. -/
 theorem torFormulaCycleIntersectionProduct_assoc_of_closures [DecidableEq X] (k : Type u)
-    [Field k] [IsAlgClosed k] (f : X ⟶ Spec (.of k)) [IsVariety k f] (hX : IsRegular X)
+    [Field k] [IsAlgClosed k] (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f] (hX : AlgebraicGeometry.IsRegular X)
     (u v w : X) (dX r s t p q m : ℕ)
     (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
     (hu : topologicalKrullDim (closure ({u} : Set X)) = (r : WithBot ℕ∞))
@@ -171,7 +171,7 @@ theorem torFormulaCycleIntersectionProduct_assoc_of_closures [DecidableEq X] (k 
     (huvw : topologicalKrullDim
         (↥(closure ({u} : Set X) ∩ closure ({v} : Set X) ∩ closure ({w} : Set X))) ≤
       (m : WithBot ℕ∞)) :
-    letI : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+    letI : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
     torFormulaCycleIntersectionProduct (fieldChowSituation k) f hX (m : ℤ)
         (Function.locallyFinsuppWithin.single u 1)
         (torSubvarietyProductOfBound (fieldChowSituation k) f hX (q : ℤ)
@@ -182,16 +182,16 @@ theorem torFormulaCycleIntersectionProduct_assoc_of_closures [DecidableEq X] (k 
           (torSupportBound_of_intersectProperly k f hX u v hdX
             (by rw [hu, hv, ← Nat.cast_add, ← Nat.cast_add, hp]) huv))
         (Function.locallyFinsuppWithin.single w 1) := by
-  let : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+  let : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have hreg : ∀ z : X, IsRegularLocalRing (X.presheaf.stalk z) :=
     fun z => AlgebraicGeometry.IsRegular.isRegularLocalRing_stalk hX z
   have hcUV : ∀ i : ℕ,
-      _root_.SheafOfModules.IsCoherent (torSheaf X (structureSheafAt u) (structureSheafAt v) i) :=
+      Root.SheafOfModules.IsCoherent (torSheaf X (structureSheafAt u) (structureSheafAt v) i) :=
     fun i => isCoherent_torSheaf_of_isRegular X hX (structureSheafAt u) (structureSheafAt v)
       (isCoherent_structureSheafAt u) (isCoherent_structureSheafAt v) i
   have hcVW : ∀ j : ℕ,
-      _root_.SheafOfModules.IsCoherent (torSheaf X (structureSheafAt v) (structureSheafAt w) j) :=
+      Root.SheafOfModules.IsCoherent (torSheaf X (structureSheafAt v) (structureSheafAt w) j) :=
     fun j => isCoherent_torSheaf_of_isRegular X hX (structureSheafAt v) (structureSheafAt w)
       (isCoherent_structureSheafAt v) (isCoherent_structureSheafAt w) j
   -- the two inner products are legitimate, the pairs intersecting properly
@@ -339,7 +339,7 @@ satisfy the delta-dimension bound for the integer `r + s - dX`, which is what ma
 `closure {x} · closure {y}` of Tag 0AZR an `(r + s - dX)`-cycle; when `r + s < dX` the two
 closures are disjoint and the bound holds vacuously. -/
 theorem torSupportBound_of_intersectProperly_of_eq (k : Type u) [Field k]
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [IsLocallyNoetherian X] (hX : IsRegular X)
+    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [IsLocallyNoetherian X] (hX : AlgebraicGeometry.IsRegular X)
     (x y : X) {dX r s : ℕ} (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
     (hx : topologicalKrullDim (closure ({x} : Set X)) = (r : WithBot ℕ∞))
     (hy : topologicalKrullDim (closure ({y} : Set X)) = (s : WithBot ℕ∞))
@@ -360,7 +360,7 @@ theorem torSupportBound_of_intersectProperly_of_eq (k : Type u) [Field k]
 /-- The Section 43.14 product only depends on the dimension index, not on the proof of the
 delta-dimension bound for it. -/
 theorem torSubvarietyProductOfBound_congr (C : ChowSituation.{u}) (f : X ⟶ C.S)
-    [LocallyOfFiniteType f] [IsLocallyNoetherian X] (hX : IsRegular X) {k k' : ℤ} (hk : k = k')
+    [LocallyOfFiniteType f] [IsLocallyNoetherian X] (hX : AlgebraicGeometry.IsRegular X) {k k' : ℤ} (hk : k = k')
     {x y : X} (h : TorSupportBound C f hX k x y) (h' : TorSupportBound C f hX k' x y) :
     torSubvarietyProductOfBound C f hX k h = torSubvarietyProductOfBound C f hX k' h' := by
   subst hk
@@ -421,7 +421,7 @@ theorem exists_topologicalKrullDim_closure_eq_of_relativeDimension_add_eq (k : T
 dimension `n`. -/
 theorem mem_inter_and_relativeDimension_eq_of_torSubvarietyProductOfBound_ne_zero (k : Type u)
     [Field k] (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [IsLocallyNoetherian X]
-    (hX : IsRegular X) {dX : ℕ} (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞)) (n : ℤ)
+    (hX : AlgebraicGeometry.IsRegular X) {dX : ℕ} (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞)) (n : ℤ)
     {x y : X} (h : TorSupportBound (fieldChowSituation k) f hX n x y) {z : X}
     (hz : torSubvarietyProductOfBound (fieldChowSituation k) f hX n h z ≠ 0) :
     z ∈ closure ({x} : Set X) ∩ closure ({y} : Set X) ∧
@@ -445,14 +445,14 @@ points of a scheme of finite type over a field, of dimensions `r`, `s`, `t`, in 
 `V · W` of Section 43.14 in dimension `s + t - dX` intersect properly. -/
 theorem intersectProperly_single_torSubvarietyProductOfBound [DecidableEq X] (k : Type u)
     [Field k] (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [IsLocallyNoetherian X]
-    (hX : IsRegular X) (u v w : X) {dX r s t : ℕ}
+    (hX : AlgebraicGeometry.IsRegular X) (u v w : X) {dX r s t : ℕ}
     (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
     (hu : topologicalKrullDim (closure ({u} : Set X)) = (r : WithBot ℕ∞))
     (h : TorSupportBound (fieldChowSituation k) f hX ((s : ℤ) + t - dX) v w)
     (huvw : topologicalKrullDim
         (↥(closure ({u} : Set X) ∩ closure ({v} : Set X) ∩ closure ({w} : Set X))) +
           ((dX + dX : ℕ) : WithBot ℕ∞) ≤ ((r + s + t : ℕ) : WithBot ℕ∞)) :
-    AlgebraicCycle.IntersectProperly (Function.locallyFinsuppWithin.single u (1 : ℤ))
+    AlgebraicGeometry.AlgebraicCycle.IntersectProperly (Function.locallyFinsuppWithin.single u (1 : ℤ))
       (torSubvarietyProductOfBound (fieldChowSituation k) f hX ((s : ℤ) + t - dX) h) := by
   intro W' V' h1 h2
   have hW' : W'.isIrreducible.genericPoint = u := by
@@ -484,14 +484,14 @@ theorem intersectProperly_single_torSubvarietyProductOfBound [DecidableEq X] (k 
 `intersectProperly_single_torSubvarietyProductOfBound` for the other bracketing. -/
 theorem intersectProperly_torSubvarietyProductOfBound_single [DecidableEq X] (k : Type u)
     [Field k] (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [IsLocallyNoetherian X]
-    (hX : IsRegular X) (u v w : X) {dX r s t : ℕ}
+    (hX : AlgebraicGeometry.IsRegular X) (u v w : X) {dX r s t : ℕ}
     (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
     (hw : topologicalKrullDim (closure ({w} : Set X)) = (t : WithBot ℕ∞))
     (h : TorSupportBound (fieldChowSituation k) f hX ((r : ℤ) + s - dX) u v)
     (huvw : topologicalKrullDim
         (↥(closure ({u} : Set X) ∩ closure ({v} : Set X) ∩ closure ({w} : Set X))) +
           ((dX + dX : ℕ) : WithBot ℕ∞) ≤ ((r + s + t : ℕ) : WithBot ℕ∞)) :
-    AlgebraicCycle.IntersectProperly
+    AlgebraicGeometry.AlgebraicCycle.IntersectProperly
       (torSubvarietyProductOfBound (fieldChowSituation k) f hX ((r : ℤ) + s - dX) h)
       (Function.locallyFinsuppWithin.single w (1 : ℤ)) := by
   intro W' V' h1 h2
@@ -522,7 +522,7 @@ theorem intersectProperly_torSubvarietyProductOfBound_single [DecidableEq X] (k 
 
 /-- **A product of two closed subvarieties with disjoint closures vanishes.** -/
 theorem torFormulaSubvarietyProductTotal_eq_zero_of_inter_eq_empty (k : Type u) [Field k]
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [IsLocallyNoetherian X] (hX : IsRegular X)
+    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [IsLocallyNoetherian X] (hX : AlgebraicGeometry.IsRegular X)
     {dX : ℕ} (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞)) (n : ℤ) {a b : X}
     (hab : closure ({a} : Set X) ∩ closure ({b} : Set X) = ∅) :
     torFormulaSubvarietyProductTotal (fieldChowSituation k) f hX n a b = 0 := by
@@ -536,7 +536,7 @@ theorem torFormulaSubvarietyProductTotal_eq_zero_of_inter_eq_empty (k : Type u) 
 of `[U]` with the Section 43.14 product `V · W` is zero in every dimension. -/
 theorem torFormulaCycleIntersectionProduct_single_left_eq_zero [DecidableEq X] (k : Type u)
     [Field k] (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [IsLocallyNoetherian X]
-    (hX : IsRegular X) (u v w : X) {dX : ℕ} (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
+    (hX : AlgebraicGeometry.IsRegular X) (u v w : X) {dX : ℕ} (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
     (n m : ℤ) (h : TorSupportBound (fieldChowSituation k) f hX n v w)
     (hT : closure ({u} : Set X) ∩ closure ({v} : Set X) ∩ closure ({w} : Set X) = ∅) :
     torFormulaCycleIntersectionProduct (fieldChowSituation k) f hX m
@@ -562,7 +562,7 @@ theorem torFormulaCycleIntersectionProduct_single_left_eq_zero [DecidableEq X] (
 /-- **With empty triple intersection, `(U · V) · W` vanishes.** -/
 theorem torFormulaCycleIntersectionProduct_single_right_eq_zero [DecidableEq X] (k : Type u)
     [Field k] (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [IsLocallyNoetherian X]
-    (hX : IsRegular X) (u v w : X) {dX : ℕ} (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
+    (hX : AlgebraicGeometry.IsRegular X) (u v w : X) {dX : ℕ} (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
     (n m : ℤ) (h : TorSupportBound (fieldChowSituation k) f hX n u v)
     (hT : closure ({u} : Set X) ∩ closure ({v} : Set X) ∩ closure ({w} : Set X) = ∅) :
     torFormulaCycleIntersectionProduct (fieldChowSituation k) f hX m
@@ -613,7 +613,7 @@ extension of Tag 0B08 in dimension `dim U + dim V + dim W - 2 dim X`. `WithBot �
 subtraction, so the displayed bound is spelled \
 `dim (U ∩ V ∩ W) + 2 dim X ≤ dim U + dim V + dim W`, as proper intersection is in Tag 0AZQ."]
 theorem torFormulaCycleIntersectionProduct_assoc [DecidableEq X] (k : Type u) [Field k]
-    [IsAlgClosed k] (f : X ⟶ Spec (.of k)) [IsVariety k f] (hX : IsRegular X)
+    [IsAlgClosed k] (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f] (hX : AlgebraicGeometry.IsRegular X)
     (u v w : X) (dX r s t : ℕ)
     (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
     (hu : topologicalKrullDim (closure ({u} : Set X)) = (r : WithBot ℕ∞))
@@ -631,11 +631,11 @@ theorem torFormulaCycleIntersectionProduct_assoc [DecidableEq X] (k : Type u) [F
     (huvw : topologicalKrullDim
         (↥(closure ({u} : Set X) ∩ closure ({v} : Set X) ∩ closure ({w} : Set X))) +
           ((2 * dX : ℕ) : WithBot ℕ∞) ≤ ((r + s + t : ℕ) : WithBot ℕ∞)) :
-    letI : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
-    AlgebraicCycle.IntersectProperly (Function.locallyFinsuppWithin.single u (1 : ℤ))
+    letI : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
+    AlgebraicGeometry.AlgebraicCycle.IntersectProperly (Function.locallyFinsuppWithin.single u (1 : ℤ))
         (torSubvarietyProductOfBound (fieldChowSituation k) f hX ((s : ℤ) + t - dX)
           (torSupportBound_of_intersectProperly_of_eq k f hX v w hdX hv hw hvw)) ∧
-      AlgebraicCycle.IntersectProperly
+      AlgebraicGeometry.AlgebraicCycle.IntersectProperly
         (torSubvarietyProductOfBound (fieldChowSituation k) f hX ((r : ℤ) + s - dX)
           (torSupportBound_of_intersectProperly_of_eq k f hX u v hdX hu hv huv))
         (Function.locallyFinsuppWithin.single w (1 : ℤ)) ∧
@@ -647,7 +647,7 @@ theorem torFormulaCycleIntersectionProduct_assoc [DecidableEq X] (k : Type u) [F
           (torSubvarietyProductOfBound (fieldChowSituation k) f hX ((r : ℤ) + s - dX)
             (torSupportBound_of_intersectProperly_of_eq k f hX u v hdX hu hv huv))
           (Function.locallyFinsuppWithin.single w 1) := by
-  let : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+  let : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
   have h2 : (2 * dX : ℕ) = dX + dX := by omega
   rw [h2] at huvw
   refine ⟨intersectProperly_single_torSubvarietyProductOfBound k f hX u v w hdX hu _ huvw,

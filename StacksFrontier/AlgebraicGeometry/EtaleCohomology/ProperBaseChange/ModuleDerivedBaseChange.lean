@@ -67,7 +67,7 @@ small étale sites: inverse image is exact, so it acts degreewise. -/
 abbrev etaleModuleDerivedInverseImagePlus {Y Y' : Scheme.{u}} (g : Y' ⟶ Y) :
     DerivedCategory.Plus (EtaleModules.{u, r} Λ Y) ⥤
       DerivedCategory.Plus (EtaleModules.{u, r} Λ Y') :=
-  (etaleModuleInverseImage.{u, r} Λ g).mapDerivedCategoryPlus
+  (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, r} Λ g))
 
 variable {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (f' : X' ⟶ Y') (g : Y' ⟶ Y) (g' : X' ⟶ X)
   (w : f' ≫ g = g' ≫ f)

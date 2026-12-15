@@ -42,19 +42,21 @@ therefore stays short exact after twisting.
 * [Stacks Project, Tag 0DN2](https://stacks.math.columbia.edu/tag/0DN2)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The integer tensor power `L^{⊗ m}` of an invertible module is invertible, in the sense of
@@ -215,3 +217,4 @@ theorem shortExact_map_twistedModuleUliftExactFunctor {r : ℕ}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

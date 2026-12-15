@@ -53,7 +53,7 @@ variable {X : Scheme.{u}} {M N : X.Modules}
 /-- The stalk map of an isomorphism of modules, spelled through the underlying linear map. -/
 theorem stalkLinearEquiv_apply (φ : M ≅ N) (x : X) (m : M.presheaf.stalk x) :
     AlgebraicGeometry.stalkLinearEquiv M N φ.hom x m =
-      AlgebraicGeometry.stalkLinearMap M N φ.hom x m :=
+      Root.AlgebraicGeometry.stalkLinearMap M N φ.hom x m :=
   rfl
 
 /-- An isomorphism of modules carries a basis of a stalk to a basis of the corresponding stalk:
@@ -73,7 +73,7 @@ theorem IsStalkBasis.ofModuleIso (φ : M ≅ N) {x : X} {m : M.presheaf.stalk x}
     rw [map_smul] at hrn
     exact hrn
 
-variable [IsIntegral X] [IsLocallyNoetherian X]
+variable [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
 
 omit [IsLocallyNoetherian X] in
 /-- A coordinate of a meromorphic section at a point is also a coordinate of its image under an
@@ -96,7 +96,7 @@ theorem IsCoordinateAt.ofModuleIso (φ : M ≅ N) {x : X}
 order of vanishing of one and the same coordinate. -/
 theorem orderOfVanishing_ofModuleIso (φ : M ≅ N) (hM : ∀ x : X, IsTrivializedNear M x)
     (hN : ∀ x : X, IsTrivializedNear N x) (s : M.presheaf.stalk (genericPoint X))
-    (Z : PrimeDivisor X) :
+    (Z : AlgebraicGeometry.PrimeDivisor X) :
     orderOfVanishing N (AlgebraicGeometry.stalkLinearEquiv M N φ.hom (genericPoint X) s) Z =
       orderOfVanishing M s Z := by
   obtain ⟨a, ha⟩ := exists_isCoordinateAt (hM Z.genericPoint) s
@@ -119,7 +119,7 @@ namespace Stacks.Chow
 open Stacks.Divisors
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p]
-  [IsIntegral X] [IsLocallyNoetherian X] {k : ℤ}
+  [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] {k : ℤ}
   (hk : schemeDeltaDimension C p = ((k + 1 : ℤ) : EInt)) {M N : X.Modules}
 
 /-- **The component cycle of the first Chern class is unchanged by an isomorphism of modules.** -/

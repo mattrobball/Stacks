@@ -35,15 +35,17 @@ modules on `D i` along `r`.
 * [Stacks Project, Tag 07SF](https://stacks.math.columbia.edu/tag/07SF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -225,7 +227,7 @@ noncomputable def stageBaseChangeSpaceSnd (j : Over i) :
 
 /-- The base change of the limit along `r`, as an algebraic space. -/
 noncomputable abbrev limitBaseChangeSpace : AlgebraicSpaces B S hS :=
-  ⟨pullback (limit.π D i) r.hom, isAlgebraicSpace_pullback B S hS _ _
+  ⟨Limits.pullback (limit.π D i) r.hom, isAlgebraicSpace_pullback B S hS _ _
     (limitSpace B S hS D hL).property R.property (hD i)⟩
 
 /-- The projection of the base change of the limit to `R`. -/
@@ -301,7 +303,7 @@ change `X_j ×_{X_i} R` of some later stage. -/
 theorem eventually_map_eq_of_baseChange (hRqc : IsQuasiCompactSpace B S hS R.obj)
     {M N : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD i).obj
       (stageAlgebraicSpace B S hS D hD i).property}
-    (hM : M.IsFinitePresentationOnSite) (hN : N.IsFinitePresentationOnSite)
+    (hM : (SheafOfModules.IsFinitePresentationOnSite M)) (hN : (SheafOfModules.IsFinitePresentationOnSite N))
     (x y : (modulePullback B S hS r).obj M ⟶ (modulePullback B S hS r).obj N)
     (h : (modulePullback B S hS (limitBaseChangeSnd B S hS D hL hD R r)).map x =
       (modulePullback B S hS (limitBaseChangeSnd B S hS D hL hD R r)).map y) :
@@ -342,3 +344,4 @@ end Faithfulness
 end AlgebraicGeometry.Space
 
 end
+end Stacks

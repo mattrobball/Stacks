@@ -43,9 +43,10 @@ All rings and all modules are in one universe `u`, the derived categories are re
 `CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars`, as in Stacks 0H85.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -341,3 +342,4 @@ end BaseChangeFlat
 end StacksDraft.DerivedFlat
 
 end
+end Stacks

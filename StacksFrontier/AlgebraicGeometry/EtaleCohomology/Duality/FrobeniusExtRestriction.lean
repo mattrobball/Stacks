@@ -103,7 +103,7 @@ theorem inverseImage_frobeniusBaseChangeTwist_constant_comp_counit :
 (`Stacks.EtaleCohomology.compactSupportFrobeniusSingleIsoExt_canonical_apply`) — is
 `Stacks.EtaleCohomology.constantExtRestriction Λ π̄ i`. -/
 theorem adjunctionExtMap_frobeniusBaseChangeTwist_constant {i : ℕ}
-    (b : Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
+    (b : Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
         (fieldBaseChange Y kbar).smallEtaleTopology)
       (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
         (fieldBaseChange Y kbar).smallEtaleTopology) i) :
@@ -130,7 +130,7 @@ theorem adjunctionExtMap_frobeniusBaseChangeTwist_constant {i : ℕ}
 
 section CompactSupport
 
-variable {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+variable {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **The canonical Frobenius on `Hⁱ_c(X_k̄, K)` is restriction along `π̄`**, when `j_! K` is the
 constant sheaf on the compactification `X̄` (for instance `X` proper, `j = id` and `K = Λ_X`). Read
@@ -142,7 +142,7 @@ theorem compactSupportFrobeniusSingleIsoExt_canonical_constant (K : EtaleModules
     (γ : (etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj K ≅
       Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
         (Over.mk j.toBase).left.smallEtaleTopology) {i : ℕ}
-    (b : Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
+    (b : Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
         (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology)
       (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
         (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology) i) :

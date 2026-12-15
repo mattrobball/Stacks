@@ -72,11 +72,12 @@ is unconstrained.
 * [Stacks Project, Tag 08UK](https://stacks.math.columbia.edu/tag/08UK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ZeroObject
-open AlgebraicGeometry (RingedSite RingedToposHom)
-open AlgebraicGeometry.RingedSpaceThickening (SolutionObstruction)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits ZeroObject
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening (SolutionObstruction)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 universe t u v' u' w'
@@ -163,7 +164,7 @@ variable {X : RingedSite.{u, u, u}} {B : RingedSite.{u', v', w'}}
   [B.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [B.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
-  [HasDerivedCategory.{t} (Sheaf.targetModules.{u, u, u} X.J X.O)]
+  [HasDerivedCategory.{t} (CategoryTheory.Sheaf.targetModules.{u, u, u} X.J X.O)]
   (S : RingedToposExtensionProblem X B) [IsIso S.baseReduction]
 
 /-- For a square-zero extension problem of [Stacks 08UF] whose base reduction is invertible, the
@@ -213,7 +214,7 @@ section Bijection
 variable {X : RingedSite.{u, u, u}} {B : RingedSite.{u', v', w'}}
   [B.J.HasSheafCompose (forget RingCat.{w'})]
   [B.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
-  [HasDerivedCategory.{t} (Sheaf.targetModules.{u, u, u} X.J X.O)]
+  [HasDerivedCategory.{t} (CategoryTheory.Sheaf.targetModules.{u, u, u} X.J X.O)]
   (f : RingedToposHom X B)
   (G : SheafOfModules.{u} ((sheafCompose X.J (forget₂ CommRingCat.{u} RingCat.{u})).obj X.O))
 
@@ -268,3 +269,4 @@ end Bijection
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

@@ -22,6 +22,7 @@ irreducible component that misses `u`.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 variable {X : Type u} [TopologicalSpace X]
@@ -53,7 +54,7 @@ theorem StableUnderSpecialization.mem_nhds_of_stableUnderGeneralization
     [QuasiSober X] {E : Set X} (hspec : StableUnderSpecialization E)
     (hgen : StableUnderGeneralization E) (hfin : (irreducibleComponents X).Finite) {u : X}
     (hu : u ∈ E) : E ∈ nhds u :=
-  let ⟨V, hV, huV, hVE⟩ := hspec.exists_isOpen_subset_of_stableUnderGeneralization hgen hfin hu
+  let ⟨V, hV, huV, hVE⟩ := (exists_isOpen_subset_of_stableUnderGeneralization hspec hgen hfin hu)
   mem_nhds_iff.mpr ⟨V, hVE, hV, huV⟩
 
 /-- On a quasi-sober space with finitely many irreducible components, a subset stable under
@@ -63,4 +64,5 @@ theorem StableUnderSpecialization.isOpen_of_stableUnderGeneralization
     (hgen : StableUnderGeneralization E) (hfin : (irreducibleComponents X).Finite) :
     IsOpen E :=
   isOpen_iff_mem_nhds.mpr fun _ hu =>
-    hspec.mem_nhds_of_stableUnderGeneralization hgen hfin hu
+    (mem_nhds_of_stableUnderGeneralization hspec hgen hfin hu)
+end Stacks

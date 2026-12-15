@@ -159,11 +159,11 @@ public theorem isFiniteTypeOnAffine_reesGradedModule [F.IsQuasicoherent] [F.IsFi
       k) _ _ G hG hgen x.val (hsec.le x.property) x.property
 
 /-- **`⨁ₙ ℐⁿF` is of finite type on every affine open as soon as `F` is coherent.** -/
-public theorem isFiniteTypeOnAffine_reesGradedModule_of_isCoherent (hF : F.IsCoherent) :
+public theorem isFiniteTypeOnAffine_reesGradedModule_of_isCoherent (hF : (Root.SheafOfModules.IsCoherent F)) :
     Stacks.Coherent.IsFiniteTypeOnAffine (reesGradedModule I F) :=
   let := hF
   let := hF.isFiniteType
-  let : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F
+  let : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   isFiniteTypeOnAffine_reesGradedModule I F
 
 end Stacks.Blowup

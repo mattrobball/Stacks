@@ -35,6 +35,7 @@ Koszul sign, which is the defining relation of the graded tensor product.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u
@@ -180,3 +181,4 @@ noncomputable abbrev tensorRestrictRight
   restrictScalars (DifferentialGradedAlgebra.tensorIncludeRightHom C D) N
 
 end DifferentialGradedModule
+end Stacks

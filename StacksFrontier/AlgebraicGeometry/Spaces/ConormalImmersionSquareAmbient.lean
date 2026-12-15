@@ -74,15 +74,17 @@ statement of the tag.
 * [Stacks Project, Tag 04CE](https://stacks.math.columbia.edu/tag/04CE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The factorisation of an immersion through an open containing its range is an immersion.**
 It is `AlgebraicGeometry.IsImmersion.of_comp` applied along
@@ -130,7 +132,7 @@ theorem range_subset_preimage_coborderRange (hsq : j ≫ a = b ≫ j') :
       ((BigFppfOver.toScheme B S hS).map j').base
         (((BigFppfOver.toScheme B S hS).map b).base y) := by
     simpa using hy
-  rw [hpt, Scheme.Hom.coborderRange]
+  rw [hpt, AlgebraicGeometry.Scheme.Hom.coborderRange]
   exact subset_coborder (Set.mem_range_self _)
 
 /-- The intermediate ambient: the open `a⁻¹ᵁ (j').coborderRange` of `V`, as an object of the
@@ -223,3 +225,4 @@ theorem squareAmbientLift_comp_squareAmbientMap (hsq : j ≫ a = b ≫ j') :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

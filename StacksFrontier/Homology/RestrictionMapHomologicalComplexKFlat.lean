@@ -49,15 +49,17 @@ last proof free of any transport.
 * [Stacks Project, Tag 06YN](https://stacks.math.columbia.edu/tag/06YN), K-flatness.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits MonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory
 
 universe v₁ u₁ v₂ u₂ v₃ u₃
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 variable {J : Type u₁} [Category.{v₁} J] {D : Type u₂} [Category.{v₂} D] [Abelian D]
   [MonoidalCategory D] [MonoidalPreadditive D]
@@ -139,3 +141,4 @@ theorem kFlat_whiskeringLeftMapHomologicalComplex (f : J' ⥤ J)
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

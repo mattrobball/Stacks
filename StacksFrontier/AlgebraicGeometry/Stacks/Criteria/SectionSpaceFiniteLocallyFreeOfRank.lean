@@ -58,17 +58,19 @@ Stacks 05YF does not, so these statements are not the tag; the attribute for Sta
 * [Stacks Project, Tag 0BL4](https://stacks.math.columbia.edu/tag/0BL4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open SectionSpaceRestriction
 
-variable (B : BigFppfSite.{u}) (U : Scheme.{u}) (hU : B.Contains U)
+variable (B : BigFppfSite.{u}) (U : AlgebraicGeometry.Scheme.{u}) (hU : B.Contains U)
     (Z : BigFppfOver B U hU)
 
 /-- The morphism of schemes underlying the structure morphism of `Z` to the final object of the
@@ -150,3 +152,4 @@ theorem isAlgebraicSpace_restrictionOfScalars_of_isFiniteLocallyFreeOfRank
 end AlgebraicGeometry.Space
 
 end
+end Stacks

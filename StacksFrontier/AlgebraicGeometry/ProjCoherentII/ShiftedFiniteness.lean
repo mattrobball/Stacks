@@ -121,7 +121,7 @@ that the transport asks for.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace DirectSum
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf
   associatedModuleSheafSectionsEquiv associatedModuleSheaf_congr
   isCoherent_associatedModuleSheaf)
 open Stacks.AlgebraicGeometry.ModuleTwistIso (twistIterateScalarDegree)
@@ -457,7 +457,7 @@ public theorem moduleFinite_shiftedTruncation [IsNoetherianRing S] [Module.Finit
     (homogeneousScalarGlobalSections 𝒮 𝒨)
     ((globalSectionsModuleMap 𝒮 𝒨).smul_of 𝒮 𝒨) hdpos k fun q _ => ?_
   -- the coherent sheaf upstairs, for the residue class of `q`
-  have hGqcoh : _root_.SheafOfModules.IsCoherent
+  have hGqcoh : Root.SheafOfModules.IsCoherent
       (veronesePushforward 𝒮 d hdpos
         (associatedModuleSheaf 𝒮 (shiftedGrading 𝒨 (q : ℤ)))) :=
     isCoherent_veronesePushforward 𝒮 d hdpos

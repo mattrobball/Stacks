@@ -21,7 +21,8 @@ target.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open scoped TensorProduct ChangeOfRings
 open RingTheory.TorIndependence
 
@@ -29,6 +30,7 @@ universe u
 
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -105,8 +107,8 @@ theorem chosenBaseChangeMap_comp_target (K : DerivedCategory (ModuleCat.{u} A))
   refine ModuleCat.ExtendScalars.hom_ext fun m => ?_
   refine (h₁ m).trans (Eq.trans ?_ (congrArg
     ((DerivedCategory.homologyFunctor (ModuleCat.{u} A') n).map ψ).hom (h₂ m)).symm)
-  have n1 := ((ModuleCat.restrictScalars (algebraMap R' A')).mapDerivedCategoryHomologyIso
-    n).hom.naturality ψ
+  have n1 := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars (algebraMap R' A'))
+    n)).hom.naturality ψ
   have hc : (DerivedCategory.homologyFunctor (ModuleCat.{u} R') n).map
         ((squareDerivedComparison (R := R) (A := A) (R' := R') (A' := A')).app K ≫
           (ModuleCat.restrictScalars (algebraMap R' A')).mapDerivedCategory.map (φ ≫ ψ)) =
@@ -119,8 +121,8 @@ theorem chosenBaseChangeMap_comp_target (K : DerivedCategory (ModuleCat.{u} A))
   have key := congrArg (fun t => t.hom (((DerivedCategory.homologyFunctor (ModuleCat.{u} R') n).map
         ((squareDerivedComparison (R := R) (A := A) (R' := R') (A' := A')).app K ≫
           (ModuleCat.restrictScalars (algebraMap R' A')).mapDerivedCategory.map φ)).hom m)) n1
-  exact (congrArg (fun t => (((ModuleCat.restrictScalars
-    (algebraMap R' A')).mapDerivedCategoryHomologyIso n).app K'').hom.hom (t.hom m)) hc).trans key
+  exact (congrArg (fun t => (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars
+    (algebraMap R' A')) n)).app K'').hom.hom (t.hom m)) hc).trans key
 
 /-- The base-change map of the derived extension of scalars of `θ` followed by `φ` is the
 extension of scalars of the map induced by `θ` on cohomology, followed by the base-change map of
@@ -188,10 +190,11 @@ theorem isIso_chosenBaseChangeMap_iff_of_iso {K₁ K₂ : DerivedCategory (Modul
 end RingTheory.TorIndependence
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
   (w : g' ≫ f = f' ≫ g)
 
 /-- **The map of Stacks 0DJ7 is invertible exactly when the ring-level base-change map of the
@@ -236,3 +239,4 @@ theorem isIso_baseChangeCohomologyMap_iff_ring
   exact isIso_choose_ringBaseChangeCohomologyMap_iff _ _ _ n
 
 end AlgebraicGeometry
+end Stacks

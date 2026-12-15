@@ -42,7 +42,7 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] moduleCat_hasLimitsOfSize
 
-variable (Λ : Type r) [Ring Λ] {X Y : Scheme.{u}} (f : X ⟶ Y) [UniversalHomeomorphism f]
+variable (Λ : Type r) [Ring Λ] {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f]
 
 /-- **Direct image of sheaves of modules along a universal homeomorphism is an equivalence**: it is
 restriction along base change, which exhibits the small étale site of the target as a dense

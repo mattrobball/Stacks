@@ -86,7 +86,7 @@ Tag 02QO.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry.TorFormula
+open _root_.Stacks.AlgebraicGeometry.TorFormula
 open Stacks.Chow
 
 namespace Stacks.Intersection.ReductionToDiagonal
@@ -110,19 +110,19 @@ private theorem supp_X₃_subset_supp_X₂ {X : Scheme.{u}} (S : ShortComplex X.
 /-- A zero module has empty support. -/
 private theorem notMem_supp_of_isZero {X : Scheme.{u}} {F : X.Modules} (hF : IsZero F) (z : X) :
     z ∉ SheafOfModules.supp F := fun hz =>
-  (Scheme.Modules.notMem_supp_iff_isZero_stalk F z).mpr
-    (Functor.map_isZero (Scheme.Modules.stalkFunctor X z) hF) hz
+  (AlgebraicGeometry.Scheme.Modules.notMem_supp_iff_isZero_stalk F z).mpr
+    (Functor.map_isZero (AlgebraicGeometry.Scheme.Modules.stalkFunctor X z) hF) hz
 
 /-- **The Tor formula for an arbitrary coherent sheaf against the structure sheaf of a closed
 subvariety.** The dévissage of Tag 01YG, run down to the structure sheaves, reduces this to
 `Stacks.Intersection.ReductionToDiagonal.torFormula_structureSheafAt`. -/
 theorem torFormula_right_structureSheafAt (k : Type u) [Field k] [IsAlgClosed k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsVariety k f] [IsLocallyNoetherian X]
-    (hX : IsRegular X) (r s n : ℤ) (dX : ℕ)
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f] [IsLocallyNoetherian X]
+    (hX : AlgebraicGeometry.IsRegular X) (r s n : ℤ) (dX : ℕ)
     (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞)) (hrs : r + s = (dX : ℤ) + n) (y : X)
     (hy : ∀ w ∈ SheafOfModules.supp (structureSheafAt y),
       relativeDimension (fieldChowSituation k).dimensionFunction f w ≤ s)
-    (F : X.Modules) (hFc : _root_.SheafOfModules.IsCoherent F)
+    (F : X.Modules) (hFc : Root.SheafOfModules.IsCoherent F)
     (hr : ∀ w ∈ SheafOfModules.supp F,
       relativeDimension (fieldChowSituation k).dimensionFunction f w ≤ r)
     (hn : ∀ w ∈ SheafOfModules.supp F ∩ SheafOfModules.supp (structureSheafAt y),
@@ -138,10 +138,10 @@ theorem torFormula_right_structureSheafAt (k : Type u) [Field k] [IsAlgClosed k]
           (torSheafDeltaDimension_le_of_forall_mem_inter (fieldChowSituation k) f hX F
             (structureSheafAt y) hFc (isCoherent_structureSheafAt y) n hn) := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   have hd : topologicalKrullDim X ≤ (dX : WithBot ℕ∞) := hdX.le
   refine Stacks.AlgebraicGeometry.CoherentDevissage.property_of_isCoherent_of_structureSheafAt X
-    (fun F => ∀ (hFc : _root_.SheafOfModules.IsCoherent F)
+    (fun F => ∀ (hFc : Root.SheafOfModules.IsCoherent F)
       (hr' : ∀ w ∈ SheafOfModules.supp F,
         relativeDimension (fieldChowSituation k).dimensionFunction f w ≤ r)
       (hn' : ∀ w ∈ SheafOfModules.supp F ∩ SheafOfModules.supp (structureSheafAt y),
@@ -162,7 +162,7 @@ theorem torFormula_right_structureSheafAt (k : Type u) [Field k] [IsAlgClosed k]
     have := hF'c
     have hsupp : SheafOfModules.supp F = SheafOfModules.supp F' :=
       SheafOfModules.supp_eq_of_iso e
-    have hFc : _root_.SheafOfModules.IsCoherent F :=
+    have hFc : Root.SheafOfModules.IsCoherent F :=
       Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso e
     have hrF : ∀ w ∈ SheafOfModules.supp F,
         relativeDimension (fieldChowSituation k).dimensionFunction f w ≤ r := by
@@ -256,13 +256,13 @@ theorem torFormula_right_structureSheafAt (k : Type u) [Field k] [IsAlgClosed k]
 read pointwise. The dévissage of Tag 01YG in the second variable reduces this to
 `Stacks.Intersection.ReductionToDiagonal.torFormula_right_structureSheafAt`. -/
 theorem torFormula_coherent (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsVariety k f] [IsLocallyNoetherian X] (hX : IsRegular X)
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f] [IsLocallyNoetherian X] (hX : AlgebraicGeometry.IsRegular X)
     (r s n : ℤ) (dX : ℕ) (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
     (hrs : r + s = (dX : ℤ) + n)
-    (F : X.Modules) (hFc : _root_.SheafOfModules.IsCoherent F)
+    (F : X.Modules) (hFc : Root.SheafOfModules.IsCoherent F)
     (hr : ∀ w ∈ SheafOfModules.supp F,
       relativeDimension (fieldChowSituation k).dimensionFunction f w ≤ r)
-    (G : X.Modules) (hGc : _root_.SheafOfModules.IsCoherent G)
+    (G : X.Modules) (hGc : Root.SheafOfModules.IsCoherent G)
     (hs : ∀ w ∈ SheafOfModules.supp G,
       relativeDimension (fieldChowSituation k).dimensionFunction f w ≤ s)
     (hn : ∀ w ∈ SheafOfModules.supp F ∩ SheafOfModules.supp G,
@@ -278,11 +278,11 @@ theorem torFormula_coherent (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{
           (torSheafDeltaDimension_le_of_forall_mem_inter (fieldChowSituation k) f hX F G hFc hGc
             n hn) := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   have := hFc
   have hd : topologicalKrullDim X ≤ (dX : WithBot ℕ∞) := hdX.le
   refine Stacks.AlgebraicGeometry.CoherentDevissage.property_of_isCoherent_of_structureSheafAt X
-    (fun G => ∀ (hGc : _root_.SheafOfModules.IsCoherent G)
+    (fun G => ∀ (hGc : Root.SheafOfModules.IsCoherent G)
       (hs' : ∀ w ∈ SheafOfModules.supp G,
         relativeDimension (fieldChowSituation k).dimensionFunction f w ≤ s)
       (hn' : ∀ w ∈ SheafOfModules.supp F ∩ SheafOfModules.supp G,
@@ -302,7 +302,7 @@ theorem torFormula_coherent (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{
     have := hG'c
     have hsupp : SheafOfModules.supp G = SheafOfModules.supp G' :=
       SheafOfModules.supp_eq_of_iso e
-    have hGc : _root_.SheafOfModules.IsCoherent G :=
+    have hGc : Root.SheafOfModules.IsCoherent G :=
       Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso e
     have hsG : ∀ w ∈ SheafOfModules.supp G,
         relativeDimension (fieldChowSituation k).dimensionFunction f w ≤ s := by
@@ -413,15 +413,15 @@ their intersection. `WithBot ℕ∞` has no subtraction, so `n = r + s - dim X` 
 Section 43.14 product of two closed subvarieties, and the right-hand side the alternating sum \
 of Tag 0AZR."]
 theorem torFormula (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsVariety k f] (hX : IsRegular X)
-    (F G : X.Modules) (hFc : _root_.SheafOfModules.IsCoherent F)
-    (hGc : _root_.SheafOfModules.IsCoherent G) (r s n dX : ℕ)
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f] (hX : AlgebraicGeometry.IsRegular X)
+    (F G : X.Modules) (hFc : Root.SheafOfModules.IsCoherent F)
+    (hGc : Root.SheafOfModules.IsCoherent G) (r s n dX : ℕ)
     (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞)) (hrs : r + s = dX + n)
     (hFr : topologicalKrullDim (SheafOfModules.supp F : Set X) ≤ (r : WithBot ℕ∞))
     (hGs : topologicalKrullDim (SheafOfModules.supp G : Set X) ≤ (s : WithBot ℕ∞))
     (hFG : topologicalKrullDim (SheafOfModules.supp F ∩ SheafOfModules.supp G : Set X) ≤
       (n : WithBot ℕ∞)) :
-    letI : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+    letI : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
     letI := hFc
     letI := hGc
     letI := isFiniteType_of_isCoherent F
@@ -432,7 +432,7 @@ theorem torFormula (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}}
         relativeDimension (fieldChowSituation k).dimensionFunction f w ≤ (n : ℤ) := fun _w hw =>
       relativeDimension_le_of_topologicalKrullDim_le (fieldChowSituation k) (fun _ _ => rfl) f
         ((SheafOfModules.isClosed_supp F).inter (SheafOfModules.isClosed_supp G)) hFG hw
-    AlgebraicCycle.IntersectProperly
+    AlgebraicGeometry.AlgebraicCycle.IntersectProperly
         (coherentSheafCycle (fieldChowSituation k) f F (r : ℤ) hFr')
         (coherentSheafCycle (fieldChowSituation k) f G (s : ℤ) hGs') ∧
       torFormulaCycleIntersectionProduct (fieldChowSituation k) f hX (n : ℤ)
@@ -441,7 +441,7 @@ theorem torFormula (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}}
         = intersectionProductCycle (fieldChowSituation k) f hX F G hFc hGc (n : ℤ)
             (torSheafDeltaDimension_le_of_forall_mem_inter (fieldChowSituation k) f hX F G hFc
               hGc (n : ℤ) hn) := by
-  let : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+  let : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
   have := hFc
   have := hGc
   have := isFiniteType_of_isCoherent F

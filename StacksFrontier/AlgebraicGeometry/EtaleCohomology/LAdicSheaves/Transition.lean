@@ -41,7 +41,7 @@ are multiplication by `ℓ`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u u₁ u₂ u₃ v₁ v₂ v₃
 
@@ -178,18 +178,18 @@ public theorem adjunction_unit_hom_ext
 
 end Annihilated
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-  ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+  ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- Restriction of scalars along the quotient of consecutive coefficient rings is full. -/
@@ -208,12 +208,12 @@ public instance restrictScalarsFunctor_isLeftAdjoint (n : ℕ) :
   exact sheafCompose_isLeftAdjoint _ _
 
 omit [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-  ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+  ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] in
 /-- The unit of the scalar reduction/restriction adjunction kills `ℓⁿ⁺¹`. -/
 public theorem scalarAdjunction_unit_condition (n : ℕ)
@@ -229,7 +229,7 @@ public def scalarAdjunction_unit_isCokernel (n : ℕ)
     IsColimit (CokernelCofork.ofπ ((scalarAdjunction B X ℓ n).unit.app M)
       (scalarAdjunction_unit_condition B X ℓ n M)) := by
   let r := ℓ ^ (n + 1)
-  let J := SmallEtale.topology B X.obj X.property
+  let J := topology B X.obj X.property
   let Q := cokernel (r • (𝟙 M))
   have hQ : ∀ U (x : Q.obj.obj U), r • x = 0 := by
     intro U x
@@ -263,19 +263,19 @@ public def scalarAdjunction_unit_isCokernel (n : ℕ)
   exact ⟨d ≫ cokernel.desc (r • (𝟙 M)) h wh, by rw [← Category.assoc, hd, cokernel.π_desc]⟩
 
 omit [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-  ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+  ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] in
 /-- The unit of the scalar reduction/restriction adjunction is an epimorphism. -/
 public theorem scalarAdjunction_unit_epi (n : ℕ) (M : FiniteLevelSheaf B X ℓ (n + 1)) :
     Epi ((scalarAdjunction B X ℓ n).unit.app M) :=
   Cofork.IsColimit.epi (scalarAdjunction_unit_isCokernel B X ℓ n M)
 
-variable [Fact ℓ.Prime] [IsNoetherian X.obj]
+variable [Fact ℓ.Prime] [AlgebraicGeometry.IsNoetherian X.obj]
 
 namespace LAdicSheaf
 

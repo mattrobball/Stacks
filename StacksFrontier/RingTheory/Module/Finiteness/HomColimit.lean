@@ -404,14 +404,14 @@ canonical maps `gᵢ = of R ι G f i` induces, by the universal property
 
 universe u
 
-open Module
+open Module _root_.Stacks.Module
 /-- The canonical comparison map
 `Φ : colim_i Hom_R(N, M_i) → Hom_R(N, colim_i M_i)`,
 induced by the universal property of the colimit of the `Hom`-system together with
 the canonical maps `g_i = Module.DirectLimit.of`. On a representative `φ : N →ₗ[R] M_i`
 it is given by `Φ [φ] = g_i ∘ φ` (see `comparisonMap_of` below). -/
 @[sga "3 VIIB 0.3.5"]
-noncomputable def homColimComparison
+noncomputable def _root_.Stacks.homColimComparison
     {R : Type*} [CommSemiring R] {N : Type*} [AddCommMonoid N] [Module R N]
     {ι : Type*} [Preorder ι] [DecidableEq ι] (G : ι → Type*)
     [(i : ι) → AddCommMonoid (G i)] [(i : ι) → Module R (G i)]
@@ -430,20 +430,20 @@ noncomputable def homColimComparison
 /-- Correctness of the comparison map: on a representative `φ : N →ₗ[R] M_i`, the value
 `Φ [φ]` is the post-composition `g_i ∘ φ` with the canonical map into the colimit.
 This characterizes `homColimComparison` as the canonical comparison map `Φ`. -/
-theorem comparisonMap_of
+theorem _root_.Stacks.comparisonMap_of
     {R : Type*} [CommSemiring R] {N : Type*} [AddCommMonoid N] [Module R N]
     {ι : Type*} [Preorder ι] [DecidableEq ι]
     (G : ι → Type*) [(i : ι) → AddCommMonoid (G i)] [(i : ι) → Module R (G i)]
     (f : (i j : ι) → i ≤ j → G i →ₗ[R] G j)
     (i : ι) (φ : N →ₗ[R] G i) :
-    homColimComparison G f
+    Stacks.homColimComparison G f
         (Module.DirectLimit.of R ι (fun i => N →ₗ[R] G i)
           (fun i j hij => LinearMap.compRight R (f i j hij)) i φ) =
       (Module.DirectLimit.of R ι G f i).comp φ := by
-  rw [homColimComparison, Module.DirectLimit.lift_of, LinearMap.compRight_apply]
+  rw [Stacks.homColimComparison, Module.DirectLimit.lift_of, LinearMap.compRight_apply]
 
 /-- A finite module has a finite spanning family whose linear combination map is surjective. -/
-private theorem exists_fin_span_eq_top_and_surjective (R : Type*) [Semiring R] (N : Type*)
+private theorem _root_.Stacks.exists_fin_span_eq_top_and_surjective (R : Type*) [Semiring R] (N : Type*)
     [AddCommMonoid N] [Module R N] [Module.Finite R N] :
     ∃ (n : ℕ) (s : Fin n → N), Submodule.span R (Set.range s) = ⊤ ∧
       Function.Surjective (Finsupp.linearCombination R s) := by
@@ -452,15 +452,15 @@ private theorem exists_fin_span_eq_top_and_surjective (R : Type*) [Semiring R] (
 
 /-- Finitely many elements of `G i` that vanish in the direct limit all vanish at a common
 stage `j ≥ i`. -/
-theorem Module.DirectLimit.exists_forall_map_eq_zero {R : Type*} [Semiring R] {ι : Type*}
+theorem _root_.Stacks.Module.DirectLimit.exists_forall_map_eq_zero {R : Type*} [Semiring R] {ι : Type*}
     [Preorder ι] [DecidableEq ι] [IsDirectedOrder ι] {G : ι → Type*}
     [(i : ι) → AddCommMonoid (G i)] [(i : ι) → Module R (G i)]
     {f : (i j : ι) → i ≤ j → G i →ₗ[R] G j} [DirectedSystem G (fun i j h => f i j h)]
-    {α : Type*} [Finite α] (i : ι) (x : α → G i) (hx : ∀ a, of R ι G f i (x a) = 0) :
+    {α : Type*} [Finite α] (i : ι) (x : α → G i) (hx : ∀ a, DirectLimit.of R ι G f i (x a) = 0) :
     ∃ j, ∃ hij : i ≤ j, ∀ a, f i j hij (x a) = 0 := by
   have := Nonempty.intro i
   have := Fintype.ofFinite α
-  choose j hij hj using fun a => of.zero_exact (hx a)
+  choose j hij hj using fun a => DirectLimit.of.zero_exact (hx a)
   obtain ⟨k, hk⟩ := Finset.exists_le (Finset.univ.image j)
   obtain ⟨l, hil, hkl⟩ := directed_of (· ≤ ·) i k
   refine ⟨l, hil, fun a => ?_⟩
@@ -471,7 +471,7 @@ theorem Module.DirectLimit.exists_forall_map_eq_zero {R : Type*} [Semiring R] {�
 If `φ : N →ₗ[R] G i` becomes zero after post-composing with the canonical map into
 the colimit, then its class in the colimit of the `Hom`-system is already zero. -/
 @[ega "IV 8.5.2" "(i), special case", ega "IV 8.5.2.1" "more general"]
-theorem comparison_injective
+theorem _root_.Stacks.comparison_injective
     {R : Type*} [CommRing R] {N : Type*} [AddCommGroup N] [Module R N]
     [Module.Finite R N]
     {ι : Type*} [Preorder ι] [DecidableEq ι] [IsDirectedOrder ι]
@@ -483,7 +483,7 @@ theorem comparison_injective
     Module.DirectLimit.of R ι (fun i => N →ₗ[R] G i)
       (fun i j hij => LinearMap.compRight R (f i j hij)) i φ = 0 := by
   obtain ⟨n, s, hs⟩ := Module.Finite.exists_fin (R := R) (M := N)
-  obtain ⟨j, hij, hj⟩ := Module.DirectLimit.exists_forall_map_eq_zero i (φ ∘ s) fun k => by
+  obtain ⟨j, hij, hj⟩ := DirectLimit.exists_forall_map_eq_zero i (φ ∘ s) fun k => by
     simpa using LinearMap.congr_fun hφ (s k)
   rw [← Module.DirectLimit.of_f (hij := hij),
     show LinearMap.compRight R (f i j hij) φ = 0 from
@@ -493,7 +493,7 @@ theorem comparison_injective
 Every linear map `ψ : N →ₗ[R] colim G` factors, up to the canonical maps, through
 some `G j`. -/
 @[ega "IV 8.5.2.1" "surjectivity", sga "3 VIIB 0.3.5" "(3)"]
-theorem homColimComparison_surjective
+theorem _root_.Stacks.homColimComparison_surjective
     {R : Type*} [Ring R] {N : Type*} [AddCommGroup N] [Module R N]
     [Module.FinitePresentation R N]
     {ι : Type*} [Preorder ι] [DecidableEq ι] [IsDirectedOrder ι] [Nonempty ι]
@@ -502,7 +502,7 @@ theorem homColimComparison_surjective
     [DirectedSystem G (fun i j h => f i j h)]
     (ψ : N →ₗ[R] Module.DirectLimit G f) :
     ∃ (j : ι) (φ : N →ₗ[R] G j), (Module.DirectLimit.of R ι G f j).comp φ = ψ := by
-  obtain ⟨n, s, -, hpsurj⟩ := exists_fin_span_eq_top_and_surjective R N
+  obtain ⟨n, s, -, hpsurj⟩ := Stacks.exists_fin_span_eq_top_and_surjective R N
   set p : (Fin n →₀ R) →ₗ[R] N := Finsupp.linearCombination R s with hp
   obtain ⟨t, ht⟩ := Module.FinitePresentation.fg_ker p hpsurj
   choose ii xx hxx using fun k => Module.DirectLimit.exists_of (ψ (s k))
@@ -513,7 +513,7 @@ theorem homColimComparison_surjective
     ext k
     simp [q, p, hxx]
   have hqp (w) : Module.DirectLimit.of R ι G f i (q w) = ψ (p w) := LinearMap.congr_fun hcomp w
-  obtain ⟨j, hij, hj⟩ := Module.DirectLimit.exists_forall_map_eq_zero i (fun v : t => q v)
+  obtain ⟨j, hij, hj⟩ := DirectLimit.exists_forall_map_eq_zero i (fun v : t => q v)
     fun v => by
       rw [hqp, (LinearMap.mem_ker.1 (ht ▸ Submodule.subset_span v.property : v.val ∈ p.ker)),
           map_zero]
@@ -528,13 +528,13 @@ theorem homColimComparison_surjective
 /-- Abbreviation for the bijectivity hypothesis driving the reverse direction:
 the comparison map is bijective for *every* directed system over a directed index
 type living in the universe of `N`. -/
-abbrev ComparisonBijective (R : Type u) [CommRing R] (N : Type u) [AddCommGroup N]
+abbrev _root_.Stacks.ComparisonBijective (R : Type u) [CommRing R] (N : Type u) [AddCommGroup N]
     [Module R N] : Prop :=
   ∀ {ι : Type u} [Preorder ι] [DecidableEq ι] [IsDirectedOrder ι] [Nonempty ι]
     (G : ι → Type u) [(i : ι) → AddCommGroup (G i)] [(i : ι) → Module R (G i)]
     (f : (i j : ι) → i ≤ j → G i →ₗ[R] G j)
     [DirectedSystem G (fun i j h => f i j h)],
-    Function.Bijective (homColimComparison (R := R) (N := N) (ι := ι) G f)
+    Function.Bijective (Stacks.homColimComparison (R := R) (N := N) (ι := ι) G f)
 
 /-- **Reverse direction, Step 1 (finite generation).**
 
@@ -558,15 +558,15 @@ Post-compose with `equiv`: `equiv ∘ of P ∘ φ = equiv ∘ ψ = id_N`, and by
 `equiv_comp_of` the left side is `P.subtype ∘ φ`. Hence `P.subtype ∘ φ = id_N`, so
 `P.subtype : ↥P → N` is surjective, i.e. its range `P` equals `⊤`. Since `P` is FG,
 `⊤` is FG, i.e. `N` is finitely generated. -/
-theorem reverse_finite
+theorem _root_.Stacks.reverse_finite
     {R : Type u} [CommRing R] {N : Type u} [AddCommGroup N] [Module R N]
-    (hbij : ComparisonBijective R N) :
+    (hbij : Stacks.ComparisonBijective R N) :
     Module.Finite R N := by
   classical
   let e := Module.fgSystem.equiv R N
   obtain ⟨z, hz⟩ := (hbij _ (Module.fgSystem R N)).surjective e.symm.toLinearMap
   obtain ⟨P, φ, rfl⟩ := Module.DirectLimit.exists_of z
-  rw [comparisonMap_of] at hz
+  rw [Stacks.comparisonMap_of] at hz
   have hP : (P : Submodule R N) = ⊤ := by
     refine eq_top_iff.2 fun x _ => ?_
     have := congr(e ($hz x))
@@ -579,7 +579,7 @@ theorem reverse_finite
 
 /-- The quotients `F ⧸ S i` by a monotone family of submodules form a directed system under
 the maps `Submodule.factor`. -/
-theorem Submodule.directedSystem_factor {R : Type*} [Ring R] {F : Type*} [AddCommGroup F]
+theorem _root_.Stacks.Submodule.directedSystem_factor {R : Type*} [Ring R] {F : Type*} [AddCommGroup F]
     [Module R F] {ι : Type*} [Preorder ι] {S : ι → Submodule R F} (hS : Monotone S) :
     DirectedSystem (fun i => F ⧸ S i) (fun _ _ h => Submodule.factor (hS.imp h)) where
   map_self _ x := Submodule.Quotient.induction_on _ x fun _ => by simp
@@ -587,22 +587,22 @@ theorem Submodule.directedSystem_factor {R : Type*} [Ring R] {F : Type*} [AddCom
 
 /-- If a monotone family `S` of submodules of `F` lies in `K` and exhausts `K` above `i₀`, then
 the projection `colim_i F ⧸ S i → F ⧸ K` has a linear right inverse. -/
-theorem Submodule.exists_rightInverse_lift_factor {R : Type*} [Ring R] {F : Type*}
+theorem _root_.Stacks.Submodule.exists_rightInverse_lift_factor {R : Type*} [Ring R] {F : Type*}
     [AddCommGroup F] [Module R F] {ι : Type*} [Preorder ι] [DecidableEq ι]
     {S : ι → Submodule R F} (hS : Monotone S) {K : Submodule R F} (hSK : ∀ i, S i ≤ K)
     (i₀ : ι) (hK : ∀ x ∈ K, ∃ i, i₀ ≤ i ∧ x ∈ S i) :
-    ∃ s : F ⧸ K →ₗ[R] Module.DirectLimit (fun i => F ⧸ S i) (fun _ _ h => factor (hS.imp h)),
-      ∀ y, Module.DirectLimit.lift R ι _ _ (fun i => factor (hSK i))
-        (fun _ _ _ x => factor_comp_apply _ _ x) (s y) = y := by
+    ∃ s : F ⧸ K →ₗ[R] Module.DirectLimit (fun i => F ⧸ S i) (fun _ _ h => _root_.Submodule.factor (hS.imp h)),
+      ∀ y, Module.DirectLimit.lift R ι _ _ (fun i => _root_.Submodule.factor (hSK i))
+        (fun _ _ _ x => _root_.Submodule.factor_comp_apply _ _ x) (s y) = y := by
   refine ⟨K.liftQ ((Module.DirectLimit.of R ι _ _ i₀).comp (S i₀).mkQ) fun x hx => ?_,
     fun y => Submodule.Quotient.induction_on _ y fun x => ?_⟩
   · obtain ⟨i, hi, hxi⟩ := hK x hx
     rw [LinearMap.mem_ker, LinearMap.comp_apply, ← Module.DirectLimit.of_f (hij := hi),
-      factor_mk, mkQ_apply, (Quotient.mk_eq_zero _).2 hxi, map_zero]
-  · rw [liftQ_apply, LinearMap.comp_apply, Module.DirectLimit.lift_of, factor_mk, mkQ_apply]
+      _root_.Submodule.factor_mk, _root_.Submodule.mkQ_apply, (_root_.Submodule.Quotient.mk_eq_zero _).2 hxi, map_zero]
+  · rw [_root_.Submodule.liftQ_apply, LinearMap.comp_apply, Module.DirectLimit.lift_of, _root_.Submodule.factor_mk, _root_.Submodule.mkQ_apply]
 
 /-- A retract of a finitely presented module is finitely presented. -/
-theorem Module.FinitePresentation.of_retract {R : Type*} [Ring R] {M N : Type*}
+theorem _root_.Stacks.Module.FinitePresentation.of_retract {R : Type*} [Ring R] {M N : Type*}
     [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [FinitePresentation R M]
     (i : N →ₗ[R] M) (r : M →ₗ[R] N) (h : r ∘ₗ i = LinearMap.id) : FinitePresentation R N := by
   have hri (x : N) : r (i x) = x := LinearMap.congr_fun h x
@@ -629,9 +629,9 @@ resulting map `N → colim` through one stage `(Fin n →₀ R) ⧸ S Q`; compos
 to `(Fin n →₀ R) ⧸ K ≃ N` shows that `N` is a retract of that finitely presented module. Hence `N`
 is finitely presented (`Module.FinitePresentation.of_retract`) and `K` is finitely generated
 (`Module.FinitePresentation.fg_ker`). -/
-theorem reverse_fg_ker
+theorem _root_.Stacks.reverse_fg_ker
     {R : Type u} [CommRing R] {N : Type u} [AddCommGroup N] [Module R N]
-    (hbij : ComparisonBijective R N)
+    (hbij : Stacks.ComparisonBijective R N)
     {n : ℕ} (p : (Fin n →₀ R) →ₗ[R] N) (hp : Function.Surjective p) :
     (LinearMap.ker p).FG := by
   classical
@@ -639,19 +639,19 @@ theorem reverse_fg_ker
     fun Q => Q.val.map (LinearMap.ker p).subtype
   have hS : Monotone S := fun _ _ h => Submodule.map_mono h
   have hSK Q : S Q ≤ LinearMap.ker p := Submodule.map_subtype_le _ _
-  have := Submodule.directedSystem_factor hS
-  obtain ⟨s, hs⟩ := Submodule.exists_rightInverse_lift_factor hS hSK ⟨⊥, Submodule.fg_bot⟩
+  have := Stacks.Submodule.directedSystem_factor hS
+  obtain ⟨s, hs⟩ := Stacks.Submodule.exists_rightInverse_lift_factor hS hSK ⟨⊥, Submodule.fg_bot⟩
     fun x hx => ⟨⟨_, Submodule.fg_span_singleton ⟨x, hx⟩⟩, Subtype.mk_le_mk.2 bot_le, ⟨x, hx⟩,
       Submodule.mem_span_singleton_self _, rfl⟩
   let e := p.quotKerEquivOfSurjective hp
   obtain ⟨z, hz⟩ := (hbij _ fun _ _ h => Submodule.factor (hS.imp h)).surjective
     (s ∘ₗ e.symm.toLinearMap)
   obtain ⟨Q, φ, rfl⟩ := Module.DirectLimit.exists_of z
-  rw [comparisonMap_of] at hz
+  rw [Stacks.comparisonMap_of] at hz
   have : Module.FinitePresentation R (_ ⧸ S Q) :=
     Module.finitePresentation_of_free_of_surjective (S Q).mkQ (S Q).mkQ_surjective
       (by rw [Submodule.ker_mkQ]; exact Q.property.map _)
-  have := Module.FinitePresentation.of_retract φ
+  have := FinitePresentation.of_retract φ
     (e.toLinearMap ∘ₗ Submodule.factor (hSK Q)) <| by
       ext a
       have h := congr(Module.DirectLimit.lift R _ _ _ (fun i => Submodule.factor (hSK i))
@@ -662,22 +662,22 @@ theorem reverse_fg_ker
 
 /-- The Hom comparison map is bijective for a finitely presented module, with no
 universe restrictions on the directed system. -/
-theorem homColimComparison_bijective
+theorem _root_.Stacks.homColimComparison_bijective
     {R : Type*} [CommRing R] {N : Type*} [AddCommGroup N] [Module R N]
     [Module.FinitePresentation R N]
     {ι : Type*} [Preorder ι] [DecidableEq ι] [IsDirectedOrder ι] [Nonempty ι]
     (G : ι → Type*) [(i : ι) → AddCommGroup (G i)] [(i : ι) → Module R (G i)]
     (f : (i j : ι) → i ≤ j → G i →ₗ[R] G j) [DirectedSystem G (fun i j h => f i j h)] :
-    Function.Bijective (homColimComparison (N := N) G f) := by
+    Function.Bijective (Stacks.homColimComparison (N := N) G f) := by
   refine ⟨?_, fun ψ => ?_⟩
   · rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff]
     intro z hz
     obtain ⟨i, φ, rfl⟩ := Module.DirectLimit.exists_of z
-    rw [LinearMap.mem_ker, comparisonMap_of] at hz
-    exact comparison_injective G f i φ hz
-  · obtain ⟨j, φ, hφ⟩ := homColimComparison_surjective (R := R) (N := N) G f ψ
+    rw [LinearMap.mem_ker, Stacks.comparisonMap_of] at hz
+    exact Stacks.comparison_injective G f i φ hz
+  · obtain ⟨j, φ, hφ⟩ := Stacks.homColimComparison_surjective (R := R) (N := N) G f ψ
     exact ⟨Module.DirectLimit.of R ι (fun i => N →ₗ[R] G i)
-      (fun i j hij => LinearMap.compRight R (f i j hij)) j φ, by rwa [comparisonMap_of]⟩
+      (fun i j hij => LinearMap.compRight R (f i j hij)) j φ, by rwa [Stacks.comparisonMap_of]⟩
 
 /-- **Stacks Tag 0G8P.** An `R`-module `N` is finitely presented if and only if for
 every directed (filtered) system of `R`-modules the canonical comparison map
@@ -691,15 +691,15 @@ quotients `(Fin n →₀ R) ⧸ S Q`, which lives in the universe of `R`. -/
   ega "IV 8.5.2" "(i), special case",
   ega "IV 8.5.2.1" "more general",
   sga "3 VIIB 0.3.5" "(3), special case"]
-theorem finitePresentation_iff_comparisonMap_bijective
+theorem _root_.Stacks.finitePresentation_iff_comparisonMap_bijective
     (R : Type u) [CommRing R] (N : Type u) [AddCommGroup N] [Module R N] :
     Module.FinitePresentation R N ↔
       ∀ {ι : Type u} [Preorder ι] [DecidableEq ι] [IsDirectedOrder ι] [Nonempty ι]
         (G : ι → Type u) [(i : ι) → AddCommGroup (G i)] [(i : ι) → Module R (G i)]
         (f : (i j : ι) → i ≤ j → G i →ₗ[R] G j)
         [DirectedSystem G (fun i j h => f i j h)],
-        Function.Bijective (homColimComparison (R := R) (N := N) (ι := ι) G f) := by
-  refine ⟨fun _ _ _ _ _ _ G _ _ f _ => homColimComparison_bijective G f, fun hbij => ?_⟩
-  have := reverse_finite hbij
-  obtain ⟨n, s, -, hp⟩ := exists_fin_span_eq_top_and_surjective R N
-  exact Module.finitePresentation_of_free_of_surjective _ hp (reverse_fg_ker hbij _ hp)
+        Function.Bijective (Stacks.homColimComparison (R := R) (N := N) (ι := ι) G f) := by
+  refine ⟨fun _ _ _ _ _ _ G _ _ f _ => Stacks.homColimComparison_bijective G f, fun hbij => ?_⟩
+  have := Stacks.reverse_finite hbij
+  obtain ⟨n, s, -, hp⟩ := Stacks.exists_fin_span_eq_top_and_surjective R N
+  exact Module.finitePresentation_of_free_of_surjective _ hp (Stacks.reverse_fg_ker hbij _ hp)

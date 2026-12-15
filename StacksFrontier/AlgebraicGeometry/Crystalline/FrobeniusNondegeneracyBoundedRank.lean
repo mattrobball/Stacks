@@ -59,10 +59,11 @@ and the exponent `rmax * i + i` serves every object of the site at once.
 * [Stacks Project, Tag 07IB](https://stacks.math.columbia.edu/tag/07IB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -301,11 +302,11 @@ theorem GlobalCrystallineSituation.exists_isFiniteLocallyFreeOfRankLE_of_compact
     have hY : Nontrivial ((crystallineStructureSheaf S).obj.obj (Opposite.op ((free S).obj Y))) :=
       have : Nonempty (⊤ : O'.toScheme.Opens) := ⟨⟨⟨u, hxk⟩, trivial⟩⟩
       (inferInstance : Nontrivial Γ(O'.toScheme, ⊤))
-    have hsn : s = n (i k) := _root_.SheafOfModules.eq_of_isColimit_cofan_unit (ιn (i k))
+    have hsn : s = n (i k) := Stacks.SheafOfModules.eq_of_isColimit_cofan_unit (ιn (i k))
       (hιn (i k)).some ιs hs (c ≫ (a k).some) b (crystallineStructureSheaf_mul_comm S _) hY
     exact ⟨s, hsn ▸ Finset.le_sup (f := fun x => n (i x)) hk, ιs, ⟨hs⟩⟩
   · exact ⟨0, Nat.zero_le _, Fin.elim0,
-      _root_.SheafOfModules.nonempty_isColimit_cofan_fin_zero M (V' j)
+      Stacks.SheafOfModules.nonempty_isColimit_cofan_fin_zero M (V' j)
         (not_nontrivial_iff_subsingleton.mp hnt) _⟩
 
 /-- If `X` is quasi-compact, there is an integer `rmax` such that every object of `CRIS(X/S)` has a
@@ -327,3 +328,4 @@ theorem FCrystal.exists_hasBoundedCommonLocalRank_of_compactSpace [CompactSpace 
 end Crystalline
 
 end
+end Stacks

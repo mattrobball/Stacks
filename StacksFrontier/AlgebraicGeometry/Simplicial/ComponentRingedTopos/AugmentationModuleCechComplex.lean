@@ -76,9 +76,10 @@ them while comparing types.
 * [Stacks Project, Section 85.11 (Tag 0D9D)](https://stacks.math.columbia.edu/tag/0D9D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open scoped Simplicial
 
 universe u
@@ -90,7 +91,7 @@ attribute [local instance] hasSheafifyTotal
   wEqualsLocallyBijectiveComponent
 
 /-- Conjugating a 2-cell whose components vanish gives a 2-cell whose components vanish. -/
-theorem _root_.CategoryTheory.conjugateEquiv_app_eq_zero {C₁ C₂ : Type*} [Category C₁]
+theorem _root_.Stacks.CategoryTheory.conjugateEquiv_app_eq_zero {C₁ C₂ : Type*} [Category C₁]
     [Category C₂] [Preadditive C₁] [Preadditive C₂] {L₁ L₂ : C₁ ⥤ C₂} {R₁ R₂ : C₂ ⥤ C₁}
     (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) (α : L₂ ⟶ L₁) (hα : ∀ X, α.app X = 0) (Y : C₂) :
     (conjugateEquiv adj₁ adj₂ α).app Y = 0 := by
@@ -99,7 +100,7 @@ theorem _root_.CategoryTheory.conjugateEquiv_app_eq_zero {C₁ C₂ : Type*} [Ca
 
 /-- A short complex which is exact with an epimorphic second map stays exact after `Hom(-, Y)`,
 for any `Y`: its second map is a cokernel of its first. -/
-theorem _root_.CategoryTheory.ShortComplex.Exact.function_exact_precomp_of_epi {C : Type*}
+theorem _root_.Stacks.CategoryTheory.ShortComplex.Exact.function_exact_precomp_of_epi {C : Type*}
     [Category C] [Abelian C] {T : ShortComplex C} (hT : T.Exact) [Epi T.g] (Y : C) :
     Function.Exact (fun h : T.X₃ ⟶ Y => T.g ≫ h) (fun h : T.X₂ ⟶ Y => T.f ≫ h) := by
   intro y
@@ -312,7 +313,7 @@ theorem function_exact_resolution_zero (G : A.augmentationRingedTopos.Modules) :
         A.barAug.app G ≫ h)
       (fun h : (A.barTerm 0).obj G ⟶ F => (A.barD 0).app G ≫ h) := by
   have := (A.moduleResolution G).augmentation_epi
-  exact (A.moduleResolution G).exact_zero.function_exact_precomp_of_epi F
+  exact (CategoryTheory.ShortComplex.Exact.function_exact_precomp_of_epi (A.moduleResolution G).exact_zero F)
 
 /-- The resolution `moduleResolution G` is exact at `B_{j+1}(a^*G)`. -/
 theorem moduleResolution_exact_succ (G : A.augmentationRingedTopos.Modules) (j : ℕ) :
@@ -384,7 +385,7 @@ theorem moduleCechComplex_d_one : (A.moduleCechComplex F).d 1 2 = A.cechD F 0 :=
 /-! ### Exactness -/
 
 /-- Exactness of `Hom(G, -)` of a cochain complex above degree `0`, as exactness of hom-sets. -/
-theorem _root_.CategoryTheory.exactAt_succ_preadditiveCoyoneda_iff {𝒜 : Type*} [Category 𝒜]
+theorem _root_.Stacks.CategoryTheory.exactAt_succ_preadditiveCoyoneda_iff {𝒜 : Type*} [Category 𝒜]
     [Preadditive 𝒜] (C : CochainComplex 𝒜 ℕ) (G : 𝒜) (j : ℕ) :
     (((preadditiveCoyoneda.obj (op G)).mapHomologicalComplex _).obj C).ExactAt (j + 1) ↔
       Function.Exact (fun h : G ⟶ C.X j => h ≫ C.d j (j + 1))
@@ -394,7 +395,7 @@ theorem _root_.CategoryTheory.exactAt_succ_preadditiveCoyoneda_iff {𝒜 : Type*
   rfl
 
 /-- Exactness of `Hom(G, -)` of a cochain complex in degree `0`, as injectivity on hom-sets. -/
-theorem _root_.CategoryTheory.exactAt_zero_preadditiveCoyoneda_iff {𝒜 : Type*} [Category 𝒜]
+theorem _root_.Stacks.CategoryTheory.exactAt_zero_preadditiveCoyoneda_iff {𝒜 : Type*} [Category 𝒜]
     [Preadditive 𝒜] (C : CochainComplex 𝒜 ℕ) (G : 𝒜) :
     (((preadditiveCoyoneda.obj (op G)).mapHomologicalComplex _).obj C).ExactAt 0 ↔
       Function.Injective (fun h : G ⟶ C.X 0 => h ≫ C.d 0 1) := by
@@ -491,3 +492,4 @@ end RingedAugmentation
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

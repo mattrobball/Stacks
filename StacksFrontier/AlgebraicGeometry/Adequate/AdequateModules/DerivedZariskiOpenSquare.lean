@@ -56,29 +56,29 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} (𝒮 : AlgebraicGeometry.BigSite.{u} τ) {S T : Scheme.{u}}
-  (hS : S.size < AlgebraicGeometry.cutoff τ 𝒮) (hT : T.size < AlgebraicGeometry.cutoff τ 𝒮)
+variable {τ : AlgebraicGeometry.CoveringTopology} (𝒮 : AlgebraicGeometry.BigSite.{u} τ) {S T : Scheme.{u}}
+  (hS : (AlgebraicGeometry.Scheme.size S) < AlgebraicGeometry.cutoff τ 𝒮) (hT : (AlgebraicGeometry.Scheme.size T) < AlgebraicGeometry.cutoff τ 𝒮)
   (g : T ⟶ S)
 
 /-- The square `g⁻¹W ⟶ W`, `g⁻¹W ⟶ T` over `W ⟶ S ⟵ T` is a pullback of schemes of the
 ambient category. -/
 theorem isPullback_openPreimage (W : S.Opens) : IsPullback
     (ObjectProperty.homMk (X := (⟨((g ⁻¹ᵁ W : T.Opens) : Scheme.{u}),
-        opensBelow_mem hT (g ⁻¹ᵁ W)⟩ : SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮)))
+        opensBelow_mem hT (g ⁻¹ᵁ W)⟩ : AlgebraicGeometry.SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮)))
       (Y := ⟨(W : Scheme.{u}), opensBelow_mem hS W⟩) (g ∣_ W))
-    (ObjectProperty.homMk (Y := (⟨T, hT⟩ : SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮)))
+    (ObjectProperty.homMk (Y := (⟨T, hT⟩ : AlgebraicGeometry.SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮)))
       (g ⁻¹ᵁ W).ι)
-    (ObjectProperty.homMk (Y := (⟨S, hS⟩ : SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮))) W.ι)
+    (ObjectProperty.homMk (Y := (⟨S, hS⟩ : AlgebraicGeometry.SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮))) W.ι)
     (ambientHom 𝒮 hS hT g) :=
   IsPullback.of_map_of_faithful (ObjectProperty.ι _) (isPullback_morphismRestrict g W)
 
 /-- The open `g⁻¹W` of `T` is the fibre product `W ×_S T`. -/
 def openPreimageLeftIso (W : S.Opens) :
     (⟨((g ⁻¹ᵁ W : T.Opens) : Scheme.{u}), opensBelow_mem hT (g ⁻¹ᵁ W)⟩ :
-      SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮)) ≅
-    pullback (ObjectProperty.homMk (X := (⟨(W : Scheme.{u}), opensBelow_mem hS W⟩ :
-        SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮)))
-        (Y := (⟨S, hS⟩ : SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮))) W.ι)
+      AlgebraicGeometry.SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮)) ≅
+    Limits.pullback (ObjectProperty.homMk (X := (⟨(W : Scheme.{u}), opensBelow_mem hS W⟩ :
+        AlgebraicGeometry.SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮)))
+        (Y := (⟨S, hS⟩ : AlgebraicGeometry.SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮))) W.ι)
       (ambientHom 𝒮 hS hT g) :=
   (isPullback_openPreimage 𝒮 hS hT g W).isoPullback
 
@@ -102,8 +102,8 @@ def openPreimageIsoPullback (W : S.Opens) :
 theorem openSquare_structureMap (W : S.Opens) :
     (Scheme.Opens.topIso W).inv ≫ Scheme.Γ.map (pullback.fst
       (ObjectProperty.homMk (X := (⟨(W : Scheme.{u}), opensBelow_mem hS W⟩ :
-        SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮)))
-        (Y := (⟨S, hS⟩ : SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮))) W.ι)
+        AlgebraicGeometry.SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮)))
+        (Y := (⟨S, hS⟩ : AlgebraicGeometry.SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮))) W.ι)
         (ambientHom 𝒮 hS hT g)).hom.op ≫
       Scheme.Γ.map (openPreimageLeftIso 𝒮 hS hT g W).hom.hom.op =
     g.app W ≫ (Scheme.Opens.topIso (g ⁻¹ᵁ W)).inv := by
@@ -111,8 +111,8 @@ theorem openSquare_structureMap (W : S.Opens) :
   rw [ObjectProperty.FullSubcategory.comp_hom] at h
   have h2 : Scheme.Γ.map (pullback.fst
       (ObjectProperty.homMk (X := (⟨(W : Scheme.{u}), opensBelow_mem hS W⟩ :
-        SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮)))
-        (Y := (⟨S, hS⟩ : SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮))) W.ι)
+        AlgebraicGeometry.SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮)))
+        (Y := (⟨S, hS⟩ : AlgebraicGeometry.SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮))) W.ι)
         (ambientHom 𝒮 hS hT g)).hom.op ≫
       Scheme.Γ.map (openPreimageLeftIso 𝒮 hS hT g W).hom.hom.op = (g ∣_ W).appTop := by
     rw [← Functor.map_comp, ← op_comp, h]
@@ -138,9 +138,9 @@ def openPreimageNatIso :
       (overHom_ext_opensBelowObj _ _)
 
 /-- The morphism of ringed topoi `(T_Zar, 𝒪_T) ⟶ (S_Zar, 𝒪_S)` of `g`. -/
-abbrev zariskiOpenHom : RingedToposHom T.zariskiRingedSite.toRingedTopos
-    S.zariskiRingedSite.toRingedTopos :=
-  g.zariskiRingedSiteHom.toRingedToposHom
+abbrev zariskiOpenHom : AlgebraicGeometry.RingedToposHom (AlgebraicGeometry.Scheme.zariskiRingedSite T).toRingedTopos
+    (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos :=
+  (AlgebraicGeometry.Scheme.Hom.zariskiRingedSiteHom g).toRingedToposHom
 
 /-- **The square of direct images.** Base change to the big site over `T` followed by `f_*` on
 the big site over `S` is `f_*` on the big site over `T` followed by `g_*`. -/
@@ -152,31 +152,31 @@ def openSquarePushforwardIso :
   letI := ((BigSite.ofAmbient 𝒮 S hS).zariskiRingedSiteHom.toRingedToposSiteHom.comp
       (openRingedToposSiteHom 𝒮 hS hT g)).isContinuous
   letI : (Opens.map g.base ⋙ (BigSite.ofAmbient 𝒮 T hT).opensToBig).IsContinuous
-      S.zariskiRingedSite.toRingedTopos.J (BigSite.ofAmbient 𝒮 T hT).ringedSite.toRingedTopos.J :=
-    (g.zariskiRingedSiteHom.toRingedToposSiteHom.comp
+      (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.J (BigSite.ofAmbient 𝒮 T hT).ringedSite.toRingedTopos.J :=
+    ((AlgebraicGeometry.Scheme.Hom.zariskiRingedSiteHom g).toRingedToposSiteHom.comp
       (BigSite.ofAmbient 𝒮 T hT).zariskiRingedSiteHom.toRingedToposSiteHom).isContinuous
   Functor.isoWhiskerLeft (openPushforward 𝒮 hS hT g)
       (BigSite.ofAmbient 𝒮 S hS).zariskiRingedSiteHom.pushforwardToposIsoGeneral ≪≫
-    (RingedToposSiteHom.pushforwardToposCompIso (openRingedToposSiteHom 𝒮 hS hT g)
+    (AlgebraicGeometry.RingedToposSiteHom.pushforwardToposCompIso (openRingedToposSiteHom 𝒮 hS hT g)
       (BigSite.ofAmbient 𝒮 S hS).zariskiRingedSiteHom.toRingedToposSiteHom).symm ≪≫
     SheafOfModules.pushforwardCongr₂ _ (openPreimageNatIso 𝒮 hS hT g) (by
       apply ObjectProperty.hom_ext
       ext V x
       change ((Scheme.Opens.topIso V.unop).inv ≫ Scheme.Γ.map (pullback.fst
           (ObjectProperty.homMk (X := (⟨(V.unop : Scheme.{u}), opensBelow_mem hS V.unop⟩ :
-            SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮)))
-            (Y := (⟨S, hS⟩ : SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮))) V.unop.ι)
+            AlgebraicGeometry.SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮)))
+            (Y := (⟨S, hS⟩ : AlgebraicGeometry.SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮))) V.unop.ι)
             (ambientHom 𝒮 hS hT g)).hom.op ≫
           Scheme.Γ.map (openPreimageLeftIso 𝒮 hS hT g V.unop).hom.hom.op) x =
         (g.app V.unop ≫ (Scheme.Opens.topIso (g ⁻¹ᵁ V.unop)).inv) x
       exact congrArg (fun φ => (ConcreteCategory.hom φ) x)
         (openSquare_structureMap 𝒮 hS hT g V.unop)) ≪≫
-    RingedToposSiteHom.pushforwardToposCompIso
+    AlgebraicGeometry.RingedToposSiteHom.pushforwardToposCompIso
       (BigSite.ofAmbient 𝒮 T hT).zariskiRingedSiteHom.toRingedToposSiteHom
-      g.zariskiRingedSiteHom.toRingedToposSiteHom ≪≫
+      (AlgebraicGeometry.Scheme.Hom.zariskiRingedSiteHom g).toRingedToposSiteHom ≪≫
     Functor.isoWhiskerRight
       (BigSite.ofAmbient 𝒮 T hT).zariskiRingedSiteHom.pushforwardToposIsoGeneral.symm _ ≪≫
-    Functor.isoWhiskerLeft _ g.zariskiRingedSiteHom.pushforwardToposIsoGeneral.symm
+    Functor.isoWhiskerLeft _ (AlgebraicGeometry.Scheme.Hom.zariskiRingedSiteHom g).pushforwardToposIsoGeneral.symm
 
 /-! ### The base change transformations -/
 
@@ -188,10 +188,10 @@ the isomorphism `openSquarePushforwardIso` of the direct images. -/
       (BigSite.ofAmbient 𝒮 S hS).zariskiRingedToposHom.toModulesHom.pullbackModules ⋙
         openRestrict 𝒮 hS hT g :=
   (conjugateEquiv
-    ((RingedToposHom.pullbackAdjPushforwardModules
+    ((AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
       (BigSite.ofAmbient 𝒮 S hS).zariskiRingedToposHom).comp (openRestrictAdjunction 𝒮 hS hT g))
-    ((RingedToposHom.pullbackAdjPushforwardModules (zariskiOpenHom g)).comp
-      (RingedToposHom.pullbackAdjPushforwardModules
+    ((AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (zariskiOpenHom g)).comp
+      (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
         (BigSite.ofAmbient 𝒮 T hT).zariskiRingedToposHom))).symm
     (openSquarePushforwardIso 𝒮 hS hT g).hom
 
@@ -206,20 +206,20 @@ instance isIso_openSquarePullbackHom : IsIso (openSquarePullbackHom 𝒮 hS hT g
 abbrev openSquareBaseChange :=
   (mateEquiv (G := (zariskiOpenHom g).toModulesHom.pullbackModules)
     (H := openRestrict 𝒮 hS hT g)
-    (RingedToposHom.pullbackAdjPushforwardModules (BigSite.ofAmbient 𝒮 S hS).zariskiRingedToposHom)
-    (RingedToposHom.pullbackAdjPushforwardModules (BigSite.ofAmbient 𝒮 T hT).zariskiRingedToposHom)
+    (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (BigSite.ofAmbient 𝒮 S hS).zariskiRingedToposHom)
+    (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (BigSite.ofAmbient 𝒮 T hT).zariskiRingedToposHom)
     (openSquarePullbackHom 𝒮 hS hT g))
 
 /-- **The restriction of the unit is the unit of the restriction**, up to the two base change
 transformations. -/
 theorem openSquare_unit (c : SheafOfModules.{u}
-    (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.toRingedTopos.O)) :
+    (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O)) :
     (zariskiOpenHom g).toModulesHom.pullbackModules.map
-        ((RingedToposHom.pullbackAdjPushforwardModules
+        ((AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
           (BigSite.ofAmbient 𝒮 S hS).zariskiRingedToposHom).unit.app c) ≫
       (openSquareBaseChange 𝒮 hS hT g).app
         ((BigSite.ofAmbient 𝒮 S hS).zariskiRingedToposHom.toModulesHom.pullbackModules.obj c) =
-    (RingedToposHom.pullbackAdjPushforwardModules
+    (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
         (BigSite.ofAmbient 𝒮 T hT).zariskiRingedToposHom).unit.app
         ((zariskiOpenHom g).toModulesHom.pullbackModules.obj c) ≫
       (BigSite.ofAmbient 𝒮 T hT).zariskiRingedToposHom.pushforwardModules.map
@@ -227,31 +227,31 @@ theorem openSquare_unit (c : SheafOfModules.{u}
   simpa only [Functor.id_obj] using
     unit_mateEquiv (G := (zariskiOpenHom g).toModulesHom.pullbackModules)
     (H := openRestrict 𝒮 hS hT g)
-    (RingedToposHom.pullbackAdjPushforwardModules (BigSite.ofAmbient 𝒮 S hS).zariskiRingedToposHom)
-    (RingedToposHom.pullbackAdjPushforwardModules (BigSite.ofAmbient 𝒮 T hT).zariskiRingedToposHom)
+    (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (BigSite.ofAmbient 𝒮 S hS).zariskiRingedToposHom)
+    (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (BigSite.ofAmbient 𝒮 T hT).zariskiRingedToposHom)
     (openSquarePullbackHom 𝒮 hS hT g) c
 
 /-- The base change transformation is the inverse mate of the isomorphism of direct images. -/
 theorem openSquareBaseChange_eq :
     TwoSquare.mk _ _ _ _ (openSquareBaseChange 𝒮 hS hT g) =
       (mateEquiv (openRestrictAdjunction 𝒮 hS hT g)
-        (RingedToposHom.pullbackAdjPushforwardModules (zariskiOpenHom g))).symm
+        (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (zariskiOpenHom g))).symm
         (TwoSquare.mk _ _ _ _ (openSquarePushforwardIso 𝒮 hS hT g).hom) := by
   apply (mateEquiv (openRestrictAdjunction 𝒮 hS hT g)
-    (RingedToposHom.pullbackAdjPushforwardModules (zariskiOpenHom g))).injective
+    (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (zariskiOpenHom g))).injective
   rw [Equiv.apply_symm_apply]
   have e : conjugateEquiv
-      ((RingedToposHom.pullbackAdjPushforwardModules
+      ((AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
         (BigSite.ofAmbient 𝒮 S hS).zariskiRingedToposHom).comp (openRestrictAdjunction 𝒮 hS hT g))
-      ((RingedToposHom.pullbackAdjPushforwardModules (zariskiOpenHom g)).comp
-        (RingedToposHom.pullbackAdjPushforwardModules
+      ((AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (zariskiOpenHom g)).comp
+        (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
           (BigSite.ofAmbient 𝒮 T hT).zariskiRingedToposHom))
       (openSquarePullbackHom 𝒮 hS hT g) = (openSquarePushforwardIso 𝒮 hS hT g).hom := by
     rw [openSquarePullbackHom, Equiv.apply_symm_apply]
   exact (iterated_mateEquiv_conjugateEquiv
-    (RingedToposHom.pullbackAdjPushforwardModules (BigSite.ofAmbient 𝒮 S hS).zariskiRingedToposHom)
-    (RingedToposHom.pullbackAdjPushforwardModules (BigSite.ofAmbient 𝒮 T hT).zariskiRingedToposHom)
-    (RingedToposHom.pullbackAdjPushforwardModules (zariskiOpenHom g))
+    (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (BigSite.ofAmbient 𝒮 S hS).zariskiRingedToposHom)
+    (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (BigSite.ofAmbient 𝒮 T hT).zariskiRingedToposHom)
+    (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (zariskiOpenHom g))
     (openRestrictAdjunction 𝒮 hS hT g) (openSquarePullbackHom 𝒮 hS hT g)).trans e
 
 /-- The components of an inverse mate. -/
@@ -288,10 +288,10 @@ theorem isIso_mapPullbackAdj_counit_app (W : S.Opens) (hW : W ≤ g.opensRange) 
       ((BigSite.ofAmbient 𝒮 S hS).opensToBig.obj W)) := by
   have hr : Set.range W.ι ⊆ Set.range g := by
     rwa [Scheme.Opens.range_ι]
-  let X : Over (⟨S, hS⟩ : SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮)) :=
+  let X : Over (⟨S, hS⟩ : AlgebraicGeometry.SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮)) :=
     (BigSite.ofAmbient 𝒮 S hS).opensToBig.obj W
   have hfac : X.hom =
-      ObjectProperty.homMk (Y := (⟨T, hT⟩ : SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮)))
+      ObjectProperty.homMk (Y := (⟨T, hT⟩ : AlgebraicGeometry.SchemeBelow (AlgebraicGeometry.cutoff τ 𝒮)))
         (IsOpenImmersion.lift g W.ι hr) ≫ ambientHom 𝒮 hS hT g :=
     ObjectProperty.hom_ext _ (IsOpenImmersion.lift_fac g W.ι hr).symm
   have : IsIso
@@ -304,7 +304,7 @@ theorem isIso_mapPullbackAdj_counit_app (W : S.Opens) (hW : W ≤ g.opensRange) 
 `𝒪_T`-modules along `g`. -/
 def zariskiOpenPushforwardIso :
     (zariskiOpenHom g).pushforwardModules ≅ Scheme.Modules.pushforward g :=
-  g.zariskiRingedSiteHom.pushforwardToposIsoGeneral
+  (AlgebraicGeometry.Scheme.Hom.zariskiRingedSiteHom g).pushforwardToposIsoGeneral
 
 /-- The direct image of modules along an open immersion `g` is full. -/
 theorem full_zariskiOpenPushforward : (zariskiOpenHom g).pushforwardModules.Full :=
@@ -326,15 +326,15 @@ attribute [local instance] Stacks.Adequate.faithful_zariskiOpenPushforward
 the two small Zariski ringed topoi. -/
 abbrev zariskiOpenRestrictFunctor :
     SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.toRingedTopos.O) ⥤
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O) ⥤
       SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf T.zariskiRingedSite.toRingedTopos.O) :=
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite T).toRingedTopos.O) :=
   Scheme.Modules.restrictFunctor g
 
 /-- The pullback of modules along `g` is restriction to the open subscheme `T`. -/
 def zariskiOpenPullbackIso :
     (zariskiOpenHom g).toModulesHom.pullbackModules ≅ zariskiOpenRestrictFunctor g :=
-  ((RingedToposHom.pullbackAdjPushforwardModules (zariskiOpenHom g)).ofNatIsoRight
+  ((AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (zariskiOpenHom g)).ofNatIsoRight
     (zariskiOpenPushforwardIso g)).leftAdjointUniq (Scheme.Modules.restrictAdjunction g)
 
 /-- **Restricting to `T` the image under `f_*` of the unit of `j^* ⊣ j_*` gives an isomorphism**:

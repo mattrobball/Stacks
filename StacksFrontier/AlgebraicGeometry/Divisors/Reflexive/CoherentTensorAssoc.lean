@@ -44,9 +44,10 @@ right-hand parenthesization is turned around before the hull is deferred there.
 * [Stacks Project, Tag 0EBH](https://stacks.math.columbia.edu/tag/0EBH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.ReflexiveModules (IsReflexive reflexiveHull toDoubleDual
   reflexiveHullFunctor toDoubleDual_naturality)
 open Stacks.AlgebraicGeometry.ReflexiveHull (CoherentModules CoherentReflexiveModules inclusion)
@@ -55,10 +56,11 @@ open Stacks.SheafOfModules.TensorStalkRingedSpace
 universe u
 
 namespace AlgebraicGeometry.CoherentReflexive
+open scoped _root_.AlgebraicGeometry
 
-attribute [local implicit_reducible] Scheme.Modules
+attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- The ordinary tensor product of a coherent module with a coherent reflexive one, as a
 coherent module. -/
@@ -272,3 +274,4 @@ noncomputable def tensorObjAssoc (F G K : CoherentReflexiveModules X) :
 end AlgebraicGeometry.CoherentReflexive
 
 end
+end Stacks

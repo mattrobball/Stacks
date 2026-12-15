@@ -67,10 +67,11 @@ the tensor product testing flatness is formed.
 * [Stacks Project, Tag 03ER](https://stacks.math.columbia.edu/tag/03ER)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 
 universe v u w v₁ u₁ w₁ v₂ u₂ w₂ vS uS wS vS₁ uS₁ wS₁ vS₂ uS₂ wS₂ z
 
@@ -147,3 +148,4 @@ structure FlatThickeningMorphismSituation
 end Deformation.ToposThickening
 
 end
+end Stacks

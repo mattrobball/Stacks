@@ -39,8 +39,8 @@ the global units are `k^*`, which is `n`-divisible, so `H¹_étale(X, μ_n) ≅ 
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -100,7 +100,7 @@ omit [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})] in
 /-- On a scheme integral and proper over an algebraically closed field `k`, every global unit is
 an `n`-th power for `n ≥ 1`. -/
 theorem exists_pow_eq_globalUnit {k : Type u} [Field k] [IsAlgClosed k]
-    (g : X ⟶ Spec (.of k)) [IsProper g] [IsIntegral X] (hn : 0 < n) (a : (Γ(X, ⊤))ˣ) :
+    (g : X ⟶ Spec (.of k)) [IsProper g] [AlgebraicGeometry.IsIntegral X] (hn : 0 < n) (a : (Γ(X, ⊤))ˣ) :
     ∃ b : (Γ(X, ⊤))ˣ, b ^ n = a := by
   let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
   have hfin : Module.Finite k Γ(X, ⊤) :=
@@ -129,7 +129,7 @@ theorem isUnit_natCast_globalSections {k : Type u} [Field k] (g : X ⟶ Spec (.o
 field and `n` invertible in the field.** -/
 @[sga "4 IX 4.7" "special case"]
 def h1RootsOfUnityAddEquivPicardTorsion_of_isCurve {k : Type u} [Field k] [IsAlgClosed k]
-    (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] [IsProjectiveVariety k f]
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f] [AlgebraicGeometry.IsProjectiveVariety k f]
     (hn : IsUnit (n : k)) :
     Sheaf.H.{w} (rootsOfUnitySheaf.{u, v} X n) 1 ≃+
       AddSubgroup.torsionBy (Picard.ofScheme X) (n : ℤ) := by
@@ -137,7 +137,7 @@ def h1RootsOfUnityAddEquivPicardTorsion_of_isCurve {k : Type u} [Field k] [IsAlg
     rintro rfl
     simp at hn
   have : IsProper f := inferInstance
-  have : IsIntegral X := inferInstance
+  have : AlgebraicGeometry.IsIntegral X := inferInstance
   exact h1RootsOfUnityAddEquivPicardTorsion.{w, v, u} X n hn0
     (isUnit_natCast_globalSections X n f hn)
     (surjective_sheafH_map_powMap_zero X (n := n)

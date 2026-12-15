@@ -50,16 +50,18 @@ data alone, `AlgebraicGeometry.Space.NoetherianSpaceSystem`, it applies to
 * [Stacks Project, Tag 07SU](https://stacks.math.columbia.edu/tag/07SU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.NoetherianLimitSystem
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I] [IsDirectedOrder I]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I] [IsDirectedOrder I]
 
 /-- **Stacks 0CP7.** In Situation 0CP6, let `f : X ⟶ B` be a quasi-separated morphism of finite
 type of algebraic spaces over `S`. Then there are a stage `i`, an algebraic space `W` with a
@@ -77,3 +79,4 @@ theorem nonempty_goodDiagram (D : NoetherianLimitSystem B S hS hZ I)
 end AlgebraicGeometry.Space.NoetherianLimitSystem
 
 end
+end Stacks

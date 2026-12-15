@@ -36,25 +36,27 @@ for such situations; its base-change input is
 * [Stacks Project, Tag 0B6G](https://stacks.math.columbia.edu/tag/0B6G)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 /-- **The two spellings of perfectness of [Stacks, Tag 08CM] agree**: they are the same
 definition, stated once with independent universes and once at a single universe. -/
-theorem isPerfect_iff_ringedSpace_isPerfect {X : RingedSpace.{u, u}}
+theorem isPerfect_iff_ringedSpace_isPerfect {X : AlgebraicGeometry.RingedSpace.{u, u}}
     [HasDerivedCategory.{v} (StrictlyPerfect.OXMod.{u, u} X)]
     (K : DerivedCategory (StrictlyPerfect.OXMod.{u, u} X)) :
     IsPerfect K ↔ RingedSpace.IsPerfect K := by
@@ -66,14 +68,14 @@ theorem isPerfect_iff_ringedSpace_isPerfect {X : RingedSpace.{u, u}}
 /-- **Perfectness of the diagonal kernel and of the convolution kernel over a Noetherian base**:
 for smooth proper `f : X ⟶ S` and `g : Y ⟶ S` with `S` Noetherian. -/
 abbrev DiagonalKernelAndConvolutionPerfectOfNoetherian : Prop :=
-  ∀ {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S), IsNoetherian S → Smooth f → IsProper f →
-    Smooth g → IsProper g →
-    IsPerfect (X := (pullback f f).toRingedSpace) (diagonalKernel f) ∧
-      ∀ (K : DerivedCategory (pullback f g).Modules)
-        (K' : DerivedCategory (pullback g f).Modules),
-        IsPerfect (X := (pullback f g).toRingedSpace) K →
-        IsPerfect (X := (pullback g f).toRingedSpace) K' →
-        IsPerfect (X := (pullback f f).toRingedSpace)
+  ∀ {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S), AlgebraicGeometry.IsNoetherian S → AlgebraicGeometry.Smooth f → AlgebraicGeometry.IsProper f →
+    AlgebraicGeometry.Smooth g → AlgebraicGeometry.IsProper g →
+    IsPerfect (X := (Limits.pullback f f).toRingedSpace) (diagonalKernel f) ∧
+      ∀ (K : DerivedCategory (Limits.pullback f g).Modules)
+        (K' : DerivedCategory (Limits.pullback g f).Modules),
+        IsPerfect (X := (Limits.pullback f g).toRingedSpace) K →
+        IsPerfect (X := (Limits.pullback g f).toRingedSpace) K' →
+        IsPerfect (X := (Limits.pullback f f).toRingedSpace)
           (fourierMukaiConvolution f g f K K')
 
 /-- **The diagonal kernel and the convolution kernel are perfect over a Noetherian base.** The
@@ -87,7 +89,7 @@ theorem diagonalKernelAndConvolutionPerfectOfNoetherian :
   refine ⟨?_, fun K K' hK hK' => ?_⟩
   · exact (isPerfect_iff_ringedSpace_isPerfect (diagonalKernel f)).mpr
       (isPerfect_diagonalKernel_ringedSpace f)
-  · have : IsNoetherian (pullback f f : Scheme.{u}) :=
+  · have : AlgebraicGeometry.IsNoetherian (Limits.pullback f f : AlgebraicGeometry.Scheme.{u}) :=
       isNoetherian_of_locallyOfFiniteType (pullback.fst f f ≫ f)
     exact isPerfect_fourierMukaiConvolution_of_isNoetherian f g f hK hK'
 
@@ -101,17 +103,17 @@ pullbacks to the limit are `K` and `K'`, and the first displayed isomorphism of
 for the derived pullbacks of `Ki` and `Ki'` to that stage. -/
 lemma exists_stage_diagonal_iso_of_isNoetherian
     (h09RFiso : PerfectIsoDescendsAlongBaseChangedTower.{v, u})
-    (hN : ∀ i : I, IsNoetherian (D.stage i))
+    (hN : ∀ i : I, AlgebraicGeometry.IsNoetherian (D.stage i))
     (hperf : DiagonalKernelAndConvolutionPerfectOfNoetherian.{u})
-    {X₀ Y₀ : Scheme.{u}} (x : X₀ ⟶ D.stage D.base) (y : Y₀ ⟶ D.stage D.base)
-    [Smooth x] [IsProper x] [Smooth y] [IsProper y] (i : I) (hi : D.base ≤ i)
-    (Ki : DerivedCategory (pullback (pullback.snd x (D.transition hi))
+    {X₀ Y₀ : AlgebraicGeometry.Scheme.{u}} (x : X₀ ⟶ D.stage D.base) (y : Y₀ ⟶ D.stage D.base)
+    [AlgebraicGeometry.Smooth x] [AlgebraicGeometry.IsProper x] [AlgebraicGeometry.Smooth y] [AlgebraicGeometry.IsProper y] (i : I) (hi : D.base ≤ i)
+    (Ki : DerivedCategory (Limits.pullback (pullback.snd x (D.transition hi))
       (pullback.snd y (D.transition hi))).Modules)
-    (Ki' : DerivedCategory (pullback (pullback.snd y (D.transition hi))
+    (Ki' : DerivedCategory (Limits.pullback (pullback.snd y (D.transition hi))
       (pullback.snd x (D.transition hi))).Modules)
-    (hKi : IsPerfect (X := (pullback (pullback.snd x (D.transition hi))
+    (hKi : IsPerfect (X := (Limits.pullback (pullback.snd x (D.transition hi))
       (pullback.snd y (D.transition hi))).toRingedSpace) Ki)
-    (hKi' : IsPerfect (X := (pullback (pullback.snd y (D.transition hi))
+    (hKi' : IsPerfect (X := (Limits.pullback (pullback.snd y (D.transition hi))
       (pullback.snd x (D.transition hi))).toRingedSpace) Ki')
     (e : Nonempty (diagonalKernel (pullback.snd x (D.projection D.base)) ≅
       fourierMukaiConvolution (pullback.snd x (D.projection D.base))
@@ -148,22 +150,22 @@ pullbacks to the limit are the kernel `K` of a relative equivalence over the lim
 partner `K'`, there is a stage carrying a Fourier-Mukai kernel of a relative equivalence. -/
 lemma exists_isRelativeEquivalenceKernel_of_stage_of_isNoetherian
     (h09RFiso : PerfectIsoDescendsAlongBaseChangedTower.{v, u})
-    (hN : ∀ i : I, IsNoetherian (D.stage i))
+    (hN : ∀ i : I, AlgebraicGeometry.IsNoetherian (D.stage i))
     (hperf : DiagonalKernelAndConvolutionPerfectOfNoetherian.{u})
-    {X₀ Y₀ : Scheme.{u}} (x : X₀ ⟶ D.stage D.base) (y : Y₀ ⟶ D.stage D.base)
-    [Smooth x] [IsProper x] [Smooth y] [IsProper y]
-    {K : DerivedCategory (pullback (pullback.snd x (D.projection D.base))
+    {X₀ Y₀ : AlgebraicGeometry.Scheme.{u}} (x : X₀ ⟶ D.stage D.base) (y : Y₀ ⟶ D.stage D.base)
+    [AlgebraicGeometry.Smooth x] [AlgebraicGeometry.IsProper x] [AlgebraicGeometry.Smooth y] [AlgebraicGeometry.IsProper y]
+    {K : DerivedCategory (Limits.pullback (pullback.snd x (D.projection D.base))
       (pullback.snd y (D.projection D.base))).Modules}
-    {K' : DerivedCategory (pullback (pullback.snd y (D.projection D.base))
+    {K' : DerivedCategory (Limits.pullback (pullback.snd y (D.projection D.base))
       (pullback.snd x (D.projection D.base))).Modules}
     (i : I) (hi : D.base ≤ i)
-    (Ki : DerivedCategory (pullback (pullback.snd x (D.transition hi))
+    (Ki : DerivedCategory (Limits.pullback (pullback.snd x (D.transition hi))
       (pullback.snd y (D.transition hi))).Modules)
-    (Ki' : DerivedCategory (pullback (pullback.snd y (D.transition hi))
+    (Ki' : DerivedCategory (Limits.pullback (pullback.snd y (D.transition hi))
       (pullback.snd x (D.transition hi))).Modules)
-    (hKi : IsPerfect (X := (pullback (pullback.snd x (D.transition hi))
+    (hKi : IsPerfect (X := (Limits.pullback (pullback.snd x (D.transition hi))
       (pullback.snd y (D.transition hi))).toRingedSpace) Ki)
-    (hKi' : IsPerfect (X := (pullback (pullback.snd y (D.transition hi))
+    (hKi' : IsPerfect (X := (Limits.pullback (pullback.snd y (D.transition hi))
       (pullback.snd x (D.transition hi))).toRingedSpace) Ki')
     (eKi : Nonempty ((derivedPullback (baseChangeProduct x y
       (D.projection_comp_transition hi)).toLRSHom.toShHom).obj Ki ≅ K))
@@ -175,7 +177,7 @@ lemma exists_isRelativeEquivalenceKernel_of_stage_of_isNoetherian
     (e₂ : Nonempty (diagonalKernel (pullback.snd y (D.projection D.base)) ≅
       fourierMukaiConvolution (pullback.snd y (D.projection D.base))
         (pullback.snd x (D.projection D.base)) (pullback.snd y (D.projection D.base)) K' K)) :
-    ∃ (j : I) (hj : D.base ≤ j) (Kj : DerivedCategory (pullback
+    ∃ (j : I) (hj : D.base ≤ j) (Kj : DerivedCategory (Limits.pullback
       (pullback.snd x (D.transition hj)) (pullback.snd y (D.transition hj))).Modules),
       IsRelativeEquivalenceKernel (pullback.snd x (D.transition hj))
         (pullback.snd y (D.transition hj)) Kj := by
@@ -215,15 +217,15 @@ Noetherian stages, `AlgebraicGeometry.diagonalKernelAndConvolutionPerfectOfNoeth
 theorem exists_isRelativeEquivalenceKernel_of_descentSituation_of_isNoetherian
     (h09RFobj : PerfectDescendsAlongBaseChangedTower.{v, u})
     (h09RFiso : PerfectIsoDescendsAlongBaseChangedTower.{v, u})
-    (hN : ∀ i : I, IsNoetherian (D.stage i))
+    (hN : ∀ i : I, AlgebraicGeometry.IsNoetherian (D.stage i))
     (hperf : DiagonalKernelAndConvolutionPerfectOfNoetherian.{u})
-    {X₀ Y₀ : Scheme.{u}} (x : X₀ ⟶ D.stage D.base) (y : Y₀ ⟶ D.stage D.base)
-    [Smooth x] [IsProper x] [Smooth y] [IsProper y]
-    {K : DerivedCategory (pullback (pullback.snd x (D.projection D.base))
+    {X₀ Y₀ : AlgebraicGeometry.Scheme.{u}} (x : X₀ ⟶ D.stage D.base) (y : Y₀ ⟶ D.stage D.base)
+    [AlgebraicGeometry.Smooth x] [AlgebraicGeometry.IsProper x] [AlgebraicGeometry.Smooth y] [AlgebraicGeometry.IsProper y]
+    {K : DerivedCategory (Limits.pullback (pullback.snd x (D.projection D.base))
       (pullback.snd y (D.projection D.base))).Modules}
     (hK : IsRelativeEquivalenceKernel (pullback.snd x (D.projection D.base))
       (pullback.snd y (D.projection D.base)) K) :
-    ∃ (i : I) (hi : D.base ≤ i) (Ki : DerivedCategory (pullback
+    ∃ (i : I) (hi : D.base ≤ i) (Ki : DerivedCategory (Limits.pullback
       (pullback.snd x (D.transition hi)) (pullback.snd y (D.transition hi))).Modules),
       IsRelativeEquivalenceKernel (pullback.snd x (D.transition hi))
         (pullback.snd y (D.transition hi)) Ki := by
@@ -249,3 +251,4 @@ end Main
 end AlgebraicGeometry
 
 end
+end Stacks

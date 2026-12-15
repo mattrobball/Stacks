@@ -68,13 +68,15 @@ holds.
 * [Stacks Project, Tag 0C4J](https://stacks.math.columbia.edu/tag/0C4J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **`h⁰` is the dimension of the ring of global functions.**  The degree-zero
 `AlgebraicGeometry.structureSheafCohomology` of a scheme over a field has the same dimension as
@@ -83,10 +85,10 @@ its ring of global functions, for the algebra structure the structure morphism i
 This is `AlgebraicGeometry.structureSheafCohomologyIsoCohomologyOverField` in degree zero composed
 with `AlgebraicGeometry.finrank_cohomologyOverField_zero_unit_eq_finrank_globalSections`. -/
 theorem finrank_structureSheafCohomology_zero_eq_finrank_globalSections
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) :
-    letI : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
+    letI : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
     Module.finrank k (structureSheafCohomology f 0) = Module.finrank k Γ(X, ⊤) :=
-  let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+  let : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   ((structureSheafCohomologyIsoCohomologyOverField k f 0).toLinearEquiv.finrank_eq).trans
     (finrank_cohomologyOverField_zero_unit_eq_finrank_globalSections k f)
 
@@ -106,30 +108,30 @@ field; the degree here is the `h⁰` of `AlgebraicGeometry.structureSheafCohomol
 the curve files, so it composes directly with the additivity statements there. -/
 theorem finrank_structureSheafCohomology_zero_comap_baseChange
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (p : Y ⟶ X) (q : Y ⟶ Spec (.of K))
-    (h : IsPullback p q f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (p : Y ⟶ X) (q : Y ⟶ AlgebraicGeometry.Spec (.of K))
+    (h : IsPullback p q f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
     (I : X.IdealSheafData)
-    [QuasiCompact (I.subschemeι ≫ f)] [QuasiSeparated (I.subschemeι ≫ f)] :
+    [AlgebraicGeometry.QuasiCompact (I.subschemeι ≫ f)] [AlgebraicGeometry.QuasiSeparated (I.subschemeι ≫ f)] :
     Module.finrank K (structureSheafCohomology ((I.comap p).subschemeι ≫ q) 0)
       = Module.finrank k (structureSheafCohomology (I.subschemeι ≫ f) 0) := by
   -- The comparison morphism `C_K ⟶ C`, and the square exhibiting it as a pullback.
   have hcomm : (I.comap p).subschemeι ≫ p =
       ((I.comapIso p).hom ≫ pullback.snd p I.subschemeι) ≫ I.subschemeι := by
-    rw [← Scheme.IdealSheafData.comapIso_hom_fst I p, Category.assoc, Category.assoc,
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst I p, Category.assoc, Category.assoc,
       pullback.condition]
   have hcomap : IsPullback (I.comap p).subschemeι
       ((I.comapIso p).hom ≫ pullback.snd p I.subschemeι) p I.subschemeι :=
     IsPullback.of_iso_pullback ⟨hcomm⟩ (I.comapIso p)
-      (Scheme.IdealSheafData.comapIso_hom_fst I p) rfl
+      (AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst I p) rfl
   -- Pasting it onto the base-change square of `X` makes `C_K` the base change of `C`.
   have htot : IsPullback ((I.comapIso p).hom ≫ pullback.snd p I.subschemeι)
       ((I.comap p).subschemeι ≫ q) (I.subschemeι ≫ f)
-      (Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
     hcomap.flip.paste_vert h
   let : Algebra k Γ(I.subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (I.subschemeι ≫ f).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (I.subschemeι ≫ f).appTop).hom.toAlgebra
   let : Algebra K Γ((I.comap p).subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of K)).inv ≫ ((I.comap p).subschemeι ≫ q).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ ((I.comap p).subschemeι ≫ q).appTop).hom.toAlgebra
   rw [finrank_structureSheafCohomology_zero_eq_finrank_globalSections K,
     finrank_structureSheafCohomology_zero_eq_finrank_globalSections k]
   exact finrank_globalSections_baseChange k K (I.subschemeι ≫ f)
@@ -138,3 +140,4 @@ theorem finrank_structureSheafCohomology_zero_comap_baseChange
 end AlgebraicGeometry
 
 end
+end Stacks

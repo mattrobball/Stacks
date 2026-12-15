@@ -58,15 +58,17 @@ every point of the irreducible `|𝒯|` by the upper semi-continuity of **Stacks
 * [Stacks Project, Tag 075S](https://stacks.math.columbia.edu/tag/075S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A nonempty algebraic stack has a nonempty quasi-compact open substack.** More precisely,
 the open substack is given by an open immersion `j : 𝒰 ⟶ 𝒯` with `𝒰` quasi-compact and
@@ -148,3 +150,4 @@ theorem forall_dimension_le_closedSubstackDimension_add_relativeStackDimensionAt
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -84,11 +84,13 @@ is free.
 * [Stacks Project, Tag 05XL](https://stacks.math.columbia.edu/tag/05XL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /- The descent argument reasons about morphisms of the fibre categories of the structure functors
 of categories fibred in groupoids. Those spellings are built from definitions the `implicit`
@@ -104,7 +106,7 @@ universe u w
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without this
 shortcut). -/
@@ -133,7 +135,7 @@ theorem exists_singleton_fppf_lift
   let Tscheme := BigFppfOver.toScheme B S hS
   let ξ : yoneda.obj U ⟶ G := yonedaEquiv.symm x
   let p := pullback.fst ξ a
-  have hP : IsAlgebraicSpace B S hS (pullback ξ a) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback ξ a) :=
     isAlgebraicSpace_pullback B S hS ξ a (isAlgebraicSpace_yoneda B S hS U) hF hG
   let b : (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS) ⟶ ⟨G, hG⟩ :=
     ObjectProperty.homMk ξ
@@ -161,13 +163,13 @@ theorem exists_singleton_fppf_lift
   have hsurjj : IsSurjective B S hS (yoneda.map j) :=
     hjmap ▸ isSurjective_comp B S hS
       ((surjective_iff_surjective_pointsMap B S hS _ hP V α).1 hαsurj) hpsurj
-  have hjflat : Flat (Tscheme.map j) :=
+  have hjflat : AlgebraicGeometry.Flat (Tscheme.map j) :=
     hflatj V U (𝟙 (yoneda.obj V)) (𝟙 (yoneda.obj U)) j
       (presheaf_etale_id B S hS V) (presheaf_etale_id B S hS U) (by simp)
-  have hjlfp : LocallyOfFinitePresentation (Tscheme.map j) :=
+  have hjlfp : AlgebraicGeometry.LocallyOfFinitePresentation (Tscheme.map j) :=
     hlfpj V U (𝟙 (yoneda.obj V)) (𝟙 (yoneda.obj U)) j
       (presheaf_etale_id B S hS V) (presheaf_etale_id B S hS U) (by simp)
-  have hjSurj : Surjective (Tscheme.map j) :=
+  have hjSurj : AlgebraicGeometry.Surjective (Tscheme.map j) :=
     ((surjective_iff_surjective_pointsMap B S hS (yoneda.obj U) hUsp V (yoneda.map j)).2
       hsurjj).2 (𝟙 _) (𝟙 _) j (by simpa using IsPullback.of_id_fst (f := yoneda.map j))
   refine ⟨V, j, sieve_generate_singleton_mem_topology_over_of_flat B S hS j hjSurj hjflat hjlfp,
@@ -182,16 +184,16 @@ end Space
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The chosen pullback of a fibre isomorphism along a morphism of the base. -/
 private noncomputable def pullbackFiberMapIso {𝒞 : Type*} [Category 𝒞] {𝒟 : Type*} [Category 𝒟]
     {q : 𝒟 ⥤ 𝒞} [q.IsFibered] {U : 𝒞} {x y : q.Fiber U} (e : x ≅ y) {V : 𝒞} (g : V ⟶ U) :
-    pullbackFiber q x g ≅ pullbackFiber q y g where
-  hom := pullbackFiberHom e.hom g
-  inv := pullbackFiberHom e.inv g
-  hom_inv_id := by rw [← pullbackFiberHom_comp, e.hom_inv_id, pullbackFiberHom_id]
-  inv_hom_id := by rw [← pullbackFiberHom_comp, e.inv_hom_id, pullbackFiberHom_id]
+    CategoryTheory.Functor.pullbackFiber q x g ≅ CategoryTheory.Functor.pullbackFiber q y g where
+  hom := CategoryTheory.Functor.pullbackFiberHom e.hom g
+  inv := CategoryTheory.Functor.pullbackFiberHom e.inv g
+  hom_inv_id := by rw [← CategoryTheory.Functor.pullbackFiberHom_comp, e.hom_inv_id, CategoryTheory.Functor.pullbackFiberHom_id]
+  inv_hom_id := by rw [← CategoryTheory.Functor.pullbackFiberHom_comp, e.inv_hom_id, CategoryTheory.Functor.pullbackFiberHom_id]
 
 /-- **Stacks 05XL.** Let `𝒳 ⟶ 𝒵` and `𝒴 ⟶ 𝒵` be 1-morphisms of categories fibred in groupoids over
 the big fppf site of `S`, with `𝒳` a stack. If `𝒴` and `𝒵` are represented by algebraic spaces `Y`
@@ -200,77 +202,78 @@ equivalences associate to `𝒴 ⟶ 𝒵` is surjective, flat and locally of fin
 2-fibre product `𝒴 ×_𝒵 𝒳` is a stack in setoids, then `𝒳` is a stack in setoids. -/
 @[stacks 05XL]
 theorem isStackInSetoids_of_fppf_baseChange
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, w} (BigFppfOver B S hS)}
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, w} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒵) (g : 𝒴 ⟶ 𝒵)
-    (h𝒳 : 𝒳.val.p.IsStack (BigFppfOver.topology B S hS))
+    (h𝒳 : (CategoryTheory.Functor.IsStack 𝒳.val.p (BigFppfOver.topology B S hS)))
     (Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hY : IsAlgebraicSpace B S hS Y) (hZ : IsAlgebraicSpace B S hS Z)
     (eY : StacksRepresentableCFG.EquivalenceOver 𝒴.val.p
-      (presheafOfCategories (Y ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Y ⋙ typeToCat)).p)
     (eZ : StacksRepresentableCFG.EquivalenceOver 𝒵.val.p
-      (presheafOfCategories (Z ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Z ⋙ typeToCat)).p)
     (a : Y ⟶ Z)
     (ha : ∀ y : 𝒴.val.obj,
-      a.app (op (𝒴.val.p.obj y)) (PresheafOfCategories.sectionOfObj eY y rfl) =
-        PresheafOfCategories.sectionOfObj eZ ((CatFiberedInGroupoids.homFunctor g).obj y)
-          (Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p g) y))
+      a.app (op (𝒴.val.p.obj y)) (CategoryTheory.PresheafOfCategories.sectionOfObj eY y rfl) =
+        CategoryTheory.PresheafOfCategories.sectionOfObj eZ ((CategoryTheory.CatFiberedInGroupoids.homFunctor g).obj y)
+          (Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g) y))
     (hsurj : Space.IsSurjective B S hS a) (hflat : Space.IsFlat B S hS a)
     (hlfp : Space.IsLocallyOfFinitePresentation B S hS a)
-    (hP : (TwoFibreProductOver.structureFunctor 𝒴.val.p 𝒳.val.p 𝒵.val.p
-        (CatFiberedInGroupoids.homFunctor g) (CatFiberedInGroupoids.homFunctor f)).IsStackInSetoids
-      (BigFppfOver.topology B S hS)) :
-    𝒳.val.p.IsStackInSetoids (BigFppfOver.topology B S hS) := by
+    (hP : (CategoryTheory.Functor.IsStackInSetoids (CategoryTheory.TwoFibreProductOver.structureFunctor 𝒴.val.p 𝒳.val.p 𝒵.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor g) (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+      (BigFppfOver.topology B S hS))) :
+    (CategoryTheory.Functor.IsStackInSetoids 𝒳.val.p (BigFppfOver.topology B S hS)) := by
   classical
   let J := BigFppfOver.topology B S hS
-  let Fg := CatFiberedInGroupoids.homFunctor g
-  let hFg := CatFiberedInGroupoids.homFunctor_comp_p g
-  have hgpdZ : 𝒵.val.p.IsFiberedInGroupoids := 𝒵.isFiberedInGroupoids
-  have hgpdY : 𝒴.val.p.IsFiberedInGroupoids := 𝒴.isFiberedInGroupoids
+  let Fg := CategoryTheory.CatFiberedInGroupoids.homFunctor g
+  let hFg := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g
+  have hgpdZ : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒵.val.p) := 𝒵.isFiberedInGroupoids
+  have hgpdY : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.val.p) := 𝒴.isFiberedInGroupoids
   let : 𝒵.val.p.IsFibered := hgpdZ.isFibered
   let : 𝒴.val.p.IsFibered := hgpdY.isFibered
   have hZthin : ∀ V : BigFppfOver B S hS, Quiver.IsThin (𝒵.val.p.Fiber V) :=
     (StacksRepresentableCFG.isFiberedInSetoids_of_equivalenceOver eZ
-      (PresheafOfCategories.isFiberedInSetoids_discreteProjection Z)).fiber_isThin
-  have hGone : IsFibredOneMorphism 𝒴.val.p 𝒵.val.p Fg :=
-    IsFibredOneMorphism.of_isFiberedInGroupoids hgpdZ hFg
-  have hloc : LocallyEssSurjOnFibers hgpdZ.isFibered hFg J := by
+      (CategoryTheory.PresheafOfCategories.isFiberedInSetoids_discreteProjection Z)).fiber_isThin
+  have hGone : CategoryTheory.Functor.IsFibredOneMorphism 𝒴.val.p 𝒵.val.p Fg :=
+    CategoryTheory.Functor.IsFibredOneMorphism.of_isFiberedInGroupoids hgpdZ hFg
+  have hloc : CategoryTheory.Functor.LocallyEssSurjOnFibers hgpdZ.isFibered hFg J := by
     intro U x
     obtain ⟨V, j, hj, s, hs⟩ := Space.exists_singleton_fppf_lift B S hS hY hZ a hsurj hflat hlfp
-      U (PresheafOfCategories.sectionOfObj eZ x.val x.property)
-    obtain ⟨z₀, hz₀, hz₀s⟩ := PresheafOfCategories.exists_sectionOfObj eY (W := V) s
-    have hnames : PresheafOfCategories.sectionOfObj eZ
-        ((Fiber.mapOfComp 𝒴.val.p 𝒵.val.p Fg hFg V).obj ⟨z₀, hz₀⟩).val
-          ((Fiber.mapOfComp 𝒴.val.p 𝒵.val.p Fg hFg V).obj ⟨z₀, hz₀⟩).property =
-        PresheafOfCategories.sectionOfObj eZ (pullbackFiber 𝒵.val.p x j).val
-          (pullbackFiber 𝒵.val.p x j).property := by
-      have hmap : PresheafOfCategories.sectionOfObj eZ (pullbackFiber 𝒵.val.p x j).val
-          (pullbackFiber 𝒵.val.p x j).property =
-          Z.map j.op (PresheafOfCategories.sectionOfObj eZ x.val x.property) :=
-        PresheafOfCategories.sectionOfObj_map eZ x.property (pullbackFiber 𝒵.val.p x j).property j
+      U (CategoryTheory.PresheafOfCategories.sectionOfObj eZ x.val x.property)
+    obtain ⟨z₀, hz₀, hz₀s⟩ := CategoryTheory.PresheafOfCategories.exists_sectionOfObj eY (W := V) s
+    have hnames : CategoryTheory.PresheafOfCategories.sectionOfObj eZ
+        ((CategoryTheory.Functor.Fiber.mapOfComp 𝒴.val.p 𝒵.val.p Fg hFg V).obj ⟨z₀, hz₀⟩).val
+          ((CategoryTheory.Functor.Fiber.mapOfComp 𝒴.val.p 𝒵.val.p Fg hFg V).obj ⟨z₀, hz₀⟩).property =
+        CategoryTheory.PresheafOfCategories.sectionOfObj eZ (CategoryTheory.Functor.pullbackFiber 𝒵.val.p x j).val
+          (CategoryTheory.Functor.pullbackFiber 𝒵.val.p x j).property := by
+      have hmap : CategoryTheory.PresheafOfCategories.sectionOfObj eZ (CategoryTheory.Functor.pullbackFiber 𝒵.val.p x j).val
+          (CategoryTheory.Functor.pullbackFiber 𝒵.val.p x j).property =
+          Z.map j.op (CategoryTheory.PresheafOfCategories.sectionOfObj eZ x.val x.property) :=
+        CategoryTheory.PresheafOfCategories.sectionOfObj_map eZ x.property (CategoryTheory.Functor.pullbackFiber 𝒵.val.p x j).property j
           (IsPreFibered.pullbackMap x.property j) inferInstance
-      have hz : a.app (op V) (PresheafOfCategories.sectionOfObj eY z₀ hz₀) =
-          PresheafOfCategories.sectionOfObj eZ (Fg.obj z₀)
+      have hz : a.app (op V) (CategoryTheory.PresheafOfCategories.sectionOfObj eY z₀ hz₀) =
+          CategoryTheory.PresheafOfCategories.sectionOfObj eZ (Fg.obj z₀)
             ((Functor.congr_obj hFg z₀).trans hz₀) := by
         obtain rfl : 𝒴.val.p.obj z₀ = V := hz₀
         exact ha z₀
-      have hzF : PresheafOfCategories.sectionOfObj eZ
-          ((Fiber.mapOfComp 𝒴.val.p 𝒵.val.p Fg hFg V).obj ⟨z₀, hz₀⟩).val
-            ((Fiber.mapOfComp 𝒴.val.p 𝒵.val.p Fg hFg V).obj ⟨z₀, hz₀⟩).property =
-          PresheafOfCategories.sectionOfObj eZ (Fg.obj z₀)
+      have hzF : CategoryTheory.PresheafOfCategories.sectionOfObj eZ
+          ((CategoryTheory.Functor.Fiber.mapOfComp 𝒴.val.p 𝒵.val.p Fg hFg V).obj ⟨z₀, hz₀⟩).val
+            ((CategoryTheory.Functor.Fiber.mapOfComp 𝒴.val.p 𝒵.val.p Fg hFg V).obj ⟨z₀, hz₀⟩).property =
+          CategoryTheory.PresheafOfCategories.sectionOfObj eZ (Fg.obj z₀)
             ((Functor.congr_obj hFg z₀).trans hz₀) := rfl
       rw [hzF, ← hz, hz₀s, hs, ← hmap]
     refine ⟨Sieve.generate (Presieve.singleton j), hj, ?_⟩
     rintro W gw ⟨W', h, e, ⟨⟩, rfl⟩
-    exact ⟨pullbackFiber 𝒴.val.p ⟨z₀, hz₀⟩ h, ⟨(mapPullbackFiberIso' hGone ⟨z₀, hz₀⟩ h).symm ≪≫
-      pullbackFiberMapIso (PresheafOfCategories.fiberIsoOfSectionOfObj_eq eZ
-        ((Fiber.mapOfComp 𝒴.val.p 𝒵.val.p Fg hFg V).obj ⟨z₀, hz₀⟩).property
-        (pullbackFiber 𝒵.val.p x j).property hnames) h ≪≫
-      pullbackFiberCompIso x j h⟩⟩
-  exact isStackInSetoids_of_isThin_of_locallyEssSurj hFg
-    (CatFiberedInGroupoids.homFunctor_comp_p f) hgpdZ hZthin 𝒳.isFiberedInGroupoids h𝒳 hloc hP
+    exact ⟨CategoryTheory.Functor.pullbackFiber 𝒴.val.p ⟨z₀, hz₀⟩ h, ⟨(CategoryTheory.Functor.mapPullbackFiberIso' hGone ⟨z₀, hz₀⟩ h).symm ≪≫
+      pullbackFiberMapIso (CategoryTheory.PresheafOfCategories.fiberIsoOfSectionOfObj_eq eZ
+        ((CategoryTheory.Functor.Fiber.mapOfComp 𝒴.val.p 𝒵.val.p Fg hFg V).obj ⟨z₀, hz₀⟩).property
+        (CategoryTheory.Functor.pullbackFiber 𝒵.val.p x j).property hnames) h ≪≫
+      CategoryTheory.Functor.pullbackFiberCompIso x j h⟩⟩
+  exact CategoryTheory.Functor.isStackInSetoids_of_isThin_of_locallyEssSurj hFg
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) hgpdZ hZthin 𝒳.isFiberedInGroupoids h𝒳 hloc hP
 
 end Stack
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -41,15 +41,17 @@ site, `Stacks.Etale.existsUnique_section_of_universalHomeomorphism`.
 * [Stacks Project, Tag 06AD](https://stacks.math.columbia.edu/tag/06AD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace.DependentProduct
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism of the big fppf site commutes with the structure morphisms to `S`. -/
 private theorem map_comp_inclusion_map_hom {X Y : BigFppfOver B S hS} (f : X ⟶ Y) :
@@ -67,7 +69,7 @@ This is `Stacks.Etale.existsUnique_section_of_universalHomeomorphism` for the ba
 along `a`, read in the big fppf site. -/
 theorem existsUnique_lift_of_etale_of_universalHomeomorphism
     {P T' L T : BigFppfOver B S hS} (a : T' ⟶ T) (q : L ⟶ T)
-    (hq : Etale ((BigFppfOver.toScheme B S hS).map q)) (ι : P ⟶ T')
+    (hq : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q)) (ι : P ⟶ T')
     (hι : UniversalHomeomorphism ((BigFppfOver.toScheme B S hS).map ι)) (β : P ⟶ L)
     (hβ : β ≫ q = ι ≫ a) :
     ∃! σ : T' ⟶ L, σ ≫ q = a ∧ ι ≫ σ = β := by
@@ -75,7 +77,7 @@ theorem existsUnique_lift_of_etale_of_universalHomeomorphism
   have hβ' : F.map β ≫ F.map q = F.map ι ≫ F.map a := by
     rw [← F.map_comp, ← F.map_comp, hβ]
   -- the base change of `q` along `a`, and the section of it over `P` determined by `β`
-  have : Etale (pullback.snd (F.map q) (F.map a)) := inferInstance
+  have : AlgebraicGeometry.Etale (pullback.snd (F.map q) (F.map a)) := inferInstance
   have hσ' : pullback.lift (F.map β) (F.map ι) hβ' ≫ pullback.snd (F.map q) (F.map a) =
       F.map ι := pullback.lift_snd _ _ _
   obtain ⟨σs, ⟨hσs₁, hσs₂⟩, hσsu⟩ :=
@@ -155,7 +157,7 @@ theorem universalHomeomorphism_pullback_fst_of_isThickening (hk : Stacks.Thicken
   exact Stacks.Etale.universalHomeomorphism_of_isClosedImmersion_of_surjective _ hth.2
 
 variable (hk : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map k))
-  (hq : Etale ((BigFppfOver.toScheme B S hS).map q)) (hsq : IsPullback c₀ q₀ q k)
+  (hq : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q)) (hsq : IsPullback c₀ q₀ q k)
 
 include hk hq in
 /-- The comparison morphism `h_L ⟶ Π_{h_k} h_{L₀}` is injective on sections. -/
@@ -223,7 +225,7 @@ private theorem surjective_liftAlongMk_app (T' : BigFppfOver B S hS) :
   refine (bcPoint_eq hex _ w _ (ξ.lift T'' t w h') ?_ (ξ.lift_proj T'' t w h')).symm
   -- the point `(t, w)` factors through the universal point
   have hu : t ≫ a = w.down ≫ k := (congrArg ULift.down h').symm
-  set u : T'' ⟶ pullback a k := pullback.lift t w.down hu
+  set u : T'' ⟶ Limits.pullback a k := pullback.lift t w.down hu
   have h'' : ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map k).hom.app
       (Opposite.op T'')
       (((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj T₀).obj.map u.op (ULift.up π₂)) =
@@ -272,18 +274,18 @@ affineness is Stacks 06AD, and the identification with the dependent product is
 `AlgebraicGeometry.FormalSpace.DependentProduct.isIso_liftAlongMk`. -/
 theorem exists_iso_liftAlong_of_isThickening {T₀ T L₀ : BigFppfOver B S hS} (k : T₀ ⟶ T)
     (hk : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map k))
-    (q₀ : L₀ ⟶ T₀) (hq₀ : Etale ((BigFppfOver.toScheme B S hS).map q₀)) :
+    (q₀ : L₀ ⟶ T₀) (hq₀ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q₀)) :
     ∃ (L : BigFppfOver B S hS) (q : L ⟶ T) (c₀ : L₀ ⟶ L),
-      Etale ((BigFppfOver.toScheme B S hS).map q) ∧ IsPullback c₀ q₀ q k ∧
-      (IsAffine ((BigFppfOver.toScheme B S hS).obj L₀) →
-        IsAffine ((BigFppfOver.toScheme B S hS).obj L)) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧ IsPullback c₀ q₀ q k ∧
+      (AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj L₀) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj L)) ∧
       ∃ φ : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj L ≅
           liftAlong B S hS ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map k)
             ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map q₀),
         φ.hom ≫ liftAlongBase B S hS _ _ =
           (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map q := by
   set F := BigFppfOver.toScheme B S hS
-  have : IsClosedImmersion (F.map k) := hk.1
+  have : AlgebraicGeometry.IsClosedImmersion (F.map k) := hk.1
   obtain ⟨L, q, hq, e, he⟩ :=
     Stacks.Etale.exists_bigFppfOver_etale_pullback_iso_of_isClosedImmersion_of_surjective
       B S hS k hk.2 L₀ (F.map q₀) hq₀
@@ -320,3 +322,4 @@ theorem exists_iso_liftAlong_of_isThickening {T₀ T L₀ : BigFppfOver B S hS} 
 end AlgebraicGeometry.FormalSpace.DependentProduct
 
 end
+end Stacks

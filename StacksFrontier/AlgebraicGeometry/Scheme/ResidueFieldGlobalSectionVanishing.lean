@@ -41,6 +41,7 @@ Stacks 0CWB.
 * [Stacks Project, Tag 0CWB](https://stacks.math.columbia.edu/tag/0CWB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -48,8 +49,9 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- **A global function pulls back to zero on `\Spec κ(x)` exactly when `x` lies outside its basic
 open.**
@@ -59,14 +61,14 @@ that basic open is the preimage of `X.basicOpen f`, and the image of `\Spec κ(x
 point `x`. -/
 theorem appTop_fromSpecResidueField_eq_zero_iff (x : X) (f : Γ(X, ⊤)) :
     (X.fromSpecResidueField x).appTop.hom f = 0 ↔ x ∉ X.basicOpen f := by
-  rw [← basicOpen_eq_bot_iff ((X.fromSpecResidueField x).appTop.hom f),
-    show (Spec (X.residueField x)).basicOpen ((X.fromSpecResidueField x).appTop.hom f) =
+  rw [← AlgebraicGeometry.basicOpen_eq_bot_iff ((X.fromSpecResidueField x).appTop.hom f),
+    show (AlgebraicGeometry.Spec (X.residueField x)).basicOpen ((X.fromSpecResidueField x).appTop.hom f) =
       (X.fromSpecResidueField x) ⁻¹ᵁ X.basicOpen f from
-      (preimage_basicOpen_top (X.fromSpecResidueField x) f).symm]
+      (AlgebraicGeometry.Scheme.preimage_basicOpen_top (X.fromSpecResidueField x) f).symm]
   constructor
   · intro h hx
     obtain ⟨p, hp⟩ : x ∈ Set.range (X.fromSpecResidueField x) := by
-      rw [range_fromSpecResidueField]
+      rw [AlgebraicGeometry.Scheme.range_fromSpecResidueField]
       exact rfl
     have hp' : p ∈ (X.fromSpecResidueField x) ⁻¹ᵁ X.basicOpen f := by
       change (X.fromSpecResidueField x) p ∈ X.basicOpen f
@@ -77,7 +79,7 @@ theorem appTop_fromSpecResidueField_eq_zero_iff (x : X) (f : Γ(X, ⊤)) :
   · intro hx
     refine Opens.ext (Set.eq_empty_iff_forall_notMem.2 fun p hp => hx ?_)
     have : (X.fromSpecResidueField x) p ∈ X.basicOpen f := hp
-    rwa [fromSpecResidueField_apply] at this
+    rwa [AlgebraicGeometry.Scheme.fromSpecResidueField_apply] at this
 
 /-- **The points at which a global function vanishes form a closed subset.**  It is the complement
 of `X.basicOpen f`. -/
@@ -100,3 +102,4 @@ theorem appTop_fromSpecResidueField_eq_zero_of_mem_closure (f : Γ(X, ⊤)) (T :
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

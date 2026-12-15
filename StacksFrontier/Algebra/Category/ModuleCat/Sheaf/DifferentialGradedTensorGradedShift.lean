@@ -71,13 +71,15 @@ is born, to `i + j + k`, the degree the transport lands in.
 * [Stacks Project, Tag 0FRQ](https://stacks.math.columbia.edu/tag/0FRQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a m w z s v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section Degrees
 
@@ -119,7 +121,7 @@ theorem DifferentialGradedModule.homSections_shiftApp
     {K L : DifferentialGradedModule.{t, a, w} A} (k : ℤ)
     (α : (forgetToGradedModule A).obj K ⟶ ((forgetToGradedModule A).obj L).shift k) (i : ℤ)
     (U : Cᵒᵖ) (x : (K.complex.X i).val.obj U) :
-    homSections (DifferentialGradedModule.shiftApp k α i) U x = homSections (α.app i) U x :=
+    Root.SheafOfModules.homSections (DifferentialGradedModule.shiftApp k α i) U x = Root.SheafOfModules.homSections (α.app i) U x :=
   rfl
 
 variable {K L : DifferentialGradedModule.{t, a, s} A}
@@ -133,7 +135,7 @@ def LocalHom.ofGradedShift (k : ℤ)
       ((forgetToGradedModule A).obj L).shift k) (U : C) :
     LocalHom K L k U where
   app i j hij V := (castHom L.complex.X hij (Opposite.op V.left)).comp
-    (homSections (α.app i) (Opposite.op V.left))
+    (Root.SheafOfModules.homSections (α.app i) (Opposite.op V.left))
   map_smul i j hij V r x := by
     refine Eq.trans (congrArg (castHom L.complex.X hij (Opposite.op V.left))
       (homSections_smul (α.app i) (Opposite.op V.left) r x)) ?_
@@ -143,11 +145,11 @@ def LocalHom.ofGradedShift (k : ℤ)
     exact congrArg (castHom L.complex.X hij (Opposite.op W.left))
       (homSections_naturality (α.app i) q.left.op x)
   isLinear i j hij p V x b := by
-    have e : homSections (α.app (i + p)) (Opposite.op V.left)
+    have e : Root.SheafOfModules.homSections (α.app (i + p)) (Opposite.op V.left)
           ((K.mul i p).app (Opposite.op V.left) x b) =
         castHom L.complex.X (show i + k + p = i + p + k by omega) (Opposite.op V.left)
           ((L.mul (i + k) p).app (Opposite.op V.left)
-            (homSections (α.app i) (Opposite.op V.left) x) b) :=
+            (Root.SheafOfModules.homSections (α.app i) (Opposite.op V.left) x) b) :=
       (α.map_smul i p (Opposite.op V.left) x b).trans
         (GradedModule.shift_smul
           ((forgetToGradedModule A).obj L) k i p
@@ -167,7 +169,7 @@ theorem LocalHom.ofGradedShift_app (k : ℤ)
     (x : (K.complex.X i).val.obj (Opposite.op V.left)) :
     (LocalHom.ofGradedShift k α U).app i j hij V x =
       castHom L.complex.X hij (Opposite.op V.left)
-        (homSections (α.app i) (Opposite.op V.left) x) :=
+        (Root.SheafOfModules.homSections (α.app i) (Opposite.op V.left) x) :=
   rfl
 
 end Degrees
@@ -186,8 +188,8 @@ homogeneous section of the algebra to the action of that same section, up to the
 two spellings `(n + k) + i` and `(n + i) + k` of the degree it lands in. -/
 theorem shiftHom_smul_heq (k : ℤ) (g : M ⟶ N.shift k) (n i : ℤ) (U : Cᵒᵖ)
     (x : (M.piece n).val.obj U) (y : (A.piece i).val.obj U) :
-    HEq (homSections (g.app (n + i)) U (M.smul n i U x y))
-      (N.smul (n + k) i U (homSections (g.app n) U x) y) :=
+    HEq (Root.SheafOfModules.homSections (g.app (n + i)) U (M.smul n i U x y))
+      (N.smul (n + k) i U (Root.SheafOfModules.homSections (g.app n) U x) y) :=
   (heq_of_eq ((g.map_smul n i U x y).trans (shift_smul N k n i U _ y))).trans
     (heq_castHom N.piece _ U _)
 
@@ -195,17 +197,17 @@ theorem shiftHom_smul_heq (k : ℤ) (g : M ⟶ N.shift k) (n i : ℤ) (U : Cᵒ�
 their components, transported from `i + k + l` to the total degree. -/
 theorem homSections_shiftComp {k l j : ℤ} (hj : k + l = j) (g : M ⟶ N.shift k)
     (g' : N ⟶ Q.shift l) (i : ℤ) (U : Cᵒᵖ) (x : (M.piece i).val.obj U) :
-    homSections ((shiftComp hj g g').app i) U x =
+    Root.SheafOfModules.homSections ((shiftComp hj g g').app i) U x =
       castHom Q.piece (show i + k + l = i + j by omega) U
-        (homSections (g'.app (i + k)) U (homSections (g.app i) U x)) :=
+        (Root.SheafOfModules.homSections (g'.app (i + k)) U (Root.SheafOfModules.homSections (g.app i) U x)) :=
   homSections_degCastHom Q.piece _ U _
 
 /-- The degree-`i` component of the degree-zero family of a homomorphism of graded modules is
 that homomorphism, transported from `i` to `i + 0`. -/
 theorem homSections_shiftOfHom (f : M ⟶ N) (i : ℤ) (U : Cᵒᵖ)
     (x : (M.piece i).val.obj U) :
-    homSections ((shiftOfHom f).app i) U x =
-      castHom N.piece (show i = i + 0 by omega) U (homSections (f.app i) U x) :=
+    Root.SheafOfModules.homSections ((shiftOfHom f).app i) U x =
+      castHom N.piece (show i = i + 0 by omega) U (Root.SheafOfModules.homSections (f.app i) U x) :=
   homSections_degCastHom N.piece _ U _
 
 end GradedModule
@@ -257,7 +259,7 @@ def shiftBilinear (k : ℤ)
     castHom₂ (X.complex.X i) (N.complex.X j) (D.functor.obj Y).complex.X
       (show i + k + j = kk by omega) (Opposite.op V.left)
       (((D.isTensorProduct Y).tmul (i + k) j (Opposite.op V.left)).comp
-        (homSections (shiftApp k g i) (Opposite.op V.left)))
+        (Root.SheafOfModules.homSections (shiftApp k g i) (Opposite.op V.left)))
   map_smul_left i j kk hijk V r x y := by
     simp only [castHom₂_apply, AddMonoidHom.coe_comp, Function.comp_apply, homSections_smul]
     rw [(D.isTensorProduct Y).tmul_smul_left, castHom_smul]
@@ -268,11 +270,11 @@ def shiftBilinear (k : ℤ)
     have e1 := castHom₂_apply (X.complex.X i) (N.complex.X j) (D.functor.obj Y).complex.X
       (show i + k + j = kk by omega) (Opposite.op V.left)
       (((D.isTensorProduct Y).tmul (i + k) j (Opposite.op V.left)).comp
-        (homSections (shiftApp k g i) (Opposite.op V.left))) x y
+        (Root.SheafOfModules.homSections (shiftApp k g i) (Opposite.op V.left))) x y
     have e2 := castHom₂_apply (X.complex.X i) (N.complex.X j) (D.functor.obj Y).complex.X
       (show i + k + j = kk by omega) (Opposite.op W.left)
       (((D.isTensorProduct Y).tmul (i + k) j (Opposite.op W.left)).comp
-        (homSections (shiftApp k g i) (Opposite.op W.left)))
+        (Root.SheafOfModules.homSections (shiftApp k g i) (Opposite.op W.left)))
       ((X.complex.X i).val.map q.left.op x) ((N.complex.X j).val.map q.left.op y)
     simp only [AddMonoidHom.coe_comp, Function.comp_apply] at e1 e2
     rw [e1, castHom_naturality, (D.isTensorProduct Y).tmul_naturality, homSections_naturality]
@@ -281,7 +283,7 @@ def shiftBilinear (k : ℤ)
     simp only [castHom₂_apply, AddMonoidHom.coe_comp, Function.comp_apply]
     refine castHom_heq (D.functor.obj Y).complex.X _ _ _ (HEq.trans ?_
       ((D.isTensorProduct Y).tmul_balanced (i + k) p j (Opposite.op V.left)
-        (homSections (shiftApp k g i) (Opposite.op V.left) x) a y))
+        (Root.SheafOfModules.homSections (shiftApp k g i) (Opposite.op V.left) x) a y))
     exact (D.isTensorProduct Y).tmul_heq_left (show i + p + k = i + k + p by omega) j
       (Opposite.op V.left)
       (GradedModule.shiftHom_smul_heq k g i p (Opposite.op V.left) x a) y
@@ -302,7 +304,7 @@ theorem shiftBilinear_app (k : ℤ)
     (D.shiftBilinear k g U).app i j kk hijk V x y =
       castHom (D.functor.obj Y).complex.X (show i + k + j = kk by omega) (Opposite.op V.left)
         ((D.isTensorProduct Y).tmul (i + k) j (Opposite.op V.left)
-          (homSections (g.app i) (Opposite.op V.left) x) y) :=
+          (Root.SheafOfModules.homSections (g.app i) (Opposite.op V.left) x) y) :=
   castHom₂_apply (X.complex.X i) (N.complex.X j) (D.functor.obj Y).complex.X _
     (Opposite.op V.left) _ x y
 
@@ -331,7 +333,7 @@ theorem shiftLocalHom_tmul (k : ℤ)
         ((D.isTensorProduct X).tmul i j (Opposite.op V.left) x y) =
       castHom (D.functor.obj Y).complex.X (show i + k + j = kk by omega) (Opposite.op V.left)
         ((D.isTensorProduct Y).tmul (i + k) j (Opposite.op V.left)
-          (homSections (g.app i) (Opposite.op V.left) x) y) := by
+          (Root.SheafOfModules.homSections (g.app i) (Opposite.op V.left) x) y) := by
   have h2 : ((D.isTensorProduct X).universal (D.functor.obj Y) k U
       (D.shiftLocalHom k g U)).app i j kk hijk V x y =
       (D.shiftBilinear k g U).app i j kk hijk V x y := by
@@ -425,10 +427,10 @@ transport. This determines the transport, by `gradedShiftMap_ext`. -/
 theorem gradedShiftMap_tmul (k : ℤ)
     (g : (forgetToGradedModule A).obj X ⟶ ((forgetToGradedModule A).obj Y).shift k) (i j : ℤ)
     (U : Cᵒᵖ) (x : (X.complex.X i).val.obj U) (y : (N.complex.X j).val.obj U) :
-    homSections ((D.gradedShiftMap k g).app (i + j)) U
+    Root.SheafOfModules.homSections ((D.gradedShiftMap k g).app (i + j)) U
         ((D.isTensorProduct X).tmul i j U x y) =
       castHom (D.functor.obj Y).complex.X (show i + k + j = i + j + k by omega) U
-        ((D.isTensorProduct Y).tmul (i + k) j U (homSections (g.app i) U x) y) :=
+        ((D.isTensorProduct Y).tmul (i + k) j U (Root.SheafOfModules.homSections (g.app i) U x) y) :=
   D.shiftLocalHom_tmul k g U.unop i j (i + j + k) rfl (Over.mk (𝟙 U.unop)) x y
 
 /-- **A degree-`k` right-linear family out of a tensor product is determined by its values on
@@ -438,8 +440,8 @@ theorem gradedShiftMap_ext (k : ℤ)
       ((forgetToGradedModule B).obj (D.functor.obj Y)).shift k}
     (h : ∀ (i j : ℤ) (U : Cᵒᵖ) (x : (X.complex.X i).val.obj U)
         (y : (N.complex.X j).val.obj U),
-      homSections (α.app (i + j)) U ((D.isTensorProduct X).tmul i j U x y) =
-        homSections (β.app (i + j)) U ((D.isTensorProduct X).tmul i j U x y)) :
+      Root.SheafOfModules.homSections (α.app (i + j)) U ((D.isTensorProduct X).tmul i j U x y) =
+        Root.SheafOfModules.homSections (β.app (i + j)) U ((D.isTensorProduct X).tmul i j U x y)) :
     α = β := by
   have key : ∀ U : C, LocalHom.ofGradedShift k α U = LocalHom.ofGradedShift k β U := fun U =>
     (D.isTensorProduct X).localHom_ext fun i j kk hijk V x y => by
@@ -457,8 +459,8 @@ rewriting of the value of the family at `x`. -/
 private theorem gradedShiftMap_tmul_of_eq (k : ℤ)
     (g : (forgetToGradedModule A).obj X ⟶ ((forgetToGradedModule A).obj Y).shift k) (i j : ℤ)
     (U : Cᵒᵖ) (x : (X.complex.X i).val.obj U) (y : (N.complex.X j).val.obj U)
-    {w : (Y.complex.X (i + k)).val.obj U} (hw : homSections (g.app i) U x = w) :
-    homSections ((D.gradedShiftMap k g).app (i + j)) U ((D.isTensorProduct X).tmul i j U x y) =
+    {w : (Y.complex.X (i + k)).val.obj U} (hw : Root.SheafOfModules.homSections (g.app i) U x = w) :
+    Root.SheafOfModules.homSections ((D.gradedShiftMap k g).app (i + j)) U ((D.isTensorProduct X).tmul i j U x y) =
       castHom (D.functor.obj Y).complex.X (show i + k + j = i + j + k by omega) U
         ((D.isTensorProduct Y).tmul (i + k) j U w y) := by
   subst hw
@@ -469,8 +471,8 @@ a section `v` along an equality of degrees. -/
 private theorem gradedShiftMap_tmul_of_eq_castHom (k : ℤ)
     (g : (forgetToGradedModule A).obj X ⟶ ((forgetToGradedModule A).obj Y).shift k) (i j m : ℤ)
     (U : Cᵒᵖ) (x : (X.complex.X i).val.obj U) (y : (N.complex.X j).val.obj U) (hm : m = i + k)
-    (v : (Y.complex.X m).val.obj U) (hv : homSections (g.app i) U x = castHom Y.complex.X hm U v) :
-    homSections ((D.gradedShiftMap k g).app (i + j)) U ((D.isTensorProduct X).tmul i j U x y) =
+    (v : (Y.complex.X m).val.obj U) (hv : Root.SheafOfModules.homSections (g.app i) U x = castHom Y.complex.X hm U v) :
+    Root.SheafOfModules.homSections ((D.gradedShiftMap k g).app (i + j)) U ((D.isTensorProduct X).tmul i j U x y) =
       castHom (D.functor.obj Y).complex.X (show m + j = i + j + k by omega) U
         ((D.isTensorProduct Y).tmul m j U v y) := by
   refine (D.gradedShiftMap_tmul_of_eq k g i j U x y hv).trans ?_
@@ -490,7 +492,7 @@ theorem gradedShiftMap_shiftComp {k l j : ℤ} (hj : k + l = j)
     (D.gradedShiftMap l g') (i + p) U ((D.isTensorProduct X).tmul i p U x y)).symm
   refine Eq.trans ?_ (congrArg (castHom (D.functor.obj Z).complex.X
     (show i + p + k + l = i + p + j by omega) U) (congrArg
-      (homSections ((D.gradedShiftMap l g').app (i + p + k)) U)
+      (Root.SheafOfModules.homSections ((D.gradedShiftMap l g').app (i + p + k)) U)
       (D.gradedShiftMap_tmul k g i p U x y)).symm)
   refine Eq.trans ?_ (congrArg (castHom (D.functor.obj Z).complex.X
     (show i + p + k + l = i + p + j by omega) U)
@@ -504,7 +506,7 @@ theorem gradedShiftMap_shiftComp {k l j : ℤ} (hj : k + l = j)
       (show i + p + k + l = i + p + j by omega) U)
     (congrArg (castHom (D.functor.obj Z).complex.X
       (show i + k + p + l = i + p + k + l by omega) U)
-      (D.gradedShiftMap_tmul l g' (i + k) p U (homSections (g.app i) U x) y))).symm
+      (D.gradedShiftMap_tmul l g' (i + k) p U (Root.SheafOfModules.homSections (g.app i) U x) y))).symm
   refine Eq.trans ?_ (congrArg (castHom (D.functor.obj Z).complex.X
       (show i + p + k + l = i + p + j by omega) U)
     (castHom_castHom (D.functor.obj Z).complex.X _ _ U _)).symm
@@ -559,3 +561,4 @@ end Tensor
 end SheafOfModules
 
 end
+end Stacks

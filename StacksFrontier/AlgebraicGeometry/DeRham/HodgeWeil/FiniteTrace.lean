@@ -65,15 +65,15 @@ not semilinear for a ring map between the rings acting on the two sides, and is 
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
 open Stacks.Cohomology.Leray (sectionsFunctor)
 open Stacks.Cohomology.LerayLowDegree (abelianPushforward abelianEdgeMap abelianCohomology)
-open AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent hodgeComponentAbelianIso)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent hodgeComponentAbelianIso)
 
 universe u
 
@@ -95,7 +95,7 @@ theorem isIso_abelianEdgeMap_app_of_isAffineHom {X P : Scheme.{u}} (f : X ⟶ P)
 
 /-! ### The trace map -/
 
-variable {X P S : Scheme.{u}} (f : X ⟶ P) (sP : P ⟶ S) [IsFinite f] (hf : Syntomic f) (e : ℕ)
+variable {X P S : Scheme.{u}} (f : X ⟶ P) (sP : P ⟶ S) [IsFinite f] (hf : AlgebraicGeometry.Syntomic f) (e : ℕ)
 
 /-- **The canonical map followed by the trace is multiplication by the rank** on the underlying
 abelian sheaf of `Ω^p_{P/S}`: the canonical map `Ω^p_{P/S} ⟶ f_*Ω^p_{X/S}` of the square
@@ -106,7 +106,7 @@ theorem formsAbelianPushforward_comp_relativeFormsTrace
       ((Scheme.Modules.pushforward f).obj (_root_.SheafOfModules.unit X.ringCatSheaf)) e]
     (p : ℕ) :
     formsAbelianPushforward f (f ≫ sP) sP (𝟙 S) (Category.comp_id _).symm p ≫
-        (_root_.SheafOfModules.toSheaf.{u} P.ringCatSheaf).map (f.relativeFormsTrace sP hf p) =
+        (_root_.SheafOfModules.toSheaf.{u} P.ringCatSheaf).map ((AlgebraicGeometry.Scheme.Hom.relativeFormsTrace f sP hf p)) =
       e • 𝟙 _ := by
   have h := HomologicalComplex.congr_hom
     (Stacks.WeilDeRham.deRhamAbelianPushforwardMap_comp_deRhamAbelianTraceMap f sP hf e) p
@@ -122,18 +122,18 @@ the inverse of the Leray edge map `R^qΓ(P, f_*Ω^p_{X/S}) ⟶ R^qΓ(X, Ω^p_{X/
 since `f` is affine, followed by the map induced by the trace `f_*Ω^p_{X/S} ⟶ Ω^p_{P/S}`. -/
 def hodgeAbelianTrace (p i : ℕ) :
     ((sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerived i).obj
-        ((SheafOfModules.deRhamAbelianComplex (Scheme.Hom.deRhamAlgebras (f ≫ sP))
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ sP)))).X p) ⟶
+        ((AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ sP))
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ sP)))).X p) ⟶
       ((sectionsFunctor P.toRingedSpace.carrier ⊤).rightDerived i).obj
-        ((SheafOfModules.deRhamAbelianComplex (Scheme.Hom.deRhamAlgebras sP)
-          (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras sP))).X p) :=
+        ((AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras sP)
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras sP))).X p) :=
   (@asIso _ _ _ _ ((abelianEdgeMap.{u, u} f.base i).app
       ((_root_.SheafOfModules.toSheaf.{u} X.ringCatSheaf).obj
-        (Scheme.Hom.relativeDifferentialForms (f ≫ sP) (p : ℤ))))
-    (haveI := Scheme.Hom.isQuasicoherent_relativeDifferentialForms (f ≫ sP) p
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ sP) (p : ℤ))))
+    (haveI := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (f ≫ sP) p
      isIso_abelianEdgeMap_app_of_isAffineHom f _ i)).inv ≫
     (abelianCohomology.{u, u} P.toRingedSpace.carrier ⊤ i).map
-      ((_root_.SheafOfModules.toSheaf.{u} P.ringCatSheaf).map (f.relativeFormsTrace sP hf p))
+      ((_root_.SheafOfModules.toSheaf.{u} P.ringCatSheaf).map ((AlgebraicGeometry.Scheme.Hom.relativeFormsTrace f sP hf p)))
 
 /-- **The trace map on the abelian realization undoes the abelian pullback up to the rank**: the
 map induced on `R^qΓ(P, -)` by the canonical map `Ω^p_{P/S} ⟶ f_*Ω^p_{X/S}`, followed by the
@@ -143,43 +143,43 @@ theorem hodgeAbelianTrace_abelianEdgeMap
       ((Scheme.Modules.pushforward f).obj (_root_.SheafOfModules.unit X.ringCatSheaf)) e]
     (p i : ℕ)
     (y : ((sectionsFunctor P.toRingedSpace.carrier ⊤).rightDerived i).obj
-      ((SheafOfModules.deRhamAbelianComplex (Scheme.Hom.deRhamAlgebras sP)
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras sP))).X p)) :
+      ((AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras sP)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras sP))).X p)) :
     (hodgeAbelianTrace f sP hf p i).hom ((abelianEdgeMap.{u, u} f.base i).app _
         ((abelianCohomology.{u, u} _ ⊤ i).map
           (formsAbelianPushforward f (f ≫ sP) sP (𝟙 S) (Category.comp_id _).symm p) y)) =
       e • y := by
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms (f ≫ sP) p
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (f ≫ sP) p
   have := isIso_abelianEdgeMap_app_of_isAffineHom f
-    (Scheme.Hom.relativeDifferentialForms (f ≫ sP) (p : ℤ)) i
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ sP) (p : ℤ)) i
   let F := abelianCohomology.{u, u} P.toRingedSpace.carrier ⊤ i
   have h1 := Iso.hom_inv_id_apply (asIso ((abelianEdgeMap.{u, u} f.base i).app
       ((_root_.SheafOfModules.toSheaf.{u} X.ringCatSheaf).obj
-        (Scheme.Hom.relativeDifferentialForms (f ≫ sP) (p : ℤ)))))
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ sP) (p : ℤ)))))
     (F.map (formsAbelianPushforward f (f ≫ sP) sP (𝟙 S) (Category.comp_id _).symm p) y)
   have h2 : F.map (formsAbelianPushforward f (f ≫ sP) sP (𝟙 S) (Category.comp_id _).symm p) ≫
       F.map ((_root_.SheafOfModules.toSheaf.{u} P.ringCatSheaf).map
-        (f.relativeFormsTrace sP hf p)) = e • 𝟙 _ :=
+        ((AlgebraicGeometry.Scheme.Hom.relativeFormsTrace f sP hf p))) = e • 𝟙 _ :=
     (F.map_comp _ _).symm.trans ((congrArg F.map
       (formsAbelianPushforward_comp_relativeFormsTrace f sP hf e p)).trans
       (F.map_nsmul.trans (congrArg (e • ·) (F.map_id _))))
   have h3 := ConcreteCategory.congr_hom h2 y
   rw [ConcreteCategory.comp_apply] at h3
   exact (congrArg (F.map ((_root_.SheafOfModules.toSheaf.{u} P.ringCatSheaf).map
-    (f.relativeFormsTrace sP hf p))).hom h1).trans h3
+    ((AlgebraicGeometry.Scheme.Hom.relativeFormsTrace f sP hf p)))).hom h1).trans h3
 
 /-- **The trace map on Hodge cohomology** `Θ : H^q(X, Ω^p_{X/S}) ⟶ H^q(P, Ω^p_{P/S})` of a finite
 syntomic `f : X ⟶ P` over `sP : P ⟶ S`: `Stacks.HodgeWeil.hodgeAbelianTrace` read through the
 comparison `AlgebraicGeometry.SheafOfModules.hodgeComponentAbelianIso` of the two realizations of
 the Hodge cohomology groups. -/
 def hodgeComponentTrace (p i : ℕ) :
-    hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras (f ≫ sP)) p (i : ℤ) →+
-      hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras sP) p (i : ℤ) :=
-  ((hodgeComponentAbelianIso (X := X.toRingedSpace) (Scheme.Hom.deRhamAlgebras (f ≫ sP))
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ sP))) p i i rfl).inv ≫
+    hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ sP)) p (i : ℤ) →+
+      hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras sP) p (i : ℤ) :=
+  ((hodgeComponentAbelianIso (X := X.toRingedSpace) (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ sP))
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ sP))) p i i rfl).inv ≫
     hodgeAbelianTrace f sP hf p i ≫
-    (hodgeComponentAbelianIso (X := P.toRingedSpace) (Scheme.Hom.deRhamAlgebras sP)
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras sP)) p i i rfl).hom).hom
+    (hodgeComponentAbelianIso (X := P.toRingedSpace) (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras sP)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras sP)) p i i rfl).hom).hom
 
 /-- **`Θ(f^* x) = e • x` on Hodge cohomology** (Stacks, Remark 0FWE and the proof of
 Proposition 0FWD). Let `f : X ⟶ P` be finite syntomic with `f_*𝒪_X` finite locally free of
@@ -189,17 +189,17 @@ constant rank `e`, and let `sP : P ⟶ S`. Then for every class `x ∈ H^q(P, Ω
 theorem hodgeComponentTrace_hodgePullback
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pushforward f).obj (_root_.SheafOfModules.unit X.ringCatSheaf)) e]
-    (p i : ℕ) (x : hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras sP) p (i : ℤ)) :
+    (p i : ℕ) (x : hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras sP) p (i : ℤ)) :
     hodgeComponentTrace f sP hf p i
         (hodgePullback f (f ≫ sP) sP (𝟙 S) (Category.comp_id _).symm p i x) = e • x := by
-  let EP := hodgeComponentAbelianIso (X := P.toRingedSpace) (Scheme.Hom.deRhamAlgebras sP)
-    (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras sP)) p i i rfl
+  let EP := hodgeComponentAbelianIso (X := P.toRingedSpace) (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras sP)
+    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras sP)) p i i rfl
   obtain ⟨y, rfl⟩ : ∃ y, EP.hom.hom y = x := ⟨_, ConcreteCategory.congr_hom EP.inv_hom_id x⟩
   rw [← hodgeComponentAbelianIso_hodgePullback f (f ≫ sP) sP (𝟙 S) (Category.comp_id _).symm p
     i y]
   have h1 := ConcreteCategory.congr_hom (hodgeComponentAbelianIso (X := X.toRingedSpace)
-      (Scheme.Hom.deRhamAlgebras (f ≫ sP))
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ sP))) p i i
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ sP))
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ sP))) p i i
       rfl).hom_inv_id
     ((abelianEdgeMap.{u, u} f.base i).app _ ((abelianCohomology.{u, u} _ ⊤ i).map
       (formsAbelianPushforward f (f ≫ sP) sP (𝟙 S) (Category.comp_id _).symm p) y))
@@ -216,8 +216,8 @@ theorem exists_hodgeComponentTrace
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pushforward f).obj (_root_.SheafOfModules.unit X.ringCatSheaf)) e]
     (sX : X ⟶ S) (hcomm : f ≫ sP = sX ≫ 𝟙 S) (p i : ℕ) :
-    ∃ Θ : hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras sX) p (i : ℤ) →+
-        hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras sP) p (i : ℤ),
+    ∃ Θ : hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras sX) p (i : ℤ) →+
+        hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras sP) p (i : ℤ),
       ∀ x, Θ (hodgePullback f sX sP (𝟙 S) hcomm p i x) = e • x := by
   obtain rfl : sX = f ≫ sP := (Category.comp_id sX).symm.trans hcomm.symm
   refine ⟨hodgeComponentTrace f sP hf p i, fun x => ?_⟩
@@ -239,7 +239,7 @@ theorem injective_hodgePullback_of_isUnit
   obtain ⟨Θ, hΘ⟩ := exists_hodgeComponentTrace f sP hf e sX hcomm p i
   have hu : IsUnit (e : (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf
       ((TopCat.Sheaf.pullback CommRingCat.{u} sP.base).obj S.sheaf)).obj.obj (op ⊤)) := by
-    have h := he.map (Scheme.Hom.inverseImageGlobalSections sP).hom
+    have h := he.map (AlgebraicGeometry.Scheme.Hom.inverseImageGlobalSections sP).hom
     rw [map_natCast] at h
     exact h
   refine (injective_iff_map_eq_zero _).2 fun x hx => hu.smul_eq_zero.mp ?_

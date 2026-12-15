@@ -56,15 +56,17 @@ resulting covering sieve of the point witnesses local surjectivity.
 * [Stacks Project, Tag 0469](https://stacks.math.columbia.edu/tag/0469)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 042T.** An fppf covering of an algebraic space over `S` admits a refinement by a
 family of schemes which is again an fppf covering. -/
@@ -108,7 +110,7 @@ the spectrum of the residue field at that point, which lies in the site by
 `AlgebraicGeometry.BigFppfSite.residueField_spec_contains`. -/
 noncomputable def residueFieldValuedPoint (U : BigFppfOver B S hS)
     (x : (BigFppfOver.toScheme B S hS).obj U) : FieldValuedPoint B S hS (yoneda.obj U) :=
-  have hSpec : B.Contains (Spec (.of (((BigFppfOver.toScheme B S hS).obj U).residueField x))) :=
+  have hSpec : B.Contains (AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B S hS).obj U).residueField x))) :=
     B.residueField_spec_contains
       (show B.Contains ((BigFppfOver.toScheme B S hS).obj U) from U.left.property) x
   let π : B.inclusion.obj (B.obj hSpec) ⟶
@@ -132,7 +134,7 @@ theorem reprSchemePoint_residueFieldValuedPoint (U : BigFppfOver B S hS)
   simp only [reprSchemePoint, residueFieldValuedPoint, FieldValuedPoint.point]
   change (B.inclusion.map (B.inclusion.preimage _)).base _ = x
   rw [B.inclusion.map_preimage]
-  exact Scheme.fromSpecResidueField_apply x _
+  exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply x _
 
 /-- The identification of points is natural in the representing scheme. -/
 theorem reprSchemePointMap_pointsMap {U V : BigFppfOver B S hS} (f : U ⟶ V)
@@ -168,15 +170,15 @@ theorem yoneda_fppfCovering_mem_fppfPrecoverage
     (hf : IsFppfCovering B S hS (fun i => yoneda.obj (U i)) (fun i => yoneda.map (f i))) :
     (({ I₀ := I, X := fun i => U i, f := f } : PreZeroHypercover T).map
         (BigFppfOver.toScheme B S hS)).presieve₀ ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj T) := by
-  have hflat (i : I) : Flat ((BigFppfOver.toScheme B S hS).map (f i)) :=
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj T) := by
+  have hflat (i : I) : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (f i)) :=
     hf.flat i (U i) T (𝟙 _) (𝟙 _) (f i) (presheaf_etale_id B S hS (U i))
       (presheaf_etale_id B S hS T) (by simp)
   have hlfp (i : I) :
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (f i)) :=
+      AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (f i)) :=
     hf.locallyOfFinitePresentation i (U i) T (𝟙 _) (𝟙 _) (f i)
       (presheaf_etale_id B S hS (U i)) (presheaf_etale_id B S hS T) (by simp)
-  rw [Scheme.fppfPrecoverage, Scheme.presieve₀_mem_precoverage_iff]
+  rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
   refine ⟨fun x => ?_, fun i => ⟨hflat i, hlfp i⟩⟩
   obtain ⟨i, y, hy⟩ := exists_preimage_of_jointlySurjective_yoneda B S hS U T f
     hf.jointly_surjective x
@@ -251,7 +253,7 @@ theorem isLocallySurjective_coproductDesc_of_isFppfCovering
     exact hT
   let E : PreZeroHypercover U := ⟨I, T, q⟩
   let ES := (E.map (BigFppfOver.forget B S hS)).map B.inclusion
-  have hE : ES.presieve₀ ∈ Scheme.fppfPrecoverage (B.inclusion.obj U.left) := by
+  have hE : ES.presieve₀ ∈ AlgebraicGeometry.Scheme.fppfPrecoverage (B.inclusion.obj U.left) := by
     simpa [ES, E, PreZeroHypercover.map, BigFppfOver.toScheme] using
       yoneda_fppfCovering_mem_fppfPrecoverage B S hS T U q hT'
   obtain ⟨V, hV, hRef⟩ := exists_isCovering_refining_fppfCovering B U.left ES hE
@@ -358,3 +360,4 @@ theorem isLocallySurjective_of_surjective_flat_locallyOfFinitePresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

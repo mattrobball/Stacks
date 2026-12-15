@@ -113,19 +113,21 @@ conclusion at an index is an existence statement about a refinement of it.
   proof of the converse in 0G39. Essential constancy is Tag 05PU, Tag 05PV for systems.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u v' u'
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite EssentiallyConstantInd
+open _root_.CategoryTheory.Limits Opposite EssentiallyConstantInd
 
 /-! ### Generalities on essentially constant systems -/
 
 section EssConst
 
-variable {K : Type u} [Category.{v} K] {C : Type u'} [Category.{v'} C]
+variable {K : Type u} [CategoryTheory.Category.{v} K] {C : Type u'} [CategoryTheory.Category.{v'} C]
 
 /-- Essential constancy is transported along an isomorphism of functors. -/
 private theorem isEssentiallyConstant_of_natIso {M N : K ⥤ C} (e : M ≅ N)
@@ -157,7 +159,7 @@ end EssConst
 
 section ProObjects
 
-variable {J : Type u} [Category.{v} J] {𝒞 : Type u'} [Category.{v'} 𝒞] {A B : J ⥤ 𝒞}
+variable {J : Type u} [CategoryTheory.Category.{v} J] {𝒞 : Type u'} [CategoryTheory.Category.{v'} 𝒞] {A B : J ⥤ 𝒞}
 
 /-- An inverse system is *pro-zero* when every index admits an arrow along which the transition
 morphism vanishes: Stacks 05PU(2) written out, and the hypothesis of Stacks 0G3C. -/
@@ -177,16 +179,16 @@ private lemma HasProInverse.comp_left {α : A ⟶ B} {k j : J} {f : k ⟶ j}
     (h : HasProInverse α f) {k' : J} (p : k' ⟶ k) : HasProInverse α (p ≫ f) := by
   obtain ⟨s, h₁, h₂⟩ := h
   refine ⟨B.map p ≫ s, ?_, ?_⟩
-  · rw [← Category.assoc, ← α.naturality p, Category.assoc, h₁, ← A.map_comp]
-  · rw [Category.assoc, h₂, ← B.map_comp]
+  · rw [← CategoryTheory.Category.assoc, ← α.naturality p, CategoryTheory.Category.assoc, h₁, ← A.map_comp]
+  · rw [CategoryTheory.Category.assoc, h₂, ← B.map_comp]
 
 /-- Composing an arrow with a further transition preserves the existence of a pro-inverse. -/
 private lemma HasProInverse.comp_right {α : A ⟶ B} {k j : J} {f : k ⟶ j}
     (h : HasProInverse α f) {j' : J} (t : j ⟶ j') : HasProInverse α (f ≫ t) := by
   obtain ⟨s, h₁, h₂⟩ := h
   refine ⟨s ≫ A.map t, ?_, ?_⟩
-  · rw [← Category.assoc, h₁, ← A.map_comp]
-  · rw [Category.assoc, α.naturality t, ← Category.assoc, h₂, ← B.map_comp]
+  · rw [← CategoryTheory.Category.assoc, h₁, ← A.map_comp]
+  · rw [CategoryTheory.Category.assoc, α.naturality t, ← CategoryTheory.Category.assoc, h₂, ← B.map_comp]
 
 /-- In a degree where the two systems vanish, every arrow is a pro-inverse: the zero morphism. -/
 private lemma hasProInverse_of_isZero [HasZeroMorphisms 𝒞] {α : A ⟶ B} {k j : J} (f : k ⟶ j)
@@ -239,25 +241,25 @@ end ProObjects
 
 section EssentiallyConstant
 
-variable {J : Type u} [Category.{v} J]
+variable {J : Type u} [CategoryTheory.Category.{v} J]
 
 /-- A pro-zero inverse system is essentially constant, with value a zero object. -/
-private lemma isEssentiallyConstant_op_of_isProZero [IsCofiltered J] {𝒞 : Type u'}
-    [Category.{v'} 𝒞] [HasZeroMorphisms 𝒞] [HasZeroObject 𝒞] (M : J ⥤ 𝒞) (hM : IsProZero M) :
+private lemma isEssentiallyConstant_op_of_isProZero [CategoryTheory.IsCofiltered J] {𝒞 : Type u'}
+    [CategoryTheory.Category.{v'} 𝒞] [HasZeroMorphisms 𝒞] [HasZeroObject 𝒞] (M : J ⥤ 𝒞) (hM : IsProZero M) :
     IsEssentiallyConstantInd M.op := by
-  obtain ⟨j₀⟩ := IsCofiltered.nonempty (C := J)
+  obtain ⟨j₀⟩ := CategoryTheory.IsCofiltered.nonempty (C := J)
   obtain ⟨O, hO⟩ := ‹HasZeroObject 𝒞›.zero
   refine ⟨Cocone.mk (op O) { app := fun _ => 0, naturality := by intros; simp }, op j₀, 0, ?_, ?_⟩
   · simpa using ((IsZero.iff_id_eq_zero _).1 hO.op).symm
   · intro j
     obtain ⟨k₀, g, hg⟩ := hM j.unop
-    obtain ⟨W, p, q, -⟩ := IsCofilteredOrEmpty.cone_objs k₀ j₀
+    obtain ⟨W, p, q, -⟩ := CategoryTheory.IsCofilteredOrEmpty.cone_objs k₀ j₀
     refine ⟨op W, q.op, (p ≫ g).op, ?_⟩
     simp [hg]
 
 /-- A system all of whose objects are zero is essentially constant as a pro-object. -/
-private lemma isEssentiallyConstant_op_of_isZero [IsCofiltered J] {𝒞 : Type u'}
-    [Category.{v'} 𝒞] [HasZeroMorphisms 𝒞] [HasZeroObject 𝒞] {M : J ⥤ 𝒞}
+private lemma isEssentiallyConstant_op_of_isZero [CategoryTheory.IsCofiltered J] {𝒞 : Type u'}
+    [CategoryTheory.Category.{v'} 𝒞] [HasZeroMorphisms 𝒞] [HasZeroObject 𝒞] {M : J ⥤ 𝒞}
     (h : ∀ j, IsZero (M.obj j)) : IsEssentiallyConstantInd M.op :=
   isEssentiallyConstant_op_of_isProZero M fun j => ⟨j, 𝟙 j, (h j).eq_of_src _ _⟩
 
@@ -267,7 +269,7 @@ end EssentiallyConstant
 
 section Witnesses
 
-variable {J : Type u} [Category.{v} J] {D : Type u'} [Category.{v'} D]
+variable {J : Type u} [CategoryTheory.Category.{v} J] {D : Type u'} [CategoryTheory.Category.{v'} D]
 
 /-- The datum making a diagram `M : J ⥤ 𝒟` an essentially constant pro-object with value `X`:
 a cone with apex `X`, a retraction `M_n ⟶ X` of the leg at `n`, and the cofinality clause
@@ -293,13 +295,13 @@ variable {M : J ⥤ D} {X : D} {n : J}
 /-- A leg of the cone absorbs a transition morphism into `n` followed by the retraction. -/
 private theorem leg_comp_ret (w : Witness M X n) {W : D} {m : J} (f : m ⟶ n) (t : X ⟶ W) :
     w.leg m ≫ M.map f ≫ w.ret ≫ t = t := by
-  rw [← Category.assoc (w.leg m), w.leg_map f, ← Category.assoc, w.leg_ret, Category.id_comp]
+  rw [← CategoryTheory.Category.assoc (w.leg m), w.leg_map f, ← CategoryTheory.Category.assoc, w.leg_ret, CategoryTheory.Category.id_comp]
 
 /-- The comparison `Hom(X, W) ⟶ colim_j Hom(M_j, W)` is surjective, elementwise. -/
 private theorem surj (w : Witness M X n) (W : D) (j : J) (g : M.obj j ⟶ W) :
     ∃ (h : X ⟶ W) (k : J) (u : k ⟶ j) (v : k ⟶ n), M.map u ≫ g = M.map v ≫ w.ret ≫ h := by
   obtain ⟨k, u, v, hk⟩ := w.cofinal j
-  exact ⟨w.leg j ≫ g, k, u, v, by rw [hk]; simp only [Category.assoc]⟩
+  exact ⟨w.leg j ≫ g, k, u, v, by rw [hk]; simp only [CategoryTheory.Category.assoc]⟩
 
 /-- The comparison `Hom(X, W) ⟶ colim_j Hom(M_j, W)` is injective, elementwise. -/
 private theorem inj (w : Witness M X n) {W : D} {h h' : X ⟶ W} {k : J} (u v : k ⟶ n)
@@ -341,83 +343,83 @@ private theorem exists_witness {M : J ⥤ D} (h : IsEssentiallyConstantInd M.op)
     exact ⟨k.unop, u.unop, v.unop, by simpa using congrArg Quiver.Hom.unop hk⟩
 
 /-- The index of a `Witness` can be moved further down the cofiltered index category. -/
-private def transport [IsCofiltered J] (w : Witness M X n) {m : J} (g : m ⟶ n) :
+private def transport [CategoryTheory.IsCofiltered J] (w : Witness M X n) {m : J} (g : m ⟶ n) :
     Witness M X m where
   leg := w.leg
   leg_map := w.leg_map
   ret := M.map g ≫ w.ret
-  leg_ret := by rw [← Category.assoc, w.leg_map g, w.leg_ret]
+  leg_ret := by rw [← CategoryTheory.Category.assoc, w.leg_map g, w.leg_ret]
   cofinal j := by
     obtain ⟨k, u, v, hk⟩ := w.cofinal j
-    refine ⟨IsCofiltered.eq (IsCofiltered.minToLeft k m ≫ v) (IsCofiltered.minToRight k m ≫ g),
-      IsCofiltered.eqHom _ _ ≫ IsCofiltered.minToLeft k m ≫ u,
-      IsCofiltered.eqHom _ _ ≫ IsCofiltered.minToRight k m, ?_⟩
-    have he := IsCofiltered.eq_condition (IsCofiltered.minToLeft k m ≫ v)
-      (IsCofiltered.minToRight k m ≫ g)
-    calc M.map (IsCofiltered.eqHom _ _ ≫ IsCofiltered.minToLeft k m ≫ u)
-        = M.map (IsCofiltered.eqHom _ _ ≫ IsCofiltered.minToLeft k m) ≫ M.map u := by
-          simp only [Functor.map_comp, Category.assoc]
-      _ = M.map (IsCofiltered.eqHom _ _ ≫ IsCofiltered.minToLeft k m ≫ v) ≫ w.ret ≫ w.leg j := by
-          rw [hk]; simp only [Functor.map_comp, Category.assoc]
-      _ = M.map (IsCofiltered.eqHom _ _ ≫ IsCofiltered.minToRight k m ≫ g) ≫ w.ret ≫ w.leg j := by
+    refine ⟨CategoryTheory.IsCofiltered.eq (CategoryTheory.IsCofiltered.minToLeft k m ≫ v) (CategoryTheory.IsCofiltered.minToRight k m ≫ g),
+      CategoryTheory.IsCofiltered.eqHom _ _ ≫ CategoryTheory.IsCofiltered.minToLeft k m ≫ u,
+      CategoryTheory.IsCofiltered.eqHom _ _ ≫ CategoryTheory.IsCofiltered.minToRight k m, ?_⟩
+    have he := CategoryTheory.IsCofiltered.eq_condition (CategoryTheory.IsCofiltered.minToLeft k m ≫ v)
+      (CategoryTheory.IsCofiltered.minToRight k m ≫ g)
+    calc M.map (CategoryTheory.IsCofiltered.eqHom _ _ ≫ CategoryTheory.IsCofiltered.minToLeft k m ≫ u)
+        = M.map (CategoryTheory.IsCofiltered.eqHom _ _ ≫ CategoryTheory.IsCofiltered.minToLeft k m) ≫ M.map u := by
+          simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
+      _ = M.map (CategoryTheory.IsCofiltered.eqHom _ _ ≫ CategoryTheory.IsCofiltered.minToLeft k m ≫ v) ≫ w.ret ≫ w.leg j := by
+          rw [hk]; simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
+      _ = M.map (CategoryTheory.IsCofiltered.eqHom _ _ ≫ CategoryTheory.IsCofiltered.minToRight k m ≫ g) ≫ w.ret ≫ w.leg j := by
           rw [he]
-      _ = M.map (IsCofiltered.eqHom _ _ ≫ IsCofiltered.minToRight k m) ≫
+      _ = M.map (CategoryTheory.IsCofiltered.eqHom _ _ ≫ CategoryTheory.IsCofiltered.minToRight k m) ≫
             (M.map g ≫ w.ret) ≫ w.leg j := by
-          simp only [Functor.map_comp, Category.assoc]
+          simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
 
 /-- The image of a `Witness` under a functor. -/
-private def mapFunctor {E : Type*} [Category E] (w : Witness M X n) (F : D ⥤ E) :
+private def mapFunctor {E : Type*} [CategoryTheory.Category E] (w : Witness M X n) (F : D ⥤ E) :
     Witness (M ⋙ F) (F.obj X) n where
   leg j := F.map (w.leg j)
   leg_map u := by
-    dsimp only [Functor.comp_map]
+    dsimp only [CategoryTheory.Functor.comp_map]
     rw [← F.map_comp, w.leg_map]
   ret := F.map w.ret
   leg_ret := by rw [← F.map_comp, w.leg_ret, F.map_id]
   cofinal j := by
     obtain ⟨k, u, v, hk⟩ := w.cofinal j
     refine ⟨k, u, v, ?_⟩
-    dsimp only [Functor.comp_map]
+    dsimp only [CategoryTheory.Functor.comp_map]
     rw [show M.map u = M.map v ≫ w.ret ≫ w.leg j from hk, F.map_comp, F.map_comp]
 
 /-- Cofinality of a `Witness` read inside `Over n`. -/
-private theorem cofinal_over [IsCofiltered J] (w : Witness M X n) (j : Over n) :
-    ∃ (k : Over n) (u : k ⟶ j), M.map u.left = M.map k.hom ≫ w.ret ≫ w.leg j.left := by
+private theorem cofinal_over [CategoryTheory.IsCofiltered J] (w : Witness M X n) (j : CategoryTheory.Over n) :
+    ∃ (k : CategoryTheory.Over n) (u : k ⟶ j), M.map u.left = M.map k.hom ≫ w.ret ≫ w.leg j.left := by
   obtain ⟨k, u, v, hk⟩ := w.cofinal j.left
-  have he := IsCofiltered.eq_condition (u ≫ j.hom) v
-  refine ⟨Over.mk (IsCofiltered.eqHom (u ≫ j.hom) v ≫ u ≫ j.hom),
-    Over.homMk (IsCofiltered.eqHom (u ≫ j.hom) v ≫ u) (by simp), ?_⟩
-  have hh : (Over.mk (IsCofiltered.eqHom (u ≫ j.hom) v ≫ u ≫ j.hom)).hom =
-      IsCofiltered.eqHom (u ≫ j.hom) v ≫ v := by
-    simpa only [Over.mk_hom, Category.assoc] using he
+  have he := CategoryTheory.IsCofiltered.eq_condition (u ≫ j.hom) v
+  refine ⟨CategoryTheory.Over.mk (CategoryTheory.IsCofiltered.eqHom (u ≫ j.hom) v ≫ u ≫ j.hom),
+    CategoryTheory.Over.homMk (CategoryTheory.IsCofiltered.eqHom (u ≫ j.hom) v ≫ u) (by simp), ?_⟩
+  have hh : (CategoryTheory.Over.mk (CategoryTheory.IsCofiltered.eqHom (u ≫ j.hom) v ≫ u ≫ j.hom)).hom =
+      CategoryTheory.IsCofiltered.eqHom (u ≫ j.hom) v ≫ v := by
+    simpa only [CategoryTheory.Over.mk_hom, CategoryTheory.Category.assoc] using he
   rw [hh]
-  simp only [Over.homMk_left, Functor.map_comp, Category.assoc, hk]
+  simp only [CategoryTheory.Over.homMk_left, CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc, hk]
 
 /-- The cone on the diagram restricted to the indices `j ≥ n`, with apex the value `X`. -/
-private def restrictedCone (w : Witness M X n) : Cone (Over.forget n ⋙ M) where
+private def restrictedCone (w : Witness M X n) : Cone (CategoryTheory.Over.forget n ⋙ M) where
   pt := X
   π := { app := fun j => w.leg j.left
          naturality := fun j j' u => by
-          dsimp only [Functor.const_obj_obj, Functor.const_obj_map, Functor.comp_map,
-            Over.forget_map]
-          rw [Category.id_comp, w.leg_map u.left] }
+          dsimp only [CategoryTheory.Functor.const_obj_obj, CategoryTheory.Functor.const_obj_map, CategoryTheory.Functor.comp_map,
+            CategoryTheory.Over.forget_map]
+          rw [CategoryTheory.Category.id_comp, w.leg_map u.left] }
 
 /-- The cofinality clause of a `Witness`, read on the indices `j ≥ n`. -/
-private theorem cofinal_restricted [IsCofiltered J] (w : Witness M X n) (j : Over n) :
-    ∃ (k : Over n) (u : k ⟶ j) (v : k ⟶ Over.mk (𝟙 n)),
-      (Over.forget n ⋙ M).map u = (Over.forget n ⋙ M).map v ≫ w.ret ≫ w.leg j.left := by
+private theorem cofinal_restricted [CategoryTheory.IsCofiltered J] (w : Witness M X n) (j : CategoryTheory.Over n) :
+    ∃ (k : CategoryTheory.Over n) (u : k ⟶ j) (v : k ⟶ CategoryTheory.Over.mk (𝟙 n)),
+      (CategoryTheory.Over.forget n ⋙ M).map u = (CategoryTheory.Over.forget n ⋙ M).map v ≫ w.ret ≫ w.leg j.left := by
   obtain ⟨k, u, hk⟩ := w.cofinal_over j
-  exact ⟨k, u, Over.homMk k.hom (by simp), hk⟩
+  exact ⟨k, u, CategoryTheory.Over.homMk k.hom (by simp), hk⟩
 
 /-- The restricted cone is a limit cone: uniqueness comes from the retraction at `n`, and the
 factorisation from the cofinality clause. -/
-private noncomputable def isLimitRestrictedCone [IsCofiltered J] (w : Witness M X n) :
+private noncomputable def isLimitRestrictedCone [CategoryTheory.IsCofiltered J] (w : Witness M X n) :
     IsLimit (restrictedCone w) :=
-  isLimitOfSplitLegOfCofinal (k₀ := Over.mk (𝟙 n)) _ w.ret w.leg_ret w.cofinal_restricted
+  isLimitOfSplitLegOfCofinal (k₀ := CategoryTheory.Over.mk (𝟙 n)) _ w.ret w.leg_ret w.cofinal_restricted
 
 /-- Conversely, elementwise bijectivity of `Hom(X, W) ⟶ colim_j Hom(M_j, W)` rebuilds the
 essential-constancy datum, with the given morphism as retraction. -/
-private theorem exists_witness_of_hom_bijective [IsCofiltered J] {M : J ⥤ D} {X : D} {n : J}
+private theorem exists_witness_of_hom_bijective [CategoryTheory.IsCofiltered J] {M : J ⥤ D} {X : D} {n : J}
     (s : M.obj n ⟶ X)
     (hsurj : ∀ (W : D) (j : J) (g : M.obj j ⟶ W), ∃ (h : X ⟶ W) (k : J) (u : k ⟶ j) (v : k ⟶ n),
       M.map u ≫ g = M.map v ≫ s ≫ h)
@@ -434,16 +436,16 @@ private theorem exists_witness_of_hom_bijective [IsCofiltered J] {M : J ⥤ D} {
       (∃ (k' : J) (u' : k' ⟶ j) (v' : k' ⟶ n), M.map u' = M.map v' ≫ s ≫ h) →
       (∃ (k' : J) (u' : k' ⟶ j) (v' : k' ⟶ n), M.map u' = M.map v' ≫ s ≫ h') → h = h' := by
     rintro j h h' ⟨k₁, u₁, v₁, h₁⟩ ⟨k₂, u₂, v₂, h₂⟩
-    obtain ⟨e, w₀, hw₀⟩ : ∃ (e : J) (w₀ : e ⟶ IsCofiltered.min k₁ k₂),
-        w₀ ≫ IsCofiltered.minToLeft k₁ k₂ ≫ u₁ = w₀ ≫ IsCofiltered.minToRight k₁ k₂ ≫ u₂ :=
-      IsCofilteredOrEmpty.cone_maps _ _
-    refine hinj _ h h' e (w₀ ≫ IsCofiltered.minToLeft k₁ k₂ ≫ v₁)
-      (w₀ ≫ IsCofiltered.minToRight k₁ k₂ ≫ v₂) ?_
-    have key : M.map (w₀ ≫ IsCofiltered.minToLeft k₁ k₂ ≫ u₁)
-        = M.map (w₀ ≫ IsCofiltered.minToRight k₁ k₂ ≫ u₂) := by rw [hw₀]
-    simp only [Functor.map_comp] at key
+    obtain ⟨e, w₀, hw₀⟩ : ∃ (e : J) (w₀ : e ⟶ CategoryTheory.IsCofiltered.min k₁ k₂),
+        w₀ ≫ CategoryTheory.IsCofiltered.minToLeft k₁ k₂ ≫ u₁ = w₀ ≫ CategoryTheory.IsCofiltered.minToRight k₁ k₂ ≫ u₂ :=
+      CategoryTheory.IsCofilteredOrEmpty.cone_maps _ _
+    refine hinj _ h h' e (w₀ ≫ CategoryTheory.IsCofiltered.minToLeft k₁ k₂ ≫ v₁)
+      (w₀ ≫ CategoryTheory.IsCofiltered.minToRight k₁ k₂ ≫ v₂) ?_
+    have key : M.map (w₀ ≫ CategoryTheory.IsCofiltered.minToLeft k₁ k₂ ≫ u₁)
+        = M.map (w₀ ≫ CategoryTheory.IsCofiltered.minToRight k₁ k₂ ≫ u₂) := by rw [hw₀]
+    simp only [CategoryTheory.Functor.map_comp] at key
     rw [h₁, h₂] at key
-    simp only [Functor.map_comp, Category.assoc] at key ⊢
+    simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc] at key ⊢
     exact key
   refine ⟨{ leg := leg
             leg_map := ?_
@@ -452,10 +454,10 @@ private theorem exists_witness_of_hom_bijective [IsCofiltered J] {M : J ⥤ D} {
             cofinal := ?_ }, rfl⟩
   · intro j j' w'
     refine uniq j (leg j' ≫ M.map w') (leg j) ⟨k j', u j' ≫ w', v j', ?_⟩ ⟨k j, u j, v j, hleg j⟩
-    rw [M.map_comp, hleg j', Category.assoc, Category.assoc]
+    rw [M.map_comp, hleg j', CategoryTheory.Category.assoc, CategoryTheory.Category.assoc]
   · refine hinj _ (leg n ≫ s) (𝟙 X) _ (v n) (u n) ?_
-    rw [Category.comp_id, hleg n]
-    simp only [Category.assoc]
+    rw [CategoryTheory.Category.comp_id, hleg n]
+    simp only [CategoryTheory.Category.assoc]
   · intro j
     exact ⟨k j, u j, v j, hleg j⟩
 
@@ -464,6 +466,7 @@ end Witness
 end Witnesses
 
 namespace Pretriangulated
+open scoped _root_.CategoryTheory.Pretriangulated
 
 /-! ## Stacks 0G39: splitting off the constant part
 
@@ -471,39 +474,39 @@ namespace Pretriangulated
 
 section Preadditive
 
-variable {C : Type*} [Category C] [Preadditive C] {A X Z : C} {r : A ⟶ X} {s : X ⟶ A}
+variable {C : Type*} [CategoryTheory.Category C] [CategoryTheory.Preadditive C] {A X Z : C} {r : A ⟶ X} {s : X ⟶ A}
   {i : Z ⟶ A} {e : A ⟶ Z}
 
 /-- A morphism into `A` that the retraction `r` kills is fixed by the complementary idempotent
 `e ≫ i = 𝟙 A - r ≫ s`. -/
 private lemma comp_complement (hei : e ≫ i = 𝟙 A - r ≫ s) {W : C} {g : W ⟶ A}
     (hg : g ≫ r = 0) : g ≫ e ≫ i = g := by
-  rw [hei, Preadditive.comp_sub, Category.comp_id, ← Category.assoc, hg, zero_comp, sub_zero]
+  rw [hei, CategoryTheory.Preadditive.comp_sub, CategoryTheory.Category.comp_id, ← CategoryTheory.Category.assoc, hg, zero_comp, sub_zero]
 
 /-- Dually, a morphism out of `A` that kills the section `s` is fixed by the complementary
 idempotent `e ≫ i = 𝟙 A - r ≫ s`. -/
 private lemma complement_comp (hei : e ≫ i = 𝟙 A - r ≫ s) {W : C} {g : A ⟶ W}
     (hg : s ≫ g = 0) : (e ≫ i) ≫ g = g := by
-  rw [hei, Preadditive.sub_comp, Category.id_comp, Category.assoc, hg, comp_zero, sub_zero]
+  rw [hei, CategoryTheory.Preadditive.sub_comp, CategoryTheory.Category.id_comp, CategoryTheory.Category.assoc, hg, comp_zero, sub_zero]
 
 /-- The inclusion of the complement is killed by the retraction. -/
 private lemma complement_comp_retraction (hsr : s ≫ r = 𝟙 X) (hie : i ≫ e = 𝟙 Z)
     (hei : e ≫ i = 𝟙 A - r ≫ s) : i ≫ r = 0 := by
   have h : (e ≫ i) ≫ r = 0 := by
-    rw [hei, Preadditive.sub_comp, Category.id_comp, Category.assoc, hsr, Category.comp_id,
+    rw [hei, CategoryTheory.Preadditive.sub_comp, CategoryTheory.Category.id_comp, CategoryTheory.Category.assoc, hsr, CategoryTheory.Category.comp_id,
       sub_self]
   calc i ≫ r = i ≫ (e ≫ i) ≫ r := by
-        rw [← Category.assoc, ← Category.assoc, hie, Category.id_comp]
+        rw [← CategoryTheory.Category.assoc, ← CategoryTheory.Category.assoc, hie, CategoryTheory.Category.id_comp]
     _ = 0 := by rw [h, comp_zero]
 
 /-- The section of the retract is killed by the projection to the complement. -/
 private lemma section_comp_projection (hsr : s ≫ r = 𝟙 X) (hie : i ≫ e = 𝟙 Z)
     (hei : e ≫ i = 𝟙 A - r ≫ s) : s ≫ e = 0 := by
   have h : s ≫ e ≫ i = 0 := by
-    rw [hei, Preadditive.comp_sub, Category.comp_id, ← Category.assoc, hsr, Category.id_comp,
+    rw [hei, CategoryTheory.Preadditive.comp_sub, CategoryTheory.Category.comp_id, ← CategoryTheory.Category.assoc, hsr, CategoryTheory.Category.id_comp,
       sub_self]
   calc s ≫ e = (s ≫ e ≫ i) ≫ e := by
-        rw [Category.assoc, Category.assoc, hie, Category.comp_id]
+        rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, hie, CategoryTheory.Category.comp_id]
     _ = 0 := by rw [h, zero_comp]
 
 /-- A retract `s, r` of `X` in `A` whose complementary idempotent splits as `i, e` exhibits `A`
@@ -530,8 +533,8 @@ private lemma exists_total_of_iso_biprod [HasBinaryBiproduct X Z] (ε : A ≅ X 
       s ≫ r = 𝟙 X ∧ i ≫ e = 𝟙 Z ∧ r ≫ s + e ≫ i = 𝟙 A := by
   refine ⟨ε.hom ≫ biprod.fst, biprod.inl ≫ ε.inv, ε.hom ≫ biprod.snd, biprod.inr ≫ ε.inv,
     by simp, by simp, ?_⟩
-  rw [Category.assoc, Category.assoc, ← Category.assoc biprod.fst, ← Category.assoc biprod.snd,
-    ← Preadditive.comp_add, ← Preadditive.add_comp, biprod.total, Category.id_comp, ε.hom_inv_id]
+  rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, ← CategoryTheory.Category.assoc biprod.fst, ← CategoryTheory.Category.assoc biprod.snd,
+    ← CategoryTheory.Preadditive.comp_add, ← CategoryTheory.Preadditive.add_comp, biprod.total, CategoryTheory.Category.id_comp, ε.hom_inv_id]
 
 end Preadditive
 
@@ -539,7 +542,7 @@ end Preadditive
 
 section Decomposition
 
-variable {K : Type*} [Category K] {C : Type*} [Category C] [Preadditive C] {F G Z : K ⥤ C}
+variable {K : Type*} [CategoryTheory.Category K] {C : Type*} [CategoryTheory.Category C] [CategoryTheory.Preadditive C] {F G Z : K ⥤ C}
 
 /-- **The observation both directions of Stacks 0G39 rest on.** Let a diagram `F` decompose as
 `G ⊞ Z`, recorded by structure morphisms `R, S, π, ι` with `ι ≫ π = 𝟙 Z` and the total identity
@@ -553,22 +556,22 @@ private lemma complement_map_eq_zero_iff (R : F ⟶ G) (S : G ⟶ F) (π : F ⟶
     Z.map u = 0 ↔ F.map u = R.app j' ≫ G.map u ≫ S.app j := by
   have key : F.map u = R.app j' ≫ G.map u ≫ S.app j + π.app j' ≫ Z.map u ≫ ι.app j := by
     have h : R.app j' ≫ S.app j' + π.app j' ≫ ι.app j' = 𝟙 (F.obj j') := by
-      simpa using NatTrans.congr_app htotal j'
+      simpa using CategoryTheory.NatTrans.congr_app htotal j'
     calc F.map u = (R.app j' ≫ S.app j' + π.app j' ≫ ι.app j') ≫ F.map u := by
-          rw [h, Category.id_comp]
+          rw [h, CategoryTheory.Category.id_comp]
       _ = R.app j' ≫ S.app j' ≫ F.map u + π.app j' ≫ ι.app j' ≫ F.map u := by
-          simp only [Preadditive.add_comp, Category.assoc]
+          simp only [CategoryTheory.Preadditive.add_comp, CategoryTheory.Category.assoc]
       _ = _ := by rw [← S.naturality u, ← ι.naturality u]
   refine ⟨fun hu => by rw [key, hu, zero_comp, comp_zero, add_zero], fun hu => ?_⟩
-  have h1 : ι.app j' ≫ π.app j' = 𝟙 (Z.obj j') := by simpa using NatTrans.congr_app hιπ j'
-  have h2 : ι.app j ≫ π.app j = 𝟙 (Z.obj j) := by simpa using NatTrans.congr_app hιπ j
+  have h1 : ι.app j' ≫ π.app j' = 𝟙 (Z.obj j') := by simpa using CategoryTheory.NatTrans.congr_app hιπ j'
+  have h2 : ι.app j ≫ π.app j = 𝟙 (Z.obj j) := by simpa using CategoryTheory.NatTrans.congr_app hιπ j
   have h0 : π.app j' ≫ Z.map u ≫ ι.app j = 0 := by
     refine add_left_cancel (a := R.app j' ≫ G.map u ≫ S.app j) ?_
     rw [add_zero]
     exact key.symm.trans hu
   calc Z.map u = (ι.app j' ≫ π.app j') ≫ Z.map u ≫ (ι.app j ≫ π.app j) := by
-        rw [h1, h2, Category.id_comp, Category.comp_id]
-    _ = ι.app j' ≫ (π.app j' ≫ Z.map u ≫ ι.app j) ≫ π.app j := by simp only [Category.assoc]
+        rw [h1, h2, CategoryTheory.Category.id_comp, CategoryTheory.Category.comp_id]
+    _ = ι.app j' ≫ (π.app j' ≫ Z.map u ≫ ι.app j) ≫ π.app j := by simp only [CategoryTheory.Category.assoc]
     _ = 0 := by rw [h0, zero_comp, comp_zero]
 
 end Decomposition
@@ -577,8 +580,8 @@ end Decomposition
 
 section Idempotents
 
-variable {D : Type u'} [Category.{v'} D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
+variable {D : Type u'} [CategoryTheory.Category.{v'} D] [CategoryTheory.Preadditive D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D]
 
 /-- In a pre-triangulated category a morphism `r` with a section `s` has a complement: the
 complementary idempotent `𝟙 A - r ≫ s` splits. The complement is the first term `Z` of a
@@ -592,12 +595,12 @@ splitting is then Mathlib's `CategoryTheory.Pretriangulated.binaryBiproductData`
 private lemma exists_complement_of_section {A X : D} (r : A ⟶ X) (s : X ⟶ A)
     (hsr : s ≫ r = 𝟙 X) :
     ∃ (Z : D) (i : Z ⟶ A) (e : A ⟶ Z), i ≫ e = 𝟙 Z ∧ e ≫ i = 𝟙 A - r ≫ s := by
-  obtain ⟨Z, i, h, hT⟩ := distinguished_cocone_triangle₁ r
-  have hrh : r ≫ h = 0 := comp_distTriang_mor_zero₂₃ _ hT
-  have hh : h = 0 := by rw [← Category.id_comp h, ← hsr, Category.assoc, hrh, comp_zero]
-  obtain ⟨e, he⟩ := Triangle.coyoneda_exact₂ _ hT (𝟙 A - r ≫ s) (by simp [hsr])
-  rw [Triangle.mk_mor₁] at he
-  exact ⟨Z, i, e, (binaryBiproductData _ hT hh s hsr e
+  obtain ⟨Z, i, h, hT⟩ := CategoryTheory.Pretriangulated.distinguished_cocone_triangle₁ r
+  have hrh : r ≫ h = 0 := CategoryTheory.Pretriangulated.comp_distTriang_mor_zero₂₃ _ hT
+  have hh : h = 0 := by rw [← CategoryTheory.Category.id_comp h, ← hsr, CategoryTheory.Category.assoc, hrh, comp_zero]
+  obtain ⟨e, he⟩ := CategoryTheory.Pretriangulated.Triangle.coyoneda_exact₂ _ hT (𝟙 A - r ≫ s) (by simp [hsr])
+  rw [CategoryTheory.Pretriangulated.Triangle.mk_mor₁] at he
+  exact ⟨Z, i, e, (CategoryTheory.Pretriangulated.binaryBiproductData _ hT hh s hsr e
     (by change e ≫ i + r ≫ s = 𝟙 A; rw [← he]; abel)).bicone.inl_fst, he.symm⟩
 
 /-- **The hard part of Stacks 0G39.** A retract of a diagram in a pre-triangulated category
@@ -609,12 +612,12 @@ The complement is `j ↦ Z_j` for a pointwise complement `Z_j` from `exists_comp
 with transition morphisms `i_j ≫ F.map u ≫ e_{j'}`; that this is a functor and that `i` and `e`
 are natural are the two halves of the absorption principle `comp_complement`,
 `complement_comp`. -/
-private lemma exists_iso_biprod_of_natTrans_section {K : Type*} [Category K] {F G : K ⥤ D}
+private lemma exists_iso_biprod_of_natTrans_section {K : Type*} [CategoryTheory.Category K] {F G : K ⥤ D}
     (R : F ⟶ G) (S : G ⟶ F) (hSR : S ≫ R = 𝟙 G) :
     ∃ (Z : K ⥤ D) (_ : F ≅ G ⊞ Z), ∀ ⦃j' j : K⦄ (u : j' ⟶ j),
       F.map u = R.app j' ≫ G.map u ≫ S.app j → Z.map u = 0 := by
   have hSR' : ∀ j : K, S.app j ≫ R.app j = 𝟙 (G.obj j) := fun j => by
-    simpa using NatTrans.congr_app hSR j
+    simpa using CategoryTheory.NatTrans.congr_app hSR j
   choose Zo ii ee hie hei using
     fun j : K => exists_complement_of_section (R.app j) (S.app j) (hSR' j)
   have hir : ∀ j : K, ii j ≫ R.app j = 0 := fun j =>
@@ -623,13 +626,13 @@ private lemma exists_iso_biprod_of_natTrans_section {K : Type*} [Category K] {F 
     section_comp_projection (hSR' j) (hie j) (hei j)
   have habs : ∀ {j j' : K} (u : j ⟶ j'), ii j ≫ F.map u ≫ ee j' ≫ ii j' = ii j ≫ F.map u := by
     intro j j' u
-    rw [← Category.assoc]
+    rw [← CategoryTheory.Category.assoc]
     exact comp_complement (hei j') (by
-      rw [Category.assoc, R.naturality u, ← Category.assoc, hir j, zero_comp])
+      rw [CategoryTheory.Category.assoc, R.naturality u, ← CategoryTheory.Category.assoc, hir j, zero_comp])
   have habs' : ∀ {j j' : K} (u : j ⟶ j'),
       (ee j ≫ ii j) ≫ F.map u ≫ ee j' = F.map u ≫ ee j' := fun {j j'} u =>
     complement_comp (hei j) (by
-      rw [← Category.assoc, ← S.naturality u, Category.assoc, hse j', comp_zero])
+      rw [← CategoryTheory.Category.assoc, ← S.naturality u, CategoryTheory.Category.assoc, hse j', comp_zero])
   let Z : K ⥤ D :=
     { obj := Zo
       map := fun {j j'} u => ii j ≫ F.map u ≫ ee j'
@@ -644,20 +647,20 @@ private lemma exists_iso_biprod_of_natTrans_section {K : Type*} [Category K] {F 
     { app := ii
       naturality := fun j j' u => by
         change (ii j ≫ F.map u ≫ ee j') ≫ ii j' = ii j ≫ F.map u
-        simp only [Category.assoc]
+        simp only [CategoryTheory.Category.assoc]
         exact habs u }
   let π : F ⟶ Z :=
     { app := ee
       naturality := fun j j' u => by
         change F.map u ≫ ee j' = ee j ≫ ii j ≫ F.map u ≫ ee j'
-        rw [← Category.assoc (ee j) (ii j), habs' u] }
+        rw [← CategoryTheory.Category.assoc (ee j) (ii j), habs' u] }
   have hιπ : ι ≫ π = 𝟙 Z := by
     ext j
     exact hie j
   have hπι : π ≫ ι = 𝟙 F - R ≫ S := by
     ext j
     change ee j ≫ ii j = (𝟙 F - R ≫ S).app j
-    rw [NatTrans.app_sub]
+    rw [CategoryTheory.NatTrans.app_sub]
     simpa using hei j
   exact ⟨Z, isoBiprodOfComplement R S ι π hSR hιπ hπι,
     fun _ _ u => (complement_map_eq_zero_iff R S π ι hιπ (by rw [hπι]; abel) u).2⟩
@@ -668,31 +671,31 @@ end Idempotents
 
 section Main
 
-variable {J : Type u} [Category.{v} J] {D : Type u'} [Category.{v'} D]
-  [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
+variable {J : Type u} [CategoryTheory.Category.{v} J] {D : Type u'} [CategoryTheory.Category.{v'} D]
+  [CategoryTheory.Preadditive D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D]
 
 /-- A diagram which is a constant diagram plus an essentially zero one is essentially constant
 as a pro-object: the legs of the constant summand form a cone, its projections retract them, and
 the cofinality clause is `complement_map_eq_zero_iff` read left to right. -/
-private lemma isEssentiallyConstant_op_of_iso_const_biprod {K : Type*} [Category K]
-    [IsCofiltered K] {F : K ⥤ D} {X : D} {Z : K ⥤ D}
-    (ε : F ≅ (Functor.const K).obj X ⊞ Z)
+private lemma isEssentiallyConstant_op_of_iso_const_biprod {K : Type*} [CategoryTheory.Category K]
+    [CategoryTheory.IsCofiltered K] {F : K ⥤ D} {X : D} {Z : K ⥤ D}
+    (ε : F ≅ (CategoryTheory.Functor.const K).obj X ⊞ Z)
     (hZ : ∀ j : K, ∃ (j' : K) (u : j' ⟶ j), Z.map u = 0) : IsEssentiallyConstantInd F.op := by
   obtain ⟨R, S, π, ι, hSR, hιπ, htotal⟩ := exists_total_of_iso_biprod ε
-  obtain ⟨k₀⟩ := IsCofiltered.nonempty (C := K)
+  obtain ⟨k₀⟩ := CategoryTheory.IsCofiltered.nonempty (C := K)
   refine Witness.isEssentiallyConstant
     { leg := S.app
       leg_map := fun u => (Cone.mk X S).w u
       ret := R.app k₀
-      leg_ret := NatTrans.congr_app hSR k₀
+      leg_ret := CategoryTheory.NatTrans.congr_app hSR k₀
       cofinal := fun j => ?_ }
   obtain ⟨j', u, hu⟩ := hZ j
-  refine ⟨IsCofiltered.min j' k₀, IsCofiltered.minToLeft j' k₀ ≫ u,
-    IsCofiltered.minToRight j' k₀, ?_⟩
-  have h0 : Z.map (IsCofiltered.minToLeft j' k₀ ≫ u) = 0 := by rw [Z.map_comp, hu, comp_zero]
+  refine ⟨CategoryTheory.IsCofiltered.min j' k₀, CategoryTheory.IsCofiltered.minToLeft j' k₀ ≫ u,
+    CategoryTheory.IsCofiltered.minToRight j' k₀, ?_⟩
+  have h0 : Z.map (CategoryTheory.IsCofiltered.minToLeft j' k₀ ≫ u) = 0 := by rw [Z.map_comp, hu, comp_zero]
   rw [(complement_map_eq_zero_iff R S π ι hιπ htotal _).1 h0]
-  simp [← Category.assoc, R.naturality]
+  simp [← CategoryTheory.Category.assoc, R.naturality]
 
 /-- The forward direction of Stacks 0G39: a `Witness` for essential constancy of the pro-object
 `(A_j)` splits the restricted system `Over.forget i ⋙ A` as the constant system on the value
@@ -702,34 +705,34 @@ The retract of the restricted system is `S.app j = w.leg j.left` with retraction
 `R.app j = A.map j.hom ≫ w.ret`, and the vanishing clause is what the cofinality clause of the
 `Witness` feeds to `exists_iso_biprod_of_natTrans_section`, after equalizing `u ≫ j.hom` with `v`
 so that the transition morphism lives over `i`. -/
-private lemma exists_iso_const_biprod_of_witness [IsCofiltered J] (A : J ⥤ D) {X : D} {i : J}
+private lemma exists_iso_const_biprod_of_witness [CategoryTheory.IsCofiltered J] (A : J ⥤ D) {X : D} {i : J}
     (w : Witness A X i) :
-    ∃ (Z : Over i ⥤ D) (_ : Over.forget i ⋙ A ≅ (Functor.const (Over i)).obj X ⊞ Z),
-      ∀ j : Over i, ∃ (j' : Over i) (u : j' ⟶ j), Z.map u = 0 := by
-  let F : Over i ⥤ D := Over.forget i ⋙ A
-  let G : Over i ⥤ D := (Functor.const (Over i)).obj X
+    ∃ (Z : CategoryTheory.Over i ⥤ D) (_ : CategoryTheory.Over.forget i ⋙ A ≅ (CategoryTheory.Functor.const (CategoryTheory.Over i)).obj X ⊞ Z),
+      ∀ j : CategoryTheory.Over i, ∃ (j' : CategoryTheory.Over i) (u : j' ⟶ j), Z.map u = 0 := by
+  let F : CategoryTheory.Over i ⥤ D := CategoryTheory.Over.forget i ⋙ A
+  let G : CategoryTheory.Over i ⥤ D := (CategoryTheory.Functor.const (CategoryTheory.Over i)).obj X
   let R : F ⟶ G :=
     { app := fun j => A.map j.hom ≫ w.ret
       naturality := fun j j' u => by
         change A.map u.left ≫ A.map j'.hom ≫ w.ret = (A.map j.hom ≫ w.ret) ≫ 𝟙 X
-        rw [Category.comp_id, ← Category.assoc, ← A.map_comp, Over.w] }
+        rw [CategoryTheory.Category.comp_id, ← CategoryTheory.Category.assoc, ← A.map_comp, CategoryTheory.Over.w] }
   let S : G ⟶ F :=
     { app := fun j => w.leg j.left
       naturality := fun j j' u => by
         change 𝟙 X ≫ w.leg j'.left = w.leg j.left ≫ A.map u.left
-        rw [Category.id_comp, w.leg_map u.left] }
+        rw [CategoryTheory.Category.id_comp, w.leg_map u.left] }
   have hSR : S ≫ R = 𝟙 G := by
     ext j
     change w.leg j.left ≫ A.map j.hom ≫ w.ret = 𝟙 X
-    rw [← Category.assoc, w.leg_map, w.leg_ret]
+    rw [← CategoryTheory.Category.assoc, w.leg_map, w.leg_ret]
   obtain ⟨Z, ε, hvan⟩ := exists_iso_biprod_of_natTrans_section R S hSR
   refine ⟨Z, ε, fun j => ?_⟩
   obtain ⟨k, u, v, huv⟩ := w.cofinal j.left
-  obtain ⟨m, p, hp⟩ := IsCofilteredOrEmpty.cone_maps (u ≫ j.hom) v
-  refine ⟨Over.mk (p ≫ v), Over.homMk (p ≫ u) (by simpa using hp), hvan _ ?_⟩
+  obtain ⟨m, p, hp⟩ := CategoryTheory.IsCofilteredOrEmpty.cone_maps (u ≫ j.hom) v
+  refine ⟨CategoryTheory.Over.mk (p ≫ v), CategoryTheory.Over.homMk (p ≫ u) (by simpa using hp), hvan _ ?_⟩
   change A.map (p ≫ u) = (A.map (p ≫ v) ≫ w.ret) ≫ 𝟙 X ≫ w.leg j.left
-  rw [A.map_comp, A.map_comp, huv, Category.id_comp]
-  simp only [Category.assoc]
+  rw [A.map_comp, A.map_comp, huv, CategoryTheory.Category.id_comp]
+  simp only [CategoryTheory.Category.assoc]
 
 /-- **Stacks 0G39**. An inverse system `A : J ⥤ 𝒟` in a pre-triangulated category, indexed by a
 cofiltered category `J`, is essentially constant as a pro-object (Stacks 05PU for `A.op`) if and
@@ -742,16 +745,16 @@ indices `j ≥ i` such that
 
 The value of the essentially constant system is then `X`. -/
 @[stacks 0G39]
-public theorem isEssentiallyConstant_op_iff_exists_iso_const_biprod [IsCofiltered J] (A : J ⥤ D) :
+public theorem isEssentiallyConstant_op_iff_exists_iso_const_biprod [CategoryTheory.IsCofiltered J] (A : J ⥤ D) :
     IsEssentiallyConstantInd A.op ↔
-      ∃ (i : J) (X : D) (Z : Over i ⥤ D)
-        (_ : Over.forget i ⋙ A ≅ (Functor.const (Over i)).obj X ⊞ Z),
-        ∀ j : Over i, ∃ (j' : Over i) (u : j' ⟶ j), Z.map u = 0 := by
+      ∃ (i : J) (X : D) (Z : CategoryTheory.Over i ⥤ D)
+        (_ : CategoryTheory.Over.forget i ⋙ A ≅ (CategoryTheory.Functor.const (CategoryTheory.Over i)).obj X ⊞ Z),
+        ∀ j : CategoryTheory.Over i, ∃ (j' : CategoryTheory.Over i) (u : j' ⟶ j), Z.map u = 0 := by
   refine ⟨fun h => ?_, fun ⟨i, X, Z, ε, hZ⟩ => ?_⟩
   · obtain ⟨X, i, ⟨w⟩⟩ := Witness.exists_witness h
     obtain ⟨Z, ε, hZ⟩ := exists_iso_const_biprod_of_witness A w
     exact ⟨i, X, Z, ε, hZ⟩
-  · exact essentiallyConstant_of_comp_final (Over.forget i).op A.op
+  · exact essentiallyConstant_of_comp_final (CategoryTheory.Over.forget i).op A.op
       (isEssentiallyConstant_op_of_iso_const_biprod ε hZ)
 
 end Main
@@ -762,29 +765,29 @@ end Main
 
 section Squares
 
-variable {D : Type u'} [Category.{v'} D] [HasShift D ℤ]
+variable {D : Type u'} [CategoryTheory.Category.{v'} D] [CategoryTheory.HasShift D ℤ]
 
 /-- The connecting morphism of a triangle read through a morphism of triangles whose third
 component is split by an idempotent `rC ≫ lC` of the target's third term: this is the
 compatibility that makes the value triangle of an inverse system receive a morphism from one of
 its terms. -/
-private theorem mor₃_comp_shift_map_of_idem {X Y : Triangle D} (ψ : X ⟶ Y) {A C : D}
+private theorem mor₃_comp_shift_map_of_idem {X Y : CategoryTheory.Pretriangulated.Triangle D} (ψ : X ⟶ Y) {A C : D}
     (rA : Y.obj₁ ⟶ A) (rC : Y.obj₃ ⟶ C) (lC : C ⟶ Y.obj₃)
     (h : ψ.hom₃ ≫ rC ≫ lC = ψ.hom₃) :
     X.mor₃ ≫ (ψ.hom₁ ≫ rA)⟦(1 : ℤ)⟧' = (ψ.hom₃ ≫ rC) ≫ lC ≫ Y.mor₃ ≫ rA⟦(1 : ℤ)⟧' :=
   calc X.mor₃ ≫ (ψ.hom₁ ≫ rA)⟦(1 : ℤ)⟧'
-      = X.mor₃ ≫ ψ.hom₁⟦(1 : ℤ)⟧' ≫ rA⟦(1 : ℤ)⟧' := by rw [Functor.map_comp]
+      = X.mor₃ ≫ ψ.hom₁⟦(1 : ℤ)⟧' ≫ rA⟦(1 : ℤ)⟧' := by rw [CategoryTheory.Functor.map_comp]
     _ = ψ.hom₃ ≫ Y.mor₃ ≫ rA⟦(1 : ℤ)⟧' := ψ.comm₃_assoc _
     _ = (ψ.hom₃ ≫ rC ≫ lC) ≫ Y.mor₃ ≫ rA⟦(1 : ℤ)⟧' := by rw [h]
-    _ = (ψ.hom₃ ≫ rC) ≫ lC ≫ Y.mor₃ ≫ rA⟦(1 : ℤ)⟧' := by simp only [Category.assoc]
+    _ = (ψ.hom₃ ≫ rC) ≫ lC ≫ Y.mor₃ ≫ rA⟦(1 : ℤ)⟧' := by simp only [CategoryTheory.Category.assoc]
 
 end Squares
 
 section Triangles
 
-variable {J : Type u} [Category.{v} J] {D : Type u'} [Category.{v'} D]
-  [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
+variable {J : Type u} [CategoryTheory.Category.{v} J] {D : Type u'} [CategoryTheory.Category.{v'} D]
+  [CategoryTheory.Preadditive D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D]
 
 /-- Exactness of `Hom(-, X)` at the FIRST term of a distinguished triangle: a morphism out of
 `T.obj₁` whose shift kills the connecting morphism factors through `T.mor₁`.
@@ -793,22 +796,22 @@ The missing sibling of `CategoryTheory.Pretriangulated.Triangle.yoneda_exact₂`
 `...yoneda_exact₃`, stated in their shape (`f = T.mor₁ ≫ g`, `X` implicit) so that it can be read
 against them; Mathlib has the contravariant sequence only from the second term on, and the
 covariant one in all three spots (`Triangle.coyoneda_exact₁`). -/
-private theorem yoneda_exact₁ {T : Triangle D} (hT : T ∈ distTriang D) {X : D}
+private theorem yoneda_exact₁ {T : CategoryTheory.Pretriangulated.Triangle D} (hT : T ∈ distTriang D) {X : D}
     (f : T.obj₁ ⟶ X) (hf : T.mor₃ ≫ f⟦(1 : ℤ)⟧' = 0) : ∃ g : T.obj₂ ⟶ X, f = T.mor₁ ≫ g := by
-  have hrot : Triangle.mk T.mor₂ T.mor₃ (-(T.mor₁⟦(1 : ℤ)⟧')) ∈ distTriang D :=
-    rot_of_distTriang _ hT
-  obtain ⟨g, hg⟩ := Triangle.yoneda_exact₃ _ hrot (f⟦(1 : ℤ)⟧') hf
-  refine ⟨(shiftFunctor D (1 : ℤ)).preimage (-g), (shiftFunctor D (1 : ℤ)).map_injective ?_⟩
-  rw [Functor.map_comp, Functor.map_preimage, hg]
-  simp only [Triangle.mk_mor₃, Preadditive.comp_neg, Preadditive.neg_comp]
+  have hrot : CategoryTheory.Pretriangulated.Triangle.mk T.mor₂ T.mor₃ (-(T.mor₁⟦(1 : ℤ)⟧')) ∈ distTriang D :=
+    CategoryTheory.Pretriangulated.rot_of_distTriang _ hT
+  obtain ⟨g, hg⟩ := CategoryTheory.Pretriangulated.Triangle.yoneda_exact₃ _ hrot (f⟦(1 : ℤ)⟧') hf
+  refine ⟨(CategoryTheory.shiftFunctor D (1 : ℤ)).preimage (-g), (CategoryTheory.shiftFunctor D (1 : ℤ)).map_injective ?_⟩
+  rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_preimage, hg]
+  simp only [CategoryTheory.Pretriangulated.Triangle.mk_mor₃, CategoryTheory.Preadditive.comp_neg, CategoryTheory.Preadditive.neg_comp]
 
 /-- **The five lemma, surjectivity half.** For an inverse system of distinguished triangles whose
 systems of first and third terms are essentially constant with values `S.obj₁`, `S.obj₃` at a
 common index `n`, and a morphism of triangles `φ : T_n ⟶ S` inducing the two retractions, the
 comparison `Hom(S.obj₂, W) ⟶ colim_j Hom(B_j, W)` is surjective. -/
-private theorem key_surj [IsCofiltered J] (T : J ⥤ Triangle D)
-    (hT : ∀ j, T.obj j ∈ distTriang D) {n : J} (S : Triangle D) (hS : S ∈ distTriang D)
-    (wA : Witness (T ⋙ Triangle.π₁) S.obj₁ n) (wC : Witness (T ⋙ Triangle.π₃) S.obj₃ n)
+private theorem key_surj [CategoryTheory.IsCofiltered J] (T : J ⥤ CategoryTheory.Pretriangulated.Triangle D)
+    (hT : ∀ j, T.obj j ∈ distTriang D) {n : J} (S : CategoryTheory.Pretriangulated.Triangle D) (hS : S ∈ distTriang D)
+    (wA : Witness (T ⋙ CategoryTheory.Pretriangulated.Triangle.π₁) S.obj₁ n) (wC : Witness (T ⋙ CategoryTheory.Pretriangulated.Triangle.π₃) S.obj₃ n)
     (φ : T.obj n ⟶ S) (hφ₁ : φ.hom₁ = wA.ret) (hφ₃ : φ.hom₃ = wC.ret) :
     ∀ (W : D) (j : J) (g : (T.obj j).obj₂ ⟶ W),
       ∃ (h : S.obj₂ ⟶ W) (k : J) (u : k ⟶ j) (v : k ⟶ n),
@@ -821,7 +824,7 @@ private theorem key_surj [IsCofiltered J] (T : J ⥤ Triangle D)
     rw [hφ₁]; exact hh₁
   have hh₁s : (T.map u₁).hom₁⟦(1 : ℤ)⟧' ≫ (T.obj j).mor₁⟦(1 : ℤ)⟧' ≫ g⟦(1 : ℤ)⟧'
       = (T.map v₁).hom₁⟦(1 : ℤ)⟧' ≫ φ.hom₁⟦(1 : ℤ)⟧' ≫ h₁⟦(1 : ℤ)⟧' := by
-    simpa only [Functor.map_comp] using congrArg (shiftFunctor D (1 : ℤ)).map hh₁'
+    simpa only [CategoryTheory.Functor.map_comp] using congrArg (CategoryTheory.shiftFunctor D (1 : ℤ)).map hh₁'
   -- The connecting morphism of `S` kills `h₁`.
   have hδ : S.mor₃ ≫ h₁⟦(1 : ℤ)⟧' = 0 := by
     have step : (T.map v₁).hom₃ ≫ wC.ret ≫ S.mor₃ ≫ h₁⟦(1 : ℤ)⟧' = 0 :=
@@ -834,37 +837,37 @@ private theorem key_surj [IsCofiltered J] (T : J ⥤ Triangle D)
         _ = (T.map u₁).hom₃ ≫ (T.obj j).mor₃ ≫ (T.obj j).mor₁⟦(1 : ℤ)⟧' ≫ g⟦(1 : ℤ)⟧' :=
               (T.map u₁).comm₃_assoc _
         _ = 0 := by
-              rw [← Category.assoc ((T.obj j).mor₃), comp_distTriang_mor_zero₃₁ _ (hT j),
+              rw [← CategoryTheory.Category.assoc ((T.obj j).mor₃), CategoryTheory.Pretriangulated.comp_distTriang_mor_zero₃₁ _ (hT j),
                 zero_comp, comp_zero]
     exact wC.inj v₁ v₁ (by rwa [comp_zero, comp_zero])
   -- Hence `h₁` lifts along `S.mor₁` to some `x : S.obj₂ ⟶ W`.
   obtain ⟨x, hx⟩ := yoneda_exact₁ hS h₁ hδ
   -- `x` answers the question after correction by a morphism factoring through `S.obj₃`.
   have hζ : (T.obj k₁).mor₁ ≫ ((T.map u₁).hom₂ ≫ g - (T.map v₁).hom₂ ≫ φ.hom₂ ≫ x) = 0 := by
-    rw [Preadditive.comp_sub, sub_eq_zero]
+    rw [CategoryTheory.Preadditive.comp_sub, sub_eq_zero]
     calc (T.obj k₁).mor₁ ≫ (T.map u₁).hom₂ ≫ g
         = (T.map u₁).hom₁ ≫ (T.obj j).mor₁ ≫ g := (T.map u₁).comm₁_assoc g
       _ = (T.map v₁).hom₁ ≫ φ.hom₁ ≫ h₁ := hh₁'
       _ = (T.map v₁).hom₁ ≫ φ.hom₁ ≫ S.mor₁ ≫ x := by rw [← hx]
       _ = (T.map v₁).hom₁ ≫ (T.obj n).mor₁ ≫ φ.hom₂ ≫ x := by rw [← φ.comm₁_assoc]
       _ = (T.obj k₁).mor₁ ≫ (T.map v₁).hom₂ ≫ φ.hom₂ ≫ x := ((T.map v₁).comm₁_assoc _).symm
-  obtain ⟨ζ, hζ'⟩ := Triangle.yoneda_exact₂ _ (hT k₁) _ hζ
+  obtain ⟨ζ, hζ'⟩ := CategoryTheory.Pretriangulated.Triangle.yoneda_exact₂ _ (hT k₁) _ hζ
   obtain ⟨h₂, k₂, u₂, v₂, hh₂⟩ := wC.surj W k₁ ζ
   have hh₂' : (T.map u₂).hom₃ ≫ ζ = (T.map v₂).hom₃ ≫ wC.ret ≫ h₂ := hh₂
   obtain ⟨e, p, hp⟩ : ∃ (e : J) (p : e ⟶ k₁),
       (T.map p).hom₃ ≫ ζ = (T.map (p ≫ v₁)).hom₃ ≫ wC.ret ≫ h₂ := by
-    obtain ⟨e, w₀, hw₀⟩ := IsCofilteredOrEmpty.cone_maps (u₂ ≫ v₁) v₂
+    obtain ⟨e, w₀, hw₀⟩ := CategoryTheory.IsCofilteredOrEmpty.cone_maps (u₂ ≫ v₁) v₂
     refine ⟨e, w₀ ≫ u₂, ?_⟩
     calc (T.map (w₀ ≫ u₂)).hom₃ ≫ ζ
-        = (T.map w₀).hom₃ ≫ (T.map u₂).hom₃ ≫ ζ := by rw [T.map_comp, comp_hom₃_assoc]
+        = (T.map w₀).hom₃ ≫ (T.map u₂).hom₃ ≫ ζ := by rw [T.map_comp, CategoryTheory.Pretriangulated.comp_hom₃_assoc]
       _ = (T.map w₀).hom₃ ≫ (T.map v₂).hom₃ ≫ wC.ret ≫ h₂ := by rw [hh₂']
-      _ = (T.map (w₀ ≫ v₂)).hom₃ ≫ wC.ret ≫ h₂ := by rw [T.map_comp, comp_hom₃_assoc]
-      _ = (T.map ((w₀ ≫ u₂) ≫ v₁)).hom₃ ≫ wC.ret ≫ h₂ := by rw [Category.assoc, hw₀]
+      _ = (T.map (w₀ ≫ v₂)).hom₃ ≫ wC.ret ≫ h₂ := by rw [T.map_comp, CategoryTheory.Pretriangulated.comp_hom₃_assoc]
+      _ = (T.map ((w₀ ≫ u₂) ≫ v₁)).hom₃ ≫ wC.ret ≫ h₂ := by rw [CategoryTheory.Category.assoc, hw₀]
   refine ⟨x + S.mor₂ ≫ h₂, e, p ≫ u₁, p ≫ v₁, ?_⟩
-  rw [Preadditive.comp_add, Preadditive.comp_add, ← sub_eq_iff_eq_add']
+  rw [CategoryTheory.Preadditive.comp_add, CategoryTheory.Preadditive.comp_add, ← sub_eq_iff_eq_add']
   calc (T.map (p ≫ u₁)).hom₂ ≫ g - (T.map (p ≫ v₁)).hom₂ ≫ φ.hom₂ ≫ x
       = (T.map p).hom₂ ≫ ((T.map u₁).hom₂ ≫ g - (T.map v₁).hom₂ ≫ φ.hom₂ ≫ x) := by
-        rw [Preadditive.comp_sub, T.map_comp, T.map_comp, comp_hom₂_assoc, comp_hom₂_assoc]
+        rw [CategoryTheory.Preadditive.comp_sub, T.map_comp, T.map_comp, CategoryTheory.Pretriangulated.comp_hom₂_assoc, CategoryTheory.Pretriangulated.comp_hom₂_assoc]
     _ = (T.map p).hom₂ ≫ (T.obj k₁).mor₂ ≫ ζ := by rw [hζ']
     _ = (T.obj e).mor₂ ≫ (T.map p).hom₃ ≫ ζ := ((T.map p).comm₂_assoc ζ).symm
     _ = (T.obj e).mor₂ ≫ (T.map (p ≫ v₁)).hom₃ ≫ wC.ret ≫ h₂ := by rw [hp]
@@ -873,9 +876,9 @@ private theorem key_surj [IsCofiltered J] (T : J ⥤ Triangle D)
 
 /-- **The five lemma, injectivity half, at zero.** In the situation of `key_surj`, a morphism out
 of `S.obj₂` which dies on some `B_k` is zero. -/
-private theorem key_zero (T : J ⥤ Triangle D)
-    (hT : ∀ j, T.obj j ∈ distTriang D) {n : J} (S : Triangle D) (hS : S ∈ distTriang D)
-    (wA : Witness (T ⋙ Triangle.π₁) S.obj₁ n) (wC : Witness (T ⋙ Triangle.π₃) S.obj₃ n)
+private theorem key_zero (T : J ⥤ CategoryTheory.Pretriangulated.Triangle D)
+    (hT : ∀ j, T.obj j ∈ distTriang D) {n : J} (S : CategoryTheory.Pretriangulated.Triangle D) (hS : S ∈ distTriang D)
+    (wA : Witness (T ⋙ CategoryTheory.Pretriangulated.Triangle.π₁) S.obj₁ n) (wC : Witness (T ⋙ CategoryTheory.Pretriangulated.Triangle.π₃) S.obj₃ n)
     (φ : T.obj n ⟶ S) (hφ₁ : φ.hom₁ = wA.ret) (hφ₃ : φ.hom₃ = wC.ret)
     {W : D} (h : S.obj₂ ⟶ W) {k : J} (q : k ⟶ n)
     (hq : (T.map q).hom₂ ≫ φ.hom₂ ≫ h = 0) : h = 0 := by
@@ -887,7 +890,7 @@ private theorem key_zero (T : J ⥤ Triangle D)
         _ = (T.obj k).mor₁ ≫ (T.map q).hom₂ ≫ φ.hom₂ ≫ h := ((T.map q).comm₁_assoc _).symm
         _ = 0 := by rw [hq, comp_zero]
     exact wA.inj q q (by rwa [comp_zero, comp_zero])
-  obtain ⟨y, hy⟩ := Triangle.yoneda_exact₂ _ hS h ha
+  obtain ⟨y, hy⟩ := CategoryTheory.Pretriangulated.Triangle.yoneda_exact₂ _ hS h ha
   have hc : (T.obj k).mor₂ ≫ (T.map q).hom₃ ≫ wC.ret ≫ y = 0 :=
     calc (T.obj k).mor₂ ≫ (T.map q).hom₃ ≫ wC.ret ≫ y
         = (T.map q).hom₂ ≫ (T.obj n).mor₂ ≫ wC.ret ≫ y := (T.map q).comm₂_assoc _
@@ -895,69 +898,69 @@ private theorem key_zero (T : J ⥤ Triangle D)
       _ = (T.map q).hom₂ ≫ φ.hom₂ ≫ S.mor₂ ≫ y := by rw [φ.comm₂_assoc]
       _ = (T.map q).hom₂ ≫ φ.hom₂ ≫ h := by rw [hy]
       _ = 0 := hq
-  obtain ⟨z, hz⟩ := Triangle.yoneda_exact₃ _ (hT k) ((T.map q).hom₃ ≫ wC.ret ≫ y) hc
-  obtain ⟨z', k₃, u₃, v₃, hz'⟩ := (wA.mapFunctor (shiftFunctor D (1 : ℤ))).surj W k z
+  obtain ⟨z, hz⟩ := CategoryTheory.Pretriangulated.Triangle.yoneda_exact₃ _ (hT k) ((T.map q).hom₃ ≫ wC.ret ≫ y) hc
+  obtain ⟨z', k₃, u₃, v₃, hz'⟩ := (wA.mapFunctor (CategoryTheory.shiftFunctor D (1 : ℤ))).surj W k z
   have hz'' : (T.map u₃).hom₁⟦(1 : ℤ)⟧' ≫ z
       = (T.map v₃).hom₁⟦(1 : ℤ)⟧' ≫ φ.hom₁⟦(1 : ℤ)⟧' ≫ z' := by rw [hφ₁]; exact hz'
   have hf : y = S.mor₃ ≫ z' := by
     refine wC.inj (u₃ ≫ q) v₃ ?_
     calc (T.map (u₃ ≫ q)).hom₃ ≫ wC.ret ≫ y
         = (T.map u₃).hom₃ ≫ (T.map q).hom₃ ≫ wC.ret ≫ y := by
-          rw [T.map_comp, comp_hom₃_assoc]
+          rw [T.map_comp, CategoryTheory.Pretriangulated.comp_hom₃_assoc]
       _ = (T.map u₃).hom₃ ≫ (T.obj k).mor₃ ≫ z := by rw [hz]
       _ = (T.obj k₃).mor₃ ≫ (T.map u₃).hom₁⟦(1 : ℤ)⟧' ≫ z := ((T.map u₃).comm₃_assoc z).symm
       _ = (T.obj k₃).mor₃ ≫ (T.map v₃).hom₁⟦(1 : ℤ)⟧' ≫ φ.hom₁⟦(1 : ℤ)⟧' ≫ z' := by rw [hz'']
       _ = (T.map v₃).hom₃ ≫ (T.obj n).mor₃ ≫ φ.hom₁⟦(1 : ℤ)⟧' ≫ z' := (T.map v₃).comm₃_assoc _
       _ = (T.map v₃).hom₃ ≫ φ.hom₃ ≫ S.mor₃ ≫ z' := by rw [φ.comm₃_assoc]
       _ = (T.map v₃).hom₃ ≫ wC.ret ≫ S.mor₃ ≫ z' := by rw [hφ₃]
-  rw [hy, hf, ← Category.assoc, comp_distTriang_mor_zero₂₃ _ hS, zero_comp]
+  rw [hy, hf, ← CategoryTheory.Category.assoc, CategoryTheory.Pretriangulated.comp_distTriang_mor_zero₂₃ _ hS, zero_comp]
 
 /-- **The five lemma, injectivity half.** In the situation of `key_surj`, the comparison
 `Hom(S.obj₂, W) ⟶ colim_j Hom(B_j, W)` is injective: two morphisms out of `S.obj₂` that agree
 after restriction to some `B_k` are equal. -/
-private theorem key_inj [IsCofiltered J] (T : J ⥤ Triangle D)
-    (hT : ∀ j, T.obj j ∈ distTriang D) {n : J} (S : Triangle D) (hS : S ∈ distTriang D)
-    (wA : Witness (T ⋙ Triangle.π₁) S.obj₁ n) (wC : Witness (T ⋙ Triangle.π₃) S.obj₃ n)
+private theorem key_inj [CategoryTheory.IsCofiltered J] (T : J ⥤ CategoryTheory.Pretriangulated.Triangle D)
+    (hT : ∀ j, T.obj j ∈ distTriang D) {n : J} (S : CategoryTheory.Pretriangulated.Triangle D) (hS : S ∈ distTriang D)
+    (wA : Witness (T ⋙ CategoryTheory.Pretriangulated.Triangle.π₁) S.obj₁ n) (wC : Witness (T ⋙ CategoryTheory.Pretriangulated.Triangle.π₃) S.obj₃ n)
     (φ : T.obj n ⟶ S) (hφ₁ : φ.hom₁ = wA.ret) (hφ₃ : φ.hom₃ = wC.ret) :
     ∀ (W : D) (h h' : S.obj₂ ⟶ W) (k : J) (u v : k ⟶ n),
       (T.map u).hom₂ ≫ φ.hom₂ ≫ h = (T.map v).hom₂ ≫ φ.hom₂ ≫ h' → h = h' := by
   intro W h h' k u v huv
-  obtain ⟨e, w₀, hw₀⟩ := IsCofilteredOrEmpty.cone_maps u v
+  obtain ⟨e, w₀, hw₀⟩ := CategoryTheory.IsCofilteredOrEmpty.cone_maps u v
   have hzero : (T.map (w₀ ≫ u)).hom₂ ≫ φ.hom₂ ≫ (h - h') = 0 := by
     have e₁ : (T.map (w₀ ≫ u)).hom₂ ≫ φ.hom₂ ≫ h
         = (T.map w₀).hom₂ ≫ (T.map u).hom₂ ≫ φ.hom₂ ≫ h := by
-      rw [T.map_comp, comp_hom₂_assoc]
+      rw [T.map_comp, CategoryTheory.Pretriangulated.comp_hom₂_assoc]
     have e₂ : (T.map (w₀ ≫ u)).hom₂ ≫ φ.hom₂ ≫ h'
         = (T.map w₀).hom₂ ≫ (T.map v).hom₂ ≫ φ.hom₂ ≫ h' := by
-      rw [hw₀, T.map_comp, comp_hom₂_assoc]
-    rw [Preadditive.comp_sub, Preadditive.comp_sub, e₁, e₂, huv, sub_self]
+      rw [hw₀, T.map_comp, CategoryTheory.Pretriangulated.comp_hom₂_assoc]
+    rw [CategoryTheory.Preadditive.comp_sub, CategoryTheory.Preadditive.comp_sub, e₁, e₂, huv, sub_self]
   have := key_zero T hT S hS wA wC φ hφ₁ hφ₃ (h - h') (w₀ ≫ u) hzero
   rwa [sub_eq_zero] at this
 
-omit [Preadditive D] [HasZeroObject D] [∀ n : ℤ, (shiftFunctor D n).Additive]
-  [Pretriangulated D] in
+omit [CategoryTheory.Preadditive D] [HasZeroObject D] [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive]
+  [CategoryTheory.Pretriangulated D] in
 /-- The two systems can be moved to a common index at which the connecting morphism `δ` of the
 prospective value triangle is compatible with the two retractions. The idempotent
 `C_{n₀} ⟶ C ⟶ C_{n₀}` cofinally splits the transition morphisms, and any index at which it does
 so works. -/
-private theorem exists_witnesses_compat [IsCofiltered J] (T : J ⥤ Triangle D)
-    (h₁ : IsEssentiallyConstantInd (T ⋙ Triangle.π₁).op)
-    (h₃ : IsEssentiallyConstantInd (T ⋙ Triangle.π₃).op) :
+private theorem exists_witnesses_compat [CategoryTheory.IsCofiltered J] (T : J ⥤ CategoryTheory.Pretriangulated.Triangle D)
+    (h₁ : IsEssentiallyConstantInd (T ⋙ CategoryTheory.Pretriangulated.Triangle.π₁).op)
+    (h₃ : IsEssentiallyConstantInd (T ⋙ CategoryTheory.Pretriangulated.Triangle.π₃).op) :
     ∃ (A C : D) (δ : C ⟶ A⟦(1 : ℤ)⟧) (n : J),
-      Nonempty (Σ' (wA : Witness (T ⋙ Triangle.π₁) A n) (wC : Witness (T ⋙ Triangle.π₃) C n),
+      Nonempty (Σ' (wA : Witness (T ⋙ CategoryTheory.Pretriangulated.Triangle.π₁) A n) (wC : Witness (T ⋙ CategoryTheory.Pretriangulated.Triangle.π₃) C n),
         (T.obj n).mor₃ ≫ wA.ret⟦(1 : ℤ)⟧' = wC.ret ≫ δ) := by
   obtain ⟨A, nA, ⟨wA₀⟩⟩ := Witness.exists_witness h₁
   obtain ⟨C, nC, ⟨wC₀⟩⟩ := Witness.exists_witness h₃
   obtain ⟨n₀, ⟨wA₁, wC₁⟩⟩ : ∃ n₀ : J,
-      Nonempty (Witness (T ⋙ Triangle.π₁) A n₀ × Witness (T ⋙ Triangle.π₃) C n₀) :=
-    ⟨IsCofiltered.min nA nC, ⟨wA₀.transport (IsCofiltered.minToLeft nA nC),
-      wC₀.transport (IsCofiltered.minToRight nA nC)⟩⟩
+      Nonempty (Witness (T ⋙ CategoryTheory.Pretriangulated.Triangle.π₁) A n₀ × Witness (T ⋙ CategoryTheory.Pretriangulated.Triangle.π₃) C n₀) :=
+    ⟨CategoryTheory.IsCofiltered.min nA nC, ⟨wA₀.transport (CategoryTheory.IsCofiltered.minToLeft nA nC),
+      wC₀.transport (CategoryTheory.IsCofiltered.minToRight nA nC)⟩⟩
   obtain ⟨m, u, v, hu⟩ := wC₁.cofinal n₀
   have hR : wC₁.ret ≫ wC₁.leg n₀ ≫ wC₁.ret ≫ wC₁.leg n₀ = wC₁.ret ≫ wC₁.leg n₀ := by
-    rw [← Category.assoc (wC₁.leg n₀), wC₁.leg_ret, Category.id_comp]
-  have hidem : (T ⋙ Triangle.π₃).map u ≫ wC₁.ret ≫ wC₁.leg n₀ = (T ⋙ Triangle.π₃).map u := by
+    rw [← CategoryTheory.Category.assoc (wC₁.leg n₀), wC₁.leg_ret, CategoryTheory.Category.id_comp]
+  have hidem : (T ⋙ CategoryTheory.Pretriangulated.Triangle.π₃).map u ≫ wC₁.ret ≫ wC₁.leg n₀ = (T ⋙ CategoryTheory.Pretriangulated.Triangle.π₃).map u := by
     conv_lhs => rw [hu]
-    rw [Category.assoc, Category.assoc, hR, ← hu]
+    rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, hR, ← hu]
   exact ⟨A, C, wC₁.leg n₀ ≫ (T.obj n₀).mor₃ ≫ wA₁.ret⟦(1 : ℤ)⟧', m,
     ⟨wA₁.transport u, wC₁.transport u,
       mor₃_comp_shift_map_of_idem (T.map u) wA₁.ret wC₁.ret (wC₁.leg n₀) hidem⟩⟩
@@ -966,9 +969,9 @@ end Triangles
 
 section Main
 
-variable {J : Type u} [Category.{v} J] {D : Type u'} [Category.{v'} D]
-  [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
+variable {J : Type u} [CategoryTheory.Category.{v} J] {D : Type u'} [CategoryTheory.Category.{v'} D]
+  [CategoryTheory.Preadditive D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D]
 
 /-- **Stacks 0G3A**. Let `T : J ⥤ Triangle 𝒟` be an inverse system of distinguished triangles
 `A_j ⟶ B_j ⟶ C_j ⟶ A_j[1]` in a pre-triangulated category, indexed by a cofiltered category `J`.
@@ -980,28 +983,28 @@ there is a limit cone on the system restricted to the indices `j ≥ n` (the obj
 whose apex is that term of `S` and whose leg at `n` is split by the corresponding component of
 `φ`. -/
 @[stacks 0G3A]
-public theorem isEssentiallyConstant_op_π₂_and_exists_limit_triangle [IsCofiltered J]
-    (T : J ⥤ Triangle D) (hT : ∀ j, T.obj j ∈ distTriang D)
-    (h₁ : IsEssentiallyConstantInd (T ⋙ Triangle.π₁).op)
-    (h₃ : IsEssentiallyConstantInd (T ⋙ Triangle.π₃).op) :
-    IsEssentiallyConstantInd (T ⋙ Triangle.π₂).op ∧
-      ∃ (n : J) (S : Triangle D) (_ : S ∈ distTriang D) (φ : T.obj n ⟶ S)
-        (πA : (Functor.const (Over n)).obj S.obj₁ ⟶ Over.forget n ⋙ T ⋙ Triangle.π₁)
-        (πB : (Functor.const (Over n)).obj S.obj₂ ⟶ Over.forget n ⋙ T ⋙ Triangle.π₂)
-        (πC : (Functor.const (Over n)).obj S.obj₃ ⟶ Over.forget n ⋙ T ⋙ Triangle.π₃),
-        (πA.app (Over.mk (𝟙 n)) ≫ φ.hom₁ = 𝟙 S.obj₁ ∧ Nonempty (IsLimit (Cone.mk _ πA))) ∧
-        (πB.app (Over.mk (𝟙 n)) ≫ φ.hom₂ = 𝟙 S.obj₂ ∧ Nonempty (IsLimit (Cone.mk _ πB))) ∧
-        (πC.app (Over.mk (𝟙 n)) ≫ φ.hom₃ = 𝟙 S.obj₃ ∧ Nonempty (IsLimit (Cone.mk _ πC))) := by
+public theorem isEssentiallyConstant_op_π₂_and_exists_limit_triangle [CategoryTheory.IsCofiltered J]
+    (T : J ⥤ CategoryTheory.Pretriangulated.Triangle D) (hT : ∀ j, T.obj j ∈ distTriang D)
+    (h₁ : IsEssentiallyConstantInd (T ⋙ CategoryTheory.Pretriangulated.Triangle.π₁).op)
+    (h₃ : IsEssentiallyConstantInd (T ⋙ CategoryTheory.Pretriangulated.Triangle.π₃).op) :
+    IsEssentiallyConstantInd (T ⋙ CategoryTheory.Pretriangulated.Triangle.π₂).op ∧
+      ∃ (n : J) (S : CategoryTheory.Pretriangulated.Triangle D) (_ : S ∈ distTriang D) (φ : T.obj n ⟶ S)
+        (πA : (CategoryTheory.Functor.const (CategoryTheory.Over n)).obj S.obj₁ ⟶ CategoryTheory.Over.forget n ⋙ T ⋙ CategoryTheory.Pretriangulated.Triangle.π₁)
+        (πB : (CategoryTheory.Functor.const (CategoryTheory.Over n)).obj S.obj₂ ⟶ CategoryTheory.Over.forget n ⋙ T ⋙ CategoryTheory.Pretriangulated.Triangle.π₂)
+        (πC : (CategoryTheory.Functor.const (CategoryTheory.Over n)).obj S.obj₃ ⟶ CategoryTheory.Over.forget n ⋙ T ⋙ CategoryTheory.Pretriangulated.Triangle.π₃),
+        (πA.app (CategoryTheory.Over.mk (𝟙 n)) ≫ φ.hom₁ = 𝟙 S.obj₁ ∧ Nonempty (IsLimit (Cone.mk _ πA))) ∧
+        (πB.app (CategoryTheory.Over.mk (𝟙 n)) ≫ φ.hom₂ = 𝟙 S.obj₂ ∧ Nonempty (IsLimit (Cone.mk _ πB))) ∧
+        (πC.app (CategoryTheory.Over.mk (𝟙 n)) ≫ φ.hom₃ = 𝟙 S.obj₃ ∧ Nonempty (IsLimit (Cone.mk _ πC))) := by
   obtain ⟨A, C, δ, n, ⟨wA, wC, hcomm⟩⟩ := exists_witnesses_compat T h₁ h₃
-  obtain ⟨B, f, g, hS⟩ := distinguished_cocone_triangle₂ δ
-  obtain ⟨b, hb₁, hb₂⟩ := complete_distinguished_triangle_morphism₂ (T.obj n)
-    (Triangle.mk f g δ) (hT n) hS wA.ret wC.ret hcomm
-  obtain ⟨φ, hφ₁, hφ₃⟩ : ∃ φ : T.obj n ⟶ Triangle.mk f g δ,
+  obtain ⟨B, f, g, hS⟩ := CategoryTheory.Pretriangulated.distinguished_cocone_triangle₂ δ
+  obtain ⟨b, hb₁, hb₂⟩ := CategoryTheory.Pretriangulated.complete_distinguished_triangle_morphism₂ (T.obj n)
+    (CategoryTheory.Pretriangulated.Triangle.mk f g δ) (hT n) hS wA.ret wC.ret hcomm
+  obtain ⟨φ, hφ₁, hφ₃⟩ : ∃ φ : T.obj n ⟶ CategoryTheory.Pretriangulated.Triangle.mk f g δ,
       φ.hom₁ = wA.ret ∧ φ.hom₃ = wC.ret :=
-    ⟨Triangle.homMk _ _ wA.ret b wC.ret hb₁ hb₂ hcomm, rfl, rfl⟩
-  obtain ⟨wB, hwB⟩ := Witness.exists_witness_of_hom_bijective (M := T ⋙ Triangle.π₂) φ.hom₂
+    ⟨CategoryTheory.Pretriangulated.Triangle.homMk _ _ wA.ret b wC.ret hb₁ hb₂ hcomm, rfl, rfl⟩
+  obtain ⟨wB, hwB⟩ := Witness.exists_witness_of_hom_bijective (M := T ⋙ CategoryTheory.Pretriangulated.Triangle.π₂) φ.hom₂
     (key_surj T hT _ hS wA wC φ hφ₁ hφ₃) (key_inj T hT _ hS wA wC φ hφ₁ hφ₃)
-  refine ⟨wB.isEssentiallyConstant, n, Triangle.mk f g δ, hS, φ,
+  refine ⟨wB.isEssentiallyConstant, n, CategoryTheory.Pretriangulated.Triangle.mk f g δ, hS, φ,
     (Witness.restrictedCone wA).π, (Witness.restrictedCone wB).π, (Witness.restrictedCone wC).π,
     ⟨?_, ⟨Witness.isLimitRestrictedCone wA⟩⟩, ⟨?_, ⟨Witness.isLimitRestrictedCone wB⟩⟩,
     ⟨?_, ⟨Witness.isLimitRestrictedCone wC⟩⟩⟩
@@ -1013,9 +1016,9 @@ end Main
 
 /-! ## Stacks 0G3C: a pro-isomorphism from pro-zero third terms -/
 
-variable {J : Type u} [Category.{v} J] {D : Type u'} [Category.{v'} D]
-  [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
+variable {J : Type u} [CategoryTheory.Category.{v} J] {D : Type u'} [CategoryTheory.Category.{v'} D]
+  [CategoryTheory.Preadditive D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D]
 
 /-- Precomposition with `ψ.hom₂` cancels the ambiguity of a factorization through `T'.mor₁`: if
 `T'` is distinguished and `ψ : T ⟶ T'` has vanishing third component, then two morphisms out of
@@ -1023,12 +1026,12 @@ variable {J : Type u} [Category.{v} J] {D : Type u'} [Category.{v'} D]
 
 Exactness of `Hom(-, X)` at the second term writes the difference `u - v` as `T'.mor₂ ≫ t`, which
 `ψ.hom₂` kills because `ψ.hom₂ ≫ T'.mor₂ = T.mor₂ ≫ ψ.hom₃ = 0`. -/
-private theorem hom₂_comp_eq_of_mor₁_comp_eq {T T' : Triangle D} (hT' : T' ∈ distTriang D)
+private theorem hom₂_comp_eq_of_mor₁_comp_eq {T T' : CategoryTheory.Pretriangulated.Triangle D} (hT' : T' ∈ distTriang D)
     {ψ : T ⟶ T'} (hψ : ψ.hom₃ = 0) {X : D} {u v : T'.obj₂ ⟶ X}
     (h : T'.mor₁ ≫ u = T'.mor₁ ≫ v) : ψ.hom₂ ≫ u = ψ.hom₂ ≫ v := by
-  rw [← sub_eq_zero, ← Preadditive.comp_sub]
+  rw [← sub_eq_zero, ← CategoryTheory.Preadditive.comp_sub]
   obtain ⟨t, ht⟩ :=
-    Triangle.yoneda_exact₂ _ hT' (u - v) (by rw [Preadditive.comp_sub, h, sub_self])
+    CategoryTheory.Pretriangulated.Triangle.yoneda_exact₂ _ hT' (u - v) (by rw [CategoryTheory.Preadditive.comp_sub, h, sub_self])
   rw [ht, ← ψ.comm₂_assoc, hψ, zero_comp, comp_zero]
 
 /-- **The content of Stacks 0G3C, index-free.** Let `T ⟶ T' ⟶ T''` be composable morphisms of
@@ -1040,14 +1043,14 @@ triangles with `T'` distinguished, and assume that both have vanishing third com
 Since `T'.mor₃ ≫ φ.hom₁⟦1⟧' = φ.hom₃ ≫ T''.mor₃ = 0`, the morphism `φ.hom₁` factors as
 `T'.mor₁ ≫ s` by `yoneda_exact₁`; that `s` already satisfies the first identity, and it satisfies
 the second one after precomposition with `ψ.hom₂` by `hom₂_comp_eq_of_mor₁_comp_eq`. -/
-private theorem exists_inverse_mor₁_of_hom₃_eq_zero {T T' T'' : Triangle D}
+private theorem exists_inverse_mor₁_of_hom₃_eq_zero {T T' T'' : CategoryTheory.Pretriangulated.Triangle D}
     (hT' : T' ∈ distTriang D) (ψ : T ⟶ T') (φ : T' ⟶ T'')
     (hψ : ψ.hom₃ = 0) (hφ : φ.hom₃ = 0) :
     ∃ s : T.obj₂ ⟶ T''.obj₁,
       T.mor₁ ≫ s = ψ.hom₁ ≫ φ.hom₁ ∧ s ≫ T''.mor₁ = ψ.hom₂ ≫ φ.hom₂ := by
   obtain ⟨s, hs⟩ := yoneda_exact₁ hT' φ.hom₁ (by rw [φ.comm₃, hφ, zero_comp])
-  exact ⟨ψ.hom₂ ≫ s, by rw [ψ.comm₁_assoc, ← hs], (Category.assoc _ _ _).trans
-    (hom₂_comp_eq_of_mor₁_comp_eq hT' hψ (by rw [φ.comm₁, hs, Category.assoc]))⟩
+  exact ⟨ψ.hom₂ ≫ s, by rw [ψ.comm₁_assoc, ← hs], (CategoryTheory.Category.assoc _ _ _).trans
+    (hom₂_comp_eq_of_mor₁_comp_eq hT' hψ (by rw [φ.comm₁, hs, CategoryTheory.Category.assoc]))⟩
 
 /-- **Stacks 0G3C**. Let `T : J ⥤ Triangle 𝒟` be an inverse system of distinguished triangles
 `A_j ⟶ B_j ⟶ C_j ⟶ A_j[1]` in a pre-triangulated category, indexed by a cofiltered category `J`.
@@ -1057,8 +1060,8 @@ an isomorphism of pro-objects between `(A_j)` and `(B_j)`: for every index `j` t
 `f : k ⟶ j` and a morphism `s : B_k ⟶ A_j` such that `A_k ⟶ B_k ⟶ A_j` is the transition morphism
 `A_k ⟶ A_j` and `B_k ⟶ A_j ⟶ B_j` is the transition morphism `B_k ⟶ B_j`. -/
 @[stacks 0G3C]
-public theorem exists_proInverse_mor₁_of_proZero_π₃ [IsCofiltered J]
-    (T : J ⥤ Triangle D) (hT : ∀ j, T.obj j ∈ distTriang D)
+public theorem exists_proInverse_mor₁_of_proZero_π₃ [CategoryTheory.IsCofiltered J]
+    (T : J ⥤ CategoryTheory.Pretriangulated.Triangle D) (hT : ∀ j, T.obj j ∈ distTriang D)
     (h₃ : ∀ j : J, ∃ (k : J) (f : k ⟶ j), (T.map f).hom₃ = 0) (j : J) :
     ∃ (k : J) (f : k ⟶ j) (s : (T.obj k).obj₂ ⟶ (T.obj j).obj₁),
       (T.obj k).mor₁ ≫ s = (T.map f).hom₁ ∧ s ≫ (T.obj j).mor₁ = (T.map f).hom₂ := by
@@ -1066,15 +1069,16 @@ public theorem exists_proInverse_mor₁_of_proZero_π₃ [IsCofiltered J]
   obtain ⟨k', f', hf'⟩ := h₃ k
   obtain ⟨s, hs₁, hs₂⟩ :=
     exists_inverse_mor₁_of_hom₃_eq_zero (hT k) (T.map f') (T.map f) hf' hf
-  exact ⟨k', f' ≫ f, s, by rw [hs₁, T.map_comp, comp_hom₁], by rw [hs₂, T.map_comp, comp_hom₂]⟩
+  exact ⟨k', f' ≫ f, s, by rw [hs₁, T.map_comp, CategoryTheory.Pretriangulated.comp_hom₁], by rw [hs₂, T.map_comp, CategoryTheory.Pretriangulated.comp_hom₂]⟩
 
 end Pretriangulated
 
 end CategoryTheory
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
-open CategoryTheory Limits Pretriangulated DerivedCategory.TStructure
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Pretriangulated DerivedCategory.TStructure
   CategoryTheory.EssentiallyConstantInd
 
 /-! ## Stacks 0G3B: essential constancy in `D(𝒜)`, tested on cohomology
@@ -1088,9 +1092,9 @@ variable {𝒜 : Type u'} [Category.{v'} 𝒜] [Abelian 𝒜] [HasDerivedCategor
 /-- The cohomology in degree `i < n` of a system and of its `< n`-truncation agree. -/
 private noncomputable def truncLTCompHomologyIso {K : Type u} [Category.{v} K]
     (M : K ⥤ DerivedCategory 𝒜) (i n : ℤ) (hi : i < n) :
-    (M ⋙ t.truncLT n) ⋙ homologyFunctor 𝒜 i ≅ M ⋙ homologyFunctor 𝒜 i :=
+    (M ⋙ t.truncLT n) ⋙ _root_.DerivedCategory.homologyFunctor 𝒜 i ≅ M ⋙ _root_.DerivedCategory.homologyFunctor 𝒜 i :=
   NatIso.ofComponents
-    (fun j => @asIso _ _ _ _ ((homologyFunctor 𝒜 i).map ((t.truncLTι n).app (M.obj j)))
+    (fun j => @asIso _ _ _ _ ((_root_.DerivedCategory.homologyFunctor 𝒜 i).map ((t.truncLTι n).app (M.obj j)))
       (isIso_homologyFunctor_map_truncLTι n i hi (M.obj j)))
     (fun {j j'} f => by
       dsimp
@@ -1101,9 +1105,9 @@ private noncomputable def truncLTCompHomologyIso {K : Type u} [Category.{v} K]
 /-- The cohomology in degree `i ≥ n` of a system and of its `≥ n`-truncation agree. -/
 private noncomputable def truncGECompHomologyIso {K : Type u} [Category.{v} K]
     (M : K ⥤ DerivedCategory 𝒜) (i n : ℤ) (hi : n ≤ i) :
-    M ⋙ homologyFunctor 𝒜 i ≅ (M ⋙ t.truncGE n) ⋙ homologyFunctor 𝒜 i :=
+    M ⋙ _root_.DerivedCategory.homologyFunctor 𝒜 i ≅ (M ⋙ t.truncGE n) ⋙ _root_.DerivedCategory.homologyFunctor 𝒜 i :=
   NatIso.ofComponents
-    (fun j => @asIso _ _ _ _ ((homologyFunctor 𝒜 i).map ((t.truncGEπ n).app (M.obj j)))
+    (fun j => @asIso _ _ _ _ ((_root_.DerivedCategory.homologyFunctor 𝒜 i).map ((t.truncGEπ n).app (M.obj j)))
       (isIso_homologyFunctor_map_truncGEπ n i hi (M.obj j)))
     (fun {j j'} f => by
       dsimp
@@ -1127,10 +1131,10 @@ as a pro-object as soon as its system of `H^a` is: it is the `singleFunctor` of 
 private theorem isEssentiallyConstant_op_of_isLE_of_isGE {J : Type u} [Category.{v} J]
     (B : J ⥤ DerivedCategory 𝒜) (a : ℤ)
     (hLE : ∀ j, t.IsLE (B.obj j) a) (hGE : ∀ j, t.IsGE (B.obj j) a)
-    (hH : IsEssentiallyConstantInd (B ⋙ homologyFunctor 𝒜 a).op) :
+    (hH : IsEssentiallyConstantInd (B ⋙ _root_.DerivedCategory.homologyFunctor 𝒜 a).op) :
     IsEssentiallyConstantInd B.op :=
   isEssentiallyConstant_of_natIso (NatIso.op (isoCompSingleFunctorOfIsLEOfIsGE B a hLE hGE))
-    (hH.op_comp (singleFunctor 𝒜 a))
+    (hH.op_comp (_root_.DerivedCategory.singleFunctor 𝒜 a))
 
 end Single
 
@@ -1147,8 +1151,8 @@ constant. -/
 private theorem isEssentiallyConstant_op_of_homology [IsCofiltered J] (m : ℕ) :
     ∀ (a : ℤ) (A : J ⥤ DerivedCategory 𝒜),
       (∀ (i : ℤ), i < a ∨ a + (m : ℤ) ≤ i →
-        ∀ j : J, IsZero ((homologyFunctor 𝒜 i).obj (A.obj j))) →
-      (∀ i : ℤ, IsEssentiallyConstantInd (A ⋙ homologyFunctor 𝒜 i).op) →
+        ∀ j : J, IsZero ((_root_.DerivedCategory.homologyFunctor 𝒜 i).obj (A.obj j))) →
+      (∀ i : ℤ, IsEssentiallyConstantInd (A ⋙ _root_.DerivedCategory.homologyFunctor 𝒜 i).op) →
       IsEssentiallyConstantInd A.op := by
   induction m with
   | zero =>
@@ -1179,12 +1183,12 @@ private theorem isEssentiallyConstant_op_of_homology [IsCofiltered J] (m : ℕ) 
       change IsEssentiallyConstantInd (A ⋙ t.truncGE (a + 1)).op
       refine ih (a + 1) (A ⋙ t.truncGE (a + 1)) (fun i hi j => ?_) (fun i => ?_)
       · rcases hi with hi | hi
-        · exact isZero_of_isGE ((t.truncGE (a + 1)).obj (A.obj j)) (a + 1) i hi
+        · exact _root_.DerivedCategory.isZero_of_isGE ((t.truncGE (a + 1)).obj (A.obj j)) (a + 1) i hi
         · exact IsZero.of_iso (hA i (Or.inr (by push_cast at hi ⊢; omega)) j)
             ((truncGECompHomologyIso A i (a + 1) (by omega)).app j).symm
       · rcases lt_or_ge i (a + 1) with hi | hi
         · exact isEssentiallyConstant_op_of_isZero
-            (fun j => isZero_of_isGE ((t.truncGE (a + 1)).obj (A.obj j)) (a + 1) i hi)
+            (fun j => _root_.DerivedCategory.isZero_of_isGE ((t.truncGE (a + 1)).obj (A.obj j)) (a + 1) i hi)
         · exact isEssentiallyConstant_of_natIso
             (NatIso.op (truncGECompHomologyIso A i (a + 1) hi).symm) (hH i)
     exact (CategoryTheory.Pretriangulated.isEssentiallyConstant_op_π₂_and_exists_limit_triangle
@@ -1209,20 +1213,20 @@ again a limit cone, i.e. `H^i(X)` is the value of the essentially constant syste
 @[stacks 0G3B]
 public theorem isEssentiallyConstant_op_and_exists_limit_cone_of_homology
     [IsCofiltered J] (A : J ⥤ DerivedCategory 𝒜) (a b : ℤ)
-    (hA : ∀ (i : ℤ), i < a ∨ b < i → ∀ j : J, IsZero ((homologyFunctor 𝒜 i).obj (A.obj j)))
-    (hH : ∀ i : ℤ, IsEssentiallyConstantInd (A ⋙ homologyFunctor 𝒜 i).op) :
+    (hA : ∀ (i : ℤ), i < a ∨ b < i → ∀ j : J, IsZero ((_root_.DerivedCategory.homologyFunctor 𝒜 i).obj (A.obj j)))
+    (hH : ∀ i : ℤ, IsEssentiallyConstantInd (A ⋙ _root_.DerivedCategory.homologyFunctor 𝒜 i).op) :
     IsEssentiallyConstantInd A.op ∧
       ∃ (n : J) (X : DerivedCategory 𝒜) (φ : A.obj n ⟶ X)
         (π : (Functor.const (Over n)).obj X ⟶ Over.forget n ⋙ A),
         π.app (Over.mk (𝟙 n)) ≫ φ = 𝟙 X ∧ Nonempty (IsLimit (Cone.mk X π)) ∧
-        ∀ i : ℤ, Nonempty (IsLimit ((homologyFunctor 𝒜 i).mapCone (Cone.mk X π))) := by
+        ∀ i : ℤ, Nonempty (IsLimit ((_root_.DerivedCategory.homologyFunctor 𝒜 i).mapCone (Cone.mk X π))) := by
   have hess : IsEssentiallyConstantInd A.op := by
     refine isEssentiallyConstant_op_of_homology (b + 1 - a).toNat a A (fun i hi j => hA i ?_ j) hH
     exact hi.imp id fun hi => by omega
   obtain ⟨X, n, ⟨w⟩⟩ := Witness.exists_witness hess
   refine ⟨hess, n, X, w.ret, (Witness.restrictedCone w).π, w.leg_ret,
     ⟨Witness.isLimitRestrictedCone w⟩, fun i => ?_⟩
-  exact ⟨Witness.isLimitRestrictedCone (w.mapFunctor (homologyFunctor 𝒜 i))⟩
+  exact ⟨Witness.isLimitRestrictedCone (w.mapFunctor (_root_.DerivedCategory.homologyFunctor 𝒜 i))⟩
 
 end
 
@@ -1238,11 +1242,11 @@ variable {𝒜 : Type u'} [Category.{v'} 𝒜] [Abelian 𝒜] [HasDerivedCategor
 
 /-- An object of the derived category whose cohomology vanishes in every degree is zero. -/
 private lemma isZero_of_forall_isZero_homology (X : DerivedCategory 𝒜)
-    (h : ∀ i : ℤ, IsZero ((homologyFunctor 𝒜 i).obj X)) : IsZero X := by
+    (h : ∀ i : ℤ, IsZero ((_root_.DerivedCategory.homologyFunctor 𝒜 i).obj X)) : IsZero X := by
   have hiso : IsIso (0 : X ⟶ X) := by
     rw [DerivedCategory.isIso_iff]
     intro n
-    have h0 : (homologyFunctor 𝒜 n).map (0 : X ⟶ X) = 𝟙 _ := by
+    have h0 : (_root_.DerivedCategory.homologyFunctor 𝒜 n).map (0 : X ⟶ X) = 𝟙 _ := by
       rw [Functor.map_zero]
       exact (h n).eq_of_src _ _
     rw [h0]
@@ -1255,7 +1259,7 @@ private lemma isZero_of_forall_isZero_homology (X : DerivedCategory 𝒜)
 /-- An essentially constant inverse system in the derived category whose cohomology is pro-zero
 in every degree is itself pro-zero. -/
 private lemma isProZero_of_isEssentiallyConstant_op (C : J ⥤ DerivedCategory 𝒜)
-    (hC : IsEssentiallyConstantInd C.op) (hH : ∀ i : ℤ, IsProZero (C ⋙ homologyFunctor 𝒜 i)) :
+    (hC : IsEssentiallyConstantInd C.op) (hH : ∀ i : ℤ, IsProZero (C ⋙ _root_.DerivedCategory.homologyFunctor 𝒜 i)) :
     IsProZero C := by
   obtain ⟨t, i₀, b, hab, hfac⟩ := hC
   have hab' : (t.ι.app i₀).unop ≫ b.unop = 𝟙 t.pt.unop := by
@@ -1264,13 +1268,13 @@ private lemma isProZero_of_isEssentiallyConstant_op (C : J ⥤ DerivedCategory �
     apply isZero_of_forall_isZero_homology
     intro i
     obtain ⟨k₀, g, hg⟩ := hH i i₀.unop
-    have hg' : (homologyFunctor 𝒜 i).map (C.map g) = 0 := hg
+    have hg' : (_root_.DerivedCategory.homologyFunctor 𝒜 i).map (C.map g) = 0 := hg
     have hnat : (t.ι.app (Opposite.op k₀)).unop ≫ C.map g = (t.ι.app i₀).unop := by
       simpa using congrArg Quiver.Hom.unop (t.ι.naturality (Quiver.Hom.op g))
     have hid : 𝟙 t.pt.unop = (t.ι.app (Opposite.op k₀)).unop ≫ C.map g ≫ b.unop := by
       rw [← Category.assoc, hnat, hab']
     rw [IsZero.iff_id_eq_zero]
-    have hz : (homologyFunctor 𝒜 i).map (𝟙 t.pt.unop) = 0 := by rw [hid]; simp [hg']
+    have hz : (_root_.DerivedCategory.homologyFunctor 𝒜 i).map (𝟙 t.pt.unop) = 0 := by rw [hid]; simp [hg']
     simpa using hz
   intro j
   obtain ⟨k, v, u, huv⟩ := hfac (Opposite.op j)
@@ -1292,10 +1296,10 @@ term has none and the first term has none in the next degree: exactness of the h
 at `H^i(C)`. -/
 private lemma isZero_homology_obj₃ (T : Triangle (DerivedCategory 𝒜))
     (hT : T ∈ distTriang (DerivedCategory 𝒜)) (i : ℤ)
-    (h₂ : IsZero ((homologyFunctor 𝒜 i).obj T.obj₂))
-    (h₁ : IsZero ((homologyFunctor 𝒜 (i + 1)).obj T.obj₁)) :
-    IsZero ((homologyFunctor 𝒜 i).obj T.obj₃) :=
-  ((homologyFunctor 𝒜 0).homologySequence_exact₃ T hT i (i + 1) rfl).isZero_of_both_isZero h₂ h₁
+    (h₂ : IsZero ((_root_.DerivedCategory.homologyFunctor 𝒜 i).obj T.obj₂))
+    (h₁ : IsZero ((_root_.DerivedCategory.homologyFunctor 𝒜 (i + 1)).obj T.obj₁)) :
+    IsZero ((_root_.DerivedCategory.homologyFunctor 𝒜 i).obj T.obj₃) :=
+  ((_root_.DerivedCategory.homologyFunctor 𝒜 0).homologySequence_exact₃ T hT i (i + 1) rfl).isZero_of_both_isZero h₂ h₁
 
 /-- **The vanishing which is the content of Stacks 0G3D.** Let `u : T ⟶ T'` and `v : T' ⟶ T''` be
 two consecutive morphisms of distinguished triangles. If `H^{p+1}(u.hom₁)` factors through
@@ -1310,24 +1314,24 @@ the homology sequence at `H^p(T'.obj₃)` turns the two vanishings into the asse
 private lemma homology_map_hom₃_comp_eq_zero {T T' T'' : Triangle (DerivedCategory 𝒜)}
     (hT : T ∈ distTriang (DerivedCategory 𝒜)) (hT' : T' ∈ distTriang (DerivedCategory 𝒜))
     (hT'' : T'' ∈ distTriang (DerivedCategory 𝒜)) (u : T ⟶ T') (v : T' ⟶ T'') (p : ℤ)
-    (h₁ : ∃ t, (homologyFunctor 𝒜 (p + 1)).map T.mor₁ ≫ t =
-      (homologyFunctor 𝒜 (p + 1)).map u.hom₁)
-    (h₂ : ∃ s, s ≫ (homologyFunctor 𝒜 p).map T''.mor₁ = (homologyFunctor 𝒜 p).map v.hom₂) :
-    (homologyFunctor 𝒜 p).map u.hom₃ ≫ (homologyFunctor 𝒜 p).map v.hom₃ = 0 := by
-  obtain ⟨t, ht⟩ : ∃ t, ((homologyFunctor 𝒜 0).shift (p + 1)).map T.mor₁ ≫ t =
-    ((homologyFunctor 𝒜 0).shift (p + 1)).map u.hom₁ := h₁
-  obtain ⟨s, hs⟩ : ∃ s, s ≫ ((homologyFunctor 𝒜 0).shift p).map T''.mor₁ =
-    ((homologyFunctor 𝒜 0).shift p).map v.hom₂ := h₂
-  have hδ : ((homologyFunctor 𝒜 0).shift p).map u.hom₃ ≫
-      (homologyFunctor 𝒜 0).homologySequenceδ T' p (p + 1) rfl = 0 := by
-    rw [Functor.homologySequenceδ_naturality (homologyFunctor 𝒜 0) u p (p + 1) rfl, ← ht,
-      ← Category.assoc, Functor.homologySequenceδ_comp (homologyFunctor 𝒜 0) _ hT p (p + 1) rfl,
+    (h₁ : ∃ t, (_root_.DerivedCategory.homologyFunctor 𝒜 (p + 1)).map T.mor₁ ≫ t =
+      (_root_.DerivedCategory.homologyFunctor 𝒜 (p + 1)).map u.hom₁)
+    (h₂ : ∃ s, s ≫ (_root_.DerivedCategory.homologyFunctor 𝒜 p).map T''.mor₁ = (_root_.DerivedCategory.homologyFunctor 𝒜 p).map v.hom₂) :
+    (_root_.DerivedCategory.homologyFunctor 𝒜 p).map u.hom₃ ≫ (_root_.DerivedCategory.homologyFunctor 𝒜 p).map v.hom₃ = 0 := by
+  obtain ⟨t, ht⟩ : ∃ t, ((_root_.DerivedCategory.homologyFunctor 𝒜 0).shift (p + 1)).map T.mor₁ ≫ t =
+    ((_root_.DerivedCategory.homologyFunctor 𝒜 0).shift (p + 1)).map u.hom₁ := h₁
+  obtain ⟨s, hs⟩ : ∃ s, s ≫ ((_root_.DerivedCategory.homologyFunctor 𝒜 0).shift p).map T''.mor₁ =
+    ((_root_.DerivedCategory.homologyFunctor 𝒜 0).shift p).map v.hom₂ := h₂
+  have hδ : ((_root_.DerivedCategory.homologyFunctor 𝒜 0).shift p).map u.hom₃ ≫
+      (_root_.DerivedCategory.homologyFunctor 𝒜 0).homologySequenceδ T' p (p + 1) rfl = 0 := by
+    rw [Functor.homologySequenceδ_naturality (_root_.DerivedCategory.homologyFunctor 𝒜 0) u p (p + 1) rfl, ← ht,
+      ← Category.assoc, Functor.homologySequenceδ_comp (_root_.DerivedCategory.homologyFunctor 𝒜 0) _ hT p (p + 1) rfl,
       zero_comp]
-  have hmor₂ : ((homologyFunctor 𝒜 0).shift p).map T'.mor₂ ≫
-      ((homologyFunctor 𝒜 0).shift p).map v.hom₃ = 0 := by
+  have hmor₂ : ((_root_.DerivedCategory.homologyFunctor 𝒜 0).shift p).map T'.mor₂ ≫
+      ((_root_.DerivedCategory.homologyFunctor 𝒜 0).shift p).map v.hom₃ = 0 := by
     rw [← Functor.map_comp, v.comm₂, Functor.map_comp, ← hs, Category.assoc, ← Functor.map_comp,
       comp_distTriang_mor_zero₁₂ _ hT'', Functor.map_zero, comp_zero]
-  exact ((homologyFunctor 𝒜 0).homologySequence_exact₃ T' hT' p (p + 1)
+  exact ((_root_.DerivedCategory.homologyFunctor 𝒜 0).homologySequence_exact₃ T' hT' p (p + 1)
     rfl).comp_eq_zero hδ hmor₂
 
 end Triangles
@@ -1379,9 +1383,9 @@ morphism of inverse systems indexed by `ℕᵒᵖ` in `D(𝒜)`, with cohomology
 and assume that in every degree the one-step transitions have a pro-inverse on cohomology. Then
 the index `0` has a refinement which is a pro-inverse of `α`. -/
 private lemma exists_proInverse_of_seq {A B : ℕᵒᵖ ⥤ DerivedCategory 𝒜} (α : A ⟶ B) (a b : ℤ)
-    (hA : ∀ i : ℤ, i < a ∨ b < i → ∀ n : ℕᵒᵖ, IsZero ((homologyFunctor 𝒜 i).obj (A.obj n)))
-    (hB : ∀ i : ℤ, i < a ∨ b < i → ∀ n : ℕᵒᵖ, IsZero ((homologyFunctor 𝒜 i).obj (B.obj n)))
-    (hP : ∀ (i : ℤ) (n : ℕ), HasProInverse (Functor.whiskerRight α (homologyFunctor 𝒜 i))
+    (hA : ∀ i : ℤ, i < a ∨ b < i → ∀ n : ℕᵒᵖ, IsZero ((_root_.DerivedCategory.homologyFunctor 𝒜 i).obj (A.obj n)))
+    (hB : ∀ i : ℤ, i < a ∨ b < i → ∀ n : ℕᵒᵖ, IsZero ((_root_.DerivedCategory.homologyFunctor 𝒜 i).obj (B.obj n)))
+    (hP : ∀ (i : ℤ) (n : ℕ), HasProInverse (Functor.whiskerRight α (_root_.DerivedCategory.homologyFunctor 𝒜 i))
       (homOfLE (n.le_add_right 1)).op) :
     ∃ (k : ℕᵒᵖ) (f : k ⟶ Opposite.op 0), HasProInverse α f := by
   obtain ⟨Z, m₂, m₃, hdist⟩ :
@@ -1413,7 +1417,7 @@ private lemma exists_proInverse_of_seq {A B : ℕᵒᵖ ⥤ DerivedCategory 𝒜
     fun f => (ofOpSequence_map_hom₁_hom₂ α φ hφ₁ hφ₂ f).1
   have hom₂ : ∀ {n₁ n₂ : ℕᵒᵖ} (f : n₁ ⟶ n₂), (T.map f).hom₂ = B.map f :=
     fun f => (ofOpSequence_map_hom₁_hom₂ α φ hφ₁ hφ₂ f).2
-  have hC₃ : ∀ p : ℤ, IsProZero ((T ⋙ Triangle.π₃) ⋙ homologyFunctor 𝒜 p) := by
+  have hC₃ : ∀ p : ℤ, IsProZero ((T ⋙ Triangle.π₃) ⋙ _root_.DerivedCategory.homologyFunctor 𝒜 p) := by
     intro p n
     obtain ⟨n₀, rfl⟩ : ∃ n₀ : ℕ, n = Opposite.op n₀ := ⟨n.unop, rfl⟩
     obtain ⟨s, -, hs⟩ := hP p n₀
@@ -1451,18 +1455,18 @@ transition morphisms. Then the maps `A_j ⟶ B_j` determine an isomorphism of pr
 @[stacks 0G3D]
 public theorem exists_proInverse_of_proInverse_homology [IsCofiltered J]
     {A B : J ⥤ DerivedCategory 𝒜} (α : A ⟶ B) (a b : ℤ)
-    (hA : ∀ i : ℤ, i < a ∨ b < i → ∀ j : J, IsZero ((homologyFunctor 𝒜 i).obj (A.obj j)))
-    (hB : ∀ i : ℤ, i < a ∨ b < i → ∀ j : J, IsZero ((homologyFunctor 𝒜 i).obj (B.obj j)))
+    (hA : ∀ i : ℤ, i < a ∨ b < i → ∀ j : J, IsZero ((_root_.DerivedCategory.homologyFunctor 𝒜 i).obj (A.obj j)))
+    (hB : ∀ i : ℤ, i < a ∨ b < i → ∀ j : J, IsZero ((_root_.DerivedCategory.homologyFunctor 𝒜 i).obj (B.obj j)))
     (hH : ∀ (i : ℤ) (j : J), ∃ (k : J) (f : k ⟶ j)
-      (s : (homologyFunctor 𝒜 i).obj (B.obj k) ⟶ (homologyFunctor 𝒜 i).obj (A.obj j)),
-      (homologyFunctor 𝒜 i).map (α.app k) ≫ s = (homologyFunctor 𝒜 i).map (A.map f) ∧
-        s ≫ (homologyFunctor 𝒜 i).map (α.app j) = (homologyFunctor 𝒜 i).map (B.map f))
+      (s : (_root_.DerivedCategory.homologyFunctor 𝒜 i).obj (B.obj k) ⟶ (_root_.DerivedCategory.homologyFunctor 𝒜 i).obj (A.obj j)),
+      (_root_.DerivedCategory.homologyFunctor 𝒜 i).map (α.app k) ≫ s = (_root_.DerivedCategory.homologyFunctor 𝒜 i).map (A.map f) ∧
+        s ≫ (_root_.DerivedCategory.homologyFunctor 𝒜 i).map (α.app j) = (_root_.DerivedCategory.homologyFunctor 𝒜 i).map (B.map f))
     (j : J) :
     ∃ (k : J) (f : k ⟶ j) (s : B.obj k ⟶ A.obj j),
       α.app k ≫ s = A.map f ∧ s ≫ α.app j = B.map f := by
   obtain ⟨c, g, rfl, hg⟩ := exists_seq_of_forall_exists
-    (fun _ _ f => ∀ i : ℤ, HasProInverse (Functor.whiskerRight α (homologyFunctor 𝒜 i)) f)
-    (fun j' => exists_refinement (fun i => Functor.whiskerRight α (homologyFunctor 𝒜 i)) a b
+    (fun _ _ f => ∀ i : ℤ, HasProInverse (Functor.whiskerRight α (_root_.DerivedCategory.homologyFunctor 𝒜 i)) f)
+    (fun j' => exists_refinement (fun i => Functor.whiskerRight α (_root_.DerivedCategory.homologyFunctor 𝒜 i)) a b
       hA hB hH j') j
   obtain ⟨k, f, s, hs₁, hs₂⟩ := exists_proInverse_of_seq
     (Functor.whiskerLeft (Functor.ofOpSequence g) α) a b
@@ -1477,3 +1481,4 @@ end Main
 end DerivedCategory
 
 end
+end Stacks

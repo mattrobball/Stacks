@@ -54,9 +54,9 @@ tensor factor. Combined with `j^{-1}Rj_* = id`, it gives the identification
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -195,7 +195,7 @@ instance isIso_etaleDerivedInverseImageCounit :
 
 /-- The projection map `j_!(j^{-1}L ⊗^L_Λ Z) ⟶ L ⊗^L_Λ j_!Z`. -/
 abbrev etaleDerivedProjectionMap :=
-  extensionProjectionMap (etaleDerivedExtensionByZeroAdj.{u, r} Λ j)
+  CategoryTheory.extensionProjectionMap (etaleDerivedExtensionByZeroAdj.{u, r} Λ j)
     (etaleDerivedTensor.{u, r} Λ X) (etaleDerivedTensor.{u, r} Λ U)
     (etaleDerivedInverseImageTensorIso.{u, r} Λ j)
 
@@ -218,7 +218,7 @@ instance isIso_etaleDerivedProjectionMap_app_app (L : DerivedCategory (EtaleModu
         ((etaleDerivedInverseImageTensorIso.{u, r} Λ i).app
           (L, (etaleModuleDerivedExtensionByZeroUnbounded.{u, r} Λ j).obj Z))
     exact ⟨⟨hT.to_ _, hS.eq_of_src _ _, hT.eq_of_src _ _⟩⟩
-  · exact isIso_map_extensionProjectionMapApp (etaleDerivedExtensionByZeroAdj.{u, r} Λ j) _ _ _ L Z
+  · exact CategoryTheory.isIso_map_extensionProjectionMapApp (etaleDerivedExtensionByZeroAdj.{u, r} Λ j) _ _ _ L Z
 
 /-- For fixed `L`, the projection map `j_!(j^{-1}L ⊗^L_Λ -) ⟶ L ⊗^L_Λ j_!(-)` is a natural
 isomorphism. -/

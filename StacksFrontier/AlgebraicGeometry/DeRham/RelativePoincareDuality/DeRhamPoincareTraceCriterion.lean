@@ -24,13 +24,14 @@ truncations produces.
 * [Stacks Project, Tag 0G8K](https://stacks.math.columbia.edu/tag/0G8K)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Stacks.StandardDerivedModel
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
 open Stacks.DerivedTensor.RingedSite (DerivedModules derivedTensorProductFunctor
@@ -41,6 +42,7 @@ open Stacks.Cohomology.ProjectionFormulaInternalHomOnRingedTopoi (TensorHomAdjun
 universe u
 
 namespace AlgebraicGeometry.RelativeDualitySituation
+open scoped _root_.AlgebraicGeometry
 
 variable (D : RelativeDualitySituation.{u})
 
@@ -54,12 +56,12 @@ theorem isDeRhamPoincareTrace_iff
       (Stacks.Duality.derivedStructureSheafInDegree D.S 0).obj) :
     D.IsDeRhamPoincareTrace t ↔
       Stacks.Cohomology.PerfectComplexes.IsPerfect (X := D.S.toRingedSpace)
-        D.f.deRhamDirectImage ∧
+        (Scheme.Hom.deRhamDirectImage D.f) ∧
       Stacks.Cohomology.PerfectComplexes.IsPerfect (X := D.S.toRingedSpace)
         ((derivedPushforward (inverseImageBaseProjection D.f)).obj
           ((Scheme.deRhamDerived D.f)⟦(2 * D.n : ℤ)⟧)) ∧
       letI := (canonicalDerivedTensorProduct (inverseImageBase D.f).sheaf).commShift₂
-      (D.f.deRhamPushData (2 * D.n)).Perf t (SheafOfModules.deRhamDerivedMul _ _) := by
+      ((Scheme.Hom.deRhamPushData D.f (2 * D.n))).Perf t (SheafOfModules.deRhamDerivedMul _ _) := by
   let := (canonicalDerivedTensorProduct (inverseImageBase D.f).sheaf).commShift₂
   unfold IsDeRhamPoincareTrace IsPerfectDerivedPairing
   refine and_congr Iff.rfl (and_congr Iff.rfl ?_)
@@ -68,3 +70,5 @@ theorem isDeRhamPoincareTrace_iff
   rfl
 
 end AlgebraicGeometry.RelativeDualitySituation
+end
+end Stacks

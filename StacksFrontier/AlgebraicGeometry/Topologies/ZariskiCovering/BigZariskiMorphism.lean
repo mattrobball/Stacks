@@ -65,13 +65,15 @@ functor.
 * [Stacks Project, Lemma 34.3.7 (Tag 0210)](https://stacks.math.columbia.edu/tag/0210)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 0210 "the postcomposition functor" CategoryTheory.Over.map
 add_to_stacks 0210 "the base-change functor" CategoryTheory.Over.pullback
@@ -137,12 +139,12 @@ public noncomputable def bigZariskiMorphism :
   { pushforward := (Over.map f).sheafPushforwardCocontinuous
       (Type (u + 1)) (BigZariskiOver.topology B T.obj T.property)
       (BigZariskiOver.topology B S.obj S.property)
-    inverseImage := (Over.map f).sheafPullbackCocontinuous
+    inverseImage := (CategoryTheory.Functor.sheafPullbackCocontinuous (Over.map f)
       (Type (u + 1)) (BigZariskiOver.topology B T.obj T.property)
-      (BigZariskiOver.topology B S.obj S.property)
-    adj := (Over.map f).sheafAdjunctionPullbackCocontinuous
+      (BigZariskiOver.topology B S.obj S.property))
+    adj := (CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous (Over.map f)
       (Type (u + 1)) (BigZariskiOver.topology B T.obj T.property)
-      (BigZariskiOver.topology B S.obj S.property)
+      (BigZariskiOver.topology B S.obj S.property))
     preservesFiniteLimits := by infer_instance }
 
 /-- **Stacks 0210.** The sheaf pullback along postcomposition is the lower shriek, left
@@ -153,15 +155,15 @@ public noncomputable def bigZariskiLowerShriekAdjunction :
       (BigZariskiOver.topology B T.obj T.property)
       (BigZariskiOver.topology B S.obj S.property) ⊣
         (bigZariskiMorphism B T S f).inverseImage :=
-  (((Over.map f).sheafAdjunctionLowerShriek (Type (u + 1))
+  (((CategoryTheory.Functor.sheafAdjunctionLowerShriek (Over.map f) (Type (u + 1))
       (BigZariskiOver.topology B T.obj T.property)
-      (BigZariskiOver.topology B S.obj S.property)).ofNatIsoLeft
+      (BigZariskiOver.topology B S.obj S.property))).ofNatIsoLeft
       (Functor.sheafPullbackConstruction.sheafPullbackIso (Over.map f)
         (Type (u + 1)) (BigZariskiOver.topology B T.obj T.property)
         (BigZariskiOver.topology B S.obj S.property)).symm).ofNatIsoRight
-    ((Over.map f).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
+    ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Over.map f)
       (Type (u + 1)) (BigZariskiOver.topology B T.obj T.property)
-      (BigZariskiOver.topology B S.obj S.property)).symm
+      (BigZariskiOver.topology B S.obj S.property))).symm
 
 /-- **Stacks 0210.** The lower shriek commutes with fibre products. -/
 @[stacks 0210 "lower shriek preserves fibre products"]
@@ -174,7 +176,7 @@ public instance bigZariskiLowerShriek_preservesPullbacks :
   let : HasEqualizers (Over S) := bigZariskiOver_hasEqualizers B S
   let : PreservesLimitsOfShape WalkingCospan (Over.map f) :=
     overMap_preservesLimitsOfShape_of_isConnected (f := f)
-  exact Functor.preservesLimitsOfShape_sheafPullback (Over.map f)
+  exact CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback (Over.map f)
     (BigZariskiOver.topology B T.obj T.property)
     (BigZariskiOver.topology B S.obj S.property) (I := WalkingCospan)
 
@@ -189,10 +191,11 @@ public instance bigZariskiLowerShriek_preservesEqualizers :
   let : HasEqualizers (Over S) := bigZariskiOver_hasEqualizers B S
   let : PreservesLimitsOfShape WalkingParallelPair (Over.map f) :=
     overMap_preservesLimitsOfShape_of_isConnected (f := f)
-  exact Functor.preservesLimitsOfShape_sheafPullback (Over.map f)
+  exact CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback (Over.map f)
     (BigZariskiOver.topology B T.obj T.property)
     (BigZariskiOver.topology B S.obj S.property) (I := WalkingParallelPair)
 
 end AlgebraicGeometry
 
 end
+end Stacks

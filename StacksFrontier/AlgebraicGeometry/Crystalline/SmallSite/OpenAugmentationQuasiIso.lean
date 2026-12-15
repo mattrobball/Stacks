@@ -65,6 +65,7 @@ library and is not proved here.
 * [Stacks Project, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -77,7 +78,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite Simplicial
 
 universe u
 
@@ -179,3 +180,5 @@ theorem quasiIso_openAugmentationNat_of_quasiIso (hT : IsOpenProCovering S W T)
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

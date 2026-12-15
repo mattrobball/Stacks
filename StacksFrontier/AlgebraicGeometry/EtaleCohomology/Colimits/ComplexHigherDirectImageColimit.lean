@@ -62,14 +62,14 @@ bound is `min a 0`, so that every shift of it stays above the bound.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open CochainComplex (plusDerivedObj)
+open _root_.Stacks.CochainComplex (plusDerivedObj)
 
 universe u
 
@@ -80,10 +80,10 @@ variable {𝒞 : Type*} [Category* 𝒞] {K : Type*} [Quiver K] {A A' : K → �
   {B B' : 𝒞} {ψ : ∀ i, A i ⟶ B} {ψ' : ∀ i, A' i ⟶ B'}
 
 /-- **The colimit of a system is invariant under isomorphism of systems.** -/
-theorem iff_of_isoSystem (θ : ∀ i, A i ≅ A' i) (e : B ≅ B')
+theorem _root_.Stacks.CategoryTheory.Limits.IsSystemColimit.iff_of_isoSystem (θ : ∀ i, A i ≅ A' i) (e : B ≅ B')
     (hT : ∀ {i j : K} (a : i ⟶ j), T a ≫ (θ i).hom = (θ j).hom ≫ T' a)
     (hψ : ∀ i, ψ i ≫ e.hom = (θ i).hom ≫ ψ' i) :
-    IsSystemColimit A T B ψ ↔ IsSystemColimit A' T' B' ψ' :=
+    Stacks.CategoryTheory.Limits.IsSystemColimit A T B ψ ↔ Stacks.CategoryTheory.Limits.IsSystemColimit A' T' B' ψ' :=
   ⟨fun h => h.of_isoSystem θ e hT hψ, fun h => h.of_isoSystem (fun i => (θ i).symm) e.symm
     (fun a => by
       rw [Iso.symm_hom, Iso.symm_hom, Iso.comp_inv_eq, Category.assoc, hT a,
@@ -93,9 +93,9 @@ theorem iff_of_isoSystem (θ : ∀ i, A i ≅ A' i) (e : B ≅ B')
         Iso.inv_hom_id_assoc])⟩
 
 /-- **A system of zero objects has the zero object as colimit.** -/
-theorem of_isZero [HasZeroMorphisms 𝒞] (hA : ∀ i, IsZero (A i)) (hB : IsZero B) :
-    IsSystemColimit A T B ψ := by
-  unfold IsSystemColimit
+theorem _root_.Stacks.CategoryTheory.Limits.IsSystemColimit.of_isZero [HasZeroMorphisms 𝒞] (hA : ∀ i, IsZero (A i)) (hB : IsZero B) :
+    Stacks.CategoryTheory.Limits.IsSystemColimit A T B ψ := by
+  unfold Stacks.CategoryTheory.Limits.IsSystemColimit
   intros
   refine ⟨0, fun i => (hA i).eq_of_src _ _, ?_⟩
   intros
@@ -105,8 +105,8 @@ end CategoryTheory.Limits.IsSystemColimit
 
 namespace Stacks.EtaleCohomology.LimitHigherDirectImage
 
-attribute [local instance] HasDerivedCategory.standard Functor.commShiftRightDerivedFunctorPlus
-  Functor.isTriangulated_rightDerivedFunctorPlus
+attribute [local instance] HasDerivedCategory.standard DerivedIndexing.commShiftRightDerivedFunctorPlus
+  DerivedIndexing.isTriangulated_rightDerivedFunctorPlus
 
 /-! ### Maps of complexes in `D^+` -/
 
@@ -130,7 +130,7 @@ theorem smallEtaleComplexPullbackComparison_naturality (a : ℤ) {X Y : Scheme.{
         smallEtaleComplexPullbackComparison a f F' G' ι' =
       smallEtaleComplexPullbackComparison a f F G ι ≫ plusComplexMap a β := by
   let : IsIso (smallEtalePullbackAb f).rightDerivedFunctorPlusUnith :=
-    (smallEtalePullbackAb f).isIso_rightDerivedFunctorPlusUnit_of_preservesHomology
+    (CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology (smallEtalePullbackAb f))
   rw [smallEtaleComplexPullbackComparison_eq, smallEtaleComplexPullbackComparison_eq]
   have hnat := (asIso (smallEtalePullbackAb f).rightDerivedFunctorPlusUnith).inv.naturality
     (ObjectProperty.homMk ((HomotopyCategory.quotient _ _).map α) :
@@ -163,7 +163,7 @@ theorem isZero_homologyAb_derivedPushforwardAb {X S : Scheme.{u}} (g : X ⟶ S) 
     rw [← DerivedCategory.Plus.isGE_ι_obj_iff]
     exact DerivedCategory.TStructure.t.isGE_of_iso
       ((DerivedCategory.quotientCompQhIso _).symm.app K) n
-  have := Functor.isGE_rightDerivedFunctorPlus_obj (smallEtalePushforwardAb g)
+  have := CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj (smallEtalePushforwardAb g)
     (plusDerivedObj b K) n
   exact DerivedCategory.Plus.isZero_homology_of_isGE _ n q hq
 
@@ -233,8 +233,8 @@ end Morphism
 /-- Abelian sheaves on a small étale site have colimits of the shape of the systems over a
 preordered set. -/
 theorem hasColimitsOfShape_systemLift_sheaf {I : Type u} [Preorder I] (X : Scheme.{u}) :
-    HasColimitsOfShape (SystemLift I) (Sheaf (smallEtaleTopology X) Ab.{u + 1}) :=
-  hasColimitsOfShape_sheaf_smallEtaleTopology.{u, u + 1} X _
+    HasColimitsOfShape (CategoryTheory.Limits.SystemLift I) (Sheaf (smallEtaleTopology X) Ab.{u + 1}) :=
+  AlgebraicGeometry.Scheme.hasColimitsOfShape_sheaf_smallEtaleTopology.{u, u + 1} X _
 
 attribute [local instance] hasColimitsOfShape_systemLift_sheaf
 
@@ -246,7 +246,7 @@ abbrev complexColimitDesc {I : Type u} [Preorder I] {DX DS : Iᵒᵖ ⥤ Scheme.
     (𝓕 : CochainComplex (Sheaf (smallEtaleTopology cX.pt) Ab.{u + 1}) ℤ) [𝓕.IsStrictlyGE b]
     (ι : ∀ i : Iᵒᵖ, ((smallEtalePullbackAb (cX.π.app i)).mapHomologicalComplex _).obj (F.obj i) ⟶ 𝓕)
     (hι : F.IsPullbackCocone cX ι) :
-    colimit (SystemLift.functor
+    colimit (CategoryTheory.Limits.SystemLift.functor
         (fun i => (smallEtalePullbackAb (cS.π.app i)).obj
           ((complexHigherDirectImageSystem γ q b F).obj i))
         (fun {i j} a => (complexHigherDirectImageSystem γ q b F).pullbackDiagramMap cS
@@ -254,7 +254,7 @@ abbrev complexColimitDesc {I : Type u} [Preorder I] {DX DS : Iᵒᵖ ⥤ Scheme.
         (fun a c => (complexHigherDirectImageSystem γ q b F).pullbackDiagramMap_comp cS a c)) ⟶
       (homologyAb cS.pt q).obj
         ((derivedPushforwardAb (limitMorphism γ cX cS hcS)).obj (plusDerivedObj b 𝓕)) :=
-  SystemLift.colimitDesc
+  CategoryTheory.Limits.SystemLift.colimitDesc
     (fun a c => (complexHigherDirectImageSystem γ q b F).pullbackDiagramMap_comp cS a c)
     (complexLeg γ q b F cX cS hcS 𝓕 ι) (fun a => complexLeg_cocone γ q b F cX cS hcS 𝓕 ι hι a)
 
@@ -444,7 +444,7 @@ theorem epi_complexColimitDesc_of_shortExact (q q' : ℤ) (hq : q + 1 = q')
   have := hasExactColimitsOfShape_systemLift_sheaf (I := I) cS.pt
   have hT' := mapTriangle_trianglehPlusOfDegreewiseSplit_distinguished b
     (limitMorphism γ cX cS hcS) σ'
-  exact SystemLift.epi_colimitDesc_of_exact
+  exact CategoryTheory.Limits.SystemLift.epi_colimitDesc_of_exact
     (fun a c => (complexHigherDirectImageSystem γ q b F₁).pullbackDiagramMap_comp cS a c)
     (fun a c => (complexHigherDirectImageSystem γ q b F₂).pullbackDiagramMap_comp cS a c)
     (fun a c => (complexHigherDirectImageSystem γ q b F₃).pullbackDiagramMap_comp cS a c)
@@ -491,7 +491,7 @@ theorem mono_complexColimitDesc_of_shortExact (q₀ q : ℤ) (hq : q₀ + 1 = q)
   have := hasExactColimitsOfShape_systemLift_sheaf (I := I) cS.pt
   have hT' := mapTriangle_trianglehPlusOfDegreewiseSplit_distinguished b
     (limitMorphism γ cX cS hcS) σ'
-  exact SystemLift.mono_colimitDesc_of_exact
+  exact CategoryTheory.Limits.SystemLift.mono_colimitDesc_of_exact
     (fun a c => (complexHigherDirectImageSystem γ q₀ b F₃).pullbackDiagramMap_comp cS a c)
     (fun a c => (complexHigherDirectImageSystem γ q b F₁).pullbackDiagramMap_comp cS a c)
     (fun a c => (complexHigherDirectImageSystem γ q b F₂).pullbackDiagramMap_comp cS a c)
@@ -576,8 +576,8 @@ end Stacks.EtaleCohomology.EtaleComplexSystem
 
 namespace Stacks.EtaleCohomology.LimitHigherDirectImage
 
-attribute [local instance] HasDerivedCategory.standard Functor.commShiftRightDerivedFunctorPlus
-  Functor.isTriangulated_rightDerivedFunctorPlus
+attribute [local instance] HasDerivedCategory.standard DerivedIndexing.commShiftRightDerivedFunctorPlus
+  DerivedIndexing.isTriangulated_rightDerivedFunctorPlus
   LimitHigherDirectImage.hasColimitsOfShape_systemLift_sheaf
 
 /-- The connecting morphism of the derived direct image of a degreewise split sequence is an
@@ -660,7 +660,7 @@ theorem isComplexHigherDirectImageColimit_single_iff (hb : b ≤ i₀) (q q' : �
   have hZ' : ∀ i k, IsZero (((single DX G i₀).obj i).X k) ∨
       IsZero (((HomologicalComplex.single _ (ComplexShape.up ℤ) i₁).obj 𝓖).X k) := fun i k =>
     CochainComplex.isZero_doubleShortComplex_X₃_or_X₁ (X := G.obj i) hi 𝓖 k
-  exact IsSystemColimit.iff_of_isoSystem
+  exact CategoryTheory.Limits.IsSystemColimit.iff_of_isoSystem
     (fun i => (smallEtalePullbackAb (cS.π.app i)).mapIso (@asIso _ _ _ _ _
       (isIso_homologySequenceδ_of_isZero_X₂ b (γ.app i) (σ i)
         (CochainComplex.isZero_plusHomotopyObj_double_id (G.obj i) hi b) q q' hq)))
@@ -704,7 +704,7 @@ private theorem mapHomotopyCategoryPlusSingleFunctor_inv_app_comp_homMk {C D : T
     (G : C) (G' : D) (φ : F.obj G ⟶ G')
     [CochainComplex.IsStrictlyGE ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G) b]
     [CochainComplex.IsStrictlyGE ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G') b] :
-    (Functor.mapHomotopyCategoryPlusSingleFunctor F 0).inv.app G ≫
+    (CategoryTheory.Functor.mapHomotopyCategoryPlusSingleFunctor F 0).inv.app G ≫
       (ObjectProperty.homMk ((HomotopyCategory.quotient _ _).map
         ((F.mapCochainComplexSingleFunctor 0).hom.app G ≫
           (HomologicalComplex.single _ (ComplexShape.up ℤ) 0).map φ)) :
@@ -733,7 +733,7 @@ theorem derivedPullback_map_singleFunctorPlusIsoCompQh_comp {Y T : Scheme.{u}} (
     (φ : (smallEtalePullbackAb e).obj G ⟶ G')
     [CochainComplex.IsStrictlyGE ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G) b]
     [CochainComplex.IsStrictlyGE ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G') b] :
-    (derivedPullbackAb e).map ((Functor.singleFunctorPlusIsoCompQh 0).hom.app G) ≫
+    (derivedPullbackAb e).map ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0).hom.app G) ≫
         smallEtaleComplexPullbackComparison b e
           ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G)
           ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G')
@@ -742,9 +742,9 @@ theorem derivedPullback_map_singleFunctorPlusIsoCompQh_comp {Y T : Scheme.{u}} (
       (Stacks.DerivedFunctor.exactSingleFunctorRightDerivedPlusIso
         (smallEtalePullbackAb e) 0).inv.app G ≫
         (DerivedCategory.Plus.singleFunctor _ 0).map φ ≫
-          (Functor.singleFunctorPlusIsoCompQh 0).hom.app G' := by
+          (CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0).hom.app G' := by
   let : IsIso (smallEtalePullbackAb e).rightDerivedFunctorPlusUnith :=
-    (smallEtalePullbackAb e).isIso_rightDerivedFunctorPlusUnit_of_preservesHomology
+    (CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology (smallEtalePullbackAb e))
   have h1 := Stacks.DerivedFunctor.exactSingleFunctorRightDerivedPlusIso_hom_app
     (smallEtalePullbackAb e) G
   have h2 := smallEtaleComplexPullbackComparison_eq b e
@@ -754,14 +754,14 @@ theorem derivedPullback_map_singleFunctorPlusIsoCompQh_comp {Y T : Scheme.{u}} (
       (HomologicalComplex.single _ (ComplexShape.up ℤ) 0).map φ)
   have h3 :=
     mapHomotopyCategoryPlusSingleFunctor_inv_app_comp_homMk (smallEtalePullbackAb e) b G G' φ
-  have h4 := (Functor.singleFunctorPlusIsoCompQh (A := Sheaf (smallEtaleTopology Y) Ab.{u + 1})
+  have h4 := (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := Sheaf (smallEtaleTopology Y) Ab.{u + 1})
     0).hom.naturality φ
   simp only [Functor.comp_map] at h4
   exact key_d_chain h1 h2 ((Functor.map_comp _ _ _).symm.trans (congrArg _ h3)) h4
     ((asIso (smallEtalePullbackAb e).rightDerivedFunctorPlusUnith).hom_inv_id_app _)
     ((Functor.map_comp _ _ _).symm.trans
       ((congrArg (smallEtalePullbackAb e).rightDerivedFunctorPlus.map
-        (Iso.inv_hom_id_app (Functor.singleFunctorPlusIsoCompQh 0) G)).trans
+        (Iso.inv_hom_id_app (CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0) G)).trans
           (CategoryTheory.Functor.map_id _ _)))
     ((Stacks.DerivedFunctor.exactSingleFunctorRightDerivedPlusIso (smallEtalePullbackAb e)
       0).inv_hom_id_app G)
@@ -778,7 +778,7 @@ def singleHigherDirectImageIso {X S : Scheme.{u}} (g : X ⟶ S) (b : ℤ) (q : �
         (plusDerivedObj b ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G))) :=
   (Stacks.DerivedIndexing.rightDerivedIso (smallEtalePushforwardAb g) q).app G ≪≫
     (homologyAb S q).mapIso ((derivedPushforwardAb g).mapIso
-      ((Functor.singleFunctorPlusIsoCompQh 0).app G))
+      ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0).app G))
 
 private theorem key_zero_chain {𝒳 : Type*} [Category* 𝒳]
     {P₀ P₁ P₂ P₃ P₄ P₅ P₆ P₇ P₈ Q₁ Q₂ Q₃ : 𝒳} {T : P₀ ⟶ P₅} {r₁ : P₀ ⟶ P₁} {A₂ : P₁ ⟶ P₂}
@@ -817,7 +817,7 @@ theorem higherBaseChangeMapAb_comp_singleHigherDirectImageIso {X' Y S T : Scheme
               (HomologicalComplex.single _ (ComplexShape.up ℤ) 0).map φ)) := by
   have n₄ := (Functor.map_comp _ _ _).symm.trans ((congrArg (homologyAb X' q).map
     ((smallEtaleDerivedBaseChangeAb f' g h e w).naturality
-      ((Functor.singleFunctorPlusIsoCompQh 0).hom.app G))).trans (Functor.map_comp _ _ _))
+      ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0).hom.app G))).trans (Functor.map_comp _ _ _))
   have n₅ := ((derivedPushforwardAb h ⋙ homologyAb X' q).map_comp _ _).symm.trans
     ((congrArg (derivedPushforwardAb h ⋙ homologyAb X' q).map
       (derivedPullback_map_singleFunctorPlusIsoCompQh_comp e b G G' φ)).trans
@@ -826,12 +826,12 @@ theorem higherBaseChangeMapAb_comp_singleHigherDirectImageIso {X' Y S T : Scheme
   have hθh : (singleHigherDirectImageIso h b q G').hom =
       (Stacks.DerivedIndexing.rightDerivedIso (smallEtalePushforwardAb h) q).hom.app G' ≫
         (homologyAb X' q).map ((derivedPushforwardAb h).map
-          ((Functor.singleFunctorPlusIsoCompQh 0).hom.app G')) := rfl
+          ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0).hom.app G')) := rfl
   have hθg : (smallEtalePullbackAb f').map (singleHigherDirectImageIso g b q G).hom =
       (smallEtalePullbackAb f').map
           ((Stacks.DerivedIndexing.rightDerivedIso (smallEtalePushforwardAb g) q).hom.app G) ≫
         (smallEtalePullbackAb f').map ((homologyAb S q).map ((derivedPushforwardAb g).map
-          ((Functor.singleFunctorPlusIsoCompQh 0).hom.app G))) :=
+          ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0).hom.app G))) :=
     Functor.map_comp _ _ _
   have hdef : (higherBaseChangeMapAb f' g h e w q).app G =
       ((smallEtalePullbackAb f').map
@@ -856,7 +856,7 @@ theorem higherBaseChangeMapAb_comp_singleHigherDirectImageIso {X' Y S T : Scheme
       ((smallEtalePullbackAb e).obj G))
     ((Stacks.DerivedFunctor.exactRightDerivedPlusHomologyIso (smallEtalePullbackAb f')
       q).inv.naturality
-        ((derivedPushforwardAb g).map ((Functor.singleFunctorPlusIsoCompQh 0).hom.app G)))
+        ((derivedPushforwardAb g).map ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0).hom.app G)))
     n₄ n₅
 
 end SingleZero
@@ -934,7 +934,7 @@ theorem isComplexHigherDirectImageColimit_single_zero (b : ℤ) (q : ℕ)
     [CochainComplex.IsStrictlyGE ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj 𝓖) b] :
     IsComplexHigherDirectImageColimit γ q b (single DX G 0) cX cS hcS
       ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj 𝓖) (singleι G ιG 0) :=
-  (IsSystemColimit.iff_of_isoSystem
+  (CategoryTheory.Limits.IsSystemColimit.iff_of_isoSystem
     (fun i => (smallEtalePullbackAb (cS.π.app i)).mapIso
       (singleHigherDirectImageIso (γ.app i) b q (G.obj i)))
     (singleHigherDirectImageIso (limitMorphism γ cX cS hcS) b q 𝓖)

@@ -40,13 +40,15 @@ and the fpqc topology.
 * [Stacks Project, Tag 03P5](https://stacks.math.columbia.edu/tag/03P5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 03P5 "representation by the constant group scheme"
   AlgebraicGeometry.constantGroupSchemePointsIsoLocallyConstantMaps
@@ -56,7 +58,7 @@ add_to_stacks 03P5 "representation by the constant group scheme"
 presheaves of groups from the constant sheaf to the group-valued functor of points of `G_S`
 composed with `H`, and the condition that this isomorphism sends the image of each `g : G` under
 the sheafification unit to the constant map with value `g`. -/
-public def GroupSheafRepresentation {C : Type (u + 1)} [Category.{u} C] (S : Scheme.{u})
+public def GroupSheafRepresentation {C : Type (u + 1)} [Category.{u} C] (S : AlgebraicGeometry.Scheme.{u})
     (H : C ⥤ Over S) (J : GrothendieckTopology C) (G : Type (max (u + 1) v)) [Small.{u} G]
     [Group G] : Type _ :=
   Σ' h : HasWeakSheafify J GrpCat.{max (u + 1) v},
@@ -73,7 +75,7 @@ public def GroupSheafRepresentation {C : Type (u + 1)} [Category.{u} C] (S : Sch
 /-- The map of presheaves of groups sending `g : G` to the constant map with value `g`, from
 the constant presheaf on a site `C` to the locally constant maps on the schemes `H.obj T`. -/
 public def constantToLocallyConstantMapsOnGrp {C : Type (u + 1)} [Category.{u} C]
-    (S : Scheme.{u}) (H : C ⥤ Over S) (G : Type (max (u + 1) v)) [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (H : C ⥤ Over S) (G : Type (max (u + 1) v)) [Group G] :
     (Functor.const Cᵒᵖ).obj (GrpCat.of G) ⟶ H.op ⋙ locallyConstantMapsOver G S where
   app T := GrpCat.ofHom (LocallyConstant.constMonoidHom (X := (H.obj T.unop).left))
   naturality X Y f := by
@@ -85,7 +87,7 @@ locally constant maps, as soon as every open cover of the underlying scheme of `
 refined by a `J`-covering family of `T`, the empty sieve covers every `T` with `H.obj T` empty,
 and the underlying presheaf of sets of locally constant maps is a `J`-sheaf. -/
 public def constantGroupSheafIsoLocallyConstantMapsOnGrp {C : Type (u + 1)} [Category.{u} C]
-    (S : Scheme.{u}) (H : C ⥤ Over S) (G : Type (max (u + 1) v)) [Group G]
+    (S : AlgebraicGeometry.Scheme.{u}) (H : C ⥤ Over S) (G : Type (max (u + 1) v)) [Group G]
     (J : GrothendieckTopology C) [HasWeakSheafify J GrpCat.{max (u + 1) v}]
     [J.WEqualsLocallyBijective GrpCat.{max (u + 1) v}]
     (hOpen : ∀ {T : C} (U : (H ⋙ Over.forget S).obj T →
@@ -134,7 +136,7 @@ public def constantGroupSheafIsoLocallyConstantMapsOnGrp {C : Type (u + 1)} [Cat
 /-- The identification of the constant sheaf of groups with locally constant maps sends the
 sheafification-unit image of `g` to the constant map with value `g`. -/
 public theorem constantGroupSheafIsoLocallyConstantMapsOnGrp_unit {C : Type (u + 1)}
-    [Category.{u} C] (S : Scheme.{u}) (H : C ⥤ Over S) (G : Type (max (u + 1) v)) [Group G]
+    [Category.{u} C] (S : AlgebraicGeometry.Scheme.{u}) (H : C ⥤ Over S) (G : Type (max (u + 1) v)) [Group G]
     (J : GrothendieckTopology C) [HasWeakSheafify J GrpCat.{max (u + 1) v}]
     [J.WEqualsLocallyBijective GrpCat.{max (u + 1) v}]
     (hOpen : ∀ {T : C} (U : (H ⋙ Over.forget S).obj T →
@@ -160,7 +162,7 @@ public theorem constantGroupSheafIsoLocallyConstantMapsOnGrp_unit {C : Type (u +
 /-- The representation of the constant group sheaf along `H` by the constant group scheme,
 under the hypotheses of `AlgebraicGeometry.constantGroupSheafIsoLocallyConstantMapsOnGrp`. -/
 public def groupSheafRepresentationOfLocallyConstantMaps {C : Type (u + 1)} [Category.{u} C]
-    (S : Scheme.{u}) (H : C ⥤ Over S) (J : GrothendieckTopology C)
+    (S : AlgebraicGeometry.Scheme.{u}) (H : C ⥤ Over S) (J : GrothendieckTopology C)
     (G : Type (max (u + 1) v)) [Small.{u} G] [Group G]
     [HasWeakSheafify J GrpCat.{max (u + 1) v}]
     [J.WEqualsLocallyBijective GrpCat.{max (u + 1) v}]
@@ -189,7 +191,7 @@ public def groupSheafRepresentationOfLocallyConstantMaps {C : Type (u + 1)} [Cat
 soon as every open cover of the underlying scheme of `H.obj T` is refined by a `J`-covering
 family of `T` and the underlying presheaf of sets of locally constant maps is a `J`-sheaf. -/
 public def groupSheafRepresentationOfLocallyConstantMaps_of_underlyingSheaf
-    {C : Type (u + 1)} [Category.{u} C] (S : Scheme.{u}) (H : C ⥤ Over S)
+    {C : Type (u + 1)} [Category.{u} C] (S : AlgebraicGeometry.Scheme.{u}) (H : C ⥤ Over S)
     (J : GrothendieckTopology C) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G]
     [HasWeakSheafify J GrpCat.{max (u + 1) v}]
     [J.WEqualsLocallyBijective GrpCat.{max (u + 1) v}]
@@ -207,8 +209,8 @@ public def groupSheafRepresentationOfLocallyConstantMaps_of_underlyingSheaf
 
 /-- Every open cover of the underlying scheme of an object of the schemes over `S` is refined
 by a covering family for any topology finer than the Zariski topology. -/
-public theorem overSchemeOpenCoverData (S : Scheme.{u}) (J : GrothendieckTopology (Over S))
-    (hZ : Scheme.zariskiTopology.over S ≤ J) :
+public theorem overSchemeOpenCoverData (S : AlgebraicGeometry.Scheme.{u}) (J : GrothendieckTopology (Over S))
+    (hZ : AlgebraicGeometry.Scheme.zariskiTopology.over S ≤ J) :
     ∀ {T : Over S} (U : T.left → T.left.Opens),
       TopologicalSpace.IsOpenCover U →
       ∃ (I : Type (u + 1)) (W : I → Over S) (a : ∀ i, W i ⟶ T) (r : I → T.left),
@@ -220,9 +222,9 @@ public theorem overSchemeOpenCoverData (S : Scheme.{u}) (J : GrothendieckTopolog
     T.left.openCoverOfIsOpenCover V ((ULift.down_surjective.iSup_comp U).trans hU)
   let W : I → Over S := fun x => Over.mk (O.f x ≫ T.hom)
   let a : ∀ x, W x ⟶ T := fun x => Over.homMk (O.f x) (by simp [W])
-  have hcoverZ : Sieve.ofArrows W a ∈ Scheme.zariskiTopology.over S T := by
+  have hcoverZ : Sieve.ofArrows W a ∈ AlgebraicGeometry.Scheme.zariskiTopology.over S T := by
     rw [GrothendieckTopology.mem_over_iff, Sieve.overEquiv_ofArrows]
-    change Sieve.ofArrows O.X O.f ∈ Scheme.zariskiTopology T.left
+    change Sieve.ofArrows O.X O.f ∈ AlgebraicGeometry.Scheme.zariskiTopology T.left
     exact O.mem_grothendieckTopology
   exact ⟨I, W, a, ULift.down, hZ _ hcoverZ, fun _ y => y.property⟩
 
@@ -230,9 +232,9 @@ public theorem overSchemeOpenCoverData (S : Scheme.{u}) (J : GrothendieckTopolog
 scheme `G_S`, compatibly with the constant-presheaf unit, for every topology between the
 Zariski and the fpqc topology. -/
 @[stacks 03P5 "group-valued representation on the big over-site"]
-public def constantGroupSheafRepresentedByConstantGroupScheme (S : Scheme.{u})
+public def constantGroupSheafRepresentedByConstantGroupScheme (S : AlgebraicGeometry.Scheme.{u})
     (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] (J : GrothendieckTopology (Over S))
-    (hZ : Scheme.zariskiTopology.over S ≤ J) (hF : J ≤ Scheme.fpqcTopology.over S) :
+    (hZ : AlgebraicGeometry.Scheme.zariskiTopology.over S ≤ J) (hF : J ≤ AlgebraicGeometry.Scheme.fpqcTopology.over S) :
     GroupSheafRepresentation S (𝟭 (Over S)) J G := by
   let H : Over S ⥤ Over S := 𝟭 (Over S)
   let : HasSheafify J GrpCat.{max (u + 1) v} := hasSheafify_grpCat J
@@ -251,3 +253,4 @@ public def constantGroupSheafRepresentedByConstantGroupScheme (S : Scheme.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

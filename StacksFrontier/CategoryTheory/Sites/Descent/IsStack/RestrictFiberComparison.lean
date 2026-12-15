@@ -23,18 +23,21 @@ in the object and compatible with iterated chosen pullbacks.
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe v₁ v₂ u₁ u₂
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
+variable {𝒮 : Type u₁} [CategoryTheory.Category.{v₁} 𝒮] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
 
-variable (p : 𝒳 ⥤ 𝒮) (P : ObjectProperty 𝒳) [p.IsFibered]
+variable (p : 𝒳 ⥤ 𝒮) (P : CategoryTheory.ObjectProperty 𝒳) [p.IsFibered]
   (h1 : ClosedUnderStronglyCartesian p P)
 
 variable {p P}
@@ -43,10 +46,10 @@ variable {p P}
 @[reassoc]
 lemma pullbackFiberιIso_inv_fac {U : 𝒮} (x : (restrict p P).Fiber U) {V : 𝒮} (f : V ⟶ U) :
     haveI := isFibered_restrict_of_closed p P h1
-    (pullbackFiberιIso p P h1 x f).inv ≫ P.ι.map (IsPreFibered.pullbackMap x.property f) =
-      IsPreFibered.pullbackMap (fiberι p P x).property f := by
+    (pullbackFiberιIso p P h1 x f).inv ≫ P.ι.map (CategoryTheory.Functor.IsPreFibered.pullbackMap x.property f) =
+      CategoryTheory.Functor.IsPreFibered.pullbackMap (fiberι p P x).property f := by
   have := isFibered_restrict_of_closed p P h1
-  rw [Iso.inv_comp_eq, pullbackFiberιIso_hom_fac]
+  rw [CategoryTheory.Iso.inv_comp_eq, pullbackFiberιIso_hom_fac]
 
 /-- `CategoryTheory.Functor.pullbackFiberιIso` read in the fibre of `p` over `V`: the image under
 `P.ι` of the chosen pullback of `x` along `f` inside the full subcategory, compared with the chosen
@@ -65,7 +68,7 @@ noncomputable def pullbackFiberιFiberIso {U : 𝒮} (x : (restrict p P).Fiber U
 lemma fiberInclusion_map_pullbackFiberιFiberIso_hom {U : 𝒮} (x : (restrict p P).Fiber U) {V : 𝒮}
     (f : V ⟶ U) :
     haveI := isFibered_restrict_of_closed p P h1
-    Fiber.fiberInclusion.map (pullbackFiberιFiberIso h1 x f).hom =
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (pullbackFiberιFiberIso h1 x f).hom =
       (pullbackFiberιIso p P h1 x f).hom := rfl
 
 /-- The inverse of the fibrewise comparison, seen in `𝒳`, is the inverse of
@@ -74,7 +77,7 @@ lemma fiberInclusion_map_pullbackFiberιFiberIso_hom {U : 𝒮} (x : (restrict p
 lemma fiberInclusion_map_pullbackFiberιFiberIso_inv {U : 𝒮} (x : (restrict p P).Fiber U) {V : 𝒮}
     (f : V ⟶ U) :
     haveI := isFibered_restrict_of_closed p P h1
-    Fiber.fiberInclusion.map (pullbackFiberιFiberIso h1 x f).inv =
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (pullbackFiberιFiberIso h1 x f).inv =
       (pullbackFiberιIso p P h1 x f).inv := rfl
 
 /-- The fibrewise comparison is natural: base change of a morphism of a fibre inside the full
@@ -87,12 +90,12 @@ lemma pullbackFiberιFiberIso_naturality {U : 𝒮} {x y : (restrict p P).Fiber 
       (pullbackFiberιFiberIso h1 x f).hom ≫
         pullbackFiberHom ((fiberιFunctor p P U).map φ) f := by
   have := isFibered_restrict_of_closed p P h1
-  refine fiber_hom_ext_of_cartesian f (IsPreFibered.pullbackMap (fiberι p P y).property f)
-    (IsPreFibered.pullbackMap.IsCartesian _ _) _ _ ?_
-  simp only [Functor.map_comp, Category.assoc, fiberInclusion_map_fiberιFunctor_map,
+  refine fiber_hom_ext_of_cartesian f (CategoryTheory.Functor.IsPreFibered.pullbackMap (fiberι p P y).property f)
+    (CategoryTheory.Functor.IsPreFibered.pullbackMap.IsCartesian _ _) _ _ ?_
+  simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc, fiberInclusion_map_fiberιFunctor_map,
     fiberInclusion_map_pullbackFiberιFiberIso_hom, pullbackFiberιIso_hom_fac,
     pullbackFiberHom_fac, pullbackFiberιIso_hom_fac_assoc]
-  rw [← Functor.map_comp, ← Functor.map_comp, pullbackFiberHom_fac]
+  rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp, pullbackFiberHom_fac]
 
 /-- The fibrewise comparison is compatible with iterated chosen pullbacks: comparing the chosen
 pullback of a chosen pullback and then contracting agrees with contracting inside the full
@@ -108,12 +111,12 @@ lemma pullbackFiberιFiberIso_comp {U : 𝒮} (x : (restrict p P).Fiber U) {V Z 
         (pullbackFiberCompIso (fiberι p P x) f γ).hom := by
   have := isFibered_restrict_of_closed p P h1
   refine fiber_hom_ext_of_cartesian (γ ≫
-      f) (IsPreFibered.pullbackMap (fiberι p P x).property (γ ≫ f))
-    (IsPreFibered.pullbackMap.IsCartesian _ _) _ _ ?_
-  simp only [Functor.map_comp, Category.assoc, fiberInclusion_map_fiberιFunctor_map,
+      f) (CategoryTheory.Functor.IsPreFibered.pullbackMap (fiberι p P x).property (γ ≫ f))
+    (CategoryTheory.Functor.IsPreFibered.pullbackMap.IsCartesian _ _) _ _ ?_
+  simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc, fiberInclusion_map_fiberιFunctor_map,
     fiberInclusion_map_pullbackFiberιFiberIso_hom, pullbackFiberιIso_hom_fac,
     pullbackFiberCompIso_hom_fac, pullbackFiberHom_fac_assoc, pullbackFiberιIso_hom_fac_assoc]
-  rw [← Functor.map_comp, ← Functor.map_comp, pullbackFiberCompIso_hom_fac]
+  rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp, pullbackFiberCompIso_hom_fac]
 
 /-- `pullbackFiberιFiberIso_comp` with the two contractions inverted. -/
 @[reassoc]
@@ -126,13 +129,14 @@ lemma pullbackFiberιFiberIso_comp_inv {U : 𝒮} (x : (restrict p P).Fiber U) {
       (pullbackFiberCompIso (fiberι p P x) f γ).inv ≫
         pullbackFiberHom (pullbackFiberιFiberIso h1 x f).inv γ := by
   have := isFibered_restrict_of_closed p P h1
-  rw [Iso.inv_comp_eq, ← cancel_epi ((fiberιFunctor p P Z).map (pullbackFiberCompIso x f γ).hom),
-    ← Functor.map_comp_assoc, Iso.hom_inv_id, Functor.map_id, Category.id_comp, eq_comm,
-    ← Category.assoc, pullbackFiberιFiberIso_comp h1 x f γ]
-  rw [Category.assoc, Category.assoc, Iso.hom_inv_id_assoc, ← pullbackFiberHom_comp,
-    Iso.hom_inv_id, pullbackFiberHom_id]
-  exact Category.comp_id _
+  rw [CategoryTheory.Iso.inv_comp_eq, ← CategoryTheory.cancel_epi ((fiberιFunctor p P Z).map (pullbackFiberCompIso x f γ).hom),
+    ← CategoryTheory.Functor.map_comp_assoc, CategoryTheory.Iso.hom_inv_id, CategoryTheory.Functor.map_id, CategoryTheory.Category.id_comp, eq_comm,
+    ← CategoryTheory.Category.assoc, pullbackFiberιFiberIso_comp h1 x f γ]
+  rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, CategoryTheory.Iso.hom_inv_id_assoc, ← pullbackFiberHom_comp,
+    CategoryTheory.Iso.hom_inv_id, pullbackFiberHom_id]
+  exact CategoryTheory.Category.comp_id _
 
 end Functor
 
 end CategoryTheory
+end Stacks

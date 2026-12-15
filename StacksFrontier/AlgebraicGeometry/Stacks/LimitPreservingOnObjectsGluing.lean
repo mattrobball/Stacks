@@ -29,13 +29,15 @@ because `𝒳` is a stack.
   defined by a universal property from a single morphism over the fibre product `V ×_U V`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor CategoryTheory.Functor.IsFibered
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.IsFibered
 
 universe v₁ v₂ u₁ u₂
 
 namespace AlgebraicGeometry.Stack.GlueKernel
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
@@ -93,12 +95,12 @@ structure Kernel where
 
 attribute [instance] Kernel.isHomLift_κ Kernel.isHomLift_ĥ
 
-variable {p} (hp : p.IsFiberedInGroupoids) (K : Kernel p)
+variable {p} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (K : Kernel p)
 
 /-- The lift into `E`, over `(e₁, e₂) : Z ⟶ V ×_U V`, of the chosen pullback of `X₀` along
 `e₁ ≫ τ`, through the morphism `κ` over the first projection. -/
 noncomputable def transitionLift {Z : C} (e₁ e₂ : Z ⟶ K.V) (h : e₁ ≫ K.v = e₂ ≫ K.v) :
-    (pullbackFiber p K.X₀ (e₁ ≫ K.τ)).val ⟶ K.E :=
+    (CategoryTheory.Functor.pullbackFiber p K.X₀ (e₁ ≫ K.τ)).val ⟶ K.E :=
   haveI := hp.isStronglyCartesian_homLift (pullback.fst K.v K.v ≫ K.τ) K.κ
   IsStronglyCartesian.map p (pullback.fst K.v K.v ≫ K.τ) K.κ (g := pullback.lift e₁ e₂ h)
     (f' := e₁ ≫ K.τ) (by rw [pullback.lift_fst_assoc])
@@ -122,7 +124,7 @@ lemma transitionLift_fac {Z : C} (e₁ e₂ : Z ⟶ K.V) (h : e₁ ≫ K.v = e�
 /-- A morphism into `E` over `(e₁, e₂)` whose composite with `κ` is the chosen pullback morphism
 of `X₀` along `e₁ ≫ τ` is `transitionLift`. -/
 lemma transitionLift_uniq {Z : C} (e₁ e₂ : Z ⟶ K.V) (h : e₁ ≫ K.v = e₂ ≫ K.v)
-    (ψ : (pullbackFiber p K.X₀ (e₁ ≫ K.τ)).val ⟶ K.E) [p.IsHomLift (pullback.lift e₁ e₂ h) ψ]
+    (ψ : (CategoryTheory.Functor.pullbackFiber p K.X₀ (e₁ ≫ K.τ)).val ⟶ K.E) [p.IsHomLift (pullback.lift e₁ e₂ h) ψ]
     (hψ : ψ ≫ K.κ = IsPreFibered.pullbackMap K.X₀.property (e₁ ≫ K.τ)) :
     ψ = transitionLift hp K e₁ e₂ h := by
   have := hp.isStronglyCartesian_homLift (pullback.fst K.v K.v ≫ K.τ) K.κ
@@ -139,8 +141,8 @@ instance {Z : C} (e₁ e₂ : Z ⟶ K.V) (h : e₁ ≫ K.v = e₂ ≫ K.v) :
 `e₁, e₂ : Z ⟶ V` agreeing over `U`: the lift of the chosen pullback into `E` followed by `ĥ`,
 read as a vertical morphism into the chosen pullback along `e₂ ≫ τ`. -/
 noncomputable def transition {Z : C} (e₁ e₂ : Z ⟶ K.V) (h : e₁ ≫ K.v = e₂ ≫ K.v) :
-    pullbackFiber p K.X₀ (e₁ ≫ K.τ) ⟶ pullbackFiber p K.X₀ (e₂ ≫ K.τ) :=
-  toPullbackFiber p _ K.X₀ (e₂ ≫ K.τ) (transitionLift hp K e₁ e₂ h ≫ K.ĥ)
+    CategoryTheory.Functor.pullbackFiber p K.X₀ (e₁ ≫ K.τ) ⟶ CategoryTheory.Functor.pullbackFiber p K.X₀ (e₂ ≫ K.τ) :=
+  CategoryTheory.Functor.toPullbackFiber p _ K.X₀ (e₂ ≫ K.τ) (transitionLift hp K e₁ e₂ h ≫ K.ĥ)
 
 /-- The transition morphism followed by the chosen pullback morphism along `e₂ ≫ τ` is
 `transitionLift` followed by `ĥ`. -/
@@ -149,7 +151,7 @@ lemma transition_fac {Z : C} (e₁ e₂ : Z ⟶ K.V) (h : e₁ ≫ K.v = e₂ �
     Fiber.fiberInclusion.map (transition hp K e₁ e₂ h) ≫
         IsPreFibered.pullbackMap K.X₀.property (e₂ ≫ K.τ) =
       transitionLift hp K e₁ e₂ h ≫ K.ĥ :=
-  toPullbackFiber_fac p _ K.X₀ _ _
+  CategoryTheory.Functor.toPullbackFiber_fac p _ K.X₀ _ _
 
 /-- **Naturality of the transition morphisms.** The transition morphism for `(g ≫ e₁, g ≫ e₂)` is
 the base change along `g` of the one for `(e₁, e₂)`, after contracting the iterated chosen
@@ -157,37 +159,37 @@ pullbacks. -/
 lemma transition_natural {Z Z' : C} (g : Z' ⟶ Z) (e₁ e₂ : Z ⟶ K.V) (h : e₁ ≫ K.v = e₂ ≫ K.v)
     (e₁' e₂' : Z' ⟶ K.V) (h₁ : g ≫ e₁ = e₁') (h₂ : g ≫ e₂ = e₂')
     (h' : e₁' ≫ K.v = e₂' ≫ K.v) :
-    (pullbackFiberCompIso' K.X₀ (e₁ ≫ K.τ) g (e₁' ≫ K.τ)
+    (CategoryTheory.Functor.pullbackFiberCompIso' K.X₀ (e₁ ≫ K.τ) g (e₁' ≫ K.τ)
         (by rw [← h₁, Category.assoc])).inv ≫
-      pullbackFiberHom (transition hp K e₁ e₂ h) g ≫
-      (pullbackFiberCompIso' K.X₀ (e₂ ≫ K.τ) g (e₂' ≫ K.τ)
+      CategoryTheory.Functor.pullbackFiberHom (transition hp K e₁ e₂ h) g ≫
+      (CategoryTheory.Functor.pullbackFiberCompIso' K.X₀ (e₂ ≫ K.τ) g (e₂' ≫ K.τ)
         (by rw [← h₂, Category.assoc])).hom =
     transition hp K e₁' e₂' h' := by
   subst h₁ h₂
-  refine fiber_hom_ext_of_cartesian ((g ≫ e₂) ≫ K.τ) (IsPreFibered.pullbackMap K.X₀.property _)
+  refine CategoryTheory.Functor.fiber_hom_ext_of_cartesian ((g ≫ e₂) ≫ K.τ) (IsPreFibered.pullbackMap K.X₀.property _)
     (IsPreFibered.pullbackMap.IsCartesian _ _) _ _ ?_
-  simp only [Functor.map_comp, Category.assoc, pullbackFiberCompIso'_hom_fac,
-    pullbackFiberHom_fac_assoc, transition_fac]
-  have i₁ : p.IsHomLift (𝟙 Z') (Fiber.fiberInclusion.map (pullbackFiberCompIso' K.X₀
+  simp only [Functor.map_comp, Category.assoc, CategoryTheory.Functor.pullbackFiberCompIso'_hom_fac,
+    CategoryTheory.Functor.pullbackFiberHom_fac_assoc, transition_fac]
+  have i₁ : p.IsHomLift (𝟙 Z') (Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberCompIso' K.X₀
       (e₁ ≫ K.τ) g ((g ≫ e₁) ≫ K.τ) (by rw [Category.assoc])).inv) := inferInstance
   have i₂ : p.IsHomLift g
-      (IsPreFibered.pullbackMap (pullbackFiber p K.X₀ (e₁ ≫ K.τ)).property g) :=
+      (IsPreFibered.pullbackMap (CategoryTheory.Functor.pullbackFiber p K.X₀ (e₁ ≫ K.τ)).property g) :=
     (IsPreFibered.pullbackMap.IsCartesian _ g).toIsHomLift
   have i₃ : p.IsHomLift (pullback.lift e₁ e₂ h) (transitionLift hp K e₁ e₂ h) :=
     inferInstance
   have i₁₂₃ : p.IsHomLift (pullback.lift (g ≫ e₁) (g ≫ e₂) h')
-      (Fiber.fiberInclusion.map (pullbackFiberCompIso' K.X₀
+      (Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberCompIso' K.X₀
         (e₁ ≫ K.τ) g ((g ≫ e₁) ≫ K.τ) (by rw [Category.assoc])).inv ≫
-        IsPreFibered.pullbackMap (pullbackFiber p K.X₀ (e₁ ≫ K.τ)).property g ≫
+        IsPreFibered.pullbackMap (CategoryTheory.Functor.pullbackFiber p K.X₀ (e₁ ≫ K.τ)).property g ≫
           transitionLift hp K e₁ e₂ h) :=
     isHomLift_comp_of_eq (Category.id_comp _) i₁
       (isHomLift_comp_of_eq (comp_pullback_lift g rfl rfl) i₂ i₃)
-  have hψκ : (Fiber.fiberInclusion.map (pullbackFiberCompIso' K.X₀
+  have hψκ : (Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberCompIso' K.X₀
         (e₁ ≫ K.τ) g ((g ≫ e₁) ≫ K.τ) (by rw [Category.assoc])).inv ≫
-        IsPreFibered.pullbackMap (pullbackFiber p K.X₀ (e₁ ≫ K.τ)).property g ≫
+        IsPreFibered.pullbackMap (CategoryTheory.Functor.pullbackFiber p K.X₀ (e₁ ≫ K.τ)).property g ≫
           transitionLift hp K e₁ e₂ h) ≫ K.κ =
       IsPreFibered.pullbackMap K.X₀.property ((g ≫ e₁) ≫ K.τ) := by
-    simp only [Category.assoc, transitionLift_fac, pullbackFiberCompIso'_inv_fac]
+    simp only [Category.assoc, transitionLift_fac, CategoryTheory.Functor.pullbackFiberCompIso'_inv_fac]
   rw [← @transitionLift_uniq _ _ _ _ _ _ _ hp K _ (g ≫ e₁) (g ≫ e₂) h' _ i₁₂₃ hψκ]
   simp only [Category.assoc]
 
@@ -210,18 +212,18 @@ lemma transition_comp_of_pullbackFiberHom {Z Y : C} (r₁ r₂ r₃ : Z ⟶ K.V)
     (g : Y ⟶ Z) (e₁ e₂ e₃ : Y ⟶ K.V) (he₁ : g ≫ r₁ = e₁) (he₂ : g ≫ r₂ = e₂)
     (he₃ : g ≫ r₃ = e₃) (h'₁₂ : e₁ ≫ K.v = e₂ ≫ K.v) (h'₂₃ : e₂ ≫ K.v = e₃ ≫ K.v)
     (h'₁₃ : e₁ ≫ K.v = e₃ ≫ K.v)
-    (hg : pullbackFiberHom (transition hp K r₁ r₂ h₁₂ ≫ transition hp K r₂ r₃ h₂₃) g =
-      pullbackFiberHom (transition hp K r₁ r₃ h₁₃) g) :
+    (hg : CategoryTheory.Functor.pullbackFiberHom (transition hp K r₁ r₂ h₁₂ ≫ transition hp K r₂ r₃ h₂₃) g =
+      CategoryTheory.Functor.pullbackFiberHom (transition hp K r₁ r₃ h₁₃) g) :
     transition hp K e₁ e₂ h'₁₂ ≫ transition hp K e₂ e₃ h'₂₃ = transition hp K e₁ e₃ h'₁₃ := by
   rw [← transition_natural hp K g r₁ r₂ h₁₂ e₁ e₂ he₁ he₂ h'₁₂,
     ← transition_natural hp K g r₂ r₃ h₂₃ e₂ e₃ he₂ he₃ h'₂₃,
-    ← transition_natural hp K g r₁ r₃ h₁₃ e₁ e₃ he₁ he₃ h'₁₃, ← hg, pullbackFiberHom_comp]
+    ← transition_natural hp K g r₁ r₃ h₁₃ e₁ e₃ he₁ he₃ h'₁₃, ← hg, CategoryTheory.Functor.pullbackFiberHom_comp]
   simp only [Category.assoc, Iso.hom_inv_id_assoc]
 
 /-- The transition morphism of a pair `(e', e')` with `e' = g ≫ e` is the identity as soon as the
 base change along `g` of the one of `(e, e)` is. -/
 lemma transition_self_of_pullbackFiberHom {Z Y : C} (e : Z ⟶ K.V) (g : Y ⟶ Z) (e' : Y ⟶ K.V)
-    (he' : g ≫ e = e') (hg : pullbackFiberHom (transition hp K e e rfl) g = 𝟙 _) :
+    (he' : g ≫ e = e') (hg : CategoryTheory.Functor.pullbackFiberHom (transition hp K e e rfl) g = 𝟙 _) :
     transition hp K e' e' rfl = 𝟙 _ := by
   rw [← transition_natural hp K g e e rfl e' e' he' he' rfl, hg]
   simp
@@ -233,7 +235,7 @@ end Kernel
 section BaseChangeEq
 
 variable {C : Type u₁} [Category.{v₁} C] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-  {p : 𝒳 ⥤ C} [p.IsFibered] (hp : p.IsFiberedInGroupoids)
+  {p : 𝒳 ⥤ C} [p.IsFibered] (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 include hp in
 /-- Two morphisms of a fibre which agree after precomposition with a lift `d` over `ς` have the
@@ -241,14 +243,14 @@ same base change along every morphism factoring through `ς`. -/
 lemma pullbackFiberHom_eq_of_comp_eq {W Z Y : C} {y y' : p.Fiber W} (m m' : y ⟶ y') {b : 𝒳}
     (ς : Z ⟶ W) (d : b ⟶ y.val) [p.IsHomLift ς d]
     (hd : d ≫ Fiber.fiberInclusion.map m = d ≫ Fiber.fiberInclusion.map m') (g : Y ⟶ Z) :
-    pullbackFiberHom m (g ≫ ς) = pullbackFiberHom m' (g ≫ ς) := by
+    CategoryTheory.Functor.pullbackFiberHom m (g ≫ ς) = CategoryTheory.Functor.pullbackFiberHom m' (g ≫ ς) := by
   have := hp.isStronglyCartesian_homLift ς d
   set ω := IsStronglyCartesian.map p ς d (g := g) rfl (IsPreFibered.pullbackMap y.property (g ≫ ς))
     with hω
   have hωd : ω ≫ d = IsPreFibered.pullbackMap y.property (g ≫ ς) :=
     IsStronglyCartesian.fac p ς d _ _
-  refine pullbackFiberHom_uniq m' (g ≫ ς) _ ?_
-  rw [pullbackFiberHom_fac, ← hωd, Category.assoc, Category.assoc, hd]
+  refine CategoryTheory.Functor.pullbackFiberHom_uniq m' (g ≫ ς) _ ?_
+  rw [CategoryTheory.Functor.pullbackFiberHom_fac, ← hωd, Category.assoc, Category.assoc, hd]
 
 end BaseChangeEq
 
@@ -257,7 +259,7 @@ end BaseChangeEq
 section Limit
 
 variable {C : Type u₁} [Category.{v₁} C] [HasPullbacks C] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-  {p : 𝒳 ⥤ C} [p.IsFibered] (hp : p.IsFiberedInGroupoids)
+  {p : 𝒳 ⥤ C} [p.IsFibered] (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 omit [p.IsFibered] [HasPullbacks C] in
 /-- A lift of a morphism of the base is a lift of every equal morphism of the base. -/
@@ -396,7 +398,7 @@ include hp in
 /-- **The transition morphisms at the limit are the canonical transport.** -/
 lemma limit_transition {Z Z' : C} (e₁ e₂ : Z ⟶ K.V) (he : e₁ ≫ K.v = e₂ ≫ K.v) (h : Z' ⟶ Z)
     (g₁ g₂ : Z' ⟶ L.W) (hg : g₁ ≫ L.vT = g₂ ≫ L.vT) (hg₁ : g₁ ≫ L.ℓ = h ≫ e₁)
-    (hg₂ : g₂ ≫ L.ℓ = h ≫ e₂) {A : 𝒳} (δ : A ⟶ (pullbackFiber p K.X₀ (e₁ ≫ K.τ)).val)
+    (hg₂ : g₂ ≫ L.ℓ = h ≫ e₂) {A : 𝒳} (δ : A ⟶ (CategoryTheory.Functor.pullbackFiber p K.X₀ (e₁ ≫ K.τ)).val)
     [p.IsHomLift h δ] (ζ ζ' : A ⟶ L.xW) [p.IsHomLift g₁ ζ] [p.IsHomLift g₂ ζ']
     (hζ : ζ ≫ L.ρ = ζ' ≫ L.ρ)
     (hδ : δ ≫ IsPreFibered.pullbackMap K.X₀.property (e₁ ≫ K.τ) = ζ ≫ L.ε₀) :
@@ -428,7 +430,7 @@ attribute [local implicit_reducible] CategoryTheory.Functor.Fiber.mk
   CategoryTheory.Functor.Fiber.fiberCategory Quiver.Hom.toLoc
 
 variable {C : Type u₁} [Category.{v₁} C] [HasPullbacks C] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-  {p : 𝒳 ⥤ C} [p.IsFibered] (hp : p.IsFiberedInGroupoids) (K : Kernel p)
+  {p : 𝒳 ⥤ C} [p.IsFibered] (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (K : Kernel p)
   {V' U' : C} (σ : V' ⟶ K.V) (v' : V' ⟶ U') (t : U' ⟶ K.U) (hσ : σ ≫ K.v = v' ≫ t)
 
 omit [p.IsFibered] in
@@ -440,38 +442,38 @@ lemma stage_compat {Y : C} {f₁ f₂ : Y ⟶ V'} (h : f₁ ≫ v' = f₂ ≫ v'
   rw [Category.assoc, Category.assoc, hσ, reassoc_of% h]
 
 /-- The object of the descent datum at the stage: the chosen pullback of `X₀` to `V'`. -/
-noncomputable abbrev stageObj : p.Fiber V' := pullbackFiber p K.X₀ (σ ≫ K.τ)
+noncomputable abbrev stageObj : p.Fiber V' := CategoryTheory.Functor.pullbackFiber p K.X₀ (σ ≫ K.τ)
 
 /-- The chosen cartesian morphism from the pullback along `f` of the object at the stage to
 `X₀`. -/
 noncomputable abbrev stageMap {Y : C} (f : Y ⟶ V') :
-    (pullbackFiber p (stageObj K σ) f).val ⟶ K.X₀.val :=
+    (CategoryTheory.Functor.pullbackFiber p (stageObj K σ) f).val ⟶ K.X₀.val :=
   IsPreFibered.pullbackMap (stageObj K
       σ).property f ≫ IsPreFibered.pullbackMap K.X₀.property (σ ≫ K.τ)
 
 /-- The morphism `stageMap` is cartesian over `(f ≫ σ) ≫ τ`. -/
 lemma stageMap_isCartesian {Y : C} (f : Y ⟶ V') :
     p.IsCartesian ((f ≫ σ) ≫ K.τ) (stageMap K σ f) :=
-  isCartesian_pullbackMap_comp_pullbackMap K.X₀ (σ ≫ K.τ) f _ (by rw [Category.assoc])
+  CategoryTheory.Functor.isCartesian_pullbackMap_comp_pullbackMap K.X₀ (σ ≫ K.τ) f _ (by rw [Category.assoc])
 
 /-- The transition morphisms of the descent datum at the stage. -/
 noncomputable def stageHom {Y : C} (f₁ f₂ : Y ⟶ V') (h : f₁ ≫ v' = f₂ ≫ v') :
-    pullbackFiber p (stageObj K σ) f₁ ⟶ pullbackFiber p (stageObj K σ) f₂ :=
-  (pullbackFiberCompIso' K.X₀ (σ ≫ K.τ) f₁ ((f₁ ≫ σ) ≫ K.τ) (by rw [Category.assoc])).hom ≫
+    CategoryTheory.Functor.pullbackFiber p (stageObj K σ) f₁ ⟶ CategoryTheory.Functor.pullbackFiber p (stageObj K σ) f₂ :=
+  (CategoryTheory.Functor.pullbackFiberCompIso' K.X₀ (σ ≫ K.τ) f₁ ((f₁ ≫ σ) ≫ K.τ) (by rw [Category.assoc])).hom ≫
     transition hp K (f₁ ≫ σ) (f₂ ≫ σ) (stage_compat K σ v' t hσ h) ≫
-    (pullbackFiberCompIso' K.X₀ (σ ≫ K.τ) f₂ ((f₂ ≫ σ) ≫ K.τ) (by rw [Category.assoc])).inv
+    (CategoryTheory.Functor.pullbackFiberCompIso' K.X₀ (σ ≫ K.τ) f₂ ((f₂ ≫ σ) ≫ K.τ) (by rw [Category.assoc])).inv
 
 /-- The lift into `E` that characterizes the transition morphism at the stage. -/
 noncomputable def stageLift {Y : C} (f₁ f₂ : Y ⟶ V') (h : f₁ ≫ v' = f₂ ≫ v') :
-    (pullbackFiber p (stageObj K σ) f₁).val ⟶ K.E :=
-  Fiber.fiberInclusion.map (pullbackFiberCompIso' K.X₀ (σ ≫ K.τ) f₁ ((f₁ ≫ σ) ≫ K.τ)
+    (CategoryTheory.Functor.pullbackFiber p (stageObj K σ) f₁).val ⟶ K.E :=
+  Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberCompIso' K.X₀ (σ ≫ K.τ) f₁ ((f₁ ≫ σ) ≫ K.τ)
     (by rw [Category.assoc])).hom ≫
     transitionLift hp K (f₁ ≫ σ) (f₂ ≫ σ) (stage_compat K σ v' t hσ h)
 
 /-- The composite of `stageLift` with `κ` is `stageMap` along `f₁`. -/
 lemma stageLift_fac {Y : C} (f₁ f₂ : Y ⟶ V') (h : f₁ ≫ v' = f₂ ≫ v') :
     stageLift hp K σ v' t hσ f₁ f₂ h ≫ K.κ = stageMap K σ f₁ := by
-  simp only [stageLift, Category.assoc, transitionLift_fac, pullbackFiberCompIso'_hom_fac]
+  simp only [stageLift, Category.assoc, transitionLift_fac, CategoryTheory.Functor.pullbackFiberCompIso'_hom_fac]
 
 /-- The morphism `stageLift` lies over `(f₁ ≫ σ, f₂ ≫ σ) : Y ⟶ V ×_U V`. -/
 instance {Y : C} (f₁ f₂ : Y ⟶ V') (h : f₁ ≫ v' = f₂ ≫ v') :
@@ -490,41 +492,41 @@ lemma stageHom_fac {Y : C} (f₁ f₂ : Y ⟶ V') (h : f₁ ≫ v' = f₂ ≫ v'
     Fiber.fiberInclusion.map (stageHom hp K σ v' t hσ f₁ f₂ h) ≫ stageMap K σ f₂ =
       stageLift hp K σ v' t hσ f₁ f₂ h ≫ K.ĥ := by
   simp only [stageHom, stageLift, Functor.map_comp, Category.assoc,
-    pullbackFiberCompIso'_inv_fac, transition_fac]
+    CategoryTheory.Functor.pullbackFiberCompIso'_inv_fac, transition_fac]
 
 /-- The transition morphisms at the stage are compatible with base change. -/
 lemma stageHom_pullback {Y Y' : C} (g : Y' ⟶ Y) (f₁ f₂ : Y ⟶ V') (h : f₁ ≫ v' = f₂ ≫ v') :
-    (pullbackFiberCompIso (stageObj K σ) f₁ g).inv ≫
-        pullbackFiberHom (stageHom hp K σ v' t hσ f₁ f₂ h) g ≫
-        (pullbackFiberCompIso (stageObj K σ) f₂ g).hom =
+    (CategoryTheory.Functor.pullbackFiberCompIso (stageObj K σ) f₁ g).inv ≫
+        CategoryTheory.Functor.pullbackFiberHom (stageHom hp K σ v' t hσ f₁ f₂ h) g ≫
+        (CategoryTheory.Functor.pullbackFiberCompIso (stageObj K σ) f₂ g).hom =
       stageHom hp K σ v' t hσ (g ≫ f₁) (g ≫ f₂) (by rw [Category.assoc, h, Category.assoc]) := by
   have hgh : (g ≫ f₁) ≫ v' = (g ≫ f₂) ≫ v' := by rw [Category.assoc, h, Category.assoc]
   have := stageMap_isCartesian K σ (g ≫ f₂)
-  refine fiber_hom_ext_of_cartesian (((g ≫ f₂) ≫ σ) ≫ K.τ) (stageMap K σ (g ≫ f₂))
+  refine CategoryTheory.Functor.fiber_hom_ext_of_cartesian (((g ≫ f₂) ≫ σ) ≫ K.τ) (stageMap K σ (g ≫ f₂))
     inferInstance _ _ ?_
   rw [stageHom_fac]
   unfold stageMap
-  simp only [Functor.map_comp, Category.assoc, pullbackFiberCompIso_hom_fac_assoc,
-    pullbackFiberHom_fac_assoc]
+  simp only [Functor.map_comp, Category.assoc, CategoryTheory.Functor.pullbackFiberCompIso_hom_fac_assoc,
+    CategoryTheory.Functor.pullbackFiberHom_fac_assoc]
   rw [← stageMap, stageHom_fac]
   -- the two lifts into `E`
   have := hp.isStronglyCartesian_homLift (pullback.fst K.v K.v ≫ K.τ) K.κ
   have i₁ : p.IsHomLift (pullback.lift ((g ≫ f₁) ≫ σ) ((g ≫ f₂) ≫ σ)
       (stage_compat K σ v' t hσ hgh))
-      (Fiber.fiberInclusion.map (pullbackFiberCompIso (stageObj K σ) f₁ g).inv ≫
-        IsPreFibered.pullbackMap (pullbackFiber p (stageObj K σ) f₁).property g ≫
+      (Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberCompIso (stageObj K σ) f₁ g).inv ≫
+        IsPreFibered.pullbackMap (CategoryTheory.Functor.pullbackFiber p (stageObj K σ) f₁).property g ≫
           stageLift hp K σ v' t hσ f₁ f₂ h) :=
     isHomLift_comp_of_eq (Category.id_comp _) inferInstance
       (isHomLift_comp_of_eq (comp_pullback_lift g (Category.assoc ..).symm
         (Category.assoc ..).symm) inferInstance inferInstance)
-  have hl : Fiber.fiberInclusion.map (pullbackFiberCompIso (stageObj K σ) f₁ g).inv ≫
-        IsPreFibered.pullbackMap (pullbackFiber p (stageObj K σ) f₁).property g ≫
+  have hl : Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberCompIso (stageObj K σ) f₁ g).inv ≫
+        IsPreFibered.pullbackMap (CategoryTheory.Functor.pullbackFiber p (stageObj K σ) f₁).property g ≫
           stageLift hp K σ v' t hσ f₁ f₂ h =
       stageLift hp K σ v' t hσ (g ≫ f₁) (g ≫ f₂) hgh :=
     IsStronglyCartesian.ext p (pullback.fst K.v K.v ≫ K.τ) K.κ
       (pullback.lift ((g ≫ f₁) ≫ σ) ((g ≫ f₂) ≫ σ) (stage_compat K σ v' t hσ hgh))
       (by rw [Category.assoc, Category.assoc, stageLift_fac, stageLift_fac, stageMap,
-        pullbackFiberCompIso_inv_fac_assoc])
+        CategoryTheory.Functor.pullbackFiberCompIso_inv_fac_assoc])
   rw [reassoc_of% hl]
 
 /-- The image of a transition morphism at the stage under a functor is compatible with a
@@ -546,12 +548,12 @@ noncomputable def stageDescentData
       transition hp K (e₁ ≫ σ) (e₂ ≫ σ) (stage_compat K σ v' t hσ h₁₂) ≫
         transition hp K (e₂ ≫ σ) (e₃ ≫ σ) (stage_compat K σ v' t hσ h₂₃) =
       transition hp K (e₁ ≫ σ) (e₃ ≫ σ) (stage_compat K σ v' t hσ h₁₃)) :
-    (pullbackPseudofunctor p).DescentData (fun _ : Unit => v') where
+    (CategoryTheory.Functor.IsFibered.pullbackPseudofunctor p).DescentData (fun _ : Unit => v') where
   obj _ := stageObj K σ
   hom Y q _ _ f₁ f₂ hf₁ hf₂ := stageHom hp K σ v' t hσ f₁ f₂ (hf₁.trans hf₂.symm)
   pullHom_hom Y' Y g q q' hq _ _ f₁ f₂ hf₁ hf₂ gf₁ gf₂ hgf₁ hgf₂ := by
     subst hgf₁ hgf₂
-    exact (pullHom_eq p _ _ f₁ f₂ g _).trans (stageHom_pullback hp K σ v' t hσ g f₁ f₂ _)
+    exact (CategoryTheory.Functor.pullHom_eq p _ _ f₁ f₂ g _).trans (stageHom_pullback hp K σ v' t hσ g f₁ f₂ _)
   hom_self Y q _ g hg := by
     simp only [stageHom, hself, Category.id_comp, Iso.hom_inv_id]
     rfl
@@ -563,7 +565,7 @@ noncomputable def stageDescentData
 /-- **Gluing at the stage.** When `𝒳` is a stack and `v'` covers, the descent datum at the stage
 is effective: there are an object `x'` over `U'` and a morphism `ζ` from the object at the stage to
 `x'` over `v'` which coequalizes the transition morphisms. -/
-theorem exists_stageGlue {J : GrothendieckTopology C} (hpS : p.IsStack J)
+theorem exists_stageGlue {J : GrothendieckTopology C} (hpS : (CategoryTheory.Functor.IsStack p J))
     (hv' : Sieve.ofArrows (fun _ : Unit => V') (fun _ => v') ∈ J U')
     (hself : ∀ ⦃Z : C⦄ (e : Z ⟶ V'), transition hp K (e ≫ σ) (e ≫ σ) rfl = 𝟙 _)
     (hcomp : ∀ ⦃Z : C⦄ (e₁ e₂ e₃ : Z ⟶ V') (h₁₂ : e₁ ≫ v' = e₂ ≫ v')
@@ -576,32 +578,32 @@ theorem exists_stageGlue {J : GrothendieckTopology C} (hpS : p.IsStack J)
         IsPreFibered.pullbackMap (stageObj K σ).property f₁ ≫ ζ =
           Fiber.fiberInclusion.map (stageHom hp K σ v' t hσ f₁ f₂ h) ≫
             IsPreFibered.pullbackMap (stageObj K σ).property f₂ ≫ ζ := by
-  have := isEquivalence_toDescentData_of_isStack p hpS (fun _ : Unit => v') hv'
+  have := CategoryTheory.Functor.isEquivalence_toDescentData_of_isStack p hpS (fun _ : Unit => v') hv'
   let D := stageDescentData hp K σ v' t hσ hself hcomp
-  let L := (pullbackPseudofunctor p).toDescentData (fun _ : Unit => v')
+  let L := (CategoryTheory.Functor.IsFibered.pullbackPseudofunctor p).toDescentData (fun _ : Unit => v')
   let x' : p.Fiber U' := L.objPreimage D
   let α : L.obj x' ≅ D := L.objObjPreimageIso D
-  let a : stageObj K σ ⟶ pullbackFiber p x' v' := α.inv.hom ()
+  let a : stageObj K σ ⟶ CategoryTheory.Functor.pullbackFiber p x' v' := α.inv.hom ()
   refine ⟨x', Fiber.fiberInclusion.map a ≫ IsPreFibered.pullbackMap x'.property v', ?_,
     fun Y f₁ f₂ h => ?_⟩
   · have : p.IsHomLift (𝟙 V' ≫ v')
         (Fiber.fiberInclusion.map a ≫ IsPreFibered.pullbackMap x'.property v') := inferInstance
     rwa [Category.id_comp] at this
   · have hc := α.inv.comm (i₁ := ()) (i₂ := ()) (f₁ ≫ v') f₁ f₂ rfl h.symm
-    rw [pullbackPseudofunctor_map_map, pullbackPseudofunctor_map_map,
-      toDescentData_obj_hom p (fun _ : Unit => v') x' (i₁ := ()) (i₂ := ()) (f₁ ≫ v') f₁ f₂ rfl
+    rw [CategoryTheory.Functor.pullbackPseudofunctor_map_map, CategoryTheory.Functor.pullbackPseudofunctor_map_map,
+      CategoryTheory.Functor.toDescentData_obj_hom p (fun _ : Unit => v') x' (i₁ := ()) (i₂ := ()) (f₁ ≫ v') f₁ f₂ rfl
         h.symm h] at hc
-    have h2 : Fiber.fiberInclusion.map (pullbackFiberHom a f₁) ≫
-        Fiber.fiberInclusion.map (pullbackFiberComparison x' f₁ f₂ h).hom =
+    have h2 : Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberHom a f₁) ≫
+        Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberComparison x' f₁ f₂ h).hom =
         Fiber.fiberInclusion.map (stageHom hp K σ v' t hσ f₁ f₂ h) ≫
-          Fiber.fiberInclusion.map (pullbackFiberHom a f₂) :=
+          Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberHom a f₂) :=
       congrArg Subtype.val hc
     have h3 := h2 =≫
-      (IsPreFibered.pullbackMap (pullbackFiber p x' v').property f₂ ≫
+      (IsPreFibered.pullbackMap (CategoryTheory.Functor.pullbackFiber p x' v').property f₂ ≫
           IsPreFibered.pullbackMap x'.property v')
     simp only [Category.assoc] at h3
-    rw [pullbackFiberComparison_hom_fac, pullbackFiberHom_fac_assoc,
-      pullbackFiberHom_fac_assoc] at h3
+    rw [CategoryTheory.Functor.pullbackFiberComparison_hom_fac, CategoryTheory.Functor.pullbackFiberHom_fac_assoc,
+      CategoryTheory.Functor.pullbackFiberHom_fac_assoc] at h3
     exact h3
 
 end Stage
@@ -614,7 +616,7 @@ universe v₃ u₃
 
 variable {C : Type u₁} [Category.{v₁} C] [HasPullbacks C] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
   {𝒴 : Type u₃} [Category.{v₃} 𝒴] {p : 𝒳 ⥤ C} {q : 𝒴 ⥤ C} [p.IsFibered] [q.IsFibered]
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (F : 𝒳 ⥤ 𝒴) (hFq : F ⋙ q = p)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (F : 𝒳 ⥤ 𝒴) (hFq : F ⋙ q = p)
   {J : GrothendieckTopology C}
 
 omit [q.IsFibered] in
@@ -623,7 +625,7 @@ include hFq hp hq in
 the limit, compatible with a morphism `γ₀ : F X₀ ⟶ Y` and with `γ : F x ⟶ Y`, and an object `x'`
 glued at a stage from the kernel, the pullback of `x'` to the limit is isomorphic to `x`, and the
 image of `x'` maps to `Y` compatibly with `γ`. -/
-theorem exists_descent_of_stageGlue (hpS : p.IsStack J) (hqS : q.IsStack J) (K : Kernel p)
+theorem exists_descent_of_stageGlue (hpS : (CategoryTheory.Functor.IsStack p J)) (hqS : (CategoryTheory.Functor.IsStack q J)) (K : Kernel p)
     (L : LimitData K) {Y : 𝒴} {YB : C} (t₀ : K.V₀ ⟶ YB) (γ₀ : F.obj K.X₀.val ⟶ Y)
     (iγ₀ : q.IsHomLift t₀ γ₀) (hKF : F.map K.ĥ ≫ γ₀ = F.map K.κ ≫ γ₀)
     (πY : L.T ⟶ YB) (γ : F.obj L.x ⟶ Y) (iγ : q.IsHomLift πY γ)
@@ -694,13 +696,13 @@ theorem exists_descent_of_stageGlue (hpS : p.IsStack J) (hqS : q.IsStack J) (K :
   have := iFζ
   have := iψ
   have := hqS.isFibered
-  obtain ⟨γ', iγ', hγ'⟩ := exists_comp_eq_of_singleCover q hq hvU (x := x'')
+  obtain ⟨γ', iγ', hγ'⟩ := CategoryTheory.Functor.exists_comp_eq_of_singleCover q hq hvU (x := x'')
     (fun y => hqS.isMorSheaf U' x'' y) (F.map ζ) g' hYB _ hψ
   -- the pullback of the glued object to the limit, and its comparison with `x`
-  let xU : p.Fiber L.T := pullbackFiber p x' π'
+  let xU : p.Fiber L.T := CategoryTheory.Functor.pullbackFiber p x' π'
   have iδ : p.IsHomLift π' (IsPreFibered.pullbackMap x'.property π') :=
     (IsPreFibered.pullbackMap.IsCartesian x'.property π').toIsHomLift
-  let OT : p.Fiber L.W := pullbackFiber p xU L.vT
+  let OT : p.Fiber L.W := CategoryTheory.Functor.pullbackFiber p xU L.vT
   have iζT : p.IsHomLift L.vT (IsPreFibered.pullbackMap xU.property L.vT) :=
     (IsPreFibered.pullbackMap.IsCartesian xU.property L.vT).toIsHomLift
   obtain ⟨κT, iκT, hκT⟩ := exists_lift' hp iζ ℓ' hπ'.symm
@@ -767,7 +769,7 @@ theorem exists_descent_of_stageGlue (hpS : p.IsStack J) (hqS : q.IsStack J) (K :
       rw [Category.assoc, hω, ← Category.assoc, hb₂, ← hl, Category.assoc, Category.assoc,
         stageHom_fac, Category.assoc]
     rw [← Category.assoc a₂, hω₂, hξ, Category.assoc]
-  obtain ⟨β, iβ, hβ⟩ := exists_comp_eq_of_singleCover p hp hvT (x := xU)
+  obtain ⟨β, iβ, hβ⟩ := CategoryTheory.Functor.exists_comp_eq_of_singleCover p hp hvT (x := xU)
     (fun y => hpS.isMorSheaf L.T xU y) (IsPreFibered.pullbackMap xU.property L.vT) (𝟙 L.T) hx _
     (by have := iψT; exact hψT)
   -- the compatibility with `γ`, checked on the covering of the limit
@@ -784,7 +786,7 @@ theorem exists_descent_of_stageGlue (hpS : p.IsStack J) (hqS : q.IsStack J) (K :
   have := iFζT
   have := iφ₁
   have := iφ₂
-  refine eq_of_comp_eq_of_singleCover q hq hvT (x := xU'')
+  refine CategoryTheory.Functor.eq_of_comp_eq_of_singleCover q hq hvT (x := xU'')
     (fun y => hqS.isMorSheaf L.T xU'' y) (F.map (IsPreFibered.pullbackMap xU.property L.vT)) πY
     _ _ ?_
   rw [← F.map_comp_assoc, ← hκT, F.map_comp_assoc, hγ', ← F.map_comp_assoc, ← hω,
@@ -797,6 +799,7 @@ end AlgebraicGeometry.Stack.GlueKernel
 /-! ### The gluing step -/
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open GlueKernel BigAffineFppf
 
@@ -805,7 +808,7 @@ universe u
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion CategoryTheory.Bicategory.InducedBicategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] {𝒴 : Type (u + 1)} [Category.{u} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS) [p.IsFibered] [q.IsFibered]
   (F : 𝒳 ⥤ 𝒴)
@@ -854,7 +857,7 @@ omit [q.IsFibered] in
 the fibre square of the covering of the limit is descended, by relative descent of morphisms, to
 a morphism over the fibre square of the covering at a stage. -/
 theorem exists_kernelData
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hFq : F ⋙ q = p)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hFq : F ⋙ q = p)
     (hHom : ∀ {J : Type u} [Category.{u} J] [IsCofiltered J] (D : J ⥤ BigAffineFppf B S hS)
       (c : Cone D), IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c) →
         GenRelativeDescentHom B S hS p q F D c)
@@ -920,15 +923,15 @@ theorem exists_kernelData
   let pr₁ := pullback.fst (Vs.app j₁) (Vs.app j₁)
   let pr₂ := pullback.snd (Vs.app j₁) (Vs.app j₁)
   obtain ⟨a₁, π₁, iπ₁⟩ : ∃ (a : p.Fiber (V₂.obj j₁)) (π : a.val ⟶ X₀.val), p.IsHomLift pr₁ π :=
-    ⟨pullbackFiber p X₀ pr₁, IsPreFibered.pullbackMap X₀.property pr₁,
+    ⟨CategoryTheory.Functor.pullbackFiber p X₀ pr₁, IsPreFibered.pullbackMap X₀.property pr₁,
       (IsPreFibered.pullbackMap.IsCartesian X₀.property pr₁).toIsHomLift⟩
   obtain ⟨a₂, π₂, iπ₂⟩ : ∃ (a : p.Fiber (V₂.obj j₁)) (π : a.val ⟶ X₀.val), p.IsHomLift pr₂ π :=
-    ⟨pullbackFiber p X₀ pr₂, IsPreFibered.pullbackMap X₀.property pr₂,
+    ⟨CategoryTheory.Functor.pullbackFiber p X₀ pr₂, IsPreFibered.pullbackMap X₀.property pr₂,
       (IsPreFibered.pullbackMap.IsCartesian X₀.property pr₂).toIsHomLift⟩
   let q₁ := pullback.fst vT vT
   let q₂ := pullback.snd vT vT
   obtain ⟨x₁, ρ₂, iρ₂⟩ : ∃ (x₁ : p.Fiber V₂c.pt) (ρ₂ : x₁.val ⟶ x.val), p.IsHomLift (q₁ ≫ vT) ρ₂ :=
-    ⟨pullbackFiber p x (q₁ ≫ vT), IsPreFibered.pullbackMap x.property (q₁ ≫ vT),
+    ⟨CategoryTheory.Functor.pullbackFiber p x (q₁ ≫ vT), IsPreFibered.pullbackMap x.property (q₁ ≫ vT),
       (IsPreFibered.pullbackMap.IsCartesian x.property (q₁ ≫ vT)).toIsHomLift⟩
   have := hp.isStronglyCartesian_homLift vT ρ
   obtain ⟨θ₁, iθ₁, hθ₁⟩ : ∃ θ : x₁.val ⟶ xW, p.IsHomLift q₁ θ ∧ θ ≫ ρ = ρ₂ :=
@@ -1011,9 +1014,9 @@ restriction of `x` to `W = W₀ ×_{T_{i₀}} T` descends to a stage compatibly 
 satisfies relative descent of morphisms and of equalities along cofiltered limits of affine
 schemes, then `x` descends to a stage compatibly with `y`, in the sense of Stacks 06CU. -/
 theorem exists_descent_of_singleCover
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hFq : F ⋙ q = p)
-    (h𝒳 : p.IsStack (BigFppfOver.topology B S hS))
-    (h𝒴 : q.IsStack (BigFppfOver.topology B S hS))
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hFq : F ⋙ q = p)
+    (h𝒳 : (CategoryTheory.Functor.IsStack p (BigFppfOver.topology B S hS)))
+    (h𝒴 : (CategoryTheory.Functor.IsStack q (BigFppfOver.topology B S hS)))
     (hHom : ∀ {J : Type u} [Category.{u} J] [IsCofiltered J] (D : J ⥤ BigAffineFppf B S hS)
       (c : Cone D), IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c) →
         GenRelativeDescentHom B S hS p q F D c)
@@ -1148,7 +1151,7 @@ theorem exists_descent_of_singleCover
       (CategoryTheory.PresheafOfCategories.isHomLift_map_of_comp hFq _ _
         (IsPreFibered.pullbackMap.IsCartesian K.X₀.property (e ≫ K.τ)).toIsHomLift) iγ₀'
   have hFv : ∀ {Z : BigFppfOver B S hS} {e₁ e₃ : Z ⟶ K.V}
-      (u u' : pullbackFiber p K.X₀ (e₁ ≫ K.τ) ⟶ pullbackFiber p K.X₀ (e₃ ≫ K.τ)),
+      (u u' : CategoryTheory.Functor.pullbackFiber p K.X₀ (e₁ ≫ K.τ) ⟶ CategoryTheory.Functor.pullbackFiber p K.X₀ (e₃ ≫ K.τ)),
       F.map (Fiber.fiberInclusion.map u) ≫
           F.map (IsPreFibered.pullbackMap K.X₀.property (e₃ ≫ K.τ)) ≫ γ₀ =
         F.map (Fiber.fiberInclusion.map u') ≫
@@ -1171,7 +1174,7 @@ theorem exists_descent_of_singleCover
       (isHomLift_comp_of_eq (Category.comp_id ℓk) iδ₀
         (transition hp K (𝟙 K.V) (𝟙 K.V) rfl).property)
       (isHomLift_comp_of_eq (Category.comp_id ℓk) iδ₀
-        (IsHomLift.id (pullbackFiber p K.X₀ (𝟙 K.V ≫ K.τ)).property)) ?_
+        (IsHomLift.id (CategoryTheory.Functor.pullbackFiber p K.X₀ (𝟙 K.V ≫ K.τ)).property)) ?_
     rw [Category.comp_id, hδ₀, Category.assoc]
     have := iδ₀
     have : p.IsHomLift (𝟙 (pullback w (ι.map (c.π.app i₀)))) (𝟙 xW) := IsHomLift.id hxW
@@ -1179,11 +1182,11 @@ theorem exists_descent_of_singleCover
       (by rw [Category.id_comp, Category.comp_id]) (by rw [Category.id_comp, Category.comp_id])
       δ₀ (𝟙 xW) (𝟙 xW) rfl (by rw [hδ₀, Category.id_comp])
     rw [this, Category.id_comp]
-  obtain ⟨k₃, s₃, bb, d, id, hd⟩ := hVHEq k (pullbackFiber p K.X₀ (𝟙 K.V ≫ K.τ))
-    (pullbackFiber p K.X₀ (𝟙 K.V ≫ K.τ)) ⟨xW, hxW⟩ δ₀ (by subst hℓk; exact iδ₀)
+  obtain ⟨k₃, s₃, bb, d, id, hd⟩ := hVHEq k (CategoryTheory.Functor.pullbackFiber p K.X₀ (𝟙 K.V ≫ K.τ))
+    (CategoryTheory.Functor.pullbackFiber p K.X₀ (𝟙 K.V ≫ K.τ)) ⟨xW, hxW⟩ δ₀ (by subst hℓk; exact iδ₀)
     (Fiber.fiberInclusion.map (transition hp K (𝟙 K.V) (𝟙 K.V) rfl)) (𝟙 _)
     (transition hp K (𝟙 K.V) (𝟙 K.V) rfl).property
-    (IsHomLift.id (pullbackFiber p K.X₀ (𝟙 K.V ≫ K.τ)).property) hT₀
+    (IsHomLift.id (CategoryTheory.Functor.pullbackFiber p K.X₀ (𝟙 K.V ≫ K.τ)).property) hT₀
     (hFv _ (𝟙 _) (by
       rw [map_transition hp K F γ₀ hKF, Fiber.fiberInclusion.map_id, F.map_id]
       exact (Category.id_comp _).symm))
@@ -1194,7 +1197,7 @@ theorem exists_descent_of_singleCover
     refine transition_self_of_pullbackFiberHom hp K (𝟙 K.V) (e ≫ V.map s₃) _
       (Category.comp_id _) ?_
     rw [pullbackFiberHom_eq_of_comp_eq hp _ (𝟙 _) (V.map s₃) d hd e]
-    exact pullbackFiberHom_id _
+    exact CategoryTheory.Functor.pullbackFiberHom_id _
   -- the cocycle condition, from relative descent of equalities on the triple fibre products
   have hA : ∀ j, V₂c.π.app j ≫ (pullbackSystemSnd Vs Vs).app j = q₂ ≫ Vc.π.app j :=
     pullbackSystemCone_π_app_snd hVsc hVsc
@@ -1246,7 +1249,7 @@ theorem exists_descent_of_singleCover
     rw [hQ₂, hQ₃, Category.assoc, pullback.condition_assoc, Category.assoc, hqv]
   obtain ⟨x₃, ρ₃, iρ₃⟩ : ∃ (x₃ : p.Fiber V₃c.pt) (ρ₃ : x₃.val ⟶ x.val),
       p.IsHomLift (Q₁ ≫ vT) ρ₃ :=
-    ⟨pullbackFiber p x (Q₁ ≫ vT), IsPreFibered.pullbackMap x.property (Q₁ ≫ vT),
+    ⟨CategoryTheory.Functor.pullbackFiber p x (Q₁ ≫ vT), IsPreFibered.pullbackMap x.property (Q₁ ≫ vT),
       (IsPreFibered.pullbackMap.IsCartesian x.property (Q₁ ≫ vT)).toIsHomLift⟩
   obtain ⟨ζ₁, iζ₁, hζ₁⟩ := exists_lift' hp iρ' Q₁ rfl iρ₃
   obtain ⟨ζ₂, iζ₂, hζ₂⟩ := exists_lift' hp iρ' Q₂ hQ₁₂ iρ₃
@@ -1319,8 +1322,8 @@ theorem exists_descent_of_singleCover
     rw [map_transition hp K F γ₀ hKF e₂ e₃ h₂₃, map_transition hp K F γ₀ hKF e₁ e₂ h₁₂,
       map_transition hp K F γ₀ hKF e₁ e₃ h₁₃]
   have iδ₃' : p.IsHomLift (V₃c.π.app k₃) δ₃ := hℓ₃ ▸ iδ₃
-  obtain ⟨k₄, s₄, bb', d', id', hd'⟩ := hV₃Eq k₃ (pullbackFiber p K.X₀ (e₁ ≫ K.τ))
-    (pullbackFiber p K.X₀ (e₃ ≫ K.τ)) x₃ δ₃ iδ₃' _ _
+  obtain ⟨k₄, s₄, bb', d', id', hd'⟩ := hV₃Eq k₃ (CategoryTheory.Functor.pullbackFiber p K.X₀ (e₁ ≫ K.τ))
+    (CategoryTheory.Functor.pullbackFiber p K.X₀ (e₃ ≫ K.τ)) x₃ δ₃ iδ₃' _ _
     (transition hp K e₁ e₂ h₁₂ ≫ transition hp K e₂ e₃ h₂₃).property
     (transition hp K e₁ e₃ h₁₃).property hTT hFTT
   -- the descent datum at the final stage `k₄`
@@ -1336,7 +1339,7 @@ theorem exists_descent_of_singleCover
     refine transition_self_of_pullbackFiberHom hp K (𝟙 K.V) ((e ≫ V.map s₄) ≫ V.map s₃) _
       (by rw [Category.comp_id, Category.assoc, hσ']) ?_
     rw [pullbackFiberHom_eq_of_comp_eq hp _ (𝟙 _) (V.map s₃) d hd (e ≫ V.map s₄)]
-    exact pullbackFiberHom_id _
+    exact CategoryTheory.Functor.pullbackFiberHom_id _
   have hn₁₂ : V₃.map s₄ ≫ P₁₂ =
       (pullbackSystemFst (pullbackSystemSnd Vs Vs) (pullbackSystemFst Vs Vs)).app k₄ ≫
         V₂.map s₄ := by
@@ -1413,3 +1416,4 @@ theorem exists_descent_of_singleCover
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

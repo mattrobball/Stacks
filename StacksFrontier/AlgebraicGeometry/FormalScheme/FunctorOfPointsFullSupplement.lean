@@ -25,6 +25,7 @@ size hypothesis on the formal schemes involved.
   full.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -32,6 +33,7 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalRing
 
@@ -63,7 +65,7 @@ theorem exists_formalSchemePointsFunctor_map_eq {X Y : FormalScheme.{u}}
     (φ : formalSchemePointsFunctor.obj X ⟶ formalSchemePointsFunctor.obj Y) :
     ∃ f : X ⟶ Y, formalSchemePointsFunctor.map f = φ := by
   obtain ⟨κ₀, hκ₀⟩ := exists_isSizeBoundedFormalScheme X.property
-  have hex : ∀ κ, κ₀ ≤ κ → ∃ h : X ⟶ Y, ∀ (S : Scheme.{u}), S.size < κ →
+  have hex : ∀ κ, κ₀ ≤ κ → ∃ h : X ⟶ Y, ∀ (S : AlgebraicGeometry.Scheme.{u}), (Scheme.size S) < κ →
       ∀ q : schemeToFormalScheme.obj S ⟶ X, q ≫ h = φ.app (op S) q := by
     intro κ hκ
     obtain ⟨h, hh⟩ := exists_formalSchemeFunctorOfPoints_map_eq (hκ₀.mono hκ)
@@ -74,7 +76,7 @@ theorem exists_formalSchemePointsFunctor_map_eq {X Y : FormalScheme.{u}}
   refine ⟨f, ?_⟩
   ext T g
   obtain ⟨κ, hgt, -, -⟩ :=
-    Cardinal.exists_isStrongPrelimit_gt_of_aleph0_lt_cof (max κ₀ T.unop.size)
+    Cardinal.exists_isStrongPrelimit_gt_of_aleph0_lt_cof (max κ₀ (Scheme.size T.unop))
   have hκ₀κ : κ₀ ≤ κ := ((le_max_left _ _).trans_lt hgt).le
   obtain ⟨f', hf'⟩ := hex κ hκ₀κ
   have hff : f' = f := by
@@ -115,3 +117,4 @@ noncomputable def fullyFaithfulFormalSchemePointsFunctor :
 end AlgebraicGeometry
 
 end
+end Stacks

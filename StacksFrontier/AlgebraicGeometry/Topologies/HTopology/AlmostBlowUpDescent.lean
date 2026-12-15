@@ -64,21 +64,23 @@ along it is bijective.
 * [Stacks Project, Tag 0EVE](https://stacks.math.columbia.edu/tag/0EVE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Thickenings
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A family of morphisms locally of finite presentation whose disjoint-union morphism is an h
 covering is itself an h covering. -/
 private theorem isHCovering_of_sigmaDesc
-    {T : Scheme.{u}} {I : Type v} [Small.{u} I]
-    (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ T)
-    (hlfp : ∀ i, LocallyOfFinitePresentation (f i))
+    {T : AlgebraicGeometry.Scheme.{u}} {I : Type v} [Small.{u} I]
+    (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ T)
+    (hlfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (f i))
     (hSigma : IsHCovering (fun _ : Unit ↦ ∐ X)
       (fun _ ↦ Sigma.desc f)) :
     IsHCovering X f :=
@@ -136,7 +138,7 @@ private theorem presheaf_map_comp_apply
 morphisms in the site whose underlying family of scheme morphisms is an h covering and whose
 index type is equivalent to one in the site's index universe. -/
 private theorem bigH_isSheafFor_of_hCover
-    (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigHOver B S hS)ᵒᵖ ⥤ Type v)
     (hF : Presheaf.IsSheaf (BigHOver.topology B S hS) F)
     {X : BigHOver B S hS} (E : PreZeroHypercover X)
@@ -156,7 +158,7 @@ private theorem bigH_isSheafFor_of_hCover
   obtain ⟨⟨T', V⟩, hV, hT, hcomb⟩ := B.covering_representative ⟨X.left, W⟩ hW
   cases hT
   have hWV : W.presieve₀ = V.presieve₀ :=
-    PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb
+    CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb
   have hE'V : E'.presieve₀ = V.presieve₀ := by
     rw [← hWV]
     exact (PreZeroHypercover.presieve₀_reindex E' ε).symm
@@ -249,33 +251,33 @@ private noncomputable def boolCoproductIso {C : Type v} [Category.{u, v} C]
 /-- The morphism out of a disjoint union induced by a family of morphisms locally of finite
 presentation is locally of finite presentation. -/
 private theorem locallyOfFinitePresentation_sigmaDesc
-    {ι : Type v} {X : Scheme.{u}} {Y : ι → Scheme.{u}}
+    {ι : Type v} {X : AlgebraicGeometry.Scheme.{u}} {Y : ι → AlgebraicGeometry.Scheme.{u}}
     (f : ∀ i, Y i ⟶ X) [Small.{u} ι]
-    (hfp : ∀ i, LocallyOfFinitePresentation (f i)) :
-    LocallyOfFinitePresentation (Sigma.desc f) := by
-  let : HasRingHomProperty @LocallyOfFinitePresentation RingHom.FinitePresentation := inferInstance
-  let : IsZariskiLocalAtSource @LocallyOfFinitePresentation :=
-    HasRingHomProperty.instIsZariskiLocalAtSource
-      (P := @LocallyOfFinitePresentation) (Q := RingHom.FinitePresentation)
-  exact IsZariskiLocalAtSource.sigmaDesc (P := @LocallyOfFinitePresentation) hfp
+    (hfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (f i)) :
+    AlgebraicGeometry.LocallyOfFinitePresentation (Sigma.desc f) := by
+  let : AlgebraicGeometry.HasRingHomProperty @AlgebraicGeometry.LocallyOfFinitePresentation RingHom.FinitePresentation := inferInstance
+  let : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.LocallyOfFinitePresentation :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
+      (P := @AlgebraicGeometry.LocallyOfFinitePresentation) (Q := RingHom.FinitePresentation)
+  exact AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (P := @AlgebraicGeometry.LocallyOfFinitePresentation) hfp
 
 /-- A two-element family of proper morphisms locally of finite presentation whose images cover
 the target is an h covering. -/
 private theorem isHCovering_bool_of_range_union
-    {X : Scheme.{u}} (Y : Bool → Scheme.{u}) (f : ∀ i, Y i ⟶ X)
-    (hfp : ∀ i, LocallyOfFinitePresentation (f i))
-    (hproper : ∀ i, IsProper (f i))
+    {X : AlgebraicGeometry.Scheme.{u}} (Y : Bool → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, Y i ⟶ X)
+    (hfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (f i))
+    (hproper : ∀ i, AlgebraicGeometry.IsProper (f i))
     (hrange : Set.range (f false) ∪ Set.range (f true) = Set.univ) :
     IsHCovering Y f := by
   let q := Sigma.desc f
-  have hsurj : Surjective q := by
-    apply Surjective.sigmaDesc_of_union_range_eq_univ
+  have hsurj : AlgebraicGeometry.Surjective q := by
+    apply AlgebraicGeometry.Surjective.sigmaDesc_of_union_range_eq_univ
     have hr : (⋃ i : Bool, Set.range (f i)) =
         Set.range (f false) ∪ Set.range (f true) := by
       ext x
       simp
     rwa [hr]
-  have hproperq : IsProper q := by
+  have hproperq : AlgebraicGeometry.IsProper q := by
     let eY := boolCoproductIso Y
     have hfactor : q = eY.hom ≫ Limits.coprod.desc (f false) (f true) := by
       apply Sigma.hom_ext
@@ -295,12 +297,12 @@ private theorem isHCovering_bool_of_range_union
               rw [← Category.assoc]
               dsimp [eY, boolCoproductIso]
               rw [Sigma.ι_comp_desc, Limits.coprod.inr_desc]
-    let : IsProper (f false) := hproper false
-    let : IsProper (f true) := hproper true
+    let : AlgebraicGeometry.IsProper (f false) := hproper false
+    let : AlgebraicGeometry.IsProper (f true) := hproper true
     rw [hfactor]
-    let : IsProper (Limits.coprod.desc (f false) (f true)) :=
+    let : AlgebraicGeometry.IsProper (Limits.coprod.desc (f false) (f true)) :=
       isProper_coprodDesc (f false) (f true)
-    let : IsProper eY.hom := inferInstance
+    let : AlgebraicGeometry.IsProper eY.hom := inferInstance
     infer_instance
   have hfpq : FinitePresentation q :=
     ⟨locallyOfFinitePresentation_sigmaDesc f hfp, inferInstance, inferInstance⟩
@@ -310,10 +312,10 @@ private theorem isHCovering_bool_of_range_union
 /-- Two proper morphisms of finite presentation whose images cover the target form an h
 covering. -/
 private theorem isHCovering_pair_of_range_union
-    {X A B : Scheme.{u}} [Small.{u} Bool]
+    {X A B : AlgebraicGeometry.Scheme.{u}} [Small.{u} Bool]
     (f : A ⟶ X) (g : B ⟶ X)
-    (hfp₁ : LocallyOfFinitePresentation f) (hfp₂ : LocallyOfFinitePresentation g)
-    [IsProper f] [IsProper g]
+    (hfp₁ : AlgebraicGeometry.LocallyOfFinitePresentation f) (hfp₂ : AlgebraicGeometry.LocallyOfFinitePresentation g)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsProper g]
     (hrange : Set.range f ∪ Set.range g = Set.univ) :
     IsHCovering (pairObjects A B) (pairArrows f g) :=
   isHCovering_bool_of_range_union _ _ (fun i => by cases i <;> assumption)
@@ -322,9 +324,9 @@ private theorem isHCovering_pair_of_range_union
 /-- A two-element family of proper morphisms of finite presentation whose images cover the target
 is an h covering. -/
 private theorem isHCovering_bool_of_pair_facts
-    {X : Scheme.{u}} {Y : Bool → Scheme.{u}} (f : ∀ i, Y i ⟶ X)
+    {X : AlgebraicGeometry.Scheme.{u}} {Y : Bool → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, Y i ⟶ X)
     (hfp₀ : FinitePresentation (f false)) (hfp₁ : FinitePresentation (f true))
-    (hp₀ : IsProper (f false)) (hp₁ : IsProper (f true))
+    (hp₀ : AlgebraicGeometry.IsProper (f false)) (hp₁ : AlgebraicGeometry.IsProper (f true))
     (hrange : Set.range (f false) ∪ Set.range (f true) = Set.univ) :
     IsHCovering Y f :=
   isHCovering_bool_of_range_union Y f (fun i => by cases i; exacts [hfp₀.1, hfp₁.1])
@@ -333,10 +335,10 @@ private theorem isHCovering_bool_of_pair_facts
 /-- A two-element family of proper morphisms of finite presentation between affine schemes whose
 images cover the target is a standard h covering. -/
 private theorem isStandardHCovering_bool_of_pair_facts
-    {X : Scheme.{u}} [IsAffine X] {Y : Bool → Scheme.{u}} (f : ∀ i, Y i ⟶ X)
-    (haffine : ∀ i, IsAffine (Y i))
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] {Y : Bool → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, Y i ⟶ X)
+    (haffine : ∀ i, AlgebraicGeometry.IsAffine (Y i))
     (hfp₀ : FinitePresentation (f false)) (hfp₁ : FinitePresentation (f true))
-    (hp₀ : IsProper (f false)) (hp₁ : IsProper (f true))
+    (hp₀ : AlgebraicGeometry.IsProper (f false)) (hp₁ : AlgebraicGeometry.IsProper (f true))
     (hrange : Set.range (f false) ∪ Set.range (f true) = Set.univ) :
     IsStandardHCovering f :=
   isStandardHCovering_of_isHCovering (Finite.of_fintype Bool) haffine
@@ -346,20 +348,20 @@ private theorem isStandardHCovering_bool_of_pair_facts
 /-- A point of the fibre square of a morphism lying over an open on which the morphism
 restricts to an isomorphism is in the image of the diagonal. -/
 private theorem range_diagonal_of_isIso_restrict
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens)
     (hIso : IsIso (f ∣_ U)) :
-    (x : {y : ↑(pullback f f) // (pullback.fst f f ≫ f) y ∈ U}) →
+    (x : {y : ↑(Limits.pullback f f) // (pullback.fst f f ≫ f) y ∈ U}) →
       x.val ∈ Set.range (pullback.diagonal f) := by
   classical
   let V : X.Opens := f ⁻¹ᵁ U
   let j : V.toScheme ⟶ X := V.ι
   let g : V.toScheme ⟶ U.toScheme := f ∣_ U
-  let q : Scheme.{u} := pullback g g
+  let q : AlgebraicGeometry.Scheme.{u} := Limits.pullback g g
   let k : U.toScheme ⟶ Y := U.ι
   have h₁ : g ≫ k = j ≫ f := by
     dsimp [g, k, j]
-    exact morphismRestrict_ι f U
-  let a : q ⟶ pullback f f :=
+    exact AlgebraicGeometry.morphismRestrict_ι f U
+  let a : q ⟶ Limits.pullback f f :=
     pullback.map g g f f j j k h₁ h₁
   let : IsIso g := hIso
   let : IsIso (pullback.diagonal g) := by infer_instance
@@ -386,7 +388,7 @@ private theorem range_diagonal_of_isIso_restrict
     change (pullback.fst f f ≫ f) x.val ∈ U
     exact x.property
   have hbase₂ : f (pullback.snd f f x.val) ∈ U := by
-    have heq := congrArg (fun k : pullback f f ⟶ Y => k x.val) pullback.condition
+    have heq := congrArg (fun k : Limits.pullback f f ⟶ Y => k x.val) pullback.condition
     change f (pullback.fst f f x.val) = f (pullback.snd f f x.val) at heq
     rw [← heq]
     exact hbase₁
@@ -397,7 +399,7 @@ private theorem range_diagonal_of_isIso_restrict
   have hxmap : x.val ∈ Set.range a := by
     have haux : x.val ∈ Set.range
         (pullback.map g g f f j j k h₁ h₁) := by
-      rw [Scheme.Pullback.range_map]
+      rw [AlgebraicGeometry.Scheme.Pullback.range_map]
       exact ⟨hx₁, hx₂⟩
     simpa only [a] using haux
   obtain ⟨t, ht⟩ := hxmap
@@ -416,7 +418,7 @@ private theorem range_diagonal_of_isIso_restrict
 
 /-- An identification of the centre with the closed subscheme cut out by an ideal sheaf is an
 isomorphism of sources over the base. -/
-private theorem exists_isIso_comp_subschemeι_eq {X Z : Scheme.{u}} (I : X.IdealSheafData)
+private theorem exists_isIso_comp_subschemeι_eq {X Z : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
     (z : Z ⟶ X) (hZ : Nonempty (Over.mk z ≅ Over.mk I.subschemeι)) :
     ∃ m : Z ⟶ I.subscheme, IsIso m ∧ m ≫ I.subschemeι = z := by
   obtain ⟨a⟩ := hZ
@@ -424,31 +426,31 @@ private theorem exists_isIso_comp_subschemeι_eq {X Z : Scheme.{u}} (I : X.Ideal
 
 /-- The centre of an almost blowup square is a closed immersion with image the support of the
 ideal sheaf. -/
-private theorem isClosedImmersion_and_range_center {X Z : Scheme.{u}} (I : X.IdealSheafData)
+private theorem isClosedImmersion_and_range_center {X Z : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
     (z : Z ⟶ X) (hZ : Nonempty (Over.mk z ≅ Over.mk I.subschemeι)) :
-    IsClosedImmersion z ∧ Set.range z = I.support := by
+    AlgebraicGeometry.IsClosedImmersion z ∧ Set.range z = I.support := by
   obtain ⟨m, _, hm⟩ := exists_isIso_comp_subschemeι_eq I z hZ
   subst hm
   exact ⟨inferInstance, by
-    rw [range_eq_range_of_surjective _ I.subschemeι m rfl, I.range_subschemeι]⟩
+    rw [AlgebraicGeometry.range_eq_range_of_surjective _ I.subschemeι m rfl, I.range_subschemeι]⟩
 
 private theorem finitePresentation_center_of_almostBlowUpSquare
-    {X X' Z : Scheme.{u}} (I : X.IdealSheafData) (b : X' ⟶ X) (z : Z ⟶ X)
+    {X X' Z : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (b : X' ⟶ X) (z : Z ⟶ X)
     (hb : IsAlmostBlowUpSquare I b)
     (hZ : Nonempty (Over.mk z ≅ Over.mk I.subschemeι)) : FinitePresentation z := by
   obtain ⟨m, _, hm⟩ := exists_isIso_comp_subschemeι_eq I z hZ
   rw [← hm]
-  exact ⟨MorphismProperty.comp_mem @LocallyOfFinitePresentation _ _ inferInstance
+  exact ⟨MorphismProperty.comp_mem @AlgebraicGeometry.LocallyOfFinitePresentation _ _ inferInstance
       hb.center_finitePresentation.1,
-    MorphismProperty.comp_mem @QuasiCompact _ _ inferInstance
+    MorphismProperty.comp_mem @AlgebraicGeometry.QuasiCompact _ _ inferInstance
       hb.center_finitePresentation.2.1,
-    MorphismProperty.comp_mem @QuasiSeparated _ _ inferInstance
+    MorphismProperty.comp_mem @AlgebraicGeometry.QuasiSeparated _ _ inferInstance
       hb.center_finitePresentation.2.2⟩
 
 /-- The centre and the modification of an almost blowup square form an h covering of the base,
 and the centre is of finite presentation with image the support of the ideal sheaf. -/
 private theorem isHCovering_center_and_modification
-    {X X' Z : Scheme.{u}} (I : X.IdealSheafData) (b : X' ⟶ X) (z : Z ⟶ X)
+    {X X' Z : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (b : X' ⟶ X) (z : Z ⟶ X)
     (hb : IsAlmostBlowUpSquare I b)
     (hZ : Nonempty (Over.mk z ≅ Over.mk I.subschemeι)) :
     IsHCovering (pairObjects Z X') (pairArrows z b) ∧
@@ -467,8 +469,8 @@ private theorem isHCovering_center_and_modification
       obtain ⟨y, hy⟩ := (b ∣_ U).surjective ⟨x, hx⟩
       refine ⟨y.val, ?_⟩
       have hval := congrArg Subtype.val hy
-      simpa only [morphismRestrict_base_coe] using hval
-  have : IsProper b := hb.proper
+      simpa only [AlgebraicGeometry.morphismRestrict_base_coe] using hval
+  have : AlgebraicGeometry.IsProper b := hb.proper
   exact ⟨isHCovering_pair_of_range_union z b hfpz.1 hb.finitePresentation.1 hrange,
     hfpz, hrange⟩
 
@@ -486,26 +488,26 @@ conclusion cannot be named elsewhere; a caller outside this module assembles the
 own two-element family from these facts and
 `AlgebraicGeometry.isHCovering_bool_of_isProper_of_range_union`. -/
 public theorem isProper_finitePresentation_range_union_center_modification
-    {X X' Z : Scheme.{u}} (I : X.IdealSheafData) (b : X' ⟶ X) (z : Z ⟶ X)
+    {X X' Z : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (b : X' ⟶ X) (z : Z ⟶ X)
     (hb : IsAlmostBlowUpSquare I b)
     (hZ : Nonempty (Over.mk z ≅ Over.mk I.subschemeι)) :
-    IsProper z ∧ FinitePresentation z ∧ Set.range z ∪ Set.range b = Set.univ := by
+    AlgebraicGeometry.IsProper z ∧ FinitePresentation z ∧ Set.range z ∪ Set.range b = Set.univ := by
   have := (isClosedImmersion_and_range_center I z hZ).1
   exact ⟨inferInstance, (isHCovering_center_and_modification I b z hb hZ).2⟩
 
 /-- **The centre of an almost blowup square is a closed immersion.** It is identified over the
 base with the closed subscheme cut out by the ideal sheaf, and that identification is an
 isomorphism of the sources. -/
-public theorem isClosedImmersion_center_of_almostBlowUpSquare {X Z : Scheme.{u}}
+public theorem isClosedImmersion_center_of_almostBlowUpSquare {X Z : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (z : Z ⟶ X)
-    (hZ : Nonempty (Over.mk z ≅ Over.mk I.subschemeι)) : IsClosedImmersion z :=
+    (hZ : Nonempty (Over.mk z ≅ Over.mk I.subschemeι)) : AlgebraicGeometry.IsClosedImmersion z :=
   (isClosedImmersion_and_range_center I z hZ).1
 
 /-- The base change of the centre of an almost blowup square along the fibre square of the
 modification, together with the diagonal of the modification, form an h covering of that fibre
 square by proper morphisms of finite presentation. -/
 private theorem isHCovering_pair_of_exceptional_pullbacks
-    {X X' Z P T : Scheme.{u}} (I : X.IdealSheafData)
+    {X X' Z P T : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
     (b : X' ⟶ X) (z : Z ⟶ X)
     (f₁ f₂ : P ⟶ X') (hP : IsPullback f₁ f₂ b b)
     (m : P ⟶ X) (hm : m = f₁ ≫ b)
@@ -515,29 +517,29 @@ private theorem isHCovering_pair_of_exceptional_pullbacks
     (hZ : Nonempty (Over.mk z ≅ Over.mk I.subschemeι)) :
     IsHCovering (pairObjects T X') (pairArrows r d) ∧
       FinitePresentation r ∧ FinitePresentation d ∧
-        IsProper r ∧ IsProper d ∧ Set.range r ∪ Set.range d = Set.univ := by
+        AlgebraicGeometry.IsProper r ∧ AlgebraicGeometry.IsProper d ∧ Set.range r ∪ Set.range d = Set.univ := by
   have hfpz := finitePresentation_center_of_almostBlowUpSquare I b z hb hZ
   obtain ⟨hcl, hrangeZ⟩ := isClosedImmersion_and_range_center I z hZ
   have hrFP : FinitePresentation r :=
-    ⟨MorphismProperty.of_isPullback hT (P := @LocallyOfFinitePresentation) hfpz.1,
-      MorphismProperty.of_isPullback hT (P := @QuasiCompact) hfpz.2.1,
-      MorphismProperty.of_isPullback hT (P := @QuasiSeparated) hfpz.2.2⟩
+    ⟨MorphismProperty.of_isPullback hT (P := @AlgebraicGeometry.LocallyOfFinitePresentation) hfpz.1,
+      MorphismProperty.of_isPullback hT (P := @AlgebraicGeometry.QuasiCompact) hfpz.2.1,
+      MorphismProperty.of_isPullback hT (P := @AlgebraicGeometry.QuasiSeparated) hfpz.2.2⟩
   have hdiag : d ≫ hP.isoPullback.hom = pullback.diagonal b := by
     apply pullback.hom_ext
     · rw [Category.assoc, hP.isoPullback_hom_fst, hd₁, pullback.diagonal_fst]
     · rw [Category.assoc, hP.isoPullback_hom_snd, hd₂, pullback.diagonal_snd]
   have hdEq : d = pullback.diagonal b ≫ hP.isoPullback.inv := by
     rw [← hdiag, Category.assoc, Iso.hom_inv_id, Category.comp_id]
-  let : IsProper b := hb.proper
+  let : AlgebraicGeometry.IsProper b := hb.proper
   have hdFP : FinitePresentation d := by
     rw [hdEq]
-    exact ⟨MorphismProperty.comp_mem @LocallyOfFinitePresentation _ _
+    exact ⟨MorphismProperty.comp_mem @AlgebraicGeometry.LocallyOfFinitePresentation _ _
         (finitePresentation_diagonal b).1 inferInstance,
-      MorphismProperty.comp_mem @QuasiCompact _ _
+      MorphismProperty.comp_mem @AlgebraicGeometry.QuasiCompact _ _
         (finitePresentation_diagonal b).2.1 inferInstance,
-      MorphismProperty.comp_mem @QuasiSeparated _ _
+      MorphismProperty.comp_mem @AlgebraicGeometry.QuasiSeparated _ _
         (finitePresentation_diagonal b).2.2 inferInstance⟩
-  have hproperd : IsProper d := by
+  have hproperd : AlgebraicGeometry.IsProper d := by
     rw [hdEq]
     infer_instance
   have hrangeR : Set.range r = m ⁻¹' I.support := by
@@ -546,7 +548,7 @@ private theorem isHCovering_pair_of_exceptional_pullbacks
     rw [Set.range_comp,
       Set.range_eq_univ.mpr
         (ConcreteCategory.bijective_of_isIso hT.isoPullback.hom.base).surjective,
-      Set.image_univ, Scheme.Pullback.range_snd, hrangeZ]
+      Set.image_univ, AlgebraicGeometry.Scheme.Pullback.range_snd, hrangeZ]
   have hbase : hP.isoPullback.hom ≫ pullback.fst b b ≫ b = m := by
     change (hP.isoPullback.hom ≫ pullback.fst b b) ≫ b = m
     rw [hP.isoPullback_hom_fst, hm]
@@ -574,9 +576,9 @@ private theorem isHCovering_pair_of_exceptional_pullbacks
         hP.isoPullback.hom (d y) = (d ≫ hP.isoPullback.hom) y := rfl
         _ = pullback.diagonal b y := congrArg (fun f => f y) hdiag
         _ = hP.isoPullback.hom x := hy
-  have : IsProper r :=
-    MorphismProperty.of_isPullback hT (P := @IsProper) inferInstance
-  let : IsProper d := hproperd
+  have : AlgebraicGeometry.IsProper r :=
+    MorphismProperty.of_isPullback hT (P := @AlgebraicGeometry.IsProper) inferInstance
+  let : AlgebraicGeometry.IsProper d := hproperd
   exact ⟨isHCovering_pair_of_range_union r d hrFP.1 hdFP.1 hrange,
     hrFP, hdFP, inferInstance, inferInstance, hrange⟩
 
@@ -593,7 +595,7 @@ own two-element family from these facts and
 `AlgebraicGeometry.isProper_finitePresentation_range_union_center_modification` does for the
 covering of the base. -/
 public theorem isProper_finitePresentation_range_union_exceptional_diagonal
-    {X X' Z P T : Scheme.{u}} (I : X.IdealSheafData)
+    {X X' Z P T : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
     (b : X' ⟶ X) (z : Z ⟶ X)
     (f₁ f₂ : P ⟶ X') (hP : IsPullback f₁ f₂ b b)
     (m : P ⟶ X) (hm : m = f₁ ≫ b)
@@ -601,7 +603,7 @@ public theorem isProper_finitePresentation_range_union_exceptional_diagonal
     (d : X' ⟶ P) (hd₁ : d ≫ f₁ = 𝟙 X') (hd₂ : d ≫ f₂ = 𝟙 X')
     (hb : IsAlmostBlowUpSquare I b)
     (hZ : Nonempty (Over.mk z ≅ Over.mk I.subschemeι)) :
-    FinitePresentation r ∧ FinitePresentation d ∧ IsProper r ∧ IsProper d ∧
+    FinitePresentation r ∧ FinitePresentation d ∧ AlgebraicGeometry.IsProper r ∧ AlgebraicGeometry.IsProper d ∧
       Set.range r ∪ Set.range d = Set.univ :=
   (isHCovering_pair_of_exceptional_pullbacks I b z f₁ f₂ hP m hm a r hT d hd₁ hd₂ hb hZ).2
 
@@ -614,7 +616,7 @@ private theorem compatible_sections_of_two_coverings
     (z : Z ⟶ X) (b : X' ⟶ X) (e : E ⟶ Z) (p : E ⟶ X')
     (hSquare : IsPullback e p z b)
     [Mono z]
-    (r : T ⟶ pullback b b) (d : X' ⟶ pullback b b)
+    (r : T ⟶ Limits.pullback b b) (d : X' ⟶ Limits.pullback b b)
     (a₁ a₂ : T ⟶ E)
     (hr₁ : r ≫ pullback.fst b b = a₁ ≫ p)
     (hr₂ : r ≫ pullback.snd b b = a₂ ≫ p)
@@ -702,7 +704,7 @@ private theorem compatible_sections_of_two_coverings
 
 /-- A family of morphisms over an affine scheme which is covered, member by member up to
 isomorphism over the base, by a standard h covering is itself a standard h covering. -/
-private theorem standardH_of_refinement_iso {T : Scheme.{u}} [IsAffine T]
+private theorem standardH_of_refinement_iso {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
     {F : PreZeroHypercover.{v} T} {G : PreZeroHypercover.{w} T}
     (hF : IsStandardHCovering F.f)
     (α : F.I₀ → G.I₀)
@@ -712,22 +714,22 @@ private theorem standardH_of_refinement_iso {T : Scheme.{u}} [IsAffine T]
   rcases hF with ⟨hfinite, haffine, hfp, P, hP, ⟨φ⟩⟩
   let : Finite F.I₀ := hfinite
   let hFG : F.Hom G := ⟨α, fun j => (hX j).hom, hf⟩
-  have hGaffine : ∀ i, IsAffine (G.X i) := by
+  have hGaffine : ∀ i, AlgebraicGeometry.IsAffine (G.X i) := by
     intro i
     obtain ⟨j, rfl⟩ := hα i
-    exact IsAffine.of_isIso (hX j).inv
+    exact AlgebraicGeometry.IsAffine.of_isIso (hX j).inv
   have hGfp : ∀ i, FinitePresentation (G.f i) := by
     intro i
     obtain ⟨j, rfl⟩ := hα i
-    have : IsAffine (G.X (α j)) := hGaffine (α j)
+    have : AlgebraicGeometry.IsAffine (G.X (α j)) := hGaffine (α j)
     have hEq : G.f (α j) = (hX j).inv ≫ F.f j := by
       rw [← hf j]
       simp
-    have hlfp : LocallyOfFinitePresentation (G.f (α j)) := by
-      let : LocallyOfFinitePresentation (F.f j) :=
+    have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation (G.f (α j)) := by
+      let : AlgebraicGeometry.LocallyOfFinitePresentation (F.f j) :=
         (hfp j).locallyOfFinitePresentation
       rw [hEq]
-      exact locallyOfFinitePresentation_comp (hX j).inv (F.f j)
+      exact AlgebraicGeometry.locallyOfFinitePresentation_comp (hX j).inv (F.f j)
     exact FinitePresentation.mk hlfp inferInstance inferInstance
   exact ⟨Finite.of_surjective α hα, hGaffine, hGfp, P, hP,
     ⟨φ.comp hFG⟩⟩
@@ -736,7 +738,7 @@ private theorem standardH_of_refinement_iso {T : Scheme.{u}} [IsAffine T]
 family of morphisms in the site whose underlying family of scheme morphisms is a standard h
 covering. -/
 private theorem bigAffineH_isSheafFor_of_standardH
-    (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigAffineH B S hS)ᵒᵖ ⥤ Type v)
     (hF : Presheaf.IsSheaf (BigAffineH.topology B S hS) F)
     {X : BigAffineH B S hS} (E : PreZeroHypercover X)
@@ -751,7 +753,7 @@ private theorem bigAffineH_isSheafFor_of_standardH
   let T : B.Schemes := X'.left
   let E' : PreZeroHypercover T := E.map L
   let E₀ := E.map (BigAffineH.toScheme B S hS)
-  have : IsAffine (B.inclusion.obj T) := X.property
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj T) := X.property
   have hstandard' : IsStandardHCovering E₀.f := hstandard
   obtain ⟨Q, hQ, htaut⟩ :=
     exists_isCovering_tautologicallyEquivalent_standardHCovering B T E₀ hstandard'
@@ -820,7 +822,7 @@ private theorem bigAffineH_isSheafFor_of_standardH
       B.inclusion.map (Q.f (α k)) = _
     rw [B.inclusion.map_preimage (e k).hom]
     exact he k
-  have htautED : PreZeroHypercover.TautologicallyEquivalent E D := by
+  have htautED : CategoryTheory.PreZeroHypercover.TautologicallyEquivalent E D := by
     refine ⟨⟨α', fun k => ⟨eover k, htri k⟩⟩, ?_⟩
     refine ⟨(fun i => i.property.choose), ?_⟩
     intro i
@@ -837,13 +839,13 @@ private theorem bigAffineH_isSheafFor_of_standardH
       _ = D.f i := by
             simpa [αiso] using
               (eqToHom_naturality (fun j => D.f j) hk.symm).symm
-  exact (PreZeroHypercover.isSheafFor_presieve₀_iff_of_tautologicallyEquivalent
+  exact (CategoryTheory.PreZeroHypercover.isSheafFor_presieve₀_iff_of_tautologicallyEquivalent
     E D htautED F).mpr hD
 
 /-- The inclusion of the big affine h site over a scheme into the big h site over it creates
 pullbacks. -/
 private noncomputable abbrev createsPullbacks_bigAffineH
-    (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     CreatesLimitsOfShape WalkingCospan (BigAffineH.inclusion B S hS) :=
   affineCreatesPullbacks (BigHOver.toScheme B S hS)
 
@@ -851,7 +853,7 @@ attribute [local instance] createsPullbacks_bigAffineH
 
 /-- The big affine h site over a scheme has pullbacks. -/
 private theorem hasPullbacks_bigAffineH
-    (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks (BigAffineH B S hS) :=
   hasLimitsOfShape_of_hasLimitsOfShape_createsLimitsOfShape
     (BigAffineH.inclusion B S hS)
@@ -862,14 +864,14 @@ attribute [local instance] hasPullbacks_bigAffineH
 are proper of finite presentation, and their images cover the fibre square, for the image under a
 pullback-preserving functor to schemes. -/
 private theorem exceptional_diagonal_facts {C : Type*} [Category C] [HasPullbacks C]
-    (K : C ⥤ Scheme.{u}) [PreservesLimitsOfShape WalkingCospan K]
+    (K : C ⥤ AlgebraicGeometry.Scheme.{u}) [PreservesLimitsOfShape WalkingCospan K]
     {X X' Z : C} (I : (K.obj X).IdealSheafData) (b : X' ⟶ X) (z : Z ⟶ X)
     (hb : IsAlmostBlowUpSquare I (K.map b))
     (hZ : Nonempty (Over.mk (K.map z) ≅ Over.mk I.subschemeι)) :
     FinitePresentation (K.map (pullback.snd z (pullback.fst b b ≫ b))) ∧
       FinitePresentation (K.map (pullback.diagonal b)) ∧
-      IsProper (K.map (pullback.snd z (pullback.fst b b ≫ b))) ∧
-      IsProper (K.map (pullback.diagonal b)) ∧
+      AlgebraicGeometry.IsProper (K.map (pullback.snd z (pullback.fst b b ≫ b))) ∧
+      AlgebraicGeometry.IsProper (K.map (pullback.diagonal b)) ∧
       Set.range (K.map (pullback.snd z (pullback.fst b b ≫ b))) ∪
         Set.range (K.map (pullback.diagonal b)) = Set.univ :=
   isProper_finitePresentation_range_union_exceptional_diagonal I (K.map b) (K.map z)
@@ -886,11 +888,11 @@ private theorem isPullback_of_isSheafFor_pair_coverings
     (z : Z ⟶ X) (b : X' ⟶ X) (e : E ⟶ Z) (p : E ⟶ X') (hSquare : IsPullback e p z b) [Mono z]
     (hQ : Presieve.IsSheafFor F (Presieve.ofArrows (pairObjects Z X') (pairArrows z b)))
     (hR : Presieve.IsSheafFor F (Presieve.ofArrows
-      (pairObjects (pullback z (pullback.fst b b ≫ b)) X')
+      (pairObjects (Limits.pullback z (pullback.fst b b ≫ b)) X')
       (pairArrows (pullback.snd z (pullback.fst b b ≫ b)) (pullback.diagonal b)))) :
     IsPullback (F.map z.op) (F.map b.op) (F.map e.op) (F.map p.op) := by
-  have key (k : pullback b b ⟶ X') (hk : k ≫ b = pullback.fst b b ≫ b) :
-      ∃ a : pullback z (pullback.fst b b ≫ b) ⟶ E,
+  have key (k : Limits.pullback b b ⟶ X') (hk : k ≫ b = pullback.fst b b ≫ b) :
+      ∃ a : Limits.pullback z (pullback.fst b b ≫ b) ⟶ E,
         a ≫ e = pullback.fst z _ ∧ a ≫ p = pullback.snd z _ ≫ k :=
     ⟨hSquare.lift _ _ (by rw [Category.assoc, hk]; exact pullback.condition),
       hSquare.lift_fst _ _ _, hSquare.lift_snd _ _ _⟩
@@ -904,7 +906,7 @@ private theorem isPullback_of_isSheafFor_pair_coverings
 a cartesian square of sets. -/
 @[stacks 0EVD "big h site"]
 public theorem isPullback_of_almostBlowUpSquare_bigH
-    (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigHOver B S hS)ᵒᵖ ⥤ Type v)
     (hF : Presheaf.IsSheaf (BigHOver.topology B S hS) F)
     {X X' Z E : BigHOver B S hS}
@@ -932,8 +934,8 @@ public theorem isPullback_of_almostBlowUpSquare_bigH
     exact bigH_isSheafFor_of_hCover B S hS F hF Qcover
       (Equiv.ulift : ULift.{u + 1} Bool ≃ Bool)
       (isHCovering_bool_of_pair_facts _ hfp hb.finitePresentation hproper hb.proper hrange)
-  let Rcover : PreZeroHypercover (pullback b b) :=
-    ⟨Bool, pairObjects (pullback z (pullback.fst b b ≫ b)) X',
+  let Rcover : PreZeroHypercover (Limits.pullback b b) :=
+    ⟨Bool, pairObjects (Limits.pullback z (pullback.fst b b ≫ b)) X',
       pairArrows (pullback.snd z (pullback.fst b b ≫ b)) (pullback.diagonal b)⟩
   have hR : Presieve.IsSheafFor F Rcover.presieve₀ := by
     obtain ⟨hfp₀, hfp₁, hp₀, hp₁, hrange⟩ := exceptional_diagonal_facts K I b z hb hZ
@@ -949,7 +951,7 @@ public theorem isPullback_of_almostBlowUpSquare_bigH
 square to a cartesian square of sets. -/
 @[stacks 0EVD "big affine h site"]
 public theorem isPullback_of_almostBlowUpSquare_bigAffineH
-    (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigAffineH B S hS)ᵒᵖ ⥤ Type v)
     (hF : Presheaf.IsSheaf (BigAffineH.topology B S hS) F)
     {X X' Z E : BigAffineH B S hS}
@@ -977,8 +979,8 @@ public theorem isPullback_of_almostBlowUpSquare_bigAffineH
     exact bigAffineH_isSheafFor_of_standardH B S hS F hF Qcover
       (isStandardHCovering_bool_of_pair_facts _ (fun i => (Qcover.X i).property) hfp
         hb.finitePresentation hproper hb.proper hrange)
-  let Rcover : PreZeroHypercover (pullback b b) :=
-    ⟨Bool, pairObjects (pullback z (pullback.fst b b ≫ b)) X',
+  let Rcover : PreZeroHypercover (Limits.pullback b b) :=
+    ⟨Bool, pairObjects (Limits.pullback z (pullback.fst b b ≫ b)) X',
       pairArrows (pullback.snd z (pullback.fst b b ≫ b)) (pullback.diagonal b)⟩
   have hR : Presieve.IsSheafFor F Rcover.presieve₀ := by
     obtain ⟨hfp₀, hfp₁, hp₀, hp₁, hrange⟩ := exceptional_diagonal_facts K I b z hb hZ
@@ -1003,19 +1005,19 @@ private theorem bijective_map_of_isSheafFor_singleton {C : Type*} [Category C]
 
 /-- A thickening of finite presentation, read as a one-element family, is an h covering. -/
 private theorem isHCovering_singleton_of_isThickening {C : Type*} [Category C]
-    (K : C ⥤ Scheme.{u}) {X X' : C} (i : X ⟶ X') (hi : IsThickening (K.map i))
+    (K : C ⥤ AlgebraicGeometry.Scheme.{u}) {X X' : C} (i : X ⟶ X') (hi : IsThickening (K.map i))
     (hfp : FinitePresentation (K.map i)) :
     IsHCovering ((PreZeroHypercover.singleton.{u + 1} i).map K).X
       ((PreZeroHypercover.singleton.{u + 1} i).map K).f :=
   have := hi.1
-  have : Surjective (K.map i) := ⟨hi.2⟩
+  have : AlgebraicGeometry.Surjective (K.map i) := ⟨hi.2⟩
   (surjective_proper_isHCovering (K.map i) hfp).reindex (Equiv.ofUnique PUnit.{u + 2} Unit)
 
 /-- **Stacks 0EVE.** A sheaf on the big h site over a scheme restricts bijectively along a
 morphism of the site which is a thickening and of finite presentation. -/
 @[stacks 0EVE "big h site"]
 public theorem bijective_map_of_isThickening_bigH
-    (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigHOver B S hS)ᵒᵖ ⥤ Type v)
     (hF : Presheaf.IsSheaf (BigHOver.topology B S hS) F)
     {X X' : BigHOver B S hS} (i : X ⟶ X')
@@ -1035,7 +1037,7 @@ public theorem bijective_map_of_isThickening_bigH
 along a morphism of the site which is a thickening and of finite presentation. -/
 @[stacks 0EVE "big affine h site"]
 public theorem bijective_map_of_isThickening_bigAffineH
-    (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigAffineH B S hS)ᵒᵖ ⥤ Type v)
     (hF : Presheaf.IsSheaf (BigAffineH.topology B S hS) F)
     {X X' : BigAffineH B S hS} (i : X ⟶ X')
@@ -1047,7 +1049,7 @@ public theorem bijective_map_of_isThickening_bigAffineH
   have hstandard : IsStandardHCovering
       ((PreZeroHypercover.singleton.{u + 1} i).map (BigAffineH.toScheme B S hS)).f :=
     isStandardHCovering_of_isHCovering (inferInstanceAs (Finite PUnit.{u + 2}))
-      (fun _ => inferInstanceAs (IsAffine ((BigAffineH.toScheme B S hS).obj X)))
+      (fun _ => inferInstanceAs (AlgebraicGeometry.IsAffine ((BigAffineH.toScheme B S hS).obj X)))
       (fun _ => hfp) hE
   have hFor := bigAffineH_isSheafFor_of_standardH B S hS F hF
     (PreZeroHypercover.singleton.{u + 1} i) hstandard
@@ -1062,7 +1064,7 @@ read as a two-element family of morphisms of schemes, form an h covering of the 
 the covering of Stacks 0EVD, in the form in which a consumer outside this file builds the
 corresponding covering sieve of the site. -/
 public theorem isHCovering_center_and_modification_bigH
-    (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' Z : BigHOver B S hS} (b : X' ⟶ X) (z : Z ⟶ X)
     (I : ((BigHOver.toScheme B S hS).obj X).IdealSheafData)
     (hb : IsAlmostBlowUpSquare I ((BigHOver.toScheme B S hS).map b))
@@ -1081,7 +1083,7 @@ two-element family of morphisms of schemes, form an h covering of that fibre squ
 second covering of Stacks 0EVD, in the form in which a consumer outside this file builds the
 corresponding covering sieve of the site. -/
 public theorem isHCovering_exceptional_and_diagonal_bigH
-    (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' Z : BigHOver B S hS} (b : X' ⟶ X) (z : Z ⟶ X)
     (I : ((BigHOver.toScheme B S hS).obj X).IdealSheafData)
     (hb : IsAlmostBlowUpSquare I ((BigHOver.toScheme B S hS).map b))
@@ -1089,10 +1091,10 @@ public theorem isHCovering_exceptional_and_diagonal_bigH
       (Over.mk ((BigHOver.toScheme B S hS).map z) ≅ Over.mk I.subschemeι)) :
     IsHCovering
       (fun i : Bool ↦ (BigHOver.toScheme B S hS).obj
-        (cond i X' (pullback z (pullback.fst b b ≫ b))))
+        (cond i X' (Limits.pullback z (pullback.fst b b ≫ b))))
       (fun i ↦ (BigHOver.toScheme B S hS).map
-        (Bool.rec (motive := fun j ↦ cond j X' (pullback z (pullback.fst b b ≫ b)) ⟶
-          pullback b b) (pullback.snd z (pullback.fst b b ≫ b)) (pullback.diagonal b) i)) := by
+        (Bool.rec (motive := fun j ↦ cond j X' (Limits.pullback z (pullback.fst b b ≫ b)) ⟶
+          Limits.pullback b b) (pullback.snd z (pullback.fst b b ≫ b)) (pullback.diagonal b) i)) := by
   obtain ⟨hfp₀, hfp₁, hp₀, hp₁, hrange⟩ :=
     exceptional_diagonal_facts (BigHOver.toScheme B S hS) I b z hb hZ
   exact isHCovering_bool_of_pair_facts _ hfp₀ hfp₁ hp₀ hp₁ hrange
@@ -1100,3 +1102,4 @@ public theorem isHCovering_exceptional_and_diagonal_bigH
 end AlgebraicGeometry
 
 end
+end Stacks

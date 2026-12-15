@@ -41,41 +41,43 @@ cocycle condition gives for a single-member family.
 
 noncomputable section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 private lemma fpqcEffectiveEpi
-    {X X' : Scheme.{u}} (f : X' ⟶ X)
-    (hcover : Presieve.singleton f ∈ Scheme.fpqcPrecoverage X) :
+    {X X' : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X)
+    (hcover : Presieve.singleton f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage X) :
     EffectiveEpi f := by
   rw [← Sieve.effectiveEpimorphic_singleton,
     Presieve.EffectiveEpimorphic.iff_forall_isSheafFor_yoneda]
   intro Z
   exact (GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable
-    (J := Scheme.fpqcTopology) (yoneda.obj Z)).isSheafFor _
+    (J := AlgebraicGeometry.Scheme.fpqcTopology) (yoneda.obj Z)).isSheafFor _
       (Precoverage.generate_mem_toGrothendieck hcover)
 
 private lemma fpqcPullbackCover
-    {X X' V : Scheme.{u}} (f : X' ⟶ X) (p : V ⟶ X)
-    (hcover : Presieve.singleton f ∈ Scheme.fpqcPrecoverage X) :
-    Presieve.singleton (pullback.fst p f) ∈ Scheme.fpqcPrecoverage V := by
+    {X X' V : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X) (p : V ⟶ X)
+    (hcover : Presieve.singleton f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage X) :
+    Presieve.singleton (pullback.fst p f) ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage V := by
   rw [← Presieve.ofArrows_pUnit.{0}]
   exact Precoverage.mem_coverings_of_isPullback
     (fun _ : PUnit.{1} ↦ f) (by rw [Presieve.ofArrows_pUnit.{0}]; exact hcover) p
     (fun _ ↦ pullback.fst p f) (fun _ ↦ pullback.snd p f) fun _ ↦ IsPullback.of_hasPullback p f
 
 /-- The composite of two single-arrow fpqc coverings is an fpqc covering. -/
-private lemma fpqcSingleton_comp {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
-    (hf : Presieve.singleton f ∈ Scheme.fpqcPrecoverage Y)
-    (hg : Presieve.singleton g ∈ Scheme.fpqcPrecoverage Z) :
-    Presieve.singleton (f ≫ g) ∈ Scheme.fpqcPrecoverage Z := by
+private lemma fpqcSingleton_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
+    (hf : Presieve.singleton f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage Y)
+    (hg : Presieve.singleton g ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage Z) :
+    Presieve.singleton (f ≫ g) ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage Z := by
   let : Unique (Σ _ : PUnit.{1}, PUnit.{1}) := {
     default := ⟨PUnit.unit, PUnit.unit⟩
     uniq := by intro x; cases x with | mk i j => cases i; cases j; rfl }
-  have hc := Scheme.fpqcPrecoverage.comp_mem_coverings
+  have hc := AlgebraicGeometry.Scheme.fpqcPrecoverage.comp_mem_coverings
     (fun _ : PUnit.{1} ↦ g) (by simpa only [← Presieve.ofArrows_pUnit.{0}] using hg)
     (fun _ : PUnit.{1} ↦ fun _ : PUnit.{1} ↦ f)
     (fun _ ↦ by simpa only [← Presieve.ofArrows_pUnit.{0}] using hf)
@@ -83,26 +85,26 @@ private lemma fpqcSingleton_comp {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z
   simpa using hc
 
 /-- Precomposing a single-arrow fpqc covering with an isomorphism gives an fpqc covering. -/
-private lemma fpqcSingleton_isIso_comp {X Y Z : Scheme.{u}} (e : X ⟶ Y) [IsIso e] {g : Y ⟶ Z}
-    (hg : Presieve.singleton g ∈ Scheme.fpqcPrecoverage Z) :
-    Presieve.singleton (e ≫ g) ∈ Scheme.fpqcPrecoverage Z :=
+private lemma fpqcSingleton_isIso_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (e : X ⟶ Y) [IsIso e] {g : Y ⟶ Z}
+    (hg : Presieve.singleton g ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage Z) :
+    Presieve.singleton (e ≫ g) ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage Z :=
   fpqcSingleton_comp (Precoverage.mem_coverings_of_isIso _) hg
 
 private lemma fpqcPullbackEffectiveEpi
-    {X X' V : Scheme.{u}} (f : X' ⟶ X) (p : V ⟶ X)
-    (hcover : Presieve.singleton f ∈ Scheme.fpqcPrecoverage X) :
+    {X X' V : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X) (p : V ⟶ X)
+    (hcover : Presieve.singleton f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage X) :
     EffectiveEpi (pullback.fst p f) :=
   fpqcEffectiveEpi _ (fpqcPullbackCover f p hcover)
 
 private lemma gluingIso_hom_left
-    {S X : Scheme.{u}} {a : X ⟶ S}
+    {S X : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S}
     (D : DescentData (S := S) (X := fun _ : Unit ↦ X) (fun _ ↦ a)) :
     Over.Hom.left (D.gluingIso () ()).hom =
       Over.Hom.left ((D.gluing () ()).hom.left) := by
   rfl
 
 private lemma gluing_diagonal
-    {S X : Scheme.{u}} (a : X ⟶ S)
+    {S X : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S)
     (D : DescentData (S := S) (X := fun _ : Unit ↦ X) (fun _ ↦ a)) :
   prod.lift (𝟙 ((Over.map a).obj (D.obj ())))
       (structureMap a (D.obj ())) ≫
@@ -121,12 +123,12 @@ private lemma gluing_diagonal
         (structureMap a (D.obj ()))
     have hc := congrArg (fun q => d ≫ q) (D.cocycle () () ())
     have hp := congrArg (fun q => q ≫ prod.snd) hc
-    simp only [Over.mk_left, prodMapLastTwo, prod.associator_hom, prod.associator_inv,
+    simp only [Over.mk_left, CategoryTheory.Limits.prodMapLastTwo, prod.associator_hom, prod.associator_inv,
       prod.comp_lift, prod.map_fst, Category.comp_id, prod.map_snd_assoc,
       DescentData.gluing_hom_fst, limit.lift_π, BinaryFan.mk_pt, BinaryFan.mk_fst,
       limit.lift_π_assoc, pair_obj_right, BinaryFan.mk_snd, pair_obj_left, Category.assoc,
       prod.map_fst_assoc, DescentData.gluing_hom_snd_structureMap, Category.id_comp,
-      prod.lift_map_assoc, prodMapFirstThird, prod.braiding_hom, prod.map_snd, d] at hp
+      prod.lift_map_assoc, CategoryTheory.Limits.prodMapFirstThird, prod.braiding_hom, prod.map_snd, d] at hp
     have hβbase : β ≫ structureMap a (D.obj ()) =
         structureMap a (D.obj ()) := by
       have hh : φ ≫ prod.snd ≫ structureMap a (D.obj ()) = prod.snd := by
@@ -186,9 +188,9 @@ private lemma gluing_diagonal
     simpa [β, δ, δ'] using hβid
 
 private lemma gluingPullback_diagonal_snd
-    {S X : Scheme.{u}} (a : X ⟶ S)
+    {S X : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S)
     (D : DescentData (S := S) (X := fun _ : Unit ↦ X) (fun _ ↦ a))
-    {Z : Scheme.{u}} (d : Z ⟶ (D.obj ()).left) :
+    {Z : AlgebraicGeometry.Scheme.{u}} (d : Z ⟶ (D.obj ()).left) :
     pullback.lift d (d ≫ (D.obj ()).hom) (by simp [Category.assoc]) ≫
       (D.gluingPullbackIso () ()).hom ≫ pullback.snd _ _ = d := by
   let δ := prod.lift (𝟙 ((Over.map a).obj (D.obj ())))
@@ -253,7 +255,7 @@ alias prodMap_left := DescentData.prodMap_left
 
 /-- The morphism `V ×_S X ⟶ W ×_S X` induced by a morphism `u : V ⟶ W` over `X`, where `V` and
 `W` lie over `S` through `a`. -/
-abbrev sourcePullbackMap {S X : Scheme.{u}} (a : X ⟶ S)
+abbrev sourcePullbackMap {S X : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S)
     {V W : Over X} (u : V ⟶ W) :
     pullback (V.hom ≫ a) a ⟶ pullback (W.hom ≫ a) a :=
   pullback.map _ _ _ _ u.left (𝟙 X)
@@ -262,7 +264,7 @@ abbrev sourcePullbackMap {S X : Scheme.{u}} (a : X ⟶ S)
 
 /-- The morphism `X ×_S V ⟶ X ×_S W` induced by a morphism `u : V ⟶ W` over `X`, where `V` and
 `W` lie over `S` through `a`. -/
-abbrev targetPullbackMap {S X : Scheme.{u}} (a : X ⟶ S)
+abbrev targetPullbackMap {S X : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S)
     {V W : Over X} (u : V ⟶ W) :
   pullback a (V.hom ≫ a) ⟶ pullback a (W.hom ≫ a) :=
   pullback.map _ _ _ _ (𝟙 X) u.left (𝟙 S) (by simp)
@@ -270,7 +272,7 @@ abbrev targetPullbackMap {S X : Scheme.{u}} (a : X ⟶ S)
 
 /-- `sourcePullbackMap a u` followed by the first projection is the first projection followed
 by `u.left`. -/
-lemma sourcePullbackMap_fst {S X : Scheme.{u}} (a : X ⟶ S)
+lemma sourcePullbackMap_fst {S X : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S)
     {V W : Over X} (u : V ⟶ W) :
     sourcePullbackMap a u ≫ pullback.fst (W.hom ≫ a) a =
       pullback.fst (V.hom ≫ a) a ≫ u.left := by
@@ -278,7 +280,7 @@ lemma sourcePullbackMap_fst {S X : Scheme.{u}} (a : X ⟶ S)
   exact pullback.lift_fst _ _ _
 
 /-- `sourcePullbackMap a u` commutes with the second projections to `X`. -/
-lemma sourcePullbackMap_snd {S X : Scheme.{u}} (a : X ⟶ S)
+lemma sourcePullbackMap_snd {S X : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S)
     {V W : Over X} (u : V ⟶ W) :
     sourcePullbackMap a u ≫ pullback.snd (W.hom ≫ a) a =
       pullback.snd (V.hom ≫ a) a := by
@@ -286,7 +288,7 @@ lemma sourcePullbackMap_snd {S X : Scheme.{u}} (a : X ⟶ S)
   exact pullback.lift_snd _ _ _
 
 /-- `targetPullbackMap a u` commutes with the first projections to `X`. -/
-lemma targetPullbackMap_fst {S X : Scheme.{u}} (a : X ⟶ S)
+lemma targetPullbackMap_fst {S X : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S)
     {V W : Over X} (u : V ⟶ W) :
     targetPullbackMap a u ≫ pullback.fst a (W.hom ≫ a) =
       pullback.fst a (V.hom ≫ a) := by
@@ -295,7 +297,7 @@ lemma targetPullbackMap_fst {S X : Scheme.{u}} (a : X ⟶ S)
 
 /-- `targetPullbackMap a u` followed by the second projection is the second projection followed
 by `u.left`. -/
-lemma targetPullbackMap_snd {S X : Scheme.{u}} (a : X ⟶ S)
+lemma targetPullbackMap_snd {S X : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S)
     {V W : Over X} (u : V ⟶ W) :
     targetPullbackMap a u ≫ pullback.snd a (W.hom ≫ a) =
       pullback.snd a (V.hom ≫ a) ≫ u.left := by
@@ -303,7 +305,7 @@ lemma targetPullbackMap_snd {S X : Scheme.{u}} (a : X ⟶ S)
   exact pullback.lift_snd _ _ _
 
 /-- `sourcePullbackMap` in terms of `prod.map` in `Over S`. -/
-private lemma sourcePullbackMap_eq_prodMap {S X : Scheme.{u}} (a : X ⟶ S)
+private lemma sourcePullbackMap_eq_prodMap {S X : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S)
     {V W : Over X} (u : V ⟶ W) :
     sourcePullbackMap a u =
       (Over.prodLeftIsoPullback ((Over.map a).obj V) (Over.mk a)).inv ≫
@@ -312,7 +314,7 @@ private lemma sourcePullbackMap_eq_prodMap {S X : Scheme.{u}} (a : X ⟶ S)
   simpa [sourcePullbackMap] using (prodMap_left ((Over.map a).map u) (𝟙 (Over.mk a))).symm
 
 /-- `targetPullbackMap` in terms of `prod.map` in `Over S`. -/
-private lemma targetPullbackMap_eq_prodMap {S X : Scheme.{u}} (a : X ⟶ S)
+private lemma targetPullbackMap_eq_prodMap {S X : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S)
     {V W : Over X} (u : V ⟶ W) :
     targetPullbackMap a u =
       (Over.prodLeftIsoPullback (Over.mk a) ((Over.map a).obj V)).inv ≫
@@ -323,7 +325,7 @@ private lemma targetPullbackMap_eq_prodMap {S X : Scheme.{u}} (a : X ⟶ S)
 /-- The gluing isomorphisms `gluingPullbackIso` are natural in a morphism `g : D ⟶ E` of descent
 data: they intertwine `sourcePullbackMap` and `targetPullbackMap` of `g.hom ()`. -/
 lemma gluingPullback_comm
-    {S X : Scheme.{u}} {a : X ⟶ S}
+    {S X : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S}
     {D E : DescentData (S := S) (X := fun _ : Unit ↦ X) (fun _ ↦ a)}
     (g : D ⟶ E) :
     sourcePullbackMap a (g.hom ()) ≫ (E.gluingPullbackIso () ()).hom =
@@ -344,10 +346,10 @@ lemma gluingPullback_comm
     Category.assoc] using h'
 
 private lemma sourceMap_epi
-    {S X X' : Scheme.{u}} {a : X ⟶ S} {a' : X' ⟶ S} {f : X' ⟶ X}
+    {S X X' : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S} {a' : X' ⟶ S} {f : X' ⟶ X}
     {comm : f ≫ a = a' ≫ (𝟙 S)}
     (P : DescentData.PullbackFunctor a a' (𝟙 S) f comm)
-    (hcover : Presieve.singleton f ∈ Scheme.fpqcPrecoverage X)
+    (hcover : Presieve.singleton f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage X)
     (D : DescentData (S := S) (X := fun _ : Unit ↦ X) (fun _ ↦ a)) :
     Epi (P.sourceMap D) := by
   let D' (D : DescentData (S := S) (X := fun _ : Unit ↦ X) (fun _ ↦ a)) :=
@@ -361,7 +363,7 @@ private lemma sourceMap_epi
   let T := pullback b a
   let U := pullback b a'
   let Q := pullback b' a'
-  have hucov : Presieve.singleton u ∈ Scheme.fpqcPrecoverage (D.obj ()).left := by
+  have hucov : Presieve.singleton u ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage (D.obj ()).left := by
     let : IsIso (eD D).hom.left := (Over.forget X').mapIso (eD D) |>.isIso_hom
     exact fpqcSingleton_isIso_comp _ (fpqcPullbackCover f (D.obj ()).hom hcover)
   have hucompat : u ≫ b = b' := by
@@ -422,10 +424,10 @@ private lemma sourceMap_epi
         dsimp [pullback.map]
         rw [pullback.lift_snd]
         simp
-  have hq₁ : Presieve.singleton q₁ ∈ Scheme.fpqcPrecoverage U := by
+  have hq₁ : Presieve.singleton q₁ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage U := by
     let : IsIso (pullbackSymmetry u (pullback.fst b a')).hom := Iso.isIso_hom _
     have hq₁base : Presieve.singleton (pullback.snd u (pullback.fst b a')) ∈
-        Scheme.fpqcPrecoverage U := by
+        AlgebraicGeometry.Scheme.fpqcPrecoverage U := by
       simpa [pullbackSymmetry_hom_comp_fst] using fpqcSingleton_isIso_comp
         (pullbackSymmetry u (pullback.fst b a')).hom (fpqcPullbackCover u (pullback.fst b a') hucov)
     let : IsIso i₁.hom := Iso.isIso_hom i₁
@@ -467,7 +469,7 @@ private lemma sourceMap_epi
           rw [pullback.congrHom_inv rfl hfa]
           exact pullback.lift_snd _ _ _
         simpa only [Category.assoc] using congrArg (fun k => k ≫ f) hproj
-  have hq₂ : Presieve.singleton q₂ ∈ Scheme.fpqcPrecoverage T := by
+  have hq₂ : Presieve.singleton q₂ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T := by
     let : IsIso i₂.inv := Iso.isIso_inv i₂
     exact fpqcSingleton_isIso_comp i₂.inv (fpqcPullbackCover f (pullback.snd b a) hcover)
   have hfactor : P.sourceMap D = q₁ ≫ q₂ := by
@@ -491,7 +493,7 @@ private lemma sourceMap_epi
               congrArg (fun k => q₁ ≫ k) hq₂snd.symm
             _ = _ := (Category.assoc _ _ _).symm
   have hsourceCover : Presieve.singleton (P.sourceMap D) ∈
-      Scheme.fpqcPrecoverage T := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage T := by
     simpa [hfactor] using fpqcSingleton_comp hq₁ hq₂
   let : EffectiveEpi (P.sourceMap D) := fpqcEffectiveEpi _ hsourceCover
   infer_instance
@@ -502,10 +504,10 @@ private alias pullbackMap_snd := DescentData.pullbackMap_left_snd
 base scheme is fully faithful on descent data. -/
 @[stacks 0241]
 public theorem pullbackFunctor_fullyFaithful_of_fpqc
-    {S X X' : Scheme.{u}} {a : X ⟶ S} {a' : X' ⟶ S} {f : X' ⟶ X}
+    {S X X' : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S} {a' : X' ⟶ S} {f : X' ⟶ X}
     {comm : f ≫ a = a' ≫ (𝟙 S)}
     (P : DescentData.PullbackFunctor a a' (𝟙 S) f comm)
-    (hcover : Presieve.singleton f ∈ Scheme.fpqcPrecoverage X) :
+    (hcover : Presieve.singleton f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage X) :
     Nonempty P.functor.FullyFaithful := by
   let D' (D : DescentData (S := S) (X := fun _ : Unit ↦ X) (fun _ ↦ a)) :=
     P.functor.obj D
@@ -1278,3 +1280,4 @@ public theorem pullbackFunctor_fullyFaithful_of_fpqc
   }⟩
 
 end AlgebraicGeometry
+end Stacks

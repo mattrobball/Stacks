@@ -151,7 +151,7 @@ theorem sectionOrd_unitScalarEquiv_symm_comp (c : Γ(X, ⊤)) {n : ℕ} (s : pow
 
 /-- **On an integral scheme the order of a homogeneous element is infinite only at zero**: a
 global section of an invertible module whose germ vanishes at one point is zero. -/
-theorem sectionOrd_eq_top_iff [IsIntegral X] {n : ℕ} (s : powSections L n) :
+theorem sectionOrd_eq_top_iff [AlgebraicGeometry.IsIntegral X] {n : ℕ} (s : powSections L n) :
     sectionOrd x L s = ⊤ ↔ s = 0 := by
   have := Stacks.SectionProduct.isInvertibleModule_natTensorPow (X := X) L n
   unfold sectionOrd sectionGerm

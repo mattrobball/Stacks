@@ -71,13 +71,13 @@ Grothendieck's collapse, not a statement of a tagged result; [Stacks, Tag 01E5] 
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction (modulePushforward)
+open _root_.Stacks.RingedSpaceModuleAdjunction (modulePushforward)
 open Stacks.Cohomology.HigherDirectImage
 
 universe u
@@ -147,10 +147,10 @@ theorem rightDerivedCompNatIso_restrictChosenResolution_square
         (Stacks.Cohomology.CompositeRightDerived.compRightDerivedNatIso
           (moduleRestriction X (preimageOpen f V))
           (modulePushforward (restrictedMorphism f V) ⋙ P) p).inv.app (E.obj Z) := by
-  have := ShortComplex.preservesLeftHomologyOf_map
+  have := CategoryTheory.ShortComplex.preservesLeftHomologyOf_map
     ((((modulePushforward f).mapHomologicalComplex (ComplexShape.up ℕ)).obj
       (injectiveResolution (E.obj Z)).cocomplex).sc p) (moduleRestriction Y V) P
-  have core := ShortComplex.mapHomologyIso_glue_mapHomologicalComplex
+  have core := CategoryTheory.ShortComplex.mapHomologyIso_glue_mapHomologicalComplex
     (moduleRestriction X (preimageOpen f V)) (modulePushforward (restrictedMorphism f V))
     (modulePushforward f) (moduleRestriction Y V) P (modulePushforwardRestrictIso f V)
     (ComplexShape.up ℕ) p (injectiveResolution (E.obj Z)).cocomplex
@@ -158,10 +158,10 @@ theorem rightDerivedCompNatIso_restrictChosenResolution_square
     (restrictChosenResolutionComparison f V (E.obj Z))
   rw [hτ, rightDerivedCompNatIso_hom_app, rightDerivedCompNatIso_hom_app,
     compRightDerivedNatIso_inv_app_chosenResolution]
-  exact comp_square_cancel _ (Iso.inv_hom_id _) (Iso.inv_hom_id _)
+  exact CategoryTheory.comp_square_cancel _ (Iso.inv_hom_id _) (Iso.inv_hom_id _)
     ((P.map_comp _ _).symm.trans
       ((congrArg P.map (higherDirectImageRestrictIso_chosenResolution f V (E.obj Z) p)).trans
-        (map_comp₄ P _ _ _ _))) core
+        (CategoryTheory.map_comp₄ P _ _ _ _))) core
 
 end Stacks.Cohomology.AffineBase
 

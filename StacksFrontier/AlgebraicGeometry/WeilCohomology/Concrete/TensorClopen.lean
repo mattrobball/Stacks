@@ -105,8 +105,8 @@ theorem isPullback_prodHom_id_right {Z : Scheme.{u}} (sZ : Z ⟶ S) :
 
 /-- A product of open immersions has relative dimension `0`. -/
 theorem relativeDimension_prodHom [IsOpenImmersion φX] [IsOpenImmersion φY] :
-    RelativeDimension (prodHom sX sY sX' sY' φX φY hφX hφY) 0 :=
-  (locallyQuasiFinite_iff_relativeDimension_zero _).mp inferInstance
+    AlgebraicGeometry.RelativeDimension (prodHom sX sY sX' sY' φX φY hφX hφY) 0 :=
+  (AlgebraicGeometry.locallyQuasiFinite_iff_relativeDimension_zero _).mp inferInstance
 
 end Instances
 
@@ -150,7 +150,7 @@ monomorphism, so this is Stacks 02RG. -/
 theorem flatPullbackChow_properChowPushforward_self_heq {X Y : Scheme.{u}}
     (sX : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sX]
     (sY : Y ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sY] (g : X ⟶ Y)
-    [IsOpenImmersion g] [IsProper g] (hg : g ≫ sY = sX) (hg0 : RelativeDimension g 0) (n : ℤ)
+    [IsOpenImmersion g] [IsProper g] (hg : g ≫ sY = sX) (hg0 : AlgebraicGeometry.RelativeDimension g 0) (n : ℤ)
     (c : chowGroup (fieldChowSituation k) sX n) :
     pb[sX, sY, g, hg, 0, hg0, n] (pf[sX, sY, g, hg, n] c) ≍ c := by
   have hsq : IsPullback (𝟙 X) (𝟙 X) g g := IsKernelPair.id_of_mono g
@@ -191,8 +191,8 @@ omit [IsSeparated sC] [IsOpenImmersion iC] in
 private theorem compositionInt_prodHom_heq_aux [IsProper sQ] (hproj : Δ.ProjectionFormula)
     {B' : Scheme.{u}} {sB' : B' ⟶ (fieldChowSituation k).S} [Smooth sB'] [IsSeparated sB']
     (iB' : B' ⟶ Q) [IsOpenImmersion iB'] [IsProper iB'] (hiB' : iB' ≫ sQ = sB') {d e f : ℕ}
-    (hA : RelativeDimension sA d) (hB : RelativeDimension sB e)
-    (hP : RelativeDimension sP d) (hQ : RelativeDimension sQ e) (hR : RelativeDimension sR f)
+    (hA : AlgebraicGeometry.RelativeDimension sA d) (hB : AlgebraicGeometry.RelativeDimension sB e)
+    (hP : AlgebraicGeometry.RelativeDimension sP d) (hQ : AlgebraicGeometry.RelativeDimension sQ e) (hR : AlgebraicGeometry.RelativeDimension sR f)
     (r s : ℤ) (x : chowGroup (fieldChowSituation k) (prodBase sA sB) ((e : ℤ) - r))
     (y : chowGroup (fieldChowSituation k) (prodBase sB' sC) ((f : ℤ) - s)) :
     compositionInt k sP sQ sR Δ hP hQ hR r s
@@ -260,8 +260,8 @@ private theorem compositionInt_prodHom_heq_aux [IsProper sQ] (hproj : Δ.Project
 constant dimension: `(iB × iC)_* y ∘ (iA × iB)_* x = (iA × iC)_*(y ∘ x)`. -/
 theorem compositionInt_properChowPushforward_prodHom [IsProper sB] [IsProper sQ]
     (hproj : Δ.ProjectionFormula) {d e f : ℕ}
-    (hA : RelativeDimension sA d) (hB : RelativeDimension sB e) (hC : RelativeDimension sC f)
-    (hP : RelativeDimension sP d) (hQ : RelativeDimension sQ e) (hR : RelativeDimension sR f)
+    (hA : AlgebraicGeometry.RelativeDimension sA d) (hB : AlgebraicGeometry.RelativeDimension sB e) (hC : AlgebraicGeometry.RelativeDimension sC f)
+    (hP : AlgebraicGeometry.RelativeDimension sP d) (hQ : AlgebraicGeometry.RelativeDimension sQ e) (hR : AlgebraicGeometry.RelativeDimension sR f)
     (r s : ℤ) (x : chowGroup (fieldChowSituation k) (prodBase sA sB) ((e : ℤ) - r))
     (y : chowGroup (fieldChowSituation k) (prodBase sB sC) ((f : ℤ) - s)) :
     compositionInt k sP sQ sR Δ hP hQ hR r s
@@ -374,8 +374,8 @@ theorem compositionInt_properChowPushforward_prodHom_of_disjoint [IsProper sQ]
     {sB' : B' ⟶ (fieldChowSituation k).S} [Smooth sB'] [IsSeparated sB'] (iB' : B' ⟶ Q)
     [IsOpenImmersion iB'] [IsProper iB'] (hiB' : iB' ≫ sQ = sB')
     (hdisj : Disjoint (Set.range iB.base) (Set.range iB'.base)) {d e f : ℕ}
-    (hA : RelativeDimension sA d) (hB : RelativeDimension sB e)
-    (hP : RelativeDimension sP d) (hQ : RelativeDimension sQ e) (hR : RelativeDimension sR f)
+    (hA : AlgebraicGeometry.RelativeDimension sA d) (hB : AlgebraicGeometry.RelativeDimension sB e)
+    (hP : AlgebraicGeometry.RelativeDimension sP d) (hQ : AlgebraicGeometry.RelativeDimension sQ e) (hR : AlgebraicGeometry.RelativeDimension sR f)
     (r s : ℤ) (x : chowGroup (fieldChowSituation k) (prodBase sA sB) ((e : ℤ) - r))
     (y : chowGroup (fieldChowSituation k) (prodBase sB' sC) ((f : ℤ) - s)) :
     compositionInt k sP sQ sR Δ hP hQ hR r s
@@ -432,10 +432,10 @@ variable {A' B' P' Q' : Scheme.{u}}
 constant dimension: `(iA × iB)_* x ⊗ (iA' × iB')_* x' = ((iA × iA') × (iB × iB'))_*(x ⊗ x')`. -/
 theorem tensorInt_properChowPushforward_prodHom
     (hproj : Δ.ProjectionFormula) {d d' e e' : ℕ}
-    (hA : RelativeDimension sA d) (hA' : RelativeDimension sA' d')
-    (hB : RelativeDimension sB e) (hB' : RelativeDimension sB' e')
-    (hP : RelativeDimension sP d) (hP' : RelativeDimension sP' d')
-    (hQ : RelativeDimension sQ e) (hQ' : RelativeDimension sQ' e') (r r' : ℤ)
+    (hA : AlgebraicGeometry.RelativeDimension sA d) (hA' : AlgebraicGeometry.RelativeDimension sA' d')
+    (hB : AlgebraicGeometry.RelativeDimension sB e) (hB' : AlgebraicGeometry.RelativeDimension sB' e')
+    (hP : AlgebraicGeometry.RelativeDimension sP d) (hP' : AlgebraicGeometry.RelativeDimension sP' d')
+    (hQ : AlgebraicGeometry.RelativeDimension sQ e) (hQ' : AlgebraicGeometry.RelativeDimension sQ' e') (r r' : ℤ)
     (x : chowGroup (fieldChowSituation k) (prodBase sA sB) ((e : ℤ) - r))
     (x' : chowGroup (fieldChowSituation k) (prodBase sA' sB') ((e' : ℤ) - r')) :
     tensorInt k sP sP' sQ sQ' Δ hP hP' hQ hQ' r r'
@@ -482,8 +482,8 @@ theorem tensorInt_properChowPushforward_prodHom
 `(iB × iC)_* y ∘ (iA × iB)_* x = (iA × iC)_*(y ∘ x)`. -/
 theorem composition_prodHomPushforward [IsProper sB] [IsProper sQ]
     (hproj : Δ.ProjectionFormula) {d e f : ℕ}
-    (hA : RelativeDimension sA d) (hB : RelativeDimension sB e) (hC : RelativeDimension sC f)
-    (hP : RelativeDimension sP d) (hQ : RelativeDimension sQ e) (hR : RelativeDimension sR f)
+    (hA : AlgebraicGeometry.RelativeDimension sA d) (hB : AlgebraicGeometry.RelativeDimension sB e) (hC : AlgebraicGeometry.RelativeDimension sC f)
+    (hP : AlgebraicGeometry.RelativeDimension sP d) (hQ : AlgebraicGeometry.RelativeDimension sQ e) (hR : AlgebraicGeometry.RelativeDimension sR f)
     (r s : ℤ) (x : Correspondence (fieldChowSituation k) sA sB e r)
     (y : Correspondence (fieldChowSituation k) sB sC f s) :
     composition k sP sQ sR Δ hP hQ hR r s (prodHomPushforward sP sQ sA sB iA iB hiA hiB e r x)
@@ -508,8 +508,8 @@ theorem composition_prodHomPushforward_of_disjoint [IsProper sQ]
     {sB' : B' ⟶ (fieldChowSituation k).S} [Smooth sB'] [IsSeparated sB'] (iB' : B' ⟶ Q)
     [IsOpenImmersion iB'] [IsProper iB'] (hiB' : iB' ≫ sQ = sB')
     (hdisj : Disjoint (Set.range iB.base) (Set.range iB'.base)) {d e f : ℕ}
-    (hA : RelativeDimension sA d) (hB : RelativeDimension sB e)
-    (hP : RelativeDimension sP d) (hQ : RelativeDimension sQ e) (hR : RelativeDimension sR f)
+    (hA : AlgebraicGeometry.RelativeDimension sA d) (hB : AlgebraicGeometry.RelativeDimension sB e)
+    (hP : AlgebraicGeometry.RelativeDimension sP d) (hQ : AlgebraicGeometry.RelativeDimension sQ e) (hR : AlgebraicGeometry.RelativeDimension sR f)
     (r s : ℤ) (x : Correspondence (fieldChowSituation k) sA sB e r)
     (y : Correspondence (fieldChowSituation k) sB' sC f s) :
     composition k sP sQ sR Δ hP hQ hR r s (prodHomPushforward sP sQ sA sB iA iB hiA hiB e r x)
@@ -527,10 +527,10 @@ theorem composition_prodHomPushforward_of_disjoint [IsProper sQ]
 /-- **Tensor product along open and closed immersions**, for rational correspondences:
 `(iA × iB)_* x ⊗ (iA' × iB')_* x' = ((iA × iA') × (iB × iB'))_*(x ⊗ x')`. -/
 theorem tensorBlock_prodHomPushforward (hproj : Δ.ProjectionFormula) {d d' e e' : ℕ}
-    (hA : RelativeDimension sA d) (hA' : RelativeDimension sA' d')
-    (hB : RelativeDimension sB e) (hB' : RelativeDimension sB' e')
-    (hP : RelativeDimension sP d) (hP' : RelativeDimension sP' d')
-    (hQ : RelativeDimension sQ e) (hQ' : RelativeDimension sQ' e') (r r' : ℤ)
+    (hA : AlgebraicGeometry.RelativeDimension sA d) (hA' : AlgebraicGeometry.RelativeDimension sA' d')
+    (hB : AlgebraicGeometry.RelativeDimension sB e) (hB' : AlgebraicGeometry.RelativeDimension sB' e')
+    (hP : AlgebraicGeometry.RelativeDimension sP d) (hP' : AlgebraicGeometry.RelativeDimension sP' d')
+    (hQ : AlgebraicGeometry.RelativeDimension sQ e) (hQ' : AlgebraicGeometry.RelativeDimension sQ' e') (r r' : ℤ)
     (x : Correspondence (fieldChowSituation k) sA sB e r)
     (x' : Correspondence (fieldChowSituation k) sA' sB' e' r') :
     tensorBlock k sP sP' sQ sQ' Δ hP hP' hQ hQ' r r'
@@ -557,8 +557,8 @@ theorem tensorBlock_prodHomPushforward (hproj : Δ.ProjectionFormula) {d d' e e'
 /-- `Stacks.WeilCohomology.composition_prodHomPushforward` for the canonical diagonal
 classes. -/
 theorem composition_prodHomPushforward_canonical [IsProper sB] [IsProper sQ] {d e f : ℕ}
-    (hA : RelativeDimension sA d) (hB : RelativeDimension sB e) (hC : RelativeDimension sC f)
-    (hP : RelativeDimension sP d) (hQ : RelativeDimension sQ e) (hR : RelativeDimension sR f)
+    (hA : AlgebraicGeometry.RelativeDimension sA d) (hB : AlgebraicGeometry.RelativeDimension sB e) (hC : AlgebraicGeometry.RelativeDimension sC f)
+    (hP : AlgebraicGeometry.RelativeDimension sP d) (hQ : AlgebraicGeometry.RelativeDimension sQ e) (hR : AlgebraicGeometry.RelativeDimension sR f)
     (r s : ℤ) (x : Correspondence (fieldChowSituation k) sA sB e r)
     (y : Correspondence (fieldChowSituation k) sB sC f s) :
     composition k sP sQ sR (canonicalDiagonalClassFamily k) hP hQ hR r s
@@ -576,8 +576,8 @@ theorem composition_prodHomPushforward_of_disjoint_canonical [IsProper sQ] {B' :
     {sB' : B' ⟶ (fieldChowSituation k).S} [Smooth sB'] [IsSeparated sB'] (iB' : B' ⟶ Q)
     [IsOpenImmersion iB'] [IsProper iB'] (hiB' : iB' ≫ sQ = sB')
     (hdisj : Disjoint (Set.range iB.base) (Set.range iB'.base)) {d e f : ℕ}
-    (hA : RelativeDimension sA d) (hB : RelativeDimension sB e)
-    (hP : RelativeDimension sP d) (hQ : RelativeDimension sQ e) (hR : RelativeDimension sR f)
+    (hA : AlgebraicGeometry.RelativeDimension sA d) (hB : AlgebraicGeometry.RelativeDimension sB e)
+    (hP : AlgebraicGeometry.RelativeDimension sP d) (hQ : AlgebraicGeometry.RelativeDimension sQ e) (hR : AlgebraicGeometry.RelativeDimension sR f)
     (r s : ℤ) (x : Correspondence (fieldChowSituation k) sA sB e r)
     (y : Correspondence (fieldChowSituation k) sB' sC f s) :
     composition k sP sQ sR (canonicalDiagonalClassFamily k) hP hQ hR r s
@@ -589,10 +589,10 @@ theorem composition_prodHomPushforward_of_disjoint_canonical [IsProper sQ] {B' :
 /-- `Stacks.WeilCohomology.tensorBlock_prodHomPushforward` for the canonical diagonal
 classes. -/
 theorem tensorBlock_prodHomPushforward_canonical {d d' e e' : ℕ}
-    (hA : RelativeDimension sA d) (hA' : RelativeDimension sA' d')
-    (hB : RelativeDimension sB e) (hB' : RelativeDimension sB' e')
-    (hP : RelativeDimension sP d) (hP' : RelativeDimension sP' d')
-    (hQ : RelativeDimension sQ e) (hQ' : RelativeDimension sQ' e') (r r' : ℤ)
+    (hA : AlgebraicGeometry.RelativeDimension sA d) (hA' : AlgebraicGeometry.RelativeDimension sA' d')
+    (hB : AlgebraicGeometry.RelativeDimension sB e) (hB' : AlgebraicGeometry.RelativeDimension sB' e')
+    (hP : AlgebraicGeometry.RelativeDimension sP d) (hP' : AlgebraicGeometry.RelativeDimension sP' d')
+    (hQ : AlgebraicGeometry.RelativeDimension sQ e) (hQ' : AlgebraicGeometry.RelativeDimension sQ' e') (r r' : ℤ)
     (x : Correspondence (fieldChowSituation k) sA sB e r)
     (x' : Correspondence (fieldChowSituation k) sA' sB' e' r') :
     tensorBlock k sP sP' sQ sQ' (canonicalDiagonalClassFamily k) hP hP' hQ hQ' r r'

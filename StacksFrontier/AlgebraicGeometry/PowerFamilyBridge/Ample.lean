@@ -122,10 +122,10 @@ theorem exists_immersion_tensorPowModule_of_isAmple (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (hL : Stacks.Ample.IsAmple X L)
     [hf : LocallyOfFiniteType f] (h : ImmersionTwistGap f L (tensorPowerModule X L)) :
     ∃ d₀ : ℕ, 1 ≤ d₀ ∧ ∀ d : ℕ, d₀ ≤ d →
-      ∃ (n : ℕ) (i : X ⟶ projectiveSpaceOver n S),
+      ∃ (n : ℕ) (i : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S),
         IsImmersion i ∧
         i ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f ∧
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f ∧
         Nonempty (Stacks.Ample.tensorPowModule X L (d : ℤ) ≅
           (Scheme.Modules.pullback i).obj (projectiveSpaceTwistingSheaf n S)) :=
   exists_immersion_projectiveSpaceOver_of_isAmple' f L hL ((immersionTwistGap_iff f L).mp h)
@@ -138,10 +138,10 @@ theorem exists_immersion_tensorPowerModule_of_isAmple (L : X.Modules)
     [hf : LocallyOfFiniteType f]
     (h : ImmersionTwistGap f L (Stacks.Ample.tensorPowModule X L)) :
     ∃ d₀ : ℕ, 1 ≤ d₀ ∧ ∀ d : ℕ, d₀ ≤ d →
-      ∃ (n : ℕ) (i : X ⟶ projectiveSpaceOver n S),
+      ∃ (n : ℕ) (i : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S),
         IsImmersion i ∧
         i ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f ∧
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f ∧
         Nonempty (tensorPowerModule X L (d : ℤ) ≅
           (Scheme.Modules.pullback i).obj (projectiveSpaceTwistingSheaf n S)) :=
   exists_immersion_projectiveSpaceOver_of_isAmple f L hL ((immersionTwistGap_iff f L).mpr h)

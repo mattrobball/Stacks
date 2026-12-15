@@ -349,11 +349,11 @@ def coproductFinSuccIso {C : Type u} [Category C]
     (∐ fun _ : Fin (n + 1) => P) ≅ ((∐ fun _ : Fin n => P) ⨿ P) := by
   let A := ∐ fun _ : Fin n => P
   let B := ∐ fun _ : Fin (n + 1) => P
-  let f : B ⟶ A ⨿ P := Sigma.desc (fun j =>
+  let f : B ⟶ A ⨿ P := Limits.Sigma.desc (fun j =>
     Fin.lastCases (coprod.inr : P ⟶ A ⨿ P)
       (fun k => Sigma.ι (fun _ : Fin n => P) k ≫ coprod.inl) j)
   let g : A ⨿ P ⟶ B := coprod.desc
-    (Sigma.desc (fun k => Sigma.ι (fun _ : Fin (n + 1) => P) k.castSucc))
+    (Limits.Sigma.desc (fun k => Sigma.ι (fun _ : Fin (n + 1) => P) k.castSucc))
     (Sigma.ι (fun _ : Fin (n + 1) => P) (Fin.last n))
   refine { hom := f, inv := g, hom_inv_id := ?_, inv_hom_id := ?_ }
   · apply Sigma.hom_ext

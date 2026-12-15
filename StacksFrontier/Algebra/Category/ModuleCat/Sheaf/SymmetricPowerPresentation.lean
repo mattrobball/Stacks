@@ -162,31 +162,33 @@ for the symmetric powers; nothing of it is rebuilt here.
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace CategoryTheory.Sheaf
+open _root_.CategoryTheory Opposite TopologicalSpace _root_.CategoryTheory.Sheaf
 
 universe u
 
 namespace SheafOfModules.SymPresentation
+open scoped _root_.SheafOfModules
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
 
 /-! ### Stalk maps, and germs of a finite family of stalk elements -/
 
-variable {N₁ N₂ : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {N₁ N₂ : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- A morphism of sheaves of modules, read as a morphism of the underlying presheaves of modules
 over the presheaf of commutative rings. This is the shape
 `PresheafOfModules.stalkMapL` consumes. -/
 noncomputable abbrev valHom (f : N₁ ⟶ N₂) :
     (PresheafOfModules.restrictScalars
-        (toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))).obj N₁.val ⟶
+        (CategoryTheory.Sheaf.toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))).obj N₁.val ⟶
       (PresheafOfModules.restrictScalars
-        (toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))).obj N₂.val :=
+        (CategoryTheory.Sheaf.toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))).obj N₂.val :=
   (PresheafOfModules.restrictScalars
-    (toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))).map
-      ((SheafOfModules.forget (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).map f)
+    (CategoryTheory.Sheaf.toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))).map
+      ((SheafOfModules.forget (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).map f)
 
 /-- The stalk map of a morphism of sheaves of modules on a space, as computed in
 `AlgebraicGeometry.SheafOfModules.stalkMap`, is `PresheafOfModules.stalkMapL` of the underlying
@@ -196,7 +198,7 @@ sheaf of commutative rings. The underlying functions agree on the nose. -/
 theorem stalkMap_apply (f : N₁ ⟶ N₂) (x : ↥X)
     (t : ↑(TopCat.Presheaf.stalk N₁.val.presheaf x)) :
     (AlgebraicGeometry.SheafOfModules.stalkMap
-        (toRingCat (Opens.grothendieckTopology ↥X) Osharp) x f).hom t =
+        (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) x f).hom t =
       PresheafOfModules.stalkMapL x (valHom f) t := rfl
 
 /-- **Epimorphy of a morphism of sheaves of modules on a space is surjectivity of its stalk
@@ -225,8 +227,8 @@ theorem exists_common_germ (P : TopCat.Presheaf AddCommGrpCat.{u} X) (x : ↥X) 
 
 /-! ### The stalk of a symmetric power -/
 
-variable {M : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (A : GradedAlgebra.{u, u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+variable {M : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (A : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
   (gen : M ⟶ A.piece 1) (hA : GradedAlgebra.IsSymmetricAlgebra A gen)
 
 /-- `SheafOfModules.symmetricPowerStalkEquiv` read backwards: the product of the degree-one
@@ -249,8 +251,8 @@ theorem symmetricPowerStalkEquiv_symm_prod_ι (n : ℕ) (x : ↥X) (U : Opens �
 
 section Presentation
 
-variable {M₁ : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  {A' B' : GradedAlgebra.{u, u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {M₁ : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {A' B' : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
   (ι : M₁ ⟶ A'.piece 1) (κ : M ⟶ B'.piece 1)
   (hA' : GradedAlgebra.IsSymmetricAlgebra A' ι) (hB' : GradedAlgebra.IsSymmetricAlgebra B' κ)
   (p : M₁ ⟶ M)
@@ -393,7 +395,7 @@ theorem epi_symDesc_app [Epi p] (n : ℕ) : Epi ((symDesc ι κ hA' hB' p).app (
 
 section Kernel
 
-variable {M₂ : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {M₂ : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
   (q : M₂ ⟶ M₁)
 
 /-- **Stacks Tag 00DO on a stalk.** If the sequence of stalk modules
@@ -443,3 +445,4 @@ end Presentation
 end SheafOfModules.SymPresentation
 
 end
+end Stacks

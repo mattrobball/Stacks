@@ -94,7 +94,7 @@ The chart generators are indexed by the points of `Y`, which is a `Type u`, as
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open Stacks.SheafOfModules.TensorStalkRingedSpace RingedSpaceModuleAdjunction
+open Stacks.SheafOfModules.TensorStalkRingedSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules
 
 universe u

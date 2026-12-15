@@ -112,15 +112,17 @@ this file proves one clause of Stacks 03M8 and claims none of it.
 * [Stacks Project, Tag 03LQ](https://stacks.math.columbia.edu/tag/03LQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The small étale constructions as images of spaces-étale ones -/
 
@@ -883,7 +885,7 @@ base change of that object along `f`. -/
 theorem coreParallelArrow_eq :
     coreParallelArrow B S hS τ hτ θ hθ' hc f G =
       parallelSectionsArrow B S hS τ hτ θ hc f G := by
-  refine Sheaf.hom_ext_sections (fun V x ↦ ?_)
+  refine CategoryTheory.Sheaf.hom_ext_sections (fun V x ↦ ?_)
   change ((smallEtaleComparisonRestriction B S hS X).asEquivalence.inverse.obj G).obj.map
         (Quiver.Hom.op ((spacesEtalePostcomp B S hS (θ ≫ τ) hc).map
             ((spacesBaseChange_comp B S hS (θ ≫ τ) f).inv.app V.unop)))
@@ -1172,3 +1174,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

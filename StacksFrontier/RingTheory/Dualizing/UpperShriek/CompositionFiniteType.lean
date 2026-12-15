@@ -75,10 +75,11 @@ in `Dualizing.PolynomialPresentation.upperShriekFunctor`.
 * [Stacks Project, Tag 0E29](https://stacks.math.columbia.edu/tag/0E29)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
@@ -196,3 +197,4 @@ end
 end Dualizing
 
 end
+end Stacks

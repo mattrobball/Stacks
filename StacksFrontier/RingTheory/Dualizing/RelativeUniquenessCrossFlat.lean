@@ -23,7 +23,8 @@ flat over `R`. The same holds with the two coprojections exchanged.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 universe u
@@ -200,3 +201,4 @@ theorem flat_restrictScalars_includeLeft_extendScalars_includeRight
 end Coprojections
 
 end Dualizing.CrossFlat
+end Stacks

@@ -120,7 +120,7 @@ open CategoryTheory MonoidalCategory Limits AlgebraicGeometry
 -- constant is in scope, silently overriding this `open` with no ambiguity error — so adding an
 -- import could change what those declarations are about. The four uses in that namespace are
 -- therefore written out in full. Do not shorten them.
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 universe v u w
 
@@ -309,7 +309,7 @@ def invertibleQuotientSetoid (X : Scheme.{u}) (E : X.Modules) :
 
 /-- Isomorphism classes of invertible quotients of `E`. -/
 abbrev InvertibleQuotientClass (X : Scheme.{u}) (E : X.Modules) :=
-  Quotient (invertibleQuotientSetoid X E)
+  _root_.Quotient (invertibleQuotientSetoid X E)
 
 /-- Pullback of sheaves of modules along a morphism of schemes preserves the kernel of a split
 surjection, the pullback functor being additive. -/

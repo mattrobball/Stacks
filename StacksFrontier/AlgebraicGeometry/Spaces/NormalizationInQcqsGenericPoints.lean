@@ -40,17 +40,19 @@ proper and `X` is integral, hence decent.  Stacks 0AYG itself, at the source's h
 * [Stacks Project, Tag 0ABV](https://stacks.math.columbia.edu/tag/0ABV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
 
@@ -105,3 +107,4 @@ theorem exists_localRingDimension_eq_zero_of_universallyClosed
 end AlgebraicGeometry.Space
 
 end
+end Stacks

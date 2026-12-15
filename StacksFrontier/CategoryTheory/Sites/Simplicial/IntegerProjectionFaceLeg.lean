@@ -43,9 +43,10 @@ integral resolution of Stacks 09WI in the second spelling.
 * [Stacks Project, Tag 0D9K](https://stacks.math.columbia.edu/tag/0D9K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Simplicial
 
 universe u
@@ -160,3 +161,4 @@ theorem whiskerRight_abelianTransitionOfFiber_comp_integerProjectionSheaf_comp_i
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

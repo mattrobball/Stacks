@@ -25,15 +25,17 @@ by algebraic spaces. Then `f` satisfies the universal smooth-diagram test for `P
 * [Stacks Project, Tag 06FM](https://stacks.math.columbia.edu/tag/06FM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- For `P` smooth local on the source-and-target, stable under base change and local
 at the target for the fppf precoverage, and `f : 𝒳 ⟶ 𝒴` a 1-morphism of algebraic stacks over `S`
@@ -47,7 +49,7 @@ theorem hasPropertyOnEverySmoothDiagram_of_hasRelativeProperty
     [(spaceProperty B S hS P).IsStableUnderBaseChange]
     [(spaceProperty B S hS P).IsLocalAtTarget
       (Space.Topology.fppf.precoverage.{u, v} B S hS)]
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (h𝒴 : IsAlgebraicStack.{u, w} B S hS 𝒴.val)
     (f : 𝒳 ⟶ 𝒴)
@@ -67,7 +69,7 @@ theorem hasPropertyOnEverySmoothDiagram_iff_relative
     [(spaceProperty B S hS P).IsStableUnderBaseChange]
     [(spaceProperty B S hS P).IsLocalAtTarget
       (Space.Topology.fppf.precoverage.{u, v} B S hS)]
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (h𝒴 : IsAlgebraicStack.{u, w} B S hS 𝒴.val)
     (f : 𝒳 ⟶ 𝒴)
@@ -81,3 +83,4 @@ theorem hasPropertyOnEverySmoothDiagram_iff_relative
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

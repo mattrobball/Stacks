@@ -75,7 +75,8 @@ into a contradiction.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -96,15 +97,16 @@ theorem mem_of_isGenericPoint_univ_of_dense {Y : Type*} [TopologicalSpace Y] {η
   exact (specializes_iff_mem_closure.mpr hyη).mem_open hU hy
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The same statement for a locally Noetherian scheme, which need not be a Noetherian space
 globally: pass to an affine open neighbourhood of the point, where it is. -/
-theorem Scheme.mem_of_mem_genericPoints_of_dense (X : Scheme.{u}) [IsLocallyNoetherian X]
+theorem Scheme.mem_of_mem_genericPoints_of_dense (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
     {D : Set X} (hD : IsOpen D) (hd : Dense D) {x : X} (hx : x ∈ genericPoints X) : x ∈ D := by
   obtain ⟨_, ⟨V : X.Opens, hV, rfl⟩, hxV, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   have : CompactSpace V := isCompact_iff_compactSpace.mp hV.isCompact
-  have : IsNoetherian V := { __ := isLocallyNoetherian_of_isOpenImmersion V.ι }
+  have : AlgebraicGeometry.IsNoetherian V := { __ := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion V.ι }
   have hcomp : V.ι ⁻¹' closure ({x} : Set X) ∈ irreducibleComponents V :=
     preimage_mem_irreducibleComponents hx V.ι.isOpenEmbedding
       ⟨x, subset_closure (Set.mem_singleton x), ⟨x, hxV⟩, rfl⟩
@@ -115,7 +117,7 @@ theorem Scheme.mem_of_mem_genericPoints_of_dense (X : Scheme.{u}) [IsLocallyNoet
     congr 1
     ext z
     exact ⟨fun h => congrArg (fun t : V => t.val) h, fun h => Subtype.ext h⟩
-  exact NoetherianSpace.mem_of_mem_genericPoints_of_dense (hD.preimage V.ι.continuous)
+  exact Stacks.TopologicalSpace.NoetherianSpace.mem_of_mem_genericPoints_of_dense (hD.preimage V.ι.continuous)
     (hd.preimage V.ι.isOpenEmbedding.isOpenMap) hv
 
 /-! ### Generic flatness for the structure sheaf -/
@@ -202,3 +204,4 @@ theorem topologicalKrullDim_lt_of_lt_irreducibleCloseds {X : Type*} [Topological
     rw [topologicalKrullDim_irreducibleCloseds_eq_height W, ← WithBot.coe_top, WithBot.coe_inj]
     exact le_antisymm le_top (not_lt.mp h)
   exact_mod_cast Order.height_strictMono hWC hWheight
+end Stacks

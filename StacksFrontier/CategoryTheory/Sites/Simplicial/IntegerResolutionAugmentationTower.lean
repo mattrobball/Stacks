@@ -64,10 +64,11 @@ complexes into a complex concentrated in degree zero.
 * [Stacks Project, Tag 0D9K](https://stacks.math.columbia.edu/tag/0D9K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open ComplexShape HomologicalComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open ComplexShape _root_.HomologicalComplex
 open StacksDraft.StupidTruncation
 open scoped Simplicial
 
@@ -213,7 +214,7 @@ private theorem extendXIso_inv_comp_hom_assoc {C : Type*} [Category* C] [Limits.
 /-- The extension along an embedding of complex shapes of a map of chain complexes into a complex
 concentrated in degree zero, read in the degree the embedding sends `0` to and through the
 identification of the target with its value there, is the map it was built from. -/
-theorem _root_.ChainComplex.extendMap_toSingle₀Equiv_symm_f {V : Type*} [Category* V]
+theorem _root_.Stacks.ChainComplex.extendMap_toSingle₀Equiv_symm_f {V : Type*} [Category* V]
     [Limits.HasZeroMorphisms V] [Limits.HasZeroObject V]
     {K : ChainComplex V ℕ} {Z : V} (β : K.X 0 ⟶ Z) (hβ : K.d 1 0 ≫ β = 0)
     (e : (ComplexShape.down ℕ).Embedding (ComplexShape.up ℤ)) {i' : ℤ} (h : e.f 0 = i') :
@@ -279,3 +280,4 @@ theorem ιStupidTrunc_comp_integerResolutionDerivedIso :
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

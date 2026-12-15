@@ -70,11 +70,13 @@ neighbouring differential graded files.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe t a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -237,3 +239,4 @@ theorem isAdmissibleShortExact_biprod (K M : DifferentialGradedModule.{t, a, m} 
 end DifferentialGradedModule
 
 end SheafOfModules
+end Stacks

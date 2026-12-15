@@ -39,11 +39,13 @@ In part (3) the module is `𝒪_X`, of finite presentation, so both assertions o
 * [Stacks Project, Tag 0ARF](https://stacks.math.columbia.edu/tag/0ARF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -67,16 +69,16 @@ separated, (3) Quot_{F/X/B} of 09TU (F = O_X of finite presentation) is not an a
 for such a morphism; witness: Spec k[[t]] with its closed point doubled"]
 theorem counterexamples_algebraization_of_not_isSeparated :
     (¬ ∀ (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-        {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f] [QuasiCompact f],
+        {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f],
         (Stacks.Algebraization.completionFunctorProperOver A I f).IsEquivalence) ∧
-    (∃ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (∃ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
         (D : Space.CoherentSituation B S hS),
       Space.IsFlat B S hS D.f.hom ∧ ¬ Space.IsSeparated B S hS D.f.hom ∧
         ¬ Stack.IsAlgebraicStack.{u, w} B S hS D.coherentCFG.val) ∧
-    (∃ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (∃ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
         (D : Space.QuotSituation B S hS),
       Space.IsFlat B S hS D.f.hom ∧ ¬ Space.IsSeparated B S hS D.f.hom ∧
-        D.F.IsFinitePresentationOnSite ∧ Nonempty (Space.QuotSitePresheafModel D) ∧
+        (SheafOfModules.IsFinitePresentationOnSite D.F) ∧ Nonempty (Space.QuotSitePresheafModel D) ∧
         ∀ N : Space.QuotSitePresheafModel D, ¬ IsAlgebraicSpace B S hS N.presheaf) :=
   ⟨Stacks.Algebraization.not_forall_isEquivalence_completionFunctorProperOver,
     Space.exists_coherentSituation_not_isAlgebraicStack,
@@ -85,3 +87,4 @@ theorem counterexamples_algebraization_of_not_isSeparated :
 end AlgebraicGeometry
 
 end
+end Stacks

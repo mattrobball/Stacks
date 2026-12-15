@@ -96,9 +96,10 @@ is `CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous` and
 * [Stacks Project, Tag 00XO](https://stacks.math.columbia.edu/tag/00XO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry TopologicalSpace
 
 universe w w' u
 
@@ -321,12 +322,13 @@ def zariskiToposMorphism (S : GlobalCrystallineSituation.{u}) :
       (Sheaf (Opens.grothendieckTopology S.X.carrier) (Type (u + 1))) where
   pushforward := (forgetToOpens S).sheafPushforwardCocontinuous (Type (u + 1))
     (smallTopology S) (Opens.grothendieckTopology S.X.carrier)
-  inverseImage := (forgetToOpens S).sheafPullbackCocontinuous (Type (u + 1))
-    (smallTopology S) (Opens.grothendieckTopology S.X.carrier)
-  adj := (forgetToOpens S).sheafAdjunctionPullbackCocontinuous (Type (u + 1))
-    (smallTopology S) (Opens.grothendieckTopology S.X.carrier)
+  inverseImage := (CategoryTheory.Functor.sheafPullbackCocontinuous (forgetToOpens S) (Type (u + 1))
+    (smallTopology S) (Opens.grothendieckTopology S.X.carrier))
+  adj := (CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous (forgetToOpens S) (Type (u + 1))
+    (smallTopology S) (Opens.grothendieckTopology S.X.carrier))
   preservesFiniteLimits := inferInstance
 
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

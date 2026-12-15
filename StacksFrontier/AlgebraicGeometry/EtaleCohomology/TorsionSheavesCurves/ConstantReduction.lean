@@ -36,7 +36,7 @@ theorem of_constantZModAb
     (h0A5B : ∀ {ℓ : ℕ}, ℓ.Prime → ∀ (Yb : Scheme.{u}) (pY : Yb ⟶ Spec (.of k)) [IsSeparated pY]
       [LocallyOfFiniteType pY] [QuasiCompact pY]
       [HasExt.{u + 1} (Sheaf Yb.smallEtaleTopology AddCommGrpCat.{u + 1})],
-      topologicalKrullDim Yb ≤ 1 → IsNormal Yb →
+      topologicalKrullDim Yb ≤ 1 → AlgebraicGeometry.IsNormal Yb →
         TorsionCurveAssertions pY (StrongTorsionCurveAssertions.constantZModAb Yb ℓ))
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsSeparated f] [LocallyOfFiniteType f]
     [QuasiCompact f] [HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]

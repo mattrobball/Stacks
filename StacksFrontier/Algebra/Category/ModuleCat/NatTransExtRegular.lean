@@ -26,11 +26,13 @@ Eilenberg–Watts description of right exact functors between module categories.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {A : Type u} [Ring A] {D : Type v} [Category.{w} D]
 
@@ -60,3 +62,4 @@ theorem natTrans_ext_of_app_self {F G : ModuleCat.{u} A ⥤ D}
   exact (α.naturality _).trans ((congrArg (· ≫ G.map _) h).trans (β.naturality _).symm)
 
 end ModuleCat
+end Stacks

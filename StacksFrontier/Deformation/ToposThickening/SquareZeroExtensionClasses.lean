@@ -85,10 +85,11 @@ the site. The base ringed topos and the ambient triangulated category are uncons
 * [Stacks Project, Tag 08UJ](https://stacks.math.columbia.edu/tag/08UJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open AlgebraicGeometry.RingedSpaceThickening
 open Stacks.Sheaves.Differentials (underlyingRingSheaf)
 
@@ -106,7 +107,7 @@ variable {X : RingedSite.{u, u, u}} {B : RingedSite.{u', v', w'}}
   (S : RingedToposExtensionProblem X B)
   {D : Type u₃} [Category.{v₃} D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
   [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
-  {single : SheafOfModules.{u} (underlyingRingSheaf X.O) ⥤ D}
+  {single : SheafOfModules.{u} (Sheaves.Differentials.underlyingRingSheaf X.O) ⥤ D}
   [single.Full] [single.Faithful] [single.Additive]
 
 /-! ### The quotient is by isomorphism of solutions -/
@@ -193,3 +194,4 @@ theorem classesEquivExt_trivialSolution (h : IsIso S.baseReduction)
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

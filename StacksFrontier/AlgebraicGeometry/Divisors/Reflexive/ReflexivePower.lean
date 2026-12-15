@@ -61,16 +61,18 @@ unit constraint `unitTensorObj` and functoriality in the first variable alone.
 * [Stacks Project, Tag 0EBH](https://stacks.math.columbia.edu/tag/0EBH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.AlgebraicGeometry.ReflexiveHull (CoherentModules CoherentReflexiveModules inclusion)
 
 universe u
 
 namespace AlgebraicGeometry.CoherentReflexive
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-! ### Functoriality of the hull tensor product -/
 
@@ -110,7 +112,7 @@ noncomputable def reflexivePowerOne (F : CoherentReflexiveModules X) :
 
 /-- Every reflexive power is a coherent `𝒪_X`-module. -/
 instance isCoherent_reflexivePower (F : CoherentReflexiveModules X) (n : ℕ) :
-    _root_.SheafOfModules.IsCoherent (reflexivePower F n).obj.obj :=
+    Root.SheafOfModules.IsCoherent (reflexivePower F n).obj.obj :=
   (reflexivePower F n).obj.property
 
 /-- Every reflexive power is a reflexive `𝒪_X`-module. -/
@@ -152,3 +154,4 @@ theorem reflexivePowerModules_obj_zero :
 end AlgebraicGeometry.CoherentReflexive
 
 end
+end Stacks

@@ -26,7 +26,7 @@ This module is a helper and carries no `@[stacks]` attribute.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
-open AlgebraicGeometry (RingedSite)
+open _root_.Stacks.AlgebraicGeometry (RingedSite)
 
 universe v u v' u' w w'
 
@@ -51,9 +51,9 @@ omit [HasWeakSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCom
 /-- `f_*` of a morphism of modules, on underlying sheaves of sets. -/
 theorem moduleSheafFunctor_map_pushforwardModules_map
     {M M' : _root_.SheafOfModules.{w} (Tensor.ringSheaf X.O)} (m : M ⟶ M') :
-    (moduleSheafFunctor (Tensor.ringSheaf Y.O)).map ((pushforwardModules f).map m) =
-      f.toToposHom.pushforward.map ((moduleSheafFunctor (Tensor.ringSheaf X.O)).map m) :=
-  Sheaf.hom_ext_sections fun _ _ => rfl
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map ((pushforwardModules f).map m) =
+      f.toToposHom.pushforward.map ((CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf X.O)).map m) :=
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ => rfl
 
 /-- **The pairing of the projection-formula map followed by `f_*(c ⊗ F)`**, for `c : f^*A ⟶ J`:
 two local sections of `A` and `f_*F` are paired by `f_*` of the universal pairing of `J` and
@@ -62,12 +62,12 @@ theorem tensorSectionPairing_comp_pushforwardTensorMap_comp_map_flip_map
     (A : _root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))
     (F J : _root_.SheafOfModules.{w} (Tensor.ringSheaf X.O)) (c : f.pullbackModules.obj A ⟶ J) :
     tensorSectionPairing A ((pushforwardModules f).obj F) ≫
-        (moduleSheafFunctor (Tensor.ringSheaf Y.O)).map (pushforwardTensorMap f A F ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map (pushforwardTensorMap f A F ≫
           (pushforwardModules f).map (((Tensor.sheafTensor X.O).flip.obj F).map c)) =
-      prod.map ((moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
+      prod.map ((CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
           ((pullbackAdjPushforwardModules f).unit.app A ≫ (pushforwardModules f).map c)) (𝟙 _) ≫
         (PreservesLimitPair.iso f.toToposHom.pushforward
-          (moduleSheaf (Tensor.ringSheaf X.O) J) (moduleSheaf (Tensor.ringSheaf X.O) F)).inv ≫
+          (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf X.O) J) (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf X.O) F)).inv ≫
         f.toToposHom.pushforward.map (tensorSectionPairing J F) := by
   rw [CategoryTheory.Functor.map_comp, ← Category.assoc,
     tensorSectionPairing_comp_pushforwardTensorMap, moduleSheafFunctor_map_pushforwardModules_map,
@@ -114,16 +114,16 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
 ringed topoi is the identity on underlying sheaves of sets. -/
 theorem moduleSheafFunctor_map_toModulesPushforwardIso_inv_app_eq_id
     (M : _root_.SheafOfModules.{w} (Tensor.ringSheaf X.O)) :
-    (moduleSheafFunctor (Tensor.ringSheaf Y.O)).map (f.toModulesPushforwardIso.inv.app M) =
-      𝟙 (f.toToposHom.pushforward.obj (moduleSheaf (Tensor.ringSheaf X.O) M)) :=
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map (f.toModulesPushforwardIso.inv.app M) =
+      𝟙 (f.toToposHom.pushforward.obj (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf X.O) M)) :=
   Stacks.Sheaves.RingedToposModules.moduleSheafFunctor_map_ofSheafHom _ _ _
 
 /-- The comparison `π_*M ⟶ f_*M` of the two direct images of modules along a morphism of
 ringed topoi is the identity on underlying sheaves of sets. -/
 theorem moduleSheafFunctor_map_toModulesPushforwardIso_hom_app_eq_id
     (M : _root_.SheafOfModules.{w} (Tensor.ringSheaf X.O)) :
-    (moduleSheafFunctor (Tensor.ringSheaf Y.O)).map (f.toModulesPushforwardIso.hom.app M) =
-      𝟙 (f.toToposHom.pushforward.obj (moduleSheaf (Tensor.ringSheaf X.O) M)) :=
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map (f.toModulesPushforwardIso.hom.app M) =
+      𝟙 (f.toToposHom.pushforward.obj (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf X.O) M)) :=
   Stacks.Sheaves.RingedToposModules.moduleSheafFunctor_map_ofSheafHom _ _ _
 
 end TwoField
@@ -143,70 +143,70 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
   [HasWeakSheafify X.J AddCommGrpCat.{w}] [HasWeakSheafify Y.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  {i : AlgebraicGeometry.RingedToposHom X Y} (hi : FirstOrderThickening i)
+  {i : Stacks.AlgebraicGeometry.RingedToposHom X Y} (hi : Stacks.Deformation.ToposThickening.FirstOrderThickening i)
 
 omit [HasWeakSheafify Y.J AddCommGrpCat.{w}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] in
 /-- `π^*i_*J ≅ J` is `π^*` of `i_*J ≅ π_*J` followed by the counit of `π^* ⊣ π_*`. -/
-theorem pullbackPushforwardModuleNatIso_hom_app
+theorem _root_.Stacks.Deformation.ToposThickening.pullbackPushforwardModuleNatIso_hom_app
     (J : _root_.SheafOfModules.{w} (Tensor.ringSheaf X.O)) :
-    (pullbackPushforwardModuleNatIso hi).hom.app J =
-      (pushforwardModulesHom i).pullbackModules.map ((pushforwardModulesHomIso i).inv.app J) ≫
+    (Stacks.Deformation.ToposThickening.pullbackPushforwardModuleNatIso hi).hom.app J =
+      (Stacks.Deformation.ToposThickening.pushforwardModulesHom i).pullbackModules.map ((Stacks.Deformation.ToposThickening.pushforwardModulesHomIso i).inv.app J) ≫
         (Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
-          (pushforwardModulesHom i)).counit.app J :=
+          (Stacks.Deformation.ToposThickening.pushforwardModulesHom i)).counit.app J :=
   rfl
 
 omit [HasWeakSheafify X.J AddCommGrpCat.{w}] [HasWeakSheafify Y.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] in
 /-- The comparison `i_*M ⟶ π_*M` is the identity on underlying sheaves of sets. -/
-theorem moduleSheafFunctor_map_pushforwardModulesHomIso_inv_app
+theorem _root_.Stacks.Deformation.ToposThickening.moduleSheafFunctor_map_pushforwardModulesHomIso_inv_app
     (M : _root_.SheafOfModules.{w} (Tensor.ringSheaf X.O)) :
-    (moduleSheafFunctor (Tensor.ringSheaf (baseRing i))).map
-      ((pushforwardModulesHomIso i).inv.app M) =
-      𝟙 (i.toToposHom.pushforward.obj (moduleSheaf (Tensor.ringSheaf X.O) M)) :=
-  moduleSheafFunctor_map_toModulesPushforwardIso_inv_app_eq_id (pushforwardRingToposHom i X.O) M
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf (Stacks.Deformation.ToposThickening.baseRing i))).map
+      ((Stacks.Deformation.ToposThickening.pushforwardModulesHomIso i).inv.app M) =
+      𝟙 (i.toToposHom.pushforward.obj (Stacks.CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf X.O) M)) :=
+  moduleSheafFunctor_map_toModulesPushforwardIso_inv_app_eq_id (Stacks.Deformation.ToposThickening.pushforwardRingToposHom i X.O) M
 
 omit [HasWeakSheafify X.J AddCommGrpCat.{w}] [HasWeakSheafify Y.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] in
 /-- The comparison `π_*M ⟶ i_*M` is the identity on underlying sheaves of sets. -/
-theorem moduleSheafFunctor_map_pushforwardModulesHomIso_hom_app
+theorem _root_.Stacks.Deformation.ToposThickening.moduleSheafFunctor_map_pushforwardModulesHomIso_hom_app
     (M : _root_.SheafOfModules.{w} (Tensor.ringSheaf X.O)) :
-    (moduleSheafFunctor (Tensor.ringSheaf (baseRing i))).map
-      ((pushforwardModulesHomIso i).hom.app M) =
-      𝟙 (i.toToposHom.pushforward.obj (moduleSheaf (Tensor.ringSheaf X.O) M)) :=
-  moduleSheafFunctor_map_toModulesPushforwardIso_hom_app_eq_id (pushforwardRingToposHom i X.O) M
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf (Stacks.Deformation.ToposThickening.baseRing i))).map
+      ((Stacks.Deformation.ToposThickening.pushforwardModulesHomIso i).hom.app M) =
+      𝟙 (i.toToposHom.pushforward.obj (Stacks.CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf X.O) M)) :=
+  moduleSheafFunctor_map_toModulesPushforwardIso_hom_app_eq_id (Stacks.Deformation.ToposThickening.pushforwardRingToposHom i X.O) M
 
 /-- **The pairing of `i_*J ⊗ i_*F ≅ i_*(J ⊗ F)`**: two local sections of `i_*J` and `i_*F` are
 paired by `i_*` of the universal pairing of `J` and `F`. -/
-theorem tensorSectionPairing_comp_pushforwardModuleTensorIso_hom
+theorem _root_.Stacks.Deformation.ToposThickening.tensorSectionPairing_comp_pushforwardModuleTensorIso_hom
     (F J : _root_.SheafOfModules.{w} (Tensor.ringSheaf X.O)) :
-    tensorSectionPairing ((thickenedModulesFunctor i).obj J) ((thickenedModulesFunctor i).obj F) ≫
-        (moduleSheafFunctor (Tensor.ringSheaf (baseRing i))).map
-          (pushforwardModuleTensorIso hi F J).hom =
-      (PreservesLimitPair.iso i.toToposHom.pushforward (moduleSheaf (Tensor.ringSheaf X.O) J)
-          (moduleSheaf (Tensor.ringSheaf X.O) F)).inv ≫
+    tensorSectionPairing ((Stacks.Deformation.ToposThickening.thickenedModulesFunctor i).obj J) ((Stacks.Deformation.ToposThickening.thickenedModulesFunctor i).obj F) ≫
+        (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf (Stacks.Deformation.ToposThickening.baseRing i))).map
+          (Stacks.Deformation.ToposThickening.pushforwardModuleTensorIso hi F J).hom =
+      (PreservesLimitPair.iso i.toToposHom.pushforward (Stacks.CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf X.O) J)
+          (Stacks.CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf X.O) F)).inv ≫
         i.toToposHom.pushforward.map (tensorSectionPairing J F) := by
-  rw [pushforwardModuleTensorIso_hom_eq hi F J, pullbackPushforwardModuleNatIso_hom_app hi J]
-  set c := (pushforwardModulesHom i).pullbackModules.map ((pushforwardModulesHomIso i).inv.app J) ≫
+  rw [Stacks.Deformation.ToposThickening.pushforwardModuleTensorIso_hom_eq hi F J, Stacks.Deformation.ToposThickening.pullbackPushforwardModuleNatIso_hom_app hi J]
+  set c := (Stacks.Deformation.ToposThickening.pushforwardModulesHom i).pullbackModules.map ((Stacks.Deformation.ToposThickening.pushforwardModulesHomIso i).inv.app J) ≫
     (Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
-      (pushforwardModulesHom i)).counit.app J with hcdef
+      (Stacks.Deformation.ToposThickening.pushforwardModulesHom i)).counit.app J with hcdef
   have S2 := tensorSectionPairing_comp_pushforwardTensorMap_comp_map_flip_map
-    (pushforwardModulesHom i) ((thickenedModulesFunctor i).obj J) F J c
-  have hc : (moduleSheafFunctor (Tensor.ringSheaf (baseRing i))).map
+    (Stacks.Deformation.ToposThickening.pushforwardModulesHom i) ((Stacks.Deformation.ToposThickening.thickenedModulesFunctor i).obj J) F J c
+  have hc : (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf (Stacks.Deformation.ToposThickening.baseRing i))).map
       ((Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
-          (pushforwardModulesHom i)).unit.app ((thickenedModulesFunctor i).obj J) ≫
-        (Stacks.Sheaves.RingedToposModules.pushforwardModules (pushforwardModulesHom i)).map c) =
-      𝟙 (i.toToposHom.pushforward.obj (moduleSheaf (Tensor.ringSheaf X.O) J)) := by
-    rw [hcdef, CategoryTheory.Adjunction.unit_app_comp_map_map_comp_counit_app]
-    exact moduleSheafFunctor_map_pushforwardModulesHomIso_inv_app J
+          (Stacks.Deformation.ToposThickening.pushforwardModulesHom i)).unit.app ((Stacks.Deformation.ToposThickening.thickenedModulesFunctor i).obj J) ≫
+        (Stacks.Sheaves.RingedToposModules.pushforwardModules (Stacks.Deformation.ToposThickening.pushforwardModulesHom i)).map c) =
+      𝟙 (i.toToposHom.pushforward.obj (Stacks.CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf X.O) J)) := by
+    rw [hcdef, Stacks.CategoryTheory.Adjunction.unit_app_comp_map_map_comp_counit_app]
+    exact Stacks.Deformation.ToposThickening.moduleSheafFunctor_map_pushforwardModulesHomIso_inv_app J
   refine pairing_comp_four _ _ _ _ _ _ _ _ (tensorSectionPairing_comp_map_right _) _ S2 _ ?_
   refine comp_comp_eq_of_eq_id
     (W := i.toToposHom.pushforward.obj
-      (moduleSheaf (Tensor.ringSheaf X.O) (((Tensor.sheafTensor X.O).flip.obj F).obj J))) _ _ _
-    (moduleSheafFunctor_map_pushforwardModulesHomIso_hom_app _) _ ?_
+      (Stacks.CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf X.O) (((Tensor.sheafTensor X.O).flip.obj F).obj J))) _ _ _
+    (Stacks.Deformation.ToposThickening.moduleSheafFunctor_map_pushforwardModulesHomIso_hom_app _) _ ?_
   exact prodMap_id_comp_prodMap_comp_id
-    (A := i.toToposHom.pushforward.obj (moduleSheaf (Tensor.ringSheaf X.O) J))
-    (B := i.toToposHom.pushforward.obj (moduleSheaf (Tensor.ringSheaf X.O) F)) _ _ hc
-    (moduleSheafFunctor_map_pushforwardModulesHomIso_inv_app F) _
+    (A := i.toToposHom.pushforward.obj (Stacks.CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf X.O) J))
+    (B := i.toToposHom.pushforward.obj (Stacks.CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf X.O) F)) _ _ hc
+    (Stacks.Deformation.ToposThickening.moduleSheafFunctor_map_pushforwardModulesHomIso_inv_app F) _
 
 end Deformation.ToposThickening
 

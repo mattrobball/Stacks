@@ -87,55 +87,57 @@ specialization lies in it too, and it lies over the given point of the blowup.
 * [Stacks Project, Tag 0ETT](https://stacks.math.columbia.edu/tag/0ETT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A point of an open over which a morphism restricts to an isomorphism lies in the range of
 that morphism: the restriction is an isomorphism, so it hits the point, and the restriction
 composed with the inclusion of the open is the inclusion of its preimage composed with the
 morphism (`AlgebraicGeometry.morphismRestrict_ι`). -/
-private theorem mem_range_of_isIso_morphismRestrict {Y Z : Scheme.{u}} (g : Y ⟶ Z)
+private theorem mem_range_of_isIso_morphismRestrict {Y Z : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ Z)
     (V : Z.Opens) [IsIso (g ∣_ V)] {z : Z} (hz : z ∈ V) : z ∈ Set.range g.base := by
-  obtain ⟨v, hv⟩ : z ∈ Set.range (Scheme.Opens.ι V).base := by
-    rwa [Scheme.Opens.range_ι]
+  obtain ⟨v, hv⟩ : z ∈ Set.range (AlgebraicGeometry.Scheme.Opens.ι V).base := by
+    rwa [AlgebraicGeometry.Scheme.Opens.range_ι]
   obtain ⟨y, hy⟩ := (g ∣_ V).surjective v
   refine ⟨(g ⁻¹ᵁ V).ι.base y, ?_⟩
-  rw [← Scheme.Hom.comp_apply, ← morphismRestrict_ι, Scheme.Hom.comp_apply, hy, hv]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.Scheme.Hom.comp_apply, hy, hv]
 
 /-- A compact scheme locally of finite type over a Noetherian scheme is Noetherian. -/
-private theorem isNoetherian_source_of_locallyOfFiniteType {S X : Scheme.{u}} [IsNoetherian X]
-    (g : S ⟶ X) [LocallyOfFiniteType g] [CompactSpace S] : IsNoetherian S :=
-  have := LocallyOfFiniteType.isLocallyNoetherian g
+private theorem isNoetherian_source_of_locallyOfFiniteType {S X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    (g : S ⟶ X) [AlgebraicGeometry.LocallyOfFiniteType g] [CompactSpace S] : AlgebraicGeometry.IsNoetherian S :=
+  have := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
   ⟨⟩
 
 /-- The complement of the exceptional divisor of a blowup is topologically dense. -/
-theorem dense_compl_support_exceptionalIdeal {X : Scheme.{u}} (ℐ : X.IdealSheafData) :
+theorem dense_compl_support_exceptionalIdeal {X : AlgebraicGeometry.Scheme.{u}} (ℐ : X.IdealSheafData) :
     Dense (((Stacks.Blowup.exceptionalIdeal ℐ).support.compl :
       (Stacks.Blowup.blowUp ℐ).Opens) : Set (Stacks.Blowup.blowUp ℐ)) := by
-  have _ : IsSchemeTheoreticallyDominant (Scheme.Opens.ι
+  have _ : AlgebraicGeometry.IsSchemeTheoreticallyDominant (AlgebraicGeometry.Scheme.Opens.ι
       ((Stacks.Blowup.exceptionalIdeal ℐ).support.compl : (Stacks.Blowup.blowUp ℐ).Opens)) :=
     Stacks.SchemeTheoreticImage.isSchemeTheoreticallyDominant_of_dense _
       (Stacks.Blowup.isSchemeTheoreticallyDense_compl_support_exceptionalIdeal ℐ)
-  have hs := Scheme.Hom.support_ker (Scheme.Opens.ι
+  have hs := AlgebraicGeometry.Scheme.Hom.support_ker (AlgebraicGeometry.Scheme.Opens.ι
     ((Stacks.Blowup.exceptionalIdeal ℐ).support.compl : (Stacks.Blowup.blowUp ℐ).Opens))
-  rw [IsSchemeTheoreticallyDominant.ker_eq_bot _] at hs
-  rw [dense_iff_closure_eq, ← Scheme.Opens.range_ι, ← hs]
+  rw [AlgebraicGeometry.IsSchemeTheoreticallyDominant.ker_eq_bot _] at hs
+  rw [dense_iff_closure_eq, ← AlgebraicGeometry.Scheme.Opens.range_ι, ← hs]
   simp
 
 /-- The generic point of the spectrum of the discrete valuation ring of a
 `DiscreteValuationSpecialization` of `f` lands in the range of `f`. -/
-theorem DiscreteValuationSpecialization.toTarget_genericPoint_mem_range {X Y : Scheme.{u}}
+theorem DiscreteValuationSpecialization.toTarget_genericPoint_mem_range {X Y : AlgebraicGeometry.Scheme.{u}}
     {f : X ⟶ Y} {y : Y} (D : DiscreteValuationSpecialization f y) :
-    D.toTarget.base (_root_.genericPoint (Spec (CommRingCat.of D.valuationRing))) ∈
+    D.toTarget.base (_root_.genericPoint (AlgebraicGeometry.Spec (CommRingCat.of D.valuationRing))) ∈
       Set.range f.base := by
-  have h₁ := congrArg (fun k : Spec (CommRingCat.of D.fractionField) ⟶ Y ↦
-    k.base (_root_.genericPoint (Spec (CommRingCat.of D.fractionField)))) D.commutes
-  simp only [Scheme.Spec_map, Quiver.Hom.unop_op, Scheme.Hom.comp_apply,
+  have h₁ := congrArg (fun k : AlgebraicGeometry.Spec (CommRingCat.of D.fractionField) ⟶ Y ↦
+    k.base (_root_.genericPoint (AlgebraicGeometry.Spec (CommRingCat.of D.fractionField)))) D.commutes
+  simp only [AlgebraicGeometry.Scheme.Spec_map, Quiver.Hom.unop_op, AlgebraicGeometry.Scheme.Hom.comp_apply,
     Spec_map_base_genericPoint_eq (algebraMap D.valuationRing D.fractionField)
       (IsFractionRing.injective D.valuationRing D.fractionField)] at h₁
   rw [h₁]
@@ -160,26 +162,26 @@ lies in the strict transform; the strict transform has closed range, so the imag
 it as well, and that point lies over `t`.
 
 Nothing here uses `ℐ`: the centre only has to be flattening for the *next* step. -/
-theorem surjective_strictTransformMap_of_universallySubmersive {W X : Scheme.{u}}
-    [IsNoetherian X] (f : W ⟶ X) [LocallyOfFiniteType f] [QuasiCompact f]
+theorem surjective_strictTransformMap_of_universallySubmersive {W X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian X] (f : W ⟶ X) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (hsub : UniversallySubmersive f) (ℐ : X.IdealSheafData) :
-    Surjective (Stacks.Blowup.strictTransformMap f ℐ) := by
+    AlgebraicGeometry.Surjective (Stacks.Blowup.strictTransformMap f ℐ) := by
   have _ : CompactSpace (Stacks.Blowup.blowUp ℐ) :=
-    QuasiCompact.compactSpace_of_compactSpace (Stacks.Blowup.blowUpToBase ℐ)
-  have _ : IsNoetherian (Stacks.Blowup.blowUp ℐ) :=
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (Stacks.Blowup.blowUpToBase ℐ)
+  have _ : AlgebraicGeometry.IsNoetherian (Stacks.Blowup.blowUp ℐ) :=
     isNoetherian_source_of_locallyOfFiniteType (Stacks.Blowup.blowUpToBase ℐ)
-  have _ : IsAffineHom (Scheme.Opens.ι
+  have _ : AlgebraicGeometry.IsAffineHom (AlgebraicGeometry.Scheme.Opens.ι
       ((Stacks.Blowup.exceptionalIdeal ℐ).support.compl : (Stacks.Blowup.blowUp ℐ).Opens)) :=
     Stacks.Divisors.isAffineHom_compl_of_isEffectiveCartierDivisor _
       (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal_reesData ℐ)
   refine ⟨fun t ↦ ?_⟩
-  obtain ⟨D⟩ := nonempty_discreteValuationSpecialization (Scheme.Opens.ι
+  obtain ⟨D⟩ := nonempty_discreteValuationSpecialization (AlgebraicGeometry.Scheme.Opens.ι
       ((Stacks.Blowup.exceptionalIdeal ℐ).support.compl : (Stacks.Blowup.blowUp ℐ).Opens)) t
-    (by simpa only [Scheme.Opens.range_ι] using dense_compl_support_exceptionalIdeal ℐ t)
-  have hgen : D.toTarget.base (genericPoint (Spec (CommRingCat.of D.valuationRing))) ∈
+    (by simpa only [AlgebraicGeometry.Scheme.Opens.range_ι] using dense_compl_support_exceptionalIdeal ℐ t)
+  have hgen : D.toTarget.base (genericPoint (AlgebraicGeometry.Spec (CommRingCat.of D.valuationRing))) ∈
       (((Stacks.Blowup.exceptionalIdeal ℐ).support.compl : (Stacks.Blowup.blowUp ℐ).Opens) :
         Set (Stacks.Blowup.blowUp ℐ)) := by
-    simpa only [Scheme.Opens.range_ι] using D.toTarget_genericPoint_mem_range
+    simpa only [AlgebraicGeometry.Scheme.Opens.range_ι] using D.toTarget_genericPoint_mem_range
   obtain ⟨w, w', hw, hw', hspec⟩ :=
     exists_specializes_closedPoint_of_universallySubmersive f hsub D.valuationRing
       (D.toTarget ≫ Stacks.Blowup.blowUpToBase ℐ)
@@ -190,7 +192,7 @@ theorem surjective_strictTransformMap_of_universallySubmersive {W X : Scheme.{u}
   have hlsnd : ∀ z, (Stacks.Blowup.blowUpPullbackToBlowUp f ℐ).base
       ((pullback.lift _ _ hcond).base z) = D.toTarget.base
         ((pullback.snd f (D.toTarget ≫ Stacks.Blowup.blowUpToBase ℐ)).base z) := fun z ↦ by
-    rw [← Scheme.Hom.comp_apply, pullback.lift_snd, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.lift_snd, AlgebraicGeometry.Scheme.Hom.comp_apply]
   have hw'mem : (pullback.lift _ _ hcond).base w' ∈ Stacks.Blowup.exceptionalPullbackCompl f ℐ := by
     refine Stacks.Blowup.preimage_le_exceptionalPullbackCompl f ℐ
       (W := (Stacks.Blowup.exceptionalIdeal ℐ).support.compl) le_rfl ?_
@@ -227,36 +229,36 @@ transform is an fppf covering of the blowup, hence a ph covering of it by Stacks
 is a ph covering of `X` by Stacks 0DES, and Stacks 0DBI part (2) binds the two into a ph covering
 of `X` refining `f` through `Stacks.Blowup.strictTransformToSource`. Stacks 0ET9 then recognizes
 `f` itself as a ph covering. -/
-theorem isPHCovering_unit_of_universallySubmersive_of_denseFlat {W X : Scheme.{u}}
-    [IsNoetherian X] (f : W ⟶ X) [LocallyOfFiniteType f] [QuasiCompact f]
+theorem isPHCovering_unit_of_universallySubmersive_of_denseFlat {W X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian X] (f : W ⟶ X) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (hsub : UniversallySubmersive f) (U : X.Opens) (hU : Dense (U : Set X))
-    (hflat : Flat (pullback.snd f U.ι)) :
+    (hflat : AlgebraicGeometry.Flat (pullback.snd f U.ι)) :
     IsPHCovering (fun _ : Unit ↦ W) (fun _ ↦ f) := by
-  have _ : CompactSpace W := QuasiCompact.compactSpace_of_compactSpace f
+  have _ : CompactSpace W := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   have _ : QuasiSeparatedSpace X := ⟨fun _ _ _ _ _ _ ↦ NoetherianSpace.isCompact _⟩
-  have _ : LocallyOfFinitePresentation f :=
-    LocallyOfFinitePresentation.iff_locallyOfFiniteType.2 inferInstance
-  have _ : MorphismProperty.RespectsIso (@Flat.{u}) :=
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation f :=
+    AlgebraicGeometry.LocallyOfFinitePresentation.iff_locallyOfFiniteType.2 inferInstance
+  have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hUflat : Flat (f.resLE U (f ⁻¹ᵁ U) le_rfl) := by
-    rwa [Scheme.Hom.resLE_eq_morphismRestrict,
-      ← MorphismProperty.cancel_left_of_respectsIso @Flat
-        (pullbackRestrictIsoRestrict f U).hom (f ∣_ U),
-      pullbackRestrictIsoRestrict_hom_morphismRestrict]
+  have hUflat : AlgebraicGeometry.Flat (f.resLE U (f ⁻¹ᵁ U) le_rfl) := by
+    rwa [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict,
+      ← MorphismProperty.cancel_left_of_respectsIso @AlgebraicGeometry.Flat
+        (AlgebraicGeometry.pullbackRestrictIsoRestrict f U).hom (f ∣_ U),
+      AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_morphismRestrict]
   obtain ⟨ℐ, hIfp, hIdisj, hIflat⟩ :=
     finitePresentationHasFlatteningBlowup.{u} f U (NoetherianSpace.isCompact _) hUflat
-  have _ : Flat (Stacks.Blowup.strictTransformMap f ℐ) := hIflat
-  have _ : LocallyOfFinitePresentation (Stacks.Blowup.strictTransformMap f ℐ) :=
+  have _ : AlgebraicGeometry.Flat (Stacks.Blowup.strictTransformMap f ℐ) := hIflat
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation (Stacks.Blowup.strictTransformMap f ℐ) :=
     Stacks.Blowup.locallyOfFinitePresentation_strictTransformMap_of_flat f ℐ
-  have _ : Surjective (Stacks.Blowup.strictTransformMap f ℐ) :=
+  have _ : AlgebraicGeometry.Surjective (Stacks.Blowup.strictTransformMap f ℐ) :=
     surjective_strictTransformMap_of_universallySubmersive f hsub ℐ
-  have _ : Surjective (Stacks.Blowup.blowUpToBase ℐ) :=
+  have _ : AlgebraicGeometry.Surjective (Stacks.Blowup.blowUpToBase ℐ) :=
     Stacks.Blowup.surjective_blowUpToBase hU hIfp hIdisj
   have hinner : IsPHCovering (fun _ : Unit ↦ Stacks.Blowup.strictTransform f ℐ)
       (fun _ ↦ Stacks.Blowup.strictTransformMap f ℐ) :=
-    IsPHCovering.of_mem_fppfPrecoverage _ _ ((Scheme.ofArrows_mem_precoverage_iff
-      (P := @Flat ⊓ @LocallyOfFinitePresentation)).mpr
-        ⟨fun x ↦ ⟨(), (surjective_iff (Stacks.Blowup.strictTransformMap f ℐ)).1 inferInstance x⟩,
+    IsPHCovering.of_mem_fppfPrecoverage _ _ ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+      (P := @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)).mpr
+        ⟨fun x ↦ ⟨(), (AlgebraicGeometry.surjective_iff (Stacks.Blowup.strictTransformMap f ℐ)).1 inferInstance x⟩,
           fun _ ↦ ⟨inferInstance, inferInstance⟩⟩)
   have hbind : IsPHCovering (fun _ : Σ _ : Unit, Unit ↦ Stacks.Blowup.strictTransform f ℐ)
       (fun _ ↦ Stacks.Blowup.strictTransformMap f ℐ ≫ Stacks.Blowup.blowUpToBase ℐ) :=
@@ -290,23 +292,23 @@ locally of finite type and over which the family is flat
 theorem denseFlatUniversallySubmersiveHasPHRefinement :
     DenseFlatUniversallySubmersiveHasPHRefinement.{u, v} := by
   intro X _ I _ _ Y f hft hqc hsub U hUdense hflat
-  have _ : ∀ i, LocallyOfFiniteType (f i) := hft
-  have _ : ∀ i, QuasiCompact (f i) := hqc
-  have _ : LocallyOfFiniteType (Sigma.desc f) := locallyOfFiniteType_sigmaDesc f
-  have _ : ∀ i, CompactSpace (Y i) := fun i ↦ QuasiCompact.compactSpace_of_compactSpace (f i)
-  have _ : CompactSpace (∐ Y : Scheme.{u}) := by
+  have _ : ∀ i, AlgebraicGeometry.LocallyOfFiniteType (f i) := hft
+  have _ : ∀ i, AlgebraicGeometry.QuasiCompact (f i) := hqc
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (Limits.Sigma.desc f) := locallyOfFiniteType_sigmaDesc f
+  have _ : ∀ i, CompactSpace (Y i) := fun i ↦ AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (f i)
+  have _ : CompactSpace (∐ Y : AlgebraicGeometry.Scheme.{u}) := by
     rw [← isCompact_univ_iff]
-    have huniv : (Set.univ : Set (∐ Y : Scheme.{u})) = ⋃ i, Set.range (Sigma.ι Y i).base := by
+    have huniv : (Set.univ : Set (∐ Y : AlgebraicGeometry.Scheme.{u})) = ⋃ i, Set.range (Sigma.ι Y i).base := by
       ext p
       simp only [Set.mem_univ, true_iff, Set.mem_iUnion]
-      obtain ⟨i, y, hy⟩ := (sigmaOpenCover Y).exists_eq p
+      obtain ⟨i, y, hy⟩ := (AlgebraicGeometry.sigmaOpenCover Y).exists_eq p
       exact ⟨i, y, hy⟩
     rw [huniv]
     exact isCompact_iUnion fun i ↦ isCompact_range (Sigma.ι Y i).continuous
-  have _ : IsNoetherian (∐ Y : Scheme.{u}) :=
-    isNoetherian_source_of_locallyOfFiniteType (Sigma.desc f)
-  have hph : IsPHCovering (fun _ : Unit ↦ (∐ Y : Scheme.{u})) (fun _ ↦ Sigma.desc f) :=
-    isPHCovering_unit_of_universallySubmersive_of_denseFlat (Sigma.desc f) hsub U hUdense
+  have _ : AlgebraicGeometry.IsNoetherian (∐ Y : AlgebraicGeometry.Scheme.{u}) :=
+    isNoetherian_source_of_locallyOfFiniteType (Limits.Sigma.desc f)
+  have hph : IsPHCovering (fun _ : Unit ↦ (∐ Y : AlgebraicGeometry.Scheme.{u})) (fun _ ↦ Limits.Sigma.desc f) :=
+    isPHCovering_unit_of_universallySubmersive_of_denseFlat (Limits.Sigma.desc f) hsub U hUdense
       (flat_pullback_snd_sigmaDesc f U.ι hflat)
   exact ((isPHCovering_tfae Y f hft).out 1 2).1 (((isPHCovering_tfae Y f hft).out 3 1).1 hph)
 
@@ -326,10 +328,10 @@ scheme whose disjoint-union morphism is universally submersive is an h covering.
 This is `AlgebraicGeometry.isHCovering_of_universallySubmersive` with its
 hypothesis supplied by `AlgebraicGeometry.universallySubmersiveHasPHRefinement`. -/
 @[stacks 0ETT "(1) implies (2)"]
-theorem isHCovering_of_universallySubmersive_of_isNoetherian {X : Scheme.{u}} [IsNoetherian X]
-    {I : Type v} [Finite I] [Small.{u} I] {Y : I → Scheme.{u}} (f : ∀ i, Y i ⟶ X)
-    [∀ i, LocallyOfFiniteType (f i)] [∀ i, QuasiCompact (f i)]
-    (hsub : UniversallySubmersive (Sigma.desc f)) : IsHCovering Y f :=
+theorem isHCovering_of_universallySubmersive_of_isNoetherian {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    {I : Type v} [Finite I] [Small.{u} I] {Y : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, Y i ⟶ X)
+    [∀ i, AlgebraicGeometry.LocallyOfFiniteType (f i)] [∀ i, AlgebraicGeometry.QuasiCompact (f i)]
+    (hsub : UniversallySubmersive (Limits.Sigma.desc f)) : IsHCovering Y f :=
   isHCovering_of_universallySubmersive
     universallySubmersiveHasPHRefinement.{u, v} f hsub
 
@@ -342,13 +344,14 @@ The implication from the h covering condition is
 nor the Noetherian hypothesis; the converse is
 `AlgebraicGeometry.isHCovering_of_universallySubmersive_of_isNoetherian` above. -/
 @[stacks 0ETT]
-theorem universallySubmersive_sigmaDesc_iff_isHCovering_of_isNoetherian {X : Scheme.{u}}
-    [IsNoetherian X] {I : Type v} [Finite I] [Small.{u} I] {Y : I → Scheme.{u}} (f : ∀ i, Y i ⟶ X)
-    [∀ i, LocallyOfFiniteType (f i)] [∀ i, QuasiCompact (f i)] :
-    UniversallySubmersive (Sigma.desc f) ↔ IsHCovering Y f :=
+theorem universallySubmersive_sigmaDesc_iff_isHCovering_of_isNoetherian {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian X] {I : Type v} [Finite I] [Small.{u} I] {Y : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, Y i ⟶ X)
+    [∀ i, AlgebraicGeometry.LocallyOfFiniteType (f i)] [∀ i, AlgebraicGeometry.QuasiCompact (f i)] :
+    UniversallySubmersive (Limits.Sigma.desc f) ↔ IsHCovering Y f :=
   ⟨isHCovering_of_universallySubmersive_of_isNoetherian f,
     universallySubmersive_sigmaDesc_of_isHCovering⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -36,11 +36,13 @@ killed by `r_M`, resp. of `N` whose image under `r_N` is in the range of `f'`, b
   `LinearMap.one_tmul_mkQ_eq_zero_of_liftBaseChange`: the two vanishing statements.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
 
 namespace Module
+open scoped _root_.Module
 
 variable {A : Type*} [CommRing A] {M : Type*} [AddCommGroup M] [Module A M]
 
@@ -81,6 +83,7 @@ theorem eq_zero_of_forall_one_tmul_eq_zero {K : Type*} (B : K → Type*) [∀ k,
 end Module
 
 namespace LinearMap
+open scoped _root_.LinearMap
 
 variable {A : Type*} [CommRing A] {B : Type*} [CommRing B] [Algebra A B]
   {M N : Type*} [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]
@@ -164,3 +167,4 @@ theorem one_tmul_mkQ_eq_zero_of_liftBaseChange {n : N} (hn : rN n ∈ LinearMap.
 end LinearMap
 
 end
+end Stacks

@@ -38,19 +38,21 @@ about the pure maps in either one can be read in the other.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section DerivedExternalTensor
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **`K ⊠ L` at the standard model is the exterior product of the Künneth formula for Ext**,
 `Lp^*K ⊗^𝐋 Lq^*L` on the fibre product with its two projections. -/
@@ -70,7 +72,7 @@ theorem derivedExternalTensorMapStd_eq_tensorMap
     {L L' : @DerivedCategory Y.Modules _ _ (HasDerivedCategory.standard _)}
     (u : K ⟶ K') (v : L ⟶ L') :
     derivedExternalTensorMapStd f g u v =
-      Stacks.Cohomology.DerivedKunnethExt.tensorMap (pullback f g).toRingedSpace
+      Stacks.Cohomology.DerivedKunnethExt.tensorMap (Limits.pullback f g).toRingedSpace
         ((Stacks.Cohomology.DerivedKunnethExt.derivedPullbackFunctor
           (pullback.fst f g).toLRSHom.toShHom).map u)
         ((Stacks.Cohomology.DerivedKunnethExt.derivedPullbackFunctor
@@ -83,15 +85,15 @@ namespace DiagonalResolution
 
 attribute [local instance] CategoryTheory.Linear.fullSubcategory
 
-variable {k : Type u} [CommRing k] {X Y : Scheme.{u}} {f : X ⟶ Spec (.of k)}
-  (R : DiagonalResolution f) (g : Y ⟶ Spec (.of k)) (F : perfectDerived X ⥤ perfectDerived Y)
+variable {k : Type u} [CommRing k] {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ AlgebraicGeometry.Spec (.of k)}
+  (R : DiagonalResolution f) (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (F : perfectDerived X ⥤ perfectDerived Y)
 
 /-- The standard-model pairing of Tag 0G0A on a generator `(a, c)`, in the vocabulary of the
 Künneth formula for Ext: the tensor product at `X ×_k Y` of the pullbacks of `single(a)` and of
 `c` along the two projections. -/
 theorem transformedImagePairingStd_of_eq_tensorMap {i j : ℕ} (p : R.ImagePairStd F i j) :
     R.transformedImagePairingStd g F i j (FreeAddCommGroup.of p) =
-      Stacks.Cohomology.DerivedKunnethExt.tensorMap (pullback f g).toRingedSpace
+      Stacks.Cohomology.DerivedKunnethExt.tensorMap (Limits.pullback f g).toRingedSpace
         ((Stacks.Cohomology.DerivedKunnethExt.derivedPullbackFunctor
           (pullback.fst f g).toLRSHom.toShHom).map
             ((@DerivedCategory.singleFunctor X.Modules _ _ (HasDerivedCategory.standard _) 0).map
@@ -105,3 +107,4 @@ end DiagonalResolution
 end AlgebraicGeometry
 
 end
+end Stacks

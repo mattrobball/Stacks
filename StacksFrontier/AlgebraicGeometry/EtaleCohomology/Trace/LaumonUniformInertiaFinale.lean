@@ -112,7 +112,7 @@ variable {k : Type u} [Field k] [Fintype k] {R : Type u} [CommRing R] [Algebra k
 /-- **A point of the Artin–Schreier cover over the geometric generic point induces on `R` the
 canonical map `R → κ(η) → Ω`.** -/
 theorem fiberRingHom_algebraMap_genericPoint {g : R}
-    (p : (finiteEtaleFiberFunctor ((algebraicClosureGeometricPoint
+    (p : (AlgebraicGeometry.finiteEtaleFiberFunctor ((AlgebraicGeometry.algebraicClosureGeometricPoint
       ((Spec (.of R)).residueField (genericPoint (Spec (.of R)))) Ω).map
         ((Spec (.of R)).fromSpecResidueField (genericPoint (Spec (.of R)))))).obj (cover k R g))
     (r : R) :
@@ -121,8 +121,8 @@ theorem fiberRingHom_algebraMap_genericPoint {g : R}
         (((Scheme.ΓSpecIso (.of R)).inv ≫
           (Spec (.of R)).Γevaluation (genericPoint (Spec (.of R)))).hom r) := by
   rw [fiberRingHom_algebraMap_eq]
-  let := specResidueFieldAlgebra (.of R) (genericPoint (Spec (.of R)))
-  have h : Spec.preimage (GeometricPoint.map (algebraicClosureGeometricPoint
+  let := AlgebraicGeometry.specResidueFieldAlgebra (.of R) (genericPoint (Spec (.of R)))
+  have h : Spec.preimage (AlgebraicGeometry.GeometricPoint.map (AlgebraicGeometry.algebraicClosureGeometricPoint
       ((Spec (.of R)).residueField (genericPoint (Spec (.of R)))) Ω)
         ((Spec (.of R)).fromSpecResidueField (genericPoint (Spec (.of R))))).hom =
       CommRingCat.ofHom (algebraMap R ((Spec (.of R)).residueField (genericPoint (Spec (.of R))))) ≫
@@ -137,7 +137,7 @@ theorem fiberRingHom_algebraMap_genericPoint {g : R}
         ((Spec (.of R)).residueField (genericPoint (Spec (.of R))))) ≫
           CommRingCat.ofHom (algebraMap
             ((Spec (.of R)).residueField (genericPoint (Spec (.of R)))) Ω))
-    rw [Spec.map_comp, fromSpecResidueField_eq_specMap]
+    rw [Spec.map_comp, AlgebraicGeometry.fromSpecResidueField_eq_specMap]
   rw [h]
   rfl
 

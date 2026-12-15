@@ -192,15 +192,15 @@ namespace AlgebraicGeometry.RingedToposHom
 
 universe v u u'
 
-variable {X : RingedSite.{u, v, v}} {Y : RingedSite.{u', v, v}} [EssentiallySmall.{v} X.C]
-  [EssentiallySmall.{v} Y.C] (f : RingedToposHom X Y) (G : Y.Topos)
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, v}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v, v}} [EssentiallySmall.{v} X.C]
+  [EssentiallySmall.{v} Y.C] (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) (G : Y.Topos)
 
-attribute [local implicit_reducible] AlgebraicGeometry.RingedToposHom.localizedToposMorphism
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.RingedToposHom.localizedToposMorphism
 
 /-- The components of Stacks 04IF's inverse-image square: the comparison is the slice-level square
 of Stacks 04H1 conjugated by the two identifications of the inverse images of the localization
 morphisms with `toOver`, and by the unit of the equivalence with the slice topos. -/
-theorem inverseImageCompLocalizationIso_inv_app (W : Y.Topos) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.inverseImageCompLocalizationIso_inv_app (W : Y.Topos) :
     (f.inverseImageCompLocalizationIso G).inv.app W =
       (X.localizationEquivalence (f.toToposHom.inverseImage.obj G)).inverse.map
           ((f.toToposHom.over G).inverseImage.map ((Y.localizationInverseImageIso G).hom.app W)) ≫
@@ -213,7 +213,7 @@ theorem inverseImageCompLocalizationIso_inv_app (W : Y.Topos) :
               ((X.sheafLocalizationMorphism
                   (f.toToposHom.inverseImage.obj G)).toToposHom.inverseImage.obj
                 (f.toToposHom.inverseImage.obj W)) := by
-  simp only [AlgebraicGeometry.RingedToposHom.inverseImageCompLocalizationIso, Iso.trans_inv,
+  simp only [Stacks.AlgebraicGeometry.RingedToposHom.inverseImageCompLocalizationIso, Iso.trans_inv,
     Iso.symm_inv, NatTrans.comp_app, Functor.isoWhiskerRight_inv, Functor.isoWhiskerLeft_inv,
     Functor.whiskerRight_app, Functor.whiskerLeft_app, Functor.rightUnitor_hom_app,
     Functor.comp_obj, Category.assoc]
@@ -225,16 +225,16 @@ across the two vertical adjunctions `f⁻¹ ⊣ f_*` and `(f')⁻¹ ⊣ (f')_*` 
 This is the slice-level identity `MorphismOfTopoi.mateEquiv_inverseImageCompToOverIso_inv` of
 Stacks 04H1 transported along the two identifications of the localizations with their slice
 topoi. -/
-theorem mateEquiv_inverseImageCompLocalizationIso_inv :
-    mateEquiv f.toToposHom.adj (localizedToposMorphism f G).adj
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.mateEquiv_inverseImageCompLocalizationIso_inv :
+    mateEquiv f.toToposHom.adj (Stacks.AlgebraicGeometry.RingedToposHom.localizedToposMorphism f G).adj
         (TwoSquare.mk (Y.sheafLocalizationMorphism G).toToposHom.inverseImage
-          f.toToposHom.inverseImage (localizedToposMorphism f G).inverseImage
+          f.toToposHom.inverseImage (Stacks.AlgebraicGeometry.RingedToposHom.localizedToposMorphism f G).inverseImage
           (X.sheafLocalizationMorphism (f.toToposHom.inverseImage.obj G)).toToposHom.inverseImage
           (f.inverseImageCompLocalizationIso G).inv) =
       TwoSquare.mk f.toToposHom.pushforward
         (X.sheafLocalizationMorphism (f.toToposHom.inverseImage.obj G)).toToposHom.inverseImage
         (Y.sheafLocalizationMorphism G).toToposHom.inverseImage
-        (localizedToposMorphism f G).pushforward (f.localizationCompPushforwardIso G).inv :=
+        (Stacks.AlgebraicGeometry.RingedToposHom.localizedToposMorphism f G).pushforward (f.localizationCompPushforwardIso G).inv :=
   Stacks.CategoryTheory.mateEquiv_transport f.toToposHom.adj (f.toToposHom.over G).adj
     (Y.localizationEquivalence G) (X.localizationEquivalence (f.toToposHom.inverseImage.obj G))
     (Y.localizationInverseImageIso G)
@@ -247,32 +247,32 @@ theorem mateEquiv_inverseImageCompLocalizationIso_inv :
     (f.inverseImageCompLocalizationIso_inv_app G) (f.localizationCompPushforwardIso_inv_app G)
 
 /-- The structure map of the localized morphism of Stacks 04IF, unfolded into its four factors. -/
-theorem localized_fSharp_eq :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.localized_fSharp_eq :
     (f.localized G).fSharp =
       (Y.localizationInverseImageCommRingIso G).inv ≫
         (inverseImageCommRingFunctor.{v, v, v, max u' v, v, u'}
           (Y.sheafLocalizationMorphism G).toToposHom).map f.fSharp ≫
         (f.localizedPushforwardCommRingIso G).inv.app X.O ≫
         (pushforwardCommRingFunctor.{v, v, v, max u v, v, max u' v}
-          (localizedToposMorphism f G)).map
+          (Stacks.AlgebraicGeometry.RingedToposHom.localizedToposMorphism f G)).map
           (X.localizationInverseImageCommRingIso (f.toToposHom.inverseImage.obj G)).hom :=
   rfl
 
 /-- The last two factors of the structure map of the localized morphism of Stacks 04IF, on
 underlying sheaves of sets: the ring-level pushforward square followed by the identification of
 the localized structure sheaf, which is the identity there. -/
-theorem localized_fSharp_forget_last :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.localized_fSharp_forget_last :
     (Y.localizedRingedTopos G).forgetRing.map
       ((f.localizedPushforwardCommRingIso G).inv.app X.O ≫
         (pushforwardCommRingFunctor.{v, v, v, max u v, v, max u' v}
-          (localizedToposMorphism f G)).map
+          (Stacks.AlgebraicGeometry.RingedToposHom.localizedToposMorphism f G)).map
           (X.localizationInverseImageCommRingIso (f.toToposHom.inverseImage.obj G)).hom) =
       (f.localizationCompPushforwardIso G).inv.app (X.forgetRing.obj X.O) := by
   have e3 := f.localizedPushforwardCommRingIso_inv_forget G
   have e4 : (sheafCompose (Y.localizedRingedTopos G).J (forget CommRingCat.{v})).map
-      ((pushforwardCommRingFunctor.{v, v, v, max u v, v, max u' v} (localizedToposMorphism f G)).map
+      ((pushforwardCommRingFunctor.{v, v, v, max u v, v, max u' v} (Stacks.AlgebraicGeometry.RingedToposHom.localizedToposMorphism f G)).map
         (X.localizationInverseImageCommRingIso (f.toToposHom.inverseImage.obj G)).hom) =
-      (localizedToposMorphism f G).pushforward.map
+      (Stacks.AlgebraicGeometry.RingedToposHom.localizedToposMorphism f G).pushforward.map
         ((sheafCompose (X.localizedRingedTopos (f.toToposHom.inverseImage.obj G)).J
             (forget CommRingCat.{v})).map
           (X.localizationInverseImageCommRingIso (f.toToposHom.inverseImage.obj G)).hom) :=
@@ -284,24 +284,24 @@ theorem localized_fSharp_forget_last :
       (X.localizationInverseImageCommRingIso (f.toToposHom.inverseImage.obj G)).hom =
       𝟙 ((X.sheafLocalizationMorphism (f.toToposHom.inverseImage.obj G)).toToposHom.inverseImage.obj
         (X.forgetRing.obj X.O)) := rfl
-  have hC := e4.trans ((congrArg (localizedToposMorphism f G).pushforward.map hone).trans
-    ((localizedToposMorphism f G).pushforward.map_id _))
+  have hC := e4.trans ((congrArg (Stacks.AlgebraicGeometry.RingedToposHom.localizedToposMorphism f G).pushforward.map hone).trans
+    ((Stacks.AlgebraicGeometry.RingedToposHom.localizedToposMorphism f G).pushforward.map_id _))
   exact ((sheafCompose (Y.localizedRingedTopos G).J (forget CommRingCat.{v})).map_comp _ _).trans
     ((congrArg₂ (· ≫ ·) e3 hC).trans
-      (Category.comp_id (Y := (localizedToposMorphism f G).pushforward.obj
+      (Category.comp_id (Y := (Stacks.AlgebraicGeometry.RingedToposHom.localizedToposMorphism f G).pushforward.obj
         ((X.sheafLocalizationMorphism (f.toToposHom.inverseImage.obj G)).toToposHom.inverseImage.obj
           (X.forgetRing.obj X.O)))
         ((f.localizationCompPushforwardIso G).inv.app (X.forgetRing.obj X.O))))
 
 /-- The last three factors of the structure map of the localized morphism of Stacks 04IF, on
 underlying sheaves of sets. -/
-theorem localized_fSharp_forget_tail :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.localized_fSharp_forget_tail :
     (Y.localizedRingedTopos G).forgetRing.map
       ((inverseImageCommRingFunctor.{v, v, v, max u' v, v, u'}
           (Y.sheafLocalizationMorphism G).toToposHom).map f.fSharp ≫
         (f.localizedPushforwardCommRingIso G).inv.app X.O ≫
         (pushforwardCommRingFunctor.{v, v, v, max u v, v, max u' v}
-          (localizedToposMorphism f G)).map
+          (Stacks.AlgebraicGeometry.RingedToposHom.localizedToposMorphism f G)).map
           (X.localizationInverseImageCommRingIso (f.toToposHom.inverseImage.obj G)).hom) =
       (Y.sheafLocalizationMorphism G).toToposHom.inverseImage.map (Y.forgetRing.map f.fSharp) ≫
         (f.localizationCompPushforwardIso G).inv.app (X.forgetRing.obj X.O) :=

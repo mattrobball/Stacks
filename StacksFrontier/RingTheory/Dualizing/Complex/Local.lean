@@ -53,6 +53,7 @@ self-equivalence is `A`-linear is represented by `Functor.Linear A F.functor`.
 
 @[expose] public section
 
+namespace Stacks
 namespace Dualizing
 
 section FiniteLengthAutoequivalence
@@ -897,3 +898,4 @@ theorem linearEquivalenceFiniteLengthIsoIdentity
 end FiniteLengthAutoequivalence
 
 end Dualizing
+end Stacks

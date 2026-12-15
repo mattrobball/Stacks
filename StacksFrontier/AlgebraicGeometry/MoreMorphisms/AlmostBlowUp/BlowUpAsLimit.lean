@@ -50,15 +50,17 @@ complement of `E`.
 * [Stacks Project, Tag 0EV6](https://stacks.math.columbia.edu/tag/0EV6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Flatness
+open _root_.CategoryTheory CategoryTheory.Limits Stacks.Flatness
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X X' : Scheme.{u}} (I : X.IdealSheafData) (b : X' ⟶ X)
+variable {X X' : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (b : X' ⟶ X)
 
 /-- The ideal sheaf of sections of `𝒪_{X'}` supported on the exceptional subscheme of an almost
 blowup square. By the definition of an almost blowup square the closed subscheme it cuts out is
@@ -118,10 +120,10 @@ public theorem exists_isLimit_blowUpCone [CompactSpace X] [QuasiSeparatedSpace X
       i ≫ (almostBlowUpIdeal I b).subschemeι ≫ b = blowUpToBase I ∧
       Nonempty (IsLimit (blowUpCone I b i)) := by
   obtain ⟨e⟩ := h.blowUp
-  have : QuasiCompact b := h.finitePresentation.quasiCompact
-  have : QuasiSeparated b := h.finitePresentation.quasiSeparated
-  have : CompactSpace X' := (quasiCompact_iff_compactSpace b).mp inferInstance
-  have : QuasiSeparatedSpace X' := quasiSeparatedSpace_of_quasiSeparated b
+  have : AlgebraicGeometry.QuasiCompact b := h.finitePresentation.quasiCompact
+  have : AlgebraicGeometry.QuasiSeparated b := h.finitePresentation.quasiSeparated
+  have : CompactSpace X' := (AlgebraicGeometry.quasiCompact_iff_compactSpace b).mp inferInstance
+  have : QuasiSeparatedSpace X' := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated b
   have hi : IsIso e.inv.left := (Over.forget X).map_isIso e.inv
   exact ⟨e.inv.left, hi, Over.w e.inv, ⟨isLimitBlowUpCone I b e.inv.left⟩⟩
 
@@ -143,7 +145,7 @@ public theorem isFiltered_and_exists_isLimit_blowUpCone [CompactSpace X] [QuasiS
         Nonempty (IsLimit (blowUpCone I b i)) ∧
         Nonempty (IsLimit ((Over.forget X').mapCone (blowUpCone I b i))) := by
   have hF := finitePresentationSubscheme_isFiltered (almostBlowUpIdeal I b)
-  have : IsConnected (FinitePresentationSubscheme (almostBlowUpIdeal I b))ᵒᵖ :=
+  have : CategoryTheory.IsConnected (FinitePresentationSubscheme (almostBlowUpIdeal I b))ᵒᵖ :=
     have := IsFiltered.isConnected (FinitePresentationSubscheme (almostBlowUpIdeal I b))
     isConnected_op
   obtain ⟨i, hi, hb, ⟨hl⟩⟩ := exists_isLimit_blowUpCone I b h
@@ -152,3 +154,4 @@ public theorem isFiltered_and_exists_isLimit_blowUpCone [CompactSpace X] [QuasiS
 end AlgebraicGeometry
 
 end
+end Stacks

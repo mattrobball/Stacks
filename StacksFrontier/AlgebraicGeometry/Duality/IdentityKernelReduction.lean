@@ -54,7 +54,7 @@ statement in the category that `Φ_K` and the diagonal kernel of
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
@@ -70,11 +70,11 @@ quasi-compact and locally of finite type over `Spec k`, hence Noetherian, and `p
 quasi-compact and locally of finite type by base change. -/
 theorem isNoetherian_pullback_self {k : Type u} [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] :
-    IsNoetherian (Limits.pullback f f : Scheme.{u}) :=
-  have : IsNoetherian (Spec (CommRingCat.of k)) :=
+    AlgebraicGeometry.IsNoetherian (Limits.pullback f f : Scheme.{u}) :=
+  have : AlgebraicGeometry.IsNoetherian (Spec (CommRingCat.of k)) :=
     isNoetherian_Spec.mpr (inferInstanceAs (IsNoetherianRing k))
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
-  isNoetherian_of_locallyOfFiniteType (Limits.pullback.snd f f)
+  have : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
+  AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType (Limits.pullback.snd f f)
 
 /-- **The cohomology sheaves of a perfect object of `D(𝒪_{X ×_k X})` are coherent**, by
 [Stacks, Tag 0FXU] on the Noetherian scheme `X ×_k X`.  This is what lets [Stacks, Tag 0FZ0] be
@@ -83,7 +83,7 @@ theorem isCoherent_homology_of_perfectDerivedObjects {k : Type u} [Field k] {X :
     (f : X ⟶ Spec (.of k)) [IsProper f]
     (K : DerivedCategory (Limits.pullback f f).Modules)
     (hK : perfectDerivedObjects (Limits.pullback f f) K) (i : ℤ) :
-    ((DerivedCategory.homologyFunctor (Limits.pullback f f).Modules i).obj K).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (Limits.pullback f f).Modules i).obj K)) :=
   have := isNoetherian_pullback_self f
   (Stacks.AlgebraicGeometry.PerfectCohomology.isBoundedCoherent_of_isPerfect
     (Limits.pullback f f) K hK).2 i
@@ -100,17 +100,17 @@ which this statement takes as the hypothesis `hvan`, is the computation of
 because it is one of [Stacks, Tag 0FZ0] and the library does not derive it from smoothness and
 properness over a field. -/
 theorem isZero_homology_of_forall_externalTensorProduct_hom_eq_zero {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [HasResolutionProperty X]
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [AlgebraicGeometry.HasResolutionProperty X]
     (K : DerivedCategory (Limits.pullback f f).Modules)
     (hK : perfectDerivedObjects (Limits.pullback f f) K) (i : ℤ)
     (hvan : ∀ E G : X.Modules,
-      SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) E →
-        SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) G →
-          ∀ q : externalTensorProduct f f E G ⟶
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) E →
+        AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) G →
+          ∀ q : AlgebraicGeometry.externalTensorProduct f f E G ⟶
             (DerivedCategory.homologyFunctor (Limits.pullback f f).Modules i).obj K, q = 0) :
     IsZero ((DerivedCategory.homologyFunctor (Limits.pullback f f).Modules i).obj K) :=
   have := isCoherent_homology_of_perfectDerivedObjects f K hK i
-  isZero_of_forall_externalTensorProduct_hom_eq_zero k f f _ hvan
+  AlgebraicGeometry.isZero_of_forall_externalTensorProduct_hom_eq_zero k f f _ hvan
 
 /-- **Steps 1 and 2 of the proof of [Stacks, Tag 0G0E], reduced to the cohomological
 computation.**  A perfect `K` on `X ×_k X` whose cohomology sheaf in every nonzero degree
@@ -122,13 +122,13 @@ the group `H^i(X × X, K ⊗^𝐋 (ℰ ⊠ 𝒢))` is `H^i(X, ℰ ⊗ 𝒢)`, wh
 suitable `ℰ` and `𝒢`.  That computation is the one piece of steps 1 and 2 not proved here; see
 the implementation notes of this file. -/
 theorem isGE_zero_and_isLE_zero_of_forall_externalTensorProduct_hom_eq_zero {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [HasResolutionProperty X]
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [AlgebraicGeometry.HasResolutionProperty X]
     (K : DerivedCategory (Limits.pullback f f).Modules)
     (hK : perfectDerivedObjects (Limits.pullback f f) K)
     (hvan : ∀ i : ℤ, i ≠ 0 → ∀ E G : X.Modules,
-      SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) E →
-        SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) G →
-          ∀ q : externalTensorProduct f f E G ⟶
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) E →
+        AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) G →
+          ∀ q : AlgebraicGeometry.externalTensorProduct f f E G ⟶
             (DerivedCategory.homologyFunctor (Limits.pullback f f).Modules i).obj K, q = 0) :
     K.IsGE 0 ∧ K.IsLE 0 :=
   ⟨(DerivedCategory.isGE_iff K 0).2 fun j hj =>

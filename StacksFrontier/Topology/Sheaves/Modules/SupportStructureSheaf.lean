@@ -25,6 +25,7 @@ the set of points `x` at which the stalk `O_x` is not the zero ring, that is, at
 
 @[expose] public section
 
+namespace Stacks
 /-- The stalk of the sheaf of commutative rings `F` at `x` is the zero ring, that is, `1 = 0` in
 it. -/
 def StalkIsZero {X : TopCat} (F : TopCat.Sheaf CommRingCat X) (x : X) : Prop :=
@@ -86,3 +87,4 @@ theorem isClosed_sheafRingSupport {X : TopCat} (F : TopCat.Sheaf CommRingCat X) 
     simp only [sheafRingSupport, Set.mem_compl_iff, Set.mem_ofPred_eq, not_not]
   rw [hcompl]
   exact isOpen_compl_sheafRingSupport F
+end Stacks

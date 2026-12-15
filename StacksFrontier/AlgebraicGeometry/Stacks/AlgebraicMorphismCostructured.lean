@@ -29,15 +29,17 @@ moduli description of its fibres, such as the one of Stacks 0D41.
 * [Stacks Project, Tag 0041](https://stacks.math.columbia.edu/tag/0041)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w vX uX vY uY vD uD
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The base change of a 1-morphism along a point is an algebraic stack if the arrows to the
 point form one.** Let `f : 𝒳 ⟶ 𝒴` be a 1-morphism of categories fibred in groupoids over the big
@@ -49,7 +51,7 @@ over the site is an algebraic stack and is equivalent to the category of arrows
 theorem isAlgebraicStack_twoFibreProduct_of_costructuredArrow
     {𝒳 : BasedCategory.{vX, uX} (BigFppfOver B S hS)}
     {𝒴 : BasedCategory.{vY, uY} (BigFppfOver B S hS)}
-    (h𝒳 : 𝒳.p.IsFiberedInGroupoids) (h𝒴 : 𝒴.p.IsFiberedInGroupoids) (f : 𝒳 ⥤ᵇ 𝒴)
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p)) (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p)) (f : 𝒳 ⥤ᵇ 𝒴)
     (U : BigFppfOver B S hS) (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.obj)
     (hy : y ⋙ 𝒴.p = Over.map U.hom) {𝒟 : Type uD} [Category.{vD} 𝒟]
     (p𝒟 : 𝒟 ⥤ BigFppfOver B S hS)
@@ -57,15 +59,15 @@ theorem isAlgebraicStack_twoFibreProduct_of_costructuredArrow
     (hEp : E ⋙ CostructuredArrow.proj f.toFunctor (y.obj (Over.mk (𝟙 _))) ⋙ 𝒳.p = p𝒟)
     (h : IsAlgebraicStack.{u, w} B S hS (BasedCategory.ofFunctor p𝒟)) :
     IsAlgebraicStack.{u, w} B S hS (BasedCategory.ofFunctor
-      (TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.p 𝒴.p y f.toFunctor)) := by
-  let K := TwoFibreProductOver.TerminalArrow.ofCostructuredArrowFunctor (𝒞 := B.Schemes) f.w hy h𝒴
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.p 𝒴.p y f.toFunctor)) := by
+  let K := CategoryTheory.TwoFibreProductOver.TerminalArrow.ofCostructuredArrowFunctor (𝒞 := B.Schemes) f.w hy h𝒴
   have : K.IsEquivalence :=
-    TwoFibreProductOver.TerminalArrow.isEquivalence_ofCostructuredArrowFunctor f.w hy h𝒴 h𝒳
-  have hT := TwoFibreProductOver.isFiberedInGroupoids (Over.map U.hom) 𝒳.p 𝒴.p y f.toFunctor
-    (Functor.IsFiberedInGroupoids.over_map U.hom) h𝒳 h𝒴 hy f.w
-  have hcomp : (E ⋙ K) ⋙ TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.p 𝒴.p y
+    CategoryTheory.TwoFibreProductOver.TerminalArrow.isEquivalence_ofCostructuredArrowFunctor f.w hy h𝒴 h𝒳
+  have hT := CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids (Over.map U.hom) 𝒳.p 𝒴.p y f.toFunctor
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_map U.hom) h𝒳 h𝒴 hy f.w
+  have hcomp : (E ⋙ K) ⋙ CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.p 𝒴.p y
       f.toFunctor = p𝒟 := by
-    rw [Functor.assoc, TwoFibreProductOver.TerminalArrow.ofCostructuredArrowFunctor_comp, hEp]
+    rw [Functor.assoc, CategoryTheory.TwoFibreProductOver.TerminalArrow.ofCostructuredArrowFunctor_comp, hEp]
   obtain ⟨e⟩ := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence h.1 hT (E ⋙ K)
     hcomp (Functor.isEquivalence_trans E K)
   exact isAlgebraicStack_of_equivalenceOver B S hS e h
@@ -73,3 +75,4 @@ theorem isAlgebraicStack_twoFibreProduct_of_costructuredArrow
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

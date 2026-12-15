@@ -88,7 +88,7 @@ sections because precomposition with a fixed map is natural in the open
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry
 open Stacks.Immersion
 
@@ -167,9 +167,9 @@ it back along `a`. -/
 def pullbackCotangentSheafIsoOfBase (sq : IsPullback j h h' k) (a : X ⟶ Y) :
     Stacks.Smooth.pullbackCotangentSheaf (j ≫ h') a ≅ Stacks.Smooth.pullbackCotangentSheaf h a :=
   (Scheme.Modules.pullback a).mapIso
-    ((Scheme.Hom.cotangentSheafIso (j ≫ h')).symm ≪≫
-      Scheme.Hom.relativeDifferentialsIsoOfEq (j ≫ h') h k sq.w ≪≫
-      Scheme.Hom.cotangentSheafIso h)
+    ((AlgebraicGeometry.Scheme.Hom.cotangentSheafIso (j ≫ h')).symm ≪≫
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialsIsoOfEq (j ≫ h') h k sq.w ≪≫
+      AlgebraicGeometry.Scheme.Hom.cotangentSheafIso h)
 
 section HomSectionsTransport
 

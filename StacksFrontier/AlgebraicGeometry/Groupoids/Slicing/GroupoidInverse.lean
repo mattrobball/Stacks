@@ -40,7 +40,7 @@ namespace AlgebraicGeometry
 
 /-- Composing the inverse with the identity arrow of the arrow scheme gives the identity at the
 source. -/
-private theorem compose_inverse_id_eq {S : Scheme.{u}} (G : GroupoidScheme S)
+private theorem _root_.Stacks.AlgebraicGeometry.compose_inverse_id_eq {S : Scheme.{u}} (G : GroupoidScheme S)
     (w : G.inverse ≫ G.source = (𝟙 G.arrows) ≫ G.target) :
     G.compose G.inverse (𝟙 G.arrows) w = G.source ≫ G.identity := by
   change pullback.lift G.inverse (𝟙 G.arrows) w ≫ G.comp = _
@@ -48,7 +48,7 @@ private theorem compose_inverse_id_eq {S : Scheme.{u}} (G : GroupoidScheme S)
     G.left_inverse G.arrows (𝟙 G.arrows) G.source_inverse
 
 /-- The inverse morphism of a groupoid scheme is an involution of its arrow scheme. -/
-theorem groupoidInverse_involutive {S : Scheme.{u}} (G : GroupoidScheme S) :
+theorem _root_.Stacks.AlgebraicGeometry.groupoidInverse_involutive {S : Scheme.{u}} (G : GroupoidScheme S) :
     G.inverse ≫ G.inverse = 𝟙 G.arrows := by
   let x : G.Evaluation G.arrows := G.source
   let y : G.Evaluation G.arrows := G.target
@@ -62,7 +62,7 @@ theorem groupoidInverse_involutive {S : Scheme.{u}} (G : GroupoidScheme S) :
     change G.compose ((𝟙 G.arrows) ≫ G.inverse) (𝟙 G.arrows) _ =
       G.source ≫ G.identity
     simpa only [Category.id_comp] using
-      compose_inverse_id_eq G (by rw [Category.id_comp, G.source_inverse])
+      Stacks.AlgebraicGeometry.compose_inverse_id_eq G (by rw [Category.id_comp, G.source_inverse])
   have hq'q : q' ≫ q = 𝟙 x := by
     apply GroupoidScheme.EvaluationHom.ext
     change pullback.lift G.inverse (G.inverse ≫ G.inverse) _ ≫ G.comp =
@@ -75,14 +75,14 @@ theorem groupoidInverse_involutive {S : Scheme.{u}} (G : GroupoidScheme S) :
   simp
 
 /-- The inverse morphism of a groupoid scheme is an isomorphism of the underlying schemes. -/
-theorem groupoidInverse_left_isIso {S : Scheme.{u}} (G : GroupoidScheme S) :
+theorem _root_.Stacks.AlgebraicGeometry.groupoidInverse_left_isIso {S : Scheme.{u}} (G : GroupoidScheme S) :
     IsIso G.inverse.left := by
-  have h := congrArg Over.Hom.left (groupoidInverse_involutive G)
+  have h := congrArg Over.Hom.left (Stacks.AlgebraicGeometry.groupoidInverse_involutive G)
   exact ⟨⟨G.inverse.left, h, h⟩⟩
 
 /-- A morphism of groupoid schemes intertwines the inverse morphisms of its source and
 target. -/
-theorem groupoidHom_map_inverse {S : Scheme.{u}} {G₁ G₂ : GroupoidScheme S}
+theorem _root_.Stacks.AlgebraicGeometry.groupoidHom_map_inverse {S : Scheme.{u}} {G₁ G₂ : GroupoidScheme S}
     (F : GroupoidScheme.Hom G₁ G₂) :
     F.mapArrows ≫ G₂.inverse = G₁.inverse ≫ F.mapArrows := by
   have wsrc : G₁.inverse ≫ G₁.source = (𝟙 G₁.arrows) ≫ G₁.target := by
@@ -102,7 +102,7 @@ theorem groupoidHom_map_inverse {S : Scheme.{u}} {G₁ G₂ : GroupoidScheme S}
     change G₂.compose (G₁.inverse ≫ F.mapArrows) ((𝟙 G₁.arrows) ≫ F.mapArrows) w' =
       (G₁.source ≫ F.mapObjects) ≫ G₂.identity
     rw [← F.map_comp G₁.arrows G₁.inverse (𝟙 G₁.arrows) wsrc w',
-      compose_inverse_id_eq G₁ wsrc, Category.assoc, ← F.map_identity, Category.assoc]
+      Stacks.AlgebraicGeometry.compose_inverse_id_eq G₁ wsrc, Category.assoc, ← F.map_identity, Category.assoc]
   have harrow : (CategoryTheory.inv u).arrow = F.mapArrows ≫ G₂.inverse := by
     rw [← Groupoid.inv_eq_inv]
     rfl

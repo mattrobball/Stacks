@@ -21,8 +21,8 @@ cohomology, compatibly with restriction maps.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -138,8 +138,8 @@ theorem CurveStatements.of_retract {k : Type u} [Field k] {X : Scheme.{u}}
     (s : A ⟶ M) (r : M ⟶ A) (hsr : s ≫ r = 𝟙 A) {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓA : ℓ • 𝟙 A = 0)
     (hℓM : ℓ • 𝟙 M = 0) (hcM : IsConstructibleOnEveryBigSite M)
     (h : CurveStatements.{u, 0, u + 1} π M) : CurveStatements.{u, 0, u + 1} π A :=
-  let B := BigEtaleSite.containing X
-  have hX : B.Contains X := BigEtaleSite.contains_containing X
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  have hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
   CurveStatements.of_retract_of_finite s r hsr hℓ hℓA hℓM
     (fun ht ↦ h.finite_of_isPrimeToCharacteristicTorsion B hX (hcM B hX) ht)
     (fun hπ ↦ h.finite_of_isProper B hX hπ (hcM B hX)) h

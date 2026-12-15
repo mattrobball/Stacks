@@ -76,7 +76,7 @@ cancellation of one composition isomorphism against its inverse.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory
-open RingedSpaceModuleAdjunction Stacks.DerivedPullback.Composition
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DerivedPullback.Composition
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedPushforwardAssociativity
 

@@ -76,15 +76,17 @@ only make by unfolding `AlgebraicGeometry.Space.modulePullback`.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : AlgebraicSpaces B S hS} {G G' : GroupoidInAlgebraicSpaces B S hS A}
 
 namespace GroupoidInAlgebraicSpaces
@@ -347,7 +349,7 @@ theorem isIso_groupoidTargetBaseChange_app (hqc : IsQuasiCompact B S hS φ.objec
     (hqs : IsQuasiSeparated B S hS φ.objectsMap.hom)
     (hpb : IsPullback φ.arrowsMap G.target G'.target φ.objectsMap)
     (htflat : IsFlat B S hS G'.target.hom)
-    (F : Modules.{u, u} B S hS G.objects.obj G.objects.property) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS G.objects.obj G.objects.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     IsIso (moduleBaseChangeApp φ.objectsMap φ.arrowsMap φ.arrowsMap_comp_target.symm F) :=
   flatBaseChangeZero B S hS φ.objectsMap hqc hqs G'.target φ.arrowsMap G.target
     φ.arrowsMap_comp_target.symm hpb.flip htflat F hF
@@ -360,7 +362,7 @@ theorem isIso_groupoidSourceBaseChange_app (hqc : IsQuasiCompact B S hS φ.objec
     (hqs : IsQuasiSeparated B S hS φ.objectsMap.hom)
     (hpb : IsPullback φ.arrowsMap G.target G'.target φ.objectsMap)
     (hsflat : IsFlat B S hS G'.source.hom)
-    (F : Modules.{u, u} B S hS G.objects.obj G.objects.property) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS G.objects.obj G.objects.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     IsIso (moduleBaseChangeApp φ.objectsMap φ.arrowsMap φ.arrowsMap_comp_source.symm F) :=
   flatBaseChangeZero B S hS φ.objectsMap hqc hqs G'.source φ.arrowsMap G.source
     φ.arrowsMap_comp_source.symm (φ.isPullback_arrowsMap_source hpb).flip hsflat F hF
@@ -378,7 +380,7 @@ variable (φ : Hom G G')
 /-- **The base change isomorphism `(s')^*f_*ℱ ≅ f_*s^*ℱ`** of the square of a morphism of
 groupoids over the source morphisms, at a quasi-coherent module. -/
 def groupoidSourceBaseChangeIso (F : Modules.{u, u} B S hS G.objects.obj G.objects.property)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     (modulePullback B S hS G'.source).obj ((modulePushforward B S hS φ.objectsMap).obj F) ≅
       (modulePushforward B S hS φ.arrowsMap).obj ((modulePullback B S hS G.source).obj F) :=
   @asIso _ _ _ _ (moduleBaseChangeApp φ.objectsMap φ.arrowsMap φ.arrowsMap_comp_source.symm F)
@@ -386,7 +388,7 @@ def groupoidSourceBaseChangeIso (F : Modules.{u, u} B S hS G.objects.obj G.objec
 
 /-- The base change isomorphism of the source square is the base change map. -/
 theorem groupoidSourceBaseChangeIso_hom (F : Modules.{u, u} B S hS G.objects.obj G.objects.property)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     (groupoidSourceBaseChangeIso B S hS φ hqc hqs hpb hsflat F hF).hom =
       moduleBaseChangeApp φ.objectsMap φ.arrowsMap φ.arrowsMap_comp_source.symm F :=
   @asIso_hom _ _ _ _ _ (isIso_groupoidSourceBaseChange_app B S hS φ hqc hqs hpb hsflat F hF)
@@ -398,7 +400,7 @@ source morphisms:  it is a morphism `(t')^*f_*ℱ ⟶ (s')^*f_*ℱ`, and not mer
 two direct images over the arrow space, exactly because the base change map of the source square
 is invertible. -/
 def groupoidModulePushforwardTransition
-    (F : Modules.{u, u} B S hS G.objects.obj G.objects.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS G.objects.obj G.objects.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (α : (modulePullback B S hS G.target).obj F ⟶ (modulePullback B S hS G.source).obj F) :
     (modulePullback B S hS G'.target).obj ((modulePushforward B S hS φ.objectsMap).obj F) ⟶
       (modulePullback B S hS G'.source).obj ((modulePushforward B S hS φ.objectsMap).obj F) :=
@@ -408,7 +410,7 @@ def groupoidModulePushforwardTransition
 /-- The transition morphism of the direct image is the transport of the given transition
 morphism through the two base change maps.  This is its definition, read as an equation. -/
 theorem groupoidModulePushforwardTransition_eq
-    (F : Modules.{u, u} B S hS G.objects.obj G.objects.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS G.objects.obj G.objects.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (α : (modulePullback B S hS G.target).obj F ⟶ (modulePullback B S hS G.source).obj F) :
     groupoidModulePushforwardTransition B S hS φ hqc hqs hpb hsflat F hF α =
       baseChangeTransition φ.objectsMap φ.arrowsMap φ.arrowsMap_comp_target.symm F α
@@ -419,7 +421,7 @@ theorem groupoidModulePushforwardTransition_eq
 base change map of the source square it is the direct image of the given transition morphism
 after the base change map of the target square. -/
 theorem groupoidModulePushforwardTransition_comp_baseChange
-    (F : Modules.{u, u} B S hS G.objects.obj G.objects.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS G.objects.obj G.objects.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (α : (modulePullback B S hS G.target).obj F ⟶ (modulePullback B S hS G.source).obj F) :
     groupoidModulePushforwardTransition B S hS φ hqc hqs hpb hsflat F hF α ≫
         moduleBaseChangeApp φ.objectsMap φ.arrowsMap φ.arrowsMap_comp_source.symm F =
@@ -435,7 +437,7 @@ transition morphism is:  it is a composite of three isomorphisms.  For a quasi-c
 on a groupoid in algebraic spaces the given transition morphism is invertible by
 **Stacks 077W**. -/
 theorem isIso_groupoidModulePushforwardTransition (htflat : IsFlat B S hS G'.target.hom)
-    (F : Modules.{u, u} B S hS G.objects.obj G.objects.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS G.objects.obj G.objects.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (α : (modulePullback B S hS G.target).obj F ⟶ (modulePullback B S hS G.source).obj F)
     (hα : IsIso α) :
     IsIso (groupoidModulePushforwardTransition B S hS φ hqc hqs hpb hsflat F hF α) := by
@@ -449,8 +451,8 @@ modules on the space of objects which intertwines two transition morphisms inter
 direct images;  this is the compatibility condition required of a morphism of quasi-coherent
 modules on the target groupoid. -/
 theorem groupoidModulePushforwardTransition_naturality
-    (F N : Modules.{u, u} B S hS G.objects.obj G.objects.property) (hF : F.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite)
+    (F N : Modules.{u, u} B S hS G.objects.obj G.objects.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (α : (modulePullback B S hS G.target).obj F ⟶ (modulePullback B S hS G.source).obj F)
     (β : (modulePullback B S hS G.target).obj N ⟶ (modulePullback B S hS G.source).obj N)
     (ψ : F ⟶ N)
@@ -477,3 +479,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

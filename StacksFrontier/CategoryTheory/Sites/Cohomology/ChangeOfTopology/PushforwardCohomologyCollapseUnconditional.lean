@@ -69,7 +69,7 @@ theorem sheafCohomologyPushforwardIso_hom_naturality {F G : Sheaf K AddCommGrpCa
         ((Sheaf.cohomologyPresheafFunctor K i).map ψ).app (op (u.obj T)) := by
   have hedge := (RightDerivedEdge.edge (u.sheafPushforwardContinuous AddCommGrpCat.{v} J K)
     ((sheafSections J AddCommGrpCat.{v}).obj (op T)) i).naturality ψ
-  have hiso := (Functor.rightDerivedIsoOfNatIso
+  have hiso := (CategoryTheory.Functor.rightDerivedIsoOfNatIso
     (sheafPushforwardContinuousCompSheafSectionsIso J K u AddCommGrpCat.{v} T) i).hom.naturality ψ
   dsimp only [Functor.comp_map] at hedge
   simp only [sheafCohomologyPushforwardIso, rightDerivedSectionsCollapseIso, Iso.trans_hom,

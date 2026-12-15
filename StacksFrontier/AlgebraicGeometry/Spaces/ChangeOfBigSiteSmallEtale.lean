@@ -57,15 +57,17 @@ the chart under the change of big site, which is étale by
 * [Stacks Project, Tag 03ED](https://stacks.math.columbia.edu/tag/03ED)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- The point of `X` with values in the scheme of a chart. -/
@@ -138,12 +140,12 @@ theorem isEtaleChart_changeBigSiteChart {U : CostructuredArrow yoneda X.obj}
   change MorphismProperty.presheaf _ (changeBigSiteChart B B' h S hS X U).hom
   rw [changeBigSiteChart_hom]
   have hc' : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B' S (largerContains h hS)))
         (changeBigSiteYonedaHom B B' h S hS U.left) := by
     change MorphismProperty.presheaf _ (𝟙 _ ≫ changeBigSiteYonedaHom B B' h S hS U.left) at hc
     exact (congrArg (fun k => MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B' S (largerContains h hS))) k) (Category.id_comp _)).mp hc
   exact hφ _ _ hc'
 
@@ -262,7 +264,7 @@ theorem homOfFac_hom_left {P Q R : SmallEtale B S hS F} (r : Q ⟶ R) (p : P ⟶
 family of étale charts over `U`: each member is the composite of its morphism with the chart. -/
 def liftFamily (U : SmallEtale B S hS F)
     (V : PreZeroHypercover.{u + 1} ((toSchemes B S hS F).obj U))
-    (hV : ∀ j, Etale (B.inclusion.map (V.f j))) : PreZeroHypercover.{u + 1} U where
+    (hV : ∀ j, AlgebraicGeometry.Etale (B.inclusion.map (V.f j))) : PreZeroHypercover.{u + 1} U where
   I₀ := V.I₀
   X j := ⟨CostructuredArrow.mk
       (yoneda.map (Over.homMk (V.f j) rfl : Over.mk (V.f j ≫ U.obj.left.hom) ⟶ U.obj.left) ≫
@@ -273,7 +275,7 @@ def liftFamily (U : SmallEtale B S hS F)
 /-- The image of `liftFamily U V hV` under `toSchemes` is the family `V`. -/
 theorem liftFamily_map (U : SmallEtale B S hS F)
     (V : PreZeroHypercover.{u + 1} ((toSchemes B S hS F).obj U))
-    (hV : ∀ j, Etale (B.inclusion.map (V.f j))) :
+    (hV : ∀ j, AlgebraicGeometry.Etale (B.inclusion.map (V.f j))) :
     (liftFamily U V hV).map (toSchemes B S hS F) = V := by
   ext <;> simp [liftFamily, PreZeroHypercover.map]
 
@@ -281,7 +283,7 @@ theorem liftFamily_map (U : SmallEtale B S hS F)
 the chart. -/
 theorem isCovering_liftFamily (U : SmallEtale B S hS F)
     (V : PreZeroHypercover.{u + 1} ((toSchemes B S hS F).obj U))
-    (hV' : ∀ j, Etale (B.inclusion.map (V.f j))) (hV : B.etaleCovering ⟨_, V⟩) :
+    (hV' : ∀ j, AlgebraicGeometry.Etale (B.inclusion.map (V.f j))) (hV : B.etaleCovering ⟨_, V⟩) :
     IsCovering B S hS F ⟨U, liftFamily U V hV'⟩ := by
   change B.etaleCovering ⟨_, (liftFamily U V hV').map (toSchemes B S hS F)⟩
   rw [liftFamily_map]
@@ -295,11 +297,11 @@ end SmallEtale
 /-- The members of a chosen étale covering family are étale. -/
 private theorem etale_inclusion_map_of_etaleCovering {B : BigFppfSite.{u}} {T : B.Schemes}
     {E : PreZeroHypercover.{u + 1} T} (hE : B.etaleCovering ⟨T, E⟩) (j : E.I₀) :
-    Etale (B.inclusion.map (E.f j)) :=
-  ((Scheme.presieve₀_mem_precoverage_iff (E.map B.inclusion)).mp hE.2).2 j
+    AlgebraicGeometry.Etale (B.inclusion.map (E.f j)) :=
+  ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (E.map B.inclusion)).mp hE.2).2 j
 
 /-- A point in the image of a morphism lies in the image of an affine open of the source. -/
-private theorem exists_affineOpens_ι_apply_eq {Z Y : Scheme.{u}} (p : Z ⟶ Y) {y : Z} {x : Y}
+private theorem exists_affineOpens_ι_apply_eq {Z Y : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ Y) {y : Z} {x : Y}
     (hy : p y = x) : ∃ A : Z.affineOpens, ∃ z : (A : Z.Opens), p (A.val.ι z) = x := by
   obtain ⟨A, hA, hyA, -⟩ := (TopologicalSpace.Opens.isBasis_iff_nbhd.mp Z.isBasis_affineOpens)
     (show y ∈ (⊤ : Z.Opens) from trivial)
@@ -349,31 +351,31 @@ theorem exists_isCovering_changeBigSiteSmallEtale_refinement (U : SmallEtale B S
   have hpb' (i : E₀.I₀) : IsPullback (B'.inclusion.map (π₁ i)) (B'.inclusion.map (π₂ i))
       (B'.inclusion.map (E₀.f i)) (B'.inclusion.map (L'.map a)) :=
     Functor.map_isPullback B'.inclusion (hpb i)
-  have hπ₂ (i : E₀.I₀) : Etale (B'.inclusion.map (π₂ i)) :=
+  have hπ₂ (i : E₀.I₀) : AlgebraicGeometry.Etale (B'.inclusion.map (π₂ i)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback (hpb' i) (hEetale i)
   have hjoint : ∀ x : B'.inclusion.obj X₀, ∃ i, ∃ y, B'.inclusion.map (π₂ i) y = x := by
     have hfp0 : AlgebraicGeometry.IsFppfCovering ⟨X₀, P₀⟩ :=
       B'.isFppfCovering_of_isCovering hP₀
     have hfp : (P₀.map B'.inclusion).presieve₀ ∈
-        Scheme.fppfPrecoverage (B'.inclusion.obj X₀) := by
+        AlgebraicGeometry.Scheme.fppfPrecoverage (B'.inclusion.obj X₀) := by
       simpa [AlgebraicGeometry.IsFppfCovering, PreZeroHypercover.presieve₀_map] using hfp0
-    exact ((Scheme.presieve₀_mem_precoverage_iff (P₀.map B'.inclusion)).mp hfp).1
+    exact ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (P₀.map B'.inclusion)).mp hfp).1
   let W : PreZeroHypercover.{u + 1} (B.inclusion.obj T) := {
     I₀ := Σ i : E₀.I₀, (B'.inclusion.obj (P i)).affineOpens
     X j := (j.2 : (B'.inclusion.obj (P j.1)).Opens).toScheme
     f j := (j.2 : (B'.inclusion.obj (P j.1)).Opens).ι ≫ B'.inclusion.map (π₂ j.1) }
-  have hWet (j : W.I₀) : Etale (W.f j) := by
+  have hWet (j : W.I₀) : AlgebraicGeometry.Etale (W.f j) := by
     have := hπ₂ j.1
-    change Etale ((j.2 : (B'.inclusion.obj (P j.1)).Opens).ι ≫ B'.inclusion.map (π₂ j.1))
+    change AlgebraicGeometry.Etale ((j.2 : (B'.inclusion.obj (P j.1)).Opens).ι ≫ B'.inclusion.map (π₂ j.1))
     infer_instance
-  have hW : W.presieve₀ ∈ Scheme.etalePrecoverage (B.inclusion.obj T) := by
-    refine (Scheme.presieve₀_mem_precoverage_iff W).mpr ⟨fun x => ?_, hWet⟩
+  have hW : W.presieve₀ ∈ AlgebraicGeometry.Scheme.etalePrecoverage (B.inclusion.obj T) := by
+    refine (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff W).mpr ⟨fun x => ?_, hWet⟩
     obtain ⟨i, y, hy⟩ := hjoint x
     obtain ⟨A, z, hz⟩ := exists_affineOpens_ι_apply_eq (B'.inclusion.map (π₂ i)) hy
     exact ⟨⟨i, A⟩, z, hz⟩
   have hsize (j : W.I₀) : B.Contains (W.X j) := by
     have := hWet j
-    have : IsAffine (W.X j) := j.2.property
+    have : AlgebraicGeometry.IsAffine (W.X j) := j.2.property
     exact size_lt_cutoff_of_isAffine_of_locallyOfFiniteType .fppf B (W.f j) T.property
   obtain ⟨Vf, hV, hEq⟩ := exists_etaleCovering_tautologicallyEquivalent B T W hW hsize
   have hVet := etale_inclusion_map_of_etaleCovering hV
@@ -439,7 +441,7 @@ sheaves; the change of big site is a left adjoint, so its image is an epimorphis
 transported chart is that image preceded by the isomorphism of Stacks 03FP, part (1). -/
 theorem isLocallySurjective_changeBigSiteChart {U : CostructuredArrow yoneda X.obj}
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) U.hom)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) U.hom)
     (he : IsEtaleChart B S hS X.obj U) :
     Presheaf.IsLocallySurjective (BigFppfOver.topology B' S (largerContains h hS))
       (changeBigSiteChart B B' h S hS X U).hom := by
@@ -485,10 +487,10 @@ locally surjective, and a locally surjective morphism between represented sheave
 surjective (`AlgebraicGeometry.Space.surjective_of_isLocallySurjective`). -/
 theorem presheaf_surjective_changeBigSiteChart {U : CostructuredArrow yoneda X.obj}
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) U.hom)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) U.hom)
     (he : IsEtaleChart B S hS X.obj U) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B' S (largerContains h hS))))
         (changeBigSiteChart B B' h S hS X U).hom := by
   have hloc := isLocallySurjective_changeBigSiteChart B B' h S hS X hs he
@@ -496,7 +498,7 @@ theorem presheaf_surjective_changeBigSiteChart {U : CostructuredArrow yoneda X.o
   intro a b g fst snd hpb
   have : Presheaf.IsLocallySurjective (BigFppfOver.topology B' S (largerContains h hS))
       (yoneda.map snd) :=
-    Presheaf.isLocallySurjective_of_isPullback _ hpb.flip
+    CategoryTheory.Presheaf.isLocallySurjective_of_isPullback _ hpb.flip
   exact Space.surjective_of_isLocallySurjective B' S (largerContains h hS) snd this
 
 
@@ -526,23 +528,23 @@ theorem exists_ofArrows_mem_changeBigSiteSmallEtale
   let A : SmallEtale B S hS X.obj := ⟨CostructuredArrow.mk q, hqe⟩
   let ψ := (G.obj A).obj.hom
   have hψe : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) K') ψ := (G.obj A).property
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) K') ψ := (G.obj A).property
   have hψs : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) K') ψ :=
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) K') ψ :=
     presheaf_surjective_changeBigSiteChart B B' h S hS X (U := CostructuredArrow.mk q) hqs hqe
   let P := hψe.rep.pullback V.obj.hom
   let p₁ : P ⟶ (G.obj A).obj.left := hψe.rep.fst' V.obj.hom
   let p₂ : P ⟶ V.obj.left := hψe.rep.snd V.obj.hom
   have hpb : IsPullback (yoneda.map p₁) (yoneda.map p₂) ψ V.obj.hom :=
     hψe.rep.isPullback' V.obj.hom
-  have hp₂e : Etale (K'.map p₂) := hψe.property V.obj.hom (yoneda.map p₁) p₂ hpb
-  have hp₂s : Surjective (K'.map p₂) := hψs.property V.obj.hom (yoneda.map p₁) p₂ hpb
-  have hp₁e : Etale (K'.map p₁) := V.property.property ψ (yoneda.map p₂) p₁ hpb.flip
-  let Ps : Scheme.{u} := K'.obj P
+  have hp₂e : AlgebraicGeometry.Etale (K'.map p₂) := hψe.property V.obj.hom (yoneda.map p₁) p₂ hpb
+  have hp₂s : AlgebraicGeometry.Surjective (K'.map p₂) := hψs.property V.obj.hom (yoneda.map p₁) p₂ hpb
+  have hp₁e : AlgebraicGeometry.Etale (K'.map p₁) := V.property.property ψ (yoneda.map p₂) p₁ hpb.flip
+  let Ps : AlgebraicGeometry.Scheme.{u} := K'.obj P
   let ι : Type u := Ps.affineOpens
   have hsmall (k : ι) : B.Contains (k : Ps.Opens).toScheme := by
     have := hp₁e
-    have : IsAffine (k : Ps.Opens).toScheme := k.property
+    have : AlgebraicGeometry.IsAffine (k : Ps.Opens).toScheme := k.property
     exact size_lt_cutoff_of_isAffine_of_locallyOfFiniteType .fppf B
       ((k : Ps.Opens).ι ≫ K'.map p₁) U₀.left.property
   let W₀ (k : ι) : BigFppfOver B S hS :=
@@ -550,9 +552,9 @@ theorem exists_ofArrows_mem_changeBigSiteSmallEtale
   let w (k : ι) : W₀ k ⟶ U₀ :=
     BigFppfOver.homMk B S hS U₀.left.property (B.inclusion.map U₀.hom)
       ((k : Ps.Opens).ι ≫ K'.map p₁) (Category.assoc _ _ _) ≫ (by exact 𝟙 U₀)
-  have hwe (k : ι) : Etale ((BigFppfOver.toScheme B S hS).map (w k)) := by
+  have hwe (k : ι) : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (w k)) := by
     have := hp₁e
-    change Etale (((k : Ps.Opens).ι ≫ K'.map p₁) ≫ 𝟙 _)
+    change AlgebraicGeometry.Etale (((k : Ps.Opens).ι ≫ K'.map p₁) ≫ 𝟙 _)
     rw [Category.comp_id]
     infer_instance
   let Yc (k : ι) : SmallEtale B S hS X.obj :=
@@ -587,12 +589,12 @@ theorem exists_ofArrows_mem_changeBigSiteSmallEtale
     I₀ := ULift.{u + 1} ι
     X k := (k.down : Ps.Opens).toScheme
     f k := (k.down : Ps.Opens).ι ≫ K'.map p₂ }
-  have hWet (k : Wf.I₀) : Etale (Wf.f k) := by
+  have hWet (k : Wf.I₀) : AlgebraicGeometry.Etale (Wf.f k) := by
     have := hp₂e
-    change Etale ((k.down : Ps.Opens).ι ≫ K'.map p₂)
+    change AlgebraicGeometry.Etale ((k.down : Ps.Opens).ι ≫ K'.map p₂)
     infer_instance
-  have hW : Wf.presieve₀ ∈ Scheme.etalePrecoverage (B'.inclusion.obj Vs) := by
-    refine (Scheme.presieve₀_mem_precoverage_iff Wf).mpr ⟨fun x => ?_, hWet⟩
+  have hW : Wf.presieve₀ ∈ AlgebraicGeometry.Scheme.etalePrecoverage (B'.inclusion.obj Vs) := by
+    refine (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff Wf).mpr ⟨fun x => ?_, hWet⟩
     obtain ⟨y, hy⟩ := hp₂s.surj x
     obtain ⟨A', z, hz⟩ := exists_affineOpens_ι_apply_eq (K'.map p₂) hy
     exact ⟨ULift.up A', z, hz⟩
@@ -745,3 +747,4 @@ instance changeBigSiteSmallEtale_isDenseSubsite :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

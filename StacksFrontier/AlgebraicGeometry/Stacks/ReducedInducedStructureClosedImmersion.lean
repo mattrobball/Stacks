@@ -44,15 +44,17 @@ on object properties of `𝒳` — and constructs a reduction of every algebraic
 * [Stacks Project, Tag 050C](https://stacks.math.columbia.edu/tag/050C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒵 𝒳 : AlgebraicStacks.{u, w} B S hS}
 
 /-- **The full subcategory cut out by the essential image of an immersion with reduced source is
@@ -61,10 +63,10 @@ by the essential image of `i`, for any proof that it is an algebraic stack, is r
 theorem isReducedStack_fullSubcategory_essImage (i : 𝒵 ⟶ 𝒳)
     (hi : AlgebraicStacks.IsImmersion B S hS i) (hred : IsReducedStack B S hS 𝒵)
     (hP : IsAlgebraicStack.{u, w} B S hS
-      (fullSubcategoryBased 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage)) :
+      (fullSubcategoryBased 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage)) :
     IsReducedStack B S hS
       (fullSubcategoryAlgebraicStack 𝒳
-        (CatFiberedInGroupoids.homFunctor i.hom).essImage hP) := by
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hP) := by
   obtain ⟨f, hfe, -⟩ := AlgebraicStacks.exists_isEquivalence_to_essImage i hi hP
   exact isReducedStack_of_isEquivalence_stackMorphism f hfe
     (isSurjective_of_isEquivalenceFunctor B S hS f hfe) hred
@@ -76,10 +78,10 @@ subcategory cut out by the essential image of `i` has the same range as the map 
 theorem range_pointsMap_essImageInclusion (i : 𝒵 ⟶ 𝒳)
     (hi : AlgebraicStacks.IsImmersion B S hS i)
     (hP : IsAlgebraicStack.{u, w} B S hS
-      (fullSubcategoryBased 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage)) :
+      (fullSubcategoryBased 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage)) :
     Set.range (AlgebraicStacks.pointsMap B S hS
         (fullSubcategoryInclusion 𝒳
-          (CatFiberedInGroupoids.homFunctor i.hom).essImage hP)) =
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hP)) =
       Set.range (AlgebraicStacks.pointsMap B S hS i) := by
   obtain ⟨f, hfe, ⟨α⟩⟩ := AlgebraicStacks.exists_isEquivalence_to_essImage i hi hP
   rw [← AlgebraicStacks.pointsMap_eq_of_hom₂ B S hS α.hom, AlgebraicStacks.pointsMap_comp,
@@ -93,7 +95,7 @@ theorem isReducedInducedStackStructure_essImage (i : 𝒵 ⟶ 𝒳)
     (hi : AlgebraicStacks.IsClosedImmersion B S hS i) (hred : IsReducedStack B S hS 𝒵) :
     IsReducedInducedStackStructure B S hS
       (Set.range (AlgebraicStacks.pointsMap B S hS i))
-      (CatFiberedInGroupoids.homFunctor i.hom).essImage :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage :=
   have hiImm : AlgebraicStacks.IsImmersion B S hS i :=
     AlgebraicStacks.isImmersion_of_isClosedImmersion B S hS i hi
   ⟨⟨AlgebraicStacks.isClosedSubstack_essImage i hi,
@@ -121,7 +123,7 @@ reduced algebraic stack with a closed immersion into `𝒳` surjective on points
 reduction of `𝒳` in the tagged sense of `AlgebraicGeometry.Stack.IsReduction`, namely the
 essential image of its inclusion. -/
 theorem isReduction (R : StackReduction B S hS 𝒳) :
-    IsReduction B S hS (CatFiberedInGroupoids.homFunctor R.inclusion.hom).essImage := by
+    IsReduction B S hS (CategoryTheory.CatFiberedInGroupoids.homFunctor R.inclusion.hom).essImage := by
   have h := isReducedInducedStackStructure_essImage R.inclusion R.isClosedImmersion
     R.isReducedStack
   rwa [R.pointsRange] at h
@@ -141,3 +143,4 @@ noncomputable def stackReduction (𝒳 : AlgebraicStacks.{u, w} B S hS) :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

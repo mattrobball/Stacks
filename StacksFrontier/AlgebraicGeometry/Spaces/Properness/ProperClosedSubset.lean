@@ -102,17 +102,19 @@ instead.
 * [Stacks Project, Tag 03MJ](https://stacks.math.columbia.edu/tag/03MJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -133,10 +135,10 @@ section Chart
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U : BigFppfOver B S hS}
     {φ : yoneda.obj U ⟶ X}
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ)
 
 include hs he in
@@ -160,11 +162,11 @@ theorem exists_isPullback_closedImmersion_reducedChart (T : Set (points B S hS X
     (isInvariantSubscheme_atlasReducedSubscheme B S hS hs he T hT) i e hei
   refine ⟨V, i, k, ?_, hk⟩
   have _hri : MorphismProperty.RespectsIso
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     _root_.AlgebraicGeometry.IsClosedImmersion.respectsIso
   rw [← hei]
   exact (MorphismProperty.cancel_left_of_respectsIso
-    (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) e.hom
+    (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) e.hom
     (atlasReducedSubscheme B S hS φ T hT).arrow).2
     (isClosedImmersion_arrow_atlasReducedSubscheme B S hS φ T hT)
 
@@ -182,14 +184,14 @@ theorem isLocallyOfFiniteType_ι_reducedClosedSubspaceOfChart (hX : IsAlgebraicS
   obtain ⟨V, i, k, hci, hk⟩ :=
     exists_isPullback_closedImmersion_reducedChart B S hS hs he T hT
   have hstabs := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   have hstabe := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   refine (holdsOnEveryEtaleChart_iff_surjectiveChart B S hS
-    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget
     (isAlgebraicSpace_reducedClosedSubspaceOfChart B S hS hs he hX T hT) hX
     (reducedClosedSubspaceOfChart B S hS φ T hT).ι).2
@@ -222,7 +224,7 @@ theorem universallyClosed_ι_reducedClosedSubspaceOfChart (hX : IsAlgebraicSpace
       (isAlgebraicSpace_yoneda B S hS U) (yoneda.map i)
       (presheaf_yoneda_map_of_inverseImage B S hS inferInstance i hci)
   have hP : IsAlgebraicSpace B S hS
-      (pullback φ (reducedClosedSubspaceOfChart B S hS φ T hT).ι) :=
+      (Limits.pullback φ (reducedClosedSubspaceOfChart B S hS φ T hT).ι) :=
     isAlgebraicSpace_pullback B S hS φ (reducedClosedSubspaceOfChart B S hS φ T hT).ι
       (isAlgebraicSpace_yoneda B S hS U) hR hX
   have heq : hk.flip.isoPullback.inv ≫ yoneda.map i =
@@ -454,3 +456,4 @@ end Equivalences
 end AlgebraicGeometry.Space
 
 end
+end Stacks

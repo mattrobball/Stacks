@@ -39,18 +39,18 @@ def infinityLinePoint : relativeProjectiveLine (Spec (.of k)) :=
 omit [IsAlgClosed k] in
 /-- The point `0` of `ℙ¹_k` is closed. -/
 theorem isClosed_zeroLinePoint : IsClosed ({zeroLinePoint k} : Set _) :=
-  ProjectiveLineBridge.isClosed_singleton_of_isClosedImmersion k _
+  AlgebraicGeometry.ProjectiveLineBridge.isClosed_singleton_of_isClosedImmersion k _
 
 omit [IsAlgClosed k] in
 /-- The point `∞` of `ℙ¹_k` is closed. -/
 theorem isClosed_infinityLinePoint : IsClosed ({infinityLinePoint k} : Set _) :=
-  ProjectiveLineBridge.isClosed_singleton_of_isClosedImmersion k _
+  AlgebraicGeometry.ProjectiveLineBridge.isClosed_singleton_of_isClosedImmersion k _
 
 /-- The `k`-point of `ℙ¹_k` at `0` is the zero section. -/
 theorem closedPointLineSection_zeroLinePoint :
     closedPointLineSection k rfl (zeroLinePoint k) (isClosed_zeroLinePoint k) =
       lineZeroSection (Spec (.of k)) := by
-  refine ext_of_apply_closedPoint_eq_of_comp_eq
+  refine AlgebraicGeometry.ext_of_apply_closedPoint_eq_of_comp_eq
     (relativeProjectiveLine (Spec (.of k)) ↘ Spec (.of k)) (isClosed_zeroLinePoint k)
     (closedPointLineSection_apply k rfl _ _ _) rfl ?_
   rw [closedPointLineSection_comp, lineZeroSection_comp]
@@ -59,7 +59,7 @@ theorem closedPointLineSection_zeroLinePoint :
 theorem closedPointLineSection_infinityLinePoint :
     closedPointLineSection k rfl (infinityLinePoint k) (isClosed_infinityLinePoint k) =
       lineInfinitySection (Spec (.of k)) := by
-  refine ext_of_apply_closedPoint_eq_of_comp_eq
+  refine AlgebraicGeometry.ext_of_apply_closedPoint_eq_of_comp_eq
     (relativeProjectiveLine (Spec (.of k)) ↘ Spec (.of k)) (isClosed_infinityLinePoint k)
     (closedPointLineSection_apply k rfl _ _ _) rfl ?_
   rw [closedPointLineSection_comp, lineInfinitySection_comp]
@@ -93,7 +93,7 @@ theorem mem_range_zeroSection_of_snd_eq {y : projectiveLineProduct p}
   have h := range_constantSection p integralZeroSection
   change Set.range (zeroSection p).base = _ at h
   have key : ∀ a : Spec (.of k), (pullback.snd (terminal.from (Spec (.of k)))
-      (terminal.from (projectiveLine (ULift.{u} ℤ)))).base
+      (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)))).base
         ((lineZeroSection (Spec (.of k))).base a) ∈
       Set.range integralZeroSection.base := fun a => by
     rw [← Scheme.Hom.comp_apply, lineZeroSection, lineConstantSection, pullback.lift_snd,
@@ -111,7 +111,7 @@ theorem mem_range_infinitySection_of_snd_eq {y : projectiveLineProduct p}
   have h := range_constantSection p integralInfinitySection
   change Set.range (infinitySection p).base = _ at h
   have key : ∀ a : Spec (.of k), (pullback.snd (terminal.from (Spec (.of k)))
-      (terminal.from (projectiveLine (ULift.{u} ℤ)))).base
+      (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)))).base
         ((lineInfinitySection (Spec (.of k))).base a) ∈
       Set.range integralInfinitySection.base := fun a => by
     rw [← Scheme.Hom.comp_apply, lineInfinitySection, lineConstantSection, pullback.lift_snd,
@@ -138,7 +138,7 @@ theorem snd_infinitySection_apply (x : X) :
   congr 1
   exact Subsingleton.elim _ _
 
-variable (W : (projectiveLineProduct p).IdealSheafData) [IsIntegral W.subscheme]
+variable (W : (projectiveLineProduct p).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
 
 omit [IsAlgClosed k] in
 /-- The second projection out of an integral family which does not dominate the line is
@@ -149,7 +149,7 @@ theorem snd_eq_of_not_isDominant
     (W.subschemeι ≫ pullback.snd p (relativeProjectiveLine (Spec (.of k)) ↘ Spec (.of k))).base w =
       (W.subschemeι ≫ pullback.snd p (relativeProjectiveLine (Spec (.of k)) ↘ Spec (.of k))).base
         (genericPoint W.subscheme) := by
-  have : IsIntegral (relativeProjectiveLine (fieldChowSituation k).S) :=
+  have : AlgebraicGeometry.IsIntegral (relativeProjectiveLine (fieldChowSituation k).S) :=
     isIntegral_relativeProjectiveLine _
   exact constant_of_not_isDominant (fieldChowSituation k) (fun _ => rfl)
     (relativeProjectiveLine (fieldChowSituation k).S ↘ (fieldChowSituation k).S)
@@ -160,7 +160,7 @@ theorem snd_eq_of_not_isDominant
 contained in `s`, dominates the line, provided the fibre of `X × ℙ¹` over `q` is `s`. -/
 private theorem isDominant_of_meets_section {k : Type u} [Field k] {X : Scheme.{u}}
     (p : X ⟶ Spec (.of k)) (W : (projectiveLineProduct p).IdealSheafData)
-    [IsIntegral W.subscheme] (q : relativeProjectiveLine (Spec (.of k)))
+    [AlgebraicGeometry.IsIntegral W.subscheme] (q : relativeProjectiveLine (Spec (.of k)))
     (s : X ⟶ projectiveLineProduct p)
     (hs : ∀ y, (pullback.snd p (relativeProjectiveLine (Spec (.of k)) ↘ Spec (.of k))).base y = q ↔
       y ∈ Set.range s.base)

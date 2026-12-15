@@ -42,22 +42,24 @@ equivalences of abelian presheaves there are the locally bijective maps.
 * [Stacks Project, Tag 000I](https://stacks.math.columbia.edu/tag/000I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The affine schemes whose ring of global sections has at most `κ` elements, up to
 isomorphism, form a set: each is `Spec` of a quotient of `MvPolynomial κ.out ℤ`. -/
 public theorem essentiallySmall_affineBelow (κ : Cardinal.{u}) :
     ObjectProperty.EssentiallySmall.{u}
-      (fun X : Scheme.{u} => ∃ R : CommRingCat.{u}, #R ≤ κ ∧ Nonempty (X ≅ Spec R)) := by
+      (fun X : AlgebraicGeometry.Scheme.{u} => ∃ R : CommRingCat.{u}, #R ≤ κ ∧ Nonempty (X ≅ AlgebraicGeometry.Spec R)) := by
   classical
   let A := MvPolynomial κ.out ℤ
-  let Q := ObjectProperty.ofObj (fun I : Ideal A => Spec (CommRingCat.of (A ⧸ I)))
+  let Q := ObjectProperty.ofObj (fun I : Ideal A => AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ I)))
   refine ⟨Q, inferInstance, ?_⟩
   rintro X ⟨R, hR, ⟨e⟩⟩
   obtain ⟨j⟩ : Nonempty (R ↪ κ.out) := by
@@ -67,7 +69,7 @@ public theorem essentiallySmall_affineBelow (κ : Cardinal.{u}) :
   have hf : Function.Surjective f := fun r =>
     ⟨MvPolynomial.X (j r), (MvPolynomial.eval₂Hom_X' _ _ _).trans
       (Function.leftInverse_invFun j.injective r)⟩
-  exact ⟨_, ⟨RingHom.ker f⟩, ⟨e ≪≫ (Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso
+  exact ⟨_, ⟨RingHom.ker f⟩, ⟨e ≪≫ (AlgebraicGeometry.Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso
     (RingHom.quotientKerEquivOfSurjective hf)).op)⟩⟩
 
 attribute [instance] BigFppfSite.essentiallySmall_schemes
@@ -82,7 +84,7 @@ private theorem hasWeakSheafify_of_essentiallySmall {C : Type v} [Category.{w} C
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Sheafification into abelian groups exists on each of the five big sites over `S`. -/
 public theorem hasWeakSheafify (τ : SiteKind) :
@@ -111,7 +113,7 @@ end BigFppfOver
 
 namespace FibredSite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] [EssentiallySmall.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 /-- Sheafification into abelian groups exists on each of the five sites associated with an
@@ -132,3 +134,4 @@ end FibredSite
 end AlgebraicGeometry
 
 end
+end Stacks

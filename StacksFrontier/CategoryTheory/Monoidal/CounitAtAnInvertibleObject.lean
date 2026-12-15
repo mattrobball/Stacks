@@ -25,9 +25,10 @@ is a bijection. If `L` is invertible ([Stacks, Tag 0FFN]) then `c` is an isomorp
 * [Stacks Project, Tag 0FFN](https://stacks.math.columbia.edu/tag/0FFN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 namespace CategoryTheory.MonoidalCategory
 
@@ -71,3 +72,4 @@ theorem isIso_of_isInvertible_of_tensorHomBijective {L M H : C} (c : H ⊗ L ⟶
 end CategoryTheory.MonoidalCategory
 
 end
+end Stacks

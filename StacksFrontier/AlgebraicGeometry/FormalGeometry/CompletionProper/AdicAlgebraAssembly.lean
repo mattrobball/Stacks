@@ -19,10 +19,11 @@ quasi-coherent algebras on the thickenings carries module-algebra data recoverin
   module whose completion is the module system of the algebras.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 open Stacks.RelativeSpec (AlgebraSheaf)
 open Stacks.AffineAlgebraEquivalence
 
@@ -48,7 +49,7 @@ public theorem adicFiniteAlgebraAlgebraization_of_hdata (A : Type u) [CommRing A
       (hqc : ∀ n, AlgebraSheaf.IsQuasicoherent (B n))
       (hBtrans : ∀ n, Nonempty
         ((algebraPullback (adicBaseChangeSucc A I f n)).obj (B (n + 1)) ≅ B n))
-      (hMcoh : ∀ n, _root_.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
+      (hMcoh : ∀ n, Root.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
       (hM0 : HasProperSupport (pullback.snd f (adicThickeningι A I 0))
         (AlgebraSheaf.underlyingModule (B 0)))
       (P : Stacks.Algebraization.CoherentModulesProperOver f),
@@ -64,3 +65,4 @@ public theorem adicFiniteAlgebraAlgebraization_of_hdata (A : Type u) [CommRing A
 end AlgebraicGeometry
 
 end
+end Stacks

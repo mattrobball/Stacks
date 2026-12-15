@@ -87,7 +87,7 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 attribute [local instance] AlgebraicGeometry.RingedSite.Hom.pushforwardTopos_additive
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X Y)
 
 /-- **The displayed equality of Stacks 0D6I, for an arbitrary morphism of ringed sites.**
 Cohomology over `u(V)` on the source site agrees with cohomology over `V` after the unbounded

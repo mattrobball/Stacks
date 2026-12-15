@@ -78,17 +78,19 @@ commutative square and no change of rings.
 * [Stacks Project, Tag 0FKM](https://stacks.math.columbia.edu/tag/0FKM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
-open AlgebraicGeometry.SheafOfModules (IsExactWedge exactOne deRhamDifferential)
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsExactWedge exactOne deRhamDifferential)
 open Stacks.Tag01VSPullbackTensor
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S' S W : Scheme.{u}} (f : W ⟶ X) (a : X ⟶ S) (a' : W ⟶ S')
+variable {X S' S W : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ X) (a : X ⟶ S) (a' : W ⟶ S')
 
 /-- The sieve on `f⁻¹U` whose members are the opens contained in the preimage of some member of
 a sieve `Sv` on `U`. -/
@@ -125,7 +127,7 @@ theorem deRhamComplex_d_apply (p : ℕ) (V : X.Opens)
     (z : Γ(relativeDifferentialForms a (p : ℤ), V)) :
     ((deRhamComplex a).d p (p + 1)).val.app (op V) z =
       ((deRhamDifferential (deRhamAlgebras a)).differential p).val.app (op V) z :=
-  _root_.SheafOfModules.hom_congr_app_apply (deRhamComplex_d a p) (op V) z
+  SheafOfModules.hom_congr_app_apply (deRhamComplex_d a p) (op V) z
 
 /-- Pulling back `d b ∧ η` gives `d (f^# b) ∧ f^* η`. -/
 private theorem pullback_mul_exactOne (q : ℕ) (U : X.Opens) (b : Γ(X, U))
@@ -325,3 +327,4 @@ theorem deRhamComplex_d_relativeDifferentialFormsMap (p : ℕ) (U : X.Opens)
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

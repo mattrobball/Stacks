@@ -41,43 +41,45 @@ passing to a later stage.
 * [Stacks Project, Tag 05F3](https://stacks.math.columbia.edu/tag/05F3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v uI u
 
 attribute [local instance] CategoryTheory.IsCofiltered.isConnected
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {I : Type uI} [Category.{v} I] [IsCofiltered I] [LocallySmall.{u} I]
-  [InitiallySmall.{u} I] (D : I ⥤ Scheme.{u})
-  [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] (c : Cone D)
+  [InitiallySmall.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u})
+  [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] (c : Cone D)
 
 /-- If the base change to the limit of a cofiltered inverse system of schemes with affine
 transition morphisms of a quasi-compact scheme over a stage is empty, then so is its base change
 to some stage over that one. -/
 @[ega "IV 8.3.6" "Nontrivial direction"]
 theorem exists_isEmpty_pullback_map_of_isEmpty_pullback_π_app (hc : IsLimit c) (j : I)
-    {T : Scheme.{u}} [CompactSpace T] (t : T ⟶ D.obj j)
-    (hT : IsEmpty (pullback (c.π.app j) t : Scheme.{u})) :
-    ∃ (i : I) (g : i ⟶ j), IsEmpty (pullback (D.map g) t : Scheme.{u}) := by
+    {T : AlgebraicGeometry.Scheme.{u}} [CompactSpace T] (t : T ⟶ D.obj j)
+    (hT : IsEmpty (pullback (c.π.app j) t : AlgebraicGeometry.Scheme.{u})) :
+    ∃ (i : I) (g : i ⟶ j), IsEmpty (pullback (D.map g) t : AlgebraicGeometry.Scheme.{u}) := by
   by_contra hcon
   simp only [not_exists] at hcon
   have hloc : LocallySmall.{u} (Over j) := locallySmall_of_faithful (Over.forget j)
-  let F : Over j ⥤ Scheme.{u} := Over.post D ⋙ Over.pullback t ⋙ Over.forget T
+  let F : Over j ⥤ AlgebraicGeometry.Scheme.{u} := Over.post D ⋙ Over.pullback t ⋙ Over.forget T
   let cF : Cone F := (Over.pullback t ⋙ Over.forget T).mapCone ((Over.conePost D j).obj c)
   have hcF : IsLimit cF :=
     isLimitOfPreserves (Over.pullback t ⋙ Over.forget T) (Over.isLimitConePost j hc)
   have hne : ∀ a : Over j, Nonempty (F.obj a) := fun a ↦
     not_isEmpty_iff.mp (hcon a.left a.hom)
-  have haff : ∀ {a b : Over j} (g : a ⟶ b), IsAffineHom (F.map g) := fun g ↦
+  have haff : ∀ {a b : Over j} (g : a ⟶ b), AlgebraicGeometry.IsAffineHom (F.map g) := fun g ↦
     MorphismProperty.overPullbackMap t ((Over.post D).map g)
-      (show IsAffineHom (D.map g.left) from inferInstance)
+      (show AlgebraicGeometry.IsAffineHom (D.map g.left) from inferInstance)
   have hcpt : ∀ a : Over j, CompactSpace (F.obj a) := by
     intro a
-    exact inferInstanceAs (CompactSpace (pullback (D.map a.hom) t : Scheme.{u}))
+    exact inferInstanceAs (CompactSpace (pullback (D.map a.hom) t : AlgebraicGeometry.Scheme.{u}))
   exact hT.false (Scheme.nonempty_of_isLimit_of_initiallySmall F cF hcF).some
 
 /-- A point of a stage of a cofiltered inverse system of schemes with affine transition
@@ -87,11 +89,11 @@ theorem exists_notMem_range_map_of_notMem_range_π_app (hc : IsLimit c) (j : I) 
     ∃ (i : I) (g : i ⟶ j), x ∉ Set.range (D.map g).base := by
   obtain ⟨i, g, hg⟩ := exists_isEmpty_pullback_map_of_isEmpty_pullback_π_app D c hc j
     ((D.obj j).fromSpecResidueField x)
-    (by simpa [Scheme.isEmpty_pullback_iff, Scheme.range_fromSpecResidueField] using hx)
-  exact ⟨i, g, by simpa [Scheme.isEmpty_pullback_iff, Scheme.range_fromSpecResidueField] using hg⟩
+    (by simpa [AlgebraicGeometry.Scheme.isEmpty_pullback_iff, AlgebraicGeometry.Scheme.range_fromSpecResidueField] using hx)
+  exact ⟨i, g, by simpa [AlgebraicGeometry.Scheme.isEmpty_pullback_iff, AlgebraicGeometry.Scheme.range_fromSpecResidueField] using hg⟩
 
 omit [IsCofiltered I] [LocallySmall.{u} I] [InitiallySmall.{u} I]
-  [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] in
+  [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] in
 /-- A point missed by the image of a stage is missed by the image of every stage over it. -/
 theorem notMem_range_map_comp {i i' j : I} (g : i ⟶ j) (h : i' ⟶ i) {x : D.obj j}
     (hx : x ∉ Set.range (D.map g).base) : x ∉ Set.range (D.map (h ≫ g)).base := by
@@ -121,3 +123,4 @@ theorem exists_forall_notMem_range_map_of_finite (hc : IsLimit c) (j : I) {E : S
 end AlgebraicGeometry
 
 end
+end Stacks

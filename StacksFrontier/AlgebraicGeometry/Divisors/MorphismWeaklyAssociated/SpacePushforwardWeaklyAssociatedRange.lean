@@ -29,15 +29,17 @@ this file supplies it.
 * [Stacks Project, Tag 0CUQ](https://stacks.math.columbia.edu/tag/0CUQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CUQ.** Let `f : X ⟶ Y` be a quasi-compact morphism of algebraic spaces over `S`,
 let `F` be a quasi-coherent `𝒪_X`-module and let `y` be a point of `Y` outside the image of
@@ -52,7 +54,7 @@ of `StacksFrontier/AlgebraicGeometry/Spaces/WeaklyAssociatedPushforward.lean`. -
 @[stacks 0CUQ "pointwise; f need not be quasi-separated"]
 theorem not_isWeaklyAssociatedPoint_modulePushforward
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hfqc : IsQuasiCompact B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (y : points B S hS Y.obj) (hy : y ∉ Set.range (pointsMap B S hS X.obj f.hom)) :
     ¬ IsWeaklyAssociatedPoint B S hS Y ((modulePushforward B S hS f).obj F) y :=
   not_isWeaklyAssociatedPoint_modulePushforward_of_notMem_range B S hS
@@ -69,7 +71,7 @@ This is the pointwise statement
 @[stacks 0CUQ "as an inclusion of sets of points; f need not be quasi-separated"]
 theorem weaklyAssociatedPoints_modulePushforward_subset_range
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hfqc : IsQuasiCompact B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     weaklyAssociatedPoints B S hS Y ((modulePushforward B S hS f).obj F) ⊆
       Set.range (pointsMap B S hS X.obj f.hom) := fun y hy =>
   not_not.1 fun hny =>
@@ -78,3 +80,4 @@ theorem weaklyAssociatedPoints_modulePushforward_subset_range
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -87,6 +87,7 @@ functors by name leaves nothing to synthesize against.
 * [Stacks Project, Tag 0D9E](https://stacks.math.columbia.edu/tag/0D9E)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
 attribute [local instance]
@@ -98,7 +99,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.SheafOfModules.Tensor
 open Stacks.Sheaves.RingedToposModules
 
@@ -352,3 +353,4 @@ theorem biproduct_ι_moduleProjectionTargetIso_inv_leg (hleg : S.ModuleSumFormul
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

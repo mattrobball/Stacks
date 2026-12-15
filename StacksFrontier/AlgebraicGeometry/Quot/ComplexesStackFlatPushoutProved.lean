@@ -41,19 +41,21 @@ spaces by [Stacks Project, Tag 07SY]
 * [Stacks Project, Tag 07W3](https://stacks.math.columbia.edu/tag/07W3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The inverse image of a multiplicative property of schemes contains the identities. -/
 private theorem containsIdentities_inverseImage {C : Type*} [Category C]
-    (P : MorphismProperty Scheme.{u}) [P.IsMultiplicative] (F : C ⥤ Scheme.{u}) :
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsMultiplicative] (F : C ⥤ AlgebraicGeometry.Scheme.{u}) :
     (P.inverseImage F).ContainsIdentities :=
   have : P.ContainsIdentities := MorphismProperty.IsMultiplicative.toContainsIdentities
   inferInstance
@@ -91,8 +93,8 @@ theorem isPushout_of_isFlat_of_isPushout_schemeSpace
     (BigFppfOver.toScheme B S hS)
   obtain ⟨A⟩ := C1573.nonempty_thickeningAffineAtlas_of_isPullback B S hS hiS hfS
     (𝟙 (yoneda.obj Y)) (𝟙 (yoneda.obj Z)) (𝟙 (yoneda.obj Z')) i f
-    (MorphismProperty.presheaf_of_isIso _ (𝟙 _)) (MorphismProperty.presheaf_of_isIso _ (𝟙 _))
-    (MorphismProperty.presheaf_of_isIso _ (𝟙 _)) .of_id_fst .of_id_snd
+    (CategoryTheory.MorphismProperty.presheaf_of_isIso _ (𝟙 _)) (CategoryTheory.MorphismProperty.presheaf_of_isIso _ (𝟙 _))
+    (CategoryTheory.MorphismProperty.presheaf_of_isIso _ (𝟙 _)) .of_id_fst .of_id_snd
   -- the pushout of algebraic spaces the atlas produces, and its chart
   obtain ⟨E, aY, bY, qm, hEpush, hqm, hqmS, hqmE, haX', hbY⟩ :=
     exists_pushout_chart_of_thickeningAffineAtlas B S hS A hiS
@@ -130,3 +132,4 @@ theorem isPushout_of_isFlat_of_isPushout_schemeSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

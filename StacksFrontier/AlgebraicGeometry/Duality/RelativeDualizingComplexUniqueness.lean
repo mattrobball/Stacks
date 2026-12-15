@@ -35,31 +35,33 @@ All in the namespace `AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex`:
 * [Stacks Project, Lemma 48.28.3 (Tag 0E2V)](https://stacks.math.columbia.edu/tag/0E2V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite StrictlyPerfect
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} [Flat f] [LocallyOfFinitePresentation f]
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
   {D : DiagonalOpen f}
 
-omit [Flat f] [LocallyOfFinitePresentation f] in
+omit [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] in
 /-- Pulling back a scalar endomorphism along `pr₁|_W` and composing with `ξ` is `a • ξ`. -/
 theorem comp_derivedPullbackProjMap_smul_id
     {K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
     (ξ : D.diagonalObject ⟶ D.derivedPullbackProj K) (a : Γ(X, ⊤)) :
     letI := Scheme.linearOXMod X
-    letI := D.proj.linearStructureSheafModules
+    letI := (linearStructureSheafModules D.proj)
     ξ ≫ D.derivedPullbackProjMap (a • 𝟙 K) = a • ξ :=
   let := Scheme.linearOXMod X
   let := Scheme.linearStructureSheafRing X
-  let := D.proj.linearStructureSheafModules
-  let := D.proj.linearStructureSheafRing
+  let := (linearStructureSheafModules D.proj)
+  let := (linearStructureSheafRing D.proj)
   (congrArg (ξ ≫ ·) (Scheme.Hom.derivedPullback_map_smul_id D.proj a K)).trans
     ((Linear.comp_smul _ _ _ _ _ _).trans
       (congrArg (fun t : D.diagonalObject ⟶ D.derivedPullbackProj K => a • t)
@@ -77,7 +79,7 @@ theorem eq_id_of_comp_derivedPullbackProjMap_eq
   obtain ⟨a, rfl⟩ := Scheme.exists_eq_smul_id_of_isIso_derivedSheafHomothety_oxMod X K
     hK.isIso_derivedSheafHomothety γ
   let := Scheme.linearOXMod X
-  let := D.proj.linearStructureSheafModules
+  let := (linearStructureSheafModules D.proj)
   have e := comp_derivedPullbackProjMap_smul_id ξ a
   have ha : a = 1 :=
     (D.existsUnique_eq_smul_of_isIso_diagonalAction hK.isIso_diagonalAction ξ).unique
@@ -85,7 +87,7 @@ theorem eq_id_of_comp_derivedPullbackProjMap_eq
   subst ha
   exact one_smul _ _
 
-omit [Flat f] [LocallyOfFinitePresentation f] in
+omit [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] in
 /-- `L pr₁^*` on morphisms preserves composition. -/
 theorem derivedPullbackProjMap_comp {K L M : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
     (φ : K ⟶ L) (ψ : L ⟶ M) :
@@ -93,14 +95,14 @@ theorem derivedPullbackProjMap_comp {K L M : DerivedCategory (OXMod.{u, u} X.toR
   (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
     D.proj.toLRSHom.toShHom).map_comp φ ψ
 
-omit [Flat f] [LocallyOfFinitePresentation f] in
+omit [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] in
 /-- `L pr₁^*` on morphisms preserves identities. -/
 theorem derivedPullbackProjMap_id (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
     D.derivedPullbackProjMap (𝟙 K) = 𝟙 (D.derivedPullbackProj K) :=
   (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
     D.proj.toLRSHom.toShHom).map_id K
 
-omit [Flat f] [LocallyOfFinitePresentation f] in
+omit [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] in
 /-- `L pr₁^*` of an isomorphism is an isomorphism. -/
 theorem isIso_derivedPullbackProjMap {K L : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
     (α : K ≅ L) : IsIso (D.derivedPullbackProjMap α.hom) :=
@@ -108,24 +110,24 @@ theorem isIso_derivedPullbackProjMap {K L : DerivedCategory (OXMod.{u, u} X.toRi
     by rw [← derivedPullbackProjMap_comp, α.hom_inv_id, derivedPullbackProjMap_id],
     by rw [← derivedPullbackProjMap_comp, α.inv_hom_id, derivedPullbackProjMap_id]⟩⟩
 
-omit [Flat f] [LocallyOfFinitePresentation f] in
+omit [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] in
 /-- Pulling back a scalar multiple of a morphism along `pr₁|_W` and composing with `ζ` is the
 scalar multiple of the composite. -/
 theorem comp_derivedPullbackProjMap_smul
     {K L : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
     (ζ : D.diagonalObject ⟶ D.derivedPullbackProj K) (a : Γ(X, ⊤)) (φ : K ⟶ L) :
     letI := Scheme.linearOXMod X
-    letI := D.proj.linearStructureSheafModules
+    letI := (linearStructureSheafModules D.proj)
     ζ ≫ D.derivedPullbackProjMap (a • φ) =
       a • (ζ ≫ D.derivedPullbackProjMap φ : D.diagonalObject ⟶ D.derivedPullbackProj L) :=
   let := Scheme.linearOXMod X
   let := Scheme.linearStructureSheafRing X
-  let := D.proj.linearStructureSheafModules
-  let := D.proj.linearStructureSheafRing
+  let := (linearStructureSheafModules D.proj)
+  let := (linearStructureSheafRing D.proj)
   (congrArg (ζ ≫ ·) (Scheme.Hom.derivedPullback_map_smul D.proj a φ)).trans
     (Linear.comp_smul _ _ _ _ _ _)
 
-omit [Flat f] [LocallyOfFinitePresentation f] in
+omit [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] in
 /-- The map defined by `ξ ≫ L pr₁^*α` is invertible when that defined by `ξ` is, for `α` an
 isomorphism. -/
 theorem isIso_diagonalAction_comp {K L : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
@@ -135,7 +137,7 @@ theorem isIso_diagonalAction_comp {K L : DerivedCategory (OXMod.{u, u} X.toRinge
   rw [D.diagonalAction_comp_derivedPullbackProjMap]
   infer_instance
 
-omit [Flat f] [LocallyOfFinitePresentation f] in
+omit [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] in
 /-- **Normalization.** If the maps defined by `ξ` and by `η` are invertible, every isomorphism
 `K ≅ L` can be rescaled by a unit of `Γ(X, 𝒪_X)` to an isomorphism sending `ξ` to `η`. -/
 theorem exists_iso_comp_eq_of_isIso {K L : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
@@ -144,7 +146,7 @@ theorem exists_iso_comp_eq_of_isIso {K L : DerivedCategory (OXMod.{u, u} X.toRin
     (hξ : IsIso (D.diagonalAction K ξ)) (hη : IsIso (D.diagonalAction L η)) (α : K ≅ L) :
     ∃ β : K ≅ L, ξ ≫ D.derivedPullbackProjMap β.hom = η := by
   let := Scheme.linearOXMod X
-  let := D.proj.linearStructureSheafModules
+  let := (linearStructureSheafModules D.proj)
   have hζ := isIso_diagonalAction_comp hξ α
   obtain ⟨s, hs, -⟩ := D.existsUnique_eq_smul_of_isIso_diagonalAction hη
     (ξ ≫ D.derivedPullbackProjMap α.hom)
@@ -189,7 +191,7 @@ theorem subsingleton_shiftedHom_of_iso' {𝒞 : Type*} [Category 𝒞] [HasShift
 /-- A morphism of `D(𝒪_X)` whose derived pullbacks to the members of a covering collection of
 opens (with intersections unions of members, and no negative self-Ext there) are identities is
 the identity. -/
-theorem eq_id_of_derivedPullback_opens_eq_id {X : Scheme.{u}} (B : Set X.Opens)
+theorem eq_id_of_derivedPullback_opens_eq_id {X : AlgebraicGeometry.Scheme.{u}} (B : Set X.Opens)
     (hcover : sSup B = ⊤) (hinter : ∀ U ∈ B, ∀ V ∈ B, U ⊓ V = sSup {W | W ∈ B ∧ W ≤ U ⊓ V})
     {M : DerivedCategory X.Modules}
     (hExt : ∀ U ∈ B, ∀ n : ℤ, n < 0 →
@@ -205,7 +207,7 @@ theorem eq_id_of_derivedPullback_opens_eq_id {X : Scheme.{u}} (B : Set X.Opens)
 /-- **Glueing isomorphisms.** A family of isomorphisms between the derived pullbacks of `K` and
 `L` to the members of a covering collection of opens, compatible with shrinking, comes from an
 isomorphism `K ≅ L`, provided `K` has no negative self-Ext on the members. -/
-theorem exists_iso_of_derivedPullback_opens {X : Scheme.{u}} (B : Set X.Opens)
+theorem exists_iso_of_derivedPullback_opens {X : AlgebraicGeometry.Scheme.{u}} (B : Set X.Opens)
     (hcover : sSup B = ⊤) (hinter : ∀ U ∈ B, ∀ V ∈ B, U ⊓ V = sSup {W | W ∈ B ∧ W ≤ U ⊓ V})
     {K L : DerivedCategory X.Modules}
     (hExt : ∀ U ∈ B, ∀ n : ℤ, n < 0 →
@@ -326,3 +328,4 @@ end Glueing
 end AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex
 
 end
+end Stacks

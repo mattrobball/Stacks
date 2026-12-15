@@ -81,8 +81,8 @@ instances here, as in the files they come from.
 @[expose] public section
 
 open CategoryTheory MonoidalCategory CategoryTheory.Sheaf PresheafOfModules AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.RingedSpace TopologicalSpace
-open SheafOfModules.GradedAlgebra
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace TopologicalSpace
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 open Stacks.PullbackTensorCoherence
 
 open scoped TensorProduct

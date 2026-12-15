@@ -116,7 +116,7 @@ public theorem isIso_comparisonMap_unit_of_principal (hf : f ∈ a)
     [IsAdicComplete (Ideal.span {f}) A] (hnzd : f ∈ nonZeroDivisors A)
     (hH1 : Module.Finite A
       (localCohomologyModule A a (Ideal.fg_of_isNoetherianRing a)
-        (Quot f (ModuleCat.of A A) 1) 1)) :
+        (FormalSections.Quot f (ModuleCat.of A A) 1) 1)) :
     IsIso (comparisonMap A (Ideal.span {f}) a
       (SheafOfModules.unit (complementZeroLocus A a : Scheme).ringCatSheaf)) :=
   isIso_comparisonMap_unit A a f
@@ -139,12 +139,12 @@ public theorem isQuasiAffineComplete_principal (hf : f ∈ a)
     [IsAdicComplete (Ideal.span {f}) A] (hnzd : f ∈ nonZeroDivisors A)
     (hH1 : Module.Finite A
       (localCohomologyModule A a (Ideal.fg_of_isNoetherianRing a)
-        (Quot f (ModuleCat.of A A) 1) 1)) :
+        (FormalSections.Quot f (ModuleCat.of A A) 1) 1)) :
     NeighbourhoodCompletion.IsQuasiAffineComplete (principalFormalLocusι A a f) := by
   have : IsLocallyNoetherian (complementZeroLocus A a : Scheme) :=
     AlgebraicGeometry.IsNoetherian.toIsLocallyNoetherian
-  have hcoh : (SheafOfModules.unit
-      (complementZeroLocus A a : Scheme).ringCatSheaf).IsCoherent :=
+  have hcoh : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit
+      (complementZeroLocus A a : Scheme).ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherentKernel.structureSheaf_isCoherent _
   have hqc : (SheafOfModules.unit
       (complementZeroLocus A a : Scheme).ringCatSheaf).IsQuasicoherent :=
@@ -190,7 +190,7 @@ public theorem completionFullyFaithfulComplete_principal (hf : f ∈ a)
     [IsAdicComplete (Ideal.span {f}) A] (hnzd : f ∈ nonZeroDivisors A)
     (hH1 : Module.Finite A
       (localCohomologyModule A a (Ideal.fg_of_isNoetherianRing a)
-        (Quot f (ModuleCat.of A A) 1) 1)) :
+        (FormalSections.Quot f (ModuleCat.of A A) 1) 1)) :
     NeighbourhoodCompletion.CompletionFullyFaithfulComplete (principalFormalLocusι A a f) :=
   have h := NeighbourhoodCompletion.implications_among_conditions (principalFormalLocusι A a f)
   h.2.2.1 (h.2.1 (h.1 (isQuasiAffineComplete_principal hf hnzd hH1)))
@@ -217,7 +217,7 @@ public theorem completionFullyFaithful_principal_finiteLocallyFree (hf : f ∈ a
     [IsAdicComplete (Ideal.span {f}) A] (hnzd : f ∈ nonZeroDivisors A)
     (hH1 : Module.Finite A
       (localCohomologyModule A a (Ideal.fg_of_isNoetherianRing a)
-        (Quot f (ModuleCat.of A A) 1) 1)) :
+        (FormalSections.Quot f (ModuleCat.of A A) 1) 1)) :
     ∀ G F : AlgebraicGeometry.SheafOfModules.CoherentModules
         (complementZeroLocus A a : Scheme).ringCatSheaf,
       AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree G.obj →

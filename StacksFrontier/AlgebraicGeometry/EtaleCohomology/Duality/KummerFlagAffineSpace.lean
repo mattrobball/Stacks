@@ -192,7 +192,7 @@ abbrev stdFun (d : ℕ) (m : Fin d) : Γ(𝔸(ULift.{u} (Fin d); Spec (.of K)), 
   (coordProj K ⟨m.rev⟩).appTop (Purity.coordinate K)
 
 /-- The closed part of the standard flag: the fibre of `x_{d-1-m}` over the origin. -/
-abbrev stdW (d : ℕ) (m : Fin d) : Scheme.{u} := pullback (coordProj K ⟨m.rev⟩) (Purity.origin K)
+abbrev stdW (d : ℕ) (m : Fin d) : Scheme.{u} := Limits.pullback (coordProj K ⟨m.rev⟩) (Purity.origin K)
 
 /-- The closed immersion of the fibre of `x_{d-1-m}` over the origin. -/
 abbrev stdι (d : ℕ) (m : Fin d) : stdW K d m ⟶ 𝔸(ULift.{u} (Fin d); Spec (.of K)) :=
@@ -227,7 +227,7 @@ some purity class of the same degree: the two differ by a scalar of the field `�
 theorem isPurityClassFun_of_ne_zero {T Y : Scheme.{u}}
     {P : EtaleModules.{u, 0} (ZMod ℓ) T ⥤ EtaleModules.{u, 0} (ZMod ℓ) Y} [P.Additive]
     [PreservesFiniteLimits P] [PreservesFiniteColimits P] {A : EtaleModules.{u, 0} (ZMod ℓ) Y}
-    {c : ℕ} {γ γ' : Ext (P.obj (unitSheaf (X := T) ℓ)) A c}
+    {c : ℕ} {γ γ' : Abelian.Ext (P.obj (unitSheaf (X := T) ℓ)) A c}
     (hγ : Purity.IsPurityClassFun ℓ P A γ) [IrreducibleSpace T] (hγ' : γ' ≠ 0) :
     Purity.IsPurityClassFun ℓ P A γ' := by
   obtain ⟨u, hu⟩ := (hγ.1 (unitSheaf (X := T) ℓ) 0 c (zero_add c)).2 γ'
@@ -246,7 +246,7 @@ theorem isPurityClassFun_of_ne_zero {T Y : Scheme.{u}}
 
 /-- A class whose inverse image along `θ ≫ i` is nonzero has nonzero inverse image along `i`. -/
 private theorem mapExactFunctor_inverseImage_ne_zero_of_comp {Y W X : Scheme.{u}} (θ : Y ⟶ W)
-    (i : W ⟶ X) {F G : EtaleModules.{u, 0} (ZMod ℓ) X} {q : ℕ} (x : Ext F G q)
+    (i : W ⟶ X) {F G : EtaleModules.{u, 0} (ZMod ℓ) X} {q : ℕ} (x : Abelian.Ext F G q)
     (hx : x.mapExactFunctor (etaleModuleInverseImage.{u, 0} (ZMod ℓ) (θ ≫ i)) ≠ 0) :
     x.mapExactFunctor (etaleModuleInverseImage.{u, 0} (ZMod ℓ) i) ≠ 0 := by
   intro hy
@@ -261,7 +261,7 @@ private theorem mapExactFunctor_inverseImage_ne_zero_of_comp {Y W X : Scheme.{u}
 
 private theorem mk₀_directImage_map_inv_comp_hom_comp {X W : Scheme.{u}} (i : W ⟶ X)
     {A B : EtaleModules.{u, 0} (ZMod ℓ) W} (e : A ≅ B) {Z : EtaleModules.{u, 0} (ZMod ℓ) X}
-    {k : ℕ} (δ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj B) Z k) :
+    {k : ℕ} (δ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj B) Z k) :
     (Ext.mk₀ ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).map e.inv)).comp
       ((Ext.mk₀ ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).map e.hom)).comp δ (zero_add k))
         (zero_add k) = δ := by
@@ -272,9 +272,9 @@ private theorem mk₀_directImage_map_inv_comp_hom_comp {X W : Scheme.{u}} (i : 
 followed by a class `δ` which is, through an isomorphism `Λ_W ≅ i⁻¹ Λ_X`, a purity class. -/
 private theorem comp_ne_zero_of_isPurityClassFun {X W : Scheme.{u}} (i : W ⟶ X)
     [IsClosedImmersion i] {F : EtaleModules.{u, 0} (ZMod ℓ) X} {q q' : ℕ}
-    (x : Ext F (unitSheaf (X := X) ℓ) q)
+    (x : Abelian.Ext F (unitSheaf (X := X) ℓ) q)
     (e : unitSheaf (X := W) ℓ ≅ (etaleModuleInverseImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf ℓ))
-    (δ : Ext ((closedRestriction (N := ℓ) i).obj (unitSheaf ℓ)) (unitSheaf (X := X) ℓ) 2)
+    (δ : Abelian.Ext ((closedRestriction (N := ℓ) i).obj (unitSheaf ℓ)) (unitSheaf (X := X) ℓ) 2)
     (hδ : Purity.IsPurityClassFun ℓ (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i)
       (unitSheaf (X := X) ℓ)
       ((Ext.mk₀ ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).map e.hom)).comp δ (zero_add 2)))
@@ -285,7 +285,7 @@ private theorem comp_ne_zero_of_isPurityClassFun {X W : Scheme.{u}} (i : W ⟶ X
   apply hx
   apply (Stacks.ExtAdjunction.postcomp_mk₀_bijective_of_isIso e.inv q).1
   change (x.mapExactFunctor _).comp (Ext.mk₀ e.inv) (add_zero _) =
-    (0 : Ext _ _ q).comp (Ext.mk₀ e.inv) (add_zero _)
+    (0 : Abelian.Ext _ _ q).comp (Ext.mk₀ e.inv) (add_zero _)
   rw [Ext.zero_comp]
   apply (hδ.1 _ q q' h).1
   beta_reduce

@@ -29,13 +29,15 @@ kills a class of `H²` with such coefficients on the base change to `X_K` of a s
 * `AlgebraicGeometry.exists_unit_map_eq_zero_of_eq_two` — the effacement hypothesis in degree two.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.EtaleCohomology Stacks.GroupCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.EtaleCohomology Stacks.GroupCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
   (Λ : Type) [Ring Λ] [Finite Λ]
@@ -43,16 +45,16 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : Geome
 /-- Sheafification of presheaves of `Λ`-modules on Mathlib's small étale site, pinned at
 `u + 1`. -/
 local instance (priority := 3000) etaleModules_hasSheafify_objectUniverse_degreeTwo (Λ : Type)
-    [Ring Λ] (Y : Scheme.{u}) : HasSheafify Y.smallEtaleTopology (ModuleCat.{u + 1} Λ) :=
+    [Ring Λ] (Y : AlgebraicGeometry.Scheme.{u}) : HasSheafify Y.smallEtaleTopology (ModuleCat.{u + 1} Λ) :=
   etaleModules_hasSheafify.{u, 0} Λ Y
 
 /-- Enough injectives for sheaves of `Λ`-modules on Mathlib's small étale site, pinned at
 `u + 1`. -/
 local instance (priority := 3000) etaleModules_enoughInjectives_objectUniverse_degreeTwo
-    (Λ : Type) [Ring Λ] (Y : Scheme.{u}) : EnoughInjectives (EtaleModules.{u, 0} Λ Y) :=
+    (Λ : Type) [Ring Λ] (Y : AlgebraicGeometry.Scheme.{u}) : EnoughInjectives (EtaleModules.{u, 0} Λ Y) :=
   etaleModules_enoughInjectives.{u, 0} Λ Y
 
-variable {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k)) (K : Type u) [Field K] [Algebra k K]
+variable {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k)) (K : Type u) [Field K] [Algebra k K]
 
 /-- **The effacement hypothesis in degree two.** For `X` quasi-compact and quasi-separated over
 `k`, `K/k` algebraic with `K` algebraically closed, `X_K` a smooth proper connected curve over
@@ -63,8 +65,8 @@ theorem exists_unit_map_eq_zero_of_eq_two [CompactSpace X.obj] [QuasiSeparatedSp
     [Algebra.IsAlgebraic k K] [IsAlgClosed K]
     [ConnectedSpace (Stacks.Frobenius.fieldBaseChange (Over.mk f) K)]
     [IsCurve K (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))]
-    [Smooth (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))]
-    [IsProper (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))]
+    [AlgebraicGeometry.Smooth (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))]
+    [AlgebraicGeometry.IsProper (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))]
     (z : GeometricPoint (Stacks.Frobenius.fieldBaseChange (Over.mk f) K))
     (hχ : ∀ e : ℕ,
       ∃ χ : EtaleFundamentalGroup (Stacks.Frobenius.fieldBaseChange (Over.mk f) K) z →*
@@ -75,7 +77,7 @@ theorem exists_unit_map_eq_zero_of_eq_two [CompactSpace X.obj] [QuasiSeparatedSp
     (ξ : ((etaleModuleGlobalSections.{u, 0} Λ
         (Stacks.Frobenius.fieldBaseChange (Over.mk f) K)).rightDerived (1 + 1)).obj
           ((geometricRepresentationSheaf B X x Λ f K).obj M)) :
-    ∃ (Y : Scheme.{u}) (π : Y ⟶ X.obj) (_ : IsFinite π) (_ : Etale π) (_ : Surjective π),
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (π : Y ⟶ X.obj) (_ : AlgebraicGeometry.IsFinite π) (_ : AlgebraicGeometry.Etale π) (_ : AlgebraicGeometry.Surjective π),
       ((etaleModuleGlobalSections.{u, 0} Λ
         (Stacks.Frobenius.fieldBaseChange (Over.mk f) K)).rightDerived (1 + 1)).map
         ((etaleModuleInverseImage.{u, 0} Λ
@@ -98,3 +100,4 @@ theorem exists_unit_map_eq_zero_of_eq_two [CompactSpace X.obj] [QuasiSeparatedSp
 end AlgebraicGeometry
 
 end
+end Stacks

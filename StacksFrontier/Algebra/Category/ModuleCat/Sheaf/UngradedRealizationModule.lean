@@ -473,8 +473,8 @@ variable {C : Type u'} [Category.{v'} C] {J : GrothendieckTopology C} {R : Sheaf
 
 /-- A graded module over a sheaf of graded algebras, read as a graded module of presheaves of
 modules by forgetting the sheaf conditions on its pieces. -/
-def GradedModule.toPresheafGradedModule {A : GradedAlgebra.{w, w} R}
-    (M : GradedModule.{w, w, w} A) :
+def _root_.Stacks.SheafOfModules.GradedModule.toPresheafGradedModule {A : Stacks.SheafOfModules.GradedAlgebra.{w, w} R}
+    (M : Stacks.SheafOfModules.GradedModule.{w, w, w} A) :
     Stacks.GradedModule A.toPresheafGradedAlgebra (fun n : ℤ => (M.piece n).val) where
   smul := M.smul
   smul_smul_left := M.smul_smul_left
@@ -485,25 +485,25 @@ def GradedModule.toPresheafGradedModule {A : GradedAlgebra.{w, w} R}
 
 /-- Commutativity of a sheaf of graded algebras: `Stacks.GradedAlgebra.IsCommutative` for the
 graded algebra of presheaves of modules it determines. -/
-abbrev GradedAlgebra.IsCommutative (A : GradedAlgebra.{w, w} R) : Prop :=
+abbrev _root_.Stacks.SheafOfModules.GradedAlgebra.IsCommutative (A : Stacks.SheafOfModules.GradedAlgebra.{w, w} R) : Prop :=
   A.toPresheafGradedAlgebra.IsCommutative
 
 section Ungraded
 
 variable [HasSheafify J RingCat.{w}] [J.WEqualsLocallyBijective RingCat.{w}]
   [HasWeakSheafify J AddCommGrpCat.{w}] [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  {A : GradedAlgebra.{w, w} R} [A.IsCommutative] (M : GradedModule.{w, w, w} A)
+  {A : Stacks.SheafOfModules.GradedAlgebra.{w, w} R} [A.IsCommutative] (M : Stacks.SheafOfModules.GradedModule.{w, w, w} A)
 
 /-- The total module `⨁ₙ Mₙ` of a graded module over a sheaf of graded algebras, as a sheaf of
 modules over the ungraded realization `SheafOfModules.GradedAlgebra.ungradedSheaf`: the
 sheafification of the presheaf of modules `Stacks.GradedModule.totalPresheafMod` along the
 sheafification unit of the ungraded realization. -/
-noncomputable def GradedModule.ungradedSheaf : SheafOfModules.{w} A.ungradedSheaf :=
+noncomputable def _root_.Stacks.SheafOfModules.GradedModule.ungradedSheaf : SheafOfModules.{w} A.ungradedSheaf :=
   (PresheafOfModules.sheafification (A.toPresheafGradedAlgebra.toTotalSheaf J)).obj
     M.toPresheafGradedModule.totalPresheafMod
 
 /-- The sheafification unit of the total module. -/
-noncomputable def GradedModule.toUngradedSheaf :
+noncomputable def _root_.Stacks.SheafOfModules.GradedModule.toUngradedSheaf :
     M.toPresheafGradedModule.totalPresheafMod ⟶
       (PresheafOfModules.restrictScalars (A.toPresheafGradedAlgebra.toTotalSheaf J)).obj
         ((SheafOfModules.forget A.ungradedSheaf).obj M.ungradedSheaf) :=
@@ -511,14 +511,14 @@ noncomputable def GradedModule.toUngradedSheaf :
     (A.toPresheafGradedAlgebra.toTotalSheaf J)).unit.app _
 
 /-- A homogeneous local section of a graded module, viewed in the total module. -/
-noncomputable def GradedModule.ungradedIncl {X : Cᵒᵖ} (n : ℤ) (x : (M.piece n).val.obj X) :
+noncomputable def _root_.Stacks.SheafOfModules.GradedModule.ungradedIncl {X : Cᵒᵖ} (n : ℤ) (x : (M.piece n).val.obj X) :
     (M.ungradedSheaf.val.obj X : Type w) :=
   M.toUngradedSheaf.app X (M.toPresheafGradedModule.incl n x)
 
 /-- Morphisms of sheaves of modules out of the total module are the morphisms of presheaves of
 modules out of the presheaf total module, read through the sheafification unit of the ungraded
 realization. -/
-noncomputable def GradedModule.ungradedSheafHomEquiv (F : SheafOfModules.{w} A.ungradedSheaf) :
+noncomputable def _root_.Stacks.SheafOfModules.GradedModule.ungradedSheafHomEquiv (F : SheafOfModules.{w} A.ungradedSheaf) :
     (M.ungradedSheaf ⟶ F) ≃
       (M.toPresheafGradedModule.totalPresheafMod ⟶
         (PresheafOfModules.restrictScalars (A.toPresheafGradedAlgebra.toTotalSheaf J)).obj
@@ -527,7 +527,7 @@ noncomputable def GradedModule.ungradedSheafHomEquiv (F : SheafOfModules.{w} A.u
 
 /-- The morphism of sheaves of modules out of the total module determined by a morphism of
 presheaves of modules out of the presheaf total module. -/
-noncomputable def GradedModule.ungradedSheafLift (F : SheafOfModules.{w} A.ungradedSheaf)
+noncomputable def _root_.Stacks.SheafOfModules.GradedModule.ungradedSheafLift (F : SheafOfModules.{w} A.ungradedSheaf)
     (φ : M.toPresheafGradedModule.totalPresheafMod ⟶
       (PresheafOfModules.restrictScalars (A.toPresheafGradedAlgebra.toTotalSheaf J)).obj
         ((SheafOfModules.forget A.ungradedSheaf).obj F)) :
@@ -535,7 +535,7 @@ noncomputable def GradedModule.ungradedSheafLift (F : SheafOfModules.{w} A.ungra
   (M.ungradedSheafHomEquiv F).symm φ
 
 /-- The lift restricts along the sheafification unit to the given morphism. -/
-theorem GradedModule.ungradedSheafHomEquiv_ungradedSheafLift
+theorem _root_.Stacks.SheafOfModules.GradedModule.ungradedSheafHomEquiv_ungradedSheafLift
     (F : SheafOfModules.{w} A.ungradedSheaf)
     (φ : M.toPresheafGradedModule.totalPresheafMod ⟶
       (PresheafOfModules.restrictScalars (A.toPresheafGradedAlgebra.toTotalSheaf J)).obj

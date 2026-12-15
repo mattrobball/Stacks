@@ -32,6 +32,7 @@ faithful, so it reflects the limits and colimits that `a` produces.
 * [Stacks Project, Tag 06WN](https://stacks.math.columbia.edu/tag/06WN)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.quasicoherentSheaves_isWeakSerreClass_schemeUniverse
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -39,13 +40,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
   (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
@@ -58,7 +60,7 @@ theorem exactFunctor_spaceRestriction :
     (algebraicSpaceStack.{u, w} B S hS U hU).val.isFiberedInGroupoids
     𝒳.val.isFiberedInGroupoids
     (StacksRepresentableCFG.EquivalenceOver.refl _)
-    (CatFiberedInGroupoids.homFunctor f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
     (BigFppfOver.isFibredOneMorphism_homFunctor B S hS f.hom)
 
 /-- The inclusion `LQCoh(𝒪_𝒳) ⊆ Mod(𝒳_étale, 𝒪_𝒳)` is exact (Stacks 06WM (2)). -/
@@ -95,8 +97,8 @@ theorem exactFunctor_lqcohFbcToLqcoh : exactFunctor _ _ (lqcohFbcToLqcoh B S hS 
     𝒳.val.isFiberedInGroupoids
   have hW := Stack.isWeakSerreClass_lqcohSheafFbcEtaleModules B (associatedBigEtaleSite B) rfl S
     hS 𝒳
-  have := @ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _ _ _ _ hW
-  have := @ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _ _ _ _ hW
+  have := @CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _ _ _ _ hW
+  have := @CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _ _ _ _ hW
   have e : lqcohFbcToLqcoh B S hS 𝒳 ⋙ ObjectProperty.ι _ ≅ ObjectProperty.ι _ :=
     ObjectProperty.liftCompιIso _ _ _
   have : PreservesFiniteLimits (lqcohFbcToLqcoh B S hS 𝒳 ⋙ ObjectProperty.ι _) :=
@@ -140,13 +142,13 @@ theorem preservesColimitsOfSize_spaceRestriction :
     (algebraicSpaceStack.{u, w} B S hS U hU).val.val.p 𝒳.val.val.p
     (algebraicSpaceStack.{u, w} B S hS U hU).val.isFiberedInGroupoids
     (StacksRepresentableCFG.EquivalenceOver.refl _)
-    (CatFiberedInGroupoids.homFunctor f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
     (BigFppfOver.isFibredOneMorphism_homFunctor B S hS f.hom)
   let := Space.isCocontinuous_etaleChartToFibred (U := ⟨U, hU⟩) B S hS
     (algebraicSpaceStack.{u, w} B S hS U hU).val.val.p 𝒳.val.val.p
     (algebraicSpaceStack.{u, w} B S hS U hU).val.isFiberedInGroupoids
     (StacksRepresentableCFG.EquivalenceOver.refl _)
-    (CatFiberedInGroupoids.homFunctor f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
     (BigFppfOver.isFibredOneMorphism_homFunctor B S hS f.hom)
   let : HasSheafify (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .etale)
       AddCommGrpCat.{u} :=
@@ -203,3 +205,4 @@ theorem preservesColimitsOfSize_qcohSpaceRestriction :
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

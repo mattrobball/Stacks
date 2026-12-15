@@ -113,13 +113,15 @@ and the same `v` is the index universe of `AlgebraicGeometry.Space.ChowTarget`.
 * [Stacks Project, Tag 0EQ6](https://stacks.math.columbia.edu/tag/0EQ6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -130,7 +132,7 @@ attribute [local instance] pointTopology
 
 section OrdInverse
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
 variable (hdec : IsDecentSpace B S hS Y) (Z : PrimeDivisor B S hS Y)
 variable [Nontrivial ↥(Z.genericHenselianLocalRing B S hS hY hdec)]
@@ -362,7 +364,7 @@ cycles rationally equivalent to zero, applied to `α - α = 0`, `β - α = -(α 
 @[stacks 0EQ6 "part (3): ∼_rat is an equivalence relation, from the subgroup property of the \
 cycles rationally equivalent to zero"]
 theorem rationallyEquivalent_equivalence (sX : X ⟶ D.space) (hX : D.IsGood sX) (k : ℤ) :
-    Equivalence (RationallyEquivalent.{v} D sX hX k) where
+    _root_.Equivalence (RationallyEquivalent.{v} D sX hX k) where
   refl α := by
     have h := isRationallyEquivalentToZero_zero.{v} D sX hX k
     rwa [← sub_self α] at h
@@ -457,3 +459,4 @@ end ChowGroup
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -24,11 +24,13 @@ what upgrades a glued fibre morphism for `p` to a fibre morphism for `F` in
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v₁ u₁ v₂ u₂ v₃ u₃
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} {𝒳 : Type u₂} {𝒴 : Type u₃}
   [Category.{v₁} 𝒞] [Category.{v₂} 𝒳] [Category.{v₃} 𝒴]
@@ -106,3 +108,4 @@ theorem fibre_base_id_of_cover
   rw [hg_uniq b hb_sol, ← hg_uniq (𝟙 U) hid_sol]
 
 end CategoryTheory.Functor
+end Stacks

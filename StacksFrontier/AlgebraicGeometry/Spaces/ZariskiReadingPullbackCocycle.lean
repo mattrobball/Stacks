@@ -41,11 +41,13 @@ compared inside a large term; the strict form is deduced at the end.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 section Cocycle
 
@@ -80,11 +82,11 @@ theorem homEquiv_app_comp_eq_comp_homEquiv (hτ : conjugateEquiv (b₂.comp b₁
   rw [hτ] at hc
   have hn := rτ.naturality f
   simp only [Functor.comp_map] at hn
-  rw [homEquiv_unit, Functor.map_comp, ← Category.assoc, ← hc, Category.assoc]
+  rw [Adjunction.homEquiv_unit, Functor.map_comp, ← Category.assoc, ← hc, Category.assoc]
   simp only [Functor.comp_obj]
   rw [← hn, ← Category.assoc]
   congr 1
-  rw [comp_unit_app, homEquiv_unit, homEquiv_unit, Functor.map_comp]
+  rw [Adjunction.comp_unit_app, Adjunction.homEquiv_unit, Adjunction.homEquiv_unit, Functor.map_comp]
   simp only [Functor.comp_obj, Category.assoc]
 
 /-- **The cocycle law of transposed comparisons**: for adjunctions composing up to comparisons
@@ -92,7 +94,7 @@ of left and of right adjoints, and comparisons `σ₂`, `σ₁`, `σ` compatible
 of right adjoints, the transposed comparison of the composite is the pasting of the two
 transposed comparisons, read through the comparisons of left adjoints. -/
 theorem transposeComparison_comp
-    (hφ : eφ = leftAdjointUniq ((a₂.comp a₁).ofNatIsoRight rφ) a)
+    (hφ : eφ = Adjunction.leftAdjointUniq ((a₂.comp a₁).ofNatIsoRight rφ) a)
     (hτ : conjugateEquiv (b₂.comp b₁) b eτ = rτ)
     (hσ : ∀ M, Z.map (rφ.hom.app M) ≫ σ.app M =
       σ₂.app (φ₁l.obj M) ≫ τ₂l.map (σ₁.app M) ≫ rτ.app (Z''.obj M))
@@ -103,7 +105,7 @@ theorem transposeComparison_comp
   have hu := unit_comp_map_unit_comp_map_eq_unit a₂ a₁ a rφ eφ hφ N
   apply (b.homEquiv _ _).injective
   rw [homEquiv_app_comp_eq_comp_homEquiv b₂ b₁ b eτ rτ hτ, homEquiv_transposeComparison,
-    homEquiv_naturality_left, homEquiv_naturality_right, homEquiv_naturality_right,
+    Adjunction.homEquiv_naturality_left, Adjunction.homEquiv_naturality_right, Adjunction.homEquiv_naturality_right,
     homEquiv_transposeComparison, homEquiv_transposeComparison]
   have h₁ := congrArg τ₂l.map (σ₁.naturality (eφ.hom.app N))
   have h₂ := σ₂.naturality (a₁.unit.app (φ₂u.obj N) ≫ φ₁l.map (eφ.hom.app N))
@@ -117,7 +119,7 @@ theorem transposeComparison_comp
 /-- `CategoryTheory.Adjunction.transposeComparison_comp`, as an equation of natural
 transformations. -/
 theorem transposeComparisonNatTrans_comp
-    (hφ : eφ = leftAdjointUniq ((a₂.comp a₁).ofNatIsoRight rφ) a)
+    (hφ : eφ = Adjunction.leftAdjointUniq ((a₂.comp a₁).ofNatIsoRight rφ) a)
     (hτ : conjugateEquiv (b₂.comp b₁) b eτ = rτ)
     (hσ : Functor.whiskerRight rφ.hom Z ≫ σ =
       Functor.whiskerLeft φ₁l σ₂ ≫ Functor.whiskerRight σ₁ τ₂l ≫ Functor.whiskerLeft Z'' rτ) :
@@ -152,7 +154,7 @@ theorem transposeComparison_id (hφ : conjugateEquiv .id a eφ = rφ)
   rw [hτ] at hcτ
   simp only [Adjunction.id, Functor.id_obj, NatTrans.id_app, Category.id_comp] at hcφ hcτ
   apply (b.homEquiv _ _).injective
-  rw [homEquiv_naturality_right, homEquiv_transposeComparison, homEquiv_unit, ← hcτ, ← hσ N,
+  rw [Adjunction.homEquiv_naturality_right, homEquiv_transposeComparison, Adjunction.homEquiv_unit, ← hcτ, ← hσ N,
     hcφ]
   have h := σ.naturality (eφ.app N)
   simp only [Functor.comp_map, Functor.comp_obj, Functor.id_obj] at h
@@ -163,8 +165,9 @@ end Unit
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf (ringedSpaceHom)
 
@@ -198,30 +201,30 @@ end OfEq
 
 section SchemeOfEq
 
-variable {X X' X'' : Scheme.{u}} (f : X'' ⟶ X') (g : X' ⟶ X) (k : X'' ⟶ X) (h : f ≫ g = k)
+variable {X X' X'' : AlgebraicGeometry.Scheme.{u}} (f : X'' ⟶ X') (g : X' ⟶ X) (k : X'' ⟶ X) (h : f ≫ g = k)
 
 /-- The composition law of inverse images of modules on schemes, with the composite given
 under another name. -/
 def schemePullbackCompOfEq :
-    Scheme.Modules.pullback g ⋙ Scheme.Modules.pullback f ≅ Scheme.Modules.pullback k :=
-  Scheme.Modules.pullbackComp f g ≪≫ eqToIso (congrArg Scheme.Modules.pullback h)
+    AlgebraicGeometry.Scheme.Modules.pullback g ⋙ AlgebraicGeometry.Scheme.Modules.pullback f ≅ AlgebraicGeometry.Scheme.Modules.pullback k :=
+  AlgebraicGeometry.Scheme.Modules.pullbackComp f g ≪≫ eqToIso (congrArg AlgebraicGeometry.Scheme.Modules.pullback h)
 
 /-- The composition law of direct images of modules on schemes, with the composite given under
 another name. -/
 def schemePushforwardCompOfEq :
-    Scheme.Modules.pushforward f ⋙ Scheme.Modules.pushforward g ≅ Scheme.Modules.pushforward k :=
-  Scheme.Modules.pushforwardComp f g ≪≫ eqToIso (congrArg Scheme.Modules.pushforward h)
+    AlgebraicGeometry.Scheme.Modules.pushforward f ⋙ AlgebraicGeometry.Scheme.Modules.pushforward g ≅ AlgebraicGeometry.Scheme.Modules.pushforward k :=
+  AlgebraicGeometry.Scheme.Modules.pushforwardComp f g ≪≫ eqToIso (congrArg AlgebraicGeometry.Scheme.Modules.pushforward h)
 
 /-- The composition laws of inverse and of direct images of modules on schemes are conjugate,
 with the composite given under another name. -/
 theorem conjugateEquiv_schemePullbackCompOfEq_inv :
-    conjugateEquiv ((Scheme.Modules.pullbackPushforwardAdjunction g).comp
-        (Scheme.Modules.pullbackPushforwardAdjunction f))
-      (Scheme.Modules.pullbackPushforwardAdjunction k) (schemePullbackCompOfEq f g k h).inv =
+    conjugateEquiv ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).comp
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f))
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction k) (schemePullbackCompOfEq f g k h).inv =
       (schemePushforwardCompOfEq f g k h).hom := by
   subst h
   simp only [schemePullbackCompOfEq, schemePushforwardCompOfEq, eqToIso_refl, Iso.trans_refl]
-  exact Scheme.Modules.conjugateEquiv_pullbackComp_inv f g
+  exact AlgebraicGeometry.Scheme.Modules.conjugateEquiv_pullbackComp_inv f g
 
 end SchemeOfEq
 
@@ -254,9 +257,9 @@ theorem zariskiDirectImageNatTrans_comp
           (representedSpaceMap B S hS τ₂)).hom.app M) ≫
         (zariskiDirectImageNatTrans (τ₁ ≫ τ₂)).app M =
       (zariskiDirectImageNatTrans τ₂).app ((testToposHom τ₁).pushforwardModules.obj M) ≫
-        (Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map τ₂)).map
+        (AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map τ₂)).map
           ((zariskiDirectImageNatTrans τ₁).app M) ≫
-        (Scheme.Modules.pushforwardComp ((BigFppfOver.toScheme B S hS).map τ₁)
+        (AlgebraicGeometry.Scheme.Modules.pushforwardComp ((BigFppfOver.toScheme B S hS).map τ₁)
           ((BigFppfOver.toScheme B S hS).map τ₂)).hom.app
           ((zariskiReadingFunctor T'').obj M) :=
   SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun O =>
@@ -271,9 +274,9 @@ theorem zariskiDirectImageNatTrans_whisker_comp :
         zariskiDirectImageNatTrans (τ₁ ≫ τ₂) =
       Functor.whiskerLeft (testToposHom τ₁).pushforwardModules (zariskiDirectImageNatTrans τ₂) ≫
         Functor.whiskerRight (zariskiDirectImageNatTrans τ₁)
-          (Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map τ₂)) ≫
+          (AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map τ₂)) ≫
         Functor.whiskerLeft (zariskiReadingFunctor T'')
-          (Scheme.Modules.pushforwardComp ((BigFppfOver.toScheme B S hS).map τ₁)
+          (AlgebraicGeometry.Scheme.Modules.pushforwardComp ((BigFppfOver.toScheme B S hS).map τ₁)
             ((BigFppfOver.toScheme B S hS).map τ₂)).hom :=
   NatTrans.ext (funext fun M => SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun O =>
     ModuleCat.hom_ext (LinearMap.ext fun x =>
@@ -288,7 +291,7 @@ theorem zariskiDirectImageNatTrans_whisker_comp_of_eq :
         zariskiDirectImageNatTrans τ =
       Functor.whiskerLeft (testToposHom τ₁).pushforwardModules (zariskiDirectImageNatTrans τ₂) ≫
         Functor.whiskerRight (zariskiDirectImageNatTrans τ₁)
-          (Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map τ₂)) ≫
+          (AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map τ₂)) ≫
         Functor.whiskerLeft (zariskiReadingFunctor T'')
           (schemePushforwardCompOfEq ((BigFppfOver.toScheme B S hS).map τ₁)
             ((BigFppfOver.toScheme B S hS).map τ₂) ((BigFppfOver.toScheme B S hS).map τ)
@@ -300,7 +303,7 @@ theorem zariskiDirectImageNatTrans_whisker_comp_of_eq :
         (zariskiReadingFunctor T) ≫ zariskiDirectImageNatTrans (τ₁ ≫ τ₂) =
       Functor.whiskerLeft (testToposHom τ₁).pushforwardModules (zariskiDirectImageNatTrans τ₂) ≫
         Functor.whiskerRight (zariskiDirectImageNatTrans τ₁)
-          (Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map τ₂)) ≫
+          (AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map τ₂)) ≫
         Functor.whiskerLeft (zariskiReadingFunctor T'')
           (schemePushforwardCompOfEq ((BigFppfOver.toScheme B S hS).map τ₁)
             ((BigFppfOver.toScheme B S hS).map τ₂)
@@ -320,20 +323,20 @@ theorem zariskiReadingPullbackHom_whisker_comp_of_eq :
           ((BigFppfOver.toScheme B S hS).map τ₂) ((BigFppfOver.toScheme B S hS).map τ)
           (toScheme_map_comp_of_eq τ₁ τ₂ τ hτ)).inv ≫
         Functor.whiskerRight (zariskiReadingPullbackHom τ₂)
-          (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ₁)) ≫
+          (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ₁)) ≫
         Functor.whiskerLeft (modulePullback B S hS (representedSpaceMap B S hS τ₂))
           (zariskiReadingPullbackHom τ₁) ≫
         Functor.whiskerRight (modulePullbackCompIsoOfEq B S hS (representedSpaceMap B S hS τ₁)
           (representedSpaceMap B S hS τ₂)
           (representedSpaceMap_comp_of_eq τ₁ τ₂ τ hτ)).hom (zariskiReadingFunctor T'') =
       zariskiReadingPullbackHom τ :=
-  Adjunction.transposeComparisonNatTrans_comp
+  CategoryTheory.Adjunction.transposeComparisonNatTrans_comp
     (etaleModuleAdjunction (representedSpaceMap B S hS τ₂))
     (etaleModuleAdjunction (representedSpaceMap B S hS τ₁))
     (etaleModuleAdjunction (representedSpaceMap B S hS τ))
-    (Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map τ₂))
-    (Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map τ₁))
-    (Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map τ))
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map τ₂))
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map τ₁))
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction ((BigFppfOver.toScheme B S hS).map τ))
     (zariskiDirectImageNatTrans τ₂) (zariskiDirectImageNatTrans τ₁) (zariskiDirectImageNatTrans τ)
     (modulePullbackCompIsoOfEq B S hS (representedSpaceMap B S hS τ₁)
       (representedSpaceMap B S hS τ₂)
@@ -358,7 +361,7 @@ theorem zariskiReadingPullbackHom_comp_of_eq
     (schemePullbackCompOfEq ((BigFppfOver.toScheme B S hS).map τ₁)
           ((BigFppfOver.toScheme B S hS).map τ₂) ((BigFppfOver.toScheme B S hS).map τ)
           (toScheme_map_comp_of_eq τ₁ τ₂ τ hτ)).inv.app ((zariskiReadingFunctor T).obj N) ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ₁)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ₁)).map
           ((zariskiReadingPullbackHom τ₂).app N) ≫
         (zariskiReadingPullbackHom τ₁).app
           ((modulePullback B S hS (representedSpaceMap B S hS τ₂)).obj N) ≫
@@ -374,9 +377,9 @@ by the base change along `τ₁`, through the composition laws `Scheme.Modules.p
 `AlgebraicGeometry.Space.modulePullbackCompIso` of inverse images of modules. -/
 theorem zariskiReadingPullbackHom_comp
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)) :
-    (Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map τ₁)
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map τ₁)
           ((BigFppfOver.toScheme B S hS).map τ₂)).inv.app ((zariskiReadingFunctor T).obj N) ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ₁)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ₁)).map
           ((zariskiReadingPullbackHom τ₂).app N) ≫
         (zariskiReadingPullbackHom τ₁).app
           ((modulePullback B S hS (representedSpaceMap B S hS τ₂)).obj N) ≫
@@ -387,7 +390,7 @@ theorem zariskiReadingPullbackHom_comp
           ((BigFppfOver.toScheme B S hS).map τ₂)
           ((BigFppfOver.toScheme B S hS).map τ₁ ≫ (BigFppfOver.toScheme B S hS).map τ₂)
           rfl).inv.app ((zariskiReadingFunctor T).obj N) ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ₁)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map τ₁)).map
           ((zariskiReadingPullbackHom τ₂).app N) ≫
         (zariskiReadingPullbackHom τ₁).app
           ((modulePullback B S hS (representedSpaceMap B S hS τ₂)).obj N) ≫
@@ -402,3 +405,4 @@ theorem zariskiReadingPullbackHom_comp
 end Comp
 
 end AlgebraicGeometry.Space
+end Stacks

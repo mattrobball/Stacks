@@ -23,13 +23,15 @@ The double overlap of the reduction `C' ⧸ I C'` over `A' ⧸ I` is the reducti
 * `AlgebraicGeometry.Stack.GroupoidLift.StackChart.exists_hom_of_chart`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
-open CategoryTheory Opposite Limits
+open scoped _root_.TensorProduct
+open _root_.CategoryTheory Opposite Limits
 open AlgebraicGeometry.Space.ChartDescent
 
 namespace AlgebraicGeometry.Stack.GroupoidLift
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
@@ -104,9 +106,9 @@ end Algebra
 
 /-- A restriction from any morphism lying over the base map, in a category fibred in groupoids. -/
 @[reducible] noncomputable def Functor.Restriction.ofHomLift {𝒞 : Type*} {𝒮 : Type*} [Category 𝒞]
-    [Category 𝒮] (p : 𝒮 ⥤ 𝒞) (hp : p.IsFiberedInGroupoids) {V U : 𝒞} (f : V ⟶ U) {x : 𝒮}
+    [Category 𝒮] (p : 𝒮 ⥤ 𝒞) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {V U : 𝒞} (f : V ⟶ U) {x : 𝒮}
     (hx : p.obj x = U) {y : 𝒮} (hy : p.obj y = V) (φ : y ⟶ x) (hφ : p.IsHomLift f φ) :
-    Functor.Restriction p f x hx where
+    CategoryTheory.Functor.Restriction p f x hx where
   pt := y
   hpt := hy
   hom := φ
@@ -117,9 +119,9 @@ end Algebra
     have := hφ
     exact hp.isStronglyCartesian_homLift _ _
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {U₀ : BigFppfOver B S hS} {a : schemeFibredCategory B S hS U₀ ⟶ 𝒳}
   {P : SmallAlg (ringOf B S hS T') B.cutoff} {ι : specOver P ⟶ U₀}
 
@@ -131,7 +133,7 @@ variable {N N' N₂ : SmallAlg (ringOf B S hS T') B.cutoff} (f : N ⟶ N') (i₁
 with double overlap `Spec N₂`, morphisms `c : ξ w ⟶ xb` over `Spec f` and `ζ : ξ w ⟶ x'` over
 `Spec f ≫ k` whose pullbacks are intertwined by one arrow `ρ` give a morphism `xb ⟶ x'` over
 `k`. -/
-theorem exists_hom_of_chart (h𝒳 : 𝒳.val.p.IsStackInGroupoids.{w} (BigFppfOver.topology B S hS))
+theorem exists_hom_of_chart (h𝒳 : (CategoryTheory.Functor.IsStackInGroupoids.{w} 𝒳.val.p (BigFppfOver.topology B S hS)))
     (hpb : IsPullback (specOverMap i₁) (specOverMap i₂) (specOverMap f) (specOverMap f))
     (hcov : Sieve.ofArrows (fun _ : PUnit.{w + 1} ↦ specOver N') (fun _ ↦ specOverMap f) ∈
       BigFppfOver.topology B S hS (specOver N))
@@ -146,7 +148,7 @@ theorem exists_hom_of_chart (h𝒳 : 𝒳.val.p.IsStackInGroupoids.{w} (BigFppfO
     (hρζ : ρ ≫ trans a ι i₂ w ≫ ζ = trans a ι i₁ w ≫ ζ) :
     ∃ φ : xb ⟶ x', 𝒳.val.p.IsHomLift k φ ∧ c ≫ φ = ζ := by
   have hp := 𝒳.isFiberedInGroupoids
-  let y := Functor.Restriction.ofIsFiberedInGroupoids 𝒳.val.p hp k x' hx'
+  let y := CategoryTheory.Functor.Restriction.ofIsFiberedInGroupoids 𝒳.val.p hp k x' hx'
   have hy : 𝒳.val.p.IsHomLift k y.hom := Functor.isHomLift_of_restriction _ y
   have : 𝒳.val.p.IsStronglyCartesian k y.hom := hp.isStronglyCartesian_homLift _ _
   have := hζ
@@ -200,3 +202,4 @@ end StackChart
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

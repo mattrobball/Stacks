@@ -83,16 +83,18 @@ that `γ` gives, which is what the gluing system's compatibility condition asks 
 * [Stacks Project, Tag 04T4](https://stacks.math.columbia.edu/tag/04T4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack.SelfIntersection
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+variable {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- An object `U₀` of the site, read as an algebraic space over `S`: its representable presheaf.
 
@@ -100,7 +102,7 @@ This is `AlgebraicGeometry.schemeSpace`, written with the constructor so that th
 recovered from it by a projection rather than by unfolding a definition — the rewriting tactics
 re-elaborate their motives at a transparency at which they would not unfold it, and the statements
 below mention both the algebraic space and its presheaf. -/
-abbrev objectSpace (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev objectSpace (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U₀ : BigFppfOver B S hS) : AlgebraicSpaces B S hS :=
   ⟨yoneda.obj U₀, isAlgebraicSpace_yoneda B S hS U₀⟩
 
@@ -110,18 +112,18 @@ that the self-intersection calculus of Stacks 04T4 names.** Here `f` is the 1-mo
 space at the chart of the represented category fibred in groupoids; `f (j⁻¹ ε)` is then the value
 of the 2-Yoneda functor of `ξ` at the object `(Z, ε)` of the slice, and the two objects are
 compared as two cartesian lifts of `ε` at `ξ`. -/
-noncomputable def pullbackFiberFObjIso (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+noncomputable def pullbackFiberFObjIso (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (U₀ : BigFppfOver B S hS) (ξ : 𝒳.val.p.Fiber U₀) {Z : BigFppfOver B S hS} (ε : Z ⟶ U₀) :
     haveI := 𝒳.isFiberedInGroupoids.isFibered
-    Functor.pullbackFiber 𝒳.val.p ξ ε ≅
+    CategoryTheory.Functor.pullbackFiber 𝒳.val.p ξ ε ≅
       Functor.Fiber.mk (fObj_over (B := B) (S := S) (hS := hS)
         (𝒰 := schemeFibredCategory B S hS U₀) (𝒳 := 𝒳)
         (f := (fibreObjectFibredMap B S hS 𝒳 U₀ ξ).hom) (U := objectSpace B S hS U₀)
         (representedChart B S hS U₀) (W := Z) ε) :=
   haveI := 𝒳.isFiberedInGroupoids.isFibered
-  Functor.TwoYoneda.pullbackFiberSliceIso
-    (Functor.TwoYoneda.liftBasedEvaluationIso 𝒳.val.p 𝒳.isFiberedInGroupoids U₀ ξ)
+  CategoryTheory.Functor.TwoYoneda.pullbackFiberSliceIso
+    (CategoryTheory.Functor.TwoYoneda.liftBasedEvaluationIso 𝒳.val.p 𝒳.isFiberedInGroupoids U₀ ξ)
     𝒳.isFiberedInGroupoids ε
 
 section Family
@@ -130,13 +132,13 @@ variable (U₀ : BigFppfOver B S hS) (ξ : 𝒳.val.p.Fiber U₀) (Rsp : Algebra
   (eR : StacksRepresentableCFG.EquivalenceOver
     (relation B S hS (schemeFibredCategory B S hS U₀) 𝒳
       (fibreObjectFibredMap B S hS 𝒳 U₀ ξ).hom).val.p
-    (presheafOfCategories (Rsp.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Rsp.obj ⋙ typeToCat)).p)
 
 /-- The source category of the self-intersection of the 1-morphism named by `ξ` is fibred in
 setoids: it is the represented category fibred in groupoids, and its own chart identifies it with
 a category of elements. -/
 theorem isFiberedInSetoids_represented :
-    (schemeFibredCategory B S hS U₀).val.p.IsFiberedInSetoids :=
+    (CategoryTheory.Functor.IsFiberedInSetoids (schemeFibredCategory B S hS U₀).val.p) :=
   isFiberedInSetoids_source (B := B) (S := S) (hS := hS)
     (𝒰 := schemeFibredCategory B S hS U₀) (U := objectSpace B S hS U₀)
     (representedChart B S hS U₀)
@@ -260,7 +262,7 @@ arrows `ε, ε' : Z ⟶ U₀` agreeing after `q`. If the family is closed under 
 the self-intersection groupoid and is natural in `Z`, then `ξ` is the pullback along `q` of an
 object of the fibre of `𝒳` over `Ū`. -/
 theorem exists_iso_pullbackFiber_of_arrowFamily
-    {J : GrothendieckTopology (BigFppfOver B S hS)} (hstack : 𝒳.val.p.IsStack J)
+    {J : GrothendieckTopology (BigFppfOver B S hS)} (hstack : (CategoryTheory.Functor.IsStack 𝒳.val.p J))
     {Ū : BigFppfOver B S hS} (q : U₀ ⟶ Ū)
     (hq : Sieve.generate (Presieve.singleton q) ∈ J Ū)
     (Φ : ∀ ⦃Z : BigFppfOver B S hS⦄ (ε ε' : Z ⟶ U₀), ε ≫ q = ε' ≫ q → Rsp.obj.obj (op Z))
@@ -283,10 +285,10 @@ theorem exists_iso_pullbackFiber_of_arrowFamily
       (h' : (γ ≫ ε) ≫ q = (γ ≫ ε') ≫ q),
       Φ (γ ≫ ε) (γ ≫ ε') h' = Rsp.obj.map γ.op (Φ ε ε' h)) :
     haveI := hstack.isFibered
-    ∃ x : 𝒳.val.p.Fiber Ū, Nonempty (ξ ≅ Functor.pullbackFiber 𝒳.val.p x q) := by
+    ∃ x : 𝒳.val.p.Fiber Ū, Nonempty (ξ ≅ CategoryTheory.Functor.pullbackFiber 𝒳.val.p x q) := by
   have := hstack.isFibered
-  refine Functor.TwoYoneda.exists_iso_pullbackFiber_of_sliceGluing 𝒳.isFiberedInGroupoids hstack
-    (Functor.TwoYoneda.liftBasedEvaluationIso 𝒳.val.p 𝒳.isFiberedInGroupoids U₀ ξ) hq
+  refine CategoryTheory.Functor.TwoYoneda.exists_iso_pullbackFiber_of_sliceGluing 𝒳.isFiberedInGroupoids hstack
+    (CategoryTheory.Functor.TwoYoneda.liftBasedEvaluationIso 𝒳.val.p 𝒳.isFiberedInGroupoids U₀ ξ) hq
     (fun ⦃_⦄ ε ε' h => fiberHomOfArrow U₀ ξ Rsp eR ε ε' (Φ ε ε' h) (hΦs ε ε' h) (hΦt ε ε' h))
     (fun ⦃_⦄ ε₁ ε₂ ε₃ h₁₂ h₂₃ h₁₃ => ?_) (fun ⦃_ _⦄ ε ε' h γ h' => ?_)
   · exact fiberHomOfArrow_comp U₀ ξ Rsp eR ε₁ ε₂ ε₃ (Φ ε₁ ε₂ h₁₂) (Φ ε₂ ε₃ h₂₃) (Φ ε₁ ε₃ h₁₃)
@@ -304,3 +306,4 @@ end Family
 end AlgebraicGeometry.Stack.SelfIntersection
 
 end
+end Stacks

@@ -98,7 +98,7 @@ category; what is pinned down is the degreewise comparison, on pure tensors, by
 universe u
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Limits.FormalCoproduct
-open ComplexShape MonoidalCategory Opposite Simplicial TopologicalSpace
+open ComplexShape _root_.Stacks.CategoryTheory.ComplexShape MonoidalCategory Opposite Simplicial TopologicalSpace
 open Stacks.AlgebraicGeometry.SectionsBaseChange
 open Stacks.CategoryTheory.Hypercovering
 open Stacks.Cohomology.HypercoveringModules

@@ -97,6 +97,7 @@ homotopy equivalence of cochain complexes.
 * [Stacks, Tag 0FKJ](https://stacks.math.columbia.edu/tag/0FKJ)
 -/
 
+namespace Stacks
 section
 
 @[expose] public section
@@ -107,7 +108,7 @@ universe v u v₁ v₂ u₁ u₂
 
 section CosimplicialHomotopyOp
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial SSet
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial _root_.SSet
 
 section
 
@@ -203,11 +204,11 @@ private noncomputable def toSimplicialObjectHomotopy {a b : U ⟶ V}
   h {n} i := (cohom hh n i).op
   h_zero_comp_δ_zero n := congrArg Quiver.Hom.op
     ((δ_comp_cohom_of_comp_eq_id hh hnat 0 0 _
-      ((δ_objMk₁ _ _ (0 : Fin (n + 2)) (by simp)).trans (stdSimplex.objMk₁_zero n))
+      ((δ_objMk₁ _ _ (0 : Fin (n + 2)) (by simp)).trans (Stacks.SSet.stdSimplex.objMk₁_zero n))
       (V.δ_comp_σ_self' (by simp))).trans (hb ⦋n⦌))
   h_last_comp_δ_last n := congrArg Quiver.Hom.op
     ((δ_comp_cohom_of_comp_eq_id hh hnat (Fin.last (n + 1)) (Fin.last n) _
-      ((δ_objMk₁ _ _ (Fin.last (n + 1)) (by simp)).trans (stdSimplex.objMk₁_last n))
+      ((δ_objMk₁ _ _ (Fin.last (n + 1)) (by simp)).trans (Stacks.SSet.stdSimplex.objMk₁_last n))
       (V.δ_comp_σ_succ' (by simp))).trans (ha ⦋n⦌))
   h_succ_comp_δ_castSucc_of_lt i j hij := congrArg Quiver.Hom.op
     (δ_comp_cohom_of_eq hh hnat i.castSucc j.succ j i
@@ -298,11 +299,11 @@ private lemma fam_objMk₁_last (n : ℕ) :
 
 private lemma fam_const_zero (n : SimplexCategory) :
     fam H n (stdSimplex.const 1 0 (op n)) = a.app n := by
-  rw [← stdSimplex.objMk₁_last n.len, fam_objMk₁_last]
+  rw [← Stacks.SSet.stdSimplex.objMk₁_last n.len, fam_objMk₁_last]
 
 private lemma fam_const_one (n : SimplexCategory) :
     fam H n (stdSimplex.const 1 1 (op n)) = b.app n := by
-  rw [← stdSimplex.objMk₁_zero n.len, ← Fin.castSucc_zero, fam_objMk₁_castSucc, Fin.castSucc_zero]
+  rw [← Stacks.SSet.stdSimplex.objMk₁_zero n.len, ← Fin.castSucc_zero, fam_objMk₁_castSucc, Fin.castSucc_zero]
   exact δ_zero_comp_kUnop_zero H n.len
 
 /-- The family `fam H` is compatible with the coface maps. -/
@@ -389,6 +390,7 @@ end
 end
 
 namespace CategoryTheory.CosimplicialObject
+open scoped _root_.CategoryTheory.CosimplicialObject
 
 variable {C : Type u} [Category.{v} C]
 
@@ -430,7 +432,7 @@ end CosimplicialHomotopyOp
 
 section FunctorsPreserveHomotopic
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial SSet
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial _root_.SSet
 
 namespace CategoryTheory
 
@@ -535,7 +537,7 @@ end FunctorsPreserveHomotopic
 
 section CechConerve
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial SSet
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial _root_.SSet
 
 section
 
@@ -563,6 +565,7 @@ variable {C : Type u} [Category.{v} C] {f : Arrow C}
   [∀ n : ℕ, HasWidePushout f.left (fun _ : Fin (n + 1) => f.right) fun _ => f.hom]
 
 namespace CategoryTheory.Arrow
+open scoped _root_.CategoryTheory.Arrow
 
 @[expose] public section
 
@@ -655,6 +658,7 @@ end CategoryTheory.Arrow
 end
 
 namespace CategoryTheory.Arrow
+open scoped _root_.CategoryTheory.Arrow
 
 variable {C : Type u} [Category.{v} C]
 
@@ -678,7 +682,7 @@ public theorem exists_homotopy_mapCechConerve_id {f : Arrow C}
       (∀ ⦃n m : SimplexCategory⦄ (g : n ⟶ m) (α : (Δ[1] : SSet.{0}).obj (op m)),
           f.cechConerve.map g ≫ h m α =
             h n ((Δ[1] : SSet.{0}).map g.op α) ≫ f.cechConerve.map g) ∧
-        (∀ n : SimplexCategory, h n (stdSimplex.const 1 0 (op n)) = (mapCechConerve F).app n) ∧
+        (∀ n : SimplexCategory, h n (stdSimplex.const 1 0 (op n)) = (CategoryTheory.Arrow.mapCechConerve F).app n) ∧
         (∀ n : SimplexCategory, h n (stdSimplex.const 1 1 (op n)) = 𝟙 (f.cechConerve.obj n)) :=
   ⟨fun _ α => factorwise (fun i => ![F.right, 𝟙 f.right] ((stdSimplex.objEquiv α).toOrderHom i))
       (fun _ => hom_comp_vertexEndo F hF _),
@@ -694,7 +698,7 @@ end CechConerve
 
 section MooreCochainComplex
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial SSet AlgebraicTopology
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial _root_.SSet AlgebraicTopology
 
 section
 
@@ -815,7 +819,7 @@ end MooreCochainComplex
 
 section MooreCochainComplexHomotopyEquivalence
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial SSet AlgebraicTopology
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial _root_.SSet AlgebraicTopology _root_.AlgebraicTopology
 
 /-- **A composite homotopic to an identity has chain homotopic Moore cochain complexes.**
 If `a ≫ b : U ⟶ U` is homotopic to `𝟙 U`, for `a : U ⟶ V` and `b : V ⟶ U` morphisms of cosimplicial
@@ -916,11 +920,12 @@ section
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe v u
 
 namespace CategoryTheory.CosimplicialObject
+open scoped _root_.CategoryTheory.CosimplicialObject
 
 variable {C : Type u} [Category.{v} C] {U V : CosimplicialObject C}
   [∀ n : SimplexCategory, HasProduct fun _ : (Δ[1] : SSet.{0}).obj (op n) => V.obj n]
@@ -941,7 +946,7 @@ by the constant maps `[n] → [1]` with value `0`, resp. `1`; so the components
   sga "4 Vbis 3.0.2.2" "Dual form, special case"]
 public structure Homotopy (a b : U ⟶ V) : Type v where
   /-- The morphism `h : U ⟶ Hom(Δ[1], V)` underlying the homotopy. -/
-  h : U ⟶ V.power Δ[1]
+  h : U ⟶ (power V Δ[1])
   /-- `a = e₀ ∘ h`: in degree `n`, the component of `h` at the constant map `0 : [n] → [1]` is
   `a_n`. -/
   h₀ (n : SimplexCategory) :
@@ -990,11 +995,12 @@ section
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe w v u v' u'
 
 namespace CategoryTheory.CosimplicialObject
+open scoped _root_.CategoryTheory.CosimplicialObject
 
 section
 
@@ -1018,7 +1024,7 @@ private lemma lift_comp_power_map_π (V : CosimplicialObject C) (K : SSet.{w})
     [∀ n : SimplexCategory, HasProduct fun _ : K.obj (op n) => V.obj n] {X : C}
     {n m : SimplexCategory} (g : ∀ _ : K.obj (op n), X ⟶ V.obj n) (f : n ⟶ m)
     (α : K.obj (op m)) :
-    Pi.lift g ≫ (V.power K).map f ≫ Pi.π (fun _ : K.obj (op m) => V.obj m) α
+    Pi.lift g ≫ ((power V K)).map f ≫ Pi.π (fun _ : K.obj (op m) => V.obj m) α
       = g (K.map f.op α) ≫ V.map f :=
   (whisker_eq _ (power_map_π V K f α)).trans (Pi.lift_comp_π_assoc ..)
 
@@ -1033,7 +1039,7 @@ variable {C : Type u} [Category.{v} C] {U V : CosimplicialObject C} {K : SSet.{w
 `h_{m, α} ∘ U(f) = V(f) ∘ h_{n, α ∘ f}` for every `α ∈ K_m`, where `α ∘ f = K(f)(α)`. -/
 private lemma naturality_iff (h : ∀ n : SimplexCategory, K.obj (op n) → (U.obj n ⟶ V.obj n))
     {n m : SimplexCategory} (f : n ⟶ m) :
-    U.map f ≫ Pi.lift (h m) = Pi.lift (h n) ≫ (V.power K).map f ↔
+    U.map f ≫ Pi.lift (h m) = Pi.lift (h n) ≫ ((power V K)).map f ↔
       ∀ α : K.obj (op m), U.map f ≫ h m α = h n (K.map f.op α) ≫ V.map f :=
   Pi.hom_ext_iff.trans <| forall_congr' fun α =>
     Eq.congr ((Category.assoc ..).trans (whisker_eq _ (Pi.lift_comp_π ..)))
@@ -1049,7 +1055,7 @@ for every morphism `f : [n] → [m]` of `Δ` and every `α ∈ K_m`, where `α �
   `U ⟶ Hom(K, V)`, which is what the source's paragraph asserts in both directions"]
 public theorem exists_hom_power_iff
     (h : ∀ n : SimplexCategory, K.obj (op n) → (U.obj n ⟶ V.obj n)) :
-    (∃ H : U ⟶ V.power K, ∀ n, H.app n = Pi.lift (h n)) ↔
+    (∃ H : U ⟶ (power V K), ∀ n, H.app n = Pi.lift (h n)) ↔
       ∀ ⦃n m : SimplexCategory⦄ (f : n ⟶ m) (α : K.obj (op m)),
         U.map f ≫ h m α = h n (K.map f.op α) ≫ V.map f :=
   (exists_natTrans_app_eq_iff _).trans <|
@@ -1102,11 +1108,12 @@ section
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial SSet
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial _root_.SSet
 
 universe v u
 
 namespace CategoryTheory.CosimplicialObject
+open scoped _root_.CategoryTheory.CosimplicialObject
 
 variable {C : Type u} [Category.{v} C] {U V : CosimplicialObject C}
   [∀ n : SimplexCategory, HasProduct fun _ : (Δ[1] : SSet.{0}).obj (op n) => V.obj n]
@@ -1114,7 +1121,7 @@ variable {C : Type u} [Category.{v} C] {U V : CosimplicialObject C}
 /-- Let `H_n = ∏_{α ∈ Δ[1]_n} h_{n, α}` and let `i` be a vertex of `Δ[1]`. The component of `H_n`
 at the constant simplex `i : ⦋n⦌ ⟶ ⦋1⦌` is `h_{n, i}`, so `H` has prescribed components
 `g_n : U_n ⟶ V_n` at those constant simplices if and only if `h_{n, i} = g_n` for every `n`. -/
-private lemma forall_app_π_const_iff {H : U ⟶ V.power Δ[1]}
+private lemma forall_app_π_const_iff {H : U ⟶ (power V Δ[1])}
     {h : ∀ n : SimplexCategory, (Δ[1] : SSet.{0}).obj (op n) → (U.obj n ⟶ V.obj n)}
     (hH : ∀ n, H.app n = Pi.lift (h n)) (i : Fin 2)
     (g : ∀ n : SimplexCategory, U.obj n ⟶ V.obj n) :
@@ -1159,3 +1166,4 @@ end CategoryTheory.CosimplicialObject
 end
 
 end
+end Stacks

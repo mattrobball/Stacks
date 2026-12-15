@@ -32,6 +32,7 @@ Then `E` is represented by a K-flat complex `K` of flat `𝒪_X`-modules with `K
 * [Stacks Project, Tag 0G7E](https://stacks.math.columbia.edu/tag/0G7E)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -40,18 +41,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 open Stacks.SheafOfModules (DerivedTensorProduct)
-open BottomRankLocus (pullbackHomology)
+open _root_.Stacks.AlgebraicGeometry.Space.BottomRankLocus (pullbackHomology)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] AlgebraicGeometry.Space.hasMapBifunctor_sheafTensor_smallEtaleRingedTopos
 
@@ -86,11 +88,11 @@ private theorem isStrictlyLE_kernel_πTruncGE {X : AlgebraicSpaces B S hS}
   rw [CochainComplex.isStrictlyLE_iff]
   intro i hi
   have hiso : IsIso ((P.πTruncGE a).f i) :=
-    P.isIso_πTruncGE_f _
+    (HomologicalComplex.isIso_πTruncGE_f P _
       (show (ComplexShape.embeddingUpIntGE a).f (i - a).natAbs = i by
         rw [ComplexShape.embeddingUpIntGE_f, Int.natAbs_of_nonneg (by omega)]
         omega)
-      (by rw [ComplexShape.boundaryGE_embeddingUpIntGE_iff, Int.natAbs_eq_zero]; omega)
+      (by rw [ComplexShape.boundaryGE_embeddingUpIntGE_iff, Int.natAbs_eq_zero]; omega))
   have hSi := hSE.map_of_exact (HomologicalComplex.eval _ (ComplexShape.up ℤ) i)
   have _ := hSi.mono_f
   refine IsZero.of_mono_eq_zero _ (hSi.exact.mono_g_iff.1 ?_)
@@ -255,3 +257,4 @@ theorem isZero_pullbackHomology_of_hasTorAmplitudeGE
 end AlgebraicGeometry.Space
 
 end
+end Stacks

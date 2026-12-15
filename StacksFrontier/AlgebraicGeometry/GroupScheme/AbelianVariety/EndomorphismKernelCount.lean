@@ -63,9 +63,9 @@ Integer multiples of tangent vectors are integer powers of the corresponding dua
 (`Stacks.Groupoids.tangentArrow_zsmul_val`), and the tangent space is a vector space over a field
 of characteristic `p`. -/
 theorem homMk_tangent_zpow_char_eq_one (p : ℕ) [CharP k p] (s : Spec (.of k))
-    (v : DottedTangentArrow A.hom ((η[A]).left s)) :
+    (v : AlgebraicGeometry.DottedTangentArrow A.hom ((η[A]).left s)) :
     (Over.homMk v.val v.property.2 :
-      Over.mk (dualNumberBasePoint A.hom ((η[A]).left s)) ⟶ A) ^ (p : ℤ) = 1 := by
+      Over.mk (AlgebraicGeometry.dualNumberBasePoint A.hom ((η[A]).left s)) ⟶ A) ^ (p : ℤ) = 1 := by
   have hp : ((p : ℤ) : A.left.residueField ((η[A]).left s)) = 0 := by
     have h : ¬ IsUnit ((p : ℤ) : k) := by
       rw [Int.cast_natCast, CharP.cast_eq_zero]
@@ -83,19 +83,19 @@ theorem homMk_tangent_zpow_char_eq_one (p : ℕ) [CharP k p] (s : Spec (.of k))
 /-- A homomorphism carries a dual-number point at the identity to a dual-number point at the
 identity: its derivative there, transported back along `β e = e`. -/
 theorem exists_homMk_tangent_comp_eq (β : A ⟶ A) [IsMonHom β] (s : Spec (.of k))
-    (v : DottedTangentArrow A.hom ((η[A]).left s)) :
-    ∃ w : DottedTangentArrow A.hom ((η[A]).left s),
+    (v : AlgebraicGeometry.DottedTangentArrow A.hom ((η[A]).left s)) :
+    ∃ w : AlgebraicGeometry.DottedTangentArrow A.hom ((η[A]).left s),
       (Over.homMk v.val v.property.2 :
-        Over.mk (dualNumberBasePoint A.hom ((η[A]).left s)) ⟶ A) ≫ β =
+        Over.mk (AlgebraicGeometry.dualNumberBasePoint A.hom ((η[A]).left s)) ⟶ A) ≫ β =
         Over.homMk w.val w.property.2 := by
   have := isIso_residueFieldMap_unit_of_isMonHom A β s
   have := AlgebraicGeometry.isIso_residueFieldMap_of_mem_range_section A.hom (η[A]).left
     (η[A]).w s
   refine ⟨left_unit_apply_of_isMonHom A β s ▸
-    tangentMap β.left A.hom A.hom β.w ((η[A]).left s) v, ?_⟩
+    AlgebraicGeometry.tangentMap β.left A.hom A.hom β.w ((η[A]).left s) v, ?_⟩
   apply Over.OverMorphism.ext
   change v.val ≫ β.left = _
-  exact (tangentMap_fixed_apply A.hom _ β.w ((η[A]).left s)
+  exact (AlgebraicGeometry.tangentMap_fixed_apply A.hom _ β.w ((η[A]).left s)
     (left_unit_apply_of_isMonHom A β s) v).symm
 
 variable [IsCommMonObj A]
@@ -106,9 +106,9 @@ as that constant**, in characteristic `p`: if `p ∣ R_j` for `j ≠ 0`, then
 `v ≫ S(α)` is again a tangent vector. -/
 theorem homMk_tangent_comp_endPolyEval_of_modEq (p : ℕ) [CharP k p] (α : A ⟶ A) [IsMonHom α]
     (R : ℤ[X]) (hR : ∀ j, j ≠ 0 → (p : ℤ) ∣ R.coeff j) (s : Spec (.of k))
-    (v : DottedTangentArrow A.hom ((η[A]).left s)) :
+    (v : AlgebraicGeometry.DottedTangentArrow A.hom ((η[A]).left s)) :
     (Over.homMk v.val v.property.2 :
-      Over.mk (dualNumberBasePoint A.hom ((η[A]).left s)) ⟶ A) ≫ endPolyEval α R =
+      Over.mk (AlgebraicGeometry.dualNumberBasePoint A.hom ((η[A]).left s)) ⟶ A) ≫ endPolyEval α R =
       (Over.homMk v.val v.property.2) ^ R.coeff 0 := by
   obtain ⟨S, hS⟩ : C (p : ℤ) ∣ R - C (R.coeff 0) := by
     rw [Polynomial.C_dvd_iff_dvd_coeff]
@@ -227,7 +227,7 @@ omit [IsMonHom β] in
 theorem left_genericPoint_of_etaleAt_unit
     (he : AlgebraicGeometry.EtaleAt β.left ((η[A]).left (IsLocalRing.closedPoint k))) :
     β.left (genericPoint A.left) = genericPoint A.left := by
-  obtain ⟨U, -, heU, hEt⟩ := exists_isAffineOpen_etale_comp_ι_of_etaleAt β.left _ he
+  obtain ⟨U, -, heU, hEt⟩ := AlgebraicGeometry.exists_isAffineOpen_etale_comp_ι_of_etaleAt β.left _ he
   have hopen : IsOpen (Set.range (U.ι ≫ β.left)) := (U.ι ≫ β.left).isOpenMap.isOpen_range
   obtain ⟨w, hw⟩ : genericPoint A.left ∈ Set.range (U.ι ≫ β.left) :=
     ((genericPoint_spec A.left).mem_open_set_iff hopen).mpr
@@ -252,7 +252,7 @@ theorem isFiniteLocallyFreeOfRank_endDegree_of_etaleAt_unit [IsAlgClosed k]
     rw [AlgebraicGeometry.IsFinite.iff_isProper_and_locallyQuasiFinite]
     exact ⟨inferInstance, inferInstance⟩
   have := isFiniteLocallyFree_of_isFinite_of_flat A β.left
-  have : IsIntegral A.left := GeometricallyIntegral.isIntegral_of_subsingleton A.hom
+  have : AlgebraicGeometry.IsIntegral A.left := GeometricallyIntegral.isIntegral_of_subsingleton A.hom
   have hgen := left_genericPoint_of_etaleAt_unit k A β he
   have hdom : IsDominant β.left := by
     have hsub : ({genericPoint A.left} : Set A.left) ⊆ Set.range β.left.base := by
@@ -260,8 +260,8 @@ theorem isFiniteLocallyFreeOfRank_endDegree_of_etaleAt_unit [IsAlgClosed k]
       exact Set.mem_range_self _
     exact ⟨dense_iff_closure_eq.mpr (Set.eq_univ_of_subset (closure_mono hsub)
       (genericPoint_closure (α := (A.left : Type u))))⟩
-  have hrank := isFiniteLocallyFreeOfRank_degreeOver β.left hgen
-    (preimage_genericPoint_of_locallyQuasiFinite β.left hgen)
+  have hrank := AlgebraicGeometry.isFiniteLocallyFreeOfRank_degreeOver β.left hgen
+    (AlgebraicGeometry.preimage_genericPoint_of_locallyQuasiFinite β.left hgen)
   rwa [endDegree, dite_eq_left hdom]
 
 /-- **The `k`-points of the kernel of a homomorphism étale at the identity number its degree**,
@@ -301,8 +301,8 @@ variable (k : Type u) [Field k] (A : Over (Spec (.of k))) [GrpObj A]
 /-- The stalk map at the generic point of a dominant endomorphism of an integral scheme is formally
 unramified as soon as the induced map of function fields is. -/
 theorem formallyUnramified_stalkMap_genericPoint_of_dominantFunctionFieldMap {X : Scheme.{u}}
-    [IsIntegral X] (f : X ⟶ X) [IsDominant f]
-    (h : (dominantFunctionFieldMap f).FormallyUnramified) :
+    [AlgebraicGeometry.IsIntegral X] (f : X ⟶ X) [IsDominant f]
+    (h : (AlgebraicGeometry.dominantFunctionFieldMap f).FormallyUnramified) :
     (f.stalkMap (genericPoint X)).hom.FormallyUnramified := by
   have key : ∀ (y : X) (hy : y = genericPoint X)
       (g : X.presheaf.stalk y ⟶ X.presheaf.stalk (genericPoint X)),
@@ -327,7 +327,7 @@ fields, so unramifiedness there is étaleness. -/
 theorem etaleAt_genericPoint_of_charZero [CharZero k] (hβ : endDegree A β ≠ 0) :
     AlgebraicGeometry.EtaleAt β.left (genericPoint A.left) := by
   classical
-  have : IsIntegral A.left := GeometricallyIntegral.isIntegral_of_subsingleton A.hom
+  have : AlgebraicGeometry.IsIntegral A.left := GeometricallyIntegral.isIntegral_of_subsingleton A.hom
   have : IsProper β.left := isProper_left_of_isAbelianVariety A β
   have : LocallyOfFiniteType (β.left ≫ A.hom) := β.w.symm ▸ inferInstance
   have : LocallyOfFiniteType β.left := locallyOfFiniteType_of_comp β.left A.hom
@@ -337,20 +337,20 @@ theorem etaleAt_genericPoint_of_charZero [CharZero k] (hβ : endDegree A β ≠ 
     by_contra h
     exact hβ (by rw [endDegree, dite_eq_right h])
   have hgen : β.left (genericPoint A.left) = genericPoint A.left :=
-    ((tfae_isDominant_of_isIntegral β.left).out 1 2).mp hdom
-  have hdeg : degreeOver β.left ≠ 0 := by rwa [endDegree, dite_eq_left hdom] at hβ
-  have hunr : UnramifiedAt β.left (genericPoint A.left) := by
-    rw [unramifiedAt_iff_formallyUnramified_stalkMap]
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral β.left).out 1 2).mp hdom
+  have hdeg : AlgebraicGeometry.degreeOver β.left ≠ 0 := by rwa [endDegree, dite_eq_left hdom] at hβ
+  have hunr : AlgebraicGeometry.UnramifiedAt β.left (genericPoint A.left) := by
+    rw [AlgebraicGeometry.unramifiedAt_iff_formallyUnramified_stalkMap]
     refine formallyUnramified_stalkMap_genericPoint_of_dominantFunctionFieldMap β.left ?_
-    unfold degreeOver at hdeg
+    unfold AlgebraicGeometry.degreeOver at hdeg
     have : CharZero A.left.functionField :=
       charZero_of_injective_ringHom (f := ((Scheme.ΓSpecIso (.of k)).inv ≫ A.hom.appTop ≫
         A.left.presheaf.germ ⊤ (genericPoint A.left) trivial).hom) (RingHom.injective _)
     exact formallyUnramified_of_finrank_ne_zero _ hdeg
   have : IsRegularLocalRing (A.left.presheaf.stalk (genericPoint A.left)) :=
-    isRegularLocalRing_stalk_of_smooth_over_field A.hom _
+    Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field A.hom _
   have : IsRegularLocalRing (A.left.presheaf.stalk (β.left.base (genericPoint A.left))) :=
-    isRegularLocalRing_stalk_of_smooth_over_field A.hom _
+    Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field A.hom _
   exact AlgebraicGeometry.etaleAt_of_unramifiedAt_of_ringKrullDim_eq β.left _ hunr
     (congrArg (fun y : A.left => ringKrullDim (A.left.presheaf.stalk y)) hgen.symm)
 
@@ -408,7 +408,7 @@ fields. -/
 theorem endDegree_eq_of_isFiniteLocallyFreeOfRank (f : A ⟶ A) (d : ℕ)
     [hf : Stacks.Morphisms.IsFiniteLocallyFreeOfRank f.left d] : endDegree A f = d := by
   classical
-  have : IsIntegral A.left := GeometricallyIntegral.isIntegral_of_subsingleton A.hom
+  have : AlgebraicGeometry.IsIntegral A.left := GeometricallyIntegral.isIntegral_of_subsingleton A.hom
   have : IsProper f.left := isProper_left_of_isAbelianVariety A f
   have : LocallyOfFiniteType (f.left ≫ A.hom) := f.w.symm ▸ inferInstance
   have : LocallyOfFiniteType f.left := locallyOfFiniteType_of_comp f.left A.hom
@@ -423,9 +423,9 @@ theorem endDegree_eq_of_isFiniteLocallyFreeOfRank (f : A ⟶ A) (d : ℕ)
     (isClopen_iff.mp ⟨hclosed, hopen⟩).resolve_left hne.ne_empty
   have hdom : IsDominant f.left := ⟨by rw [DenseRange, huniv]; exact dense_univ⟩
   have hgen : f.left (genericPoint A.left) = genericPoint A.left :=
-    ((tfae_isDominant_of_isIntegral f.left).out 1 2).mp hdom
-  have hrank := isFiniteLocallyFreeOfRank_degreeOver f.left hgen
-    (preimage_genericPoint_of_locallyQuasiFinite f.left hgen)
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral f.left).out 1 2).mp hdom
+  have hrank := AlgebraicGeometry.isFiniteLocallyFreeOfRank_degreeOver f.left hgen
+    (AlgebraicGeometry.preimage_genericPoint_of_locallyQuasiFinite f.left hgen)
   rw [endDegree, dite_eq_left hdom]
   have h1 := (Stacks.Morphisms.isFiniteLocallyFreeOfRank_iff_forall_finrank_eq f.left _).mp hrank
     (genericPoint A.left)

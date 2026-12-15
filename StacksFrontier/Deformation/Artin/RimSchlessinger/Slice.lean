@@ -118,7 +118,8 @@ hypothesis that site form takes.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Artin
 
@@ -195,7 +196,7 @@ public def sliceFiberIso {Z : 𝒞} {a b : (Over.forget T).Fiber Z}
 
 /-- The structure morphism of a chosen pullback in a slice category is the composite with the
 morphism pulled back along. -/
-public theorem sliceBase_choiceOfPullbacks_obj (c : (Over.forget T).ChoiceOfPullbacks)
+public theorem sliceBase_choiceOfPullbacks_obj (c : (CategoryTheory.Functor.ChoiceOfPullbacks (Over.forget T)))
     {V Z : 𝒞} (i : V ⟶ Z) (a : (Over.forget T).Fiber Z) :
     sliceBase (c.obj i a) = i ≫ sliceBase a := by
   have : (Over.forget T).IsStronglyCartesian i (c.map i a) := c.isStronglyCartesian i a
@@ -208,7 +209,7 @@ public theorem sliceBase_choiceOfPullbacks_obj (c : (Over.forget T).ChoiceOfPull
 
 /-- A morphism in the fibre between two chosen pullbacks identifies the composites of the
 structure morphisms of the objects pulled back. -/
-private theorem comp_sliceBase_eq_of_hom (c : (Over.forget T).ChoiceOfPullbacks)
+private theorem comp_sliceBase_eq_of_hom (c : (CategoryTheory.Functor.ChoiceOfPullbacks (Over.forget T)))
     {X A B : 𝒞} (i : X ⟶ A) (i' : X ⟶ B) {a : (Over.forget T).Fiber A}
     {b : (Over.forget T).Fiber B} (φ : c.obj i a ⟶ c.obj i' b) :
     i ≫ sliceBase a = i' ≫ sliceBase b := by
@@ -228,7 +229,7 @@ compatible pair of morphisms out of `V` and `W` arises that way.
 This is the special case of Stacks 07WN for a representable stack; the general case needs
 pushouts of algebraic spaces. -/
 public theorem isEquivalence_fiberSquareComparison_over_forget
-    (c : (Over.forget T).ChoiceOfPullbacks)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks (Over.forget T)))
     (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z) (h : f ≫ i = g ≫ j)
     (huniq : ∀ z z' : Z ⟶ T, i ≫ z = i ≫ z' → j ≫ z = j ≫ z' → z = z')
     (hdesc : ∀ (v : V ⟶ T) (w : W ⟶ T), f ≫ v = g ≫ w →
@@ -258,7 +259,7 @@ public theorem isEquivalence_fiberSquareComparison_over_forget
 /-- The comparison functor of a square for a slice category is an equivalence when the square
 is a pushout in the ambient category. -/
 public theorem isEquivalence_fiberSquareComparison_over_forget_of_isPushout
-    (c : (Over.forget T).ChoiceOfPullbacks)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks (Over.forget T)))
     (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z) (h : f ≫ i = g ≫ j)
     (hpo : IsPushout f g i j) :
     (fiberSquareComparison (Over.forget T) c f g i j h).IsEquivalence :=
@@ -322,7 +323,7 @@ end Transport
 
 section RS
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The schemes over an object of the big fppf site satisfy (RS).** This is the instance of
 Stacks 07WQ — every algebraic stack satisfies (RS) — for the representable stack `(Sch/T)`,
@@ -332,8 +333,8 @@ schemes is a pushout, and for a representable stack the fibre over a corner is t
 morphisms into `T`, so the comparison functor is an equivalence by the universal property of
 that pushout alone; none of the finite-type, local Artinian or closed-immersion hypotheses is
 used. -/
-public theorem satisfiesRS_over_forget (T : BigFppfOver B S hS) :
-    SatisfiesRS B S hS (Over.forget T) (Functor.IsFiberedInGroupoids.over_forget T) := by
+public theorem satisfiesRS_over_forget (T : AlgebraicGeometry.BigFppfOver B S hS) :
+    SatisfiesRS B S hS (Over.forget T) (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget T) := by
   intro X X' Y Y' i j i' j' w _ _ _ _ _ _ _ _ _ hpo
   obtain ⟨huniq, hdesc⟩ := pushout_test_over B.inclusion i j i' j' hpo T
   exact isEquivalence_fiberSquareComparison_over_forget _ j i j' i' w.symm huniq hdesc
@@ -344,7 +345,7 @@ development. The proof is the one of `Deformation.Artin.satisfiesRS_over_forget`
 a slice over a corner is the set of morphisms into `T`, so the comparison functor is an
 equivalence by the universal property of the given pushout of schemes. -/
 public theorem satisfiesRSOver_over_forget (T : Over S)
-    (c : (Over.forget T).ChoiceOfPullbacks) : SatisfiesRSOver (Over.forget T) c := by
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks (Over.forget T))) : SatisfiesRSOver (Over.forget T) c := by
   intro U U' V V' i j i' j' hw _ _ _ _ _ _ _ _ _ hpo
   obtain ⟨huniq, hdesc⟩ := pushout_test_over (𝟭 Scheme.{u}) i j i' j' hpo T
   exact isEquivalence_fiberSquareComparison_over_forget c j i j' i' hw.symm huniq hdesc
@@ -352,3 +353,4 @@ public theorem satisfiesRSOver_over_forget (T : Over S)
 end RS
 
 end Deformation.Artin
+end Stacks

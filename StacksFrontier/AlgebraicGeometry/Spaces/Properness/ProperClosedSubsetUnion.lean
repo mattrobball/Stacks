@@ -60,17 +60,19 @@ points.
 * [Stacks Project, Tag 0CZH](https://stacks.math.columbia.edu/tag/0CZH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /- Instance search for pullbacks of presheaves on `BigFppfOver B S hS` times out under Lean
 v4.35.0; supply the functor-category instance. -/
@@ -93,7 +95,7 @@ private theorem isClosedImmersion_snd_of_isPullback
     IsClosedImmersion B S hS snd :=
   (MorphismProperty.relative_isStableUnderBaseChange
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isPullback sq hf
 
 /-- **The comparison morphism `W ×_Y A' ⟶ W ×_Y A` along `e : A' ⟶ A`.** It is compatible with
@@ -101,7 +103,7 @@ both projections, and the square it makes with `e` over the projections to `A' `
 cartesian, so it inherits every base-change-stable property of `e`. -/
 private theorem exists_pullback_comparison
     {W Y A A' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : W ⟶ Y) (f : A ⟶ Y) (e : A' ⟶ A) :
-    ∃ r : pullback g (e ≫ f) ⟶ pullback g f,
+    ∃ r : Limits.pullback g (e ≫ f) ⟶ Limits.pullback g f,
       r ≫ pullback.fst g f = pullback.fst g (e ≫ f) ∧
         r ≫ pullback.snd g f = pullback.snd g (e ≫ f) ≫ e ∧
           IsPullback r (pullback.snd g (e ≫ f)) (pullback.snd g f) e := by
@@ -116,7 +118,7 @@ private theorem exists_pullback_comparison
 counterpart of `AlgebraicGeometry.Space.exists_pullback_comparison`. -/
 private theorem exists_pullback_comparison'
     {W Y A A' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : W ⟶ Y) (f : A ⟶ Y) (e : A' ⟶ A) :
-    ∃ r : pullback (e ≫ f) g ⟶ pullback f g,
+    ∃ r : Limits.pullback (e ≫ f) g ⟶ Limits.pullback f g,
       r ≫ pullback.fst f g = pullback.fst (e ≫ f) g ≫ e ∧
         r ≫ pullback.snd f g = pullback.snd (e ≫ f) g ∧
           IsPullback (pullback.fst (e ≫ f) g) r e (pullback.fst f g) := by
@@ -143,22 +145,22 @@ private theorem iUnion_range_pointsMap_eq_univ_of_jointlySurjective
     (hAi : ∀ i, IsAlgebraicSpace B S hS (Ai i)) (e : ∀ i, Ai i ⟶ A)
     (hcover : ∀ z : points B S hS A, ∃ i x, pointsMap B S hS (Ai i) (e i) x = z)
     (f : A ⟶ Y) (g : W ⟶ Y)
-    (r : ∀ i, pullback g (e i ≫ f) ⟶ pullback g f)
+    (r : ∀ i, Limits.pullback g (e i ≫ f) ⟶ Limits.pullback g f)
     (hr : ∀ i, IsPullback (r i) (pullback.snd g (e i ≫ f)) (pullback.snd g f) (e i)) :
-    ⋃ i, Set.range (pointsMap B S hS (pullback g (e i ≫ f)) (r i)) = Set.univ := by
+    ⋃ i, Set.range (pointsMap B S hS (Limits.pullback g (e i ≫ f)) (r i)) = Set.univ := by
   refine Set.eq_univ_of_forall fun p => ?_
-  obtain ⟨i, zi, hzi⟩ := hcover (pointsMap B S hS (pullback g f) (pullback.snd g f) p)
-  have hPalg : IsAlgebraicSpace B S hS (pullback g f) :=
+  obtain ⟨i, zi, hzi⟩ := hcover (pointsMap B S hS (Limits.pullback g f) (pullback.snd g f) p)
+  have hPalg : IsAlgebraicSpace B S hS (Limits.pullback g f) :=
     isAlgebraicSpace_pullback B S hS g f hW hA hY
-  have hPialg : IsAlgebraicSpace B S hS (pullback g (e i ≫ f)) :=
+  have hPialg : IsAlgebraicSpace B S hS (Limits.pullback g (e i ≫ f)) :=
     isAlgebraicSpace_pullback B S hS g (e i ≫ f) hW (hAi i) hY
   have hsq : IsPullback
       (ObjectProperty.homMk (r i) :
-        (⟨pullback g (e i ≫ f), hPialg⟩ : AlgebraicSpaces B S hS) ⟶ ⟨pullback g f, hPalg⟩)
+        (⟨Limits.pullback g (e i ≫ f), hPialg⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Limits.pullback g f, hPalg⟩)
       (ObjectProperty.homMk (pullback.snd g (e i ≫ f)) :
-        (⟨pullback g (e i ≫ f), hPialg⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Ai i, hAi i⟩)
+        (⟨Limits.pullback g (e i ≫ f), hPialg⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Ai i, hAi i⟩)
       (ObjectProperty.homMk (pullback.snd g f) :
-        (⟨pullback g f, hPalg⟩ : AlgebraicSpaces B S hS) ⟶ ⟨A, hA⟩)
+        (⟨Limits.pullback g f, hPalg⟩ : AlgebraicSpaces B S hS) ⟶ ⟨A, hA⟩)
       (ObjectProperty.homMk (e i) :
         (⟨Ai i, hAi i⟩ : AlgebraicSpaces B S hS) ⟶ ⟨A, hA⟩) :=
     IsPullback.of_map_of_faithful (ObjectProperty.ι _) (hr i)
@@ -180,13 +182,13 @@ private theorem isQuasiCompact_of_finite_cover
     IsQuasiCompact B S hS f := by
   intro W hW hWqc g
   choose r _hrfst _hrsnd hrsq using fun i => exists_pullback_comparison B S hS g f (e i)
-  refine (isQuasiCompactSpace_iff_compactSpace_points B S hS (pullback g f)
+  refine (isQuasiCompactSpace_iff_compactSpace_points B S hS (Limits.pullback g f)
     (isAlgebraicSpace_pullback B S hS g f hW hA hY)).mpr (isCompact_univ_iff.mp ?_)
   rw [← iUnion_range_pointsMap_eq_univ_of_jointlySurjective B S hS hA hY hW Ai hAi e hcover
     f g r hrsq]
   refine isCompact_iUnion fun i => ?_
-  have : CompactSpace (points B S hS (pullback g (e i ≫ f))) :=
-    (isQuasiCompactSpace_iff_compactSpace_points B S hS (pullback g (e i ≫ f))
+  have : CompactSpace (points B S hS (Limits.pullback g (e i ≫ f))) :=
+    (isQuasiCompactSpace_iff_compactSpace_points B S hS (Limits.pullback g (e i ≫ f))
       (isAlgebraicSpace_pullback B S hS g (e i ≫ f) hW (hAi i) hY)).mp (hqc i W hW hWqc g)
   exact isCompact_range (continuous_pointsMap B S hS (r i))
 
@@ -207,12 +209,12 @@ private theorem universallyClosed_of_finite_cover
   choose r hrfst _hrsnd hrsq using fun i => exists_pullback_comparison B S hS g f (e i)
   have hcov := iUnion_range_pointsMap_eq_univ_of_jointlySurjective B S hS hA hY hW Ai hAi e
     hcover f g r hrsq
-  have himage : pointsMap B S hS (pullback g f) (pullback.fst g f) '' C =
-      ⋃ i, pointsMap B S hS (pullback g (e i ≫ f)) (pullback.fst g (e i ≫ f)) ''
-        (pointsMap B S hS (pullback g (e i ≫ f)) (r i) ⁻¹' C) := by
-    have hfst : ∀ i, pointsMap B S hS (pullback g (e i ≫ f)) (pullback.fst g (e i ≫ f)) =
-        pointsMap B S hS (pullback g f) (pullback.fst g f) ∘
-          pointsMap B S hS (pullback g (e i ≫ f)) (r i) := fun i => by
+  have himage : pointsMap B S hS (Limits.pullback g f) (pullback.fst g f) '' C =
+      ⋃ i, pointsMap B S hS (Limits.pullback g (e i ≫ f)) (pullback.fst g (e i ≫ f)) ''
+        (pointsMap B S hS (Limits.pullback g (e i ≫ f)) (r i) ⁻¹' C) := by
+    have hfst : ∀ i, pointsMap B S hS (Limits.pullback g (e i ≫ f)) (pullback.fst g (e i ≫ f)) =
+        pointsMap B S hS (Limits.pullback g f) (pullback.fst g f) ∘
+          pointsMap B S hS (Limits.pullback g (e i ≫ f)) (r i) := fun i => by
       rw [← hrfst i, pointsMap_comp]
     simp_rw [hfst, Set.image_comp, Set.image_preimage_eq_inter_range]
     rw [← Set.image_iUnion, ← Set.inter_iUnion, hcov, Set.inter_univ]
@@ -247,7 +249,7 @@ theorem isProperOver_iUnion {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   have hZiCI : ∀ i, IsClosedImmersion B S hS (Zi i).ι := fun i =>
     (isClosedSubspace_reducedClosedSubspace' B S hS hX (T i) (hT i)).2
   have hZiRed : ∀ i, HasEtaleLocalProperty B S hS (Zi i).toFunctor
-      (fun W : Scheme.{u} => IsReduced W) := fun i =>
+      (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W) := fun i =>
     hasEtaleLocalProperty_isReduced_reducedClosedSubspace B S hS X hX (T i) (hT i)
   have hZirange : ∀ i, Set.range (pointsMap B S hS (Zi i).toFunctor (Zi i).ι) = T i := fun i =>
     range_pointsMap_ι_reducedClosedSubspace B S hS X hX (T i) (hT i)
@@ -284,7 +286,7 @@ theorem isProperOver_iUnion {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
         = pointsMap B S hS (Zi i).toFunctor (u i ≫ Z.ι) zi := by rw [pointsMap_comp]; rfl
       _ = pointsMap B S hS (Zi i).toFunctor (Zi i).ι zi := by rw [hu i]
       _ = pointsMap B S hS Z.toFunctor Z.ι z := hzieq
-  have hD : IsAlgebraicSpace B S hS (pullback (Z.ι ≫ f) (Z.ι ≫ f)) :=
+  have hD : IsAlgebraicSpace B S hS (Limits.pullback (Z.ι ≫ f) (Z.ι ≫ f)) :=
     isAlgebraicSpace_pullback B S hS (Z.ι ≫ f) (Z.ι ≫ f) hZAlg hZAlg hY
   have hdiagCI : ∀ i, IsClosedImmersion B S hS (u i ≫ pullback.diagonal (Z.ι ≫ f)) := by
     intro i
@@ -320,3 +322,4 @@ theorem isProperOver_iUnion {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

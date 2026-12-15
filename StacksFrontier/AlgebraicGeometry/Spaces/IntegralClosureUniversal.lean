@@ -77,17 +77,19 @@ over the first to elements integral over the second.
 * [Stacks Project, Tag 04JS](https://stacks.math.columbia.edu/tag/04JS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace AlgebraSheaf
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- The image of a section of an integral algebra sheaf under a morphism of algebra sheaves is
@@ -99,7 +101,7 @@ elements of the source are all integral over its structure-algebra map because t
 affine. -/
 theorem mem_integralSections_of_isIntegral {A C : AlgebraSheaf.{u, m} B S hS F hF}
     (φ : C ⟶ A) (hC : C.IsIntegral) (U : SmallEtale B S hS F)
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
     (c : C.right.obj.obj (op U)) :
     (φ.right.hom.app (op U)).hom c ∈ A.integralSections (op U) :=
   mem_integralSections.2
@@ -183,3 +185,4 @@ end AlgebraSheaf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

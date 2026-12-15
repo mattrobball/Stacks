@@ -32,6 +32,7 @@ of results about the multiplicity rather than an argument to the multiplicity it
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 namespace AlgebraicGeometry
@@ -44,3 +45,4 @@ whose two objects agree, this is also known as its additive Herbrand quotient. -
     ((Module.length R (C.homology (1 : ZMod 2))).toNat : ℤ)
 
 end AlgebraicGeometry
+end Stacks

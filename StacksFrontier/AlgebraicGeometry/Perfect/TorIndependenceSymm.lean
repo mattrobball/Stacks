@@ -30,19 +30,22 @@ is `AlgebraicGeometry.TorIndependent.symm` in
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Any two schemes over a field are Tor independent.** Every module over a field is flat, so
 every morphism to the spectrum of a field is flat, and
 `AlgebraicGeometry.torIndependent_of_flat_left` applies. -/
 @[sga "6 III 1.5" "special case"]
-theorem torIndependent_over_field (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of k)) (g : Y ⟶ Spec (CommRingCat.of k)) :
+theorem torIndependent_over_field (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) :
     TorIndependent f g :=
   torIndependent_of_flat_left f g
 
 end AlgebraicGeometry
+end Stacks

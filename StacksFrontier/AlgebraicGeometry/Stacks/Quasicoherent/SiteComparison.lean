@@ -46,17 +46,19 @@ for the fppf one; in particular `(1) ⟹ (3)` and `(2) ⟹ (3)` hold for such a 
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (τ : SiteKind)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind)
 
 /-- The coefficient sheaf of rings of a coarser associated site is the coefficient sheaf of
 rings of the inherited fppf site, read for the coarser topology. -/
@@ -74,10 +76,10 @@ At `τ = .zariski` and `τ = .etale` this is `(1) ⟹ (3)` and `(2) ⟹ (3)` of 
 module that is already a sheaf for the inherited fppf topology. -/
 public theorem isQuasicoherentOnSite_of_siteRestriction
     (M : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
-    (hM : ((Stacks.SheafOfModules.comparisonPushforward
+    (hM : (SheafOfModules.IsQuasicoherentOnSite ((Stacks.SheafOfModules.comparisonPushforward
       (BigFppfOver.associatedTopology_le_fppf B S hS p τ)
-      (ringStructureSheafCore B S hS p hp .fppf)).obj M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite :=
+      (ringStructureSheafCore B S hS p hp .fppf)).obj M))) :
+    (SheafOfModules.IsQuasicoherentOnSite M) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_le
     (BigFppfOver.associatedTopology_le_fppf B S hS p τ) _ M hM
 
@@ -85,16 +87,16 @@ public theorem isQuasicoherentOnSite_of_siteRestriction
 is quasi-coherent, as an object of the category of quasi-coherent modules of Stacks 06WG. -/
 public def quasicoherentOfSiteRestriction
     (M : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
-    (hM : ((Stacks.SheafOfModules.comparisonPushforward
+    (hM : (SheafOfModules.IsQuasicoherentOnSite ((Stacks.SheafOfModules.comparisonPushforward
       (BigFppfOver.associatedTopology_le_fppf B S hS p τ)
-      (ringStructureSheafCore B S hS p hp .fppf)).obj M).IsQuasicoherentOnSite) :
+      (ringStructureSheafCore B S hS p hp .fppf)).obj M))) :
     quasicoherentModules.{u, v, w, u} B S hS p hp :=
   ⟨M, isQuasicoherentOnSite_of_siteRestriction B S hS p hp τ M hM⟩
 
 section
 
 variable {𝒴 : Type (u + 1)} [Category.{u} 𝒴] (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hq : q.IsFiberedInGroupoids)
+  (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
 
 /-- Reading a module sheaf for a coarser associated topology,
 `AlgebraicGeometry.FibredSite.siteRestriction`, is the functor
@@ -110,3 +112,4 @@ end
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

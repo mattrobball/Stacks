@@ -41,30 +41,32 @@ of an exceptional curve of the first kind has infinite order in the Picard group
 * [Stacks Project, Section 0C2I](https://stacks.math.columbia.edu/tag/0C2I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 
 /-- The structure morphism of the residue field of a local ring, as a morphism of spectra. -/
 noncomputable abbrev residueSpecMap (R : Type u) [CommRing R] [IsLocalRing R] :
-    Spec (.of (IsLocalRing.ResidueField R)) ⟶ Spec (.of R) :=
-  Spec.map (CommRingCat.ofHom (algebraMap R (IsLocalRing.ResidueField R)))
+    AlgebraicGeometry.Spec (.of (IsLocalRing.ResidueField R)) ⟶ AlgebraicGeometry.Spec (.of R) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (IsLocalRing.ResidueField R)))
 
 /-- **A projective line in a scheme universally closed over a local ring lies over the closed
 point.** If `e : 𝐏¹_κ ≅ E` presents a closed subscheme `E ⊆ X` as a projective line over a field
 `κ`, then `E ⟶ X ⟶ Spec R` factors through the closed point `Spec k ⟶ Spec R`: the functions on
 `𝐏¹_κ` are constant, so the image of `E` is one point, and it is closed. -/
 theorem comp_eq_Spec_residue_of_projectiveLine {R : Type u} [CommRing R] [IsLocalRing R]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [UniversallyClosed f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.UniversallyClosed f]
     (D : X.IdealSheafData) (κ : Type u) [Field κ]
     (e : projectiveSpaceOverRing 1 (.of κ) ≅ D.subscheme) :
-    ∃ h : D.subscheme ⟶ Spec (.of (IsLocalRing.ResidueField R)),
+    ∃ h : D.subscheme ⟶ AlgebraicGeometry.Spec (.of (IsLocalRing.ResidueField R)),
       D.subschemeι ≫ f = h ≫ residueSpecMap R := by
   obtain ⟨ψ, hψ⟩ := exists_comp_eq_Spec_map_of_projectiveSpaceOverRing κ 1
     (e.hom ≫ D.subschemeι ≫ f)
@@ -72,8 +74,8 @@ theorem comp_eq_Spec_residue_of_projectiveLine {R : Type u} [CommRing R] [IsLoca
   have hpt : ∀ x : projectiveSpaceOverRing 1 (.of κ),
       (e.hom ≫ D.subschemeι ≫ f) x = ⟨RingHom.ker ψ.hom, RingHom.ker_isPrime _⟩ := by
     intro x
-    rw [hψ, Scheme.Hom.comp_apply]
-    set y := (projectiveSpaceOverRing 1 (.of κ) ↘ Spec (.of κ)) x
+    rw [hψ, AlgebraicGeometry.Scheme.Hom.comp_apply]
+    set y := (projectiveSpaceOverRing 1 (.of κ) ↘ AlgebraicGeometry.Spec (.of κ)) x
     apply PrimeSpectrum.ext
     change Ideal.comap ψ.hom y.asIdeal = _
     rw [@Ideal.eq_bot_of_prime _ _ _ y.isPrime]
@@ -95,9 +97,9 @@ theorem comp_eq_Spec_residue_of_projectiveLine {R : Type u} [CommRing R] [IsLoca
       CommRingCat.ofHom ψ' := by
     ext r
     rfl
-  refine ⟨e.inv ≫ (projectiveSpaceOverRing 1 (.of κ) ↘ Spec (.of κ)) ≫
-    Spec.map (CommRingCat.ofHom ψ'), ?_⟩
-  rw [← cancel_epi e.hom, hψ, hψψ', Spec.map_comp]
+  refine ⟨e.inv ≫ (projectiveSpaceOverRing 1 (.of κ) ↘ AlgebraicGeometry.Spec (.of κ)) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ'), ?_⟩
+  rw [← cancel_epi e.hom, hψ, hψψ', AlgebraicGeometry.Spec.map_comp]
   simp only [IsLocalRing.ResidueField.algebraMap_eq, Category.assoc, Iso.hom_inv_id_assoc]
   rfl
 
@@ -105,61 +107,61 @@ theorem comp_eq_Spec_residue_of_projectiveLine {R : Type u} [CommRing R] [IsLoca
 ideal sheaf of the special fibre, that is the kernel of `X_k ⟶ X`, is contained in the ideal sheaf
 of any closed subscheme of `X` that is a projective line over some field. -/
 theorem ker_specialFibre_le_of_projectiveLine {R : Type u} [CommRing R] [IsLocalRing R]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [UniversallyClosed f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.UniversallyClosed f]
     (D : X.IdealSheafData) (κ : Type u) [Field κ]
     (e : projectiveSpaceOverRing 1 (.of κ) ≅ D.subscheme) :
     (pullback.fst f (residueSpecMap R)).ker ≤ D := by
   obtain ⟨h, hh⟩ := comp_eq_Spec_residue_of_projectiveLine f D κ e
   calc (pullback.fst f (residueSpecMap R)).ker
       ≤ (pullback.lift D.subschemeι h hh ≫ pullback.fst f (residueSpecMap R)).ker :=
-        Scheme.Hom.le_ker_comp _ _
-    _ = D := by rw [pullback.lift_fst, Scheme.IdealSheafData.ker_subschemeι]
+        AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
+    _ = D := by rw [pullback.lift_fst, AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]
 
 /-- The support of an ideal sheaf has the dimension of any scheme isomorphic to the closed
 subscheme it cuts out. -/
-private theorem Scheme.IdealSheafData.topologicalKrullDim_support_eq_of_iso {X Y : Scheme.{u}}
+private theorem Scheme.IdealSheafData.topologicalKrullDim_support_eq_of_iso {X Y : AlgebraicGeometry.Scheme.{u}}
     (D : X.IdealSheafData) (e : Y ≅ D.subscheme) :
     topologicalKrullDim (D.support : Set X) = topologicalKrullDim Y :=
   (IsHomeomorph.topologicalKrullDim_eq _
-    ((Scheme.homeoOfIso e).trans
+    ((AlgebraicGeometry.Scheme.homeoOfIso e).trans
       (D.subschemeι.isClosedEmbedding.toIsEmbedding.toHomeomorph.trans
         (Homeomorph.setCongr D.range_subschemeι))).isHomeomorph).symm
 
 /-- The support of an ideal sheaf cutting out an irreducible subscheme is irreducible. -/
-private theorem Scheme.IdealSheafData.isIrreducible_support {X : Scheme.{u}}
+private theorem Scheme.IdealSheafData.isIrreducible_support {X : AlgebraicGeometry.Scheme.{u}}
     (D : X.IdealSheafData) [IrreducibleSpace D.subscheme] : IsIrreducible (D.support : Set X) := by
   rw [← D.range_subschemeι, ← Set.image_univ]
   exact (IrreducibleSpace.isIrreducible_univ _).image _ D.subschemeι.continuous.continuousOn
 
 /-- Two nested ideal sheaves with the same support agree, when the larger subscheme is
 reduced. -/
-private theorem Scheme.IdealSheafData.eq_of_le_of_support_eq {X : Scheme.{u}}
+private theorem Scheme.IdealSheafData.eq_of_le_of_support_eq {X : AlgebraicGeometry.Scheme.{u}}
     {I D : X.IdealSheafData} (hle : I ≤ D) (hsupp : (D.support : Set X) = I.support)
-    [IsReduced I.subscheme] : D = I := by
-  let ι := Scheme.IdealSheafData.inclusion hle
-  have hι : ι ≫ I.subschemeι = D.subschemeι := Scheme.IdealSheafData.inclusion_subschemeι hle
-  have : IsClosedImmersion (ι ≫ I.subschemeι) := hι ▸ inferInstance
-  have : IsClosedImmersion ι := IsClosedImmersion.of_comp ι I.subschemeι
-  have : Surjective ι := by
+    [AlgebraicGeometry.IsReduced I.subscheme] : D = I := by
+  let ι := AlgebraicGeometry.Scheme.IdealSheafData.inclusion hle
+  have hι : ι ≫ I.subschemeι = D.subschemeι := AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι hle
+  have : AlgebraicGeometry.IsClosedImmersion (ι ≫ I.subschemeι) := hι ▸ inferInstance
+  have : AlgebraicGeometry.IsClosedImmersion ι := AlgebraicGeometry.IsClosedImmersion.of_comp ι I.subschemeι
+  have : AlgebraicGeometry.Surjective ι := by
     refine ⟨fun y => ?_⟩
     obtain ⟨z, hz⟩ : I.subschemeι y ∈ Set.range D.subschemeι := by
       rw [D.range_subschemeι, hsupp, ← I.range_subschemeι]
       exact ⟨y, rfl⟩
     refine ⟨z, I.subschemeι.isClosedEmbedding.injective ?_⟩
-    rw [← Scheme.Hom.comp_apply, hι, hz]
-  have : IsIso ι := isIso_of_isClosedImmersion_of_surjective ι
-  calc D = D.subschemeι.ker := (Scheme.IdealSheafData.ker_subschemeι D).symm
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hι, hz]
+  have : IsIso ι := AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective ι
+  calc D = D.subschemeι.ker := (AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι D).symm
     _ = (ι ≫ I.subschemeι).ker := by rw [hι]
-    _ = I.subschemeι.ker := Scheme.Hom.ker_comp_of_isIso ι I.subschemeι
-    _ = I := Scheme.IdealSheafData.ker_subschemeι I
+    _ = I.subschemeι.ker := AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso ι I.subschemeι
+    _ = I := AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι I
 
 /-- **A projective line in a model with an integral special fibre of dimension at most one is
 the special fibre.** The projective line lies in the special fibre, is irreducible of dimension
 one, and so fills it; a surjective closed immersion into a reduced scheme is an isomorphism. -/
 theorem eq_specialFibre_of_projectiveLine {R : Type u} [CommRing R] [IsLocalRing R]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [UniversallyClosed f]
-    [IsIntegral (pullback f (residueSpecMap R))]
-    (hdim : topologicalKrullDim (pullback f (residueSpecMap R) : Scheme.{u}) ≤ 1)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.UniversallyClosed f]
+    [AlgebraicGeometry.IsIntegral (Limits.pullback f (residueSpecMap R))]
+    (hdim : topologicalKrullDim (Limits.pullback f (residueSpecMap R) : AlgebraicGeometry.Scheme.{u}) ≤ 1)
     (D : X.IdealSheafData) (κ : Type u) [Field κ]
     (e : projectiveSpaceOverRing 1 (.of κ) ≅ D.subscheme) :
     D = (pullback.fst f (residueSpecMap R)).ker := by
@@ -167,25 +169,25 @@ theorem eq_specialFibre_of_projectiveLine {R : Type u} [CommRing R] [IsLocalRing
   set I := j.ker
   have hle : I ≤ D := ker_specialFibre_le_of_projectiveLine f D κ e
   -- the special fibre and its ideal-sheaf subscheme
-  have : IsClosedImmersion (residueSpecMap R) :=
-    IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
-  let eI : pullback f (residueSpecMap R) ≅ I.subscheme := asIso j.toImage
-  have : IsIntegral I.subscheme := IsIntegral.of_isIso eI.hom
-  have : IsIntegral (projectiveSpaceOverRing 1 (.of κ)) := isIntegral_projectiveSpace_one κ
-  have : IsIntegral D.subscheme := IsIntegral.of_isIso e.hom
+  have : AlgebraicGeometry.IsClosedImmersion (residueSpecMap R) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+  let eI : Limits.pullback f (residueSpecMap R) ≅ I.subscheme := asIso j.toImage
+  have : AlgebraicGeometry.IsIntegral I.subscheme := AlgebraicGeometry.IsIntegral.of_isIso eI.hom
+  have : AlgebraicGeometry.IsIntegral (projectiveSpaceOverRing 1 (.of κ)) := isIntegral_projectiveSpace_one κ
+  have : AlgebraicGeometry.IsIntegral D.subscheme := AlgebraicGeometry.IsIntegral.of_isIso e.hom
   -- dimensions of the two supports
   have hdimI : topologicalKrullDim (I.support : Set X) ≤ 1 := by
-    rwa [I.topologicalKrullDim_support_eq_of_iso eI]
+    rwa [(AlgebraicGeometry.Scheme.IdealSheafData.topologicalKrullDim_support_eq_of_iso I eI)]
   have hdimD : topologicalKrullDim (D.support : Set X) = 1 := by
-    rw [D.topologicalKrullDim_support_eq_of_iso e]
+    rw [(AlgebraicGeometry.Scheme.IdealSheafData.topologicalKrullDim_support_eq_of_iso D e)]
     exact topologicalKrullDim_projectiveSpace_one κ
   have hsupp : (D.support : Set X) = I.support := by
-    refine le_antisymm (Scheme.IdealSheafData.support_antitone hle) ?_
+    refine le_antisymm (AlgebraicGeometry.Scheme.IdealSheafData.support_antitone hle) ?_
     by_contra hlt
-    let W : IrreducibleCloseds X := ⟨D.support, D.isIrreducible_support, D.support.isClosed⟩
-    let C : IrreducibleCloseds X := ⟨I.support, I.isIrreducible_support, I.support.isClosed⟩
+    let W : IrreducibleCloseds X := ⟨D.support, (AlgebraicGeometry.Scheme.IdealSheafData.isIrreducible_support D), D.support.isClosed⟩
+    let C : IrreducibleCloseds X := ⟨I.support, (AlgebraicGeometry.Scheme.IdealSheafData.isIrreducible_support I), I.support.isClosed⟩
     have hWC : W < C := lt_of_le_of_ne
-      (show (W : Set X) ⊆ C from Scheme.IdealSheafData.support_antitone hle)
+      (show (W : Set X) ⊆ C from AlgebraicGeometry.Scheme.IdealSheafData.support_antitone hle)
       fun h => hlt (congrArg (fun Z : IrreducibleCloseds X => (Z : Set X)) h).ge
     exact ((hdimD.symm.trans_lt (topologicalKrullDim_lt_of_lt_irreducibleCloseds W C hWC
       (hdimD.trans_ne (by decide)))).trans_le hdimI).false
@@ -196,11 +198,11 @@ integral of dimension at most one contains no exceptional curve of the first kin
 exceptional curve would be the special fibre, whose invertible sheaf is trivial because the
 special fibre is cut out by a uniformizer; but the class of an exceptional curve of the first
 kind has infinite order in the Picard group. -/
-theorem not_hasExceptionalCurveOfFirstKind_of_isIntegral_specialFibre {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of R)) [Flat f] [UniversallyClosed f]
-    [IsIntegral (pullback f (residueSpecMap R))]
-    (hdim : topologicalKrullDim (pullback f (residueSpecMap R) : Scheme.{u}) ≤ 1) :
-    ¬ X.HasExceptionalCurveOfFirstKind := by
+theorem not_hasExceptionalCurveOfFirstKind_of_isIntegral_specialFibre {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.UniversallyClosed f]
+    [AlgebraicGeometry.IsIntegral (Limits.pullback f (residueSpecMap R))]
+    (hdim : topologicalKrullDim (Limits.pullback f (residueSpecMap R) : AlgebraicGeometry.Scheme.{u}) ≤ 1) :
+    ¬ (AlgebraicGeometry.Scheme.HasExceptionalCurveOfFirstKind X) := by
   rintro ⟨κ, _, D, e, hE⟩
   have : Stacks.Divisors.IsEffectiveCartierDivisor D := hE.1
   have hD : D = (pullback.fst f (residueSpecMap R)).ker :=
@@ -218,3 +220,4 @@ theorem not_hasExceptionalCurveOfFirstKind_of_isIntegral_specialFibre {X : Schem
 end AlgebraicGeometry
 
 end
+end Stacks

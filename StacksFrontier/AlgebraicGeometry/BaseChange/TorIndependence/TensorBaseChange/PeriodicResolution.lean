@@ -42,6 +42,7 @@ its cohomology in degree `-1`, which is `Tor_1^A(B, k)`, is `B ⊗_A A ≅ B`.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits CochainComplex.HomComplex
 open scoped ChangeOfRings
 
@@ -462,3 +463,4 @@ theorem not_isZero_homology_reducedResolution [Nontrivial B] :
     (hX.of_iso ((ModuleCat.extendScalars f).mapIso (eX he hker (-1) 1 (by norm_num))).symm)
 
 end DualNumberLike
+end Stacks

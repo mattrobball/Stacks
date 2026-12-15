@@ -43,16 +43,18 @@ the site of `G`, the statement is
 * [Stacks Project, Tag 07VT](https://stacks.math.columbia.edu/tag/07VT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X : AlgebraicSpaces B S hS} {G : Subfunctor X.obj}
 
@@ -91,10 +93,10 @@ theorem isAffineSpace_of_isClosedImmersion_of_isSurjective_of_representable
   obtain ⟨T₀, hT₀, ⟨e₀⟩⟩ := hZ
   have eP : yoneda.obj (hp.rep.pullback e.inv) ≅ yoneda.obj T₀ :=
     (asIso (hp.rep.fst e.inv)).trans e₀
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (hp.rep.pullback e.inv)) :=
-    (IsAffine.iff_of_isIso
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hp.rep.pullback e.inv)) :=
+    (AlgebraicGeometry.IsAffine.iff_of_isIso
       ((BigFppfOver.toScheme B S hS).map (yoneda.preimageIso eP).hom)).mpr hT₀
-  have hTaff : IsAffine ((BigFppfOver.toScheme B S hS).obj T) :=
+  have hTaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) :=
     Stacks.Thickenings.isAffine_of_isThickening ⟨hci, hsj.surj⟩
   exact (isAffineSpace_yoneda B S hS T hTaff).of_iso e.symm
 
@@ -156,3 +158,4 @@ theorem surjective_globalFunctionsMap_chart_projection_of_isThickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

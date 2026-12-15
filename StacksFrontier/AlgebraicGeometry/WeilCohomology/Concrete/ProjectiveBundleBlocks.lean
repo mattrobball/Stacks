@@ -53,7 +53,7 @@ namespace Stacks.WeilCohomology
 section Bundle
 
 variable {k : Type u} [Field k] (X : (SmoothProjectiveScheme k).FullSubcategory)
-  (E : X.obj.left.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)]
+  (E : X.obj.left.Modules) (n : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)]
 
 /-- The projection `p : P ⟶ X` of the projective bundle is flat. -/
 instance : Flat (SmoothProjectiveScheme.bundleProj X E n).hom.left :=
@@ -65,7 +65,7 @@ instance : LocallyOfFiniteType (SmoothProjectiveScheme.bundleProj X E n).hom.lef
 
 /-- The projection `p : P ⟶ X` of the projective bundle has relative dimension `n`. -/
 theorem relativeDimension_projectiveBundleProj :
-    RelativeDimension (SmoothProjectiveScheme.bundleProj X E n).hom.left n :=
+    AlgebraicGeometry.RelativeDimension (SmoothProjectiveScheme.bundleProj X E n).hom.left n :=
   relativeDimension_bundleProj E n
 
 /-- The preimage `p⁻¹(X_d)` lies in the part `P_{d+n}` of the projective bundle. -/
@@ -77,11 +77,11 @@ private theorem preimage_dimPart_le_dimPart_projectiveBundle (d : ℕ) :
   have h1 : (p ⁻¹ᵁ dimPart X.obj.hom d).ι ≫ (projectiveBundle X E n).obj.hom =
       (p ∣_ dimPart X.obj.hom d) ≫ partBase X.obj.hom d := by
     rw [partBase, ← Category.assoc, morphismRestrict_ι, Category.assoc, hp]
-  have hrel : RelativeDimension ((p ⁻¹ᵁ dimPart X.obj.hom d).ι ≫
+  have hrel : AlgebraicGeometry.RelativeDimension ((p ⁻¹ᵁ dimPart X.obj.hom d).ι ≫
       (projectiveBundle X E n).obj.hom) (d + n) := by
     refine relativeDimension_of_eq h1.symm ?_
     rw [add_comm]
-    exact RelativeDimension.comp_of_flat _ _
+    exact AlgebraicGeometry.RelativeDimension.comp_of_flat _ _
       (relativeDimension_morphismRestrict _ n (relativeDimension_projectiveBundleProj X E n) _)
       (relativeDimension_partBase X.obj.hom d)
   exact fun x hx ↦ range_subset_dimPart _ _ hrel (by rw [Scheme.Opens.range_ι]; exact hx)
@@ -149,7 +149,7 @@ end GraphBlocks
 section BundleBlocks
 
 variable {k : Type u} [Field k] (X : (SmoothProjectiveScheme k).FullSubcategory)
-  (E : X.obj.left.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)]
+  (E : X.obj.left.Modules) (n : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)]
 
 /-- The blocks `(d, e)` of the graph of the projective bundle with `e ≠ d + n` vanish: the part
 `P_e` does not meet `p⁻¹(X_d) = P_{d+n}`. -/
@@ -227,9 +227,9 @@ instance (d : ℕ) : LocallyOfFiniteType (projectiveBundlePartProj X E n d) := b
 
 /-- The restriction `p_d : P_{d+n} ⟶ X_d` has relative dimension `n`. -/
 theorem relativeDimension_projectiveBundlePartProj (d : ℕ) :
-    RelativeDimension (projectiveBundlePartProj X E n d) n :=
-  RelativeDimension.comp_isOpenImmersion _ _
-    (relativeDimension_morphismRestrict _ n (RelativeDimension.comp_isOpenImmersion _ _
+    AlgebraicGeometry.RelativeDimension (projectiveBundlePartProj X E n d) n :=
+  AlgebraicGeometry.RelativeDimension.comp_isOpenImmersion _ _
+    (relativeDimension_morphismRestrict _ n (AlgebraicGeometry.RelativeDimension.comp_isOpenImmersion _ _
       (relativeDimension_projectiveBundleProj X E n)) _)
 
 /-- The block `(d, d + n)` of the graph of `p` maps isomorphically to `P_{d+n}`, as the graph of
@@ -260,7 +260,7 @@ end BundleBlocks
 section BundleCorr
 
 variable {k : Type u} [Field k] (X : (SmoothProjectiveScheme k).FullSubcategory)
-  (E : X.obj.left.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)]
+  (E : X.obj.left.Modules) (n : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)]
 
 local notation "𝒞" => fieldChowSituation k
 

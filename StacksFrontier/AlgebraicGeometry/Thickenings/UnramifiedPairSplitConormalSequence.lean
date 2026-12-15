@@ -173,7 +173,7 @@ conormal class in the other.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction 
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 open Stacks.RelativeDifferentialStalkMap
 open Stacks.Thickenings Stacks.Immersion Stacks.ClosedImmersion
@@ -236,7 +236,7 @@ there.** Let `i' : Z ⟶ Z'` and `j' : Z ⟶ Z''` be closed immersions with `i' 
 to `i'` on `V = (j')^{-1} W`. Then the first arrow `𝒞_{Z/Z''} ⟶ 𝒞_{Z/Z'}` of
 [Stacks, Tag 067L] admits a retraction after restriction to `V`. -/
 private theorem exists_retraction_of_local_section {Z Z' Z'' : Scheme.{u}}
-    (i' : Z ⟶ Z') (j' : Z ⟶ Z'') [IsClosedImmersion i'] [IsClosedImmersion j'] (k : Z' ⟶ Z'')
+    (i' : Z ⟶ Z') (j' : Z ⟶ Z'') [AlgebraicGeometry.IsClosedImmersion i'] [AlgebraicGeometry.IsClosedImmersion j'] (k : Z' ⟶ Z'')
     (hk : i' ≫ k = j') (W : Z''.Opens) (g : W.toScheme ⟶ Z')
     (hg : j' ∣_ W ≫ g = (j' ⁻¹ᵁ W).ι ≫ i') (hgk : g ≫ k = W.ι) :
     ∃ r : (Scheme.Modules.restrictFunctor (j' ⁻¹ᵁ W).ι).obj (Stacks.Conormal.conormalSheaf i') ⟶
@@ -245,8 +245,8 @@ private theorem exists_retraction_of_local_section {Z Z' Z'' : Scheme.{u}}
           (Stacks.ConormalSequenceTwoImmersions.conormalTransitivityMap i' j' k hk) ≫ r =
         𝟙 _ := by
   have sq : IsPullback (j' ∣_ W) (j' ⁻¹ᵁ W).ι W.ι j' := isPullback_morphismRestrict j' W
-  have : IsClosedImmersion (j' ∣_ W) :=
-    IsZariskiLocalAtTarget.restrict ‹IsClosedImmersion j'› W
+  have : AlgebraicGeometry.IsClosedImmersion (j' ∣_ W) :=
+    IsZariskiLocalAtTarget.restrict ‹AlgebraicGeometry.IsClosedImmersion j'› W
   set α := immersionConormalSheafMap (j' ∣_ W) j' (j' ⁻¹ᵁ W).ι W.ι (toShHom_square sq.w) with hα0
   set β := immersionConormalSheafMap (j' ∣_ W) i' (j' ⁻¹ᵁ W).ι g (toShHom_square hg) with hβ0
   have hisoα : IsIso α :=
@@ -286,7 +286,7 @@ universal first-order thickening of `Z` over `Y` carrying a morphism `g : W ⟶ 
 scheme of the universal first-order thickening of `Z` over `X` which restricts to `Z ⟶ Z'` and
 satisfies `g ≫ k = W ⟶ Z''` for the canonical morphism `k`. -/
 private theorem exists_local_section_of_formallySmooth (h : i ≫ p = j)
-    (hp : FormallySmooth p) (z : Z) :
+    (hp : AlgebraicGeometry.FormallySmooth p) (z : Z) :
     ∃ (W : (universalFirstOrderThickening j).ambient.Opens)
       (g : W.toScheme ⟶ (universalFirstOrderThickening i).ambient),
       z ∈ (universalFirstOrderThickening j).inclusion ⁻¹ᵁ W ∧
@@ -358,7 +358,7 @@ point of `Z` has an open neighbourhood `V` over which the first arrow `𝒞_{Z/Y
 defines: every point of Z has an open neighbourhood over which the first arrow 𝒞_{Z/Y} ⟶ 𝒞_{Z/X}
 of Tag 067V admits a retraction"]
 theorem exists_retraction_restrict_universalConormalTransitivityMap (h : i ≫ p = j)
-    (hp : FormallySmooth p) (z : Z) :
+    (hp : AlgebraicGeometry.FormallySmooth p) (z : Z) :
     ∃ V : Z.Opens, z ∈ V ∧
       ∃ r : (Scheme.Modules.restrictFunctor V.ι).obj (universalConormalSheaf i) ⟶
           (Scheme.Modules.restrictFunctor V.ι).obj (universalConormalSheaf j),
@@ -447,7 +447,7 @@ the universal first-order thickening over `Y` — that is, the second arrow of t
 01UZ for Z ⟶ Z' over Z'' and moved along the identification thirdTermIso of the third term"]
 def conormalSequenceSecondArrow (h : i ≫ p = j) :
     conormalSheafModules i ⟶
-      (Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p) :=
+      (Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) :=
   (conormalSheafComparisonIso (universalFirstOrderThickening i).inclusion).inv ≫
     Stacks.ConormalSequenceRight.conormalDifferential
         (universalFirstOrderThickening i).inclusion (thickeningComparison i j p h) ≫
@@ -459,7 +459,7 @@ sequence of [Stacks, Tag 067V] to a short exact one. -/
 @[stacks 067W "exact on the left: the first arrow 𝒞_{Z/Y} ⟶ 𝒞_{Z/X} of Tag 067V is a
 monomorphism, which is the only strengthening of Tag 067V's right-exact sequence to a short exact
 one that this tag asserts; obtained from the local splitting"]
-theorem mono_conormalSequenceFirstArrow (h : i ≫ p = j) (hp : FormallySmooth p) :
+theorem mono_conormalSequenceFirstArrow (h : i ≫ p = j) (hp : AlgebraicGeometry.FormallySmooth p) :
     Mono (conormalSequenceFirstArrow i j p h) := by
   apply mono_of_locally_mono
   intro z
@@ -476,7 +476,7 @@ clause in the shape the library uses for the sibling tag [Stacks, Tag 062S], nam
 @[stacks 067W "locally split, in the shape of the locallySplit clause the library uses for the
 sibling tag 062S"]
 theorem exists_retraction_restrict_conormalSequenceFirstArrow (h : i ≫ p = j)
-    (hp : FormallySmooth p) (z : Z) :
+    (hp : AlgebraicGeometry.FormallySmooth p) (z : Z) :
     ∃ V : Z.Opens, z ∈ V ∧
       ∃ r : (Scheme.Modules.restrictFunctor V.ι).obj (conormalSheafModules i) ⟶
           (Scheme.Modules.restrictFunctor V.ι).obj (conormalSheafModules j),
@@ -605,7 +605,7 @@ variable {Z X Y : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] (p : X ⟶ Y)
 /-- **The second arrow of the sequence of Tag 067L**, read on the conormal sheaf in the
 categorical-kernel presentation. -/
 private noncomputable def secondArrow :
-    conormalMod i ⟶ (Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p) :=
+    conormalMod i ⟶ (Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) :=
   (conormalSheafComparisonIso i).inv ≫ conormalDifferential i p
 
 /-- the second arrow carries the conormal class of a defining-ideal section `s` to `1 ⊗ d s`. -/
@@ -616,11 +616,11 @@ private theorem stalkAb_secondArrow_germRegularClass (z : Z)
       (stalkAb Z z).map (coborderPullbackDifferentialsIso i p).hom
         (TopCat.Presheaf.germ (C := Ab.{u})
           ((Scheme.Modules.pullback i.liftCoborder).obj
-            (Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p))).val.presheaf
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p))).val.presheaf
           (i.liftCoborder ⁻¹ᵁ V) z hzV
           (((Scheme.Modules.pullbackPushforwardAdjunction i.liftCoborder).unit.app
-              (Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p))).val.app (op V)
-            ((Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d s.val))) := by
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p))).val.app (op V)
+            ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d s.val))) := by
   have hcancel : (conormalSheafComparisonIso i).hom ≫ secondArrow i p =
       conormalDifferential i p :=
     Iso.hom_inv_id_assoc (conormalSheafComparisonIso i) (conormalDifferential i p)
@@ -628,7 +628,7 @@ private theorem stalkAb_secondArrow_germRegularClass (z : Z)
   refine Eq.trans ?_ (stalkAb_map_germ (coborderPullbackDifferentialsIso i p).hom z
     (i.liftCoborder ⁻¹ᵁ V) hzV _).symm
   refine congrArg (TopCat.Presheaf.germ (C := Ab.{u})
-    ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p)).val.presheaf
+    ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).val.presheaf
     (i.liftCoborder ⁻¹ᵁ V) z hzV) ?_
   refine Eq.trans (congrArg (fun m => (m.val.app (op (i.liftCoborder ⁻¹ᵁ V))).hom
     (regularClass i V s)) hcancel) ?_
@@ -772,9 +772,9 @@ private theorem secondArrow_canonicalConormalQuotientMap_eq_zero (A : Y.Opens) (
         ((canonicalConormalQuotientMap i).val.app (op (p ⁻¹ᵁ A)) E) = 0 := by
   classical
   refine TopCat.Presheaf.section_ext
-    (⟨((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p)).val.presheaf,
+    (⟨((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).val.presheaf,
       ((Scheme.Modules.pullback i).obj
-        (Scheme.Hom.relativeDifferentials p)).isSheaf⟩ : TopCat.Sheaf Ab.{u} Z)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).isSheaf⟩ : TopCat.Sheaf Ab.{u} Z)
     (i ⁻¹ᵁ (p ⁻¹ᵁ A)) _ _ fun z hz => ?_
   let R : Type u :=
     ToType (Y.presheaf.stalk ((i.coborderRange.ι ≫ p).base (i.liftCoborder.base z)))
@@ -784,9 +784,9 @@ private theorem secondArrow_canonicalConormalQuotientMap_eq_zero (A : Y.Opens) (
   let : Algebra B C := (i.liftCoborder.stalkMap z).hom.toAlgebra
   let : Algebra R C := algebraStalkMap (i.liftCoborder ≫ (i.coborderRange.ι ≫ p)) z
   let : IsScalarTower R B C :=
-    Scheme.Hom.isScalarTower_stalkMap i.liftCoborder (i.coborderRange.ι ≫ p) z
+    AlgebraicGeometry.Scheme.Hom.isScalarTower_stalkMap i.liftCoborder (i.coborderRange.ι ≫ p) z
   obtain ⟨V, hzV, s, hgermV, hclass⟩ := exists_germRegularClass_eq i z (p ⁻¹ᵁ A) hz E
-  obtain ⟨eM, heMgerm, -⟩ := Scheme.Hom.exists_relativeDifferentialsPullbackStalkEquiv
+  obtain ⟨eM, heMgerm, -⟩ := AlgebraicGeometry.Scheme.Hom.exists_relativeDifferentialsPullbackStalkEquiv
     i.liftCoborder (i.coborderRange.ι ≫ p) z
   have hmemcob := Stacks.Conormal.mem_coborder_preimage i z (p ⁻¹ᵁ A) hz
   have hgerm_s : i.coborderRange.toScheme.presheaf.germ V (i.liftCoborder.base z) hzV s.val =
@@ -798,11 +798,11 @@ private theorem secondArrow_canonicalConormalQuotientMap_eq_zero (A : Y.Opens) (
     exact coborderStalkEquiv_germ_app i p z A hz hmemcob a
   have hzero : TopCat.Presheaf.germ (C := Ab.{u})
       ((Scheme.Modules.pullback i.liftCoborder).obj
-        (Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p))).val.presheaf
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p))).val.presheaf
       (i.liftCoborder ⁻¹ᵁ V) z hzV
       (((Scheme.Modules.pullbackPushforwardAdjunction i.liftCoborder).unit.app
-          (Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p))).val.app (op V)
-        ((Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d s.val)) = 0 := by
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p))).val.app (op V)
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d s.val)) = 0 := by
     refine eM.injective (Eq.trans ((heMgerm V hzV s.val).trans ?_) (map_zero eM).symm)
     refine Eq.trans (congrArg (fun x => (1 : C) ⊗ₜ[B] (KaehlerDifferential.D R B x)) hgerm_s) ?_
     refine Eq.trans (congrArg (fun y => (1 : C) ⊗ₜ[B] y)
@@ -842,7 +842,7 @@ private theorem exists_stalkAb_firstArrowPullback_eq (j : Z ⟶ Y) [IsImmersion 
   let : Algebra B C := (i.liftCoborder.stalkMap z).hom.toAlgebra
   let : Algebra R C := algebraStalkMap (i.liftCoborder ≫ (i.coborderRange.ι ≫ p)) z
   let : IsScalarTower R B C :=
-    Scheme.Hom.isScalarTower_stalkMap i.liftCoborder (i.coborderRange.ι ≫ p) z
+    AlgebraicGeometry.Scheme.Hom.isScalarTower_stalkMap i.liftCoborder (i.coborderRange.ι ≫ p) z
   have hqj : i.liftCoborder ≫ (i.coborderRange.ι ≫ p) = j := by
     rw [← Category.assoc, i.liftCoborder_ι, h]
   have : IsImmersion (i.liftCoborder ≫ (i.coborderRange.ι ≫ p)) := hqj ▸ ‹IsImmersion j›
@@ -855,7 +855,7 @@ private theorem exists_stalkAb_firstArrowPullback_eq (j : Z ⟶ Y) [IsImmersion 
     rw [Ideal.mem_comap, RingHom.mem_ker, Algebra.ofId_apply, ← IsScalarTower.algebraMap_apply]
     exact hr
   obtain ⟨V₀, hzV₀, s₀, hm0⟩ := exists_eq_germRegularClass i z m
-  obtain ⟨eM, heMgerm, -⟩ := Scheme.Hom.exists_relativeDifferentialsPullbackStalkEquiv
+  obtain ⟨eM, heMgerm, -⟩ := AlgebraicGeometry.Scheme.Hom.exists_relativeDifferentialsPullbackStalkEquiv
     i.liftCoborder (i.coborderRange.ι ≫ p) z
   have hem : Stacks.Conormal.conormalSheafStalkEquivCotangent i z m =
       (RingHom.ker (i.liftCoborder.stalkMap z).hom).toCotangent
@@ -866,11 +866,11 @@ private theorem exists_stalkAb_firstArrowPullback_eq (j : Z ⟶ Y) [IsImmersion 
   -- the second arrow kills `m`, so the universal differential of `s₀` dies in the stalk
   have hdzero : TopCat.Presheaf.germ (C := Ab.{u})
       ((Scheme.Modules.pullback i.liftCoborder).obj
-        (Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p))).val.presheaf
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p))).val.presheaf
       (i.liftCoborder ⁻¹ᵁ V₀) z hzV₀
       (((Scheme.Modules.pullbackPushforwardAdjunction i.liftCoborder).unit.app
-          (Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p))).val.app (op V₀)
-        ((Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d s₀.val)) = 0 := by
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p))).val.app (op V₀)
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d s₀.val)) = 0 := by
     have hmid : (stalkAb Z z).map (coborderPullbackDifferentialsIso i p).hom _ = 0 :=
       ((stalkAb_secondArrow_germRegularClass i p z V₀ hzV₀ s₀).symm.trans
         (congrArg ((stalkAb Z z).map (secondArrow i p)) hm0.symm)).trans hm
@@ -990,7 +990,7 @@ private theorem firstArrowTranspose_comp_secondArrow_eq_zero (h : i ≫ p = j) :
     (stalkAb_firstArrowTranspose_germ i j p h z A hA y E hEeq)) ?_
   refine (stalkAb_map_germ (secondArrow i p) z (i ⁻¹ᵁ (p ⁻¹ᵁ A)) hzi _).trans ?_
   refine Eq.trans (congrArg (TopCat.Presheaf.germ (C := Ab.{u})
-    ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p)).val.presheaf
+    ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).val.presheaf
     (i ⁻¹ᵁ (p ⁻¹ᵁ A)) z hzi)
     (secondArrow_canonicalConormalQuotientMap_eq_zero i p A _ E hEeq)) ?_
   exact map_zero _
@@ -1004,7 +1004,7 @@ private noncomputable def firstArrow (h : i ≫ p = j) : conormalMod j ⟶ conor
 private theorem firstArrow_comp_secondArrow_eq_zero (h : i ≫ p = j) :
     firstArrow i j p h ≫ secondArrow i p = 0 := by
   have h0 := homEquiv_id_zero (conormalMod j)
-    ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p))
+    ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p))
   have hψ : firstArrowPullback i j p h ≫ secondArrow i p = 0 :=
     (modulePullbackPushforwardAdjunction (Scheme.Hom.toLRSHom (𝟙 Z)).toShHom).homEquiv _ _
       |>.injective
@@ -1042,7 +1042,7 @@ private theorem conormalShortComplexTwo_exact (h : i ≫ p = j) :
 /-- the two arrows compose to zero after any postcomposition, in the spelling the sequence of
 Tag 067V uses. -/
 private theorem firstArrow_comp_eq_zero (h : i ≫ p = j) {T : Z.Modules}
-    (ε : (Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p) ⟶ T)
+    (ε : (Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) ⟶ T)
     (F : conormalMod j ⟶ conormalMod i) (hF : F = firstArrow i j p h) :
     F ≫ ((conormalSheafComparisonIso i).inv ≫ conormalDifferential i p ≫ ε) = 0 := by
   subst hF
@@ -1056,7 +1056,7 @@ private theorem firstArrow_comp_eq_zero (h : i ≫ p = j) {T : Z.Modules}
 /-- **[Stacks, Tag 067L]: exactness at the middle term**, in the spelling the sequence of
 Tag 067V uses. -/
 private theorem shortComplex_comp_exact (h : i ≫ p = j) {T : Z.Modules}
-    (ε : (Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p) ≅ T)
+    (ε : (Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) ≅ T)
     (F : conormalMod j ⟶ conormalMod i) (hF : F = firstArrow i j p h)
     (hz : F ≫ ((conormalSheafComparisonIso i).inv ≫ conormalDifferential i p ≫ ε.hom) = 0) :
     (ShortComplex.mk F ((conormalSheafComparisonIso i).inv ≫
@@ -1128,7 +1128,7 @@ Exactness at the middle term and surjectivity of the second arrow are the assert
 @[stacks 067W "the sequence of Tag 067V is short exact: exactness at the middle term and
 surjectivity of the second arrow are the assertions of Tag 067V, and injectivity of the first
 arrow is what this tag adds, by way of the local splitting its proof produces"]
-theorem shortExact_of_comp_eq_zero_of_exact (h : i ≫ p = j) (hp : FormallySmooth p) :
+theorem shortExact_of_comp_eq_zero_of_exact (h : i ≫ p = j) (hp : AlgebraicGeometry.FormallySmooth p) :
     (ShortComplex.mk _ _ (conormalSequenceComp_eq_zero i j p h)).ShortExact where
   exact := conormalSequenceShortComplex_exact i j p h
   mono_f := mono_conormalSequenceFirstArrow i j p h hp
@@ -1166,7 +1166,7 @@ first arrow: the conormal differential of Tag 01UZ for i over p, read through th
 conormalSheafComparisonIso of the two presentations of 𝒞_{Z/X}"]
 def conormalDifferentialModules :
     immersionConormalSheafModules i ⟶
-      (Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p) :=
+      (Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) :=
   (Stacks.ConormalSequenceUnramifiedPair.conormalSheafComparisonIso i).inv ≫
     Stacks.ConormalSequenceRight.conormalDifferential i p
 

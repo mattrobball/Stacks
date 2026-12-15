@@ -46,6 +46,7 @@ namespace, where every name already carries the `milnorK` prefix.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 /-- The tensor algebra used to construct the Milnor K-theory of a field. -/
@@ -209,3 +210,4 @@ noncomputable instance milnorKGradedRing (k : Type u) [Field k] :
   letI := DirectSum.IsInternal.chooseDecomposition (milnorKGrading k)
     (milnorKGrading_isInternal k)
   exact GradedRing.mk
+end Stacks

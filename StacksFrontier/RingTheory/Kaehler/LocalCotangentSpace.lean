@@ -64,9 +64,10 @@ respectively of `A`.
 * [Stacks Project, Tag 06GY](https://stacks.math.columbia.edu/tag/06GY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TensorProduct IsLocalRing KaehlerDifferential
+open TensorProduct IsLocalRing _root_.KaehlerDifferential
 
 namespace KaehlerDifferential
 
@@ -258,3 +259,4 @@ public theorem bijective_relativeCotangentSpaceToTensorKaehler :
 end KaehlerDifferential
 
 end
+end Stacks

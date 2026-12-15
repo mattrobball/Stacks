@@ -52,6 +52,7 @@ Then `P ⊕ F ≅ F`.
 
 -- # Main Statement(s)
 
+namespace Stacks
 /-- Codomain product split of a finsupp:
 `(α →₀ M × N) ≃ₗ[R] (α →₀ M) × (α →₀ N)`. -/
 noncomputable def prodSplit (R α M N : Type*) [Semiring R]
@@ -100,3 +101,4 @@ theorem eilenberg_swindle {R : Type*} [Ring R] (P Q F : Type*) [AddCommGroup P] 
       ((LinearEquiv.prodAssoc R P (ℕ →₀ P) (ℕ →₀ Q)).symm.trans
         (((finsuppShiftNat R P).symm.prodCongr (LinearEquiv.refl R _)).trans
           split.symm))).trans eS.symm)⟩
+end Stacks

@@ -66,9 +66,10 @@ All in the namespace `Deformation.Examples.FiniteProjectiveRepresentation`.
 * [Stacks Project, Tag 0D3K](https://stacks.math.columbia.edu/tag/0D3K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation.Examples.FiniteProjectiveRepresentation
 
@@ -462,3 +463,4 @@ end TangentSpace
 end Deformation.Examples.FiniteProjectiveRepresentation
 
 end
+end Stacks

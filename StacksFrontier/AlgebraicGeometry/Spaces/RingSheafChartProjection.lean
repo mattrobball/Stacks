@@ -42,16 +42,18 @@ Stacks 05ZT uses to map the chart thickenings of a square-zero extension to the 
 * [Stacks Project, Tag 05ZT](https://stacks.math.columbia.edu/tag/05ZT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback (pullbackCommRingSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
   (A : Sheaf (SmallEtale.topology B S hS X.obj) CommRingCat.{u})
 
@@ -72,18 +74,18 @@ noncomputable def ringDirectImageRanChartProjection (V : SmallEtale B S hS Y.obj
   toFun := (chartProjection B S hS f V j).app
     ((sheafCompose (SmallEtale.topology B S hS X.obj) (forget RingCat.{u})).obj
       (ringSheafOf B S hS A))
-  map_add' x y := (ringAddObj_naturality (ringSheafOf B S hS A)
+  map_add' x y := (CategoryTheory.Sheaf.ringAddObj_naturality (ringSheafOf B S hS A)
       (chartProjection B S hS f V j) x y).trans
-    (sectionsFunctor_map_ringAddHom (ringSheafOf B S hS A) j.right _ _)
-  map_mul' x y := (ringMulObj_naturality (ringSheafOf B S hS A)
+    (CategoryTheory.Sheaf.sectionsFunctor_map_ringAddHom (ringSheafOf B S hS A) j.right _ _)
+  map_mul' x y := (CategoryTheory.Sheaf.ringMulObj_naturality (ringSheafOf B S hS A)
       (chartProjection B S hS f V j) x y).trans
-    (sectionsFunctor_map_ringMulHom (ringSheafOf B S hS A) j.right _ _)
-  map_zero' := (ringZeroObj_naturality (ringSheafOf B S hS A)
+    (CategoryTheory.Sheaf.sectionsFunctor_map_ringMulHom (ringSheafOf B S hS A) j.right _ _)
+  map_zero' := (CategoryTheory.Sheaf.ringZeroObj_naturality (ringSheafOf B S hS A)
       (chartProjection B S hS f V j)).trans
-    (sectionsFunctor_map_ringZeroHom (ringSheafOf B S hS A) j.right _)
-  map_one' := (ringOneObj_naturality (ringSheafOf B S hS A)
+    (CategoryTheory.Sheaf.sectionsFunctor_map_ringZeroHom (ringSheafOf B S hS A) j.right _)
+  map_one' := (CategoryTheory.Sheaf.ringOneObj_naturality (ringSheafOf B S hS A)
       (chartProjection B S hS f V j)).trans
-    (sectionsFunctor_map_ringOneHom (ringSheafOf B S hS A) j.right _)
+    (CategoryTheory.Sheaf.sectionsFunctor_map_ringOneHom (ringSheafOf B S hS A) j.right _)
 
 /-- The direct image of sheaves of commutative rings along the morphism of small étale ringed
 topoi of `f` is its right Kan extension form. -/
@@ -255,3 +257,4 @@ theorem inverseImageHomChartRingHom_naturality
 end AlgebraicGeometry.Space
 
 end
+end Stacks

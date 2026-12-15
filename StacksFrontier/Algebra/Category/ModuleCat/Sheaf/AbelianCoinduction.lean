@@ -51,7 +51,7 @@ universe w u₁ v₁
 
 /-- A functor category out of an essentially small category into a locally small one is locally
 small. -/
-theorem CategoryTheory.locallySmall_functor_of_essentiallySmall.{w', ua, va} (I : Type*)
+theorem _root_.Stacks.CategoryTheory.locallySmall_functor_of_essentiallySmall.{w', ua, va} (I : Type*)
     [Category I] [EssentiallySmall.{w'} I] (A : Type ua) [Category.{va} A] [LocallySmall.{w'} A] :
     LocallySmall.{w'} (I ⥤ A) :=
   (locallySmall_congr ((equivSmallModel.{w'} I).congrLeft (E := A))).2 inferInstance

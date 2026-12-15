@@ -39,22 +39,24 @@ base hold for `𝒫olarized`, and the remaining inputs are taken as hypotheses.
 * [Stacks Project, Tag 07PX](https://stacks.math.columbia.edu/tag/07PX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u z
 
 namespace AlgebraicGeometry.PolarizedAlgebraicity
+open scoped _root_.AlgebraicGeometry
 
 /-- **The local rings of `Spec(ℤ)` are G-rings.** -/
-theorem isGRing_stalk_specULiftInt (s : Spec (CommRingCat.of (ULift.{u} ℤ))) :
-    IsGRing ((Spec (CommRingCat.of (ULift.{u} ℤ))).presheaf.stalk s) :=
-  have : IsIso (terminal.from (Spec (CommRingCat.of (ULift.{u} ℤ)))) :=
-    isIso_of_isTerminal specULiftZIsTerminal.{u} terminalIsTerminal _
+theorem isGRing_stalk_specULiftInt (s : AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))) :
+    IsGRing ((AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))).presheaf.stalk s) :=
+  have : IsIso (terminal.from (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)))) :=
+    isIso_of_isTerminal AlgebraicGeometry.specULiftZIsTerminal.{u} terminalIsTerminal _
   isGRing_stalk_of_locallyOfFiniteType_terminal s
 
-variable (B : BigFppfSite.{u}) (hZ : B.Contains (Spec (CommRingCat.of (ULift.{u} ℤ))))
+variable (B : BigFppfSite.{u}) (hZ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))))
 
 /-- **Artin's criterion for `𝒫olarized` over `Spec(ℤ)`, from its four remaining inputs.** If
 `𝒫olarized` satisfies axiom [-1] (`hsize`), is an fppf stack (`hfppf`), has finite dimensional
@@ -63,11 +65,11 @@ stack. -/
 theorem isAlgebraicStack_polarized_of_artinInputs
     (hsize : Stack.IsSizeBounded B _ hZ
       (polarizedStackUnconditional B hZ (isTerminal_obj_specULiftZ B hZ)))
-    (hfppf : (polarizedStackUnconditional B hZ (isTerminal_obj_specULiftZ B hZ)).val.p.IsStack
-      (BigFppfOver.topology B _ hZ))
+    (hfppf : (CategoryTheory.Functor.IsStack (polarizedStackUnconditional B hZ (isTerminal_obj_specULiftZ B hZ)).val.p
+      (BigFppfOver.topology B _ hZ)))
     (htangent : Stack.HasFiniteDimensionalTangentSpaces B _ hZ
       (polarizedStackUnconditional B hZ (isTerminal_obj_specULiftZ B hZ)))
-    (hopen : ∀ U : Over (Spec (CommRingCat.of (ULift.{u} ℤ))), LocallyOfFiniteType U.hom →
+    (hopen : ∀ U : Over (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))), AlgebraicGeometry.LocallyOfFiniteType U.hom →
       ∀ (y : (polarizedStackUnconditional B hZ (isTerminal_obj_specULiftZ B hZ)).val.obj)
         (hy : ((polarizedStackUnconditional B hZ (isTerminal_obj_specULiftZ B hZ)).val.p ⋙
           Over.post B.inclusion).obj y = U) (u : U.left),
@@ -103,7 +105,7 @@ theorem isAlgebraicStack_polarized_of_artinInputs
 /-- **Artin's criterion for `𝒫olarized` over `Spec(ℤ)`, from openness of versality.** If
 `𝒫olarized` satisfies openness of versality (`hopen`), it is an algebraic stack. -/
 theorem isAlgebraicStack_polarized_of_isOpenVersality
-    (hopen : ∀ U : Over (Spec (CommRingCat.of (ULift.{u} ℤ))), LocallyOfFiniteType U.hom →
+    (hopen : ∀ U : Over (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))), AlgebraicGeometry.LocallyOfFiniteType U.hom →
       ∀ (y : (polarizedStackUnconditional B hZ (isTerminal_obj_specULiftZ B hZ)).val.obj)
         (hy : ((polarizedStackUnconditional B hZ (isTerminal_obj_specULiftZ B hZ)).val.p ⋙
           Over.post B.inclusion).obj y = U) (u : U.left),
@@ -132,7 +134,7 @@ theorem isAlgebraicStack_polarized_of_isOpenVersality
 quasi-separated and locally of finite presentation, `𝒫olarized` being an algebraic stack by
 `isAlgebraicStack_polarized_of_isOpenVersality`. -/
 theorem isQuasiSeparated_and_isLocallyOfFinitePresentation_polarized_of_isOpenVersality
-    (hopen : ∀ U : Over (Spec (CommRingCat.of (ULift.{u} ℤ))), LocallyOfFiniteType U.hom →
+    (hopen : ∀ U : Over (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))), AlgebraicGeometry.LocallyOfFiniteType U.hom →
       ∀ (y : (polarizedStackUnconditional B hZ (isTerminal_obj_specULiftZ B hZ)).val.obj)
         (hy : ((polarizedStackUnconditional B hZ (isTerminal_obj_specULiftZ B hZ)).val.p ⋙
           Over.post B.inclusion).obj y = U) (u : U.left),
@@ -160,3 +162,4 @@ theorem isQuasiSeparated_and_isLocallyOfFinitePresentation_polarized_of_isOpenVe
 end AlgebraicGeometry.PolarizedAlgebraicity
 
 end
+end Stacks

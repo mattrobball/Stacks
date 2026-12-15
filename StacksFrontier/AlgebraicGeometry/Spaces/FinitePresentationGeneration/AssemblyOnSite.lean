@@ -21,13 +21,15 @@ Three facts about Mathlib's `SheafOfModules.IsFinitePresentation` on an arbitrar
   global presentation (`SheafOfModules.HasFiniteGlobalPresentation.of_presentation'`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v₁ u₁
 
 namespace AlgebraicGeometry.Space.FpAssembly
+open scoped _root_.AlgebraicGeometry
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
   [HasWeakSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -113,7 +115,7 @@ The finite presentations of `M` on the members of a covering family restrict to 
 mapping to one of them, and the objects of the site mapping both to a given object `U` and to
 some member of the family cover `U`. -/
 theorem isFinitePresentationOnSite_of_isFinitePresentation (M : SheafOfModules.{u} R)
-    [M.IsFinitePresentation] : M.IsFinitePresentationOnSite := by
+    [M.IsFinitePresentation] : (Stacks.SheafOfModules.IsFinitePresentationOnSite M) := by
   let : ∀ (V W : C) (f : W ⟶ V), PreservesColimitsOfSize.{u, u}
       (SheafOfModules.overMap.{u} R f) :=
     fun _ _ f => Stacks.SheafOfModules.overMap_preservesColimits R f
@@ -182,3 +184,4 @@ end Vanishing
 end AlgebraicGeometry.Space.FpAssembly
 
 end
+end Stacks

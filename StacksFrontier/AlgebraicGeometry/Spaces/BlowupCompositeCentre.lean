@@ -156,15 +156,17 @@ it.
 * [Stacks Project, Tag 080B](https://stacks.math.columbia.edu/tag/080B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Pullback-definedness along a sum, in both directions -/
 
@@ -430,7 +432,7 @@ every closed subspace whose chart ideal contains `J₀` has inverse image inside
 and `W ⊇ C_d` gives the converse since `Z' + dE` maps into its image.  The support clause is
 `AlgebraicGeometry.Space.subspacePointSet_subset_union_image_of_preimage_eq`. -/
 theorem hasSecondCentre [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hXqc : IsQuasiCompactSpace B S hS X.obj)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     {Z : ClosedSubspaces B S hS X.obj} (hZfp : IsFinitePresentation B S hS Z.val.ι)
     {b : X' ⟶ X} (hb : IsBlowupAlong B S hS Z b) : HasSecondCentre Z b := by
@@ -465,7 +467,7 @@ replaces the source's appeal to Stacks 085N. -/
 @[stacks 0860]
 theorem exists_isCompositeCentre_isBlowupAlong_of_isQuasiCompactSpace
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hXqc : IsQuasiCompactSpace B S hS X.obj)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     {Z : ClosedSubspaces B S hS X.obj} {b : X' ⟶ X} (hb : IsBlowupAlong B S hS Z b)
     (hZfp : IsFinitePresentation B S hS Z.val.ι)
@@ -530,3 +532,4 @@ theorem isAdmissibleBlowup_comp [HasSheafify (BigFppfOver.topology B S hS) (Type
 end AlgebraicGeometry.Space
 
 end
+end Stacks

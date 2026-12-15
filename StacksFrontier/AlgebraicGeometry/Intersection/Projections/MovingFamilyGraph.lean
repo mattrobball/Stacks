@@ -57,9 +57,10 @@ over an open do.
 * [Stacks Project, Tag 01CY](https://stacks.math.columbia.edu/tag/01CY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -152,3 +153,4 @@ public theorem isClosed_movingGraph {ι : Type*} [Fintype ι]
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

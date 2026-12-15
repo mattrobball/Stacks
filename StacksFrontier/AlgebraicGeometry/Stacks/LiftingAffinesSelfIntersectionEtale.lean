@@ -35,7 +35,8 @@ cartesian (`AlgebraicGeometry.Stack.EtaleSmoothLift.isPullback_selfIntersectionM
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Bicategory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Bicategory
 
@@ -90,10 +91,11 @@ theorem whiskerLeft_eq_of_selfIntersection_of_whiskerLeft_eq {T A B P Q C : 𝔅
 end CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack.EtaleSmoothLift
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -154,12 +156,12 @@ theorem selfIntersectionMap_whiskerLeft
       F.map (η.selfIntersection.snd ≫ m.ambient) ≫ ξ.ambientMap :=
     ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ ξ.ambientMap) (F.map_comp _ _).symm)).trans
       (congrArg (fun g => F.map g ≫ ξ.ambientMap) (selfIntersectionMap_snd m))
-  exact eq_eqToHom_comp_comp_eqToHom_of_sandwich _ _ _ _
+  exact CategoryTheory.eq_eqToHom_comp_comp_eqToHom_of_sandwich _ _ _ _
     ((selfIntersectionMapIso_hom m).symm.trans (selfIntersectionMap_spec m e₁ e₂)).symm
 
 /-- **The morphism `(p'_η, Φ_m) : I'_η ⟶ V' ×_{f', U', p'_ξ} I'_ξ`.** -/
 def selfIntersectionMapLift :
-    η.selfIntersection.pt ⟶ pullback m.ambient ξ.selfIntersection.fst :=
+    η.selfIntersection.pt ⟶ Limits.pullback m.ambient ξ.selfIntersection.fst :=
   pullback.lift η.selfIntersection.fst (selfIntersectionMap m) (selfIntersectionMap_fst m).symm
 
 /-- The first component of `selfIntersectionMapLift m` is the first projection of `I'_η`. -/
@@ -175,7 +177,7 @@ theorem selfIntersectionMapLift_snd :
 /-- **Existence half of the cartesian square**: a point `b` of `V'` and a point `a` of
 `V' ×_{U'} I'_ξ` with `f'(b) = q'_ξ(a)` come from a point of `I'_η`. -/
 theorem exists_selfIntersectionMapLift {T : AlgebraicSpaces B S hS} (b : T ⟶ η.ambient)
-    (a : T ⟶ pullback m.ambient ξ.selfIntersection.fst)
+    (a : T ⟶ Limits.pullback m.ambient ξ.selfIntersection.fst)
     (hab : b ≫ m.ambient = a ≫ pullback.snd _ _ ≫ ξ.selfIntersection.snd) :
     ∃ h : T ⟶ η.selfIntersection.pt, h ≫ η.selfIntersection.snd = b ∧
       h ≫ selfIntersectionMapLift m = a := by
@@ -219,9 +221,9 @@ theorem exists_selfIntersectionMapLift {T : AlgebraicSpaces B S hS} (b : T ⟶ �
     rfl
   refine hom_ext_of_isTwoFibreProduct_algebraicSpaceStackFunctor
     ξ.selfIntersection.isTwoFibreProduct.some hp' hq'
-    (F.map_comp_map_comp_eq_of_comp_eq hp' ξ.ambientMap)
-    (F.map_comp_map_comp_eq_of_comp_eq hq' ξ.ambientMap).symm ?_
-  refine whiskerLeft_eq_of_selfIntersection_of_whiskerLeft_eq η.selfIntersection.iso.hom
+    ((CategoryTheory.Functor.map_comp_map_comp_eq_of_comp_eq F hp' ξ.ambientMap))
+    ((CategoryTheory.Functor.map_comp_map_comp_eq_of_comp_eq F hq' ξ.ambientMap)).symm ?_
+  refine CategoryTheory.Bicategory.whiskerLeft_eq_of_selfIntersection_of_whiskerLeft_eq η.selfIntersection.iso.hom
     ξ.selfIntersection.iso.hom m.comm (selfIntersectionMap_eq₀ m) (selfIntersectionMap_eq₃ m)
     (selfIntersectionMap_whiskerLeft m (selfIntersectionMap_eq₀ m) (selfIntersectionMap_eq₃ m))
     (F.map h)
@@ -249,9 +251,9 @@ theorem selfIntersectionMapLift_hom_ext {T : AlgebraicSpaces B S hS}
     (F.map_comp _ _).symm.trans ((congrArg F.map h).trans (F.map_comp _ _))
   refine hom_ext_of_isTwoFibreProduct_algebraicSpaceStackFunctor
     η.selfIntersection.isTwoFibreProduct.some hp hq
-    (F.map_comp_map_comp_eq_of_comp_eq hp η.ambientMap)
-    (F.map_comp_map_comp_eq_of_comp_eq hq η.ambientMap).symm ?_
-  exact whiskerLeft_eq_of_comp_eq_of_selfIntersection η.selfIntersection.iso.hom
+    ((CategoryTheory.Functor.map_comp_map_comp_eq_of_comp_eq F hp η.ambientMap))
+    ((CategoryTheory.Functor.map_comp_map_comp_eq_of_comp_eq F hq η.ambientMap)).symm ?_
+  exact CategoryTheory.Bicategory.whiskerLeft_eq_of_comp_eq_of_selfIntersection η.selfIntersection.iso.hom
     ξ.selfIntersection.iso.hom m.comm (selfIntersectionMap_eq₀ m) (selfIntersectionMap_eq₃ m)
     (selfIntersectionMap_whiskerLeft m (selfIntersectionMap_eq₀ m) (selfIntersectionMap_eq₃ m))
     (hmap hp)
@@ -302,7 +304,7 @@ theorem liftsW₀_eq_preimage :
 `Φ_m`. -/
 theorem isEtale_selfIntersectionMapRestriction :
     Space.IsEtale B S hS (selfIntersectionMapRestriction hι₁ m).hom := by
-  have hpb := Subfunctor.isPullback_of_eq_preimage (selfIntersectionMap m).hom
+  have hpb := CategoryTheory.Subfunctor.isPullback_of_eq_preimage (selfIntersectionMap m).hom
     (liftsW₀_eq_preimage m hι₁) (selfIntersectionMapRestriction hι₁ m).hom
     (congrArg (fun g => g.hom) (selfIntersectionMapRestriction_square hι₁ m)).symm
   have hpb' : IsPullback (selfIntersectionMapRestriction hι₁ m)
@@ -342,3 +344,4 @@ theorem postcompParam_bijective : Function.Bijective (postcompParam hι₁ m) :=
 end Differentials
 
 end AlgebraicGeometry.Stack.EtaleSmoothLift
+end Stacks

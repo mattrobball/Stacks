@@ -17,6 +17,7 @@ subset.
 
 @[expose] public section
 
+namespace Stacks
 open TopologicalSpace
 
 namespace TopologicalSpace
@@ -33,3 +34,4 @@ theorem NoetherianSpace.mem_of_mem_genericPoints_of_dense {T : Type*} [Topologic
   exact (specializes_iff_mem_closure.mpr (hVZ hzV)).mem_open hD hzD
 
 end TopologicalSpace
+end Stacks

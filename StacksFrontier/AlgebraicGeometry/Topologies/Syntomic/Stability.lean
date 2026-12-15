@@ -42,16 +42,18 @@ fibre product of schemes onto the factor whose own map is surjective, which is
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0227, part (1).** An isomorphism, regarded as a singleton family, is
 a syntomic covering. -/
 @[stacks 0227 "part (1)"]
-public lemma isSyntomicCovering_singleton_of_isIso {T' T : Scheme.{u}}
+public lemma isSyntomicCovering_singleton_of_isIso {T' T : AlgebraicGeometry.Scheme.{u}}
     (f : T' ⟶ T) [IsIso f] :
     IsSyntomicCovering (fun _ : Unit ↦ T') (fun _ ↦ f) := by
   refine ⟨fun _ => syntomic_of_isOpenImmersion f,
@@ -62,10 +64,10 @@ public lemma isSyntomicCovering_singleton_of_isIso {T' T : Scheme.{u}}
 /-- **Stacks Project, Tag 0227, part (2).** Refining every member of a syntomic covering by a
 syntomic covering gives another syntomic covering. -/
 @[stacks 0227 "part (2)"]
-public lemma IsSyntomicCovering.comp {T : Scheme.{u}} {I : Type v}
-    (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ T)
+public lemma IsSyntomicCovering.comp {T : AlgebraicGeometry.Scheme.{u}} {I : Type v}
+    (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ T)
     (hf : IsSyntomicCovering X f) {J : I → Type w}
-    (Y : ∀ i, J i → Scheme.{u}) (g : ∀ i j, Y i j ⟶ X i)
+    (Y : ∀ i, J i → AlgebraicGeometry.Scheme.{u}) (g : ∀ i j, Y i j ⟶ X i)
     (hg : ∀ i, IsSyntomicCovering (Y i) (g i)) :
     IsSyntomicCovering
       (fun ij : Σ i, J i ↦ Y ij.1 ij.2)
@@ -79,8 +81,8 @@ public lemma IsSyntomicCovering.comp {T : Scheme.{u}} {I : Type v}
 /-- **Stacks Project, Tag 0227, part (3).** Pulling a syntomic covering back along an arbitrary
 morphism gives a syntomic covering. -/
 @[stacks 0227 "part (3)"]
-public lemma isSyntomicCovering_pullback {T : Scheme.{u}} {I : Type v}
-    (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ T) {T' : Scheme.{u}}
+public lemma isSyntomicCovering_pullback {T : AlgebraicGeometry.Scheme.{u}} {I : Type v}
+    (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ T) {T' : AlgebraicGeometry.Scheme.{u}}
     (g : T' ⟶ T) (hf : IsSyntomicCovering X f) :
     IsSyntomicCovering
       (fun i ↦ pullback (f i) g)
@@ -89,7 +91,8 @@ public lemma isSyntomicCovering_pullback {T : Scheme.{u}} {I : Type v}
     (IsPullback.of_hasPullback (f i) g) (hf.1 i), Set.eq_univ_iff_forall.mpr fun x => ?_⟩
   obtain ⟨i, y, hy⟩ := Set.mem_iUnion.mp (Set.eq_univ_iff_forall.mp hf.2 (g x))
   obtain ⟨z, _, hzsnd⟩ :=
-    Scheme.Pullback.exists_preimage_pullback (f := f i) (g := g) y x hy
+    AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := f i) (g := g) y x hy
   exact Set.mem_iUnion.mpr ⟨i, Set.mem_range.mpr ⟨z, hzsnd⟩⟩
 
 end AlgebraicGeometry
+end Stacks

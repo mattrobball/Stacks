@@ -57,7 +57,7 @@ variable {X Y : Scheme.{u}} (j : Y ⟶ X) [IsClosedImmersion j]
 immersion `j : Y ⟶ X` to the blowup `X'` of `X` in the ideal of `Y` is cut out by an effective
 Cartier divisor: its ideal is the inverse image of the ideal of `Y`, the exceptional ideal. -/
 theorem isEffectiveCartierDivisor_ker_pullbackSnd_blowUpToBase :
-    Stacks.Divisors.IsEffectiveCartierDivisor (pullback.snd j (blowUpToBase j.ker)).ker := by
+    Stacks.Divisors.IsEffectiveCartierDivisor (pullback.snd j (AlgebraicGeometry.blowUpToBase j.ker)).ker := by
   rw [ker_pullbackSnd_eq_comap]
   exact Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal j.ker
 
@@ -66,11 +66,11 @@ theorem isEffectiveCartierDivisor_ker_pullbackSnd_blowUpToBase :
 morphism `b : X' ⟶ X` from an integral scheme such that the base change `Y ×_X X' ⟶ X'` of `j`
 is cut out by an effective Cartier divisor: the blowup of `X` in the ideal of `Y`. -/
 theorem exists_isProper_isBirational_isEffectiveCartierDivisor_ker_pullbackSnd
-    [IsIntegral X] [IsLocallyNoetherian X] (hj : ¬ IsIso j) :
-    ∃ (X' : Scheme.{u}) (b : X' ⟶ X), IsProper b ∧ IsBirational b ∧ IsIntegral X' ∧
+    [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] (hj : ¬ IsIso j) :
+    ∃ (X' : Scheme.{u}) (b : X' ⟶ X), IsProper b ∧ AlgebraicGeometry.IsBirational b ∧ AlgebraicGeometry.IsIntegral X' ∧
       Stacks.Divisors.IsEffectiveCartierDivisor (pullback.snd j b).ker := by
   have hI : j.ker ≠ ⊥ := fun h ↦ hj (IsClosedImmersion.isIso_iff_ker_eq_bot.mpr h)
-  exact ⟨blowUp j.ker, blowUpToBase j.ker, inferInstance, isBirational_blowUpToBase _ hI,
-    isIntegral_blowUp _ hI, isEffectiveCartierDivisor_ker_pullbackSnd_blowUpToBase j⟩
+  exact ⟨AlgebraicGeometry.blowUp j.ker, AlgebraicGeometry.blowUpToBase j.ker, inferInstance, AlgebraicGeometry.isBirational_blowUpToBase _ hI,
+    AlgebraicGeometry.isIntegral_blowUp _ hI, isEffectiveCartierDivisor_ker_pullbackSnd_blowUpToBase j⟩
 
 end Stacks.Chow

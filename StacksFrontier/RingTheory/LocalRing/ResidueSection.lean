@@ -33,9 +33,11 @@ hence nilpotent; formal smoothness of a separable extension of fields supplies t
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 /-- A surjection with nilpotent kernel onto a formally smooth algebra has an algebra section. -/
 private theorem exists_section_of_formallySmooth {R A B : Type*} [CommRing R] [CommRing A]
@@ -101,3 +103,4 @@ theorem exists_residueField_section_compatible
   exact (s'.commutes x).symm
 
 end IsLocalRing
+end Stacks

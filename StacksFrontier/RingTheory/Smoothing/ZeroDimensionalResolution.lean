@@ -47,7 +47,7 @@ each is a retract computation with its own smooth model.
 
 namespace Stacks.Smoothing
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 universe u v w
 

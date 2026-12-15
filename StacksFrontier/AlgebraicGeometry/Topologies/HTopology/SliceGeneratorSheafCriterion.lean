@@ -22,13 +22,15 @@ satisfies the four conditions of Stacks 0EVI is a sheaf for the localized h topo
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.BigHOver
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0EVI on a slice.** A presheaf of sets on the slice of the big h site at `U` is a sheaf
 for the localized h topology as soon as its restriction to the big h site of the underlying
@@ -51,3 +53,4 @@ theorem isSheaf_over_of_generatorConditions (U : BigHOver B S hS) (G : (Over U)á
   exact Functor.isoWhiskerRight (NatIso.op (Over.iteratedSliceEquiv U).unitIso) G
 
 end AlgebraicGeometry.BigHOver
+end Stacks

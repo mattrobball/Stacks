@@ -54,7 +54,7 @@ variable {A : Type*} [AddMonoid A] {C D : Type*} [Category* C] [Category* D]
 shift-compatible.** For shift-compatible adjunctions `F₁ ⊣ G₁` and `F₂ ⊣ G₂` and a
 shift-compatible isomorphism `F₁ ≅ F₂`, the isomorphism `G₁ ≅ G₂` of right adjoints of `F₂`
 commutes with the shift. -/
-theorem commShift_rightAdjointUniq_ofNatIsoLeft (adj₁ : F₁ ⊣ G₁) (adj₂ : F₂ ⊣ G₂)
+theorem _root_.Stacks.CategoryTheory.Adjunction.commShift_rightAdjointUniq_ofNatIsoLeft (adj₁ : F₁ ⊣ G₁) (adj₂ : F₂ ⊣ G₂)
     [adj₁.CommShift A] [adj₂.CommShift A] (e : F₁ ≅ F₂) [NatTrans.CommShift e.hom A] :
     NatTrans.CommShift (rightAdjointUniq (adj₁.ofNatIsoLeft e) adj₂).hom A := by
   let τ : G₁ ⟶ G₂ := (Functor.rightUnitor G₁).inv ≫ Functor.whiskerLeft G₁ adj₂.unit ≫
@@ -69,10 +69,10 @@ theorem commShift_rightAdjointUniq_ofNatIsoLeft (adj₁ : F₁ ⊣ G₁) (adj₂
 
 /-- **The commutation of a right adjoint with the shift is the one transported from the left
 adjoint**, as soon as the adjunction is compatible with it. -/
-theorem rightAdjointCommShift_eq {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) (A : Type*) [AddGroup A]
+theorem _root_.Stacks.CategoryTheory.Adjunction.rightAdjointCommShift_eq {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) (A : Type*) [AddGroup A]
     [HasShift C A] [HasShift D A] [F.CommShift A] [G.CommShift A] [adj.CommShift A] :
     adj.rightAdjointCommShift A = ‹G.CommShift A› := by
-  refine Functor.CommShift.ext_of_commShiftIso_hom_app fun a X ↦ ?_
+  refine Stacks.CategoryTheory.Functor.CommShift.ext_of_commShiftIso_hom_app fun a X ↦ ?_
   have h : Adjunction.CommShift.CompatibilityUnit adj (F.commShiftIso a) (G.commShiftIso a) :=
     fun Y ↦ by
       simpa [Functor.commShiftIso_comp_hom_app] using

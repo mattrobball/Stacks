@@ -36,6 +36,7 @@ index in `Γ_B`, and `[Γ_B : Γ_A] · [κ_B : κ_A] ≤ [L : K]`.
 
 @[expose] public section
 
+namespace Stacks
 open ValuationRing IsLocalRing
 
 /-- The homomorphism `Kˣ → Γ_B = (ValueGroup B L)ˣ` for an extension `A ⊆ B` of valuation rings
@@ -226,7 +227,7 @@ theorem ValuationRing.card_mul_card_le_finrank (A B K L : Type*)
   set v := valuation B L with hv
   set H : Subgroup ((ValueGroup B L)ˣ) := (valueGroupHom B K L).range with hH
   have hlift_b : ∀ x : rs, ∃ u : Bˣ, residue B (u : B) = (x : ResidueField B) := fun x =>
-    exists_unit_residue_eq _ (by simpa using hrs.ne_zero x)
+    IsLocalRing.exists_unit_residue_eq _ (by simpa using hrs.ne_zero x)
   choose bb hbb using hlift_b
   have hlift_c : ∀ y : vs, ∃ c : L, c ≠ 0 ∧ v c = ((y : (ValueGroup B L)ˣ) : ValueGroup B L) := by
     intro y
@@ -359,7 +360,7 @@ theorem ValuationRing.index_mul_finrank_residueField_le_finrank
     have : Infinite ((ValueGroup B L)ˣ ⧸ H) := hzero.resolve_left (not_isEmpty_of_nonempty _)
     obtain ⟨t, ht⟩ :=
       Infinite.exists_subset_card_eq ((ValueGroup B L)ˣ ⧸ H) (Module.finrank K L + 1)
-    obtain ⟨vs, hvs, hinj⟩ := (QuotientGroup.mk_surjective (s := H)).exists_finset_card_eq_injOn t
+    obtain ⟨vs, hvs, hinj⟩ := (Function.Surjective.exists_finset_card_eq_injOn (QuotientGroup.mk_surjective (s := H)) t)
     have := hcoset_bound vs hinj
     omega
   have hprod : H.index * Module.finrank (ResidueField A) (ResidueField B) ≤
@@ -371,7 +372,7 @@ theorem ValuationRing.index_mul_finrank_residueField_le_finrank
       Nat.finite_of_card_ne_zero (by rwa [← Subgroup.index_eq_card])
     have := Fintype.ofFinite ((ValueGroup B L)ˣ ⧸ H)
     obtain ⟨vs, hvs_card, hvs_inj⟩ :=
-      (QuotientGroup.mk_surjective (s := H)).exists_finset_card_eq_injOn Finset.univ
+      (Function.Surjective.exists_finset_card_eq_injOn (QuotientGroup.mk_surjective (s := H)) Finset.univ)
     rw [Finset.card_univ, ← Nat.card_eq_fintype_card, ← Subgroup.index_eq_card] at hvs_card
     rw [mul_comm, ← hrs_card, ← hvs_card]
     exact card_mul_card_le_finrank A B K L rs vs hrs_ind hvs_inj
@@ -399,8 +400,9 @@ theorem ext_valuation_rings_degree_ineq
     letI : Algebra (ResidueField A) (ResidueField B) :=
       (ResidueField.map (algebraMap A B)).toAlgebra
     Module.Finite (ResidueField A) (ResidueField B) ∧
-    (valueGroupHom B K L).range.index ≠ 0 ∧
-    (valueGroupHom B K L).range.index * Module.finrank (ResidueField A) (ResidueField B)
+    (Stacks.ValuationRing.valueGroupHom B K L).range.index ≠ 0 ∧
+    (Stacks.ValuationRing.valueGroupHom B K L).range.index * Module.finrank (ResidueField A) (ResidueField B)
       ≤ Module.finrank K L := by
   have := hfin
   exact ValuationRing.index_mul_finrank_residueField_le_finrank A B K L
+end Stacks

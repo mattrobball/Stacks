@@ -25,6 +25,7 @@ applied to `AlgebraicGeometry.UniversalHomeomorphism`.
 * [Stacks Project, Tag 0H2M](https://stacks.math.columbia.edu/tag/0H2M)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MorphismProperty
@@ -32,16 +33,17 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MorphismProperty
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-private instance : (topologically @IsHomeomorph).RespectsIso :=
-  topologically_respectsIso (P := @IsHomeomorph) (fun e => e.isHomeomorph)
+private instance : (AlgebraicGeometry.topologically @IsHomeomorph).RespectsIso :=
+  AlgebraicGeometry.topologically_respectsIso (P := @IsHomeomorph) (fun e => e.isHomeomorph)
     (fun _ _ hf hg => hg.comp hf)
 
 /-- A morphism all of whose base changes along morphisms into its target are homeomorphisms
 on underlying spaces is a universal homeomorphism. -/
 private lemma universalHomeomorphism_of_pullbackHomeomorphisms
-    {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (hf : ∀ {T : Scheme.{u}} (i : T ⟶ Y),
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (hf : ∀ {T : AlgebraicGeometry.Scheme.{u}} (i : T ⟶ Y),
       IsHomeomorph (pullback.fst i f).base) :
     UniversalHomeomorphism f := by
   rw [universalHomeomorphism_iff]
@@ -49,7 +51,7 @@ private lemma universalHomeomorphism_of_pullbackHomeomorphisms
 
 /-- If `f` and `f ≫ g` are homeomorphisms on underlying spaces, then so is `g`. -/
 private lemma isHomeomorph_of_comp_left
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (hf : IsHomeomorph f.base)
     (hfg : IsHomeomorph (f ≫ g).base) :
     IsHomeomorph g.base := by
@@ -57,13 +59,13 @@ private lemma isHomeomorph_of_comp_left
   let k := hfg.homeomorph (f ≫ g).base
   have heq : g.base = k ∘ e.symm := by
     funext y
-    simpa [e, k, Scheme.Hom.comp_base] using (congrArg g.base (e.apply_symm_apply y)).symm
+    simpa [e, k, AlgebraicGeometry.Scheme.Hom.comp_base] using (congrArg g.base (e.apply_symm_apply y)).symm
   rw [heq]
   exact k.isHomeomorph.comp e.symm.isHomeomorph
 
 /-- If `g` and `f ≫ g` are homeomorphisms on underlying spaces, then so is `f`. -/
 private lemma isHomeomorph_of_comp_right
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (hg : IsHomeomorph g.base)
     (hfg : IsHomeomorph (f ≫ g).base) :
     IsHomeomorph f.base := by
@@ -71,13 +73,13 @@ private lemma isHomeomorph_of_comp_right
   let k := hfg.homeomorph (f ≫ g).base
   have heq : f.base = e.symm ∘ k := by
     funext x
-    simpa [e, k, Scheme.Hom.comp_base] using (e.symm_apply_apply (f.base x)).symm
+    simpa [e, k, AlgebraicGeometry.Scheme.Hom.comp_base] using (e.symm_apply_apply (f.base x)).symm
   rw [heq]
   exact e.symm.isHomeomorph.comp k.isHomeomorph
 
 /-- If `f` and `f ≫ g` are universal homeomorphisms, then so is `g`. -/
 private lemma universalHomeomorphism_of_comp_of_universalHomeomorphism
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (hf : UniversalHomeomorphism f)
     (hfg : UniversalHomeomorphism (f ≫ g)) :
     UniversalHomeomorphism g := by
@@ -91,17 +93,17 @@ private lemma universalHomeomorphism_of_comp_of_universalHomeomorphism
 /-- A section of a morphism which is a homeomorphism on underlying spaces is a universal
 homeomorphism. -/
 private lemma section_of_universalHomeomorphism_isUniversalHomeomorphism
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (s : Y ⟶ X)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (s : Y ⟶ X)
     (hf : IsHomeomorph f.base) (hs : s ≫ f = 𝟙 Y) :
     UniversalHomeomorphism s := by
-  have hAff : IsAffineHom f :=
-    isAffineHom_of_isInducing f hf.isInducing (by
+  have hAff : AlgebraicGeometry.IsAffineHom f :=
+    AlgebraicGeometry.isAffineHom_of_isInducing f hf.isInducing (by
       rw [Set.range_eq_univ.mpr hf.bijective.2]
       exact isClosed_univ)
-  have : IsSeparated f := IsSeparated.of_isAffineHom f
-  have : IsClosedImmersion (s ≫ f) := by
-    simpa [hs] using (inferInstance : IsClosedImmersion (𝟙 Y))
-  have : IsClosedImmersion s := IsClosedImmersion.of_comp s f
+  have : AlgebraicGeometry.IsSeparated f := AlgebraicGeometry.IsSeparated.of_isAffineHom f
+  have : AlgebraicGeometry.IsClosedImmersion (s ≫ f) := by
+    simpa [hs] using (inferInstance : AlgebraicGeometry.IsClosedImmersion (𝟙 Y))
+  have : AlgebraicGeometry.IsClosedImmersion s := AlgebraicGeometry.IsClosedImmersion.of_comp s f
   have hleft (x : Y) : f (s x) = x := by
     simpa using congrArg (fun q : Y ⟶ Y => q x) hs
   rw [universalHomeomorphism_iff_integral_universallyInjective_surjective]
@@ -112,7 +114,7 @@ private lemma section_of_universalHomeomorphism_isUniversalHomeomorphism
 
 /-- If `g` and `f ≫ g` are universal homeomorphisms, then so is `f`. -/
 private lemma universalHomeomorphism_of_postcomp
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (hg : UniversalHomeomorphism g)
     (hfg : UniversalHomeomorphism (f ≫ g)) :
     UniversalHomeomorphism f := by
@@ -120,14 +122,14 @@ private lemma universalHomeomorphism_of_postcomp
     section_of_universalHomeomorphism_isUniversalHomeomorphism (pullback.fst _ _) _
       (hg.universally_isHomeomorph _ _ _ (IsPullback.of_hasPullback _ _)) (pullback.lift_fst _ _ _)
   have h := universalHomeomorphism_comp _ _ hγ
-    ⟨(topologically @IsHomeomorph).universally.pullback_snd _ _ hfg.universally_isHomeomorph⟩
+    ⟨(AlgebraicGeometry.topologically @IsHomeomorph).universally.pullback_snd _ _ hfg.universally_isHomeomorph⟩
   rwa [pullback.lift_snd] at h
 
 /-- Universal homeomorphisms of schemes satisfy the two-out-of-three property. -/
 @[stacks 0H2M]
 instance universalHomeomorphism_hasTwoOutOfThreeProperty :
     MorphismProperty.HasTwoOutOfThreeProperty
-      (@UniversalHomeomorphism.{u} : MorphismProperty Scheme.{u}) where
+      (@UniversalHomeomorphism.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   comp_mem f g hf hg := universalHomeomorphism_comp f g hf hg
   of_postcomp f g hg hfg := universalHomeomorphism_of_postcomp f g hg hfg
   of_precomp f g hf hfg := universalHomeomorphism_of_comp_of_universalHomeomorphism f g hf hfg
@@ -135,3 +137,4 @@ instance universalHomeomorphism_hasTwoOutOfThreeProperty :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -43,9 +43,10 @@ algebraic space `B` over `S` the product `B ×_S X_S` is an algebraic space.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -112,7 +113,7 @@ theorem contains_structureConstantsScheme : 𝒞.Contains (scheme.{u} d) := by
     Cardinal.mk_le_aleph0_iff.mp <| MvPolynomial.cardinalMk_le_max.trans <|
       max_le (max_le Cardinal.mk_le_aleph0 Cardinal.mk_le_aleph0) le_rfl
   have : Countable (universalRing d) := Ideal.Quotient.mk_surjective.countable
-  change (Spec (CommRingCat.of (ULift.{u} (universalRing d)))).size < 𝒞.cutoff
+  change (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of (ULift.{u} (universalRing d))))) < 𝒞.cutoff
   rw [Scheme.size_Spec]
   exact max_lt 𝒞.aleph0_lt_cutoff (Cardinal.mk_le_aleph0.trans_lt 𝒞.aleph0_lt_cutoff)
 
@@ -148,3 +149,4 @@ theorem isAlgebraicSpace_structureConstantsSpaceOver (B : (BigFppfOver 𝒞 S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

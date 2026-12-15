@@ -37,15 +37,17 @@ quasi-separatedness, and hence being of finite presentation, is stable under bas
 * [Stacks Project, Tag 03XR](https://stacks.math.columbia.edu/tag/03XR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Quasi-compactness of a morphism of algebraic spaces over `S`, as a morphism property of the
 presheaves on the big fppf site of `S` which carry them. -/
@@ -127,3 +129,4 @@ theorem IsFinitePresentation.of_isPullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

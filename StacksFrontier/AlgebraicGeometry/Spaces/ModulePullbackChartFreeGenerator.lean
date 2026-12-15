@@ -23,15 +23,17 @@ generating `f^*ℳ` over every chart over `d.U`.
   freely generates `f^*ℳ` over every chart over `d.U`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (M : Modules.{u, u} B S hS Y.obj Y.property)
 
 /-- **The inverse image of a free generator along a chart diagram, over the charts over the
@@ -88,3 +90,4 @@ theorem bijective_smul_modulePullbackChartGenerator
 end AlgebraicGeometry.Space
 
 end
+end Stacks

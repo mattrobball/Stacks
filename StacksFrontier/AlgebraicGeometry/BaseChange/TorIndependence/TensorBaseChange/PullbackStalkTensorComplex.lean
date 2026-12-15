@@ -20,13 +20,13 @@ the monoidality of base change along `𝒪_{X,g'(x')} ⟶ 𝒪_{X',x'}`.
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
 open scoped TensorProduct ChangeOfRings
-open RingTheory.TorIndependence
+open _root_.Stacks.RingTheory.TorIndependence
 
 universe u
 
 namespace CategoryTheory
 
-private theorem chase_six {C : Type*} [Category C]
+private theorem _root_.Stacks.CategoryTheory.chase_six {C : Type*} [Category C]
     {E₀ E₁ E₂ E₃ E₄ E₅ F₁ F₂ F₃ F₄ F₅ G₁ G₂ G₃ G₄ : C}
     (i₁ : E₀ ⟶ E₁) (a₁ : E₁ ⟶ E₂) (a₂ : E₂ ⟶ E₃) (a₃ : E₃ ⟶ E₄) (a₄ : E₄ ⟶ E₅)
     (b₁ : E₁ ⟶ G₁) (b₂ : G₁ ⟶ E₅) (pb : E₀ ⟶ F₁) (j₁ : F₁ ⟶ E₂) (sc : F₁ ⟶ F₂) (j₂ : F₂ ⟶ E₃)
@@ -42,7 +42,7 @@ private theorem chase_six {C : Type*} [Category C]
   rw [atom]
 
 /-- A functor preserves an equality of composites of two morphisms. -/
-private theorem map_comp_eq_map_comp {C D : Type*} [Category C] [Category D] (F : C ⥤ D)
+private theorem _root_.Stacks.CategoryTheory.map_comp_eq_map_comp {C D : Type*} [Category C] [Category D] (F : C ⥤ D)
     {W X Y Z : C} {a : W ⟶ X} {b : X ⟶ Z} {c : W ⟶ Y} {d : Y ⟶ Z} (h : a ≫ b = c ≫ d) :
     F.map a ≫ F.map b = F.map c ≫ F.map d := by
   rw [← F.map_comp, ← F.map_comp, h]
@@ -51,7 +51,7 @@ end CategoryTheory
 
 namespace CategoryTheory.Functor
 
-private theorem map_mapBifunctor_X_hom_ext {C₁ C₂ D E : Type*} [Category C₁] [Category C₂]
+private theorem _root_.Stacks.CategoryTheory.Functor.map_mapBifunctor_X_hom_ext {C₁ C₂ D E : Type*} [Category C₁] [Category C₂]
     [Category D] [Category E] [HasZeroMorphisms C₁] [HasZeroMorphisms C₂] [Preadditive D]
     (F : C₁ ⥤ C₂ ⥤ D) [F.PreservesZeroMorphisms] [∀ X, (F.obj X).PreservesZeroMorphisms]
     (Φ : D ⥤ E) (K : CochainComplex C₁ ℤ) (L : CochainComplex C₂ ℤ)
@@ -73,7 +73,7 @@ end CategoryTheory.Functor
 
 namespace Stacks.ModuleSkyscraper
 
-open AlgebraicGeometry Stacks.SheafOfModules.TensorStalkRingedSpace
+open _root_.AlgebraicGeometry Stacks.SheafOfModules.TensorStalkRingedSpace
 
 attribute [local instance] HasDerivedCategory.standard
   Stacks.Cohomology.DerivedPullbackTensor.modulePullback_preservesAntidiagonalCoproducts

@@ -96,11 +96,11 @@ over the generic point of the source**, followed by the inverse of the isomorphi
 the projection induces there and the identification of the stalk with the function field. -/
 theorem genericFibreToFunctionField_eq_germ_comp {X U : Scheme.{u}} [IrreducibleSpace X]
     [IrreducibleSpace U] (g : U ⟶ X) [Flat g]
-    {z : ↥(pullback g (genericPointInclusion X))}
+    {z : ↥(Limits.pullback g (genericPointInclusion X))}
     [IsIso ((pullback.fst g (genericPointInclusion X)).stalkMap z)]
     (hz : (pullback.fst g (genericPointInclusion X)).base z = genericPoint U) :
     genericFibreToFunctionField g =
-      (pullback g (genericPointInclusion X)).presheaf.germ ⊤ z trivial ≫
+      (Limits.pullback g (genericPointInclusion X)).presheaf.germ ⊤ z _root_.trivial ≫
         inv ((pullback.fst g (genericPointInclusion X)).stalkMap z) ≫
           (U.presheaf.stalkCongr (Inseparable.of_eq hz)).hom := by
   obtain rfl := eq_genericFibrePoint g hz
@@ -111,7 +111,7 @@ theorem genericFibreToFunctionField_eq_germ_comp {X U : Scheme.{u}} [Irreducible
 /-- **The morphism of generic fibres induced by a morphism of `X`-schemes.** -/
 def genericFibreMap {X U V : Scheme.{u}} [IrreducibleSpace X] {gU : U ⟶ X} {gV : V ⟶ X}
     (h : U ⟶ V) (hcomm : h ≫ gV = gU) :
-    pullback gU (genericPointInclusion X) ⟶ pullback gV (genericPointInclusion X) :=
+    Limits.pullback gU (genericPointInclusion X) ⟶ Limits.pullback gV (genericPointInclusion X) :=
   pullback.map gU (genericPointInclusion X) gV (genericPointInclusion X) h (𝟙 _) (𝟙 _)
     (by rw [Category.comp_id, ← hcomm]) (by rw [Category.comp_id, Category.id_comp])
 
@@ -130,7 +130,7 @@ theorem genericFibreMap_comp_fst {X U V : Scheme.{u}} [IrreducibleSpace X] {gU :
 private theorem appTop_comp_genericFibreToFunctionField_aux {X U V : Scheme.{u}}
     [IrreducibleSpace X] [IrreducibleSpace U] [IrreducibleSpace V] (gU : U ⟶ X) (gV : V ⟶ X)
     [Flat gU] [Flat gV] (h : U ⟶ V)
-    (m : pullback gU (genericPointInclusion X) ⟶ pullback gV (genericPointInclusion X))
+    (m : Limits.pullback gU (genericPointInclusion X) ⟶ Limits.pullback gV (genericPointInclusion X))
     (hm : m ≫ pullback.fst gV (genericPointInclusion X) =
       pullback.fst gU (genericPointInclusion X) ≫ h)
     (hη : genericPoint V = h.base (genericPoint U)) :
@@ -145,16 +145,16 @@ private theorem appTop_comp_genericFibreToFunctionField_aux {X U V : Scheme.{u}}
   have hbase : (pullback.fst gV (genericPointInclusion X)).base
         (m.base (genericFibrePoint gU)) =
       h.base ((pullback.fst gU (genericPointInclusion X)).base (genericFibrePoint gU)) :=
-    congrArg (fun φ : pullback gU (genericPointInclusion X) ⟶ V =>
+    congrArg (fun φ : Limits.pullback gU (genericPointInclusion X) ⟶ V =>
       φ.base (genericFibrePoint gU)) hm
   have hwV : (pullback.fst gV (genericPointInclusion X)).base
       (m.base (genericFibrePoint gU)) = genericPoint V :=
     hbase.trans ((congrArg h.base hzU).trans hη.symm)
   have hgerm : m.appTop ≫
-      (pullback gU (genericPointInclusion X)).presheaf.germ ⊤ (genericFibrePoint gU) trivial =
-        (pullback gV (genericPointInclusion X)).presheaf.germ ⊤
-          (m.base (genericFibrePoint gU)) trivial ≫ m.stalkMap (genericFibrePoint gU) :=
-    (Scheme.Hom.germ_stalkMap m ⊤ (genericFibrePoint gU) trivial).symm
+      (Limits.pullback gU (genericPointInclusion X)).presheaf.germ ⊤ (genericFibrePoint gU) _root_.trivial =
+        (Limits.pullback gV (genericPointInclusion X)).presheaf.germ ⊤
+          (m.base (genericFibrePoint gU)) _root_.trivial ≫ m.stalkMap (genericFibrePoint gU) :=
+    (Scheme.Hom.germ_stalkMap m ⊤ (genericFibrePoint gU) _root_.trivial).symm
   have hsq : (pullback.fst gV (genericPointInclusion X)).stalkMap
         (m.base (genericFibrePoint gU)) ≫ m.stalkMap (genericFibrePoint gU) =
       eqToHom (congrArg V.presheaf.stalk hbase) ≫
@@ -191,20 +191,20 @@ the generic fibre of `V`, restricted along a morphism `m` of generic fibres over
 then read as a rational function on `U`, is the image under
 `AlgebraicGeometry.dominantFunctionFieldMap h` of the rational function it defines on `V`. -/
 theorem genericFibreToFunctionField_appTop {X U V : Scheme.{u}} [IrreducibleSpace X]
-    [IsIntegral U] [IsIntegral V] (gU : U ⟶ X) (gV : V ⟶ X) [Flat gU] [Flat gV]
+    [AlgebraicGeometry.IsIntegral U] [AlgebraicGeometry.IsIntegral V] (gU : U ⟶ X) (gV : V ⟶ X) [Flat gU] [Flat gV]
     (h : U ⟶ V) [IsDominant h]
-    (m : pullback gU (genericPointInclusion X) ⟶ pullback gV (genericPointInclusion X))
+    (m : Limits.pullback gU (genericPointInclusion X) ⟶ Limits.pullback gV (genericPointInclusion X))
     (hm : m ≫ pullback.fst gV (genericPointInclusion X) =
       pullback.fst gU (genericPointInclusion X) ≫ h)
-    (a : Γ(pullback gV (genericPointInclusion X), ⊤)) :
+    (a : Γ(Limits.pullback gV (genericPointInclusion X), ⊤)) :
     genericFibreToFunctionField gU (m.appTop a) =
-      dominantFunctionFieldMap h (genericFibreToFunctionField gV a) := by
+      AlgebraicGeometry.dominantFunctionFieldMap h (genericFibreToFunctionField gV a) := by
   have hη : h.base (genericPoint U) = genericPoint V :=
-    ((tfae_isDominant_of_isIntegral h).out 1 2).mp (inferInstance : IsDominant h)
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral h).out 1 2).mp (inferInstance : IsDominant h)
   have key := appTop_comp_genericFibreToFunctionField_aux gU gV h m hm hη.symm
   have keyapp := congrArg (fun φ => CommRingCat.Hom.hom φ a) key
   simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at keyapp
-  have hdffm : dominantFunctionFieldMap h (genericFibreToFunctionField gV a) =
+  have hdffm : AlgebraicGeometry.dominantFunctionFieldMap h (genericFibreToFunctionField gV a) =
       (h.stalkMap (genericPoint U)).hom
         ((eqToHom (congrArg V.presheaf.stalk hη.symm)).hom
           ((genericFibreToFunctionField gV).hom a)) := by
@@ -217,13 +217,13 @@ theorem genericFibreToFunctionField_appTop {X U V : Scheme.{u}} [IrreducibleSpac
 /-- **The naturality square of the comparison with the function field**, as an equality of ring
 homomorphisms. -/
 theorem comp_appTop_genericFibreToFunctionField {X U V : Scheme.{u}} [IrreducibleSpace X]
-    [IsIntegral U] [IsIntegral V] (gU : U ⟶ X) (gV : V ⟶ X) [Flat gU] [Flat gV]
+    [AlgebraicGeometry.IsIntegral U] [AlgebraicGeometry.IsIntegral V] (gU : U ⟶ X) (gV : V ⟶ X) [Flat gU] [Flat gV]
     (h : U ⟶ V) [IsDominant h]
-    (m : pullback gU (genericPointInclusion X) ⟶ pullback gV (genericPointInclusion X))
+    (m : Limits.pullback gU (genericPointInclusion X) ⟶ Limits.pullback gV (genericPointInclusion X))
     (hm : m ≫ pullback.fst gV (genericPointInclusion X) =
       pullback.fst gU (genericPointInclusion X) ≫ h) :
     (genericFibreToFunctionField gU).hom.comp m.appTop.hom =
-      (dominantFunctionFieldMap h).comp (genericFibreToFunctionField gV).hom :=
+      (AlgebraicGeometry.dominantFunctionFieldMap h).comp (genericFibreToFunctionField gV).hom :=
   RingHom.ext fun a => genericFibreToFunctionField_appTop gU gV h m hm a
 
 /-! ### Compatibility of the order of vanishing with restriction -/
@@ -232,16 +232,16 @@ theorem comp_appTop_genericFibreToFunctionField {X U V : Scheme.{u}} [Irreducibl
 with restriction along an étale morphism of `X`-schemes.** Restricting a section of `j_* 𝐆_{m,K}`
 over `V` to an étale `V`-scheme `U` and taking its order of vanishing at a point `y` of `U` gives
 the order of vanishing of the section at the image of `y` in `V`. -/
-theorem genericFibreOrd_appTop {X U V : Scheme.{u}} [IrreducibleSpace X] [IsIntegral U]
-    [IsIntegral V] [IsLocallyNoetherian U] [IsLocallyNoetherian V] (gU : U ⟶ X) (gV : V ⟶ X)
+theorem genericFibreOrd_appTop {X U V : Scheme.{u}} [IrreducibleSpace X] [AlgebraicGeometry.IsIntegral U]
+    [AlgebraicGeometry.IsIntegral V] [IsLocallyNoetherian U] [IsLocallyNoetherian V] (gU : U ⟶ X) (gV : V ⟶ X)
     [Flat gU] [Flat gV] (h : U ⟶ V) [Etale h]
-    (m : pullback gU (genericPointInclusion X) ⟶ pullback gV (genericPointInclusion X))
+    (m : Limits.pullback gU (genericPointInclusion X) ⟶ Limits.pullback gV (genericPointInclusion X))
     (hm : m ≫ pullback.fst gV (genericPointInclusion X) =
       pullback.fst gU (genericPointInclusion X) ≫ h)
-    (y : U) (a : (Γ(pullback gV (genericPointInclusion X), ⊤))ˣ) :
+    (y : U) (a : (Γ(Limits.pullback gV (genericPointInclusion X), ⊤))ˣ) :
     genericFibreOrd gU y (Additive.ofMul (Units.map m.appTop.hom.toMonoidHom a)) =
       genericFibreOrd gV (h.base y) (Additive.ofMul a) := by
-  have : IsDominant h := isDominant_of_etale h
+  have : IsDominant h := AlgebraicGeometry.isDominant_of_etale h
   erw [genericFibreOrd_apply, genericFibreOrd_apply,
     genericFibreToFunctionField_appTop gU gV h m hm,
     Stacks.Chow.ord_dominantFunctionFieldMap_of_etale h y]
@@ -249,7 +249,7 @@ theorem genericFibreOrd_appTop {X U V : Scheme.{u}} [IrreducibleSpace X] [IsInte
 
 /-- **The morphism of generic fibres induced by a morphism of the small étale site of `X`.** -/
 def etaleGenericFibreMap {X : Scheme.{u}} [IrreducibleSpace X] {U V : X.Etale} (φ : U ⟶ V) :
-    pullback U.hom (genericPointInclusion X) ⟶ pullback V.hom (genericPointInclusion X) :=
+    Limits.pullback U.hom (genericPointInclusion X) ⟶ Limits.pullback V.hom (genericPointInclusion X) :=
   pullback.map U.hom (genericPointInclusion X) V.hom (genericPointInclusion X) φ.left (𝟙 _) (𝟙 _)
     (by rw [Category.comp_id, ← MorphismProperty.Over.w φ])
     (by rw [Category.comp_id, Category.id_comp])
@@ -270,21 +270,21 @@ of `U` gives the order of vanishing at `φ.left.base y`. -/
 @[stacks 03RI "the second map of the sequence is compatible with restriction along a morphism of
 étale X-schemes, read on the order of vanishing at a point"]
 theorem etaleGenericFibreOrd_appTop {X : Scheme.{u}} [IrreducibleSpace X] {U V : X.Etale}
-    [IsIntegral U.left] [IsIntegral V.left] [IsLocallyNoetherian U.left]
+    [AlgebraicGeometry.IsIntegral U.left] [AlgebraicGeometry.IsIntegral V.left] [IsLocallyNoetherian U.left]
     [IsLocallyNoetherian V.left] (φ : U ⟶ V) (y : U.left)
-    (a : (Γ(pullback V.hom (genericPointInclusion X), ⊤))ˣ) :
+    (a : (Γ(Limits.pullback V.hom (genericPointInclusion X), ⊤))ˣ) :
     etaleGenericFibreOrd U y
         (Additive.ofMul (Units.map (etaleGenericFibreMap φ).appTop.hom.toMonoidHom a)) =
       etaleGenericFibreOrd V (φ.left.base y) (Additive.ofMul a) := by
-  have : IsIntegral ((𝟭 Scheme).obj U.left) := inferInstanceAs (IsIntegral U.left)
-  have : IsIntegral ((𝟭 Scheme).obj V.left) := inferInstanceAs (IsIntegral V.left)
+  have : AlgebraicGeometry.IsIntegral ((𝟭 Scheme).obj U.left) := inferInstanceAs (AlgebraicGeometry.IsIntegral U.left)
+  have : AlgebraicGeometry.IsIntegral ((𝟭 Scheme).obj V.left) := inferInstanceAs (AlgebraicGeometry.IsIntegral V.left)
   have : IsLocallyNoetherian ((𝟭 Scheme).obj U.left) :=
     inferInstanceAs (IsLocallyNoetherian U.left)
   have : IsLocallyNoetherian ((𝟭 Scheme).obj V.left) :=
     inferInstanceAs (IsLocallyNoetherian V.left)
   have : Etale U.hom := U.prop
   have : Etale V.hom := V.prop
-  have : Etale φ.left := etale_of_etale_over φ.left (MorphismProperty.Over.w φ)
+  have : Etale φ.left := AlgebraicGeometry.etale_of_etale_over φ.left (MorphismProperty.Over.w φ)
   exact genericFibreOrd_appTop (X := X) U.hom V.hom φ.left (etaleGenericFibreMap φ)
     (etaleGenericFibreMap_comp_fst φ) y a
 

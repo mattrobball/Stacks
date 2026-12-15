@@ -33,13 +33,15 @@ isomorphic to `F(Hⁱ K)`, and a functor which is an equivalence is faithful, so
 non-zero identity to a non-zero identity.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w w' v v' u u'
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
   {D : Type u'} [Category.{v'} D] [Abelian D] [HasDerivedCategory.{w'} D]
@@ -54,11 +56,11 @@ lemma isLE_mapDerivedCategory_obj_iff (e : C ≌ D) [e.functor.Additive]
   rw [DerivedCategory.isLE_iff, DerivedCategory.isLE_iff]
   refine ⟨fun h i hi => ?_, fun h i hi => ?_⟩
   · have hz : IsZero (e.functor.obj ((DerivedCategory.homologyFunctor C i).obj K)) :=
-      (h i hi).of_iso ((e.functor.mapDerivedCategoryHomologyIso i).app K).symm
+      (h i hi).of_iso (((mapDerivedCategoryHomologyIso e.functor i)).app K).symm
     refine (IsZero.iff_id_eq_zero _).2 (e.functor.map_injective ?_)
     simpa using (IsZero.iff_id_eq_zero _).mp hz
   · exact (e.functor.map_isZero (h i hi)).of_iso
-      ((e.functor.mapDerivedCategoryHomologyIso i).app K)
+      (((mapDerivedCategoryHomologyIso e.functor i)).app K)
 
 section Opposite
 
@@ -111,3 +113,4 @@ lemma isBoundedAbove_iff_exists_isLE
 end DerivedCategoryB
 
 end
+end Stacks

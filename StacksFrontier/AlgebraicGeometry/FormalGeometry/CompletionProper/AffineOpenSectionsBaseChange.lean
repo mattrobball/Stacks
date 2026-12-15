@@ -274,7 +274,7 @@ public theorem mem_idealPow_smul_of_le_of_affineOpens {Z : Scheme.{u}} (K : Z.Id
       map_add' := fun x y => map_add _ _ _
       map_smul' := fun r x => Scheme.Modules.Hom.app_smul φ r x }
   have hbc (M : Z.Modules) [M.IsQuasicoherent] : IsBaseChange Γ(Z, W'.val) (ρ M) :=
-    isBaseChange_restrict_of_isAffineOpen M W.property W'.property hle halg (ρ M) fun _ => rfl
+    AlgebraicGeometry.isBaseChange_restrict_of_isAffineOpen M W.property W'.property hle halg (ρ M) fun _ => rfl
   have hcomm : ∀ m : Γ(G, W.val), app W'.val (ρ G m) = ρ H (app W.val m) := fun m =>
     (Stacks.AlgebraicGeometry.ModuleLimits.Hom_app_presheaf_map φ hle m).symm
   have hideal : (K.ideal W).map (algebraMap Γ(Z, W.val) Γ(Z, W'.val)) = K.ideal W' := by
@@ -291,7 +291,7 @@ section Uniform
 
 open Stacks.Algebraization Stacks.Coherent
 
-variable {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
+variable {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
   (J : Y.IdealSheafData)
   (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
 
@@ -327,17 +327,17 @@ public theorem isDirectImageAdicBoundedOn_of_affineOpen_self (V : Y.affineOpens)
           s ∈ J.ideal V ^ (n + 1) •
             (⊤ : Submodule Γ(Y, V.val) Γ((Scheme.Modules.pushforward f).obj F.obj, V.val))) :
     IsDirectImageAdicBoundedOn f J F V.val := by
-  have hcoh : ((Scheme.Modules.pushforward f).obj F.obj).IsCoherent :=
+  have hcoh : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F.obj)) :=
     (properPushforwardCoherent f F).property
   have hqc : ((Scheme.Modules.pushforward f).obj F.obj).IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
       ((Scheme.Modules.pushforward f).obj F.obj)).1
   refine isDirectImageAdicBoundedOn_of_forall_affineOpens f J F V.val c
     fun n m hnm W hWV s hs => ?_
-  have hcohm : (((completionFunctor X (J.comap f)).obj F).obj.obj (op m)).IsCoherent :=
+  have hcohm : (Root.SheafOfModules.IsCoherent (((completionFunctor X (J.comap f)).obj F).obj.obj (op m))) :=
     ((completionFunctor X (J.comap f)).obj F).property.1 m
-  have hcohH : ((Scheme.Modules.pushforward f).obj
-      (((completionFunctor X (J.comap f)).obj F).obj.obj (op m))).IsCoherent :=
+  have hcohH : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj
+      (((completionFunctor X (J.comap f)).obj F).obj.obj (op m)))) :=
     AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f _
   have hqcH : ((Scheme.Modules.pushforward f).obj
       (((completionFunctor X (J.comap f)).obj F).obj.obj (op m))).IsQuasicoherent :=

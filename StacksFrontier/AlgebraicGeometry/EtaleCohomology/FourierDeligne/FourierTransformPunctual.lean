@@ -112,8 +112,8 @@ private theorem topologicalKrullDim_closedComplement_le_zero {X : Scheme.{u}} [I
       (not_surjective_closedComplementι_of_nonempty U hU)).trans hX
 
 variable (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 local notation "𝔸f" => affineLineStructureMap k
 
@@ -139,7 +139,7 @@ a sheaf vanishing on a nonempty open has no compactly supported cohomology in po
 private theorem isZero_homology_derivedLowerShriek_of_isZero_restriction (Ω : Type u) [Field Ω]
     [IsSepClosed Ω] {X : Scheme.{u}} (f : X ⟶ Spec (.of Ω)) [LocallyOfFiniteType f]
     [QuasiCompact f] [IsSeparated f] [IrreducibleSpace X] [TopologicalSpace.NoetherianSpace X]
-    (hX : topologicalKrullDim X ≤ ((1 : ℕ) : WithBot ℕ∞)) (j : CompactificationOf (Over.mk f))
+    (hX : topologicalKrullDim X ≤ ((1 : ℕ) : WithBot ℕ∞)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (U : X.Opens) (hU : (U : Set X).Nonempty) (G : EtaleModules.{u, 0} Λ X)
     (hG : IsZero ((etaleModuleRestriction.{u, 0} Λ U.ι).obj G)) (i : ℤ) (hi : 0 < i) :
     IsZero ((DerivedCategory.Plus.homologyFunctor _ i).obj
@@ -165,11 +165,11 @@ omit [Fintype k] in
 /-- On a geometric fibre of `pr₂ : 𝔸¹ × 𝔸¹ ⟶ 𝔸¹`, the integrand `pr₁⁻¹ P ⊗ N` of a sheaf `P`
 vanishing on a nonempty open has no compactly supported cohomology in positive degrees. -/
 private theorem isZero_homology_derivedLowerShriek_affineLineFibre
-    (j : CompactificationOf (Over.mk 𝔸f))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
     (P : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) {U : Scheme.{u}}
     (jU : U ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion jU] [Nonempty U]
     (hP : IsZero ((etaleModuleInverseImage.{u, 0} Λ jU).obj P))
-    (N : EtaleModules.{u, 0} Λ (pullback 𝔸f 𝔸f)) (hN : IsLocallyFreeEtaleModule Λ N)
+    (N : EtaleModules.{u, 0} Λ (Limits.pullback 𝔸f 𝔸f)) (hN : IsLocallyFreeEtaleModule Λ N)
     (Ω : Type u) [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ Spec (.of (Polynomial k)))
     (i : ℤ) (hi : 0 < i) :
     IsZero ((DerivedCategory.Plus.homologyFunctor _ i).obj
@@ -181,10 +181,10 @@ private theorem isZero_homology_derivedLowerShriek_affineLineFibre
             ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst 𝔸f 𝔸f)).obj P ⊗ N))))) := by
   let pr₁ := pullback.fst 𝔸f 𝔸f
   let pr₂ := pullback.snd 𝔸f 𝔸f
-  let X' := pullback pr₂ s
+  let X' := Limits.pullback pr₂ s
   let f' := pullback.snd pr₂ s
   let u' := pullback.fst pr₂ s
-  have : LocallyOfFiniteType 𝔸f := locallyOfFiniteType_specPolynomial k
+  have : LocallyOfFiniteType 𝔸f := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
   have : Surjective (s ≫ 𝔸f) := ⟨fun x => ⟨(default : Spec (.of Ω)), Subsingleton.elim _ _⟩⟩
   have hw : Surjective (u' ≫ pr₁) := MorphismProperty.of_isPullback (P := @Surjective)
     ((IsPullback.of_hasPullback pr₂ s).paste_horiz (IsPullback.of_hasPullback 𝔸f 𝔸f)).flip
@@ -214,7 +214,7 @@ private theorem isZero_homology_derivedLowerShriek_affineLineFibre
 vanishing on a nonempty open `U`: on a geometric fibre of `pr₂` the integrand is supported on a
 closed subscheme of dimension zero. -/
 theorem isZero_homology_fourierTransform_of_isZero_inverseImage
-    (j : CompactificationOf (Over.mk 𝔸f)) (P : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k))))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f)) (P : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k))))
     {U : Scheme.{u}} (jU : U ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion jU] [Nonempty U]
     (hP : IsZero ((etaleModuleInverseImage.{u, 0} Λ jU).obj P)) (i : ℤ) (hi : i ≠ 0) :
     IsZero ((DerivedCategory.Plus.homologyFunctor _ i).obj
@@ -240,8 +240,8 @@ theorem isZero_homology_fourierTransform_of_isZero_inverseImage
         (Stacks.DerivedFunctor.exactMapDerivedCategoryPlusSingle
           (MonoidalCategory.tensorRight 𝓛) 0).app _)
   refine IsZero.of_iso ?_ ((DerivedCategory.Plus.homologyFunctor _ i).mapIso eT)
-  have : LocallyOfFiniteType 𝔸f := locallyOfFiniteType_specPolynomial k
-  have : CompactSpace ↥(pullback 𝔸f 𝔸f) := QuasiCompact.compactSpace_of_compactSpace pr₂
+  have : LocallyOfFiniteType 𝔸f := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
+  have : CompactSpace ↥(Limits.pullback 𝔸f 𝔸f) := QuasiCompact.compactSpace_of_compactSpace pr₂
   refine isZero_homology_derivedLowerShriek_of_geometricFibres Λ pr₂ jP _ (Nat.card Λ) Nat.card_pos
     ?_ i fun y => ?_
   · rw [← CategoryTheory.Functor.map_id (DerivedCategory.Plus.singleFunctor _ 0),

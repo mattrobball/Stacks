@@ -72,11 +72,13 @@ term is checked up to definitional equality and goes through.
 * [Stacks Project, Tag 050J](https://stacks.math.columbia.edu/tag/050J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.SpacesOverStack
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Bookkeeping identities in an abstract category -/
 
@@ -122,7 +124,7 @@ end Algebra
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : AlgebraicStacks.{u, w} B S hS}
 
 /-- **The hom-categories of `Spaces/𝒳` are groupoids.** A 2-morphism of `Spaces/𝒳` carries one
@@ -145,8 +147,8 @@ def mapIso {F G : SpacesOverStack B S hS 𝒳} {f g : F ⟶ G} (e : f ≅ g) : f
 matching comparison 2-morphisms have the same isomorphism class. -/
 theorem homMk_eq_of_map_eq {F G : SpacesOverStack B S hS 𝒳} (f g : F ⟶ G) (h : f.map = g.map)
     (hc : f.comm ≫ (eqToIso h).hom ▷ G.map = g.comm) :
-    IsoClassCategory.homMk f = IsoClassCategory.homMk g :=
-  IsoClassCategory.homMk_eq_of_iso (Hom₂.iso (eqToIso h) hc)
+    CategoryTheory.Bicategory.IsoClassCategory.homMk f = CategoryTheory.Bicategory.IsoClassCategory.homMk g :=
+  CategoryTheory.Bicategory.IsoClassCategory.homMk_eq_of_iso (Hom₂.iso (eqToIso h) hc)
 
 /-! ### The terminal object -/
 
@@ -176,18 +178,18 @@ noncomputable def toTerminalObjIso {F : SpacesOverStack B S hS 𝒳}
 
 /-- **The identity 1-morphism of `𝒳` is a terminal object of the category of Stacks 04ZQ.** -/
 noncomputable def isTerminal_terminalObj (𝒳 : AlgebraicStacks.{u, w} B S hS) :
-    IsTerminal (IsoClassCategory.mk (terminalObj B S hS 𝒳)) :=
+    IsTerminal (CategoryTheory.Bicategory.IsoClassCategory.mk (terminalObj B S hS 𝒳)) :=
   IsTerminal.ofUniqueHom
-    (fun F => IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (toTerminalObj B S hS F))
+    (fun F => CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) (toTerminalObj B S hS F))
     (fun _ m => by
       induction m using Quotient.inductionOn with
-      | _ k => exact IsoClassCategory.homMk_eq_of_iso (toTerminalObjIso B S hS k))
+      | _ k => exact CategoryTheory.Bicategory.IsoClassCategory.homMk_eq_of_iso (toTerminalObjIso B S hS k))
 
 /-! ### Binary products -/
 
 /-- The canonical 2-fibre product square of the structure 1-morphisms of two objects of
 `Spaces/𝒳`. -/
-abbrev prodSquare (A D : SpacesOverStack B S hS 𝒳) : Bicategory.TwoCommSq A.map D.map :=
+abbrev prodSquare (A D : SpacesOverStack B S hS 𝒳) : CategoryTheory.Bicategory.TwoCommSq A.map D.map :=
   AlgebraicStacks.twoFibreProductSquare B S hS A.map D.map
 
 /-- **The product of two objects of `Spaces/𝒳`:** the 2-fibre product of their structure
@@ -219,7 +221,7 @@ noncomputable def prodSnd (A D : SpacesOverStack B S hS 𝒳) : prodObj B S hS A
 1-morphisms of `Spaces/𝒳` out of a common object: the filler is the composite of their two
 comparison 2-morphisms. -/
 noncomputable def coneOfPair {Z A D : SpacesOverStack B S hS 𝒳} (u : Z ⟶ A) (v : Z ⟶ D) :
-    Bicategory.TwoCommSq A.map D.map where
+    CategoryTheory.Bicategory.TwoCommSq A.map D.map where
   pt := Z.source
   fst := u.map
   snd := v.map
@@ -228,8 +230,8 @@ noncomputable def coneOfPair {Z A D : SpacesOverStack B S hS 𝒳} (u : Z ⟶ A)
 /-- The pre-morphism of 2-commutative squares supplied by the universal property of the 2-fibre
 product (Stacks 04T2) at the square of a pair of 1-morphisms. -/
 noncomputable def prodPreHom {Z A D : SpacesOverStack B S hS 𝒳} (u : Z ⟶ A) (v : Z ⟶ D) :
-    Bicategory.TwoCommSq.PreHom (coneOfPair B S hS u v) (prodSquare B S hS A D) :=
-  Bicategory.twoFibreProductPreHom
+    CategoryTheory.Bicategory.TwoCommSq.PreHom (coneOfPair B S hS u v) (prodSquare B S hS A D) :=
+  CategoryTheory.Bicategory.twoFibreProductPreHom
     (AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS A.map D.map)
     (coneOfPair B S hS u v)
 
@@ -272,7 +274,7 @@ square determined by its two projections. -/
 noncomputable def prodUniquePreHom {Z A D : SpacesOverStack B S hS 𝒳} {u : Z ⟶ A} {v : Z ⟶ D}
     (m : Z ⟶ prodObj B S hS A D) (e₁ : m ≫ prodFst B S hS A D ≅ u)
     (e₂ : m ≫ prodSnd B S hS A D ≅ v) :
-    Bicategory.TwoCommSq.PreHom (coneOfPair B S hS u v) (prodSquare B S hS A D) where
+    CategoryTheory.Bicategory.TwoCommSq.PreHom (coneOfPair B S hS u v) (prodSquare B S hS A D) where
   hom := m.map
   isoFst := (mapIso B S hS e₁).symm
   isoSnd := (mapIso B S hS e₂).symm
@@ -302,9 +304,9 @@ category of 2-commutative diagrams over the cospan (Stacks 003O). -/
 theorem homMk_eq_prodLift {Z A D : SpacesOverStack B S hS 𝒳} {u : Z ⟶ A} {v : Z ⟶ D}
     (m : Z ⟶ prodObj B S hS A D) (e₁ : m ≫ prodFst B S hS A D ≅ u)
     (e₂ : m ≫ prodSnd B S hS A D ≅ v) :
-    IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) m =
-      IsoClassCategory.homMk (prodLift B S hS u v) := by
-  obtain ⟨θ, hθ₁, _⟩ := Bicategory.twoFibreProductPreHom_rel
+    CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳) m =
+      CategoryTheory.Bicategory.IsoClassCategory.homMk (prodLift B S hS u v) := by
+  obtain ⟨θ, hθ₁, _⟩ := CategoryTheory.Bicategory.twoFibreProductPreHom_rel
     (AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS A.map D.map)
     (prodUniquePreHom B S hS m e₁ e₂) (prodPreHom B S hS u v)
   have h₁ : u.comm ≫ ((mapIso B S hS e₁).inv ▷ A.map) ≫
@@ -316,7 +318,7 @@ theorem homMk_eq_prodLift {Z A D : SpacesOverStack B S hS 𝒳} {u : Z ⟶ A} {v
       e₁.hom.compat (whiskerRightIso (mapIso B S hS e₁) A.map).hom_inv_id
       (Iso.inv_hom_id _)).trans
         ((congrArg (fun t => m.comm ≫ t) (whiskerLeft_id _ _)).trans (Category.comp_id _))
-  exact IsoClassCategory.homMk_eq_of_iso (Hom₂.iso θ (comp_nat_subst u.comm
+  exact CategoryTheory.Bicategory.IsoClassCategory.homMk_eq_of_iso (Hom₂.iso θ (comp_nat_subst u.comm
     ((mapIso B S hS e₁).inv ▷ A.map) ((θ.hom ▷ (prodSquare B S hS A D).fst) ▷ A.map)
     (α_ (prodPreHom B S hS u v).hom (prodSquare B S hS A D).fst A.map).hom
     (α_ m.map (prodSquare B S hS A D).fst A.map).hom
@@ -328,41 +330,41 @@ theorem homMk_eq_prodLift {Z A D : SpacesOverStack B S hS 𝒳} {u : Z ⟶ A} {v
 /-- **The existence half of the universal property of a binary product**, on isomorphism
 classes. -/
 theorem exists_prodLift (A D : SpacesOverStack B S hS 𝒳) {Z : SpacesOverStack B S hS 𝒳}
-    (f : IsoClassCategory.mk Z ⟶ IsoClassCategory.mk A)
-    (g : IsoClassCategory.mk Z ⟶ IsoClassCategory.mk D) :
-    ∃ m : IsoClassCategory.mk Z ⟶ IsoClassCategory.mk (prodObj B S hS A D),
-      m ≫ IsoClassCategory.homMk (prodFst B S hS A D) = f ∧
-        m ≫ IsoClassCategory.homMk (prodSnd B S hS A D) = g := by
+    (f : CategoryTheory.Bicategory.IsoClassCategory.mk Z ⟶ CategoryTheory.Bicategory.IsoClassCategory.mk A)
+    (g : CategoryTheory.Bicategory.IsoClassCategory.mk Z ⟶ CategoryTheory.Bicategory.IsoClassCategory.mk D) :
+    ∃ m : CategoryTheory.Bicategory.IsoClassCategory.mk Z ⟶ CategoryTheory.Bicategory.IsoClassCategory.mk (prodObj B S hS A D),
+      m ≫ CategoryTheory.Bicategory.IsoClassCategory.homMk (prodFst B S hS A D) = f ∧
+        m ≫ CategoryTheory.Bicategory.IsoClassCategory.homMk (prodSnd B S hS A D) = g := by
   induction f using Quotient.inductionOn with
   | _ u =>
     induction g using Quotient.inductionOn with
     | _ v =>
-      exact ⟨IsoClassCategory.homMk (prodLift B S hS u v),
-        IsoClassCategory.homMk_eq_of_iso (prodLiftFstIso B S hS u v),
-        IsoClassCategory.homMk_eq_of_iso (prodLiftSndIso B S hS u v)⟩
+      exact ⟨CategoryTheory.Bicategory.IsoClassCategory.homMk (prodLift B S hS u v),
+        CategoryTheory.Bicategory.IsoClassCategory.homMk_eq_of_iso (prodLiftFstIso B S hS u v),
+        CategoryTheory.Bicategory.IsoClassCategory.homMk_eq_of_iso (prodLiftSndIso B S hS u v)⟩
 
 /-- **Two morphisms into a binary product which agree on both projections are equal.** -/
 theorem prod_hom_ext {Z A D : SpacesOverStack B S hS 𝒳}
-    (m m' : IsoClassCategory.mk Z ⟶ IsoClassCategory.mk (prodObj B S hS A D))
-    (h₁ : m ≫ IsoClassCategory.homMk (prodFst B S hS A D) =
-      m' ≫ IsoClassCategory.homMk (prodFst B S hS A D))
-    (h₂ : m ≫ IsoClassCategory.homMk (prodSnd B S hS A D) =
-      m' ≫ IsoClassCategory.homMk (prodSnd B S hS A D)) : m = m' := by
+    (m m' : CategoryTheory.Bicategory.IsoClassCategory.mk Z ⟶ CategoryTheory.Bicategory.IsoClassCategory.mk (prodObj B S hS A D))
+    (h₁ : m ≫ CategoryTheory.Bicategory.IsoClassCategory.homMk (prodFst B S hS A D) =
+      m' ≫ CategoryTheory.Bicategory.IsoClassCategory.homMk (prodFst B S hS A D))
+    (h₂ : m ≫ CategoryTheory.Bicategory.IsoClassCategory.homMk (prodSnd B S hS A D) =
+      m' ≫ CategoryTheory.Bicategory.IsoClassCategory.homMk (prodSnd B S hS A D)) : m = m' := by
   induction m using Quotient.inductionOn with
   | _ k =>
     induction m' using Quotient.inductionOn with
     | _ k' =>
       exact (homMk_eq_prodLift B S hS k (Iso.refl _) (Iso.refl _)).trans
         (homMk_eq_prodLift B S hS k'
-          (Classical.choice ((IsoClassCategory.homMk_eq_iff
+          (Classical.choice ((CategoryTheory.Bicategory.IsoClassCategory.homMk_eq_iff
             (k ≫ prodFst B S hS A D) (k' ≫ prodFst B S hS A D)).1 h₁)).symm
-          (Classical.choice ((IsoClassCategory.homMk_eq_iff
+          (Classical.choice ((CategoryTheory.Bicategory.IsoClassCategory.homMk_eq_iff
             (k ≫ prodSnd B S hS A D) (k' ≫ prodSnd B S hS A D)).1 h₂)).symm).symm
 
 /-- **The 2-fibre product is a binary product in the category of Stacks 04ZQ.** -/
 noncomputable def prodIsLimit (A D : SpacesOverStack B S hS 𝒳) :
-    IsLimit (BinaryFan.mk (IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
-      (prodFst B S hS A D)) (IsoClassCategory.homMk (prodSnd B S hS A D))) :=
+    IsLimit (BinaryFan.mk (CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
+      (prodFst B S hS A D)) (CategoryTheory.Bicategory.IsoClassCategory.homMk (prodSnd B S hS A D))) :=
   BinaryFan.IsLimit.mk _ (fun f g => Classical.choose (exists_prodLift B S hS A D f g))
     (fun f g => (Classical.choose_spec (exists_prodLift B S hS A D f g)).1)
     (fun f g => (Classical.choose_spec (exists_prodLift B S hS A D f g)).2)
@@ -372,24 +374,25 @@ noncomputable def prodIsLimit (A D : SpacesOverStack B S hS 𝒳) :
 
 /-- The terminal object of the category of Stacks 04ZQ, as a chosen limit cone. -/
 noncomputable def terminalLimitCone (𝒳 : AlgebraicStacks.{u, w} B S hS) :
-    LimitCone (Functor.empty.{0} (IsoClassCategory (SpacesOverStack B S hS 𝒳))) where
-  cone := asEmptyCone (IsoClassCategory.mk (terminalObj B S hS 𝒳))
+    LimitCone (Functor.empty.{0} (CategoryTheory.Bicategory.IsoClassCategory (SpacesOverStack B S hS 𝒳))) where
+  cone := asEmptyCone (CategoryTheory.Bicategory.IsoClassCategory.mk (terminalObj B S hS 𝒳))
   isLimit := isTerminal_terminalObj B S hS 𝒳
 
 /-- A binary product of the category of Stacks 04ZQ, as a chosen limit cone. -/
 noncomputable def prodLimitCone (A D : SpacesOverStack B S hS 𝒳) :
-    LimitCone (pair (IsoClassCategory.mk A) (IsoClassCategory.mk D)) where
-  cone := BinaryFan.mk (IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
-    (prodFst B S hS A D)) (IsoClassCategory.homMk (prodSnd B S hS A D))
+    LimitCone (pair (CategoryTheory.Bicategory.IsoClassCategory.mk A) (CategoryTheory.Bicategory.IsoClassCategory.mk D)) where
+  cone := BinaryFan.mk (CategoryTheory.Bicategory.IsoClassCategory.homMk (C := SpacesOverStack B S hS 𝒳)
+    (prodFst B S hS A D)) (CategoryTheory.Bicategory.IsoClassCategory.homMk (prodSnd B S hS A D))
   isLimit := prodIsLimit B S hS A D
 
 /-- **The category of Stacks 04ZQ has finite products**, with `𝟙 𝒳` as terminal object and the
 2-fibre product over `𝒳` as binary product. -/
 noncomputable instance instCartesianMonoidalCategory (𝒳 : AlgebraicStacks.{u, w} B S hS) :
-    CartesianMonoidalCategory (IsoClassCategory (SpacesOverStack B S hS 𝒳)) :=
+    CartesianMonoidalCategory (CategoryTheory.Bicategory.IsoClassCategory (SpacesOverStack B S hS 𝒳)) :=
   CartesianMonoidalCategory.ofChosenFiniteProducts (terminalLimitCone B S hS 𝒳)
     (fun A D => prodLimitCone B S hS A D)
 
 end AlgebraicGeometry.Stack.SpacesOverStack
 
 end
+end Stacks

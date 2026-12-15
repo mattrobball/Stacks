@@ -28,6 +28,7 @@ derived functors of the same sections functor.
 * `AlgebraicGeometry.Space.isPerfectRelativeToCanonical_relocalizeDerivedFunctor_obj`
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.relocalizeModulesEquivalence_functor_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -38,11 +39,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- No global `HasDerivedCategory` instance applies to modules on small étale sites, which are not
 -- `SmallCategory`; at low priority the standard model chooses nothing where a global one exists.
@@ -51,7 +53,7 @@ attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preserves
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 attribute [local instance] hasRightDerivedFunctor_chartSections
 
-variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
   (g : B.obj hT ⟶ B.obj hS) {X : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u}
   (hX : IsAlgebraicSpace B T hT X)
 
@@ -59,7 +61,7 @@ variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Co
 from agree: the counit of the equivalence of small étale sites has identity underlying
 morphism of schemes. -/
 theorem relocalizeRingSheaf_map_counit_eq_id
-    (U : SmallEtale B S hS ((OverShriek.relocalizePresheafFunctor g).obj X)) :
+    (U : SmallEtale B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X)) :
     ((relocalizeRingSheaf B hT hS g X hX).obj.map
       ((SmallEtale.relocalize B hT hS g X hX).counit.app U).op).hom =
       RingHom.id ((relocalizeRingSheaf B hT hS g X hX).obj.obj (op U)) :=
@@ -69,7 +71,7 @@ theorem relocalizeRingSheaf_map_counit_eq_id
 and `M ∈ D(𝒪_X)`, the derived sections over `U` of the relocalization of `M` are the derived
 sections of `M` over the chart of `X` that `U` comes from. -/
 theorem nonempty_derivedSections_relocalize_iso
-    (U : SmallEtale B S hS ((OverShriek.relocalizePresheafFunctor g).obj X))
+    (U : SmallEtale B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X))
     (M : DerivedCategory (Modules.{u, u} B T hT X hX)) :
     Nonempty
       ((Stacks.Cohomology.HypercohomologyEdge.HomologyComparison.derivedSections.{u + 1, u, u, u}
@@ -89,10 +91,10 @@ theorem nonempty_derivedSections_relocalize_iso
   let : HasDerivedCategory (SheafOfModules.{u} RS) := HasDerivedCategory.standard _
   let : HasDerivedCategory (SheafOfModules.{u} RT) := HasDerivedCategory.standard _
   have hφ : φ = RingHom.id _ := relocalizeRingSheaf_map_counit_eq_id B hT hS g hX U
-  let F := SheafOfModules.evaluation.{u} RT (op (e.inverse.obj U))
+  let F := _root_.SheafOfModules.evaluation.{u} RT (op (e.inverse.obj U))
   let G : SheafOfModules.{u} RS ⥤ ModuleCat.{u} (RT.obj.obj (op (e.inverse.obj U))) :=
-    SheafOfModules.evaluation.{u} RS (op U)
-  have : G.Additive := inferInstanceAs (SheafOfModules.evaluation.{u} RS (op U)).Additive
+    _root_.SheafOfModules.evaluation.{u} RS (op U)
+  have : G.Additive := inferInstanceAs (_root_.SheafOfModules.evaluation.{u} RS (op U)).Additive
   let EA : SheafOfModules.{u} RT ⥤ SheafOfModules.{u} RS :=
     (relocalizeModulesEquivalence B hT hS g X hX).functor
   let σ : F ⋙ 𝟭 _ ≅ EA ⋙ G :=
@@ -137,11 +139,11 @@ theorem qcohDerived_relocalizeDerivedFunctor_obj_iff
       (E.unitIso.app _).symm
       ((isQuasicoherentOnSite_relocalizeModulesEquivalence_iff B hT hS g X hX _).2
         ((SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u} _).prop_of_iso
-          ((Functor.mapDerivedCategoryHomologyFunctorIso
+          ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso
             E.functor n).app M) (h n)))
   · exact (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u} _).prop_of_iso
-      ((E.functor.mapDerivedCategoryHomologyFunctorIso
-        n).app M).symm
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso E.functor
+        n)).app M).symm
       ((isQuasicoherentOnSite_relocalizeModulesEquivalence_iff B hT hS g X hX _).1
         ((SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u} _).prop_of_iso
           (E.unitIso.app _) (hM n)))
@@ -166,11 +168,11 @@ of `Λ X` and `M ∈ D(𝒪_X)`, `RΓ(h_U, u^*ρ(M)) ≅ RΓ(h_{U'}, u'^*M)`, wh
 that `U` comes from (it has the same scheme). -/
 theorem nonempty_representedAffineDerivedSections_relocalize_iso {X : AlgebraicSpaces B T hT}
     (U : SmallEtale B S hS (relocalizeSpace B hT hS g X).obj)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS _).obj U))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS _).obj U))]
     (M : DerivedCategory (Modules.{u, u} B T hT X.obj X.property)) :
-    haveI : IsAffine ((BigFppfOver.toScheme B T hT).obj ((SmallEtale.toOver B T hT X.obj).obj
+    haveI : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B T hT).obj ((SmallEtale.toOver B T hT X.obj).obj
         ((SmallEtale.relocalize B hT hS g X.obj X.property).inverse.obj U))) :=
-      ‹IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS _).obj U))›
+      ‹AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS _).obj U))›
     Nonempty ((representedAffineDerivedSections B S hS ((SmallEtale.toOver B S hS _).obj U)).obj
         ((smallEtaleDerivedModulePullback B S hS
           (chartToSpace B S hS (relocalizeSpace B hT hS g X) U)).obj
@@ -179,9 +181,9 @@ theorem nonempty_representedAffineDerivedSections_relocalize_iso {X : AlgebraicS
           ((SmallEtale.relocalize B hT hS g X.obj X.property).inverse.obj U))).obj
         ((smallEtaleDerivedModulePullback B T hT (chartToSpace B T hT X
           ((SmallEtale.relocalize B hT hS g X.obj X.property).inverse.obj U))).obj M)) := by
-  have : IsAffine ((BigFppfOver.toScheme B T hT).obj ((SmallEtale.toOver B T hT X.obj).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B T hT).obj ((SmallEtale.toOver B T hT X.obj).obj
       ((SmallEtale.relocalize B hT hS g X.obj X.property).inverse.obj U))) :=
-    ‹IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS _).obj U))›
+    ‹AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS _).obj U))›
   obtain ⟨e₁⟩ := nonempty_derivedSections_iso_representedAffineDerivedSections
     (relocalizeSpace B hT hS g X) U ((relocalizeDerivedFunctor B hT hS g X.obj X.property).obj M)
   obtain ⟨e₂⟩ := nonempty_derivedSections_relocalize_iso B hT hS g X.property U M
@@ -246,9 +248,9 @@ theorem isPerfectRelativeToCanonical_relocalizeDerivedFunctor_obj {X Y : Algebra
   refine isPerfectRelativeToCanonical_of_forall_isAffine_chartDiagram (relocalizeHom B hT hS g f)
     _ _ _ (qcohDerived_relocalizeDerivedFunctor_obj B hT hS g X.property M hM) (fun d hU hV => ?_)
   let dT := ChartDiagram.derelocalize B hT hS g X.property Y.property f.hom d
-  have : IsAffine ((BigFppfOver.toScheme B T hT).obj ((SmallEtale.toOver B T hT X.obj).obj dT.U)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B T hT).obj ((SmallEtale.toOver B T hT X.obj).obj dT.U)) :=
     hU
-  have : IsAffine ((BigFppfOver.toScheme B T hT).obj ((SmallEtale.toOver B T hT Y.obj).obj dT.V)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B T hT).obj ((SmallEtale.toOver B T hT Y.obj).obj dT.V)) :=
     hV
   obtain ⟨hpc, htor⟩ := (isPerfectRelativeTo_chartObject_iff_of_isAffine f hfl hlfp dT M hM).1
     (isPerfectRelativeTo_chartObject_of_isPerfectRelativeToCanonical f hfl hlfp M hM h dT)
@@ -272,3 +274,4 @@ theorem isPerfectRelativeToCanonical_relocalizeDerivedFunctor_obj {X Y : Algebra
 end AlgebraicGeometry.Space
 
 end
+end Stacks

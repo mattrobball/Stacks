@@ -35,6 +35,7 @@ That it *is* the filtered colimit of the finite tensor products is the content o
 `AlgebraicGeometry.ProEtale.finiteStageColimit`.
 -/
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits MvPolynomial
 
 @[expose] public section
@@ -103,3 +104,4 @@ lemma etale_faithfullyFlat_maps_to_splittingAlgebra {A B : Type u}
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -76,17 +76,19 @@ Tags 03BM, 03GN and 01WN are not in this development, which is why
 * [Stacks Project, Tag 082H](https://stacks.math.columbia.edu/tag/082H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The clopen image -/
 
@@ -220,3 +222,4 @@ theorem exists_clopen_part_of_isClopen_pointSet
 end AlgebraicGeometry.Space
 
 end
+end Stacks

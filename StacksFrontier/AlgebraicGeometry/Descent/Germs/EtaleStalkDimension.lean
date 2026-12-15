@@ -31,19 +31,21 @@ lying over a given one.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 04N8.** An étale morphism preserves the Krull dimension of local
 rings at corresponding points. -/
 @[stacks 04N8, ega "IV 17.6.4"]
-theorem ringKrullDim_stalk_eq_of_etale {U V : Scheme.{u}} (f : U ⟶ V) [Etale f] (u : U) :
+theorem ringKrullDim_stalk_eq_of_etale {U V : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ V) [AlgebraicGeometry.Etale f] (u : U) :
     ringKrullDim (U.presheaf.stalk u) = ringKrullDim (V.presheaf.stalk (f u)) := by
   obtain ⟨W, hW, huW, Z, hZ, hWZ, hf⟩ :=
-    (etale_iff_forall_etaleAt f).mp ‹Etale f› u
+    (etale_iff_forall_etaleAt f).mp ‹AlgebraicGeometry.Etale f› u
   let q := (hW.primeIdealOf ⟨u, huW⟩).asIdeal
   let p := (hZ.primeIdealOf ⟨f u, hWZ huW⟩).asIdeal
   let _ := U.presheaf.algebra_section_stalk ⟨u, huW⟩
@@ -51,9 +53,10 @@ theorem ringKrullDim_stalk_eq_of_etale {U V : Scheme.{u}} (f : U ⟶ V) [Etale f
   let _ := hW.isLocalization_stalk ⟨u, huW⟩
   let _ := hZ.isLocalization_stalk ⟨f u, hWZ huW⟩
   have hpq : p = q.comap (f.appLE Z W hWZ).hom := congrArg PrimeSpectrum.asIdeal
-    (IsAffineOpen.comap_primeIdealOf_appLE Z hZ W hW hWZ huW).symm
+    (AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE Z hZ W hW hWZ huW).symm
   rw [IsLocalization.AtPrime.ringKrullDim_eq_height q _,
     IsLocalization.AtPrime.ringKrullDim_eq_height p _]
   exact_mod_cast (RingHom.Etale.height_eq_height hf p q hpq).symm
 
 end AlgebraicGeometry
+end Stacks

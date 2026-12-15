@@ -36,14 +36,16 @@ identity of the underlying sheaf of sets, so it contributes nothing.
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.RingedToposModules
 
 universe uX vX uY vY w
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable {X : RingedSite.{uX, vX, w}} {Y : RingedSite.{uY, vY, w}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
@@ -57,16 +59,16 @@ sites is the identity on underlying sheaves of sets**, at independent object and
 universes of the two sites. -/
 theorem HomGeneral.moduleSheafFunctor_map_pushforwardModulesToposIsoGeneral_hom_app
     (N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos X).O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos Y).O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos Y).O)).map
         (f.pushforwardModulesToposIsoGeneral.hom.app N) =
       CategoryStruct.id (f.toRingedToposHom.toToposHom.pushforward.obj
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos X).O) N)) :=
-  (congrArg (Sheaf.moduleSheafFunctor
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos X).O) N)) :=
+  (congrArg (CategoryTheory.Sheaf.moduleSheafFunctor
       (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos Y).O)).map
     (NatTrans.comp_app
       (AlgebraicGeometry.RingedToposHom.pushforwardModulesIso f.toRingedToposHom).hom
       f.pushforwardToposIsoGeneral.hom N)).trans
-    (((Sheaf.moduleSheafFunctor
+    (((CategoryTheory.Sheaf.moduleSheafFunctor
         (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos Y).O)).map_comp _ _).trans
       ((congrArg (· ≫ CategoryStruct.id _)
         (AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_pushforwardModulesIso
@@ -76,11 +78,11 @@ theorem HomGeneral.moduleSheafFunctor_map_pushforwardModulesToposIsoGeneral_hom_
 underlying sheaves of sets. -/
 theorem HomGeneral.moduleSheafFunctor_map_pushforwardModulesToposIsoGeneral_inv_app
     (N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos X).O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos Y).O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos Y).O)).map
         (f.pushforwardModulesToposIsoGeneral.inv.app N) =
       CategoryStruct.id (f.toRingedToposHom.toToposHom.pushforward.obj
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos X).O) N)) := by
-  have h := congrArg (Sheaf.moduleSheafFunctor
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos X).O) N)) := by
+  have h := congrArg (CategoryTheory.Sheaf.moduleSheafFunctor
     (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos Y).O)).map
       (f.pushforwardModulesToposIsoGeneral.inv_hom_id_app N)
   rw [CategoryTheory.Functor.map_comp,
@@ -109,3 +111,4 @@ theorem HomGeneral.pushforwardModulesToposIsoGeneral_inv_app_val_app
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -47,21 +47,21 @@ universe u
 
 namespace AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) {W Wbar Y : B.Scheme} (ι : W ⟶ Wbar) (π : Wbar ⟶ Y)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {W Wbar Y : B.Scheme} (ι : W ⟶ Wbar) (π : Wbar ⟶ Y)
   [IsOpenImmersion (B.inclusion.map ι)] [IsFinite (B.inclusion.map π)]
   [Etale (B.inclusion.map (ι ≫ π))]
 
 /-- **`ε_! = π_* ∘ ι_!` for abelian sheaves on the small étale sites of Tag 021B.** For an open
 immersion `ι` and a finite morphism `π` of a big étale site with `ε = ι ≫ π` étale, extension by
 zero along `ε` is extension by zero along `ι` followed by direct image along `π`. -/
-public def abelianExtensionByZeroCompIsoPushforward :
-    abelianExtensionByZero B Y.obj Y.property (ofEtaleHom B (ι ≫ π)) ≅
-      abelianExtensionByZero B Wbar.obj Wbar.property (ofEtaleHom B ι) ⋙
-        etalePushforward.{u, u + 1} B π :=
-  haveI : IsOpenImmersion (B.inclusion.map (ofEtaleHom B ι).obj.hom) :=
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.abelianExtensionByZeroCompIsoPushforward :
+    Stacks.AlgebraicGeometry.abelianExtensionByZero B Y.obj Y.property (Stacks.AlgebraicGeometry.SmallEtale.ofEtaleHom B (ι ≫ π)) ≅
+      Stacks.AlgebraicGeometry.abelianExtensionByZero B Wbar.obj Wbar.property (Stacks.AlgebraicGeometry.SmallEtale.ofEtaleHom B ι) ⋙
+        Stacks.AlgebraicGeometry.SmallEtale.etalePushforward.{u, u + 1} B π :=
+  haveI : IsOpenImmersion (B.inclusion.map (Stacks.AlgebraicGeometry.SmallEtale.ofEtaleHom B ι).obj.hom) :=
     inferInstanceAs (IsOpenImmersion (B.inclusion.map ι))
-  abelianExtensionByZeroIsoFShriek B Y.obj Y.property (ofEtaleHom B (ι ≫ π)) ≪≫
-    fShriekFunctorIsoCompactification B π (ofEtaleHom B ι)
+  Stacks.AlgebraicGeometry.SmallEtale.abelianExtensionByZeroIsoFShriek B Y.obj Y.property (Stacks.AlgebraicGeometry.SmallEtale.ofEtaleHom B (ι ≫ π)) ≪≫
+    Stacks.AlgebraicGeometry.SmallEtale.fShriekFunctorIsoCompactification B π (Stacks.AlgebraicGeometry.SmallEtale.ofEtaleHom B ι)
 
 variable (Λ : Type (u + 1)) [Ring Λ]
 
@@ -70,27 +70,27 @@ open Stacks.ModuleCatLift in
 open immersion `ι` and a finite morphism `π` of a big étale site with `ε = ι ≫ π` étale, extension
 by zero along `ε` of sheaves of `Λ`-modules is extension by zero along `ι` followed by direct
 image along `π`. -/
-public def moduleExtensionByZeroCompIsoPushforward :
-    moduleExtensionByZero B Y.obj Y.property (ofEtaleHom B (ι ≫ π)) Λ ≅
-      moduleExtensionByZero B Wbar.obj Wbar.property (ofEtaleHom B ι) Λ ⋙
-        (smallEtaleBaseChange B π).sheafPushforwardContinuous (ModuleCat.{u + 1} Λ)
-          (topology B Y.obj Y.property) (topology B Wbar.obj Wbar.property) :=
-  haveI := smallEtalePostcompose_isContinuous B Y.obj Y.property (ofEtaleHom B (ι ≫ π))
-  haveI := smallEtalePostcompose_isContinuous B Wbar.obj Wbar.property (ofEtaleHom B ι)
-  haveI := abelianExtensionByZero_additive B Y.obj Y.property (ofEtaleHom B (ι ≫ π))
-  haveI := abelianExtensionByZero_additive B Wbar.obj Wbar.property (ofEtaleHom B ι)
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.moduleExtensionByZeroCompIsoPushforward :
+    Stacks.AlgebraicGeometry.moduleExtensionByZero B Y.obj Y.property (Stacks.AlgebraicGeometry.SmallEtale.ofEtaleHom B (ι ≫ π)) Λ ≅
+      Stacks.AlgebraicGeometry.moduleExtensionByZero B Wbar.obj Wbar.property (Stacks.AlgebraicGeometry.SmallEtale.ofEtaleHom B ι) Λ ⋙
+        (Stacks.AlgebraicGeometry.smallEtaleBaseChange B π).sheafPushforwardContinuous (ModuleCat.{u + 1} Λ)
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B Wbar.obj Wbar.property) :=
+  haveI := Stacks.AlgebraicGeometry.smallEtalePostcompose_isContinuous B Y.obj Y.property (Stacks.AlgebraicGeometry.SmallEtale.ofEtaleHom B (ι ≫ π))
+  haveI := Stacks.AlgebraicGeometry.smallEtalePostcompose_isContinuous B Wbar.obj Wbar.property (Stacks.AlgebraicGeometry.SmallEtale.ofEtaleHom B ι)
+  haveI := Stacks.AlgebraicGeometry.abelianExtensionByZero_additive B Y.obj Y.property (Stacks.AlgebraicGeometry.SmallEtale.ofEtaleHom B (ι ≫ π))
+  haveI := Stacks.AlgebraicGeometry.abelianExtensionByZero_additive B Wbar.obj Wbar.property (Stacks.AlgebraicGeometry.SmallEtale.ofEtaleHom B ι)
   leftAdjointIsoModuleLift.{u + 1} Λ
-      (smallEtalePostcompose B Y.obj Y.property (ofEtaleHom B (ι ≫ π))) _ _
-      (moduleExtensionByZeroAdjunction B Y.obj Y.property (ofEtaleHom B (ι ≫ π)) Λ)
-      (abelianExtensionByZeroAdjunction B Y.obj Y.property (ofEtaleHom B (ι ≫ π))) ≪≫
-    moduleLiftNatIso.{u + 1} Λ _ _ _ _ (abelianExtensionByZeroCompIsoPushforward B ι π) ≪≫
+      (Stacks.AlgebraicGeometry.smallEtalePostcompose B Y.obj Y.property (Stacks.AlgebraicGeometry.SmallEtale.ofEtaleHom B (ι ≫ π))) _ _
+      (Stacks.AlgebraicGeometry.moduleExtensionByZeroAdjunction B Y.obj Y.property (Stacks.AlgebraicGeometry.SmallEtale.ofEtaleHom B (ι ≫ π)) Λ)
+      (Stacks.AlgebraicGeometry.abelianExtensionByZeroAdjunction B Y.obj Y.property (Stacks.AlgebraicGeometry.SmallEtale.ofEtaleHom B (ι ≫ π))) ≪≫
+    moduleLiftNatIso.{u + 1} Λ _ _ _ _ (Stacks.AlgebraicGeometry.SmallEtale.abelianExtensionByZeroCompIsoPushforward B ι π) ≪≫
     eqToIso (moduleLift_comp.{u + 1} Λ _ _ _ _ _) ≪≫
     Functor.isoWhiskerRight (leftAdjointIsoModuleLift.{u + 1} Λ
-        (smallEtalePostcompose B Wbar.obj Wbar.property (ofEtaleHom B ι)) _ _
-        (moduleExtensionByZeroAdjunction B Wbar.obj Wbar.property (ofEtaleHom B ι) Λ)
-        (abelianExtensionByZeroAdjunction B Wbar.obj Wbar.property (ofEtaleHom B ι))).symm _ ≪≫
+        (Stacks.AlgebraicGeometry.smallEtalePostcompose B Wbar.obj Wbar.property (Stacks.AlgebraicGeometry.SmallEtale.ofEtaleHom B ι)) _ _
+        (Stacks.AlgebraicGeometry.moduleExtensionByZeroAdjunction B Wbar.obj Wbar.property (Stacks.AlgebraicGeometry.SmallEtale.ofEtaleHom B ι) Λ)
+        (Stacks.AlgebraicGeometry.abelianExtensionByZeroAdjunction B Wbar.obj Wbar.property (Stacks.AlgebraicGeometry.SmallEtale.ofEtaleHom B ι))).symm _ ≪≫
     Functor.isoWhiskerLeft _
-      (sheafPushforwardContinuousIsoModuleLift.{u + 1} Λ (smallEtaleBaseChange B π) _ _).symm
+      (sheafPushforwardContinuousIsoModuleLift.{u + 1} Λ (Stacks.AlgebraicGeometry.smallEtaleBaseChange B π) _ _).symm
 
 end AlgebraicGeometry.SmallEtale
 
@@ -110,11 +110,11 @@ public def etaleModuleExtensionByZeroCompIsoDirectImage {W Wbar X : Scheme.{u}} 
     etaleModuleExtensionByZero.{u, u + 1} Λ (ι ≫ π) ≅
       etaleModuleExtensionByZero.{u, u + 1} Λ ι ⋙ etaleModuleDirectImage.{u, u + 1} Λ π := by
   let A := ModuleCat.{u + 1} Λ
-  let B := BigEtaleSite.containing X
-  have hX : B.Contains X := BigEtaleSite.contains_containing X
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  have hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
   have hWbar : B.Contains Wbar :=
-    (Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact π).trans_lt hX
-  have hW : B.Contains W := Scheme.size_lt_of_isOpenImmersion ι hWbar
+    (AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact π).trans_lt hX
+  have hW : B.Contains W := AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion ι hWbar
   let Xb : B.Scheme := B.obj X hX
   let Wbarb : B.Scheme := B.obj Wbar hWbar
   let Wb : B.Scheme := B.obj W hW
@@ -124,25 +124,25 @@ public def etaleModuleExtensionByZeroCompIsoDirectImage {W Wbar X : Scheme.{u}} 
   have : IsFinite (B.inclusion.map πb) := ‹IsFinite π›
   have := AlgebraicGeometry.smallEtaleBaseChange_isContinuous B πb
   have : Etale (B.inclusion.map (ιb ≫ πb)) := ‹Etale (ι ≫ π)›
-  let eW := sheafEquiv B Wb.obj Wb.property A
-  let eWbar := sheafEquiv B Wbarb.obj Wbarb.property A
-  let eX := sheafEquiv B Xb.obj Xb.property A
+  let eW := AlgebraicGeometry.SmallEtale.sheafEquiv B Wb.obj Wb.property A
+  let eWbar := AlgebraicGeometry.SmallEtale.sheafEquiv B Wbarb.obj Wbarb.property A
+  let eX := AlgebraicGeometry.SmallEtale.sheafEquiv B Xb.obj Xb.property A
   let Tε :=
-    sheafEquivExtensionByZeroIsoUnconditional B Xb.obj Xb.property (ofEtaleHom B (ιb ≫ πb)) A
+    AlgebraicGeometry.SmallEtale.sheafEquivExtensionByZeroIsoUnconditional B Xb.obj Xb.property (AlgebraicGeometry.SmallEtale.ofEtaleHom B (ιb ≫ πb)) A
       (etaleModuleExtensionByZeroAdj.{u, u + 1} Λ (ι ≫ π))
-      (moduleExtensionByZeroAdjunction B Xb.obj Xb.property (ofEtaleHom B (ιb ≫ πb)) Λ)
-  let Tι := sheafEquivExtensionByZeroIsoUnconditional B Wbarb.obj Wbarb.property (ofEtaleHom B ιb) A
+      (AlgebraicGeometry.moduleExtensionByZeroAdjunction B Xb.obj Xb.property (AlgebraicGeometry.SmallEtale.ofEtaleHom B (ιb ≫ πb)) Λ)
+  let Tι := AlgebraicGeometry.SmallEtale.sheafEquivExtensionByZeroIsoUnconditional B Wbarb.obj Wbarb.property (AlgebraicGeometry.SmallEtale.ofEtaleHom B ιb) A
     (etaleModuleExtensionByZeroAdj.{u, u + 1} Λ ι)
-    (moduleExtensionByZeroAdjunction B Wbarb.obj Wbarb.property (ofEtaleHom B ιb) Λ)
+    (AlgebraicGeometry.moduleExtensionByZeroAdjunction B Wbarb.obj Wbarb.property (AlgebraicGeometry.SmallEtale.ofEtaleHom B ιb) Λ)
   let Pπ : (AlgebraicGeometry.smallEtaleBaseChange B πb).sheafPushforwardContinuous A
-        (topology B Xb.obj Xb.property) (topology B Wbarb.obj Wbarb.property) ⋙ eX.functor ≅
+        (AlgebraicGeometry.SmallEtale.topology B Xb.obj Xb.property) (AlgebraicGeometry.SmallEtale.topology B Wbarb.obj Wbarb.property) ⋙ eX.functor ≅
       eWbar.functor ⋙ etaleModuleDirectImage.{u, u + 1} Λ π :=
     (Iso.inverseCompIso (G := eWbar.symm) (Iso.isoCompInverse (H := eX.symm)
-      (toEtaleSitePushforwardBaseChangeIso B πb A) ≪≫ Functor.associator _ _ _)).symm
+      (AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso B πb A) ≪≫ Functor.associator _ _ _)).symm
   let φ : eW.functor ⋙ etaleModuleExtensionByZero.{u, u + 1} Λ (ι ≫ π) ≅
       eW.functor ⋙ (etaleModuleExtensionByZero.{u, u + 1} Λ ι ⋙
         etaleModuleDirectImage.{u, u + 1} Λ π) :=
-    Tε ≪≫ Functor.isoWhiskerRight (moduleExtensionByZeroCompIsoPushforward B ιb πb Λ) _ ≪≫
+    Tε ≪≫ Functor.isoWhiskerRight (AlgebraicGeometry.SmallEtale.moduleExtensionByZeroCompIsoPushforward B ιb πb Λ) _ ≪≫
       Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ Pπ ≪≫
       (Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight Tι.symm _ ≪≫
       Functor.associator _ _ _

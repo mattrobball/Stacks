@@ -45,13 +45,15 @@ the instance at the morphism universe,
 * [Stacks Project, Tag 03DW](https://stacks.math.columbia.edu/tag/03DW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t w z u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 0] Stacks.EtaleCohomology.isGrothendieckAbelian_sheaf_smallEtale
   Stacks.EtaleCohomology.enoughInjectives_sheaf_smallEtale in
@@ -59,7 +61,7 @@ attribute [local instance 0] Stacks.EtaleCohomology.isGrothendieckAbelian_sheaf_
 is `Stacks.Sheaves.UniverseLift.subsingleton_H_uliftFunctor_of_subsingleton_H` with its
 sheafification and injectivity hypotheses discharged on the small étale site by
 `AlgebraicGeometry.etaleUlift_properties`. -/
-theorem subsingleton_H_uliftFunctor_smallEtale (X : Scheme.{u})
+theorem subsingleton_H_uliftFunctor_smallEtale (X : AlgebraicGeometry.Scheme.{u})
     [HasSheafify X.smallEtaleTopology AddCommGrpCat.{max u t}]
     [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u})]
     [HasExt.{z} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max u t})]
@@ -77,3 +79,4 @@ theorem subsingleton_H_uliftFunctor_smallEtale (X : Scheme.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

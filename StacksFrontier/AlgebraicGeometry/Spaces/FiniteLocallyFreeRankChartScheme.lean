@@ -27,15 +27,17 @@ of the rank clause of Stacks 0409, then so is the restriction of `M` to the slic
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The rank clause of Stacks 0409 is invariant under the comparison of Stacks 04M0.**  The
 restriction of an `𝒪_X`-module to an étale scheme chart, read on the small étale site of the
@@ -76,10 +78,10 @@ theorem isFiniteLocallyFreeOfRank_representedSmallEtaleModule_iff (U : BigFppfOv
           (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
         (representedSmallEtaleModule B S hS U M) r ↔
       RingedSite.IsFiniteLocallyFreeOfRank
-        (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+        (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property) M r :=
   RingedSite.isFiniteLocallyFreeOfRank_reindex_iff
-    (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+    (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
     (SmallEtale.topology B S hS (yoneda.obj U))
     (representedSmallEtaleEquivalence B S hS U) M r
@@ -88,8 +90,8 @@ theorem isFiniteLocallyFreeOfRank_representedSmallEtaleModule_iff (U : BigFppfOv
 to the slice at the chart has rank `r` on the site.** -/
 theorem isFiniteLocallyFreeOfRank_over_of_isFiniteLocallyFreeOfRank_chartSchemeModule
     (X : AlgebraicSpaces B S hS) (M : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hM : M.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.obj) (r : ℕ)
-    (h : RingedSite.IsFiniteLocallyFreeOfRank (chartScheme A).zariskiRingedSite
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (A : SmallEtale B S hS X.obj) (r : ℕ)
+    (h : RingedSite.IsFiniteLocallyFreeOfRank (AlgebraicGeometry.Scheme.zariskiRingedSite (chartScheme A))
       (chartSchemeModule B S hS X M hM A) r) :
     RingedSite.IsFiniteLocallyFreeOfRank ((smallEtaleRingedSite B S hS X.obj X.property).over A)
       (M.over A) r := by
@@ -99,10 +101,11 @@ theorem isFiniteLocallyFreeOfRank_over_of_isFiniteLocallyFreeOfRank_chartSchemeM
   refine (isFiniteLocallyFreeOfRank_representedSmallEtaleModule_iff B S hS _ _ r).2 ?_
   exact RingedSite.IsFiniteLocallyFreeOfRank.of_iso _ _
     (associatedModuleChartSchemeModuleIso B S hS X M hM A)
-    (_root_.AlgebraicGeometry.SmallEtale.isFiniteLocallyFreeOfRank_associatedModule
+    (AlgebraicGeometry.SmallEtale.isFiniteLocallyFreeOfRank_associatedModule
       (associatedBigEtaleSite B) (chartScheme A)
       ((SmallEtale.toOver B S hS X.obj).obj A).left.property _ r h)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

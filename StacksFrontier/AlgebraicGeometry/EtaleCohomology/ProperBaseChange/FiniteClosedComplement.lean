@@ -26,26 +26,28 @@ quasi-compact over the Artinian scheme `Spec k` it is finite.
   over `k`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A finite set of closed points is a closed subscheme finite over the base field.** -/
 public theorem exists_isClosedImmersion_isFinite_range_eq_of_finite (k : Type u) [Field k]
-    {Y : Scheme.{u}} (π : Y ⟶ Spec (.of k)) [LocallyOfFiniteType π] (T : Set Y)
+    {Y : AlgebraicGeometry.Scheme.{u}} (π : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType π] (T : Set Y)
     (hT : T.Finite) (hcl : ∀ y ∈ T, IsClosed ({y} : Set Y)) :
-    ∃ (Z : Scheme.{u}) (i : Z ⟶ Y), IsClosedImmersion i ∧ IsFinite (i ≫ π) ∧
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (i : Z ⟶ Y), AlgebraicGeometry.IsClosedImmersion i ∧ AlgebraicGeometry.IsFinite (i ≫ π) ∧
       Set.range i.base = T := by
   have hTc : IsClosed T := by
     rw [← Set.biUnion_of_singleton T]
     exact hT.isClosed_biUnion hcl
-  let I := Scheme.IdealSheafData.vanishingIdeal ⟨T, hTc⟩
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨T, hTc⟩
   have hrange : Set.range I.subschemeι.base = T := by
-    rw [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl
   refine ⟨I.subscheme, I.subschemeι, inferInstance, ?_, hrange⟩
   have hfin : Finite I.subscheme := by
@@ -58,19 +60,19 @@ public theorem exists_isClosedImmersion_isFinite_range_eq_of_finite (k : Type u)
     rw [I.subschemeι.isClosedEmbedding.isClosed_iff_image_isClosed, Set.image_singleton]
     exact h
   have : CompactSpace I.subscheme := Finite.compactSpace
-  have : QuasiCompact (I.subschemeι ≫ π) := quasiCompact_of_compactSpace _
-  have : LocallyQuasiFinite (I.subschemeι ≫ π) := by
-    rw [locallyQuasiFinite_iff_isDiscrete_preimage_singleton]
+  have : AlgebraicGeometry.QuasiCompact (I.subschemeι ≫ π) := AlgebraicGeometry.quasiCompact_of_compactSpace _
+  have : AlgebraicGeometry.LocallyQuasiFinite (I.subschemeι ≫ π) := by
+    rw [AlgebraicGeometry.locallyQuasiFinite_iff_isDiscrete_preimage_singleton]
     intro x
     exact (Set.toFinite _).isDiscrete_of_subset_closedPoints fun z _ => isClosed_singleton
-  exact IsFinite.of_locallyQuasiFinite _
+  exact AlgebraicGeometry.IsFinite.of_locallyQuasiFinite _
 
 /-- **The complement of an open containing the generic points of a curve is finite over `k`.** -/
 public theorem exists_isClosedImmersion_isFinite_range_eq_compl (k : Type u) [Field k]
-    {Y : Scheme.{u}} (π : Y ⟶ Spec (.of k)) [LocallyOfFiniteType π]
+    {Y : AlgebraicGeometry.Scheme.{u}} (π : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType π]
     [TopologicalSpace.NoetherianSpace Y]
     (hdim : topologicalKrullDim Y ≤ 1) (W : Y.Opens) (hW : genericPoints Y ⊆ W) :
-    ∃ (Z : Scheme.{u}) (i : Z ⟶ Y), IsClosedImmersion i ∧ IsFinite (i ≫ π) ∧
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (i : Z ⟶ Y), AlgebraicGeometry.IsClosedImmersion i ∧ AlgebraicGeometry.IsFinite (i ≫ π) ∧
       Set.range i.base = (W : Set Y)ᶜ := by
   have hcl : IsClosed (W : Set Y)ᶜ := W.isOpen.isClosed_compl
   have h0 := topologicalKrullDim_le_zero_of_isClosed_of_forall_notMem_genericPointsOne hdim hcl
@@ -82,3 +84,4 @@ public theorem exists_isClosedImmersion_isFinite_range_eq_compl (k : Type u) [Fi
 end AlgebraicGeometry
 
 end
+end Stacks

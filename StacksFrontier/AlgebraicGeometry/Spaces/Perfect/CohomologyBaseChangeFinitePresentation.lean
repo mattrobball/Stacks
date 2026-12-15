@@ -35,6 +35,7 @@ the statement is the Noetherian case, and the base change result of Stacks 0A1K 
 * `AlgebraicGeometry.Space.isPerfect_derivedModulePushforward_derivedTensor_of_relocalize`
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -45,17 +46,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 section Transport
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Perfectness descends along the derived pullback by an isomorphism.** -/
 theorem isPerfect_of_isPerfect_smallEtaleDerivedModulePullback_of_iso
@@ -99,7 +101,7 @@ end Transport
 
 section Relocalize
 
-variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
   (g : B.obj hT ⟶ B.obj hS) {X Y : AlgebraicSpaces B T hT} (f : X ⟶ Y)
 
 /-- **Perfectness of a derived direct image descends along the relocalization.** For a morphism
@@ -128,13 +130,13 @@ end Relocalize
 `Rf'_*(L(g')^*E ⊗^L (g')^*𝒢^•) ≅ Lg^*Rf_*(E ⊗^L 𝒢^•)`, on every site of the big fppf site `B`. -/
 structure BaseChangeIsoStatement (B : BigFppfSite.{u}) : Prop where
   /-- The isomorphism of Stacks 0A1K for a perfect `P₀`. -/
-  iso : ∀ {S' : Scheme.{u}} (hS' : B.Contains S') {X₀ X₁ Y₀ Y₁ : AlgebraicSpaces B S' hS'}
+  iso : ∀ {S' : AlgebraicGeometry.Scheme.{u}} (hS' : B.Contains S') {X₀ X₁ Y₀ Y₁ : AlgebraicSpaces B S' hS'}
     (f₀ : X₀ ⟶ Y₀) (y : Y₁ ⟶ Y₀) (f₁ : X₁ ⟶ Y₁) (a : X₁ ⟶ X₀), IsPullback a f₁ f₀ y →
     IsQuasiCompact B S' hS' f₀.hom → IsQuasiSeparated B S' hS' f₀.hom →
     ∀ (P₀ : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S' hS' X₀))),
     RingedSite.IsPerfect (smallEtaleRingedSite B S' hS' X₀.obj X₀.property) P₀ →
     ∀ (G₀ : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S' hS' X₀)) ℤ),
-    (∃ b : ℤ, ∀ i, b < i → IsZero (G₀.X i)) → (∀ n, (G₀.X n).IsQuasicoherentOnSite) →
+    (∃ b : ℤ, ∀ i, b < i → IsZero (G₀.X i)) → (∀ n, (Stacks.SheafOfModules.IsQuasicoherentOnSite (G₀.X n))) →
     (∀ n, IsFlatOver B S' hS' X₀.property f₀.hom (G₀.X n)) →
     Nonempty ((derivedModulePushforward B S' hS' f₁).obj
         (((smallEtaleDerivedTensor B S' hS' X₁).obj
@@ -146,7 +148,7 @@ structure BaseChangeIsoStatement (B : BigFppfSite.{u}) : Prop where
 
 section NoetherianModel
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The Noetherian case carried along a base change.** Let `f₀ : X₀ ⟶ Y₀` be of finite
 presentation with `Y₀` affine and Noetherian, `ℱ₀` an `𝒪_{X₀}`-module of finite presentation, flat
@@ -154,10 +156,10 @@ over `Y₀` with support proper over `Y₀`, and `X₁ = X₀ ×_{Y₀} Y₁` fo
 `Rf₁_*(La^*P₀ ⊗^L a^*ℱ₀[n]) ≅ Ly^*Rf₀_*(P₀ ⊗^L ℱ₀[n])` for every perfect `P₀` (Stacks 0A1K), then
 `Rf₁_*(E₁ ⊗^L a^*ℱ₀[n])` is perfect for every perfect `E₁` on `X₁`. -/
 theorem isPerfect_derivedModulePushforward_derivedTensor_single_of_noetherianModel
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X₀ X₁ Y₀ Y₁ : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X₀ X₁ Y₀ Y₁ : AlgebraicSpaces B S hS}
     (hY₀ : IsNoetherian B S hS hZ Y₀.obj) (hY₀a : IsAffineSpace B S hS Y₀.obj)
     (hY₁ : IsAffineSpace B S hS Y₁.obj) (f₀ : X₀ ⟶ Y₀) (hf₀ : IsFinitePresentation B S hS f₀.hom)
-    (F₀ : Modules.{u, u} B S hS X₀.obj X₀.property) (hF₀ : F₀.IsFinitePresentationOnSite)
+    (F₀ : Modules.{u, u} B S hS X₀.obj X₀.property) (hF₀ : (Stacks.SheafOfModules.IsFinitePresentationOnSite F₀))
     (hflat : IsFlatOver B S hS X₀.property f₀.hom F₀)
     (hsupp : HasProperSupport B S hS X₀.property Y₀.property f₀.hom
       (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hf₀.1)
@@ -222,28 +224,28 @@ end NoetherianModel
 
 section SpecBase
 
-variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))}
+variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
 
 /-- **Stacks 0A1P over the spectrum of a ring, for a module in one degree.** Let `f : X ⟶ Spec A`
 be of finite presentation, `E` perfect on `X` and `ℱ` an `𝒪_X`-module of finite presentation,
 flat over `Spec A` with support proper over `Spec A`. Granting the base change result of Stacks
 0A1K, `Rf_*(E ⊗^L ℱ[n])` is perfect. -/
 theorem isPerfect_derivedModulePushforward_derivedTensor_single_of_specBase
-    (h0A1K : BaseChangeIsoStatement B) {X : AlgebraicSpaces B (Spec (.of A)) hA}
+    (h0A1K : BaseChangeIsoStatement B) {X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA}
     (f : X ⟶ schemeSpace (Over.mk (𝟙 (B.obj hA))))
-    (hf : IsFinitePresentation B (Spec (.of A)) hA f.hom)
-    (E : DerivedCategory (Modules.{u, u} B (Spec (.of A)) hA X.obj X.property))
-    (hE : RingedSite.IsPerfect (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property) E)
-    (F : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) (hF : F.IsFinitePresentation)
-    (hflat : IsFlatOver B (Spec (.of A)) hA X.property f.hom F)
-    (hsupp : HasProperSupport B (Spec (.of A)) hA X.property
+    (hf : IsFinitePresentation B (AlgebraicGeometry.Spec (.of A)) hA f.hom)
+    (E : DerivedCategory (Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property))
+    (hE : RingedSite.IsPerfect (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) E)
+    (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) (hF : F.IsFinitePresentation)
+    (hflat : IsFlatOver B (AlgebraicGeometry.Spec (.of A)) hA X.property f.hom F)
+    (hsupp : HasProperSupport B (AlgebraicGeometry.Spec (.of A)) hA X.property
         (schemeSpace (Over.mk (𝟙 (B.obj hA)))).property
       f.hom (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B _ hA hf.1)
       ((SheafOfModules.toSheaf _).obj F)) (n : ℤ) :
-    RingedSite.IsPerfect (smallEtaleRingedSite B (Spec (.of A)) hA
+    RingedSite.IsPerfect (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA
         (schemeSpace (Over.mk (𝟙 (B.obj hA)))).obj (schemeSpace (Over.mk (𝟙 (B.obj hA)))).property)
-      ((derivedModulePushforward B (Spec (.of A)) hA f).obj
-        (((smallEtaleDerivedTensor B (Spec (.of A)) hA X).obj E).obj
+      ((derivedModulePushforward B (AlgebraicGeometry.Spec (.of A)) hA f).obj
+        (((smallEtaleDerivedTensor B (AlgebraicGeometry.Spec (.of A)) hA X).obj E).obj
           ((DerivedCategory.singleFunctor _ n).obj F))) := by
   obtain ⟨A₀, _, _, _, hA₀, g, hg, Y₀, y, X₀, f₀, hf₀, F₀, a, hY₀a, -, hY₀N, -, hF₀q, hF₀fp,
     hF₀flat, hF₀supp, hpb, ⟨eF⟩⟩ :=
@@ -253,20 +255,20 @@ theorem isPerfect_derivedModulePushforward_derivedTensor_single_of_specBase
   let bh := relocalizeBaseHom B hA hA₀ g
   let y₁ := bh ≫ schemeSpaceMap y
   have hst : relocalizeHom B hA hA₀ g f ≫ bh =
-      ObjectProperty.homMk (OverShriek.viewStructureMap g X.obj) :=
+      ObjectProperty.homMk (CategoryTheory.OverShriek.viewStructureMap g X.obj) :=
     ObjectProperty.hom_ext _ (relocalizeHom_comp_relocalizeBaseHom B hA hA₀ g X.property f)
   have hsq₀ : IsPullback (𝟙 _) (relocalizeHom B hA hA₀ g f)
-      (ObjectProperty.homMk (OverShriek.viewStructureMap g X.obj)) bh :=
+      (ObjectProperty.homMk (CategoryTheory.OverShriek.viewStructureMap g X.obj)) bh :=
     IsPullback.of_horiz_isIso ⟨by rw [Category.id_comp, hst]⟩
   have sq₁ : IsPullback a (relocalizeHom B hA hA₀ g f) f₀ y₁ := by
     simpa only [Category.id_comp] using hsq₀.paste_horiz hpb
-  have : IsAffine ((BigFppfOver.toScheme B (Spec (.of A₀)) hA₀).obj (Over.mk g)) :=
-    inferInstanceAs (IsAffine (Spec (.of A)))
-  have hY₁ : IsAffineSpace B (Spec (.of A₀)) hA₀
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A₀)) hA₀).obj (Over.mk g)) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of A)))
+  have hY₁ : IsAffineSpace B (AlgebraicGeometry.Spec (.of A₀)) hA₀
       (relocalizeSpace B hA hA₀ g (schemeSpace (Over.mk (𝟙 (B.obj hA))))).obj :=
     (isAffineSpace_yoneda B _ hA₀ (Over.mk g) inferInstance).of_iso
       ((ObjectProperty.ι _).mapIso (asIso bh).symm)
-  have hY₀ : IsAffineSpace B (Spec (.of A₀)) hA₀ (schemeSpace Y₀).obj :=
+  have hY₀ : IsAffineSpace B (AlgebraicGeometry.Spec (.of A₀)) hA₀ (schemeSpace Y₀).obj :=
     isAffineSpace_yoneda B _ hA₀ Y₀ hY₀a
   have hP := isPerfect_derivedModulePushforward_derivedTensor_single_of_noetherianModel
     B.contains_terminal hY₀N hY₀ hY₁ f₀ hf₀ F₀ hF₀fp hF₀flat hF₀supp y₁ (relocalizeHom B hA hA₀ g f)
@@ -280,8 +282,8 @@ end SpecBase
 
 section SchemeBase
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {A : Type u} [CommRing A]
-  {hA : B.Contains (Spec (.of A))}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {A : Type u} [CommRing A]
+  {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
 
 /-- **Stacks 0A1P over the spectrum of a ring of the site, for a module in one degree.** Let
 `f : X ⟶ h_{(Spec A, g)}` be of finite presentation, `E` perfect on `X` and `ℱ` an
@@ -342,14 +344,14 @@ end SchemeBase
 
 section Main
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 variable (V : SmallEtale B S hS Y.obj)
-  [IsAffine ((SmallEtale.toOver B S hS Y.obj).obj V).left.obj]
+  [AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj).obj V).left.obj]
 
 /-- The spectrum of the ring of global functions of an affine étale chart is in the site. -/
 theorem contains_affineChartSpec :
-    B.Contains (Spec (.of Γ(((SmallEtale.toOver B S hS Y.obj).obj V).left.obj, ⊤))) :=
+    B.Contains (AlgebraicGeometry.Spec (.of Γ(((SmallEtale.toOver B S hS Y.obj).obj V).left.obj, ⊤))) :=
   lt_of_eq_of_lt (Scheme.size_congr ((SmallEtale.toOver B S hS Y.obj).obj V).left.obj.isoSpec).symm
     ((SmallEtale.toOver B S hS Y.obj).obj V).left.property
 
@@ -366,7 +368,7 @@ noncomputable def affineChartSpecIso :
   (schemeSpaceFunctor B S hS).mapIso (Over.isoMk
     (ObjectProperty.isoMk _ ((SmallEtale.toOver B S hS Y.obj).obj V).left.obj.isoSpec.symm) rfl)
 
-omit [IsAffine ((SmallEtale.toOver B S hS Y.obj).obj V).left.obj] in
+omit [AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj).obj V).left.obj] in
 /-- **Stacks 0A1P, the perfectness, granting the base change result of Stacks 0A1K.** For
 `f : X ⟶ Y` of finite presentation, `E` perfect and `𝒢^•` a bounded complex of modules of finite
 presentation, flat over `Y` with support proper over `Y`, `Rf_*(E ⊗^L 𝒢^•)` is perfect. -/
@@ -386,7 +388,7 @@ theorem isPerfect_derivedModulePushforward_derivedTensor_of_baseChangeIso
   have hft := isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hf.1
   refine isPerfect_derivedModulePushforward_derivedTensor_of_single f E G hGb fun n => ?_
   refine isPerfect_of_forall_isAffineChart_smallEtaleDerivedModulePullback _ fun V hV => ?_
-  have : IsAffine ((SmallEtale.toOver B S hS Y.obj).obj V).left.obj := hV
+  have : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj).obj V).left.obj := hV
   let h := affineChartSpecIso V
   let j := h.hom ≫ chartToSpace B S hS Y V
   have hj : IsEtale B S hS j.hom :=
@@ -420,3 +422,5 @@ theorem isPerfect_derivedModulePushforward_derivedTensor_of_baseChangeIso
 end Main
 
 end AlgebraicGeometry.Space
+end
+end Stacks

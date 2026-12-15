@@ -118,9 +118,10 @@ same conclusion with the three maps linear over the completed base `D`.
 * [Stacks Project, Tag 07I0](https://stacks.math.columbia.edu/tag/07I0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open DividedPowers Stacks.DeRham.DifferentialDescent
+open _root_.DividedPowers Stacks.DeRham.DifferentialDescent
 
 open scoped TensorProduct
 
@@ -167,8 +168,8 @@ relate a completion taken over one base ring to a completion taken over another,
 `Crystalline.PAdicCompletion.mapAddHom` does and what the comparison of the two de Rham complexes
 below needs. -/
 theorem coe_pow_smul_top_eq (n : ℕ) :
-    ((pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) : Set X) =
-      ((pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S X) : Set X) := by
+    ((DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) : Set X) =
+      ((DividedPowers.pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S X) : Set X) := by
   ext z
   simp only [SetLike.mem_coe]
   rw [mem_pow_smul_top_iff p R n z, mem_pow_smul_top_iff p S n z]
@@ -197,7 +198,7 @@ zero. -/
 theorem mapAddHom_comp_eq_nsmul_sub (n : ℕ) (f : X →+ Y) (g : Y →+ X) (u : X →+ Z) (v : Z →+ X)
     (hid : g.comp f = n • AddMonoidHom.id X - v.comp u) :
     (mapAddHom p S R g).comp (mapAddHom p R S f) =
-      n • AddMonoidHom.id (AdicCompletion (pAdicIdeal (A := R) p) X) -
+      n • AddMonoidHom.id (AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X) -
         (mapAddHom p T R v).comp (mapAddHom p R T u) := by
   rw [← mapAddHom_comp p R S R f g, hid, mapAddHom_sub, mapAddHom_nsmul, mapAddHom_id,
     mapAddHom_comp p R T R u v]
@@ -210,7 +211,7 @@ theorem mapAddHom_add_comp_eq_nsmul_sub (n : ℕ) (f : X →+ Y) (g : Y →+ X) 
     (hid : g.comp f + g'.comp f' = n • AddMonoidHom.id X - v.comp u) :
     (mapAddHom p S R g).comp (mapAddHom p R S f) +
         (mapAddHom p U R g').comp (mapAddHom p R U f') =
-      n • AddMonoidHom.id (AdicCompletion (pAdicIdeal (A := R) p) X) -
+      n • AddMonoidHom.id (AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X) -
         (mapAddHom p T R v).comp (mapAddHom p R T u) := by
   rw [← mapAddHom_comp p R S R f g, ← mapAddHom_comp p R U R f' g', ← mapAddHom_add, hid,
     mapAddHom_sub, mapAddHom_nsmul, mapAddHom_id, mapAddHom_comp p R T R u v]
@@ -307,7 +308,7 @@ private theorem mapAddHom_underlying_comp_eq_nsmul_sub (p : ℕ) (t : T)
       g (f x) = RestrictScalars.lsmul A T P t x - v (u x)) :
     (PAdicCompletion.mapAddHom p T T (restrictScalarsUnderlyingAddHom g)).comp
         (PAdicCompletion.mapAddHom p T T (restrictScalarsUnderlyingAddHom f)) =
-      p • AddMonoidHom.id (AdicCompletion (pAdicIdeal (A := T) p) P) -
+      p • AddMonoidHom.id (AdicCompletion (DividedPowers.pAdicIdeal (A := T) p) P) -
         (PAdicCompletion.mapAddHom p S T (restrictScalarsUnderlyingAddHom v)).comp
           (PAdicCompletion.mapAddHom p T S (restrictScalarsUnderlyingAddHom u)) :=
   PAdicCompletion.mapAddHom_comp_eq_nsmul_sub p T T S _ _ _ _ _
@@ -328,7 +329,7 @@ private theorem mapAddHom_underlying_add_comp_eq_nsmul_sub (p : ℕ) (t : T)
         (PAdicCompletion.mapAddHom p T T (restrictScalarsUnderlyingAddHom f)) +
         (PAdicCompletion.mapAddHom p T T (restrictScalarsUnderlyingAddHom g')).comp
           (PAdicCompletion.mapAddHom p T T (restrictScalarsUnderlyingAddHom f')) =
-      p • AddMonoidHom.id (AdicCompletion (pAdicIdeal (A := T) p) P) -
+      p • AddMonoidHom.id (AdicCompletion (DividedPowers.pAdicIdeal (A := T) p) P) -
         (PAdicCompletion.mapAddHom p S T (restrictScalarsUnderlyingAddHom v)).comp
           (PAdicCompletion.mapAddHom p T S (restrictScalarsUnderlyingAddHom u)) :=
   PAdicCompletion.mapAddHom_add_comp_eq_nsmul_sub p T T S T _ _ _ _ _ _ _
@@ -346,7 +347,7 @@ variable (B : DividedPowerRing.{u}) (p : ℕ) (lam : (B : Type u)) [Nontrivial (
 
 /-- `D`, the `p`-adic completion of the base ring `B`. -/
 abbrev completedBaseRing : Type u :=
-  AdicCompletion (pAdicIdeal (A := (B : Type u)) p) (B : Type u)
+  AdicCompletion (DividedPowers.pAdicIdeal (A := (B : Type u)) p) (B : Type u)
 
 /-- **`D'`, the ring of [Stacks, Tag 07N1]**: the `p`-adic completion of
 `B' = B[z]⟨ξ⟩/(ξ - (z^p - λ))`, taken along `(p) ⊆ B` so that it is visibly a module over `D`.
@@ -354,12 +355,12 @@ By `Crystalline.PAdicCompletion.coe_pow_smul_top_eq` the levels are the subgroup
 whichever of `B` and `B'` the ideal is read in, so this is the `p`-adic completion of the ring
 `B'`, which is what the source's `D'` is. -/
 abbrev completedPrimeRing : Type u :=
-  AdicCompletion (pAdicIdeal (A := (B : Type u)) p) (primeRing B p lam)
+  AdicCompletion (DividedPowers.pAdicIdeal (A := (B : Type u)) p) (primeRing B p lam)
 
 /-- **The map `D ⟶ D'`**, the `p`-adic completion of the structure map `B → B'`. -/
 abbrev completedToPrimeRing :
     completedBaseRing B p →ₗ[completedBaseRing B p] completedPrimeRing B p lam :=
-  AdicCompletion.map (pAdicIdeal (A := (B : Type u)) p)
+  AdicCompletion.map (DividedPowers.pAdicIdeal (A := (B : Type u)) p)
     (Algebra.linearMap (B : Type u) (primeRing B p lam))
 
 /-- **The retraction of `D ⟶ D'`**, the `p`-adic completion of
@@ -367,7 +368,7 @@ abbrev completedToPrimeRing :
 `z^0 ξ^[0] = 1` of the free `B`-module `B'`. -/
 abbrev completedPrimeRetraction (hp : p ≠ 0) :
     completedPrimeRing B p lam →ₗ[completedBaseRing B p] completedBaseRing B p :=
-  AdicCompletion.map (pAdicIdeal (A := (B : Type u)) p) (primeRetraction B p lam hp)
+  AdicCompletion.map (DividedPowers.pAdicIdeal (A := (B : Type u)) p) (primeRetraction B p lam hp)
 
 /-- **`D ⟶ D'` is split as a map of `D`-modules**, the `p`-adic completion of
 `Crystalline.PthRootExtension.primeRetraction_comp`.  This is the step of the proof of
@@ -376,8 +377,8 @@ abbrev completedPrimeRetraction (hp : p ≠ 0) :
 linear maps, so the uncompleted retraction completes to a retraction. -/
 theorem completedPrimeRetraction_comp_completedToPrimeRing (hp : p ≠ 0) :
     (completedPrimeRetraction B p lam hp) ∘ₗ (completedToPrimeRing B p lam) = LinearMap.id := by
-  change (AdicCompletion.map (pAdicIdeal (A := (B : Type u)) p) (primeRetraction B p lam hp)) ∘ₗ
-      (AdicCompletion.map (pAdicIdeal (A := (B : Type u)) p)
+  change (AdicCompletion.map (DividedPowers.pAdicIdeal (A := (B : Type u)) p) (primeRetraction B p lam hp)) ∘ₗ
+      (AdicCompletion.map (DividedPowers.pAdicIdeal (A := (B : Type u)) p)
         (Algebra.linearMap (B : Type u) (primeRing B p lam))) = LinearMap.id
   rw [AdicCompletion.map_comp, primeRetraction_comp, AdicCompletion.map_id]
 
@@ -409,12 +410,12 @@ abbrev primeDeRhamTerm (q : ℕ) : Type (max u w) :=
 /-- **The degree-`q` term of the `p`-adically completed de Rham complex of the base**, the
 completion of `M ⊗_B Ω^q_{B/A,γ}` along `(p) ⊆ B`. -/
 abbrev completedBaseDeRhamTerm (q : ℕ) : Type (max u w) :=
-  AdicCompletion (pAdicIdeal (A := (B : Type u)) p) (baseDeRhamTerm A B M q)
+  AdicCompletion (DividedPowers.pAdicIdeal (A := (B : Type u)) p) (baseDeRhamTerm A B M q)
 
 /-- **The degree-`q` term of the `p`-adically completed de Rham complex of the extension**, the
 completion of `M' ⊗_{B'} Ω^q_{B'/A,γ'}` along `(p) ⊆ B'`. -/
 abbrev completedPrimeDeRhamTerm (q : ℕ) : Type (max u w) :=
-  AdicCompletion (pAdicIdeal (A := primeRing B p lam) p) (primeDeRhamTerm A B p lam hp M q)
+  AdicCompletion (DividedPowers.pAdicIdeal (A := primeRing B p lam) p) (primeDeRhamTerm A B p lam hp M q)
 
 /-- The differential of the de Rham complex of the base in degree `q`, the extension of `∇` to
 `M ⊗_B ⋀^q Ω¹_{B/A,γ}` of [Stacks, Tag 07I0], read as an additive map. -/
@@ -505,7 +506,7 @@ theorem exists_completedHomotopyInverse_pthRootExtension_dividedPowerDifferentia
     (B : DividedPowerRing.{u}) (p : ℕ) (lam : (B : Type u)) (hp : p ≠ 0)
     [Algebra A (B : Type u)]
     [Nontrivial (XiAlg B)] [Fact p.Prime]
-    [Algebra (IntegersAtPrime p) (B : Type u)]
+    [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)]
     [AddCommGroup M] [Module (B : Type u) M]
     (S : SourceDeRham A (B : Type u))
     (S' : SourceDeRham A (primeRing B p lam))
@@ -592,3 +593,4 @@ theorem exists_completedHomotopyInverse_pthRootExtension_dividedPowerDifferentia
 end Crystalline
 
 end
+end Stacks

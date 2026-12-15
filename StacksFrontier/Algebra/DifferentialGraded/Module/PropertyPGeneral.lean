@@ -34,10 +34,11 @@ universes.
 * [Stacks Project, Tag 09KP](https://stacks.math.columbia.edu/tag/09KP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 namespace DifferentialGradedModule.General
 
@@ -435,3 +436,4 @@ theorem exists_propertyP_resolution (A : DifferentialGradedAlgebra.{u, v} R)
 end DifferentialGradedModule.General
 
 end
+end Stacks

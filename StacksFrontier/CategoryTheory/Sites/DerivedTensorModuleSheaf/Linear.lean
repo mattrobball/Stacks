@@ -51,20 +51,20 @@ variable [UnivLE.{max u v, w}]
 /-- Scalars act on a sheaf of `Λ`-modules through the unit sheaf. -/
 theorem smul_id_eq_leftUnitor (a : Λ) (X : Sheaf J (ModuleCat.{w} Λ)) :
     a • 𝟙 X = (λ_ X).inv ≫ ((a • 𝟙 (𝟙_ (Sheaf J (ModuleCat.{w} Λ)))) ▷ X) ≫ (λ_ X).hom :=
-  MonoidalCategory.smul_id_eq_leftUnitor_of_iso
+  CategoryTheory.MonoidalCategory.smul_id_eq_leftUnitor_of_iso
     (asIso ((sheafificationAdjunction J _).counit.app X)) a
-    (MonoidalCategory.smul_id_eq_leftUnitor_map (presheafToSheaf J (ModuleCat.{w} Λ)) a X.obj
+    (CategoryTheory.MonoidalCategory.smul_id_eq_leftUnitor_map (presheafToSheaf J (ModuleCat.{w} Λ)) a X.obj
       (presheaf_smul_id_eq_leftUnitor a X.obj))
 
 /-- **The tensor product of sheaves of `Λ`-modules is `Λ`-linear in its left variable.** -/
 theorem smul_id_whiskerRight (a : Λ) (X Y : Sheaf J (ModuleCat.{w} Λ)) :
     (a • 𝟙 X) ▷ Y = a • 𝟙 (X ⊗ Y) :=
-  MonoidalCategory.smul_id_whiskerRight_of_forall Λ smul_id_eq_leftUnitor a X Y
+  CategoryTheory.MonoidalCategory.smul_id_whiskerRight_of_forall Λ smul_id_eq_leftUnitor a X Y
 
 /-- **The tensor product of sheaves of `Λ`-modules is `Λ`-linear in its right variable.** -/
 theorem whiskerLeft_smul_id (a : Λ) (X Y : Sheaf J (ModuleCat.{w} Λ)) :
     X ◁ (a • 𝟙 Y) = a • 𝟙 (X ⊗ Y) :=
-  MonoidalCategory.whiskerLeft_smul_id_of_forall smul_id_eq_leftUnitor a X Y
+  CategoryTheory.MonoidalCategory.whiskerLeft_smul_id_of_forall smul_id_eq_leftUnitor a X Y
 
 /-- **The monoidal category of sheaves of `Λ`-modules is `Λ`-linear**: whiskering commutes with
 multiplication by scalars, as multiplication by `a` on a morphism factors through `a • 𝟙`. -/

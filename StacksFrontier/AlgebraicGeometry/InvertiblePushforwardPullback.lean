@@ -34,31 +34,33 @@ invertible modules, and the pullback `Pic(Y) ⟶ Pic(X)` is injective.
 * [Stacks Project, Tag 0H78](https://stacks.math.columbia.edu/tag/0H78)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- Let `φ : 𝒜 ⟶ ℬ` be a morphism of `𝒪_Y`-modules and `f : Z ⟶ Y` an open immersion. Suppose every
 point of `Z` lies over an open `K ⊆ f(Z)` carrying a section `a` of `𝒜` such that, over every open
 `W ⊆ K`, both `c ↦ c • a|_W` and `c ↦ c • φ(a)|_W` are bijections out of `𝒪_Y(W)`. Then the
 restriction of `φ` to `Z` is an isomorphism. -/
-public theorem isIso_restrictFunctor_map_of_bijective_smul {Y Z : Scheme.{u}} (f : Z ⟶ Y)
-    [IsOpenImmersion f] {A B : Y.Modules} (φ : A ⟶ B)
+public theorem isIso_restrictFunctor_map_of_bijective_smul {Y Z : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion f] {A B : Y.Modules} (φ : A ⟶ B)
     (h : ∀ z : Z, ∃ (K : Y.Opens) (_ : f.base z ∈ K) (_ : K ≤ f.opensRange) (a : Γ(A, K)),
       ∀ (W : Y.Opens) (hW : W ≤ K),
         Function.Bijective (fun c : Γ(Y, W) => c • A.presheaf.map (homOfLE hW).op a) ∧
         Function.Bijective (fun c : Γ(Y, W) => c • B.presheaf.map (homOfLE hW).op (φ.app K a))) :
-    IsIso ((restrictFunctor f).map φ) := by
+    IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).map φ) := by
   choose K hzK hKf a ha using h
   refine isIso_of_isIso_restrictFunctor_map _ (fun z => (f ⁻¹ᵁ K z).ι)
     (fun z => ⟨z, ⟨z, hzK z⟩, rfl⟩) fun z => ?_
   set g := (f ⁻¹ᵁ K z).ι
-  have key : IsIso ((restrictFunctor (g ≫ f)).map φ) := by
-    rw [Hom.isIso_iff_isIso_app]
+  have key : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (g ≫ f)).map φ) := by
+    rw [AlgebraicGeometry.Scheme.Modules.Hom.isIso_iff_isIso_app]
     intro U
     have hW : (g ≫ f) ''ᵁ U ≤ K z := by
       rintro _ ⟨w, -, rfl⟩
@@ -70,29 +72,29 @@ public theorem isIso_restrictFunctor_map_of_bijective_smul {Y Z : Scheme.{u}} (f
     convert hq using 1
     funext c
     change φ.app _ (c • A.presheaf.map (homOfLE hW).op (a z)) = _
-    rw [Hom.app_smul]
+    rw [AlgebraicGeometry.Scheme.Modules.Hom.app_smul]
     congr 1
     exact PresheafOfModules.naturality_apply φ.val (homOfLE hW).op (a z)
-  exact (NatIso.isIso_map_iff (restrictFunctorComp g f) φ).mp key
+  exact (NatIso.isIso_map_iff (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp g f) φ).mp key
 
 /-- Let `φ : 𝒜 ⟶ ℬ` be a morphism of `𝒪_Y`-modules. Suppose every point of `Y` lies in an open `K`
 carrying a section `a` of `𝒜` such that, over every open `W ⊆ K`, both `c ↦ c • a|_W` and
 `c ↦ c • φ(a)|_W` are bijections out of `𝒪_Y(W)`. Then `φ` is an isomorphism. -/
-public theorem isIso_of_bijective_smul {Y : Scheme.{u}} {A B : Y.Modules} (φ : A ⟶ B)
+public theorem isIso_of_bijective_smul {Y : AlgebraicGeometry.Scheme.{u}} {A B : Y.Modules} (φ : A ⟶ B)
     (h : ∀ y : Y, ∃ (K : Y.Opens) (_ : y ∈ K) (a : Γ(A, K)),
       ∀ (W : Y.Opens) (hW : W ≤ K),
         Function.Bijective (fun c : Γ(Y, W) => c • A.presheaf.map (homOfLE hW).op a) ∧
         Function.Bijective (fun c : Γ(Y, W) => c • B.presheaf.map (homOfLE hW).op (φ.app K a))) :
     IsIso φ := by
-  have key : IsIso ((restrictFunctor (𝟙 Y)).map φ) :=
+  have key : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (𝟙 Y)).map φ) :=
     isIso_restrictFunctor_map_of_bijective_smul (𝟙 Y) φ fun y => by
       obtain ⟨K, hy, a, ha⟩ := h y
       exact ⟨K, hy, fun x _ => ⟨x, rfl⟩, a, ha⟩
-  exact (NatIso.isIso_map_iff restrictFunctorId φ).mp key
+  exact (NatIso.isIso_map_iff AlgebraicGeometry.Scheme.Modules.restrictFunctorId φ).mp key
 
 /-- A local section generating the sections over every smaller open does not vanish at any point
 of its domain. -/
-theorem germ_notMem_maximalSmul_of_bijective_smul {Y : Scheme.{u}} (A : Y.Modules)
+theorem germ_notMem_maximalSmul_of_bijective_smul {Y : AlgebraicGeometry.Scheme.{u}} (A : Y.Modules)
     [Stacks.Ample.IsInvertibleModule Y A] {K : Y.Opens} (a : Γ(A, K))
     (ha : ∀ (W : Y.Opens) (hW : W ≤ K),
       Function.Bijective (fun c : Γ(Y, W) => c • A.presheaf.map (homOfLE hW).op a))
@@ -104,7 +106,7 @@ theorem germ_notMem_maximalSmul_of_bijective_smul {Y : Scheme.{u}} (A : Y.Module
 
 /-- An invertible `𝒪_S`-module is invertible as a sheaf of modules on the underlying ringed
 space. -/
-private theorem isInvertible_of_isInvertibleModule {S : Scheme.{u}} (M : S.Modules)
+private theorem isInvertible_of_isInvertibleModule {S : AlgebraicGeometry.Scheme.{u}} (M : S.Modules)
     [Stacks.Ample.IsInvertibleModule S M] :
     Stacks.SheafOfModules.IsInvertible S.toRingedSpace.presheaf
       (structureSheafRing S.toRingedSpace).property M :=
@@ -112,9 +114,9 @@ private theorem isInvertible_of_isInvertibleModule {S : Scheme.{u}} (M : S.Modul
 
 /-- The unit of `f^* ⊣ f_*` is an isomorphism at an invertible module when `𝒪_Y ⟶ f_* 𝒪_X` is
 an isomorphism. -/
-public theorem isIso_unit_app_of_isIso_c {X Y : Scheme.{u}} (b : X ⟶ Y) [IsIso b.c]
+public theorem isIso_unit_app_of_isIso_c {X Y : AlgebraicGeometry.Scheme.{u}} (b : X ⟶ Y) [IsIso b.c]
     (A : Y.Modules) [Stacks.Ample.IsInvertibleModule Y A] :
-    IsIso ((pullbackPushforwardAdjunction b).unit.app A) := by
+    IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction b).unit.app A) := by
   refine isIso_of_bijective_smul _ fun y => ?_
   obtain ⟨K, hy, a, ha⟩ :=
     @Stacks.SheafOfModules.exists_bijective_smul_of_isInvertible Y.toRingedSpace _ A
@@ -141,25 +143,25 @@ public theorem isIso_unit_app_of_isIso_c {X Y : Scheme.{u}} (b : X ⟶ Y) [IsIso
 
 /-- Global sections of an invertible module pull back bijectively along a morphism with
 `𝒪_Y ≅ f_* 𝒪_X`. -/
-public theorem bijective_pullbackGlobalSection_of_isIso_c {X Y : Scheme.{u}} (b : X ⟶ Y)
+public theorem bijective_pullbackGlobalSection_of_isIso_c {X Y : AlgebraicGeometry.Scheme.{u}} (b : X ⟶ Y)
     [IsIso b.c] (A : Y.Modules) [Stacks.Ample.IsInvertibleModule Y A] :
     Function.Bijective (Stacks.NonvanishingPullback.pullbackGlobalSection b A) := by
   have := isIso_unit_app_of_isIso_c b A
-  have h : IsIso (((pullbackPushforwardAdjunction b).unit.app A).app ⊤) := inferInstance
+  have h : IsIso (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction b).unit.app A).app ⊤) := inferInstance
   exact (ConcreteCategory.isIso_iff_bijective _).mp h
 
 /-- Pullback along a morphism with `𝒪_Y ≅ f_* 𝒪_X` reflects isomorphy of invertible modules. -/
-public theorem nonempty_iso_of_pullback_iso_of_isIso_c {X Y : Scheme.{u}} (b : X ⟶ Y)
+public theorem nonempty_iso_of_pullback_iso_of_isIso_c {X Y : AlgebraicGeometry.Scheme.{u}} (b : X ⟶ Y)
     [IsIso b.c] {A A' : Y.Modules} [Stacks.Ample.IsInvertibleModule Y A]
     [Stacks.Ample.IsInvertibleModule Y A']
-    (e : (pullback b).obj A ≅ (pullback b).obj A') : Nonempty (A ≅ A') :=
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback b).obj A ≅ (AlgebraicGeometry.Scheme.Modules.pullback b).obj A') : Nonempty (A ≅ A') :=
   have := isIso_unit_app_of_isIso_c b A
   have := isIso_unit_app_of_isIso_c b A'
-  ⟨asIso ((pullbackPushforwardAdjunction b).unit.app A) ≪≫ (pushforward b).mapIso e ≪≫
-    (asIso ((pullbackPushforwardAdjunction b).unit.app A')).symm⟩
+  ⟨asIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction b).unit.app A) ≪≫ (AlgebraicGeometry.Scheme.Modules.pushforward b).mapIso e ≪≫
+    (asIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction b).unit.app A')).symm⟩
 
 /-- The pullback on Picard groups is injective along a morphism with `𝒪_Y ≅ f_* 𝒪_X`. -/
-public theorem injective_schemePullbackClass_of_isIso_c {X Y : Scheme.{u}} (b : X ⟶ Y)
+public theorem injective_schemePullbackClass_of_isIso_c {X Y : AlgebraicGeometry.Scheme.{u}} (b : X ⟶ Y)
     [IsIso b.c] : Function.Injective (Stacks.Picard.schemePullbackClass b) := by
   intro x y hxy
   rw [← Stacks.Picard.classOf_picardRepresentative _ x,
@@ -183,3 +185,4 @@ public theorem injective_schemePullbackClass_of_isIso_c {X Y : Scheme.{u}} (b : 
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

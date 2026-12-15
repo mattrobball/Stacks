@@ -25,13 +25,15 @@ other is.
 * `CategoryTheory.PullbackInternalHom.isIso_leftTensorHomDiagonal_transport`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.PullbackInternalHom
+open scoped _root_.CategoryTheory
 
 open Opposite
 
-variable {C D : Type*} {instC : Category C} {instD : Category D}
+variable {C D : Type*} {instC : CategoryTheory.Category C} {instD : CategoryTheory.Category D}
 
 section Natural
 
@@ -42,8 +44,8 @@ variable {TC : C ⥤ C ⥤ C} {TD : D ⥤ D ⥤ D}
 /-- **The compatibility of `μ` with the associators passes along an isomorphism of functors**
 `π : F ≅ F'`, for the comparison `μ'` of `F'` obtained by conjugating `μ` with `π`. -/
 theorem assoc_of_natIso {F F' : C ⥤ D} (π : F ≅ F')
-    (μ : Functor.uncurry.obj TC ⋙ F ≅ F.prod F ⋙ Functor.uncurry.obj TD)
-    (μ' : Functor.uncurry.obj TC ⋙ F' ≅ F'.prod F' ⋙ Functor.uncurry.obj TD)
+    (μ : CategoryTheory.Functor.uncurry.obj TC ⋙ F ≅ F.prod F ⋙ CategoryTheory.Functor.uncurry.obj TD)
+    (μ' : CategoryTheory.Functor.uncurry.obj TC ⋙ F' ≅ F'.prod F' ⋙ CategoryTheory.Functor.uncurry.obj TD)
     (hμ' : ∀ A B : C, μ'.hom.app (A, B) = π.inv.app ((TC.obj A).obj B) ≫ μ.hom.app (A, B) ≫
       (TD.map (π.hom.app A)).app (F.obj B) ≫ (TD.obj (F'.obj A)).map (π.hom.app B))
     (hαD : ∀ {A A' B B' E E' : D} (a : A ⟶ A') (b : B ⟶ B') (e : E ⟶ E'),
@@ -62,26 +64,26 @@ theorem assoc_of_natIso {F F' : C ⥤ D} (π : F ≅ F')
         (αD (F'.obj A) (F'.obj B) (F'.obj E)).hom := by
   have e1 : F'.map (αC A B E).hom =
       π.inv.app _ ≫ F.map (αC A B E).hom ≫ π.hom.app _ := by
-    rw [π.hom.naturality, Iso.inv_hom_id_app_assoc]
+    rw [π.hom.naturality, CategoryTheory.Iso.inv_hom_id_app_assoc]
   have nαD := hαD (π.hom.app A) (π.hom.app B) (π.hom.app E)
-  simp only [Functor.map_comp, NatTrans.comp_app] at nαD
-  simp only [hμ', e1, Functor.map_comp, NatTrans.comp_app, Category.assoc,
-    Iso.hom_inv_id_app_assoc]
+  simp only [CategoryTheory.Functor.map_comp, CategoryTheory.NatTrans.comp_app] at nαD
+  simp only [hμ', e1, CategoryTheory.Functor.map_comp, CategoryTheory.NatTrans.comp_app, CategoryTheory.Category.assoc,
+    CategoryTheory.Iso.hom_inv_id_app_assoc]
   have c : ∀ (Y : D) (W : C), (TD.obj Y).map (π.hom.app W) ≫ (TD.obj Y).map (π.inv.app W) =
-      𝟙 _ := fun Y W => by simp [← Functor.map_comp]
+      𝟙 _ := fun Y W => by simp [← CategoryTheory.Functor.map_comp]
   simp only [reassoc_of% c]
   have key : ∀ {W W' : D} (x : W ⟶ W') {Z Z' : D} (z : Z ⟶ Z'),
       (TD.obj W).map z ≫ (TD.map x).app Z' = (TD.map x).app Z ≫ (TD.obj W').map z :=
     fun x _ _ z => (TD.map x).naturality z
   have c2 : ∀ (W : C) (Z : D), (TD.map (π.hom.app W)).app Z ≫ (TD.map (π.inv.app W)).app Z =
-      𝟙 _ := fun W Z => by simp [← NatTrans.comp_app, ← Functor.map_comp]
+      𝟙 _ := fun W Z => by simp [← CategoryTheory.NatTrans.comp_app, ← CategoryTheory.Functor.map_comp]
   have nA' : (TD.map (π.hom.app A)).app (F.obj ((TC.obj B).obj E)) ≫
       (TD.obj (F'.obj A)).map (μ.hom.app (B, E)) =
       (TD.obj (F.obj A)).map (μ.hom.app (B, E)) ≫
         (TD.map (π.hom.app A)).app ((TD.obj (F.obj B)).obj (F.obj E)) :=
     ((TD.map (π.hom.app A)).naturality (μ.hom.app (B, E))).symm
   rw [reassoc_of% nA', reassoc_of% h, ← nαD]
-  simp only [reassoc_of% key, reassoc_of% c2, Category.assoc]
+  simp only [reassoc_of% key, reassoc_of% c2, CategoryTheory.Category.assoc]
   rfl
 
 end Natural
@@ -89,7 +91,7 @@ end Natural
 section Transport
 
 variable (e : C ≌ D) (TC : C ⥤ C ⥤ C) (TD : D ⥤ D ⥤ D)
-  (μ : Functor.uncurry.obj TC ⋙ e.functor ≅ e.functor.prod e.functor ⋙ Functor.uncurry.obj TD)
+  (μ : CategoryTheory.Functor.uncurry.obj TC ⋙ e.functor ≅ e.functor.prod e.functor ⋙ CategoryTheory.Functor.uncurry.obj TD)
   (HD : Dᵒᵖ ⥤ D ⥤ D) (adjD : ∀ P : D, TD.flip.obj P ⊣ HD.obj (op P))
 
 /-- **The bijection of the transported adjunction.** Transporting `- ⊗ e M ⊣ H_D(e M, -)` along
@@ -108,10 +110,10 @@ theorem transportAdjunction_homEquiv_symm (M : C)
           (e.functor.map g ≫
             e.counit.app ((HD.obj (op (e.functor.obj M))).obj (e.functor.obj Z)))) ≫
           e.unitInv.app Z := by
-  rw [Adjunction.homEquiv_ofNatIsoLeft_symm_apply, Adjunction.comp_homEquiv,
-    Adjunction.comp_homEquiv]
-  simp only [Equiv.symm_trans_apply, Adjunction.homEquiv_counit, Iso.symm_inv, hρ,
-    Equivalence.toAdjunction_counit, Functor.map_comp, Category.assoc]
+  rw [CategoryTheory.Adjunction.homEquiv_ofNatIsoLeft_symm_apply, CategoryTheory.Adjunction.comp_homEquiv,
+    CategoryTheory.Adjunction.comp_homEquiv]
+  simp only [Equiv.symm_trans_apply, CategoryTheory.Adjunction.homEquiv_counit, CategoryTheory.Iso.symm_inv, hρ,
+    CategoryTheory.Equivalence.toAdjunction_counit, CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
   rfl
 
 /-- **The tensor–Hom diagonal of `C` is the transported diagonal of `D`.** Let
@@ -122,8 +124,8 @@ variable. Then the diagonal `P ⊗ H_C(M, K) ⟶ H_C(M, P ⊗ K)` built from `α
 the middle map being the diagonal of `D` built from `α_D`. -/
 theorem leftTensorHomDiagonal_transport
     (adjC : ∀ P : C, TC.flip.obj P ⊣ (e.functor.op ⋙ HD ⋙
-      (Functor.whiskeringLeft _ _ _).obj e.functor ⋙
-        (Functor.whiskeringRight _ _ _).obj e.inverse).obj (op P))
+      (CategoryTheory.Functor.whiskeringLeft _ _ _).obj e.functor ⋙
+        (CategoryTheory.Functor.whiskeringRight _ _ _).obj e.inverse).obj (op P))
     (hφ : ∀ (M A Z : C)
       (g : A ⟶ e.inverse.obj ((HD.obj (op (e.functor.obj M))).obj (e.functor.obj Z))),
       ((adjC M).homEquiv A Z).symm g =
@@ -142,8 +144,8 @@ theorem leftTensorHomDiagonal_transport
       (TD.map ((TD.obj A).map b)).app E ≫ (αD A B' E).hom =
         (αD A B E).hom ≫ (TD.obj A).map ((TD.map b).app E))
     (P M K : C) :
-    leftTensorHomDiagonal TC (e.functor.op ⋙ HD ⋙ (Functor.whiskeringLeft _ _ _).obj e.functor ⋙
-        (Functor.whiskeringRight _ _ _).obj e.inverse) adjC αC P M K =
+    leftTensorHomDiagonal TC (e.functor.op ⋙ HD ⋙ (CategoryTheory.Functor.whiskeringLeft _ _ _).obj e.functor ⋙
+        (CategoryTheory.Functor.whiskeringRight _ _ _).obj e.inverse) adjC αC P M K =
       e.unit.app ((TC.obj P).obj
           (e.inverse.obj ((HD.obj (op (e.functor.obj M))).obj (e.functor.obj K)))) ≫ e.inverse.map
         (μ.hom.app (P, e.inverse.obj ((HD.obj (op (e.functor.obj M))).obj (e.functor.obj K))) ≫
@@ -154,39 +156,39 @@ theorem leftTensorHomDiagonal_transport
           (HD.obj (op (e.functor.obj M))).map (μ.inv.app (P, K))) := by
   apply ((adjC M).homEquiv _ _).symm.injective
   have hε : (adjC M).counit.app K = ((adjC M).homEquiv _ _).symm (𝟙 _) := by
-    simp [Adjunction.homEquiv_counit]
+    simp [CategoryTheory.Adjunction.homEquiv_counit]
   rw [leftTensorHomDiagonal, Equiv.symm_apply_apply, hε, hφ, hφ]
   apply e.functor.map_injective
   have h2 : ∀ {W W' : C} (Z : e.functor.obj W ⟶ e.functor.obj W'),
       e.functor.map (e.unit.app W ≫ e.inverse.map Z ≫ e.unitInv.app W') = Z := by
     intro W W' Z
-    simp [Equivalence.fun_inv_map]
+    simp [CategoryTheory.Equivalence.fun_inv_map]
   have hX : ∀ {W : C} {Y : D} (X : e.functor.obj W ⟶ Y),
       e.functor.map (e.unit.app W ≫ e.inverse.map X) ≫ e.counit.app Y = X := by
     intro W Y X
-    simp [Equivalence.fun_inv_map]
+    simp [CategoryTheory.Equivalence.fun_inv_map]
   have hμP : ∀ {W W' : C} (w : W ⟶ W'), e.functor.map ((TC.obj P).map w) =
       μ.hom.app (P, W) ≫ (TD.obj (e.functor.obj P)).map (e.functor.map w) ≫ μ.inv.app (P, W') := by
     intro W W' w
-    rw [← cancel_mono (μ.hom.app (P, W')), Category.assoc, Category.assoc, Iso.inv_hom_id_app]
+    rw [← CategoryTheory.cancel_mono (μ.hom.app (P, W')), CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, CategoryTheory.Iso.inv_hom_id_app]
     simpa using μ.hom.naturality ((𝟙 P, w) : ((P, W) : C × C) ⟶ (P, W'))
-  rw [h2, Functor.map_comp, hμP, h2]
-  simp only [Functor.uncurry_obj_obj, Functor.prod_obj, Functor.comp_obj]
+  rw [h2, CategoryTheory.Functor.map_comp, hμP, h2]
+  simp only [CategoryTheory.Functor.uncurry_obj_obj, CategoryTheory.Functor.prod_obj, CategoryTheory.Functor.comp_obj]
   rw [hX]
-  simp only [leftTensorHomDiagonal, CategoryTheory.Functor.map_id, Category.id_comp,
-    Adjunction.homEquiv_counit]
-  simp only [Functor.map_comp, Category.assoc, Adjunction.counit_naturality]
+  simp only [leftTensorHomDiagonal, CategoryTheory.Functor.map_id, CategoryTheory.Category.id_comp,
+    CategoryTheory.Adjunction.homEquiv_counit]
+  simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc, CategoryTheory.Adjunction.counit_naturality]
   rw [reassoc_of% (hassoc P _ M)]
   have hm := hαD (e.functor.obj P)
     (e.counit.app ((HD.obj (op (e.functor.obj M))).obj (e.functor.obj K))) (e.functor.obj M)
-  simp only [Functor.flip_obj_map] at hm ⊢
+  simp only [CategoryTheory.Functor.flip_obj_map] at hm ⊢
   have l0 := ((adjD (e.functor.obj M)).homEquiv _ _).symm_apply_apply
     ((αD (e.functor.obj P) ((HD.obj (op (e.functor.obj M))).obj (e.functor.obj K))
       (e.functor.obj M)).hom ≫
       (TD.obj (e.functor.obj P)).map ((adjD (e.functor.obj M)).counit.app (e.functor.obj K)))
-  simp only [Adjunction.homEquiv_counit, Functor.flip_obj_map] at l0
+  simp only [CategoryTheory.Adjunction.homEquiv_counit, CategoryTheory.Functor.flip_obj_map] at l0
   rw [reassoc_of% l0, reassoc_of% hm]
-  simp only [Category.assoc]
+  simp only [CategoryTheory.Category.assoc]
   rfl
 
 /-- **The tensor–Hom diagonal of `C` is invertible as soon as the diagonal of `D` is**, at the
@@ -194,8 +196,8 @@ images of the three objects, for the adjunction on `C` transported from `D` alon
 `ρ : - ⊗ P ≅ e⁻¹(e(-) ⊗ e P)`; see `leftTensorHomDiagonal_transport`. -/
 theorem isIso_leftTensorHomDiagonal_transport
     (adjC : ∀ P : C, TC.flip.obj P ⊣ (e.functor.op ⋙ HD ⋙
-      (Functor.whiskeringLeft _ _ _).obj e.functor ⋙
-        (Functor.whiskeringRight _ _ _).obj e.inverse).obj (op P))
+      (CategoryTheory.Functor.whiskeringLeft _ _ _).obj e.functor ⋙
+        (CategoryTheory.Functor.whiskeringRight _ _ _).obj e.inverse).obj (op P))
     (ρ : ∀ P : C, TC.flip.obj P ≅ e.functor ⋙ TD.flip.obj (e.functor.obj P) ⋙ e.inverse)
     (hρ : ∀ P A : C, (ρ P).hom.app A =
       e.unit.app ((TC.obj A).obj P) ≫ e.inverse.map (μ.hom.app (A, P)))
@@ -212,11 +214,11 @@ theorem isIso_leftTensorHomDiagonal_transport
       (TD.map ((TD.obj A).map b)).app E ≫ (αD A B' E).hom =
         (αD A B E).hom ≫ (TD.obj A).map ((TD.map b).app E))
     (P M K : C)
-    (h : IsIso (leftTensorHomDiagonal TD HD adjD αD (e.functor.obj P) (e.functor.obj M)
+    (h : CategoryTheory.IsIso (leftTensorHomDiagonal TD HD adjD αD (e.functor.obj P) (e.functor.obj M)
       (e.functor.obj K))) :
-    IsIso (leftTensorHomDiagonal TC (e.functor.op ⋙ HD ⋙
-      (Functor.whiskeringLeft _ _ _).obj e.functor ⋙
-        (Functor.whiskeringRight _ _ _).obj e.inverse) adjC αC P M K) := by
+    CategoryTheory.IsIso (leftTensorHomDiagonal TC (e.functor.op ⋙ HD ⋙
+      (CategoryTheory.Functor.whiskeringLeft _ _ _).obj e.functor ⋙
+        (CategoryTheory.Functor.whiskeringRight _ _ _).obj e.inverse) adjC αC P M K) := by
   have hφ : ∀ (M A Z : C)
       (g : A ⟶ e.inverse.obj ((HD.obj (op (e.functor.obj M))).obj (e.functor.obj Z))),
       ((adjC M).homEquiv A Z).symm g =
@@ -235,3 +237,4 @@ end Transport
 end CategoryTheory.PullbackInternalHom
 
 end
+end Stacks

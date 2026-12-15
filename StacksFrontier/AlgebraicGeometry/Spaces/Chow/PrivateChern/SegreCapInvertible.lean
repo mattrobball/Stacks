@@ -26,13 +26,15 @@ This is the case `ℱ = 0` of the relation `t_{n+1}(ℰ) = t_{n+1}(ℱ) + t_n(�
 * [Stacks Project, Tag 0ES8](https://stacks.math.columbia.edu/tag/0ES8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
@@ -75,3 +77,4 @@ theorem segreCapOfModule_succ_of_isInvertibleModule
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

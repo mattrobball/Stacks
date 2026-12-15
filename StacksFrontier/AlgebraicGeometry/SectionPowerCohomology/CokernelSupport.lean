@@ -74,19 +74,19 @@ public theorem bijective_twistHom_app (s : L.sections) (F : X.Modules) (n : ℕ)
     (hW : W ≤ nonvanishingOpen L s) :
     Function.Bijective fun t : F.val.obj (op W) => (twistHom X L s F n).val.app (op W) t := by
   have hsheafObj : IsInvertible (SheafedSpace.sheaf X.toRingedSpace).obj
-      (_root_.structureSheaf X.toRingedSpace.sheaf).property L := ‹_›
+      (structureSheaf X.toRingedSpace.sheaf).property L := ‹_›
   have : AlgebraicGeometry.SheafOfModules.IsInvertible
       (SheafedSpace.sheaf X.toRingedSpace).obj
-      (_root_.structureSheaf X.toRingedSpace.sheaf).property L :=
+      (structureSheaf X.toRingedSpace.sheaf).property L :=
     IsInvertible.toAlgebraicGeometry _ _ L hsheafObj
   have : (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, u, u}
       ⟨(SheafedSpace.sheaf X.toRingedSpace).obj,
         Presheaf.isSheaf_of_isSheaf_comp _ ((SheafedSpace.sheaf X.toRingedSpace).obj)
           (forget₂ CommRingCat RingCat)
-          ((_root_.structureSheaf X.toRingedSpace.sheaf).property)⟩).flip.obj (L))).IsEquivalence :=
+          ((structureSheaf X.toRingedSpace.sheaf).property)⟩).flip.obj (L))).IsEquivalence :=
     TensorPower.isEquivalence_tensorRightFunctor
       (SheafedSpace.sheaf X.toRingedSpace).obj
-      (_root_.structureSheaf X.toRingedSpace.sheaf).property L
+      (structureSheaf X.toRingedSpace.sheaf).property L
   exact Stacks.InverseSection.bijective_sectionPowerAction_app X.toRingedSpace L s
     (Stacks.Cohomology.Untwisting.nonvanishingOpen_eq_trivialize X L s ▸ hW) F n
 
@@ -95,7 +95,7 @@ public theorem bijective_twistHom_app (s : L.sections) (F : X.Modules) (n : ℕ)
 `AlgebraicGeometry.supp_cokernel_subset` applies with the complement of `X_s` as the ambient
 closed set. -/
 public theorem supp_cokernel_twistHom_subset_compl (s : L.sections) (F : X.Modules) (n : ℕ) :
-    _root_.SheafOfModules.supp (cokernel (twistHom X L s F n)) ⊆
+    supp (cokernel (twistHom X L s F n)) ⊆
       (↑(nonvanishingOpen L s) : Set X)ᶜ :=
   AlgebraicGeometry.supp_cokernel_subset X (twistHom X L s F n)
     ((↑(nonvanishingOpen L s) : Set X)ᶜ) fun _ hx =>

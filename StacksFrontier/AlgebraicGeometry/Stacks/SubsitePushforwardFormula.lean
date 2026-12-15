@@ -94,9 +94,10 @@ universes, inferring it costs more than the typeclass budget allows.
 * [Stacks Project, Tag 07AU](https://stacks.math.columbia.edu/tag/07AU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.SubsitePushforward
 
@@ -126,7 +127,7 @@ lemma subsiteFunctor_comp_ι (f : 𝒳 ⥤ 𝒴) (P : ObjectProperty 𝒳) {Q : 
 section TwoFibreProduct
 
 variable (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴) (P : ObjectProperty 𝒳)
-  (c : p𝒴.ChoiceOfPullbacks) {Q : ObjectProperty 𝒴} (y : Q.FullSubcategory)
+  (c : (Functor.ChoiceOfPullbacks p𝒴)) {Q : ObjectProperty 𝒴} (y : Q.FullSubcategory)
 
 /-- The 2-fibre product `V ×_{y, 𝒴} 𝒳`, where `V` is the object of the base that `y` lies over
 and `y` is represented by the chosen pullbacks of the ambient `p𝒴`. -/
@@ -314,7 +315,7 @@ enter the identification. -/
 @[stacks 07AU]
 def subsitePushforwardSectionsEquiv (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴) (P : ObjectProperty 𝒳)
     {Q : ObjectProperty 𝒴} (hPQ : ∀ x : P.FullSubcategory, Q (f.obj x.obj))
-    (h𝒴 : p𝒴.IsFiberedInGroupoids) (hf : f ⋙ p𝒴 = p𝒳) (c : p𝒴.ChoiceOfPullbacks)
+    (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) (hf : f ⋙ p𝒴 = p𝒳) (c : (Functor.ChoiceOfPullbacks p𝒴))
     (y : Q.FullSubcategory) (ℋ : (P.FullSubcategory)ᵒᵖ ⥤ Type w)
     [∀ G : (P.FullSubcategory)ᵒᵖ ⥤ Type w,
       (subsiteFunctor f P hPQ).op.HasPointwiseRightKanExtension G]
@@ -333,10 +334,11 @@ def subsitePushforwardSectionsEquiv (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ �
 end CategoryTheory.SubsitePushforward
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w a
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The chosen pullbacks of an algebraic stack, supplied by its fibred-category structure. They
 represent an object of the stack by a 1-morphism out of a slice of the base, which is what the
@@ -344,9 +346,9 @@ pushforward formula of **Stacks 06W6** needs. These are the pullbacks of the *am
 lisse-étale and flat-fppf subsites are not stable under arbitrary morphisms of schemes, and no
 such stability is used below. -/
 def ambientChoiceOfPullbacks (𝒴 : Stack.AlgebraicStacks.{u, w} B S hS) :
-    𝒴.val.val.p.ChoiceOfPullbacks :=
+    (CategoryTheory.Functor.ChoiceOfPullbacks 𝒴.val.val.p) :=
   letI : 𝒴.val.val.p.IsFibered := 𝒴.val.isFiberedInGroupoids.isFibered
-  𝒴.val.val.p.chosenPullbacks
+  (CategoryTheory.Functor.chosenPullbacks 𝒴.val.val.p)
 
 namespace FlatFppf
 
@@ -357,7 +359,7 @@ variable {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
 `𝒳' ⥤ 𝒳 ⥤ 𝒴` through the flat objects of `𝒴`. This is the functor of **Stacks 07AT**:
 `AlgebraicGeometry.Stack.FlatFppf.siteFunctor_eq_primedSiteFunctor`. -/
 abbrev primedSiteFunctor : FlatFppf B S hS 𝒳 ⥤ FlatFppf B S hS 𝒴 :=
-  SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+  CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
     (flatObject_map B S hS f hf)
 
 /-- The site functor of **Stacks 07AT** is the restriction of `f` to the flat objects. -/
@@ -369,13 +371,13 @@ lemma siteFunctor_eq_primedSiteFunctor :
 `y` of `𝒴` lying over the scheme `V`, this is the full subcategory of `V ×_{y, 𝒴} 𝒳` whose
 objects have a flat `𝒳`-component, i.e. whose induced morphism to `𝒳` is flat. -/
 abbrev primedTwoFibreProduct (y : FlatFppf B S hS 𝒴) :=
-  SubsitePushforward.primedTwoFibreProduct 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
+  CategoryTheory.SubsitePushforward.primedTwoFibreProduct 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
     (flatObject B S hS 𝒳.val) (ambientChoiceOfPullbacks B S hS 𝒴) y
 
 /-- **The projection `pr'`** of the primed 2-fibre product to the flat-fppf site of `𝒳`. -/
 abbrev primedProjection (y : FlatFppf B S hS 𝒴) :
     primedTwoFibreProduct B S hS f y ⥤ FlatFppf B S hS 𝒳 :=
-  SubsitePushforward.primedProjection 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
+  CategoryTheory.SubsitePushforward.primedProjection 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
     (flatObject B S hS 𝒳.val) (ambientChoiceOfPullbacks B S hS 𝒴) y
 
 /-- **Stacks 07AU, the flat-fppf case at the level of presheaves.** For a flat 1-morphism
@@ -390,8 +392,8 @@ def primedPushforwardSectionsEquiv (y : FlatFppf B S hS 𝒴)
     [∀ F : (FlatFppf B S hS 𝒳)ᵒᵖ ⥤ Type a,
       (inclusion B S hS 𝒳 ⋙ f.hom.hom.toFunctor).op.HasPointwiseRightKanExtension F] :
     (((primedSiteFunctor B S hS f hf).op.ran.obj ℋ).obj (op y)) ≃
-      Presheaf.globalSections ((primedProjection B S hS f y).op ⋙ ℋ) :=
-  SubsitePushforward.subsitePushforwardSectionsEquiv 𝒳.val.val.p 𝒴.val.val.p
+      CategoryTheory.Presheaf.globalSections ((primedProjection B S hS f y).op ⋙ ℋ) :=
+  CategoryTheory.SubsitePushforward.subsitePushforwardSectionsEquiv 𝒳.val.val.p 𝒴.val.val.p
     f.hom.hom.toFunctor (flatObject B S hS 𝒳.val) (flatObject_map B S hS f hf)
     𝒴.val.isFiberedInGroupoids f.hom.hom.w (ambientChoiceOfPullbacks B S hS 𝒴) y ℋ
 
@@ -432,7 +434,7 @@ def sheafPrimedPushforwardSectionsEquiv (y : FlatFppf B S hS 𝒴)
       siteFunctor_isCocontinuous B S hS f hf
     ((((primedSiteFunctor B S hS f hf).sheafPushforwardCocontinuous (Type a)
         (topology B S hS 𝒳) (topology B S hS 𝒴)).obj ℋ).obj.obj (op y)) ≃
-      Presheaf.globalSections ((primedProjection B S hS f y).op ⋙ ℋ.obj) :=
+      CategoryTheory.Presheaf.globalSections ((primedProjection B S hS f y).op ⋙ ℋ.obj) :=
   primedPushforwardSectionsEquiv B S hS f hf y ℋ.obj
 
 end FlatFppf
@@ -446,7 +448,7 @@ variable {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
 `𝒳' ⥤ 𝒳 ⥤ 𝒴` through the smooth objects of `𝒴`. This is the functor of **Stacks 07AT**:
 `AlgebraicGeometry.Stack.LisseEtale.siteFunctor_eq_primedSiteFunctor`. -/
 abbrev primedSiteFunctor : LisseEtale.{u, w} B S hS 𝒳 ⥤ LisseEtale.{u, w} B S hS 𝒴 :=
-  SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
+  CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
     (smoothObject_map.{u, w} B S hS f hf)
 
 /-- The site functor of **Stacks 07AT** is the restriction of `f` to the smooth objects. -/
@@ -458,13 +460,13 @@ lemma siteFunctor_eq_primedSiteFunctor :
 `y` of `𝒴` lying over the scheme `V`, this is the full subcategory of `V ×_{y, 𝒴} 𝒳` whose
 objects have a smooth `𝒳`-component, i.e. whose induced morphism to `𝒳` is smooth. -/
 abbrev primedTwoFibreProduct (y : LisseEtale.{u, w} B S hS 𝒴) :=
-  SubsitePushforward.primedTwoFibreProduct 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
+  CategoryTheory.SubsitePushforward.primedTwoFibreProduct 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
     (smoothObject.{u, w} B S hS 𝒳) (ambientChoiceOfPullbacks B S hS 𝒴) y
 
 /-- **The projection `pr'`** of the primed 2-fibre product to the lisse-étale site of `𝒳`. -/
 abbrev primedProjection (y : LisseEtale.{u, w} B S hS 𝒴) :
     primedTwoFibreProduct B S hS f y ⥤ LisseEtale.{u, w} B S hS 𝒳 :=
-  SubsitePushforward.primedProjection 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
+  CategoryTheory.SubsitePushforward.primedProjection 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
     (smoothObject.{u, w} B S hS 𝒳) (ambientChoiceOfPullbacks B S hS 𝒴) y
 
 /-- **Stacks 07AU, the lisse-étale case at the level of presheaves.** For a smooth 1-morphism
@@ -479,8 +481,8 @@ def primedPushforwardSectionsEquiv (y : LisseEtale.{u, w} B S hS 𝒴)
     [∀ F : (LisseEtale.{u, w} B S hS 𝒳)ᵒᵖ ⥤ Type a,
       (inclusion.{u, w} B S hS 𝒳 ⋙ f.hom.hom.toFunctor).op.HasPointwiseRightKanExtension F] :
     (((primedSiteFunctor.{u, w} B S hS f hf).op.ran.obj ℋ).obj (op y)) ≃
-      Presheaf.globalSections ((primedProjection B S hS f y).op ⋙ ℋ) :=
-  SubsitePushforward.subsitePushforwardSectionsEquiv 𝒳.val.val.p 𝒴.val.val.p
+      CategoryTheory.Presheaf.globalSections ((primedProjection B S hS f y).op ⋙ ℋ) :=
+  CategoryTheory.SubsitePushforward.subsitePushforwardSectionsEquiv 𝒳.val.val.p 𝒴.val.val.p
     f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳) (smoothObject_map.{u, w} B S hS f hf)
     𝒴.val.isFiberedInGroupoids f.hom.hom.w (ambientChoiceOfPullbacks B S hS 𝒴) y ℋ
 
@@ -521,10 +523,11 @@ def sheafPrimedPushforwardSectionsEquiv (y : LisseEtale.{u, w} B S hS 𝒴)
       siteFunctor_isCocontinuous.{u, w} B S hS f hf
     ((((primedSiteFunctor.{u, w} B S hS f hf).sheafPushforwardCocontinuous (Type a)
         (topology.{u, w} B S hS 𝒳) (topology.{u, w} B S hS 𝒴)).obj ℋ).obj.obj (op y)) ≃
-      Presheaf.globalSections ((primedProjection B S hS f y).op ⋙ ℋ.obj) :=
+      CategoryTheory.Presheaf.globalSections ((primedProjection B S hS f y).op ⋙ ℋ.obj) :=
   primedPushforwardSectionsEquiv B S hS f hf y ℋ.obj
 
 end LisseEtale
 
 end AlgebraicGeometry.Stack
 end
+end Stacks

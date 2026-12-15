@@ -48,14 +48,14 @@ universe u
 
 namespace Stacks.Chow
 
-variable {W : Scheme.{u}} [IsIntegral W] [IsLocallyNoetherian W] {K : Type u} [Field K]
+variable {W : Scheme.{u}} [AlgebraicGeometry.IsIntegral W] [IsLocallyNoetherian W] {K : Type u} [Field K]
   (e : ↥W.functionField ≃+* K) (N : MilnorKNormFamily.{u})
 
 /-- The points of `W` whose local ring is one-dimensional. -/
 abbrev OneDimPoint (W : Scheme.{u}) : Type u :=
   {z : W // ringKrullDim (W.presheaf.stalk z) = 1}
 
-omit [IsIntegral W] [IsLocallyNoetherian W] in
+omit [AlgebraicGeometry.IsIntegral W] [IsLocallyNoetherian W] in
 /-- A point with one-dimensional local ring has coheight one. -/
 theorem coheight_eq_one_of_oneDimPoint (z : OneDimPoint W) : Order.coheight (z : W) = 1 := by
   have h : ((Order.coheight (z : W) : ℕ∞) : WithBot ℕ∞) = ((1 : ℕ∞) : WithBot ℕ∞) := by

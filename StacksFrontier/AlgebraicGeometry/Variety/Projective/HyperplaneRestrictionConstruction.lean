@@ -104,10 +104,11 @@ sequences being asserted up to the choice of their two arrows.
 * [Stacks Project, Tag 01N2](https://stacks.math.columbia.edu/tag/01N2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow Stacks.RelativeVeryAmple
 open Stacks.ProjectiveCohomology (polyGrading projModelIso)
 
@@ -133,8 +134,8 @@ theorem Scheme.Modules.gammaTopIsoOfPullbackIso_hom_apply {X Y : Scheme.{u}} (f 
   rw [pullbackGlobalSections_eq_unit]
   simp only [Scheme.Modules.gammaTopIsoOfPullbackIso, Scheme.Modules.pushforwardGammaTopIso,
     Iso.trans_hom, asIso_hom, Functor.mapIso_hom]
-  simp only [pushforward_obj_obj, TopologicalSpace.Opens.map_top, Functor.id_obj,
-    Functor.comp_obj, Hom.comp_app, pushforward_map_app, Functor.op_obj, Iso.trans_hom,
+  simp only [AlgebraicGeometry.Scheme.Modules.pushforward_obj_obj, TopologicalSpace.Opens.map_top, Functor.id_obj,
+    Functor.comp_obj, AlgebraicGeometry.Scheme.Modules.Hom.comp_app, AlgebraicGeometry.Scheme.Modules.pushforward_map_app, Functor.op_obj, Iso.trans_hom,
     asIso_hom, Functor.mapIso_hom, Iso.op_hom, AddCommGrpCat.hom_comp, AddMonoidHom.coe_comp,
     Function.comp_apply]
   exact Functor.map_id_apply _ _ _
@@ -207,7 +208,7 @@ theorem exists_shortExact_of_objIso {C : Type*} [Category C] [Abelian C] {S : Sh
 `Γ(·, ⊤)`. -/
 abbrev twistGammaTopIso (k : Type u) [Field k] (n : ℕ) :
     Γ(twistOver n (Spec (CommRingCat.of k)) 1, ⊤) ≅
-      Γ(twistingSheafModule (polyGrading k n) (1 : ℤ), ⊤) :=
+      Γ(ProjectiveSpectrum.Proj.twistingSheafModule (polyGrading k n) (1 : ℤ), ⊤) :=
   Scheme.Modules.gammaTopIsoOfPullbackIso (projModelIso k n).hom
     (Stacks.ProjectiveCohomology.pullbackProjModelIsoHomTwistOverIso k n 1)
 
@@ -235,44 +236,44 @@ isomorphism of schemes in three ways: it carries associated points to associated
 carries nonvanishing loci to nonvanishing loci ([Stacks, Tag 0H78]), and it is surjective on
 points, so an inclusion between inverse images is an inclusion. -/
 theorem exists_form_section_nonvanishing (k : Type u) [Field k] [Infinite k] (n : ℕ)
-    (F : (projectiveSpaceOverRing n (CommRingCat.of k)).Modules) [F.IsCoherent] :
+    (F : (projectiveSpaceOverRing n (CommRingCat.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ (f : MvPolynomial (Fin (n + 1)) k) (hf : f ∈ polyGrading k n 1)
       (v : Γ(twistOver n (Spec (CommRingCat.of k)) 1, ⊤)),
       f ≠ 0 ∧
       ConcreteCategory.hom (twistGammaTopIso k n).hom v
-        = degreeSection (polyGrading k n) 1 ⟨f, hf⟩ ∧
+        = ProjectiveSpectrum.Proj.degreeSection (polyGrading k n) 1 ⟨f, hf⟩ ∧
       Stacks.Divisors.associatedPoints F ⊆
         Stacks.Ample.nonvanishingLocus (twistOver n (Spec (CommRingCat.of k)) 1) v := by
   have : IsLocallyNoetherian (AlgebraicGeometry.Proj (polyGrading k n)) := inferInstance
   set g := (projModelIso k n).hom
-  have : (((Scheme.Modules.pullback g).obj F)).IsCoherent := isCoherent_pullback g F
+  have : (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pullback g).obj F))) := isCoherent_pullback g F
   obtain ⟨f, hf, hf0, hev, hsub⟩ :=
     Stacks.AlgebraicGeometry.ProjectiveSpaceHyperplaneSection.exists_homogeneousSection_nonvanishing
       k n ((Scheme.Modules.pullback g).obj F)
   refine ⟨f, hf, ConcreteCategory.hom (twistGammaTopIso k n).inv
-    (degreeSection (polyGrading k n) 1 ⟨f, hf⟩), hf0, ?_, ?_⟩
+    (ProjectiveSpectrum.Proj.degreeSection (polyGrading k n) 1 ⟨f, hf⟩), hf0, ?_, ?_⟩
   · exact Iso.inv_hom_id_apply (twistGammaTopIso k n) _
   · have hE := (hom_app_pullbackGlobalSections_twistOver k n
       (ConcreteCategory.hom (twistGammaTopIso k n).inv
-        (degreeSection (polyGrading k n) 1 ⟨f, hf⟩))).trans
+        (ProjectiveSpectrum.Proj.degreeSection (polyGrading k n) 1 ⟨f, hf⟩))).trans
       (Iso.inv_hom_id_apply (twistGammaTopIso k n) _)
     have h1 := preimage_nonvanishingLocus_pullbackGlobalSections g
       (twistOver n (Spec (CommRingCat.of k)) 1)
       (ConcreteCategory.hom (twistGammaTopIso k n).inv
-        (degreeSection (polyGrading k n) 1 ⟨f, hf⟩))
+        (ProjectiveSpectrum.Proj.degreeSection (polyGrading k n) 1 ⟨f, hf⟩))
     have h2 := Stacks.Ample.nonvanishingLocus_congr
       (Stacks.ProjectiveCohomology.pullbackProjModelIsoHomTwistOverIso k n 1)
       (pullbackGlobalSections g (twistOver n (Spec (CommRingCat.of k)) 1)
         (ConcreteCategory.hom (twistGammaTopIso k n).inv
-          (degreeSection (polyGrading k n) 1 ⟨f, hf⟩)))
+          (ProjectiveSpectrum.Proj.degreeSection (polyGrading k n) 1 ⟨f, hf⟩)))
     rw [hE] at h2
     have h3 := Stacks.NonvanishingSpelling.stalkNonvanishingLocus_eq
       (AlgebraicGeometry.Proj (polyGrading k n))
-      (twistingSheafModule (polyGrading k n) (1 : ℤ))
+      (ProjectiveSpectrum.Proj.twistingSheafModule (polyGrading k n) (1 : ℤ))
       (Stacks.ProjTwistSection.homogeneousSection (polyGrading k n) f hf)
     have hev' : PresheafOfModules.sections.eval
         (Stacks.ProjTwistSection.homogeneousSection (polyGrading k n) f hf) (op ⊤)
-        = degreeSection (polyGrading k n) 1 ⟨f, hf⟩ :=
+        = ProjectiveSpectrum.Proj.degreeSection (polyGrading k n) 1 ⟨f, hf⟩ :=
       Stacks.SheafOfModules.sectionsOfTop_eval_top _ _
     rw [Stacks.NonvanishingSpelling.sectionsEquiv_apply, hev'] at h3
     have hsurj : Function.Surjective (g : _ → _) := Surjective.surj
@@ -305,7 +306,7 @@ theorem exists_iso_zeroScheme_projectiveSpaceOverRing (k : Type u) [Field k] (m 
     (f : MvPolynomial (Fin (m + 2)) k) (hf : f ∈ polyGrading k (m + 1) 1) (hf0 : f ≠ 0)
     (v : Γ(twistOver (m + 1) (Spec (CommRingCat.of k)) 1, ⊤))
     (hv : ConcreteCategory.hom (twistGammaTopIso k (m + 1)).hom v
-      = degreeSection (polyGrading k (m + 1)) 1 ⟨f, hf⟩) :
+      = ProjectiveSpectrum.Proj.degreeSection (polyGrading k (m + 1)) 1 ⟨f, hf⟩) :
     ∃ φ : projectiveSpaceOverRing m (CommRingCat.of k) ≅
         (AlgebraicGeometry.zeroScheme (projectiveSpaceOverRing (m + 1) (CommRingCat.of k))
           (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) v).subscheme,
@@ -330,8 +331,8 @@ theorem exists_iso_zeroScheme_projectiveSpaceOverRing (k : Type u) [Field k] (m 
       (Stacks.ProjectiveCohomology.pullbackProjModelIsoHomTwistOverIso k (m + 1) 1) hE
   obtain ⟨φP, ⟨eP⟩, hover⟩ : ∃ φ : AlgebraicGeometry.Proj (polyGrading k m) ≅ (J.comap g).subscheme,
       Nonempty ((Scheme.Modules.pullback (φ.hom ≫ (J.comap g).subschemeι)).obj
-        (twistingSheafModule (polyGrading k (m + 1)) (1 : ℤ))
-          ≅ twistingSheafModule (polyGrading k m) (1 : ℤ)) ∧
+        (ProjectiveSpectrum.Proj.twistingSheafModule (polyGrading k (m + 1)) (1 : ℤ))
+          ≅ ProjectiveSpectrum.Proj.twistingSheafModule (polyGrading k m) (1 : ℤ)) ∧
       φ.hom ≫ (J.comap g).subschemeι ≫
           Stacks.ProjectiveCohomology.projModelToSpec k (m + 1) =
         Stacks.ProjectiveCohomology.projModelToSpec k m := by
@@ -382,7 +383,7 @@ attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModul
   Stacks.SheafInternalHom.schemeMonoidalCategory
   Stacks.SectionRingGeometric.schemeBraidedCategory
 
-open CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory
 open Stacks.AlgebraicGeometry.HyperplaneTwistSequence
 open Stacks.AlgebraicGeometry.ProjectiveSpaceSectionMultiplication
 open Stacks.AlgebraicGeometry.ProjectiveSpaceHyperplaneSection
@@ -523,18 +524,18 @@ theorem HasMulRestrictionSequences.exists_shortExact {k : Type u} [Field k] {m :
 infinite field, a coherent `ℱ` admits a global section `s` of `𝒪(1)`, corresponding to a nonzero
 degree-one form, for which `0 ⟶ ℱ(-1) ⟶ ℱ ⟶ i_*i^*ℱ ⟶ 0` is short exact. -/
 theorem exists_form_section_shortExact_hyperplaneUnit (k : Type u) [Field k] [Infinite k]
-    (m : ℕ) (F : (projectiveSpaceOverRing (m + 1) (CommRingCat.of k)).Modules) [F.IsCoherent] :
+    (m : ℕ) (F : (projectiveSpaceOverRing (m + 1) (CommRingCat.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ (f : MvPolynomial (Fin (m + 2)) k) (hf : f ∈ polyGrading k (m + 1) 1) (_ : f ≠ 0)
       (s : (twistOver (m + 1) (Spec (CommRingCat.of k)) 1).sections)
       (_ : ConcreteCategory.hom (twistGammaTopIso k (m + 1)).hom
           (PresheafOfModules.sections.eval s (op ⊤))
-        = degreeSection (polyGrading k (m + 1)) 1 ⟨f, hf⟩)
+        = ProjectiveSpectrum.Proj.degreeSection (polyGrading k (m + 1)) 1 ⟨f, hf⟩)
       (w : twistSectionMulNegOne (m + 1) (Spec (CommRingCat.of k)) F s ≫
         hyperplaneUnit (m + 1) (Spec (CommRingCat.of k)) F s = 0),
       (ShortComplex.mk _ _ w).ShortExact := by
   have : IsLocallyNoetherian (projectiveSpaceOverRing (m + 1) (CommRingCat.of k)) :=
     projectiveSpaceOver_isLocallyNoetherian (m + 1) (Spec (CommRingCat.of k))
-  have : (projectiveTwist (m + 1) F (-1)).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (projectiveTwist (m + 1) F (-1))) :=
     isCoherent_projectiveTwist (m + 1) F (-1)
   obtain ⟨f, hf, v, hf0, hv, hsub⟩ :=
     exists_form_section_nonvanishing k (m + 1) (projectiveTwist (m + 1) F (-1))
@@ -613,8 +614,8 @@ the over-`Spec k` clause identifies cohomology on `ℙᵐ_k` with cohomology of 
 `ℙ^{m+1}_k` (`AlgebraicGeometry.projectiveHPushforwardIso`). -/
 @[sga "6 XIII 6.4" "partial"]
 theorem exists_restrictionSequences (k : Type u) [Field k] [Infinite k] (m : ℕ)
-    (F : (projectiveSpaceOverRing (m + 1) (CommRingCat.of k)).Modules) (hFc : F.IsCoherent) :
-    ∃ (G : (projectiveSpaceOverRing m (CommRingCat.of k)).Modules) (_ : G.IsCoherent)
+    (F : (projectiveSpaceOverRing (m + 1) (CommRingCat.of k)).Modules) (hFc : (Root.SheafOfModules.IsCoherent F)) :
+    ∃ (G : (projectiveSpaceOverRing m (CommRingCat.of k)).Modules) (_ : (Root.SheafOfModules.IsCoherent G))
       (j : projectiveSpaceOverRing m (CommRingCat.of k) ⟶
         projectiveSpaceOverRing (m + 1) (CommRingCat.of k)) (_ : IsAffineHom j)
       (_ : j ≫ (projectiveSpaceOverRing (m + 1) (CommRingCat.of k) ↘
@@ -627,7 +628,7 @@ theorem exists_restrictionSequences (k : Type u) [Field k] [Infinite k] (m : ℕ
         (b : projectiveTwist (m + 1) F d ⟶
           (Scheme.Modules.pushforward j).obj (projectiveTwist m G d))
         (w : a ≫ b = 0), (ShortComplex.mk a b w).ShortExact := by
-  have : F.IsCoherent := hFc
+  have : (Root.SheafOfModules.IsCoherent F) := hFc
   have : IsLocallyNoetherian (projectiveSpaceOverRing m (CommRingCat.of k)) :=
     projectiveSpaceOver_isLocallyNoetherian m (Spec (CommRingCat.of k))
   obtain ⟨f, hf, hf0, s, hv, w, hSE⟩ := exists_form_section_shortExact_hyperplaneUnit k m F
@@ -645,7 +646,7 @@ theorem exists_restrictionSequences (k : Type u) [Field k] [Infinite k] (m : ℕ
         Spec (CommRingCat.of k)) =
       projectiveSpaceOverRing m (CommRingCat.of k) ↘ Spec (CommRingCat.of k) := by
     rwa [hj, hi, Category.assoc]
-  have : (Scheme.Modules.pullback j).obj F |>.IsCoherent := isCoherent_pullback j F
+  have : (Scheme.Modules.pullback j).obj F |>(Root.SheafOfModules.IsCoherent (M := ·)) := isCoherent_pullback j F
   exact ⟨_, inferInstance, j, inferInstance, hjover, inferInstance, s,
     hasMulRestrictionSequences_of_shortExact k m F s φ eφ w hSE,
     (hasMulRestrictionSequences_of_shortExact k m F s φ eφ w hSE).exists_shortExact⟩
@@ -655,3 +656,4 @@ end Sequences
 end AlgebraicGeometry
 
 end
+end Stacks

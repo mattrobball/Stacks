@@ -53,36 +53,38 @@ projective line over a field, mapping to the point, the ring of global sections 
 the residue fields of the points of the line.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- On an affine scheme, the prime of the ring of global sections cut out by a point `x`, as the
 preimage of the maximal ideal of the stalk under the germ map, is the prime of `Spec Γ(X, ⊤)`
 corresponding to `x`. -/
-theorem comap_germ_maximalIdeal_eq_primeIdealOf [IsAffine X] (x : X) :
+theorem comap_germ_maximalIdeal_eq_primeIdealOf [AlgebraicGeometry.IsAffine X] (x : X) :
     Ideal.comap (X.presheaf.germ ⊤ x trivial).hom
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) =
-      ((isAffineOpen_top X).primeIdealOf ⟨x, trivial⟩).asIdeal := by
-  rw [IsAffineOpen.primeIdealOf_eq_map_closedPoint]
+      ((AlgebraicGeometry.isAffineOpen_top X).primeIdealOf ⟨x, trivial⟩).asIdeal := by
+  rw [AlgebraicGeometry.IsAffineOpen.primeIdealOf_eq_map_closedPoint]
   rfl
 
 /-- On an affine scheme, the residue field of the prime of the ring of global sections at a
 point `x` is identified with `κ(x)`, compatibly with evaluation of global sections at `x`. -/
-theorem exists_residueFieldEquiv_of_eq_primeIdealOf [IsAffine X] (x : X)
+theorem exists_residueFieldEquiv_of_eq_primeIdealOf [AlgebraicGeometry.IsAffine X] (x : X)
     (P : Ideal Γ(X, ⊤)) [P.IsPrime]
-    (hP : P = ((isAffineOpen_top X).primeIdealOf ⟨x, trivial⟩).asIdeal) :
+    (hP : P = ((AlgebraicGeometry.isAffineOpen_top X).primeIdealOf ⟨x, trivial⟩).asIdeal) :
     ∃ i : P.ResidueField ≃+* X.residueField x,
       ∀ a, i (algebraMap Γ(X, ⊤) P.ResidueField a) = X.Γevaluation x a := by
   subst hP
-  exact ⟨(isAffineOpen_top X).residueFieldEquiv x trivial,
-    (isAffineOpen_top X).residueFieldEquiv_algebraMap x trivial⟩
+  exact ⟨(IsAffineOpen.residueFieldEquiv (AlgebraicGeometry.isAffineOpen_top X) x trivial),
+    (IsAffineOpen.residueFieldEquiv_algebraMap (AlgebraicGeometry.isAffineOpen_top X) x trivial)⟩
 
 /-- The prime of global sections of `Y` cut out by `f x` is the preimage, under pullback of
 global sections along `f`, of the prime of global sections of `X` cut out by `x`. -/
@@ -95,12 +97,12 @@ theorem comap_germ_maximalIdeal_eq_comap_appTop (f : X ⟶ Y) (x : X) :
   simp only [Ideal.mem_comap]
   rw [← IsLocalRing.residue_eq_zero_iff, ← IsLocalRing.residue_eq_zero_iff]
   change Y.Γevaluation (f x) a = 0 ↔ X.Γevaluation x (f.appTop a) = 0
-  rw [← Γevaluation_naturality_apply, map_eq_zero_iff _ (f.residueFieldMap x).hom.injective]
+  rw [← AlgebraicGeometry.Scheme.Γevaluation_naturality_apply, map_eq_zero_iff _ (f.residueFieldMap x).hom.injective]
 
 /-- For a morphism of affine schemes, the residue degree of the prime of global sections cut
 out by `x` over the prime cut out by `f x` is the degree of the residue field extension
 `κ(x) / κ(f x)`. -/
-theorem primeResidueDegree_comap_germ_eq_residueDegree [IsAffine X] [IsAffine Y] (f : X ⟶ Y)
+theorem primeResidueDegree_comap_germ_eq_residueDegree [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y)
     (x : X) :
     Stacks.Length.primeResidueDegree f.appTop.hom
         (Ideal.comap (Y.presheaf.germ ⊤ (f x) trivial).hom
@@ -121,13 +123,14 @@ theorem primeResidueDegree_comap_germ_eq_residueDegree [IsAffine X] [IsAffine Y]
   simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
     RingEquiv.coe_toRingHom, hi, RingHom.algebraMap_toAlgebra, Ideal.ResidueField.map_algebraMap,
     hj]
-  exact Γevaluation_naturality_apply f x a
+  exact AlgebraicGeometry.Scheme.Γevaluation_naturality_apply f x a
 
 end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /- Instance search for pullbacks of presheaves on `BigFppfOver B S hS` times out under Lean
 v4.35.0; enable the functor-category instances of `FibreDegreeStratification`. -/
@@ -198,7 +201,7 @@ theorem exists_siteHom_canonicalSiteFieldPoint {A A' : BigFppfOver B S hS} (σ :
         (canonicalSiteFieldPoint B S hS A'
           ((BigFppfOver.toScheme B S hS).map σ a)).siteObject B S hS (yoneda.obj A'),
       B.inclusion.map h.left =
-          Spec.map (((BigFppfOver.toScheme B S hS).map σ).residueFieldMap a) ∧
+          AlgebraicGeometry.Spec.map (((BigFppfOver.toScheme B S hS).map σ).residueFieldMap a) ∧
         h ≫ (canonicalSiteFieldPoint B S hS A'
             ((BigFppfOver.toScheme B S hS).map σ a)).siteHom B S hS =
           (canonicalSiteFieldPoint B S hS A a).siteHom B S hS ≫ σ := by
@@ -214,9 +217,9 @@ theorem exists_siteHom_canonicalSiteFieldPoint {A A' : BigFppfOver B S hS} (σ :
         (B.residueField_spec_contains A.left.property a)
         (((BigFppfOver.toScheme B S hS).obj A).fromSpecResidueField a)) A.hom).trans
       (congrArg (· ≫ B.inclusion.map A.hom) (map_siteMapOfSchemeMap B S hS A _ _))
-  have key := Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField
+  have key := AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField
     ((BigFppfOver.toScheme B S hS).map σ) a
-  have key' : Spec.map (((BigFppfOver.toScheme B S hS).map σ).residueFieldMap a) ≫
+  have key' : AlgebraicGeometry.Spec.map (((BigFppfOver.toScheme B S hS).map σ).residueFieldMap a) ≫
       ((BigFppfOver.toScheme B S hS).obj A').fromSpecResidueField
         ((BigFppfOver.toScheme B S hS).map σ a) ≫ B.inclusion.map A'.hom =
       ((BigFppfOver.toScheme B S hS).obj A).fromSpecResidueField a ≫ B.inclusion.map A.hom := by
@@ -224,7 +227,7 @@ theorem exists_siteHom_canonicalSiteFieldPoint {A A' : BigFppfOver B S hS} (σ :
     exact congrArg (_ ≫ ·) ((B.inclusion.map_comp σ.left A'.hom).symm.trans
       (congrArg B.inclusion.map (Over.w σ)))
   refine ⟨Over.homMk (B.inclusion.preimage
-    (Spec.map (((BigFppfOver.toScheme B S hS).map σ).residueFieldMap a))) ?_,
+    (AlgebraicGeometry.Spec.map (((BigFppfOver.toScheme B S hS).map σ).residueFieldMap a))) ?_,
     B.inclusion.map_preimage _, ?_⟩
   · apply B.inclusion.map_injective
     rw [Functor.map_comp, Functor.map_preimage, hb, hb]
@@ -243,7 +246,7 @@ theorem exists_siteHom_chartSchemeFieldValuedPoint (d : ChartDiagram B S hS F G 
     ∃ h : (chartSchemeFieldValuedPoint B S hS F d.U x).siteObject B S hS F ⟶
         (chartSchemeFieldValuedPoint B S hS G d.V
           (((BigFppfOver.toScheme B S hS).map d.g).base x)).siteObject B S hS G,
-      B.inclusion.map h.left = Spec.map (CommRingCat.ofHom
+      B.inclusion.map h.left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (((BigFppfOver.toScheme B S hS).map d.g).residueFieldMap x).hom) ∧
         yoneda.map h ≫ yoneda.map (canonicalSiteFieldPoint B S hS _
             (((BigFppfOver.toScheme B S hS).map d.g).base x)).siteHom =
@@ -330,7 +333,7 @@ theorem finrank_residueFieldHom_eq_of_mono (hX : IsAlgebraicSpace B S hS X)
     (hqm : Mono (fieldMorphism B S hS X q)) (q' : FieldValuedPoint B S hS Y)
     (hq' : q'.class B S hS Y = pointsMap B S hS X f x) (hqm' : Mono (fieldMorphism B S hS Y q'))
     (ψ : q'.carrier →+* q.carrier) (h : q.siteObject B S hS X ⟶ q'.siteObject B S hS Y)
-    (hψ : B.inclusion.map h.left = Spec.map (CommRingCat.ofHom ψ))
+    (hψ : B.inclusion.map h.left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ))
     (hsq : yoneda.map h ≫ fieldMorphism B S hS Y q' = fieldMorphism B S hS X q ≫ f) :
     (letI := (residueFieldHom B S hS X Y hY hXdec hYdec f x).toAlgebra;
       Module.finrank (residueField B S hS Y hYdec (pointsMap B S hS X f x))
@@ -357,11 +360,11 @@ theorem finrank_residueFieldHom_eq_of_mono (hX : IsAlgebraicSpace B S hS X)
   have heq : k ≫ l = h ≫ k' := yoneda.map_injective ((cancel_mono _).1 (e₁.trans e₂.symm))
   have hring : CommRingCat.ofHom (residueFieldHom B S hS X Y hY hXdec hYdec f x) ≫
       CommRingCat.ofHom φ.toRingHom = CommRingCat.ofHom φ'.toRingHom ≫ CommRingCat.ofHom ψ :=
-    Spec.map_injective ((Spec.map_comp _ _).trans ((congrArg₂ (· ≫ ·) hφ hl).symm.trans
+    AlgebraicGeometry.Spec.map_injective ((AlgebraicGeometry.Spec.map_comp _ _).trans ((congrArg₂ (· ≫ ·) hφ hl).symm.trans
       ((B.inclusion.map_comp _ _).symm.trans
         ((congrArg (fun m ↦ B.inclusion.map m.left) heq).trans
           ((B.inclusion.map_comp _ _).trans ((congrArg₂ (· ≫ ·) hψ hφ').trans
-            (Spec.map_comp _ _).symm))))))
+            (AlgebraicGeometry.Spec.map_comp _ _).symm))))))
   let := (residueFieldHom B S hS X Y hY hXdec hYdec f x).toAlgebra
   let := ψ.toAlgebra
   exact Algebra.finrank_eq_of_equiv_equiv φ' φ (congrArg CommRingCat.Hom.hom hring.symm)
@@ -407,7 +410,7 @@ theorem primeResidueDegree_chartPrime_eq_finrank {Z Y : AlgebraicSpaces B S hS}
     (huniq : ∀ e' : chartScheme d.V, chartSchemeToPoints B S hS Y.obj d.V e' = η → e' = e)
     (hmono : Mono (fieldMorphism B S hS Y.obj (chartSchemeFieldValuedPoint B S hS Y.obj d.V e)))
     (x : chartScheme d.U) (hx : ((BigFppfOver.toScheme B S hS).map d.g).base x = e)
-    [IsAffine (chartScheme d.U)] [IsAffine (chartScheme d.V)] :
+    [AlgebraicGeometry.IsAffine (chartScheme d.U)] [AlgebraicGeometry.IsAffine (chartScheme d.V)] :
     Stacks.Length.primeResidueDegree (chartDiagramPullback B S hS g d).hom
         (chartPrimeAt B S hS Y.property d.V e) (chartPrimeAt B S hS Z.property d.U x) =
       letI := (residueFieldHom B S hS Z.obj Y.obj Y.property hZdec hYdec g.hom
@@ -430,3 +433,4 @@ theorem primeResidueDegree_chartPrime_eq_finrank {Z Y : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

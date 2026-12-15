@@ -90,6 +90,7 @@ them.
 * [Stacks Project, Tag 0DZ7](https://stacks.math.columbia.edu/tag/0DZ7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation.Examples.CoprimeCover.StagedIndependence
@@ -420,3 +421,4 @@ theorem exists_tower_not_weakLink :
 end Deformation.Examples.CoprimeCover.StagedIndependence
 
 end
+end Stacks

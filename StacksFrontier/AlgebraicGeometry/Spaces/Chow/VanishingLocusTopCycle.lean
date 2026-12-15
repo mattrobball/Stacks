@@ -50,19 +50,21 @@ section, while the δ-dimension bound is what Stacks 0EE9 is stated with and is
 * [Stacks Project, Tag 0ER9](https://stacks.math.columbia.edu/tag/0ER9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- The point set of the top subfunctor of an algebraic space is the whole point space: the
 inclusion of the top subfunctor is an isomorphism, hence surjective on points. -/
-theorem subspacePointSet_top (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem subspacePointSet_top (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     subspacePointSet B S hS F (⊤ : Subfunctor F) = Set.univ :=
   Set.range_eq_univ.2 (pointsMap_surjective_of_isIso B S hS (⊤ : Subfunctor F).ι)
@@ -163,3 +165,4 @@ theorem cycleGroupClosedPushforward_vanishingLocusTopCycle_eq_sectionWeilDivisor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

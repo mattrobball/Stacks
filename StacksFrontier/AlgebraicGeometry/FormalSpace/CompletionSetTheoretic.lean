@@ -37,9 +37,10 @@ sheafification, the completion `X_{/T}`, does not change it.
 * [Stacks Project, Tag 0AIZ](https://stacks.math.columbia.edu/tag/0AIZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u v
 
@@ -118,20 +119,20 @@ private theorem subfunctor_isPullback {C : Type u} [Category C]
     rw [Category.assoc, hw, ← Category.assoc, Subfunctor.lift_ι, ← h]
 
 private theorem mk_idealSheafData_le (Y : Scheme.{u}) :
-    Cardinal.mk Y.IdealSheafData ≤ 2 ^ Y.size := by
+    Cardinal.mk Y.IdealSheafData ≤ 2 ^ (AlgebraicGeometry.Scheme.size Y) := by
   let A := Σ U : Y.affineOpens, Γ(Y, U.val)
   let f : Y.IdealSheafData → Set A := fun I => {s | s.2 ∈ I.ideal s.1}
   have hf : Function.Injective f := fun I J h =>
     Scheme.IdealSheafData.ext (funext fun U => SetLike.ext fun s => Set.ext_iff.mp h ⟨U, s⟩)
-  have hA : Cardinal.mk A ≤ Y.size := by
+  have hA : Cardinal.mk A ≤ (AlgebraicGeometry.Scheme.size Y) := by
     calc Cardinal.mk A
         = Cardinal.sum (fun U : Y.affineOpens => Cardinal.mk Γ(Y, U.val)) :=
           Cardinal.mk_sigma _
-      _ ≤ Cardinal.sum (fun _ : Y.affineOpens => Y.size) :=
-        Cardinal.sum_le_sum _ _ (Y.mk_sections_le_size)
-      _ = Cardinal.mk Y.affineOpens * Y.size := Cardinal.sum_const' _ _
-      _ ≤ Y.size * Y.size := mul_le_mul' Y.mk_affineOpens_le_size le_rfl
-      _ = Y.size := Cardinal.mul_eq_self Y.aleph0_le_size
+      _ ≤ Cardinal.sum (fun _ : Y.affineOpens => (AlgebraicGeometry.Scheme.size Y)) :=
+        Cardinal.sum_le_sum _ _ ((AlgebraicGeometry.Scheme.mk_sections_le_size Y))
+      _ = Cardinal.mk Y.affineOpens * (AlgebraicGeometry.Scheme.size Y) := Cardinal.sum_const' _ _
+      _ ≤ (AlgebraicGeometry.Scheme.size Y) * (AlgebraicGeometry.Scheme.size Y) := mul_le_mul' (AlgebraicGeometry.Scheme.mk_affineOpens_le_size Y) le_rfl
+      _ = (AlgebraicGeometry.Scheme.size Y) := Cardinal.mul_eq_self (AlgebraicGeometry.Scheme.aleph0_le_size Y)
   exact (Cardinal.mk_le_of_injective hf).trans
     ((Cardinal.mk_set (α := A)).trans_le (Cardinal.power_le_power_left (by simp) hA))
 
@@ -142,9 +143,9 @@ private theorem exists_bounded_closedSubscheme_cover (Y : Scheme.{u}) (hY : B.Co
         ∃ a : Z ⟶ W, a ≫ f = g := by
   let I := {J : Y.IdealSheafData // (J.support : Set Y) ⊆ T}
   let D : I → Scheme.{u} := fun J => J.val.subscheme
-  let f : (∐ D) ⟶ Y := Sigma.desc (fun J => J.val.subschemeι)
+  let f : (∐ D) ⟶ Y := Limits.Sigma.desc (fun J => J.val.subschemeι)
   have hD : B.Contains (∐ D) :=
-    (schemeSize_coproduct_le D (2 ^ Y.size) (Y.aleph0_le_size.trans (Cardinal.cantor _).le)
+    (schemeSize_coproduct_le D (2 ^ (AlgebraicGeometry.Scheme.size Y)) ((AlgebraicGeometry.Scheme.aleph0_le_size Y).trans (Cardinal.cantor _).le)
       ((Cardinal.mk_subtype_le _).trans (mk_idealSheafData_le Y)) fun J ↦
         (Scheme.size_le_of_mono_quasiCompact J.val.subschemeι).trans
           (Cardinal.cantor _).le).trans_lt (B.cutoff_isStrongPrelimit hY)
@@ -395,3 +396,4 @@ theorem isIso_toSheafify_completionSubfunctor_affineOver {A : Type u} [CommRing 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -101,7 +101,7 @@ containment, and is the form `Stacks.Divisors.idealActionFactor` consumes. It is
 `Stacks.DeRham.exceptionalPoleBound`. -/
 def ExceptionalPoleBound (a : ℕ) : Prop :=
   Stacks.Divisors.idealAction (coordinateExceptional R m n ^ (n - 1))
-      (Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n) a) ≫
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n) a) ≫
     cokernel.π (blowupFormsPullbackMap R m n a) = 0
 
 variable (i : Fin n)
@@ -171,10 +171,10 @@ kills by `Stacks.DeRham.cokernelπ_app_smul_poleSection_eq_zero`. -/
 theorem cokernelπ_app_smul_idealSheafSection_eq_zero (a : ℕ)
     (V : (coordinateBlowup R m n).Opens)
     (r : (Stacks.Divisors.negativeTwist' (coordinateExceptional R m n ^ (n - 1))).val.obj (op V))
-    (s : Γ(Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n) (a : ℤ), V)) :
+    (s : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n) (a : ℤ), V)) :
     (cokernel.π (blowupFormsPullbackMap R m n a)).app V
         (Stacks.Divisors.idealSheafSection (coordinateExceptional R m n ^ (n - 1)) r • s) = 0 := by
-  refine Scheme.Modules.app_eq_zero_of_forall_exists_le _ _ fun y hy => ?_
+  refine AlgebraicGeometry.Scheme.Modules.app_eq_zero_of_forall_exists_le _ _ fun y hy => ?_
   obtain ⟨i, z, hz⟩ := Stacks.MoreMorphisms.exists_mem_range_coordinateBlowupChart R m n y
   refine ⟨V ⊓ (coordinateChartOpen R m n i).val, inf_le_left,
     ⟨hy, (coe_coordinateChartOpen R m n i).ge ⟨z, hz⟩⟩, ?_⟩
@@ -211,7 +211,7 @@ theorem exceptionalPoleBound (a : ℕ) : ExceptionalPoleBound R m n a :=
             (fun z => (((cokernel.π (blowupFormsPullbackMap R m n a)).val.app U).hom) z)
             (Stacks.Divisors.idealAction_val_app_toTensorSheafSection
               (coordinateExceptional R m n ^ (n - 1))
-              (Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n) (a : ℤ))
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n) (a : ℤ))
               U r s)).trans
         (cokernelπ_app_smul_idealSheafSection_eq_zero R m n a U.unop r s)
 

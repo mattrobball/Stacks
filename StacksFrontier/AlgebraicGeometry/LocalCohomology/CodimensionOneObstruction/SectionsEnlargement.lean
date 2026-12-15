@@ -59,7 +59,7 @@ scheme.** Let `X` be integral, let `U' ≤ U ≤ V₀` be opens with `U'` nonemp
 `Γ(X, V₀)` is Noetherian. If `Γ(X, U')` is a finite `Γ(X, V₀)`-module, so is `Γ(X, U)`.
 
 The scalar actions are restriction of sections. -/
-theorem moduleFinite_sections_of_le {X : Scheme.{u}} [IsIntegral X] {V₀ U U' : X.Opens}
+theorem moduleFinite_sections_of_le {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {V₀ U U' : X.Opens}
     [IsNoetherianRing Γ(X, V₀)] [Nonempty U'.toScheme] (hU'U : U' ≤ U) (hUV : U ≤ V₀)
     (h : letI := resAlgebra (hU'U.trans hUV); Module.Finite Γ(X, V₀) Γ(X, U')) :
     letI := resAlgebra hUV; Module.Finite Γ(X, V₀) Γ(X, U) := by

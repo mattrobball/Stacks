@@ -34,11 +34,13 @@ once `S` fits into that universe; that is the hypothesis `Small.{v} S`, which is
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 universe v
 
 namespace Module.Injective
+open scoped _root_.Module _root_.Module.Injective
 
 /-- Let `R → S` be a flat ring map and let `E` be an `S`-module whose sections live in a
 universe `v` for which `S` is `v`-small. If `E` is an injective `S`-module, then `E` is
@@ -66,3 +68,4 @@ theorem restrictScalars_of_flat' (R : Type*) {S E : Type v} [CommRing R] [CommRi
   restrictScalars_of_flat R h
 
 end Module.Injective
+end Stacks

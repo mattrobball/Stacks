@@ -88,9 +88,10 @@ supplies the `CompactSpace X` that Tag 0B5P needs.
 * [Stacks Project, Tag 01YH](https://stacks.math.columbia.edu/tag/01YH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules (nonvanishingLocus)
 open Stacks.SheafOfModules.Invertible (tensorPower tensorPower_isInvertible)
 -- (open removed: its only name was the merged moduleGlobalSections)
@@ -98,8 +99,9 @@ open Stacks.SheafOfModules.Invertible (tensorPower tensorPower_isInvertible)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **Both directions of [Stacks, Tag 0B5X].** On a proper curve over a field an invertible
 module is ample exactly when its degree is positive, given the five inputs the library does not
@@ -123,18 +125,18 @@ The tag's label names the five carried hypotheses; see the implementation notes 
 -- `hpos` ([Stacks, Tag 0B40] part 2) and `hvan` (the source's third paragraph). Four of the five
 -- are now discharged in `CurveInputs.lean`, where the forward implication carries the tag
 -- unconditionally; the biconditional is registered once `hvan` is proved too.
-public theorem isAmple_iff_degree_pos [IsCurve k f] [IsProper f]
+public theorem isAmple_iff_degree_pos [IsCurve k f] [AlgebraicGeometry.IsProper f]
     (hdev : ∀ P : X.Modules → Prop,
-      (∀ T : ShortComplex X.Modules, T.ShortExact → SheafOfModules.IsCoherent T.X₁ →
-        SheafOfModules.IsCoherent T.X₂ → SheafOfModules.IsCoherent T.X₃ →
+      (∀ T : ShortComplex X.Modules, T.ShortExact → Root.SheafOfModules.IsCoherent T.X₁ →
+        Root.SheafOfModules.IsCoherent T.X₂ → Root.SheafOfModules.IsCoherent T.X₃ →
         ((P T.X₁ ∧ P T.X₂ → P T.X₃) ∧ (P T.X₁ ∧ P T.X₃ → P T.X₂) ∧
           (P T.X₂ ∧ P T.X₃ → P T.X₁))) →
       (∀ (G : X.Modules) (Z : Set X), IsClosed Z → Z ≠ Set.univ →
-        _root_.SheafOfModules.supp G ⊆ Z → P G) →
+        SheafOfModules.supp G ⊆ Z → P G) →
       P (SheafOfModules.unit X.ringCatSheaf) →
-      ∀ G : X.Modules, SheafOfModules.IsCoherent G → P G)
+      ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G → P G)
     (hclosed : ∀ (G : X.Modules) (Z : Set X), IsClosed Z → Z ≠ Set.univ →
-      _root_.SheafOfModules.supp G ⊆ Z → SheafOfModules.IsCoherent G →
+      SheafOfModules.supp G ⊆ Z → Root.SheafOfModules.IsCoherent G →
         ∀ m, FiniteDimensional k (cohomologyOverField k f G m))
     (hunit : ∀ m,
       FiniteDimensional k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) m))
@@ -154,7 +156,7 @@ public theorem isAmple_iff_degree_pos [IsCurve k f] [IsProper f]
           (tensorPower_isInvertible X.toRingedSpace.presheaf
             (structureSheafRing X.toRingedSpace).property L (n : ℤ)))
     (hvan : 0 < invertibleCurveDegree k f hdim L →
-      ∀ {Z : Scheme.{u}} (i : Z ⟶ X), IsClosedImmersion i → ∃ n : ℕ, 1 ≤ n ∧
+      ∀ {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X), AlgebraicGeometry.IsClosedImmersion i → ∃ n : ℕ, 1 ≤ n ∧
         IsZero (((moduleGlobalSections X).rightDerived 1).obj
           ((((Stacks.SheafOfModules.Tensor.sheafTensor
                 ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj
@@ -164,9 +166,10 @@ public theorem isAmple_iff_degree_pos [IsCurve k f] [IsProper f]
     Scheme.Modules.IsAmple X L ↔ 0 < invertibleCurveDegree k f hdim L := by
   refine ⟨invertibleCurveDegree_pos_of_isAmple_of_devissage k f hdev hclosed hunit hdim L hpos,
     fun hdeg => ?_⟩
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   exact Scheme.Modules.isAmple_of_forall_exists_isZero_h1_idealSheaf L (hvan hdeg)
 
 end AlgebraicGeometry
 
 end
+end Stacks

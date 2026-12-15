@@ -44,9 +44,10 @@ of use.
 * [Stacks Project, Tag 079P](https://stacks.math.columbia.edu/tag/079P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.ComplexShape Opposite _root_.TopologicalSpace
 open ExtensionByZeroModules Stacks.Cohomology.OpenSubspace
 
 universe u
@@ -128,3 +129,4 @@ public def restrictComplexDerivedIso :
 end Koszul.DerivedSystem
 
 end
+end Stacks

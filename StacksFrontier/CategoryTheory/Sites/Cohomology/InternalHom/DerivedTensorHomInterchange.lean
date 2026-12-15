@@ -134,9 +134,10 @@ cluster; see the implementation notes of
 * [Stacks Project, Tag 0A92](https://stacks.math.columbia.edu/tag/0A92)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections
 
 namespace AlgebraicGeometry.RingedSite
@@ -545,7 +546,7 @@ trifunctor `(K, L, M) ↦ RSheafHom(M, K ⊗^L_O L)` on `D(O) × D(O) × D(O)ᵒ
 extending the comparison on models. -/
 def derivedTensorHomInterchangeNatTrans :
     tensorIntoHomFunctor X ⟶ homOfTensorFunctor X :=
-  NatTrans.ofModels (tensorIntoHomFunctor X) (homOfTensorFunctor X)
+  CategoryTheory.NatTrans.ofModels (tensorIntoHomFunctor X) (homOfTensorFunctor X)
     (interchangeModelObject X) (modelInterchange X) (model_interchange_natural X)
     (interchangeChosenModel X) (interchangeChosenModelIso X)
 
@@ -572,7 +573,7 @@ theorem derivedTensorHomInterchange_eq_representativeInterchange
     derivedTensorHomInterchange X (DerivedCategory.Q.obj A) (DerivedCategory.Q.obj I)
         (DerivedCategory.Q.obj C) = representativeInterchange X A I C hA := by
   dsimp only [derivedTensorHomInterchange, derivedTensorHomInterchangeNatTrans]
-  exact NatTrans.ofModels_app_models _ _ _ _ _ _ _
+  exact CategoryTheory.NatTrans.ofModels_app_models _ _ _ _ _ _ _
     ((⟨A, hA⟩, ⟨I, inferInstance⟩, C) : interchangeModels X)
 
 /-- **The comparison of Stacks 0BYU with the interchange morphism of complexes of Stacks
@@ -628,3 +629,4 @@ theorem derivedTensorHomInterchange_natural
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

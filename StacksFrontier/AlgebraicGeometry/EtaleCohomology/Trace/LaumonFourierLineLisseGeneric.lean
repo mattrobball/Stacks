@@ -41,8 +41,8 @@ section.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale Matrix
-open CategoryTheory.LAdicTower
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Matrix
+open _root_.Stacks.CategoryTheory.LAdicTower
 
 universe u
 
@@ -50,7 +50,7 @@ namespace Stacks.EtaleCohomology
 
 section RingPlane
 
-open Polynomial
+open _root_.Polynomial _root_.AlgebraicGeometry.Polynomial
 
 variable {A A' : Type u} [CommRing A] [CommRing A'] (φ : A →+* A')
 
@@ -160,11 +160,11 @@ public theorem range_comp_specMap_mapRingHom_subset {X : Scheme.{u}}
 
 /-- **The plane over `A'` is below the cutoff when the plane over `A` is, for `φ` surjective.** -/
 public theorem schemeSizeBelow_laumonRingPlane_of_surjective (hφ : Function.Surjective φ)
-    {κ : Cardinal.{u}} (hS : schemeSizeBelow κ (Spec (.of (Polynomial (Polynomial A))))) :
-    schemeSizeBelow κ (Spec (.of (Polynomial (Polynomial A')))) := by
-  change (Spec (.of (Polynomial (Polynomial A')))).size < κ
-  change (Spec (.of (Polynomial (Polynomial A)))).size < κ at hS
-  rw [Scheme.size_Spec] at hS ⊢
+    {κ : Cardinal.{u}} (hS : AlgebraicGeometry.schemeSizeBelow κ (Spec (.of (Polynomial (Polynomial A))))) :
+    AlgebraicGeometry.schemeSizeBelow κ (Spec (.of (Polynomial (Polynomial A')))) := by
+  change (AlgebraicGeometry.Scheme.size (Spec (.of (Polynomial (Polynomial A'))))) < κ
+  change (AlgebraicGeometry.Scheme.size (Spec (.of (Polynomial (Polynomial A))))) < κ at hS
+  rw [AlgebraicGeometry.Scheme.size_Spec] at hS ⊢
   refine lt_of_le_of_lt (max_le_max le_rfl ?_) hS
   exact Cardinal.mk_le_of_surjective (f := mapRingHom (mapRingHom φ))
     (Polynomial.map_surjective _ (Polynomial.map_surjective _ hφ))
@@ -172,11 +172,11 @@ public theorem schemeSizeBelow_laumonRingPlane_of_surjective (hφ : Function.Sur
 variable (A) in
 /-- **The line over `A` is below the cutoff when the plane over `A` is.** -/
 public theorem schemeSizeBelow_laumonRingLine_of_laumonRingPlane {κ : Cardinal.{u}}
-    (hS : schemeSizeBelow κ (Spec (.of (Polynomial (Polynomial A))))) :
-    schemeSizeBelow κ (Spec (.of (Polynomial A))) := by
-  change (Spec (.of (Polynomial A))).size < κ
-  change (Spec (.of (Polynomial (Polynomial A)))).size < κ at hS
-  rw [Scheme.size_Spec] at hS ⊢
+    (hS : AlgebraicGeometry.schemeSizeBelow κ (Spec (.of (Polynomial (Polynomial A))))) :
+    AlgebraicGeometry.schemeSizeBelow κ (Spec (.of (Polynomial A))) := by
+  change (AlgebraicGeometry.Scheme.size (Spec (.of (Polynomial A)))) < κ
+  change (AlgebraicGeometry.Scheme.size (Spec (.of (Polynomial (Polynomial A))))) < κ at hS
+  rw [AlgebraicGeometry.Scheme.size_Spec] at hS ⊢
   refine lt_of_le_of_lt (max_le_max le_rfl ?_) hS
   exact Cardinal.mk_le_of_injective
     (f := (Polynomial.C : Polynomial A →+* Polynomial (Polynomial A))) Polynomial.C_injective
@@ -185,18 +185,18 @@ end RingPlane
 
 section ParamPlane
 
-open Polynomial
+open _root_.Polynomial _root_.AlgebraicGeometry.Polynomial
 
 variable (k k' : Type u) [Field k] [Field k'] [Algebra k k']
 
 /-- **The model `Spec k[a][x][t]` is below the cutoff when the plane over `k'` is**: both rings
 have cardinality `max #k ℵ₀ ≤ #k'[x][t]`. -/
 public theorem schemeSizeBelow_laumonParamPlane_of_fieldExtension {κ : Cardinal.{u}}
-    (hS : schemeSizeBelow κ (Spec (.of (Polynomial (Polynomial k'))))) :
-    schemeSizeBelow κ (Spec (.of (Polynomial (Polynomial (Polynomial k))))) := by
-  change (Spec (.of (Polynomial (Polynomial (Polynomial k))))).size < κ
-  change (Spec (.of (Polynomial (Polynomial k')))).size < κ at hS
-  rw [Scheme.size_Spec] at hS ⊢
+    (hS : AlgebraicGeometry.schemeSizeBelow κ (Spec (.of (Polynomial (Polynomial k'))))) :
+    AlgebraicGeometry.schemeSizeBelow κ (Spec (.of (Polynomial (Polynomial (Polynomial k))))) := by
+  change (AlgebraicGeometry.Scheme.size (Spec (.of (Polynomial (Polynomial (Polynomial k)))))) < κ
+  change (AlgebraicGeometry.Scheme.size (Spec (.of (Polynomial (Polynomial k'))))) < κ at hS
+  rw [AlgebraicGeometry.Scheme.size_Spec] at hS ⊢
   refine lt_of_le_of_lt (max_le (le_max_left _ _) ?_) hS
   have h1 : Cardinal.mk (Polynomial (Polynomial (Polynomial k))) ≤
       max (Cardinal.mk k) Cardinal.aleph0 := by
@@ -209,9 +209,9 @@ public theorem schemeSizeBelow_laumonParamPlane_of_fieldExtension {κ : Cardinal
       (fun c c' h => (algebraMap k k').injective (C_injective (C_injective h)))
   exact h1.trans (max_le (h2.trans (le_max_right _ _)) (le_max_left _ _))
 
-variable (B : BigEtaleSite.{u}) (a : k')
-  (hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
-  (hS₀ : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial (Polynomial k))))))
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (a : k')
+  (hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
+  (hS₀ : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial (Polynomial k))))))
 
 /-- **`Spec k'[x][t] → Spec k[a][x][t]`, `a ↦ a₀`**, as a morphism of the big étale site: the
 inclusion of the plane `a = a₀` of the model of the Fourier family over `k`, composed with the
@@ -238,29 +238,29 @@ model of `K` lies in the closure under extensions and summands
 (`Stacks.EtaleCohomology.IsExtensionSummandClosure`) of the pullbacks of the `Qᵢ` along
 `a ↦ a₀` (`Stacks.EtaleCohomology.laumonParamPlaneHom`). -/
 public def LaumonFourierLineLatticeInput : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B U.obj U.property)
+    [∀ n : ℕ, HasWeakSheafify (topology B U.obj U.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [IsNoetherian U.obj] [Fact ℓ.Prime] [ConnectedSpace U.obj]
+    [AlgebraicGeometry.IsNoetherian U.obj] [Fact ℓ.Prime] [ConnectedSpace U.obj]
     (k : Type u) [Field k] [Fintype k] (f : U.obj ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [SmoothOfRelativeDimension 1 f]
-    [IsAffine U.obj] (e : U.obj ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion e] [IsIso e]
+    [AlgebraicGeometry.IsAffine U.obj] (e : U.obj ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion e] [IsIso e]
     (_ : e ≫ Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))) = f)
-    (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar]
     [ConnectedSpace ↥(Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))]
     (p n : ℕ) [Fact p.Prime] [CharP k p] (_ : Fintype.card k = p ^ n) (_ : ℓ ≠ p)
-    (x : GeometricPoint U.obj)
+    (x : AlgebraicGeometry.GeometricPoint U.obj)
     (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E] {d : ℕ}
-    (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
+    (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
     (hσ : Continuous (restrictScalarsRep b σ)) (K : Type) [Field K] [IsAlgClosed K] [Algebra E K],
     (∀ W : Submodule K (Fin m → K),
       (∀ g, ∀ v ∈ W, (σ g).val.map (algebraMap E K) *ᵥ v ∈ W) → W = ⊥ ∨ W = ⊤) →
@@ -272,29 +272,29 @@ public def LaumonFourierLineLatticeInput : Prop :=
         ((σ (geometricFrobeniusFamily f x y)).val.charpoly.map ι').IsRoot z →
         ‖z‖ = ((p ^ n : ℕ) : ℝ) ^ (((residueDegree f y.val : ℤ) * β : ℝ) / 2)) →
     ∀ ψ : AddChar k E, ψ ≠ 1 → ∀ n : ℕ,
-    ∀ hS₀ : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial (Polynomial k))))),
+    ∀ hS₀ : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial (Polynomial k))))),
     ∃ (ι : Type) (_ : Fintype ι)
       (Q : ι → EtaleModules.{u, 0} ℤ_[ℓ]
         (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial (Polynomial k))) B hS₀).obj),
       (∀ i, IsBigSiteConstructibleEtaleModule B _ ℤ_[ℓ] (Q i)) ∧ (∀ i, ℓ • 𝟙 (Q i) = 0) ∧
       ∀ (k' : Type u) [Field k'] [Fintype k'] [Algebra k k'] (a : k')
-        (hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
-        (z : GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
+        (hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
+        (z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
         (hz : (z.map (laumonFamilyPr₁ k')).map (Spec.map (CommRingCat.ofHom
-          (Polynomial.mapRingHom (algebraMap k k'))) ≫ inv e) = x)
-        (pz : (finiteEtaleFiberFunctor z).obj
+          (Polynomial.mapRingHom (algebraMap k k'))) ≫ CategoryTheory.inv e) = x)
+        (pz : (AlgebraicGeometry.finiteEtaleFiberFunctor z).obj
           (Stacks.ArtinSchreier.cover k' (Polynomial (Polynomial k'))
             (laumonFourierKernel k' n a)))
-        (hσ₁ : Continuous (restrictScalarsRep b (σ.comp (hz ▸ (etaleFundamentalGroupMap
-          (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k'))) ≫ inv e)
+        (hσ₁ : Continuous (restrictScalarsRep b (σ.comp (hz ▸ (AlgebraicGeometry.etaleFundamentalGroupMap
+          (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k'))) ≫ CategoryTheory.inv e)
             (z.map (laumonFamilyPr₁ k'))).toMonoidHom)))),
-        haveI : IsNoetherian
+        haveI : AlgebraicGeometry.IsNoetherian
             (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
-          inferInstanceAs (IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
+          inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
         IsExtensionSummandClosure (fun A => ∃ i, Nonempty (A ≅
             (etaleModuleInverseImage.{u, 0} ℤ_[ℓ]
               (B.inclusion.map (laumonParamPlaneHom k k' B a hS hS₀))).obj (Q i)))
-          (towerObj (LAdicSheaf.padicTower B _ ℓ (LAdicSheaf.flatModel B ℓ
+          (CategoryTheory.towerObj (LAdicSheaf.padicTower B _ ℓ (LAdicSheaf.flatModel B ℓ
             (laumonFourierFamilySheaf k' B hS b
               (ψ.compAddMonoidHom (Algebra.trace k k').toAddMonoidHom) n a z pz _
                 hσ₁).toLAdicSheaf)) 0)
@@ -327,7 +327,7 @@ public theorem laumonFourierLineLisseFibreInput_of_lattice
     · rw [show I = ⊥ from Ideal.span_singleton_eq_bot.2 rfl]
       exact Ideal.isPrime_bot
     · exact (PrincipalIdealRing.isMaximal_of_irreducible hirr').isPrime
-  by_cases hS₀ : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial (Polynomial k)))))
+  by_cases hS₀ : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial (Polynomial k)))))
   swap
   · refine ⟨1, fun h1 => ?_, ?_⟩
     · have h2 := map_quotient_eq_zero_of_aeval_X_zero_dvd mk 1 (by rwa [map_one])
@@ -335,7 +335,7 @@ public theorem laumonFourierLineLisseFibreInput_of_lattice
       exact one_ne_zero h2
     · intro k' _ _ _ a _ hS
       exact absurd (schemeSizeBelow_laumonParamPlane_of_fieldExtension k k' hS) hS₀
-  have hSA : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial (Polynomial k ⧸ I))))) :=
+  have hSA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial (Polynomial k ⧸ I))))) :=
     schemeSizeBelow_laumonRingPlane_of_surjective (Ideal.Quotient.mk I)
       Ideal.Quotient.mk_surjective hS₀
   have hLA := schemeSizeBelow_laumonRingLine_of_laumonRingPlane (Polynomial k ⧸ I) hSA
@@ -347,8 +347,8 @@ public theorem laumonFourierLineLisseFibreInput_of_lattice
     ObjectProperty.homMk (Spec.map (CommRingCat.ofHom
       (Polynomial.mapRingHom (Polynomial.mapRingHom (Ideal.Quotient.mk I)))))
   let gA : PA ⟶ LA := ObjectProperty.homMk (laumonRingPlanePr₂ (Polynomial k ⧸ I))
-  have : IsNoetherian PA.obj :=
-    inferInstanceAs (IsNoetherian (Spec (.of (Polynomial (Polynomial (Polynomial k ⧸ I))))))
+  have : AlgebraicGeometry.IsNoetherian PA.obj :=
+    inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial (Polynomial (Polynomial k ⧸ I))))))
   have : LocallyOfFiniteType (B.inclusion.map gA) :=
     locallyOfFiniteType_laumonRingPlanePr₂ (Polynomial k ⧸ I)
   have : QuasiCompact (B.inclusion.map gA) :=
@@ -367,8 +367,8 @@ public theorem laumonFourierLineLisseFibreInput_of_lattice
   obtain ⟨P, rfl⟩ := Polynomial.map_surjective (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective f₀
   refine ⟨laumonIterToPlane P, fun h => hf₀ (map_quotient_eq_zero_of_aeval_X_zero_dvd mk P h), ?_⟩
   intro k' _ _ _ a ha hS hL z hz pz hσ₁ V' U' _ _ jV' jU g' _ _ _ jg' hopen hrange hpb
-  have : IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
-    inferInstanceAs (IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
+  have : AlgebraicGeometry.IsNoetherian (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
+    inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
   have hIa : ∀ r ∈ I, Polynomial.eval₂RingHom (algebraMap k k') a r = 0 := by
     intro r hr
     obtain ⟨s, rfl⟩ := Ideal.mem_span_singleton'.1 hr

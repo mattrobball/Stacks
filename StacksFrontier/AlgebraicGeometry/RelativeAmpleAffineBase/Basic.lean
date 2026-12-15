@@ -90,7 +90,7 @@ and `AlgebraicGeometry.LocallyRingedSpace.comp_toShHom` are both `rfl`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 
 universe u

@@ -72,7 +72,7 @@ namespace Stacks.AlgebraicGeometry.ReflexiveModules
 
 /-- Coherence and reflexivity pull back along an isomorphism of modules. -/
 private theorem isCoherent_and_isReflexive_of_iso {X : Scheme.{u}} {F G : X.Modules} (e : F ≅ G)
-    (hC : G.IsCoherent) (hR : IsReflexive G) : F.IsCoherent ∧ IsReflexive F :=
+    (hC : (Root.SheafOfModules.IsCoherent G)) (hR : IsReflexive G) : (Root.SheafOfModules.IsCoherent F) ∧ IsReflexive F :=
   ⟨Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso (R := X.ringCatSheaf) e,
     isReflexive_of_iso e.symm hR⟩
 
@@ -85,8 +85,8 @@ public theorem isCoherent_and_isReflexive_pushforward_of_isOpenImmersion {X Y : 
     (hdepth : ∀ x : X, x ∉ (f.opensRange : Set X) →
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x))
-    (G : Y.Modules) (hGcoh : G.IsCoherent) (hGrefl : IsReflexive G) :
-    ((Scheme.Modules.pushforward f).obj G).IsCoherent ∧
+    (G : Y.Modules) (hGcoh : (Root.SheafOfModules.IsCoherent G)) (hGrefl : IsReflexive G) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj G)) ∧
       IsReflexive ((Scheme.Modules.pushforward f).obj G) := by
   have hYN : IsLocallyNoetherian Y := isLocallyNoetherian_of_isOpenImmersion f
   let e := f.isoOpensRange
@@ -125,8 +125,8 @@ public theorem isCoherent_and_isReflexive_pushforward (X : Scheme.{u})
     (hdepth : ∀ x : X, x ∉ (U : Set X) →
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x))
-    (G : U.toScheme.Modules) (hGcoh : G.IsCoherent) (hGrefl : IsReflexive G) :
-    ((Scheme.Modules.pushforward U.ι).obj G).IsCoherent ∧
+    (G : U.toScheme.Modules) (hGcoh : (Root.SheafOfModules.IsCoherent G)) (hGrefl : IsReflexive G) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj G)) ∧
       IsReflexive ((Scheme.Modules.pushforward U.ι).obj G) := by
   have hUN : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
   refine isCoherent_and_isReflexive_of_forall_isAffineOpen_restrict _ fun V hVa hVne => ?_
@@ -163,15 +163,15 @@ public noncomputable def reflexiveCoherentEquivalence (X : Scheme.{u})
     Σ e : ReflexiveCoherentModules X ≌ ReflexiveCoherentModules U.toScheme,
       (e.functor ⋙ ObjectProperty.ι
           (fun F : U.toScheme.Modules =>
-            F.IsCoherent ∧ IsReflexive F) ≅
+            (Root.SheafOfModules.IsCoherent F) ∧ IsReflexive F) ≅
         ObjectProperty.ι
-          (fun F : X.Modules => F.IsCoherent ∧ IsReflexive F) ⋙
+          (fun F : X.Modules => (Root.SheafOfModules.IsCoherent F) ∧ IsReflexive F) ⋙
           Scheme.Modules.pullback U.ι) ×
       (e.inverse ⋙ ObjectProperty.ι
-          (fun F : X.Modules => F.IsCoherent ∧ IsReflexive F) ≅
+          (fun F : X.Modules => (Root.SheafOfModules.IsCoherent F) ∧ IsReflexive F) ≅
         ObjectProperty.ι
           (fun F : U.toScheme.Modules =>
-            F.IsCoherent ∧ IsReflexive F) ⋙
+            (Root.SheafOfModules.IsCoherent F) ∧ IsReflexive F) ⋙
           Scheme.Modules.pushforward U.ι) :=
   reflexiveCoherentEquivalenceOfPushforward X U hdepth
     (isCoherent_and_isReflexive_pushforward X U hdepth)

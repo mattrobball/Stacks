@@ -23,11 +23,13 @@ isomorphism as soon as every `e_U` is bijective.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory Opposite
 
 universe u₁ u₂ v₁ v₂ u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D} {F : C ⥤ D}
@@ -35,7 +37,7 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {A₁ R₁ : Sheaf J RingCat.{u}} {A₀ R₀ : Sheaf K RingCat.{u}}
   {π₁ : A₁ ⟶ R₁} {π₀ : A₀ ⟶ R₀}
   {I₁ : SheafOfModules.{u} R₁} {I₀ : SheafOfModules.{u} R₀}
-  (ι₁ : (restrictScalars π₁).obj I₁ ⟶ unit A₁) (ι₀ : (restrictScalars π₀).obj I₀ ⟶ unit A₀)
+  (ι₁ : (_root_.SheafOfModules.restrictScalars π₁).obj I₁ ⟶ _root_.SheafOfModules.unit A₁) (ι₀ : (_root_.SheafOfModules.restrictScalars π₀).obj I₀ ⟶ _root_.SheafOfModules.unit A₀)
   (φA : A₁ ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj A₀)
   (φR : R₁ ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R₀)
   (e : ∀ U : Cᵒᵖ, I₁.val.obj U → I₀.val.obj (F.op.obj U))
@@ -139,7 +141,7 @@ theorem bijective_hom_app_of_isIso {𝒞 : Type u₁} [Category.{v₁} 𝒞] {L 
 injective maps on sections. -/
 theorem hom_ext_of_injective {𝒞 : Type u₁} [Category.{v₁} 𝒞] {L : GrothendieckTopology 𝒞}
     {R R' : Sheaf L RingCat.{u}} {α : R ⟶ R'} {I : SheafOfModules.{u} R}
-    {M : SheafOfModules.{u} R'} {d₁ d₂ : I ⟶ (restrictScalars α).obj M} {T : 𝒞ᵒᵖ → Type*}
+    {M : SheafOfModules.{u} R'} {d₁ d₂ : I ⟶ (_root_.SheafOfModules.restrictScalars α).obj M} {T : 𝒞ᵒᵖ → Type*}
     (ι : ∀ U, M.val.obj U → T U) (hι : ∀ U, Function.Injective (ι U))
     (h : ∀ U x, ι U (d₁.val.app U x) = ι U (d₂.val.app U x)) : d₁ = d₂ :=
   SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U =>
@@ -167,7 +169,7 @@ scalars; stated generically so that the identification of the two section types 
 on variables. -/
 theorem congr_restrictScalars_val {𝒞 : Type u₁} [Category.{v₁} 𝒞] {L : GrothendieckTopology 𝒞}
     {R R' : Sheaf L RingCat.{u}} (α : R ⟶ R') (M : SheafOfModules.{u} R') {U : 𝒞ᵒᵖ} {T : Sort*}
-    (f : M.val.obj U → T) {a b : ((restrictScalars α).obj M).val.obj U} (h : a = b) :
+    (f : M.val.obj U → T) {a b : ((_root_.SheafOfModules.restrictScalars α).obj M).val.obj U} (h : a = b) :
     f a = f b :=
   congrArg f h
 
@@ -224,8 +226,8 @@ variable (he : IsIdealLift ι₁ ι₀ φA e)
   (comm : π₁ ≫ φR = φA ≫ (F.sheafPushforwardContinuous RingCat.{u} J K).map π₀)
 
 /-- The lift, as a map of presheaves of `A₁`-modules. -/
-def idealLiftRestrict : ((restrictScalars π₁).obj I₁).val ⟶
-    ((restrictScalars π₁).obj ((pushforward.{u} φR).obj I₀)).val :=
+def idealLiftRestrict : ((_root_.SheafOfModules.restrictScalars π₁).obj I₁).val ⟶
+    ((_root_.SheafOfModules.restrictScalars π₁).obj ((_root_.SheafOfModules.pushforward.{u} φR).obj I₀)).val :=
   PresheafOfModules.homMk
     { app U := AddCommGrpCat.ofHom (AddMonoidHom.mk' (e U) (he.map_add hinj U))
       naturality U U' p := by
@@ -237,13 +239,13 @@ variable [Presheaf.IsLocallySurjective J π₁.hom]
 
 /-- **The lift `I₁ ⟶ φR_* I₀` of a compatible map of ambient sheaves of rings**: the family
 `e_U`, which is `R₁`-linear because it is `A₁`-semilinear and `π₁` is locally surjective. -/
-def idealLift : I₁ ⟶ (pushforward.{u} φR).obj I₀ :=
+def idealLift : I₁ ⟶ (_root_.SheafOfModules.pushforward.{u} φR).obj I₀ :=
   ⟨(PresheafOfModules.restrictHomEquivOfIsLocallySurjective (J := J) (α := π₁.hom)
-    ((pushforward.{u} φR).obj I₀).isSheaf).symm (idealLiftRestrict φR he hinj comm)⟩
+    ((_root_.SheafOfModules.pushforward.{u} φR).obj I₀).isSheaf).symm (idealLiftRestrict φR he hinj comm)⟩
 
 theorem idealLift_val_app (U : Cᵒᵖ) (m : I₁.val.obj U) :
     (idealLift φR he hinj comm).val.app U m =
-      (show ((pushforward.{u} φR).obj I₀).val.obj U from e U m) :=
+      (show ((_root_.SheafOfModules.pushforward.{u} φR).obj I₀).val.obj U from e U m) :=
   rfl
 
 /-- The lift is an isomorphism when it is bijective on sections. -/
@@ -257,3 +259,4 @@ theorem isIso_idealLift (hbij : ∀ U : Cᵒᵖ, Function.Bijective (e U)) :
 end Construction
 
 end SheafOfModules
+end Stacks

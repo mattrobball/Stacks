@@ -16,13 +16,15 @@ is the same thing as a 1-morphism from `A` to the category of elements of `F` ov
   of sections.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /-- The 1-morphism into the category of elements of `F` given by a family of sections `s x` of
 `F`, indexed by the objects of a category `A` over the site, which is compatible in the sense `hs`
@@ -31,7 +33,7 @@ public def sectionBasedFunctor {C : Type*} [Category C]
     (A : BasedCategory C) (F : Cᵒᵖ ⥤ Type u)
     (s : ∀ x : A.obj, F.obj (Opposite.op (A.p.obj x)))
     (hs : ∀ {x y : A.obj} (g : x ⟶ y), s x = F.map (A.p.map g).op (s y)) :
-    A ⥤ᵇ presheafOfCategories (F ⋙ typeToCat) where
+    A ⥤ᵇ CategoryTheory.presheafOfCategories (F ⋙ typeToCat) where
   toFunctor := {
     obj x := ⟨A.p.obj x, Discrete.mk (s x)⟩
     map g := ⟨A.p.map g, Discrete.eqToHom (hs g)⟩
@@ -42,3 +44,4 @@ public def sectionBasedFunctor {C : Type*} [Category C]
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -68,14 +68,16 @@ tagged result of the source.
 * [Stacks Project, Tag 01AG](https://stacks.math.columbia.edu/tag/01AG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace Opposite
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 variable {A B : Type u} [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B]
   {φ : A →+* B}
@@ -85,26 +87,26 @@ rings the maximal ideal of `A` is the preimage of the maximal ideal of `B`: the 
 maximal ideal, because `A ⧸ φ⁻¹(𝔪_B)` is isomorphic to the field `B ⧸ 𝔪_B`, and a local ring has
 only one maximal ideal. -/
 public theorem maximalIdeal_eq_comap_of_surjective (hφ : Function.Surjective φ) :
-    maximalIdeal A = (maximalIdeal B).comap φ :=
-  (eq_maximalIdeal (Ideal.comap_isMaximal_of_surjective φ hφ)).symm
+    IsLocalRing.maximalIdeal A = (IsLocalRing.maximalIdeal B).comap φ :=
+  (IsLocalRing.eq_maximalIdeal (Ideal.comap_isMaximal_of_surjective φ hφ)).symm
 
 /-- **A surjection of local rings is an isomorphism on residue fields.** The homomorphism
 `κ(𝔪_A) → κ(𝔪_B)` induced by a surjective `φ : A → B`, which exists because `𝔪_A` is the
 preimage of `𝔪_B`, is bijective: a surjective homomorphism is surjective on stalks. -/
 public def idealResidueFieldEquivOfSurjective (hφ : Function.Surjective φ) :
-    (maximalIdeal A).ResidueField ≃+* (maximalIdeal B).ResidueField :=
+    (IsLocalRing.maximalIdeal A).ResidueField ≃+* (IsLocalRing.maximalIdeal B).ResidueField :=
   RingEquiv.ofBijective _
     ((RingHom.surjectiveOnStalks_of_surjective hφ).residueFieldMap_bijective
-      (maximalIdeal A) (maximalIdeal B) (maximalIdeal_eq_comap_of_surjective hφ))
+      (IsLocalRing.maximalIdeal A) (IsLocalRing.maximalIdeal B) (maximalIdeal_eq_comap_of_surjective hφ))
 
 /-- `idealResidueFieldEquivOfSurjective` is `A`-linear, for the `A`-module structure that
 restriction of scalars along `φ` puts on `κ(𝔪_B)`: it sends `algebraMap A κ(𝔪_A) a` to
 `algebraMap B κ(𝔪_B) (φ a)`, by `Ideal.ResidueField.map_algebraMap`, and scalar multiplication on
 either side is multiplication by the image of the scalar. -/
 public def idealResidueFieldLinearEquivOfSurjective (hφ : Function.Surjective φ) :
-    (maximalIdeal A).ResidueField ≃ₗ[A]
+    (IsLocalRing.maximalIdeal A).ResidueField ≃ₗ[A]
       ((ModuleCat.restrictScalars.{u, u, u} φ).obj
-        (ModuleCat.of B (maximalIdeal B).ResidueField)) where
+        (ModuleCat.of B (IsLocalRing.maximalIdeal B).ResidueField)) where
   toFun := idealResidueFieldEquivOfSurjective hφ
   map_add' _ _ := map_add _ _ _
   map_smul' a x := by
@@ -122,8 +124,8 @@ homomorphism `φ : A → B` of local rings, the residue field `κ(𝔪_B)` with 
 `φ` is the residue field `κ(𝔪_A)`. -/
 public def idealResidueFieldRestrictScalarsIso (hφ : Function.Surjective φ) :
     (ModuleCat.restrictScalars.{u, u, u} φ).obj
-        (ModuleCat.of B (maximalIdeal B).ResidueField) ≅
-      ModuleCat.of A (maximalIdeal A).ResidueField :=
+        (ModuleCat.of B (IsLocalRing.maximalIdeal B).ResidueField) ≅
+      ModuleCat.of A (IsLocalRing.maximalIdeal A).ResidueField :=
   (idealResidueFieldLinearEquivOfSurjective hφ).toModuleIso.symm
 
 end IsLocalRing
@@ -178,3 +180,4 @@ public def pushforwardResidueFieldSkyscraperIso :
 end AlgebraicGeometry
 
 end
+end Stacks

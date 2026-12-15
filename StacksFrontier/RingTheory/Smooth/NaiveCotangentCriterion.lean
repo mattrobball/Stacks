@@ -241,7 +241,7 @@ the instances `Algebra.H1Cotangent.isLocalizedModule` and
 `Module.Finite` and `Module.Free`. Item (1) is Definition 00TB verbatim, and Mathlib's
 `Algebra.IsSmoothAt` is added as item (5). See the module docstring.",
   ega "0 22.6.4" "special case"]
-public theorem Algebra.isSmoothAt_tfae_h1Cotangent_and_kaehlerDifferential
+public theorem _root_.Stacks.Algebra.isSmoothAt_tfae_h1Cotangent_and_kaehlerDifferential
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [Algebra.FinitePresentation R S]
     (q : Ideal S) [q.IsPrime] (Sq : Type*) [CommRing Sq] [Algebra S Sq]
     [IsLocalization.AtPrime Sq q] [Algebra R Sq] [IsScalarTower R S Sq] :

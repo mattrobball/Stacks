@@ -59,15 +59,17 @@ Stacks 00MP and base change of flatness.
 * [Stacks Project, Tag 039B](https://stacks.math.columbia.edu/tag/039B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0APR.** Let `f : X ⟶ Y` and `g : Y ⟶ Z` be morphisms of locally Noetherian
 algebraic spaces over `S`, let `F` be a coherent `𝒪_X`-module and let `x ∈ |X|`, with image
@@ -89,9 +91,9 @@ morphisms. -/
 theorem isFlatOverAtPoint_comp_and_isFlatOnFibreAtFieldValuedPoint_iff
     {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z)
     (F : Modules.{u, u} B S hS X.obj X.property) [IsCoherent B S hS X.obj X.property F]
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hZ : HasEtaleLocalProperty B S hS Z.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hZ : HasEtaleLocalProperty B S hS Z.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (x : points B S hS X.obj) (xbar : GeometricPoint B S hS X.obj) (hxbar : xbar.LiesOver x)
     (hne : Nontrivial (geometricModuleStalk B S hS X xbar F))
     (p : FieldValuedPoint B S hS X.obj) (hp : p.class B S hS X.obj = x) :
@@ -118,3 +120,4 @@ theorem isFlatOverAtPoint_comp_and_isFlatOnFibreAtFieldValuedPoint_iff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

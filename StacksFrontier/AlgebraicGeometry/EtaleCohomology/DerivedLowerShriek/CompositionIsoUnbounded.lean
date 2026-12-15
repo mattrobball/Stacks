@@ -120,19 +120,19 @@ cohomology sheaves `R^q f̄_*(b_! J) = i_! R^q f'_* J`, by the open immersion ca
 [Stacks, Tag 0F7B]. -/
 theorem rightAcyclic_etaleModuleDirectImage_extensionByZero_of_injective
     (J : EtaleModules.{u, w} Λ P) [Injective J] :
-    (etaleModuleDirectImage.{u, w} Λ fb).rightAcyclic
-      ((etaleModuleExtensionByZero.{u, w} Λ b).obj J) := by
-  rw [((etaleModuleDirectImage.{u, w} Λ fb).rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
-    _).2 inferInstance]
+    (CategoryTheory.Functor.rightAcyclic (etaleModuleDirectImage.{u, w} Λ fb)
+      ((etaleModuleExtensionByZero.{u, w} Λ b).obj J)) := by
+  rw [((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus (etaleModuleDirectImage.{u, w} Λ fb)
+    _)).2 inferInstance]
   intro q hq
-  have hJ := ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
+  have hJ := ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
     (etaleModuleDirectImage.{u, w} Λ f') J).2 inferInstance).1
-    (Functor.rightAcyclic_of_injective _ J) q hq
+    (CategoryTheory.Functor.rightAcyclic_of_injective _ J) q hq
   let S := DerivedCategory.Plus.singleFunctor (EtaleModules.{u, w} Λ P) 0
   refine IsZero.of_iso ((etaleModuleExtensionByZero.{u, w} Λ i).map_isZero hJ) ?_
   exact (DerivedCategory.Plus.homologyFunctor _ q).mapIso
       ((etaleModuleDerivedDirectImage.{u, w} Λ fb).mapIso
-        ((etaleModuleExtensionByZero.{u, w} Λ b).rightDerivedFunctorPlusObjSingleIso J).symm ≪≫
+        ((CategoryTheory.Functor.rightDerivedFunctorPlusObjSingleIso (etaleModuleExtensionByZero.{u, w} Λ b) J)).symm ≪≫
       (etaleModuleDerivedExtensionByZeroDirectImagePlusIso Λ hΛ fb i b f' sq).app (S.obj J)) ≪≫
     etaleModuleDerivedExtensionByZeroHomologyIsoUniv Λ i _ q
 
@@ -152,7 +152,7 @@ def rightDerivedFunctorPlusHomologyIso {A B : Type*} [Category* A] [Category* B]
     [E.Additive] [PreservesFiniteLimits E] [PreservesFiniteColimits E] (q : ℤ) :
     E.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.homologyFunctor B q ≅
       DerivedCategory.Plus.homologyFunctor A q ⋙ E :=
-  Functor.isoWhiskerRight E.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus _ ≪≫
+  Functor.isoWhiskerRight (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus E) _ ≪≫
     (Functor.isoWhiskerLeft DerivedCategory.Plus.ι (Stacks.Homology.derivedHomologyIso E q) :
       DerivedCategory.Plus.ι ⋙ E.mapDerivedCategory ⋙ DerivedCategory.homologyFunctor B q ≅ _)
 
@@ -163,7 +163,7 @@ def singleFunctorCompRightDerivedFunctorPlusIso {A B : Type*} [Category* A] [Cat
     (E : A ⥤ B) [E.Additive] [PreservesFiniteLimits E] [PreservesFiniteColimits E] :
     DerivedCategory.Plus.singleFunctor A 0 ⋙ E.rightDerivedFunctorPlus ≅
       E ⋙ DerivedCategory.Plus.singleFunctor B 0 :=
-  Functor.isoWhiskerLeft _ E.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus ≪≫
+  Functor.isoWhiskerLeft _ (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus E) ≪≫
     ((Functor.FullyFaithful.ofFullyFaithful DerivedCategory.Plus.ι).whiskeringRight A).preimageIso
       (E.mapDerivedCategorySingleFunctor 0 :
         DerivedCategory.singleFunctor A 0 ⋙ E.mapDerivedCategory ≅ _)
@@ -360,20 +360,20 @@ quasi-compact and a compactification `X ⟶ X̄` of `X` over `Ȳ`, with `Rf_!` c
 `R(ḡ ∘ f̄)_* (j' ∘ j)_! ≅ Rḡ_* Rf̄_* j'_! j_! ≅ Rḡ_* i_! Rf'_* j_!`, the second isomorphism being
 the open immersion case of [Stacks, Tag 0F7B]
 (`Stacks.EtaleCohomology.etaleModuleExtensionByZeroDirectImageUnboundedIso`). -/
-def derivedLowerShriekUnboundedCompOverIso (jg : CompactificationOf (Over.mk g))
-    (jX : CompactificationOf (Over.mk (f ≫ jg.immersion))) [CompactSpace jg.space] :
-    derivedLowerShriekUnbounded.{u, w} (f ≫ g) (CompactificationOf.compOver jg jX) Λ ≅
-      derivedLowerShriekUnbounded.{u, w} f (CompactificationOf.restrictBase jg jX) Λ ⋙
+def derivedLowerShriekUnboundedCompOverIso (jg : AlgebraicGeometry.CompactificationOf (Over.mk g))
+    (jX : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ jg.immersion))) [CompactSpace jg.space] :
+    derivedLowerShriekUnbounded.{u, w} (f ≫ g) (AlgebraicGeometry.CompactificationOf.compOver jg jX) Λ ≅
+      derivedLowerShriekUnbounded.{u, w} f (AlgebraicGeometry.CompactificationOf.restrictBase jg jX) Λ ⋙
         derivedLowerShriekUnbounded.{u, w} g jg Λ :=
-  let a := (CompactificationOf.restrictBase jg jX).immersion
-  let b := CompactificationOf.restrictBaseι jg jX
+  let a := (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion
+  let b := AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX
   let Ea := (etaleModuleExtensionByZero.{u, w} Λ a).mapDerivedCategory
   let Eb := (etaleModuleExtensionByZero.{u, w} Λ b).mapDerivedCategory
   let Ei := (etaleModuleExtensionByZero.{u, w} Λ jg.immersion).mapDerivedCategory
   let Rfb := etaleModuleDerivedDirectImageUnbounded.{u, w} Λ jX.toBase
   let Rgb := etaleModuleDerivedDirectImageUnbounded.{u, w} Λ jg.toBase
   let Rf' := etaleModuleDerivedDirectImageUnbounded.{u, w} Λ
-    (CompactificationOf.restrictBase jg jX).toBase
+    (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase
   let e₁ : etaleModuleDerivedExtensionByZeroUnbounded.{u, w} Λ (a ≫ b) ≅ Ea ⋙ Eb :=
     etaleModuleDerivedExtensionByZeroUnboundedIso.{u, w} Λ (a ≫ b) ≪≫
       Stacks.DerivedFunctor.mapDerivedCategoryCompIsoOfIso _ _ _
@@ -383,15 +383,15 @@ def derivedLowerShriekUnboundedCompOverIso (jg : CompactificationOf (Over.mk g))
     etaleModuleDerivedDirectImageUnboundedLerayIso.{u, w} Λ jX.toBase jg.toBase _ rfl
   let β : Eb ⋙ Rfb ≅ Rf' ⋙ Ei :=
     etaleModuleExtensionByZeroDirectImageUnboundedIso Λ hΛ jX.toBase jg.immersion b
-      (CompactificationOf.restrictBase jg jX).toBase
+      (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase
       (IsPullback.of_hasPullback jX.toBase jg.immersion)
-  let s₁ : derivedLowerShriekUnbounded.{u, w} (f ≫ g) (CompactificationOf.compOver jg jX) Λ ≅
+  let s₁ : derivedLowerShriekUnbounded.{u, w} (f ≫ g) (AlgebraicGeometry.CompactificationOf.compOver jg jX) Λ ≅
       Ea ⋙ ((Eb ⋙ Rfb) ⋙ Rgb) :=
     Functor.isoWhiskerRight e₁ _ ≪≫ Functor.isoWhiskerLeft _ e₂
   let s₂ : Ea ⋙ ((Eb ⋙ Rfb) ⋙ Rgb) ≅ Ea ⋙ ((Rf' ⋙ Ei) ⋙ Rgb) :=
     Functor.isoWhiskerLeft Ea (Functor.isoWhiskerRight β Rgb)
   let s₃ : Ea ⋙ ((Rf' ⋙ Ei) ⋙ Rgb) ≅
-      derivedLowerShriekUnbounded.{u, w} f (CompactificationOf.restrictBase jg jX) Λ ⋙
+      derivedLowerShriekUnbounded.{u, w} f (AlgebraicGeometry.CompactificationOf.restrictBase jg jX) Λ ⋙
         derivedLowerShriekUnbounded.{u, w} g jg Λ :=
     Functor.isoWhiskerRight (etaleModuleDerivedExtensionByZeroUnboundedIso.{u, w} Λ a).symm
         ((Rf' ⋙ Ei) ⋙ Rgb) ≪≫
@@ -419,8 +419,8 @@ compactifications by [Stacks, Tag 0F7I]
 def derivedLowerShriekUnboundedCompIso [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
     [QuasiSeparatedSpace Y] [CompactSpace Z] [QuasiSeparatedSpace Z] [IsSeparated f]
     [LocallyOfFiniteType f] [IsSeparated g] [LocallyOfFiniteType g]
-    (jf : CompactificationOf (Over.mk f)) (jg : CompactificationOf (Over.mk g))
-    (j : CompactificationOf (Over.mk (f ≫ g))) :
+    (jf : AlgebraicGeometry.CompactificationOf (Over.mk f)) (jg : AlgebraicGeometry.CompactificationOf (Over.mk g))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g))) :
     derivedLowerShriekUnbounded.{u, w} (f ≫ g) j Λ ≅
       derivedLowerShriekUnbounded.{u, w} f jf Λ ⋙ derivedLowerShriekUnbounded.{u, w} g jg Λ :=
   haveI : QuasiCompact f := quasiCompact_of_compactSpace f
@@ -430,11 +430,11 @@ def derivedLowerShriekUnboundedCompIso [CompactSpace X] [QuasiSeparatedSpace X] 
   haveI : CompactSpace jg.space := QuasiCompact.compactSpace_of_compactSpace jg.toBase
   let jX := (nonempty_compactificationOf_comp_immersion f g jg).some
   derivedLowerShriekUnboundedCompactificationIsoUniv (f ≫ g) j
-      (CompactificationOf.compOver jg jX) Λ hΛ ≪≫
+      (AlgebraicGeometry.CompactificationOf.compOver jg jX) Λ hΛ ≪≫
     derivedLowerShriekUnboundedCompOverIso Λ hΛ f g jg jX ≪≫
     Functor.isoWhiskerRight
       (derivedLowerShriekUnboundedCompactificationIsoUniv f
-        (CompactificationOf.restrictBase jg jX) jf Λ hΛ)
+        (AlgebraicGeometry.CompactificationOf.restrictBase jg jX) jf Λ hΛ)
       (derivedLowerShriekUnbounded.{u, w} g jg Λ)
 
 end Composition

@@ -114,10 +114,10 @@ namespace Stacks.Chow
 /-- An isomorphism onto an integral scheme is birational: its source is integral too, and a
 surjective morphism of irreducible schemes which is an isomorphism on the local ring at the
 generic point is birational. -/
-theorem isBirational_of_isIso_of_isIntegral {Z T : Scheme.{u}} [IsIntegral T] (m : Z ⟶ T)
+theorem isBirational_of_isIso_of_isIntegral {Z T : Scheme.{u}} [AlgebraicGeometry.IsIntegral T] (m : Z ⟶ T)
     [IsIso m] : AlgebraicGeometry.IsBirational m := by
-  have : IsIntegral Z := IsIntegral.of_isIso (CategoryTheory.inv m)
-  exact isBirational_of_isIso_stalkMap_genericPoint m
+  have : AlgebraicGeometry.IsIntegral Z := IsIntegral.of_isIso (CategoryTheory.inv m)
+  exact AlgebraicGeometry.isBirational_of_isIso_stalkMap_genericPoint m
 
 /-! ### The base change of a closed immersion along a test morphism -/
 
@@ -125,7 +125,7 @@ theorem isBirational_of_isIso_of_isIntegral {Z T : Scheme.{u}} [IsIntegral T] (m
 read on the base change of a closed immersion `i : Z ⟶ X` along a test morphism `g : T ⟶ X`: if
 the base change is surjective then it is an isomorphism. -/
 theorem isIso_pullbackSnd_of_range_eq_univ {X Z T : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] (g : T ⟶ X) [IsReduced T]
+    [IsClosedImmersion i] (g : T ⟶ X) [AlgebraicGeometry.IsReduced T]
     (hrange : Set.range (pullback.snd i g).base = Set.univ) : IsIso (pullback.snd i g) := by
   have : Surjective (pullback.snd i g) := ⟨Set.range_eq_univ.mp hrange⟩
   exact isIso_of_isClosedImmersion_of_surjective (pullback.snd i g)
@@ -150,7 +150,7 @@ integral test scheme to its fundamental class.** Being a surjective closed immer
 reduced scheme it is an isomorphism, hence birational, and proper pushforward along a proper
 birational morphism onto an integral scheme preserves fundamental cycles. -/
 theorem closedCoverPushforward_fundamentalChowClass (hi : i ≫ sX = sZ) {T : Scheme.{u}}
-    (g : T ⟶ X) [LocallyOfFiniteType g] [IsIntegral T]
+    (g : T ⟶ X) [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral T]
     (hrange : Set.range (pullback.snd i g).base = Set.univ) (k : ℤ) :
     closedCoverPushforward C sX sZ i hi g k
         (fundamentalChowClass C (pullback.fst i g ≫ sZ) k) =
@@ -227,7 +227,7 @@ theorem eq_univ_of_isClosed_of_genericPoint_mem {T : Scheme.{u}} [IrreducibleSpa
 /-- On an *integral* test scheme one of the two base-changed pieces of a set-theoretic cover of
 `X` by two closed subschemes is already the whole test scheme: the test scheme is irreducible and
 its generic point lies in one of the two ranges, each of which is closed. -/
-theorem range_pullbackSnd_eq_univ_or {T : Scheme.{u}} (g : T ⟶ X) [IsIntegral T]
+theorem range_pullbackSnd_eq_univ_or {T : Scheme.{u}} (g : T ⟶ X) [AlgebraicGeometry.IsIntegral T]
     (hcover : Set.range i₁.base ∪ Set.range i₂.base = Set.univ) :
     Set.range (pullback.snd i₁ g).base = Set.univ ∨
       Set.range (pullback.snd i₂ g).base = Set.univ := by
@@ -248,7 +248,7 @@ private theorem cap_fundamentalChowClass_eq_of_range_eq_univ {X X₂ Y : Scheme.
     (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (sX₂ : X₂ ⟶ C.S) [LocallyOfFiniteType sX₂]
     (i₂ : X₂ ⟶ X) [IsClosedImmersion i₂] (hi₂ : i₂ ≫ sX = sX₂) {p : ℤ}
     (c : BivariantClass C G sX₂ sX i₂ hi₂ p) (j : Y ⟶ X) [IsClosedImmersion j]
-    (hj : j ≫ sX = sY) {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteType g] [IsIntegral T]
+    (hj : j ≫ sX = sY) {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral T]
     (hrange : Set.range (pullback.snd j g).base = Set.univ) (k : ℤ)
     (v : chowGroup C (pullback.fst j g ≫ sY) k → chowGroup C (pullback.fst i₂ g ≫ sX₂) (k - p))
     (h : ∀ α, c.cap g k (closedCoverPushforward C sX sY j hj g k α) = v α) :

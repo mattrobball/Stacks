@@ -38,13 +38,15 @@ generic fibre then lies in `𝓜_g` (Stacks 0E83) for `g` the genus of `X`:
 * [Stacks Project, Tag 0E7Y](https://stacks.math.columbia.edu/tag/0E7Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -53,9 +55,9 @@ the structure map `𝒪 ⟶ f'_*𝒪` of every base change of the morphism along
 the site is invertible. -/
 theorem hasUniversallyBijectiveGlobalFunctions_curveFamilyOfSchemeMorphism_of_isIso_c
     {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U)
-    (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom)
     (hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom)
@@ -126,63 +128,63 @@ dimension at most one over `k` with `H⁰(X, 𝒪_X) = k` and genus at least two
 curves of the generic fibre `Y_η ⟶ Spec κ(η)` is smooth of relative dimension one, has
 `f_*𝒪 = 𝒪` universally, and has the genus of `X`. -/
 theorem isSmoothH0Family_and_hasGenus_genericFibre {k : Type u} [Field k]
-    {Y : Scheme.{u}} (g : Y ⟶ Spec (.of (PowerSeries k))) [IsProper g] [Flat g]
-    [LocallyOfFinitePresentation g] [Smooth (g.fiberToSpecResidueField (genericPoint k))]
-    {X : Scheme.{u}} {a : X ⟶ Y} (f : X ⟶ Spec (.of k)) (h : IsPullback a f g (specialPoint k))
-    [IsProper f] (hdimX : topologicalKrullDim X ≤ 1) [GeometricallyReduced f]
-    [GeometricallyConnected f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+    {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of (PowerSeries k))) [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.Flat g]
+    [AlgebraicGeometry.LocallyOfFinitePresentation g] [AlgebraicGeometry.Smooth (g.fiberToSpecResidueField (PowerSeriesFamily.genericPoint k))]
+    {X : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ Y} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (h : IsPullback a f g (specialPoint k))
+    [AlgebraicGeometry.IsProper f] (hdimX : topologicalKrullDim X ≤ 1) [AlgebraicGeometry.GeometricallyReduced f]
+    [AlgebraicGeometry.GeometricallyConnected f] [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     (hg : 2 ≤ genus f)
-    (hYη : B.Contains (g.fiber (genericPoint k)))
-    (hK : B.Contains (Spec (.of ((Spec (.of (PowerSeries k))).residueField (genericPoint k)))))
-    (hflat : Flat (g.fiberToSpecResidueField (genericPoint k)))
-    (hproper : IsProper (g.fiberToSpecResidueField (genericPoint k)))
-    (hlfp : LocallyOfFinitePresentation (g.fiberToSpecResidueField (genericPoint k)))
-    (hdimη : topologicalKrullDim (g.fiber (genericPoint k)) ≤ 1) :
+    (hYη : B.Contains (g.fiber (PowerSeriesFamily.genericPoint k)))
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of ((AlgebraicGeometry.Spec (.of (PowerSeries k))).residueField (PowerSeriesFamily.genericPoint k)))))
+    (hflat : AlgebraicGeometry.Flat (g.fiberToSpecResidueField (PowerSeriesFamily.genericPoint k)))
+    (hproper : AlgebraicGeometry.IsProper (g.fiberToSpecResidueField (PowerSeriesFamily.genericPoint k)))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation (g.fiberToSpecResidueField (PowerSeriesFamily.genericPoint k)))
+    (hdimη : topologicalKrullDim (g.fiber (PowerSeriesFamily.genericPoint k)) ≤ 1) :
     IsSmoothH0Family B hZ (curveFamilyOfProperFlatMorphism B hZ
-        (integerSiteMap B hZ hYη hK (g.fiberToSpecResidueField (genericPoint k)))
+        (integerSiteMap B hZ hYη hK (g.fiberToSpecResidueField (PowerSeriesFamily.genericPoint k)))
         hflat hproper hlfp hdimη) ∧
       CurveFamily.HasGenus B hZ (curveFamilyOfProperFlatMorphism B hZ
-        (integerSiteMap B hZ hYη hK (g.fiberToSpecResidueField (genericPoint k)))
+        (integerSiteMap B hZ hYη hK (g.fiberToSpecResidueField (PowerSeriesFamily.genericPoint k)))
         hflat hproper hlfp hdimη) (genus f) := by
   obtain ⟨hc, hcbc⟩ := isIso_c_genericFibre g f h
   have := hc
   have := hproper
-  have : IsIso (g.fiberToSpecResidueField (genericPoint k)).appTop :=
-    isIso_appTop_of_isIso_c (g.fiberToSpecResidueField (genericPoint k))
-  have hΓ : IsIso ((Scheme.ΓSpecIso
-      (.of ((Spec (.of (PowerSeries k))).residueField (genericPoint k)))).inv ≫
-      (g.fiberToSpecResidueField (genericPoint k)).appTop) := inferInstance
-  have hgen : genus (g.fiberToSpecResidueField (genericPoint k)) = genus f :=
+  have : IsIso (g.fiberToSpecResidueField (PowerSeriesFamily.genericPoint k)).appTop :=
+    isIso_appTop_of_isIso_c (g.fiberToSpecResidueField (PowerSeriesFamily.genericPoint k))
+  have hΓ : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso
+      (.of ((AlgebraicGeometry.Spec (.of (PowerSeries k))).residueField (PowerSeriesFamily.genericPoint k)))).inv ≫
+      (g.fiberToSpecResidueField (PowerSeriesFamily.genericPoint k)).appTop) := inferInstance
+  have hgen : genus (g.fiberToSpecResidueField (PowerSeriesFamily.genericPoint k)) = genus f :=
     genus_genericFibre_eq g f h hdimX
-  have : IrreducibleSpace (g.fiber (genericPoint k)) :=
+  have : IrreducibleSpace (g.fiber (PowerSeriesFamily.genericPoint k)) :=
     irreducibleSpace_of_smooth_of_isIso_appTop
-      ((Spec (.of (PowerSeries k))).residueField (genericPoint k))
-      (g.fiberToSpecResidueField (genericPoint k)) hΓ
-  have hdim1 : topologicalKrullDim (g.fiber (genericPoint k)) = 1 := by
+      ((AlgebraicGeometry.Spec (.of (PowerSeries k))).residueField (PowerSeriesFamily.genericPoint k))
+      (g.fiberToSpecResidueField (PowerSeriesFamily.genericPoint k)) hΓ
+  have hdim1 : topologicalKrullDim (g.fiber (PowerSeriesFamily.genericPoint k)) = 1 := by
     refine eq_one_of_le_one_of_not_le_zero hdimη fun h0 => ?_
     have hz := isZero_cohomologyOverField_of_topologicalKrullDim_le
-      ((Spec (.of (PowerSeries k))).residueField (genericPoint k))
-      (g.fiberToSpecResidueField (genericPoint k))
-      (SheafOfModules.unit (g.fiber (genericPoint k)).ringCatSheaf) (d := 0) (i := 1)
+      ((AlgebraicGeometry.Spec (.of (PowerSeries k))).residueField (PowerSeriesFamily.genericPoint k))
+      (g.fiberToSpecResidueField (PowerSeriesFamily.genericPoint k))
+      (SheafOfModules.unit (g.fiber (PowerSeriesFamily.genericPoint k)).ringCatSheaf) (d := 0) (i := 1)
       (by exact_mod_cast h0) (by omega)
-    have h1 : genus (g.fiberToSpecResidueField (genericPoint k)) = 0 := by
+    have h1 : genus (g.fiberToSpecResidueField (PowerSeriesFamily.genericPoint k)) = 0 := by
       have := ModuleCat.subsingleton_of_isZero hz
       exact ((genus_eq_finrank_structureSheafCohomology _).trans
         (structureSheafCohomologyIsoCohomologyOverField
-          ((Spec (.of (PowerSeries k))).residueField (genericPoint k))
-          (g.fiberToSpecResidueField (genericPoint k)) 1).toLinearEquiv.finrank_eq).trans
+          ((AlgebraicGeometry.Spec (.of (PowerSeries k))).residueField (PowerSeriesFamily.genericPoint k))
+          (g.fiberToSpecResidueField (PowerSeriesFamily.genericPoint k)) 1).toLinearEquiv.finrank_eq).trans
         Module.finrank_zero_of_subsingleton
     omega
-  let p := integerSiteMap B hZ hYη hK (g.fiberToSpecResidueField (genericPoint k))
-  have hft : LocallyOfFiniteType ((BigFppfOver.toScheme B integerBase hZ).map p) :=
-    inferInstanceAs (LocallyOfFiniteType (g.fiberToSpecResidueField (genericPoint k)))
+  let p := integerSiteMap B hZ hYη hK (g.fiberToSpecResidueField (PowerSeriesFamily.genericPoint k))
+  have hft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B integerBase hZ).map p) :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (g.fiberToSpecResidueField (PowerSeriesFamily.genericPoint k)))
   refine ⟨⟨⟨(Space.isSmooth_yoneda_map_iff B integerBase hZ p).2
-      (inferInstanceAs (Smooth (g.fiberToSpecResidueField (genericPoint k)))), ?_⟩, ?_⟩, ?_⟩
+      (inferInstanceAs (AlgebraicGeometry.Smooth (g.fiberToSpecResidueField (PowerSeriesFamily.genericPoint k)))), ?_⟩, ?_⟩, ?_⟩
   · refine (hasRelativeDimension_schemeSpaceMap_iff_forall_irreducibleComponents B hZ 1 p
-      ((Spec (.of (PowerSeries k))).residueField (genericPoint k)) rfl hft).2 fun W hW => ?_
+      ((AlgebraicGeometry.Spec (.of (PowerSeries k))).residueField (PowerSeriesFamily.genericPoint k)) rfl hft).2 fun W hW => ?_
     have : IrreducibleSpace ((BigFppfOver.toScheme B integerBase hZ).obj
         (integerSiteObject B hZ hYη)) :=
-      inferInstanceAs (IrreducibleSpace (g.fiber (genericPoint k)))
+      inferInstanceAs (IrreducibleSpace (g.fiber (PowerSeriesFamily.genericPoint k)))
     rw [irreducibleComponents_eq_singleton, Set.mem_singleton_iff] at hW
     subst hW
     rw [IsHomeomorph.topologicalKrullDim_eq _ (Homeomorph.Set.univ _).isHomeomorph]
@@ -191,10 +193,10 @@ theorem isSmoothH0Family_and_hasGenus_genericFibre {k : Type u} [Field k]
       _ _ _ _ _ _ _ fun V v => hcbc (Functor.map_isPullback (BigFppfOver.toScheme B integerBase hZ)
         (IsPullback.of_hasPullback p v))
   · have h₁ := isFiniteLocallyFreeOfRank_firstDirectImage_curveFamilyOverFieldOfProper_genus
-      (B := B) (hZ := hZ) ((Spec (.of (PowerSeries k))).residueField (genericPoint k)) p rfl hproper
+      (B := B) (hZ := hZ) ((AlgebraicGeometry.Spec (.of (PowerSeries k))).residueField (PowerSeriesFamily.genericPoint k)) p rfl hproper
       hdimη
     have h₂ : CurveFamily.HasGenus B hZ (curveFamilyOfProperFlatMorphism B hZ p hflat hproper
-        hlfp hdimη) (genus ((g.fiberToSpecResidueField (genericPoint k)) ≫ eqToHom rfl)) := h₁
+        hlfp hdimη) (genus ((g.fiberToSpecResidueField (PowerSeriesFamily.genericPoint k)) ≫ eqToHom rfl)) := h₁
     convert h₂ using 2
     rw [← hgen]
     exact congrArg genus (Category.comp_id _).symm
@@ -202,3 +204,4 @@ theorem isSmoothH0Family_and_hasGenus_genericFibre {k : Type u} [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

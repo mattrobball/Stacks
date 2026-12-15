@@ -49,18 +49,20 @@ being carried along by the universal property of the fibre product.
 * [Stacks Project, Tag 02ZI](https://stacks.math.columbia.edu/tag/02ZI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped MonoidalCategory MonObj
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open TorsorsFor hiding projection
+open _root_.Stacks.AlgebraicGeometry.Space.TorsorsFor hiding projection
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
   {B B' : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Base change of a principal homogeneous space -/
@@ -298,7 +300,7 @@ fill-ins exist and are unique by
 
 This is the first of the three conditions of Stacks 02ZI; it is not the conjecture of
 Stacks 04UP, which asserts all three. -/
-theorem projection_isFiberedInGroupoids : (projection hB G).IsFiberedInGroupoids where
+theorem projection_isFiberedInGroupoids : (CategoryTheory.Functor.IsFiberedInGroupoids (projection hB G)) where
   exists_lift := by
     intro V U f T hT
     subst hT
@@ -314,3 +316,4 @@ end PrincipalHomogeneousSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

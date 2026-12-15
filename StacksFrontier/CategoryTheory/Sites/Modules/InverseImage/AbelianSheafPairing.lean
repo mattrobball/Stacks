@@ -26,7 +26,8 @@ coefficients `ℱ_ρ ⊗ ℱ_{ρ^∨} → ℤ/ℓ^kℤ` of the purity half of
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
 
 universe w v u
 
@@ -81,3 +82,4 @@ theorem sectionsPairing_naturality (hβ : IsBimultiplicative β) {U V : Cᵒᵖ}
     (Additive.toMul x, Additive.toMul y)).symm
 
 end CategoryTheory.Sites.AbelianSheaf
+end Stacks

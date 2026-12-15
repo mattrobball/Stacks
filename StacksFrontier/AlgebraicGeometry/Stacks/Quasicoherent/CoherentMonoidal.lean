@@ -57,13 +57,15 @@ same structure, named at the first spelling, and are made local instances only w
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- **The structure sheaf of an algebraic stack is coherent**, with no hypothesis on the stack:
@@ -151,3 +153,4 @@ def coherentQuasicoherentInclusionBraided :
 end Monoidal
 
 end AlgebraicGeometry.Stack
+end Stacks

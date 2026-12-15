@@ -35,6 +35,7 @@ The grading `milnorKShiftGrading k n` is `K^M_n(k) ⊕ K^M_{n-1}(k) ξ`.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u
 
 variable {k : Type u} [Field k]
@@ -241,3 +242,4 @@ theorem milnorKShiftGrading_mul {m n : ℕ} {x y : MilnorKShift k}
           SetLike.mul_mem_graded hx₂ (milnorKInvolution_mem_milnorKGrading (n + 1) hy₁)
       · exact SetLike.mul_mem_graded (SetLike.mul_mem_graded hx₂ hy₂)
           (milnorKNegOne_mem_milnorKGrading (k := k))
+end Stacks

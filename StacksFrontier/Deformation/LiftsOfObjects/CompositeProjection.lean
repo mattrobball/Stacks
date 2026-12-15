@@ -37,12 +37,13 @@ where the right square is `A ×_k k[I]` and the left square is its pullback alon
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Lifts over a composite of fibre squares, via the two projections -/
 
 section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w uF vF
 
@@ -271,3 +272,4 @@ public theorem liftClassesEquivProdOfResiduePullback
 end
 
 end Deformation
+end Stacks

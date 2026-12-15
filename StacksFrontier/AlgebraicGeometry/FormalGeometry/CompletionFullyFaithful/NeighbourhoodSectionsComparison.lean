@@ -126,7 +126,7 @@ def formalLimitSection (z : ToType (limit (formalSections A I a F))) (n : ℕ) :
 neighbourhoods. -/
 theorem formalLimitSection_compatible (z : ToType (limit (formalSections A I a F)))
     {n m : ℕ} (h : n ≤ m) :
-    pullbackSectionsMap F
+    AlgebraicGeometry.pullbackSectionsMap F
         (nthInfinitesimalNeighbourhoodTransition (idealSheafNearVanishing A I a).subschemeι h)
         (formalLimitSection A I a F z m) =
       formalLimitSection A I a F z n := by
@@ -181,7 +181,7 @@ theorem formalLimitSection_comparisonMap (V : OpensNearVanishing A I a)
     (t : ToType ((sectionsNearVanishing A I a F).obj V)) (n : ℕ) :
     formalLimitSection A I a F
         (comparisonMap A I a F (colimit.ι (sectionsNearVanishing A I a F) V t)) n =
-      pullbackSectionsAt
+      AlgebraicGeometry.pullbackSectionsAt
         (nthInfinitesimalNeighbourhoodι (idealSheafNearVanishing A I a).subschemeι n) F
         (nthInfinitesimalNeighbourhoodι_preimage_eq_top
           (idealSheafNearVanishing A I a).subschemeι (range_subschemeι_subset A I a V) n) t := by
@@ -239,7 +239,7 @@ theorem neighbourhoodQuotientSectionsTop_neighbourhoodFamilyQuot (m : ℕ) :
     (Equiv.apply_symm_apply _ _)
 
 variable (hs : ∀ (n m : ℕ) (h : n ≤ m),
-  pullbackSectionsMap F
+  AlgebraicGeometry.pullbackSectionsMap F
       (nthInfinitesimalNeighbourhoodTransition (idealSheafNearVanishing A I a).subschemeι h)
       (s m) = s n)
 
@@ -261,7 +261,7 @@ theorem neighbourhoodFamilyQuot_transition {n m : ℕ} (h : n ≤ m) :
     (adicProj_comp_map (idealSheafNearVanishing A I a) F
       (homOfLE (Nat.succ_le_succ h)).op) _).symm.trans ?_
   refine Eq.trans ?_ (hs n m h)
-  exact congrArg (pullbackSectionsMap F
+  exact congrArg (AlgebraicGeometry.pullbackSectionsMap F
     (nthInfinitesimalNeighbourhoodTransition (idealSheafNearVanishing A I a).subschemeι h))
     (neighbourhoodQuotientSectionsTop_neighbourhoodFamilyQuot A I a F s m)
 

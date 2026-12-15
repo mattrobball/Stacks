@@ -48,15 +48,17 @@ point remains one at any geometric point dominating it, over an enlarged field.
 * [Stacks Project, Lemma 06LW](https://stacks.math.columbia.edu/tag/06LW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The isomorphism of étale local rings along a domination of geometric points. -/
@@ -216,7 +218,7 @@ theorem isEtaleLocalRingMap_etaleLocalRingIsoAlong
     V.point V.point_comp hfzV s
   have h2 := RingHom.congr_fun hmap s
   have h3 := etaleLocalRingIsoAlong_germ_of_lift hF f hf U.chart zU hzU
-    U.point U.point_comp hfzU ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom s)
+    U.point U.point_comp hfzU ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom s)
   refine h3.symm.trans ?_
   refine (congrArg (fun t => (etaleLocalRingIsoAlong hF f hf).hom.hom t) h2).trans ?_
   exact congrArg
@@ -279,3 +281,4 @@ theorem isRegular_ofFn_etaleLocalRingMap_germ_along
 end AlgebraicGeometry.Space
 
 end
+end Stacks

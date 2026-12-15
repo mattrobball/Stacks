@@ -27,17 +27,19 @@ Two facts of homological algebra are isolated first.
   injectivity of `R^1 h ∘ j ⟶ R^1(h ∘ j)` in the five-term sequence of the composite.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {A B C : Type*} [Category* A] [Category* B] [Category* C] [Abelian A] [Abelian B]
   [Abelian C] [EnoughInjectives A]
@@ -115,7 +117,7 @@ theorem isZero_rightDerived_one_of_shortExact_biprod (F : A ⥤ B) [F.Additive]
     rw [← Functor.map_comp, biprod.inr_desc, Functor.map_neg]
     simp
   exact isZero_rightDerived_one_of_shortExact F hS
-    ((F.rightDerived 1).isZero_obj_biprod_of_isZero h₁ h₂) (epi_of_epi_fac hcomp)
+    ((isZero_obj_biprod_of_isZero (F.rightDerived 1) h₁ h₂)) (epi_of_epi_fac hcomp)
 
 end CategoryTheory.Functor
 
@@ -217,6 +219,7 @@ end ConjugateComparison
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasInjectiveResolutions_modules enoughInjectives_modules
   isGrothendieckAbelian_modules etaleModulePullback_additive
@@ -224,7 +227,7 @@ attribute [local instance] hasInjectiveResolutions_modules enoughInjectives_modu
 
 attribute [local instance 5000] modulePushforward_additive
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The direct image along an étale morphism preserves injective objects: its left adjoint, the
 restriction, is exact. -/
@@ -243,7 +246,7 @@ theorem isZero_rightDerived_one_modulePushforward_obj_of_isEtale {X Y Z : Algebr
   have := preservesInjectiveObjects_modulePushforward_of_isEtale B S hS j hj
   have := preservesFiniteLimits_modulePushforward B S hS j
   have := preservesFiniteLimits_modulePushforward B S hS h
-  exact Functor.isZero_rightDerived_one_map_of_comp _ _ M <| hM.of_iso
+  exact CategoryTheory.Functor.isZero_rightDerived_one_map_of_comp _ _ M <| hM.of_iso
     ((Stacks.Cohomology.CompositeRightDerived.rightDerivedNatIso
       (modulePushforwardCompIso B S hS j h) 1).app M)
 
@@ -271,7 +274,7 @@ theorem isZero_rightDerived_one_of_eds (G : Modules.{u, u} B S hS W.obj W.proper
           (edsLowerShriekAdjInter B S hS hsq))).app G))) :
     IsZero (((modulePushforward B S hS h).rightDerived 1).obj G) := by
   have := preservesFiniteLimits_modulePushforward B S hS h
-  exact Functor.isZero_rightDerived_one_of_shortExact_biprod (modulePushforward B S hS h)
+  exact CategoryTheory.Functor.isZero_rightDerived_one_of_shortExact_biprod (modulePushforward B S hS h)
     (shortExact_edsRestrictPushMayerVietorisLowerShriek B S hS hsq G)
     (isZero_rightDerived_one_modulePushforward_obj_of_isEtale B S hS _
       (isEtale_edsOpenHom B S hS hsq) h _ hU)
@@ -298,7 +301,7 @@ theorem epi_modulePushforward_map_conjugate_edsShriekEtaleComparison
         ((edsAdjInter B S hS hsq).comp (edsLowerShriekAdjInter B S hS hsq))
         (edsShriekEtaleComparison B S hS hsq (edsLowerShriekAdjEtale B S hS hsq)
           (edsLowerShriekAdjInter B S hS hsq))).app G = _ :=
-    conjugateEquiv_factorLeftAdjointComparison_app
+    CategoryTheory.conjugateEquiv_factorLeftAdjointComparison_app
       (edsAdjEtale B S hS hsq) (etaleModulePullbackAdjunction B S hS (edsSnd B S hS hsq)
         (isEtale_edsSnd B S hS hsq)) (edsAdjInter B S hS hsq)
       (edsLowerShriekAdjEtale B S hS hsq) (edsLowerShriekAdjInter B S hS hsq)
@@ -324,3 +327,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

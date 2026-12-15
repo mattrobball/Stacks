@@ -32,6 +32,7 @@ those obtained by quotienting a fixed algebra over the original ring.
 * [Stacks Project, Tag 097U](https://stacks.math.columbia.edu/tag/097U)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.ProEtale
@@ -207,3 +208,4 @@ theorem etale_faithfullyFlat_retracts_quotient
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

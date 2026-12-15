@@ -75,9 +75,10 @@ nose, so both `w` equations are `rfl`.
 * [Stacks Project, Tag 03CD](https://stacks.math.columbia.edu/tag/03CD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.PresheafOfCategories
 
@@ -292,3 +293,4 @@ point of `Z` that the base of `Y` is, together with the section of `F` that `Y` 
 end CategoryTheory.PresheafOfCategories
 
 end
+end Stacks

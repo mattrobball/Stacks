@@ -116,19 +116,19 @@ private theorem dimension_ge_of_strictSpecializationChain (X : Scheme.{u}) (n : 
     (n : WithBot ℕ∞) ≤ topologicalKrullDim X := by
   let p : LTSeries (IrreducibleCloseds X) := {
     length := n
-    toFun := fun i => IrreducibleCloseds.closureSingleton (c i)
+    toFun := fun i => Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton (c i)
     step := fun i => show
-      IrreducibleCloseds.closureSingleton (c i.castSucc) <
-        IrreducibleCloseds.closureSingleton (c i.succ) from by
+      Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton (c i.castSucc) <
+        Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton (c i.succ) from by
       refine lt_of_le_of_ne ?_ ?_
-      · rw [← SetLike.coe_subset_coe, IrreducibleCloseds.coe_closureSingleton,
-          IrreducibleCloseds.coe_closureSingleton]
+      · rw [← SetLike.coe_subset_coe, Stacks.TopologicalSpace.IrreducibleCloseds.coe_closureSingleton,
+          Stacks.TopologicalSpace.IrreducibleCloseds.coe_closureSingleton]
         exact closure_minimal
           (Set.singleton_subset_iff.mpr (hc i).2.mem_closure)
           isClosed_closure
       · intro heq
         have hclosure : closure ({c i.castSucc} : Set X) = closure {c i.succ} := by
-          simpa only [IrreducibleCloseds.coe_closureSingleton] using
+          simpa only [Stacks.TopologicalSpace.IrreducibleCloseds.coe_closureSingleton] using
             congrArg (fun z : IrreducibleCloseds X => (z : Set X)) heq
         exact (hc i).1 (inseparable_iff_eq.mp (inseparable_iff_closure_eq.mpr hclosure))
   }
@@ -226,7 +226,7 @@ private theorem chainFunctionGroup_subsingleton_of_etale_dim_lt
 
 /-- Every sieve in the topology of a big étale site is refined by one of the chosen covering
 families. -/
-private theorem exists_etale_cover_refinement (B : BigEtaleSite.{u})
+private theorem exists_etale_cover_refinement (B : AlgebraicGeometry.BigEtaleSite.{u})
     {X : B.Scheme} {S : Sieve X} (hS : S ∈ B.topology X) :
     ∃ E : PreZeroHypercover X, B.IsCovering ⟨X, E⟩ ∧ Sieve.generate E.presieve₀ ≤ S := by
   change B.precoverage.Saturate X S at hS
@@ -266,12 +266,12 @@ private theorem exists_etale_cover_refinement (B : BigEtaleSite.{u})
 
 /-- A chosen covering family of a big étale site consists of étale morphisms and is jointly
 surjective. -/
-private theorem etaleCover_properties (B : BigEtaleSite.{u})
+private theorem etaleCover_properties (B : AlgebraicGeometry.BigEtaleSite.{u})
     {X : B.Scheme} (E : PreZeroHypercover X) (hE : B.IsCovering ⟨X, E⟩) :
     (∀ i, Etale ((B.inclusion).map (E.f i))) ∧
       (∀ x : (B.inclusion).obj X, ∃ i, ∃ y : (B.inclusion).obj (E.X i),
         ((B.inclusion).map (E.f i)).base y = x) := by
-  have hEt : IsEtaleCovering ⟨X, E⟩ := BigEtaleSite.IsCovering.etale hE
+  have hEt : AlgebraicGeometry.IsEtaleCovering ⟨X, E⟩ := AlgebraicGeometry.BigEtaleSite.IsCovering.etale hE
   change (E.map B.inclusion).presieve₀ ∈ Scheme.etalePrecoverage _ at hEt
   have hprops := (Scheme.ofArrows_mem_precoverage_iff (P := @Etale)
     (X := fun i => (B.inclusion).obj (E.X i))
@@ -308,7 +308,7 @@ private noncomputable def chainRestriction {X Y : Scheme.{u}} (n : ℕ) (f : X �
     by_cases hc : IsStrictSpecializationChain n c <;> simp [hc]
 
 /-- The presheaf of chain functions of length `n` on a big étale site. -/
-private noncomputable def dimensionChainPresheaf (B : BigEtaleSite.{u}) (n : ℕ) :
+private noncomputable def dimensionChainPresheaf (B : AlgebraicGeometry.BigEtaleSite.{u}) (n : ℕ) :
     B.Schemeᵒᵖ ⥤ AddCommGrpCat.{u} where
   obj X := AddCommGrpCat.of (chainFunctionGroup ((B.inclusion).obj (unop X)) n)
   map f := AddCommGrpCat.ofHom
@@ -357,7 +357,7 @@ private noncomputable def dimensionChainPresheaf (B : BigEtaleSite.{u}) (n : ℕ
 /-- The chain presheaf is separated for a chosen covering family: a chain of the base lifts to
 one of a member, because generalizations lift along the flat morphism and the lifted points
 stay distinct. -/
-private theorem chainFunctionGroup_eq_of_etale_cover (B : BigEtaleSite.{u}) (n : ℕ)
+private theorem chainFunctionGroup_eq_of_etale_cover (B : AlgebraicGeometry.BigEtaleSite.{u}) (n : ℕ)
     {X : B.Scheme} (E : PreZeroHypercover X) (hE : B.IsCovering ⟨X, E⟩)
     (a b : chainFunctionGroup ((B.inclusion).obj X) n)
     (hab : ∀ i, chainRestriction n (E.f i).hom a = chainRestriction n (E.f i).hom b) :
@@ -390,7 +390,7 @@ private theorem chainFunctionGroup_eq_of_etale_cover (B : BigEtaleSite.{u}) (n :
   · rw [a.property c hc, b.property c hc]
 
 /-- The chain presheaf is separated for the topology of a big étale site. -/
-private theorem dimensionChainPresheaf_separated (B : BigEtaleSite.{u}) (n : ℕ)
+private theorem dimensionChainPresheaf_separated (B : AlgebraicGeometry.BigEtaleSite.{u}) (n : ℕ)
     {X : B.Scheme} (S : Sieve X) (hS : S ∈ B.topology X)
     (a b : ToType ((dimensionChainPresheaf B n).obj (op X)))
     (hab : ∀ ⦃Y : B.Scheme⦄ (f : Y ⟶ X) (_hf : S f),
@@ -447,7 +447,7 @@ private theorem chainRestriction_bijective_of_homeomorph {X Y : Scheme.{u}}
 /-- A thickening is a homeomorphism on points, so restriction of chain functions along it is an
 isomorphism already at the level of presheaves. -/
 private theorem dimensionChainPresheaf_map_isIso_of_isThickening
-    (B : BigEtaleSite.{u}) (n : ℕ) {X X' : B.Scheme} (i : X ⟶ X')
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (n : ℕ) {X X' : B.Scheme} (i : X ⟶ X')
     (hi : Stacks.Thickenings.IsThickening ((B.inclusion).map i)) :
     IsIso ((dimensionChainPresheaf B n).map i.op) := by
   let f := (B.inclusion).map i
@@ -462,7 +462,7 @@ private theorem dimensionChainPresheaf_map_isIso_of_isThickening
 
 /-- The chain presheaf lifted to `AddCommGrpCat.{u + 1}`, its sheafification, and the
 comparison map together with the properties of sheafification that are used below. -/
-private structure DimensionSheafData (B : BigEtaleSite.{u}) (n : ℕ) where
+private structure DimensionSheafData (B : AlgebraicGeometry.BigEtaleSite.{u}) (n : ℕ) where
   /-- The universe-lifted chain presheaf. -/
   presheaf : B.Schemeᵒᵖ ⥤ AddCommGrpCat.{u + 1}
   /-- Its sheafification. -/
@@ -477,7 +477,7 @@ private structure DimensionSheafData (B : BigEtaleSite.{u}) (n : ℕ) where
   locallyInjective : Presheaf.IsLocallyInjective B.topology unit
 
 /-- Sheafification of the universe-lifted chain presheaf, with its comparison map. -/
-private noncomputable def dimensionSheafData (B : BigEtaleSite.{u}) (n : ℕ) :
+private noncomputable def dimensionSheafData (B : AlgebraicGeometry.BigEtaleSite.{u}) (n : ℕ) :
     DimensionSheafData B n := by
   letI : HasWeakSheafify B.topology AddCommGrpCat.{u + 1} := inferInstance
   let P : B.Schemeᵒᵖ ⥤ AddCommGrpCat.{u + 1} :=
@@ -495,7 +495,7 @@ private noncomputable def dimensionSheafData (B : BigEtaleSite.{u}) (n : ℕ) :
 
 /-- The comparison map to the sheafification is injective on sections, because the chain
 presheaf is separated. -/
-private theorem dimensionSheafData_unit_injective (B : BigEtaleSite.{u}) (n : ℕ)
+private theorem dimensionSheafData_unit_injective (B : AlgebraicGeometry.BigEtaleSite.{u}) (n : ℕ)
     (X : B.Scheme) (a b : ToType ((dimensionSheafData B n).presheaf.obj (op X)))
     (h : (dimensionSheafData B n).unit.app (op X) a =
       (dimensionSheafData B n).unit.app (op X) b) :
@@ -516,13 +516,13 @@ private theorem dimensionSheafData_unit_injective (B : BigEtaleSite.{u}) (n : �
 
 /-- A sheaf of abelian groups on a big étale site detecting dimension `n`: the sheafification of
 the presheaf of `ZMod 2`-valued functions on the strict specialization chains of length `n`. -/
-public noncomputable def dimensionDetectingSheaf (B : BigEtaleSite.{u}) (n : ℕ) :
+public noncomputable def dimensionDetectingSheaf (B : AlgebraicGeometry.BigEtaleSite.{u}) (n : ℕ) :
     Sheaf B.topology AddCommGrpCat.{u + 1} := by
   let D := dimensionSheafData B n
   exact ⟨D.sheafification, D.isSheaf⟩
 
 /-- Two sections of a sheaf agree if they agree on every member of a chosen covering family. -/
-private theorem eq_of_etale_cover_map_eq (B : BigEtaleSite.{u}) {X : B.Scheme}
+private theorem eq_of_etale_cover_map_eq (B : AlgebraicGeometry.BigEtaleSite.{u}) {X : B.Scheme}
     {E : PreZeroHypercover X} (hE : B.IsCovering ⟨X, E⟩) {F : B.Schemeᵒᵖ ⥤ AddCommGrpCat.{u + 1}}
     (hF : Presheaf.IsSheaf B.topology F) (s t : ToType (F.obj (op X)))
     (h : ∀ i, F.map (E.f i).op s = F.map (E.f i).op t) : s = t := by
@@ -535,7 +535,7 @@ private theorem eq_of_etale_cover_map_eq (B : BigEtaleSite.{u}) {X : B.Scheme}
 
 /-- Sections of `dimensionDetectingSheaf B n` vanish on schemes of dimension less than `n`. -/
 public theorem dimensionDetectingSheaf_subsingleton_of_dim_lt
-    (B : BigEtaleSite.{u}) (n : ℕ) (X : B.Scheme)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (n : ℕ) (X : B.Scheme)
     (hX : topologicalKrullDim ((B.inclusion).obj X) < (n : WithBot ℕ∞)) :
     Subsingleton ((dimensionDetectingSheaf B n).obj.obj (Opposite.op X)) := by
   let D := dimensionSheafData B n
@@ -570,7 +570,7 @@ public theorem dimensionDetectingSheaf_subsingleton_of_dim_lt
 /-- Sections of `dimensionDetectingSheaf B n` are nonzero on schemes of dimension at least
 `n`. -/
 public theorem dimensionDetectingSheaf_nontrivial_of_dim_ge
-    (B : BigEtaleSite.{u}) (n : ℕ) (X : B.Scheme)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (n : ℕ) (X : B.Scheme)
     (hX : (n : WithBot ℕ∞) ≤ topologicalKrullDim ((B.inclusion).obj X)) :
     Nontrivial ((dimensionDetectingSheaf B n).obj.obj (Opposite.op X)) := by
   let D := dimensionSheafData B n
@@ -592,7 +592,7 @@ public theorem dimensionDetectingSheaf_nontrivial_of_dim_ge
 
 /-- Restriction along a thickening is an isomorphism on the universe-lifted chain presheaf. -/
 private theorem dimensionSheafData_presheaf_map_isIso_of_isThickening
-    (B : BigEtaleSite.{u}) (n : ℕ) {X X' : B.Scheme} (i : X ⟶ X')
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (n : ℕ) {X X' : B.Scheme} (i : X ⟶ X')
     (hi : Stacks.Thickenings.IsThickening ((B.inclusion).map i)) :
     IsIso ((dimensionSheafData B n).presheaf.map i.op) := by
   dsimp [dimensionSheafData, DimensionSheafData.presheaf]
@@ -602,7 +602,7 @@ private theorem dimensionSheafData_presheaf_map_isIso_of_isThickening
 
 /-- Thickenings are stable under base change. -/
 private theorem dimensionSheafData_baseChange_isThickening
-    (B : BigEtaleSite.{u}) {W X Y Z : B.Scheme} (p : W ⟶ X) (q : W ⟶ Y)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) {W X Y Z : B.Scheme} (p : W ⟶ X) (q : W ⟶ Y)
     (f : X ⟶ Z) (g : Y ⟶ Z) (hpb : IsPullback p q f g)
     (hg : Stacks.Thickenings.IsThickening ((B.inclusion).map g)) :
     Stacks.Thickenings.IsThickening ((B.inclusion).map p) := by
@@ -621,7 +621,7 @@ covering of the closed subscheme is refined by the base change of one of the amb
 and on each member the two sections agree because the presheaf restriction is an
 isomorphism. -/
 private theorem dimensionSheafData_map_injective_of_isThickening
-    (B : BigEtaleSite.{u}) (n : ℕ) {X X' : B.Scheme} (i : X ⟶ X')
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (n : ℕ) {X X' : B.Scheme} (i : X ⟶ X')
     (hi : Stacks.Thickenings.IsThickening ((B.inclusion).map i)) :
     Function.Injective ((dimensionSheafData B n).sheafification.map i.op) := by
   let D := dimensionSheafData B n
@@ -668,14 +668,14 @@ private theorem dimensionSheafData_map_injective_of_isThickening
   exact eq_of_etale_cover_map_eq B hE D.isSheaf s t heq
 
 /-- An étale covering family of a big étale site generates a covering sieve. -/
-private theorem etaleFamily_mem_topology (B : BigEtaleSite.{u})
+private theorem etaleFamily_mem_topology (B : AlgebraicGeometry.BigEtaleSite.{u})
     {X : B.Scheme} (E : PreZeroHypercover X)
-    (hE : IsEtaleCovering ⟨X, E⟩) :
+    (hE : AlgebraicGeometry.IsEtaleCovering ⟨X, E⟩) :
     Sieve.ofArrows E.X E.f ∈ B.topology X := by
   obtain ⟨V, hV, hcomb⟩ := B.exists_covering_rep ⟨X, E⟩ hE
   rcases hcomb with ⟨hXV, hEq⟩
   cases hXV
-  have hpres := PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hEq
+  have hpres := CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hEq
   change Sieve.generate E.presieve₀ ∈ B.topology V.1
   rw [hpres]
   exact B.precoverage.generate_mem_toGrothendieck ⟨V.2, rfl, hV⟩
@@ -711,7 +711,7 @@ private noncomputable def thickeningEtaleLift_pullbackIso {X X' Y : Scheme.{u}}
   (thickeningEtaleEquivalence i hi).counitIso.app (Scheme.Etale.mk f)
 
 /-- The family of lifts along a thickening of the members of a chosen covering family. -/
-private noncomputable def affineEtaleLiftFamily (B : BigEtaleSite.{u})
+private noncomputable def affineEtaleLiftFamily (B : AlgebraicGeometry.BigEtaleSite.{u})
     {X X' : B.Scheme} (i : X ⟶ X')
     (hi : Stacks.Thickenings.IsThickening ((B.inclusion).map i))
     (E : PreZeroHypercover X) (hE : B.IsCovering ⟨X, E⟩) :
@@ -722,15 +722,15 @@ private noncomputable def affineEtaleLiftFamily (B : BigEtaleSite.{u})
 /-- The family of affine opens of the lifts along a thickening of the members of a chosen
 covering family, as a family in the big étale site: each affine open is of finite type over the
 ambient scheme, hence below the size cutoff. -/
-private noncomputable def affineEtaleLiftHypercover (B : BigEtaleSite.{u})
+private noncomputable def affineEtaleLiftHypercover (B : AlgebraicGeometry.BigEtaleSite.{u})
     {X X' : B.Scheme} (i : X ⟶ X')
     (hi : Stacks.Thickenings.IsThickening ((B.inclusion).map i))
     (E : PreZeroHypercover X) (hE : B.IsCovering ⟨X, E⟩) : PreZeroHypercover X' := by
   let V := affineEtaleLiftFamily B i hi E hE
   let T : ∀ k : E.I₀, Scheme.{u} := fun k => (V k).left
   let I := Σ k : E.I₀, (T k).affineOpens
-  have hsize (j : I) : (↑j.2.val : Scheme.{u}).size < B.cutoff :=
-    (Scheme.size_le_of_locallyOfFiniteType
+  have hsize (j : I) : (AlgebraicGeometry.Scheme.size (↑j.2.val : Scheme.{u})) < B.cutoff :=
+    (AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType
       (j.2.val.ι ≫ (V j.1).hom)).trans_lt X'.property
   exact ⟨I, fun j => ⟨(↑j.2.val : Scheme.{u}), hsize j⟩,
     fun j => ObjectProperty.homMk (j.2.val.ι ≫ (V j.1).hom)⟩
@@ -738,11 +738,11 @@ private noncomputable def affineEtaleLiftHypercover (B : BigEtaleSite.{u})
 /-- The lifted family is an étale covering of the ambient scheme: it is étale because the lifts
 are and affine opens are, and jointly surjective because a thickening is surjective on points
 and the original family covers the closed subscheme. -/
-private theorem affineEtaleLiftHypercover_isEtaleCovering (B : BigEtaleSite.{u})
+private theorem affineEtaleLiftHypercover_isEtaleCovering (B : AlgebraicGeometry.BigEtaleSite.{u})
     {X X' : B.Scheme} (i : X ⟶ X')
     (hi : Stacks.Thickenings.IsThickening ((B.inclusion).map i))
     (E : PreZeroHypercover X) (hE : B.IsCovering ⟨X, E⟩) :
-    IsEtaleCovering ⟨X', affineEtaleLiftHypercover B i hi E hE⟩ := by
+    AlgebraicGeometry.IsEtaleCovering ⟨X', affineEtaleLiftHypercover B i hi E hE⟩ := by
   classical
   let V := affineEtaleLiftFamily B i hi E hE
   let T : ∀ k : E.I₀, Scheme.{u} := fun k => (V k).left
@@ -814,7 +814,7 @@ over the closed subscheme is given on an étale covering, the covering lifts to 
 scheme, the local sections transport along the lifts because the presheaf restriction is an
 isomorphism, and they glue because restriction along a thickening is injective. -/
 private theorem dimensionSheafData_map_surjective_of_isThickening
-    (B : BigEtaleSite.{u}) (n : ℕ) {X X' : B.Scheme} (i : X ⟶ X')
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (n : ℕ) {X X' : B.Scheme} (i : X ⟶ X')
     (hi : Stacks.Thickenings.IsThickening ((B.inclusion).map i)) :
     Function.Surjective ((dimensionSheafData B n).sheafification.map i.op) := by
   classical
@@ -833,7 +833,7 @@ private theorem dimensionSheafData_map_surjective_of_isThickening
   choose a ha using hlocal
   let V := affineEtaleLiftFamily B i hi E hE
   let A := affineEtaleLiftHypercover B i hi E hE
-  have hA : IsEtaleCovering ⟨X', A⟩ :=
+  have hA : AlgebraicGeometry.IsEtaleCovering ⟨X', A⟩ :=
     affineEtaleLiftHypercover_isEtaleCovering B i hi E hE
   have hcoverA : Sieve.ofArrows A.X A.f ∈ B.topology X' :=
     etaleFamily_mem_topology B A hA
@@ -988,7 +988,7 @@ private theorem dimensionSheafData_map_surjective_of_isThickening
 /-- The canonical restriction map of `dimensionDetectingSheaf B n` along a thickening is an
 isomorphism. -/
 public theorem dimensionDetectingSheaf_map_isIso_of_isThickening
-    (B : BigEtaleSite.{u}) (n : ℕ) {X X' : B.Scheme} (i : X ⟶ X')
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (n : ℕ) {X X' : B.Scheme} (i : X ⟶ X')
     (hi : Stacks.Thickenings.IsThickening ((B.inclusion).map i)) :
     IsIso ((dimensionDetectingSheaf B n).obj.map i.op) := by
   let D := dimensionSheafData B n
@@ -1002,7 +1002,7 @@ public theorem dimensionDetectingSheaf_map_isIso_of_isThickening
 abelian groups `G` on it whose sections over `X` are zero when `\dim(X) < n`, are nonzero when
 `\dim(X) \ge n`, and restrict isomorphically along a thickening `X \subset X'`. -/
 @[stacks 05LE]
-public theorem exists_sheaf_detecting_dimension (B : BigEtaleSite.{u}) (n : ℕ) :
+public theorem exists_sheaf_detecting_dimension (B : AlgebraicGeometry.BigEtaleSite.{u}) (n : ℕ) :
     ∃ G : Sheaf B.topology AddCommGrpCat.{u + 1},
       (∀ X : B.Scheme, topologicalKrullDim ((B.inclusion).obj X) < (n : WithBot ℕ∞) →
           Subsingleton (G.obj.obj (Opposite.op X))) ∧

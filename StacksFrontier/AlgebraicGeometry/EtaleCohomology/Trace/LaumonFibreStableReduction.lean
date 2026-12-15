@@ -47,7 +47,7 @@ propositions:
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale Matrix
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Matrix
 
 universe u
 
@@ -61,30 +61,30 @@ the fibres of `σ` are pure of weight `β + 1` off a curve `D = 0` over `k` (the
 fibre over `k'` pass to the compositum `k' k₀`: the geometric cohomology is the same, with the
 Frobenius of `k' k₀` a power of that of `k'`. -/
 public def LaumonFibrePureDescentInput : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
     [Fact ℓ.Prime] [ConnectedSpace U.obj]
     (k : Type u) [Field k] [Fintype k] (e : U.obj ⟶ Spec (.of (Polynomial k))) [IsIso e]
-    (x : GeometricPoint U.obj) (E : Type) [Field E] [Algebra ℚ_[ℓ] E] {d : ℕ}
-    (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
+    (x : AlgebraicGeometry.GeometricPoint U.obj) (E : Type) [Field E] [Algebra ℚ_[ℓ] E] {d : ℕ}
+    (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
     (ι' : E →+* ℂ) (β : ℤ) (ψ : AddChar k E) (n : ℕ)
     (k₀ : Type u) [Field k₀] [Fintype k₀] [Algebra k k₀]
-    (hX₀ : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k₀))))
-    (x₀ : GeometricPoint (Spec (.of (Polynomial k₀))))
+    (hX₀ : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k₀))))
+    (x₀ : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial k₀))))
     (hx₀ : x₀.map (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k₀))) ≫
-      inv e) = x)
+      CategoryTheory.inv e) = x)
     (D₀ : MvPolynomial (Fin 2) k₀), D₀ ≠ 0 →
     LaumonFibrePure B (Stacks.ArtinSchreier.specObject (Polynomial k₀) B hX₀) ℓ k₀
       (𝟙 (Spec (.of (Polynomial k₀)))) x₀ E b
-      (σ.comp (hx₀ ▸ (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
-        (Polynomial.mapRingHom (algebraMap k k₀))) ≫ inv e) x₀).toMonoidHom))
+      (σ.comp (hx₀ ▸ (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
+        (Polynomial.mapRingHom (algebraMap k k₀))) ≫ CategoryTheory.inv e) x₀).toMonoidHom))
       ι' β (ψ.compAddMonoidHom (Algebra.trace k k₀).toAddMonoidHom) n D₀ →
     ∃ D : MvPolynomial (Fin 2) k, D ≠ 0 ∧ LaumonFibrePure B U ℓ k e x E b σ ι' β ψ n D
 
@@ -96,23 +96,23 @@ off `Dᵢ = 0`, then the fibres of `σ` are pure of weight `β + 1` off `∏ D�
 twisted direct sum is the direct sum of the `H¹_c` of the twisted constituents, and commutes with
 the extension of scalars. -/
 public def LaumonFibrePureConstituentInput : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
     [Fact ℓ.Prime] [ConnectedSpace U.obj]
     (k : Type u) [Field k] [Fintype k] (e : U.obj ⟶ Spec (.of (Polynomial k))) [IsIso e]
-    (x : GeometricPoint U.obj) (E : Type) [Field E] [Algebra ℚ_[ℓ] E] {d : ℕ}
-    (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
+    (x : AlgebraicGeometry.GeometricPoint U.obj) (E : Type) [Field E] [Algebra ℚ_[ℓ] E] {d : ℕ}
+    (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
     (ι' : E →+* ℂ) (β : ℤ) (ψ : AddChar k E) (n : ℕ)
     (E' : Type) [Field E'] [Algebra ℚ_[ℓ] E'] [Algebra E E'] [IsScalarTower ℚ_[ℓ] E E'] {d' : ℕ}
     (b' : Module.Basis (Fin d') ℚ_[ℓ] E') (ι'' : E' →+* ℂ), ι''.comp (algebraMap E E') = ι' →
-    ∀ {r : ℕ} (ms : Fin r → ℕ) (σs : ∀ i, EtaleFundamentalGroup U.obj x →* GL (Fin (ms i)) E')
+    ∀ {r : ℕ} (ms : Fin r → ℕ) (σs : ∀ i, AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin (ms i)) E')
       (eqv : Fin m ≃ Σ i, Fin (ms i)) (M : GL (Σ i, Fin (ms i)) E'),
       (∀ g, (M : Matrix (Σ i, Fin (ms i)) (Σ i, Fin (ms i)) E') *
           Matrix.reindex eqv eqv ((σ g).val.map (algebraMap E E')) *
@@ -136,14 +136,14 @@ is semisimple by Clifford; choose `k₀` with the largest number of constituents
 dimension; split them over a finite `E'`; the eigenvalues of `σᵢ(F_y)` are among those of
 `σ(F_{y₀})^{[κ(y) : κ(y₀)]}`.) -/
 public def LaumonStableDecompositionInput : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime] [ConnectedSpace U.obj]
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime] [ConnectedSpace U.obj]
     (k : Type u) [Field k] [Fintype k] (f : U.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
     (e : U.obj ⟶ Spec (.of (Polynomial k))) [IsIso e]
     (_ : e ≫ Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))) = f)
     (p n : ℕ) [Fact p.Prime] [CharP k p] (_ : Fintype.card k = p ^ n)
-    (x : GeometricPoint U.obj)
+    (x : AlgebraicGeometry.GeometricPoint U.obj)
     (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E] {d : ℕ}
-    (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : EtaleFundamentalGroup U.obj x →* GL (Fin m) E),
+    (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin m) E),
     Continuous (restrictScalarsRep b σ) →
     ∀ (K : Type) [Field K] [IsAlgClosed K] [Algebra E K],
     (∀ W : Submodule K (Fin m → K),
@@ -153,15 +153,15 @@ public def LaumonStableDecompositionInput : Prop :=
         ((σ (geometricFrobeniusFamily f x y)).val.charpoly.map ι').IsRoot z →
         ‖z‖ = ((p ^ n : ℕ) : ℝ) ^ (((residueDegree f y.val : ℤ) * β : ℝ) / 2)) →
     ∃ (k₀ : Type u) (_ : Field k₀) (_ : Fintype k₀) (_ : Algebra k k₀)
-      (_ : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k₀))))
-      (x₀ : GeometricPoint (Spec (.of (Polynomial k₀))))
+      (_ : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k₀))))
+      (x₀ : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial k₀))))
       (hx₀ : x₀.map (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k₀))) ≫
-        inv e) = x)
+        CategoryTheory.inv e) = x)
       (n₀ : ℕ) (_ : Fintype.card k₀ = p ^ n₀)
       (E' : Type) (_ : Field E') (_ : Algebra ℚ_[ℓ] E') (_ : FiniteDimensional ℚ_[ℓ] E')
       (_ : Algebra E E') (_ : IsScalarTower ℚ_[ℓ] E E') (d' : ℕ)
       (b' : Module.Basis (Fin d') ℚ_[ℓ] E') (ι'' : E' →+* ℂ) (r : ℕ) (ms : Fin r → ℕ)
-      (σs : ∀ i, EtaleFundamentalGroup (Spec (.of (Polynomial k₀))) x₀ →* GL (Fin (ms i)) E')
+      (σs : ∀ i, AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k₀))) x₀ →* GL (Fin (ms i)) E')
       (eqv : Fin m ≃ Σ i, Fin (ms i)) (M : GL (Σ i, Fin (ms i)) E'),
       ι''.comp (algebraMap E E') = ι' ∧
       (∀ i, Continuous (restrictScalarsRep b' (σs i))) ∧
@@ -179,8 +179,8 @@ public def LaumonStableDecompositionInput : Prop :=
         ‖z‖ = ((p ^ n₀ : ℕ) : ℝ) ^ (((residueDegree
           (Spec.map (CommRingCat.ofHom (algebraMap k₀ (Polynomial k₀)))) y.val : ℤ) * β : ℝ) / 2)) ∧
       ∀ g, (M : Matrix (Σ i, Fin (ms i)) (Σ i, Fin (ms i)) E') *
-          Matrix.reindex eqv eqv (((σ.comp (hx₀ ▸ (etaleFundamentalGroupMap (Spec.map
-            (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k₀))) ≫ inv e)
+          Matrix.reindex eqv eqv (((σ.comp (hx₀ ▸ (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map
+            (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k₀))) ≫ CategoryTheory.inv e)
               x₀).toMonoidHom)) g).val.map (algebraMap E E')) *
           ((M⁻¹ : GL (Σ i, Fin (ms i)) E') : Matrix (Σ i, Fin (ms i)) (Σ i, Fin (ms i)) E') =
         Matrix.blockDiagonal' fun i => (σs i g).val
@@ -206,7 +206,7 @@ public theorem laumonFibreStableReductionInput_of_inputs (hA : LaumonFibrePureDe
     SmoothOfRelativeDimension.smooth 1 _
   have := Stacks.GenericFiniteEtale.connectedSpace_pullback_specMap_polynomial k₀
     (AlgebraicClosure k₀)
-  obtain ⟨j₀⟩ : Nonempty (CompactificationOf (Over.mk
+  obtain ⟨j₀⟩ : Nonempty (AlgebraicGeometry.CompactificationOf (Over.mk
     (Spec.map (CommRingCat.ofHom (algebraMap k₀ (Polynomial k₀)))))) := IsCofiltered.nonempty
   obtain ⟨ζ, hζ⟩ := hζ
   have hζ' : ∃ ζ' : E', IsPrimitiveRoot ζ' p :=

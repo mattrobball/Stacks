@@ -22,6 +22,7 @@ cocone of the finite type quasi-coherent submodules of `G` is a colimit cocone.
 * [Stacks Project, Tag 0829](https://stacks.math.columbia.edu/tag/0829)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
@@ -31,13 +32,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **The colimit assertion of Stacks 0829 from a filtered presentation by modules of finite
@@ -51,7 +53,7 @@ epimorphic.  Neither filteredness of the diagram nor any size condition on its i
 the directedness of the system of submodules is
 `AlgebraicGeometry.Space.isFiltered_finiteTypeQuasicoherentSubobject`. -/
 theorem nonempty_isColimit_finiteTypeQuasicoherentSubobjectCocone_of_isFinitePresentation
-    (G : Modules.{u, u} B S hS F hF) [G.IsQuasicoherentOnSite] {K : Type*} [Category* K]
+    (G : Modules.{u, u} B S hS F hF) [(SheafOfModules.IsQuasicoherentOnSite G)] {K : Type*} [Category* K]
     (D : K ⥤ Modules.{u, u} B S hS F hF) (φ : D ⟶ (Functor.const K).obj G)
     (hfp : ∀ k, (D.obj k).IsFinitePresentation) (hcol : IsColimit (Cocone.mk G φ)) :
     Nonempty (IsColimit (finiteTypeQuasicoherentSubobjectCocone B S hS F hF G)) := by
@@ -70,7 +72,7 @@ theorem nonempty_isColimit_finiteTypeQuasicoherentSubobjectCocone_of_isFinitePre
     rw [← himg]
     refine iSup_le fun k => ?_
     have := hfp k
-    have hq : (D.obj k).IsQuasicoherentOnSite :=
+    have hq : (SheafOfModules.IsQuasicoherentOnSite (D.obj k)) :=
       Stacks.SheafOfModules.isQuasicoherentOnSite_of_quasicoherentData
         (SheafOfModules.IsFinitePresentation.exists_quasicoherentData (D.obj k)).choose
     exact le_iSup (fun H : FiniteTypeQuasicoherentSubobject B S hS F hF G => H.obj)
@@ -82,3 +84,4 @@ theorem nonempty_isColimit_finiteTypeQuasicoherentSubobjectCocone_of_isFinitePre
 end AlgebraicGeometry.Space
 
 end
+end Stacks

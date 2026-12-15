@@ -29,6 +29,7 @@ is generated in degree one.
   from a degreewise symbol generated in degree one.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open AlgebraicGeometry.SemistableReduction
@@ -36,8 +37,9 @@ open AlgebraicGeometry.SemistableReduction
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
 
 namespace ExceptionalMonomialData
 
@@ -107,3 +109,4 @@ variable (k : Type u) [Field k] {e : projectiveLineProj k ≅ D.subscheme}
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

@@ -61,9 +61,10 @@ pro-object in the sense of Stacks 05PZ.
 * [Stacks Project, Tag 0G2X](https://stacks.math.columbia.edu/tag/0G2X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 attribute [-instance] CategoryTheory.Limits.instCategoryULiftHomULiftOfSmallCategory
@@ -494,3 +495,4 @@ public def isoOfSeqHomColimIso {F G : ℕᵒᵖ ⥤ 𝒟} (e : Pro.seqHomColim F
 end CategoryTheory.ProSeq
 
 end
+end Stacks

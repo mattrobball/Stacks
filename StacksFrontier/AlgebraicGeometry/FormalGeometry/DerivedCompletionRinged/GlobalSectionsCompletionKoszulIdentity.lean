@@ -88,13 +88,15 @@ matching data.
 * [Stacks Project, Tag 08U1](https://stacks.math.columbia.edu/tag/08U1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 attribute [local instance] hasFiniteBiproducts_sheafOfModules
@@ -145,10 +147,10 @@ theorem nonempty_iso_derivedCompletion_derivedGlobalSections_of_isKInjective
   obtain ⟨_, hlim⟩ := isDerivedLimit_derivedGlobalSections_derivedSheafHomSystem X
     (fun i ↦ globalSectionOfSections (ρ (a i))) (DerivedCategory.Q.obj J) A ρ
   obtain ⟨e⟩ := derivedKoszulHomTowerComparison X A ρ a J
-  have hJ := IsDerivedLimit.of_natIso
+  have hJ := CategoryTheory.Pretriangulated.IsDerivedLimit.of_natIso
     (Functor.isoWhiskerRight (globalSectionsKoszulSheafHomComplexSystemIso X A ρ a J)
-      DerivedCategory.Q) (IsDerivedLimit.of_natIso e hlim)
-  obtain ⟨iso⟩ := nonempty_iso_of_isDerivedLimit hJ
+      DerivedCategory.Q) (CategoryTheory.Pretriangulated.IsDerivedLimit.of_natIso e hlim)
+  obtain ⟨iso⟩ := CategoryTheory.Pretriangulated.nonempty_iso_of_isDerivedLimit hJ
     (KoszulCompletion.isDerivedLimit_coefficientKoszulTower_derivedCompletion a
       (((moduleGlobalSectionsOver X A ρ).mapHomologicalComplex (ComplexShape.up ℤ)).obj J))
   have : IsIso ((moduleGlobalSectionsDerivedUnit X A ρ).app J) :=
@@ -223,3 +225,4 @@ end Identity
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

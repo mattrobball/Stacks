@@ -42,7 +42,8 @@ Stacks 08WA).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Deformation.ToposThickening
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
@@ -93,8 +94,9 @@ theorem cubeSideIso_hom_app_eq_of_triangles {𝒱 𝒯 : Type*} [Category* 𝒱]
 end Deformation.ToposThickening
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {V W T T' : AlgebraicSpaces B S hS} (p : V ⟶ T) (i : V ⟶ W) (f : W ⟶ T') (t : T ⟶ T')
   (kk : V ⟶ T') (hf : i ≫ f = kk) (ht : p ≫ t = kk) (N : spaceModules T')
 
@@ -204,10 +206,11 @@ end Cube
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   {ξ : CoherentObject D} {T' : SchemesOver D.Y} (h : ξ.T ⟶ T')
   (hh : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h.left))
 
@@ -238,3 +241,4 @@ theorem relativeSquare_modulePullbackSquare_hom_app_eq_cubeSideIso_hom_app :
   modulePullbackSquare_hom_app_eq_cubeSideIso_hom_app_of_toRingedToposModulesHom ..
 
 end AlgebraicGeometry.Space.CoherentSituation
+end Stacks

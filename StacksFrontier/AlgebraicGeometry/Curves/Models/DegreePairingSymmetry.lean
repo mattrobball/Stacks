@@ -371,17 +371,17 @@ theorem componentDegree_invertibleSheaf_eq_finrank (k : Type u) [Field k] {X : S
     (D D' : X.IdealSheafData) [IsEffectiveCartierDivisor D']
     (g : D.subscheme ⟶ Spec (.of k)) (hg : IsProper g)
     (hdim : topologicalKrullDim D.subscheme ≤ 1)
-    (hD : IsIntegral D.subscheme) (hle : ¬ D' ≤ D) :
+    (hD : AlgebraicGeometry.IsIntegral D.subscheme) (hle : ¬ D' ≤ D) :
     componentDegree k D g hg hdim (Stacks.Divisors.invertibleSheaf' D')
         (Stacks.Divisors.isTensorInvertible_invertibleSheaf D') =
-      (Module.finrank k (cohomologyOverField k ((D'.comap D.subschemeι).subschemeι ≫ g)
+      (Module.finrank k (AlgebraicGeometry.cohomologyOverField k ((D'.comap D.subschemeι).subschemeι ≫ g)
         (SheafOfModules.unit (D'.comap D.subschemeι).subscheme.ringCatSheaf) 0) : ℤ) := by
   have := hg
-  have key := invertibleCurveDegree_eq_finrank_cohomologyOverField_zero_unit_zeroScheme k g hdim
+  have key := AlgebraicGeometry.invertibleCurveDegree_eq_finrank_cohomologyOverField_zero_unit_zeroScheme k g hdim
     ((Scheme.Modules.pullback D.subschemeι).obj (Stacks.Divisors.modulesInvertibleSheaf D'))
-    (restrictCanonicalSection D D')
-    (isRegularSection_restrictCanonicalSection D D' hD hle)
-  rw [zeroScheme_restrictCanonicalSection D D'] at key
+    (AlgebraicGeometry.restrictCanonicalSection D D')
+    (AlgebraicGeometry.isRegularSection_restrictCanonicalSection D D' hD hle)
+  rw [AlgebraicGeometry.zeroScheme_restrictCanonicalSection D D'] at key
   exact key
 
 /-! ### Distinct components of the special fibre are incomparable -/
@@ -423,7 +423,7 @@ residue field: the two closed immersions into `X` factor through the closed imme
 special fibre, which is a monomorphism, so the two structure morphisms over `k` agree. -/
 theorem specialFiberComponentToSpec_comapCommIso
     (Z Z' : irreducibleComponents S.specialFiber) :
-    ((comapCommIso (S.specialFiberComponentIdeal Z)
+    ((AlgebraicGeometry.comapCommIso (S.specialFiberComponentIdeal Z)
           (S.specialFiberComponentIdeal Z')).hom ≫
         ((S.specialFiberComponentIdeal Z).comap
           (S.specialFiberComponentIdeal Z').subschemeι).subschemeι) ≫
@@ -433,13 +433,13 @@ theorem specialFiberComponentToSpec_comapCommIso
           S.specialFiberComponentToSpec Z := by
   set p := ((S.specialFiberComponentIdeal Z').comap
     (S.specialFiberComponentIdeal Z).subschemeι).subschemeι with hp
-  set q := (comapCommIso (S.specialFiberComponentIdeal Z)
+  set q := (AlgebraicGeometry.comapCommIso (S.specialFiberComponentIdeal Z)
       (S.specialFiberComponentIdeal Z')).hom ≫
     ((S.specialFiberComponentIdeal Z).comap
       (S.specialFiberComponentIdeal Z').subschemeι).subschemeι with hq
   have h : p ≫ (S.specialFiberComponentIdeal Z).subschemeι =
       q ≫ (S.specialFiberComponentIdeal Z').subschemeι :=
-    comapCommIso_compat _ _
+    AlgebraicGeometry.comapCommIso_compat _ _
   have h3 : (p ≫ S.specialFiberComponentι Z) ≫ S.specialFiberι =
       (q ≫ S.specialFiberComponentι Z') ≫ S.specialFiberι := by
     rw [Category.assoc, Category.assoc, S.specialFiberComponentι_specialFiberι Z,
@@ -461,7 +461,7 @@ theorem componentDegree_specialFiberComponent_eq_finrank
         (Stacks.Divisors.invertibleSheaf' (S.specialFiberComponentIdeal Z'))
         (@Stacks.Divisors.isTensorInvertible_invertibleSheaf _ _
           (S.isEffectiveCartierDivisor_specialFiberComponent Z')) =
-      (Module.finrank S.k (cohomologyOverField S.k
+      (Module.finrank S.k (AlgebraicGeometry.cohomologyOverField S.k
         (((S.specialFiberComponentIdeal Z').comap
             (S.specialFiberComponentIdeal Z).subschemeι).subschemeι ≫
           S.specialFiberComponentToSpec Z)
@@ -502,7 +502,7 @@ theorem componentDegree_specialFiberComponent_comm
   · rfl
   · rw [S.componentDegree_specialFiberComponent_eq_finrank Z Z' hne,
       S.componentDegree_specialFiberComponent_eq_finrank Z' Z hne.symm]
-    exact congrArg _ (finrank_cohomologyOverField_comap_comm (S.specialFiberComponentIdeal Z)
+    exact congrArg _ (AlgebraicGeometry.finrank_cohomologyOverField_comap_comm (S.specialFiberComponentIdeal Z)
       (S.specialFiberComponentIdeal Z') S.k (S.specialFiberComponentToSpec Z)
       (S.specialFiberComponentToSpec Z') (S.specialFiberComponentToSpec_comapCommIso Z Z'))
 

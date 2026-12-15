@@ -104,7 +104,7 @@ variable {A B C : Type*} [Category* A] [Category* B] [Category* C]
 -- `Functor.isIso_rightDerivedFunctorPlusComp` and `Functor.rightDerivedFunctorPlusCompIso`
 -- are stated under.
 
-variable (hFG : ∀ I : A, Injective I → G.rightAcyclic (F.obj I))
+variable (hFG : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (F.obj I)))
 
 include hFG in
 /-- **[Stacks, Tag 015M].** If `F` carries the injective objects of `𝒜` to objects that are
@@ -113,9 +113,9 @@ right acyclic for `G`, the canonical map `R(G ∘ F) ⟶ RG ∘ RF` of [Stacks, 
 of the criterion `CategoryTheory.Functor.isIso_iff_rightAcyclic_obj_injective` complementary to
 `CategoryTheory.Functor.isIso_rightDerivedFunctorPlusComp`, which draws the same conclusion
 from the stronger hypothesis that `F` preserve injective objects. -/
-theorem isIso_compComparison : IsIso (Functor.rightDerivedFunctorPlusComp F G) :=
-  (Functor.isIso_iff_rightAcyclic_obj_injective F G _
-    (Functor.rightDerivedFunctorPlusComp_fac F G)).2 hFG
+theorem isIso_compComparison : IsIso (CategoryTheory.Functor.rightDerivedFunctorPlusComp F G) :=
+  (CategoryTheory.Functor.isIso_iff_rightAcyclic_obj_injective F G _
+    (CategoryTheory.Functor.rightDerivedFunctorPlusComp_fac F G)).2 hFG
 
 /-- The canonical isomorphism `R(G ∘ F) ≅ RG ∘ RF` of [Stacks, Tag 015M], under the
 acyclicity hypothesis `hFG`. Its `hom` is the canonical map of [Stacks, Tag 05T2], so it is
@@ -125,13 +125,13 @@ noncomputable def compIso :
     (F ⋙ G).rightDerivedFunctorPlus ≅
       F.rightDerivedFunctorPlus ⋙ G.rightDerivedFunctorPlus :=
   haveI := isIso_compComparison F G hFG
-  asIso (Functor.rightDerivedFunctorPlusComp F G)
+  asIso (CategoryTheory.Functor.rightDerivedFunctorPlusComp F G)
 
 /-- `compIso` is the canonical map. Recorded separately because `asIso` is not reducible, so
 that `rw` cannot see through it; rewriting with it is what makes the factorization
 `CategoryTheory.Functor.rightDerivedFunctorPlusComp_fac_app` available for `compIso`. -/
 theorem compIso_hom :
-    (compIso F G hFG).hom = Functor.rightDerivedFunctorPlusComp F G := rfl
+    (compIso F G hFG).hom = CategoryTheory.Functor.rightDerivedFunctorPlusComp F G := rfl
 
 end Composition
 
@@ -169,8 +169,8 @@ theorem squareUnitIso_hom_app (K : HomotopyCategory.Plus A) :
           (Functor.mapHomotopyCategoryPlusCompIso (F := F₁) (G := G₁) e).hom.app K) :=
   rfl
 
-variable (h₁ : ∀ I : A, Injective I → G₁.rightAcyclic (F₁.obj I))
-  (h₂ : ∀ I : A, Injective I → G₂.rightAcyclic (F₂.obj I))
+variable (h₁ : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G₁ (F₁.obj I)))
+  (h₂ : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G₂ (F₂.obj I)))
 
 /-- **The derived square.** Given a commutative square `e : F₁ ⋙ G₁ ≅ F₂ ⋙ G₂` of additive
 functors in which `F₁` carries injectives to `G₁`-acyclic objects and `F₂` carries injectives
@@ -205,8 +205,8 @@ theorem squareIso_hom_app (K : HomotopyCategory.Plus A) :
   -- The factorizations pinning the two canonical isomorphisms, read on `compIso` through
   -- `compIso_hom`; `Functor.rightDerivedFunctorPlusComp_fac_app` needs no acyclicity
   -- hypothesis, so this is the only place `h₁` and `h₂` enter.
-  have fac₁ := Functor.rightDerivedFunctorPlusComp_fac_app F₁ G₁ K
-  have fac₂ := Functor.rightDerivedFunctorPlusComp_fac_app F₂ G₂ K
+  have fac₁ := CategoryTheory.Functor.rightDerivedFunctorPlusComp_fac_app F₁ G₁ K
+  have fac₂ := CategoryTheory.Functor.rightDerivedFunctorPlusComp_fac_app F₂ G₂ K
   rw [← compIso_hom F₁ G₁ h₁] at fac₁
   rw [← compIso_hom F₂ G₂ h₂] at fac₂
   -- Precomposing with the coherence isomorphism is injective, and brings both sides into the
@@ -231,10 +231,10 @@ attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDeriv
 acyclic for it: the class of all objects is adapted to it in the sense of
 [Stacks, Tag 05T8]. -/
 theorem rightAcyclic_restrictScalars {R S : Type u} [Ring R] [Ring S] (g : R →+* S)
-    (M : ModuleCat.{u} S) : (ModuleCat.restrictScalars.{u} g).rightAcyclic M := by
+    (M : ModuleCat.{u} S) : (CategoryTheory.Functor.rightAcyclic (ModuleCat.restrictScalars.{u} g) M) := by
   have : PreservesFiniteLimits (ModuleCat.restrictScalars.{u} g) :=
     ⟨fun _ _ _ => ⟨fun {_} => inferInstance⟩⟩
-  exact Functor.le_rightAcyclic _ ⊤ (fun N => ⟨N, trivial, 𝟙 N, inferInstance⟩)
+  exact CategoryTheory.Functor.le_rightAcyclic _ ⊤ (fun N => ⟨N, trivial, 𝟙 N, inferInstance⟩)
     (fun _ hS _ _ => ⟨trivial, hS.map_of_exact _⟩) M trivial
 
 end RestrictScalars
@@ -311,8 +311,8 @@ is part (2) of [Stacks, Tag 01EX], in the form the derived square takes as input
 theorem rightAcyclic_modulePushforward_obj {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
     (V : Opens Y.carrier)
     (I : SheafOfModules.{u} (structureSheafRing X)) (hI : Injective I) :
-    (SheafOfModules.evaluation (structureSheafRing Y) (op V)).rightAcyclic
-      ((RingedSpaceModuleAdjunction.modulePushforward f).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (SheafOfModules.evaluation (structureSheafRing Y) (op V))
+      ((RingedSpaceModuleAdjunction.modulePushforward f).obj I)) :=
   have : Injective I := hI
   Stacks.Cohomology.PushforwardAcyclic.pushforward_injective_rightAcyclic f I V
 

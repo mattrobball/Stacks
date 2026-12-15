@@ -79,11 +79,13 @@ space. It is step P3 of the route to Stacks 0E6F.
 * [Stacks Project, Tag 04NW](https://stacks.math.columbia.edu/tag/04NW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -91,7 +93,7 @@ section Schematic
 
 open Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A point of a subspace lies in the range of the points of any larger subspace. -/
 private theorem mem_range_pointsMap_ι_of_le {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -143,7 +145,7 @@ neighbourhood of the point every base change of the family has representable tot
 open is the complement of the image of the closed complement of the schematic locus, which is
 closed because the family is proper. -/
 theorem exists_open_isRepresentable_of_forall_mem_schematicLocus (X : CurveFamily B hZ)
-    [IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj X.base)]
+    [AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj X.base)]
     (P : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj)
     (V : BigFppfOver B integerBase hZ) (v : V ⟶ P.siteObject) (q : yoneda.obj V ⟶ X.total.obj)
     (hq : IsPullback q (yoneda.map v) X.toBase.hom (yonedaEquiv.symm P.value))
@@ -152,7 +154,7 @@ theorem exists_open_isRepresentable_of_forall_mem_schematicLocus (X : CurveFamil
         (schematicLocus B integerBase hZ X.total.obj).toFunctor
         (schematicLocus B integerBase hZ X.total.obj).ι)) :
     ∃ (U' : BigFppfOver B integerBase hZ) (j : U' ⟶ X.base),
-      IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) ∧
+      AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) ∧
       (∃ t : P.siteObject ⟶ U', yoneda.map (t ≫ j) = yonedaEquiv.symm P.value) ∧
       ∀ (Y : CurveFamily B hZ) (φ : Y ⟶ X) (k : Y.base ⟶ U'), k ≫ j = φ.baseMap →
         Y.total.obj.IsRepresentable := by
@@ -192,7 +194,7 @@ theorem exists_open_isRepresentable_of_forall_mem_schematicLocus (X : CurveFamil
     obtain ⟨y, hy, -⟩ := exists_points_of_isPullback B integerBase hZ hq c p₀ hab
     exact hc (hy ▸ hsch y)
   -- the open subscheme `O` as an object of the site
-  have : QuasiCompact O.ι := inferInstance
+  have : AlgebraicGeometry.QuasiCompact O.ι := inferInstance
   have hU' : B.Contains O.toScheme :=
     Space.contains_of_locallyOfFiniteType_of_quasiCompact B integerBase hZ (Y₀ := X.base) O.ι
   let U' := BigFppfOver.siteObjectOver B integerBase hZ X.base hU' O.ι
@@ -202,18 +204,18 @@ theorem exists_open_isRepresentable_of_forall_mem_schematicLocus (X : CurveFamil
   have hrange : Set.range ((BigFppfOver.toScheme B integerBase hZ).map P.value) ⊆
       Set.range O.ι := by
     rintro _ ⟨x, rfl⟩
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact hPO x
   let t₀ : (BigFppfOver.toScheme B integerBase hZ).obj P.siteObject ⟶ O.toScheme :=
-    IsOpenImmersion.lift O.ι ((BigFppfOver.toScheme B integerBase hZ).map P.value) hrange
+    AlgebraicGeometry.IsOpenImmersion.lift O.ι ((BigFppfOver.toScheme B integerBase hZ).map P.value) hrange
   let t : P.siteObject ⟶ U' := homOfToScheme t₀
   refine ⟨U', j, (by
-    rw [hj]; exact (inferInstance : AlgebraicGeometry.IsOpenImmersion (Scheme.Opens.ι O))),
+    rw [hj]; exact (inferInstance : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Scheme.Opens.ι O))),
     ⟨t, ?_⟩, ?_⟩
   · rw [yonedaEquiv_symm_value]
     congr 1
     apply hom_ext_of_toScheme
-    exact (Functor.map_comp _ _ _).trans (IsOpenImmersion.lift_fac O.ι _ hrange)
+    exact (Functor.map_comp _ _ _).trans (AlgebraicGeometry.IsOpenImmersion.lift_fac O.ι _ hrange)
   · intro Y φ k hk
     have sqY : IsPullback φ.totalMap.hom Y.toBase.hom X.toBase.hom (schemeSpaceMap φ.baseMap).hom :=
       AlgebraicSpaces.isPullback_hom B integerBase hZ φ.cartesian
@@ -222,7 +224,7 @@ theorem exists_open_isRepresentable_of_forall_mem_schematicLocus (X : CurveFamil
       isOpenSubspace_preimage B integerBase hZ φ.totalMap.hom Sch X.total.property
         Y.total.property hSchO
     have hP'R : P'.toFunctor.IsRepresentable := by
-      have sq := (Subfunctor.isPullback_preimage φ.totalMap.hom Sch).paste_vert sqY
+      have sq := (CategoryTheory.Subfunctor.isPullback_preimage φ.totalMap.hom Sch).paste_vert sqY
       have _ := hSchR
       have hpb := isRepresentable_pullback B integerBase hZ
         (isAlgebraicSpace_yoneda B integerBase hZ X.base) hSchR
@@ -250,7 +252,7 @@ theorem exists_open_isRepresentable_of_forall_mem_schematicLocus (X : CurveFamil
       have hmemO : pointsToScheme B integerBase hZ X.base
           (pointsMap B integerBase hZ (yoneda.obj Y.base) (yoneda.map (k ≫ j))
             (pointsMap B integerBase hZ _ Y.toBase.hom y)) ∈ O := by
-        rw [pointsToScheme_pointsMap_yoneda, Functor.map_comp, Scheme.Hom.comp_apply]
+        rw [pointsToScheme_pointsMap_yoneda, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
         exact ((BigFppfOver.toScheme B integerBase hZ).map k (pointsToScheme B integerBase hZ
           Y.base (pointsMap B integerBase hZ _ Y.toBase.hom y))).property
       exact hmemO ⟨_, hz, rfl⟩
@@ -271,10 +273,10 @@ def SchemeNearFibreOfGoodDivisors
     (Good : ∀ V : BigFppfOver B integerBase hZ,
       ((BigFppfOver.toScheme B integerBase hZ).obj V).IdealSheafData → Prop) : Prop :=
   ∀ (X : CurveFamily B hZ)
-    (_ : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
-    (_ : IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
+    (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
+    (_ : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
     (P : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj)
-    (_ : IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map P.value))
+    (_ : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map P.value))
     (V : BigFppfOver B integerBase hZ) (v : V ⟶ P.siteObject) (q : yoneda.obj V ⟶ X.total.obj)
     (_ : IsPullback q (yoneda.map v) X.toBase.hom (yonedaEquiv.symm P.value))
     (D₁ D₂ : Space.ClosedSubspaces B integerBase hZ X.total.obj)
@@ -286,7 +288,7 @@ def SchemeNearFibreOfGoodDivisors
     Disjoint (E₁.support : Set ((BigFppfOver.toScheme B integerBase hZ).obj V))
       E₂.support → Good V E₁ → Good V E₂ →
     ∃ (U' : BigFppfOver B integerBase hZ) (j : U' ⟶ X.base),
-      IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) ∧
+      AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) ∧
       (∃ t : P.siteObject ⟶ U', yoneda.map (t ≫ j) = yonedaEquiv.symm P.value) ∧
       ∀ (Y : CurveFamily B hZ) (φ : Y ⟶ X) (k : Y.base ⟶ U'), k ≫ j = φ.baseMap →
         Y.total.obj.IsRepresentable
@@ -297,7 +299,7 @@ variable {B hZ}
 
 attribute [local instance] Space.hasInjectiveResolutions_modules
 
-open Opposite TopologicalSpace Space
+open _root_.Opposite _root_.TopologicalSpace Space
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 
 /-- **Relative dimension zero along the fibre, from a quasi-finite fibre map.** Let `G ⊆ X` be an
@@ -316,15 +318,15 @@ theorem hasRelativeDimensionAt_zero_of_fibre (X : CurveFamily B hZ)
     (hgπ : g ≫ yoneda.map πT = G.ι ≫ X.toBase.hom)
     (hg : IsLocallyOfFiniteType B integerBase hZ g)
     (Vo : BigFppfOver B integerBase hZ) (ι : Vo ⟶ V)
-    (hι : IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map ι))
+    (hι : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map ι))
     (φ : yoneda.obj Vo ⟶ G.toFunctor) (hφ : φ ≫ G.ι = yoneda.map ι ≫ q)
     (ζ : (BigFppfOver.toScheme B integerBase hZ).obj Vo ⟶
       (BigFppfOver.toScheme B integerBase hZ).obj T)
-    (hζ1 : LocallyOfFiniteType ζ) (hζ2 : LocallyQuasiFinite ζ)
+    (hζ1 : AlgebraicGeometry.LocallyOfFiniteType ζ) (hζ2 : AlgebraicGeometry.LocallyQuasiFinite ζ)
     (hζ : ∀ (A : Space.SmallEtale B integerBase hZ (yoneda.obj Vo))
       (C : Space.SmallEtale B integerBase hZ G.toFunctor) (k : A.obj.left ⟶ C.obj.left),
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj A.obj.left) →
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj C.obj.left) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj A.obj.left) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj C.obj.left) →
       yoneda.map k ≫ C.obj.hom = A.obj.hom ≫ φ →
       (BigFppfOver.toScheme B integerBase hZ).map (k ≫ yoneda.preimage (C.obj.hom ≫ g)) =
         (BigFppfOver.toScheme B integerBase hZ).map (yoneda.preimage A.obj.hom) ≫ ζ)
@@ -336,8 +338,8 @@ theorem hasRelativeDimensionAt_zero_of_fibre (X : CurveFamily B hZ)
   have hq' : IsPullback q (yoneda.map v) X.toBase.hom (yoneda.map pv) := by
     rwa [← yonedaEquiv_symm_value]
   let GP := G.preimage q
-  have sqA := (Subfunctor.isPullback_preimage q G).paste_vert hq'
-  let TP := pullback (yoneda.map πT) (yoneda.map pv)
+  have sqA := (CategoryTheory.Subfunctor.isPullback_preimage q G).paste_vert hq'
+  let TP := Limits.pullback (yoneda.map πT) (yoneda.map pv)
   have hTP : IsAlgebraicSpace B integerBase hZ TP :=
     isAlgebraicSpace_pullback B integerBase hZ _ _ (isAlgebraicSpace_yoneda _ _ _ T)
       (isAlgebraicSpace_yoneda _ _ _ P.siteObject) (isAlgebraicSpace_yoneda _ _ _ X.base)
@@ -384,7 +386,7 @@ theorem hasRelativeDimensionAt_zero_of_fibre (X : CurveFamily B hZ)
     have hcO : Space.IsOpenImmersion B integerBase hZ c :=
       isOpenImmersion_of_comp_mono B integerBase hZ c GP.ι
         (isOpenImmersion_yoneda_map B integerBase hZ ι hι)
-    have hc' : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    have hc' : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B integerBase hZ)).presheaf (A.obj.hom ≫ c) :=
       (isMultiplicative_presheaf_etale B integerBase hZ).comp_mem _ _ A.property
         (presheaf_etale_of_isOpenImmersion B integerBase hZ hcO)
@@ -404,9 +406,9 @@ theorem hasRelativeDimensionAt_zero_of_fibre (X : CurveFamily B hZ)
       rw [Category.assoc, hg'fst, ← Category.assoc, h3,
         show A.obj.hom ≫ φ = yoneda.map k ≫ C.obj.hom from hk.symm, Functor.map_comp,
         Functor.map_preimage, Category.assoc]
-    have hAet : Etale ((BigFppfOver.toScheme B integerBase hZ).map
+    have hAet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map
         (yoneda.preimage A.obj.hom)) := by
-      have h2 : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      have h2 : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B integerBase hZ)).presheaf (yoneda.map a.hom.left) :=
         hAhom ▸ A.property
       have h4 : yoneda.preimage A.obj.hom = a.hom.left :=
@@ -414,10 +416,10 @@ theorem hasRelativeDimensionAt_zero_of_fibre (X : CurveFamily B hZ)
       rw [h4]
       exact (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B integerBase hZ _ _).1 h2
     have hZζ := hζ A C k hAaff hCaff hk
-    have hlqfS : LocallyQuasiFinite ((BigFppfOver.toScheme B integerBase hZ).map
+    have hlqfS : AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B integerBase hZ).map
         (k ≫ yoneda.preimage (C.obj.hom ≫ g))) := by
       rw [hZζ]; infer_instance
-    have hlftS : LocallyOfFiniteType ((BigFppfOver.toScheme B integerBase hZ).map
+    have hlftS : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B integerBase hZ).map
         (k ≫ yoneda.preimage (C.obj.hom ≫ g))) := by
       rw [hZζ]; infer_instance
     have hlqf : IsLocallyQuasiFinite B integerBase hZ ((A.obj.hom ≫ c) ≫ g') := by
@@ -441,7 +443,7 @@ theorem hasRelativeDimensionAt_zero_of_fibre (X : CurveFamily B hZ)
   exact h
 
 /-- Two successive restrictions of a section of the structure sheaf are one restriction. -/
-theorem presheaf_map_map_apply (Z : Scheme.{u}) {W₁ W₂ W₃ : Z.Opens} (i : W₂ ⟶ W₁) (j : W₃ ⟶ W₂)
+theorem presheaf_map_map_apply (Z : AlgebraicGeometry.Scheme.{u}) {W₁ W₂ W₃ : Z.Opens} (i : W₂ ⟶ W₁) (j : W₃ ⟶ W₂)
     (l : W₃ ⟶ W₁) (x : Γ(Z, W₁)) :
     Z.presheaf.map j.op (Z.presheaf.map i.op x) = Z.presheaf.map l.op x := by
   rw [Subsingleton.elim l (j ≫ i), op_comp, Functor.map_comp, CommRingCat.comp_apply]
@@ -479,18 +481,18 @@ theorem restrict_ratioAt_eq_appLE (Y : AlgebraicSpaces B integerBase hZ)
     (A : Space.SmallEtale B integerBase hZ (yoneda.obj V))
     (C : Space.SmallEtale B integerBase hZ (openComplementSpace B integerBase hZ Y D).obj)
     (k : A.obj.left ⟶ C.obj.left)
-    (hAaff : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj A.obj.left))
-    (hCaff : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj C.obj.left))
+    (hAaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj A.obj.left))
+    (hCaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj C.obj.left))
     (hk : A.obj.hom ≫ q = yoneda.map k ≫ ((complementChart B integerBase hZ Y D).obj C).obj.hom)
     (hA : ⊤ ≤ (BigFppfOver.toScheme B integerBase hZ).map (yoneda.preimage A.obj.hom) ⁻¹ᵁ Uo) :
-    (Scheme.Γ.map ((BigFppfOver.toScheme B integerBase hZ).map k).op).hom
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B integerBase hZ).map k).op).hom
         (ratioAt B integerBase hZ Y D hD t C) =
       ((BigFppfOver.toScheme B integerBase hZ).map
           (yoneda.preimage A.obj.hom)).appLE Uo ⊤ hA f := by
   let d : ChartDiagram B integerBase hZ (schemeSpace V).obj Y.obj
       (ObjectProperty.homMk q : schemeSpace V ⟶ Y).hom :=
     ⟨A, (complementChart B integerBase hZ Y D).obj C, k, hk⟩
-  have hM : (Space.associatedInvertibleSheaf B integerBase hZ Y D hD).IsQuasicoherentOnSite :=
+  have hM : (SheafOfModules.IsQuasicoherentOnSite (Space.associatedInvertibleSheaf B integerBase hZ Y D hD)) :=
     Space.isQuasicoherentOnSite_of_isInvertible B integerBase hZ Y _
       (associatedInvertibleSheaf_isInvertible B integerBase hZ Y D hD)
   have h1 := globalSectionsPullbackMap_val_chartDiagram B integerBase hZ
@@ -534,10 +536,10 @@ relative dimension zero at `y` (Stacks 04NS), and `y` lies in the schematic locu
 theorem mem_schematicLocus_of_isGoodDivisor (hc : FibreDivisorSheafComparison B hZ)
     (hQ1 : FibreRatioRingHomFinite.{u}) (hQ2 : RangeLeOpenComplementOfPreimage B hZ)
     (X : CurveFamily B hZ)
-    (hA : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
-    (hN : IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
+    (hN : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
     (P : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj)
-    (hP : IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map P.value))
+    (hP : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map P.value))
     (V : BigFppfOver B integerBase hZ) (v : V ⟶ P.siteObject) (q : yoneda.obj V ⟶ X.total.obj)
     (hq : IsPullback q (yoneda.map v) X.toBase.hom (yonedaEquiv.symm P.value))
     (D : Space.ClosedSubspaces B integerBase hZ X.total.obj)
@@ -585,13 +587,13 @@ theorem mem_schematicLocus_of_isGoodDivisor (hc : FibreDivisorSheafComparison B 
         pointsMap B integerBase hZ _ iW.hom w = pointsMap B integerBase hZ _ q y := by
     -- the complement `V° = V ∖ E` as an object of the site
     let U : ((BigFppfOver.toScheme B integerBase hZ).obj V).Opens := E.support.compl
-    have : IsAffine U.toScheme := hUaff
+    have : AlgebraicGeometry.IsAffine U.toScheme := hUaff
     have hVo : B.Contains U.toScheme :=
       BigFppfSite.contains_of_locallyOfFinitePresentation B U.ι V.left.property
     let Vo := BigFppfOver.siteObjectOver B integerBase hZ V hVo U.ι
     let ι : Vo ⟶ V := BigFppfOver.siteMapOver B integerBase hZ V hVo U.ι
     have hι : ⊤ ≤ (BigFppfOver.toScheme B integerBase hZ).map ι ⁻¹ᵁ E.support.compl :=
-      (Scheme.Opens.ι_preimage_self U).ge
+      (AlgebraicGeometry.Scheme.Opens.ι_preimage_self U).ge
     have hQ := hQ2 X.total V q D E hDE Vo ι hι
     let φW : yoneda.obj Vo ⟶ W.obj :=
       Subfunctor.lift (yoneda.map ι ≫ q) (G := openComplement B integerBase hZ D.val)
@@ -600,17 +602,17 @@ theorem mem_schematicLocus_of_isGoodDivisor (hc : FibreDivisorSheafComparison B 
     obtain ⟨y₀, hy₀⟩ : y ∈ Set.range (pointsMap B integerBase hZ _ (yoneda.map ι)) := by
       refine mem_range_pointsMap_yoneda_map B integerBase hZ ι y ?_
       have hr : Set.range ((BigFppfOver.toScheme B integerBase hZ).map ι) = (U : Set _) :=
-        Scheme.Opens.range_ι U
+        AlgebraicGeometry.Scheme.Opens.range_ι U
       rwa [hr]
     refine ⟨pointsMap B integerBase hZ _ φW y₀, ?_, ?_⟩
     · -- the base field and the fibre over it
       let pv : P.siteObject ⟶ X.base := P.value
       have hq' : IsPullback q (yoneda.map v) X.toBase.hom (yoneda.map pv) := by
         rwa [← yonedaEquiv_symm_value]
-      have : IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) :=
+      have : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) :=
         X.isProper_toScheme_map_of_isPullback_schemeSpaceMap
           (isPullback_homMk_of_isPullback _ v q hq')
-      have : IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map pv) := hP
+      have : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map pv) := hP
       -- `ψ : Γ(Sb)[x₁..xₙ] → Γ(V, V°)`, `xⱼ ↦ fⱼ`, finite by (Q1)
       let ψ : MvPolynomial (Fin n) Γ((BigFppfOver.toScheme B integerBase hZ).obj X.base, ⊤) →+*
           Γ((BigFppfOver.toScheme B integerBase hZ).obj V, U) :=
@@ -621,35 +623,35 @@ theorem mem_schematicLocus_of_isGoodDivisor (hc : FibreDivisorSheafComparison B 
               ((BigFppfOver.toScheme B integerBase hZ).map pv).appTop.hom)) f
       have hψ : ψ.Finite := by
         refine hQ1 (K := P.carrier) ((BigFppfOver.toScheme B integerBase hZ).map v) U hUaff f hgen
-          ((Scheme.ΓSpecIso (.of P.carrier)).hom.hom.comp
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of P.carrier)).hom.hom.comp
             ((BigFppfOver.toScheme B integerBase hZ).map pv).appTop.hom)
-          ((Scheme.ΓSpecIso (.of P.carrier)).commRingCatIsoToRingEquiv.surjective.comp
-            (IsClosedImmersion.isAffine_surjective_of_isAffine _).2) ψ
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of P.carrier)).commRingCatIsoToRingEquiv.surjective.comp
+            (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine _).2) ψ
           (fun j => MvPolynomial.eval₂Hom_X' _ _ _) (fun a => ?_)
         rw [MvPolynomial.eval₂Hom_C]
         exact congrArg _ (congrArg _
-          (Iso.hom_inv_id_apply (Scheme.ΓSpecIso (.of P.carrier)) _).symm)
+          (Iso.hom_inv_id_apply (AlgebraicGeometry.Scheme.ΓSpecIso (.of P.carrier)) _).symm)
       -- `ζ : V° ≅ Spec Γ(V, V°) ⟶ 𝔸ⁿ_{Sb}`
       let ζ : (BigFppfOver.toScheme B integerBase hZ).obj Vo ⟶
           (BigFppfOver.toScheme B integerBase hZ).obj (affineSpaceOver X.base n) :=
-        hUaff.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom ψ)
-      have : IsFinite (Spec.map (CommRingCat.ofHom ψ)) := (IsFinite.SpecMap_iff _).2 hψ
-      have hζ1 : LocallyOfFiniteType ζ :=
-        inferInstanceAs (LocallyOfFiniteType (hUaff.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom ψ)))
-      have hζ2 : LocallyQuasiFinite ζ :=
-        inferInstanceAs (LocallyQuasiFinite (hUaff.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom ψ)))
+        hUaff.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ)
+      have : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ)) := (AlgebraicGeometry.IsFinite.SpecMap_iff _).2 hψ
+      have hζ1 : AlgebraicGeometry.LocallyOfFiniteType ζ :=
+        inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (hUaff.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ)))
+      have hζ2 : AlgebraicGeometry.LocallyQuasiFinite ζ :=
+        inferInstanceAs (AlgebraicGeometry.LocallyQuasiFinite (hUaff.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ)))
       have hζapp : ∀ P' : MvPolynomial (Fin n)
           Γ((BigFppfOver.toScheme B integerBase hZ).obj X.base, ⊤),
-          ζ.appTop ((Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin n)
+          ζ.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin n)
             Γ((BigFppfOver.toScheme B integerBase hZ).obj X.base, ⊤)))).inv P') =
             U.topIso.inv (ψ P') := by
         intro P'
-        have e := congrArg (fun φ => φ.hom ((Scheme.ΓSpecIso _).inv P'))
-          (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom ψ))
+        have e := congrArg (fun φ => φ.hom ((AlgebraicGeometry.Scheme.ΓSpecIso _).inv P'))
+          (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom ψ))
         simp only [CommRingCat.hom_comp, RingHom.comp_apply, Iso.inv_hom_id_apply,
           CommRingCat.hom_ofHom] at e
-        change hUaff.isoSpec.hom.appTop ((Spec.map (CommRingCat.ofHom ψ)).appTop _) = _
-        rw [IsAffineOpen.isoSpec_hom_appTop, CommRingCat.comp_apply]
+        change hUaff.isoSpec.hom.appTop ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ)).appTop _) = _
+        rw [AlgebraicGeometry.IsAffineOpen.isoSpec_hom_appTop, CommRingCat.comp_apply]
         exact congrArg U.topIso.inv.hom e
       have hgπ : g.hom ≫ yoneda.map (affineSpaceOverProj X.base n) =
           (openComplement B integerBase hZ D.val).ι ≫ X.toBase.hom :=
@@ -699,14 +701,14 @@ theorem mem_schematicLocus_of_isGoodDivisor (hc : FibreDivisorSheafComparison B 
           U.topIso.inv ≫ ((BigFppfOver.toScheme B integerBase hZ).map
             (yoneda.preimage A.obj.hom)).appTop := by
         rw [hgen' _ _ hA'map hA']
-        refine (Scheme.Hom.appLE_comp_appLE
+        refine (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE
           ((BigFppfOver.toScheme B integerBase hZ).map (yoneda.preimage A.obj.hom)) U.ι U ⊤ ⊤
-          (Scheme.Opens.ι_preimage_self U).ge (fun _ _ => trivial)).symm.trans ?_
+          (AlgebraicGeometry.Scheme.Opens.ι_preimage_self U).ge (fun _ _ => trivial)).symm.trans ?_
         congr 1
-        · refine (Scheme.Opens.ι_appLE U U ⊤ _).trans ?_
-          rw [Scheme.Opens.topIso_inv]
+        · refine (AlgebraicGeometry.Scheme.Opens.ι_appLE U U ⊤ _).trans ?_
+          rw [AlgebraicGeometry.Scheme.Opens.topIso_inv]
           exact congrArg _ (congrArg _ (Subsingleton.elim _ _))
-        · exact Scheme.Hom.appLE_eq_app _
+        · exact AlgebraicGeometry.Scheme.Hom.appLE_eq_app _
       -- the site morphism `A ⟶ C ⟶ Sb` is `A ⟶ V° ⟶ V ⟶ P ⟶ Sb`
       have hsite : k ≫ yoneda.preimage (C.obj.hom ≫ p.hom) =
           yoneda.preimage A.obj.hom ≫ ι ≫ v ≫ pv := by
@@ -719,10 +721,10 @@ theorem mem_schematicLocus_of_isGoodDivisor (hc : FibreDivisorSheafComparison B 
       have key1 : ∀ s, ((BigFppfOver.toScheme B integerBase hZ).map
           (yoneda.preimage (C.obj.hom ≫ g.hom))).appTop s =
           (MvPolynomial.eval₂Hom (pullbackToGlobalFunctions B integerBase hZ W X.base p) r
-            ((Scheme.ΓSpecIso _).hom s)).val (op C) := fun s =>
+            ((AlgebraicGeometry.Scheme.ΓSpecIso _).hom s)).val (op C) := fun s =>
         congrArg (fun φ => (φ s).val (op C)) (pullbackToGlobalFunctions_ratioMap X.base W p r)
       have key2 : ∀ P', ((BigFppfOver.toScheme B integerBase hZ).map
-          (k ≫ yoneda.preimage (C.obj.hom ≫ g.hom))).appTop ((Scheme.ΓSpecIso _).inv P') =
+          (k ≫ yoneda.preimage (C.obj.hom ≫ g.hom))).appTop ((AlgebraicGeometry.Scheme.ΓSpecIso _).inv P') =
           ((BigFppfOver.toScheme B integerBase hZ).map k).appTop
             ((MvPolynomial.eval₂Hom (pullbackToGlobalFunctions B integerBase hZ W X.base p) r
               P').val (op C)) := by
@@ -736,15 +738,15 @@ theorem mem_schematicLocus_of_isGoodDivisor (hc : FibreDivisorSheafComparison B 
         rw [Iso.inv_hom_id_apply]
       have hring : ((BigFppfOver.toScheme B integerBase hZ).map
             (k ≫ yoneda.preimage (C.obj.hom ≫ g.hom))).appTop.hom.comp
-            (Scheme.ΓSpecIso _).inv.hom =
+            (AlgebraicGeometry.Scheme.ΓSpecIso _).inv.hom =
           ((BigFppfOver.toScheme B integerBase hZ).map (yoneda.preimage A.obj.hom) ≫
             ζ).appTop.hom.comp
-            (Scheme.ΓSpecIso _).inv.hom := by
+            (AlgebraicGeometry.Scheme.ΓSpecIso _).inv.hom := by
         apply MvPolynomial.ringHom_ext
         · intro a
           have l1 : ((BigFppfOver.toScheme B integerBase hZ).map
               (k ≫ yoneda.preimage (C.obj.hom ≫ g.hom))).appTop
-              ((Scheme.ΓSpecIso _).inv (MvPolynomial.C a)) =
+              ((AlgebraicGeometry.Scheme.ΓSpecIso _).inv (MvPolynomial.C a)) =
               ((BigFppfOver.toScheme B integerBase hZ).map k).appTop
                 (((BigFppfOver.toScheme B integerBase hZ).map
                   (yoneda.preimage (C.obj.hom ≫ p.hom))).appTop a) := by
@@ -756,14 +758,14 @@ theorem mem_schematicLocus_of_isGoodDivisor (hc : FibreDivisorSheafComparison B 
               ((BigFppfOver.toScheme B integerBase hZ).map (yoneda.preimage A.obj.hom)).appTop
                 (U.ι.appTop (((BigFppfOver.toScheme B integerBase hZ).map v).appTop
                   (((BigFppfOver.toScheme B integerBase hZ).map pv).appTop a))) := by
-            rw [← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop, ← Functor.map_comp, hsite]
-            simp only [Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
+            rw [← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Functor.map_comp, hsite]
+            simp only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
             rfl
           have l4 : U.topIso.inv (ψ (MvPolynomial.C a)) =
               U.ι.appTop (((BigFppfOver.toScheme B integerBase hZ).map v).appTop
                 (((BigFppfOver.toScheme B integerBase hZ).map pv).appTop a)) := by
-            rw [MvPolynomial.eval₂Hom_C, RingHom.comp_apply, Scheme.Opens.topIso_inv,
-              Scheme.Opens.ι_appTop]
+            rw [MvPolynomial.eval₂Hom_C, RingHom.comp_apply, AlgebraicGeometry.Scheme.Opens.topIso_inv,
+              AlgebraicGeometry.Scheme.Opens.ι_appTop]
             exact presheaf_map_map_apply _ _ _ _ _
           refine l1.trans (l2.trans ?_)
           change _ = ((BigFppfOver.toScheme B integerBase hZ).map
@@ -774,8 +776,8 @@ theorem mem_schematicLocus_of_isGoodDivisor (hc : FibreDivisorSheafComparison B 
         · intro j
           have m1 : ((BigFppfOver.toScheme B integerBase hZ).map
               (k ≫ yoneda.preimage (C.obj.hom ≫ g.hom))).appTop
-              ((Scheme.ΓSpecIso _).inv (MvPolynomial.X j)) =
-              (Scheme.Γ.map ((BigFppfOver.toScheme B integerBase hZ).map k).op).hom
+              ((AlgebraicGeometry.Scheme.ΓSpecIso _).inv (MvPolynomial.X j)) =
+              (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B integerBase hZ).map k).op).hom
                 (ratioAt B integerBase hZ X.total D hD.1 (tl j) C) := by
             rw [key2, MvPolynomial.eval₂Hom_X']
             rfl
@@ -783,8 +785,8 @@ theorem mem_schematicLocus_of_isGoodDivisor (hc : FibreDivisorSheafComparison B 
           exact congrArg (fun x => ((BigFppfOver.toScheme B integerBase hZ).map
             (yoneda.preimage A.obj.hom)).appTop x)
             ((hζapp _).trans (congrArg _ (MvPolynomial.eval₂Hom_X' _ _ _))).symm
-      apply ext_of_isAffine
-      refine (cancel_epi (Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin n)
+      apply AlgebraicGeometry.ext_of_isAffine
+      refine (cancel_epi (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin n)
         Γ((BigFppfOver.toScheme B integerBase hZ).obj X.base, ⊤)))).inv).1 ?_
       exact CommRingCat.hom_ext hring
     · rw [← hy₀]
@@ -812,7 +814,7 @@ theorem schemeNearFibreOfGoodDivisors_of_fibreDivisorSheafComparison
     SchemeNearFibreOfGoodDivisors B hZ (IsGoodFibreDivisor B hZ) := by
   intro X hA hN P hP V v q hq D₁ D₂ E₁ E₂ hD₁ hD₂ hDE₁ hDE₂ hdisj hg₁ hg₂
   have := hA
-  have : IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj X.base) :=
+  have : AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj X.base) :=
     { toIsLocallyNoetherian := hN }
   refine exists_open_isRepresentable_of_forall_mem_schematicLocus X P V v q hq fun y => ?_
   by_cases h₁ : pointsToScheme B integerBase hZ V y ∈ E₁.support.compl
@@ -835,3 +837,4 @@ theorem schemeNearFibreOfGoodDivisors :
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

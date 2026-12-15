@@ -40,7 +40,7 @@ universe u
 
 namespace Stacks.Etale
 
-open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- Let `I` be an ideal of `A` inside the Jacobson radical and `m : M ⟶ Spec A` a closed
 morphism. Two morphisms `g₁ g₂ : M ⟶ U` over an étale `t : U ⟶ T` that agree on the closed fibre
@@ -68,10 +68,10 @@ theorem eq_of_pullbackFst_comp_eq {A : Type u} [CommRing A] {I : Ideal A}
   have hall : Set.range (pullback.lift g₁ g₂ hw).base ⊆
       Set.range (pullback.diagonal t).base := by
     rintro _ ⟨x, rfl⟩
-    obtain ⟨x', hx', hspec⟩ := hm.exists_specializes_mem_preimage
+    obtain ⟨x', hx', hspec⟩ := (Stacks.IsClosedMap.exists_specializes_mem_preimage hm
       (fun y ↦ by
         obtain ⟨z, hz, hyz⟩ := PrimeSpectrum.exists_specializes_mem_zeroLocus_of_le_jacobson hI y
-        exact ⟨z, mem_range_quotient_of_mem_zeroLocus I hz, hyz⟩) x
+        exact ⟨z, mem_range_quotient_of_mem_zeroLocus I hz, hyz⟩) x)
     refine hspec.mem_open hopen (hsub ?_)
     rwa [Scheme.Pullback.range_fst]
   obtain ⟨l, hl⟩ : ∃ l : M ⟶ U, l ≫ pullback.diagonal t = pullback.lift g₁ g₂ hw :=
@@ -95,12 +95,12 @@ variable {A : Type u} [CommRing A] {I : Ideal A} {X : Scheme.{u}}
 `f`, whose scheme is finite and étale over `X`, is effective with finite étale descended scheme as
 soon as its base change to the closed fibre `Spec (A/I)` is effective with finite étale descended
 scheme. -/
-theorem exists_descended_isFinite_etale_of_henselianPair (hI : HenselianPair A I)
-    [IsFinite f] (D : DescentDatum f) [IsFinite D.over.hom] [Etale D.over.hom]
+theorem _root_.Stacks.AlgebraicGeometry.DescentDatum.exists_descended_isFinite_etale_of_henselianPair (hI : Stacks.HenselianPair A I)
+    [IsFinite f] (D : Stacks.AlgebraicGeometry.DescentDatum f) [IsFinite D.over.hom] [Etale D.over.hom]
     (QZ : (D.changeDatum (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))).Descended)
     [IsFinite QZ.base.hom] [Etale QZ.base.hom] :
     ∃ Q : D.Descended, IsFinite Q.base.hom ∧ Etale Q.base.hom := by
-  have h09ZS := finiteEtaleBaseChange_isEquivalence_of_henselianPair A I hI
+  have h09ZS := Stacks.AlgebraicGeometry.finiteEtaleBaseChange_isEquivalence_of_henselianPair A I hI
   let QZobj : MorphismProperty.Over ((@IsFinite : MorphismProperty Scheme.{u}) ⊓ @Etale) ⊤
       (Spec (CommRingCat.of (A ⧸ I))) :=
     MorphismProperty.Over.mk ⊤ QZ.base.hom ⟨inferInstance, inferInstance⟩
@@ -144,7 +144,7 @@ theorem exists_descended_isFinite_etale_of_henselianPair (hI : HenselianPair A I
       θ.hom ≫ pullback.snd _ _ = (D.changeDatum _).over.hom ∧ θ.hom ≫ L ≫ e.hom = QZ.proj :=
     ⟨QZ.isPullback.isoIsPullback _ _ hG', IsPullback.isoIsPullback_hom_fst _ _ _ _,
       IsPullback.isoIsPullback_hom_snd _ _ _ _⟩
-  let E := (changePullbackFunctor f (Spec.map (CommRingCat.ofHom
+  let E := (Stacks.AlgebraicGeometry.DescentDatum.changePullbackFunctor f (Spec.map (CommRingCat.ofHom
     (Ideal.Quotient.mk I)))).objIso D
   have hEinv : E.inv.left ≫ (D.changeDatum _).over.hom =
       pullback.snd D.over.hom (pullback.fst f _) := Over.w E.inv
@@ -171,7 +171,7 @@ theorem exists_descended_isFinite_etale_of_henselianPair (hI : HenselianPair A I
   have hsq : IsPullback D.over.hom (φ ≫ pullback.fst Uobj.hom f) f (Over.mk Uobj.hom).hom :=
     (IsPullback.of_hasPullback Uobj.hom f).flip.of_iso (asIso φ).symm (Iso.refl _)
       (Iso.refl _) (Iso.refl _) (by simp [← hφ]) (by simp) (by simp) (by simp)
-  refine ⟨DescentDatum.Descended.mk (Over.mk Uobj.hom) (φ ≫ pullback.fst Uobj.hom f) hsq ?_,
+  refine ⟨Stacks.AlgebraicGeometry.DescentDatum.Descended.mk (Over.mk Uobj.hom) (φ ≫ pullback.fst Uobj.hom f) hsq ?_,
     ‹IsFinite Uobj.hom›, ‹Etale Uobj.hom›⟩
   · refine Stacks.Etale.eq_of_pullbackFst_comp_eq hI.le_jacobson
       (pullback.snd (D.over.hom ≫ f) f ≫ f) (Scheme.Hom.isClosedMap _) Uobj.hom _ _ ?_ ?_
@@ -205,34 +205,34 @@ theorem exists_descended_isFinite_etale_of_henselianPair (hI : HenselianPair A I
         ⟨pullback.lift (l₁ ≫ E.inv.left) l₂
           (by rw [Category.assoc, reassoc_of% hEinv, hl₁2, hl₂2]),
           pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
-      have hl : l ≫ (changePullbackFunctor f _).sourceMap D = pullback.fst _ _ := by
+      have hl : l ≫ (Stacks.AlgebraicGeometry.DescentDatum.changePullbackFunctor f _).sourceMap D = pullback.fst _ _ := by
         apply pullback.hom_ext
-        · rw [Category.assoc, (changePullbackFunctor f _).sourceMap_fst D, reassoc_of% hl1]
+        · rw [Category.assoc, (Stacks.AlgebraicGeometry.DescentDatum.changePullbackFunctor f _).sourceMap_fst D, reassoc_of% hl1]
           have h : E.inv.left ≫ E.hom.left ≫ pullback.fst D.over.hom
               (pullback.fst f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))) =
               pullback.fst D.over.hom _ := by
             rw [reassoc_of% hEih]
           exact (congrArg (l₁ ≫ ·) h).trans hl₁1
-        · rw [Category.assoc, (changePullbackFunctor f _).sourceMap_snd D, reassoc_of% hl2,
+        · rw [Category.assoc, (Stacks.AlgebraicGeometry.DescentDatum.changePullbackFunctor f _).sourceMap_snd D, reassoc_of% hl2,
             hl₂1]
       rw [← hl]
       simp only [Category.assoc]
-      rw [← reassoc_of% ((changePullbackFunctor f _).gluing D),
-        reassoc_of% ((changePullbackFunctor f _).targetMap_snd D), hkey,
+      rw [← reassoc_of% ((Stacks.AlgebraicGeometry.DescentDatum.changePullbackFunctor f _).gluing D),
+        reassoc_of% ((Stacks.AlgebraicGeometry.DescentDatum.changePullbackFunctor f _).targetMap_snd D), hkey,
         reassoc_of% QZ.proj_invariant, ← hkey,
-        ← reassoc_of% ((changePullbackFunctor f _).sourceMap_fst D)]
+        ← reassoc_of% ((Stacks.AlgebraicGeometry.DescentDatum.changePullbackFunctor f _).sourceMap_fst D)]
 
 section RestrictOpen
 
-attribute [local implicit_reducible] restrictOpen
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.DescentDatum.restrictOpen
 
 /-- Let `(A, I)` be a henselian pair, `f : X ⟶ Spec A` finite, and `D` a descent datum relative
 to `f` with scheme `V` étale over `X`. Let `W` and `W'` be complementary opens of `V`, with `W`
 transition-invariant and finite over `Spec A`, and `W'` with empty closed fibre. If the base
 change of `D` to the closed fibre is effective with finite étale descended scheme, then the
 restriction of `D` to `W` is effective with descended scheme finite étale over `Spec A`. -/
-theorem exists_descended_restrictOpen_isFinite_etale_of_henselianPair (hI : HenselianPair A I)
-    [IsFinite f] (D : DescentDatum f) [Etale D.over.hom] (W W' : D.over.left.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.DescentDatum.exists_descended_restrictOpen_isFinite_etale_of_henselianPair (hI : Stacks.HenselianPair A I)
+    [IsFinite f] (D : Stacks.AlgebraicGeometry.DescentDatum f) [Etale D.over.hom] (W W' : D.over.left.Opens)
     (hWW' : IsCompl W W') (hW : D.IsTransitionInvariant W)
     (hfin : IsFinite ((W.ι ≫ D.over.hom) ≫ f))
     (hempty : IsEmpty (pullback ((W'.ι ≫ D.over.hom) ≫ f)
@@ -254,7 +254,7 @@ theorem exists_descended_restrictOpen_isFinite_etale_of_henselianPair (hI : Hens
       have : pullback.fst D.over.hom
           (pullback.fst f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))) p ∈
           (W : Set D.over.left) ∪ (W' : Set D.over.left) := by
-        rw [union_coe_eq_univ_of_isCompl hWW']
+        rw [Stacks.AlgebraicGeometry.DescentDatum.union_coe_eq_univ_of_isCompl hWW']
         exact Set.mem_univ _
       exact this.resolve_left hv
     obtain ⟨w, hw⟩ : pullback.fst D.over.hom _ p ∈ Set.range W'.ι := by
@@ -289,15 +289,15 @@ theorem exists_descended_restrictOpen_isFinite_etale_of_henselianPair (hI : Hens
       · rw [Category.assoc, hm1, pullback.lift_fst_assoc, IsOpenImmersion.lift_fac,
           Category.id_comp]
       · rw [Category.assoc, hm2, pullback.lift_snd, Category.id_comp]
-  let g := (changePullbackFunctor f
+  let g := (Stacks.AlgebraicGeometry.DescentDatum.changePullbackFunctor f
     (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))).functor.map (D.restrictOpenHom W hW)
   have : IsIso ((Over.pullback y).map k) := by
     have : IsIso ((Over.forget _).map ((Over.pullback y).map k)) := hmiso
     exact isIso_of_reflects_iso _ (Over.forget _)
   have : IsIso (g.hom ()) := by
-    have : g.hom () = ((changePullbackFunctor f _).objIso (D.restrictOpen W hW)).hom ≫
-        (Over.pullback y).map k ≫ ((changePullbackFunctor f _).objIso D).inv := by
-      rw [reassoc_of% ((changePullbackFunctor f
+    have : g.hom () = ((Stacks.AlgebraicGeometry.DescentDatum.changePullbackFunctor f _).objIso (D.restrictOpen W hW)).hom ≫
+        (Over.pullback y).map k ≫ ((Stacks.AlgebraicGeometry.DescentDatum.changePullbackFunctor f _).objIso D).inv := by
+      rw [reassoc_of% ((Stacks.AlgebraicGeometry.DescentDatum.changePullbackFunctor f
         (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))).map (D.restrictOpenHom W hW)),
         Iso.hom_inv_id, Category.comp_id]
     rw [this]
@@ -311,10 +311,10 @@ theorem exists_descended_restrictOpen_isFinite_etale_of_henselianPair (hI : Hens
       proj := (g.hom ()).left ≫ QZ.proj
       isPullback := QZ.isPullback.of_iso (asIso (g.hom ()).left).symm (Iso.refl _) (Iso.refl _)
         (Iso.refl _) (by rw [← hgw]; simp) (by simp) (by simp) (by simp)
-      proj_invariant := Descended.comp_proj_invariant g QZ }
+      proj_invariant := Stacks.AlgebraicGeometry.DescentDatum.Descended.comp_proj_invariant g QZ }
   have : IsFinite QZ'.base.hom := ‹IsFinite QZ.base.hom›
   have : Etale QZ'.base.hom := ‹Etale QZ.base.hom›
-  exact exists_descended_isFinite_etale_of_henselianPair hI (D.restrictOpen W hW) QZ'
+  exact Stacks.AlgebraicGeometry.DescentDatum.exists_descended_isFinite_etale_of_henselianPair hI (D.restrictOpen W hW) QZ'
 
 end RestrictOpen
 

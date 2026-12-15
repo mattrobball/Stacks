@@ -37,6 +37,7 @@ a normal ring need not be a domain.
 
 @[expose] public section
 
+namespace Stacks
 /-- Normality is local on the spectrum: if every prime `q` of `S` has an `f ∉ q` with `S_f`
 normal, then `S` is normal, the localization `S_q` being a localization of `S_f`. -/
 theorem IsNormalRing.of_forall_exists_away {S : Type*} [CommRing S]
@@ -65,7 +66,7 @@ theorem Algebra.isNormalRing_of_smooth (R S : Type*) [CommRing R] [CommRing S] [
   exact ⟨f, hf, IsNormalRing.of_etale (R := MvPolynomial (Fin n) R)
     (isNormalRing_mvPolynomial (Fin n) hR)⟩
 
-open scoped TensorProduct in
+open scoped _root_.TensorProduct in
 /-- The base change of a normal ring `N` to a localization of a smooth `A`-algebra is normal:
 `N ⊗[A] C` is smooth over `N`, hence normal by `Algebra.isNormalRing_of_smooth`, and `N ⊗[A] B` is
 a localization of it. -/
@@ -86,3 +87,4 @@ theorem Algebra.isNormalRing_tensorProduct_of_smooth_of_isLocalization (A N C B 
       (by ext c; simp [RingHom.algebraMap_toAlgebra, F])
   exact hNC.isLocalization (S.map (Algebra.TensorProduct.includeRight (R := A) (A := N)))
     (N ⊗[A] B)
+end Stacks

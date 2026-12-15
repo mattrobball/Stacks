@@ -22,15 +22,17 @@ public import StacksFrontier.CategoryTheory.Sites.Stack.MorPresheafCartesianLift
   extensions between the two complexes.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- Composing, through a comparison `τ : Lab ≅ Lb ⋙ La`, the identity of `Lb M` with the inverse
 of `τ` at `M` followed by an isomorphism `ρ : Lab ≅ L'` gives `ρ` at `M`. -/
@@ -43,8 +45,9 @@ theorem fibreComp_symm_app_trans_id {C₀ : Type*} {C₁ : Type*} {C₂ : Type*}
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : ComplexesSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : ComplexesSituation B S hS)
 
 attribute [local instance] complexesCategory
 
@@ -108,7 +111,7 @@ presheaf of Stacks 00Y1.** -/
 def overToSchemesOverPointsIso {Z : BigFppfOver B S hS} {H : AlgebraicSpaces B S hS}
     (p : H ⟶ (schemeSpaceFunctor B S hS).obj Z) :
     (overToSchemesOver B S hS Z).op ⋙ spacePointsOver p ≅
-      OverShriek.fiber (𝟙 (yoneda.obj Z)) p.hom :=
+      CategoryTheory.OverShriek.fiber (𝟙 (yoneda.obj Z)) p.hom :=
   NatIso.ofComponents (fun g => Equiv.toIso (Equiv.subtypeEquivRight (fun x => by
     change _ = yonedaEquiv (yoneda.map g.unop.hom) ↔ _ = g.unop.hom
     rw [yonedaEquiv_yoneda_map]
@@ -122,7 +125,7 @@ theorem isULiftAlgebraicOverSlice_of_isAffineFinitePresentation {Z : BigFppfOver
     (hR : IsAffineFinitePresentationAlgebraicSpaceOver ((schemeSpaceFunctor B S hS).obj Z) R) :
     Stack.IsULiftAlgebraicOverSlice.{u, u + 1} ((overToSchemesOver B S hS Z).op ⋙ R) := by
   obtain ⟨H, p, -, -, ⟨e⟩⟩ := hR
-  exact ⟨OverShriek.fiber (𝟙 (yoneda.obj Z)) p.hom,
+  exact ⟨CategoryTheory.OverShriek.fiber (𝟙 (yoneda.obj Z)) p.hom,
     Stack.IsAlgebraicOverSlice.of_over (Over.mk p.hom) H.property,
     ⟨Functor.isoWhiskerRight (overToSchemesOverPointsIso p).symm uliftFunctor.{u + 1} ≪≫
       Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ e⟩⟩
@@ -163,11 +166,11 @@ of `x` and `y` along `g : V ⟶ U` are isomorphic in the fibre over `V`, the two
 `U ⟶ Y` agree after composition with `g`. -/
 theorem fiberBaseMap_eq_of_hom {U V : BigFppfOver B S hS}
     [(complexesFunctor D).IsFibered] (x y : (complexesFunctor D).Fiber U) (g : V ⟶ U)
-    (m : (complexesFunctor D).pullbackFiber x g ⟶ (complexesFunctor D).pullbackFiber y g) :
+    (m : (CategoryTheory.Functor.pullbackFiber (complexesFunctor D) x g) ⟶ (CategoryTheory.Functor.pullbackFiber (complexesFunctor D) y g)) :
     (schemeSpaceFunctor B S hS).map g ≫ D.fiberBaseMap x =
       (schemeSpaceFunctor B S hS).map g ≫ D.fiberBaseMap y := by
-  let x' := (complexesFunctor D).pullbackFiber x g
-  let y' := (complexesFunctor D).pullbackFiber y g
+  let x' := (CategoryTheory.Functor.pullbackFiber (complexesFunctor D) x g)
+  let y' := (CategoryTheory.Functor.pullbackFiber (complexesFunctor D) y g)
   have hx := D.map_comp_baseMapOver (Functor.IsPreFibered.pullbackMap x.property
       g) g x'.property x.property
   have hy := D.map_comp_baseMapOver (Functor.IsPreFibered.pullbackMap y.property
@@ -301,9 +304,9 @@ instance (g : Over T.left) : (complexesFunctor D).IsHomLift g.hom (sliceTestLift
 
 /-- The pullbacks of `(T, E)` along the schemes over `T.left` form a family of cartesian lifts. -/
 def sliceTestLiftFamily :
-    Functor.CartesianLiftFamily (complexesFunctor D)
+    CategoryTheory.Functor.CartesianLiftFamily (complexesFunctor D)
       (⟨⟨T, E, hE, hX⟩, rfl⟩ : (complexesFunctor D).Fiber T.left) :=
-  Functor.CartesianLiftFamily.ofStronglyCartesian (sliceTestFiber T E hE hX)
+  CategoryTheory.Functor.CartesianLiftFamily.ofStronglyCartesian (sliceTestFiber T E hE hX)
     (sliceTestLift T E hE hX) (fun g =>
       (complexesFunctor_isFiberedInGroupoids D).isStronglyCartesian (sliceTestLift T E hE hX g))
 
@@ -331,7 +334,7 @@ theorem sliceTestTrans_comp_lift {g₁ g₂ : Over T.left} (h : g₁ ⟶ g₂) :
   refine ComplexesHom.ext (sliceTest_map_comp_sliceTestHom T h) ?_
   have h0 : ((sliceTestTrans T E hE hX h).comp (sliceTestLift T E hE hX g₂)).fibre =
       (D.relativeMapComparison (sliceTest_map_comp_sliceTestHom T h)).hom.app E :=
-    (ComplexesHom.comp_fibre _ _).trans (Functor.fibreComp_symm_app_trans_id
+    (ComplexesHom.comp_fibre _ _).trans (CategoryTheory.Functor.fibreComp_symm_app_trans_id
       (D.compComparison ((sliceTest D T).map h) (sliceTestHom D T g₂))
       (D.relativeMapComparison (sliceTest_map_comp_sliceTestHom T h)) E)
   rw [h0, relativeMapComparison_hom_app]
@@ -340,14 +343,14 @@ theorem sliceTestTrans_comp_lift {g₁ g₂ : Over T.left} (h : g₁ ⟶ g₂) :
 /-- The transition morphisms of the family of pullbacks are the explicit ones. -/
 theorem sliceTestLiftFamily_trans {g₁ g₂ : Over T.left} (h : g₁ ⟶ g₂) :
     (sliceTestLiftFamily T E hE hX).trans h = (sliceTestTrans T E hE hX h : _ ⟶ _) :=
-  @Functor.CartesianLiftFamily.trans_eq _ _ _ _ _ _ _ (sliceTestLiftFamily T E hE hX) _ _ h
+  @CategoryTheory.Functor.CartesianLiftFamily.trans_eq _ _ _ _ _ _ _ (sliceTestLiftFamily T E hE hX) _ _ h
     _ (isHomLift_sliceTestTrans T E hE hX h) (sliceTestTrans_comp_lift T E hE hX h)
 
 variable (D) in
 /-- **The cone of base changes over a test scheme.**  For a test scheme `T` over `Y`, the base
 changes `X_V` along the test schemes `V ⟶ T.left ⟶ Y`, with the morphisms `X_V ⟶ X_T`. -/
 def sliceTestCone (T : SchemesOver D.Y) :
-    PullbackData.ConeTo (sliceTest D T ⋙ baseChangeOver D.f ⋙ Over.forget D.X) (D.space T) where
+    CategoryTheory.PullbackData.ConeTo (sliceTest D T ⋙ baseChangeOver D.f ⋙ Over.forget D.X) (D.space T) where
   leg g := D.relativeMap (sliceTestHom D T g)
   w h := (baseChangeMap_comp D.f _ _).symm.trans
     (congrArg (baseChangeMap D.f) (sliceTest_map_comp_sliceTestHom T h))
@@ -410,7 +413,7 @@ theorem sliceTestHomOf_restrict {g₁ g₂ : Over T.left} (h : g₁ ⟶ g₂)
   refine ComplexesHom.ext (sliceTest_map_comp_sliceTestHom T h).symm ?_
   refine Eq.trans ?_ (ComplexesHom.comp_fibre (sliceTestTrans T E hE hX h)
     (sliceTestHomOf T E hE hX E' hE' hX' g₂ α hα)).symm
-  exact PullbackData.eqToHom_comp_conjHom_triangle (smallEtaleDerivedPullbackData B S hS)
+  exact CategoryTheory.PullbackData.eqToHom_comp_conjHom_triangle (smallEtaleDerivedPullbackData B S hS)
     (D.relativeMap ((sliceTest D T).map h)) (D.relativeMap (sliceTestHom D T g₂))
     (baseChangeMap_comp D.f ((sliceTest D T).map h) (sliceTestHom D T g₂))
     (congrArg D.relativeMap (sliceTest_map_comp_sliceTestHom T h)) ((sliceTestCone D T).w h) α
@@ -441,10 +444,10 @@ theorem homOverEquiv_naturality {g₁ g₂ : Over T.left} (h : g₁ ⟶ g₂)
         h.op (homOverEquiv T E hE hX E' hE' hX' g₂ α) := by
   let X := ((smallEtaleDerivedPullbackData B S hS).relHomIsoFunctor
     (smallEtaleDerivedPullbackData_isCoherent B S hS) (sliceTestCone D T) E' E).map h.op α
-  have e := PullbackData.relHomIsoFunctor_map_coe (smallEtaleDerivedPullbackData B S hS)
+  have e := CategoryTheory.PullbackData.relHomIsoFunctor_map_coe (smallEtaleDerivedPullbackData B S hS)
     (smallEtaleDerivedPullbackData_isCoherent B S hS) (sliceTestCone D T) E' E h α
   have e1 := homOverEquiv_apply_coe T E hE hX E' hE' hX' g₁ X
-  have e2 := Functor.CartesianLiftFamily.homOverPresheaf_map_coe (sliceTestLiftFamily T E hE hX)
+  have e2 := CategoryTheory.Functor.CartesianLiftFamily.homOverPresheaf_map_coe (sliceTestLiftFamily T E hE hX)
     (⟨T, E', hE', hX'⟩ : ComplexesObject D) h (homOverEquiv T E hE hX E' hE' hX' g₂ α)
   have e3 := homOverEquiv_apply_coe T E hE hX E' hE' hX' g₂ α
   have e4 := sliceTestHomOf_congr T E hE hX E' hE' hX' g₁ e X.property (e ▸ X.property)
@@ -497,8 +500,8 @@ theorem isULiftAlgebraic_relHom (h0DLC3 : RelativeDerivedHomRepresentableOfFibre
 of their complexes.** -/
 def isomPresheafIsoRelIso :
     letI : (complexesFunctor D).IsFibered := (complexesFunctor_isFiberedInGroupoids D).isFibered
-    (complexesFunctor D).isomPresheaf
-        (⟨⟨T, E, hE, hX⟩, rfl⟩ : (complexesFunctor D).Fiber T.left) ⟨⟨T, E', hE', hX'⟩, rfl⟩ ≅
+    (CategoryTheory.Functor.isomPresheaf (complexesFunctor D)
+        (⟨⟨T, E, hE, hX⟩, rfl⟩ : (complexesFunctor D).Fiber T.left) ⟨⟨T, E', hE', hX'⟩, rfl⟩) ≅
       (smallEtaleDerivedPullbackData B S hS).relHomIsoFunctor
         (smallEtaleDerivedPullbackData_isCoherent B S hS) (sliceTestCone D T) E' E :=
   letI : (complexesFunctor D).IsFibered := (complexesFunctor_isFiberedInGroupoids D).isFibered
@@ -522,27 +525,27 @@ theorem isULiftAlgebraic_isomPresheaf (h0DLC3 : RelativeDerivedHomRepresentableO
       Stack.IsFieldObject B S hS T₀.left → HasNoNegativeExtAt (D.projection T) E' E' T₀) :
     letI : (complexesFunctor D).IsFibered := (complexesFunctor_isFiberedInGroupoids D).isFibered
     Stack.IsULiftAlgebraicOverSlice.{u, u + 1}
-      ((complexesFunctor D).isomPresheaf
-        (⟨⟨T, E, hE, hX⟩, rfl⟩ : (complexesFunctor D).Fiber T.left) ⟨⟨T, E', hE', hX'⟩, rfl⟩) := by
+      ((CategoryTheory.Functor.isomPresheaf (complexesFunctor D)
+        (⟨⟨T, E, hE, hX⟩, rfl⟩ : (complexesFunctor D).Fiber T.left) ⟨⟨T, E', hE', hX'⟩, rfl⟩)) := by
   let : (complexesFunctor D).IsFibered := (complexesFunctor_isFiberedInGroupoids D).isFibered
   let Ψ := overToSchemesOver B S hS T.left ⋙ schemesOverToOver _
   let P := smallEtaleDerivedPullbackData B S hS
   let hP := smallEtaleDerivedPullbackData_isCoherent B S hS
   let κ := overBaseChangeCone (D.projection T)
-  obtain ⟨hT⟩ := PullbackData.isTerminal_comp_unitPresheaf.{u + 1} Ψ.op
+  obtain ⟨hT⟩ := CategoryTheory.PullbackData.isTerminal_comp_unitPresheaf.{u + 1} Ψ.op
   have hU := Stack.IsULiftAlgebraicOverSlice.of_isTerminal.{u, u + 1} hT
   have hpair : ∀ F G : _ ⥤ Type (u + 1), Stack.IsULiftAlgebraicOverSlice.{u, u + 1} (Ψ.op ⋙ F) →
       Stack.IsULiftAlgebraicOverSlice.{u, u + 1} (Ψ.op ⋙ G) →
-      Stack.IsULiftAlgebraicOverSlice.{u, u + 1} (Ψ.op ⋙ PullbackData.pairPresheaf F G) :=
+      Stack.IsULiftAlgebraicOverSlice.{u, u + 1} (Ψ.op ⋙ CategoryTheory.PullbackData.pairPresheaf F G) :=
     fun F G hF hG => Stack.IsULiftAlgebraicOverSlice.of_isPullback
-      (PullbackData.isPullback_whiskerLeft Ψ.op (PullbackData.isPullback_pairPresheaf F G))
+      (CategoryTheory.PullbackData.isPullback_whiskerLeft Ψ.op (CategoryTheory.PullbackData.isPullback_pairPresheaf F G))
       hF hG hU
   have hA := hpair _ _ (isULiftAlgebraic_relHom T h0DLC3 E' E hE' hE hE'E)
     (isULiftAlgebraic_relHom T h0DLC3 E E' hE hE' hEE')
   have hB := hpair _ _ (isULiftAlgebraic_relHom T h0DLC3 E' E' hE' hE' hE'E')
     (isULiftAlgebraic_relHom T h0DLC3 E E hE hE hEE)
   have hJ := Stack.IsULiftAlgebraicOverSlice.of_isPullback
-    (PullbackData.isPullback_whiskerLeft Ψ.op (P.isPullback_relHomIsoFunctor hP κ E' E)) hA hU hB
+    (CategoryTheory.PullbackData.isPullback_whiskerLeft Ψ.op (P.isPullback_relHomIsoFunctor hP κ E' E)) hA hU hB
   refine Stack.IsULiftAlgebraicOverSlice.of_iso ?_ hJ
   exact P.relHomIsoFunctorConeIso hP (sliceTestCone D T) κ Ψ (sliceTestSpaceIso D T)
       (sliceTestSpaceIsoApp_hom_projection T) E' E ≪≫
@@ -553,3 +556,4 @@ end SameTestScheme
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

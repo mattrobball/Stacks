@@ -40,13 +40,15 @@ complex of finite projective modules in degrees `≥ 1`.
 * [Stacks Project, Tag 0E6B](https://stacks.math.columbia.edu/tag/0E6B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-- **A first differential out of a free module of rank one, into a free module, with kernel free
 of rank one, vanishes.** -/
@@ -83,7 +85,7 @@ end CochainComplex
 
 namespace StacksDraft.StupidTruncation
 
-open HomologicalComplex ComplexShape
+open _root_.HomologicalComplex _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
 
 variable {C : Type*} [Category* C] [Abelian C] (K : CochainComplex C ℤ)
 
@@ -128,8 +130,8 @@ end StacksDraft.StupidTruncation
 
 namespace StacksDraft.Perfect
 
-open CochainComplex.DerivedExtensionScalars StacksDraft.StupidTruncation HomologicalComplex
-  ComplexShape
+open CochainComplex.DerivedExtensionScalars StacksDraft.StupidTruncation _root_.HomologicalComplex
+  _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
 
 /-- Extension of scalars of a finite free module, `R' ⊗_R R^n ≅ R'^n`. -/
 noncomputable def extendScalarsULiftFunLinearEquiv {R R' : Type u} [CommRing R] [CommRing R']
@@ -283,3 +285,4 @@ theorem finrank_homology_fibreComplex_comp_ringEquiv {A A' K : Type u} [CommRing
 end StacksDraft.Perfect
 
 end
+end Stacks

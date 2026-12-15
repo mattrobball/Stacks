@@ -162,13 +162,15 @@ equalities.
 * [Stacks Project, Tag 0EDT](https://stacks.math.columbia.edu/tag/0EDT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -573,3 +575,4 @@ end ProperGysinGenericPoints
 end AlgebraicGeometry.Space
 
 end
+end Stacks

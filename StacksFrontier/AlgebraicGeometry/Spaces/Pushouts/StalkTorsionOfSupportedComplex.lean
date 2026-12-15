@@ -93,17 +93,19 @@ to be made syntactically equal before `Ideal.map_map` and `Ideal.map_pow` apply.
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The defining ideal on an affine chart -/
 
@@ -111,7 +113,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 chart is surjective on global sections. -/
 private theorem isAffine_and_surjective_appTop_rep_snd (X : AlgebraicSpaces B S hS)
     (Z : ClosedSubspaces B S hS X.obj) (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine (chartScheme U)) :
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) :
     AlgebraicGeometry.IsAffine
       ((BigFppfOver.toScheme B S hS).obj (Z.property.2.rep.pullback U.obj.hom)) ∧
     Function.Surjective
@@ -121,14 +123,14 @@ private theorem isAffine_and_surjective_appTop_rep_snd (X : AlgebraicSpaces B S 
   have hci : AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd U.obj.hom)) :=
     Z.property.2.property_snd U.obj.hom
-  exact IsClosedImmersion.isAffine_surjective_of_isAffine
+  exact AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
     ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd U.obj.hom))
 
 /-- The defining ideal of a closed subspace of finite presentation is finitely generated on
 every affine étale chart. -/
 theorem definingIdealAt_fg (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
     (hZ : IsFinitePresentation B S hS Z.val.ι) (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine (chartScheme U)) :
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) :
     (definingIdealAt B S hS X Z (op U)).FG := by
   have hUaff : AlgebraicGeometry.IsAffine
       ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hU
@@ -145,7 +147,7 @@ theorem definingIdealAt_fg (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S
       Γ((BigFppfOver.toScheme B S hS).obj U.obj.left, ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj (Z.property.2.rep.pullback U.obj.hom), ⊤) :=
     ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd U.obj.hom)).finitePresentation_appTop
-  rw [definingIdealAt_eq_ker, Scheme.Γ_map_op]
+  rw [definingIdealAt_eq_ker, AlgebraicGeometry.Scheme.Γ_map_op]
   exact Algebra.FinitePresentation.ker_fG_of_surjective (Algebra.ofId _ _) hsurj
 
 /-- The defining ideal of a closed subspace on an étale chart, as an ideal of the ring of
@@ -159,7 +161,7 @@ noncomputable abbrev chartDefiningIdeal (X : AlgebraicSpaces B S hS)
 every affine étale chart, read on the ring of regular functions on the chart. -/
 theorem chartDefiningIdeal_fg (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
     (hZ : IsFinitePresentation B S hS Z.val.ι) (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine (chartScheme U)) :
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) :
     (chartDefiningIdeal B S hS X Z U).FG :=
   definingIdealAt_fg B S hS X Z hZ U hU
 
@@ -167,7 +169,7 @@ theorem chartDefiningIdeal_fg (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces 
 its defining ideal. -/
 theorem preimage_chartPointsMap_range_eq_zeroLocus_definingIdealAt
     (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
-    (U : SmallEtale B S hS X.obj) (hU : IsAffine (chartScheme U)) :
+    (U : SmallEtale B S hS X.obj) (hU : AlgebraicGeometry.IsAffine (chartScheme U)) :
     chartPointsMap U ⁻¹' Set.range (pointsMap B S hS Z.val.toFunctor Z.val.ι) =
       (chartScheme U).zeroLocus (U := ⊤)
         (SetLike.coe (definingIdealAt B S hS X Z (op U))) := by
@@ -179,12 +181,12 @@ theorem preimage_chartPointsMap_range_eq_zeroLocus_definingIdealAt
   have hA : Set.range ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd U.obj.hom)) =
       (chartScheme U).zeroLocus (U := ⊤)
         (SetLike.coe (definingIdealAt B S hS X Z (op U))) := by
-    have h2 := Scheme.Hom.support_ker
+    have h2 := AlgebraicGeometry.Scheme.Hom.support_ker
       ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd U.obj.hom))
     rw [(((BigFppfOver.toScheme B S hS).map
       (Z.property.2.rep.snd U.obj.hom)).isClosedEmbedding).isClosed_range.closure_eq] at h2
     rw [← h2, ker_rep_snd_eq_ofIdealTop_definingIdealAt B S hS X Z U]
-    exact Scheme.IdealSheafData.coe_support_ofIdealTop _
+    exact AlgebraicGeometry.Scheme.IdealSheafData.coe_support_ofIdealTop _
   -- the cartesian square of algebraic spaces over the chart
   let Wa : AlgebraicSpaces B S hS := ⟨Z.val.toFunctor, Z.property.1⟩
   let Ua : AlgebraicSpaces B S hS :=
@@ -223,10 +225,10 @@ over an affine étale chart are power torsion for the defining ideal of `Z` on t
 theorem isIPowerTorsion_sections_of_supportOfSheaf_subset
     (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
     (hZ : IsFinitePresentation B S hS Z.val.ι)
-    (G : Modules.{u, u} B S hS X.obj X.property) (hG : G.IsQuasicoherentOnSite)
+    (G : Modules.{u, u} B S hS X.obj X.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (hsupp : supportOfSheaf B S hS X.obj (moduleAddSheaf B S hS X.obj X.property G) ⊆
       Set.range (pointsMap B S hS Z.val.toFunctor Z.val.ι))
-    (U : SmallEtale B S hS X.obj) (hU : IsAffine (chartScheme U)) :
+    (U : SmallEtale B S hS X.obj) (hU : AlgebraicGeometry.IsAffine (chartScheme U)) :
     IsIPowerTorsion (chartRing B S hS X.obj X.property U) (G.val.obj (op U))
       (chartDefiningIdeal B S hS X Z U) := by
   intro s
@@ -310,7 +312,7 @@ of affine étale charts of `X`, the ideal generated by the restrictions of the d
 a closed subspace is the defining ideal on the smaller chart. -/
 theorem definingIdealAt_map_eq (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
     {U V : SmallEtale B S hS X.obj} (k : V ⟶ U)
-    (hU : IsAffine (chartScheme U)) (hV : IsAffine (chartScheme V)) :
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     (definingIdealAt B S hS X Z (op U)).map (chartRestrict (hF := X.property) k) =
       definingIdealAt B S hS X Z (op V) := by
   have hUaff : AlgebraicGeometry.IsAffine
@@ -318,16 +320,16 @@ theorem definingIdealAt_map_eq (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces
   have hVaff : AlgebraicGeometry.IsAffine
       ((BigFppfOver.toScheme B S hS).obj V.obj.left) := hV
   obtain ⟨hPaff, hsurj⟩ := isAffine_and_surjective_appTop_rep_snd B S hS X Z U hU
-  rw [definingIdealAt_eq_ker, definingIdealAt_eq_ker, Scheme.Γ_map_op, Scheme.Γ_map_op,
+  rw [definingIdealAt_eq_ker, definingIdealAt_eq_ker, AlgebraicGeometry.Scheme.Γ_map_op, AlgebraicGeometry.Scheme.Γ_map_op,
     chartRestrict_eq_appTop]
   exact map_ker_eq_of_isPushout
-    (isPushout_appTop_of_isPullback (isPullback_toScheme_rep_snd B S hS X Z k)) hsurj
+    (AlgebraicGeometry.isPushout_appTop_of_isPullback (isPullback_toScheme_rep_snd B S hS X Z k)) hsurj
 
 /-- **The defining ideal is base changed by restriction between affine charts**, read on the
 rings of regular functions on the charts. -/
 theorem chartDefiningIdeal_map_eq (X : AlgebraicSpaces B S hS)
     (Z : ClosedSubspaces B S hS X.obj) {U V : SmallEtale B S hS X.obj} (k : V ⟶ U)
-    (hU : IsAffine (chartScheme U)) (hV : IsAffine (chartScheme V)) :
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     (chartDefiningIdeal B S hS X Z U).map (chartRestrict (hF := X.property) k) =
       chartDefiningIdeal B S hS X Z V :=
   definingIdealAt_map_eq B S hS X Z k hU hV
@@ -363,7 +365,7 @@ noncomputable def closedSubspaceStalkIdeal (X : AlgebraicSpaces B S hS)
 neighbourhood.** -/
 theorem closedSubspaceStalkIdeal_eq_map (X : AlgebraicSpaces B S hS)
     (Z : ClosedSubspaces B S hS X.obj) (x : GeometricPoint B S hS X.obj)
-    (N : SmallEtaleNeighborhood x) (hN : IsAffine (chartScheme N.chart)) :
+    (N : SmallEtaleNeighborhood x) (hN : AlgebraicGeometry.IsAffine (chartScheme N.chart)) :
     closedSubspaceStalkIdeal B S hS X Z x =
       (chartDefiningIdeal B S hS X Z N.chart).map (chartGerm B S hS X x N) := by
   refine le_antisymm ?_ ?_
@@ -388,7 +390,7 @@ theorem closedSubspaceStalkIdeal_eq_map (X : AlgebraicSpaces B S hS)
 theorem isIPowerTorsion_geometricModuleStalk_of_supportOfSheaf_subset
     (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
     (hZ : IsFinitePresentation B S hS Z.val.ι)
-    (G : Modules.{u, u} B S hS X.obj X.property) (hG : G.IsQuasicoherentOnSite)
+    (G : Modules.{u, u} B S hS X.obj X.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (hsupp : supportOfSheaf B S hS X.obj (moduleAddSheaf B S hS X.obj X.property G) ⊆
       Set.range (pointsMap B S hS Z.val.toFunctor Z.val.ι))
     (x : GeometricPoint B S hS X.obj) :
@@ -440,3 +442,4 @@ theorem isIPowerTorsion_geometricModuleStalk_homology_of_cohomologySupportedOn
 end AlgebraicGeometry.Space
 
 end
+end Stacks

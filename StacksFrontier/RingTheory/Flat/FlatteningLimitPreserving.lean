@@ -73,9 +73,10 @@ statement.
 * [Stacks Project, Tag 05ML](https://stacks.math.columbia.edu/tag/05ML)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v w x y z
 
@@ -261,6 +262,7 @@ end LocalColimit
 end LocalAlgCat
 
 namespace Module.FlatAtPointSituation
+open scoped _root_.Module
 
 open LocalAlgCat
 
@@ -285,7 +287,7 @@ This is Stacks Tag 05LT, `Module.exists_isFlatAtPrimesOver_of_isColimit`, for th
 family of maximal ideals of the stages: their supremum in the apex is the maximal ideal of the
 apex, which is `LocalAlgCat.iSup_map_maximalIdeal_eq`. -/
 theorem exists_condition_of_isColimit
-    (hS : (algebraMap S.A S.B).EssentiallyOfFinitePresentation)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap S.A S.B)))
     [Module.FinitePresentation S.B S.M]
     (hτ : IsColimit (toCommAlgCat.mapCocone τ))
     (h : S.Condition τ.pt) :
@@ -322,7 +324,7 @@ size condition that result carries, namely that the index category be no larger 
 algebras; a directed system in the sense of the source is indexed by a set and satisfies it. -/
 @[stacks 05MN "limit_preserving"]
 theorem condition_colimit_iff
-    (hS : (algebraMap S.A S.B).EssentiallyOfFinitePresentation)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap S.A S.B)))
     [Module.FinitePresentation S.B S.M]
     (hτ : IsColimit (toCommAlgCat.mapCocone τ)) :
     S.Condition τ.pt ↔ ∃ lam, S.Condition (F.obj lam) :=
@@ -347,7 +349,7 @@ the size condition it carries, that the index category of the directed system be
 the algebras. -/
 @[stacks 05MN "limit_preserving"]
 noncomputable def isColimitMapCoconeFlatAtPointFunctor
-    (hS : (algebraMap S.A S.B).EssentiallyOfFinitePresentation)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap S.A S.B)))
     [Module.FinitePresentation S.B S.M]
     (hτ : IsColimit (toCommAlgCat.mapCocone τ)) :
     IsColimit (S.flatAtPointFunctor.mapCocone τ) :=
@@ -362,3 +364,4 @@ noncomputable def isColimitMapCoconeFlatAtPointFunctor
 end Module.FlatAtPointSituation
 
 end
+end Stacks

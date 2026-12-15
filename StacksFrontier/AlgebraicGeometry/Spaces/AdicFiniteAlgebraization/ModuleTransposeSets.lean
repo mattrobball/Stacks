@@ -26,9 +26,10 @@ the two sheafifications in front of it is accounted for once, by
 `AlgebraicGeometry.Space.moduleSheafFunctor_map_pullbackAdjPushforwardModules_homEquiv_heq_of`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
@@ -54,8 +55,9 @@ theorem CategoryTheory.Sheaf.moduleSheafFunctor_map_restrictScalars_map.{w, w', 
   Sheaf.hom_ext_sections fun _ _ => rfl
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 /-- On underlying sheaves of sets, the transpose along Stacks 03CZ of the identification of
 `g^*(A_mod)` with the module underlying `g^*A`, followed by a morphism of algebras `χ`, is the
@@ -67,7 +69,7 @@ theorem moduleSheafFunctor_map_extendScalarsAdjunction_homEquiv_comp_heq (g : Y 
     (A : AlgebraSheaf.{u, u} B S hS X.obj X.property) (C : AlgebraSheaf.{u, u} B S hS Y.obj
         Y.property)
     (χ : (algebraPullback B S hS g).obj A ⟶ C) :
-    HEq ((Sheaf.moduleSheafFunctor.{u, u, u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
+    HEq ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
         ((ringSheafPullback B S hS g).obj (structureSheaf B S hS X.obj X.property)))).map
       ((Stacks.FlatChangeOfRings.extendScalarsAdjunction (structurePullbackMap B S hS g)).homEquiv
         ((Stacks.Sheaves.RingedToposModules.inverseImageModules
@@ -86,17 +88,17 @@ theorem moduleSheafFunctor_map_extendScalarsAdjunction_homEquiv_comp_heq (g : Y 
             A.underlyingModule)
       (underlyingModuleAlgebraPullbackExtendScalarsIso B S hS g A).hom
       (AlgebraSheaf.underlyingModuleMap χ)
-  have e := (congrArg (Sheaf.moduleSheafFunctor.{u, u, u + 1}
+  have e := (congrArg (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1}
     (Stacks.SheafOfModules.Tensor.ringSheaf
       ((ringSheafPullback B S hS g).obj (structureSheaf B S hS X.obj X.property)))).map h3).trans
-      ((Sheaf.moduleSheafFunctor.{u, u, u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
+      ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
         ((ringSheafPullback B S hS g).obj (structureSheaf B S hS X.obj X.property)))).map_comp _ _)
   refine (heq_of_eq e).trans ?_
   refine HEq.trans ?_ (heq_of_eq ((sheafCompose (SmallEtale.topology B S hS Y.obj)
     (forget CommRingCat.{u})).map_comp _ _).symm)
-  refine comp_heq_comp rfl rfl rfl
+  refine CategoryTheory.comp_heq_comp rfl rfl rfl
     (moduleSheafFunctor_map_extendScalarsAdjunction_homEquiv_heq B S hS g A) ?_
-  exact heq_of_eq (Sheaf.hom_ext_sections fun _ _ => rfl)
+  exact heq_of_eq (CategoryTheory.Sheaf.hom_ext_sections fun _ _ => rfl)
 
 /-- **On underlying sheaves of sets, the transpose along Stacks 03D7 of a morphism of algebras
 out of a pullback algebra is the ring-level transpose.** -/
@@ -104,7 +106,7 @@ theorem moduleSheafFunctor_map_pullbackAdjPushforwardModules_homEquiv_comp_heq (
     (A : AlgebraSheaf.{u, u} B S hS X.obj X.property) (C : AlgebraSheaf.{u, u} B S hS Y.obj
         Y.property)
     (χ : (algebraPullback B S hS g).obj A ⟶ C) :
-    HEq ((Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS X)).map
+    HEq ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS X)).map
       ((Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
         (smallEtaleRingedToposModulesHom B S hS g)).homEquiv
         A.underlyingModule C.underlyingModule
@@ -125,7 +127,7 @@ theorem moduleSheafFunctor_map_pullbackAdjPushforwardModules_homEquiv_comp_heq (
     (moduleSheafFunctor_map_extendScalarsAdjunction_homEquiv_comp_heq B S hS g A C χ)
 
 /-- The sections of a composite of morphisms of sheaves of modules. -/
-theorem _root_.SheafOfModules.comp_val_app_apply'.{w, w', w''} {C : Type w''} [Category.{w'} C]
+theorem _root_.Stacks.SheafOfModules.comp_val_app_apply'.{w, w', w''} {C : Type w''} [Category.{w'} C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}} {M N P : SheafOfModules.{w} R}
     (f : M ⟶ N) (g : N ⟶ P) (V : Cᵒᵖ) (x : M.val.obj V) :
     (f ≫ g).val.app V x = g.val.app V (f.val.app V x) :=
@@ -172,9 +174,10 @@ theorem modulePullbackAdjunction_homEquiv_underlyingModuleMap_val_app_heq (g : Y
           AlgebraSheaf.underlyingModuleMap χ)).val.app V x)
       ((algebraPullbackHomEquiv g A C χ).right.hom.app V x) :=
   (modulePullbackAdjunction_homEquiv_val_app_heq B S hS g _ _ _ V x).trans
-    (Sheaf.hom_app_heq rfl rfl
+    (CategoryTheory.Sheaf.hom_app_heq rfl rfl
       (moduleSheafFunctor_map_pullbackAdjPushforwardModules_homEquiv_comp_heq B S hS g A C χ) V x)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

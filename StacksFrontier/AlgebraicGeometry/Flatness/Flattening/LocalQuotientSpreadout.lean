@@ -61,9 +61,10 @@ declarations below are therefore ordered so that each one only ever *references*
 * [Stacks Project, Tag 0AT6](https://stacks.math.columbia.edu/tag/0AT6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TensorProduct
+open _root_.TensorProduct
 
 universe u₁ u₂ u₃ u₄
 
@@ -79,6 +80,7 @@ theorem Algebra.IsPushout.of_algebra_eq {R S R' S' : Type*} [CommSemiring R] [Co
   exact h
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FinitelyPresentedLocalizedModuleSituation
 
@@ -203,3 +205,4 @@ end FinitelyPresentedLocalizedModuleSituation
 end AlgebraicGeometry
 
 end
+end Stacks

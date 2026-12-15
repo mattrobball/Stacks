@@ -60,7 +60,7 @@ construction of the graph over one equidimensional part of the target of the mor
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 open scoped TensorProduct
-open TopologicalSpace.IrreducibleCloseds (closureSingleton)
+open _root_.Stacks.TopologicalSpace.IrreducibleCloseds (closureSingleton)
 
 universe u
 
@@ -69,7 +69,7 @@ universe u
 /-- An irreducible subset meeting an open and closed subset is contained in it: otherwise the two
 relatively open pieces it is cut into by that subset and its complement would be disjoint and
 nonempty. -/
-theorem TopologicalSpace.IsPreirreducible.subset_of_isClopen {α : Type*} [TopologicalSpace α]
+theorem _root_.Stacks.TopologicalSpace.IsPreirreducible.subset_of_isClopen {α : Type*} [TopologicalSpace α]
     {Z S : Set α} (hZ : IsPreirreducible Z) (hS : IsClopen S) {x : α} (hxZ : x ∈ Z)
     (hxS : x ∈ S) : Z ⊆ S := by
   by_contra hsub
@@ -85,16 +85,16 @@ namespace AlgebraicGeometry
 spectrum of a field has a single point whose residue field is the field itself, so the only
 nonempty fibre is the scheme itself. -/
 @[stacks 02NJ "over a field"]
-theorem equidimensional_and_topologicalKrullDim_of_relativeDimension (k : Type u) [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.equidimensional_and_topologicalKrullDim_of_relativeDimension (k : Type u) [Field k]
     {T : Scheme.{u}} (q : T ⟶ Spec (.of k)) [LocallyOfFiniteType q] [Nonempty T] (d : ℕ)
-    (h : AlgebraicGeometry.RelativeDimension q d) :
-    TopologicalSpace.Equidimensional T ∧ topologicalKrullDim T = (d : WithBot ℕ∞) := by
+    (h : Stacks.AlgebraicGeometry.RelativeDimension q d) :
+    Stacks.TopologicalSpace.Equidimensional T ∧ topologicalKrullDim T = (d : WithBot ℕ∞) := by
   obtain ⟨t⟩ := ‹Nonempty T›
   have _ : IsIso ((Spec (CommRingCat.of k)).fromSpecResidueField (q.base t)) :=
-    isIso_fromSpecResidueField_of_field k (q.base t)
+    Stacks.AlgebraicGeometry.isIso_fromSpecResidueField_of_field k (q.base t)
   have _ : IsIso (q.fiberι (q.base t)) := inferInstanceAs (IsIso (pullback.fst _ _))
   obtain ⟨heq, hdim⟩ := h (q.base t) ⟨q.asFiber t⟩
-  refine ⟨TopologicalSpace.Equidimensional.of_homeomorph
+  refine ⟨Stacks.TopologicalSpace.Equidimensional.of_homeomorph
     (q.fiberι (q.base t)).homeomorph.symm heq, ?_⟩
   rw [← hdim, (q.fiberι (q.base t)).homeomorph.isHomeomorph.topologicalKrullDim_eq]
 
@@ -104,12 +104,12 @@ theorem equidimensional_and_topologicalKrullDim_of_relativeDimension (k : Type u
 the dimension of the closure of that point plus the dimension of the local ring there. Both
 summands are read off the dimension formula of Stacks 0A21 at the same point. -/
 @[stacks 0A21 "local dimension, point closure and local ring", ega "IV 10.6.3" "special case"]
-theorem topologicalKrullDimAt_eq_add_ringKrullDim_stalk (k : Type u) [Field k] {T : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.topologicalKrullDimAt_eq_add_ringKrullDim_stalk (k : Type u) [Field k] {T : Scheme.{u}}
     (q : T ⟶ Spec (.of k)) [LocallyOfFiniteType q] (t : T) :
-    topologicalKrullDimAt T t =
+    Stacks.topologicalKrullDimAt T t =
       topologicalKrullDim (closure ({t} : Set T)) + ringKrullDim (T.presheaf.stalk t) := by
-  rw [topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k T q t,
-    topologicalKrullDim_closure_singleton_eq_trdeg k T q t]
+  rw [Stacks.AlgebraicGeometry.topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k T q t,
+    Stacks.AlgebraicGeometry.topologicalKrullDim_closure_singleton_eq_trdeg k T q t]
 
 end AlgebraicGeometry
 
@@ -119,10 +119,10 @@ end AlgebraicGeometry
 /-- **Stacks 02IZ.** The codimension of the closure of a point of a scheme is the dimension of
 the local ring there. -/
 @[ega "IV 21.6.2" "partial", sga "1 II 5.9" "partial"]
-theorem codimension_closureSingleton_eq_ringKrullDim_stalk {T : Scheme.{u}} (t : T) :
-    ((codimension (closureSingleton t) : ℕ∞) : WithBot ℕ∞) =
+theorem _root_.Stacks.codimension_closureSingleton_eq_ringKrullDim_stalk {T : Scheme.{u}} (t : T) :
+    ((Stacks.codimension (closureSingleton t) : ℕ∞) : WithBot ℕ∞) =
       ringKrullDim (T.presheaf.stalk t) := by
-  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, codimension_eq_coheight,
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, Stacks.codimension_eq_coheight,
     Stacks.Chow.coheight_closureSingleton_eq_coheight_point]
 
 namespace Stacks.WeilCohomology
@@ -136,7 +136,7 @@ variable {k : Type u} [Field k] {X Y : Scheme.{u}}
 intersection `Γ_f ∩ (U × Y)` of the graph of `f` with `U × Y`. -/
 def graphPartMorphism (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k)) (f : Y ⟶ X)
     (hf : f ≫ sX = sY) (U : X.Opens) :
-    (f ⁻¹ᵁ U).toScheme ⟶ (pullback (U.ι ≫ sX) sY : Scheme.{u}) :=
+    (f ⁻¹ᵁ U).toScheme ⟶ (Limits.pullback (U.ι ≫ sX) sY : Scheme.{u}) :=
   pullback.lift (f ∣_ U) (f ⁻¹ᵁ U).ι (by
     rw [← Category.assoc, morphismRestrict_ι, Category.assoc, hf])
 
@@ -158,7 +158,7 @@ theorem graphPartMorphism_fst (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k)
 
 /-- The inclusion `U ×_k Y ⟶ X ×_k Y` of the product of an open subscheme `U ⊆ X` with `Y`. -/
 def partProductι (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k)) (U : X.Opens) :
-    (pullback (U.ι ≫ sX) sY : Scheme.{u}) ⟶ (pullback sX sY : Scheme.{u}) :=
+    (Limits.pullback (U.ι ≫ sX) sY : Scheme.{u}) ⟶ (Limits.pullback sX sY : Scheme.{u}) :=
   pullback.lift (pullback.fst (U.ι ≫ sX) sY ≫ U.ι) (pullback.snd (U.ι ≫ sX) sY)
     (by rw [Category.assoc]; exact pullback.condition)
 
@@ -247,14 +247,14 @@ end Stacks.WeilCohomology
 
 /-- A generic point of an irreducible component of an open and closed subset is, read in the
 ambient space, a generic point of an irreducible component of it. -/
-theorem mem_genericPoints_val_of_isClopen {α : Type*} [TopologicalSpace α] {S : Set α}
+theorem _root_.Stacks.mem_genericPoints_val_of_isClopen {α : Type*} [TopologicalSpace α] {S : Set α}
     (hS : IsClopen S) (ξ : S) (hξ : closure ({ξ} : Set S) ∈ irreducibleComponents S) :
     closure ({(ξ : α)} : Set α) ∈ irreducibleComponents α := by
   obtain ⟨C, hC, hyC⟩ := exists_mem_irreducibleComponents_subset_of_isIrreducible
     ({(ξ : α)} : Set α) isIrreducible_singleton
   have hyC' : (ξ : α) ∈ C := hyC rfl
   have hCclosed : IsClosed C := isClosed_of_mem_irreducibleComponents C hC
-  have hCS : C ⊆ S := hC.1.2.subset_of_isClopen hS hyC' ξ.property
+  have hCS : C ⊆ S := (_root_.Stacks.TopologicalSpace.IsPreirreducible.subset_of_isClopen hC.1.2) hS hyC' ξ.property
   have hpre : (Subtype.val ⁻¹' C) ∈ irreducibleComponents S :=
     preimage_mem_irreducibleComponents hC hS.2.isOpenEmbedding_subtypeVal
       ⟨(ξ : α), hyC', ⟨ξ, rfl⟩⟩
@@ -313,7 +313,7 @@ is a generic point of `Y`. -/
 theorem deltaDimension_irreducibleComponent_of_mem_graphPart (hU : IsClopen (U : Set X)) (d : ℕ)
     (hrel : AlgebraicGeometry.RelativeDimension (U.ι ≫ sX) d) (ξ : (f ⁻¹ᵁ U).toScheme)
     (hξ : closure ({ξ} : Set (f ⁻¹ᵁ U).toScheme) ∈ irreducibleComponents (f ⁻¹ᵁ U).toScheme)
-    (T : irreducibleComponents (pullback (U.ι ≫ sX) sY : Scheme.{u}))
+    (T : irreducibleComponents (Limits.pullback (U.ι ≫ sX) sY : Scheme.{u}))
     (hzT : (graphPartMorphism sX sY f hf U).base ξ ∈ (T : Set _)) :
     deltaDimension (fieldChowSituation k) (pullback.snd (U.ι ≫ sX) sY ≫ sY)
         ⟨(T : Set _), T.property.1, isClosed_of_mem_irreducibleComponents _ T.property⟩ =
@@ -390,8 +390,8 @@ theorem codimension_graphPartMorphism (hU : IsClopen (U : Set X)) (d : ℕ)
       relativeDimension (fieldChowSituation k).dimensionFunction sY ξ.val :=
     relativeDimension_graphPartMorphism sX sY f hf hU ξ
   obtain ⟨T, hT, hzT, hTdim⟩ :=
-    exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k
-      (pullback (U.ι ≫ sX) sY : Scheme.{u}) (pullback.snd (U.ι ≫ sX) sY ≫ sY)
+    AlgebraicGeometry.exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k
+      (Limits.pullback (U.ι ≫ sX) sY : Scheme.{u}) (pullback.snd (U.ι ≫ sX) sY ≫ sY)
       ((graphPartMorphism sX sY f hf U).base ξ)
   have hTdelta := deltaDimension_irreducibleComponent_of_mem_graphPart sX sY f hf hU d hrel ξ hξ
     ⟨T, hT⟩ hzT
@@ -403,7 +403,7 @@ theorem codimension_graphPartMorphism (hU : IsClopen (U : Set X)) (d : ℕ)
       ⟨T, hT.1, isClosed_of_mem_irreducibleComponents T hT⟩ _ (by rw [hTdelta]; omega)
   have hzclosure : topologicalKrullDim
       (closure ({(graphPartMorphism sX sY f hf U).base ξ} :
-        Set (pullback (U.ι ≫ sX) sY : Scheme.{u}))) =
+        Set (Limits.pullback (U.ι ≫ sX) sY : Scheme.{u}))) =
       (((relativeDimension (fieldChowSituation k).dimensionFunction sY ξ.val).toNat :
         ℕ) : WithBot ℕ∞) := by
     rw [Stacks.Chow.topologicalKrullDim_closure_singleton_eq k
@@ -489,8 +489,8 @@ def graphCorrespondence (e : ℤ) : Correspondence (fieldChowSituation k) sX sY 
 
 /-- A projective morphism is separated, being proper. -/
 theorem isSeparated_of_isProjectiveMorphism {S T : Scheme.{u}} (g : T ⟶ S)
-    (hg : IsProjectiveMorphism g) : IsSeparated g :=
-  have := isProper_of_isProjectiveMorphism g hg
+    (hg : AlgebraicGeometry.IsProjectiveMorphism g) : IsSeparated g :=
+  have := AlgebraicGeometry.isProper_of_isProjectiveMorphism g hg
   inferInstance
 
 /-- **Stacks Project, Tag 0FG1.** Let `f : Y ⟶ X` be a morphism of smooth projective schemes
@@ -521,7 +521,7 @@ clause read in the dimension grading. -/
 @[stacks 0FG1 "graph_pure_codimension_degree_zero_correspondence"]
 theorem exists_decomposition_graph_pure_codimension (k : Type u) [Field k] {X Y : Scheme.{u}}
     (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k)) [Smooth sX] [Smooth sY]
-    (hXproj : IsProjectiveMorphism sX) (f : Y ⟶ X) (hf : f ≫ sX = sY) :
+    (hXproj : AlgebraicGeometry.IsProjectiveMorphism sX) (f : Y ⟶ X) (hf : f ≫ sX = sY) :
     haveI : IsSeparated sX := isSeparated_of_isProjectiveMorphism sX hXproj
     ∃ U : ℕ → X.Opens, ∃ V : ℕ → Y.Opens,
       ((∀ d, IsClopen (U d : Set X)) ∧ (⨆ d, U d) = ⊤ ∧
@@ -548,32 +548,32 @@ theorem exists_decomposition_graph_pure_codimension (k : Type u) [Field k] {X Y 
           (graphMorphism sX ((V e).ι ≫ sY) ((V e).ι ≫ f)
             (by rw [Category.assoc, hf])) m = 0) := by
   have : IsSeparated sX := isSeparated_of_isProjectiveMorphism sX hXproj
-  have hCMX : ∀ s : Spec (CommRingCat.of k), IsCohenMacaulay (sX.fiber s) := fun s ↦
-    isCohenMacaulay_fiber_of_smooth sX s
-  have hCMY : ∀ s : Spec (CommRingCat.of k), IsCohenMacaulay (sY.fiber s) := fun s ↦
-    isCohenMacaulay_fiber_of_smooth sY s
-  refine ⟨relativeDimensionOpen sX hCMX, relativeDimensionOpen sY hCMY,
-    ⟨relativeDimensionOpen_isClopen sX hCMX, iSup_relativeDimensionOpen sX hCMX,
-      fun d d' h ↦ pairwise_disjoint_relativeDimensionOpen sX hCMX h⟩,
-    ⟨relativeDimensionOpen_isClopen sY hCMY, iSup_relativeDimensionOpen sY hCMY,
-      fun e e' h ↦ pairwise_disjoint_relativeDimensionOpen sY hCMY h⟩,
+  have hCMX : ∀ s : Spec (CommRingCat.of k), AlgebraicGeometry.IsCohenMacaulay (sX.fiber s) := fun s ↦
+    AlgebraicGeometry.isCohenMacaulay_fiber_of_smooth sX s
+  have hCMY : ∀ s : Spec (CommRingCat.of k), AlgebraicGeometry.IsCohenMacaulay (sY.fiber s) := fun s ↦
+    AlgebraicGeometry.isCohenMacaulay_fiber_of_smooth sY s
+  refine ⟨AlgebraicGeometry.relativeDimensionOpen sX hCMX, AlgebraicGeometry.relativeDimensionOpen sY hCMY,
+    ⟨AlgebraicGeometry.relativeDimensionOpen_isClopen sX hCMX, AlgebraicGeometry.iSup_relativeDimensionOpen sX hCMX,
+      fun d d' h ↦ AlgebraicGeometry.pairwise_disjoint_relativeDimensionOpen sX hCMX h⟩,
+    ⟨AlgebraicGeometry.relativeDimensionOpen_isClopen sY hCMY, AlgebraicGeometry.iSup_relativeDimensionOpen sY hCMY,
+      fun e e' h ↦ AlgebraicGeometry.pairwise_disjoint_relativeDimensionOpen sY hCMY h⟩,
     fun d hd ↦ ?_, fun e he ↦ ?_,
     fun d ↦ range_graphPartMorphism_comp_partProductι sX sY f hf _,
     fun d ξ hξ ↦ ?_, fun e m hm ↦ ?_⟩
   · exact AlgebraicGeometry.equidimensional_and_topologicalKrullDim_of_relativeDimension k
-      ((relativeDimensionOpen sX hCMX d).ι ≫ sX) d
-      (relativeDimensionOpen_relativeDimension sX hCMX d)
+      ((AlgebraicGeometry.relativeDimensionOpen sX hCMX d).ι ≫ sX) d
+      (AlgebraicGeometry.relativeDimensionOpen_relativeDimension sX hCMX d)
   · exact AlgebraicGeometry.equidimensional_and_topologicalKrullDim_of_relativeDimension k
-      ((relativeDimensionOpen sY hCMY e).ι ≫ sY) e
-      (relativeDimensionOpen_relativeDimension sY hCMY e)
-  · exact codimension_graphPartMorphism sX sY f hf (relativeDimensionOpen_isClopen sX hCMX d) d
-      (relativeDimensionOpen_relativeDimension sX hCMX d) ξ hξ
+      ((AlgebraicGeometry.relativeDimensionOpen sY hCMY e).ι ≫ sY) e
+      (AlgebraicGeometry.relativeDimensionOpen_relativeDimension sY hCMY e)
+  · exact codimension_graphPartMorphism sX sY f hf (AlgebraicGeometry.relativeDimensionOpen_isClopen sX hCMX d) d
+      (AlgebraicGeometry.relativeDimensionOpen_relativeDimension sX hCMX d) ξ hξ
   · exact cycleAssociatedToClosedSubscheme_graphMorphism_eq_zero sX
-      ((relativeDimensionOpen sY hCMY e).ι ≫ sY) ((relativeDimensionOpen sY hCMY e).ι ≫ f)
+      ((AlgebraicGeometry.relativeDimensionOpen sY hCMY e).ι ≫ sY) ((AlgebraicGeometry.relativeDimensionOpen sY hCMY e).ι ≫ f)
       (by rw [Category.assoc, hf]) (e : ℤ)
       (fun y hy ↦ relativeDimension_of_mem_irreducibleComponents_of_relativeDimension k
-        ((relativeDimensionOpen sY hCMY e).ι ≫ sY) e
-        (relativeDimensionOpen_relativeDimension sY hCMY e) y hy) m hm
+        ((AlgebraicGeometry.relativeDimensionOpen sY hCMY e).ι ≫ sY) e
+        (AlgebraicGeometry.relativeDimensionOpen_relativeDimension sY hCMY e) y hy) m hm
 
 end Purity
 

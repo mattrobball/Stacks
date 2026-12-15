@@ -41,6 +41,7 @@ is affine space `𝐀^r_{κ(u)}`.
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct CategoryTheory
 
 universe u
@@ -186,3 +187,4 @@ theorem SymmetricAlgebra.exists_isPushout_mvPolynomial_of_bijective_baseChange
   · simp
   · ext a; simp
   · exact CommRingCat.hom_ext (RingHom.ext fun k => Φ.commutes k)
+end Stacks

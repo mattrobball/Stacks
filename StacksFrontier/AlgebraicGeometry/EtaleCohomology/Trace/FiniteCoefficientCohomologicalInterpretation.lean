@@ -45,7 +45,7 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] [Fintype k]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] [Fintype k]
   (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar]
 
@@ -56,24 +56,24 @@ commutative coefficient ring `Λ` of order invertible in `k`, every constructibl
 compactification `j`, `RΓ_c(X_k̄, F)` is perfect and
 `L(X, F) = det(1 - π_X^* T | RΓ_c(X_k̄, F))⁻¹`. -/
 theorem lFunctionCharSeriesIdentity_of_regularDescentTraceFormula
-    (j : CompactificationOf (Over.mk f)) (p q : ℕ) [Fact p.Prime] [CharP k p]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (p q : ℕ) [Fact p.Prime] [CharP k p]
     (hcard : Fintype.card k = p ^ q)
     (h03 : ∀ (Z : Scheme.{u}) (_ : B.Contains Z) (fZ : Z ⟶ Spec (.of k)) [LocallyOfFiniteType fZ]
-      [QuasiCompact fZ] [IsSeparated fZ] (J : CompactificationOf (Over.mk fZ)) (H : Type) [Group H]
-      [Fintype H] (C : EtaleGaloisCovering Z H) (ℓ : ℕ) [Fact ℓ.Prime] (M : ℕ), ((ℓ : ℕ) : k) ≠ 0 →
+      [QuasiCompact fZ] [IsSeparated fZ] (J : AlgebraicGeometry.CompactificationOf (Over.mk fZ)) (H : Type) [Group H]
+      [Fintype H] (C : AlgebraicGeometry.EtaleGaloisCovering Z H) (ℓ : ℕ) [Fact ℓ.Prime] (M : ℕ), ((ℓ : ℕ) : k) ≠ 0 →
       haveI : CharP kbar p := charP_of_injective_algebraMap (algebraMap k kbar).injective p
       RegularDescentTraceFormula fZ J kbar p q C ℓ M)
     (Λ : Type) [CommRing Λ] [Finite Λ]
     [HasColimitsOfSize.{u, u} (ModuleCat.{u + 1} Λ)] [HasLimitsOfSize.{u, u} (ModuleCat.{u + 1} Λ)]
     [∀ (S T : B.Scheme) (g : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
-        (ModuleCat.{u + 1} Λ) (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} Λ)]
+        (ModuleCat.{u + 1} Λ) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} Λ)]
     (hΛ : ((Nat.card Λ : ℕ) : k) ≠ 0)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
-    (hF : IsConstructibleFlatModuleSheaf B X Λ F) :
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
+    (hF : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F) :
     LFunctionCharSeriesIdentity B X Λ f kbar F hF j p q hcard := by
   refine lFunctionCharSeriesIdentity_of_isLocalRing B X f kbar j p q hcard
     (fun Λ' _ _ _ _ _ _ _ hΛ' F' hF' => ?_) Λ hΛ F hF
@@ -81,7 +81,7 @@ theorem lFunctionCharSeriesIdentity_of_regularDescentTraceFormula
     (fun Z g _ _ _ H _ _ C N _ _ ρ hNf hNp _ _ _ _ e hfin hproj J => ?_) j
   have := hNf
   have := hNp
-  exact compactSupportCharSeriesInverts_of_galoisCovering B Z Λ' (smallEtalePullObj B g F') hfin
+  exact compactSupportCharSeriesInverts_of_galoisCovering B Z Λ' (AlgebraicGeometry.smallEtalePullObj B g F') hfin
     hproj (B.inclusion.map g ≫ f) kbar p q hcard C N ρ e hΛ'
     (fun J' ℓ _ M hℓ => h03 Z.obj Z.property (B.inclusion.map g ≫ f) J' H C ℓ M hℓ) J
 
@@ -96,20 +96,20 @@ theorem lFunction_eq_inv_charSeries_compactSupport_of_traceFormula
     [HasColimitsOfSize.{u, u} (ModuleCat.{u + 1} Λ)] [HasLimitsOfSize.{u, u} (ModuleCat.{u + 1} Λ)]
     [∀ (S T : B.Scheme) (g : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
-        (ModuleCat.{u + 1} Λ) (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} Λ)]
+        (ModuleCat.{u + 1} Λ) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} Λ)]
     (hΛ : ((Nat.card Λ : ℕ) : k) ≠ 0)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
-    (hF : IsConstructibleFlatModuleSheaf B X Λ F)
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
+    (hF : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F)
     (htf : ∀ (p q : ℕ) [Fact p.Prime] [CharP k p] [CharP kbar p] (Z : Scheme.{u})
       (_ : B.Contains Z) (fZ : Z ⟶ Spec (.of k)) [LocallyOfFiniteType fZ] [QuasiCompact fZ]
-      [IsSeparated fZ] (J : CompactificationOf (Over.mk fZ)) (H : Type) [Group H] [Fintype H]
-      (C : EtaleGaloisCovering Z H) (ℓ : ℕ) [Fact ℓ.Prime] (M : ℕ), ((ℓ : ℕ) : k) ≠ 0 →
+      [IsSeparated fZ] (J : AlgebraicGeometry.CompactificationOf (Over.mk fZ)) (H : Type) [Group H] [Fintype H]
+      (C : AlgebraicGeometry.EtaleGaloisCovering Z H) (ℓ : ℕ) [Fact ℓ.Prime] (M : ℕ), ((ℓ : ℕ) : k) ≠ 0 →
       RegularDescentTraceFormulaConclusion fZ J kbar p q C ℓ M) :
-    Nonempty (CompactificationOf (Over.mk f)) ∧
-      ∀ (j : CompactificationOf (Over.mk f)) (p q : ℕ) [Fact p.Prime] [CharP k p]
+    Nonempty (AlgebraicGeometry.CompactificationOf (Over.mk f)) ∧
+      ∀ (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (p q : ℕ) [Fact p.Prime] [CharP k p]
         (hcard : Fintype.card k = p ^ q),
         LFunctionCharSeriesIdentity B X Λ f kbar F hF j p q hcard := by
   refine ⟨nonempty_compactificationOf B X f, fun j p q _ _ hcard => ?_⟩
@@ -128,17 +128,17 @@ theorem lFunction_eq_inv_charSeries_compactSupport_of_isCtf_traceFormula
     [HasColimitsOfSize.{u, u} (ModuleCat.{u + 1} Λ)] [HasLimitsOfSize.{u, u} (ModuleCat.{u + 1} Λ)]
     [∀ (S T : B.Scheme) (g : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
-        (ModuleCat.{u + 1} Λ) (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} Λ)]
+        (ModuleCat.{u + 1} Λ) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} Λ)]
     (hΛ : ((Nat.card Λ : ℕ) : k) ≠ 0)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
-    (hF : IsConstructibleFlatModuleSheaf B X Λ F)
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
+    (hF : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F)
     (hTF : ∀ (p : ℕ) [Fact p.Prime] [CharP kbar p] (ℓ M : ℕ) [Fact ℓ.Prime] (H : Type) [Group H]
       [Fintype H], GroupRingCtfTraceFormula B kbar p ℓ M H) :
-    Nonempty (CompactificationOf (Over.mk f)) ∧
-      ∀ (j : CompactificationOf (Over.mk f)) (p q : ℕ) [Fact p.Prime] [CharP k p]
+    Nonempty (AlgebraicGeometry.CompactificationOf (Over.mk f)) ∧
+      ∀ (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (p q : ℕ) [Fact p.Prime] [CharP k p]
         (hcard : Fintype.card k = p ^ q),
         LFunctionCharSeriesIdentity B X Λ f kbar F hF j p q hcard :=
   lFunction_eq_inv_charSeries_compactSupport_of_traceFormula B X f kbar Λ hΛ F hF
@@ -148,7 +148,7 @@ theorem lFunction_eq_inv_charSeries_compactSupport_of_isCtf_traceFormula
 /-- **The trace formula of [Stacks, Tag 03V3] with coefficients `ℤ/ℓ^M[H]`.** This is
 `perfectDerivedTrace_canonicalCompactSupportFrobenius_eq_sum_of_isCtf_of_isSeparated` at the finite
 ring `ℤ/ℓ^M[H]`, over every finite field `k' ⊆ k̄`. -/
-theorem groupRingCtfTraceFormula (B : BigEtaleSite.{u}) (kbar : Type u) [Field kbar]
+theorem groupRingCtfTraceFormula (B : AlgebraicGeometry.BigEtaleSite.{u}) (kbar : Type u) [Field kbar]
     [IsAlgClosed kbar] (p : ℕ) [Fact p.Prime] [CharP kbar p] (ℓ M : ℕ) [Fact ℓ.Prime] (H : Type)
     [Group H] [Fintype H] : GroupRingCtfTraceFormula B kbar p ℓ M H := by
   intro k' _ _ _ _ _ q' hcard hΛ X f _ _ _ _ J K hX hK
@@ -156,8 +156,8 @@ theorem groupRingCtfTraceFormula (B : BigEtaleSite.{u}) (kbar : Type u) [Field k
     (Λ := MonoidAlgebra (ZMod (ℓ ^ M)) H) (kbar := kbar) (p := p) (q := q') (hcard := hcard)
     (B := B) hΛ f J K hX hK
 
-attribute [local instance] SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+attribute [local instance] AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 /-- **The cohomological interpretation of the L-function with finite coefficients.** Let `X` be a
 separated scheme of finite type over a finite field `k`, `k̄` an algebraic closure of `k`, `Λ` a
@@ -169,10 +169,10 @@ finite commutative ring of order prime to the characteristic of `k`, and `F` a c
 theorem lFunction_eq_inv_charSeries_compactSupport
     [Algebra.IsAlgebraic k kbar] (Λ : Type) [CommRing Λ] [Finite Λ]
     (hΛ : ((Nat.card Λ : ℕ) : k) ≠ 0)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
-    (hF : IsConstructibleFlatModuleSheaf B X Λ F) :
-    Nonempty (CompactificationOf (Over.mk f)) ∧
-      ∀ (j : CompactificationOf (Over.mk f)) (p q : ℕ) [Fact p.Prime] [CharP k p]
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
+    (hF : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F) :
+    Nonempty (AlgebraicGeometry.CompactificationOf (Over.mk f)) ∧
+      ∀ (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (p q : ℕ) [Fact p.Prime] [CharP k p]
         (hcard : Fintype.card k = p ^ q),
         LFunctionCharSeriesIdentity B X Λ f kbar F hF j p q hcard :=
   lFunction_eq_inv_charSeries_compactSupport_of_isCtf_traceFormula B X f kbar Λ hΛ F hF

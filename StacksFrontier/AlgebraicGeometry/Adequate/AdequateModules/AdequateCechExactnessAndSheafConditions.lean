@@ -77,7 +77,7 @@ namespace Stacks.Adequate
 an fppf covering family of the site is an fpqc covering family of schemes, and global functions
 satisfy fpqc descent. This is [Stacks, Tag 03OJ] read on a chosen big site; it is a statement
 about `𝒪` and carries no hypothesis on any module. -/
-public theorem isSheaf_structurePresheaf_fppf {τ : CoveringTopology} {S : Scheme.{u}}
+public theorem isSheaf_structurePresheaf_fppf {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) :
     Presheaf.IsSheaf (fppfPrecoverageOn B).toGrothendieck
       (Stacks.Sites.structurePresheaf S B.toOver) := by
@@ -91,7 +91,7 @@ public theorem isSheaf_structurePresheaf_fppf {τ : CoveringTopology} {S : Schem
 site rather than at the site's own topology. This is `Stacks.Adequate.BigSite.structureSheaf`
 with its sheaf condition replaced by `Stacks.Adequate.isSheaf_structurePresheaf_fppf`, and it is
 what makes the category of `𝒪`-modules on `(Sch/S)_fppf` well formed. -/
-public noncomputable abbrev BigSite.fppfStructureSheaf {τ : CoveringTopology} {S : Scheme.{u}}
+public noncomputable abbrev BigSite.fppfStructureSheaf {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) :
     Sheaf (fppfPrecoverageOn B).toGrothendieck RingCat.{u} :=
   ⟨Stacks.Sites.structurePresheaf S B.toOver, isSheaf_structurePresheaf_fppf B⟩
@@ -127,7 +127,7 @@ in positive degrees -- and the two `in particular` conclusions, the fpqc sheaf c
 being a sheaf of `𝒪`-modules for the fppf coverings, the latter both as the sheaf axiom for the
 fppf topology and as a term of the category of `𝒪`-modules on `(Sch/S)_fppf`."]
 public theorem cechExact_and_isSheaf_of_isAdequate
-    {τ : CoveringTopology} {S : Scheme.{u}}
+    {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) (F : SheafOfModules.{max u m} B.structureSheaf)
     (hF : IsAdequate B F) :
     letI : HasFiniteLimits B.category := B.hasFiniteLimits_category

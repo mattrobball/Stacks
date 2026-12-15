@@ -6,6 +6,7 @@ public import StacksFrontier.RingTheory.FormallySmooth.SpecialFibre
 public import StacksFrontier.RingTheory.GeometricallyRegular.FormalSmoothness
 public import StacksFrontier.RingTheory.GRing.Henselization
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -16,8 +17,8 @@ of Noetherian rings is a regular ring map. For a Noetherian local ring this make
 smoothness of the completion map a criterion for being a G-ring.
 -/
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -88,7 +89,7 @@ public theorem isRegularRingHom_of_formallySmooth_of_flat
     IsRegularRingHom (algebraMap A B) := by
   rw [isRegularRingHom_algebraMap_iff]
   refine ⟨RingHom.flat_algebraMap_iff.mpr inferInstance, fun q hq => ?_⟩
-  have hN : IsNoetherianRing (q.Fiber B) := q.isNoetherianRing_fiber B
+  have hN : IsNoetherianRing (q.Fiber B) := (Ideal.isNoetherianRing_fiber q B)
   exact ⟨hN, isGeometricallyRegular_of_formallySmooth_field q.ResidueField (q.Fiber B)⟩
 
 end
@@ -112,3 +113,4 @@ public theorem isGRing_of_formallySmooth_adicCompletion
 end
 
 end
+end Stacks

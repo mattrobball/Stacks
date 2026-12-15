@@ -82,7 +82,8 @@ rewrite under a composite would have needed a motive that is not type-correct.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -179,19 +180,19 @@ end DualNumbersObjects
 
 section SchemeMapOfSite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-variable {X : Type v} [Category X] (p : X ⥤ BigFppfOver B S hS)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable {X : Type v} [Category X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- The morphism of schemes that `Deformation.Artin.schemeMap` extracts from an arrow of the
 total category is the one underlying any arrow of the site that the arrow lies over. -/
 public theorem schemeMap_eq_of_isHomLift
-    {y z : X} {Y₀ Z₀ : BigFppfOver B S hS} (ν : Y₀ ⟶ Z₀) (φ : y ⟶ z) [p.IsHomLift ν φ]
+    {y z : X} {Y₀ Z₀ : AlgebraicGeometry.BigFppfOver B S hS} (ν : Y₀ ⟶ Z₀) (φ : y ⟶ z) [p.IsHomLift ν φ]
     {Y Z : Over S} (hy : (p ⋙ Over.post B.inclusion).obj y = Y)
     (hz : (p ⋙ Over.post B.inclusion).obj z = Z)
-    (eY : Y.left = (BigFppfOver.toScheme B S hS).obj Y₀)
-    (eZ : (BigFppfOver.toScheme B S hS).obj Z₀ = Z.left) :
+    (eY : Y.left = (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y₀)
+    (eZ : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z₀ = Z.left) :
     schemeMap (p ⋙ Over.post B.inclusion) hy hz φ =
-      eqToHom eY ≫ (BigFppfOver.toScheme B S hS).map ν ≫ eqToHom eZ := by
+      eqToHom eY ≫ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ν ≫ eqToHom eZ := by
   subst hy hz
   change ((Over.post B.inclusion).map (p.map φ)).left = _
   rw [IsHomLift.fac' p ν φ]
@@ -205,12 +206,12 @@ end SchemeMapOfSite
 section VersalLift
 
 variable (A k : Type u) [CommRing A] [Field k] [Algebra A k]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) (hAk : B.Contains (Spec (.of k)))
-variable {X : Type v} [Category X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
   (hxS : (p ⋙ Over.post B.inclusion).obj x = Over.mk toS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 variable (R : Type u) [CommRing R] [Algebra R k] (iR : Spec (.of R) ⟶ S)
   (hiR : Spec.map (CommRingCat.ofHom (algebraMap R k)) ≫ iR =
     Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS)
@@ -265,19 +266,19 @@ public theorem exists_extends_of_liftsAtResiduePoint
       (Over.mk toS) x hxS (Spec.map (CommRingCat.ofHom (algebraMap A k)))) :
     letI : p.IsFibered := hp.isFibered
     ∀ (w : (Under.post p).Fiber (Under.mk (eqToHom
-          (((Functor.chosenPullbacks p).pullbackFunctor
+          (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
             (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
               (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj
                   ⟨x, hx⟩).property ≫
         squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hAk
           (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B)))),
       ∃ b : w.val.right ⟶ x,
-        w.val.hom ≫ b = (Functor.chosenPullbacks p).map
+        w.val.hom ≫ b = (CategoryTheory.Functor.chosenPullbacks p).map
           (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
             (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl) ⟨x, hx⟩ := by
   let : p.IsFibered := hp.isFibered
   intro w
-  have hx₀ := (((Functor.chosenPullbacks p).pullbackFunctor
+  have hx₀ := (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
     (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
       (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj ⟨x, hx⟩).property
   have hright : p.obj w.val.right =
@@ -307,16 +308,16 @@ public theorem exists_extends_of_liftsAtResiduePoint
   have hηlift : p.IsHomLift
       (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
         (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)
-      ((Functor.chosenPullbacks p).map
+      ((CategoryTheory.Functor.chosenPullbacks p).map
         (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
           (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl) ⟨x, hx⟩) :=
-    ((Functor.chosenPullbacks p).isStronglyCartesian
+    ((CategoryTheory.Functor.chosenPullbacks p).isStronglyCartesian
       (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
         (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)
       ⟨x, hx⟩).toIsHomLift
   -- The two bases, read as spectra of objects of `𝒞_R`.
   have hy : (p ⋙ Over.post B.inclusion).obj
-        (((Functor.chosenPullbacks p).pullbackFunctor
+        (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
           (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
             (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj ⟨x, hx⟩).val =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap R (fieldArtinianObj R k))) ≫ iR) :=
@@ -341,7 +342,7 @@ public theorem exists_extends_of_liftsAtResiduePoint
       (schemeMap_eq_of_isHomLift B S hS p
         (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
           (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)
-        ((Functor.chosenPullbacks p).map
+        ((CategoryTheory.Functor.chosenPullbacks p).map
           (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
             (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl) ⟨x, hx⟩)
         hy hxS rfl rfl)).trans ?_
@@ -358,12 +359,12 @@ section TangentSurjective
 
 variable (Λ A k : Type u) [CommRing Λ] [CommRing A] [Field k] [Algebra Λ A] [Algebra A k]
   [Algebra Λ k] [IsScalarTower Λ A k]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) (hAk : B.Contains (Spec (.of k)))
-variable {X : Type v} [Category X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
   (hxS : (p ⋙ Over.post B.inclusion).obj x = Over.mk toS)
-  (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
   (hΩ : B.Contains (Spec (squareZeroRing A (differentialsModule Λ A))))
   (hk : B.Contains (Spec (squareZeroRing A (ModuleCat.of A k))))
   (hkk : B.Contains (Spec (squareZeroRing k (ModuleCat.of k k))))
@@ -516,3 +517,4 @@ public theorem liftsAtResiduePoint_of_isVersalAt
 end VersalAtBridge
 
 end Deformation.Artin
+end Stacks

@@ -16,9 +16,11 @@ ring map `t`, with `J C` the same for both. This file shows that `C ⊗_{B'} S�
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 namespace Algebra
+open scoped _root_.Algebra
 
 universe u
 
@@ -53,28 +55,28 @@ theorem algebraMap_quotient_map_eq_zero (S : Type u) [CommRing S] [Algebra B' S]
 
 /-- `M ⊗_{B'} C` is formally smooth over `B'` through `t`. -/
 theorem formallySmooth_tensor_viaT (ht : @Algebra.Smooth B' _ C _ t.toAlgebra)
-    (M : Type u) [CommRing M] [Algebra B' M] [FormallySmooth B' M] :
-    @FormallySmooth B' (M ⊗[B'] C) _ _
+    (M : Type u) [CommRing M] [Algebra B' M] [_root_.Algebra.FormallySmooth B' M] :
+    @_root_.Algebra.FormallySmooth B' (M ⊗[B'] C) _ _
       ((Algebra.TensorProduct.includeRight.toRingHom).comp t).toAlgebra := by
   let T := M ⊗[B'] C
   let algCT : Algebra C T := Algebra.TensorProduct.rightAlgebra
-  have hTC : FormallySmooth C T :=
-    FormallySmooth.of_equiv
+  have hTC : _root_.Algebra.FormallySmooth C T :=
+    _root_.Algebra.FormallySmooth.of_equiv
       (AlgEquiv.ofCommutes (Algebra.TensorProduct.comm B' C M).toRingEquiv fun c => rfl)
   let tT : Algebra B' T := ((Algebra.TensorProduct.includeRight.toRingHom).comp t).toAlgebra
   have htower : @IsScalarTower B' C T t.toAlgebra.toSMul algCT.toSMul tT.toSMul :=
     @IsScalarTower.of_algebraMap_eq B' C T _ _ _ t.toAlgebra algCT tT fun _ => rfl
-  exact @FormallySmooth.comp B' _ C _ t.toAlgebra T _ tT algCT htower ht.formallySmooth hTC
+  exact @_root_.Algebra.FormallySmooth.comp B' _ C _ t.toAlgebra T _ tT algCT htower ht.formallySmooth hTC
 
 /-- **Smoothness through `t` at a point of the base change `(M / (f')) ⊗_{B'} C`.** -/
 theorem isSmoothAt_tensor_quotient_span (hJ : J ≤ nilradical B')
     (ht : @Algebra.Smooth B' _ C _ t.toAlgebra)
     [Module.Flat B' C] (hE0 : J.map (algebraMap B' C) = J.map t)
-    {M : Type u} [CommRing M] [Algebra B' M] [FormallySmooth B' M] {r : ℕ} (f' : Fin r → M)
+    {M : Type u} [CommRing M] [Algebra B' M] [_root_.Algebra.FormallySmooth B' M] {r : ℕ} (f' : Fin r → M)
     {Q : Type u} [CommRing Q] (φ₀ : Q →+* M ⧸ J.map (algebraMap B' M)) (hφ₀ : φ₀.Flat)
     (f₀ : Fin r → Q) (hf₀ : ∀ i, φ₀ (f₀ i) = Ideal.Quotient.mk _ (f' i)) (q₀ : Ideal Q)
     (hrel : ∀ a : Fin r → Q, ∑ i, a i * f₀ i = 0 → ∀ i, a i ∈ q₀)
-    (hZ : @FormallySmooth (B' ⧸ J) (((M ⧸ Ideal.span (Set.range f')) ⧸
+    (hZ : @_root_.Algebra.FormallySmooth (B' ⧸ J) (((M ⧸ Ideal.span (Set.range f')) ⧸
         J.map (algebraMap B' (M ⧸ Ideal.span (Set.range f')))) ⊗[B'] C) _ _
       (tensorQuotientViaT J t hE0 _
         (algebraMap_quotient_map_eq_zero J (M ⧸ Ideal.span (Set.range f')))).toAlgebra)
@@ -82,7 +84,7 @@ theorem isSmoothAt_tensor_quotient_span (hJ : J ≤ nilradical B')
     (hq₀ : q₀ ≤ ((((𝔷.comap (Algebra.TensorProduct.includeLeftRingHom)).comap
       (algebraMap M (M ⧸ Ideal.span (Set.range f')))).map
         (Ideal.Quotient.mk (J.map (algebraMap B' M)))).comap φ₀)) :
-    @IsSmoothAt B' ((M ⧸ Ideal.span (Set.range f')) ⊗[B'] C) _ _
+    @_root_.Algebra.IsSmoothAt B' ((M ⧸ Ideal.span (Set.range f')) ⊗[B'] C) _ _
       ((Algebra.TensorProduct.includeRight.toRingHom).comp t).toAlgebra 𝔷 _ := by
   classical
   -- objects built from the algebra structure `s` of `C`
@@ -178,13 +180,13 @@ theorem isSmoothAt_tensor_quotient_span (hJ : J ≤ nilradical B')
     exact RingHom.flat_algebraMap_iff.2 inferInstance
   -- switch to the structure through `t`
   let tA : Algebra B' (M ⊗[B'] C) := tT.toAlgebra
-  have : FormallySmooth B' (M ⊗[B'] C) := formallySmooth_tensor_viaT t ht M
-  have hFS0 : FormallySmooth (B' ⧸ J) (((M ⊗[B'] C) ⧸ J.map (algebraMap B' (M ⊗[B'] C))) ⧸
+  have : _root_.Algebra.FormallySmooth B' (M ⊗[B'] C) := formallySmooth_tensor_viaT t ht M
+  have hFS0 : _root_.Algebra.FormallySmooth (B' ⧸ J) (((M ⊗[B'] C) ⧸ J.map (algebraMap B' (M ⊗[B'] C))) ⧸
       Ideal.span (Set.range (Ideal.Quotient.mk (J.map (algebraMap B' (M ⊗[B'] C))) ∘ f))) := by
     let : Algebra (B' ⧸ J) (((M ⧸ F') ⧸ JS) ⊗[B'] C) :=
       (tensorQuotientViaT J t hE0 _ (algebraMap_quotient_map_eq_zero J (M ⧸ F'))).toAlgebra
     have := hZ
-    refine FormallySmooth.of_equiv (AlgEquiv.ofCommutes e₂.symm fun x => ?_)
+    refine _root_.Algebra.FormallySmooth.of_equiv (AlgEquiv.ofCommutes e₂.symm fun x => ?_)
     obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective x
     apply e₂.injective
     rw [RingEquiv.apply_symm_apply]
@@ -224,7 +226,8 @@ theorem isSmoothAt_tensor_quotient_span (hJ : J ≤ nilradical B')
     refine ⟨by rintro ⟨y, hy, rfl⟩; exact hy, fun hx => ⟨e₁.symm x, ?_, e₁.apply_symm_apply x⟩⟩
     change e₁ (e₁.symm x) ∉ 𝔷
     simpa using hx
-  exact FormallySmooth.of_equiv (IsLocalization.algEquivOfAlgEquiv
+  exact _root_.Algebra.FormallySmooth.of_equiv (IsLocalization.algEquivOfAlgEquiv
     (Localization.AtPrime 𝔷') (Localization.AtPrime 𝔷) (h := E₁) H)
 
 end Algebra
+end Stacks

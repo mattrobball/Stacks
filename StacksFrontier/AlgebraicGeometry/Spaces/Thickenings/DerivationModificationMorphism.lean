@@ -76,16 +76,18 @@ morphism of ringed topoi pays that.
 * [Stacks Project, Tag 0619](https://stacks.math.columbia.edu/tag/0619)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X' Y' T : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X'.obj)
   (hZ : IsFirstOrderThickening B S hS X' Z.val) (a' : X' ⟶ Y')
   (W : ClosedSubspaces B S hS Y'.obj) (p : Y' ⟶ T)
@@ -371,3 +373,4 @@ theorem eq_of_derivationModificationHomOfMap_induces (b₁' b₂' : X' ⟶ Y')
 end AlgebraicGeometry.Space
 
 end
+end Stacks

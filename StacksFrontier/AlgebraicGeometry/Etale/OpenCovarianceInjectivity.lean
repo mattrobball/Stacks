@@ -53,18 +53,20 @@ sheafification of abelian sheaves is left exact.
 * [Stacks Project, Tag 0F6F](https://stacks.math.columbia.edu/tag/0F6F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Generator
 
 variable (B : BigEtaleSite.{u}) {X' X Y : B.Scheme} (j : X' ⟶ X) (f : X ⟶ Y)
-  [IsOpenImmersion (B.inclusion.map j)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
 /-- Extension by zero of a section supported on a support finite over the test object is
@@ -97,8 +99,8 @@ end Generator
 section Sheafification
 
 variable (B : BigEtaleSite.{u}) {X' X Y : B.Scheme} (j : X' ⟶ X) (f : X ⟶ Y)
-  [IsOpenImmersion (B.inclusion.map j)]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
 /-- The covariance map of finite-support direct-image presheaves is a monomorphism as soon as it
@@ -133,14 +135,14 @@ end Sheafification
 section Separated
 
 variable (B : BigEtaleSite.{u}) {X' X Y : B.Scheme} (j : X' ⟶ X) (f : X ⟶ Y)
-  [IsOpenImmersion (B.inclusion.map j)] [IsSeparated (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- The composite of an open immersion with a separated morphism is separated. -/
-public theorem isSeparated_openImmersion_comp : IsSeparated (B.inclusion.map (j ≫ f)) := by
-  change IsSeparated (B.inclusion.map j ≫ B.inclusion.map f)
+public theorem isSeparated_openImmersion_comp : AlgebraicGeometry.IsSeparated (B.inclusion.map (j ≫ f)) := by
+  change AlgebraicGeometry.IsSeparated (B.inclusion.map j ≫ B.inclusion.map f)
   infer_instance
 
 /-- For a separated morphism the covariance map on finite-support sections over a test object is
@@ -148,7 +150,7 @@ injective: a germ in the source colimit is represented over a single eligible su
 extension by zero and the transition maps of the target colimit are injective. -/
 public theorem covarianceColimitMap_injective (V : SmallEtale B Y.obj Y.property) :
     Function.Injective (covarianceColimitMap B j f F V).hom := by
-  have hsep : IsSeparated (B.inclusion.map (j ≫ f)) :=
+  have hsep : AlgebraicGeometry.IsSeparated (B.inclusion.map (j ≫ f)) :=
     isSeparated_openImmersion_comp B j f
   have hfilt' : IsFiltered (FiniteSupport B (j ≫ f) V) :=
     isFiltered_finiteSupport B (j ≫ f) V
@@ -164,7 +166,7 @@ public theorem covarianceColimitMap_injective (V : SmallEtale B Y.obj Y.property
   have hzero : (colimit.ι (finiteSupportDiagram B f F V) (imageFiniteSupport B j f V E))
       (covarianceSectionMap B j f F V E _ (imageFiniteSupport_coe B j f V E) t) = 0 :=
     hgen.symm.trans ha
-  obtain ⟨D', i, hD'⟩ := Concrete.addCommGrpCat_colimit_rep_eq_zero.{max (u + 1) v, u, u}
+  obtain ⟨D', i, hD'⟩ := CategoryTheory.Limits.Concrete.addCommGrpCat_colimit_rep_eq_zero.{max (u + 1) v, u, u}
     (finiteSupportDiagram B f F V) (imageFiniteSupport B j f V E) _ hzero
   have hcsm : covarianceSectionMap B j f F V E _ (imageFiniteSupport_coe B j f V E) t = 0 := by
     refine supportedSectionsMap_injective B X.obj X.property F (baseChange B f V)
@@ -208,3 +210,4 @@ end Separated
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

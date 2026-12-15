@@ -20,14 +20,16 @@ Results about the objects of
 need imports beyond those of that module.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Ample (nonvanishingLocus)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CohenMacaulayCurveSituation
 
@@ -71,13 +73,13 @@ public def vanishingSectionData_dualizing_tensorSheaf [IsAlgClosed S.k] (L : S.X
                     S.X.ringCatSheaf.property⟩).obj
                 (Stacks.Duality.dualizingSheafOverField S.f)).obj L))
       (invertibleCurveDegree S.k S.f (le_of_eq S.dimension_one) L) x :=
-  have hωc : (Stacks.Duality.dualizingSheafOverField S.f).IsCoherent :=
+  have hωc : (Root.SheafOfModules.IsCoherent (Stacks.Duality.dualizingSheafOverField S.f)) :=
     S.isCoherent_dualizingSheafOverField_of_isFiniteType_tensorSheaf L hFft
-  have hFc : ((((Stacks.SheafOfModules.Tensor.sheafTensor
+  have hFc : (Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨S.X.presheaf, CategoryTheory.Presheaf.isSheaf_of_isSheaf_comp _ S.X.presheaf
                 (CategoryTheory.forget₂ CommRingCat RingCat)
                 S.X.ringCatSheaf.property⟩).obj
-            (Stacks.Duality.dualizingSheafOverField S.f)).obj L)).IsCoherent :=
+            (Stacks.Duality.dualizingSheafOverField S.f)).obj L))) :=
     S.isCoherent_tensorSheaf_dualizingSheafOverField_of_isFiniteType L hFft
   have hs := S.exists_globalSection_vanishing_genericPoint L hL x hx
   have hdata := @CohenMacaulayCurveSituation.exists_shortExact_sectionMul S
@@ -148,3 +150,4 @@ end CohenMacaulayCurveSituation
 end AlgebraicGeometry
 
 end
+end Stacks

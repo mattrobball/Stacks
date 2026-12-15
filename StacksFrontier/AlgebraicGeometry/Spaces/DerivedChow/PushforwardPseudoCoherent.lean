@@ -32,6 +32,7 @@ Stacks 08IN, `RΓ(ℙⁿ_A, Rq_*(Lp^*K ⊗^𝐋 E) ⊗^𝐋 𝒪(d)) = RΓ(X, K 
 * `AlgebraicGeometry.Space.DerivedChowDatum.isPseudoCoherent_derivedPushforward_productSnd`
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_spaceQuasicoherentProp
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -44,7 +45,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading projToSpecCoeff)
 open AlgebraicGeometry.Space.DerivedChow
 
@@ -53,6 +54,7 @@ universe u
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
@@ -60,7 +62,7 @@ attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqual
 
 namespace DerivedChow
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- `X ×_S ℙⁿ_S` is the fibre product of `X ⟶ S` and `ℙⁿ_S ⟶ S`. -/
 theorem isPullback_product (X : AlgebraicSpaces B S hS) (n : ℕ)
@@ -81,8 +83,8 @@ theorem isProper_isFlat_isFinitePresentation_projectiveSpace (n : ℕ)
       projectiveSpaceOver n S ↘ S := rfl
   have hpr : _root_.AlgebraicGeometry.IsProper (projectiveSpaceOver n S ↘ S) :=
     projectiveSpaceOver.isProper n S
-  have hfl : Flat (projectiveSpaceOver n S ↘ S) := flat_projectiveSpaceOver n S
-  have hsm : Smooth (projectiveSpaceOver n S ↘ S) := projectiveSpaceOver.smooth n S
+  have hfl : AlgebraicGeometry.Flat (projectiveSpaceOver n S ↘ S) := flat_projectiveSpaceOver n S
+  have hsm : AlgebraicGeometry.Smooth (projectiveSpaceOver n S ↘ S) := projectiveSpaceOver.smooth n S
   have hfp : FinitePresentation (projectiveSpaceOver n S ↘ S) :=
     ⟨inferInstance, inferInstance, inferInstance⟩
   refine ⟨isProper_yoneda_map B S hS _ (e ▸ hpr), isFlat_yoneda_map B S hS _ (e ▸ hfl),
@@ -115,13 +117,13 @@ theorem isQuasiCompact_isQuasiSeparated_productSnd (X : AlgebraicSpaces B S hS) 
 
 end DerivedChow
 
-variable (B : BigFppfSite.{u}) {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
+variable (B : BigFppfSite.{u}) {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
 
 /-- **`Rq_*(Lp^*K ⊗^𝐋 E)` is pseudo-coherent** for a datum `(n, Z, V, E)` of Stacks 0CTR on `X`
 separated and of finite presentation over `A`, when `RΓ(X, E' ⊗^𝐋 K)` is pseudo-coherent in
 `D(A)` for every pseudo-coherent `E'`. This is the first half of the proof of Stacks 0CTT. -/
 theorem DerivedChowDatum.isPseudoCoherent_derivedPushforward_productSnd
-    {X : AlgebraicSpaces B (Spec (CommRingCat.of A)) hA}
+    {X : AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of A)) hA}
     (hfp : IsFinitePresentation B _ hA (toBase B _ hA X).hom)
     (K : DerivedCategory (Modules.{u, u} B _ hA X.obj X.property)) (hK : QcohDerived B _ hA X K)
     (h : ∀ E : DerivedCategory (Modules.{u, u} B _ hA X.obj X.property),
@@ -179,3 +181,4 @@ theorem DerivedChowDatum.isPseudoCoherent_derivedPushforward_productSnd
 end AlgebraicGeometry.Space
 
 end
+end Stacks

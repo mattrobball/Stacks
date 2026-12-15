@@ -41,7 +41,7 @@ theorem unitSheafEndEquiv_add (f g : unitSheaf (X := X) N ⟶ unitSheaf N) :
   simp only [unitSheafEndEquiv, homUnitSheafEquiv, Equiv.trans_apply, Adjunction.homEquiv_unit,
     Functor.map_add, Preadditive.comp_add, AddEquiv.toEquiv_eq_coe, EquivLike.coe_coe, map_add]
   exact map_add (((sheafToPresheaf _ _).mapIso
-    (smallEtaleConstantSheafIsoLocallyConstantMapsModule.{u, 0} (ZMod N) X
+    (AlgebraicGeometry.smallEtaleConstantSheafIsoLocallyConstantMapsModule.{u, 0} (ZMod N) X
       (ModuleCat.of (ZMod N) (ULift.{u + 1} (ZMod N))))).app
         (op (etaleSiteTerminal X))).toLinearEquiv _ _
 
@@ -64,7 +64,7 @@ theorem unitSheafEndEquiv_id (x : X) :
     (ModuleCat.{u + 1} (ZMod N)) (etaleSiteTerminalIsTerminal X)).unit.app _).hom (ULift.up 1))
       x = _
   rw [Stacks.ConstantSheaf.constantSheafAdj_unit_app]
-  have h := constantSheafToSmallEtaleLocallyConstantMapsModule_unit.{u, 0} (ZMod N) X
+  have h := AlgebraicGeometry.constantSheafToSmallEtaleLocallyConstantMapsModule_unit.{u, 0} (ZMod N) X
     (ModuleCat.of (ZMod N) (ULift.{u + 1} (ZMod N))) (op (etaleSiteTerminal X)) (ULift.up 1)
   exact congrArg (fun f : LocallyConstant X (ULift.{u + 1} (ZMod N)) => f x) h
 
@@ -91,7 +91,7 @@ theorem exists_eq_smul_id [NeZero N] [PreconnectedSpace X]
 on `Ext` between constant sheaves of a preconnected scheme. -/
 theorem sandwich_eq_self_of_comp_eq_id [NeZero N] [PreconnectedSpace X]
     {w w' : unitSheaf (X := X) N ⟶ unitSheaf N} (h : w' ≫ w = 𝟙 _) {n : ℕ}
-    (x : Ext (unitSheaf (X := X) N) (unitSheaf (X := X) N) n) :
+    (x : Abelian.Ext (unitSheaf (X := X) N) (unitSheaf (X := X) N) n) :
     Stacks.ExtTransport.sandwich w' w n x = x := by
   obtain ⟨c, rfl⟩ := exists_eq_smul_id w
   obtain ⟨c', rfl⟩ := exists_eq_smul_id w'

@@ -73,9 +73,10 @@ the plain tensor products that the isomorphism of towers needs.
   pro-isomorphic inverse systems.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -219,8 +220,8 @@ the pro-isomorphism of `DifferentialGraded.Bimodule.DerivedTensorTower.towerProI
 isomorphism is not canonical, so the conclusion is stated for any two derived limits. -/
 theorem nonempty_iso_of_isDerivedLimit [HasProduct fun n : ℕ => T₁.tower.obj (op n)]
     [HasProduct fun n : ℕ => T₂.tower.obj (op n)] (K K' : derivedCategory' B)
-    (hK : Pretriangulated.IsDerivedLimit T₁.tower K)
-    (hK' : Pretriangulated.IsDerivedLimit T₂.tower K') :
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit T₁.tower K)
+    (hK' : CategoryTheory.Pretriangulated.IsDerivedLimit T₂.tower K') :
     Nonempty (K ≅ K') :=
   Rlim.Pro.nonempty_iso_of_isDerivedLimit_of_pro_isomorphism _ _ K K' hK hK'
     (towerProIso T₁ T₂ e he)
@@ -230,3 +231,4 @@ end DerivedTensorTower
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

@@ -117,7 +117,7 @@ term, whose source is a definition rather than a variable.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology
 
@@ -823,7 +823,7 @@ theorem isRightDerivedFunctor_of_isIso_on_kInjectives
       IsIso (α.app ((HomotopyCategory.quotient _ _).obj I))) :
     R.IsRightDerivedFunctor α (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) := by
   let W := HomotopyCategory.quasiIso A (ComplexShape.up ℤ)
-  have h := F.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective hA
+  have h := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective F hA)
   have := h.1
   let R₀ := F.totalRightDerived DerivedCategory.Qh W
   let α₀ := F.totalRightDerivedUnit DerivedCategory.Qh W
@@ -866,7 +866,7 @@ theorem composite_isRightDerivedFunctor
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) := by
   apply isRightDerivedFunctor_of_isIso_on_kInjectives hA
   intro I hI
-  have := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  have := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) hA).2
       DerivedCategory.Qh RF αF I hI
   have := hG I hI
@@ -978,7 +978,7 @@ noncomputable def derivedPushforwardRestrictIso
       (modulePullback i) (modulePushforward g) Ri Rg αi αg
     intro K hK
     have hKi := openImmersionModulePullback_preservesKInjective i K
-    exact (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    exact (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (G ⋙ DerivedCategory.Qh) (DerivedAdjunctionOnRingedSpaces.exists_quasiIso_isKInjective U)).2
         DerivedCategory.Qh Rg αg
         (((modulePullback i).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) hKi

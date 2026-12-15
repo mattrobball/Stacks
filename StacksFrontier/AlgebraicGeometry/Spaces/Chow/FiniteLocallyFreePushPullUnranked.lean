@@ -52,19 +52,21 @@ hypothesis `hdeg` alone.
 * [Stacks Project, Tag 0EPE](https://stacks.math.columbia.edu/tag/0EPE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Stacks 0EPE: properness and flatness of relative dimension zero -/
 
 section QuasiFinite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A finite locally free morphism of algebraic spaces over `S`, in the unranked sense of
 Stacks 03ZV, is finite, flat and locally of finite presentation.
@@ -218,3 +220,4 @@ end Formula
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -18,11 +18,13 @@ statement about a map of modules through isomorphisms and restriction of scalars
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe v u u'
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- **Surjectivity and kernel `I • ⊤` along a commutative square of isomorphisms.** -/
 theorem surjective_and_ker_eq_of_comm {R : Type u} [CommRing R] {A A' B B' : ModuleCat.{v} R}
@@ -58,25 +60,25 @@ theorem surjective_and_ker_eq_comp_iso {R : Type u} [CommRing R] {A B C : Module
 an ideal `I` of `R`. -/
 theorem mem_smul_top_restrictScalars_iff {R : Type u} {S : Type u'} [CommRing R] [CommRing S]
     (ρ : R →+* S) (N : ModuleCat.{v} S) (I : Ideal R) (x : N) :
-    x ∈ (I • ⊤ : Submodule R ((restrictScalars ρ).obj N)) ↔ x ∈ (I.map ρ • ⊤ : Submodule S N) := by
+    x ∈ (I • ⊤ : Submodule R ((_root_.ModuleCat.restrictScalars ρ).obj N)) ↔ x ∈ (I.map ρ • ⊤ : Submodule S N) := by
   refine ⟨fun hx => ?_, fun hx => ?_⟩
-  · exact Submodule.smul_induction_on (p := fun y : (restrictScalars ρ).obj N =>
+  · exact Submodule.smul_induction_on (p := fun y : (_root_.ModuleCat.restrictScalars ρ).obj N =>
       (show N from y) ∈ (I.map ρ • ⊤ : Submodule S N)) hx
       (fun r hr n _ => Submodule.smul_mem_smul (Ideal.mem_map_of_mem ρ hr) Submodule.mem_top)
       (fun _ _ ha hb => Submodule.add_mem _ ha hb)
-  · let P : Set N := {y | (show (restrictScalars ρ).obj N from y) ∈
-      (I • ⊤ : Submodule R ((restrictScalars ρ).obj N))}
+  · let P : Set N := {y | (show (_root_.ModuleCat.restrictScalars ρ).obj N from y) ∈
+      (I • ⊤ : Submodule R ((_root_.ModuleCat.restrictScalars ρ).obj N))}
     have hPadd : ∀ a b : N, a ∈ P → b ∈ P → a + b ∈ P := fun a b ha hb =>
-      Submodule.add_mem (I • ⊤ : Submodule R ((restrictScalars ρ).obj N)) ha hb
+      Submodule.add_mem (I • ⊤ : Submodule R ((_root_.ModuleCat.restrictScalars ρ).obj N)) ha hb
     change x ∈ P
     refine Submodule.smul_induction_on (p := fun y : N => y ∈ P) hx (fun s hs n _ => ?_) hPadd
     suffices h : ∀ n : N, s • n ∈ P from h n
     refine Submodule.span_induction (p := fun s _ => ∀ n : N, s • n ∈ P) ?_ ?_ ?_ ?_ hs
     · rintro _ ⟨r, hr, rfl⟩ n
-      exact Submodule.smul_mem_smul (M := (restrictScalars ρ).obj N) hr Submodule.mem_top
+      exact Submodule.smul_mem_smul (M := (_root_.ModuleCat.restrictScalars ρ).obj N) hr Submodule.mem_top
     · intro n
       rw [zero_smul]
-      exact Submodule.zero_mem (I • ⊤ : Submodule R ((restrictScalars ρ).obj N))
+      exact Submodule.zero_mem (I • ⊤ : Submodule R ((_root_.ModuleCat.restrictScalars ρ).obj N))
     · intro a b _ _ ha hb n
       rw [add_smul]
       exact hPadd _ _ (ha n) (hb n)
@@ -85,3 +87,4 @@ theorem mem_smul_top_restrictScalars_iff {R : Type u} {S : Type u'} [CommRing R]
       exact ha (t • n)
 
 end ModuleCat
+end Stacks

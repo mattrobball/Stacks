@@ -34,13 +34,15 @@ composition `m`, both checked after an injective comparison of the triple overla
 * [Stacks Project, Tag 051C](https://stacks.math.columbia.edu/tag/051C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TensorProduct
+open _root_.TensorProduct
 
 universe u
 
 namespace Module.Descent.SquareZero
+open scoped _root_.Module
 
 variable {B C : Type u} [CommRing B] [CommRing C] [Algebra B C]
 
@@ -512,3 +514,4 @@ end Descent
 end Module.Descent.SquareZero
 
 end
+end Stacks

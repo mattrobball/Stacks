@@ -83,9 +83,11 @@ choice of inverse maps.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 namespace DividedPowers
+open scoped _root_.DividedPowers
 
 universe u v w
 
@@ -1429,3 +1431,4 @@ public theorem existsUnique_dPMorphism_from_dividedPowerPolynomial
 end DividedPowers
 
 end
+end Stacks

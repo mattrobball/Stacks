@@ -50,19 +50,21 @@ residue field is `k`, and also when the chart itself is a monomorphism.
 * [Stacks Project, Tag 0ENL](https://stacks.math.columbia.edu/tag/0ENL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
 
 /-! ### The order of vanishing on an elementary étale chart -/
 
@@ -74,8 +76,8 @@ reduced and locally Noetherian. If the pullback of an invertible rational functi
 henselian local ring `𝒪^h_{X, ξ}` by the image of `a`. -/
 theorem PrimeDivisor.ordRationalFunction_eq_ord_henselian (Z : PrimeDivisor B S hS X)
     (U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X))
-    [IsAffine U.scheme.left.obj] [IsReduced U.scheme.left.obj]
-    [IsLocallyNoetherian U.scheme.left.obj]
+    [AlgebraicGeometry.IsAffine U.scheme.left.obj] [AlgebraicGeometry.IsReduced U.scheme.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian U.scheme.left.obj]
     (f : (rationalFunctions B S hS hX)ˣ) (a : Γ(U.scheme.left.obj, ⊤))
     (ha : rationalFunctionsToTotalFractionRing B S hS hX U.scheme U.toSpace U.etale_toSpace
         (f : rationalFunctions B S hS hX) =
@@ -112,8 +114,8 @@ If the pullback of an invertible rational function `f` to `Q(Γ(U, 𝒪_U))` is 
 The scheme `U` need not be integral, and its local ring at `u` need not be a domain. -/
 theorem PrimeDivisor.ordRationalFunction_eq_ord_germ (Z : PrimeDivisor B S hS X)
     (U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X))
-    [IsAffine U.scheme.left.obj] [IsReduced U.scheme.left.obj]
-    [IsLocallyNoetherian U.scheme.left.obj]
+    [AlgebraicGeometry.IsAffine U.scheme.left.obj] [AlgebraicGeometry.IsReduced U.scheme.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian U.scheme.left.obj]
     (f : (rationalFunctions B S hS hX)ˣ) (a : Γ(U.scheme.left.obj, ⊤))
     (ha : rationalFunctionsToTotalFractionRing B S hS hX U.scheme U.toSpace U.etale_toSpace
         (f : rationalFunctions B S hS hX) =
@@ -136,7 +138,7 @@ object of the big fppf site is a monomorphism of schemes, then every morphism ou
 presheaf that residue-field point represents is a monomorphism: that presheaf takes at most one
 value at every object, two morphisms into `Spec κ(u)` over `S` being equal. -/
 theorem mono_yoneda_map_residueFieldMap_comp_of_mono_structure (U : BigFppfOver B S hS)
-    (u : U.left.obj) (hu : B.Contains (Spec (.of (U.left.obj.residueField u))))
+    (u : U.left.obj) (hu : B.Contains (AlgebraicGeometry.Spec (.of (U.left.obj.residueField u))))
     (hmono : Mono (U.left.obj.fromSpecResidueField u ≫ U.hom.hom))
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (c : yoneda.obj U ⟶ F) :
     Mono (yoneda.map (residueFieldMap B S hS U u hu) ≫ c) := by
@@ -153,11 +155,11 @@ theorem mono_yoneda_map_residueFieldMap_comp_of_mono_structure (U : BigFppfOver 
 /-- A morphism of spectra of fields which admits a section is an isomorphism: the ring map
 `L → K` of the section is a field embedding which is surjective, being a retraction. -/
 theorem isIso_of_comp_eq_id_spec_field {K L : Type u} [Field K] [Field L]
-    (g : Spec (.of L) ⟶ Spec (.of K)) (s : Spec (.of K) ⟶ Spec (.of L)) (h : s ≫ g = 𝟙 _) :
+    (g : AlgebraicGeometry.Spec (.of L) ⟶ AlgebraicGeometry.Spec (.of K)) (s : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of L)) (h : s ≫ g = 𝟙 _) :
     IsIso g := by
-  obtain ⟨φ, rfl⟩ := Spec.map_surjective g
-  obtain ⟨ψ, rfl⟩ := Spec.map_surjective s
-  rw [← Spec.map_comp, Spec.map_eq_id] at h
+  obtain ⟨φ, rfl⟩ := AlgebraicGeometry.Spec.map_surjective g
+  obtain ⟨ψ, rfl⟩ := AlgebraicGeometry.Spec.map_surjective s
+  rw [← AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_eq_id] at h
   have hψ : Function.Bijective ψ.hom := by
     refine ⟨ψ.hom.injective, fun x => ⟨φ x, ?_⟩⟩
     rw [← CommRingCat.comp_apply, h]
@@ -170,19 +172,19 @@ theorem isIso_of_comp_eq_id_spec_field {K L : Type u} [Field K] [Field L]
 /-- At a point which is the image of a section of a scheme `Y` over a field `K`, the structure
 morphism `Spec κ(y) → Spec K` of the residue field is a monomorphism, being an isomorphism: the
 residue field at a rational point is `K`. -/
-theorem mono_fromSpecResidueField_comp_of_section {Y : Scheme.{u}} {K : Type u} [Field K]
-    (p : Y ⟶ Spec (.of K)) (σ : Spec (.of K) ⟶ Y) (hσ : σ ≫ p = 𝟙 _) :
+theorem mono_fromSpecResidueField_comp_of_section {Y : AlgebraicGeometry.Scheme.{u}} {K : Type u} [Field K]
+    (p : Y ⟶ AlgebraicGeometry.Spec (.of K)) (σ : AlgebraicGeometry.Spec (.of K) ⟶ Y) (hσ : σ ≫ p = 𝟙 _) :
     Mono (Y.fromSpecResidueField (σ (IsLocalRing.closedPoint K)) ≫ p) := by
-  have h := Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K Y σ
+  have h := AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K Y σ
   have := isIso_of_comp_eq_id_spec_field
     (Y.fromSpecResidueField (σ (IsLocalRing.closedPoint K)) ≫ p)
-    (Spec.map (Scheme.descResidueField (Scheme.stalkClosedPointTo σ)))
+    (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo σ)))
     ((Category.assoc _ _ _).symm.trans ((congrArg (· ≫ p) h).trans hσ))
   exact @IsIso.mono_of_iso _ _ _ _ _ this
 
 /-- If an étale chart is a monomorphism, so is its residue-field point at every point. -/
 theorem mono_yoneda_map_residueFieldMap_comp_of_mono (U : BigFppfOver B S hS)
-    (u : U.left.obj) (hu : B.Contains (Spec (.of (U.left.obj.residueField u))))
+    (u : U.left.obj) (hu : B.Contains (AlgebraicGeometry.Spec (.of (U.left.obj.residueField u))))
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (c : yoneda.obj U ⟶ F) [Mono c] :
     Mono (yoneda.map (residueFieldMap B S hS U u hu) ≫ c) :=
   have := mono_yoneda_map_residueFieldMap B S hS U u hu
@@ -192,7 +194,7 @@ theorem mono_yoneda_map_residueFieldMap_comp_of_mono (U : BigFppfOver B S hS)
 that point. -/
 theorem presheafPoint_pointsToScheme_eq (U : BigFppfOver B S hS)
     (p : points B S hS (yoneda.obj U))
-    (hu : B.Contains (Spec (.of (U.left.obj.residueField (pointsToScheme B S hS U p))))) :
+    (hu : B.Contains (AlgebraicGeometry.Spec (.of (U.left.obj.residueField (pointsToScheme B S hS U p))))) :
     presheafPoint B S hS U (pointsToScheme B S hS U p) hu = p :=
   injective_pointsToScheme B S hS U (pointsToScheme_presheafPoint B S hS U _ hu)
 
@@ -232,3 +234,4 @@ def elementaryEtaleNeighborhoodOfMonoStructure (U : BigFppfOver B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

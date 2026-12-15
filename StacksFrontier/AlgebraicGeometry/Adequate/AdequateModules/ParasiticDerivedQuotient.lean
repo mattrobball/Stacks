@@ -54,13 +54,13 @@ adjoint `u` of [Stacks, Tag 06VN] (`Stacks.Adequate.BigSite.adeqAdjunction`).
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory DerivedCategoryB
+open AlgebraicGeometry CategoryTheory _root_.Stacks.DerivedCategoryB
 
 universe u w w₁ w₂
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
 
 attribute [local instance] abelian_adequate
 
@@ -78,9 +78,9 @@ private instance : B.associatedModuleAdeq.Faithful := B.faithful_associatedModul
 parasitic adequate modules. -/
 @[stacks 06ZQ "bounded below version `D⁺(Adeq(𝒪))/D⁺_𝒞(Adeq(𝒪)) = D⁺(QCoh(𝒪_S))`"]
 public theorem BigSite.isLocalization_mapDerivedCategoryPlus_restrictModuleQCoh :
-    B.restrictModuleQCoh.mapDerivedCategoryPlus.IsLocalization
+    (CategoryTheory.Functor.mapDerivedCategoryPlus B.restrictModuleQCoh).IsLocalization
       ((derivedCategoryB B.parasiticAdequate).inverseImage DerivedCategory.Plus.ι).trW := by
-  exact ObjectProperty.SerreClassLocalization.isLocalization_mapDerivedCategoryPlus_of_leftAdjoint
+  exact CategoryTheory.ObjectProperty.SerreClassLocalization.isLocalization_mapDerivedCategoryPlus_of_leftAdjoint
     B.restrictModuleQCoh B.adeqAdjunction B.parasiticAdequate
 
 /-- **[Stacks, Tag 06ZQ], bounded above version.**
@@ -90,9 +90,9 @@ public theorem BigSite.isLocalization_mapDerivedCategoryPlus_restrictModuleQCoh 
 parasitic adequate modules. -/
 @[stacks 06ZQ "bounded above version `D⁻(Adeq(𝒪))/D⁻_𝒞(Adeq(𝒪)) = D⁻(QCoh(𝒪_S))`"]
 public theorem BigSite.isLocalization_mapDerivedCategoryMinus_restrictModuleQCoh :
-    B.restrictModuleQCoh.mapDerivedCategoryMinus.IsLocalization
+    (CategoryTheory.Functor.mapDerivedCategoryMinus B.restrictModuleQCoh).IsLocalization
       ((derivedCategoryB B.parasiticAdequate).inverseImage DerivedCategory.Minus.ι).trW := by
-  exact ObjectProperty.SerreClassLocalization.isLocalization_mapDerivedCategoryMinus_of_leftAdjoint
+  exact CategoryTheory.ObjectProperty.SerreClassLocalization.isLocalization_mapDerivedCategoryMinus_of_leftAdjoint
     B.restrictModuleQCoh B.adeqAdjunction B.parasiticAdequate
 
 /-- **[Stacks, Tag 06ZQ], bounded version.**
@@ -102,10 +102,10 @@ public theorem BigSite.isLocalization_mapDerivedCategoryMinus_restrictModuleQCoh
 parasitic adequate modules. -/
 @[stacks 06ZQ "bounded version `Dᵇ(Adeq(𝒪))/Dᵇ_𝒞(Adeq(𝒪)) = Dᵇ(QCoh(𝒪_S))`"]
 public theorem BigSite.isLocalization_mapDerivedCategoryBounded_restrictModuleQCoh :
-    B.restrictModuleQCoh.mapDerivedCategoryBounded.IsLocalization
+    (CategoryTheory.Functor.mapDerivedCategoryBounded B.restrictModuleQCoh).IsLocalization
       ((derivedCategoryB B.parasiticAdequate).inverseImage DerivedCategory.Bounded.ι).trW := by
   exact
-    ObjectProperty.SerreClassLocalization.isLocalization_mapDerivedCategoryBounded_of_leftAdjoint
+    CategoryTheory.ObjectProperty.SerreClassLocalization.isLocalization_mapDerivedCategoryBounded_of_leftAdjoint
       B.restrictModuleQCoh B.adeqAdjunction B.parasiticAdequate
 
 end Stacks.Adequate

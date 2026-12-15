@@ -72,18 +72,20 @@ maps on finite-support sections.
 * [Stacks Project, Tag 0F6R](https://stacks.math.columbia.edu/tag/0F6R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Presheaf
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- The restriction maps of the finite-support direct image presheaf are the maps on
 finite-support sections given by base change of supports. -/
@@ -149,8 +151,8 @@ section Square
 
 variable (B : BigEtaleSite.{u}) {X Y X' Y' : B.Scheme}
   (p : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y) (sq : IsPullback p f' f g)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map f')] [LocallyQuasiFinite (B.inclusion.map f')]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f')]
 
 /-- The component over an étale test object `V` of `Y` of the map `c` of the proof of
 Stacks 0F5J: the base-change map on finite-support sections, followed by the sheafification
@@ -400,3 +402,4 @@ end Square
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

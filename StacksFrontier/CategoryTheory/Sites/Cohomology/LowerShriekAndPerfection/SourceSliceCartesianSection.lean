@@ -162,7 +162,7 @@ private def sourceSliceSectionData {V : S.base.C} (h : S.p'.obj U' = V) :
   let eSheaf :
       q.sheafPushforwardCocontinuous A (S.sourceTopology.over U') (S.base.J.over V) ≅
         v.sheafPushforwardContinuous A (S.base.J.over V) (S.sourceTopology.over U') :=
-    adj.sheafPushforwardCocontinuousIso A
+    (CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := adj) A)
   let σ : MorphismOfTopoi (Sheaf (S.base.J.over V) A) (Sheaf (S.sourceTopology.over U') A) :=
     { inverseImage := q.sheafPushforwardCocontinuous A (S.sourceTopology.over U') (S.base.J.over V)
       pushforward := v.sheafPushforwardCocontinuous A (S.base.J.over V) (S.sourceTopology.over U')
@@ -432,17 +432,17 @@ noncomputable def localizedLowerShriekSourceProjectionIso (A : Type ua) [Categor
   letI : T.cartesianSectionFunctor.IsContinuous
       (S.base.J.over (S.p.obj (S.u.obj U'))) (S.totalTopology.over (S.u.obj U')) :=
     T.cartesianSection_isContinuous
-  exact (((E.cartesianSection_adjunction.sheafPushforwardAdjunction
+  exact ((((CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := E.cartesianSection_adjunction)
           (J := S.sourceTopology.over U')
-          (K := S.base.J.over (S.p.obj (S.u.obj U'))) A).comp
+          (K := S.base.J.over (S.p.obj (S.u.obj U'))) A)).comp
         ((Over.post S.u : Over U' ⥤ Over (S.u.obj U')).sheafAdjunctionContinuous A
           (S.sourceTopology.over U') (S.totalTopology.over (S.u.obj U')))).ofNatIsoRight
       (Functor.sheafPushforwardContinuousComp' (cartesianSectionFunctorComp S U' E T) A
         (S.base.J.over (S.p.obj (S.u.obj U'))) (S.sourceTopology.over U')
         (S.totalTopology.over (S.u.obj U')))).leftAdjointUniq
-    (T.cartesianSection_adjunction.sheafPushforwardAdjunction
+    ((CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := T.cartesianSection_adjunction)
       (J := S.totalTopology.over (S.u.obj U'))
-      (K := S.base.J.over (S.p.obj (S.u.obj U'))) A)
+      (K := S.base.J.over (S.p.obj (S.u.obj U'))) A))
 
 /-- The cartesian section of the localized source projection is continuous. -/
 private theorem isContinuous_sourceSliceCartesianSection :
@@ -582,22 +582,22 @@ private theorem homEquiv_localizedLowerShriekSourceProjectionIso_hom_app_comp (A
         (((sourceSliceProjection S U').sheafPushforwardContinuous A
           (S.sourceTopology.over U') (S.base.J.over (S.p.obj (S.u.obj U')))).obj Z) Y
         ((localizedLowerShriekSourceProjectionIso S U' A).hom.app Z ≫ g) =
-      (((sourceSliceCartesianSectionAdjunction S U').sheafPushforwardAdjunction
+      (((CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := (sourceSliceCartesianSectionAdjunction S U'))
             (J := S.sourceTopology.over U')
-            (K := S.base.J.over (S.p.obj (S.u.obj U'))) A).homEquiv Z
+            (K := S.base.J.over (S.p.obj (S.u.obj U'))) A)).homEquiv Z
           (((Over.post S.u : Over U' ⥤ Over (S.u.obj U')).sheafPushforwardContinuous A
             (S.sourceTopology.over U') (S.totalTopology.over (S.u.obj U'))).obj Y)).symm
-        (((localizedProjectionSection
+        (((CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := (localizedProjectionSection
                 ({ base := S.base, C := S.total, p := S.p, isFibered := S.pFibered } :
                   FibredCategorySituation.{u₀, v₀, u₁, v₁,
                     max w u₀ u₁ u₂ v₀ v₁ v₂})
-                (S.u.obj U')).cartesianSection_adjunction.sheafPushforwardAdjunction
+                (S.u.obj U')).cartesianSection_adjunction)
               (J := S.totalTopology.over (S.u.obj U'))
-              (K := S.base.J.over (S.p.obj (S.u.obj U'))) A).homEquiv Z Y g ≫
+              (K := S.base.J.over (S.p.obj (S.u.obj U'))) A)).homEquiv Z Y g ≫
           (Functor.sheafPushforwardContinuousComp' (sourceSliceCartesianSectionComp S U') A
             (S.base.J.over (S.p.obj (S.u.obj U'))) (S.sourceTopology.over U')
             (S.totalTopology.over (S.u.obj U'))).inv.app Y) :=
-  Adjunction.homEquiv_leftAdjointUniq_comp_ofNatIsoRight_hom_app_comp _ _ _ _ _ _
+  CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_comp_ofNatIsoRight_hom_app_comp _ _ _ _ _ _
 
 /-- **The adjoint transpose of a component of the Stacks 08PB comparison, with neither chosen
 adjunction in the answer.**
@@ -635,14 +635,14 @@ theorem homEquiv_localizedLowerShriekSourceProjectionIso_hom_app_comp_of_unit (A
             (S.base.J.over (S.p.obj (S.u.obj U')))).inv.app Z ≫
         ((Over.post S.u : Over U' ⥤ Over (S.u.obj U')).sheafPushforwardContinuous A
           (S.sourceTopology.over U') (S.totalTopology.over (S.u.obj U'))).map g := by
-  refine Adjunction.homEquiv_leftAdjointUniq_comp_ofNatIsoRight_hom_app_comp_of_unit
+  refine CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_comp_ofNatIsoRight_hom_app_comp_of_unit
     _ _ _ _ _ ?_ Z g
   intro W
   refine Sheaf.hom_ext ?_
   ext Yop
   dsimp only [Functor.sheafPushforwardContinuous, ObjectProperty.lift]
   simp only [ObjectProperty.FullSubcategory.comp_hom, NatTrans.comp_app,
-    Adjunction.sheafPushforwardAdjunction_unit_hom_app]
+    CategoryTheory.Adjunction.sheafPushforwardAdjunction_unit_hom_app]
   simp only [id_obj, comp_obj, ObjectProperty.ι_obj, whiskeringLeft_obj_obj, op_obj,
     Functor.comp_map, ObjectProperty.ι_map, whiskeringLeft_obj_map, Opposite.op_unop,
     ObjectProperty.homMk_hom, whiskerLeft_app,

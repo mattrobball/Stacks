@@ -161,13 +161,15 @@ compatible with everything.
   input this is.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v₁ v₂ u₁ u₂
 
@@ -201,7 +203,7 @@ theorem unit_comp_map_eqToIso_trans_hom (adj : F ⊣ G) {X : C} {Y : D} (e : X =
     adj.unit.app X ≫ G.map (eqToIso (congrArg F.obj e) ≪≫ i).hom = eqToHom e :=
   (congrArg (fun t => adj.unit.app X ≫ G.map t)
       (congrArg (fun t => eqToHom (congrArg F.obj e) ≫ t) hi)).trans
-    (adj.unit_comp_map_eqToHom_comp_counit e)
+    ((Adjunction.unit_comp_map_eqToHom_comp_counit adj e))
 
 /-- **The transpose of an isomorphism which is known to be a counit over an equality of
 objects.**  `CategoryTheory.Adjunction.unit_comp_map_eqToIso_trans_hom` with the composite named
@@ -216,7 +218,7 @@ theorem unit_comp_map_hom_of_eq_eqToIso_trans (adj : F ⊣ G) {X : C} {Y : D} (e
     (i : F.obj (G.obj Y) ≅ Y) (hi : i.hom = adj.counit.app Y) (Θ : F.obj X ≅ Y)
     (hΘ : Θ = eqToIso (congrArg F.obj e) ≪≫ i) :
     adj.unit.app X ≫ G.map Θ.hom = eqToHom e :=
-  hΘ ▸ adj.unit_comp_map_eqToIso_trans_hom e i hi
+  hΘ ▸ (Adjunction.unit_comp_map_eqToIso_trans_hom adj e i hi)
 
 /-- **The transpose of an isomorphism which is known to factor through the left adjoint of an
 isomorphism of the source category.**
@@ -241,8 +243,8 @@ theorem unit_comp_map_hom_of_eq_mapIso_trans_eqToIso_trans (adj : F ⊣ G) {X X'
     (j : F.obj X' ≅ Y) (hj : j = eqToIso (congrArg F.obj e) ≪≫ i) (Θ : F.obj X ≅ Y)
     (hΘ : Θ = F.mapIso κ ≪≫ j) :
     adj.unit.app X ≫ G.map Θ.hom = κ.hom ≫ eqToHom e :=
-  (adj.unit_comp_map_hom_of_eq_mapIso_trans κ j Θ hΘ).trans
-    (congrArg (fun t => κ.hom ≫ t) (adj.unit_comp_map_hom_of_eq_eqToIso_trans e i hi j hj))
+  ((Adjunction.unit_comp_map_hom_of_eq_mapIso_trans adj κ j Θ hΘ)).trans
+    (congrArg (fun t => κ.hom ≫ t) ((Adjunction.unit_comp_map_hom_of_eq_eqToIso_trans adj e i hi j hj)))
 
 /-- **Two morphisms out of a left adjoint applied to one object, with the same transpose, are
 equal.**
@@ -279,14 +281,15 @@ end CategoryTheory
 
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The counit isomorphism of Stacks 03DX (2) is the counit**, by `rfl`:
 `AlgebraicGeometry.SmallEtale.associatedModuleRestrictModuleIso` is `CategoryTheory.asIso` of the
 counit of `AlgebraicGeometry.SmallEtale.associatedModuleAdjunction`. -/
 theorem associatedModuleRestrictModuleIso_hom
-    (G : SheafOfModules.{u} (structureSheaf B S hS)) (hG : G.IsQuasicoherentOnSite) :
+    (G : SheafOfModules.{u} (structureSheaf B S hS)) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) :
     (associatedModuleRestrictModuleIso B S hS G hG).hom =
       (associatedModuleAdjunction B S hS).counit.app G :=
   rfl
@@ -300,7 +303,7 @@ This is the right triangle identity of
 `AlgebraicGeometry.SmallEtale.associatedModuleAdjunction`, and it is the reason a comparison
 assembled from the *inverse* of that counit still has a description on Zariski sections. -/
 theorem unit_comp_restrictModule_map_associatedModuleRestrictModuleIso_hom
-    (G : SheafOfModules.{u} (structureSheaf B S hS)) (hG : G.IsQuasicoherentOnSite) :
+    (G : SheafOfModules.{u} (structureSheaf B S hS)) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) :
     (associatedModuleAdjunction B S hS).unit.app ((restrictModule B S hS).obj G) ≫
         (restrictModule B S hS).map (associatedModuleRestrictModuleIso B S hS G hG).hom =
       CategoryStruct.id ((restrictModule B S hS).obj G) :=
@@ -309,8 +312,9 @@ theorem unit_comp_restrictModule_map_associatedModuleRestrictModuleIso_hom
 end AlgebraicGeometry.SmallEtale
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (V : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (V : BigFppfOver B S hS)
 
 /-! ### The comparison at the identity chart -/
 
@@ -323,15 +327,15 @@ notes for why the corresponding equality of `hom` components is not. -/
 theorem associatedModuleChartPushSelfChartIso_eq
     (M : SheafOfModules.{u} (structureRingSheaf B S hS
       ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩))
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
     associatedModuleChartPushSelfChartIso B S hS V M hM =
       eqToIso (congrArg
-          (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          (SmallEtale.associatedModule (associatedBigEtaleSite B)
               (chartScheme (selfChart B S hS V))
               (chartFppfObject B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
                 (selfChart B S hS V)).left.property).obj
           (chartPush_selfChart B S hS V M)) ≪≫
-        _root_.AlgebraicGeometry.SmallEtale.associatedModuleRestrictModuleIso
+        SmallEtale.associatedModuleRestrictModuleIso
           (associatedBigEtaleSite B) (chartScheme (selfChart B S hS V))
           (chartFppfObject B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
             (selfChart B S hS V)).left.property
@@ -352,32 +356,32 @@ restriction of the module read on the representing scheme's small étale site. -
 theorem unit_comp_restrictModule_map_associatedModuleChartPushSelfChartIso_hom
     (M : SheafOfModules.{u} (structureRingSheaf B S hS
       ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩))
-    (hM : M.IsQuasicoherentOnSite) :
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
+    (SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
             (chartScheme (selfChart B S hS V))
             (chartFppfObject B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
               (selfChart B S hS V)).left.property).unit.app
           (chartPush B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ M
             (selfChart B S hS V)) ≫
-        (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+        (SmallEtale.restrictModule (associatedBigEtaleSite B)
             (chartScheme (selfChart B S hS V))
             (chartFppfObject B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
               (selfChart B S hS V)).left.property).map
           (associatedModuleChartPushSelfChartIso B S hS V M hM).hom =
       eqToHom (chartPush_selfChart B S hS V M) :=
   CategoryTheory.Adjunction.unit_comp_map_hom_of_eq_eqToIso_trans
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
+    (SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
       (chartScheme (selfChart B S hS V))
       (chartFppfObject B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
         (selfChart B S hS V)).left.property)
     (chartPush_selfChart B S hS V M)
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModuleRestrictModuleIso
+    (SmallEtale.associatedModuleRestrictModuleIso
       (associatedBigEtaleSite B) (chartScheme (selfChart B S hS V))
       (chartFppfObject B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
         (selfChart B S hS V)).left.property
       ((representedSmallEtaleModuleEquivalence B S hS V).inverse.obj M)
       (isQuasicoherentOnSite_representedSmallEtaleModuleEquivalence_inverse B S hS V M hM))
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModuleRestrictModuleIso_hom
+    (SmallEtale.associatedModuleRestrictModuleIso_hom
       (associatedBigEtaleSite B) (chartScheme (selfChart B S hS V))
       (chartFppfObject B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
         (selfChart B S hS V)).left.property
@@ -400,9 +404,9 @@ two are definitionally equal, and this is the spelling the lemmas below are stat
 theorem associatedModuleChartZariskiIdealSheafSelfChartIso_eq
     (N : (SheafOfModules.unit (structureRingSheaf B S hS
       ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)).Submodule)
-    (hN : N.toSheafOfModules.IsQuasicoherentOnSite) :
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N.toSheafOfModules)) :
     associatedModuleChartZariskiIdealSheafSelfChartIso B S hS V N hN =
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      (SmallEtale.associatedModule (associatedBigEtaleSite B)
             (chartScheme (selfChart B S hS V))
             (chartFppfObject B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
               (selfChart B S hS V)).left.property).mapIso
@@ -430,14 +434,14 @@ of ideals into both structure sheaves, which is what the inclusion-compatibility
 theorem unit_comp_restrictModule_map_associatedModuleChartZariskiIdealSheafSelfChartIso_hom
     (N : (SheafOfModules.unit (structureRingSheaf B S hS
       ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)).Submodule)
-    (hN : N.toSheafOfModules.IsQuasicoherentOnSite) :
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N.toSheafOfModules)) :
+    (SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
             (chartScheme (selfChart B S hS V))
             (chartFppfObject B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
               (selfChart B S hS V)).left.property).unit.app
           (chartZariskiIdealSheaf B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ N
             (selfChart B S hS V)).toSheafOfModules ≫
-        (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+        (SmallEtale.restrictModule (associatedBigEtaleSite B)
             (chartScheme (selfChart B S hS V))
             (chartFppfObject B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
               (selfChart B S hS V)).left.property).map
@@ -446,21 +450,21 @@ theorem unit_comp_restrictModule_map_associatedModuleChartZariskiIdealSheafSelfC
             ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ N (selfChart B S hS V)).hom ≫
         eqToHom (chartPush_selfChart B S hS V N.toSheafOfModules) :=
   CategoryTheory.Adjunction.unit_comp_map_hom_of_eq_mapIso_trans_eqToIso_trans
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
+    (SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
       (chartScheme (selfChart B S hS V))
       (chartFppfObject B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
         (selfChart B S hS V)).left.property)
     (chartZariskiIdealSheafIsoChartPush B S hS
       ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ N (selfChart B S hS V))
     (chartPush_selfChart B S hS V N.toSheafOfModules)
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModuleRestrictModuleIso
+    (SmallEtale.associatedModuleRestrictModuleIso
       (associatedBigEtaleSite B) (chartScheme (selfChart B S hS V))
       (chartFppfObject B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
         (selfChart B S hS V)).left.property
       ((representedSmallEtaleModuleEquivalence B S hS V).inverse.obj N.toSheafOfModules)
       (isQuasicoherentOnSite_representedSmallEtaleModuleEquivalence_inverse B S hS V
         N.toSheafOfModules hN))
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModuleRestrictModuleIso_hom
+    (SmallEtale.associatedModuleRestrictModuleIso_hom
       (associatedBigEtaleSite B) (chartScheme (selfChart B S hS V))
       (chartFppfObject B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
         (selfChart B S hS V)).left.property
@@ -481,14 +485,14 @@ out. -/
 theorem associatedModuleChartZariskiIdealSheafSelfChartIso_transpose_comp_eqToHom
     (N : (SheafOfModules.unit (structureRingSheaf B S hS
       ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)).Submodule)
-    (hN : N.toSheafOfModules.IsQuasicoherentOnSite) :
-    ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N.toSheafOfModules)) :
+    ((SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
               (chartScheme (selfChart B S hS V))
               (chartFppfObject B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
                 (selfChart B S hS V)).left.property).unit.app
             (chartZariskiIdealSheaf B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ N
               (selfChart B S hS V)).toSheafOfModules ≫
-          (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+          (SmallEtale.restrictModule (associatedBigEtaleSite B)
               (chartScheme (selfChart B S hS V))
               (chartFppfObject B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
                 (selfChart B S hS V)).left.property).map
@@ -519,18 +523,18 @@ each side being taken in the sections of the structure sheaf. -/
 theorem associatedModuleChartZariskiIdealSheafSelfChartIso_transpose_val_app_apply
     (N : (SheafOfModules.unit (structureRingSheaf B S hS
       ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)).Submodule)
-    (hN : N.toSheafOfModules.IsQuasicoherentOnSite)
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N.toSheafOfModules))
     (W : (chartScheme (selfChart B S hS V)).Opens)
     (r : (chartZariskiIdealSheaf B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ N
       (selfChart B S hS V)).toSheafOfModules.val.obj (op W)) :
-    (((((_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction
+    (((((SmallEtale.associatedModuleAdjunction
                   (associatedBigEtaleSite B) (chartScheme (selfChart B S hS V))
                   (chartFppfObject B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
                     (selfChart B S hS V)).left.property).unit.app
                 (chartZariskiIdealSheaf B S hS
                   ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ N
                   (selfChart B S hS V)).toSheafOfModules ≫
-              (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+              (SmallEtale.restrictModule (associatedBigEtaleSite B)
                   (chartScheme (selfChart B S hS V))
                   (chartFppfObject B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
                     (selfChart B S hS V)).left.property).map
@@ -547,3 +551,4 @@ theorem associatedModuleChartZariskiIdealSheafSelfChartIso_transpose_val_app_app
 end AlgebraicGeometry.Space
 
 end
+end Stacks

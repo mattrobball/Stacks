@@ -144,24 +144,24 @@ variable {R₀ R A : Type u} [CommRing R₀] [CommRing R] [CommRing A]
 /-- **The map out of an extension of scalars on a pure tensor.** The `A`-linear map determined by
 an `R`-linear `g` sends `a ⊗ x` to `a • g x`; this is how `a ⊗ x ↦ a • g x` is read off the
 construction. -/
-lemma fromExtendScalars_tmul (ρ : R₀ →+* A) {X : ModuleCat.{u} R₀} {Y : ModuleCat.{u} A}
+lemma _root_.Stacks.ModuleCat.ExtendScalars.fromExtendScalars_tmul (ρ : R₀ →+* A) {X : ModuleCat.{u} R₀} {Y : ModuleCat.{u} A}
     (g : X ⟶ (ModuleCat.restrictScalars ρ).obj Y) (a : A) (x : X) :
     (ModuleCat.ExtendRestrictScalarsAdj.HomEquiv.fromExtendScalars ρ g) (a ⊗ₜ[R₀,ρ] x) =
       a • ((g x : Y)) := rfl
 
 /-- **The map out of an extension of scalars on a pure tensor with `1`.** The `A`-linear map
 determined by an `R`-linear `g` sends `1 ⊗ x` to `g x`, which is what determines it. -/
-lemma fromExtendScalars_one_tmul (ρ : R₀ →+* A) {X : ModuleCat.{u} R₀} {Y : ModuleCat.{u} A}
+lemma _root_.Stacks.ModuleCat.ExtendScalars.fromExtendScalars_one_tmul (ρ : R₀ →+* A) {X : ModuleCat.{u} R₀} {Y : ModuleCat.{u} A}
     (g : X ⟶ (ModuleCat.restrictScalars ρ).obj Y) (x : X) :
     (ModuleCat.ExtendRestrictScalarsAdj.HomEquiv.fromExtendScalars ρ g)
       ((1 : A) ⊗ₜ[R₀,ρ] x) = g x := by
-  rw [fromExtendScalars_tmul, one_smul]
+  rw [Stacks.ModuleCat.ExtendScalars.fromExtendScalars_tmul, one_smul]
 
 /-- **Multiplication by a scalar respects equality of elements**, for the scalars of a module
 read through a ring map. The statement exists so that the congruence can be applied where the
 `A`-action on `(ModuleCat.restrictScalars ρ).obj Y` is the one `fromExtendScalars_tmul`
 produces. -/
-lemma smul_congr (ρ : R₀ →+* A) {Y : ModuleCat.{u} A} (a : A)
+lemma _root_.Stacks.ModuleCat.ExtendScalars.smul_congr (ρ : R₀ →+* A) {Y : ModuleCat.{u} A} (a : A)
     {x y : (ModuleCat.restrictScalars ρ).obj Y} (h : x = y) : a • x = a • y :=
   congrArg (fun z : (ModuleCat.restrictScalars ρ).obj Y => a • z) h
 
@@ -173,7 +173,7 @@ variable (σ : R₀ ≃+* R) (φ : R →+* A) {M : ModuleCat.{u} R} {M₀ : Modu
 /-- The forward map of `ModuleCat.ExtendScalars.congrBase`, `a ⊗ x ↦ a ⊗ j⁻¹ x`: the map out of
 an extension of scalars determined by the unit of the extension-restriction adjunction along
 `φ`, read through `j⁻¹`. -/
-def congrBaseHom :
+def _root_.Stacks.ModuleCat.ExtendScalars.congrBaseHom :
     (ModuleCat.extendScalars ((φ : R →+* A).comp (σ : R₀ →+* R))).obj M₀ ⟶
       (ModuleCat.extendScalars φ).obj M :=
   ModuleCat.ExtendRestrictScalarsAdj.HomEquiv.fromExtendScalars _
@@ -184,7 +184,7 @@ def congrBaseHom :
 map it is determined by is the preimage, under the equivalence of categories that restriction of
 scalars along a ring isomorphism is, of the unit of the extension-restriction adjunction along
 `φ ∘ σ` read through `j`. -/
-def congrBaseInv :
+def _root_.Stacks.ModuleCat.ExtendScalars.congrBaseInv :
     (ModuleCat.extendScalars φ).obj M ⟶
       (ModuleCat.extendScalars ((φ : R →+* A).comp (σ : R₀ →+* R))).obj M₀ :=
   ModuleCat.ExtendRestrictScalarsAdj.HomEquiv.fromExtendScalars φ
@@ -197,18 +197,18 @@ def congrBaseInv :
           ((φ : R →+* A).comp (σ : R₀ →+* R))).unit.app M₀))
 
 /-- The forward map of `ModuleCat.ExtendScalars.congrBase` on a pure tensor. -/
-lemma congrBaseHom_tmul (a : A) (x : M₀) :
-    (congrBaseHom σ φ j) (a ⊗ₜ[R₀,((φ : R →+* A).comp (σ : R₀ →+* R))] x) =
+lemma _root_.Stacks.ModuleCat.ExtendScalars.congrBaseHom_tmul (a : A) (x : M₀) :
+    (Stacks.ModuleCat.ExtendScalars.congrBaseHom σ φ j) (a ⊗ₜ[R₀,((φ : R →+* A).comp (σ : R₀ →+* R))] x) =
       a ⊗ₜ[R,φ] ((ModuleCat.Hom.hom j.inv) x) :=
-  (fromExtendScalars_tmul _ _ a x).trans
+  (Stacks.ModuleCat.ExtendScalars.fromExtendScalars_tmul _ _ a x).trans
     ((ModuleCat.ExtendScalars.smul_tmul φ a 1 _).trans
       (congrArg (fun t : A => t ⊗ₜ[R,φ] ((ModuleCat.Hom.hom j.inv) x)) (mul_one a)))
 
 /-- The backward map of `ModuleCat.ExtendScalars.congrBase` on a pure tensor. -/
-lemma congrBaseInv_tmul (a : A) (y : M) :
-    (congrBaseInv σ φ j) (a ⊗ₜ[R,φ] y) =
+lemma _root_.Stacks.ModuleCat.ExtendScalars.congrBaseInv_tmul (a : A) (y : M) :
+    (Stacks.ModuleCat.ExtendScalars.congrBaseInv σ φ j) (a ⊗ₜ[R,φ] y) =
       a ⊗ₜ[R₀,((φ : R →+* A).comp (σ : R₀ →+* R))] ((ModuleCat.Hom.hom j.hom) y) := by
-  refine (fromExtendScalars_tmul _ _ a y).trans (Eq.trans ?_
+  refine (Stacks.ModuleCat.ExtendScalars.fromExtendScalars_tmul _ _ a y).trans (Eq.trans ?_
     ((ModuleCat.ExtendScalars.smul_tmul ((φ : R →+* A).comp (σ : R₀ →+* R)) a 1 _).trans
       (congrArg (fun t : A => t ⊗ₜ[R₀,((φ : R →+* A).comp (σ : R₀ →+* R))]
         ((ModuleCat.Hom.hom j.hom) y)) (mul_one a))))
@@ -221,11 +221,11 @@ lemma congrBaseInv_tmul (a : A) (y : M) :
     ((ModuleCat.restrictScalarsEquivalenceOfRingEquiv σ).fullyFaithfulFunctor.map_preimage _)
 
 /-- `j⁻¹` followed by `j` is the identity, read on elements. -/
-lemma hom_inv_apply (x : M₀) : (ModuleCat.Hom.hom j.hom) ((ModuleCat.Hom.hom j.inv) x) = x :=
+lemma _root_.Stacks.ModuleCat.ExtendScalars.hom_inv_apply (x : M₀) : (ModuleCat.Hom.hom j.hom) ((ModuleCat.Hom.hom j.inv) x) = x :=
   congrArg (fun ι : M₀ ⟶ M₀ => (ModuleCat.Hom.hom ι) x) j.inv_hom_id
 
 /-- `j` followed by `j⁻¹` is the identity, read on elements. -/
-lemma inv_hom_apply (y : M) : (ModuleCat.Hom.hom j.inv) ((ModuleCat.Hom.hom j.hom) y) = y :=
+lemma _root_.Stacks.ModuleCat.ExtendScalars.inv_hom_apply (y : M) : (ModuleCat.Hom.hom j.inv) ((ModuleCat.Hom.hom j.hom) y) = y :=
   congrArg (fun ι : (ModuleCat.restrictScalars (σ : R₀ →+* R)).obj M ⟶
       (ModuleCat.restrictScalars (σ : R₀ →+* R)).obj M => (ModuleCat.Hom.hom ι) y) j.hom_inv_id
 
@@ -238,35 +238,35 @@ isomorphism `σ : R₀ ≃+* R`, a ring map `φ : R →+* A`, a module `M` over 
 as `A`-modules, by `a ⊗ x ↦ a ⊗ j⁻¹ x`. Both directions are maps out of an extension of scalars,
 so both are determined by their values on the pure tensors `1 ⊗ x`, and there the two composites
 are `a ⊗ x ↦ a ⊗ j (j⁻¹ x)` and `a ⊗ y ↦ a ⊗ j⁻¹ (j y)`. -/
-def congrBase :
+def _root_.Stacks.ModuleCat.ExtendScalars.congrBase :
     (ModuleCat.extendScalars ((φ : R →+* A).comp (σ : R₀ →+* R))).obj M₀ ≅
       (ModuleCat.extendScalars φ).obj M where
-  hom := congrBaseHom σ φ j
-  inv := congrBaseInv σ φ j
-  hom_inv_id := ModuleCat.ExtendScalars.hom_ext_one_tmul _ fun x =>
-    (CategoryTheory.comp_apply (congrBaseHom σ φ j) (congrBaseInv σ φ j) _).trans
-      ((congrArg (fun z => (congrBaseInv σ φ j) z) (congrBaseHom_tmul σ φ j 1 x)).trans
-        ((congrBaseInv_tmul σ φ j 1 _).trans
+  hom := Stacks.ModuleCat.ExtendScalars.congrBaseHom σ φ j
+  inv := Stacks.ModuleCat.ExtendScalars.congrBaseInv σ φ j
+  hom_inv_id := Stacks.ModuleCat.ExtendScalars.hom_ext_one_tmul _ fun x =>
+    (CategoryTheory.comp_apply (Stacks.ModuleCat.ExtendScalars.congrBaseHom σ φ j) (Stacks.ModuleCat.ExtendScalars.congrBaseInv σ φ j) _).trans
+      ((congrArg (fun z => (Stacks.ModuleCat.ExtendScalars.congrBaseInv σ φ j) z) (Stacks.ModuleCat.ExtendScalars.congrBaseHom_tmul σ φ j 1 x)).trans
+        ((Stacks.ModuleCat.ExtendScalars.congrBaseInv_tmul σ φ j 1 _).trans
           (congrArg (fun y => ((1 : A) ⊗ₜ[R₀,((φ : R →+* A).comp (σ : R₀ →+* R))] y))
-            (hom_inv_apply σ j x))))
-  inv_hom_id := ModuleCat.ExtendScalars.hom_ext_one_tmul _ fun y =>
-    (CategoryTheory.comp_apply (congrBaseInv σ φ j) (congrBaseHom σ φ j) _).trans
-      ((congrArg (fun z => (congrBaseHom σ φ j) z) (congrBaseInv_tmul σ φ j 1 y)).trans
-        ((congrBaseHom_tmul σ φ j 1 _).trans
-          (congrArg (fun z => ((1 : A) ⊗ₜ[R,φ] z)) (inv_hom_apply σ j y))))
+            (Stacks.ModuleCat.ExtendScalars.hom_inv_apply σ j x))))
+  inv_hom_id := Stacks.ModuleCat.ExtendScalars.hom_ext_one_tmul _ fun y =>
+    (CategoryTheory.comp_apply (Stacks.ModuleCat.ExtendScalars.congrBaseInv σ φ j) (Stacks.ModuleCat.ExtendScalars.congrBaseHom σ φ j) _).trans
+      ((congrArg (fun z => (Stacks.ModuleCat.ExtendScalars.congrBaseHom σ φ j) z) (Stacks.ModuleCat.ExtendScalars.congrBaseInv_tmul σ φ j 1 y)).trans
+        ((Stacks.ModuleCat.ExtendScalars.congrBaseHom_tmul σ φ j 1 _).trans
+          (congrArg (fun z => ((1 : A) ⊗ₜ[R,φ] z)) (Stacks.ModuleCat.ExtendScalars.inv_hom_apply σ j y))))
 
 /-- The isomorphism `ModuleCat.ExtendScalars.congrBase` on a pure tensor. -/
-lemma congrBase_hom_tmul (a : A) (x : M₀) :
-    (congrBase σ φ j).hom (a ⊗ₜ[R₀,((φ : R →+* A).comp (σ : R₀ →+* R))] x) =
+lemma _root_.Stacks.ModuleCat.ExtendScalars.congrBase_hom_tmul (a : A) (x : M₀) :
+    (Stacks.ModuleCat.ExtendScalars.congrBase σ φ j).hom (a ⊗ₜ[R₀,((φ : R →+* A).comp (σ : R₀ →+* R))] x) =
       a ⊗ₜ[R,φ] ((ModuleCat.Hom.hom j.inv) x) :=
-  congrBaseHom_tmul σ φ j a x
+  Stacks.ModuleCat.ExtendScalars.congrBaseHom_tmul σ φ j a x
 
 /-- **The ring of scalars transported along a ring isomorphism.** For ring maps `φ : R →+* A`
 and `ψ : R →+* B` and a ring isomorphism `e : A ≃+* B` with `ψ = e ∘ φ`, the rings `A` and `B`
 are isomorphic as `R`-modules, through `e`. This is
 `ModuleCat.restrictScalarsIsoOfEquiv` — which says that `B`, viewed as an `A`-module through `e`,
 is `A` — with the scalars of both sides further restricted along `φ`. -/
-def restrictScalarsSelfIso (φ : R →+* A) {B : Type u} [CommRing B] (ψ : R →+* B) (e : A ≃+* B)
+def _root_.Stacks.ModuleCat.ExtendScalars.restrictScalarsSelfIso (φ : R →+* A) {B : Type u} [CommRing B] (ψ : R →+* B) (e : A ≃+* B)
     (he : ψ = (e : A →+* B).comp φ) :
     (ModuleCat.restrictScalars φ).obj (ModuleCat.of A A) ≅
       (ModuleCat.restrictScalars ψ).obj (ModuleCat.of B B) := by
@@ -274,9 +274,9 @@ def restrictScalarsSelfIso (φ : R →+* A) {B : Type u} [CommRing B] (ψ : R �
   exact ((ModuleCat.restrictScalars φ).mapIso (ModuleCat.restrictScalarsIsoOfEquiv e)).symm
 
 /-- The isomorphism `restrictScalarsSelfIso` is `e` on elements. -/
-lemma restrictScalarsSelfIso_hom_apply (φ : R →+* A) {B : Type u} [CommRing B] (ψ : R →+* B)
+lemma _root_.Stacks.ModuleCat.ExtendScalars.restrictScalarsSelfIso_hom_apply (φ : R →+* A) {B : Type u} [CommRing B] (ψ : R →+* B)
     (e : A ≃+* B) (he : ψ = (e : A →+* B).comp φ) (x : A) :
-    (restrictScalarsSelfIso φ ψ e he).hom x = e x := by
+    (Stacks.ModuleCat.ExtendScalars.restrictScalarsSelfIso φ ψ e he).hom x = e x := by
   subst he
   rfl
 
@@ -588,7 +588,7 @@ lemma topDegreeFunctor_obj_eq (N : ModuleCat.{u} Γ((V : Scheme), ⊤)) :
             ((Scheme.Modules.restrictFunctor (S.f' ⁻¹ᵁ V).ι).obj F').IsQuasicoherent)⟩).obj N =
       (ModuleCat.restrictScalars (algebraMap (S.restrictBase V).affineBaseRing
           Γ((((S.restrictBase V).affineBaseOver)).left, ⊤))).obj
-        (((moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived S.d).obj
+        (((Cohomology.AffineBase.moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived S.d).obj
           ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨(S.f' ⁻¹ᵁ V : Scheme).toRingedSpace.presheaf,
                 (S.f' ⁻¹ᵁ V : Scheme).toRingedSpace.IsSheaf⟩)).obj
@@ -625,7 +625,7 @@ def topDegreeFunctorObjIsoCohomologyUpstairs :
           Γ((((S.restrictBase V).affineBaseOver)).left, ⊤))).obj
         ((ModuleCat.restrictScalars (h'.resLE (S.f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W)
             (preimage_le_preimage_of_isPullback hsq hWV)).appTop.hom).obj
-          (((moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerivedPlus (S.d : ℤ)).obj
+          (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)) (S.d : ℤ))).obj
             ((Scheme.Modules.restrictFunctor (f'' ⁻¹ᵁ W).ι).obj
               ((Scheme.Modules.pullback h').obj F')))) :=
   eqToIso (topDegreeFunctor_obj_eq S F'
@@ -633,7 +633,7 @@ def topDegreeFunctorObjIsoCohomologyUpstairs :
         (Scheme.Opens.topIso V).hom.hom)).obj (ModuleCat.of Γ(Y'', W) Γ(Y'', W)))) ≪≫
     (ModuleCat.restrictScalars (algebraMap (S.restrictBase V).affineBaseRing
       Γ((((S.restrictBase V).affineBaseOver)).left, ⊤))).mapIso
-    (((moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived S.d).mapIso
+    (((Cohomology.AffineBase.moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived S.d).mapIso
         ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨(S.f' ⁻¹ᵁ V : Scheme).toRingedSpace.presheaf,
               (S.f' ⁻¹ᵁ V : Scheme).toRingedSpace.IsSheaf⟩)).mapIso
@@ -684,13 +684,13 @@ def topDegreeFunctorObjIsoTargetSections :
       (ModuleCat.restrictScalars ((h.appLE V W hWV).hom.comp
           (Scheme.Opens.topIso V).hom.hom)).obj
         (ModuleCat.of Γ(Y'', W)
-          Γ(((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+          Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
             ((Scheme.Modules.pullback h').obj F'), W)) :=
   topDegreeFunctorObjIsoCohomologyUpstairs S F' h' f'' h hsq hWV ≪≫
     eqToIso (congrArg (fun ψ : (S.restrictBase V).affineBaseRing →+*
           Γ((f'' ⁻¹ᵁ W : Scheme), ⊤) =>
         (ModuleCat.restrictScalars ψ).obj
-          (((moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerivedPlus (S.d : ℤ)).obj
+          (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)) (S.d : ℤ))).obj
             ((Scheme.Modules.restrictFunctor (f'' ⁻¹ᵁ W).ι).obj
               ((Scheme.Modules.pullback h').obj F'))))
       (appTop_comp_eq_appTop_comp_algebraMap S h' f'' h hsq hWV).symm) ≪≫
@@ -723,7 +723,7 @@ def topDegreeFunctorObjSelfIsoSourceSections :
               ((Scheme.Modules.restrictFunctor (S.f' ⁻¹ᵁ V).ι).obj F').IsQuasicoherent)⟩).obj
         (ModuleCat.of Γ((V : Scheme), ⊤) Γ((V : Scheme), ⊤))) ≅
       ModuleCat.of Γ(S.Y', V)
-        Γ(((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F', V) :=
+        Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F', V) :=
   have := S.quasiCompact_f'
   have := S.quasiSeparated_f'
   (ModuleCat.restrictScalars ((Scheme.Opens.topIso V).symm.commRingCatIsoToRingEquiv :
@@ -749,9 +749,9 @@ value of `Φ` at the functions on `W`. Its value on `1 ⊗ x` is
 def baseChangeSectionsMap :
     (ModuleCat.extendScalars (h.appLE V W hWV).hom).obj
         (ModuleCat.of Γ(S.Y', V)
-          Γ(((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F', V)) ⟶
+          Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F', V)) ⟶
       ModuleCat.of Γ(Y'', W)
-        Γ(((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+        Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
           ((Scheme.Modules.pullback h').obj F'), W) :=
   fromExtendScalarsComp
     ((S.restrictBase V).topDegreeFunctor
@@ -814,7 +814,7 @@ theorem bijective_fromExtendScalarsComp_sections
           (ModuleCat.restrictScalars ((h.appLE V W hWV).hom.comp
               (Scheme.Opens.topIso V).hom.hom)).map
             (a • 𝟙 (ModuleCat.of Γ(Y'', W)
-              Γ(((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+              Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
                 ((Scheme.Modules.pullback h').obj F'), W)))) :
     Function.Bijective (ModuleCat.Hom.hom (fromExtendScalarsComp
       ((S.restrictBase V).topDegreeFunctor
@@ -855,7 +855,7 @@ theorem bijective_baseChangeSectionsMap
           (ModuleCat.restrictScalars ((h.appLE V W hWV).hom.comp
               (Scheme.Opens.topIso V).hom.hom)).map
             (a • 𝟙 (ModuleCat.of Γ(Y'', W)
-              Γ(((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+              Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
                 ((Scheme.Modules.pullback h').obj F'), W)))) :
     Function.Bijective (ModuleCat.Hom.hom
       (baseChangeSectionsMap S F' h' f'' h hsq hWV)) := by

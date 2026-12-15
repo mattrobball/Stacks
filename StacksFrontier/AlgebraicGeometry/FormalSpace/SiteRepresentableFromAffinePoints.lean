@@ -95,16 +95,18 @@ steps are the same argument run twice, which is why neither is factored out.
 * [Stacks Project, Tag 0GVN](https://stacks.math.columbia.edu/tag/0GVN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.FormalSpace.CartesianColimit (equifibered_colimit_isPullback)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.FormalSpace.CartesianColimit (equifibered_colimit_isPullback)
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The affine-point hypothesis.** The base change of `Φ` along every point of its target
 out of an *affine* object of the site is represented by an open subscheme of that affine.
@@ -113,7 +115,7 @@ This is the hypothesis of
 `AlgebraicGeometry.FormalSpace.isRepresentableEtale_of_openImmersion_over_affinePoints`,
 named so that the statements below can share it. -/
 abbrev AffineOpenPullback {X Z : FppfSheaf B S hS} (Φ : X ⟶ Z) : Prop :=
-  ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+  ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
     ∀ ξ : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj U ⟶ Z,
     ∃ (W : BigFppfOver B S hS) (p : W ⟶ U)
       (r : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj W ⟶ X),
@@ -161,7 +163,7 @@ private theorem isIso_of_mono_of_isLocallySurjective {A A' : FppfSheaf B S hS} (
     IsIso f :=
   (Sheaf.isLocallyBijective_iff_isIso f).mp
     ⟨Presheaf.isLocallyInjective_of_injective _ _
-      (fun Top => Sheaf.injective_hom_app_of_mono _ _ Top), hf⟩
+      (fun Top => CategoryTheory.Sheaf.injective_hom_app_of_mono _ _ Top), hf⟩
 
 /-- **The affine-point hypothesis self-improves to every point of the target**: the base change
 of `Φ` along an arbitrary scheme-valued point of `Z` is represented by an *open subscheme* of
@@ -241,14 +243,14 @@ theorem exists_openImmersion_pullback_of_affineOpenPullback
     BigFppfOver.sieve_ofArrows_mem_topology_of_jointlySurjective B S hS Xf T gX hopenX hcovX
   -- the fibre product of `Φ` with the point, and the pieces inside it
   have hP : IsPullback (pullback.fst ξ Φ) (pullback.snd ξ Φ) ξ Φ := IsPullback.of_hasPullback ξ Φ
-  have hleft : ∀ i, ∃ m : J.uliftYoneda.{u + 1}.obj (W i) ⟶ pullback ξ Φ,
+  have hleft : ∀ i, ∃ m : J.uliftYoneda.{u + 1}.obj (W i) ⟶ Limits.pullback ξ Φ,
       IsPullback m (J.uliftYoneda.{u + 1}.map (p i)) (pullback.fst ξ Φ)
         (J.uliftYoneda.{u + 1}.map (gX i)) :=
     fun i => ⟨_, IsPullback.of_right' (sq i) hP.flip⟩
   choose mi hmi using hleft
   have hmonoπ : Mono (pullback.fst ξ Φ) := pullback.fst_of_mono
   have hni : ∀ i, ∃ n : J.uliftYoneda.{u + 1}.obj (W i) ⟶
-        pullback (J.uliftYoneda.{u + 1}.map oι) (pullback.fst ξ Φ),
+        Limits.pullback (J.uliftYoneda.{u + 1}.map oι) (pullback.fst ξ Φ),
       n ≫ pullback.fst (J.uliftYoneda.{u + 1}.map oι) (pullback.fst ξ Φ) =
         J.uliftYoneda.{u + 1}.map (ka i) ∧
       n ≫ pullback.snd (J.uliftYoneda.{u + 1}.map oι) (pullback.fst ξ Φ) = mi i := by
@@ -279,7 +281,7 @@ theorem exists_openImmersion_pullback_of_affineOpenPullback
     pullback.fst_of_mono
   have hqiso : IsIso (pullback.fst (J.uliftYoneda.{u + 1}.map oι) (pullback.fst ξ Φ)) :=
     isIso_of_mono_of_isLocallySurjective B S hS _ hqls
-  set r2 : J.uliftYoneda.{u + 1}.obj Os ⟶ pullback ξ Φ :=
+  set r2 : J.uliftYoneda.{u + 1}.obj Os ⟶ Limits.pullback ξ Φ :=
     inv (pullback.fst (J.uliftYoneda.{u + 1}.map oι) (pullback.fst ξ Φ)) ≫
       pullback.snd (J.uliftYoneda.{u + 1}.map oι) (pullback.fst ξ Φ) with hr2
   have hr2π : r2 ≫ pullback.fst ξ Φ = J.uliftYoneda.{u + 1}.map oι := by
@@ -292,7 +294,7 @@ theorem exists_openImmersion_pullback_of_affineOpenPullback
   have hr2ls : Presheaf.IsLocallySurjective J r2.hom := by
     refine ⟨fun {T'} s => ?_⟩
     set σ := (GrothendieckTopology.uliftYonedaEquiv.{u + 1} J
-      (X := T') (F := pullback ξ Φ)).symm s with hσ
+      (X := T') (F := Limits.pullback ξ Φ)).symm s with hσ
     have hmapa : J.uliftYoneda.{u + 1}.map
         (J.uliftYoneda.{u + 1}.preimage (σ ≫ pullback.fst ξ Φ)) = σ ≫ pullback.fst ξ Φ :=
       J.uliftYoneda.{u + 1}.map_preimage _
@@ -328,11 +330,11 @@ sheaves, which is available because the big fppf site is subcanonical. -/
 theorem relativelyRepresentable_of_affineOpenPullback
     {X Z : FppfSheaf B S hS} (Φ : X ⟶ Z) (h : AffineOpenPullback B S hS Φ) :
     Functor.relativelyRepresentable
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) Φ := by
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) Φ := by
   let J := BigFppfOver.topology B S hS
   have : J.Subcanonical := bigFppfOver_subcanonical B S hS
   intro a g
-  set eG := Sheaf.sheafifiedYonedaIsoUliftYoneda' J
+  set eG := CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J
   obtain ⟨Os, oι, r2, hpb, -⟩ :=
     exists_openImmersion_pullback_of_affineOpenPullback B S hS Φ h a (eG.inv.app a ≫ g)
   exact ⟨Os, oι, eG.hom.app Os ≫ r2,
@@ -372,7 +374,7 @@ theorem affineOpenPullback_colimMap
     AffineOpenPullback B S hS (colimMap (α k)) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   intro U hU ξ
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj U) := inferInstance
   obtain ⟨i, ξ', hξ'⟩ := exists_factor_through_stage_of_compact B S hS E hmono U ξ
   obtain ⟨W, pr, c, hpb, hopen⟩ := hαopen k i U ξ'
@@ -423,7 +425,7 @@ theorem satisfiesSetTheoreticCondition_colimit_of_openChartSystem
   have hsq : ∀ (k : I) (i : Λ),
       IsPullback (colimit.ι (G k) i) ((α k).app i) (colimMap (α k)) (colimit.ι E i) := by
     intro k i
-    have _ : IsConnected (Under i) := IsFiltered.isConnected _
+    have _ : CategoryTheory.IsConnected (Under i) := IsFiltered.isConnected _
     exact equifibered_colimit_isPullback (α k) (hα k) i
   exact satisfiesSetTheoreticCondition_of_relativelyRepresentable B S hS (colimMap (α k))
     (relativelyRepresentable_of_affineOpenPullback B S hS (colimMap (α k))
@@ -450,9 +452,9 @@ theorem isFormalAlgebraicSpace_of_openChartSystem_of_affineStages
     {I : Type (u + 1)} (G : I → (Λ ⥤ FppfSheaf B S hS)) (α : ∀ k, G k ⟶ E)
     (hGaff : ∀ (k : I) (i : Λ), IsAffineFormalAlgebraicSpace B S hS ((G k).obj i))
     (hGthick : ∀ (k : I) ⦃i j : Λ⦄ (g : i ⟶ j),
-      MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
         (MorphismProperty.inverseImage
-          (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+          (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)) ((G k).map g))
     (hαopen : ∀ (k : I) (i : Λ) (U : BigFppfOver B S hS)
       (ξ : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj U ⟶ E.obj i),
@@ -464,7 +466,7 @@ theorem isFormalAlgebraicSpace_of_openChartSystem_of_affineStages
     (hα : ∀ k, (α k).Equifibered)
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      ∀ i : Λ, Sheaf.IsLocallySurjective (Sigma.desc (fun k ↦ (α k).app i)))
+      ∀ i : Λ, Sheaf.IsLocallySurjective (Limits.Sigma.desc (fun k ↦ (α k).app i)))
     (Z : FppfSheaf B S hS) (hZset : SatisfiesSetTheoreticCondition B S hS Z)
     (hZ : Nonempty (Z ≅ colimit E)) :
     IsFormalAlgebraicSpace B S hS Z := by
@@ -482,3 +484,4 @@ theorem isFormalAlgebraicSpace_of_openChartSystem_of_affineStages
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

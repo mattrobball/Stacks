@@ -54,7 +54,7 @@ attribute [local instance] ModuleCat.hasLimitsOfSize ModuleCat.hasColimitsOfSize
 attribute [local instance high] Stacks.Cech.Refinement.sectionCommRing
 
 variable {X : TopCat.{u}} {O : Sheaf (Opens.grothendieckTopology X) CommRingCat.{u}}
-  (𝒜 : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u} (ringSheaf O))
+  (𝒜 : SheafOfModules.DifferentialGradedAlgebra.{u, u} (ringSheaf O))
   (N : ℤ) [𝒜.complex.IsStrictlyGE N]
 
 /-- The complex underlying a sheaf of differential graded algebras concentrated in degrees

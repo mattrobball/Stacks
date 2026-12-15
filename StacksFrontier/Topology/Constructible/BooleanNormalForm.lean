@@ -30,6 +30,7 @@ it uses that the open retrocompact subsets of `X` form a sublattice of `Set X`
 
 @[expose] public section
 
+namespace Stacks
 variable {X : Type*} [TopologicalSpace X] {ι : Type*}
 
 /-- **Stacks 005H** (finite unions).
@@ -62,3 +63,4 @@ theorem IsConstructibleStratified.compl {s : Set X} (hs : IsConstructibleStratif
     IsConstructibleStratified sᶜ :=
   Topology.isConstructible_iff_isConstructibleStratified.mp <|
     (Topology.isConstructible_iff_isConstructibleStratified.mpr hs).compl
+end Stacks

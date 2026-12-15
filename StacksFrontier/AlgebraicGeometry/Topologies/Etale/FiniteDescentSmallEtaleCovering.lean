@@ -38,15 +38,17 @@ given cartesian squares rather than by chosen fibre products.
 * [Stacks Project, Tag 021B](https://stacks.math.columbia.edu/tag/021B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Finiteness is local on the base for a covering family of the small étale site.** Let
 `{E i}` be a family of objects of the small étale site of `S` whose sieve of objects covers the
@@ -58,23 +60,23 @@ The family is an fpqc covering of `S` and finiteness is fpqc local on the base, 
 02LA. -/
 @[ega "IV 2.7.1" "(xv), special case"]
 public theorem isFinite_iff_forall_of_coversTop {I : Type w} (E : I → SmallEtale B S hS)
-    (hE : (SmallEtale.topology B S hS).CoversTop E) {U : Scheme.{u}} (f : U ⟶ S)
-    {U' : I → Scheme.{u}} {q : ∀ i, U' i ⟶ U}
+    (hE : (SmallEtale.topology B S hS).CoversTop E) {U : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ S)
+    {U' : I → AlgebraicGeometry.Scheme.{u}} {q : ∀ i, U' i ⟶ U}
     {f' : ∀ i, U' i ⟶ (SmallEtale.toScheme B S hS).obj (E i)}
     (hsq : ∀ i, IsPullback (q i) (f' i) f (B.inclusion.map (E i).obj.hom)) :
-    IsFinite f ↔ ∀ i, IsFinite (f' i) := by
+    AlgebraicGeometry.IsFinite f ↔ ∀ i, AlgebraicGeometry.IsFinite (f' i) := by
   have _hloc := Stacks.Morphisms.isFinite_isLocalAtTarget_fpqc.{u}
-  have _hri : MorphismProperty.RespectsIso (@IsFinite.{u} : MorphismProperty Scheme.{u}) :=
+  have _hri : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     _hloc.toRespects
-  have hiff : ∀ i, IsFinite (pullback.snd f (B.inclusion.map (E i).obj.hom)) ↔
-      IsFinite (f' i) := by
+  have hiff : ∀ i, AlgebraicGeometry.IsFinite (pullback.snd f (B.inclusion.map (E i).obj.hom)) ↔
+      AlgebraicGeometry.IsFinite (f' i) := by
     intro i
     have _hp := (hsq i).hasPullback
     rw [← (hsq i).isoPullback_hom_snd,
       MorphismProperty.cancel_left_of_respectsIso
-        (P := (@IsFinite.{u} : MorphismProperty Scheme.{u}))]
+        (P := (@AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))]
   rw [MorphismProperty.IsLocalAtTarget.iff_of_forall_pullbackSnd
-    (P := (@IsFinite.{u} : MorphismProperty Scheme.{u})) (K := Scheme.fpqcPrecoverage.{u})
+    (P := (@AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) (K := AlgebraicGeometry.Scheme.fpqcPrecoverage.{u})
     (presieve₀_mem_fpqcPrecoverage_coveringHypercover B S hS E hE) (f := f)]
   refine ⟨fun h i ↦ (hiff i).1 (h _ ⟨i⟩), fun h V g hgp hg ↦ ?_⟩
   obtain ⟨i⟩ := hg
@@ -84,12 +86,12 @@ public theorem isFinite_iff_forall_of_coversTop {I : Type w} (E : I → SmallEta
 `AlgebraicGeometry.SmallEtale.isFinite_iff_forall_of_coversTop` that produces finiteness of
 `f : U ⟶ S` from finiteness of its base changes. -/
 public theorem isFinite_of_coversTop {I : Type w} (E : I → SmallEtale B S hS)
-    (hE : (SmallEtale.topology B S hS).CoversTop E) {U : Scheme.{u}} (f : U ⟶ S)
-    {U' : I → Scheme.{u}} {q : ∀ i, U' i ⟶ U}
+    (hE : (SmallEtale.topology B S hS).CoversTop E) {U : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ S)
+    {U' : I → AlgebraicGeometry.Scheme.{u}} {q : ∀ i, U' i ⟶ U}
     {f' : ∀ i, U' i ⟶ (SmallEtale.toScheme B S hS).obj (E i)}
     (hsq : ∀ i, IsPullback (q i) (f' i) f (B.inclusion.map (E i).obj.hom))
-    (hfin : ∀ i, IsFinite (f' i)) :
-    IsFinite f :=
+    (hfin : ∀ i, AlgebraicGeometry.IsFinite (f' i)) :
+    AlgebraicGeometry.IsFinite f :=
   (isFinite_iff_forall_of_coversTop B S hS E hE f hsq).2 hfin
 
 /-- **Finiteness of the structure morphism of an object of the small étale site descends along a
@@ -101,12 +103,13 @@ The base changes are fibre products of schemes by
 `AlgebraicGeometry.SmallEtale.isFinite_of_coversTop` at those squares. -/
 public theorem isFinite_structureMorphism_of_coversTop {I : Type w} (E : I → SmallEtale B S hS)
     (hE : (SmallEtale.topology B S hS).CoversTop E) (U : SmallEtale B S hS)
-    (hfin : ∀ i, IsFinite (B.inclusion.map
+    (hfin : ∀ i, AlgebraicGeometry.IsFinite (B.inclusion.map
       (((smallEtaleBaseChange B (E i).obj.hom).obj U).obj.hom))) :
-    IsFinite (B.inclusion.map U.obj.hom) :=
+    AlgebraicGeometry.IsFinite (B.inclusion.map U.obj.hom) :=
   isFinite_of_coversTop B S hS E hE _
     (fun i ↦ isPullback_smallEtaleBaseChange B (E i).obj.hom U) hfin
 
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

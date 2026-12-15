@@ -17,14 +17,16 @@ field of the prime of `Γ(X, U)` cut out by `x`.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On an affine open the residue field of a scheme at a point is the residue field of the
 prime of the section ring cut out by that point. -/
 noncomputable def residueFieldEquivOfAffineOpen
-    {X : Scheme.{u}} (U : X.Opens) (hU : IsAffineOpen U) (x : X) (hx : x ∈ U) :
+    {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (x : X) (hx : x ∈ U) :
     X.residueField x ≃+* (hU.primeIdealOf ⟨x, hx⟩).asIdeal.ResidueField := by
   let p := (hU.primeIdealOf ⟨x, hx⟩).asIdeal
   let : Algebra Γ(X, U) (X.presheaf.stalk x) :=
@@ -36,3 +38,4 @@ noncomputable def residueFieldEquivOfAffineOpen
       (Localization.AtPrime p)).toRingEquiv
 
 end AlgebraicGeometry
+end Stacks
